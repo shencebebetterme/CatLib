@@ -36,6 +36,8 @@ The arguments of a multiplication table are its left factor, right factor and ou
 
 In rank six, `m4_155` denotes the supplement’s `R6_4_155`. The two models beyond the multiplicity-nine census have separate names, `halfE6Extension` and `nearGroupC5`.
 
+Version 2 proves its dimension dichotomy before classifying the rings. Lean obtains the same unconditional dichotomy by applying central-induction integrality to the Casimir polynomial on each of the fifteen tables. For the paper's direct route, the cubic and rational-complement reductions are proved, as is primitivity of the quartic ratio. Given the signed conductor estimate, the quartic calculation checks 131 polynomials, 433 moment profiles and six survivors, all of which contradict Parseval. The quadratic profile calculation takes the conductor and quadratic arithmetic hypotheses explicit in its statement. The classification continues to use the existing finite census. [GaloisDichotomy.lean](Rank4/GaloisDichotomy.lean) · [QuadraticProfileDescent.lean](Rank4/QuadraticProfileDescent.lean) · [QuarticConductor.lean](Rank4/QuarticConductor.lean)
+
 The original model-table computations use kernel reduction. The rank-four classification uses `native_decide` for the bounded census and several finite arithmetic checks. The proof excluding the quadratic ring $R_2$ uses only `propext`, `Classical.choice` and `Quot.sound`. [RTwoObstruction.lean](../CatLib/Classification/RankFour/RTwoObstruction.lean)
 
 ## Source data

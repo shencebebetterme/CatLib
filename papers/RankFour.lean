@@ -11,12 +11,13 @@ public import papers.Rank4.UniformBounds
 public import papers.Rank4.TableOne
 public import CatLib.Models.RankFour.FibonacciProductUnitary
 public import papers.Rank4.QuadraticProfileDescent
-public import papers.Rank4.QuarticConductorDescent
+public import papers.Rank4.QuarticConductor
 public import papers.Rank4.MultiplicityOne
 public import papers.Rank4.OstrikSurvivors
 public import CatLib.FusionCategory.Indicators.PolynomialInduction
 public import CatLib.FusionCategory.Indicators.InvertibleIndicator
 public import CatLib.FusionRing.Table.LeftMultiplication
+public import CatLib.NumberTheory.DNumberQuotientNorm
 public import CatLib.Models.RankFour.Pointed
 
 /-! # Grothendieck rings of complex fusion categories of rank four
@@ -44,6 +45,8 @@ open CatLib CatLib.RankFour Papers.Rank4
 #check conjugate_categoricalDim
 #check pseudoUnitary_conjugate_of_dimension
 #check isDNumber_iff_minpoly_coeff_dvd
+-- Lemma 2.6, the algebraic-integrality criterion in the quotient field.
+#check isIntegral_div_iff_quotient_norm_integer
 
 -- §3.1–2. Signed lifts, spherical descent, and the cubic Galois pairing.
 #check selfDualPresentation
@@ -67,8 +70,10 @@ open CatLib CatLib.RankFour Papers.Rank4
 #check QuarticProfiles.census_counts
 #check QuarticProfiles.census_six
 #check QuarticProfiles.six_traces
+#check QuarticPrimitive.ratio_injective
 #check quartic_conductor_obstruction
 #check quartic_dirichlet_obstruction
+#check spherical_of_quartic_signed_conductors
 
 -- Theorem 3.1 and Corollary 3.2.
 #check spherical_of_quadratic_perron
@@ -77,6 +82,7 @@ open CatLib CatLib.RankFour Papers.Rank4
 #check category_dimension_roots
 #check rank_four_dimension_dichotomy
 #check rank_four_galois_dichotomy
+#check sphericality_and_galois_dichotomy
 #check FibonacciProduct.pseudoUnitary
 #check FibonacciProduct.represents
 #check FibonacciProduct.unitary_represents

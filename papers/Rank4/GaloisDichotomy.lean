@@ -45,4 +45,13 @@ theorem rank_four_galois_dichotomy (rank : Fintype.card (SimpleClass C)=4)
   · exact Or.inl ⟨σ,pseudoUnitary_conjugate_of_dimension σ s attains⟩
   · exact Or.inr exceptional
 
+/-- Both assertions of Theorem 3.1, assuming only the rank of the category.
+The categorical dimension is evaluated at the canonical simple comparisons. -/
+theorem sphericality_and_galois_dichotomy (rank : Fintype.card (SimpleClass C)=4) :
+    AdmitsSphericalStructure C ∧
+      ((∃ σ : ℂ ≃ₐ[ℚ] ℂ, letI := FusionCategory.conjugate (C:=C) σ.toRingEquiv; IsPseudoUnitary C) ∨
+        (categoricalDimOfIso (D:=C) ℂ (FusionCenter.simpleDoubleDualIso ℂ)=5 ∧
+          Model.fibonacciSquared.Represents C ∧ fusionGlobalFPDim (C:=C) ℂ=(15+5*Real.sqrt 5)/2)) :=
+  ⟨spherical_of_rank_four rank,rank_four_galois_dichotomy rank (FusionCenter.simpleDoubleDualIso ℂ)⟩
+
 end Papers.Rank4

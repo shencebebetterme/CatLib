@@ -114,6 +114,7 @@ public import CatLib.ModularFunctor.SurfaceBlocks
 public import CatLib.ModularFunctor.SurfaceInvariants
 
 -- Number theory
+public import CatLib.NumberTheory.DNumberQuotientNorm
 public import CatLib.NumberTheory.TotalPositivity
 
 -- Representations and characters

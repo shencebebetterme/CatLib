@@ -14,16 +14,19 @@ def prod (N : FusionChannels I) (P : FusionChannels J) : FusionChannels (I × J)
   unit_left a c := by simp [N.unit_left,P.unit_left,Prod.ext_iff]
   unit_right a c := by simp [N.unit_right,P.unit_right,Prod.ext_iff]
 
+omit [DecidableEq I] [DecidableEq J] in
 private theorem split_sum (f : I → k) (g : J → k) :
     (∑ z : I × J, f z.1*g z.2)=(∑ x,f x)*(∑ y,g y) := by
   rw [Fintype.sum_prod_type,Finset.sum_mul]
   simp only [Finset.mul_sum]
 
+omit [DecidableEq I] [DecidableEq J] in
 private theorem split_two (f g : I → k) (h l : J → k) :
     (∑ z : I × J,(f z.1*h z.2)*(g z.1*l z.2))=(∑ x,f x*g x)*(∑ y,h y*l y) := by
   rw [←split_sum]
   exact Finset.sum_congr rfl fun _ _ => by ring
 
+omit [DecidableEq I] [DecidableEq J] in
 /-- The three-factor sum appearing in the pentagon and hexagons of a
 product splits as the product of the corresponding component sums. -/
 theorem split_three (f g h : I → k) (l m n : J → k) :

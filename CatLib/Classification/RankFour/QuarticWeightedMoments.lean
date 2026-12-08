@@ -177,7 +177,8 @@ theorem pairs_of_conductor_estimates (cyclic : Bool) (q : Fin 4 → ℝ)
   have faithful (n : ℕ) (lo : 15≤n) : 4*n.gcd 4≤n := by
     by_cases h : 16≤n
     · have := Nat.gcd_le_right n (by decide : 0<4); omega
-    · interval_cases n <;> decide
+    · obtain rfl : n=15 := by omega
+      decide
   have ratio (n k : ℕ) (np : 0<n) (kp : 0<k) (lim : k*n.gcd 4≤n) :
       (n.gcd 4:ℝ)/n≤1/k := by
     apply (div_le_div_iff₀ (by exact_mod_cast np) (by exact_mod_cast kp)).mpr
