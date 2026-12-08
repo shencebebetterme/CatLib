@@ -1,83 +1,106 @@
 module
 
 public import CatLib.FusionCategory.Grothendieck.NearGroup
-public import CatLib.FusionCategory.Indicators.InvertibleIndicator
-
 public import CatLib.Classification.RankFour.NormalForm
 public import CatLib.Classification.RankFour.Signs
 public import CatLib.Classification.RankFour.Moments
 public import CatLib.Classification.RankFour.Invertible
 public import CatLib.Classification.RankFour.SphericalDescent
-public import CatLib.Models.RankFour.Dimensions
-public import CatLib.Models.RankFour.Pointed
-public import papers.Rank4.Sphericality
-public import papers.Rank4.OstrikSurvivors
+public import papers.Rank4.PseudoUnitaryRealization
+public import papers.Rank4.UniformBounds
+public import papers.Rank4.TableOne
+public import CatLib.Models.RankFour.FibonacciProductUnitary
+public import papers.Rank4.QuadraticProfileDescent
+public import papers.Rank4.QuarticConductorDescent
 public import papers.Rank4.MultiplicityOne
-public import papers.Rank4.Classification
+public import papers.Rank4.OstrikSurvivors
+public import CatLib.FusionCategory.Indicators.PolynomialInduction
+public import CatLib.FusionCategory.Indicators.InvertibleIndicator
+public import CatLib.FusionRing.Table.LeftMultiplication
+public import CatLib.Models.RankFour.Pointed
 
 /-! # Grothendieck rings of complex fusion categories of rank four
 
-Sébastien Palcoux, <https://hexagonmath.org/2611.00645v1>.
-Theorem 12.3 proves that every rank-four complex fusion category admits a
-spherical structure. The proofs for the quadratic, cubic and quartic Perron
-fields use the signed census below global Frobenius–Perron dimension 1000.
-Theorem 1.1 identifies the integral Grothendieck ring of every rank-four
-complex fusion category, with its basis of simple classes, with exactly one
-of the fifteen rings in Table 1.
+Jingcheng Dong, Sébastien Palcoux and Arnaud Plessis, version 2 of
+[Grothendieck rings of fusion categories of rank four](https://hexagonmath.org/pdf/2611.00645v2).
+
+Theorem 3.1 has two conclusions. Every rank-four category admits a spherical
+structure. It has a pseudo-unitary Galois conjugate unless
+it has global dimension five and the based ring of the Fibonacci product.
+The Lean proof of the Galois alternative uses the fifteen independently
+classified tables. Corollary 3.2 constructs an actual pseudo-unitary model
+in both cases. The exceptional model uses a product of two Fibonacci
+recoupling systems.
+
+The cubic and rational-complement quadratic reductions now use §3.2. The §3.4
+and §3.5 computations below expose their conductor hypotheses. The unconditional
+sphericality proof uses the previously checked quadratic and quartic reductions.
 -/
+open CatLib CatLib.RankFour Papers.Rank4
 
-open CatLib.RankFour
+-- §2. Scalar conjugation, the based ring and Ostrik's divisibility test.
+#check FusionCategory.conjugate
+#check conjugate_fusionMultiplicity
+#check conjugate_categoricalDim
+#check pseudoUnitary_conjugate_of_dimension
+#check isDNumber_iff_minpoly_coeff_dvd
 
--- §2, equation (2.1) and Lemma 2.1. Read off the ten coefficients from
--- the table of simples. Multiplication in the Grothendieck ring commutes.
+-- §3.1–2. Signed lifts, spherical descent, and the cubic Galois pairing.
 #check selfDualPresentation
 #check grothendieckRing_mul_comm
-
--- Lemma 2.3 and Corollary 2.5. Absolute values and equality of the
--- Casimir traces determine the signed tensor up to a change of basis signs.
 #check Parameters.absolute_rigidity
-#check Parameters.trace_rigidity
 #check spherical_of_equal_casimir_trace
-#check spherical_of_selfDual_multiplicityFree
+#check CatLib.galois_codegree_ratio_le
+#check cubic_galois_pairing_congruence
+#check cubic_pairing_excludes
+#check QuadraticSpectrumData.rational_complements_excluded
+#check spherical_of_cubic
 
--- §§3–4. The moment estimate and the six-parameter dual-pair presentation.
-#check squared_moments_bound
-#check CatLib.invertible_rotation_indicator
-#check dualPairPresentation
-#check dualPair_normal_form
+-- §3.4. The conductor bounds give seven dimensions, four signed profiles,
+-- and a single possible based ring, with its two specified global dimensions.
+#check QuadraticConductor.signed_dimension_lt_nine
+#check QuadraticConductor.seven_dimensions
+#check QuadraticConductor.four_profiles
+#check QuadraticConductor.fibonacci_product_of_conductor_estimates
 
--- §5. When precisely one simple lies outside the group, its square
--- contains each group element once. This part of the argument works in all ranks.
-#check CatLib.category_nearGroup_square
-#check category_pointed_iff
+-- §3.5. Exact weighted moments and the discriminant sieve for the quartic ratio.
+#check QuarticProfiles.census_counts
+#check QuarticProfiles.census_six
+#check QuarticProfiles.six_traces
+#check quartic_conductor_obstruction
+#check quartic_dirichlet_obstruction
 
--- §§7–9. Sphericality in the three possible Perron-field degrees.
-#check Papers.Rank4.spherical_of_quadratic_perron
-#check Papers.Rank4.spherical_of_cubic
-#check Papers.Rank4.spherical_of_quartic
+-- Theorem 3.1 and Corollary 3.2.
+#check spherical_of_quadratic_perron
+#check spherical_of_quartic
+#check spherical_of_rank_four
+#check category_dimension_roots
+#check rank_four_dimension_dichotomy
+#check rank_four_galois_dichotomy
+#check FibonacciProduct.pseudoUnitary
+#check FibonacciProduct.represents
+#check FibonacciProduct.unitary_represents
+#check pseudoUnitary_realization_of_rank_four
+#check categorifiable_rank_four_has_pseudoUnitary_realization
 
--- §§11–12. Every category enters one of the two associativity searches.
--- The final inequality rules out the last pair of quartic candidates.
-#check category_census
-#check last_candidates_excluded
-#check Papers.Rank4.final_factor_quotient_isIntegral
-#check Papers.Rank4.spherical_of_globalFPDim_lt_1000
-#check spherical_of_not_selfDualSimples
-#check Papers.Rank4.spherical_of_nonunit_invertible
-#check Papers.Rank4.spherical_of_rank_four
+-- §4. The polynomial bound and fourth-indicator exclusion of R₂ (Example 4.7).
+#check polynomial_twist_bound
+#check CatLib.FusionCenter.polynomial_induction_bound
+#check CatLib.FusionCenter.inducedSimple_fourth_bound
+#check RTwo.excluded
+#check invertible_rotation_indicator
 
--- §13, Table 1. Based rings, pointed realizations, and the two sharp bounds.
-#check Model.table
-#check Model.table_laws
-#check Model.represents_iff
-#check nearGroup_three_dvd
-#check Papers.Rank4.classification_of_multiplicity_one
-#check Papers.Rank4.classification_of_nonselfdual
-#check Papers.Rank4.classification_of_selfDual_invertible
-#check Papers.Rank4.classification_of_rank_four
-#check Papers.Rank4.grothendieck_ring_iso_table_one
+-- §§5–6 and Table 1. The uniform bounds feed the census. The based
+-- equivalence takes the distinguished integral basis to the simple classes.
+#check rank_four_uniform_bounds
+#check leftMultiplications_commute_iff
+#check classification_of_nonselfdual
+#check classification_of_selfDual_invertible
+#check classification_of_multiplicity_one
+#check classification_of_rank_four
+#check grothendieck_ring_iso_table_one
+#check unique_table_one_row
+#check rank_four_sharp_bounds
 #check Model.eq_of_table_isomorphic
 #check kleinFour_realization
 #check cyclicFour_realization
-#check Model.multiplicity_bound
-#check Model.spectral_dimension_bound

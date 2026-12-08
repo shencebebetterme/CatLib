@@ -14,8 +14,9 @@ namespace Papers.Rank4
 open CategoryTheory CatLib CatLib.RankFour CatLib.SelfDualSphericalization
 
 /-- Every complex fusion category of rank four admits a spherical structure
-(Theorem 12.3). In the self-dual case a counterexample would have a
-quadratic, cubic, or quartic Perron field. -/
+(the sphericality assertion of Theorem 3.1 in v2, Theorem 12.3 in v1).
+In the self-dual case a counterexample would have a quadratic, cubic, or
+quartic Perron field. -/
 theorem spherical_of_rank_four {C : Type*} [Category* C] [FusionCategory ℂ C]
     [Fintype (SimpleClass C)] (rank : Fintype.card (SimpleClass C)=4) :
     AdmitsSphericalStructure C := by

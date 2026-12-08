@@ -25,6 +25,8 @@ public import CatLib.ConformalBlocks.TangentMarkings
 -- Fusion categories and their centers
 public import CatLib.FusionCategory.Dimension.FrobeniusPerron
 public import CatLib.FusionCategory.Dimension.PseudoUnitary
+public import CatLib.FusionCategory.Dimension.GaloisConjugate
+public import CatLib.FusionCategory.Dimension.Casimir
 public import CatLib.FusionCategory.Center.Induction
 public import CatLib.FusionCategory.FusionCategoryIntegrality
 public import CatLib.FusionCategory.FusionTensorPowers
@@ -32,6 +34,8 @@ public import CatLib.FusionCategory.Grothendieck.MultifusionRing
 public import CatLib.FusionCategory.Grothendieck.NearGroup
 public import CatLib.FusionCategory.Grothendieck.TableRealization
 public import CatLib.FusionCategory.Indicators.HigherIndicator
+public import CatLib.FusionCategory.Indicators.PolynomialInduction
+public import CatLib.FusionCategory.Indicators.FourthIndicatorBound
 public import CatLib.FusionCategory.Indicators.InvertibleIndicator
 
 -- Based rings and Frobenius–Perron dimension
@@ -43,6 +47,7 @@ public import CatLib.FusionRing.Grading.AdjointComponents
 public import CatLib.FusionRing.Grading.IndexTwoGrading
 public import CatLib.FusionRing.PositiveBasisModules
 public import CatLib.FusionRing.Table.Laws
+public import CatLib.FusionRing.Table.LeftMultiplication
 public import CatLib.FusionRing.Table.Spectral
 public import CatLib.FusionRing.Table.Subrings
 
@@ -91,6 +96,7 @@ public import CatLib.Models.GradedVec.ParityTwist
 public import CatLib.Models.Ising
 public import CatLib.Models.RankFive.Pointed
 public import CatLib.Models.RankFour.Dimensions
+public import CatLib.Models.RankFour.FibonacciProductUnitary
 public import CatLib.Models.RankFour.Pointed
 public import CatLib.Models.RankSix.CategoricalBounds
 public import CatLib.Models.RankSix.Pointed
