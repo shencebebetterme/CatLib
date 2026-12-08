@@ -25,9 +25,10 @@ include hs ht
 /-- Field automorphisms permute normalized Hopf characters, hence the columns
 of the normalized S matrix up to sign. The duality pairing fixes the square
 of each proportionality constant. -/
-theorem centerNormalizedS_galois_permutation (σ : ℂ ≃+* ℂ) :
+theorem centerHopf_galois_permutation (σ : ℂ ≃+* ℂ) :
     ∃ π : Equiv.Perm L, ∃ ε : L → ℂ, (∀ i, ε i = 1 ∨ ε i = -1) ∧
-      ∀ i j, σ (S j i) = ε i * S j (π i) := by
+      (∀ i j, σ (S j i) = ε i * S j (π i)) ∧
+      ∀ i, σ.toRingHom.comp (hopfLinkCharacter r i) = hopfLinkCharacter r (π i) := by
   let e := Equiv.ofBijective (hopfLinkCharacter r) (centerHopfCharacter_bijective p hs r ht)
   let aut : Equiv.Perm (GrothendieckRing (Center C) →+* ℂ) := {
     toFun := fun f => σ.toRingHom.comp f
@@ -59,7 +60,7 @@ theorem centerNormalizedS_galois_permutation (σ : ℂ ≃+* ℂ) :
     apply Finset.sum_congr rfl; intro j _
     change _ * (r.sMatrix ℂ (fusionDualClass ℂ j) i / D) = conj (_ / D) * _
     rw [sMatrix_dual_left,map_div₀,dr,mul_comm]
-  refine ⟨π,ε,fun i => ?_,scale⟩
+  refine ⟨π,ε,fun i => ?_,scale,fun i => RingHom.ext (move i)⟩
   apply sq_eq_one_iff.mp
   calc
     ε i ^ 2 = ε i^2 * (∑ j : L, S j (π i) * S (fusionDualClass ℂ j) (π i)) := by rw [orth,mul_one]
@@ -69,5 +70,12 @@ theorem centerNormalizedS_galois_permutation (σ : ℂ ≃+* ℂ) :
       rw [map_mul,scale,scale]
       ring
     _ = 1 := by rw [orth,map_one]
+
+/-- The Galois action on the normalized matrix permutes its columns up to signs. -/
+theorem centerNormalizedS_galois_permutation (σ : ℂ ≃+* ℂ) :
+    ∃ π : Equiv.Perm L, ∃ ε : L → ℂ, (∀ i, ε i = 1 ∨ ε i = -1) ∧
+      ∀ i j, σ (S j i) = ε i * S j (π i) := by
+  obtain ⟨π,ε,sign,row,_⟩ := centerHopf_galois_permutation p hs r ht σ
+  exact ⟨π,ε,sign,row⟩
 
 end CatLib.FusionCenter
