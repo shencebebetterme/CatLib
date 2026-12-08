@@ -25,6 +25,7 @@ public import CatLib.ConformalBlocks.TangentMarkings
 -- Fusion categories and their centers
 public import CatLib.FusionCategory.Dimension.FrobeniusPerron
 public import CatLib.FusionCategory.Dimension.PseudoUnitary
+public import CatLib.FusionCategory.Dimension.CharacterEquality
 public import CatLib.FusionCategory.Dimension.GaloisConjugate
 public import CatLib.FusionCategory.Dimension.Casimir
 public import CatLib.FusionCategory.Center.RestrictionGram
@@ -91,6 +92,7 @@ public import CatLib.FusionCategory.Sphericalization.RepresentationCodegrees
 public import CatLib.FusionCategory.Sphericalization.QuadraticFourierBounds
 public import CatLib.FusionCategory.Sphericalization.PerronTwistAtoms
 public import CatLib.FusionCategory.Sphericalization.FullDegreeTwistMeasure
+public import CatLib.FusionCategory.Sphericalization.DimensionNormSquare
 public import CatLib.FusionCategory.Sphericalization.CenterActionOfTwistSymmetry
 public import CatLib.FusionCategory.Sphericalization.IntrinsicConductorBounds
 public import CatLib.FusionCategory.Sphericalization.DimensionFieldConductor
@@ -158,7 +160,11 @@ public import CatLib.ModularFunctor.SurfaceInvariants
 
 -- Number theory
 public import CatLib.NumberTheory.DNumberQuotientNorm
+public import CatLib.NumberTheory.KroneckerWeber
+public import CatLib.NumberTheory.MaclaurinBounds
+public import CatLib.NumberTheory.QuadraticIntegerCoordinates
 public import CatLib.NumberTheory.QuarticFourier
+public import CatLib.NumberTheory.QuarticResolvent
 public import CatLib.NumberTheory.ReciprocalField
 public import CatLib.NumberTheory.PeriodicTwistMoments
 public import CatLib.NumberTheory.ShortFejerBounds
