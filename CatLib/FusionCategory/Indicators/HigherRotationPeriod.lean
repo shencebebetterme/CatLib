@@ -64,21 +64,31 @@ theorem powerCut_assoc (T : C) (a b c ab bc n : ℕ)
   subst ab; subst bc; subst n
   simpa [powerCut] using powerConcat_assoc T a b c
 
-variable [RightRigidCategory C]
+/-- A rotation of tensor outputs at a fixed source, compatible with
+morphisms of both factors and with concatenating consecutive rotations. -/
+structure TensorWordRotation (L : C) where
+  rotate (X Y : C) (f : L ⟶ X ⊗ Y) : L ⟶ Y ⊗ X
+  natural_first {X X' Y : C} (g : X ⟶ X') (f : L ⟶ X ⊗ Y) :
+    rotate X' Y (f ≫ g ▷ Y) = rotate X Y f ≫ Y ◁ g
+  natural_rest {X Y Y' : C} (g : Y ⟶ Y') (f : L ⟶ X ⊗ Y) :
+    rotate X Y' (f ≫ X ◁ g) = rotate X Y f ≫ g ▷ X
+  tensor (X Y Z : C) (f : L ⟶ X ⊗ (Y ⊗ Z)) :
+    rotate Y (Z ⊗ X) (rotate X (Y ⊗ Z) f ≫ (α_ Y Z X).hom) ≫ (α_ Z X Y).hom =
+      rotate (X ⊗ Y) Z (f ≫ (α_ X Y Z).inv)
 
 /-- Read a word of length n starting immediately after the first a
 factors, with b factors remaining at the original cut. -/
-def rotateBlock (p : PivotalStructure C) (T : C) (a b n : ℕ) (h : a+b = n)
-    (f : 𝟙_ C ⟶ tensorPowerObject T n) : 𝟙_ C ⟶ tensorPowerObject T n :=
-  rotateForm p (tensorPowerObject T a) (tensorPowerObject T b)
+def TensorWordRotation.block {L : C} (R : TensorWordRotation L) (T : C) (a b n : ℕ) (h : a+b = n)
+    (f : L ⟶ tensorPowerObject T n) : L ⟶ tensorPowerObject T n :=
+  R.rotate (tensorPowerObject T a) (tensorPowerObject T b)
       (f ≫ (powerCut T a b n (by omega)).inv) ≫ (powerCut T b a n h).hom
 
 /-- Moving consecutive blocks around the cut is the same operation as
 moving their concatenation. -/
-theorem rotateBlock_add (p : PivotalStructure C) (T : C) (a b c n : ℕ) (h : a+b+c = n)
-    (f : 𝟙_ C ⟶ tensorPowerObject T n) :
-    rotateBlock p T b (c+a) n (by omega) (rotateBlock p T a (b+c) n (by omega) f) =
-      rotateBlock p T (a+b) c n h f := by
+theorem TensorWordRotation.block_add {L : C} (R : TensorWordRotation L) (T : C) (a b c n : ℕ) (h : a+b+c = n)
+    (f : L ⟶ tensorPowerObject T n) :
+    R.block T b (c+a) n (by omega) (R.block T a (b+c) n (by omega) f) =
+      R.block T (a+b) c n h f := by
   let X := tensorPowerObject T a
   let Y := tensorPowerObject T b
   let Z := tensorPowerObject T c
@@ -98,27 +108,65 @@ theorem rotateBlock_add (p : PivotalStructure C) (T : C) (a b c n : ℕ) (h : a+
   have e₃ : zx.hom ▷ Y ≫ H.hom = (α_ Z X Y).hom ≫ Z ◁ xy.hom ≫ K.hom :=
     powerCut_assoc T c a b _ _ n _ _ _ _
   let F := f ≫ A.inv ≫ X ◁ yz.inv
-  let r := rotateForm p X (Y ⊗ Z) F
-  have first : rotateBlock p T a (b+c) n (by omega) f = r ≫ yz.hom ▷ X ≫ B.hom := by
-    have nat := rotateForm_natural_rest p yz.hom F
+  let r := R.rotate X (Y ⊗ Z) F
+  have first : R.block T a (b+c) n (by omega) f = r ≫ yz.hom ▷ X ≫ B.hom := by
+    have nat := R.natural_rest yz.hom F
     have cancel : F ≫ X ◁ yz.hom = f ≫ A.inv := by
       simp [F, ← whiskerLeft_comp]
       exact congrArg (f ≫ ·) (Category.comp_id A.inv)
     rw [cancel] at nat
-    change rotateForm p X _ (f ≫ A.inv) ≫ B.hom = _
+    change R.rotate X _ (f ≫ A.inv) ≫ B.hom = _
     rw [nat, Category.assoc]
-  have second : rotateBlock p T a (b+c) n (by omega) f ≫ G.inv =
+  have second : R.block T a (b+c) n (by omega) f ≫ G.inv =
       (r ≫ (α_ Y Z X).hom) ≫ Y ◁ zx.hom := by
     apply (cancel_mono G.hom).mp
     simp [first, e₂]
   have last : (F ≫ (α_ X Y Z).inv) ≫ xy.hom ▷ Z = f ≫ J.inv := by
     apply (cancel_mono J.hom).mp
     simp [F, e₁]
-  change rotateForm p Y _ (rotateBlock p T a (b+c) n _ f ≫ G.inv) ≫ H.hom =
-    rotateForm p _ Z (f ≫ J.inv) ≫ K.hom
-  rw [second, rotateForm_natural_rest, Category.assoc, e₃,
-    ← Category.assoc (rotateForm p Y (Z ⊗ X) _), rotateForm_tensor,
-    ← Category.assoc, ← rotateForm_natural_first, last]
+  change R.rotate Y _ (R.block T a (b+c) n _ f ≫ G.inv) ≫ H.hom =
+    R.rotate _ Z (f ≫ J.inv) ≫ K.hom
+  rw [second, R.natural_rest, Category.assoc, e₃,
+    ← Category.assoc (R.rotate Y (Z ⊗ X) _), R.tensor,
+    ← Category.assoc, ← R.natural_first, last]
+
+/-- Iterating the first cut through a nonempty word moves the full word
+past the source. -/
+theorem TensorWordRotation.iterate_block {L : C} (R : TensorWordRotation L) (T : C) (m : ℕ)
+    (f : L ⟶ tensorPowerObject T (m+1)) :
+    (R.block T 1 m (m+1) (by omega))^[m+1] f = R.block T (m+1) 0 (m+1) (by omega) f := by
+  have accum (k : ℕ) (hk : k ≤ m) : (R.block T 1 m (m+1) (by omega))^[k+1] f =
+      R.block T (k+1) (m-k) (m+1) (by omega) f := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [Function.iterate_succ_apply', ih (by omega)]
+      have step := R.block_add T (k+1) 1 (m-(k+1)) (m+1) (by omega) f
+      simpa only [show 1+(m-(k+1)) = m-k by omega, show m-(k+1)+(k+1) = m by omega] using step
+  simpa only [Nat.sub_self] using accum m le_rfl
+
+variable [RightRigidCategory C]
+
+private def pivotalWordRotation (p : PivotalStructure C) : TensorWordRotation (𝟙_ C) where
+  rotate := rotateForm p
+  natural_first := rotateForm_natural_first p
+  natural_rest := rotateForm_natural_rest p
+  tensor := rotateForm_tensor p
+
+/-- Read a word of length n starting immediately after the first a
+factors, with b factors remaining at the original cut. -/
+def rotateBlock (p : PivotalStructure C) (T : C) (a b n : ℕ) (h : a+b = n)
+    (f : 𝟙_ C ⟶ tensorPowerObject T n) : 𝟙_ C ⟶ tensorPowerObject T n :=
+  rotateForm p (tensorPowerObject T a) (tensorPowerObject T b)
+      (f ≫ (powerCut T a b n (by omega)).inv) ≫ (powerCut T b a n h).hom
+
+/-- Moving consecutive blocks around the cut is the same operation as
+moving their concatenation. -/
+theorem rotateBlock_add (p : PivotalStructure C) (T : C) (a b c n : ℕ) (h : a+b+c = n)
+    (f : 𝟙_ C ⟶ tensorPowerObject T n) :
+    rotateBlock p T b (c+a) n (by omega) (rotateBlock p T a (b+c) n (by omega) f) =
+      rotateBlock p T (a+b) c n h f :=
+  (pivotalWordRotation p).block_add T a b c n h f
 
 omit [RightRigidCategory C] in
 /-- Concatenating with the empty word is the right unitor. -/
@@ -160,15 +208,6 @@ theorem cyclicRotation_period (p : PivotalStructure C)
     (hp : p.iso.app (𝟙_ C) = FusionCenter.doubleDualUnit) (T : C) (m : ℕ)
     (f : 𝟙_ C ⟶ tensorPowerObject T (m+1)) :
     (cyclicRotation p T m)^[m+1] f = f := by
-  have accum (k : ℕ) (hk : k ≤ m) : (cyclicRotation p T m)^[k+1] f =
-      rotateBlock p T (k+1) (m-k) (m+1) (by omega) f := by
-    induction k with
-    | zero => simp [cyclicRotation]
-    | succ k ih =>
-      rw [Function.iterate_succ_apply', ih (by omega)]
-      have step := rotateBlock_add p T (k+1) 1 (m-(k+1)) (m+1) (by omega) f
-      simpa only [show 1+(m-(k+1)) = m-k by omega, show m-(k+1)+(k+1) = m by omega,
-        cyclicRotation] using step
-  simpa only [Nat.sub_self, rotateBlock_all p hp] using accum m le_rfl
+  exact ((pivotalWordRotation p).iterate_block T m f).trans (rotateBlock_all p hp T (m+1) f)
 
 end CatLib

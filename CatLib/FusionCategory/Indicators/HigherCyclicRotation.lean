@@ -65,6 +65,30 @@ private theorem rotationCup_tensor (p : PivotalStructure C) (X Y : C) :
     ← whisker_exchange_assoc e.inv h.hom, ← whisker_exchange_assoc e.inv, ← comp_whiskerRight,
     Iso.inv_hom_id, id_whiskerRight, Category.comp_id, ← Category.assoc, cu]
 
+/-- Under the canonical dual of a tensor product, its pivotal cup is
+the nested pair of pivotal cups in reverse dual order. -/
+theorem rotationCup_tensor_nested (p : PivotalStructure C) (X Y : C) :
+    let E := (Yᘁ : C)
+    let D := E ⊗ (Xᘁ : C)
+    let g : E ⟶ D ⊗ X := 𝟙 E ⊗≫ E ◁ rotationCup p X ⊗≫ 𝟙 (D ⊗ X)
+    rotationCup p (X ⊗ Y) ≫ (rightDualTensorIso X Y).hom ▷ (X ⊗ Y) =
+      rotationCup p Y ⊗≫ g ▷ Y ⊗≫ 𝟙 (D ⊗ (X ⊗ Y)) := by
+  intro E D g
+  let B := (Xᘁ : C)
+  let N := (Eᘁ : C)
+  let M := (Bᘁ : C)
+  let x : M ⟶ X := p.iso.inv.app X
+  let y : N ⟶ Y := p.iso.inv.app Y
+  refine (rotationCup_tensor p X Y).trans ?_
+  change (η_ E N ⊗≫ (E ◁ η_ B M) ▷ N ⊗≫ 𝟙 (D ⊗ (M ⊗ N))) ≫
+    D ◁ (x ⊗ₘ y) = _
+  calc
+    _ = η_ E N ⊗≫ (g ▷ N ≫ (D ⊗ X) ◁ y) ⊗≫ 𝟙 (D ⊗ (X ⊗ Y)) := by
+      rw [MonoidalCategory.tensorHom_def]
+      dsimp only [g, rotationCup, E, B, N, M, D, x, y]
+      monoidal
+    _ = _ := by rw [← whisker_exchange]; dsimp only [rotationCup, E, N, y]; monoidal
+
 /-- Two successive rotations around adjacent factors equal rotation of
 their tensor product. -/
 theorem rotateForm_tensor (p : PivotalStructure C) (X Y Z : C) (f : 𝟙_ C ⟶ X ⊗ (Y ⊗ Z)) :
@@ -72,28 +96,14 @@ theorem rotateForm_tensor (p : PivotalStructure C) (X Y Z : C) (f : 𝟙_ C ⟶ 
       rotateForm p (X ⊗ Y) Z (f ≫ (α_ X Y Z).inv) := by
   let E := (Yᘁ : C)
   let B := (Xᘁ : C)
-  let N := (Eᘁ : C)
-  let M := (Bᘁ : C)
-  let x : M ⟶ X := p.iso.inv.app X
-  let y : N ⟶ Y := p.iso.inv.app Y
   let D := E ⊗ B
   let e := rightDualTensorIso X Y
   let q := ExactPairing.tensor (X₁ := X) (X₂ := Y) (Y₁ := B) (Y₂ := E)
-  let a := ExactPairing.tensor (X₁ := E) (X₂ := B) (Y₁ := N) (Y₂ := M)
   let g : E ⟶ D ⊗ X := 𝟙 E ⊗≫ E ◁ rotationCup p X ⊗≫ 𝟙 (D ⊗ X)
   have cap : e.hom ▷ (X ⊗ Y) ≫ q.evaluation' = ε_ (X ⊗ Y) ((X ⊗ Y)ᘁ) :=
     rightDualIso_evaluation (HasRightDual.exact (X := X ⊗ Y)) q
   have cup : rotationCup p (X ⊗ Y) ≫ e.hom ▷ (X ⊗ Y) =
-      rotationCup p Y ⊗≫ g ▷ Y ⊗≫ 𝟙 (D ⊗ (X ⊗ Y)) := by
-    refine (rotationCup_tensor p X Y).trans ?_
-    change (η_ E N ⊗≫ (E ◁ η_ B M) ▷ N ⊗≫ 𝟙 (D ⊗ (M ⊗ N))) ≫
-      D ◁ (x ⊗ₘ y) = _
-    calc
-      _ = η_ E N ⊗≫ (g ▷ N ≫ (D ⊗ X) ◁ y) ⊗≫ 𝟙 (D ⊗ (X ⊗ Y)) := by
-        rw [MonoidalCategory.tensorHom_def]
-        dsimp only [g, rotationCup, E, B, N, M, D, x, y]
-        monoidal
-      _ = _ := by rw [← whisker_exchange]; dsimp only [rotationCup, E, N, y]; monoidal
+      rotationCup p Y ⊗≫ g ▷ Y ⊗≫ 𝟙 (D ⊗ (X ⊗ Y)) := rotationCup_tensor_nested p X Y
   conv_rhs => rw [rotateForm, ← cap, ← rotateForm_transport, cup]
   change _ = rotateFormWith _ (𝟙 _ ⊗≫ E ◁ (ε_ X B ▷ Y) ⊗≫ ε_ Y E) _
   dsimp only [rotateForm, rotateFormWith, g, E, B, D]
