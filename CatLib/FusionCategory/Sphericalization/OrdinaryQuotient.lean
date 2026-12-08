@@ -29,7 +29,8 @@ def forgetGrothendieckRing : GrothendieckRing (Cover C) →+* GrothendieckRing C
   unfold forgetGrothendieckRing
   exact GrothendieckRing.lift_of ..
 
-private def oppositeIso {A B : Cover C} (e : A ≅ B) : opposite C A ≅ opposite C B :=
+/-- An isomorphism of lifts also identifies their negatives. -/
+def oppositeIso {A B : Cover C} (e : A ≅ B) : opposite C A ≅ opposite C B :=
   SphericalCover.isoMk ((SphericalCover.forget _).mapIso e) (by
     change e.hom.1 ≫ ((-1:ℂ) • B.lift.1.hom) = ((-1:ℂ) • A.lift.1.hom) ≫ (doubleDual C).map e.hom.1
     rw [Linear.smul_comp,Linear.comp_smul,e.hom.2])
