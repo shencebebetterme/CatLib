@@ -21,7 +21,8 @@ set_option backward.isDefEq.respectTransparency false
 
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
 
-private theorem codegree_of_lift [Fintype (SimpleClass (Cover C))]
+/-- The dual trace pairing doubles for a row with fixed sector signs on the two lifts. -/
+theorem characterCodegree_of_sectorValues [Fintype (SimpleClass (Cover C))]
     (ρ : GrothendieckRing (Cover C) →+* ℂ) (d : SimpleClass C → ℂ)
     (ε : Bool → ℂ) (invol : ∀ b, ε b ^ 2 = 1)
     (row : ∀ b i, ρ (GrothendieckRing.of (signedObject C b i)) = ε b * d i) :
@@ -55,7 +56,7 @@ theorem ordinaryCodegree_lift [Fintype (SimpleClass (Cover C))] (χ : Grothendie
   have dual (i : SimpleClass C) : d (fusionDualClass ℂ i) = χ (GrothendieckRing.of (i.repᘁ : C)) := by
     let g : (fusionDualClass ℂ i).rep ≅ (i.repᘁ : C) := @SimpleClass.repOfIso _ _ _ _ (simple_rightDual ℂ _)
     exact congrArg χ (GrothendieckRing.of_iso g)
-  exact ⟨ρ, (codegree_of_lift ρ d (fun _ => 1) (by simp) row).trans (by simp only [dual,dualCodegree,d])⟩
+  exact ⟨ρ, (characterCodegree_of_sectorValues ρ d (fun _ => 1) (by simp) row).trans (by simp only [dual,dualCodegree,d])⟩
 
 /-- A signed character lifts with the prescribed sign on each summand. -/
 theorem signedCodegree_lift [Fintype (SimpleClass (Cover C))] (d : SimpleClass C → ℂ)
@@ -63,7 +64,7 @@ theorem signedCodegree_lift [Fintype (SimpleClass (Cover C))] (d : SimpleClass C
     (prod : ∀ i j, d i*d j = ∑ l, (signedCoefficient C i j l : ℂ)*d l) :
     ∃ ρ : GrothendieckRing (Cover C) →+* ℂ, dualCodegree ρ = 2 * ∑ i, d i*d (fusionDualClass ℂ i) := by
   obtain ⟨ρ,val⟩ := character_of_signed_table C d hu prod
-  exact ⟨ρ,codegree_of_lift ρ d SphericalCover.signScalar (fun b => by cases b <;> norm_num [SphericalCover.signScalar]) val⟩
+  exact ⟨ρ,characterCodegree_of_sectorValues ρ d SphericalCover.signScalar (fun b => by cases b <;> norm_num [SphericalCover.signScalar]) val⟩
 
 /-- The integral quotient descends from any doubled character codegree upstairs. -/
 theorem intrinsicDimension_div_codegree [Fintype (SimpleClass (Cover C))]
