@@ -26,12 +26,12 @@ implements duality, including when two basis elements are dual partners. -/
 def codegreeMatrix {n : ℕ} (t : FusionTable n) : Matrix (Fin n) (Fin n) ℤ :=
   ∑ i, let M := Matrix.of fun j k => (t i j k : ℤ); M*M.transpose
 
-/-- A character taking equal values on duals has squared norm equal to a
-root of the same Casimir polynomial in every numbering and rank. -/
-theorem Laws.character_root {n : ℕ} {t : FusionTable n} {u dual} (h : t.Laws u dual)
-    (d : Fin n → ℂ) (nonzero : d≠0) (dual_eq : ∀ i, d (dual i)=d i)
+/-- A character taking equal values on duals is an eigenvector of the
+Casimir operator, with eigenvalue its sum of squares. -/
+theorem Laws.character_eigen {n : ℕ} {t : FusionTable n} {u dual} (h : t.Laws u dual)
+    (d : Fin n → ℂ) (dual_eq : ∀ i, d (dual i)=d i)
     (product : ∀ i j, d i*d j=∑ k,(t i j k:ℂ)*d k) :
-    aeval (∑ i,d i^2) t.codegreeMatrix.charpoly=0 := by
+    t.codegreeMatrix.map (Int.castRingHom ℂ) *ᵥ d = (∑ i,d i^2) • d := by
   classical
   let M (i : Fin n) := Matrix.of fun j k => (t i j k : ℂ)
   have eigen (i) : M i *ᵥ d=d i • d := funext fun j => (product i j).symm
@@ -43,14 +43,19 @@ theorem Laws.character_root {n : ℕ} {t : FusionTable n} {u dual} (h : t.Laws u
     rw [←RingHom.mapMatrix_apply]
     simp only [codegreeMatrix,map_sum,map_mul]
     exact Finset.sum_congr rfl fun i _ => congrArg (M i * ·) (transpose i)
+  rw [matrix,sum_mulVec]
+  simp only [←mulVec_mulVec,eigen,mulVec_smul,dual_eq,smul_smul,←pow_two,←Finset.sum_smul]
+
+/-- A character taking equal values on duals has squared norm equal to a
+root of the same Casimir polynomial in every numbering and rank. -/
+theorem Laws.character_root {n : ℕ} {t : FusionTable n} {u dual} (h : t.Laws u dual)
+    (d : Fin n → ℂ) (nonzero : d≠0) (dual_eq : ∀ i, d (dual i)=d i)
+    (product : ∀ i j, d i*d j=∑ k,(t i j k:ℂ)*d k) :
+    aeval (∑ i,d i^2) t.codegreeMatrix.charpoly=0 := by
   have sp := PositiveBasis.spectrum_integer_matrix t.codegreeMatrix (∑ i,d i^2)
   have dec : (fun a b : Fin n => Classical.propDecidable (a=b)) =
       (inferInstance : DecidableEq (Fin n)) := Subsingleton.elim _ _
   rw [dec] at sp
-  apply sp.mp
-  apply (mem_spectrum_iff_mulVec_eigen _ _).mpr
-  refine ⟨d,nonzero,?_⟩
-  rw [matrix,sum_mulVec]
-  simp only [←mulVec_mulVec,eigen,mulVec_smul,dual_eq,smul_smul,←pow_two,←Finset.sum_smul]
+  exact sp.mp ((mem_spectrum_iff_mulVec_eigen _ _).mpr ⟨d,nonzero,h.character_eigen d dual_eq product⟩)
 
 end CatLib.FusionTable
