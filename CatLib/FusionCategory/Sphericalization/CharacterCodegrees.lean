@@ -94,7 +94,8 @@ theorem intrinsicDimension_div_signedCodegree
   let := Fintype.ofEquiv (Bool × SimpleClass C) (simpleClasses C)
   exact intrinsicDimension_div_codegree s (signedCodegree_lift d hu prod)
 
-private theorem dNumber_of_codegree_lift [Fintype (SimpleClass (Cover C))]
+/-- Cancellation of the doubled codegree for an integral sector value. -/
+theorem dNumber_of_codegree_lift [Fintype (SimpleClass (Cover C))]
     {h : ℂ} (int : IsIntegral ℤ h)
     (lift : ∃ ρ : GrothendieckRing (Cover C) →+* ℂ, dualCodegree ρ = 2*h) :
     IsDNumber h := by

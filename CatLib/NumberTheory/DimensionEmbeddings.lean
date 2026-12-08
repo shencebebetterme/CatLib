@@ -1,6 +1,6 @@
 module
 
-public import CatLib.Classification.RankThree.Codegrees.CodegreeGalois
+public import CatLib.NumberTheory.ComplexEmbeddings
 public import Mathlib.FieldTheory.SeparableDegree
 public import Mathlib.Algebra.Algebra.Hom.Rat
 
@@ -37,7 +37,7 @@ theorem separating_complex_automorphisms {ι : Type*} [Fintype ι] [Nonempty ι]
   let σ : ι ≃ (B →ₐ[ℚ] A) := (Fintype.equivOfCardEq card).symm
   let g (i : ι) := (σ i).liftNormal A
   let γ (i : ι) := AlgEquiv.ofBijective (g i) ((g i).normal_bijective ℚ A A)
-  choose f hf using fun i => RankThree.extend_algebraicNumbers_aut (γ i).toRingEquiv
+  choose f hf using fun i => extend_algebraicNumbers_aut (γ i).toRingEquiv
   let τ (i : ι) := (f i).toRatAlgEquiv
   refine ⟨τ,?_⟩
   intro i j row
@@ -77,7 +77,7 @@ theorem complex_aut_negating_quadratic (L : IntermediateField ℚ ℂ) [FiniteDi
   rw [InfiniteGalois.mem_range_algebraMap_iff_fixed] at ht
   push Not at ht
   obtain ⟨f,hf⟩ := ht
-  obtain ⟨g,hg⟩ := RankThree.extend_algebraicNumbers_aut f.toRingEquiv
+  obtain ⟨g,hg⟩ := extend_algebraicNumbers_aut f.toRingEquiv
   let γ := g.toRatAlgEquiv
   refine ⟨γ,fun x hx => ?_,?_⟩
   · let y : A := ⟨x,sub hx⟩
