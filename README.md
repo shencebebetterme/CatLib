@@ -15,7 +15,7 @@ The book indexes import chapters in printed order. Open a chapter at its numbere
 
 ## Use a mathematical result
 
-`import CatLib` opens the [complete library](CatLib.lean). Individual subject modules give narrower imports.
+`import CatLib` opens the [complete library](CatLib.lean). Individual subject modules give narrower imports. The [arbitrary-rank fusion category guide](docs/fusion-category-foundations.md) follows the results of Dong–Palcoux–Plessis and records the hypotheses of the modular and conductor estimates.
 
 | Working with | Start here |
 | --- | --- |

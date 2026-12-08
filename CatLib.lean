@@ -27,6 +27,16 @@ public import CatLib.FusionCategory.Dimension.FrobeniusPerron
 public import CatLib.FusionCategory.Dimension.PseudoUnitary
 public import CatLib.FusionCategory.Dimension.GaloisConjugate
 public import CatLib.FusionCategory.Dimension.Casimir
+public import CatLib.FusionCategory.Center.RestrictionGram
+public import CatLib.FusionCategory.Center.InductionMonodromyTrace
+public import CatLib.FusionCategory.Indicators.GeneralizedWindingTrace
+public import CatLib.FusionCategory.Center.DoubleIndicatorKernel
+public import CatLib.FusionCategory.Center.ModularLevel
+public import CatLib.FusionCategory.Center.CyclotomicDiagonals
+public import CatLib.FusionCategory.Center.WindingOneTwistSymmetry
+public import CatLib.FusionCategory.Center.CongruenceTheorem
+public import CatLib.FusionCategory.Center.ProjectiveCongruence
+public import CatLib.FusionCategory.Center.PrimePowerCongruence
 public import CatLib.FusionCategory.Center.Induction
 public import CatLib.FusionCategory.FusionCategoryIntegrality
 public import CatLib.FusionCategory.FusionTensorPowers
@@ -38,8 +48,23 @@ public import CatLib.FusionCategory.Indicators.TwistLevelField
 public import CatLib.FusionCategory.Indicators.PolynomialInduction
 public import CatLib.FusionCategory.Indicators.FourthIndicatorBound
 public import CatLib.FusionCategory.Indicators.InvertibleIndicator
+public import CatLib.FusionCategory.Indicators.CodegreeConcentration
+public import CatLib.FusionCategory.Indicators.GlobalCodegreeMoments
+public import CatLib.FusionCategory.Indicators.LocalInductionBounds
+public import CatLib.FusionCategory.Indicators.AllOrderMomentBound
+public import CatLib.FusionCategory.Indicators.CodegreeAtomBound
+public import CatLib.FusionCategory.Indicators.InvolutionMass
+public import CatLib.FusionCategory.Indicators.NonunitTraceComplement
 
 -- Based rings and Frobenius–Perron dimension
+public import CatLib.FusionRing.PrincipalQuotientBaseChange
+public import CatLib.FusionRing.SignedQuotientBasis
+public import CatLib.FusionRing.CharacterColumns
+public import CatLib.FusionRing.CharacterMoments
+public import CatLib.FusionRing.Dimension.CharacterConcentration
+public import CatLib.FusionRing.Table.MultiplicityBounds
+public import CatLib.FusionRing.Table.CasimirSpectrum
+public import CatLib.FusionRing.Table.CharacterConcentration
 public import CatLib.FusionRing.CharacterOrthogonality
 public import CatLib.FusionRing.Dimension.FPDimFunctoriality
 public import CatLib.FusionRing.Dimension.PositiveModulePerron
@@ -55,6 +80,20 @@ public import CatLib.FusionRing.Table.Subrings
 -- Intrinsic global dimensions and sphericality obstructions
 public import CatLib.FusionCategory.Sphericalization.DimensionPairSearch
 public import CatLib.FusionCategory.Sphericalization.CenterCyclotomicAction
+public import CatLib.FusionCategory.Sphericalization.ComplexSignQuotient
+public import CatLib.FusionCategory.Sphericalization.IntrinsicGaloisComparison
+public import CatLib.FusionCategory.Sphericalization.SignedGaloisField
+public import CatLib.FusionCategory.Sphericalization.BalancedSignSector
+public import CatLib.FusionCategory.Sphericalization.CyclotomicCodegreeTest
+public import CatLib.FusionCategory.Sphericalization.Saturation
+public import CatLib.FusionCategory.Sphericalization.AbelianDimensionField
+public import CatLib.FusionCategory.Sphericalization.RepresentationCodegrees
+public import CatLib.FusionCategory.Sphericalization.QuadraticFourierBounds
+public import CatLib.FusionCategory.Sphericalization.PerronTwistAtoms
+public import CatLib.FusionCategory.Sphericalization.FullDegreeTwistMeasure
+public import CatLib.FusionCategory.Sphericalization.CenterActionOfTwistSymmetry
+public import CatLib.FusionCategory.Sphericalization.IntrinsicConductorBounds
+public import CatLib.FusionCategory.Sphericalization.DimensionFieldConductor
 
 -- Hopf algebras and quantum groups
 public import CatLib.HopfAlgebra.AntipodeComultiplication
@@ -78,6 +117,7 @@ public import CatLib.LieTheory.RootSystem.Classical
 public import CatLib.LieTheory.Semisimple
 
 -- Linear algebra
+public import CatLib.LinearAlgebra.MomentNumerator
 public import CatLib.LinearAlgebra.CliffordPairing
 public import CatLib.LinearAlgebra.PositiveTraceDecomposition
 public import CatLib.LinearAlgebra.TateLattices
@@ -108,6 +148,7 @@ public import CatLib.Models.RankTwo.Realizations
 
 -- Modular data
 public import CatLib.Modular.HopfLink
+public import CatLib.Modular.SignedFourierBounds
 public import CatLib.Modular.SlTwo.LevelTwo
 public import CatLib.Modular.Verlinde
 
@@ -117,6 +158,10 @@ public import CatLib.ModularFunctor.SurfaceInvariants
 
 -- Number theory
 public import CatLib.NumberTheory.DNumberQuotientNorm
+public import CatLib.NumberTheory.QuarticFourier
+public import CatLib.NumberTheory.ReciprocalField
+public import CatLib.NumberTheory.PeriodicTwistMoments
+public import CatLib.NumberTheory.ShortFejerBounds
 public import CatLib.NumberTheory.TotalPositivity
 
 -- Representations and characters
