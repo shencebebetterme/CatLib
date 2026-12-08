@@ -1,7 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Sphericalization.BalancedSignSector
-public import CatLib.FusionCategory.Center.NegativeInvolutionTwist
+public import CatLib.FusionCategory.Center.NegativeInvolutionRows
 public import CatLib.FusionCategory.Center.InductionProjectionFormula
 
 /-! # The canonical central sign in the balanced sphericalization -/
@@ -112,6 +112,11 @@ theorem centralSign_twist :
     ((-1 : ℂ) • 𝟙 (𝟙_ C)) ≫ (p.iso.hom.app U.1).1
   rw [Linear.smul_comp, Category.id_comp, ← dr]
   exact comp.trans (by rw [dr]; rfl)
+
+/-- The central involution furnishing the ordinary and signed modular rows
+for arbitrary duality on simples. -/
+def negativeCentralInvolution : NegativeCentralInvolution (coverPivotal C) :=
+  ⟨centralSign C,centralSign_square C,signObject_dimension C,centralSign_twist C⟩
 
 open InducedUnit CharacterProjector
 
