@@ -2,7 +2,8 @@ module
 
 public import CatLib.FusionCategory.Sphericalization.CodegreeQuotient
 public import CatLib.FusionCategory.Dimension.GaloisDimension
-public import CatLib.Classification.RankThree.SphericalCover.SignedField
+public import CatLib.FusionCategory.Dimension.PositiveCharacter
+public import CatLib.NumberTheory.FiniteProductSpan
 
 /-! # The field of dimensions of the positive lifts in the spherical cover -/
 
@@ -43,7 +44,7 @@ theorem signedDimensionField_finite :
       Module.finrank ℚ (signedDimensionField sd) ≤ Fintype.card (SimpleClass C) := by
   let a := positiveLiftDimension sd
   let V := Submodule.span ℚ (Set.range a)
-  apply RankThree.adjoin_finite_of_products a ⟨_,positiveLiftDimension_unit sd⟩
+  apply CatLib.adjoin_finite_of_products ℚ a (Submodule.subset_span ⟨_,positiveLiftDimension_unit sd⟩)
   intro i j
   rw [show a i * a j = _ from positiveLiftDimension_mul sd i j]
   apply V.sum_mem

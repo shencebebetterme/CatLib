@@ -3,8 +3,7 @@ module
 public import CatLib.TensorCategory.Basic
 
 public import CatLib.Classification.RankThree.SphericalCover.SignedCharacter
-public import Mathlib.FieldTheory.IntermediateField.Algebraic
-public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import CatLib.NumberTheory.FiniteProductSpan
 
 /-! # Degree of the field of signed dimensions -/
 
@@ -22,34 +21,8 @@ span generates a field of degree at most the length of the list. -/
 theorem adjoin_finite_of_products {Ω ι : Type*} [Field Ω] [CharZero Ω] [Fintype ι]
     (a : ι → Ω) (unit : 1 ∈ Set.range a)
     (mul : ∀ i j, a i * a j ∈ Submodule.span ℚ (Set.range a)) :
-    FiniteDimensional ℚ (adjoin ℚ (Set.range a)) ∧ Module.finrank ℚ (adjoin ℚ (Set.range a)) ≤ Fintype.card ι := by
-  classical
-  let V := Submodule.span ℚ (Set.range a)
-  have one : (1 : Ω) ∈ V := Submodule.subset_span unit
-  have closed {x y : Ω} (hx : x ∈ V) (hy : y ∈ V) : x*y ∈ V := by
-    induction hx, hy using Submodule.span_induction₂ with
-    | mem_mem _ _ hi hj => obtain ⟨i,rfl⟩ := hi; obtain ⟨j,rfl⟩ := hj; exact mul i j
-    | zero_left => simp
-    | zero_right => simp
-    | add_left _ _ _ _ _ _ hx hy => simpa only [add_mul] using V.add_mem hx hy
-    | add_right _ _ _ _ _ _ hx hy => simpa only [mul_add] using V.add_mem hx hy
-    | smul_left r _ _ _ _ h => simpa only [smul_mul_assoc] using V.smul_mem r h
-    | smul_right r _ _ _ _ h => simpa only [mul_smul_comm] using V.smul_mem r h
-  let A : Subalgebra ℚ Ω := {
-    carrier := V
-    add_mem' := V.add_mem
-    zero_mem' := V.zero_mem
-    one_mem' := one
-    mul_mem' := closed
-    algebraMap_mem' := fun r => by simpa [Algebra.smul_def] using V.smul_mem r one }
-  let : FiniteDimensional ℚ V := FiniteDimensional.span_of_finite ℚ (Set.finite_range a)
-  let : FiniteDimensional ℚ A := inferInstanceAs (FiniteDimensional ℚ V)
-  let K := Algebra.IsAlgebraic.toIntermediateField A
-  let : FiniteDimensional ℚ K := inferInstanceAs (FiniteDimensional ℚ A)
-  have le : adjoin ℚ (Set.range a) ≤ K := adjoin_le_iff.mpr (fun _ hx => Submodule.subset_span hx)
-  let : FiniteDimensional ℚ (adjoin ℚ (Set.range a)) :=
-    FiniteDimensional.of_injective (IntermediateField.inclusion le).toLinearMap (IntermediateField.inclusion le).injective
-  exact ⟨inferInstance, (IntermediateField.finrank_le_of_le_right le).trans (finrank_range_le_card a)⟩
+    FiniteDimensional ℚ (adjoin ℚ (Set.range a)) ∧ Module.finrank ℚ (adjoin ℚ (Set.range a)) ≤ Fintype.card ι :=
+  CatLib.adjoin_finite_of_products ℚ a (Submodule.subset_span unit) mul
 
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
   (sd : SelfDualSimples C) (e : Fin 3 ≃ SimpleClass C) (hu : e 0 = fusionUnitClass ℂ)

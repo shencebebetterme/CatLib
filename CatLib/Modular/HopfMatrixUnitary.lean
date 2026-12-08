@@ -2,7 +2,7 @@ module
 
 public import CatLib.Modular.FlatSpectrum
 public import CatLib.FusionRing.CharacterCompleteness
-public import CatLib.FusionRing.CharacterOrthogonality
+public import CatLib.FusionRing.CharacterColumns
 
 /-! # Unitarity of Hopf-link matrices from balancing and the Gauss sum -/
 @[expose] public section
@@ -11,43 +11,6 @@ namespace CatLib.BasedRingData
 open Matrix
 open scoped Classical ComplexConjugate
 variable {I A : Type*} [Fintype I] [DecidableEq I] [Ring A]
-
-/-- The regular character matrix, normalized by the square roots of its
-formal codegrees, is unitary. -/
-private theorem normalizedCharacters (B : BasedRingData I A) (χ : I → A →+* ℂ)
-    (distinct : Function.Injective χ) (dual : ∀ a i,χ a (B.basis (B.dual i))=star (χ a (B.basis i)))
-    (e : I) (one : B.basis e=1) :
-    ∃ w : I → ℝ, (∀ i,0<w i) ∧
-      let U := Matrix.of (fun i j => (w i:ℂ)*χ i (B.basis j))
-      Uᴴ*U=1 := by
-  let n (a : I) := ∑ i,‖χ a (B.basis i)‖^2
-  have pos (a) : 0<n a := Finset.sum_pos' (fun i _ => sq_nonneg _)
-    ⟨e,Finset.mem_univ _,by simp [one]⟩
-  let w (a) := (Real.sqrt (n a))⁻¹
-  have wp a : 0<w a := inv_pos.mpr (Real.sqrt_pos.mpr (pos a))
-  refine ⟨w,wp,?_⟩
-  intro U
-  apply mul_eq_one_comm.mp
-  ext a b
-  have product : (U*Uᴴ) a b=((w a*w b:ℝ):ℂ)*∑ i,χ a (B.basis i)*star (χ b (B.basis i)) := by
-    rw [Matrix.mul_apply,Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [U,Matrix.of_apply,Matrix.conjTranspose_apply,star_mul,Complex.ofReal_mul,
-      Complex.star_def,Complex.conj_ofReal]
-    ring
-  rw [product]
-  by_cases eq : a=b
-  · subst b
-    have s : (∑ i,χ a (B.basis i)*star (χ a (B.basis i)))=(n a:ℂ) := by
-      simp only [n,Complex.ofReal_sum,←Complex.normSq_eq_norm_sq,Complex.normSq_eq_conj_mul_self,Complex.star_def]
-      exact Finset.sum_congr rfl fun i _ => mul_comm ..
-    rw [s,Matrix.one_apply_eq]
-    exact_mod_cast (show w a*w a*n a=1 by
-      unfold w
-      rw [←mul_inv,←pow_two,Real.sq_sqrt (pos a).le,inv_mul_cancel₀ (pos a).ne'])
-  · have z := B.character_orthogonality (χ a) (χ b) (distinct.ne eq)
-    simp_rw [dual] at z
-    rw [z,mul_zero,Matrix.one_apply_ne eq]
 
 /-- For a commutative based ring with a full family of complex characters,
 balancing and the flat Hopf-character Gauss sums imply unitarity. Here g
@@ -64,7 +27,10 @@ theorem hopfMatrix_unitary (B : BasedRingData I A) (χ : I → A →+* ℂ)
     (eigen : ∀ i,(∑ j,ρ i (B.basis j)*(θ j*d j))=g/θ i)
     (mass : ∑ i,‖d i‖^2=‖g‖^2) : Sᴴ*S=((‖g‖^2:ℝ):ℂ) • (1:Matrix I I ℂ) := by
   classical
-  obtain ⟨w,wp,hU⟩ := normalizedCharacters B χ distinct dual e one
+  let w (a : I) := (Real.sqrt (∑ i, ‖χ a (B.basis i)‖^2))⁻¹
+  have wp (a : I) : 0 < w a := inv_pos.mpr (Real.sqrt_pos.mpr
+    (Finset.sum_pos' (fun _ _ => sq_nonneg _) ⟨e,Finset.mem_univ _,by simp [one]⟩))
+  have hU := B.normalizedCharacterMatrix_unitary χ distinct dual e one
   let U := Matrix.of (fun i j => (w i:ℂ)*χ i (B.basis j))
   let h (i : I) := Classical.choose (characters_exhaustive B.basis χ distinct rfl (ρ i))
   have represents i : χ (h i)=ρ i := Classical.choose_spec (characters_exhaustive B.basis χ distinct rfl (ρ i))

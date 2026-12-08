@@ -3,7 +3,8 @@ module
 public import CatLib.FusionCategory.Dimension.SphericalPerron
 public import CatLib.FusionRing.Table.CodegreeMatrix
 public import CatLib.FusionCategory.FusionCategoryIntegrality
-public import CatLib.Classification.RankThree.SphericalCover.SignedField
+public import CatLib.NumberTheory.FiniteProductSpan
+public import CatLib.FusionCategory.Sphericalization.SelfDual
 
 /-! # The full-degree Frobenius–Perron field -/
 
@@ -41,7 +42,7 @@ theorem simplePerronField_bounds :
       (Submodule.subset_span (Set.mem_range_self k) : d k ∈ V)
   let a : Set.range d → ℂ := Subtype.val
   have range_eq : Set.range a = Set.range d := Subtype.range_coe
-  have bnd := RankThree.adjoin_finite_of_products a (by rw [range_eq]; exact ⟨_, unit⟩) (by
+  have bnd := CatLib.adjoin_finite_of_products ℚ a (Submodule.subset_span (by rw [range_eq]; exact ⟨_, unit⟩)) (by
     rintro ⟨_, i, rfl⟩ ⟨_, j, rfl⟩
     rw [range_eq]; exact mul i j)
   rw [range_eq] at bnd

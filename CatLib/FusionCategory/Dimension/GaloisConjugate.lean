@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.Dimension.PseudoUnitary
 public import CatLib.TensorCategory.Semisimple.FusionConstructors
+public import CatLib.TensorCategory.Pivotal.SimpleDimension
 
 /-! # Galois conjugation of a fusion category
 
@@ -113,5 +114,19 @@ theorem pseudoUnitary_conjugate_of_dimension {D : Type*} [Category* D] [FusionCa
     IsPseudoUnitary D := by
   exact ⟨e,(conjugate_categoricalDim σ.toRingEquiv e).trans (attains.trans
     (congrArg ((↑) : ℝ → ℂ) (conjugate_globalFPDim (C:=D) σ.toRingEquiv)).symm)⟩
+
+/-- For a fixed field automorphism, pseudo-unitarity of the conjugate is
+equivalent to its sending the intrinsic dimension to the Perron dimension. -/
+theorem pseudoUnitary_conjugate_iff_dimension {D : Type*} [Category* D] [FusionCategory ℂ D]
+    (σ : ℂ ≃ₐ[ℚ] ℂ) (e : ∀ i : SimpleClass D, i.rep ≅ (doubleDual D).obj i.rep) :
+    (letI := FusionCategory.conjugate (C := D) σ.toRingEquiv
+     IsPseudoUnitary D) ↔ σ (categoricalDimOfIso ℂ e) = (fusionGlobalFPDim (C:=D) ℂ : ℂ) := by
+  refine ⟨?_, pseudoUnitary_conjugate_of_dimension σ e⟩
+  have dim := conjugate_categoricalDim σ.toRingEquiv e
+  have fp := conjugate_globalFPDim (C:=D) σ.toRingEquiv
+  letI := FusionCategory.conjugate (C:=D) σ.toRingEquiv
+  rintro ⟨e',h⟩
+  exact dim.symm.trans ((FusionCenter.categoricalDimOfIso_independent ℂ e e').trans
+    (h.trans (congrArg ((↑) : ℝ → ℂ) fp)))
 
 end CatLib
