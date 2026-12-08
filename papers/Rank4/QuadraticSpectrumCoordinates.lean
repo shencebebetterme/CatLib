@@ -81,6 +81,48 @@ theorem signed_complement_orbit (hu : e 0=fusionUnitClass ℂ) (gap : StrictPerr
     exact S.rational_complements_excluded_of_strict sd e hu gap deg ⟨⟨q,hq⟩,⟨t-q,by push_cast;linarith only [ht,hq]⟩⟩
   exact ⟨irr,S.complement_conjugate_of_spectrum sd e hu true irr⟩
 
+/-- The positive ordinary row and its conjugate are orthogonal. All
+coordinates of the positive row are integral, and its square mass is the
+global Frobenius–Perron dimension. -/
+theorem perron_row_data (hu : e 0=fusionUnitClass ℂ)
+    (deg : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=2) :
+    let d (i : Fin 4) : ℂ := fusionFPDim ℂ (e i).rep
+    (∀ i,IsIntegral ℤ (d i)) ∧ d 0=1 ∧ ∑ i,d i^2=(fusionGlobalFPDim (C:=C) ℂ:ℂ) ∧
+      ∑ i,d i*S.τ (d i)=0 := by
+  intro ordinary
+  let τ := S.τ
+  let D := (fusionGlobalFPDim (C:=C) ℂ:ℂ)
+  let Q := Parameters.read (ordinaryTensor e)
+  have ot : Q.tensor=ordinaryTensor e := read_ordinaryTensor sd e hu
+  obtain ⟨fc,_,ord,_⟩ := spectrum_conjugates S hu deg
+  have move : τ D≠D := by
+    change S.τ (fusionGlobalFPDim (C:=C) ℂ:ℂ)≠(fusionGlobalFPDim (C:=C) ℂ:ℂ)
+    rw [←S.fp,fc];exact_mod_cast ord.ne
+  have cf : Q.IsCharacter ordinary := by
+    constructor
+    · have eq := fusionObjectClass_iso ℂ (fusionUnitClassRepIso (C:=C) ℂ)
+      simp only [ordinary,hu]
+      rw [fusionFPDim_eq_basedRing,eq,←fusionFPDim_eq_basedRing,fusionFPDim_unit]
+      norm_num
+    · intro i j
+      rw [ot]
+      have h := (fusionFPDim_simple_character (C:=C)).2 (e i) (e j)
+      rw [←e.sum_comp] at h
+      simp only [ordinary,ordinaryTensor,categoryTable,Int.cast_natCast]
+      exact_mod_cast h
+  have den : ∑ i,ordinary i^2=D := by
+    have h : fusionGlobalFPDim (C:=C) ℂ=∑ j : SimpleClass C,fusionFPDim ℂ j.rep^2 := by
+      unfold fusionGlobalFPDim;congr 1;ext;simp
+    simp [ordinary,D,h,←e.sum_comp]
+  have df : ordinary≠τ ∘ ordinary := by
+    intro fixed
+    apply move
+    rw [←den,map_sum]
+    exact Finset.sum_congr rfl fun i _ => by rw [map_pow];exact congrArg (·^2) (congrFun fixed i).symm
+  have ch' : Q.IsCharacter (τ ∘ ordinary) := ⟨by simp [cf.1],fun i j => by simpa using congrArg τ (cf.2 i j)⟩
+  exact ⟨cf.integral,cf.1,den,symmetric_table_characters_orthogonal (fun i j k => (Q.tensor i j k:ℂ))
+    (fun i j k => by fin_cases i <;> fin_cases j <;> fin_cases k <;> rfl) cf.2 ch'.2 df⟩
+
 /-- Orthogonality of the positive ordinary row and of the signed dimension
 row with their conjugates gives discriminant divisibility for both traces. -/
 theorem dimension_trace_divisibility (hu : e 0=fusionUnitClass ℂ)
@@ -102,29 +144,13 @@ theorem dimension_trace_divisibility (hu : e 0=fusionUnitClass ℂ)
   let signed (i : Fin 4) := positiveLiftDimension sd (e i)
   let ordinary (i : Fin 4) : ℂ := fusionFPDim ℂ (e i).rep
   let P := Parameters.read (signedTensor sd e)
-  let Q := Parameters.read (ordinaryTensor e)
   have st : P.tensor=signedTensor sd e := read_signedTensor sd e hu
-  have ot : Q.tensor=ordinaryTensor e := read_ordinaryTensor sd e hu
   have cs : P.IsCharacter signed := ⟨by simp [signed,hu,positiveLiftDimension_unit],fun i j => by
     rw [st];exact (positiveLiftDimension_mul sd (e i) (e j)).trans (e.sum_comp _).symm⟩
-  have cf : Q.IsCharacter ordinary := by
-    constructor
-    · have eq := fusionObjectClass_iso ℂ (fusionUnitClassRepIso (C:=C) ℂ)
-      simp only [ordinary,hu]
-      rw [fusionFPDim_eq_basedRing,eq,←fusionFPDim_eq_basedRing,fusionFPDim_unit]
-      norm_num
-    · intro i j
-      rw [ot]
-      have h := (fusionFPDim_simple_character (C:=C)).2 (e i) (e j)
-      rw [←e.sum_comp] at h
-      simp only [ordinary,ordinaryTensor,categoryTable,Int.cast_natCast]
-      exact_mod_cast h
   have sm (i) : signed i∈K := subset_adjoin ℚ _ ⟨e i,rfl⟩
   have fm (i) : ordinary i∈K := field (e i)
-  have den : ∑ i,ordinary i^2=D := by
-    have h : fusionGlobalFPDim (C:=C) ℂ=∑ j : SimpleClass C,fusionFPDim ℂ j.rep^2 := by
-      unfold fusionGlobalFPDim;congr 1;ext;simp
-    simp [ordinary,D,h,←e.sum_comp]
+  obtain ⟨oi,_,den,orthF⟩ := perron_row_data S hu deg
+  change ∑ i,ordinary i^2=D at den
   have en : ∑ i,signed i^2=E := e.sum_comp (fun j => (positiveLiftDimension sd j)^2)
   have ds : signed≠τ ∘ signed := by
     intro fixed
@@ -135,11 +161,6 @@ theorem dimension_trace_divisibility (hu : e 0=fusionUnitClass ℂ)
       obtain ⟨i,rfl⟩ := e.surjective i
       exact sub_eq_zero.mpr (congrFun fixed i).symm
     exact move (sub_eq_zero.mp (show τ D-D=0 from incl (perron_mem_signedDimensionField sd)))
-  have df : ordinary≠τ ∘ ordinary := by
-    intro fixed
-    apply move
-    rw [←den,map_sum]
-    exact Finset.sum_congr rfl fun i _ => by rw [map_pow];exact congrArg (·^2) (congrFun fixed i).symm
   have orth {R : Parameters} {v : Fin 4 → ℂ} (ch : R.IsCharacter v) (ne : v≠τ ∘ v) :
       ∑ i,v i*τ (v i)=0 := by
     have ch' : R.IsCharacter (τ ∘ v) := ⟨by simp [ch.1],fun i j => by simpa using congrArg τ (ch.2 i j)⟩
@@ -156,7 +177,7 @@ theorem dimension_trace_divisibility (hu : e 0=fusionUnitClass ℂ)
     simp only [←map_pow,←map_sum,en]
     calc (a:ℂ)=(S.g 0:ℂ)+(S.g 1:ℂ) := by exact_mod_cast gtrace
          _=_ := by rw [←gc,er];exact sc
-  · apply trace_dvd_of_conjugate_rows S.pair sf large rm anti ordinary fm cf.integral (orth cf df)
+  · apply trace_dvd_of_conjugate_rows S.pair sf large rm anti ordinary fm oi orthF
     simp only [←map_pow,←map_sum,den]
     rw [show D=(S.f 0:ℂ) by rw [S.fp],fc]
     exact_mod_cast ftrace
