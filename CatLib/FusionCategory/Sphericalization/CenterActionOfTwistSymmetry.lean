@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.Sphericalization.CenterCyclotomicAction
 public import CatLib.FusionCategory.Center.CyclotomicDiagonals
+public import CatLib.FusionCategory.Center.CongruenceTheorem
 
 /-! # Constructing the cyclotomic action from squared-twist covariance -/
 
@@ -48,5 +49,11 @@ def CenterCyclotomicAction.ofCongruenceKernel [NeZero (ribbonTwistLevel r)]
   CenterCyclotomicAction.ofTwistSymmetry sd
     (centerCongruenceMatricesOfKernel p (coverPivotal_spherical sd) r (centerBraidingTwist_induced p) kernel)
     covariance
+
+/-- The actual cyclotomic action of the spherical cover at its ribbon twist level. -/
+def CenterCyclotomicAction.canonical :
+    CenterCyclotomicAction sd (ribbonTwistLevel r) :=
+  CenterCyclotomicAction.ofCongruenceMatrices sd
+    (centerCongruenceMatrices p (coverPivotal_spherical sd) r (centerBraidingTwist_induced p))
 
 end CatLib.SelfDualSphericalization

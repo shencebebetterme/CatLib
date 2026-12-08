@@ -13,6 +13,27 @@ open Matrix Polynomial
 open scoped Classical Matrix
 variable {n : ℕ} {t : FusionTable n} {u : Fin n} {dual : Fin n → Fin n}
 
+/-- A one-dimensional character of a fusion ring of rank at least two
+has squared norm strictly greater than one. Some nonunit basis element has
+nonzero character value, since the unit occurs in X* ⊗ X. -/
+theorem Laws.one_lt_character_norm_sq (h : t.Laws u dual) (other : ∃ i, i ≠ u)
+    (χ : h.regularAlgebra →+* ℂ) : 1 < ∑ i, ‖χ (h.basis i)‖^2 := by
+  have nonzero : ∃ j, j ≠ u ∧ χ (h.basis j) ≠ 0 := by
+    by_contra! vanish
+    obtain ⟨i,hi⟩ := other
+    have product := congrArg χ (h.basis_mul (dual i) i)
+    rw [map_mul,vanish i hi,mul_zero,map_sum,Finset.sum_eq_single u] at product
+    · simp [h.coeff_unit,h.dual_involutive,h.basis_unit] at product
+    · intro j _ hj
+      simp [vanish j hj]
+    · simp
+  obtain ⟨j,ne,nz⟩ := nonzero
+  have pos : 0 < ∑ i ∈ Finset.univ.erase u, ‖χ (h.basis i)‖^2 :=
+    Finset.sum_pos' (fun _ _ => sq_nonneg _)
+      ⟨j,Finset.mem_erase.mpr ⟨ne,Finset.mem_univ _⟩,sq_pos_of_pos (norm_pos_iff.mpr nz)⟩
+  rw [←Finset.sum_erase_add _ _ (Finset.mem_univ u)]
+  simpa [h.basis_unit] using pos
+
 /-- A fusion matrix is normal whenever this label commutes with its dual.
 This is automatic for every label of a commutative fusion ring. -/
 theorem Laws.regular_isStarNormal (h : t.Laws u dual) (i : Fin n)
@@ -40,7 +61,7 @@ theorem Laws.codegreeMatrix_charpoly (h : t.Laws u dual)
     have mult (j k) : H a j * H a k = ∑ l, (t j k l : ℂ) * H a l := by
       change χ a (h.basis j) * χ a (h.basis k) = _
       rw [←map_mul,h.basis_mul,map_sum]
-      simp [H,map_zsmul,zsmul_eq_mul]
+      simp [H,zsmul_eq_mul]
     have vec := congrFun (h.character_eigen_dual (H a) mult) i
     change (∑ j, A i j * H a j) = H a i * f a
     exact vec.trans (mul_comm ..)

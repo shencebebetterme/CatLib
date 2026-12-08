@@ -30,6 +30,9 @@ theorem ribbonTwistLevel_pos : 0 < ribbonTwistLevel r := by
   apply Finset.lcm_ne_zero_iff.mpr
   exact fun i _ => (twistScalar_isOfFinOrder ℂ r i (Vafa.simpleTwist_isOfFinOrder ℂ r i)).orderOf_pos.ne'
 
+instance ribbonTwistLevel_neZero : NeZero (ribbonTwistLevel r) :=
+  ⟨(ribbonTwistLevel_pos r).ne'⟩
+
 /-- The twist level divides precisely the simultaneous periods. -/
 theorem ribbonTwistLevel_dvd_iff (n : ℕ) :
     ribbonTwistLevel r ∣ n ↔ ∀ i, twistScalar ℂ r i ^ n = 1 := by

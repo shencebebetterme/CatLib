@@ -45,6 +45,19 @@ theorem Laws.coefficient_le_fpDim (h : t.Laws u dual) (i j k : Fin n) :
   have bound := single.trans (h.fusion_row_norm_le i j)
   nlinarith only [bound, t.fpDim_nonneg i, Nat.cast_nonneg (α := ℝ) (t i j k)]
 
+/-- Each of the three simple labels bounds the multiplicity of its fusion
+triangle by its Frobenius–Perron dimension, including in noncommutative tables. -/
+theorem Laws.coefficient_le_min_fpDim (h : t.Laws u dual) (i j k : Fin n) :
+    (t i j k : ℝ) ≤ min (t.fpDim i) (min (t.fpDim j) (t.fpDim k)) := by
+  have second (a b c : Fin n) : (t a b c : ℝ) ≤ t.fpDim b := by
+    rw [h.dual_mul a b c,←h.fpDim_dual b]
+    exact h.coefficient_le_fpDim _ _ _
+  have cy := h.coeff_cyclic i j (dual k)
+  rw [h.dual_involutive] at cy
+  refine le_min (h.coefficient_le_fpDim ..) (le_min (second ..) ?_)
+  rw [cy,←h.fpDim_dual k]
+  exact second ..
+
 /-- Diagonal entries of the ordinary Casimir are at most the global FP dimension. -/
 theorem Laws.casimir_diagonal_le (h : t.Laws u dual) (j : Fin n) :
     ∑ i, ∑ k, (t i j k : ℝ)^2 ≤ t.globalFPDim :=

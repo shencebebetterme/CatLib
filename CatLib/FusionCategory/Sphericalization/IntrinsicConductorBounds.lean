@@ -3,7 +3,7 @@ module
 public import CatLib.FusionCategory.Sphericalization.BalancedCentralSign
 public import CatLib.FusionCategory.Sphericalization.SignedGaloisField
 public import CatLib.FusionCategory.Center.SignedConductorBounds
-public import CatLib.FusionCategory.Center.ModularDescent
+public import CatLib.FusionCategory.Center.CongruenceTheorem
 
 /-! # Conductor obstructions for the two integral quotients of sphericalization -/
 
@@ -26,10 +26,9 @@ local notation "K" => dimensionField C
 
 /-- Both conductor inequalities for characters of the ordinary Grothendieck
 ring and its signed counterpart. The orbit and its weight are specified on
-the dimension field. At the actual twist level, the principal kernel is the
-only modular representation hypothesis. -/
-theorem quotient_conductor_bounds [NeZero N]
-    (kernel : CenterCongruenceKernel p (coverPivotal_spherical C) r (centerBraidingTwist_induced p))
+the dimension field. Central congruence constructs the finite representation
+at its actual twist level. -/
+theorem quotient_conductor_bounds
     {G O I : Type*} [Fintype G] [Fintype O] [Fintype I]
     (σ : G → ℂ ≃+* ℂ)
     (distinct : Function.Injective (fun g => (σ g).toRatAlgEquiv.toAlgHom.comp (K).val))
@@ -45,7 +44,7 @@ theorem quotient_conductor_bounds [NeZero N]
     let minus := ∑ i, W (signedQuotientCodegree C (ψ i))
     minus + 2*plus ≤ 4*Fintype.card G / ξ.conductor ∧
       minus ≤ Fintype.card G * ((ξ.conductor.gcd 4 : ℝ) / ξ.conductor) := by
-  let M := centerCongruenceMatricesOfKernel p (coverPivotal_spherical C) r (centerBraidingTwist_induced p) kernel
+  let M := centerCongruenceMatrices p (coverPivotal_spherical C) r (centerBraidingTwist_induced p)
   obtain ⟨γ,power,diagonal⟩ := centerCyclotomicDiagonals p (coverPivotal_spherical C) r
     (centerBraidingTwist_induced p) M
   let F := forgetGrothendieckRing C
