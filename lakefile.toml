@@ -1,0 +1,20 @@
+name = "CatLib"
+version = "0.1.0"
+defaultTargets = ["CatLib", "Books", "papers"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "CatLib"
+
+[[lean_lib]]
+name = "Books"
+
+[[lean_lib]]
+name = "papers"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"

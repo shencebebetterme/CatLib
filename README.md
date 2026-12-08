@@ -1,0 +1,101 @@
+# CatLib
+
+`CatLib` is the shared Lean library for tensor categories, Lie theory, modular functors, and low-rank fusion rings in this repository. `Books` and `papers` are readers. Run `lake build` to check all three, or `lake build CatLib` for the library alone.
+
+## Follow a source
+
+The book indexes import chapters in printed order. Open a chapter at its numbered entry, then follow the Lean identifier to Mathlib or to the proof in CatLib. A reader may also record a conjecture or a statement awaiting proof.
+
+| Source | Lean entry point |
+| --- | --- |
+| Etingof, Gelaki, Nikshych and Ostrik, *Tensor Categories* | [Chapter index](Books/Etingof_Tensor_Categories/Etingof_Tensor_Categories.lean) |
+| Bakalov and Kirillov, *Lectures on Tensor Categories and Modular Functors* | [Chapter index](Books/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors.lean) |
+| Kirillov, *An Introduction to Lie Groups and Lie Algebras* | [Chapter index](Books/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras.lean) |
+| Palcoux, *Grothendieck rings of complex fusion categories* | [Rank 2](papers/RankTwo.lean), [rank 3](papers/RankThree.lean), [rank 4](papers/RankFour.lean), [rank 5](papers/RankFive.lean), [rank 6](papers/RankSix.lean). [Proof coverage and source data](papers/README.md) |
+
+## Use a mathematical result
+
+`import CatLib` opens the [complete library](CatLib.lean). Individual subject modules give narrower imports.
+
+| Working with | Start here |
+| --- | --- |
+| Finite abelian and tensor categories | [Finite abelian categories](CatLib/CategoryTheory/Abelian/Finite.lean), [tensor categories](CatLib/TensorCategory/Basic.lean), [duals](CatLib/CategoryTheory/Monoidal/Duality/DualUniqueness.lean) |
+| Fusion rules and dimensions | [Table laws](CatLib/FusionRing/Table/Laws.lean), [positive characters and spectral bounds](CatLib/FusionRing/Table/Spectral.lean), [numbering categorical simples](CatLib/FusionCategory/Grothendieck/NumberedFusionTable.lean) |
+| Central induction, twists and traces | [Induction](CatLib/FusionCategory/Center/Induction.lean), [character transfer](CatLib/FusionCategory/Center/CharacterTransfer.lean), [higher indicators](CatLib/FusionCategory/Indicators/HigherIndicator.lean) |
+| Pivotal structures and sphericalization | [Normalized double-dual lifts](CatLib/TensorCategory/Sphericalization/SphericalCover.lean), [monoidality of the fourth-dual comparison](CatLib/TensorCategory/Sphericalization/FourthDual.lean), [spherical descent for self-dual simples](CatLib/FusionCategory/Sphericalization/Descent.lean) |
+| Modular data and conformal blocks | [Verlinde formula](CatLib/Modular/Verlinde.lean), [Hopf-link conventions](CatLib/Modular/HopfLink.lean), [current coinvariants](CatLib/ConformalBlocks/Coinvariants.lean), [surface blocks](CatLib/ModularFunctor/SurfaceBlocks.lean) |
+| Lie groups, weights and representations | [Lie groups](CatLib/LieTheory/LieGroups.lean), [Weyl chambers](CatLib/LieTheory/RootSystem/Chambers.lean), [Verma modules](CatLib/LieTheory/HighestWeight/VermaModule.lean), [unitary representations](CatLib/RepresentationTheory/Unitary.lean) |
+
+### Choose category hypotheses
+
+Start with `[Category C] [FusionCategory k C]` for a fusion category over a field. This supplies Mathlib's abelian, linear, monoidal and rigid structures, along with finite semisimplicity and the scalar endomorphisms of the unit. The two paths through the following diagram select the same tensor product, duals and scalar action by definitional equality. Arrows point from an assumption to the structure it supplies.
+
+```mermaid
+flowchart TD
+    PointedFusionCategory --> PointedTensorCategory --> TensorCategory
+    PointedFusionCategory --> FusionCategory
+    SymmetricFusionCategory --> BraidedFusionCategory
+    UnitaryRibbonFusionCategory --> PseudoUnitaryFusionCategory --> FusionCategory
+    FusionCategory --> MultifusionCategory --> FiniteMultitensorCategory
+    FusionCategory --> FiniteTensorCategory --> FiniteMultitensorCategory
+    FiniteTensorCategory --> TensorCategory
+    FiniteMultitensorCategory --> MultitensorCategory
+    TensorCategory --> MultitensorCategory
+    UMTC --> ModularFusionCategory --> PremodularCategory
+    UMTC --> UnitaryRibbonFusionCategory --> UFC --> FusionCategory
+    UnitaryRibbonFusionCategory --> UnitaryBraidedFusionCategory --> BraidedFusionCategory
+    UnitaryRibbonFusionCategory --> PremodularCategory
+    PremodularCategory --> BalancedFusionCategory --> BraidedFusionCategory --> FusionCategory
+    BalancedFusionCategory --> BalancedCategory
+    PremodularCategory --> SphericalFusionCategory --> PivotalFusionCategory --> FusionCategory
+    PremodularCategory --> RibbonCategory --> BalancedCategory
+    RibbonCategory --> SphericalCategory --> PivotalCategory
+    SphericalFusionCategory --> SphericalCategory
+    PivotalFusionCategory --> PivotalCategory
+```
+
+Over an algebraically closed field, use `FusionCategory.fpDim k X` for the Frobenius–Perron dimension of an object and `FusionCategory.globalFPDim k C` for the global dimension. The functor `FusionCategory.centralInduction k C` is right adjoint to forgetting the half-braiding. Ordinary and cocycle-twisted graded spaces over a group are pointed tensor categories. When the group is finite, both are pointed fusion categories. [Frobenius–Perron dimension](CatLib/FusionCategory/Dimension/FrobeniusPerron.lean) · [Central induction](CatLib/FusionCategory/Center/Induction.lean) · [Pointed tensor categories](CatLib/TensorCategory/Pointed.lean)
+
+A model with specified ambient instances can prove `IsFusionCategory k C` and package them with `FusionCategory.ofExisting k C`. The predicate also lets one compare two scalar fields on a common tensor product. `PivotalStructure C` and `RibbonStructure C` name individual choices. Use `PivotalCategory C`, `SphericalCategory C` or `RibbonCategory C` when the choice belongs to the category. Sphericality identifies the two pivotal traces on every endomorphism. [Tensor hierarchy](CatLib/TensorCategory/Basic.lean) · [Pivotal hierarchy](CatLib/TensorCategory/Pivotal/Hierarchy.lean) · [Ribbon hierarchy](CatLib/TensorCategory/Ribbon/Hierarchy.lean)
+
+```lean
+import CatLib.TensorCategory.Unitary.Modular
+
+open CategoryTheory CatLib
+
+example {C : Type*} [Category* C] [UMTC C] {X Y : C} (f : X ⟶ Y) :
+    dagger (dagger f) = f := DaggerCategory.dagger_dagger f
+
+example {C : Type*} [Category* C] [UMTC C] {X : C} (f : X ⟶ X) :
+    SphericalCategory.trace f = ((RibbonCategory.ribbon (C := C)).trace f).asHom :=
+  RibbonCategory.trace_eq f
+```
+
+`PremodularCategory k C` chooses a ribbon on a fusion category. `ModularFusionCategory k C`, also called `ModularTensorCategory k C`, asserts invertibility of its unnormalized categorical S-matrix. The BK reader records the dual-label convention. A numerical modular datum has a separate categorification witness using the inverse categorical twist. [Hopf-link conventions](CatLib/Modular/HopfLink.lean) · [Categorification of modular data](CatLib/Modular/Categorification.lean)
+
+In any UFC, `DualitySolution.exists_positive_standard_rescaling` rescales a given simple pairing to a standard solution. For a unitary ribbon category the twist and braiding are unitary morphisms, and the chosen ribbon trace agrees with the two closures of a standard duality solution on representatives of every simple class. Its positive simple dimensions are the Frobenius–Perron dimensions, giving pseudo-unitarity. In the Fibonacci and Ising models, `standardLinePairing a` divides the vacuum cup by the square root of the simple dimension and multiplies the cap by the same factor. The theorem `standardLinePairing_trace` computes both closures on every endomorphism of the line. [Standard duality solutions](CatLib/TensorCategory/Unitary/SimpleStandardSolution.lean) · [Pseudo-unitarity](CatLib/TensorCategory/Unitary/PseudoUnitary.lean) · [Fibonacci pairings](CatLib/Models/Fibonacci/StandardDuality.lean) · [Ising pairings](CatLib/Models/Ising/StandardDuality.lean) · [Galindo on the positive unitary ribbon](https://arxiv.org/abs/1209.2022)
+
+The five rank-three rows each have a Hilbert category `RankThree.UnitaryCategory a` with a matrix adjoint on its own morphisms. The functor of `RankThree.unitaryEquivalence a` is complex-linear and strong monoidal. For the original Fibonacci and Ising label conventions, use `Fibonacci.HilbertCategory` and `Ising.HilbertCategory` with their `UMTC` instances. Each namespace has a `hilbert_sMatrix` theorem identifying the matrix with its published formula. [Rank-three realizations](CatLib/Models/RankThree/UnitaryRealizations.lean) · [Fibonacci](CatLib/Models/Fibonacci/UnitaryModular.lean) · [Ising](CatLib/Models/Ising/UnitaryModular.lean)
+
+The [hierarchy checks](Tests/CategoryHierarchy) are standalone clients. After building the library, run `lake env lean Tests/CategoryHierarchy/Basic.lean` for superclass inference, equal inheritance paths, and two fields on one carrier. The `Models.lean`, `Pivotal.lean` and `Unitary.lean` clients in that directory check the concrete instances, local choices of pivot, and the generic UMTC interface. The rank-three, Fibonacci and Ising clients check the Hilbert realizations and their normalizations from model-only imports.
+
+### Use a low-rank model in a larger construction
+
+For computations with based rings, import the tables. The [rank-two dimension formula](CatLib/FusionRing/RankTwo/Dimensions.lean) and the [odd-rank subring obstruction](CatLib/FusionRing/RankTwo/OddRank.lean) work directly on structure constants. The three arguments of a table are the left factor, the right factor and the output label. `FusionTable.Contains` requires products in the embedded basis to have no constituents outside its image.
+
+```lean
+import CatLib.Models.RankTwo.Tables
+import CatLib.Models.RankThree.Tables
+import CatLib.FusionRing.Table.Subrings
+
+open CatLib
+
+example (n : ℕ) : (RankTwo.table n).Laws 0 id := RankTwo.table_laws n
+
+def containsIsing {n : ℕ} [NeZero n] (t : FusionTable n) : Prop :=
+  t.Contains (RankThree.table .ising)
+```
+
+To work with objects, tensor products, or coherence maps, import the construction itself. The [rank-two realizations](CatLib/Models/RankTwo/Realizations.lean) identify the parity and Fibonacci generators in their Grothendieck rings. `RankTwo.parityModel` and `RankTwo.fibonacciModel` also expose them as numbered table realizations. The [rank-three realizations](CatLib/Models/RankThree/Realizations.lean) and [unitary realizations](CatLib/Models/RankThree/UnitaryRealizations.lean) assemble the five models. Each of these modules builds independently of classification. For multiplicities greater than one, the [even E₆ construction](CatLib/Models/EvenE6/Category.lean) uses a summand for each basis index of a fusion space. Its category and its verified multiplication table are available as `CatLib.EvenE6.Category` and `CatLib.EvenE6.categoryTable_eq`.
+
+To identify a new example by its fusion rules, use [`FusionTable.Realization.ofTable`](CatLib/FusionCategory/Grothendieck/TableRealization.lean). Its inputs include a numbering of the simple classes and equality of the computed coefficients with the proposed table. It returns the category together with the basis-preserving identification of its Grothendieck ring.

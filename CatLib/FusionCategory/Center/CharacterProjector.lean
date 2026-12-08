@@ -1,0 +1,142 @@
+module
+
+public import CatLib.FusionCategory.Center.CharacterTransfer
+
+public import CatLib.TensorCategory.Pivotal.PivotalIntegrality
+public import CatLib.FusionCategory.Center.FormalCodegreeTrace
+
+/-! # Formal codegree projectors for dual-invariant complex characters -/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.CharacterProjector
+
+open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory CatLib
+open CatLib.FusionCenter
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] Abelian.hasFiniteBiproducts
+variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]
+  [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory ℂ C] [Fintype (SimpleClass C)]
+  (p : PivotalStructure C) (χ : GrothendieckRing C →+* ℂ)
+
+/-- Pivotal dimension extends to a character on the Grothendieck ring. -/
+def pivotalCharacter : GrothendieckRing C →+* ℂ :=
+  GrothendieckRing.lift (pivotalDimension ℂ p)
+    (fun e => congrArg (TensorCategory.unitEndEquiv (C := C) (k := ℂ)).symm (pivotalDimension_iso p e))
+    (fun S hs => by
+      rw [pivotalDimension_sum_simples ℂ p S.X₂, pivotalDimension_sum_simples ℂ p S.X₁,
+        pivotalDimension_sum_simples ℂ p S.X₃]
+      simp only [fusion_hom_finrank_shortExact ℂ _ S hs, Nat.cast_add, add_mul, Finset.sum_add_distrib])
+    (pivotalDimension_tensor ℂ p) (pivotalDimension_unit p)
+
+@[simp] theorem pivotalCharacter_of (X : C) :
+    pivotalCharacter p (GrothendieckRing.of X) = pivotalDimension ℂ p X :=
+  GrothendieckRing.lift_of ..
+
+/-- The formal codegree of a one-dimensional character fixed by duality. -/
+def codegree : ℂ := ∑ i : SimpleClass C, χ (GrothendieckRing.of i.rep) ^ 2
+
+/-- The one-dimensional formal codegree, with the dual on the second character value. -/
+def dualCodegree : ℂ :=
+  ∑ i : SimpleClass C, χ (GrothendieckRing.of i.rep) * χ (GrothendieckRing.of (i.repᘁ : C))
+
+theorem transferSum_square_dual : transferSum p χ ≫ transferSum p χ = dualCodegree χ • transferSum p χ := by
+  conv_lhs => arg 2; unfold transferSum
+  rw [Preadditive.comp_sum, dualCodegree]
+  simp_rw [Linear.comp_smul, transferSum_comp_dual, smul_smul, Finset.sum_smul]
+
+variable (hdual : ∀ i : SimpleClass C, χ (GrothendieckRing.of (i.repᘁ : C)) = χ (GrothendieckRing.of i.rep))
+
+include hdual in
+theorem transferSum_square : transferSum p χ ≫ transferSum p χ = codegree χ • transferSum p χ := by
+  conv_lhs => arg 2; unfold transferSum
+  rw [Preadditive.comp_sum, codegree]
+  simp_rw [Linear.comp_smul, transferSum_comp p χ hdual, smul_smul, pow_two, Finset.sum_smul]
+
+/-- The normalized transfer idempotent. -/
+def projector : centralInductionObj ℂ (𝟙_ C) ⟶ centralInductionObj ℂ (𝟙_ C) :=
+  (codegree χ)⁻¹ • transferSum p χ
+
+include hdual in
+theorem projector_idempotent (hn : codegree χ ≠ 0) : projector p χ ≫ projector p χ = projector p χ := by
+  unfold projector
+  rw [Linear.smul_comp, Linear.comp_smul, transferSum_square p χ hdual, smul_smul, smul_smul]
+  congr 1
+  field_simp
+
+/-- Sphericality identifies the positive dimension of the induced unit with
+the sum of squared dimensions. -/
+theorem induction_unit_sum_sq (hs : p.IsSpherical) : pivotalDimension ℂ p (inductionEnd (𝟙_ C)) =
+    ∑ i : SimpleClass C, pivotalDimension ℂ p i.rep ^ 2 := by
+  classical
+  change pivotalDimension ℂ p (⨁ fun i : SimpleClass C => (i.rep ⊗ 𝟙_ C) ⊗ i.repᘁ) = _
+  rw [pivotalDimension_biproduct]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [pivotalDimension_tensor, pivotalDimension_tensor, pivotalDimension_unit, mul_one, pow_two]
+  exact congrArg (_ * ·) (congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm (hs i.rep).symm)
+
+/-- Pivotal trace of the transfer sum before normalization. -/
+theorem transferSum_trace (hs : p.IsSpherical) :
+    underlyingPivotalTrace ℂ p (centralInductionObj ℂ (𝟙_ C)) (transferSum p χ) =
+      ∑ i : SimpleClass C, pivotalDimension ℂ p i.rep ^ 2 := by
+  classical
+  let Z := centralInductionObj ℂ (𝟙_ C)
+  let t := underlyingPivotalTrace ℂ p Z
+  let u := fusionUnitClass (C := C) ℂ
+  have d1 : t (𝟙 Z) = ∑ i : SimpleClass C, pivotalDimension ℂ p i.rep ^ 2 := by
+    change quantumDimension ℂ ((𝟙 _) ≫ p.iso.hom.app (inductionEnd (𝟙_ C))) = _
+    rw [Category.id_comp]
+    exact induction_unit_sum_sq p hs
+  have traceSum : t (transferSum p χ) = ∑ i : SimpleClass C, pivotalDimension ℂ p i.rep ^ 2 := by
+    unfold transferSum
+    rw [map_sum, Finset.sum_eq_single u, map_smul, transferEnd_unit_rep, d1]
+    · have hu : χ (GrothendieckRing.of u.rep) = 1 := by
+        rw [GrothendieckRing.of_iso (fusionUnitClassRepIso ℂ), GrothendieckRing.of_unit, map_one]
+      rw [hu, one_smul]
+    · intro i _ hi
+      rw [map_smul, show t (transferEnd ℂ p i.rep) = 0 from transferEnd_trace_nonunit ℂ p i hi, smul_zero]
+    · simp
+  exact traceSum
+
+/-- The normalized character idempotent has pivotal trace equal to the
+global dimension divided by its formal codegree. -/
+theorem projector_trace (hs : p.IsSpherical) :
+    underlyingPivotalTrace ℂ p (centralInductionObj ℂ (𝟙_ C)) (projector p χ) =
+      (∑ i : SimpleClass C, pivotalDimension ℂ p i.rep ^ 2) / codegree χ := by
+  rw [projector, map_smul, transferSum_trace p χ hs, smul_eq_mul, mul_comm, ← div_eq_mul_inv]
+
+include hdual in
+/-- The ratio of the spherical global dimension to this codegree is the
+pivotal dimension of the image of the transfer idempotent. -/
+theorem quotient_is_dimension (hs : p.IsSpherical) (hn : codegree χ ≠ 0) :
+    ∃ Y : C, (∑ i : SimpleClass C, pivotalDimension ℂ p i.rep ^ 2) / codegree χ =
+      pivotalDimension ℂ p Y := by
+  let Z := centralInductionObj ℂ (𝟙_ C)
+  have idem := congrArg Center.Hom.f (projector_idempotent p χ hdual hn)
+  obtain ⟨Y, it⟩ : ∃ Y : C, underlyingPivotalTrace ℂ p Z (projector p χ) = pivotalDimension ℂ p Y :=
+    pivotalTrace_idempotent_eq_dimension ℂ p _ idem
+  exact ⟨Y, (projector_trace p χ hs).symm.trans it⟩
+
+include hdual in
+/-- Each formal codegree of a dual-invariant character belongs to every
+subfield containing the spherical simple dimensions. -/
+theorem codegree_mem (hs : p.IsSpherical) (hn : codegree χ ≠ 0)
+    (K : Subfield ℂ) (hd : ∀ i : SimpleClass C, pivotalDimension ℂ p i.rep ∈ K) :
+    codegree χ ∈ K := by
+  obtain ⟨Y, eq⟩ := quotient_is_dimension p χ hdual hs hn
+  let D := ∑ i : SimpleClass C, pivotalDimension ℂ p i.rep ^ 2
+  have nonzero : D ≠ 0 := by
+    intro z
+    have pos := inductionEnd_unit_dimension_pos p
+    rw [induction_unit_sum_sq p hs] at pos
+    change 0 < D.re at pos
+    rw [z] at pos
+    exact lt_irrefl 0 pos
+  have result : codegree χ = D / pivotalDimension ℂ p Y := by rw [← eq]; change _ = D / (D / _); field_simp
+  rw [result]
+  apply K.div_mem (K.sum_mem fun i _ => K.pow_mem (hd i) 2)
+  rw [pivotalDimension_sum_simples ℂ p Y]
+  exact K.sum_mem fun i _ => K.mul_mem (natCast_mem K _) (hd i)
+
+end CatLib.CharacterProjector

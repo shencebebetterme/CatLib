@@ -1,0 +1,356 @@
+module
+
+public import CatLib.HopfAlgebra.FiniteBialgebraPrimitives
+public import CatLib.HopfAlgebra.AntipodeComultiplication
+public import CatLib.HopfAlgebra.Quantum.FiberGauge
+public import CatLib.Models.GradedVec.Twist
+public import CatLib.HopfAlgebra.Quantum.QuantumGroup
+public import CatLib.HopfAlgebra.Quantum.UniversalRMatrix
+import Mathlib.Algebra.Lie.UniversalEnveloping
+import Mathlib.RepresentationTheory.Rep.Basic
+
+namespace Books.Etingof_Tensor_Categories
+
+open CatLib
+
+open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+
+/-! ## Chapter 5. Representation categories of Hopf algebras -/
+section Chapter05
+open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+
+/-! ### §5.1. Fiber functors -/
+
+-- Definition 5.1.1 · p. 91. A quasi-fiber functor is exact, faithful and k-linear with finite-dimensional
+-- values, with natural tensor and unit comparisons. A fiber functor satisfies the strong monoidal
+-- coherence laws.
+#check QuasiFiberStructure
+#check IsFiberFunctor
+
+-- Example 5.1.2 · p. 91. The forgetful functors on graded vector spaces and finite group representations
+-- are fiber functors. This is the underlying forgetful functor on representations.
+#check forget₂ (Rep ℚ (Multiplicative ℤ)) (ModuleCat ℚ)
+
+-- Example 5.1.3 · p. 91. A cohomologically nontrivial grading associator obstructs a fiber functor;
+-- forgetting grading still gives a quasi-fiber functor.
+
+-- Example 5.1.4 · p. 91. Evaluation of a finite-dimensional local system at a basepoint of a connected
+-- space gives a fiber functor.
+
+/-! ### §5.2. Bialgebras -/
+
+-- Theorem 5.2.1 · p. 92. Statement only. Given a finite ring category with fiber functor F, tensor
+-- comparison induces a coassociative comultiplication on End(F). Evaluation at the unit gives its counit,
+-- and both maps preserve multiplication and unit.
+
+-- Definition 5.2.2 · p. 92. A bialgebra combines a unital associative algebra and a counital coalgebra
+-- with compatible multiplication and comultiplication. A morphism preserves both structures.
+#check Bialgebra
+#check BialgHom
+
+-- Theorem 5.2.3 · p. 92. Statement only. A finite ring category with fiber functor is recovered from its
+-- finite-dimensional bialgebra End(F); the inverse construction takes finite representations with their
+-- forgetful functor, up to the indicated equivalences.
+
+-- Remark 5.2.4 · p. 93. The reconstruction can be strengthened to a contravariant equivalence, with
+-- functors compatible with the fiber functors on the categorical side.
+
+/-! ### §5.3. Hopf algebras -/
+
+-- Proposition 5.3.1 · p. 94. The left and right convolution products of the antipode with the identity
+-- both equal the unit composed with the counit.
+#check HopfAlgebra.mul_antipode_rTensor_comul
+#check HopfAlgebra.mul_antipode_lTensor_comul
+
+-- Definition 5.3.2 · p. 94. An antipode on a bialgebra is a linear map satisfying the two convolution
+-- inverse laws. Mathlib's HopfAlgebra packages this data.
+#check HopfAlgebra
+
+-- Proposition 5.3.5 · p. 95. A convolution inverse of the identity coincides with the antipode; uniqueness
+-- already follows from one side when an antipode exists.
+#check HopfAlgebra.eq_antipode_of_convMul_id_eq_one
+
+-- Proposition 5.3.6 · p. 95. The antipode reverses both the multiplication
+-- and the comultiplication. It preserves the unit and the counit.
+#check HopfAlgebra.antipode_mul_antidistrib
+#check comul_antipode_reverse
+#check HopfAlgebra.antipode_one
+#check HopfAlgebra.counit_antipode
+
+-- Corollary 5.3.7 · p. 95. Statement only. On a finite-dimensional H-module, the transpose of the action
+-- precomposed with S defines the left dual. An invertible S gives the right dual using S⁻¹, hence
+-- rigidity.
+
+-- Remark 5.3.8 · p. 96. The analogous dual coactions on a finite-dimensional comodule are obtained by
+-- transposing the coefficient matrix and applying S or S⁻¹.
+
+-- Remark 5.3.9 · p. 96. The antipode reverses the coproduct, reflecting reversal of factors by rigid
+-- duality.
+#check rightDualTensorIso
+
+-- Definition 5.3.10 · p. 96. EGNO requires bijectivity of the antipode in addition to the usual two
+-- convolution identities.
+#check HasBijectiveAntipode
+
+-- Remark 5.3.11 · p. 96. Mathlib follows the convention that a Hopf algebra has an antipode without a
+-- separate bijectivity axiom.
+#check HopfAlgebra
+
+-- Theorem 5.3.12 · p. 96. Statement only. Finite tensor categories equipped with a fiber functor
+-- correspond, up to compatible equivalence, to finite-dimensional Hopf algebras up to isomorphism, via
+-- endomorphisms and finite representations.
+
+-- Proposition 5.3.15 · p. 96. Statement only. In finite dimension the existence of an antipode implies its
+-- bijectivity.
+#check finiteAntipodeStatement
+
+-- Remark 5.3.16 · p. 97. Invertibility in 5.3.15 also follows categorically from the equivalence given by
+-- dualization in 4.2.10.
+
+-- Definition 5.3.18 · p. 97. Reversing multiplication, respectively comultiplication, gives the opposite,
+-- respectively co-opposite, bialgebra. For Hopf algebras each uses the inverse antipode.
+
+/-! ### §5.4. Reconstruction theory in the infinite setting -/
+
+-- Theorem 5.4.1 · p. 98. Statement only. Taking Coend(F) and finite-dimensional comodules gives inverse
+-- classifications for ring categories with fiber functor and bialgebras, left-dual ring categories and
+-- bialgebras with antipode, and tensor categories and Hopf algebras.
+
+-- Remark 5.4.2 · p. 98. Uniqueness of left duals gives another proof of uniqueness of the reconstructed
+-- antipode.
+#check rightDualIso
+
+-- Remark 5.4.3 · p. 98. In infinite dimension the antipode may fail to be bijective. The finite comodule
+-- category can then have left duals without right duals.
+
+-- Example 5.4.4 · p. 98. The coend of algebraic representations recovers regular functions on the affine
+-- group. For representations of a discrete group it gives its proalgebraic completion. In characteristic
+-- zero semisimple, triangular and unipotent representations give the proreductive, prosolvable and
+-- prounipotent completions; finite quotients give the profinite completion.
+
+/-! ### §5.5. More examples of Hopf algebras -/
+
+-- Example 5.5.1 · p. 99. For U(g), generators from g are primitive, and the resulting tensor products of
+-- modules agree with those of Lie representations. The underlying enveloping algebra is available in
+-- Mathlib.
+#check UniversalEnvelopingAlgebra
+
+-- Definition 5.5.2 · p. 99. The primitives are the (1,1)-skew-primitives in the bialgebra.
+#check Bialgebra.IsPrimitiveElem
+
+-- Proposition 5.5.4 · p. 100. Statement only. In characteristic zero the primitives of the symmetric
+-- algebra S(V) are precisely V, and the primitives of U(g) are precisely g.
+
+-- Remark 5.5.5 · p. 100. In characteristic p the pth power of a primitive in the symmetric algebra is
+-- again primitive.
+
+-- Example 5.5.6 · p. 100. For a primitive nth root q, the Taft algebra has dimension n², with gⁿ=1, xⁿ=0
+-- and gx=q xg. Its coproduct makes g grouplike and x (1,g)-skew-primitive.
+
+-- Example 5.5.8 · p. 100. The Nichols example of dimension 2ⁿ⁺¹ adjoins an involution to the exterior
+-- algebra on n generators, acting by sign. Each generator is skew-primitive relative to the involution.
+
+/-! ### §5.6. The quantum group Uq (sl2 ) -/
+
+-- Definition 5.6.1 · p. 101. For q≠±1 the quotient presentation has raising and lowering generators and an
+-- invertible Cartan generator; F12 opens the five relations.
+#check QuantumSL2
+#check QuantumSL2Generator.Relation
+
+-- Theorem 5.6.2 · p. 101. Statement only. The unique Hopf structure has K grouplike, ΔE=E⊗K+1⊗E,
+-- ΔF=F⊗1+K⁻¹⊗F, εE=εF=0, S(K)=K⁻¹, S(E)=−EK⁻¹ and S(F)=−KF.
+
+-- Definition 5.6.4 · p. 101. The symmetric quantum integer [n]q is the quotient of qⁿ−q⁻ⁿ by q−q⁻¹.
+-- Negating n negates the value.
+#check quantumInteger
+#check quantumInteger_neg
+
+-- Remark 5.6.5 · p. 102. Writing K=qʰ heuristically gives h as the limit of (K−K⁻¹)/(q−q⁻¹) at q=1.
+
+/-! ### §5.7. The quantum group Uq (g) -/
+
+-- Definition 5.7.1 · p. 103. For a symmetrizable Cartan matrix, Uq(g) has Chevalley generators Eᵢ,Fᵢ,Kᵢ±¹.
+-- The toral conjugation and commutator laws are supplemented by the positive and negative quantum Serre
+-- relations (5.12–5.14).
+
+-- Theorem 5.7.2 · p. 103. Statement only. The generator-wise formulas of 5.6.2, with Kᵢ, Eᵢ and Fᵢ in
+-- place of K,E,F, extend uniquely to a Hopf structure on Uq(g).
+
+-- Remark 5.7.3 · p. 103. At q=1 the quantum Chevalley–Serre relations recover the classical
+-- enveloping-algebra relations in the indicated limit.
+
+-- Remark 5.7.4 · p. 103. At roots of unity, restricted forms and small quantum groups have higher-rank
+-- analogues.
+
+/-! ### §5.8. Representations of quantum groups and quantum function algebras -/
+
+-- Remark 5.8.1 · p. 104. For generic q, finite-dimensional irreducibles of Uq(sl₂) are highest-weight
+-- type-I modules tensored by a sign character; in rank r there are 2ʳ sign choices.
+
+-- Definition 5.8.5 · p. 105. The quantum function algebra is the coend of the fiber functor on type-I
+-- representations, equivalently the span of their matrix coefficients in the finite dual.
+#check finiteDual
+
+-- Remark 5.8.7 · p. 106. Dualizing quantum Frobenius gives a map of coordinate Hopf algebras. Reduction at
+-- a prime order root yields the usual Frobenius map on functions.
+
+/-! ### §5.9. Absence of primitive elements -/
+
+-- Corollary 5.9.1 · p. 106. Every primitive in a finite-dimensional bialgebra
+-- over a characteristic-zero field vanishes.
+#check finiteBialgebra_primitive_eq_zero
+
+-- Remark 5.9.2 · p. 106. Exponentiating a hypothetical nonzero primitive after extension to formal Laurent
+-- series would produce infinitely many grouplikes in finite dimension. Distinct grouplikes are linearly
+-- independent.
+#check linearIndep_groupLikeVal
+
+-- Corollary 5.9.3 · p. 106. Statement only. A finite-dimensional commutative Hopf algebra over an
+-- algebraically closed field of characteristic zero is the function algebra on a finite group, unique up
+-- to isomorphism.
+
+/-! ### §5.10. The Cartier-Gabriel-Kostant theorem -/
+
+-- Proposition 5.10.1 · p. 106. Statement only. In characteristic zero the homomorphism from the enveloping
+-- algebra of the primitive Lie algebra into H is injective.
+
+-- Theorem 5.10.2 · p. 106. Statement only. A cocommutative Hopf algebra over an algebraically closed field
+-- of characteristic zero is the smash product of the enveloping algebra of its primitives with the group
+-- algebra of its grouplikes, acting by conjugation.
+
+-- Lemma 5.10.3 · p. 107. Statement only. A symmetric tensor u in S(V)⊗S(V) satisfying
+-- (Δ⊗id)u+u⊗1=(id⊗Δ)u+1⊗u over characteristic zero equals Δw−w⊗1−1⊗w for some w.
+
+-- Remark 5.10.4 · p. 108. With trivial grouplikes the cocommutative characteristic-zero classification
+-- gives an enveloping algebra (Milnor–Moore).
+
+-- Corollary 5.10.5 · p. 108. Statement only. A commutative Hopf algebra over a characteristic-zero field
+-- is reduced, even without finite dimensionality.
+
+-- Remark 5.10.6 · p. 108. Reducedness specializes in finite dimension to the étale function-algebra
+-- description over an algebraically closed field.
+
+/-! ### §5.11. Pointed tensor categories and Hopf algebras -/
+
+-- Definition 5.11.1 · p. 108. A tensor category is pointed exactly when every simple object has a
+-- two-sided tensor inverse.
+#check IsPointedTensorCategory
+
+-- Example 5.11.2 · p. 108. Vec_G^ω is pointed. Each simple is a line in degree g and its
+-- inverse is the line in degree g⁻¹. The book also discusses finite p-groups in characteristic p.
+#check TwistedGradedVec.pointed
+
+-- Definition 5.11.3 · p. 108. A Hopf algebra is pointed when its underlying coalgebra is pointed,
+-- equivalently when its category of finite comodules is pointed.
+#check IsPointedCoalgebra
+
+-- Remark 5.11.5 · p. 109. For a pointed Hopf algebra the coradical filtration is multiplicative and
+-- antipode stable, giving an associated graded Hopf algebra.
+
+-- Example 5.11.6 · p. 109. Taft algebras and the exterior-algebra examples are coradically
+-- graded. For q of infinite multiplicative order, the Eᵢ commute with all Fⱼ in the associated
+-- graded of Uq(g).
+
+-- Conjecture 5.11.7 · p. 109. Conjecture in the supplied edition. Every finite-dimensional pointed Hopf
+-- algebra in characteristic zero is generated by grouplikes and skew-primitives.
+#check pointedHopfGenerationConjecture
+
+-- Definition 5.11.8 · p. 109. Tensor generation means that every object is a subquotient of a finite sum
+-- of tensor words in the generators.
+#check TensorGeneratedBy
+
+-- Proposition 5.11.9 · p. 109. Statement only. A pointed Hopf algebra is generated by grouplikes and
+-- skew-primitives iff its finite comodule category is tensor-generated by objects of length two.
+
+-- Conjecture 5.11.10 · p. 110. Conjecture in the supplied edition. A finite pointed tensor category in
+-- characteristic zero is tensor-generated by objects of length two.
+#check pointedTensorGenerationConjecture
+
+/-! ### §5.12. Quasi-bialgebras -/
+
+-- Definition 5.12.1 · p. 110. A quasi-fiber structure is normalized when both unit comparison diagrams
+-- commute, so its tensor comparison acts by the identity on a unit factor under the canonical
+-- identifications.
+#check QuasiFiberStructure.IsNormalized
+
+-- Definition 5.12.2 · p. 110. Two quasi-fiber structures J₁ and J₂ on the same functor differ by the
+-- twist J₁⁻¹J₂.
+#check QuasiFiberStructure.twist
+#check QuasiFiberStructure.twist_comp
+
+-- Proposition 5.12.4 · p. 111. Statement only. Reconstruction from a normalized quasi-fiber functor gives
+-- (id⊗Δ)Δ=Φ((Δ⊗id)Δ)Φ⁻¹, the pentagon (5.22), the ordinary left and right counit identities, and
+-- (id⊗ε⊗id)(Φ)=1⊗1.
+
+-- Definition 5.12.5 · p. 111. A quasi-bialgebra is a unital algebra with algebra maps Δ and ε and an
+-- invertible associator Φ satisfying the four identities of 5.12.4.
+#check QuasiBialgebra
+#check QuasiBialgebra.ofBialgebra
+
+-- Definition 5.12.6 · p. 111. A twist J is an invertible tensor, counit-normalized in each leg. It
+-- sends Δ to J⁻¹Δ(−)J and changes Φ by (5.25). The identity twist recovers both. The pentagon for the
+-- general twisted associator remains unproved here.
+#check QuasiBialgebra.Twist
+#check QuasiBialgebra.Twist.twistedDelta
+#check QuasiBialgebra.Twist.twistedAssociator
+#check QuasiBialgebra.Twist.trivial_twistedAssociator
+
+-- Theorem 5.12.7 · p. 112. Statement only. Finite ring categories admitting a quasi-fiber functor
+-- correspond to finite-dimensional quasi-bialgebras up to twist equivalence and isomorphism.
+
+-- Proposition 5.12.8 · p. 112. Statement only. On a finite ring category with left duals, a quasi-fiber
+-- functor, when it exists, is unique up to twisting.
+
+-- Remark 5.12.10 · p. 112. Uniqueness can fail for an infinite category: fiber functors on complex
+-- Rep(SL₂) may send the standard representation to any integer dimension at least two.
+
+/-! ### §5.13. Quasi-bialgebras with an antipode and quasi-Hopf algebras -/
+
+-- Proposition 5.13.1 · p. 113. Statement only. For the reconstructed quasi-antipode, contracting
+-- Φ¹βS(Φ²)αΦ³ over a decomposition of Φ gives 1; contracting S(φ¹)αφ²βS(φ³) over Φ⁻¹ gives 1.
+
+-- Definition 5.13.2 · p. 113. A quasi-antipode is an algebra antihomomorphism S and elements α,β
+-- satisfying the two antipode contractions (5.27) and the two associator contractions (5.28). A
+-- quasi-Hopf algebra admits such a triple with bijective S.
+#check QuasiAntipode
+#check QuasiBialgebra.IsQuasiHopf
+
+-- Remark 5.13.3 · p. 113. Statement only. For a finite-dimensional quasi-bialgebra with quasi-antipode the
+-- antihomomorphism S is automatically bijective.
+
+-- Remark 5.13.5 · p. 114. Changing the chosen duality identification conjugates the quasi-antipode data.
+
+-- Example 5.13.6 · p. 114. A normalized 3-cocycle on a finite group twists the associator of its function
+-- algebra diagonally in the point-mass basis, realizing the twisted graded category.
+
+-- Theorem 5.13.7 · p. 114. Statement only. Finite tensor categories admitting a quasi-fiber functor
+-- correspond to finite-dimensional quasi-Hopf algebras up to twisting and isomorphism.
+
+-- Remark 5.13.9 · p. 114. Dual coquasi-bialgebra and coquasi-Hopf reconstruction extends the formalism to
+-- categories of possibly infinite rank.
+
+/-! ### §5.14. Twists for bialgebras and Hopf algebras -/
+
+-- Definition 5.14.1 · p. 114. A normalized invertible J in H⊗H is a bialgebra twist exactly when
+-- (id⊗Δ)(J)(1⊗J)=(Δ⊗id)(J)(J⊗1).
+#check IsBialgebraTwist
+
+-- Remark 5.14.3 · p. 115. Twisting preserves the tensor category of modules. The twisted antipode is
+-- conjugated by the invertible element obtained by contracting J against S.
+
+-- Proposition 5.14.4 · p. 115. Statement only. Gauge-equivalence classes of twists of a finite-dimensional
+-- Hopf algebra correspond to isomorphism classes of fiber functors on its finite representation category.
+
+-- Remark 5.14.5 · p. 115. Fiber functors on Vec_G are classified up to isomorphism by H²(G,kˣ); the
+-- reconstructed Hopf algebra is always the same function algebra. A nontrivial associator class obstructs
+-- fiber functors.
+
+/-! ### §5.15. Bibliographical notes -/
+
+-- pp. 115–116. Historical references for reconstruction, quantum groups and twisting.
+/-! ### §5.16. Other results -/
+
+-- §5.16.1, pp. 117–118. A quantized enveloping algebra is a topologically free Hopf deformation of U(g) over k⟦ℏ⟧. Its first-order antisymmetric coproduct induces a Lie cobracket. Statement only. Every Lie bialgebra in characteristic zero admits a functorial quantization; the text describes the application to coconnected Hopf algebras.
+end Chapter05
+
+end Books.Etingof_Tensor_Categories

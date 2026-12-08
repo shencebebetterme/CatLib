@@ -1,0 +1,93 @@
+module
+
+public import CatLib.CategoryTheory.Abelian.SimpleEquivalence
+public import CatLib.TensorCategory.Basic
+public import CatLib.TensorCategory.Semisimple.FusionConstructors
+public import CatLib.CategoryTheory.Abelian.SemisimpleLength
+public import Mathlib.CategoryTheory.Abelian.Transfer
+public import Mathlib.CategoryTheory.Linear.LinearFunctor
+public import Mathlib.CategoryTheory.Monoidal.Rigid.OfEquivalence
+
+/-! # Transport of a fusion structure along a linear tensor equivalence
+
+The source keeps its original tensor product, addition and scalar action.
+The equivalence supplies duals, finite simple classes, semisimplicity and the
+identification of the unit endomorphisms with the ground field.
+-/
+
+@[expose] public section
+noncomputable section
+
+open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+
+namespace CatLib
+
+variable (k : Type*) [Field k]
+variable {C D : Type*} [Category* C] [Category* D]
+
+section Abelian
+
+variable [Abelian C] [Abelian D] (e : C ≌ D) [e.functor.Additive]
+include e
+attribute [local instance] Abelian.hasFiniteBiproducts
+
+/-- An additive equivalence preserves finite semisimple decompositions. -/
+theorem isFiniteSemisimple_of_equivalence (h : ∀ Y : D, IsFiniteSemisimple Y) (X : C) :
+    IsFiniteSemisimple X := by
+  obtain ⟨n, V, hV, ⟨a⟩⟩ := h (e.functor.obj X)
+  let (i : Fin n) : Simple (V i) := hV i
+  refine ⟨n, e.inverse.obj ∘ V, fun i => simple_obj e.inverse (V i), ?_⟩
+  exact ⟨e.unitIso.app X ≪≫ e.inverse.mapIso a ≪≫ e.inverse.mapBiproduct V⟩
+
+end Abelian
+
+variable [Preadditive C] [Linear k C] [MonoidalCategory C]
+variable [Abelian D] [Linear k D] [MonoidalCategory D]
+variable [RigidCategory D] [MonoidalPreadditive D] [IsFusionCategory k D]
+variable (e : C ≌ D) [e.functor.Additive] [e.functor.Linear k] [e.functor.Monoidal]
+
+include e in
+omit [e.functor.Additive] in
+/-- A linear tensor equivalence identifies the scalar actions on the tensor units. -/
+theorem unit_scalars_of_equivalence :
+    Function.Bijective (algebraMap k (End (𝟙_ C))) := by
+  let F := e.functor
+  let u := Functor.Monoidal.εIso F
+  let T (a : End (𝟙_ C)) : End (𝟙_ D) := .of (u.hom ≫ F.map a.asHom ≫ u.inv)
+  have inj : Function.Injective T := by
+    intro f g h
+    apply End.ext
+    exact F.map_injective ((cancel_mono u.inv).mp ((cancel_epi u.hom).mp (congrArg End.asHom h)))
+  have scalar (r : k) : T (algebraMap k _ r) = algebraMap k _ r := by
+    apply End.ext
+    change u.hom ≫ F.map (r • 𝟙 _) ≫ u.inv = r • 𝟙 _
+    simp [Linear.comp_smul, Linear.smul_comp]
+  have bij := IsTensorCategory.unit_scalars (k := k) (C := D)
+  constructor
+  · intro r s h
+    apply bij.injective
+    exact (scalar r).symm.trans ((congrArg T h).trans (scalar s))
+  · intro f
+    obtain ⟨r, hr⟩ := bij.surjective (T f)
+    exact ⟨r, inj ((scalar r).trans hr)⟩
+
+/-- A complex-linear or field-linear strong monoidal equivalence pulls a fusion
+structure back to the given tensor product on its source. -/
+@[instance_reducible] def FusionCategory.ofMonoidalEquivalence : FusionCategory k C := by
+  letI : HasFiniteProducts C := ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence e.functor⟩
+  letI := abelianOfEquivalence e.functor
+  letI := rigidCategoryOfEquivalence e.toAdjunction
+  letI := monoidalPreadditive_of_faithful e.functor
+  have ss := isFiniteSemisimple_of_equivalence e (IsMultifusionCategory.semisimple (k := k) (C := D))
+  letI : Finite (SimpleClass D) := FiniteAbelianCategory.finite_simples (k := k)
+  letI : Finite (SimpleClass C) := Finite.of_equiv (SimpleClass D) (SimpleClass.equivOfEquivalence e).symm
+  letI : LocallyFinite k C :=
+    { hom_finite := fun X Y => FiniteDimensional.of_injective
+        (e.functor.mapLinearMap k) e.functor.map_injective
+      finite_length := fun X => (ss X).hasFiniteLength }
+  letI : MonoidalLinear k C := MonoidalLinear.ofFaithful k e.functor
+  letI : IsMultitensorCategory k C := {}
+  letI := IsFusionCategory.ofSemisimple k C ss (unit_scalars_of_equivalence k e)
+  exact FusionCategory.ofExisting k C
+
+end CatLib

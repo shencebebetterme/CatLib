@@ -1,0 +1,777 @@
+module
+
+public import CatLib.TensorCategory.Module.ModuleFunctorAdjoints
+public import CatLib.TensorCategory.Module.ExactModuleConverse
+public import CatLib.TensorCategory.Module.InternalHomExactness
+public import CatLib.TensorCategory.Module.ExactActionProjectives
+public import CatLib.TensorCategory.Module.InternalHomModuleFunctor
+public import CatLib.TensorCategory.Module.InternalHomDuality
+public import CatLib.TensorCategory.Module.InternalRightModules
+public import CatLib.TensorCategory.Module.ActionDualAdjunction
+public import CatLib.FusionCategory.Dimension.GlobalDimension
+public import CatLib.TensorCategory.Pivotal.PivotalIntegrality
+public import CatLib.TensorCategory.FiniteTensor
+public import CatLib.NumberTheory.TotalPositivity
+public import CatLib.TensorCategory.Module.ModuleFunctors
+
+namespace Books.Etingof_Tensor_Categories
+
+open CatLib
+
+open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+
+/-! ## Chapter 7. Module categories -/
+
+section Chapter07
+
+open CategoryTheory MonoidalCategory
+
+/-! ### §7.1. The definition of a module category -/
+
+-- Definition 7.1.1 · p. 131. The action is a bifunctor with a pentagon and with the tensor unit
+-- acting by an equivalence. Mathlib's unit isomorphism gives that equivalence.
+#check MonoidalLeftAction.actionUnitNatIso
+
+-- Definition 7.1.2 · p. 132. The formulation with a chosen unitor includes the module pentagon and
+-- triangle.
+#check MonoidalLeftAction
+
+-- Proposition 7.1.3 · p. 132. Statement only for the full correspondence of monoidal structures.
+-- Passing to the curried action gives a strong monoidal functor to endofunctors. The monoidal opposite
+-- accounts for Mathlib's composition order; the inverse construction recovers the functor up to
+-- isomorphism.
+#check MonoidalLeftAction.curriedActionMopMonoidal
+#check MonoidalLeftAction.actionOfMonoidalFunctorToEndofunctorMop
+#check MonoidalLeftAction.curriedActionActionOfMonoidalFunctorToEndofunctorMopIso
+
+-- Definition 7.1.4 · p. 132. A full subcategory is stable under action by all objects.
+#check IsModuleSubcategory
+
+-- Remark 7.1.5 · p. 132. On the opposite of a right module category one obtains a left action by
+-- acting with the right dual of the given object.
+
+-- Proposition 7.1.6 · p. 133. On every left module category, the action of a
+-- dual object is adjoint to the action of the original object. The Hom
+-- equivalence is natural in the acting object and both module objects.
+#check actionDualAdjunction
+#check actionDualAdjunction_naturality
+
+-- Definition 7.1.7 · p. 133. Definition in prose. A bimodule category has left and right actions
+-- commuting through a natural middle associator subject to the two coherence squares on p. 133.
+
+/-! ### §7.2. Module functors -/
+
+-- Definition 7.2.1 · p. 134. A module functor has an invertible lineator compatible with the module
+-- associators and unitors.
+#check Functor.LeftLinear
+#check ModuleFunctor
+#check ModuleFunctor.comp
+#check ModuleFunctor.comp_lineator
+
+-- Definition 7.2.2 · p. 134. A module natural transformation commutes with the lineators. In diagram
+-- (7.8) the lower row should read G(X ⊙ M) → X ⊙ G(M), and the right side is X ⊙ ν_M.
+#check IsModuleNatTrans
+#check ModuleFunctor.Hom
+#check ModuleFunctor.whiskerLeft
+#check ModuleFunctor.whiskerRight
+
+-- Remark 7.2.4 · p. 134. The strictification theorem for actions allows parenthesis and unit
+-- constraints to be suppressed.
+
+-- Remark 7.2.5 · p. 135. In a strict action, the component of a module functor's lineator at the
+-- tensor unit is the identity.
+#check Functor.LaxLeftLinear.μₗ_unitality
+
+/-! ### §7.3. Module categories over multitensor categories -/
+
+-- Definition 7.3.1 · p. 135. Over a multitensor category the module category is locally finite abelian
+-- over k. The action is k-bilinear on morphisms and exact in its C argument.
+#check LinearModuleCategory
+
+-- Proposition 7.3.3 · p. 135. Statement only. Such actions correspond to exact monoidal functors
+-- from C into left exact endofunctors of M.
+
+-- Proposition 7.3.4 · p. 135. Statement only. Componentwise action and coherence maps give the
+-- direct sum of two C-module categories a C-action.
+
+-- Definition 7.3.5 · p. 135. Definition in prose. The resulting module category on M₁ ⊕ M₂ is their
+-- direct sum.
+
+-- Definition 7.3.6 · p. 135. Definition in prose. An indecomposable module category admits no
+-- module equivalence to a sum of two nonzero module categories.
+
+/-! ### §7.4. Examples of module categories -/
+
+-- Example 7.4.1 · p. 136. The regular left module action is tensor product. Restriction to a
+-- multitensor subcategory also acts.
+#check selfLeftAction
+
+-- Example 7.4.2 · p. 136. C is a module category for C ⊠ Cᵒᵖ by (X ⊠ Y) ⊙ Z = X ⊗ Z ⊗ Y; here op
+-- reverses tensor factors.
+
+-- Example 7.4.5 · p. 136. Each block Cᵢⱼ is naturally a bimodule category for the diagonal blocks
+-- Cᵢᵢ and Cⱼⱼ.
+
+-- Example 7.4.6 · p. 136. Giving Vec an action of C is equivalent to choosing a fiber functor from
+-- C.
+
+-- Example 7.4.7 · p. 136. A tensor functor F : C → D makes D a C-module by X ⊙ Y = F(X) ⊗ Y.
+
+-- Example 7.4.9 · p. 136. Restricting a G-representation to a subgroup L, then tensoring it with a
+-- projective L-representation, preserves its multiplier ψ. This gives a Rep(G)-action on Repψ(L).
+
+-- Example 7.4.10 · p. 137. Actions of Vec_G are coherent actions of G by autoequivalences.
+-- Transitive simple-object orbits give the subgroup and stabilizer cocycle in the semisimple
+-- indecomposable case.
+
+-- Remark 7.4.12 · p. 137. The subgroup and cocycle parametrizations for indecomposable semisimple
+-- module categories over Vec_G and Rep(G) agree in the examples above.
+
+-- Example 7.4.13 · p. 137. Finite-dimensional vector spaces act by tensor product on vector spaces
+-- of arbitrary dimension, illustrating the role of the finiteness hypotheses.
+
+/-! ### §7.5. Exact module categories over finite tensor categories -/
+
+-- Definition 7.5.1 · p. 138. For a locally finite module category, with enough projectives in C,
+-- exactness asks that projective objects of C act by projective-valued functors.
+#check IsExactModuleAction
+
+-- Remark 7.5.3 · p. 138. The projectivity condition on an action categorifies projectivity of
+-- modules.
+
+-- Example 7.5.4 · p. 138. If the unit is projective, an exact action has all objects projective.
+-- For Vec this says that exact locally finite module categories are semisimple. The checked
+-- equivalence isolates the projectivity argument.
+#check isExactModuleAction_iff_of_projective_unit
+
+-- Example 7.5.5 · p. 138. For the regular action, a projective P tensored with any X is
+-- projective. This proves exactness in Definition 7.5.1; the left-right action is another example
+-- in the book.
+#check projective_tensor_right
+
+-- Example 7.5.6 · p. 138. Restricting the regular action of D along a surjective tensor functor C →
+-- D between finite multitensor categories gives an exact action.
+
+/-! ### §7.6. First properties of exact module categories -/
+
+-- Lemma 7.6.1 · p. 139. An exact module category over a finite multitensor category has enough
+-- projectives. Acting on a module object with a projective presentation of the tensor unit gives a
+-- projective object mapping onto it.
+#check enoughProjectives_of_exactModuleAction
+
+-- Corollary 7.6.2 · p. 139. Statement only. An exact module category with finitely many isomorphism
+-- classes of simples is finite.
+
+-- Lemma 7.6.3 · p. 139. Acting by a projective in an exact module category
+-- splits monomorphisms. The dual-action adjunction then gives injectivity.
+#check projectiveActionSplitMono
+#check injective_projective_action
+
+-- Corollary 7.6.4 · p. 139. Projectives and injectives coincide in an
+-- exact module category over a finite multitensor category.
+#check exactModule_projective_iff_injective
+
+-- Remark 7.6.5 · p. 139. Such module categories are quasi-Frobenius.
+
+-- Lemma 7.6.6 · p. 139. Statement only. For simples X and Y, the condition that Y occur in L ⊙ X
+-- for some L defines an equivalence relation.
+
+-- Proposition 7.6.7 · p. 140. Statement only. An exact module category decomposes into the direct
+-- sum of the exact subcategories associated to these equivalence classes.
+
+-- Definition 7.6.8 · p. 140. Definition in prose. The indecomposable summands in (7.9) are its
+-- components.
+
+-- Proposition 7.6.9 · p. 140. An additive module functor from an exact
+-- module category preserves short exact sequences. A projective presenting
+-- the unit acts faithfully and detects exactness in the target.
+#check faithful_action_of_epi_unit
+#check additive_moduleFunctor_exact
+
+-- Remark 7.6.10 · p. 140. Under the tensor-category hypothesis of corrected §7.9.7(2), exactness
+-- of all module functors into a nonzero target detects exactness of the source.
+
+/-! ### §7.7. Module categories and Z+ -modules -/
+
+-- Example 7.7.1 · p. 140. Modules over upper triangular two-by-two matrices form an indecomposable
+-- Vec-module category whose Grothendieck module decomposes.
+
+-- Proposition 7.7.2 · p. 141. Statement only. The Grothendieck module of an indecomposable exact
+-- module category is irreducible as a positive based module.
+
+/-! ### §7.8. Algebras in multitensor categories -/
+
+-- Definition 7.8.1 · p. 141. An internal algebra is a monoid object, with associativity and both
+-- unit laws.
+#check MonObj
+
+-- Remark 7.8.2 · p. 142. Ind-objects allow algebras larger than the objects of C.
+
+-- Example 7.8.3 · p. 142. The tensor unit is an algebra; functions on G with right translations and
+-- graded algebras give further examples. The unit case follows by typeclass inference.
+section
+variable (C : Type*) [Category* C] [MonoidalCategory C]
+#synth MonObj (𝟙_ C)
+end
+
+-- Example 7.8.4 · p. 142. X ⊗ X* is an internal matrix algebra: insert coevaluation for the unit
+-- and contract the middle factors for multiplication.
+
+-- Definition 7.8.5 · p. 142. A right A-action is a unital and associative morphism M ⊗ A → M.
+#check RightModuleObject
+
+-- Remark 7.8.6 · p. 143. Duality turns right modules into left modules. Mathlib supplies the
+-- left-module notion and maps intertwining two actions.
+#check ModObj
+#check IsModHom
+
+-- Proposition 7.8.10 · p. 144. Left tensor product acts on internal right
+-- modules. The associator and unitor are right-linear and satisfy the action axioms.
+#check RightModules.leftModuleAction
+#check RightModules.tensorModule_act
+
+-- Example 7.8.11 · p. 144. For A = X ⊗ X*, the functor Y ↦ Y ⊗ X* is an equivalence to right
+-- A-modules when each object of C is a quotient of some Z ⊗ X. Over a tensor category this
+-- generation condition is equivalent to X being nonzero.
+
+-- Lemma 7.8.12 · p. 144. The free right module on X is X ⊗ A, with action
+-- induced by the multiplication of A. The free-forgetful adjunction gives the
+-- Hom equivalence naturally in X and the target right module.
+#check RightModules.freeAdjunction
+#check RightModules.free_obj
+#check RightModules.free_action
+
+-- Remark 7.8.13 · p. 144. The underlying object of an internal module is often denoted by the same
+-- letter as the module.
+
+-- Definition 7.8.17 · p. 145. Definition in prose. Morita equivalence of internal algebras means
+-- equivalence of their right-module categories as C-module categories.
+
+-- Example 7.8.18 · p. 145. Internal matrix algebras X ⊗ X* with X generating the regular module
+-- category are Morita equivalent to the unit. Every algebra Morita equivalent to the unit arises
+-- in this way.
+
+-- Definition 7.8.20 · p. 145. Definition in prose. For C with enough projectives, an algebra is
+-- exact when its category of right modules is an exact C-module category.
+
+-- Definition 7.8.21 · p. 145. The relative tensor of a right and a left module coequalizes their
+-- actions.
+#check relativeTensor
+
+-- Lemma 7.8.24 · p. 145. Statement only. For right A-modules M,N, maps M ⊗_A *N → X correspond to
+-- A-linear maps M → X ⊗ N. The displayed formula requires right modules; the printed opening calls
+-- them left modules.
+
+-- Definition 7.8.25 · p. 145. A bimodule has a left action, a right action and a compatibility law
+-- between them.
+#check Bimod
+
+-- Remark 7.8.26 · p. 146. A bimodule in a general multitensor category uses the two actions
+-- directly; forming A ⊗ Bᵒᵖ would require extra structure.
+
+-- Definition 7.8.29 · p. 146. Separability is the existence of a section of multiplication that is
+-- simultaneously left and right A-linear.
+#check IsSeparableAlgebraObject
+
+-- Proposition 7.8.30 · p. 146. Statement only. Right modules over a separable algebra in a fusion
+-- category form a semisimple category.
+
+-- Remark 7.8.31 · p. 146. A separable algebra in a fusion category is exact.
+
+/-! ### §7.9. Internal Homs in module categories -/
+
+-- Remark 7.9.1 · p. 147. Internal Homs may live only in the ind-completion when C is infinite.
+
+-- Definition 7.9.2 · p. 147. The internal Hom represents X ↦ Hom_M(X ⊙ m,n); evaluation corresponds
+-- to its identity map.
+#check ModuleInternalHom
+#check ModuleInternalHom.eval
+#check ModuleInternalHom.exists_rep
+
+-- Lemma 7.9.4 · p. 147. The representing bijection gives (7.23). Acting on
+-- the target tensors the internal Hom on the left, while acting on the source
+-- tensors it on the right by the dual. At the unit this gives (7.24).
+#check Functor.RepresentableBy.homEquiv
+#check ModuleInternalHom.homActEquiv
+#check ModuleInternalHom.actTargetIso
+#check ModuleInternalHom.actSourceIso
+
+-- Corollary 7.9.5 · p. 148. Fixing the source gives a module functor on the
+-- chosen internal Homs. The comparison and its inverse satisfy naturality,
+-- associativity and unit compatibility.
+#check ModuleInternalHom.moduleFunctor
+#check ModuleInternalHom.moduleFunctor_obj
+
+-- Corollary 7.9.6 · p. 148. On an exact module category the represented internal Hom
+-- takes short exact sequences in either variable to short exact sequences.
+#check ModuleInternalHom.shortExact_source
+#check ModuleInternalHom.shortExact_target
+
+-- Proposition 7.9.7 · p. 148. Part (1) tests exactness using the internal Hom in its target
+-- variable. For (2), the authors’ erratum requires a tensor category. Finiteness supplies the
+-- internal Homs and §4.3.8(i) gives a simple unit. Hence one nonzero object of the target detects
+-- exactness.
+#check ModuleInternalHom.exactAction_of_internalHom_exact
+#check exactAction_of_moduleFunctors_exact
+#check TensorCategory.exactAction_of_moduleFunctors_exact
+-- In the multitensor generality of §7.9, (2) has a counterexample. Let Vec × Vec act
+-- on finite modules over k[ε]/(ε²) through the first factor and on Vec through the
+-- second. The first unit summand acts as identity on the source and zero on the target.
+-- Thus every module functor is zero and exact. The acting unit is projective, but the
+-- source contains the nonprojective simple k: the quotient k[ε]/(ε²) → k has no
+-- module section, since all elements annihilated by ε belong to its kernel.
+#check moduleFunctor_shortExact_of_disjoint_support
+
+-- Example 7.9.8 · p. 149. For right A-modules M,N their internal Hom is the dual of M ⊗_A *N with
+-- M,N interchanged as prescribed by the evaluation pairing: equivalently [M,N] = (M ⊗_A *N)*.
+
+-- Example 7.9.10 · p. 149. When D is a C-module through a tensor functor F with right adjoint I,
+-- the internal Hom [1,Y] is I(Y).
+
+-- Example 7.9.11 · p. 150. For the fiber functor on representations of a finite-dimensional H, the
+-- internal endomorphisms of k form H* with the right translation action.
+
+-- Definition 7.9.12 · p. 150. Definition in prose. The canonical algebra is the internal
+-- endomorphism algebra of 1 for the C ⊠ Cᵒᵖ action on C.
+
+-- Remark 7.9.13 · p. 150. For Rep(H) the canonical algebra is H* with its two translation actions.
+
+-- Example 7.9.14 · p. 150. For multifusion C the canonical algebra has underlying object ⨁_X X ⊠
+-- *X, one summand per simple class.
+
+/-! ### §7.10. Characterization of module categories in terms of algebras -/
+
+-- Theorem 7.10.1 · p. 150. Statement only. If [m,−] is right exact and each object is a quotient of
+-- X ⊙ m for some X, then [m,−] is an equivalence to right modules over [m,m].
+
+-- Example 7.10.2 · p. 151. For a generator X of the regular module category, Y ↦ Y ⊗ X* gives an
+-- equivalence to right modules over X ⊗ X*, and Y ↦ X ⊗ Y gives the equivalence to left modules.
+
+-- Corollary 7.10.5 · p. 152. Statement only. Finite module categories are categories of right
+-- modules over internal algebras; for an exact module category and a positive Grothendieck
+-- generator m one may take [m,m].
+
+-- Corollary 7.10.7 · p. 152. Statement only. For finite-dimensional H, V ↦ V ⊗ H* identifies Vec
+-- with left H*-modules in Rep(H), and H* # H identifies with the full matrix algebra End_k(H*).
+
+-- Definition 7.10.8 · p. 152. Definition in prose. A Hopf module here is a left H*-module object in
+-- left H-modules for the translation action on H*.
+
+-- Definition 7.10.9 · p. 152. Definition in prose. H* # H, with this action, is the Heisenberg
+-- double.
+
+-- Remark 7.10.11 · p. 153. The fundamental theorem extends to arbitrary Hopf algebras, using a
+-- compatible left-module and right-comodule structure in place of the dual algebra.
+
+/-! ### §7.11. Categories of module functors -/
+
+-- Proposition 7.11.1 · p. 154. Statement only. Right-exact module functors between right-module
+-- categories over A and B are realized by tensoring over A with (A,B)-bimodules. In particular the
+-- functor category is abelian.
+
+-- Lemma 7.11.3 · p. 154. Statement only. Over a multitensor category with enough projectives,
+-- composition is biexact for three finite exact module categories.
+
+-- Lemma 7.11.4 · p. 154. Between finite exact module categories every additive k-linear
+-- module functor has both adjoints. The proof gives this for any locally finite target.
+#check moduleFunctor_hasAdjoints
+
+-- Corollary 7.11.5 · p. 154. Module functors between finite exact module categories preserve
+-- projective objects. A projective in the source splits off the action of a projective presenting
+-- the unit.
+#check moduleFunctor_preservesProjectives
+
+-- Proposition 7.11.6 · p. 154. Statement only. With C finite multitensor and the module categories
+-- finite and exact, their module-functor category is finite.
+
+/-! ### §7.12. Dual tensor categories and categorical Morita equivalence -/
+
+-- Throughout §7.12, C is finite multitensor and its module categories M and N are finite and exact.
+
+-- Definition 7.12.2 · p. 155. The dual tensor category C*_M consists of module endofunctors of M with
+-- composition as tensor product.
+#check DualModuleCategory
+#check RightExactModuleFunctor
+
+-- Example 7.12.3 · p. 155. Right tensoring describes the dual of the regular module category as the
+-- tensor-reverse of C.
+
+-- Remark 7.12.4 · p. 155. The dual plays the role of the endomorphism ring of a module.
+
+-- Remark 7.12.5 · p. 155. For M = Mod_C(A), its dual is A-bimodules with the reverse of their
+-- relative tensor product. The balanced product on bimodules is available in Mathlib.
+#check Bimod.tensorBimod
+
+-- Lemma 7.12.6 · p. 155. Statement only. The simple summands of the dual unit are the projector
+-- functors onto the indecomposable components of M.
+
+-- Lemma 7.12.7 · p. 156. Statement only. An exact module category is exact over its dual.
+
+-- Example 7.12.8 · p. 156. For right A-modules M,N the internal Hom for the dual action is the
+-- A-bimodule *M ⊗ N.
+
+-- Definition 7.12.9 · p. 156. A module category is faithful when every simple unit summand acts by a
+-- nonzero functor.
+#check IsFaithfulModuleCategory
+
+-- Remark 7.12.10 · p. 156. The subsequent duality statements assume faithfulness.
+
+-- Theorem 7.12.11 · p. 156. Statement only. For a faithful exact action, the canonical action
+-- functor identifies C with its double dual relative to M.
+
+-- Remark 7.12.12 · p. 157. The double-dual equivalence is the counterpart of the double centralizer
+-- theorem for faithful projective modules.
+
+-- Corollary 7.12.13 · p. 157. Statement only. Over a finite tensor category an exact module
+-- category is indecomposable as a module category over its dual.
+
+-- Proposition 7.12.14 · p. 157. Statement only. The dual acts exactly on Fun_C(M₁,M) by
+-- postcomposition for exact M₁,M.
+
+-- Remark 7.12.15 · p. 157. Exact module categories, module functors and their compatible
+-- transformations constitute a 2-category.
+
+-- Theorem 7.12.16 · p. 157. Statement only. For faithful exact M, N ↦ Fun_C(M,N) induces a
+-- 2-equivalence between exact C-modules and exact modules over the tensor-reverse of C*_M.
+
+-- Definition 7.12.17 · p. 157. Two finite multitensor categories are categorically Morita equivalent
+-- when an exact module category for C has a dual tensor equivalent over k to the monoidal reverse of D.
+-- The witness keeps the module action, exactness and a strong monoidal equivalence.
+#check MoritaDualEquivalence
+#check AreCategoricallyMoritaEquivalent
+
+-- Proposition 7.12.18 · p. 158. Statement only. Categorical Morita equivalence is reflexive,
+-- symmetric and transitive.
+
+-- Example 7.12.19 · p. 158. The dual of Vec_G relative to Vec is Rep(G).
+
+-- Corollary 7.12.20 · p. 158. Statement only. Every indecomposable exact Rep(G)-module category for
+-- finite G arises from projective representations of a subgroup with fixed multiplier.
+
+-- Definition 7.12.21 · p. 159. Definition in prose. A cocycle is nondegenerate when its twisted
+-- group algebra is simple. A finite group admitting one is of central type.
+
+-- Theorem 7.12.23 · p. 160. Statement only. Every finite group of central type is solvable.
+
+-- Corollary 7.12.24 · p. 160. Statement only. Gauge classes of twists of kG correspond to conjugacy
+-- classes of subgroups with nondegenerate cocycle class.
+
+-- Example 7.12.25 · p. 160. The crossed product by a finite group action is categorically Morita
+-- equivalent to the equivariantization.
+
+-- Example 7.12.26 · p. 160. For the fiber functor on Rep(H), the relative dual is Rep(H*ᶜᵒᵖ).
+-- With the tensor-reverse in the Morita convention, Rep(H) is categorically Morita equivalent to
+-- Rep(H*).
+
+-- Proposition 7.12.28 · p. 161. Statement only. The C-internal Hom [X,Y] acting on Z is canonically
+-- isomorphic to the dual of the C*_M-internal Hom [Z,X] acting on Y.
+
+-- Remark 7.12.29 · p. 161. This comparison of the two internal Homs intertwines the action of C as
+-- in (7.39).
+
+/-! ### §7.13. The center construction -/
+
+-- Definition 7.13.1 · p. 162. A central object carries a half-braiding natural in X and
+-- multiplicative on tensors. Mathlib stores Z ⊗ X ≅ X ⊗ Z; use its inverse for the book's γ_X.
+#check Center
+#check HalfBraiding
+#check Center.Hom
+
+-- Remark 7.13.3 · p. 162. The half-braiding on a central object supplies the center's braiding.
+#check Center.braiding
+
+-- Remark 7.13.4 · p. 163. The monoidal forgetful functor returns the underlying object.
+#check Center.forget
+
+-- Proposition 7.13.8 · p. 163. Statement only. The center is the dual of C ⊠ Cᵒᵖ relative to its
+-- regular bimodule C. In particular the center of a finite multitensor category is finite.
+
+-- Remark 7.13.10 · p. 163. This endofunctor description corresponds to realizing the center of a
+-- ring as its regular bimodule endomorphisms.
+
+-- Corollary 7.13.11 · p. 163. Statement only. Every object of a finite multitensor category is a
+-- subquotient of the underlying object of some central object.
+
+/-! ### §7.14. The quantum double construction for Hopf algebras -/
+
+-- Definition 7.14.1 · p. 164. Definition in prose. The quantum double of a finite-dimensional Hopf
+-- algebra H is reconstructed from the composite fiber functor Z(Rep H) → Rep H → Vec.
+
+-- Proposition 7.14.3 · p. 164. Statement only. For the canonical tensor R in H ⊗ H*ᶜᵒᵖ, its inverse
+-- is (S ⊗ id)R = (id ⊗ S⁻¹)R.
+
+-- Definition 7.14.5 · p. 165. Definition in prose. The Drinfeld double is generated by H and H*ᶜᵒᵖ
+-- with the cross relation (7.46).
+
+-- Proposition 7.14.6 · p. 165. Statement only. Finite-dimensional D(H)-modules are equivalent to
+-- central objects of Rep(H).
+
+-- Proposition 7.14.8 · p. 165. Statement only. Ordered multiplication identifies H ⊗ H*ᶜᵒᵖ linearly
+-- with D(H); the cross relations generate a Hopf ideal, and the equivalence of 7.14.6 is monoidal.
+
+-- Remark 7.14.10 · p. 165. The coproduct on the dual factor in D(H) is reversed.
+
+-- Remark 7.14.12 · p. 166. At the stated roots of unity, the Drinfeld double and the tensor
+-- product of the small quantum group with the torus group algebra are twist equivalent.
+
+/-! ### §7.15. Yetter-Drinfeld modules -/
+
+-- Definition 7.15.2 · p. 166. Definition in prose. A left-left Yetter–Drinfeld module satisfies
+-- τ(hz) = ∑ h₁ z₋₁ S(h₃) ⊗ h₂ z₀ for its coaction τ(z) = ∑ z₋₁ ⊗ z₀.
+
+-- Proposition 7.15.3 · p. 166. Statement only. The tensor category of finite-dimensional
+-- Yetter–Drinfeld modules is the center of finite-dimensional comodules.
+
+/-! ### §7.16. Invariants of categorical Morita equivalence -/
+
+-- The faithful exact module category in this section is finite.
+
+-- Theorem 7.16.1 · p. 166. Statement only. For a faithful exact M, the dual of C ⊠ C*_M at M
+-- identifies canonically with Z(C).
+
+-- Corollary 7.16.2 · p. 167. Statement only. C and its dual relative to an exact indecomposable
+-- module category have tensor-equivalent centers.
+
+-- Remark 7.16.3 · p. 167. For M = Mod_C(A), the center equivalence sends Z to Z ⊗ A with left
+-- action induced by moving A past Z by its half-braiding.
+
+-- Remark 7.16.4 · p. 167. The equivalence of centers preserves braiding, as proved in 8.5.3.
+
+-- Proposition 7.16.5 · p. 167. Statement only. For F : Z(C) → C and its right adjoint I, FI(1) is
+-- the tensor image of *A. For tensor C, FPdim(I(1)) equals FPdim(C).
+
+-- Theorem 7.16.6 · p. 168. Statement only. The Frobenius–Perron dimension of the center of a finite
+-- tensor category is FPdim(C)².
+
+-- Corollary 7.16.7 · p. 168. Statement only. Categorical Morita equivalence preserves
+-- Frobenius–Perron dimension.
+
+/-! ### §7.17. Duality for tensor functors and Lagrange’s Theorem -/
+
+-- The exact faithful D-module category M is finite.
+
+-- Definition 7.17.1 · p. 170. Definition in prose. For a tensor functor F : C → D and an exact
+-- D-module M, the pair is exact when restriction makes M exact over C.
+
+-- Definition 7.17.2 · p. 171. Definition in prose. The dual functor D*_M → C*_M restricts module
+-- endofunctor structures along F; dualizing the pair twice recovers the original.
+
+-- Definition 7.17.3 · p. 171. Definition in prose. Injectivity and surjectivity of exact pairs are
+-- defined by those of their tensor functors.
+
+-- Theorem 7.17.4 · p. 171. Statement only. Dualization exchanges injective and surjective exact
+-- pairs.
+
+-- Proposition 7.17.5 · p. 171. Statement only. For a finite indecomposable multitensor category,
+-- the off-diagonal block Cᵢₖ gives a Morita equivalence of its diagonal blocks.
+
+-- Theorem 7.17.6 · p. 171. Statement only. For a tensor subcategory C in finite tensor D,
+-- FPdim(D)/FPdim(C) is an algebraic integer.
+
+-- Remark 7.17.7 · p. 172. For graded vector spaces this is Lagrange's theorem for subgroups of
+-- finite groups.
+
+/-! ### §7.18. Hopf bimodules and the Fundamental Theorem -/
+
+-- Definition 7.18.1 · p. 172. Definition in prose. Hopf bimodules of C are right modules over its
+-- canonical algebra in C ⊠ Cᵒᵖ.
+
+-- Remark 7.18.2 · p. 172. Composition of left-exact endofunctors gives the product. A pure tensor
+-- V ⊠ W acts by Z ↦ V ⊗ Hom(W*, Z).
+
+-- Example 7.18.3 · p. 172. In Rep(H) the regular canonical algebra is H* with (x ⊗ y)φ evaluated at
+-- a as φ(S⁻¹(y)ax).
+
+-- Proposition 7.18.5 · p. 173. Statement only. Both free-module functors V ↦ (V ⊠ 1) ⊗ A and V ↦ (1
+-- ⊠ V) ⊗ A are tensor equivalences onto Hopf bimodules, canonically monoidally isomorphic.
+
+-- Remark 7.18.6 · p. 173. Naturality of this identification on tensor products is diagram (7.57).
+
+-- Theorem 7.18.7 · p. 174. Statement only. The invertible D determined by the canonical algebra is
+-- dual to the distinguished invertible Xρ.
+
+-- Lemma 7.18.8 · p. 174. Statement only. If P₀ covers the unit, the free Hopf bimodule on P₀ ⊠ 1 is
+-- injective.
+
+-- Proposition 7.18.9 · p. 175. Statement only. A map A → A** of nonzero left trace forces
+-- semisimplicity of C.
+
+-- Corollary 7.18.10 · p. 175. Statement only. Nonzero ordinary trace of S² on a finite-dimensional
+-- Hopf algebra forces semisimplicity and cosemisimplicity.
+
+-- Example 7.18.11 · p. 175. When C = Rep(H), the canonical algebra, its dual, and the integral
+-- identify D with the inverse distinguished character.
+
+-- Proposition 7.18.12 · p. 175. Statement only. For a left integral λ in H* and distinguished
+-- character α, λ(xy) = ∑ λ(y S²(x₁))α⁻¹(x₂); equivalently λ(y S²(x)) = ∑ α(x₂)λ(x₁y).
+
+-- Remark 7.18.13 · p. 175. The Nakayama automorphism for λ is x ↦ ∑ S²(x₁)α⁻¹(x₂), specializing to
+-- S² for unimodular H.
+
+-- Proposition 7.18.14 · p. 176. Statement only. If H* is unimodular and Δ(I) = ∑ aᵢ ⊗ bᵢ for a left
+-- integral I of H, then Δ(I) = ∑ S²(bᵢ) ⊗ aᵢ.
+
+-- Proposition 7.18.15 · p. 176. Statement only. The Drinfeld double of a finite-dimensional
+-- semisimple and cosemisimple Hopf algebra is semisimple in any characteristic.
+
+-- Remark 7.18.16 · p. 176. The alternative argument factors the trace of S² on the double into its
+-- traces on H and its dual factor.
+
+/-! ### §7.19. Radford’s isomorphism for the fourth dual -/
+
+-- Theorem 7.19.1 · p. 177. Statement only. The double left dual of V is naturally monoidally
+-- isomorphic to D ⊗ (double right dual of V) ⊗ D⁻¹.
+
+-- Corollary 7.19.2 · p. 177. Statement only. Some positive powers, with the same exponent, of the
+-- left and right double-dual functors are monoidally isomorphic.
+
+-- Corollary 7.19.3 · p. 177. Statement only. In a fusion category the identity and the fourth dual
+-- are canonically monoidally isomorphic.
+
+-- Remark 7.19.4 · p. 177. The square of a pivotal structure and the canonical fourth-dual
+-- identification differ by a monoidal automorphism of the identity.
+
+-- Example 7.19.5 · p. 177. For comodules over the small quantum group of sl₂, V and V** need not
+-- even be isomorphic as objects.
+
+/-! ### §7.20. The canonical Frobenius algebra of a unimodular category -/
+
+-- Proposition 7.20.1 · p. 178. Statement only. Transporting the dual of multiplication through the
+-- canonical self-duality φ of A gives a coassociative coproduct and transports the dual of its unit
+-- to a counit.
+
+-- Definition 7.20.3 · p. 178. The coproduct of a Frobenius algebra object intertwines
+-- multiplication on both sides.
+#check IsFrobeniusAlgebraObject
+
+-- Corollary 7.20.4 · p. 178. Statement only. The canonical algebra of a unimodular multitensor
+-- category is Frobenius in C ⊠ Cᵒᵖ.
+
+-- Remark 7.20.5 · p. 178. The Frobenius structure can depend on φ even up to isomorphism. In a
+-- tensor category, multiplying φ by t ∈ kˣ scales the coproduct by t and the counit by t⁻¹.
+
+-- Example 7.20.6 · p. 179. For unimodular H, the integral supplies a second coproduct on the
+-- algebra H* giving the canonical Frobenius structure.
+
+/-! ### §7.21. Categorical dimension of a multifusion category -/
+
+-- Remark 7.21.1 · p. 179. Each simple object's squared norm is nonzero.
+
+-- Definition 7.21.2 · p. 179. For a simple X, an isomorphism φ : X ≅ X** gives |X|² as the product
+-- of the left traces of φ and (φ⁻¹)*. The scalar construction for a tensor category takes φ as an
+-- argument. For a simple object the result is independent of that choice.
+#check squaredNormOfIso
+#check FusionCenter.squaredNormOfIso_independent
+
+-- Definition 7.21.3 · p. 179. Sum |X|² over all simple classes to obtain the categorical dimension
+-- of a fusion category, using chosen isomorphisms to double duals. For a multifusion category the
+-- book also defines the dimension of each block Cᵢⱼ by restricting this sum.
+#check categoricalDimOfIso
+
+-- Example 7.21.4 · p. 179. For a semisimple Hopf algebra H, dim(Rep H) equals the ordinary trace of
+-- S² on H.
+
+-- In §§7.21.5–8 the category C is fusion.
+
+-- Lemma 7.21.5 · p. 180. Statement only. Under the decomposition of the canonical algebra, A ≅ A**
+-- corresponds to the family of isomorphisms on the dual simples normalized by the product-of-traces
+-- condition on p. 180.
+
+-- Corollary 7.21.6 · p. 180. Statement only. For a fusion category, the trace of the comparison A
+-- ≅ A** is the scalar dim(C).
+
+-- Theorem 7.21.7 · p. 180. Statement only. The comparison δ_X of double duals is characterized on
+-- simples by Trᴸ(φ⁻¹) Trᴸ(φ ∘ δ_X⁻¹) = |X|², with φ as on p. 180.
+
+-- Corollary 7.21.8 · p. 180. Statement only. In a fusion category, for φ : V → **V the left trace
+-- of φ* is the left trace of δᵥ⁻¹ ∘ φ.
+
+-- Definition 7.21.9 · p. 181. Definition in prose. A lift consists of X and f : X → X** with f**
+-- ∘ f = gₓ. In the fusion case g is canonical. For multifusion categories in characteristic zero
+-- the construction uses a chosen compatible g. Semisimplicity of the order-two equivariantization
+-- requires characteristic other than two.
+
+-- Corollary 7.21.10 · p. 181. Statement only. The pivotalization of a fusion category formed with
+-- the canonical fourth-dual identification carries a spherical structure.
+
+-- Remark 7.21.11 · p. 181. The characteristic-zero multifusion pivotalization doubles categorical
+-- dimension. For a fusion category, pivotalization also doubles Frobenius–Perron dimension.
+
+-- Theorem 7.21.12 · p. 181. Global dimension is nonzero for every fusion category
+-- over an algebraically closed field of characteristic zero. Over ℂ each simple
+-- object has positive real squared norm.
+#check FusionCenter.categoricalDimOfIso_ne_zero
+#check FusionCenter.squaredNormOfIso_positive
+
+-- For a chosen pivot, each object dimension and each idempotent trace is an algebraic integer.
+#check FusionCenter.pivotalDimension_isIntegral
+#check FusionCenter.pivotalTrace_idempotent_isIntegral
+
+-- Definition 7.21.13 · p. 181. A totally positive algebraic number has positive value under every
+-- embedding into ℂ.
+#check IsTotallyPositiveAlgebraic
+
+-- Proposition 7.21.14 · p. 182. Statement only. Squared norms of simples are totally positive;
+-- dim(C) − 1 is totally nonnegative in characteristic zero.
+
+-- Proposition 7.21.15 · p. 182. Statement only. In characteristic zero, equivariantization of a
+-- fusion category multiplies its categorical dimension by the group order.
+
+-- Proposition 7.21.16 · p. 182. Statement only. For a fusion category the endomorphism ε m Δ e is
+-- independent of the chosen self-duality of the canonical algebra.
+
+-- Definition 7.21.17 · p. 183. Definition in prose. This composite in (7.75) is the dimension
+-- endomorphism.
+
+-- Proposition 7.21.18 · p. 183. Statement only. For a fusion category the dimension endomorphism
+-- is dim(C) times the identity of 1 ⊠ 1.
+
+-- Corollary 7.21.19 · p. 183. Statement only. In characteristic zero a multifusion category
+-- admits a choice of Frobenius structure on its canonical algebra for which m ∘ Δ is invertible.
+
+/-! ### §7.22. Davydov-Yetter cohomology and deformations of tensor categories -/
+
+-- Definition 7.22.1 · p. 184. Definition in prose. Davydov–Yetter cohomology relative to a tensor
+-- functor F is the cohomology of endomorphisms of the iterated F-tensor functors with their
+-- alternating differential.
+
+-- Proposition 7.22.3 · p. 184. Statement only. For Hopf algebra comodules and the forgetful
+-- functor, the n-cochains are all linear functionals on A⊗ⁿ. The differential computes Hochschild
+-- cohomology with trivial coefficients.
+
+-- Example 7.22.5 · p. 184. Davydov–Yetter cohomology of Vec_G is group cohomology Hⁿ(G,k).
+
+-- Example 7.22.6 · p. 184. For a reductive algebraic group in characteristic zero the cohomology of
+-- Rep(G) is (Λⁿ Lie G)^G.
+
+-- Proposition 7.22.7 · p. 185. Statement only. The Davydov–Yetter complex of C identifies with the
+-- canonical algebra's Hochschild complex described on p. 185.
+
+-- Example 7.22.8 · p. 185. In the fusion case A⁽ⁿ⁾ decomposes as a sum indexed by n-tuples of
+-- simples, with the last n factors given by the duals in reverse order.
+
+/-! ### §7.23. Weak Hopf algebras -/
+
+-- Definition 7.23.1 · p. 186. Definition in prose. A weak Hopf algebra has multiplicative
+-- coproduct, weak unit and counit identities, and an antipode satisfying the two counital
+-- identities and the weak convolution-inverse identity (7.83–7.88).
+
+-- Remark 7.23.10 · p. 188. Every weak Hopf algebra arises by twisting a regular one with the same
+-- multiplication.
+
+-- Proposition 7.23.11 · p. 188. Statement only. Reconstruction from a fiber functor to bimodules
+-- over a semisimple algebra R realizes C as representations of a weak Hopf algebra with base R.
+
+/-! ### §7.24. Bibliographical notes -/
+
+-- Sources for exact module categories, categorical Morita theory, reconstruction and dimensions.
+
+/-! ### §7.25. Other results -/
+
+-- §7.25.1 (pp. 192–193) surveys classification results for exact module categories of quantum
+-- groups and group schemes. §7.25.2 (pp. 193–194) connects finite-depth subfactors with fusion
+-- categories and gives the Jones index range {4 cos²(π/n) | n ≥ 3} ∪ [4,∞).
+
+end Chapter07
+
+end Books.Etingof_Tensor_Categories

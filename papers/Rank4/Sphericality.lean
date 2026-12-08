@@ -1,0 +1,31 @@
+module
+
+public import CatLib.TensorCategory.Basic
+
+public import papers.Rank4.CubicSphericality
+public import papers.Rank4.QuadraticDescent
+public import papers.Rank4.QuarticDescent
+public import CatLib.Classification.RankFour.DimensionFieldDegrees
+
+/-! # Sphericality of rank-four complex fusion categories -/
+
+@[expose] public section
+namespace Papers.Rank4
+open CategoryTheory CatLib CatLib.RankFour CatLib.SelfDualSphericalization
+
+/-- Every complex fusion category of rank four admits a spherical structure
+(Theorem 12.3). In the self-dual case a counterexample would have a
+quadratic, cubic, or quartic Perron field. -/
+theorem spherical_of_rank_four {C : Type*} [Category* C] [FusionCategory ℂ C]
+    [Fintype (SimpleClass C)] (rank : Fintype.card (SimpleClass C)=4) :
+    AdmitsSphericalStructure C := by
+  classical
+  by_cases sd : SelfDualSimples C
+  · by_contra ns
+    rcases (dimensionField_degrees sd rank ns).1 with two | three | four
+    · exact ns (spherical_of_quadratic_perron rank two)
+    · exact ns (spherical_of_cubic rank three)
+    · exact ns (spherical_of_quartic rank four)
+  · exact spherical_of_not_selfDualSimples rank sd
+
+end Papers.Rank4
