@@ -73,7 +73,7 @@ Four Kirillov entries marked *statement only* in the local reader already have s
 | 8.34, Weyl character formula | [`formalCharacter_mul_weylDenominator_eq_weylNumerator`][tchar] |
 | 8.40, Weyl dimension formula | [`finrank_eq_prod_coweightPairing_div`][tdim] |
 
-The local statements use CatLib’s filtration, characters and weight data. The comparison establishes availability of the mathematical results upstream. [Kirillov chapter 5](../Books/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras/Reading/Chapter05.lean) · [chapter 8](../Books/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras/Reading/Chapter08.lean)
+The local statements use CatLib’s filtration, characters and weight data. The comparison establishes availability of the mathematical results upstream. [Kirillov chapter 5](../books/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras/Reading/Chapter05.lean) · [chapter 8](../books/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras/Reading/Chapter08.lean)
 
 ## How to interpret the search
 

@@ -1,6 +1,6 @@
 # CatLib
 
-`CatLib` is the shared Lean library for tensor categories, Lie theory, modular functors, and low-rank fusion rings in this repository. `Books` and `papers` are readers. Run `lake build` to check all three, or `lake build CatLib` for the library alone.
+`CatLib` is the shared Lean library for tensor categories, Lie theory, modular functors, and low-rank fusion rings in this repository. `books` and `papers` are readers. Run `lake build` to check all three, or `lake build CatLib` for the library alone.
 
 ## Follow a source
 
@@ -8,9 +8,9 @@ The book indexes import chapters in printed order. Open a chapter at its numbere
 
 | Source | Lean entry point |
 | --- | --- |
-| Etingof, Gelaki, Nikshych and Ostrik, *Tensor Categories* | [Chapter index](Books/Etingof_Tensor_Categories/Etingof_Tensor_Categories.lean) |
-| Bakalov and Kirillov, *Lectures on Tensor Categories and Modular Functors* | [Chapter index](Books/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors.lean) |
-| Kirillov, *An Introduction to Lie Groups and Lie Algebras* | [Chapter index](Books/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras.lean) |
+| Etingof, Gelaki, Nikshych and Ostrik, *Tensor Categories* | [Chapter index](books/Etingof_Tensor_Categories/Etingof_Tensor_Categories.lean) |
+| Bakalov and Kirillov, *Lectures on Tensor Categories and Modular Functors* | [Chapter index](books/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors.lean) |
+| Kirillov, *An Introduction to Lie Groups and Lie Algebras* | [Chapter index](books/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras.lean) |
 | Palcoux, *Grothendieck rings of complex fusion categories* | [Rank 2](papers/RankTwo.lean), [rank 3](papers/RankThree.lean), [rank 4](papers/RankFour.lean), [rank 5](papers/RankFive.lean), [rank 6](papers/RankSix.lean). [Proof coverage and source data](papers/README.md) |
 
 ## Use a mathematical result

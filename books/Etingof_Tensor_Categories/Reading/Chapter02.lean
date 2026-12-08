@@ -1,0 +1,390 @@
+module
+
+public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification
+public import CatLib.CategoryTheory.Monoidal.Duality.DualUniqueness
+public import CatLib.CategoryTheory.Monoidal.UnitUniqueness
+public import CatLib.TensorCategory.Equivariantization
+public import CatLib.Models.GradedVec.Categories
+public import CatLib.Models.GradedVec.Twist
+public import CatLib.CategoryTheory.Monoidal.Duality.Invertible
+import Mathlib.Algebra.Category.FGModuleCat.Basic
+import Mathlib.CategoryTheory.Bicategory.SingleObj
+import Mathlib.CategoryTheory.Monoidal.Bimod
+import Mathlib.CategoryTheory.Monoidal.Free.Coherence
+import Mathlib.CategoryTheory.Monoidal.OfHasFiniteProducts
+import Mathlib.LinearAlgebra.Matrix.Kronecker
+import Mathlib.RepresentationTheory.Rep.Basic
+
+namespace books.Etingof_Tensor_Categories
+
+open CatLib
+
+open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+
+/-! ## Chapter 2. Monoidal categories -/
+section Chapter02
+open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+
+/-! ### §2.1. Definition of a monoidal category -/
+
+-- Definition 2.1.1 · p. 21. The tensor bifunctor has an associator satisfying the pentagon. Mathlib
+-- packages the unit using the equivalent unitor presentation of 2.2.8.
+#check MonoidalCategory
+#check MonoidalCategory.pentagon
+
+-- Definition 2.1.2 · p. 22. The unit is an object together with coherent multiplication 𝟙 ⊗ 𝟙 ≅ 𝟙. Mathlib
+-- recovers that isomorphism from either unitor.
+#check MonoidalCategoryStruct.tensorUnit
+
+-- Remark 2.1.3 · p. 22. Tensor product descends to an associative unital multiplication on isomorphism
+-- classes of objects.
+
+-- Definition 2.1.4 · p. 22. A full monoidal subcategory is specified by an object predicate containing the
+-- unit and closed under tensor.
+#check ObjectProperty.IsMonoidal
+
+-- Definition 2.1.5 · p. 22. EGNO's monoidal opposite reverses the order of tensor factors.
+#check MonoidalOpposite
+
+-- Remark 2.1.6 · p. 22. The ordinary dual category reverses arrows. It also inherits a monoidal structure.
+#check Opposite
+
+/-! ### §2.2. Basic properties of unit objects -/
+
+-- Definition 2.2.1 · p. 23. The left and right unit constraints identify 𝟙 ⊗ X and X ⊗ 𝟙 with X.
+#check MonoidalCategoryStruct.leftUnitor
+#check MonoidalCategoryStruct.rightUnitor
+
+-- Proposition 2.2.2 · p. 23. Removing one of two adjacent units gives the same morphism whichever
+-- one is removed, on either side of X. Each identity follows by cancelling the last unitor from
+-- its naturality square.
+#check leftUnitor_unit_tensor
+#check rightUnitor_tensor_unit
+
+-- Proposition 2.2.3 · p. 23. The triangle axiom compares the associator with left and right unitors.
+#check MonoidalCategory.triangle
+
+-- Proposition 2.2.4 · p. 24. Both exterior unitor-associator diagrams commute. These formulas give the two
+-- orientations on tensor products.
+#check MonoidalCategory.leftUnitor_tensor_hom
+#check MonoidalCategory.rightUnitor_tensor_hom
+
+-- Corollary 2.2.5 · p. 24. The two unitors at the tensor unit coincide.
+#check MonoidalCategory.unitors_equal
+
+-- Proposition 2.2.6 · p. 25. Two unit objects have a unique isomorphism that preserves
+-- their unit multiplications. Full faithfulness of left tensoring suffices.
+#check existsUnique_unitIso
+
+-- Definition 2.2.8 · p. 25. The unitor presentation used by Mathlib imposes the pentagon and triangle
+-- axioms.
+#check MonoidalCategory
+
+-- Remark 2.2.9 · p. 25. Once the associative tensor product is fixed, units, when they exist, are unique
+-- up to unique compatible isomorphism.
+
+-- Proposition 2.2.10 · p. 26. Endomorphisms of the tensor unit commute, and their tensor product
+-- identifies under the unitor with their composite.
+#check tensorUnit_comp_comm
+#check tensorUnit_tensorHom
+
+/-! ### §2.3. First examples of monoidal categories -/
+
+-- Example 2.3.1 · p. 26. Cartesian products and the one-element set equip sets with their monoidal
+-- structure.
+#synth MonoidalCategory (Type)
+
+-- Example 2.3.2 · p. 26. In an additive category the binary coproduct is a biproduct. The finite-coproduct
+-- construction makes direct sum the tensor and zero the unit.
+#check monoidalOfHasFiniteCoproducts
+
+-- Example 2.3.3 · p. 26. Tensor products over a field give the monoidal structures on vector spaces and
+-- finite-dimensional vector spaces.
+#synth MonoidalCategory (FGModuleCat ℚ)
+
+-- Example 2.3.4 · p. 26. The diagonal action on a tensor product equips the representation category with a
+-- monoidal structure.
+#synth MonoidalCategory (Rep ℚ (Multiplicative ℤ))
+
+-- Example 2.3.5 · p. 27. Algebraic representations of an affine group tensor using its diagonal. Lie
+-- algebra representations act on a tensor product by x⊗id + id⊗x.
+
+-- Example 2.3.6 · p. 27. Multiplication in a monoid gives the tensor law on objects labelled by its
+-- elements. With trivial automorphism group the discrete category realizes this example.
+#synth MonoidalCategory (Discrete (Multiplicative ℤ))
+
+-- In the linear version (2.17), degree t of V ⊗ W is the direct sum of Vₐ ⊗ Wᵦ over a * b = t.
+-- Thus the degree-g and degree-h lines tensor to the degree-(g * h) line, with unit δ₁.
+#check GradedVec.convolutionι
+#check GradedVec.convolution_ext
+#check GradedVec.monoidal
+#check GradedVec.lineTensorIso
+#check GradedVec.lineUnitIso
+
+-- Example 2.3.8 · p. 28. Multiplying the associator in the graded model by a multiplicative 3-cocycle
+-- yields another monoidal category: the pentagon is precisely its cocycle equation.
+#check IsAssociatorCocycle
+#check TwistedGradedVec
+#check GradedVec.twistAssociator
+
+-- Remark 2.3.10 · p. 28. Cohomologous associator cocycles yield equivalent monoidal categories as in
+-- 2.6.1.
+
+-- Remark 2.3.11 · p. 28. Group-valued gradings and invertible arrows lead to categorical groups in §2.11.
+
+-- Example 2.3.12 · p. 28. Composition makes endofunctors monoidal, with identity functor as unit. Mathlib
+-- provides the structure explicitly.
+#check endofunctorMonoidalCategory
+
+-- Example 2.3.13 · p. 29. Bimodules over a ring tensor over that ring with the regular bimodule as unit.
+-- Mathlib constructs relative tensor products for internal bimodules.
+#check Bimod.tensorBimod
+
+-- Example 2.3.14 · p. 29. Tangles form a monoidal category under side-by-side juxtaposition, with
+-- composition given by stacking.
+
+/-! ### §2.4. Monoidal functors and their morphisms -/
+
+-- Definition 2.4.1 · p. 30. A strong monoidal functor has invertible tensor comparison maps that obey the
+-- associativity constraint.
+#check Functor.Monoidal
+#check Functor.Monoidal.μIso
+
+-- Remark 2.4.2 · p. 30. A monoidal structure on the same underlying functor can exist in several
+-- inequivalent ways.
+#check Functor.Monoidal
+
+-- Proposition 2.4.3 · p. 31. The tensor comparison intertwines both unitors and the unit comparison.
+#check Functor.LaxMonoidal.left_unitality
+#check Functor.LaxMonoidal.right_unitality
+
+-- Definition 2.4.5 · p. 31. The traditional strong monoidal data include a unit isomorphism and tensor
+-- isomorphisms satisfying three coherence laws.
+#check Functor.CoreMonoidal
+
+-- Remark 2.4.6 · p. 31. The unit comparison is the canonical identification of the unit in the target with
+-- the image of the source unit.
+#check Functor.Monoidal.εIso
+
+-- Remark 2.4.7 · p. 31. Identity functors and composites of strong monoidal functors have strong monoidal
+-- structures.
+example {C D E : Type*} [Category* C] [Category* D] [Category* E] [MonoidalCategory C] [MonoidalCategory D] [MonoidalCategory E] (F : C ⥤ D) (G : D ⥤ E) [F.Monoidal] [G.Monoidal] : (F ⋙ G).Monoidal := inferInstance
+
+-- Definition 2.4.8 · p. 31. A monoidal natural transformation preserves the unit and tensor comparison
+-- maps.
+#check NatTrans.IsMonoidal
+
+-- Remark 2.4.9 · p. 32. The component at the unit intertwines the two unit comparisons.
+#check NatTrans.IsMonoidal.unit
+
+-- Remark 2.4.10 · p. 32. A quasi-inverse to a monoidal equivalence inherits a monoidal structure, with
+-- monoidal unit and counit of the equivalence.
+#check Functor.Monoidal
+
+/-! ### §2.5. Examples of monoidal functors -/
+
+-- Example 2.5.1 · p. 32. Forgetting a group action, or restricting it along a group homomorphism, commutes
+-- with tensor products. The map below forgets to the underlying module.
+#check forget₂ (Rep ℚ (Multiplicative ℤ)) (ModuleCat ℚ)
+
+-- Example 2.5.2 · p. 32. Regrading along a homomorphism H → G adds together the components whose degrees
+-- have the same image. Multiplication of degrees makes this functor monoidal.
+
+-- Example 2.5.3 · p. 32. Tensoring with a bimodule gives an endofunctor on modules. Relative tensor
+-- product of bimodules corresponds to composition.
+
+-- Proposition 2.5.4 · p. 32. Statement only. For finite-dimensional A the resulting functor from finite
+-- A-bimodules to right-exact k-linear endofunctors of finite A-modules is a monoidal equivalence.
+
+-- Remark 2.5.5 · p. 32. Statement only. For unrestricted modules the analogous result uses right-exact
+-- functors commuting with filtered colimits.
+
+-- Example 2.5.6 · p. 33. A monoidal endomorphism of the identity on S-graded vector spaces scales the
+-- s-piece by a multiplicative function S → k. These scalars can vanish away from the units of S.
+
+/-! ### §2.6. Monoidal functors between categories of graded vector spaces -/
+
+-- Proposition 2.6.1 · p. 33. Statement only. For fixed f with compatible degree-three classes,
+-- the isomorphism classes of tensor structures form an H²-torsor. Two choices admit an
+-- isomorphism exactly when their ratio is a coboundary. The set of isomorphisms, when nonempty,
+-- is an H¹-torsor. Associators on fixed G and A up to the specified equivalence are classified by
+-- H³.
+
+-- Remark 2.6.2 · p. 34. The same classification applies to additive monoidal functors between the
+-- linearized, cocycle-twisted graded categories.
+
+-- Remark 2.6.3 · p. 34. Associator cocycles may be chosen normalized, with ω(g,1,h)=1, by changing by a
+-- coboundary.
+
+-- Example 2.6.4 · p. 34. For G=ℤ/n and complex coefficients, H³(G,ℂˣ)≅ℤ/n. The automorphism x↦ax acts on
+-- this parameter by a².
+
+/-! ### §2.7. Group actions on categories and equivariantization -/
+
+-- Definition 2.7.1 · p. 35. A weak group action on C is a monoidal functor from the discrete monoidal
+-- category of G to autoequivalences of C; a monoidal action uses monoidal autoequivalences.
+#check CategoricalGroupAction
+#check CategoricalGroupAction.equivalence
+#check MonoidalGroupAction
+
+-- Definition 2.7.2 · p. 35. An equivariant object is X with isomorphisms u_g:T_g X≅X satisfying u_g
+-- T_g(u_h)=u_gh γ_g,h. Morphisms intertwine every u_g.
+#check EquivariantObject
+#check EquivariantObject.Hom
+#check EquivariantObject.forget
+#check EquivariantObject.tensorObj
+
+/-! ### §2.8. The Mac Lane strictness theorem -/
+
+-- Definition 2.8.1 · p. 36. Strictness requires the associator and unitors to be the identity arrows after
+-- the corresponding object equalities. One can express this on the associated one-object bicategory.
+#check fun (C : Type*) [Category* C] [MonoidalCategory C] ↦ Bicategory.Strict (MonoidalSingleObj C)
+
+-- Example 2.8.2 · p. 36. Composition of endofunctors is strictly associative and unital; the constraints
+-- are the identity components.
+#check endofunctorMonoidalCategory
+
+-- Example 2.8.3 · p. 36. Finite sets modeled by natural-number cardinalities have strict tensor mn; on
+-- arrows the identification uses quotient and remainder.
+#check finProdFinEquiv
+
+-- Example 2.8.4 · p. 36. In the matrix model of finite vector spaces tensoring maps is the Kronecker
+-- product.
+#check Matrix.kronecker
+
+-- Theorem 2.8.5 · p. 36. Words of objects under concatenation form a strict
+-- monoidal category. Evaluating a word gives a strong monoidal equivalence with C.
+#check Strictification.wordStrict
+#check Strictification.strictMonoidalEquivalence
+#check Strictification.strictMonoidalEquivalence_isMonoidal
+
+-- Remark 2.8.6 · p. 38. A skeletal graded category with cohomologically nontrivial associator illustrates
+-- why strictification can require additional isomorphic objects.
+
+-- Remark 2.8.7 · p. 39. Every category has a skeleton. Requiring strictness and skeletality simultaneously
+-- can obstruct monoidal equivalence.
+#check Skeleton
+
+/-! ### §2.9. The coherence theorem -/
+
+-- Theorem 2.9.2 · p. 40. Coherence says that parallel composites of associators, unitors and inverses have
+-- the same value. In the free monoidal category each hom set is a subsingleton.
+#check FreeMonoidalCategory.subsingleton_hom
+
+-- Remark 2.9.3 · p. 40. Coherence identifies all parenthesizations, including insertions or deletions of
+-- the unit.
+
+/-! ### §2.10. Rigid monoidal categories -/
+
+-- Definition 2.10.1 · p. 40. EGNO's left dual X* has evaluation X* ⊗ X → 𝟙 and coevaluation 𝟙 → X ⊗ X*.
+-- The matching Mathlib class is HasRightDual X.
+#check HasRightDual
+#check ExactPairing
+
+-- Definition 2.10.2 · p. 40. EGNO's right dual *X has evaluation X ⊗ *X → 𝟙. The matching Mathlib class is
+-- HasLeftDual X.
+#check HasLeftDual
+
+-- Remark 2.10.3 · p. 40. An exact pairing between X and Y exhibits duality in both directions.
+#check hasLeftDualRightDual
+#check hasRightDualLeftDual
+
+-- Proposition 2.10.5 · p. 41. On either side, any two duals have a unique
+-- isomorphism preserving evaluation and coevaluation.
+#check existsUnique_rightDualIso
+#check existsUnique_leftDualIso
+
+-- Proposition 2.10.8 · p. 42. Duality moves tensor factors across Hom, naturally in the two free
+-- variables. Both left and right tensoring adjunctions are available.
+#check tensorLeftHomEquiv
+#check tensorRightHomEquiv
+#check tensorLeftAdjunction
+#check tensorRightAdjunction
+
+-- Remark 2.10.9 · p. 42. A pairing gives an adjunction on each side between the corresponding tensoring
+-- functors.
+#check tensorLeftAdjunction
+#check tensorRightAdjunction
+
+-- Remark 2.10.10 · p. 42. A dual represents the appropriate tensor-Hom functor, explaining uniqueness via
+-- Yoneda.
+
+-- Definition 2.10.11 · p. 42. A rigid monoidal category admits left and right duals for every object.
+#check RigidCategory
+
+-- Example 2.10.12 · p. 42. Finite-dimensional spaces have their ordinary vector-space duals. Mathlib
+-- provides the book's left-dual instance.
+#check FGModuleCat.rightRigidCategory
+
+-- Example 2.10.13 · p. 43. The dual of a finite-dimensional group representation uses the inverse group
+-- action on the dual vector space.
+#check Representation.dual
+
+-- Example 2.10.14 · p. 43. Vec_G is rigid exactly when every degree in the monoid is invertible.
+-- In a group, δ_g pairs with δ_(g⁻¹). A homogeneous basis extends duality to all objects.
+#check GradedVec.rigid_iff_isUnit
+#check GradedVec.linePairing
+#check GradedVec.rigid
+#check TwistedGradedVec.rigid
+
+/-! ### §2.11. Invertible objects and Gr-categories -/
+
+-- Definition 2.11.1 · p. 43. For an exact pairing, evaluation and coevaluation are isomorphisms exactly
+-- when the object has a two-sided tensor inverse. Tensoring by such an object on either side gives an
+-- equivalence.
+#check IsTensorInvertible
+#check isTensorInvertible_iff_pairing_isIso
+#check IsTensorInvertible.isEquivalence_tensorLeft
+#check IsTensorInvertible.isEquivalence_tensorRight
+
+-- Example 2.11.2 · p. 44. A one-dimensional group representation has inverse its dual; in the
+-- cocycle-twisted graded category, the inverse degree is g⁻¹. Given the tensor and unit isomorphisms
+-- for homogeneous lines, their invertibility follows for every associator.
+#check GradedVec.simple_tensorInvertible
+
+-- Proposition 2.11.3 · p. 44. The dual of an invertible object is invertible, and its left and right duals
+-- are isomorphic. The tensor product of two invertibles has an inverse obtained by reversing the order of
+-- their inverses.
+#check IsTensorInvertible.dual
+#check IsTensorInvertible.dualIso
+#check IsTensorInvertible.tensor
+
+-- Definition 2.11.4 · p. 44. A categorical group is a monoidal groupoid all of whose objects are
+-- tensor-invertible.
+#check IsCategoricalGroup
+
+-- Theorem 2.11.5 · p. 44. Statement only. A categorical group determines (G,A,[ω]). Two triples
+-- classify equivalent categorical groups exactly when group isomorphisms f and φ identify the
+-- actions and satisfy φ∗[ω] = f∗[ω′], with pushforward on coefficients and pullback on the group.
+
+/-! ### §2.12. 2-categories -/
+
+-- Definition 2.12.1 · p. 45. In a strict 2-category the composition and unit constraints of a bicategory
+-- are identities.
+#check Bicategory.Strict
+
+-- Definition 2.12.2 · p. 45. A weak 2-category has associator and unitors for horizontal composition,
+-- subject to pentagon and triangle.
+#check Bicategory
+
+-- Remark 2.12.3 · p. 46. The terminology 0-cells, 1-cells and 2-cells refers to objects, arrows and
+-- morphisms between parallel arrows.
+
+-- Example 2.12.4 · p. 46. Categories, functors and natural transformations give the strict 2-category Cat.
+#synth Bicategory.Strict Cat
+
+-- Example 2.12.5 · p. 46. Rings, bimodules and bimodule homomorphisms form a bicategory. Horizontal
+-- composition tensors over the middle ring.
+#check Bimod.tensorBimod
+
+-- Example 2.12.6 · p. 46. Restricting a bicategory to the endomorphisms of an object yields a monoidal
+-- category. Conversely, a monoidal category gives a one-object bicategory.
+#check MonoidalSingleObj
+#check EndMonoidal
+
+/-! ### §2.13. Bibliographical notes -/
+
+-- pp. 46–47. Notes on strictification, coherence, actions, duals and categorical groups.
+end Chapter02
+
+end books.Etingof_Tensor_Categories

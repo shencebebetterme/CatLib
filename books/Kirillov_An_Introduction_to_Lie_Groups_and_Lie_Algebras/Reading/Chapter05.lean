@@ -1,0 +1,327 @@
+module
+
+public import CatLib.LieTheory.EnvelopingAlgebra.Filtration
+import Mathlib.Algebra.Lie.AdjointAction.JordanChevalley
+import Mathlib.Algebra.Lie.CartanCriterion
+import Mathlib.Algebra.Lie.Classical
+import Mathlib.Algebra.Lie.LieTheorem
+import Mathlib.Algebra.Lie.SemiDirect
+import Mathlib.Algebra.Lie.Sl2
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.LinearAlgebra.Eigenspace.Semisimple
+import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
+
+namespace books.Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras
+
+open CatLib.LieTheory
+
+section Chapter05
+
+/-! # Chapter 5. Structure Theory of Lie Algebras
+
+The structure results use finite-dimensional real or complex Lie algebras.
+The enveloping algebra itself and its modules need not be finite-dimensional. -/
+
+/-! ### §5.1. Universal enveloping algebra -/
+
+-- Definition 5.1 (pp. 71–72). In the tensor algebra impose
+-- ι(x)ι(y) − ι(y)ι(x) = ι([x,y]). The result is a unital associative algebra.
+#check UniversalEnvelopingAlgebra
+#check UniversalEnvelopingAlgebra.Rel.lie_compat
+
+-- Example 5.2 (p. 72). For abelian L, U(L) is the symmetric
+-- algebra on L. Choosing a basis yields a polynomial algebra in dim L variables.
+#check abelianEnvelopingEquiv
+#check SymmetricAlgebra.equivMvPolynomial
+
+-- Example 5.3 (p. 72). For sl₂ the relations are ef−fe=h, he−eh=2e,
+-- hf−fh=−2f. The printed first relation repeats ef. The bracket data below
+-- gives the corrected relation in U(sl₂) via the canonical Lie homomorphism.
+#check IsSl2Triple.lie_e_f
+#check UniversalEnvelopingAlgebra.ι
+
+-- Theorem 5.4 (p. 72). Lie homomorphisms from L to an associative algebra
+-- with commutator bracket correspond bijectively to algebra maps from U(L).
+#check UniversalEnvelopingAlgebra.lift
+
+-- Corollary 5.5 (p. 72). Apply the equivalence with A = End(V) to pass
+-- between L-actions and U(L)-module structures. Restricting to the generators
+-- recovers the original action.
+#check UniversalEnvelopingAlgebra.lift_ι_apply
+
+-- Example 5.6 (p. 72). The Casimir ef+fe+h²/2 commutes with the generators
+-- and thus lies in the center of U(sl₂). The checked calculation doubles the
+-- Casimir, clearing the denominator. By Schur it acts by scalars on irreducibles.
+#check doubledCasimir_commutes
+
+-- Proposition 5.7 (p. 73). The adjoint action extends to derivations of U(L)
+-- by x·a = ι(x)a − aι(x). Vanishing of these commutators characterizes the center.
+-- Statement only for uniqueness of the derivation extension.
+#check enveloping_mem_center_iff
+
+/-! ### §5.2. Poincaré–Birkhoff–Witt theorem -/
+
+-- Equation (5.4), p. 73. The filtered piece Uₚ is spanned by words of length ≤ p.
+#check envelopingFiltration
+
+-- Proposition 5.8 (pp. 73–74). Multiplication adds the bounds on word length.
+-- Statement only for the sharper bracket bound [Uₚ,U_q] ⊆ U_{p+q−1} (p+q > 0)
+-- and for spanning Uₚ by basis monomials in increasing order of degree sum ≤ p.
+#check mul_mem_envelopingFiltration
+
+-- Corollary 5.9 (p. 74). Each filtered piece of a finite-dimensional Lie algebra
+-- is finite-dimensional even though the enveloping algebra can be infinite-dimensional.
+#check finite_envelopingFiltration
+
+-- Corollary 5.10 (p. 74). Statement only. The associated graded algebra
+-- ⊕ Uₚ/Uₚ₋₁ (with U₋₁=0) is commutative.
+
+-- Theorem 5.11 (p. 74). Statement only. The nondecreasing basis words of total
+-- degree at most p form a basis for Uₚ. The predicate records independence and span.
+#check FilteredPBW
+
+-- Theorem 5.12 (pp. 74–75). Statement only. The symbol map
+-- Sym(L) → gr U(L) is a graded-algebra isomorphism, sending each product of p
+-- vectors to its class modulo Uₚ₋₁.
+
+-- Corollary 5.13 (p. 75). Statement only. The canonical Lie homomorphism L → U(L)
+-- is injective, so L embeds as the degree-one generators.
+
+-- Corollary 5.14 (p. 75). Statement only. For subalgebras L₁,L₂ complementary
+-- as vector spaces, multiplication gives a linear isomorphism U(L₁)⊗U(L₂) ≃ U(L).
+
+-- Corollary 5.15 (p. 75). Statement only. U(L) has no zero divisors.
+
+-- Theorem 5.16 (p. 75). Statement only. In characteristic zero, averaging a
+-- degree-p word over all p! orderings induces an L-module isomorphism Sym(L) ≃ U(L).
+
+/-! ### §5.3. Ideals and commutant -/
+
+-- Lemma 5.17 (p. 75). For a Lie homomorphism f, the kernel is an ideal,
+-- the image is a subalgebra, and f identifies the quotient by the kernel with the image.
+#check LieHom.quotKerEquivRange
+
+-- Lemma 5.18 (p. 75). Intersections, sums, and bracket spans of ideals are
+-- ideals. Mathlib uses ⊓, ⊔, and ⁅I,J⁆ respectively; the latter has the stated linear span.
+#check LieSubmodule.lieIdeal_oper_eq_linear_span
+
+-- Definition 5.19 (p. 76). The commutant [L,L] is the linear span of all brackets.
+#check LieAlgebra.coe_derivedSeries_one_eq
+
+-- Lemma 5.20 (p. 76). The derived ideal is the least ideal giving an abelian quotient.
+#check abelian_quotient_iff_derived_le
+
+-- Example 5.21 (p. 76). All commutators have trace zero. Statement only for
+-- the converse span computation: over ℝ or ℂ both [glₙ,glₙ] and [slₙ,slₙ] equal slₙ.
+#check LieAlgebra.matrix_trace_commutator_zero
+
+/-! ### §5.4. Solvable and nilpotent Lie algebras -/
+
+-- Definition 5.22 (p. 76). Start the derived series at the whole algebra and
+-- replace each term D by [D,D].
+#check LieAlgebra.derivedSeries
+#check LieAlgebra.derivedSeriesOfIdeal_succ
+
+-- Proposition 5.23 (p. 76). Termination of the derived series is equivalent
+-- to a finite subnormal series with abelian quotients and to vanishing of all
+-- balanced binary brackets of depth n for some n. Statement only for the two
+-- alternative characterizations; the recursion and abelian quotient criterion are checked.
+#check LieAlgebra.abelian_iff_derived_one_eq_bot
+
+-- Definition 5.24 (p. 76). Solvability means some derived-series term is zero.
+#check LieAlgebra.isSolvable_iff
+
+-- Definition 5.25 (p. 77). The lower central series repeatedly brackets with
+-- the whole algebra. On a Lie algebra take its adjoint module M = L.
+#check LieModule.lowerCentralSeries_succ
+
+-- Proposition 5.26 (p. 77). Statement only for the equivalent descriptions:
+-- the lower central series terminates iff there is a finite ideal chain
+-- L = a₀ ⊇ ⋯ ⊇ aₖ = 0 with [L,aᵢ] ⊆ aᵢ₊₁, iff every sufficiently long
+-- left-nested bracket vanishes.
+
+-- Definition 5.27 (p. 77). Nilpotency means the lower central series reaches zero.
+#check LieModule.isNilpotent_iff
+
+-- Example 5.28 (p. 77). Statement only. Upper triangular matrices form a
+-- solvable Lie algebra; the strictly upper triangular ones form a nilpotent
+-- Lie algebra, since each bracket lowers the standard flag.
+
+-- Theorem 5.29 (pp. 77–78). Solvability and nilpotency pass to subalgebras and
+-- quotients and can be checked after complexification. Nilpotency implies
+-- solvability. Extensions of solvable algebras are solvable. Checked below are
+-- solvable base change, restriction, quotient and the nilpotent-to-solvable implication.
+-- Statement only for the remaining parts here.
+#check LieAlgebra.isSolvable_tensorProduct_iff
+#check Function.Injective.lieAlgebra_isSolvable
+#check Function.Surjective.lieAlgebra_isSolvable
+#check LieAlgebra.isSolvable_of_isNilpotent
+
+/-! ### §5.5. Lie's and Engel's theorems -/
+
+-- Theorem 5.30 (p. 78). Statement only for the full flag formulation.
+-- Any finite-dimensional complex representation of a solvable Lie algebra
+-- admits a common upper triangularizing basis. The eigenline step follows.
+
+-- Proposition 5.31 (p. 78). A nonzero complex module for a solvable Lie algebra
+-- has a common eigenvector. Mathlib supplies a linear functional χ with nonzero
+-- simultaneous χ-weight space.
+#check LieModule.exists_nontrivial_weightSpace_of_isSolvable
+
+-- Corollary 5.32 (p. 79). Statement only. Irreducibles of a solvable algebra
+-- over ℂ have dimension one. A solvable complex algebra has a full flag of
+-- ideals, and a complex algebra is solvable iff its derived algebra is nilpotent.
+
+-- Theorem 5.33 (p. 79). A Lie algebra of nilpotent endomorphisms admits a
+-- common strictly upper triangular basis. The checked form of Engel gives
+-- a finite lower central filtration on V; refining it gives the basis.
+#check LieModule.isNilpotent_iff_forall'
+
+-- Theorem 5.34 (p. 79). Engel's criterion for L itself uses ad(x) on L for every x.
+#check LieAlgebra.isNilpotent_iff_forall
+
+/-! ### §5.6. The radical. Semisimple and reductive algebras -/
+
+-- Definition 5.35 (p. 80). Kirillov defines semisimple by absence of nonzero
+-- solvable ideals. In characteristic zero this agrees with the direct-sum
+-- definition named IsSemisimple in Mathlib.
+#check LieAlgebra.hasTrivialRadical_iff_no_solvable_ideals
+
+-- Definition 5.36 (p. 80). A simple Lie algebra is nonabelian and has no
+-- ideals other than zero and itself.
+#check LieAlgebra.IsSimple
+
+-- Lemma 5.37 (p. 80). A simple Lie algebra has trivial solvable radical.
+section
+variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] [LieAlgebra.IsSimple K L]
+#synth LieAlgebra.HasTrivialRadical K L
+end
+
+-- Example 5.38 (p. 80). Statement only. The adjoint sl₂(ℂ)-module is
+-- irreducible: an ideal stable under ad h is spanned by a subset of e,f,h,
+-- and any one of these basis elements generates the whole ideal.
+#check LieAlgebra.SpecialLinear.sl (Fin 2) ℂ
+
+-- Proposition 5.39 (p. 80). The radical is the unique largest solvable ideal.
+-- Its solvability uses the Noetherian hypothesis satisfied in finite dimension.
+#check LieAlgebra.radicalIsSolvable
+#check LieAlgebra.LieIdeal.solvable_iff_le_radical
+
+-- Theorem 5.40 (p. 81). Statement only. L/rad(L) has trivial solvable radical,
+-- and a solvable ideal I with semisimple quotient must equal rad(L).
+
+-- Theorem 5.41 (p. 81). Statement only. In characteristic zero, the radical
+-- admits a complementary semisimple Lie subalgebra. The sum is direct as vector
+-- spaces and is a semidirect sum as Lie algebras.
+
+-- Example 5.42 (p. 81). For rotations acting on translations the semidirect
+-- bracket has translation component A₁b₂−A₂b₁ and rotation component [A₁,A₂].
+-- Statement only for the identification of the translation ideal with the radical.
+-- The group written here is the orientation-preserving Euclidean group of ℝ³.
+#check LieAlgebra.SemiDirectSum.lie_eq_mk
+
+-- Theorem 5.43 (p. 81). Statement only. In each finite-dimensional irreducible
+-- complex representation ρ, every element of rad(L) acts by a scalar, and
+-- [L,rad(L)] is contained in ker ρ.
+
+-- Definition 5.44 (p. 82). Reductivity means rad(L) equals the center;
+-- equivalently the quotient by the center is semisimple in the book's setting.
+#check LieAlgebra.HasCentralRadical
+
+/-! ### §5.7. Invariant bilinear forms and semisimplicity of classical Lie algebras -/
+
+-- Lemma 5.45 (p. 82). For an invariant bilinear form, the orthogonal space
+-- to an ideal is an ideal, including the radical of the form when the ideal is L.
+-- Mathlib tests B(i,x) = 0. For the book's condition B(x,i) = 0 use the flipped form.
+#check LieAlgebra.InvariantForm.orthogonal
+
+-- Example 5.46 (p. 82). The defining representation of glₙ gives tr(XY).
+-- Cyclicity makes it symmetric and yields tr([X,Y]Z) = tr(X[Y,Z]).
+#check Matrix.trace_mul_comm
+
+-- Proposition 5.47 (p. 82). The form B(x,y)=tr(ρ(x)ρ(y)) is symmetric and invariant.
+#check LieModule.traceForm_isSymm
+#check LieModule.traceForm_lieInvariant
+
+-- Theorem 5.48 (p. 83). Statement only. If the trace form of some finite-dimensional
+-- representation of L is nondegenerate then the radical of L equals its center.
+
+-- Theorem 5.49 (p. 83). Statement only. All classical Lie algebras in §2.7 are
+-- reductive. Over K = ℝ or ℂ, slₙ(K), soₙ(K) for n > 2, and sp₂ₙ(K) are semisimple,
+-- as is suₙ over ℝ. The decompositions glₙ = K·I ⊕ slₙ and uₙ = iℝ·I ⊕ suₙ
+-- exhibit their one-dimensional centers for n ≥ 1.
+
+/-! ### §5.8. Killing form and Cartan's criterion -/
+
+-- Definition 5.50 (p. 83). The Killing form uses the adjoint representation.
+-- For an ideal, it is the restriction of the ambient Killing form.
+#check killingForm_apply_apply
+#check LieIdeal.killingForm_eq
+
+-- Example 5.51 (pp. 83–84). In the basis (e,h,f) the nonzero entries are
+-- K(h,h)=8 and K(e,f)=K(f,e)=4. Check the traces of the displayed adjoint matrices.
+example :
+    let e : Matrix (Fin 3) (Fin 3) ℤ := !![0,-2,0; 0,0,1; 0,0,0]
+    let h : Matrix (Fin 3) (Fin 3) ℤ := !![2,0,0; 0,0,0; 0,0,-2]
+    let f : Matrix (Fin 3) (Fin 3) ℤ := !![0,0,0; -1,0,0; 0,2,0]
+    (h * h).trace = 8 ∧ (e * f).trace = 4 ∧ (f * e).trace = 4 := by decide
+
+-- Theorem 5.52 (p. 84). Cartan's solvability criterion: K(L,[L,L])=0 iff L
+-- is solvable. Mathlib proves the implication to solvability. Statement only
+-- here for vanishing from solvability.
+#check LieAlgebra.isSolvable_of_killingForm_apply_lie_eq_zero
+
+-- Theorem 5.53 (p. 84). The radical vanishes exactly when the Killing form
+-- is nondegenerate. IsKilling expresses nondegeneracy.
+#check LieAlgebra.hasTrivialRadical_iff_isKilling
+
+-- Theorem 5.54 (p. 84). The commuting nilpotent and semisimple parts of A are
+-- unique. For Aₛ semisimple part, ad(Aₛ) is the semisimple part of ad(A);
+-- both ad(Aₛ) and ad(conjSpec(Aₛ)) are polynomials in ad(A) vanishing at zero.
+-- Conjugation here acts on eigenvalues on each eigenspace. See 5.59–5.61
+-- for the checked decomposition and the remaining polynomial assertions.
+#check Module.End.isNilpotent_isSemisimple_unique
+
+-- Lemma 5.55 (p. 84). Statement only. A complex matrix Lie algebra L is solvable
+-- if tr(xy)=0 for every x∈[L,L], y∈L. The checked ingredient gives nilpotence
+-- of the derived action under the stronger assumption that its entire trace form vanishes.
+#check LieModule.isNilpotent_derivedSeries_of_traceForm_eq_zero
+
+/-! ### §5.9. Jordan decomposition -/
+
+-- Definition 5.56 (p. 85). Nilpotence means some power is zero. A semisimple
+-- operator admits an invariant complement to every invariant subspace.
+#check IsNilpotent
+#check Module.End.isSemisimple_iff
+
+-- Lemma 5.57 (p. 85). Over ℂ a semisimple operator is diagonalizable and conversely.
+-- Restrictions to invariant subspaces and the induced quotient maps remain semisimple.
+-- Commuting semisimple operators have semisimple sum; commuting nilpotents have
+-- nilpotent sum. The checked implications include diagonalizability and restriction.
+#check Module.End.IsSemisimple.iSup_eigenspace_eq_top
+#check Module.End.IsSemisimple.restrict
+#check Module.End.IsSemisimple.add_of_commute
+#check Commute.isNilpotent_add
+
+-- Remark 5.58 (p. 85). Over ℝ, a semisimple operator may have nonreal
+-- eigenvalues. Restriction, quotient, and the commuting-sum conclusions still hold.
+
+-- Theorem 5.59 (pp. 85–86). Every finite-dimensional endomorphism over ℂ has
+-- a unique commuting decomposition into nilpotent and semisimple terms, both
+-- in the one-generator polynomial algebra K[A].
+#check Module.End.exists_isNilpotent_isSemisimple
+#check Module.End.isNilpotent_isSemisimple_unique
+
+-- Theorem 5.60 (p. 86). The adjoint of the semisimple part is a polynomial in
+-- ad(A) and gives its semisimple part. The checked membership states polynomiality.
+-- On End(V), evaluating at the identity operator shows this polynomial has constant term zero.
+#check LieAlgebra.ad_mem_adjoin_of_isSemisimple
+#check LieAlgebra.ad_isSemisimple_of_isSemisimple
+
+-- Theorem 5.61 (pp. 86–87). Statement only. Let S preserve the eigenspaces
+-- of Aₛ and act by the conjugate eigenvalue on each. There exists Q ∈ tℂ[t]
+-- with ad(S) = Q(ad(A)), obtained by interpolation on differences of eigenvalues.
+
+end Chapter05
+
+end books.Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras

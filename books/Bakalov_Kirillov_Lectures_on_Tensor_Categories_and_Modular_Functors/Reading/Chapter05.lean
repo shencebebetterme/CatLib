@@ -1,0 +1,328 @@
+module
+
+public import CatLib.ModularFunctor.SurfaceBlocks
+public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
+public import CatLib.ModularFunctor.SurfaceInvariants
+public import CatLib.CategoryTheory.CoherentFamily
+public import CatLib.FusionCategory.Grothendieck.FusionDuality
+public import CatLib.Modular.Basic
+public import CatLib.TensorCategory.Ribbon.Basic
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.CategoryTheory.Endomorphism
+
+/-! # Chapter 5. Modular Functors
+
+In this chapter τ is a vector space attached to an oriented surface and its boundary
+labels. Cutting a surface decomposes this space into summands indexed by the labels
+on the cuts. The problem is to compare different cuttings of the same surface.
+-/
+
+namespace books.Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors
+
+open CatLib.ModularFunctor
+open CategoryTheory CategoryTheory.MonoidalCategory
+open CatLib
+open scoped MonoidalCategory
+
+section Chapter05
+
+/-! ## 5.1. Modular functors
+
+The supplied scan omits printed p. 94 and repeats p. 96. The end of 5.1.1 and entries
+5.1.2–5.1.5 on the missing leaf are reconstructed from the authors' May 2000 preliminary
+Chapter 5 (https://www.math.stonybrook.edu/~kirillov/tensor/tensor.html); the printed
+discussion resumes in the middle of 5.1.5 on p. 95.
+-/
+
+-- Definition 5.1.1 · pp. 93–94. A topological d-dimensional modular functor is a
+-- symmetric monoidal assignment of spaces to oriented closed d-manifolds. Maps are
+-- induced by oriented homeomorphisms modulo isotopy; the sphere and ∅ have space k.
+#check Functor.Braided
+-- Remark 5.1.2 · p. 94. Restricting a (d+1)-TQFT to its d-manifolds gives a unitary
+-- modular functor: orientation reversal identifies τ(N̄) with the dual of τ(N).
+-- Definition 5.1.3 · p. 94. Γ is the groupoid of those manifolds and isotopy classes.
+-- Γ(N) = Aut(N); a functor on Γ acts on the space τ(N) by a group homomorphism.
+#check Functor.mapAut
+-- Theorem 5.1.4 (Dehn) · p. 94. Statement only. Twists about simple closed curves
+-- generate the mapping class group of a connected closed oriented surface.
+-- Example 5.1.5 · pp. 94–95. Γ₁ ≅ SL₂(ℤ). In its presentation on s,t the cubic
+-- relation alone implies s²t = ts². Meridian and longitude twists also generate it.
+#check square_commutes_of_torus_relation
+-- Definition 5.1.6 · p. 95. An extended surface has one oriented circle parameterization
+-- per boundary component; genus is calculated after capping. On reversal use the
+-- opposite circle orientation in the parameterization. Maps respect parameterizations.
+-- Definition 5.1.7 · p. 95. Teich is the extended-surface groupoid modulo isotopy;
+-- Γg,n denotes its automorphism group, Γ′g,n the kernel of the boundary permutation.
+-- Twists generate the pure group; adding boundary exchanges generates the full group.
+-- Proposition 5.1.8 · p. 96. Statement only. The following two descriptions and
+-- the parameterized boundaries of 5.1.6 give equivalent groupoids, compatibly with reversal.
+-- Definition 5.1.9 · p. 96. Mark one point per boundary circle; reversal fixes each mark.
+-- Definition 5.1.10 · p. 96. Cap the circles, mark their centers with nonzero tangent
+-- vectors, and negate the vectors when reversing orientation.
+-- Example 5.1.11 · p. 96. Statement only. Γ₁,₁ has presentation ⟨s,t | (st)³=s²⟩;
+-- s² is central and s⁴ is the inverse boundary twist.
+-- Example 5.1.12 · p. 97. Statement only. Compactly supported mapping classes of the
+-- plane with n tangent-marked points form the framed braid group ℤⁿ ⋊ Bₙ, with the
+-- braid permuting coordinates.
+
+-- Definition 5.1.13 · pp. 97–98. A C-extended modular functor assigns polylinear
+-- finite-dimensional spaces τ(Σ;Wα), functorial under isotopy classes and monoidal
+-- under disjoint union. Fix a symmetric R = ⨁ᵢ Aᵢ ⊠ Bᵢ in Ind(C ⊠ C). Sewing α to β
+-- identifies ⨁ᵢ τ(Σ;Wα′,Aᵢ,Bᵢ) with τ(Σ_glued;Wα′). Sewing respects disjoint union,
+-- is symmetric in α,β via R, and commutes for disjoint pairs; τ(S²) = k.
+-- Remark 5.1.14 · p. 98. A bijection from the boundary set to a finite set S
+-- reindexes the functor; changing S acts by the inverse relabeling.
+-- Definition 5.1.15 · p. 98. Nondegeneracy requires each label V to appear in some
+-- nonzero block τ(Σ;V,…). The printed “any object V” requires V ≠ 0: polylinearity
+-- makes every block with a zero insertion zero. Testing on simples suffices here.
+-- Definition 5.1.16 · p. 99. A unitary MF has natural duality τ(Σ̄) ≅ τ(Σ)*,
+-- compatible with homeomorphisms and disjoint union. Under gluing its pairing is the
+-- sum of the component pairings with nonzero weights aᵢ, as in (5.1.4).
+
+/-! ## 5.2. The Lego game -/
+
+-- Definition 5.2.1 · p. 99. A parameterization is a system of disjoint marked cuts
+-- and identifications of the complementary components with the standard holed spheres
+-- S₀,ₙ, up to isotopy. An ordered star graph on each sphere encodes its identification.
+-- Moves (5.2.2)–(5.2.9) · pp. 100–104. Z cyclically rotates the holes, B exchanges
+-- the last two on S₀,₃, and F removes a separating cut between distinct spheres.
+-- Generalized F and B allow arbitrary distinguished edges or blocks of adjacent holes.
+-- MF1: Zⁿ = 1. MF2: exchanging the two sides gives the same rotated fusion.
+-- MF3: successive fusions along a chain commute. MF4: disjoint moves commute.
+-- MF5: attaching a cylinder commutes with each move. MF6: braiding a block of two
+-- holes across another hole factors into the two exchanges, in either direction.
+-- MF7: the two boundary twists on the annulus agree.
+
+-- Theorem 5.2.3 · p. 104. Statement only. For genus zero the complex with
+-- parameterizations as vertices, Z,B,F as edges and MF1–MF7 as 2-cells is connected
+-- and simply connected. In a space with that property there is precisely one path
+-- class between any two parameterizations.
+#check simply_connected_iff_unique_homotopic
+-- Example 5.2.4 · p. 104. A boundary twist is performed by inserting a nearby cut,
+-- doing the inverse generalized braid in the resulting annulus and fusing the cut.
+-- S-move · pp. 104–105. On a one-holed torus it exchanges the old meridional cut
+-- with the new one of Fig. 5.11, leaving the rest of the parameterization fixed.
+-- Remark 5.2.6 · p. 105. Under the identification with homeomorphisms to S₁,₁ this
+-- is composition by s. MF8 imposes S² = Z⁻¹Bα,c₁ and (ST)³ = S²; MF9 identifies the
+-- two paths on the twice-holed torus shown in Fig. 5.14, equation (5.2.12).
+-- Remark 5.2.7 · p. 107. These attaching paths are loops because their terminal
+-- marking and cuts equal their initial ones for the corresponding group relation.
+-- Remark 5.2.8 · p. 107. Resolving the generalized S- and B-moves in (5.2.13)
+-- recovers MF9 on the two-holed torus.
+-- Example 5.2.9 · p. 107. Statement only for the presentation by moves. On the
+-- one-holed torus (ST)³ = S², S²T = TS² and S⁴ is the inverse boundary twist.
+#check square_commutes_of_torus_relation
+-- Theorem 5.2.10 · pp. 107–108. Statement only. In arbitrary genus, adjoining
+-- the S-move and relations MF8–MF9 gives a connected and simply connected complex.
+
+/-! ## 5.3. Ribbon categories via the Hom spaces -/
+
+-- Lemma 5.3.1 · p. 108. Statement only for existence: additive functors from the
+-- split semisimple category to finite-dimensional vector spaces are exact, and finite
+-- support on simple labels gives corepresentability (representability contravariantly).
+-- Once corepresented, transformations F → F′ correspond to arrows X_F′ → X_F.
+#check Functor.CorepresentableBy.uniqueUpToIso
+#check Coyoneda.fullyFaithful
+
+-- Definition 5.3.2 · pp. 109–110. Moore–Seiberg data are locally finite n-point block
+-- functors, cyclic isomorphisms Z, a symmetric ind-object R, sewing isomorphisms G,
+-- and the three-point exchange σ. MS1 requires each simple to occur nontrivially;
+-- MS2 normalizes the zero-point functor to identity; MS3 is associativity of sewing;
+-- MS4 requires Zⁿ = id; MS5 equates sewings with reversed components after rotation;
+-- MS6 gives the hexagon for σ and σ⁻¹; MS7 makes rotation intertwine the two braids
+-- on a two-point block. Formula (5.3.3) gives the blocks of a ribbon category.
+#check surfaceBlock
+-- Proposition 5.3.3 · p. 110. Statement only. From a semisimple ribbon category,
+-- take Hom(𝟙,⊗ᵢAᵢ), R = ⨁ᵢ Vᵢ* ⊠ Vᵢ, rotate by double duality, glue by duality and
+-- composition, and exchange by braiding. These satisfy all seven MS axioms.
+#check tensorLeftHomEquiv
+#check RibbonStructure
+-- Definition 5.3.4 · p. 111. A weak dual corepresents X ↦ Hom(𝟙,V⊗X). Weak rigidity
+-- requires this assignment to give a contravariant equivalence. Applying the Hom
+-- equivalence to the identity supplies a coevaluation. Rigidity supplies weak duals.
+#check WeakRigidity
+#check weakCoevaluation
+#check rigidWeakDual
+-- Definition 5.3.5 · p. 111. A weakly ribbon category adds braiding and a natural
+-- twist compatible with tensor, unit and weak duality, (2.2.8)–(2.2.10).
+-- Remark 5.3.7 · p. 111. The authors knew no semisimple abelian weakly rigid category
+-- failing rigidity. They do not assert an implication. The question in the book's
+-- finite-length semisimple setting has the following Lean formulation.
+/-- For a monoidal abelian category `C`, does finite semisimplicity together with
+weak rigidity imply the existence of a rigid structure? Remark 5.3.7 raises this
+question; no proof is asserted. -/
+def SemisimpleWeakRigidityQuestion (C : Type*) [Category* C] [Abelian C] [MonoidalCategory C] :
+    Prop :=
+  (∀ X : C, IsFiniteSemisimple X) → Nonempty (WeakRigidity C) → Nonempty (RigidCategory C)
+
+-- Theorem 5.3.8 · pp. 111–116. Statement only. The formulas (5.3.3)–(5.3.7)
+-- give MS data for any semisimple weakly ribbon category. Conversely every MS datum
+-- arises this way; duality and tensor product are recovered by corepresenting blocks.
+-- Lemma 5.3.9 · p. 112. Statement only (MS data). There is an involution i ↦ i*
+-- with dim⟨Vᵢ,Vⱼ⟩ = δᵢ,ⱼ* and R ≅ ⨁ᵢ Vᵢ ⊠ Vᵢ*. EGNO proves the involution under
+-- the stronger hypothesis that the starting category is already fusion.
+#check fusionDualClass_involutive
+-- Lemma 5.3.10 · p. 113. Statement only. All composites of the flattening maps
+-- (5.3.10) from a nested tensor word to the flat word agree.
+-- Lemma 5.3.11 · p. 114. Statement only. Flattening A ⊗ (𝟙 ⊗ B) and deleting the
+-- unit commute in the reconstruction from MS data.
+-- Corollary 5.3.12 · p. 114. Statement only for the reconstruction: the unitors
+-- obtained from (5.3.13) obey the triangle. The required equation in Mathlib is:
+#check MonoidalCategory.triangle
+-- Proposition 5.3.13 · pp. 115–116. Statement only. In a semisimple weakly rigid
+-- category with V** ≅ V, project id ⊗ i_Vᵢ : Vᵢ* → (Vᵢ* ⊗ Vᵢ) ⊗ Vᵢ* onto the
+-- unit channel of the first pair. The resulting aᵢ : 𝟙 → Vᵢ* ⊗ Vᵢ is nonzero
+-- for every i iff the category is rigid.
+-- Proposition 5.3.14 · p. 116. Statement only. If sewing on the reconstructed Hom
+-- blocks is contraction by a single e : ⨁ᵢ Vᵢ* ⊗ Vᵢ → 𝟙, its restrictions give
+-- evaluations making the semisimple weakly ribbon category rigid.
+
+/-! ## 5.4. Modular functors in genus zero and tensor categories -/
+
+-- Theorem 5.4.1 (Moore–Seiberg) · pp. 116–118. Statement only. A semisimple weakly
+-- ribbon category gives a unique nondegenerate genus-zero MF with standard sphere
+-- blocks Hom(𝟙,W₁⊗⋯⊗Wₙ), sewing kernel ⨁ᵢ Vᵢ* ⊠ Vᵢ and moves z,b,F acting as Z,σ,G.
+-- Boundary twists act by θ. In the rigid case duality gives the pairing with weights
+-- dᵢ⁻¹. Conversely these prescriptions recover a unique weakly ribbon structure from
+-- a nondegenerate genus-zero MF. For a cut surface, sum over labelings of cuts and
+-- tensor the block for each complementary sphere, as in (5.4.4).
+#check CoherentFamily.coverEquivalence
+-- Example 5.4.2 · pp. 118–119. On the four-holed sphere F identifies
+-- ⨁ᵢ ⟨A,B,Vᵢ⟩ ⊗ ⟨Vᵢ*,C,D⟩ with ⟨A,B,C,D⟩; Z then gives ⟨D,A,B,C⟩.
+-- Taking dimensions gives the sum of products of the two three-point multiplicities.
+#check sewing_finrank
+
+/-! ## 5.5. Modular categories and modular functors for zero central charge -/
+
+-- Theorem 5.5.1 · pp. 119–123. Statement only. For an MTC with p⁺ = p⁻, the
+-- genus-zero MF extends uniquely to all genera. The once-holed torus S acts on
+-- Hom(A*,H) by 3.1.17. Conversely a nondegenerate extended MF on a semisimple
+-- abelian C whose reconstructed monoidal structure is rigid makes C modular with
+-- p⁺ = p⁻ and finitely many simple classes.
+#check RibbonStructure.IsModular
+-- Lemma 5.5.2 · pp. 120–123. Statement only. Write S ∈ Aut(H) as blocks
+-- Sⱼᵢ : Vᵢ⊗Vᵢ* → Vⱼ⊗Vⱼ*. The twice-holed torus relation MF9 is equivalent to the
+-- ribbon morphism equality (5.5.4) for every triple of simple labels i,j,k.
+-- Proposition 5.5.3 · p. 123. Statement only. For a nondegenerate C-extended MF on
+-- semisimple abelian C, S₀₀ ≠ 0 implies rigidity, hence modularity.
+-- Corollary 5.5.4 · p. 123. Statement only for the action. With p⁺ = p⁻, Γ′g,n
+-- acts on Hom(𝟙,H^⊗g ⊗ W₁ ⊗ ⋯ ⊗ Wₙ). For g=n=1 it is the action of 3.1.17.
+#check surfaceBlock
+-- Remark 5.5.5 · p. 123. For arbitrary multiplicative central charge the action is
+-- projective. EGNO's algebraic modular datum stores the torus cubic relation up to scalar.
+#check ModularDatum.cubic
+
+/-! ## 5.6. Towers of groupoids -/
+
+-- Definition 5.6.1 · pp. 124–125. A tower is a symmetric monoidal groupoid T over
+-- the groupoid of finite sets and bijections. Gluing removes two distinct unordered
+-- boundary labels; it is functorial, commutes on disjoint pairs and respects disjoint union.
+-- Example 5.6.2 · p. 125. Finite sets (delete a pair) and Teich (sew two boundaries)
+-- are towers. The equality below checks symmetry of gluing at the level of finite sets.
+example {I : Type*} [DecidableEq I] (boundary : Finset I) (a b : I) :
+    (boundary.erase a).erase b = (boundary.erase b).erase a := by
+  ext i
+  simp [and_left_comm]
+-- Remark 5.6.3 · p. 125. In a partial tower, either order of compatible operations
+-- must be defined when the other is. At genus zero glue only distinct components.
+-- Remark 5.6.4 · p. 125. The Lego moves and relations present the entire Teich tower.
+-- Definition 5.6.5 · p. 126. Equivalently give fibers T_S, relabeling functors for
+-- bijections, ∅ in T_∅, disjoint-union functors to T_(S⊔S′), and equivariant sewing
+-- functors to T_(S∖{a,b}), with the same compatibility and associativity.
+-- Proposition 5.6.6 · p. 126. Statement only. This fiber description and 5.6.1
+-- are equivalent, by labeling the total group's boundary sets and reassembling its fibers.
+-- Definition 5.6.7 · p. 126. A tower functor preserves the boundary functor, disjoint
+-- unions and gluing by coherent isomorphisms equivariant under relabeling.
+-- Example 5.6.9 · p. 126. Taking the boundary of an object is a tower functor to Sets.
+-- Proposition 5.6.10 · p. 127. Statement only. A tower is a symmetric tensor category
+-- fibered in groupoids over Sets♯: its maps X → Y specify an embedding Y ↪ X and a
+-- partition of the unused elements of X into pairs to glue.
+-- Example 5.6.11 · p. 127. Fun(C) has polylinear functors C^⊠S → Vec_f as labeled
+-- objects. Isomorphisms include boundary relabelings, products tensor the functors,
+-- and sewing substitutes the two entries of the symmetric kernel R.
+-- Definition 5.6.12 · p. 127. A representation of T in C is a tower functor T → Fun(C).
+-- Theorem 5.6.13 · p. 127. Statement only. Extended modular functors correspond
+-- to Teich representations whose sphere value is the identity on Vec_f.
+-- Definition 5.6.14 · p. 128. A marking graph is a finite forest with internal
+-- vertices carrying linearly ordered incident edges and external vertices of valence
+-- one. No edge joins two external vertices.
+-- Remark 5.6.15 · p. 128. Trivalent marking trees give the diagrams used for fusion paths.
+-- Example 5.6.16 · p. 128. MS is the partial tower of marking graphs. Arrows consist
+-- of a graph isomorphism followed by a homotopy class of move paths; gluing joins
+-- external vertices of distinct components and suppresses the resulting bivalent vertex.
+-- Theorem 5.6.17 · pp. 128–129. Statement only. On a semisimple abelian category,
+-- MS data correspond to nondegenerate MS representations taking the isolated vertex to id.
+-- Example 5.6.18 · p. 129. PTeich decorates each surface with a parameterization.
+-- An arrow is a homeomorphism followed by a path of markings up to homotopy;
+-- sewing promotes the identified circle to a cut.
+-- Theorem 5.6.19 · p. 130. Statement only. Forgetting parameterizations is an
+-- equivalence of towers, also in genus zero. Sending a genus-zero parameterization
+-- to its marking graph gives PTeich₀ ≃ MS. Path uniqueness is used for full faithfulness.
+#check simply_connected_iff_unique_homotopic
+-- Lemma 5.6.20 · p. 130. Statement only. An extended surface homeomorphism
+-- fixing its parameterization's marking graph pointwise is isotopic to identity.
+
+/-! ## 5.7. Central extensions of modular functors -/
+
+-- p. 130. Λ_V is the real Lagrangian Grassmannian; T_V is its fundamental groupoid.
+-- At V = 0 the authors *define* the sole automorphism group to be ℤ, even though
+-- the Grassmannian itself is a point.
+#check FundamentalGroupoid
+-- Lemma 5.7.1 · pp. 130–131. Statement only. Direct sum maps Λ_V × Λ_W to Λ_(V⊕W).
+-- For isotropic N ⊂ V, N⊥/N is symplectic. Inverse image under N⊥ → N⊥/N lifts
+-- Lagrangians and induces an equivalence of the specified groupoids T.
+-- Corollary 5.7.2 · p. 131. Statement only. For positive genus π₁(Λ_V,L) ≅ ℤ;
+-- a positive generator rotates one basis line through a half-turn in a symplectic
+-- plane and fixes the other basis lines. Use the separate convention above at genus zero.
+-- Remark 5.7.3 · p. 131. Each path-class set between two Lagrangians is a ℤ-torsor.
+-- After choosing origins, the Maslov index of a triple is the coordinate of a
+-- composite minus the sum of the two component coordinates.
+-- Lemma 5.7.4 · p. 131. Statement only. For H(Σ) = H₁(capped Σ;ℝ) the direct-sum
+-- map gives disjoint union on Lagrangians. Sewing different components preserves H.
+-- Sewing two ends of one component creates a cycle a with old H ≅ a⊥/ℝa and gives
+-- an equivalence of the specified path groupoids.
+-- Definition 5.7.6 · p. 132. Extended Teich has pairs (Σ,L ∈ ΛΣ); an arrow consists
+-- of f and a path class from f_*L to L′. At each surface its automorphisms form
+-- a central extension of Γ(Σ) by ℤ, canonically split for genus zero.
+#check GroupExtension
+-- Example 5.7.7 · pp. 132–133. Statement only. On the one-holed torus Λ ≅ ℝP¹.
+-- The lifted group has generators s,t,c,γ with s²=γ⁻¹c, (st)³=s² and c,γ central.
+-- For the closed torus impose c²=1 as well.
+-- Remark 5.7.8 · p. 133. Statement only. The one-holed torus extension splits; the
+-- closed torus extension splits over ℚ but not ℤ. In genus > 1 the closed surface
+-- extension remains nonsplit over ℚ.
+-- Definition 5.7.9 · p. 133. A charge-κ MF is a representation of extended Teich
+-- with sphere space k, in which the positive central generator acts as κ times identity.
+-- Choosing arbitrary lifts therefore yields the projective composition law on Γ(Σ).
+#check liftedProduct_centralCharge
+-- Definition 5.7.10 · pp. 133–134. Explicitly attach spaces to labeled (Σ,L),
+-- maps to extended arrows, and sew via G and the induced map on Lagrangians.
+-- The ordinary MF axioms are supplemented by the same central-scalar condition.
+-- Theorem 5.7.11 · p. 134. Statement only. Every MTC yields an MF with κ=p⁺/p⁻.
+-- Conversely a charge-κ MF induces a weakly ribbon category, modular with that
+-- ratio when rigid (with the chapter's nondegeneracy convention). In the lifted
+-- Lego presentation γ is central (MF10) and the square relation in MF8 gains γ⁻¹.
+#check modularGaussSum
+
+/-! ## 5.8. From 2D MF to 3D TQFT -/
+
+-- pp. 135–136. An extended 3D TQFT supplies the 2D sewing map by the bordism
+-- connecting the two capped marks with a ribbon. Sum over dual pairs of simple labels.
+-- Theorem 5.8.1 (Reidemeister–Singer) · pp. 136–137. Statement only. Any closed
+-- connected oriented 3-manifold has a Heegaard splitting. Isotopy, pre- and
+-- postcomposition by maps extending over the two handlebodies, and stabilization
+-- (adding one handle and gluing by s) identify exactly the homeomorphic manifolds.
+-- Theorem 5.8.2 (Crane) · pp. 137–138. Statement only. Sewing vacuum labels on a
+-- cut system gives a handlebody vector independent of the cuts and invariant under
+-- boundary maps that extend over the handlebody.
+-- (5.8.1) · p. 138. The vacuum pairing of a genus-g splitting is multiplied by
+-- D^(g−1). The checked scalar identity proves invariance under the normalization
+-- change on stabilization given the torus-vacuum pairing s₀₀ = D⁻¹.
+#check stabilization_scalar
+-- Proposition 5.8.3 · pp. 138–139. Statement only. For the MF of Theorem 5.5.1 the
+-- unextended 3D TQFT constructed by Heegaard splitting agrees with §4.4 on
+-- forgetting markings. The authors describe the converse construction with full
+-- C-markings as incomplete in this edition.
+
+end Chapter05
+end books.Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors
