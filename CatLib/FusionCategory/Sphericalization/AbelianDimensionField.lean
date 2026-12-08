@@ -5,6 +5,7 @@ public import CatLib.FusionCategory.Sphericalization.RepresentationCodegrees
 public import CatLib.FusionCategory.Sphericalization.PerronConjugate
 public import CatLib.FusionCategory.Indicators.TwistLevelField
 public import CatLib.Modular.RibbonTwistLevel
+public import CatLib.NumberTheory.IndicatorCyclotomicField
 public import Mathlib.NumberTheory.Cyclotomic.Basic
 
 /-! # The real abelian field of signed simple dimensions -/
@@ -36,10 +37,7 @@ theorem dimensionField_cyclotomic : ∃ N : ℕ, ∃ ζ : ℂ,
   let ζ := Complex.exp (2*Real.pi*Complex.I/N)
   have prim : IsPrimitiveRoot ζ N := Complex.isPrimitiveRoot_exp _ pos.ne'
   have period := (ribbonTwistLevel_dvd_iff r N).mp (dvd_refl N)
-  have bound : indicatorValueField ℂ N ≤ ℚ⟮ζ⟯ := by
-    apply adjoin_le_iff.mpr; intro z hz
-    obtain ⟨m,_,eq⟩ := prim.eq_pow_of_pow_eq_one (show z^N=1 from hz)
-    exact eq ▸ ℚ⟮ζ⟯.toSubalgebra.pow_mem (mem_adjoin_simple_self ℚ ζ) m
+  have bound := (indicatorValueField_eq_adjoin_root prim).le
   refine ⟨N,ζ,pos,prim,adjoin_le_iff.mpr ?_⟩
   rintro z ⟨i,rfl⟩
   have val : pivotalDimension ℂ p (positive C i) = simpleDimension C i := coverPivotal_dimension C (positive C i)

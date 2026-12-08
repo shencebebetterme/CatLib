@@ -11,6 +11,36 @@ open Matrix Matrix.SpecialLinearGroup ModularGroup
 open scoped MatrixGroups
 variable {G : Type*} [Group G]
 
+/-- Increasing the level by a multiple decreases the principal subgroup. -/
+theorem gamma_le_of_dvd {n m : ℕ} (h : n ∣ m) :
+    CongruenceSubgroup.Gamma m ≤ CongruenceSubgroup.Gamma n := by
+  let f := ZMod.castHom h (ZMod n)
+  intro g hg
+  obtain ⟨a,b,c,d⟩ := CongruenceSubgroup.Gamma_mem.mp hg
+  apply CongruenceSubgroup.Gamma_mem.mpr
+  exact ⟨by simpa only [map_intCast,map_one] using congrArg f a,
+    by simpa only [map_intCast,map_zero] using congrArg f b,
+    by simpa only [map_intCast,map_zero] using congrArg f c,
+    by simpa only [map_intCast,map_one] using congrArg f d⟩
+
+/-- The order of the image of a congruence representation is bounded by
+the order of the finite special linear group at its level. -/
+theorem range_card_le_of_gamma_le_ker {N : ℕ} [NeZero N] (ρ : SL(2,ℤ) →* G)
+    (h : CongruenceSubgroup.Gamma N ≤ ρ.ker) :
+    Finite ρ.range ∧ Nat.card ρ.range ≤ Nat.card SL(2,ZMod N) := by
+  obtain ⟨q,eq⟩ := exists_congruence_descent ρ h
+  have same : ρ.range = q.range := by
+    ext x
+    constructor
+    · rintro ⟨g,rfl⟩
+      exact ⟨_,eq g⟩
+    · rintro ⟨x,rfl⟩
+      obtain ⟨g,rfl⟩ := reduction_surjective N x
+      exact ⟨_,(eq g).symm⟩
+  rw [same]
+  exact ⟨Finite.of_surjective _ q.rangeRestrict_surjective,
+    Nat.card_le_card_of_surjective _ q.rangeRestrict_surjective⟩
+
 /-- For any choice of integral lifts of the finite group, the principal
 kernel condition is equivalent to two equalities for each residue matrix.
 The lift of the identity can be arbitrary. -/
