@@ -1,7 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Center.ModularDescent
-public import CatLib.FusionCategory.Center.RibbonGaloisSymmetry
+public import CatLib.FusionCategory.Center.WindingOne
 public import CatLib.Modular.CongruenceGaloisCoordinates
 public import CatLib.NumberTheory.CyclotomicProjection
 public import CatLib.NumberTheory.QuadraticCyclotomicCharacter
@@ -30,7 +30,7 @@ the inverse-diagonal coordinates on any finite congruence action of the
 categorical operators. The lifts of the power automorphisms are constructed. -/
 theorem centerCyclotomicDiagonals {N : ℕ} [NeZero N]
     (M : CongruenceMatrices (N := N) (fun i => (t i)⁻¹) S)
-    (covariance : CenterSquaredTwistSymmetry r) :
+    (covariance : CenterSquaredTwistSymmetry r := centerSquaredTwistSymmetry p hs r ht) :
     ∃ γ : (ZMod N)ˣ → ℂ ≃+* ℂ,
       (∀ u, γ u (ZMod.stdAddChar (1 : ZMod N))=ZMod.stdAddChar (1 : ZMod N)^(u:ZMod N).val) ∧
       ∀ (u : (ZMod N)ˣ) (b w : L),

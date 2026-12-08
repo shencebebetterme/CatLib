@@ -32,11 +32,19 @@ def CenterCyclotomicAction.ofTwistSymmetry {N : ℕ} [NeZero N]
   let h := centerCyclotomicDiagonals p (coverPivotal_spherical sd) r (centerBraidingTwist_induced p) M covariance
   exact { matrices := M, conjugation := h.choose, power := h.choose_spec.1, diagonal_action := h.choose_spec.2 }
 
-/-- At the twist level, the two categorical statements on the canonical
-integral representation give the action used in the conductor argument. -/
+/-- Any congruence factorization of the central operators supplies their Galois
+diagonals and hence the cyclotomic action used by the conductor estimates. -/
+def CenterCyclotomicAction.ofCongruenceMatrices {N : ℕ} [NeZero N]
+    (M : CongruenceMatrices (N := N) (fun i => (t i)⁻¹) S) : CenterCyclotomicAction sd N :=
+  CenterCyclotomicAction.ofTwistSymmetry sd M
+    (centerSquaredTwistSymmetry p (coverPivotal_spherical sd) r (centerBraidingTwist_induced p))
+
+/-- At the twist level the principal congruence kernel inclusion suffices
+to construct the action. Squared-twist symmetry follows from winding one. -/
 def CenterCyclotomicAction.ofCongruenceKernel [NeZero (ribbonTwistLevel r)]
     (kernel : CenterCongruenceKernel p (coverPivotal_spherical sd) r (centerBraidingTwist_induced p))
-    (covariance : CenterSquaredTwistSymmetry r) : CenterCyclotomicAction sd (ribbonTwistLevel r) :=
+    (covariance : CenterSquaredTwistSymmetry r := centerSquaredTwistSymmetry p
+      (coverPivotal_spherical sd) r (centerBraidingTwist_induced p)) : CenterCyclotomicAction sd (ribbonTwistLevel r) :=
   CenterCyclotomicAction.ofTwistSymmetry sd
     (centerCongruenceMatricesOfKernel p (coverPivotal_spherical sd) r (centerBraidingTwist_induced p) kernel)
     covariance
