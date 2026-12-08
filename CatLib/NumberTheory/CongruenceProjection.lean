@@ -226,7 +226,8 @@ private theorem upper_mul (a b : A) : upper a * upper b = upper (a+b) := by
   change !![1,_;0,1] * !![1,_;0,1] = !![1,_;0,1]
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply,Fin.sum_univ_two,add_comm]
 
-private theorem upper_pow (a : A) (n : ℕ) : upper a ^ n = upper (a*n) := by
+/-- Powers of the upper unipotent are obtained by scaling its parameter. -/
+theorem upper_pow (a : A) (n : ℕ) : upper a ^ n = upper (a*n) := by
   induction n with
   | zero =>
     apply Subtype.ext
@@ -297,6 +298,26 @@ theorem projected_norm_sq_le (χ : DirichletCharacter ℂ N) (k : ℕ) (v : V)
     exact Equiv.sum_comp (Equiv.neg R) (fun t => ρ (inversion R) (B t v))
   rw [projected,LinearIsometryEquiv.norm_map,normEq]
   exact bound
+
+/-- The conductor estimate for an eigenvector of arbitrary norm. -/
+theorem projected_norm_sq_le_mul (χ : DirichletCharacter ℂ N) (k : ℕ) (v : V)
+    (fixed : ρ (upper (k:R)) v = v)
+    (eigen : ∀ u : Rˣ, ρ (diagonal u) v = χ u • v) :
+    ‖unipotentProjection ρ k (ρ (inversion R) v)‖^2 ≤
+      ‖v‖^2 * ((χ.conductor.gcd (k^2):ℝ) / χ.conductor) := by
+  by_cases zero : v=0
+  · simp [zero,unipotentProjection]
+  let a : ℂ := (‖v‖:ℂ)⁻¹
+  have npos := norm_pos_iff.mpr zero
+  have normA : ‖a‖=‖v‖⁻¹ := by simp [a]
+  have one : ‖a • v‖=1 := by rw [norm_smul,normA,inv_mul_cancel₀ npos.ne']
+  have bound := projected_norm_sq_le ρ χ k (a • v) one
+    (by rw [map_smul,fixed]) (fun u => by rw [map_smul,eigen,smul_comm])
+  have linear (w : V) : unipotentProjection ρ k (a • w)=a • unipotentProjection ρ k w := by
+    simp only [unipotentProjection,map_smul,←Finset.smul_sum]
+    exact smul_comm ..
+  rw [map_smul,linear,norm_smul,normA,mul_pow,inv_pow,←div_eq_inv_mul] at bound
+  exact ((div_le_iff₀ (sq_pos_of_pos npos)).mp bound).trans_eq (mul_comm ..)
 
 end Representation
 end CatLib.CongruenceProjection
