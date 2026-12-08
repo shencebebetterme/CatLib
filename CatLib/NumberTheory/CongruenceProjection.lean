@@ -319,5 +319,36 @@ theorem projected_norm_sq_le_mul (χ : DirichletCharacter ℂ N) (k : ℕ) (v : 
   rw [map_smul,linear,norm_smul,normA,mul_pow,inv_pow,←div_eq_inv_mul] at bound
   exact ((div_le_iff₀ (sq_pos_of_pos npos)).mp bound).trans_eq (mul_comm ..)
 
+/-- Pairing with a fixed vector is unchanged by the unipotent average. -/
+theorem inner_unipotentProjection_of_fixed (k : ℕ) (w z : V) (fixed : ρ (upper (k:R)) w=w) :
+    inner ℂ w (unipotentProjection ρ k z)=inner ℂ w z := by
+  have pow_fixed (n : ℕ) : ρ ((upper (k:R))^n) w=w := by
+    induction n with
+    | zero => simp
+    | succ n ih => simp only [pow_succ,map_mul,LinearIsometryEquiv.coe_mul,Function.comp_apply,fixed,ih]
+  have term (t : R) : inner ℂ w (ρ (upper ((k:R)*t)) z)=inner ℂ w z := by
+    have left : ρ (upper ((k:R)*t)) w=w := by simpa only [upper_pow,ZMod.natCast_zmod_val] using pow_fixed t.val
+    calc
+      _ = inner ℂ (ρ (upper ((k:R)*t)) w) (ρ (upper ((k:R)*t)) z) := by rw [left]
+      _ = _ := (ρ _).inner_map_map ..
+  rw [unipotentProjection,inner_smul_right,inner_sum]
+  simp [term,ZMod.card,nsmul_eq_mul,NeZero.ne N]
+
+/-- A two-vector bound for the modular inversion coefficient. Both vectors
+may have arbitrary norm. Only the input is required to be a diagonal
+eigenvector. -/
+theorem inversion_coefficient_sq_le (χ : DirichletCharacter ℂ N) (k : ℕ) (v w : V)
+    (fixedV : ρ (upper (k:R)) v=v) (fixedW : ρ (upper (k:R)) w=w)
+    (eigen : ∀ u : Rˣ, ρ (diagonal u) v=χ u • v) :
+    ‖inner ℂ w (ρ (inversion R) v)‖^2 ≤
+      ‖w‖^2 * (‖v‖^2 * ((χ.conductor.gcd (k^2):ℝ) / χ.conductor)) := by
+  let z := unipotentProjection ρ k (ρ (inversion R) v)
+  rw [←inner_unipotentProjection_of_fixed ρ k w _ fixedW]
+  have cs := norm_inner_le_norm (𝕜 := ℂ) w z
+  calc
+    _ ≤ (‖w‖*‖z‖)^2 := pow_le_pow_left₀ (norm_nonneg _) cs 2
+    _ = ‖w‖^2 * ‖z‖^2 := mul_pow ..
+    _ ≤ _ := mul_le_mul_of_nonneg_left (projected_norm_sq_le_mul ρ χ k v fixedV eigen) (sq_nonneg _)
+
 end Representation
 end CatLib.CongruenceProjection
