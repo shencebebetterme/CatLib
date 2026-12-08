@@ -2,7 +2,7 @@ module
 
 public import CatLib.TensorCategory.Basic
 
-public import CatLib.NumberTheory.EmbeddingDeterminant
+public import CatLib.FusionCategory.Sphericalization.DimensionNormSquare
 public import CatLib.Classification.RankFour.PerronField
 public import CatLib.FusionCategory.Dimension.PerronField
 public import CatLib.Classification.RankFour.QuarticField
@@ -38,17 +38,9 @@ theorem tensor_charpoly_of_rows (t : SignedTensor) (a : Fin 4 → ℂ)
   let g (i : Fin 4) := τ i (∑ j, (a j)^2)
   have prod (i j k) : M i j * M i k = ∑ l, (t j k l : ℂ)*M i l := by
     simpa [M] using congrArg (τ i) (mult j k)
-  have ortho (i j) (h : i ≠ j) : M i ⬝ᵥ M j = 0 :=
-    symmetric_table_characters_orthogonal (fun i j k => (t i j k : ℂ))
-      (fun i j k => congrArg Int.cast (sym i j k)) (prod i) (prod j) (fun he => h (different he))
-  have diag (i) : M i ⬝ᵥ M i = g i := by simp [M,g,dotProduct,pow_two]
   have gram : M*M.transpose = diagonal g := by
-    ext i j
-    change M i ⬝ᵥ M j = _
-    by_cases h : i=j
-    · subst j
-      simp [diag]
-    · simp [ortho i j h,h]
+    simpa only [g,map_sum,map_pow] using symmetric_character_gram (fun i j k => (t i j k : ℂ))
+      (fun i j k => congrArg Int.cast (sym i j k)) M prod different
   have det : M.det ≠ 0 := by
     have he := congrArg Matrix.det gram
     rw [Matrix.det_mul,Matrix.det_transpose,Matrix.det_diagonal] at he
@@ -132,38 +124,20 @@ theorem quartic_casimir_spectra_of_full_degree (degree : Module.finrank ℚ ℚ�
   have nonE : E ≠ 0 := by
     rw [show E = categoricalDimOfIso ℂ (FusionCenter.simpleDoubleDualIso ℂ) from signedSquaredDimension_eq sd _]
     exact FusionCenter.categoricalDimOfIso_ne_zero ℂ _
-  obtain ⟨ordinary,detD⟩ := tensor_charpoly_of_rows _ _ sym mult τ od (sumD.trans_ne nonD)
+  obtain ⟨ordinary,_⟩ := tensor_charpoly_of_rows _ _ sym mult τ od (sumD.trans_ne nonD)
   have sm (i j) : a i*a j = ∑ k, (signedTensor sd e i j k : ℂ)*a k :=
     (positiveLiftDimension_mul sd (e i) (e j)).trans (e.sum_comp _).symm
-  obtain ⟨signed,detE⟩ := tensor_charpoly_of_rows _ _ (fun i j k => signedCoefficient_swap_last sd (e i) (e j) (e k))
+  obtain ⟨signed,_⟩ := tensor_charpoly_of_rows _ _ (fun i j k => signedCoefficient_swap_last sd (e i) (e j) (e k))
     sm τ st (sumE.trans_ne nonE)
-  rw [sumD] at ordinary detD
-  rw [sumE] at signed detE
+  rw [sumD] at ordinary
+  rw [sumE] at signed
   refine ⟨τ,id0,dist,ordinary,signed,?_⟩
-  let K := ℚ⟮D⟯
-  let : FiniteDimensional ℚ K := FiniteDimensional.of_finrank_pos (degree ▸ by decide)
-  have rank : Fintype.card (SimpleClass C) = 4 := (Fintype.card_congr e).symm.trans (Fintype.card_fin 4)
-  have common : signedDimensionField sd = K := signedDimensionField_eq_perron sd (degree.trans rank.symm)
-  have inA (i) : a i ∈ K := common ▸ (subset_adjoin ℚ _ (Set.mem_range_self (e i)) :
-    a i ∈ signedDimensionField sd)
-  have char : (categoryTable ℂ e).DimensionCharacter (fun i => χ (GrothendieckRing.of (e i).rep)) := by
-    refine ⟨fun i => pos _,fun i j => ?_⟩
-    apply Complex.ofReal_injective
-    simpa [d,ordinaryTensor] using mult i j
-  have inD (i) : d i ∈ K := by
-    change (χ (GrothendieckRing.of (e i).rep) : ℂ) ∈ K
-    rw [← char.fpDim_eq,categoryTable_fpDim]
-    exact (perronField_of_full_degree (degree.trans rank.symm)).1 _
-  have prodD : ∏ i, τ i D ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => (_root_.map_ne_zero _).mpr nonD
-  have detnz : (Matrix.of (fun i j => τ i (d j))).det ≠ 0 := by
-    intro h; exact prodD (by rw [← detD,h,zero_pow (by decide : 2 ≠ 0)])
-  obtain ⟨q,dets⟩ := embedding_determinants_ratio K degree τ a d inA inD detnz
-  have val : (∏ i, τ i (E/D)) = (q : ℂ)^2 := by
-    simp only [map_div₀,Finset.prod_div_distrib,← detE,← detD,← div_pow,dets]
-  have int : IsIntegral ℤ (E/D) := conjugate_perron_quotient sd (AlgEquiv.refl)
-  obtain ⟨h,he⟩ := integral_rational_square q val (IsIntegral.prod _ fun i _ => int.map ((τ i).toAlgHom.restrictScalars ℤ))
-  have ne : ∏ i, τ i (E/D) ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => (_root_.map_ne_zero _).mpr (div_ne_zero nonE nonD)
-  exact ⟨h,he,fun zero => ne (he.trans (by rw [zero]; norm_num))⟩
+  have rank : Fintype.card (SimpleClass C) = 4 :=
+    (Fintype.card_congr e).symm.trans (Fintype.card_fin _)
+  have square := global_dimension_ratio_conjugates_square (degree.trans rank.symm)
+    ((Fintype.card_fin _).trans rank.symm) τ dist
+  rw [← signedSquaredDimension_eq sd (FusionCenter.simpleDoubleDualIso ℂ)] at square
+  exact square
 
 /-- The full-degree factorization also applies in a nonspherical category. -/
 theorem quartic_casimir_spectra (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C := C) ℂ : ℂ)⟯ = 4)

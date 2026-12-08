@@ -117,21 +117,20 @@ theorem QuarticReciprocalOrbit.rational_index_square (A : Orbit)
     exact (A.qp 0).ne (by exact_mod_cast v)
   obtain ⟨_,den⟩ := tensor_charpoly_of_rows _ a (fun i j k => signedCoefficient_swap_last sd (e i) (e j) (e k))
     mult A.τ different (sum.trans_ne nE)
-  let M := Matrix.of (fun i j => A.τ i (a j))
   rw [sum] at den
-  change M.det^2=_ at den
-  simp only [A.signed,Finset.prod_inv_distrib] at den
-  have qnz : (∏ i,(A.q i:ℂ))≠0 := Finset.prod_ne_zero_iff.mpr fun i _ => by exact_mod_cast (A.qp i).ne'
-  have dn : M.det≠0 := by intro z; simp [z] at den; exact qnz den.symm
-  obtain ⟨r,ratio⟩ := embedding_determinants_ratio K kd A.τ b a mb ma dn
+  let φ (i : Fin 4) := (A.τ i).toAlgHom.comp K.val
+  let f : K := ⟨A.γ E,A.signed_mem⟩
+  have nf : f ≠ 0 := fun h => nE (congrArg Subtype.val h)
+  obtain ⟨r,ratio⟩ := embedding_discriminant_ratio_square φ (kd.trans (Fintype.card_fin _).symm)
+    (fun j => (⟨b j, mb j⟩ : K)) (fun j => (⟨a j, ma j⟩ : K)) f nf den
   have num : Matrix.of (fun i j => A.τ i (b j))=Complex.ofRealHom.mapMatrix (Matrix.vandermonde A.α) := by
     ext i j
     simp [b,Matrix.vandermonde_apply,A.embedding_ratio sd]
-  change _/M.det=(r:ℂ) at ratio
+  change (Matrix.of (fun i j => A.τ i (b j))).det^2 / (∏ i, A.τ i (A.γ E)) = (r:ℂ)^2 at ratio
   rw [num,←Complex.ofRealHom.map_det] at ratio
-  refine ⟨r,?_⟩
-  rw [←ratio,div_pow,den,div_inv_eq_mul]
-  simp only [Complex.ofReal_mul,Complex.ofReal_pow,Complex.ofReal_prod,Complex.ofRealHom_eq_coe]
+  simp only [A.signed,Finset.prod_inv_distrib,div_inv_eq_mul] at ratio
+  exact ⟨r,by simpa only [Complex.ofReal_mul,Complex.ofReal_pow,Complex.ofReal_prod,
+    Complex.ofRealHom_eq_coe] using ratio⟩
 
 omit e in
 /-- The product of the four ordinary codegrees is a positive rational integer. -/
