@@ -2,7 +2,7 @@ module
 
 public import CatLib.FusionCategory.Sphericalization.GaloisModularBlocks
 public import Mathlib.Algebra.Algebra.Hom.Rat
-public import CatLib.Modular.CongruenceCoordinates
+public import CatLib.Modular.InverseDiagonal
 public import CatLib.FusionCategory.Sphericalization.DimensionField
 
 /-! # The two conductor estimates on the ordinary and signed characters
@@ -65,7 +65,7 @@ structure CenterCongruenceAction (N : ℕ) [NeZero N] where
   matrices : CongruenceMatrices (N := N) (fun b => (twistScalar ℂ r b)⁻¹) (fun b w : L => (r).sMatrix ℂ b w / D)
   conjugation : (ZMod N)ˣ → ℂ ≃+* ℂ
   diagonal_action (u : (ZMod N)ˣ) (b w : L) :
-    matrices.action (inversion (ZMod N)) (matrices.action (diagonal u) (basisVector b)) w =
+    matrices.action (inversion (ZMod N)) (matrices.action (diagonal u⁻¹) (basisVector b)) w =
       conjugation u ((r).sMatrix ℂ b w / D)
 
 private def ordinaryColumns (O I : Type*) : (O ⊕ I) ⊕ O ↪ Bool × (O ⊕ I) where
@@ -107,7 +107,7 @@ theorem ordinary_signed_conductor_bounds {N : ℕ} [NeZero N]
   let AA : Bool × (O ⊕ I) ↪ L := ⟨signLabel sd fun i => (A i).1,ia⟩
   let B0 : G ↪ L := B.trans ⟨Subtype.val,Subtype.val_injective⟩
   have move (u : (ZMod N)ˣ) : ∃ π : Equiv.Perm G, (∀ g, η g = ξ u * η (π g)) ∧
-      ∀ b g, Q.matrices.action (diagonal u) (basisVector (BB (b,g))) = basisVector (BB (b,π g)) := by
+      ∀ b g, Q.matrices.action (diagonal u⁻¹) (basisVector (BB (b,g))) = basisVector (BB (b,π g)) := by
     obtain ⟨π,weight,perm⟩ := orbit u
     refine ⟨π,weight,fun b g => ?_⟩
     apply (Q.matrices.action (inversion (ZMod N))).injective
@@ -133,7 +133,7 @@ theorem ordinary_signed_conductor_bounds {N : ℕ} [NeZero N]
     change ‖_‖^2 = _
     rw [eq,norm_mul,mul_pow]
     norm_num
-  have one := conductor_bound_coordinates Q.matrices ξ 1 B0 ((ordinaryColumns O I).trans AA) η unit
+  have one := conductor_bound_coordinates_inverse_diagonal Q.matrices ξ 1 B0 ((ordinaryColumns O I).trans AA) η unit
     (fun g => by change (twistScalar ℂ r (B g).1)⁻¹ ^ 1 = 1; rw [(tB g).1]; norm_num)
     (fun j => by cases j with
       | inl i => change (twistScalar ℂ r (A i).1)⁻¹ ^ 1 = 1; simp [(tA i).1]
@@ -141,7 +141,7 @@ theorem ordinary_signed_conductor_bounds {N : ℕ} [NeZero N]
                  dsimp only [J]; simp [(tA (.inl i)).2,ordinary])
     (fun u => by obtain ⟨π,hπ,h⟩ := move u; exact ⟨π,h false,hπ⟩)
   let a (x : Bool × G) := if x.1 then -η x.2 else η x.2
-  have two := conductor_bound_coordinates Q.matrices ξ 2 BB ((signedColumns O I).trans AA) a
+  have two := conductor_bound_coordinates_inverse_diagonal Q.matrices ξ 2 BB ((signedColumns O I).trans AA) a
     (by rintro ⟨b,g⟩; cases b <;> simp [a,unit])
     (by rintro ⟨b,g⟩; cases b
         · change θ (B g).1^2=1; dsimp only [θ]; rw [(tB g).1]; norm_num
