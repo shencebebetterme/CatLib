@@ -15,7 +15,11 @@ The book indexes import chapters in printed order. Open a chapter at its numbere
 
 ## Use a mathematical result
 
-`import CatLib` opens the [complete library](CatLib.lean). Individual subject modules give narrower imports. The [arbitrary-rank fusion category guide](docs/fusion-category-foundations.md) follows the results of Dong–Palcoux–Plessis and records the hypotheses of the modular and conductor estimates.
+`import CatLib` opens the [library entry point](CatLib.lean). For work across a subject, use
+[`CatLib.TensorCategory`](CatLib/TensorCategory.lean), [`CatLib.FusionCategory`](CatLib/FusionCategory.lean),
+[`CatLib.FusionRing`](CatLib/FusionRing.lean), or [`CatLib.Modular`](CatLib/Modular.lean).
+[`CatLib.Models`](CatLib/Models.lean) collects constructions and catalogs independently of
+[`CatLib.Classification`](CatLib/Classification.lean). Individual modules give narrower imports. The [arbitrary-rank fusion category guide](docs/fusion-category-foundations.md) follows the results of Dong–Palcoux–Plessis and records the hypotheses of the modular and conductor estimates.
 
 | Working with | Start here |
 | --- | --- |
@@ -24,6 +28,10 @@ The book indexes import chapters in printed order. Open a chapter at its numbere
 | Central induction, twists and traces | [Induction](CatLib/FusionCategory/Center/Induction.lean), [character transfer](CatLib/FusionCategory/Center/CharacterTransfer.lean), [higher indicators](CatLib/FusionCategory/Indicators/HigherIndicator.lean) |
 | Pivotal structures and sphericalization | [Normalized double-dual lifts](CatLib/TensorCategory/Sphericalization/SphericalCover.lean), [monoidality of the fourth-dual comparison](CatLib/TensorCategory/Sphericalization/FourthDual.lean), [spherical descent for self-dual simples](CatLib/FusionCategory/Sphericalization/Descent.lean) |
 | Modular data and conformal blocks | [Verlinde formula](CatLib/Modular/Verlinde.lean), [Hopf-link conventions](CatLib/Modular/HopfLink.lean), [current coinvariants](CatLib/ConformalBlocks/Coinvariants.lean), [surface blocks](CatLib/ModularFunctor/SurfaceBlocks.lean) |
+| Müger centralizers and transparent simples | [Centralization under subobjects and quotients](CatLib/CategoryTheory/Monoidal/Centralizer/Closure.lean), [centralizing S-entries](CatLib/TensorCategory/Ribbon/SMatrix.lean), [the modular unit criterion](CatLib/Modular/Centralizer.lean) |
+| Dagger norms and spherical traces | [Adjoint and unitary isometries](CatLib/CategoryTheory/Dagger/Norm.lean), [duality and cyclicity of the chosen trace](CatLib/TensorCategory/Pivotal/TraceIdentities.lean) |
+| Multiplicity-free recoupling | [The pentagon under vertex rescaling](CatLib/TensorCategory/Recoupling/Pentagon.lean), [application to CatLib recoupling models](CatLib/FusionCategory/FusionChannels/Gauge.lean) |
+| Tambara–Yamagami rules | [Frobenius–Perron dimensions](CatLib/Models/TambaraYamagami/Dimension.lean), [pentagon criterion](CatLib/Models/TambaraYamagami/Pentagon.lean), [cyclic formulas](CatLib/Models/TambaraYamagami/Cyclic.lean), [Ising associator comparison](CatLib/Models/Ising/TambaraYamagami.lean), [rank-three through rank-six catalog identifications](CatLib/Models/TambaraYamagami/Catalog.lean) |
 | Lie groups, weights and representations | [Lie groups](CatLib/LieTheory/LieGroups.lean), [Weyl chambers](CatLib/LieTheory/RootSystem/Chambers.lean), [Verma modules](CatLib/LieTheory/HighestWeight/VermaModule.lean), [unitary representations](CatLib/RepresentationTheory/Unitary.lean) |
 
 ### Choose category hypotheses

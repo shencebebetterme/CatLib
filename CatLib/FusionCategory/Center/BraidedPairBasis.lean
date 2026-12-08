@@ -1,5 +1,7 @@
 module
 
+public import CatLib.TensorCategory.Ribbon.SMatrix
+
 public import CatLib.FusionCategory.Center.RibbonGenerators
 public import CatLib.Modular.CategoricalDimensionQuotient
 public import CatLib.FusionCategory.Center.AdjunctionMultiplicities
@@ -45,19 +47,15 @@ theorem transparent_simple_eq_unit (separate : Function.Injective (hopfLinkChara
   let := FusionCategory.ofExisting ℂ A
   let P := r.toBraidingTwist.toPivotal
   let d := fun X : A => ribbonTrace ℂ r X (𝟙 _)
-  have dim (X : A) : d X = pivotalDimension ℂ P X := by
-    change quantumDimension ℂ (𝟙 X ≫ P.iso.hom.app X) = _
-    rw [Category.id_comp]
-    rfl
+  have dim (X : A) : d X = pivotalDimension ℂ P X :=
+    ribbonTrace_id_eq_pivotalDimension ℂ r X
   let u := fusionUnitClass (C:=A) ℂ
   have unit : d u.rep = 1 := by
     exact (dim _).trans ((congrArg _ (pivotalDimension_iso P (fusionUnitClassRepIso ℂ))).trans
       (pivotalDimension_unit P))
   have coeff (j : SimpleClass A) : r.sMatrix ℂ i j = d i.rep*d j.rep := by
-    change ribbonTrace ℂ r _ (doubleBraiding i.rep j.rep).hom = _
-    rw [tr]
-    change d (i.rep ⊗ j.rep) = _
-    rw [dim,dim,dim,pivotalDimension_tensor]
+    rw [dim, dim]
+    exact r.sMatrix_of_centralizes ℂ i j (tr j)
   apply separate
   apply DFunLike.ext
   intro x

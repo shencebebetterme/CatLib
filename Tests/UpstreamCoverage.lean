@@ -1,3 +1,4 @@
+import CatLib.Models.TambaraYamagami.Catalog
 import CatLib.Models.RankTwo.Tables
 import CatLib.Models.RankThree.Tables
 import CatLib.Models.RankFour.Catalog
@@ -55,11 +56,9 @@ private theorem sl2_even_output (k a b c : ℕ) (ha : a % 2 = 0) (hb : b % 2 = 0
   unfold sl2 at h
   split at h <;> omega
 
--- The extra (noninvertible) Tambara–Yamagami label is none.
-private def tambaraYamagami (G : Type) [Add G] [DecidableEq G] : Option G → Option G → Option G → ℕ
-  | some a, some b, some c => pointed a b c
-  | some _, none, none | none, some _, none | none, none, some _ => 1
-  | _, _, _ => 0
+private theorem matches_tambaraYamagami {n : ℕ} {A : Type} [AddGroup A] [DecidableEq A]
+    {t : FusionTable n} (e : Fin n ≃ TambaraYamagami.Label A) (h : t = TambaraYamagami.table e) :
+    Matches t e TambaraYamagami.fusion := ⟨fun _ _ h => e.injective h, fun _ _ _ => by rw [h]; rfl⟩
 
 example : Matches (RankTwo.table 0) id (cyclic 2) := by decide +kernel
 example : Matches (RankTwo.table 1) ![false, true] fibonacci := by decide +kernel
@@ -79,24 +78,24 @@ example : Matches RankFour.Model.fibonacciSquared.table
     (product fibonacci fibonacci) := by decide +kernel
 example : Matches RankFour.Model.adjointSU2Level6.table ![0, 6, 2, 4] (sl2 6) := by decide +kernel
 example : Matches RankFour.Model.adjointSU2Level7.table ![0, 6, 4, 2] (sl2 7) := by decide +kernel
-example : Matches RankFour.Model.tambaraYamagamiC3.table ![some 0, none, some 1, some 2]
-    (tambaraYamagami (Fin 3)) := by decide +kernel
+example : Matches RankFour.Model.tambaraYamagamiC3.table TambaraYamagami.cyclicThreeLabels TambaraYamagami.fusion :=
+  matches_tambaraYamagami _ TambaraYamagami.cyclicThree_table
 
 example : Matches (RankFive.table .vecC5) id (cyclic 5) := by decide +kernel
 example : Matches (RankFive.table .su2Level4) ![0, 1, 2, 3, 4] (sl2 4) := by decide +kernel
 example : Matches (RankFive.table .adjointSU2Level8) ![0, 2, 4, 6, 8] (sl2 8) := by decide +kernel
 example : Matches (RankFive.table .adjointSU2Level9) ![0, 2, 4, 6, 8] (sl2 9) := by decide +kernel
-example : Matches (RankFive.table .tyC4) ![some 0, some 1, some 2, some 3, none]
-    (tambaraYamagami (Fin 4)) := by decide +kernel
-example : Matches (RankFive.table .tyKlein) ![some (0, 0), some (0, 1), some (1, 0), some (1, 1), none]
-    (tambaraYamagami (Fin 2 × Fin 2)) := by decide +kernel
+example : Matches (RankFive.table .tyC4) TambaraYamagami.cyclicFourLabels TambaraYamagami.fusion :=
+  matches_tambaraYamagami _ TambaraYamagami.cyclicFour_table
+example : Matches (RankFive.table .tyKlein) TambaraYamagami.kleinFourLabels TambaraYamagami.fusion :=
+  matches_tambaraYamagami _ TambaraYamagami.kleinFour_table
 
 example : Matches (RankSix.table .m1_6) ![0, 1, 5, 4, 2, 3] (cyclic 6) := by decide +kernel
 example : Matches (RankSix.table .m1_23) ![0, 5, 1, 3, 2, 4] (sl2 5) := by decide +kernel
 example : Matches (RankSix.table .m1_24) ![0, 10, 8, 6, 4, 2] (sl2 10) := by decide +kernel
 example : Matches (RankSix.table .m1_34) ![0, 10, 8, 4, 6, 2] (sl2 11) := by decide +kernel
-example : Matches (RankSix.table .m1_7) ![some 0, some 1, some 4, some 3, some 2, none]
-    (tambaraYamagami (Fin 5)) := by decide +kernel
+example : Matches (RankSix.table .m1_7) TambaraYamagami.cyclicFiveLabels TambaraYamagami.fusion :=
+  matches_tambaraYamagami _ TambaraYamagami.cyclicFive_table
 
 example : Matches (RankSix.table .m1_20) ![(0, 0), (1, 0), (1, 2), (0, 1), (1, 1), (0, 2)]
     (product (cyclic 2) (sl2 2)) := by decide +kernel

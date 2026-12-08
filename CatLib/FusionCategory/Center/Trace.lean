@@ -1,6 +1,6 @@
 module
 
-public import CatLib.TensorCategory.Ribbon.RibbonTrace
+public import CatLib.TensorCategory.Ribbon.ScalarTrace
 public import CatLib.FusionCategory.Grothendieck.FusionRing
 
 /-! # Ribbon traces on induced objects
@@ -53,12 +53,6 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
   [MonoidalPreadditive C] [IsFusionCategory k C]
 
 attribute [local instance] Abelian.hasFiniteBiproducts
-
-/-- The scalar-valued categorical trace uses the canonical identification of
-endomorphisms of the tensor unit with the ground field. -/
-def ribbonTrace (r : RibbonStructure C) (X : C) : (X ⟶ X) →ₗ[k] k :=
-  (TensorCategory.unitEndEquiv (k := k) (C := C)).symm.toLinearMap.comp
-    (End.linearEquiv.symm.toLinearMap.comp (r.traceLinear k X))
 
 omit [IsAlgClosed k] in
 /-- The ribbon dimension of the tensor unit is one. -/

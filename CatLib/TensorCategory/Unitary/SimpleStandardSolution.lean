@@ -1,5 +1,7 @@
 module
 
+public import CatLib.CategoryTheory.Dagger.Norm
+
 public import CatLib.TensorCategory.Unitary.StandardDuality
 public import CatLib.TensorCategory.TensorStructure
 
@@ -33,12 +35,7 @@ theorem UnitaryFusionCategory.positive_length_sq {V : C} (f : 𝟙_ C ⟶ V) (hf
   refine ⟨_, Complex.normSq_pos.mpr ?_, sq⟩
   intro hz0
   have hzero : f ≫ dagger f = 0 := by simpa [hz0] using sq
-  let : Norm (𝟙_ C ⟶ 𝟙_ C) := CStarCategory.homNorm _ _
-  let : Norm (𝟙_ C ⟶ V) := CStarCategory.homNorm _ _
-  have normZero := ((CStarCategory.normCore (𝟙_ C) (𝟙_ C)).norm_eq_zero_iff (0 : 𝟙_ C ⟶ 𝟙_ C)).mpr rfl
-  have h := (CStarCategory.norm_comp_dagger f).symm
-  rw [hzero, normZero] at h
-  exact hf (((CStarCategory.normCore (𝟙_ C) V).norm_eq_zero_iff f).mp (sq_eq_zero_iff.mp h))
+  exact hf ((CStarCategory.comp_dagger_eq_zero_iff f).mp hzero)
 
 namespace DualitySolution
 variable {X Y : C} (p : ExactPairing X Y)

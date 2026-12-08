@@ -1,0 +1,18 @@
+module
+
+public import CatLib.Classification.RankFour.GradedMultiplicity
+public import CatLib.Classification.RankFour.ShortQuadraticChart
+public import CatLib.Classification.RankFour.Invertible
+public import CatLib.Classification.RankFour.SphericalDescent
+public import CatLib.Classification.RankFive.CategoricalBounds
+public import CatLib.Classification.RankFour.Moments
+public import CatLib.Classification.RankFour.NormalForm
+public import CatLib.Classification.RankFour.Signs
+public import CatLib.Classification.RankThree.Consequences
+public import CatLib.Classification.RankThree.MainTheorem
+public import CatLib.Classification.RankTwo.Center.CenterBraiding
+public import CatLib.Classification.RankTwo.MainTheorem
+public import CatLib.Classification.RankTwo.Pivotal.BraidedPivotBraid
+public import CatLib.Classification.RankTwo.SphericalCover.SphericalCoverSection
+
+/-! # Classification theorems by rank -/

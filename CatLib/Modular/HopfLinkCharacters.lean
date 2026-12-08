@@ -187,9 +187,8 @@ theorem dual_fusion_dimension_sum (i l : SimpleClass C) :
       ribbonTrace ℂ r j.rep (𝟙 j.rep)) =
       ribbonTrace ℂ r i.rep (𝟙 i.rep) * ribbonTrace ℂ r l.rep (𝟙 l.rep) := by
   let p := r.toBraidingTwist.toPivotal
-  have dim (X : C) : ribbonTrace ℂ r X (𝟙 X) = pivotalDimension ℂ p X := by
-    change quantumDimension ℂ (𝟙 X ≫ p.iso.hom.app X) = _
-    rw [Category.id_comp]; rfl
+  have dim (X : C) : ribbonTrace ℂ r X (𝟙 X) = pivotalDimension ℂ p X :=
+    ribbonTrace_id_eq_pivotalDimension ℂ r X
   have dual : pivotalDimension ℂ p (i.repᘁ : C) = pivotalDimension ℂ p i.rep :=
     congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm (r.isSpherical i.rep).symm
   simp_rw [dim]

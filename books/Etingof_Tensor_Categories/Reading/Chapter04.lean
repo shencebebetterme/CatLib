@@ -1,5 +1,8 @@
 module
 
+import CatLib.Models.TambaraYamagami.Dimension
+import CatLib.Models.TambaraYamagami.Pentagon
+
 public import CatLib.FusionCategory.Pointed.Basic
 
 public import CatLib.TensorCategory.Semisimple.SimpleTensorUnit
@@ -357,6 +360,12 @@ section Chapter04
 -- Example 4.10.5 · p. 79. For the Tambara–Yamagami ring, gX = Xg = X and X² is the sum of the
 -- elements of G, so FPdim(X) = √|G|. The complex categorifications require abelian G, a
 -- nondegenerate symmetric bicharacter and a choice of sign.
+#check CatLib.TambaraYamagami.FusionRing.ofGrp_mul_dualityElem
+#check CatLib.TambaraYamagami.FusionRing.dualityElem_sq
+#check CatLib.TambaraYamagami.fpDim_eq
+#check CatLib.TambaraYamagami.dimension_duality
+-- For the normalized recoupling coefficients, the pentagon characterizes the parameter pairs.
+#check CatLib.TambaraYamagami.pentagon_iff
 
 -- Example 4.10.6 · p. 79. The level-k sl₂ Verlinde ring truncates Clebsch–Gordan at the upper wall.
 -- In VᵢVⱼ the summands Vᵢ₊ⱼ₋₂ₗ run from l = max(i+j−k,0) to min(i,j).

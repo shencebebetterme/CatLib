@@ -1,5 +1,7 @@
 module
 
+import CatLib.Modular.Centralizer
+
 public import CatLib.TensorCategory.Ribbon.RibbonStructures
 public import CatLib.FusionCategory.Center.DrinfeldIsomorphism
 public import CatLib.TensorCategory.Ribbon.Hierarchy
@@ -534,6 +536,8 @@ open CategoryTheory MonoidalCategory
 #check Centralizes.symm
 #check braidedCentralizer
 #check le_braidedCentralizer_iff
+#check Centralizes.of_mono_right
+#check Centralizes.of_epi_right
 
 -- Lemma 8.20.3 · p. 239. Statement only. Averaging a natural family β_U of automorphisms of U ⊗ V
 -- over simples of D, with partial traces and d⁺ weights as in (8.74), gives H_U = id_U ⊗ H₁.
@@ -543,12 +547,17 @@ open CategoryTheory MonoidalCategory
 
 -- Proposition 8.20.5 · p. 240. Statement only. A simple V is in D′ exactly when s̃_YV = 1 for every
 -- simple Y in D; outside D′ its column and row sums over D weighted by |Y|² both vanish.
+-- The forward implication for the unnormalized S-matrix gives S(Y,V) = d(Y)d(V).
+#check RibbonStructure.sMatrix_of_centralizes
 
 -- Example 8.20.6 · p. 241. In a pointed category, the centralizer of the subcategory indexed by H
 -- is indexed by the orthogonal complement of H under the bicharacter.
 
 -- Theorem 8.20.7 · p. 241. Statement only. The rank of S̃ restricted to the D rows counts D′-module
 -- components of C. Thus C is nondegenerate precisely when C′ is Vec.
+
+-- For the modular implication, testing against all simple representatives picks out the unit.
+#check ModularFusionCategory.centralizes_simples_iff
 
 -- Lemma 8.20.8 · p. 242. Statement only. In a fixed D′-module component the column functions h_Y on
 -- simples of D agree.

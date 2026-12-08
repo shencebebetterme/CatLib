@@ -1,0 +1,58 @@
+module
+
+-- Fusion categories and their centers
+public import CatLib.FusionCategory.Dimension.FrobeniusPerron
+public import CatLib.FusionCategory.Dimension.PseudoUnitary
+public import CatLib.FusionCategory.Dimension.CharacterEquality
+public import CatLib.FusionCategory.Dimension.GaloisConjugate
+public import CatLib.FusionCategory.Dimension.Casimir
+public import CatLib.FusionCategory.Center.RestrictionGram
+public import CatLib.FusionCategory.Center.InductionMonodromyTrace
+public import CatLib.FusionCategory.Indicators.GeneralizedWindingTrace
+public import CatLib.FusionCategory.Center.DoubleIndicatorKernel
+public import CatLib.FusionCategory.Center.ModularLevel
+public import CatLib.FusionCategory.Center.CyclotomicDiagonals
+public import CatLib.FusionCategory.Center.WindingOneTwistSymmetry
+public import CatLib.FusionCategory.Center.CongruenceTheorem
+public import CatLib.FusionCategory.Center.ProjectiveCongruence
+public import CatLib.FusionCategory.Center.PrimePowerCongruence
+public import CatLib.FusionCategory.Center.Induction
+public import CatLib.FusionCategory.FusionCategoryIntegrality
+public import CatLib.FusionCategory.FusionTensorPowers
+public import CatLib.FusionCategory.Grothendieck.MultifusionRing
+public import CatLib.FusionCategory.Grothendieck.NearGroup
+public import CatLib.FusionCategory.Grothendieck.TableRealization
+public import CatLib.FusionCategory.Indicators.HigherIndicator
+public import CatLib.FusionCategory.Indicators.TwistLevelField
+public import CatLib.FusionCategory.Indicators.PolynomialInduction
+public import CatLib.FusionCategory.Indicators.FourthIndicatorBound
+public import CatLib.FusionCategory.Indicators.InvertibleIndicator
+public import CatLib.FusionCategory.Indicators.CodegreeConcentration
+public import CatLib.FusionCategory.Indicators.GlobalCodegreeMoments
+public import CatLib.FusionCategory.Indicators.LocalInductionBounds
+public import CatLib.FusionCategory.Indicators.AllOrderMomentBound
+public import CatLib.FusionCategory.Indicators.CodegreeAtomBound
+public import CatLib.FusionCategory.Indicators.InvolutionMass
+public import CatLib.FusionCategory.Indicators.NonunitTraceComplement
+public import CatLib.FusionCategory.FusionChannels.Gauge
+
+-- Intrinsic global dimensions and sphericality obstructions
+public import CatLib.FusionCategory.Sphericalization.DimensionPairSearch
+public import CatLib.FusionCategory.Sphericalization.CenterCyclotomicAction
+public import CatLib.FusionCategory.Sphericalization.ComplexSignQuotient
+public import CatLib.FusionCategory.Sphericalization.IntrinsicGaloisComparison
+public import CatLib.FusionCategory.Sphericalization.SignedGaloisField
+public import CatLib.FusionCategory.Sphericalization.BalancedSignSector
+public import CatLib.FusionCategory.Sphericalization.CyclotomicCodegreeTest
+public import CatLib.FusionCategory.Sphericalization.Saturation
+public import CatLib.FusionCategory.Sphericalization.AbelianDimensionField
+public import CatLib.FusionCategory.Sphericalization.RepresentationCodegrees
+public import CatLib.FusionCategory.Sphericalization.QuadraticFourierBounds
+public import CatLib.FusionCategory.Sphericalization.PerronTwistAtoms
+public import CatLib.FusionCategory.Sphericalization.FullDegreeTwistMeasure
+public import CatLib.FusionCategory.Sphericalization.DimensionNormSquare
+public import CatLib.FusionCategory.Sphericalization.CenterActionOfTwistSymmetry
+public import CatLib.FusionCategory.Sphericalization.IntrinsicConductorBounds
+public import CatLib.FusionCategory.Sphericalization.DimensionFieldConductor
+
+/-! # Fusion categories, indicators and intrinsic dimensions -/

@@ -4,6 +4,24 @@ Audit of the CatLib working tree on 8 December 2026, based on commit `67d2e2c`.
 
 **TauCeti overlaps most closely with the foundations CatLib builds on. PaperLib reaches the categorical modularity criterion and the numerical Fibonacci and Ising data.** The source search found no upstream counterpart for the complete rank-two through rank-four classification theorems or for CatLib’s package of five intrinsic rank-three unitary realizations. The same fusion rules or S-matrix can occur with different twists, so identifying a unitary modular category requires more evidence than either calculation. [CatLib’s classification results](../papers/README.md) · [Intrinsic unitary realizations](../CatLib/Models/RankThree/UnitaryRealizations.lean)
 
+## Results integrated into CatLib
+
+The inventory below records the December 8 comparison. The following integrations use the pinned
+sources from that inventory and CatLib's own Lean toolchain and instances.
+
+| Upstream development | CatLib result and scope |
+| --- | --- |
+| TauCeti C*-categories | The C*-identity proves adjoint isometry and detects zero morphisms. Composition with a unitary isomorphism on either side preserves the norm. The standard-duality proof uses the zero criterion. [CatLib norm lemmas](../CatLib/CategoryTheory/Dagger/Norm.lean) · [TauCeti][tcstar] |
+| TauCeti spherical traces | For any specified pivot, equality of left and right traces on all endomorphisms is equivalent to invariance of the left trace under taking the dual morphism. The chosen spherical trace therefore respects duals, cyclic permutation and conjugation. [CatLib trace identities](../CatLib/TensorCategory/Pivotal/TraceIdentities.lean) · [TauCeti][tsphere] |
+| PaperLib Müger centralizers | Right rigidity suffices for closure under subobjects, and left rigidity for closure under quotients. For a modular fusion category over a field, the tensor unit is the unique simple class centralizing all simples. The proof uses the unnormalized categorical S-matrix and the pivot belonging to the chosen ribbon. [Closure](../CatLib/CategoryTheory/Monoidal/Centralizer/Closure.lean) · [Modular criterion](../CatLib/Modular/Centralizer.lean) · [PaperLib][pmuger] |
+| PaperLib Tambara–Yamagami family | For any numbering, the fusion rule satisfies CatLib's table laws. The group labels have FP dimension one, the distinguished label has FP dimension `√|A|`, and the global FP dimension is `2|A|`. There are explicit label equivalences with the Ising, cyclic-three, cyclic-four, Klein-four and cyclic-five catalog tables. [Table laws](../CatLib/Models/TambaraYamagami/Table.lean) · [Dimensions](../CatLib/Models/TambaraYamagami/Dimension.lean) · [Catalog](../CatLib/Models/TambaraYamagami/Catalog.lean) · [PaperLib][pty] |
+| PaperLib scalar pentagon and gauges | For normalized input over a field the TY coefficients satisfy the admissible-channel pentagon exactly for a symmetric nondegenerate bicharacter and a scalar with `|A| τ² = 1`. Both cyclic signs satisfy it. The general gauge theorem applies to CatLib's multiplicity-free recoupling systems, including Fibonacci and Ising. For the Ising model, every associator entry agrees with the cyclic order-two formula in the positive gauge, including zero channels. Its Hadamard coefficient is exactly `cyclicTau 2 1`. The comparison uses the model order (unit, fermion, spin); the rank-three catalog uses (unit, spin, fermion). [Ising coefficient comparison](../CatLib/Models/Ising/TambaraYamagami.lean). These are based-ring and coefficient-level results. Constructing a tensor category for the general family and comparing it by a monoidal equivalence are further steps. [Pentagon criterion](../CatLib/Models/TambaraYamagami/Pentagon.lean) · [Gauge theorem](../CatLib/TensorCategory/Recoupling/Pentagon.lean) · [PaperLib][pty] |
+
+Run `lake env lean Tests/UpstreamIntegration.lean` after `lake build` to check downstream uses and
+the transitive axioms of the principal new results. The client accepts `propext`,
+`Classical.choice` and `Quot.sound`. Numerical comparisons from the original audit are in
+[UpstreamCoverage.lean](../Tests/UpstreamCoverage.lean).
+
 ## What was checked
 
 | Source | Snapshot | Scope |
@@ -13,7 +31,7 @@ Audit of the CatLib working tree on 8 December 2026, based on commit `67d2e2c`.
 | PaperLib | [`e40841e3`][proot], Lean 4.36.0 | All **84,018** Lean source files under `PaperLib/`. Its [manifest][pmanifest] pins TauCeti at `d91980bd`. |
 | Formal Papers | [Formalization Atlas][atlas], 7 December snapshot | **24,205** cataloged works in the separate year repositories. Checked work titles, authors and identifiers, the literature-reference index, and selected related paper sources. |
 
-The CatLib umbrella reaches 599 of the 842 subject files. The scan included the other 243 as well. CatLib has zero direct imports from either upstream library. The comparisons below use source statements, hypotheses and constructions. Cross-version Lean adapters have not been compiled. [CatLib package](../lakefile.toml)
+The CatLib umbrella reaches 599 of the 842 subject files. The scan included the other 243 as well. CatLib has zero direct imports from either upstream library. The comparisons below use source statements, hypotheses and constructions. This initial inventory used source comparison. The integration table above records subsequent compiled proofs. [CatLib package](../lakefile.toml)
 
 ## Where the mathematics overlaps
 
@@ -131,3 +149,5 @@ Separately, the audit searched upstream paths, declarations and source text for 
 [pprule]: https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/CategoryTheory/ModularTensorExtension/ModularCategory.lean#L731
 [pfibsem]: https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/CategoryTheory/ModularTensorExtension/DeligneRealization.lean#L509
 [ppointed]: https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/CategoryTheory/ModularTensorExtension/ModularCategory.lean#L1127
+
+[pmuger]: https://github.com/google-deepmind/formal-papers/blob/e40841e338ca701766205118b02a9f4339ceef94/PaperLib/CategoryTheory/FusionCategory/MugerCentralizer.lean

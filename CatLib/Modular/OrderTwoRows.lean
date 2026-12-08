@@ -1,5 +1,7 @@
 module
 
+public import CatLib.TensorCategory.Ribbon.SMatrix
+
 public import CatLib.FusionCategory.Sphericalization.SignSector
 public import CatLib.FusionCategory.Center.Trace
 
@@ -16,8 +18,7 @@ variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory 
 /-- Closing the two braidings in opposite orders gives equal S-entries. -/
 theorem sMatrix_swap (r : RibbonStructure C) (i j : SimpleClass C) :
     r.sMatrix ℂ i j = r.sMatrix ℂ j i :=
-  congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm
-    (r.trace_cyclic (β_ i.rep j.rep).hom (β_ j.rep i.rep).hom)
+  r.sMatrix_comm ℂ i j
 
 /-- The balancing relation turns the S-entry weighted by the two twists
 into the trace of the twist on the tensor product. -/

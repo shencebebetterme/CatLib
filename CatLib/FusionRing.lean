@@ -1,0 +1,23 @@
+module
+
+public import CatLib.FusionRing.PrincipalQuotientBaseChange
+public import CatLib.FusionRing.SignedQuotientBasis
+public import CatLib.FusionRing.CharacterColumns
+public import CatLib.FusionRing.CharacterMoments
+public import CatLib.FusionRing.Dimension.CharacterConcentration
+public import CatLib.FusionRing.Table.MultiplicityBounds
+public import CatLib.FusionRing.Table.CasimirSpectrum
+public import CatLib.FusionRing.Table.CharacterConcentration
+public import CatLib.FusionRing.CharacterOrthogonality
+public import CatLib.FusionRing.Dimension.FPDimFunctoriality
+public import CatLib.FusionRing.Dimension.PositiveModulePerron
+public import CatLib.FusionRing.Dimension.SmallDimensions
+public import CatLib.FusionRing.Grading.AdjointComponents
+public import CatLib.FusionRing.Grading.IndexTwoGrading
+public import CatLib.FusionRing.PositiveBasisModules
+public import CatLib.FusionRing.Table.Laws
+public import CatLib.FusionRing.Table.LeftMultiplication
+public import CatLib.FusionRing.Table.Spectral
+public import CatLib.FusionRing.Table.Subrings
+
+/-! # Based rings and Frobenius–Perron dimension -/
