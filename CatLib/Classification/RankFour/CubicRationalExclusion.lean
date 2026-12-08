@@ -95,11 +95,11 @@ variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass 
 
 /-- Under the cubic hypothesis in §8, the codegree of the signed spherical
 dimension character is cubic as well. -/
-theorem signed_codegree_cubic (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C)
-    (hu : e 0=fusionUnitClass ℂ) (none : ¬AdmitsSphericalStructure C)
+theorem signed_codegree_cubic_of_degree (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C)
+    (hu : e 0=fusionUnitClass ℂ)
     (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=3) :
     ℚ⟮signedSquaredDimension sd⟯ = ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯ := by
-  obtain ⟨_,h,_,sf,_,_⟩ := cubic_dimension_rows sd e hu none degree
+  obtain ⟨_,h,_,sf,_,_⟩ := cubic_dimension_rows_of_degree sd e hu degree
   let a (i : Fin 4) := positiveLiftDimension sd (e i)
   let S := Parameters.read (signedTensor sd e)
   let K := ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯
@@ -129,5 +129,12 @@ theorem signed_codegree_cubic (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClas
   · have bot : L=⊥ := finrank_eq_one_iff.mp one
     exact (irr (adjoin_simple_eq_bot_iff.mp bot)).elim
   · exact eq_of_le_of_finrank_le incl (by rw [three,degree])
+
+/-- The nonspherical specialization of the cubic field argument. -/
+theorem signed_codegree_cubic (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C)
+    (hu : e 0=fusionUnitClass ℂ) (_none : ¬AdmitsSphericalStructure C)
+    (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=3) :
+    ℚ⟮signedSquaredDimension sd⟯ = ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯ :=
+  signed_codegree_cubic_of_degree sd e hu degree
 
 end CatLib.RankFour

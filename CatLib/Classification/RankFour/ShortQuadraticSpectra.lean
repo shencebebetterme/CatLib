@@ -92,8 +92,8 @@ theorem QuadraticSpectrumData.moment_bounds (sd : SelfDualSimples C) (e : Fin 4 
 
 /-- The trace and norm of the complementary signed pair and the main
 signed pair satisfy both d-number and central-induction divisibilities. -/
-theorem QuadraticSpectrumData.signed_complement_arithmetic (sd : SelfDualSimples C)
-    (e : Fin 4 ≃ SimpleClass C) (hu : e 0=fusionUnitClass ℂ) (ns : ¬AdmitsSphericalStructure C)
+theorem QuadraticSpectrumData.signed_complement_arithmetic_of_spectrum (sd : SelfDualSimples C)
+    (e : Fin 4 ≃ SimpleClass C) (hu : e 0=fusionUnitClass ℂ)
     (S : QuadraticSpectrumData sd e) (irr : ¬∃ q : ℚ,(q:ℝ)=S.g 2) {T L : ℕ}
     (sum : (T:ℝ)=S.g 2+S.g 3) (prod : (L:ℝ)=S.g 2*S.g 3) :
     let G := (S.g 2:ℂ)
@@ -109,7 +109,7 @@ theorem QuadraticSpectrumData.signed_complement_arithmetic (sd : SelfDualSimples
     exact mul_eq_zero_of_right _ (Finset.prod_eq_zero (Finset.mem_univ j) (by simp))
   have gm := casimir_root_mem_signed_field sd e nz (full 2)
   have dn := casimir_root_isDNumber sd e hu (full 2)
-  have gc : S.τ G=(S.g 3:ℂ) := (S.complement_conjugate sd e hu ns true irr).1
+  have gc : S.τ G=(S.g 3:ℂ) := (S.complement_conjugate_of_spectrum sd e hu true irr).1
   have st : (T:ℂ)=G+S.τ G := by rw [gc];dsimp only [G];exact_mod_cast sum
   have pn : (L:ℂ)=G*S.τ G := by rw [gc];dsimp only [G];exact_mod_cast prod
   have dv := quadratic_norm_divides_trace_sq S.pair gm nz dn (T:=(T:ℤ)) (L:=(L:ℤ))
@@ -118,8 +118,8 @@ theorem QuadraticSpectrumData.signed_complement_arithmetic (sd : SelfDualSimples
   intro H hH
   let E := S.σ (signedSquaredDimension sd)
   have real {x : ℂ} (h : x.im=0) : (x.re:ℂ)=x := Complex.conj_eq_iff_re.mp (Complex.conj_eq_iff_im.mpr h)
-  have er : (S.g 0:ℂ)=E := by rw [S.dim];exact real (conjugate_signed_dimension_bounds sd S.σ ns).1
-  have er' : (S.g 1:ℂ)=S.τ E := by rw [S.dim'];exact real (conjugate_signed_dimension_bounds sd (S.σ.trans S.τ.toRatAlgEquiv) ns).1
+  have er : (S.g 0:ℂ)=E := by rw [S.dim];exact real (signed_dimension_perron_bound sd S.σ).1
+  have er' : (S.g 1:ℂ)=S.τ E := by rw [S.dim'];exact real (signed_dimension_perron_bound sd (S.σ.trans S.τ.toRatAlgEquiv)).1
   have hH' : (H:ℂ)=E*S.τ E := by rw [←er',←er];exact_mod_cast hH
   have pre : (tensorCasimirPolynomial (ordinaryTensor e)*tensorCasimirPolynomial (signedTensor sd e)).eval (S.σ.symm G)=0 := by
     have p (R : Parameters) : S.σ.toRingHom (R.casimir.charpoly.eval₂ (Int.castRingHom ℂ) (S.σ.symm G))=
@@ -143,6 +143,17 @@ theorem QuadraticSpectrumData.signed_complement_arithmetic (sd : SelfDualSimples
   field_simp [nz,gn] at nr
   have div : (L:ℤ)∣(H:ℤ) := ⟨n,by exact_mod_cast (show (H:ℂ)=L*(n:ℂ) by rw [hH',pn];linear_combination -nr)⟩
   exact_mod_cast div
+
+/-- Divisibilities for a nonspherical category. -/
+theorem QuadraticSpectrumData.signed_complement_arithmetic (sd : SelfDualSimples C)
+    (e : Fin 4 ≃ SimpleClass C) (hu : e 0=fusionUnitClass ℂ) (_ns : ¬AdmitsSphericalStructure C)
+    (S : QuadraticSpectrumData sd e) (irr : ¬∃ q : ℚ,(q:ℝ)=S.g 2) {T L : ℕ}
+    (sum : (T:ℝ)=S.g 2+S.g 3) (prod : (L:ℝ)=S.g 2*S.g 3) :
+    let G := (S.g 2:ℂ)
+    G∈signedDimensionField sd ∧ IsIntegral ℤ G ∧ S.τ G=(S.g 3:ℂ) ∧
+      ((T:ℕ):ℂ)=G+S.τ G ∧ ((L:ℕ):ℂ)=G*S.τ G ∧ L∣T^2 ∧
+      (∀ H : ℕ,(H:ℝ)=S.g 0*S.g 1 → L∣H) :=
+  S.signed_complement_arithmetic_of_spectrum sd e hu irr sum prod
 
 /-- The two nonsquare discriminants have the same quadratic square class. -/
 theorem QuadraticSpectrumData.signed_discriminant_square (sd : SelfDualSimples C)

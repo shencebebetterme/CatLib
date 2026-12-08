@@ -23,7 +23,7 @@ theorem classification_of_nonselfdual (rank : Fintype.card (SimpleClass C)=4)
     (nonself : ¬SelfDualSimples C) :
     ∃ m ∈ [Model.cyclicFour,.evenPartSPrime,.tambaraYamagamiC3,.repA4,.nearGroupC3Three,.nearGroupC3Six],
       m.Represents C ∧ ∀ l : Model, l.Represents C → l=m := by
-  obtain ⟨p,hs⟩ := spherical_of_rank_four rank
+  obtain ⟨p,hs⟩ := spherical_of_not_selfDualSimples rank nonself
   obtain ⟨e,hu,fixed|dual⟩ := category_number_duality ℂ rank
   · exfalso
     apply nonself

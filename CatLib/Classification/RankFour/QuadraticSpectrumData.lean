@@ -1,5 +1,7 @@
 module
 
+public import CatLib.FusionCategory.Sphericalization.SignedPerronBound
+
 public import CatLib.TensorCategory.Basic
 
 public import CatLib.Classification.RankFour.QuadraticSpectrum
@@ -46,8 +48,8 @@ private theorem map_row {P : Parameters} {a : Fin 4 → ℂ} (h : P.IsCharacter 
 
 /-- A nonspherical category in the quadratic dimension branch has genuine
 paired ordinary and signed factorizations. -/
-theorem exists_quadratic_spectrum (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C)
-    (hu : e 0=fusionUnitClass ℂ) (ns : ¬AdmitsSphericalStructure C)
+theorem exists_quadratic_spectrum_of_common_field (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C)
+    (hu : e 0=fusionUnitClass ℂ) (common : signedDimensionField sd = ℚ⟮(fusionGlobalFPDim (C:=C) ℂ : ℂ)⟯)
     (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=2) :
     Nonempty (QuadraticSpectrumData sd e) := by
   let K := signedDimensionField sd
@@ -56,7 +58,7 @@ theorem exists_quadratic_spectrum (sd : SelfDualSimples C) (e : Fin 4 ≃ Simple
   have rank : Fintype.card (SimpleClass C)=4 := by simpa using (Fintype.card_congr e).symm
   have degreeK : Module.finrank ℚ K=2 := by
     change Module.finrank ℚ (signedDimensionField sd)=2
-    rwa [signedDimensionField_eq_perron_of_nonspherical sd rank ns]
+    rwa [common]
   have Dmem : (D:ℂ)∈K := perron_mem_signedDimensionField sd
   have irr : ¬∃ q : ℚ,(q:ℂ)=(D:ℂ) := by
     rintro ⟨q,cast⟩
@@ -94,7 +96,7 @@ theorem exists_quadratic_spectrum (sd : SelfDualSimples C) (e : Fin 4 ≃ Simple
     · rw [eq];exact fun h => moveRow (funext (fun i => τ.injective (congrFun h i)))
   have real {z : ℂ} (h : z.im=0) : (z.re:ℂ)=z := Complex.conj_eq_iff_re.mp (Complex.conj_eq_iff_im.mpr h)
   have sa (ρ : ℂ ≃+* ℂ) : ∑ i,ρ (a i)^2=((ρ E).re:ℂ) := by
-    have re : ((ρ E).re:ℂ)=ρ E := real (conjugate_signed_dimension_bounds sd ρ.toRatAlgEquiv ns).1
+    have re : ((ρ E).re:ℂ)=ρ E := real (signed_dimension_perron_bound sd ρ.toRatAlgEquiv).1
     rw [re,←am,map_sum];simp
   obtain ⟨g,gpos,g0,g1,gpoly⟩ := S.factorization_with_pair (by rw [st];exact signedTensor_associative sd e)
     (map_row signed σ) (map_row (map_row signed σ) τ) moved (sa σ) (sa (σ.trans τ))
@@ -125,5 +127,13 @@ theorem exists_quadratic_spectrum (sd : SelfDualSimples C) (e : Fin 4 ≃ Simple
   refine ⟨⟨σ.toRatAlgEquiv,τ,pair,smem,f,g,fpos,gpos,ot ▸ fpoly,st ▸ gpoly,f0,?_,g0,g1,?_⟩⟩
   · rw [f0];exact f1
   · rw [g1,g0];exact order
+
+/-- The common field supplied by nonsphericality gives the two factorizations. -/
+theorem exists_quadratic_spectrum (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C)
+    (hu : e 0=fusionUnitClass ℂ) (ns : ¬AdmitsSphericalStructure C)
+    (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=2) :
+    Nonempty (QuadraticSpectrumData sd e) :=
+  exists_quadratic_spectrum_of_common_field sd e hu (signedDimensionField_eq_perron_of_nonspherical sd
+    ((Fintype.card_congr e).symm.trans (Fintype.card_fin 4)) ns) degree
 
 end CatLib.RankFour

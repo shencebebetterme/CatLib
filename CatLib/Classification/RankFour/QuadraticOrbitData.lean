@@ -1,5 +1,7 @@
 module
 
+public import CatLib.FusionCategory.Sphericalization.SignedPerronBound
+
 public import CatLib.TensorCategory.Basic
 
 public import CatLib.Classification.RankFour.CasimirNormalization
@@ -115,7 +117,7 @@ theorem globalFPDim_conjugate_gt_one (sd : SelfDualSimples C) (e : Fin 4 ≃ Sim
 E/D in the two embeddings of the common quadratic field. The denominator
 D remains the ordinary global FP dimension when the signed embedding is
 chosen. -/
-theorem quadratic_codegree_ratio (sd : SelfDualSimples C) (hs : ¬ AdmitsSphericalStructure C)
+theorem quadratic_codegree_ratio_of_strict (sd : SelfDualSimples C) (gap : StrictPerronBounds sd)
     (σ : ℂ ≃ₐ[ℚ] ℂ) (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ K]
     (τ : ℂ ≃+* ℂ) (pair : ∀ z : K, ((Algebra.trace ℚ K z : ℚ) : ℂ) = (z : ℂ)+τ z ∧
       ((Algebra.norm ℚ z : ℚ) : ℂ) = (z : ℂ)*τ z)
@@ -130,8 +132,10 @@ theorem quadratic_codegree_ratio (sd : SelfDualSimples C) (hs : ¬ AdmitsSpheric
   let x := (D : ℂ)
   let y := σ (signedSquaredDimension sd)
   obtain ⟨di,dp⟩ := globalFPDim_conjugate_positive sd τ
-  obtain ⟨im₁,h₁,h₁'⟩ := conjugate_signed_dimension_bounds sd σ hs
-  obtain ⟨im₂,h₂,h₂'⟩ := conjugate_signed_dimension_bounds sd (σ.trans τ.toRatAlgEquiv) hs
+  obtain ⟨im₁,h₁,_⟩ := signed_dimension_perron_bound sd σ
+  have h₁' := gap σ
+  obtain ⟨im₂,h₂,_⟩ := signed_dimension_perron_bound sd (σ.trans τ.toRatAlgEquiv)
+  have h₂' := gap (σ.trans τ.toRatAlgEquiv)
   have rx : (D' : ℂ) = τ x := Complex.conj_eq_iff_re.mp (Complex.conj_eq_iff_im.mpr dp)
   have ry : (E : ℂ) = y := Complex.conj_eq_iff_re.mp (Complex.conj_eq_iff_im.mpr im₁)
   have ry' : (E' : ℂ) = τ y := Complex.conj_eq_iff_re.mp (Complex.conj_eq_iff_im.mpr im₂)
@@ -153,10 +157,24 @@ theorem quadratic_codegree_ratio (sd : SelfDualSimples C) (hs : ¬ AdmitsSpheric
   rw [show (n.toNat:ℝ) = n by exact_mod_cast Int.toNat_of_nonneg ni.le, rn]
   field_simp [d₀.ne',d₁.ne']
 
+/-- The norm and trace comparison for a nonspherical category. -/
+theorem quadratic_codegree_ratio (sd : SelfDualSimples C) (hs : ¬AdmitsSphericalStructure C)
+    (σ : ℂ ≃ₐ[ℚ] ℂ) (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ K]
+    (τ : ℂ ≃+* ℂ) (pair : ∀ z : K, ((Algebra.trace ℚ K z : ℚ) : ℂ) = (z : ℂ)+τ z ∧
+      ((Algebra.norm ℚ z : ℚ) : ℂ) = (z : ℂ)*τ z)
+    (hD : (fusionGlobalFPDim (C := C) ℂ : ℂ) ∈ K) (hE : σ (signedSquaredDimension sd) ∈ K) :
+    let D := fusionGlobalFPDim (C := C) ℂ
+    let D' := (τ (D : ℂ)).re
+    let E := (σ (signedSquaredDimension sd)).re
+    let E' := (τ (σ (signedSquaredDimension sd))).re
+    ∃ k : ℕ, 0 < k ∧ E*E' = k*(D*D') ∧ (∃ z : ℤ, E/D+E'/D' = z) ∧
+      0 < D' ∧ 0 < E ∧ 0 < E' ∧ E < D ∧ E' < D :=
+  quadratic_codegree_ratio_of_strict sd (strictPerronBounds_of_nonspherical sd hs) σ K τ pair hD hE
+
 /-- The small conjugate and the strict upper-root comparison used in
 Theorems 7.2 and 7.12. The numerator and denominator here are the actual
 categorical and Frobenius–Perron global dimensions. -/
-theorem quadratic_upper_root_comparison (sd : SelfDualSimples C) (hs : ¬ AdmitsSphericalStructure C)
+theorem quadratic_upper_root_comparison_of_strict (sd : SelfDualSimples C) (gap : StrictPerronBounds sd)
     (e : Fin 4 ≃ SimpleClass C) (hu : e 0 = fusionUnitClass ℂ) (σ : ℂ ≃ₐ[ℚ] ℂ)
     (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ K] (τ : ℂ ≃+* ℂ)
     (pair : ∀ z : K, ((Algebra.trace ℚ K z : ℚ) : ℂ) = (z : ℂ)+τ z ∧
@@ -174,7 +192,7 @@ theorem quadratic_upper_root_comparison (sd : SelfDualSimples C) (hs : ¬ Admits
       s₀ = k*D/E ∧ IsIntegral ℤ (s₀ : ℂ) ∧ (∃ z : ℤ, s₀+k/s₀ = z) ∧
       k*q < p+(k-1)/D := by
   intro D D' E E' s p q
-  obtain ⟨k,kpos,norm,tr,dp,ep,ep',ed,_⟩ := quadratic_codegree_ratio sd hs σ K τ pair hD hE
+  obtain ⟨k,kpos,norm,tr,dp,ep,ep',ed,_⟩ := quadratic_codegree_ratio_of_strict sd gap σ K τ pair hD hE
   have pos : 0 < D := fusionGlobalFPDim_pos
   have kp : (0 : ℝ) < k := by exact_mod_cast kpos
   have ds : 1 < D' := globalFPDim_conjugate_gt_one sd e hu τ
@@ -187,7 +205,7 @@ theorem quadratic_upper_root_comparison (sd : SelfDualSimples C) (hs : ¬ Admits
     change IsIntegral ℤ (τ (σ (signedSquaredDimension sd) / (D : ℂ))) at hi
     rw [map_div₀] at hi
     have er := Complex.conj_eq_iff_re.mp (Complex.conj_eq_iff_im.mpr
-      (conjugate_signed_dimension_bounds sd (σ.trans τ.toRatAlgEquiv) hs).1)
+      (signed_dimension_perron_bound sd (σ.trans τ.toRatAlgEquiv)).1)
     have dr := Complex.conj_eq_iff_re.mp (Complex.conj_eq_iff_im.mpr (globalFPDim_conjugate_positive sd τ).2)
     change IsIntegral ℤ (((E'/D' : ℝ)):ℂ)
     rw [Complex.ofReal_div,show (E':ℂ) = _ from er,show (D':ℂ) = _ from dr]
@@ -202,5 +220,25 @@ theorem quadratic_upper_root_comparison (sd : SelfDualSimples C) (hs : ¬ Admits
     have hq : (k:ℝ)/s = E/D := by rw [seq]; field_simp [kp.ne',pos.ne',ep.ne']
     rw [hq,add_comm]
     exact hz
+
+/-- The upper-root comparison specialized to a nonspherical category. -/
+theorem quadratic_upper_root_comparison (sd : SelfDualSimples C) (hs : ¬AdmitsSphericalStructure C)
+    (e : Fin 4 ≃ SimpleClass C) (hu : e 0 = fusionUnitClass ℂ) (σ : ℂ ≃ₐ[ℚ] ℂ)
+    (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ K] (τ : ℂ ≃+* ℂ)
+    (pair : ∀ z : K, ((Algebra.trace ℚ K z : ℚ) : ℂ) = (z : ℂ)+τ z ∧
+      ((Algebra.norm ℚ z : ℚ) : ℂ) = (z : ℂ)*τ z)
+    (hD : (fusionGlobalFPDim (C := C) ℂ : ℂ) ∈ K) (hE : σ (signedSquaredDimension sd) ∈ K)
+    (upper : (τ (σ (signedSquaredDimension sd))).re ≤ (σ (signedSquaredDimension sd)).re) :
+    let D := fusionGlobalFPDim (C := C) ℂ
+    let D' := (τ (D : ℂ)).re
+    let E := (σ (signedSquaredDimension sd)).re
+    let E' := (τ (σ (signedSquaredDimension sd))).re
+    let s₀ := E'/D'
+    let p := 1/D+1/D'
+    let q := 1/E+1/E'
+    ∃ k : ℕ, 0 < k ∧ E*E' = k*(D*D') ∧ (k : ℝ) < s₀ ∧ s₀ < E' ∧
+      s₀ = k*D/E ∧ IsIntegral ℤ (s₀ : ℂ) ∧ (∃ z : ℤ, s₀+k/s₀ = z) ∧
+      k*q < p+(k-1)/D :=
+  quadratic_upper_root_comparison_of_strict sd (strictPerronBounds_of_nonspherical sd hs) e hu σ K τ pair hD hE upper
 
 end CatLib.RankFour

@@ -53,8 +53,8 @@ theorem casimir_root_mem_signed_field (sd : SelfDualSimples C) (e : Fin 4 ≃ Si
 
 /-- A nonrational complementary eigenvalue in either quadratic sector is
 exchanged with the other complementary eigenvalue by conjugation. -/
-theorem QuadraticSpectrumData.complement_conjugate (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C)
-    (hu : e 0=fusionUnitClass ℂ) (ns : ¬AdmitsSphericalStructure C) (S : QuadraticSpectrumData sd e) (odd : Bool) :
+theorem QuadraticSpectrumData.complement_conjugate_of_spectrum (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C)
+    (hu : e 0=fusionUnitClass ℂ) (S : QuadraticSpectrumData sd e) (odd : Bool) :
     let f := if odd then S.g else S.f
     (¬∃ q : ℚ,(q:ℝ)=f 2) →
       S.τ (f 2:ℂ)=(f 3:ℂ) ∧ S.τ (f 3:ℂ)=(f 2:ℂ) ∧ f 2≠f 3 := by
@@ -80,7 +80,7 @@ theorem QuadraticSpectrumData.complement_conjugate (sd : SelfDualSimples C) (e :
     refine ⟨Algebra.trace ℚ (signedDimensionField sd) x/2,?_⟩
     exact_mod_cast (show ((Algebra.trace ℚ (signedDimensionField sd) x/2:ℚ):ℂ)=(f 2:ℂ) by
       push_cast;linear_combination (1/2:ℂ)*tr)
-  obtain ⟨t,n,sum,prod⟩ := S.vieta sd e hu ns odd
+  obtain ⟨t,n,sum,prod⟩ := S.vieta_of_spectrum sd e hu odd
   have sum' : (t:ℂ)=(f 2:ℂ)+(f 3:ℂ) := by exact_mod_cast sum
   have prod' : (n:ℂ)=(f 2:ℂ)*(f 3:ℂ) := by exact_mod_cast prod
   have poly' : (f 2:ℂ)^2-t*(f 2:ℂ)+n=0 := by rw [sum',prod'];ring
@@ -90,5 +90,13 @@ theorem QuadraticSpectrumData.complement_conjugate (sd : SelfDualSimples C) (e :
     linear_combination poly''+S.τ (f 2:ℂ)*sum'-prod'
   have eq := sub_eq_zero.mp ((mul_eq_zero.mp fact).resolve_left (sub_ne_zero.mpr moved))
   exact ⟨eq,eq ▸ (trace_conjugate S.pair mem).2,fun h => moved (eq.trans (congrArg ((↑):ℝ→ℂ) h.symm))⟩
+
+/-- Galois conjugacy of the irrational complementary pair for a nonspherical category. -/
+theorem QuadraticSpectrumData.complement_conjugate (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C)
+    (hu : e 0=fusionUnitClass ℂ) (_ns : ¬AdmitsSphericalStructure C) (S : QuadraticSpectrumData sd e) (odd : Bool) :
+    let f := if odd then S.g else S.f
+    (¬∃ q : ℚ,(q:ℝ)=f 2) →
+      S.τ (f 2:ℂ)=(f 3:ℂ) ∧ S.τ (f 3:ℂ)=(f 2:ℂ) ∧ f 2≠f 3 :=
+  S.complement_conjugate_of_spectrum sd e hu odd
 
 end CatLib.RankFour

@@ -220,20 +220,19 @@ private theorem cubic_reciprocal_orbit {P : Parameters} {d : Fin 4 → ℂ} (F :
   exact ⟨fun i => real _,fun i => pos _,sum⟩
 
 include sd in
-/-- A nonspherical rank-four category cannot have cubic Perron field. The
+/-- If every conjugate of the dimension is strictly below the Perron dimension, the Perron field cannot be cubic. The
 two nontrivial cyclic translations contradict the integral trace pairing
 in (3.6), with no cutoff on its Frobenius–Perron dimension. -/
-theorem cubic_pairing_excludes (hu : e 0=fusionUnitClass ℂ)
-    (ns : ¬AdmitsSphericalStructure C)
+theorem cubic_pairing_excludes_strict (hu : e 0=fusionUnitClass ℂ)
+    (strict : ∀ σ : ℂ ≃ₐ[ℚ] ℂ, (σ (signedSquaredDimension sd)).re < fusionGlobalFPDim (C := C) ℂ)
     (deg : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=3) : False := by
   let D := (fusionGlobalFPDim (C:=C) ℂ:ℂ)
   let E := signedSquaredDimension sd
   let K := ℚ⟮D⟯
   let : FiniteDimensional ℚ K := FiniteDimensional.of_finrank_pos (show 0<Module.finrank ℚ K by rw [deg];decide)
-  have same : signedDimensionField sd=K := signedDimensionField_eq_perron_of_nonspherical sd
-    (by simpa using Fintype.card_congr e.symm) ns
+  have same : signedDimensionField sd=K := (cubic_dimension_fields sd (by simpa using Fintype.card_congr e.symm) deg).2
   let : IsGalois ℚ K := perronField_galois_of_eq sd same
-  have gen : ℚ⟮E⟯=K := signed_codegree_cubic sd e hu ns deg
+  have gen : ℚ⟮E⟯=K := signed_codegree_cubic_of_degree sd e hu deg
   have dm : D∈K := mem_adjoin_simple_self ℚ D
   have em : E∈K := gen ▸ mem_adjoin_simple_self ℚ E
   let ek : K := ⟨E,em⟩
@@ -243,7 +242,7 @@ theorem cubic_pairing_excludes (hu : e 0=fusionUnitClass ℂ)
   let Y i := (η i E).re
   let q i := (Y i)⁻¹
   let a i := Y i / X i
-  obtain ⟨dc,ac,df,af,dnz,enz⟩ := cubic_dimension_rows sd e hu ns deg
+  obtain ⟨dc,ac,df,af,dnz,enz⟩ := cubic_dimension_rows_of_degree sd e hu deg
   obtain ⟨F⟩ := Parameters.cubic_frame _ dc (df ▸ deg) dnz
   obtain ⟨G⟩ := Parameters.cubic_frame _ ac (af ▸ deg) enz
   have mass : (∑ i,positiveLiftDimension sd (e i)^2)=E := e.sum_comp (fun i => positiveLiftDimension sd i^2)
@@ -262,7 +261,7 @@ theorem cubic_pairing_excludes (hu : e 0=fusionUnitClass ℂ)
   have small : a 0<1 := by
     apply (div_lt_one (xp 0)).mpr
     rw [show Y 0=(γ E).re from congrArg Complex.re idE]
-    exact (conjugate_signed_dimension_bounds sd γ ns).2.2.trans_eq (congrArg Complex.re x0).symm
+    exact (strict γ).trans_eq (congrArg Complex.re x0).symm
   have agen : ℚ⟮A⟯=K := by
     have incl : ℚ⟮A⟯≤K := adjoin_simple_le_iff.mpr am
     have dvd := finrank_dvd_of_le_right incl
@@ -323,5 +322,12 @@ theorem cubic_pairing_excludes (hu : e 0=fusionUnitClass ℂ)
   have above : -1<n := by exact_mod_cast (show (-1:ℝ)<n by linarith only [xs,h,positive,one_div_pos.mpr fp])
   have below : n<0 := by exact_mod_cast (show (n:ℝ)<0 by linarith only [h,decreases])
   omega
+
+include sd in
+/-- The nonspherical specialization of the cubic field argument. -/
+theorem cubic_pairing_excludes (hu : e 0=fusionUnitClass ℂ)
+    (ns : ¬AdmitsSphericalStructure C)
+    (deg : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=3) : False :=
+  cubic_pairing_excludes_strict sd e hu (fun σ => (conjugate_signed_dimension_bounds sd σ ns).2.2) deg
 
 end CatLib.RankFour

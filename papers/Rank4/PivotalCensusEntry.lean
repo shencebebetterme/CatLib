@@ -32,6 +32,21 @@ theorem pivotal_census_entry (sd : SelfDualSimples C)
 /-- Every self-dual rank-four category with no nonunit invertibles enters
 the pivotal search, including its codegree tests, without any numerical
 hypothesis on the category. -/
+theorem pivotal_census_entry_of_bound (sd : SelfDualSimples C)
+    (rank : Fintype.card (SimpleClass C)=4)
+    (cut : fusionGlobalFPDim (C := C) ℂ < 3600)
+    (noninv : ∀ i : SimpleClass C, i≠fusionUnitClass ℂ → ¬IsTensorInvertible i.rep) :
+    ∃ e : Fin 4 ≃ SimpleClass C, e 0=fusionUnitClass ℂ ∧
+      let P := Parameters.read (ordinaryTensor e)
+      P.b ∈ entryDomain 59 ∧ P ∈ pivotalSlice 59 3600 P.b ∧
+      ordinaryCodegreeSieve (coefficients P.casimir)=true := by
+  obtain ⟨base,unit,_⟩ := category_number_duality ℂ rank
+  obtain ⟨e,hu,member,squares⟩ := pivotal_census_entry sd noninv base unit
+    cut
+  exact ⟨e,hu,((mem_ordinaryCensus ..).mp member).1.2.1,
+    pivotalSlice_complete member squares,category_ordinaryCodegreeSieve sd e hu⟩
+
+/-- Rank-four sphericality gives the bound for the pivotal census. -/
 theorem pivotal_census_entry_of_rank (sd : SelfDualSimples C)
     (rank : Fintype.card (SimpleClass C)=4)
     (noninv : ∀ i : SimpleClass C, i≠fusionUnitClass ℂ → ¬IsTensorInvertible i.rep) :
@@ -40,10 +55,6 @@ theorem pivotal_census_entry_of_rank (sd : SelfDualSimples C)
       P.b ∈ entryDomain 59 ∧ P ∈ pivotalSlice 59 3600 P.b ∧
       ordinaryCodegreeSieve (coefficients P.casimir)=true := by
   obtain ⟨p,hs⟩ := spherical_of_rank_four rank
-  obtain ⟨base,unit,_⟩ := category_number_duality ℂ rank
-  obtain ⟨e,hu,member,squares⟩ := pivotal_census_entry sd noninv base unit
-    (selfDual_globalFPDim_lt_3600 sd rank p hs)
-  exact ⟨e,hu,((mem_ordinaryCensus ..).mp member).1.2.1,
-    pivotalSlice_complete member squares,category_ordinaryCodegreeSieve sd e hu⟩
+  exact pivotal_census_entry_of_bound sd rank (selfDual_globalFPDim_lt_3600 sd rank p hs) noninv
 
 end Papers.Rank4

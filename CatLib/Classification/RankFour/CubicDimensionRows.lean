@@ -2,6 +2,7 @@ module
 
 public import CatLib.TensorCategory.Basic
 
+public import CatLib.FusionCategory.Dimension.PerronField
 public import CatLib.Classification.RankFour.CubicTrace
 public import CatLib.Classification.RankFour.DimensionFieldDegrees
 public import CatLib.Classification.RankFour.SphericalDescent
@@ -17,10 +18,32 @@ namespace CatLib.RankFour
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
   (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C) (hu : e 0=fusionUnitClass ℂ)
 
+/-- The Perron field of degree three has index one in both dimension
+fields, since their degrees are multiples of three bounded by four. -/
+theorem cubic_dimension_fields (rank : Fintype.card (SimpleClass C) = 4)
+    (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C := C) ℂ : ℂ)⟯ = 3) :
+    let K := ℚ⟮(fusionGlobalFPDim (C := C) ℂ : ℂ)⟯
+    adjoin ℚ (Set.range (fun i : SimpleClass C => (fusionFPDim ℂ i.rep : ℂ))) = K ∧
+      signedDimensionField sd = K := by
+  let K := ℚ⟮(fusionGlobalFPDim (C := C) ℂ : ℂ)⟯
+  have close (L : IntermediateField ℚ ℂ) [FiniteDimensional ℚ L]
+      (inc : K ≤ L) (le : Module.finrank ℚ L ≤ 4) : L = K := by
+    have dvd := finrank_dvd_of_le_right inc
+    change Module.finrank ℚ K ∣ Module.finrank ℚ L at dvd
+    have three : Module.finrank ℚ K = 3 := degree
+    rw [three] at dvd
+    exact (eq_of_le_of_finrank_le inc (by rw [three]; omega)).symm
+  obtain ⟨fo, bo, inc⟩ := simplePerronField_bounds (C := C)
+  obtain ⟨fs, bs⟩ := signedDimensionField_finite sd
+  let := fo
+  let := fs
+  exact ⟨close _ inc ((bo.trans (Fintype.card_range_le _)).trans_eq rank),
+    close _ (adjoin_simple_le_iff.mpr (perron_mem_signedDimensionField sd)) (bs.trans_eq rank)⟩
+
 include hu in
 /-- Both fields are the same cubic field, and both character rows come
 from the category and its canonical sphericalization. -/
-theorem cubic_dimension_rows (none : ¬AdmitsSphericalStructure C)
+theorem cubic_dimension_rows_of_degree
     (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C := C) ℂ:ℂ)⟯=3) :
     let d (i : Fin 4) := (fusionFPDim ℂ (e i).rep:ℂ)
     let a (i : Fin 4) := positiveLiftDimension sd (e i)
@@ -68,13 +91,11 @@ theorem cubic_dimension_rows (none : ¬AdmitsSphericalStructure C)
   have hr : Fintype.card (SimpleClass C)=4 := by simpa using Fintype.card_congr e.symm
   have ofld : adjoin ℚ (Set.range d)=ℚ⟮(fusionGlobalFPDim (C := C) ℂ:ℂ)⟯ := by
     rw [show Set.range d = _ from e.surjective.range_comp (fun i => (fusionFPDim ℂ i.rep : ℂ))]
-    exact ordinaryField_eq_perron sd hr none
+    exact (cubic_dimension_fields sd hr degree).1
   have sfld : adjoin ℚ (Set.range a)=ℚ⟮(fusionGlobalFPDim (C := C) ℂ:ℂ)⟯ := by
     rw [show Set.range a= _ from e.surjective.range_comp (positiveLiftDimension sd)]
     change signedDimensionField sd=_
-    rcases (dimensionField_degrees sd hr none).2 with equal|bad
-    · exact equal
-    · have := bad.1; omega
+    exact (cubic_dimension_fields sd hr degree).2
   refine ⟨ordinary,signed,ofld,sfld,?_,?_⟩
   · have pos := Finset.sum_pos (fun i (_ : i∈(Finset.univ:Finset (Fin 4))) => sq_pos_of_pos (dim.positive i)) Finset.univ_nonempty
     change (∑ i,d i^2) ≠ 0
@@ -95,6 +116,19 @@ def Parameters.HasCubicTraceRow (P : Parameters) (d : Fin 4 → ℂ) : Prop :=
   ∃ r : Fin 4 → ℤ, P.IsCharacter r ∧ ∀ j,
     ((Algebra.trace ℚ K (x j / ∑ i,x i^2) : ℚ):ℂ) +
       (r j:ℂ)/(∑ i,(r i:ℂ)^2) = if j=0 then 1 else 0
+
+include hu in
+/-- Cubic field rows in the nonspherical specialization. -/
+theorem cubic_dimension_rows (_none : ¬AdmitsSphericalStructure C)
+    (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C := C) ℂ:ℂ)⟯=3) :
+    let d (i : Fin 4) := (fusionFPDim ℂ (e i).rep:ℂ)
+    let a (i : Fin 4) := positiveLiftDimension sd (e i)
+    let O := Parameters.read (ordinaryTensor e)
+    let S := Parameters.read (signedTensor sd e)
+    let K := ℚ⟮(fusionGlobalFPDim (C := C) ℂ:ℂ)⟯
+    O.IsCharacter d ∧ S.IsCharacter a ∧ adjoin ℚ (Set.range d)=K ∧ adjoin ℚ (Set.range a)=K ∧
+      (∑ i,d i^2)≠0 ∧ (∑ i,a i^2)≠0 :=
+  cubic_dimension_rows_of_degree sd e hu degree
 
 include hu in
 /-- In the unbounded cubic case both actual multiplication tables satisfy

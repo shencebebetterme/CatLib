@@ -17,8 +17,9 @@ variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass 
 /-- Put a chosen nonunit invertible in position one. Its action on the last
 two simple classes either exchanges them or fixes both. The corresponding
 classification in each case gives the unique representing row of Table 1. -/
-theorem classification_of_selfDual_invertible (sd : SelfDualSimples C)
+theorem classification_of_spherical_selfDual_invertible (sd : SelfDualSimples C)
     (rank : Fintype.card (SimpleClass C)=4) (g : SimpleClass C)
+    (spherical : AdmitsSphericalStructure C)
     (nonunit : g≠fusionUnitClass ℂ) (inv : IsTensorInvertible g.rep) :
     ∃! m : Model,m.Represents C := by
   classical
@@ -35,11 +36,18 @@ theorem classification_of_selfDual_invertible (sd : SelfDualSimples C)
   have laws : (categoryTable ℂ e).Laws 0 id := by
     simpa [←hu,dual,Function.id_def] using categoryTable_laws ℂ e
   have row := invertibleLabel_of_tensorInvertible e laws 1 (by simpa only [ge] using inv)
-  obtain ⟨p,hs⟩ := spherical_of_rank_four rank
+  obtain ⟨p,hs⟩ := spherical
   rcases selfDual_invertible_forms _ laws row with ⟨a,b,ht⟩|⟨a,b,c,d,ht,_⟩
   · obtain ⟨m,hm⟩ := FreeInvolution.classification sd e hu p hs ht
     exact Model.unique_of_represents e hm
   · exact Model.unique_of_represents e (fixed_involution_listed sd e hu p hs ht)
+
+/-- The self-dual invertible branch using unconditional rank-four sphericality. -/
+theorem classification_of_selfDual_invertible (sd : SelfDualSimples C)
+    (rank : Fintype.card (SimpleClass C)=4) (g : SimpleClass C)
+    (nonunit : g≠fusionUnitClass ℂ) (inv : IsTensorInvertible g.rep) :
+    ∃! m : Model,m.Represents C :=
+  classification_of_spherical_selfDual_invertible sd rank g (spherical_of_rank_four rank) nonunit inv
 
 end Papers.Rank4
 

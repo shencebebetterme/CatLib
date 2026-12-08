@@ -73,10 +73,10 @@ structure QuarticReciprocalOrbit (D : ℝ) (E : ℂ) (K : IntermediateField ℚ 
 
 /-- The paired orbit is obtained from central induction and the abelian
 quartic action, including when some signed codegrees repeat. -/
-theorem exists_quartic_reciprocal_orbit (sd : SelfDualSimples C)
+theorem quartic_reciprocal_orbit_of_strict (sd : SelfDualSimples C)
     (e : Fin 4 ≃ SimpleClass C) (hu : e 0=fusionUnitClass ℂ)
     (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C := C) ℂ : ℂ)⟯=4)
-    (ns : ¬AdmitsSphericalStructure C) :
+    (strict : ∀ σ : ℂ ≃ₐ[ℚ] ℂ, (σ (signedSquaredDimension sd)).re < fusionGlobalFPDim (C := C) ℂ) :
     Nonempty (QuarticReciprocalOrbit (fusionGlobalFPDim (C := C) ℂ) (signedSquaredDimension sd)
       (signedDimensionField sd) (reciprocalSquareMoment (tensorCasimirPolynomial (ordinaryTensor e))).re
       (reciprocalSquareMoment (tensorCasimirPolynomial (signedTensor sd e))).re) := by
@@ -94,7 +94,7 @@ theorem exists_quartic_reciprocal_orbit (sd : SelfDualSimples C)
   have dmem : (D:ℂ) ∈ K := field ▸ mem_adjoin_simple_self ℚ (D:ℂ)
   have emem : E ∈ K := K.sum_mem (fun i _ => K.pow_mem (subset_adjoin ℚ _ ⟨i,rfl⟩) 2)
   obtain ⟨τ,p,q,h,idτ,dist,fo,go,id₀,pq,pos,sp,sq,hpos,prod,budget⟩ :=
-    quartic_reciprocal_spectra sd e hu degree ns
+    quartic_reciprocal_spectra_of_strict sd e hu degree strict
   obtain ⟨ρ,move,transitive,comm⟩ := embedding_permutation_action K kd ⟨D,dmem⟩ τ dist
   obtain ⟨j,_,least⟩ := Finset.exists_min_image Finset.univ q Finset.univ_nonempty
   obtain ⟨γ,hγ⟩ := transitive 0 j
@@ -174,6 +174,16 @@ theorem exists_quartic_reciprocal_orbit (sd : SelfDualSimples C)
   · exact (Equiv.sum_comp s (fun i => (p i)^2)).trans op
   · exact (Equiv.sum_comp s (fun i => (Q i)^2)).trans ((Equiv.sum_comp π (fun i => (q i)^2)).trans sm)
   · rw [←op,←sm]; exact budget.2
+
+/-- Nonspherical categories satisfy the strict Perron inequality at every embedding. -/
+theorem exists_quartic_reciprocal_orbit (sd : SelfDualSimples C)
+    (e : Fin 4 ≃ SimpleClass C) (hu : e 0=fusionUnitClass ℂ)
+    (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C := C) ℂ : ℂ)⟯=4)
+    (ns : ¬AdmitsSphericalStructure C) :
+    Nonempty (QuarticReciprocalOrbit (fusionGlobalFPDim (C := C) ℂ) (signedSquaredDimension sd)
+      (signedDimensionField sd) (reciprocalSquareMoment (tensorCasimirPolynomial (ordinaryTensor e))).re
+      (reciprocalSquareMoment (tensorCasimirPolynomial (signedTensor sd e))).re) :=
+  quartic_reciprocal_orbit_of_strict sd e hu degree (fun σ => (conjugate_signed_dimension_bounds sd σ ns).2.2)
 
 /-- Outside fields containing √2, Lemma 9.4 bounds the dimension of an
 actual nonspherical categorification. The finite arithmetic check is

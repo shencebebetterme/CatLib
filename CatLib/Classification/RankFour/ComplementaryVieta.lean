@@ -60,8 +60,8 @@ theorem complementary_vieta (P : Parameters) (f : Fin 4 → ℝ) (gt : ∀ i,1<f
 
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
 
-theorem QuadraticSpectrumData.vieta (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C)
-    (hu : e 0=fusionUnitClass ℂ) (ns : ¬AdmitsSphericalStructure C) (S : QuadraticSpectrumData sd e) (odd : Bool) :
+theorem QuadraticSpectrumData.vieta_of_spectrum (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C)
+    (hu : e 0=fusionUnitClass ℂ) (S : QuadraticSpectrumData sd e) (odd : Bool) :
     let f := if odd then S.g else S.f
     ∃ t n : ℤ,(t:ℝ)=f 2+f 3 ∧ (n:ℝ)=f 2*f 3 := by
   let f := if odd then S.g else S.f
@@ -93,9 +93,9 @@ theorem QuadraticSpectrumData.vieta (sd : SelfDualSimples C) (e : Fin 4 ≃ Simp
   let : FiniteDimensional ℚ K := (signedDimensionField_finite sd).1
   have real {z : ℂ} (im : z.im=0) : (z.re:ℂ)=z := Complex.conj_eq_iff_re.mp (Complex.conj_eq_iff_im.mpr im)
   have s0 : (S.g 0:ℂ)=S.σ (signedSquaredDimension sd) := by
-    rw [S.dim];exact real (conjugate_signed_dimension_bounds sd S.σ ns).1
+    rw [S.dim];exact real (signed_dimension_perron_bound sd S.σ).1
   have s1 : (S.g 1:ℂ)=S.τ (S.σ (signedSquaredDimension sd)) := by
-    rw [S.dim'];exact real (conjugate_signed_dimension_bounds sd (S.σ.trans S.τ.toRatAlgEquiv) ns).1
+    rw [S.dim'];exact real (signed_dimension_perron_bound sd (S.σ.trans S.τ.toRatAlgEquiv)).1
   have mem : (f 0:ℂ)∈K := by
     cases odd
     · change (S.f 0:ℂ)∈K;rw [S.fp];exact perron_mem_signedDimensionField sd
@@ -109,5 +109,12 @@ theorem QuadraticSpectrumData.vieta (sd : SelfDualSimples C) (e : Fin 4 ≃ Simp
   rw [conj'] at tr nr
   exact complementary_vieta (Parameters.read T) f gt int (by rw [read];exact roots)
     (by exact_mod_cast tr.symm) (by exact_mod_cast nr.symm)
+
+/-- Vieta's relations in a nonspherical category. -/
+theorem QuadraticSpectrumData.vieta (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C)
+    (hu : e 0=fusionUnitClass ℂ) (_ns : ¬AdmitsSphericalStructure C) (S : QuadraticSpectrumData sd e) (odd : Bool) :
+    let f := if odd then S.g else S.f
+    ∃ t n : ℤ,(t:ℝ)=f 2+f 3 ∧ (n:ℝ)=f 2*f 3 :=
+  S.vieta_of_spectrum sd e hu odd
 
 end CatLib.RankFour

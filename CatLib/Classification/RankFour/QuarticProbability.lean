@@ -3,6 +3,7 @@ module
 public import CatLib.TensorCategory.Basic
 
 public import CatLib.Classification.RankFour.QuarticSpectra
+public import CatLib.FusionCategory.Sphericalization.PerronConjugate
 
 /-! # Probability vectors of reciprocal quartic codegrees in §9 -/
 
@@ -20,9 +21,9 @@ variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass 
 
 /-- The ordinary and signed weights are positive probability vectors with
 an integral square norm ratio and the central squared-moment budgets. -/
-theorem quartic_reciprocal_spectra (hu : e 0 = fusionUnitClass ℂ)
+theorem quartic_reciprocal_spectra_of_strict (hu : e 0 = fusionUnitClass ℂ)
     (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C := C) ℂ : ℂ)⟯ = 4)
-    (ns : ¬AdmitsSphericalStructure C) :
+    (strict : ∀ σ : ℂ ≃ₐ[ℚ] ℂ, (σ (signedSquaredDimension sd)).re < fusionGlobalFPDim (C := C) ℂ) :
     let D := fusionGlobalFPDim (C := C) ℂ
     let E := signedSquaredDimension sd
     ∃ (τ : Fin 4 → (ℂ ≃ₐ[ℚ] ℂ)) (p q : Fin 4 → ℝ) (h : ℕ),
@@ -36,15 +37,17 @@ theorem quartic_reciprocal_spectra (hu : e 0 = fusionUnitClass ℂ)
       total ≤ 7/8 ∧ ((Real.sqrt 2 : ℂ) ∉ signedDimensionField sd → total ≤ 4/5) := by
   classical
   intro D E
-  obtain ⟨τ,id0,distinct,ordinary,signed,m,norm,mn⟩ := quartic_casimir_spectra sd e degree ns
+  obtain ⟨τ,id0,distinct,ordinary,signed,m,norm,mn⟩ := quartic_casimir_spectra_of_full_degree sd e degree
   let f (i : Fin 4) := (τ i (D : ℂ)).re
   let g (i : Fin 4) := (τ i E).re
   have F (i) := globalFPDim_conjugate_positive sd (τ i).toRingEquiv
-  have G (i) := conjugate_signed_dimension_bounds sd (τ i) ns
+  let s := FusionCenter.simpleDoubleDualIso (C := C) ℂ
+  have G (i : Fin 4) := IntrinsicSphericalization.conjugate_intrinsicDimension_bounds s (τ i)
+  simp only [← signedSquaredDimension_eq sd s] at G
   have real {z : ℂ} (im : z.im=0) : (z.re : ℂ) = z :=
     Complex.conj_eq_iff_re.mp (Complex.conj_eq_iff_im.mpr im)
   have fr (i) : (f i : ℂ) = τ i (D : ℂ) := real (F i).2
-  have gr (i) : (g i : ℂ) = τ i E := real (G i).1
+  have gr (i) : (g i : ℂ) = τ i E := (G i).1
   have pf (i) : 0 < f i := (F i).1
   have pg (i) : 0 < g i := (G i).2.1
   have rootF : tensorCasimirPolynomial (ordinaryTensor e) = ∏ i, (X-Polynomial.C (f i : ℂ)) := by simpa only [fr] using ordinary
@@ -59,7 +62,7 @@ theorem quartic_reciprocal_spectra (hu : e 0 = fusionUnitClass ℂ)
     Int.natAbs_pos.mpr mn,?_,?_⟩
   · change 1/f 0 < 1/g i
     rw [f0]
-    exact one_div_lt_one_div_of_lt (pg i) (G i).2.2
+    exact one_div_lt_one_div_of_lt (pg i) (strict (τ i))
   · have nr : ∏ i, (g i/f i) = (m : ℝ)^2 := by
       apply Complex.ofReal_injective
       simpa only [Complex.ofReal_prod,Complex.ofReal_div,Complex.ofReal_pow,Complex.ofReal_intCast,
@@ -80,6 +83,23 @@ theorem quartic_reciprocal_spectra (hu : e 0 = fusionUnitClass ℂ)
       rw [poly,reciprocalSquareMoment_roots _ (fun i => by exact_mod_cast (hv i).ne')]
       simp [one_div]
     simpa only [rewriteMoment _ f pf rootF,rewriteMoment _ g pg rootG,Complex.add_re,Complex.ofReal_re,p,q] using bound
+
+/-- Nonspherical categories satisfy the strict Perron inequality at every embedding. -/
+theorem quartic_reciprocal_spectra (hu : e 0 = fusionUnitClass ℂ)
+    (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C := C) ℂ : ℂ)⟯ = 4)
+    (ns : ¬AdmitsSphericalStructure C) :
+    let D := fusionGlobalFPDim (C := C) ℂ
+    let E := signedSquaredDimension sd
+    ∃ (τ : Fin 4 → (ℂ ≃ₐ[ℚ] ℂ)) (p q : Fin 4 → ℝ) (h : ℕ),
+      (∀ x, τ 0 x=x) ∧ Function.Injective (fun i => τ i (D:ℂ)) ∧
+      tensorCasimirPolynomial (ordinaryTensor e) = ∏ i, (X-Polynomial.C (τ i (D:ℂ))) ∧
+      tensorCasimirPolynomial (signedTensor sd e) = ∏ i, (X-Polynomial.C (τ i E)) ∧
+      p 0 = 1/D ∧ (∀ i, (p i : ℂ) = (τ i (D : ℂ))⁻¹ ∧ (q i : ℂ) = (τ i E)⁻¹) ∧
+      (∀ i, 0 < p i ∧ 0 < q i ∧ p 0 < q i) ∧ (∑ i, p i) = 1 ∧ (∑ i, q i) = 1 ∧
+      0 < h ∧ (∏ i, p i) = (h : ℝ)^2 * ∏ i, q i ∧
+      let total := (∑ i, (p i)^2) + ∑ i, (q i)^2
+      total ≤ 7/8 ∧ ((Real.sqrt 2 : ℂ) ∉ signedDimensionField sd → total ≤ 4/5) :=
+  quartic_reciprocal_spectra_of_strict sd e hu degree (fun σ => (conjugate_signed_dimension_bounds sd σ ns).2.2)
 
 /-- The reciprocal moment and norm data alone. -/
 theorem quartic_reciprocal_data (hu : e 0 = fusionUnitClass ℂ)

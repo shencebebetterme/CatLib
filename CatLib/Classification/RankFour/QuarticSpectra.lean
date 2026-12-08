@@ -4,6 +4,7 @@ public import CatLib.TensorCategory.Basic
 
 public import CatLib.NumberTheory.EmbeddingDeterminant
 public import CatLib.Classification.RankFour.PerronField
+public import CatLib.FusionCategory.Dimension.PerronField
 public import CatLib.Classification.RankFour.QuarticField
 public import CatLib.Classification.RankFour.QuarticSectorBound
 public import CatLib.Classification.RankFour.QuadraticOrbitData
@@ -87,8 +88,7 @@ set_option maxHeartbeats 700000 in
 /-- One set of complex automorphisms gives all four ordinary codegrees and
 all four signed codegrees, with the identity embedding first. Their
 quotient has positive square norm, as in the discriminant comparison of §9. -/
-theorem quartic_casimir_spectra (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C := C) ℂ : ℂ)⟯ = 4)
-    (nonsph : ¬AdmitsSphericalStructure C) :
+theorem quartic_casimir_spectra_of_full_degree (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C := C) ℂ : ℂ)⟯ = 4) :
     let D := (fusionGlobalFPDim (C := C) ℂ : ℂ)
     let E := signedSquaredDimension sd
     ∃ τ : Fin 4 → (ℂ ≃ₐ[ℚ] ℂ), (∀ x, τ 0 x = x) ∧ Function.Injective (fun i => τ i D) ∧
@@ -130,8 +130,8 @@ theorem quartic_casimir_spectra (degree : Module.finrank ℚ ℚ⟮(fusionGlobal
     exact dist (DFunLike.congr_fun eq ⟨D, perron_mem_signedDimensionField sd⟩)
   have nonD : D ≠ 0 := by dsimp only [D]; exact_mod_cast (fusionGlobalFPDim_pos (C := C)).ne'
   have nonE : E ≠ 0 := by
-    have h := (conjugate_signed_dimension_bounds sd (AlgEquiv.refl : ℂ ≃ₐ[ℚ] ℂ) nonsph).2.1
-    exact fun bad => by change 0 < E.re at h; simp [bad] at h
+    rw [show E = categoricalDimOfIso ℂ (FusionCenter.simpleDoubleDualIso ℂ) from signedSquaredDimension_eq sd _]
+    exact FusionCenter.categoricalDimOfIso_ne_zero ℂ _
   obtain ⟨ordinary,detD⟩ := tensor_charpoly_of_rows _ _ sym mult τ od (sumD.trans_ne nonD)
   have sm (i j) : a i*a j = ∑ k, (signedTensor sd e i j k : ℂ)*a k :=
     (positiveLiftDimension_mul sd (e i) (e j)).trans (e.sum_comp _).symm
@@ -153,7 +153,7 @@ theorem quartic_casimir_spectra (degree : Module.finrank ℚ ℚ⟮(fusionGlobal
   have inD (i) : d i ∈ K := by
     change (χ (GrothendieckRing.of (e i).rep) : ℂ) ∈ K
     rw [← char.fpDim_eq,categoryTable_fpDim]
-    exact fpDim_mem_perronField sd rank nonsph _
+    exact (perronField_of_full_degree (degree.trans rank.symm)).1 _
   have prodD : ∏ i, τ i D ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => (_root_.map_ne_zero _).mpr nonD
   have detnz : (Matrix.of (fun i j => τ i (d j))).det ≠ 0 := by
     intro h; exact prodD (by rw [← detD,h,zero_pow (by decide : 2 ≠ 0)])
@@ -164,5 +164,16 @@ theorem quartic_casimir_spectra (degree : Module.finrank ℚ ℚ⟮(fusionGlobal
   obtain ⟨h,he⟩ := integral_rational_square q val (IsIntegral.prod _ fun i _ => int.map ((τ i).toAlgHom.restrictScalars ℤ))
   have ne : ∏ i, τ i (E/D) ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => (_root_.map_ne_zero _).mpr (div_ne_zero nonE nonD)
   exact ⟨h,he,fun zero => ne (he.trans (by rw [zero]; norm_num))⟩
+
+/-- The full-degree factorization also applies in a nonspherical category. -/
+theorem quartic_casimir_spectra (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C := C) ℂ : ℂ)⟯ = 4)
+    (_nonsph : ¬AdmitsSphericalStructure C) :
+    let D := (fusionGlobalFPDim (C := C) ℂ : ℂ)
+    let E := signedSquaredDimension sd
+    ∃ τ : Fin 4 → (ℂ ≃ₐ[ℚ] ℂ), (∀ x, τ 0 x = x) ∧ Function.Injective (fun i => τ i D) ∧
+      tensorCasimirPolynomial (ordinaryTensor e) = ∏ i, (X-Polynomial.C (τ i D)) ∧
+      tensorCasimirPolynomial (signedTensor sd e) = ∏ i, (X-Polynomial.C (τ i E)) ∧
+      ∃ h : ℤ, (∏ i, τ i (E/D)) = (h : ℂ)^2 ∧ h ≠ 0 := by
+  exact quartic_casimir_spectra_of_full_degree sd e degree
 
 end CatLib.RankFour

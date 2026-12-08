@@ -25,18 +25,28 @@ variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass 
 
 /-- The based Grothendieck ring of every rank-four complex fusion category
 is represented by exactly one of the fifteen rings in Table 1. -/
-theorem classification_of_rank_four (rank : Fintype.card (SimpleClass C)=4) :
+theorem classification_of_spherical_bounded_rank_four (rank : Fintype.card (SimpleClass C)=4)
+    (spherical : AdmitsSphericalStructure C)
+    (cut : SelfDualSimples C → fusionGlobalFPDim (C := C) ℂ < 3600) :
     ∃! m : Model, m.Represents C := by
   classical
   by_cases sd : SelfDualSimples C
   · by_cases inv : ∃ g : SimpleClass C, g≠fusionUnitClass ℂ ∧ IsTensorInvertible g.rep
     · obtain ⟨g,ng,hg⟩ := inv
-      exact classification_of_selfDual_invertible sd rank g ng hg
-    · obtain ⟨p,hs⟩ := spherical_of_rank_four rank
-      obtain ⟨e,hu,hb,mem,sieve⟩ := pivotal_census_entry_of_rank sd rank (fun i hi h => inv ⟨i,hi,h⟩)
+      exact classification_of_spherical_selfDual_invertible sd rank g spherical ng hg
+    · obtain ⟨p,hs⟩ := spherical
+      obtain ⟨e,hu,hb,mem,sieve⟩ := pivotal_census_entry_of_bound sd rank (cut sd) (fun i hi h => inv ⟨i,hi,h⟩)
       exact classification_of_primitive_candidate sd e hu p hs (mem_pivotalCandidates hb mem sieve)
   · obtain ⟨m,_,hm,unique⟩ := classification_of_nonselfdual rank sd
     exact ⟨m,hm,unique⟩
+
+/-- Every rank-four fusion category realizes exactly one Table 1 ring. -/
+theorem classification_of_rank_four (rank : Fintype.card (SimpleClass C)=4) :
+    ∃! m : Model, m.Represents C := by
+  have spherical := spherical_of_rank_four rank
+  apply classification_of_spherical_bounded_rank_four rank spherical
+  obtain ⟨p, hs⟩ := spherical
+  exact fun sd => selfDual_globalFPDim_lt_3600 sd rank p hs
 
 /-- The integral ring isomorphism identifies the entire distinguished
 basis with the classes of simple objects in the Grothendieck ring. -/

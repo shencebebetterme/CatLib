@@ -221,15 +221,15 @@ private theorem paired_trace_bound (sd : SelfDualSimples C) (e : Fin 4 ≃ Simpl
 /-- No pair of rational complementary signed codegrees is compatible with
 a nonspherical quadratic configuration. The dimension comparison precedes
 any finite census or conductor estimate. -/
-theorem QuadraticSpectrumData.rational_complements_excluded (sd : SelfDualSimples C)
-    (e : Fin 4 ≃ SimpleClass C) (hu : e 0=fusionUnitClass ℂ) (ns : ¬AdmitsSphericalStructure C)
+theorem QuadraticSpectrumData.rational_complements_excluded_of_strict (sd : SelfDualSimples C)
+    (e : Fin 4 ≃ SimpleClass C) (hu : e 0=fusionUnitClass ℂ) (gap : StrictPerronBounds sd)
     (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=2)
     (S : QuadraticSpectrumData sd e) :
     ¬((∃ q : ℚ,(q:ℝ)=S.g 2) ∧ (∃ q : ℚ,(q:ℝ)=S.g 3)) := by
   rintro ⟨r,t⟩
   let K := signedDimensionField sd
   let : FiniteDimensional ℚ K := (signedDimensionField_finite sd).1
-  obtain ⟨k,hk,_,_,_,_,_,_,strict⟩ := quadratic_upper_root_comparison sd ns e hu S.σ K S.τ
+  obtain ⟨k,hk,_,_,_,_,_,_,strict⟩ := quadratic_upper_root_comparison_of_strict sd gap e hu S.σ K S.τ
     S.pair (perron_mem_signedDimensionField sd) S.signed_mem (S.dim' ▸ S.dim ▸ S.larger)
   have bound := paired_trace_bound sd e hu S degree r t
   have strict' : k*(1/S.g 0+1/S.g 1)<1/S.f 0+1/S.f 1+(k-1)/S.f 0 := by
@@ -238,5 +238,13 @@ theorem QuadraticSpectrumData.rational_complements_excluded (sd : SelfDualSimple
   have compare := mul_le_mul_of_nonneg_left bound (show (0:ℝ)≤k by positivity)
   have cancel : (k:ℝ)*(1/S.f 0)=1/S.f 0+(k-1)/S.f 0 := by ring
   nlinarith only [strict',compare,cancel,mul_nonneg (sub_nonneg.mpr one) (one_div_pos.mpr (S.f_pos 1)).le]
+
+/-- The rational-complement exclusion for nonspherical categories. -/
+theorem QuadraticSpectrumData.rational_complements_excluded (sd : SelfDualSimples C)
+    (e : Fin 4 ≃ SimpleClass C) (hu : e 0=fusionUnitClass ℂ) (ns : ¬AdmitsSphericalStructure C)
+    (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=2)
+    (S : QuadraticSpectrumData sd e) :
+    ¬((∃ q : ℚ,(q:ℝ)=S.g 2) ∧ (∃ q : ℚ,(q:ℝ)=S.g 3)) :=
+  S.rational_complements_excluded_of_strict sd e hu (strictPerronBounds_of_nonspherical sd ns) degree
 
 end CatLib.RankFour
