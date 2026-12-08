@@ -18,7 +18,8 @@ def externalVector (W : Center C) {S : C} (f : (W.1ᘁ : C) ⟶ S) : 𝟙_ C ⟶
   η_ W.1 (W.1ᘁ : C) ≫ W.1 ◁ f
 
 omit [RigidCategory C] in
-private theorem halfBraiding_cap (W : Center C) {B X : C} (cap : B ⊗ X ⟶ 𝟙_ C) :
+/-- Slide a central strand past a cap. -/
+theorem halfBraiding_cap (W : Center C) {B X : C} (cap : B ⊗ X ⟶ 𝟙_ C) :
     𝟙 ((B ⊗ W.1) ⊗ X) ⊗≫ (W.2.β B).inv ▷ X ⊗≫ W.1 ◁ cap ⊗≫ 𝟙 W.1 =
       𝟙 _ ⊗≫ B ◁ (W.2.β X).hom ⊗≫ cap ▷ W.1 ⊗≫ 𝟙 W.1 := by
   have h := W.2.naturality cap
