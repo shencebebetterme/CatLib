@@ -20,7 +20,9 @@ open CategoryTheory FusionCenter SelfDualSphericalization Parameters Matrix Inte
 open scoped Classical Matrix IntermediateField
 set_option backward.isDefEq.respectTransparency false
 
-private theorem quadratic_move_trace {K : IntermediateField ℚ ℂ} [FiniteDimensional ℚ K]
+/-- A complex automorphism of a quadratic field element selects one of the
+two roots and preserves its field trace. -/
+theorem quadratic_move_trace {K : IntermediateField ℚ ℂ} [FiniteDimensional ℚ K]
     {τ : ℂ ≃+* ℂ} (pair : ∀ z : K,((Algebra.trace ℚ K z:ℚ):ℂ)=(z:ℂ)+τ z ∧
       ((Algebra.norm ℚ z:ℚ):ℂ)=(z:ℂ)*τ z) (z : K) (σ : ℂ ≃ₐ[ℚ] ℂ) :
     (σ (z:ℂ)=(z:ℂ) ∨ σ (z:ℂ)=τ z) ∧
