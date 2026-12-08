@@ -4,7 +4,7 @@ public import CatLib.FusionCategory.Indicators.SecondIndicator
 public import CatLib.FusionCategory.Center.TwistMeasure
 public import CatLib.FusionCategory.Center.InducedUnitCharacters
 public import CatLib.NumberTheory.ShortTwistPolynomials
-public import CatLib.Classification.RankThree.Moments.CenterFirstMoment
+public import CatLib.FusionCategory.Center.GaussSums
 
 /-! # Moments of the induced twist for a single nonunit simple -/
 
@@ -46,7 +46,7 @@ theorem inducedSimple_real_twist_moment (p : PivotalStructure C) (hs : p.IsSpher
     let r := ribbonCenterOfSpherical ℂ p hs
     let w (b : SimpleClass (Center C)) := (restrictionCoeff ℂ (Center.forget C) i b:ℝ)*restrictedDimension d b
     let z (b : SimpleClass (Center C)) := σ (twistScalar ℂ r b)
-    (∑ b,w b*(z b^n).re)=(σ (RankThree.inductionTwistTrace r i n)).re := by
+    (∑ b,w b*(z b^n).re)=(σ (FusionCenter.inductionTwistTrace r i n)).re := by
   intro r w z
   let I := (inductionAdjunction (C:=C) ℂ).1
   let u (b : SimpleClass (Center C)) := restrictionCoeff ℂ (Center.forget C) i b
@@ -54,7 +54,7 @@ theorem inducedSimple_real_twist_moment (p : PivotalStructure C) (hs : p.IsSpher
   have spec' := ribbonTrace_twist_pow ℂ r (I.obj i.rep) n
   have coef (b : SimpleClass (Center C)) : Module.finrank ℂ (b.rep ⟶ I.obj i.rep)=u b :=
     adjoint_multiplicity ℂ (inductionAdjunction (C:=C) ℂ).2 i b
-  change RankThree.inductionTwistTrace r i n = _ at spec'
+  change FusionCenter.inductionTwistTrace r i n = _ at spec'
   simp_rw [coef,centerDimension_eq_pivotalDimension p r ht] at spec'
   rw [spec',map_sum,Complex.re_sum]
   apply Finset.sum_congr rfl
@@ -85,7 +85,7 @@ theorem inducedSimple_real_moments (p : PivotalStructure C) (hs : p.IsSpherical)
     obtain ⟨k,hk,h⟩ := isOfFinOrder_iff_pow_eq_one.mp
       (twistScalar_isOfFinOrder ℂ r b (Vafa.simpleTwist_isOfFinOrder ℂ r b))
     exact Complex.norm_eq_one_of_pow_eq_one (by simp only [z,←map_pow,h,map_one]) hk.ne'
-  let t (n : ℕ) := RankThree.inductionTwistTrace r i n
+  let t (n : ℕ) := FusionCenter.inductionTwistTrace r i n
   have spec (n : ℕ) : ∑ b,w b*(z b^n).re=(σ (t n)).re :=
     inducedSimple_real_twist_moment p hs σ val i n
   have t1 : t 1=0 := by
@@ -96,10 +96,10 @@ theorem inducedSimple_real_moments (p : PivotalStructure C) (hs : p.IsSpherical)
       have : IsIso f := (isIso_iff_nonzero f).mpr hf
       exact unit (by simpa [fusionUnitClass] using SimpleClass.of_eq_iff.mpr ⟨(asIso f).symm⟩))
     have tr := (congrArg (TensorCategory.unitEndEquiv (k:=ℂ) (C:=Center C)).symm e).trans (map_zero _)
-    simp only [t,RankThree.inductionTwistTrace,pow_one]
+    simp only [t,FusionCenter.inductionTwistTrace,pow_one]
     exact tr
   have t0 : t 0=pivotalDimension ℂ p i.rep * (∑ j : SimpleClass C,pivotalDimension ℂ p j.rep^2) := by
-    dsimp only [t,RankThree.inductionTwistTrace]
+    dsimp only [t,FusionCenter.inductionTwistTrace]
     simp only [pow_zero,End.one_asHom]
     change ribbonTrace ℂ r (I.obj i.rep) (𝟙 (I.obj i.rep))=_
     rw [centerDimension_eq_pivotalDimension p r ht]

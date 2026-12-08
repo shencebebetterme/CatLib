@@ -4,7 +4,7 @@ public import CatLib.TensorCategory.Basic
 
 public import CatLib.NumberTheory.ShortTwistPolynomials
 public import CatLib.FusionCategory.Indicators.RotationTraceBound
-public import CatLib.Classification.RankFour.SecondMomentMeasure
+public import CatLib.FusionCategory.Indicators.SquaredTwistMeasure
 
 /-! # The second and third short twist inequalities
 
@@ -80,13 +80,13 @@ theorem spherical_short_indicator_bounds (p : PivotalStructure C) (hs : p.IsSphe
   have atom : (∑ b,if z b=1 then w b else 0)=a := by simp [z,w,a]
   rw [totalW,atom] at inequalities
   have one : D*moment 1=1 := by
-    have h := scale 1 1 (by simpa using RankThree.center_gaussSum p hs r ht)
+    have h := scale 1 1 (by simpa using FusionCenter.center_gaussSum p hs r ht)
     simpa using h
   have two : D*moment 2≤S := by
     let y := ∑ i : SimpleClass C,d i*secondIndicator p i.rep
     have h := scale 2 y (by
-      rw [RankThree.center_gaussSum_pow p r ht]
-      have tr (i : SimpleClass C) : RankThree.inductionTwistTrace r i 2=G*secondIndicator p i.rep :=
+      rw [FusionCenter.center_gaussSum_pow p r ht]
+      have tr (i : SimpleClass C) : FusionCenter.inductionTwistTrace r i 2=G*secondIndicator p i.rep :=
         induction_twistSquare_trace p hs r ht i.rep
       simp only [tr,y,d,Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ => by ring)
@@ -98,8 +98,8 @@ theorem spherical_short_indicator_bounds (p : PivotalStructure C) (hs : p.IsSphe
     let T (i : SimpleClass C) := cyclicRotationLinear ℂ p (i.repᘁ : C) 2
     let y := ∑ i : SimpleClass C,d i*LinearMap.trace ℂ _ (T i)
     have h := scale 3 y (by
-      rw [RankThree.center_gaussSum_pow p r ht]
-      have tr (i : SimpleClass C) : RankThree.inductionTwistTrace r i 3=G*LinearMap.trace ℂ _ (T i) :=
+      rw [FusionCenter.center_gaussSum_pow p r ht]
+      have tr (i : SimpleClass C) : FusionCenter.inductionTwistTrace r i 3=G*LinearMap.trace ℂ _ (T i) :=
         induction_twist_trace_rotation p hs r ht i.rep 2
       simp only [tr,y,d,Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ => by ring)

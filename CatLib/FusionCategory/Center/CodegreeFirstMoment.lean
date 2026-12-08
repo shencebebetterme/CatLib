@@ -2,7 +2,7 @@ module
 
 public import CatLib.TensorCategory.Basic
 
-public import CatLib.Classification.RankThree.Moments.CenterFirstMoment
+public import CatLib.FusionCategory.Center.GaussSums
 public import CatLib.FusionCategory.Center.TwistMeasure
 public import CatLib.FusionCategory.Dimension.CharacterDNumber
 
@@ -61,7 +61,7 @@ theorem twistOne_first_moment (p : PivotalStructure C) (hs : p.IsSpherical)
   have mass : ∑ i,w i=1 := by
     dsimp [w]; rw [←Complex.re_sum,←map_sum,total,map_one,Complex.one_re]
   have mom : (∑ i,w i*(z i).re)=1/D := by
-    have h := RankThree.center_gaussSum p hs r ht
+    have h := FusionCenter.center_gaussSum p hs r ht
     simp_rw [centerDimension_eq_pivotalDimension p r ht] at h
     have h' : ∑ b, centerWeight p b * twistScalar ℂ r b = 1/E := by
       calc

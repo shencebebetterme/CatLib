@@ -46,7 +46,7 @@ theorem inducedSimple_fourth_bound (p : PivotalStructure C) (hs : p.IsSpherical)
   have Dval : σ (∑ j : SimpleClass C,pivotalDimension ℂ p j.rep^2)=(D:ℂ) := by
     simp only [D,map_sum,map_pow,val,Complex.ofReal_sum,Complex.ofReal_pow]
   have moment (n : ℕ) : m (n+1)=D*ν n := by
-    have tr : RankThree.inductionTwistTrace r i (n+1)=
+    have tr : FusionCenter.inductionTwistTrace r i (n+1)=
         (∑ j : SimpleClass C,pivotalDimension ℂ p j.rep^2)*LinearMap.trace ℂ _ (T n) :=
       induction_twist_trace_rotation p hs r ht i.rep n
     rw [show m (n+1)=_ from inducedSimple_real_twist_moment p hs σ val i (n+1),tr,map_mul,Dval]

@@ -2,7 +2,7 @@ module
 
 public import CatLib.TensorCategory.Basic
 
-public import CatLib.FusionCategory.Center.TwistMeasure
+public import CatLib.FusionCategory.Indicators.EvenInductionTrace
 public import CatLib.Classification.RankThree.Cubic.CyclotomicMeasure
 public import CatLib.Classification.RankThree.Moments.CenterFirstMoment
 public import CatLib.Classification.RankThree.SphericalCover.SignedField
@@ -19,43 +19,9 @@ namespace CatLib.RankThree
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] centerRigid
 
-section Spherical
+export CatLib.FusionCenter (normalizedInductionTrace normalizedInductionTrace_unit centerWeight_twistPower)
 
-variable {E : Type*} [Category* E] [FusionCategory ℂ E] [Fintype (SimpleClass E)]
-  [IsFusionCategory ℂ (Center E)] [Fintype (SimpleClass (Center E))]
-  (p : PivotalStructure E) (h : p.IsSpherical)
 
-/-- Normalize the trace of the even twist power on induction by the
-spherical global dimension of the base. -/
-def normalizedInductionTrace (n : ℕ) (i : SimpleClass E) : ℂ :=
-  inductionTwistTrace (FusionCenter.ribbonCenterOfSpherical ℂ p h) i (2*n) /
-    ∑ j : SimpleClass E, pivotalDimension ℂ p j.rep ^ 2
-
-omit [Fintype (SimpleClass (Center E))] in
-theorem normalizedInductionTrace_unit (n : ℕ) :
-    normalizedInductionTrace p h n (fusionUnitClass (C := E) ℂ) = 1 := by
-  rw [normalizedInductionTrace, inductionTwistTrace_unit p h _ (centerBraidingTwist_induced p),
-    div_self (sphericalGlobalDimension_ne_zero p h)]
-
-/-- All even center moments equal the dimension-weighted sums of the
-normalized even induction traces. -/
-theorem centerWeight_twistPower (n : ℕ) :
-    let D := ∑ i : SimpleClass E, pivotalDimension ℂ p i.rep ^ 2
-    ∑ b, centerWeight p b * centerTwistSquare p h b ^ n =
-      ∑ i, (pivotalDimension ℂ p i.rep / D) * normalizedInductionTrace p h n i := by
-  intro D
-  let r := FusionCenter.ribbonCenterOfSpherical ℂ p h
-  have ht : CenterTwistInducedBy p r.toBraidingTwist := centerBraidingTwist_induced p
-  have gs := center_gaussSum_pow p r ht (2*n)
-  simp_rw [centerDimension_eq_pivotalDimension p r ht] at gs
-  change (∑ b : SimpleClass (Center E), (pivotalDimension ℂ p b.rep.1 / D)^2 *
-      (twistScalar ℂ r b ^ 2)^n) =
-    ∑ i : SimpleClass E, (pivotalDimension ℂ p i.rep / D) * (inductionTwistTrace r i (2*n) / D)
-  conv_lhs => simp only [div_pow, ← pow_mul, div_mul_eq_mul_div, ← Finset.sum_div]
-  conv_rhs => simp only [div_mul_div_comm, ← pow_two, ← Finset.sum_div]
-  rw [gs]
-
-end Spherical
 
 section Signed
 open scoped CatLib.SelfDualSphericalization.Cover

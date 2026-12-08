@@ -16,29 +16,7 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] centerRigid
 
-variable {E : Type*} [Category* E] [FusionCategory ℂ E] [Fintype (SimpleClass E)]
-  [IsFusionCategory ℂ (Center E)] [Fintype (SimpleClass (Center E))]
-
-/-- Expanding an even induction trace at a single simple of the base gives
-the signed first power of the central dimensions. -/
-theorem normalizedInductionTrace_restriction (p : PivotalStructure E) (h : p.IsSpherical)
-    (i : SimpleClass E) (n : ℕ) :
-    RankThree.normalizedInductionTrace p h n i =
-      ∑ b : SimpleClass (Center E), (restrictionCoeff ℂ (Center.forget E) i b:ℂ) *
-        (pivotalDimension ℂ p b.rep.1 / ∑ j : SimpleClass E,pivotalDimension ℂ p j.rep^2) *
-        centerTwistSquare p h b^n := by
-  let r := ribbonCenterOfSpherical ℂ p h
-  let I := (inductionAdjunction (C:=E) ℂ).1
-  let D := ∑ j : SimpleClass E,pivotalDimension ℂ p j.rep^2
-  rw [RankThree.normalizedInductionTrace,RankThree.inductionTwistTrace,ribbonTrace_twist_pow,
-    Finset.sum_div]
-  apply Finset.sum_congr rfl
-  intro b _
-  rw [adjoint_multiplicity ℂ (inductionAdjunction (C:=E) ℂ).2,
-    centerDimension_eq_pivotalDimension p r (centerBraidingTwist_induced p)]
-  change _ * twistScalar ℂ r b^(2*n)*_/D = _*(_/D)*(twistScalar ℂ r b^2)^n
-  rw [pow_mul]
-  ring
+export CatLib.FusionCenter (normalizedInductionTrace_restriction)
 
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
   (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C)

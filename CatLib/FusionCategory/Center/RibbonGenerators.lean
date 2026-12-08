@@ -1,7 +1,7 @@
 module
 
 public import CatLib.Modular.RibbonMatrixUnitary
-public import CatLib.Classification.RankThree.Moments.CenterFirstMoment
+public import CatLib.FusionCategory.Center.GaussSums
 
 /-! # Normalized modular generators of a spherical Drinfeld center -/
 
@@ -29,7 +29,7 @@ include hs ht
 
 theorem centerGaussSum_eq_dimension : ribbonGaussSum r = D := by
   let := FusionCategory.ofExisting ℂ C
-  simpa only [ribbonGaussSum,ribbonSimpleDimension,mul_comm] using RankThree.center_gaussSum p hs r ht
+  simpa only [ribbonGaussSum,ribbonSimpleDimension,mul_comm] using FusionCenter.center_gaussSum p hs r ht
 
 theorem centerGaussSum_real : conj (ribbonGaussSum r) = ribbonGaussSum r := by
   rw [centerGaussSum_eq_dimension p hs r ht,map_sum]

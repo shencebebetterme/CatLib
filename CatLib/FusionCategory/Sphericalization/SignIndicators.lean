@@ -2,7 +2,7 @@ module
 
 public import CatLib.TensorCategory.Basic
 
-public import CatLib.Classification.RankThree.Moments.SignMoments
+public import CatLib.FusionCategory.Sphericalization.SignTwistMoments
 public import CatLib.FusionCategory.Indicators.HigherIndicator
 
 /-! # The higher indicators of the sign object in a sphericalization
@@ -15,7 +15,7 @@ minus one by the sign permutation on the center.
 @[expose] public section
 noncomputable section
 namespace CatLib
-open CategoryTheory CategoryTheory.MonoidalCategory CatLib FusionCenter RankThree
+open CategoryTheory CategoryTheory.MonoidalCategory CatLib FusionCenter SelfDualSphericalization
 set_option backward.isDefEq.respectTransparency false
 
 section
