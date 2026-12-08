@@ -50,7 +50,8 @@ theorem quartic_dimension_lt_of_short_budget (checked : Outside.CheckedThrough 4
   exact (not_lt_of_ge small) low
 
 include e in
-private theorem columns_of_distinct_perron (τ : Fin 4 → (ℂ ≃ₐ[ℚ] ℂ))
+/-- Separating the four Perron conjugates computes the unit coefficient by the signed trace. -/
+theorem columns_of_distinct_perron (τ : Fin 4 → (ℂ ≃ₐ[ℚ] ℂ))
     (dist : Function.Injective (fun i => τ i (fusionGlobalFPDim (C := C) ℂ:ℂ))) :
     ∀ j : SimpleClass C, ∑ i,τ i (positiveLiftDimension sd j/signedSquaredDimension sd)=
       if j=fusionUnitClass ℂ then 1 else 0 := by

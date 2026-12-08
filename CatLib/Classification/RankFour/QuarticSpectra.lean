@@ -23,7 +23,9 @@ open CategoryTheory CatLib SelfDualSphericalization Matrix Polynomial Intermedia
 open scoped Matrix Polynomial IntermediateField Classical
 set_option backward.isDefEq.respectTransparency false
 
-private theorem tensor_charpoly_of_rows (t : SignedTensor) (a : Fin 4 → ℂ)
+/-- A full orthogonal character table diagonalizes the Casimir. Its squared
+ determinant is the product of the codegrees. -/
+theorem tensor_charpoly_of_rows (t : SignedTensor) (a : Fin 4 → ℂ)
     (sym : ∀ i j k, t i j k = t i k j)
     (mult : ∀ i j, a i*a j = ∑ k, (t i j k : ℂ)*a k)
     (τ : Fin 4 → (ℂ ≃ₐ[ℚ] ℂ)) (different : Function.Injective (fun i => τ i ∘ a))
