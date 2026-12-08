@@ -32,6 +32,7 @@ public import CatLib.FusionCategory.Grothendieck.MultifusionRing
 public import CatLib.FusionCategory.Grothendieck.NearGroup
 public import CatLib.FusionCategory.Grothendieck.TableRealization
 public import CatLib.FusionCategory.Indicators.HigherIndicator
+public import CatLib.FusionCategory.Indicators.InvertibleIndicator
 
 -- Based rings and Frobenius–Perron dimension
 public import CatLib.FusionRing.CharacterOrthogonality
@@ -136,6 +137,8 @@ public import CatLib.TensorCategory.Ribbon.SimpleDimension
 -- Classification by rank
 public import CatLib.Classification.RankFour.GradedMultiplicity
 public import CatLib.Classification.RankFour.ShortQuadraticChart
+public import CatLib.Classification.RankFour.Invertible
+public import CatLib.Classification.RankFour.SphericalDescent
 public import CatLib.Classification.RankFive.CategoricalBounds
 public import CatLib.Classification.RankFour.Moments
 public import CatLib.Classification.RankFour.NormalForm

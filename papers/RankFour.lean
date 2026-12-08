@@ -1,10 +1,13 @@
 module
 
 public import CatLib.FusionCategory.Grothendieck.NearGroup
+public import CatLib.FusionCategory.Indicators.InvertibleIndicator
 
 public import CatLib.Classification.RankFour.NormalForm
 public import CatLib.Classification.RankFour.Signs
 public import CatLib.Classification.RankFour.Moments
+public import CatLib.Classification.RankFour.Invertible
+public import CatLib.Classification.RankFour.SphericalDescent
 public import CatLib.Models.RankFour.Dimensions
 public import CatLib.Models.RankFour.Pointed
 public import papers.Rank4.Sphericality
@@ -34,15 +37,19 @@ open CatLib.RankFour
 -- Casimir traces determine the signed tensor up to a change of basis signs.
 #check Parameters.absolute_rigidity
 #check Parameters.trace_rigidity
+#check spherical_of_equal_casimir_trace
+#check spherical_of_selfDual_multiplicityFree
 
 -- §§3–4. The moment estimate and the six-parameter dual-pair presentation.
 #check squared_moments_bound
+#check CatLib.invertible_rotation_indicator
 #check dualPairPresentation
 #check dualPair_normal_form
 
 -- §5. When precisely one simple lies outside the group, its square
 -- contains each group element once. This part of the argument works in all ranks.
 #check CatLib.category_nearGroup_square
+#check category_pointed_iff
 
 -- §§7–9. Sphericality in the three possible Perron-field degrees.
 #check Papers.Rank4.spherical_of_quadratic_perron
