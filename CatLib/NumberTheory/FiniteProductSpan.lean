@@ -11,12 +11,12 @@ noncomputable section
 namespace CatLib
 open IntermediateField
 
-/-- If the span of a finite family contains one and all pairwise products, the family
-generates a field of degree at most its cardinality. -/
-theorem adjoin_finite_of_products (F : Type*) [Field F] {Ω ι : Type*} [Field Ω] [Algebra F Ω] [Fintype ι]
+/-- A finite family whose span contains one and all pairwise products already spans
+its generated field. -/
+theorem adjoin_eq_span_of_products (F : Type*) [Field F] {Ω ι : Type*} [Field Ω] [Algebra F Ω] [Fintype ι]
     (a : ι → Ω) (unit : (1 : Ω) ∈ Submodule.span F (Set.range a))
     (mul : ∀ i j, a i * a j ∈ Submodule.span F (Set.range a)) :
-    FiniteDimensional F (adjoin F (Set.range a)) ∧ Module.finrank F (adjoin F (Set.range a)) ≤ Fintype.card ι := by
+    (adjoin F (Set.range a)).toSubalgebra.toSubmodule = Submodule.span F (Set.range a) := by
   classical
   let V := Submodule.span F (Set.range a)
   have one : (1 : Ω) ∈ V := unit
@@ -39,10 +39,23 @@ theorem adjoin_finite_of_products (F : Type*) [Field F] {Ω ι : Type*} [Field �
   let : FiniteDimensional F V := FiniteDimensional.span_of_finite F (Set.finite_range a)
   let : FiniteDimensional F A := inferInstanceAs (FiniteDimensional F V)
   let K := Algebra.IsAlgebraic.toIntermediateField A
-  let : FiniteDimensional F K := inferInstanceAs (FiniteDimensional F A)
-  have le : adjoin F (Set.range a) ≤ K := adjoin_le_iff.mpr (fun _ hx => Submodule.subset_span hx)
-  let : FiniteDimensional F (adjoin F (Set.range a)) :=
-    FiniteDimensional.of_injective (IntermediateField.inclusion le).toLinearMap (IntermediateField.inclusion le).injective
-  exact ⟨inferInstance, (IntermediateField.finrank_le_of_le_right le).trans (finrank_range_le_card a)⟩
+  have eq : adjoin F (Set.range a) = K := by
+    apply le_antisymm
+    · exact adjoin_le_iff.mpr (fun _ hx => Submodule.subset_span hx)
+    · change V ≤ (adjoin F (Set.range a)).toSubalgebra.toSubmodule
+      exact Submodule.span_le.mpr (subset_adjoin F _)
+  rw [eq]
+  rfl
+
+/-- The degree of the generated field is at most the size of the family. -/
+theorem adjoin_finite_of_products (F : Type*) [Field F] {Ω ι : Type*} [Field Ω] [Algebra F Ω] [Fintype ι]
+    (a : ι → Ω) (unit : (1 : Ω) ∈ Submodule.span F (Set.range a))
+    (mul : ∀ i j, a i * a j ∈ Submodule.span F (Set.range a)) :
+    FiniteDimensional F (adjoin F (Set.range a)) ∧ Module.finrank F (adjoin F (Set.range a)) ≤ Fintype.card ι := by
+  classical
+  change FiniteDimensional F (adjoin F (Set.range a)).toSubalgebra.toSubmodule ∧
+    Module.finrank F (adjoin F (Set.range a)).toSubalgebra.toSubmodule ≤ _
+  rw [adjoin_eq_span_of_products F a unit mul]
+  exact ⟨FiniteDimensional.span_of_finite F (Set.finite_range a), finrank_range_le_card a⟩
 
 end CatLib
