@@ -14,7 +14,7 @@ compositum, including when duality permutes simple labels.
 @[expose] public section
 noncomputable section
 namespace CatLib.IntrinsicSphericalization
-open CategoryTheory MonoidalCategory FusionCenter CharacterProjector IntermediateField RankFour.DualPairCover
+open CategoryTheory MonoidalCategory FusionCenter CharacterProjector IntermediateField BalancedCover
 open scoped IntermediateField Classical
 attribute [local instance] monoidal abelian coverRigid forgetMonoidal coverMonoidalPreadditive coverFusion coverFusionCategory
 set_option backward.isDefEq.respectTransparency false

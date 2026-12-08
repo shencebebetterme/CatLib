@@ -1,15 +1,15 @@
 module
 
-public import CatLib.Classification.RankFour.DualPairSignedRing
+public import CatLib.FusionCategory.Sphericalization.IntrinsicField
 public import CatLib.FusionCategory.Dimension.SphericalPerronField
 
 /-! # Field membership for dimensions of the intrinsic sphericalization -/
 @[expose] public section
 noncomputable section
 namespace CatLib.IntrinsicSphericalization
-open CategoryTheory MonoidalCategory FusionCenter RankFour.DualPairCover
+open CategoryTheory MonoidalCategory FusionCenter BalancedCover
 open SphericalCover (uniform signedRepIso signScalar uniform_component)
-open scoped Classical CatLib.RankFour.DualPairCover.Cover
+open scoped Classical CatLib.BalancedCover.Cover
 attribute [local instance] forgetMonoidal
 set_option backward.isDefEq.respectTransparency false
 variable (C : Type*) [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
@@ -48,5 +48,12 @@ theorem globalFPDim_mem_liftDimensionField (K : Subfield ℂ)
   convert div using 1
   ring
 
+
+theorem simpleDimension_dual (i : SimpleClass C) : simpleDimension C (fusionDualClass ℂ i) = simpleDimension C i := by
+  let e : (fusionDualClass ℂ i).rep ≅ (i.repᘁ : C) := @SimpleClass.repOfIso _ _ _ _ (simple_rightDual ℂ _)
+  have eq := quantumDimension_conjugate ℂ e _ _ ((comparison (C := C)).hom.naturality e.hom)
+  change simpleDimension C (fusionDualClass ℂ i) = quantumDimension ℂ (comparison.hom.app (i.repᘁ : C)) at eq
+  rw [eq, comparison_mate]
+  exact (congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm (balanced_simple i.rep)).symm
 
 end CatLib.IntrinsicSphericalization

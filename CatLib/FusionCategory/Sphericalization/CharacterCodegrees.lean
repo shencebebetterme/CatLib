@@ -15,7 +15,7 @@ allows nonreal character values.
 @[expose] public section
 noncomputable section
 namespace CatLib.IntrinsicSphericalization
-open CategoryTheory CategoryTheory.Limits FusionCenter CharacterProjector RankFour.DualPairCover
+open CategoryTheory CategoryTheory.Limits FusionCenter CharacterProjector BalancedCover
 attribute [local instance] monoidal abelian coverRigid forgetMonoidal coverMonoidalPreadditive coverFusion coverFusionCategory
 set_option backward.isDefEq.respectTransparency false
 

@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Dimension.PositiveCharacter
+public import CatLib.FusionCategory.Grothendieck.TableRingEquiv
 public import CatLib.FusionCategory.Dimension.GaloisDimension
 
 /-! # The Frobenius–Perron global dimension in a spherical dimension field -/
@@ -43,5 +44,14 @@ theorem globalFPDim_mem_sphericalDimensionField (p : PivotalStructure C) (h : p.
     (fusionGlobalFPDim (C := C) ℂ : ℂ) ∈ K := by
   obtain ⟨χ,pos⟩ := exists_positive_grothendieck_character (C := C)
   exact globalFPDim_mem_sphericalDimensionField_of_character p h χ pos K hd
+
+variable (C)
+set_option backward.isDefEq.respectTransparency false in
+/-- The Frobenius–Perron global dimension is an algebraic integer. -/
+theorem globalFPDim_integral : IsIntegral ℤ (fusionGlobalFPDim (C := C) ℂ) := by
+  obtain ⟨χ,pos⟩ := exists_positive_grothendieck_character (C := C)
+  let := Module.Finite.of_basis (simpleBasis (C := C) ℂ)
+  rw [ModularDimension.globalFPDim_of_character χ pos]
+  exact IsIntegral.sum _ fun i _ => ((IsIntegral.of_finite ℤ (GrothendieckRing.of i.rep)).map χ.toIntAlgHom).pow 2
 
 end CatLib

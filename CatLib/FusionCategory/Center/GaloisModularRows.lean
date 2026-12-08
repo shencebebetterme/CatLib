@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Center.GaloisColumns
+public import CatLib.FusionCategory.Center.CharacterConstituents
 public import CatLib.FusionCategory.Center.InductionMarkovTrace
 public import CatLib.FusionCategory.Center.RibbonCenter
 
@@ -66,11 +67,31 @@ theorem galois_vacuum_entry (p : PivotalStructure C) (hs : p.IsSpherical)
   have nz : D ≠ 0 := sphericalGlobalDimension_ne_zero p hs
   field_simp [nz]
 
+/-- The transfer constituents have twist one, occur once, and have
+normalized Hopf-link row given by the character divided by its codegree. -/
+theorem characterModularRows {ι : Type*} (p : PivotalStructure C) (hs : p.IsSpherical)
+    (χ : ι → GrothendieckRing C →+* ℂ) (inj : Function.Injective χ) :
+    let r := ribbonCenterOfSpherical ℂ p hs
+    let D := ∑ a : SimpleClass C, pivotalDimension ℂ p a.rep ^ 2
+    ∃ b : ι ↪ ↥(inducedUnitSupport (C := C)), ∀ i,
+      twistScalar ℂ r (b i).1 = 1 ∧
+      Module.finrank ℂ ((b i).1.rep ⟶ centralInductionObj ℂ (𝟙_ C)) = 1 ∧
+      ∀ W, r.sMatrix ℂ (b i).1 W / D = χ i (GrothendieckRing.of W.rep.1) / dualCodegree (χ i) := by
+  let := FusionCategory.ofExisting ℂ C
+  intro r D
+  have nz : D ≠ 0 := sphericalGlobalDimension_ne_zero p hs
+  obtain ⟨b,hb⟩ := character_constituent_lines p hs χ inj
+  refine ⟨b, fun i => ⟨inducedUnitSupport_twist p r (centerBraidingTwist_induced p) _ (b i).2,
+    (hb i).2.2,fun W => ?_⟩⟩
+  rw [sMatrix_eq_transfer_character p r (centerBraidingTwist_induced p) (hb i).2.1,(hb i).1]
+  change _ * (D / _) / D = _
+  field_simp [nz]
+
 /-- The twist-fixed rows for distinct conjugates of the dimension character
 are distinct. Their normalized entries in every column are the conjugates of
 the normalized vacuum entries. -/
-theorem exists_galois_vacuum_rows {G : Type*} (p : PivotalStructure C) (hs : p.IsSpherical)
-    (sd : SelfDualSimples C) (σ : G → ℂ ≃+* ℂ)
+theorem galoisVacuumRows {G : Type*} (p : PivotalStructure C) (hs : p.IsSpherical)
+    (σ : G → ℂ ≃+* ℂ)
     (distinct : Function.Injective fun g => (σ g).toRingHom.comp (pivotalCharacter p)) :
     let r := ribbonCenterOfSpherical ℂ p hs
     let D := ∑ a : SimpleClass C, pivotalDimension ℂ p a.rep ^ 2
@@ -78,12 +99,31 @@ theorem exists_galois_vacuum_rows {G : Type*} (p : PivotalStructure C) (hs : p.I
       twistScalar ℂ r (B g).1 = 1 ∧
       ∀ j : SimpleClass (Center C), r.sMatrix ℂ (B g).1 j / D =
         σ g (pivotalDimension ℂ p j.rep.1 / D) := by
+  let := FusionCategory.ofExisting ℂ C
   intro r D
   let ψ g := (σ g).toRingHom.comp (pivotalCharacter p)
   have ht : CenterTwistInducedBy p r.toBraidingTwist := centerBraidingTwist_induced p
-  obtain ⟨B,hB⟩ := constituents_with_transfer_of_selfDual_characters p hs sd ψ distinct
+  have dual g : dualCodegree (ψ g) = codegree (ψ g) := by
+    have da (i : SimpleClass C) : ψ g (GrothendieckRing.of (i.repᘁ : C)) = ψ g (GrothendieckRing.of i.rep) := by
+      simp only [ψ,RingHom.comp_apply,pivotalCharacter_of,RingEquiv.toRingHom_eq_coe,RingHom.coe_coe]
+      exact congrArg (σ g) (congrArg (TensorCategory.unitEndEquiv (k:=ℂ) (C:=C)).symm (hs i.rep).symm)
+    simp [dualCodegree,codegree,da,pow_two]
+  obtain ⟨B,hB⟩ := character_constituent_lines p hs ψ distinct
   refine ⟨B,fun g => ⟨inducedUnitSupport_twist p r ht _ (B g).2,fun j => ?_⟩⟩
-  exact galois_vacuum_entry p hs (σ g) (hB g).2 (hB g).1 j
+  exact galois_vacuum_entry p hs (σ g) (hB g).2.1 ((hB g).1.trans (by rw [dual])) j
+
+/-- The twist-fixed rows for distinct conjugates of the dimension character
+are distinct. Their normalized entries in every column are the conjugates of
+the normalized vacuum entries. -/
+theorem exists_galois_vacuum_rows {G : Type*} (p : PivotalStructure C) (hs : p.IsSpherical)
+    (_sd : SelfDualSimples C) (σ : G → ℂ ≃+* ℂ)
+    (distinct : Function.Injective fun g => (σ g).toRingHom.comp (pivotalCharacter p)) :
+    let r := ribbonCenterOfSpherical ℂ p hs
+    let D := ∑ a : SimpleClass C, pivotalDimension ℂ p a.rep ^ 2
+    ∃ B : G ↪ ↥(inducedUnitSupport (C := C)), ∀ g,
+      twistScalar ℂ r (B g).1 = 1 ∧
+      ∀ j : SimpleClass (Center C), r.sMatrix ℂ (B g).1 j / D =
+        σ g (pivotalDimension ℂ p j.rep.1 / D) := galoisVacuumRows p hs σ distinct
 
 /-- On any distinct family of induced character columns the normalized orbit
 row is the reciprocal conjugate codegree. On the sphericalization the cover
@@ -107,5 +147,25 @@ theorem exists_galois_codegree_submatrix {G I : Type*}
   change σ g (D / codegree (χ i) / D) = _
   have nz : D ≠ 0 := sphericalGlobalDimension_ne_zero p hs
   simp [div_eq_mul_inv,D,nz,mul_comm]
+
+/-- The Galois orbit versus formal-codegree submatrix for arbitrary simple duality. -/
+theorem galoisCodegreeSubmatrix {G I : Type*} (p : PivotalStructure C) (hs : p.IsSpherical)
+    (σ : G → ℂ ≃+* ℂ) (distinct : Function.Injective fun g => (σ g).toRingHom.comp (pivotalCharacter p))
+    (χ : I → GrothendieckRing C →+* ℂ) (inj : Function.Injective χ) :
+    let r := ribbonCenterOfSpherical ℂ p hs
+    let D := ∑ a : SimpleClass C, pivotalDimension ℂ p a.rep ^ 2
+    ∃ (B : G ↪ ↥(inducedUnitSupport (C := C))) (A : I ↪ ↥(inducedUnitSupport (C := C))),
+      (∀ g, twistScalar ℂ r (B g).1 = 1) ∧ (∀ i, twistScalar ℂ r (A i).1 = 1) ∧
+      ∀ g i, r.sMatrix ℂ (B g).1 (A i).1 / D = (σ g (dualCodegree (χ i)))⁻¹ := by
+  let := FusionCategory.ofExisting ℂ C
+  intro r D
+  obtain ⟨B,hB⟩ := galoisVacuumRows p hs σ distinct
+  obtain ⟨A,hA⟩ := character_constituent_lines p hs χ inj
+  refine ⟨B,A,fun g => (hB g).1,fun i =>
+    inducedUnitSupport_twist p r (centerBraidingTwist_induced p) _ (A i).2,fun g i => ?_⟩
+  rw [(hB g).2,(hA i).1]
+  change σ g (D / dualCodegree (χ i) / D) = _
+  have nz : D ≠ 0 := sphericalGlobalDimension_ne_zero p hs
+  simp [div_eq_mul_inv,nz,mul_comm]
 
 end CatLib.InducedUnit

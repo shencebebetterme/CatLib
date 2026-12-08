@@ -12,7 +12,7 @@ public import Mathlib.NumberTheory.Cyclotomic.Basic
 @[expose] public section
 noncomputable section
 namespace CatLib.IntrinsicSphericalization
-open CategoryTheory MonoidalCategory FusionCenter IntermediateField RankFour.DualPairCover
+open CategoryTheory MonoidalCategory FusionCenter IntermediateField BalancedCover
 open scoped IntermediateField Classical ComplexConjugate
 attribute [local instance] monoidal abelian coverRigid forgetMonoidal coverMonoidalPreadditive coverFusion coverFusionCategory centerRigid
 set_option backward.isDefEq.respectTransparency false

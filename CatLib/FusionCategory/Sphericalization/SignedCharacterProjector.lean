@@ -2,7 +2,7 @@ module
 
 public import CatLib.TensorCategory.Basic
 
-public import CatLib.Classification.RankFour.DualPairSignedRing
+public import CatLib.FusionCategory.Sphericalization.BalancedSignedRing
 public import CatLib.FusionCategory.Center.CharacterProjector
 public import CatLib.FusionCategory.Grothendieck.TableCharacter
 
@@ -20,13 +20,13 @@ open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Limits CatLib
 open CatLib.CharacterProjector
 open scoped Classical
 namespace CatLib.IntrinsicSphericalization
-open RankFour.DualPairCover
+open BalancedCover
 set_option backward.isDefEq.respectTransparency false
 
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
 
 variable (C)
-open scoped CatLib.RankFour.DualPairCover.Cover
+open scoped CatLib.BalancedCover.Cover
 
 /-- Every signed row gives an actual character of the Grothendieck ring of
 the cover, with its prescribed values on every positive and negative simple. -/

@@ -13,7 +13,7 @@ fusion channel to have their product as eigenvalue.
 @[expose] public section
 noncomputable section
 namespace CatLib.IntrinsicSphericalization
-open CategoryTheory MonoidalCategory FusionCenter RankFour.DualPairCover
+open CategoryTheory MonoidalCategory FusionCenter BalancedCover
 open SelfDualSphericalization (signInt)
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
@@ -74,7 +74,7 @@ theorem sphericalPivot_signedGauge (p : PivotalStructure C) (hs : p.IsSpherical)
     exact h.symm.trans ((congrArg _ (pivotalDimension_iso p (fusionUnitClassRepIso ℂ))).trans (pivotalDimension_unit p))
   have dual (i : SimpleClass C) : v (fusionDualClass ℂ i) = v i := by
     apply mul_right_cancel₀ (show simpleDimension C i ≠ 0 from simple_quantumDimension_ne_zero ℂ (lift C i.rep).1)
-    have di : simpleDimension C (fusionDualClass ℂ i) = simpleDimension C i := dimension_dual C i
+    have di : simpleDimension C (fusionDualClass ℂ i) = simpleDimension C i := simpleDimension_dual C i
     rw [←di,←dim,di,←dim]
     exact (pivotalDimension_dual_conj p i).trans (sphericalDimension_real p hs i.rep)
   have channel (i j l : SimpleClass C) (f : l.rep ⟶ i.rep ⊗ j.rep) :

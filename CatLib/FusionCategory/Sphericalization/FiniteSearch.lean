@@ -4,7 +4,7 @@ public import CatLib.TensorCategory.Basic
 
 public import CatLib.FusionRing.Sphericalization.TensorSearch
 public import CatLib.FusionCategory.Sphericalization.IntrinsicField
-public import CatLib.Classification.RankFour.DualPairGauge
+public import CatLib.FusionCategory.Sphericalization.SignedGauge
 
 /-! # The categorical obstruction from a finite signed-table search
 
@@ -32,7 +32,7 @@ the simple objects and no assumption on the rank. -/
 theorem spherical_of_saturated_tensor (sat : Saturated (categoryTable ℂ e) (signedTensor e)) :
     AdmitsSphericalStructure C := by
   obtain ⟨b,h⟩ := sat
-  apply RankFour.DualPairCover.spherical_of_resigned C (b ∘ e.symm)
+  apply spherical_of_resigned C (b ∘ e.symm)
   intro i j k
   simpa only [SelfDualSphericalization.signInt,Function.comp_apply,signedTensor,categoryTable,
     e.apply_symm_apply] using h (e.symm i) (e.symm j) (e.symm k)
