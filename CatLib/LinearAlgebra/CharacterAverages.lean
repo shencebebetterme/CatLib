@@ -35,6 +35,21 @@ theorem symmetric_table_characters_orthogonal (t : ι → ι → ι → F)
     _ = ∑ k, a k * (b i * b k) := by simp_rw [← Finset.mul_sum, ← hb]
     _ = _ := by simp only [dotProduct, Finset.mul_sum, mul_left_comm]
 
+/-- A complete table of distinct characters of a symmetric multiplication
+table has diagonal row Gram matrix with the formal codegrees on the diagonal. -/
+theorem symmetric_character_gram [DecidableEq ι] (t : ι → ι → ι → F)
+    (symm : ∀ i j k, t i j k = t i k j) (R : Matrix ι ι F)
+    (mult : ∀ s i j, R s i * R s j = ∑ k, t i j k * R s k)
+    (distinct : Function.Injective R) :
+    R * R.transpose = diagonal fun s => ∑ i, R s i ^ 2 := by
+  ext i j
+  change R i ⬝ᵥ R j = _
+  by_cases h : i=j
+  · subst j
+    simp [dotProduct,pow_two]
+  · rw [symmetric_table_characters_orthogonal t symm (mult i) (mult j) (distinct.ne h)]
+    simp [h]
+
 /-- With as many pairwise orthogonal characters as labels, their matrix
 times its weighted transpose is the identity. The other product, evaluated
 in the unit row, gives the trace weights. -/
