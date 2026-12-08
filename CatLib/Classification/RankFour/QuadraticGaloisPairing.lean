@@ -38,31 +38,42 @@ private theorem quadratic_move_trace {K : IntermediateField ℚ ℂ} [FiniteDime
   · rw [h]
   · rw [h,(trace_conjugate pair z.2).2,add_comm]
 
-private theorem rational_remaining {x y : Fin 4 → ℝ} (x0 : x 0=y 0) (x1 : x 1=y 1)
-    (same : (∏ i,(X-C (x i:ℂ)))=∏ i,(X-C (y i:ℂ)))
-    (r : ∃ q : ℚ,(q:ℝ)=y 2) (t : ∃ q : ℚ,(q:ℝ)=y 3) :
-    (∃ q : ℚ,(q:ℝ)=x 2) ∧ (∃ q : ℚ,(q:ℝ)=x 3) := by
+private theorem remaining_labels {x y : Fin 4 → ℝ} (x0 : x 0=y 0) (x1 : x 1=y 1)
+    (same : (∏ i,(X-C (x i:ℂ)))=∏ i,(X-C (y i:ℂ))) :
+    (x 2=y 2 ∧ x 3=y 3) ∨ (x 2=y 3 ∧ x 3=y 2) := by
   have tail : (X-C (x 2:ℂ))*(X-C (x 3:ℂ))=(X-C (y 2:ℂ))*(X-C (y 3:ℂ)) := by
     apply mul_left_cancel₀ (X_sub_C_ne_zero (y 1:ℂ))
     apply mul_left_cancel₀ (X_sub_C_ne_zero (y 0:ℂ))
     simpa [Fin.prod_univ_four,x0,x1,mul_assoc] using same
-  have rat (v : ℝ) (h : v=x 2 ∨ v=x 3) : ∃ q : ℚ,(q:ℝ)=v := by
-    have atv := congrArg (Polynomial.eval (v:ℂ)) tail
-    have z : ((v:ℂ)-(y 2:ℂ))*((v:ℂ)-(y 3:ℂ))=0 := by rcases h with h|h <;> simpa [h] using atv.symm
-    rcases mul_eq_zero.mp z with z|z
-    · rwa [Complex.ofReal_injective (sub_eq_zero.mp z)]
-    · rwa [Complex.ofReal_injective (sub_eq_zero.mp z)]
-  exact ⟨rat _ (Or.inl rfl),rat _ (Or.inr rfl)⟩
+  have atx := congrArg (Polynomial.eval (x 2:ℂ)) tail
+  simp only [eval_mul,eval_sub,eval_X,eval_C,sub_self,zero_mul] at atx
+  have sums := congrArg (fun p : ℂ[X] => p.coeff 1) tail
+  simp [sub_mul,mul_sub] at sums
+  rcases mul_eq_zero.mp atx.symm with h|h
+  · left
+    have h2 := Complex.ofReal_injective (sub_eq_zero.mp h)
+    refine ⟨h2,Complex.ofReal_injective ?_⟩
+    rw [h2] at sums
+    linear_combination -sums
+  · right
+    have h2 := Complex.ofReal_injective (sub_eq_zero.mp h)
+    refine ⟨h2,Complex.ofReal_injective ?_⟩
+    rw [h2] at sums
+    linear_combination -sums
 
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
 
-/-- Equation (3.2) for the signed Perron restriction, after the two
-dimension rows have been removed. -/
-private theorem paired_trace_bound (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C)
-    (hu : e 0=fusionUnitClass ℂ) (S : QuadraticSpectrumData sd e)
-    (deg : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=2)
-    (r : ∃ q : ℚ,(q:ℝ)=S.g 2) (t : ∃ q : ℚ,(q:ℝ)=S.g 3) :
-    1/S.f 0+1/S.f 1 ≤ 1/S.g 0+1/S.g 1 := by
+/-- The two complementary values of the restricted Perron constituent are
+totally positive algebraic integers. Their sum and their weighted sum
+are rational, even if their codegrees coincide with a dimension codegree. -/
+theorem QuadraticSpectrumData.perron_complement_values (sd : SelfDualSimples C)
+    (e : Fin 4 ≃ SimpleClass C) (hu : e 0=fusionUnitClass ℂ) (S : QuadraticSpectrumData sd e)
+    (deg : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=2) :
+    ∃ ξ ξ' : ℝ, IsIntegral ℤ (ξ:ℂ) ∧ IsIntegral ℤ (ξ':ℂ) ∧
+      (∀ g : ℂ ≃ₐ[ℚ] ℂ, ∃ x : ℝ, 0<x ∧ g (ξ:ℂ)=(x:ℂ)) ∧
+      (∀ g : ℂ ≃ₐ[ℚ] ℂ, ∃ x : ℝ, 0<x ∧ g (ξ':ℂ)=(x:ℂ)) ∧
+      (∃ t : ℚ,(t:ℝ)=ξ+ξ') ∧
+      ξ/S.g 2+ξ'/S.g 3=1-(1/S.f 0+1/S.f 1) := by
   let K := signedDimensionField sd
   let : FiniteDimensional ℚ K := (signedDimensionField_finite sd).1
   let D := (fusionGlobalFPDim (C:=C) ℂ:ℂ)
@@ -108,8 +119,7 @@ private theorem paired_trace_bound (sd : SelfDualSimples C) (e : Fin 4 ≃ Simpl
   have d1 : (R.degree 1:ℂ)=τ (σ E) := by simp only [RealCharacterFrame.degree,Complex.ofReal_sum,Complex.ofReal_pow,h1',←map_pow,←map_sum,mass]
   have deg0 : R.degree 0=S.g 0 := (congrArg Complex.re d0).trans S.dim.symm
   have deg1 : R.degree 1=S.g 1 := (congrArg Complex.re d1).trans S.dim'.symm
-  obtain ⟨⟨k,hk⟩,⟨l,hl⟩⟩ := rational_remaining deg0 deg1
-    (R.casimirPolynomial.symm.trans (st ▸ S.signed)) r t
+  have labels := remaining_labels deg0 deg1 (R.casimirPolynomial.symm.trans (st ▸ S.signed))
   obtain ⟨w,w0,wv,wp⟩ := perron_signed_restriction_positive sd e hu
   let v (i : Fin 4) := ∑ j,(w j:ℝ)*R.row i j
   have v0 : (v 0:ℂ)=σ (E/D) := by
@@ -150,19 +160,61 @@ private theorem paired_trace_bound (sd : SelfDualSimples C) (e : Fin 4 ≃ Simpl
     simpa only [Function.comp_apply,map_mul,map_intCast,AlgEquiv.coe_toRingEquiv] using wp _ (mapped (ch i) g.toRingEquiv)
   have vi (i) : IsIntegral ℤ (v i:ℂ) := (eval i).symm ▸ IsIntegral.sum _ (fun j _ =>
     (isIntegral_algebraMap (x:=w j)).mul ((ch i).integral j))
-  have hk' : (k:ℂ)=(R.degree 2:ℂ) := by exact_mod_cast hk
-  have hl' : (l:ℂ)=(R.degree 3:ℂ) := by exact_mod_cast hl
   have wl : (v 0/R.degree 0+v 1/R.degree 1)=(s:ℝ) := by exact_mod_cast pair0
-  rw [Fin.sum_univ_four] at wsum ssum
-  have bound := rational_weighted_positive_pair _ _ (vi 2) (vi 3) (vp 2) (vp 3)
-    k⁻¹ l⁻¹ (1-s) (inv_pos.mpr (by exact_mod_cast (R.degree_pos 2).trans_eq hk.symm))
-    (inv_pos.mpr (by exact_mod_cast (R.degree_pos 3).trans_eq hl.symm)) (by
+  rw [Fin.sum_univ_four] at wsum
+  have avg : v 2/R.degree 2+v 3/R.degree 3=1-(1/S.f 0+1/S.f 1) := by
+    linarith only [wsum,wl,sreal]
+  let t := ∑ j,w j * ∑ k,P.tensor j k k
+  have total : (t:ℝ)=∑ i,v i := by
+    dsimp only [t,v]
+    push_cast
+    calc
+      _ = ∑ j,(w j:ℝ)*∑ i,R.row i j := Finset.sum_congr rfl fun j _ => by rw [R.trace_eq_sum]
+      _ = _ := by simp only [Finset.mul_sum];rw [Finset.sum_comm]
+  let q := Algebra.trace ℚ K (⟨E/D,K.div_mem (mass ▸ K.sum_mem (fun i _ =>
+    K.toSubalgebra.pow_mem (subset_adjoin ℚ _ ⟨e i,rfl⟩ : a i∈K) 2)) dm⟩ : K)
+  have first : (q:ℝ)=v 0+v 1 := by
+    apply Complex.ofReal_injective
+    rw [Complex.ofReal_add,Complex.ofReal_ratCast,v0,v1]
+    exact (quadratic_move_trace S.pair ⟨E/D,K.div_mem (mass ▸ K.sum_mem (fun i _ =>
+      K.toSubalgebra.pow_mem (subset_adjoin ℚ _ ⟨e i,rfl⟩ : a i∈K) 2)) dm⟩ σ).2.symm
+  have tr : ((t-q:ℚ):ℝ)=v 2+v 3 := by
+    rw [Fin.sum_univ_four] at total
+    push_cast
+    linarith only [total,first]
+  rcases labels with ⟨a,b⟩|⟨a,b⟩
+  · exact ⟨_,_,vi 2,vi 3,vp 2,vp 3,⟨_,tr⟩,by rwa [a,b] at avg⟩
+  · exact ⟨_,_,vi 3,vi 2,vp 3,vp 2,⟨_,tr.trans (add_comm ..)⟩,by rwa [a,b,add_comm] at avg⟩
+
+private theorem paired_trace_bound (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C)
+    (hu : e 0=fusionUnitClass ℂ) (S : QuadraticSpectrumData sd e)
+    (deg : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=2)
+    (r : ∃ q : ℚ,(q:ℝ)=S.g 2) (t : ∃ q : ℚ,(q:ℝ)=S.g 3) :
+    1/S.f 0+1/S.f 1 ≤ 1/S.g 0+1/S.g 1 := by
+  obtain ⟨ξ,ξ',hi,hi',hp,hp',_,avg⟩ := S.perron_complement_values sd e hu deg
+  obtain ⟨k,hk⟩ := r
+  obtain ⟨l,hl⟩ := t
+  let K := signedDimensionField sd
+  let s := Algebra.trace ℚ K (⟨((S.f 0:ℂ))⁻¹,K.inv_mem (S.fp ▸ perron_mem_signedDimensionField sd)⟩ : K)
+  have sr : (s:ℝ)=1/S.f 0+1/S.f 1 := by
+    have h := (S.pair ⟨((S.f 0:ℂ))⁻¹,K.inv_mem (S.fp ▸ perron_mem_signedDimensionField sd)⟩).1
+    have dr : (S.f 1:ℂ)=S.τ (S.f 0:ℂ) := by
+      rw [S.fp',S.fp]
+      exact Complex.conj_eq_iff_re.mp (Complex.conj_eq_iff_im.mpr (globalFPDim_conjugate_positive sd S.τ).2)
+    apply Complex.ofReal_injective
+    simpa only [s,one_div,Complex.ofReal_ratCast,Complex.ofReal_add,Complex.ofReal_inv,dr,map_inv₀] using h
+  have bound := rational_weighted_positive_pair _ _ hi hi' hp hp' k⁻¹ l⁻¹ (1-s)
+    (inv_pos.mpr (by exact_mod_cast (S.g_pos 2).trans_eq hk.symm))
+    (inv_pos.mpr (by exact_mod_cast (S.g_pos 3).trans_eq hl.symm)) (by
       push_cast
-      rw [hk',hl']
-      exact_mod_cast (show (R.degree 2)⁻¹*v 2+(R.degree 3)⁻¹*v 3=1-(s:ℝ) by
-        simp only [←div_eq_inv_mul]; linarith only [wsum,wl]))
-  have br : (R.degree 2)⁻¹+(R.degree 3)⁻¹≤1-(s:ℝ) := by rw [←hk,←hl];exact_mod_cast bound
-  rw [sreal,←deg0,←deg1];simp only [one_div] at ssum ⊢;linarith only [ssum,br]
+      rw [show (k:ℂ)=(S.g 2:ℂ) by exact_mod_cast hk,show (l:ℂ)=(S.g 3:ℂ) by exact_mod_cast hl]
+      exact_mod_cast (show (S.g 2)⁻¹*ξ+(S.g 3)⁻¹*ξ'=1-(s:ℝ) by simpa [←div_eq_inv_mul,sr] using avg))
+  have br : (S.g 2)⁻¹+(S.g 3)⁻¹≤1-(s:ℝ) := by rw [←hk,←hl];exact_mod_cast bound
+  have mass := reciprocal_sum_of_real_roots _ (read_signedTensor sd e hu) (signedTensor_associative sd e)
+    S.g S.g_pos S.signed
+  rw [Fin.sum_univ_four] at mass
+  simp only [one_div] at mass sr ⊢
+  linarith only [br,mass,sr]
 
 /-- No pair of rational complementary signed codegrees is compatible with
 a nonspherical quadratic configuration. The dimension comparison precedes
