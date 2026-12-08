@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.Center.GaloisColumns
 public import CatLib.FusionCategory.Dimension.SphericalPerron
+public import CatLib.FusionCategory.Dimension.CharacterEquality
 public import CatLib.FusionCategory.Sphericalization.CodegreeQuotient
 public import CatLib.FusionCategory.Sphericalization.Dimension
 
@@ -18,29 +19,7 @@ open scoped Classical CatLib.SelfDualSphericalization.Cover
 attribute [local instance] centerRigid fusionCategory_center
 set_option backward.isDefEq.respectTransparency false
 
-/-- The value of a complex character on an actual object is bounded by
-the positive character (in every rank). -/
-theorem re_character_le_positive {A : Type*} [Category* A] [FusionCategory ℂ A]
-    [Fintype (SimpleClass A)] (χ : GrothendieckRing A →+* ℂ)
-    (f : GrothendieckRing A →+* ℝ) (hf : ∀ i : SimpleClass A,0<f (GrothendieckRing.of i.rep))
-    (X : A) : (χ (GrothendieckRing.of X)).re ≤ f (GrothendieckRing.of X) := by
-  let N (i j k : SimpleClass A) := fusionMultiplicity ℂ i.rep j.rep k.rep
-  let d (i : SimpleClass A) := f (GrothendieckRing.of i.rep)
-  let a (i : SimpleClass A) := χ (GrothendieckRing.of i.rep)
-  have mult {R : Type} [CommRing R] (ψ : GrothendieckRing A →+* R) (i j : SimpleClass A) :
-      ψ (GrothendieckRing.of i.rep)*ψ (GrothendieckRing.of j.rep)=
-        ∑ k,(N i j k:R)*ψ (GrothendieckRing.of k.rep) := by
-    rw [←map_mul,←GrothendieckRing.of_tensor,GrothendieckRing.of_eq_sum_simples ℂ]
-    simp [N,fusionMultiplicity,zsmul_eq_mul]
-  have unit : a (fusionUnitClass ℂ)=1 := by
-    dsimp [a]; rw [GrothendieckRing.of_iso (fusionUnitClassRepIso ℂ),GrothendieckRing.of_unit,map_one]
-  have bound (i) : (a i).re≤d i := (Complex.re_le_norm _).trans
-    (SignedDimension.norm_le N (fun i j k => (N i j k:ℤ)) d (by intros; simp) hf (mult f) a
-      ⟨fusionUnitClass ℂ,unit.trans_ne one_ne_zero⟩ (by simpa using mult χ) i)
-  rw [GrothendieckRing.of_eq_sum_simples ℂ X]
-  simp only [map_sum,zsmul_eq_mul,Int.cast_natCast,map_mul,map_natCast,Complex.re_sum,Complex.mul_re,
-    Complex.natCast_re,Complex.natCast_im,zero_mul,sub_zero]
-  exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (bound i) (Nat.cast_nonneg _)
+
 
 /-- Evaluate the same induced-unit constituent under a complex character
 and the positive character. This compares the two formal codegree ratios. -/

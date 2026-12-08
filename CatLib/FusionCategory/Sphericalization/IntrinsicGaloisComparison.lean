@@ -28,6 +28,25 @@ theorem galois_dualCodegree_ratio_le {A : Type*} [Category* A] [FusionCategory �
   change (χ _).re ≤ (F (GrothendieckRing.of b.1.rep.1)).re at h
   simpa only [ev,AlgEquiv.coe_toRingEquiv] using h
 
+/-- One induced-unit constituent detects equality in every character–Perron Galois
+ratio bound. Equality holds exactly when its restriction belongs to the character
+equality subcategory. -/
+theorem exists_galois_ratio_equality_column {A : Type*} [Category* A] [FusionCategory ℂ A]
+    [Fintype (SimpleClass A)] [IsFusionCategory ℂ (Center A)] [Fintype (SimpleClass (Center A))]
+    (p : PivotalStructure A) (hs : p.IsSpherical) (τ : ℂ ≃+* ℂ) :
+    ∃ b : ↥(inducedUnitSupport (C := A)),
+      InducedUnit.HasTransferCharacter p b.1.rep (τ.toRingHom.comp (pivotalCharacter p)) ∧
+      ∀ (χ : GrothendieckRing A →+* ℂ) (f : GrothendieckRing A →+* ℝ)
+        (hf : ∀ i : SimpleClass A, 0 < f (GrothendieckRing.of i.rep)),
+        let F := Complex.ofRealHom.comp f
+        (dualCodegree χ / τ (dualCodegree χ)).re = (dualCodegree F / τ (dualCodegree F)).re ↔
+          (characterEqualityClasses χ f hf).property b.1.rep.1 := by
+  obtain ⟨b, transfer, ev⟩ := InducedUnit.exists_galois_dualCodegree_column p hs τ
+  refine ⟨b, transfer, fun χ f hf => ?_⟩
+  intro F
+  rw [← ev χ, ← ev F]
+  exact (re_character_eq_positive_iff χ f hf _).trans (characterEqualityClasses_property χ f hf _).symm
+
 namespace IntrinsicSphericalization
 open BalancedCover
 open scoped CatLib.BalancedCover.Cover

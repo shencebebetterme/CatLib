@@ -1,6 +1,6 @@
 module
 
-public import CatLib.TensorCategory.Basic
+public import CatLib.FusionCategory.Dimension.CharacterEquality
 public import CatLib.FusionCategory.Center.PrimitiveCharacter
 public import CatLib.FusionCategory.Dimension.CodegreeDNumber
 
@@ -22,19 +22,7 @@ set_option backward.isDefEq.respectTransparency false
 
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
 
-theorem character_dual_eq_conjugate (χ : GrothendieckRing C →+* ℂ) (i : SimpleClass C) :
-    χ (GrothendieckRing.of (i.repᘁ : C)) = conj (χ (GrothendieckRing.of i.rep)) := by
-  let d (j : SimpleClass C) := χ (GrothendieckRing.of j.rep)
-  have one : d (fusionUnitClass ℂ) = 1 := by
-    dsimp only [d]
-    rw [GrothendieckRing.of_iso (fusionUnitClassRepIso ℂ), GrothendieckRing.of_unit, map_one]
-  have prod (j k) : d j*d k = ∑ l, (fusionMultiplicity ℂ j.rep k.rep l.rep : ℂ)*d l := by
-    dsimp only [d]
-    rw [← map_mul, ← GrothendieckRing.of_tensor, GrothendieckRing.of_eq_sum_simples ℂ]
-    simp [fusionMultiplicity,zsmul_eq_mul]
-  let := simple_rightDual ℂ i.rep
-  exact (congrArg χ (GrothendieckRing.of_iso (SimpleClass.repOfIso (i.repᘁ : C)))).symm.trans
-    (fusionCharacter_dual_conj d one prod i)
+
 
 /-- The conjugate pivotal character singles out a central simple for every
 spherical complex fusion category. -/
