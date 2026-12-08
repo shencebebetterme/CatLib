@@ -140,3 +140,31 @@ theorem codegree_mem (hs : p.IsSpherical) (hn : codegree χ ≠ 0)
   exact K.sum_mem fun i _ => K.mul_mem (natCast_mem K _) (hd i)
 
 end CatLib.CharacterProjector
+
+namespace CatLib.CharacterProjector
+open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Limits FusionCenter
+
+variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]
+    [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory ℂ C] [Fintype (SimpleClass C)]
+
+/-- Formal-codegree divisibility for any character of the Grothendieck ring,
+with the dual on the second factor to include nonreal characters. -/
+theorem dual_quotient_is_dimension (p : PivotalStructure C) (hs : p.IsSpherical)
+    (χ : GrothendieckRing C →+* ℂ) (hn : dualCodegree χ ≠ 0) :
+    ∃ X : C, (∑ i : SimpleClass C, pivotalDimension ℂ p i.rep ^ 2) / dualCodegree χ =
+      pivotalDimension ℂ p X := by
+  let Z := centralInductionObj ℂ (𝟙_ C)
+  let F : Z ⟶ Z := (dualCodegree χ)⁻¹ • transferSum p χ
+  have idempotent : F ≫ F = F := by
+    dsimp only [F]
+    rw [Linear.smul_comp, Linear.comp_smul, transferSum_square_dual, smul_smul, smul_smul]
+    congr 1
+    field_simp
+  obtain ⟨X,ht⟩ := pivotalTrace_idempotent_eq_dimension ℂ p _ (congrArg Center.Hom.f idempotent)
+  refine ⟨X, ?_⟩
+  have tr : underlyingPivotalTrace ℂ p Z F = (∑ i : SimpleClass C, pivotalDimension ℂ p i.rep ^ 2) / dualCodegree χ := by
+    dsimp only [F]
+    rw [map_smul,transferSum_trace p χ hs,smul_eq_mul,mul_comm,←div_eq_mul_inv]
+  exact tr.symm.trans ht
+
+end CatLib.CharacterProjector

@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Sphericalization.CodegreeField
+public import CatLib.FusionCategory.Sphericalization.RepresentationCodegrees
 public import CatLib.FusionCategory.Sphericalization.PerronConjugate
 public import CatLib.FusionCategory.Indicators.TwistLevelField
 public import CatLib.Modular.RibbonTwistLevel
@@ -69,5 +70,37 @@ theorem dimensionField_conjugates_real (x : dimensionField C) (σ : ℂ ≃ₐ[�
     rintro z ⟨i,rfl⟩
     exact Complex.conj_eq_iff_re.mpr (conjugate_simpleDimension_perron σ i).1
   exact DFunLike.congr_fun eq x
+
+/-- Every subfield of the lifted dimension field is abelian Galois. -/
+theorem isAbelianGalois_of_le_dimensionField {K : IntermediateField ℚ ℂ} (le : K ≤ dimensionField C) :
+    IsAbelianGalois ℚ K := by
+  let := dimensionField_isAbelianGalois C
+  exact IsAbelianGalois.of_algHom (inclusion le)
+
+/-- The conjugates of every irreducible formal codegree of either quotient
+lie in the same degree-at-most-rank field, including noncommutative fusion rings. -/
+theorem sectorCodegree_conjugate_mem_dimensionField {V : Type*}
+    [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] [Nontrivial V]
+    (signed : Bool) (d : SimpleClass C → Module.End ℂ V) (unit : d (fusionUnitClass ℂ) = 1)
+    (prod : ∀ i j, d i * d j = ∑ l,
+      (if signed then signedCoefficient C i j l else (fusionMultiplicity ℂ i.rep j.rep l.rep : ℤ)) • d l)
+    (irr : ∀ W : Submodule ℂ V, (∀ i v, v ∈ W → d i v ∈ W) → W=⊥ ∨ W=⊤)
+    (σ : ℂ ≃ₐ[ℚ] ℂ) : σ (tableCodegree (fusionDualClass ℂ) d) ∈ dimensionField C := by
+  let := Fintype.ofEquiv (Bool × SimpleClass C) (simpleClasses C)
+  let := dimensionField_isAbelianGalois C
+  let E := categoricalDimOfIso ℂ (simpleDoubleDualIso (C := C) ℂ)
+  let h := tableCodegree (fusionDualClass ℂ) d
+  obtain ⟨ρ,val⟩ := sectorRepresentation_lift signed d unit prod
+  have doubled := representationCodegree_lift_value d ρ val
+  obtain ⟨Y,eq⟩ := InducedUnit.spherical_representationCodegree_quotient_dimension
+    (coverPivotal C) (coverPivotal_spherical C) ρ (irreducible_lift d irr ρ val)
+  rw [globalPivotalDimension_twice C _ (coverPivotal_dimension C) (simpleDoubleDualIso ℂ),doubled,
+    mul_div_mul_left _ _ (two_ne_zero : (2:ℂ) ≠ 0)] at eq
+  have ne : E ≠ 0 := categoricalDimOfIso_ne_zero ℂ _
+  have em : E ∈ dimensionField C := intrinsicField_le _ (mem_adjoin_simple_self ℚ E)
+  have quot : E / h ∈ dimensionField C := eq ▸ coverDimension_mem_dimensionField Y
+  have hm : h ∈ dimensionField C := by simpa [ne] using (dimensionField C).div_mem em quot
+  let x : dimensionField C := ⟨h,hm⟩
+  exact AlgEquiv.restrictNormal_apply (dimensionField C) σ x ▸ (σ.restrictNormal (dimensionField C) x).property
 
 end CatLib.IntrinsicSphericalization

@@ -1,7 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Sphericalization.IntrinsicDNumber
-public import CatLib.Classification.RankFour.DualPairCodegreeProjector
+public import CatLib.FusionCategory.Sphericalization.SignedCharacterProjector
 public import CatLib.FusionCategory.Dimension.CharacterDNumber
 
 /-! # Ordinary and signed character codegrees in the sphericalization

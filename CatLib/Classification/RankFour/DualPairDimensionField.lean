@@ -5,7 +5,7 @@ public import CatLib.TensorCategory.Basic
 public import CatLib.Classification.RankFour.DualPairSignedPresentation
 public import CatLib.Classification.RankFour.DualPairCharacterField
 public import CatLib.FusionCategory.FusionCategoryIntegrality
-public import CatLib.Classification.RankThree.Codegrees.CodegreeConjugacy
+public import CatLib.FusionCategory.Sphericalization.LiftFieldMembership
 
 /-! # The two real character fields of a rank-four category with a dual pair -/
 
@@ -20,41 +20,7 @@ variable (C : Type*) [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass 
 open scoped CatLib.RankFour.DualPairCover.Cover
 attribute [local instance] forgetMonoidal
 
-/-- Every spherical dimension in the cover differs by a sign from the dimension
-of a chosen lift. -/
-theorem signedDimension_mem (K : Subfield ℂ)
-    (hd : ∀ i : SimpleClass C, quantumDimension ℂ (lift C i.rep).1.hom ∈ K) (i : SimpleClass (Cover C)) :
-    pivotalDimension ℂ (coverPivotal C) i.rep ∈ K := by
-  let P := coverPivotal C
-  let j := comparison (C := C)
-  let : Abelian (SphericalCover (SphericalCover.fourthSquare j)) := abelian C
-  obtain ⟨⟨b,l⟩, rfl⟩ := (simpleClasses C).surjective i
-  have eq : pivotalDimension ℂ P ((simpleClasses C) (b,l)).rep = pivotalDimension ℂ P (uniform j b l.rep) :=
-    congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := Cover C)).symm
-      (pivotalDimension_iso P (signedRepIso j b l))
-  rw [eq, coverPivotal_dimension, uniform_component]
-  change (FusionCenter.quantumDimensionLinear ℂ l.rep) (signScalar b • j.hom.app l.rep) ∈ K
-  rw [map_smul]
-  have base : (FusionCenter.quantumDimensionLinear ℂ l.rep) (j.hom.app l.rep) ∈ K := hd l
-  cases b <;> simpa [signScalar] using base
-
-/-- Every field containing the canonical lifted dimensions contains
-the Frobenius–Perron global dimension downstairs. This uses the signed
-simples upstairs and the central FP projector of the spherical cover. -/
-theorem globalFPDim_mem_liftDimensionField (K : Subfield ℂ)
-    (hd : ∀ i : SimpleClass C, quantumDimension ℂ (lift C i.rep).1.hom ∈ K) :
-    (fusionGlobalFPDim (C := C) ℂ : ℂ) ∈ K := by
-  let : Finite (SimpleClass (Cover C)) := FiniteAbelianCategory.finite_simples (k := ℂ)
-  let := Fintype.ofFinite (SimpleClass (Cover C))
-  let P := coverPivotal C
-  obtain ⟨χ, hχ⟩ := exists_positive_grothendieck_character (C := Cover C)
-  have inK := RankThree.globalFPDim_mem_sphericalDimensionField P (coverPivotal_spherical C) χ hχ K (signedDimension_mem C K hd)
-  rw [globalFPDim_twice C, Complex.ofReal_mul, Complex.ofReal_ofNat] at inK
-  have two : (2 : ℂ) ∈ K := by exact_mod_cast natCast_mem K 2
-  have div := K.div_mem inK two
-  convert div using 1
-  ring
-
+export CatLib.IntrinsicSphericalization (signedDimension_mem globalFPDim_mem_liftDimensionField)
 
 /-- Positive real dimension of the normalized lift of the simple label. -/
 def dimension (i : SimpleClass C) : ℂ := quantumDimension ℂ (comparison.hom.app i.rep)

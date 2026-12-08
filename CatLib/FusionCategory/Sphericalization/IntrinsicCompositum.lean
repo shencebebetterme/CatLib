@@ -1,7 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Sphericalization.IntrinsicField
-public import CatLib.Classification.RankFour.DualPairDimensionField
+public import CatLib.FusionCategory.Sphericalization.LiftFieldMembership
 
 /-! # The intrinsic and Frobenius–Perron dimensions share a bounded-degree field -/
 @[expose] public section
@@ -15,7 +15,7 @@ variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass 
 Frobenius–Perron global dimension in the signed dimension field. -/
 theorem globalFPDim_mem_dimensionField :
     (fusionGlobalFPDim (C:=C) ℂ:ℂ) ∈ dimensionField C := by
-  apply RankFour.DualPairCover.globalFPDim_mem_liftDimensionField C (dimensionField C).toSubfield
+  apply globalFPDim_mem_liftDimensionField C (dimensionField C).toSubfield
   intro i
   exact subset_adjoin ℚ (Set.range (simpleDimension C)) ⟨i,rfl⟩
 
