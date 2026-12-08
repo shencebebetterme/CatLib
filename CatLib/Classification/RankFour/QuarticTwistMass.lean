@@ -37,7 +37,6 @@ theorem quartic_twist_mass (e : Fin 4 ≃ SimpleClass C)
   let U := reciprocalSquareMoment (tensorCasimirPolynomial (ordinaryTensor e))
   let V := reciprocalSquareMoment (tensorCasimirPolynomial (signedTensor sd e))
   obtain ⟨τ,_,distinct,ordinary,signed,_⟩ := quartic_casimir_spectra sd e degree ns
-  obtain ⟨a,ha⟩ := quartic_twist_atoms sd e τ distinct
   have dn : D ≠ 0 := by dsimp only [D]; exact_mod_cast (fusionGlobalFPDim_pos (C := C)).ne'
   have en : E ≠ 0 := by
     intro h
@@ -61,27 +60,11 @@ theorem quartic_twist_mass (e : Fin 4 ≃ SimpleClass C)
     apply scaled E V _ (fixed _)
     rw [show V = _ from congrArg reciprocalSquareMoment signed,
       reciprocalSquareMoment_roots _ (fun i => (_root_.map_ne_zero _).mpr en)]
-  let W b := (σ (centerWeight p b)).re
-  let Z b := σ (twistScalar ℂ r b)
-  have hw (t s i) : W (a (t,s,i)) = (σ ((2*τ i (if s then E else D))⁻¹^2)).re :=
-    congrArg (fun y : ℂ => (σ y).re) (ha t s i).1
-  have hz (t s i) : Z (a (t,s,i)) = if t && s then -1 else 1 := by
-    change σ _ = _
-    rw [(ha t s i).2]
-    split <;> simp
-  have subset (z : ℂ) :
-      (∑ j, if Z (a j) = z then W (a j) else 0) ≤ ∑ b, if Z b = z then W b else 0 := by
-    have h := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ (Finset.univ.map a))
-      (f := fun b => if Z b=z then W b else 0) (fun b _ _ => by
-        split <;> first | exact (centerMeasure_properties p (coverPivotal_spherical sd)).2.1 σ b |>.1 | exact le_rfl)
-    simpa only [Finset.sum_map] using h
-  have plus := subset 1
-  have minus := subset (-1)
-  simp only [Fintype.sum_prod_type,Fintype.sum_bool,hz,hw,Bool.true_and,Bool.false_and,
-    Bool.false_eq_true,ite_false,ite_true] at plus minus
-  norm_num at plus minus usum vsum
+  obtain ⟨plus,minus⟩ := perron_twist_mass sd τ distinct σ
+  change 2*(∑ i, (σ ((2*τ i D)⁻¹^2)).re)+(∑ i, (σ ((2*τ i E)⁻¹^2)).re) ≤ _ at plus
+  change (∑ i, (σ ((2*τ i E)⁻¹^2)).re) ≤ _ at minus
   rw [usum,vsum] at plus
   rw [vsum] at minus
-  constructor <;> change _ ≤ ∑ b, if Z b = _ then W b else 0 <;> linarith
+  exact ⟨by linarith only [plus],minus⟩
 
 end CatLib.RankFour

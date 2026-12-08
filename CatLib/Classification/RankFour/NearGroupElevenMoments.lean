@@ -2,7 +2,7 @@ module
 
 public import CatLib.NumberTheory.ShortFejerBounds
 
-/-! # RankFour compatibility exports -/
+/-! # Eleven-moment atom bound used by the near-group case -/
 
 @[expose] public section
 namespace CatLib.RankFour

@@ -2,7 +2,7 @@ module
 
 public import CatLib.NumberTheory.PeriodicTwistMoments
 
-/-! # RankFour compatibility exports -/
+/-! # The periodic twist-mass bound in the quartic branch -/
 
 @[expose] public section
 namespace CatLib.RankFour

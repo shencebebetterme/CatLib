@@ -2,7 +2,7 @@ module
 
 public import CatLib.NumberTheory.ShortFejerBounds
 
-/-! # RankFour compatibility exports -/
+/-! # The six-moment Fejér bound for the cubic branch -/
 
 @[expose] public section
 namespace CatLib.RankFour

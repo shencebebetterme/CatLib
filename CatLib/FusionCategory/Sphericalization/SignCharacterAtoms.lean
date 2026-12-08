@@ -1,5 +1,7 @@
 module
 
+public import CatLib.FusionCategory.Center.InducedPartialCharacters
+
 public import CatLib.FusionCategory.Sphericalization.SignTranslateTwist
 public import CatLib.FusionCategory.Center.InducedUnitCharacters
 public import CatLib.FusionCategory.Center.TwistMeasure
@@ -18,14 +20,12 @@ variable {C : Type*} [Category* C] [FusionCategory ℂ C] (sd : SelfDualSimples 
     [Fintype (SimpleClass (Cover sd))] [IsFusionCategory ℂ (Center (Cover sd))]
     [Fintype (SimpleClass (Center (Cover sd)))]
 
-/-- For a full character table the constituents and their sign translates
+/-- For any injective family of characters the constituents and their sign translates
 are distinct. Both copies have weight `1/f²`. Their twists are respectively
 one and the value of the character at the negative unit. -/
-theorem characterTwistAtoms {ι : Type*} [Fintype ι]
+theorem partialCharacterTwistAtoms {ι : Type*}
     (χ : ι → GrothendieckRing (Cover sd) →+* ℂ)
-    (card : Fintype.card ι = Fintype.card (SimpleClass (Cover sd)))
-    (sep : ∀ i j, i ≠ j → ∃ l : SimpleClass (Cover sd),
-      χ i (GrothendieckRing.of l.rep) ≠ χ j (GrothendieckRing.of l.rep)) :
+    (injective : Function.Injective χ) :
     let p := coverPivotal sd
     let r := ribbonCenterOfSpherical ℂ p (coverPivotal_spherical sd)
     ∃ a : Bool × ι ↪ SimpleClass (Center (Cover sd)), ∀ t i,
@@ -39,8 +39,8 @@ theorem characterTwistAtoms {ι : Type*} [Fintype ι]
     congrArg (χ i) (GrothendieckRing.of_iso (cover_selfDual sd j.rep).some.symm)
   have pos (i) := (InducedUnit.codegree_positive (χ i) (dual i)).1
   have nz (i) : codegree (χ i) ≠ 0 := fun h => by simpa [h] using pos i
-  obtain ⟨b,hb⟩ := InducedUnit.constituents_with_transfer_of_characters p (coverPivotal_spherical sd)
-    (coverFusionMultiplicity_comm sd) χ card dual sep nz
+  obtain ⟨b,hb⟩ := InducedUnit.constituents_with_transfer_of_selfDual_characters p
+    (coverPivotal_spherical sd) (fun i => cover_selfDual sd i.rep) χ injective
   let q := tensorSimplePerm (centralSign sd) (centralSign_square sd)
   let a (w : Bool × ι) := if w.1 then q (b w.2).1 else (b w.2).1
   have origin (i) : pivotalDimension ℂ p (b i).1.rep.1 = D / codegree (χ i) := (hb i).1
@@ -73,5 +73,26 @@ theorem characterTwistAtoms {ι : Type*} [Fintype ι]
     rw [← weight]
     unfold centerWeight
     rw [centralSignPerm_dimension, neg_div, neg_sq]
+
+-- Retain the original argument names for existing callers.
+set_option linter.unusedVariables false in
+/-- For a full character table the constituents and their sign translates
+are distinct. Both copies have weight `1/f²`. Their twists are respectively
+one and the value of the character at the negative unit. -/
+theorem characterTwistAtoms {ι : Type*} [Fintype ι]
+    (χ : ι → GrothendieckRing (Cover sd) →+* ℂ)
+    (card : Fintype.card ι = Fintype.card (SimpleClass (Cover sd)))
+    (sep : ∀ i j, i ≠ j → ∃ l : SimpleClass (Cover sd),
+      χ i (GrothendieckRing.of l.rep) ≠ χ j (GrothendieckRing.of l.rep)) :
+    let p := coverPivotal sd
+    let r := ribbonCenterOfSpherical ℂ p (coverPivotal_spherical sd)
+    ∃ a : Bool × ι ↪ SimpleClass (Center (Cover sd)), ∀ t i,
+      centerWeight p (a (t,i)) = (codegree (χ i))⁻¹ ^ 2 ∧
+      twistScalar ℂ r (a (t,i)) = if t then χ i (GrothendieckRing.of (signObject sd)) else 1 := by
+  apply partialCharacterTwistAtoms sd χ
+  intro i j eq
+  by_contra ne
+  obtain ⟨l,diff⟩ := sep i j ne
+  exact diff (DFunLike.congr_fun eq _)
 
 end CatLib.SelfDualSphericalization
