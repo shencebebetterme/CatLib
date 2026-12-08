@@ -3,7 +3,7 @@ module
 public import CatLib.FusionCategory.Center.InducedPartialCharacters
 public import CatLib.FusionCategory.Grothendieck.TableCharacter
 public import CatLib.FusionCategory.Indicators.SquaredTwistMeasure
-public import CatLib.TensorCategory.Classification
+public import CatLib.FusionCategory.Indicators.CubicMultiplicity
 public import CatLib.FusionCategory.Sphericalization.SelfDual
 
 /-! # The third invariant multiplicity and the codegree mass of twist one -/
@@ -18,18 +18,6 @@ set_option backward.isDefEq.respectTransparency false
 attribute [local instance] centerRigid
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
   [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
-
-omit [Fintype (SimpleClass C)] [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))] in
-/-- The cubic invariant tensors of a self-dual simple count its diagonal fusion coefficient. -/
-theorem finrank_triple_of_selfDual (i : SimpleClass C) (s : i.rep ≅ (i.repᘁ : C)) :
-    Module.finrank ℂ (𝟙_ C ⟶ tensorPowerObject (i.repᘁ : C) 3)=
-      fusionMultiplicity ℂ i.rep i.rep i.rep := by
-  let X := i.rep
-  let A : tensorPowerObject (Xᘁ : C) 3 ≅ X ⊗ (X ⊗ X) :=
-    s.symm ⊗ᵢ (s.symm ⊗ᵢ ((ρ_ (Xᘁ)) ≪≫ s.symm))
-  exact ((Linear.homCongr ℂ (Iso.refl (𝟙_ C)) A) ≪≫ₗ
-    (tensorLeftHomLinearEquiv ℂ (𝟙_ C) X (Xᘁ) (X ⊗ X)).symm ≪≫ₗ
-    Linear.homCongr ℂ ((ρ_ (Xᘁ)) ≪≫ s.symm) (Iso.refl (X ⊗ X))).finrank_eq
 
 /-- A rank-independent lower bound for the weight of twist one. Central induction
 contributes the square reciprocal codegree of every member of a character family. -/

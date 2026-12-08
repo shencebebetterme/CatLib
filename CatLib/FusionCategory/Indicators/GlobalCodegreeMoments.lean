@@ -3,6 +3,7 @@ module
 public import CatLib.FusionCategory.Center.CharacterConstituents
 public import CatLib.FusionCategory.Center.CodegreeFirstMoment
 public import CatLib.FusionCategory.Indicators.ShortMomentBounds
+public import CatLib.FusionCategory.Indicators.CubicMultiplicity
 public import CatLib.FusionCategory.Sphericalization.PerronConjugate
 public import CatLib.FusionCategory.Center.InducedCharactersExist
 public import CatLib.FusionRing.CharacterColumns
@@ -71,22 +72,6 @@ theorem reciprocal_square_first_moment {ι : Type*} [Fintype ι] (p : PivotalStr
       χ i (GrothendieckRing.of l.rep) ≠ χ j (GrothendieckRing.of l.rep)) :
     2*(∑ i, ((dualCodegree (χ i)).re)⁻¹^2) ≤ 1+1/D := by
   linarith only [distinct_codegrees_twist_mass p hs σ χ sep,twistOne_first_moment p hs σ global]
-
-omit [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
-    [Fintype (SimpleClass C)] in
-/-- The invariant cubic tensor multiplicity is the fusion coefficient of the dual
-in the tensor square, including when the simple is not self-dual. -/
-theorem finrank_triple_eq_dual_coefficient (p : PivotalStructure C) (X : C) [Simple X] :
-    Module.finrank ℂ (𝟙_ C ⟶ tensorPowerObject (Xᘁ : C) 3) =
-      fusionMultiplicity ℂ X X (Xᘁ : C) := by
-  let := simple_rightDual ℂ X
-  let e : tensorPowerObject (Xᘁ : C) 3 ≅ (Xᘁ : C) ⊗ ((Xᘁ : C) ⊗ (Xᘁ : C)) :=
-    Iso.refl _ ⊗ᵢ (Iso.refl _ ⊗ᵢ (ρ_ _))
-  let a := tensorLeftHomLinearEquiv ℂ (𝟙_ C) (Xᘁ : C) ((Xᘁ)ᘁ : C) ((Xᘁ : C) ⊗ (Xᘁ : C))
-  let b := tensorRightHomLinearEquiv ℂ (((Xᘁ)ᘁ : C) ⊗ 𝟙_ C) X (Xᘁ : C) (Xᘁ : C)
-  exact ((Linear.homCongr ℂ (Iso.refl _) e ≪≫ₗ a.symm ≪≫ₗ b.symm ≪≫ₗ
-    Linear.homCongr ℂ (((ρ_ _) ≪≫ (p.iso.app X).symm) ⊗ᵢ Iso.refl X) (Iso.refl _)).finrank_eq).trans
-    (simple_hom_finrank_swap ℂ (Xᘁ : C) (X ⊗ X)).symm
 
 /-- At a positive embedding of the spherical dimensions the global short-moment
 bounds apply to every family of distinct formal codegrees. The nonunit sums
