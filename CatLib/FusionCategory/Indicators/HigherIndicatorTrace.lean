@@ -57,17 +57,16 @@ theorem induction_inverseTwist_power_family (p : PivotalStructure C) (t : Braidi
     rw [power, Center.comp_f, ← Category.assoc, induction_inverseTwist_family k p t ht, ih]
     rfl
 
-/-- Closing the unit coefficient of the inverse (n+1)-st twist reduces
-to the unit-supported family on (V*) raised to the (n+1)-st power. -/
-theorem inverseTwist_power_unitCut (p : PivotalStructure C) (t : BraidingTwist (Center C))
-    (ht : CenterTwistInducedBy p t) (V : C) (n : ℕ) :
+/-- Closing an arbitrary input coefficient against an inverse twist power
+evaluates its universal family on the corresponding tensor power of V*. -/
+theorem inverseTwist_power_coefficient (p : PivotalStructure C) (t : BraidingTwist (Center C))
+    (ht : CenterTwistInducedBy p t) (V : C) (s : V ⟶ inductionEnd V) (n : ℕ) :
     let Z := centralInductionObj k V
     let T := (Vᘁ : C)
     let u := (End.of (t.θ.inv.app Z) ^ (n+1)).asHom
-    (leftQuantumTrace ((FusionCenter.endCounitSection k V ≫ u.f ≫ endCounit k V) ≫ p.iso.hom.app V)).asHom =
-      η_ V T ≫ iterateEndRotation p n T ((FusionCenter.unitFamily k V).app (appendTensor T n T)) ≫ ε_ V T := by
+    (leftQuantumTrace ((s ≫ u.f ≫ endCounit k V) ≫ p.iso.hom.app V)).asHom =
+      η_ V T ≫ iterateEndRotation p n T ((inductionEndEquiv k V V s).app (appendTensor T n T)) ≫ ε_ V T := by
   intro Z T u
-  let s := FusionCenter.endCounitSection k V
   let a := (End.of (t.θ.inv.app Z) ^ n).asHom
   have power : u = a ≫ t.θ.inv.app Z := by dsimp only [u]; rw [pow_succ']; rfl
   have h : (t.θ.inv.app Z).f ≫ p.iso.hom.app Z.1 = centerDrinfeld Z := by
@@ -80,6 +79,17 @@ theorem inverseTwist_power_unitCut (p : PivotalStructure C) (t : BraidingTwist (
       h, Category.assoc]
   change (leftQuantumTrace ((s ≫ u.f ≫ endCounit k V) ≫ p.iso.hom.app V)).asHom = _
   rw [eq, endCounit_trace_block, induction_inverseTwist_power_family k p t ht s n]
-  simp only [s, T, FusionCenter.endCounitSection, Equiv.apply_symm_apply]
+
+/-- Closing the unit coefficient of the inverse (n+1)-st twist reduces
+to the unit-supported family on (V*) raised to the (n+1)-st power. -/
+theorem inverseTwist_power_unitCut (p : PivotalStructure C) (t : BraidingTwist (Center C))
+    (ht : CenterTwistInducedBy p t) (V : C) (n : ℕ) :
+    let Z := centralInductionObj k V
+    let T := (Vᘁ : C)
+    let u := (End.of (t.θ.inv.app Z) ^ (n+1)).asHom
+    (leftQuantumTrace ((FusionCenter.endCounitSection k V ≫ u.f ≫ endCounit k V) ≫ p.iso.hom.app V)).asHom =
+      η_ V T ≫ iterateEndRotation p n T ((FusionCenter.unitFamily k V).app (appendTensor T n T)) ≫ ε_ V T := by
+  simpa only [FusionCenter.endCounitSection,Equiv.apply_symm_apply] using
+    inverseTwist_power_coefficient k p t ht V (FusionCenter.endCounitSection k V) n
 
 end CatLib
