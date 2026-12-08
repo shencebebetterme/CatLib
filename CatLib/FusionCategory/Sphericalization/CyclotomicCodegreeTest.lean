@@ -1,6 +1,6 @@
 module
 
-public import CatLib.NumberTheory.CyclotomicIntegerNorm
+public import CatLib.NumberTheory.CyclotomicIntegerCriterion
 public import CatLib.FusionCategory.Sphericalization.AbelianDimensionField
 
 /-! # One cyclotomic integer test for all ratios in the lifted dimension field -/
@@ -23,5 +23,17 @@ theorem exists_cyclotomic_codegree_norm_test :
   let : NeZero n := ⟨pos.ne'⟩
   exact ⟨n,ζ,pos,prim,fun _ hu _ hv => mem_cyclotomicRing_div_iff_norm_integer prim
     (le ((dimensionField C).div_mem hu hv))⟩
+
+/-- The norm-and-abelian-field test holds without any number-theoretic
+hypothesis on Kronecker–Weber for every d-number quotient in the lifted
+dimension field of an actual complex fusion category. -/
+theorem isCyclotomicInteger_div_iff_norm_and_abelian_of_mem {u v : ℂ} (hu : IsDNumber u) (hv : IsDNumber v)
+    (mem : u/v ∈ dimensionField C) :
+    IsCyclotomicInteger (u/v) ↔
+      (∃ k : ℤ, (k : ℚ) = Algebra.norm ℚ (AdjoinSimple.gen ℚ (u/v))) ∧ IsAbelianGalois ℚ ℚ⟮u/v⟯ := by
+  refine ⟨IsCyclotomicInteger.norm_integer_and_abelian,fun ⟨norm,_⟩ => ?_⟩
+  obtain ⟨n,ζ,pos,prim,le⟩ := dimensionField_cyclotomic C
+  exact (isCyclotomicInteger_div_iff_norm_and_cyclotomic_field hu hv).mpr
+    ⟨norm,n,ζ,pos,prim,adjoin_le_iff.mpr (Set.singleton_subset_iff.mpr (le mem))⟩
 
 end CatLib.IntrinsicSphericalization
