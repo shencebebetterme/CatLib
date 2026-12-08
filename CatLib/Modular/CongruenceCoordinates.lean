@@ -36,6 +36,18 @@ private theorem upper_coord_pow (n : ℕ) (w : V) (j : L) :
   | succ n ih =>
     rw [pow_succ',LinearIsometryEquiv.coe_mul,Function.comp_apply,M.upper_coord,ih,pow_succ',mul_assoc]
 
+include M in
+/-- The level of a congruence representation is a common period of every
+upper-generator eigenvalue in the simple basis. -/
+theorem CongruenceMatrices.upper_pow_level (j : L) : θ j^N=1 := by
+  classical
+  have h := upper_coord_pow M N (basisVector j) j
+  have zero : upper (0 : ZMod N)=1 := by
+    apply Subtype.ext
+    change !![1,0;0,1]=(1 : Matrix (Fin 2) (Fin 2) (ZMod N))
+    ext i k; fin_cases i <;> fin_cases k <;> rfl
+  simpa [ZMod.natCast_self,zero,basisVector] using h.symm
+
 private theorem projected_coordinate (k : ℕ) (w : V) (j : L) (fixed : θ j ^ k = 1) :
     unipotentProjection M.action k w j = w j := by
   have term (t : R) : M.action (upper ((k:R)*t)) w j = w j := by

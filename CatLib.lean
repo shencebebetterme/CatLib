@@ -34,6 +34,7 @@ public import CatLib.FusionCategory.Grothendieck.MultifusionRing
 public import CatLib.FusionCategory.Grothendieck.NearGroup
 public import CatLib.FusionCategory.Grothendieck.TableRealization
 public import CatLib.FusionCategory.Indicators.HigherIndicator
+public import CatLib.FusionCategory.Indicators.TwistLevelField
 public import CatLib.FusionCategory.Indicators.PolynomialInduction
 public import CatLib.FusionCategory.Indicators.FourthIndicatorBound
 public import CatLib.FusionCategory.Indicators.InvertibleIndicator
@@ -53,6 +54,7 @@ public import CatLib.FusionRing.Table.Subrings
 
 -- Intrinsic global dimensions and sphericality obstructions
 public import CatLib.FusionCategory.Sphericalization.DimensionPairSearch
+public import CatLib.FusionCategory.Sphericalization.CenterCyclotomicAction
 
 -- Hopf algebras and quantum groups
 public import CatLib.HopfAlgebra.AntipodeComultiplication
