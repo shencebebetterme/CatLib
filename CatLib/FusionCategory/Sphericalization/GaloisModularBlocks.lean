@@ -28,7 +28,7 @@ def negativeCentralInvolution : NegativeCentralInvolution (coverPivotal sd) :=
   ⟨centralSign sd,centralSign_square sd,signObject_dimension sd,centralSign_twist sd⟩
 
 omit [IsFusionCategory ℂ (Center (Cover sd))] [Fintype (SimpleClass (Center (Cover sd)))] in
-private theorem dualCodegree_eq_codegree (χ : GrothendieckRing (Cover sd) →+* ℂ) :
+theorem dualCodegree_eq_codegree (χ : GrothendieckRing (Cover sd) →+* ℂ) :
     dualCodegree χ = codegree χ := by
   have dual (i : SimpleClass (Cover sd)) :
       χ (GrothendieckRing.of (i.repᘁ : Cover sd)) = χ (GrothendieckRing.of i.rep) :=

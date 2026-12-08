@@ -21,6 +21,22 @@ set_option backward.isDefEq.respectTransparency false
 
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
 
+section
+variable (C)
+
+/-- The ring homomorphism induced by forgetting the lift. -/
+def forgetGrothendieckRing : GrothendieckRing (Cover C) →+* GrothendieckRing C := by
+  let F := SphericalCover.forget (SphericalCover.fourthSquare (comparison (C := C)))
+  obtain ⟨hl,hc⟩ := forgetExact C
+  exact ModularDimension.pullCharacter F (RingHom.id _)
+
+@[simp] theorem forgetGrothendieckRing_of (A : Cover C) :
+    forgetGrothendieckRing C (GrothendieckRing.of A) = GrothendieckRing.of A.obj := by
+  unfold forgetGrothendieckRing
+  exact GrothendieckRing.lift_of ..
+
+end
+
 /-- The dual trace pairing doubles for a row with fixed sector signs on the two lifts. -/
 theorem characterCodegree_of_sectorValues [Fintype (SimpleClass (Cover C))]
     (ρ : GrothendieckRing (Cover C) →+* ℂ) (d : SimpleClass C → ℂ)
@@ -42,13 +58,11 @@ theorem characterCodegree_of_sectorValues [Fintype (SimpleClass (Cover C))]
 
 /-- Pullback of an ordinary character leaves its simple values unchanged
 on both lifts, and doubles its formal codegree. -/
-theorem ordinaryCodegree_lift [Fintype (SimpleClass (Cover C))] (χ : GrothendieckRing C →+* ℂ) :
-    ∃ ρ : GrothendieckRing (Cover C) →+* ℂ, dualCodegree ρ = 2 * dualCodegree χ := by
-  let F := SphericalCover.forget (SphericalCover.fourthSquare (comparison (C := C)))
-  obtain ⟨hl,hc⟩ := forgetExact C
-  let ρ := ModularDimension.pullCharacter F χ
+theorem ordinaryCodegree_pullback [Fintype (SimpleClass (Cover C))] (χ : GrothendieckRing C →+* ℂ) :
+    dualCodegree (χ.comp (forgetGrothendieckRing C)) = 2 * dualCodegree χ := by
+  let ρ := χ.comp (forgetGrothendieckRing C)
   have val (X : Cover C) : ρ (GrothendieckRing.of X) = χ (GrothendieckRing.of X.obj) :=
-    GrothendieckRing.lift_of ..
+    congrArg χ (forgetGrothendieckRing_of C X)
   let d (i : SimpleClass C) := χ (GrothendieckRing.of i.rep)
   have row (b : Bool) (i : SimpleClass C) : ρ (GrothendieckRing.of (signedObject C b i)) = 1*d i := by
     rw [val,one_mul]
@@ -56,7 +70,12 @@ theorem ordinaryCodegree_lift [Fintype (SimpleClass (Cover C))] (χ : Grothendie
   have dual (i : SimpleClass C) : d (fusionDualClass ℂ i) = χ (GrothendieckRing.of (i.repᘁ : C)) := by
     let g : (fusionDualClass ℂ i).rep ≅ (i.repᘁ : C) := @SimpleClass.repOfIso _ _ _ _ (simple_rightDual ℂ _)
     exact congrArg χ (GrothendieckRing.of_iso g)
-  exact ⟨ρ, (characterCodegree_of_sectorValues ρ d (fun _ => 1) (by simp) row).trans (by simp only [dual,dualCodegree,d])⟩
+  exact (characterCodegree_of_sectorValues ρ d (fun _ => 1) (by simp) row).trans (by simp only [dual,dualCodegree,d])
+
+/-- Every ordinary character lifts with twice its formal codegree. -/
+theorem ordinaryCodegree_lift [Fintype (SimpleClass (Cover C))] (χ : GrothendieckRing C →+* ℂ) :
+    ∃ ρ : GrothendieckRing (Cover C) →+* ℂ, dualCodegree ρ = 2 * dualCodegree χ :=
+  ⟨_,ordinaryCodegree_pullback χ⟩
 
 /-- A signed character lifts with the prescribed sign on each summand. -/
 theorem signedCodegree_lift [Fintype (SimpleClass (Cover C))] (d : SimpleClass C → ℂ)

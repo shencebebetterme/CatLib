@@ -18,16 +18,13 @@ variable (C : Type*) [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass 
 /-- The negative lift of the unit in the intrinsic spherical cover. -/
 def signClass : GrothendieckRing (Cover C) := GrothendieckRing.of (opposite C (𝟙_ (Cover C)))
 
-/-- The ring homomorphism induced by forgetting the lift. -/
-def forgetGrothendieckRing : GrothendieckRing (Cover C) →+* GrothendieckRing C := by
-  let F := SphericalCover.forget (SphericalCover.fourthSquare (comparison (C := C)))
-  obtain ⟨hl,hc⟩ := forgetExact C
-  exact ModularDimension.pullCharacter F (RingHom.id _)
-
-@[simp] theorem forgetGrothendieckRing_of (A : Cover C) :
-    forgetGrothendieckRing C (GrothendieckRing.of A) = GrothendieckRing.of A.obj := by
-  unfold forgetGrothendieckRing
-  exact GrothendieckRing.lift_of ..
+/-- Every downstairs class lifts to an integral linear combination of positive lifts. -/
+theorem forgetGrothendieckRing_surjective : Function.Surjective (forgetGrothendieckRing C) := by
+  intro x
+  let B := simpleBasis (C:=C) ℂ
+  refine ⟨∑ i, B.repr x i • GrothendieckRing.of (positive C i),?_⟩
+  simpa only [map_sum,map_zsmul,forgetGrothendieckRing_of,B,simpleBasis_apply,positive] using
+    (show ∑ i, B.repr x i • B i = x from B.sum_repr x)
 
 /-- An isomorphism of lifts also identifies their negatives. -/
 def oppositeIso {A B : Cover C} (e : A ≅ B) : opposite C A ≅ opposite C B :=

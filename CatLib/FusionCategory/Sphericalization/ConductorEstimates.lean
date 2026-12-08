@@ -2,7 +2,7 @@ module
 
 public import CatLib.FusionCategory.Sphericalization.GaloisModularBlocks
 public import Mathlib.Algebra.Algebra.Hom.Rat
-public import CatLib.Modular.SignedFourierBounds
+public import CatLib.FusionCategory.Center.SignedConductorBounds
 public import CatLib.FusionCategory.Sphericalization.DimensionField
 
 /-! # The two conductor estimates on the ordinary and signed characters
@@ -87,58 +87,8 @@ theorem ordinary_signed_conductor_bounds {N : ℕ} [NeZero N]
     let Fminus := ∑ i : I, wt (.inr i)
     Fminus + 2 * Fplus ≤ 4 * Fintype.card G / ξ.conductor ∧
       Fminus ≤ Fintype.card G * ((ξ.conductor.gcd 4 : ℝ) / ξ.conductor) := by
-  classical
-  intro wt plus minus
-  let J := tensorSimplePerm (centralSign sd) (centralSign_square sd)
-  let S (b w : L) := (r).sMatrix ℂ b w / D
-  obtain ⟨B,A,ib,ia,rows,tB,tA,block⟩ := exists_galois_sign_blocks sd σ distinct χ inj
-  let BB : Bool × G ↪ L := ⟨signLabel sd fun g => (B g).1,ib⟩
-  let AA : Bool × (O ⊕ I) ↪ L := ⟨signLabel sd fun i => (A i).1,ia⟩
-  have move (u : (ZMod N)ˣ) : ∃ π : Equiv.Perm G, (∀ g, η g = ξ u * η (π g)) ∧
-      ∀ b g, Q.matrices.action (diagonal u⁻¹) (basisVector (BB (b,g))) = basisVector (BB (b,π g)) := by
-    obtain ⟨π,weight,perm⟩ := orbit u
-    refine ⟨π,weight,fun b g => ?_⟩
-    apply (Q.matrices.action (inversion (ZMod N))).injective
-    ext W
-    rw [Q.diagonal_action,Q.matrices.inversion_coord]
-    cases b
-    · change Q.conjugation u (S (B g).1 W) = S (B (π g)).1 W
-      exact (congrArg (Q.conjugation u) (rows g W).1).trans ((perm g W).trans (rows (π g) W).1.symm)
-    · change Q.conjugation u (S (J (B g).1) W) = S (J (B (π g)).1) W
-      dsimp only [S,J]
-      rw [(rows g W).2.2,(rows (π g) W).2.2]
-      rcases (rows g W).2.1 with eq|eq <;> rw [eq] <;> simpa [neg_div] using
-        (show Q.conjugation u (σ g (pivotalDimension ℂ p W.rep.1 / D)) =
-            σ (π g) (pivotalDimension ℂ p W.rep.1 / D) from perm g W)
-  let f g i := (σ g (codegree (χ i)))⁻¹
-  let z i := ∑ g, η g * f g i
-  have weights i : wt i = 4 * ‖z i‖^2 := by
-    have eq : (∑ g, η g * (σ g (codegree (χ i) / 2))⁻¹) = (2:ℂ) * z i := by
-      rw [show (2:ℂ) * z i = ∑ g, 2 * (η g * f g i) from Finset.mul_sum ..]
-      apply Finset.sum_congr rfl
-      intro g _
-      simp [f,div_eq_mul_inv,mul_comm,mul_left_comm,map_ofNat]
-    change ‖_‖^2 = _
-    rw [eq,norm_mul,mul_pow]
-    norm_num
-  have bounds := Q.matrices.signed_fourier_bounds BB AA
-    (fun g => by
-      change (twistScalar ℂ r (B g).1)⁻¹=1 ∧ (twistScalar ℂ r (J (B g).1))⁻¹^2=1
-      dsimp only [J]; rw [(tB g).1,(tB g).2]; norm_num)
-    (fun i => by change (twistScalar ℂ r (A i).1)⁻¹=1; simp [(tA i).1])
-    (fun o => by change (twistScalar ℂ r (J (A (.inl o)).1))⁻¹=1; dsimp only [J]; simp [(tA _).2,ordinary])
-    (fun i => by change (twistScalar ℂ r (J (A (.inr i)).1))⁻¹^2=1; dsimp only [J]; rw [(tA _).2,signed]; norm_num)
-    f (fun g i => ⟨(block g i).1,(block g i).2.1⟩)
-    (fun g i => by
-      obtain ⟨_,_,h10,h11⟩ := block g (.inr i)
-      change S (J (B g).1) (A (.inr i)).1= -f g (.inr i) ∧ S (J (B g).1) (J (A (.inr i)).1)=f g (.inr i)
-      dsimp only [S,J]; rw [h10,h11,signed]; simp [f])
-    ξ η unit move
-  change (∑ i,wt (.inr i))+2*(∑ o,wt (.inl o))≤_ ∧ (∑ i,wt (.inr i))≤_
-  change (∑ i,‖z (.inr i)‖^2)+2*(∑ o,‖z (.inl o)‖^2)≤_ ∧ 4*(∑ i,‖z (.inr i)‖^2)≤_ at bounds
-  simp only [weights,←Finset.mul_sum]
-  constructor
-  · rw [mul_div_assoc]; linarith only [bounds.1]
-  · exact bounds.2
+  simpa only [dualCodegree_eq_codegree sd] using NegativeCentralInvolution.ordinary_signed_conductor_bounds
+    (coverPivotal_spherical sd) (negativeCentralInvolution sd) Q.matrices Q.conjugation
+    Q.diagonal_action σ distinct χ inj ordinary signed ξ η unit orbit
 
 end CatLib.SelfDualSphericalization

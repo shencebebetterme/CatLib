@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Center.ModularDescent
+public import CatLib.Modular.CongruenceGeneratorTest
 public import CatLib.Modular.CongruenceLevelTwo
 
 /-! # Translation periods and congruence levels of the center representation -/
@@ -39,6 +40,14 @@ theorem center_level_dvd_of_gamma_le_ker {m : ℕ} (kernel : CongruenceSubgroup.
   apply (center_translation_mem_ker_iff p hs r ht m).mp
   apply kernel
   simpa using CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (m : ℤ) (m : ℤ) (dvd_refl _)
+
+/-- At twist level one the whole modular group acts trivially. -/
+theorem centerCongruenceKernel_of_level_one (level : N = 1) : CenterCongruenceKernel p hs r ht := by
+  change CongruenceSubgroup.Gamma N ≤ (ρ).ker
+  rw [level]
+  apply gamma_one_le_ker_of_translation
+  have t := (center_translation_mem_ker_iff p hs r ht 1).mpr (by rw [level])
+  simpa only [MonoidHom.mem_ker,pow_one] using t
 
 /-- At twist level two the full principal congruence inclusion follows
 from the presentation of SL₂(ℤ) and the categorical translation period. -/
