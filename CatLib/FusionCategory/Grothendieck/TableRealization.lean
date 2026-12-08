@@ -47,4 +47,27 @@ set_option backward.isDefEq.respectTransparency false in
     (e : Fin n ≃ SimpleClass C) (ht : categoryTable k e = t) :
     (Realization.ofTable k h C e ht).identification.indices = e := rfl
 
+/-- The numbering carried by a realization recovers its multiplication table entry by entry. -/
+theorem Realization.categoryTable_indices {K : Type*} [Field K] [IsAlgClosed K]
+    {n : ℕ} {t : FusionTable n} {u d} {h : t.Laws u d} (Q : Realization K h)
+    [Fintype (SimpleClass Q.C)] : categoryTable K Q.identification.indices = t := by
+  classical
+  let e := Q.identification.indices
+  let hc := categoryTable_laws K e
+  let f := Q.identification.ringEquiv.trans (categoryTableRingEquiv K e).symm
+  have basis (i : Fin n) : f (h.basis i) = hc.basis i := by
+    apply (categoryTableRingEquiv K e).injective
+    rw [show categoryTableRingEquiv K e (f (h.basis i)) = Q.identification.ringEquiv (h.basis i)
+      from (categoryTableRingEquiv K e).apply_symm_apply _]
+    exact (Q.identification.on_basis i).trans (categoryTableRingEquiv_basis K e i).symm
+  funext i j k
+  have mul := congrArg f (h.basis_mul i j)
+  simp only [map_mul, map_sum, map_zsmul, basis] at mul
+  rw [hc.basis_mul] at mul
+  have coeff := congrArg (fun z => hc.basis.repr z k) mul
+  simp only [map_sum, map_smul, Module.Basis.repr_self, Finset.sum_apply', Finsupp.smul_apply,
+    Finsupp.single_apply, smul_ite, smul_zero, zsmul_one, Int.cast_id, Finset.sum_ite_eq',
+    Finset.mem_univ, ite_true] at coeff
+  exact_mod_cast coeff
+
 end CatLib.FusionTable

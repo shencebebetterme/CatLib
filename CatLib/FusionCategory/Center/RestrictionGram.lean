@@ -1,7 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Center.NumberedInductionGram
-public import CatLib.LinearAlgebra.NatGramFactor
+public import CatLib.LinearAlgebra.PrescribedGramRows
 public import CatLib.FusionCategory.Center.Fusion
 public import CatLib.FusionCategory.Grothendieck.TableRealization
 public import CatLib.FusionRing.Table.CodegreeMatrix
@@ -62,12 +62,7 @@ theorem restrictionCoeff_centerUnit (i : Fin n) :
 
 end Category
 
-/-- Any choice of rows of a natural matrix leaves a nonnegative integral Gram
-decomposition of the residual matrix, entry by entry. -/
-theorem gram_eq_sum_rows_add_compl {I J : Type*} [Fintype I] [DecidableEq I]
-    (M : Matrix I J ℕ) (s : Finset I) (i j : J) :
-    (M.transpose * M) i j = (∑ b ∈ s, M b i * M b j) + ∑ b ∈ sᶜ, M b i * M b j :=
-  (Finset.sum_add_sum_compl s (fun b => M b i * M b j)).symm
+
 
 /-- Each entry of a specified induction row is bounded by the square root
 of its column's Gram diagonal. A positive entry in column u also gives a
@@ -81,6 +76,24 @@ theorem gram_row_bounds {I J : Type*} [Fintype I] (M : Matrix I J ℕ)
 
 attribute [local instance] FusionCenter.centerRigid
 variable {n : ℕ} {t : FusionTable n} {u : Fin n} {d : Fin n → Fin n} {h : t.Laws u d}
+
+/-- Any finite list of distinct central simples supplies simultaneous rows of the
+restriction Gram factor, in the numbering carried by the realization. -/
+theorem Realization.prescribedRows_test {K : Type*} [Field K] [IsAlgClosed K] [CharZero K]
+    (Q : Realization K h) {k : ℕ} (b : Fin k ↪ SimpleClass (Center Q.C)) :
+    natGramFactorTestWithRows t.restrictionGram (fun a i =>
+      FusionCenter.restrictionCoeff K (Center.forget Q.C) (Q.identification.indices i) (b a)) = true := by
+  let := Fintype.ofEquiv (Fin n) Q.identification.indices
+  let := fusionCategory_center K Q.C
+  let : Finite (SimpleClass (Center Q.C)) := FiniteAbelianCategory.finite_simples (k := K)
+  let := Fintype.ofFinite (SimpleClass (Center Q.C))
+  let M : Matrix (SimpleClass (Center Q.C)) (Fin n) ℕ := fun a i =>
+    FusionCenter.restrictionCoeff K (Center.forget Q.C) (Q.identification.indices i) a
+  have gram : t.restrictionGram = (Matrix.transpose M) * M :=
+    (congrArg restrictionGram Q.categoryTable_indices).symm.trans
+      (restrictionGram_eq_transpose_mul K Q.identification.indices)
+  exact (congrArg (fun G => natGramFactorTestWithRows G (fun a => M (b a))) gram).trans
+    (natGramFactorTestWithRows_of_gram M b)
 
 /-- A categorification over an algebraically closed field of characteristic zero
 supplies a nonnegative integral Gram factor with a distinguished unit row.
