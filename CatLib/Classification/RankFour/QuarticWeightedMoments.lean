@@ -1,6 +1,7 @@
 module
 
 public import CatLib.Classification.RankFour.QuarticOrbitPolynomial
+public import CatLib.NumberTheory.QuarticFourier
 
 /-! # The two weighted moments of the quartic ratio in §3.5
 
@@ -126,18 +127,7 @@ theorem irreducible_of_transitive_roots (P : Coefficients) (x : Fin 4 → ℂ)
   rw [←eq]
   exact minpoly.irreducible integral
 
-/-- The squared absolute values of the three nontrivial Fourier
-coefficients of a real function on the Klein group or on the cyclic group
-of order four. In the cyclic case the two faithful characters are conjugate. -/
-def fourierSquares (cyclic : Bool) (q : Fin 4 → ℝ) : Fin 3 → ℝ :=
-  let a := q 0; let b := q 1; let c := q 2; let d := q 3
-  if cyclic then ![(a-b+c-d)^2,(a-c)^2+(b-d)^2,(a-c)^2+(b-d)^2]
-  else ![(a-b+c-d)^2,(a+b-c-d)^2,(a-b-c+d)^2]
-
-/-- Unnormalized Parseval in either quartic abelian Galois group. -/
-theorem quartic_parseval (cyclic : Bool) (q : Fin 4 → ℝ) :
-    4*∑ i,(q i)^2=(∑ i,q i)^2+∑ j,fourierSquares cyclic q j := by
-  cases cyclic <;> simp [fourierSquares,Fin.sum_univ_four,Fin.sum_univ_three] <;> ring
+export CatLib.QuarticFourier (fourierSquares quartic_parseval)
 
 /-- The uniform conductor estimate on the three nontrivial Fourier
 coefficients bounds the sum of the squared weights by 5/8. -/

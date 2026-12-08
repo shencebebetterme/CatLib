@@ -188,4 +188,31 @@ theorem quadratic_conductor_arithmetic {m : ℕ} (sf : Squarefree m)
   obtain ⟨u,root,rad⟩ := action σ
   exact ⟨_,restrict_root_action χ.conductor_dvd_level root,by rw [←values];exact rad⟩
 
+/-- The positive fundamental discriminant attached to a squarefree radicand. -/
+def fundamentalDiscriminant (m : ℕ) : ℕ := if m%4=1 then m else 4*m
+
+/-- A real quadratic character cutting out `ℚ(√m)` has conductor equal to
+the fundamental discriminant times an integral square. -/
+theorem conductor_eq_fundamentalDiscriminant_mul_sq {m : ℕ} (sf : Squarefree m)
+    (χ : DirichletCharacter ℂ N) (quad : χ.IsQuadratic) (even : χ.Even)
+    (action : ∀ σ : ℂ ≃ₐ[ℚ] ℂ, ∃ u : (ZMod N)ˣ,
+      σ (stdAddChar (1:ZMod N))=stdAddChar (u:ZMod N) ∧ σ (Real.sqrt m:ℂ)=χ u*(Real.sqrt m:ℂ)) :
+    ∃ k : ℤ,(χ.conductor:ℤ)=fundamentalDiscriminant m * k^2 := by
+  obtain ⟨⟨k,hk⟩,mod4⟩ := quadratic_conductor_arithmetic sf χ quad even action
+  have sqfree : ¬4∣m := fun h => (Nat.squarefree_iff_prime_squarefree.mp sf 2 Nat.prime_two) h
+  unfold fundamentalDiscriminant
+  split_ifs with odd
+  · exact ⟨k,hk⟩
+  · have ke : k%2=0 := by
+      by_contra ne
+      have rem : k%4=1 ∨ k%4=3 := by omega
+      have residues : k^2%4=1 := by
+        rw [pow_two,Int.mul_emod]; rcases rem with h|h <;> rw [h] <;> decide
+      rw [hk,Int.mul_emod,residues,mul_one,Int.emod_emod] at mod4
+      omega
+    refine ⟨k/2,?_⟩
+    rw [hk]; push_cast
+    have eq : k=2*(k/2) := by omega
+    linear_combination (m:ℤ)*(k+2*(k/2))*eq
+
 end CatLib.QuadraticCharacter

@@ -2,7 +2,7 @@ module
 
 public import CatLib.FusionCategory.Sphericalization.GaloisModularBlocks
 public import Mathlib.Algebra.Algebra.Hom.Rat
-public import CatLib.Modular.InverseDiagonal
+public import CatLib.Modular.SignedFourierBounds
 public import CatLib.FusionCategory.Sphericalization.DimensionField
 
 /-! # The two conductor estimates on the ordinary and signed characters
@@ -68,16 +68,6 @@ structure CenterCongruenceAction (N : ℕ) [NeZero N] where
     matrices.action (inversion (ZMod N)) (matrices.action (diagonal u⁻¹) (basisVector b)) w =
       conjugation u ((r).sMatrix ℂ b w / D)
 
-private def ordinaryColumns (O I : Type*) : (O ⊕ I) ⊕ O ↪ Bool × (O ⊕ I) where
-  toFun
-    | .inl i => (false,i)
-    | .inr o => (true,.inl o)
-  inj' := by rintro (i|i) (j|j) eq <;> simp_all
-
-private def signedColumns (O I : Type*) : Bool × I ↪ Bool × (O ⊕ I) where
-  toFun x := (x.1,.inr x.2)
-  inj' := by rintro ⟨i,x⟩ ⟨j,y⟩ eq; simpa using eq
-
 /-- Lemma 3.6. For the character `η` on the dimension-field orbit, lifted
 to the Dirichlet character `ξ`, the ordinary and signed sums obey both
 bounds. The cover codegree divided by two is the quotient codegree. -/
@@ -101,11 +91,9 @@ theorem ordinary_signed_conductor_bounds {N : ℕ} [NeZero N]
   intro wt plus minus
   let J := tensorSimplePerm (centralSign sd) (centralSign_square sd)
   let S (b w : L) := (r).sMatrix ℂ b w / D
-  let θ (b : L) := (twistScalar ℂ r b)⁻¹
   obtain ⟨B,A,ib,ia,rows,tB,tA,block⟩ := exists_galois_sign_blocks sd σ distinct χ inj
   let BB : Bool × G ↪ L := ⟨signLabel sd fun g => (B g).1,ib⟩
   let AA : Bool × (O ⊕ I) ↪ L := ⟨signLabel sd fun i => (A i).1,ia⟩
-  let B0 : G ↪ L := B.trans ⟨Subtype.val,Subtype.val_injective⟩
   have move (u : (ZMod N)ˣ) : ∃ π : Equiv.Perm G, (∀ g, η g = ξ u * η (π g)) ∧
       ∀ b g, Q.matrices.action (diagonal u⁻¹) (basisVector (BB (b,g))) = basisVector (BB (b,π g)) := by
     obtain ⟨π,weight,perm⟩ := orbit u
@@ -133,60 +121,24 @@ theorem ordinary_signed_conductor_bounds {N : ℕ} [NeZero N]
     change ‖_‖^2 = _
     rw [eq,norm_mul,mul_pow]
     norm_num
-  have one := conductor_bound_coordinates_inverse_diagonal Q.matrices ξ 1 B0 ((ordinaryColumns O I).trans AA) η unit
-    (fun g => by change (twistScalar ℂ r (B g).1)⁻¹ ^ 1 = 1; rw [(tB g).1]; norm_num)
-    (fun j => by cases j with
-      | inl i => change (twistScalar ℂ r (A i).1)⁻¹ ^ 1 = 1; simp [(tA i).1]
-      | inr i => change (twistScalar ℂ r (J (A (.inl i)).1))⁻¹ ^ 1 = 1
-                 dsimp only [J]; simp [(tA (.inl i)).2,ordinary])
-    (fun u => by obtain ⟨π,hπ,h⟩ := move u; exact ⟨π,h false,hπ⟩)
-  let a (x : Bool × G) := if x.1 then -η x.2 else η x.2
-  have two := conductor_bound_coordinates_inverse_diagonal Q.matrices ξ 2 BB ((signedColumns O I).trans AA) a
-    (by rintro ⟨b,g⟩; cases b <;> simp [a,unit])
-    (by rintro ⟨b,g⟩; cases b
-        · change θ (B g).1^2=1; dsimp only [θ]; rw [(tB g).1]; norm_num
-        · change θ (J (B g).1)^2=1; dsimp only [θ,J]; rw [(tB g).2]; norm_num)
-    (by rintro ⟨b,i⟩; cases b
-        · change θ (A (.inr i)).1^2=1; dsimp only [θ]; rw [(tA _).1]; norm_num
-        · change θ (J (A (.inr i)).1)^2=1; dsimp only [θ,J]; rw [(tA _).2,signed]; norm_num)
-    (fun u => by
-      obtain ⟨π,hπ,h⟩ := move u
-      refine ⟨Equiv.prodCongr (Equiv.refl _) π,?_,?_⟩
-      · rintro ⟨b,g⟩; exact h b g
-      · rintro ⟨b,g⟩; cases b <;> simp [a,hπ g])
-  have plus0 (i : O ⊕ I) : (∑ g, η g * S (B0 g) (AA (false,i))) = z i := by
-    exact Finset.sum_congr rfl fun g _ => congrArg (η g * ·) (block g i).1
-  have plus1 (i : O ⊕ I) : (∑ g, η g * S (B0 g) (AA (true,i))) = -z i := by
-    change _ = -(∑ g, η g * f g i)
-    rw [← Finset.sum_neg_distrib]
-    exact Finset.sum_congr rfl fun g _ => (congrArg (η g * ·) (block g i).2.1).trans (mul_neg ..)
-  have even (b : Bool) (i : I) : (∑ x, a x * S (BB x) (AA (b,.inr i))) =
-      if b then -(2*z (.inr i)) else 2*z (.inr i) := by
-    rw [Fintype.sum_prod_type,Fintype.sum_bool,← Finset.sum_add_distrib]
-    cases b <;> simp only [Bool.false_eq_true,↓reduceIte]
-    · rw [show (2:ℂ)*z (.inr i) = ∑ g, 2*(η g*f g (.inr i)) from Finset.mul_sum ..]
-      apply Finset.sum_congr rfl
-      intro g _
-      obtain ⟨h00,_,h10,_⟩ := block g (.inr i)
-      change -η g * S (J (B g).1) (A (.inr i)).1 + η g * S (B g).1 (A (.inr i)).1 = _
-      dsimp only [S,J]; rw [h00,h10,signed]; dsimp [f]; ring
-    · rw [show (2:ℂ)*z (.inr i) = ∑ g, 2*(η g*f g (.inr i)) from Finset.mul_sum ..,← Finset.sum_neg_distrib]
-      apply Finset.sum_congr rfl
-      intro g _
-      obtain ⟨_,h01,_,h11⟩ := block g (.inr i)
-      change -η g * S (J (B g).1) (J (A (.inr i)).1) + η g * S (B g).1 (J (A (.inr i)).1) = _
-      dsimp only [S,J]; rw [h01,h11,signed]; dsimp [f]; ring
-  change (∑ j : (O ⊕ I) ⊕ O, ‖∑ g, η g * S (B0 g) (AA (ordinaryColumns O I j))‖^2) ≤ _ at one
-  simp only [Fintype.sum_sum_type,ordinaryColumns,Function.Embedding.coeFn_mk,plus0,plus1,norm_neg,
-    one_pow,Nat.gcd_one_right,Nat.cast_one] at one
-  change (∑ j : Bool × I, ‖∑ x, a x * S (BB x) (AA (j.1,.inr j.2))‖^2) ≤ _ at two
-  simp only [Fintype.sum_prod_type,Fintype.sum_bool,even,Bool.false_eq_true,↓reduceIte,norm_neg,
-    norm_mul,mul_pow,Fintype.card_prod,Fintype.card_bool,Nat.cast_mul,Nat.cast_ofNat] at two
-  norm_num only [RCLike.norm_ofNat] at two
-  change (∑ i, wt (.inr i)) + 2 * (∑ o, wt (.inl o)) ≤ _ ∧ (∑ i, wt (.inr i)) ≤ _
-  simp only [weights,← Finset.mul_sum] at two ⊢
+  have bounds := Q.matrices.signed_fourier_bounds BB AA
+    (fun g => by
+      change (twistScalar ℂ r (B g).1)⁻¹=1 ∧ (twistScalar ℂ r (J (B g).1))⁻¹^2=1
+      dsimp only [J]; rw [(tB g).1,(tB g).2]; norm_num)
+    (fun i => by change (twistScalar ℂ r (A i).1)⁻¹=1; simp [(tA i).1])
+    (fun o => by change (twistScalar ℂ r (J (A (.inl o)).1))⁻¹=1; dsimp only [J]; simp [(tA _).2,ordinary])
+    (fun i => by change (twistScalar ℂ r (J (A (.inr i)).1))⁻¹^2=1; dsimp only [J]; rw [(tA _).2,signed]; norm_num)
+    f (fun g i => ⟨(block g i).1,(block g i).2.1⟩)
+    (fun g i => by
+      obtain ⟨_,_,h10,h11⟩ := block g (.inr i)
+      change S (J (B g).1) (A (.inr i)).1= -f g (.inr i) ∧ S (J (B g).1) (J (A (.inr i)).1)=f g (.inr i)
+      dsimp only [S,J]; rw [h10,h11,signed]; simp [f])
+    ξ η unit move
+  change (∑ i,wt (.inr i))+2*(∑ o,wt (.inl o))≤_ ∧ (∑ i,wt (.inr i))≤_
+  change (∑ i,‖z (.inr i)‖^2)+2*(∑ o,‖z (.inl o)‖^2)≤_ ∧ 4*(∑ i,‖z (.inr i)‖^2)≤_ at bounds
+  simp only [weights,←Finset.mul_sum]
   constructor
-  · rw [div_eq_mul_inv] at one ⊢; linarith only [one]
-  · linarith only [two]
+  · rw [mul_div_assoc]; linarith only [bounds.1]
+  · exact bounds.2
 
 end CatLib.SelfDualSphericalization

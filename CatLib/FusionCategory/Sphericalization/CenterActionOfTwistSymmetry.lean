@@ -1,10 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Sphericalization.CenterCyclotomicAction
-public import CatLib.FusionCategory.Center.RibbonGaloisSymmetry
-public import CatLib.FusionCategory.Center.ModularDescent
-public import CatLib.Modular.CongruenceGaloisCoordinates
-public import CatLib.NumberTheory.CyclotomicProjection
+public import CatLib.FusionCategory.Center.CyclotomicDiagonals
 
 /-! # Constructing the cyclotomic action from squared-twist covariance -/
 
@@ -32,24 +29,8 @@ def CenterCyclotomicAction.ofTwistSymmetry {N : ℕ} [NeZero N]
     (covariance : ∀ (σ : ℂ ≃+* ℂ) (i j : L),
       σ.toRingHom.comp (hopfLinkCharacter r i) = hopfLinkCharacter r j →
       σ (σ (t i)) = t j) : CenterCyclotomicAction sd N := by
-  let ζ := ZMod.stdAddChar (1 : ZMod N)
-  choose σ powσ using fun u : (ZMod N)ˣ => CyclotomicProjection.power_automorphism
-    (NeZero.pos N) (ZMod.val_coe_unit_coprime u).symm
-  have power (u : (ZMod N)ˣ) : σ u ζ=ζ^(u:ZMod N).val :=
-    powσ u _ (stdAddChar_one_primitive N).pow_eq_one
-  refine { matrices := M, conjugation := fun u => (σ u).toRingEquiv, power := power, diagonal_action := ?_ }
-  intro u b w
-  obtain ⟨π,ε,sign,row,characters⟩ := centerHopf_galois_permutation p (coverPivotal_spherical sd) r
-    (centerBraidingTwist_induced p) (σ u).toRingEquiv
-  apply M.diagonal_action_of_signed_galois u (σ u).toRingEquiv (stdAddChar_one_primitive N) (power u)
-    (fun i j => congrArg (· / _) (sMatrix_swap r i j)) π ε (fun i => sq_eq_one_iff.mpr (sign i)) row
-  intro i
-  have equal := covariance (σ u).toRingEquiv i (π i) (characters i)
-  have field := powσ u _ (M.upper_pow_level i)
-  change (σ u).toRingEquiv (σ u (t i)) = t (π i) at equal
-  rw [←equal]
-  change ((σ u) ((σ u) (t i)))⁻¹ = _
-  rw [←map_inv₀,←map_inv₀,field,map_pow,field,←pow_mul,pow_two]
+  let h := centerCyclotomicDiagonals p (coverPivotal_spherical sd) r (centerBraidingTwist_induced p) M covariance
+  exact { matrices := M, conjugation := h.choose, power := h.choose_spec.1, diagonal_action := h.choose_spec.2 }
 
 /-- At the twist level, the two categorical statements on the canonical
 integral representation give the action used in the conductor argument. -/
