@@ -12,29 +12,44 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts centerRigid
-variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]
-  [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory ℂ C] [Fintype (SimpleClass C)]
-  [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
+section
+variable (k : Type*) [Field k] [IsAlgClosed k]
+variable {C : Type*} [Category* C] [Abelian C] [Linear k C] [MonoidalCategory C]
+  [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C] [Fintype (SimpleClass C)]
+  [IsFusionCategory k (Center C)] [Fintype (SimpleClass (Center C))]
 
 /-- The inner product of two columns of the center restriction matrix counts
 intertwiners between left and right multiplication on the simple objects. -/
-theorem induction_gram_tensor (i j : SimpleClass C) :
-    ∑ b : SimpleClass (Center C), restrictionCoeff ℂ (Center.forget C) i b *
-      restrictionCoeff ℂ (Center.forget C) j b =
-    ∑ l : SimpleClass C, Module.finrank ℂ (i.rep ⊗ l.rep ⟶ l.rep ⊗ j.rep) := by
-  rw [adjoint_gram ℂ (inductionAdjunction (C := C) ℂ).2]
+theorem restriction_gram_tensor (i j : SimpleClass C) :
+    ∑ b : SimpleClass (Center C), restrictionCoeff k (Center.forget C) i b *
+      restrictionCoeff k (Center.forget C) j b =
+    ∑ l : SimpleClass C, Module.finrank k (i.rep ⊗ l.rep ⟶ l.rep ⊗ j.rep) := by
+  rw [adjoint_gram k (inductionAdjunction (C := C) k).2]
   let W (l : SimpleClass C) := (l.rep ⊗ j.rep) ⊗ (l.repᘁ : C)
-  let f : (i.rep ⟶ ⨁ W) ≃ₗ[ℂ] ((l : SimpleClass C) → i.rep ⟶ W l) := {
+  let f : (i.rep ⟶ ⨁ W) ≃ₗ[k] ((l : SimpleClass C) → i.rep ⟶ W l) := {
     toFun := fun m l => m ≫ biproduct.π W l
     invFun := biproduct.lift
     left_inv := by intro m; ext; simp
     right_inv := by intro m; funext; simp
     map_add' := by intro a b; funext; simp
     map_smul' := by intro r a; funext; simp }
-  change Module.finrank ℂ (i.rep ⟶ ⨁ W) = _
+  change Module.finrank k (i.rep ⟶ ⨁ W) = _
   rw [f.finrank_eq,Module.finrank_pi_fintype]
   exact Finset.sum_congr rfl fun l _ =>
-    (tensorRightHomLinearEquiv ℂ i.rep l.rep (l.repᘁ) (l.rep ⊗ j.rep)).symm.finrank_eq
+    (tensorRightHomLinearEquiv k i.rep l.rep (l.repᘁ) (l.rep ⊗ j.rep)).symm.finrank_eq
+
+end
+
+variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]
+  [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory ℂ C] [Fintype (SimpleClass C)]
+  [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
+
+/-- The intertwiner formula for the complex central restriction matrix. -/
+theorem induction_gram_tensor (i j : SimpleClass C) :
+    ∑ b : SimpleClass (Center C), restrictionCoeff ℂ (Center.forget C) i b *
+      restrictionCoeff ℂ (Center.forget C) j b =
+    ∑ l : SimpleClass C, Module.finrank ℂ (i.rep ⊗ l.rep ⟶ l.rep ⊗ j.rep) :=
+  restriction_gram_tensor ℂ i j
 
 /-- Induction of an invertible simple has squared multiplicity norm at most
 the rank. Commutativity of the fusion ring is unnecessary for this bound. -/

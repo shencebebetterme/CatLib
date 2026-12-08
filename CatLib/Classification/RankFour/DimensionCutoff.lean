@@ -2,60 +2,18 @@ module
 
 public import CatLib.TensorCategory.Basic
 
-public import CatLib.FusionCategory.Dimension.PositiveCharacter
-public import CatLib.FusionRing.Table.CodegreeMatrix
+public import CatLib.FusionRing.Table.MultiplicityBounds
 public import CatLib.Classification.RankFour.Signs
 
 /-! # Coefficient and Casimir bounds for the rank-four census
 
 Lemma 2.1 and §§10–11 of the rank-four paper use the positive Frobenius–Perron
 character to bound individual multiplicities and the diagonal of the Casimir.
-The row-norm estimate below works in every rank, with arbitrary duality.
+The general row-norm estimate is in the fusion-table dimension bounds.
 -/
 
 @[expose] public section
 noncomputable section
-
-namespace CatLib.FusionTable
-
-variable {n : ℕ} {t : FusionTable n} {u : Fin n} {dual : Fin n → Fin n}
-
-/-- The squared norm of a row of the fusion matrix of i is at most FPdim(i)².
-Use reciprocity to estimate each summand, then sum the character equation. -/
-theorem Laws.fusion_row_norm_le (h : t.Laws u dual) (i j : Fin n) :
-    ∑ k, (t i j k : ℝ)^2 ≤ (t.fpDim i)^2 := by
-  obtain ⟨d, hd⟩ := h.exists_dimensionCharacter
-  have dualEq : d (dual i) = d i := (hd.fpDim_eq _).symm.trans ((h.fpDim_dual i).trans (hd.fpDim_eq _))
-  have bound (k) : (t i j k : ℝ) * d j ≤ d i * d k := by
-    rw [h.reciprocity i j k, ← dualEq, hd.map_mul]
-    exact Finset.single_le_sum (f := fun l => (t (dual i) k l : ℝ) * d l)
-      (fun l _ => mul_nonneg (Nat.cast_nonneg _) (hd.positive l).le) (Finset.mem_univ j)
-  rw [hd.fpDim_eq]
-  apply le_of_mul_le_mul_right _ (hd.positive j)
-  calc
-    (∑ k, (t i j k : ℝ)^2) * d j = ∑ k, (t i j k : ℝ) * ((t i j k : ℝ) * d j) := by
-      simp only [Finset.sum_mul, pow_two, mul_assoc]
-    _ ≤ ∑ k, (t i j k : ℝ) * (d i * d k) :=
-      Finset.sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (bound k) (Nat.cast_nonneg _)
-    _ = d i ^ 2 * d j := by
-      simp_rw [mul_left_comm (t i j _ : ℝ) (d i), ← Finset.mul_sum, ← hd.map_mul]
-      ring
-
-/-- Lemma 2.1. Each tensor multiplicity is at most the FP dimension of its
-left input. The proof applies in every rank. -/
-theorem Laws.coefficient_le_fpDim (h : t.Laws u dual) (i j k : Fin n) :
-    (t i j k : ℝ) ≤ t.fpDim i := by
-  have single := Finset.single_le_sum (f := fun k => (t i j k : ℝ)^2)
-    (fun k _ => sq_nonneg _) (Finset.mem_univ k)
-  have bound := single.trans (h.fusion_row_norm_le i j)
-  nlinarith only [bound, t.fpDim_nonneg i, Nat.cast_nonneg (α := ℝ) (t i j k)]
-
-/-- Diagonal entries of the ordinary Casimir are at most the global FP dimension. -/
-theorem Laws.casimir_diagonal_le (h : t.Laws u dual) (j : Fin n) :
-    ∑ i, ∑ k, (t i j k : ℝ)^2 ≤ t.globalFPDim :=
-  Finset.sum_le_sum fun i _ => h.fusion_row_norm_le i j
-
-end CatLib.FusionTable
 
 namespace CatLib.RankFour
 
