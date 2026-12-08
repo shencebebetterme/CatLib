@@ -54,12 +54,13 @@ theorem generalizedIndicator_conj_one {N : ℕ} [NeZero N] (period : twistScalar
   simpa only [generalizedIndicator,zpow_one,zpow_neg_one,pow_one,one_mul,←Units.val_pow_eq_pow_val,inv]
     using power
 
-/-- The trace of inverse winding transforms by the prescribed power. Its
-field of values can be smaller than the field of eigenvalues of the rotation. -/
-theorem generalizedIndicator_galois_inverse_one {N a : ℕ} [NeZero N]
+/-- A Galois automorphism raising the N-th roots to their a-th powers
+multiplies any winding by a when the indicator lies in the N-th cyclotomic
+field and a is coprime to the degree times N. -/
+theorem generalizedIndicator_galois_mul (l : ℤ) {N a : ℕ} [NeZero N]
     (period : twistScalar ℂ r i^N=1) (cop : ((m+1)*N).Coprime a)
     {ζ : ℂ} (prim : IsPrimitiveRoot ζ N) (σ : ℂ ≃ₐ[ℚ] ℂ) (power : σ ζ=ζ^a)
-    (mem : ν (-1) ∈ ℚ⟮ζ⟯) : σ (ν (-1)) = ν (-(a:ℤ)) := by
+    (mem : ν l ∈ ℚ⟮ζ⟯) : σ (ν l) = ν (l*(a:ℤ)) := by
   let M := (m+1)*N
   have pos : 0<M := Nat.mul_pos (Nat.succ_pos _) (NeZero.pos N)
   let : NeZero M := ⟨pos.ne'⟩
@@ -71,15 +72,23 @@ theorem generalizedIndicator_galois_inverse_one {N a : ℕ} [NeZero N]
     subst x
     exact power.trans (exp ζ (by dsimp [M]; rw [Nat.mul_comm,pow_mul,prim.pow_eq_one,one_pow])).symm
   have full : R^M=1 := generalizedRotationUnit_pow_period p r ht i V m period
-  have inv : (R⁻¹)^M=1 := by rw [inv_pow,full,inv_one]
+  have inv : (R^l)^M=1 := by
+    rw [←zpow_natCast (R^l),←zpow_mul,mul_comm,zpow_mul,zpow_natCast,full,one_zpow]
   let ω := Complex.exp (2*Real.pi*Complex.I/M)
   have root : IsPrimitiveRoot ω M := Complex.isPrimitiveRoot_exp _ pos.ne'
-  have galois := galois_finite_order_trace_pow (R⁻¹).val
-    (show (R⁻¹).val^M=1 from by simpa using congrArg Units.val inv) root τ a 1 (exp ω root.pow_eq_one)
-  change σ (ν (-1)) = _
+  have galois := galois_finite_order_trace_pow (R^l).val
+    (show (R^l).val^M=1 from by simpa using congrArg Units.val inv) root τ a 1 (exp ω root.pow_eq_one)
+  change σ (ν l) = _
   calc
-    _ = τ (ν (-1)) := DFunLike.congr_fun restrict ⟨_,mem⟩
-    _ = _ := by simpa only [generalizedIndicator,zpow_neg_one,zpow_neg,zpow_one,zpow_natCast,pow_one,
-      one_mul,←Units.val_pow_eq_pow_val,inv_pow] using galois
+    _ = τ (ν l) := DFunLike.congr_fun restrict ⟨_,mem⟩
+    _ = _ := by simpa only [generalizedIndicator,zpow_mul,zpow_natCast,pow_one,one_mul,Units.val_pow_eq_pow_val] using galois
+
+/-- The trace of inverse winding transforms by the prescribed power. Its
+field of values can be smaller than the field of eigenvalues of the rotation. -/
+theorem generalizedIndicator_galois_inverse_one {N a : ℕ} [NeZero N]
+    (period : twistScalar ℂ r i^N=1) (cop : ((m+1)*N).Coprime a)
+    {ζ : ℂ} (prim : IsPrimitiveRoot ζ N) (σ : ℂ ≃ₐ[ℚ] ℂ) (power : σ ζ=ζ^a)
+    (mem : ν (-1) ∈ ℚ⟮ζ⟯) : σ (ν (-1)) = ν (-(a:ℤ)) := by
+  simpa only [neg_one_mul] using generalizedIndicator_galois_mul p r ht i V m (-1) period cop prim σ power mem
 
 end CatLib

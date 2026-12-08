@@ -1,6 +1,6 @@
 module
 
-public import CatLib.FusionCategory.Center.WindingOneTwistSymmetry
+public import CatLib.FusionCategory.Center.WindingOne
 public import CatLib.Modular.IndicatorCongruence
 
 /-! # Coprime winding rescaling at the twist period
@@ -23,10 +23,10 @@ variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory 
   [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
   (p : PivotalStructure C) (hs : p.IsSpherical) (r : RibbonStructure (Center C))
   (ht : CenterTwistInducedBy p r.toBraidingTwist) {N : ℕ} [NeZero N]
-  (period : ∀ i,twistScalar ℂ r i ^ N=1) (formula : CenterWindingOneFormula p r ht)
+  (period : ∀ i,twistScalar ℂ r i ^ N=1)
 local notation "L" => SimpleClass (Center C)
 
-include hs period formula
+include hs period
 /-- Winding one in any positive degree belongs to the field of the twists. -/
 theorem windingOne_mem_twistField (i : L) (Y : C) (m : ℕ) :
     generalizedIndicator p r ht i Y m 1 ∈ indicatorValueField ℂ N := by
@@ -36,14 +36,14 @@ theorem windingOne_mem_twistField (i : L) (Y : C) (m : ℕ) :
   have root : IsPrimitiveRoot ζ N := Complex.isPrimitiveRoot_exp _ (NeZero.ne N)
   have small : ℚ⟮ζ⟯ ≤ K := IntermediateField.adjoin_simple_le_iff.mpr
     (subset_adjoin ℚ _ root.pow_eq_one)
-  rw [formula]
+  rw [centerWindingOneFormula p hs r ht]
   apply K.sum_mem
   intro j _
   exact K.mul_mem (conj_mem_indicatorValueField (small
     (normalized_sMatrix_mem_twistLevelField p hs r ht period root j i)))
     (K.mul_mem (K.toSubalgebra.pow_mem (subset_adjoin ℚ _ (period j)) (m+1:ℕ)) (K.natCast_mem _))
 
-omit hs formula [Fintype (SimpleClass C)] [Fintype (SimpleClass (Center C))] in
+omit hs [Fintype (SimpleClass C)] [Fintype (SimpleClass (Center C))] in
 /-- Any winding with trace in the smaller twist field is invariant under
 admissible integral rescaling, including negative windings and powers. -/
 theorem twistField_rescale (i : L) (Y : C) (m : ℕ) (l k : ℤ)
@@ -85,7 +85,7 @@ theorem windingOne_rescale (i : L) (Y : C) (m : ℕ) (k : ℤ)
     (cop : IsCoprime ((m+1:ℕ):ℤ) k) (fixes : k≡1 [ZMOD (N:ℤ)]) :
     generalizedIndicator p r ht i Y m 1 = generalizedIndicator p r ht i Y m k ∧
     generalizedIndicator p r ht i Y m (-1) = generalizedIndicator p r ht i Y m (-k) := by
-  have positive := windingOne_mem_twistField p hs r ht period formula i Y m
+  have positive := windingOne_mem_twistField p hs r ht period i Y m
   have negative := conj_mem_indicatorValueField positive
   rw [generalizedIndicator_conj_one p r ht i Y m (period i)] at negative
   exact ⟨by simpa only [one_mul] using twistField_rescale p r ht period i Y m 1 k positive cop fixes,

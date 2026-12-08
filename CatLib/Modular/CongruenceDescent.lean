@@ -51,6 +51,19 @@ private theorem exists_unit_pivot {N : ℕ} [NeZero N] (M : SL(2,ZMod N)) :
       exact ha ((Nat.dvd_add_left (dvd_mul_of_dvd_left hk c)).mp hdiv)
   exact ⟨k,by simpa [a,c] using (ZMod.isUnit_iff_coprime (a+k*c) N).mpr cop⟩
 
+/-- A unimodular pair of residues can be sheared to a unit modulo any
+positive integer. The same shear works for every choice of integer lifts. -/
+theorem exists_unit_shear {N : ℕ} [NeZero N] {u v : ZMod N} (cop : IsCoprime u v) :
+    ∃ k : ℕ, IsUnit (u + k*v) := by
+  obtain ⟨a,b,h⟩ := cop
+  let M : SL(2,ZMod N) := ⟨!![u,-b;v,a], by
+    rw [Matrix.det_fin_two]
+    change u*a-(-b)*v=1
+    linear_combination h⟩
+  obtain ⟨k,hk⟩ := exists_unit_pivot M
+  change IsUnit (u+k*v) at hk
+  exact ⟨k.val,by simpa only [ZMod.natCast_zmod_val] using hk⟩
+
 private theorem lu {A : Type*} [CommRing A] (M : SL(2,A)) (u : Aˣ) (pivot : (u:A)=M 0 0) :
     lower (M 1 0*(↑u⁻¹:A)) * diagonal u * upper ((↑u⁻¹:A)*M 0 1)=M := by
   apply Subtype.ext
