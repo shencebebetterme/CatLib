@@ -146,4 +146,18 @@ theorem exists_integer_root_of_abelian (a b c h : ℤ)
     simpa only [p,x,Polynomial.map_map,tower] using fact
   exact ⟨n,integer_root_of_pair_sum a b c h x eq π n hn⟩
 
+/-- For an irreducible quartic it suffices to exhibit one root in an abelian
+extension of the rationals. Normality puts its entire splitting field there. -/
+theorem exists_integer_root_of_root_in_abelian_field {K : Type*} [Field K] [Algebra ℚ K]
+    [IsAbelianGalois ℚ K] (a b c h : ℤ)
+    (irr : Irreducible ((quartic a b c h).map (algebraMap ℤ ℚ)))
+    (x : K) (root : aeval x (quartic a b c h) = 0) :
+    ∃ n : ℤ, (resolvent a b c h).IsRoot n := by
+  let p := (quartic a b c h).map (algebraMap ℤ ℚ)
+  have hr : aeval x p = 0 := by simpa only [p,aeval_map_algebraMap] using root
+  have minp : p = minpoly ℚ x := minpoly.eq_of_irreducible_of_monic irr hr ((quartic_monic a b c h).map _)
+  have sp : (p.map (algebraMap ℚ K)).Splits := minp ▸ Normal.splits inferInstance x
+  exact exists_integer_root_of_abelian a b c h irr
+    (IsAbelianGalois.of_algHom (IsSplittingField.lift p.SplittingField p sp))
+
 end CatLib.QuarticResolvent
