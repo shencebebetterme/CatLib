@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.Sphericalization.CenterCyclotomicAction
 public import CatLib.FusionCategory.Center.RibbonGaloisSymmetry
+public import CatLib.FusionCategory.Center.ModularDescent
 public import CatLib.Modular.CongruenceGaloisCoordinates
 public import CatLib.NumberTheory.CyclotomicProjection
 
@@ -49,5 +50,14 @@ def CenterCyclotomicAction.ofTwistSymmetry {N : ℕ} [NeZero N]
   rw [←equal]
   change ((σ u) ((σ u) (t i)))⁻¹ = _
   rw [←map_inv₀,←map_inv₀,field,map_pow,field,←pow_mul,pow_two]
+
+/-- At the twist level, the two categorical statements on the canonical
+integral representation give the action used in the conductor argument. -/
+def CenterCyclotomicAction.ofCongruenceKernel [NeZero (ribbonTwistLevel r)]
+    (kernel : CenterCongruenceKernel p (coverPivotal_spherical sd) r (centerBraidingTwist_induced p))
+    (covariance : CenterSquaredTwistSymmetry r) : CenterCyclotomicAction sd (ribbonTwistLevel r) :=
+  CenterCyclotomicAction.ofTwistSymmetry sd
+    (centerCongruenceMatricesOfKernel p (coverPivotal_spherical sd) r (centerBraidingTwist_induced p) kernel)
+    covariance
 
 end CatLib.SelfDualSphericalization
