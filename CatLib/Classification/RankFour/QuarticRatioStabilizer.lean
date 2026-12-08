@@ -1,13 +1,14 @@
 module
 
 public import CatLib.Classification.RankFour.QuarticOrderMoments
+public import CatLib.Classification.RankFour.FreeInvolutionNorm
 
 /-! # The involution stabilizing a nonprimitive quartic ratio -/
 
 @[expose] public section
 noncomputable section
 namespace CatLib.RankFour
-open CategoryTheory SelfDualSphericalization
+open CategoryTheory SelfDualSphericalization Polynomial
 
 variable {D : ℝ} {E : ℂ} {K : IntermediateField ℚ ℂ} {u v : ℝ}
 
@@ -85,5 +86,39 @@ theorem QuarticReciprocalOrbit.stabilizing_conjugate
   · rw [map_div₀,back,inv_div]
   · apply (div_eq_div_iff (by simpa only [ne_eq,map_eq_zero] using e0) ((map_ne_zero σ).mpr d)).mpr
     linear_combination -((div_eq_div_iff ((map_ne_zero σ).mpr d) d).mp same)
+
+include sd in
+/-- A quotient of two Perron conjugates is totally positive. -/
+theorem perron_quotient_totally_positive (τ σ : ℂ ≃ₐ[ℚ] ℂ) :
+    ∃ r : ℝ, 0<r ∧ σ ((D₀:ℂ)/τ D₀)=(r:ℂ) := by
+  have a := globalFPDim_conjugate_positive sd σ.toRingEquiv
+  have b := globalFPDim_conjugate_positive sd (τ.trans σ).toRingEquiv
+  change 0<(σ (D₀:ℂ)).re ∧ (σ (D₀:ℂ)).im=0 at a
+  change 0<(σ (τ (D₀:ℂ))).re ∧ (σ (τ (D₀:ℂ))).im=0 at b
+  refine ⟨_,div_pos a.1 b.1,?_⟩
+  rw [map_div₀,Complex.ofReal_div,Complex.conj_eq_iff_re.mp (Complex.conj_eq_iff_im.mpr a.2),
+      Complex.conj_eq_iff_re.mp (Complex.conj_eq_iff_im.mpr b.2)]
+
+include sd in
+/-- A nonzero nonnegative Fibonacci multiplicity in a Perron quotient
+must equal one. At the other embedding its value is 1+n(1−φ)>0. -/
+theorem fibonacci_quotient_coefficient (τ : ℂ ≃ₐ[ℚ] ℂ) {φ : ℝ}
+    (positive : 0<φ) (fib : φ^2=1+φ) (n : ℕ) (nonzero : n≠0)
+    (eq : (D₀:ℂ)/τ D₀=1+(n:ℂ)*(φ:ℂ)) : n=1 := by
+  have int : IsIntegral ℤ (φ:ℂ) := by
+    refine ⟨Polynomial.X^2-(Polynomial.X+1),Polynomial.monic_X_pow_sub (by compute_degree; norm_num),?_⟩
+    change Polynomial.aeval (φ:ℂ) ((Polynomial.X:ℤ[X])^2-(Polynomial.X+1))=0
+    simp only [map_sub,map_add,map_pow,Polynomial.aeval_X,map_one,←Complex.ofReal_pow]
+    exact_mod_cast (show φ^2-(φ+1)=0 by linarith)
+  obtain ⟨σ,move⟩ := FreeInvolution.root_conjugate (t:=1) (by decide) (by simpa using fib) int
+  obtain ⟨r,rp,rv⟩ := perron_quotient_totally_positive sd τ σ
+  rw [eq,map_add,map_one,map_mul,map_natCast,move] at rv
+  have val : 1+(n:ℝ)*(1-φ)=r := by exact_mod_cast rv
+  have large : 3/2<φ := by
+    by_contra! small
+    nlinarith only [fib,mul_nonneg (sub_nonneg.mpr small) (show 0≤φ+1/2 by linarith)]
+  by_contra wrong
+  have two : (2:ℝ)≤n := by exact_mod_cast (show 2≤n by omega)
+  nlinarith only [val,rp,large,mul_le_mul_of_nonpos_right two (show 1-φ≤0 by linarith)]
 
 end CatLib.RankFour
