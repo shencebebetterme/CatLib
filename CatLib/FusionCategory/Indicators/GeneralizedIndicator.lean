@@ -21,15 +21,36 @@ variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory 
     (ht : CenterTwistInducedBy p r.toBraidingTwist)
     (i : SimpleClass (Center C)) (V : C)
 
-/-- The rotating operator is invertible since its full turn is a nonzero scalar. -/
-def generalizedRotationUnit (m : ℕ) : (Module.End ℂ (i.rep.1 ⟶ tensorPowerObject V (m+1)))ˣ :=
-  let R := generalizedRotationLinear ℂ i.rep p V m
+/-- Rotation with an arbitrary central input is invertible. A full turn
+precomposes by an isomorphism, also for nonsimple inputs. -/
+def centralRotationUnit (Z : Center C) (m : ℕ) :
+    (Module.End ℂ (Z.1 ⟶ tensorPowerObject V (m+1)))ˣ :=
+  let R := generalizedRotationLinear ℂ Z p V m
+  let P := Linear.leftComp ℂ (tensorPowerObject V (m+1)) (r.θ.hom.app Z).f
+  have pow (f : Z.1 ⟶ tensorPowerObject V (m+1)) : (R^(m+1)) f = (r.θ.inv.app Z).f ≫ f :=
+    generalizedRotationLinear_pow_apply ℂ Z p r.toBraidingTwist ht V m f
   have hu : IsUnit (R^(m+1)) := by
-    rw [show R^(m+1) = _ from generalizedRotationLinear_pow_simple p r ht i V m,
-      ←Algebra.algebraMap_eq_smul_one]
-    exact (isUnit_iff_ne_zero.mpr (inv_ne_zero (centerTwistScalar_ne_zero r i))).map _
+    refine ⟨⟨R^(m+1),P,?_,?_⟩,rfl⟩
+    · ext f
+      change (R^(m+1)) (P f)=f
+      rw [pow]
+      change (r.θ.inv.app Z).f ≫ (r.θ.hom.app Z).f ≫ f=f
+      rw [←Category.assoc,←Center.comp_f,Iso.inv_hom_id_app]; simp
+    · ext f
+      change (r.θ.hom.app Z).f ≫ (R^(m+1)) f=f
+      rw [pow,←Category.assoc,←Center.comp_f,Iso.hom_inv_id_app]; simp
   ((isUnit_pow_iff (Nat.succ_ne_zero m)).mp hu).unit
 
+omit [IsFusionCategory ℂ (Center C)] in
+theorem centralRotationUnit_val (Z : Center C) (m : ℕ) :
+    (centralRotationUnit p r ht V Z m).val = generalizedRotationLinear ℂ Z p V m :=
+  IsUnit.unit_spec _
+
+/-- Rotation on a central simple. -/
+def generalizedRotationUnit (m : ℕ) : (Module.End ℂ (i.rep.1 ⟶ tensorPowerObject V (m+1)))ˣ :=
+  centralRotationUnit p r ht V i.rep m
+
+omit [IsFusionCategory ℂ (Center C)] in
 theorem generalizedRotationUnit_val (m : ℕ) :
     (generalizedRotationUnit p r ht i V m).val = generalizedRotationLinear ℂ i.rep p V m :=
   IsUnit.unit_spec _

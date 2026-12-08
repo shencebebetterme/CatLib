@@ -13,7 +13,8 @@ set_option backward.isDefEq.respectTransparency false
 attribute [local instance] centerRigid
 variable {C : Type*} [Category* C] [MonoidalCategory C] [RigidCategory C]
 
-private theorem coevaluation_halfBraiding (W : Center C) (X : C) :
+/-- Creating a central dual pair commutes with moving the spectator strand across it. -/
+theorem coevaluation_halfBraiding (W : Center C) (X : C) :
     let D := (Wᘁ : Center C)
     let cup := η_ W.1 (W.1ᘁ : C)
     𝟙 X ⊗≫ X ◁ cup ⊗≫ (W.2.β X).inv ▷ D.1 ⊗≫ 𝟙 (W.1 ⊗ (X ⊗ D.1)) =

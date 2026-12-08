@@ -33,7 +33,7 @@ theorem inverseRotationIndicator_mem (p : PivotalStructure C) (T : C) (n : ℕ) 
     cyclicRotationLinear_pow ℂ p (Iso.ext (pivotal_unit_component p)), one_pow]
 
 /-- The trace of an endomorphism of the tensor unit is the original scalar. -/
-private theorem pivotalEndTrace_unit (p : PivotalStructure C) (s : 𝟙_ C ⟶ 𝟙_ C) :
+theorem pivotalEndTrace_unit (p : PivotalStructure C) (s : 𝟙_ C ⟶ 𝟙_ C) :
     pivotalEndTrace p s = s := by
   let : Simple (𝟙_ C) := FusionCategory.simpleUnit ℂ
   obtain ⟨a, ha⟩ := endomorphism_simple_eq_smul_id ℂ s
