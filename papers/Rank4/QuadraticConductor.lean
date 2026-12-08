@@ -1,6 +1,7 @@
 module
 
 public import papers.Rank4.QuadraticSpectrumCoordinates
+public import papers.Rank4.QuadraticFibonacciDimensions
 public import CatLib.Classification.RankFour.DualPairSpherical
 
 /-! # The categorical quadratic branch under the conductor estimates of Lemma 3.6 -/
@@ -125,20 +126,36 @@ theorem fibonacci_product_of_quadratic_conductors (hu : e 0=fusionUnitClass ℂ)
     by_contra! h
     have lt := one_le_one_div (S.g_pos 1) h
     linarith only [gs,lt,one_div_pos.mpr (S.g_pos 0),one_div_pos.mpr (S.g_pos 2),one_div_pos.mpr (S.g_pos 3)]
-  rw [←eh]
-  refine fibonacci_product_of_conductor_estimates sd rank (fundamentalDiscriminant_range large sf) E F G
-    ?_ ?_ ?_ ?_ par de df dnE dgn dfNorm ?_ ?_ ?_ ?_ u3 vp pell short ?_ ?_ ?_
-  · rw [Ga];unfold ConjugatePair.mass;rw [el,eh];linarith only [gs]
-  · unfold ConjugatePair.mass;rw [fh,fl];linarith only [fs,one_div_pos.mpr (S.f_pos 2),one_div_pos.mpr (S.f_pos 3)]
-  · rwa [eh,fh]
-  · rwa [el]
-  · apply coeff_pos; rwa [gh,gl]
-  · apply coeff_pos; rwa [fh,fl]
-  · exact ⟨t,by rwa [eh,el,fh,fl]⟩
-  · rwa [gh,gl]
-  · rw [Gg];simpa only [ConjugatePair.gap,el,eh,fl,fh] using bounds.combined
-  · rw [Gg];simpa only [ConjugatePair.gap,el,eh] using bounds.signed
-  · rw [fh,S.fp]
+  have profile : c=5 ∧ E.hi=5 ∧ F.hi=(15+5*Real.sqrt 5)/2 := by
+    refine profile_of_conductor_estimates (fundamentalDiscriminant_range large sf) E F G
+      ?_ ?_ ?_ ?_ par de df dnE dgn dfNorm ?_ ?_ ?_ ?_ u3 vp pell short ?_ ?_
+    · rw [Ga];unfold ConjugatePair.mass;rw [el,eh];linarith only [gs]
+    · unfold ConjugatePair.mass;rw [fh,fl];linarith only [fs,one_div_pos.mpr (S.f_pos 2),one_div_pos.mpr (S.f_pos 3)]
+    · rwa [eh,fh]
+    · rwa [el]
+    · apply coeff_pos; rwa [gh,gl]
+    · apply coeff_pos; rwa [fh,fl]
+    · exact ⟨t,by rwa [eh,el,fh,fl]⟩
+    · rwa [gh,gl]
+    · rw [Gg];simpa only [ConjugatePair.gap,el,eh,fl,fh] using bounds.combined
+    · rw [Gg];simpa only [ConjugatePair.gap,el,eh] using bounds.signed
+  obtain ⟨disc,dim,perron⟩ := profile
+  have five : m=5 := by
+    unfold c fundamentalDiscriminant at disc
+    split at disc <;> omega
+  have big : fusionGlobalFPDim (C:=C) ℂ=(15+5*Real.sqrt 5)/2 := S.fp.symm.trans (fh.symm.trans perron)
+  obtain ⟨oi,unit,mass,orth⟩ := perron_row_data S hu deg
+  let d (i : Fin 4) := fusionFPDim ℂ (e i).rep
+  have smallUnit : d 0=1 := by change (d 0:ℂ)=1 at unit;exact_mod_cast unit
+  have mass' : ∑ i,d i^2=(15+5*Real.sqrt 5)/2 := by
+    change ∑ i,(d i:ℂ)^2=(fusionGlobalFPDim (C:=C) ℂ:ℂ) at mass
+    rw [←big];exact_mod_cast mass
+  have rm : (Real.sqrt 5:ℂ)∈K := by simpa only [five,Nat.cast_ofNat] using radical
+  have am : S.τ (Real.sqrt 5:ℂ)= -(Real.sqrt 5:ℂ) := by simpa only [five,Nat.cast_ofNat] using anti
+  obtain ⟨p,un,dims⟩ := fibonacci_dimensions_of_orthogonality S.pair rm am d
+    (fun i => fusionFPDim_simple_character.1 (e i)) smallUnit oi (fun i => field (e i)) orth mass'
+  exact ⟨eh.symm.trans dim,big,fibonacci_product_of_simple_dimensions sd (p.trans e)
+    (by change e (p 0)=_;rw [un,hu]) dims⟩
 
 /-- The quadratic strict branch of Theorem 3.1. The conductor bounds force
 the original global dimension to be five and identify the based ring. -/
