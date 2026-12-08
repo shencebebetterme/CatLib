@@ -59,9 +59,10 @@ theorem conjugate_pivotal_character_injective {G : Type*} (σ : G → ℂ ≃+* 
   simpa [pivotalCharacter_of,dimension_signed_simple] using val
 
 /-- The modular representation and its diagonal Galois symmetry in the
-simple basis, with normalization by the dimension of the spherical cover. -/
+simple basis, with normalization by the dimension of the spherical cover.
+CatLib uses the positive double braiding for S, so T acts by the inverse twist. -/
 structure CenterCongruenceAction (N : ℕ) [NeZero N] where
-  matrices : CongruenceMatrices (N := N) (twistScalar ℂ r) (fun b w : L => (r).sMatrix ℂ b w / D)
+  matrices : CongruenceMatrices (N := N) (fun b => (twistScalar ℂ r b)⁻¹) (fun b w : L => (r).sMatrix ℂ b w / D)
   conjugation : (ZMod N)ˣ → ℂ ≃+* ℂ
   diagonal_action (u : (ZMod N)ˣ) (b w : L) :
     matrices.action (inversion (ZMod N)) (matrices.action (diagonal u) (basisVector b)) w =
@@ -100,7 +101,7 @@ theorem ordinary_signed_conductor_bounds {N : ℕ} [NeZero N]
   intro wt plus minus
   let J := tensorSimplePerm (centralSign sd) (centralSign_square sd)
   let S (b w : L) := (r).sMatrix ℂ b w / D
-  let θ := twistScalar ℂ r
+  let θ (b : L) := (twistScalar ℂ r b)⁻¹
   obtain ⟨B,A,ib,ia,rows,tB,tA,block⟩ := exists_galois_sign_blocks sd σ distinct χ inj
   let BB : Bool × G ↪ L := ⟨signLabel sd fun g => (B g).1,ib⟩
   let AA : Bool × (O ⊕ I) ↪ L := ⟨signLabel sd fun i => (A i).1,ia⟩
@@ -133,10 +134,11 @@ theorem ordinary_signed_conductor_bounds {N : ℕ} [NeZero N]
     rw [eq,norm_mul,mul_pow]
     norm_num
   have one := conductor_bound_coordinates Q.matrices ξ 1 B0 ((ordinaryColumns O I).trans AA) η unit
-    (fun g => (pow_one _).trans (tB g).1)
+    (fun g => by change (twistScalar ℂ r (B g).1)⁻¹ ^ 1 = 1; rw [(tB g).1]; norm_num)
     (fun j => by cases j with
-      | inl i => exact (pow_one _).trans (tA i).1
-      | inr i => exact (pow_one _).trans ((tA (.inl i)).2.trans (ordinary i)))
+      | inl i => change (twistScalar ℂ r (A i).1)⁻¹ ^ 1 = 1; simp [(tA i).1]
+      | inr i => change (twistScalar ℂ r (J (A (.inl i)).1))⁻¹ ^ 1 = 1
+                 dsimp only [J]; simp [(tA (.inl i)).2,ordinary])
     (fun u => by obtain ⟨π,hπ,h⟩ := move u; exact ⟨π,h false,hπ⟩)
   let a (x : Bool × G) := if x.1 then -η x.2 else η x.2
   have two := conductor_bound_coordinates Q.matrices ξ 2 BB ((signedColumns O I).trans AA) a
