@@ -72,7 +72,9 @@ theorem monodromyLoop_comp_functional (p : PivotalStructure C) (Z V : Center C)
       monoidal
     _ = _ := by rw [h]; dsimp only [transfer, closeStrand, E, v]; monoidal
 
-private theorem trace_partial_right (p : PivotalStructure C) {Z V : C} (a : Z ⊗ V ⟶ Z ⊗ V) :
+/-- Closing both strands of `a` at once equals taking the pivotal partial trace over `V`
+and then closing the remaining strand `Z`. -/
+theorem trace_partial_right (p : PivotalStructure C) {Z V : C} (a : Z ⊗ V ⟶ Z ⊗ V) :
     leftQuantumTrace (a ≫ p.iso.hom.app (Z ⊗ V)) =
       leftQuantumTrace (pivotalPartialRight p a ≫ p.iso.hom.app Z) := by
   apply End.ext
