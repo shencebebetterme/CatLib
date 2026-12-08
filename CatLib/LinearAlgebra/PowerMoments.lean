@@ -3,7 +3,7 @@ module
 public import Mathlib.LinearAlgebra.Lagrange
 public import Mathlib.LinearAlgebra.Vandermonde
 public import Mathlib.LinearAlgebra.Matrix.PosDef
-public import Mathlib.Data.Real.StarOrdered
+public import Mathlib.Algebra.Order.Star.Real
 
 /-! # Finite power moments
 
