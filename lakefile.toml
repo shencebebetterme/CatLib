@@ -18,3 +18,8 @@ name = "papers"
 name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.35.0"
+
+[[require]]
+name = "Nyll"
+git = "https://github.com/n-yamaguchi-0729/NYLL.git"
+rev = "fe40c03df1b2b195053fdd63305571d97c73ce48"
