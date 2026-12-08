@@ -1,6 +1,6 @@
 module
 
-public import CatLib.Classification.RankThree.Moments.Moments
+public import CatLib.NumberTheory.TwistPower
 public import Mathlib.Analysis.Complex.Basic
 
 /-! # Positive trigonometric polynomials on a twist measure
@@ -56,12 +56,12 @@ theorem fourth_twist_bounds {ι : Type*} [Fintype ι] (w : ι → ℝ) (z : ι �
   let f (x : ℂ) := 7+12*x.re+8*(x^2).re+4*(x^3).re+(x^4).re
   let g (x : ℂ) := 10+6*x.re-(x^2).re-6*(x^3).re-9*(x^4).re
   have kernels (x : ℂ) (u : ‖x‖=1) : 0≤f x ∧ 0≤g x := by
-    have cu := RankThree.cosinePower_re x (by rw [Complex.normSq_eq_norm_sq,u,one_pow])
+    have cu := cosinePower_re x (by rw [Complex.normSq_eq_norm_sq,u,one_pow])
     have a := (Complex.abs_re_le_norm x).trans_eq u
     have sq := (sq_le_one_iff_abs_le_one _).mpr a
     dsimp only [f,g]
     rw [←cu 2,←cu 3,←cu 4]
-    simp only [RankThree.cosinePower]
+    simp only [cosinePower]
     constructor
     · nlinarith only [sq_nonneg (x.re*(1+x.re))]
     · nlinarith only [mul_nonneg (sub_nonneg.mpr sq) (sq_nonneg (1+6*x.re))]

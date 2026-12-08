@@ -1,12 +1,25 @@
 module
 
 public import CatLib.FusionRing.Table.Subrings
+public import CatLib.FusionRing.Table.Spectral
+public import Mathlib.Analysis.Matrix.Spectrum
 public import CatLib.FusionRing.Dimension.FPDimIntegrality
 
 /-! # Formal codegrees from a numbered fusion table -/
 @[expose] public section
 namespace CatLib.FusionTable
 open Matrix Polynomial
+
+variable {n : ℕ} {t : FusionTable n} {u : Fin n} {dual : Fin n → Fin n}
+
+/-- Dual basis elements have the same FP dimension since their fusion
+matrices are transposes. -/
+theorem Laws.fpDim_dual (h : t.Laws u dual) (i : Fin n) : t.fpDim (dual i) = t.fpDim i := by
+  have tr : (t.characterMatrix (dual i)).map Complex.ofReal =
+      ((t.characterMatrix i).map Complex.ofReal).transpose := by
+    ext j k
+    exact congrArg (fun x : ℕ => ((x : ℝ) : ℂ)) (h.reciprocity i k j).symm
+  simp only [fpDim, tr, Matrix.spectralRadius_transpose]
 
 /-- The integral Casimir operator in the simple basis. The transpose
 implements duality, including when two basis elements are dual partners. -/

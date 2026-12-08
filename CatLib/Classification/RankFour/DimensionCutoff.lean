@@ -3,6 +3,7 @@ module
 public import CatLib.TensorCategory.Basic
 
 public import CatLib.FusionCategory.Dimension.PositiveCharacter
+public import CatLib.FusionRing.Table.CodegreeMatrix
 public import CatLib.Classification.RankFour.Signs
 
 /-! # Coefficient and Casimir bounds for the rank-four census
@@ -18,15 +19,6 @@ noncomputable section
 namespace CatLib.FusionTable
 
 variable {n : ℕ} {t : FusionTable n} {u : Fin n} {dual : Fin n → Fin n}
-
-/-- Dual basis elements have the same FP dimension since their fusion
-matrices are transposes. -/
-theorem Laws.fpDim_dual (h : t.Laws u dual) (i : Fin n) : t.fpDim (dual i) = t.fpDim i := by
-  have tr : (t.characterMatrix (dual i)).map Complex.ofReal =
-      ((t.characterMatrix i).map Complex.ofReal).transpose := by
-    ext j k
-    exact congrArg (fun x : ℕ => ((x : ℝ) : ℂ)) (h.reciprocity i k j).symm
-  simp only [fpDim, tr, Matrix.spectralRadius_transpose]
 
 /-- The squared norm of a row of the fusion matrix of i is at most FPdim(i)².
 Use reciprocity to estimate each summand, then sum the character equation. -/

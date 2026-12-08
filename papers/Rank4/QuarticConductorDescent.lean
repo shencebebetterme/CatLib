@@ -2,6 +2,7 @@ module
 
 public import CatLib.Classification.RankFour.QuarticOrderMoments
 public import papers.Rank4.QuarticProfileCorrectness
+public import CatLib.NumberTheory.SmallRealConductors
 
 /-! # The quartic conductor obstruction, §3.5 of the revised paper -/
 @[expose] public section
@@ -131,5 +132,22 @@ theorem quartic_fourier_obstruction (A : Orbit) (degree : Module.finrank ℚ ℚ
   have nz : k≠0 := fun z => j.succ_ne_zero ((hk.symm.trans (congrArg π z)).trans unit)
   obtain ⟨l,hl⟩ := Fin.exists_succ_eq.mpr nz
   simpa only [Function.comp_apply,unit,hl,hk] using b l
+
+include e in
+/-- In the Dirichlet-character formulation of Lemma 3.6 the lower bounds
+on the conductors follow from evenness and the orders of the characters. -/
+theorem quartic_dirichlet_obstruction (A : Orbit) (degree : Module.finrank ℚ ℚ⟮(D:ℂ)⟯=4)
+    (primitive : Function.Injective A.α) (π : Equiv.Perm (Fin 4)) (unit : π 0=0)
+    (cyclic : Bool) {N : ℕ} [NeZero N] (χ : Fin 3 → DirichletCharacter ℂ N)
+    (even : ∀ j,(χ j).Even) (nontrivial : ∀ j, ∃ u,(χ j).toUnitHom u≠1)
+    (orders : cyclic=true → ∀ j : Fin 3,j≠0 →
+      (∀ u,((χ j).toUnitHom u)^4=1) ∧ ∃ u,((χ j).toUnitHom u)^2≠1)
+    (estimate : ∀ j,fourierSquares cyclic (A.q ∘ π) j≤((χ j).conductor.gcd 4:ℝ)/(χ j).conductor) :
+    False := by
+  apply quartic_fourier_obstruction sd e A degree primitive π unit cyclic (fun j => (χ j).conductor)
+    (fun j => five_le_even_conductor _ (even j) (nontrivial j)) _ estimate
+  intro hc j hj
+  obtain ⟨order,four⟩ := orders hc j hj
+  exact fifteen_le_even_quartic_conductor _ (even j) order four
 
 end Papers.Rank4

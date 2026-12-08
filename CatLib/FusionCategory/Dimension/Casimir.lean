@@ -1,15 +1,14 @@
 module
 
 public import CatLib.FusionRing.Table.CodegreeMatrix
-public import CatLib.Classification.RankFour.DimensionCutoff
-public import CatLib.FusionCategory.Dimension.GaloisConjugate
-public import CatLib.FusionCategory.Sphericalization.IntrinsicField
+public import CatLib.FusionCategory.Dimension.PositiveCharacter
+public import CatLib.TensorCategory.Pivotal.SimpleDimension
 public import CatLib.FusionCategory.Center.CharacterProjector
 
 /-! # The two global dimensions as roots of the ordinary Casimir polynomial -/
 @[expose] public section
 noncomputable section
-namespace Papers.Rank4
+namespace CatLib
 open CategoryTheory CategoryTheory.MonoidalCategory CatLib CatLib.FusionCenter CatLib.CharacterProjector Polynomial
 open scoped Classical
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
@@ -67,4 +66,4 @@ theorem category_dimension_roots {n : ℕ} (e : Fin n ≃ SimpleClass C)
     · intro i j
       exact_mod_cast hd.map_mul i j
 
-end Papers.Rank4
+end CatLib

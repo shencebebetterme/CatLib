@@ -7,13 +7,14 @@ public import papers.Rank4.InvertibleClassification
 public import papers.Rank4.PivotalCensusEntry
 public import papers.Rank4.PivotalCensusResult
 public import papers.Rank4.PrimitiveSurvivors
+public import CatLib.Models.RankFour.Dimensions
 
 /-! # Classification of rank-four complex fusion rings
 
-Theorem 1.1 of [Palcoux](https://hexagonmath.org/2611.00645v1). Sphericality
-puts the self-dual primitive case within the finite pivotal census of
-[Dong–Palcoux–Plessis](https://arxiv.org/abs/2609.33272v2). Central induction
-and the twist identities exclude all its candidates outside Table 1.
+The exhaustiveness and uniqueness statements of Theorem 1.1 of
+[Dong, Palcoux and Plessis](https://hexagonmath.org/pdf/2611.00645v2).
+Sphericality bounds the self-dual primitive case. The finite pivotal census
+and categorical exclusions then identify the based ring.
 -/
 
 @[expose] public section
@@ -45,5 +46,49 @@ theorem grothendieck_ring_iso_table_one (rank : Fintype.card (SimpleClass C)=4) 
       ∀ i, φ (m.table_laws.basis i)=GrothendieckRing.of (e i).rep := by
   obtain ⟨m,⟨rep⟩,_⟩ := classification_of_rank_four rank
   exact ⟨m,rep.ringEquiv,rep.indices,rep.on_basis⟩
+
+/-- Remark 1.2 for actual categories. Either sharp bound is attained
+precisely on the near-group row with parameter six. -/
+theorem rank_four_sharp_bounds (rank : Fintype.card (SimpleClass C)=4) :
+    (∀ X Y Z : SimpleClass C, fusionMultiplicity ℂ X.rep Y.rep Z.rep ≤ 6) ∧
+    ((∃ X Y Z : SimpleClass C, fusionMultiplicity ℂ X.rep Y.rep Z.rep = 6) ↔
+        Model.nearGroupC3Six.Represents C) ∧
+    fusionGlobalFPDim (C:=C) ℂ ≤ 24+12*Real.sqrt 3 ∧
+    (fusionGlobalFPDim (C:=C) ℂ = 24+12*Real.sqrt 3 ↔ Model.nearGroupC3Six.Represents C) := by
+  obtain ⟨m,rep,unique⟩ := classification_of_rank_four rank
+  let f := (Fintype.equivFinOfCardEq rank).symm
+  obtain ⟨π,he⟩ := (m.represents_iff f).mp rep
+  let e := π.trans f
+  have ht : categoryTable ℂ e=m.table := funext fun i => funext fun j => funext fun k => (he i j k).symm
+  have changeBasis (x y z) : fusionMultiplicity ℂ (e x).rep (e y).rep (e z).rep=m.table x y z :=
+    congrFun (congrFun (congrFun ht x) y) z
+  have isRow : m=.nearGroupC3Six ↔ Model.nearGroupC3Six.Represents C :=
+    ⟨fun h => h ▸ rep,fun h => (unique _ h).symm⟩
+  have le (i j k) : m.table i j k ≤ m.table.multiplicity :=
+    (Finset.le_sup (f:=m.table i j) (Finset.mem_univ k)).trans
+      ((Finset.le_sup (f:=fun j => Finset.univ.sup (m.table i j)) (Finset.mem_univ j)).trans
+        (Finset.le_sup (f:=fun i => Finset.univ.sup fun j => Finset.univ.sup (m.table i j)) (Finset.mem_univ i)))
+  have peak : (∃ i j k, m.table i j k=6) ↔ m=.nearGroupC3Six := by
+    constructor
+    · rintro ⟨i,j,k,h⟩
+      exact m.multiplicity_bound.2.mp (le_antisymm m.multiplicity_bound.1 (h ▸ le i j k))
+    · rintro rfl; exact ⟨1,1,1,rfl⟩
+  have dim := categoryTable_globalFPDim ℂ e
+  rw [ht] at dim
+  refine ⟨?_,?_,dim ▸ m.spectral_dimension_bound.1,dim ▸ m.spectral_dimension_bound.2.trans isRow⟩
+  · intro X Y Z
+    obtain ⟨i,rfl⟩ := e.surjective X
+    obtain ⟨j,rfl⟩ := e.surjective Y
+    obtain ⟨k,rfl⟩ := e.surjective Z
+    exact (changeBasis i j k).trans_le ((le i j k).trans m.multiplicity_bound.1)
+  · rw [←isRow,←peak]
+    constructor
+    · rintro ⟨X,Y,Z,h⟩
+      obtain ⟨i,rfl⟩ := e.surjective X
+      obtain ⟨j,rfl⟩ := e.surjective Y
+      obtain ⟨k,rfl⟩ := e.surjective Z
+      exact ⟨i,j,k,(changeBasis i j k).symm.trans h⟩
+    · rintro ⟨i,j,k,h⟩
+      exact ⟨e i,e j,e k,(changeBasis i j k).trans h⟩
 
 end Papers.Rank4
