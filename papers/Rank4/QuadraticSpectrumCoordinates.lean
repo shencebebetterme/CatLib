@@ -37,14 +37,14 @@ theorem spectrum_root_arithmetic (hu : e 0=fusionUnitClass ℂ) (i : Fin 4) (odd
 
 /-- The nontrivial embedding interchanges the first two ordinary and signed
 roots. On the ordinary side the distinguished root is strictly larger. -/
-theorem spectrum_conjugates (hu : e 0=fusionUnitClass ℂ) (ns : ¬AdmitsSphericalStructure C)
+theorem spectrum_conjugates (hu : e 0=fusionUnitClass ℂ)
     (deg : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=2) :
     S.τ (S.f 0:ℂ)=(S.f 1:ℂ) ∧ S.τ (S.g 0:ℂ)=(S.g 1:ℂ) ∧ S.f 1<S.f 0 ∧
     ¬∃ q : ℚ,(q:ℝ)=S.f 0 := by
   have real {z : ℂ} (im : z.im=0) : (z.re:ℂ)=z := Complex.conj_eq_iff_re.mp (Complex.conj_eq_iff_im.mpr im)
   have fc : S.τ (S.f 0:ℂ)=(S.f 1:ℂ) := by rw [S.fp',S.fp];exact (real (globalFPDim_conjugate_positive sd S.τ).2).symm
   have sc (σ : ℂ ≃ₐ[ℚ] ℂ) : ((σ (signedSquaredDimension sd)).re:ℂ)=σ (signedSquaredDimension sd) :=
-    real (conjugate_signed_dimension_bounds sd σ ns).1
+    real (signed_dimension_perron_bound sd σ).1
   have gc : S.τ (S.g 0:ℂ)=(S.g 1:ℂ) := by rw [S.dim,S.dim',sc S.σ];exact (sc (S.σ.trans S.τ.toRatAlgEquiv)).symm
   have irr : ¬∃ q : ℚ,(q:ℝ)=S.f 0 := by
     rintro ⟨q,hq⟩
@@ -71,19 +71,20 @@ theorem spectrum_conjugates (hu : e 0=fusionUnitClass ℂ) (ns : ¬AdmitsSpheric
 
 /-- In the irrational complementary case either choice of the larger
 codegree gives the same ordered conjugate pair. -/
-theorem signed_complement_orbit (hu : e 0=fusionUnitClass ℂ) (ns : ¬AdmitsSphericalStructure C)
+theorem signed_complement_orbit (hu : e 0=fusionUnitClass ℂ) (gap : StrictPerronBounds sd)
     (deg : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=2) :
     (¬∃ q : ℚ,(q:ℝ)=S.g 2) ∧ S.τ (S.g 2:ℂ)=(S.g 3:ℂ) ∧ S.τ (S.g 3:ℂ)=(S.g 2:ℂ) ∧ S.g 2≠S.g 3 := by
   have irr : ¬∃ q : ℚ,(q:ℝ)=S.g 2 := by
     rintro ⟨q,hq⟩
-    obtain ⟨t,_,ht,_⟩ := S.vieta sd e hu ns true
+    obtain ⟨t,_,ht,_⟩ := S.vieta_of_spectrum sd e hu true
     change (t:ℝ)=S.g 2+S.g 3 at ht
-    exact S.rational_complements_excluded sd e hu ns deg ⟨⟨q,hq⟩,⟨t-q,by push_cast;linarith only [ht,hq]⟩⟩
-  exact ⟨irr,S.complement_conjugate sd e hu ns true irr⟩
+    exact S.rational_complements_excluded_of_strict sd e hu gap deg ⟨⟨q,hq⟩,⟨t-q,by push_cast;linarith only [ht,hq]⟩⟩
+  exact ⟨irr,S.complement_conjugate_of_spectrum sd e hu true irr⟩
 
 /-- Orthogonality of the positive ordinary row and of the signed dimension
 row with their conjugates gives discriminant divisibility for both traces. -/
-theorem dimension_trace_divisibility (hu : e 0=fusionUnitClass ℂ) (ns : ¬AdmitsSphericalStructure C)
+theorem dimension_trace_divisibility (hu : e 0=fusionUnitClass ℂ)
+    (field : ∀ i : SimpleClass C, (fusionFPDim ℂ i.rep:ℂ)∈signedDimensionField sd)
     (deg : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=2)
     {m : ℕ} (sf : Squarefree m) (large : 1<m) (rm : (Real.sqrt m:ℂ)∈signedDimensionField sd)
     (anti : S.τ (Real.sqrt m:ℂ)= -(Real.sqrt m:ℂ))
@@ -94,8 +95,7 @@ theorem dimension_trace_divisibility (hu : e 0=fusionUnitClass ℂ) (ns : ¬Admi
   let τ := S.τ
   let D := (fusionGlobalFPDim (C:=C) ℂ:ℂ)
   let E := signedSquaredDimension sd
-  have rank : Fintype.card (SimpleClass C)=4 := by simpa using (Fintype.card_congr e).symm
-  obtain ⟨fc,gc,ord,_⟩ := spectrum_conjugates S hu ns deg
+  obtain ⟨fc,gc,ord,_⟩ := spectrum_conjugates S hu deg
   have move : τ D≠D := by
     change S.τ (fusionGlobalFPDim (C:=C) ℂ:ℂ)≠(fusionGlobalFPDim (C:=C) ℂ:ℂ)
     rw [←S.fp,fc];exact_mod_cast ord.ne
@@ -120,10 +120,7 @@ theorem dimension_trace_divisibility (hu : e 0=fusionUnitClass ℂ) (ns : ¬Admi
       simp only [ordinary,ordinaryTensor,categoryTable,Int.cast_natCast]
       exact_mod_cast h
   have sm (i) : signed i∈K := subset_adjoin ℚ _ ⟨e i,rfl⟩
-  have fm (i) : ordinary i∈K := by
-    change (fusionFPDim ℂ (e i).rep:ℂ)∈signedDimensionField sd
-    rw [signedDimensionField_eq_perron_of_nonspherical sd rank ns]
-    exact fpDim_mem_perronField sd rank ns (e i)
+  have fm (i) : ordinary i∈K := field (e i)
   have den : ∑ i,ordinary i^2=D := by
     have h : fusionGlobalFPDim (C:=C) ℂ=∑ j : SimpleClass C,fusionFPDim ℂ j.rep^2 := by
       unfold fusionGlobalFPDim;congr 1;ext;simp
@@ -149,7 +146,7 @@ theorem dimension_trace_divisibility (hu : e 0=fusionUnitClass ℂ) (ns : ¬Admi
     exact symmetric_table_characters_orthogonal (fun i j k => (R.tensor i j k:ℂ))
       (fun i j k => by fin_cases i <;> fin_cases j <;> fin_cases k <;> rfl) ch.2 ch'.2 ne
   have er : (S.g 0:ℂ)=S.σ E := by
-    rw [S.dim];exact Complex.conj_eq_iff_re.mp (Complex.conj_eq_iff_im.mpr (conjugate_signed_dimension_bounds sd S.σ ns).1)
+    rw [S.dim];exact Complex.conj_eq_iff_re.mp (Complex.conj_eq_iff_im.mpr (signed_dimension_perron_bound sd S.σ).1)
   have em : E∈K := en ▸ K.sum_mem (fun i _ => K.toSubalgebra.pow_mem (sm i) 2)
   have sc := (quadratic_move_trace S.pair ⟨E,em⟩ S.σ).2
   change S.σ E+τ (S.σ E)=_ at sc

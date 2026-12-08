@@ -179,13 +179,9 @@ theorem gap_sq_weight {U : ℕ} (unit : (U:ℝ)=P.hi/P.lo+P.lo/P.hi) :
 
 end ConjugatePair
 
-/-- Section 3.4 from the two conductor estimates. Here E is the signed
-dimension pair, F the ordinary Perron pair and G the complementary signed
-pair. The remaining inputs are quadratic-integer coordinates, the two
-induction norm divisibilities and the trace of the dimension ratio.
-The proof computes the two global dimensions and identifies the based ring. -/
-theorem fibonacci_product_of_conductor_estimates {C : Type*} [Category* C] [FusionCategory ℂ C]
-    [Fintype (SimpleClass C)] (sd : SelfDualSimples C) (rank : Fintype.card (SimpleClass C)=4)
+/-- The two conductor estimates force the traces and coefficients of both
+global dimensions. This arithmetic calculation uses only the input pairs. -/
+theorem profile_of_conductor_estimates
     {c U V : ℕ} (disc : DiscriminantRange c) (E F G : ConjugatePair c)
     (signed : E.mass+G.mass=1) (ordinary : F.mass<1) (order : E.hi<F.hi)
     (minE : 1<E.lo) (parity : E.trace%2=(E.coeff*c)%2)
@@ -196,9 +192,7 @@ theorem fibonacci_product_of_conductor_estimates {C : Type*} [Category* C] [Fusi
     (pell : U^2=4+c*V^2) (short : ShortFunctional c U V)
     (both : 2*F.gap^2+E.gap^2+G.gap^2≤4/(c:ℝ))
     (onlySigned : E.gap^2+G.gap^2≤(c.gcd 4:ℕ)/(c:ℝ))
-    (fp : fusionGlobalFPDim (C:=C) ℂ=F.hi) :
-    E.hi=5 ∧ fusionGlobalFPDim (C:=C) ℂ=(15+5*Real.sqrt 5)/2 ∧
-      Model.fibonacciSquared.Represents C ∧ AdmitsSphericalStructure C := by
+: c=5 ∧ E.hi=5 ∧ F.hi=(15+5*Real.sqrt 5)/2 := by
   obtain ⟨t,ht⟩ := ratioTrace
   obtain ⟨k,hk⟩ := fNorm
   have fk : (E.norm:ℝ)=F.norm*k := by exact_mod_cast hk
@@ -266,10 +260,35 @@ theorem fibonacci_product_of_conductor_estimates {C : Type*} [Category* C] [Fusi
     ⟨k,hk⟩ fTrace fIrr divF F.discriminant different
   simp only [Prod.mk.injEq] at final
   obtain ⟨d,et,ec,_,ft,fc,_⟩ := final
-  have fib := fibonacci_product_of_profiles sd rank row gNorm ⟨gIrr,G.norm_pos⟩ massEq G.discriminant
-    gapStrict ⟨k,hk⟩ fTrace fIrr divF F.discriminant fp (fp ▸ order)
-  refine ⟨?_,?_,fib⟩
+  refine ⟨d,?_,?_⟩
   · norm_num [ConjugatePair.hi,upperRoot,et,ec,d]
-  · rw [fp]; norm_num [ConjugatePair.hi,upperRoot,ft,fc,d]
+  · norm_num [ConjugatePair.hi,upperRoot,ft,fc,d]
+
+/-- Section 3.4 from the two conductor estimates. Here E is the signed
+dimension pair, F the ordinary Perron pair and G the complementary signed
+pair. The remaining inputs are quadratic-integer coordinates, the two
+induction norm divisibilities and the trace of the dimension ratio.
+The proof computes the two global dimensions and identifies the based ring. -/
+theorem fibonacci_product_of_conductor_estimates {C : Type*} [Category* C] [FusionCategory ℂ C]
+    [Fintype (SimpleClass C)] (sd : SelfDualSimples C) (rank : Fintype.card (SimpleClass C)=4)
+    {c U V : ℕ} (disc : DiscriminantRange c) (E F G : ConjugatePair c)
+    (signed : E.mass+G.mass=1) (ordinary : F.mass<1) (order : E.hi<F.hi)
+    (minE : 1<E.lo) (parity : E.trace%2=(E.coeff*c)%2)
+    (divE : c∣E.trace) (divF : c∣F.trace) (dn : E.norm∣E.trace^2)
+    (gNorm : G.norm∣E.norm) (fNorm : F.norm∣E.norm) (gIrr : 0<G.coeff) (fIrr : 0<F.coeff)
+    (ratioTrace : ∃ t : ℤ,E.hi/F.hi+E.lo/F.lo=(t:ℝ))
+    (unit : (U:ℝ)=G.hi/G.lo+G.lo/G.hi) (trace : 3≤U) (unitIrr : 0<V)
+    (pell : U^2=4+c*V^2) (short : ShortFunctional c U V)
+    (both : 2*F.gap^2+E.gap^2+G.gap^2≤4/(c:ℝ))
+    (onlySigned : E.gap^2+G.gap^2≤(c.gcd 4:ℕ)/(c:ℝ))
+    (fp : fusionGlobalFPDim (C:=C) ℂ=F.hi) :
+    E.hi=5 ∧ fusionGlobalFPDim (C:=C) ℂ=(15+5*Real.sqrt 5)/2 ∧
+      Model.fibonacciSquared.Represents C ∧ AdmitsSphericalStructure C := by
+  obtain ⟨_,dim,perron⟩ := profile_of_conductor_estimates disc E F G signed ordinary order minE parity
+    divE divF dn gNorm fNorm gIrr fIrr ratioTrace unit trace unitIrr pell short both onlySigned
+  have p := fp.trans perron
+  refine ⟨dim,p,fibonacci_product_of_quadratic_profile sd rank ?_⟩
+  rw [p]
+  nlinarith only [Real.sq_sqrt (by norm_num : (0:ℝ)≤5)]
 
 end Papers.Rank4.QuadraticConductor

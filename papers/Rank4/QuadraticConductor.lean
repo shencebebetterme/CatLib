@@ -30,7 +30,9 @@ private theorem coeff_pos {c : ℕ} (P : ConjugatePair c) (ord : P.lo<P.hi) : 0<
 /-- From the signed and ordinary conductor estimates on the actual quadratic
 spectrum, all arithmetic inputs to §3.4 follow from the category. -/
 theorem fibonacci_product_of_quadratic_conductors (hu : e 0=fusionUnitClass ℂ)
-    (ns : ¬AdmitsSphericalStructure C) (deg : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=2)
+    (gap : StrictPerronBounds sd)
+    (field : ∀ i : SimpleClass C, (fusionFPDim ℂ i.rep:ℂ)∈signedDimensionField sd)
+    (deg : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=2)
     (S : QuadraticSpectrumData sd e) {m : ℕ} (sf : Squarefree m) (large : 1<m)
     (radical : (Real.sqrt m:ℂ)∈signedDimensionField sd) (anti : S.τ (Real.sqrt m:ℂ)= -(Real.sqrt m:ℂ))
     (bounds : QuadraticConductorEstimates S (fundamentalDiscriminant m)) :
@@ -40,15 +42,15 @@ theorem fibonacci_product_of_quadratic_conductors (hu : e 0=fusionUnitClass ℂ)
   let : FiniteDimensional ℚ K := (signedDimensionField_finite sd).1
   let c := fundamentalDiscriminant m
   have rank : Fintype.card (SimpleClass C)=4 := by simpa using (Fintype.card_congr e).symm
-  obtain ⟨fc,ec,fo,_⟩ := spectrum_conjugates S hu ns deg
-  obtain ⟨irr,gc,back,ne⟩ := signed_complement_orbit S hu ns deg
+  obtain ⟨fc,ec,fo,_⟩ := spectrum_conjugates S hu deg
+  obtain ⟨irr,gc,back,ne⟩ := signed_complement_orbit S hu gap deg
   obtain ⟨fm,fd⟩ := spectrum_root_arithmetic S hu 0 false
   obtain ⟨em,ed⟩ := spectrum_root_arithmetic S hu 0 true
   obtain ⟨E,eh,el,par⟩ := positive_pair S.pair sf large radical anti em ed.1 ec (S.g_pos 1) S.larger
   obtain ⟨F,fh,fl,_⟩ := positive_pair S.pair sf large radical anti fm fd.1 fc (S.f_pos 1) fo.le
   have Etr := (pair_sum E).trans (congrArg₂ (·+·) eh el)
   have Ftr := (pair_sum F).trans (congrArg₂ (·+·) fh fl)
-  obtain ⟨de,df⟩ := dimension_trace_divisibility S hu ns deg sf large radical anti Etr Ftr
+  obtain ⟨de,df⟩ := dimension_trace_divisibility S hu field deg sf large radical anti Etr Ftr
   have En : (E.norm:ℝ)=S.g 0*S.g 1 := E.product.symm.trans (congrArg₂ (·*·) eh el)
   have Fn : (F.norm:ℝ)=S.f 0*S.f 1 := F.product.symm.trans (congrArg₂ (·*·) fh fl)
   have dnE : E.norm∣E.trace^2 := by
@@ -56,7 +58,7 @@ theorem fibonacci_product_of_quadratic_conductors (hu : e 0=fusionUnitClass ℂ)
     have nr : (E.norm:ℂ)=(S.g 0:ℂ)*S.τ (S.g 0:ℂ) := by rw [ec];exact_mod_cast En
     exact_mod_cast quadratic_norm_divides_trace_sq S.pair (x:=(S.g 0:ℂ)) em (by exact_mod_cast (S.g_pos 0).ne') ed
       (T:=(E.trace:ℤ)) (L:=(E.norm:ℤ)) (by exact_mod_cast tr) (by exact_mod_cast nr)
-  obtain ⟨k,kp,hk,⟨t,ht⟩,_,_,_,order,_⟩ := quadratic_codegree_ratio sd ns S.σ K S.τ S.pair
+  obtain ⟨k,kp,hk,⟨t,ht⟩,_,_,_,order,_⟩ := quadratic_codegree_ratio_of_strict sd gap S.σ K S.τ S.pair
     (perron_mem_signedDimensionField sd) S.signed_mem
   have f1 : S.f 1=(S.τ (fusionGlobalFPDim (C:=C) ℂ:ℂ)).re := by rw [S.fp',S.fp]
   rw [←S.dim,←S.dim',←f1,←S.fp] at hk ht
@@ -69,7 +71,7 @@ theorem fibonacci_product_of_quadratic_conductors (hu : e 0=fusionUnitClass ℂ)
     S.g S.g_pos S.signed
   rw [Fin.sum_univ_four] at fs gs
   have upperOrder := S.dim' ▸ S.dim ▸ S.larger
-  obtain ⟨l,lp,_,_,_,_,_,_,strict⟩ := quadratic_upper_root_comparison sd ns e hu S.σ K S.τ S.pair
+  obtain ⟨l,lp,_,_,_,_,_,_,strict⟩ := quadratic_upper_root_comparison_of_strict sd gap e hu S.σ K S.τ S.pair
     (perron_mem_signedDimensionField sd) S.signed_mem upperOrder
   rw [←S.dim,←S.dim',←f1,←S.fp] at strict
   have ell : (1:ℝ)≤l := by exact_mod_cast lp
@@ -114,7 +116,7 @@ theorem fibonacci_product_of_quadratic_conductors (hu : e 0=fusionUnitClass ℂ)
     rw [pair_sum,gh,gl];rcases ij with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> ring
   have Gn : (G.norm:ℝ)=S.g 2*S.g 3 := by
     rw [←G.product,gh,gl];rcases ij with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> ring
-  have dgn := (S.signed_complement_arithmetic sd e hu ns irr Gtr Gn).2.2.2.2.2.2 E.norm En
+  have dgn := (S.signed_complement_arithmetic_of_spectrum sd e hu irr Gtr Gn).2.2.2.2.2.2 E.norm En
   have Ga : G.mass=1/S.g 2+1/S.g 3 := by
     unfold ConjugatePair.mass;rw [gh,gl];rcases ij with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> ring
   have Gg : G.gap^2=(1/S.g 3-1/S.g 2)^2 := by
@@ -138,11 +140,37 @@ theorem fibonacci_product_of_quadratic_conductors (hu : e 0=fusionUnitClass ℂ)
   · rw [Gg];simpa only [ConjugatePair.gap,el,eh] using bounds.signed
   · rw [fh,S.fp]
 
+/-- The quadratic strict branch of Theorem 3.1. The conductor bounds force
+the original global dimension to be five and identify the based ring. -/
+theorem exceptional_of_quadratic_conductors (sd : SelfDualSimples C)
+    (rank : Fintype.card (SimpleClass C)=4) (gap : StrictPerronBounds sd)
+    (common : signedDimensionField sd=ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯)
+    (field : ∀ i : SimpleClass C, (fusionFPDim ℂ i.rep:ℂ)∈signedDimensionField sd)
+    (deg : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=2)
+    (conductor : ∀ (e : Fin 4 ≃ SimpleClass C) (_ : e 0=fusionUnitClass ℂ) (S : QuadraticSpectrumData sd e) (m : ℕ),
+      1<m → Squarefree m → (Real.sqrt m:ℂ)∈signedDimensionField sd →
+      S.τ (Real.sqrt m:ℂ)= -(Real.sqrt m:ℂ) → QuadraticConductorEstimates S (fundamentalDiscriminant m)) :
+    signedSquaredDimension sd=5 ∧ fusionGlobalFPDim (C:=C) ℂ=(15+5*Real.sqrt 5)/2 ∧
+      Model.fibonacciSquared.Represents C ∧ AdmitsSphericalStructure C := by
+  obtain ⟨e,hu,_⟩ := category_number_duality ℂ rank
+  obtain ⟨S⟩ := exists_quadratic_spectrum_of_common_field sd e hu common deg
+  let : FiniteDimensional ℚ (signedDimensionField sd) := (signedDimensionField_finite sd).1
+  obtain ⟨fc,_,fo,irr⟩ := spectrum_conjugates S hu deg
+  obtain ⟨fm,fd⟩ := spectrum_root_arithmetic S hu 0 false
+  obtain ⟨m,large,sf,rm,anti⟩ := exists_squarefree_radical S.pair fo fm fd.1 fc irr
+  obtain ⟨h,rest⟩ := fibonacci_product_of_quadratic_conductors hu gap field deg S sf large rm anti
+    (conductor e hu S m large sf rm anti)
+  refine ⟨S.σ.injective ?_,rest⟩
+  rw [map_ofNat]
+  apply Complex.ext
+  · simpa only [Complex.re_ofNat,←S.dim] using h
+  · simpa only [Complex.im_ofNat] using (signed_dimension_perron_bound sd S.σ).1
+
 /-- The quadratic branch of rank-four sphericality follows directly from
 (3.9) for the field of the actual character values. -/
 theorem spherical_of_quadratic_conductors (rank : Fintype.card (SimpleClass C)=4)
     (deg : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=2)
-    (conductor : ∀ (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C)
+    (conductor : ∀ (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C) (_ : e 0=fusionUnitClass ℂ)
       (S : QuadraticSpectrumData sd e) (m : ℕ), 1<m → Squarefree m →
       (Real.sqrt m:ℂ)∈signedDimensionField sd → S.τ (Real.sqrt m:ℂ)= -(Real.sqrt m:ℂ) →
       QuadraticConductorEstimates S (fundamentalDiscriminant m)) :
@@ -151,13 +179,10 @@ theorem spherical_of_quadratic_conductors (rank : Fintype.card (SimpleClass C)=4
   have sd : SelfDualSimples C := by
     by_contra no
     exact ns (spherical_of_not_selfDualSimples rank no)
-  obtain ⟨e,hu,_⟩ := category_number_duality ℂ rank
-  obtain ⟨S⟩ := exists_quadratic_spectrum sd e hu ns deg
-  let : FiniteDimensional ℚ (signedDimensionField sd) := (signedDimensionField_finite sd).1
-  obtain ⟨fc,_,fo,irr⟩ := spectrum_conjugates S hu ns deg
-  obtain ⟨fm,fd⟩ := spectrum_root_arithmetic S hu 0 false
-  obtain ⟨m,large,sf,rm,anti⟩ := exists_squarefree_radical S.pair fo fm fd.1 fc irr
-  exact ns (fibonacci_product_of_quadratic_conductors hu ns deg S sf large rm anti
-    (conductor sd e S m large sf rm anti)).2.2.2
+  have common := signedDimensionField_eq_perron_of_nonspherical sd rank ns
+  have field (i : SimpleClass C) : (fusionFPDim ℂ i.rep:ℂ)∈signedDimensionField sd := by
+    rw [common];exact fpDim_mem_perronField sd rank ns i
+  exact ns (exceptional_of_quadratic_conductors sd rank (strictPerronBounds_of_nonspherical sd ns)
+    common field deg (conductor sd)).2.2.2
 
 end Papers.Rank4.QuadraticConductor
