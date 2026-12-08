@@ -3,7 +3,7 @@ module
 public import CatLib.TensorCategory.Basic
 
 public import CatLib.Classification.RankFour.QuadraticSpectrumData
-public import CatLib.Classification.RankFour.QuadraticRationalComplements
+public import CatLib.Classification.RankFour.QuadraticGaloisPairing
 public import papers.Rank4.QuadraticSphericality
 public import papers.Rank4.QuadraticBounds
 
@@ -52,21 +52,12 @@ theorem quadratic_short_complements_of_nonspherical (sd : SelfDualSimples C) (e 
     rw [S.signed,Polynomial.eval_prod]
     exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hi])
 
-/-- Lemma 7.7. The two complementary signed codegrees cannot both
+/-- Section 3.2 of v2. The two complementary signed codegrees cannot both
 be rational, including when the two characters have the same codegree. -/
 theorem quadratic_signed_complements_not_both_rational (sd : SelfDualSimples C)
     (e : Fin 4 ≃ SimpleClass C) (hu : e 0=fusionUnitClass ℂ) (ns : ¬AdmitsSphericalStructure C)
     (degree : Module.finrank ℚ ℚ⟮(fusionGlobalFPDim (C:=C) ℂ:ℂ)⟯=2) (S : QuadraticSpectrumData sd e) :
     ¬((∃ q : ℚ,(q:ℝ)=S.g 2) ∧ (∃ q : ℚ,(q:ℝ)=S.g 3)) := by
-  rintro ⟨r,t⟩
-  have rank : Fintype.card (SimpleClass C)=4 := by simpa using (Fintype.card_congr e).symm
-  have sq : Module.finrank ℚ (signedDimensionField sd)=2 := by
-    rwa [signedDimensionField_eq_perron_of_nonspherical sd rank ns]
-  have noTwo (i : Fin 4) : S.g i≠2 := by
-    intro h
-    apply ns (spherical_of_quadratic_signed_codegree_two sd e hu sq ?_)
-    rw [S.signed,Polynomial.eval_prod]
-    exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [h])
-  exact ns (spherical_of_globalFPDim_lt_1000 rank (S.cutoff_of_rational_signed_complements sd e hu ns noTwo r t))
+  exact S.rational_complements_excluded sd e hu ns degree
 
 end Papers.Rank4

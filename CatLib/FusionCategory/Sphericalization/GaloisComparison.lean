@@ -55,7 +55,7 @@ theorem galois_codegree_ratio_le {A : Type*} [Category* A] [FusionCategory ℂ A
   obtain ⟨b,_,ev⟩ := InducedUnit.exists_galois_column p hs sd τ.toRingEquiv
   have h := re_character_le_positive χ f hf b.1.rep.1
   change (χ _).re ≤ (F (GrothendieckRing.of b.1.rep.1)).re at h
-  simpa only [ev,AlgEquiv.toRingEquiv_eq_coe,AlgEquiv.coe_ringEquiv] using h
+  simpa only [ev,AlgEquiv.coe_toRingEquiv] using h
 
 namespace SelfDualSphericalization
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)] (sd : SelfDualSimples C)
