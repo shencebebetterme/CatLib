@@ -48,6 +48,24 @@ theorem sMatrix_eq_transfer_character (p : PivotalStructure C) (r : RibbonStruct
 
 variable [Fintype (SimpleClass C)] [Fintype (SimpleClass (Center C))]
 
+omit [Fintype (SimpleClass (Center C))] in
+/-- For a conjugate of the pivotal character, dividing its transfer row by the
+spherical dimension sends each vacuum coordinate through that conjugation. -/
+theorem galois_vacuum_entry (p : PivotalStructure C) (hs : p.IsSpherical)
+    (σ : ℂ ≃+* ℂ) {b : SimpleClass (Center C)}
+    (transfer : HasTransferCharacter p b.rep (σ.toRingHom.comp (pivotalCharacter p)))
+    (dim : pivotalDimension ℂ p b.rep.1 = (∑ i : SimpleClass C, pivotalDimension ℂ p i.rep^2) /
+      codegree (σ.toRingHom.comp (pivotalCharacter p))) (j : SimpleClass (Center C)) :
+    let D := ∑ a : SimpleClass C, pivotalDimension ℂ p a.rep ^ 2
+    (ribbonCenterOfSpherical ℂ p hs).sMatrix ℂ b j / D = σ (pivotalDimension ℂ p j.rep.1 / D) := by
+  intro D
+  have cg : codegree (σ.toRingHom.comp (pivotalCharacter p)) = σ D := by simp [codegree,D]
+  rw [sMatrix_eq_transfer_character p _ (centerBraidingTwist_induced p) transfer,dim,cg,map_div₀]
+  simp only [RingHom.comp_apply,RingEquiv.toRingHom_eq_coe,RingHom.coe_coe,pivotalCharacter_of]
+  change σ (pivotalDimension ℂ p j.rep.1) * (D / σ D) / D = _
+  have nz : D ≠ 0 := sphericalGlobalDimension_ne_zero p hs
+  field_simp [nz]
+
 /-- The twist-fixed rows for distinct conjugates of the dimension character
 are distinct. Their normalized entries in every column are the conjugates of
 the normalized vacuum entries. -/
@@ -65,12 +83,7 @@ theorem exists_galois_vacuum_rows {G : Type*} (p : PivotalStructure C) (hs : p.I
   have ht : CenterTwistInducedBy p r.toBraidingTwist := centerBraidingTwist_induced p
   obtain ⟨B,hB⟩ := constituents_with_transfer_of_selfDual_characters p hs sd ψ distinct
   refine ⟨B,fun g => ⟨inducedUnitSupport_twist p r ht _ (B g).2,fun j => ?_⟩⟩
-  have cg : codegree (ψ g) = σ g D := by simp [ψ,codegree,D]
-  rw [sMatrix_eq_transfer_character p r ht (hB g).2, (hB g).1,cg,map_div₀]
-  simp only [ψ,RingHom.comp_apply,RingEquiv.toRingHom_eq_coe,RingHom.coe_coe,pivotalCharacter_of]
-  change σ g (pivotalDimension ℂ p j.rep.1) * (D / σ g D) / D = _
-  have nz : D ≠ 0 := sphericalGlobalDimension_ne_zero p hs
-  field_simp [nz]
+  exact galois_vacuum_entry p hs (σ g) (hB g).2 (hB g).1 j
 
 /-- On any distinct family of induced character columns the normalized orbit
 row is the reciprocal conjugate codegree. On the sphericalization the cover
