@@ -130,20 +130,25 @@ theorem TensorWordRotation.block_add {L : C} (R : TensorWordRotation L) (T : C) 
     ← Category.assoc (R.rotate Y (Z ⊗ X) _), R.tensor,
     ← Category.assoc, ← R.natural_first, last]
 
+/-- Moving the cut through (k+1) factors in a nonempty homogeneous word
+is a single rotation of the entire initial block. -/
+theorem TensorWordRotation.iterate_eq_block {L : C} (R : TensorWordRotation L) (T : C)
+    (m k : ℕ) (hk : k ≤ m) (f : L ⟶ tensorPowerObject T (m+1)) :
+    (R.block T 1 m (m+1) (by omega))^[k+1] f =
+      R.block T (k+1) (m-k) (m+1) (by omega) f := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Function.iterate_succ_apply', ih (by omega)]
+    have step := R.block_add T (k+1) 1 (m-(k+1)) (m+1) (by omega) f
+    simpa only [show 1+(m-(k+1)) = m-k by omega, show m-(k+1)+(k+1) = m by omega] using step
+
 /-- Iterating the first cut through a nonempty word moves the full word
 past the source. -/
 theorem TensorWordRotation.iterate_block {L : C} (R : TensorWordRotation L) (T : C) (m : ℕ)
     (f : L ⟶ tensorPowerObject T (m+1)) :
     (R.block T 1 m (m+1) (by omega))^[m+1] f = R.block T (m+1) 0 (m+1) (by omega) f := by
-  have accum (k : ℕ) (hk : k ≤ m) : (R.block T 1 m (m+1) (by omega))^[k+1] f =
-      R.block T (k+1) (m-k) (m+1) (by omega) f := by
-    induction k with
-    | zero => simp
-    | succ k ih =>
-      rw [Function.iterate_succ_apply', ih (by omega)]
-      have step := R.block_add T (k+1) 1 (m-(k+1)) (m+1) (by omega) f
-      simpa only [show 1+(m-(k+1)) = m-k by omega, show m-(k+1)+(k+1) = m by omega] using step
-  simpa only [Nat.sub_self] using accum m le_rfl
+  simpa only [Nat.sub_self] using R.iterate_eq_block T m m le_rfl f
 
 variable [RightRigidCategory C]
 
