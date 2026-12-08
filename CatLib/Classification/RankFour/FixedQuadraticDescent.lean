@@ -6,6 +6,8 @@ public import CatLib.Classification.RankFour.FixedDimensionRows
 public import CatLib.Classification.RankFour.FixedQuadraticCriterion
 public import CatLib.Classification.RankFour.QuadraticOrbitData
 
+public import CatLib.NumberTheory.QuadraticEmbeddings
+
 /-! # The unbounded fixed-invertible branch is spherical -/
 
 @[expose] public section
@@ -16,17 +18,7 @@ open scoped Classical IntermediateField
 set_option backward.isDefEq.respectTransparency false
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
 
-/-- The quadratic trace formula puts the conjugate back in the same field
-and makes conjugation an involution there. -/
-theorem trace_conjugate {K : IntermediateField ℚ ℂ} [FiniteDimensional ℚ K] {τ : ℂ ≃+* ℂ}
-    (pair : ∀ z : K, ((Algebra.trace ℚ K z:ℚ):ℂ)=(z:ℂ)+τ z ∧ ((Algebra.norm ℚ z:ℚ):ℂ)=(z:ℂ)*τ z)
-    {z : ℂ} (hz : z∈K) : τ z ∈ K ∧ τ (τ z)=z := by
-  let a := Algebra.trace ℚ K (⟨z,hz⟩ : K)
-  have tr : (a:ℂ)=z+τ z := (pair ⟨z,hz⟩).1
-  have eq : τ z = (a:ℂ)-z := by linear_combination -tr
-  have other := congrArg τ tr
-  simp only [map_ratCast,map_add] at other
-  exact ⟨eq ▸ K.sub_mem (K.algebraMap_mem a) hz,by linear_combination tr-other⟩
+export CatLib.QuadraticCharacter (trace_conjugate)
 
 /-- A nonunit invertible simple bounds the global dimension in a putative
 nonspherical self-dual category of rank four. No assumptions on the character

@@ -1,5 +1,7 @@
 module
 
+public import CatLib.NumberTheory.QuadraticIntegerCoordinates
+
 public import papers.Rank4.QuadraticConductorUnits
 public import papers.Rank4.QuadraticFibonacciProduct
 
@@ -19,24 +21,7 @@ The trace is a and the difference between the conjugates is b√c. -/
 noncomputable def upperRoot (c a b : ℕ) : ℝ := ((a:ℝ)+b*Real.sqrt c)/2
 noncomputable def lowerRoot (c a b : ℕ) : ℝ := ((a:ℝ)-b*Real.sqrt c)/2
 
-/-- Summing the squared differences of orthogonal conjugate character
-rows proves the discriminant divides the trace of their codegrees. -/
-theorem discriminant_dvd_character_trace {ι : Type*} [Fintype ι]
-    {c a : ℕ} (x x' : ι → ℝ) (b : ι → ℤ)
-    (coord : ∀ i, x i-x' i=(b i:ℝ)*Real.sqrt c)
-    (orth : ∑ i,x i*x' i=0) (mass : (a:ℝ)=(∑ i,x i^2)+(∑ i,x' i^2)) :
-    c∣a := by
-  have tr : (a:ℝ)=∑ i,(x i-x' i)^2 := by
-    rw [mass,←Finset.sum_add_distrib]
-    have zero : (∑ i,2*(x i*x' i))=0 := by rw [←Finset.mul_sum,orth,mul_zero]
-    calc
-      _ = (∑ i, (x i^2+x' i^2)) - ∑ i,2*(x i*x' i) := by rw [zero,sub_zero]
-      _ = _ := by
-        rw [←Finset.sum_sub_distrib]
-        exact Finset.sum_congr rfl fun i _ => by ring
-  simp only [coord,mul_pow,Real.sq_sqrt (Nat.cast_nonneg c),←Finset.sum_mul] at tr
-  have div : (c:ℤ)∣(a:ℤ) := ⟨∑ i,b i^2,by exact_mod_cast (tr.trans (mul_comm ..))⟩
-  exact_mod_cast div
+export CatLib.QuadraticCharacter (discriminant_dvd_character_trace)
 
 private theorem root_product {c a b n : ℕ} (disc : a^2=4*n+c*b^2) :
     upperRoot c a b * lowerRoot c a b=n := by

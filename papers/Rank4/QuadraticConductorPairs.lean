@@ -57,27 +57,7 @@ theorem positive_pair {m : ℕ} (sf : Squarefree m) (large : 1<m)
   exact_mod_cast (show ((z.trace.toNat:ℤ)%2)=(z.coeff.toNat*(c:ℤ))%2 by
     rwa [Int.toNat_of_nonneg tz,Int.toNat_of_nonneg bz])
 
-/-- Orthogonality and the discriminant coordinates give c dividing the trace
-of the codegree for either distinguished pair of character rows. -/
-theorem trace_dvd_of_conjugate_rows {ι : Type*} [Fintype ι] {m : ℕ} (sf : Squarefree m)
-    (large : 1<m) (rm : (Real.sqrt m:ℂ)∈K) (anti : τ (Real.sqrt m:ℂ)= -(Real.sqrt m:ℂ))
-    (x : ι → ℂ) (mem : ∀ i,x i∈K) (int : ∀ i,IsIntegral ℤ (x i))
-    (orth : ∑ i,x i*τ (x i)=0) {a : ℕ}
-    (mass : (a:ℂ)=(∑ i,x i^2)+(∑ i,τ (x i)^2)) :
-    fundamentalDiscriminant m ∣ a := by
-  let c := fundamentalDiscriminant m
-  classical
-  have coord (i) : x i-τ (x i)=((integerCoordinates pair sf large rm anti (mem i) (int i)).some.coeff:ℂ)*(Real.sqrt c:ℂ) :=
-    (integerCoordinates pair sf large rm anti (mem i) (int i)).some.difference
-  let b (i) := (integerCoordinates pair sf large rm anti (mem i) (int i)).some.coeff
-  have tr : (a:ℂ)=∑ i,(x i-τ (x i))^2 := by
-    simp only [sub_sq,Finset.sum_add_distrib,Finset.sum_sub_distrib]
-    have zero : (∑ i,2*x i*τ (x i))=0 := by simp only [mul_assoc,←Finset.mul_sum,orth,mul_zero]
-    rw [zero,sub_zero,mass]
-  have sq : (Real.sqrt c:ℂ)^2=(c:ℂ) := by exact_mod_cast Real.sq_sqrt (Nat.cast_nonneg c)
-  simp only [coord,mul_pow,sq,←Finset.sum_mul] at tr
-  have div : (c:ℤ)∣(a:ℤ) := ⟨∑ i,b i^2,by exact_mod_cast tr.trans (mul_comm ..)⟩
-  exact_mod_cast div
+export CatLib.QuadraticCharacter (trace_dvd_of_conjugate_rows)
 
 /-- The upper complementary codegree divided by the lower one is a unit
 of norm one. Its conjugate trace has the Pell coordinates of §3.4. -/
