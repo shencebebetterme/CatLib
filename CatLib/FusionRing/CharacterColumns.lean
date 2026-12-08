@@ -84,4 +84,26 @@ theorem sum_inv_character_norm_sq (B : BasedRingData I A) (χ : I → A →+* �
   simp only [one,map_one,star_one,one_mul,one_div,ite_true] at col
   exact_mod_cast col
 
+/-- Recover the coefficient of any distinguished basis element using the full
+character table. At the unit this is the sum of the character values divided
+by their formal codegrees. -/
+theorem basisCoeff_eq_character_sum (B : BasedRingData I A) (χ : I → A →+* ℂ)
+    (distinct : Function.Injective χ) (dual : ∀ a i, χ a (B.basis (B.dual i)) = star (χ a (B.basis i)))
+    (e : I) (one : B.basis e = 1) (i : I) (x : A) :
+    (B.basis.repr x i : ℂ) =
+      ∑ a, star (χ a (B.basis i)) * χ a x / (∑ k, ‖χ a (B.basis k)‖^2 : ℝ) := by
+  let f (a : I) : ℂ := (∑ k, ‖χ a (B.basis k)‖^2 : ℝ)
+  let L := (Int.castRingHom ℂ).toIntLinearMap.comp (B.basis.coord i)
+  let M : A →ₗ[ℤ] ℂ := ∑ a, (star (χ a (B.basis i)) / f a) • (χ a).toIntLinearMap
+  have eq : L = M := by
+    apply B.basis.ext
+    intro j
+    change ((B.basis.repr (B.basis j) i : ℤ) : ℂ) = _
+    rw [Module.Basis.repr_self]
+    simp only [Finsupp.single_apply]
+    have h := B.character_column_orthogonality χ distinct dual e one i j
+    simpa [M, LinearMap.sum_apply, f, div_mul_eq_mul_div, eq_comm] using h.symm
+  have h := DFunLike.congr_fun eq x
+  simpa [L,M,LinearMap.sum_apply,f,div_mul_eq_mul_div] using h
+
 end CatLib.BasedRingData

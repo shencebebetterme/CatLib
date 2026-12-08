@@ -2,7 +2,7 @@ module
 
 public import CatLib.Classification.RankFour.QuarticWeightedMoments
 public import papers.Rank4.Casimir
-public import Mathlib.LinearAlgebra.Vandermonde
+public import CatLib.LinearAlgebra.PowerMoments
 
 /-! # Exact trace determinants for the quartic profiles in §3.5
 
@@ -48,12 +48,12 @@ theorem poly_roots (P : RatioPolynomial) (x : Fin 4 → ℝ) (r : P.roots (x 0) 
   simp only [poly,a,b,c,d]
   ring
 
-private def μ (x q : Fin 4 → ℝ) (n : ℕ) := ∑ i, q i*x i^n
+private abbrev μ (x q : Fin 4 → ℝ) := CatLib.powerMoment x q
 
 private theorem recurrence (P : RatioPolynomial) (x q : Fin 4 → ℝ)
     (roots : ∀ i, poly P (x i)=0) (n : ℕ) :
     μ x q (n+4)=P.t*μ x q (n+3)-P.s*μ x q (n+2)+P.k*μ x q (n+1)-P.h*μ x q n := by
-  simp only [μ,Finset.mul_sum,←Finset.sum_sub_distrib,←Finset.sum_add_distrib]
+  simp only [μ,CatLib.powerMoment,Finset.mul_sum,←Finset.sum_sub_distrib,←Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro i _
   simp only [poly] at roots
@@ -71,19 +71,17 @@ private theorem gram_eq_form (P : RatioPolynomial) (x q : Fin 4 → ℝ) (rs : �
   have seq : ∀ j : Fin 7, moments P (μ x q 0) (μ x q 1) (μ x q 2) (μ x q 3) j=μ x q j := by
     intro j
     fin_cases j <;> simp [moments,←four,←five,←six,Matrix.cons_val]
-  ext i j
-  simp only [gram,seq]
-  unfold form
-  rw [Matrix.mul_apply]
-  simp only [μ,Matrix.mul_diagonal,Matrix.transpose_apply,Matrix.vandermonde_apply,pow_add]
-  apply Finset.sum_congr rfl
-  intro k _
-  ring
+  calc
+    _ = Matrix.of (fun i j : Fin 4 => μ x q (i.val + j.val)) := by
+      ext i j
+      exact seq ⟨i.val + j.val, by omega⟩
+    _ = form x q := CatLib.powerMoment_matrix x q
 
 private theorem form_det (x q : Fin 4 → ℝ) :
     (form x q).det=(Matrix.vandermonde x).det^2 * ∏ i,q i := by
-  simp only [form,Matrix.det_mul,Matrix.det_transpose,Matrix.det_diagonal]
-  ring
+  unfold form
+  rw [← CatLib.powerMoment_matrix]
+  exact CatLib.det_powerMoment_matrix x q
 
 private def cast (M : Matrix (Fin 4) (Fin 4) ℤ) : Matrix (Fin 4) (Fin 4) ℝ :=
   (Int.castRingHom ℝ).mapMatrix M
@@ -110,11 +108,11 @@ private theorem form_equalities (P : RatioPolynomial) (x q : Fin 4 → ℝ)
     rw [ordinary,cast_moments,←gram_eq_form P x _ rs]
     congr 2
     all_goals obtain ⟨a,b,c,_d⟩ := r
-    all_goals simp [μ,Fin.sum_univ_four,a,b,c]
+    all_goals simp [μ,CatLib.powerMoment,Fin.sum_univ_four,a,b,c]
     all_goals ring
   have wt : cast (weighted P m₂ m₃)=form x q := by
     rw [weighted,cast_moments,←gram_eq_form P x _ rs]
-    simp [μ,mass,m₁,sec,third]
+    simp [μ,CatLib.powerMoment,mass,m₁,sec,third]
   exact ⟨ord,wt⟩
 
 /-- The ordinary discriminant and the weighted index-square expression
