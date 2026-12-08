@@ -38,6 +38,31 @@ theorem restrictedDimension_eq (p : PivotalStructure C) (σ : ℂ ≃ₐ[ℚ] �
   simp [restrictedDimension,restrictionCoeff,val]
   rfl
 
+/-- At any real embedding of the pivotal dimensions, each real twist moment
+is the corresponding embedded trace on the induced object. -/
+theorem inducedSimple_real_twist_moment (p : PivotalStructure C) (hs : p.IsSpherical)
+    (σ : ℂ ≃ₐ[ℚ] ℂ) {d : SimpleClass C → ℝ} (val : ∀ j, σ (pivotalDimension ℂ p j.rep)=(d j:ℂ))
+    (i : SimpleClass C) (n : ℕ) :
+    let r := ribbonCenterOfSpherical ℂ p hs
+    let w (b : SimpleClass (Center C)) := (restrictionCoeff ℂ (Center.forget C) i b:ℝ)*restrictedDimension d b
+    let z (b : SimpleClass (Center C)) := σ (twistScalar ℂ r b)
+    (∑ b,w b*(z b^n).re)=(σ (RankThree.inductionTwistTrace r i n)).re := by
+  intro r w z
+  let I := (inductionAdjunction (C:=C) ℂ).1
+  let u (b : SimpleClass (Center C)) := restrictionCoeff ℂ (Center.forget C) i b
+  have ht := centerBraidingTwist_induced p
+  have spec' := ribbonTrace_twist_pow ℂ r (I.obj i.rep) n
+  have coef (b : SimpleClass (Center C)) : Module.finrank ℂ (b.rep ⟶ I.obj i.rep)=u b :=
+    adjoint_multiplicity ℂ (inductionAdjunction (C:=C) ℂ).2 i b
+  change RankThree.inductionTwistTrace r i n = _ at spec'
+  simp_rw [coef,centerDimension_eq_pivotalDimension p r ht] at spec'
+  rw [spec',map_sum,Complex.re_sum]
+  apply Finset.sum_congr rfl
+  intro b _
+  simp only [map_mul,map_natCast,map_pow,restrictedDimension_eq p σ val,w,z]
+  rw [mul_comm _ (restrictedDimension d b:ℂ),←mul_assoc]
+  simp [u,mul_comm]
+
 /-- Zeroth, first and second real twist moments at an embedding of the dimension row. -/
 theorem inducedSimple_real_moments (p : PivotalStructure C) (hs : p.IsSpherical)
     (σ : ℂ ≃ₐ[ℚ] ℂ) {d : SimpleClass C → ℝ} (val : ∀ j, σ (pivotalDimension ℂ p j.rep)=(d j:ℂ))
@@ -61,18 +86,8 @@ theorem inducedSimple_real_moments (p : PivotalStructure C) (hs : p.IsSpherical)
       (twistScalar_isOfFinOrder ℂ r b (Vafa.simpleTwist_isOfFinOrder ℂ r b))
     exact Complex.norm_eq_one_of_pow_eq_one (by simp only [z,←map_pow,h,map_one]) hk.ne'
   let t (n : ℕ) := RankThree.inductionTwistTrace r i n
-  have spec (n : ℕ) : ∑ b,w b*(z b^n).re=(σ (t n)).re := by
-    have spec' := ribbonTrace_twist_pow ℂ r (I.obj i.rep) n
-    have coef (b : SimpleClass (Center C)) : Module.finrank ℂ (b.rep ⟶ I.obj i.rep)=u b :=
-      adjoint_multiplicity ℂ (inductionAdjunction (C:=C) ℂ).2 i b
-    change t n = _ at spec'
-    simp_rw [coef,centerDimension_eq_pivotalDimension p r ht] at spec'
-    rw [spec',map_sum,Complex.re_sum]
-    apply Finset.sum_congr rfl
-    intro b _
-    simp only [map_mul,map_natCast,map_pow,restrictedDimension_eq p σ val,w,z]
-    rw [mul_comm _ (restrictedDimension d b:ℂ),←mul_assoc]
-    simp [mul_comm]
+  have spec (n : ℕ) : ∑ b,w b*(z b^n).re=(σ (t n)).re :=
+    inducedSimple_real_twist_moment p hs σ val i n
   have t1 : t 1=0 := by
     have e := induction_twistTrace_zero_of_hom_zero p hs r ht i.rep (by
       intro f
