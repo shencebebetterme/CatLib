@@ -2,7 +2,7 @@ module
 
 public import CatLib.FusionRing.CharacterNorm
 public import CatLib.FusionCategory.Sphericalization.ComplexSignQuotient
-public import CatLib.FusionCategory.Center.DualCodegreeColumns
+public import CatLib.FusionCategory.Center.GaloisVacuumRingUnit
 public import CatLib.FusionCategory.Center.PerronTransfer
 
 /-! # Galois units in the integral signed Grothendieck ring -/
@@ -40,6 +40,22 @@ variable [IsFusionCategory ℂ (Center (Cover C))] [Fintype (SimpleClass (Center
 of its central constituent is a unit after imposing the negative sign.
 Every signed character evaluates this unit as the ratio of its formal
 codegree to its conjugate. -/
+theorem exists_signedGaloisUnit_of_automorphism (σ : ℂ ≃+* ℂ) :
+    ∃ B : ↥(inducedUnitSupport (C := Cover C)),
+      HasTransferCharacter (coverPivotal C) B.1.rep (σ.toRingHom.comp (pivotalCharacter (coverPivotal C))) ∧
+      IsUnit (q (GrothendieckRing.of B.1.rep.1)) ∧
+      ∀ χ : signedGrothendieckRing C →+* ℂ, χ (q (GrothendieckRing.of B.1.rep.1)) =
+        signedQuotientCodegree C χ / σ (signedQuotientCodegree C χ) := by
+  obtain ⟨B,hB,unit,col⟩ := exists_galois_dualCodegree_unit (coverPivotal C) (coverPivotal_spherical C) σ
+  have under : IsUnit (GrothendieckRing.of B.1.rep.1) := by
+    simpa using unit.map ModularDimension.forgetRingHom
+  refine ⟨B,hB,under.map q,fun ξ => ?_⟩
+  have h := col (ξ.comp q)
+  simpa only [RingHom.comp_apply,signedQuotientCodegree_pullback,map_mul,map_ofNat,
+    mul_div_mul_left _ _ (two_ne_zero : (2 : ℂ) ≠ 0)] using h
+
+set_option linter.unusedVariables false in
+/-- Specialization of the signed unit construction to a commutative cover ring. -/
 theorem exists_signedGaloisUnit
     (comm : ∀ i j l : SimpleClass (Cover C), fusionMultiplicity ℂ i.rep j.rep l.rep =
       fusionMultiplicity ℂ j.rep i.rep l.rep) (σ : ℂ ≃+* ℂ) :
@@ -47,25 +63,8 @@ theorem exists_signedGaloisUnit
       HasTransferCharacter (coverPivotal C) B.1.rep (σ.toRingHom.comp (pivotalCharacter (coverPivotal C))) ∧
       IsUnit (q (GrothendieckRing.of B.1.rep.1)) ∧
       ∀ χ : signedGrothendieckRing C →+* ℂ, χ (q (GrothendieckRing.of B.1.rep.1)) =
-        signedQuotientCodegree C χ / σ (signedQuotientCodegree C χ) := by
-  let p := coverPivotal C
-  obtain ⟨B,hB,col⟩ := exists_galois_dualCodegree_column p (coverPivotal_spherical C) σ
-  obtain ⟨χ,sep⟩ := exists_full_character_family p comm
-  let x := GrothendieckRing.of B.1.rep.1
-  have inj : Function.Injective χ := by
-    intro i j h
-    by_contra ne
-    obtain ⟨l,diff⟩ := sep i j ne
-    exact diff (DFunLike.congr_fun h _)
-  have unit : IsUnit x := by
-    apply isUnit_of_character_quotients (simpleBasis ℂ) χ inj x dualCodegree σ
-    · exact fun i he => (dualCodegree_positive (χ i)).ne' (congrArg Complex.re he)
-    · intro i
-      simpa only [dualCodegree,RingHom.comp_apply,RingEquiv.toRingHom_eq_coe,RingHom.coe_coe,map_sum,map_mul] using col (χ i)
-  refine ⟨B,hB,unit.map q,fun ξ => ?_⟩
-  have h := col (ξ.comp q)
-  simpa only [RingHom.comp_apply,signedQuotientCodegree_pullback,map_mul,map_ofNat,
-    mul_div_mul_left _ _ (two_ne_zero : (2 : ℂ) ≠ 0)] using h
+        signedQuotientCodegree C χ / σ (signedQuotientCodegree C χ) :=
+  exists_signedGaloisUnit_of_automorphism C σ
 
 /-- Equation (3.5) on the integral signed quotient. Every signed character
 takes a strictly positive value on the same projected Perron constituent. -/
@@ -93,3 +92,4 @@ theorem exists_signedPerronColumn (f : GrothendieckRing (Cover C) →+* ℝ)
   exact val
 
 end CatLib.IntrinsicSphericalization
+

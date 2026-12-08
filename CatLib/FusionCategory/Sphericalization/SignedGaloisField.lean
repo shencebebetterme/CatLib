@@ -62,9 +62,7 @@ variable [Fintype (SimpleClass (Cover C))] [IsFusionCategory ℂ (Center (Cover 
 
 /-- For each complex embedding of the dimension field, its pivotal
 character constituent realizes the codegree ratios in the integral signed quotient. -/
-theorem signedGaloisUnit_of_embedding
-    (comm : ∀ i j l : SimpleClass (Cover C), fusionMultiplicity ℂ i.rep j.rep l.rep =
-      fusionMultiplicity ℂ j.rep i.rep l.rep) (φ : dimensionField C →ₐ[ℚ] ℂ) :
+theorem signedGaloisUnit_at_embedding (φ : dimensionField C →ₐ[ℚ] ℂ) :
     ∃ B : ↥(inducedUnitSupport (C := Cover C)),
       HasTransferCharacter (coverPivotal C) B.1.rep (φ.toRingHom.comp (liftedDimensionCharacter C)) ∧
       IsUnit (quotientMap (signClass C + 1) (GrothendieckRing.of B.1.rep.1)) ∧
@@ -72,7 +70,7 @@ theorem signedGaloisUnit_of_embedding
         signedQuotientCodegree C χ / φ ⟨signedQuotientCodegree C χ,signedQuotientCodegree_mem C χ⟩ := by
   let := dimensionField_finite C
   obtain ⟨σ,hσ⟩ := extend_complex_embedding (dimensionField C) φ
-  obtain ⟨B,hB,u,val⟩ := exists_signedGaloisUnit C comm σ.toRingEquiv
+  obtain ⟨B,hB,u,val⟩ := exists_signedGaloisUnit_of_automorphism C σ.toRingEquiv
   refine ⟨B,?_,u,fun χ => (val χ).trans (congrArg (_ / ·) (hσ ⟨_,signedQuotientCodegree_mem C χ⟩))⟩
   have eq : σ.toRingEquiv.toRingHom.comp (pivotalCharacter (coverPivotal C)) =
       φ.toRingHom.comp (liftedDimensionCharacter C) := by
@@ -81,4 +79,17 @@ theorem signedGaloisUnit_of_embedding
     exact hσ (liftedDimensionCharacter C x)
   exact eq ▸ hB
 
+set_option linter.unusedVariables false in
+/-- Specialization of the embedding-indexed signed unit to a commutative cover ring. -/
+theorem signedGaloisUnit_of_embedding
+    (comm : ∀ i j l : SimpleClass (Cover C), fusionMultiplicity ℂ i.rep j.rep l.rep =
+      fusionMultiplicity ℂ j.rep i.rep l.rep) (φ : dimensionField C →ₐ[ℚ] ℂ) :
+    ∃ B : ↥(inducedUnitSupport (C := Cover C)),
+      HasTransferCharacter (coverPivotal C) B.1.rep (φ.toRingHom.comp (liftedDimensionCharacter C)) ∧
+      IsUnit (quotientMap (signClass C + 1) (GrothendieckRing.of B.1.rep.1)) ∧
+      ∀ χ : signedGrothendieckRing C →+* ℂ, χ (quotientMap (signClass C + 1) (GrothendieckRing.of B.1.rep.1)) =
+        signedQuotientCodegree C χ / φ ⟨signedQuotientCodegree C χ,signedQuotientCodegree_mem C χ⟩ :=
+  signedGaloisUnit_at_embedding C φ
+
 end CatLib.IntrinsicSphericalization
+

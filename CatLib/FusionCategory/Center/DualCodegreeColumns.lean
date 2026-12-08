@@ -61,4 +61,20 @@ theorem exists_galois_dualCodegree_column (p : PivotalStructure C) (hs : p.IsSph
   field_simp [nD,nfχ] at eq ⊢
   exact eq
 
+/-- The Galois constituent has dimension the global dimension divided by
+its conjugate, simultaneously with the evaluations on all characters. -/
+theorem exists_galois_dualCodegree_column_dimension (p : PivotalStructure C) (hs : p.IsSpherical)
+    (σ : ℂ ≃+* ℂ) :
+    let D := ∑ i : SimpleClass C, pivotalDimension ℂ p i.rep ^ 2
+    ∃ b : ↥(inducedUnitSupport (C := C)),
+      pivotalDimension ℂ p b.1.rep.1 = D / σ D ∧
+      HasTransferCharacter p b.1.rep (σ.toRingHom.comp (pivotalCharacter p)) ∧
+      ∀ χ : GrothendieckRing C →+* ℂ,
+        χ (GrothendieckRing.of b.1.rep.1) = dualCodegree χ / σ (dualCodegree χ) := by
+  intro D
+  obtain ⟨b,transfer,col⟩ := exists_galois_dualCodegree_column p hs σ
+  have cg : dualCodegree (pivotalCharacter p) = D := by
+    simpa using dualCodegree_conjugate_pivotal p hs (RingEquiv.refl ℂ)
+  exact ⟨b,by simpa only [pivotalCharacter_of,cg] using col (pivotalCharacter p),transfer,col⟩
+
 end CatLib.InducedUnit
