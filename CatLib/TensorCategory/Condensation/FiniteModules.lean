@@ -1,5 +1,8 @@
 module
 
+public import CatLib.CategoryTheory.Monoidal.LinearDescent
+public import CatLib.TensorCategory.Condensation.TensorQuotient
+
 public import CatLib.TensorCategory.Condensation.ModuleTensor
 public import CatLib.TensorCategory.Module.ModuleSemisimplicity
 public import CatLib.TensorCategory.Semisimple.FusionConstructors
@@ -87,6 +90,15 @@ theorem finiteAbelian_of_separable (sep : IsSeparableAlgebraObject A) :
   exact FiniteAbelianCategory.ofSemisimple k _ ss
 
 variable [BraidedCategory C] [IsCommMonObj A]
+
+instance (X Y : RightModules A) : Epi (Functor.LaxMonoidal.μ (rightModuleMonad A).forget X Y) := by
+  rw [forget_tensorator]; infer_instance
+
+instance : MonoidalPreadditive (RightModules A) :=
+  monoidalPreadditiveOfEpiTensorators (rightModuleMonad A).forget
+
+instance : MonoidalLinear k (RightModules A) :=
+  monoidalLinearOfEpiTensorators (rightModuleMonad A).forget k
 
 /-- Multiplication identifies the free module on the tensor unit with the regular module
 by the unitor `𝟙 ⊗ A ≅ A`. -/

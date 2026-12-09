@@ -32,6 +32,19 @@ variable {T} (s : MonadSeparation T) (R : T.Algebra)
 /-- The underlying map of the free-module splitting. -/
 def liftMap : R.A ⟶ T.obj R.A := T.η.app R.A ≫ s.sectionMap.app R.A ≫ T.map R.a
 
+/-- The section of the action is natural in algebra maps, `T(f) ∘ s_R = s_S ∘ f`. -/
+@[reassoc] theorem liftMap_naturality {S : T.Algebra} (f : R ⟶ S) :
+    f.f ≫ s.liftMap S = s.liftMap R ≫ T.map f.f := by
+  unfold liftMap
+  have nat : f.f ≫ T.η.app S.A = T.η.app R.A ≫ T.map f.f := T.η.naturality _
+  rw [← Category.assoc, nat, Category.assoc, s.sectionMap.naturality_assoc]
+  simp only [Functor.comp_map, Category.assoc, ← T.map_comp, f.h]
+
+/-- On a free algebra `T(X)`, the section is the original map `s_X : TX ⟶ T²X`. -/
+@[simp] theorem liftMap_free (X : C) : s.liftMap (T.free.obj X) = s.sectionMap.app X := by
+  change T.η.app (T.obj X) ≫ s.sectionMap.app (T.obj X) ≫ T.map (T.μ.app X) = _
+  rw [← s.right_linear, ← Category.assoc, T.left_unit, Category.id_comp]
+
 private theorem action_lift : R.a ≫ s.liftMap R = s.sectionMap.app R.A ≫ T.map R.a := by
   unfold liftMap
   have natural : R.a ≫ T.η.app R.A = T.η.app _ ≫ T.map R.a := T.η.naturality R.a

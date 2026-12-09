@@ -5,6 +5,7 @@ public import results.ModularCategories
 public import results.LowRankFusionRings
 public import results.AlgebraObjectsAndModules
 public import results.AnyonCondensation
+public import results.CategoricalMoritaTheory
 
 /-! # Selected CatLib definitions and theorems
 

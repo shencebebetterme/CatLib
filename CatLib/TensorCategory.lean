@@ -3,6 +3,7 @@ module
 public import CatLib.TensorCategory.Braided.Trivalent
 public import CatLib.TensorCategory.Condensation.LocalBraiding
 public import CatLib.TensorCategory.Condensation.FiniteModules
+public import CatLib.TensorCategory.Condensation.QSystem
 public import CatLib.TensorCategory.Ribbon.Hierarchy
 public import CatLib.TensorCategory.Unitary.Modular
 public import CatLib.TensorCategory.Unitary.PseudoUnitary
@@ -18,6 +19,7 @@ public import CatLib.TensorCategory.Module.ModuleSemisimplicity
 public import CatLib.TensorCategory.Module.AlgebraMorita
 public import CatLib.TensorCategory.Module.Reconstruction
 public import CatLib.TensorCategory.Module.ModuleFunctorAdjoints
+public import CatLib.TensorCategory.Module.RegularModuleFunctors
 public import CatLib.TensorCategory.Ribbon.NegligibleMorphisms
 public import CatLib.TensorCategory.Ribbon.RibbonPivotal
 public import CatLib.TensorCategory.Ribbon.RibbonStructures

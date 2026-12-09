@@ -2,6 +2,7 @@ module
 
 public import CatLib.TensorCategory.Condensation.FiniteModules
 public import CatLib.TensorCategory.Condensation.LocalBraiding
+public import CatLib.TensorCategory.Condensation.QSystem
 
 /-! # Condensation by a commutative algebra
 
@@ -33,3 +34,11 @@ ambient twist gives a balanced twist on `C_A⁰`. -/
 #check LocalModules.braided
 #check LocalModules.quotient_braiding
 #check LocalModules.twist
+
+/-! A normalized Q-system has `Δ = μ†` and `μ ∘ Δ = id_A`.
+Its compatible modules form a dagger category containing all free modules. -/
+
+#check IsNormalizedQSystem
+#check IsNormalizedQSystem.connectedEtale
+#check IsNormalizedQSystem.daggerModule
+#check IsNormalizedQSystem.daggerModule_free

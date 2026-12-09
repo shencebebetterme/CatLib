@@ -33,3 +33,17 @@ end
 #print axioms CatLib.RightModules.simple_unit
 #print axioms CatLib.LocalModules.braided
 #print axioms CatLib.LocalModules.twist
+
+section Dagger
+variable {C : Type*} [Category* C] [MonoidalCategory C] [DaggerCategory C]
+  [UnitaryMonoidalCategory C] {A : C} [MonObj A] (h : IsNormalizedQSystem A)
+
+example (X : C) : h.daggerModule.FullSubcategory :=
+  ⟨(rightModuleMonad A).free.obj X, h.daggerModule_free X⟩
+
+example {M N : h.daggerModule.FullSubcategory} (f : M ⟶ N) :
+    (dagger f).hom.f = dagger f.hom.f := rfl
+end Dagger
+
+#print axioms CatLib.IsNormalizedQSystem.dagger_linear
+#print axioms CatLib.IsNormalizedQSystem.isFrobenius
