@@ -6,6 +6,7 @@ public import CatLib.TensorCategory.Module.ModuleFunctorAdjoints
 public import CatLib.TensorCategory.Module.AlgebraMorita
 public import CatLib.FusionCategory.Center.EquivalentDimensions
 public import CatLib.FusionCategory.Center.FullCenter
+public import CatLib.TensorCategory.Module.FullCenterMorita
 
 /-! # Dual categories and categorical Morita theory
 
@@ -46,4 +47,6 @@ A linear tensor equivalence of Drinfeld centers forces equality of the two base 
 #check FullCenter.ofFusion
 #check FullCenter.homEquiv
 #check FullCenter.commAlgebra
+#check FullCenter.moritaAlgebraIso
+#check FullCenter.algebraIso_of_morita
 #check FusionCenter.globalFPDim_of_center_equivalence

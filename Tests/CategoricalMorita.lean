@@ -29,10 +29,15 @@ example (X Y : D) :
 example (Z : Center D) (z : Z.1 ⟶ A) (hz : IsCentralMap A Z z) :
     ((FullCenter.ofFusion k A).lift z hz).f ≫ (FullCenter.ofFusion k A).map = z :=
   (FullCenter.ofFusion k A).fac z hz
+
+example (B : D) [MonObj B] (h : AlgebraMoritaEquivalent (Mon.mk A) (Mon.mk B)) :
+    Nonempty (CommMon.mk (FullCenter.ofFusion k A).obj ≅ CommMon.mk (FullCenter.ofFusion k B).obj) :=
+  FullCenter.algebraIso_of_morita (FullCenter.ofFusion k A) (FullCenter.ofFusion k B) h
 end
 
 #print axioms CatLib.FullCenter.ofFusion
 #print axioms CatLib.FullCenter.commAlgebra
+#print axioms CatLib.FullCenter.algebraIso_of_morita
 #print axioms CatLib.FusionCenter.globalFPDim_of_center_equivalence
 #print axioms CatLib.RelativeDeligneTensorProduct.regularRight
 #print axioms CatLib.RelativeDeligneTensorProduct.regularSelf

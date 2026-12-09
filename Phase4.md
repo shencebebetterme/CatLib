@@ -46,8 +46,11 @@ linear, strong monoidal and braided.
    `C ≃ (C*_M)*_M`, with the action and tensor orders matched. Open in general.
 8. **Full center.** The equalizer of the two transposed actions on central
    induction represents maps into `A` commuting with the half-braiding. Its
-   multiplication is commutative in `Z(C)`. Invariance of this algebra under
-   Morita equivalence remains open. [Construction](CatLib/FusionCategory/Center/FullCenter.lean),
+   multiplication is commutative in `Z(C)`. Equivalent module categories
+   have isomorphic full centers as commutative algebras in `Z(C)`. This
+   also applies to algebras related by mutually inverse bimodules.
+   [Morita invariance](CatLib/TensorCategory/Module/FullCenterMorita.lean),
+   [construction](CatLib/FusionCategory/Center/FullCenter.lean),
    [universal property](CatLib/TensorCategory/Module/FullCenter.lean). The
    definition is due to Davydov, [*Centre of an algebra*, §4](https://arxiv.org/abs/0908.1250).
 9. **Center criterion.** `C` and `D` are categorically Morita equivalent iff
