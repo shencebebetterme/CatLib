@@ -2,7 +2,7 @@
 
 Audit of the CatLib working tree on 8 December 2026, based on commit `67d2e2c`.
 
-**TauCeti overlaps most closely with the foundations CatLib builds on. PaperLib reaches the categorical modularity criterion and the numerical Fibonacci and Ising data.** The source search found no upstream counterpart for the complete rank-two through rank-four classification theorems or for CatLib’s package of five intrinsic rank-three unitary realizations. The same fusion rules or S-matrix can occur with different twists, so identifying a unitary modular category requires more evidence than either calculation. [CatLib’s classification results](../papers/README.md) · [Intrinsic unitary realizations](../CatLib/Models/RankThree/UnitaryRealizations.lean)
+**TauCeti overlaps most closely with the foundations CatLib builds on. PaperLib reaches the categorical modularity criterion and the numerical Fibonacci and Ising data.** The source search found no upstream counterpart for the complete rank-two through rank-four classification theorems or for CatLib’s package of five intrinsic rank-three unitary realizations. The same fusion rules or S-matrix can occur with different twists, so identifying a unitary modular category requires more evidence than either calculation. [CatLib’s classification results](../papers/GrothendieckRings/README.md) · [Intrinsic unitary realizations](../CatLib/Models/RankThree/UnitaryRealizations.lean)
 
 ## Results integrated into CatLib
 
@@ -85,7 +85,7 @@ CatLib’s `UFC` packages a fusion category, a C*-structure on its own morphisms
 
 **Rank classifications.** Neither shared library yielded the universal based-ring classification for arbitrary complex fusion categories of ranks two, three or four, or the five rank-three UFC representatives together with their equivalences. PaperLib does realize another individual row at the level of modular data and a spherical ribbon category. Its even-spin restriction at level five gives the adjoint $SU(2)_5$ family. [Even-spin realization][peven]
 
-The search also found no counterpart for CatLib’s seventeen rank-five and sixty-one rank-six registry tables and their verified bounds as collections. CatLib proves rank-four exhaustion into fifteen rows. Categorical realization of all fifteen rows remains open locally. The rank-five and rank-six bounds quantify over their registries, with general exhaustion also open locally. [Exact local proof scope](../papers/README.md) · [Rank-four theorem](../papers/Rank4/Classification.lean)
+The search also found no counterpart for CatLib’s seventeen rank-five and sixty-one rank-six registry tables and their verified bounds as collections. CatLib proves rank-four exhaustion into fifteen rows. Categorical realization of all fifteen rows remains open locally. The rank-five and rank-six bounds quantify over their registries, with general exhaustion also open locally. [Exact local proof scope](../papers/GrothendieckRings/README.md) · [Rank-four theorem](../papers/GrothendieckRings/Rank4/Classification.lean)
 
 **Proof assumptions.** PaperLib distinguishes named mathematical axioms from declarations proved using the ordinary Lean foundations. For example, `exists_positive_pivotalCategory_of_isWeaklyIntegral` is declared as a `megatheorem`, and its spherical uniqueness corollary uses it. That dependency matters when comparing proofs of pseudo-unitarity or sphericality. [PaperLib source][ppillar] · [repository policy][proot]
 

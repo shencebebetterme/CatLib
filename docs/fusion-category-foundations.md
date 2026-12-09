@@ -4,7 +4,7 @@ This guide follows the six sections of *Grothendieck rings of complex fusion cat
 
 ## 1. Classification and examples
 
-Theorem 1.1 counts the fifteen based rings. The table of realizations, the family exclusions, and the census counts concern this rank. The reusable inputs begin with the restrictions on an arbitrary fusion table in §2. The existing paper reader records the classification separately. [Paper reader](../papers/RankFour.lean)
+Theorem 1.1 counts the fifteen based rings. The table of realizations, the family exclusions, and the census counts concern this rank. The reusable inputs begin with the restrictions on an arbitrary fusion table in §2. The existing paper reader records the classification separately. [Paper reader](../papers/GrothendieckRings/RankFour.lean)
 
 ## 2. Fusion rings, dimensions and arithmetic
 
