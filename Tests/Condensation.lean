@@ -31,6 +31,18 @@ example (t : BraidingTwist C) (h : t.θ.hom.app A = 𝟙 A) (M : LocalModules A)
   rfl
 end
 
+section
+variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
+  [BraidedCategory C] (A : C) [MonObj A] (h : IsConnectedEtaleAlgebraObject k A)
+
+example (M N : LocalModules A) :
+    letI := LocalModules.braidedFusion k A h
+    letI := h.1.1
+    (LocalModules.forget A).map (β_ M N).hom ≫ 𝟙 _ = (RightModules.localCrossing M.obj N.obj M.property).f := by
+  let := h.1.1
+  exact Category.comp_id _
+end
+
 #print axioms CatLib.RightModules.monoidal
 #print axioms CatLib.RightModules.finiteAbelian_of_separable
 #print axioms CatLib.RightModules.simple_unit
@@ -39,6 +51,7 @@ end
 #print axioms CatLib.RightModules.globalFPDim
 #print axioms CatLib.isLagrangianAlgebra_iff_module_dimension
 #print axioms CatLib.LocalModules.braided
+#print axioms CatLib.LocalModules.braidedFusion
 #print axioms CatLib.LocalModules.twist
 
 section Dagger

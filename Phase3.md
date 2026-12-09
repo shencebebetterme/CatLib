@@ -29,7 +29,10 @@ of characteristic zero unless a declaration has weaker hypotheses.
 2. **Local modules.** For a commutative algebra, the equation
    `ρ ∘ c_{A,M} ∘ c_{M,A} = ρ` defines a full braided monoidal subcategory.
    The braiding is characterized by `c̄ ∘ q = q ∘ c` on ambient tensor products.
-   [Local braiding](CatLib/TensorCategory/Condensation/LocalBraiding.lean)
+   For connected étale `A` over an algebraically closed field, these same
+   modules and crossings form a braided fusion category. Locality is detected
+   on simple constituents. [Local braiding](CatLib/TensorCategory/Condensation/LocalBraiding.lean),
+   [braided fusion structure](CatLib/FusionCategory/LocalModuleFusion.lean).
 3. **Ribbon and unitary structures.** A balanced twist with `θ_A = id` descends.
    The ribbon target also asks that the descended twist commute with duality.
    The unitary target asks for a unitary tensor product and braiding on compatible

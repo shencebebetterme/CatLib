@@ -4,6 +4,7 @@ public import CatLib.TensorCategory.Condensation.Fusion
 public import CatLib.TensorCategory.Condensation.LocalBraiding
 public import CatLib.TensorCategory.Condensation.QSystem
 public import CatLib.FusionCategory.Dimension.Condensation
+public import CatLib.FusionCategory.LocalModuleFusion
 
 /-! # Condensation by a commutative algebra
 
@@ -44,6 +45,7 @@ ambient twist gives a balanced twist on `C_A⁰`. -/
 #check IsLocalModule
 #check LocalModules
 #check LocalModules.braided
+#check LocalModules.braidedFusion
 #check LocalModules.quotient_braiding
 #check LocalModules.twist
 
