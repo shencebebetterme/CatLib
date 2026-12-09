@@ -70,6 +70,23 @@ end
 #print axioms CatLib.LocalModules.sequentialEquivalenceBraided
 #print axioms CatLib.LocalModules.fpDim_carrier
 
+section
+universe v u
+attribute [local instance] Abelian.hasFiniteBiproducts
+variable (k : Type v) [Field k] [IsAlgClosed k] [CharZero k] {C : Type u} [Category.{v} C]
+  [FusionCategory k C] [BraidedCategory C] (A : C) [MonObj A]
+  (h : IsConnectedEtaleAlgebraObject k A) (nd : IsMugerNondegenerate C)
+  (lag : IsLagrangianAlgebra k A)
+
+example (M : LocalModules A) :
+    letI := LocalModules.braidedFusion k A h
+    (LocalModules.lagrangianEquivalence k A h nd lag).functor.obj M =
+      FGModuleCat.of k (𝟙_ (LocalModules A) ⟶ M) := rfl
+end
+
+#print axioms CatLib.LocalModules.lagrangianEquivalenceBraided
+#print axioms CatLib.isLagrangianAlgebra_iff_local_vec
+
 section LocalDimension
 attribute [local instance] Abelian.hasFiniteBiproducts
 variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] {C : Type*} [Category* C]

@@ -5,7 +5,7 @@ public import CatLib.TensorCategory.Condensation.LocalBraiding
 public import CatLib.TensorCategory.Condensation.QSystem
 public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.Dimension.LocalModules
-public import CatLib.FusionCategory.Dimension.LocalGlobal
+public import CatLib.FusionCategory.LagrangianModules
 public import CatLib.FusionCategory.Center.Condensation
 public import CatLib.FusionCategory.Center.NegativeCondensation
 public import CatLib.TensorCategory.Condensation.DaggerRetracts
@@ -70,6 +70,13 @@ every local module is a finite direct sum of the regular module. -/
 #check LocalModules.nondegenerate
 #check LocalModules.globalFPDim
 #check isLagrangianAlgebra_iff_local_units
+
+/-! For Lagrangian `A`, the braided equivalence `C_A⁰ ≌ Vec_k` sends a local
+module `M` to the space of module maps `Hom_A(A,M)`. -/
+
+#check LocalModules.lagrangianEquivalence
+#check LocalModules.lagrangianEquivalenceBraided
+#check isLagrangianAlgebra_iff_local_vec
 
 /-! For the positive tensor product, the local crossing with every right module
 gives a fully faithful braided tensor functor `C_A⁰ ⥤ Z(C_A)` when `C_A` is left rigid. -/

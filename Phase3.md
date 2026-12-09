@@ -89,9 +89,12 @@ of characteristic zero unless a declaration has weaker hypotheses.
    `FPdim(A)² = FPdim(C)`. CatLib proves this is equivalent to
    `FPdim(C_A) = FPdim_C(A)`. For nondegenerate `C`, this is equivalent to
    every local module being a finite direct sum of the regular module `A_A`,
-   or equivalently to `FPdim(C_A⁰) = 1`. The explicit braided equivalence
-   with finite-dimensional vector spaces remains open.
-   [Local Lagrangian criterion](CatLib/FusionCategory/Dimension/LocalGlobal.lean)
+   or equivalently to `FPdim(C_A⁰) = 1`. The functor `M ↦ Hom_A(A,M)`
+   gives a linear braided equivalence with finite-dimensional vector spaces,
+   with tensorator induced by tensoring module maps over `A`. Conversely,
+   the existence of such an equivalence implies that `A` is Lagrangian.
+   [Vector space equivalence](CatLib/FusionCategory/LagrangianModules.lean),
+   [local dimension criterion](CatLib/FusionCategory/Dimension/LocalGlobal.lean).
 9. **Sequential condensation.** Connected étale algebras in `C_A⁰` correspond
    to connected étale algebras `B` in `C` equipped with an algebra map
    `A → B`, with morphisms over `A`. The iterated local module category is
