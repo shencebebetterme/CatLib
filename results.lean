@@ -4,6 +4,7 @@ public import results.DeligneTensorProduct
 public import results.ModularCategories
 public import results.LowRankFusionRings
 public import results.AlgebraObjectsAndModules
+public import results.AnyonCondensation
 
 /-! # Selected CatLib definitions and theorems
 

@@ -1,0 +1,35 @@
+module
+
+public import CatLib.TensorCategory.Condensation.FiniteModules
+public import CatLib.TensorCategory.Condensation.LocalBraiding
+
+/-! # Condensation by a commutative algebra
+
+For a commutative algebra `A`, the tensor unit of `C_A` is the regular module.
+The tensor product represents balanced arrows from the ambient tensor product.
+-/
+
+open CatLib
+
+#check RightModules.monoidal
+#check RightModules.tensorQuotient
+#check RightModules.tensorDesc
+#check RightModules.tensorQuotient_desc
+
+/-! A separable algebra in a fusion category has a finite semisimple module
+category. Connectedness gives `dimₖ End_A(A) = 1`, hence a simple tensor unit. -/
+
+#check RightModules.semisimple_of_fusion
+#check RightModules.finiteAbelian_of_separable
+#check RightModules.unitEndLinearEquiv
+#check RightModules.simple_unit
+
+/-! A local action satisfies `ρ ∘ c_{A,M} ∘ c_{M,A} = ρ`. On these modules
+the ambient braiding descends to the balanced quotient. If `θ_A = id`, the
+ambient twist gives a balanced twist on `C_A⁰`. -/
+
+#check IsLocalModule
+#check LocalModules
+#check LocalModules.braided
+#check LocalModules.quotient_braiding
+#check LocalModules.twist

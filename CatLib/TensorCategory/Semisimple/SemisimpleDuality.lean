@@ -42,6 +42,18 @@ theorem IsFiniteSemisimple.exists_reverse {X Y : C} (hx : IsFiniteSemisimple X)
     simpa using congrArg (fun g => biproduct.ι w j ≫ d.inv ≫ g ≫ e.hom ≫ biproduct.π v i) z
   exact id_nonzero _ (by rw [← IsIso.hom_inv_id u, zin, comp_zero])
 
+/-- For a finite semisimple object, `dimₖ End(Y) = 1` implies that `Y` is simple. -/
+theorem IsFiniteSemisimple.simple_of_end_finrank_one (k : Type*) [Field k] [Linear k C]
+    {Y : C} (hy : IsFiniteSemisimple Y)
+    (h : Module.finrank k (Y ⟶ Y) = 1) : Simple Y := by
+  have dim : Module.finrank k (End Y) = 1 := End.linearEquiv.finrank_eq.trans h
+  have : FiniteDimensional k (End Y) := FiniteDimensional.of_finrank_pos (by omega)
+  have : Nontrivial (End Y) := (Module.finrank_pos_iff (R := k)).mp (by omega)
+  apply hy.simple_of_scalar_end k
+  refine ⟨(algebraMap k _).injective, ?_⟩
+  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+    (f := Algebra.linearMap k (End Y)) (by rw [Module.finrank_self, dim])).mp (algebraMap k _).injective
+
 variable (k : Type*) [Field k] [IsAlgClosed k] [Linear k C]
   [MonoidalCategory C] [RigidCategory C] [MonoidalPreadditive C] [IsMultitensorCategory k C]
 
@@ -51,18 +63,6 @@ private def endPair (X Y : C) [ExactPairing X Y] : (Y ⟶ Y) ≃ₗ[k] (X ⟶ X)
   tensorLeftHomLinearEquiv k (𝟙_ C) X Y Y ≪≫ₗ
   (tensorRightHomLinearEquiv k (𝟙_ C) X Y X).symm ≪≫ₗ
   Linear.homCongr k (λ_ X) (Iso.refl _)
-
-omit [IsAlgClosed k] in
-/-- A semisimple object with one-dimensional endomorphism space is simple. -/
-theorem IsFiniteSemisimple.simple_of_end_finrank_one {Y : C} (hy : IsFiniteSemisimple Y)
-    (h : Module.finrank k (Y ⟶ Y) = 1) : Simple Y := by
-  have dim : Module.finrank k (End Y) = 1 := End.linearEquiv.finrank_eq.trans h
-  have : FiniteDimensional k (End Y) := End.linearEquiv.symm.finiteDimensional
-  have : Nontrivial (End Y) := (Module.finrank_pos_iff (R := k)).mp (by omega)
-  apply hy.simple_of_scalar_end k
-  refine ⟨(algebraMap k _).injective, ?_⟩
-  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-    (f := Algebra.linearMap k (End Y)) (by rw [Module.finrank_self, dim])).mp (algebraMap k _).injective
 
 include k in
 /-- Both duals of a simple are simple whenever the two dual objects are semisimple. -/

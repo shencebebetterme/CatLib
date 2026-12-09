@@ -1,0 +1,35 @@
+import results.AnyonCondensation
+
+open CategoryTheory MonoidalCategory CatLib
+
+section
+variable (k : Type*) [Field k] {C : Type*} [Category* C] [FusionCategory k C]
+  [BraidedCategory C] (A : C) [MonObj A]
+
+example (h : IsConnectedEtaleAlgebraObject k A) : FiniteAbelianCategory k (RightModules A) :=
+  RightModules.finiteAbelian_of_separable k A h.1.2
+
+example (h : IsConnectedEtaleAlgebraObject k A) :
+    letI := h.1.1
+    Simple (𝟙_ (RightModules A)) := by
+  let := h.1.1
+  exact RightModules.simple_unit k A h
+
+variable [IsCommMonObj A]
+
+-- Both paths around the square agree on the actual quotient defining M ⊗_A N.
+example (M N : LocalModules A) :
+    RightModules.tensorQuotient M.obj N.obj ≫ (LocalModules.forget A).map (β_ M N).hom =
+      (β_ M.obj.A N.obj.A).hom ≫ RightModules.tensorQuotient N.obj M.obj :=
+  LocalModules.quotient_braiding A M N
+
+example (t : BraidingTwist C) (h : t.θ.hom.app A = 𝟙 A) (M : LocalModules A) :
+    (LocalModules.forget A).map ((LocalModules.twist A t h).θ.hom.app M) = t.θ.hom.app M.obj.A :=
+  rfl
+end
+
+#print axioms CatLib.RightModules.monoidal
+#print axioms CatLib.RightModules.finiteAbelian_of_separable
+#print axioms CatLib.RightModules.simple_unit
+#print axioms CatLib.LocalModules.braided
+#print axioms CatLib.LocalModules.twist
