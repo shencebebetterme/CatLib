@@ -1,4 +1,4 @@
-import CatLib.FusionCategory.MugerDoubleCentralizer
+import CatLib.FusionCategory.Dimension.MugerCentralizer
 
 noncomputable section
 open CategoryTheory MonoidalCategory CatLib
@@ -12,6 +12,11 @@ example : S.centralizer.centralizer = S ⊔ (⊤ : ClosedSimpleClasses k C).cent
 example (h : IsMugerNondegenerate C) : S.centralizer.centralizer = S :=
   S.doubleCentralizer_of_ambient_nondegenerate h
 
+example (h : S ⊓ S.centralizer ≤ (⊤ : ClosedSimpleClasses k C).centralizer) :
+    S.fpDim * S.centralizer.fpDim =
+      fusionGlobalFPDim (C := C) k * (S ⊓ (⊤ : ClosedSimpleClasses k C).centralizer).fpDim :=
+  S.fpDim_mul_centralizer_of_transparent_intersection h
+
 example (U X : C) (h : S.property U) :
     (simpleSupportProjector k S.mem).app (U ⊗ X) = U ◁ (simpleSupportProjector k S.mem).app X :=
   S.supportProjector_tensor_left h X
@@ -20,3 +25,5 @@ example (U X : C) (h : S.property U) :
 #print axioms CatLib.ClosedSimpleClasses.inf_sup_of_le
 #print axioms CatLib.ClosedSimpleClasses.doubleCentralizer_of_ambient_nondegenerate
 #print axioms CatLib.ClosedSimpleClasses.doubleCentralizer
+#print axioms CatLib.ClosedSimpleClasses.fpDim_mul_centralizer_eq_inf
+#print axioms CatLib.ClosedSimpleClasses.fpDim_mul_centralizer_of_transparent_intersection

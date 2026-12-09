@@ -5,6 +5,7 @@ public import CatLib.FusionCategory.MugerCentralizer
 public import CatLib.Modular.MugerCriterion
 public import CatLib.FusionCategory.Dimension.Subcategory
 public import CatLib.FusionCategory.Dimension.Join
+public import CatLib.FusionCategory.Dimension.MugerCentralizer
 public import CatLib.FusionCategory.Dimension.MugerDecomposition
 public import CatLib.FusionCategory.MugerLattice
 public import CatLib.FusionCategory.MugerDoubleCentralizer
@@ -48,6 +49,11 @@ public import CatLib.Modular.Centralizer
 -- the ambient Müger center. In a nondegenerate ambient category it is D itself.
 #check CatLib.ClosedSimpleClasses.doubleCentralizer
 #check CatLib.ClosedSimpleClasses.doubleCentralizer_of_ambient_nondegenerate
+
+-- The product of the centralizer dimensions for D equals that for D ∩ D′.
+-- The full dimension identity follows when D ∩ D′ is ambient-transparent.
+#check CatLib.ClosedSimpleClasses.fpDim_mul_centralizer_eq_inf
+#check CatLib.ClosedSimpleClasses.fpDim_mul_centralizer_of_transparent_intersection
 
 -- Taking the whole category gives the symmetric Müger center.
 #check CatLib.MugerCenter
