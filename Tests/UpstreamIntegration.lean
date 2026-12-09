@@ -1,3 +1,9 @@
+import CatLib.Modular.SlTwo.LowLevels
+import CatLib.Models.SlTwo.Catalog
+import CatLib.FusionCategory.ClosedSimpleRibbon
+import CatLib.FusionCategory.FusionMultiplicity.BraidingSymbols
+import CatLib.TensorCategory.Recoupling.HomCoordinates
+import CatLib.Models.EvenE6.Recoupling
 import CatLib.TensorCategory.Pivotal.TraceIdentities
 import CatLib.TensorCategory.Unitary.Modular
 import CatLib.CategoryTheory.Dagger.Norm
@@ -36,9 +42,29 @@ example (u : Ising.Label → Ising.Label → Ising.Label → ℂˣ) :
     Recoupling.SatisfiesPentagon (fun a b c => (Ising.fusion a b c).toNat)
       (Recoupling.gaugeTransform u Ising.associator) := Ising.recoupling.pentagon_gauge u
 
+-- The multiplicity-two x ⊗ x channel gives six, rather than three, recoupling paths.
+example : Fintype.card (EvenE6.rules.LeftPath 2 2 2 2) = 6 := by decide +kernel
+
+example : EvenE6.recoupling.fMatrix 2 2 2 2 * EvenE6.recoupling.invFMatrix 2 2 2 2 = 1 :=
+  EvenE6.recoupling.fMatrix_mul_invFMatrix 2 2 2 2
+
+example (i : Fin 3) : (RankThree.table .evenSU2Five).fpDim i = SlTwo.qdim 5 (SlTwo.evenWeight 5 i) := by
+  rw [SlTwo.evenSU2Five_table, SlTwo.evenTable_fpDim]
+
+noncomputable example {C : Type*} [Category* C] [M : UMTC C] [Fintype (SimpleClass C)]
+    [DecidableEq (SimpleClass C)] (S : ClosedSimpleClasses ℂ C) [DecidablePred S.mem]
+    (h : ((M.ribbon.sMatrix ℂ).submatrix (Subtype.val (p := S.mem)) Subtype.val).det ≠ 0) :
+    ModularFusionCategory ℂ S.Category := S.modularFusionCategory M.ribbon h
+
 run_cmd
   let accepted := [``propext, ``Classical.choice, ``Quot.sound]
-  for decl in [``CStarCategory.norm_dagger, ``CStarCategory.norm_unitary_comp,
+  for decl in [``SlTwo.table_laws, ``SlTwo.evenTable_laws, ``SlTwo.evenTable_globalFPDim,
+      ``SlTwo.verlinde, ``SlTwo.balancing, ``SlTwo.isUnit_evenSMatrix, ``SlTwo.sMatrix_fibonacci,
+      ``SlTwo.twist_fibonacci, ``SlTwo.twist_level_two_spin_ne, ``SlTwo.levelElevenEven_table,
+      ``ClosedSimpleClasses.restrictRibbon_sMatrix, ``ClosedSimpleClasses.modularFusionCategory,
+      ``FusionMultiplicity.Rules.Recoupling.ext, ``FusionMultiplicity.Rules.BraidingSymbols.card_slot_swap,
+      ``Recoupling.homMatrix_hexagon_forward, ``Recoupling.homMatrix_hexagon_reverse,
+      ``CStarCategory.norm_dagger, ``CStarCategory.norm_unitary_comp,
       ``SphericalCategory.trace_mate, ``Centralizes.of_mono_right, ``Centralizes.of_epi_right,
       ``ModularFusionCategory.centralizes_simples_iff, ``Recoupling.gaugeTransform_iff,
       ``TambaraYamagami.globalFPDim_eq, ``TambaraYamagami.table_laws, ``TambaraYamagami.dimensionHom, ``TambaraYamagami.pentagon_iff,

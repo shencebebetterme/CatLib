@@ -17,6 +17,7 @@ public import CatLib.TensorCategory.Ribbon.RibbonPivotal
 public import CatLib.TensorCategory.Ribbon.RibbonStructures
 public import CatLib.TensorCategory.Ribbon.SimpleDimension
 public import CatLib.TensorCategory.Pivotal.TraceIdentities
+public import CatLib.TensorCategory.Recoupling.HomCoordinates
 public import CatLib.TensorCategory.Ribbon.SMatrix
 
 /-! # Tensor categories, module categories and ribbon structures -/

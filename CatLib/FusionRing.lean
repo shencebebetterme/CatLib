@@ -16,6 +16,8 @@ public import CatLib.FusionRing.Grading.AdjointComponents
 public import CatLib.FusionRing.Grading.IndexTwoGrading
 public import CatLib.FusionRing.PositiveBasisModules
 public import CatLib.FusionRing.Table.Laws
+public import CatLib.FusionRing.Table.Restriction
+public import CatLib.FusionRing.Table.CharacterAssociativity
 public import CatLib.FusionRing.Table.LeftMultiplication
 public import CatLib.FusionRing.Table.Spectral
 public import CatLib.FusionRing.Table.Subrings

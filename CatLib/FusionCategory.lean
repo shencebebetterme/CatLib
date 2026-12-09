@@ -35,6 +35,8 @@ public import CatLib.FusionCategory.Indicators.CodegreeAtomBound
 public import CatLib.FusionCategory.Indicators.InvolutionMass
 public import CatLib.FusionCategory.Indicators.NonunitTraceComplement
 public import CatLib.FusionCategory.FusionChannels.Gauge
+public import CatLib.FusionCategory.FusionMultiplicity.BraidingSymbols
+public import CatLib.FusionCategory.ClosedSimpleRibbon
 
 -- Intrinsic global dimensions and sphericality obstructions
 public import CatLib.FusionCategory.Sphericalization.DimensionPairSearch
