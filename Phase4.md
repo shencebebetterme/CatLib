@@ -94,7 +94,11 @@ linear, strong monoidal and braided.
     invertible `(C,C)`-bimodule categories under `⊠_C`. Open.
 11. **Brauer–Picard isomorphism.** The central action induces
     `BrPic(C) ≅ Autᵇʳ(Z(C))`, where autoequivalences are taken up to braided
-    monoidal natural isomorphism. Open.
+    monoidal natural isomorphism. CatLib constructs the target group for
+    every linear braided monoidal category. Its inverse uses the adjoint
+    monoidal quasi-inverse; equality detects precisely monoidal natural
+    isomorphism. The central action and its bijectivity remain open.
+    [Braided autoequivalence group](CatLib/TensorCategory/BraidedAutoequivalence.lean).
 
 [Selected declarations](results/CategoricalMoritaTheory.lean) · [Standalone client](Tests/CategoricalMorita.lean).
 See Etingof, Gelaki, Nikshych and Ostrik, [*Tensor Categories*, §§7.12–7.16](https://math.mit.edu/~etingof/egnobookfinal.pdf),

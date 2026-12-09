@@ -109,3 +109,17 @@ end
 #print axioms CatLib.DualModuleCategory.algebraModuleFusion
 #print axioms CatLib.DualModuleCategory.fpDim_evaluation
 #print axioms CatLib.DualModuleCategory.globalFPDim_algebraModuleDual
+
+section
+variable {k C : Type*} [CommSemiring k] [Category* C] [MonoidalCategory C] [BraidedCategory C]
+  [Preadditive C] [Linear k C]
+
+example (F : LinearBraidedEquivalence k C C) :
+    BraidedAutEquivClass.of F.symm * BraidedAutEquivClass.of F = 1 := by simp
+
+example (F G : LinearBraidedEquivalence k C C) :
+    BraidedAutEquivClass.of F = BraidedAutEquivClass.of G ↔
+      ∃ e : F.equiv.functor ≅ G.equiv.functor, e.hom.IsMonoidal := BraidedAutEquivClass.of_eq_iff
+end
+
+#print axioms CatLib.BraidedAutEquivClass.instGroup

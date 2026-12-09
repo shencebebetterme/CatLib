@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.RegularDual
 public import CatLib.FusionCategory.Dimension.AlgebraModuleDual
+public import CatLib.TensorCategory.BraidedAutoequivalence
 public import CatLib.TensorCategory.Module.RelativeDeligneRegular
 public import CatLib.TensorCategory.Module.DualRigidity
 public import CatLib.TensorCategory.Module.RegularDoubleDual
@@ -98,3 +99,11 @@ A linear tensor equivalence of Drinfeld centers forces equality of the two base 
 #check FullCenter.moritaAlgebraIso
 #check FullCenter.algebraIso_of_morita
 #check FusionCenter.globalFPDim_of_center_equivalence
+
+/-! The target group of the central action is `Autᵇʳ(Z(C))`.
+Its elements are linear braided autoequivalences up to monoidal natural
+isomorphism and its product is composition. -/
+
+#check BraidedAutEquivClass
+#check BraidedAutEquivClass.of_eq_iff
+#check BraidedAutEquivClass.of_mul
