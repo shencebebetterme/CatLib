@@ -16,6 +16,7 @@ public import CatLib.CategoryTheory.Monoidal.UnitUniqueness
 public import CatLib.CategoryTheory.Semisimple.RightAdjoint
 public import CatLib.CategoryTheory.Dagger.Norm
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Closure
+public import CatLib.FusionCategory.MugerCentralizer
 
 -- Commutative algebra
 public import CatLib.CommutativeAlgebra.DivisorReduction
