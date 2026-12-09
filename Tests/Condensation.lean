@@ -70,6 +70,35 @@ end
 #print axioms CatLib.LocalModules.sequentialEquivalenceBraided
 #print axioms CatLib.LocalModules.fpDim_carrier
 
+section LocalDimension
+attribute [local instance] Abelian.hasFiniteBiproducts
+variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] {C : Type*} [Category* C]
+  [FusionCategory k C] [BraidedCategory C] (A : C) [MonObj A]
+  (h : IsConnectedEtaleAlgebraObject k A) (nd : IsMugerNondegenerate C)
+include nd
+
+example :
+    letI := LocalModules.braidedFusion k A h
+    IsMugerNondegenerate (LocalModules A) := LocalModules.nondegenerate k A h nd
+
+example :
+    letI := LocalModules.braidedFusion k A h
+    letI := (LocalModules.braidedFusion k A h).rigid
+    fusionGlobalFPDim (C := LocalModules A) k = fusionGlobalFPDim (C := C) k / fusionFPDim k A ^ 2 :=
+  LocalModules.globalFPDim k A h nd
+
+example (lag : IsLagrangianAlgebra k A) (M : LocalModules A) :
+    letI := LocalModules.braidedFusion k A h
+    ∃ n : ℕ, Nonempty (M ≅ ⨁ fun _ : Fin n => 𝟙_ (LocalModules A)) :=
+  (isLagrangianAlgebra_iff_local_units k A h nd).mp lag M
+end LocalDimension
+
+#print axioms CatLib.LocalModules.nondegenerate
+#print axioms CatLib.LocalModules.globalFPDim
+#print axioms CatLib.CentralCondensation.inductionBraided
+#print axioms CatLib.CentralCondensation.inductionFullyFaithful
+#print axioms CatLib.isLagrangianAlgebra_iff_local_units
+
 section Extensions
 open MonObj
 variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]

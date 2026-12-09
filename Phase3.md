@@ -44,12 +44,16 @@ of characteristic zero unless a declaration has weaker hypotheses.
    `FPdim_C(UM) = FPdim_C(A) FPdim_{C_A}(M)` for every module. Summation
    gives `FPdim(C_A) = FPdim(C) / FPdim_C(A)`. [Dimension formulas](CatLib/FusionCategory/Dimension/Condensation.lean)
 5. **Local nondegeneracy.** For nondegenerate `C`, the transparent local modules
-   are precisely sums of the local tensor unit. Open.
+   are precisely sums of the regular module `A_A`. This follows by identifying
+   the local image and its double centralizer inside the nondegenerate center.
+   [Local nondegeneracy](CatLib/FusionCategory/Dimension/LocalGlobal.lean)
 6. **Local dimension.** For nondegenerate `C`,
-   `FPdim(C_A⁰) · FPdim_C(A)² = FPdim(C)`. The global formula remains
-   open. For each local object CatLib proves
+   `FPdim(C_A⁰) · FPdim_C(A)² = FPdim(C)`. The centralizer dimension formula in
+   `Z(C_A)` gives the equality over an algebraically closed field of characteristic zero.
+   For each local object CatLib proves
    `FPdim_C(UM) = FPdim_C(A) FPdim_{C_A⁰}(M)` over any algebraically
-   closed field. [Object dimensions](CatLib/FusionCategory/Dimension/LocalModules.lean)
+   closed field. [Global dimension](CatLib/FusionCategory/Dimension/LocalGlobal.lean),
+   [object dimensions](CatLib/FusionCategory/Dimension/LocalModules.lean)
 7. **Center decomposition.** For nondegenerate `C`, construct the braided
    equivalence `C ⊠ (C_A⁰)ʳᵉᵛ ≌ Z(C_A)` using the canonical central functors.
    DMNO uses the tensor `⊗₋` on all modules, induced by the left action
@@ -61,10 +65,13 @@ of characteristic zero unless a declaration has weaker hypotheses.
    central descent gives a fully faithful functor from local modules over
    `A⁺ = (A,c_{A,-})` in `Z(C)` into `Z(C_A)`. Applying it to the free
    module on `X⁻ = (X,c_{-,X}⁻¹)` lifts ordinary free induction to the
-   center. Its Müger centralizer consists exactly of the objects in the
+   center by a tensor functor braided for the reverse crossing on `C`. For nondegenerate
+   `C` and connected `A` this functor is fully faithful. Its Müger centralizer consists exactly of the objects in the
    essential image of local modules. This identification uses only left
    rigidity of the module category and the colimits used in its tensor.
    The displayed Deligne product equivalence remains open.
+   [Braided central induction](CatLib/TensorCategory/Condensation/CentralTensor.lean),
+   [full faithfulness](CatLib/FusionCategory/CondensationInduction.lean),
    [Centralizer theorem](CatLib/TensorCategory/Condensation/InductionCentralizer.lean),
    [Central descent](CatLib/TensorCategory/Condensation/CentralDescent.lean),
    [central induction](CatLib/TensorCategory/Condensation/CentralInduction.lean),
@@ -72,9 +79,11 @@ of characteristic zero unless a declaration has weaker hypotheses.
    [Negative tensor convention](CatLib/TensorCategory/Condensation/ReverseTensor.lean)
 8. **Lagrangian algebras.** A connected étale algebra is Lagrangian when
    `FPdim(A)² = FPdim(C)`. CatLib proves this is equivalent to
-   `FPdim(C_A) = FPdim_C(A)`. For nondegenerate `C`, this is also equivalent to
-   `C_A⁰ ≃ Vec_k` as a braided fusion category. The categorical equivalence
-   remains open.
+   `FPdim(C_A) = FPdim_C(A)`. For nondegenerate `C`, this is equivalent to
+   every local module being a finite direct sum of the regular module `A_A`,
+   or equivalently to `FPdim(C_A⁰) = 1`. The explicit braided equivalence
+   with finite-dimensional vector spaces remains open.
+   [Local Lagrangian criterion](CatLib/FusionCategory/Dimension/LocalGlobal.lean)
 9. **Sequential condensation.** Connected étale algebras in `C_A⁰` correspond
    to connected étale algebras `B` in `C` equipped with an algebra map
    `A → B`, with morphisms over `A`. The iterated local module category is

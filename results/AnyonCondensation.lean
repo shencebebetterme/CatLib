@@ -5,6 +5,7 @@ public import CatLib.TensorCategory.Condensation.LocalBraiding
 public import CatLib.TensorCategory.Condensation.QSystem
 public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.Dimension.LocalModules
+public import CatLib.FusionCategory.Dimension.LocalGlobal
 public import CatLib.FusionCategory.LocalModuleRibbon
 public import CatLib.FusionCategory.EtaleExtensions
 public import CatLib.FusionCategory.SequentialCondensation
@@ -59,6 +60,14 @@ ambient twist gives a balanced twist on `C_A⁰`. -/
 #check LocalModules.ribbon
 #check LocalModules.premodular
 
+/-! In nondegenerate `C`, local modules are nondegenerate and
+`FPdim(C_A⁰) = FPdim(C) / FPdim(A)²`. Lagrangian algebras are exactly those for which
+every local module is a finite direct sum of the regular module. -/
+
+#check LocalModules.nondegenerate
+#check LocalModules.globalFPDim
+#check isLagrangianAlgebra_iff_local_units
+
 /-! For the positive tensor product, the local crossing with every right module
 gives a fully faithful braided tensor functor `C_A⁰ ⥤ Z(C_A)` when `C_A` is left rigid. -/
 
@@ -74,6 +83,9 @@ free induction to the center. Free modules in `C` are local iff `X` centralizes 
 #check CentralCondensation.fullyFaithful
 #check CentralCondensation.induction
 #check CentralCondensation.inductionForgetIso
+#check CentralCondensation.toCenterBraided
+#check CentralCondensation.inductionBraided
+#check CentralCondensation.inductionFullyFaithful
 
 /-! A central right module belongs to the image of `C_A⁰` iff it centralizes
 every induced object, so `(Ind(C))′ = im(C_A⁰)` in `Z(C_A)`. -/

@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.Dimension.LocalModules
+public import CatLib.FusionCategory.Dimension.LocalGlobal
 public import CatLib.FusionCategory.LocalModuleRibbon
 public import CatLib.FusionCategory.EtaleExtensions
 public import CatLib.FusionCategory.SequentialCondensation

@@ -22,6 +22,24 @@ def IsSumOfTensorUnits {C : Type*} [Category* C] [MonoidalCategory C] [HasZeroMo
     [HasFiniteBiproducts C] (X : C) : Prop :=
   ∃ n : ℕ, Nonempty (X ≅ ⨁ fun _ : Fin n => 𝟙_ C)
 
+/-- A simple object which is a finite sum of units represents the unit class. -/
+theorem unitClass_of_isSumOfTensorUnits (k : Type*) [Field k] {C : Type*} [Category* C]
+    [FusionCategory k C] (i : SimpleClass C) (h : IsSumOfTensorUnits i.rep) :
+    i = fusionUnitClass k := by
+  obtain ⟨n, ⟨e⟩⟩ := h
+  let V (_ : Fin n) := 𝟙_ C
+  have component : ∃ j, e.hom ≫ biproduct.π V j ≠ 0 := by
+    by_contra! hz
+    have zero : e.hom = 0 := by
+      apply biproduct.hom_ext
+      intro j
+      simpa only [zero_comp] using hz j
+    exact id_nonzero i.rep (by simpa [zero] using e.hom_inv_id.symm)
+  obtain ⟨j, nz⟩ := component
+  let := FusionCategory.simpleUnit (C := C) k
+  let := isIso_of_hom_simple nz
+  exact i.of_rep.symm.trans ((SimpleClass.of_eq_iff.mpr ⟨asIso (e.hom ≫ biproduct.π V j)⟩).trans rfl)
+
 /-- A braided category with finite biproducts has trivial Müger center when all and
 only sums of units are transparent. -/
 def IsMugerNondegenerate (C : Type*) [Category* C] [MonoidalCategory C] [BraidedCategory C]
@@ -46,20 +64,7 @@ theorem isMugerNondegenerate_iff : IsMugerNondegenerate C ↔
   constructor
   · intro nd i h
     have htr := (transparent_iff_simple k i.rep).mpr h
-    have hs := (congrFun nd i.rep).mp htr
-    obtain ⟨n, ⟨e⟩⟩ := hs
-    let V (_ : Fin n) := 𝟙_ C
-    have component : ∃ j, e.hom ≫ biproduct.π V j ≠ 0 := by
-      by_contra! hz
-      have zero : e.hom = 0 := by
-        apply biproduct.hom_ext
-        intro j
-        simpa only [zero_comp] using hz j
-      exact id_nonzero i.rep (by simpa [zero] using e.hom_inv_id.symm)
-    obtain ⟨j, nz⟩ := component
-    let := FusionCategory.simpleUnit (C := C) k
-    let := isIso_of_hom_simple nz
-    exact i.of_rep.symm.trans ((SimpleClass.of_eq_iff.mpr ⟨asIso (e.hom ≫ biproduct.π V j)⟩).trans rfl)
+    exact unitClass_of_isSumOfTensorUnits k i ((congrFun nd i.rep).mp htr)
   · intro unique
     funext X
     apply propext

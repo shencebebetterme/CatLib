@@ -20,11 +20,6 @@ variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 local notation "Sub" => ClosedSimpleClasses k C
 local notation "W" => centralizer (⊤ : Sub)
 
-theorem fpDim_top : (⊤ : Sub).fpDim = fusionGlobalFPDim (C := C) k := by
-  classical
-  rw [fpDim_eq_sum, fusionGlobalFPDim_numbering k (Equiv.refl (SimpleClass C))]
-  simp [show (⊤ : Sub).mem = fun _ => True from rfl]
-
 variable [CharZero k] (S : ClosedSimpleClasses k C)
 
 

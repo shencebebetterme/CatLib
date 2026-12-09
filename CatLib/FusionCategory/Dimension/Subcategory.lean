@@ -45,6 +45,12 @@ theorem fpDim_eq_sum (S : Sub) :
   rw [hi] at eq
   rw [fusionFPDim_iso k eq.symm]
 
+/-- The full subcategory on every simple label has dimension `FPdim(C)`. -/
+theorem fpDim_top : (⊤ : Sub).fpDim = fusionGlobalFPDim (C := C) k := by
+  classical
+  rw [fpDim_eq_sum, fusionGlobalFPDim_numbering k (Equiv.refl (SimpleClass C))]
+  simp [show (⊤ : Sub).mem = fun _ => True from rfl]
+
 /-- A strict inclusion of fusion subcategories strictly increases global FP dimension. -/
 theorem strictMono_fpDim : StrictMono (fpDim (k := k) (C := C)) := by
   intro S T lt

@@ -50,6 +50,37 @@ theorem descendedHalfBraiding_hexagon [∀ X Y Z, Epi (μ F X Y ▷ F.obj Z)] (X
     reassoc_of% w, b.naturality_assoc, Functor.LaxMonoidal.associativity, b.monoidal]
   simp only [Category.assoc, Iso.hom_inv_id_assoc, Iso.inv_hom_id_assoc]
 
+/-- A map `t : X ⊗ Y → P` intertwines descended half-braidings if
+`F(t) ∘ μ_{X,Y}` intertwines their tensor in the ambient center. -/
+theorem descendedHalfBraiding_tensorMap [∀ X Y Z, Epi (μ F X Y ▷ F.obj Z)]
+    (X Y P Z : C) (bx : HalfBraiding (F.obj X)) (by' : HalfBraiding (F.obj Y))
+    (bp : HalfBraiding (F.obj P)) (x : X ⊗ Z ⟶ Z ⊗ X) (y : Y ⊗ Z ⟶ Z ⊗ Y)
+    (p : P ⊗ Z ⟶ Z ⊗ P) (t : X ⊗ Y ⟶ P)
+    (hx : μ F X Z ≫ F.map x = (bx.β (F.obj Z)).hom ≫ μ F Z X)
+    (hy : μ F Y Z ≫ F.map y = (by'.β (F.obj Z)).hom ≫ μ F Z Y)
+    (hp : μ F P Z ≫ F.map p = (bp.β (F.obj Z)).hom ≫ μ F Z P)
+    (h : (μ F X Y ≫ F.map t) ▷ F.obj Z ≫ (bp.β (F.obj Z)).hom =
+      (((⟨F.obj X, bx⟩ : Center D) ⊗ (⟨F.obj Y, by'⟩ : Center D) : Center D).2.β (F.obj Z)).hom ≫
+      F.obj Z ◁ (μ F X Y ≫ F.map t)) :
+    t ▷ Z ≫ p = ((α_ X Y Z).hom ≫ X ◁ y ≫ (α_ X Z Y).inv ≫ x ▷ Y ≫
+      (α_ Z X Y).hom) ≫ Z ◁ t := by
+  apply F.map_injective
+  apply (cancel_epi (μ F (X ⊗ Y) Z)).mp
+  apply (cancel_epi (μ F X Y ▷ F.obj Z)).mp
+  simp only [Functor.map_comp, Category.assoc]
+  rw [← μ_natural_left_assoc, hp, ← comp_whiskerRight_assoc, reassoc_of% h]
+  rw [Functor.LaxMonoidal.associativity_assoc, ← μ_natural_right_assoc,
+    ← whiskerLeft_comp_assoc, hy, whiskerLeft_comp_assoc, Functor.LaxMonoidal.associativity_inv_assoc,
+    ← μ_natural_left_assoc, ← comp_whiskerRight_assoc, hx, comp_whiskerRight_assoc,
+    Functor.LaxMonoidal.associativity_assoc, ← μ_natural_right]
+  erw [Center.tensor_β]
+  simp only [Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom,
+    whiskerRightIso_hom]
+  change (((α_ (F.obj X) (F.obj Y) (F.obj Z)).hom ≫ F.obj X ◁ (by'.β (F.obj Z)).hom ≫
+    (α_ _ _ _).inv ≫ (bx.β (F.obj Z)).hom ▷ F.obj Y ≫ (α_ _ _ _).hom) ≫
+    F.obj Z ◁ (μ F X Y ≫ F.map t)) ≫ μ F Z P = _
+  simp only [Category.assoc, whiskerLeft_comp]
+
 variable [BraidedCategory D]
 
 /-- A crossing detected by a faithful lax monoidal functor is natural in the moving strand. -/

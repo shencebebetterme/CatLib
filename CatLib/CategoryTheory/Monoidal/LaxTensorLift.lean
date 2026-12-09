@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+public import Mathlib.CategoryTheory.Monoidal.Subcategory
 
 /-! # Detecting tensor functor coherence along a lax monoidal functor
 
@@ -59,5 +60,19 @@ unit and tensorators through those of `U`. -/
     simp only [Functor.map_comp, ← right_unitality_inv, Category.assoc, Iso.hom_inv_id_assoc]
     rw [← μ_natural_right_assoc, ← whiskerLeft_comp_assoc, unit, reassoc_of% tensor]
     exact (right_unitality U (G.obj X)).symm.trans (right_unitality (G ⋙ U) X)
+
+/-- Corestricting a strong monoidal functor to a full monoidal subcategory
+uses the original unit and tensor isomorphisms. -/
+@[instance_reducible] def monoidalLift {C D : Type*} [Category* C] [Category* D]
+    [MonoidalCategory C] [MonoidalCategory D] (P : ObjectProperty D) [P.IsMonoidal]
+    (F : C ⥤ D) [F.Monoidal] (h : ∀ X, P (F.obj X)) : (P.lift F h).Monoidal :=
+  Functor.CoreMonoidal.toMonoidal {
+    εIso := P.isoMk (Functor.Monoidal.εIso F)
+    μIso := fun X Y => P.isoMk (Functor.Monoidal.μIso F X Y)
+    μIso_hom_natural_left := fun f Y => P.hom_ext (μ_natural_left F f Y)
+    μIso_hom_natural_right := fun X f => P.hom_ext (μ_natural_right F X f)
+    associativity := fun X Y Z => P.hom_ext (Functor.LaxMonoidal.associativity F X Y Z)
+    left_unitality := fun X => P.hom_ext (Functor.LaxMonoidal.left_unitality F X)
+    right_unitality := fun X => P.hom_ext (Functor.LaxMonoidal.right_unitality F X) }
 
 end CatLib
