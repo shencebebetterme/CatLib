@@ -1,6 +1,6 @@
 /-
 Adapted from PaperLib.CategoryTheory.Monoidal.TambaraYamagami (e40841e3).
-Released under Apache 2.0. See licenses/PaperLib-LICENSE.
+Released under Apache 2.0. See docs/PaperLib-LICENSE.
 -/
 module
 

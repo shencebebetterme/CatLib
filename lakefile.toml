@@ -1,6 +1,6 @@
 name = "CatLib"
 version = "0.1.0"
-defaultTargets = ["CatLib", "books", "papers"]
+defaultTargets = ["CatLib", "books", "papers", "results"]
 
 [leanOptions]
 autoImplicit = false
@@ -13,6 +13,9 @@ name = "books"
 
 [[lean_lib]]
 name = "papers"
+
+[[lean_lib]]
+name = "results"
 
 [[require]]
 name = "mathlib"
