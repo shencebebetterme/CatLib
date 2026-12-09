@@ -1,11 +1,10 @@
 module
 
-public import results.CentralInduction
 public import results.DeligneTensorProduct
-public import results.LowRankFusionRings
 public import results.ModularCategories
+public import results.LowRankFusionRings
 
-/-! # Selected CatLib theorems
+/-! # Selected CatLib definitions and theorems
 
-Open a topic above for the statements. Follow a `#check` entry to its proof.
+Each topic groups related mathematical statements. Follow a `#check` entry to the original declaration.
 -/

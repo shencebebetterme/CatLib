@@ -2,42 +2,30 @@ module
 
 public import CatLib.FusionCategory.DeligneProduct
 
-/-! # Deligne products of split semisimple categories -/
+/-! # Deligne tensor products -/
 
--- Over an algebraically closed field, two multifusion categories have a Deligne
--- product. Its objects are vector spaces graded by pairs of simple labels.
-#check CatLib.DeligneTensorProduct.ofMultifusion
+/-! ## Universal property and construction -/
 
--- More generally, the construction applies to split semisimple linear abelian
--- categories with finitely many simple classes and finite-dimensional Hom spaces.
+-- Precomposition with the exterior product identifies right-exact linear functors
+-- out of C ⊠ D with separately right-exact bilinear functors on C × D. This is
+-- an equivalence of categories, including natural transformations.
+#check CatLib.DeligneTensorProduct
+#check CatLib.DeligneTensorProduct.equivalence
+
+-- For finite split semisimple inputs, vector spaces graded by pairs of simple
+-- labels realize the Deligne product. Its simples are the exterior products of
+-- simple representatives, one for each pair of classes.
 #check CatLib.DeligneTensorProduct.ofSplitSemisimple
-#check CatLib.DeligneTensorProduct.ofSplitSemisimpleTensorIso
-
--- In every model, pairs of simple classes index all the simples. The indexed
--- representative is isomorphic to the exterior product of the input representatives.
 #check CatLib.DeligneTensorProduct.simpleEquiv
 #check CatLib.DeligneTensorProduct.simpleEquivRepIso
 
--- Suppose the category of pure tensors embeds fully faithfully into P and
--- its objects generate P under finite direct sums. When the three abelian
--- categories have all objects projective, P has the Deligne universal property.
-#check CatLib.DeligneTensorProduct.ofSemisimpleGenerators
+/-! ## Fusion categories and Frobenius–Perron dimension -/
 
--- The exterior bifunctor agrees on pairs with the given embedding.
-#check CatLib.DeligneTensorProduct.exteriorOfGeneratorsIso
-
--- A strong monoidal exterior functor multiplies the FP dimensions of objects.
-#check CatLib.RightExactBilinearFunctor.fpDim_obj
-
--- Summing over the simple pairs gives the global dimension of a fusion Deligne product.
-#check CatLib.DeligneTensorProduct.globalFPDim
-
--- For any two fusion categories, finite sums of pure pairs give a fusion model.
--- Its exterior functor is strong monoidal for the componentwise tensor product.
-#check CatLib.DeligneTensorProduct.fusionProductCategory
+-- Over an algebraically closed field, the product of two fusion categories
+-- carries a fusion structure with componentwise tensor product on exterior objects.
 #check CatLib.DeligneTensorProduct.ofFusion
-#check CatLib.DeligneTensorProduct.ofFusionExteriorIso
 
--- Object and global FP dimensions multiply in this model.
+-- FPdim(X ⊠ Y) = FPdim(X) · FPdim(Y) for arbitrary objects, and
+-- FPdim(C ⊠ D) = FPdim(C) · FPdim(D) for the categories themselves.
 #check CatLib.DeligneTensorProduct.fusionProduct_objFPDim
 #check CatLib.DeligneTensorProduct.fusionProduct_globalFPDim

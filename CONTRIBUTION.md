@@ -24,7 +24,7 @@ When the proof of a special case works under weaker hypotheses, extract the gene
 | Material | Location |
 | --- | --- |
 | General definitions, constructions, theorems, and reusable proof methods | The module for the mathematical subject under `CatLib/`. |
-| Navigation to a key theorem proved in CatLib | A topic file under `results/`, imported by [the theorem index](results.lean). State the result in a short comment and use `#check` on its original declaration. |
+| Navigation to a central definition or a main theorem of CatLib | Group related declarations in a subject file under `results/`, imported by [the theorem index](results.lean). Use section headings as a topic grows. Give each statement a short mathematical comment and use `#check` on its original declaration. |
 | A reusable concrete model, the data that define it, and the properties needed to work with it | The model's module under `CatLib/Models/`. |
 | A book's notation, numbered statements, worked examples, and calculations or data specific to its argument | The corresponding chapter under `books/`, in the author's order. |
 | A paper's hypotheses for a particular application, numbered results, case analyses, and supporting data specific to its proof | The corresponding development under `papers/`, in the order of the paper. |
