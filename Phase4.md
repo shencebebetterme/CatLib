@@ -126,8 +126,13 @@ linear, strong monoidal and braided.
    [construction](CatLib/FusionCategory/Center/FullCenter.lean),
    [universal property](CatLib/TensorCategory/Module/FullCenter.lean). The
    definition is due to Davydov, [*Centre of an algebra*, §4](https://arxiv.org/abs/0908.1250).
-9. **Center criterion.** `C` and `D` are categorically Morita equivalent iff
-   their Drinfeld centers are braided equivalent. Open.
+9. **Center criterion.** A linear tensor equivalence `F : C ≃ D` induces a
+   braided equivalence `Z(C) ≃ Z(D)`. Its crossing on `F(X),F(S)` is the
+   image of the original crossing conjugated by the tensorators of `F`.
+   The same equivalence makes `C` and `D` Morita equivalent using the regular
+   module. The criterion for general categorical Morita equivalences is open.
+   [Center transport](CatLib/CategoryTheory/Monoidal/RelativeCenterTransport.lean),
+   [regular Morita comparison](CatLib/TensorCategory/Module/MoritaTensorEquivalence.lean).
 10. **Brauer–Picard group.** Construct the group of equivalence classes of
     invertible `(C,C)`-bimodule categories under `⊠_C`. Open.
 11. **Brauer–Picard isomorphism.** The central action induces

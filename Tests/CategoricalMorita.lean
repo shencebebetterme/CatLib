@@ -267,3 +267,16 @@ end GeneralMoritaDimension
 
 #print axioms CatLib.ModuleEquivalence.dualEquivalence
 #print axioms CatLib.AreCategoricallyMoritaEquivalent.globalFPDim
+
+section TensorEquivalences
+universe u v
+variable {k B : Type*} {A : Type u} [Field k] [Category.{v} A] [Category* B] [FusionCategory k A] [FusionCategory k B]
+  (e : A ≌ B) [e.functor.Monoidal] [e.functor.Linear k]
+
+example : HaveEquivalentCenters k A B := .ofTensorEquivalence e
+example : AreCategoricallyMoritaEquivalent.{u,v} k A B := areCategoricallyMoritaEquivalent_of_tensorEquivalence e
+example (Z : Center A) : ((FusionCenter.braidedEquivalence (k := k) e).equiv.functor.obj Z).1 = e.functor.obj Z.1 := rfl
+end TensorEquivalences
+
+#print axioms CatLib.FusionCenter.braidedEquivalence
+#print axioms CatLib.areCategoricallyMoritaEquivalent_of_tensorEquivalence

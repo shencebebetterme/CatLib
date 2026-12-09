@@ -12,6 +12,7 @@ public import CatLib.TensorCategory.Module.BimoduleEquivalence
 public import CatLib.FusionCategory.Center.EquivalentDimensions
 public import CatLib.FusionCategory.Center.FullCenter
 public import CatLib.TensorCategory.Module.FullCenterMorita
+public import CatLib.TensorCategory.Module.MoritaTensorEquivalence
 
 /-! # Dual categories and categorical Morita theory
 
@@ -42,6 +43,7 @@ At `m`, its tensor comparison is `(m ⊗ Y) ⊗ X ≅ m ⊗ (Y ⊗ X)`. -/
 
 #check regularMoritaDualEquivalence
 #check areCategoricallyMoritaEquivalent_refl
+#check areCategoricallyMoritaEquivalent_of_tensorEquivalence
 #check regularDualFusion
 
 /-! For a finite semisimple module category over rigid `C`, both adjoints of
@@ -147,6 +149,10 @@ A linear tensor equivalence of Drinfeld centers forces equality of the two base 
 #check FullCenter.moritaAlgebraIso
 #check FullCenter.algebraIso_of_morita
 #check FusionCenter.globalFPDim_of_center_equivalence
+
+/-! A tensor equivalence carries the crossing of `Z` at `S` to the
+crossing of `F(Z)` at `F(S)`, conjugated by the tensorator of `F`. -/
+#check FusionCenter.braidedEquivalence
 
 /-! The target group of the central action is `Autᵇʳ(Z(C))`.
 Its elements are linear braided autoequivalences up to monoidal natural
