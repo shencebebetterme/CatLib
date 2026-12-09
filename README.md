@@ -2,6 +2,8 @@
 
 `CatLib` is the shared Lean library for tensor categories, Lie theory, modular functors, and low-rank fusion rings in this repository. `books` and `papers` are readers. Run `lake build` to check all three, or `lake build CatLib` for the library alone.
 
+For integrating results from another book, paper, or Lean library, follow the [contribution guide](CONTRIBUTION.md).
+
 ## Follow a source
 
 The book indexes import chapters in printed order. Open a chapter at its numbered entry, then follow the Lean identifier to Mathlib or to the proof in CatLib. A reader may also record a conjecture or a statement awaiting proof.
