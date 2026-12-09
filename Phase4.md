@@ -102,11 +102,14 @@ linear, strong monoidal and braided.
    [inverse bimodule categories](CatLib/TensorCategory/Module/InvertibleBimoduleCategory.lean).
 7. **Double duality.** The dual acts on `M` by `F ⊙ m = F(m)`. The canonical
    linear strong monoidal functor `C → (C*_M)*_M` sends `X` to `X ⊙ (−)`.
-   Its lineator at `F` is the inverse of the lineator of `F`. For the regular
-   module category this functor is an equivalence over any field. The general
-   equivalence for nonzero indecomposable finite semisimple `M` remains open.
-   [Double-dual comparison](CatLib/TensorCategory/Module/DoubleDualAction.lean),
-   [regular double duality](CatLib/TensorCategory/Module/RegularDoubleDual.lean).
+   Its lineator at `F` is the inverse of the lineator of `F`. This functor
+   is an equivalence for every nonzero semisimple module category over a
+   fusion category, over any field. Fix a nonzero object `s`. Commutation
+   with `n ↦ [s,n] ⊙ t` recovers a map of translations from its component
+   at `s`, and exhibits each double-dual object `F` as a retract of
+   translation by `[s,F(s)]`. Idempotents split in `C`.
+   [Double duality](CatLib/FusionCategory/DoubleDual.lean),
+   [rank-one functors](CatLib/TensorCategory/Module/DoubleDualDensity.lean).
 8. **Full center.** The equalizer of the two transposed actions on central
    induction represents maps into `A` commuting with the half-braiding. Its
    multiplication is commutative in `Z(C)`. Equivalent module categories

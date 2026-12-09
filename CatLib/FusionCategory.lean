@@ -22,6 +22,7 @@ public import CatLib.FusionCategory.Center.FullCenter
 public import CatLib.FusionCategory.Dimension.FrobeniusPerron
 public import CatLib.FusionCategory.Dimension.ModuleCategory
 public import CatLib.FusionCategory.DualUnit
+public import CatLib.FusionCategory.DoubleDual
 public import CatLib.FusionCategory.Dimension.Morita
 public import CatLib.FusionCategory.RelativeDeligne
 public import CatLib.TensorCategory.BraidedAutoequivalence

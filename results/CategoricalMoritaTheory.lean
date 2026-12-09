@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.RegularDual
+public import CatLib.FusionCategory.DoubleDual
 public import CatLib.FusionCategory.Dimension.Morita
 public import CatLib.TensorCategory.BraidedAutoequivalence
 public import CatLib.FusionCategory.RelativeDeligne
@@ -50,12 +51,13 @@ counit supply its coevaluation and evaluation. -/
 #check dualModuleCategoryRigid
 
 /-! The dual acts by evaluation. In the double dual, `X` acts by `m ↦ X ⊙ m`.
-This gives a linear strong monoidal comparison, which is an equivalence for
-the regular action over any field. -/
+For any nonzero semisimple module category over fusion `C`, this linear
+strong monoidal functor is an equivalence. A nonzero object `s` provides
+the split inclusion `𝟙 → [s,s]` used to recover translations. -/
 
 #check DualModuleCategory.evaluationAction
 #check DualModuleCategory.doubleDualAction
-#check DualModuleCategory.regularDoubleDualIsEquivalence
+#check DualModuleCategory.doubleDualIsEquivalence
 
 /-! Indecomposability forces an endomorphism of the identity module functor to act
 by the same scalar on every module, giving `k ≅ End(𝟙_{C*_M})`. -/

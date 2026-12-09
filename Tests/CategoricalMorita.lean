@@ -45,6 +45,19 @@ end
 #print axioms CatLib.DualModuleCategory.doubleDualAction
 #print axioms CatLib.DualModuleCategory.regularDoubleDualIsEquivalence
 
+section DoubleDual
+variable {B N : Type*} [Category* B] [Category* N] (k : Type*) [Field k] [FusionCategory k B]
+  [Abelian N] [Linear k N] [MonoidalLeftAction B N] [LinearModuleCategory B N k]
+  (ss : ∀ n : N, IsFiniteSemisimple n) (s : N) (nz : ¬ CategoryTheory.Limits.IsZero s)
+
+example (F : DualModuleCategory (DualModuleCategory B N k) N k) :
+    ∃ X : B, Nonempty ((DualModuleCategory.doubleDualAction k B N).obj X ≅ F) := by
+  let := DualModuleCategory.doubleDualIsEquivalence (C := B) k ss s nz
+  exact Functor.EssSurj.mem_essImage _ F
+end DoubleDual
+
+#print axioms CatLib.DualModuleCategory.doubleDualIsEquivalence
+
 section
 variable {D : Type*} [Category* D] (k : Type*) [Field k] [IsAlgClosed k] [FusionCategory k D]
   (A : D) [MonObj A]
