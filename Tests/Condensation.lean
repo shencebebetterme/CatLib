@@ -35,6 +35,9 @@ end
 #print axioms CatLib.RightModules.finiteAbelian_of_separable
 #print axioms CatLib.RightModules.simple_unit
 #print axioms CatLib.RightModules.fusion
+#print axioms CatLib.RightModules.fpDim_carrier
+#print axioms CatLib.RightModules.globalFPDim
+#print axioms CatLib.isLagrangianAlgebra_iff_module_dimension
 #print axioms CatLib.LocalModules.braided
 #print axioms CatLib.LocalModules.twist
 

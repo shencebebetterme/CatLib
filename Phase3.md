@@ -1,0 +1,63 @@
+# Anyon condensation
+
+Write `C_A` for right modules over an internal algebra and `C_A⁰` for local
+right modules. The fusion and local-braiding constructions use the existing
+tensor product, scalar action and category of internal modules. The fusion
+construction works over CatLib's general ground field. For the dimension and
+nondegeneracy targets below, take the ground field to be algebraically closed
+of characteristic zero unless a declaration has weaker hypotheses.
+
+## Dependencies
+
+| Construction | Mathematical prerequisites |
+| --- | --- |
+| Tensor product in `C_A` | Commutative algebra, braiding, balanced coequalizers preserved by tensoring |
+| Fusion structure | Free induction is strong monoidal, duals split along retracts, separability, finite semisimplicity, connectedness |
+| Local braiding | Equality of the two induced left actions, closure under tensor, descent of the two ambient crossings |
+| Balanced twist | Local braiding and an ambient twist with `θ_A = id` |
+| Dimensions of right modules | Free-forgetful adjunction, transitivity on module simples, proportionality of positive module dimensions |
+| Center decomposition | Central induction from `C` to `Z(C_A)`, identification of its Müger centralizer, Phase 1 decomposition |
+| Lagrangian criterion | Nondegeneracy of `C`, local dimension formula, classification of fusion categories of dimension one |
+| Sequential condensation | Descent and lifting of multiplication through `⊗_A`, transitivity of relative tensor product |
+| Unitary condensation | Normalized dagger Frobenius algebra, compatible module actions, orthogonal splittings of tensor quotients |
+
+## Statements and status
+
+1. **Fusion structure.** For connected étale `A` in braided fusion `C`, the
+   actual category `C_A` with unit `(A,μ)` and relative tensor is fusion.
+   Free induction identifies `F(X) ⊗_A M ≅ X ⊙ M`. [Fusion structure](CatLib/TensorCategory/Condensation/Fusion.lean)
+2. **Local modules.** For a commutative algebra, the equation
+   `ρ ∘ c_{A,M} ∘ c_{M,A} = ρ` defines a full braided monoidal subcategory.
+   The braiding is characterized by `c̄ ∘ q = q ∘ c` on ambient tensor products.
+   [Local braiding](CatLib/TensorCategory/Condensation/LocalBraiding.lean)
+3. **Ribbon and unitary structures.** A balanced twist with `θ_A = id` descends.
+   The ribbon target also asks that the descended twist commute with duality.
+   The unitary target asks for a unitary tensor product and braiding on compatible
+   modules in the unitary setting. These additional compatibilities remain open.
+4. **Module dimension.** Over an algebraically closed field,
+   `FPdim_C(UM) = FPdim_C(A) FPdim_{C_A}(M)` for every module. Summation
+   gives `FPdim(C_A) = FPdim(C) / FPdim_C(A)`. [Dimension formulas](CatLib/FusionCategory/Dimension/Condensation.lean)
+5. **Local nondegeneracy.** For nondegenerate `C`, the transparent local modules
+   are precisely sums of the local tensor unit. Open.
+6. **Local dimension.** For nondegenerate `C`,
+   `FPdim(C_A⁰) · FPdim_C(A)² = FPdim(C)`. Open.
+7. **Center decomposition.** For nondegenerate `C`, construct the braided
+   equivalence `C ⊠ (C_A⁰)ʳᵉᵛ ≌ Z(C_A)` using the canonical central functors.
+   Here the reverse changes the braiding in the local factor. Open.
+8. **Lagrangian algebras.** A connected étale algebra is Lagrangian when
+   `FPdim(A)² = FPdim(C)`. CatLib proves this is equivalent to
+   `FPdim(C_A) = FPdim_C(A)`. For nondegenerate `C`, this is also equivalent to
+   `C_A⁰ ≃ Vec_k` as a braided fusion category. The categorical equivalence
+   remains open.
+9. **Sequential condensation.** Connected étale algebras in `C_A⁰` correspond
+   to connected étale algebras `B` in `C` equipped with an algebra map
+   `A → B`, with morphisms over `A`. The iterated local module category is
+   braided equivalent to `C_B⁰`. Open.
+10. **Q-systems.** In the normalization `μ μ† = id`, a Q-system gives a
+    separable Frobenius algebra. Commutativity and connectedness make it
+    connected étale. Compatible modules form a dagger category and include
+    all free modules. [Q-systems](CatLib/TensorCategory/Condensation/QSystem.lean)
+
+[Selected declarations](results/AnyonCondensation.lean) · [Standalone client](Tests/Condensation.lean).
+Conventions and sources follow Davydov, Müger, Nikshych and Ostrik,
+[*The Witt group of non-degenerate braided fusion categories*, §§3–4](https://arxiv.org/abs/1009.2117).

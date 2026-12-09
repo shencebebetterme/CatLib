@@ -1,0 +1,53 @@
+# Categorical Morita theory
+
+Take fusion categories over an algebraically closed field of characteristic
+zero. Module categories in the duality statements are nonzero, finite,
+semisimple and indecomposable. A module functor carries a coherent isomorphism
+`X ⊙ F(m) ≅ F(X ⊙ m)`. An equivalence of centers in these statements is
+linear, strong monoidal and braided.
+
+## Dependencies
+
+| Construction | Mathematical prerequisites |
+| --- | --- |
+| Dual fusion category and double duality | Module transformations, adjoints with compatible lineators, reconstruction by internal algebras |
+| Relative Deligne product | Bilinear right-exact functors with balanced action isomorphisms and their transformations |
+| Invertible bimodule categories | Relative tensor product, its associativity and regular units |
+| Full center and center equivalence | Drinfeld center, universal central maps into algebras, transport across invertible bimodule categories |
+| Brauer–Picard group | Invertible bimodule categories up to equivalence, composition of central equivalences |
+
+## Statements and status
+
+1. **Module functors and transformations.** The category `Fun_C(M,N)` and its
+   full subcategory of right-exact linear functors exist. Evaluation gives
+   `Fun_C(C,M) ≌ M` for every left action. [Module functors](results/CategoricalMoritaTheory.lean)
+2. **Dual category.** `DualModuleCategory C M k` has the right-exact linear
+   module endofunctors as objects, with tensor `F ⊗ G = F ∘ G`.
+   [Dual category](CatLib/TensorCategory/Module/ModuleFunctors.lean)
+3. **Fusion of the dual.** Equip this monoidal category with a fusion structure
+   for an indecomposable semisimple module category. The general theorem is open.
+4. **Morita invariance of dimension.** A categorical Morita equivalence implies
+   `FPdim(C) = FPdim(D)`. The implication from general Morita data is open.
+5. **Relative Deligne product.** Construct `M ⊠_D N` representing balanced
+   right-exact bilinear functors out of a right and a left `D`-module category.
+   Open.
+6. **Invertible bimodule categories.** Construct `(C,D)`-bimodule categories
+   `M` admitting an inverse `N` with `M ⊠_D N ≃ C` and `N ⊠_C M ≃ D` as
+   bimodule categories. Phase 2 proves the internal-algebra analogue; the
+   category-level construction remains open.
+7. **Double duality.** The action on `M` induces a tensor equivalence
+   `C ≃ (C*_M)*_M`, with the action and tensor orders matched. Open in general.
+8. **Full center.** Construct the commutative algebra in `Z(C)` terminal among
+   objects equipped with a central map into `A`; Morita-equivalent algebras
+   should have isomorphic full centers as algebras. Open.
+9. **Center criterion.** `C` and `D` are categorically Morita equivalent iff
+   their Drinfeld centers are braided equivalent. Open.
+10. **Brauer–Picard group.** Construct the group of equivalence classes of
+    invertible `(C,C)`-bimodule categories under `⊠_C`. Open.
+11. **Brauer–Picard isomorphism.** The central action induces
+    `BrPic(C) ≅ Autᵇʳ(Z(C))`, where autoequivalences are taken up to braided
+    monoidal natural isomorphism. Open.
+
+[Selected declarations](results/CategoricalMoritaTheory.lean) · [Standalone client](Tests/CategoricalMorita.lean).
+See Etingof, Gelaki, Nikshych and Ostrik, [*Tensor Categories*, §§7.12–7.16](https://math.mit.edu/~etingof/egnobookfinal.pdf),
+and Etingof, Nikshych and Ostrik, [*Fusion categories and homotopy theory*, Theorem 1.1](https://arxiv.org/abs/0909.3140).

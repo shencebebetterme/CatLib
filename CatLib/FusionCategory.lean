@@ -1,5 +1,7 @@
 module
 
+public import CatLib.FusionCategory.Dimension.Condensation
+
 -- Fusion categories and their centers
 public import CatLib.FusionCategory.Dimension.FrobeniusPerron
 public import CatLib.FusionCategory.Dimension.ModuleCategory

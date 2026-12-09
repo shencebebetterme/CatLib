@@ -3,6 +3,7 @@ module
 public import CatLib.TensorCategory.Condensation.Fusion
 public import CatLib.TensorCategory.Condensation.LocalBraiding
 public import CatLib.TensorCategory.Condensation.QSystem
+public import CatLib.FusionCategory.Dimension.Condensation
 
 /-! # Condensation by a commutative algebra
 
@@ -27,6 +28,14 @@ category. Connectedness gives `dimₖ End_A(A) = 1`, hence a simple tensor unit.
 #check RightModules.freeTensorIso
 #check RightModules.freeMonoidal
 #check RightModules.fusion
+
+/-! Over an algebraically closed field, `FPdim_C(UM) = FPdim_C(A) FPdim_{C_A}(M)`.
+Summing over the simple modules gives `FPdim(C_A) = FPdim(C) / FPdim(A)`. -/
+
+#check RightModules.fpDim_carrier
+#check RightModules.globalFPDim
+#check IsLagrangianAlgebra
+#check isLagrangianAlgebra_iff_module_dimension
 
 /-! A local action satisfies `ρ ∘ c_{A,M} ∘ c_{M,A} = ρ`. On these modules
 the ambient braiding descends to the balanced quotient. If `θ_A = id`, the
