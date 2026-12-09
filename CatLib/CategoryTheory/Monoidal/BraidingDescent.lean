@@ -19,6 +19,52 @@ namespace CatLib
 open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.BraidedCategory
 open CategoryTheory.Functor.LaxMonoidal CategoryTheory.Category
 
+section Crossings
+open Functor.LaxMonoidal
+variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D] [BraidedCategory D]
+  (F : C ⥤ D) [F.LaxMonoidal] [F.Faithful]
+  [∀ X Y, Epi (μ F X Y)]
+
+/-- A crossing detected by a faithful lax monoidal functor is natural in the moving strand. -/
+theorem descendedCrossing_natural (X : C) (c : ∀ T, X ⊗ T ⟶ T ⊗ X)
+    (w : ∀ T, μ F X T ≫ F.map (c T) = (β_ _ _).hom ≫ μ F T X) {Y Z : C} (f : Y ⟶ Z) :
+    X ◁ f ≫ c Z = c Y ≫ f ▷ X := by
+  apply F.map_injective
+  apply (cancel_epi (μ F X Y)).mp
+  rw [Functor.map_comp, ← μ_natural_right_assoc, w, Functor.map_comp,
+    reassoc_of% w, braiding_naturality_right_assoc, μ_natural_left]
+
+/-- The forward hexagon descends for a single half-braiding. -/
+theorem descendedCrossing_hexagon [∀ X Y Z, Epi (μ F X Y ▷ F.obj Z)] (X : C) (c : ∀ T, X ⊗ T ⟶ T ⊗ X)
+    (w : ∀ T, μ F X T ≫ F.map (c T) = (β_ _ _).hom ≫ μ F T X) (Y Z : C) :
+    (α_ X Y Z).hom ≫ c (Y ⊗ Z) ≫ (α_ Y Z X).hom = c Y ▷ Z ≫ (α_ Y X Z).hom ≫ Y ◁ c Z := by
+  apply F.map_injective
+  apply (cancel_epi (μ F (X ⊗ Y) Z)).mp
+  apply (cancel_epi (μ F X Y ▷ F.obj Z)).mp
+  rw [Functor.map_comp, Functor.map_comp, Functor.map_comp, Functor.map_comp, ←
+    μ_natural_left_assoc, ← comp_whiskerRight_assoc, w, comp_whiskerRight_assoc,
+    Functor.LaxMonoidal.associativity_assoc, Functor.LaxMonoidal.associativity_assoc,
+    ← μ_natural_right, ← whiskerLeft_comp_assoc, w, whiskerLeft_comp_assoc,
+    reassoc_of% w, braiding_naturality_right_assoc, Functor.LaxMonoidal.associativity, hexagon_forward_assoc]
+
+/-- The reverse hexagon identifies the half-braiding of a tensor product when
+the three crossings have the same descent property on ambient tensors. -/
+theorem descendedCrossing_tensor [∀ X Y Z, Epi (F.obj X ◁ μ F Y Z)] (X Y Z : C) (x : X ⊗ Z ⟶ Z ⊗ X) (y : Y ⊗ Z ⟶ Z ⊗ Y)
+    (xy : (X ⊗ Y) ⊗ Z ⟶ Z ⊗ (X ⊗ Y))
+    (hx : μ F X Z ≫ F.map x = (β_ _ _).hom ≫ μ F Z X)
+    (hy : μ F Y Z ≫ F.map y = (β_ _ _).hom ≫ μ F Z Y)
+    (hxy : μ F (X ⊗ Y) Z ≫ F.map xy = (β_ _ _).hom ≫ μ F Z (X ⊗ Y)) :
+    (α_ X Y Z).inv ≫ xy ≫ (α_ Z X Y).inv = X ◁ y ≫ (α_ X Z Y).inv ≫ x ▷ Y := by
+  apply F.map_injective
+  apply (cancel_epi (μ F X (Y ⊗ Z))).mp
+  apply (cancel_epi (F.obj X ◁ μ F Y Z)).mp
+  rw [Functor.map_comp, Functor.map_comp, Functor.map_comp, Functor.map_comp, ←
+    μ_natural_right_assoc, ← whiskerLeft_comp_assoc, hy, whiskerLeft_comp_assoc,
+    Functor.LaxMonoidal.associativity_inv_assoc, Functor.LaxMonoidal.associativity_inv_assoc,
+    ← μ_natural_left, ← comp_whiskerRight_assoc, hx, comp_whiskerRight_assoc, reassoc_of% hxy,
+    braiding_naturality_left_assoc, Functor.LaxMonoidal.associativity_inv, hexagon_reverse_assoc]
+end Crossings
+
 /-- A family of crossings descends to a braiding if `F(c̄) ∘ μ = μ ∘ c` and
 the tensorators are epimorphisms even after whiskering with an image object. -/
 @[instance_reducible]
@@ -36,34 +82,11 @@ def braidingOfEpiTensorators {C D : Type*} [Category* C] [Category* D]
     refine (cancel_epi (μ F X Z)).1 ?_
     rw [Functor.map_comp, ← μ_natural_left_assoc, w, Functor.map_comp,
       reassoc_of% w, braiding_naturality_left_assoc, μ_natural_right]
-  braiding_naturality_right := by
-    intro X Y Z f
-    apply F.map_injective
-    refine (cancel_epi (μ F X Y)).1 ?_
-    rw [Functor.map_comp, ← μ_natural_right_assoc, w, Functor.map_comp,
-      reassoc_of% w, braiding_naturality_right_assoc, μ_natural_left]
-  hexagon_forward := by
-    intro X Y Z
-    apply F.map_injective
-    refine (cancel_epi (μ F (X ⊗ Y) Z)).1 ?_
-    refine (cancel_epi (μ F X Y ▷ F.obj Z)).1 ?_
-    rw [Functor.map_comp, Functor.map_comp, Functor.map_comp, Functor.map_comp, ←
-      μ_natural_left_assoc, ← comp_whiskerRight_assoc, w,
-      comp_whiskerRight_assoc, Functor.LaxMonoidal.associativity_assoc,
-      Functor.LaxMonoidal.associativity_assoc, ← μ_natural_right, ←
-      whiskerLeft_comp_assoc, w, whiskerLeft_comp_assoc,
-      reassoc_of% w, braiding_naturality_right_assoc,
-      Functor.LaxMonoidal.associativity, hexagon_forward_assoc]
-  hexagon_reverse := by
-    intro X Y Z
-    apply F.map_injective
-    refine (cancel_epi (μ F X (Y ⊗ Z))).1 ?_
-    refine (cancel_epi (F.obj X ◁ μ F Y Z)).1 ?_
-    rw [Functor.map_comp, Functor.map_comp, Functor.map_comp, Functor.map_comp, ←
-      μ_natural_right_assoc, ← whiskerLeft_comp_assoc, w,
-      whiskerLeft_comp_assoc, Functor.LaxMonoidal.associativity_inv_assoc,
-      Functor.LaxMonoidal.associativity_inv_assoc, ← μ_natural_left,
-      ← comp_whiskerRight_assoc, w, comp_whiskerRight_assoc, reassoc_of% w,
-      braiding_naturality_left_assoc, Functor.LaxMonoidal.associativity_inv, hexagon_reverse_assoc]
+  braiding_naturality_right X _ _ f :=
+    descendedCrossing_natural F X (fun T => (β X T).hom) (w X) f
+  hexagon_forward X Y Z :=
+    descendedCrossing_hexagon F X (fun T => (β X T).hom) (w X) Y Z
+  hexagon_reverse X Y Z :=
+    descendedCrossing_tensor F X Y Z _ _ _ (w X Z) (w Y Z) (w (X ⊗ Y) Z)
 
 end CatLib

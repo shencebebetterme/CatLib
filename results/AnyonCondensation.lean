@@ -6,6 +6,7 @@ public import CatLib.TensorCategory.Condensation.QSystem
 public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.Dimension.LocalModules
 public import CatLib.TensorCategory.Condensation.ReverseTensor
+public import CatLib.TensorCategory.Condensation.LocalCenter
 public import CatLib.TensorCategory.Condensation.ExtensionEquivalence
 
 /-! # Condensation by a commutative algebra
@@ -52,6 +53,13 @@ ambient twist gives a balanced twist on `C_A⁰`. -/
 #check LocalModules.fpDim_carrier
 #check LocalModules.quotient_braiding
 #check LocalModules.twist
+
+/-! For the positive tensor product, the local crossing with every right module
+gives a fully faithful braided tensor functor `C_A⁰ ⥤ Z(C_A)` when `C_A` is left rigid. -/
+
+#check LocalModules.centerEmbedding
+#check LocalModules.centerEmbeddingFullyFaithful
+#check LocalModules.centerEmbeddingBraided
 
 /-! The unit of a commutative algebra in `C_A⁰` defines an ambient algebra
 extension `A → B`. Multiplication by its image recovers the original action. -/

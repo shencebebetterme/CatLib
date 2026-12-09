@@ -52,7 +52,11 @@ of characteristic zero unless a declaration has weaker hypotheses.
    DMNO uses the tensor `⊗₋` on all modules, induced by the left action
    `ρ_N ∘ c_{N,A}⁻¹`. The default tensor `⊗₊` uses `ρ_N ∘ c_{A,N}`.
    Both give fusion categories, and the two left actions agree on local
-   modules. The braided equivalence remains open.
+   modules. For `⊗₊`, local modules embed fully faithfully into the center
+   by a braided tensor functor. Its half-braiding with every right module
+   is determined by the ambient crossing on the tensor quotient. Identifying
+   the complementary factor and proving essential surjectivity remain open.
+   [Central embedding](CatLib/TensorCategory/Condensation/LocalCenter.lean),
    [Negative tensor convention](CatLib/TensorCategory/Condensation/ReverseTensor.lean)
 8. **Lagrangian algebras.** A connected étale algebra is Lagrangian when
    `FPdim(A)² = FPdim(C)`. CatLib proves this is equivalent to

@@ -54,6 +54,8 @@ end
 #print axioms CatLib.LocalModules.braided
 #print axioms CatLib.LocalModules.braidedFusion
 #print axioms CatLib.LocalModules.twist
+#print axioms CatLib.LocalModules.centerEmbeddingFullyFaithful
+#print axioms CatLib.LocalModules.centerEmbeddingBraided
 #print axioms CatLib.LocalModules.toExtensions
 #print axioms CatLib.LocalModules.extensionEquivalence
 #print axioms CatLib.LocalModules.fromExtension_connectedEtale
@@ -74,6 +76,18 @@ example : CommMon (LocalModules A) ≌ Under (CommMon.mk A) := LocalModules.exte
 
 example : (LocalModules.extensionMap A (LocalModules.fromExtension u)).hom.hom = u := rfl
 end Extensions
+
+section CentralLift
+variable (k : Type*) [Field k] {C : Type*} [Category* C] [FusionCategory k C]
+  [BraidedCategory C] (A : C) [MonObj A] [IsCommMonObj A]
+  (h : IsSeparableAlgebraObject A)
+include k in
+example (M : LocalModules A) (T : RightModules A) :
+    let := RightModules.rigid k A h
+    (((LocalModules.centerEmbedding A).obj M).2.β T).hom = RightModules.localCrossing M.obj T M.property := by
+  let := RightModules.rigid k A h
+  rfl
+end CentralLift
 
 section Dagger
 variable {C : Type*} [Category* C] [MonoidalCategory C] [DaggerCategory C]
