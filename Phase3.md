@@ -69,7 +69,10 @@ of characteristic zero unless a declaration has weaker hypotheses.
    `C` and connected `A` this functor is fully faithful. Its Müger centralizer consists exactly of the objects in the
    essential image of local modules. This identification uses only left
    rigidity of the module category and the colimits used in its tensor.
-   The displayed Deligne product equivalence remains open.
+   Multiplication of the two embeddings extends to the braided equivalence
+   `Cʳᵉᵛ ⊠ C_A⁰ ≌ Z(C_A⁺)` for every model of the Deligne product. The comparison
+   sends exterior products to the specified tensor products in the center.
+   [Condensation factorization](CatLib/FusionCategory/Center/Condensation.lean),
    [Braided central induction](CatLib/TensorCategory/Condensation/CentralTensor.lean),
    [full faithfulness](CatLib/FusionCategory/CondensationInduction.lean),
    [Centralizer theorem](CatLib/TensorCategory/Condensation/InductionCentralizer.lean),

@@ -47,20 +47,6 @@ theorem nondegenerate_and_globalFPDim :
   let := BraidedFusionCategory.ofExisting k (Center (RightModules A))
   let F := induction A
   let G := centerEmbedding A
-  let : F.Additive := ⟨by
-    intro X Y f g
-    apply Center.ext
-    apply Monad.Algebra.Hom.ext
-    change (f + g) ▷ A = f ▷ A + g ▷ A
-    simp⟩
-  let : F.Linear k := ⟨by
-    intro X Y f a
-    apply Center.ext
-    apply Monad.Algebra.Hom.ext
-    change (a • f) ▷ A = a • (f ▷ A)
-    simp⟩
-  let : G.Additive := ⟨by intros; exact Center.ext _ _ rfl⟩
-  let : G.Linear k := ⟨fun _ _ => Center.ext _ _ rfl⟩
   let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
   let := FiniteAbelianCategory.finite_simples (k := k) (C := LocalModules A)
   let := FiniteAbelianCategory.finite_simples (k := k) (C := RightModules A)

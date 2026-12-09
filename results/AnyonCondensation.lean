@@ -6,6 +6,7 @@ public import CatLib.TensorCategory.Condensation.QSystem
 public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.Dimension.LocalModules
 public import CatLib.FusionCategory.Dimension.LocalGlobal
+public import CatLib.FusionCategory.Center.Condensation
 public import CatLib.FusionCategory.LocalModuleRibbon
 public import CatLib.FusionCategory.EtaleExtensions
 public import CatLib.FusionCategory.SequentialCondensation
@@ -91,6 +92,12 @@ free induction to the center. Free modules in `C` are local iff `X` centralizes 
 every induced object, so `(Ind(C))′ = im(C_A⁰)` in `Z(C_A)`. -/
 
 #check CentralCondensation.local_essImage_iff
+
+/-! For the positive relative tensor, the functor on exterior products
+`X ⊠ M ↦ Ind(X) ⊗ J(M)` extends to `Cʳᵉᵛ ⊠ C_A⁰ ≌ Z(C_A⁺)`. -/
+
+#check CentralCondensation.centerFactorization
+#check BraidedTensorFactorization.braidedEquivalence
 
 /-! The unit of a commutative algebra in `C_A⁰` defines an ambient algebra
 extension `A → B`. Multiplication by its image recovers the original action. -/

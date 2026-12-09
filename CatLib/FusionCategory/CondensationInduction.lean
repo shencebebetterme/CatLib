@@ -3,6 +3,7 @@ module
 public import CatLib.TensorCategory.Condensation.InductionCentralizer
 public import CatLib.FusionCategory.Center.Fusion
 public import CatLib.FusionCategory.Center.NondegeneratePairs
+public import CatLib.TensorCategory.Condensation.FiniteModules
 
 /-! # Full faithfulness of central induction
 
@@ -111,3 +112,36 @@ def inductionFullyFaithful [LeftRigidCategory (RightModules A)] : (induction A).
   (freeLocalLiftFullyFaithful k A nd connected).comp (fullyFaithful A)
 
 end CatLib.CentralCondensation
+
+namespace CatLib
+open CategoryTheory MonoidalCategory
+variable (k : Type*) [Field k] {C : Type*} [Category* C] [FusionCategory k C]
+  [BraidedCategory C] (A : C) [MonObj A] [IsCommMonObj A] [LeftRigidCategory (RightModules A)]
+
+/-- On arrows, central induction acts by `f ↦ f ▷ A`, so it preserves addition. -/
+instance CentralCondensation.inductionAdditive : (CentralCondensation.induction A).Additive where
+  map_add := by
+    intro X Y f g
+    apply Center.ext
+    apply Monad.Algebra.Hom.ext
+    change (f + g) ▷ A = f ▷ A + g ▷ A
+    simp
+
+/-- Central induction respects the ground field, `Ind(a • f) = a • Ind(f)`. -/
+instance CentralCondensation.inductionLinear : (CentralCondensation.induction A).Linear k where
+  map_smul := by
+    intro X Y f a
+    apply Center.ext
+    apply Monad.Algebra.Hom.ext
+    change (a • f) ▷ A = a • (f ▷ A)
+    simp
+
+/-- The central embedding of local modules is additive on the original module maps. -/
+instance LocalModules.centerEmbeddingAdditive : (LocalModules.centerEmbedding A).Additive where
+  map_add := by intros; exact Center.ext _ _ rfl
+
+/-- The central embedding sends `a • f` to the same scaled module homomorphism. -/
+instance LocalModules.centerEmbeddingLinear : (LocalModules.centerEmbedding A).Linear k where
+  map_smul _ _ := Center.ext _ _ rfl
+
+end CatLib

@@ -93,10 +93,38 @@ example (lag : IsLagrangianAlgebra k A) (M : LocalModules A) :
   (isLagrangianAlgebra_iff_local_units k A h nd).mp lag M
 end LocalDimension
 
+section CenterDecomposition
+universe u
+attribute [local instance] Abelian.hasFiniteBiproducts
+variable (k : Type u) [Field k] [IsAlgClosed k] [CharZero k] {C : Type (u+1)}
+  [Category.{u} C] [FusionCategory k C] [BraidedCategory C] (A : C) [MonObj A]
+  (h : IsConnectedEtaleAlgebraObject k A) (nd : IsMugerNondegenerate C)
+include nd
+
+-- The comparison is evaluated on the actual exterior product of X and the local module M.
+example {P : Type (u+1)} [Category.{u} P] [Abelian P] [Linear k P] :
+    letI := h.1.1
+    letI := RightModules.rigid k A h.1.2
+    letI := LocalModules.braidedFusion k A h
+    letI : BraidedCategory (C × LocalModules A) :=
+      @productBraiding C (LocalModules A) _ _ _ _ (reverseBraiding C) _
+    ∀ (T : DeligneTensorProduct.{u,u+1} k C (LocalModules A) P) (X : C) (M : LocalModules A),
+      (CentralCondensation.centerFactorization k A h nd T).equivalence.functor.obj (T.tensor.obj.obj (X,M)) ≅
+        (CentralCondensation.induction A).obj X ⊗ (LocalModules.centerEmbedding A).obj M := by
+  let := h.1.1
+  let := RightModules.rigid k A h.1.2
+  let := LocalModules.braidedFusion k A h
+  let : BraidedCategory (C × LocalModules A) :=
+    @productBraiding C (LocalModules A) _ _ _ _ (reverseBraiding C) _
+  intro T X M
+  exact (CentralCondensation.centerFactorization k A h nd T).comparison.app (X,M)
+end CenterDecomposition
+
 #print axioms CatLib.LocalModules.nondegenerate
 #print axioms CatLib.LocalModules.globalFPDim
 #print axioms CatLib.CentralCondensation.inductionBraided
 #print axioms CatLib.CentralCondensation.inductionFullyFaithful
+#print axioms CatLib.CentralCondensation.centerFactorization
 #print axioms CatLib.isLagrangianAlgebra_iff_local_units
 
 section Extensions
