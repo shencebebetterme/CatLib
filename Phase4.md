@@ -134,7 +134,11 @@ linear, strong monoidal and braided.
    field, central translation identifies `Z(C)` with the reverse braiding
    on the center of the dual. Applying the same construction to the regular
    module of `B` yields a linear braided equivalence `Z(C) ≃ Z(B)`.
-   The converse implication remains open.
+   For the converse, central induction constructs the connected commutative
+   algebra `L = I_B(𝟙)` of `Z(B)`. It gives the module equivalence
+   `B ≃ Z(B)_L`, and `FPdim(L)² = FPdim(Z(B))` in characteristic zero.
+   Recovering a Morita witness from an arbitrary braided equivalence remains open.
+   [Canonical algebra and reconstruction](CatLib/FusionCategory/Center/CanonicalAlgebra.lean),
    [Morita invariance of the center](CatLib/FusionCategory/Center/Morita.lean),
    [central action and double duality](CatLib/TensorCategory/Module/DualCenterComparison.lean),
    [Center transport](CatLib/CategoryTheory/Monoidal/RelativeCenterTransport.lean),

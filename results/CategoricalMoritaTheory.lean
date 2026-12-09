@@ -3,6 +3,7 @@ module
 public import CatLib.FusionCategory.RegularDual
 public import CatLib.FusionCategory.DoubleDual
 public import CatLib.FusionCategory.Center.Morita
+public import CatLib.FusionCategory.Center.CanonicalAlgebra
 public import CatLib.FusionCategory.FiniteDual
 public import CatLib.FusionCategory.Dimension.Morita
 public import CatLib.TensorCategory.BraidedAutoequivalence
@@ -161,6 +162,14 @@ double duality holds. An exact Morita witness gives `Z(C) ≃ᵇʳ Z(B)`. -/
 #check DualModuleCategory.centerEquivalence
 #check MoritaDualEquivalence.braidedCenterEquivalence
 #check AreCategoricallyMoritaEquivalent.equivalentCenters
+
+/-! For `U : Z(C) → C` and its right adjoint `I`, the canonical algebra
+`L = I(𝟙)` is commutative and connected. Central induction gives
+`C ≃ Z(C)_L` as module categories via `V ↦ I(V)`. -/
+
+#check FusionCenter.canonicalAlgebra
+#check FusionCenter.canonicalAlgebraModules
+#check FusionCenter.canonicalAlgebra_dimension
 
 /-! The target group of the central action is `Autᵇʳ(Z(C))`.
 Its elements are linear braided autoequivalences up to monoidal natural

@@ -299,3 +299,19 @@ end MoritaCenters
 
 #print axioms CatLib.DualModuleCategory.centerEquivalence
 #print axioms CatLib.AreCategoricallyMoritaEquivalent.equivalentCenters
+
+section CanonicalAlgebra
+variable (k : Type*) [Field k] [IsAlgClosed k] (B : Type*) [Category* B] [FusionCategory k B]
+
+example : IsCommMonObj (FusionCenter.canonicalAlgebra k B).X :=
+  inferInstanceAs (IsCommMonObj (TensorFunctor.inducedUnitAlgebra (FusionCategory.centralInductionAdjunction k B)).X)
+
+example (V : B) : ((FusionCenter.canonicalAlgebraModules k B).toFunctor.obj V).A =
+    (FusionCategory.centralInduction k B).obj V := rfl
+
+example : Module.finrank k (𝟙_ (Center B) ⟶ (FusionCenter.canonicalAlgebra k B).X) = 1 :=
+  FusionCenter.canonicalAlgebra_connected k B
+end CanonicalAlgebra
+
+#print axioms CatLib.FusionCenter.canonicalAlgebraModules
+#print axioms CatLib.FusionCenter.canonicalAlgebra_dimension

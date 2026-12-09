@@ -26,6 +26,12 @@ section
 variable {C M : Type*} [Category* C] [MonoidalCategory C] [Category* M] [MonoidalLeftAction C M]
 variable {m : M} {H : M → C} (h : ∀ n, ModuleInternalHom C m n (H n))
 
+/-- If every evaluation `[m,n] ⊙ m → n` is epic, then `[m,−]` is faithful. -/
+theorem faithful_of_epi_eval [∀ n, Epi (h n).eval] : (functor h).Faithful where
+  map_injective {a b} f g w := by
+    apply (cancel_epi (h a).eval).mp
+    rw [← functor_map_eval h f, w, functor_map_eval]
+
 /-- A separator in the module category makes its internal Hom faithful. -/
 theorem faithful_of_separator (hm : IsSeparator m) : (functor h).Faithful where
   map_injective {a b} f g eq := by
@@ -93,13 +99,10 @@ def tensorEndMonadIso :
       ← actionHomRight_comp X (composition (h m) (h m) (h m) ⊵ₗ m), composition_eval]
     simp [Category.assoc])
 
-/-- Internal Hom out of a separator realizes a semisimple module category
-as right modules over its internal End. -/
-def reconstruction (hm : IsSeparator m) (ss : ∀ n : M, IsFiniteSemisimple n) :
+/-- If `[m,−]` is faithful and preserves finite colimits, Beck comparison
+gives `M ≃ C_[m,m]`. The object `m` may generate under the action of `C`. -/
+def reconstructionOfFaithful [(functor h).Faithful] [PreservesFiniteColimits (functor h)] :
     M ≌ RightModules (endAlgebra (h m)).X := by
-  letI : ∀ n : M, Projective n := projective_of_semisimple ss
-  letI := faithful_of_separator h hm
-  letI := (exact_of_all_projective (functor h)).2
   letI : (functor h).ReflectsIsomorphisms := ⟨fun f _ => by
     have : Mono f := (functor h).mono_of_mono_map inferInstance
     have : Epi f := (functor h).epi_of_epi_map inferInstance
@@ -109,6 +112,15 @@ def reconstruction (hm : IsSeparator m) (ss : ∀ n : M, IsFiniteSemisimple n) :
     (actionAdjunction h)).eqv
   exact (Monad.comparison (actionAdjunction h)).asEquivalence.trans
     (Monad.algebraEquivOfIsoMonads (tensorEndMonadIso h).symm)
+
+/-- Internal Hom out of a separator realizes a semisimple module category
+as right modules over its internal End. -/
+def reconstruction (hm : IsSeparator m) (ss : ∀ n : M, IsFiniteSemisimple n) :
+    M ≌ RightModules (endAlgebra (h m)).X := by
+  letI : ∀ n : M, Projective n := projective_of_semisimple ss
+  letI := faithful_of_separator h hm
+  letI := (exact_of_all_projective (functor h)).2
+  exact reconstructionOfFaithful h
 
 /-- The comparison sends an object to its internal Hom out of the generator,
 with the right action by precomposition. -/
