@@ -19,7 +19,7 @@ public import CatLib.CategoryTheory.Monoidal.Centralizer.Closure
 public import CatLib.FusionCategory.MugerCentralizer
 public import CatLib.FusionCategory.Dimension.MugerDecomposition
 public import CatLib.FusionCategory.Dimension.Join
-public import CatLib.FusionCategory.Dimension.MugerCentralizer
+public import CatLib.FusionCategory.Dimension.CentralizerFormula
 public import CatLib.FusionCategory.Center.RelativeAdjunction
 public import CatLib.FusionCategory.MugerDoubleCentralizer
 public import CatLib.Modular.MugerCriterion

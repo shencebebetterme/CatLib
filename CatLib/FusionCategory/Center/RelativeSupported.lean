@@ -1,6 +1,6 @@
 module
 
-public import CatLib.CategoryTheory.Monoidal.RelativeCenterTensor
+public import CatLib.CategoryTheory.Monoidal.RelativeCenterSupported
 public import CatLib.FusionCategory.SubcategoryProjection
 
 /-! # The center of a fusion subcategory inside the relative center
@@ -47,13 +47,6 @@ def supportedCrossing (U : S.Category) : p.obj ⊗ U.obj ≅ U.obj ⊗ p.obj :=
     (supportedCrossing X p U).hom ≫ U.obj ◁ p.ι = p.ι ▷ U.obj ≫ (X.2.β U).hom :=
   SupportedPart.congr_hom_ι ..
 
-private theorem relative_hexagon (U V : S.Category) : (X.2.β (U ⊗ V)).hom =
-    (α_ _ _ _).inv ≫ (X.2.β U).hom ▷ V.obj ≫ (α_ _ _ _).hom ≫ U.obj ◁ (X.2.β V).hom ≫ (α_ _ _ _).inv := by
-  have h := X.2.monoidal U V
-  change X.1 ◁ 𝟙 _ ≫ _ = _ ≫ _ ≫ _ ≫ _ ≫ _ ≫ 𝟙 _ ▷ X.1 at h
-  simp only [whiskerLeft_id, id_whiskerRight, Category.id_comp, Category.comp_id] at h
-  exact h
-
 /-- The supported part of a relative central object is an object of the ordinary subcategory center. -/
 def supportedCenterObj : Center S.Category :=
   ⟨⟨p.obj, p.supported⟩, {
@@ -78,7 +71,7 @@ def supportedCenterObj : Center S.Category :=
       change (supportedCrossing X p (U ⊗ V)).hom ≫ (U.obj ⊗ V.obj) ◁ p.ι =
         ((α_ _ _ _).inv ≫ (supportedCrossing X p U).hom ▷ V.obj ≫ (α_ _ _ _).hom ≫
         U.obj ◁ (supportedCrossing X p V).hom ≫ (α_ _ _ _).inv) ≫ (U.obj ⊗ V.obj) ◁ p.ι
-      erw [supportedCrossing_ι X p (U ⊗ V), relative_hexagon X U V]
+      erw [supportedCrossing_ι X p (U ⊗ V), RelativeCenter.inclusion_hexagon X U V]
       simp only [Category.assoc]
       rw [← associator_inv_naturality_right]
       erw [← whiskerLeft_comp_assoc, supportedCrossing_ι, whiskerLeft_comp]

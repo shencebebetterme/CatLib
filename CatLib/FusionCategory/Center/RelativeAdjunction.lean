@@ -98,10 +98,7 @@ theorem relativeLift_comm (T : S.Category) :
       by_cases hj : S.mem j
       · let J : S.Category := ⟨U,(S.simple_rep _).mpr hj⟩
         erw [relativeFamily_supported X f (T ⊗ J), relativeFamily_supported X f J]
-        have h := X.2.monoidal T J
-        change X.1 ◁ 𝟙 _ ≫ _ = _ ≫ _ ≫ _ ≫ _ ≫ _ ≫ 𝟙 _ ▷ X.1 at h
-        simp only [whiskerLeft_id, id_whiskerRight, Category.id_comp, Category.comp_id] at h
-        rw [h]
+        rw [RelativeCenter.inclusion_hexagon X T J]
         monoidal
       · have p0 : (simpleSupportProjector k S.mem).app (T.obj ⊗ U) = 0 := by
           rw [S.supportProjector_tensor_left T.property, simpleSupportProjector_rep, ite_eq_right hj,

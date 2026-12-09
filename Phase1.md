@@ -14,7 +14,7 @@ nondegenerate when its transparent objects form `Vec`.
 | 2 | For every pair of fusion categories over an algebraically closed field, finite sums of pure pairs form a fusion Deligne product. Tensor and duals on pure pairs are componentwise. Both object and global FP dimensions multiply. [Fusion product](CatLib/FusionCategory/DeligneProduct.lean), [model-independent dimension formulas](CatLib/FusionCategory/Dimension/Deligne.lean) |
 | 3 | The centralizer of a collection is a full replete braided fusion subcategory. The Müger center has the inherited symmetric structure. [Centralizers](results/ModularCategories.lean) |
 | 4 | Invertibility of the ribbon S-matrix is equivalent to triviality of the Müger center over every algebraically closed field of characteristic zero. [S-matrix criterion](CatLib/Modular/MugerCriterion.lean) |
-| 5 | The formula holds when every object of $D\cap D'$ is transparent in $C$, including nondegenerate $D$. For arbitrary $D$, the product of the dimensions equals the corresponding product for the symmetric subcategory $D\cap D'$. The case of a symmetric subcategory with nontransparent objects remains open. [Centralizer dimensions](CatLib/FusionCategory/Dimension/MugerCentralizer.lean) |
+| 5 | For every fusion subcategory, $\mathrm{FPdim}(D)\mathrm{FPdim}(D')=\mathrm{FPdim}(C)\mathrm{FPdim}(D\cap C')$. Restriction to the relative center computes the nondegenerate case. Passing to the two sections in the Drinfeld center gives the ambient-transparent factor. [Centralizer dimension formula](CatLib/FusionCategory/Dimension/CentralizerFormula.lean) |
 | 6 | For every fusion subcategory, $D''=D\vee C'$. In particular $D''=D$ when the ambient category is nondegenerate. [Double centralization](CatLib/FusionCategory/MugerDoubleCentralizer.lean) |
 | 7 | For nondegenerate $D$, tensor multiplication induces a braided equivalence $D\boxtimes D'\simeq C$. Each simple of $C$ factors uniquely as a product of simples from $D$ and $D'$. [Müger decomposition](CatLib/FusionCategory/MugerDecomposition.lean) |
 | 8 | The Drinfeld center of every fusion category in this phase is nondegenerate. The proof tests transparency against central induction and applies to inputs without a chosen pivot. [Center nondegeneracy](CatLib/FusionCategory/Center/MugerNondegenerate.lean) |
@@ -88,9 +88,13 @@ flowchart TD
   Join --> JoinDim["FP dimensions of joins and intersections"]
   JoinDim --> Reduction["Centralizer dimensions reduce to symmetric subcategories"]
   Double --> Reduction
-  Reduction --> Dim
   Induction --> Partial["Right adjoint to relative forgetting, with FP dimension scaled by dim(D)"]
-  Partial --> Dim
+  Partial --> Index["Weighted unit multiplicity of relative restriction"]
+  Factor --> DimND["Centralizer dimensions in a nondegenerate ambient category"]
+  Index --> DimND
+  DimND --> Dim
+  JoinDim --> Dim
+  CenterND --> Dim
   Fusion --> Decomp["Müger decomposition"]
   Rel["Supported summands in the relative center"] --> Decomp
   Factor --> Decomp
