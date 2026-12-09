@@ -6,6 +6,7 @@ public import CatLib.TensorCategory.Condensation.QSystem
 public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.LocalModuleFusion
 public import CatLib.TensorCategory.Condensation.ReverseTensor
+public import CatLib.TensorCategory.Condensation.ExtensionEquivalence
 
 /-! # Condensation by a commutative algebra
 
@@ -50,6 +51,14 @@ ambient twist gives a balanced twist on `C_A⁰`. -/
 #check LocalModules.braidedFusion
 #check LocalModules.quotient_braiding
 #check LocalModules.twist
+
+/-! The unit of a commutative algebra in `C_A⁰` defines an ambient algebra
+extension `A → B`. Multiplication by its image recovers the original action. -/
+
+#check LocalModules.toExtensions
+#check LocalModules.action_eq_extension
+#check LocalModules.ofExtension
+#check LocalModules.extensionEquivalence
 
 /-! A normalized Q-system has `Δ = μ†` and `μ ∘ Δ = id_A`.
 Its compatible modules form a dagger category containing all free modules. -/

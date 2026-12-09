@@ -54,6 +54,24 @@ end
 #print axioms CatLib.LocalModules.braided
 #print axioms CatLib.LocalModules.braidedFusion
 #print axioms CatLib.LocalModules.twist
+#print axioms CatLib.LocalModules.toExtensions
+#print axioms CatLib.LocalModules.extensionEquivalence
+
+section Extensions
+open MonObj
+variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
+  {A B : C} [MonObj A] [MonObj B] [IsCommMonObj B] (u : A ⟶ B) [IsMonHom u]
+
+example : (LocalModules.ofExtension u).obj.a = B ◁ u ≫ μ[B] := rfl
+
+variable [IsCommMonObj A] [Limits.HasCoequalizers C]
+  [∀ X : C, Limits.PreservesColimitsOfSize.{0,0} (tensorLeft X)]
+  [∀ X : C, Limits.PreservesColimitsOfSize.{0,0} (tensorRight X)]
+
+example : CommMon (LocalModules A) ≌ Under (CommMon.mk A) := LocalModules.extensionEquivalence A
+
+example : (LocalModules.extensionMap A (LocalModules.fromExtension u)).hom.hom = u := rfl
+end Extensions
 
 section Dagger
 variable {C : Type*} [Category* C] [MonoidalCategory C] [DaggerCategory C]

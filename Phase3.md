@@ -59,7 +59,11 @@ of characteristic zero unless a declaration has weaker hypotheses.
 9. **Sequential condensation.** Connected étale algebras in `C_A⁰` correspond
    to connected étale algebras `B` in `C` equipped with an algebra map
    `A → B`, with morphisms over `A`. The iterated local module category is
-   braided equivalent to `C_B⁰`. Open.
+   braided equivalent to `C_B⁰`. CatLib proves the equivalence for all
+   commutative algebra objects, with inverse multiplication induced on
+   `B ⊗_A B` by `μ_B`. The restriction to connected étale algebras
+   and the equivalence on iterated local modules remain open.
+   [Extension equivalence](CatLib/TensorCategory/Condensation/ExtensionEquivalence.lean)
 10. **Q-systems.** In the normalization `μ μ† = id`, a Q-system gives a
     separable Frobenius algebra. Commutativity and connectedness make it
     connected étale. Compatible modules form a dagger category and include
