@@ -13,7 +13,7 @@ The book indexes import chapters in printed order. Open a chapter at its numbere
 | Etingof, Gelaki, Nikshych and Ostrik, *Tensor Categories* | [Chapter index](books/Etingof_Tensor_Categories/Etingof_Tensor_Categories.lean) |
 | Bakalov and Kirillov, *Lectures on Tensor Categories and Modular Functors* | [Chapter index](books/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors.lean) |
 | Kirillov, *An Introduction to Lie Groups and Lie Algebras* | [Chapter index](books/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras.lean) |
-| Palcoux, *Grothendieck rings of complex fusion categories* | [Rank 2](papers/GrothendieckRings/RankTwo.lean), [rank 3](papers/GrothendieckRings/RankThree.lean), [rank 4](papers/GrothendieckRings/RankFour.lean), [rank 5](papers/GrothendieckRings/RankFive.lean), [rank 6](papers/GrothendieckRings/RankSix.lean). [Proof coverage and source data](papers/GrothendieckRings/README.md) |
+| Palcoux, *Grothendieck rings of complex fusion categories* | [Rank 2](papers/GrothendieckRings/RankTwo.lean), [rank 3](papers/GrothendieckRings/RankThree.lean), [rank 4](papers/GrothendieckRings/RankFour.lean) ([full census](papers/GrothendieckRings/Rank4/Full.lean)), [rank 5](papers/GrothendieckRings/RankFive.lean), [rank 6](papers/GrothendieckRings/RankSix.lean). [Proof coverage and source data](papers/GrothendieckRings/README.md) |
 
 ## Use a mathematical result
 

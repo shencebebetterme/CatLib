@@ -3,6 +3,8 @@ module
 public import papers.GrothendieckRings.RankTwo
 public import papers.GrothendieckRings.RankThree
 public import papers.GrothendieckRings.RankFour
+-- Uncomment to include the rank-four census and its classification theorems.
+-- public import papers.GrothendieckRings.Rank4.Full
 public import papers.GrothendieckRings.RankFive
 public import papers.GrothendieckRings.RankSix
 
