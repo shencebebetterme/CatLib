@@ -82,6 +82,12 @@ is multifusion. Over an algebraically closed field it is fusion whenever
 #check DualModuleCategory.algebraModuleMultifusion
 #check DualModuleCategory.algebraModuleFusion
 
+/-! Separability of `A` is equivalent to finite semisimplicity of
+`Fun_C(C_A,C_A)`. Thus a linear module equivalence `C_A ≃ C_B` preserves
+separability in both directions. -/
+#check DualModuleCategory.separable_iff_semisimple
+#check ModuleEquivalence.separable_iff
+
 /-! On this dual, `FPdim_C(UF(m)) = FPdim(F) FPdim_C(Um)` and
 `FPdim(Fun_C(C_A,C_A)) = FPdim(C)`. -/
 

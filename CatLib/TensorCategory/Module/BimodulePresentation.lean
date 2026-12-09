@@ -48,6 +48,48 @@ def actionModuleEquivalence : Bimod A B ≌ LeftActionModules (RightModules B.X)
     (NatIso.ofComponents (fun _ => Iso.refl _) (by intros; simp; rfl))
     (NatIso.ofComponents (fun _ => Iso.refl _) (by intros; simp; rfl))
 
+/-- Multiplication `A ⊗ A → A` from the free left module on the regular right
+module to the regular bimodule. The source carries the two outer actions. -/
+def multiplicationCover :
+    (leftActionMonad (RightModules A.X) A.X).free.obj (right (Bimod.regular A)) ⟶
+      (toActionModules A A).obj (Bimod.regular A) :=
+  let P := (toActionModules A A).obj (Bimod.regular A)
+  ⟨P.a, P.assoc.symm⟩
+
+instance : Epi (multiplicationCover A) := by
+  let T := leftActionMonad (RightModules A.X) A.X
+  let P := (toActionModules A A).obj (Bimod.regular A)
+  let : IsSplitEpi P.a := IsSplitEpi.mk' ⟨T.η.app P.A, P.unit⟩
+  exact @Monad.algebra_epi_of_epi _ _ T _ _ (multiplicationCover A) (inferInstanceAs (Epi P.a))
+
+/-- A section of `μ : A ⊗ A → A` in the category of bimodules is exactly a
+separability section. This criterion uses only the ambient monoidal structure. -/
+theorem separable_iff_split_multiplicationCover :
+    IsSeparableAlgebraObject A.X ↔ IsSplitEpi (multiplicationCover A) := by
+  constructor
+  · rintro ⟨s, ⟨hl, hr⟩, hs⟩
+    refine IsSplitEpi.mk' ⟨⟨⟨s, hr.symm⟩, ?_⟩, ?_⟩
+    · apply Monad.Algebra.Hom.ext
+      change (𝟙 A.X ⊗ₘ s) ≫ (α_ _ _ _).inv ≫ (μ[A.X] ⊗ₘ 𝟙 A.X) = μ[A.X] ≫ s
+      simpa only [id_tensorHom, tensorHom_id] using hl.symm
+    · apply Monad.Algebra.Hom.ext
+      apply Monad.Algebra.Hom.ext
+      exact hs
+  · intro h
+    let s := section_ (multiplicationCover A)
+    refine ⟨s.f.f, ⟨?_, s.f.h.symm⟩, ?_⟩
+    · have w := congrArg Monad.Algebra.Hom.f s.h.symm
+      change μ[A.X] ≫ s.f.f = (𝟙 A.X ⊗ₘ s.f.f) ≫ (α_ A.X A.X A.X).inv ≫ (μ[A.X] ⊗ₘ 𝟙 A.X) at w
+      simpa only [id_tensorHom, tensorHom_id] using w
+    · exact congrArg (Monad.Algebra.Hom.f ∘ Monad.Algebra.Hom.f) (IsSplitEpi.id (multiplicationCover A))
+
+/-- If the regular bimodule is projective, the bimodule epimorphism
+`A ⊗ A ↠ A` splits and `A` is separable. -/
+theorem separable_of_projective_regular
+    [Projective ((toActionModules A A).obj (Bimod.regular A))] : IsSeparableAlgebraObject A.X :=
+  (separable_iff_split_multiplicationCover A).2 <| IsSplitEpi.mk'
+    ⟨Projective.factorThru (𝟙 _) _, Projective.factorThru_comp _ _⟩
+
 end Bimodule
 
 namespace MonadAlgebras

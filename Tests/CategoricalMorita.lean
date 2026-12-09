@@ -315,3 +315,18 @@ end CanonicalAlgebra
 
 #print axioms CatLib.FusionCenter.canonicalAlgebraModules
 #print axioms CatLib.FusionCenter.canonicalAlgebra_dimension
+
+section Separability
+variable {k : Type*} [Field k] {V : Type*} [Category* V] [FusionCategory k V]
+  {A B : Mon V} (e : ModuleEquivalence V (RightModules A.X) (RightModules B.X))
+  [e.toFunctor.Linear k]
+
+example (s : IsSeparableAlgebraObject A.X) : IsSeparableAlgebraObject B.X :=
+  (e.separable_iff k A).mp s
+
+example [Projective ((Bimodule.toActionModules A A).obj (Bimod.regular A))] :
+    IsSeparableAlgebraObject A.X := Bimodule.separable_of_projective_regular A
+end Separability
+
+#print axioms CatLib.DualModuleCategory.separable_iff_semisimple
+#print axioms CatLib.ModuleEquivalence.separable_iff

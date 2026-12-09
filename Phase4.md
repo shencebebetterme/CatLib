@@ -54,6 +54,10 @@ linear, strong monoidal and braided.
    field. Over an algebraically closed field it is fusion if `C_A` is
    nonzero and indecomposable. The proof identifies endofunctors with left
    `A`-actions in `C_A` and derives semisimplicity from separability.
+   Conversely, semisimplicity makes the regular bimodule projective, so
+   multiplication `A ⊗ A ↠ A` splits as a bimodule map. Thus separability
+   is equivalent to semisimplicity of the dual and is invariant under
+   linear module equivalences `C_A ≃ C_B` in every characteristic.
    Extending this to arbitrary indecomposable finite semisimple module
    categories in characteristic zero remains open.
    [Finite tensor duals](CatLib/FusionCategory/FiniteDual.lean),

@@ -3,6 +3,7 @@ module
 public import CatLib.TensorCategory.Module.BimodulePresentation
 public import CatLib.TensorCategory.Module.RightModuleActionLinear
 public import CatLib.TensorCategory.Module.DualRigidity
+public import CatLib.TensorCategory.Module.MoritaTransport
 public import CatLib.FusionCategory.DualUnit
 
 /-! # Duals of module categories presented by separable algebras
@@ -80,4 +81,35 @@ a fusion dual for every separable `A`. Its tensor unit is `Id_{C_A}`. -/
   exact FusionCategory.ofExisting k D
 
 end DualModuleCategory
+
+attribute [local instance] DualModuleCategory.algebraModuleAbelian
+
+/-- Over any field, an algebra in a fusion category is separable precisely when
+every object of its dual `Fun_C(C_A,C_A)` is a finite sum of simple objects. -/
+theorem DualModuleCategory.separable_iff_semisimple :
+    IsSeparableAlgebraObject A.X ↔ ∀ F : D, IsFiniteSemisimple F := by
+  constructor
+  · intro h
+    let := algebraModuleMultifusion k A h
+    let := (algebraModuleMultifusion k A h).rigid
+    exact IsMultifusionCategory.semisimple (C := D) (k := k)
+  · intro ss
+    let : PreservesFiniteColimits (actionLeft RMod A.X) := (actionLeft_exact A.X).2
+    let e := algebraPresentation k A
+    let : e.symm.functor.Additive := Functor.additive_of_preserves_binary_products _
+    let := projective_of_semisimple (isFiniteSemisimple_of_equivalence e.symm ss)
+      ((Bimodule.toActionModules A A).obj (Bimod.regular A))
+    exact Bimodule.separable_of_projective_regular A
+
+/-- A linear module equivalence `C_A ≃ C_B` preserves and reflects separability
+of the presenting algebras, by conjugating their categories of endofunctors. -/
+theorem ModuleEquivalence.separable_iff {B : Mon C}
+    (e : ModuleEquivalence C RMod (RightModules B.X)) [e.toFunctor.Linear k] :
+    IsSeparableAlgebraObject A.X ↔ IsSeparableAlgebraObject B.X := by
+  rw [DualModuleCategory.separable_iff_semisimple k A, DualModuleCategory.separable_iff_semisimple k B]
+  let t := e.dualEquivalence k
+  let : t.functor.Additive := Functor.additive_of_preserves_binary_products _
+  let : t.symm.functor.Additive := Functor.additive_of_preserves_binary_products _
+  exact ⟨isFiniteSemisimple_of_equivalence t.symm, isFiniteSemisimple_of_equivalence t⟩
+
 end CatLib
