@@ -8,7 +8,7 @@ public import CatLib.FusionCategory.Dimension.LocalModules
 public import CatLib.FusionCategory.LagrangianModules
 public import CatLib.FusionCategory.Center.Condensation
 public import CatLib.FusionCategory.Center.NegativeCondensation
-public import CatLib.TensorCategory.Condensation.DaggerRetracts
+public import CatLib.TensorCategory.Condensation.OrthogonalTensor
 public import CatLib.FusionCategory.LocalModuleRibbon
 public import CatLib.FusionCategory.EtaleExtensions
 public import CatLib.FusionCategory.SequentialCondensation
@@ -138,3 +138,10 @@ Its compatible modules form a dagger category containing all free modules. -/
 #check IsNormalizedQSystem.daggerModule
 #check IsNormalizedQSystem.daggerModule_free
 #check IsNormalizedQSystem.daggerModule_iff_free_daggerRetract
+
+/-! The balanced tensor of dagger modules is the orthogonal summand cut out by
+`p = (1 ⊗ λ_N) α (ρ_M† ⊗ 1)`. Local crossings restrict to unitary isomorphisms
+of these summands. -/
+
+#check IsNormalizedQSystem.orthogonalTensorIso
+#check IsNormalizedQSystem.orthogonalBraiding_unitary

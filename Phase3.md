@@ -37,8 +37,14 @@ of characteristic zero unless a declaration has weaker hypotheses.
 3. **Ribbon and unitary structures.** A balanced twist with `θ_A = id` descends.
    For connected étale `A` over an algebraically closed field, an ambient
    ribbon twist induces a ribbon structure on `C_A⁰` with `θ_{Mᘁ} = (θ_M)ᘁ`.
-   In the unitary setting, the monoidal dagger structure and unitarity of
-   the local braiding remain open. [Ribbon construction](CatLib/FusionCategory/LocalModuleRibbon.lean),
+   For a commutative normalized Q-system with unitary ambient braiding, the
+   balanced idempotent on two dagger modules satisfies `p² = p = p†`. Its
+   orthogonal image represents the underlying relative tensor product, and
+   the local crossing satisfies `c̄† = c̄⁻¹` between these orthogonal images.
+   Construction of a full unitary fusion category still requires the coherent
+   monoidal dagger and the C*-structure on condensed morphism spaces.
+   [Orthogonal tensors and crossings](CatLib/TensorCategory/Condensation/OrthogonalTensor.lean),
+   [ribbon construction](CatLib/FusionCategory/LocalModuleRibbon.lean),
    [Kirillov and Ostrik, §3](https://arxiv.org/abs/math/0101219).
 4. **Module dimension.** Over an algebraically closed field,
    `FPdim_C(UM) = FPdim_C(A) FPdim_{C_A}(M)` for every module. Summation

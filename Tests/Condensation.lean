@@ -238,3 +238,22 @@ end Dagger
 #print axioms CatLib.IsNormalizedQSystem.dagger_linear
 #print axioms CatLib.IsNormalizedQSystem.isFrobenius
 #print axioms CatLib.IsNormalizedQSystem.daggerModule_iff_free_daggerRetract
+
+section
+open CategoryTheory.Limits CategoryTheory.Idempotents
+variable {C : Type*} [Category* C] [MonoidalCategory C] [DaggerCategory C]
+  [UnitaryMonoidalCategory C] [BraidedCategory C] {A : C} [MonObj A] [IsCommMonObj A]
+  (h : IsNormalizedQSystem A) (ub : ∀ X Y : C, IsUnitaryIso (β_ X Y))
+  {M N : RightModules A} (m : h.daggerModule M) (n : h.daggerModule N)
+
+example : dagger (h.orthogonalTensor ub m n).obj.p = (h.orthogonalTensor ub m n).obj.p :=
+  (h.orthogonalTensor ub m n).property
+
+variable [HasCoequalizers C] [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorLeft X)]
+  [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorRight X)]
+
+example : (h.orthogonalTensorIso ub m n).hom.f = RightModules.tensorQuotient M N := rfl
+end
+
+#print axioms CatLib.IsNormalizedQSystem.orthogonalTensorIso
+#print axioms CatLib.IsNormalizedQSystem.orthogonalBraiding_unitary

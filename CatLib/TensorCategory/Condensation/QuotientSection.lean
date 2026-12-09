@@ -40,6 +40,14 @@ theorem balancedProjector_balanced :
       erw [whisker_exchange_assoc i.f N.action.braidedLeftAction]
       monoidal
 
+/-- A section `ρ_M i = 1` makes the balanced endomorphism idempotent before taking any colimit. -/
+theorem balancedProjector_idem (split : i.f ≫ M.a = 𝟙 M.A) :
+    balancedProjector M N i ≫ balancedProjector M N i = balancedProjector M N i := by
+  conv_lhs => lhs; unfold balancedProjector
+  simp only [Category.assoc]
+  rw [← balancedProjector_balanced,
+    ← comp_whiskerRight_assoc, split, id_whiskerRight, Category.id_comp]
+
 variable [HasCoequalizers C] [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorLeft X)]
   [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorRight X)]
 
