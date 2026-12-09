@@ -1,5 +1,6 @@
 module
 
+public import CatLib.Modular.MugerNondegeneracy
 public import CatLib.TensorCategory.Ribbon.SMatrix
 
 public import CatLib.FusionCategory.Center.RibbonGenerators
@@ -80,6 +81,29 @@ theorem braidedLift_intersection (separate : Function.Injective (hopfLinkCharact
   have eq : i=j := i.of_rep.symm.trans ((SimpleClass.of_eq_iff.mpr ⟨ee⟩).trans j.of_rep)
   exact ⟨ii,eq ▸ ii⟩
 
+attribute [local instance] Abelian.hasFiniteBiproducts
+
+/-- Separating Hopf-link characters imply that the entire Müger center consists of sums of units. -/
+theorem isMugerNondegenerate_of_separating (separate : Function.Injective (hopfLinkCharacter r)) :
+    IsMugerNondegenerate A := by
+  let := FusionCategory.ofExisting ℂ A
+  let := BraidedFusionCategory.ofExisting ℂ A
+  exact (isMugerNondegenerate_iff ℂ).mpr (transparent_simple_eq_unit r separate)
+
+namespace Nondegenerate
+
+omit [Fintype (SimpleClass A)] in
+/-- An isomorphism between the two central sections singles out a transparent simple. -/
+theorem braidedLift_intersection (nd : IsMugerNondegenerate A) (i j : SimpleClass A)
+    (e : Center.ofBraidedObj i.rep ≅ (reverseBraided (A:=A)).obj j.rep) :
+    i = fusionUnitClass ℂ ∧ j = fusionUnitClass ℂ := by
+  let := FusionCategory.ofExisting ℂ A
+  let := BraidedFusionCategory.ofExisting ℂ A
+  have ii := (isMugerNondegenerate_iff ℂ).mp nd i (fun j => transparent_of_braidedLift_iso e j.rep)
+  let f : i.rep ≅ j.rep := (Center.forget A).mapIso e
+  have eq : i = j := i.of_rep.symm.trans ((SimpleClass.of_eq_iff.mpr ⟨f⟩).trans j.of_rep)
+  exact ⟨ii, eq ▸ ii⟩
+
 variable [IsFusionCategory ℂ (Center A)]
 
 private instance sectionAdditive : (Center.ofBraided A).Additive where
@@ -92,7 +116,7 @@ private theorem sectionSimple (X : A) [Simple X] : Simple ((Center.ofBraided A).
 
 /-- The dimension of a Hom space across the two braided embeddings counts
 only the unit components. -/
-theorem braidedSections_hom_finrank (separate : Function.Injective (hopfLinkCharacter r)) (X Y : A) :
+theorem braidedSections_hom_finrank (nd : IsMugerNondegenerate A) (X Y : A) :
     Module.finrank ℂ ((Center.ofBraided A).obj X ⟶ reverseBraided.obj Y) =
       Module.finrank ℂ ((fusionUnitClass ℂ).rep ⟶ X) * Module.finrank ℂ ((fusionUnitClass ℂ).rep ⟶ Y) := by
   let F := Center.ofBraided A
@@ -115,7 +139,7 @@ theorem braidedSections_hom_finrank (separate : Function.Injective (hopfLinkChar
     apply propext
     constructor
     · rintro ⟨f⟩
-      exact braidedLift_intersection r separate i j f
+      exact braidedLift_intersection nd i j f
     · rintro ⟨rfl,rfl⟩
       exact ⟨unitIso⟩
   have one (j : SimpleClass A) : Module.finrank ℂ (F.obj X ⟶ G.obj j.rep) =
@@ -142,7 +166,7 @@ theorem braidedSections_hom_finrank (separate : Function.Injective (hopfLinkChar
 
 /-- Adjunction moves the positive factors to the source and the reverse factors
 to the target. The resulting Hom dimension factors for arbitrary objects. -/
-theorem braidedPairObjects_hom_finrank (separate : Function.Injective (hopfLinkCharacter r))
+theorem braidedPairObjects_hom_finrank (nd : IsMugerNondegenerate A)
     (i j k l : A) :
     Module.finrank ℂ ((Center.ofBraided A).obj i ⊗ reverseBraided.obj j ⟶
       (Center.ofBraided A).obj k ⊗ reverseBraided.obj l) =
@@ -164,23 +188,23 @@ theorem braidedPairObjects_hom_finrank (separate : Function.Injective (hopfLinkC
     let e := Linear.homCongr ℂ (fusionUnitClassRepIso (C:=A) ℂ) (Iso.refl (b ⊗ aᘁ))
     rw [e.finrank_eq,←(tensorRightHomLinearEquiv ℂ (𝟙_ A) a (aᘁ : A) b).finrank_eq,
       (Linear.homCongr ℂ (λ_ a) (Iso.refl b)).finrank_eq]
-  rw [move.finrank_eq,braidedSections_hom_finrank r separate,
+  rw [move.finrank_eq,braidedSections_hom_finrank nd,
     (Linear.homCongr ℂ (Iso.refl _) (β_ (kᘁ : A) i)).finrank_eq,coeff,coeff]
 
 /-- Hom spaces between paired lifts of simples have the Kronecker pairing
 on the full set of pairs. -/
-theorem braidedPair_hom_finrank (separate : Function.Injective (hopfLinkCharacter r))
+theorem braidedPair_hom_finrank (nd : IsMugerNondegenerate A)
     (i j k l : SimpleClass A) :
     Module.finrank ℂ ((Center.ofBraided A).obj i.rep ⊗ reverseBraided.obj j.rep ⟶
       (Center.ofBraided A).obj k.rep ⊗ reverseBraided.obj l.rep) =
       (if k=i then 1 else 0) * (if j=l then 1 else 0) := by
-  rw [braidedPairObjects_hom_finrank r separate,simpleClass_hom_finrank,simpleClass_hom_finrank]
+  rw [braidedPairObjects_hom_finrank nd,simpleClass_hom_finrank,simpleClass_hom_finrank]
 
 /-- The two braided lifts of any pair of simples have simple tensor product. -/
-theorem braidedPair_simple (separate : Function.Injective (hopfLinkCharacter r)) (i j : SimpleClass A) :
+theorem braidedPair_simple (nd : IsMugerNondegenerate A) (i j : SimpleClass A) :
     Simple ((Center.ofBraided A).obj i.rep ⊗ reverseBraided.obj j.rep) := by
   let X := (Center.ofBraided A).obj i.rep ⊗ reverseBraided.obj j.rep
-  have e : Module.finrank ℂ (X ⟶ X) = 1 := by simpa using braidedPair_hom_finrank r separate i j i j
+  have e : Module.finrank ℂ (X ⟶ X) = 1 := by simpa using braidedPair_hom_finrank nd i j i j
   have dim : Module.finrank ℂ (End X) = 1 := End.linearEquiv.finrank_eq.trans e
   let : FiniteDimensional ℂ (End X) := End.linearEquiv.symm.finiteDimensional
   let : Nontrivial (End X) := (Module.finrank_pos_iff (R:=ℂ)).mp (by omega)
@@ -189,63 +213,63 @@ theorem braidedPair_simple (separate : Function.Injective (hopfLinkCharacter r))
     (f := Algebra.linearMap ℂ (End X)) (by rw [Module.finrank_self,dim])).mp (algebraMap ℂ _).injective⟩
 
 /-- The simple central label of a pair of braided simple lifts. -/
-def braidedPairLabel (separate : Function.Injective (hopfLinkCharacter r)) :
+def braidedPairLabel (nd : IsMugerNondegenerate A) :
     SimpleClass A × SimpleClass A → SimpleClass (Center A) := fun ij =>
-  @SimpleClass.of _ _ _ _ (braidedPair_simple r separate ij.1 ij.2)
+  @SimpleClass.of _ _ _ _ (braidedPair_simple nd ij.1 ij.2)
 
-theorem braidedPairLabel_injective (separate : Function.Injective (hopfLinkCharacter r)) :
-    Function.Injective (braidedPairLabel r separate) := by
+theorem braidedPairLabel_injective (nd : IsMugerNondegenerate A) :
+    Function.Injective (braidedPairLabel nd) := by
   rintro ⟨i,j⟩ ⟨k,l⟩ h
   let Aij := (Center.ofBraided A).obj i.rep ⊗ reverseBraided.obj j.rep
   let Akl := (Center.ofBraided A).obj k.rep ⊗ reverseBraided.obj l.rep
-  let : Simple Aij := braidedPair_simple r separate i j
-  let : Simple Akl := braidedPair_simple r separate k l
+  let : Simple Aij := braidedPair_simple nd i j
+  let : Simple Akl := braidedPair_simple nd k l
   have z : Module.finrank ℂ (Aij ⟶ Akl)=1 := by
     have iso : Nonempty (Aij ≅ Akl) := SimpleClass.of_eq_iff.mp h
     simp [finrank_hom_simple_simple,iso]
-  have eq := (braidedPair_hom_finrank r separate i j k l).symm.trans z
+  have eq := (braidedPair_hom_finrank nd i j k l).symm.trans z
   split_ifs at eq with a b
   all_goals simp_all
 
-def braidedPairLabelRepIso (separate : Function.Injective (hopfLinkCharacter r))
-    (i j : SimpleClass A) : (braidedPairLabel r separate (i,j)).rep ≅
+def braidedPairLabelRepIso (nd : IsMugerNondegenerate A)
+    (i j : SimpleClass A) : (braidedPairLabel nd (i,j)).rep ≅
       (Center.ofBraided A).obj i.rep ⊗ reverseBraided.obj j.rep :=
-  @SimpleClass.repOfIso _ _ _ _ (braidedPair_simple r separate i j)
+  @SimpleClass.repOfIso _ _ _ _ (braidedPair_simple nd i j)
 
 /-- Fusion of paired central labels is componentwise. -/
-theorem braidedPairLabel_fusion (separate : Function.Injective (hopfLinkCharacter r))
+theorem braidedPairLabel_fusion (nd : IsMugerNondegenerate A)
     (i j k : SimpleClass A × SimpleClass A) :
-    fusionMultiplicity ℂ (braidedPairLabel r separate i).rep (braidedPairLabel r separate j).rep
-      (braidedPairLabel r separate k).rep =
+    fusionMultiplicity ℂ (braidedPairLabel nd i).rep (braidedPairLabel nd j).rep
+      (braidedPairLabel nd k).rep =
       fusionMultiplicity ℂ i.1.rep j.1.rep k.1.rep * fusionMultiplicity ℂ i.2.rep j.2.rep k.2.rep := by
   let F := Center.ofBraided A
   let G := reverseBraided (A:=A)
-  let e (s : SimpleClass A × SimpleClass A) := braidedPairLabelRepIso r separate s.1 s.2
+  let e (s : SimpleClass A × SimpleClass A) := braidedPairLabelRepIso nd s.1 s.2
   rw [fusionMultiplicity_congr ℂ (e i) (e j) (e k)]
   let w₁ : (F.obj i.1.rep ⊗ G.obj i.2.rep) ⊗ (F.obj j.1.rep ⊗ G.obj j.2.rep) ≅
       (F.obj i.1.rep ⊗ F.obj j.1.rep) ⊗ (G.obj i.2.rep ⊗ G.obj j.2.rep) :=
     ⟨tensorμ _ _ _ _,tensorδ _ _ _ _,tensorμ_tensorδ ..,tensorδ_tensorμ ..⟩
   let w := w₁ ≪≫ ((Functor.Monoidal.μIso F _ _) ⊗ᵢ (Functor.Monoidal.μIso G _ _))
   unfold fusionMultiplicity
-  rw [(Linear.homCongr ℂ (Iso.refl _) w).finrank_eq,braidedPairObjects_hom_finrank r separate,
+  rw [(Linear.homCongr ℂ (Iso.refl _) w).finrank_eq,braidedPairObjects_hom_finrank nd,
     ←simple_hom_finrank_swap ℂ k.1.rep]
 
 variable [Fintype (SimpleClass (Center A))]
 
 /-- The two braided embeddings enumerate every central simple once. -/
 def braidedPairEquiv (p : PivotalStructure A) (hs : p.IsSpherical)
-    (separate : Function.Injective (hopfLinkCharacter r)) (u : RibbonStructure (Center A))
+    (nd : IsMugerNondegenerate A) (u : RibbonStructure (Center A))
     (hu : CenterTwistInducedBy p u.toBraidingTwist) :
     SimpleClass A × SimpleClass A ≃ SimpleClass (Center A) := by
-  let f := braidedPairLabel r separate
-  have inj := braidedPairLabel_injective r separate
+  let f := braidedPairLabel nd
+  have inj := braidedPairLabel_injective nd
   let d (i : SimpleClass A) := pivotalDimension ℂ p i.rep
   let w (j : SimpleClass (Center A)) := ‖ribbonSimpleDimension u j‖^2
   have cast (j) : (w j : ℂ) = ribbonSimpleDimension u j^2 := by
     simp only [w,←Complex.normSq_eq_norm_sq,Complex.normSq_eq_conj_mul_self,ribbonSimpleDimension_real,←sq]
   have dim (i j : SimpleClass A) : ribbonSimpleDimension u (f (i,j)) = d i*d j := by
     rw [ribbonSimpleDimension,centerDimension_eq_pivotalDimension p u hu]
-    let e := (Center.forget A).mapIso (braidedPairLabelRepIso r separate i j)
+    let e := (Center.forget A).mapIso (braidedPairLabelRepIso nd i j)
     exact (congrArg _ (pivotalDimension_iso p e)).trans (pivotalDimension_tensor ℂ p i.rep j.rep)
   have all : ∑ ij, w (f ij) = ∑ j, w j := by
     apply Complex.ofReal_injective
@@ -270,8 +294,71 @@ def braidedPairEquiv (p : PivotalStructure A) (hs : p.IsSpherical)
   exact (Finset.sum_pos (fun i _ => pos i) ⟨j,outside⟩).ne' zero
 
 @[simp] theorem braidedPairEquiv_apply (p : PivotalStructure A) (hs : p.IsSpherical)
+    (nd : IsMugerNondegenerate A) (u : RibbonStructure (Center A))
+    (hu : CenterTwistInducedBy p u.toBraidingTwist) (ij : SimpleClass A × SimpleClass A) :
+    braidedPairEquiv p hs nd u hu ij = braidedPairLabel nd ij := rfl
+
+end Nondegenerate
+
+/-! The Hopf-character versions use the same label map and representatives. -/
+
+variable [IsFusionCategory ℂ (Center A)]
+
+theorem braidedSections_hom_finrank (separate : Function.Injective (hopfLinkCharacter r)) (X Y : A) :
+    Module.finrank ℂ ((Center.ofBraided A).obj X ⟶ reverseBraided.obj Y) =
+      Module.finrank ℂ ((fusionUnitClass ℂ).rep ⟶ X) * Module.finrank ℂ ((fusionUnitClass ℂ).rep ⟶ Y) :=
+  Nondegenerate.braidedSections_hom_finrank (isMugerNondegenerate_of_separating r separate) X Y
+
+theorem braidedPairObjects_hom_finrank (separate : Function.Injective (hopfLinkCharacter r))
+    (i j k l : A) :
+    Module.finrank ℂ ((Center.ofBraided A).obj i ⊗ reverseBraided.obj j ⟶
+      (Center.ofBraided A).obj k ⊗ reverseBraided.obj l) =
+      Module.finrank ℂ (k ⟶ i) * Module.finrank ℂ (j ⟶ l) :=
+  Nondegenerate.braidedPairObjects_hom_finrank (isMugerNondegenerate_of_separating r separate) i j k l
+
+theorem braidedPair_hom_finrank (separate : Function.Injective (hopfLinkCharacter r))
+    (i j k l : SimpleClass A) :
+    Module.finrank ℂ ((Center.ofBraided A).obj i.rep ⊗ reverseBraided.obj j.rep ⟶
+      (Center.ofBraided A).obj k.rep ⊗ reverseBraided.obj l.rep) =
+      (if k=i then 1 else 0) * (if j=l then 1 else 0) :=
+  Nondegenerate.braidedPair_hom_finrank (isMugerNondegenerate_of_separating r separate) i j k l
+
+theorem braidedPair_simple (separate : Function.Injective (hopfLinkCharacter r)) (i j : SimpleClass A) :
+    Simple ((Center.ofBraided A).obj i.rep ⊗ reverseBraided.obj j.rep) :=
+  Nondegenerate.braidedPair_simple (isMugerNondegenerate_of_separating r separate) i j
+
+def braidedPairLabel (separate : Function.Injective (hopfLinkCharacter r)) :
+    SimpleClass A × SimpleClass A → SimpleClass (Center A) :=
+  Nondegenerate.braidedPairLabel (isMugerNondegenerate_of_separating r separate)
+
+theorem braidedPairLabel_injective (separate : Function.Injective (hopfLinkCharacter r)) :
+    Function.Injective (braidedPairLabel r separate) :=
+  Nondegenerate.braidedPairLabel_injective (isMugerNondegenerate_of_separating r separate)
+
+def braidedPairLabelRepIso (separate : Function.Injective (hopfLinkCharacter r))
+    (i j : SimpleClass A) : (braidedPairLabel r separate (i,j)).rep ≅
+      (Center.ofBraided A).obj i.rep ⊗ reverseBraided.obj j.rep :=
+  Nondegenerate.braidedPairLabelRepIso (isMugerNondegenerate_of_separating r separate) i j
+
+theorem braidedPairLabel_fusion (separate : Function.Injective (hopfLinkCharacter r))
+    (i j k : SimpleClass A × SimpleClass A) :
+    fusionMultiplicity ℂ (braidedPairLabel r separate i).rep (braidedPairLabel r separate j).rep
+      (braidedPairLabel r separate k).rep =
+      fusionMultiplicity ℂ i.1.rep j.1.rep k.1.rep * fusionMultiplicity ℂ i.2.rep j.2.rep k.2.rep :=
+  Nondegenerate.braidedPairLabel_fusion (isMugerNondegenerate_of_separating r separate) i j k
+
+variable [Fintype (SimpleClass (Center A))]
+
+def braidedPairEquiv (p : PivotalStructure A) (hs : p.IsSpherical)
+    (separate : Function.Injective (hopfLinkCharacter r)) (u : RibbonStructure (Center A))
+    (hu : CenterTwistInducedBy p u.toBraidingTwist) :
+    SimpleClass A × SimpleClass A ≃ SimpleClass (Center A) :=
+  Nondegenerate.braidedPairEquiv p hs (isMugerNondegenerate_of_separating r separate) u hu
+
+@[simp] theorem braidedPairEquiv_apply (p : PivotalStructure A) (hs : p.IsSpherical)
     (separate : Function.Injective (hopfLinkCharacter r)) (u : RibbonStructure (Center A))
     (hu : CenterTwistInducedBy p u.toBraidingTwist) (ij : SimpleClass A × SimpleClass A) :
-    braidedPairEquiv r p hs separate u hu ij = braidedPairLabel r separate ij := rfl
+    braidedPairEquiv r p hs separate u hu ij = braidedPairLabel r separate ij :=
+  Nondegenerate.braidedPairEquiv_apply p hs (isMugerNondegenerate_of_separating r separate) u hu ij
 
 end CatLib.FusionCenter
