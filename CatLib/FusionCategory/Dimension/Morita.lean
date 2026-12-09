@@ -2,6 +2,9 @@ module
 
 public import CatLib.FusionCategory.Dimension.AlgebraModuleDual
 public import CatLib.FusionCategory.Dimension.ReverseTensor
+public import CatLib.FusionCategory.MoritaWitness
+public import CatLib.TensorCategory.Module.MoritaTransport
+public import CatLib.TensorCategory.Module.Reconstruction
 
 /-! # FP dimensions from categorical Morita data
 
@@ -17,39 +20,6 @@ namespace CatLib.MoritaDualEquivalence
 open CategoryTheory MonoidalCategory MonoidalLeftAction MonoidalOpposite
 set_option backward.isDefEq.respectTransparency false
 variable {k : Type*} [Field k]
-section Linear
-variable {C D M : Type*} [Category* C] [Category* D] [Category* M]
-  [Abelian C] [Abelian D] [Abelian M] [Linear k C] [Linear k D] [Linear k M]
-  [MonoidalCategory C] [MonoidalCategory D] [MonoidalLeftAction C M]
-  [∀ X : C, (actionLeft M X).Additive] [∀ X : C, (actionLeft M X).Linear k]
-  (e : MoritaDualEquivalence (C := C) (D := D) k M)
-
-/-- The comparison is additive on transformations, computed componentwise. -/
-instance comparisonAdditive : e.equiv.functor.Additive where
-  map_add {X Y f g} := by
-    apply Quiver.Hom.unmop_inj
-    apply ObjectProperty.hom_ext
-    apply ModuleFunctor.Hom.ext
-    ext m
-    have w := e.linear 1 f.unmop g.unmop m
-    simp only [one_smul] at w
-    exact w
-
-/-- The scalar equality on components makes the entire comparison `k`-linear. -/
-instance comparisonLinear : e.equiv.functor.Linear k where
-  map_smul {X Y} f r := by
-    apply Quiver.Hom.unmop_inj
-    apply ObjectProperty.hom_ext
-    apply ModuleFunctor.Hom.ext
-    ext m
-    have w := e.linear r f.unmop 0 m
-    rw [add_zero] at w
-    change _ = _ + (e.equiv.functor.map (0 : X ⟶ Y)).unmop.hom.hom.app m at w
-    rw [e.equiv.functor.map_zero] at w
-    exact w.trans (add_zero _)
-
-end Linear
-
 section Algebra
 variable {C D : Type*} [Category* C] [Category* D] [FusionCategory k C] [FusionCategory k D]
   [IsAlgClosed k] {A : Mon C} [Nonempty (SimpleClass (RightModules A.X))]
@@ -64,5 +34,57 @@ theorem globalFPDim_of_algebraModules (ss : ∀ m : RightModules A.X, IsFiniteSe
   let := FusionCategory.reverseTensor (k := k) (C := D)
   exact (DualModuleCategory.globalFPDim_of_algebraPresentation k A e.equiv ss irr).symm.trans
     (fusionGlobalFPDim_reverse k)
+omit [Nonempty (SimpleClass (RightModules A.X))] in
+include e in
+/-- For an exact right-module witness, `FPdim(C) = FPdim(D)`. Its
+nonzeroness and indecomposability follow from the comparison itself. -/
+theorem globalFPDim_of_exactAlgebraModules (ex : IsExactModuleAction C (RightModules A.X)) :
+    fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) k := by
+  let : Projective (𝟙_ C) := projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) _
+  let ss := ex.semisimple k
+  let := e.nonempty_simples ss
+  exact e.globalFPDim_of_algebraModules ss (e.indecomposable ss)
+
 end Algebra
+section General
+universe v u w
+variable {C : Type u} [Category.{v} C] [FusionCategory k C] {D : Type*} [Category* D] [FusionCategory k D]
+  [IsAlgClosed k] {M : Type w} [Category.{v} M] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
+  [LinearModuleCategory C M k] (e : MoritaDualEquivalence (C := C) (D := D) k M)
+
+include e in
+/-- A categorical Morita comparison on an exact module category gives
+`FPdim(C) = FPdim(D)`. Reconstruction and conjugation identify its
+equivariant endofunctors with the dual on a category of algebra modules. -/
+theorem globalFPDim (ex : IsExactModuleAction C M) :
+    fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) k := by
+  let (m : M) : (actionRight C m).Additive := Functor.additive_of_preserves_binary_products _
+  let : Projective (𝟙_ C) := projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) _
+  let ss := ex.semisimple k
+  let := e.finiteAbelian ex
+  obtain ⟨A, ⟨T⟩⟩ := ModuleInternalHom.exists_moduleEquivalence (C := C) k ss
+  let : T.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.toModuleFunctor
+  let e' := e.transport T
+  let E := T.toFunctor.asEquivalence.symm
+  let : E.functor.Additive := Functor.additive_of_preserves_binary_products _
+  have ss' := isFiniteSemisimple_of_equivalence E ss
+  let := e'.nonempty_simples ss'
+  exact e'.globalFPDim_of_algebraModules ss' (e'.indecomposable ss')
+
+end General
 end CatLib.MoritaDualEquivalence
+
+namespace CatLib
+open CategoryTheory MonoidalCategory
+universe v u w
+variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [FusionCategory k C]
+  {D : Type*} [Category* D] [FusionCategory k D]
+
+/-- Categorical Morita equivalence of fusion categories over an algebraically
+closed field preserves global Frobenius–Perron dimension. -/
+theorem AreCategoricallyMoritaEquivalent.globalFPDim (h : AreCategoricallyMoritaEquivalent.{w,v} k C D) :
+    fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) k := by
+  obtain ⟨M, _, _, _, _, _, ex, ⟨e⟩⟩ := h
+  exact e.globalFPDim ex
+
+end CatLib

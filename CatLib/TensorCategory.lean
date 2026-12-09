@@ -20,6 +20,7 @@ public import CatLib.TensorCategory.Module.AlgebraMorita
 public import CatLib.TensorCategory.Module.BimoduleEquivalence
 public import CatLib.TensorCategory.Module.Reconstruction
 public import CatLib.TensorCategory.Module.ModuleFunctorAdjoints
+public import CatLib.TensorCategory.Module.MoritaTransport
 public import CatLib.TensorCategory.Module.RegularModuleFunctors
 public import CatLib.TensorCategory.Module.RegularDual
 public import CatLib.TensorCategory.Module.RegularDoubleDual

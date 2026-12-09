@@ -25,6 +25,10 @@ open CatLib
 #check DualModuleCategory
 #check AreCategoricallyMoritaEquivalent
 
+/-! Conjugation by a linear module equivalence `T : M ≃ N` identifies
+the two dual tensor categories by `F ↦ T ∘ F ∘ T⁻¹`. -/
+#check ModuleEquivalence.dualEquivalence
+
 /-! Evaluation on the regular module gives the equivalence
 `Fun_C(C,M) ≌ M`, sending `F ↦ F(𝟙)` and `m ↦ (X ↦ X ⊙ m)`. -/
 
@@ -70,9 +74,13 @@ is multifusion. Over an algebraically closed field it is fusion whenever
 
 #check DualModuleCategory.fpDim_evaluation
 #check DualModuleCategory.globalFPDim_algebraModuleDual
-/-! A Morita comparison over a nonzero indecomposable semisimple `C_A`
-implies `FPdim(C) = FPdim(D)` over an algebraically closed field. -/
-#check MoritaDualEquivalence.globalFPDim_of_algebraModules
+/-! Categorically Morita equivalent fusion categories have
+`FPdim(C) = FPdim(D)` over an algebraically closed field of any characteristic. -/
+#check AreCategoricallyMoritaEquivalent.globalFPDim
+/-! For an exact Morita witness, the action on simple classes is transitive
+and the underlying category is finite semisimple. -/
+#check MoritaDualEquivalence.indecomposable
+#check MoritaDualEquivalence.finiteAbelian
 
 /-! Evaluation at the regular module gives `Fun_C(C_A,C_B) ≌ {}_A C_B`.
 The comparison `M ⊗_A F(A_A) ≅ F(M)` intertwines the `C`-action. -/

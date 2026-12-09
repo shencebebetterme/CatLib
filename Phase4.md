@@ -25,12 +25,15 @@ linear, strong monoidal and braided.
    module endofunctors as objects, with tensor `F ⊗ G = F ∘ G`.
    For the regular module, `X ↦ (− ⊗ X)` is a linear strong monoidal
    equivalence from the reverse tensor category to the dual. This proves
-   categorical Morita reflexivity over any field. For arbitrary internal
+   categorical Morita reflexivity over any field. Conjugation by a linear
+   module equivalence `T : M ≃ N` identifies their duals as linear tensor
+   categories by `F ↦ T ∘ F ∘ T⁻¹`. For arbitrary internal
    algebras in a rigid linear abelian monoidal category, bimodules present
    the entire functor category `Fun_C(C_A,C_B)`. Evaluation at `A_A`
    is inverse to `P ↦ (− ⊗_A P)`, and each component
    `M ⊗_A F(A_A) ≅ F(M)` intertwines the ambient action.
-   [Bimodule equivalence](CatLib/TensorCategory/Module/BimoduleEquivalence.lean),
+   [Conjugation](CatLib/TensorCategory/Module/MoritaTransport.lean),
+   [bimodule equivalence](CatLib/TensorCategory/Module/BimoduleEquivalence.lean),
    [regular dual](CatLib/TensorCategory/Module/RegularDual.lean),
    [EGNO, Proposition 7.11.1](https://math.mit.edu/~etingof/egnobookfinal.pdf#page=171).
 3. **Fusion of the dual.** The regular dual is fusion over any field, with
@@ -51,16 +54,16 @@ linear, strong monoidal and braided.
    [Adjoint duals](CatLib/TensorCategory/Module/DualRigidity.lean),
    [Regular dual fusion](CatLib/FusionCategory/RegularDual.lean),
    [endomorphisms of the unit](CatLib/FusionCategory/DualUnit.lean).
-4. **Morita invariance of dimension.** A categorical Morita equivalence implies
-   `FPdim(C) = FPdim(D)`. CatLib proves equality for linear tensor equivalent
-   Drinfeld centers via the center square formula. For a nonzero
-   indecomposable `C_A` with separable `A`, CatLib proves
-   `FPdim(Fun_C(C_A,C_A)) = FPdim(C)` directly. Evaluation on the regular
-   module and its left adjoint, free bimodule induction, both scale object
-   dimensions by `FPdim(A)`. For a Morita comparison over any nonzero
-   indecomposable semisimple `C_A`, the same argument proves
-   `FPdim(C) = FPdim(D)` directly, including in positive characteristic.
-   Transport from an arbitrary Morita witness remains open.
+4. **Morita invariance of dimension.** Categorically Morita equivalent fusion
+   categories over an algebraically closed field satisfy `FPdim(C) = FPdim(D)`
+   in every characteristic. The witness and the acting category have Hom
+   spaces in the same universe. An exact Morita witness is nonzero and
+   finite semisimple. Its action is indecomposable because a proper nonempty
+   stable set of simples would give a nonscalar projector on the identity
+   module functor. Reconstruction presents the witness as `C_A`. Conjugation
+   transports its dual comparison to this presentation, where evaluation
+   and free bimodule induction give the dimension equality.
+   [Witness structure](CatLib/FusionCategory/MoritaWitness.lean),
    [Morita dimension comparison](CatLib/FusionCategory/Dimension/Morita.lean),
    [Dual dimensions](CatLib/FusionCategory/Dimension/AlgebraModuleDual.lean),
    [center dimensions](CatLib/FusionCategory/Center/EquivalentDimensions.lean).

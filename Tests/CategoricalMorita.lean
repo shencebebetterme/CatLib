@@ -216,6 +216,26 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Cate
 
 example : fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) k :=
   e.globalFPDim_of_algebraModules ss irr
+omit [Nonempty (SimpleClass (RightModules A.X))] in
+example (ex : IsExactModuleAction C (RightModules A.X)) :
+    fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) k :=
+  e.globalFPDim_of_exactAlgebraModules ex
 end MoritaDimension
 
 #print axioms CatLib.MoritaDualEquivalence.globalFPDim_of_algebraModules
+
+#print axioms CatLib.MoritaDualEquivalence.finiteAbelian
+#print axioms CatLib.MoritaDualEquivalence.globalFPDim_of_exactAlgebraModules
+
+section GeneralMoritaDimension
+universe v u w
+variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C]
+  [FusionCategory k C] {D : Type*} [Category* D] [FusionCategory k D]
+
+example (h : AreCategoricallyMoritaEquivalent.{w,v} k C D) :
+    fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) k :=
+  h.globalFPDim
+end GeneralMoritaDimension
+
+#print axioms CatLib.ModuleEquivalence.dualEquivalence
+#print axioms CatLib.AreCategoricallyMoritaEquivalent.globalFPDim
