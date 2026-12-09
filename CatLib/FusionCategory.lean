@@ -8,6 +8,7 @@ public import CatLib.FusionCategory.Center.Condensation
 public import CatLib.FusionCategory.Center.NegativeCondensation
 public import CatLib.TensorCategory.Condensation.DaggerRetracts
 public import CatLib.TensorCategory.Condensation.OrthogonalTensor
+public import CatLib.TensorCategory.Condensation.CStarModules
 public import CatLib.FusionCategory.LocalModuleRibbon
 public import CatLib.FusionCategory.EtaleExtensions
 public import CatLib.FusionCategory.SequentialCondensation

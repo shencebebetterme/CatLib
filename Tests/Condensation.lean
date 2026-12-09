@@ -257,3 +257,16 @@ end
 
 #print axioms CatLib.IsNormalizedQSystem.orthogonalTensorIso
 #print axioms CatLib.IsNormalizedQSystem.orthogonalBraiding_unitary
+
+section
+variable {C : Type*} [Category* C] [UnitaryFusionCategory C] {A : C} [MonObj A] (h : IsNormalizedQSystem A)
+
+example {M N : h.daggerModule.FullSubcategory} (f : M ⟶ N) :
+    (h.moduleCStar.homNorm M N).norm f = CStarCategory.norm f.hom.f := rfl
+
+example {M N : h.daggerModule.FullSubcategory} (f : M ⟶ N) :
+    ∃ a : M ⟶ M, f ≫ dagger f = a ≫ dagger a := h.moduleCStar.comp_dagger_positive f
+end
+
+#print axioms CatLib.IsNormalizedQSystem.moduleCStar
+#print axioms CatLib.IsNormalizedQSystem.localModuleCStar

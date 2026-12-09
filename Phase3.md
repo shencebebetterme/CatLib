@@ -41,8 +41,12 @@ of characteristic zero unless a declaration has weaker hypotheses.
    balanced idempotent on two dagger modules satisfies `p² = p = p†`. Its
    orthogonal image represents the underlying relative tensor product, and
    the local crossing satisfies `c̄† = c̄⁻¹` between these orthogonal images.
-   Construction of a full unitary fusion category still requires the coherent
-   monoidal dagger and the C*-structure on condensed morphism spaces.
+   The dagger modules and their local subcategory inherit C*-structures.
+   Their Hom norms equal the ambient norms and `f†f` has a positive square
+   root in the algebra of intertwiners. Construction of a full unitary
+   fusion category still requires the coherent monoidal dagger and a unitary
+   realization of the algebraic module category.
+   [C*-module categories](CatLib/TensorCategory/Condensation/CStarModules.lean),
    [Orthogonal tensors and crossings](CatLib/TensorCategory/Condensation/OrthogonalTensor.lean),
    [ribbon construction](CatLib/FusionCategory/LocalModuleRibbon.lean),
    [Kirillov and Ostrik, §3](https://arxiv.org/abs/math/0101219).

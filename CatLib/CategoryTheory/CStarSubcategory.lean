@@ -1,0 +1,99 @@
+module
+
+public import CatLib.CategoryTheory.CStarEnd
+public import Mathlib.CategoryTheory.Linear.LinearFunctor
+public import Mathlib.Analysis.CStarAlgebra.Hom
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+/-! # Finite-dimensional dagger subcategories of C*-categories
+
+A faithful linear dagger functor into a C*-category induces a C*-structure
+on its source when the Hom spaces are finite-dimensional. The image of each
+endomorphism algebra is a closed star subalgebra. Its inclusion reflects
+positivity, which gives a square root inside the subcategory.
+-/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.CStarCategory
+open CategoryTheory
+set_option backward.isDefEq.respectTransparency false
+variable {B C : Type*} [Category* B] [Preadditive B] [Linear ℂ B] [DaggerCategory B]
+  [Category* C] [Preadditive C] [Linear ℂ C] [CStarCategory C]
+  (F : B ⥤ C) [F.Additive] [F.Linear ℂ] [F.Faithful]
+  (adj : ∀ {X Y : B} (f : X ⟶ Y), F.map (dagger f) = dagger (F.map f))
+
+/-- The map on endomorphisms is an algebra homomorphism `End(X) → End(FX)`. -/
+def mapEndAlg (X : B) : End X →ₐ[ℂ] End (F.obj X) where
+  __ := F.mapEnd X
+  map_zero' := End.ext (F.map_zero X X)
+  map_add' a b := End.ext (F.map_add)
+  commutes' r := End.ext (by simp [Algebra.algebraMap_eq_smul_one])
+
+variable [∀ X Y : B, FiniteDimensional ℂ (X ⟶ Y)]
+include adj
+
+/-- If `f : X → Y`, then `f† f = a† a` for an endomorphism of `X` in the
+source category. The positive cone of the endomorphism image is inherited. -/
+theorem comp_dagger_positive_of_faithful {X Y : B} (f : X ⟶ Y) :
+    ∃ a : X ⟶ X, f ≫ dagger f = a ≫ dagger a := by
+  let := endAlgebra (F.obj X)
+  let φ := mapEndAlg F X
+  let S : StarSubalgebra ℂ (End (F.obj X)) := {
+    φ.range with
+    star_mem' := by
+      rintro _ ⟨a, rfl⟩
+      exact ⟨End.of (dagger a.asHom), End.ext (adj a.asHom)⟩ }
+  let : FiniteDimensional ℂ (End X) := Module.Finite.equiv (End.linearEquiv (R := ℂ) (X := X)).symm
+  let : FiniteDimensional ℂ S := Module.Finite.of_surjective φ.rangeRestrict.toLinearMap φ.rangeRestrict_surjective
+  let : IsClosed (S : Set (End (F.obj X))) := S.toSubalgebra.toSubmodule.closed_of_finiteDimensional
+  let := CStarAlgebra.spectralOrder (End (F.obj X))
+  let := CStarAlgebra.spectralOrderedRing (End (F.obj X))
+  let := CStarAlgebra.spectralOrder S
+  let := CStarAlgebra.spectralOrderedRing S
+  let a : S := φ.rangeRestrict (End.of (f ≫ dagger f))
+  obtain ⟨g, hg⟩ := comp_dagger_positive (F.map f)
+  have h : (0 : End (F.obj X)) ≤ a.val := by
+    have eq : a.val = star (End.of g) * End.of g := End.ext (by
+      change F.map (f ≫ dagger f) = g ≫ dagger g
+      rw [F.map_comp, adj, hg])
+    rw [eq]
+    exact star_mul_self_nonneg _
+  have pos := (NonUnitalStarAlgHom.map_le_map_iff S.subtype Subtype.val_injective (x := 0) (y := a)).mp
+    (by simpa only [map_zero, StarSubalgebra.subtype_apply] using h)
+  obtain ⟨b, hb⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp pos
+  obtain ⟨t, ht⟩ := b.property
+  refine ⟨t.asHom, F.map_injective ?_⟩
+  have eq := congrArg (fun z : S => z.val) hb
+  change a.val = star b.val * b.val at eq
+  rw [← ht] at eq
+  exact (congrArg End.asHom eq).trans (by change F.map t.asHom ≫ dagger (F.map t.asHom) = _; rw [F.map_comp, adj])
+
+/-- The induced Banach norm on `Hom(X,Y)` is `‖f‖ = ‖F(f)‖`. -/
+@[instance_reducible] def ofFaithful : CStarCategory B := by
+  let n (X Y : B) : Norm (X ⟶ Y) := ⟨fun f => norm (F.map f)⟩
+  let core (X Y : B) : letI := n X Y; NormedSpace.Core ℂ (X ⟶ Y) := by
+    let := n X Y
+    let := homNormedAddCommGroup (F.obj X) (F.obj Y)
+    let := homNormedSpace (F.obj X) (F.obj Y)
+    exact {
+      norm_nonneg f := norm_nonneg (F.map f)
+      norm_smul r f := by change ‖F.map (r • f)‖ = _; rw [F.map_smul, norm_smul]; rfl
+      norm_triangle f g := by change ‖F.map (f + g)‖ ≤ _; rw [F.map_add]; exact norm_add_le _ _
+      norm_eq_zero_iff f := (norm_eq_zero (a := F.map f)).trans F.map_eq_zero_iff }
+  exact {
+    toDaggerCategory := inferInstance
+    dagger_add f g := F.map_injective (by rw [adj, F.map_add, dagger_add, F.map_add, adj, adj])
+    dagger_smul r f := F.map_injective (by rw [adj, F.map_smul, dagger_smul, F.map_smul, adj])
+    homNorm := n
+    normCore := core
+    complete X Y := by
+      let := n X Y
+      let := NormedAddCommGroup.ofCore (core X Y)
+      let := NormedSpace.ofCore (core X Y)
+      exact FiniteDimensional.complete ℂ (X ⟶ Y)
+    norm_comp_le f g := by change norm (F.map (f ≫ g)) ≤ _; rw [F.map_comp]; exact norm_comp_le _ _
+    norm_comp_dagger f := by change norm (F.map (f ≫ dagger f)) = _; rw [F.map_comp, adj]; exact norm_comp_dagger _
+    comp_dagger_positive := comp_dagger_positive_of_faithful F adj }
+
+end CatLib.CStarCategory

@@ -19,6 +19,13 @@ noncomputable section
 namespace CatLib
 open CategoryTheory Limits MonoidalCategory
 
+namespace RightModules
+variable {C : Type*} [Category* C] [Preadditive C] [MonoidalCategory C] [MonoidalPreadditive C]
+  (A : C) [MonObj A]
+
+instance : ((rightModuleMonad A) : C ⥤ C).Additive := inferInstanceAs (tensorRight A).Additive
+end RightModules
+
 variable {C : Type*} [Category* C] [Abelian C]
 
 /-- Finite semisimplicity passes to algebras for an additive, right-exact,
@@ -36,8 +43,6 @@ theorem MonadSeparation.semisimple (k : Type*) [Field k] [Linear k C] [FiniteAbe
 
 namespace RightModules
 variable [MonoidalCategory C] [MonoidalPreadditive C] (A : C) [MonObj A]
-
-instance : ((rightModuleMonad A) : C ⥤ C).Additive := inferInstanceAs (tensorRight A).Additive
 
 instance [PreservesFiniteColimits (tensorRight A)] :
     PreservesFiniteColimits ((rightModuleMonad A) : C ⥤ C) :=
