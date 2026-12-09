@@ -1,6 +1,7 @@
 module
 
 public import results.CentralInduction
+public import results.DeligneTensorProduct
 public import results.LowRankFusionRings
 public import results.ModularCategories
 

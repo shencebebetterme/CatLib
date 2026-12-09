@@ -152,4 +152,8 @@ instance locallyFinite : LocallyFinite k (GradedVec k G) where
   hom_finite := hom_finite k
   finite_length X := (semisimple k X).hasFiniteLength
 
+/-- For a finite set of degrees, graded spaces form a finite abelian category. -/
+instance finiteAbelian [Finite G] : FiniteAbelianCategory k (GradedVec k G) :=
+  FiniteAbelianCategory.ofSemisimple k _ (semisimple k)
+
 end CatLib.GradedVec

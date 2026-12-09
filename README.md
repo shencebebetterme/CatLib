@@ -4,6 +4,8 @@
 
 For integrating results from another book, paper, or Lean library, follow the [contribution guide](CONTRIBUTION.md).
 
+The [Phase 1 theorem statements and dependencies](Phase1.md) describe the braided fusion category development.
+
 ## Follow a source
 
 The book indexes import chapters in printed order. Open a chapter at its numbered entry, then follow the Lean identifier to Mathlib or to the proof in CatLib. A reader may also record a conjecture or a statement awaiting proof.
