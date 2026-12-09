@@ -3,6 +3,7 @@ module
 public import results.DeligneTensorProduct
 public import results.ModularCategories
 public import results.LowRankFusionRings
+public import results.AlgebraObjectsAndModules
 
 /-! # Selected CatLib definitions and theorems
 

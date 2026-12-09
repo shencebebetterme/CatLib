@@ -2,6 +2,7 @@ module
 
 -- Fusion categories and their centers
 public import CatLib.FusionCategory.Dimension.FrobeniusPerron
+public import CatLib.FusionCategory.Dimension.ModuleCategory
 public import CatLib.FusionCategory.Dimension.PseudoUnitary
 public import CatLib.FusionCategory.Dimension.CharacterEquality
 public import CatLib.FusionCategory.Dimension.GaloisConjugate
