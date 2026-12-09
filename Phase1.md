@@ -15,7 +15,7 @@ nondegenerate when its transparent objects form `Vec`.
 | 3 | The centralizer of a collection is a full replete braided fusion subcategory. The Müger center has the inherited symmetric structure. [Centralizers](results/ModularCategories.lean) |
 | 4 | Invertibility of the ribbon S-matrix is equivalent to triviality of the Müger center over every algebraically closed field of characteristic zero. [S-matrix criterion](CatLib/Modular/MugerCriterion.lean) |
 | 5 | For nondegenerate $D$, the product of the two dimensions is the ambient FP dimension. The formula for arbitrary $D$ remains open. [Centralizer dimension](CatLib/FusionCategory/Dimension/MugerDecomposition.lean) |
-| 6 | The inclusion $D\vee C'\subseteq D''$ holds for every $D$. Equality is proved when $D$ is nondegenerate, even in a degenerate ambient category. The reverse inclusion for arbitrary $D$ remains open. [Centralizer lattice](CatLib/FusionCategory/MugerLattice.lean), [equality for nondegenerate subcategories](CatLib/FusionCategory/Dimension/MugerDecomposition.lean) |
+| 6 | For every fusion subcategory, $D''=D\vee C'$. In particular $D''=D$ when the ambient category is nondegenerate. [Double centralization](CatLib/FusionCategory/MugerDoubleCentralizer.lean) |
 | 7 | For nondegenerate $D$, tensor multiplication induces a braided equivalence $D\boxtimes D'\simeq C$. Each simple of $C$ factors uniquely as a product of simples from $D$ and $D'$. [Müger decomposition](CatLib/FusionCategory/MugerDecomposition.lean) |
 | 8 | The Drinfeld center of every fusion category in this phase is nondegenerate. The proof tests transparency against central induction and applies to inputs without a chosen pivot. [Center nondegeneracy](CatLib/FusionCategory/Center/MugerNondegenerate.lean) |
 | 9 | The ribbon induced on the center of a spherical fusion category gives a modular fusion category over the stated ground field. [Spherical center](CatLib/FusionCategory/Center/SphericalModularity.lean) |
@@ -80,7 +80,11 @@ flowchart TD
   Closure["Closure under tensor, duals, summands and sums"] --> Central["Müger centralizers"]
   Central --> Matrix["S-matrix criterion"]
   Central --> Dim["Centralizer dimension identity"]
-  Dim --> Double["Double centralizer"]
+  Projector["Subcategory projector into central induction"] --> DoubleND["Double centralization in a nondegenerate ambient category"]
+  Factor --> DoubleND
+  DoubleND --> Double["Double centralizer"]
+  Join["Products in joins and the modular law"] --> Double
+  CenterND --> Double
   Fusion --> Decomp["Müger decomposition"]
   Rel["Supported summands in the relative center"] --> Decomp
   Factor --> Decomp

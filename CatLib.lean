@@ -18,6 +18,7 @@ public import CatLib.CategoryTheory.Dagger.Norm
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Closure
 public import CatLib.FusionCategory.MugerCentralizer
 public import CatLib.FusionCategory.Dimension.MugerDecomposition
+public import CatLib.FusionCategory.MugerDoubleCentralizer
 public import CatLib.Modular.MugerCriterion
 
 -- Commutative algebra
