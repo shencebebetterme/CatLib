@@ -41,6 +41,11 @@ example (M N : LocalModules A) :
     (LocalModules.forget A).map (β_ M N).hom ≫ 𝟙 _ = (RightModules.localCrossing M.obj N.obj M.property).f := by
   let := h.1.1
   exact Category.comp_id _
+
+example (r : RibbonStructure C) (ht : r.θ.hom.app A = 𝟙 A) (M : LocalModules A) :
+    letI := h.1.1
+    (LocalModules.forget A).map ((LocalModules.ribbon k A h r ht).θ.hom.app M) = r.θ.hom.app M.obj.A := by
+  rfl
 end
 
 #print axioms CatLib.RightModules.monoidal
@@ -54,6 +59,7 @@ end
 #print axioms CatLib.LocalModules.braided
 #print axioms CatLib.LocalModules.braidedFusion
 #print axioms CatLib.LocalModules.twist
+#print axioms CatLib.LocalModules.premodular
 #print axioms CatLib.LocalModules.centerEmbeddingFullyFaithful
 #print axioms CatLib.LocalModules.centerEmbeddingBraided
 #print axioms CatLib.LocalModules.toExtensions

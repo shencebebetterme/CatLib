@@ -5,6 +5,7 @@ public import CatLib.TensorCategory.Condensation.LocalBraiding
 public import CatLib.TensorCategory.Condensation.QSystem
 public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.Dimension.LocalModules
+public import CatLib.FusionCategory.LocalModuleRibbon
 public import CatLib.TensorCategory.Condensation.ReverseTensor
 public import CatLib.TensorCategory.Condensation.LocalCenter
 public import CatLib.TensorCategory.Condensation.ExtensionEquivalence
@@ -53,6 +54,8 @@ ambient twist gives a balanced twist on `C_A⁰`. -/
 #check LocalModules.fpDim_carrier
 #check LocalModules.quotient_braiding
 #check LocalModules.twist
+#check LocalModules.ribbon
+#check LocalModules.premodular
 
 /-! For the positive tensor product, the local crossing with every right module
 gives a fully faithful braided tensor functor `C_A⁰ ⥤ Z(C_A)` when `C_A` is left rigid. -/

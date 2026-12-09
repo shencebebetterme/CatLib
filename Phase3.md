@@ -15,6 +15,7 @@ of characteristic zero unless a declaration has weaker hypotheses.
 | Fusion structure | Free induction is strong monoidal, duals split along retracts, separability, finite semisimplicity, connectedness |
 | Local braiding | Equality of the two induced left actions, closure under tensor, descent of the two ambient crossings |
 | Balanced twist | Local braiding and an ambient twist with `θ_A = id` |
+| Ribbon structure | Balanced twist, simple projective local unit, nonzero form `A → 𝟙`, ribbon duality tested on ambient pairings |
 | Dimensions of right modules | Free-forgetful adjunction, transitivity on module simples, proportionality of positive module dimensions |
 | Center decomposition | Central induction from `C` to `Z(C_A)`, identification of its Müger centralizer, Phase 1 decomposition |
 | Lagrangian criterion | Nondegeneracy of `C`, local dimension formula, classification of fusion categories of dimension one |
@@ -34,9 +35,11 @@ of characteristic zero unless a declaration has weaker hypotheses.
    on simple constituents. [Local braiding](CatLib/TensorCategory/Condensation/LocalBraiding.lean),
    [braided fusion structure](CatLib/FusionCategory/LocalModuleFusion.lean).
 3. **Ribbon and unitary structures.** A balanced twist with `θ_A = id` descends.
-   The ribbon target also asks that the descended twist commute with duality.
-   The unitary target asks for a unitary tensor product and braiding on compatible
-   modules in the unitary setting. These additional compatibilities remain open.
+   For connected étale `A` over an algebraically closed field, an ambient
+   ribbon twist induces a ribbon structure on `C_A⁰` with `θ_{Mᘁ} = (θ_M)ᘁ`.
+   In the unitary setting, the monoidal dagger structure and unitarity of
+   the local braiding remain open. [Ribbon construction](CatLib/FusionCategory/LocalModuleRibbon.lean),
+   [Kirillov and Ostrik, §3](https://arxiv.org/abs/math/0101219).
 4. **Module dimension.** Over an algebraically closed field,
    `FPdim_C(UM) = FPdim_C(A) FPdim_{C_A}(M)` for every module. Summation
    gives `FPdim(C_A) = FPdim(C) / FPdim_C(A)`. [Dimension formulas](CatLib/FusionCategory/Dimension/Condensation.lean)
