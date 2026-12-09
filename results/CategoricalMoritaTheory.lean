@@ -1,7 +1,7 @@
 module
 
 public import CatLib.FusionCategory.RegularDual
-public import CatLib.FusionCategory.DualUnit
+public import CatLib.FusionCategory.AlgebraModuleDual
 public import CatLib.TensorCategory.Module.RelativeDeligneRegular
 public import CatLib.TensorCategory.Module.DualRigidity
 public import CatLib.TensorCategory.Module.RegularDoubleDual
@@ -56,6 +56,13 @@ the regular action over any field. -/
 by the same scalar on every module, giving `k ≅ End(𝟙_{C*_M})`. -/
 
 #check dualUnitEndEquiv
+
+/-! For a separable algebra `A`, the composition tensor on `Fun_C(C_A,C_A)`
+is multifusion. Over an algebraically closed field it is fusion whenever
+`C_A` is nonzero and indecomposable. -/
+
+#check DualModuleCategory.algebraModuleMultifusion
+#check DualModuleCategory.algebraModuleFusion
 
 /-! Evaluation at the regular module gives `Fun_C(C_A,C_B) ≌ {}_A C_B`.
 The comparison `M ⊗_A F(A_A) ≅ F(M)` intertwines the `C`-action. -/

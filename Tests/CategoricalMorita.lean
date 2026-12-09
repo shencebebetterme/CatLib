@@ -90,3 +90,20 @@ end
 #print axioms CatLib.tensorByBimodule.bimoduleEquivalence
 #print axioms CatLib.regularDualFusion
 #print axioms CatLib.dualUnitEndEquiv
+
+section
+variable {C : Type*} [Category* C] (k : Type*) [Field k] [FusionCategory k C] (A : Mon C)
+
+example (F : DualModuleCategory C (RightModules A.X) k) :
+    ((DualModuleCategory.algebraPresentation k A).functor.obj F).A.A =
+      (F.unmop.obj.toFunctor.obj (RightModules.regular A.X)).A := rfl
+
+example [IsAlgClosed k] [Nonempty (SimpleClass (RightModules A.X))]
+    (sep : IsSeparableAlgebraObject A.X)
+    (irr : IsIndecomposableSemisimpleAction (C := C) (M := RightModules A.X)) :
+    FusionCategory k (DualModuleCategory C (RightModules A.X) k) :=
+  DualModuleCategory.algebraModuleFusion k A sep irr
+end
+
+#print axioms CatLib.DualModuleCategory.algebraModuleMultifusion
+#print axioms CatLib.DualModuleCategory.algebraModuleFusion

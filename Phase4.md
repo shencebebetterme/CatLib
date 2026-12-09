@@ -41,7 +41,13 @@ linear, strong monoidal and braided.
    acting category, the dual is rigid. The two adjoints of each endofunctor
    carry mate lineators, and their units and counits are module transformations.
    This works over any field and allows decomposable module categories.
-   Finite semisimplicity of the general dual remains open.
+   For a separable algebra `A` the dual of `C_A` is multifusion over any
+   field. Over an algebraically closed field it is fusion if `C_A` is
+   nonzero and indecomposable. The proof identifies endofunctors with left
+   `A`-actions in `C_A` and derives semisimplicity from separability.
+   Extending this to arbitrary indecomposable finite semisimple module
+   categories in characteristic zero remains open.
+   [Separable algebra duals](CatLib/FusionCategory/AlgebraModuleDual.lean),
    [Adjoint duals](CatLib/TensorCategory/Module/DualRigidity.lean),
    [Regular dual fusion](CatLib/FusionCategory/RegularDual.lean),
    [endomorphisms of the unit](CatLib/FusionCategory/DualUnit.lean).

@@ -2,6 +2,7 @@ module
 
 public import CatLib.TensorCategory.Condensation.QuotientSection
 public import CatLib.TensorCategory.Condensation.SeparableExtension
+public import CatLib.TensorCategory.Module.SeparableFunctor
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 /-! # Separability in a tower of commutative algebras
@@ -16,47 +17,6 @@ noncomputable section
 namespace CatLib
 open CategoryTheory MonoidalCategory MonObj Limits
 set_option backward.isDefEq.respectTransparency false
-
-/-- A separable algebra stays separable under a lax monoidal functor when
-the tensorator `q` splits by `j` and `j ∘ q` commutes with the outer actions. -/
-theorem separable_of_tensorator_section {C D : Type*} [Category* C] [Category* D]
-    [MonoidalCategory C] [MonoidalCategory D] (F : C ⥤ D) [F.LaxMonoidal]
-    (X : C) [MonObj X] [MonObj (F.obj X)]
-    (j : F.obj (X ⊗ X) ⟶ F.obj X ⊗ F.obj X)
-    (mul : Functor.LaxMonoidal.μ F X X ≫ F.map μ[X] = μ[F.obj X])
-    (split : j ≫ Functor.LaxMonoidal.μ F X X = 𝟙 _)
-    (left : μ[F.obj X] ▷ F.obj X ≫ Functor.LaxMonoidal.μ F X X ≫ j =
-      (α_ _ _ _).hom ≫ F.obj X ◁ (Functor.LaxMonoidal.μ F X X ≫ j) ≫ (α_ _ _ _).inv ≫ μ[F.obj X] ▷ F.obj X)
-    (right : F.obj X ◁ μ[F.obj X] ≫ Functor.LaxMonoidal.μ F X X ≫ j =
-      (α_ _ _ _).inv ≫ (Functor.LaxMonoidal.μ F X X ≫ j) ▷ F.obj X ≫ (α_ _ _ _).hom ≫ F.obj X ◁ μ[F.obj X])
-    (sep : IsSeparableAlgebraObject X) : IsSeparableAlgebraObject (F.obj X) := by
-  open Functor.LaxMonoidal in
-    let B := F.obj X
-    let q := Functor.LaxMonoidal.μ F X X
-    let : IsSplitEpi q := IsSplitEpi.mk' ⟨j, split⟩
-    let : Epi (B ◁ q) := inferInstanceAs (Epi ((tensorLeft B).map q))
-    let : Epi (q ▷ B) := inferInstanceAs (Epi ((tensorRight B).map q))
-    have lm : Functor.LaxMonoidal.μ F X (X ⊗ X) ≫ F.map (α_ X X X).inv ≫ F.map (μ[X] ▷ X) ≫ j =
-        B ◁ j ≫ (α_ B B B).inv ≫ μ[B] ▷ B := by
-      apply (cancel_epi (B ◁ q)).mp
-      dsimp only [B, q] at *
-      rw [Functor.LaxMonoidal.associativity_inv_assoc, ← μ_natural_left_assoc,
-        ← comp_whiskerRight_assoc, mul, left, Iso.inv_hom_id_assoc, whiskerLeft_comp, Category.assoc]
-    have rm : Functor.LaxMonoidal.μ F (X ⊗ X) X ≫ F.map (α_ X X X).hom ≫ F.map (X ◁ μ[X]) ≫ j =
-        j ▷ B ≫ (α_ B B B).hom ≫ B ◁ μ[B] := by
-      apply (cancel_epi (q ▷ B)).mp
-      dsimp only [B, q] at *
-      rw [Functor.LaxMonoidal.associativity_assoc, ← μ_natural_right_assoc,
-        ← whiskerLeft_comp_assoc, mul, right, Iso.hom_inv_id_assoc, comp_whiskerRight, Category.assoc]
-    obtain ⟨s, hs, sec⟩ := sep
-    refine ⟨F.map s ≫ j, ⟨?_, ?_⟩, ?_⟩
-    · rw [← mul, Category.assoc, ← Functor.map_comp_assoc, hs.1]
-      simp only [Functor.map_comp, Category.assoc, ← μ_natural_right_assoc, lm, mul, whiskerLeft_comp]
-      rfl
-    · rw [← mul, Category.assoc, ← Functor.map_comp_assoc, hs.2]
-      simp only [Functor.map_comp, Category.assoc, ← μ_natural_left_assoc, rm, mul, comp_whiskerRight]
-      rfl
-    · rw [← mul, Category.assoc, ← Category.assoc j, split, Category.id_comp, ← Functor.map_comp, sec, F.map_id]
 
 namespace LocalModules
 open RightModules
