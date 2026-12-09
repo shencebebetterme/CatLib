@@ -53,8 +53,13 @@ linear, strong monoidal and braided.
    [endomorphisms of the unit](CatLib/FusionCategory/DualUnit.lean).
 4. **Morita invariance of dimension.** A categorical Morita equivalence implies
    `FPdim(C) = FPdim(D)`. CatLib proves equality for linear tensor equivalent
-   Drinfeld centers via the center square formula. The implication from
-   general Morita data is open. [Center dimensions](CatLib/FusionCategory/Center/EquivalentDimensions.lean)
+   Drinfeld centers via the center square formula. For a nonzero
+   indecomposable `C_A` with separable `A`, CatLib proves
+   `FPdim(Fun_C(C_A,C_A)) = FPdim(C)` directly. Evaluation on the regular
+   module and its left adjoint, free bimodule induction, both scale object
+   dimensions by `FPdim(A)`. The implication from general Morita data is open.
+   [Dual dimensions](CatLib/FusionCategory/Dimension/AlgebraModuleDual.lean),
+   [center dimensions](CatLib/FusionCategory/Center/EquivalentDimensions.lean).
 5. **Relative Deligne product.** Construct `M ⊠_D N` representing balanced
    right-exact bilinear functors out of a right and a left `D`-module category.
    The universal property includes balanced natural transformations. CatLib

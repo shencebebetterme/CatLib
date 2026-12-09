@@ -1,7 +1,7 @@
 module
 
 public import CatLib.FusionCategory.RegularDual
-public import CatLib.FusionCategory.AlgebraModuleDual
+public import CatLib.FusionCategory.Dimension.AlgebraModuleDual
 public import CatLib.TensorCategory.Module.RelativeDeligneRegular
 public import CatLib.TensorCategory.Module.DualRigidity
 public import CatLib.TensorCategory.Module.RegularDoubleDual
@@ -63,6 +63,12 @@ is multifusion. Over an algebraically closed field it is fusion whenever
 
 #check DualModuleCategory.algebraModuleMultifusion
 #check DualModuleCategory.algebraModuleFusion
+
+/-! On this dual, `FPdim_C(UF(m)) = FPdim(F) FPdim_C(Um)` and
+`FPdim(Fun_C(C_A,C_A)) = FPdim(C)`. -/
+
+#check DualModuleCategory.fpDim_evaluation
+#check DualModuleCategory.globalFPDim_algebraModuleDual
 
 /-! Evaluation at the regular module gives `Fun_C(C_A,C_B) ≌ {}_A C_B`.
 The comparison `M ⊗_A F(A_A) ≅ F(M)` intertwines the `C`-action. -/

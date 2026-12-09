@@ -107,3 +107,5 @@ end
 
 #print axioms CatLib.DualModuleCategory.algebraModuleMultifusion
 #print axioms CatLib.DualModuleCategory.algebraModuleFusion
+#print axioms CatLib.DualModuleCategory.fpDim_evaluation
+#print axioms CatLib.DualModuleCategory.globalFPDim_algebraModuleDual
