@@ -74,7 +74,11 @@ of characteristic zero unless a declaration has weaker hypotheses.
    `B ⊗_A B` by `μ_B`. It preserves and reflects connectedness.
    Over a separable base it preserves and reflects separability, so the
    equivalence restricts to connected étale algebras and all homomorphisms
-   over `A`. The braided equivalence on iterated local modules remains open.
+   over `A`. For a connected étale tower over an algebraically closed field,
+   flattening the two actions gives the braided tensor equivalence
+   `(C_A⁰)_B⁰ ≌ C_{U(B)}⁰`. Its tensorator is induced by the two quotient
+   maps, and equality of carrier FP dimensions makes it invertible.
+   [Sequential condensation](CatLib/FusionCategory/SequentialCondensation.lean),
    [Connected étale correspondence](CatLib/FusionCategory/EtaleExtensions.lean),
    [extension equivalence](CatLib/TensorCategory/Condensation/ExtensionEquivalence.lean).
 10. **Q-systems.** In the normalization `μ μ† = id`, a Q-system gives a

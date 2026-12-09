@@ -66,6 +66,8 @@ end
 #print axioms CatLib.LocalModules.extensionEquivalence
 #print axioms CatLib.LocalModules.fromExtension_connectedEtale
 #print axioms CatLib.LocalModules.etaleExtensionEquivalence
+#print axioms CatLib.LocalModules.sequentialEquivalence
+#print axioms CatLib.LocalModules.sequentialEquivalenceBraided
 #print axioms CatLib.LocalModules.fpDim_carrier
 
 section Extensions
@@ -92,6 +94,25 @@ example (D : Under (CommMon.mk A))
     IsConnectedEtaleAlgebraObject k D.right.X :=
   (LocalModules.liftUnder_connectedEtale_iff k A base D).mp localEtale
 end EtaleExtensions
+
+section Sequential
+variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
+  [BraidedCategory C] (A : C) [MonObj A] [IsCommMonObj A] (hA : IsConnectedEtaleAlgebraObject k A)
+  (B : CommMon (LocalModules A)) (hB : connectedEtale k (LocalModules A) B)
+
+example (M : LocalModules B.X) :
+    ((LocalModules.sequentialEquivalence A B).functor.obj M).obj.a =
+      RightModules.tensorQuotient M.obj.A.obj B.X.obj ≫ (LocalModules.forget A).map M.obj.a :=
+  LocalModules.flatten_action A B M.obj
+
+example :
+    letI := LocalModules.braidedFusion k A hA
+    letI := (LocalModules.braidedFusion k A hA).rigid
+    letI := B.comm
+    letI := ((LocalModules.ambientAlgebra A).obj B).comm
+    (LocalModules.sequentialEquivalence A B).functor.Braided :=
+  LocalModules.sequentialEquivalenceBraided k A hA B hB
+end Sequential
 
 section CentralLift
 variable (k : Type*) [Field k] {C : Type*} [Category* C] [FusionCategory k C]
