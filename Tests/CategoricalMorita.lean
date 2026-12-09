@@ -179,3 +179,29 @@ end RelativeAlgebras
 
 #print axioms CatLib.LeftActionModules.relativeDeligne
 #print axioms CatLib.LeftActionModules.bimoduleComparison
+
+
+section ReconstructedProduct
+universe v u w vD uD
+variable (k : Type*) [Field k] {C : Type u} [Category.{v} C] [FusionCategory k C]
+  {M : Type w} [Category.{v} M] [Abelian M] [Linear k M] [FiniteAbelianCategory k M]
+  [MonoidalRightAction C M]
+  [∀ m : M, (MonoidalRightAction.actionLeft C m).Additive]
+  [∀ m : M, (MonoidalRightAction.actionLeft C m).Linear k]
+  [∀ X : C, (MonoidalRightAction.actionRight M X).Linear k]
+  {N : Type*} [Category* N] [Abelian N] [Linear k N] [MonoidalLeftAction C N]
+  [LinearModuleCategory C N k] (ss : ∀ m : M, IsFiniteSemisimple m)
+local instance (X : C) : CategoryTheory.Limits.PreservesFiniteColimits (actionLeft N X) :=
+  (actionLeft_exact X).2
+
+example (D : Type uD) [Category.{vD} D] [Abelian D] [Linear k D]
+    (B : RightExactBalancedFunctor C M N D k) :
+    ∃ (A : Mon C) (T : RelativeDeligneTensorProduct.{vD,uD} (C := C) (M := M) (N := N)
+      (P := LeftActionModules N A.X) k), Nonempty (T.tensor.obj.postcompose (T.lift B).obj ≅ B.obj) := by
+  obtain ⟨A, ⟨T⟩⟩ := RelativeDeligneTensorProduct.exists_of_finiteSemisimple (C := C) (N := N) k ss
+  exact ⟨A, T, ⟨T.liftIso B⟩⟩
+end ReconstructedProduct
+
+#print axioms CatLib.ModuleFunctor.linearOfAction
+#print axioms CatLib.RelativeDeligneTensorProduct.ofRightEquivalence
+#print axioms CatLib.RelativeDeligneTensorProduct.exists_of_finiteSemisimple

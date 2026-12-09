@@ -3,7 +3,7 @@ module
 public import CatLib.FusionCategory.RegularDual
 public import CatLib.FusionCategory.Dimension.AlgebraModuleDual
 public import CatLib.TensorCategory.BraidedAutoequivalence
-public import CatLib.TensorCategory.Module.RelativeDeligneAlgebra
+public import CatLib.FusionCategory.RelativeDeligne
 public import CatLib.TensorCategory.Module.DualRigidity
 public import CatLib.TensorCategory.Module.RegularDoubleDual
 public import CatLib.TensorCategory.Module.BimoduleEquivalence
@@ -91,6 +91,13 @@ at the unit extends each balanced functor by `m ↦ B(m,𝟙)`. -/
 #check RelativeDeligneTensorProduct.regularSelf
 #check RelativeDeligneTensorProduct.comparison
 #check RelativeDeligneTensorProduct.comparisonTensorIso
+
+/-! Changing the right module presentation transports the balanced exterior
+product. For finite semisimple `M` over fusion `C`, a presentation
+`M ≃ {}_A C` gives `M ⊠_C N ≃ {}_A N` for every linear left module `N`. -/
+#check RelativeDeligneTensorProduct.ofRightEquivalence
+#check RelativeDeligneTensorProduct.exists_leftAlgebraPresentation
+#check RelativeDeligneTensorProduct.exists_of_finiteSemisimple
 
 /-! For an algebra `A` the exterior action `(L,n) ↦ L · n` presents
 `{}_A C ⊠_C N ≃ {}_A N`. Taking `N = C_B` gives internal `(A,B)`-bimodules.

@@ -24,6 +24,8 @@ public import CatLib.TensorCategory.Module.RegularModuleFunctors
 public import CatLib.TensorCategory.Module.RegularDual
 public import CatLib.TensorCategory.Module.RegularDoubleDual
 public import CatLib.TensorCategory.Module.RelativeDeligneAlgebra
+public import CatLib.TensorCategory.Module.RelativeDeligneTransport
+public import CatLib.TensorCategory.Module.ReverseAlgebraModules
 public import CatLib.TensorCategory.Module.FullCenterMorita
 public import CatLib.TensorCategory.Ribbon.NegligibleMorphisms
 public import CatLib.TensorCategory.Ribbon.RibbonPivotal

@@ -72,8 +72,14 @@ linear, strong monoidal and braided.
    when `A ⊗ (−)` is right exact. The extension sends an action `a : A·n → n`
    to the coequalizer of `H(a)` and multiplication on `H(n) = B(A,n)`.
    In particular `{}_A C ⊠_C C_B ≃ {}_A C_B` for algebras in a rigid
-   linear abelian tensor category. Transport to an arbitrary right module
-   category through reconstruction remains open.
+   linear abelian tensor category.
+   Over a fusion category, every finite semisimple right module category
+   admits a linear presentation `M ≃ {}_A C` by reconstruction in the
+   reverse tensor category. Consequently `{}_A N` realizes `M ⊠_C N`
+   for every linear left module category `N`. The comparison transports
+   balanced transformations as well as the exterior functor.
+   [Semisimple relative product](CatLib/FusionCategory/RelativeDeligne.lean),
+   [transport](CatLib/TensorCategory/Module/RelativeDeligneTransport.lean),
    [Algebra module product](CatLib/TensorCategory/Module/RelativeDeligneAlgebra.lean),
    [Regular product](CatLib/TensorCategory/Module/RelativeDeligneRegular.lean),
    [Douglas, Schommer-Pries and Snyder, §3](https://arxiv.org/abs/1406.4204).
