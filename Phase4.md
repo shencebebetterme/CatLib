@@ -25,8 +25,14 @@ linear, strong monoidal and braided.
    module endofunctors as objects, with tensor `F ⊗ G = F ∘ G`.
    For the regular module, `X ↦ (− ⊗ X)` is a linear strong monoidal
    equivalence from the reverse tensor category to the dual. This proves
-   categorical Morita reflexivity over any field.
-   [Regular dual](CatLib/TensorCategory/Module/RegularDual.lean)
+   categorical Morita reflexivity over any field. For arbitrary internal
+   algebras in a rigid linear abelian monoidal category, bimodules present
+   the entire functor category `Fun_C(C_A,C_B)`. Evaluation at `A_A`
+   is inverse to `P ↦ (− ⊗_A P)`, and each component
+   `M ⊗_A F(A_A) ≅ F(M)` intertwines the ambient action.
+   [Bimodule equivalence](CatLib/TensorCategory/Module/BimoduleEquivalence.lean),
+   [regular dual](CatLib/TensorCategory/Module/RegularDual.lean),
+   [EGNO, Proposition 7.11.1](https://math.mit.edu/~etingof/egnobookfinal.pdf#page=171).
 3. **Fusion of the dual.** Equip this monoidal category with a fusion structure
    for an indecomposable semisimple module category. The general theorem is open.
 4. **Morita invariance of dimension.** A categorical Morita equivalence implies

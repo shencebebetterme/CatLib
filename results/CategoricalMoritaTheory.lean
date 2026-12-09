@@ -3,7 +3,7 @@ module
 public import CatLib.TensorCategory.Module.RegularDual
 public import CatLib.TensorCategory.Module.RelativeDeligneRegular
 public import CatLib.TensorCategory.Module.ModuleFunctorAdjoints
-public import CatLib.TensorCategory.Module.AlgebraMorita
+public import CatLib.TensorCategory.Module.BimoduleEquivalence
 public import CatLib.FusionCategory.Center.EquivalentDimensions
 public import CatLib.FusionCategory.Center.FullCenter
 public import CatLib.TensorCategory.Module.FullCenterMorita
@@ -33,6 +33,12 @@ At `m`, its tensor comparison is `(m ⊗ Y) ⊗ X ≅ m ⊗ (Y ⊗ X)`. -/
 
 #check regularMoritaDualEquivalence
 #check areCategoricallyMoritaEquivalent_refl
+
+/-! Evaluation at the regular module gives `Fun_C(C_A,C_B) ≌ {}_A C_B`.
+The comparison `M ⊗_A F(A_A) ≅ F(M)` intertwines the `C`-action. -/
+
+#check tensorByBimodule.bimoduleEquivalence
+#check ModuleFunctor.eilenbergWatts
 
 /-! For internal algebras, inverse bimodules implement an equivalence
 `C_A ≌ C_B` by relative tensor product. -/

@@ -17,6 +17,7 @@ public import CatLib.TensorCategory.Module.FusionInternalHom
 public import CatLib.TensorCategory.Module.InternalRightModules
 public import CatLib.TensorCategory.Module.ModuleSemisimplicity
 public import CatLib.TensorCategory.Module.AlgebraMorita
+public import CatLib.TensorCategory.Module.BimoduleEquivalence
 public import CatLib.TensorCategory.Module.Reconstruction
 public import CatLib.TensorCategory.Module.ModuleFunctorAdjoints
 public import CatLib.TensorCategory.Module.RegularModuleFunctors

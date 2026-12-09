@@ -32,6 +32,14 @@ example (X Y m : D) :
       (MonoidalOpposite.mop X) (MonoidalOpposite.mop Y)).unmop.hom.hom.app m =
         (α_ m Y X).hom := rfl
 
+example (B : Mon D) (P : Bimod (Mon.mk A) B) (M : RightModules A) :
+    ((tensorByBimodule.bimoduleEquivalence k (Mon.mk A) B).functor.obj P).obj.toFunctor.obj M =
+      (tensorByBimodule P).obj M := rfl
+
+example (B : Mon D) (F : RightExactModuleFunctor D (RightModules A) (RightModules B.X) k) :
+    ((tensorByBimodule.bimoduleEquivalence k (Mon.mk A) B).inverse.obj F).X =
+      (F.obj.toFunctor.obj (RightModules.regular A)).A := rfl
+
 example (X Y : D) :
     (RelativeDeligneTensorProduct.regularSelf k D).tensor.obj.toFunctor.obj (X,Y) = X ⊗ Y := rfl
 
@@ -51,3 +59,4 @@ end
 #print axioms CatLib.RelativeDeligneTensorProduct.regularRight
 #print axioms CatLib.RelativeDeligneTensorProduct.regularSelf
 #print axioms CatLib.areCategoricallyMoritaEquivalent_refl
+#print axioms CatLib.tensorByBimodule.bimoduleEquivalence

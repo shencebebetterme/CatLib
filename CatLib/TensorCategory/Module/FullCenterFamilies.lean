@@ -1,6 +1,7 @@
 module
 
 public import CatLib.TensorCategory.Module.CentralFamilies
+public import CatLib.TensorCategory.Module.RegularAlgebraModule
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 /-! # Central maps as operations on right modules
@@ -20,16 +21,10 @@ set_option backward.isDefEq.respectTransparency false
 variable {C : Type*} [Category* C] [MonoidalCategory C] {A : C} [MonObj A] {Z : Center C}
 
 /-- The regular module `A_A` with action given by multiplication. -/
-def regular (A : C) [MonObj A] : RightModules A :=
-  RightModules.ofAction {
-    act := μ[A]
-    unit := MonObj.mul_one A
-    assoc := by rw [MonObj.mul_assoc, Iso.inv_hom_id_assoc] }
+abbrev regular (A : C) [MonObj A] : RightModules A := RightModules.regular A
 
 /-- Every action is a module map from `UM ⊙ A` onto `M`. -/
-def actionMap (M : RightModules A) : M.A ⊙ₗ regular A ⟶ M where
-  f := M.a
-  h := M.assoc.symm
+abbrev actionMap (M : RightModules A) : M.A ⊙ₗ regular A ⟶ M := RightModules.actionMap M
 
 /-- Move `Z` past `M` and then act by `z`, obtaining `ρ_M (id ⊗ z)c_{Z,M}`. -/
 def operation (z : Z.1 ⟶ A) (M : RightModules A) : Z.1 ⊗ M.A ⟶ M.A :=

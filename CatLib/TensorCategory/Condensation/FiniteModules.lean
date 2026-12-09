@@ -69,10 +69,12 @@ theorem IsFiniteSemisimple.finite_simples_of_separator {C : Type*} [Category* C]
   simpa using z
 
 namespace RightModules
+instance (k : Type*) [Semiring k] {C : Type*} [Category* C] [Preadditive C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] (A : C) [MonObj A] :
+    ((rightModuleMonad A) : C ⥤ C).Linear k := inferInstanceAs (Functor.Linear k (tensorRight A))
+
 variable (k : Type*) [Field k] {C : Type*} [Category* C] [FusionCategory k C]
 variable (A : C) [MonObj A]
-
-instance : ((rightModuleMonad A) : C ⥤ C).Linear k := inferInstanceAs (Functor.Linear k (tensorRight A))
 
 instance : LocallyFinite k (RightModules A) where
   hom_finite _ _ := FiniteDimensional.of_injective
