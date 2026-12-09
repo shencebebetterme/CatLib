@@ -12,7 +12,7 @@ public import CatLib.TensorCategory.Exactness.TensorImages
 public import CatLib.TensorCategory.Module.ExactModuleConverse
 public import CatLib.TensorCategory.Module.InternalRightModules
 public import CatLib.TensorCategory.Module.ModuleSemisimplicity
-public import CatLib.TensorCategory.Module.MoritaBimodules
+public import CatLib.TensorCategory.Module.AlgebraMorita
 public import CatLib.TensorCategory.Module.Reconstruction
 public import CatLib.TensorCategory.Module.ModuleFunctorAdjoints
 public import CatLib.TensorCategory.Ribbon.NegligibleMorphisms

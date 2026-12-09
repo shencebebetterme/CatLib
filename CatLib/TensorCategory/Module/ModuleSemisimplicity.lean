@@ -1,6 +1,7 @@
 module
 
 public import CatLib.CategoryTheory.Abelian.MonadAlgebras
+public import CatLib.CategoryTheory.Monoidal.Duality.TensorAdjoints
 public import CatLib.TensorCategory.Module.SeparableAlgebra
 public import CatLib.TensorCategory.Exactness.ProjectiveTensorPairing
 public import CatLib.FusionCategory.Center.FiniteLength
@@ -51,4 +52,12 @@ theorem semisimple (k : Type*) [Field k] [Linear k C] [FiniteAbelianCategory k C
   exact (rightModuleSeparation s hs split).semisimple k ss R
 
 end RightModules
+
+/-- In particular, separable algebras in fusion categories have semisimple
+right module categories. Rigidity supplies preservation of coequalizers. -/
+theorem RightModules.semisimple_of_fusion (k : Type*) [Field k] {D : Type*} [Category* D]
+    [FusionCategory k D] {A : D} [MonObj A] (sep : IsSeparableAlgebraObject A)
+    (R : RightModules A) : IsFiniteSemisimple R :=
+  RightModules.semisimple A k (IsMultifusionCategory.semisimple (k := k)) sep R
+
 end CatLib

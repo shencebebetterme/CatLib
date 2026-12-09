@@ -17,7 +17,23 @@ We use left actions of the fusion category and right modules over algebra object
 | Balanced tensor product and reconstruction → Morita equivalence | Two algebra objects are linked by mutually inverse bimodules under relative tensor product exactly when their right module categories are equivalent as module categories. |
 | Action on simples → dimensions | For a nonzero indecomposable finite semisimple module category, there is a unique positive additive dimension on objects with \(d(X\triangleright m)=\operatorname{FPdim}(X)d(m)\) and \(\sum_{s\text{ simple}}d(s)^2=\operatorname{FPdim}(\mathcal C)\). |
 
-The table gives mathematical targets. The Lean entry points for checked results are
-collected in [the algebra and module reader](results/AlgebraObjectsAndModules.lean).
+The [algebra and module reader](results/AlgebraObjectsAndModules.lean) collects the Lean
+entry points for all nine rows. Several statements hold more generally.
+
+- [Semisimplicity](CatLib/TensorCategory/Module/ModuleSemisimplicity.lean) works over
+  any field for a fusion category. The proof also applies to additive right-exact
+  separable monads on finite semisimple abelian categories.
+- [Reconstruction](CatLib/TensorCategory/Module/Reconstruction.lean) works for
+  decomposable finite semisimple module categories as well. The internal Hom
+  out of a separator is the underlying functor of the module equivalence.
+- [Morita equivalence](CatLib/TensorCategory/Module/AlgebraMorita.lean) uses
+  coequalizers and Mathlib's small-colimit preservation assumptions for tensoring
+  on both sides. Duals supply these preservation properties in a rigid category.
+- [Module dimensions](CatLib/FusionCategory/Dimension/ModuleCategory.lean) use
+  indecomposability in terms of action-stable sets of simples. Normalization
+  gives a unique dimension function on all objects of a nonzero module category.
+
 For the constructions and the reconstruction theorem see Etingof, Gelaki, Nikshych
 and Ostrik, [*Tensor Categories*, Chapter 7](https://math.mit.edu/~etingof/egnobookfinal.pdf).
+The convention for connected étale algebras follows Davydov, Müger, Nikshych
+and Ostrik, [*The Witt group of non-degenerate braided fusion categories*, Definition 3.1](https://arxiv.org/abs/1009.2117).

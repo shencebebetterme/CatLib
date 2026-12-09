@@ -1,7 +1,7 @@
 module
 
 public import CatLib.TensorCategory.Module.ModuleSemisimplicity
-public import CatLib.TensorCategory.Module.MoritaBimodules
+public import CatLib.TensorCategory.Module.AlgebraMorita
 public import CatLib.TensorCategory.Module.Reconstruction
 public import CatLib.FusionCategory.Dimension.ModuleCategory
 
@@ -31,7 +31,7 @@ open CategoryTheory CatLib
 -- Bimodules over an algebra form a monoidal category under relative tensor product.
 #check bimoduleMonoidalCategory
 -- Modules over a separable algebra in a finite semisimple base decompose into simple modules.
-#check RightModules.semisimple
+#check RightModules.semisimple_of_fusion
 
 /-! ## Internal Homs and Morita theory -/
 
@@ -43,8 +43,8 @@ open CategoryTheory CatLib
 #check ModuleInternalHom.reconstructionModuleEquivalence
 -- A finite semisimple module category admits an algebra presentation.
 #check ModuleInternalHom.exists_moduleEquivalence
--- Two-sided inverse bimodules induce an equivalence of right module categories.
-#check rightModulesEquivalenceOfBimodules
+-- Two-sided inverse bimodules exist exactly when the right module categories are module equivalent.
+#check algebraMoritaEquivalent_iff
 
 /-! ## Frobenius–Perron dimension -/
 
