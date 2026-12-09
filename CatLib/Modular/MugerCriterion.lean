@@ -36,12 +36,12 @@ theorem RibbonStructure.isModular_iff_isMugerNondegenerate (r : RibbonStructure 
   let p := r.toBraidingTwist.toPivotal
   let u := ribbonCenterOfSpherical ℂ p r.isSpherical
   have hu : CenterTwistInducedBy p u.toBraidingTwist := centerBraidingTwist_induced p
-  let e := Nondegenerate.braidedPairEquiv p r.isSpherical nd u hu
+  let e := Nondegenerate.braidedPairEquiv ℂ nd
   let A := r.sMatrix ℂ
   have matrix : (u.sMatrix ℂ).submatrix e e = A ⊗ₖ A.map conj := by
     ext ⟨i,j⟩ ⟨k,l⟩
     exact braidedPair_sMatrix_of_equiv p r (fun _ => rfl) u hu e
-      (Nondegenerate.braidedPairLabelRepIso nd) (Nondegenerate.braidedPairLabel_fusion nd) i j k l
+      (Nondegenerate.braidedPairLabelRepIso (K := ℂ) nd) (Nondegenerate.braidedPairLabel_fusion (K := ℂ) nd) i j k l
   have nz : (u.sMatrix ℂ).det ≠ 0 := centerRibbon_isModular p r.isSpherical
   rw [← Matrix.det_submatrix_equiv_self e, matrix, Matrix.det_kronecker] at nz
   change A.det ≠ 0

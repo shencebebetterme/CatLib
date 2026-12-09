@@ -72,6 +72,15 @@ theorem fusionGlobalFPDim_numbering {I : Type*} [Fintype I] (e : I ≃ SimpleCla
   let := Fintype.ofFinite (SimpleClass C)
   exact (e.sum_comp (fun i => fusionFPDim k i.rep ^ 2)).symm
 
+/-- Every simple representative has strictly positive Frobenius–Perron dimension. -/
+theorem fusionFPDim_rep_pos (i : SimpleClass C) : 0 < fusionFPDim k i.rep := by
+  let := FiniteAbelianCategory.finite_simples (C := C) (k := k)
+  let := Fintype.ofFinite (SimpleClass C)
+  rw [fusionFPDim_eq_basedRing, fusionObjectClass_rep]
+  let B := fusionBasedRingData (C := C) k
+  have u := (fusionBasedRingData_isFusion (C := C) k).2
+  exact B.fpDim_basis_pos u (B.isTransitive_of_unital u) i
+
 /-- A simple object and its right dual have the same Frobenius–Perron dimension. -/
 theorem fusionFPDim_dual_rep (i : SimpleClass C) :
     fusionFPDim k (i.repᘁ : C) = fusionFPDim k i.rep := by

@@ -56,11 +56,7 @@ theorem strictMono_fpDim : StrictMono (fpDim (k := k) (C := C)) := by
     by_contra! h
     exact lt.not_ge (fun {i} hi => h i hi)
   apply Finset.sum_lt_sum_of_subset incl (i := j) (by simpa using hj) (by simpa using miss)
-  · apply sq_pos_of_pos
-    rw [fusionFPDim_eq_basedRing, fusionObjectClass_rep]
-    let B := fusionBasedRingData (C := C) k
-    have u := (fusionBasedRingData_isFusion (C := C) k).2
-    exact B.fpDim_basis_pos u (B.isTransitive_of_unital u) j
+  · exact sq_pos_of_pos (fusionFPDim_rep_pos k j)
   · exact fun _ _ _ => sq_nonneg _
 
 end CatLib.ClosedSimpleClasses

@@ -18,6 +18,8 @@ public import CatLib.FusionCategory.Center.ProjectiveCongruence
 public import CatLib.FusionCategory.Center.PrimePowerCongruence
 public import CatLib.FusionCategory.Center.Induction
 public import CatLib.FusionCategory.Center.FPDimension
+public import CatLib.FusionCategory.Center.DeligneFactorization
+public import CatLib.FusionCategory.Center.MugerNondegenerate
 public import CatLib.FusionCategory.Dimension.Subcategory
 public import CatLib.FusionCategory.MugerLattice
 public import CatLib.FusionCategory.FusionCategoryIntegrality

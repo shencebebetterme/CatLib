@@ -21,12 +21,9 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Fusion
 namespace FusionCenter
 attribute [local instance] centerRigid
 
-/-- In characteristic zero the FP dimension of the canonical fusion Drinfeld center
-is the square of the FP dimension of the original fusion category. -/
-theorem globalFPDim_center [CharZero k] :
-    letI := fusionCategory_center k C
+/-- Whenever the Drinfeld center is fusion, its FP dimension is the square of that of the base. -/
+theorem globalFPDim_center_of_fusion [IsFusionCategory k (Center C)] :
     fusionGlobalFPDim (C := Center C) k = fusionGlobalFPDim (C := C) k ^ 2 := by
-  let := fusionCategory_center k C
   let := FusionCategory.ofExisting k (Center C)
   let := FiniteAbelianCategory.finite_simples (C := C) (k := k)
   let := Fintype.ofFinite (SimpleClass C)
@@ -39,6 +36,14 @@ theorem globalFPDim_center [CharZero k] :
     (fun i => by simp only [fusionFPCharacter_of]; exact fusionFPDim_dual_rep k i)
   simp only [fusionFPCharacter_of, dim] at h
   exact h
+
+/-- In characteristic zero the FP dimension of the canonical fusion Drinfeld center
+is the square of the FP dimension of the original fusion category. -/
+theorem globalFPDim_center [CharZero k] :
+    letI := fusionCategory_center k C
+    fusionGlobalFPDim (C := Center C) k = fusionGlobalFPDim (C := C) k ^ 2 := by
+  let := fusionCategory_center k C
+  exact globalFPDim_center_of_fusion k
 
 end FusionCenter
 end CatLib
