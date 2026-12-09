@@ -72,6 +72,17 @@ theorem fusionGlobalFPDim_numbering {I : Type*} [Fintype I] (e : I ≃ SimpleCla
   let := Fintype.ofFinite (SimpleClass C)
   exact (e.sum_comp (fun i => fusionFPDim k i.rep ^ 2)).symm
 
+/-- A simple object and its right dual have the same Frobenius–Perron dimension. -/
+theorem fusionFPDim_dual_rep (i : SimpleClass C) :
+    fusionFPDim k (i.repᘁ : C) = fusionFPDim k i.rep := by
+  let := FiniteAbelianCategory.finite_simples (C := C) (k := k)
+  let := Fintype.ofFinite (SimpleClass C)
+  let := simple_rightDual k i.rep
+  rw [← fusionFPDim_iso k (SimpleClass.repOfIso (i.repᘁ : C))]
+  change fusionFPDim k (fusionDualClass k i).rep = _
+  rw [fusionFPDim_eq_basedRing, fusionFPDim_eq_basedRing, fusionObjectClass_rep, fusionObjectClass_rep]
+  exact (fusionBasedRingData (C := C) k).fpDim_dual i
+
 variable [Category* D] [FusionCategory k D]
 
 /-- An additive functor preserving tensor products and the unit up to isomorphism

@@ -3,6 +3,8 @@ module
 public import CatLib.FusionCategory.ClosedSimpleRibbon
 public import CatLib.FusionCategory.MugerCentralizer
 public import CatLib.Modular.MugerCriterion
+public import CatLib.FusionCategory.Dimension.Subcategory
+public import CatLib.FusionCategory.MugerLattice
 public import CatLib.Modular.Centralizer
 
 /-! # Centralizers and ribbon fusion subcategories -/
@@ -11,6 +13,14 @@ public import CatLib.Modular.Centralizer
 -- Membership is exactly the double-braiding identity against every object in the collection.
 #check CatLib.centralizerBraidedFusionCategory
 #check CatLib.centralizerClasses_property
+
+-- The centralizer of a generated join is the intersection of the two centralizers.
+#check CatLib.ClosedSimpleClasses.centralizer_sup
+
+-- A fusion subcategory has the sum of the squared ambient FP dimensions on its
+-- simple classes. A proper inclusion strictly increases this dimension.
+#check CatLib.ClosedSimpleClasses.fpDim_eq_sum
+#check CatLib.ClosedSimpleClasses.strictMono_fpDim
 
 -- Taking the whole category gives the symmetric Müger center.
 #check CatLib.MugerCenter
