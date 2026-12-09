@@ -270,3 +270,27 @@ end
 
 #print axioms CatLib.IsNormalizedQSystem.moduleCStar
 #print axioms CatLib.IsNormalizedQSystem.localModuleCStar
+
+section UnitaryCondensation
+variable {C : Type*} [Category* C] [UnitaryFusionCategory C] [BraidedCategory C]
+  {A : C} [MonObj A] [IsCommMonObj A] (h : IsNormalizedQSystem A)
+  (ub : ∀ X Y : C, IsUnitaryIso (β_ X Y)) (hc : Module.finrank ℂ (𝟙_ C ⟶ A) = 1)
+
+example (M : RightModules A) : h.daggerModule.ι.obj (h.daggerEquivalence.inverse.obj M) ≅ M :=
+  h.daggerEquivalence.counitIso.app M
+
+example (X Y Z : h.daggerModule.FullSubcategory) :
+    letI := h.moduleUnitaryFusion ub hc
+    IsUnitaryIso (α_ X Y Z) :=
+  (h.moduleUnitaryFusion ub hc).unitaryMonoidal.associator_unitary X Y Z
+
+example (M N : h.localDaggerModules.FullSubcategory) :
+    letI := h.localUnitaryFusion ub hc
+    dagger (β_ M N).hom = (β_ M N).inv := h.localBraiding_unitary ub M N
+end UnitaryCondensation
+
+#print axioms CatLib.IsNormalizedQSystem.daggerEquivalence
+#print axioms CatLib.IsNormalizedQSystem.localDaggerEquivalence
+#print axioms CatLib.IsNormalizedQSystem.moduleUnitaryFusion
+#print axioms CatLib.IsNormalizedQSystem.localUnitaryFusion
+#print axioms CatLib.IsNormalizedQSystem.localBraiding_unitary

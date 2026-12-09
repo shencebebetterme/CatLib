@@ -2,7 +2,7 @@ module
 
 public import CatLib.TensorCategory.Condensation.Fusion
 public import CatLib.TensorCategory.Condensation.LocalBraiding
-public import CatLib.TensorCategory.Condensation.CStarModules
+public import CatLib.FusionCategory.UnitaryCondensation
 public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.Dimension.LocalModules
 public import CatLib.FusionCategory.LagrangianModules
@@ -140,6 +140,16 @@ Its compatible modules form a dagger category containing all free modules. -/
 #check IsNormalizedQSystem.daggerModule_iff_free_daggerRetract
 #check IsNormalizedQSystem.moduleCStar
 #check IsNormalizedQSystem.localModuleCStar
+
+/- Every algebraic module over a normalized Q-system admits a dagger realization.
+For a connected commutative Q-system in a unitary fusion category with unitary
+braiding, these realizations of `C_A` and `C_A⁰` are unitary fusion categories.
+The local crossing satisfies `c̄† = c̄⁻¹`. -/
+#check IsNormalizedQSystem.daggerEquivalence
+#check IsNormalizedQSystem.localDaggerEquivalence
+#check IsNormalizedQSystem.moduleUnitaryFusion
+#check IsNormalizedQSystem.localUnitaryFusion
+#check IsNormalizedQSystem.localBraiding_unitary
 
 /-! The balanced tensor of dagger modules is the orthogonal summand cut out by
 `p = (1 ⊗ λ_N) α (ρ_M† ⊗ 1)`. Local crossings restrict to unitary isomorphisms

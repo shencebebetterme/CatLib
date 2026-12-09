@@ -43,9 +43,12 @@ of characteristic zero unless a declaration has weaker hypotheses.
    the local crossing satisfies `c̄† = c̄⁻¹` between these orthogonal images.
    The dagger modules and their local subcategory inherit C*-structures.
    Their Hom norms equal the ambient norms and `f†f` has a positive square
-   root in the algebra of intertwiners. Construction of a full unitary
-   fusion category still requires the coherent monoidal dagger and a unitary
-   realization of the algebraic module category.
+   root in the algebra of intertwiners. For a connected commutative normalized
+   Q-system in a unitary fusion category with unitary braiding, every module
+   admits a dagger realization. The coisometric balanced quotients give
+   unitary fusion realizations of both `C_A` and `C_A⁰`. The local braiding
+   is unitary in this realization.
+   [Unitary fusion structures](CatLib/FusionCategory/UnitaryCondensation.lean),
    [C*-module categories](CatLib/TensorCategory/Condensation/CStarModules.lean),
    [Orthogonal tensors and crossings](CatLib/TensorCategory/Condensation/OrthogonalTensor.lean),
    [ribbon construction](CatLib/FusionCategory/LocalModuleRibbon.lean),
@@ -125,6 +128,11 @@ of characteristic zero unless a declaration has weaker hypotheses.
     connected étale. Compatible modules form a dagger category and include
     all free modules. They are precisely the orthogonal summands of free modules,
     with the canonical inclusion of a compatible module given by `ρ_M†`.
+    In a Hom-finite idempotent-complete monoidal C*-category, orthogonalizing
+    the separability idempotent gives an isomorphism from any algebraic module
+    to a dagger module. This also gives an equivalence on local modules.
+    [Unitarization](CatLib/TensorCategory/Condensation/DaggerModuleEquivalence.lean),
+    [Gui, §3](https://doi.org/10.1093/imrn/rnaa300),
     [Q-systems](CatLib/TensorCategory/Condensation/QSystem.lean),
     [orthogonal summands](CatLib/TensorCategory/Condensation/DaggerRetracts.lean).
 
