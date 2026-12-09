@@ -3,7 +3,7 @@ module
 public import CatLib.FusionCategory.RegularDual
 public import CatLib.FusionCategory.DualUnit
 public import CatLib.TensorCategory.Module.RelativeDeligneRegular
-public import CatLib.TensorCategory.Module.ModuleFunctorAdjoints
+public import CatLib.TensorCategory.Module.DualRigidity
 public import CatLib.TensorCategory.Module.BimoduleEquivalence
 public import CatLib.FusionCategory.Center.EquivalentDimensions
 public import CatLib.FusionCategory.Center.FullCenter
@@ -35,6 +35,13 @@ At `m`, its tensor comparison is `(m ⊗ Y) ⊗ X ≅ m ⊗ (Y ⊗ X)`. -/
 #check regularMoritaDualEquivalence
 #check areCategoricallyMoritaEquivalent_refl
 #check regularDualFusion
+
+/-! For a finite semisimple module category over rigid `C`, both adjoints of
+a module endofunctor belong to the dual category. The adjunction unit and
+counit supply its coevaluation and evaluation. -/
+
+#check ModuleAdjunction.exactPairing
+#check dualModuleCategoryRigid
 
 /-! Indecomposability forces an endomorphism of the identity module functor to act
 by the same scalar on every module, giving `k ≅ End(𝟙_{C*_M})`. -/

@@ -19,6 +19,7 @@ public import CatLib.FusionCategory.Center.FullCenter
 public import CatLib.FusionCategory.Dimension.FrobeniusPerron
 public import CatLib.FusionCategory.Dimension.ModuleCategory
 public import CatLib.FusionCategory.DualUnit
+public import CatLib.TensorCategory.Module.DualRigidity
 public import CatLib.FusionCategory.RegularDual
 public import CatLib.FusionCategory.Dimension.PseudoUnitary
 public import CatLib.FusionCategory.Dimension.CharacterEquality

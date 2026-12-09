@@ -18,6 +18,20 @@ example (F : ModuleFunctor C C M) (X : C) : X ⊙ₗ F.toFunctor.obj (𝟙_ C) �
 #print axioms CatLib.ModuleFunctor.regularEquivalence
 
 section
+variable [RigidCategory C] (k : Type*) [Field k] [Abelian M] [Linear k M]
+  [FiniteAbelianCategory k M] (ss : ∀ m : M, IsFiniteSemisimple m)
+
+example (F : DualModuleCategory C M k) :
+    letI := dualModuleCategoryRigid k C M ss
+    Fᘁ ⊗ F ⟶ 𝟙_ (DualModuleCategory C M k) := by
+  letI := dualModuleCategoryRigid k C M ss
+  exact ε_ F (Fᘁ)
+end
+
+#print axioms CatLib.ModuleAdjunction.exactPairing
+#print axioms CatLib.dualModuleCategoryRigid
+
+section
 variable {D : Type*} [Category* D] (k : Type*) [Field k] [IsAlgClosed k] [FusionCategory k D]
   (A : D) [MonObj A]
 

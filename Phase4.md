@@ -37,7 +37,12 @@ linear, strong monoidal and braided.
    the given composition tensor and pointwise linear structure. For every
    nonzero indecomposable semisimple module category over an algebraically
    closed field, the scalar map `k → End(𝟙_{C*_M})` is an algebra
-   isomorphism. Fusion of the dual in this generality remains open.
+   isomorphism. For every finite semisimple module category over a rigid
+   acting category, the dual is rigid. The two adjoints of each endofunctor
+   carry mate lineators, and their units and counits are module transformations.
+   This works over any field and allows decomposable module categories.
+   Finite semisimplicity of the general dual remains open.
+   [Adjoint duals](CatLib/TensorCategory/Module/DualRigidity.lean),
    [Regular dual fusion](CatLib/FusionCategory/RegularDual.lean),
    [endomorphisms of the unit](CatLib/FusionCategory/DualUnit.lean).
 4. **Morita invariance of dimension.** A categorical Morita equivalence implies
