@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.MugerCentralizer
 public import CatLib.FusionCategory.SubcategoryLattice
+public import CatLib.CategoryTheory.Monoidal.RelativeCenter
 
 /-! # Centralization in the lattice of fusion subcategories
 
@@ -19,6 +20,14 @@ local notation "Sub" => ClosedSimpleClasses k C
 
 /-- The fusion subcategory centralizing a given fusion subcategory. -/
 noncomputable abbrev centralizer (S : Sub) : Sub := centralizerClasses k S.property
+
+/-- The centralizer is exactly the intersection of the two sections in the
+relative Drinfeld center of the subcategory inclusion. -/
+theorem mem_centralizer_iff_sectionIso [Fintype (SimpleClass C)] (S : Sub) (X : C) :
+    S.centralizer.property X ↔ Nonempty
+      ((RelativeCenter.positive S.property.ι).obj X ≅ (RelativeCenter.negative S.property.ι).obj X) := by
+  rw [centralizer, centralizerClasses_property, RelativeCenter.sectionIso_iff]
+  exact ⟨fun h Y => h Y.obj Y.property, fun h Y hy => h ⟨Y, hy⟩⟩
 
 theorem le_centralizer_iff (S T : Sub) : S ≤ T.centralizer ↔ T ≤ S.centralizer := by
   rw [← property_le_iff, ← property_le_iff T, centralizer, centralizer,

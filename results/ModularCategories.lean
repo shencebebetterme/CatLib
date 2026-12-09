@@ -16,6 +16,7 @@ public import CatLib.Modular.Centralizer
 
 -- The centralizer of a generated join is the intersection of the two centralizers.
 #check CatLib.ClosedSimpleClasses.centralizer_sup
+#check CatLib.ClosedSimpleClasses.mem_centralizer_iff_sectionIso
 
 -- A fusion subcategory has the sum of the squared ambient FP dimensions on its
 -- simple classes. A proper inclusion strictly increases this dimension.

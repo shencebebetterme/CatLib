@@ -1,6 +1,7 @@
 module
 
 public import CatLib.Modular.MugerNondegeneracy
+public import CatLib.CategoryTheory.Monoidal.RelativeCenter
 public import CatLib.TensorCategory.Ribbon.SMatrix
 
 public import CatLib.FusionCategory.Center.RibbonGenerators
@@ -26,16 +27,8 @@ abbrev reverseBraided : A ⥤ Center A := @Center.ofBraided A _ _ (reverseBraidi
 /-- An object appearing in both braided sections centralizes the entire category. -/
 theorem transparent_of_braidedLift_iso {X Y : A}
     (e : Center.ofBraidedObj X ≅ (reverseBraided (A:=A)).obj Y) (Z : A) :
-    (doubleBraiding X Z).hom = 𝟙 _ := by
-  let f := (Center.forget A).mapIso e
-  have eq := e.hom.comm Z
-  change f.hom ▷ Z ≫ (β_ Z Y).inv = (β_ X Z).hom ≫ Z ◁ f.hom at eq
-  have natural := braiding_naturality_right Z f.hom
-  change Z ◁ f.hom ≫ (β_ Z Y).hom = (β_ Z X).hom ≫ f.hom ▷ Z at natural
-  apply (cancel_mono (f.hom ▷ Z)).mp
-  change ((β_ X Z).hom ≫ (β_ Z X).hom) ≫ f.hom ▷ Z = 𝟙 _ ≫ f.hom ▷ Z
-  rw [Category.assoc,←natural,←Category.assoc,←eq,Category.assoc,Iso.inv_hom_id,
-    Category.comp_id,Category.id_comp]
+    (doubleBraiding X Z).hom = 𝟙 _ :=
+  RelativeCenter.centralizes_of_sectionIso (𝟭 A) ((RelativeCenter.restrict (𝟭 A)).mapIso e) Z
 
 variable [RigidCategory A] [Abelian A] [Linear ℂ A] [MonoidalPreadditive A]
   [IsFusionCategory ℂ A] [Fintype (SimpleClass A)] (r : RibbonStructure A)

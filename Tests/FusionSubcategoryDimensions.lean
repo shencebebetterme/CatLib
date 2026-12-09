@@ -11,5 +11,10 @@ example : (S ⊔ T).centralizer.property = S.centralizer.property ⊓ T.centrali
 example : S ⊔ (⊤ : ClosedSimpleClasses k C).centralizer ≤ S.centralizer.centralizer :=
   S.sup_mugerCenter_le_doubleCentralizer
 
+example (X : C) (h : S.centralizer.property X) : Nonempty
+    ((RelativeCenter.positive S.property.ι).obj X ≅ (RelativeCenter.negative S.property.ι).obj X) :=
+  (S.mem_centralizer_iff_sectionIso X).mp h
+
 #print axioms CatLib.ClosedSimpleClasses.strictMono_fpDim
 #print axioms CatLib.ClosedSimpleClasses.centralizer_sup_mugerCenter
+#print axioms CatLib.ClosedSimpleClasses.mem_centralizer_iff_sectionIso
