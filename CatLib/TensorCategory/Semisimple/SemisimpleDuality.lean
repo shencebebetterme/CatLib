@@ -53,7 +53,8 @@ private def endPair (X Y : C) [ExactPairing X Y] : (Y ⟶ Y) ≃ₗ[k] (X ⟶ X)
   Linear.homCongr k (λ_ X) (Iso.refl _)
 
 omit [IsAlgClosed k] in
-private theorem simple_of_end_dim {Y : C} (hy : IsFiniteSemisimple Y)
+/-- A semisimple object with one-dimensional endomorphism space is simple. -/
+theorem IsFiniteSemisimple.simple_of_end_finrank_one {Y : C} (hy : IsFiniteSemisimple Y)
     (h : Module.finrank k (Y ⟶ Y) = 1) : Simple Y := by
   have dim : Module.finrank k (End Y) = 1 := End.linearEquiv.finrank_eq.trans h
   have : FiniteDimensional k (End Y) := End.linearEquiv.symm.finiteDimensional
@@ -67,8 +68,8 @@ include k in
 /-- Both duals of a simple are simple whenever the two dual objects are semisimple. -/
 theorem simple_duals_of_semisimple (X : C) [Simple X] (hl : IsFiniteSemisimple (ᘁX))
     (hr : IsFiniteSemisimple (Xᘁ)) : Simple (ᘁX) ∧ Simple (Xᘁ) :=
-  ⟨simple_of_end_dim k hl ((endPair k (ᘁX : C) X).symm.finrank_eq.trans (finrank_endomorphism_simple_eq_one k X)),
-    simple_of_end_dim k hr ((endPair k X (Xᘁ : C)).finrank_eq.trans (finrank_endomorphism_simple_eq_one k X))⟩
+  ⟨hl.simple_of_end_finrank_one k ((endPair k (ᘁX : C) X).symm.finrank_eq.trans (finrank_endomorphism_simple_eq_one k X)),
+    hr.simple_of_end_finrank_one k ((endPair k X (Xᘁ : C)).finrank_eq.trans (finrank_endomorphism_simple_eq_one k X))⟩
 
 include k in
 private theorem simple_dual_iso (ss : ∀ X : C, IsFiniteSemisimple X) (X : C) [Simple X] :

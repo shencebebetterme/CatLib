@@ -14,9 +14,9 @@ nondegenerate when its transparent objects form `Vec`.
 | 2 | Object and global FP dimensions multiply in every fusion Deligne model whose exterior bifunctor is strong monoidal for the componentwise tensor. Constructing that monoidal structure on the general split model remains open. [Product dimensions](CatLib/FusionCategory/Dimension/Deligne.lean) |
 | 3 | The centralizer of a collection is a full replete braided fusion subcategory. The Müger center has the inherited symmetric structure. [Centralizers](results/ModularCategories.lean) |
 | 4 | Invertibility of the ribbon S-matrix is equivalent to triviality of the Müger center over every algebraically closed field of characteristic zero. [S-matrix criterion](CatLib/Modular/MugerCriterion.lean) |
-| 5 | The centralizer dimension formula remains open. The intrinsic dimension of a fusion subcategory is the sum of squared ambient FP dimensions on its simples, and a proper inclusion strictly increases dimension. [Subcategory dimensions](CatLib/FusionCategory/Dimension/Subcategory.lean) |
-| 6 | The inclusion $D\vee C'\subseteq D''$ is proved. The reverse inclusion remains open. [Centralizer lattice](CatLib/FusionCategory/MugerLattice.lean) |
-| 7 | The general Müger decomposition remains open. |
+| 5 | For nondegenerate $D$, the product of the two dimensions is the ambient FP dimension. The formula for arbitrary $D$ remains open. [Centralizer dimension](CatLib/FusionCategory/Dimension/MugerDecomposition.lean) |
+| 6 | The inclusion $D\vee C'\subseteq D''$ holds for every $D$. Equality is proved when $D$ is nondegenerate, even in a degenerate ambient category. The reverse inclusion for arbitrary $D$ remains open. [Centralizer lattice](CatLib/FusionCategory/MugerLattice.lean), [equality for nondegenerate subcategories](CatLib/FusionCategory/Dimension/MugerDecomposition.lean) |
+| 7 | For nondegenerate $D$, tensor multiplication induces a braided equivalence $D\boxtimes D'\simeq C$. Each simple of $C$ factors uniquely as a product of simples from $D$ and $D'$. [Müger decomposition](CatLib/FusionCategory/MugerDecomposition.lean) |
 | 8 | The Drinfeld center of every fusion category in this phase is nondegenerate. The proof tests transparency against central induction and applies to inputs without a chosen pivot. [Center nondegeneracy](CatLib/FusionCategory/Center/MugerNondegenerate.lean) |
 | 9 | The ribbon induced on the center of a spherical fusion category gives a modular fusion category over the stated ground field. [Spherical center](CatLib/FusionCategory/Center/SphericalModularity.lean) |
 | 10 | The canonical fusion center has FP dimension equal to the square of the base FP dimension. [Center dimension](CatLib/FusionCategory/Center/FPDimension.lean) |
@@ -82,7 +82,10 @@ flowchart TD
   Central --> Dim["Centralizer dimension identity"]
   Dim --> Double["Double centralizer"]
   Fusion --> Decomp["Müger decomposition"]
-  Double --> Decomp
+  Rel["Supported summands in the relative center"] --> Decomp
+  Factor --> Decomp
+  Central --> Decomp
+  Decomp --> Special["Dimension and double centralization for nondegenerate subcategories"]
   Induction["Central induction and semisimplicity of the center"] --> CenterDim["FP dimension of the center"]
   Induction --> CenterND["Nondegeneracy of the center"]
   CenterND --> Mod["Modularity of the spherical center"]
