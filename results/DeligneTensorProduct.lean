@@ -1,6 +1,6 @@
 module
 
-public import CatLib.CategoryTheory.Semisimple.Deligne
+public import CatLib.FusionCategory.Dimension.Deligne
 
 /-! # Deligne products of split semisimple categories -/
 
@@ -25,3 +25,9 @@ public import CatLib.CategoryTheory.Semisimple.Deligne
 
 -- The exterior bifunctor agrees on pairs with the given embedding.
 #check CatLib.DeligneTensorProduct.exteriorOfGeneratorsIso
+
+-- A strong monoidal exterior functor multiplies the FP dimensions of objects.
+#check CatLib.RightExactBilinearFunctor.fpDim_obj
+
+-- Summing over the simple pairs gives the global dimension of a fusion Deligne product.
+#check CatLib.DeligneTensorProduct.globalFPDim
