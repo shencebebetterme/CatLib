@@ -19,6 +19,8 @@ For a port, inspect the proof dependencies as well as the statement. Pin the ups
 
 **Place material according to what it describes.** Mathematics that can be stated and used independently of its source belongs in `CatLib/`. Material whose meaning or purpose depends on a particular text belongs with that text.
 
+When the proof of a special case works under weaker hypotheses, extract the general theorem and derive the original case as a corollary.
+
 | Material | Location |
 | --- | --- |
 | General definitions, constructions, theorems, and reusable proof methods | The module for the mathematical subject under `CatLib/`. |
