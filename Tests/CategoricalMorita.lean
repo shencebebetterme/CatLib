@@ -16,3 +16,18 @@ example (F : ModuleFunctor C C M) (X : C) : X ⊙ₗ F.toFunctor.obj (𝟙_ C) �
   (ModuleFunctor.forget.mapIso (ModuleFunctor.regularComparison F)).app X
 
 #print axioms CatLib.ModuleFunctor.regularEquivalence
+
+section
+variable {D : Type*} [Category* D] (k : Type*) [Field k] [IsAlgClosed k] [FusionCategory k D]
+  (A : D) [MonObj A]
+
+example : IsCommMonObj (FullCenter.ofFusion k A).obj := inferInstance
+
+example (Z : Center D) (z : Z.1 ⟶ A) (hz : IsCentralMap A Z z) :
+    ((FullCenter.ofFusion k A).lift z hz).f ≫ (FullCenter.ofFusion k A).map = z :=
+  (FullCenter.ofFusion k A).fac z hz
+end
+
+#print axioms CatLib.FullCenter.ofFusion
+#print axioms CatLib.FullCenter.commAlgebra
+#print axioms CatLib.FusionCenter.globalFPDim_of_center_equivalence

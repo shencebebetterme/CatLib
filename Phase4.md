@@ -27,7 +27,9 @@ linear, strong monoidal and braided.
 3. **Fusion of the dual.** Equip this monoidal category with a fusion structure
    for an indecomposable semisimple module category. The general theorem is open.
 4. **Morita invariance of dimension.** A categorical Morita equivalence implies
-   `FPdim(C) = FPdim(D)`. The implication from general Morita data is open.
+   `FPdim(C) = FPdim(D)`. CatLib proves equality for linear tensor equivalent
+   Drinfeld centers via the center square formula. The implication from
+   general Morita data is open. [Center dimensions](CatLib/FusionCategory/Center/EquivalentDimensions.lean)
 5. **Relative Deligne product.** Construct `M ⊠_D N` representing balanced
    right-exact bilinear functors out of a right and a left `D`-module category.
    Open.
@@ -37,9 +39,12 @@ linear, strong monoidal and braided.
    category-level construction remains open.
 7. **Double duality.** The action on `M` induces a tensor equivalence
    `C ≃ (C*_M)*_M`, with the action and tensor orders matched. Open in general.
-8. **Full center.** Construct the commutative algebra in `Z(C)` terminal among
-   objects equipped with a central map into `A`; Morita-equivalent algebras
-   should have isomorphic full centers as algebras. Open.
+8. **Full center.** The equalizer of the two transposed actions on central
+   induction represents maps into `A` commuting with the half-braiding. Its
+   multiplication is commutative in `Z(C)`. Invariance of this algebra under
+   Morita equivalence remains open. [Construction](CatLib/FusionCategory/Center/FullCenter.lean),
+   [universal property](CatLib/TensorCategory/Module/FullCenter.lean). The
+   definition is due to Davydov, [*Centre of an algebra*, §4](https://arxiv.org/abs/0908.1250).
 9. **Center criterion.** `C` and `D` are categorically Morita equivalent iff
    their Drinfeld centers are braided equivalent. Open.
 10. **Brauer–Picard group.** Construct the group of equivalence classes of

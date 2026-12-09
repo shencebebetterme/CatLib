@@ -3,6 +3,8 @@ module
 public import CatLib.TensorCategory.Module.RegularModuleFunctors
 public import CatLib.TensorCategory.Module.ModuleFunctorAdjoints
 public import CatLib.TensorCategory.Module.AlgebraMorita
+public import CatLib.FusionCategory.Center.EquivalentDimensions
+public import CatLib.FusionCategory.Center.FullCenter
 
 /-! # Dual categories and categorical Morita theory
 
@@ -29,3 +31,11 @@ open CatLib
 
 #check moduleEquivalenceOfBimodules
 #check algebraMoritaEquivalent_iff
+
+/-! The commutative full center represents central maps `UZ ⟶ A`.
+A linear tensor equivalence of Drinfeld centers forces equality of the two base FP dimensions. -/
+
+#check FullCenter.ofFusion
+#check FullCenter.homEquiv
+#check FullCenter.commAlgebra
+#check FusionCenter.globalFPDim_of_center_equivalence

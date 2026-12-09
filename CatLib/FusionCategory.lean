@@ -1,6 +1,8 @@
 module
 
 public import CatLib.FusionCategory.Dimension.Condensation
+public import CatLib.FusionCategory.Center.EquivalentDimensions
+public import CatLib.FusionCategory.Center.FullCenter
 
 -- Fusion categories and their centers
 public import CatLib.FusionCategory.Dimension.FrobeniusPerron
