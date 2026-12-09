@@ -62,19 +62,23 @@ instance : Epi (multiplicationCover A) := by
   let : IsSplitEpi P.a := IsSplitEpi.mk' ⟨T.η.app P.A, P.unit⟩
   exact @Monad.algebra_epi_of_epi _ _ T _ _ (multiplicationCover A) (inferInstanceAs (Epi P.a))
 
+/-- A comultiplication respecting both actions lifts to a bimodule morphism
+`A → A ⊗ A` into the source of the multiplication cover. -/
+def comultiplicationHom (s : A.X ⟶ A.X ⊗ A.X) (h : IsBimoduleComultiplication s) :
+    (toActionModules A A).obj (Bimod.regular A) ⟶
+      (leftActionMonad (RightModules A.X) A.X).free.obj (right (Bimod.regular A)) := by
+  refine ⟨⟨s, h.2.symm⟩, ?_⟩
+  apply Monad.Algebra.Hom.ext
+  change (𝟙 A.X ⊗ₘ s) ≫ (α_ A.X A.X A.X).inv ≫ (μ[A.X] ⊗ₘ 𝟙 A.X) = μ[A.X] ≫ s
+  simpa only [id_tensorHom, tensorHom_id] using h.1.symm
+
 /-- A section of `μ : A ⊗ A → A` in the category of bimodules is exactly a
 separability section. This criterion uses only the ambient monoidal structure. -/
 theorem separable_iff_split_multiplicationCover :
     IsSeparableAlgebraObject A.X ↔ IsSplitEpi (multiplicationCover A) := by
   constructor
-  · rintro ⟨s, ⟨hl, hr⟩, hs⟩
-    refine IsSplitEpi.mk' ⟨⟨⟨s, hr.symm⟩, ?_⟩, ?_⟩
-    · apply Monad.Algebra.Hom.ext
-      change (𝟙 A.X ⊗ₘ s) ≫ (α_ _ _ _).inv ≫ (μ[A.X] ⊗ₘ 𝟙 A.X) = μ[A.X] ≫ s
-      simpa only [id_tensorHom, tensorHom_id] using hl.symm
-    · apply Monad.Algebra.Hom.ext
-      apply Monad.Algebra.Hom.ext
-      exact hs
+  · rintro ⟨s, h, hs⟩
+    exact IsSplitEpi.mk' ⟨comultiplicationHom A s h, Monad.Algebra.Hom.ext (Monad.Algebra.Hom.ext hs)⟩
   · intro h
     let s := section_ (multiplicationCover A)
     refine ⟨s.f.f, ⟨?_, s.f.h.symm⟩, ?_⟩

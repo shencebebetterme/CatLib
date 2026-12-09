@@ -311,10 +311,20 @@ example (V : B) : ((FusionCenter.canonicalAlgebraModules k B).toFunctor.obj V).A
 
 example : Module.finrank k (𝟙_ (Center B) ⟶ (FusionCenter.canonicalAlgebra k B).X) = 1 :=
   FusionCenter.canonicalAlgebra_connected k B
+
+example [CharZero k] : letI := FusionCategory.center k B;
+    IsLagrangianAlgebra k (FusionCenter.canonicalAlgebra k B).X :=
+  FusionCenter.canonicalAlgebra_lagrangian k B
+
+example [CharZero k] :
+    ∃ s, IsBimoduleComultiplication s ∧ s ≫ MonObj.mul (X := (FusionCenter.canonicalAlgebra k B).X) = 𝟙 _ :=
+  FusionCenter.canonicalAlgebra_separable k B
 end CanonicalAlgebra
 
 #print axioms CatLib.FusionCenter.canonicalAlgebraModules
 #print axioms CatLib.FusionCenter.canonicalAlgebra_dimension
+#print axioms CatLib.FrobeniusPairing.separable_of_drinfeldTrace
+#print axioms CatLib.FusionCenter.canonicalAlgebra_lagrangian
 
 section Separability
 variable {k : Type*} [Field k] {V : Type*} [Category* V] [FusionCategory k V]

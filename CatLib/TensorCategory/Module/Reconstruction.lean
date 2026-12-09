@@ -1,5 +1,7 @@
 module
 
+public import CatLib.TensorCategory.Module.RegularAlgebraModule
+
 public import CatLib.TensorCategory.Module.ExactModuleConverse
 public import CatLib.TensorCategory.Module.InternalEnd
 public import CatLib.CategoryTheory.Abelian.DeligneSemisimple
@@ -139,6 +141,14 @@ theorem comparison_action (n : M) : ((comparison h).obj n).a = composition (h n)
   rw [Equiv.apply_symm_apply, (h n).homEquiv_eq]
   change ((lineator h (H n) m).hom ≫ (functor h).map _) ⊵ₗ m ≫ (h n).eval = _
   simp [functor_map_eval, lineator_eval_assoc, Category.assoc]
+
+omit [Abelian C] [Abelian M] in
+/-- The comparison sends its generator `m` to the regular right module over
+`[m,m]`, since its action is internal composition. -/
+def comparisonGeneratorIso : (comparison h).obj m ≅ RightModules.regular (endAlgebra (h m)).X :=
+  Monad.Algebra.isoMk (Iso.refl _) (by
+    change 𝟙 (H m) ▷ H m ≫ composition (h m) (h m) (h m) = ((comparison h).obj m).a ≫ 𝟙 _
+    rw [id_whiskerRight, Category.id_comp, Category.comp_id, comparison_action])
 
 /-- The lineator of the internal Hom is right-linear for the action by composition. -/
 def comparisonLineator (X : C) (n : M) :

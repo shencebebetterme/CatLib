@@ -140,9 +140,15 @@ linear, strong monoidal and braided.
    module of `B` yields a linear braided equivalence `Z(C) ≃ Z(B)`.
    For the converse, central induction constructs the connected commutative
    algebra `L = I_B(𝟙)` of `Z(B)`. It gives the module equivalence
-   `B ≃ Z(B)_L`, and `FPdim(L)² = FPdim(Z(B))` in characteristic zero.
+   `B ≃ Z(B)_L`. In characteristic zero, `L` is Lagrangian. The regular
+   right module corresponds to the simple unit of `B`. The nonzero global
+   dimension of `B` gives a nonzero Drinfeld trace on `L`, so its
+   Frobenius pairing yields a bimodule section of multiplication. Finally
+   `FPdim(L)² = FPdim(Z(B))`.
    Recovering a Morita witness from an arbitrary braided equivalence remains open.
-   [Canonical algebra and reconstruction](CatLib/FusionCategory/Center/CanonicalAlgebra.lean),
+   [Canonical Lagrangian algebra](CatLib/FusionCategory/Center/CanonicalLagrangian.lean),
+   [separability criterion](CatLib/FusionCategory/FrobeniusSeparability.lean),
+   [reconstruction](CatLib/FusionCategory/Center/CanonicalAlgebra.lean),
    [Morita invariance of the center](CatLib/FusionCategory/Center/Morita.lean),
    [central action and double duality](CatLib/TensorCategory/Module/DualCenterComparison.lean),
    [Center transport](CatLib/CategoryTheory/Monoidal/RelativeCenterTransport.lean),

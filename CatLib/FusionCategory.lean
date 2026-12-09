@@ -24,7 +24,7 @@ public import CatLib.FusionCategory.Dimension.ModuleCategory
 public import CatLib.FusionCategory.DualUnit
 public import CatLib.FusionCategory.DoubleDual
 public import CatLib.FusionCategory.Center.Morita
-public import CatLib.FusionCategory.Center.CanonicalAlgebra
+public import CatLib.FusionCategory.Center.CanonicalLagrangian
 public import CatLib.FusionCategory.FiniteDual
 public import CatLib.FusionCategory.Dimension.Morita
 public import CatLib.FusionCategory.RelativeDeligne
