@@ -67,7 +67,14 @@ linear, strong monoidal and braided.
    bilinear action. The extension evaluates a balanced functor at the unit,
    `m ↦ B(m,𝟙)`. The comparison between any two models is a linear
    equivalence identifying their exterior bifunctors as balanced functors.
-   General existence remains open.
+   For any algebra `A` and a left action right exact and linear in both
+   arguments, the exterior action realizes `{}_A C ⊠_C N ≃ {}_A N`
+   when `A ⊗ (−)` is right exact. The extension sends an action `a : A·n → n`
+   to the coequalizer of `H(a)` and multiplication on `H(n) = B(A,n)`.
+   In particular `{}_A C ⊠_C C_B ≃ {}_A C_B` for algebras in a rigid
+   linear abelian tensor category. Transport to an arbitrary right module
+   category through reconstruction remains open.
+   [Algebra module product](CatLib/TensorCategory/Module/RelativeDeligneAlgebra.lean),
    [Regular product](CatLib/TensorCategory/Module/RelativeDeligneRegular.lean),
    [Douglas, Schommer-Pries and Snyder, §3](https://arxiv.org/abs/1406.4204).
 6. **Invertible bimodule categories.** Construct `(C,D)`-bimodule categories

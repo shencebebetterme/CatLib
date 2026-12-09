@@ -1,0 +1,55 @@
+module
+
+public import CatLib.TensorCategory.Condensation.FiniteModules
+public import CatLib.TensorCategory.Module.ExactActionProjectives
+public import CatLib.CategoryTheory.Monoidal.Duality.TensorAdjoints
+
+/-! # The linear action on categories of right modules
+
+The action `(X,P) ↦ X ⊗ P` is linear in both variables. Over a rigid
+abelian tensor category both partial functors preserve finite colimits.
+-/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.RightModules
+open CategoryTheory MonoidalCategory MonoidalLeftAction Limits
+set_option backward.isDefEq.respectTransparency false
+variable {C : Type*} [Category* C] [Abelian C] [MonoidalCategory C] [MonoidalPreadditive C]
+  {A : C} [MonObj A]
+local notation "RMod" => RightModules A
+
+instance (X : C) : (actionLeft RMod X).Additive where
+  map_add {Y Z f g} := by
+    apply Monad.Algebra.Hom.ext
+    change 𝟙 X ⊗ₘ (f.f + g.f) = (𝟙 X ⊗ₘ f.f) + (𝟙 X ⊗ₘ g.f)
+    simp
+
+variable (k : Type*) [Field k] [Linear k C] [MonoidalLinear k C]
+
+instance (X : C) : (actionLeft RMod X).Linear k where
+  map_smul {Y Z} f r := by
+    apply Monad.Algebra.Hom.ext
+    change 𝟙 X ⊗ₘ (r • f.f) = r • (𝟙 X ⊗ₘ f.f)
+    simp
+
+instance (P : RMod) : (actionRight C P).Linear k where
+  map_smul f r := by
+    apply Monad.Algebra.Hom.ext
+    change (r • f) ⊗ₘ 𝟙 P.A = r • (f ⊗ₘ 𝟙 P.A)
+    simp
+
+variable [RigidCategory C]
+
+instance (X : C) : PreservesFiniteColimits (actionLeft RMod X) := (actionLeft_exact X).2
+
+instance (P : RMod) : PreservesFiniteColimits (actionRight C P) := by
+  let U := (rightModuleMonad A).forget
+  let e : tensorRight P.A ≅ actionRight C P ⋙ U := NatIso.ofComponents (fun _ => Iso.refl _) (by
+    intro X Y f
+    change f ▷ P.A ≫ 𝟙 _ = 𝟙 _ ≫ (f ⊗ₘ 𝟙 P.A)
+    simp)
+  let : PreservesFiniteColimits (actionRight C P ⋙ U) := preservesFiniteColimits_of_natIso e
+  exact preservesFiniteColimits_of_reflects_of_preserves _ U
+
+end CatLib.RightModules

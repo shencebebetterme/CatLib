@@ -62,6 +62,18 @@ instance : Category (BalancedBifunctor C M N E) where
     simp only [NatTrans.comp_app, ← Category.assoc, a.comm]
     rw [Category.assoc, b.comm, Category.assoc]⟩
 
+/-- A natural isomorphism of the underlying bifunctors which commutes with
+balancing is an isomorphism in the balanced functor category. -/
+def isoMk {B D : BalancedBifunctor C M N E} (e : B.toFunctor ≅ D.toFunctor)
+    (w : ∀ m x n, (B.balance m x n).hom ≫ e.hom.app (m,x ⊙ₗ n) =
+      e.hom.app (m ⊙ᵣ x,n) ≫ (D.balance m x n).hom) : B ≅ D where
+  hom := ⟨e.hom, w⟩
+  inv := ⟨e.inv, fun m x n => by
+    apply (cancel_mono (e.hom.app (m,x ⊙ₗ n))).mp
+    rw [Category.assoc, Iso.inv_hom_id_app, Category.comp_id, Category.assoc, w, Iso.inv_hom_id_app_assoc]⟩
+  hom_inv_id := Hom.ext e.hom_inv_id
+  inv_hom_id := Hom.ext e.inv_hom_id
+
 variable {D : Type*} [Category* D]
 
 /-- Postcomposition sends a comparison `b` to `F(b)`. -/

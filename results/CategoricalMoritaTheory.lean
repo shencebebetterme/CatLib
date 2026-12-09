@@ -3,7 +3,7 @@ module
 public import CatLib.FusionCategory.RegularDual
 public import CatLib.FusionCategory.Dimension.AlgebraModuleDual
 public import CatLib.TensorCategory.BraidedAutoequivalence
-public import CatLib.TensorCategory.Module.InvertibleBimoduleCategory
+public import CatLib.TensorCategory.Module.RelativeDeligneAlgebra
 public import CatLib.TensorCategory.Module.DualRigidity
 public import CatLib.TensorCategory.Module.RegularDoubleDual
 public import CatLib.TensorCategory.Module.BimoduleEquivalence
@@ -91,6 +91,13 @@ at the unit extends each balanced functor by `m ↦ B(m,𝟙)`. -/
 #check RelativeDeligneTensorProduct.regularSelf
 #check RelativeDeligneTensorProduct.comparison
 #check RelativeDeligneTensorProduct.comparisonTensorIso
+
+/-! For an algebra `A` the exterior action `(L,n) ↦ L · n` presents
+`{}_A C ⊠_C N ≃ {}_A N`. Taking `N = C_B` gives internal `(A,B)`-bimodules.
+The comparison respects balanced natural transformations. -/
+
+#check LeftActionModules.relativeDeligne
+#check LeftActionModules.bimoduleComparison
 
 /-! In a bimodule category the right translations `R_Y` form a monoidal family of
 left module functors. A Morita comparison supplies both actions on its witness.

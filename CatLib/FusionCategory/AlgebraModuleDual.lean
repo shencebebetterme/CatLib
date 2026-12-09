@@ -1,6 +1,7 @@
 module
 
 public import CatLib.TensorCategory.Module.BimodulePresentation
+public import CatLib.TensorCategory.Module.RightModuleActionLinear
 public import CatLib.TensorCategory.Module.DualRigidity
 public import CatLib.FusionCategory.DualUnit
 
@@ -23,20 +24,6 @@ local notation "RMod" => RightModules A.X
 local notation "D" => DualModuleCategory C RMod k
 local notation "L" => LeftActionModules RMod A.X
 
-namespace RightModules
-instance (X : C) : (actionLeft RMod X).Additive where
-  map_add {Y Z f g} := by
-    apply Monad.Algebra.Hom.ext
-    change 𝟙 X ⊗ₘ (f.f + g.f) = (𝟙 X ⊗ₘ f.f) + (𝟙 X ⊗ₘ g.f)
-    simp
-
-instance (X : C) : (actionLeft RMod X).Linear k where
-  map_smul {Y Z} f r := by
-    apply Monad.Algebra.Hom.ext
-    change 𝟙 X ⊗ₘ (r • f.f) = r • (𝟙 X ⊗ₘ f.f)
-    simp
-
-end RightModules
 namespace DualModuleCategory
 
 /-- Evaluation at `A_A` exhibits `Fun_C(C_A,C_A)` as the category of algebras for

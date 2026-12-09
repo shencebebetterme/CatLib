@@ -160,3 +160,22 @@ end RegularInverse
 #print axioms CatLib.MoritaDualEquivalence.bimoduleCategory
 #print axioms CatLib.RelativeDeligneTensorProduct.comparison
 #print axioms CatLib.InverseBimoduleCategories.regular
+
+section RelativeAlgebras
+universe v u
+open CategoryTheory.Limits
+attribute [local instance] LeftActionModules.rightAction
+variable (k : Type*) [Field k] {C : Type u} [Category.{v} C] [Abelian C] [Linear k C]
+  [MonoidalCategory C] [RigidCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] (A B : Mon C)
+  {P : Type (max u v)} [Category.{v} P] [Abelian P] [Linear k P]
+  (T : RelativeDeligneTensorProduct.{v,max u v} (C := C) (M := LeftActionModules C A.X) (N := RightModules B.X) (P := P) k)
+
+example : P ≌ Bimod A B := LeftActionModules.bimoduleComparison k A B T
+
+example (L : LeftActionModules C A.X) (R : RightModules B.X) :
+    let T := LeftActionModules.relativeDeligneBimodules.{v,u} k A B
+    (T.tensor.obj.toFunctor.obj (L,R)).A.A = L.A ⊗ R.A := rfl
+end RelativeAlgebras
+
+#print axioms CatLib.LeftActionModules.relativeDeligne
+#print axioms CatLib.LeftActionModules.bimoduleComparison

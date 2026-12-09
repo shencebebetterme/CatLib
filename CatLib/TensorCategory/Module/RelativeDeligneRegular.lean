@@ -98,15 +98,7 @@ def regularComparison (B : BalancedBifunctor C M C E) :
   have w (m : M) (x y : C) :
       (((regularTensor C M).postcompose B.atUnit).balance m x y).hom ≫ e.hom.app (m,x ⊗ y) =
         e.hom.app (m ⊙ᵣ x,y) ≫ (B.balance m x y).hom := regularComparison_balanced B m x y
-  exact {
-    hom := ⟨e.hom, w⟩
-    inv := ⟨e.inv, fun m x y => by
-      apply (cancel_mono (e.hom.app (m,x ⊗ y))).mp
-      rw [Category.assoc]
-      erw [Iso.inv_hom_id_app]
-      rw [Category.comp_id, Category.assoc, w, Iso.inv_hom_id_app_assoc]⟩
-    hom_inv_id := Hom.ext e.hom_inv_id
-    inv_hom_id := Hom.ext e.inv_hom_id }
+  exact isoMk e w
 
 variable (C M E)
 
