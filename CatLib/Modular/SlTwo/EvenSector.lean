@@ -1,6 +1,4 @@
-/-
-Adapted from PaperLib at e40841e3, under Apache 2.0. See docs/PaperLib-LICENSE.
--/
+
 module
 
 public import CatLib.Modular.SlTwo.Orthogonality
