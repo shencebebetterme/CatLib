@@ -56,6 +56,8 @@ end
 #print axioms CatLib.LocalModules.twist
 #print axioms CatLib.LocalModules.toExtensions
 #print axioms CatLib.LocalModules.extensionEquivalence
+#print axioms CatLib.LocalModules.fromExtension_connectedEtale
+#print axioms CatLib.LocalModules.fpDim_carrier
 
 section Extensions
 open MonObj

@@ -43,7 +43,10 @@ of characteristic zero unless a declaration has weaker hypotheses.
 5. **Local nondegeneracy.** For nondegenerate `C`, the transparent local modules
    are precisely sums of the local tensor unit. Open.
 6. **Local dimension.** For nondegenerate `C`,
-   `FPdim(C_A⁰) · FPdim_C(A)² = FPdim(C)`. Open.
+   `FPdim(C_A⁰) · FPdim_C(A)² = FPdim(C)`. The global formula remains
+   open. For each local object CatLib proves
+   `FPdim_C(UM) = FPdim_C(A) FPdim_{C_A⁰}(M)` over any algebraically
+   closed field. [Object dimensions](CatLib/FusionCategory/Dimension/LocalModules.lean)
 7. **Center decomposition.** For nondegenerate `C`, construct the braided
    equivalence `C ⊠ (C_A⁰)ʳᵉᵛ ≌ Z(C_A)` using the canonical central functors.
    DMNO uses the tensor `⊗₋` on all modules, induced by the left action
@@ -61,8 +64,10 @@ of characteristic zero unless a declaration has weaker hypotheses.
    `A → B`, with morphisms over `A`. The iterated local module category is
    braided equivalent to `C_B⁰`. CatLib proves the equivalence for all
    commutative algebra objects, with inverse multiplication induced on
-   `B ⊗_A B` by `μ_B`. The restriction to connected étale algebras
-   and the equivalence on iterated local modules remain open.
+   `B ⊗_A B` by `μ_B`. It preserves and reflects connectedness.
+   Each connected étale extension lifts to a connected étale local algebra.
+   The converse for separability and the equivalence on iterated local
+   modules remain open.
    [Extension equivalence](CatLib/TensorCategory/Condensation/ExtensionEquivalence.lean)
 10. **Q-systems.** In the normalization `μ μ† = id`, a Q-system gives a
     separable Frobenius algebra. Commutativity and connectedness make it

@@ -98,26 +98,20 @@ object predicate. Duals, abelian structure and finiteness come from its simple s
 @[instance_reducible] def ClosedSimpleClasses.fusionCategoryOfProperty
     (S : ClosedSimpleClasses k C) (P : ObjectProperty C) [P.IsMonoidal] (same : P = S.property) :
     FusionCategory k P.FullSubcategory := by
-  let m : MonoidalCategory P.FullSubcategory := inferInstance
-  have ex : ∃ t : FusionCategory k P.FullSubcategory, t.monoidal = m := by
+  let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
+  let := Fintype.ofFinite (SimpleClass C)
+  let : P.ContainsZero := by rw [same]; infer_instance
+  let : P.IsClosedUnderKernels := by rw [same]; infer_instance
+  let : P.IsClosedUnderCokernels := by rw [same]; infer_instance
+  let : P.IsClosedUnderFiniteProducts := by rw [same]; infer_instance
+  let : MonoidalPreadditive P.FullSubcategory := monoidalPreadditive_of_faithful P.ι
+  have ex : ∃ r : RigidCategory P.FullSubcategory,
+      letI := r
+      IsFusionCategory k P.FullSubcategory := by
     subst P
-    let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
-    let := Fintype.ofFinite (SimpleClass C)
-    exact ⟨S.fusionCategory, rfl⟩
-  let t := ex.choose
-  have hm : t.monoidal = m := ex.choose_spec
-  -- Expose the given tensor definitionally even when the predicate equality uses propext.
-  let copy (m' : MonoidalCategory P.FullSubcategory) (e : t.monoidal = m') :
-      FusionCategory k P.FullSubcategory := {
-    abelian := t.abelian
-    linear := t.linear
-    monoidal := m'
-    rigid := e ▸ t.rigid
-    monoidalPreadditive := e ▸ t.monoidalPreadditive
-    toIsMultitensorCategory := by subst m'; exact t.toIsMultitensorCategory
-    toFiniteAbelianCategory := t.toFiniteAbelianCategory
-    toIsTensorCategory := by subst m'; exact t.toIsTensorCategory
-    toIsMultifusionCategory := by subst m'; exact t.toIsMultifusionCategory }
-  exact copy m hm
+    exact ⟨S.fusionCategory.rigid, S.fusion⟩
+  letI := ex.choose
+  letI := ex.choose_spec
+  exact FusionCategory.ofExisting k _
 
 end CatLib

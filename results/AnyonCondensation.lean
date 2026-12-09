@@ -4,7 +4,7 @@ public import CatLib.TensorCategory.Condensation.Fusion
 public import CatLib.TensorCategory.Condensation.LocalBraiding
 public import CatLib.TensorCategory.Condensation.QSystem
 public import CatLib.FusionCategory.Dimension.Condensation
-public import CatLib.FusionCategory.LocalModuleFusion
+public import CatLib.FusionCategory.Dimension.LocalModules
 public import CatLib.TensorCategory.Condensation.ReverseTensor
 public import CatLib.TensorCategory.Condensation.ExtensionEquivalence
 
@@ -49,6 +49,7 @@ ambient twist gives a balanced twist on `C_A⁰`. -/
 #check LocalModules
 #check LocalModules.braided
 #check LocalModules.braidedFusion
+#check LocalModules.fpDim_carrier
 #check LocalModules.quotient_braiding
 #check LocalModules.twist
 
@@ -59,6 +60,7 @@ extension `A → B`. Multiplication by its image recovers the original action. -
 #check LocalModules.action_eq_extension
 #check LocalModules.ofExtension
 #check LocalModules.extensionEquivalence
+#check LocalModules.fromExtension_connectedEtale
 
 /-! A normalized Q-system has `Δ = μ†` and `μ ∘ Δ = id_A`.
 Its compatible modules form a dagger category containing all free modules. -/
