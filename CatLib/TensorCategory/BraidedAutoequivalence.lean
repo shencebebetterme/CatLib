@@ -58,6 +58,25 @@ namespace LinearBraidedEquivalence
 variable {k C D}
 variable {E : Type*} [Category* E] [MonoidalCategory E] [BraidedCategory E] [Preadditive E] [Linear k E]
 
+/-- Reversing both braidings sends the equation for `c_{Y,X}` to that
+for `c_{Y,X}⁻¹`, with the same functor and the same tensorator. -/
+def reverse (e : LinearBraidedEquivalence k C D) :
+    letI := reverseBraiding C
+    letI := reverseBraiding D
+    LinearBraidedEquivalence k C D := by
+  let E := e.equiv
+  let F := E.functor
+  let mon : F.Monoidal := inferInstanceAs e.equiv.functor.Monoidal
+  have add : F.Additive := e.additive
+  have lin : F.Linear k := e.linear
+  have w (X Y : C) : μ F X Y ≫ F.map (β_ Y X).inv = (β_ (F.obj Y) (F.obj X)).inv ≫ μ F Y X := by
+    apply (cancel_mono (F.map (β_ Y X).hom)).mp
+    rw [Category.assoc, ← F.map_comp, Iso.inv_hom_id, F.map_id, Category.comp_id,
+      Category.assoc, Functor.LaxBraided.braided, Iso.inv_hom_id_assoc]
+  letI := reverseBraiding C
+  letI := reverseBraiding D
+  exact { equiv := E, braided := { mon with braided := w }, additive := add, linear := lin }
+
 /-- The identity braided equivalence sends `X` to `X`. -/
 def refl : LinearBraidedEquivalence k C C where
   equiv := CategoryTheory.Equivalence.refl

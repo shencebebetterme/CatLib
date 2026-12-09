@@ -61,17 +61,28 @@ theorem HaveEquivalentCenters.ofTensorEquivalence (e : C ≌ D) [e.functor.Monoi
   rw [w, e.functor.map_add, e.functor.map_smul]
 
 namespace FusionCenter
+section Additive
+variable {A B : Type*} [Category* A] [Category* B] [MonoidalCategory A] [MonoidalCategory B]
+  [Preadditive A] [Preadditive B] [Linear k A] [Linear k B]
+  [MonoidalPreadditive A] [MonoidalPreadditive B] [MonoidalLinear k A] [MonoidalLinear k B]
+
+/-- An additive linear tensor functor which is an equivalence induces
+`Z(A) ≃ᵇʳ Z(B)` also for preadditive base categories. -/
+def linearMapEquivalence (F : A ⥤ B) [F.Monoidal] [F.IsEquivalence] [F.Additive] [F.Linear k] :
+    LinearBraidedEquivalence k (Center A) (Center B) where
+  equiv := (mapEquivalence F).asEquivalence
+  braided := inferInstanceAs (mapEquivalence F).Braided
+  additive := ⟨fun {_ _ f g} => Center.ext _ _ (F.map_add (f := f.f) (g := g.f))⟩
+  linear := ⟨fun f r => Center.ext _ _ (F.map_smul r f.f)⟩
+end Additive
+
 variable [MonoidalPreadditive C] [MonoidalLinear k C] [MonoidalPreadditive D] [MonoidalLinear k D]
   (e : C ≌ D) [e.functor.Monoidal] [e.functor.Linear k]
 
 /-- The bundled linear braided equivalence `Z(C) ≃ Z(D)` induced by `e`. -/
-def braidedEquivalence : LinearBraidedEquivalence k (Center C) (Center D) where
-  equiv := (mapEquivalence e.functor).asEquivalence
-  braided := inferInstanceAs (mapEquivalence e.functor).Braided
-  additive := by
-    let : e.functor.Additive := Functor.additive_of_preserves_binary_products _
-    exact ⟨fun {X Y f g} => Center.ext _ _ (e.functor.map_add (f := f.f) (g := g.f))⟩
-  linear := ⟨fun f r => Center.ext _ _ (e.functor.map_smul r f.f)⟩
+def braidedEquivalence : LinearBraidedEquivalence k (Center C) (Center D) := by
+  let : e.functor.Additive := Functor.additive_of_preserves_binary_products _
+  exact linearMapEquivalence e.functor
 
 end FusionCenter
 end CatLib

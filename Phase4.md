@@ -130,7 +130,13 @@ linear, strong monoidal and braided.
    braided equivalence `Z(C) ≃ Z(D)`. Its crossing on `F(X),F(S)` is the
    image of the original crossing conjugated by the tensorators of `F`.
    The same equivalence makes `C` and `D` Morita equivalent using the regular
-   module. The criterion for general categorical Morita equivalences is open.
+   module. For every exact Morita witness between fusion categories over a
+   field, central translation identifies `Z(C)` with the reverse braiding
+   on the center of the dual. Applying the same construction to the regular
+   module of `B` yields a linear braided equivalence `Z(C) ≃ Z(B)`.
+   The converse implication remains open.
+   [Morita invariance of the center](CatLib/FusionCategory/Center/Morita.lean),
+   [central action and double duality](CatLib/TensorCategory/Module/DualCenterComparison.lean),
    [Center transport](CatLib/CategoryTheory/Monoidal/RelativeCenterTransport.lean),
    [regular Morita comparison](CatLib/TensorCategory/Module/MoritaTensorEquivalence.lean).
 10. **Brauer–Picard group.** Construct the group of equivalence classes of

@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.RegularDual
 public import CatLib.FusionCategory.DoubleDual
+public import CatLib.FusionCategory.Center.Morita
 public import CatLib.FusionCategory.FiniteDual
 public import CatLib.FusionCategory.Dimension.Morita
 public import CatLib.TensorCategory.BraidedAutoequivalence
@@ -153,6 +154,13 @@ A linear tensor equivalence of Drinfeld centers forces equality of the two base 
 /-! A tensor equivalence carries the crossing of `Z` at `S` to the
 crossing of `F(Z)` at `F(S)`, conjugated by the tensorator of `F`. -/
 #check FusionCenter.braidedEquivalence
+
+/-! Central translation gives `Z(C) ≃ᵇʳ Z(Fun_C(M,M))^rev` whenever
+double duality holds. An exact Morita witness gives `Z(C) ≃ᵇʳ Z(B)`. -/
+
+#check DualModuleCategory.centerEquivalence
+#check MoritaDualEquivalence.braidedCenterEquivalence
+#check AreCategoricallyMoritaEquivalent.equivalentCenters
 
 /-! The target group of the central action is `Autᵇʳ(Z(C))`.
 Its elements are linear braided autoequivalences up to monoidal natural

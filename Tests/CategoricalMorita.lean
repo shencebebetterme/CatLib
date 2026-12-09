@@ -280,3 +280,22 @@ end TensorEquivalences
 
 #print axioms CatLib.FusionCenter.braidedEquivalence
 #print axioms CatLib.areCategoricallyMoritaEquivalent_of_tensorEquivalence
+
+section MoritaCenters
+universe w v u
+variable {k : Type*} [Field k] {A : Type u} [Category.{v} A] [FusionCategory k A]
+  {B : Type*} [Category* B] [FusionCategory k B]
+
+example (h : AreCategoricallyMoritaEquivalent.{w,v} k A B) : HaveEquivalentCenters k A B :=
+  h.equivalentCenters
+
+variable {N : Type*} [Category* N] [Abelian N] [Linear k N] [MonoidalLeftAction A N]
+  [LinearModuleCategory A N k] (t : MoritaDualEquivalence (C := A) (D := B) k N)
+  (ex : IsExactModuleAction A N)
+
+example : LinearBraidedEquivalence k (Center A) (Center B) := t.braidedCenterEquivalence ex
+example (Z : Center A) (n : N) : (ModuleFunctor.centralTranslation Z).toFunctor.obj n = Z.1 ⊙ₗ n := rfl
+end MoritaCenters
+
+#print axioms CatLib.DualModuleCategory.centerEquivalence
+#print axioms CatLib.AreCategoricallyMoritaEquivalent.equivalentCenters
