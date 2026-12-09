@@ -57,8 +57,17 @@ of characteristic zero unless a declaration has weaker hypotheses.
    Both give fusion categories, and the two left actions agree on local
    modules. For `⊗₊`, local modules embed fully faithfully into the center
    by a braided tensor functor. Its half-braiding with every right module
-   is determined by the ambient crossing on the tensor quotient. Identifying
-   the complementary factor and proving essential surjectivity remain open.
+   is determined by the ambient crossing on the tensor quotient. More generally,
+   central descent gives a fully faithful functor from local modules over
+   `A⁺ = (A,c_{A,-})` in `Z(C)` into `Z(C_A)`. Applying it to the free
+   module on `X⁻ = (X,c_{-,X}⁻¹)` lifts ordinary free induction to the
+   center. Its Müger centralizer consists exactly of the objects in the
+   essential image of local modules. This identification uses only left
+   rigidity of the module category and the colimits used in its tensor.
+   The displayed Deligne product equivalence remains open.
+   [Centralizer theorem](CatLib/TensorCategory/Condensation/InductionCentralizer.lean),
+   [Central descent](CatLib/TensorCategory/Condensation/CentralDescent.lean),
+   [central induction](CatLib/TensorCategory/Condensation/CentralInduction.lean),
    [Central embedding](CatLib/TensorCategory/Condensation/LocalCenter.lean),
    [Negative tensor convention](CatLib/TensorCategory/Condensation/ReverseTensor.lean)
 8. **Lagrangian algebras.** A connected étale algebra is Lagrangian when

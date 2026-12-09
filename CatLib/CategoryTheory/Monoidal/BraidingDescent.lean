@@ -7,6 +7,7 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+public import Mathlib.CategoryTheory.Monoidal.Center
 
 /-! # Descending a braiding along epimorphic tensorators
 
@@ -21,22 +22,23 @@ open CategoryTheory.Functor.LaxMonoidal CategoryTheory.Category
 
 section Crossings
 open Functor.LaxMonoidal
-variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D] [BraidedCategory D]
+variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
   (F : C ⥤ D) [F.LaxMonoidal] [F.Faithful]
   [∀ X Y, Epi (μ F X Y)]
 
-/-- A crossing detected by a faithful lax monoidal functor is natural in the moving strand. -/
-theorem descendedCrossing_natural (X : C) (c : ∀ T, X ⊗ T ⟶ T ⊗ X)
-    (w : ∀ T, μ F X T ≫ F.map (c T) = (β_ _ _).hom ≫ μ F T X) {Y Z : C} (f : Y ⟶ Z) :
+/-- A half-braiding `b` on `F X` descends naturally across epimorphic tensorators. -/
+theorem descendedHalfBraiding_natural (X : C) (b : HalfBraiding (F.obj X)) (c : ∀ T, X ⊗ T ⟶ T ⊗ X)
+    (w : ∀ T, μ F X T ≫ F.map (c T) = (b.β (F.obj T)).hom ≫ μ F T X) {Y Z : C} (f : Y ⟶ Z) :
     X ◁ f ≫ c Z = c Y ≫ f ▷ X := by
   apply F.map_injective
   apply (cancel_epi (μ F X Y)).mp
   rw [Functor.map_comp, ← μ_natural_right_assoc, w, Functor.map_comp,
-    reassoc_of% w, braiding_naturality_right_assoc, μ_natural_left]
+    reassoc_of% w, b.naturality_assoc, μ_natural_left]
 
-/-- The forward hexagon descends for a single half-braiding. -/
-theorem descendedCrossing_hexagon [∀ X Y Z, Epi (μ F X Y ▷ F.obj Z)] (X : C) (c : ∀ T, X ⊗ T ⟶ T ⊗ X)
-    (w : ∀ T, μ F X T ≫ F.map (c T) = (β_ _ _).hom ≫ μ F T X) (Y Z : C) :
+/-- If `q_{X,T} ≫ F(c_T) = b_{FT} ≫ q_{T,X}`, the hexagon of `b` implies the hexagon of `c`. -/
+theorem descendedHalfBraiding_hexagon [∀ X Y Z, Epi (μ F X Y ▷ F.obj Z)] (X : C)
+    (b : HalfBraiding (F.obj X)) (c : ∀ T, X ⊗ T ⟶ T ⊗ X)
+    (w : ∀ T, μ F X T ≫ F.map (c T) = (b.β (F.obj T)).hom ≫ μ F T X) (Y Z : C) :
     (α_ X Y Z).hom ≫ c (Y ⊗ Z) ≫ (α_ Y Z X).hom = c Y ▷ Z ≫ (α_ Y X Z).hom ≫ Y ◁ c Z := by
   apply F.map_injective
   apply (cancel_epi (μ F (X ⊗ Y) Z)).mp
@@ -45,7 +47,22 @@ theorem descendedCrossing_hexagon [∀ X Y Z, Epi (μ F X Y ▷ F.obj Z)] (X : C
     μ_natural_left_assoc, ← comp_whiskerRight_assoc, w, comp_whiskerRight_assoc,
     Functor.LaxMonoidal.associativity_assoc, Functor.LaxMonoidal.associativity_assoc,
     ← μ_natural_right, ← whiskerLeft_comp_assoc, w, whiskerLeft_comp_assoc,
-    reassoc_of% w, braiding_naturality_right_assoc, Functor.LaxMonoidal.associativity, hexagon_forward_assoc]
+    reassoc_of% w, b.naturality_assoc, Functor.LaxMonoidal.associativity, b.monoidal]
+  simp only [Category.assoc, Iso.hom_inv_id_assoc, Iso.inv_hom_id_assoc]
+
+variable [BraidedCategory D]
+
+/-- A crossing detected by a faithful lax monoidal functor is natural in the moving strand. -/
+theorem descendedCrossing_natural (X : C) (c : ∀ T, X ⊗ T ⟶ T ⊗ X)
+    (w : ∀ T, μ F X T ≫ F.map (c T) = (β_ _ _).hom ≫ μ F T X) {Y Z : C} (f : Y ⟶ Z) :
+    X ◁ f ≫ c Z = c Y ≫ f ▷ X :=
+  descendedHalfBraiding_natural F X (Center.ofBraidedObj (F.obj X)).2 c w f
+
+/-- The forward hexagon descends for a single crossing induced by the ambient braiding. -/
+theorem descendedCrossing_hexagon [∀ X Y Z, Epi (μ F X Y ▷ F.obj Z)] (X : C) (c : ∀ T, X ⊗ T ⟶ T ⊗ X)
+    (w : ∀ T, μ F X T ≫ F.map (c T) = (β_ _ _).hom ≫ μ F T X) (Y Z : C) :
+    (α_ X Y Z).hom ≫ c (Y ⊗ Z) ≫ (α_ Y Z X).hom = c Y ▷ Z ≫ (α_ Y X Z).hom ≫ Y ◁ c Z :=
+  descendedHalfBraiding_hexagon F X (Center.ofBraidedObj (F.obj X)).2 c w Y Z
 
 /-- The reverse hexagon identifies the half-braiding of a tensor product when
 the three crossings have the same descent property on ambient tensors. -/

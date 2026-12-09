@@ -124,7 +124,22 @@ example (M : LocalModules A) (T : RightModules A) :
     (((LocalModules.centerEmbedding A).obj M).2.β T).hom = RightModules.localCrossing M.obj T M.property := by
   let := RightModules.rigid k A h
   rfl
+include k in
+example (X : C) :
+    let := RightModules.rigid k A h
+    ((CentralCondensation.induction A).obj X).1 ≅ (rightModuleMonad A).free.obj X := by
+  let := RightModules.rigid k A h
+  exact (CentralCondensation.inductionForgetIso A).app X
+
+example (X : C) (loc : IsLocalModule A ((rightModuleMonad A).free.obj X)) : Centralizes X A :=
+  (isLocalModule_free_iff A X).mp loc
+
 end CentralLift
+
+#print axioms CatLib.CentralCondensation.local_essImage_iff
+#print axioms CatLib.CentralCondensation.fullyFaithful
+#print axioms CatLib.CentralCondensation.inductionForgetIso
+#print axioms CatLib.isLocalModule_free_iff
 
 section Dagger
 variable {C : Type*} [Category* C] [MonoidalCategory C] [DaggerCategory C]

@@ -6,7 +6,7 @@ public import CatLib.FusionCategory.LocalModuleRibbon
 public import CatLib.FusionCategory.EtaleExtensions
 public import CatLib.FusionCategory.SequentialCondensation
 public import CatLib.TensorCategory.Condensation.ReverseTensor
-public import CatLib.TensorCategory.Condensation.LocalCenter
+public import CatLib.TensorCategory.Condensation.InductionCentralizer
 public import CatLib.TensorCategory.Condensation.ExtensionEquivalence
 public import CatLib.FusionCategory.Center.EquivalentDimensions
 public import CatLib.FusionCategory.Center.FullCenter

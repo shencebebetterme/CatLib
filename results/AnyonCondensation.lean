@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.LocalModuleRibbon
 public import CatLib.FusionCategory.EtaleExtensions
 public import CatLib.FusionCategory.SequentialCondensation
 public import CatLib.TensorCategory.Condensation.ReverseTensor
-public import CatLib.TensorCategory.Condensation.LocalCenter
+public import CatLib.TensorCategory.Condensation.InductionCentralizer
 public import CatLib.TensorCategory.Condensation.ExtensionEquivalence
 
 /-! # Condensation by a commutative algebra
@@ -65,6 +65,20 @@ gives a fully faithful braided tensor functor `C_A⁰ ⥤ Z(C_A)` when `C_A` is 
 #check LocalModules.centerEmbedding
 #check LocalModules.centerEmbeddingFullyFaithful
 #check LocalModules.centerEmbeddingBraided
+
+/-! If `A⁺ = (A,c_{A,-})`, descent gives a fully faithful functor
+`Z(C)⁰_{A⁺} ⥤ Z(C_A)`. Applying it to the free module on `X⁻` lifts ordinary
+free induction to the center. Free modules in `C` are local iff `X` centralizes `A`. -/
+
+#check isLocalModule_free_iff
+#check CentralCondensation.fullyFaithful
+#check CentralCondensation.induction
+#check CentralCondensation.inductionForgetIso
+
+/-! A central right module belongs to the image of `C_A⁰` iff it centralizes
+every induced object, so `(Ind(C))′ = im(C_A⁰)` in `Z(C_A)`. -/
+
+#check CentralCondensation.local_essImage_iff
 
 /-! The unit of a commutative algebra in `C_A⁰` defines an ambient algebra
 extension `A → B`. Multiplication by its image recovers the original action. -/
