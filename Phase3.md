@@ -72,10 +72,11 @@ of characteristic zero unless a declaration has weaker hypotheses.
    braided equivalent to `C_B⁰`. CatLib proves the equivalence for all
    commutative algebra objects, with inverse multiplication induced on
    `B ⊗_A B` by `μ_B`. It preserves and reflects connectedness.
-   Each connected étale extension lifts to a connected étale local algebra.
-   The converse for separability and the equivalence on iterated local
-   modules remain open.
-   [Extension equivalence](CatLib/TensorCategory/Condensation/ExtensionEquivalence.lean)
+   Over a separable base it preserves and reflects separability, so the
+   equivalence restricts to connected étale algebras and all homomorphisms
+   over `A`. The braided equivalence on iterated local modules remains open.
+   [Connected étale correspondence](CatLib/FusionCategory/EtaleExtensions.lean),
+   [extension equivalence](CatLib/TensorCategory/Condensation/ExtensionEquivalence.lean).
 10. **Q-systems.** In the normalization `μ μ† = id`, a Q-system gives a
     separable Frobenius algebra. Commutativity and connectedness make it
     connected étale. Compatible modules form a dagger category and include

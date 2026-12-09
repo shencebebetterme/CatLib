@@ -65,6 +65,7 @@ end
 #print axioms CatLib.LocalModules.toExtensions
 #print axioms CatLib.LocalModules.extensionEquivalence
 #print axioms CatLib.LocalModules.fromExtension_connectedEtale
+#print axioms CatLib.LocalModules.etaleExtensionEquivalence
 #print axioms CatLib.LocalModules.fpDim_carrier
 
 section Extensions
@@ -82,6 +83,15 @@ example : CommMon (LocalModules A) ≌ Under (CommMon.mk A) := LocalModules.exte
 
 example : (LocalModules.extensionMap A (LocalModules.fromExtension u)).hom.hom = u := rfl
 end Extensions
+
+section EtaleExtensions
+variable (k : Type*) [Field k] {C : Type*} [Category* C] [FusionCategory k C] [BraidedCategory C]
+  (A : C) [MonObj A] [IsCommMonObj A] (base : IsSeparableAlgebraObject A)
+example (D : Under (CommMon.mk A))
+    (localEtale : IsConnectedEtaleAlgebraObject k (LocalModules.liftUnder D).X) :
+    IsConnectedEtaleAlgebraObject k D.right.X :=
+  (LocalModules.liftUnder_connectedEtale_iff k A base D).mp localEtale
+end EtaleExtensions
 
 section CentralLift
 variable (k : Type*) [Field k] {C : Type*} [Category* C] [FusionCategory k C]

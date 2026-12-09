@@ -18,6 +18,41 @@ open CategoryTheory MonoidalCategory MonObj
 variable {C : Type*} [Category* C] [MonoidalCategory C] {A : C} [MonObj A]
 set_option backward.isDefEq.respectTransparency false
 
+/-- An algebra isomorphism `g : A ≅ B` transports a separability section
+to `(g ⊗ g) ∘ s ∘ g⁻¹`. -/
+theorem IsSeparableAlgebraObject.of_iso {B : C} [MonObj B] (e : A ≅ B) [IsMonHom e.hom]
+    (h : IsSeparableAlgebraObject A) : IsSeparableAlgebraObject B := by
+  obtain ⟨s, hs, sec⟩ := h
+  let g := e.hom
+  let t := e.inv ≫ s ≫ (g ⊗ₘ g)
+  have natural : g ≫ t = s ≫ (g ⊗ₘ g) := by simp [g, t]
+  have mul : (g ⊗ₘ g) ≫ μ[B] = μ[A] ≫ g := (IsMonHom.mul_hom e.hom).symm
+  have ep : IsIso (g ⊗ₘ g) := inferInstanceAs (IsIso (e.hom ⊗ₘ e.hom))
+  refine ⟨t, ⟨?_, ?_⟩, ?_⟩
+  · apply (cancel_epi (g ⊗ₘ g)).mp
+    rw [← Category.assoc, mul, Category.assoc, natural, ← Category.assoc, hs.1]
+    rw [← id_tensorHom B t, ← tensorHom_id μ[B] B]
+    rw [tensorHom_comp_tensorHom_assoc, Category.comp_id, natural]
+    have fac : g ⊗ₘ (s ≫ (g ⊗ₘ g)) = (𝟙 A ⊗ₘ s) ≫ (g ⊗ₘ (g ⊗ₘ g)) := by simp only [tensorHom_comp_tensorHom, Category.id_comp]
+    rw [fac]
+    simp only [Category.assoc]
+    rw [ associator_inv_naturality_assoc, tensorHom_comp_tensorHom, mul]
+    simp only [← tensorHom_id, tensorHom_comp_tensorHom, Category.comp_id,
+      Category.id_comp, id_tensorHom]
+  · apply (cancel_epi (g ⊗ₘ g)).mp
+    rw [← Category.assoc, mul, Category.assoc, natural, ← Category.assoc, hs.2]
+    rw [← tensorHom_id t B, ← id_tensorHom B μ[B]]
+    rw [tensorHom_comp_tensorHom_assoc, Category.comp_id, natural]
+    have fac : (s ≫ (g ⊗ₘ g)) ⊗ₘ g = (s ⊗ₘ 𝟙 A) ≫ ((g ⊗ₘ g) ⊗ₘ g) := by simp only [tensorHom_comp_tensorHom, Category.id_comp]
+    rw [fac]
+    simp only [Category.assoc]
+    rw [ associator_naturality_assoc, tensorHom_comp_tensorHom, mul]
+    simp only [← id_tensorHom, tensorHom_comp_tensorHom, Category.comp_id,
+      Category.id_comp, tensorHom_id]
+  · simp only [t, Category.assoc, mul]
+    rw [← Category.assoc s, sec, Category.id_comp]
+    exact e.inv_hom_id
+
 /-- Tensor a bimodule section of the multiplication to split the monad. -/
 def rightModuleSeparation (s : A ⟶ A ⊗ A) (hs : IsBimoduleComultiplication s)
     (split : s ≫ μ[A] = 𝟙 A) : MonadSeparation (rightModuleMonad A) where
@@ -40,6 +75,17 @@ def rightModuleSeparation (s : A ⟶ A ⊗ A) (hs : IsBimoduleComultiplication s
       ((X ⊗ A) ◁ s ≫ (α_ (X ⊗ A) A A).inv) ≫ ((α_ X A A).hom ≫ X ◁ μ[A]) ▷ A
     rw [Category.assoc, ← whiskerLeft_comp_assoc, hs.1]
     monoidal
+
+/-- The free-module section commutes with left tensoring,
+`i_{X⊗M} = α⁻¹ ∘ (1_X ⊗ i_M)`. -/
+theorem rightModuleSeparation_tensor (s : A ⟶ A ⊗ A) (hs : IsBimoduleComultiplication s)
+    (split : s ≫ μ[A] = 𝟙 A) (X : C) (M : RightModules A) :
+    (rightModuleSeparation s hs split).liftMap (RightModules.tensorModule A X M) =
+      X ◁ (rightModuleSeparation s hs split).liftMap M ≫ (α_ X M.A A).inv := by
+  change ((ρ_ (X ⊗ M.A)).inv ≫ (X ⊗ M.A) ◁ η[A]) ≫
+      ((X ⊗ M.A) ◁ s ≫ (α_ _ _ _).inv) ≫ ((α_ X M.A A).hom ≫ X ◁ M.a) ▷ A =
+    X ◁ (((ρ_ M.A).inv ≫ M.A ◁ η[A]) ≫ (M.A ◁ s ≫ (α_ _ _ _).inv) ≫ M.a ▷ A) ≫ (α_ _ _ _).inv
+  monoidal
 
 /-- The action of a module over a separable algebra has a right-linear section. -/
 theorem RightModules.nonempty_freeRetract (sep : IsSeparableAlgebraObject A) (R : RightModules A) :

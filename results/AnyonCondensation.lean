@@ -6,6 +6,7 @@ public import CatLib.TensorCategory.Condensation.QSystem
 public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.Dimension.LocalModules
 public import CatLib.FusionCategory.LocalModuleRibbon
+public import CatLib.FusionCategory.EtaleExtensions
 public import CatLib.TensorCategory.Condensation.ReverseTensor
 public import CatLib.TensorCategory.Condensation.LocalCenter
 public import CatLib.TensorCategory.Condensation.ExtensionEquivalence
@@ -72,6 +73,7 @@ extension `A → B`. Multiplication by its image recovers the original action. -
 #check LocalModules.ofExtension
 #check LocalModules.extensionEquivalence
 #check LocalModules.fromExtension_connectedEtale
+#check LocalModules.etaleExtensionEquivalence
 
 /-! A normalized Q-system has `Δ = μ†` and `μ ∘ Δ = id_A`.
 Its compatible modules form a dagger category containing all free modules. -/
