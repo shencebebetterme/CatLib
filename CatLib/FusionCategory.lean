@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.LocalModuleFusion
+public import CatLib.TensorCategory.Condensation.ReverseTensor
 public import CatLib.FusionCategory.Center.EquivalentDimensions
 public import CatLib.FusionCategory.Center.FullCenter
 

@@ -5,6 +5,7 @@ public import CatLib.TensorCategory.Condensation.LocalBraiding
 public import CatLib.TensorCategory.Condensation.QSystem
 public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.LocalModuleFusion
+public import CatLib.TensorCategory.Condensation.ReverseTensor
 
 /-! # Condensation by a commutative algebra
 
@@ -29,6 +30,7 @@ category. Connectedness gives `dimₖ End_A(A) = 1`, hence a simple tensor unit.
 #check RightModules.freeTensorIso
 #check RightModules.freeMonoidal
 #check RightModules.fusion
+#check RightModules.negativeFusion
 
 /-! Over an algebraically closed field, `FPdim_C(UM) = FPdim_C(A) FPdim_{C_A}(M)`.
 Summing over the simple modules gives `FPdim(C_A) = FPdim(C) / FPdim(A)`. -/

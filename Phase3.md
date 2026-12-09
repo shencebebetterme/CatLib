@@ -46,7 +46,11 @@ of characteristic zero unless a declaration has weaker hypotheses.
    `FPdim(C_A⁰) · FPdim_C(A)² = FPdim(C)`. Open.
 7. **Center decomposition.** For nondegenerate `C`, construct the braided
    equivalence `C ⊠ (C_A⁰)ʳᵉᵛ ≌ Z(C_A)` using the canonical central functors.
-   Here the reverse changes the braiding in the local factor. Open.
+   DMNO uses the tensor `⊗₋` on all modules, induced by the left action
+   `ρ_N ∘ c_{N,A}⁻¹`. The default tensor `⊗₊` uses `ρ_N ∘ c_{A,N}`.
+   Both give fusion categories, and the two left actions agree on local
+   modules. The braided equivalence remains open.
+   [Negative tensor convention](CatLib/TensorCategory/Condensation/ReverseTensor.lean)
 8. **Lagrangian algebras.** A connected étale algebra is Lagrangian when
    `FPdim(A)² = FPdim(C)`. CatLib proves this is equivalent to
    `FPdim(C_A) = FPdim_C(A)`. For nondegenerate `C`, this is also equivalent to
