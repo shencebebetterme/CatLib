@@ -33,8 +33,13 @@ linear, strong monoidal and braided.
    [Bimodule equivalence](CatLib/TensorCategory/Module/BimoduleEquivalence.lean),
    [regular dual](CatLib/TensorCategory/Module/RegularDual.lean),
    [EGNO, Proposition 7.11.1](https://math.mit.edu/~etingof/egnobookfinal.pdf#page=171).
-3. **Fusion of the dual.** Equip this monoidal category with a fusion structure
-   for an indecomposable semisimple module category. The general theorem is open.
+3. **Fusion of the dual.** The regular dual is fusion over any field, with
+   the given composition tensor and pointwise linear structure. For every
+   nonzero indecomposable semisimple module category over an algebraically
+   closed field, the scalar map `k → End(𝟙_{C*_M})` is an algebra
+   isomorphism. Fusion of the dual in this generality remains open.
+   [Regular dual fusion](CatLib/FusionCategory/RegularDual.lean),
+   [endomorphisms of the unit](CatLib/FusionCategory/DualUnit.lean).
 4. **Morita invariance of dimension.** A categorical Morita equivalence implies
    `FPdim(C) = FPdim(D)`. CatLib proves equality for linear tensor equivalent
    Drinfeld centers via the center square formula. The implication from

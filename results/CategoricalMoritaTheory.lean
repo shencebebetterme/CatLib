@@ -1,6 +1,7 @@
 module
 
-public import CatLib.TensorCategory.Module.RegularDual
+public import CatLib.FusionCategory.RegularDual
+public import CatLib.FusionCategory.DualUnit
 public import CatLib.TensorCategory.Module.RelativeDeligneRegular
 public import CatLib.TensorCategory.Module.ModuleFunctorAdjoints
 public import CatLib.TensorCategory.Module.BimoduleEquivalence
@@ -33,6 +34,12 @@ At `m`, its tensor comparison is `(m ⊗ Y) ⊗ X ≅ m ⊗ (Y ⊗ X)`. -/
 
 #check regularMoritaDualEquivalence
 #check areCategoricallyMoritaEquivalent_refl
+#check regularDualFusion
+
+/-! Indecomposability forces an endomorphism of the identity module functor to act
+by the same scalar on every module, giving `k ≅ End(𝟙_{C*_M})`. -/
+
+#check dualUnitEndEquiv
 
 /-! Evaluation at the regular module gives `Fun_C(C_A,C_B) ≌ {}_A C_B`.
 The comparison `M ⊗_A F(A_A) ≅ F(M)` intertwines the `C`-action. -/

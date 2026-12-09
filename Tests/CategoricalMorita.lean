@@ -60,3 +60,5 @@ end
 #print axioms CatLib.RelativeDeligneTensorProduct.regularSelf
 #print axioms CatLib.areCategoricallyMoritaEquivalent_refl
 #print axioms CatLib.tensorByBimodule.bimoduleEquivalence
+#print axioms CatLib.regularDualFusion
+#print axioms CatLib.dualUnitEndEquiv
