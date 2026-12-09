@@ -72,6 +72,11 @@ of characteristic zero unless a declaration has weaker hypotheses.
    Multiplication of the two embeddings extends to the braided equivalence
    `Cʳᵉᵛ ⊠ C_A⁰ ≌ Z(C_A⁺)` for every model of the Deligne product. The comparison
    sends exterior products to the specified tensor products in the center.
+   For `⊗₋`, the identity on local modules identifies the two quotients by
+   `q₋ ≫ φ = q₊` and reverses the local crossing. This gives the stated
+   equivalence `C ⊠ (C_A⁰)ʳᵉᵛ ≌ Z(C_A⁻)` with the original local modules.
+   [Negative-convention equivalence](CatLib/FusionCategory/Center/NegativeCondensation.lean),
+   [comparison on local modules](CatLib/TensorCategory/Condensation/ReverseLocal.lean),
    [Condensation factorization](CatLib/FusionCategory/Center/Condensation.lean),
    [Braided central induction](CatLib/TensorCategory/Condensation/CentralTensor.lean),
    [full faithfulness](CatLib/FusionCategory/CondensationInduction.lean),
@@ -105,7 +110,10 @@ of characteristic zero unless a declaration has weaker hypotheses.
 10. **Q-systems.** In the normalization `μ μ† = id`, a Q-system gives a
     separable Frobenius algebra. Commutativity and connectedness make it
     connected étale. Compatible modules form a dagger category and include
-    all free modules. [Q-systems](CatLib/TensorCategory/Condensation/QSystem.lean)
+    all free modules. They are precisely the orthogonal summands of free modules,
+    with the canonical inclusion of a compatible module given by `ρ_M†`.
+    [Q-systems](CatLib/TensorCategory/Condensation/QSystem.lean),
+    [orthogonal summands](CatLib/TensorCategory/Condensation/DaggerRetracts.lean).
 
 [Selected declarations](results/AnyonCondensation.lean) · [Standalone client](Tests/Condensation.lean).
 Conventions and sources follow Davydov, Müger, Nikshych and Ostrik,

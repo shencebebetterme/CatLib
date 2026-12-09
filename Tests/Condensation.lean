@@ -125,6 +125,8 @@ end CenterDecomposition
 #print axioms CatLib.CentralCondensation.inductionBraided
 #print axioms CatLib.CentralCondensation.inductionFullyFaithful
 #print axioms CatLib.CentralCondensation.centerFactorization
+#print axioms CatLib.CentralCondensation.negativeCenterFactorization
+#print axioms CatLib.LocalModules.reverseEquivalenceBraided
 #print axioms CatLib.isLagrangianAlgebra_iff_local_units
 
 section Extensions
@@ -207,7 +209,15 @@ example (X : C) : h.daggerModule.FullSubcategory :=
 
 example {M N : h.daggerModule.FullSubcategory} (f : M ⟶ N) :
     (dagger f).hom.f = dagger f.hom.f := rfl
+
+example (M : h.daggerModule.FullSubcategory) : dagger M.obj.a ≫ M.obj.a = 𝟙 M.obj.A :=
+  h.action_coisometry M.property
+
+example (M : h.daggerModule.FullSubcategory) :
+    ∃ (X : C) (p : Retract M.obj ((rightModuleMonad A).free.obj X)), dagger p.i.f = p.r.f :=
+  (h.daggerModule_iff_free_daggerRetract M.obj).mp M.property
 end Dagger
 
 #print axioms CatLib.IsNormalizedQSystem.dagger_linear
 #print axioms CatLib.IsNormalizedQSystem.isFrobenius
+#print axioms CatLib.IsNormalizedQSystem.daggerModule_iff_free_daggerRetract

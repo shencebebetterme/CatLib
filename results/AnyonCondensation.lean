@@ -7,6 +7,8 @@ public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.Dimension.LocalModules
 public import CatLib.FusionCategory.Dimension.LocalGlobal
 public import CatLib.FusionCategory.Center.Condensation
+public import CatLib.FusionCategory.Center.NegativeCondensation
+public import CatLib.TensorCategory.Condensation.DaggerRetracts
 public import CatLib.FusionCategory.LocalModuleRibbon
 public import CatLib.FusionCategory.EtaleExtensions
 public import CatLib.FusionCategory.SequentialCondensation
@@ -99,6 +101,12 @@ every induced object, so `(Ind(C))′ = im(C_A⁰)` in `Z(C_A)`. -/
 #check CentralCondensation.centerFactorization
 #check BraidedTensorFactorization.braidedEquivalence
 
+/-! With `⊗₋` on all modules, the decomposition is `C ⊠ (C_A⁰)ʳᵉᵛ ≌ Z(C_A⁻)`.
+On local modules the canonical tensor comparison intertwines the two quotient maps. -/
+
+#check LocalModules.reverseEquivalenceBraided
+#check CentralCondensation.negativeCenterFactorization
+
 /-! The unit of a commutative algebra in `C_A⁰` defines an ambient algebra
 extension `A → B`. Multiplication by its image recovers the original action. -/
 
@@ -122,3 +130,4 @@ Its compatible modules form a dagger category containing all free modules. -/
 #check IsNormalizedQSystem.connectedEtale
 #check IsNormalizedQSystem.daggerModule
 #check IsNormalizedQSystem.daggerModule_free
+#check IsNormalizedQSystem.daggerModule_iff_free_daggerRetract
