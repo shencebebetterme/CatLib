@@ -15,47 +15,10 @@ Start with one result or a group of results that share a construction or proof. 
 
 For a port, inspect the proof dependencies as well as the statement. Pin the upstream reference and preserve the applicable license and attribution when adapting code. For tables or generated coefficients, identify the versioned data and its label order. Use the repository's pinned toolchain and dependencies. Explain any proposed dependency change separately. See the [upstream comparison](docs/upstream-coverage.md) and an [attributed proof adapted to CatLib](CatLib/Models/TambaraYamagami/Pentagon.lean).
 
-## 2. Put the mathematics where it will be used
+## 2. Reserve CatLib for mathematics with independent use
 
-- **Shared results** belong under `CatLib/` by concept and dependency. Look for an existing Mathlib abstraction first. Put a general lemma in the lowest layer that can state and prove it. Give a specialized theorem its own name when its formulation matters to users.
-- **Models** belong under `CatLib/Models/`. Expose the construction, its defining equations, and the identifications needed to use it. Classification proofs may import models. Keep classification out of a model's entire import chain so that higher-rank constructions can reuse the model independently.
-- **Source presentations** belong under `books/` and `papers/`. Preserve numbering, local notation, and the author's order of argument. Use a reference, a corollary, or a sequence of named proof steps as the passage requires. If a different proof establishes the conclusion, say which parts of the author's argument are formalized. A library-only port can cite its upstream declaration without creating a new reader.
-- **Imports and compatibility** are part of the interface. Export a new public module from the appropriate subject entry point, and connect a new reader to its index. Keep dependencies pointing from readers to CatLib to Mathlib. When moving an existing result, preserve its public name and import path where practical, or migrate callers and document the change. See the [library entry points](README.md#use-a-mathematical-result), [book index](books.lean) and [paper index](papers.lean).
+Start a book or paper formalization in `books/` or `papers/`, following the author's notation, numbering, and argument. Move a result into `CatLib/` when you can state what another development could use it for, in mathematical terms independent of that source. Put the canonical declaration in the relevant subject module and have the reader import and specialize it.
 
-## 3. Translate conventions and prove the connection
-
-Use CatLib's existing classes when they supply exactly the hypotheses. Keep weaker results general. Pass a pivot, ribbon, basis, or equivalence explicitly when the result constructs or compares choices. Document the public statement's parameters and conventions. Split a substantial proof at the mathematical steps a reader will want to cite.
-
-If two presentations differ, prove the translation. A label permutation should identify all relevant coefficients. A change of basis should account for the gauge. A comparison of modular data should specify the normalization of S, the dual-label convention and the direction of the twist. Claim a categorical equivalence only with a functor, an equivalence, and the required structure-preservation proofs.
-
-For example, the level-two affine rule and the Ising model have matching S entries after relabeling. Their spin twists differ. CatLib records both facts so a downstream user can tell exactly which data transfer. [S-matrix comparison](CatLib/Modular/SlTwo/LevelTwo.lean) · [Twist comparison](CatLib/Modular/SlTwo/LowLevels.lean)
-
-## 4. Validate the public result
-
-Build the changed module first, then all three targets from the repository root. For example, for a change to the affine fusion table, run
-
-```sh
-lake build CatLib.Modular.SlTwo.Table
-lake build CatLib books papers
-```
-
-Compile a small client using the intended public import. Apply the theorem or construct its output with the advertised assumptions. For hierarchy changes, check inference, competing local choices and definitional equality along shared inheritance paths. For model comparisons, check the actual labels and normalizations. The clients under `Tests/` run separately from the library build. Run the ones relevant to the change, for example
-
-```sh
-lake env lean Tests/UpstreamIntegration.lean
-lake env lean Tests/UpstreamCoverage.lean
-lake env lean Tests/CategoryHierarchy/Basic.lean
-```
-
-Check the transitive axioms of principal new proofs with `#print axioms` or the existing `Lean.collectAxioms` client. The [integration client](Tests/UpstreamIntegration.lean) checks its listed results against `propext`, `Classical.choice` and `Quot.sound`. A proof with `sorryAx` is unfinished. Disclose any additional mathematical axiom or reliance on native computation, including dependencies inherited from upstream. Keep finite certificates and their inputs reproducible.
-
-## 5. Hand the change to a reviewer
-
-Keep the commit focused on one mathematical contribution and its readers, clients and documentation. Include the following in the pull request or commit description.
-
-- The source locator and the corresponding public Lean declarations.
-- The existing results reused, the new result proved, and any stronger hypotheses or remaining gaps.
-- The reusable import path, the reader entry when applicable, and any changes to existing callers.
-- The validation commands run, their outcomes, and any proof dependencies worth inspecting.
-
-Before merging, follow one result in both directions. Start with the source citation or numbered reader entry and trace it to the Lean proof. Then start from the subject import alone and use the result in a downstream statement.
+- **A general argument can come from a special case.** In a proof about rank-two subrings, the determinant argument shows that an integer matrix of any odd size satisfying $A^2 = I + nA$ with $n$ natural must have $n=0$. State that lemma once so it applies in every odd rank. [Odd-rank obstruction](CatLib/FusionRing/RankTwo/OddRank.lean)
+- **A fixed rank can itself be a natural hypothesis.** The classification of the possible Grothendieck rings of *every* complex rank-two fusion category is a reusable theorem. The pointed and Fibonacci models are also useful inputs to other constructions. Keep their definitions and properties importable independently of the classification proof. [Rank-two classification](CatLib/Classification/RankTwo/MainTheorem.lean) · [Rank-two realizations](CatLib/Models/RankTwo/Realizations.lean)
+- **A step needed only for one source belongs with its proof.** Keep a paper's candidate enumeration, elimination of particular rows, and assembly of numbered conclusions in `papers/`. Likewise, keep a book's worked examples and one-off specializations in `books/`. If a case calculation reveals a criterion that applies beyond that calculation, extract the criterion into `CatLib/` and leave its application in the reader. [Rank-four candidate search](papers/Rank4/FixedInvolutionSearch.lean) · [Rank-four reader](papers/RankFour.lean)
