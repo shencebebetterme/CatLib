@@ -326,6 +326,22 @@ end CanonicalAlgebra
 #print axioms CatLib.FrobeniusPairing.separable_of_drinfeldTrace
 #print axioms CatLib.FusionCenter.canonicalAlgebra_lagrangian
 
+section TransportedAlgebra
+variable {k : Type*} [Field k] [IsAlgClosed k] {B V : Type*} [Category* B] [Category* V]
+  [FusionCategory k B] [FusionCategory k V]
+  (E : LinearBraidedEquivalence k (Center B) (Center V))
+
+example (b : B) : ((FusionCenter.transportedAlgebraModules E).functor.obj b).A =
+    E.equiv.functor.obj ((FusionCategory.centralInduction k B).obj b) := rfl
+
+example [CharZero k] (h : HaveEquivalentCenters k B V) :
+    letI := FusionCategory.center k V
+    ∃ A : Mon (Center V), IsLagrangianAlgebra k A.X ∧ ∃ e : B ≌ RightModules A.X, e.functor.Linear k :=
+  h.exists_lagrangian_modules
+end TransportedAlgebra
+
+#print axioms CatLib.HaveEquivalentCenters.exists_lagrangian_modules
+
 section Separability
 variable {k : Type*} [Field k] {V : Type*} [Category* V] [FusionCategory k V]
   {A B : Mon V} (e : ModuleEquivalence V (RightModules A.X) (RightModules B.X))

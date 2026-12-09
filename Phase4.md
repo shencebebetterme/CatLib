@@ -144,9 +144,13 @@ linear, strong monoidal and braided.
    right module corresponds to the simple unit of `B`. The nonzero global
    dimension of `B` gives a nonzero Drinfeld trace on `L`, so its
    Frobenius pairing yields a bimodule section of multiplication. Finally
-   `FPdim(L)² = FPdim(Z(B))`.
+   `FPdim(L)² = FPdim(Z(B))`. Any braided center equivalence
+   `E : Z(B) ≃ Z(C)` transports this Lagrangian algebra to `Z(C)`, and
+   its category of right modules is linearly equivalent to `B` by
+   `V ↦ E(I_B(V))`.
    Recovering a Morita witness from an arbitrary braided equivalence remains open.
    [Canonical Lagrangian algebra](CatLib/FusionCategory/Center/CanonicalLagrangian.lean),
+   [transport across centers](CatLib/FusionCategory/Center/LagrangianTransport.lean),
    [separability criterion](CatLib/FusionCategory/FrobeniusSeparability.lean),
    [reconstruction](CatLib/FusionCategory/Center/CanonicalAlgebra.lean),
    [Morita invariance of the center](CatLib/FusionCategory/Center/Morita.lean),
