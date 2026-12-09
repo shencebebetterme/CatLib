@@ -57,7 +57,11 @@ linear, strong monoidal and braided.
    indecomposable `C_A` with separable `A`, CatLib proves
    `FPdim(Fun_C(C_A,C_A)) = FPdim(C)` directly. Evaluation on the regular
    module and its left adjoint, free bimodule induction, both scale object
-   dimensions by `FPdim(A)`. The implication from general Morita data is open.
+   dimensions by `FPdim(A)`. For a Morita comparison over any nonzero
+   indecomposable semisimple `C_A`, the same argument proves
+   `FPdim(C) = FPdim(D)` directly, including in positive characteristic.
+   Transport from an arbitrary Morita witness remains open.
+   [Morita dimension comparison](CatLib/FusionCategory/Dimension/Morita.lean),
    [Dual dimensions](CatLib/FusionCategory/Dimension/AlgebraModuleDual.lean),
    [center dimensions](CatLib/FusionCategory/Center/EquivalentDimensions.lean).
 5. **Relative Deligne product.** Construct `M ⊠_D N` representing balanced

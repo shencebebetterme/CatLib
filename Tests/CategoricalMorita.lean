@@ -205,3 +205,17 @@ end ReconstructedProduct
 #print axioms CatLib.ModuleFunctor.linearOfAction
 #print axioms CatLib.RelativeDeligneTensorProduct.ofRightEquivalence
 #print axioms CatLib.RelativeDeligneTensorProduct.exists_of_finiteSemisimple
+
+
+section MoritaDimension
+variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Category* D]
+  [FusionCategory k C] [FusionCategory k D] {A : Mon C} [Nonempty (SimpleClass (RightModules A.X))]
+  (e : MoritaDualEquivalence (C := C) (D := D) k (RightModules A.X))
+  (irr : IsIndecomposableSemisimpleAction (C := C) (M := RightModules A.X))
+  (ss : ∀ m : RightModules A.X, IsFiniteSemisimple m)
+
+example : fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) k :=
+  e.globalFPDim_of_algebraModules ss irr
+end MoritaDimension
+
+#print axioms CatLib.MoritaDualEquivalence.globalFPDim_of_algebraModules

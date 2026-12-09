@@ -1,7 +1,7 @@
 module
 
 public import CatLib.FusionCategory.RegularDual
-public import CatLib.FusionCategory.Dimension.AlgebraModuleDual
+public import CatLib.FusionCategory.Dimension.Morita
 public import CatLib.TensorCategory.BraidedAutoequivalence
 public import CatLib.FusionCategory.RelativeDeligne
 public import CatLib.TensorCategory.Module.DualRigidity
@@ -70,6 +70,9 @@ is multifusion. Over an algebraically closed field it is fusion whenever
 
 #check DualModuleCategory.fpDim_evaluation
 #check DualModuleCategory.globalFPDim_algebraModuleDual
+/-! A Morita comparison over a nonzero indecomposable semisimple `C_A`
+implies `FPdim(C) = FPdim(D)` over an algebraically closed field. -/
+#check MoritaDualEquivalence.globalFPDim_of_algebraModules
 
 /-! Evaluation at the regular module gives `Fun_C(C_A,C_B) ≌ {}_A C_B`.
 The comparison `M ⊗_A F(A_A) ≅ F(M)` intertwines the `C`-action. -/
