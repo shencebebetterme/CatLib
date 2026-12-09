@@ -4,6 +4,7 @@ public import CatLib.FusionCategory.RegularDual
 public import CatLib.FusionCategory.DualUnit
 public import CatLib.TensorCategory.Module.RelativeDeligneRegular
 public import CatLib.TensorCategory.Module.DualRigidity
+public import CatLib.TensorCategory.Module.RegularDoubleDual
 public import CatLib.TensorCategory.Module.BimoduleEquivalence
 public import CatLib.FusionCategory.Center.EquivalentDimensions
 public import CatLib.FusionCategory.Center.FullCenter
@@ -42,6 +43,14 @@ counit supply its coevaluation and evaluation. -/
 
 #check ModuleAdjunction.exactPairing
 #check dualModuleCategoryRigid
+
+/-! The dual acts by evaluation. In the double dual, `X` acts by `m ↦ X ⊙ m`.
+This gives a linear strong monoidal comparison, which is an equivalence for
+the regular action over any field. -/
+
+#check DualModuleCategory.evaluationAction
+#check DualModuleCategory.doubleDualAction
+#check DualModuleCategory.regularDoubleDualIsEquivalence
 
 /-! Indecomposability forces an endomorphism of the identity module functor to act
 by the same scalar on every module, giving `k ≅ End(𝟙_{C*_M})`. -/

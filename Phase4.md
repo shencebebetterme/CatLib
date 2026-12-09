@@ -61,8 +61,13 @@ linear, strong monoidal and braided.
    `M` admitting an inverse `N` with `M ⊠_D N ≃ C` and `N ⊠_C M ≃ D` as
    bimodule categories. Phase 2 proves the internal-algebra analogue; the
    category-level construction remains open.
-7. **Double duality.** The action on `M` induces a tensor equivalence
-   `C ≃ (C*_M)*_M`, with the action and tensor orders matched. Open in general.
+7. **Double duality.** The dual acts on `M` by `F ⊙ m = F(m)`. The canonical
+   linear strong monoidal functor `C → (C*_M)*_M` sends `X` to `X ⊙ (−)`.
+   Its lineator at `F` is the inverse of the lineator of `F`. For the regular
+   module category this functor is an equivalence over any field. The general
+   equivalence for nonzero indecomposable finite semisimple `M` remains open.
+   [Double-dual comparison](CatLib/TensorCategory/Module/DoubleDualAction.lean),
+   [regular double duality](CatLib/TensorCategory/Module/RegularDoubleDual.lean).
 8. **Full center.** The equalizer of the two transposed actions on central
    induction represents maps into `A` commuting with the half-braiding. Its
    multiplication is commutative in `Z(C)`. Equivalent module categories

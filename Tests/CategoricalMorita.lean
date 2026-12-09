@@ -32,6 +32,20 @@ end
 #print axioms CatLib.dualModuleCategoryRigid
 
 section
+variable [RigidCategory C] (k : Type*) [Field k] [Abelian M] [Linear k M]
+  [∀ X : C, (actionLeft M X).Linear k]
+
+example (F : DualModuleCategory C M k) (m : M) : F ⊙ₗ m = F.unmop.obj.toFunctor.obj m := rfl
+
+example (X Y : C) (m : M) :
+    (Functor.LaxMonoidal.μ (DualModuleCategory.doubleDualAction k C M) X Y).unmop.hom.hom.app m =
+      (αₗ X Y m).inv := rfl
+end
+
+#print axioms CatLib.DualModuleCategory.doubleDualAction
+#print axioms CatLib.DualModuleCategory.regularDoubleDualIsEquivalence
+
+section
 variable {D : Type*} [Category* D] (k : Type*) [Field k] [IsAlgClosed k] [FusionCategory k D]
   (A : D) [MonObj A]
 
