@@ -1,6 +1,6 @@
 module
 
-public import CatLib.TensorCategory.Module.RegularModuleFunctors
+public import CatLib.TensorCategory.Module.RegularDual
 public import CatLib.TensorCategory.Module.RelativeDeligneRegular
 public import CatLib.TensorCategory.Module.ModuleFunctorAdjoints
 public import CatLib.TensorCategory.Module.AlgebraMorita
@@ -27,6 +27,12 @@ open CatLib
 
 #check ModuleFunctor.regularEquivalence
 #check ModuleFunctor.regularComparison
+
+/-! Right translation identifies the regular dual with the reverse tensor category.
+At `m`, its tensor comparison is `(m ⊗ Y) ⊗ X ≅ m ⊗ (Y ⊗ X)`. -/
+
+#check regularMoritaDualEquivalence
+#check areCategoricallyMoritaEquivalent_refl
 
 /-! For internal algebras, inverse bimodules implement an equivalence
 `C_A ≌ C_B` by relative tensor product. -/

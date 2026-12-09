@@ -23,7 +23,10 @@ linear, strong monoidal and braided.
    `Fun_C(C,M) ≌ M` for every left action. [Module functors](results/CategoricalMoritaTheory.lean)
 2. **Dual category.** `DualModuleCategory C M k` has the right-exact linear
    module endofunctors as objects, with tensor `F ⊗ G = F ∘ G`.
-   [Dual category](CatLib/TensorCategory/Module/ModuleFunctors.lean)
+   For the regular module, `X ↦ (− ⊗ X)` is a linear strong monoidal
+   equivalence from the reverse tensor category to the dual. This proves
+   categorical Morita reflexivity over any field.
+   [Regular dual](CatLib/TensorCategory/Module/RegularDual.lean)
 3. **Fusion of the dual.** Equip this monoidal category with a fusion structure
    for an indecomposable semisimple module category. The general theorem is open.
 4. **Morita invariance of dimension.** A categorical Morita equivalence implies

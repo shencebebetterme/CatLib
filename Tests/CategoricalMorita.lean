@@ -23,6 +23,15 @@ variable {D : Type*} [Category* D] (k : Type*) [Field k] [IsAlgClosed k] [Fusion
 
 example : IsCommMonObj (FullCenter.ofFusion k A).obj := inferInstance
 
+example (X m : D) :
+    (((regularMoritaDualEquivalence k D).equiv.functor.obj
+      (MonoidalOpposite.mop X)).unmop.obj.toFunctor.obj m) = m ⊗ X := rfl
+
+example (X Y m : D) :
+    (Functor.LaxMonoidal.μ (regularMoritaDualEquivalence k D).equiv.functor
+      (MonoidalOpposite.mop X) (MonoidalOpposite.mop Y)).unmop.hom.hom.app m =
+        (α_ m Y X).hom := rfl
+
 example (X Y : D) :
     (RelativeDeligneTensorProduct.regularSelf k D).tensor.obj.toFunctor.obj (X,Y) = X ⊗ Y := rfl
 
@@ -41,3 +50,4 @@ end
 #print axioms CatLib.FusionCenter.globalFPDim_of_center_equivalence
 #print axioms CatLib.RelativeDeligneTensorProduct.regularRight
 #print axioms CatLib.RelativeDeligneTensorProduct.regularSelf
+#print axioms CatLib.areCategoricallyMoritaEquivalent_refl
