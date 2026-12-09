@@ -1,4 +1,4 @@
-import CatLib.FusionCategory.Dimension.Deligne
+import CatLib.FusionCategory.DeligneProduct
 
 open CategoryTheory CatLib
 universe u
@@ -17,3 +17,20 @@ example : fusionGlobalFPDim (C := P) k = fusionGlobalFPDim (C := C) k * fusionGl
 
 #print axioms CatLib.RightExactBilinearFunctor.fpDim_obj
 #print axioms CatLib.DeligneTensorProduct.globalFPDim
+
+open CatLib.DeligneTensorProduct CategoryTheory.MonoidalCategory
+noncomputable section
+attribute [local instance] fusionProductCategory
+
+example (X X' : C) (Y Y' : D) :
+    (ofFusion k C D).tensor.obj.obj (X,Y) ⊗ (ofFusion k C D).tensor.obj.obj (X',Y') ≅
+      (ofFusion k C D).tensor.obj.obj (X ⊗ X', Y ⊗ Y') :=
+  Functor.Monoidal.μIso _ _ _
+
+example : fusionGlobalFPDim (C := FusionProduct k C D) k =
+    fusionGlobalFPDim (C := C) k * fusionGlobalFPDim (C := D) k :=
+  fusionProduct_globalFPDim k C D
+
+#print axioms CatLib.DeligneTensorProduct.ofFusion
+#print axioms CatLib.DeligneTensorProduct.fusionProduct_objFPDim
+#print axioms CatLib.DeligneTensorProduct.fusionProduct_globalFPDim

@@ -5,7 +5,7 @@ public import CatLib.Analysis.SphericalLaplacian
 
 -- Categories and functors
 public import CatLib.CategoryTheory.Semisimple.Deligne
-public import CatLib.FusionCategory.Dimension.Deligne
+public import CatLib.FusionCategory.DeligneProduct
 public import CatLib.CategoryTheory.Abelian.Filtrations
 public import CatLib.CategoryTheory.Abelian.QuasiFrobeniusDimension
 public import CatLib.CategoryTheory.CoherentFamily

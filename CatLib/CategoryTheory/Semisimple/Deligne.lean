@@ -40,24 +40,34 @@ def multiplicityTensorRepIso (i : I) (j : J) :
   T.mapIso ((SimpleClass.multiplicitiesRepIso c sc i).prod
     (SimpleClass.multiplicitiesRepIso d sd j)) ≪≫ GradedVec.exteriorLineIso i j
 
-/-- The product of finite split semisimple linear abelian categories exists.
-The two numberings specify the grading of the output and impose no tensor structure. -/
-def ofSplitSemisimple : DeligneTensorProduct.{u,u+1} k C D (GradedVec k (I × J)) := by
+/-- Pure pairs embed fully faithfully as their graded multiplicity spaces. -/
+def fullyFaithfulMultiplicityTensor : (multiplicityTensor (k := k) c d).FullyFaithful := by
   let F := SimpleClass.gradedEquivalence c sc hc
   let G := SimpleClass.gradedEquivalence d sd hd
-  let (X : C) : Projective X := (F.map_projective_iff X).mp inferInstance
-  let (Y : D) : Projective Y := (G.map_projective_iff Y).mp inferInstance
-  let L := multiplicityTensor (k := k) c d
-  apply ofSemisimpleGenerators k L ((LinearTensorProduct.fullyFaithfulMap k
+  exact (LinearTensorProduct.fullyFaithfulMap k
     (SimpleClass.multiplicities c) (SimpleClass.multiplicities d)
-    F.fullyFaithfulFunctor G.fullyFaithfulFunctor).comp GradedVec.fullyFaithfulExteriorEmbedding)
-  intro Z
+    F.fullyFaithfulFunctor G.fullyFaithfulFunctor).comp GradedVec.fullyFaithfulExteriorEmbedding
+
+include sc sd in
+/-- Finite sums of pure pairs generate the category graded by pairs of simple labels. -/
+theorem multiplicityTensor_generates (Z : GradedVec k (I × J)) :
+    ∃ (n : ℕ) (s : Fin n → LinearTensorProduct k C D),
+      Nonempty ((⨁ fun i => (multiplicityTensor c d).obj (s i)) ≅ Z) := by
+  let L := multiplicityTensor (k := k) c d
   let := Fintype.ofFinite (GradedVec.BasisIndex k Z)
   let b := (Fintype.equivFin (GradedVec.BasisIndex k Z)).symm
   let v (i : Fin _) : LinearTensorProduct k C D := ⟨(c (b i).1.1).rep, (d (b i).1.2).rep⟩
   exact ⟨_, v, ⟨biproduct.mapIso (f := fun i => L.obj (v i))
     (fun i => multiplicityTensorRepIso c d sc sd (b i).1.1 (b i).1.2) ≪≫
       (GradedVec.homogeneousBasisIso k Z b).symm⟩⟩
+
+/-- The product of finite split semisimple linear abelian categories exists.
+The two numberings specify the grading of the output and impose no tensor structure. -/
+def ofSplitSemisimple : DeligneTensorProduct.{u,u+1} k C D (GradedVec k (I × J)) := by
+  let (X : C) : Projective X := ((SimpleClass.gradedEquivalence c sc hc).map_projective_iff X).mp inferInstance
+  let (Y : D) : Projective Y := ((SimpleClass.gradedEquivalence d sd hd).map_projective_iff Y).mp inferInstance
+  exact ofSemisimpleGenerators k (multiplicityTensor c d) (fullyFaithfulMultiplicityTensor c d sc sd hc hd)
+    (multiplicityTensor_generates c d sc sd)
 
 /-- The constructed exterior bifunctor has the specified action on elementary pairs. -/
 def ofSplitSemisimpleTensorIso :

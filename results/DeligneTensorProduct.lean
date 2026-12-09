@@ -1,6 +1,6 @@
 module
 
-public import CatLib.FusionCategory.Dimension.Deligne
+public import CatLib.FusionCategory.DeligneProduct
 
 /-! # Deligne products of split semisimple categories -/
 
@@ -31,3 +31,13 @@ public import CatLib.FusionCategory.Dimension.Deligne
 
 -- Summing over the simple pairs gives the global dimension of a fusion Deligne product.
 #check CatLib.DeligneTensorProduct.globalFPDim
+
+-- For any two fusion categories, finite sums of pure pairs give a fusion model.
+-- Its exterior functor is strong monoidal for the componentwise tensor product.
+#check CatLib.DeligneTensorProduct.fusionProductCategory
+#check CatLib.DeligneTensorProduct.ofFusion
+#check CatLib.DeligneTensorProduct.ofFusionExteriorIso
+
+-- Object and global FP dimensions multiply in this model.
+#check CatLib.DeligneTensorProduct.fusionProduct_objFPDim
+#check CatLib.DeligneTensorProduct.fusionProduct_globalFPDim
