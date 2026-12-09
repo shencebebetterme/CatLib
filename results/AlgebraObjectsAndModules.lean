@@ -3,6 +3,7 @@ module
 public import CatLib.TensorCategory.Module.ModuleSemisimplicity
 public import CatLib.TensorCategory.Module.AlgebraMorita
 public import CatLib.TensorCategory.Module.Reconstruction
+public import CatLib.TensorCategory.Module.FusionInternalHom
 public import CatLib.FusionCategory.Dimension.ModuleCategory
 
 /-! # Algebra objects and module categories -/
@@ -37,8 +38,18 @@ open CategoryTheory CatLib
 
 -- The internal Hom represents maps from an acting object applied to the source.
 #check ModuleInternalHom
+-- For the regular action, the internal Hom is the target tensored with the right dual of the source.
+#check ModuleInternalHom.regular
+-- In a multifusion category the internal Hom is a biproduct with explicit simple multiplicities.
+#check ModuleInternalHom.fusionWitness
+-- Identify any other representing object with this biproduct.
+#check ModuleInternalHom.isoFusionObject
+-- In the split case the multiplicities are the dimensions of the action Hom spaces.
+#check ModuleInternalHom.fusionWitnessOfSplit
 -- Composition on the internal Hom from an object to itself gives an algebra.
 #check ModuleInternalHom.endAlgebra
+-- This internal End algebra has the computed biproduct as its carrier.
+#check ModuleInternalHom.fusionEnd
 -- Internal Hom out of a separator reconstructs a semisimple category as a module category.
 #check ModuleInternalHom.reconstructionModuleEquivalence
 -- A finite semisimple module category admits an algebra presentation.

@@ -32,7 +32,8 @@ private abbrev Index (Y : C) := (b : SimpleClass D) × Fin (Module.finrank k (F.
 private abbrev family (Y : C) (i : Index k F Y) := i.1.rep
 
 /-- The value of the right adjoint, as a finite sum of simple objects. -/
-private abbrev obj (Y : C) : D := ⨁ (family k F Y)
+private abbrev obj (Y : C) : D :=
+  SimpleClass.biproduct (fun b : SimpleClass D => Module.finrank k (F.obj b.rep ⟶ Y))
 
 private def basis (Y : C) (b : SimpleClass D) := Module.finBasis k (F.obj b.rep ⟶ Y)
 

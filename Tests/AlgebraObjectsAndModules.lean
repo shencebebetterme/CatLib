@@ -21,6 +21,14 @@ example : (ModuleInternalHom.homModule e h).A = H := rfl
 example : (ModuleInternalHom.homModule e h).a = ModuleInternalHom.composition h e h := rfl
 end InternalEnd
 
+section RegularAction
+variable {C : Type*} [Category* C] [MonoidalCategory C] (m n : C) [HasRightDual m]
+
+-- For the regular action the closed formula already gives the universal bijection.
+example (X : C) : (X ⟶ n ⊗ mᘁ) ≃ (X ⊗ m ⟶ n) :=
+  (ModuleInternalHom.regular m n).homEquiv
+end RegularAction
+
 section Fusion
 variable (k : Type*) [Field k] {C : Type*} [Category* C] [FusionCategory k C]
 
@@ -39,7 +47,42 @@ example {A : C} [MonObj A] (sep : IsSeparableAlgebraObject A) (M : RightModules 
 
 example [BraidedCategory C] : IsConnectedEtaleAlgebraObject k (𝟙_ C) :=
   isConnectedEtale_tensorUnit k (IsTensorCategory.unit_scalars (k := k))
+
+-- In [𝟙,S] the simple S occurs once, even over a field where End(S) can be larger than k.
+example (s : SimpleClass C) : ModuleInternalHom.simpleMultiplicity k (𝟙_ C) s.rep s = 1 := by
+  have : Nontrivial (s.rep ⟶ s.rep) := ⟨𝟙 _, 0, id_nonzero _⟩
+  change Module.finrank k (s.rep ⊗ 𝟙_ C ⟶ s.rep) / Module.finrank k (s.rep ⟶ s.rep) = 1
+  rw [(Linear.homCongr k (ρ_ s.rep) (Iso.refl s.rep)).finrank_eq, Nat.div_self Module.finrank_pos]
 end Fusion
+
+noncomputable section FusionInternalHom
+variable (k : Type*) [Field k] {C : Type*} [Category* C] [FusionCategory k C]
+  {M : Type*} [Category* M] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
+  [LinearModuleCategory C M k] (m n : M)
+open scoped MonoidalLeftAction
+
+-- The witness works without choosing a representing object or enumerating the simples.
+example (X : C) : (X ⟶ ModuleInternalHom.fusionObject (C := C) k m n) ≃ (X ⊙ₗ m ⟶ n) :=
+  (ModuleInternalHom.fusionWitness (C := C) k m n).homEquiv
+
+example {H : C} (h : ModuleInternalHom C m n H) :
+    H ≅ ModuleInternalHom.fusionObject (C := C) k m n := ModuleInternalHom.isoFusionObject k h
+
+example : (ModuleInternalHom.fusionEnd (C := C) k m).X =
+    ModuleInternalHom.fusionObject (C := C) k m m := rfl
+
+attribute [local instance] FiniteAbelianCategory.finite_simples
+-- Vanishing on all simples gives an empty biproduct as witness.
+example (vanish : ∀ s : SimpleClass C, Module.finrank k (s.rep ⊙ₗ m ⟶ n) = 0) :
+    ModuleInternalHom C m n (SimpleClass.biproduct fun _ : SimpleClass C => 0) :=
+  ModuleInternalHom.ofSimpleMultiplicities k m n _ (fun s => by simp [vanish s])
+
+-- Over an algebraically closed field a Hom dimension indexes the repeated copies.
+example [IsAlgClosed k] :
+    ModuleInternalHom C m n (SimpleClass.biproduct fun s : SimpleClass C =>
+      Module.finrank k (s.rep ⊙ₗ m ⟶ n)) :=
+  ModuleInternalHom.fusionWitnessOfSplit k (split_of_isAlgClosed C k) m n
+end FusionInternalHom
 
 section SemisimpleAction
 universe v u u'
@@ -66,6 +109,12 @@ end SemisimpleAction
 #print axioms MonadSeparation.freeRetract
 #print axioms RightModules.semisimple
 #print axioms ModuleInternalHom.endAlgebra
+#print axioms ModuleInternalHom.regular
+#print axioms ModuleInternalHom.simpleMultiplicity_mul_end_finrank
+#print axioms ModuleInternalHom.fusionWitness
+#print axioms ModuleInternalHom.fusionWitnessOfSplit
+#print axioms ModuleInternalHom.isoFusionObject
+#print axioms ModuleInternalHom.fusionEnd
 #print axioms ModuleInternalHom.reconstructionModuleEquivalence
 #print axioms ModuleInternalHom.exists_moduleEquivalence
 #print axioms rightModulesEquivalenceOfBimodules

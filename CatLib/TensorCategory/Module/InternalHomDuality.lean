@@ -16,6 +16,11 @@ set_option backward.isDefEq.respectTransparency false
 variable {C M : Type*} [Category* C] [MonoidalCategory C] [Category* M] [MonoidalLeftAction C M]
 variable {m n : M} {H : C} (h : ModuleInternalHom C m n H) (X Y : C) [ExactPairing X Y]
 
+/-- For the regular left action, tensoring the target with the right dual of the
+source represents the internal Hom. This only requires the source to have a right dual. -/
+def regular (m n : C) [HasRightDual m] : ModuleInternalHom C m n (n ⊗ mᘁ) :=
+  (tensorRightAdjunction m (mᘁ)).representableBy n
+
 /-- Acting on the target tensors its internal Hom on the left, as a
 representing object of the presheaf (7.25). -/
 def actTarget : ModuleInternalHom C m (X ⊙ₗ n) (X ⊗ H) where

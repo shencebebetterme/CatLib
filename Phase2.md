@@ -23,6 +23,12 @@ entry points for all nine rows. Several statements hold more generally.
 - [Semisimplicity](CatLib/TensorCategory/Module/ModuleSemisimplicity.lean) works over
   any field for a fusion category. The proof also applies to additive right-exact
   separable monads on finite semisimple abelian categories.
+- For a linear module category over a multifusion category, the explicit internal Hom is
+  \(\bigoplus_s s^{\oplus r_s}\), with \(s\) running over the simple classes of the
+  acting category and \(r_s=\dim_k\operatorname{Hom}(s\triangleright m,n)/\dim_k\operatorname{End}(s)\).
+  The quotient is exact, and its denominator is one in a split category. Taking \(n=m\)
+  gives the carrier of the internal End algebra with multiplication by composition.
+  [Internal Hom computation](CatLib/TensorCategory/Module/FusionInternalHom.lean)
 - [Reconstruction](CatLib/TensorCategory/Module/Reconstruction.lean) works for
   decomposable finite semisimple module categories as well. The internal Hom
   out of a separator is the underlying functor of the module equivalence.

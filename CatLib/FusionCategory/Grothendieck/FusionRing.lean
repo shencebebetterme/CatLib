@@ -1,8 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Grothendieck.FusionRules
-public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
-public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import CatLib.CategoryTheory.Semisimple.Multiplicity
 
 /-! # Multiplication of fusion matrices -/
 
@@ -18,26 +17,6 @@ universe u v w
 variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Abelian C] [Linear k C]
 
 attribute [local instance] Abelian.hasFiniteBiproducts
-
-/-- Projection onto each summand identifies morphisms from `Z` into a finite
-biproduct with families of morphisms from `Z` into the individual `V i`. -/
-def homBiproductLinearEquiv {n : ℕ} (Z : C) (V : Fin n → C) :
-    (Z ⟶ ⨁ V) ≃ₗ[k] ((i : Fin n) → Z ⟶ V i) where
-  toFun f i := f ≫ biproduct.π V i
-  invFun f := biproduct.lift f
-  left_inv f := by ext i; simp
-  right_inv f := by funext i; simp
-  map_add' f g := by funext i; simp
-  map_smul' r f := by funext i; simp
-
-/-- If `e` decomposes `A` as a biproduct of `V`, additivity of `F` decomposes
-its image. Taking Hom out of `Z` and counting dimensions therefore adds the summand dimensions. -/
-theorem hom_finrank_map_of_decomposition [LocallyFinite k C] {A : C} {n : ℕ}
-    {V : Fin n → C} (e : A ≅ ⨁ V) (F : C ⥤ C) [F.Additive] (Z : C) :
-    Module.finrank k (Z ⟶ F.obj A) = ∑ i, Module.finrank k (Z ⟶ F.obj (V i)) := by
-  let e' := F.mapIso e ≪≫ F.mapBiproduct V
-  exact ((Linear.homCongr k (Iso.refl Z) e').trans
-    (homBiproductLinearEquiv k Z (F.obj ∘ V))).finrank_eq.trans (Module.finrank_pi_fintype k)
 
 variable [IsAlgClosed k] [MonoidalCategory C] [RigidCategory C] [MonoidalPreadditive C]
 variable [Fintype (SimpleClass C)]

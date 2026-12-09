@@ -24,10 +24,7 @@ include k in
 /-- One may choose the summands of a semisimple decomposition among the fixed representatives. -/
 theorem exists_rep_decomposition (X : C) :
     ∃ (n : ℕ) (v : Fin n → SimpleClass C), Nonempty (X ≅ ⨁ fun j => (v j).rep) := by
-  obtain ⟨n, V, hV, ⟨e⟩⟩ := IsMultifusionCategory.semisimple (k := k) X
-  let (j : Fin n) : Simple (V j) := hV j
-  exact ⟨n, fun j => SimpleClass.of (V j),
-    ⟨e ≪≫ biproduct.mapIso (fun j => (SimpleClass.repOfIso (V j)).symm)⟩⟩
+  exact (IsMultifusionCategory.semisimple (k := k) X).exists_rep_decomposition
 
 include k in
 /-- Morphisms out of X are determined by precomposition with maps from simple representatives. -/

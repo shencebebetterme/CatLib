@@ -10,6 +10,7 @@ public import CatLib.TensorCategory.Equivariantization
 public import CatLib.TensorCategory.Exactness.ProjectiveTensorPairing
 public import CatLib.TensorCategory.Exactness.TensorImages
 public import CatLib.TensorCategory.Module.ExactModuleConverse
+public import CatLib.TensorCategory.Module.FusionInternalHom
 public import CatLib.TensorCategory.Module.InternalRightModules
 public import CatLib.TensorCategory.Module.ModuleSemisimplicity
 public import CatLib.TensorCategory.Module.AlgebraMorita
