@@ -23,6 +23,9 @@ variable {D : Type*} [Category* D] (k : Type*) [Field k] [IsAlgClosed k] [Fusion
 
 example : IsCommMonObj (FullCenter.ofFusion k A).obj := inferInstance
 
+example (X Y : D) :
+    (RelativeDeligneTensorProduct.regularSelf k D).tensor.obj.toFunctor.obj (X,Y) = X ⊗ Y := rfl
+
 example (Z : Center D) (z : Z.1 ⟶ A) (hz : IsCentralMap A Z z) :
     ((FullCenter.ofFusion k A).lift z hz).f ≫ (FullCenter.ofFusion k A).map = z :=
   (FullCenter.ofFusion k A).fac z hz
@@ -31,3 +34,5 @@ end
 #print axioms CatLib.FullCenter.ofFusion
 #print axioms CatLib.FullCenter.commAlgebra
 #print axioms CatLib.FusionCenter.globalFPDim_of_center_equivalence
+#print axioms CatLib.RelativeDeligneTensorProduct.regularRight
+#print axioms CatLib.RelativeDeligneTensorProduct.regularSelf

@@ -32,7 +32,12 @@ linear, strong monoidal and braided.
    general Morita data is open. [Center dimensions](CatLib/FusionCategory/Center/EquivalentDimensions.lean)
 5. **Relative Deligne product.** Construct `M ⊠_D N` representing balanced
    right-exact bilinear functors out of a right and a left `D`-module category.
-   Open.
+   The universal property includes balanced natural transformations. CatLib
+   constructs the regular right unit `M ⊠_D D ≃ M` for a right-exact
+   bilinear action. The extension evaluates a balanced functor at the unit,
+   `m ↦ B(m,𝟙)`. General existence remains open.
+   [Regular product](CatLib/TensorCategory/Module/RelativeDeligneRegular.lean),
+   [Douglas, Schommer-Pries and Snyder, §3](https://arxiv.org/abs/1406.4204).
 6. **Invertible bimodule categories.** Construct `(C,D)`-bimodule categories
    `M` admitting an inverse `N` with `M ⊠_D N ≃ C` and `N ⊠_C M ≃ D` as
    bimodule categories. Phase 2 proves the internal-algebra analogue; the

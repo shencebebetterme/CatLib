@@ -1,6 +1,7 @@
 module
 
 public import CatLib.TensorCategory.Module.RegularModuleFunctors
+public import CatLib.TensorCategory.Module.RelativeDeligneRegular
 public import CatLib.TensorCategory.Module.ModuleFunctorAdjoints
 public import CatLib.TensorCategory.Module.AlgebraMorita
 public import CatLib.FusionCategory.Center.EquivalentDimensions
@@ -31,6 +32,13 @@ open CatLib
 
 #check moduleEquivalenceOfBimodules
 #check algebraMoritaEquivalent_iff
+
+/-! The balanced action `(m,x) ↦ m·x` realizes `M ⊠_C C ≃ M`. Evaluation
+at the unit extends each balanced functor by `m ↦ B(m,𝟙)`. -/
+
+#check RelativeDeligneTensorProduct
+#check RelativeDeligneTensorProduct.regularRight
+#check RelativeDeligneTensorProduct.regularSelf
 
 /-! The commutative full center represents central maps `UZ ⟶ A`.
 A linear tensor equivalence of Drinfeld centers forces equality of the two base FP dimensions. -/
