@@ -123,3 +123,40 @@ example (F G : LinearBraidedEquivalence k C C) :
 end
 
 #print axioms CatLib.BraidedAutEquivClass.instGroup
+
+section BimoduleActions
+open MonoidalOpposite
+open scoped MonoidalLeftAction MonoidalRightAction
+variable (k : Type*) [Field k] {C D M : Type*} [Category* C] [Category* D] [Category* M]
+  [MonoidalCategory C] [MonoidalCategory D] [MonoidalLeftAction C M] [Abelian C] [Abelian D] [Abelian M]
+  [Linear k C] [Linear k D] [Linear k M] (e : MoritaDualEquivalence (C := C) (D := D) k M)
+
+example (m : M) (Y : D) :
+    letI := e.rightAction
+    m ⊙ᵣ Y = ((e.equiv.functor.obj (mop Y)).unmop.obj.toFunctor.obj m) := rfl
+
+example (X : C) (m : M) (Y : D) :
+    letI := e.rightAction
+    X ⊙ₗ (m ⊙ᵣ Y) ≅ (X ⊙ₗ m) ⊙ᵣ Y := by
+  letI := e.rightAction
+  letI := e.bimoduleCategory
+  exact Functor.LeftLinear.μₗIso (MonoidalRightAction.actionRight M Y) X m
+end BimoduleActions
+
+section RegularInverse
+universe v u
+variable (k : Type*) [Field k] (C P : Type u) [Category.{v} C] [Category.{v} P]
+  [Abelian C] [Abelian P] [Linear k C] [Linear k P] [MonoidalCategory C]
+  [RigidCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+  (T : RelativeDeligneTensorProduct.{v,u} (C := C) (M := C) (N := C) (P := P) k)
+
+example : P ≌ C := T.comparison (InverseBimoduleCategories.regular k C).left.toRelativeDeligneTensorProduct
+
+example (X Y : C) :
+    let U := (InverseBimoduleCategories.regular.{v,u} k C).right
+    U.tensor.obj.toFunctor.obj (X,Y) = X ⊗ Y := rfl
+end RegularInverse
+
+#print axioms CatLib.MoritaDualEquivalence.bimoduleCategory
+#print axioms CatLib.RelativeDeligneTensorProduct.comparison
+#print axioms CatLib.InverseBimoduleCategories.regular

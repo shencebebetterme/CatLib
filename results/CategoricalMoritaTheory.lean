@@ -3,7 +3,7 @@ module
 public import CatLib.FusionCategory.RegularDual
 public import CatLib.FusionCategory.Dimension.AlgebraModuleDual
 public import CatLib.TensorCategory.BraidedAutoequivalence
-public import CatLib.TensorCategory.Module.RelativeDeligneRegular
+public import CatLib.TensorCategory.Module.InvertibleBimoduleCategory
 public import CatLib.TensorCategory.Module.DualRigidity
 public import CatLib.TensorCategory.Module.RegularDoubleDual
 public import CatLib.TensorCategory.Module.BimoduleEquivalence
@@ -89,6 +89,20 @@ at the unit extends each balanced functor by `m ↦ B(m,𝟙)`. -/
 #check RelativeDeligneTensorProduct
 #check RelativeDeligneTensorProduct.regularRight
 #check RelativeDeligneTensorProduct.regularSelf
+#check RelativeDeligneTensorProduct.comparison
+#check RelativeDeligneTensorProduct.comparisonTensorIso
+
+/-! In a bimodule category the right translations `R_Y` form a monoidal family of
+left module functors. A Morita comparison supplies both actions on its witness.
+Two balanced products with their outer actions define an inverse pair, and
+the regular bimodule `{}_C C_C` is its own inverse. -/
+
+#check BimoduleCategory
+#check BimoduleCategory.rightTranslations
+#check MoritaDualEquivalence.bimoduleCategory
+#check BimoduleTensorProduct
+#check InverseBimoduleCategories
+#check InverseBimoduleCategories.regular
 
 /-! The commutative full center represents central maps `UZ ⟶ A`.
 A linear tensor equivalence of Drinfeld centers forces equality of the two base FP dimensions. -/

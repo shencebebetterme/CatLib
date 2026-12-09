@@ -65,13 +65,21 @@ linear, strong monoidal and braided.
    The universal property includes balanced natural transformations. CatLib
    constructs the regular right unit `M ⊠_D D ≃ M` for a right-exact
    bilinear action. The extension evaluates a balanced functor at the unit,
-   `m ↦ B(m,𝟙)`. General existence remains open.
+   `m ↦ B(m,𝟙)`. The comparison between any two models is a linear
+   equivalence identifying their exterior bifunctors as balanced functors.
+   General existence remains open.
    [Regular product](CatLib/TensorCategory/Module/RelativeDeligneRegular.lean),
    [Douglas, Schommer-Pries and Snyder, §3](https://arxiv.org/abs/1406.4204).
 6. **Invertible bimodule categories.** Construct `(C,D)`-bimodule categories
    `M` admitting an inverse `N` with `M ⊠_D N ≃ C` and `N ⊠_C M ≃ D` as
-   bimodule categories. Phase 2 proves the internal-algebra analogue; the
-   category-level construction remains open.
+   bimodule categories. The right translations `R_Y` form a monoidal
+   family of left module endofunctors. Every Morita comparison gives its
+   witness these commuting actions. CatLib defines inverse pairs through
+   universal balanced products equipped with both outer actions and proves
+   that the regular bimodule is its own inverse. Constructing inverses for
+   general Morita witnesses remains open.
+   [Commuting actions](CatLib/TensorCategory/Module/BimoduleCategory.lean),
+   [inverse bimodule categories](CatLib/TensorCategory/Module/InvertibleBimoduleCategory.lean).
 7. **Double duality.** The dual acts on `M` by `F ⊙ m = F(m)`. The canonical
    linear strong monoidal functor `C → (C*_M)*_M` sends `X` to `X ⊙ (−)`.
    Its lineator at `F` is the inverse of the lineator of `F`. For the regular

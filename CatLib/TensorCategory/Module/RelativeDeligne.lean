@@ -110,4 +110,79 @@ structure RelativeDeligneTensorProduct where
   universal (D : Type uE) [Category.{vE} D] [Abelian D] [Linear k D] :
     (relativeDeligneRestriction D k tensor).IsEquivalence
 
+
+namespace BalancedBifunctor
+variable {C D M N P : Type*} [Category* C] [Category* D] [Category* M] [Category* N] [Category* P]
+  [MonoidalCategory C] [MonoidalRightAction C M] [MonoidalLeftAction C N]
+
+/-- Applying `G` to components of a balanced transformation preserves its
+balancing square, giving a functor on balanced bifunctor categories. -/
+def postcomposition (G : P ⥤ D) : BalancedBifunctor C M N P ⥤ BalancedBifunctor C M N D where
+  obj B := B.postcompose G
+  map {B T} a := {
+    hom := Functor.whiskerRight a.hom G
+    comm m X n := by
+      change G.map _ ≫ G.map _ = G.map _ ≫ G.map _
+      rw [← G.map_comp, ← G.map_comp, a.comm] }
+  map_id B := Hom.ext (Functor.whiskerRight_id ..)
+  map_comp a b := Hom.ext (Functor.whiskerRight_comp ..)
+
+end BalancedBifunctor
+
+namespace RelativeDeligneTensorProduct
+universe vT uT
+variable {k : Type*} [Field k] {C M N P : Type*}
+  [Category* C] [MonoidalCategory C] [Category* M] [Category* N] [Category* P]
+  [MonoidalRightAction C M] [MonoidalLeftAction C N] [Abelian M] [Abelian N] [Abelian P]
+  [Linear k M] [Linear k N] [Linear k P]
+  (T : RelativeDeligneTensorProduct.{vT,uT} (C := C) (M := M) (N := N) (P := P) k)
+  {E : Type uT} [Category.{vT} E] [Abelian E] [Linear k E]
+
+attribute [local instance] universal
+
+/-- Extend a balanced bifunctor to a right-exact linear functor on `M ⊠_C N`. -/
+def lift (B : RightExactBalancedFunctor C M N E k) : RightExactLinearFunctor k P E :=
+  (relativeDeligneRestriction E k T.tensor).asEquivalence.inverse.obj B
+
+/-- The extension comparison `T(m,n) ↦ B(m,n)` intertwines the chosen balancing. -/
+def liftIso (B : RightExactBalancedFunctor C M N E k) :
+    T.tensor.obj.postcompose (T.lift B).obj ≅ B.obj :=
+  (rightExactBalanced C M N E k).ι.mapIso
+    ((relativeDeligneRestriction E k T.tensor).asEquivalence.counitIso.app B)
+
+/-- An isomorphism of balanced restrictions lifts to an isomorphism of functors. -/
+def isoOfRestriction (F G : RightExactLinearFunctor k P E)
+    (e : T.tensor.obj.postcompose F.obj ≅ T.tensor.obj.postcompose G.obj) : F.obj ≅ G.obj :=
+  (rightExactLinear k P E).ι.mapIso ((relativeDeligneRestriction E k T.tensor).asEquivalence.fullyFaithfulFunctor.preimageIso
+    (ObjectProperty.isoMk _ e))
+
+variable {Q : Type uT} [Category.{vT} Q] [Abelian Q] [Linear k Q]
+variable (S : RelativeDeligneTensorProduct.{vT,uT} (C := C) (M := M) (N := N) (P := Q) k)
+  (U : RelativeDeligneTensorProduct.{vT,uT} (C := C) (M := M) (N := N) (P := E) k)
+
+/-- The comparison functors between two models compose to the identity since
+their balanced restrictions are isomorphic to the exterior product. -/
+def comparisonCompositeIso : (S.lift U.tensor).obj ⋙ (U.lift S.tensor).obj ≅ 𝟭 Q := by
+  let F := S.lift U.tensor
+  let G := U.lift S.tensor
+  let H : RightExactLinearFunctor k Q Q := ⟨F.obj ⋙ G.obj, rightExactLinear_comp k Q F.property G.property⟩
+  let I : RightExactLinearFunctor k Q Q := ⟨𝟭 Q, inferInstanceAs (PreservesFiniteColimits (𝟭 Q)), inferInstance⟩
+  apply S.isoOfRestriction H I
+  exact (BalancedBifunctor.postcomposition G.obj).mapIso (S.liftIso U.tensor) ≪≫ U.liftIso S.tensor
+
+/-- Any two realizations of the same relative Deligne product are linearly
+equivalent through the extension of their balanced exterior bifunctors. -/
+def comparison : Q ≌ E :=
+  CategoryTheory.Equivalence.mk (S.lift U.tensor).obj (U.lift S.tensor).obj
+    (S.comparisonCompositeIso U).symm (U.comparisonCompositeIso S)
+
+instance : (S.comparison U).functor.Linear k := (S.lift U.tensor).property.2
+
+/-- On an exterior product the comparison acts by the specified balanced
+isomorphism `F(T(m,n)) ≅ T'(m,n)`. -/
+def comparisonTensorIso : S.tensor.obj.postcompose (S.comparison U).functor ≅ U.tensor.obj :=
+  S.liftIso U.tensor
+
+end RelativeDeligneTensorProduct
+
 end CatLib
