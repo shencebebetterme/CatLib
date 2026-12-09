@@ -1,13 +1,16 @@
 module
 
 public import CatLib.FusionCategory.Center.RibbonCenter
+public import CatLib.Modular.NondegenerateSMatrix
+public import CatLib.FusionCategory.Center.MugerNondegenerate
 public import CatLib.FusionCategory.Center.RibbonGenerators
 public import CatLib.TensorCategory.Ribbon.Hierarchy
 
-/-! # Modularity of the spherical Drinfeld center over the complex numbers
+/-! # Modularity of the spherical Drinfeld center
 
-The canonical center ribbon has invertible unnormalized S-matrix by the
-unitarity theorem for its normalized matrix. See EGNO, Corollary 8.20.14.
+The ribbon structure induced by a spherical pivot has nonsingular S-matrix
+by nondegeneracy of the center and the categorical S-matrix criterion.
+See EGNO, Corollary 8.20.14.
 -/
 
 @[expose] public section
@@ -16,41 +19,38 @@ open CategoryTheory Matrix
 namespace CatLib.FusionCenter
 attribute [local instance] centerRigid
 open scoped Classical
-variable {C : Type*} [Category* C] [FusionCategory ℂ C]
+variable {C : Type*} [Category* C]
+attribute [local instance] Abelian.hasFiniteBiproducts
 
-/-- The canonical ribbon induced by a spherical pivot makes the Drinfeld center modular. -/
-theorem centerRibbon_isModular (p : PivotalStructure C) (hs : p.IsSpherical) :
+/-- The canonical center ribbon is modular over any algebraically closed field of characteristic zero. -/
+theorem centerRibbon_isModular_over (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
+    [FusionCategory k C] (p : PivotalStructure C) (hs : p.IsSpherical) :
+    letI := fusionCategory_center k C
+    (ribbonCenterOfSpherical k p hs).IsModular k := by
+  let := FusionCategory.center k C
+  let := BraidedFusionCategory.ofExisting k (Center C)
+  exact (ribbonCenterOfSpherical k p hs).isModular_of_isMugerNondegenerate k (isMugerNondegenerate_center k)
+
+/-- The canonical ribbon induced by a complex spherical pivot makes the Drinfeld center modular. -/
+theorem centerRibbon_isModular [FusionCategory ℂ C] (p : PivotalStructure C) (hs : p.IsSpherical) :
     letI := fusionCategory_center ℂ C
-    (ribbonCenterOfSpherical ℂ p hs).IsModular ℂ := by
-  let := fusionCategory_center ℂ C
-  let := FiniteAbelianCategory.finite_simples (k := ℂ) (C := C)
-  let := Fintype.ofFinite (SimpleClass C)
-  let := FiniteAbelianCategory.finite_simples (k := ℂ) (C := Center C)
-  let := Fintype.ofFinite (SimpleClass (Center C))
-  let r := ribbonCenterOfSpherical ℂ p hs
-  let D := ∑ i : SimpleClass C, pivotalDimension ℂ p i.rep ^ 2
-  have unit := centerNormalizedS_unitary p hs r (centerBraidingTwist_induced p)
-  have eq : centerNormalizedS p r = D⁻¹ • r.sMatrix ℂ := by
-    ext i j
-    change _ / D = D⁻¹ * _
-    rw [div_eq_inv_mul]
-  change (r.sMatrix ℂ).det ≠ 0
-  intro hz
-  have bad := congrArg Matrix.det unit
-  rw [Matrix.det_mul, eq, Matrix.det_smul, hz, mul_zero, mul_zero, Matrix.det_one] at bad
-  exact zero_ne_one bad
+    (ribbonCenterOfSpherical ℂ p hs).IsModular ℂ := centerRibbon_isModular_over ℂ p hs
 
 end CatLib.FusionCenter
 
 namespace CatLib.SphericalFusionCategory
 attribute [local instance] FusionCenter.centerRigid
 
-/-- The Drinfeld center with its canonical spherical-center ribbon and modular structure. -/
-@[instance_reducible] def modularCenter (C : Type*) [Category* C] [S : SphericalFusionCategory ℂ C] :
-    ModularFusionCategory ℂ (Center C) := by
-  let := FusionCategory.center ℂ C
-  let := BraidedFusionCategory.ofExisting ℂ (Center C)
-  let := PremodularCategory.ofRibbon ℂ (centerRibbon ℂ C)
-  exact ModularFusionCategory.ofModular ℂ (FusionCenter.centerRibbon_isModular S.pivotal S.traceSpherical.isSpherical)
+/-- The Drinfeld center with its induced ribbon and modular structure. -/
+@[instance_reducible] def modularCenterOver (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
+    (C : Type*) [Category* C] [S : SphericalFusionCategory k C] : ModularFusionCategory k (Center C) := by
+  let := FusionCategory.center k C
+  let := BraidedFusionCategory.ofExisting k (Center C)
+  let := PremodularCategory.ofRibbon k (centerRibbon k C)
+  exact ModularFusionCategory.ofModular k (FusionCenter.centerRibbon_isModular_over k S.pivotal S.traceSpherical.isSpherical)
+
+/-- The modular Drinfeld center over the complex numbers. -/
+@[instance_reducible] def modularCenter (C : Type*) [Category* C] [SphericalFusionCategory ℂ C] :
+    ModularFusionCategory ℂ (Center C) := modularCenterOver ℂ C
 
 end CatLib.SphericalFusionCategory

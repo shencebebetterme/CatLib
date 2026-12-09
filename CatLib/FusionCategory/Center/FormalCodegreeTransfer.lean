@@ -100,7 +100,7 @@ theorem transfer_tensor (p : PivotalStructure C) (X Y : C) (Z : Center C) (f : Z
       monoidal
 
 omit [RightRigidCategory C] in
-private theorem closeStrand_precomp {Z Z' X E : C} (u : 𝟙_ C ⟶ X ⊗ E) (v : X ⊗ E ⟶ 𝟙_ C)
+theorem closeStrand_precomp {Z Z' X E : C} (u : 𝟙_ C ⟶ X ⊗ E) (v : X ⊗ E ⟶ 𝟙_ C)
     (g : Z' ⊗ X ⟶ X) (k : Z ⟶ Z') :
     closeStrand u v (k ▷ X ≫ g) = k ≫ closeStrand u v g := by
   unfold closeStrand

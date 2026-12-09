@@ -29,11 +29,6 @@ private theorem partial_right_outer (p : PivotalStructure C) {A B Y : C} (f : A 
       (g ▷ (Y ⊗ E) ≫ A ◁ v) ⊗≫ 𝟙 A := by dsimp only [pivotalPartialRight,E,u,v]; monoidal
     _ = _ := by rw [whisker_exchange,← whisker_exchange g v]; dsimp only [pivotalPartialRight,E,u,v]; monoidal
 
-private theorem partial_right_left (p : PivotalStructure C) (X : C) {A Y : C} (m : A ⊗ Y ⟶ A ⊗ Y) :
-    pivotalPartialRight p ((α_ X A Y).hom ≫ X ◁ m ≫ (α_ X A Y).inv) = X ◁ pivotalPartialRight p m := by
-  unfold pivotalPartialRight
-  monoidal
-
 variable [BraidedCategory C]
 
 omit [RigidCategory C] in
@@ -75,7 +70,7 @@ theorem hopfTrace_tensor (A : C) [Simple A] (X Y : C) :
   rw [doubleBraiding_reassociate] at conj
   have unwrap := (congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm conj).symm
   change hopfTrace r A (X ⊗ Y) = ribbonTrace ℂ r _ _ at unwrap
-  rw [ribbonTrace_partialRight,partial_right_outer,partial_right_left] at unwrap
+  rw [ribbonTrace_partialRight,partial_right_outer,pivotalPartialRight_whiskerLeft] at unwrap
   change hopfTrace r A (X ⊗ Y) =
     ribbonTrace ℂ r (A ⊗ X) ((β_ A X).hom ≫ X ◁ pivotalPartialRight p m ≫ (β_ X A).hom) at unwrap
   rw [← hs,MonoidalLinear.whiskerLeft_smul,whiskerLeft_id,Linear.smul_comp,Category.id_comp,

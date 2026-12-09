@@ -26,12 +26,12 @@ public import CatLib.Modular.Centralizer
 -- Taking the whole category gives the symmetric Müger center.
 #check CatLib.MugerCenter
 
--- For a complex ribbon fusion category, the categorical S-matrix is invertible
--- exactly when every transparent object is a finite sum of tensor units.
-#check CatLib.RibbonStructure.isModular_iff_isMugerNondegenerate
+-- Over an algebraically closed field of characteristic zero, the categorical S-matrix
+-- is invertible exactly when every transparent object is a finite sum of tensor units.
+#check CatLib.RibbonStructure.isModular_iff_isMugerNondegenerate_over
 
--- The center of a complex spherical fusion category has a canonical modular structure.
-#check CatLib.SphericalFusionCategory.modularCenter
+-- A spherical fusion category over the same field has a canonical modular center.
+#check CatLib.SphericalFusionCategory.modularCenterOver
 
 -- In a modular fusion category, a simple class centralizes every simple
 -- if and only if it is the tensor unit.

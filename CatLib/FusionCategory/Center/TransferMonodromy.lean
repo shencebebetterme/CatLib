@@ -28,6 +28,12 @@ def pivotalPartialRight (p : PivotalStructure C) {Z V : C} (a : Z ⊗ V ⟶ Z �
   (ρ_ Z).inv ≫ Z ◁ η_ V (Vᘁ) ≫ (α_ Z V (Vᘁ : C)).inv ≫ a ▷ (Vᘁ : C) ≫
     (α_ Z V (Vᘁ : C)).hom ≫ Z ◁ pivotalCap p V ≫ (ρ_ Z).hom
 
+/-- Partial pivotal trace commutes with left tensoring. -/
+theorem pivotalPartialRight_whiskerLeft (p : PivotalStructure C) (X : C) {A Y : C} (m : A ⊗ Y ⟶ A ⊗ Y) :
+    pivotalPartialRight p ((α_ X A Y).hom ≫ X ◁ m ≫ (α_ X A Y).inv) = X ◁ pivotalPartialRight p m := by
+  unfold pivotalPartialRight
+  monoidal
+
 /-- Closing the right strand of a scalar identity multiplies its scalar by
 the pivotal dimension of that strand. -/
 theorem pivotalPartialRight_scalar
@@ -44,6 +50,23 @@ theorem pivotalPartialRight_scalar
 /-- The central endomorphism given by passing a loop labelled by V around Z. -/
 def monodromyLoop (p : PivotalStructure C) (Z V : Center C) : Z ⟶ Z :=
   pivotalPartialRight (centerPivotal p) ((β_ Z V).hom ≫ (β_ V Z).hom)
+
+/-- Closing the last strand preserves naturality in the first strand. -/
+theorem pivotalPartialRight_naturality (p : PivotalStructure C) (W : C)
+    {X Y : C} (f : X ⟶ Y) (a : X ⊗ W ⟶ X ⊗ W) (b : Y ⊗ W ⟶ Y ⊗ W)
+    (slide : f ▷ W ≫ b = a ≫ f ▷ W) :
+    f ≫ pivotalPartialRight p b = pivotalPartialRight p a ≫ f := by
+  dsimp only [pivotalPartialRight]
+  simp only [Category.assoc]
+  rw [rightUnitor_inv_naturality_assoc f,←whisker_exchange_assoc f (η_ W (Wᘁ : C)),
+    associator_inv_naturality_left_assoc f,←comp_whiskerRight_assoc,slide,comp_whiskerRight_assoc,
+    associator_naturality_left_assoc f,←whisker_exchange_assoc f (pivotalCap p W),rightUnitor_naturality]
+
+/-- A loop of fixed central color around a moving central object is natural
+in that object. -/
+def monodromyLoopNat (p : PivotalStructure C) (W : Center C) : 𝟭 (Center C) ⟶ 𝟭 (Center C) where
+  app Z := monodromyLoop p Z W
+  naturality {X Y} f := pivotalPartialRight_naturality (centerPivotal p) W f _ _ (by simp)
 
 theorem monodromyLoop_underlying (p : PivotalStructure C) (Z V : Center C) :
     (monodromyLoop p Z V).f = pivotalPartialRight p ((Z.2.β V.1).hom ≫ (V.2.β Z.1).hom) := by

@@ -14,23 +14,6 @@ attribute [local instance] centerRigid
 set_option backward.isDefEq.respectTransparency false
 variable {C : Type*} [Category* C] [MonoidalCategory C] [RigidCategory C]
 
-/-- Closing the last strand preserves naturality in the first strand. -/
-theorem pivotalPartialRight_naturality (p : PivotalStructure C) (W : C)
-    {X Y : C} (f : X ⟶ Y) (a : X ⊗ W ⟶ X ⊗ W) (b : Y ⊗ W ⟶ Y ⊗ W)
-    (slide : f ▷ W ≫ b = a ≫ f ▷ W) :
-    f ≫ pivotalPartialRight p b = pivotalPartialRight p a ≫ f := by
-  dsimp only [pivotalPartialRight]
-  simp only [Category.assoc]
-  rw [rightUnitor_inv_naturality_assoc f,←whisker_exchange_assoc f (η_ W (Wᘁ : C)),
-    associator_inv_naturality_left_assoc f,←comp_whiskerRight_assoc,slide,comp_whiskerRight_assoc,
-    associator_naturality_left_assoc f,←whisker_exchange_assoc f (pivotalCap p W),rightUnitor_naturality]
-
-/-- A loop of fixed central color around a moving central object is natural
-in that object. -/
-def monodromyLoopNat (p : PivotalStructure C) (W : Center C) : 𝟭 (Center C) ⟶ 𝟭 (Center C) where
-  app Z := monodromyLoop p Z W
-  naturality {X Y} f := pivotalPartialRight_naturality (centerPivotal p) W f _ _ (by simp)
-
 section Fusion
 variable [Abelian C] [Linear ℂ C] [MonoidalPreadditive C] [IsFusionCategory ℂ C]
     [Fintype (SimpleClass C)] [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
