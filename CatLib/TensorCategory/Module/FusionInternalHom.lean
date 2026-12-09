@@ -23,7 +23,8 @@ open scoped MonoidalLeftAction
 variable (k : Type*) [Field k] {C M : Type*} [Category* C] [Abelian C] [Linear k C]
   [MonoidalCategory C] [Category* M] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
 
-/-- The internal Hom bijection is linear whenever the action at `m` is additive and linear. -/
+/-- If `H` represents `[m,n]` and the action at `m` is additive and linear, the bijection
+`Hom_C(X,H) ≃ₗ[k] Hom_M(X ⊙ₗ m,n)` sends `f` to `ev ∘ (f ⊵ₗ m)`. -/
 def actingHomLinearEquiv {m n : M} {H : C} (h : ModuleInternalHom C m n H)
     [(actionRight C m).Additive] [(actionRight C m).Linear k] (X : C) :
     (X ⟶ H) ≃ₗ[k] (X ⊙ₗ m ⟶ n) := by
@@ -31,11 +32,13 @@ def actingHomLinearEquiv {m n : M} {H : C} (h : ModuleInternalHom C m n H)
   have eq : ⇑ev = ⇑(actingHomEquiv h X) := funext fun f => (h.homEquiv_eq f).symm
   exact LinearEquiv.ofBijective ev (by rw [eq]; exact (actingHomEquiv h X).bijective)
 
-/-- Number of copies of a simple class in the internal Hom over an arbitrary field. -/
+/-- The multiplicity of a simple representative `S` in a multifusion internal Hom is
+`r(S) = dimₖ Hom_M(S ⊙ₗ m,n) / dimₖ End_C(S)`. Each copy of `S` contributes
+one copy of `End_C(S)` to `Hom_C(S,[m,n])`. -/
 def simpleMultiplicity (m n : M) (s : SimpleClass C) : ℕ :=
   Module.finrank k (s.rep ⊙ₗ m ⟶ n) / Module.finrank k (s.rep ⟶ s.rep)
 
-/-- In a split category the multiplicity is the ordinary dimension of the action Hom space. -/
+/-- In a split category `End_C(S) ≅ k`, so `r(S) = dimₖ Hom_M(S ⊙ₗ m,n)`. -/
 theorem simpleMultiplicity_of_split (split : IsSplit k C) (m n : M) (s : SimpleClass C) :
     simpleMultiplicity k m n s = Module.finrank k (s.rep ⊙ₗ m ⟶ n) := by
   let e := AlgEquiv.ofBijective (Algebra.ofId k (End s.rep)) (split s.rep)
@@ -44,14 +47,16 @@ theorem simpleMultiplicity_of_split (split : IsSplit k C) (m n : M) (s : SimpleC
 
 attribute [local instance] FiniteAbelianCategory.finite_simples
 
-/-- The candidate internal Hom as a finite biproduct of simple representatives. -/
+/-- The candidate internal Hom $B = \bigoplus_{S\in\mathrm{Irr}(C)} S^{\oplus r(S)}$
+contains `simpleMultiplicity k m n S` copies of the representative of each simple class `S`. -/
 abbrev fusionObject [FiniteAbelianCategory k C] (m n : M) : C :=
   SimpleClass.biproduct (simpleMultiplicity (C := C) k m n)
 
 variable [RigidCategory C] [MonoidalPreadditive C] [IsMultifusionCategory k C]
   [LinearModuleCategory C M k]
 
-/-- The division defining the multiplicity is exact for every simple class. -/
+/-- For each simple `S`, the equality `r(S) · dimₖ End_C(S) = dimₖ Hom_M(S ⊙ₗ m,n)`
+shows that the quotient defining its multiplicity is exact. -/
 theorem simpleMultiplicity_mul_end_finrank (m n : M) (s : SimpleClass C) :
     simpleMultiplicity k m n s * Module.finrank k (s.rep ⟶ s.rep) =
       Module.finrank k (s.rep ⊙ₗ m ⟶ n) := by
@@ -61,8 +66,8 @@ theorem simpleMultiplicity_mul_end_finrank (m n : M) (s : SimpleClass C) :
   rw [← (actingHomLinearEquiv k h s.rep).finrank_eq]
   exact (IsMultifusionCategory.semisimple (k := k) H).end_finrank_dvd k s
 
-/-- To identify a proposed sum as the internal Hom, it suffices to compute
-the dimensions of the action Hom spaces on the simple representatives. -/
+/-- A proposed sum $\bigoplus_S S^{\oplus\mu(S)}$ represents `[m,n]` whenever
+`μ(S) · dimₖ End_C(S) = dimₖ Hom_M(S ⊙ₗ m,n)` for every simple representative `S`. -/
 def ofSimpleMultiplicities (m n : M) (μ : SimpleClass C → ℕ)
     (dim : ∀ s, μ s * Module.finrank k (s.rep ⟶ s.rep) = Module.finrank k (s.rep ⊙ₗ m ⟶ n)) :
     ModuleInternalHom C m n (SimpleClass.biproduct μ) := by
@@ -73,16 +78,20 @@ def ofSimpleMultiplicities (m n : M) (μ : SimpleClass C → ℕ)
   exact ((IsMultifusionCategory.semisimple (k := k) H).isoSimpleBiproduct k μ
     (fun s => (actingHomLinearEquiv k h s.rep).finrank_eq.trans (dim s).symm)).symm
 
-/-- The biproduct with the computed multiplicities represents the internal Hom functor. -/
+/-- For the biproduct `B = fusionObject k m n`, the bijection
+`Hom_C(X,B) ≃ Hom_M(X ⊙ₗ m,n)` is natural in the acting object `X`. -/
 def fusionWitness (m n : M) : ModuleInternalHom C m n (fusionObject (C := C) k m n) :=
   ofSimpleMultiplicities k m n (simpleMultiplicity k m n) (simpleMultiplicity_mul_end_finrank k m n)
 
-/-- The representing isomorphism from any internal Hom to the computed biproduct. -/
+/-- If `H` represents `[m,n]`, uniqueness of representing objects gives
+$H \cong \bigoplus_S S^{\oplus r(S)}$, where `r(S)` is the computed simple multiplicity. -/
 def isoFusionObject {m n : M} {H : C} (h : ModuleInternalHom C m n H) :
     H ≅ fusionObject (C := C) k m n := h.uniqueUpToIso (fusionWitness k m n)
 
-/-- In a split multifusion category, take one copy of each simple for each
-dimension of its action Hom space. Algebraic closure supplies `split_of_isAlgClosed`. -/
+/-- In a split multifusion category,
+$[m,n] \cong \bigoplus_{S\in\mathrm{Irr}(C)} S^{\oplus\dim_k\mathrm{Hom}_M(S\,\triangleright\,m,n)}$,
+where $S\triangleright m$ is the action of `S` on `m`. Over an algebraically closed field
+use `split_of_isAlgClosed` to supply the split hypothesis. -/
 def fusionWitnessOfSplit (split : IsSplit k C) (m n : M) :
     ModuleInternalHom C m n (SimpleClass.biproduct fun s : SimpleClass C =>
       Module.finrank k (s.rep ⊙ₗ m ⟶ n)) := by
@@ -91,7 +100,8 @@ def fusionWitnessOfSplit (split : IsSplit k C) (m n : M) :
     funext (simpleMultiplicity_of_split k split m n)
   simpa only [fusionObject, mult] using (fusionWitness (C := C) k m n)
 
-/-- The internal End algebra with the explicit biproduct as its carrier. -/
+/-- The internal End algebra has carrier `[m,m] = fusionObject k m m` and
+multiplication `[m,m] ⊗ [m,m] ⟶ [m,m]` given by internal composition. -/
 def fusionEnd (m : M) : Mon C := endAlgebra (fusionWitness (C := C) k m m)
 
 end CatLib.ModuleInternalHom

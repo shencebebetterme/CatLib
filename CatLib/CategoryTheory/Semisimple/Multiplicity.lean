@@ -21,7 +21,8 @@ namespace CatLib
 variable {C : Type*} [Category* C] [Abelian C]
 attribute [local instance] Abelian.hasFiniteBiproducts Fintype.ofFinite
 
-/-- The biproduct containing `μ s` copies of the representative of each simple class `s`. -/
+/-- The biproduct $\bigoplus_{S\in\mathrm{Irr}(C)} S^{\oplus\mu(S)}$ contains
+`μ s` copies of the chosen representative `s.rep` of each simple class. -/
 abbrev SimpleClass.biproduct [Finite (SimpleClass C)] (μ : SimpleClass C → ℕ) : C :=
   ⨁ fun i : (s : SimpleClass C) × Fin (μ s) => i.1.rep
 
@@ -35,8 +36,9 @@ theorem IsFiniteSemisimple.exists_rep_decomposition {X : C} (hX : IsFiniteSemisi
 
 variable (k : Type*) [Field k] [Linear k C]
 
-/-- Projection onto each summand identifies morphisms from `Z` into a finite
-biproduct with families of morphisms from `Z` into the individual `V i`. -/
+/-- Projection onto the summands gives
+$\mathrm{Hom}(Z,\bigoplus_i V_i) \cong \prod_i \mathrm{Hom}(Z,V_i)$
+by sending `f` to the family `(πᵢ ∘ f)ᵢ`. -/
 def homBiproductLinearEquiv {n : ℕ} (Z : C) (V : Fin n → C) :
     (Z ⟶ ⨁ V) ≃ₗ[k] ((i : Fin n) → Z ⟶ V i) where
   toFun f i := f ≫ biproduct.π V i
@@ -57,8 +59,9 @@ theorem hom_finrank_map_of_decomposition [LocallyFinite k C] {A : C} {n : ℕ}
 
 variable [LocallyFinite k C]
 
-/-- In a decomposition into simple representatives, the dimension of maps from `s`
-counts the occurrences of its class with weight `dim End(s)`. -/
+/-- For a decomposition $X \cong \bigoplus_j S_{v(j)}$, Schur's lemma gives
+$\dim_k\mathrm{Hom}(S_s,X) = |\{j \mid v(j)=s\}|\,\dim_k\mathrm{End}(S_s)$,
+where $S_s$ is the chosen representative of class $s$. -/
 theorem SimpleClass.finrank_hom_of_decomposition {X : C} {n : ℕ} (v : Fin n → SimpleClass C)
     (e : X ≅ ⨁ fun j => (v j).rep) (s : SimpleClass C) :
     Module.finrank k (s.rep ⟶ X) =
@@ -73,8 +76,8 @@ theorem SimpleClass.finrank_hom_of_decomposition {X : C} {n : ℕ} (v : Fin n �
         h (by simpa using SimpleClass.of_eq_iff.mpr ⟨i.symm⟩)
   simp [dim, Fintype.card_subtype, ← Finset.sum_filter]
 
-/-- A finite semisimple object is isomorphic to the biproduct with the given
-multiplicities whenever their weighted values agree with its simple Hom dimensions. -/
+/-- A finite semisimple object decomposes as $X \cong \bigoplus_S S^{\oplus\mu(S)}$
+whenever `dimₖ Hom(S,X) = μ(S) · dimₖ End(S)` for every simple representative `S`. -/
 def IsFiniteSemisimple.isoSimpleBiproduct [Finite (SimpleClass C)] {X : C}
     (hX : IsFiniteSemisimple X) (μ : SimpleClass C → ℕ)
     (dim : ∀ s, Module.finrank k (s.rep ⟶ X) = μ s * Module.finrank k (s.rep ⟶ s.rep)) :

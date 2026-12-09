@@ -62,13 +62,13 @@ theorem isExactModuleAction_iff_of_projective_unit [h : Projective (𝟙_ C)] :
   · intro hM _ _ m
     exact hM _
 
-/-- An internal Hom from `m` to `n` represents the presheaf sending `X : C`
-to maps `X ⊙ₗ m ⟶ n`. The witness on `H` includes naturality in `X`. -/
+/-- An object `H` represents the internal Hom `[m,n]` via bijections
+`Hom_C(X,H) ≃ Hom_M(X ⊙ₗ m,n)` natural in `X`. -/
 abbrev ModuleInternalHom (m n : M) (H : C) :=
   ((MonoidalLeftAction.actionRight C m).op ⋙ yoneda.obj n).RepresentableBy H
 
-/-- For an internal Hom represented by `H`, evaluation acts on `m` and lands
-in `n`. It corresponds to the identity of `H` under the representing bijection. -/
+/-- Evaluation `ev : H ⊙ₗ m ⟶ n` is the image of `𝟙 H` under the representing bijection.
+The image of any `f : X ⟶ H` is then `ev ∘ (f ⊵ₗ m)`. -/
 def ModuleInternalHom.eval {m n : M} {H : C} (h : ModuleInternalHom C m n H) :
     H ⊙ₗ m ⟶ n := h.homEquiv (𝟙 H)
 
@@ -80,8 +80,9 @@ open CategoryTheory.Limits MonObj
 
 variable {C : Type*} [Category* C] [MonoidalCategory C]
 
-/-- A right action of an algebra object `A` on `M`, using the unit and
-associator of `C` to state the two module laws. -/
+/-- A right action `a : M ⊗ A ⟶ M` satisfies `a ∘ (id ⊗ η) = ρ_M` and
+`a ∘ (a ⊗ id) = a ∘ (id ⊗ μ)` after reassociation, where `η` and `μ` are the
+unit and multiplication of `A`. -/
 structure RightModuleObject (A : C) [MonObj A] (M : C) where
   /-- The action consumes an algebra element on the right. -/
   act : M ⊗ A ⟶ M
@@ -90,8 +91,9 @@ structure RightModuleObject (A : C) [MonObj A] (M : C) where
   /-- Multiplication in `A` agrees with iterating the right action. -/
   assoc : M ◁ μ[A] ≫ act = (α_ M A A).inv ≫ act ▷ A ≫ act
 
-/-- Tensor a right module `r` on `M` and a left module on `N` over the same
-algebra `A` by coequalizing the two actions on `(M ⊗ A) ⊗ N`. -/
+/-- The relative tensor product `M ⊗_A N` is the coequalizer of
+`(M ⊗ A) ⊗ N ⇉ M ⊗ N`, with parallel maps given by the right action on `M`
+and the left action on `N` after reassociation. -/
 noncomputable def relativeTensor {A M N : C} [MonObj A] (r : RightModuleObject A M)
     [ModObj A N] [HasCoequalizers C] : C :=
   coequalizer (r.act ▷ N) ((α_ M A N).hom ≫ M ◁ ModObj.smul (M := A) (X := N))
@@ -102,13 +104,13 @@ def IsBimoduleComultiplication {A : C} [MonObj A] (s : A ⟶ A ⊗ A) : Prop :=
   μ[A] ≫ s = A ◁ s ≫ (α_ A A A).inv ≫ μ[A] ▷ A ∧
   μ[A] ≫ s = s ▷ A ≫ (α_ A A A).hom ≫ A ◁ μ[A]
 
-/-- An internal algebra `A` is separable if its multiplication has an
-`A`-bimodule section. -/
+/-- An algebra `A` is separable if its multiplication has an `A`-bimodule section
+`s : A ⟶ A ⊗ A` satisfying `μ ∘ s = id_A`. -/
 def IsSeparableAlgebraObject (A : C) [MonObj A] : Prop :=
   ∃ s : A ⟶ A ⊗ A, IsBimoduleComultiplication s ∧ s ≫ μ[A] = 𝟙 A
 
-/-- A coalgebra structure on the algebra object `A` is Frobenius if its
-comultiplication is a bimodule map. -/
+/-- A coalgebra structure on the algebra `A` is Frobenius when its comultiplication
+`Δ` satisfies `(μ ⊗ id) ∘ (id ⊗ Δ) = Δ ∘ μ = (id ⊗ μ) ∘ (Δ ⊗ id)` up to associators. -/
 def IsFrobeniusAlgebraObject (A : C) [MonObj A] [ComonObj A] : Prop :=
   IsBimoduleComultiplication (ComonObj.comul (X := A))
 

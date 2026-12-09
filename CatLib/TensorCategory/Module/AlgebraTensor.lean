@@ -26,7 +26,7 @@ variable {C : Type*} [Category* C] [MonoidalCategory C]
 def IsEtaleAlgebraObject [BraidedCategory C] (A : C) [MonObj A] : Prop :=
   IsCommMonObj A ∧ IsSeparableAlgebraObject A
 
-/-- A connected étale algebra has a one-dimensional space of maps from the unit. -/
+/-- An étale algebra `A` is connected when `dimₖ Hom_C(𝟙_C,A) = 1`. -/
 def IsConnectedEtaleAlgebraObject (k : Type*) [Field k] [Preadditive C] [Linear k C]
     [BraidedCategory C] (A : C) [MonObj A] : Prop :=
   IsEtaleAlgebraObject A ∧ Module.finrank k (𝟙_ C ⟶ A) = 1

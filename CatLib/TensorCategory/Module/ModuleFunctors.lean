@@ -248,8 +248,9 @@ section LinearActions
 
 variable [Abelian C] [Linear k C]
 
-/-- Definition 7.3.1 for the specified action. The variable in `C` is exact; both
-partial functors are linear on morphisms. The module category itself is locally finite. -/
+/-- A linear module category is locally finite over `k`. For the action `(X,m) ↦ X ⊙ₗ m`,
+both `X ⊙ₗ (−)` and `(−) ⊙ₗ m` are additive and `k`-linear on morphisms, and
+`(−) ⊙ₗ m` is exact (EGNO Definition 7.3.1). -/
 class LinearModuleCategory extends LocallyFinite k M where
   /-- Fix an acting object. The functor on the module category is additive. -/
   additive_left (X : C) : (MonoidalLeftAction.actionLeft M X).Additive

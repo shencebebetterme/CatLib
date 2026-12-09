@@ -50,7 +50,8 @@ attribute [instance 100] MultitensorCategory.abelian MultitensorCategory.linear
   MultitensorCategory.monoidal MultitensorCategory.rigid MultitensorCategory.monoidalPreadditive
   MultitensorCategory.toIsMultitensorCategory
 
-/-- A tensor category has scalar endomorphisms of its unit (EGNO §4.1.1). -/
+/-- A tensor category has scalar endomorphisms of its unit. The map `k → End_C(𝟙_C)`
+sending `r ↦ r • id` is an algebra isomorphism (EGNO §4.1.1). -/
 @[class] structure TensorCategory (k : Type w) [Field k] (C : Type u) [Category.{v} C]
     extends MultitensorCategory k C where
   /-- The canonical action on the tensor unit identifies its endomorphism algebra with `k`. -/
@@ -70,15 +71,16 @@ endomorphisms. Semisimplicity is an additional condition. -/
 @[class] structure FiniteTensorCategory (k : Type w) [Field k] (C : Type u) [Category.{v} C]
     extends FiniteMultitensorCategory k C, TensorCategory k C
 
-/-- A multifusion category is a finite semisimple multitensor category (EGNO §4.1.1). -/
+/-- A multifusion category is a finite multitensor category in which every object decomposes
+as $X \cong \bigoplus_{i=1}^{n} S_i$ with each $S_i$ simple (EGNO §4.1.1). -/
 @[class] structure MultifusionCategory (k : Type w) [Field k] (C : Type u) [Category.{v} C]
     extends FiniteMultitensorCategory k C where
   /-- Every object is a finite direct sum of simples for this abelian structure. -/
   [toIsMultifusionCategory : IsMultifusionCategory k C]
 
 
-/-- A fusion category is a multifusion category with scalar unit endomorphisms
-(EGNO §4.1.1). Both parents use the same tensor product and chosen duals. -/
+/-- A fusion category is a multifusion category with `k ≅ End_C(𝟙_C)` via the scalar
+action (EGNO §4.1.1). Both parents use the same tensor product and chosen duals. -/
 @[class] structure FusionCategory (k : Type w) [Field k] (C : Type u) [Category.{v} C]
     extends MultifusionCategory k C, FiniteTensorCategory k C
 

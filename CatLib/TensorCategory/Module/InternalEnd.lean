@@ -23,11 +23,13 @@ variable {w x y z : M} {W X Y Z U V : C}
 private theorem apply_eq {T : C} (h : ModuleInternalHom C x y X) (q : T ⟶ X) :
     h.homEquiv q = q ⊵ₗ x ≫ h.eval := h.homEquiv_eq q
 
-/-- The internal identity corresponds to the unit constraint of the action. -/
+/-- The internal identity `𝟙_C ⟶ [x,x]` corresponds to the action unitor
+`λₓ : 𝟙_C ⊙ₗ x ⟶ x` under the representing bijection. -/
 def identity (h : ModuleInternalHom C x x X) : 𝟙_ C ⟶ X :=
   h.homEquiv.symm (λₗ[C] x).hom
 
-/-- Internal composition, characterized by evaluating the second factor first. -/
+/-- Internal composition `[y,z] ⊗ [x,y] ⟶ [x,z]` evaluates `[x,y]` on `x` first,
+then evaluates `[y,z]` on the resulting `y`. -/
 def composition (g : ModuleInternalHom C y z Y) (f : ModuleInternalHom C x y X)
     (h : ModuleInternalHom C x z Z) : Y ⊗ X ⟶ Z :=
   h.homEquiv.symm ((αₗ Y X x).hom ≫ Y ⊴ₗ f.eval ≫ g.eval)
@@ -57,8 +59,8 @@ theorem comp_identity (h : ModuleInternalHom C x y Y) (e : ModuleInternalHom C x
   simp [Category.assoc]
   rw [← actionHomRight_comp_assoc, identity_eval]
 
-/-- Associativity holds for any choice of representing objects for the six
-internal Homs appearing in a triple composite. -/
+/-- Internal composition satisfies `(h ∘ g) ∘ f = h ∘ (g ∘ f)` after reassociating
+`([y,z] ⊗ [x,y]) ⊗ [w,x]`, for any choice of the six representing objects. -/
 theorem comp_assoc (h : ModuleInternalHom C y z Z) (g : ModuleInternalHom C x y Y)
     (f : ModuleInternalHom C w x X) (hg : ModuleInternalHom C x z U)
     (gf : ModuleInternalHom C w y V) (t : ModuleInternalHom C w z W) :
@@ -71,7 +73,8 @@ theorem comp_assoc (h : ModuleInternalHom C y z Z) (g : ModuleInternalHom C x y 
     composition_eval]
   simp [actionHomRight_comp, Category.assoc]
 
-/-- The representing object for endomorphisms, with multiplication given by composition. -/
+/-- The algebra `E = [x,x]` has internal identity `η : 𝟙_C ⟶ E` and
+multiplication `μ : E ⊗ E ⟶ E` given by composition. -/
 def endAlgebra (e : ModuleInternalHom C x x X) : Mon C where
   X := X
   mon := {
@@ -81,7 +84,7 @@ def endAlgebra (e : ModuleInternalHom C x x X) : Mon C where
     mul_one := comp_identity e e
     mul_assoc := comp_assoc e e e e e e }
 
-/-- Precomposition gives the internal Hom a right action of the internal End. -/
+/-- Precomposition `[x,y] ⊗ [x,x] ⟶ [x,y]` makes `[x,y]` a right module over `[x,x]`. -/
 def homModule (e : ModuleInternalHom C x x X) (h : ModuleInternalHom C x y Y) :
     RightModules (endAlgebra e).X :=
   RightModules.ofAction {

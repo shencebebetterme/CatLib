@@ -16,13 +16,12 @@ set_option backward.isDefEq.respectTransparency false
 variable {C M : Type*} [Category* C] [MonoidalCategory C] [Category* M] [MonoidalLeftAction C M]
 variable {m n : M} {H : C} (h : ModuleInternalHom C m n H) (X Y : C) [ExactPairing X Y]
 
-/-- For the regular left action, tensoring the target with the right dual of the
-source represents the internal Hom. This only requires the source to have a right dual. -/
+/-- For the regular left action, `[m,n] ≅ n ⊗ mᘁ` by the adjunction
+`Hom_C(X,n ⊗ mᘁ) ≃ Hom_C(X ⊗ m,n)`, where `mᘁ` is the right dual of `m`. -/
 def regular (m n : C) [HasRightDual m] : ModuleInternalHom C m n (n ⊗ mᘁ) :=
   (tensorRightAdjunction m (mᘁ)).representableBy n
 
-/-- Acting on the target tensors its internal Hom on the left, as a
-representing object of the presheaf (7.25). -/
+/-- Acting on the target gives `[m,X ⊙ₗ n] ≅ X ⊗ [m,n]` by duality (EGNO (7.25)). -/
 def actTarget : ModuleInternalHom C m (X ⊙ₗ n) (X ⊗ H) where
   homEquiv {T} := (tensorLeftHomEquiv T X Y H).symm |>.trans h.homEquiv |>.trans
     ((αₗ Y T m).homCongr (Iso.refl n)) |>.trans ((actionDualAdjunction M X Y).homEquiv _ _)
@@ -35,7 +34,8 @@ def actTarget : ModuleInternalHom C m (X ⊙ₗ n) (X ⊗ H) where
     change (αₗ Y T m).inv ≫ ((Y ◁ f) ⊵ₗ m ≫ _) ≫ _ = Y ⊴ₗ (f ⊵ₗ m) ≫ (αₗ Y T' m).inv ≫ _ ≫ _
     simp
 
-/-- Acting on the source tensors its internal Hom with the dual on the right (7.26). -/
+/-- Acting on the source gives `[X ⊙ₗ m,n] ≅ [m,n] ⊗ Y` for an exact pairing
+of `X` with its right dual `Y` (EGNO (7.26)). -/
 def actSource : ModuleInternalHom C (X ⊙ₗ m) n (H ⊗ Y) where
   homEquiv {T} := (tensorRightHomEquiv T X Y H).symm |>.trans h.homEquiv |>.trans
     ((αₗ T X m).homCongr (Iso.refl n))
@@ -46,16 +46,18 @@ def actSource : ModuleInternalHom C (X ⊙ₗ m) n (H ⊗ Y) where
     change (αₗ T X m).inv ≫ ((f ▷ X) ⊵ₗ m ≫ _) ≫ _ = _
     simp
 
-/-- EGNO (7.24). Ordinary Hom into an acted-on object is Hom from the unit into
-the corresponding tensor product of the internal Hom. -/
+/-- Evaluating the representing bijection at the tensor unit gives
+`Hom_M(m,X ⊙ₗ n) ≃ Hom_C(𝟙_C,X ⊗ [m,n])` (EGNO (7.24)). -/
 def homActEquiv : (m ⟶ X ⊙ₗ n) ≃ (𝟙_ C ⟶ X ⊗ H) :=
   ((λₗ[C] m).symm.homCongr (Iso.refl _)).trans (h.actTarget X Y).homEquiv.symm
 
-/-- A chosen representing object for the acted-on target is canonically isomorphic to X ⊗ H. -/
+/-- For any witness `K` of `[m,X ⊙ₗ n]`, the representing isomorphism is `K ≅ X ⊗ H`
+with `H = [m,n]`. -/
 def actTargetIso {K : C} (g : ModuleInternalHom C m (X ⊙ₗ n) K) : K ≅ X ⊗ H :=
   g.uniqueUpToIso (h.actTarget X Y)
 
-/-- A chosen representing object for the acted-on source is canonically isomorphic to H ⊗ Y. -/
+/-- For any witness `K` of `[X ⊙ₗ m,n]`, the representing isomorphism is `K ≅ H ⊗ Y`
+with `H = [m,n]` and `Y` right dual to `X`. -/
 def actSourceIso {K : C} (g : ModuleInternalHom C (X ⊙ₗ m) n K) : K ≅ H ⊗ Y :=
   g.uniqueUpToIso (h.actSource X Y)
 
