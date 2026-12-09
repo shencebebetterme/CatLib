@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.RegularDual
 public import CatLib.FusionCategory.DoubleDual
+public import CatLib.FusionCategory.FiniteDual
 public import CatLib.FusionCategory.Dimension.Morita
 public import CatLib.TensorCategory.BraidedAutoequivalence
 public import CatLib.FusionCategory.RelativeDeligne
@@ -49,6 +50,12 @@ counit supply its coevaluation and evaluation. -/
 
 #check ModuleAdjunction.exactPairing
 #check dualModuleCategoryRigid
+
+/-! For a finite semisimple module category, `Fun_C(M,M)` is finite
+multitensor. Over an algebraically closed field, a nonzero indecomposable
+action gives it scalar unit and hence a finite tensor structure. -/
+#check DualModuleCategory.finiteMultitensor
+#check DualModuleCategory.finiteTensor
 
 /-! The dual acts by evaluation. In the double dual, `X` acts by `m ↦ X ⊙ m`.
 For any nonzero semisimple module category over fusion `C`, this linear

@@ -58,6 +58,21 @@ end DoubleDual
 
 #print axioms CatLib.DualModuleCategory.doubleDualIsEquivalence
 
+section FiniteDual
+universe v u w
+variable (k : Type*) [Field k] [IsAlgClosed k] {B : Type u} [Category.{v} B] [FusionCategory k B]
+  {N : Type w} [Category.{v} N] [Abelian N] [Linear k N] [FiniteAbelianCategory k N]
+  [MonoidalLeftAction B N] [LinearModuleCategory B N k] [Nonempty (SimpleClass N)]
+  (ss : ∀ n : N, IsFiniteSemisimple n) (irr : IsIndecomposableSemisimpleAction (C := B) (M := N))
+
+example : FiniteTensorCategory k (DualModuleCategory B N k) :=
+  DualModuleCategory.finiteTensor k ss irr
+end FiniteDual
+
+#print axioms CatLib.FiniteAbelianCategory.ofProjectiveSeparator
+#print axioms CatLib.MonadAlgebras.finiteAbelian
+#print axioms CatLib.DualModuleCategory.finiteTensor
+
 section
 variable {D : Type*} [Category* D] (k : Type*) [Field k] [IsAlgClosed k] [FusionCategory k D]
   (A : D) [MonObj A]

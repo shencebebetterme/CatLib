@@ -7,7 +7,7 @@ public import CatLib.TensorCategory.Condensation.ModuleTensor
 public import CatLib.TensorCategory.Module.ModuleSemisimplicity
 public import CatLib.TensorCategory.Semisimple.FusionConstructors
 public import CatLib.TensorCategory.Semisimple.SemisimpleDuality
-public import CatLib.CategoryTheory.Abelian.FiniteProjectiveGenerator
+public import CatLib.CategoryTheory.Abelian.FiniteMonadAlgebras
 public import CatLib.FusionCategory.Center.AdjunctionMultiplicities
 
 /-! # Finiteness and the simple tensor unit after condensation
@@ -22,28 +22,6 @@ noncomputable section
 namespace CatLib
 open CategoryTheory Limits MonoidalCategory MonObj
 set_option backward.isDefEq.respectTransparency false
-
-namespace MonadAlgebras
-variable {C : Type*} [Category* C] [Preadditive C] (T : Monad C) [(T : C ⥤ C).Additive]
-  (k : Type*) [Semiring k] [Linear k C] [(T : C ⥤ C).Linear k]
-
-/-- Scalar multiplication on intertwiners is pointwise, `U(r • f) = r • U(f)`. -/
-@[instance_reducible] def homModule (X Y : T.Algebra) : Module k (X ⟶ Y) := by
-  letI : SMul k (X ⟶ Y) := ⟨fun r f => ⟨r • f.f, by
-    rw [Functor.map_smul, Linear.smul_comp, Linear.comp_smul, f.h]⟩⟩
-  exact Function.Injective.module k (T.forget.mapAddHom (X := X) (Y := Y))
-    T.forget.map_injective fun _ _ => rfl
-
-instance : Linear k T.Algebra where
-  homModule := homModule T k
-  smul_comp _ _ _ r f g := Monad.Algebra.Hom.ext (Linear.smul_comp _ _ _ r f.f g.f)
-  comp_smul _ _ _ f r g := Monad.Algebra.Hom.ext (Linear.comp_smul _ _ _ f.f r g.f)
-
-instance : T.forget.Linear k where map_smul _ _ := rfl
-instance : T.free.Additive where map_add := by intros; apply Monad.Algebra.Hom.ext; apply Functor.map_add
-instance : T.free.Linear k where map_smul f r := Monad.Algebra.Hom.ext ((T : C ⥤ C).map_smul r f)
-
-end MonadAlgebras
 
 /-- A finite semisimple separator `G ≅ ⨁ᵢ Sᵢ` contains representatives of all
 simple classes, since `Hom(G,S) ≠ 0` for every simple `S`. -/

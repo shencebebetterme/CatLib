@@ -55,12 +55,6 @@ variable (k : Type*) [Field k] {M : Type*} [Category* M] [Abelian M] [Linear k M
   [FiniteAbelianCategory k M] (T : Monad M) [(T : M ⥤ M).Additive] [(T : M ⥤ M).Linear k]
   [PreservesFiniteColimits (T : M ⥤ M)]
 
-/-- A right-exact linear monad on a finite abelian category has Hom-finite,
-finite-length algebras. Both assertions are detected on carrier objects. -/
-theorem locallyFinite : LocallyFinite k T.Algebra where
-  hom_finite _ _ := FiniteDimensional.of_injective (T.forget.mapLinearMap k) T.forget.map_injective
-  finite_length := FusionCenter.finiteLength_of_faithful_exact k T.forget
-
 /-- The free algebra on a separator is a separator. In a semisimple algebra
 category this gives finitely many simple classes, hence finite abelianness. -/
 theorem finiteAbelian_of_semisimple (ss : ∀ P : T.Algebra, IsFiniteSemisimple P) :
