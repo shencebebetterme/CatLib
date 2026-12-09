@@ -32,7 +32,8 @@ private theorem character_sum_simples (V : C) :
   conv_lhs => rw [GrothendieckRing.of_eq_sum_simples k V]
   simp [zsmul_eq_mul]
 
-private theorem character_sum_objects {ι : Type*} [Fintype ι] (V : ι → C) :
+/-- A Grothendieck ring character takes finite biproducts to sums. -/
+theorem character_sum_objects {ι : Type*} [Fintype ι] (V : ι → C) :
     χ (GrothendieckRing.of (⨁ V)) = ∑ j, χ (GrothendieckRing.of (V j)) := by
   rw [character_sum_simples k χ (⨁ V)]
   simp_rw [character_sum_simples k χ (V _)]

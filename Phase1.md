@@ -89,6 +89,8 @@ flowchart TD
   JoinDim --> Reduction["Centralizer dimensions reduce to symmetric subcategories"]
   Double --> Reduction
   Reduction --> Dim
+  Induction --> Partial["Right adjoint to relative forgetting, with FP dimension scaled by dim(D)"]
+  Partial --> Dim
   Fusion --> Decomp["Müger decomposition"]
   Rel["Supported summands in the relative center"] --> Decomp
   Factor --> Decomp
