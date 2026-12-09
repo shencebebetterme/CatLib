@@ -2,7 +2,7 @@ module
 
 public import CatLib.TensorCategory.Braided.Trivalent
 public import CatLib.TensorCategory.Condensation.LocalBraiding
-public import CatLib.TensorCategory.Condensation.FiniteModules
+public import CatLib.TensorCategory.Condensation.Fusion
 public import CatLib.TensorCategory.Condensation.QSystem
 public import CatLib.TensorCategory.Ribbon.Hierarchy
 public import CatLib.TensorCategory.Unitary.Modular

@@ -1,6 +1,7 @@
 import results.AnyonCondensation
 
 open CategoryTheory MonoidalCategory CatLib
+noncomputable section
 
 section
 variable (k : Type*) [Field k] {C : Type*} [Category* C] [FusionCategory k C]
@@ -17,6 +18,8 @@ example (h : IsConnectedEtaleAlgebraObject k A) :
 
 variable [IsCommMonObj A]
 
+example : (rightModuleMonad A).free.Monoidal := inferInstance
+
 -- Both paths around the square agree on the actual quotient defining M ⊗_A N.
 example (M N : LocalModules A) :
     RightModules.tensorQuotient M.obj N.obj ≫ (LocalModules.forget A).map (β_ M N).hom =
@@ -31,6 +34,7 @@ end
 #print axioms CatLib.RightModules.monoidal
 #print axioms CatLib.RightModules.finiteAbelian_of_separable
 #print axioms CatLib.RightModules.simple_unit
+#print axioms CatLib.RightModules.fusion
 #print axioms CatLib.LocalModules.braided
 #print axioms CatLib.LocalModules.twist
 

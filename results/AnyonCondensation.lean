@@ -1,6 +1,6 @@
 module
 
-public import CatLib.TensorCategory.Condensation.FiniteModules
+public import CatLib.TensorCategory.Condensation.Fusion
 public import CatLib.TensorCategory.Condensation.LocalBraiding
 public import CatLib.TensorCategory.Condensation.QSystem
 
@@ -24,6 +24,9 @@ category. Connectedness gives `dimₖ End_A(A) = 1`, hence a simple tensor unit.
 #check RightModules.finiteAbelian_of_separable
 #check RightModules.unitEndLinearEquiv
 #check RightModules.simple_unit
+#check RightModules.freeTensorIso
+#check RightModules.freeMonoidal
+#check RightModules.fusion
 
 /-! A local action satisfies `ρ ∘ c_{A,M} ∘ c_{M,A} = ρ`. On these modules
 the ambient braiding descends to the balanced quotient. If `θ_A = id`, the
