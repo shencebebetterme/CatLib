@@ -4,6 +4,7 @@ public import CatLib.FusionCategory.ClosedSimpleRibbon
 public import CatLib.FusionCategory.MugerCentralizer
 public import CatLib.Modular.MugerCriterion
 public import CatLib.FusionCategory.Dimension.Subcategory
+public import CatLib.FusionCategory.Dimension.Join
 public import CatLib.FusionCategory.Dimension.MugerDecomposition
 public import CatLib.FusionCategory.MugerLattice
 public import CatLib.FusionCategory.MugerDoubleCentralizer
@@ -27,6 +28,10 @@ public import CatLib.Modular.Centralizer
 -- simple classes. A proper inclusion strictly increases this dimension.
 #check CatLib.ClosedSimpleClasses.fpDim_eq_sum
 #check CatLib.ClosedSimpleClasses.strictMono_fpDim
+
+-- The dimensions of two fusion subcategories multiply to the product of the
+-- dimensions of their join and their intersection.
+#check CatLib.ClosedSimpleClasses.fpDim_mul_eq_sup_mul_inf
 
 -- A nondegenerate subcategory and its centralizer multiply to the ambient
 -- category by a braided equivalence. On exterior products this is tensor multiplication.
