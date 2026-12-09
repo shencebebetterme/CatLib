@@ -16,6 +16,9 @@ public import CatLib.Modular.Centralizer
 
 -- The centralizer of a generated join is the intersection of the two centralizers.
 #check CatLib.ClosedSimpleClasses.centralizer_sup
+
+-- An object lies in the centralizer precisely when its positive and negative
+-- lifts are isomorphic in the monoidal relative center of the inclusion.
 #check CatLib.ClosedSimpleClasses.mem_centralizer_iff_sectionIso
 
 -- A fusion subcategory has the sum of the squared ambient FP dimensions on its

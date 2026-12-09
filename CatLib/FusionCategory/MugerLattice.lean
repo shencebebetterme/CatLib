@@ -2,7 +2,7 @@ module
 
 public import CatLib.FusionCategory.MugerCentralizer
 public import CatLib.FusionCategory.SubcategoryLattice
-public import CatLib.CategoryTheory.Monoidal.RelativeCenter
+public import CatLib.CategoryTheory.Monoidal.RelativeCenterTensor
 
 /-! # Centralization in the lattice of fusion subcategories
 
