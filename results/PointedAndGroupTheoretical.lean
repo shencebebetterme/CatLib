@@ -8,6 +8,7 @@ public import CatLib.Models.GradedVec.Twist.DoubleVerlinde
 public import CatLib.Models.GradedVec.Twist.DoubleTMatrix
 public import CatLib.Models.GradedVec.Twist.DoubleSubcategoryClassification
 public import CatLib.Models.GradedVec.Twist.DoubleLagrangian
+public import CatLib.Models.GradedVec.Twist.EtaleDimension
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -201,4 +202,15 @@ Z(k_ψ[H]), with dψ = (ω|H)⁻¹, up to algebra isomorphism. -/
 #check CatLib.IsLagrangianAlgebra.isIso
 #check CatLib.TwistedGradedVec.exists_subgroupFullCenter
 #check CatLib.TwistedDouble.subgroupLagrangian
+#check CatLib.TwistedDouble.subgroupLagrangian_iso_of_morita
 #check CatLib.TwistedDouble.lagrangian_iff_subgroup
+
+/-! ## Equivariant twisted subgroup algebras
+
+For F ◁ H ≤ G, transfer gives one line for each (a,xH) with x⁻¹ax ∈ F.
+Its dimension is [G:H]|F|. On F the action is determined by γ. -/
+#check CatLib.TwistedEtaleDatum
+#check CatLib.TwistedEtaleDatum.epsilon_on_F
+#check CatLib.IsSubgroupAlgebraCochain.fullSupport
+#check CatLib.TwistedEtaleDatum.centerObject
+#check CatLib.TwistedEtaleDatum.fpDim

@@ -14,7 +14,7 @@ precisely when it is isomorphic to one of these models.
 noncomputable section
 namespace CatLib.TwistedDouble
 open CategoryTheory FusionCenter TwistedGradedVec
-open scoped CategoryTheory.Obj
+open scoped CategoryTheory.Obj Classical
 attribute [local instance] centerRigid FusionCategory.center
 set_option backward.isDefEq.respectTransparency false
 universe u
@@ -32,6 +32,21 @@ abbrev subgroupLagrangian : Mon (Rep h n) :=
 theorem subgroupLagrangian_lagrangian :
     IsLagrangianAlgebra k (subgroupLagrangian h n H ψ hψ).X :=
   (subgroupFullCenter_lagrangian h H ψ hψ).map (E)
+
+omit [CharZero k] in
+/-- Morita equivalent subgroup algebras give isomorphic Lagrangian algebras
+in Repᵣ(D^ω(G)), by applying the braided equivalence to Z(A) ≅ Z(B). -/
+theorem subgroupLagrangian_iso_of_morita (K : Subgroup G) (φ : K → K → kˣ)
+    (hφ : IsSubgroupAlgebraCochain ω K φ)
+    (mor : AlgebraMoritaEquivalent
+      (GradedVec.SubgroupAlgebra.algebra H (Set.toFinite _) ψ hψ h)
+      (GradedVec.SubgroupAlgebra.algebra K (Set.toFinite _) φ hφ h)) :
+    Nonempty (subgroupLagrangian h n H ψ hψ ≅ subgroupLagrangian h n K φ hφ) := by
+  let A := GradedVec.SubgroupAlgebra.algebra H (Set.toFinite _) ψ hψ h
+  let B := GradedVec.SubgroupAlgebra.algebra K (Set.toFinite _) φ hφ h
+  obtain ⟨i⟩ := FullCenter.algebraIso_of_morita (FullCenter.ofFusion k A.X)
+    (FullCenter.ofFusion k B.X) mor
+  exact ⟨(E).functor.mapMon.mapIso ((CommMon.forget₂Mon _).mapIso i)⟩
 
 /-- The Lagrangian algebras of the double are exactly the images of
 Z(k_ψ[H]) for H ≤ G and dψ = (ω|H)⁻¹, up to algebra isomorphism. -/

@@ -15,11 +15,15 @@ Take a finite group $G$ and an algebraically closed field $k$ of characteristic 
 | Double simples | Orbits and projective induction | For each conjugacy representative $g$, simples supported on its class correspond to irreducible projective representations of $C_G(g)$ with multiplier $\omega(g,x,y)\omega(x,y,g)/\omega(x,g,y)$ in the DPR convention. |
 | Double modular data | Character theory, canonical ribbon structure, Verlinde formula | For $([g],\pi)$ the dimension is $\lvert[g]\rvert\dim\pi$ and the twist is $\mathrm{tr}\,\pi(g)/\dim\pi$. Compute normalized $S$ by tracing the double crossing on commuting degree pairs, with $S_{00}=1/\lvert G\rvert$, and obtain fusion coefficients by Verlinde. |
 | Fusion subcategories | Double simples and their centralization | Classify by pairs $K,H$ of elementwise commuting normal subgroups and a $G$-invariant $\omega$-bicharacter on $K\times H$. |
+| Connected étale algebras | Projective conjugation, twisted subgroup algebras, transfer | For $F\trianglelefteq H\leq G$ take the subgroup algebra on $F$ with an equivariant structure satisfying Davydov–Simmons (16)–(18). Transfer to $G$ gives $A(H,F,\gamma,\varepsilon)$ of dimension $[G:H]\,\lvert F\rvert$. Recover the labels from a primitive idempotent of the neutral fibre. |
+| Local modules of a twisted double | Transfer to $H$, condensation of the normal subgroup $F$, pointed reconstruction | The local category is braided equivalent to $Z(\mathrm{Vec}_{H/F}^{\bar\omega})$ and has dimension $\lvert H/F\rvert^2$. Thus the algebra is Lagrangian exactly when $F=H$. |
 | Lagrangian algebras | Module-category classification, full centers | Full centers of the subgroup algebras give all connected étale Lagrangian algebras. Their algebra isomorphism classes correspond to the module-category equivalence classes. |
 | Tambara–Yamagami classification | Associator normal form, pentagon, categorical reconstruction | With noninvertible simple $m$ and $m^2=\bigoplus_{a\in A}a$, tensor equivalence classes correspond to finite abelian $A$, symmetric nondegenerate bicharacters $\chi$, and $\tau^2=\lvert A\rvert^{-1}$, up to isometry preserving $\tau$. |
 | $SU(2)_l$ | Root-of-unity tilting or Temperley–Lieb quotient, ribbon trace | For each $l\geq1$, construct the complex MTC at $q=e^{\pi i/(l+2)}$. Its simples are $0,\ldots,l$ with truncated Clebsch–Gordan fusion and normalized $S_{ij}=\sqrt{2/(l+2)}\sin((i+1)(j+1)\pi/(l+2))$. |
 
 ## Formalized results
+
+Davydov–Simmons use a leftward associator $\alpha$ and a left action. In CatLib the rightward associator is $\omega=\alpha^{-1}$. Consequently $d\gamma=\alpha|_F$ reads $\gamma(a,b)\gamma(ab,c)=\omega(a,b,c)\gamma(b,c)\gamma(a,bc)$. Write $r_x(e_a)=R(x,a)e_{x^{-1}ax}$. The left action is inverse transport, so $\varepsilon_x(f)=R(x,xfx^{-1})^{-1}$. This gives $\varepsilon_f(g)=\gamma(f,g)/\gamma(fgf^{-1},f)$ for $f,g\in F$.
 
 The change-of-cocycle theorem is implemented in `CatLib.Models.GradedVec.Twist.Cohomology`.
 It uses Mathlib's third group cohomology with trivial coefficients. The grading group is recovered in
@@ -48,6 +52,10 @@ For a dimension-one simple $L$ and a central object $Z$, if the half-braiding ca
 The bijection `TwistedDouble.subcategoryClassification` classifies fusion subcategories of the representation category by triples $(K,H,B)$. On each nonzero flux $M p_a$ the membership test is $a\in K$ and $r_b=B(a,b)\,\mathrm{id}$ for every $b\in H$. The regular object built from twisted functions on the cosets of $H$ detects both support and scalar action. The Müger centralizer corresponds to $(H,K,(B^T)^{-1})$. Recovering the two support groups and using the double centralizer theorem proves exhaustiveness.
 
 The theorem `FullCenter.lagrangian` applies to any algebra $A$ in a fusion category $C$ for which $C_A$ is nonzero, semisimple and indecomposable. The central action on $C_A$ carries $Z(A)$ to the canonical algebra of the dual as an algebra. Conversely, restricting the action of a Lagrangian algebra $L$ to an indecomposable component of $C_{U(L)}$ yields an algebra map $L\to Z(A)$. It is invertible by simplicity of the regular module and equality of dimensions. For the double, `TwistedDouble.lagrangian_iff_subgroup` proves that an algebra is Lagrangian exactly when it is isomorphic to the transported full center of some $k_\psi[H]$.
+
+The corollary `TwistedDouble.subgroupLagrangian_iso_of_morita` applies Morita invariance of the full center to two subgroup algebras and transports the algebra isomorphism to the double.
+
+The parameters `TwistedEtaleDatum` encode the three equivariance laws. The construction `IsSubgroupAlgebraCochain.fullSupport` supplies the forced action when $F=H$. The central object is given by coset sections. In degree $a$, the line at $xH$ occurs precisely for $x^{-1}ax\in F$. Evaluation at representatives gives coordinates, and reindexing by $(xH,x^{-1}ax)$ proves `TwistedEtaleDatum.fpDim`.
 
 The converse to Morita invariance for the subgroup labels, the separate identities for $R$ in the tensor cube of the algebra, the Tambara–Yamagami classification and the general $SU(2)_l$ construction remain open.
 

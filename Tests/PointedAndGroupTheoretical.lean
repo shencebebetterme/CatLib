@@ -266,6 +266,25 @@ example (P : DoubleTriple ω) (M : TwistedDouble.Rep h n) :
       P.objects h ((TwistedDouble.braidedCenterEquivalence h n).inverse.obj M) :=
   TwistedDouble.subcategoryClassification_iff h n P M
 
+example (H K : Subgroup G) (ψ : H → H → kˣ) (φ : K → K → kˣ)
+    (hψ : IsSubgroupAlgebraCochain ω H ψ) (hφ : IsSubgroupAlgebraCochain ω K φ)
+    (mor : AlgebraMoritaEquivalent
+      (GradedVec.SubgroupAlgebra.algebra H (Set.toFinite _) ψ hψ h)
+      (GradedVec.SubgroupAlgebra.algebra K (Set.toFinite _) φ hφ h)) :
+    Nonempty (TwistedDouble.subgroupLagrangian h n H ψ hψ ≅
+      TwistedDouble.subgroupLagrangian h n K φ hφ) :=
+  TwistedDouble.subgroupLagrangian_iso_of_morita h n H ψ hψ K φ hφ mor
+
+example (P : TwistedEtaleDatum ω) (f g : P.F) :
+    P.ε (Subgroup.inclusion P.le f) g = P.γ f g / P.γ (f*g*f⁻¹) f :=
+  P.epsilon_on_F f g
+
+attribute [local instance] FusionCenter.centerRigid FusionCategory.center
+
+example (P : TwistedEtaleDatum ω) :
+    fusionFPDim k (P.centerObject h n) = (P.H.index : ℝ) * Nat.card P.F :=
+  P.fpDim h n
+
 example (H : Subgroup G) (ψ : H → H → kˣ) (hψ : IsSubgroupAlgebraCochain ω H ψ) :
     IsLagrangianAlgebra k (TwistedDouble.subgroupLagrangian h n H ψ hψ).X :=
   TwistedDouble.subgroupLagrangian_lagrangian h n H ψ hψ
@@ -364,3 +383,7 @@ end ComplexDouble
 #print axioms IsLagrangianAlgebra.isIso
 #print axioms TwistedGradedVec.exists_subgroupFullCenter
 #print axioms TwistedDouble.lagrangian_iff_subgroup
+#print axioms TwistedDouble.subgroupLagrangian_iso_of_morita
+#print axioms IsSubgroupAlgebraCochain.fullSupport
+#print axioms TwistedEtaleDatum.epsilon_on_F
+#print axioms TwistedEtaleDatum.fpDim

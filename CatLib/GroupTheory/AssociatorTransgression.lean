@@ -47,6 +47,15 @@ def doubleTheta (g x y : G) : A :=
 def conjugationCochain (x a b : G) : A :=
   ω a b x * ω x (rightConjugation x a) (rightConjugation x b) / ω a x (rightConjugation x b)
 
+/-- The mixed identity Γ_x(b,aᵇ)θ_a(b,x) = Γ_x(a,b)θ_a(x,bˣ)
+expresses equivariance of the crossing. It holds for every three-cochain. -/
+theorem conjugationCochain_crossing (a b x : G) :
+    conjugationCochain ω x b (rightConjugation b a) * doubleTheta ω a b x =
+      conjugationCochain ω x a b * doubleTheta ω a x (rightConjugation x b) := by
+  apply Additive.ofMul.injective
+  simp only [doubleTheta,conjugationCochain,slide,conjugate_twice,ofMul_mul,ofMul_div]
+  abel
+
 variable {ω} (h : IsAssociatorCocycle ω)
 private abbrev w (a b c : G) : Additive A := Additive.ofMul (ω a b c)
 

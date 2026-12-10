@@ -74,13 +74,8 @@ private theorem r_right (a b x : G) : (E (a,x) ⊗ₜ[k] E (b,x)) * (rMatrix h n
 omit [Fintype G] in
 private theorem crossing_scalar (a b x : G) :
     γ x a b * θ (MulAut.conj a b) a x = γ x (MulAut.conj a b) a * θ (MulAut.conj a b) x (rightConjugation x a) := by
-  have r : x * rightConjugation x a = a*x := by simp [rightConjugation,← mul_assoc]
   have l : rightConjugation a (MulAut.conj a b) = b := by simp [rightConjugation,mul_assoc]
-  have t : rightConjugation (a*x) (MulAut.conj a b) = rightConjugation x b := by
-    simp [rightConjugation,mul_assoc]
-  apply Additive.ofMul.injective
-  simp only [doubleTheta,conjugationCochain,r,l,t,ofMul_mul,ofMul_div]
-  abel
+  simpa only [l] using conjugationCochain_crossing ω (MulAut.conj a b) a x
 
 private theorem r_basis (g x : G) : (rMatrix h n).val * coproduct h n (E (g,x)) =
     (Algebra.TensorProduct.comm k D D (coproduct h n (E (g,x)))) * (rMatrix h n).val := by
