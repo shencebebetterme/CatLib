@@ -107,3 +107,14 @@ example (ω : G → G → G → kˣ) (hω : IsAssociatorCocycle ω) (H : Subgrou
 #print axioms GradedVec.SubgroupAlgebra.algebra
 #print axioms exists_subgroupAlgebraCochain_iff
 #print axioms TwistedGradedVec.exists_twistedSubgroupModuleEquivalence
+
+example (ω : G → G → G → kˣ) (hω : IsAssociatorCocycle ω)
+    (H : Subgroup G) (finite : (H : Set G).Finite) (ψ φ : H → H → kˣ)
+    (hψ : IsSubgroupAlgebraCochain ω H ψ) (hφ : IsSubgroupAlgebraCochain ω H φ)
+    (s : H → kˣ) (hs : ∀ a b, ψ a b * s (a*b) = s a * s b * φ a b) :
+    Nonempty (GradedVec.SubgroupAlgebra.algebra H finite ψ hψ hω ≅ GradedVec.SubgroupAlgebra.algebra H finite φ hφ hω) :=
+  (GradedVec.SubgroupAlgebra.iso_iff_rescaling H finite hω ψ φ hψ hφ).mpr ⟨s, hs⟩
+
+#print axioms GradedVec.SubgroupAlgebra.iso_iff_rescaling
+#print axioms TwistedGradedVec.cosetSimpleEquiv
+#print axioms TwistedGradedVec.exists_conjugate_stabilizers

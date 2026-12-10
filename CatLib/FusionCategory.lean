@@ -2,6 +2,8 @@ module
 
 public import CatLib.FusionCategory.Pointed.Classification
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
+public import CatLib.FusionCategory.Pointed.ModuleCosets
+public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.Dimension.LocalModules
 public import CatLib.FusionCategory.Dimension.LocalGlobal
