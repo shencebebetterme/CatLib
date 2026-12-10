@@ -41,3 +41,12 @@ example [IsAlgClosed k] {C : Type*} [Category.{u} C] [PointedFusionCategory k C]
 
 #print axioms TwistedGradedVec.equivalent_ofClass
 #print axioms PointedFusionCategory.exists_gradedPresentation
+
+-- An equivalence preserving the labeled simple objects detects equality in H³, over any field.
+example {ω η : G → G → G → kˣ} (hω : IsAssociatorCocycle ω) (hη : IsAssociatorCocycle η)
+    (e : TwistedGradedVec ω hω ≌ TwistedGradedVec η hη) [e.functor.Linear k] [e.functor.Monoidal]
+    (lines : ∀ a : G, Nonempty (e.functor.obj (GradedVec.line k a) ≅ GradedVec.line k a)) :
+    hω.cohomologyClass = hη.cohomologyClass :=
+  (TwistedGradedVec.equivalent_preserving_lines_iff hω hη).mp ⟨e, inferInstance, ⟨inferInstance⟩, lines⟩
+
+#print axioms TwistedGradedVec.equivalent_preserving_lines_iff

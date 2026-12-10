@@ -23,7 +23,7 @@ Take a finite group $G$ and an algebraically closed field $k$ of characteristic 
 
 The change-of-cocycle theorem is implemented in `CatLib.Models.GradedVec.Twist.Cohomology`.
 It uses Mathlib's third group cohomology with trivial coefficients. The grading group is recovered in
-`CatLib.Models.GradedVec.Twist.GradingGroup`. A tensor equivalence of two models induces a group isomorphism. Each third cohomology class gives a model, and different cocycle representatives give linearly tensor equivalent categories.
+`CatLib.Models.GradedVec.Twist.GradingGroup`. A tensor equivalence of two models induces a group isomorphism. For fixed labels, equivalence preserving the degree of every line is equivalent to equality in third cohomology, over any field and for any group. Each third cohomology class gives a model, and different cocycle representatives give linearly tensor equivalent categories.
 
 For an arbitrary pointed fusion category over an algebraically closed field, `PointedFusionCategory.exists_gradedPresentation` constructs the finite grading group, a linear equivalence via graded multiplicity spaces, and natural unit and tensor comparisons. Identifying the associativity defect of these comparisons and proving uniqueness up to group relabeling remain open here. The subsequent rows remain targets.
 

@@ -1,7 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Pointed.GradedPresentation
-public import CatLib.Models.GradedVec.Twist.Cohomology
+public import CatLib.Models.GradedVec.Twist.LabeledClassification
 public import CatLib.Models.GradedVec.Twist.GradingGroup
 public import CatLib.Models.GradedVec.TwistedFusion
 
@@ -19,6 +19,9 @@ public import CatLib.Models.GradedVec.TwistedFusion
 #check CatLib.TwistedGradedVec.equivalent_ofClass
 #check CatLib.TwistedGradedVec.gaugeTensor
 #check CatLib.TwistedGradedVec.equivalent_of_cohomologyClass_eq
+
+-- With degrees fixed, Vec_G^ω and Vec_G^η are linearly tensor equivalent exactly when [ω] = [η].
+#check CatLib.TwistedGradedVec.equivalent_preserving_lines_iff
 
 -- The tensor-invertible classes of Vec_G^ω form the group G, via g ↦ [k_g].
 -- A tensor equivalence of two models therefore recovers an isomorphism of grading groups.
