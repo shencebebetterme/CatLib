@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Center.UnderlyingModules
+public import CatLib.FusionCategory.Center.LagrangianTransport
 public import CatLib.TensorCategory.Condensation.CentralBimodules
 
 /-! # The bimodule comparison associated to an equivalence of centers

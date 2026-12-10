@@ -3,7 +3,7 @@ module
 public import CatLib.FusionCategory.Witt.ComponentPresentation
 public import CatLib.FusionCategory.Witt.Lagrangian
 public import CatLib.FusionCategory.Center.FullCenterLagrangian
-public import CatLib.FusionCategory.Center.UnderlyingModules
+public import CatLib.FusionCategory.Center.UnderlyingEtaleModules
 public import CatLib.FusionCategory.Dimension.LagrangianExtension
 public import CatLib.FusionCategory.EtaleExtensions
 

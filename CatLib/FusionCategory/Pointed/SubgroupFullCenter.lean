@@ -1,7 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Center.FullCenterLagrangian
-public import CatLib.FusionCategory.Center.UnderlyingModules
+public import CatLib.FusionCategory.Center.UnderlyingEtaleModules
 public import CatLib.FusionCategory.Pointed.SubgroupEmbedding
 public import CatLib.FusionCategory.Pointed.SubgroupModules
 
