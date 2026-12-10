@@ -1,6 +1,6 @@
 module
 
-public import CatLib.FusionCategory.SuperWitt.Embedding
+public import CatLib.FusionCategory.BraidedEmbedding
 public import CatLib.Models.SuperVectorSpaces
 public import CatLib.Models.FiniteGroupRepresentations.Dimension
 public import CatLib.FusionCategory.Dimension.MugerCentralizer

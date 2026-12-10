@@ -76,4 +76,33 @@ theorem centralizes (X Y : C) :
   exact centralizes_map_iff j.F X Y
 
 end LinearBraidedEmbedding
+
+namespace LinearBraidedEmbedding
+
+variable {k : Type*} [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Category* D]
+  [BraidedFusionCategory k C] [BraidedFusionCategory k D]
+  (j : LinearBraidedEmbedding k C D)
+
+/-- An object belongs to `im(j)′` precisely when it centralizes every `j(X)`. -/
+theorem centralizer_mem (W : D) :
+    (FusionImage.classes k j.F j.ff).centralizer.property W ↔ ∀ X, Centralizes (j.F.obj X) W := by
+  rw [ClosedSimpleClasses.centralizer, centralizerClasses_property]
+  constructor
+  · exact fun h X => (h _ ((FusionImage.property k j.F j.ff _).mpr
+      (j.F.obj_mem_essImage X))).symm
+  · intro h V hv
+    obtain ⟨X,⟨e⟩⟩ := (FusionImage.property k j.F j.ff V).mp hv
+    exact (h X).symm.of_mono_right e.inv
+
+/-- The inclusion of `im(j)′` realizes the complementary essential image. -/
+theorem centralizer_ι_essImage (W : D) :
+    (FusionImage.classes k j.F j.ff).centralizer.property.ι.essImage W ↔
+      ∀ X, Centralizes (j.F.obj X) W := by
+  rw [← j.centralizer_mem]
+  constructor
+  · rintro ⟨U,⟨e⟩⟩
+    exact (FusionImage.classes k j.F j.ff).centralizer.property.prop_of_iso e U.property
+  · exact fun h => ⟨⟨W,h⟩,⟨Iso.refl _⟩⟩
+
+end LinearBraidedEmbedding
 end CatLib
