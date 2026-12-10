@@ -4,7 +4,7 @@ public import CatLib.FusionCategory.Pointed.Classification
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
 public import CatLib.Models.GradedVec.Twist.DoubleAssociator
-public import CatLib.Models.GradedVec.Twist.DoubleRibbon
+public import CatLib.Models.GradedVec.Twist.DoubleVerlinde
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -158,3 +158,15 @@ Over ℂ the normalization d(k_g) = 1 gives d([g],π) = |[g]| dim π. -/
 #check CatLib.TwistedDouble.fpDim_simpleModule
 #check CatLib.TwistedGradedVec.centerRibbon_modular
 #check CatLib.TwistedDouble.quantumDim_simpleModule
+
+/-! ## Characters, S-matrix and fusion
+
+Only commuting degrees contribute to Sᵢⱼ = |G|⁻¹ ∑_{ab=ba} χᵢ(a,b) χⱼ(b,a).
+Verlinde's sum computes dim Hom(Mₗ, Mᵢ ⊗ Mⱼ) for the induced right modules. -/
+#check CatLib.TwistedGradedVec.centerTrace_eq_totalTrace
+#check CatLib.ConjugacySection.inducedCharacter
+#check CatLib.TwistedDouble.centerClassification
+#check CatLib.TwistedDouble.labelS
+#check CatLib.TwistedDouble.normalizedS_label
+#check CatLib.FusionCenter.center_verlinde
+#check CatLib.TwistedDouble.fusionMultiplicity_label

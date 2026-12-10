@@ -41,7 +41,9 @@ For any field, `TwistedDouble.simpleClassification` identifies the simple isomor
 
 Over an algebraically closed field of characteristic zero, `TwistedDouble.repFusion` supplies the fusion structure for the braided right-module category. Its global FP dimension is $|G|^2$, and the FP dimension of every module is its vector-space dimension. Over $\mathbb C$, the spherical pivot with $d(k_g)=1$ induces a modular ribbon on the center. The ribbon trace of the identity on the corresponding central object gives `TwistedDouble.quantumDim_simpleModule`, namely $d([g],\pi)=|[g]|\dim\pi$.
 
-The separate identities for $R$ in the tensor cube of the algebra, the $S,T$ and fusion formulas, the fusion subcategory and Lagrangian algebra classifications, the Tambara–Yamagami classification and the general $SU(2)_l$ construction remain open.
+For the normalized positive Hopf link, `TwistedDouble.normalizedS_label` gives $S_{ij}=|G|^{-1}\sum_{ab=ba}\chi_i(a,b)\chi_j(b,a)$. A noncommuting pair has zero diagonal block. For $i=([g],\pi)$ and $a\in[g]$, put $c=s_a b s_a^{-1}$. The commuting-pair character is $\chi_i(a,b)=\theta_g(s_a,b)\theta_g(c,s_a)^{-1}\operatorname{tr}\pi(c)$, extended by zero off the orbit. The general theorem `FusionCenter.center_verlinde` uses unitarity of the normalized center matrix. Its specialization `TwistedDouble.fusionMultiplicity_label` computes $\dim\operatorname{Hom}(M_l,M_i\otimes M_j)=\sum_a S_{ia}S_{ja}\overline{S_{la}}/(d_a/|G|)$ for the actual induced modules.
+
+The separate identities for $R$ in the tensor cube of the algebra, the $T$ formula, the fusion subcategory and Lagrangian algebra classifications, the Tambara–Yamagami classification and the general $SU(2)_l$ construction remain open.
 
 ## Sources
 

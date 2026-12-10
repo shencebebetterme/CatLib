@@ -269,6 +269,23 @@ example (g : G) (P : ProjectiveIrrep (centralizerMultiplier ω g)) :
       (Nat.card (conjugatesOf g) : ℂ) * Module.finrank ℂ P.space :=
   TwistedDouble.quantumDim_simpleModule h n P
 
+open TwistedGradedVec FusionCenter CategoryTheory.MonoidalCategory
+attribute [local instance] centerRigid fusionCategory_center
+
+example [Fintype (SimpleClass (TwistedGradedVec ω h))] (i j : TwistedDouble.SimpleLabel ω) :
+    centerNormalizedS (normalizedPivot h) (centerRibbon h)
+      (TwistedDouble.centerClassification h n i) (TwistedDouble.centerClassification h n j) =
+    TwistedDouble.labelS i j :=
+  TwistedDouble.normalizedS_label h n i j
+
+example (i j l : TwistedDouble.SimpleLabel ω) :
+    letI := TwistedDouble.labelFintype h n
+    (Module.finrank ℂ (TwistedDouble.labelModule h n l ⟶
+      TwistedDouble.labelModule h n i ⊗ TwistedDouble.labelModule h n j) : ℂ) =
+      TwistedDouble.fusionSum i j l := by
+  let := TwistedDouble.labelFintype h n
+  exact TwistedDouble.fusionMultiplicity_label h n i j l
+
 end ComplexDouble
 
 #print axioms TwistedDouble.basis_mul
@@ -308,3 +325,8 @@ end ComplexDouble
 #print axioms TwistedDouble.fpDim_simpleModule
 #print axioms TwistedGradedVec.centerRibbon_modular
 #print axioms TwistedDouble.quantumDim_simpleModule
+#print axioms TwistedGradedVec.centerTrace_eq_totalTrace
+#print axioms TwistedGradedVec.hopfLink_eq_sum
+#print axioms TwistedDouble.normalizedS_label
+#print axioms FusionCenter.center_verlinde
+#print axioms TwistedDouble.fusionMultiplicity_label
