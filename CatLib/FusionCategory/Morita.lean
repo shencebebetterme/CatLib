@@ -1,0 +1,26 @@
+module
+
+public import CatLib.FusionCategory.DualUnit
+public import CatLib.FusionCategory.DoubleDual
+public import CatLib.FusionCategory.Center.EquivalentDimensions
+public import CatLib.FusionCategory.Center.FullCenter
+public import CatLib.TensorCategory.Module.FullCenterMorita
+public import CatLib.FusionCategory.Center.DominantMorita
+public import CatLib.FusionCategory.Center.Morita
+public import CatLib.FusionCategory.Center.LagrangianTransport
+public import CatLib.FusionCategory.Center.UnderlyingModules
+public import CatLib.FusionCategory.Center.UnderlyingBimodules
+public import CatLib.FusionCategory.Center.MoritaCriterion
+public import CatLib.FusionCategory.Center.CentralTranslationDominance
+public import CatLib.FusionCategory.FiniteDual
+public import CatLib.FusionCategory.SemisimpleDual
+public import CatLib.FusionCategory.Dimension.Morita
+public import CatLib.FusionCategory.Morita.InvertibleClasses
+public import CatLib.FusionCategory.RelativeDeligne
+public import CatLib.FusionCategory.SemisimpleRelativeDeligne
+public import CatLib.TensorCategory.Module.RelativeDeligneFunctor
+public import CatLib.TensorCategory.BraidedAutoequivalence
+public import CatLib.TensorCategory.Module.DualRigidity
+public import CatLib.FusionCategory.RegularDual
+
+/-! # Dual categories, relative Deligne products and categorical Morita equivalence -/

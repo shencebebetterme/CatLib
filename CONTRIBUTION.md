@@ -30,3 +30,21 @@ When the proof of a special case works under weaker hypotheses, extract the gene
 | A paper's hypotheses for a particular application, numbered results, case analyses, and supporting data specific to its proof | The corresponding development under `papers/`, in the order of the paper. |
 
 When a passage serves both purposes, put the reusable statement and proof in the subject module. Import it in the reader and derive the source formulation there, with its original notation and numbering.
+
+## 3. Keep imports close to the mathematics
+
+Choose the smallest set of assumptions that makes a construction meaningful. For example,
+[`RightModules`](CatLib/TensorCategory/Module/InternalRightModules.lean) needs a monoidal
+category, [regular module maps](CatLib/TensorCategory/Module/RegularModuleHom.lean) use
+linearity, and [tensoring two right modules](CatLib/TensorCategory/Condensation/ModuleTensor.lean)
+uses the braiding and a commutative algebra. State each result at the level where its proof works.
+
+Import the module that provides each essential definition or instance. Use subject entry points
+such as [`CatLib.FusionCategory.AlgebraModules`](CatLib/FusionCategory/AlgebraModules.lean)
+to collect these files for clients. Keep a standalone test with only the intended imports.
+When an unwanted dependency has previously slipped in, use `assert_not_exists` on a
+representative declaration as in [the foundation tests](Tests/ModuleFoundations.lean).
+
+Write formulas in Lean comments using Unicode notation in backticks. For example, the two
+maps in the regular module adjunction are `f ↦ η[A] ≫ f.f` and `g ↦ (λ_ A).inv ≫ g ▷ A ≫ M.a`.
+Include a short explanation of the objects and the role of the maps.

@@ -1,57 +1,23 @@
 module
 
-public import CatLib.FusionCategory.Pointed.Classification
-public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
-public import CatLib.FusionCategory.Pointed.SubgroupModules
-public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
-public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
-public import CatLib.FusionCategory.Dimension.Condensation
-public import CatLib.FusionCategory.Dimension.LocalModules
-public import CatLib.FusionCategory.Dimension.LocalGlobal
-public import CatLib.FusionCategory.LagrangianModules
-public import CatLib.FusionCategory.Center.Condensation
-public import CatLib.FusionCategory.Center.NegativeCondensation
-public import CatLib.TensorCategory.Condensation.DaggerRetracts
-public import CatLib.TensorCategory.Condensation.OrthogonalTensor
-public import CatLib.FusionCategory.UnitaryCondensation
-public import CatLib.FusionCategory.LocalModuleRibbon
-public import CatLib.FusionCategory.EtaleExtensions
-public import CatLib.FusionCategory.SequentialCondensation
-public import CatLib.TensorCategory.Condensation.ReverseTensor
-public import CatLib.TensorCategory.Condensation.InductionCentralizer
-public import CatLib.TensorCategory.Condensation.ExtensionEquivalence
-public import CatLib.FusionCategory.Center.EquivalentDimensions
-public import CatLib.FusionCategory.Center.FullCenter
+-- Module categories, Morita theory and condensation
+public import CatLib.FusionCategory.AlgebraModules
+public import CatLib.FusionCategory.Morita
+public import CatLib.FusionCategory.Condensation
+public import CatLib.FusionCategory.Pointed
 
--- Fusion categories and their centers
+-- Dimensions, indicators and sphericalization
+public import CatLib.FusionCategory.Indicators
+public import CatLib.FusionCategory.Sphericalization
 public import CatLib.FusionCategory.Dimension.FrobeniusPerron
-public import CatLib.FusionCategory.Dimension.ModuleCategory
-public import CatLib.FusionCategory.DualUnit
-public import CatLib.FusionCategory.DoubleDual
-public import CatLib.FusionCategory.Center.DominantMorita
-public import CatLib.FusionCategory.Center.Morita
-public import CatLib.FusionCategory.Center.LagrangianTransport
-public import CatLib.FusionCategory.Center.UnderlyingModules
-public import CatLib.FusionCategory.Center.UnderlyingBimodules
-public import CatLib.FusionCategory.Center.MoritaCriterion
-public import CatLib.FusionCategory.Center.CentralTranslationDominance
-public import CatLib.FusionCategory.FiniteDual
-public import CatLib.FusionCategory.SemisimpleDual
-public import CatLib.FusionCategory.Dimension.Morita
-public import CatLib.FusionCategory.Morita.InvertibleClasses
-public import CatLib.FusionCategory.RelativeDeligne
-public import CatLib.FusionCategory.SemisimpleRelativeDeligne
-public import CatLib.TensorCategory.Module.RelativeDeligneFunctor
-public import CatLib.TensorCategory.BraidedAutoequivalence
-public import CatLib.TensorCategory.Module.DualRigidity
-public import CatLib.FusionCategory.RegularDual
 public import CatLib.FusionCategory.Dimension.PseudoUnitary
 public import CatLib.FusionCategory.Dimension.CharacterEquality
 public import CatLib.FusionCategory.Dimension.GaloisConjugate
 public import CatLib.FusionCategory.Dimension.Casimir
+
+-- Centers, modular data and centralizers
 public import CatLib.FusionCategory.Center.RestrictionGram
 public import CatLib.FusionCategory.Center.InductionMonodromyTrace
-public import CatLib.FusionCategory.Indicators.GeneralizedWindingTrace
 public import CatLib.FusionCategory.Center.DoubleIndicatorKernel
 public import CatLib.FusionCategory.Center.ModularLevel
 public import CatLib.FusionCategory.Center.CyclotomicDiagonals
@@ -65,44 +31,15 @@ public import CatLib.FusionCategory.Center.DeligneFactorization
 public import CatLib.FusionCategory.Center.MugerNondegenerate
 public import CatLib.FusionCategory.Dimension.Subcategory
 public import CatLib.FusionCategory.MugerLattice
+
+-- Grothendieck rings and fusion spaces
 public import CatLib.FusionCategory.FusionCategoryIntegrality
 public import CatLib.FusionCategory.FusionTensorPowers
 public import CatLib.FusionCategory.Grothendieck.MultifusionRing
 public import CatLib.FusionCategory.Grothendieck.NearGroup
 public import CatLib.FusionCategory.Grothendieck.TableRealization
-public import CatLib.FusionCategory.Indicators.HigherIndicator
-public import CatLib.FusionCategory.Indicators.TwistLevelField
-public import CatLib.FusionCategory.Indicators.PolynomialInduction
-public import CatLib.FusionCategory.Indicators.FourthIndicatorBound
-public import CatLib.FusionCategory.Indicators.InvertibleIndicator
-public import CatLib.FusionCategory.Indicators.CodegreeConcentration
-public import CatLib.FusionCategory.Indicators.GlobalCodegreeMoments
-public import CatLib.FusionCategory.Indicators.LocalInductionBounds
-public import CatLib.FusionCategory.Indicators.AllOrderMomentBound
-public import CatLib.FusionCategory.Indicators.CodegreeAtomBound
-public import CatLib.FusionCategory.Indicators.InvolutionMass
-public import CatLib.FusionCategory.Indicators.NonunitTraceComplement
 public import CatLib.FusionCategory.FusionChannels.Gauge
 public import CatLib.FusionCategory.FusionMultiplicity.BraidingSymbols
 public import CatLib.FusionCategory.ClosedSimpleRibbon
-
--- Intrinsic global dimensions and sphericality obstructions
-public import CatLib.FusionCategory.Sphericalization.DimensionPairSearch
-public import CatLib.FusionCategory.Sphericalization.CenterCyclotomicAction
-public import CatLib.FusionCategory.Sphericalization.ComplexSignQuotient
-public import CatLib.FusionCategory.Sphericalization.IntrinsicGaloisComparison
-public import CatLib.FusionCategory.Sphericalization.SignedGaloisField
-public import CatLib.FusionCategory.Sphericalization.BalancedSignSector
-public import CatLib.FusionCategory.Sphericalization.CyclotomicCodegreeTest
-public import CatLib.FusionCategory.Sphericalization.Saturation
-public import CatLib.FusionCategory.Sphericalization.AbelianDimensionField
-public import CatLib.FusionCategory.Sphericalization.RepresentationCodegrees
-public import CatLib.FusionCategory.Sphericalization.QuadraticFourierBounds
-public import CatLib.FusionCategory.Sphericalization.PerronTwistAtoms
-public import CatLib.FusionCategory.Sphericalization.FullDegreeTwistMeasure
-public import CatLib.FusionCategory.Sphericalization.DimensionNormSquare
-public import CatLib.FusionCategory.Sphericalization.CenterActionOfTwistSymmetry
-public import CatLib.FusionCategory.Sphericalization.IntrinsicConductorBounds
-public import CatLib.FusionCategory.Sphericalization.DimensionFieldConductor
 
 /-! # Fusion categories, indicators and intrinsic dimensions -/

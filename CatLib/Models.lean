@@ -9,6 +9,7 @@ public import CatLib.Models.Ising.StandardDuality
 public import CatLib.Models.Ising.TambaraYamagami
 public import CatLib.Models.FiniteGroupRepresentations.Fusion
 public import CatLib.Models.FiniteVectorSpaces.Fusion
+public import CatLib.Models.GradedVec.TwistedDouble
 public import CatLib.Models.GradedVec.TwistedFusion
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.Twist.GradingGroup

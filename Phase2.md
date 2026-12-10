@@ -1,9 +1,27 @@
 # Algebra objects and module categories
 
-The ambient category for the algebra constructions is monoidal. The finite
-semisimple statements below concern finite semisimple linear module categories
-over a fusion category over an algebraically closed field of characteristic zero.
-We use left actions of the fusion category and right modules over algebra objects.
+For an algebra `A : Mon C` in a monoidal category, write `C_A` for `RightModules A.X`.
+The [construction](CatLib/TensorCategory/Module/InternalRightModules.lean) uses the monad
+`X ↦ X ⊗ A.X`. Left tensoring induces the action `X ⊙ₗ M` with carrier `X ⊗ M.A`.
+Neither a braiding on `C` nor commutativity of `A` is assumed.
+
+For the fusion case use `import CatLib.FusionCategory.AlgebraModules`.
+The [standalone client](Tests/NonBraidedModules.lean) checks the following dependencies
+without a braiding hypothesis.
+
+| Assumptions | Consequence for right modules |
+| --- | --- |
+| Finite abelian linear monoidal base with linear tensor product and right exact `tensorRight A.X` | [Finite abelianness](CatLib/TensorCategory/Module/FiniteModules.lean) follows by applying the monad theorem. Every algebra in a fusion category satisfies these conditions. |
+| Fusion base and separable algebra | Every module is [semisimple](CatLib/TensorCategory/Module/ModuleSemisimplicity.lean) and the action is exact. [The converse for semisimplicity](CatLib/FusionCategory/AlgebraModuleSemisimplicity.lean) uses an algebraically closed field of characteristic zero. |
+| In addition, `Module.finrank k (𝟙_ C ⟶ A.X) = 1` | [Evaluation at the unit](CatLib/TensorCategory/Module/RegularModuleHom.lean) gives a simple regular module. Every module is a quotient of a translate of it, so [the action is indecomposable](CatLib/FusionCategory/ModuleIndecomposable.lean). |
+| Fusion base over an algebraically closed field, arbitrary algebra | The [carrier dimension](CatLib/FusionCategory/Dimension/AlgebraModules.lean) satisfies `d (X ⊙ₗ M) = fusionFPDim k X * d M`. This identity is independent of normalization. |
+
+The relative tensor product `M ⊗_A N` uses a right action on `M` and a left action on `N`.
+A second right module needs extra structure to supply that left action. The
+[condensation construction](CatLib/TensorCategory/Condensation/ModuleTensor.lean)
+uses a braiding and a commutative algebra for this purpose.
+
+## From algebra objects to Morita theory
 
 | Dependency | Mathematical statement |
 | --- | --- |

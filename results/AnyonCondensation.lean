@@ -1,21 +1,6 @@
 module
 
-public import CatLib.TensorCategory.Condensation.BraidedBaseChange
-public import CatLib.TensorCategory.Condensation.Fusion
-public import CatLib.TensorCategory.Condensation.LocalBraiding
-public import CatLib.FusionCategory.UnitaryCondensation
-public import CatLib.FusionCategory.Dimension.Condensation
-public import CatLib.FusionCategory.Dimension.LocalModules
-public import CatLib.FusionCategory.LagrangianModules
-public import CatLib.FusionCategory.Center.Condensation
-public import CatLib.FusionCategory.Center.NegativeCondensation
-public import CatLib.TensorCategory.Condensation.OrthogonalTensor
-public import CatLib.FusionCategory.LocalModuleRibbon
-public import CatLib.FusionCategory.EtaleExtensions
-public import CatLib.FusionCategory.SequentialCondensation
-public import CatLib.TensorCategory.Condensation.ReverseTensor
-public import CatLib.TensorCategory.Condensation.InductionCentralizer
-public import CatLib.TensorCategory.Condensation.ExtensionEquivalence
+public import CatLib.FusionCategory.Condensation
 
 /-! # Condensation by a commutative algebra
 

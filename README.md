@@ -41,6 +41,25 @@ The book indexes import chapters in printed order. Open a chapter at its numbere
 | Tambara–Yamagami rules | [Frobenius–Perron dimensions](CatLib/Models/TambaraYamagami/Dimension.lean), [pentagon criterion](CatLib/Models/TambaraYamagami/Pentagon.lean), [cyclic formulas](CatLib/Models/TambaraYamagami/Cyclic.lean), [Ising associator comparison](CatLib/Models/Ising/TambaraYamagami.lean), [rank-three through rank-six catalog identifications](CatLib/Models/TambaraYamagami/Catalog.lean) |
 | Lie groups, weights and representations | [Lie groups](CatLib/LieTheory/LieGroups.lean), [Weyl chambers](CatLib/LieTheory/RootSystem/Chambers.lean), [Verma modules](CatLib/LieTheory/HighestWeight/VermaModule.lean), [unitary representations](CatLib/RepresentationTheory/Unitary.lean) |
 
+### Choose a module category import
+
+For an algebra `A : Mon C`, the category `RightModules A.X` carries a **left action** of `C`.
+The action sends `(X, M)` to the module with carrier `X ⊗ M.A`. This construction works in
+any monoidal category. See the [module category guide](Phase2.md) for the hypotheses of each theorem.
+
+| To work with | Import |
+| --- | --- |
+| Free modules, the forgetful functor and the action | [`CatLib.TensorCategory.Module.InternalRightModules`](CatLib/TensorCategory/Module/InternalRightModules.lean) |
+| Module functors, relative tensor products and reconstruction | [`CatLib.TensorCategory.Module`](CatLib/TensorCategory/Module.lean) |
+| Algebras in a fusion category without a braiding | [`CatLib.FusionCategory.AlgebraModules`](CatLib/FusionCategory/AlgebraModules.lean) |
+| Dual categories, categorical Morita equivalence and relative Deligne products | [`CatLib.FusionCategory.Morita`](CatLib/FusionCategory/Morita.lean) |
+| Tensor products of right modules over commutative algebras, local modules and condensation | [`CatLib.FusionCategory.Condensation`](CatLib/FusionCategory/Condensation.lean) |
+
+Other focused entry points cover [pointed categories](CatLib/FusionCategory/Pointed.lean),
+[twisted doubles](CatLib/Models/GradedVec/TwistedDouble.lean),
+[indicators](CatLib/FusionCategory/Indicators.lean) and
+[sphericalization](CatLib/FusionCategory/Sphericalization.lean).
+
 ### Choose category hypotheses
 
 Start with `[Category C] [FusionCategory k C]` for a fusion category over a field. This supplies Mathlib's abelian, linear, monoidal and rigid structures, along with finite semisimplicity and the scalar endomorphisms of the unit. The two paths through the following diagram select the same tensor product, duals and scalar action by definitional equality. Arrows point from an assumption to the structure it supplies.

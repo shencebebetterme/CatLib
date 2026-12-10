@@ -47,18 +47,6 @@ public import CatLib.HopfAlgebra.GrouplikeLines
 public import CatLib.HopfAlgebra.Quantum.FiberGauge
 public import CatLib.HopfAlgebra.Quantum.QuantumGroup
 public import CatLib.HopfAlgebra.Quantum.TwistedDoubleR
-public import CatLib.Models.GradedVec.Twist.DoubleAssociator
-public import CatLib.Models.GradedVec.Twist.DoubleVerlinde
-public import CatLib.Models.GradedVec.Twist.DoubleTMatrix
-public import CatLib.Models.GradedVec.Twist.DoubleSubcategoryClassification
-public import CatLib.Models.GradedVec.Twist.DoubleLagrangian
-public import CatLib.GroupTheory.EtaleEquivariance
-public import CatLib.Models.GradedVec.Twist.EtaleLocalCenter
-public import CatLib.Models.GradedVec.Twist.EtaleFullCenter
-public import CatLib.Models.GradedVec.Twist.TwinConjugation
-public import CatLib.Models.GradedVec.Twist.TwinMultiplicity
-public import CatLib.Models.GradedVec.Twist.TwinMaximality
-public import CatLib.Models.GradedVec.Twist.TwinSubLagrangian
 public import CatLib.HopfAlgebra.Quantum.UniversalRMatrix
 
 -- Lie groups, Lie algebras and root systems

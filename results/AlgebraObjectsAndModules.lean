@@ -1,10 +1,6 @@
 module
 
-public import CatLib.TensorCategory.Module.ModuleSemisimplicity
-public import CatLib.TensorCategory.Module.AlgebraMorita
-public import CatLib.TensorCategory.Module.Reconstruction
-public import CatLib.TensorCategory.Module.FusionInternalHom
-public import CatLib.FusionCategory.Dimension.ModuleCategory
+public import CatLib.FusionCategory.AlgebraModules
 
 /-! # Algebra objects and module categories -/
 
@@ -25,14 +21,33 @@ open CategoryTheory CatLib
 #check RightModules
 #check Bimod
 
-/-! ## Tensor products and semisimplicity -/
+/-! ## Right modules without a braiding
+
+For `A : Mon C`, the left action on `RightModules A.X` is `X ⊙ₗ M`
+with carrier `X ⊗ M.A`. No commutativity of `A` is required.
+-/
+
+-- The free module on X has carrier X ⊗ A. Evaluation at the unit represents maps out of A_A.
+#check RightModules.freeAdjunction
+#check RightModules.leftModuleAction
+#check RightModules.regularHomLinearEquiv
+-- Right exactness of tensorRight A suffices for finiteness. In fusion C it is automatic.
+#check RightModules.finiteAbelian_of_preservesFiniteColimits
+#check RightModules.finiteAbelian
+-- Separability gives semisimplicity and exactness over any field.
+#check RightModules.semisimple_of_fusion
+#check RightModules.exactAction_of_separable
+-- Over an algebraically closed field of characteristic zero the converse holds.
+#check RightModules.separable_iff_semisimple
+-- For separable A with dimₖ Hom(𝟙,A) = 1, A_A generates a single component.
+#check RightModules.indecomposable_of_separable_of_finrank_one
+
+/-! ## Relative tensor products -/
 
 -- Arrows from the relative tensor product classify balanced maps.
 #check relativeTensor.homEquiv
 -- Bimodules over an algebra form a monoidal category under relative tensor product.
 #check bimoduleMonoidalCategory
--- Modules over a separable algebra in a finite semisimple base decompose into simple modules.
-#check RightModules.semisimple_of_fusion
 
 /-! ## Internal Homs and Morita theory -/
 
@@ -61,5 +76,7 @@ open CategoryTheory CatLib
 
 -- A positive additive dimension on module objects scales by FP dimension under the action.
 #check IsModuleFPDimension
+-- The carrier dimension d M = fusionFPDim k M.A satisfies this law for arbitrary A.
+#check RightModules.carrier_isModuleFPDimension
 -- In an indecomposable finite semisimple module category the standard normalization fixes it uniquely.
 #check existsUnique_moduleFPDimension
