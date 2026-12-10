@@ -3,6 +3,7 @@ module
 public import CatLib.FusionCategory.TwinAnomalyExtension
 public import CatLib.FusionCategory.LagrangianTransport
 public import CatLib.Models.GradedVec.Twist.EtaleLocalCenter
+public import CatLib.Models.GradedVec.Twist.TwinIsomorphism
 public import CatLib.GroupTheory.AssociatorCohomology
 
 /-! # Lagrangian extensions and the anomaly of H/F
@@ -81,37 +82,55 @@ namespace TwistedEtaleDatum
 variable {G : Type} [Group G] [Fintype G] {ω : G → G → G → ℂˣ}
     (P : TwistedEtaleDatum ω) (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
     (ne : P.F ≠ P.H)
-    (lift : ∀ u : P.algebra h n ⟶ P.cover.algebra h n,
-      ∃ a : P.cover.algebra h n ≅ P.cover.algebra h n, P.inclusion h n ≫ a.hom = u)
 local notation "𝒜" => Mon.X (P.algebra h n)
 local notation "Q" => P.H ⧸ P.F.subgroupOf P.H
-include ne lift
+include ne
 
-/-- Suppose Aut(A(F,F)) acts transitively on maps A(H,F) → A(F,F).
-If F ≠ H and [η] = 0 on H/F, there is a Lagrangian extension A(H,F) → B
+/-- Given A ≅ A(H,F) with F ≠ H, triviality of [η] in a presentation
+of the local A-modules produces a Lagrangian extension A → B with
+B ≇ A(F,F) as algebras in the ambient center. -/
+theorem exists_other_lagrangian_of_trivial_anomaly_of_iso
+    {A : Mon (Center (TwistedGradedVec ω h))} [IsCommMonObj A.X]
+    (et : IsConnectedEtaleAlgebraObject ℂ A.X) (i : A ≅ P.algebra h n)
+    {η : (Q) → (Q) → (Q) → ℂˣ} (hη : IsAssociatorCocycle η)
+    (E : LinearBraidedEquivalence ℂ (LocalModules A.X) (Center (TwistedGradedVec η hη)))
+    (zero : hη.cohomologyClass = 0) :
+    ∃ B : Mon (Center (TwistedGradedVec ω h)), IsLagrangianAlgebra ℂ B.X ∧
+      Nonempty (A ⟶ B) ∧ ¬ Nonempty (B ≅ P.cover.algebra h n) := by
+  have size : Nat.card (Q) ≠ 1 := by
+    rw [← Subgroup.index_eq_card]
+    change P.F.relIndex P.H ≠ 1
+    intro one
+    exact ne (le_antisymm P.le (Subgroup.relIndex_eq_one.mp one))
+  let f := i.hom ≫ P.inclusion h n
+  have lift (u : A ⟶ P.cover.algebra h n) :
+      ∃ a : P.cover.algebra h n ≅ P.cover.algebra h n, f ≫ a.hom = u := by
+    obtain ⟨a, ha⟩ := P.coverExtension h n (i.inv ≫ u)
+    refine ⟨a, ?_⟩
+    unfold f
+    rw [Category.assoc, ha, Iso.hom_inv_id_assoc]
+  let := braidedFusion ℂ A.X et
+  let := (braidedFusion ℂ A.X et).rigid
+  obtain ⟨L, lag, diff⟩ := TwistedGradedVec.exists_other_lagrangian_of_trivial_twist
+    hη size zero E (fromExtension f.hom).toMon
+  let D : CommMon (LocalModules A.X) := { X := L.X, mon := L.mon, comm := lag.1.1.1 }
+  let B := (ambientAlgebra A.X).obj D
+  have nd := isMugerNondegenerate_center ℂ (C := TwistedGradedVec ω h)
+  refine ⟨B.toMon, ambientAlgebra_lagrangian ℂ A.X et nd D lag,
+    ⟨(extensionMap A.X D).hom⟩, ?_⟩
+  rintro ⟨j⟩
+  exact diff (iso_of_ambient_iso_of_transitive f lift D j)
+
+/-- If F ≠ H and [η] = 0 on H/F, there is a Lagrangian extension A(H,F) → B
 with B ≇ A(F,F) even after forgetting the two maps from A(H,F). -/
 theorem exists_other_lagrangian_of_trivial_anomaly
     {η : (Q) → (Q) → (Q) → ℂˣ} (hη : IsAssociatorCocycle η)
     (E : LinearBraidedEquivalence ℂ (LocalModules (𝒜)) (Center (TwistedGradedVec η hη)))
     (zero : hη.cohomologyClass = 0) :
     ∃ B : Mon (Center (TwistedGradedVec ω h)), IsLagrangianAlgebra ℂ B.X ∧
-      Nonempty (P.algebra h n ⟶ B) ∧ ¬ Nonempty (B ≅ P.cover.algebra h n) := by
-  have size : Nat.card (Q) ≠ 1 := by
-    rw [← Subgroup.index_eq_card]
-    change P.F.relIndex P.H ≠ 1
-    intro one
-    exact ne (le_antisymm P.le (Subgroup.relIndex_eq_one.mp one))
-  let := braidedFusion ℂ (𝒜) (P.connectedEtale h n)
-  let := (braidedFusion ℂ (𝒜) (P.connectedEtale h n)).rigid
-  obtain ⟨L, lag, diff⟩ := TwistedGradedVec.exists_other_lagrangian_of_trivial_twist
-    hη size zero E (P.localCover h n).toMon
-  let D : CommMon (LocalModules (𝒜)) := { X := L.X, mon := L.mon, comm := lag.1.1.1 }
-  let B := (ambientAlgebra (𝒜)).obj D
-  have nd := isMugerNondegenerate_center ℂ (C := TwistedGradedVec ω h)
-  refine ⟨B.toMon, ambientAlgebra_lagrangian ℂ (𝒜) (P.connectedEtale h n) nd D lag,
-    ⟨(extensionMap (𝒜) D).hom⟩, ?_⟩
-  rintro ⟨i⟩
-  exact diff (iso_of_ambient_iso_of_transitive (P.inclusion h n) lift D i)
+      Nonempty (P.algebra h n ⟶ B) ∧ ¬ Nonempty (B ≅ P.cover.algebra h n) :=
+  P.exists_other_lagrangian_of_trivial_anomaly_of_iso h n ne (P.connectedEtale h n)
+    (Iso.refl _) hη E zero
 
 /-- If F ≠ H and A(F,F) is the unique Lagrangian above A(H,F), up to
 ambient algebra isomorphism, then [η] ≠ 0 in H³(H/F,ℂˣ). -/
@@ -123,7 +142,7 @@ theorem anomaly_of_unique_lagrangian
     hη.cohomologyClass ≠ 0 := by
   intro zero
   obtain ⟨B, lag, ext, diff⟩ :=
-    P.exists_other_lagrangian_of_trivial_anomaly h n ne lift hη E zero
+    P.exists_other_lagrangian_of_trivial_anomaly h n ne hη E zero
   exact diff (unique B lag ext)
 
 end TwistedEtaleDatum
