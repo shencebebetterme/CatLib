@@ -185,6 +185,10 @@ example (u v : TwistedDouble.Algebra h n) : TwistedDouble.coproduct h n (u * v) 
 
 example (x : G) : TwistedDouble.counit h n (TwistedDouble.basis h n (1,x)) = 1 := by
   simp [TwistedDouble.counit_basis]
+
+-- CatLib's quasi-bialgebra API uses the same coproduct as the explicit DPR formula.
+example : (TwistedDouble.quasiBialgebra h n).delta = TwistedDouble.coproduct h n := rfl
+example : (TwistedDouble.quasiBialgebra h n).associator = TwistedDouble.associator h n := rfl
 end Double
 
 #print axioms TwistedDouble.basis_mul
@@ -197,3 +201,5 @@ end Double
 #print axioms TwistedDouble.coproduct_basis
 #print axioms TwistedDouble.counit_left
 #print axioms TwistedDouble.counit_right
+#print axioms TwistedDouble.quasiBialgebra
+#print axioms TwistedDouble.quasi_coassoc

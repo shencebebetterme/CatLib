@@ -3,7 +3,7 @@ module
 public import CatLib.FusionCategory.Pointed.Classification
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
-public import CatLib.HopfAlgebra.Quantum.TwistedDoubleCoproduct
+public import CatLib.HopfAlgebra.Quantum.TwistedDoubleQuasiBialgebra
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -95,3 +95,9 @@ public import CatLib.Models.GradedVec.TwistedFusion
 #check CatLib.TwistedDouble.counit_basis
 #check CatLib.TwistedDouble.counit_left
 #check CatLib.TwistedDouble.counit_right
+
+-- On three fluxes Φ acts by ω(a,b,c)⁻¹. It conjugates (Δ ⊗ id)Δ to (id ⊗ Δ)Δ
+-- and satisfies the pentagon in the fourth tensor power of the double.
+#check CatLib.TwistedDouble.quasiBialgebra
+#check CatLib.TwistedDouble.associator_val
+#check CatLib.TwistedDouble.quasi_coassoc
