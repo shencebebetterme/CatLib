@@ -17,13 +17,17 @@ open CategoryTheory groupCohomology
 universe u
 variable {G A : Type u} [Group G] [CommGroup A]
 
+/-- Trivial coefficients A for Hⁿ(G,A), viewed additively over the lifted integers. -/
 abbrev trivialAssociatorCoefficients (G A : Type u) [Group G] [CommGroup A] := Rep.trivial (ULift.{u} ℤ) G (Additive A)
 
+/-- Write a two-cochain j(a,b) in the additive bar complex. -/
 def cochain₂ (j : G → G → A) (p : Fin 2 → G) : Additive A := .ofMul (j (p 0) (p 1))
 
+/-- Write a three-cochain ω(a,b,c) in the additive bar complex. -/
 def cochain₃ (ω : G → G → G → A) (p : Fin 3 → G) : Additive A :=
   .ofMul (ω (p 0) (p 1) (p 2))
 
+/-- In multiplicative notation the bar differential d² sends j to δj. -/
 theorem d₂_apply (j : G → G → A) :
     inhomogeneousCochains.d (trivialAssociatorCoefficients G A) 2 (cochain₂ (A := A) j) = cochain₃ (A := A) (associatorCoboundary j) := by
   funext p
@@ -37,21 +41,33 @@ theorem d₂_apply (j : G → G → A) :
   simp
   abel
 
-theorem d₃_zero {ω : G → G → G → A} (h : IsAssociatorCocycle ω) :
-    inhomogeneousCochains.d (trivialAssociatorCoefficients G A) 3 (cochain₃ (A := A) ω) = 0 := by
-  funext p
-  change (inhomogeneousCochains.d (trivialAssociatorCoefficients G A) 3).hom _ p = _
-  erw [inhomogeneousCochains.d_hom_apply (trivialAssociatorCoefficients G A) 3 (cochain₃ (A := A) ω) p, Fin.sum_univ_four]
+/-- The degree-three differential vanishes exactly when the five associator factors
+satisfy the scalar pentagon. -/
+theorem d₃_zero_iff (ω : G → G → G → A) :
+    inhomogeneousCochains.d (trivialAssociatorCoefficients G A) 3 (cochain₃ (A := A) ω) = 0 ↔
+      IsAssociatorCocycle ω := by
   let w := fun a b c => Additive.ofMul (ω a b c)
-  change w (p 1) (p 2) (p 3) + ((-1 : ULift.{u} ℤ)^1 • w (p 0 * p 1) (p 2) (p 3) +
-    (-1 : ULift.{u} ℤ)^2 • w (p 0) (p 1 * p 2) (p 3) +
-    (-1 : ULift.{u} ℤ)^3 • w (p 0) (p 1) (p 2 * p 3) + (-1 : ULift.{u} ℤ)^4 • w (p 0) (p 1) (p 2)) = 0
-  have eq : w (p 0 * p 1) (p 2) (p 3) + w (p 0) (p 1) (p 2 * p 3) =
-      w (p 0) (p 1) (p 2) + w (p 0) (p 1 * p 2) (p 3) + w (p 1) (p 2) (p 3) :=
-    congrArg Additive.ofMul (h (p 0) (p 1) (p 2) (p 3))
-  simp
-  abel_nf at eq ⊢
-  grind
+  have atTuple (p : Fin 4 → G) :
+      inhomogeneousCochains.d (trivialAssociatorCoefficients G A) 3 (cochain₃ (A := A) ω) p = 0 ↔
+        ω (p 0 * p 1) (p 2) (p 3) * ω (p 0) (p 1) (p 2 * p 3) =
+          ω (p 0) (p 1) (p 2) * ω (p 0) (p 1 * p 2) (p 3) * ω (p 1) (p 2) (p 3) := by
+    change (inhomogeneousCochains.d (trivialAssociatorCoefficients G A) 3).hom _ p = _ ↔ _
+    erw [inhomogeneousCochains.d_hom_apply (trivialAssociatorCoefficients G A) 3 (cochain₃ (A := A) ω) p,
+      Fin.sum_univ_four]
+    change w (p 1) (p 2) (p 3) + ((-1 : ULift.{u} ℤ)^1 • w (p 0 * p 1) (p 2) (p 3) +
+      (-1 : ULift.{u} ℤ)^2 • w (p 0) (p 1 * p 2) (p 3) +
+      (-1 : ULift.{u} ℤ)^3 • w (p 0) (p 1) (p 2 * p 3) + (-1 : ULift.{u} ℤ)^4 • w (p 0) (p 1) (p 2)) = 0 ↔
+      w (p 0 * p 1) (p 2) (p 3) + w (p 0) (p 1) (p 2 * p 3) =
+        w (p 0) (p 1) (p 2) + w (p 0) (p 1 * p 2) (p 3) + w (p 1) (p 2) (p 3)
+    simp
+    constructor <;> intro h <;> abel_nf at h ⊢ <;> grind
+  exact ⟨fun h a b c d => (atTuple ![a,b,c,d]).mp (congrFun h _),
+    fun h => funext fun p => (atTuple p).mpr (h _ _ _ _)⟩
+
+/-- The pentagon for ω gives d³ω = 0 in the bar complex. -/
+theorem d₃_zero {ω : G → G → G → A} (h : IsAssociatorCocycle ω) :
+    inhomogeneousCochains.d (trivialAssociatorCoefficients G A) 3 (cochain₃ (A := A) ω) = 0 :=
+  (d₃_zero_iff ω).mpr h
 
 /-- The class [ω] ∈ H³(G,A) of an associator, for the trivial action of G on A. -/
 def IsAssociatorCocycle.cohomologyClass {ω : G → G → G → A} (h : IsAssociatorCocycle ω) :
@@ -105,5 +121,23 @@ theorem IsAssociatorCocycle.cohomologyClass_eq_iff {ω η : G → G → G → A}
     funext p
     change associatorCoboundary j (p 0) (p 1) (p 2) = ω (p 0) (p 1) (p 2) / η (p 0) (p 1) (p 2)
     rw [hj, mul_div_cancel_left]
+
+/-- Each ξ ∈ H³(G,A) has a multiplicative representative ω satisfying the associator pentagon. -/
+theorem exists_associatorCocycle_of_class (ξ : groupCohomology (trivialAssociatorCoefficients G A) 3) :
+    ∃ (ω : G → G → G → A) (h : IsAssociatorCocycle ω), h.cohomologyClass = ξ := by
+  let V := trivialAssociatorCoefficients G A
+  refine groupCohomology_induction_on (A := V) ξ fun z => ?_
+  let f := iCocycles V 3 z
+  let ω (a b c : G) : A := (f ![a,b,c]).toMul
+  have hf : cochain₃ (A := A) ω = f := by
+    funext p
+    exact congrArg f (List.ofFn_inj.mp (by simp [List.ofFn_succ]))
+  have hw : IsAssociatorCocycle ω := by
+    apply (d₃_zero_iff ω).mp
+    rw [hf, ← inhomogeneousCochains.d_def]
+    exact ConcreteCategory.congr_hom ((inhomogeneousCochains V).iCycles_d 3 4) z
+  refine ⟨ω, hw, congrArg (π V 3) ?_⟩
+  apply (ModuleCat.mono_iff_injective (iCocycles V 3)).mp inferInstance
+  exact (iCocycles_mk _ _).trans hf
 
 end CatLib

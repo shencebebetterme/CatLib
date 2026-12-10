@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Pointed.GradedPresentation
 public import CatLib.Models.GradedVec.Twist.Cohomology
 public import CatLib.Models.GradedVec.Twist.GradingGroup
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -14,6 +15,8 @@ public import CatLib.Models.GradedVec.TwistedFusion
 -- The class [ω] belongs to H³(G,kˣ). Equality [ω] = [η] yields a k-linear
 -- tensor equivalence whose tensorator on grades a,b is multiplication by j(a,b).
 #check CatLib.IsAssociatorCocycle.cohomologyClass_eq_iff
+#check CatLib.TwistedGradedVec.ofClass
+#check CatLib.TwistedGradedVec.equivalent_ofClass
 #check CatLib.TwistedGradedVec.gaugeTensor
 #check CatLib.TwistedGradedVec.equivalent_of_cohomologyClass_eq
 
@@ -21,3 +24,7 @@ public import CatLib.Models.GradedVec.TwistedFusion
 -- A tensor equivalence of two models therefore recovers an isomorphism of grading groups.
 #check CatLib.TwistedGradedVec.gradingGroupEquiv
 #check CatLib.TwistedGradedVec.gradingGroupOfEquivalence
+
+-- In a pointed fusion category the multiplicity spaces Hom(S_g,X) give a graded
+-- presentation with a natural comparison F(X) ⊗ F(Y) ≅ F(X ⊗ Y).
+#check CatLib.PointedFusionCategory.exists_gradedPresentation

@@ -27,3 +27,17 @@ noncomputable example {H : Type u} [Group H] {ω : G → G → G → kˣ} {η : 
   TwistedGradedVec.gradingGroupOfEquivalence ω hω hη e
 
 #print axioms TwistedGradedVec.gradingGroupOfEquivalence
+
+-- The category attached to any class inherits the pointed fusion hierarchy for finite G.
+noncomputable example [Finite G] (ξ : groupCohomology (trivialAssociatorCoefficients G kˣ) 3) :
+    PointedFusionCategory k (TwistedGradedVec.ofClass ξ) := inferInstance
+
+example [IsAlgClosed k] {C : Type*} [Category.{u} C] [PointedFusionCategory k C] :
+    ∃ (H : Type u) (_ : Group H) (_ : Finite H) (e : C ≌ GradedVec k H),
+      e.functor.Linear k ∧ Nonempty (MonoidalCategory.curriedTensorPre e.functor ≅
+        MonoidalCategory.curriedTensorPost e.functor) := by
+  obtain ⟨H, h, t, e, lin, _, μ⟩ := PointedFusionCategory.exists_gradedPresentation (C := C) k
+  exact ⟨H, h, t, e, lin, μ⟩
+
+#print axioms TwistedGradedVec.equivalent_ofClass
+#print axioms PointedFusionCategory.exists_gradedPresentation

@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Pointed.GradedPresentation
 public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.Dimension.LocalModules
 public import CatLib.FusionCategory.Dimension.LocalGlobal
