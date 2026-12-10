@@ -1,5 +1,6 @@
 module
 
+public import CatLib.TensorCategory.Condensation.BraidedBaseChange
 public import CatLib.TensorCategory.Condensation.Fusion
 public import CatLib.TensorCategory.Condensation.LocalBraiding
 public import CatLib.FusionCategory.UnitaryCondensation
@@ -28,6 +29,12 @@ open CatLib
 #check RightModules.tensorQuotient
 #check RightModules.tensorDesc
 #check RightModules.tensorQuotient_desc
+
+/-! A braided equivalence induces tensor equivalences `C_A ≃ D_{F(A)}` for each
+choice of crossing in the definition of the relative tensor product. -/
+
+#check RightModules.mapAlgebraMonoidal
+#check RightModules.mapAlgebraNegativeMonoidal
 
 /-! A separable algebra in a fusion category has a finite semisimple module
 category. Connectedness gives `dimₖ End_A(A) = 1`, hence a simple tensor unit. -/

@@ -1,6 +1,7 @@
 module
 
 public import CatLib.TensorCategory.Braided.Trivalent
+public import CatLib.TensorCategory.Condensation.BraidedBaseChange
 public import CatLib.TensorCategory.Condensation.LocalBraiding
 public import CatLib.TensorCategory.Condensation.Fusion
 public import CatLib.TensorCategory.Condensation.QSystem

@@ -294,3 +294,32 @@ end UnitaryCondensation
 #print axioms CatLib.IsNormalizedQSystem.moduleUnitaryFusion
 #print axioms CatLib.IsNormalizedQSystem.localUnitaryFusion
 #print axioms CatLib.IsNormalizedQSystem.localBraiding_unitary
+
+
+section BraidedBaseChange
+open CategoryTheory.Limits
+open scoped CategoryTheory.Obj
+variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
+  [BraidedCategory C] [BraidedCategory D] [HasCoequalizers C] [HasCoequalizers D]
+  [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorLeft X)]
+  [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorRight X)]
+  [∀ X : D, PreservesColimitsOfSize.{0,0} (tensorLeft X)]
+  [∀ X : D, PreservesColimitsOfSize.{0,0} (tensorRight X)]
+  (E : C ≌ D) [E.functor.Braided] (A : C) [MonObj A] [IsCommMonObj A]
+
+local instance : IsCommMonObj (E.functor.obj A) := (E.functor.mapCommMon.obj (CommMon.mk A)).comm
+
+example (M N : RightModules A) :
+    (RightModules.mapAlgebra E.functor A).obj M ⊗ (RightModules.mapAlgebra E.functor A).obj N ≅
+      ((RightModules.mapAlgebra E.functor A).asEquivalence.functor.obj (M ⊗ N)) := by
+  letI := RightModules.mapAlgebraMonoidal E.functor A
+  exact Functor.Monoidal.μIso _ M N
+
+example : letI := RightModules.negativeMonoidal A
+    letI := RightModules.negativeMonoidal (E.functor.obj A)
+    (RightModules.mapAlgebra E.functor A).asEquivalence.functor.Monoidal :=
+  RightModules.mapAlgebraNegativeMonoidal E.functor A
+end BraidedBaseChange
+
+#print axioms CatLib.RightModules.mapAlgebraMonoidal
+#print axioms CatLib.RightModules.mapAlgebraNegativeMonoidal

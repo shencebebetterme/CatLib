@@ -162,7 +162,10 @@ linear, strong monoidal and braided.
    `FPdim(L)² = FPdim(Z(B))`. Any braided center equivalence
    `E : Z(B) ≃ Z(C)` transports this Lagrangian algebra to `Z(C)`, and
    its category of right modules is linearly equivalent to `B` by
-   `V ↦ E(I_B(V))`.
+   `V ↦ E(I_B(V))`. The change of center along `E` preserves relative
+   tensor products, for either choice of crossing, by preservation of the
+   balancing coequalizer.
+   [Braided change of base](CatLib/TensorCategory/Condensation/BraidedBaseChange.lean).
    Recovering a Morita witness from an arbitrary braided equivalence remains open.
    [Canonical Lagrangian algebra](CatLib/FusionCategory/Center/CanonicalLagrangian.lean),
    [transport across centers](CatLib/FusionCategory/Center/LagrangianTransport.lean),
