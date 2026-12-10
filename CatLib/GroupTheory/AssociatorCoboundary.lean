@@ -1,6 +1,7 @@
 module
 
 public import CatLib.GroupTheory.AssociatorCocycle
+public import Mathlib.Algebra.Group.Hom.Defs
 
 /-! # Coboundaries of associator scalars
 
@@ -30,6 +31,13 @@ def IsAssociatorGauge (ω η : G → G → G → A) (j : G → G → A) : Prop :
 
 /-- Equality of inhomogeneous multiplicative third cohomology classes, expressed by a two-cochain witness. -/
 def AssociatorCohomologous (ω η : G → G → G → A) : Prop := ∃ j, IsAssociatorGauge ω η j
+
+/-- A group homomorphism f : H → G pulls the pentagon back to ω(fa,fb,fc). -/
+theorem IsAssociatorCocycle.comap {H : Type*} [Group H] {ω : G → G → G → A}
+    (hω : IsAssociatorCocycle ω) (f : H →* G) :
+    IsAssociatorCocycle (fun a b c => ω (f a) (f b) (f c)) := by
+  intro a b c d
+  simpa only [map_mul] using hω (f a) (f b) (f c) (f d)
 
 namespace IsAssociatorGauge
 variable {ω η : G → G → G → A} {j : G → G → A} (h : IsAssociatorGauge ω η j)

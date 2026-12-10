@@ -50,3 +50,13 @@ example {ω η : G → G → G → kˣ} (hω : IsAssociatorCocycle ω) (hη : Is
   (TwistedGradedVec.equivalent_preserving_lines_iff hω hη).mp ⟨e, inferInstance, ⟨inferInstance⟩, lines⟩
 
 #print axioms TwistedGradedVec.equivalent_preserving_lines_iff
+
+-- A group isomorphism and equality of the pulled-back cohomology classes suffice,
+-- with any two groups and no normalization assumptions on the representatives.
+example {H : Type u} [Group H] {ω : G → G → G → kˣ} {η : H → H → H → kˣ}
+    (hω : IsAssociatorCocycle ω) (hη : IsAssociatorCocycle η) (f : G ≃* H)
+    (eq : hω.cohomologyClass = (hη.comap f.toMonoidHom).cohomologyClass) :
+    ∃ e : TwistedGradedVec ω hω ≌ TwistedGradedVec η hη, e.functor.Linear k ∧ Nonempty e.functor.Monoidal :=
+  (TwistedGradedVec.equivalent_iff_groupIso_cohomologyClass hω hη).mpr ⟨f, eq⟩
+
+#print axioms TwistedGradedVec.equivalent_iff_groupIso_cohomologyClass

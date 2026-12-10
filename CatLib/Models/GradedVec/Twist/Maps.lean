@@ -27,7 +27,8 @@ abbrev convolutionDesc (X Y : Discrete G ⥤ ModuleCat.{u} k) {g : G} {V : Modul
     (X ⊗ Y).obj ⟨g⟩ ⟶ V :=
   GradedObject.Monoidal.tensorObjDesc (X₁ := family k G X) (X₂ := family k G Y) f
 
-private theorem desc_pure (X Y : Discrete G ⥤ ModuleCat.{u} k) {a b g : G} {V : ModuleCat k}
+/-- The map descended from f evaluates on x ⊗ y by applying f on the corresponding summand. -/
+theorem desc_pure (X Y : Discrete G ⥤ ModuleCat.{u} k) {a b g : G} {V : ModuleCat k}
     (f : ∀ a b (_ : a * b = g), X.obj ⟨a⟩ ⊗ Y.obj ⟨b⟩ ⟶ V)
     (h : a * b = g) (x : X.obj ⟨a⟩) (y : Y.obj ⟨b⟩) :
     convolutionDesc X Y f (pureTensor X Y h x y) = f a b h (x ⊗ₜ[k] y) :=

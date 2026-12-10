@@ -1,8 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Pointed.GradedPresentation
-public import CatLib.Models.GradedVec.Twist.LabeledClassification
-public import CatLib.Models.GradedVec.Twist.GradingGroup
+public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
 
 /-! # Pointed and group-theoretical fusion categories -/
@@ -27,6 +26,11 @@ public import CatLib.Models.GradedVec.TwistedFusion
 -- A tensor equivalence of two models therefore recovers an isomorphism of grading groups.
 #check CatLib.TwistedGradedVec.gradingGroupEquiv
 #check CatLib.TwistedGradedVec.gradingGroupOfEquivalence
+
+-- Allowing arbitrary relabelings, equivalence is equivalent to the existence of
+-- f : G ≃* H with [ω] = [f*η]. Pullback along f gives the relabeling functor.
+#check CatLib.TwistedGradedVec.regrade
+#check CatLib.TwistedGradedVec.equivalent_iff_groupIso_cohomologyClass
 
 -- In a pointed fusion category the multiplicity spaces Hom(S_g,X) give a graded
 -- presentation with a natural comparison F(X) ⊗ F(Y) ≅ F(X ⊗ Y).
