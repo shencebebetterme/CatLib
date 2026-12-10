@@ -43,7 +43,8 @@ private theorem prod_ratios_integral (u v : Multiset ℂ)
       ← div_mul_div_comm]
     exact (row x (Multiset.mem_cons_self _ _)).mul (ih fun z hz => row z (Multiset.mem_cons_of_mem hz))
 
-private theorem dvd_of_integral_div {a b : ℤ} (hb : b ≠ 0) (h : IsIntegral ℤ ((a : ℂ) / b)) :
+/-- A rational number `a/b` that is an algebraic integer has `b ∣ a`. -/
+theorem dvd_of_integral_div {a b : ℤ} (hb : b ≠ 0) (h : IsIntegral ℤ ((a : ℂ) / b)) :
     b ∣ a := by
   have int : IsIntegral ℤ ((a : ℚ)/b) :=
     (isIntegral_algebraMap_iff (B := ℂ)).mp (by simpa using h)
