@@ -328,6 +328,22 @@ example (z : TwistedDouble.SimpleLabel ω) :
       TwistedDouble.labelT z :=
   TwistedDouble.twistScalar_label h n z
 
+attribute [local instance] FusionCategory.center
+
+example (P : TwistedEtaleDatum ω) : IsConnectedEtaleAlgebraObject ℂ (P.algebra h n).X :=
+  P.connectedEtale h n
+
+example (P : TwistedEtaleDatum ω) :
+    letI := LocalModules.braidedFusion ℂ (P.algebra h n).X (P.connectedEtale h n)
+    letI := (LocalModules.braidedFusion ℂ (P.algebra h n).X (P.connectedEtale h n)).rigid
+    fusionGlobalFPDim (C := LocalModules (P.algebra h n).X) ℂ =
+      (Nat.card (P.H ⧸ P.F.subgroupOf P.H) : ℝ) ^ 2 :=
+  P.local_globalFPDim h n
+
+example (H : Subgroup G) (γ : H → H → ℂˣ) (hγ : IsSubgroupAlgebraCochain ω H γ) :
+    IsLagrangianAlgebra ℂ (hγ.fullSupport.algebra h n).X :=
+  (hγ.fullSupport.lagrangian_iff h n).mpr rfl
+
 end ComplexDouble
 
 #print axioms TwistedDouble.basis_mul
@@ -387,3 +403,8 @@ end ComplexDouble
 #print axioms IsSubgroupAlgebraCochain.fullSupport
 #print axioms TwistedEtaleDatum.epsilon_on_F
 #print axioms TwistedEtaleDatum.fpDim
+#print axioms TwistedEtaleDatum.algebra_comm
+#print axioms TwistedEtaleDatum.simple_regular
+#print axioms TwistedEtaleDatum.connectedEtale
+#print axioms TwistedEtaleDatum.local_globalFPDim
+#print axioms TwistedEtaleDatum.lagrangian_iff

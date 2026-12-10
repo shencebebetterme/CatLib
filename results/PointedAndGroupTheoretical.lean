@@ -8,7 +8,7 @@ public import CatLib.Models.GradedVec.Twist.DoubleVerlinde
 public import CatLib.Models.GradedVec.Twist.DoubleTMatrix
 public import CatLib.Models.GradedVec.Twist.DoubleSubcategoryClassification
 public import CatLib.Models.GradedVec.Twist.DoubleLagrangian
-public import CatLib.Models.GradedVec.Twist.EtaleDimension
+public import CatLib.Models.GradedVec.Twist.EtaleCondensation
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -212,5 +212,8 @@ Its dimension is [G:H]|F|. On F the action is determined by γ. -/
 #check CatLib.TwistedEtaleDatum
 #check CatLib.TwistedEtaleDatum.epsilon_on_F
 #check CatLib.IsSubgroupAlgebraCochain.fullSupport
-#check CatLib.TwistedEtaleDatum.centerObject
+#check CatLib.TwistedEtaleDatum.algebra
+#check CatLib.TwistedEtaleDatum.connectedEtale
 #check CatLib.TwistedEtaleDatum.fpDim
+#check CatLib.TwistedEtaleDatum.local_globalFPDim
+#check CatLib.TwistedEtaleDatum.lagrangian_iff

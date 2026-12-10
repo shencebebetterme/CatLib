@@ -57,6 +57,8 @@ The corollary `TwistedDouble.subgroupLagrangian_iso_of_morita` applies Morita in
 
 The parameters `TwistedEtaleDatum` encode the three equivariance laws. The construction `IsSubgroupAlgebraCochain.fullSupport` supplies the forced action when $F=H$. The central object is given by coset sections. In degree $a$, the line at $xH$ occurs precisely for $x^{-1}ax\in F$. Evaluation at representatives gives coordinates, and reindexing by $(xH,x^{-1}ax)$ proves `TwistedEtaleDatum.fpDim`.
 
+The multiplication on sections is $\Gamma_x(a,b)\gamma(x^{-1}ax,x^{-1}bx)f(x)g(x)$. The constant unit is $\gamma(1,1)^{-1}$. Translation propagates any nonzero coordinate of a central ideal to every coset, and multiplying by a section on one coset generates its full homogeneous line. Thus the regular module is simple. Over $\mathbb C$ the canonical twist fixes every section, so the Drinfeld trace is $[G:H]|F|\ne 0$. This proves separability. Theorems `connectedEtale`, `local_globalFPDim` and `lagrangian_iff` establish connected étaleness, local dimension $|H/F|^2$ and the criterion $F=H$ for these algebras.
+
 The converse to Morita invariance for the subgroup labels, the separate identities for $R$ in the tensor cube of the algebra, the Tambara–Yamagami classification and the general $SU(2)_l$ construction remain open.
 
 ## Sources
