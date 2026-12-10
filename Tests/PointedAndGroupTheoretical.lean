@@ -164,3 +164,25 @@ end GroupTheoretical
 #print axioms GroupTheoreticalCategory.centerEquivalence
 #print axioms GroupTheoreticalCategory.isGroupTheoretical
 #print axioms IsGroupTheoreticalFusion.exists_bimodulePresentation
+
+section Double
+open scoped Classical
+variable [Fintype G] {ω : G → G → G → kˣ} (h : IsAssociatorCocycle ω)
+  (n : IsNormalizedAssociator ω)
+
+-- Composable conjugation arrows multiply to the arrow labeled xy.
+example (g x y : G) :
+    TwistedDouble.basis h n (g,x) * TwistedDouble.basis h n (rightConjugation x g,y) =
+      ((doubleTheta ω g x y : kˣ) : k) • TwistedDouble.basis h n (g,x*y) := by
+  simp only [TwistedDouble.basis_mul, ite_true]
+
+example : Module.finrank k (TwistedDouble.Algebra h n) = Fintype.card G ^ 2 :=
+  TwistedDouble.finrank h n
+end Double
+
+#print axioms TwistedDouble.basis_mul
+#print axioms TwistedDouble.sum_basis_one
+#print axioms TwistedDouble.finrank
+#print axioms doubleTheta_centralizer
+#print axioms conjugationCochain_subgroup
+#print axioms doubleTheta_conjugationCochain

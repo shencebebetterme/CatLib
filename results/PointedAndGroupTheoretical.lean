@@ -3,6 +3,7 @@ module
 public import CatLib.FusionCategory.Pointed.Classification
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
+public import CatLib.HopfAlgebra.Quantum.TwistedDoubleAlgebra
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -78,3 +79,12 @@ public import CatLib.Models.GradedVec.TwistedFusion
 #check CatLib.GroupTheoreticalCategory.isGroupTheoretical
 #check CatLib.GroupTheoreticalCategory.centerEquivalence
 #check CatLib.IsGroupTheoreticalFusion.exists_bimodulePresentation
+
+-- The associative DPR algebra has basis E(g,x), indexed by G × G. Its product
+-- is twisted composition of conjugation arrows, so dim D^ω(G) = |G|².
+#check CatLib.TwistedDouble.Algebra
+#check CatLib.TwistedDouble.basis_mul
+#check CatLib.TwistedDouble.finrank
+
+-- On C_G(g) the multiplier θ_g satisfies the ordinary projective cocycle identity.
+#check CatLib.doubleTheta_centralizer
