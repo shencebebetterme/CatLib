@@ -45,7 +45,9 @@ For the normalized positive Hopf link, `TwistedDouble.normalizedS_label` gives $
 
 For a dimension-one simple $L$ and a central object $Z$, if the half-braiding carries $i\otimes\mathrm{id}_L$ to $\mathrm{id}_L\otimes j$, then $\theta_Z i=j$. Applying this to $L=k_a$ identifies the categorical twist on the $a$-flux with $r_a$. In particular, `TwistedDouble.twistScalar_label` gives $T_{([g],\pi)}=\mathrm{tr}\,\pi(g)/\dim\pi$.
 
-The separate identities for $R$ in the tensor cube of the algebra, the fusion subcategory and Lagrangian algebra classifications, the Tambara–Yamagami classification and the general $SU(2)_l$ construction remain open.
+The bijection `TwistedDouble.subcategoryClassification` classifies fusion subcategories of the representation category by triples $(K,H,B)$. On each nonzero flux $M p_a$ the membership test is $a\in K$ and $r_b=B(a,b)\,\mathrm{id}$ for every $b\in H$. The regular object built from twisted functions on the cosets of $H$ detects both support and scalar action. The Müger centralizer corresponds to $(H,K,(B^T)^{-1})$. Recovering the two support groups and using the double centralizer theorem proves exhaustiveness.
+
+The separate identities for $R$ in the tensor cube of the algebra, the Lagrangian algebra classification, the Tambara–Yamagami classification and the general $SU(2)_l$ construction remain open.
 
 ## Sources
 

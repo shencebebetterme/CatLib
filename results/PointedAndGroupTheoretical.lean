@@ -6,6 +6,7 @@ public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
 public import CatLib.Models.GradedVec.Twist.DoubleAssociator
 public import CatLib.Models.GradedVec.Twist.DoubleVerlinde
 public import CatLib.Models.GradedVec.Twist.DoubleTMatrix
+public import CatLib.Models.GradedVec.Twist.DoubleSubcategoryClassification
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -178,3 +179,14 @@ Thus T is diagonal with entry tr π(g) / dim π at ([g],π). -/
 #check CatLib.TwistedGradedVec.twist_on_flux
 #check CatLib.TwistedDouble.labelT
 #check CatLib.TwistedDouble.twistScalar_label
+
+/-! ## Fusion subcategories of the twisted double
+
+The parameters are commuting normal subgroups K,H and an invariant
+ω-bicharacter B. In S(K,H,B), each nonzero M p_a has a ∈ K and H acts
+through B(a,−). The centralizer is S(H,K,(Bᵀ)⁻¹). -/
+#check CatLib.DoubleTriple
+#check CatLib.TwistedGradedVec.centralizes_iff_flux
+#check CatLib.DoubleTriple.centralizer_subcategory
+#check CatLib.TwistedDouble.subcategoryClassification
+#check CatLib.TwistedDouble.subcategoryClassification_iff

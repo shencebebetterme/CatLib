@@ -256,6 +256,15 @@ noncomputable example : FusionCategory k (TwistedDouble.Rep h n) := inferInstanc
 example (M : TwistedDouble.Rep h n) :
     fusionFPDim k M = (Module.finrank k (TwistedDouble.underlying h n M) : ℝ) :=
   TwistedDouble.fpDim_eq_finrank h n M
+
+noncomputable example :
+    DoubleTriple ω ≃ ClosedSimpleClasses k (TwistedDouble.Rep h n) :=
+  TwistedDouble.subcategoryClassification h n
+
+example (P : DoubleTriple ω) (M : TwistedDouble.Rep h n) :
+    (TwistedDouble.subcategoryClassification h n P).property M ↔
+      P.objects h ((TwistedDouble.braidedCenterEquivalence h n).inverse.obj M) :=
+  TwistedDouble.subcategoryClassification_iff h n P M
 end
 
 end Double
@@ -338,3 +347,6 @@ end ComplexDouble
 #print axioms FusionCenter.twist_on_simple_component
 #print axioms TwistedGradedVec.twist_on_flux
 #print axioms TwistedDouble.twistScalar_label
+#print axioms DoubleTriple.centralizer_subcategory
+#print axioms TwistedDouble.subcategoryClassification
+#print axioms TwistedDouble.subcategoryClassification_iff
