@@ -89,6 +89,11 @@ theorem flux_nontrivial_of_isConj {a b : G} (e : IsConj a b) [Nontrivial (flux �
 /-- An orbit support condition on the actual flux spaces of ρ. -/
 def SupportedOn (g : G) : Prop := ∀ a, Nontrivial (flux ρ a) ↔ IsConj g a
 
+/-- The flux decomposition gives dim V = ∑_a dim V p_a. -/
+theorem finrank_eq_sum_flux [FiniteDimensional k V] :
+    Module.finrank k V = ∑ a : G, Module.finrank k (flux ρ a) := by
+  rw [(fluxDecomposition ρ).finrank_eq, Module.finrank_pi_fintype]
+
 /-- The vector-space dimension of a module supported on [g] is |[g]| dim M_g.
 This also holds for reducible modules supported on that orbit. -/
 theorem finrank_of_supportedOn [FiniteDimensional k V] {g : G} (s : SupportedOn ρ g) :
@@ -103,7 +108,7 @@ theorem finrank_of_supportedOn [FiniteDimensional k V] {g : G} (s : SupportedOn 
       have := not_nontrivial_iff_subsingleton.mp (mt (s a).mp e)
       exact Module.finrank_zero_of_subsingleton
   change _ = Nat.card {a // IsConj g a} * _
-  rw [(fluxDecomposition ρ).finrank_eq,Module.finrank_pi_fintype,Nat.card_eq_fintype_card,
+  rw [finrank_eq_sum_flux ρ,Nat.card_eq_fintype_card,
     Fintype.card_subtype]
   rw [Finset.sum_congr rfl (fun a _ => rank a),← Finset.sum_filter,Finset.sum_const,smul_eq_mul]
 

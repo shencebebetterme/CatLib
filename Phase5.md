@@ -39,7 +39,9 @@ The chosen inverse is the recovered right module itself. Transport of the tensor
 
 For any field, `TwistedDouble.simpleClassification` identifies the simple isomorphism classes with $\coprod_{[g]}\mathrm{Irr}_{\theta_g}(C_G(g))$. Restriction uses the nonzero fibre $M p_g$. Induction chooses $s_a$ with $g s_a=s_a a$ and puts one copy of $V_\pi$ at each $a\in[g]$. On an arrow $ax=xb$ the linear lift is $\theta_g(s_a,x)\theta_g(c,s_b)^{-1}\pi(c)$ for $c=s_a x s_b^{-1}$. Extending intertwiners proves uniqueness. The ordinary vector-space dimension is $|[g]|\dim_k\pi$.
 
-The separate identities for $R$ in the tensor cube of the algebra, modular data, the fusion subcategory and Lagrangian algebra classifications, the Tambara–Yamagami classification and the general $SU(2)_l$ construction remain open.
+Over an algebraically closed field of characteristic zero, `TwistedDouble.repFusion` supplies the fusion structure for the braided right-module category. Its global FP dimension is $|G|^2$, and the FP dimension of every module is its vector-space dimension. Over $\mathbb C$, the spherical pivot with $d(k_g)=1$ induces a modular ribbon on the center. The ribbon trace of the identity on the corresponding central object gives `TwistedDouble.quantumDim_simpleModule`, namely $d([g],\pi)=|[g]|\dim\pi$.
+
+The separate identities for $R$ in the tensor cube of the algebra, the $S,T$ and fusion formulas, the fusion subcategory and Lagrangian algebra classifications, the Tambara–Yamagami classification and the general $SU(2)_l$ construction remain open.
 
 ## Sources
 

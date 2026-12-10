@@ -248,7 +248,28 @@ example (c : ConjClasses G) (P : ProjectiveIrrep (centralizerMultiplier ω
     TwistedDouble.simpleClassification h n ⟨c,Quotient.mk _ P⟩ =
       SimpleClass.of (TwistedDouble.simpleModule h n P) := rfl
 
+section
+variable [IsAlgClosed k] [CharZero k]
+
+noncomputable example : FusionCategory k (TwistedDouble.Rep h n) := inferInstance
+
+example (M : TwistedDouble.Rep h n) :
+    fusionFPDim k M = (Module.finrank k (TwistedDouble.underlying h n M) : ℝ) :=
+  TwistedDouble.fpDim_eq_finrank h n M
+end
+
 end Double
+
+section ComplexDouble
+variable {G : Type} [Group G] [Fintype G] {ω : G → G → G → ℂˣ}
+  (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
+
+example (g : G) (P : ProjectiveIrrep (centralizerMultiplier ω g)) :
+    TwistedDouble.quantumDim h n (TwistedDouble.simpleModule h n P) =
+      (Nat.card (conjugatesOf g) : ℂ) * Module.finrank ℂ P.space :=
+  TwistedDouble.quantumDim_simpleModule h n P
+
+end ComplexDouble
 
 #print axioms TwistedDouble.basis_mul
 #print axioms TwistedDouble.sum_basis_one
@@ -282,3 +303,8 @@ end Double
 #print axioms ConjugacySection.finrank_induced
 #print axioms TwistedDouble.exists_unique_simple_of_projective
 #print axioms TwistedDouble.simpleClassification
+#print axioms TwistedDouble.repFusion
+#print axioms TwistedDouble.globalFPDim
+#print axioms TwistedDouble.fpDim_simpleModule
+#print axioms TwistedGradedVec.centerRibbon_modular
+#print axioms TwistedDouble.quantumDim_simpleModule

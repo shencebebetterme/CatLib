@@ -4,7 +4,7 @@ public import CatLib.FusionCategory.Pointed.Classification
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
 public import CatLib.Models.GradedVec.Twist.DoubleAssociator
-public import CatLib.Models.GradedVec.Twist.DoubleSimpleClasses
+public import CatLib.Models.GradedVec.Twist.DoubleRibbon
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -148,3 +148,13 @@ gives a bijection ⨿_[g] Irr_{θ_g}(C_G(g)) ≃ O(Repᵣ(D^ω(G))) over any fie
 #check CatLib.ConjugacySection.restrictionIso
 #check CatLib.ConjugacySection.finrank_induced
 #check CatLib.TwistedDouble.simpleClassification
+
+/-! ## Dimensions and the spherical center
+
+Over an algebraically closed field of characteristic zero, FPdim Repᵣ(D^ω(G)) = |G|².
+Over ℂ the normalization d(k_g) = 1 gives d([g],π) = |[g]| dim π. -/
+#check CatLib.TwistedDouble.repFusion
+#check CatLib.TwistedDouble.globalFPDim
+#check CatLib.TwistedDouble.fpDim_simpleModule
+#check CatLib.TwistedGradedVec.centerRibbon_modular
+#check CatLib.TwistedDouble.quantumDim_simpleModule
