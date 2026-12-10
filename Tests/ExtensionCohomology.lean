@@ -1,0 +1,23 @@
+import CatLib.TensorCategory.Extension.Cohomology
+
+/-! # Gauges in third and fourth group cohomology -/
+
+noncomputable section
+open CatLib
+universe u
+variable {G A : Type u} [Group G] [CommGroup A]
+
+example (ρ : G →* MulAut A) (ω : G → G → G → A) (h : IsTwistedThreeCocycle ρ ω) :
+    h.cohomologyClass = 0 ↔ ∃ j : G → G → A, ∀ a b c,
+      ω a b c * j (a*b) c * j a b = ρ a (j b c) * j a (b*c) :=
+  h.cohomologyClass_eq_zero_iff
+
+example (ω : G → G → G → G → A) (h : IsFourCocycle ω) :
+    h.cohomologyClass = 0 ↔ ∃ j : G → G → G → A, ∀ a b c d,
+      ω a b c d = (j b c d * j a (b*c) d * j a b c) / (j (a*b) c d * j a b (c*d)) :=
+  h.cohomologyClass_eq_zero_iff
+
+#print axioms IsTwistedThreeCocycle.cohomologyClass_eq_zero_iff
+#print axioms exists_twistedThreeCocycle_of_class
+#print axioms IsFourCocycle.cohomologyClass_eq_zero_iff
+#print axioms exists_fourCocycle_of_class
