@@ -10,7 +10,7 @@ units. Its Müger centralizer is `(C₁)ᴳ`. In particular `E` has dimension
 `|G|` and its centralizer has dimension `|G| * FPdim(C₁)`.
 
 See Drinfeld, Gelaki, Nikshych and Ostrik, *On braided fusion categories*,
-`4, on the relation between crossed braidings and equivariantization.
+§4, on the relation between crossed braidings and equivariantization.
 -/
 
 @[expose] public section

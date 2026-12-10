@@ -1,6 +1,8 @@
 module
 
-public import CatLib.FusionCategory.Witt.Lagrangian
+public import CatLib.FusionCategory.Witt.ChargeInvariant
+public import CatLib.FusionCategory.SuperWitt.MinimalExtension
+public import CatLib.FusionCategory.SuperWitt.RelativeProduct
 
 /-! # Witt theory of nondegenerate braided fusion categories
 

@@ -8,7 +8,7 @@ public import CatLib.GroupTheory.FourCocycle
 The three square faces of the associahedron commute by naturality. Its six
 pentagonal faces therefore give precisely the degree-four cocycle equation
 for the scalar defect. Compare Etingof, Nikshych and Ostrik, *Fusion categories
-and homotopy theory*, `8.5.
+and homotopy theory*, §8.5.
 -/
 
 @[expose] public section

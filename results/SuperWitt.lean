@@ -1,0 +1,40 @@
+module
+
+public import CatLib.Witt
+
+/-! # Slightly degenerate categories and the super-Witt group -/
+
+-- The transparent subcategory is braided equivalent to `sVec`.
+-- The crossing on the square of the odd line is `-𝟙`.
+#check CatLib.SVec.oddLine_crossing
+#check CatLib.IsSlightlyDegenerate
+#check CatLib.SuperWitt.Model
+#check CatLib.SuperWitt.Over.center
+
+-- Complementary embeddings realize the relative Deligne product over their
+-- common center. Its dimension is `FPdim(C) * FPdim(D) / 2`.
+#check CatLib.SuperWitt.Product
+#check CatLib.SuperWitt.Product.intersection_eq_center
+#check CatLib.SuperWitt.Product.baseEquivalence
+#check CatLib.SuperWitt.Product.relativeProduct
+#check CatLib.SuperWitt.Product.relativeProductBraided
+#check CatLib.SuperWitt.Product.fpDim
+
+-- The group presentation uses braided equivalences, products over `sVec`
+-- and relative centers. Reversing the braiding gives the inverse.
+#check CatLib.SuperWittGroup
+#check CatLib.SuperWitt.classOf
+#check CatLib.SuperWitt.Product.add
+#check CatLib.SuperWitt.Model.centerProduct
+#check CatLib.SuperWitt.sVec_zero
+#check CatLib.SuperWitt.reverse_class
+#check CatLib.SuperWitt.existsUnique_descend
+
+-- Extension of scalars sends `[C]` to `[C ⊠ sVec]`. A minimal modular
+-- extension of `B` maps to `[B]`.
+#check CatLib.Witt.Model.tensorSVec
+#check CatLib.SuperWitt.baseChange
+#check CatLib.SuperWitt.baseChange_classOf
+#check CatLib.SuperWitt.isMinimalExtension_iff
+#check CatLib.SuperWitt.baseChange_of_minimalExtension
+#check CatLib.SuperWitt.baseChange_eq_zero_of_fpDim_four

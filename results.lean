@@ -28,7 +28,9 @@ public import results.CategoricalMoritaTheory
 
 -- Symmetry and Witt theory
 public import results.CategoricalSymmetry
+public import results.FusionExtensions
 public import results.Witt
+public import results.SuperWitt
 
 -- Models and classification
 public import results.FusionSpaces

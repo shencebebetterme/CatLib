@@ -38,3 +38,44 @@ public import CatLib.Witt
 #check CatLib.Witt.wellFounded_condensation
 #check CatLib.Witt.exists_anisotropic_reduction
 #check CatLib.Witt.exists_anisotropic
+
+/-! ## Cancellation and equality in the group -/
+
+-- Every connected étale algebra in a category with a Lagrangian algebra
+-- embeds into a Lagrangian algebra. This lets us cancel center factors.
+#check CatLib.Witt.HasLagrangian.exists_embedding
+#check CatLib.Witt.hasLagrangian_condense_iff
+#check CatLib.Witt.Product.equivalence
+#check CatLib.Witt.centerTensorProduct
+#check CatLib.Witt.Product.localEquivalence
+#check CatLib.Witt.Product.cancel_center
+
+-- Equality is equivalent to `C ⊠ Dʳᵉᵛ ≃ Z(B)` and to stable equivalence.
+#check CatLib.Witt.class_eq_iff_lagrangian_product
+#check CatLib.Witt.class_eq_iff_isCenter
+#check CatLib.Witt.class_eq_iff_commonCenter
+#check CatLib.Witt.class_eq_iff_stablyEquivalent
+#check CatLib.Witt.class_eq_zero_iff_hasLagrangian
+#check CatLib.Witt.class_eq_zero_iff_isCenter
+#check CatLib.Witt.anisotropic_unique
+#check CatLib.Witt.exists_unique_anisotropic
+
+/-! ## Multiplicative central charge over the complex numbers -/
+
+-- For a positive ribbon structure, `ξ = (∑ i, θᵢ * dᵢ²) / √(∑ i, dᵢ²)`.
+#check CatLib.FusionCenter.multiplicativeCentralCharge
+#check CatLib.FusionCenter.multiplicativeCentralCharge_eq
+#check CatLib.FusionCenter.multiplicativeCentralCharge_norm
+#check CatLib.FusionCenter.PositiveRibbon
+#check CatLib.FusionCenter.pseudoUnitary_iff_positiveRibbon
+#check CatLib.FusionCenter.pseudoUnitary_center_iff
+#check CatLib.FusionCenter.center_centralCharge
+#check CatLib.Witt.Product.charge_mul
+#check CatLib.Witt.charge_eq_of_class_eq
+#check CatLib.Witt.charge_eq_one_of_class_zero
+
+-- The normalized trace on local modules preserves positivity and `ξ(C_A⁰) = ξ(C)`.
+#check CatLib.LocalModules.ribbonTrace_forget
+#check CatLib.LocalModules.positiveRibbon
+#check CatLib.Witt.Model.pseudoUnitary_rightModules
+#check CatLib.Witt.charge_local

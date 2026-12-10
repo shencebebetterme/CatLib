@@ -61,22 +61,16 @@ public import CatLib.Symmetry
 
 -- On a homogeneous `X` of degree `g`, the crossing has target `T g Y ⊗ X`.
 #check CatLib.CrossedBraiding
+-- A trivial action allows exactly gradings with central support. In the
+-- other direction any braided action works for a grading concentrated at 1.
+#check CatLib.CrossedBraiding.ofCentralSupport
+#check CatLib.CrossedBraiding.nonempty_trivial_iff
+#check CatLib.CrossedBraiding.trivialAction
+#check CatLib.CrossedBraiding.trivialGrading
+#check CatLib.CrossedBraiding.gaugedIso_trivialGrading
 #check CatLib.CrossedBraiding.neutralBraidedFusion
 #check CatLib.CrossedBraiding.gauging
 #check CatLib.CrossedBraiding.gaugedFusion
 #check CatLib.CrossedBraiding.gauged_mugerCenter_sup_iff
 -- `Cᴳ` is nondegenerate iff the grading is faithful and `C₁` is nondegenerate.
 #check CatLib.CrossedBraiding.gauging_nondegenerate_iff
-
-/-! ## Extension cohomology -/
-
--- Vanishing in Mathlib's `H³(G,A)` and `H⁴(G,kˣ)` is expressed by explicit gauges.
-#check CatLib.IsTwistedThreeCocycle
-#check CatLib.IsTwistedThreeCocycle.cohomologyClass_eq_zero_iff
-#check CatLib.IsFourCocycle
-#check CatLib.IsFourCocycle.cohomologyClass_eq_zero_iff
-
--- A homomorphism into classes of braided tensor autoequivalences admits
--- a coherent braided action precisely when the obstruction in `H³` vanishes.
-#check CatLib.BraidedAutEquivClass.obstruction₃
-#check CatLib.BraidedAutEquivClass.obstruction₃_eq_zero_iff_lift

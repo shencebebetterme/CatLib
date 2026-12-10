@@ -2,13 +2,31 @@
 
 ## Statements and dependencies
 
-Work over an algebraically closed field of characteristic zero. The group law on nondegenerate braided fusion categories is Deligne tensor product. Braided equivalences are linear. This guide records the mathematical targets separately from the declarations that have been checked in Lean.
+Work over an algebraically closed field of characteristic zero. The [Witt reader](results/Witt.lean) and [super-Witt reader](results/SuperWitt.lean) list the checked Lean declarations. Equivalences are linear braided tensor equivalences.
 
-1. Two categories are Witt equivalent when they become braided equivalent after tensoring each with a Drinfeld center. Equivalently, `C ⊠ Dʳᵉᵛ` is a Drinfeld center. Proving the equivalence of descriptions requires cancellation of centers. The identity is the class of vector spaces and the inverse reverses the braiding.
-2. The canonical algebra of a center is Lagrangian. For connected étale `A`, the center factorization `Z(C_A) ≃ C ⊠ (C_A⁰)ʳᵉᵛ` yields `[C] = [C_A⁰]`. In the Lagrangian case `C_A⁰ ≃ Vec`. The converse to Witt triviality uses the characterization by a single center.
-3. A category is completely anisotropic if every connected étale algebra is isomorphic to the unit as an algebra. Maximal condensation gives an anisotropic representative. Its uniqueness up to braided equivalence requires the description of connected étale algebras in a product of anisotropic categories.
-4. For a pseudo-unitary category over the complex numbers with canonical positive ribbon structure, `ξ(C) = (∑ i, θᵢ dᵢ²) / √(∑ i, dᵢ²)`. Multiplicativity and the center Gauss sum give a Witt invariant on pseudo-unitary classes. The ribbon and positivity assumptions matter for the sign of the normalization.
-5. The super-Witt group uses slightly degenerate categories with specified symmetric center `sVec`, relative tensor product over `sVec`, and relative centers. The standard map from the ordinary Witt group tensors with `sVec`.
+## Ordinary Witt classes
+
+1. The group presentation uses nondegenerate braided fusion categories as generators. Its relations come from braided equivalences, Deligne products and Drinfeld centers. Every class has a representative. The identity is `[Vec]`, the inverse reverses the braiding, and `[Z(B)] = 0`.
+2. For connected étale `A`, the center decomposition `Z(C_A) ≃ Cʳᵉᵛ ⊠ C_A⁰` for CatLib's convention on right modules gives `[C] = [C_A⁰]`. In a category admitting a Lagrangian algebra, any connected étale algebra embeds into a Lagrangian algebra. This gives the implication from a Lagrangian algebra in the ambient category to one after condensation.
+3. To cancel a center factor, condense its canonical algebra in the product. The resulting local category is the other factor. Testing for Lagrangian algebras after tensoring with arbitrary nondegenerate braided fusion categories then descends through all group relations. The following conditions are equivalent.
+   - `[C] = [D]`.
+   - `C ⊠ Dʳᵉᵛ` admits a Lagrangian algebra.
+   - `C ⊠ Dʳᵉᵛ ≃ Z(B)` for some fusion category `B`.
+   - `C ⊠ Z(A) ≃ D ⊠ Z(B)` for some fusion categories `A,B`.
+
+   In particular, Witt triviality, being a center and admitting a Lagrangian algebra are equivalent.
+4. Proper condensation strictly decreases `⌊FPdim(C)⌋₊`. Iteration reaches a completely anisotropic category. For two such representatives of one class, the central lifts into a common center give a braided equivalence. Thus the representative is unique up to braided equivalence.
+5. Over `ℂ`, a positive ribbon structure gives the phase `ξ(C) = (∑ i, θᵢ dᵢ²) / √(∑ i, dᵢ²)`. Positivity passes to local modules. A fusion category is pseudo-unitary exactly when its center is pseudo-unitary. Combining this with multiplicativity and the Gauss sum of a center gives `ξ(C) = ξ(D)` whenever the classes agree and both ribbons are positive.
+
+## Super-Witt classes
+
+The presentation of `SuperWittGroup k` uses slightly degenerate categories with a specified equivalence of their symmetric center with `sVec`. Its relations use braided equivalences, complementary factors over the common symmetric center and relative centers. Each complementary pair realizes the relative Deligne universal property. The proof identifies the intersection as `sVec` and verifies the balanced multiplication functor. The construction uses product witnesses and does not select a relative product model for every pair.
+
+The unit is `[sVec]`, the inverse is the reverse category, and extension of scalars is a homomorphism `[C] ↦ [C ⊠ sVec]`. A minimal modular extension of `B` maps to `[B]`. In particular a nondegenerate category of dimension four with an embedded `sVec` lies in the kernel.
+
+## Standalone clients
+
+[Condensation](Tests/WittCondensation.lean) · [Lagrangian extension](Tests/WittLagrangianExtension.lean) · [Cancellation and uniqueness](Tests/WittCancellation.lean) · [Central charge](Tests/WittChargeInvariant.lean) · [Relative Deligne products](Tests/RelativeProductJoin.lean) · [Super-Witt group](Tests/SuperWitt.lean) · [Extension of scalars](Tests/SuperWittHom.lean)
 
 ## References
 

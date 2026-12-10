@@ -3,12 +3,18 @@ module
 public import CatLib.FusionCategory.Grading.Nilpotence
 public import CatLib.TensorCategory.Equivariantization.Dimension
 public import CatLib.TensorCategory.Crossed.Nondegenerate
+public import CatLib.TensorCategory.Crossed.Trivial
+public import CatLib.TensorCategory.Crossed.TrivialGrading
 public import CatLib.TensorCategory.Tannaka.Reconstruction
 public import CatLib.TensorCategory.Tannaka.SuperTannakian
 public import CatLib.TensorCategory.Deequivariantization.RecoveryMonoidal
 public import CatLib.TensorCategory.Deequivariantization.DescentMonoidal
 public import CatLib.TensorCategory.Extension.Cohomology
 public import CatLib.TensorCategory.Extension.Trivial
+public import CatLib.FusionCategory.Center.IdentityAutCenter
+public import CatLib.FusionCategory.Center.ActionObstructionLifts
+public import CatLib.TensorCategory.Extension.CorrectionTorsor
+public import CatLib.FusionCategory.Grading.PicardClassification
 
 /-! # Group actions, gradings, reconstruction and gauging
 

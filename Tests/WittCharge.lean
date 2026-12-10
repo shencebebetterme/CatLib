@@ -23,7 +23,8 @@ example {B : Type 1} [Category.{0} B] [FusionCategory ℂ B] (pu : IsPseudoUnita
   charge_eq_of_center_product pu p hr hs
 end
 
-#print axioms gaussSum_mul_conj
+#print axioms CatLib.Witt.gaussSum_mul_conj
+#print axioms CatLib.FusionCenter.gaussSum_mul_conj
 #print axioms multiplicativeCentralCharge_eq
 #print axioms multiplicativeCentralCharge_norm
 #print axioms center_centralCharge

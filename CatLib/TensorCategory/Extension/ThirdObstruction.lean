@@ -7,7 +7,7 @@ public import CatLib.TensorCategory.Extension.Transport
 The class `O₃(ρ) ∈ H³(G, Aut⊗(𝟭 C))` obstructs lifting a homomorphism of
 isomorphism classes to associative monoidal comparison maps between actual
 linear braided functors. Compare Etingof, Nikshych and Ostrik, *Fusion
-categories and homotopy theory*, `8, on lifting homomorphisms to categorical
+categories and homotopy theory*, §8, on lifting homomorphisms to categorical
 groups. Here the categorical group is that of braided tensor autoequivalences.
 -/
 
