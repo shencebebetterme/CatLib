@@ -164,5 +164,13 @@ def fiberEquivalence (g : G) :
   S.grading.componentEquivalence S.degree S.inclusion (Functor.FullyFaithful.ofFullyFaithful _)
     S.component S.models (fun i => ⟨S.lift i,⟨S.liftIso i⟩⟩) g
 
+instance (g : G) : (S.fiberEquivalence g).functor.Additive := by
+  unfold fiberEquivalence
+  infer_instance
+
+instance (g : G) : (S.fiberEquivalence g).functor.Linear k := by
+  unfold fiberEquivalence
+  infer_instance
+
 end HomogeneousSystem
 end CatLib

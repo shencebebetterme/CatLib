@@ -27,12 +27,9 @@ variable {k G : Type u} [Field k] [Group G] {H : Type (u+1)}
   [Category.{u} H] [Preadditive H] [Linear k H] {A : TensorReassociation H}
   (D : A.GradedStructure k G) (B : Type (u+1)) [Category.{u} B] [FusionCategory k B]
 
-/-- Finite homogeneous pieces with the neutral tensor product prescribed by `B`.
-The remaining associators need not satisfy the pentagon. The two cancellation
-maps express the unit action, and `cover` expresses dominance at the unit. -/
-structure ExtensionData where
-  models (g : G) : GradedAdjoints.FiniteModel.{u,u+1} k
-    (GradedAdjoints.fiber D.grade g).FullSubcategory
+/-- A realization of `B` as the neutral piece of the graded tensor bifunctor.
+Only the associator on the image of `B` is constrained. -/
+structure NeutralTensor where
   base : B ⥤ H
   [additive : base.Additive]
   [linear : base.Linear k]
@@ -48,10 +45,17 @@ structure ExtensionData where
         (μ X (Y ⊗ Z)).hom
   cancelLeft : (A.tensorLeft (base.obj (𝟙_ B))).FullyFaithful
   cancelRight : (A.tensorRight (base.obj (𝟙_ B))).FullyFaithful
+
+attribute [instance] NeutralTensor.additive NeutralTensor.linear
+
+/-- Finite homogeneous pieces with the neutral tensor product prescribed by `B`.
+The remaining associators need not satisfy the pentagon. The two cancellation
+maps express the unit action, and `cover` expresses dominance at the unit. -/
+structure ExtensionData extends D.NeutralTensor B where
+  models (g : G) : GradedAdjoints.FiniteModel.{u,u+1} k
+    (GradedAdjoints.fiber D.grade g).FullSubcategory
   cover (g : G) : ∃ X Y : H, D.grade X = g⁻¹ ∧ D.grade Y = g ∧
     Nonempty (Retract (base.obj (𝟙_ B)) (A.tensor X Y))
-
-attribute [instance] ExtensionData.additive ExtensionData.linear
 
 namespace ExtensionData
 variable {D B} (S : D.ExtensionData B) (j : D.Correction)
