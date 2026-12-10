@@ -98,6 +98,10 @@ public import CatLib.RepresentationTheory.Unitary
 -- Tensor categories, module categories and ribbon structure
 public import CatLib.TensorCategory
 
+-- Categorical symmetry and Witt theory
+public import CatLib.Symmetry
+public import CatLib.Witt
+
 -- Classification by rank
 public import CatLib.Classification
 

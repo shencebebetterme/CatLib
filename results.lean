@@ -26,6 +26,10 @@ public import results.AlgebraObjectsAndModules
 public import results.AnyonCondensation
 public import results.CategoricalMoritaTheory
 
+-- Symmetry and Witt theory
+public import results.CategoricalSymmetry
+public import results.Witt
+
 -- Models and classification
 public import results.FusionSpaces
 public import results.ConcreteFusionCategories

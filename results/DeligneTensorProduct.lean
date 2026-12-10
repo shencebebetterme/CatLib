@@ -1,6 +1,6 @@
 module
 
-public import CatLib.FusionCategory.DeligneProduct
+public import CatLib.FusionCategory.Deligne.Nondegenerate
 
 /-! # Deligne tensor products -/
 
@@ -29,3 +29,13 @@ public import CatLib.FusionCategory.DeligneProduct
 -- FPdim(C ⊠ D) = FPdim(C) · FPdim(D) for the categories themselves.
 #check CatLib.DeligneTensorProduct.fusionProduct_objFPDim
 #check CatLib.DeligneTensorProduct.fusionProduct_globalFPDim
+
+/-! ## Braiding and the two tensor factors -/
+
+-- The singleton matrices give the tensor embeddings `X ↦ X ⊠ 𝟙` and `Y ↦ 𝟙 ⊠ Y`.
+#check CatLib.DeligneTensorProduct.leftFullyFaithful
+#check CatLib.DeligneTensorProduct.rightFullyFaithful
+#check CatLib.DeligneTensorProduct.factors_centralize
+-- When `C` is nondegenerate its full centralizer is `D`.
+#check CatLib.DeligneTensorProduct.right_essImage_iff
+#check CatLib.DeligneTensorProduct.fusionProduct_nondegenerate
