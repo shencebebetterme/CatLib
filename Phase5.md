@@ -18,6 +18,10 @@ Take a finite group $G$ and an algebraically closed field $k$ of characteristic 
 | Connected étale algebras | Projective conjugation, twisted subgroup algebras, transfer | For $F\trianglelefteq H\leq G$ take the subgroup algebra on $F$ with an equivariant structure satisfying Davydov–Simmons (16)–(18). Transfer to $G$ gives $A(H,F,\gamma,\varepsilon)$ of dimension $[G:H]\,\lvert F\rvert$. Recover the labels from a primitive idempotent of the neutral fibre. |
 | Local modules of a twisted double | Full-support extension, quotient action, Lagrangian rank and pointed reconstruction | The local category is braided equivalent to $Z(\mathrm{Vec}_{H/F}^{\bar\omega})$ and has dimension $\lvert H/F\rvert^2$. Thus the algebra is Lagrangian exactly when $F=H$. |
 | Lagrangian algebras | Module-category classification, full centers | Full centers of the subgroup algebras give all connected étale Lagrangian algebras. Their algebra isomorphism classes correspond to the module-category equivalence classes. |
+| Algebra maps and isomorphisms | Coset idempotents, homogeneous lines, central transport | A map is determined by a source block over the target identity block and a basis change on its support. Equality of stabilizers and supports in those frames gives an isomorphism. |
+| Anyon decomposition | Reynolds projection on graded maps, simple characters, section traces | The multiplicities in the central biproduct are the character pairings $\langle\chi_z,\chi_A\rangle$. |
+| Embedding order | Simple regular module, split monomorphisms, FP dimension | On algebra isomorphism classes, $[A]\leq[B]$ iff there is a unital algebra map $A\to B$. Proper embeddings strictly increase FP dimension. |
+| Sub-Lagrangian extensions | Embedding order, cyclic quotient, central extensions, local modules | If $F\lessdot H$, the possible targets are $L(F,\gamma)$ and $L(H,\psi)$. Uniqueness implies a nonzero class in $H^3(H/F,U(1))$. |
 | Tambara–Yamagami classification | Associator normal form, pentagon, categorical reconstruction | With noninvertible simple $m$ and $m^2=\bigoplus_{a\in A}a$, tensor equivalence classes correspond to finite abelian $A$, symmetric nondegenerate bicharacters $\chi$, and $\tau^2=\lvert A\rvert^{-1}$, up to isometry preserving $\tau$. |
 | $SU(2)_l$ | Root-of-unity tilting or Temperley–Lieb quotient, ribbon trace | For each $l\geq1$, construct the complex MTC at $q=e^{\pi i/(l+2)}$. Its simples are $0,\ldots,l$ with truncated Clebsch–Gordan fusion and normalized $S_{ij}=\sqrt{2/(l+2)}\sin((i+1)(j+1)\pi/(l+2))$. |
 
@@ -70,6 +74,30 @@ Theorems `epsilon_action`, `epsilon_product` and `epsilon_comm` give the left-ac
 The theorem `HasIndependentAction.exists_centerEquivalence` recovers the group of a pointed presentation from the action on a Lagrangian. The adjunction gives $\dim\operatorname{Hom}(U(L),\mathbf1)=\dim\operatorname{End}(L)$ in the graded model. This forces the stabilizer of the image of $L$ to be trivial. Its translations embed $H/F$ into the grading group, and equality of orders gives the isomorphism. Pullback along this isomorphism and a positive gauge obtained by averaging $\log|\omega|$ give a normalized circle-valued quotient cocycle. The theorem `TwistedGradedVec.connectedEtale_condensation` pulls the extension back along the presentation of the input algebra $A$, so the resulting equivalence has source $Z(\mathrm{Vec}_G^\omega)_A^0$ itself.
 
 The converse to Morita invariance for the subgroup labels, the separate identities for $R$ in the tensor cube of the algebra, the Tambara–Yamagami classification and the general $SU(2)_l$ construction remain open.
+
+## Twin Algebras
+
+The statements below follow the numbering in [Gai, Schafer-Nameki and Warman, §II and Appendix B](https://arxiv.org/pdf/2605.31602v2). Write $F$ for the paper's $N$, $a^x=x^{-1}ax$ and $\Gamma_x(a,b)=\omega(a,b,x)\omega(x,a^x,b^x)/\omega(a,x,b^x)$. CatLib's rightward associator is the inverse of the paper's associator, so $\Gamma_x(a,b)=\Omega_x(a^x,b^x)^{-1}$.
+
+**Lemma II.5 and Corollary II.6.** The isomorphism criterion uses a single $x$ with $H'=xHx^{-1}$ and $F'=xFx^{-1}$. The paper identifies changes of basis just after Lemma II.4. The Lean statement `iso_iff_conjugate_left` keeps the change of basis $c$ in the equations
+
+$$
+\begin{aligned}
+\gamma'(a,b) &= \frac{c(ab)}{c(a)c(b)}\Gamma_x(a,b)\gamma(a^x,b^x),\\
+\varepsilon'_t(a) &= \frac{c(tat^{-1})}{c(a)}
+  \frac{\Gamma_x(t,a)}{\Gamma_x(tat^{-1},t)}\varepsilon_{t^x}(a^x).
+\end{aligned}
+$$
+
+For $F=H$, braided commutativity implies the second identity from the first. For circle-valued data finiteness forces the gauge to have unit modulus on the support.
+
+**Proposition II.7.** The Reynolds projection on graded linear maps has image $\operatorname{Hom}_{Z}(X,Y)$. Its trace gives the inner product of the characters. For commuting $a,b$, each fixed coset $yH$ with $d=y^{-1}ay\in F$ and $t=y^{-1}by\in H$ contributes $\theta_d(t,y^{-1})\,\varepsilon_t(d)/\theta_d(y^{-1},b)$ to the left-action character. We use the fixed-coset condition in (II.18), since $byH=yH$ iff $y^{-1}by\in H$. The shorter condition printed in (II.14) does not express this equality. The result `anyonDecomposition` gives an isomorphism $A\simeq\bigoplus_z S_z^{\oplus m_z}$ in the center with $m_z=|G|^{-1}\sum_{a,b}\overline{\chi_z(a,b)}\chi_A(a,b)$.
+
+**Proposition II.11.** Pull back the primitive idempotents of the source along evaluation at the target identity block. Exactly one source block $xH$ survives. Its active lines map by nonzero scalars, since opposite degrees multiply into the block unit. Conversely, the frame data define the section map $f_a\mapsto(y\mapsto c(a^y)\theta_a(y,x)f_a(yx))$. After matching bases the two elementary inclusions restrict the product to $F\times F$ and transport to $H'\times F$. The full criterion permits $H'\leq xHx^{-1}$ and $xFx^{-1}\leq F'$ simultaneously. This includes composites of the elementary inclusions. The partial order on connected étale algebra classes works in any braided fusion category over an algebraically closed field.
+
+**Corollary II.12.** An intermediate stabilizer $F<K<H$ gives a proper non-Lagrangian extension. Conversely the subgroup interval of every target is contained in $[F,H]$ after choosing a frame. Thus sub-Lagrangianity is equivalent to $F\lessdot H$. The quotient $H/F$ is cyclic. A second target exists precisely when some trivialization $\psi$ on $H$ restricts to $\gamma$ and satisfies $\psi(a,t)/\psi(t,t^{-1}at)=R(t,a)$ for $a\in F,t\in H$. For two such trivializations their ratio defines a central extension. The lifted copy of $F$ is normal and the quotient extension splits by cyclicity and divisibility of the coefficients. The resulting gauge is trivial on $F$, proving uniqueness of the second class.
+
+The set `lagrangianExtensions` counts ambient algebra classes, forgetting the chosen map. All maps to $L(F,\gamma)$ form a single orbit under its automorphisms. If the quotient anomaly vanished, the Lagrangians of the untwisted quotient center associated to $1$ and $H/F$ would yield a second ambient class by the equivalence between local algebras and extensions. The theorem `subLagrangian_anomaly` returns the equivalence on the original local category and a nonzero class with circle coefficients.
 
 ## Sources
 

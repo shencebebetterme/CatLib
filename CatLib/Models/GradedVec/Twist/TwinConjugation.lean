@@ -183,4 +183,19 @@ theorem lagrangian_iso_iff_unitary_conjugate_left (u : IsUnitaryAssociator ω)
   · rintro ⟨x, c, _, st, prod⟩
     exact (P.lagrangian_iso_iff_conjugate_left D h n hp hd).mpr ⟨x, c, st, prod⟩
 
+/-- Proposition II.11 in the paper's left-action notation. In (II.36) extend
+the support F and in (II.37) restrict the stabilizer H. In each case equality
+of γ on F × F and of ε on H' × F gives a proper algebra embedding. -/
+theorem lt_of_restriction_left
+    (step : (P.H = D.H ∧ P.F < D.F) ∨ (D.H < P.H ∧ P.F = D.F))
+    (prod : ∀ a ∈ P.F, ∀ b ∈ P.F, P.mulCoeff a b = D.mulCoeff a b)
+    (act : ∀ t ∈ D.H, ∀ a ∈ P.F, P.leftCoeff t a = D.leftCoeff t a) :
+    P.algebraClass h n < D.algebraClass h n := by
+  have sub : D.H ≤ P.H := step.elim (fun e => e.1.ge) (fun e => e.1.le)
+  refine P.lt_of_restriction D h n step (fun a b ha hb => prod a ha b hb) ?_
+  intro t a ht ha
+  have eq := act t ht _ (P.conjugate_mem ha (sub ht))
+  rwa [leftCoeff,leftCoeff,show t * rightConjugation t a * t⁻¹ = a by
+    simp [rightConjugation,mul_assoc],inv_inj] at eq
+
 end CatLib.TwistedEtaleDatum

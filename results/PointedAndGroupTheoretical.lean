@@ -11,6 +11,10 @@ public import CatLib.Models.GradedVec.Twist.DoubleLagrangian
 public import CatLib.GroupTheory.EtaleEquivariance
 public import CatLib.Models.GradedVec.Twist.EtaleLocalCenter
 public import CatLib.Models.GradedVec.Twist.EtaleFullCenter
+public import CatLib.Models.GradedVec.Twist.TwinConjugation
+public import CatLib.Models.GradedVec.Twist.TwinMultiplicity
+public import CatLib.Models.GradedVec.Twist.TwinMaximality
+public import CatLib.Models.GradedVec.Twist.TwinSubLagrangian
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -255,3 +259,35 @@ equivalent to Z(Vec_{H/F}^η) for a normalized U(1)-valued cocycle η. -/
 #check CatLib.TwistedEtaleDatum.exists_local_center_equivalence
 #check CatLib.TwistedGradedVec.connectedEtale_condensation
 #check CatLib.TwistedGradedVec.lagrangian_iff_circle_fullSupport
+
+/-! ## Twin Algebras, Section II
+
+Lemma II.5 and Corollary II.6. Conjugate H and F by the same x and
+compare γ and ε in a common basis. For F = H the γ equation suffices. -/
+#check CatLib.TwistedEtaleDatum.iso_iff_conjugate_left
+#check CatLib.TwistedEtaleDatum.iso_iff_unitary_conjugate_left
+#check CatLib.TwistedEtaleDatum.lagrangian_iso_iff_conjugate_left
+
+/-! Proposition II.7. The multiplicity of S_z is dim Hom(S_z,A).
+The character sum uses fixed cosets yH with y⁻¹by ∈ H and y⁻¹ay ∈ F. -/
+#check CatLib.TwistedDouble.labelCharacter_orthogonality
+#check CatLib.TwistedEtaleDatum.simpleMultiplicity
+#check CatLib.TwistedEtaleDatum.simpleMultiplicityLeft
+#check CatLib.TwistedEtaleDatum.anyonDecomposition
+
+/-! Proposition II.11. On algebra classes [A] ≤ [B] iff A embeds in B.
+After choosing frames, the stabilizer shrinks and the support grows. -/
+#check CatLib.CondensableAlgebraClass.of_le_of_iff_embedding
+#check CatLib.CondensableAlgebraClass.strictMono_fpDim
+#check CatLib.TwistedEtaleDatum.BlockEmbedding
+#check CatLib.TwistedEtaleDatum.le_iff_blockEmbedding
+#check CatLib.TwistedEtaleDatum.lt_of_restriction_left
+
+/-! Corollary II.12. For F ⋖ H the Lagrangian extensions are L(F,γ)
+and possibly L(H,ψ). A single class forces [η] ≠ 0 in H³(H/F,U(1)). -/
+#check CatLib.IsSubLagrangianAlgebra
+#check CatLib.lagrangianExtensions
+#check CatLib.TwistedEtaleDatum.subLagrangian_iff_covBy
+#check CatLib.TwistedEtaleDatum.IsSubLagrangian.count
+#check CatLib.TwistedGradedVec.subLagrangian_one_or_two
+#check CatLib.TwistedGradedVec.subLagrangian_anomaly

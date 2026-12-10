@@ -41,3 +41,4 @@ example (p : P.F = P.H) (d : D.F = D.H) (x : G) (c : G → ℂˣ)
 #print axioms CatLib.TwistedEtaleDatum.iso_iff_unitary_conjugate_left
 #print axioms CatLib.TwistedEtaleDatum.lagrangian_iso_iff_conjugate_left
 #print axioms CatLib.TwistedEtaleDatum.lagrangian_iso_iff_unitary_conjugate_left
+#print axioms CatLib.TwistedEtaleDatum.lt_of_restriction_left
