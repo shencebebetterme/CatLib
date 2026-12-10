@@ -2,7 +2,7 @@ module
 
 public import CatLib.FusionCategory.Pointed.Classification
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
-public import CatLib.FusionCategory.Pointed.SubgroupModules
+public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -69,3 +69,12 @@ public import CatLib.Models.GradedVec.TwistedFusion
 -- Its regular module has stabilizer H and its simples are the free lines indexed by G/H.
 #check CatLib.GradedVec.SubgroupAlgebra.semisimple_indecomposable
 #check CatLib.GradedVec.SubgroupAlgebra.stabilizer_regular
+
+-- C(G,ω,H,ψ) consists of k_ψ[H]-bimodules with tensor product over k_ψ[H].
+-- Over algebraically closed k of characteristic zero these are fusion categories.
+-- They exhaust the group-theoretical fusion categories up to k-linear tensor equivalence.
+#check CatLib.GroupTheoreticalCategory
+#check CatLib.GroupTheoreticalCategory.fusion
+#check CatLib.GroupTheoreticalCategory.isGroupTheoretical
+#check CatLib.GroupTheoreticalCategory.centerEquivalence
+#check CatLib.IsGroupTheoreticalFusion.exists_bimodulePresentation

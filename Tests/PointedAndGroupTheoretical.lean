@@ -139,3 +139,28 @@ end SubgroupModules
 
 #print axioms GradedVec.SubgroupAlgebra.semisimple_indecomposable
 #print axioms GradedVec.SubgroupAlgebra.stabilizer_regular
+
+section GroupTheoretical
+variable [IsAlgClosed k] [CharZero k] [Finite G]
+  {ω : G → G → G → kˣ} (hω : IsAssociatorCocycle ω) (H : Subgroup G)
+  (ψ : H → H → kˣ) (hψ : IsSubgroupAlgebraCochain ω H ψ)
+
+noncomputable example : FusionCategory k (GroupTheoreticalCategory hω H ψ hψ) := inferInstance
+
+noncomputable example : LinearBraidedEquivalence k (Center (GroupTheoreticalCategory hω H ψ hψ))
+    (Center (TwistedGradedVec ω hω)) :=
+  GroupTheoreticalCategory.centerEquivalence hω H ψ hψ
+
+example {C : Type*} [Category.{u} C] [FusionCategory k C] (hc : IsGroupTheoreticalFusion k C) :
+    ∃ (S : Type u) (_ : Group S) (_ : Finite S) (η : S → S → S → kˣ) (hη : IsAssociatorCocycle η)
+      (K : Subgroup S) (φ : K → K → kˣ) (hφ : IsSubgroupAlgebraCochain η K φ)
+      (e : C ≌ Bimod (GradedVec.SubgroupAlgebra.algebra K (Set.toFinite _) φ hφ hη)
+                       (GradedVec.SubgroupAlgebra.algebra K (Set.toFinite _) φ hφ hη)),
+        e.functor.Linear k ∧ Nonempty e.functor.Monoidal :=
+  hc.exists_bimodulePresentation
+end GroupTheoretical
+
+#print axioms GroupTheoreticalCategory.fusion
+#print axioms GroupTheoreticalCategory.centerEquivalence
+#print axioms GroupTheoreticalCategory.isGroupTheoretical
+#print axioms IsGroupTheoreticalFusion.exists_bimodulePresentation
