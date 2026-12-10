@@ -102,6 +102,9 @@ public import CatLib.TensorCategory
 public import CatLib.Symmetry
 public import CatLib.Witt
 
+-- Rigidity, finiteness and categorification obstructions
+public import CatLib.Rigidity
+
 -- Classification by rank
 public import CatLib.Classification
 

@@ -32,6 +32,10 @@ public import results.FusionExtensions
 public import results.Witt
 public import results.SuperWitt
 
+-- Rigidity, finiteness and categorification obstructions
+public import results.RigidityAndFiniteness
+public import results.CategorificationObstructions
+
 -- Models and classification
 public import results.FusionSpaces
 public import results.ConcreteFusionCategories
