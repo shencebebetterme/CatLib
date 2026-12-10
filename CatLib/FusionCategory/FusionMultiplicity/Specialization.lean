@@ -104,9 +104,12 @@ theorem fiber_table (f : R →+* k) (g : R →+* L) {n : ℕ} (e : Fin n ≃ I) 
 
 /-- Every form over a field descends to a finitely generated coefficient
 ring. Include the inverses of the vacuum entries among the generators. -/
-theorem exists_finiteType_model (P : N.RigidForm k) :
+theorem exists_finiteType_model_in (P : N.RigidForm k) (U : Subalgebra ℤ k)
+    (hf : ∀ a b c d x y, P.data.F a b c d x y ∈ U)
+    (hg : ∀ a b c d x y, P.data.G a b c d x y ∈ U)
+    (hi : ∀ a, (P.data.F a (P.dual a) a a N.vacuum N.vacuum)⁻¹ ∈ U) :
     ∃ (T : Subalgebra ℤ k) (_ : Algebra.FiniteType ℤ T) (Q : N.RigidForm T),
-      Q.map T.val.toRingHom = P := by
+      Q.map T.val.toRingHom = P ∧ T ≤ U := by
   classical
   let X := I × I × I × I × Path I M × Path I M
   let entry (F : I → I → I → I → Path I M → Path I M → k) (x : X) :=
@@ -123,8 +126,20 @@ theorem exists_finiteType_model (P : N.RigidForm k) :
   have unit (a : I) : IsUnit (Q.F a (P.dual a) a a N.vacuum N.vacuum) := by
     apply IsUnit.of_mul_eq_one (⟨(v a)⁻¹,Algebra.subset_adjoin (Or.inr ⟨a,rfl⟩)⟩ : T)
     exact Subtype.ext (mul_inv_cancel₀ (P.invertible a).ne_zero)
-  exact ⟨T,Algebra.FiniteType.adjoin_of_finite hs,
-    ⟨Q,P.dual,P.invol,P.uniqueVac,unit,fun a => Subtype.ext (P.snake a)⟩,rfl⟩
+  refine ⟨T,Algebra.FiniteType.adjoin_of_finite hs,
+    ⟨Q,P.dual,P.invol,P.uniqueVac,unit,fun a => Subtype.ext (P.snake a)⟩,rfl,Algebra.adjoin_le ?_⟩
+  rintro _ ((⟨x,rfl⟩ | ⟨x,rfl⟩) | ⟨a,rfl⟩)
+  · exact hf ..
+  · exact hg ..
+  · exact hi a
+
+/-- The finitely many coefficients and vacuum inverses generate a common model. -/
+theorem exists_finiteType_model (P : N.RigidForm k) :
+    ∃ (T : Subalgebra ℤ k) (_ : Algebra.FiniteType ℤ T) (Q : N.RigidForm T),
+      Q.map T.val.toRingHom = P := by
+  obtain ⟨T,fg,Q,e,_⟩ := P.exists_finiteType_model_in ⊤
+    (by simp) (by simp) (by simp)
+  exact ⟨T,fg,Q,e⟩
 
 end RigidForm
 end CatLib.FusionMultiplicity.Rules
