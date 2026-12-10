@@ -1,0 +1,83 @@
+module
+
+public import CatLib.TensorCategory.Pivotal.TraceIdentities
+public import CatLib.TensorCategory.Pivotal.PivotalDimension
+public import CatLib.TensorCategory.Ribbon.Hierarchy
+public import CatLib.TensorCategory.Ribbon.RibbonPivotal
+public import CatLib.TensorCategory.Ribbon.Spherical
+public import CatLib.TensorCategory.Ribbon.RibbonStructures
+public import CatLib.TensorCategory.Ribbon.NegligibleMorphisms
+
+/-! # Pivotal, spherical and ribbon structures
+
+A pivot compares the identity with the double dual. A twist uses the
+braiding. Their compatibility controls the trace and duality of a ribbon category.
+-/
+
+/-! ## Closing a morphism -/
+
+-- A map `X ⟶ Xᘁᘁ` can be closed to an endomorphism of `𝟙_ C`.
+-- A pivot supplies such maps naturally and compatibly with tensor product.
+#check CatLib.leftQuantumTrace
+#check CatLib.doubleDual
+#check CatLib.PivotalStructure
+#check CatLib.PivotalCategory
+
+-- For `f : X ⟶ X` there are two pivotal traces. Closing the identity
+-- gives the dimension, which can be read as a scalar in the base field.
+#check CatLib.PivotalStructure.leftTrace
+#check CatLib.PivotalStructure.rightTrace
+#check CatLib.PivotalStructure.dim
+#check CatLib.FusionCenter.pivotalDimension
+
+/-! ## Spherical traces -/
+
+-- Compare `p.dim X = p.dim Xᘁ` with equality of the traces of every endomorphism.
+-- In a split fusion category the dimension test suffices to build a spherical category.
+#check CatLib.PivotalStructure.IsSpherical
+#check CatLib.PivotalStructure.IsTraceSpherical
+#check CatLib.SphericalCategory
+#check CatLib.SphericalFusionCategory
+#check CatLib.SphericalFusionCategory.ofSplit
+
+-- The common trace is cyclic and invariant under taking the dual morphism.
+#check CatLib.SphericalCategory.trace_cyclic
+#check CatLib.SphericalCategory.trace_mate
+
+/-! ## Twists, pivots and modularity -/
+
+-- A balancing `θ` corrects the Drinfeld isomorphism to a pivot
+-- `θ ≪≫ drinfeldNatIso C`. A ribbon twist additionally respects duals.
+#check CatLib.BraidedFusionCategory
+#check CatLib.BraidingTwist
+#check CatLib.drinfeldIso
+#check CatLib.BraidingTwist.toPivotal
+#check CatLib.RibbonStructure
+
+-- Over an algebraically closed field a twist on a braided fusion category
+-- is ribbon exactly when its pivot is spherical. One can also start with a pivot.
+#check CatLib.BraidingTwist.isSpherical_iff_isRibbon
+#check CatLib.FusionCenter.ribbonOfSphericalPivot
+
+-- Fixing one ribbon structure identifies all choices with involutive
+-- tensor automorphisms of the identity. In the multifusion case test on simples.
+#check CatLib.RibbonStructure.parameterize
+#check CatLib.RibbonStructure.selfInverse_iff_on_simples
+
+-- A premodular category is ribbon fusion. Modularity adds `det S ≠ 0`.
+-- The centralizer criterion is in `results.ModularCategories`.
+#check CatLib.PremodularCategory
+#check CatLib.RibbonFusionCategory
+#check CatLib.PremodularCategory.toSphericalFusionCategory
+#check CatLib.RibbonStructure.IsModular
+#check CatLib.ModularFusionCategory
+#check CatLib.ModularTensorCategory
+
+/-! ## The trace quotient -/
+
+-- A morphism `f : X ⟶ Y` is negligible if every closure `trace (f ≫ g)`
+-- vanishes. Two parallel maps agree in the quotient precisely when their
+-- difference is negligible.
+#check CatLib.NegligibleMorphism
+#check CatLib.NegligibleObject
+#check CatLib.quotient_eq_iff_negligible

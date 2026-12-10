@@ -1,0 +1,109 @@
+module
+
+public import CatLib.LieTheory.EnvelopingAlgebra.Casimir
+public import CatLib.LieTheory.HighestWeight.BGG
+public import CatLib.LieTheory.HighestWeight.CharacterOperations
+public import CatLib.LieTheory.HighestWeight.WeylCharacter
+public import CatLib.LieTheory.LieGroups
+public import CatLib.LieTheory.RootSystem.Chambers
+public import CatLib.LieTheory.RootSystem.Classical
+public import CatLib.LieTheory.Semisimple
+public import CatLib.Models.FiniteGroupRepresentations
+public import CatLib.RepresentationTheory.ClassOperators
+public import CatLib.RepresentationTheory.ProjectiveRightAction
+public import CatLib.RepresentationTheory.Unitary
+
+/-! # Lie theory and representations -/
+
+/-! ## Lie groups and infinitesimal actions -/
+
+-- A left-invariant vector field on a Lie group is determined by its value at `1`.
+#check CatLib.LieTheory.leftInvariantField_eq_extension
+
+-- For a real square matrix X, `exp ((s+t) • X) = exp (s • X) * exp (t • X)`.
+#check CatLib.LieTheory.matrix_exp_add_time
+
+/-! ## Semisimplicity and enveloping algebras -/
+
+-- For finite-dimensional Lie algebras over fields of characteristic zero,
+-- semisimplicity is equivalent to nondegeneracy of the Killing form and
+-- is preserved and reflected by field extension `L ↦ A ⊗[K] L`.
+#check CatLib.LieTheory.semisimple_iff_killing_nondegenerate
+#check CatLib.LieTheory.semisimple_baseChange_iff
+
+-- If the field is also algebraically closed and L is semisimple,
+-- each regular `x : L` lies in a unique Cartan subalgebra.
+#check CatLib.LieTheory.regular_existsUnique_cartan
+
+-- For a finite basis and a nondegenerate form B, the Casimir `∑ i, eᵢ * eⁱ`
+-- is basis independent. Invariance of B makes it central in `U(L)`.
+#check CatLib.LieTheory.casimirOfBasis_eq
+#check CatLib.LieTheory.casimirOfBasis_mem_center
+
+/-! ## Root systems and Weyl chambers -/
+
+-- For a crystallographic pairing the root lattice lies in the integral weight lattice.
+-- For a finite reduced crystallographic pairing over a characteristic-zero domain,
+-- each nonsimple positive root splits as `α = β + αᵢ` with β positive and αᵢ simple.
+-- The simple reflections generate the Weyl group.
+#check CatLib.LieTheory.rootLattice_le_integralWeights
+#check CatLib.LieTheory.positiveRoot_eq_positive_add_simple
+#check CatLib.LieTheory.closure_simpleReflections_eq_weylGroup
+
+-- In a finite-dimensional real weight space, two regular points share a chamber
+-- exactly when their positive coroot evaluations have the same index set.
+#check CatLib.LieTheory.weylChamberAt_eq_iff_positiveRoots_eq
+
+-- For a finite reduced crystallographic pairing over a field of characteristic
+-- zero, the half-sum ρ of positive roots satisfies `⟨ρ, αᵢ∨⟩ = 1` for each simple coroot.
+#check CatLib.LieTheory.coroot_weylVector
+
+-- The rank-n coordinate models have `n*(n+1)/2` distinct positive roots in A,
+-- `n^2` in B and C, and `n*(n-1)` in D.
+#check CatLib.LieTheory.ncard_positiveRootsA
+#check CatLib.LieTheory.ncard_positiveRootsBC
+#check CatLib.LieTheory.ncard_positiveRootsD
+
+/-! ## Highest weights and characters -/
+
+-- The weight shift is `⁅L_α,V_μ⁆ ⊆ V_(μ+α)`. For subalgebras H and N, the
+-- Verma module imposes `N • v = 0` and `h • v = μ(h) • v` on the class of 1.
+#check CatLib.LieTheory.lie_mem_weightSpace_add
+#check CatLib.LieTheory.VermaModule
+
+-- A U(L)-linear map from the Verma module is fixed by the image of that class.
+-- When the image generates V, the map identifies `M(μ) ⧸ ker(lift)` with V.
+#check CatLib.LieTheory.vermaLift_unique
+#check CatLib.LieTheory.vermaQuotientEquiv
+
+-- The BGG resolution predicate asks for an exact augmented complex whose degree k
+-- sums `M(w • (μ + ρ) - ρ)` over Weyl elements of Coxeter length k.
+#check CatLib.LieTheory.HasBGGResolution
+
+-- For finite-dimensional modules over nilpotent H with injective weight evaluation,
+-- `[e^μ] ch(V) = dim V_μ` and characters add under finite direct sums.
+#check CatLib.LieTheory.formalCharacter_coeff
+#check CatLib.LieTheory.formalCharacter_directSum
+
+-- The general Weyl identity is a predicate. The proved identities below are
+-- the rank-one character sum and the type A denominator `∏ i<j, (x i - x j)`.
+#check CatLib.LieTheory.HasWeylCharacter
+#check CatLib.LieTheory.slTwo_character_identity
+#check CatLib.LieTheory.typeA_denominator
+
+/-! ## Group representations -/
+
+-- For finite G and a field k with `(Nat.card G : k) ≠ 0`, every object
+-- of `FDRep k G` decomposes as a finite biproduct of simple representations.
+#check CatLib.FiniteGroupRepresentations.semisimple
+
+-- For a finite-dimensional irreducible complex representation of finite G,
+-- the conjugacy class of x acts in sum by `|Cl(x)| * χ(x) / χ(1)`, and `dim V ∣ |G|`.
+#check CatLib.FiniteGroupCharacter.class_operator
+#check CatLib.FiniteGroupCharacter.characterDegreeDividesOrder
+
+-- A finite-dimensional unitary complex representation of any group is semisimple.
+-- For a projective right action `r_y (r_x v) = α(x,y) • r_(xy) v` on a nonzero
+-- vector space over a field, irreducibility means every nonzero orbit spans the space.
+#check CatLib.RepresentationTheory.unitaryRepresentation_semisimple
+#check CatLib.ProjectiveRightAction.irreducible_iff_span

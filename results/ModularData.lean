@@ -1,0 +1,84 @@
+module
+
+public import CatLib.FusionCategory.Center.Verlinde
+public import CatLib.Modular.Categorification
+public import CatLib.Modular.RibbonTwistLevel
+public import CatLib.Modular.Verlinde
+public import CatLib.Modular.SlTwo.EvenFusion
+
+/-! # Ribbon matrices, modular data and Verlinde formulas
+
+The categorical formulas use the positive Hopf link. Write `θᵢ` for the
+twist on a simple object, `dᵢ` for its ribbon dimension and `N(i,j,m)`
+for its tensor product multiplicities. The modular generator `T` acts
+by the inverse twist in this convention.
+-/
+
+/-! ## Ribbon fusion categories over ℂ -/
+
+-- The twist acts by `θᵢ` on a simple object and by `Θ = diag(θᵢ)`
+-- on the coordinate space of simple labels.
+#check CatLib.FusionCenter.twistScalar_smul_id
+#check CatLib.FusionCenter.ribbonTwistOperator
+
+-- Balancing gives `θᵢ θⱼ S(i,j) = ∑ m, N(i,j,m) θₘ dₘ`.
+-- For each column `a`, the ratios `S(i,a) / dₐ` multiply as fusion characters.
+#check CatLib.FusionCenter.sMatrix_balancing_sum
+#check CatLib.FusionCenter.sMatrix_product
+
+-- For the Gauss sum `g = ∑ i, θᵢ dᵢ²`, the unnormalized matrix
+-- satisfies `S Θ⁻¹ S = conj(g) · Θ S Θ`.
+#check CatLib.FusionCenter.ribbonGaussSum
+#check CatLib.FusionCenter.sMatrix_inverseTwist_sMatrix
+
+/-! ## The Drinfeld center of a spherical fusion category -/
+
+-- For the induced ribbon structure on `Z(C)`, the Gauss sum is
+-- `D = dim(C)`. The matrix `s = S / D` is unitary and `(s T)³ = s²`.
+#check CatLib.FusionCenter.centerGaussSum_eq_dimension
+#check CatLib.FusionCenter.centerNormalizedS
+#check CatLib.FusionCenter.centerNormalizedS_unitary
+#check CatLib.FusionCenter.centerNormalizedS_mul_inverseTwist_cube
+
+-- `CatLib.FusionCenter.center_verlinde`, indexed in `PointedAndGroupTheoretical`,
+-- computes the actual multiplicities in `Z(C)` by
+-- `N(i,j,m) = ∑ a, s(i,a) s(j,a) conj(s(m,a)) / (dₐ / D)`.
+
+/-! ## Abstract modular data and their realization -/
+
+-- A datum specifies matrices and an integral based ring of normalized rows.
+-- A categorification additionally identifies its labels, products, `S` and
+-- `T⁻¹` with simple objects, tensor products, Hopf links and twists in `C`.
+#check CatLib.ModularDatum
+#check CatLib.ModularDatum.Categorification
+#check CatLib.ModularDatum.Categorification.modularFusionCategory
+
+-- For the row ring, `S Nᵢ S⁻¹ = diag(S(i,a) / S(0,a))`.
+-- Every normalized entry is an algebraic integer.
+-- Inverting gives the Verlinde sum with the dual label `mᘁ` in the numerator
+-- and global dimension `∑ a, S(0,a)²` as the overall divisor.
+#check CatLib.ModularDatum.fusionMatrix_conjugation
+#check CatLib.ModularDatum.normalizedEntry_isIntegral
+#check CatLib.ModularDatum.verlinde
+#check CatLib.ModularDatum.verlinde_normalized
+
+/-! ## The affine sl₂ tables at every level
+
+These are explicit fusion tables and matrix identities. The separate
+categorification witness above would require a ribbon category realizing them.
+-/
+
+-- Labels are `0, …, k`. A triple contributes once precisely for even perimeter
+-- at most `2k` and the triangle inequalities. The sine matrix and Casimir
+-- twists give the Verlinde and balancing identities for this rule.
+#check CatLib.SlTwo.fusion_eq_one_iff
+#check CatLib.SlTwo.sineMatrix_def
+#check CatLib.SlTwo.twist_def
+#check CatLib.SlTwo.verlinde
+#check CatLib.SlTwo.balancing
+
+-- The table has `FPdim(j) = sin(π(j+1)/(k+2)) / sin(π/(k+2))`.
+-- At odd level the even labels contribute half the global FP dimension.
+#check CatLib.SlTwo.table_laws
+#check CatLib.SlTwo.fpDim_eq
+#check CatLib.SlTwo.evenTable_globalFPDim

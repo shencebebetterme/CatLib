@@ -1,0 +1,90 @@
+module
+
+public import CatLib.ConformalBlocks.Coinvariants
+public import CatLib.ConformalBlocks.KnizhnikZamolodchikov
+public import CatLib.ConformalBlocks.Monodromy
+public import CatLib.ConformalBlocks.TangentMarkings
+public import CatLib.LieTheory.AffineCurrents
+public import CatLib.ModularFunctor.SurfaceBlocks
+public import CatLib.ModularFunctor.SurfaceInvariants
+
+/-! # Conformal blocks and modular functors
+
+The algebraic description uses coinvariants of a given current action.
+The surface calculations take the handle object, sewing equivalences
+or lift data as explicit inputs.
+-/
+
+/-! ## Marked points and current coinvariants -/
+
+-- A marking assigns distinct points of a complex curve and a nonzero tangent at each.
+-- In dimension one each `v ≠ 0` determines a unique cotangent `φ` with `φ v = 1`.
+#check CatLib.ConformalBlocks.TangentMarking
+#check CatLib.ConformalBlocks.existsUnique_normalizedCotangent
+
+-- For a Lie algebra L acting on M over a commutative ring R, form `M ⧸ ⁅L,M⁆`.
+-- Its dual identifies with the forms annihilating every `⁅x,v⁆`, without a finiteness assumption.
+#check CatLib.ConformalBlocks.CurrentCoinvariants
+#check CatLib.ConformalBlocks.currentAction_class_zero
+#check CatLib.ConformalBlocks.conformalBlockEquivAnnihilator
+
+/-! ## Affine currents and conformal weights -/
+
+-- A symmetric invariant form B on a complex Lie algebra defines a central extension
+-- of its Laurent-polynomial loops. Modes m and n contribute `m • B x y` exactly at `m + n = 0`.
+#check CatLib.LieTheory.affinePolynomialCocycle
+#check CatLib.LieTheory.AffinePolynomialAlgebra
+#check CatLib.LieTheory.affineMode_residue
+
+-- The scalar formulas are `c = k * dim(𝔤) / (k + h∨)` and `Δ = Casimir / (2 * κ)`
+-- at nonzero shifted level `κ = k + h∨`. Integer shifts of Δ leave `exp (2πi * Δ)` unchanged.
+#check CatLib.LieTheory.sugawaraCharge
+#check CatLib.LieTheory.conformalWeight
+#check CatLib.LieTheory.twist_independent_of_degree
+
+/-! ## The three-point KZ equation and monodromy -/
+
+-- On `0 < t < 1` the solution predicate imposes
+-- `κ • f' = (1/t) • Ω₁₂(f) + (1/(t-1)) • Ω₂₃(f)`.
+-- The asymptotic predicate requires `f(t) = t^(λ/κ) • (v + r(t))` with r analytic and `r(0) = 0`.
+#check CatLib.ConformalBlocks.IsThreePointKZSolution
+#check CatLib.ConformalBlocks.HasKZAsymptotic
+
+-- For `κ ∈ ℂ` outside ℚ and rational r,s, the difference `r/κ - s/κ` is never a nonzero integer.
+#check CatLib.ConformalBlocks.rationalResidues_nonresonant
+
+-- In a resonant example with `z = exp w`, one turn changes `w * exp w` by `2πi * z`.
+-- The scalar multiplier `exp (πi * a)` determines a modulo `2ℤ`.
+#check CatLib.ConformalBlocks.resonantLogSolution_turn
+#check CatLib.ConformalBlocks.resonantLogSolution_changes
+#check CatLib.ConformalBlocks.chargeMultiplier_eq_iff
+
+/-! ## Surface blocks and sewing -/
+
+-- In any monoidal category, g copies of a chosen handle H precede the ordered labels
+-- in `Hom(𝟙, H ⊗ ⋯ ⊗ H ⊗ X₁ ⊗ ⋯ ⊗ Xₙ ⊗ 𝟙)`.
+#check CatLib.ModularFunctor.surfaceBlock
+
+-- For finite labels and finite-dimensional pieces, a supplied sewing isomorphism
+-- `(⨁ i, A i ⊗[k] B i) ≃ₗ[k] W` gives `dim W = ∑ i, dim (A i) * dim (B i)`.
+#check CatLib.ModularFunctor.sewing_finrank
+
+-- A boundary reparameterization extending over one piece yields homeomorphic pushouts.
+#check CatLib.ModularFunctor.gluingHomeomorph
+
+/-! ## Torus relations and normalization factors -/
+
+-- The standard matrices in `SL(2,ℤ)` satisfy `S⁴ = 1` and `(S*T)³ = S²`.
+-- The cubic relation alone implies `Commute (S^2) T` in any group.
+#check CatLib.ModularFunctor.standardTorusRelations
+#check CatLib.ModularFunctor.square_commutes_of_torus_relation
+
+-- For a section σ of an extension by ℤ, if the generator acts by κ then
+-- `ρ (σ (g*h)) = κ^m * ρ (σ g) * ρ (σ h)` for some integer m.
+#check CatLib.ModularFunctor.liftedProduct_centralCharge
+
+-- The surgery scalar `D^(-n-1) * value * a^σ` gains a factor D under split union.
+-- In the Heegaard normalization, `D * s₀₀ = 1` cancels the effect of adding one handle.
+#check CatLib.ModularFunctor.surgeryScalar
+#check CatLib.ModularFunctor.surgeryScalar_split
+#check CatLib.ModularFunctor.stabilization_scalar

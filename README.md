@@ -1,10 +1,23 @@
 # CatLib
 
-`CatLib` is the shared Lean library for tensor categories, Lie theory, modular functors, and low-rank fusion rings in this repository. Browse [selected theorems by topic](results.lean) or follow a source in `books` or `papers`. Run `lake build` to check the library and readers, or `lake build results` to check the theorem index and its dependencies.
+`CatLib` is the shared Lean library for tensor categories, Lie theory, modular functors, and low-rank fusion rings in this repository. Browse [definitions and theorems by topic](#browse-definitions-and-theorems) or follow a source in `books` or `papers`. Run `lake build` to check the library and readers, or `lake build results` to check the theorem index and its dependencies.
 
 For integrating results from another book, paper, or Lean library, follow the [contribution guide](CONTRIBUTION.md).
 
 The [Phase 1 theorem statements and dependencies](Phase1.md) describe the braided fusion category development.
+
+## Browse definitions and theorems
+
+The [Lean index](results.lean) groups the readers below. To find the assumptions of `FusionCategory k C`, open [Tensor and fusion categories](results/TensorCategories.lean) and hover over `CatLib.FusionCategory` in its `#check` line. Use Go to Definition to jump to the declaration. To check just that reader, run `lake build results.TensorCategories`.
+
+| Area | Lean readers |
+| --- | --- |
+| Category foundations | [Finite abelian categories](results/FiniteAbelianCategories.lean) · [Tensor and fusion categories](results/TensorCategories.lean) · [Deligne tensor products](results/DeligneTensorProduct.lean) · [Pivotal and ribbon structures](results/PivotalAndRibbon.lean) · [Unitary categories](results/UnitaryCategories.lean) |
+| Fusion rules and dimensions | [Fusion rings](results/FusionRings.lean) · [Grothendieck rings and FP dimensions](results/GrothendieckRingsAndDimensions.lean) · [Subcategories and gradings](results/FusionSubcategoriesAndGradings.lean) · [Eigenvalues, traces and moments](results/SpectralMethods.lean) · [Arithmetic of dimensions](results/ArithmeticOfDimensions.lean) |
+| Centers and modularity | [Central induction](results/CenterInduction.lean) · [Modular categories](results/ModularCategories.lean) · [Modular data](results/ModularData.lean) · [Indicators and congruence](results/IndicatorsAndCongruence.lean) · [Sphericalization](results/Sphericalization.lean) |
+| Algebras and modules | [Algebra objects and modules](results/AlgebraObjectsAndModules.lean) · [Anyon condensation](results/AnyonCondensation.lean) · [Categorical Morita theory](results/CategoricalMoritaTheory.lean) |
+| Models and classification | [Fusion spaces and recoupling](results/FusionSpaces.lean) · [Concrete fusion categories](results/ConcreteFusionCategories.lean) · [Pointed and group-theoretical categories](results/PointedAndGroupTheoretical.lean) · [Low-rank fusion rings](results/LowRankFusionRings.lean) |
+| Representations and surfaces | [Hopf algebras and quantum groups](results/HopfAndQuantumGroups.lean) · [Lie theory and representations](results/LieAndRepresentationTheory.lean) · [Conformal blocks and modular functors](results/ConformalBlocksAndModularFunctors.lean) |
 
 ## Follow a source
 

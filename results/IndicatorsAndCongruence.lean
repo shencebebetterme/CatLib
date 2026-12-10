@@ -1,0 +1,76 @@
+module
+
+public import CatLib.FusionCategory.Indicators.SecondIndicator
+public import CatLib.FusionCategory.Indicators.InvertibleIndicator
+public import CatLib.FusionCategory.Indicators.GeneralizedIndicator
+public import CatLib.FusionCategory.Indicators.TwistLevelField
+public import CatLib.FusionCategory.Center.ProjectiveCongruence
+
+/-! # Frobenius–Schur indicators and the congruence subgroup theorem
+
+The indicator formulas below use complex fusion categories. Rotation is
+defined from a pivotal structure. The induction identities and the linear
+modular action on the center use sphericality.
+-/
+
+/-! ## Ordinary indicators -/
+
+-- The pivotal transpose acts on `Hom(X, Xᘁ)`. Its trace `ν₂(X)` vanishes
+-- for non-self-dual simples and is `1` or `−1` for self-dual simples.
+#check CatLib.secondIndicator
+#check CatLib.secondIndicator_of_not_selfDual
+#check CatLib.secondIndicator_selfDual
+
+-- In positive degree `d = m + 1`, rotation on `Hom(𝟙, X^⊗d)` satisfies
+-- `Rᵈ = 1` and `tr(R) ∈ ℚ(ζ_d)`. For invertible `X`, the trace is a
+-- `d`-th root of unity if `X^⊗d ≅ 𝟙` and zero otherwise.
+#check CatLib.cyclicRotationLinear
+#check CatLib.cyclicRotationLinear_pow
+#check CatLib.cyclicRotationTrace_mem
+#check CatLib.invertible_rotation_indicator
+
+-- For central induction `I` and `D = dim(C)`, the induced ribbon twist gives
+-- `tr(θ(I(V))²) = D · ν₂(V)`. Higher positive powers use rotation on
+-- the dual, `tr(θ(I(V))ᵈ) = D · tr(R on Hom(𝟙, (Vᘁ)^⊗d))`.
+#check CatLib.spherical_induction_secondIndicator_all
+#check CatLib.SphericalFusionCategory.induction_twist_trace_rotation
+
+/-! ## Generalized indicators with a central simple label -/
+
+-- For `i ∈ Irr(Z(C))` and forgetful functor `U`, take the trace of the
+-- winding `Rˡ` on `Hom(U(i), V^⊗d)`. One full turn gives `Rᵈ = θᵢ⁻¹ · id`,
+-- so increasing the winding by `d` multiplies the trace by `θᵢ⁻¹`.
+#check CatLib.generalizedIndicator
+#check CatLib.generalizedRotationLinear_pow_simple
+#check CatLib.generalizedIndicator_add_degree
+#check CatLib.generalizedIndicator_degree_one
+
+/-! ## The twist level and cyclotomic fields -/
+
+-- Vafa's theorem makes `N = lcmᵢ ord(θᵢ)` positive for a ribbon fusion
+-- category. A simultaneous period of the simple twists is a multiple of `N`.
+#check CatLib.Vafa.simpleTwist_isOfFinOrder
+#check CatLib.FusionCenter.ribbonTwistLevel
+#check CatLib.FusionCenter.ribbonTwistLevel_dvd_iff
+
+-- For a spherical `C` and a positive common period `N` of the induced twists
+-- of `Z(C)`, dimensions in `C` and normalized center entries lie in `ℚ(ζ_N)`.
+#check CatLib.FusionCenter.pivotalDimension_mem_twistLevelField
+#check CatLib.FusionCenter.normalized_sMatrix_mem_twistLevelField
+
+/-! ## Linear and projective modular actions -/
+
+-- The linear action on `Z(C)` uses the normalized Hopf matrix and inverse
+-- twists. At its twist level `N`, it descends to `SL(2, ℤ/Nℤ)`, and
+-- `Γ(m) ≤ ker ρ ↔ N ∣ m` detects the exact level.
+#check CatLib.FusionCenter.centerModularRepresentation
+#check CatLib.FusionCenter.center_gamma_le_ker_iff
+#check CatLib.FusionCenter.centerCongruenceMatrices
+
+-- For any complex modular category, the corresponding projective action
+-- has the same exact-level criterion and finite image. A linear lift of
+-- these projective generators acts by scalars on `Γ(N)`.
+#check CatLib.FusionCenter.ribbonProjectiveRepresentation
+#check CatLib.FusionCenter.ribbon_projective_gamma_le_ker_iff
+#check CatLib.FusionCenter.ribbon_projective_range_finite
+#check CatLib.FusionCenter.ribbon_linearLift_scalar_on_gamma

@@ -1,0 +1,70 @@
+module
+
+public import CatLib.FusionCategory.Sphericalization.BalancedCentralSign
+public import CatLib.FusionCategory.Sphericalization.Saturation
+public import CatLib.FusionCategory.Sphericalization.ArithmeticObstruction
+public import CatLib.FusionCategory.Sphericalization.ComputedObstruction
+
+/-! # Spherical covers and obstructions to sphericality
+
+Write `D` for the double-dual functor. Over ℂ the balanced construction
+produces a spherical fusion category above a given fusion category `C`.
+Whether a spherical structure descends to `C` is a separate question.
+-/
+
+/-! ## From fourth duality to the balanced cover -/
+
+-- For `δ : 𝟭 C ≅ D ⋙ D`, a lifted object is a pair `(X, j : X ≅ D(X))`
+-- with `j ≫ D(j) = δ_X`. Morphisms intertwine these lifts.
+#check CatLib.NormalizedLift
+#check CatLib.SphericalCover
+#check CatLib.SphericalCover.forget
+
+-- A balanced natural comparison `𝟭 C ≅ D` has tensor-compatible square.
+-- This supplies the fourth-dual datum without assuming a pivotal structure.
+#check CatLib.BalancedCover.exists_comparison
+#check CatLib.BalancedCover.fourthDual_monoidal
+#check CatLib.BalancedCover.Cover
+
+-- The forgetful functor is monoidal and exact. The tautological pivot on
+-- the cover is spherical, and `FPdim(Cover C) = 2 · FPdim(C)`.
+#check CatLib.BalancedCover.forgetMonoidal
+#check CatLib.BalancedCover.forgetExact
+#check CatLib.BalancedCover.coverFusionCategory
+#check CatLib.BalancedCover.coverPivotal_spherical
+#check CatLib.BalancedCover.globalFPDim_twice
+
+/-! ## Two lifts of each simple and signed fusion coefficients -/
+
+-- The simple classes upstairs are `Bool × Irr(C)`. Tensoring with the
+-- central sign object exchanges the two lifts, and its square is the unit.
+#check CatLib.BalancedCover.simpleClasses
+#check CatLib.IntrinsicSphericalization.centralSign
+#check CatLib.IntrinsicSphericalization.centralSign_square
+
+-- For lifts of two simples, the two output multiplicities satisfy
+-- `N = N₊ + N₋`. Their difference `T = N₊ − N₋` is associative,
+-- `|T| ≤ N` and `T ≡ N mod 2`. The balanced dimensions give a character of `T`.
+#check CatLib.BalancedCover.cover_multiplicity
+#check CatLib.BalancedCover.signedCoefficient_bounds
+#check CatLib.BalancedCover.signedCoefficient_assoc
+#check CatLib.IntrinsicSphericalization.simpleDimension_product
+
+/-! ## Descent and finite obstruction tests -/
+
+-- Sphericality of `C` is equivalent to choosing signs `εᵢ = ε(iᘁ)` with
+-- `ε₀ = 1` and `εᵢ εⱼ εₗ T(i,j,l) = N(i,j,l)`. The numbered version tests
+-- the actual signed tensor. Weak integrality suffices for descent.
+#check CatLib.IntrinsicSphericalization.spherical_iff_dualCompatible_signedGauge
+#check CatLib.IntrinsicSphericalization.spherical_iff_saturated_tensor
+#check CatLib.BalancedCover.spherical_of_weaklyIntegral
+
+-- The intrinsic global dimension is a d-number. Its minimal polynomial,
+-- field degree and codegree restrictions constrain possible signed tensors.
+#check CatLib.IntrinsicSphericalization.intrinsicDimension_isDNumber
+#check CatLib.IntrinsicSphericalization.actual_numericalConditions
+
+-- A finite search uses only the ordinary fusion table. An empty output
+-- proves sphericality. A surviving candidate still needs a realization.
+#check CatLib.SignedTensorSearch.computedObstructions
+#check CatLib.IntrinsicSphericalization.spherical_of_computedObstructions_empty
