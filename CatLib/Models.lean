@@ -10,6 +10,7 @@ public import CatLib.Models.Ising.TambaraYamagami
 public import CatLib.Models.FiniteGroupRepresentations.Fusion
 public import CatLib.Models.FiniteVectorSpaces.Fusion
 public import CatLib.Models.GradedVec.TwistedFusion
+public import CatLib.Models.GradedVec.Twist.Cohomology
 public import CatLib.Models.Fibonacci
 public import CatLib.Models.FiniteVectorSpaces.Dimension
 public import CatLib.Models.GradedVec.ParityTwist
