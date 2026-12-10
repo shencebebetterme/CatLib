@@ -3,6 +3,7 @@ module
 public import CatLib.Models.GradedVec.Twist.EtaleCover
 public import CatLib.Models.GradedVec.Twist.EtaleCondensation
 public import CatLib.FusionCategory.ExtensionAction
+public import CatLib.FusionCategory.Dimension.LagrangianExtension
 
 /-! # A Lagrangian algebra in the local category
 
@@ -28,35 +29,31 @@ abbrev localCover : CommMon (LocalModules (𝒜)) := fromExtension (P.inclusion 
 
 local notation "L" => P.localCover h n
 
+/-- The dimension of the full-support extension is |H/F| times that of A. -/
+theorem cover_fpDim :
+    fusionFPDim ℂ (P.cover.algebra h n).X = fusionFPDim ℂ (𝒜) * Nat.card (Q) := by
+  change fusionFPDim ℂ (P.cover.centerObject h n) =
+    fusionFPDim ℂ (P.centerObject h n) * _
+  rw [P.cover.fpDim,P.fpDim,← Nat.cast_mul,← Nat.cast_mul,← Nat.cast_mul,
+    P.dimension_mul_quotient]
+  exact congrArg Nat.cast (P.F.index_mul_card.trans Nat.card_eq_fintype_card)
+
 /-- Restriction divides FP dimensions by FPdim(A), giving FPdim(L) = |H/F|. -/
 theorem localCover_fpDim :
     letI := braidedFusion ℂ (𝒜) (P.connectedEtale h n)
     letI := (braidedFusion ℂ (𝒜) (P.connectedEtale h n)).rigid
-    fusionFPDim ℂ (L).X = Nat.card (Q) := by
-  let := braidedFusion ℂ (𝒜) (P.connectedEtale h n)
-  let := (braidedFusion ℂ (𝒜) (P.connectedEtale h n)).rigid
-  apply mul_left_cancel₀ (show fusionFPDim ℂ (𝒜) ≠ 0 from ?_)
-  · rw [← fpDim_carrier ℂ (𝒜) (P.connectedEtale h n)]
-    change fusionFPDim ℂ (P.cover.centerObject h n) =
-      fusionFPDim ℂ (P.centerObject h n) * _
-    rw [P.cover.fpDim,P.fpDim,← Nat.cast_mul,← Nat.cast_mul,← Nat.cast_mul,
-      P.dimension_mul_quotient]
-    exact congrArg Nat.cast (P.F.index_mul_card.trans Nat.card_eq_fintype_card)
-  · change fusionFPDim ℂ (P.centerObject h n) ≠ 0
-    rw [P.fpDim]
-    exact mul_ne_zero (Nat.cast_ne_zero.mpr P.H.index_ne_zero_of_finite)
-      (Nat.cast_ne_zero.mpr Nat.card_pos.ne')
+    fusionFPDim ℂ (L).X = Nat.card (Q) :=
+  (fromExtension_fpDim_iff ℂ (P.inclusion h n).hom (P.connectedEtale h n) _).mpr
+    (P.cover_fpDim h n)
 
 /-- L is Lagrangian in Z(Vec_G^ω)_A⁰. -/
 theorem localCover_lagrangian :
     letI := braidedFusion ℂ (𝒜) (P.connectedEtale h n)
     letI := (braidedFusion ℂ (𝒜) (P.connectedEtale h n)).rigid
-    IsLagrangianAlgebra ℂ (L).X := by
-  let := braidedFusion ℂ (𝒜) (P.connectedEtale h n)
-  let := (braidedFusion ℂ (𝒜) (P.connectedEtale h n)).rigid
-  refine ⟨fromExtension_connectedEtale ℂ (𝒜) (P.inclusion h n).hom
-    (P.cover.connectedEtale h n),?_⟩
-  rw [P.localCover_fpDim,P.local_globalFPDim]
+    IsLagrangianAlgebra ℂ (L).X :=
+  (fromExtension_lagrangian_iff ℂ (P.inclusion h n).hom (P.connectedEtale h n)
+    (P.cover.connectedEtale h n) (isMugerNondegenerate_center ℂ (C := TwistedGradedVec ω h))).mpr
+      ((P.cover.lagrangian_iff h n).mpr rfl)
 
 /-- The quotient group acts by linearly independent algebra endomorphisms
 in the local category. -/

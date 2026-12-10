@@ -10,7 +10,15 @@ The pentagon then forces both outer normalizations.
 -/
 
 @[expose] public section
-namespace CatLib.IsAssociatorCocycle
+namespace CatLib
+
+/-- Normalization of a three-cocycle is preserved by pullback. -/
+theorem IsNormalizedAssociator.comap {G K A : Type*} [Group G] [Group K] [CommGroup A]
+    {ω : K → K → K → A} (n : IsNormalizedAssociator ω) (f : G →* K) :
+    IsNormalizedAssociator (fun x y z => ω (f x) (f y) (f z)) := by
+  constructor <;> intros <;> simp [n.left,n.middle,n.right]
+
+namespace IsAssociatorCocycle
 variable {G A : Type*} [Group G] [CommGroup A] {ω : G → G → G → A}
     (h : IsAssociatorCocycle ω)
 include h
@@ -38,4 +46,5 @@ theorem exists_normalized :
     rw [← h.unit_scalars a b,inv_mul_cancel_right]
   simp [η,associatorCoboundary,j,p,e,div_eq_mul_inv,mul_comm,mul_left_comm,mul_assoc]
 
-end CatLib.IsAssociatorCocycle
+end IsAssociatorCocycle
+end CatLib

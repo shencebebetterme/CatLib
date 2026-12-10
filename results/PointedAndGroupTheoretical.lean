@@ -8,11 +8,8 @@ public import CatLib.Models.GradedVec.Twist.DoubleVerlinde
 public import CatLib.Models.GradedVec.Twist.DoubleTMatrix
 public import CatLib.Models.GradedVec.Twist.DoubleSubcategoryClassification
 public import CatLib.Models.GradedVec.Twist.DoubleLagrangian
-public import CatLib.Models.GradedVec.Twist.EtaleUnitary
-public import CatLib.Models.GradedVec.Twist.EtaleLocalCover
-public import CatLib.Models.GradedVec.Twist.EtaleTranslations
-public import CatLib.FusionCategory.Center.LagrangianRank
-public import CatLib.FusionCategory.Pointed.NormalizedPresentation
+public import CatLib.GroupTheory.EtaleEquivariance
+public import CatLib.Models.GradedVec.Twist.EtaleLocalCenter
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -214,6 +211,10 @@ Z(k_ψ[H]), with dψ = (ω|H)⁻¹, up to algebra isomorphism. -/
 For F ◁ H ≤ G, transfer gives one line for each (a,xH) with x⁻¹ax ∈ F.
 Its dimension is [G:H]|F|. On F the action is determined by γ. -/
 #check CatLib.TwistedEtaleDatum
+#check CatLib.TwistedEtaleDatum.gamma_coboundary
+#check CatLib.TwistedEtaleDatum.epsilon_action
+#check CatLib.TwistedEtaleDatum.epsilon_product
+#check CatLib.TwistedEtaleDatum.epsilon_comm
 #check CatLib.TwistedEtaleDatum.epsilon_on_F
 #check CatLib.IsSubgroupAlgebraCochain.fullSupport
 #check CatLib.TwistedEtaleDatum.algebra
@@ -240,3 +241,11 @@ For any Lagrangian L in nondegenerate D, dim End(L) = rank(D_L). -/
 #check CatLib.CentralCondensation.lagrangian_end_finrank
 #check CatLib.pointed_iff_globalFPDim_eq_rank
 #check CatLib.PointedFusionCategory.exists_normalizedPresentation
+
+/-! An independent action of order FPdim(L) recovers the grading group.
+For any connected étale A in Z(Vec_G^ω), the local category is braided
+equivalent to Z(Vec_{H/F}^η) for a normalized U(1)-valued cocycle η. -/
+#check CatLib.HasIndependentAction.exists_centerEquivalence
+#check CatLib.TwistedEtaleDatum.exists_local_center_equivalence
+#check CatLib.TwistedGradedVec.connectedEtale_condensation
+#check CatLib.TwistedGradedVec.lagrangian_iff_circle_fullSupport

@@ -88,7 +88,7 @@ example [Finite G] [IsAlgClosed k] [Linear k M] [LinearModuleCategory (TwistedGr
     (ss : ∀ m : M, IsFiniteSemisimple m)
     (irr : IsIndecomposableSemisimpleAction (C := TwistedGradedVec ω hω) (M := M)) (i : SimpleClass M) :
     ∃ A : Mon (TwistedGradedVec ω hω), Nonempty (ModuleEquivalence (TwistedGradedVec ω hω) M (RightModules A.X)) := by
-  letI := TwistedGradedVec.simpleAction ω hω M
+  let := TwistedGradedVec.simpleAction ω hω M
   let S := MulAction.stabilizer G i
   obtain ⟨ψ, hψ, e⟩ := TwistedGradedVec.exists_twistedSubgroupModuleEquivalence ω hω i ss irr
   exact ⟨GradedVec.SubgroupAlgebra.algebra S (Set.toFinite _) ψ hψ hω, e⟩
@@ -365,10 +365,38 @@ example (u : IsUnitaryAssociator ω) (L : Mon (Center (TwistedGradedVec ω h)))
 example (P : TwistedEtaleDatum ω) (u : P.IsUnitary) (x : P.H) (a : P.F) :
     Circle.toUnits (u.epsilonCircle x a) = P.ε x a := Units.ext rfl
 
+-- The quotient is the actual group H/F, and the equivalence acts on local A-modules.
+example (P : TwistedEtaleDatum ω) :
+    let Q := P.H ⧸ P.F.subgroupOf P.H
+    ∃ (η : Q → Q → Q → ℂˣ) (hη : IsAssociatorCocycle η),
+      IsNormalizedAssociator η ∧ IsUnitaryAssociator η ∧
+      Nonempty (LinearBraidedEquivalence ℂ (LocalModules (P.algebra h n).X)
+        (Center (TwistedGradedVec η hη))) :=
+  P.exists_local_center_equivalence h n
+
+-- Start from the input algebra, with no choice of subgroup or graded point.
+example (u : IsUnitaryAssociator ω) (A : Mon (Center (TwistedGradedVec ω h)))
+    (et : IsConnectedEtaleAlgebraObject ℂ A.X) :
+    letI := et.1.1
+    ∃ P : TwistedEtaleDatum ω, Nonempty (A ≅ P.algebra h n) ∧
+      let Q := P.H ⧸ P.F.subgroupOf P.H
+      ∃ (η : Q → Q → Q → ℂˣ) (hη : IsAssociatorCocycle η),
+        Nonempty (LinearBraidedEquivalence ℂ (LocalModules A.X) (Center (TwistedGradedVec η hη))) := by
+  let := et.1.1
+  obtain ⟨P,_,e,_,_,_,η,hη,_,_,E⟩ := connectedEtale_condensation h n u A et
+  exact ⟨P,e,η,hη,E⟩
+
 example (L : Mon (Center (TwistedGradedVec ω h))) (lag : IsLagrangianAlgebra ℂ L.X) :
     ∃ (H : Subgroup G) (γ : H → H → ℂˣ) (hγ : IsSubgroupAlgebraCochain ω H γ),
       Nonempty (L ≅ hγ.fullSupport.algebra h n) :=
   (lagrangian_iff_fullSupport h n L).mp lag
+
+example (u : IsUnitaryAssociator ω) (L : Mon (Center (TwistedGradedVec ω h)))
+    (lag : IsLagrangianAlgebra ℂ L.X) :
+    ∃ (H : Subgroup G) (γ : H → H → Circle)
+      (law : IsSubgroupAlgebraCochain ω H (fun a b => Circle.toUnits (γ a b))),
+      Nonempty (L ≅ law.fullSupport.algebra h n) :=
+  (lagrangian_iff_circle_fullSupport h n u L).mp lag
 
 end ComplexDouble
 
@@ -445,3 +473,15 @@ end ComplexDouble
 #print axioms TwistedEtaleDatum.localCover_lagrangian
 #print axioms TwistedEtaleDatum.localCover_action
 #print axioms TwistedEtaleDatum.translationPoint_injective
+#print axioms TwistedEtaleDatum.gamma_coboundary
+#print axioms TwistedEtaleDatum.epsilon_action
+#print axioms TwistedEtaleDatum.epsilon_product
+#print axioms TwistedEtaleDatum.epsilon_comm
+#print axioms IsAssociatorCocycle.exists_unitary
+#print axioms LocalModules.fromExtension_lagrangian_iff
+#print axioms CentralCondensation.exists_pointedCenter
+#print axioms TwistedGradedVec.end_embedding_of_unitMultiplicity
+#print axioms HasIndependentAction.exists_centerEquivalence
+#print axioms TwistedEtaleDatum.exists_local_center_equivalence
+#print axioms TwistedGradedVec.connectedEtale_condensation
+#print axioms TwistedGradedVec.lagrangian_iff_circle_fullSupport
