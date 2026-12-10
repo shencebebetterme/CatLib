@@ -234,6 +234,20 @@ example (V : TwistedGradedVec ω h) (β : HalfBraiding V) :
     (TwistedGradedVec.halfBraidingEquivAction V).symm
       ((TwistedGradedVec.halfBraidingEquivAction V) β) = β :=
   Equiv.symm_apply_apply _ _
+-- The classification constructs a simple module from projective operators.
+example (g : G) (P : ProjectiveIrrep (centralizerMultiplier ω g)) :
+    Simple (TwistedDouble.simpleModule h n P) := inferInstance
+
+noncomputable example :
+    (Σ c : ConjClasses G, ProjectiveIrrepClass (centralizerMultiplier ω
+      (TwistedDouble.classRep c))) ≃ SimpleClass (TwistedDouble.Rep h n) :=
+  TwistedDouble.simpleClassification h n
+
+example (c : ConjClasses G) (P : ProjectiveIrrep (centralizerMultiplier ω
+    (TwistedDouble.classRep c))) :
+    TwistedDouble.simpleClassification h n ⟨c,Quotient.mk _ P⟩ =
+      SimpleClass.of (TwistedDouble.simpleModule h n P) := rfl
+
 end Double
 
 #print axioms TwistedDouble.basis_mul
@@ -262,3 +276,9 @@ end Double
 #print axioms TwistedDouble.associator_tensorVector
 #print axioms TwistedDouble.braiding_tensorVector
 #print axioms TwistedDouble.exists_braidedCenterEquivalence
+#print axioms FGModuleCat.simple_iff_isSimpleModule
+#print axioms TwistedDouble.simple_iff_orbit_irreducible
+#print axioms ConjugacySection.restrictionIso
+#print axioms ConjugacySection.finrank_induced
+#print axioms TwistedDouble.exists_unique_simple_of_projective
+#print axioms TwistedDouble.simpleClassification

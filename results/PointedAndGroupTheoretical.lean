@@ -4,6 +4,7 @@ public import CatLib.FusionCategory.Pointed.Classification
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
 public import CatLib.Models.GradedVec.Twist.DoubleAssociator
+public import CatLib.Models.GradedVec.Twist.DoubleSimpleClasses
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -135,3 +136,15 @@ sends v_a ⊗ w_b to w_b ⊗ v_a U_b. -/
 #check CatLib.TwistedDouble.braiding_tensorVector
 #check CatLib.TwistedDouble.braidedCenterEquivalence
 #check CatLib.TwistedDouble.exists_braidedCenterEquivalence
+
+/-! ## Simple modules of the twisted double
+
+The fibre at g carries the factor set θ_g on C_G(g). Projective induction
+gives a bijection ⨿_[g] Irr_{θ_g}(C_G(g)) ≃ O(Repᵣ(D^ω(G))) over any field. -/
+#check CatLib.ProjectiveRightAction
+#check CatLib.ProjectiveIrrepClass
+#check CatLib.TwistedDouble.simple_iff_orbit_irreducible
+#check CatLib.ConjugacySection.inducedModule
+#check CatLib.ConjugacySection.restrictionIso
+#check CatLib.ConjugacySection.finrank_induced
+#check CatLib.TwistedDouble.simpleClassification
