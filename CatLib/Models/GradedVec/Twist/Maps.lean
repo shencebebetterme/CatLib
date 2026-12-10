@@ -2,7 +2,7 @@ module
 
 public import CatLib.Models.GradedVec.PureTensor
 
-/-! # The associator and unit constraints of cocycle-twisted graded vector spaces
+/-! # The associator and unit constraints of cocycle-twisted graded modules
 
 A scalar depending on three degrees acts diagonally on the corresponding summands.
 An invertible scalar in each degree gives the inverse map by reciprocal scaling.
@@ -18,7 +18,7 @@ open scoped TensorProduct
 namespace CatLib.GradedVec
 
 universe u
-variable {k G : Type u} [Field k] [Group G]
+variable {k G : Type u} [CommRing k] [Group G]
 attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
 
 /-- Define a map from a convolution component by specifying a map on every summand. -/

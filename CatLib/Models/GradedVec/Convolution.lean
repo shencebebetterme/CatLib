@@ -7,7 +7,7 @@ public import Mathlib.CategoryTheory.Monoidal.Closed.Braided
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import Mathlib.CategoryTheory.Monoidal.Subcategory
 
-/-! # Convolution on graded vector spaces
+/-! # Convolution on graded modules
 
 In degree `g`, the convolution is the coproduct of the tensor products in degrees
 `a` and `b` with `a * b = g`. Mathlib expresses the same indexing law additively.
@@ -24,13 +24,13 @@ open GradedObject.Monoidal
 namespace CatLib.GradedVec
 
 universe u
-variable (k G : Type u) [Field k] [Monoid G]
+variable (k G : Type u) [CommRing k] [Monoid G]
 
 /-- The components of a discrete diagram, indexed additively for Mathlib's convolution. -/
 abbrev family (X : Discrete G ⥤ ModuleCat.{u} k) :
     GradedObject (Additive G) (ModuleCat.{u} k) := fun g ↦ X.obj ⟨g.toMul⟩
 
-/-- Convolution of all graded vector spaces, before imposing finiteness conditions.
+/-- Convolution of all graded modules, before imposing finiteness conditions.
 This monoidal structure is selected locally because diagrams also have a pointwise tensor. -/
 @[instance_reducible] def diagramConvolution : MonoidalCategory (Discrete G ⥤ ModuleCat.{u} k) := by
   classical

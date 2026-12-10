@@ -15,7 +15,7 @@ open scoped TensorProduct DirectSum
 namespace CatLib.GradedVec
 
 universe u
-variable {k G : Type u} [Field k] [Monoid G]
+variable {k G : Type u} [CommRing k] [Monoid G]
 
 attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
 

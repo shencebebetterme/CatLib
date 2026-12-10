@@ -23,7 +23,8 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 namespace CatLib.GradedVec
 
 universe u
-variable (k G : Type u) [Field k] [Group G]
+section Diagrams
+variable (k G : Type u) [CommRing k] [Group G]
 variable (ω : G → G → G → kˣ) (hω : IsAssociatorCocycle ω)
 
 attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
@@ -34,7 +35,7 @@ theorem twistAssociator_homogeneous :
   intro X Y Z a b c ab g hab hg x y z
   exact twistAssociator_hom_pureTensor ω X Y Z hab hg x y z
 
-/-- Twisted convolution on all `G`-graded diagrams of `k`-vector spaces, with arbitrary
+/-- Twisted convolution on all `G`-graded diagrams of `k`-modules, with arbitrary
 support and dimensions. The pentagon follows from the cocycle equation, and the triangle
 from its specialization at two identity degrees. `twistedMonoidal` restricts this
 construction to finite-dimensional spaces. -/
@@ -63,6 +64,12 @@ construction to finite-dimensional spaces. -/
     pentagon := pentagon_of_homogeneous_associator ω _ hω (twistAssociator_homogeneous k G ω)
     triangle := triangle_of_homogeneous_associator ω _ hω (twistAssociator_homogeneous k G ω)
       _ _ (by intros; simp) (by intros; simp) }
+
+end Diagrams
+
+variable (k G : Type u) [Field k] [Group G]
+variable (ω : G → G → G → kˣ) (hω : IsAssociatorCocycle ω)
+attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
 
 /-- Finite graded spaces have the ordinary convolution bifunctor and unit object.
 Only α, λ and ρ change. Their coherence follows by forgetting to graded diagrams. -/
