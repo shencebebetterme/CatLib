@@ -47,7 +47,7 @@ public import CatLib.HopfAlgebra.GrouplikeLines
 public import CatLib.HopfAlgebra.Quantum.FiberGauge
 public import CatLib.HopfAlgebra.Quantum.QuantumGroup
 public import CatLib.HopfAlgebra.Quantum.TwistedDoubleR
-public import CatLib.Models.GradedVec.Twist.DoubleCenterEquivalence
+public import CatLib.Models.GradedVec.Twist.DoubleAssociator
 public import CatLib.HopfAlgebra.Quantum.UniversalRMatrix
 
 -- Lie groups, Lie algebras and root systems

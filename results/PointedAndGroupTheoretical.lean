@@ -3,7 +3,7 @@ module
 public import CatLib.FusionCategory.Pointed.Classification
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
-public import CatLib.Models.GradedVec.Twist.DoubleCenterEquivalence
+public import CatLib.Models.GradedVec.Twist.DoubleAssociator
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -124,4 +124,14 @@ sends E(a,x) to the transport from a to x⁻¹ax. -/
 #check CatLib.GradedVec.ConjugationAction.totalRepresentation_basis
 #check CatLib.TwistedDouble.centerFunctor
 #check CatLib.TwistedDouble.recoveryIso
-#check CatLib.TwistedDouble.centerEquivalence
+
+/-! The linear braided equivalence Z(Vec_G^ω) ≌ Repᵣ(D^ω(G)) on finite right
+modules. On fluxes (a,b) the coproduct contributes γ_x(a,b), and the braiding
+sends v_a ⊗ w_b to w_b ⊗ v_a U_b. -/
+#check CatLib.TwistedDouble.Rep
+#check CatLib.TwistedDouble.tensorFlux
+#check CatLib.TwistedDouble.tensorVector_basis
+#check CatLib.TwistedDouble.associator_tensorVector
+#check CatLib.TwistedDouble.braiding_tensorVector
+#check CatLib.TwistedDouble.braidedCenterEquivalence
+#check CatLib.TwistedDouble.exists_braidedCenterEquivalence

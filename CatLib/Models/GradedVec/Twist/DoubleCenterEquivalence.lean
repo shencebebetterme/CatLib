@@ -4,6 +4,7 @@ public import CatLib.Models.GradedVec.Twist.DoubleCenterFunctor
 public import CatLib.Models.GradedVec.Twist.ConjugationReconstruction
 public import CatLib.Models.GradedVec.Twist.ConjugationRepresentation
 public import CatLib.Models.GradedVec.Twist.FluxDecomposition
+public import CatLib.CategoryTheory.ChosenPreimages
 
 /-! # Recovering a right module from a central graded space
 
@@ -150,9 +151,8 @@ instance centerFunctor_full : (centerFunctor (h := h) (n := n)).Full where
     exact (mapFlux (preimageCenter f) a v).property.symm.trans (congrArg Subtype.val projected)
 
 /-- As categories, right D^ω(G)-modules and central objects of Vec_G^ω are equivalent. -/
-def centerEquivalence : RightModules h n ≌ Center (TwistedGradedVec ω h) := by
-  letI : (centerFunctor (h := h) (n := n)).IsEquivalence := {}
-  exact (centerFunctor (h := h) (n := n)).asEquivalence
+def centerEquivalence : RightModules h n ≌ Center (TwistedGradedVec ω h) :=
+  (centerFunctor (h := h) (n := n)).equivalenceWithPreimages (recoveredModule n) (recoveryIso n)
 
 end Fullness
 

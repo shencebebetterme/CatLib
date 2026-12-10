@@ -214,6 +214,14 @@ noncomputable example :
     TwistedDouble.RightModules h n ≌ Center (TwistedGradedVec ω h) :=
   TwistedDouble.centerEquivalence
 
+example : (TwistedDouble.braidedCenterEquivalence h n).functor.Linear k := inferInstance
+noncomputable example : (TwistedDouble.braidedCenterEquivalence h n).functor.Braided := inferInstance
+noncomputable example : (TwistedDouble.braidedCenterEquivalence h n).inverse.Braided := inferInstance
+
+example (Z : Center (TwistedGradedVec ω h)) :
+    TwistedDouble.asRightModule ((TwistedDouble.braidedCenterEquivalence h n).functor.obj Z) =
+      TwistedDouble.recoveredModule n Z := rfl
+
 noncomputable example (Z : Center (TwistedGradedVec ω h)) :
     (TwistedDouble.centerFunctor (h := h) (n := n)).obj (TwistedDouble.recoveredModule n Z) ≅ Z :=
   TwistedDouble.recoveryIso n Z
@@ -249,3 +257,8 @@ end Double
 #print axioms TwistedDouble.centerFunctor_faithful
 #print axioms TwistedDouble.recoveryIso
 #print axioms TwistedDouble.centerEquivalence
+#print axioms TwistedDouble.tensorVector_transport
+#print axioms TwistedDouble.tensorVector_basis
+#print axioms TwistedDouble.associator_tensorVector
+#print axioms TwistedDouble.braiding_tensorVector
+#print axioms TwistedDouble.exists_braidedCenterEquivalence
