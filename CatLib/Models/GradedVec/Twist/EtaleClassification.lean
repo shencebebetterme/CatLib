@@ -44,13 +44,9 @@ variable {G k : Type u} [Group G] [Fintype G] [Field k] [IsAlgClosed k] [CharZer
     {ω : G → G → G → kˣ} (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
     (L : Mon (Center (TwistedGradedVec ω h)))
 
-/-- Every connected étale algebra is isomorphic to the coset-section algebra
-of its graded point. This direction works over any algebraically closed
-field of characteristic zero. -/
-theorem exists_etaleDatum (hL : IsConnectedEtaleAlgebraObject k L.X) :
-    ∃ P : TwistedEtaleDatum ω, Nonempty (L ≅ P.algebra h n) := by
-  let := hL.1.1
-  obtain ⟨B⟩ := nonempty_gradedPoint n hL
+/-- The orbit map of any chosen graded point of L is an algebra isomorphism. -/
+def gradedPointIso [IsCommMonObj L.X] (hL : IsConnectedEtaleAlgebraObject k L.X)
+    (B : GradedPoint L.X) : L ≅ (B.datum n).algebra h n := by
   let P := B.datum n
   let f : L.X ⟶ (P.algebra h n).X := B.orbitMap n
   let : IsMonHom f := B.orbitMap_isMonHom n
@@ -62,7 +58,16 @@ theorem exists_etaleDatum (hL : IsConnectedEtaleAlgebraObject k L.X) :
   let : IsSplitMono f := hL.splitMono f nz
   let : Epi f := B.orbitMap_epi n
   let : IsIso f := isIso_of_mono_of_epi f
-  exact ⟨P,⟨Mon.mkIso' (M := L.X) (N := (P.algebra h n).X) (asIso f)⟩⟩
+  exact Mon.mkIso' (M := L.X) (N := (P.algebra h n).X) (asIso f)
+
+/-- Every connected étale algebra is isomorphic to the coset-section algebra
+of its graded point. This direction works over any algebraically closed
+field of characteristic zero. -/
+theorem exists_etaleDatum (hL : IsConnectedEtaleAlgebraObject k L.X) :
+    ∃ P : TwistedEtaleDatum ω, Nonempty (L ≅ P.algebra h n) := by
+  let := hL.1.1
+  obtain ⟨B⟩ := nonempty_gradedPoint n hL
+  exact ⟨B.datum n,⟨gradedPointIso h n L hL B⟩⟩
 
 end
 

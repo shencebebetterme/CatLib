@@ -52,7 +52,7 @@ public import CatLib.Models.GradedVec.Twist.DoubleVerlinde
 public import CatLib.Models.GradedVec.Twist.DoubleTMatrix
 public import CatLib.Models.GradedVec.Twist.DoubleSubcategoryClassification
 public import CatLib.Models.GradedVec.Twist.DoubleLagrangian
-public import CatLib.Models.GradedVec.Twist.EtaleClassification
+public import CatLib.Models.GradedVec.Twist.EtaleUnitary
 public import CatLib.HopfAlgebra.Quantum.UniversalRMatrix
 
 -- Lie groups, Lie algebras and root systems

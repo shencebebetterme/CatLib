@@ -348,6 +348,14 @@ example (L : Mon (Center (TwistedGradedVec ω h))) (hL : IsConnectedEtaleAlgebra
     ∃ P : TwistedEtaleDatum ω, Nonempty (L ≅ P.algebra h n) :=
   (connectedEtale_iff_datum h n L).mp hL
 
+example (u : IsUnitaryAssociator ω) (L : Mon (Center (TwistedGradedVec ω h)))
+    (hL : IsConnectedEtaleAlgebraObject ℂ L.X) :
+    ∃ P : TwistedEtaleDatum ω, P.IsUnitary ∧ Nonempty (L ≅ P.algebra h n) :=
+  (connectedEtale_iff_unitaryDatum h n u L).mp hL
+
+example (P : TwistedEtaleDatum ω) (u : P.IsUnitary) (x : P.H) (a : P.F) :
+    Circle.toUnits (u.epsilonCircle x a) = P.ε x a := Units.ext rfl
+
 example (L : Mon (Center (TwistedGradedVec ω h))) (lag : IsLagrangianAlgebra ℂ L.X) :
     ∃ (H : Subgroup G) (γ : H → H → ℂˣ) (hγ : IsSubgroupAlgebraCochain ω H γ),
       Nonempty (L ≅ hγ.fullSupport.algebra h n) :=
@@ -420,3 +428,4 @@ end ComplexDouble
 #print axioms TwistedGradedVec.exists_etaleDatum
 #print axioms TwistedGradedVec.connectedEtale_iff_datum
 #print axioms TwistedGradedVec.lagrangian_iff_fullSupport
+#print axioms TwistedGradedVec.connectedEtale_iff_unitaryDatum

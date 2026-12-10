@@ -61,6 +61,8 @@ The multiplication on sections is $\Gamma_x(a,b)\gamma(x^{-1}ax,x^{-1}bx)f(x)g(x
 
 Conversely, choose an orbit of simple $U(L)$-modules. Restricting the action along its subgroup presentation gives $L\to Z(k_\psi[K])$. Composing with the universal map gives a graded point $\chi$ on $L$. Its support is $F$ and the stabilizer of $\chi_1$ is $H$. Evaluating the pairing of degrees $a$ and $a^{-1}$ recovers the scalar $R(x,a)$, and the orbit map sends $v_a$ to $x\mapsto\chi_{x^{-1}ax}(r_xv_a)$. Degree-one functions separate the cosets, so interpolation proves surjectivity. Simplicity of the regular module gives a split monomorphism. The resulting algebra isomorphism proves `TwistedGradedVec.connectedEtale_iff_datum` over $\mathbb C$. The corollary `lagrangian_iff_fullSupport` classifies Lagrangian algebras by the full-support models without first classifying all Lagrangians by full centers.
 
+For a circle-valued cocycle, `connectedEtale_iff_unitaryDatum` chooses a presentation with $|\gamma|=|\varepsilon|=1$. The change of point multiplies $\chi_a$ by $\exp(|F|^{-1}\sum_b\log|\gamma(a,b)|)$. The product equation makes $\log|R(x,-)|$ additive on the finite group $F$, hence zero. The maps `gammaCircle` and `epsilonCircle` take values in Mathlib's `Circle`.
+
 The converse to Morita invariance for the subgroup labels, the separate identities for $R$ in the tensor cube of the algebra, the Tambara–Yamagami classification and the general $SU(2)_l$ construction remain open.
 
 ## Sources
