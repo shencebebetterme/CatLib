@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Module.ULift
-public import CatLib.GroupTheory.AssociatorCoboundary
+public import CatLib.GroupTheory.SubgroupAlgebraCochain
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 
 /-! # Associators in third group cohomology
@@ -122,6 +122,16 @@ theorem IsAssociatorCocycle.cohomologyClass_eq_iff {ω η : G → G → G → A}
     change associatorCoboundary j (p 0) (p 1) (p 2) = ω (p 0) (p 1) (p 2) / η (p 0) (p 1) (p 2)
     rw [hj, mul_div_cancel_left]
 
+/-- The constant multiplicative cocycle 1 represents 0 in H³(G,A). -/
+theorem cohomologyClass_one (h : IsAssociatorCocycle (fun _ _ _ : G => (1 : A))) :
+    h.cohomologyClass = 0 := by
+  unfold IsAssociatorCocycle.cohomologyClass
+  rw [← map_zero (π (trivialAssociatorCoefficients G A) 3).hom]
+  apply congrArg
+  apply (ModuleCat.mono_iff_injective (iCocycles (trivialAssociatorCoefficients G A) 3)).mp inferInstance
+  rw [iCocycles_mk, map_zero]
+  rfl
+
 /-- Each ξ ∈ H³(G,A) has a multiplicative representative ω satisfying the associator pentagon. -/
 theorem exists_associatorCocycle_of_class (ξ : groupCohomology (trivialAssociatorCoefficients G A) 3) :
     ∃ (ω : G → G → G → A) (h : IsAssociatorCocycle ω), h.cohomologyClass = ξ := by
@@ -139,5 +149,13 @@ theorem exists_associatorCocycle_of_class (ξ : groupCohomology (trivialAssociat
   refine ⟨ω, hw, congrArg (π V 3) ?_⟩
   apply (ModuleCat.mono_iff_injective (iCocycles V 3)).mp inferInstance
   exact (iCocycles_mk _ _).trans hf
+
+/-- A multiplication cochain ψ with dψ = (ω|H)⁻¹ exists iff [ω|H] = 0. -/
+theorem exists_subgroupAlgebraCochain_iff {ω : G → G → G → A} (hω : IsAssociatorCocycle ω) (H : Subgroup G) :
+    (∃ ψ : H → H → A, IsSubgroupAlgebraCochain ω H ψ) ↔
+      (hω.comap H.subtype).cohomologyClass = 0 := by
+  let h₁ : IsAssociatorCocycle (fun _ _ _ : H => (1 : A)) := by intro a b c d; simp
+  rw [← cohomologyClass_one h₁, eq_comm, h₁.cohomologyClass_eq_iff]
+  exact exists_congr fun ψ => isSubgroupAlgebraCochain_iff_gauge H ψ
 
 end CatLib

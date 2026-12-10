@@ -88,10 +88,22 @@ example [Finite G] [IsAlgClosed k] [Linear k M] [LinearModuleCategory (TwistedGr
     (ss : ∀ m : M, IsFiniteSemisimple m)
     (irr : IsIndecomposableSemisimpleAction (C := TwistedGradedVec ω hω) (M := M)) (i : SimpleClass M) :
     ∃ A : Mon (TwistedGradedVec ω hω), Nonempty (ModuleEquivalence (TwistedGradedVec ω hω) M (RightModules A.X)) := by
-  obtain ⟨A, _, e⟩ := TwistedGradedVec.exists_stabilizerAlgebra ω hω ss irr i
-  exact ⟨A, e⟩
+  letI := TwistedGradedVec.simpleAction ω hω M
+  let S := MulAction.stabilizer G i
+  obtain ⟨ψ, hψ, e⟩ := TwistedGradedVec.exists_twistedSubgroupModuleEquivalence ω hω i ss irr
+  exact ⟨GradedVec.SubgroupAlgebra.algebra S (Set.toFinite _) ψ hψ hω, e⟩
 end ModuleOrbits
+
+-- A vanishing bar class produces an actual algebra object on the subgroup.
+example (ω : G → G → G → kˣ) (hω : IsAssociatorCocycle ω) (H : Subgroup G)
+    (finite : (H : Set G).Finite) (h : (hω.comap H.subtype).cohomologyClass = 0) :
+    ∃ A : Mon (TwistedGradedVec ω hω), A.X = GradedVec.supportedLines k H finite := by
+  obtain ⟨ψ, hψ⟩ := (exists_subgroupAlgebraCochain_iff hω H).mpr h
+  exact ⟨GradedVec.SubgroupAlgebra.algebra H finite ψ hψ hω, rfl⟩
 
 #print axioms TwistedGradedVec.indecomposable_iff_pretransitive
 #print axioms TwistedGradedVec.internalEndIsoStabilizer
 #print axioms TwistedGradedVec.exists_stabilizerAlgebra
+#print axioms GradedVec.SubgroupAlgebra.algebra
+#print axioms exists_subgroupAlgebraCochain_iff
+#print axioms TwistedGradedVec.exists_twistedSubgroupModuleEquivalence

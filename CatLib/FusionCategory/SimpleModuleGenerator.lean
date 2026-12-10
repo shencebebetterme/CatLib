@@ -45,4 +45,16 @@ def reconstructionFromSimple : ModuleEquivalence C M (RightModules (endAlgebra (
   exact { toModuleFunctor := comparisonModuleFunctor h
           isEquivalence := (reconstructionOfFaithful h).isEquivalence_functor }
 
+/-- Any chosen representing object A for [i,i] can be used as the algebra carrier
+in reconstruction. Its product is the composition induced by its evaluation. -/
+def reconstructionWithEnd {A : C} (e : ModuleInternalHom C i.rep i.rep A) :
+    ModuleEquivalence C M (RightModules (endAlgebra e).X) := by
+  classical
+  let w (n : M) : Σ X : C, ModuleInternalHom C i.rep n X := ⟨H n, h n⟩
+  let w' := Function.update w i.rep ⟨A, e⟩
+  let Q (q : Σ X : C, ModuleInternalHom C i.rep i.rep X) := ModuleEquivalence C M (RightModules (endAlgebra q.2).X)
+  exact cast (congrArg Q (show w' i.rep = ⟨A,e⟩ from Function.update_self ..))
+    (show Q (w' i.rep) from
+      reconstructionFromSimple ss irr i (fun n => (w' n).2))
+
 end CatLib.ModuleInternalHom

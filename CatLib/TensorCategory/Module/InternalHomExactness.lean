@@ -85,8 +85,11 @@ def sourceFunctor : Mᵒᵖ ⥤ C where
 variable [∀ m : M, (actionRight C m).PreservesZeroMorphisms]
   [∀ X : C, (actionLeft M X).PreservesZeroMorphisms]
 
-omit [EnoughProjectives C] [∀ (X : C), (actionLeft M X).PreservesZeroMorphisms] in
-private theorem homEquiv_zero {u v : M} {U P : C} (a : ModuleInternalHom C u v U) :
+omit [EnoughProjectives C] [∀ m : M, (actionRight C m).PreservesZeroMorphisms]
+  [∀ (X : C), (actionLeft M X).PreservesZeroMorphisms] in
+/-- The zero element of the internal Hom evaluates to the zero morphism. -/
+theorem homEquiv_zero {u v : M} {U P : C} [(actionRight C u).PreservesZeroMorphisms]
+    (a : ModuleInternalHom C u v U) :
     actingHomEquiv a P (0 : P ⟶ U) = (0 : P ⊙ₗ u ⟶ v) := by
   rw [actingHomEquiv_apply]
   change (actionRight C u).map (0 : P ⟶ U) ≫ _ = _

@@ -1,7 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Pointed.Classification
-public import CatLib.FusionCategory.Pointed.StabilizerAlgebra
+public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.Dimension.LocalModules
 public import CatLib.FusionCategory.Dimension.LocalGlobal

@@ -1,7 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Pointed.Classification
-public import CatLib.FusionCategory.Pointed.StabilizerAlgebra
+public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
 
@@ -50,4 +50,9 @@ public import CatLib.Models.GradedVec.TwistedFusion
 -- End algebra is supported on Stab(i) and its right modules recover the category.
 #check CatLib.TwistedGradedVec.internalHomComponent
 #check CatLib.TwistedGradedVec.internalEndIsoStabilizer
-#check CatLib.TwistedGradedVec.exists_stabilizerAlgebra
+
+-- The stabilizer H admits a multiplication cochain dψ = (ω|H)⁻¹. The algebra
+-- k_ψ[H] has e_a e_b = ψ(a,b)e_ab, and its right modules recover the original action.
+#check CatLib.GradedVec.SubgroupAlgebra.algebra
+#check CatLib.exists_subgroupAlgebraCochain_iff
+#check CatLib.TwistedGradedVec.exists_twistedSubgroupModuleEquivalence
