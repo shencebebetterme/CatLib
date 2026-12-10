@@ -195,6 +195,14 @@ example : ∃ s : QuasiAntipode (TwistedDouble.quasiBialgebra h n), Function.Bij
 
 example (g : G) : ((TwistedDouble.quasiAntipode h n).S (TwistedDouble.basis h n (g,1))).unop =
     TwistedDouble.basis h n (g⁻¹,1) := TwistedDouble.antipode_projection h n g
+
+example {V : Type u} [AddCommGroup V] [Module k V] [FiniteDimensional k V]
+    (ρ : TwistedDouble.RightRepresentation h n V) : Center (TwistedGradedVec ω h) :=
+  TwistedDouble.representationCenter ρ
+
+example {V : Type u} [AddCommGroup V] [Module k V] (ρ : TwistedDouble.RightRepresentation h n V)
+    (a x : G) : TwistedDouble.flux ρ a ≃ₗ[k] TwistedDouble.flux ρ (rightConjugation x a) :=
+  TwistedDouble.fluxTransport ρ x (GradedVec.ConjugationAction.target_eq a x)
 end Double
 
 #print axioms TwistedDouble.basis_mul
@@ -211,3 +219,5 @@ end Double
 #print axioms TwistedDouble.quasi_coassoc
 #print axioms TwistedDouble.antipode_bijective
 #print axioms TwistedDouble.isQuasiHopf
+#print axioms TwistedDouble.rMatrix_intertwines
+#print axioms TwistedDouble.representationCenter

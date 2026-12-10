@@ -2,6 +2,7 @@ module
 
 public import Mathlib.RingTheory.Idempotents
 public import Mathlib.Algebra.Algebra.Pi
+public import Mathlib.Algebra.Group.Pi.Units
 public import Mathlib.RingTheory.TensorProduct.Basic
 
 /-! # Diagonal algebras from complete orthogonal idempotents
@@ -62,5 +63,32 @@ theorem mul_diagonal (h : CompleteOrthogonalIdempotents p) (v : A) (j : I) (f : 
     (hv : ∀ i, v * p i = if i = j then v else 0) :
     v * h.diagonal f = f j • v := by
   simp [diagonal_apply, Finset.mul_sum, hv, smul_ite]
+
+/-- An operator-valued function f ↦ ∑_i p_i ⊗ f(i) embeds pointwise multiplication
+in the tensor product with a second algebra. -/
+def tensorDiagonal (h : CompleteOrthogonalIdempotents p) : (I → B) →ₐ[k] A ⊗[k] B where
+  toFun f := ∑ i, p i ⊗ₜ[k] f i
+  map_zero' := by simp
+  map_one' := by simp [← TensorProduct.sum_tmul, h.complete, Algebra.TensorProduct.one_def]
+  map_add' f g := by simp [TensorProduct.tmul_add, Finset.sum_add_distrib]
+  map_mul' f g := by
+    rw [Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Finset.mul_sum, Finset.sum_eq_single i]
+    · simp [Algebra.TensorProduct.tmul_mul_tmul, h.mul_eq]
+    · intro j _ hj
+      simp [Algebra.TensorProduct.tmul_mul_tmul, h.mul_eq, Ne.symm hj]
+    · simp
+  commutes' r := by
+    change ∑ i, p i ⊗ₜ[k] algebraMap k B r = _
+    rw [← TensorProduct.sum_tmul,h.complete]
+    simp [Algebra.TensorProduct.algebraMap_def, Algebra.algebraMap_eq_smul_one,
+      TensorProduct.smul_tmul']
+
+/-- The right tensor factors can be different units at every projection, with
+inverse ∑_i p_i ⊗ f(i)⁻¹. -/
+def tensorDiagonalUnit (h : CompleteOrthogonalIdempotents p) (f : I → Bˣ) : (A ⊗[k] B)ˣ :=
+  Units.map (h.tensorDiagonal (k := k)).toMonoidHom (MulEquiv.piUnits.symm f)
 
 end CompleteOrthogonalIdempotents

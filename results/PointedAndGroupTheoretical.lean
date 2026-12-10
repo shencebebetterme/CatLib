@@ -3,7 +3,7 @@ module
 public import CatLib.FusionCategory.Pointed.Classification
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
-public import CatLib.HopfAlgebra.Quantum.TwistedDoubleQuasiHopf
+public import CatLib.Models.GradedVec.Twist.DoubleRepresentation
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -107,3 +107,12 @@ public import CatLib.Models.GradedVec.TwistedFusion
 #check CatLib.TwistedDouble.antipode_basis
 #check CatLib.TwistedDouble.quasiAntipode
 #check CatLib.TwistedDouble.isQuasiHopf
+
+-- R = ∑_g p_g ⊗ U_g is invertible and conjugates Δ to the opposite coproduct.
+#check CatLib.TwistedDouble.rMatrix_val
+#check CatLib.TwistedDouble.rMatrix_intertwines
+
+-- Every finite-dimensional right D^ω(G)-module has flux spaces V_g = Vp_g.
+-- Its half-braiding in Vec_G^ω sends v_g ⊗ w_x to w_x ⊗ v_g E(g,x).
+#check CatLib.TwistedDouble.fluxTransport
+#check CatLib.TwistedDouble.representationCenter

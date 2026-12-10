@@ -46,7 +46,8 @@ public import CatLib.HopfAlgebra.GroupAlgebraIntegral
 public import CatLib.HopfAlgebra.GrouplikeLines
 public import CatLib.HopfAlgebra.Quantum.FiberGauge
 public import CatLib.HopfAlgebra.Quantum.QuantumGroup
-public import CatLib.HopfAlgebra.Quantum.TwistedDoubleQuasiHopf
+public import CatLib.HopfAlgebra.Quantum.TwistedDoubleR
+public import CatLib.Models.GradedVec.Twist.DoubleRepresentation
 public import CatLib.HopfAlgebra.Quantum.UniversalRMatrix
 
 -- Lie groups, Lie algebras and root systems
