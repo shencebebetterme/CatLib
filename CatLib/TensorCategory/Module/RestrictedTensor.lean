@@ -73,19 +73,17 @@ open MonoidalRightAction Functor.LaxLeftLinear Functor.OplaxLeftLinear
 
 /-- Right translation by `Y` commutes with the left action via the inverse associator. -/
 @[instance_reducible] def translation [LeftStable D M] [RightStable D M] (Y : D.FullSubcategory) :
-    (actionRight M.FullSubcategory Y).LeftLinear D.FullSubcategory where
-  μₗ X m := M.homMk (α_ X.obj m.obj Y.obj).inv
-  δₗ X m := M.homMk (δₗ (actionRight C Y.obj) X.obj m.obj)
-  μₗ_naturality_left f m := M.hom_ext (μₗ_naturality_left (actionRight C Y.obj) f.hom m.obj)
-  μₗ_naturality_right X {_ _} f := M.hom_ext (μₗ_naturality_right (actionRight C Y.obj) X.obj f.hom)
-  μₗ_associativity X Z m := M.hom_ext (μₗ_associativity (actionRight C Y.obj) X.obj Z.obj m.obj)
-  μₗ_unitality m := M.hom_ext (μₗ_unitality (C := C) (actionRight C Y.obj) m.obj)
-  δₗ_naturality_left f m := M.hom_ext (δₗ_naturality_left (actionRight C Y.obj) f.hom m.obj)
-  δₗ_naturality_right X {_ _} f := M.hom_ext (δₗ_naturality_right (actionRight C Y.obj) X.obj f.hom)
-  δₗ_associativity X Z m := M.hom_ext (δₗ_associativity (actionRight C Y.obj) X.obj Z.obj m.obj)
-  δₗ_unitality_inv m := M.hom_ext (δₗ_unitality_inv (C := C) (actionRight C Y.obj) m.obj)
-  μₗ_comp_δₗ X m := M.hom_ext (Functor.LeftLinear.μₗ_comp_δₗ (actionRight C Y.obj) X.obj m.obj)
-  δₗ_comp_μₗ X m := M.hom_ext (Functor.LeftLinear.δₗ_comp_μₗ (actionRight C Y.obj) X.obj m.obj)
+    (actionRight M.FullSubcategory Y).LeftLinear D.FullSubcategory := by
+  let F := actionRight M.FullSubcategory Y
+  letI : F.LaxLeftLinear D.FullSubcategory := {
+    μₗ X m := M.homMk (α_ X.obj m.obj Y.obj).inv
+    μₗ_naturality_left f m := M.hom_ext (μₗ_naturality_left (actionRight C Y.obj) f.hom m.obj)
+    μₗ_naturality_right X {_ _} f := M.hom_ext (μₗ_naturality_right (actionRight C Y.obj) X.obj f.hom)
+    μₗ_associativity X Z m := M.hom_ext (μₗ_associativity (actionRight C Y.obj) X.obj Z.obj m.obj)
+    μₗ_unitality m := M.hom_ext (μₗ_unitality (C := C) (actionRight C Y.obj) m.obj) }
+  letI (X : D.FullSubcategory) (m : M.FullSubcategory) : IsIso (μₗ F X m) :=
+    (M.isoMk (X := (X ⊙ₗ m) ⊙ᵣ Y) (Y := X ⊙ₗ (m ⊙ᵣ Y)) (α_ X.obj m.obj Y.obj)).isIso_inv
+  exact ModuleInternalHom.leftLinearOfIsIso F
 
 instance bimodule [LeftStable D M] [RightStable D M] :
     BimoduleCategory D.FullSubcategory D.FullSubcategory M.FullSubcategory where
