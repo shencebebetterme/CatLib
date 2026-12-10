@@ -4,6 +4,7 @@ public import CatLib.FusionCategory.RegularDual
 public import CatLib.FusionCategory.DoubleDual
 public import CatLib.FusionCategory.Center.Morita
 public import CatLib.FusionCategory.Center.DominantMorita
+public import CatLib.FusionCategory.Center.CentralTranslationDominance
 public import CatLib.FusionCategory.Center.UnderlyingModules
 public import CatLib.FusionCategory.FiniteDual
 public import CatLib.FusionCategory.SemisimpleDual
@@ -206,9 +207,13 @@ zero, `L` is Lagrangian in `Z(C)`. -/
 #check HaveEquivalentCenters.exists_lagrangian_tensorEquivalence
 
 /-! Forgetting the half-braiding of `L` yields the finite semisimple exact
-`C`-module category `C_{U(L)}`. -/
+`C`-module category `C_{U(L)}`. It contains a simple `s`. The objects
+supported on the quotients `X ⊙ s ↠ t` form an indecomposable component. -/
 
 #check FusionCenter.transportedUnderlying_modules
+#check FusionCenter.transportedUnderlying_nonempty_simples
+#check simpleActionOrbit.Component
+#check simpleActionOrbit.indecomposable
 
 /-! The target group of the central action is `Autᵇʳ(Z(C))`.
 Its elements are linear braided autoequivalences up to monoidal natural
@@ -224,5 +229,6 @@ isomorphism and its product is composition. -/
 comparison `B^rev → Fun_C(M,M)` therefore gives a Morita witness. -/
 
 #check DualModuleCategory.globalFPDim
+#check DualModuleCategory.exists_retract_centralTranslation
 #check isEquivalence_iff_globalFPDim_of_dominant
 #check morita_of_centerEquivalence_of_dominant

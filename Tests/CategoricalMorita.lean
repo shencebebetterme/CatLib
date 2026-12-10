@@ -468,3 +468,24 @@ example (A : Mon (Center V)) (h : IsSeparableAlgebraObject A.X) :
 end UnderlyingModules
 
 #print axioms CatLib.FusionCenter.transportedUnderlying_modules
+
+section Orbit
+variable {k : Type*} [Field k] {V N : Type*} [Category* V] [FusionCategory k V]
+  [Category* N] [Abelian N] [Linear k N] [FiniteAbelianCategory k N]
+  [MonoidalLeftAction V N] [LinearModuleCategory V N k]
+  (hs : ∀ n : N, IsFiniteSemisimple n) (s : SimpleClass N)
+
+example : letI (_i : SimpleClass N) : Projective _i.rep := projective_of_semisimple hs _
+    letI := simpleActionOrbit.action (C := V) hs s
+    let T := simpleActionOrbit.Component (C := V) s
+    FiniteAbelianCategory k T ∧ LinearModuleCategory V T k ∧
+      Nonempty (SimpleClass T) ∧ IsIndecomposableSemisimpleAction (C := V) (M := T) := by
+  let (i : SimpleClass N) : Projective i.rep := projective_of_semisimple hs _
+  exact ⟨simpleSupport.finiteAbelian _ k hs, simpleActionOrbit.linearModuleCategory k hs s,
+    simpleActionOrbit.nonempty_simples s, simpleActionOrbit.indecomposable hs s⟩
+end Orbit
+
+#print axioms CatLib.simpleActionOrbit.indecomposable
+#print axioms CatLib.FusionCenter.transportedUnderlying_nonempty_simples
+#print axioms CatLib.DualModuleCategory.exists_retract_centralTranslation
+#print axioms CatLib.DualModuleCategory.dominant_of_centralTranslations

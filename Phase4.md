@@ -169,16 +169,25 @@ linear, strong monoidal and braided.
    tensor products, for either choice of crossing, by preservation of the
    balancing coequalizer. Forgetting the half-braiding of `L` preserves
    its separability section. Thus `C_{U(L)}` is a finite semisimple exact
-   module category over `C`.
+   module category over `C`. The regular module has a simple constituent
+   `s`. Simples occurring as quotients `X ⊙ s ↠ t` form an orbit by rigidity.
+   The objects supported on this orbit form a nonzero indecomposable finite
+   semisimple linear module category.
+   [Module components](CatLib/FusionCategory/ModuleComponent.lean),
    [Underlying central algebra modules](CatLib/FusionCategory/Center/UnderlyingModules.lean),
    [Canonical tensor equivalence](CatLib/FusionCategory/Center/InducedModuleEquivalence.lean),
    [Braided change of base](CatLib/TensorCategory/Condensation/BraidedBaseChange.lean).
    For a nonzero indecomposable finite semisimple module category `M`,
    double duality and the center square formula give `FPdim(C*_M) = FPdim(C)`.
    Given a dominant tensor comparison `B^rev → C*_M`, equality of the
-   center dimensions makes the comparison a tensor equivalence. Constructing
-   such a comparison and module category from an arbitrary braided center
-   equivalence remains open.
+   center dimensions makes the comparison a tensor equivalence. Every object
+   in the dual is an equivariant retract of a central translation, by the
+   split induction counit in the dual and the equivalence of centers.
+   Dominance thus follows once all central translations lie in the image.
+   [Generation by central translations](CatLib/FusionCategory/Center/CentralTranslationDominance.lean).
+   Constructing
+   such a comparison on the orbit component for an arbitrary braided
+   center equivalence remains open.
    [Recognition by dominance](CatLib/FusionCategory/Center/DominantMorita.lean),
    [dominant tensor functors](CatLib/FusionCategory/Dimension/Dominant.lean).
    [Canonical Lagrangian algebra](CatLib/FusionCategory/Center/CanonicalLagrangian.lean),
