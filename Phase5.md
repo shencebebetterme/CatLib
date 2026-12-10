@@ -22,8 +22,8 @@ Take a finite group $G$ and an algebraically closed field $k$ of characteristic 
 ## Formalized results
 
 The change-of-cocycle theorem is implemented in `CatLib.Models.GradedVec.Twist.Cohomology`.
-It uses Mathlib's third group cohomology with trivial coefficients. The remaining rows
-describe classification and construction targets.
+It uses Mathlib's third group cohomology with trivial coefficients. The grading group is recovered in
+`CatLib.Models.GradedVec.Twist.GradingGroup`. A tensor equivalence of two models induces a group isomorphism. The full pointed classification and subsequent rows remain targets.
 
 ## Sources
 

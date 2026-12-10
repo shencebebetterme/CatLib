@@ -1,6 +1,7 @@
 module
 
 public import CatLib.Models.GradedVec.Twist.Cohomology
+public import CatLib.Models.GradedVec.Twist.GradingGroup
 public import CatLib.Models.GradedVec.TwistedFusion
 
 /-! # Pointed and group-theoretical fusion categories -/
@@ -15,3 +16,8 @@ public import CatLib.Models.GradedVec.TwistedFusion
 #check CatLib.IsAssociatorCocycle.cohomologyClass_eq_iff
 #check CatLib.TwistedGradedVec.gaugeTensor
 #check CatLib.TwistedGradedVec.equivalent_of_cohomologyClass_eq
+
+-- The tensor-invertible classes of Vec_G^ω form the group G, via g ↦ [k_g].
+-- A tensor equivalence of two models therefore recovers an isomorphism of grading groups.
+#check CatLib.TwistedGradedVec.gradingGroupEquiv
+#check CatLib.TwistedGradedVec.gradingGroupOfEquivalence

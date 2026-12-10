@@ -19,3 +19,11 @@ example (j : G → G → kˣ) :
 
 #print axioms IsAssociatorCocycle.cohomologyClass_eq_iff
 #print axioms TwistedGradedVec.equivalent_of_cohomologyClass_eq
+
+-- Recovery works without a finiteness hypothesis and without a chosen k-linear structure on e.
+noncomputable example {H : Type u} [Group H] {ω : G → G → G → kˣ} {η : H → H → H → kˣ}
+    (hω : IsAssociatorCocycle ω) (hη : IsAssociatorCocycle η)
+    (e : TwistedGradedVec ω hω ≌ TwistedGradedVec η hη) [e.functor.Monoidal] : G ≃* H :=
+  TwistedGradedVec.gradingGroupOfEquivalence ω hω hη e
+
+#print axioms TwistedGradedVec.gradingGroupOfEquivalence
