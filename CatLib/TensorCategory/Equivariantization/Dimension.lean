@@ -1,7 +1,7 @@
 module
 
 public import CatLib.TensorCategory.Equivariantization.Fusion
-public import CatLib.FusionCategory.Dimension.ModuleCategory
+public import CatLib.FusionCategory.Dimension.FiniteSum
 public import CatLib.FusionCategory.Dimension.TensorAdjunction
 
 /-! # Frobenius–Perron dimension of equivariantization
@@ -21,14 +21,6 @@ set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
 
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
-
-/-- FP dimension of a biproduct indexed by any finite type, independently of its universe. -/
-theorem fusionFPDim_biproduct {J : Type*} [Fintype J] (V : J → C) :
-    fusionFPDim k (⨁ V) = ∑ j, fusionFPDim k (V j) := by
-  let e := (Fintype.equivFin J).symm
-  let t : (⨁ (V ∘ e)) ≅ ⨁ V := biproduct.whiskerEquiv e fun _ => Iso.refl _
-  rw [fusionFPDim_of_decomposition k t.symm]
-  exact e.sum_comp (fun j => fusionFPDim k (V j))
 
 namespace EquivariantObject
 variable {G : Type*} [Group G] [CategoricalGroupAction G C] [TensorGroupAction k G C]
