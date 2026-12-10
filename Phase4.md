@@ -155,16 +155,20 @@ linear, strong monoidal and braided.
    module of `B` yields a linear braided equivalence `Z(C) ≃ Z(B)`.
    For the converse, central induction constructs the connected commutative
    algebra `L = I_B(𝟙)` of `Z(B)`. It gives the module equivalence
-   `B ≃ Z(B)_L`. In characteristic zero, `L` is Lagrangian. The regular
+   `B ≃ Z(B)_L`. This is a tensor equivalence for the negative crossing.
+   Its tensorator is induced by the adjoint of `ε_X ⊗ ε_Y`. On `X = UZ`
+   the free-module projection formula makes it invertible, and every `X`
+   is a retract of `UI(X)`. In characteristic zero, `L` is Lagrangian. The regular
    right module corresponds to the simple unit of `B`. The nonzero global
    dimension of `B` gives a nonzero Drinfeld trace on `L`, so its
    Frobenius pairing yields a bimodule section of multiplication. Finally
    `FPdim(L)² = FPdim(Z(B))`. Any braided center equivalence
    `E : Z(B) ≃ Z(C)` transports this Lagrangian algebra to `Z(C)`, and
-   its category of right modules is linearly equivalent to `B` by
+   its category of right modules is linearly tensor equivalent to `B` by
    `V ↦ E(I_B(V))`. The change of center along `E` preserves relative
    tensor products, for either choice of crossing, by preservation of the
    balancing coequalizer.
+   [Canonical tensor equivalence](CatLib/FusionCategory/Center/InducedModuleEquivalence.lean),
    [Braided change of base](CatLib/TensorCategory/Condensation/BraidedBaseChange.lean).
    For a nonzero indecomposable finite semisimple module category `M`,
    double duality and the center square formula give `FPdim(C*_M) = FPdim(C)`.

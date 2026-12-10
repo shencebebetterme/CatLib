@@ -1,6 +1,8 @@
 module
 
 public import CatLib.FusionCategory.Center.CanonicalLagrangian
+public import CatLib.FusionCategory.Center.InducedModuleEquivalence
+public import CatLib.TensorCategory.Condensation.BraidedBaseChange
 public import CatLib.FusionCategory.LagrangianTransport
 public import CatLib.TensorCategory.Module.RightModuleActionLinear
 public import CatLib.TensorCategory.Module.ModuleEquivalence
@@ -11,7 +13,8 @@ public import CatLib.TensorCategory.Classification
 
 For a linear braided equivalence `E : Z(B) ≃ Z(C)`, the algebra
 `L = E(I_B(𝟙))` in `Z(C)` is Lagrangian in characteristic zero.
-Its right modules recover the linear category `B` via `V ↦ E(I_B(V))`.
+The negative tensor product of its right modules recovers the linear tensor
+category `B` via `V ↦ E(I_B(V))`.
 -/
 
 @[expose] public section
@@ -47,6 +50,24 @@ instance transportedAlgebraModules_linear : (transportedAlgebraModules E).functo
   inferInstanceAs (((canonicalAlgebraModules k B).toFunctor ⋙
     RightModules.mapAlgebra E.equiv.functor (canonicalAlgebra k B).X).Linear k)
 
+/-- A braided center equivalence identifies `B` as a tensor category with
+the negative tensor product of modules over `E(I_B(𝟙))` in `Z(C)`. -/
+@[instance_reducible] def transportedAlgebraModulesMonoidal :
+    letI : IsCommMonObj (transportedAlgebra E).X :=
+      (E.equiv.functor.mapCommMon.obj (CommMon.mk (canonicalAlgebra k B).X)).comm
+    letI := RightModules.negativeMonoidal (transportedAlgebra E).X
+    (transportedAlgebraModules E).functor.Monoidal := by
+  let F := E.equiv.functor
+  let A := (canonicalAlgebra k B).X
+  letI : MonObj A := (canonicalAlgebra k B).mon
+  letI : IsCommMonObj A := inferInstanceAs (IsCommMonObj (canonicalAlgebra k B).X)
+  letI : IsCommMonObj (F.obj A) := (F.mapCommMon.obj (CommMon.mk A)).comm
+  letI := RightModules.negativeMonoidal A
+  letI := RightModules.negativeMonoidal (F.obj A)
+  letI := canonicalAlgebraModulesMonoidal k B
+  letI := RightModules.mapAlgebraNegativeMonoidal F A
+  exact inferInstanceAs (((canonicalAlgebraModules k B).toFunctor ⋙ RightModules.mapAlgebra F A).Monoidal)
+
 /-- A braided equivalence of centers carries the canonical Lagrangian algebra
 of `Z(B)` to a Lagrangian algebra in `Z(C)`. -/
 theorem transportedAlgebra_lagrangian [CharZero k] :
@@ -56,12 +77,9 @@ theorem transportedAlgebra_lagrangian [CharZero k] :
   exact (canonicalAlgebra_lagrangian k B).map E.equiv
 end FusionCenter
 
-/-- Equivalent centers give a Lagrangian algebra `A ∈ Z(C)` and
-a linear equivalence `B ≃ Z(C)_A`. -/
-theorem HaveEquivalentCenters.exists_lagrangian_modules [CharZero k] (h : HaveEquivalentCenters k B C) :
-    letI := FusionCategory.center k C
-    ∃ A : Mon (Center C), IsLagrangianAlgebra k A.X ∧ ∃ e : B ≌ RightModules A.X, e.functor.Linear k := by
-  let := FusionCategory.center k C
+/-- Package the center equivalence and its scalar compatibility as a linear braided equivalence. -/
+theorem HaveEquivalentCenters.nonempty_linearBraidedEquivalence (h : HaveEquivalentCenters k B C) :
+    Nonempty (LinearBraidedEquivalence k (Center B) (Center C)) := by
   obtain ⟨e, ⟨br⟩, lin⟩ := h
   let : e.functor.Additive := Functor.additive_of_preserves_binary_products _
   let : e.functor.Linear k := {
@@ -71,7 +89,27 @@ theorem HaveEquivalentCenters.exists_lagrangian_modules [CharZero k] (h : HaveEq
       rw [e.functor.map_zero] at w
       change (e.functor.map (r • f)).f = r • (e.functor.map f).f + 0 at w
       exact w.trans (add_zero _) }
-  let E : LinearBraidedEquivalence k (Center B) (Center C) := ⟨e⟩
-  exact ⟨FusionCenter.transportedAlgebra E, FusionCenter.transportedAlgebra_lagrangian E,
-    FusionCenter.transportedAlgebraModules E, FusionCenter.transportedAlgebraModules_linear E⟩
+  exact ⟨⟨e⟩⟩
+
+/-- Equivalent centers give a Lagrangian algebra `A ∈ Z(C)` and a linear
+tensor equivalence `B ≃ (Z(C)_A,⊗₋)`. -/
+theorem HaveEquivalentCenters.exists_lagrangian_tensorEquivalence [CharZero k] (h : HaveEquivalentCenters k B C) :
+    letI := FusionCategory.center k C
+    ∃ A : CommMon (Center C), IsLagrangianAlgebra k A.X ∧
+      ∃ e : B ≌ RightModules A.X, e.functor.Linear k ∧
+        (letI := RightModules.negativeMonoidal A.X; Nonempty e.functor.Monoidal) := by
+  let := FusionCategory.center k C
+  obtain ⟨E⟩ := h.nonempty_linearBraidedEquivalence
+  exact ⟨E.equiv.functor.mapCommMon.obj (CommMon.mk (FusionCenter.canonicalAlgebra k B).X),
+    FusionCenter.transportedAlgebra_lagrangian E, FusionCenter.transportedAlgebraModules E,
+    FusionCenter.transportedAlgebraModules_linear E, ⟨FusionCenter.transportedAlgebraModulesMonoidal E⟩⟩
+
+/-- Equivalent centers give a Lagrangian algebra `A ∈ Z(C)` and
+a linear equivalence `B ≃ Z(C)_A`. -/
+theorem HaveEquivalentCenters.exists_lagrangian_modules [CharZero k] (h : HaveEquivalentCenters k B C) :
+    letI := FusionCategory.center k C
+    ∃ A : Mon (Center C), IsLagrangianAlgebra k A.X ∧ ∃ e : B ≌ RightModules A.X, e.functor.Linear k := by
+  let := FusionCategory.center k C
+  obtain ⟨A, lag, e, lin, _⟩ := h.exists_lagrangian_tensorEquivalence
+  exact ⟨A.toMon, lag, e, lin⟩
 end CatLib

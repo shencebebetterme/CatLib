@@ -438,3 +438,20 @@ end Dominant
 #print axioms CatLib.DualModuleCategory.globalFPDim
 #print axioms CatLib.isEquivalence_iff_globalFPDim_of_dominant
 #print axioms CatLib.morita_of_centerEquivalence_of_dominant
+
+
+section CanonicalTensor
+variable {k : Type*} [Field k] [IsAlgClosed k] {B : Type*} [Category* B] [FusionCategory k B]
+attribute [local instance] FusionCenter.centerRigid
+
+example (X Y : B) : letI := RightModules.negativeMonoidal (FusionCenter.canonicalAlgebra k B).X
+    let K := (FusionCenter.canonicalAlgebraModules k B).toFunctor
+    K.obj X ⊗ K.obj Y ≅ K.obj (X ⊗ Y) := by
+  letI := RightModules.negativeMonoidal (FusionCenter.canonicalAlgebra k B).X
+  letI := FusionCenter.canonicalAlgebraModulesMonoidal k B
+  exact Functor.Monoidal.μIso _ X Y
+end CanonicalTensor
+
+#print axioms CatLib.FusionCenter.canonicalAlgebraModulesMonoidal
+#print axioms CatLib.FusionCenter.transportedAlgebraModulesMonoidal
+#print axioms CatLib.HaveEquivalentCenters.exists_lagrangian_tensorEquivalence

@@ -196,13 +196,14 @@ zero, `L` is Lagrangian in `Z(C)`. -/
 
 #check FusionCenter.canonicalAlgebra
 #check FusionCenter.canonicalAlgebraModules
+#check FusionCenter.canonicalAlgebraModulesMonoidal
 #check FusionCenter.canonicalAlgebra_dimension
 #check FusionCenter.canonicalAlgebra_lagrangian
 
 /-! For `E : Z(B) ≃ᵇʳ Z(C)`, the transported Lagrangian algebra
-`E(I_B(𝟙))` in `Z(C)` has right module category linearly equivalent to `B`. -/
+`E(I_B(𝟙))` in `Z(C)` recovers `B` as a linear tensor category using `⊗₋`. -/
 #check FusionCenter.transportedAlgebraModules
-#check HaveEquivalentCenters.exists_lagrangian_modules
+#check HaveEquivalentCenters.exists_lagrangian_tensorEquivalence
 
 /-! The target group of the central action is `Autᵇʳ(Z(C))`.
 Its elements are linear braided autoequivalences up to monoidal natural
