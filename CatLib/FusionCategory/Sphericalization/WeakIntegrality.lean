@@ -44,8 +44,10 @@ theorem dimension_product (i j : SimpleClass C) :
 
 
 /-- With no negative channels, the normalization is a pivotal structure on the base. -/
-theorem spherical_of_positive_channels
-    (h : ∀ i j l, signMultiplicity C true i j l = 0) : AdmitsSphericalStructure C := by
+theorem positive_spherical_of_positive_channels
+    (h : ∀ i j l, signMultiplicity C true i j l = 0) :
+    ∃ p : PivotalStructure C, p.IsSpherical ∧ ∀ i : SimpleClass C,
+      ∃ a : ℝ, 0 < a ∧ pivotalDimension ℂ p i.rep = (a : ℂ) := by
   obtain ⟨p, hp⟩ := pivotal_of_vanishing_negative_channels _ (fourthDual_monoidal (C := C))
     (fun i => lift C i.rep) h
   let j := comparison (C := C)
@@ -53,7 +55,11 @@ theorem spherical_of_positive_channels
     apply hom_ext_from_simple ℂ
     intro i f
     exact (p.iso.hom.naturality f).trans (((hp i) =≫ (doubleDual C).map f).trans (j.hom.naturality f).symm)
-  refine ⟨p, fun X => ?_⟩
+  refine ⟨p, (fun X => ?_), fun i => ?_⟩
+  swap
+  · change ∃ a : ℝ, 0 < a ∧ quantumDimension ℂ (p.iso.hom.app i.rep) = (a : ℂ)
+    rw [ext]
+    exact positive_rep i
   obtain ⟨n, V, hV, ⟨e⟩⟩ := IsMultifusionCategory.semisimple (k := ℂ) X
   let (i : Fin n) : Simple (V i) := hV i
   have iso {A B : C} (u : A ≅ B) : p.dim A = p.dim B := pivotalDimension_iso p u
@@ -66,6 +72,12 @@ theorem spherical_of_positive_channels
   change quantumDimension ℂ (p.iso.hom.app (V i)) = quantumDimension ℂ (p.iso.hom.app ((V i)ᘁ : C))
   rw [ext, ext, show j.hom.app ((V i)ᘁ : C) = _ from comparison_mate (V i)]
   exact congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm (balanced_simple (V i))
+
+/-- Forget positivity in the spherical structure obtained from vanishing negative channels. -/
+theorem spherical_of_positive_channels
+    (h : ∀ i j l, signMultiplicity C true i j l = 0) : AdmitsSphericalStructure C := by
+  obtain ⟨p,hs,_⟩ := positive_spherical_of_positive_channels C h
+  exact ⟨p,hs⟩
 
 /-- A weakly integral complex fusion category is spherical, including when duality
 permutes its simple objects. -/

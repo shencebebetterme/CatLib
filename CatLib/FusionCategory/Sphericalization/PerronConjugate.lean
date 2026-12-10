@@ -72,7 +72,9 @@ theorem conjugate_intrinsicDimension_bounds
 /-- If the intrinsic and Frobenius–Perron dimensions agree, all positive
 lifts have their Frobenius–Perron dimensions and their tensor products
 have no negative summands. This supplies a spherical structure. -/
-theorem spherical_of_pseudoUnitary (pu : IsPseudoUnitary C) : AdmitsSphericalStructure C := by
+theorem positive_spherical_of_pseudoUnitary (pu : IsPseudoUnitary C) :
+    ∃ p : PivotalStructure C, p.IsSpherical ∧ ∀ i : SimpleClass C,
+      ∃ a : ℝ, 0 < a ∧ pivotalDimension ℂ p i.rep = (a : ℂ) := by
   obtain ⟨e, he⟩ := pu
   let d (i : SimpleClass C) := fusionFPDim ℂ i.rep
   let a (i : SimpleClass C) := (simpleDimension C i).re
@@ -98,7 +100,7 @@ theorem spherical_of_pseudoUnitary (pu : IsPseudoUnitary C) : AdmitsSphericalStr
     apply Complex.ofReal_injective
     simpa only [← eq, Complex.ofReal_mul, Complex.ofReal_sum, Complex.ofReal_intCast, real]
       using simpleDimension_product C i j
-  apply spherical_of_positive_channels
+  apply BalancedCover.positive_spherical_of_positive_channels
   intro i j l
   have zero : ∑ k : SimpleClass C,
       (((fusionMultiplicity ℂ i.rep j.rep k.rep : ℝ) - (signedCoefficient C i j k : ℝ)) * d k) = 0 := by
@@ -114,6 +116,11 @@ theorem spherical_of_pseudoUnitary (pu : IsPseudoUnitary C) : AdmitsSphericalStr
   have total := signMultiplicity_add C i j l
   unfold signedCoefficient at same
   omega
+
+/-- In particular every pseudo-unitary fusion category admits a spherical structure. -/
+theorem spherical_of_pseudoUnitary (pu : IsPseudoUnitary C) : AdmitsSphericalStructure C := by
+  obtain ⟨p,hs,_⟩ := positive_spherical_of_pseudoUnitary pu
+  exact ⟨p,hs⟩
 
 /-- If a Galois conjugate of the intrinsic dimension attains the Perron
 bound, the original monoidal category admits a spherical structure. -/

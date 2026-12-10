@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.Center.CongruenceTheorem
 public import CatLib.Modular.ProjectiveKronecker
+public import CatLib.Modular.HopfSeparation
 
 /-! # Projective congruence for complex modular categories -/
 
@@ -20,12 +21,6 @@ local notation "M" => SimpleClass (Center A)
 local notation "GL₁" => GL L ℂ
 local notation "N" => ribbonTwistLevel r
 
-/-- The unnormalized positive Hopf-link matrix of a modular category as an invertible matrix. -/
-def ribbonHopfGL : GL₁ := GeneralLinearGroup.mkOfDetNeZero (r.sMatrix ℂ) (by
-  let : Finite L := FiniteAbelianCategory.finite_simples (k:=ℂ)
-  cases Subsingleton.elim fl (Fintype.ofFinite L)
-  exact hm)
-
 /-- Inverse ribbon twists on simple labels, using the positive Hopf-link convention. -/
 def ribbonTranslationGL : GL₁ :=
   ⟨diagonal (fun i => (twistScalar ℂ r i)⁻¹),diagonal (twistScalar ℂ r),
@@ -33,24 +28,6 @@ def ribbonTranslationGL : GL₁ :=
        exact inv_mul_cancel₀ (Vafa.twistUnit ℂ r i).ne_zero,
     by rw [diagonal_mul_diagonal,← diagonal_one]; congr 1; funext i
        exact mul_inv_cancel₀ (Vafa.twistUnit ℂ r i).ne_zero⟩
-
-include hm in
-/-- Nonsingularity distinguishes the normalized Hopf-link characters. -/
-theorem hopfLinkCharacter_injective_of_isModular : Function.Injective (hopfLinkCharacter r) := by
-  let s := ribbonHopfGL r hm
-  intro i j eq
-  by_contra ne
-  have proportional (k : L) : ribbonSimpleDimension r j * s.val i k =
-      ribbonSimpleDimension r i * s.val j k := by
-    have ev := DFunLike.congr_fun eq (GrothendieckRing.of k.rep)
-    rw [hopfLinkCharacter_simple,hopfLinkCharacter_simple,div_eq_div_iff
-      (ribbonDimension_ne_zero r i) (ribbonDimension_ne_zero r j)] at ev
-    exact (mul_comm _ _).trans (ev.trans (mul_comm _ _))
-  have e : ribbonSimpleDimension r j * ((s.val*s.inv) i i) =
-      ribbonSimpleDimension r i * ((s.val*s.inv) j i) := by
-    simp only [Matrix.mul_apply,Finset.mul_sum,←mul_assoc,proportional]
-  rw [s.val_inv,Matrix.one_apply_eq,Matrix.one_apply_ne (Ne.symm ne),mul_one,mul_zero] at e
-  exact ribbonDimension_ne_zero r j e
 
 /-- Simple-basis coordinates of a unitary action, with indices relabeled by an equivalence. -/
 private def matrixAction {I J G : Type*} [Fintype I] [DecidableEq I] [Fintype J] [Group G]

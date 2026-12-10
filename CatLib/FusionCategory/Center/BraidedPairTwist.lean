@@ -43,7 +43,8 @@ theorem positiveBraidedLift_twist (X : C) :
   exact hu _
 
 omit compat hu in
-private theorem reverseCrossing_evaluation (i : SimpleClass C) :
+/-- On a simple `X`, the opposite crossing before evaluation differs by `θ_X²`. -/
+theorem reverseCrossing_evaluation (i : SimpleClass C) :
     (β_ (i.repᘁ : C) i.rep).inv ≫ ε_ i.rep (i.repᘁ) =
       (twistScalar ℂ r i)^2 • ((β_ i.rep (i.repᘁ : C)).hom ≫ ε_ i.rep (i.repᘁ)) := by
   let X := i.rep
