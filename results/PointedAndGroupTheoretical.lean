@@ -8,7 +8,7 @@ public import CatLib.Models.GradedVec.Twist.DoubleVerlinde
 public import CatLib.Models.GradedVec.Twist.DoubleTMatrix
 public import CatLib.Models.GradedVec.Twist.DoubleSubcategoryClassification
 public import CatLib.Models.GradedVec.Twist.DoubleLagrangian
-public import CatLib.Models.GradedVec.Twist.EtaleCondensation
+public import CatLib.Models.GradedVec.Twist.EtaleClassification
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -217,3 +217,9 @@ Its dimension is [G:H]|F|. On F the action is determined by γ. -/
 #check CatLib.TwistedEtaleDatum.fpDim
 #check CatLib.TwistedEtaleDatum.local_globalFPDim
 #check CatLib.TwistedEtaleDatum.lagrangian_iff
+
+/-! Every connected étale L is isomorphic to one of the section algebras.
+The Lagrangian case has full support and needs only (H,γ). -/
+#check CatLib.TwistedGradedVec.exists_etaleDatum
+#check CatLib.TwistedGradedVec.connectedEtale_iff_datum
+#check CatLib.TwistedGradedVec.lagrangian_iff_fullSupport

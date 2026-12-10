@@ -19,6 +19,19 @@ variable {C : Type*} [Category* C] [MonoidalCategory C] {A : C} [MonObj A]
     (P : FullCenter A) (L : Center C) [MonObj L] [IsCommMonObj L]
 local notation "U" => Functor.obj (Center.forget C) L
 
+/-- The universal central map ζ : U Z(A) → A preserves the unit and product. -/
+def universalHom : (Center.forget C).mapMon.obj (Mon.mk P.obj) ⟶ Mon.mk A :=
+  { hom := P.map
+    isMonHom_hom := {
+      one_hom := by
+        change (𝟙 _ ≫ (P.lift _ unit_central).f) ≫ P.map = η[A]
+        rw [Category.id_comp,P.fac]
+      mul_hom := by
+        change (𝟙 _ ≫ (P.lift _ (product_central P.central P.central)).f) ≫ P.map =
+          (P.map ⊗ₘ P.map) ≫ μ[A]
+        rw [Category.id_comp,P.fac]
+        rfl } }
+
 /-- Braided commutativity μ c_{L,L} = μ makes id_{U(L)} central. -/
 theorem central_id : IsCentralMap U L (𝟙 _) := by
   change 𝟙 _ ▷ _ ≫ (𝟙 _ ≫ μ[L].f) = (L.2.β L.1).hom ≫ _ ◁ 𝟙 _ ≫ (𝟙 _ ≫ μ[L].f)

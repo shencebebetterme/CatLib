@@ -59,6 +59,8 @@ The parameters `TwistedEtaleDatum` encode the three equivariance laws. The const
 
 The multiplication on sections is $\Gamma_x(a,b)\gamma(x^{-1}ax,x^{-1}bx)f(x)g(x)$. The constant unit is $\gamma(1,1)^{-1}$. Translation propagates any nonzero coordinate of a central ideal to every coset, and multiplying by a section on one coset generates its full homogeneous line. Thus the regular module is simple. Over $\mathbb C$ the canonical twist fixes every section, so the Drinfeld trace is $[G:H]|F|\ne 0$. This proves separability. Theorems `connectedEtale`, `local_globalFPDim` and `lagrangian_iff` establish connected étaleness, local dimension $|H/F|^2$ and the criterion $F=H$ for these algebras.
 
+Conversely, choose an orbit of simple $U(L)$-modules. Restricting the action along its subgroup presentation gives $L\to Z(k_\psi[K])$. Composing with the universal map gives a graded point $\chi$ on $L$. Its support is $F$ and the stabilizer of $\chi_1$ is $H$. Evaluating the pairing of degrees $a$ and $a^{-1}$ recovers the scalar $R(x,a)$, and the orbit map sends $v_a$ to $x\mapsto\chi_{x^{-1}ax}(r_xv_a)$. Degree-one functions separate the cosets, so interpolation proves surjectivity. Simplicity of the regular module gives a split monomorphism. The resulting algebra isomorphism proves `TwistedGradedVec.connectedEtale_iff_datum` over $\mathbb C$. The corollary `lagrangian_iff_fullSupport` classifies Lagrangian algebras by the full-support models without first classifying all Lagrangians by full centers.
+
 The converse to Morita invariance for the subgroup labels, the separate identities for $R$ in the tensor cube of the algebra, the Tambara–Yamagami classification and the general $SU(2)_l$ construction remain open.
 
 ## Sources

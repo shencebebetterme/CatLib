@@ -23,24 +23,32 @@ open scoped CategoryTheory.Obj Classical
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] centerRigid FusionCategory.center
 
-namespace IsLagrangianAlgebra
+section
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
     {C : Type*} [Category* C] [FusionCategory k C] {L : Center C} [MonObj L]
 
-/-- For L Lagrangian, the right U(L)-modules form a nonzero semisimple
+/-- For L connected étale, the right U(L)-modules form a nonzero semisimple
 module category. In particular the regular module contains a simple summand. -/
-theorem underlying_modules (hL : IsLagrangianAlgebra k L) :
+theorem IsConnectedEtaleAlgebraObject.underlying_modules (hL : IsConnectedEtaleAlgebraObject k L) :
     (∀ m : RightModules ((Center.forget C).obj L), IsFiniteSemisimple m) ∧
       Nonempty (SimpleClass (RightModules ((Center.forget C).obj L))) := by
   let U := Center.forget C
-  have ss := RightModules.semisimple_of_fusion k (hL.1.1.2.map U L)
+  have ss := RightModules.semisimple_of_fusion k (hL.1.2.map U L)
   let m := RightModules.regular (U.obj L)
   refine ⟨ss, (ss m).nonempty_simpleClass ?_⟩
   intro z
-  apply hL.1.not_isZero
+  apply hL.not_isZero
   apply IsZero.of_epi_eq_zero (𝟙 L)
   apply Center.ext
   exact congrArg (fun f : m ⟶ m => f.f) (z.eq_of_src (𝟙 m) 0)
+
+namespace IsLagrangianAlgebra
+
+/-- The module category of U(L) is nonzero semisimple for every Lagrangian L. -/
+theorem underlying_modules (hL : IsLagrangianAlgebra k L) :
+    (∀ m : RightModules ((Center.forget C).obj L), IsFiniteSemisimple m) ∧
+      Nonempty (SimpleClass (RightModules ((Center.forget C).obj L))) :=
+  hL.1.underlying_modules
 
 /-- A fully faithful C-linear embedding C_A → C_{U(L)} exhibits L ≅ Z(A)
 whenever Z(A) is Lagrangian. The map restricts the L-action to C_A. -/
@@ -51,6 +59,7 @@ def restrictIso [IsCommMonObj L] (hL : IsLagrangianAlgebra k L) {A : C} [MonObj 
   let := hL.isIso hP (P.restrictHom L F)
   exact Mon.mkIso' (asIso (P.restrictHom L F))
 end IsLagrangianAlgebra
+end
 
 namespace TwistedGradedVec
 open GradedVec.SubgroupAlgebra

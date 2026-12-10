@@ -37,6 +37,15 @@ theorem IsConnectedEtaleAlgebraObject.map (F : C ⥤ D) [F.Braided] [F.Additive]
   let := h.1.1
   exact ⟨⟨inferInstance, h.1.2.map F A⟩, (tensorUnitHomEquiv (k := k) F ff A).finrank_eq.symm.trans h.2⟩
 
+/-- Algebra isomorphisms transport étaleness and preserve dim Hom(𝟙,A). -/
+theorem IsConnectedEtaleAlgebraObject.of_iso {A B : C} [MonObj A] [MonObj B]
+    (e : A ≅ B) [IsMonHom e.hom] (h : IsConnectedEtaleAlgebraObject k A) :
+    IsConnectedEtaleAlgebraObject k B := by
+  refine ⟨⟨⟨?_⟩, h.1.2.of_iso e⟩, (Linear.homCongr k (Iso.refl (𝟙_ C)) e).finrank_eq.symm.trans h.2⟩
+  apply (cancel_epi (e.hom ⊗ₘ e.hom)).mp
+  rw [BraidedCategory.braiding_naturality_assoc, ← IsMonHom.mul_hom,
+    ← Category.assoc, h.1.1.mul_comm]
+
 section Fusion
 variable {V W : Type*} [Category* V] [Category* W] [FusionCategory k V] [FusionCategory k W]
   [IsAlgClosed k] [BraidedCategory V] [BraidedCategory W]
@@ -45,12 +54,8 @@ variable {V W : Type*} [Category* V] [Category* W] [FusionCategory k V] [FusionC
 algebra to a Lagrangian A. The iso transports the bimodule section of μ. -/
 theorem IsLagrangianAlgebra.of_iso {A B : V} [MonObj A] [MonObj B]
     (e : A ≅ B) [IsMonHom e.hom] (h : IsLagrangianAlgebra k A) : IsLagrangianAlgebra k B := by
-  refine ⟨⟨⟨⟨?_⟩, h.1.1.2.of_iso e⟩, ?_⟩, ?_⟩
-  · apply (cancel_epi (e.hom ⊗ₘ e.hom)).mp
-    rw [BraidedCategory.braiding_naturality_assoc, ← IsMonHom.mul_hom,
-      ← Category.assoc, h.1.1.1.mul_comm]
-  · exact (Linear.homCongr k (Iso.refl (𝟙_ V)) e).finrank_eq.symm.trans h.1.2
-  · rw [← fusionFPDim_iso k e, h.2]
+  refine ⟨h.1.of_iso e, ?_⟩
+  rw [← fusionFPDim_iso k e, h.2]
 
 /-- If F : V ≃ W is a linear tensor equivalence and F(A) is Lagrangian,
 then a commutative A is Lagrangian. This also applies when F reverses the braiding. -/

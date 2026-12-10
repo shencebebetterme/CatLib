@@ -344,6 +344,15 @@ example (H : Subgroup G) (γ : H → H → ℂˣ) (hγ : IsSubgroupAlgebraCochai
     IsLagrangianAlgebra ℂ (hγ.fullSupport.algebra h n).X :=
   (hγ.fullSupport.lagrangian_iff h n).mpr rfl
 
+example (L : Mon (Center (TwistedGradedVec ω h))) (hL : IsConnectedEtaleAlgebraObject ℂ L.X) :
+    ∃ P : TwistedEtaleDatum ω, Nonempty (L ≅ P.algebra h n) :=
+  (connectedEtale_iff_datum h n L).mp hL
+
+example (L : Mon (Center (TwistedGradedVec ω h))) (lag : IsLagrangianAlgebra ℂ L.X) :
+    ∃ (H : Subgroup G) (γ : H → H → ℂˣ) (hγ : IsSubgroupAlgebraCochain ω H γ),
+      Nonempty (L ≅ hγ.fullSupport.algebra h n) :=
+  (lagrangian_iff_fullSupport h n L).mp lag
+
 end ComplexDouble
 
 #print axioms TwistedDouble.basis_mul
@@ -408,3 +417,6 @@ end ComplexDouble
 #print axioms TwistedEtaleDatum.connectedEtale
 #print axioms TwistedEtaleDatum.local_globalFPDim
 #print axioms TwistedEtaleDatum.lagrangian_iff
+#print axioms TwistedGradedVec.exists_etaleDatum
+#print axioms TwistedGradedVec.connectedEtale_iff_datum
+#print axioms TwistedGradedVec.lagrangian_iff_fullSupport
