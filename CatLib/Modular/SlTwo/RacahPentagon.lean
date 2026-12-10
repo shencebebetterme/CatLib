@@ -30,8 +30,22 @@ theorem racahF_generatorPentagon {k : ℕ} (hk : 1 ≤ k) : GeneratorPentagon hk
   rfl
 
 /-- The level-truncated Biedenharn–Elliott identity for the explicit Racah matrices. -/
-theorem racahF_pentagon (k : ℕ) : RacahPentagon k :=
-  (racahPentagon_iff_generator k).mpr racahF_generatorPentagon
+theorem racahF_pentagon (k : ℕ) (a b c d e x p z t : Weight k) :
+    ∑ y, racahF k a b c p x y * racahF k a y d e p t * racahF k b c d t y z =
+      racahF k x c d e p z * racahF k a b z e x t :=
+  (racahPentagon_iff_generator k).mpr racahF_generatorPentagon a b c d e x p z t
+
+/-- The rows of `F(a,b,c;d)` are orthonormal on allowed paths and zero elsewhere. -/
+theorem racahF_rows (k : ℕ) (a b c d x y : Weight k) :
+    ∑ z, racahF k a b c d x z * racahF k a b c d y z =
+      if x = y ∧ ((channels k).allows a b x && (channels k).allows x c d) then 1 else 0 :=
+  racahF_rows_of_pentagon k (racahF_pentagon k) a b c d x y
+
+/-- Column orthogonality gives the reverse change of basis `Fᵀ`. -/
+theorem racahF_columns (k : ℕ) (a b c d x y : Weight k) :
+    ∑ z, racahF k a b c d z x * racahF k a b c d z y =
+      if x = y ∧ ((channels k).allows b c x && (channels k).allows a x d) then 1 else 0 :=
+  (racahDataOfPentagon k (racahF_pentagon k)).columns a b c d x y
 
 /-- The crossing phases and the Racah matrices satisfy the hexagon at every level. -/
 theorem racahF_hexagon (k : ℕ) (a b c d i j : Weight k) :

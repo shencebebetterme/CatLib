@@ -23,3 +23,5 @@ example (k : ℕ) (a b c d i j : Weight k) :
 #print axioms racahF_generatorPentagon
 #print axioms racahF_pentagon
 #print axioms racahF_hexagon
+#print axioms racahF_rows
+#print axioms racahF_columns

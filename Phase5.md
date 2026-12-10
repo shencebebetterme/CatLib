@@ -23,7 +23,7 @@ Take a finite group $G$ and an algebraically closed field $k$ of characteristic 
 | Embedding order | Simple regular module, split monomorphisms, FP dimension | On algebra isomorphism classes, $[A]\leq[B]$ iff there is a unital algebra map $A\to B$. Proper embeddings strictly increase FP dimension. |
 | Sub-Lagrangian extensions | Embedding order, cyclic quotient, central extensions, local modules | If $F\lessdot H$, the possible targets are $L(F,\gamma)$ and $L(H,\psi)$. Uniqueness implies a nonzero class in $H^3(H/F,U(1))$. |
 | Tambara–Yamagami classification | Associator normal form, pentagon, categorical reconstruction | With noninvertible simple $m$ and $m^2=\bigoplus_{a\in A}a$, tensor equivalence classes correspond to finite abelian $A$, symmetric nondegenerate bicharacters $\chi$, and $\tau^2=\lvert A\rvert^{-1}$, up to isometry preserving $\tau$. |
-| $SU(2)_l$ | Root-of-unity tilting or Temperley–Lieb quotient, ribbon trace | For each $l\geq1$, construct the complex MTC at $q=e^{\pi i/(l+2)}$. Its simples are $0,\ldots,l$ with truncated Clebsch–Gordan fusion and normalized $S_{ij}=\sqrt{2/(l+2)}\sin((i+1)(j+1)\pi/(l+2))$. |
+| $SU(2)_l$ | Truncated tensor product, quantum 6j symbols, ribbon trace | For each $l\geq0$, construct the complex MTC at $q=e^{\pi i/(l+2)}$. Its simples are $0,\ldots,l$ with truncated Clebsch–Gordan fusion and normalized $S_{ij}=\sqrt{2/(l+2)}\sin((i+1)(j+1)\pi/(l+2))$. |
 
 ## Formalized results
 
@@ -73,7 +73,7 @@ Theorems `epsilon_action`, `epsilon_product` and `epsilon_comm` give the left-ac
 
 The theorem `HasIndependentAction.exists_centerEquivalence` recovers the group of a pointed presentation from the action on a Lagrangian. The adjunction gives $\dim\operatorname{Hom}(U(L),\mathbf1)=\dim\operatorname{End}(L)$ in the graded model. This forces the stabilizer of the image of $L$ to be trivial. Its translations embed $H/F$ into the grading group, and equality of orders gives the isomorphism. Pullback along this isomorphism and a positive gauge obtained by averaging $\log|\omega|$ give a normalized circle-valued quotient cocycle. The theorem `TwistedGradedVec.connectedEtale_condensation` pulls the extension back along the presentation of the input algebra $A$, so the resulting equivalence has source $Z(\mathrm{Vec}_G^\omega)_A^0$ itself.
 
-The converse to Morita invariance for the subgroup labels, the separate identities for $R$ in the tensor cube of the algebra and the general $SU(2)_l$ construction remain open.
+The converse to Morita invariance for the subgroup labels and the separate identities for $R$ in the tensor cube of the algebra remain open.
 
 ## Tambara–Yamagami categories
 
@@ -114,3 +114,11 @@ The cocycle and module conventions follow [EGNO, *Tensor Categories*, §§2.6 an
 For subgroup algebras and module categories see [Ostrik](https://arxiv.org/abs/math/0202130).
 The double subcategory and Lagrangian algebra classifications are given by [Naidu, Nikshych and Witherspoon](https://arxiv.org/abs/0810.0032) and [Davydov and Simmons](https://arxiv.org/abs/1603.04650).
 For the DPR coefficients and projective induction see [Witherspoon, §§1–2](https://people.tamu.edu/~sjw/pub/twisted.pdf). The change of stabilizer cochain is described by [Natale, Theorem 1.1](https://www.imath.kyiv.ua/~sigma/2017/042/sigma17-042.pdf).
+
+## SU(2) at every level
+
+The [construction](CatLib/Modular/SlTwo/SU2.lean) takes a natural number `k`. Its two models are `CatLib.SlTwo.SU2 k` and `CatLib.SlTwo.SU2.Hilbert k`. Forgetting orthonormal bases is a braided linear monoidal equivalence that preserves the twist. The [reader](results/SlTwo.lean) lists the main definitions and theorems.
+
+1. The [quantum Racah formula](CatLib/Modular/SlTwo/Racah.lean) gives real associator matrices on the truncated Clebsch–Gordan channels. At level zero only the vacuum remains.
+2. For positive levels, the [balanced recurrence](CatLib/Modular/SlTwo/RacahRecurrence.lean) and the [fundamental crossing calculation](CatLib/Modular/SlTwo/RacahHexagon.lean) prove the identities with last input of weight one. [Pentagon induction](CatLib/CategoryTheory/Monoidal/PentagonInduction.lean) and [hexagon induction](CatLib/Modular/SlTwo/GeneratorHexagon.lean) extend these identities along tensor products and retracts. The [full coherence theorems](CatLib/Modular/SlTwo/RacahPentagon.lean) have no input beyond the level and labels.
+3. The [graded realization](CatLib/Modular/SlTwo/Realization.lean) gives the direct-sum decomposition of each tensor product of lines and identifies the Grothendieck ring. The [categorical trace](CatLib/Modular/SlTwo/Category.lean) gives the sine ratio with vacuum entry one. Multiplying the matrix by the unitary vacuum entry gives the Kac–Peterson normalization.

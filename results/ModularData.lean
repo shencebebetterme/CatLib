@@ -64,8 +64,9 @@ by the inverse twist in this convention.
 
 /-! ## The affine sl₂ tables at every level
 
-These are explicit fusion tables and matrix identities. The separate
-categorification witness above would require a ribbon category realizing them.
+The reader `results.SlTwo` connects these formulas to `SU2 k` and its unitary
+model. In particular `SU2.normalizedS_eq` identifies the unitary sine matrix
+with the rescaled categorical trace of the double braiding.
 -/
 
 -- Labels are `0, …, k`. A triple contributes once precisely for even perimeter

@@ -1,0 +1,90 @@
+module
+
+public import CatLib.Modular.SlTwo
+
+/-! # SU(2)ₖ at every natural level
+
+Use `CatLib.SlTwo.SU2 k` for the complex modular tensor category and
+`CatLib.SlTwo.SU2.Hilbert k` for the unitary model. Both take just the
+level `k : ℕ`. We use the convention that the weight `a` has spin `a/2`.
+-/
+
+open CatLib.SlTwo
+
+/-! ## The categories and the comparison functor -/
+
+#check SU2
+#check SU2.modular
+#check SU2.Hilbert
+#check SU2.unitaryModular
+#check SU2.forgetBases
+#check RecouplingData.hilbertEquivalence_braided
+#check SU2.forget_twist
+
+/-! ## Simple objects and tensor products -/
+
+-- `Weight k = Fin (k+1)` labels the simple lines `Vₐ`. The canonical
+-- biproduct contains `V_c` once when `|a-b| ≤ c ≤ min (a+b) (2k-a-b)`
+-- and `a+b+c` is even. All other multiplicities vanish.
+#check Weight
+#check SU2.line
+#check SU2.labels
+#check SU2.rank
+#check SU2.tensorLines
+#check SU2.multiplicity
+#check fusion_eq_one_iff
+#check SU2.realization
+
+-- `dₐ = [a+1]` is both the positive ribbon dimension and the spectral
+-- dimension. For a graded space `X`, sum `dim(Xₐ) * dₐ` over the alcove.
+#check SU2.trace_line
+#check SU2.line_fpDim
+#check qdim_eq_div_sin
+#check RecouplingData.fpDim_eq_sum
+#check SU2.globalFPDim
+
+/-! ## Braiding, twist and Hopf links -/
+
+-- The exchange on channel `c` has scalar `crossing k a b c`.
+-- The Casimir twist is `θₐ = exp(π i a(a+2)/(2(k+2)))`.
+#check crossing
+#check RecouplingData.braiding_hom
+#check crossing_balancing
+#check SU2.twist_line
+#check twist_def
+
+-- `S(0,0) = 1` for the matrix of categorical traces. Multiplying by
+-- `√(2/(k+2)) sin(π/(k+2))` gives the unitary Kac–Peterson matrix.
+#check SU2.sMatrix_eq
+#check SU2.hilbert_sMatrix
+#check sMatrix_eq_div_sin
+#check SU2.normalizedS_eq
+#check sineMatrix_def
+#check verlinde
+
+/-! ## The associator and its coherence proofs -/
+
+-- The real quantum 6j coefficients use the root `q = exp(π i/(k+2))`.
+-- The fundamental pentagon follows from a two-term recurrence. Generation
+-- by `V₁` gives the full pentagon and hexagon when `k ≥ 1`.
+#check SU2.data
+#check racahF
+#check Racah.entry
+#check racahF_one
+#check Racah.series_recurrence
+#check racahF_generatorPentagon
+#check racahF_pentagon
+#check racahF_hexagon
+#check racahF_rows
+#check racahF_columns
+
+/-! ## Small levels -/
+
+-- At `k = 1` the nontrivial line has twist `i`. At `k = 2` the spin line
+-- squares to the sum of the vacuum and the fermion. The even part of
+-- the level-three table has Fibonacci fusion.
+#check LevelOne.semionSquare
+#check LevelOne.twist_semion
+#check LevelTwo.spinSquare
+#check LevelTwo.twist_spin
+#check fusion_fibonacci
