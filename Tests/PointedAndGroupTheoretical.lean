@@ -178,6 +178,13 @@ example (g x y : G) :
 
 example : Module.finrank k (TwistedDouble.Algebra h n) = Fintype.card G ^ 2 :=
   TwistedDouble.finrank h n
+
+-- A client can use Δ as an algebra map on arbitrary elements of the double.
+example (u v : TwistedDouble.Algebra h n) : TwistedDouble.coproduct h n (u * v) =
+    TwistedDouble.coproduct h n u * TwistedDouble.coproduct h n v := map_mul _ _ _
+
+example (x : G) : TwistedDouble.counit h n (TwistedDouble.basis h n (1,x)) = 1 := by
+  simp [TwistedDouble.counit_basis]
 end Double
 
 #print axioms TwistedDouble.basis_mul
@@ -186,3 +193,7 @@ end Double
 #print axioms doubleTheta_centralizer
 #print axioms conjugationCochain_subgroup
 #print axioms doubleTheta_conjugationCochain
+#print axioms TwistedDouble.coproduct
+#print axioms TwistedDouble.coproduct_basis
+#print axioms TwistedDouble.counit_left
+#print axioms TwistedDouble.counit_right

@@ -3,7 +3,7 @@ module
 public import CatLib.FusionCategory.Pointed.Classification
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
-public import CatLib.HopfAlgebra.Quantum.TwistedDoubleAlgebra
+public import CatLib.HopfAlgebra.Quantum.TwistedDoubleCoproduct
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -88,3 +88,10 @@ public import CatLib.Models.GradedVec.TwistedFusion
 
 -- On C_G(g) the multiplier θ_g satisfies the ordinary projective cocycle identity.
 #check CatLib.doubleTheta_centralizer
+
+-- ΔE(g,x) sums over the factorizations ab = g with coefficient γ_x(a,b).
+-- The counit ε(E(g,x)) = δ_{g,1} recovers the input on either side of Δ.
+#check CatLib.TwistedDouble.coproduct_basis
+#check CatLib.TwistedDouble.counit_basis
+#check CatLib.TwistedDouble.counit_left
+#check CatLib.TwistedDouble.counit_right
