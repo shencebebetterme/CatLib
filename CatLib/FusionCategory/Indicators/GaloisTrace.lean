@@ -4,6 +4,8 @@ public import CatLib.FusionCategory.Indicators.HigherRotationIndicator
 public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 public import Mathlib.FieldTheory.Separable
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.Algebra.CharP.Reduced
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 
 /-! # Galois action on traces of finite-order rotations
 
@@ -18,12 +20,12 @@ namespace CatLib
 open Polynomial Module Module.End
 open scoped Classical
 
-/-- A Galois power on roots of unity acts by that power on each eigenvalue,
-with its full multiplicity. The zero-dimensional space is included. -/
-theorem galois_finite_order_trace_pow {V : Type*} [AddCommGroup V] [Module ℂ V]
-    [FiniteDimensional ℂ V] {N : ℕ} [NeZero N] (T : Module.End ℂ V) (period : T^N=1)
-    {ζ : ℂ} (prim : IsPrimitiveRoot ζ N) (σ : ℂ ≃ₐ[ℚ] ℂ) (a k : ℕ)
-    (power : σ ζ=ζ^a) : σ (LinearMap.trace ℂ V (T^k))=LinearMap.trace ℂ V (T^(k*a)) := by
+/-- A single list of `N`-th roots of unity computes `tr(T^m)` for all `m`.
+Its length is the dimension, including when the space is zero. -/
+theorem finite_order_trace_spectrum {V : Type*} [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] {N : ℕ} [NeZero N] (T : Module.End ℂ V) (period : T^N=1) :
+    ∃ z : Fin (finrank ℂ V) → ℂ, (∀ i, z i ^ N = 1) ∧
+      ∀ m : ℕ, LinearMap.trace ℂ V (T^m) = ∑ i, z i ^ m := by
   classical
   have semi : T.IsSemisimple := isSemisimple_of_squarefree_aeval_eq_zero
     (X_pow_sub_one_separable_iff.mpr (NeZero.natCast_ne N ℂ)).squarefree
@@ -37,17 +39,43 @@ theorem galois_finite_order_trace_pow {V : Type*} [AddCommGroup V] [Module ℂ V
   let : Fintype J := B.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 ℂ V)
   have eigen (j : J) : T.HasEigenvector j.1 (B j) :=
     ⟨split.collectedBasis_mem b j,B.ne_zero j⟩
-  have value (j : J) : σ j.1=j.1^a := by
-    have nth : j.1^N=1 := by
-      apply smul_left_injective ℂ (B.ne_zero j)
-      simpa only [period,Module.End.one_apply,one_smul] using ((eigen j).pow_apply N).symm
-    obtain ⟨l,_,eq⟩ := prim.eq_pow_of_pow_eq_one nth
-    rw [←eq,map_pow,power,←pow_mul,←pow_mul,Nat.mul_comm]
   have trace (m : ℕ) : LinearMap.trace ℂ V (T^m)=∑ j : J,j.1^m := by
     rw [LinearMap.trace_eq_matrix_trace ℂ B]
     apply Finset.sum_congr rfl
     intro j _
     simp [LinearMap.toMatrix_apply,(eigen j).pow_apply]
+  let e : Fin (finrank ℂ V) ≃ J := (Fintype.equivFinOfCardEq (finrank_eq_card_basis B).symm).symm
+  refine ⟨fun i => (e i).1, fun i => ?_, fun m => (trace m).trans
+    (Equiv.sum_comp e (fun j : J => j.1^m)).symm⟩
+  apply smul_left_injective ℂ (B.ne_zero (e i))
+  simpa only [period,Module.End.one_apply,one_smul] using ((eigen (e i)).pow_apply N).symm
+
+/-- In residue characteristic `q`, a trace of period `q` reduces to the
+dimension, since every eigenvalue reduces to one. -/
+theorem prime_order_trace_reduction {V : Type*} [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] {q : ℕ} (hq : q.Prime) (T : Module.End ℂ V) (period : T^q=1)
+    {K : Type*} [CommRing K] [IsDomain K] [CharP K q] (f : integralClosure ℤ ℂ →+* K) :
+    ∃ x : integralClosure ℤ ℂ, (x : ℂ) = LinearMap.trace ℂ V T ∧ f x = finrank ℂ V := by
+  let : Fact q.Prime := ⟨hq⟩
+  obtain ⟨z, root, tr⟩ := finite_order_trace_spectrum T period
+  let a (i) : integralClosure ℤ ℂ := ⟨z i, IsIntegral.of_pow hq.pos (by rw [root]; exact isIntegral_one)⟩
+  have red (i) : f (a i) = 1 := by
+    apply frobenius_inj K q
+    have h : a i ^ q = 1 := Subtype.ext (root i)
+    rw [map_one, frobenius_def, ← map_pow, h, map_one]
+  refine ⟨∑ i, a i, ?_, by simp [red]⟩
+  simpa [a] using (tr 1).symm
+
+/-- A Galois power on roots of unity acts by that power on each eigenvalue,
+with its full multiplicity. The zero-dimensional space is included. -/
+theorem galois_finite_order_trace_pow {V : Type*} [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] {N : ℕ} [NeZero N] (T : Module.End ℂ V) (period : T^N=1)
+    {ζ : ℂ} (prim : IsPrimitiveRoot ζ N) (σ : ℂ ≃ₐ[ℚ] ℂ) (a k : ℕ)
+    (power : σ ζ=ζ^a) : σ (LinearMap.trace ℂ V (T^k))=LinearMap.trace ℂ V (T^(k*a)) := by
+  obtain ⟨z, root, trace⟩ := finite_order_trace_spectrum T period
+  have value (j) : σ (z j) = z j ^ a := by
+    obtain ⟨l,_,eq⟩ := prim.eq_pow_of_pow_eq_one (root j)
+    rw [←eq,map_pow,power,←pow_mul,←pow_mul,Nat.mul_comm]
   rw [trace,trace,map_sum]
   apply Finset.sum_congr rfl
   intro j _
