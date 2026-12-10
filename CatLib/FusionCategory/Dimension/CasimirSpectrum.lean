@@ -1,6 +1,6 @@
 module
 
-public import CatLib.FusionCategory.Dimension.PositiveCharacter
+public import CatLib.FusionRing.Table.PositiveCharacter
 public import CatLib.LinearAlgebra.PerronCutoff
 
 /-! # The Perron eigenvalue of the ordinary Casimir matrix -/
@@ -42,8 +42,8 @@ theorem Laws.realCasimir_mulVec {t : FusionTable n} {u : Fin n} (h : t.Laws u id
 theorem Laws.posDef_casimir_shift {t : FusionTable n} {u : Fin n} (h : t.Laws u id)
     {limit : ℝ} (hD : t.globalFPDim < limit) :
     (Matrix.diagonal (fun _ : Fin n => limit) - t.realCasimir).PosDef := by
-  obtain ⟨d,hd⟩ := h.exists_dimensionCharacter
-  exact PositiveMatrix.posDef_shift_of_positive_vector t.realCasimir d
+  have hd := h.fpDim_dimensionCharacter
+  exact PositiveMatrix.posDef_shift_of_positive_vector t.realCasimir t.fpDim
     t.realCasimir_symmetric t.realCasimir_nonneg hd.positive
     (fun i => congrFun (h.realCasimir_mulVec hd) i) hD
 

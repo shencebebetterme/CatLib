@@ -1,7 +1,7 @@
 module
 
 public import CatLib.TensorCategory.Basic
-
+public import CatLib.FusionCategory.Grothendieck.TableDimension
 public import CatLib.FusionRing.Table.MultiplicityBounds
 public import CatLib.Classification.RankFour.Signs
 

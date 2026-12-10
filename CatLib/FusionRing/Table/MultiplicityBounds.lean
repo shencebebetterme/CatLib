@@ -1,6 +1,6 @@
 module
 
-public import CatLib.FusionCategory.Dimension.PositiveCharacter
+public import CatLib.FusionRing.Table.PositiveCharacter
 public import CatLib.FusionRing.Table.CodegreeMatrix
 
 /-! # Dimension bounds on fusion coefficients
@@ -19,21 +19,20 @@ variable {n : ℕ} {t : FusionTable n} {u : Fin n} {dual : Fin n → Fin n}
 Use reciprocity to estimate each summand, then sum the character equation. -/
 theorem Laws.fusion_row_norm_le (h : t.Laws u dual) (i j : Fin n) :
     ∑ k, (t i j k : ℝ)^2 ≤ (t.fpDim i)^2 := by
-  obtain ⟨d, hd⟩ := h.exists_dimensionCharacter
-  have dualEq : d (dual i) = d i := (hd.fpDim_eq _).symm.trans ((h.fpDim_dual i).trans (hd.fpDim_eq _))
-  have bound (k) : (t i j k : ℝ) * d j ≤ d i * d k := by
-    rw [h.reciprocity i j k, ← dualEq, hd.map_mul]
-    exact Finset.single_le_sum (f := fun l => (t (dual i) k l : ℝ) * d l)
+  have hd := h.fpDim_dimensionCharacter
+  have bound (k) : (t i j k : ℝ) * t.fpDim j ≤ t.fpDim i * t.fpDim k := by
+    rw [h.reciprocity i j k, ← h.fpDim_dual i, hd.map_mul]
+    exact Finset.single_le_sum (f := fun l => (t (dual i) k l : ℝ) * t.fpDim l)
       (fun l _ => mul_nonneg (Nat.cast_nonneg _) (hd.positive l).le) (Finset.mem_univ j)
-  rw [hd.fpDim_eq]
   apply le_of_mul_le_mul_right _ (hd.positive j)
   calc
-    (∑ k, (t i j k : ℝ)^2) * d j = ∑ k, (t i j k : ℝ) * ((t i j k : ℝ) * d j) := by
+    (∑ k, (t i j k : ℝ)^2) * t.fpDim j =
+        ∑ k, (t i j k : ℝ) * ((t i j k : ℝ) * t.fpDim j) := by
       simp only [Finset.sum_mul, pow_two, mul_assoc]
-    _ ≤ ∑ k, (t i j k : ℝ) * (d i * d k) :=
+    _ ≤ ∑ k, (t i j k : ℝ) * (t.fpDim i * t.fpDim k) :=
       Finset.sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (bound k) (Nat.cast_nonneg _)
-    _ = d i ^ 2 * d j := by
-      simp_rw [mul_left_comm (t i j _ : ℝ) (d i), ← Finset.mul_sum, ← hd.map_mul]
+    _ = t.fpDim i ^ 2 * t.fpDim j := by
+      simp_rw [mul_left_comm (t i j _ : ℝ) (t.fpDim i), ← Finset.mul_sum, ← hd.map_mul]
       ring
 
 /-- Lemma 2.1. Each tensor multiplicity is at most the FP dimension of its

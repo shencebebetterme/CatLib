@@ -3,7 +3,7 @@ module
 public import CatLib.FusionRing.Dimension.CharacterConcentration
 public import CatLib.FusionRing.CharacterMoments
 public import CatLib.FusionRing.Table.CasimirSpectrum
-public import CatLib.FusionRing.Dimension.FusionFPDimension
+public import CatLib.FusionRing.Table.PositiveCharacter
 
 /-! # Determinant obstruction for a concentrated fusion-matrix column
 
@@ -66,17 +66,10 @@ theorem Laws.regular_det_eq_prod_characters (h : t.Laws u dual)
 theorem Laws.exists_perron_character_row (h : t.Laws u dual)
     (χ : Fin n → h.regularAlgebra →+* ℂ) (distinct : Function.Injective χ) :
     ∃ b, ∀ i, χ b (h.basis i) = (t.fpDim i : ℂ) := by
-  let B := h.basedRingData
-  have unital : B.IsUnital := ⟨u,h.basis_unit⟩
-  let ρ := B.fpDimRingHom unital (B.isTransitive_of_unital unital)
-  have dc : t.DimensionCharacter (fun i => ρ (h.basis i)) := by
-    constructor
-    · exact B.fpDim_basis_pos unital (B.isTransitive_of_unital unital)
-    · intro i j
-      rw [←map_mul,h.basis_mul,map_sum]
-      simp [zsmul_eq_mul]
-  obtain ⟨b,hb⟩ := characters_exhaustive h.basis χ distinct rfl (Complex.ofRealHom.comp ρ)
-  exact ⟨b,fun i => (DFunLike.congr_fun hb (h.basis i)).trans (congrArg Complex.ofReal (dc.fpDim_eq i).symm)⟩
+  obtain ⟨b,hb⟩ := characters_exhaustive h.basis χ distinct rfl
+    (Complex.ofRealHom.comp h.fpDimRingHom)
+  exact ⟨b,fun i => (DFunLike.congr_fun hb (h.basis i)).trans
+    (congrArg Complex.ofReal (h.fpDimRingHom_basis i))⟩
 
 /-- A sufficiently concentrated Perron eigenvalue forces the determinant
 of the actual integral fusion matrix to vanish. The product on the right is
