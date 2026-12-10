@@ -73,7 +73,16 @@ Theorems `epsilon_action`, `epsilon_product` and `epsilon_comm` give the left-ac
 
 The theorem `HasIndependentAction.exists_centerEquivalence` recovers the group of a pointed presentation from the action on a Lagrangian. The adjunction gives $\dim\operatorname{Hom}(U(L),\mathbf1)=\dim\operatorname{End}(L)$ in the graded model. This forces the stabilizer of the image of $L$ to be trivial. Its translations embed $H/F$ into the grading group, and equality of orders gives the isomorphism. Pullback along this isomorphism and a positive gauge obtained by averaging $\log|\omega|$ give a normalized circle-valued quotient cocycle. The theorem `TwistedGradedVec.connectedEtale_condensation` pulls the extension back along the presentation of the input algebra $A$, so the resulting equivalence has source $Z(\mathrm{Vec}_G^\omega)_A^0$ itself.
 
-The converse to Morita invariance for the subgroup labels, the separate identities for $R$ in the tensor cube of the algebra, the Tambara–Yamagami classification and the general $SU(2)_l$ construction remain open.
+The converse to Morita invariance for the subgroup labels, the separate identities for $R$ in the tensor cube of the algebra and the general $SU(2)_l$ construction remain open.
+
+## Tambara–Yamagami categories
+
+The [classification](CatLib/Models/TambaraYamagami/ClassificationTheorem.lean) starts from a split fusion category and a labeling of its simple classes with the Tambara–Yamagami multiplicities. The field and group lie in `Type`, and the category may have a larger object universe with morphisms in `Type`. Over an algebraically closed field splitness follows automatically.
+
+1. An equivalence with graded spaces and comparisons on pairs of lines [transport the associator](CatLib/FusionCategory/FusionMultiplicity/Presentation.lean). Evaluating it on three lines gives the [scalar pentagon](CatLib/FusionCategory/FusionMultiplicity/Extract.lean).
+2. The one-duality sector gives a pairing whose rows distinguish group elements. This [forces commutativity](CatLib/Models/TambaraYamagami/Commutativity.lean) of the original group law.
+3. A [change of basis](CatLib/Models/TambaraYamagami/NormalForm.lean) recovers the unique pair for the fixed labeling. The gauge gives a [strong monoidal equivalence](CatLib/FusionCategory/FusionMultiplicity/Reconstruction.lean) with the [realized model](CatLib/Models/TambaraYamagami/Realization.lean).
+4. Every linear tensor equivalence between standard models [induces a gauge after relabeling](CatLib/FusionCategory/FusionMultiplicity/GaugeRecovery.lean). The [equivalence criterion](CatLib/Models/TambaraYamagami/EquivalenceCriterion.lean) is exactly isometry of the bicharacters and equality of the scalars.
 
 ## Twin Algebras
 

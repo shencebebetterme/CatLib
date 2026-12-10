@@ -3,7 +3,6 @@ module
 public import CatLib.Models.Fibonacci.UnitaryModular
 public import CatLib.Models.FiniteVectorSpaces.Fusion
 public import CatLib.Models.FiniteVectorSpaces.Dimension
-public import CatLib.Models.Ising.TambaraYamagami
 public import CatLib.Models.Ising.UnitaryModular
 public import CatLib.Models.RankTwo.Realizations
 public import CatLib.Models.RankThree.UnitaryRealizations
@@ -69,12 +68,8 @@ public import CatLib.Models.TambaraYamagami.Dimension
 #check CatLib.TambaraYamagami.fpDim_eq
 #check CatLib.TambaraYamagami.globalFPDim_eq
 
--- For a unit-normalized pairing, `fSymbol χ τ` satisfies the pentagon exactly when
--- `χ` is a symmetric nondegenerate bicharacter and `(Fintype.card A : k) * τ ^ 2 = 1`.
--- Both signs work for cyclic groups. The choice `cyclicTau 2 1` recovers the Ising associator.
-#check CatLib.TambaraYamagami.pentagon_iff
-#check CatLib.TambaraYamagami.cyclic_pentagon
-#check CatLib.Ising.associator_eq_tambaraYamagami
+-- See `results.TambaraYamagami` for the categorical classification,
+-- including both choices of sign and the Ising associator.
 
 /-! ## Further realizations by fusion tables -/
 
