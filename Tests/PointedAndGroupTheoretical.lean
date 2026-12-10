@@ -286,6 +286,11 @@ example (i j l : TwistedDouble.SimpleLabel ω) :
   let := TwistedDouble.labelFintype h n
   exact TwistedDouble.fusionMultiplicity_label h n i j l
 
+example (z : TwistedDouble.SimpleLabel ω) :
+    twistScalar ℂ (centerRibbon h) (TwistedDouble.centerClassification h n z) =
+      TwistedDouble.labelT z :=
+  TwistedDouble.twistScalar_label h n z
+
 end ComplexDouble
 
 #print axioms TwistedDouble.basis_mul
@@ -330,3 +335,6 @@ end ComplexDouble
 #print axioms TwistedDouble.normalizedS_label
 #print axioms FusionCenter.center_verlinde
 #print axioms TwistedDouble.fusionMultiplicity_label
+#print axioms FusionCenter.twist_on_simple_component
+#print axioms TwistedGradedVec.twist_on_flux
+#print axioms TwistedDouble.twistScalar_label

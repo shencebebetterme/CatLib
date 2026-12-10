@@ -43,7 +43,9 @@ Over an algebraically closed field of characteristic zero, `TwistedDouble.repFus
 
 For the normalized positive Hopf link, `TwistedDouble.normalizedS_label` gives $S_{ij}=|G|^{-1}\sum_{ab=ba}\chi_i(a,b)\chi_j(b,a)$. A noncommuting pair has zero diagonal block. For $i=([g],\pi)$ and $a\in[g]$, put $c=s_a b s_a^{-1}$. The commuting-pair character is $\chi_i(a,b)=\theta_g(s_a,b)\theta_g(c,s_a)^{-1}\operatorname{tr}\pi(c)$, extended by zero off the orbit. The general theorem `FusionCenter.center_verlinde` uses unitarity of the normalized center matrix. Its specialization `TwistedDouble.fusionMultiplicity_label` computes $\dim\operatorname{Hom}(M_l,M_i\otimes M_j)=\sum_a S_{ia}S_{ja}\overline{S_{la}}/(d_a/|G|)$ for the actual induced modules.
 
-The separate identities for $R$ in the tensor cube of the algebra, the $T$ formula, the fusion subcategory and Lagrangian algebra classifications, the Tambara–Yamagami classification and the general $SU(2)_l$ construction remain open.
+For a dimension-one simple $L$ and a central object $Z$, if the half-braiding carries $i\otimes\mathrm{id}_L$ to $\mathrm{id}_L\otimes j$, then $\theta_Z i=j$. Applying this to $L=k_a$ identifies the categorical twist on the $a$-flux with $r_a$. In particular, `TwistedDouble.twistScalar_label` gives $T_{([g],\pi)}=\mathrm{tr}\,\pi(g)/\dim\pi$.
+
+The separate identities for $R$ in the tensor cube of the algebra, the fusion subcategory and Lagrangian algebra classifications, the Tambara–Yamagami classification and the general $SU(2)_l$ construction remain open.
 
 ## Sources
 

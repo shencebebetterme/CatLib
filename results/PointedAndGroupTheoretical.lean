@@ -5,6 +5,7 @@ public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
 public import CatLib.Models.GradedVec.Twist.DoubleAssociator
 public import CatLib.Models.GradedVec.Twist.DoubleVerlinde
+public import CatLib.Models.GradedVec.Twist.DoubleTMatrix
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -170,3 +171,10 @@ Verlinde's sum computes dim Hom(Mₗ, Mᵢ ⊗ Mⱼ) for the induced right modul
 #check CatLib.TwistedDouble.normalizedS_label
 #check CatLib.FusionCenter.center_verlinde
 #check CatLib.TwistedDouble.fusionMultiplicity_label
+
+/-! The categorical twist restricts to r_g on the g-flux.
+Thus T is diagonal with entry tr π(g) / dim π at ([g],π). -/
+#check CatLib.FusionCenter.twist_on_simple_component
+#check CatLib.TwistedGradedVec.twist_on_flux
+#check CatLib.TwistedDouble.labelT
+#check CatLib.TwistedDouble.twistScalar_label
