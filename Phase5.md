@@ -47,7 +47,9 @@ For a dimension-one simple $L$ and a central object $Z$, if the half-braiding ca
 
 The bijection `TwistedDouble.subcategoryClassification` classifies fusion subcategories of the representation category by triples $(K,H,B)$. On each nonzero flux $M p_a$ the membership test is $a\in K$ and $r_b=B(a,b)\,\mathrm{id}$ for every $b\in H$. The regular object built from twisted functions on the cosets of $H$ detects both support and scalar action. The Müger centralizer corresponds to $(H,K,(B^T)^{-1})$. Recovering the two support groups and using the double centralizer theorem proves exhaustiveness.
 
-The separate identities for $R$ in the tensor cube of the algebra, the Lagrangian algebra classification, the Tambara–Yamagami classification and the general $SU(2)_l$ construction remain open.
+The theorem `FullCenter.lagrangian` applies to any algebra $A$ in a fusion category $C$ for which $C_A$ is nonzero, semisimple and indecomposable. The central action on $C_A$ carries $Z(A)$ to the canonical algebra of the dual as an algebra. Conversely, restricting the action of a Lagrangian algebra $L$ to an indecomposable component of $C_{U(L)}$ yields an algebra map $L\to Z(A)$. It is invertible by simplicity of the regular module and equality of dimensions. For the double, `TwistedDouble.lagrangian_iff_subgroup` proves that an algebra is Lagrangian exactly when it is isomorphic to the transported full center of some $k_\psi[H]$.
+
+The converse to Morita invariance for the subgroup labels, the separate identities for $R$ in the tensor cube of the algebra, the Tambara–Yamagami classification and the general $SU(2)_l$ construction remain open.
 
 ## Sources
 

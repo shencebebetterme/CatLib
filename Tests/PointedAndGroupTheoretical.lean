@@ -265,6 +265,15 @@ example (P : DoubleTriple ω) (M : TwistedDouble.Rep h n) :
     (TwistedDouble.subcategoryClassification h n P).property M ↔
       P.objects h ((TwistedDouble.braidedCenterEquivalence h n).inverse.obj M) :=
   TwistedDouble.subcategoryClassification_iff h n P M
+
+example (H : Subgroup G) (ψ : H → H → kˣ) (hψ : IsSubgroupAlgebraCochain ω H ψ) :
+    IsLagrangianAlgebra k (TwistedDouble.subgroupLagrangian h n H ψ hψ).X :=
+  TwistedDouble.subgroupLagrangian_lagrangian h n H ψ hψ
+
+example (L : Mon (TwistedDouble.Rep h n)) (lag : IsLagrangianAlgebra k L.X) :
+    ∃ (H : Subgroup G) (ψ : H → H → kˣ) (hψ : IsSubgroupAlgebraCochain ω H ψ),
+      Nonempty (L ≅ TwistedDouble.subgroupLagrangian h n H ψ hψ) :=
+  (TwistedDouble.lagrangian_iff_subgroup h n L).mp lag
 end
 
 end Double
@@ -350,3 +359,8 @@ end ComplexDouble
 #print axioms DoubleTriple.centralizer_subcategory
 #print axioms TwistedDouble.subcategoryClassification
 #print axioms TwistedDouble.subcategoryClassification_iff
+#print axioms FullCenter.canonicalComparison_isMonHom
+#print axioms FullCenter.lagrangian
+#print axioms IsLagrangianAlgebra.isIso
+#print axioms TwistedGradedVec.exists_subgroupFullCenter
+#print axioms TwistedDouble.lagrangian_iff_subgroup

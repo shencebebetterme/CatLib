@@ -7,6 +7,7 @@ public import CatLib.Models.GradedVec.Twist.DoubleAssociator
 public import CatLib.Models.GradedVec.Twist.DoubleVerlinde
 public import CatLib.Models.GradedVec.Twist.DoubleTMatrix
 public import CatLib.Models.GradedVec.Twist.DoubleSubcategoryClassification
+public import CatLib.Models.GradedVec.Twist.DoubleLagrangian
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -190,3 +191,14 @@ through B(a,−). The centralizer is S(H,K,(Bᵀ)⁻¹). -/
 #check CatLib.DoubleTriple.centralizer_subcategory
 #check CatLib.TwistedDouble.subcategoryClassification
 #check CatLib.TwistedDouble.subcategoryClassification_iff
+
+/-! ## Lagrangian algebras
+
+For nonzero indecomposable semisimple C_A, the full center Z(A) is
+Lagrangian in Z(C). In the twisted double all such algebras arise from
+Z(k_ψ[H]), with dψ = (ω|H)⁻¹, up to algebra isomorphism. -/
+#check CatLib.FullCenter.lagrangian
+#check CatLib.IsLagrangianAlgebra.isIso
+#check CatLib.TwistedGradedVec.exists_subgroupFullCenter
+#check CatLib.TwistedDouble.subgroupLagrangian
+#check CatLib.TwistedDouble.lagrangian_iff_subgroup

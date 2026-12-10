@@ -26,57 +26,93 @@ def centralMapEquiv (Z : Center C) :
     {z : Z.1 ⟶ B // IsCentralMap B Z z} ≃ {z : Z.1 ⟶ A // IsCentralMap A Z z} :=
   familyEquiv.trans ((ModuleCentralFamily.pullEquiv F).trans familyEquiv.symm)
 
+section FullyFaithful
+variable (T : RightModules A ⥤ RightModules B) [T.LeftLinear C] [T.Full] [T.Faithful]
+
+/-- Restrict a central operation UZ → B along a fully faithful module
+functor T : C_A → C_B, obtaining a central map UZ → A. -/
+def pullMap (Z : Center C) (b : {z : Z.1 ⟶ B // IsCentralMap B Z z}) :
+    {z : Z.1 ⟶ A // IsCentralMap A Z z} :=
+  familyEquiv.symm (ModuleCentralFamily.pull T (familyEquiv b))
+
 /-- Two central maps correspond exactly when their operations intertwine
-with the lineator of `F` on every right module. -/
-theorem centralMapEquiv_eq_iff {Z : Center C} (b : {z : Z.1 ⟶ B // IsCentralMap B Z z})
-    (a : {z : Z.1 ⟶ A // IsCentralMap A Z z}) : centralMapEquiv F Z b = a ↔
-    ∀ m, μₗ F Z.1 m ≫ F.map (operationHom a.1 a.2 m) = operationHom b.1 b.2 (F.obj m) := by
-  change familyEquiv.symm ((ModuleCentralFamily.pullEquiv F) (familyEquiv b)) = a ↔ _
+with the lineator of `T` on every right module. -/
+theorem pullMap_eq_iff {Z : Center C} (b : {z : Z.1 ⟶ B // IsCentralMap B Z z})
+    (a : {z : Z.1 ⟶ A // IsCentralMap A Z z}) : pullMap T Z b = a ↔
+    ∀ m, μₗ T Z.1 m ≫ T.map (operationHom a.1 a.2 m) = operationHom b.1 b.2 (T.obj m) := by
+  change familyEquiv.symm ((ModuleCentralFamily.pull T) (familyEquiv b)) = a ↔ _
   rw [Equiv.symm_apply_eq]
   constructor
   · intro eq m
-    have w := ModuleCentralFamily.lineator_pull F (familyEquiv b) m
-    change μₗ F Z.1 m ≫ F.map (((ModuleCentralFamily.pullEquiv F) (familyEquiv b)).transformation.app m) = _ at w
+    have w := ModuleCentralFamily.lineator_pull T (familyEquiv b) m
+    change μₗ T Z.1 m ≫ T.map (((ModuleCentralFamily.pull T) (familyEquiv b)).transformation.app m) = _ at w
     rw [eq] at w
     exact w
   · intro w
     apply ModuleCentralFamily.ext
     intro m
-    apply F.map_injective
-    apply (cancel_epi (μₗ F Z.1 m)).mp
-    exact (ModuleCentralFamily.lineator_pull F (familyEquiv b) m).trans (w m).symm
+    apply T.map_injective
+    apply (cancel_epi (μₗ T Z.1 m)).mp
+    exact (ModuleCentralFamily.lineator_pull T (familyEquiv b) m).trans (w m).symm
+
+variable {Z : Center C}
+
+theorem pullMap_precomp {X : Center C} (f : X ⟶ Z) (b : {z : Z.1 ⟶ B // IsCentralMap B Z z}) :
+    pullMap T X ⟨f.f ≫ b.1, precomp f b.2⟩ =
+      ⟨f.f ≫ (pullMap T Z b).1, precomp f (pullMap T Z b).2⟩ := by
+  apply (pullMap_eq_iff ..).mpr
+  intro m
+  change μₗ T X.1 m ≫ T.map (operationHom _ (precomp f (pullMap T Z b).2) m) =
+    operationHom _ (precomp f b.2) _
+  rw [operationHom_precomp f _ (pullMap T Z b).2, operationHom_precomp f _ b.2,
+    Functor.map_comp, ← μₗ_naturality_left_assoc]
+  rw [(pullMap_eq_iff T b _).mp rfl m]
+
+theorem pullMap_unit :
+    pullMap T (𝟙_ (Center C)) ⟨η[B], unit_central⟩ = ⟨η[A], unit_central⟩ := by
+  apply (pullMap_eq_iff ..).mpr
+  intro m
+  rw [operationHom_unit, operationHom_unit]
+  exact (μₗ_unitality T m).symm
+
+theorem pullMap_product {X Y : Center C} (x : {z : X.1 ⟶ B // IsCentralMap B X z})
+    (y : {z : Y.1 ⟶ B // IsCentralMap B Y z}) :
+    pullMap T (X ⊗ Y) ⟨product x.1 y.1, product_central x.2 y.2⟩ =
+      ⟨product (pullMap T X x).1 (pullMap T Y y).1,
+        product_central (pullMap T X x).2 (pullMap T Y y).2⟩ := by
+  apply (pullMap_eq_iff ..).mpr
+  intro m
+  rw [operationHom_product _ _ (pullMap T X x).2 (pullMap T Y y).2,
+    operationHom_product _ _ x.2 y.2, Functor.map_comp, Functor.map_comp]
+  erw [μₗ_associativity_assoc T X.1 Y.1 m, ← μₗ_naturality_right_assoc, ← actionHomRight_comp_assoc,
+    (pullMap_eq_iff T y _).mp rfl m, (pullMap_eq_iff T x _).mp rfl m]
+
+end FullyFaithful
+
+/-- Two central maps correspond exactly when their operations intertwine
+with the lineator of `F` on every right module. -/
+theorem centralMapEquiv_eq_iff {Z : Center C} (b : {z : Z.1 ⟶ B // IsCentralMap B Z z})
+    (a : {z : Z.1 ⟶ A // IsCentralMap A Z z}) : centralMapEquiv F Z b = a ↔
+    ∀ m, μₗ F Z.1 m ≫ F.map (operationHom a.1 a.2 m) = operationHom b.1 b.2 (F.obj m) :=
+  pullMap_eq_iff F b a
 
 variable {Z : Center C}
 
 theorem centralMapEquiv_precomp {X : Center C} (f : X ⟶ Z) (b : {z : Z.1 ⟶ B // IsCentralMap B Z z}) :
     centralMapEquiv F X ⟨f.f ≫ b.1, precomp f b.2⟩ =
-      ⟨f.f ≫ (centralMapEquiv F Z b).1, precomp f (centralMapEquiv F Z b).2⟩ := by
-  apply (centralMapEquiv_eq_iff ..).mpr
-  intro m
-  change μₗ F X.1 m ≫ F.map (operationHom _ (precomp f (centralMapEquiv F Z b).2) m) =
-    operationHom _ (precomp f b.2) _
-  rw [operationHom_precomp f _ (centralMapEquiv F Z b).2, operationHom_precomp f _ b.2,
-    Functor.map_comp, ← μₗ_naturality_left_assoc]
-  rw [(centralMapEquiv_eq_iff F b _).mp rfl m]
+      ⟨f.f ≫ (centralMapEquiv F Z b).1, precomp f (centralMapEquiv F Z b).2⟩ :=
+  pullMap_precomp F f b
 
 theorem centralMapEquiv_unit :
-    centralMapEquiv F (𝟙_ (Center C)) ⟨η[B], unit_central⟩ = ⟨η[A], unit_central⟩ := by
-  apply (centralMapEquiv_eq_iff ..).mpr
-  intro m
-  rw [operationHom_unit, operationHom_unit]
-  exact (μₗ_unitality F m).symm
+    centralMapEquiv F (𝟙_ (Center C)) ⟨η[B], unit_central⟩ = ⟨η[A], unit_central⟩ :=
+  pullMap_unit F
 
 theorem centralMapEquiv_product {X Y : Center C} (x : {z : X.1 ⟶ B // IsCentralMap B X z})
     (y : {z : Y.1 ⟶ B // IsCentralMap B Y z}) :
     centralMapEquiv F (X ⊗ Y) ⟨product x.1 y.1, product_central x.2 y.2⟩ =
       ⟨product (centralMapEquiv F X x).1 (centralMapEquiv F Y y).1,
-        product_central (centralMapEquiv F X x).2 (centralMapEquiv F Y y).2⟩ := by
-  apply (centralMapEquiv_eq_iff ..).mpr
-  intro m
-  rw [operationHom_product _ _ (centralMapEquiv F X x).2 (centralMapEquiv F Y y).2,
-    operationHom_product _ _ x.2 y.2, Functor.map_comp, Functor.map_comp]
-  erw [μₗ_associativity_assoc F X.1 Y.1 m, ← μₗ_naturality_right_assoc, ← actionHomRight_comp_assoc,
-    (centralMapEquiv_eq_iff F y _).mp rfl m, (centralMapEquiv_eq_iff F x _).mp rfl m]
+        product_central (centralMapEquiv F X x).2 (centralMapEquiv F Y y).2⟩ :=
+  pullMap_product F x y
 
 variable (P : FullCenter A) (Q : FullCenter B)
 
