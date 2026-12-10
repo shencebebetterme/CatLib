@@ -96,7 +96,7 @@ private lemma sum_cos_ico_odd {m : ℕ} (hm : 0 < m) {r : ℤ} (hr : Odd r) :
     · rw [Finset.mem_Ico] at ht
       exact ⟨m - t, Finset.mem_Ico.mpr ⟨by omega, by omega⟩, by omega⟩
   linarith
-/-- Discrete sine orthogonality for the $\mathfrak{sl}_2$ Kac--Peterson $S$-matrix. -/
+/-- Discrete sine orthogonality for the Kac–Peterson `S`-matrix of `sl₂`. -/
 theorem sineMatrix_orthog (k : ℕ) (a b : Weight k) :
     ∑ l : Weight k, sineMatrix k a l * sineMatrix k b l = if a = b then 1 else 0 := by
   set m : ℕ := k + 2 with hm_def
@@ -165,8 +165,8 @@ theorem sineMatrix_orthog (k : ℕ) (a b : Weight k) :
     have hab : a ≠ b := fun h ↦ hpar (by subst h; simp [hr₁])
     rw [ite_eq_right_iff.mpr fun h ↦ absurd h hab,
       sum_cos_ico_odd hm_pos hodd1, sum_cos_ico_odd hm_pos hodd2]; ring
-/-- Total global dimension $\sum_{j=0}^k d_j^2 = (k + 2) / (2 \sin^2(\pi / (k + 2)))$ for
-$\mathfrak{sl}_2$ at level $k$. -/
+/-- The global dimension of `sl₂` at level `k` is
+`∑ j : Weight k, d(j)² = (k + 2) / (2 sin²(π / (k + 2)))`. -/
 theorem sum_qdim_sq (k : ℕ) :
     ∑ j : Weight k, qdim k j ^ 2 =
       ((k : ℝ) + 2) / (2 * Real.sin (Real.pi / ((k : ℝ) + 2)) ^ 2) := by
@@ -183,8 +183,8 @@ theorem sum_qdim_sq (k : ℕ) :
   simp only [Fin.val_zero, Nat.cast_zero, zero_add, mul_one]
   have hm : (0 : ℝ) < (k : ℝ) + 2 := by positivity
   rw [mul_pow, Real.sq_sqrt (by positivity)]; field_simp [hm.ne']
-/-- Reflection symmetry $S^{\mathrm{KP}}_{k - j, \ell} = (-1)^\ell S^{\mathrm{KP}}_{j, \ell}$
-for $\mathfrak{sl}_2$. -/
+/-- The Kac–Peterson matrix of `sl₂` satisfies
+`Sᴷᴾ(k − j, ℓ) = (−1)^ℓ · Sᴷᴾ(j, ℓ)`. -/
 theorem sineMatrix_reflect (k : ℕ) (j l : Weight k) :
     sineMatrix k j.rev l = (-1 : ℝ) ^ l.1 * sineMatrix k j l := by
   simp only [sineMatrix_def, Fin.val_rev]
@@ -194,8 +194,7 @@ theorem sineMatrix_reflect (k : ℕ) (j l : Weight k) :
       ((l.1 : ℝ) + 1) * Real.pi -
         Real.pi * ((j.1 : ℝ) + 1) * ((l.1 : ℝ) + 1) / ((k : ℝ) + 2) := by field_simp [hm]; ring
   rw [harg, sin_nat_succ_mul_pi_sub]; ring
-/-- Reflection symmetry $S_{k - j, \ell} = (-1)^\ell S_{j, \ell}$ for the normalized
-$\mathfrak{sl}_2$ $S$-matrix. -/
+/-- The normalized `S`-matrix of `sl₂` satisfies `S(k − j, ℓ) = (−1)^ℓ · S(j, ℓ)`. -/
 theorem sMatrix_reflect (k : ℕ) (j l : Weight k) :
     sMatrix k j.rev l = (-1 : ℝ) ^ l.1 * sMatrix k j l := by
   simp only [sMatrix_def, sineMatrix_reflect]; ring

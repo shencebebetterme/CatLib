@@ -47,8 +47,8 @@ theorem simpleMultiplicity_of_split (split : IsSplit k C) (m n : M) (s : SimpleC
 
 attribute [local instance] FiniteAbelianCategory.finite_simples
 
-/-- The candidate internal Hom $B = \bigoplus_{S\in\mathrm{Irr}(C)} S^{\oplus r(S)}$
-contains `simpleMultiplicity k m n S` copies of the representative of each simple class `S`. -/
+/-- The candidate internal Hom `B = ⨁ (s : Irr(C)) (i : Fin (r s)), s.rep` contains
+`r s = simpleMultiplicity k m n s` copies of each simple representative `s.rep`. -/
 abbrev fusionObject [FiniteAbelianCategory k C] (m n : M) : C :=
   SimpleClass.biproduct (simpleMultiplicity (C := C) k m n)
 
@@ -66,8 +66,8 @@ theorem simpleMultiplicity_mul_end_finrank (m n : M) (s : SimpleClass C) :
   rw [← (actingHomLinearEquiv k h s.rep).finrank_eq]
   exact (IsMultifusionCategory.semisimple (k := k) H).end_finrank_dvd k s
 
-/-- A proposed sum $\bigoplus_S S^{\oplus\mu(S)}$ represents `[m,n]` whenever
-`μ(S) · dimₖ End_C(S) = dimₖ Hom_M(S ⊙ₗ m,n)` for every simple representative `S`. -/
+/-- The sum `⨁ (s : Irr(C)) (i : Fin (μ s)), s.rep` represents `[m,n]` whenever
+`μ s · dimₖ End_C(S) = dimₖ Hom_M(S ⊙ₗ m, n)` for each representative `S = s.rep`. -/
 def ofSimpleMultiplicities (m n : M) (μ : SimpleClass C → ℕ)
     (dim : ∀ s, μ s * Module.finrank k (s.rep ⟶ s.rep) = Module.finrank k (s.rep ⊙ₗ m ⟶ n)) :
     ModuleInternalHom C m n (SimpleClass.biproduct μ) := by
@@ -84,14 +84,13 @@ def fusionWitness (m n : M) : ModuleInternalHom C m n (fusionObject (C := C) k m
   ofSimpleMultiplicities k m n (simpleMultiplicity k m n) (simpleMultiplicity_mul_end_finrank k m n)
 
 /-- If `H` represents `[m,n]`, uniqueness of representing objects gives
-$H \cong \bigoplus_S S^{\oplus r(S)}$, where `r(S)` is the computed simple multiplicity. -/
+`H ≅ ⨁ (s : Irr(C)) (i : Fin (r s)), s.rep`, where `r s` is the computed multiplicity. -/
 def isoFusionObject {m n : M} {H : C} (h : ModuleInternalHom C m n H) :
     H ≅ fusionObject (C := C) k m n := h.uniqueUpToIso (fusionWitness k m n)
 
-/-- In a split multifusion category,
-$[m,n] \cong \bigoplus_{S\in\mathrm{Irr}(C)} S^{\oplus\dim_k\mathrm{Hom}_M(S\,\triangleright\,m,n)}$,
-where $S\triangleright m$ is the action of `S` on `m`. Over an algebraically closed field
-use `split_of_isAlgClosed` to supply the split hypothesis. -/
+/-- In a split multifusion category, `[m,n] ≅ ⨁ (s : Irr(C)) (i : Fin (r s)), s.rep`
+with `r s = dimₖ Hom_M(s.rep ⊙ₗ m, n)`. Here `⊙ₗ` denotes the module action.
+Over an algebraically closed field, `split_of_isAlgClosed` supplies the split hypothesis. -/
 def fusionWitnessOfSplit (split : IsSplit k C) (m n : M) :
     ModuleInternalHom C m n (SimpleClass.biproduct fun s : SimpleClass C =>
       Module.finrank k (s.rep ⊙ₗ m ⟶ n)) := by

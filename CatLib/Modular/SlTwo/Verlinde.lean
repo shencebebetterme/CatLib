@@ -165,7 +165,8 @@ theorem sMatrix_orthog_real (k : ℕ) (i j : Weight k) :
         rw [sum_qdim_sq_eq_inv]
         split_ifs <;> ring
 
-/-- Row Hermitian orthogonality of the normalized level-$k$ affine $\mathfrak{sl}_2$ $S$-matrix. -/
+/-- The rows of the normalized `S`-matrix of affine `sl₂` at level `k` are
+Hermitian orthogonal, with squared norm `∑ m : Weight k, d(m)²`. -/
 theorem sMatrix_orthog (k : ℕ) (i j : Weight k) :
     ∑ l : Weight k, (sMatrix k i l : ℂ) * star (sMatrix k j l : ℂ) =
       if i = j then ((∑ m : Weight k, qdim k m ^ 2 : ℝ) : ℂ) else 0 := by
@@ -173,8 +174,8 @@ theorem sMatrix_orthog (k : ℕ) (i j : Weight k) :
   simpa only [Complex.ofReal_sum, Complex.ofReal_mul, Complex.star_def, Complex.conj_ofReal,
     apply_ite Complex.ofReal, Complex.ofReal_zero] using h
 
-/-- Verlinde formula expressing `fusion k` from the level-$k$ affine $\mathfrak{sl}_2$
-$S$-matrix and quantum dimensions. -/
+/-- The Verlinde formula computes `fusion k a b c` from the normalized `S`-matrix
+and the quantum dimensions `d(x)` of affine `sl₂` at level `k`. -/
 theorem verlinde (k : ℕ) (a b c : Weight k) :
     (fusion k a b c : ℂ) =
       ((∑ m : Weight k, qdim k m ^ 2 : ℝ) : ℂ)⁻¹ *
@@ -220,8 +221,8 @@ theorem verlinde (k : ℕ) (a b c : Weight k) :
   simpa only [Complex.ofReal_natCast, Complex.ofReal_mul, Complex.ofReal_inv, Complex.ofReal_sum,
     Complex.ofReal_div, Complex.star_def, Complex.conj_ofReal] using hC
 
-/-- Ribbon balancing equation for the level-$k$ affine $\mathfrak{sl}_2$ $S$-matrix, Casimir
-twists, and fusion coefficients. -/
+/-- Ribbon balancing for affine `sl₂` at level `k` relates the normalized `S`-matrix,
+Casimir twists and fusion coefficients by `θ(i)θ(j)S(i, j) = ∑ m, N(i, j, m)θ(m)d(m)`. -/
 theorem balancing (k : ℕ) (i j : Weight k) :
     (sMatrix k i j : ℂ) =
       (twist k i)⁻¹ * (twist k j)⁻¹ *

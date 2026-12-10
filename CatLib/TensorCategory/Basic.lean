@@ -71,8 +71,8 @@ endomorphisms. Semisimplicity is an additional condition. -/
 @[class] structure FiniteTensorCategory (k : Type w) [Field k] (C : Type u) [Category.{v} C]
     extends FiniteMultitensorCategory k C, TensorCategory k C
 
-/-- A multifusion category is a finite multitensor category in which every object decomposes
-as $X \cong \bigoplus_{i=1}^{n} S_i$ with each $S_i$ simple (EGNO §4.1.1). -/
+/-- A multifusion category is a finite multitensor category in which every object
+admits a decomposition `X ≅ ⨁ i : Fin n, S i` with each `S i` simple (EGNO §4.1.1). -/
 @[class] structure MultifusionCategory (k : Type w) [Field k] (C : Type u) [Category.{v} C]
     extends FiniteMultitensorCategory k C where
   /-- Every object is a finite direct sum of simples for this abelian structure. -/
