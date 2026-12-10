@@ -2,8 +2,7 @@ module
 
 public import CatLib.TensorCategory.Condensation.SequentialTensor
 public import CatLib.FusionCategory.EtaleExtensions
-public import CatLib.FusionCategory.Dimension.ComplementaryRetracts
-public import CatLib.TensorCategory.Exactness.ProjectiveTensorPairing
+public import CatLib.FusionCategory.Dimension.Epimorphism
 
 /-! # Braided tensor equivalence for successive condensations
 
@@ -18,27 +17,6 @@ namespace CatLib
 open CategoryTheory MonoidalCategory Limits Functor.LaxMonoidal
 set_option backward.isDefEq.respectTransparency false
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
-
-/-- An epimorphism in a fusion category with equal FP dimensions at its
-endpoints is invertible, since its kernel has FP dimension zero. -/
-theorem isIso_of_epi_of_fusionFPDim {X Y : C} (f : X ⟶ Y) [Epi f]
-    (h : fusionFPDim k X = fusionFPDim k Y) : IsIso f := by
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
-  let := Fintype.ofFinite (SimpleClass C)
-  let S := ShortComplex.kernelSequence f
-  have ex : S.ShortExact := ShortComplex.ShortExact.mk' (ShortComplex.kernelSequence_exact f)
-    (inferInstanceAs (Mono (kernel.ι f))) (inferInstanceAs (Epi f))
-  let : Projective S.X₃ := projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) _
-  let s := ex.splittingOfProjective
-  let b : BinaryBicone S.X₁ S.X₃ := ⟨S.X₂,s.r,S.g,S.f,s.s,s.f_r,S.zero,s.s_r,s.s_g⟩
-  have eq := fusionFPDim_bicone k b s.id
-  change fusionFPDim k X = fusionFPDim k (kernel f) + fusionFPDim k Y at eq
-  have z : IsZero (kernel f) := by
-    by_contra n
-    have pos := fusionFPDim_pos_of_nonzero k (kernel f) n
-    linarith
-  let := Preadditive.mono_of_isZero_kernel f z
-  exact isIso_of_mono_of_epi f
 
 namespace LocalModules
 namespace Sequential

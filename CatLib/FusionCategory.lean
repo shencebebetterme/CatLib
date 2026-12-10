@@ -23,6 +23,7 @@ public import CatLib.FusionCategory.Dimension.FrobeniusPerron
 public import CatLib.FusionCategory.Dimension.ModuleCategory
 public import CatLib.FusionCategory.DualUnit
 public import CatLib.FusionCategory.DoubleDual
+public import CatLib.FusionCategory.Center.DominantMorita
 public import CatLib.FusionCategory.Center.Morita
 public import CatLib.FusionCategory.Center.LagrangianTransport
 public import CatLib.FusionCategory.FiniteDual

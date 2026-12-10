@@ -166,7 +166,14 @@ linear, strong monoidal and braided.
    tensor products, for either choice of crossing, by preservation of the
    balancing coequalizer.
    [Braided change of base](CatLib/TensorCategory/Condensation/BraidedBaseChange.lean).
-   Recovering a Morita witness from an arbitrary braided equivalence remains open.
+   For a nonzero indecomposable finite semisimple module category `M`,
+   double duality and the center square formula give `FPdim(C*_M) = FPdim(C)`.
+   Given a dominant tensor comparison `B^rev → C*_M`, equality of the
+   center dimensions makes the comparison a tensor equivalence. Constructing
+   such a comparison and module category from an arbitrary braided center
+   equivalence remains open.
+   [Recognition by dominance](CatLib/FusionCategory/Center/DominantMorita.lean),
+   [dominant tensor functors](CatLib/FusionCategory/Dimension/Dominant.lean).
    [Canonical Lagrangian algebra](CatLib/FusionCategory/Center/CanonicalLagrangian.lean),
    [transport across centers](CatLib/FusionCategory/Center/LagrangianTransport.lean),
    [separability criterion](CatLib/FusionCategory/FrobeniusSeparability.lean),

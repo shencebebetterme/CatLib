@@ -411,3 +411,30 @@ end SemisimpleDual
 
 #print axioms CatLib.DualModuleCategory.multifusion
 #print axioms CatLib.DualModuleCategory.fusion
+
+
+section Dominant
+universe v u w
+open CategoryTheory.MonoidalOpposite
+variable {k : Type*} [Field k] [IsAlgClosed k] {V : Type u} [Category.{v} V] [FusionCategory k V]
+  {B : Type*} [Category* B] [FusionCategory k B]
+
+example (F : V ⥤ B) [F.Monoidal] [F.Additive] [F.Linear k] (dom : IsDominant F)
+    (h : fusionGlobalFPDim (C := V) k = fusionGlobalFPDim (C := B) k) : F.IsEquivalence :=
+  (isEquivalence_iff_globalFPDim_of_dominant k F dom).mpr h
+
+variable [CharZero k] {N : Type w} [Category.{v} N] [Abelian N] [Linear k N]
+  [MonoidalLeftAction V N] [LinearModuleCategory V N k] [FiniteAbelianCategory k N]
+  [Nonempty (SimpleClass N)] (ss : ∀ n : N, IsFiniteSemisimple n)
+  (irr : IsIndecomposableSemisimpleAction (C := V) (M := N))
+
+include ss irr in
+example (E : LinearBraidedEquivalence k (Center B) (Center V))
+    (F : Bᴹᵒᵖ ⥤ DualModuleCategory V N k) [F.Monoidal] [F.Additive] [F.Linear k] (dom : IsDominant F) :
+    AreCategoricallyMoritaEquivalent.{w,v} k V B :=
+  morita_of_centerEquivalence_of_dominant k ss irr E.equiv F dom
+end Dominant
+
+#print axioms CatLib.DualModuleCategory.globalFPDim
+#print axioms CatLib.isEquivalence_iff_globalFPDim_of_dominant
+#print axioms CatLib.morita_of_centerEquivalence_of_dominant

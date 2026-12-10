@@ -3,6 +3,7 @@ module
 public import CatLib.FusionCategory.RegularDual
 public import CatLib.FusionCategory.DoubleDual
 public import CatLib.FusionCategory.Center.Morita
+public import CatLib.FusionCategory.Center.DominantMorita
 public import CatLib.FusionCategory.Center.LagrangianTransport
 public import CatLib.FusionCategory.FiniteDual
 public import CatLib.FusionCategory.SemisimpleDual
@@ -210,3 +211,12 @@ isomorphism and its product is composition. -/
 #check BraidedAutEquivClass
 #check BraidedAutEquivClass.of_eq_iff
 #check BraidedAutEquivClass.of_mul
+
+
+/-! For a nonzero indecomposable finite semisimple module category,
+`FPdim(Fun_C(M,M)) = FPdim(C)`. With tensor equivalent centers, a dominant
+comparison `B^rev → Fun_C(M,M)` therefore gives a Morita witness. -/
+
+#check DualModuleCategory.globalFPDim
+#check isEquivalence_iff_globalFPDim_of_dominant
+#check morita_of_centerEquivalence_of_dominant
