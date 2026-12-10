@@ -3,7 +3,7 @@ module
 public import CatLib.FusionCategory.Pointed.Classification
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
-public import CatLib.Models.GradedVec.Twist.DoubleRepresentation
+public import CatLib.Models.GradedVec.Twist.DoubleCenterEquivalence
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -116,3 +116,12 @@ public import CatLib.Models.GradedVec.TwistedFusion
 -- Its half-braiding in Vec_G^ω sends v_g ⊗ w_x to w_x ⊗ v_g E(g,x).
 #check CatLib.TwistedDouble.fluxTransport
 #check CatLib.TwistedDouble.representationCenter
+
+/-! For a fixed graded space V, evaluation on lines identifies half-braidings
+with θ-projective conjugation actions. For finite G, the action on ∏_a V_a
+sends E(a,x) to the transport from a to x⁻¹ax. -/
+#check CatLib.TwistedGradedVec.halfBraidingEquivAction
+#check CatLib.GradedVec.ConjugationAction.totalRepresentation_basis
+#check CatLib.TwistedDouble.centerFunctor
+#check CatLib.TwistedDouble.recoveryIso
+#check CatLib.TwistedDouble.centerEquivalence

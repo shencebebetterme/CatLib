@@ -98,7 +98,8 @@ theorem crossing_natural {Y Z : Discrete G ⥤ ModuleCat.{u} k} (f : Y ⟶ Z) :
   simp only [NatTrans.comp_app,ModuleCat.comp_apply,whiskerLeft_pureTensor,
     r.crossing_pure _ (target_eq a x),whiskerRight_pureTensor]
 
-private theorem flatten_degree (Y Z V : Discrete G ⥤ ModuleCat.{u} k)
+/-- Replacing the intermediate label of a triple pure tensor by the product of its two degrees. -/
+theorem flatten_degree (Y Z V : Discrete G ⥤ ModuleCat.{u} k)
     {x y c bc g : G} (p : y*c = bc) (q : x*bc = g)
     (w : Y.obj ⟨x⟩) (z : Z.obj ⟨y⟩) (v : V.obj ⟨c⟩) :
     pureTensor Y (Z ⊗ V) q w (pureTensor Z V p z v) =

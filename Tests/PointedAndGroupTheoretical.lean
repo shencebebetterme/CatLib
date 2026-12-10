@@ -203,6 +203,29 @@ noncomputable example {V : Type u} [AddCommGroup V] [Module k V] [FiniteDimensio
 noncomputable example {V : Type u} [AddCommGroup V] [Module k V] (ρ : TwistedDouble.RightRepresentation h n V)
     (a x : G) : TwistedDouble.flux ρ a ≃ₗ[k] TwistedDouble.flux ρ (rightConjugation x a) :=
   TwistedDouble.fluxTransport ρ x (GradedVec.ConjugationAction.target_eq a x)
+
+example : (TwistedDouble.centerFunctor (h := h) (n := n)).Faithful := inferInstance
+
+example : (TwistedDouble.centerFunctor (h := h) (n := n)).EssSurj := inferInstance
+
+example : (TwistedDouble.centerFunctor (h := h) (n := n)).Full := inferInstance
+
+noncomputable example :
+    TwistedDouble.RightModules h n ≌ Center (TwistedGradedVec ω h) :=
+  TwistedDouble.centerEquivalence
+
+noncomputable example (Z : Center (TwistedGradedVec ω h)) :
+    (TwistedDouble.centerFunctor (h := h) (n := n)).obj (TwistedDouble.recoveredModule n Z) ≅ Z :=
+  TwistedDouble.recoveryIso n Z
+
+noncomputable example (Z : Center (TwistedGradedVec ω h)) :
+    TwistedDouble.RightRepresentation h n (∀ a : G, Z.1.obj.obj ⟨a⟩) :=
+  (TwistedGradedVec.conjugationAction Z).totalRepresentation h n
+
+example (V : TwistedGradedVec ω h) (β : HalfBraiding V) :
+    (TwistedGradedVec.halfBraidingEquivAction V).symm
+      ((TwistedGradedVec.halfBraidingEquivAction V) β) = β :=
+  Equiv.symm_apply_apply _ _
 end Double
 
 #print axioms TwistedDouble.basis_mul
@@ -221,3 +244,8 @@ end Double
 #print axioms TwistedDouble.isQuasiHopf
 #print axioms TwistedDouble.rMatrix_intertwines
 #print axioms TwistedDouble.representationCenter
+#print axioms TwistedGradedVec.halfBraidingEquivAction
+#print axioms GradedVec.ConjugationAction.totalRepresentation_basis
+#print axioms TwistedDouble.centerFunctor_faithful
+#print axioms TwistedDouble.recoveryIso
+#print axioms TwistedDouble.centerEquivalence
