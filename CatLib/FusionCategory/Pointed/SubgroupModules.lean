@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.ModuleIndecomposable
 public import CatLib.FusionCategory.Pointed.ModuleCosets
 public import CatLib.Models.GradedVec.Twist.SubgroupRegular
 
@@ -62,7 +63,7 @@ include reg in
 /-- If A_A is simple then every A-module is a finite direct sum of the free
 lines k_g ⊗ A. Each simple is projective by free induction. -/
 theorem semisimple_of_simple_regular (Y : RightModules A) : IsFiniteSemisimple Y := by
-  apply semisimple_of_split_sequences _ (FusionCenter.finiteLength_of_faithful_exact k (rightModuleMonad A).forget Y)
+  apply semisimple_of_split_sequences _ (HasFiniteLength.of_faithful_exact k (rightModuleMonad A).forget Y)
   intro S hs h
   let := h
   obtain ⟨g, ⟨e⟩⟩ := exists_freeLine_iso ω hω A S.X₃
@@ -72,21 +73,9 @@ theorem semisimple_of_simple_regular (Y : RightModules A) : IsFiniteSemisimple Y
   exact ⟨hs.splittingOfProjective⟩
 
 include reg in
-/-- The simples form one G-orbit since each is a translate of A_A. -/
-theorem indecomposable_of_simple_regular : IsIndecomposableSemisimpleAction (C := T) (M := RightModules A) := by
-  let := simpleAction ω hω (RightModules A)
-  let i := SimpleClass.of R
-  have reach (j : SimpleClass (RightModules A)) : ∃ g : G, g • i = j := by
-    obtain ⟨g, ⟨e⟩⟩ := exists_freeLine_iso ω hω A j.rep
-    let q := simpleActionRep ω hω (RightModules A) g i ≪≫
-      (actionLeft (RightModules A) (L g)).mapIso (SimpleClass.repOfIso R) ≪≫ e
-    exact ⟨g, by simpa using SimpleClass.of_eq_iff.mpr ⟨q⟩⟩
-  apply (indecomposable_iff_pretransitive ω hω (RightModules A) (semisimple_of_simple_regular ω hω A)).mpr
-  constructor
-  intro a b
-  obtain ⟨g, rfl⟩ := reach a
-  obtain ⟨h, rfl⟩ := reach b
-  exact ⟨h*g⁻¹, by simp [mul_smul]⟩
+/-- The simple regular module generates `C_A` under the action of graded objects. -/
+theorem indecomposable_of_simple_regular : IsIndecomposableSemisimpleAction (C := T) (M := RightModules A) :=
+  RightModules.indecomposable_of_simple_regular A (semisimple_of_simple_regular ω hω A) reg
 
 end CatLib.TwistedGradedVec
 

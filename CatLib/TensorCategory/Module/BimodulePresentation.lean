@@ -101,14 +101,12 @@ variable (k : Type*) [Field k] {M : Type*} [Category* M] [Abelian M] [Linear k M
   [FiniteAbelianCategory k M] (T : Monad M) [(T : M ⥤ M).Additive] [(T : M ⥤ M).Linear k]
   [PreservesFiniteColimits (T : M ⥤ M)]
 
-/-- The free algebra on a separator is a separator. In a semisimple algebra
-category this gives finitely many simple classes, hence finite abelianness. -/
+set_option linter.unusedVariables false in
+/-- For a semisimple algebra category T.Algebra the general finiteness
+criterion applies, with projective separator T.free.obj G. -/
 theorem finiteAbelian_of_semisimple (ss : ∀ P : T.Algebra, IsFiniteSemisimple P) :
     FiniteAbelianCategory k T.Algebra := by
-  let := locallyFinite k T
-  obtain ⟨G, _, gen⟩ := FiniteAbelianCategory.exists_projective_separator (C := M) k
-  have := (ss (T.free.obj G)).finite_simples_of_separator (gen.leftAdjoint_obj T.adj)
-  exact FiniteAbelianCategory.ofSemisimple k _ ss
+  exact finiteAbelian k T
 end MonadAlgebras
 
 namespace LeftActionModules

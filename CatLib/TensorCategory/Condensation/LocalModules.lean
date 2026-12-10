@@ -1,5 +1,6 @@
 module
 
+public import CatLib.TensorCategory.Braided.Twist
 public import CatLib.TensorCategory.Condensation.ModuleTensor
 
 /-! # Local (dyslectic) right modules

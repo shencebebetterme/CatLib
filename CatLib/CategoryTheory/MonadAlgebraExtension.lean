@@ -1,6 +1,7 @@
 module
 
 public import CatLib.CategoryTheory.Abelian.MonadAlgebras
+public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 public import Mathlib.CategoryTheory.Monad.Coequalizer
 

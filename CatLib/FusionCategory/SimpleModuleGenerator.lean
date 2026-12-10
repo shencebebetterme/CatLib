@@ -1,5 +1,6 @@
 module
 
+public import CatLib.TensorCategory.Module.Reconstruction
 public import CatLib.FusionCategory.ModuleSupport
 
 /-! # Reconstruction from one simple module object

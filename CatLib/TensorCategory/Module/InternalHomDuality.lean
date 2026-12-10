@@ -1,7 +1,7 @@
 module
 
 public import CatLib.TensorCategory.Module.ActionDualAdjunction
-public import CatLib.TensorCategory.Module.ModuleBraided
+public import CatLib.TensorCategory.Module.Basic
 
 /-! # Internal Homs and duality for monoidal actions (§7.9) -/
 

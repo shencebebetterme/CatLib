@@ -4,7 +4,7 @@ public import CatLib.CategoryTheory.Abelian.MonadAlgebras
 public import CatLib.CategoryTheory.Monoidal.Duality.TensorAdjoints
 public import CatLib.TensorCategory.Module.SeparableAlgebra
 public import CatLib.TensorCategory.Exactness.ProjectiveTensorPairing
-public import CatLib.FusionCategory.Center.FiniteLength
+public import CatLib.CategoryTheory.Abelian.FiniteLength
 
 /-! # Semisimplicity over a separable algebra
 
@@ -39,7 +39,7 @@ theorem MonadSeparation.semisimple (k : Type*) [Field k] [Linear k C] [FiniteAbe
     exact (s.freeRetract Q).projective
   exact semisimple_of_split_sequences (fun S hs _ => by
     let := proj S.X₃
-    exact ⟨hs.splittingOfProjective⟩) (FusionCenter.finiteLength_of_faithful_exact k T.forget R)
+    exact ⟨hs.splittingOfProjective⟩) (HasFiniteLength.of_faithful_exact k T.forget R)
 
 namespace RightModules
 variable [MonoidalCategory C] [MonoidalPreadditive C] (A : C) [MonObj A]

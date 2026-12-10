@@ -1,9 +1,9 @@
 module
 
 public import CatLib.FusionCategory.ModuleSupport
-public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.CategoryTheory.Semisimple.SupportedObjects
 public import CatLib.CategoryTheory.Abelian.DeligneSemisimple
+public import CatLib.TensorCategory.Exactness.ProjectiveTensorPairing
 public import CatLib.TensorCategory.Module.FullSubcategoryAction
 
 /-! # Indecomposable components of a semisimple module category

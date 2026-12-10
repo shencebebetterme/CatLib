@@ -1,6 +1,6 @@
 module
 
-public import CatLib.TensorCategory.Condensation.FiniteModules
+public import CatLib.TensorCategory.Module.FiniteModules
 public import CatLib.TensorCategory.Module.RightModuleTransport
 public import CatLib.TensorCategory.Module.ExactActionProjectives
 public import CatLib.CategoryTheory.Monoidal.Duality.TensorAdjoints

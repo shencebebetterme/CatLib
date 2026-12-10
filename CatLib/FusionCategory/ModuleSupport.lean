@@ -2,7 +2,7 @@ module
 
 public import CatLib.CategoryTheory.Semisimple.SimpleTransformations
 public import CatLib.FusionCategory.DualUnit
-public import CatLib.TensorCategory.Module.ActionDualAdjunction
+public import CatLib.TensorCategory.Module.SimpleSupport
 
 /-! # Stable simple classes of a semisimple module category
 
@@ -21,56 +21,7 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 variable {C M : Type*} [Category* C] [Category* M] [MonoidalCategory C] [Abelian M]
   [MonoidalLeftAction C M] (S : Set (SimpleClass M))
 
-/-- A set of simple classes is stable if every simple summand of `X · s`
-belongs to it whenever `s` does. -/
-def IsStableSimpleSupport : Prop :=
-  ∀ i ∈ S, ∀ (X : C) (n : ℕ) (v : Fin n → SimpleClass M),
-    Nonempty (X ⊙ₗ i.rep ≅ ⨁ fun j => (v j).rep) → ∀ j, v j ∈ S
-
 variable (ss : ∀ m : M, IsFiniteSemisimple m)
-
-namespace IsStableSimpleSupport
-variable {S} (h : IsStableSimpleSupport (C := C) S)
-include h ss
-
-/-- A nonzero `t → X · s` detects membership of `t` in every stable
-set containing `s`. -/
-theorem of_nonzero {i j : SimpleClass M} (hi : i ∈ S) (X : C) (f : j.rep ⟶ X ⊙ₗ i.rep)
-    (nz : f ≠ 0) : j ∈ S := by
-  obtain ⟨n, v, ⟨e⟩⟩ := (ss (X ⊙ₗ i.rep)).exists_rep_decomposition
-  by_contra hj
-  apply nz
-  apply (cancel_mono e.hom).mp
-  apply biproduct.hom_ext
-  intro t
-  rw [zero_comp, zero_comp]
-  by_contra ne
-  let := isIso_of_hom_simple ne
-  have eq : j = v t := by
-    simpa using SimpleClass.of_eq_iff.mpr ⟨asIso ((f ≫ e.hom) ≫ biproduct.π _ t)⟩
-  exact hj (eq ▸ h i hi X n v ⟨e⟩ t)
-
-variable [RightRigidCategory C] [∀ X : C, (actionLeft M X).Additive]
-
-/-- Rigidity identifies the support on both ends of a nonzero
-`t → X · s`, via its mate `Xᘁ · t → s`. -/
-theorem mem_iff_of_nonzero {i j : SimpleClass M} (X : C) (f : j.rep ⟶ X ⊙ₗ i.rep)
-    (nz : f ≠ 0) : i ∈ S ↔ j ∈ S := by
-  refine ⟨fun hi => h.of_nonzero ss hi X f nz, fun hj => ?_⟩
-  let a := actionDualAdjunction M X (Xᘁ)
-  let g := (a.homEquiv j.rep i.rep).symm f
-  have ng : g ≠ 0 := by
-    intro z
-    apply nz
-    rw [← (a.homEquiv j.rep i.rep).apply_symm_apply f]
-    change a.homEquiv j.rep i.rep g = _
-    rw [z, Adjunction.homEquiv_unit, Functor.map_zero, comp_zero]
-  let := epi_of_nonzero_to_simple ng
-  let := (ss ((Xᘁ : C) ⊙ₗ j.rep)).isSplitEpi g
-  exact h.of_nonzero ss hj (Xᘁ) (section_ g) (fun z => id_nonzero i.rep
-    ((IsSplitEpi.id g).symm.trans (by rw [z, zero_comp])))
-
-end IsStableSimpleSupport
 
 /-- The natural projection is the identity on simple summands in `S` and
 zero on the others. Its definition uses only semisimplicity. -/

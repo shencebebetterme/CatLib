@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Dimension.AlgebraModules
 public import CatLib.FusionCategory.AlgebraModuleDual
 public import CatLib.FusionCategory.Dimension.DualAction
 public import CatLib.FusionCategory.Dimension.TensorAdjunction
@@ -61,19 +62,11 @@ omit [K.functor.Linear k] in
 `FPdim_C(U(K(X)m)) = FPdim_E(X) · FPdim_C(Um)`. -/
 theorem fpDim_evaluation_of_equivalence (F : E) (m : RMod) :
     fusionFPDim k ((K.functor.obj F).unmop.obj.toFunctor.obj m).A = fusionFPDim k F * fusionFPDim k m.A := by
-  let := MonadAlgebras.finiteAbelian_of_semisimple k (rightModuleMonad A.X) ss
+  let := RightModules.finiteAbelian k A
   let := FiniteAbelianCategory.finite_simples (C := RMod) (k := k)
   let := Fintype.ofFinite (SimpleClass RMod)
   let d (m : RMod) := fusionFPDim k m.A
-  have hd : IsModuleFPDimension (C := C) k d := {
-    simple_pos i := fusionFPDim_pos_of_nonzero k _ (by
-      intro z
-      apply id_nonzero i.rep
-      apply (U).map_injective
-      rw [(U).map_id, (U).map_zero]
-      exact (IsZero.iff_id_eq_zero _).mp z)
-    sum e := fusionFPDim_of_decomposition k ((U).mapIso e ≪≫ (U).mapBiproduct _)
-    action X N := fusionFPDim_tensor k X N.A }
+  have hd : IsModuleFPDimension (C := C) k d := RightModules.carrier_isModuleFPDimension k A.X
   let V := K.functor ⋙ algebraCarrier k A
   let a := fusionFPDim k A.X
   have nz : a ≠ 0 := (algebraDim_pos k A K).ne'

@@ -1,7 +1,7 @@
 module
 
 public import CatLib.TensorCategory.Module.BimoduleFunctorCategory
-public import CatLib.TensorCategory.Condensation.FiniteModules
+public import CatLib.TensorCategory.Module.FiniteModules
 
 /-! # Bimodule presentation of the dual category
 

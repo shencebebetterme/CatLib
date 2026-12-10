@@ -1,5 +1,6 @@
 module
 
+public import CatLib.TensorCategory.Module.SimpleSupport
 public import CatLib.FusionCategory.Dimension.RegularHom
 public import CatLib.TensorCategory.Module.Reconstruction
 
@@ -21,14 +22,6 @@ open scoped MonoidalLeftAction Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
 
 variable {C M : Type*} [Category* C] [Category* M]
-
-/-- In a finite semisimple module category, indecomposability means that any
-nonempty set of simples closed under simple summands of the action is all simples.
-The complement of a stable set is stable by rigidity. -/
-def IsIndecomposableSemisimpleAction [MonoidalCategory C] [Abelian M] [MonoidalLeftAction C M] : Prop :=
-  ∀ S : Set (SimpleClass M), S.Nonempty →
-    (∀ i ∈ S, ∀ (X : C) (n : ℕ) (v : Fin n → SimpleClass M),
-      Nonempty (X ⊙ₗ i.rep ≅ ⨁ fun j => (v j).rep) → ∀ j, v j ∈ S) → ∀ i, i ∈ S
 
 variable (k : Type*) [Field k] [IsAlgClosed k] [FusionCategory k C]
 

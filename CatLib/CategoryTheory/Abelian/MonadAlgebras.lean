@@ -1,7 +1,8 @@
 module
 
-public import CatLib.FusionCategory.Center.Abelian
+public import CatLib.CategoryTheory.Abelian.ConservativeFunctor
 public import Mathlib.Algebra.Group.TransferInstance
+public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.CategoryTheory.Monad.Limits
 public import Mathlib.CategoryTheory.Limits.Preserves.Creates.Finite
 
@@ -56,6 +57,6 @@ category of algebras, with the pointwise additive structure on morphisms. -/
 instance abelian : Abelian T.Algebra := by
   letI := hasFiniteLimits_of_hasLimitsLimits_of_createsFiniteLimits T.forget
   letI := hasFiniteColimits_of_hasColimits_of_createsFiniteColimits T.forget
-  exact Center.abelianOfConservativeFunctor T.forget
+  exact CatLib.abelianOfConservativeFunctor T.forget
 
 end CatLib.MonadAlgebras

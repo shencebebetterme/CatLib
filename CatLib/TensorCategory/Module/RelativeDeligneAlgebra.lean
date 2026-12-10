@@ -1,5 +1,6 @@
 module
 
+public import CatLib.TensorCategory.Module.RegularActionLinear
 public import CatLib.TensorCategory.Module.RelativeDeligneLift
 public import CatLib.TensorCategory.Module.BimodulePresentation
 public import CatLib.TensorCategory.Module.RightModuleActionLinear
@@ -81,10 +82,6 @@ variable (k : Type*) [Field k] [Abelian C] [Abelian N] [Linear k C] [Linear k N]
   [∀ X : C, (actionLeft N X).Additive] [∀ X : C, (actionLeft N X).Linear k]
   [∀ X : C, PreservesFiniteColimits (actionLeft N X)]
   [∀ n : N, (actionRight C n).Linear k] [∀ n : N, PreservesFiniteColimits (actionRight C n)]
-
-instance regularActionAdditive : (actionLeft C A).Additive := inferInstanceAs (tensorLeft A).Additive
-instance regularActionLinear : (actionLeft C A).Linear k := inferInstanceAs ((tensorLeft A).Linear k)
-instance regularActionRightExact : PreservesFiniteColimits (actionLeft C A) := inferInstanceAs (PreservesFiniteColimits (tensorLeft A))
 
 /-- The exterior action `(L,n) ↦ L · n` is right exact and linear separately
 in `L` and `n` whenever the ambient action is. -/

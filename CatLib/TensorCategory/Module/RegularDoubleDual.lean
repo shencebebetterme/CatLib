@@ -1,5 +1,6 @@
 module
 
+public import CatLib.TensorCategory.Module.RegularActionLinear
 public import CatLib.TensorCategory.Module.DoubleDualAction
 public import CatLib.TensorCategory.Module.Precomposition
 public import CatLib.TensorCategory.Module.RegularDual
@@ -21,8 +22,6 @@ variable (k : Type*) [Field k] (C : Type*) [Category* C] [Abelian C] [Linear k C
   [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C]
 local notation "D" => DualModuleCategory C C k
 local notation "DD" => DualModuleCategory D C k
-
-local instance (X : C) : (actionLeft C X).Linear k := inferInstanceAs ((tensorLeft X).Linear k)
 
 /-- The orbit functor for the dual action at `𝟙_C` is an equivalence. For the
 right translation `R_X`, the comparison `R_X(𝟙) ≅ X` is the left unitor. -/

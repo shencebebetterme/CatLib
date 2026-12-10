@@ -1,7 +1,8 @@
 module
 
 public import CatLib.TensorCategory.Condensation.Fusion
-public import CatLib.FusionCategory.Dimension.ModuleCategory
+public import CatLib.FusionCategory.Dimension.AlgebraModules
+public import CatLib.FusionCategory.ModuleIndecomposable
 public import CatLib.FusionCategory.Dimension.TensorAdjunction
 
 /-! # FP dimension under condensation
@@ -20,29 +21,6 @@ open scoped MonoidalLeftAction Classical
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
 
-/-- If each simple `j` is a quotient of some `X ⊙ i` for every simple `i`,
-the semisimple action has a single indecomposable component. -/
-theorem indecomposable_of_simple_quotients {C M : Type*} [Category* C] [MonoidalCategory C]
-    [Category* M] [Abelian M] [MonoidalLeftAction C M] (ss : ∀ Y : M, IsFiniteSemisimple Y)
-    (reach : ∀ i j : SimpleClass M, ∃ (X : C) (f : X ⊙ₗ i.rep ⟶ j.rep), Epi f) :
-    IsIndecomposableSemisimpleAction (C := C) (M := M) := by
-  intro S ⟨i, hi⟩ closed j
-  obtain ⟨X, f, epi⟩ := reach i j
-  obtain ⟨n, v, ⟨e⟩⟩ := (ss (X ⊙ₗ i.rep)).exists_rep_decomposition
-  by_contra hj
-  have z : e.inv ≫ f = 0 := by
-    apply biproduct.hom_ext'
-    intro l
-    rw [comp_zero]
-    by_contra nz
-    let := isIso_of_hom_simple nz
-    have eq : v l = j := by
-      simpa using SimpleClass.of_eq_iff.mpr ⟨asIso (biproduct.ι _ l ≫ e.inv ≫ f)⟩
-    exact hj (eq ▸ closed i hi X n v ⟨e⟩ l)
-  apply id_nonzero j.rep
-  apply (cancel_epi (e.inv ≫ f)).mp
-  simp [z]
-
 namespace RightModules
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
   [BraidedCategory C] (A : C) [MonObj A] (h : IsConnectedEtaleAlgebraObject k A)
@@ -51,24 +29,10 @@ local notation "U" => Monad.forget (rightModuleMonad A)
 include h
 
 omit [IsAlgClosed k] in
-/-- The action of `C` on `C_A` is indecomposable. For simple `M,N`, take
-a free cover of `N ⊗_A Mᘁ` and evaluate its tensor product with `M` onto `N`. -/
-theorem indecomposable : IsIndecomposableSemisimpleAction (C := C) (M := RightModules A) := by
-  let := h.1.1
-  let := rigid k A h.1.2
-  let := fusion k A h
-  apply indecomposable_of_simple_quotients (semisimple_of_fusion k h.1.2)
-  intro i j
-  let P := j.rep ⊗ (i.repᘁ : RightModules A)
-  let p := (nonempty_freeRetract h.1.2 P).some
-  let : Epi p.r := by infer_instance
-  let : Epi (p.r ▷ i.rep) := (tensorRight i.rep).map_epi p.r
-  let : Simple (𝟙_ (RightModules A)) := simple_unit k A h
-  let : Epi (ε_ i.rep (i.repᘁ)) := (coevaluation_mono_evaluation_epi _ _ (id_nonzero i.rep)).2
-  let : Epi (j.rep ◁ ε_ i.rep (i.repᘁ)) := (tensorLeft j.rep).map_epi _
-  let f := (freeTensorIso A P.A i.rep).hom ≫ p.r ▷ i.rep ≫ (α_ j.rep (i.repᘁ) i.rep).hom ≫
-    j.rep ◁ ε_ i.rep (i.repᘁ) ≫ (ρ_ j.rep).hom
-  exact ⟨P.A, f, by dsimp only [f]; infer_instance⟩
+/-- Connectedness makes `A_A` simple and separability makes `C_A`
+semisimple. Thus `A_A` generates a single indecomposable component. -/
+theorem indecomposable : IsIndecomposableSemisimpleAction (C := C) (M := RightModules A) :=
+  indecomposable_of_separable_of_finrank_one k A h.1.2 h.2
 
 /-- The ambient dimension of the carrier satisfies
 `FPdim_C(UM) = FPdim_C(A) · FPdim_{C_A}(M)`. -/
@@ -81,15 +45,7 @@ theorem fpDim_carrier (M : RightModules A) :
   let := FiniteAbelianCategory.finite_simples (k := k) (C := RightModules A)
   let := Fintype.ofFinite (SimpleClass (RightModules A))
   let := Nonempty.intro (fusionUnitClass (C := RightModules A) k)
-  have ambient : IsModuleFPDimension (C := C) k (fun N : RightModules A => fusionFPDim k N.A) := {
-    simple_pos i := fusionFPDim_pos_of_nonzero k _ (by
-      intro z
-      apply id_nonzero i.rep
-      apply (U).map_injective
-      rw [(U).map_id, (U).map_zero]
-      exact (IsZero.iff_id_eq_zero _).mp z)
-    sum e := fusionFPDim_of_decomposition k ((U).mapIso e ≪≫ (U).mapBiproduct _)
-    action X N := fusionFPDim_tensor k X N.A }
+  have ambient := carrier_isModuleFPDimension k A
   have intrinsic : IsModuleFPDimension (C := C) k (fun N : RightModules A => fusionFPDim k N) := {
     simple_pos := fusionFPDim_rep_pos k
     sum := fusionFPDim_of_decomposition k

@@ -1,5 +1,6 @@
 module
 
+public import CatLib.CategoryTheory.Semisimple.SimpleQuotients
 public import CatLib.FusionCategory.Dimension.FrobeniusPerron
 public import CatLib.TensorCategory.Prerequisites
 public import CatLib.FusionCategory.Grothendieck.Grothendieck
@@ -236,33 +237,6 @@ contributes its dimension times the dimension of its projective cover (EGNO 6.1.
 abbrev FiniteTensorCategory.globalFPDim (k : Type w) [Field k] [IsAlgClosed k]
     (C : Type u) [Category.{v} C] [FiniteTensorCategory k C] : ℝ :=
   finiteTensorGlobalFPDim (C := C) k
-
-section Semisimple
-
-variable {C : Type u} [Category.{v} C] [Abelian C]
-
-attribute [local instance] Abelian.hasFiniteBiproducts
-
-/-- Any epimorphism from a finite sum of simples onto a simple object splits.
-At least one component is nonzero, so Schur's lemma gives a section. -/
-theorem IsFiniteSemisimple.isSplitEpi {P X : C} (hP : IsFiniteSemisimple P) [Simple X]
-    (p : P ⟶ X) [Epi p] : IsSplitEpi p := by
-  obtain ⟨n, V, hV, ⟨e⟩⟩ := hP
-  let f := e.inv ≫ p
-  have nz : ∃ i, biproduct.ι V i ≫ f ≠ 0 := by
-    by_contra! h
-    have z : f = 0 := biproduct.hom_ext' _ _ (fun i ↦ by simpa using h i)
-    apply id_nonzero X
-    apply (cancel_epi (e.inv ≫ p)).1
-    simpa [f] using z
-  let i := nz.choose
-  let := hV i
-  let g := biproduct.ι V i ≫ f
-  have : IsIso g := isIso_of_hom_simple nz.choose_spec
-  refine IsSplitEpi.mk' ⟨inv g ≫ biproduct.ι V i ≫ e.inv, ?_⟩
-  simp [g, f, Category.assoc]
-
-end Semisimple
 
 section Multifusion
 

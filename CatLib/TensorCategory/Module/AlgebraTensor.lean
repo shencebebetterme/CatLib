@@ -3,6 +3,8 @@ module
 public import CatLib.TensorCategory.Module.InternalRightModules
 public import CatLib.CategoryTheory.Monoidal.Duality.TensorAdjoints
 public import Mathlib.CategoryTheory.Bicategory.End
+public import Mathlib.CategoryTheory.Linear.Basic
+public import Mathlib.CategoryTheory.Monoidal.CommMon_
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
 /-! # Étale algebras and balanced tensor products

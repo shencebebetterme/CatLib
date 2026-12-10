@@ -2,7 +2,7 @@ module
 
 public import CatLib.CategoryTheory.Abelian.CompositionFactors
 public import CatLib.CategoryTheory.Abelian.FiniteProjectiveGenerator
-public import CatLib.FusionCategory.Center.FiniteLength
+public import CatLib.CategoryTheory.Abelian.FiniteLength
 
 /-! # Recognizing finite abelian categories by a projective generator
 
@@ -129,7 +129,7 @@ theorem FiniteAbelianCategory.ofLinearEquivalence (e : A ≌ B) [e.functor.Linea
   let : e.functor.Additive := Functor.additive_of_preserves_binary_products _
   let : LocallyFinite k A := {
     hom_finite := fun X Y => FiniteDimensional.of_injective (e.functor.mapLinearMap k) e.functor.map_injective
-    finite_length := FusionCenter.finiteLength_of_faithful_exact k e.functor }
+    finite_length := HasFiniteLength.of_faithful_exact k e.functor }
   obtain ⟨P,proj,gen⟩ := FiniteAbelianCategory.exists_projective_separator (C := B) k
   let : Projective (e.inverse.obj P) := e.symm.toAdjunction.map_projective P proj
   exact FiniteAbelianCategory.ofProjectiveSeparator k (e.inverse.obj P) (gen.leftAdjoint_obj e.symm.toAdjunction)

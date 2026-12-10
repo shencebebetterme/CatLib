@@ -3,7 +3,7 @@ module
 public import CatLib.FusionCategory.AlgebraModuleDual
 public import CatLib.TensorCategory.Module.MoritaTransport
 public import CatLib.TensorCategory.Module.Reconstruction
-public import CatLib.CategoryTheory.Abelian.FiniteMonadAlgebras
+public import CatLib.TensorCategory.Module.FiniteModules
 
 /-! # Finiteness of dual tensor categories
 
@@ -21,10 +21,6 @@ open CategoryTheory MonoidalCategory MonoidalLeftAction MonoidalOpposite Limits
 set_option backward.isDefEq.respectTransparency false
 universe v u w
 variable (k : Type*) [Field k] {C : Type u} [Category.{v} C] [FusionCategory k C]
-
-/-- For every internal algebra `A`, the category of right modules `C_A` is finite abelian. -/
-theorem RightModules.finiteAbelian (A : Mon C) : FiniteAbelianCategory k (RightModules A.X) :=
-  MonadAlgebras.finiteAbelian k (rightModuleMonad A.X)
 
 /-- The category of left `A`-actions in `C_B` is finite abelian for all internal algebras
 `A,B`. A free bimodule on a projective generator of `C_B` is a projective generator. -/

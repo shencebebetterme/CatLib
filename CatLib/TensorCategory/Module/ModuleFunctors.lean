@@ -1,6 +1,6 @@
 module
 
-public import CatLib.TensorCategory.Module.ModuleBraided
+public import CatLib.TensorCategory.Module.Basic
 public import CatLib.CategoryTheory.Abelian.Deligne
 public import CatLib.TensorCategory.Laws
 public import Mathlib.CategoryTheory.Monoidal.Subcategory

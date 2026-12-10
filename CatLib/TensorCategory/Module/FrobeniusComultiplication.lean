@@ -1,6 +1,6 @@
 module
 
-public import CatLib.TensorCategory.Module.ModuleBraided
+public import CatLib.TensorCategory.Module.AlgebraObjects
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
 /-! # Comultiplication from a perfect associative pairing

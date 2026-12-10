@@ -2,7 +2,7 @@ module
 
 public import CatLib.CategoryTheory.Abelian.MonadAlgebras
 public import CatLib.CategoryTheory.Abelian.ProjectiveGeneratorCriterion
-public import CatLib.FusionCategory.Center.FiniteLength
+public import CatLib.CategoryTheory.Abelian.FiniteLength
 
 /-! # Finite abelian categories of algebras for a linear monad
 
@@ -48,7 +48,7 @@ variable (k : Type*) [Field k] {M : Type*} [Category* M] [Abelian M] [Linear k M
 finite-length algebras. Both assertions are detected on carrier objects. -/
 theorem locallyFinite : LocallyFinite k T.Algebra where
   hom_finite _ _ := FiniteDimensional.of_injective (T.forget.mapLinearMap k) T.forget.map_injective
-  finite_length := FusionCenter.finiteLength_of_faithful_exact k T.forget
+  finite_length := HasFiniteLength.of_faithful_exact k T.forget
 
 /-- For a right-exact linear monad on a finite abelian category, the category
 of algebras is finite abelian. If G generates the base, the free algebra

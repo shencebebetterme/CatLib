@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.ModuleSupport
 public import CatLib.FusionCategory.ReverseTensor
+public import CatLib.TensorCategory.Exactness.ProjectiveTensorPairing
 
 /-! # Exact Morita witnesses for fusion categories
 

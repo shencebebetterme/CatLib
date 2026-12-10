@@ -1,6 +1,6 @@
 module
 
-public import CatLib.FusionCategory.Dimension.ModuleCategory
+public import CatLib.TensorCategory.Module.SimpleSupport
 public import CatLib.TensorCategory.Module.DualLinear
 
 /-! # Scalar endomorphisms of the identity module functor

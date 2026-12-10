@@ -1,8 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Grothendieck.GrothendieckEquiv
-public import Mathlib.CategoryTheory.Adjunction.Additive
-public import Mathlib.CategoryTheory.Linear.LinearFunctor
+public import CatLib.CategoryTheory.LinearAdjunction
 
 /-! # The Gram matrix of restriction along a linear left adjoint
 
@@ -54,12 +53,8 @@ theorem hom_finrank_image (F : D ⥤ C) [F.Additive] (Z : C) (A : D) :
   simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   exact (Linear.homCongr k (Iso.refl Z) (F.mapIso (SimpleClass.repOfIso (V j))).symm).finrank_eq
 
-/-- Linearity of the left adjoint makes the inverse Hom bijection linear via the counit. -/
-def adjointHomLinearEquiv {F : D ⥤ C} {I : C ⥤ D} [F.Additive] [F.Linear k]
-    (adj : F ⊣ I) (b : D) (Y : C) : (b ⟶ I.obj Y) ≃ₗ[k] (F.obj b ⟶ Y) where
-  toAddEquiv := (adj.homAddEquiv b Y).symm
-  map_smul' r f := by
-    simp [Adjunction.homEquiv_counit]
+/-- The linear adjunction Hom(b,I(Y)) ≃ₗ[k] Hom(F(b),Y) used in central induction. -/
+alias adjointHomLinearEquiv := CatLib.LinearAdjunction.homEquiv
 
 omit [MonoidalCategory D] [RigidCategory D] [MonoidalPreadditive D] [IsFusionCategory k D]
   [Fintype (SimpleClass D)] in

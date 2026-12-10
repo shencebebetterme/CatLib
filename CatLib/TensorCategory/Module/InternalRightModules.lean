@@ -1,6 +1,7 @@
 module
 
-public import CatLib.TensorCategory.Module.ModuleBraided
+public import CatLib.TensorCategory.Module.AlgebraObjects
+public import CatLib.TensorCategory.Module.Basic
 public import Mathlib.CategoryTheory.Monad.EquivMon
 public import Mathlib.CategoryTheory.Monad.Algebra
 public import Mathlib.CategoryTheory.Monoidal.End
@@ -19,11 +20,11 @@ set_option backward.isDefEq.respectTransparency false
 
 variable {C : Type*} [Category* C] [MonoidalCategory C] (A : C) [MonObj A]
 
-/-- The monad of right tensoring with an algebra object. -/
+/-- Right tensoring defines the monad T(X) = X ⊗ A, with multiplication induced by μ[A]. -/
 def rightModuleMonad : Monad C :=
   Monad.ofMon (((tensoringRight C).mapMon).obj ⟨A⟩)
 
-/-- Internal right modules are the algebras for right tensoring with A. -/
+/-- The category C_A of right modules is the category of algebras for T = (− ⊗ A). -/
 abbrev RightModules := (rightModuleMonad A).Algebra
 
 namespace RightModules
@@ -55,7 +56,7 @@ def action (M : RightModules A) : RightModuleObject A M.A where
 
 variable (A)
 
-/-- EGNO 7.8.12. The free module functor is left adjoint to the forgetful functor. -/
+/-- EGNO 7.8.12. The free functor X ↦ X ⊗ A is left adjoint to U : C_A ⥤ C. -/
 def freeAdjunction : (rightModuleMonad A).free ⊣ (rightModuleMonad A).forget :=
   (rightModuleMonad A).adj
 
@@ -115,8 +116,8 @@ def tensorModuleUnit (M : RightModules A) : tensorModule A (𝟙_ C) M ≅ M :=
       ((α_ (𝟙_ C) M.A A).hom ≫ (𝟙_ C) ◁ M.action.act) ≫ (λ_ M.A).hom
     simp)
 
-/-- EGNO 7.8.10. Left tensor product makes the internal right modules into
-a left module category. Its associators and unitors are those of C. -/
+/-- EGNO 7.8.10. In any monoidal C, the action X ⊙ₗ M = X ⊗ M makes C_A
+a left C-module category, with associator and unitor inherited from C. -/
 instance leftModuleAction : MonoidalLeftAction C (RightModules A) where
   actionObj := tensorModule A
   actionHomLeft f M := tensorHom A f (𝟙 M)

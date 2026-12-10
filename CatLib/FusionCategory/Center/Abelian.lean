@@ -2,10 +2,8 @@ module
 
 public import CatLib.FusionCategory.Center.Colimits
 
-public import Mathlib.CategoryTheory.Abelian.Basic
-public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.AbelianImages
+public import CatLib.CategoryTheory.Abelian.ConservativeFunctor
 public import Mathlib.CategoryTheory.Simple
-public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 
 /-! # Abelianness from the underlying coimage-image comparison -/
 
@@ -16,25 +14,14 @@ namespace CategoryTheory.Center
 open Limits
 open MonoidalCategory
 
-/-- A conservative additive functor preserving finite limits and colimits into an
-abelian category detects that all coimage-image comparisons are isomorphisms. -/
-@[instance_reducible] def abelianOfConservativeFunctor
-    {A B : Type*} [Category* A] [Category* B] [Preadditive A]
-    [HasFiniteLimits A] [HasFiniteColimits A] [Abelian B] (F : A ⥤ B) [F.Additive]
-    [F.ReflectsIsomorphisms] [PreservesFiniteLimits F] [PreservesFiniteColimits F] :
-    Abelian A := by
-  letI comparison {X Y : A} (f : X ⟶ Y) : IsIso (Abelian.coimageImageComparison f) := by
-    let : IsIso (F.map (Abelian.coimageImageComparison f)) :=
-      (Arrow.isIso_iff_isIso_of_isIso (Abelian.PreservesCoimageImageComparison.iso F f).hom).mpr
-        inferInstance
-    exact isIso_of_reflects_iso _ F
-  exact Abelian.ofCoimageImageComparisonIsIso
+/-- The general criterion applied below to the forgetful functor Z(C) ⥤ C. -/
+alias abelianOfConservativeFunctor := CatLib.abelianOfConservativeFunctor
 
 /-- The Drinfeld center of a rigid abelian monoidal category is abelian, using the
 pointwise addition on its hom groups. -/
 instance {C : Type*} [Category* C] [MonoidalCategory C] [RigidCategory C] [Abelian C]
     [MonoidalPreadditive C] : Abelian (Center C) :=
-  abelianOfConservativeFunctor (forget C)
+  CatLib.abelianOfConservativeFunctor (forget C)
 
 /-- Simplicity of the unit passes from a rigid abelian base to its Drinfeld center. -/
 instance {C : Type*} [Category* C] [MonoidalCategory C] [RigidCategory C] [Abelian C]

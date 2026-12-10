@@ -1,6 +1,6 @@
 module
 
-public import CatLib.TensorCategory.Condensation.FiniteModules
+public import CatLib.TensorCategory.Module.FiniteModules
 public import CatLib.TensorCategory.Module.RegularAlgebraModule
 public import CatLib.FusionCategory.Center.DrinfeldIsomorphism
 public import CatLib.CategoryTheory.Monoidal.Duality.DualExactness
