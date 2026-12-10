@@ -145,7 +145,10 @@ private theorem degree_of_map_to_unit {g : G} {Z : C} (hz : γ.component k C g Z
   have hr := (γ.component k C g).prop_of_iso (fusionUnitClassRepIso k).symm hu
   exact ((component_simple_rep γ _ _).mp hr).symm.trans (degree_unit γ)
 
-theorem neutral_rightDual {X : C} (hx : γ.component k C 1 X) : γ.component k C 1 (Xᘁ : C) := by
+/-- Right duality carries `C_g` to `C_{g⁻¹}`, since the evaluation
+`Xᘁ ⊗ X ⟶ 𝟙` pairs only inverse degrees. -/
+theorem rightDual_support {X : C} {g : G} (hx : γ.component k C g X) :
+    γ.component k C g⁻¹ (Xᘁ : C) := by
   rintro i ⟨f,hf⟩
   let E := tensorRightHomLinearEquiv k i.rep X (Xᘁ : C) (𝟙_ C)
   let a := E.symm (f ≫ (λ_ (Xᘁ : C)).inv)
@@ -154,10 +157,13 @@ theorem neutral_rightDual {X : C} (hx : γ.component k C 1 X) : γ.component k C
     have h := congrArg E ha
     simp [a] at h
     exact hf h
-  simpa using degree_of_map_to_unit γ (tensor_support γ
+  exact eq_inv_of_mul_eq_one_left <| degree_of_map_to_unit γ (tensor_support γ
     ((component_simple_rep γ _ i).mpr rfl) hx) a nz
 
-theorem neutral_leftDual {X : C} (hx : γ.component k C 1 X) : γ.component k C 1 (ᘁX : C) := by
+/-- Left duality carries `C_g` to `C_{g⁻¹}` using the pairing
+`X ⊗ ᘁX ⟶ 𝟙`. -/
+theorem leftDual_support {X : C} {g : G} (hx : γ.component k C g X) :
+    γ.component k C g⁻¹ (ᘁX : C) := by
   rintro i ⟨f,hf⟩
   let E := tensorLeftHomLinearEquiv k i.rep (ᘁX : C) X (𝟙_ C)
   let a := E.symm (f ≫ (ρ_ (ᘁX : C)).inv)
@@ -166,8 +172,24 @@ theorem neutral_leftDual {X : C} (hx : γ.component k C 1 X) : γ.component k C 
     have h := congrArg E ha
     simp [a] at h
     exact hf h
-  simpa using degree_of_map_to_unit γ (tensor_support γ hx
+  exact eq_inv_of_mul_eq_one_right <| degree_of_map_to_unit γ (tensor_support γ hx
     ((component_simple_rep γ _ i).mpr rfl)) a nz
+
+theorem neutral_rightDual {X : C} (hx : γ.component k C 1 X) : γ.component k C 1 (Xᘁ : C) := by
+  simpa using γ.rightDual_support hx
+
+theorem neutral_leftDual {X : C} (hx : γ.component k C 1 X) : γ.component k C 1 (ᘁX : C) := by
+  simpa using γ.leftDual_support hx
+
+/-- The internal Hom object `m'ᘁ ⊗ m` of two objects of degree `g` is neutral. -/
+theorem neutral_rightDual_tensor {g : G} (m' m : γ.Component g) :
+    γ.component k C 1 (m'.objᘁ ⊗ m.obj) := by
+  simpa using γ.tensor_support (γ.rightDual_support m'.property) m.property
+
+/-- The product `m ⊗ m'ᘁ` of homogeneous objects of the same degree is neutral. -/
+theorem neutral_tensor_rightDual {g : G} (m m' : γ.Component g) :
+    γ.component k C 1 (m.obj ⊗ m'.objᘁ) := by
+  simpa using γ.tensor_support m.property (γ.rightDual_support m'.property)
 
 instance : RigidCategory (γ.Component 1) where
   rightDual X := {
