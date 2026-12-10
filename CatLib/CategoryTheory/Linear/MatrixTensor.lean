@@ -136,16 +136,16 @@ instance : MonoidalCategoryStruct (Mat_ C) where
   rightUnitor M := reindexIso (Equiv.prodPUnit M.ι) (fun i => ρ_ (M.X i.1))
 
 omit [MonoidalPreadditive C] in
-private theorem tensorHom_eq {M N P Q : Mat_ C} (f : M ⟶ N) (g : P ⟶ Q) : f ⊗ₘ g = kronecker f g := rfl
+theorem tensorHom_eq {M N P Q : Mat_ C} (f : M ⟶ N) (g : P ⟶ Q) : f ⊗ₘ g = kronecker f g := rfl
 omit [MonoidalPreadditive C] in
-private theorem associator_hom (M N P : Mat_ C) : (α_ M N P).hom =
+theorem associator_hom (M N P : Mat_ C) : (α_ M N P).hom =
     reindexMap (M := tensorFamily (tensorFamily M N) P) (N := tensorFamily M (tensorFamily N P))
       (Equiv.prodAssoc M.ι N.ι P.ι) (fun i => (α_ (M.X i.1.1) (N.X i.1.2) (P.X i.2)).hom) := rfl
 omit [MonoidalPreadditive C] in
-private theorem leftUnitor_hom (M : Mat_ C) : (λ_ M).hom =
+theorem leftUnitor_hom (M : Mat_ C) : (λ_ M).hom =
     reindexMap (M := tensorFamily unitFamily M) (N := M) (Equiv.punitProd M.ι) (fun i => (λ_ (M.X i.2)).hom) := rfl
 omit [MonoidalPreadditive C] in
-private theorem rightUnitor_hom (M : Mat_ C) : (ρ_ M).hom =
+theorem rightUnitor_hom (M : Mat_ C) : (ρ_ M).hom =
     reindexMap (M := tensorFamily M unitFamily) (N := M) (Equiv.prodPUnit M.ι) (fun i => (ρ_ (M.X i.1)).hom) := rfl
 
 instance : MonoidalCategory (Mat_ C) := MonoidalCategory.ofTensorHom
