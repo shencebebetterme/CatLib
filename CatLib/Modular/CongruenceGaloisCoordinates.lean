@@ -2,7 +2,6 @@ module
 
 public import CatLib.Modular.CongruenceGaloisWord
 public import CatLib.Modular.CongruenceCoordinates
-public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-! # Galois action on the simple coordinates of a congruence representation
 
@@ -19,28 +18,7 @@ local notation "V" => EuclideanSpace ℂ L
 local notation "R" => ZMod N
 local notation "A" => Matrix L L ℂ
 
-private def coordinateMatrix : (V ≃ₗᵢ[ℂ] V) →* A where
-  toFun f := LinearMap.toMatrixAlgEquiv (EuclideanSpace.basisFun L ℂ).toBasis f.toLinearEquiv.toLinearMap
-  map_one' := LinearMap.toMatrixAlgEquiv_id _
-  map_mul' _ _ := LinearMap.toMatrixAlgEquiv_comp _ _ _
-
-private theorem coordinateMatrix_apply (f : V ≃ₗᵢ[ℂ] V) (i j : L) :
-    coordinateMatrix f i j = f (basisVector j) i := by
-  change LinearMap.toMatrixAlgEquiv (EuclideanSpace.basisFun L ℂ).toBasis f.toLinearEquiv.toLinearMap i j = _
-  rw [LinearMap.toMatrixAlgEquiv_apply,OrthonormalBasis.coe_toBasis_repr_apply]
-  simp [basisVector]
-
 variable {θ : L → ℂ} {S : L → L → ℂ} (M : CongruenceMatrices (N := N) θ S)
-
-omit [NeZero N] in
-private theorem upper_power_coord (n : ℕ) (v : V) (i : L) :
-    M.action (upper (n:R)) v i = θ i ^ n * v i := by
-  have gen : upper (n:R) = (upper (1:R))^n := by rw [upper_pow,one_mul]
-  rw [gen,map_pow]
-  clear gen
-  induction n with
-  | zero => simp
-  | succ n ih => rw [pow_succ',LinearIsometryEquiv.coe_mul,Function.comp_apply,M.upper_coord,ih,pow_succ',mul_assoc]
 
 /-- The diagonal Galois symmetry on normalized entries follows from the
 signed permutation of the rows and the squared-twist symmetry of its labels.
@@ -60,7 +38,7 @@ theorem CongruenceMatrices.diagonal_action_of_signed_galois
     (coordinateMatrix_apply _ _ _).trans (M.inversion_coord j i)
   have ct (n : ℕ) (i j : L) : (t n).val i j = if i=j then θ i^n else 0 := by
     change coordinateMatrix (M.action (upper (n:R))) i j = _
-    rw [coordinateMatrix_apply,upper_power_coord]
+    rw [coordinateMatrix_apply,upper_coord_pow]
     by_cases h : i=j <;> simp [h,basisVector]
   have entry (x : Aˣ) (i j : L) : (φ x).val i j=σ (x.val i j) := rfl
   have field (i : L) : σ (θ i) = θ i^(u:R).val := by

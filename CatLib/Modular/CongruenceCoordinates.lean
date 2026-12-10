@@ -2,19 +2,32 @@ module
 
 public import CatLib.NumberTheory.CongruenceProjection
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-! # Fourier sums over twist-fixed rows and columns of a congruence representation -/
 
 @[expose] public section
 noncomputable section
 namespace CatLib.CongruenceProjection
-open scoped MatrixGroups InnerProductSpace BigOperators
+open scoped MatrixGroups InnerProductSpace BigOperators Classical
 variable {N : ℕ} [NeZero N] {L : Type*} [Fintype L]
 local notation "V" => EuclideanSpace ℂ L
 local notation "R" => ZMod N
 
 /-- The vector of the distinguished orthonormal basis indexed by `i`. -/
 def basisVector (i : L) : V := by classical exact EuclideanSpace.single i 1
+
+/-- The matrix of a linear isometry, with `M i j = (f eⱼ) i`. -/
+def coordinateMatrix : (V ≃ₗᵢ[ℂ] V) →* Matrix L L ℂ where
+  toFun f := LinearMap.toMatrixAlgEquiv (EuclideanSpace.basisFun L ℂ).toBasis f.toLinearEquiv.toLinearMap
+  map_one' := LinearMap.toMatrixAlgEquiv_id _
+  map_mul' _ _ := LinearMap.toMatrixAlgEquiv_comp _ _ _
+
+theorem coordinateMatrix_apply (f : V ≃ₗᵢ[ℂ] V) (i j : L) :
+    coordinateMatrix f i j = f (basisVector j) i := by
+  change LinearMap.toMatrixAlgEquiv (EuclideanSpace.basisFun L ℂ).toBasis f.toLinearEquiv.toLinearMap i j = _
+  rw [LinearMap.toMatrixAlgEquiv_apply,OrthonormalBasis.coe_toBasis_repr_apply]
+  simp [basisVector]
 
 /-- Matrix compatibility with the level-`N` congruence representation.
 `S i j` is the coordinate at `j` of the rotated basis vector at `i`. -/
@@ -26,7 +39,7 @@ structure CongruenceMatrices (θ : L → ℂ) (S : L → L → ℂ) where
 variable {θ : L → ℂ} {S : L → L → ℂ} (M : CongruenceMatrices (N := N) θ S)
 
 omit [NeZero N] in
-private theorem upper_coord_pow (n : ℕ) (w : V) (j : L) :
+theorem upper_coord_pow (n : ℕ) (w : V) (j : L) :
     M.action (upper (n:R)) w j = θ j^n * w j := by
   have gen : upper (n:R) = (upper (1:R))^n := by rw [upper_pow,one_mul]
   rw [gen,map_pow]
@@ -36,6 +49,7 @@ private theorem upper_coord_pow (n : ℕ) (w : V) (j : L) :
   | succ n ih =>
     rw [pow_succ',LinearIsometryEquiv.coe_mul,Function.comp_apply,M.upper_coord,ih,pow_succ',mul_assoc]
 
+omit [NeZero N] in
 include M in
 /-- The level of a congruence representation is a common period of every
 upper-generator eigenvalue in the simple basis. -/
