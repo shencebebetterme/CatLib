@@ -1,5 +1,6 @@
 module
 
+public import CatLib.GroupTheory.AssociatorMap
 public import CatLib.GroupTheory.FiniteAssociators
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 public import Mathlib.RingTheory.Ideal.GoingUp
@@ -17,13 +18,6 @@ integers. The same representative works at all primes simultaneously.
 noncomputable section
 namespace CatLib
 open scoped Classical
-
-/-- Applying a homomorphism to the values of `ω` preserves the pentagon. -/
-theorem IsAssociatorCocycle.map {G A B : Type*} [Group G] [CommGroup A] [CommGroup B]
-    {ω : G → G → G → A} (h : IsAssociatorCocycle ω) (f : A →* B) :
-    IsAssociatorCocycle (fun a b c => f (ω a b c)) := by
-  intro a b c d
-  simpa only [map_mul] using congrArg f (h a b c d)
 
 variable {k : Type*} [Field k]
 local notation "O" => integralClosure ℤ k

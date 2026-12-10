@@ -1,6 +1,6 @@
 module
 
-public import CatLib.GroupTheory.AssociatorCohomology
+public import CatLib.GroupTheory.AssociatorMap
 public import CatLib.GroupTheory.UnitaryCochain
 
 /-! # Unitary associators in third group cohomology
@@ -13,26 +13,6 @@ uses functoriality of coboundaries and works for arbitrary groups.
 @[expose] public section
 noncomputable section
 namespace CatLib
-universe u
-variable {G A B : Type u} [Group G] [CommGroup A] [CommGroup B] {ω : G → G → G → A}
-
-/-- Applying a coefficient homomorphism sends the pentagon to the pentagon. -/
-theorem IsAssociatorCocycle.map (h : IsAssociatorCocycle ω) (f : A →* B) :
-    IsAssociatorCocycle (fun a b c => f (ω a b c)) := by
-  intro a b c d
-  simpa only [map_mul] using congrArg f (h a b c d)
-
-/-- A trivial associator class remains trivial after a change of coefficients
-A → B, by applying the same map to a trivializing two-cochain. -/
-theorem IsAssociatorCocycle.map_class_eq_zero (h : IsAssociatorCocycle ω) (f : A →* B)
-    (zero : h.cohomologyClass = 0) : (h.map f).cohomologyClass = 0 := by
-  have a : IsAssociatorCocycle (fun _ _ _ : G => (1 : A)) := by intro a b c d; simp
-  have b : IsAssociatorCocycle (fun _ _ _ : G => (1 : B)) := by intro a b c d; simp
-  obtain ⟨j,w⟩ := (h.cohomologyClass_eq_iff a).mp (zero.trans (cohomologyClass_one a).symm)
-  rw [← cohomologyClass_one b,(h.map f).cohomologyClass_eq_iff b]
-  refine ⟨fun x y => f (j x y),fun x y z => ?_⟩
-  simpa only [associatorCoboundary,map_mul,map_div,map_one] using congrArg f (w x y z)
-
 namespace IsUnitaryAssociator
 variable {K : Type} [Group K] {η : K → K → K → ℂˣ} (u : IsUnitaryAssociator η)
 
