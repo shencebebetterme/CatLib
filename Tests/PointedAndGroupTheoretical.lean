@@ -69,3 +69,29 @@ example [IsAlgClosed k] {C : Type*} [Category.{u} C] [PointedFusionCategory k C]
   PointedFusionCategory.exists_twistedGradedEquivalence k
 
 #print axioms PointedFusionCategory.exists_twistedGradedEquivalence
+
+section ModuleOrbits
+open CategoryTheory.MonoidalCategory CategoryTheory.MonoidalCategory.MonoidalLeftAction
+open scoped MonoidalLeftAction Classical
+variable (ω : G → G → G → kˣ) (hω : IsAssociatorCocycle ω)
+  {M : Type*} [Category.{u} M] [Abelian M] [MonoidalLeftAction (TwistedGradedVec ω hω) M]
+
+example (ss : ∀ m : M, IsFiniteSemisimple m)
+    [∀ m : M, (actionRight (TwistedGradedVec ω hω) m).Additive]
+    (irr : IsIndecomposableSemisimpleAction (C := TwistedGradedVec ω hω) (M := M))
+    (i j : SimpleClass M) :
+    letI := TwistedGradedVec.simpleAction ω hω M
+    ∃ g : G, g • i = j :=
+  ((TwistedGradedVec.indecomposable_iff_pretransitive ω hω M ss).mp irr).exists_smul_eq i j
+
+example [Finite G] [IsAlgClosed k] [Linear k M] [LinearModuleCategory (TwistedGradedVec ω hω) M k]
+    (ss : ∀ m : M, IsFiniteSemisimple m)
+    (irr : IsIndecomposableSemisimpleAction (C := TwistedGradedVec ω hω) (M := M)) (i : SimpleClass M) :
+    ∃ A : Mon (TwistedGradedVec ω hω), Nonempty (ModuleEquivalence (TwistedGradedVec ω hω) M (RightModules A.X)) := by
+  obtain ⟨A, _, e⟩ := TwistedGradedVec.exists_stabilizerAlgebra ω hω ss irr i
+  exact ⟨A, e⟩
+end ModuleOrbits
+
+#print axioms TwistedGradedVec.indecomposable_iff_pretransitive
+#print axioms TwistedGradedVec.internalEndIsoStabilizer
+#print axioms TwistedGradedVec.exists_stabilizerAlgebra

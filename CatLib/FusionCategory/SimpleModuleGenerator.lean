@@ -1,0 +1,48 @@
+module
+
+public import CatLib.FusionCategory.ModuleSupport
+
+/-! # Reconstruction from one simple module object
+
+In an indecomposable semisimple module category every simple object is a
+quotient of a translate of a fixed simple m. Consequently the functor
+[m,−] detects morphisms, and its comparison with right [m,m]-modules is an
+equivalence. This form allows the algebra to depend on a chosen simple object.
+-/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.ModuleInternalHom
+open CategoryTheory MonoidalCategory MonoidalLeftAction Limits
+open scoped MonoidalLeftAction
+universe v
+variable {C M : Type*} [Category.{v} C] [MonoidalCategory C] [Category.{v} M] [Abelian M] [MonoidalLeftAction C M]
+  (ss : ∀ n : M, IsFiniteSemisimple n) (irr : IsIndecomposableSemisimpleAction (C := C) (M := M))
+  (i : SimpleClass M) {H : M → C} (h : ∀ n, ModuleInternalHom C i.rep n (H n))
+
+include ss irr in
+/-- If M is indecomposable, the functor [i,−] out of any simple i is faithful. -/
+theorem faithful_of_indecomposable : (functor h).Faithful where
+  map_injective {a b} f g eq := by
+    apply Semisimple.map_ext_simple (𝟭 M) (ss a)
+    intro j t
+    obtain ⟨X, q, epi⟩ := irr.exists_translate_epi ss i j
+    apply (cancel_epi q).mp
+    change q ≫ t ≫ f = q ≫ t ≫ g
+    rw [← Category.assoc, ← Category.assoc]
+    apply ((actionAdjunction h).homEquiv X b).injective
+    exact ((actionAdjunction h).homEquiv_naturality_right (q ≫ t) f).trans
+      ((congrArg ((actionAdjunction h).homEquiv X a (q ≫ t) ≫ ·) eq).trans
+        ((actionAdjunction h).homEquiv_naturality_right (q ≫ t) g).symm)
+
+variable [Abelian C] [RightRigidCategory C]
+
+/-- The comparison n ↦ [i,n] intertwines the C-action and gives M ≃ Mod_C([i,i]). -/
+def reconstructionFromSimple : ModuleEquivalence C M (RightModules (endAlgebra (h i.rep)).X) := by
+  let := faithful_of_indecomposable ss irr i h
+  let (n : M) : Projective n := projective_of_semisimple ss n
+  let := (exact_of_all_projective (functor h)).2
+  exact { toModuleFunctor := comparisonModuleFunctor h
+          isEquivalence := (reconstructionOfFaithful h).isEquivalence_functor }
+
+end CatLib.ModuleInternalHom

@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Pointed.Classification
+public import CatLib.FusionCategory.Pointed.StabilizerAlgebra
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
 
@@ -40,3 +41,13 @@ public import CatLib.Models.GradedVec.TwistedFusion
 -- equivalence Vec_G^ω ≌ C for some finite G. Together with uniqueness above,
 -- this classifies the categories by (G,[ω]) up to group isomorphism.
 #check CatLib.PointedFusionCategory.exists_twistedGradedEquivalence
+
+-- On a semisimple module category the action g • [i] = [k_g · i] is transitive
+-- exactly when the module category is indecomposable.
+#check CatLib.TwistedGradedVec.indecomposable_iff_pretransitive
+
+-- The graded component [i,j]_g is Hom(k_g · i,j). At any simple i, the internal
+-- End algebra is supported on Stab(i) and its right modules recover the category.
+#check CatLib.TwistedGradedVec.internalHomComponent
+#check CatLib.TwistedGradedVec.internalEndIsoStabilizer
+#check CatLib.TwistedGradedVec.exists_stabilizerAlgebra
