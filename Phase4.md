@@ -118,6 +118,12 @@ linear, strong monoidal and braided.
    reverse tensor category. Consequently `{}_A N` realizes `M ⊠_C N`
    for every linear left module category `N`. The comparison transports
    balanced transformations as well as the exterior functor.
+   Over an algebraically closed field of characteristic zero, semisimplicity
+   of `C_A` implies semisimplicity of its dual and hence separability of
+   `A`. Reversing tensor order gives the criterion for `{}_A C`. Thus if
+   both factors are finite semisimple, the representing category `{}_A N`
+   and every equivalent realization of the product are finite semisimple.
+   [Semisimplicity of relative products](CatLib/FusionCategory/SemisimpleRelativeDeligne.lean).
    [Semisimple relative product](CatLib/FusionCategory/RelativeDeligne.lean),
    [transport](CatLib/TensorCategory/Module/RelativeDeligneTransport.lean),
    [Algebra module product](CatLib/TensorCategory/Module/RelativeDeligneAlgebra.lean),

@@ -569,3 +569,24 @@ end ProductOfFunctors
 #print axioms CatLib.RelativeDeligneTensorProduct.moduleFunctorProduct
 #print axioms CatLib.RelativeDeligneTensorProduct.mapModuleFunctorsIso
 #print axioms CatLib.RelativeDeligneTensorProduct.moduleFunctorProduct_map_app
+
+section SemisimpleProduct
+universe u v w s t
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] {V : Type u} [Category.{v} V] [FusionCategory k V]
+  {M : Type w} [Category.{v} M] [Abelian M] [Linear k M] [FiniteAbelianCategory k M] [MonoidalRightAction V M]
+  [∀ m : M, (MonoidalRightAction.actionLeft V m).Additive] [∀ m : M, (MonoidalRightAction.actionLeft V m).Linear k]
+  [∀ X : V, (MonoidalRightAction.actionRight M X).Linear k]
+  {N : Type s} [Category.{t} N] [Abelian N] [Linear k N] [FiniteAbelianCategory k N]
+  [MonoidalLeftAction V N] [LinearModuleCategory V N k]
+  {P : Type (max s t)} [Category.{t} P] [Abelian P] [Linear k P]
+  (T : RelativeDeligneTensorProduct.{t,max s t} (C := V) (M := M) (N := N) (P := P) k)
+
+example (sM : ∀ m : M, IsFiniteSemisimple m) (sN : ∀ n : N, IsFiniteSemisimple n) (p : P) :
+    IsFiniteSemisimple p := (T.finiteSemisimple k sM sN).2 p
+
+example (A : Mon V) (sA : ∀ m : RightModules A.X, IsFiniteSemisimple m) :
+    IsSeparableAlgebraObject A.X := (RightModules.separable_iff_semisimple k A).2 sA
+end SemisimpleProduct
+
+#print axioms CatLib.RightModules.separable_iff_semisimple
+#print axioms CatLib.RelativeDeligneTensorProduct.finiteSemisimple

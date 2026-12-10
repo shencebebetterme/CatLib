@@ -14,6 +14,7 @@ public import CatLib.FusionCategory.Dimension.Morita
 public import CatLib.FusionCategory.Morita.InvertibleClasses
 public import CatLib.TensorCategory.BraidedAutoequivalence
 public import CatLib.FusionCategory.RelativeDeligne
+public import CatLib.FusionCategory.SemisimpleRelativeDeligne
 public import CatLib.TensorCategory.Module.RelativeDeligneFunctor
 public import CatLib.TensorCategory.Module.DualRigidity
 public import CatLib.TensorCategory.Module.RegularDoubleDual
@@ -158,6 +159,12 @@ product. For finite semisimple `M` over fusion `C`, a presentation
 #check RelativeDeligneTensorProduct.ofRightEquivalence
 #check RelativeDeligneTensorProduct.exists_leftAlgebraPresentation
 #check RelativeDeligneTensorProduct.exists_of_finiteSemisimple
+
+/-! In characteristic zero over an algebraically closed field, a semisimple
+module presentation has separable algebra. For two finite semisimple
+modules, the relative Deligne product is again finite semisimple. -/
+#check RightModules.separable_iff_semisimple
+#check RelativeDeligneTensorProduct.finiteSemisimple
 
 /-! For an algebra `A` the exterior action `(L,n) ↦ L · n` presents
 `{}_A C ⊠_C N ≃ {}_A N`. Taking `N = C_B` gives internal `(A,B)`-bimodules.
