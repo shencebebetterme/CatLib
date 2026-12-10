@@ -6,6 +6,7 @@ public import CatLib.FusionCategory.Center.Morita
 public import CatLib.FusionCategory.Center.DominantMorita
 public import CatLib.FusionCategory.Center.CentralTranslationDominance
 public import CatLib.FusionCategory.Center.UnderlyingModules
+public import CatLib.FusionCategory.Center.UnderlyingBimodules
 public import CatLib.FusionCategory.FiniteDual
 public import CatLib.FusionCategory.SemisimpleDual
 public import CatLib.FusionCategory.Dimension.Morita
@@ -214,6 +215,7 @@ supported on the quotients `X ⊙ s ↠ t` form an indecomposable component. -/
 #check FusionCenter.transportedUnderlying_nonempty_simples
 #check simpleActionOrbit.Component
 #check simpleActionOrbit.indecomposable
+#check FusionCenter.transportedModuleAction
 
 /-! The target group of the central action is `Autᵇʳ(Z(C))`.
 Its elements are linear braided autoequivalences up to monoidal natural

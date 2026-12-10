@@ -31,7 +31,10 @@ linear, strong monoidal and braided.
    algebras in a rigid linear abelian monoidal category, bimodules present
    the entire functor category `Fun_C(C_A,C_B)`. Evaluation at `A_A`
    is inverse to `P ↦ (− ⊗_A P)`, and each component
-   `M ⊗_A F(A_A) ≅ F(M)` intertwines the ambient action.
+   `M ⊗_A F(A_A) ≅ F(M)` intertwines the ambient action. The relative
+   tensor associator identifies consecutive functors with tensoring by
+   `P ⊗_B Q`. For endobimodules this makes Eilenberg–Watts a tensor equivalence.
+   [Composition](CatLib/TensorCategory/Module/BimoduleComposition.lean),
    [Conjugation](CatLib/TensorCategory/Module/MoritaTransport.lean),
    [bimodule equivalence](CatLib/TensorCategory/Module/BimoduleEquivalence.lean),
    [regular dual](CatLib/TensorCategory/Module/RegularDual.lean),
@@ -185,9 +188,12 @@ linear, strong monoidal and braided.
    split induction counit in the dual and the equivalence of centers.
    Dominance thus follows once all central translations lie in the image.
    [Generation by central translations](CatLib/FusionCategory/Center/CentralTranslationDominance.lean).
-   Constructing
-   such a comparison on the orbit component for an arbitrary braided
-   center equivalence remains open.
+   On the full category `C_{U(L)}`, the tensor comparison sends `Y ∈ B` to
+   tensoring by the bimodule `U E I_B(Y)` with its negative left action.
+   Its restriction to the orbit component and the identification of its
+   image on free modules remain open.
+   [Comparison on all modules](CatLib/FusionCategory/Center/UnderlyingBimodules.lean),
+   [bimodule base change](CatLib/TensorCategory/Module/BimoduleBaseChange.lean).
    [Recognition by dominance](CatLib/FusionCategory/Center/DominantMorita.lean),
    [dominant tensor functors](CatLib/FusionCategory/Dimension/Dominant.lean).
    [Canonical Lagrangian algebra](CatLib/FusionCategory/Center/CanonicalLagrangian.lean),

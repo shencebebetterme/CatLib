@@ -489,3 +489,17 @@ end Orbit
 #print axioms CatLib.FusionCenter.transportedUnderlying_nonempty_simples
 #print axioms CatLib.DualModuleCategory.exists_retract_centralTranslation
 #print axioms CatLib.DualModuleCategory.dominant_of_centralTranslations
+
+section BimoduleComposition
+variable {k : Type*} [Field k] {V : Type*} [Category* V] [FusionCategory k V] (A : Mon V)
+
+example : (tensorByBimodule.bimoduleEquivalence k A A).functor.Monoidal := inferInstance
+
+example (P Q : Bimod A A) (m : RightModules A.X) :
+    (tensorByBimodule Q).obj ((tensorByBimodule P).obj m) ≅ (tensorByBimodule (P.tensorBimod Q)).obj m :=
+  tensorByBimodule.compositionApp P Q m
+end BimoduleComposition
+
+#print axioms CatLib.Bimodule.mapMonoidal
+#print axioms CatLib.tensorByBimodule.exactRepresentationMonoidal
+#print axioms CatLib.FusionCenter.transportedBimoduleFunctorMonoidal
