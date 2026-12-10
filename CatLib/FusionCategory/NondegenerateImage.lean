@@ -1,5 +1,6 @@
 module
 
+public import CatLib.CategoryTheory.Monoidal.SumOfUnits
 public import CatLib.FusionCategory.EssentialImage
 public import CatLib.FusionCategory.MugerDoubleCentralizer
 
@@ -73,15 +74,6 @@ theorem nondegenerate_reverse [BraidedCategory C] [HasZeroMorphisms C] [HasFinit
   rw [← nd]
   exact propext ⟨fun h Y hy => (centralizes_reverse_iff X Y).mp (h Y hy),
     fun h Y hy => (centralizes_reverse_iff X Y).mpr (h Y hy)⟩
-
-/-- A tensor embedding detects finite sums of units via `F(⊕ 𝟙) ≅ ⊕ 𝟙`. -/
-theorem isSumOfTensorUnits_map_iff [Preadditive C] [Preadditive D] [HasFiniteBiproducts C]
-    [HasFiniteBiproducts D] (F : C ⥤ D) [F.Additive] [F.Monoidal]
-    (ff : F.FullyFaithful) (X : C) : IsSumOfTensorUnits (F.obj X) ↔ IsSumOfTensorUnits X := by
-  let u (n : ℕ) : F.obj (⨁ fun _ : Fin n => 𝟙_ C) ≅ ⨁ fun _ : Fin n => 𝟙_ D :=
-    F.mapBiproduct _ ≪≫ biproduct.mapIso (fun _ => (Functor.Monoidal.εIso F).symm)
-  exact ⟨fun ⟨n,⟨e⟩⟩ => ⟨n,⟨ff.preimageIso (e ≪≫ (u n).symm)⟩⟩,
-    fun ⟨n,⟨e⟩⟩ => ⟨n,⟨F.mapIso e ≪≫ u n⟩⟩⟩
 
 end
 
