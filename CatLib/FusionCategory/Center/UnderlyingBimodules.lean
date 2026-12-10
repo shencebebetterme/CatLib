@@ -1,8 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Center.UnderlyingModules
-public import CatLib.TensorCategory.Module.BimoduleBaseChange
-public import CatLib.TensorCategory.Module.BimoduleComposition
+public import CatLib.TensorCategory.Condensation.CentralBimodules
 
 /-! # The bimodule comparison associated to an equivalence of centers
 
@@ -19,27 +18,6 @@ namespace CatLib
 open CategoryTheory MonoidalCategory Limits
 open scoped CategoryTheory.Obj
 set_option backward.isDefEq.respectTransparency false
-
-namespace RightModules
-variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C] (L : Mon C) [IsCommMonObj L.X]
-
-/-- The lift to bimodules for the negative crossing uses the left action `r ∘ c⁻¹_{M,L}`. -/
-def negativeBimoduleLift : RightModules L.X ⥤ Bimod L L := by
-  let c := commutative_reverse L.X
-  letI := reverseBraiding C
-  letI := c
-  exact toBraidedBimod L
-
-/-- For the tensor `⊗₋`, the negative bimodule lift preserves the relative product. -/
-@[instance_reducible] def negativeBimoduleLiftMonoidal [HasCoequalizers C]
-    [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorLeft X)] [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorRight X)] :
-    letI := negativeMonoidal L.X
-    (negativeBimoduleLift L).Monoidal := by
-  let c := commutative_reverse L.X
-  letI := reverseBraiding C
-  letI := c
-  exact toBraidedBimodMonoidal L
-end RightModules
 
 namespace FusionCenter
 variable {k : Type*} [Field k] [IsAlgClosed k] {B C : Type*} [Category* B] [Category* C]
@@ -67,6 +45,40 @@ def transportedModuleAction : B ⥤ RightExactModuleFunctor C (RightModules (A).
   transportedBimoduleFunctor E ⋙ tensorByBimodule.exactRepresentation k (A) (A)
 
 instance : (transportedModuleAction E).Monoidal := by unfold transportedModuleAction; infer_instance
+
+open tensorByBimodule
+instance : (transportedModuleAction E).Additive where
+  map_add {X Y f g} := by
+    let H := transportedBimoduleFunctor E
+    let K := (transportedAlgebraModules E).functor
+    let : K.Additive := Functor.additive_of_preserves_binary_products _
+    apply ObjectProperty.hom_ext
+    apply ModuleFunctor.Hom.ext
+    ext m
+    apply (cancel_epi (π (H.obj X) m)).mp
+    change π _ m ≫ (mapApp (H.map (f + g)) m).f =
+      π _ m ≫ ((mapApp (H.map f) m).f + (mapApp (H.map g) m).f)
+    rw [Preadditive.comp_add, π_mapApp, π_mapApp, π_mapApp]
+    change m.A ◁ (K.map (f + g)).f.f ≫ _ = m.A ◁ (K.map f).f.f ≫ _ + m.A ◁ (K.map g).f.f ≫ _
+    rw [K.map_add]
+    change m.A ◁ ((K.map f).f.f + (K.map g).f.f) ≫ _ = _
+    simp
+
+instance : (transportedModuleAction E).Linear k where
+  map_smul {X Y} f r := by
+    let H := transportedBimoduleFunctor E
+    let K := (transportedAlgebraModules E).functor
+    let : K.Linear k := transportedAlgebraModules_linear E
+    apply ObjectProperty.hom_ext
+    apply ModuleFunctor.Hom.ext
+    ext m
+    apply (cancel_epi (π (H.obj X) m)).mp
+    change π _ m ≫ (mapApp (H.map (r • f)) m).f = π _ m ≫ (r • (mapApp (H.map f) m).f)
+    rw [Linear.comp_smul, π_mapApp, π_mapApp]
+    change m.A ◁ (K.map (r • f)).f.f ≫ _ = r • (m.A ◁ (K.map f).f.f ≫ _)
+    rw [K.map_smul]
+    change m.A ◁ (r • (K.map f).f.f) ≫ _ = _
+    simp
 
 end FusionCenter
 end CatLib

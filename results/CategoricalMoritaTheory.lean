@@ -7,6 +7,7 @@ public import CatLib.FusionCategory.Center.DominantMorita
 public import CatLib.FusionCategory.Center.CentralTranslationDominance
 public import CatLib.FusionCategory.Center.UnderlyingModules
 public import CatLib.FusionCategory.Center.UnderlyingBimodules
+public import CatLib.FusionCategory.Center.MoritaCriterion
 public import CatLib.FusionCategory.FiniteDual
 public import CatLib.FusionCategory.SemisimpleDual
 public import CatLib.FusionCategory.Dimension.Morita
@@ -234,3 +235,9 @@ comparison `B^rev → Fun_C(M,M)` therefore gives a Morita witness. -/
 #check DualModuleCategory.exists_retract_centralTranslation
 #check isEquivalence_iff_globalFPDim_of_dominant
 #check morita_of_centerEquivalence_of_dominant
+
+/-! Over an algebraically closed field of characteristic zero, fusion categories
+are categorically Morita equivalent exactly when their centers are linearly
+braided tensor equivalent, `C ∼ B ↔ Z(C) ≃ᵇʳ Z(B)`. -/
+
+#check categoricallyMoritaEquivalent_iff_equivalentCenters

@@ -503,3 +503,18 @@ end BimoduleComposition
 #print axioms CatLib.Bimodule.mapMonoidal
 #print axioms CatLib.tensorByBimodule.exactRepresentationMonoidal
 #print axioms CatLib.FusionCenter.transportedBimoduleFunctorMonoidal
+
+section CenterCriterion
+universe u v
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+  {V : Type u} [Category.{v} V] [FusionCategory k V] {B : Type*} [Category* B] [FusionCategory k B]
+
+example (h : HaveEquivalentCenters k V B) : AreCategoricallyMoritaEquivalent.{max u v,v} k V B :=
+  categoricallyMoritaEquivalent_iff_equivalentCenters.mpr h
+
+example (E : LinearBraidedEquivalence k (Center B) (Center V)) :
+    AreCategoricallyMoritaEquivalent.{max u v,v} k V B := E.moritaOfCenters
+end CenterCriterion
+
+#print axioms CatLib.LinearBraidedEquivalence.moritaOfCenters
+#print axioms CatLib.categoricallyMoritaEquivalent_iff_equivalentCenters

@@ -148,7 +148,10 @@ linear, strong monoidal and braided.
    [construction](CatLib/FusionCategory/Center/FullCenter.lean),
    [universal property](CatLib/TensorCategory/Module/FullCenter.lean). The
    definition is due to Davydov, [*Centre of an algebra*, §4](https://arxiv.org/abs/0908.1250).
-9. **Center criterion.** A linear tensor equivalence `F : C ≃ D` induces a
+9. **Center criterion.** Over an algebraically closed field of characteristic
+   zero, `C ∼ B ↔ Z(C) ≃ᵇʳ Z(B)`.
+   [Morita criterion](CatLib/FusionCategory/Center/MoritaCriterion.lean).
+   A linear tensor equivalence `F : C ≃ D` induces a
    braided equivalence `Z(C) ≃ Z(D)`. Its crossing on `F(X),F(S)` is the
    image of the original crossing conjugated by the tensorators of `F`.
    The same equivalence makes `C` and `D` Morita equivalent using the regular
@@ -190,8 +193,13 @@ linear, strong monoidal and braided.
    [Generation by central translations](CatLib/FusionCategory/Center/CentralTranslationDominance.lean).
    On the full category `C_{U(L)}`, the tensor comparison sends `Y ∈ B` to
    tensoring by the bimodule `U E I_B(Y)` with its negative left action.
-   Its restriction to the orbit component and the identification of its
-   image on free modules remain open.
+   A free central module `Z ⊗ L` represents translation by `Z`. Separability
+   makes the action of every central module a retract of such a translation,
+   so it preserves the orbit. Restricting functors and their lineators to
+   the component yields the dominant tensor functor and hence the Morita
+   witness.
+   [Free central action](CatLib/TensorCategory/Condensation/CentralBimodules.lean),
+   [restriction to the component](CatLib/FusionCategory/Center/OrbitMorita.lean),
    [Comparison on all modules](CatLib/FusionCategory/Center/UnderlyingBimodules.lean),
    [bimodule base change](CatLib/TensorCategory/Module/BimoduleBaseChange.lean).
    [Recognition by dominance](CatLib/FusionCategory/Center/DominantMorita.lean),

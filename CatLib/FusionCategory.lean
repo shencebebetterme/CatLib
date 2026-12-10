@@ -28,6 +28,7 @@ public import CatLib.FusionCategory.Center.Morita
 public import CatLib.FusionCategory.Center.LagrangianTransport
 public import CatLib.FusionCategory.Center.UnderlyingModules
 public import CatLib.FusionCategory.Center.UnderlyingBimodules
+public import CatLib.FusionCategory.Center.MoritaCriterion
 public import CatLib.FusionCategory.Center.CentralTranslationDominance
 public import CatLib.FusionCategory.FiniteDual
 public import CatLib.FusionCategory.SemisimpleDual
