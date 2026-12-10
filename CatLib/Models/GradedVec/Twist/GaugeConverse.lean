@@ -1,5 +1,6 @@
 module
 
+public import CatLib.CategoryTheory.Linear.SchurIso
 public import CatLib.Models.GradedVec.Twist.LineAssociator
 
 /-! # Detecting cohomology on the homogeneous lines
@@ -12,16 +13,6 @@ by its tensorators on k_a ⊗ k_b. Their scalars form a two-cochain j with ω = 
 noncomputable section
 namespace CatLib
 open CategoryTheory CategoryTheory.MonoidalCategory
-
-/-- If End(X) = k via the scalar map, every automorphism of X is a unit scalar. -/
-theorem exists_unit_smul_id {k : Type*} [Field k] {C : Type*} [Category* C]
-    [Preadditive C] [Linear k C] {X : C} (h : Function.Bijective (algebraMap k (End X))) (e : X ≅ X) :
-    ∃ j : kˣ, e.hom = (j : k) • 𝟙 X := by
-  let t := (Units.mapEquiv (AlgEquiv.ofBijective (Algebra.ofId k (End X)) h).toMulEquiv).trans (Aut.unitsEndEquivAut X)
-  obtain ⟨j, hj⟩ := t.surjective (Aut.of e)
-  have eq := congrArg (fun a : Aut X => a.asIso.hom) hj
-  change (algebraMap k (End X) (j : k)).asHom = e.hom at eq
-  exact ⟨j, by simpa [Algebra.algebraMap_eq_smul_one] using eq.symm⟩
 
 namespace TwistedGradedVec
 open GradedVec

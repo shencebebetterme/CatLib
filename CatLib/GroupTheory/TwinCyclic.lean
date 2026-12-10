@@ -3,7 +3,7 @@ module
 public import CatLib.GroupTheory.SubgroupAlgebraCochain
 public import Mathlib.Algebra.Category.Grp.Injective
 public import Mathlib.Algebra.Group.TypeTags.Hom
-public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import CatLib.GroupTheory.RootableUnits
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 /-! # Relative uniqueness of multiplication cochains
@@ -192,20 +192,6 @@ theorem exists_gauge_of_cyclic_quotient [IsCyclic (H ⧸ N)] [RootableBy A ℕ] 
   rw [← map_mul, ← map_mul, lift_mul_lift, map_mul q, map_mul r, hr]
 
 end GroupMultiplier
-
-/-- Over an algebraically closed field, every unit u has an n-th root
-in kˣ for n > 0. This choice of roots is local to applications. -/
-@[instance_reducible] noncomputable def rootableByUnitsOfIsAlgClosed
-    (k : Type*) [Field k] [IsAlgClosed k] :
-    RootableBy kˣ ℕ :=
-  rootableByOfPowLeftSurj _ _ fun {n} hn u => by
-    obtain ⟨a, ha⟩ := IsAlgClosed.exists_pow_nat_eq (u : k) (Nat.pos_of_ne_zero hn)
-    have hne : a ≠ 0 := by
-      rintro rfl
-      exact u.ne_zero (ha.symm.trans (zero_pow hn))
-    refine ⟨Units.mk0 a hne, Units.ext ?_⟩
-    rw [Units.val_pow_eq_pow_val]
-    exact ha
 
 namespace IsSubgroupAlgebraCochain
 

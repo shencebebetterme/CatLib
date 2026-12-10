@@ -1,5 +1,6 @@
 module
 
+public import CatLib.CategoryTheory.Monoidal.InvertibleMap
 public import CatLib.FusionCategory.Center.IdentityAut
 public import Mathlib.Algebra.Group.Units.Equiv
 
@@ -20,15 +21,6 @@ set_option backward.isDefEq.respectTransparency false
 
 section
 variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
-
-/-- A strong monoidal functor carries a two-sided tensor inverse to a
-two-sided tensor inverse, using its tensorators and unit constraint. -/
-theorem IsTensorInvertible.map {X : C} (hx : IsTensorInvertible X)
-    (F : C ⥤ D) [F.Monoidal] : IsTensorInvertible (F.obj X) := by
-  obtain ⟨Y, ⟨e⟩, ⟨f⟩⟩ := hx
-  exact ⟨F.obj Y,
-    ⟨Functor.Monoidal.μIso F X Y ≪≫ F.mapIso e ≪≫ (Functor.Monoidal.εIso F).symm⟩,
-    ⟨Functor.Monoidal.μIso F Y X ≪≫ F.mapIso f ≪≫ (Functor.Monoidal.εIso F).symm⟩⟩
 
 variable [BraidedCategory C] [BraidedCategory D]
 

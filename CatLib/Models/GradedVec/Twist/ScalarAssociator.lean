@@ -15,13 +15,6 @@ noncomputable section
 namespace CatLib
 open CategoryTheory CategoryTheory.MonoidalCategory
 
-/-- For End(X) = k any two isomorphisms X ≅ Y differ by a unit scalar. -/
-theorem exists_unit_smul_iso {k : Type*} [Field k] {C : Type*} [Category* C] [Preadditive C] [Linear k C]
-    {X Y : C} (h : Function.Bijective (algebraMap k (End X))) (p q : X ≅ Y) :
-    ∃ r : kˣ, p.hom = (r : k) • q.hom := by
-  obtain ⟨r, hr⟩ := exists_unit_smul_id h (p ≪≫ q.symm)
-  exact ⟨r, by simpa [Linear.smul_comp] using congrArg (· ≫ q.hom) hr⟩
-
 namespace GradedVec
 universe u
 variable {k G : Type u} [Field k] [Group G]
