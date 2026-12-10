@@ -10,6 +10,7 @@ public import CatLib.Models.GradedVec.Twist.DoubleSubcategoryClassification
 public import CatLib.Models.GradedVec.Twist.DoubleLagrangian
 public import CatLib.GroupTheory.EtaleEquivariance
 public import CatLib.Models.GradedVec.Twist.EtaleLocalCenter
+public import CatLib.Models.GradedVec.Twist.EtaleFullCenter
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -229,6 +230,11 @@ The Lagrangian case has full support and needs only (H,γ). -/
 #check CatLib.TwistedGradedVec.connectedEtale_iff_datum
 #check CatLib.TwistedGradedVec.connectedEtale_iff_unitaryDatum
 #check CatLib.TwistedGradedVec.lagrangian_iff_fullSupport
+
+/-! Evaluation at 1 identifies A(H,H,γ,ε_γ) with Z(k_γ[H]).
+Morita equivalent subgroup algebras therefore yield isomorphic section algebras. -/
+#check CatLib.TwistedEtaleDatum.fullSupportIsoFullCenter
+#check CatLib.TwistedEtaleDatum.fullSupport_iso_of_morita
 
 /-! ## The quotient group after condensation
 

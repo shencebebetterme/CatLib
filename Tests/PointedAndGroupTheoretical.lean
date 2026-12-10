@@ -353,6 +353,18 @@ example (H : Subgroup G) (γ : H → H → ℂˣ) (hγ : IsSubgroupAlgebraCochai
     IsLagrangianAlgebra ℂ (hγ.fullSupport.algebra h n).X :=
   (hγ.fullSupport.lagrangian_iff h n).mpr rfl
 
+noncomputable example (H : Subgroup G) (γ : H → H → ℂˣ) (hγ : IsSubgroupAlgebraCochain ω H γ) :
+    hγ.fullSupport.algebra h n ≅ subgroupFullCenter h H γ hγ :=
+  TwistedEtaleDatum.fullSupportIsoFullCenter h n hγ
+
+example (H K : Subgroup G) (γ : H → H → ℂˣ) (ψ : K → K → ℂˣ)
+    (hγ : IsSubgroupAlgebraCochain ω H γ) (hψ : IsSubgroupAlgebraCochain ω K ψ)
+    (mor : AlgebraMoritaEquivalent
+      (GradedVec.SubgroupAlgebra.algebra H (Set.toFinite _) γ hγ h)
+      (GradedVec.SubgroupAlgebra.algebra K (Set.toFinite _) ψ hψ h)) :
+    Nonempty (hγ.fullSupport.algebra h n ≅ hψ.fullSupport.algebra h n) :=
+  TwistedEtaleDatum.fullSupport_iso_of_morita h n hγ hψ mor
+
 example (L : Mon (Center (TwistedGradedVec ω h))) (hL : IsConnectedEtaleAlgebraObject ℂ L.X) :
     ∃ P : TwistedEtaleDatum ω, Nonempty (L ≅ P.algebra h n) :=
   (connectedEtale_iff_datum h n L).mp hL
@@ -485,3 +497,8 @@ end ComplexDouble
 #print axioms TwistedEtaleDatum.exists_local_center_equivalence
 #print axioms TwistedGradedVec.connectedEtale_condensation
 #print axioms TwistedGradedVec.lagrangian_iff_circle_fullSupport
+#print axioms FullCenter.algebraIso_of_morita
+#print axioms FullCenter.central_of_epi
+#print axioms FullCenter.lift_isMonHom
+#print axioms TwistedEtaleDatum.fullSupportIsoFullCenter
+#print axioms TwistedEtaleDatum.fullSupport_iso_of_morita
