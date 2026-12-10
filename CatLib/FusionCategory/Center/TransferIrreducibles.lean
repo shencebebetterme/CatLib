@@ -1,5 +1,6 @@
 module
 
+public import CatLib.CategoryTheory.Semisimple.SimpleSubobjects
 public import CatLib.FusionCategory.Center.TransferRepresentation
 public import CatLib.FusionCategory.Center.Fusion
 
@@ -59,23 +60,7 @@ theorem transferExtension_comp (p : PivotalStructure C) (ρ : GrothendieckRing C
   change E _ = E _ * E _
   simp only [Preadditive.sum_comp, Linear.smul_comp, map_sum, map_smul, row, Finset.mul_sum, mul_smul_comm]
 
-/-- A nonzero map from a simple into a finite semisimple object splits. -/
-theorem simple_map_retract {D : Type*} [Category* D] [Abelian D] {Z U : D} [Simple Z]
-    (hU : IsFiniteSemisimple U) {f : Z ⟶ U} (nf : f ≠ 0) : ∃ t : U ⟶ Z, f ≫ t = 𝟙 Z := by
-  classical
-  obtain ⟨n,A,hA,⟨e⟩⟩ := hU
-  let π (i : Fin n) := e.hom ≫ biproduct.π A i
-  have existsComp : ∃ i, f ≫ π i ≠ 0 := by
-    by_contra! all
-    apply nf
-    apply (cancel_mono e.hom).mp
-    apply biproduct.hom_ext
-    intro j
-    simpa only [Category.assoc, zero_comp] using all j
-  obtain ⟨i,hi⟩ := existsComp
-  let := hA i
-  let := (isIso_iff_nonzero (f ≫ π i)).mpr hi
-  exact ⟨π i ≫ inv (f ≫ π i),by rw [← Category.assoc, IsIso.hom_inv_id]⟩
+alias simple_map_retract := IsFiniteSemisimple.simple_map_retract
 
 /-- Irreducibility over the complex numbers means that the matrices of the
 simple basis objects have no proper nonzero common invariant subspace. -/
