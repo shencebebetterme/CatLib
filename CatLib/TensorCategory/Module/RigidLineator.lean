@@ -122,9 +122,9 @@ theorem hom_inv (m : M) : δₗ F X m ≫ inverse F Y X m = 𝟙 _ := by
 def iso (m : M) : F.obj (X ⊙ₗ m) ≅ X ⊙ₗ F.obj m :=
   ⟨δₗ F X m, inverse F Y X m, hom_inv F Y X m, inv_hom F Y X m⟩
 
-/-- An oplax module functor over a left-rigid category is strong. -/
-@[instance_reducible] def strong [LeftRigidCategory C] : F.LeftLinear C := by
-  letI (X : C) (m : M) : IsIso (δₗ F X m) := (iso F (ᘁX) X m).isIso_hom
+/-- Inverting each colineator preserves the oplax structure and gives `μₗ = δₗ⁻¹`. -/
+@[instance_reducible] def strongOfIsIso [∀ (X : C) (m : M), IsIso (δₗ F X m)] :
+    F.LeftLinear C := by
   refine {
     μₗ := fun X m => inv (δₗ F X m)
     μₗ_naturality_left := ?_
@@ -145,6 +145,11 @@ def iso (m : M) : F.obj (X ⊙ₗ m) ≅ X ⊙ₗ F.obj m :=
   · intro m
     apply (cancel_epi (δₗ F (𝟙_ C) m)).mp
     simp
+
+/-- An oplax module functor over a left-rigid category is strong. -/
+@[instance_reducible] def strong [LeftRigidCategory C] : F.LeftLinear C := by
+  letI (X : C) (m : M) : IsIso (δₗ F X m) := (iso F (ᘁX) X m).isIso_hom
+  exact strongOfIsIso (C := C) F
 
 end ModuleColineator
 end CatLib

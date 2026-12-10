@@ -1,6 +1,6 @@
 module
 
-public import CatLib.TensorCategory.Module.RegularModuleFunctors
+public import CatLib.TensorCategory.Module.RegularMonoidal
 public import CatLib.TensorCategory.FiniteTensor
 public import CatLib.CategoryTheory.Monoidal.Duality.TensorAdjoints
 
@@ -52,29 +52,14 @@ attribute [local instance] endofunctorMonoidalCategory
 
 /-- The regular comparison sends the unit to right translation by the unit via `ρ⁻¹`. -/
 def regularUnitIso : 𝟙_ (RightExactModuleFunctor C C C k) ≅
-    (regularExactAction k C).obj (𝟙_ C) := by
-  let e : (id C C).toFunctor ≅ (actionRightModuleFunctor (C := C) (𝟙_ C)).toFunctor := Functor.Monoidal.εIso (tensoringRight C)
-  have h : IsModuleNatTrans C (F := (id C C).toFunctor)
-      (G := (actionRightModuleFunctor (C := C) (𝟙_ C)).toFunctor) e.hom := by
-    intro X m
-    change 𝟙 _ ≫ (ρ_ (X ⊗ m)).inv = X ◁ (ρ_ m).inv ≫ (α_ X m _).inv
-    monoidal
-  exact ObjectProperty.isoMk _ (isoMk e h (h.inv e))
+    (regularExactAction k C).obj (𝟙_ C) :=
+  ObjectProperty.isoMk _ (regularActionUnitIso C)
 
 /-- The tensorator for consecutive right translations has components `α_{m,X,Y}`. -/
 def regularTensorIso (X Y : C) :
     (regularExactAction k C).obj X ⊗ (regularExactAction k C).obj Y ≅
-      (regularExactAction k C).obj (X ⊗ Y) := by
-  let e : ((actionRightModuleFunctor (C := C) X).comp (actionRightModuleFunctor Y)).toFunctor ≅
-      (actionRightModuleFunctor (C := C) (X ⊗ Y)).toFunctor := Functor.Monoidal.μIso (tensoringRight C) X Y
-  have h : IsModuleNatTrans C
-      (F := ((actionRightModuleFunctor (C := C) X).comp (actionRightModuleFunctor Y)).toFunctor)
-      (G := (actionRightModuleFunctor (C := C) (X ⊗ Y)).toFunctor) e.hom := by
-    intro Z m
-    change ((α_ Z (m ⊗ X) Y).inv ≫ (α_ Z m X).inv ▷ Y) ≫ (α_ (Z ⊗ m) X Y).hom =
-      Z ◁ (α_ m X Y).hom ≫ (α_ Z m (X ⊗ Y)).inv
-    monoidal
-  exact ObjectProperty.isoMk _ (isoMk e h (h.inv e))
+      (regularExactAction k C).obj (X ⊗ Y) :=
+  ObjectProperty.isoMk _ (regularActionTensorIso C X Y)
 
 instance : (regularDualEquivalence k C).functor.Monoidal :=
   Functor.CoreMonoidal.toMonoidal {
