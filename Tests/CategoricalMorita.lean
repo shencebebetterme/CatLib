@@ -455,3 +455,16 @@ end CanonicalTensor
 #print axioms CatLib.FusionCenter.canonicalAlgebraModulesMonoidal
 #print axioms CatLib.FusionCenter.transportedAlgebraModulesMonoidal
 #print axioms CatLib.HaveEquivalentCenters.exists_lagrangian_tensorEquivalence
+
+
+section UnderlyingModules
+variable {k : Type*} [Field k] {V : Type*} [Category* V] [FusionCategory k V]
+
+example (A : V) [MonObj A] : LinearModuleCategory V (RightModules A) k := inferInstance
+
+example (A : Mon (Center V)) (h : IsSeparableAlgebraObject A.X) :
+    IsExactModuleAction V (RightModules ((Center.forget V).mapMon.obj A).X) :=
+  FusionCenter.exactAction_underlyingAlgebra k A h
+end UnderlyingModules
+
+#print axioms CatLib.FusionCenter.transportedUnderlying_modules

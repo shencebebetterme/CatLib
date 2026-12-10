@@ -167,7 +167,10 @@ linear, strong monoidal and braided.
    its category of right modules is linearly tensor equivalent to `B` by
    `V ↦ E(I_B(V))`. The change of center along `E` preserves relative
    tensor products, for either choice of crossing, by preservation of the
-   balancing coequalizer.
+   balancing coequalizer. Forgetting the half-braiding of `L` preserves
+   its separability section. Thus `C_{U(L)}` is a finite semisimple exact
+   module category over `C`.
+   [Underlying central algebra modules](CatLib/FusionCategory/Center/UnderlyingModules.lean),
    [Canonical tensor equivalence](CatLib/FusionCategory/Center/InducedModuleEquivalence.lean),
    [Braided change of base](CatLib/TensorCategory/Condensation/BraidedBaseChange.lean).
    For a nonzero indecomposable finite semisimple module category `M`,

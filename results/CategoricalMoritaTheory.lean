@@ -4,7 +4,7 @@ public import CatLib.FusionCategory.RegularDual
 public import CatLib.FusionCategory.DoubleDual
 public import CatLib.FusionCategory.Center.Morita
 public import CatLib.FusionCategory.Center.DominantMorita
-public import CatLib.FusionCategory.Center.LagrangianTransport
+public import CatLib.FusionCategory.Center.UnderlyingModules
 public import CatLib.FusionCategory.FiniteDual
 public import CatLib.FusionCategory.SemisimpleDual
 public import CatLib.FusionCategory.Dimension.Morita
@@ -204,6 +204,11 @@ zero, `L` is Lagrangian in `Z(C)`. -/
 `E(I_B(𝟙))` in `Z(C)` recovers `B` as a linear tensor category using `⊗₋`. -/
 #check FusionCenter.transportedAlgebraModules
 #check HaveEquivalentCenters.exists_lagrangian_tensorEquivalence
+
+/-! Forgetting the half-braiding of `L` yields the finite semisimple exact
+`C`-module category `C_{U(L)}`. -/
+
+#check FusionCenter.transportedUnderlying_modules
 
 /-! The target group of the central action is `Autᵇʳ(Z(C))`.
 Its elements are linear braided autoequivalences up to monoidal natural
