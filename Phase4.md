@@ -125,7 +125,10 @@ linear, strong monoidal and braided.
    family of left module endofunctors. Every Morita comparison gives its
    witness these commuting actions. CatLib defines inverse pairs through
    universal balanced products equipped with both outer actions and proves
-   that the regular bimodule is its own inverse. Constructing inverses for
+   the right unit law `{}_C M ⊠_D D_D ≃ {}_C M_D` for every bimodule with
+   separately right-exact bilinear right action. Its outer lineators are
+   the given interchange and the right associator. In particular the
+   regular bimodule is its own inverse. Constructing inverses for
    general Morita witnesses remains open.
    [Commuting actions](CatLib/TensorCategory/Module/BimoduleCategory.lean),
    [inverse bimodule categories](CatLib/TensorCategory/Module/InvertibleBimoduleCategory.lean).

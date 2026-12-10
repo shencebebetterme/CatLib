@@ -135,6 +135,33 @@ open CategoryTheory MonoidalCategory Limits
 variable (k : Type*) [Field k] (C M : Type*) [Category* C] [MonoidalCategory C]
   [Category* M] [MonoidalRightAction C M] [Abelian C] [Abelian M] [Linear k C] [Linear k M]
 
+/-- Separate right exactness and linearity of the translations make the
+balanced bifunctor `(m,Y) ↦ m · Y` right exact and bilinear. -/
+theorem rightExact_regularTensor
+    (h₁ : ∀ Y : C, rightExactLinear k M M (MonoidalRightAction.actionRight M Y))
+    (h₂ : ∀ m : M, rightExactLinear k C M (MonoidalRightAction.actionLeft C m)) :
+    rightExactBilinear k M C M (BalancedBifunctor.regularTensor C M).toFunctor := by
+  let T := (BalancedBifunctor.regularTensor C M).toFunctor
+  constructor
+  · intro Y
+    let R := MonoidalRightAction.actionRight M Y
+    let : PreservesFiniteColimits R := (h₁ Y).1
+    let : R.Linear k := (h₁ Y).2
+    let e : R ≅ Prod.sectL M Y ⋙ T := NatIso.ofComponents (fun m => Iso.refl _) (by
+      intro a b f
+      change MonoidalRightAction.actionHomLeft f Y ≫ 𝟙 _ = 𝟙 _ ≫ MonoidalRightAction.actionHom f (𝟙 Y)
+      simp)
+    exact ⟨preservesFiniteColimits_of_natIso e, Functor.linear_of_iso k e⟩
+  · intro m
+    let L := MonoidalRightAction.actionLeft C m
+    let : PreservesFiniteColimits L := (h₂ m).1
+    let : L.Linear k := (h₂ m).2
+    let e : L ≅ Prod.sectR m C ⋙ T := NatIso.ofComponents (fun n => Iso.refl _) (by
+      intro X Y f
+      change MonoidalRightAction.actionHomRight m f ≫ 𝟙 _ = 𝟙 _ ≫ MonoidalRightAction.actionHom (𝟙 m) f
+      simp)
+    exact ⟨preservesFiniteColimits_of_natIso e, Functor.linear_of_iso k e⟩
+
 /-- For a right-exact bilinear right action, `M` realizes `M ⊠_C C`. The
 universal restriction sees all balanced natural transformations. -/
 def regularRight (h : rightExactBilinear k M C M (BalancedBifunctor.regularTensor C M).toFunctor) :
@@ -159,20 +186,10 @@ def regularRight (h : rightExactBilinear k M C M (BalancedBifunctor.regularTenso
 regular module over itself is realized by `(x,y) ↦ x ⊗ y`. -/
 def regularSelf [RigidCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] :
     RelativeDeligneTensorProduct (C := C) (M := C) (N := C) (P := C) k := by
-  apply regularRight
-  let T := (BalancedBifunctor.regularTensor C C).toFunctor
-  constructor
+  apply regularRight _ _ _ (rightExact_regularTensor k C C _ _)
   · intro Y
-    let e : tensorRight Y ≅ Prod.sectL C Y ⋙ T := NatIso.ofComponents (fun X => Iso.refl (X ⊗ Y)) (by
-      intro X X' f
-      change f ▷ Y ≫ 𝟙 _ = 𝟙 _ ≫ (f ⊗ₘ 𝟙 Y)
-      simp)
-    exact ⟨preservesFiniteColimits_of_natIso e, Functor.linear_of_iso k e⟩
+    exact ⟨inferInstanceAs (PreservesFiniteColimits (tensorRight Y)), inferInstanceAs ((tensorRight Y).Linear k)⟩
   · intro X
-    let e : tensorLeft X ≅ Prod.sectR X C ⋙ T := NatIso.ofComponents (fun Y => Iso.refl (X ⊗ Y)) (by
-      intro Y Y' f
-      change X ◁ f ≫ 𝟙 _ = 𝟙 _ ≫ (𝟙 X ⊗ₘ f)
-      simp)
-    exact ⟨preservesFiniteColimits_of_natIso e, Functor.linear_of_iso k e⟩
+    exact ⟨inferInstanceAs (PreservesFiniteColimits (tensorLeft X)), inferInstanceAs ((tensorLeft X).Linear k)⟩
 
 end CatLib.RelativeDeligneTensorProduct

@@ -89,59 +89,131 @@ structure InverseBimoduleCategories where
 
 
 namespace BimoduleTensorProduct
-variable {C : Type*} [Category* C] [MonoidalCategory C]
-local notation "T" => BalancedBifunctor.regularTensor C C
+section RightUnit
+variable {C D M : Type*} [Category* C] [MonoidalCategory C] [Category* D] [MonoidalCategory D]
+  [Category* M] [MonoidalRightAction D M]
+local notation "T" => BalancedBifunctor.regularTensor D M
 
-/-- The two outer lineators on the balanced tensor `(m,n) ↦ m ⊗ n` are the
+private theorem first_map (n : D) {m m' : M} (f : m ⟶ m') :
+    ((T).first n).map f = (actionRight M n).map f := actionHom_id f n
+
+private theorem second_map (m : M) {n n' : D} (f : n ⟶ n') :
+    ((T).second m).map f = m ⊴ᵣ f := id_actionHom m f
+
+private theorem first_obj (n : D) (m : M) : ((T).first n).obj m = (actionRight M n).obj m := rfl
+private theorem second_obj (m : M) (n : D) : ((T).second m).obj n = m ⊙ᵣ n := rfl
+
+/-- The slice `Y ↦ m · Y` is a right module functor from the regular module.
+Its lineator is the associator `(m · Y) · Z ≅ m · (Y ⊗ Z)`. -/
+@[instance_reducible] def regularSliceRight (m : M) : ((T).second m).RightLinear D where
+  μᵣ n Y := (αᵣ m n Y).inv
+  δᵣ n Y := (αᵣ m n Y).hom
+  μᵣ_naturality_right := by
+    intro n y z g
+    simpa only [second_map, second_obj, selfRightAction_actionHomRight, id_actionHom, actionHomRight_id,
+      id_tensorHom] using actionAssocIso_inv_naturality (𝟙 m) (𝟙 n) g
+  μᵣ_naturality_left := by
+    intro n n' g y
+    simpa only [second_map, selfRightAction_actionHomLeft, id_actionHom, actionHom_id,
+      tensorHom_id] using actionAssocIso_inv_naturality (𝟙 m) g (𝟙 y)
+  δᵣ_naturality_right := by
+    intro n y z g
+    simpa only [second_map, second_obj, selfRightAction_actionHomRight, id_actionHom, actionHomRight_id,
+      id_tensorHom] using actionAssocIso_hom_naturality (𝟙 m) (𝟙 n) g
+  δᵣ_naturality_left := by
+    intro n n' g y
+    simpa only [second_map, selfRightAction_actionHomLeft, id_actionHom, actionHom_id,
+      tensorHom_id] using actionAssocIso_hom_naturality (𝟙 m) g (𝟙 y)
+  δᵣ_associativity := by
+    intro n y z
+    rw [second_map]
+    change _ = m ⊴ᵣ (α_ n y z).inv ≫ _
+    apply (cancel_epi (m ⊴ᵣ (α_ n y z).hom)).mp
+    simpa only [second_obj, selfRightAction_actionObj, actionHomRight_hom_inv_assoc] using actionHom_associator n y z m
+  μᵣ_associativity := by
+    intro n y z
+    rw [second_map]
+    change _ ≫ m ⊴ᵣ (α_ n y z).inv = _
+    apply (cancel_mono (m ⊴ᵣ (α_ n y z).hom)).mp
+    have h := (T).associativity m n y z
+    change ((αᵣ m n y).hom ⊙ᵣₘ 𝟙 z) ≫ (αᵣ _ y z).inv ≫ (αᵣ m n _).inv =
+      (αᵣ m _ z).inv ≫ (𝟙 m ⊙ᵣₘ (α_ n y z).hom) at h
+    simp only [actionHom_id, id_actionHom] at h
+    simp only [second_obj, selfRightAction_actionObj, Category.assoc, actionHomRight_inv_hom, Category.comp_id, ← h,
+      inv_hom_actionHomLeft_assoc, Iso.hom_inv_id_assoc]
+  μᵣ_unitality := by
+    intro n
+    rw [second_map]
+    change (ρᵣ (m ⊙ᵣ n)).hom = _ ≫ m ⊴ᵣ (ρ_ n).hom
+    simp
+  δᵣ_unitality_inv := by
+    intro n
+    rw [second_map]
+    change (ρᵣ (m ⊙ᵣ n)).inv = m ⊴ᵣ (ρ_ n).inv ≫ (αᵣ m n _).hom
+    apply (cancel_epi (m ⊴ᵣ (ρ_ n).hom)).mp
+    rw [actionHomRight_hom_inv_assoc, actionHom_rightUnitor, Category.assoc, Iso.hom_inv_id, Category.comp_id]
+  μᵣ_comp_δᵣ _ _ := Iso.inv_hom_id _
+  δᵣ_comp_μᵣ _ _ := Iso.hom_inv_id _
+
+variable [MonoidalLeftAction C M] [b : BimoduleCategory C D M]
+
+/-- The left lineator of the slice `m ↦ m · Y` is the interchange
+`X · (m · Y) ≅ (X · m) · Y` of the given bimodule. -/
+@[instance_reducible] def regularSliceLeft (n : D) : ((T).first n).LeftLinear C := by
+  let R := actionRight M n
+  letI : ((T).first n).LaxLeftLinear C := {
+    μₗ := μₗ R
+    μₗ_naturality_left := by intro X Y f m; simpa only [first_map, first_obj] using μₗ_naturality_left R f m
+    μₗ_naturality_right := by intros; simpa only [first_map] using μₗ_naturality_right R _ _
+    μₗ_associativity := by intro X Y m; simpa only [first_map, first_obj] using μₗ_associativity R X Y m
+    μₗ_unitality := by intro m; simpa only [first_map, first_obj] using μₗ_unitality R m }
+  letI (X : C) (m : M) : IsIso (μₗ ((T).first n) X m) := inferInstanceAs (IsIso (μₗ R X m))
+  exact ModuleInternalHom.leftLinearOfIsIso _
+
+/-- The interchange and right associator make the balanced right action
+equivariant for both outer actions. -/
+def regularRightOuter : (T).OuterActions C D where
+  leftLinear := regularSliceLeft
+  rightLinear := regularSliceRight
+  left_naturality X m {n n'} g := by
+    simp only [second_map]
+    exact (b.naturality g X m).symm
+  right_naturality f n Y := by
+    change (f ⊙ᵣₘ 𝟙 n) ⊵ᵣ Y ≫ (αᵣ _ n Y).inv = (αᵣ _ n Y).inv ≫ (f ⊙ᵣₘ 𝟙 (n ⊗ Y))
+    simpa only [id_tensorHom_id, actionHom_id] using
+      actionAssocIso_inv_naturality f (𝟙 n) (𝟙 Y)
+  interchange X m n Y := b.tensor X m n Y
+  balance_left X m d n := by
+    rw [first_map]
+    exact b.tensor X m d n
+  balance_right m d n Y := by
+    rw [second_map]
+    change (αᵣ (m ⊙ᵣ d) n Y).inv ≫ (αᵣ m d _).inv ≫ m ⊴ᵣ (α_ d n Y).inv =
+      (αᵣ m d n).inv ⊵ᵣ Y ≫ (αᵣ m _ Y).inv
+    have h := (T).associativity m d n Y
+    change ((αᵣ m d n).hom ⊙ᵣₘ 𝟙 Y) ≫ (αᵣ _ n Y).inv ≫ (αᵣ m d _).inv =
+      (αᵣ m _ Y).inv ≫ (𝟙 m ⊙ᵣₘ (α_ d n Y).hom) at h
+    simp only [actionHom_id, id_actionHom] at h
+    apply (cancel_epi ((αᵣ m d n).hom ⊵ᵣ Y)).mp
+    simp only [reassoc_of% h, actionHomRight_hom_inv,
+      Category.comp_id, hom_inv_actionHomLeft_assoc]
+
+variable (k : Type*) [Field k] [Abelian M] [Abelian D] [Linear k M] [Linear k D]
+
+/-- For a separately right-exact bilinear action, the regular right factor
+realizes the bimodule unit law `{}_C M ⊠_D D_D ≃ {}_C M_D`. -/
+def regularRight (h : rightExactBilinear k M D M (T).toFunctor) :
+    BimoduleTensorProduct k C D D M D M where
+  toRelativeDeligneTensorProduct := RelativeDeligneTensorProduct.regularRight k D M h
+  outer := regularRightOuter
+
+end RightUnit
+
+variable {C : Type*} [Category* C] [MonoidalCategory C]
+
+/-- Specializing the two outer lineators to the regular bimodule gives the
 inverse associator on the left and the associator on the right. -/
-def regularOuter : (T).OuterActions C C := by
-  let left (n : C) : ((T).first n).LeftLinear C := {
-    μₗ X m := (α_ X m n).inv
-    δₗ X m := (α_ X m n).hom
-    μₗ_naturality_left := by intro X Y f m; change (f ▷ (m ⊗ n)) ≫ _ = _ ≫ ((f ▷ m) ⊗ₘ 𝟙 n); simp
-    μₗ_naturality_right := by intro X m m' f; change X ◁ (f ⊗ₘ 𝟙 n) ≫ _ = _ ≫ ((X ◁ f) ⊗ₘ 𝟙 n); simp
-    δₗ_naturality_left := by intro X Y f m; change ((f ▷ m) ⊗ₘ 𝟙 n) ≫ _ = _ ≫ f ▷ _; simp
-    δₗ_naturality_right := by intro X m m' f; change ((X ◁ f) ⊗ₘ 𝟙 n) ≫ _ = _ ≫ X ◁ (f ⊗ₘ 𝟙 n); simp
-    μₗ_associativity := by intro X Y m; change _ ≫ ((α_ X Y m).hom ⊗ₘ 𝟙 n) = (α_ X Y _).hom ≫ X ◁ _ ≫ _; monoidal
-    δₗ_associativity := by intro X Y m; change _ ≫ (α_ X Y _).hom = ((α_ X Y m).hom ⊗ₘ 𝟙 n) ≫ _ ≫ X ◁ _; monoidal
-    μₗ_unitality := by intro m; change (λ_ _).hom = _ ≫ ((λ_ m).hom ⊗ₘ 𝟙 n); monoidal
-    δₗ_unitality_inv := by intro m; change (λ_ _).inv = ((λ_ m).inv ⊗ₘ 𝟙 n) ≫ _; monoidal
-    μₗ_comp_δₗ _ _ := Iso.inv_hom_id _
-    δₗ_comp_μₗ _ _ := Iso.hom_inv_id _ }
-  let right (m : C) : ((T).second m).RightLinear C := {
-    μᵣ n Y := (α_ m n Y).hom
-    δᵣ n Y := (α_ m n Y).inv
-    μᵣ_naturality_right := by intro n Y Z f; change ((m ⊗ n) ◁ f) ≫ _ = _ ≫ (𝟙 m ⊗ₘ (n ◁ f)); simp
-    μᵣ_naturality_left := by intro n n' f Y; change (𝟙 m ⊗ₘ f) ▷ Y ≫ _ = _ ≫ (𝟙 m ⊗ₘ (f ▷ Y)); simp
-    δᵣ_naturality_right := by intro n Y Z f; change (𝟙 m ⊗ₘ (n ◁ f)) ≫ _ = _ ≫ _ ◁ f; simp
-    δᵣ_naturality_left := by intro n n' f Y; change (𝟙 m ⊗ₘ (f ▷ Y)) ≫ _ = _ ≫ (𝟙 m ⊗ₘ f) ▷ Y; simp
-    μᵣ_associativity := by intro n Y Z; change _ ≫ (𝟙 m ⊗ₘ (α_ n Y Z).inv) = (α_ _ Y Z).inv ≫ _ ▷ Z ≫ _; monoidal
-    δᵣ_associativity := by intro n Y Z; change _ ≫ (α_ _ Y Z).inv = (𝟙 m ⊗ₘ (α_ n Y Z).inv) ≫ _ ≫ _ ▷ Z; monoidal
-    μᵣ_unitality := by intro n; change (ρ_ _).hom = _ ≫ (𝟙 m ⊗ₘ (ρ_ n).hom); monoidal
-    δᵣ_unitality_inv := by intro n; change (ρ_ _).inv = (𝟙 m ⊗ₘ (ρ_ n).inv) ≫ _; monoidal
-    μᵣ_comp_δᵣ _ _ := Iso.hom_inv_id _
-    δᵣ_comp_μᵣ _ _ := Iso.inv_hom_id _ }
-  exact {
-    leftLinear := left
-    rightLinear := right
-    left_naturality := by
-      intro X m n n' g
-      change X ◁ (𝟙 m ⊗ₘ g) ≫ (α_ _ _ _).inv = (α_ _ _ _).inv ≫ (𝟙 _ ⊗ₘ g)
-      simp
-    right_naturality := by
-      intro m m' f n Y
-      change (f ⊗ₘ 𝟙 n) ▷ Y ≫ (α_ _ _ _).hom = (α_ _ _ _).hom ≫ (f ⊗ₘ 𝟙 _)
-      simp
-    interchange X m n Y := by
-      change (α_ X _ Y).inv ≫ (α_ X m n).inv ▷ Y ≫ (α_ _ n Y).hom = X ◁ (α_ m n Y).hom ≫ (α_ X m _).inv
-      monoidal
-    balance_left X m d n := by
-      change (α_ X _ n).inv ≫ ((α_ X m d).inv ⊗ₘ 𝟙 n) ≫ (α_ _ d n).hom = X ◁ (α_ m d n).hom ≫ (α_ X m _).inv
-      monoidal
-    balance_right m d n Y := by
-      change (α_ _ n Y).hom ≫ (α_ m d _).hom ≫ (𝟙 m ⊗ₘ (α_ d n Y).inv) =
-        (α_ m d n).hom ▷ Y ≫ (α_ m _ Y).hom
-      monoidal }
+def regularOuter : (BalancedBifunctor.regularTensor C C).OuterActions C C := regularRightOuter
 
 variable (k : Type*) [Field k] (C) [Abelian C] [Linear k C]
   [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C]

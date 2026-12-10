@@ -252,3 +252,4 @@ intertwining both actions, `F(X·m·Y) ≅ X·F(m)·Y`. -/
 #check InvertibleBimoduleClass
 #check InvertibleBimoduleClass.of_eq_iff
 #check InvertibleBimoduleClass.regular
+#check FiniteSemisimpleBimoduleCategory.regularRightProduct

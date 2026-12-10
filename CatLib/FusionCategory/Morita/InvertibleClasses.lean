@@ -54,6 +54,12 @@ def regular : FiniteSemisimpleBimoduleCategory k C C where
 
 variable {k C D} (M N : FiniteSemisimpleBimoduleCategory.{u,v} k C D)
 
+/-- The given bimodule is the relative product with the regular right factor,
+`{}_C M ⊠_D D_D ≃ {}_C M_D`, including both outer actions. -/
+def regularRightProduct : BimoduleTensorProduct k C D D M.carrier D M.carrier :=
+  BimoduleTensorProduct.regularRight k
+    (RelativeDeligneTensorProduct.rightExact_regularTensor k D M.carrier M.rightBy M.rightAt)
+
 /-- A bimodule functor here is automatically `k`-linear: scalar multiplication
 is the action of the corresponding scalar endomorphism of the tensor unit. -/
 theorem functor_linear (F : BimoduleFunctor C D M.carrier N.carrier) : F.toFunctor.Linear k := by

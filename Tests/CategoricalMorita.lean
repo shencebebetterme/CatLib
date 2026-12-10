@@ -538,3 +538,13 @@ end Interfaces
 
 #print axioms CatLib.InvertibleBimoduleClass.of_eq_iff
 #print axioms CatLib.InvertibleBimoduleClass.regular
+
+section RightUnit
+variable {k : Type*} [Field k] {V D : Type*} [Category* V] [Category* D]
+  [FusionCategory k V] [FusionCategory k D] (M : FiniteSemisimpleBimoduleCategory k V D)
+
+example (m : M.carrier) (Y : D) :
+    M.regularRightProduct.tensor.obj.toFunctor.obj (m,Y) = MonoidalRightAction.actionObj m Y := rfl
+end RightUnit
+
+#print axioms CatLib.FiniteSemisimpleBimoduleCategory.regularRightProduct
