@@ -1,6 +1,6 @@
 module
 
-public import CatLib.CategoryTheory.Semisimple.SimpleTransformations
+public import CatLib.CategoryTheory.Semisimple.LinearTransformations
 public import CatLib.CategoryTheory.Abelian.SimpleComponents
 public import CatLib.FusionCategory.Grothendieck.FusionDuality
 
@@ -41,38 +41,16 @@ theorem map_ext_simple {X : C} {Y : D} {f g : F.obj X ⟶ Y}
 include k in
 theorem exists_component_on_simples (u : ∀ i : SimpleClass C, F.obj i.rep ⟶ G.obj i.rep) (X : C) :
     ∃ t : F.obj X ⟶ G.obj X, ∀ (i : SimpleClass C) (a : i.rep ⟶ X),
-      F.map a ≫ t = u i ≫ G.map a := by
-  apply Semisimple.exists_component_on_simples F G u _ X (IsMultifusionCategory.semisimple (k := k) X)
-  intro i j b
-  by_cases hb : b = 0
-  · simp [hb]
-  have : IsIso b := (isIso_iff_nonzero b).mpr hb
-  have hi : i = j := by simpa using SimpleClass.of_eq_iff.mpr ⟨asIso b⟩
-  revert b
-  rw [hi]
-  intro b
-  obtain ⟨c, rfl⟩ := endomorphism_simple_eq_smul_id k b
-  simp
+      F.map a ≫ t = u i ≫ G.map a :=
+  Semisimple.exists_component_on_simples F G u
+    (Semisimple.natural_on_split_simples k (split_of_isAlgClosed C k) F G u) X
+    (IsMultifusionCategory.semisimple (k := k) X)
 
-/-- Arbitrary components on the simple representatives extend uniquely to a natural transformation. -/
+/-- Evaluation on the simples identifies `Nat(F,G)` with `∏ᵢ Hom(F(Sᵢ),G(Sᵢ))`. -/
 def natTransSimpleEquiv : (F ⟶ G) ≃ (∀ i : SimpleClass C, F.obj i.rep ⟶ G.obj i.rep) := by
-  let extn (u : ∀ i : SimpleClass C, F.obj i.rep ⟶ G.obj i.rep) : F ⟶ G := {
-    app X := (exists_component_on_simples k F G u X).choose
-    naturality X Y f := by
-      apply map_ext_simple k F
-      intro i a
-      have hx := (exists_component_on_simples k F G u X).choose_spec i a
-      have hy := (exists_component_on_simples k F G u Y).choose_spec i (a ≫ f)
-      rw [← Category.assoc, ← F.map_comp, hy, G.map_comp, ← Category.assoc, ← hx, Category.assoc] }
-  refine ⟨fun η i => η.app i.rep, extn, fun η => ?_, fun u => ?_⟩
-  · ext X
-    apply map_ext_simple k F
-    intro i a
-    exact ((exists_component_on_simples k F G (fun i => η.app i.rep) X).choose_spec i a).trans (η.naturality a).symm
-  · funext i
-    have h := (exists_component_on_simples k F G u i.rep).choose_spec i (𝟙 _)
-    rw [F.map_id, G.map_id, Category.id_comp, Category.comp_id] at h
-    exact h
+  let e := Semisimple.componentsLinearEquiv k (split_of_isAlgClosed C k)
+    (IsMultifusionCategory.semisimple (k := k)) F G
+  exact ⟨fun a i => a.app i.rep, e.symm, e.symm_apply_apply, e.apply_symm_apply⟩
 
 end Components
 

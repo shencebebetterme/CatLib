@@ -356,3 +356,39 @@ end Separability
 
 #print axioms CatLib.DualModuleCategory.separable_iff_semisimple
 #print axioms CatLib.ModuleEquivalence.separable_iff
+
+section ActionAdjoint
+variable {k : Type*} [Field k] [IsAlgClosed k] {V N : Type*} [Category* V] [FusionCategory k V]
+  [Category* N] [Abelian N] [Linear k N] [MonoidalLeftAction V N] [LinearModuleCategory V N k]
+  [FiniteAbelianCategory k N] (ss : ∀ n : N, IsFiniteSemisimple n)
+local instance (X : V) : CategoryTheory.Limits.PreservesFiniteColimits (actionLeft N X) :=
+  (actionLeft_exact X).2
+
+include ss in
+example : (LinearAction.functor k N V).IsRightAdjoint := by
+  let (n : N) : (actionRight V n).Additive := Functor.additive_of_preserves_binary_products _
+  exact LinearAction.isRightAdjoint k (split_of_isAlgClosed N k) ss (IsMultifusionCategory.semisimple (k := k))
+end ActionAdjoint
+
+#print axioms CatLib.LinearAction.isRightAdjoint
+#print axioms CatLib.TensorFunctor.unit_leftProjection
+#print axioms CatLib.TensorFunctor.unit_rightProjection
+
+section RelativeAdjoint
+variable {V W : Type*} [Category* V] [Category* W] [MonoidalCategory V] [MonoidalCategory W]
+  [RigidCategory V] {F : V ⥤ W} [F.Monoidal] {G : W ⥤ V} (a : G ⊣ F)
+  {I : V ⥤ Center V} (i : Center.forget V ⊣ I) (P : RelativeCenter F) (X : V)
+
+example : ((RelativeCenter.liftAdjunction a).1.obj P).1 = G.obj P.1 := rfl
+
+example (u : P ⟶ (RelativeCenter.push F).obj (I.obj X)) :
+    RelativeCenter.inductionHomEquiv a P i X u = u.f ≫ F.map (i.counit.app X) :=
+  RelativeCenter.inductionHomEquiv_apply a P i X u
+
+example [IsSplitMono (i.unit.app (𝟙_ (Center V)))] [HasRightDual P]
+    {Q : RelativeCenter F} (j : P ⟶ Q) [IsSplitMono j.f] : IsSplitMono j :=
+  RelativeCenter.splitMono_of_forget a P i j
+end RelativeAdjoint
+
+#print axioms CatLib.RelativeCenter.liftAdjunction
+#print axioms CatLib.RelativeCenter.splitMono_of_forget

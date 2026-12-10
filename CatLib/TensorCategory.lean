@@ -24,6 +24,8 @@ public import CatLib.TensorCategory.Module.MoritaTransport
 public import CatLib.TensorCategory.Module.MoritaTensorEquivalence
 public import CatLib.TensorCategory.Module.DualCenterComparison
 public import CatLib.TensorCategory.Module.DualCenterTensor
+public import CatLib.TensorCategory.Module.LinearActionEnd
+public import CatLib.TensorCategory.Module.RelativeCenterAdjoint
 public import CatLib.TensorCategory.Module.TensorFunctorReconstruction
 public import CatLib.TensorCategory.Module.RegularModuleFunctors
 public import CatLib.TensorCategory.Module.RegularDual

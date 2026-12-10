@@ -10,6 +10,8 @@ public import CatLib.TensorCategory.BraidedAutoequivalence
 public import CatLib.FusionCategory.RelativeDeligne
 public import CatLib.TensorCategory.Module.DualRigidity
 public import CatLib.TensorCategory.Module.RegularDoubleDual
+public import CatLib.TensorCategory.Module.LinearActionEnd
+public import CatLib.TensorCategory.Module.RelativeCenterAdjoint
 public import CatLib.TensorCategory.Module.BimoduleEquivalence
 public import CatLib.FusionCategory.Center.EquivalentDimensions
 public import CatLib.FusionCategory.Center.FullCenter
@@ -29,6 +31,16 @@ open CatLib
 #check RightExactModuleFunctor
 #check DualModuleCategory
 #check AreCategoricallyMoritaEquivalent
+
+/-! The action `L(X)(m) = X ⊙ m` on a split finite semisimple module category
+admits a left adjoint with `Hom(G(P),X) ≃ Nat(P,L(X))` for finite semisimple `C`. -/
+#check LinearAction.isRightAdjoint
+
+/-! If `G ⊣ F` and `C` is rigid, the adjunction lifts to
+`Z_F(D) ⇄ Z(C)`. A splitting of `𝟙 → I(𝟙)` in `Z(C)` gives an equivariant
+retraction for every underlying split mono whose source has a right dual. -/
+#check RelativeCenter.liftAdjunction
+#check RelativeCenter.splitMono_of_forget
 
 /-! Conjugation by a linear module equivalence `T : M ≃ N` identifies
 the two dual tensor categories by `F ↦ T ∘ F ∘ T⁻¹`. -/

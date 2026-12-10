@@ -58,7 +58,15 @@ linear, strong monoidal and braided.
    multiplication `A ⊗ A ↠ A` splits as a bimodule map. Thus separability
    is equivalent to semisimplicity of the dual and is invariant under
    linear module equivalences `C_A ≃ C_B` in every characteristic.
-   Extending this to arbitrary indecomposable finite semisimple module
+   For the action tensor functor `L(X)(m) = X ⊙ m` on a split finite
+   semisimple category, a left adjoint represents `X ↦ Nat(P,L(X))`.
+   In general the two projection formulas for a tensor functor `F`
+   lift its left adjoint to `Z_F(D) → Z(C)` when the source is rigid.
+   If the central map `𝟙 → I(𝟙)` splits, an underlying split mono
+   with right-dualizable source has a retraction in the relative center.
+   [Adjoint to the action](CatLib/TensorCategory/Module/LinearActionEnd.lean),
+   [relative center splitting](CatLib/TensorCategory/Module/RelativeCenterAdjoint.lean).
+   Extending dual fusion to arbitrary indecomposable finite semisimple module
    categories in characteristic zero remains open.
    [Finite tensor duals](CatLib/FusionCategory/FiniteDual.lean),
    [separable algebra duals](CatLib/FusionCategory/AlgebraModuleDual.lean),
