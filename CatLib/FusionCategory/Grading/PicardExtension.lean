@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Grading.PicardPresentation
+public import CatLib.FusionCategory.Grading.NeutralCancellation
 public import CatLib.FusionCategory.Grading.Obstruction
 public import CatLib.TensorCategory.Module.RelativeDeligneDominance
 
@@ -43,18 +44,28 @@ theorem exists_retract (g h : G) (Z : H) (hz : D.grade Z = g*h)
     ⟨(Retract.ofIso e.symm).trans ((r.map J).trans
       (Retract.ofIso ((F.multiplication g h).app (x,y))))⟩⟩
 
-variable (N : D.NeutralTensor B)
+variable [IsAlgClosed k] (N : D.NeutralTensor B)
 
 /-- The neutral tensor identification and the product presentations suffice
-to construct all the input data for the fourth obstruction. -/
+to supply the finite models, both cancellation maps, and the unit retracts.
+For the two cancellations use the products of degrees `(1,g)` and `(g,1)`. -/
 def extensionData : D.ExtensionData B where
   toNeutralTensor := N
   models := F.model
+  cancelLeft := by
+    let s := GradedAdjoints.schurGenerators k D.grade D.orthogonal F.model
+    apply N.cancelLeftOfDominance s
+    intro i
+    obtain ⟨X,Y,hx,_,r⟩ := F.exists_retract 1 _ (s.obj i) (one_mul _).symm (s.scalars i)
+    exact ⟨X,Y,hx,r⟩
+  cancelRight := by
+    let s := GradedAdjoints.schurGenerators k D.grade D.orthogonal F.model
+    apply N.cancelRightOfDominance s
+    intro i
+    obtain ⟨X,Y,_,hy,r⟩ := F.exists_retract _ 1 (s.obj i) (mul_one _).symm (s.scalars i)
+    exact ⟨X,Y,hy,r⟩
   cover g := F.exists_retract g⁻¹ g _ ((N.neutral _).trans (inv_mul_cancel g).symm)
-    ((bijective_algebraMap_end_map_iff k N.base N.ff (𝟙_ B)).mpr
-      (IsTensorCategory.unit_scalars (k := k) (C := B)))
-
-variable [IsAlgClosed k]
+    N.unit_scalars
 
 /-- Any realization of the corrected associator carries the original
 bimodule product on `M_g × M_h` to the actual tensor bifunctor. -/

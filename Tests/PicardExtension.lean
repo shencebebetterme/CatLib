@@ -23,6 +23,11 @@ example (g h : G) (Z : H) (hz : D.grade Z = g*h)
     ∃ X Y : H, D.grade X = g ∧ D.grade Y = h ∧ Nonempty (Retract Z (A.tensor X Y)) :=
   F.exists_retract g h Z hz hs
 
+-- Neither cancellation proof uses the choice of a pentagon correction.
+example : (A.tensorLeft N.unit).FullyFaithful := (F.extensionData N).cancelLeft
+
+example : (A.tensorRight N.unit).FullyFaithful := (F.extensionData N).cancelRight
+
 example : FusionCategory k (F.pieces N j).Total := inferInstance
 
 example : (F.pieces N j).grading.IsFaithful := (F.pieces N j).faithful
@@ -65,6 +70,9 @@ open PicardMultiplication
 #print axioms PicardMultiplication.inversePair
 #print axioms PicardMultiplication.classOf_one
 #print axioms Presentation.exists_retract
+#print axioms SchurGenerators.fullyFaithful_of_idempotent
+#print axioms TensorReassociation.GradedStructure.NeutralTensor.cancelLeftOfDominance
+#print axioms TensorReassociation.GradedStructure.NeutralTensor.cancelRightOfDominance
 #print axioms Presentation.extensionData
 #print axioms Presentation.pieceEquivalence
 #print axioms Presentation.multiplicationIso

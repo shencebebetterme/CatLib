@@ -43,8 +43,6 @@ structure NeutralTensor where
     A.right (μ X Y).hom (base.obj Z) ≫ (μ (X ⊗ Y) Z).hom ≫ base.map (α_ X Y Z).hom =
       A.α (base.obj X) (base.obj Y) (base.obj Z) ≫ A.left (base.obj X) (μ Y Z).hom ≫
         (μ X (Y ⊗ Z)).hom
-  cancelLeft : (A.tensorLeft (base.obj (𝟙_ B))).FullyFaithful
-  cancelRight : (A.tensorRight (base.obj (𝟙_ B))).FullyFaithful
 
 attribute [instance] NeutralTensor.additive NeutralTensor.linear
 
@@ -52,13 +50,15 @@ attribute [instance] NeutralTensor.additive NeutralTensor.linear
 The remaining associators need not satisfy the pentagon. The two cancellation
 maps express the unit action, and `cover` expresses dominance at the unit. -/
 structure ExtensionData extends D.NeutralTensor B where
+  cancelLeft : (A.tensorLeft (base.obj (𝟙_ B))).FullyFaithful
+  cancelRight : (A.tensorRight (base.obj (𝟙_ B))).FullyFaithful
   models (g : G) : GradedAdjoints.FiniteModel.{u,u+1} k
     (GradedAdjoints.fiber D.grade g).FullSubcategory
   cover (g : G) : ∃ X Y : H, D.grade X = g⁻¹ ∧ D.grade Y = g ∧
     Nonempty (Retract (base.obj (𝟙_ B)) (A.tensor X Y))
 
-namespace ExtensionData
-variable {D B} (S : D.ExtensionData B) (j : D.Correction)
+namespace NeutralTensor
+variable {D B} (S : D.NeutralTensor B)
 
 /-- The image of `𝟙_ B` acts by the prescribed neutral multiplication. -/
 abbrev unit := S.base.obj (𝟙_ B)
@@ -70,6 +70,11 @@ def unitMul : A.tensor S.unit S.unit ≅ S.unit :=
 theorem unit_scalars : Function.Bijective (algebraMap k (End S.unit)) :=
   (bijective_algebraMap_end_map_iff k S.base S.ff (𝟙_ B)).mpr
     (IsTensorCategory.unit_scalars (k := k) (C := B))
+
+end NeutralTensor
+
+namespace ExtensionData
+variable {D B} (S : D.ExtensionData B) (j : D.Correction)
 
 include S in
 /-- The pentagon on the neutral unit forces `j(1,1,1) = 1`. The correction

@@ -1,4 +1,4 @@
-import CatLib.CategoryTheory.Semisimple.SchurGenerators
+import CatLib.CategoryTheory.Semisimple.IdempotentFunctor
 
 /-! # A client of the semisimple envelope
 
@@ -8,7 +8,7 @@ is equivalent to all finite-dimensional graded spaces.
 -/
 
 noncomputable section
-open CategoryTheory CatLib
+open CategoryTheory CategoryTheory.Limits CatLib
 namespace TestSchurGenerators
 universe u
 variable (k I : Type u) [Field k]
@@ -46,6 +46,24 @@ example [Finite I] : letI := (generators k I).abelian
     ∀ M : Mat_ (lines k I).FullSubcategory, IsFiniteSemisimple M :=
   ⟨(generators k I).finiteAbelian, (generators k I).split, (generators k I).semisimple⟩
 
+-- Endofunctors of the homogeneous lines are tested before adding sums.
+example (F : (lines k I).FullSubcategory ⥤ (lines k I).FullSubcategory)
+    [F.Additive] [F.Linear k] (h : ∀ i, 𝟙 (F.obj ((generators k I).obj i)) ≠ 0) :
+    F.Faithful :=
+  (generators k I).faithful_of_nonzero_generators F h
+
+example (F : (lines k I).FullSubcategory ⥤ (lines k I).FullSubcategory)
+    [F.Additive] [F.Linear k] (e : ∀ X, F.obj X ≅ X) : F.FullyFaithful :=
+  (generators k I).fullyFaithful_of_idempotent F
+    (fun X h z => h (by rw [← (e X).inv_hom_id, ← Category.id_comp (e X).hom, z,
+      zero_comp, comp_zero]))
+    (fun X => ⟨e (F.obj X)⟩)
+    (fun i => ⟨_,⟨Retract.ofIso (e ((generators k I).obj i)).symm⟩⟩)
+
+#print axioms SchurGenerators.hom_finite_all
+#print axioms SchurGenerators.faithful_of_nonzero_generators
+#print axioms SchurGenerators.full_of_generators
+#print axioms SchurGenerators.fullyFaithful_of_idempotent
 #print axioms SchurGenerators.ofFullyFaithful
 #print axioms SchurGenerators.gradedEquivalence
 #print axioms SchurGenerators.simple_embedding
