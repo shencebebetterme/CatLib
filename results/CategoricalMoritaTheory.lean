@@ -11,6 +11,7 @@ public import CatLib.FusionCategory.Center.MoritaCriterion
 public import CatLib.FusionCategory.FiniteDual
 public import CatLib.FusionCategory.SemisimpleDual
 public import CatLib.FusionCategory.Dimension.Morita
+public import CatLib.FusionCategory.Morita.InvertibleClasses
 public import CatLib.TensorCategory.BraidedAutoequivalence
 public import CatLib.FusionCategory.RelativeDeligne
 public import CatLib.TensorCategory.Module.DualRigidity
@@ -241,3 +242,13 @@ are categorically Morita equivalent exactly when their centers are linearly
 braided tensor equivalent, `C ∼ B ↔ Z(C) ≃ᵇʳ Z(B)`. -/
 
 #check categoricallyMoritaEquivalent_iff_equivalentCenters
+
+/-! An invertible interface has a reverse whose two balanced products realize
+the regular bimodules. Its class identifies representatives by equivalences
+intertwining both actions, `F(X·m·Y) ≅ X·F(m)·Y`. -/
+
+#check BimoduleFunctor
+#check BimoduleCategoryEquivalence
+#check InvertibleBimoduleClass
+#check InvertibleBimoduleClass.of_eq_iff
+#check InvertibleBimoduleClass.regular

@@ -518,3 +518,23 @@ end CenterCriterion
 
 #print axioms CatLib.LinearBraidedEquivalence.moritaOfCenters
 #print axioms CatLib.categoricallyMoritaEquivalent_iff_equivalentCenters
+
+section Interfaces
+universe u v
+variable {k : Type*} [Field k] {V D : Type*} [Category* V] [Category* D]
+  [FusionCategory k V] [FusionCategory k D]
+
+example (M N : InvertibleBimoduleRepresentative.{u,v} k V D)
+    (e : BimoduleCategoryEquivalence V D M.val.carrier N.val.carrier) :
+    InvertibleBimoduleClass.of M = InvertibleBimoduleClass.of N :=
+  (InvertibleBimoduleClass.of_eq_iff M N).2 ⟨e⟩
+
+example (M : FiniteSemisimpleBimoduleCategory.{u,v} k V D)
+    (N : FiniteSemisimpleBimoduleCategory.{u,v} k D V)
+    (p : InverseBimoduleCategories.{v,u} k V D M.carrier N.carrier) :
+    InvertibleBimoduleClass k D V :=
+  InvertibleBimoduleClass.ofInversePair N M ⟨p.right, p.left⟩
+end Interfaces
+
+#print axioms CatLib.InvertibleBimoduleClass.of_eq_iff
+#print axioms CatLib.InvertibleBimoduleClass.regular

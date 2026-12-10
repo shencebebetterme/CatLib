@@ -212,8 +212,14 @@ linear, strong monoidal and braided.
    [central action and double duality](CatLib/TensorCategory/Module/DualCenterComparison.lean),
    [Center transport](CatLib/CategoryTheory/Monoidal/RelativeCenterTransport.lean),
    [regular Morita comparison](CatLib/TensorCategory/Module/MoritaTensorEquivalence.lean).
-10. **Brauer–Picard group.** Construct the group of equivalence classes of
-    invertible `(C,C)`-bimodule categories under `⊠_C`. Open.
+10. **Brauer–Picard group.** CatLib constructs the equivalence classes of
+    invertible `(C,D)`-bimodule categories. The inverse pair realizes both
+    regular categories by the universal balanced product. Two representatives
+    have the same class exactly when there is a bimodule equivalence between
+    them. The regular bimodule gives a distinguished class for `D = C`.
+    Multiplication by `⊠_C` on these classes and its group laws remain open.
+    [Bimodule classes](CatLib/FusionCategory/Morita/InvertibleClasses.lean),
+    [bimodule functors and transformations](CatLib/TensorCategory/Module/BimoduleFunctors.lean).
 11. **Brauer–Picard isomorphism.** The central action induces
     `BrPic(C) ≅ Autᵇʳ(Z(C))`, where autoequivalences are taken up to braided
     monoidal natural isomorphism. CatLib constructs the target group for
