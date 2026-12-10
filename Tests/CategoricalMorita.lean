@@ -548,3 +548,24 @@ example (m : M.carrier) (Y : D) :
 end RightUnit
 
 #print axioms CatLib.FiniteSemisimpleBimoduleCategory.regularRightProduct
+
+section ProductOfFunctors
+open MonoidalOpposite
+attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
+universe u v
+variable {k : Type*} [Field k] {D M N : Type*} {P : Type u}
+  [Category* D] [MonoidalCategory D] [Category* M] [Category* N] [Category.{v} P]
+  [MonoidalRightAction D M] [MonoidalLeftAction D N] [Abelian M] [Abelian N] [Abelian P]
+  [Linear k M] [Linear k N] [Linear k P]
+  (T : RelativeDeligneTensorProduct.{v,u} (C := D) (M := M) (N := N) (P := P) k)
+  (F : RightExactModuleFunctor Dᴹᵒᵖ M M k) (G : RightExactModuleFunctor D N N k)
+
+example (m : M) (n : N) :
+    ((T.moduleFunctorProduct T).obj (F,G)).obj.obj (T.tensor.obj.toFunctor.obj (m,n)) ≅
+    T.tensor.obj.toFunctor.obj (F.obj.toFunctor.obj m,G.obj.toFunctor.obj n) :=
+  T.mapModuleFunctorsApp T F G m n
+end ProductOfFunctors
+
+#print axioms CatLib.RelativeDeligneTensorProduct.moduleFunctorProduct
+#print axioms CatLib.RelativeDeligneTensorProduct.mapModuleFunctorsIso
+#print axioms CatLib.RelativeDeligneTensorProduct.moduleFunctorProduct_map_app

@@ -62,6 +62,15 @@ instance : Category (BalancedBifunctor C M N E) where
     simp only [NatTrans.comp_app, ← Category.assoc, a.comm]
     rw [Category.assoc, b.comm, Category.assoc]⟩
 
+/-- Forget the balancing `B(m·X,n) ≅ B(m,X·n)`, retaining the bifunctor
+and every component of a balanced transformation. -/
+def forget : BalancedBifunctor C M N E ⥤ (M × N ⥤ E) where
+  obj B := B.toFunctor
+  map a := a.hom
+
+instance : (forget (C := C) (M := M) (N := N) (E := E)).Faithful where
+  map_injective := Hom.ext
+
 /-- A natural isomorphism of the underlying bifunctors which commutes with
 balancing is an isomorphism in the balanced functor category. -/
 def isoMk {B D : BalancedBifunctor C M N E} (e : B.toFunctor ≅ D.toFunctor)

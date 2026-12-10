@@ -14,6 +14,7 @@ public import CatLib.FusionCategory.Dimension.Morita
 public import CatLib.FusionCategory.Morita.InvertibleClasses
 public import CatLib.TensorCategory.BraidedAutoequivalence
 public import CatLib.FusionCategory.RelativeDeligne
+public import CatLib.TensorCategory.Module.RelativeDeligneFunctor
 public import CatLib.TensorCategory.Module.DualRigidity
 public import CatLib.TensorCategory.Module.RegularDoubleDual
 public import CatLib.TensorCategory.Module.LinearActionEnd
@@ -145,6 +146,11 @@ at the unit extends each balanced functor by `m ↦ B(m,𝟙)`. -/
 #check RelativeDeligneTensorProduct.regularSelf
 #check RelativeDeligneTensorProduct.comparison
 #check RelativeDeligneTensorProduct.comparisonTensorIso
+
+/-! A pair of module functors induces `F ⊠_C G`, characterized by the balanced
+comparison `(F ⊠_C G)(m ⊠ n) ≅ F(m) ⊠ G(n)`. -/
+#check RelativeDeligneTensorProduct.moduleFunctorProduct
+#check RelativeDeligneTensorProduct.mapModuleFunctorsIso
 
 /-! Changing the right module presentation transports the balanced exterior
 product. For finite semisimple `M` over fusion `C`, a presentation

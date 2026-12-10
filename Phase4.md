@@ -103,6 +103,10 @@ linear, strong monoidal and braided.
    bilinear action. The extension evaluates a balanced functor at the unit,
    `m ↦ B(m,𝟙)`. The comparison between any two models is a linear
    equivalence identifying their exterior bifunctors as balanced functors.
+   Right-exact module functors induce `F ⊠_D G`, with a balanced comparison
+   on exterior objects and a functorial action `α_m ⊠ β_n` on pairs of
+   module transformations.
+   [Relative product of functors](CatLib/TensorCategory/Module/RelativeDeligneFunctor.lean).
    For any algebra `A` and a left action right exact and linear in both
    arguments, the exterior action realizes `{}_A C ⊠_C N ≃ {}_A N`
    when `A ⊗ (−)` is right exact. The extension sends an action `a : A·n → n`
