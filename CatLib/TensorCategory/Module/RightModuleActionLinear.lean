@@ -26,6 +26,12 @@ instance (X : C) : (actionLeft RMod X).Additive where
     change 𝟙 X ⊗ₘ (f.f + g.f) = (𝟙 X ⊗ₘ f.f) + (𝟙 X ⊗ₘ g.f)
     simp
 
+/-- Acting on a fixed right module sends f + g to (f ⊗ id) + (g ⊗ id). -/
+instance (m : RMod) : (actionRight C m).Additive where
+  map_add {X Y f g} := Monad.Algebra.Hom.ext (by
+    change (f + g) ⊗ₘ 𝟙 m.A = (f ⊗ₘ 𝟙 m.A) + (g ⊗ₘ 𝟙 m.A)
+    simp)
+
 variable (k : Type*) [Field k] [Linear k C] [MonoidalLinear k C]
 
 instance (X : C) : (actionLeft RMod X).Linear k where

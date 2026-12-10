@@ -2,7 +2,7 @@ module
 
 public import CatLib.FusionCategory.Pointed.Classification
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
-public import CatLib.FusionCategory.Pointed.ModuleCosets
+public import CatLib.FusionCategory.Pointed.SubgroupModules
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -64,3 +64,8 @@ public import CatLib.Models.GradedVec.TwistedFusion
 #check CatLib.TwistedGradedVec.cosetSimpleEquiv
 #check CatLib.TwistedGradedVec.exists_conjugate_stabilizers
 #check CatLib.GradedVec.SubgroupAlgebra.iso_iff_rescaling
+
+-- Each admissible (H,ψ) gives an indecomposable semisimple module category.
+-- Its regular module has stabilizer H and its simples are the free lines indexed by G/H.
+#check CatLib.GradedVec.SubgroupAlgebra.semisimple_indecomposable
+#check CatLib.GradedVec.SubgroupAlgebra.stabilizer_regular

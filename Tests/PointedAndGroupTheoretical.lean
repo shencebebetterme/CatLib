@@ -118,3 +118,24 @@ example (ω : G → G → G → kˣ) (hω : IsAssociatorCocycle ω)
 #print axioms GradedVec.SubgroupAlgebra.iso_iff_rescaling
 #print axioms TwistedGradedVec.cosetSimpleEquiv
 #print axioms TwistedGradedVec.exists_conjugate_stabilizers
+
+section SubgroupModules
+open CategoryTheory.MonoidalCategory CategoryTheory.MonoidalCategory.MonoidalLeftAction
+open GradedVec.SubgroupAlgebra
+open scoped Classical
+variable [Finite G] {ω : G → G → G → kˣ} (hω : IsAssociatorCocycle ω)
+  (H : Subgroup G) (ψ : H → H → kˣ) (hψ : IsSubgroupAlgebraCochain ω H ψ)
+
+noncomputable example :
+    G ⧸ H ≃ SimpleClass (RightModules (algebra H (Set.toFinite _) ψ hψ hω).X) := by
+  let A := algebra H (Set.toFinite _) ψ hψ hω
+  let R := RightModules.regular A.X
+  let : Simple R := simple_regular H (Set.toFinite _) ψ hω hψ
+  let := TwistedGradedVec.simpleAction ω hω (RightModules A.X)
+  have ss := semisimple_indecomposable hω H ψ hψ
+  let e := TwistedGradedVec.cosetSimpleEquiv ω hω ss.1 ss.2 (SimpleClass.of R)
+  exact (Equiv.cast (congrArg (fun K : Subgroup G => G ⧸ K) (stabilizer_regular hω H ψ hψ).symm)).trans e
+end SubgroupModules
+
+#print axioms GradedVec.SubgroupAlgebra.semisimple_indecomposable
+#print axioms GradedVec.SubgroupAlgebra.stabilizer_regular

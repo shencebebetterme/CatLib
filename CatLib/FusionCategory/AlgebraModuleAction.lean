@@ -27,10 +27,6 @@ instance linearModuleCategory (A : C) [MonObj A] : LinearModuleCategory C (Right
   rightExact_right _ := inferInstance
   leftExact_right M := by
     let (X : C) : Projective X := projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) X
-    let : (actionRight C M).Additive := {
-      map_add {X Y f g} := Monad.Algebra.Hom.ext (by
-        change (f + g) ⊗ₘ 𝟙 M.A = (f ⊗ₘ 𝟙 M.A) + (g ⊗ₘ 𝟙 M.A)
-        simp) }
     exact (exact_of_all_projective _).1
 
 /-- For separable `A`, every translate `P ⊙ M` is projective in `C_A`. -/
