@@ -63,6 +63,8 @@ Conversely, choose an orbit of simple $U(L)$-modules. Restricting the action alo
 
 For a circle-valued cocycle, `connectedEtale_iff_unitaryDatum` chooses a presentation with $|\gamma|=|\varepsilon|=1$. The change of point multiplies $\chi_a$ by $\exp(|F|^{-1}\sum_b\log|\gamma(a,b)|)$. The product equation makes $\log|R(x,-)|$ additive on the finite group $F$, hence zero. The maps `gammaCircle` and `epsilonCircle` take values in Mathlib's `Circle`.
 
+For the quotient center, restriction along $A(H,F)\to A(F,F)$ gives a Lagrangian $L$ in the local category. Corrected right translations act through $H/F$, and evaluation on coset indicators proves linear independence. The general identity $\dim\operatorname{End}(L)=\operatorname{rank}(D_L)$ follows by central induction and uniqueness of right adjoints. Since rank is at most global FP dimension, with equality precisely for pointed fusion categories, $D_L$ is pointed. The normalized graded presentation retains the multiplicity of the unit in the underlying central object. In the regular function algebra every central algebra endomorphism is a right translation, determined by its evaluation at the identity.
+
 The converse to Morita invariance for the subgroup labels, the separate identities for $R$ in the tensor cube of the algebra, the Tambara–Yamagami classification and the general $SU(2)_l$ construction remain open.
 
 ## Sources

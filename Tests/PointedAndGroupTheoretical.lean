@@ -340,6 +340,15 @@ example (P : TwistedEtaleDatum ω) :
       (Nat.card (P.H ⧸ P.F.subgroupOf P.H) : ℝ) ^ 2 :=
   P.local_globalFPDim h n
 
+example (P : TwistedEtaleDatum ω) :
+    HasIndependentAction ℂ (P.localCover h n).toMon (P.H ⧸ P.F.subgroupOf P.H) :=
+  P.localCover_action h n
+
+example (P : TwistedEtaleDatum ω) :
+    letI := LocalModules.braidedFusion ℂ (P.algebra h n).X (P.connectedEtale h n)
+    letI := (LocalModules.braidedFusion ℂ (P.algebra h n).X (P.connectedEtale h n)).rigid
+    IsLagrangianAlgebra ℂ (P.localCover h n).X := P.localCover_lagrangian h n
+
 example (H : Subgroup G) (γ : H → H → ℂˣ) (hγ : IsSubgroupAlgebraCochain ω H γ) :
     IsLagrangianAlgebra ℂ (hγ.fullSupport.algebra h n).X :=
   (hγ.fullSupport.lagrangian_iff h n).mpr rfl
@@ -429,3 +438,10 @@ end ComplexDouble
 #print axioms TwistedGradedVec.connectedEtale_iff_datum
 #print axioms TwistedGradedVec.lagrangian_iff_fullSupport
 #print axioms TwistedGradedVec.connectedEtale_iff_unitaryDatum
+#print axioms IsAssociatorCocycle.exists_normalized
+#print axioms PointedFusionCategory.exists_normalizedPresentation
+#print axioms CentralCondensation.lagrangian_end_finrank
+#print axioms CentralCondensation.pointed_of_end_finrank
+#print axioms TwistedEtaleDatum.localCover_lagrangian
+#print axioms TwistedEtaleDatum.localCover_action
+#print axioms TwistedEtaleDatum.translationPoint_injective

@@ -157,6 +157,25 @@ def fromExtensionIso (D : Under (CommMon.mk A)) :
   · apply CommMon.hom_ext
     exact Category.comp_id v
 
+/-- An algebra map over A descends to a map of algebras in C_A⁰.
+The underlying arrow is the original map B → D. -/
+def fromExtensionMap {D : C} [MonObj D] [IsCommMonObj D]
+    (v : A ⟶ D) [IsMonHom v] (f : B ⟶ D) [IsMonHom f] (w : u ≫ f = v) :
+    fromExtension u ⟶ fromExtension v := by
+  let X : Under (CommMon.mk A) := Under.mk
+    (CommMon.homMk (A := CommMon.mk A) (B := CommMon.mk B) {hom := u})
+  let Y : Under (CommMon.mk A) := Under.mk
+    (CommMon.homMk (A := CommMon.mk A) (B := CommMon.mk D) {hom := v})
+  let g : X ⟶ Y := Under.homMk (CommMon.homMk {hom := f}) (CommMon.hom_ext _ _ w)
+  exact (toExtensionsFullyFaithful A).preimage
+    ((fromExtensionIso X).hom ≫ g ≫ (fromExtensionIso Y).inv)
+
+@[simp] theorem forget_fromExtensionMap {D : C} [MonObj D] [IsCommMonObj D]
+    (v : A ⟶ D) [IsMonHom v] (f : B ⟶ D) [IsMonHom f] (w : u ≫ f = v) :
+    (forget A).map (fromExtensionMap u v f w).hom.hom = f := by
+  change 𝟙 B ≫ f ≫ 𝟙 D = f
+  simp
+
 /-- Commutative algebras in local modules are equivalent to commutative algebras
 under `A`. The forward functor takes the local unit as the extension map. -/
 def extensionEquivalence (A : C) [MonObj A] [IsCommMonObj A] :

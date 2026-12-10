@@ -1,7 +1,6 @@
 module
 
-public import CatLib.FusionCategory.Dimension.RegularHom
-public import CatLib.CategoryTheory.Monoidal.Duality.Invertible
+public import CatLib.FusionCategory.Pointed.Rank
 public import CatLib.Models.GradedVec.LineVectors
 public import CatLib.Models.GradedVec.TwistedFusion
 
@@ -17,16 +16,6 @@ namespace CatLib
 open CategoryTheory MonoidalCategory
 open scoped Classical
 universe u
-
-/-- Invertible simple representatives have FP dimension one since d(Xᘁ) = d(X)
-and d(Xᘁ ⊗ X) = 1. -/
-theorem fusionFPDim_rep_of_invertible (k : Type*) [Field k] [IsAlgClosed k]
-    {C : Type*} [Category* C] [FusionCategory k C] (i : SimpleClass C)
-    (inv : IsTensorInvertible i.rep) : fusionFPDim k i.rep = 1 := by
-  have := (inv.pairing_isIso (i.repᘁ : C)).1
-  have e := (fusionFPDim_iso k (asIso (ε_ i.rep (i.repᘁ : C)))).trans (fusionFPDim_unit k)
-  rw [fusionFPDim_tensor, fusionFPDim_dual_rep] at e
-  nlinarith [fusionFPDim_rep_pos k i]
 
 namespace TwistedGradedVec
 open GradedVec

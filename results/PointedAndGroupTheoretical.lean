@@ -9,6 +9,10 @@ public import CatLib.Models.GradedVec.Twist.DoubleTMatrix
 public import CatLib.Models.GradedVec.Twist.DoubleSubcategoryClassification
 public import CatLib.Models.GradedVec.Twist.DoubleLagrangian
 public import CatLib.Models.GradedVec.Twist.EtaleUnitary
+public import CatLib.Models.GradedVec.Twist.EtaleLocalCover
+public import CatLib.Models.GradedVec.Twist.EtaleTranslations
+public import CatLib.FusionCategory.Center.LagrangianRank
+public import CatLib.FusionCategory.Pointed.NormalizedPresentation
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -224,3 +228,15 @@ The Lagrangian case has full support and needs only (H,γ). -/
 #check CatLib.TwistedGradedVec.connectedEtale_iff_datum
 #check CatLib.TwistedGradedVec.connectedEtale_iff_unitaryDatum
 #check CatLib.TwistedGradedVec.lagrangian_iff_fullSupport
+
+/-! ## The quotient group after condensation
+
+The extension A(H,F) → A(F,F) gives a Lagrangian L of dimension |H/F|
+in the local category. The H/F-action gives |H/F| independent endomorphisms.
+For any Lagrangian L in nondegenerate D, dim End(L) = rank(D_L). -/
+#check CatLib.TwistedEtaleDatum.inclusion
+#check CatLib.TwistedEtaleDatum.localCover_lagrangian
+#check CatLib.TwistedEtaleDatum.localCover_action
+#check CatLib.CentralCondensation.lagrangian_end_finrank
+#check CatLib.pointed_iff_globalFPDim_eq_rank
+#check CatLib.PointedFusionCategory.exists_normalizedPresentation
