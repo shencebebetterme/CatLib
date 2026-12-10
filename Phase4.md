@@ -66,8 +66,15 @@ linear, strong monoidal and braided.
    with right-dualizable source has a retraction in the relative center.
    [Adjoint to the action](CatLib/TensorCategory/Module/LinearActionEnd.lean),
    [relative center splitting](CatLib/TensorCategory/Module/RelativeCenterAdjoint.lean).
-   Extending dual fusion to arbitrary indecomposable finite semisimple module
-   categories in characteristic zero remains open.
+   In characteristic zero the center is fusion and its induction unit splits.
+   To apply this to the dual, for each simple `s` test a mono `f : P → Q`
+   with the rank-one endofunctor `R_s(n) = [s,n] ⊙ s`. The summand
+   `𝟙 ↪ [s,s]` detects monicity of `f_s`. The retractions at the simples
+   extend to an ordinary natural retraction, and the relative center yields
+   an equivariant one. Thus the dual is multifusion for every finite
+   semisimple module category and fusion for every nonzero indecomposable one.
+   [Semisimple duals](CatLib/FusionCategory/SemisimpleDual.lean),
+   [pointwise monomorphisms](CatLib/TensorCategory/Module/DualEvaluationMono.lean).
    [Finite tensor duals](CatLib/FusionCategory/FiniteDual.lean),
    [separable algebra duals](CatLib/FusionCategory/AlgebraModuleDual.lean),
    [Adjoint duals](CatLib/TensorCategory/Module/DualRigidity.lean),

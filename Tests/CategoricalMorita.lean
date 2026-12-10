@@ -392,3 +392,22 @@ end RelativeAdjoint
 
 #print axioms CatLib.RelativeCenter.liftAdjunction
 #print axioms CatLib.RelativeCenter.splitMono_of_forget
+
+section SemisimpleDual
+universe v u w
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] {V : Type u} [Category.{v} V]
+  [FusionCategory k V] {N : Type w} [Category.{v} N] [Abelian N] [Linear k N]
+  [MonoidalLeftAction V N] [LinearModuleCategory V N k] [FiniteAbelianCategory k N]
+  (ss : ∀ n : N, IsFiniteSemisimple n)
+
+example : MultifusionCategory k (DualModuleCategory V N k) := DualModuleCategory.multifusion k ss
+
+example [Nonempty (SimpleClass N)] (irr : IsIndecomposableSemisimpleAction (C := V) (M := N)) :
+    FusionCategory k (DualModuleCategory V N k) := DualModuleCategory.fusion k ss irr
+
+example {P Q : DualModuleCategory V N k} (f : P ⟶ Q) [Mono f] (s : N) [Simple s] :
+    Mono (f.unmop.hom.hom.app s) := DualModuleCategory.mono_app_simple k ss f s
+end SemisimpleDual
+
+#print axioms CatLib.DualModuleCategory.multifusion
+#print axioms CatLib.DualModuleCategory.fusion

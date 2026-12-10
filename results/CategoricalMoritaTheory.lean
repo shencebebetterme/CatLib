@@ -5,6 +5,7 @@ public import CatLib.FusionCategory.DoubleDual
 public import CatLib.FusionCategory.Center.Morita
 public import CatLib.FusionCategory.Center.LagrangianTransport
 public import CatLib.FusionCategory.FiniteDual
+public import CatLib.FusionCategory.SemisimpleDual
 public import CatLib.FusionCategory.Dimension.Morita
 public import CatLib.TensorCategory.BraidedAutoequivalence
 public import CatLib.FusionCategory.RelativeDeligne
@@ -72,6 +73,12 @@ multitensor. Over an algebraically closed field, a nonzero indecomposable
 action gives it scalar unit and hence a finite tensor structure. -/
 #check DualModuleCategory.finiteMultitensor
 #check DualModuleCategory.finiteTensor
+
+/-! Over an algebraically closed field of characteristic zero the dual is
+multifusion for every finite semisimple module category. A nonzero
+indecomposable action makes the unit `Id_M` simple and the dual fusion. -/
+#check DualModuleCategory.multifusion
+#check DualModuleCategory.fusion
 
 /-! The dual acts by evaluation. In the double dual, `X` acts by `m ↦ X ⊙ m`.
 For any nonzero semisimple module category over fusion `C`, this linear
