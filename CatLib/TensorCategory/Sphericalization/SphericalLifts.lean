@@ -1,5 +1,6 @@
 module
 
+public import CatLib.CategoryTheory.Linear.ScaleIso
 public import CatLib.TensorCategory.Pivotal.DualTrace
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
@@ -35,11 +36,8 @@ theorem doubleDual_map_smul {X Y : C} (z : ℂ) (f : X ⟶ Y) :
   rfl
 
 /-- Multiplying an isomorphism by a nonzero scalar. -/
-def scaleIso {X Y : C} (f : X ≅ Y) (c : ℂ) (hc : c ≠ 0) : X ≅ Y where
-  hom := c • f.hom
-  inv := c⁻¹ • f.inv
-  hom_inv_id := by simp [Linear.smul_comp, Linear.comp_smul, smul_smul, hc]
-  inv_hom_id := by simp [Linear.smul_comp, Linear.comp_smul, smul_smul, hc]
+def scaleIso {X Y : C} (f : X ≅ Y) (c : ℂ) (hc : c ≠ 0) : X ≅ Y :=
+  scaleIsoByUnit (Units.mk0 c hc) f
 
 theorem sq_scale {X : C} (f : X ⟶ (doubleDual C).obj X) (c : ℂ) :
     (c • f) ≫ (doubleDual C).map (c • f) = c^2 • (f ≫ (doubleDual C).map f) := by

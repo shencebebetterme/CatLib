@@ -60,3 +60,12 @@ example {H : Type u} [Group H] {ω : G → G → G → kˣ} {η : H → H → H 
   (TwistedGradedVec.equivalent_iff_groupIso_cohomologyClass hω hη).mpr ⟨f, eq⟩
 
 #print axioms TwistedGradedVec.equivalent_iff_groupIso_cohomologyClass
+
+-- The comparison is a strong monoidal equivalence for the original tensor structure on C.
+example [IsAlgClosed k] {C : Type*} [Category.{u} C] [PointedFusionCategory k C] :
+    ∃ (H : Type u) (_ : Group H) (_ : Finite H) (ω : H → H → H → kˣ)
+      (hω : IsAssociatorCocycle ω) (e : TwistedGradedVec ω hω ≌ C),
+      e.functor.Linear k ∧ Nonempty e.functor.Monoidal :=
+  PointedFusionCategory.exists_twistedGradedEquivalence k
+
+#print axioms PointedFusionCategory.exists_twistedGradedEquivalence

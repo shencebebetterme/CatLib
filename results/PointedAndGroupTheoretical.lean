@@ -1,6 +1,6 @@
 module
 
-public import CatLib.FusionCategory.Pointed.GradedPresentation
+public import CatLib.FusionCategory.Pointed.Classification
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
 
@@ -35,3 +35,8 @@ public import CatLib.Models.GradedVec.TwistedFusion
 -- In a pointed fusion category the multiplicity spaces Hom(S_g,X) give a graded
 -- presentation with a natural comparison F(X) ⊗ F(Y) ≅ F(X ⊗ Y).
 #check CatLib.PointedFusionCategory.exists_gradedPresentation
+
+-- Every pointed fusion category over algebraically closed k has a k-linear tensor
+-- equivalence Vec_G^ω ≌ C for some finite G. Together with uniqueness above,
+-- this classifies the categories by (G,[ω]) up to group isomorphism.
+#check CatLib.PointedFusionCategory.exists_twistedGradedEquivalence

@@ -1,5 +1,6 @@
 module
 
+public import CatLib.CategoryTheory.Linear.ScaleIso
 public import CatLib.TensorCategory.Pivotal.PivotalTensor
 public import CatLib.TensorCategory.Pivotal.SimpleTrace
 
@@ -46,11 +47,8 @@ theorem quantumDimension_conjugate {X Y : C} (e : X ≅ Y)
   simp
 
 /-- Multiplying an isomorphism by a nonzero scalar. -/
-def scaleIso {X Y : C} (f : X ≅ Y) (c : k) (hc : c ≠ 0) : X ≅ Y where
-  hom := c • f.hom
-  inv := c⁻¹ • f.inv
-  hom_inv_id := by simp [Linear.smul_comp, Linear.comp_smul, smul_smul, hc]
-  inv_hom_id := by simp [Linear.smul_comp, Linear.comp_smul, smul_smul, hc]
+def scaleIso {X Y : C} (f : X ≅ Y) (c : k) (hc : c ≠ 0) : X ≅ Y :=
+  scaleIsoByUnit (Units.mk0 c hc) f
 
 include k in
 def simpleDoubleDualIso [Fintype (SimpleClass C)] (i : SimpleClass C) : i.rep ≅ (doubleDual C).obj i.rep := by

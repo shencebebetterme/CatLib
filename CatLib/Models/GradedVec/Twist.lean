@@ -64,23 +64,23 @@ construction to finite-dimensional spaces. -/
     triangle := triangle_of_homogeneous_associator ω _ hω (twistAssociator_homogeneous k G ω)
       _ _ (by intros; simp) (by intros; simp) }
 
-/-- Restrict the twisted convolution to `Vec_G^ω`. Its tensor product and unit
-are ordinary convolution, so `finiteIsMonoidal` supplies both closure proofs.
-Mathlib restricts the associator, unitors and their coherence to the full subcategory. -/
-@[instance_reducible] def twistedMonoidal : MonoidalCategory (GradedVec k G) := by
-  have unit_mem := (finiteIsMonoidal k G).prop_unit
-  have tensor_mem := (finiteIsMonoidal k G).prop_tensor
-  letI := twistedDiagramMonoidal k G ω hω
-  letI : (IsFinite k G).IsMonoidal := {
-    prop_unit := by
-      change IsFinite k G (twistedDiagramMonoidal k G ω hω).tensorUnit
-      unfold twistedDiagramMonoidal diagramConvolution
-      exact unit_mem
-    prop_tensor X Y hX hY := by
-      change IsFinite k G ((twistedDiagramMonoidal k G ω hω).tensorObj X Y)
-      unfold twistedDiagramMonoidal diagramConvolution
-      exact tensor_mem X Y hX hY }
-  exact ObjectProperty.fullMonoidalSubcategory (IsFinite k G)
+/-- Finite graded spaces have the ordinary convolution bifunctor and unit object.
+Only α, λ and ρ change. Their coherence follows by forgetting to graded diagrams. -/
+@[instance_reducible] def twistedMonoidal : MonoidalCategory (GradedVec k G) :=
+  { monoidal k G with
+    associator := fun X Y Z => ObjectProperty.isoMk (IsFinite k G) (twistAssociator ω X.obj Y.obj Z.obj)
+    leftUnitor := fun X => ObjectProperty.isoMk (IsFinite k G) (twistLeftUnitor ω X.obj)
+    rightUnitor := fun X => ObjectProperty.isoMk (IsFinite k G) (twistRightUnitor ω X.obj)
+    associator_naturality := fun f g h => ObjectProperty.hom_ext _ <|
+      (twistedDiagramMonoidal k G ω hω).associator_naturality f.hom g.hom h.hom
+    leftUnitor_naturality := fun f => ObjectProperty.hom_ext _ <|
+      (twistedDiagramMonoidal k G ω hω).leftUnitor_naturality f.hom
+    rightUnitor_naturality := fun f => ObjectProperty.hom_ext _ <|
+      (twistedDiagramMonoidal k G ω hω).rightUnitor_naturality f.hom
+    pentagon := fun W X Y Z => ObjectProperty.hom_ext _ <|
+      (twistedDiagramMonoidal k G ω hω).pentagon W.obj X.obj Y.obj Z.obj
+    triangle := fun X Y => ObjectProperty.hom_ext _ <|
+      (twistedDiagramMonoidal k G ω hω).triangle X.obj Y.obj }
 
 /-- The twisted tensor product remains additive on degree-preserving maps. -/
 theorem twistedMonoidalPreadditive :
