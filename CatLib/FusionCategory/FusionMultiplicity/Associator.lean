@@ -26,7 +26,9 @@ def leftValid (a b c d : I) (p : Path I M) : Bool :=
 def rightValid (a b c d : I) (p : Path I M) : Bool :=
   N.allows b c p.1 p.2.1 && N.allows a p.1 d p.2.2
 
-structure Recoupling (k : Type) [Field k] where
+/-- Forward and inverse associator matrices satisfying polynomial identities.
+The equations make sense over a commutative ring before passage to a field. -/
+structure Recoupling (k : Type) [CommRing k] where
   F : I → I → I → I → Path I M → Path I M → k
   G : I → I → I → I → Path I M → Path I M → k
   supportF (a b c d : I) (x y : Path I M) : F a b c d x y ≠ 0 → N.leftValid a b c d x ∧ N.rightValid a b c d y
