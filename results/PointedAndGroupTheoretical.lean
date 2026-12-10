@@ -3,7 +3,7 @@ module
 public import CatLib.FusionCategory.Pointed.Classification
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
-public import CatLib.HopfAlgebra.Quantum.TwistedDoubleQuasiBialgebra
+public import CatLib.HopfAlgebra.Quantum.TwistedDoubleQuasiHopf
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.TwistedFusion
@@ -101,3 +101,9 @@ public import CatLib.Models.GradedVec.TwistedFusion
 #check CatLib.TwistedDouble.quasiBialgebra
 #check CatLib.TwistedDouble.associator_val
 #check CatLib.TwistedDouble.quasi_coassoc
+
+-- The bijective antipode sends E(g,x) to a scalar multiple of E(x⁻¹g⁻¹x,x⁻¹).
+-- Together with α = 1 and β = ∑_a ω(a,a⁻¹,a)p_a it satisfies both quasi-Hopf triangles.
+#check CatLib.TwistedDouble.antipode_basis
+#check CatLib.TwistedDouble.quasiAntipode
+#check CatLib.TwistedDouble.isQuasiHopf

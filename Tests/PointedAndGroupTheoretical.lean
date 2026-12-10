@@ -189,6 +189,12 @@ example (x : G) : TwistedDouble.counit h n (TwistedDouble.basis h n (1,x)) = 1 :
 -- CatLib's quasi-bialgebra API uses the same coproduct as the explicit DPR formula.
 example : (TwistedDouble.quasiBialgebra h n).delta = TwistedDouble.coproduct h n := rfl
 example : (TwistedDouble.quasiBialgebra h n).associator = TwistedDouble.associator h n := rfl
+
+example : ∃ s : QuasiAntipode (TwistedDouble.quasiBialgebra h n), Function.Bijective s.S :=
+  TwistedDouble.isQuasiHopf h n
+
+example (g : G) : ((TwistedDouble.quasiAntipode h n).S (TwistedDouble.basis h n (g,1))).unop =
+    TwistedDouble.basis h n (g⁻¹,1) := TwistedDouble.antipode_projection h n g
 end Double
 
 #print axioms TwistedDouble.basis_mul
@@ -203,3 +209,5 @@ end Double
 #print axioms TwistedDouble.counit_right
 #print axioms TwistedDouble.quasiBialgebra
 #print axioms TwistedDouble.quasi_coassoc
+#print axioms TwistedDouble.antipode_bijective
+#print axioms TwistedDouble.isQuasiHopf
