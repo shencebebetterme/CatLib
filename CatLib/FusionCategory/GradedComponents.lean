@@ -110,7 +110,8 @@ theorem degree_unit : γ.degree (fusionUnitClass k) = 1 := by
   have h := γ.mul_degree u u u nz
   exact mul_left_cancel (show γ.degree u * γ.degree u = γ.degree u * 1 by simpa using h.symm)
 
-private theorem tensor_support {X Y : C} {g h : G} (hx : γ.component k C g X) (hy : γ.component k C h Y) :
+/-- Tensoring objects supported in degrees `g` and `h` gives an object in degree `g * h`. -/
+theorem tensor_support {X Y : C} {g h : G} (hx : γ.component k C g X) (hy : γ.component k C h Y) :
     γ.component k C (g*h) (X ⊗ Y) := by
   rintro i ⟨f,hf⟩
   have p := (Module.finrank_pos_iff_exists_ne_zero (R := k)).mpr ⟨f,hf⟩
