@@ -22,7 +22,8 @@ universe u v
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] {C : Type u} [Category.{v} C]
   [FusionCategory k C] {G : Type (max u v)} [Group G]
 attribute [local instance] FusionCategory.center
-local instance : BraidedFusionCategory k (Center C) := BraidedFusionCategory.ofExisting k (Center C)
+/-- The inherited braiding on the fusion center, used for monodromy coefficients. -/
+local instance actionCenterFusion : BraidedFusionCategory k (Center C) := BraidedFusionCategory.ofExisting k (Center C)
 
 variable (ρ : G →* BraidedAutEquivClass k (Center C))
 
