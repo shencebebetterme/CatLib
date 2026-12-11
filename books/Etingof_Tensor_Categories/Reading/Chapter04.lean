@@ -1,5 +1,6 @@
 module
 
+public import CatLib.TensorCategory.OneSidedRigidity
 public import CatLib.TensorCategory.ExactQuantumTrace
 public import CatLib.TensorCategory.GrothendieckDimension
 public import CatLib.TensorCategory.Pivotal.Character
@@ -133,8 +134,19 @@ section Chapter04
 #check rightDual_shortExact
 #check leftDual_shortExact
 
--- Proposition 4.2.10 · p. 67. Statement only. Finite ring categories with all left duals also admit
--- all right duals.
+-- Proposition 4.2.10 · pp. 67–68. A finite ring category with all EGNO left duals is a tensor
+-- category. The double dual is exact and fully faithful. By 4.2.11 it permutes the simples,
+-- hence their projective covers. Presentations by those covers give essential surjectivity.
+-- EGNO's given left duals are Mathlib's right duals.
+#check doubleDualFullyFaithful
+#check doubleDual_shortExact
+#check GrothendieckRing.doubleDualRepIso
+#check SimpleProjectiveCovers.map_obj_iso
+#check SimpleProjectiveCovers.essSurj_of_mem_essImage
+#check RingCategory.doubleDual_isEquivalence
+#check RingCategory.leftRigidCategory
+#check RingCategory.isTensorCategory
+#check RingCategory.finiteTensorCategory
 
 -- Lemma 4.2.11 · p. 68. Duality permutes the finite set of simple classes of each fixed FP
 -- dimension. This step enters the proof of 4.2.10. EGNO left duality preserves FP dimension and
