@@ -4,7 +4,7 @@ public import CatLib.TensorCategory.Semisimple.GradingSupport
 
 /-! # The upper central series in arbitrary semisimple rank
 
-EGNO 4.14.12–15. The argument comparing the series is independent of the
+EGNO 4.14.11–15. The argument comparing the series is independent of the
 realization of the based ring. Thus it also applies to the regular matrices
 used by the finite-rank fusion category API.
 -/
@@ -21,6 +21,40 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Abelia
     [IsTensorCategory k C] (ss : ∀ X : C, IsFiniteSemisimple X)
 
 local notation "B" => semisimpleBasedRingData k ss
+
+/-- A representative satisfies the commutator test if and only if every
+constituent of the product with its dual has its label in `S`. -/
+theorem semisimple_commutator_test (S : Set (SimpleClass C)) (i : SimpleClass C) :
+    simpleSupport S (i.rep ⊗ i.repᘁ) ↔ ∀ j, (B).coeff i ((B).dual i) j ≠ 0 → j ∈ S :=
+  ⟨fun h j hj => h j ((semisimple_coeff_dual_ne_zero_iff k ss i j).mp hj),
+    fun h j hj => h j ((semisimple_coeff_dual_ne_zero_iff k ss i j).mpr hj)⟩
+
+/-- EGNO 4.14.11. Taking the Serre tensor closure of the commutator
+generators corresponds to taking based-ring closure on their labels. -/
+theorem semisimple_commutatorSubcategory_support (S : Set (SimpleClass C)) :
+    commutatorSubcategory (simpleSupport S) = simpleSupport ((B).commutatorSupport S) := by
+  have closed : IsTensorSubcategory (simpleSupport ((B).commutatorSupport S)) :=
+    simpleSupport.isTensor_of_isClosedSupport k ss
+      ⟨fun h => .unit h, fun h => .dual h, fun hi hj hc => .mul hi hj hc⟩
+  funext X
+  apply propext
+  constructor
+  · intro hx
+    apply hx _ closed (closed.serre_of_semisimple ss)
+    rintro V ⟨hV, hv⟩
+    let i := SimpleClass.of V
+    let d : i.rep ≅ V := SimpleClass.repOfIso V
+    apply closed.of_iso d
+    apply (simpleSupport.rep_iff _ i).mpr
+    apply BasedRingData.Generated.of_mem
+    exact (semisimple_commutator_test k ss S i).mp
+      ((simpleSupport S).prop_of_mono (d ⊗ᵢ dualIso d.symm).hom hv)
+  · intro hx Q hq _ hgen
+    apply (hq.iff_support_of_semisimple (ss X)).mpr
+    intro i hi
+    refine (B).generated_subset (hq.isClosedSupport k ss) ?_ (hx i hi)
+    intro j hj
+    exact hgen j.rep ⟨inferInstance, (semisimple_commutator_test k ss S j).mpr hj⟩
 
 /-- The categorical and based series have the same support at every step. -/
 theorem semisimple_tensorUpperCentral_support (n : ℕ) :

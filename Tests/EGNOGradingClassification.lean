@@ -40,6 +40,8 @@ example : IsNilpotentFusion C ↔ (B).IsNilpotent :=
 #print axioms faithfulGradingClassification_neutral
 #print axioms faithfulGradingClassification_symm
 #print axioms quotientGrading_universal_on_subcategory
+#print axioms semisimple_commutator_test
+#print axioms semisimple_commutatorSubcategory_support
 #print axioms semisimple_tensorUpperCentral_support
 #print axioms semisimple_tensorUpperCentral_trivial_iff
 #print axioms semisimple_nilpotent_iff_basedRing

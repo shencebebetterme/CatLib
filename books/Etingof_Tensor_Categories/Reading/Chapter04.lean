@@ -10,6 +10,7 @@ public import CatLib.TensorCategory.LoewyCriterion
 public import CatLib.TensorCategory.Semisimple.GradingCharacter
 public import CatLib.TensorCategory.Semisimple.GradingClassification
 public import CatLib.TensorCategory.Semisimple.CentralSeries
+public import CatLib.TensorCategory.Equivariantization.MultiplicityDimension
 public import CatLib.TensorCategory.ExactQuantumTrace
 public import CatLib.TensorCategory.GrothendieckDimension
 public import CatLib.TensorCategory.Pivotal.Character
@@ -680,6 +681,8 @@ section Chapter04
 
 -- Remark 4.14.11 · p. 85. Taking commutators commutes with forming the based Grothendieck ring. In
 -- a faithful finite fusion grading all components have equal FP dimension.
+#check semisimple_commutatorSubcategory_support
+#check BasedRingData.componentFPDim_eq_neutral
 
 -- Definition 4.14.12 · p. 85. Starting at C and iterating adjoints defines its upper central
 -- series.
@@ -706,14 +709,18 @@ section Chapter04
 
 /-! ### §4.15. Equivariantization of tensor categories -/
 
--- Definition 4.15.1 · p. 86. Tensor autoequivalences with coherent multiplication give a monoidal
--- equivariantization and a strong monoidal forgetful functor. Statement only for the tensor
--- criterion (transitivity on the simple unit summands) and the fusion assertion for a finite
--- group acting on a fusion category in characteristic zero over an algebraically closed field.
+-- Definition 4.15.1 · p. 86. A coherent action by tensor autoequivalences gives a strong
+-- monoidal forgetful functor. A tensor category stays tensor. For a fusion category and
+-- finite G, the fusion conclusion holds whenever the group order is invertible in k.
+-- For a multitensor category the corrected criterion for a simple equivariant unit is
+-- transitivity on the simple unit summands. The general criterion remains open here.
 #check TensorGroupAction
 #check EquivariantObject.tensorObj
 #check EquivariantObject.associatorIso
 #check EquivariantObject.forget
+#check EquivariantObject.isTensorCategory
+#check EquivariantObject.finiteTensor
+#check EquivariantObject.isFusion
 
 -- Example 4.15.2 · p. 86. Equivariantizing Vec by the trivial G-action gives the representation
 -- category of G.
@@ -732,15 +739,34 @@ section Chapter04
 -- Remark 4.15.7 · p. 87. The crossed product and equivariantization are dual relative to a module
 -- category. See 7.12.19.
 
--- Remark 4.15.8 · p. 87. Over an orbit of simple X the equivariant simples are indexed by
--- irreducible representations of the central extension of its stabilizer with the prescribed scalar
--- character.
+-- Remark 4.15.8 · p. 87. A lift of g ∈ G_X specifies an isomorphism T_g X ≅ X. The
+-- multiplicity representation on Hom(X,Forg Y) uses its inverse, so we embed λ by λ⁻¹
+-- times the unit comparison to obtain central weight one. The central extension and the
+-- action are constructed here. Irreducibility and the full classification remain separate.
+#check CategoricalGroupAction.mem_simpleStabilizer_iff
+#check CategoricalGroupAction.StabilizerLift
+#check CategoricalGroupAction.StabilizerLift.groupExtensionOfSplit
+#check CategoricalGroupAction.StabilizerLift.groupExtension
+#check CategoricalGroupAction.StabilizerLift.groupExtension_central
+#check CategoricalGroupAction.StabilizerLift.multiplicityRepresentation_apply
+#check CategoricalGroupAction.StabilizerLift.multiplicityRepresentation_scalar
 
--- Proposition 4.15.9 · p. 87. The equivariant simple indexed by X and a stabilizer representation
--- V has FP dimension dim(V)[G:G_X]FPdim(X). Partial proof. Forgetting preserves FP dimension in
--- the fusion setting. Compute the underlying orbit sum with the projective stabilizer
--- multiplicity.
-#check EquivariantObject.fpDim_forget
+-- Proposition 4.15.9 · p. 87. For finite G as in 4.15.5, in the finite-simple-rank setting
+-- of 4.5.7, the corresponding simple Y satisfies FPdim(Y) = dim(V)[G:G_X]FPdim(X).
+-- Forgetting preserves FPdim. The carrier of Y is a semisimple quotient of Ind X.
+-- All classes in the orbit of X have multiplicity dim Hom(X,Forg Y) over the book’s
+-- algebraically closed field. No restriction on the characteristic is needed.
+#check EquivariantObject.finiteSimpleClasses
+#check EquivariantObject.compositionFPDim_act
+#check EquivariantObject.compositionFPDim_forget
+#check EquivariantObject.semisimple_obj_of_simple
+#check EquivariantObject.exists_nonzero_iff_orbit
+#check EquivariantObject.finrank_hom_act_obj
+#check CategoricalGroupAction.simpleOrbit_ncard
+#check EquivariantObject.card_decomposition_mul_finrank_end
+#check EquivariantObject.compositionFPDim_simple_mul_finrank_end
+#check EquivariantObject.compositionFPDim_simple
+#check EquivariantObject.compositionFPDim_of_stabilizerRepresentation
 
 /-! ### §4.16. Multitensor categories over arbitrary fields -/
 
