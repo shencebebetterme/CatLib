@@ -10,12 +10,12 @@ This register follows the printed page numbers of Etingof, Gelaki, Nikshych and 
 | [2 · Monoidal categories](#chapter-2) | 15 | 0 | 0 | 0 | 0 | 0 | **15** |
 | [3 · ℤ₊-rings](#chapter-3) | 28 | 0 | 0 | 0 | 0 | 0 | **28** |
 | [4 · Tensor categories](#chapter-4) | 33 | 4 | 0 | 0 | 1 | 0 | **38** |
-| [5 · Representation categories of Hopf algebras](#chapter-5) | 5 | 2 | 18 | 2 | 0 | 0 | **27** |
+| [5 · Representation categories of Hopf algebras](#chapter-5) | 6 | 2 | 17 | 2 | 0 | 0 | **27** |
 | [6 · Finite tensor categories](#chapter-6) | 14 | 3 | 9 | 0 | 0 | 0 | **26** |
 | [7 · Module categories](#chapter-7) | 23 | 21 | 36 | 0 | 0 | 0 | **80** |
 | [8 · Braided categories](#chapter-8) | 37 | 15 | 31 | 0 | 0 | 1 | **84** |
 | [9 · Fusion categories](#chapter-9) | 17 | 18 | 51 | 1 | 1 | 0 | **88** |
-| **All chapters** | 188 | 67 | 145 | 3 | 2 | 1 | **406** |
+| **All chapters** | 189 | 67 | 144 | 3 | 2 | 1 | **406** |
 
 ## How to read the evidence
 
@@ -94,14 +94,20 @@ lake env lean Tests/EGNOExtensionDerivation.lean
 lake env lean Tests/EGNOExternalEnd.lean
 lake env lean Tests/EGNOFaithfulGradingClasses.lean
 lake env lean Tests/EGNOFiberBialgebra.lean
+lake env lean Tests/EGNOFiberClassification.lean
+lake env lean Tests/EGNOFiberComparison.lean
+lake env lean Tests/EGNOFiberComparisonEquivalence.lean
 lake env lean Tests/EGNOFiberComultiplication.lean
 lake env lean Tests/EGNOFiberCounit.lean
 lake env lean Tests/EGNOFiberEvaluation.lean
+lake env lean Tests/EGNOFiberMonoidalComparison.lean
 lake env lean Tests/EGNOFiltrations.lean
 lake env lean Tests/EGNOFiniteBimodule.lean
 lake env lean Tests/EGNOFiniteBimoduleLinear.lean
 lake env lean Tests/EGNOFiniteComodule.lean
 lake env lean Tests/EGNOFiniteEilenbergWatts.lean
+lake env lean Tests/EGNOFiniteModuleRep.lean
+lake env lean Tests/EGNOFiniteModuleRepRestriction.lean
 lake env lean Tests/EGNOFiniteTakeuchi.lean
 lake env lean Tests/EGNOFiniteWatts.lean
 lake env lean Tests/EGNOFiniteWattsEvaluation.lean
@@ -139,6 +145,9 @@ lake env lean Tests/EGNOReconstruction.lean
 lake env lean Tests/EGNORegularImage.lean
 lake env lean Tests/EGNORegularImageConsequences.lean
 lake env lean Tests/EGNORegularProjective.lean
+lake env lean Tests/EGNORepFiber.lean
+lake env lean Tests/EGNORepRecovery.lean
+lake env lean Tests/EGNORepRingCategory.lean
 lake env lean Tests/EGNORightExactMonoidal.lean
 lake env lean Tests/EGNOSemisimpleRing.lean
 lake env lean Tests/EGNOSimpleCarrier.lean
@@ -168,7 +177,7 @@ lake env lean Tests/EGNOUnitSelfExtension.lean
 lake env python scripts/audit_egno.py
 ```
 
-The [axiom ledger](Axioms.tsv) contains **1363 checks** across all nine readers, including checks of definitions and repeated uses. The [audit script](../../scripts/audit_egno.py) resolves each name in the original imports and namespace context, elaborates compound expressions and runs Lean’s `#print axioms`. It checks registry links, statuses and declaration lists against the readers and fails on errors, missing reports or additional axioms. The [adapter tests](../../Tests/EGNOAdapters.lean) and the additional clients listed above exercise the declarations directly. A clean dependency report does not establish that a type matches the book. That judgment is recorded below.
+The [axiom ledger](Axioms.tsv) contains **1380 checks** across all nine readers, including checks of definitions and repeated uses. The [audit script](../../scripts/audit_egno.py) resolves each name in the original imports and namespace context, elaborates compound expressions and runs Lean’s `#print axioms`. It checks registry links, statuses and declaration lists against the readers and fails on errors, missing reports or additional axioms. The [adapter tests](../../Tests/EGNOAdapters.lean) and the additional clients listed above exercise the declarations directly. A clean dependency report does not establish that a type matches the book. That judgment is recorded below.
 
 | Reported axiom set | Checks |
 |:--|--:|
@@ -176,7 +185,7 @@ The [axiom ledger](Axioms.tsv) contains **1363 checks** across all nine readers,
 | `propext` | 6 |
 | `Quot.sound` | 3 |
 | `Quot.sound, propext` | 54 |
-| `Classical.choice, Quot.sound, propext` | 1215 |
+| `Classical.choice, Quot.sound, propext` | 1232 |
 
 ## Chapter 1
 
@@ -314,32 +323,32 @@ The [axiom ledger](Axioms.tsv) contains **1363 checks** across all nine readers,
 | EGNO | Mathematical statement | Status | Checked declarations | Scope and remaining dependencies | Difficulty |
 |:--|:--|:--|:--|:--|:--|
 | [5.2.1](Reading/Chapter05.lean#L46)<br>Theorem, p. 92 | The tensor comparison of a fiber functor on a finite ring category makes End(F) a finite-dimensional bialgebra. Its coproduct and counit are unital algebra maps. | Fully proved | `externalEndAlgEquiv`<br>`FiberEnd.comul`<br>`FiberEnd.comul_app`<br>`FiberEnd.comul_apply`<br>`FiberEnd.counit`<br>`FiberEnd.app_unit`<br>`FiberEnd.tensor_ext`<br>`FiberEnd.triple_naturality`<br>`FiberEnd.coassoc`<br>`FiberEnd.rTensor_counit_comul`<br>`FiberEnd.lTensor_counit_comul`<br>`FiberEnd.bialgebra`<br>`FiberEnd.ofFiberFunctor`<br>`FiberEnd.finite_of_fiberFunctor` | The external endomorphism equivalence of 1.8.15 transports conjugation by the tensorator. Triple evaluation detects coassociativity by monoidal coherence. The two unit diagrams give the counit equations. The Mathlib bialgebra uses composition as multiplication. Left exactness and finite-dimensional fibers suffice here. | — |
-| [5.2.3](Reading/Chapter05.lean#L70)<br>Theorem, p. 92 | A finite ring category with fiber functor is recovered from its finite-dimensional bialgebra End(F). The inverse construction takes finite representations with their forgetful functor, up to the indicated equivalences. | Statement only | — | Recover all finite bialgebra modules by the comparison functor. Symmetric Tannaka reconstruction requires extra hypotheses. | Very high |
-| [5.3.1](Reading/Chapter05.lean#L79)<br>Proposition, p. 94 | The left and right convolution products of the antipode with the identity both equal the unit composed with the counit. | Fully proved | `HopfAlgebra.mul_antipode_rTensor_comul`<br>`HopfAlgebra.mul_antipode_lTensor_comul` | Complete under the stated hypotheses. | — |
-| [5.3.5](Reading/Chapter05.lean#L88)<br>Proposition, p. 95 | A convolution inverse of the identity coincides with the antipode. Uniqueness already follows from one side when an antipode exists. | Fully proved | `HopfAlgebra.eq_antipode_of_convMul_id_eq_one` | Complete under the stated hypotheses. | — |
-| [5.3.6](Reading/Chapter05.lean#L92)<br>Proposition, p. 95 | The antipode reverses both the multiplication and the comultiplication. It preserves the unit and the counit. | Fully proved | `HopfAlgebra.antipode_mul_antidistrib`<br>`comul_antipode_reverse`<br>`HopfAlgebra.antipode_one`<br>`HopfAlgebra.counit_antipode` | Complete under the stated hypotheses. | — |
-| [5.3.7](Reading/Chapter05.lean#L99)<br>Corollary, p. 95 | On a finite-dimensional H-module, the transpose of the action precomposed with S defines the left dual. An invertible S gives the right dual using S⁻¹, hence rigidity. | Statement only | — | Construct the contragredient action, evaluation and coevaluation and check both triangle identities with the correct antipode. | High |
-| [5.3.12](Reading/Chapter05.lean#L118)<br>Theorem, p. 96 | Finite tensor categories equipped with a fiber functor correspond, up to compatible equivalence, to finite-dimensional Hopf algebras up to isomorphism, via endomorphisms and finite representations. | Statement only | — | Extend 5.2.3 to antipodes and prove the two reconstruction procedures inverse up to compatible equivalence. | Very high |
-| [5.3.15](Reading/Chapter05.lean#L122)<br>Proposition, p. 96 | In finite dimension the existence of an antipode implies its bijectivity. | Partially proved | `finiteAntipodeStatement`<br>`TwistedDouble.antipode_bijective` | CatLib proves bijectivity for the twisted double construction, including its untwisted case. General finite-dimensional Hopf algebras remain. | Very high |
-| [5.4.1](Reading/Chapter05.lean#L136)<br>Theorem, p. 98 | Taking Coend(F) and finite-dimensional comodules gives inverse classifications for ring categories with fiber functor and bialgebras, left-dual ring categories and bialgebras with antipode, and tensor categories and Hopf algebras. | Statement only | — | Lift coend reconstruction to monoidal and rigid categories and prove the inverse classification. | Very high |
-| [5.5.4](Reading/Chapter05.lean#L162)<br>Proposition, p. 100 | In characteristic zero the primitives of the symmetric algebra S(V) are precisely V, and the primitives of U(g) are precisely g. | Statement only | — | Use the grading in the symmetric algebra and the PBW filtration for enveloping algebras. | High |
-| [5.6.2](Reading/Chapter05.lean#L181)<br>Theorem, p. 101 | The unique Hopf structure has K grouplike, ΔE=E⊗K+1⊗E, ΔF=F⊗1+K⁻¹⊗F, εE=εF=0, S(K)=K⁻¹, S(E)=−EK⁻¹ and S(F)=−KF. | Statement only | — | Descend the generator formulas through the quantum sl₂ relations and verify the Hopf identities. | High |
-| [5.7.2](Reading/Chapter05.lean#L197)<br>Theorem, p. 103 | The generator-wise formulas of 5.6.2, with Kᵢ, Eᵢ and Fᵢ in place of K,E,F, extend uniquely to a Hopf structure on Uq(g). | Statement only | — | Prove compatibility with all quantum Serre relations, including uniqueness on generators. | Very high |
-| [5.9.1](Reading/Chapter05.lean#L220)<br>Corollary, p. 106 | Every primitive in a finite-dimensional bialgebra over a characteristic-zero field vanishes. | Fully proved | `finiteBialgebra_primitive_eq_zero` | Complete under the stated hypotheses. | — |
-| [5.9.3](Reading/Chapter05.lean#L229)<br>Corollary, p. 106 | A finite-dimensional commutative Hopf algebra over an algebraically closed field of characteristic zero is the function algebra on a finite group, unique up to isomorphism. | Statement only | — | Prove finite commutative Hopf algebras reduced in characteristic zero and reconstruct the finite group. | Very high |
-| [5.10.1](Reading/Chapter05.lean#L235)<br>Proposition, p. 106 | In characteristic zero the homomorphism from the enveloping algebra of the primitive Lie algebra into H is injective. | Statement only | — | Prove injectivity on the first coalgebra layer via PBW and apply 1.13.8. | High |
-| [5.10.2](Reading/Chapter05.lean#L238)<br>Theorem, p. 106 | A cocommutative Hopf algebra over an algebraically closed field of characteristic zero is the smash product of the enveloping algebra of its primitives with the group algebra of its grouplikes, acting by conjugation. | Statement only | — | Construct the connected-component splitting and prove the characteristic-zero structure theorem. | Very high |
-| [5.10.3](Reading/Chapter05.lean#L242)<br>Lemma, p. 107 | A symmetric tensor u in S(V)⊗S(V) satisfying (Δ⊗id)u+u⊗1=(id⊗Δ)u+1⊗u over characteristic zero equals Δw−w⊗1−1⊗w for some w. | Statement only | — | Solve the symmetric polynomial cocycle equation degree by degree. | High |
-| [5.10.5](Reading/Chapter05.lean#L248)<br>Corollary, p. 108 | A commutative Hopf algebra over a characteristic-zero field is reduced, even without finite dimensionality. | Statement only | — | Reduce to finitely generated Hopf subalgebras and establish reducedness in characteristic zero. | Very high |
-| [5.11.7](Reading/Chapter05.lean#L275)<br>Conjecture, p. 109 | Every finite-dimensional pointed Hopf algebra in characteristic zero is generated by grouplikes and skew-primitives. | Conjecture | `pointedHopfGenerationConjecture` | Pointed Hopf generation is conjectural in EGNO. A proposition naming it supplies no proof. | Very high |
-| [5.11.9](Reading/Chapter05.lean#L283)<br>Proposition, p. 109 | A pointed Hopf algebra is generated by grouplikes and skew-primitives iff its finite comodule category is tensor-generated by objects of length two. | Statement only | — | Relate generation by the first coradical layer to tensor generation on the comodule side, in both directions. | Very high |
-| [5.11.10](Reading/Chapter05.lean#L286)<br>Conjecture, p. 110 | A finite pointed tensor category in characteristic zero is tensor-generated by objects of length two. | Conjecture | `pointedTensorGenerationConjecture` | Establish the tensor-category analogue of 5.11.7 or find a counterexample. | Very high |
-| [5.12.4](Reading/Chapter05.lean#L302)<br>Proposition, p. 111 | Reconstruction from a normalized quasi-fiber functor gives (id⊗Δ)Δ=Φ((Δ⊗id)Δ)Φ⁻¹, the pentagon (5.22), the ordinary left and right counit identities, and (id⊗ε⊗id)(Φ)=1⊗1. | Statement only | — | Reconstruct the reassociator and normalized counit from quasi-fiber constraints and verify the pentagon. | Very high |
-| [5.12.7](Reading/Chapter05.lean#L319)<br>Theorem, p. 112 | Finite ring categories admitting a quasi-fiber functor correspond to finite-dimensional quasi-bialgebras up to twist equivalence and isomorphism. | Statement only | — | Prove both reconstruction directions and compare gauge transformations with twists. | Very high |
-| [5.12.8](Reading/Chapter05.lean#L322)<br>Proposition, p. 112 | On a finite ring category with left duals, a quasi-fiber functor, when it exists, is unique up to twisting. | Partially proved | `QuasiFiberStructure.twist_comp` | The twist compares two tensor constraints on a fixed underlying functor. Prove that the underlying functors are isomorphic under one-sided rigidity. | High |
-| [5.13.1](Reading/Chapter05.lean#L333)<br>Proposition, p. 113 | For the reconstructed quasi-antipode, contracting Φ¹βS(Φ²)αΦ³ over a decomposition of Φ gives 1. Contracting S(φ¹)αφ²βS(φ³) over Φ⁻¹ gives 1. | Statement only | — | Translate the two triangle identities into the dual quasi-antipode contractions with the specified order of factors. | High |
-| [5.13.7](Reading/Chapter05.lean#L350)<br>Theorem, p. 114 | Finite tensor categories admitting a quasi-fiber functor correspond to finite-dimensional quasi-Hopf algebras up to twisting and isomorphism. | Statement only | — | Reconstruct the quasi-antipode and prove the correspondence respects changes of duality and twists. | Very high |
-| [5.14.4](Reading/Chapter05.lean#L365)<br>Proposition, p. 115 | Gauge-equivalence classes of twists of a finite-dimensional Hopf algebra correspond to isomorphism classes of fiber functors on its finite representation category. | Statement only | — | Identify coherence with the twist equations and natural isomorphism with gauge equivalence. | High |
+| [5.2.3](Reading/Chapter05.lean#L70)<br>Theorem, p. 92 | The assignments (C,F) ↦ End(F) and H ↦ (Rep(H),Forget) are mutually inverse on equivalence classes of finite ring categories with fiber functor and isomorphism classes of finite-dimensional bialgebras. | Fully proved | `FiniteModuleRep.tensor_ρ_apply_tmul`<br>`FiniteModuleRep.unit_ρ_apply`<br>`FiniteModuleRep.finiteAbelian`<br>`FiniteModuleRep.ringCategory`<br>`FiniteModuleRep.isFiberFunctor`<br>`FiberEquivalent`<br>`FiberEnd.comparison_isEquivalence`<br>`FiberEnd.comparisonMonoidal`<br>`FiberEnd.reconstruction`<br>`FiniteModuleRep.endBialgEquiv`<br>`FiniteModuleRep.endBialgEquiv_apply`<br>`FiberEnd.pullbackBialgEquiv`<br>`FiniteModuleRep.restrict_fiberEquivalent`<br>`FiberEnd.fiberEquivalent_iff`<br>`FiberPair.representations_endBialgebra`<br>`FiniteBialgebra.endBialgebra_representations`<br>`FiberPair.classification` | The comparison is a linear monoidal equivalence over vector spaces. Evaluation on modules recovers the original bialgebra. Pullback and restriction of scalars prove well-definedness. Finite dimensionality supplies a small representative for the quotient. The criterion for two pairs allows independent category universes. | — |
+| [5.3.1](Reading/Chapter05.lean#L98)<br>Proposition, p. 94 | The left and right convolution products of the antipode with the identity both equal the unit composed with the counit. | Fully proved | `HopfAlgebra.mul_antipode_rTensor_comul`<br>`HopfAlgebra.mul_antipode_lTensor_comul` | Complete under the stated hypotheses. | — |
+| [5.3.5](Reading/Chapter05.lean#L107)<br>Proposition, p. 95 | A convolution inverse of the identity coincides with the antipode. Uniqueness already follows from one side when an antipode exists. | Fully proved | `HopfAlgebra.eq_antipode_of_convMul_id_eq_one` | Complete under the stated hypotheses. | — |
+| [5.3.6](Reading/Chapter05.lean#L111)<br>Proposition, p. 95 | The antipode reverses both the multiplication and the comultiplication. It preserves the unit and the counit. | Fully proved | `HopfAlgebra.antipode_mul_antidistrib`<br>`comul_antipode_reverse`<br>`HopfAlgebra.antipode_one`<br>`HopfAlgebra.counit_antipode` | Complete under the stated hypotheses. | — |
+| [5.3.7](Reading/Chapter05.lean#L118)<br>Corollary, p. 95 | On a finite-dimensional H-module, the transpose of the action precomposed with S defines the left dual. An invertible S gives the right dual using S⁻¹, hence rigidity. | Statement only | — | Construct the contragredient action, evaluation and coevaluation and check both triangle identities with the correct antipode. | High |
+| [5.3.12](Reading/Chapter05.lean#L137)<br>Theorem, p. 96 | Finite tensor categories equipped with a fiber functor correspond, up to compatible equivalence, to finite-dimensional Hopf algebras up to isomorphism, via endomorphisms and finite representations. | Statement only | — | Extend 5.2.3 to antipodes and prove the two reconstruction procedures inverse up to compatible equivalence. | Very high |
+| [5.3.15](Reading/Chapter05.lean#L141)<br>Proposition, p. 96 | In finite dimension the existence of an antipode implies its bijectivity. | Partially proved | `finiteAntipodeStatement`<br>`TwistedDouble.antipode_bijective` | CatLib proves bijectivity for the twisted double construction, including its untwisted case. General finite-dimensional Hopf algebras remain. | Very high |
+| [5.4.1](Reading/Chapter05.lean#L155)<br>Theorem, p. 98 | Taking Coend(F) and finite-dimensional comodules gives inverse classifications for ring categories with fiber functor and bialgebras, left-dual ring categories and bialgebras with antipode, and tensor categories and Hopf algebras. | Statement only | — | Lift coend reconstruction to monoidal and rigid categories and prove the inverse classification. | Very high |
+| [5.5.4](Reading/Chapter05.lean#L181)<br>Proposition, p. 100 | In characteristic zero the primitives of the symmetric algebra S(V) are precisely V, and the primitives of U(g) are precisely g. | Statement only | — | Use the grading in the symmetric algebra and the PBW filtration for enveloping algebras. | High |
+| [5.6.2](Reading/Chapter05.lean#L200)<br>Theorem, p. 101 | The unique Hopf structure has K grouplike, ΔE=E⊗K+1⊗E, ΔF=F⊗1+K⁻¹⊗F, εE=εF=0, S(K)=K⁻¹, S(E)=−EK⁻¹ and S(F)=−KF. | Statement only | — | Descend the generator formulas through the quantum sl₂ relations and verify the Hopf identities. | High |
+| [5.7.2](Reading/Chapter05.lean#L216)<br>Theorem, p. 103 | The generator-wise formulas of 5.6.2, with Kᵢ, Eᵢ and Fᵢ in place of K,E,F, extend uniquely to a Hopf structure on Uq(g). | Statement only | — | Prove compatibility with all quantum Serre relations, including uniqueness on generators. | Very high |
+| [5.9.1](Reading/Chapter05.lean#L239)<br>Corollary, p. 106 | Every primitive in a finite-dimensional bialgebra over a characteristic-zero field vanishes. | Fully proved | `finiteBialgebra_primitive_eq_zero` | Complete under the stated hypotheses. | — |
+| [5.9.3](Reading/Chapter05.lean#L248)<br>Corollary, p. 106 | A finite-dimensional commutative Hopf algebra over an algebraically closed field of characteristic zero is the function algebra on a finite group, unique up to isomorphism. | Statement only | — | Prove finite commutative Hopf algebras reduced in characteristic zero and reconstruct the finite group. | Very high |
+| [5.10.1](Reading/Chapter05.lean#L254)<br>Proposition, p. 106 | In characteristic zero the homomorphism from the enveloping algebra of the primitive Lie algebra into H is injective. | Statement only | — | Prove injectivity on the first coalgebra layer via PBW and apply 1.13.8. | High |
+| [5.10.2](Reading/Chapter05.lean#L257)<br>Theorem, p. 106 | A cocommutative Hopf algebra over an algebraically closed field of characteristic zero is the smash product of the enveloping algebra of its primitives with the group algebra of its grouplikes, acting by conjugation. | Statement only | — | Construct the connected-component splitting and prove the characteristic-zero structure theorem. | Very high |
+| [5.10.3](Reading/Chapter05.lean#L261)<br>Lemma, p. 107 | A symmetric tensor u in S(V)⊗S(V) satisfying (Δ⊗id)u+u⊗1=(id⊗Δ)u+1⊗u over characteristic zero equals Δw−w⊗1−1⊗w for some w. | Statement only | — | Solve the symmetric polynomial cocycle equation degree by degree. | High |
+| [5.10.5](Reading/Chapter05.lean#L267)<br>Corollary, p. 108 | A commutative Hopf algebra over a characteristic-zero field is reduced, even without finite dimensionality. | Statement only | — | Reduce to finitely generated Hopf subalgebras and establish reducedness in characteristic zero. | Very high |
+| [5.11.7](Reading/Chapter05.lean#L294)<br>Conjecture, p. 109 | Every finite-dimensional pointed Hopf algebra in characteristic zero is generated by grouplikes and skew-primitives. | Conjecture | `pointedHopfGenerationConjecture` | Pointed Hopf generation is conjectural in EGNO. A proposition naming it supplies no proof. | Very high |
+| [5.11.9](Reading/Chapter05.lean#L302)<br>Proposition, p. 109 | A pointed Hopf algebra is generated by grouplikes and skew-primitives iff its finite comodule category is tensor-generated by objects of length two. | Statement only | — | Relate generation by the first coradical layer to tensor generation on the comodule side, in both directions. | Very high |
+| [5.11.10](Reading/Chapter05.lean#L305)<br>Conjecture, p. 110 | A finite pointed tensor category in characteristic zero is tensor-generated by objects of length two. | Conjecture | `pointedTensorGenerationConjecture` | Establish the tensor-category analogue of 5.11.7 or find a counterexample. | Very high |
+| [5.12.4](Reading/Chapter05.lean#L321)<br>Proposition, p. 111 | Reconstruction from a normalized quasi-fiber functor gives (id⊗Δ)Δ=Φ((Δ⊗id)Δ)Φ⁻¹, the pentagon (5.22), the ordinary left and right counit identities, and (id⊗ε⊗id)(Φ)=1⊗1. | Statement only | — | Reconstruct the reassociator and normalized counit from quasi-fiber constraints and verify the pentagon. | Very high |
+| [5.12.7](Reading/Chapter05.lean#L338)<br>Theorem, p. 112 | Finite ring categories admitting a quasi-fiber functor correspond to finite-dimensional quasi-bialgebras up to twist equivalence and isomorphism. | Statement only | — | Prove both reconstruction directions and compare gauge transformations with twists. | Very high |
+| [5.12.8](Reading/Chapter05.lean#L341)<br>Proposition, p. 112 | On a finite ring category with left duals, a quasi-fiber functor, when it exists, is unique up to twisting. | Partially proved | `QuasiFiberStructure.twist_comp` | The twist compares two tensor constraints on a fixed underlying functor. Prove that the underlying functors are isomorphic under one-sided rigidity. | High |
+| [5.13.1](Reading/Chapter05.lean#L352)<br>Proposition, p. 113 | For the reconstructed quasi-antipode, contracting Φ¹βS(Φ²)αΦ³ over a decomposition of Φ gives 1. Contracting S(φ¹)αφ²βS(φ³) over Φ⁻¹ gives 1. | Statement only | — | Translate the two triangle identities into the dual quasi-antipode contractions with the specified order of factors. | High |
+| [5.13.7](Reading/Chapter05.lean#L369)<br>Theorem, p. 114 | Finite tensor categories admitting a quasi-fiber functor correspond to finite-dimensional quasi-Hopf algebras up to twisting and isomorphism. | Statement only | — | Reconstruct the quasi-antipode and prove the correspondence respects changes of duality and twists. | Very high |
+| [5.14.4](Reading/Chapter05.lean#L384)<br>Proposition, p. 115 | Gauge-equivalence classes of twists of a finite-dimensional Hopf algebra correspond to isomorphism classes of fiber functors on its finite representation category. | Statement only | — | Identify coherence with the twist equations and natural isomorphism with gauge equivalence. | High |
 
 ## Chapter 6
 

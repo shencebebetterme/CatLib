@@ -1,6 +1,6 @@
 module
 
-public import CatLib.TensorCategory.Reconstruction.Bialgebra
+public import CatLib.TensorCategory.Reconstruction.Classification
 
 public import CatLib.HopfAlgebra.Quantum.TwistedDoubleAntipode
 
@@ -67,9 +67,28 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check Bialgebra
 #check BialgHom
 
--- Theorem 5.2.3 · p. 92. Statement only. A finite ring category with fiber functor is recovered from its
--- finite-dimensional bialgebra End(F); the inverse construction takes finite representations with their
--- forgetful functor, up to the indicated equivalences.
+-- Theorem 5.2.3 · p. 92. A bialgebra acts on a tensor product through Δ and on k through ε.
+-- For finite-dimensional H this gives a finite ring category and a fiber functor. A pair (C,F)
+-- is equivalent over vector spaces to the representations of End(F), by two finite free covers
+-- and the tensorator of F. In the opposite direction the action recovers H as a bialgebra.
+-- The two maps descend to inverse bijections on classes, with monoidal identification of fibers.
+#check FiniteModuleRep.tensor_ρ_apply_tmul
+#check FiniteModuleRep.unit_ρ_apply
+#check FiniteModuleRep.finiteAbelian
+#check FiniteModuleRep.ringCategory
+#check FiniteModuleRep.isFiberFunctor
+#check FiberEquivalent
+#check FiberEnd.comparison_isEquivalence
+#check FiberEnd.comparisonMonoidal
+#check FiberEnd.reconstruction
+#check FiniteModuleRep.endBialgEquiv
+#check FiniteModuleRep.endBialgEquiv_apply
+#check FiberEnd.pullbackBialgEquiv
+#check FiniteModuleRep.restrict_fiberEquivalent
+#check FiberEnd.fiberEquivalent_iff
+#check FiberPair.representations_endBialgebra
+#check FiniteBialgebra.endBialgebra_representations
+#check FiberPair.classification
 
 -- Remark 5.2.4 · p. 93. The reconstruction can be strengthened to a contravariant equivalence, with
 -- functors compatible with the fiber functors on the categorical side.

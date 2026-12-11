@@ -23,7 +23,7 @@ public import CatLib.TensorCategory.Semisimple.GradingCharacter
 public import CatLib.TensorCategory.Semisimple.GradingClassification
 public import CatLib.TensorCategory.Semisimple.CentralSeries
 public import CatLib.TensorCategory.Equivariantization.MultiplicityDimension
-public import CatLib.TensorCategory.Reconstruction.Bialgebra
+public import CatLib.TensorCategory.Reconstruction.Classification
 public import CatLib.CategoryTheory.Abelian.ExternalEnd
 public import CatLib.CategoryTheory.Abelian.SubquotientImageFiniteness
 public import CatLib.CategoryTheory.Abelian.KrullSchmidt
