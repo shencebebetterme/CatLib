@@ -1,0 +1,11 @@
+import CatLib.FusionCategory.Dimension.BurnsideLink
+
+open CatLib FusionCenter
+
+#check eq_of_integral_root_average_over
+#check projectivelyCentralizes_or_link_eq_zero
+#check integral_coprime_link
+
+#print axioms eq_of_integral_root_average_over
+#print axioms projectivelyCentralizes_or_link_eq_zero
+#print axioms integral_coprime_link

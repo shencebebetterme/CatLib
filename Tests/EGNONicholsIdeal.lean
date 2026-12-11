@@ -1,4 +1,4 @@
-import CatLib.HopfAlgebra.YetterDrinfeld.NicholsIdeal
+import CatLib.HopfAlgebra.YetterDrinfeld.NicholsCoproductIdeal
 
 open CatLib.YetterDrinfeld
 open scoped TensorProduct
@@ -19,4 +19,14 @@ example [CoalgebraStruct k T] (S : Module.End k T) (ρ : K → Module.End k T)
 #print axioms IsGradedHopfIdeal.iSup
 #print axioms IsGradedHopfIdeal.largest_isGreatest
 #print axioms exists_largest_tensorHopfIdeal
+
+example (Δ : T →ₗ[k] T ⊗[k] T) :
+    ∃ I : Submodule k T, IsGradedCoproductIdeal (GradedAlgebra.proj pieces) Δ I ∧
+      I ≤ tensorDegreesGeTwo k V ∧ ∀ J, IsGradedCoproductIdeal (GradedAlgebra.proj pieces) Δ J →
+        J ≤ tensorDegreesGeTwo k V → J ≤ I := by
+  obtain ⟨I, h, hi⟩ := exists_largest_tensorCoproductIdeal k V Δ
+  exact ⟨I, h.1, h.2, fun J hJ hbound => hi ⟨hJ,hbound⟩⟩
+
+#print axioms exists_largest_tensorCoproductIdeal
+#print axioms BraidedHopfAlgebra.exists_largest_tensorIdeal
 

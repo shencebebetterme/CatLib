@@ -1,5 +1,13 @@
 module
 
+public import CatLib.FusionCategory.SuperWitt.OddDimension
+
+public import CatLib.FusionCategory.Finiteness.MultifusionRealizations
+public import CatLib.FusionCategory.Dimension.BurnsideSymmetric
+
+public import CatLib.HopfAlgebra.Radford.PointedBosonization
+public import CatLib.HopfAlgebra.YetterDrinfeld.NicholsCoproductIdeal
+
 public import CatLib.FusionCategory.Symmetric.TrivializingAlgebra
 
 public import CatLib.FusionCategory.Grading.MaximalSymmetricGrading

@@ -1,5 +1,8 @@
 module
 
+public import CatLib.HopfAlgebra.Radford.PointedBosonization
+public import CatLib.HopfAlgebra.YetterDrinfeld.NicholsCoproductIdeal
+
 public import CatLib.HopfAlgebra.Radford.Bosonization
 
 public import CatLib.HopfAlgebra.Radford.SmashCoproduct
@@ -1121,37 +1124,34 @@ open CategoryTheory MonoidalCategory
 -- Example 8.25.2 · p. 257. Over kG, Yetter–Drinfeld modules are G-graded G-modules with
 -- conjugation-equivariant grading, giving the explicit coproduct of the bosonization on p. 257.
 
--- Theorem 8.25.3 · p. 257. Partial proof. The coinvariants B of a Hopf projection
--- have the induced coalgebra, action and compatible coaction. The linear isomorphism
--- B ⊗ K ≃ A gives the smash product and coproduct formulas in any dimension.
--- The bosonization is Hopf-isomorphic to A. The remaining clause is to
--- package the coinvariant operations as a Hopf object in the braided category.
-#check RadfordBiproduct.normalEquiv
+-- Theorem 8.25.3 · p. 257. For a split Hopf projection A → K, its coinvariants
+-- B form a braided Hopf algebra in left-left Yetter–Drinfeld modules. Multiplication
+-- gives a Hopf isomorphism B # K ≅ A. The action, coaction, braided multiplication
+-- law, two antipode identities and the smash coproduct use no dimension bound.
+#check RadfordBiproduct.braidedHopfAlgebra
 #check RadfordBiproduct.normalForm_mul
-#check RadfordBiproduct.coalgebra
-#check RadfordBiproduct.projectionCoalgHom_surjective
-#check RadfordBiproduct.compatible
 #check RadfordBiproduct.normalForm_comul
 #check RadfordBiproduct.bosonizationEquiv
+#check RadfordBiproduct.bosonizationEquiv_pure
 #check RadfordBiproduct.bosonization_antipode
 
--- Proposition 8.25.5 · p. 258. Partial proof. With a nonnegative Hopf grading whose degree
--- zero is the coradical, the grouplikes give a split group algebra projection. The induced
--- decomposition gives the smash normal form. The coradical filtration of an arbitrary
--- pointed Hopf algebra still needs its associated graded Hopf structure and braided coinvariants.
-#check RadfordBiproduct.range_groupLikeAlgebra
-#check RadfordBiproduct.pointedProjection
-#check RadfordBiproduct.pointedProjection_inclusion
-#check RadfordBiproduct.pointedNormalEquiv
+-- Proposition 8.25.5 · p. 258. Partial proof. For a coradically graded
+-- pointed Hopf algebra the group-algebra projection, braided Hopf coinvariants
+-- and bosonization isomorphism now all exist. For an arbitrary pointed A,
+-- construct gr(A) from its coradical filtration and compare its grouplikes.
+#check RadfordBiproduct.pointedBraidedHopfAlgebra
+#check RadfordBiproduct.pointedBosonizationEquiv
 
 -- Remark 8.25.8 · p. 258. Tensoring the factors of the canonical algebra may fail to preserve its
 -- internal commutativity because the tensor functor need not be braided.
 
--- Proposition 8.25.9 · p. 259. The tensor Hopf algebra has a largest graded Hopf
--- ideal contained in degrees at least two. The sum of all candidates is again an
--- ideal, a coideal and a graded Yetter–Drinfeld subobject stable under the antipode.
-#check YetterDrinfeld.IsGradedHopfIdeal.iSup
-#check YetterDrinfeld.exists_largest_tensorHopfIdeal
+-- Proposition 8.25.9 · p. 259. Summing all candidates gives the greatest
+-- homogeneous two-sided ideal in tensor degrees ≥ 2 satisfying the coproduct
+-- condition. The same construction gives the greatest internal Hopf ideal
+-- once the tensor algebra has its braided Hopf structure. The free braided
+-- Hopf structure itself is the construction preceding the proposition.
+#check YetterDrinfeld.exists_largest_tensorCoproductIdeal
+#check YetterDrinfeld.BraidedHopfAlgebra.exists_largest_tensorIdeal
 
 -- Remark 8.25.10 · p. 259. This largest ideal can be zero.
 

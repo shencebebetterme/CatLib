@@ -1,5 +1,10 @@
 module
 
+public import CatLib.FusionCategory.SuperWitt.OddDimension
+
+public import CatLib.FusionCategory.Finiteness.MultifusionRealizations
+public import CatLib.FusionCategory.Dimension.BurnsideSymmetric
+
 public import CatLib.FusionCategory.Symmetric.TrivializingAlgebra
 
 public import CatLib.FusionCategory.Grading.MaximalSymmetricGrading
@@ -111,17 +116,17 @@ open CategoryTheory MonoidalCategory
 #check InternalHochschild.multifusionCanonical_separable
 #check InternalHochschild.ocneanu_multifusion
 
--- Theorem 9.1.4 · p. 276. Partial proof. A multifusion associator is formally
--- rigid. Over a fixed based ring, indecomposable multifusion categories have
--- finitely many categorifications. This includes nonsimple units. The column is
--- a module over a diagonal fusion category and its dual recovers the original
--- category. Fixed-ring finiteness for disconnected categories remains.
+-- Theorem 9.1.4 · p. 276. Multifusion categorifications are formally rigid
+-- and finite up to linear tensor equivalence at a fixed based ring. For an
+-- indecomposable category a column recovers it as a module dual of a diagonal
+-- fusion category. In the disconnected case the orthogonal factors have
+-- strictly smaller rank. This also covers the zero category.
 #check DavydovYetter.multifusion_range_d₂_eq_ker_d₃
 #check DavydovYetter.FormalAssociator.multifusion_rigidity
-#check Categorification.finite_categorifications
-#check BlockMorita.finite_diagonal_blocks
 #check BlockMorita.exists_dual_of_column
-#check BlockMorita.finite_indecomposable
+#check BlockMorita.finite_multifusion_of_bounds
+#check Categorification.finite_multifusion_family
+#check Categorification.finite_multifusion_categorifications
 
 -- Theorem 9.1.5 · p. 277. Tensor functors between two multifusion categories are
 -- formally rigid and have finitely many isomorphism classes. The split unit of
@@ -836,11 +841,25 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §9.15. Burnside’s theorem for fusion categories -/
 
--- Lemma 9.15.1 · p. 317. Statement only. Simple objects of relatively prime dimensions in an
--- integral braided category either have scalar double braiding or their S-entry vanishes.
+-- Lemma 9.15.1 · p. 317. Partial proof. For coprime simple dimensions the
+-- normalized Hopf link is integral. A nonzero integral average of roots of
+-- unity forces all monodromy eigenvalues of positive weight to agree.
+-- The dichotomy holds over ℂ for every integral braided fusion category,
+-- and over any algebraically closed characteristic-zero field given a ribbon
+-- structure with positive integral simple dimensions. Remove that extra datum.
+#check normalized_link_isIntegral_of_coprime
+#check eq_of_integral_root_average_over
+#check FusionCenter.projectivelyCentralizes_or_link_eq_zero
+#check FusionCenter.integral_coprime_link
 
--- Corollary 9.15.2 · p. 317. Statement only. An integral nondegenerate braided category with a
--- simple of dimension pʳ, r > 0, contains a nontrivial symmetric subcategory.
+-- Corollary 9.15.2 · p. 317. Partial proof. Over ℂ, an integral nondegenerate
+-- braided fusion category with a simple object of dimension pʳ > 1 contains
+-- a nontrivial symmetric fusion subcategory. S-orthogonality gives a nonzero
+-- link with coprime dimension, and the proper subcategory argument gives the
+-- symmetric witness. The proof over other characteristic-zero fields remains.
+#check FusionCenter.exists_nonzero_link_prime_to
+#check FusionCenter.exists_proper_of_simple_prime_power
+#check exists_symmetric_of_prime_power_simple
 
 -- Definition 9.15.3 · p. 318. Definition in prose. A slightly degenerate braided fusion category
 -- has symmetric center equivalent to sVec with its signed braiding.
@@ -855,8 +874,15 @@ open CategoryTheory MonoidalCategory
 #check PreMetricForm.not_square_of_radical
 #check PreMetricForm.exists_metric_complement
 
--- Corollary 9.15.5 · p. 318. Statement only. A slightly degenerate integral category of dimension
--- greater than two has an odd-dimensional simple outside its symmetric center.
+-- Corollary 9.15.5 · p. 318. A slightly degenerate integral fusion category of
+-- dimension greater than two has an odd-dimensional simple outside its symmetric center.
+-- For a nontransparent simple X, the unit occurs once in X ⊗ Xᘁ and the odd line
+-- has multiplicity zero. If every nontransparent simple had even FP dimension,
+-- the two sides of the simple decomposition of X ⊗ Xᘁ would have different parity.
+#check SuperCenter.simple_iso_unit_or_odd
+#check SuperCenter.exists_nontransparent_simple
+#check SuperCenter.oddLine_multiplicity_tensor_dual
+#check SuperCenter.exists_odd_simple_outside_center
 
 -- Proposition 9.15.6 · p. 318. Statement only. In a slightly degenerate integral braided category,
 -- a simple of positive, nontrivial odd prime-power dimension forces a nontrivial Tannakian
