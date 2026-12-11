@@ -1,5 +1,6 @@
 module
 
+public import CatLib.CategoryTheory.Abelian.JordanHolder
 public import CatLib.TensorCategory.FiniteTensor
 public import CatLib.CategoryTheory.Monoidal.Duality.RigidLinear
 public import Mathlib.RingTheory.Artinian.Module
@@ -224,43 +225,25 @@ theorem SimpleProjectiveCovers.count_factors [IsAlgClosed k] [LocallyFinite k C]
     s.factors.count i = P.multiplicity k i X :=
   P.count_factors_of_split k (split_of_isAlgClosed C k) s i
 
-private theorem simple_end_finrank_pos [LocallyFinite k C] (i : SimpleClass C) :
-    0 < Module.finrank k (i.rep ⟶ i.rep) := by
-  have : Nontrivial (i.rep ⟶ i.rep) := ⟨𝟙 i.rep, 0, id_nonzero _⟩
-  exact Module.finrank_pos
-
-/-- Isomorphic objects of a finite abelian category have the same composition
-factors over every field. Compare maps from each cover and cancel the positive
-dimension of its simple quotient's endomorphism algebra. -/
-theorem ObjectCompositionSeries.factors_congr [FiniteAbelianCategory k C] {X Y : C}
+/-- Isomorphism invariance in a locally finite category, by Jordan–Hölder. -/
+theorem ObjectCompositionSeries.factors_congr [LocallyFinite k C] {X Y : C}
     (s : ObjectCompositionSeries X) (t : ObjectCompositionSeries Y) (e : X ≅ Y) :
-    s.factors = t.factors := by
-  apply Multiset.ext.mpr
-  intro i
-  let P := SimpleProjectiveCovers.choose k C
-  apply Nat.eq_of_mul_eq_mul_right (simple_end_finrank_pos k i)
-  rw [P.count_factors_mul_finrank_end k s i, P.count_factors_mul_finrank_end k t i]
-  exact P.multiplicity_congr k P i e
+    s.factors = t.factors :=
+  s.jordanHolder_of_iso t e
 
 /-- Jordan–Hölder invariance in a finite abelian category over any field. -/
 theorem factors_eq_of_finiteAbelian [FiniteAbelianCategory k C] {X : C}
     (s t : ObjectCompositionSeries X) : s.factors = t.factors :=
-  s.factors_congr k t (Iso.refl X)
+  s.jordanHolder t
 
 /-- In a short exact sequence, the multiset of factors of the middle term
 is the sum of the multisets for the subobject and quotient. -/
-theorem ObjectCompositionSeries.factors_shortExact [FiniteAbelianCategory k C] (S : ShortComplex C)
+theorem ObjectCompositionSeries.factors_shortExact [LocallyFinite k C] (S : ShortComplex C)
     (hS : S.ShortExact) (s₁ : ObjectCompositionSeries S.X₁) (s₂ : ObjectCompositionSeries S.X₂)
-    (s₃ : ObjectCompositionSeries S.X₃) : s₂.factors = s₁.factors + s₃.factors := by
-  apply Multiset.ext.mpr
-  intro i
-  let P := SimpleProjectiveCovers.choose k C
-  apply Nat.eq_of_mul_eq_mul_right (simple_end_finrank_pos k i)
-  rw [Multiset.count_add, Nat.add_mul, P.count_factors_mul_finrank_end k s₁ i,
-    P.count_factors_mul_finrank_end k s₂ i, P.count_factors_mul_finrank_end k s₃ i]
-  exact finrank_projectiveHom_shortExact k _ S hS
+    (s₃ : ObjectCompositionSeries S.X₃) : s₂.factors = s₁.factors + s₃.factors :=
+  factors_add hS s₁ s₂ s₃
 
-variable [FiniteAbelianCategory k C]
+variable [LocallyFinite k C]
 
 /-- The class of an actual object in EGNO's simple basis of the Grothendieck
 group (§1.5.8). Jordan–Hölder invariance allows any composition series. -/
@@ -271,7 +254,7 @@ def objectGrothendieckClass (X : C) : GrothendieckGroup C :=
 theorem objectGrothendieckClass_eq {X : C} (s : ObjectCompositionSeries X) :
     objectGrothendieckClass k X = s.toGrothendieckGroup := by
   simp only [objectGrothendieckClass, ObjectCompositionSeries.toGrothendieckGroup,
-    factors_eq_of_finiteAbelian k _ s]
+    ObjectCompositionSeries.jordanHolder _ s]
 
 /-- The class in the simple basis depends only on the isomorphism class of the object. -/
 theorem objectGrothendieckClass_iso {X Y : C} (e : X ≅ Y) :

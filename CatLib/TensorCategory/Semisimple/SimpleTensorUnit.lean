@@ -14,20 +14,16 @@ open CategoryTheory MonoidalCategory Limits
 variable {C : Type*} [Category* C] [Abelian C]
 
 variable (k : Type*) [Field k] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C]
-  [RingCategory k C] [RightRigidCategory C]
+  [RightRigidCategory C]
 
 attribute [local instance 2000] RightRigidCategory.rightDual
 
 include k in
-/-- EGNO 4.3.8(i). A ring category with EGNO left duals (mathlib right duals) has
-simple unit. Surjectivity of the scalar map turns the nonzero endomorphism
-factoring through a simple subobject into an isomorphism. -/
-theorem RingCategory.simpleUnit : Simple (𝟙_ C) := by
+/-- With EGNO left duals, each simple subobject `X` of the unit is also a quotient.
+Dualizing its inclusion identifies `X ⊗ Xᘁ` as a nonzero quotient of `X`. -/
+theorem MultiringCategory.exists_epi_of_simple_unit_subobject [MultiringCategory k C]
+    {X : C} [Simple X] (i : X ⟶ 𝟙_ C) [mi : Mono i] : ∃ t : 𝟙_ C ⟶ X, Epi t := by
   let I := 𝟙_ C
-  let scalars := RingCategory.unit_scalars (C := C) (k := k)
-  have nz : ¬ IsZero I := fun z => one_ne_zero (α := k) (scalars.injective
-    (by simp only [map_one, map_zero]; exact End.ext (z.eq_zero_of_src _)))
-  obtain ⟨X, sx, i, mi⟩ := (LocallyFinite.finite_length (k := k) I).exists_simple_mono nz
   let S := ShortComplex.cokernelSequence i
   have hs : S.ShortExact := ShortComplex.ShortExact.mk' (ShortComplex.cokernelSequence_exact i)
     mi (inferInstanceAs (Epi (cokernel.π i)))
@@ -46,10 +42,23 @@ theorem RingCategory.simpleUnit : Simple (𝟙_ C) := by
     exact ηnz (zeroT.eq_zero_of_tgt _)
   let := isIso_of_epi_of_nonzero qnz
   let t := η_ X (Xᘁ) ≫ inv q
+  exact ⟨t, epi_of_nonzero_to_simple (fun ht =>
+    ηnz ((cancel_mono (inv q)).1 (by simpa [t] using ht)))⟩
+
+include k in
+/-- EGNO 4.3.8(i). A ring category with EGNO left duals (mathlib right duals) has
+simple unit. Surjectivity of the scalar map turns the nonzero endomorphism
+factoring through a simple subobject into an isomorphism. -/
+theorem RingCategory.simpleUnit [RingCategory k C] : Simple (𝟙_ C) := by
+  let I := 𝟙_ C
+  let scalars := RingCategory.unit_scalars (C := C) (k := k)
+  have nz : ¬ IsZero I := fun z => one_ne_zero (α := k) (scalars.injective
+    (by simp only [map_one, map_zero]; exact End.ext (z.eq_zero_of_src _)))
+  obtain ⟨X, sx, i, mi⟩ := (LocallyFinite.finite_length (k := k) I).exists_simple_mono nz
+  obtain ⟨t, ht⟩ := MultiringCategory.exists_epi_of_simple_unit_subobject k i
   have hn : t ≫ i ≠ 0 := by
     intro z
-    have ht : t = 0 := (cancel_mono i).1 (by simpa using z)
-    exact ηnz ((cancel_mono (inv q)).1 (by simpa [t] using ht))
+    exact Simple.not_isZero X (IsZero.of_epi_eq_zero t ((cancel_mono i).1 (by simpa using z)))
   obtain ⟨a, ha⟩ := scalars.surjective (End.of (t ≫ i))
   have na : a ≠ 0 := by
     rintro rfl
