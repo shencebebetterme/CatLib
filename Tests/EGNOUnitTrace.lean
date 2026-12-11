@@ -1,0 +1,10 @@
+import CatLib.FusionCategory.Dimension.UnitTrace
+
+#check CatLib.BlockMorita.exists_column_of_simple
+#check CatLib.BlockMorita.pairedUnitTrace_component
+#check CatLib.BlockMorita.pairedUnitTrace_component_eq_zero
+#check CatLib.BlockMorita.pairedUnitTrace_row_totallyPositive
+#check CatLib.BlockMorita.pairedUnitTrace_sum_isIso
+
+#print axioms CatLib.BlockMorita.pairedUnitTrace_row_totallyPositive
+#print axioms CatLib.BlockMorita.pairedUnitTrace_sum_isIso

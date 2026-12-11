@@ -75,19 +75,24 @@ def oddLine : SVec k := FDRep.of (sign k)
 
 variable [CharZero k]
 
+/-- The parity automorphism on the odd line is the negative identity. -/
+theorem parity_oddLine :
+    (Tannaka.groupParity (FGModuleCat k) generator.{u} (fun g => mul_comm g _) generator_sq).app
+      (FDRep.of (sign k)) = -𝟙 _ := by
+  apply Action.hom_ext
+  apply InducedCategory.hom_ext
+  apply ModuleCat.hom_ext
+  change sign k generator = -1
+  have ne : generator.{u} ≠ 1 := fun e =>
+    (by decide : Multiplicative.ofAdd (1 : ZMod 2) ≠ 1) (congrArg ULift.down e)
+  simp [sign,ne]
+
 /-- Two odd lines cross with a minus sign. -/
 theorem oddLine_crossing :
     (β_ (oddLine k) (oddLine k)).hom = -𝟙 _ := by
   let L : FDRep k ParityGroup.{u} := FDRep.of (sign k)
   let z := Tannaka.groupParity (FGModuleCat k) generator.{u} (fun g => mul_comm g _) generator_sq
-  have zL : z.app L = -𝟙 L := by
-    apply Action.hom_ext
-    apply InducedCategory.hom_ext
-    apply ModuleCat.hom_ext
-    change sign k generator = -1
-    have ne : generator.{u} ≠ 1 := fun e =>
-      (by decide : Multiplicative.ofAdd (1 : ZMod 2) ≠ 1) (congrArg ULift.down e)
-    simp [sign,ne]
+  have zL : z.app L = -𝟙 L := parity_oddLine k
   have p : Parity.even k (z.app L) = 0 := by simp [Parity.even,zL]
   have q : Parity.odd k (z.app L) = 𝟙 L := by
     simpa only [p,zero_add] using Parity.even_add_odd k (z.app L)

@@ -1,5 +1,16 @@
 module
 
+public import CatLib.FusionCategory.Grading.PrimePowerNilpotence
+public import CatLib.FusionCategory.Dimension.UnitTrace
+
+public import CatLib.FusionCategory.Center.MultifusionColumn
+public import CatLib.TensorCategory.Tannaka.FiniteFreeTarget
+public import CatLib.TensorCategory.Growth
+public import CatLib.RepresentationTheory.PartitionDiagram.Gluing
+public import CatLib.FusionCategory.Grading.PrimePowerComplex
+public import CatLib.FusionCategory.SuperWitt.OddLineAction
+public import CatLib.GroupTheory.PreMetricComplement
+
 public import CatLib.FusionCategory.Symmetric.Dominant
 public import CatLib.HopfAlgebra.PrimeDimension
 public import CatLib.HopfAlgebra.PrimeDimensionField
@@ -101,6 +112,8 @@ open CategoryTheory MonoidalCategory
 #check finite_underlying_multifusion_tensorFunctors
 #check DavydovYetter.tensor_formal_rigidity
 #check finite_tensorFunctors_to_multifusion
+#check FusionCenter.inductionUnit_split_of_indecomposable
+#check BlockMorita.pairedUnitTrace_sum_isIso
 
 -- Corollary 9.1.6 · p. 277. Finite semisimple module categories are rigid, finite in
 -- number at fixed rank and finite in number when indecomposable. Partial proof. All three
@@ -537,8 +550,13 @@ open CategoryTheory MonoidalCategory
 -- Corollary 9.10.11 · p. 300. Statement only. One common algebra A trivializes all objects of the
 -- positive symmetric fusion category, with free rank given by their dimensions.
 
--- Corollary 9.10.13 · p. 301. Statement only. There is a braided tensor functor from a positive
--- symmetric fusion category to free finite-rank modules over a commutative k-algebra.
+-- Corollary 9.10.13 · p. 301. Partial proof. For a positive symmetric fusion category
+-- over ℂ, take the coefficient algebra R = ℂ. Its braided fiber functor factors through
+-- finite-dimensional vector spaces, and each free rank equals the symmetric dimension.
+-- This uses the independent condensation proof of positivity. Establish existence over
+-- the other algebraically closed characteristic-zero fields in the book.
+#check IsFiberFunctor.finiteTarget
+#check exists_braided_finiteFree_of_positive
 
 /-! ### §9.11. Deligne’s theorem for infinite categories -/
 
@@ -549,8 +567,15 @@ open CategoryTheory MonoidalCategory
 -- Example 9.11.2 · p. 302. The length of V^{⊗n} in Vec is (dim V)ⁿ, so nonzero V admits the optimal
 -- base dim(V); zero V admits any positive base.
 
--- Lemma 9.11.3 · p. 302. Statement only. A quasi-tensor functor into a finite tensor category
--- supplies the exponential bound by the FP dimension of its image.
+-- Lemma 9.11.3 · p. 302. For a quasi-tensor functor into a finite tensor category,
+-- each composition factor has nonzero image of FP dimension at least one. Exactness,
+-- additivity on short exact sequences and the tensor comparisons give
+-- length(Xⁿ) ≤ FPdim(FX)ⁿ. For X = 0, taking a base of one meets the strict positivity
+-- convention in 9.11.1. The source may have infinitely many simple objects.
+#check FiniteTensorCategory.one_le_fpDim_of_nonzero
+#check QuasiTensorStructure.length_le_fpDim_image
+#check QuasiTensorStructure.length_tensorPower_le
+#check QuasiTensorStructure.subexponentialGrowth
 
 -- Theorem 9.11.4 · p. 302. A symmetric tensor category of subexponential growth in characteristic
 -- zero has a super fiber functor unique up to isomorphism. Partial proof. Existence holds for
@@ -586,11 +611,12 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §9.12. The Deligne categories Rep(St ), Rep(GLt ), Rep(Ot ), Rep(Sp2t ) -/
 
--- Lemma 9.12.1 · p. 306. Statement only. Compose partition diagrams by gluing and deleting
--- isolated middle blocks; each deleted block contributes one scalar factor t. The sample partition
--- coefficient is defined. Prove the general gluing law, counting deleted blocks and checking
--- associativity.
-#check partitionExampleCoefficient
+-- Lemma 9.12.1 · p. 306. The equality-pattern matrices satisfy e_P e_Q = n^N e_(P*Q).
+-- Glue P and Q on the middle row. An incompatible boundary has no extensions.
+-- For a compatible boundary the extensions are exactly the functions from the blocks
+-- missing the boundary to the n colors. Matrix multiplication gives the asserted law.
+#check PartitionDiagram.middleEquiv
+#check PartitionDiagram.matrix_mul
 
 -- Example 9.12.2 · p. 306. With boundary colors fixed as in the book, two disconnected middle
 -- components have independent colors, giving n² compatible assignments.
@@ -667,26 +693,35 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §9.14. Fusion categories of prime power dimension -/
 
--- Proposition 9.14.1 · p. 314. Statement only. A fusion category of FP dimension pⁿ with n ≥ 1 has
--- a faithful cyclic grading of order p.
+-- Proposition 9.14.1 · p. 314. Partial proof. A complex fusion category of dimension
+-- pⁿ, n > 0, has a faithful grading by C_p. The class equation produces a central
+-- lift of the unit, and hence a character of the universal grading. Over another
+-- algebraically closed characteristic-zero field the proof works with a spherical
+-- pivot having the required dimensions. Remove that extra hypothesis.
+#check FusionCenter.exists_central_dimension_one
+#check FusionGrading.exists_prime_grading_of_spherical
+#check FusionGrading.exists_prime_grading
 
--- Corollary 9.14.3 · p. 314. Prime-power FP dimension implies nilpotence. The categorical upper
--- central series used in the conclusion is defined in Chapter 4. Partial proof. The central series
--- agrees with the based-ring construction, and pointed inputs are nilpotent. Use 9.14.1
--- inductively for all prime-power dimensions.
-#check IsNilpotentFusion
-#check isNilpotentFusion_iff_basedRing
-#check nilpotent_of_pointed
+-- Corollary 9.14.3 · p. 314. Partial proof. A complex fusion category of prime-power
+-- FP dimension is cyclically nilpotent. Apply 9.14.1 to the category and its successive
+-- neutral subcategories. Their FP dimensions decrease by a factor p at each step.
+-- The analogous existence of prime gradings over other base fields remains open.
+#check ClosedSimpleClasses.neutral_cyclicExtension
+#check cyclicallyNilpotent_of_primePower
+#check nilpotent_of_primePower
 
 -- Remark 9.14.4 · p. 314. The group-theoretic specialization states that finite p-groups are
 -- nilpotent.
 #check IsPGroup.isNilpotent
 
--- Corollary 9.14.5 · p. 314. If FPdim(C) is prime p, C is the category of C_p-graded vector spaces
--- with associator twisted by some 3-cocycle. Partial proof. The twisted model is known once
--- pointedness is given. Deduce pointedness from prime dimension and identify the grading group
--- with the cyclic group of order p.
-#check PointedFusionCategory.exists_twistedGradedEquivalence
+-- Corollary 9.14.5 · p. 314. Partial proof. Prime FP dimension over ℂ implies a
+-- faithful cyclic grading and then pointedness. The category is monoidally equivalent
+-- to C_p-graded vector spaces with a 3-cocycle associator. The reconstruction from a
+-- given grading works over any algebraically closed field. Generalize the grading
+-- existence step from 9.14.1.
+#check FusionGrading.pointed_of_prime_globalFPDim
+#check FusionGrading.exists_twistedEquivalence
+#check PointedFusionCategory.primePresentation
 
 -- Corollary 9.14.6 · p. 314. Partial proof. The cyclic group algebra classification
 -- up to twist with a 3-cocycle needs a splitting hypothesis on the base field. Over ℚ
@@ -747,9 +782,15 @@ open CategoryTheory MonoidalCategory
 -- Definition 9.15.3 · p. 318. Definition in prose. A slightly degenerate braided fusion category
 -- has symmetric center equivalent to sVec with its signed braiding.
 
--- Proposition 9.15.4 · p. 318. Statement only. Tensoring with the transparent fermion has no fixed
--- simple isomorphism class. A pointed slightly degenerate category splits as sVec times a
--- nondegenerate pointed category.
+-- Proposition 9.15.4 · p. 318. Partial proof. The odd line in sVec has Drinfeld
+-- dimension −1, which a braided tensor functor preserves. It cannot fix a centralizing
+-- simple under tensor product. In the pointed case the transparent odd class is not
+-- a square and its pre-metric group splits off an orthogonal metric complement.
+-- Identify the factors by an actual braided Deligne-product equivalence.
+#check SVec.drinfeldDimension_oddLine
+#check SVec.oddLine_tensor_not_iso
+#check PreMetricForm.not_square_of_radical
+#check PreMetricForm.exists_metric_complement
 
 -- Corollary 9.15.5 · p. 318. Statement only. A slightly degenerate integral category of dimension
 -- greater than two has an odd-dimensional simple outside its symmetric center.

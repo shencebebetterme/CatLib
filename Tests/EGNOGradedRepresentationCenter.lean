@@ -1,4 +1,4 @@
-import CatLib.FusionCategory.Grading.RepresentationCentralizer
+import CatLib.FusionCategory.Grading.NeutralDominance
 
 open CatLib CategoryTheory
 open scoped Classical
@@ -16,6 +16,14 @@ example [Fintype G] (Z : Center C) :
     (∀ V : FDRep k G, Centralizes (γ.representationFunctor.obj V) Z) ↔
       γ.component k C 1 Z.1 := γ.centralizes_all_representations_iff Z
 
+noncomputable example : γ.neutralRestriction.Braided := inferInstance
+
+example : IsDominant γ.neutralRestriction := γ.neutralRestriction_dominant
+
+#print axioms FusionGrading.neutralRestriction_dominant
+#print axioms FusionGrading.neutral_induction
+#print axioms FusionGrading.neutralRestrictionBraided
+#print axioms FusionGrading.neutralRestrictionMonoidal
 #print axioms FusionGrading.representationFullyFaithful
 #print axioms FusionGrading.representationMonoidal
 #print axioms FusionGrading.representationBraided

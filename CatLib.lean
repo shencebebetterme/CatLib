@@ -1,5 +1,22 @@
 module
 
+public import CatLib.FusionCategory.Grading.PrimePowerNilpotence
+public import CatLib.FusionCategory.Dimension.UnitTrace
+
+public import CatLib.FusionCategory.Center.MultifusionColumn
+public import CatLib.TensorCategory.Tannaka.FiniteFreeTarget
+public import CatLib.TensorCategory.Growth
+public import CatLib.RepresentationTheory.PartitionDiagram.Gluing
+public import CatLib.FusionCategory.Grading.PrimePowerComplex
+public import CatLib.FusionCategory.SuperWitt.OddLineAction
+public import CatLib.GroupTheory.PreMetricComplement
+
+public import CatLib.TensorCategory.Crossed.RepresentationEmbedding
+public import CatLib.FusionCategory.Grading.PivotalDimension
+public import CatLib.FusionCategory.Grading.NeutralRestriction
+public import CatLib.HopfAlgebra.Radford.PointedGrading
+public import CatLib.HopfAlgebra.Radford.Multiplication
+
 public import CatLib.FusionCategory.Symmetric.Dominant
 public import CatLib.HopfAlgebra.PrimeDimension
 public import CatLib.HopfAlgebra.PrimeDimensionField

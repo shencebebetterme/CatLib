@@ -21,7 +21,8 @@ set_option backward.isDefEq.respectTransparency false
 
 variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C] [RigidCategory C]
 
-private theorem drinfeld_trace_pairing {X Y : C} (a : ExactPairing X Y) :
+/-- Close the untwisted Drinfeld map using any right dual of the object. -/
+theorem drinfeld_trace_pairing {X Y : C} (a : ExactPairing X Y) :
     (leftQuantumTrace (drinfeldIso X).hom).asHom = a.coevaluation' ≫ (β_ X Y).hom ≫ a.evaluation' := by
   let q : ExactPairing X (Xᘁ : C) := inferInstance
   let e := rightDualIso a q

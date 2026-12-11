@@ -1,5 +1,11 @@
 module
 
+public import CatLib.TensorCategory.Crossed.RepresentationEmbedding
+public import CatLib.FusionCategory.Grading.PivotalDimension
+public import CatLib.FusionCategory.Grading.NeutralRestriction
+public import CatLib.HopfAlgebra.Radford.PointedGrading
+public import CatLib.HopfAlgebra.Radford.Multiplication
+
 public import CatLib.FusionCategory.Grading.RepresentationCentralizer
 public import CatLib.TensorCategory.Equivariantization.CenterCategoricalDimension
 
@@ -1046,18 +1052,24 @@ open CategoryTheory MonoidalCategory
 -- Example 8.23.10 · p. 252. For a pointed pre-metric group the quotient by an isotropic subgroup of
 -- the radical models this braided de-equivariantization.
 
--- Proposition 8.23.11 · p. 252. Partial proof. The canonical functor from Rep(G) to
--- the center of a faithfully G-graded category is linear, braided, strong monoidal and
--- fully faithful. Its centralizer consists precisely of central objects whose carriers
--- are neutral. The braided equivalence after de-equivariantization remains open.
+-- Proposition 8.23.11 · p. 252. Partial proof. Rep(G) embeds linearly and braid-preservingly
+-- in the center. Its centralizer consists of the objects with neutral carrier. Restricting
+-- their half-braidings gives a braided tensor functor to the center of the neutral component.
+-- Identify that functor with the de-equivariantization equivalence.
 #check FusionGrading.representationBraided
 #check FusionGrading.representationFullyFaithful
 #check FusionGrading.centralizes_all_representations_iff
+#check FusionGrading.neutralRestriction
+#check FusionGrading.neutralRestrictionBraided
 
--- Corollary 8.23.12 · p. 253. Statement only. A faithful G-grading gives dim Z(C) = |G|² dim
--- Z(C₁). The center FP formula does not compute categorical dimension. Combine categorical center
--- dimensions with the graded neutral-component comparison.
-#check FusionCenter.globalFPDim_center
+-- Corollary 8.23.12 · p. 253. Partial proof. A faithful grading gives
+-- dim Z(C) = |G|² dim Z(C₁) when C has a pivot. The pivot restricts to C₁, and
+-- the products d(i)d(i*) show that all components have the same intrinsic weight.
+-- No sphericality is needed. Remove the pivot or complete the descent of 8.23.11.
+#check BasedRingData.characterWeight_eq_card_mul_neutral
+#check FusionGrading.categoricalDim_of_pivotal
+#check FusionGrading.neutralPivotal
+#check FusionGrading.centerCategoricalDim_of_pivotal
 
 -- Corollary 8.23.13 · p. 253. Partial proof. Equivariantization multiplies the
 -- intrinsic dimension of the center by |G|² when both categories admit pivots, or
@@ -1076,13 +1088,15 @@ open CategoryTheory MonoidalCategory
 -- Remark 8.24.2 · p. 254. The neutral component is braided and G acts there by braided
 -- equivalences.
 
--- Theorem 8.24.3 · p. 255. Equivariantization identifies braided G-crossed fusion categories with
--- braided fusion categories equipped with a Tannakian Rep(G) subcategory, up to the specified
--- equivalences. Partial proof. Gauging, construction from central support and monoidal recovery
--- for compatible functors are available. Construct the inverse for arbitrary Tannakian embeddings
--- and show that the two constructions are inverse on equivalence classes.
+-- Theorem 8.24.3 · p. 255. Partial proof. Equivariantization of a braided G-crossed
+-- fusion category gives a braided fusion category with its fully faithful braided copy
+-- of Rep(G). Central support gives a converse construction for compatible inputs.
+-- Construct the inverse for an arbitrary Tannakian embedding and establish the two
+-- inverse laws on equivalence classes.
 #check CrossedBraiding.gauging
 #check CrossedBraiding.gaugedFusion
+#check CrossedBraiding.gaugedRepBraided
+#check CrossedBraiding.gaugedRepFullyFaithful
 #check CrossedBraiding.ofCentralSupport
 #check CrossedBraiding.gauging_nondegenerate_iff
 #check CentralSquare.recoveryIso_monoidal
@@ -1095,13 +1109,23 @@ open CategoryTheory MonoidalCategory
 -- Example 8.25.2 · p. 257. Over kG, Yetter–Drinfeld modules are G-graded G-modules with
 -- conjugation-equivariant grading, giving the explicit coproduct of the bosonization on p. 257.
 
--- Theorem 8.25.3 · p. 257. Statement only. A Hopf inclusion K → A with a Hopf retraction exhibits A as
--- a biproduct B # K, where its coinvariant part B is a braided Hopf algebra in Yetter–Drinfeld modules.
--- Mathlib supplies the ambient notion of braided Hopf object.
-#check HopfObj
+-- Theorem 8.25.3 · p. 257. Partial proof. A split Hopf inclusion gives the subalgebra
+-- of coinvariants, the multiplication equivalence B ⊗ K ≃ A and the smash multiplication
+-- formula. These computations allow infinite-dimensional inputs. Construct the braided
+-- Hopf coalgebra structure on B and establish the biproduct Hopf isomorphism.
+#check RadfordBiproduct.coinvariants_toSubmodule
+#check RadfordBiproduct.normalEquiv
+#check RadfordBiproduct.cross_relation
+#check RadfordBiproduct.normalForm_mul
 
--- Proposition 8.25.5 · p. 258. Statement only. The coradically graded algebra of a pointed Hopf
--- algebra is B # kG for the group G of grouplikes and a graded braided Hopf algebra B.
+-- Proposition 8.25.5 · p. 258. Partial proof. With a nonnegative Hopf grading whose degree
+-- zero is the coradical, the grouplikes give a split group algebra projection. The induced
+-- decomposition gives the smash normal form. The coradical filtration of an arbitrary
+-- pointed Hopf algebra still needs its associated graded Hopf structure and braided coinvariants.
+#check RadfordBiproduct.range_groupLikeAlgebra
+#check RadfordBiproduct.pointedProjection
+#check RadfordBiproduct.pointedProjection_inclusion
+#check RadfordBiproduct.pointedNormalEquiv
 
 -- Remark 8.25.8 · p. 258. Tensoring the factors of the canonical algebra may fail to preserve its
 -- internal commutativity because the tensor functor need not be braided.

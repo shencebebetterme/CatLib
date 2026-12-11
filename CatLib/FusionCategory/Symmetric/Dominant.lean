@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Symmetric.Deligne
+public import CatLib.FusionCategory.Symmetric.DrinfeldTrace
 public import CatLib.TensorCategory.Tannaka.SuperTrace
 public import CatLib.TensorCategory.Tannaka.SuperReconstruction
 
@@ -27,27 +28,13 @@ variable (k : Type*) [Field k] [IsAlgClosed k]
 theorem symmetricDimension_closure {A : Type*} [Category* A] [FusionCategory k A] [SymmetricCategory A]
       {U V : A} (q : ExactPairing U V) :
       q.coevaluation' ≫ (β_ U V).hom ≫ q.evaluation' = symmetricDimension k U • 𝟙 _ := by
-    have h := (symmetricRibbon A).trace_eq_closure_of_pairing q (𝟙 U)
-    change _ = q.coevaluation' ≫ (𝟙 U ≫ 𝟙 U) ▷ V ≫ _ at h
-    simpa only [Category.id_comp, id_whiskerRight, ribbonTrace_asHom, ribbonTrace_id_eq_symmetricDimension]
-      using h.symm
+  rw [symmetricDimension_eq_drinfeldDimension]
+  exact drinfeldDimension_closure k q
 
 /-- The symmetric categorical dimension is preserved by a linear braided tensor functor. -/
 theorem symmetricDimension_map (X : C) :
     symmetricDimension k (F.obj X) = symmetricDimension k X := by
-  let Y := (Xᘁ : C)
-  let p := mapExactPairing F X Y
-  let : Simple (𝟙_ D) := FusionCategory.simpleUnit k
-  apply smul_left_injective k (id_nonzero (𝟙_ D))
-  change symmetricDimension k (F.obj X) • 𝟙 (𝟙_ D) = symmetricDimension k X • 𝟙 (𝟙_ D)
-  rw [← symmetricDimension_closure k p]
-  change (ε F ≫ F.map (η_ X Y) ≫ δ F X Y) ≫ (β_ (F.obj X) (F.obj Y)).hom ≫
-    μ F Y X ≫ F.map (ε_ X Y) ≫ η F = _
-  have cl : η_ X Y ≫ (β_ X Y).hom ≫ ε_ X Y = symmetricDimension k X • 𝟙 _ :=
-    symmetricDimension_closure k (inferInstance : ExactPairing X Y)
-  simp only [Category.assoc, ← Functor.LaxBraided.braided_assoc,
-    Functor.Monoidal.δ_μ_assoc, ← F.map_comp_assoc, cl, F.map_smul, F.map_id,
-    Linear.comp_smul, Linear.smul_comp, Category.id_comp, Functor.Monoidal.ε_η]
+  simpa only [symmetricDimension_eq_drinfeldDimension] using drinfeldDimension_map k F X
 
 open Tannaka
 
