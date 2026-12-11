@@ -33,6 +33,11 @@ public import CatLib.TensorCategory.Center.Dimension
 public import CatLib.TensorCategory.Module.ExactPairTensor
 public import CatLib.TensorCategory.Module.BlockMorita
 public import CatLib.TensorCategory.Center.RelativeDominance
+public import CatLib.TensorCategory.Module.HopfBimoduleKernel
+public import CatLib.TensorCategory.Module.HopfBimoduleDistinguished
+public import CatLib.TensorCategory.Module.HopfBimoduleTrace
+public import CatLib.HopfAlgebra.IntegralPairingTrace
+public import CatLib.HopfAlgebra.QuantumDouble.Semisimple
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 public import CatLib.FusionCategory.Sphericalization.CanonicalCover
@@ -492,6 +497,15 @@ end
 -- Definition 7.10.9 · p. 152. H* # H, with this action, is the Heisenberg double.
 #check HeisenbergDouble
 #check HeisenbergDouble.linearEquiv
+
+-- Exercise 7.10.10 · pp. 152–153. The pairing λ(xh) is perfect for nonzero λ. Normalize λ(I)
+-- to one and expand endomorphisms in rank-one operators to compute their trace.
+#check IntegralPairing.form_bijective
+#check IntegralPairing.apply_leftIntegral_ne_zero
+#check IntegralPairing.exists_normalized_pair
+#check IntegralPairing.integral_expansion
+#check IntegralPairing.trace_eq
+#check IntegralPairing.trace_antipode_sq
 
 -- Remark 7.10.11 · p. 153. The fundamental theorem extends to arbitrary Hopf algebras, using a
 -- compatible left-module and right-comodule structure in place of the dual algebra.
@@ -990,46 +1004,108 @@ end
 
 /-! ### §7.18. Hopf bimodules and the Fundamental Theorem -/
 
--- Definition 7.18.1 · p. 172. Definition in prose. Hopf bimodules of C are right modules over its
--- canonical algebra in C ⊠ Cᵒᵖ.
+-- Definition 7.18.1 · p. 172. A Hopf bimodule is a right module for A = [1,1] in C ⊠ Cᵒᵖ.
+-- We use E for the acting category, J for ⊠ and h for the representing objects [1,V].
+#check HopfBimodule.internalHom
+#check HopfBimodule.Modules
 
--- Remark 7.18.2 · p. 172. Composition of left-exact endofunctors gives the product. A pure tensor
--- V ⊠ W acts by Z ↦ V ⊗ Hom(W*, Z).
+-- Remark 7.18.2 · p. 172. Following the erratum, use left-exact endofunctors. On Hopf
+-- bimodules Γ(M)(Y) represents X ↦ Hom(X ⊠ ᘁY, M). The regular module gives the identity
+-- and the product gives composition Γ(M) ∘ Γ(N).
+#check HopfBimodule.kernel_leftExact
+#check HopfBimodule.kernelHom
+#check HopfBimodule.kernelHom_natural_left
+#check HopfBimodule.kernelHom_natural_right
+#check HopfBimodule.kernelRegular
+#check HopfBimodule.kernelProduct
 
 -- Example 7.18.3 · p. 172. In Rep(H) the regular canonical algebra is H* with (x ⊗ y)φ evaluated at
 -- a as φ(S⁻¹(y)ax).
 
--- Proposition 7.18.5 · p. 173. Statement only. Both free-module functors V ↦ (V ⊠ 1) ⊗ A and V ↦ (1
--- ⊠ V) ⊗ A are tensor equivalences onto Hopf bimodules, canonically monoidally isomorphic.
+-- Proposition 7.18.5 · p. 173. For any exact action with (X ⊠ Y) ⊙ 1 ≅ X ⊗ Y naturally,
+-- both free modules (V ⊠ 1) ⊗ A and (1 ⊠ V) ⊗ A identify with [1,V]. By 7.10.1 these
+-- functors are equivalences. Both give V ⊗ − on kernels, and ρ is monoidal by (7.56).
+#check HopfBimodule.freeOrbitIso
+#check HopfBimodule.freeLeftIso
+#check HopfBimodule.freeRightIso
+#check HopfBimodule.comparisonEquivalence
+#check HopfBimodule.finiteTensorCategory
+#check HopfBimodule.freeEquivalences
+#check HopfBimodule.leftKernel
+#check HopfBimodule.rightKernel
+#check HopfBimodule.leftMonoidal
+#check HopfBimodule.rightMonoidal
+#check HopfBimodule.ρ
+#check HopfBimodule.ρ_isMonoidal
 
--- Remark 7.18.6 · p. 173. Naturality of this identification on tensor products is diagram (7.57).
+-- Remark 7.18.6 · p. 173. The alternative diagram (7.57) expresses the same compatibility.
 
--- Theorem 7.18.7 · p. 174. Statement only. The invertible D determined by the canonical algebra is
--- dual to the distinguished invertible Xρ.
+-- Equations (7.58)–(7.59). Transpose the left regular action and pull the resulting right
+-- module back along the equivalence. Its preimage D has dimension one by cancellation.
+#check RightModules.dualOfLeft
+#check RightModules.dualRegular
+#check HopfBimodule.dualObjectIso
+#check HopfBimodule.isoOfDualRegular
+#check HopfBimodule.dualObject_invertible
+#check HopfBimodule.dualObjectIso_unique
 
--- Lemma 7.18.8 · p. 174. Statement only. If P₀ covers the unit, the free Hopf bimodule on P₀ ⊠ 1 is
--- injective.
+-- Theorem 7.18.7 · p. 174. D ≅ Xρ*. Partial proof. For any solution of (7.59), compare
+-- the simple top and socle of a product of projectives. The proof takes the exterior Hom
+-- formula and projectivity of exterior pairs as input, in addition to the tensor action.
+#check HopfBimodule.scalar_top_socle_exterior
+#check HopfBimodule.exists_map_to_exterior_top
+#check HopfBimodule.exists_hom_from_internalHom
+#check HopfBimodule.iso_dual_of_distinguished
+#check HopfBimodule.dualObject_iso
 
--- Proposition 7.18.9 · p. 175. Statement only. A map A → A** of nonzero left trace forces
--- semisimplicity of C.
+-- Lemma 7.18.8 · p. 174. For any projective P, (P ⊠ 1) ⊗ A is injective. The internal
+-- Hom functor into the regular module category preserves projectives, which are injective.
+#check HopfBimodule.projective_internalHom
+#check HopfBimodule.freeLeftUnderlyingIso
+#check HopfBimodule.injective_freeLeft
 
--- Corollary 7.18.10 · p. 175. Statement only. Nonzero ordinary trace of S² on a finite-dimensional
--- Hopf algebra forces semisimplicity and cosemisimplicity.
+-- Proposition 7.18.9 · p. 175. A map A → A** of nonzero left trace forces semisimplicity.
+-- Partial proof. Split the unit off A ⊗ A* as corrected. The exterior Hom formula and
+-- preservation of epimorphisms in the second variable imply projectivity of the unit of C.
+#check HopfBimodule.projective_of_tensor_of_trace
+#check HopfBimodule.projective_of_exterior
+#check HopfBimodule.semisimple_of_trace
+
+-- Corollary 7.18.10 · p. 175. For finite-dimensional H, nonzero trace of S² forces
+-- semisimplicity and cosemisimplicity. Exercise 7.10.10 gives both directions by Maschke.
+#check IntegralPairing.semisimple_iff_trace_antipode_sq_ne_zero
+#check IntegralPairing.larson_radford
 
 -- Example 7.18.11 · p. 175. When C = Rep(H), the canonical algebra, its dual, and the integral
 -- identify D with the inverse distinguished character.
 
--- Proposition 7.18.12 · p. 175. Statement only. For a left integral λ in H* and distinguished
--- character α, λ(xy) = ∑ λ(y S²(x₁))α⁻¹(x₂); equivalently λ(y S²(x)) = ∑ α(x₂)λ(x₁y).
+-- Proposition 7.18.12 · p. 175. Take λ in H* as in the erratum. For every coproduct expansion
+-- λ(y S²(x)) = ∑ α(x₂)λ(x₁y), equivalently λ(xy) = ∑ λ(y S²(x₁))α⁻¹(x₂).
+#check IntegralPairing.distinguishedCharacter
+#check IntegralPairing.integral_switch
+#check IntegralPairing.contraction_bijective
+#check IntegralPairing.nakayama
+#check IntegralPairing.nakayama_inverse
 
--- Remark 7.18.13 · p. 175. The Nakayama automorphism for λ is x ↦ ∑ S²(x₁)α⁻¹(x₂), specializing to
--- S² for unimodular H.
+-- Remark 7.18.13 · p. 175. The Nakayama automorphism x ↦ ∑ S²(x₁)α⁻¹(x₂) reduces to S²
+-- for a unimodular Hopf algebra.
+#check IntegralPairing.nakayama_of_coincident
 
--- Proposition 7.18.14 · p. 176. Statement only. If H* is unimodular and Δ(I) = ∑ aᵢ ⊗ bᵢ for a left
--- integral I of H, then Δ(I) = ∑ S²(bᵢ) ⊗ aᵢ.
+-- Proposition 7.18.14 · p. 176. When H* is unimodular, the coproduct of any left integral
+-- I of H satisfies Δ(I) = ∑ S²(I₂) ⊗ I₁. Apply 7.18.12 to the ordinary dual Hopf algebra.
+#check QuantumDouble.dualHopfAlgebra
+#check QuantumDouble.bidual_leftIntegral
+#check QuantumDouble.comul_leftIntegral
+#check QuantumDouble.comul_leftIntegral_repr
 
--- Proposition 7.18.15 · p. 176. Statement only. The Drinfeld double of a finite-dimensional
--- semisimple and cosemisimple Hopf algebra is semisimple in any characteristic.
+-- Proposition 7.18.15 · p. 176. The double of a finite-dimensional semisimple and
+-- cosemisimple Hopf algebra is semisimple in every characteristic. The cross relation
+-- and 7.18.14 turn the ordered product of normalized integrals into a normalized integral.
+#check QuantumDouble.leftIntegral_product
+#check QuantumDouble.counit_integral_product
+#check QuantumDouble.isSemisimpleRing_reconstructed
+#check QuantumDouble.isSemisimpleRing_presented
+#check QuantumDouble.isSemisimpleRing_double
 
 -- Remark 7.18.16 · p. 176. The alternative argument factors the trace of S² on the double into its
 -- traces on H and its dual factor.

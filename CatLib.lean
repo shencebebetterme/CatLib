@@ -89,6 +89,11 @@ public import CatLib.TensorCategory.Center.Dimension
 public import CatLib.TensorCategory.Module.ExactPairTensor
 public import CatLib.TensorCategory.Module.BlockMorita
 public import CatLib.TensorCategory.Center.RelativeDominance
+public import CatLib.TensorCategory.Module.HopfBimoduleKernel
+public import CatLib.TensorCategory.Module.HopfBimoduleDistinguished
+public import CatLib.TensorCategory.Module.HopfBimoduleTrace
+public import CatLib.HopfAlgebra.IntegralPairingTrace
+public import CatLib.HopfAlgebra.QuantumDouble.Semisimple
 public import CatLib.CategoryTheory.Monoidal.Duality.DualBraiding
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification
