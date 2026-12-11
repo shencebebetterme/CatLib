@@ -4,6 +4,9 @@ public import CatLib.CategoryTheory.Monoidal.ActionEquiv
 public import CatLib.TensorCategory.Module.LinearActionEquiv
 public import CatLib.TensorCategory.Module.DirectSum
 public import CatLib.TensorCategory.Module.Reachability
+public import CatLib.TensorCategory.Module.Irreducible
+public import CatLib.TensorCategory.Module.RelativeTensorNaturality
+public import CatLib.TensorCategory.Module.GrothendieckGenerator
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 public import CatLib.FusionCategory.Sphericalization.CanonicalCover
 public import CatLib.FusionCategory.Dimension.MoritaConsequences
@@ -124,8 +127,9 @@ open CategoryTheory MonoidalCategory
 -- Definition 7.3.5 · p. 135. Use the product category with both componentwise structures.
 -- The scopes CatLib.AbelianProduct and CatLib.ModuleDirectSum activate these instances.
 
--- Definition 7.3.6 · p. 135. Definition in prose. An indecomposable module category admits no
--- module equivalence to a sum of two nonzero module categories.
+-- Definition 7.3.6 · p. 135. Under every module equivalence from a direct sum
+-- to an indecomposable module category, one of the factors must be zero.
+#check IsIndecomposableModuleCategory
 
 /-! ### §7.4. Examples of module categories -/
 
@@ -214,14 +218,27 @@ open CategoryTheory MonoidalCategory
 #check ActionReachable.trans
 #check actionOrbitSetoid
 
--- Proposition 7.6.7 · p. 140. An exact module category decomposes into the direct sum of the exact
--- subcategories associated to these equivalence classes. Partial proof. Semisimple orbit
--- components are indecomposable. Prove the direct-sum equivalence and exactness for general exact
--- modules.
-#check simpleActionOrbit.indecomposable
+-- Proposition 7.6.7 · p. 140. The simples in an orbit define an exact module subcategory.
+-- A projective over the unit gives a presentation in the same block. Passing to images
+-- splits any union of orbits from its complement. Even with infinitely many orbits, each
+-- object is a finite sum of objects from the mutually orthogonal components.
+#check simpleSupportIn
+#check IsActionStableSet.simple_presentation
+#check HasFiniteLength.separatedPresentation
+#check HasSeparatedPresentation.split
+#check IsActionStableSet.split
+#check ModuleDirectSum.exists_separatedEquivalence
+#check actionComponent.linearModuleCategory
+#check actionComponent.exact
+#check actionComponent.directSum
 
--- Definition 7.6.8 · p. 140. Definition in prose. The indecomposable summands in (7.9) are its
--- components.
+-- Definition 7.6.8 · p. 140. The components in (7.9) are indecomposable.
+-- Any two nonzero objects in the same component are connected by a nonzero
+-- morphism from a translate of the first to the second.
+#check ActionOrbit
+#check actionComponent
+#check actionComponent.translate_hom
+#check actionComponent.indecomposable
 
 -- Proposition 7.6.9 · p. 140. An additive module functor from an exact
 -- module category preserves short exact sequences. A projective presenting
@@ -237,10 +254,15 @@ open CategoryTheory MonoidalCategory
 -- Example 7.7.1 · p. 140. Modules over upper triangular two-by-two matrices form an indecomposable
 -- Vec-module category whose Grothendieck module decomposes.
 
--- Proposition 7.7.2 · p. 141. The Grothendieck module of an indecomposable exact module category
--- is irreducible as a positive based module. Partial proof. Semisimple reachability gives the
--- orbit argument. Prove irreducibility of the based module for general exact actions.
-#check IsIndecomposableSemisimpleAction.exists_translate_epi
+-- Proposition 7.7.2 · p. 141. A proper nonempty stable subset of the simple basis
+-- would give a direct sum with its complement. Thus the Grothendieck module of
+-- an indecomposable exact module category is irreducible as a positive based module.
+#check LinearModuleCategory.grothendieckModule
+#check LinearModuleCategory.positiveModuleBasis
+#check LinearModuleCategory.positiveModuleBasis_entry_ne_zero_iff
+#check IsIndecomposableModuleCategory.stableSet_eq_univ
+#check IsIndecomposableModuleCategory.reachable
+#check IsIndecomposableModuleCategory.irreducible
 
 /-! ### §7.8. Algebras in multitensor categories -/
 
@@ -263,10 +285,12 @@ end
 -- Definition 7.8.5 · p. 142. A right A-action is a unital and associative morphism M ⊗ A → M.
 #check RightModuleObject
 
--- Remark 7.8.6 · p. 143. Duality turns right modules into left modules. Mathlib supplies the
--- left-module notion and maps intertwining two actions.
+-- Remark 7.8.6 · p. 143. The opposite dual *N of a right module N is a left module.
+-- The target in (i) is *N, as corrected in the errata.
 #check ModObj
 #check IsModHom
+#check RightModules.dualAction
+#check RightModules.balanced_evaluation
 
 -- Proposition 7.8.10 · p. 144. Left tensor product acts on internal right
 -- modules. The associator and unitor are right-linear and satisfy the action axioms.
@@ -301,9 +325,14 @@ end
 -- actions.
 #check relativeTensor
 
--- Lemma 7.8.24 · p. 145. Statement only. For right A-modules M,N, maps M ⊗_A *N → X correspond to
--- A-linear maps M → X ⊗ N. The displayed formula requires right modules; the printed opening calls
--- them left modules.
+-- Lemma 7.8.24 · p. 145. For right A-modules M and N (as in the errata), maps
+-- M ⊗_A *N → X correspond to A-linear maps M → X ⊗ N. The duality bijection
+-- takes the balancing relation precisely to right linearity.
+#check RightModules.balanced_iff_rightLinear
+#check RightModules.relativeTensorHomEquiv
+#check RightModules.relativeTensorHomLinearEquiv
+#check RightModules.relativeTensorHomEquiv_naturality
+#check RightModules.tensorDualAdjunction
 
 -- Definition 7.8.25 · p. 145. A bimodule has a left action, a right action and a compatibility law
 -- between them.
@@ -395,13 +424,16 @@ end
 -- Example 7.10.2 · p. 151. For a generator X of the regular module category, Y ↦ Y ⊗ X* gives an
 -- equivalence to right modules over X ⊗ X*, and Y ↦ X ⊗ Y gives the equivalence to left modules.
 
--- Corollary 7.10.5 · p. 152. Finite module categories are categories of right modules over
--- internal algebras; for an exact module category and a positive Grothendieck generator m one may
--- take [m,m]. Partial proof. Finite semisimple categories and right-exact internal Homs with a
--- generator are covered. Construct such Homs in the full finite case and prove the exact-case
--- generator criterion.
-#check ModuleInternalHom.exists_moduleEquivalence
-#check ModuleInternalHom.reconstructionOfGenerator
+-- Corollary 7.10.5 · p. 152. A projective separator presents a finite module category
+-- by modules over its internal endomorphism algebra. For an exact module category one
+-- can use any positive Grothendieck generator m and the algebra [m,m].
+#check ModuleInternalHom.preservesFiniteColimits_of_projective
+#check ModuleInternalHom.preservesFiniteColimits_of_exactAction
+#check ModuleInternalHom.exists_moduleEquivalence_of_finite
+#check PositiveModuleBasis.Generates
+#check LinearModuleCategory.generates_iff_simple_factors
+#check ModuleInternalHom.generator_iff_positive
+#check ModuleInternalHom.exists_moduleEquivalence_of_positive_generator
 
 -- Corollary 7.10.7 · p. 152. Statement only. For finite-dimensional H, V ↦ V ⊗ H* identifies Vec
 -- with left H*-modules in Rep(H), and H* # H identifies with the full matrix algebra End_k(H*).

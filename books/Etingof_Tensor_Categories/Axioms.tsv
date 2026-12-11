@@ -1228,163 +1228,193 @@ Chapter06.lean	380	leftQuantumTrace_sum_factors	CatLib.leftQuantumTrace_sum_fact
 Chapter06.lean	381	SimpleProjectiveCovers.cartan_mulVec_leftQuantumTrace	CatLib.SimpleProjectiveCovers.cartan_mulVec_leftQuantumTrace	Classical.choice, Quot.sound, propext
 Chapter06.lean	382	SimpleProjectiveCovers.cartan_det_eq_zero	CatLib.SimpleProjectiveCovers.cartan_det_eq_zero	Classical.choice, Quot.sound, propext
 Chapter06.lean	383	FiniteTensorCategory.cartanDegenerate	CatLib.FiniteTensorCategory.cartanDegenerate	Classical.choice, Quot.sound, propext
-Chapter07.lean	47	MonoidalLeftAction.actionUnitNatIso	CategoryTheory.MonoidalCategory.MonoidalLeftAction.actionUnitNatIso	Classical.choice, Quot.sound, propext
-Chapter07.lean	51	MonoidalLeftAction	CategoryTheory.MonoidalCategory.MonoidalLeftAction	none
-Chapter07.lean	57	monoidalLeftActionEquiv	CatLib.monoidalLeftActionEquiv	Classical.choice, Quot.sound, propext
-Chapter07.lean	58	monoidalRightActionEquiv	CatLib.monoidalRightActionEquiv	Classical.choice, Quot.sound, propext
-Chapter07.lean	61	IsModuleSubcategory	CatLib.IsModuleSubcategory	none
-Chapter07.lean	69	actionDualAdjunction	CatLib.actionDualAdjunction	Classical.choice, Quot.sound, propext
-Chapter07.lean	70	actionDualAdjunction_naturality	CatLib.actionDualAdjunction_naturality	Classical.choice, Quot.sound, propext
-Chapter07.lean	79	Functor.LeftLinear	CategoryTheory.Functor.LeftLinear	none
-Chapter07.lean	80	ModuleFunctor	CatLib.ModuleFunctor	none
-Chapter07.lean	81	ModuleFunctor.comp	CatLib.ModuleFunctor.comp	Classical.choice, Quot.sound, propext
-Chapter07.lean	82	ModuleFunctor.comp_lineator	CatLib.ModuleFunctor.comp_lineator	Classical.choice, Quot.sound, propext
-Chapter07.lean	86	IsModuleNatTrans	CatLib.IsModuleNatTrans	Classical.choice, Quot.sound, propext
-Chapter07.lean	87	ModuleFunctor.Hom	CatLib.ModuleFunctor.Hom	Classical.choice, Quot.sound, propext
-Chapter07.lean	88	ModuleFunctor.whiskerLeft	CatLib.ModuleFunctor.whiskerLeft	Classical.choice, Quot.sound, propext
-Chapter07.lean	89	ModuleFunctor.whiskerRight	CatLib.ModuleFunctor.whiskerRight	Classical.choice, Quot.sound, propext
-Chapter07.lean	96	Functor.LaxLeftLinear.μₗ_unitality	CategoryTheory.Functor.LaxLeftLinear.μₗ_unitality	none
-Chapter07.lean	102	LinearModuleCategory	CatLib.LinearModuleCategory	Classical.choice, Quot.sound, propext
-Chapter07.lean	107	LeftExactEnd	CatLib.LeftExactEnd	Classical.choice, Quot.sound, propext
-Chapter07.lean	108	LeftExactEnd.forget_preservesFiniteLimits	CatLib.LeftExactEnd.forget_preservesFiniteLimits	Classical.choice, Quot.sound, propext
-Chapter07.lean	109	LeftExactEnd.TensorFunctor	CatLib.LeftExactEnd.TensorFunctor	Classical.choice, Quot.sound, propext
-Chapter07.lean	110	LinearModuleStructure.obj_exact	CatLib.LinearModuleStructure.obj_exact	Classical.choice, Quot.sound, propext
-Chapter07.lean	111	LinearModuleStructure.eval_exact	CatLib.LinearModuleStructure.eval_exact	Classical.choice, Quot.sound, propext
-Chapter07.lean	112	linearModuleCategoryEquiv	CatLib.linearModuleCategoryEquiv	Classical.choice, Quot.sound, propext
-Chapter07.lean	116	AbelianProduct.abelian	CatLib.AbelianProduct.abelian	Classical.choice, Quot.sound, propext
-Chapter07.lean	117	ObjectCompositionSeries.prod	CatLib.ObjectCompositionSeries.prod	Classical.choice, Quot.sound, propext
-Chapter07.lean	118	AbelianProduct.locallyFinite	CatLib.AbelianProduct.locallyFinite	Classical.choice, Quot.sound, propext
-Chapter07.lean	119	ModuleDirectSum.action	CatLib.ModuleDirectSum.action	propext
-Chapter07.lean	120	ModuleDirectSum.actionRight_eq	CatLib.ModuleDirectSum.actionRight_eq	Classical.choice, Quot.sound, propext
-Chapter07.lean	121	ModuleDirectSum.linearModuleCategory	CatLib.ModuleDirectSum.linearModuleCategory	Classical.choice, Quot.sound, propext
-Chapter07.lean	122	ModuleDirectSum.isExactModuleAction	CatLib.ModuleDirectSum.isExactModuleAction	Classical.choice, propext
-Chapter07.lean	134	selfLeftAction	CategoryTheory.MonoidalCategory.selfLeftAction	Classical.choice, Quot.sound, propext
-Chapter07.lean	164	IsExactModuleAction	CatLib.IsExactModuleAction	none
-Chapter07.lean	172	isExactModuleAction_iff_of_projective_unit	CatLib.isExactModuleAction_iff_of_projective_unit	Quot.sound, propext
-Chapter07.lean	177	projective_tensor_right	CatLib.projective_tensor_right	Classical.choice, Quot.sound, propext
-Chapter07.lean	187	enoughProjectives_of_exactModuleAction	CatLib.enoughProjectives_of_exactModuleAction	Classical.choice, Quot.sound, propext
-Chapter07.lean	192	finiteAbelian_of_exactModuleAction	CatLib.finiteAbelian_of_exactModuleAction	Classical.choice, Quot.sound, propext
-Chapter07.lean	196	projectiveActionSplitMono	CatLib.projectiveActionSplitMono	Classical.choice, Quot.sound, propext
-Chapter07.lean	197	injective_projective_action	CatLib.injective_projective_action	Classical.choice, Quot.sound, propext
-Chapter07.lean	201	exactModule_projective_iff_injective	CatLib.exactModule_projective_iff_injective	Classical.choice, Quot.sound, propext
-Chapter07.lean	208	ActionReachable	CatLib.ActionReachable	Classical.choice, Quot.sound, propext
-Chapter07.lean	209	ObjectCompositionSeries.mem_factors_iff_isSubquotientOf	CatLib.ObjectCompositionSeries.mem_factors_iff_isSubquotientOf	Classical.choice, Quot.sound, propext
-Chapter07.lean	210	IsSubquotientOf.exists_translate_epi	CatLib.IsSubquotientOf.exists_translate_epi	Classical.choice, Quot.sound, propext
-Chapter07.lean	211	ActionReachable.exists_translate_epi	CatLib.ActionReachable.exists_translate_epi	Classical.choice, Quot.sound, propext
-Chapter07.lean	212	ActionReachable.refl	CatLib.ActionReachable.refl	Classical.choice, Quot.sound, propext
-Chapter07.lean	213	ActionReachable.symm	CatLib.ActionReachable.symm	Classical.choice, Quot.sound, propext
-Chapter07.lean	214	ActionReachable.trans	CatLib.ActionReachable.trans	Classical.choice, Quot.sound, propext
-Chapter07.lean	215	actionOrbitSetoid	CatLib.actionOrbitSetoid	Classical.choice, Quot.sound, propext
-Chapter07.lean	221	simpleActionOrbit.indecomposable	CatLib.simpleActionOrbit.indecomposable	Classical.choice, Quot.sound, propext
-Chapter07.lean	229	faithful_action_of_epi_unit	CatLib.faithful_action_of_epi_unit	Classical.choice, Quot.sound, propext
-Chapter07.lean	230	additive_moduleFunctor_exact	CatLib.additive_moduleFunctor_exact	Classical.choice, Quot.sound, propext
-Chapter07.lean	243	IsIndecomposableSemisimpleAction.exists_translate_epi	CatLib.IsIndecomposableSemisimpleAction.exists_translate_epi	Classical.choice, Quot.sound, propext
-Chapter07.lean	249	MonObj	CategoryTheory.MonObj	none
-Chapter07.lean	264	RightModuleObject	CatLib.RightModuleObject	none
-Chapter07.lean	268	ModObj	CategoryTheory.ModObj	none
-Chapter07.lean	269	IsModHom	CategoryTheory.IsModHom	none
-Chapter07.lean	273	RightModules.leftModuleAction	CatLib.RightModules.leftModuleAction	Classical.choice, Quot.sound, propext
-Chapter07.lean	274	RightModules.tensorModule_act	CatLib.RightModules.tensorModule_act	Classical.choice, Quot.sound, propext
-Chapter07.lean	283	RightModules.freeAdjunction	CatLib.RightModules.freeAdjunction	Classical.choice, Quot.sound, propext
-Chapter07.lean	284	RightModules.free_obj	CatLib.RightModules.free_obj	Classical.choice, Quot.sound, propext
-Chapter07.lean	285	RightModules.free_action	CatLib.RightModules.free_action	Classical.choice, Quot.sound, propext
-Chapter07.lean	302	relativeTensor	CatLib.relativeTensor	Classical.choice, Quot.sound, propext
-Chapter07.lean	310	Bimod	Bimod	none
-Chapter07.lean	317	IsSeparableAlgebraObject	CatLib.IsSeparableAlgebraObject	none
-Chapter07.lean	322	RightModules.semisimple_of_fusion	CatLib.RightModules.semisimple_of_fusion	Classical.choice, Quot.sound, propext
-Chapter07.lean	332	ModuleInternalHom	CatLib.ModuleInternalHom	Classical.choice, Quot.sound, propext
-Chapter07.lean	333	ModuleInternalHom.eval	CatLib.ModuleInternalHom.eval	Classical.choice, Quot.sound, propext
-Chapter07.lean	334	ModuleInternalHom.exists_rep	CatLib.ModuleInternalHom.exists_rep	Classical.choice, Quot.sound, propext
-Chapter07.lean	339	Functor.RepresentableBy.homEquiv	CategoryTheory.Functor.RepresentableBy.homEquiv	Quot.sound, propext
-Chapter07.lean	340	ModuleInternalHom.homActEquiv	CatLib.ModuleInternalHom.homActEquiv	Classical.choice, Quot.sound, propext
-Chapter07.lean	341	ModuleInternalHom.actTargetIso	CatLib.ModuleInternalHom.actTargetIso	Classical.choice, Quot.sound, propext
-Chapter07.lean	342	ModuleInternalHom.actSourceIso	CatLib.ModuleInternalHom.actSourceIso	Classical.choice, Quot.sound, propext
-Chapter07.lean	347	ModuleInternalHom.moduleFunctor	CatLib.ModuleInternalHom.moduleFunctor	Classical.choice, Quot.sound, propext
-Chapter07.lean	348	ModuleInternalHom.moduleFunctor_obj	CatLib.ModuleInternalHom.moduleFunctor_obj	Classical.choice, Quot.sound, propext
-Chapter07.lean	352	ModuleInternalHom.shortExact_source	CatLib.ModuleInternalHom.shortExact_source	Classical.choice, Quot.sound, propext
-Chapter07.lean	353	ModuleInternalHom.shortExact_target	CatLib.ModuleInternalHom.shortExact_target	Classical.choice, Quot.sound, propext
-Chapter07.lean	359	ModuleInternalHom.exactAction_of_internalHom_exact	CatLib.ModuleInternalHom.exactAction_of_internalHom_exact	Classical.choice, Quot.sound, propext
-Chapter07.lean	360	exactAction_of_moduleFunctors_exact	CatLib.exactAction_of_moduleFunctors_exact	Classical.choice, Quot.sound, propext
-Chapter07.lean	361	TensorCategory.exactAction_of_moduleFunctors_exact	CatLib.TensorCategory.exactAction_of_moduleFunctors_exact	Classical.choice, Quot.sound, propext
-Chapter07.lean	368	moduleFunctor_shortExact_of_disjoint_support	CatLib.moduleFunctor_shortExact_of_disjoint_support	Classical.choice, Quot.sound, propext
-Chapter07.lean	392	ModuleInternalHom.epi_eval_of_generator	CatLib.ModuleInternalHom.epi_eval_of_generator	Classical.choice, Quot.sound, propext
-Chapter07.lean	393	ModuleInternalHom.reconstructionOfGenerator	CatLib.ModuleInternalHom.reconstructionOfGenerator	Classical.choice, Quot.sound, propext
-Chapter07.lean	403	ModuleInternalHom.exists_moduleEquivalence	CatLib.ModuleInternalHom.exists_moduleEquivalence	Classical.choice, Quot.sound, propext
-Chapter07.lean	404	ModuleInternalHom.reconstructionOfGenerator	CatLib.ModuleInternalHom.reconstructionOfGenerator	Classical.choice, Quot.sound, propext
-Chapter07.lean	424	tensorByBimodule.bimoduleEquivalence	CatLib.tensorByBimodule.bimoduleEquivalence	Classical.choice, Quot.sound, propext
-Chapter07.lean	425	tensorByBimodule.functorCategoryAbelian	CatLib.tensorByBimodule.functorCategoryAbelian	Classical.choice, Quot.sound, propext
-Chapter07.lean	431	additive_moduleFunctor_exact	CatLib.additive_moduleFunctor_exact	Classical.choice, Quot.sound, propext
-Chapter07.lean	435	moduleFunctor_hasAdjoints	CatLib.moduleFunctor_hasAdjoints	Classical.choice, Quot.sound, propext
-Chapter07.lean	440	moduleFunctor_preservesProjectives	CatLib.moduleFunctor_preservesProjectives	Classical.choice, Quot.sound, propext
-Chapter07.lean	446	DualModuleCategory.finiteMultitensor	CatLib.DualModuleCategory.finiteMultitensor	Classical.choice, Quot.sound, propext
-Chapter07.lean	447	LeftActionModules.finiteAbelianBimodules	CatLib.LeftActionModules.finiteAbelianBimodules	Classical.choice, Quot.sound, propext
-Chapter07.lean	455	DualModuleCategory	CatLib.DualModuleCategory	Classical.choice, Quot.sound, propext
-Chapter07.lean	456	RightExactModuleFunctor	CatLib.RightExactModuleFunctor	Classical.choice, Quot.sound, propext
-Chapter07.lean	465	Bimod.tensorBimod	Bimod.tensorBimod	Classical.choice, Quot.sound, propext
-Chapter07.lean	470	DualModuleCategory.finiteTensor	CatLib.DualModuleCategory.finiteTensor	Classical.choice, Quot.sound, propext
-Chapter07.lean	479	IsFaithfulModuleCategory	CatLib.IsFaithfulModuleCategory	Classical.choice, Quot.sound, propext
-Chapter07.lean	487	DualModuleCategory.doubleDualIsEquivalence	CatLib.DualModuleCategory.doubleDualIsEquivalence	Classical.choice, Quot.sound, propext
-Chapter07.lean	488	DualModuleCategory.regularDoubleDualIsEquivalence	CatLib.DualModuleCategory.regularDoubleDualIsEquivalence	Classical.choice, Quot.sound, propext
-Chapter07.lean	508	MoritaDualEquivalence	CatLib.MoritaDualEquivalence	Classical.choice, Quot.sound, propext
-Chapter07.lean	509	AreCategoricallyMoritaEquivalent	CatLib.AreCategoricallyMoritaEquivalent	Classical.choice, Quot.sound, propext
-Chapter07.lean	515	areCategoricallyMoritaEquivalent_refl	CatLib.areCategoricallyMoritaEquivalent_refl	Classical.choice, Quot.sound, propext
-Chapter07.lean	516	AreCategoricallyMoritaEquivalent.symm	CatLib.AreCategoricallyMoritaEquivalent.symm	Classical.choice, Quot.sound, propext
-Chapter07.lean	517	AreCategoricallyMoritaEquivalent.trans	CatLib.AreCategoricallyMoritaEquivalent.trans	Classical.choice, Quot.sound, propext
-Chapter07.lean	549	Center	CategoryTheory.Center	none
-Chapter07.lean	550	HalfBraiding	CategoryTheory.HalfBraiding	none
-Chapter07.lean	551	Center.Hom	CategoryTheory.Center.Hom	none
-Chapter07.lean	554	Center.braiding	CategoryTheory.Center.braiding	Classical.choice, Quot.sound, propext
-Chapter07.lean	557	Center.forget	CategoryTheory.Center.forget	Quot.sound, propext
-Chapter07.lean	564	fusionCategory_center	CatLib.fusionCategory_center	Classical.choice, Quot.sound, propext
-Chapter07.lean	565	FiniteSemisimpleBimoduleCategory.centralEndofunctor_isEquivalence	CatLib.FiniteSemisimpleBimoduleCategory.centralEndofunctor_isEquivalence	Classical.choice, Quot.sound, propext
-Chapter07.lean	573	FusionCenter.centralInductionCounitSplitEpi	CatLib.FusionCenter.centralInductionCounitSplitEpi	Classical.choice, Quot.sound, propext
-Chapter07.lean	613	DualModuleCategory.centerActionIsEquivalenceOfDoubleDual	CatLib.DualModuleCategory.centerActionIsEquivalenceOfDoubleDual	Classical.choice, Quot.sound, propext
-Chapter07.lean	614	FiniteSemisimpleBimoduleCategory.centralEndofunctor_isEquivalence	CatLib.FiniteSemisimpleBimoduleCategory.centralEndofunctor_isEquivalence	Classical.choice, Quot.sound, propext
-Chapter07.lean	620	DualModuleCategory.centerEquivalence	CatLib.DualModuleCategory.centerEquivalence	Classical.choice, Quot.sound, propext
-Chapter07.lean	621	AreCategoricallyMoritaEquivalent.equivalentCenters	CatLib.AreCategoricallyMoritaEquivalent.equivalentCenters	Classical.choice, Quot.sound, propext
-Chapter07.lean	632	FusionCenter.canonicalAlgebra_dimension	CatLib.FusionCenter.canonicalAlgebra_dimension	Classical.choice, Quot.sound, propext
-Chapter07.lean	637	FusionCenter.globalFPDim_center	CatLib.FusionCenter.globalFPDim_center	Classical.choice, Quot.sound, propext
-Chapter07.lean	642	AreCategoricallyMoritaEquivalent.globalFPDim	CatLib.AreCategoricallyMoritaEquivalent.globalFPDim	Classical.choice, Quot.sound, propext
-Chapter07.lean	666	categoricalLagrange	CatLib.categoricalLagrange	Classical.choice, Quot.sound, propext
-Chapter07.lean	667	ClosedSimpleClasses.fpIndex_isIntegral	CatLib.ClosedSimpleClasses.fpIndex_isIntegral	Classical.choice, Quot.sound, propext
-Chapter07.lean	724	FusionCenter.canonicalFourthDual	CatLib.FusionCenter.canonicalFourthDual	Classical.choice, Quot.sound, propext
-Chapter07.lean	725	FusionCenter.canonicalFourthDual_tensor	CatLib.FusionCenter.canonicalFourthDual_tensor	Classical.choice, Quot.sound, propext
-Chapter07.lean	726	FusionCenter.canonicalFourthDual_unit	CatLib.FusionCenter.canonicalFourthDual_unit	Classical.choice, Quot.sound, propext
-Chapter07.lean	732	FusionCenter.canonicalFourthDual	CatLib.FusionCenter.canonicalFourthDual	Classical.choice, Quot.sound, propext
-Chapter07.lean	733	FusionCenter.canonicalFourthDual_tensor	CatLib.FusionCenter.canonicalFourthDual_tensor	Classical.choice, Quot.sound, propext
-Chapter07.lean	734	FusionCenter.canonicalFourthDual_unit	CatLib.FusionCenter.canonicalFourthDual_unit	Classical.choice, Quot.sound, propext
-Chapter07.lean	740	FusionCenter.canonicalFourthDual	CatLib.FusionCenter.canonicalFourthDual	Classical.choice, Quot.sound, propext
-Chapter07.lean	741	FusionCenter.canonicalFourthDual_tensor	CatLib.FusionCenter.canonicalFourthDual_tensor	Classical.choice, Quot.sound, propext
-Chapter07.lean	742	FusionCenter.canonicalFourthDual_unit	CatLib.FusionCenter.canonicalFourthDual_unit	Classical.choice, Quot.sound, propext
-Chapter07.lean	743	FusionCenter.canonicalFourthDual_eq_square	CatLib.FusionCenter.canonicalFourthDual_eq_square	Classical.choice, Quot.sound, propext
-Chapter07.lean	759	IsFrobeniusAlgebraObject	CatLib.IsFrobeniusAlgebraObject	none
-Chapter07.lean	777	squaredNormOfIso	CatLib.squaredNormOfIso	Classical.choice, Quot.sound, propext
-Chapter07.lean	778	FusionCenter.squaredNormOfIso_independent	CatLib.FusionCenter.squaredNormOfIso_independent	Classical.choice, Quot.sound, propext
-Chapter07.lean	783	categoricalDimOfIso	CatLib.categoricalDimOfIso	Classical.choice, Quot.sound, propext
-Chapter07.lean	801	FusionCenter.canonicalFourthDual_trace_product	CatLib.FusionCenter.canonicalFourthDual_trace_product	Classical.choice, Quot.sound, propext
-Chapter07.lean	802	FusionCenter.canonicalFourthDual_app_iff	CatLib.FusionCenter.canonicalFourthDual_app_iff	Classical.choice, Quot.sound, propext
-Chapter07.lean	807	FusionCenter.canonicalFourthDual_trace	CatLib.FusionCenter.canonicalFourthDual_trace	Classical.choice, Quot.sound, propext
-Chapter07.lean	808	FusionCenter.canonicalFourthDual_trace_mate	CatLib.FusionCenter.canonicalFourthDual_trace_mate	Classical.choice, Quot.sound, propext
-Chapter07.lean	814	NormalizedLift	CatLib.NormalizedLift	Classical.choice, Quot.sound, propext
-Chapter07.lean	815	SphericalCover	CatLib.SphericalCover	Classical.choice, Quot.sound, propext
-Chapter07.lean	816	FusionCenter.CanonicalCover.Cover	CatLib.FusionCenter.CanonicalCover.Cover	Classical.choice, Quot.sound, propext
-Chapter07.lean	823	FusionCenter.canonicalFourthDual_lift_balanced	CatLib.FusionCenter.canonicalFourthDual_lift_balanced	Classical.choice, Quot.sound, propext
-Chapter07.lean	824	FusionCenter.canonicalFourthDual_dual	CatLib.FusionCenter.canonicalFourthDual_dual	Classical.choice, Quot.sound, propext
-Chapter07.lean	825	FusionCenter.CanonicalCover.monoidal	CatLib.FusionCenter.CanonicalCover.monoidal	Classical.choice, Quot.sound, propext
-Chapter07.lean	826	FusionCenter.CanonicalCover.rigid	CatLib.FusionCenter.CanonicalCover.rigid	Classical.choice, Quot.sound, propext
-Chapter07.lean	827	FusionCenter.CanonicalCover.pivotal	CatLib.FusionCenter.CanonicalCover.pivotal	Classical.choice, Quot.sound, propext
-Chapter07.lean	828	FusionCenter.CanonicalCover.pivotal_isSpherical	CatLib.FusionCenter.CanonicalCover.pivotal_isSpherical	Classical.choice, Quot.sound, propext
-Chapter07.lean	839	FusionCenter.categoricalDimOfIso_ne_zero	CatLib.FusionCenter.categoricalDimOfIso_ne_zero	Classical.choice, Quot.sound, propext
-Chapter07.lean	840	FusionCenter.squaredNormOfIso_positive	CatLib.FusionCenter.squaredNormOfIso_positive	Classical.choice, Quot.sound, propext
-Chapter07.lean	841	FusionCenter.categoricalDimOfIso_sub_one_totallyNonnegative	CatLib.FusionCenter.categoricalDimOfIso_sub_one_totallyNonnegative	Classical.choice, Quot.sound, propext
-Chapter07.lean	844	FusionCenter.pivotalDimension_isIntegral	CatLib.FusionCenter.pivotalDimension_isIntegral	Classical.choice, Quot.sound, propext
-Chapter07.lean	845	FusionCenter.pivotalTrace_idempotent_isIntegral	CatLib.FusionCenter.pivotalTrace_idempotent_isIntegral	Classical.choice, Quot.sound, propext
-Chapter07.lean	849	IsTotallyPositiveAlgebraic	CatLib.IsTotallyPositiveAlgebraic	Classical.choice, Quot.sound, propext
-Chapter07.lean	855	FusionCenter.simpleDoubleDualIso	CatLib.FusionCenter.simpleDoubleDualIso	Classical.choice, Quot.sound, propext
-Chapter07.lean	856	FusionCenter.squaredNormOfIso_totallyPositive	CatLib.FusionCenter.squaredNormOfIso_totallyPositive	Classical.choice, Quot.sound, propext
-Chapter07.lean	857	FusionCenter.categoricalDimOfIso_sub_one_totallyNonnegative	CatLib.FusionCenter.categoricalDimOfIso_sub_one_totallyNonnegative	Classical.choice, Quot.sound, propext
-Chapter07.lean	863	EquivariantObject.globalFPDim	CatLib.EquivariantObject.globalFPDim	Classical.choice, Quot.sound, propext
-Chapter07.lean	896	DavydovYetter.Multilinear.comparisonIso	CatLib.DavydovYetter.Multilinear.comparisonIso	Classical.choice, Quot.sound, propext
+Chapter07.lean	50	MonoidalLeftAction.actionUnitNatIso	CategoryTheory.MonoidalCategory.MonoidalLeftAction.actionUnitNatIso	Classical.choice, Quot.sound, propext
+Chapter07.lean	54	MonoidalLeftAction	CategoryTheory.MonoidalCategory.MonoidalLeftAction	none
+Chapter07.lean	60	monoidalLeftActionEquiv	CatLib.monoidalLeftActionEquiv	Classical.choice, Quot.sound, propext
+Chapter07.lean	61	monoidalRightActionEquiv	CatLib.monoidalRightActionEquiv	Classical.choice, Quot.sound, propext
+Chapter07.lean	64	IsModuleSubcategory	CatLib.IsModuleSubcategory	none
+Chapter07.lean	72	actionDualAdjunction	CatLib.actionDualAdjunction	Classical.choice, Quot.sound, propext
+Chapter07.lean	73	actionDualAdjunction_naturality	CatLib.actionDualAdjunction_naturality	Classical.choice, Quot.sound, propext
+Chapter07.lean	82	Functor.LeftLinear	CategoryTheory.Functor.LeftLinear	none
+Chapter07.lean	83	ModuleFunctor	CatLib.ModuleFunctor	none
+Chapter07.lean	84	ModuleFunctor.comp	CatLib.ModuleFunctor.comp	Classical.choice, Quot.sound, propext
+Chapter07.lean	85	ModuleFunctor.comp_lineator	CatLib.ModuleFunctor.comp_lineator	Classical.choice, Quot.sound, propext
+Chapter07.lean	89	IsModuleNatTrans	CatLib.IsModuleNatTrans	Classical.choice, Quot.sound, propext
+Chapter07.lean	90	ModuleFunctor.Hom	CatLib.ModuleFunctor.Hom	Classical.choice, Quot.sound, propext
+Chapter07.lean	91	ModuleFunctor.whiskerLeft	CatLib.ModuleFunctor.whiskerLeft	Classical.choice, Quot.sound, propext
+Chapter07.lean	92	ModuleFunctor.whiskerRight	CatLib.ModuleFunctor.whiskerRight	Classical.choice, Quot.sound, propext
+Chapter07.lean	99	Functor.LaxLeftLinear.μₗ_unitality	CategoryTheory.Functor.LaxLeftLinear.μₗ_unitality	none
+Chapter07.lean	105	LinearModuleCategory	CatLib.LinearModuleCategory	Classical.choice, Quot.sound, propext
+Chapter07.lean	110	LeftExactEnd	CatLib.LeftExactEnd	Classical.choice, Quot.sound, propext
+Chapter07.lean	111	LeftExactEnd.forget_preservesFiniteLimits	CatLib.LeftExactEnd.forget_preservesFiniteLimits	Classical.choice, Quot.sound, propext
+Chapter07.lean	112	LeftExactEnd.TensorFunctor	CatLib.LeftExactEnd.TensorFunctor	Classical.choice, Quot.sound, propext
+Chapter07.lean	113	LinearModuleStructure.obj_exact	CatLib.LinearModuleStructure.obj_exact	Classical.choice, Quot.sound, propext
+Chapter07.lean	114	LinearModuleStructure.eval_exact	CatLib.LinearModuleStructure.eval_exact	Classical.choice, Quot.sound, propext
+Chapter07.lean	115	linearModuleCategoryEquiv	CatLib.linearModuleCategoryEquiv	Classical.choice, Quot.sound, propext
+Chapter07.lean	119	AbelianProduct.abelian	CatLib.AbelianProduct.abelian	Classical.choice, Quot.sound, propext
+Chapter07.lean	120	ObjectCompositionSeries.prod	CatLib.ObjectCompositionSeries.prod	Classical.choice, Quot.sound, propext
+Chapter07.lean	121	AbelianProduct.locallyFinite	CatLib.AbelianProduct.locallyFinite	Classical.choice, Quot.sound, propext
+Chapter07.lean	122	ModuleDirectSum.action	CatLib.ModuleDirectSum.action	propext
+Chapter07.lean	123	ModuleDirectSum.actionRight_eq	CatLib.ModuleDirectSum.actionRight_eq	Classical.choice, Quot.sound, propext
+Chapter07.lean	124	ModuleDirectSum.linearModuleCategory	CatLib.ModuleDirectSum.linearModuleCategory	Classical.choice, Quot.sound, propext
+Chapter07.lean	125	ModuleDirectSum.isExactModuleAction	CatLib.ModuleDirectSum.isExactModuleAction	Classical.choice, propext
+Chapter07.lean	132	IsIndecomposableModuleCategory	CatLib.IsIndecomposableModuleCategory	Classical.choice, Quot.sound, propext
+Chapter07.lean	138	selfLeftAction	CategoryTheory.MonoidalCategory.selfLeftAction	Classical.choice, Quot.sound, propext
+Chapter07.lean	168	IsExactModuleAction	CatLib.IsExactModuleAction	none
+Chapter07.lean	176	isExactModuleAction_iff_of_projective_unit	CatLib.isExactModuleAction_iff_of_projective_unit	Quot.sound, propext
+Chapter07.lean	181	projective_tensor_right	CatLib.projective_tensor_right	Classical.choice, Quot.sound, propext
+Chapter07.lean	191	enoughProjectives_of_exactModuleAction	CatLib.enoughProjectives_of_exactModuleAction	Classical.choice, Quot.sound, propext
+Chapter07.lean	196	finiteAbelian_of_exactModuleAction	CatLib.finiteAbelian_of_exactModuleAction	Classical.choice, Quot.sound, propext
+Chapter07.lean	200	projectiveActionSplitMono	CatLib.projectiveActionSplitMono	Classical.choice, Quot.sound, propext
+Chapter07.lean	201	injective_projective_action	CatLib.injective_projective_action	Classical.choice, Quot.sound, propext
+Chapter07.lean	205	exactModule_projective_iff_injective	CatLib.exactModule_projective_iff_injective	Classical.choice, Quot.sound, propext
+Chapter07.lean	212	ActionReachable	CatLib.ActionReachable	Classical.choice, Quot.sound, propext
+Chapter07.lean	213	ObjectCompositionSeries.mem_factors_iff_isSubquotientOf	CatLib.ObjectCompositionSeries.mem_factors_iff_isSubquotientOf	Classical.choice, Quot.sound, propext
+Chapter07.lean	214	IsSubquotientOf.exists_translate_epi	CatLib.IsSubquotientOf.exists_translate_epi	Classical.choice, Quot.sound, propext
+Chapter07.lean	215	ActionReachable.exists_translate_epi	CatLib.ActionReachable.exists_translate_epi	Classical.choice, Quot.sound, propext
+Chapter07.lean	216	ActionReachable.refl	CatLib.ActionReachable.refl	Classical.choice, Quot.sound, propext
+Chapter07.lean	217	ActionReachable.symm	CatLib.ActionReachable.symm	Classical.choice, Quot.sound, propext
+Chapter07.lean	218	ActionReachable.trans	CatLib.ActionReachable.trans	Classical.choice, Quot.sound, propext
+Chapter07.lean	219	actionOrbitSetoid	CatLib.actionOrbitSetoid	Classical.choice, Quot.sound, propext
+Chapter07.lean	225	simpleSupportIn	CatLib.simpleSupportIn	Classical.choice, Quot.sound, propext
+Chapter07.lean	226	IsActionStableSet.simple_presentation	CatLib.IsActionStableSet.simple_presentation	Classical.choice, Quot.sound, propext
+Chapter07.lean	227	HasFiniteLength.separatedPresentation	CatLib.HasFiniteLength.separatedPresentation	Classical.choice, Quot.sound, propext
+Chapter07.lean	228	HasSeparatedPresentation.split	CatLib.HasSeparatedPresentation.split	Classical.choice, Quot.sound, propext
+Chapter07.lean	229	IsActionStableSet.split	CatLib.IsActionStableSet.split	Classical.choice, Quot.sound, propext
+Chapter07.lean	230	ModuleDirectSum.exists_separatedEquivalence	CatLib.ModuleDirectSum.exists_separatedEquivalence	Classical.choice, Quot.sound, propext
+Chapter07.lean	231	actionComponent.linearModuleCategory	CatLib.actionComponent.linearModuleCategory	Classical.choice, Quot.sound, propext
+Chapter07.lean	232	actionComponent.exact	CatLib.actionComponent.exact	Classical.choice, Quot.sound, propext
+Chapter07.lean	233	actionComponent.directSum	CatLib.actionComponent.directSum	Classical.choice, Quot.sound, propext
+Chapter07.lean	238	ActionOrbit	CatLib.ActionOrbit	Classical.choice, Quot.sound, propext
+Chapter07.lean	239	actionComponent	CatLib.actionComponent	Classical.choice, Quot.sound, propext
+Chapter07.lean	240	actionComponent.translate_hom	CatLib.actionComponent.translate_hom	Classical.choice, Quot.sound, propext
+Chapter07.lean	241	actionComponent.indecomposable	CatLib.actionComponent.indecomposable	Classical.choice, Quot.sound, propext
+Chapter07.lean	246	faithful_action_of_epi_unit	CatLib.faithful_action_of_epi_unit	Classical.choice, Quot.sound, propext
+Chapter07.lean	247	additive_moduleFunctor_exact	CatLib.additive_moduleFunctor_exact	Classical.choice, Quot.sound, propext
+Chapter07.lean	260	LinearModuleCategory.grothendieckModule	CatLib.LinearModuleCategory.grothendieckModule	Classical.choice, Quot.sound, propext
+Chapter07.lean	261	LinearModuleCategory.positiveModuleBasis	CatLib.LinearModuleCategory.positiveModuleBasis	Classical.choice, Quot.sound, propext
+Chapter07.lean	262	LinearModuleCategory.positiveModuleBasis_entry_ne_zero_iff	CatLib.LinearModuleCategory.positiveModuleBasis_entry_ne_zero_iff	Classical.choice, Quot.sound, propext
+Chapter07.lean	263	IsIndecomposableModuleCategory.stableSet_eq_univ	CatLib.IsIndecomposableModuleCategory.stableSet_eq_univ	Classical.choice, Quot.sound, propext
+Chapter07.lean	264	IsIndecomposableModuleCategory.reachable	CatLib.IsIndecomposableModuleCategory.reachable	Classical.choice, Quot.sound, propext
+Chapter07.lean	265	IsIndecomposableModuleCategory.irreducible	CatLib.IsIndecomposableModuleCategory.irreducible	Classical.choice, Quot.sound, propext
+Chapter07.lean	271	MonObj	CategoryTheory.MonObj	none
+Chapter07.lean	286	RightModuleObject	CatLib.RightModuleObject	none
+Chapter07.lean	290	ModObj	CategoryTheory.ModObj	none
+Chapter07.lean	291	IsModHom	CategoryTheory.IsModHom	none
+Chapter07.lean	292	RightModules.dualAction	CatLib.RightModules.dualAction	Classical.choice, Quot.sound, propext
+Chapter07.lean	293	RightModules.balanced_evaluation	CatLib.RightModules.balanced_evaluation	Classical.choice, Quot.sound, propext
+Chapter07.lean	297	RightModules.leftModuleAction	CatLib.RightModules.leftModuleAction	Classical.choice, Quot.sound, propext
+Chapter07.lean	298	RightModules.tensorModule_act	CatLib.RightModules.tensorModule_act	Classical.choice, Quot.sound, propext
+Chapter07.lean	307	RightModules.freeAdjunction	CatLib.RightModules.freeAdjunction	Classical.choice, Quot.sound, propext
+Chapter07.lean	308	RightModules.free_obj	CatLib.RightModules.free_obj	Classical.choice, Quot.sound, propext
+Chapter07.lean	309	RightModules.free_action	CatLib.RightModules.free_action	Classical.choice, Quot.sound, propext
+Chapter07.lean	326	relativeTensor	CatLib.relativeTensor	Classical.choice, Quot.sound, propext
+Chapter07.lean	331	RightModules.balanced_iff_rightLinear	CatLib.RightModules.balanced_iff_rightLinear	Classical.choice, Quot.sound, propext
+Chapter07.lean	332	RightModules.relativeTensorHomEquiv	CatLib.RightModules.relativeTensorHomEquiv	Classical.choice, Quot.sound, propext
+Chapter07.lean	333	RightModules.relativeTensorHomLinearEquiv	CatLib.RightModules.relativeTensorHomLinearEquiv	Classical.choice, Quot.sound, propext
+Chapter07.lean	334	RightModules.relativeTensorHomEquiv_naturality	CatLib.RightModules.relativeTensorHomEquiv_naturality	Classical.choice, Quot.sound, propext
+Chapter07.lean	335	RightModules.tensorDualAdjunction	CatLib.RightModules.tensorDualAdjunction	Classical.choice, Quot.sound, propext
+Chapter07.lean	339	Bimod	Bimod	none
+Chapter07.lean	346	IsSeparableAlgebraObject	CatLib.IsSeparableAlgebraObject	none
+Chapter07.lean	351	RightModules.semisimple_of_fusion	CatLib.RightModules.semisimple_of_fusion	Classical.choice, Quot.sound, propext
+Chapter07.lean	361	ModuleInternalHom	CatLib.ModuleInternalHom	Classical.choice, Quot.sound, propext
+Chapter07.lean	362	ModuleInternalHom.eval	CatLib.ModuleInternalHom.eval	Classical.choice, Quot.sound, propext
+Chapter07.lean	363	ModuleInternalHom.exists_rep	CatLib.ModuleInternalHom.exists_rep	Classical.choice, Quot.sound, propext
+Chapter07.lean	368	Functor.RepresentableBy.homEquiv	CategoryTheory.Functor.RepresentableBy.homEquiv	Quot.sound, propext
+Chapter07.lean	369	ModuleInternalHom.homActEquiv	CatLib.ModuleInternalHom.homActEquiv	Classical.choice, Quot.sound, propext
+Chapter07.lean	370	ModuleInternalHom.actTargetIso	CatLib.ModuleInternalHom.actTargetIso	Classical.choice, Quot.sound, propext
+Chapter07.lean	371	ModuleInternalHom.actSourceIso	CatLib.ModuleInternalHom.actSourceIso	Classical.choice, Quot.sound, propext
+Chapter07.lean	376	ModuleInternalHom.moduleFunctor	CatLib.ModuleInternalHom.moduleFunctor	Classical.choice, Quot.sound, propext
+Chapter07.lean	377	ModuleInternalHom.moduleFunctor_obj	CatLib.ModuleInternalHom.moduleFunctor_obj	Classical.choice, Quot.sound, propext
+Chapter07.lean	381	ModuleInternalHom.shortExact_source	CatLib.ModuleInternalHom.shortExact_source	Classical.choice, Quot.sound, propext
+Chapter07.lean	382	ModuleInternalHom.shortExact_target	CatLib.ModuleInternalHom.shortExact_target	Classical.choice, Quot.sound, propext
+Chapter07.lean	388	ModuleInternalHom.exactAction_of_internalHom_exact	CatLib.ModuleInternalHom.exactAction_of_internalHom_exact	Classical.choice, Quot.sound, propext
+Chapter07.lean	389	exactAction_of_moduleFunctors_exact	CatLib.exactAction_of_moduleFunctors_exact	Classical.choice, Quot.sound, propext
+Chapter07.lean	390	TensorCategory.exactAction_of_moduleFunctors_exact	CatLib.TensorCategory.exactAction_of_moduleFunctors_exact	Classical.choice, Quot.sound, propext
+Chapter07.lean	397	moduleFunctor_shortExact_of_disjoint_support	CatLib.moduleFunctor_shortExact_of_disjoint_support	Classical.choice, Quot.sound, propext
+Chapter07.lean	421	ModuleInternalHom.epi_eval_of_generator	CatLib.ModuleInternalHom.epi_eval_of_generator	Classical.choice, Quot.sound, propext
+Chapter07.lean	422	ModuleInternalHom.reconstructionOfGenerator	CatLib.ModuleInternalHom.reconstructionOfGenerator	Classical.choice, Quot.sound, propext
+Chapter07.lean	430	ModuleInternalHom.preservesFiniteColimits_of_projective	CatLib.ModuleInternalHom.preservesFiniteColimits_of_projective	Classical.choice, Quot.sound, propext
+Chapter07.lean	431	ModuleInternalHom.preservesFiniteColimits_of_exactAction	CatLib.ModuleInternalHom.preservesFiniteColimits_of_exactAction	Classical.choice, Quot.sound, propext
+Chapter07.lean	432	ModuleInternalHom.exists_moduleEquivalence_of_finite	CatLib.ModuleInternalHom.exists_moduleEquivalence_of_finite	Classical.choice, Quot.sound, propext
+Chapter07.lean	433	PositiveModuleBasis.Generates	CatLib.PositiveModuleBasis.Generates	Classical.choice, Quot.sound, propext
+Chapter07.lean	434	LinearModuleCategory.generates_iff_simple_factors	CatLib.LinearModuleCategory.generates_iff_simple_factors	Classical.choice, Quot.sound, propext
+Chapter07.lean	435	ModuleInternalHom.generator_iff_positive	CatLib.ModuleInternalHom.generator_iff_positive	Classical.choice, Quot.sound, propext
+Chapter07.lean	436	ModuleInternalHom.exists_moduleEquivalence_of_positive_generator	CatLib.ModuleInternalHom.exists_moduleEquivalence_of_positive_generator	Classical.choice, Quot.sound, propext
+Chapter07.lean	456	tensorByBimodule.bimoduleEquivalence	CatLib.tensorByBimodule.bimoduleEquivalence	Classical.choice, Quot.sound, propext
+Chapter07.lean	457	tensorByBimodule.functorCategoryAbelian	CatLib.tensorByBimodule.functorCategoryAbelian	Classical.choice, Quot.sound, propext
+Chapter07.lean	463	additive_moduleFunctor_exact	CatLib.additive_moduleFunctor_exact	Classical.choice, Quot.sound, propext
+Chapter07.lean	467	moduleFunctor_hasAdjoints	CatLib.moduleFunctor_hasAdjoints	Classical.choice, Quot.sound, propext
+Chapter07.lean	472	moduleFunctor_preservesProjectives	CatLib.moduleFunctor_preservesProjectives	Classical.choice, Quot.sound, propext
+Chapter07.lean	478	DualModuleCategory.finiteMultitensor	CatLib.DualModuleCategory.finiteMultitensor	Classical.choice, Quot.sound, propext
+Chapter07.lean	479	LeftActionModules.finiteAbelianBimodules	CatLib.LeftActionModules.finiteAbelianBimodules	Classical.choice, Quot.sound, propext
+Chapter07.lean	487	DualModuleCategory	CatLib.DualModuleCategory	Classical.choice, Quot.sound, propext
+Chapter07.lean	488	RightExactModuleFunctor	CatLib.RightExactModuleFunctor	Classical.choice, Quot.sound, propext
+Chapter07.lean	497	Bimod.tensorBimod	Bimod.tensorBimod	Classical.choice, Quot.sound, propext
+Chapter07.lean	502	DualModuleCategory.finiteTensor	CatLib.DualModuleCategory.finiteTensor	Classical.choice, Quot.sound, propext
+Chapter07.lean	511	IsFaithfulModuleCategory	CatLib.IsFaithfulModuleCategory	Classical.choice, Quot.sound, propext
+Chapter07.lean	519	DualModuleCategory.doubleDualIsEquivalence	CatLib.DualModuleCategory.doubleDualIsEquivalence	Classical.choice, Quot.sound, propext
+Chapter07.lean	520	DualModuleCategory.regularDoubleDualIsEquivalence	CatLib.DualModuleCategory.regularDoubleDualIsEquivalence	Classical.choice, Quot.sound, propext
+Chapter07.lean	540	MoritaDualEquivalence	CatLib.MoritaDualEquivalence	Classical.choice, Quot.sound, propext
+Chapter07.lean	541	AreCategoricallyMoritaEquivalent	CatLib.AreCategoricallyMoritaEquivalent	Classical.choice, Quot.sound, propext
+Chapter07.lean	547	areCategoricallyMoritaEquivalent_refl	CatLib.areCategoricallyMoritaEquivalent_refl	Classical.choice, Quot.sound, propext
+Chapter07.lean	548	AreCategoricallyMoritaEquivalent.symm	CatLib.AreCategoricallyMoritaEquivalent.symm	Classical.choice, Quot.sound, propext
+Chapter07.lean	549	AreCategoricallyMoritaEquivalent.trans	CatLib.AreCategoricallyMoritaEquivalent.trans	Classical.choice, Quot.sound, propext
+Chapter07.lean	581	Center	CategoryTheory.Center	none
+Chapter07.lean	582	HalfBraiding	CategoryTheory.HalfBraiding	none
+Chapter07.lean	583	Center.Hom	CategoryTheory.Center.Hom	none
+Chapter07.lean	586	Center.braiding	CategoryTheory.Center.braiding	Classical.choice, Quot.sound, propext
+Chapter07.lean	589	Center.forget	CategoryTheory.Center.forget	Quot.sound, propext
+Chapter07.lean	596	fusionCategory_center	CatLib.fusionCategory_center	Classical.choice, Quot.sound, propext
+Chapter07.lean	597	FiniteSemisimpleBimoduleCategory.centralEndofunctor_isEquivalence	CatLib.FiniteSemisimpleBimoduleCategory.centralEndofunctor_isEquivalence	Classical.choice, Quot.sound, propext
+Chapter07.lean	605	FusionCenter.centralInductionCounitSplitEpi	CatLib.FusionCenter.centralInductionCounitSplitEpi	Classical.choice, Quot.sound, propext
+Chapter07.lean	645	DualModuleCategory.centerActionIsEquivalenceOfDoubleDual	CatLib.DualModuleCategory.centerActionIsEquivalenceOfDoubleDual	Classical.choice, Quot.sound, propext
+Chapter07.lean	646	FiniteSemisimpleBimoduleCategory.centralEndofunctor_isEquivalence	CatLib.FiniteSemisimpleBimoduleCategory.centralEndofunctor_isEquivalence	Classical.choice, Quot.sound, propext
+Chapter07.lean	652	DualModuleCategory.centerEquivalence	CatLib.DualModuleCategory.centerEquivalence	Classical.choice, Quot.sound, propext
+Chapter07.lean	653	AreCategoricallyMoritaEquivalent.equivalentCenters	CatLib.AreCategoricallyMoritaEquivalent.equivalentCenters	Classical.choice, Quot.sound, propext
+Chapter07.lean	664	FusionCenter.canonicalAlgebra_dimension	CatLib.FusionCenter.canonicalAlgebra_dimension	Classical.choice, Quot.sound, propext
+Chapter07.lean	669	FusionCenter.globalFPDim_center	CatLib.FusionCenter.globalFPDim_center	Classical.choice, Quot.sound, propext
+Chapter07.lean	674	AreCategoricallyMoritaEquivalent.globalFPDim	CatLib.AreCategoricallyMoritaEquivalent.globalFPDim	Classical.choice, Quot.sound, propext
+Chapter07.lean	698	categoricalLagrange	CatLib.categoricalLagrange	Classical.choice, Quot.sound, propext
+Chapter07.lean	699	ClosedSimpleClasses.fpIndex_isIntegral	CatLib.ClosedSimpleClasses.fpIndex_isIntegral	Classical.choice, Quot.sound, propext
+Chapter07.lean	756	FusionCenter.canonicalFourthDual	CatLib.FusionCenter.canonicalFourthDual	Classical.choice, Quot.sound, propext
+Chapter07.lean	757	FusionCenter.canonicalFourthDual_tensor	CatLib.FusionCenter.canonicalFourthDual_tensor	Classical.choice, Quot.sound, propext
+Chapter07.lean	758	FusionCenter.canonicalFourthDual_unit	CatLib.FusionCenter.canonicalFourthDual_unit	Classical.choice, Quot.sound, propext
+Chapter07.lean	764	FusionCenter.canonicalFourthDual	CatLib.FusionCenter.canonicalFourthDual	Classical.choice, Quot.sound, propext
+Chapter07.lean	765	FusionCenter.canonicalFourthDual_tensor	CatLib.FusionCenter.canonicalFourthDual_tensor	Classical.choice, Quot.sound, propext
+Chapter07.lean	766	FusionCenter.canonicalFourthDual_unit	CatLib.FusionCenter.canonicalFourthDual_unit	Classical.choice, Quot.sound, propext
+Chapter07.lean	772	FusionCenter.canonicalFourthDual	CatLib.FusionCenter.canonicalFourthDual	Classical.choice, Quot.sound, propext
+Chapter07.lean	773	FusionCenter.canonicalFourthDual_tensor	CatLib.FusionCenter.canonicalFourthDual_tensor	Classical.choice, Quot.sound, propext
+Chapter07.lean	774	FusionCenter.canonicalFourthDual_unit	CatLib.FusionCenter.canonicalFourthDual_unit	Classical.choice, Quot.sound, propext
+Chapter07.lean	775	FusionCenter.canonicalFourthDual_eq_square	CatLib.FusionCenter.canonicalFourthDual_eq_square	Classical.choice, Quot.sound, propext
+Chapter07.lean	791	IsFrobeniusAlgebraObject	CatLib.IsFrobeniusAlgebraObject	none
+Chapter07.lean	809	squaredNormOfIso	CatLib.squaredNormOfIso	Classical.choice, Quot.sound, propext
+Chapter07.lean	810	FusionCenter.squaredNormOfIso_independent	CatLib.FusionCenter.squaredNormOfIso_independent	Classical.choice, Quot.sound, propext
+Chapter07.lean	815	categoricalDimOfIso	CatLib.categoricalDimOfIso	Classical.choice, Quot.sound, propext
+Chapter07.lean	833	FusionCenter.canonicalFourthDual_trace_product	CatLib.FusionCenter.canonicalFourthDual_trace_product	Classical.choice, Quot.sound, propext
+Chapter07.lean	834	FusionCenter.canonicalFourthDual_app_iff	CatLib.FusionCenter.canonicalFourthDual_app_iff	Classical.choice, Quot.sound, propext
+Chapter07.lean	839	FusionCenter.canonicalFourthDual_trace	CatLib.FusionCenter.canonicalFourthDual_trace	Classical.choice, Quot.sound, propext
+Chapter07.lean	840	FusionCenter.canonicalFourthDual_trace_mate	CatLib.FusionCenter.canonicalFourthDual_trace_mate	Classical.choice, Quot.sound, propext
+Chapter07.lean	846	NormalizedLift	CatLib.NormalizedLift	Classical.choice, Quot.sound, propext
+Chapter07.lean	847	SphericalCover	CatLib.SphericalCover	Classical.choice, Quot.sound, propext
+Chapter07.lean	848	FusionCenter.CanonicalCover.Cover	CatLib.FusionCenter.CanonicalCover.Cover	Classical.choice, Quot.sound, propext
+Chapter07.lean	855	FusionCenter.canonicalFourthDual_lift_balanced	CatLib.FusionCenter.canonicalFourthDual_lift_balanced	Classical.choice, Quot.sound, propext
+Chapter07.lean	856	FusionCenter.canonicalFourthDual_dual	CatLib.FusionCenter.canonicalFourthDual_dual	Classical.choice, Quot.sound, propext
+Chapter07.lean	857	FusionCenter.CanonicalCover.monoidal	CatLib.FusionCenter.CanonicalCover.monoidal	Classical.choice, Quot.sound, propext
+Chapter07.lean	858	FusionCenter.CanonicalCover.rigid	CatLib.FusionCenter.CanonicalCover.rigid	Classical.choice, Quot.sound, propext
+Chapter07.lean	859	FusionCenter.CanonicalCover.pivotal	CatLib.FusionCenter.CanonicalCover.pivotal	Classical.choice, Quot.sound, propext
+Chapter07.lean	860	FusionCenter.CanonicalCover.pivotal_isSpherical	CatLib.FusionCenter.CanonicalCover.pivotal_isSpherical	Classical.choice, Quot.sound, propext
+Chapter07.lean	871	FusionCenter.categoricalDimOfIso_ne_zero	CatLib.FusionCenter.categoricalDimOfIso_ne_zero	Classical.choice, Quot.sound, propext
+Chapter07.lean	872	FusionCenter.squaredNormOfIso_positive	CatLib.FusionCenter.squaredNormOfIso_positive	Classical.choice, Quot.sound, propext
+Chapter07.lean	873	FusionCenter.categoricalDimOfIso_sub_one_totallyNonnegative	CatLib.FusionCenter.categoricalDimOfIso_sub_one_totallyNonnegative	Classical.choice, Quot.sound, propext
+Chapter07.lean	876	FusionCenter.pivotalDimension_isIntegral	CatLib.FusionCenter.pivotalDimension_isIntegral	Classical.choice, Quot.sound, propext
+Chapter07.lean	877	FusionCenter.pivotalTrace_idempotent_isIntegral	CatLib.FusionCenter.pivotalTrace_idempotent_isIntegral	Classical.choice, Quot.sound, propext
+Chapter07.lean	881	IsTotallyPositiveAlgebraic	CatLib.IsTotallyPositiveAlgebraic	Classical.choice, Quot.sound, propext
+Chapter07.lean	887	FusionCenter.simpleDoubleDualIso	CatLib.FusionCenter.simpleDoubleDualIso	Classical.choice, Quot.sound, propext
+Chapter07.lean	888	FusionCenter.squaredNormOfIso_totallyPositive	CatLib.FusionCenter.squaredNormOfIso_totallyPositive	Classical.choice, Quot.sound, propext
+Chapter07.lean	889	FusionCenter.categoricalDimOfIso_sub_one_totallyNonnegative	CatLib.FusionCenter.categoricalDimOfIso_sub_one_totallyNonnegative	Classical.choice, Quot.sound, propext
+Chapter07.lean	895	EquivariantObject.globalFPDim	CatLib.EquivariantObject.globalFPDim	Classical.choice, Quot.sound, propext
+Chapter07.lean	928	DavydovYetter.Multilinear.comparisonIso	CatLib.DavydovYetter.Multilinear.comparisonIso	Classical.choice, Quot.sound, propext
 Chapter08.lean	60	BraidedCategory.braiding	CategoryTheory.BraidedCategory.braiding	none
 Chapter08.lean	61	BraidedCategory.hexagon_forward	CategoryTheory.BraidedCategory.hexagon_forward	none
 Chapter08.lean	62	BraidedCategory.hexagon_reverse	CategoryTheory.BraidedCategory.hexagon_reverse	none

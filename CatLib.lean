@@ -60,6 +60,9 @@ public import CatLib.CategoryTheory.Monoidal.ActionEquiv
 public import CatLib.TensorCategory.Module.LinearActionEquiv
 public import CatLib.TensorCategory.Module.DirectSum
 public import CatLib.TensorCategory.Module.Reachability
+public import CatLib.TensorCategory.Module.Irreducible
+public import CatLib.TensorCategory.Module.RelativeTensorNaturality
+public import CatLib.TensorCategory.Module.GrothendieckGenerator
 public import CatLib.CategoryTheory.Monoidal.Duality.DualBraiding
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification
