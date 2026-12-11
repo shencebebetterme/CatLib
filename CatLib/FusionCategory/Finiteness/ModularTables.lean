@@ -1,0 +1,69 @@
+module
+
+public import CatLib.FusionCategory.Finiteness.ModularEquivalence
+public import CatLib.FusionCategory.Finiteness.Categorifications
+public import CatLib.FusionCategory.Grothendieck.TableRingEquiv
+
+/-! # Finite fusion rules and finite ribbon equivalence classes
+
+Group a family by its numbered multiplication tables. On each fiber
+use categorification finiteness for the common integral based ring.
+Then pull back all the braidings and twists to the tensor representatives.
+
+See Bruillard, Ng, Rowell and Wang, *Rank-finiteness for modular categories*,
+§3.2, Theorem 3.11, and Etingof, Nikshych and Ostrik, *On fusion categories*, Theorem 2.30.
+-/
+
+@[expose] public section
+noncomputable section
+namespace CatLib
+open CategoryTheory
+universe u w
+
+variable (k : Type) [Field k] [IsAlgClosed k] [CharZero k] {n : ℕ} {I : Type w}
+    {C : I → Type u} [∀ i, Category.{0} (C i)] [∀ i, FusionCategory k (C i)]
+    (e : ∀ i, Fin n ≃ SimpleClass (C i))
+
+/-- Equal numbered tables identify both categories as categorifications
+of the same based ring. Use a finite cover on each fiber and take the union. -/
+theorem finite_tensor_family_of_finite_tables
+    (h : (Set.range fun i => categoryTable k (e i)).Finite) :
+    ∃ T : Finset I, ∀ i, ∃ j ∈ T, ∃ E : C j ≌ C i,
+      E.functor.Linear k ∧ Nonempty E.functor.Monoidal := by
+  classical
+  let ft (i : I) := Fintype.ofEquiv (Fin n) (e i)
+  refine finite_representatives_of_finite_range (fun i => categoryTable k (e i)) h
+    (fun j i => ∃ E : C j ≌ C i, E.functor.Linear k ∧ Nonempty E.functor.Monoidal) ?_
+  rintro _ ⟨s,rfl⟩
+  let J := {i : I // categoryTable k (e i) = categoryTable k (e s)}
+  let ht := categoryTable_laws k (e s)
+  have cat (j : J) : Nonempty (Categorification ht.basedRingData k (C j)) := by
+    apply (categorification_iff_isomorphic k (e j) ht).mpr
+    rw [j.property]
+    exact ⟨Equiv.refl _,fun _ _ _ => rfl⟩
+  let Q : ∀ j : J, Categorification ht.basedRingData k (C j) := fun j => (cat j).some
+  obtain ⟨T,cover⟩ := Categorification.finite_family (X := fun j : J => C j) Q
+  refine ⟨T,fun i => ?_⟩
+  obtain ⟨j,hj,E,lin,mon,_⟩ := cover i
+  exact ⟨j,hj,E,lin,mon⟩
+
+variable [∀ i, BraidedCategory (C i)] (r : ∀ i, RibbonStructure (C i))
+
+/-- A finite set of numbered fusion tables gives a finite set of actual
+ribbon representatives, with no positivity assumption on the twist. -/
+theorem finite_ribbon_family_of_finite_tables
+    (h : (Set.range fun i => categoryTable k (e i)).Finite) :
+    ∃ T : Finset I, ∀ i, ∃ j ∈ T, RibbonStructure.EquivalentOver k (r j) (r i) := by
+  obtain ⟨S,cover⟩ := finite_tensor_family_of_finite_tables k e h
+  exact RibbonStructure.finite_family_of_tensor_representatives k r S cover
+
+/-- At fixed rank, finiteness up to linear braided equivalence preserving
+the twist is equivalent to finiteness of the numbered fusion tables. -/
+theorem finite_ribbon_quotient_iff_finite_tables :
+    Finite (Quotient (RibbonStructure.familySetoid k r)) ↔
+      (Set.range fun i => categoryTable k (e i)).Finite := by
+  refine ⟨RibbonStructure.finite_tables_of_finite_quotient k r e,fun h => ?_⟩
+  obtain ⟨T,cover⟩ := finite_ribbon_family_of_finite_tables k e r h
+  exact RibbonStructure.finite_quotient_of_representatives k r T cover
+
+end CatLib

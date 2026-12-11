@@ -1,5 +1,6 @@
 module
 
+public import CatLib.Classification.FiniteRepresentatives
 public import CatLib.FusionCategory.Finiteness.PointedRank
 public import CatLib.FusionCategory.Grothendieck.EquivalentTables
 public import CatLib.TensorCategory.BraidedAutoequivalence
@@ -13,7 +14,7 @@ field. Selecting one original member for each choice keeps all extra
 properties of the input family, in particular modularity.
 
 See Bruillard, Ng, Rowell and Wang, *Rank-finiteness for modular
-categories*, §4, and Etingof, Nikshych and Ostrik, *On fusion categories*.
+categories*, §3.2, Theorem 3.11, and Etingof, Nikshych and Ostrik, *On fusion categories*.
 -/
 
 @[expose] public section
@@ -90,27 +91,17 @@ theorem finite_family_of_tensor_representatives [IsAlgClosed k] (T : Finset I)
         linear := lin
         additive := Functor.additive_of_preserves_binary_products F.functor }
     exact ⟨⟨⟨j,hj⟩,b⟩,G,tw⟩
-  let pick : {a : A // ∃ i, R a i} → I := fun a => a.property.choose
-  have hf := Set.finite_range pick
-  refine ⟨hf.toFinset,fun i => ?_⟩
-  obtain ⟨a,ha⟩ := hall i
-  let x : {a : A // ∃ i, R a i} := ⟨a,i,ha⟩
-  refine ⟨pick x,hf.mem_toFinset.mpr ⟨x,rfl⟩,?_⟩
+  refine finite_representatives_of_finite_cover R _ hall ?_
+  intro a j i h g
   let := a.2.1
-  have h : EquivalentOver k a.2.2 (r (pick x)) := x.property.choose_spec
-  exact h.symm.trans ha
+  exact EquivalentOver.trans (EquivalentOver.symm h) g
 
 /-- A finite list of ribbon representatives gives finiteness of the
 quotient of the original index type by ribbon equivalence. -/
 theorem finite_quotient_of_representatives (T : Finset I)
     (h : ∀ i, ∃ j ∈ T, EquivalentOver k (r j) (r i)) :
-    Finite (Quotient (familySetoid k r)) := by
-  apply Finite.of_surjective (fun i : T => Quotient.mk (familySetoid k r) i.val)
-  intro q
-  obtain ⟨i,rfl⟩ := Quotient.exists_rep q
-  obtain ⟨j,hj,e⟩ := h i
-  exact ⟨⟨j,hj⟩,Quotient.sound e⟩
-
+    Finite (Quotient (familySetoid k r)) :=
+  CatLib.finite_quotient_of_representatives (familySetoid k r) T h
 
 /-- Conversely, finitely many ribbon classes give finitely many numbered
 fusion tables. For each class the only freedom is permuting the `n` labels. -/
