@@ -1,3 +1,4 @@
+import CatLib.FusionCategory.Deformation.FunctorFormal
 import CatLib.FusionCategory.Deformation.FunctorInfinitesimal
 
 /-! # Deformations with arbitrary source and linear target -/
@@ -38,3 +39,26 @@ example [Subsingleton (H2 F k)] (x : TensorDeformation F) :
 #print axioms intertwines_iff
 #print axioms classEquiv
 #print axioms rigidity_of_subsingleton_H2
+
+section FormalLifts
+
+example {X Y : FormalSeries D} (f : X ⟶ Y) :
+    IsIso f ↔ IsIso (FormalSeries.coeff f 0) := FormalSeries.isIso_iff_coeff_zero f
+
+example (x : FormalDeformation F) (a : ℕ → (F ⟶ F)) (ha : a 0 = 𝟙 F)
+    {n : ℕ} (hp : 0 < n) (hn : x.SolvesMod a n) :
+    x.obstructionClass k a ha hn = 0 ↔
+      ∃ b, (∀ i < n, b i = a i) ∧ x.SolvesMod b (n+1) :=
+  x.obstructionClass_eq_zero_iff k a ha hp hn
+
+example [Subsingleton (H2 F k)] (x : FormalDeformation F) :
+    ∃ e : formalLift F ≅ formalLift F, (∀ X, FormalSeries.coeff (e.hom.app X) 0 = 𝟙 (F.obj X)) ∧
+      x.Trivializes e := x.rigidity_of_subsingleton_H2 k
+
+#print axioms FormalSeries.isIso_iff_coeff_zero
+#print axioms tensorDefect_identity
+#print axioms FormalDeformation.obstruction_closed
+#print axioms FormalDeformation.obstructionClass_eq_zero_iff
+#print axioms FormalDeformation.rigidity_of_subsingleton_H2
+
+end FormalLifts
