@@ -298,7 +298,7 @@ omit fc in
 /-- For a projective object, the dimensions of maps to simples count
 the indecomposable summands. Applying the dimension character to the
 Cartan map gives the weighted sum of their dimensions. -/
-private theorem projective_dimension (Q : SimpleProjectiveCovers D) (T : D) [Projective T] :
+theorem projective_dimension (Q : SimpleProjectiveCovers D) (T : D) [Projective T] :
     (∑ j : J, (Module.finrank k (T ⟶ j.rep) : ℝ) * dD (of (Q.obj j))) = dD (of T) := by
   have cover (j : J) :
       SimpleProjectiveCovers.cartanMap k (Finsupp.single (Q.coverClass k j) (1 : ℤ)) =

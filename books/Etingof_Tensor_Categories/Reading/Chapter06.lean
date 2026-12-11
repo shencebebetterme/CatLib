@@ -1,5 +1,8 @@
 module
 
+public import CatLib.TensorCategory.ProjectiveSocle
+public import CatLib.HopfAlgebra.QuasiRep.GlobalDimension
+
 public import CatLib.TensorCategory.CartanDegenerate
 public import CatLib.TensorCategory.DominantEquivalence
 public import CatLib.TensorCategory.ImageDimension
@@ -73,7 +76,11 @@ open CategoryTheory MonoidalCategory
 #check projectiveDimension_top_of_not_projective
 #check semisimple_or_infinite_projective_dimension
 
--- Remark 6.1.5 · p. 120. Statement only. An indecomposable projective has simple socle.
+-- Remark 6.1.5 · p. 120. By 6.1.3 an indecomposable projective is injective. Its
+-- unique simple subobject is its socle.
+#check HasFiniteLength.simple_socle_of_injective
+#check simple_socle_of_projective
+#check existsUnique_simple_subobject_of_projective
 
 -- Definition 6.1.6 · p. 120. In the basis of projective covers the regular object's
 -- coefficient at i is FPdim(Xᵢ), even when the cover has several composition factors.
@@ -89,9 +96,10 @@ open CategoryTheory MonoidalCategory
 -- The formula reduces to the sum of squared simple FP dimensions.
 #check finiteTensorGlobalFPDim_eq_fusionGlobalFPDim
 
--- Example 6.1.9 · p. 120. For finite-dimensional quasi-Hopf H, FPdim(Rep(H)) equals the dimension
--- of H over k. The case H = k is the category of finite-dimensional spaces, with one simple class
--- and global FP dimension one. Statement only for general H.
+-- Example 6.1.9 · p. 120. For a finite-dimensional quasi-Hopf algebra H the regular
+-- object represents the forgetful functor. Hence FPdim(Rep(H)) = dimₖ(H).
+#check QuasiFiberStructure.globalFPDim_eq_finrank_end
+#check QuasiAntipode.globalFPDim_eq_finrank
 #check FiniteVectorSpaces.fusionGlobalFPDim_eq_one
 
 -- Proposition 6.1.11 · p. 120. Both actions of z ∈ Gr(C) on the regular object R act by FPdim(z);

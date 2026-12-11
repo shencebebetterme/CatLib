@@ -46,48 +46,6 @@ theorem restrict_associator (t : X.V ⊗[k] Y.V ⊗[k] Z.V) :
   rw [TensorProduct.map_map, ← TensorProduct.map_comp]
   rfl
 
-private theorem first_two (t : X.V ⊗[k] Y.V ⊗[k] Z.V) :
-    α₀ ((X.tensorAction Y J).rTensor Z.V t) = act (firstTwo J) (α₀ t) := by
-  suffices h : (α₀).toLinearMap ∘ₗ (X.tensorAction Y J).rTensor Z.V =
-      act (firstTwo J) ∘ₗ (α₀).toLinearMap from LinearMap.congr_fun h t
-  refine TensorProduct.ext_threefold fun x y z => ?_
-  change α₀ (X.tensorAction Y J (x ⊗ₜ[k] y) ⊗ₜ[k] z) =
-    act (firstTwo J) (x ⊗ₜ[k] (y ⊗ₜ[k] z))
-  rw [tensorAction_apply_tmul, tripleAction_apply]
-  generalize J = p
-  induction p using TensorProduct.inductionOn with
-  | tmul a b => simp [firstTwo]
-  | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, ha, hb]
-
-private theorem delta_first (t : X.V ⊗[k] Y.V ⊗[k] Z.V) :
-    α₀ ((R.tensor X Y).tensorAction Z J t) = act (TensorLeg.deltaFirst R.delta J) (α₀ t) := by
-  suffices h : (α₀).toLinearMap ∘ₗ (R.tensor X Y).tensorAction Z J =
-      act (TensorLeg.deltaFirst R.delta J) ∘ₗ (α₀).toLinearMap from LinearMap.congr_fun h t
-  refine TensorProduct.ext_threefold fun x y z => ?_
-  have h := (R.tensor X Y).tensorAction_apply_tmul Z J (x ⊗ₜ[k] y) z
-  rw [eval_tensor, ← LinearMap.map_rTensor] at h
-  refine (congrArg (α₀) h).trans ?_
-  exact (TensorProduct.map_map_assoc (X.eval x) (Y.eval y) (Z.eval z) _).symm.trans
-    (tripleAction_apply X Y Z _ x y z).symm
-
-private theorem last_two (t : X.V ⊗[k] (Y.V ⊗[k] Z.V)) :
-    (Y.tensorAction Z J).lTensor X.V t = act (lastTwo J) t := by
-  induction t using TensorProduct.inductionOn with
-  | tmul x a =>
-    change x ⊗ₜ[k] Y.tensorAction Z J a = X.ρ 1 x ⊗ₜ[k] Y.tensorAction Z J a
-    rw [map_one]
-    rfl
-  | add a b ha hb => simp only [map_add, ha, hb]
-
-private theorem delta_last (t : X.V ⊗[k] (Y.V ⊗[k] Z.V)) :
-    X.tensorAction (R.tensor Y Z) J t = act (deltaLast R.delta J) t := by
-  suffices h : X.tensorAction (R.tensor Y Z) J =
-      act (deltaLast R.delta J) from LinearMap.congr_fun h t
-  refine TensorProduct.ext_threefold' fun x y z => ?_
-  have h := X.tensorAction_apply_tmul (R.tensor Y Z) J x (y ⊗ₜ[k] z)
-  rw [eval_tensor, ← LinearMap.map_lTensor] at h
-  exact h.trans (tripleAction_apply X Y Z _ x y z).symm
-
 /-- The equation defining the twisted associator, with no inverses left on the outside. -/
 theorem associator_twist_eq :
     R.associator.val * TensorLeg.deltaFirst R.delta J * firstTwo J =
@@ -107,7 +65,8 @@ theorem tensorator_associativity (t : X.V ⊗[k] Y.V ⊗[k] Z.V) :
       ((Y.tensorAction Z J).lTensor X.V
         (Q.associatorEquiv ((F).obj X) ((F).obj Y) ((F).obj Z) t)) := by
   change act R.associator.val (α₀ _) = _
-  rw [delta_first, first_two, delta_last, last_two, restrict_associator]
+  rw [tensorAction_deltaFirst, tensorAction_firstTwo, tensorAction_deltaLast,
+    tensorAction_lastTwo, restrict_associator]
   have h := congrArg (fun p => act p (α₀ t)) E.associator_twist_eq
   simp only [map_mul, Module.End.mul_apply] at h
   exact h

@@ -20,6 +20,7 @@ public import CatLib.TensorCategory.Reconstruction.Quasi.Classification
 public import CatLib.TensorCategory.Reconstruction.Quasi.HopfClassification
 public import CatLib.HopfAlgebra.QuasiRep.FiniteAntipode
 public import CatLib.HopfAlgebra.QuasiRep.FPDim
+public import CatLib.HopfAlgebra.FiniteModuleRep.TwistClassification
 
 public import CatLib.HopfAlgebra.Quantum.TwistedDoubleAntipode
 
@@ -634,8 +635,20 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- Remark 5.14.3 · p. 115. Twisting preserves the tensor category of modules. The twisted antipode is
 -- conjugated by the invertible element obtained by contracting J against S.
 
--- Proposition 5.14.4 · p. 115. Statement only. Gauge-equivalence classes of twists of a finite-dimensional
--- Hopf algebra correspond to isomorphism classes of fiber functors on its finite representation category.
+-- Proposition 5.14.4 · p. 115. On the fixed category Rep(H), twists modulo gauge
+-- correspond to fiber functors up to monoidal natural isomorphism. Use 5.12.8 to fix
+-- the underlying functor. The tensor equation for the action of v is Δ(v)J = K(v ⊗ v).
+#check BialgebraTwist
+#check BialgebraTwist.gaugeBy_iff
+#check BialgebraTwist.GaugeBy.counit_eq_one
+#check FiniteModuleRep.twistMonoidal
+#check FiniteModuleRep.exists_forget_monoidal
+#check FiniteModuleRep.exists_twist
+#check BialgebraTwist.actionAut
+#check BialgebraTwist.fiber_iso_iff
+#check BialgebraTwist.exists_fiber
+#check BialgebraTwist.classification
+#check BialgebraTwist.classification_mk
 
 -- Remark 5.14.5 · p. 115. Fiber functors on Vec_G are classified up to isomorphism by H²(G,kˣ); the
 -- reconstructed Hopf algebra is always the same function algebra. A nontrivial associator class obstructs

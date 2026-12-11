@@ -1,6 +1,7 @@
 module
 
 public import CatLib.HopfAlgebra.QuasiGauge
+public import CatLib.HopfAlgebra.QuasiRep.GaugeAction
 public import CatLib.HopfAlgebra.QuasiRep.Monoidal
 public import CatLib.HopfAlgebra.FiniteModuleRep.Restriction
 
@@ -62,11 +63,7 @@ theorem tensorator_comm (a : A) (t : X.V ⊗[k] Y.V) :
 
 /-- The invertible action of the gauge tensor. -/
 def tensoratorEquiv : (X.V ⊗[k] Y.V) ≃ₗ[k] (X.V ⊗[k] Y.V) :=
-  LinearEquiv.ofLinearMap (X.tensorAction Y J) (X.tensorAction Y E.twist.J.inv)
-    (show X.tensorAction Y J * X.tensorAction Y E.twist.J.inv = 1 by
-      rw [← map_mul, Units.val_inv, map_one])
-    (show X.tensorAction Y E.twist.J.inv * X.tensorAction Y J = 1 by
-      rw [← map_mul, Units.inv_val, map_one])
+  tensorActionEquiv E.twist.J X Y
 
 /-- The tensor comparison, with the convention for J of EGNO Definition 5.12.6. -/
 def restrictTensorIso :
@@ -82,29 +79,16 @@ variable {X Y} {X' Y' : FiniteModuleRep k B}
 theorem restrictTensorIso_naturality (f : X ⟶ X') (g : Y ⟶ Y') :
     Q.tensorMap ((F).map f) ((F).map g) ≫ (E.restrictTensorIso X' Y').hom =
       (E.restrictTensorIso X Y).hom ≫ (F).map (R.tensorMap f g) := by
-  refine hom_ext (ModuleCat.hom_ext (TensorProduct.ext' fun (x : X.V) (y : Y.V) => ?_))
-  change X'.tensorAction Y' J (f.hom.hom x ⊗ₜ[k] g.hom.hom y) =
-    TensorProduct.map f.hom.hom g.hom.hom (X.tensorAction Y J (x ⊗ₜ[k] y))
-  rw [tensorAction_apply_tmul, tensorAction_apply_tmul, TensorProduct.map_map, eval_map, eval_map]
+  exact hom_ext (ModuleCat.hom_ext (tensorAction_naturality J f g))
 
 variable (X)
 
 /-- Normalization makes J act trivially with the unit on the left. -/
-theorem tensorator_unit_left : R.unit.tensorAction X J = 1 := by
-  refine TensorProduct.ext' fun (r : k) (x : X.V) => ?_
-  have h : R.counit.toLinearMap.rTensor B J = (1 : k) ⊗ₜ[k] (1 : B) :=
-    (TensorProduct.lid k B).injective <| E.twist.counit_left.trans (one_smul k (1 : B)).symm
-  rw [tensorAction_apply_tmul, eval_unit, ← LinearMap.map_rTensor, h, TensorProduct.map_tmul]
-  simp
-  exact congrArg (fun c : k => c ⊗ₜ[k] x) (one_mul r)
+theorem tensorator_unit_left : R.unit.tensorAction X J = 1 :=
+  R.tensorAction_unit_left X J E.twist.counit_left
 
 /-- Normalization makes J act trivially with the unit on the right. -/
-theorem tensorator_unit_right : X.tensorAction R.unit J = 1 := by
-  refine TensorProduct.ext' fun (x : X.V) (r : k) => ?_
-  have h : R.counit.toLinearMap.lTensor B J = (1 : B) ⊗ₜ[k] (1 : k) :=
-    (TensorProduct.rid k B).injective <| E.twist.counit_right.trans (one_smul k (1 : B)).symm
-  rw [tensorAction_apply_tmul, eval_unit, ← LinearMap.map_lTensor, h, TensorProduct.map_tmul]
-  simp
-  exact congrArg (fun c : k => x ⊗ₜ[k] c) (one_mul r)
+theorem tensorator_unit_right : X.tensorAction R.unit J = 1 :=
+  R.tensorAction_unit_right X J E.twist.counit_right
 
 end CatLib.QuasiBialgebra.GaugeEquiv
