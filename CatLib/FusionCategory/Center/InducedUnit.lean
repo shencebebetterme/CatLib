@@ -1,6 +1,6 @@
 module
 
-public import CatLib.FusionCategory.Center.AdjunctionMultiplicities
+public import CatLib.FusionCategory.Center.InducedUnitRank
 public import CatLib.FusionCategory.Center.Fusion
 public import CatLib.FusionCategory.Center.TraceUnit
 public import Mathlib.Analysis.Complex.Polynomial.Basic
@@ -28,27 +28,8 @@ variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory 
 /-- The dimension of the central endomorphisms of I(1) equals the rank. -/
 theorem inducedUnit_end_finrank :
     let U := centralInductionObj (C := C) ℂ (𝟙_ C)
-    Module.finrank ℂ (U ⟶ U) = Fintype.card (SimpleClass C) := by
-  intro U
-  let A := 𝟙_ C
-  let : Simple A := FusionCategory.simpleUnit ℂ
-  let W (i : SimpleClass C) := (i.rep ⊗ A) ⊗ (i.repᘁ : C)
-  let a := (inductionAdjunction (C := C) ℂ).2
-  let e : (A ⟶ ⨁ W) ≃ₗ[ℂ] ((i : SimpleClass C) → A ⟶ W i) := {
-    toFun := fun f i => f ≫ biproduct.π W i
-    invFun := biproduct.lift
-    left_inv := fun f => by ext; simp
-    right_inv := fun f => by funext; simp
-    map_add' := fun f g => by funext; simp
-    map_smul' := fun r f => by funext; simp }
-  have d (i : SimpleClass C) : Module.finrank ℂ (A ⟶ W i) = 1 := by
-    let l := (tensorRightHomLinearEquiv ℂ A i.rep (i.repᘁ) (i.rep ⊗ A)).symm ≪≫ₗ
-      Linear.homCongr ℂ (λ_ i.rep) (ρ_ i.rep)
-    exact l.finrank_eq.trans (by simp [simpleClass_hom_finrank])
-  calc
-    _ = Module.finrank ℂ ((⨁ W) ⟶ A) := (adjointHomLinearEquiv ℂ a U A).finrank_eq
-    _ = Module.finrank ℂ (A ⟶ ⨁ W) := (simple_hom_finrank_swap ℂ A (⨁ W)).symm
-    _ = _ := by rw [e.finrank_eq, Module.finrank_pi_fintype]; simp [d]
+    Module.finrank ℂ (U ⟶ U) = Fintype.card (SimpleClass C) :=
+  inducedUnit_end_finrank_over ℂ
 
 variable [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
 

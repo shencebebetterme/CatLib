@@ -1,5 +1,30 @@
 module
 
+public import CatLib.FusionCategory.Symmetric.TrivializingAlgebra
+
+public import CatLib.FusionCategory.Grading.MaximalSymmetricGrading
+public import CatLib.FusionCategory.Finiteness.IndecomposableCategorifications
+
+public import CatLib.HopfAlgebra.Radford.Bosonization
+
+public import CatLib.FusionCategory.Witt.OddLagrangian
+public import CatLib.FusionCategory.Dimension.CoprimeLink
+
+public import CatLib.HopfAlgebra.Radford.SmashCoproduct
+
+public import CatLib.FusionCategory.Witt.PointedCenterCriterion
+public import CatLib.FusionCategory.Finiteness.DiagonalBlocks
+
+public import CatLib.HopfAlgebra.PrimeDimensionClassification
+public import CatLib.HopfAlgebra.PrimeSquareDimension
+public import CatLib.FusionCategory.Grading.DimensionFourIsing
+public import CatLib.FusionCategory.Center.MultifusionMaschke
+public import CatLib.TensorCategory.Semisimple.MarkedGrothendieckRing
+
+public import CatLib.FusionCategory.Grading.NeutralDominance
+public import CatLib.FusionCategory.Grading.IntrinsicDimension
+public import CatLib.HopfAlgebra.Radford.YetterDrinfeld
+
 public import CatLib.FusionCategory.Grading.PrimePowerNilpotence
 public import CatLib.FusionCategory.Dimension.UnitTrace
 

@@ -25,7 +25,7 @@ open CategoryTheory MonoidalCategory CatLib.Affine
 set_option backward.isDefEq.respectTransparency false
 
 variable (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]
-  [FusionCategory k C] [MonoidalCategory D] [Preadditive D] [MonoidalPreadditive D]
+  [MultifusionCategory k C] [MonoidalCategory D] [Preadditive D] [MonoidalPreadditive D]
   [Linear k D] [MonoidalLinear k D] (F : C ⥤ D) [F.Additive]
   [∀ X Y : D, Module.Finite k (X ⟶ Y)]
 

@@ -49,7 +49,7 @@ theorem mate_tensor_eval {P Q Q' E X W : D} [ExactPairing Q Q']
 end
 
 variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Category* D]
-    [FusionCategory k C] [MonoidalCategory D] (F : C ⥤ D) [F.Monoidal]
+    [MultifusionCategory k C] [MonoidalCategory D] (F : C ⥤ D) [F.Monoidal]
 
 /-- The underlying object of the relative end. -/
 abbrev cochainEnd := (coinducedUnit k F).1

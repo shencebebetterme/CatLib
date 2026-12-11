@@ -42,7 +42,7 @@ private theorem tensor_counit_left_unit {A : D} (i : 𝟙_ D ⟶ A) (ε : A ⟶ 
 end Trace
 
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Abelian C] [Linear k C] [MonoidalCategory C]
-  [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C] [Fintype (SimpleClass C)]
+  [RigidCategory C] [MonoidalPreadditive C] [IsMultifusionCategory k C] [Fintype (SimpleClass C)]
 
 attribute [local instance] centerRigid
 

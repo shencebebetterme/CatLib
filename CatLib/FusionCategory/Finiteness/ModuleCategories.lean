@@ -8,7 +8,7 @@ public import CatLib.TensorCategory.Module.ModuleEquivalenceComposition
 
 /-! # Finiteness of indecomposable semisimple module categories
 
-Fix a fusion category `C` over an algebraically closed field `k` of
+Fix a multifusion category `C` over an algebraically closed field `k` of
 characteristic zero. The positive based action of `K₀(C)` bounds both
 the number of simple objects of `M` and the action coefficients.
 On each table, transporting the action to a common graded category
@@ -27,7 +27,7 @@ attribute [local instance] endofunctorMonoidalCategory
 set_option backward.isDefEq.respectTransparency false
 
 universe v u
-variable (k : Type u) [Field k] (C : Type*) [Category* C] [FusionCategory k C]
+variable (k : Type u) [Field k] (C : Type*) [Category* C] [MultifusionCategory k C]
 
 /-- A nonzero indecomposable semisimple `C`-module category. The simple
 classes and the action coefficients are intrinsic, with no labels chosen. -/
@@ -119,12 +119,14 @@ theorem finite_family (irr : ∀ j, IsIndecomposableSemisimpleAction (C := C) (M
   classical
   let := FiniteAbelianCategory.finite_simples (C := C) (k := k)
   let := Fintype.ofFinite (SimpleClass C)
-  let B := (fusionBasedRingData (C := C) k).toPositiveBasis
+  let R := GrothendieckRing.semisimpleBasedRingData k (IsMultifusionCategory.semisimple (C := C) (k := k))
+  let B := R.toPositiveBasis
+  let Q := GrothendieckRing.semisimpleCategorification (C := C) k
   let := PositiveModuleBasis.finite_action_tables B
   have bound (j : J) : ∃ A : PositiveModuleBasis.BoundedActionTable B,
       ∃ l : SimpleClass (M j) ≃ Fin A.1.val, ∀ (i : SimpleClass C) s t,
         Module.finrank k (t.rep ⟶ i.rep ⊙ₗ s.rep) = (A.2 i (l t) (l s)).val :=
-    Categorification.exists_bounded_module_table k (fusionCategorification (C := C) k) (irr j) (ss j)
+    Categorification.exists_bounded_module_table k Q (irr j) (ss j)
   choose T hT using bound
   refine finite_representatives_of_finite_range T (Set.toFinite _)
     (fun t j => Nonempty (ModuleEquivalence C (M t) (M j))) ?_

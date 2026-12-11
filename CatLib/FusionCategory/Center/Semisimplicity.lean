@@ -38,14 +38,17 @@ theorem semisimple_of_injectives (inj : ∀ Y : A, Injective Y) {X : A} (h : Has
 end Abelian
 
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Abelian C] [Linear k C]
-  [MonoidalCategory C] [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C]
+  [MonoidalCategory C] [RigidCategory C] [MonoidalPreadditive C]
   [Fintype (SimpleClass C)]
 
 attribute [local instance] centerRigid
 
+variable [IsMultifusionCategory k C] in
 /-- The unit component of the central induction adjunction. -/
 def inductionUnit : (𝟙_ (Center C)) ⟶ (inductionAdjunction (C := C) k).1.obj (𝟙_ C) :=
   (inductionAdjunction k).2.unit.app _
+
+variable [IsFusionCategory k C]
 
 /-- Splitting the single central morphism from the unit into induction of the unit
 is sufficient for the canonical center of a fusion category to be fusion. -/

@@ -59,45 +59,45 @@ theorem lagrangian_induction : (induction A).IsEquivalence := by
   rw [globalFPDim_center,(isLagrangianAlgebra_iff_module_dimension k A lag.1).mp lag,lag.2]
 end
 
-variable [FusionCategory ℂ D] [BraidedCategory D] (A : D) [MonObj A] [IsCommMonObj A]
-    (lag : IsLagrangianAlgebra ℂ A) (nd : IsMugerNondegenerate D)
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] [FusionCategory k D] [BraidedCategory D] (A : D) [MonObj A] [IsCommMonObj A]
+    (lag : IsLagrangianAlgebra k A) (nd : IsMugerNondegenerate D)
 
 include lag nd in
 /-- The dimension of End_D(A) counts the simple right A-modules. -/
 theorem lagrangian_end_finrank :
-    Module.finrank ℂ (A ⟶ A) = Nat.card (SimpleClass (RightModules A)) := by
-  let := RightModules.rigid ℂ A lag.1.1.2
-  let := RightModules.fusion ℂ A lag.1
-  let := FusionCategory.center ℂ (RightModules A)
-  let := FiniteAbelianCategory.finite_simples (k := ℂ) (C := RightModules A)
+    Module.finrank k (A ⟶ A) = Nat.card (SimpleClass (RightModules A)) := by
+  let := RightModules.rigid k A lag.1.1.2
+  let := RightModules.fusion k A lag.1
+  let := FusionCategory.center k (RightModules A)
+  let := FiniteAbelianCategory.finite_simples (k := k) (C := RightModules A)
   let := Fintype.ofFinite (SimpleClass (RightModules A))
   let J := induction A
-  let : J.IsEquivalence := lagrangian_induction ℂ A lag nd
+  let : J.IsEquivalence := lagrangian_induction k A lag nd
   let a := (rightModuleMonad A).adj.ofNatIsoLeft (inductionForgetIso A).symm
-  let b := J.asEquivalence.toAdjunction.comp (inductionAdjunction (C := RightModules A) ℂ).2
-  let e : A ≅ J.asEquivalence.inverse.obj (centralInductionObj ℂ (𝟙_ (RightModules A))) :=
+  let b := J.asEquivalence.toAdjunction.comp (inductionAdjunction (C := RightModules A) k).2
+  let e : A ≅ J.asEquivalence.inverse.obj (centralInductionObj k (𝟙_ (RightModules A))) :=
     (a.rightAdjointUniq b).app (𝟙_ _)
-  let t : J.obj A ≅ centralInductionObj ℂ (𝟙_ (RightModules A)) :=
+  let t : J.obj A ≅ centralInductionObj k (𝟙_ (RightModules A)) :=
     J.mapIso e ≪≫ J.asEquivalence.counitIso.app _
-  let lin := LinearEquiv.ofBijective (J.mapLinearMap ℂ (X := A) (Y := A))
+  let lin := LinearEquiv.ofBijective (J.mapLinearMap k (X := A) (Y := A))
     (J.asEquivalence.fullyFaithfulFunctor.map_bijective A A)
-  rw [lin.finrank_eq,(Linear.homCongr ℂ t t).finrank_eq,Nat.card_eq_fintype_card]
-  exact inducedUnit_end_finrank
+  rw [lin.finrank_eq,(Linear.homCongr k t t).finrank_eq,Nat.card_eq_fintype_card]
+  exact inducedUnit_end_finrank_over k
 
 include lag nd in
 /-- A Lagrangian with at least FPdim(A) independent endomorphisms has
 pointed module category. -/
-theorem pointed_of_end_finrank (ge : fusionFPDim ℂ A ≤ (Module.finrank ℂ (A ⟶ A) : ℝ)) :
-    letI := RightModules.rigid ℂ A lag.1.1.2
+theorem pointed_of_end_finrank (ge : fusionFPDim k A ≤ (Module.finrank k (A ⟶ A) : ℝ)) :
+    letI := RightModules.rigid k A lag.1.1.2
     IsPointedTensorCategory (C := RightModules A) := by
-  let := RightModules.rigid ℂ A lag.1.1.2
-  let := RightModules.fusion ℂ A lag.1
-  let := FiniteAbelianCategory.finite_simples (k := ℂ) (C := RightModules A)
+  let := RightModules.rigid k A lag.1.1.2
+  let := RightModules.fusion k A lag.1
+  let := FiniteAbelianCategory.finite_simples (k := k) (C := RightModules A)
   let := Fintype.ofFinite (SimpleClass (RightModules A))
-  apply (pointed_iff_globalFPDim_eq_rank ℂ).mpr
-  refine le_antisymm ?_ (rank_le_globalFPDim ℂ)
+  apply (pointed_iff_globalFPDim_eq_rank k).mpr
+  refine le_antisymm ?_ (rank_le_globalFPDim k)
   rw [lagrangian_end_finrank A lag nd,Nat.card_eq_fintype_card] at ge
-  rwa [(isLagrangianAlgebra_iff_module_dimension ℂ A lag.1).mp lag]
+  rwa [(isLagrangianAlgebra_iff_module_dimension k A lag.1).mp lag]
 
 end CentralCondensation
 end CatLib

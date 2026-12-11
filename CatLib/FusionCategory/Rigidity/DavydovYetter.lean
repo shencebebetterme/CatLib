@@ -33,7 +33,7 @@ set_option backward.isDefEq.respectTransparency false
 attribute [local instance] FusionCenter.centerRigid
 
 variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Category* D]
-  [FusionCategory k C] [MonoidalCategory D] (F : C ⥤ D) [F.Monoidal]
+  [MultifusionCategory k C] [MonoidalCategory D] (F : C ⥤ D) [F.Monoidal]
 local notation "Z" => RelativeCenter F
 local notation "U" => RelativeCenter.forget F
 local notation "I" => FusionCategory.centralInduction k C

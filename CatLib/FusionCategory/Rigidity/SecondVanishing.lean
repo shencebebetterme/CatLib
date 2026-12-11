@@ -64,7 +64,7 @@ theorem twoCocycle_faces (t : TwoCochain F) (ht : d₂ F k t = 0) (X Y Z : C) :
 end Faces
 
 variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
-    {C D : Type*} [Category* C] [Category* D] [FusionCategory k C]
+    {C D : Type*} [Category* C] [Category* D] [MultifusionCategory k C]
     [MonoidalCategory D] [Preadditive D] [MonoidalPreadditive D] [Linear k D]
     [MonoidalLinear k D] (F : C ⥤ D) [F.Monoidal] [F.Additive] [F.Linear k]
     [∀ X Y : D, Module.Finite k (X ⟶ Y)]

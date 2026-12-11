@@ -1,5 +1,22 @@
 module
 
+public import CatLib.FusionCategory.Symmetric.TrivializingAlgebra
+
+public import CatLib.FusionCategory.Grading.MaximalSymmetricGrading
+public import CatLib.FusionCategory.Finiteness.IndecomposableCategorifications
+
+public import CatLib.FusionCategory.Witt.OddLagrangian
+public import CatLib.FusionCategory.Dimension.CoprimeLink
+
+public import CatLib.FusionCategory.Witt.PointedCenterCriterion
+public import CatLib.FusionCategory.Finiteness.DiagonalBlocks
+
+public import CatLib.HopfAlgebra.PrimeDimensionClassification
+public import CatLib.HopfAlgebra.PrimeSquareDimension
+public import CatLib.FusionCategory.Grading.DimensionFourIsing
+public import CatLib.FusionCategory.Center.MultifusionMaschke
+public import CatLib.TensorCategory.Semisimple.MarkedGrothendieckRing
+
 public import CatLib.FusionCategory.Grading.PrimePowerNilpotence
 public import CatLib.FusionCategory.Dimension.UnitTrace
 
@@ -94,31 +111,32 @@ open CategoryTheory MonoidalCategory
 #check InternalHochschild.multifusionCanonical_separable
 #check InternalHochschild.ocneanu_multifusion
 
--- Theorem 9.1.4 · p. 276. Partial proof. For multifusion categories the formal associator
--- is rigid: one gauge over k⟦t⟧ trivializes the entire deformation. The comparison with the
--- ordinary pentagon coordinates also covers first-order deformations. Finiteness of the
--- equivalence classes at a fixed based ring is proved for fusion categories. That clause
--- remains open here when the tensor unit is decomposable.
+-- Theorem 9.1.4 · p. 276. Partial proof. A multifusion associator is formally
+-- rigid. Over a fixed based ring, indecomposable multifusion categories have
+-- finitely many categorifications. This includes nonsimple units. The column is
+-- a module over a diagonal fusion category and its dual recovers the original
+-- category. Fixed-ring finiteness for disconnected categories remains.
 #check DavydovYetter.multifusion_range_d₂_eq_ker_d₃
-#check DavydovYetter.AssociatorDeformation.multifusion_rigidity
 #check DavydovYetter.FormalAssociator.multifusion_rigidity
 #check Categorification.finite_categorifications
+#check BlockMorita.finite_diagonal_blocks
+#check BlockMorita.exists_dual_of_column
+#check BlockMorita.finite_indecomposable
 
--- Theorem 9.1.5 · p. 277. Tensor functors between fixed multifusion categories are rigid
--- and have finitely many isomorphism classes. Partial proof. The underlying functors form
--- finitely many classes for any two multifusion categories. For a fusion source the monoidal
--- structures are rigid and there are finitely many tensor functors, also for multifusion
--- targets. The monoidal claims for a general multifusion source remain open here.
-#check finite_underlying_multifusion_tensorFunctors
+-- Theorem 9.1.5 · p. 277. Tensor functors between two multifusion categories are
+-- formally rigid and have finitely many isomorphism classes. The split unit of
+-- central induction gives averaging even when the source tensor unit decomposes.
+#check FusionCenter.inductionUnit_split_of_multifusion
+#check FusionCenter.injective_of_multifusion
 #check DavydovYetter.tensor_formal_rigidity
+#check DavydovYetter.tensor_infinitesimal_rigidity
+#check finite_underlying_multifusion_tensorFunctors
 #check finite_tensorFunctors_to_multifusion
-#check FusionCenter.inductionUnit_split_of_indecomposable
-#check BlockMorita.pairedUnitTrace_sum_isIso
 
--- Corollary 9.1.6 · p. 277. Finite semisimple module categories are rigid, finite in
--- number at fixed rank and finite in number when indecomposable. Partial proof. All three
--- assertions hold over a fusion source, including decomposable modules of fixed rank.
--- The source in the book may have a nonsimple tensor unit.
+-- Corollary 9.1.6 · p. 277. A finite semisimple module category over a multifusion
+-- category is rigid. There are finitely many classes at fixed module rank, and
+-- finitely many indecomposable classes without a rank bound. The marked module
+-- multiplication tables and the rigidity of the corresponding actions give finiteness.
 #check LinearAction.action_formal_rigidity
 #check LinearAction.action_subsingleton_H2
 #check SemisimpleModuleModel.finite_family_of_fixed_rank
@@ -547,8 +565,15 @@ open CategoryTheory MonoidalCategory
 -- Lemma 9.10.10 · p. 300. Statement only. In a positive symmetric fusion category all of X becomes
 -- a sum of d units at i = d.
 
--- Corollary 9.10.11 · p. 300. Statement only. One common algebra A trivializes all objects of the
--- positive symmetric fusion category, with free rank given by their dimensions.
+-- Corollary 9.10.11 · p. 300. Partial proof. One connected étale algebra A
+-- trivializes every free module X ⊗ A, with exactly dim(X) copies of A.
+-- This holds for every positive symmetric fusion category over ℂ, and for
+-- every Tannakian fusion category over an algebraically closed field of
+-- characteristic zero. We use the image of the regular function algebra.
+-- The positivity-to-fiber-functor step over other ground fields remains.
+#check TrivializesByFreeModules
+#check IsTannakian.exists_trivializingAlgebra
+#check IsPositiveSymmetric.exists_trivializingAlgebra
 
 -- Corollary 9.10.13 · p. 301. Partial proof. For a positive symmetric fusion category
 -- over ℂ, take the coefficient algebra R = ℂ. Its braided fiber functor factors through
@@ -675,21 +700,33 @@ open CategoryTheory MonoidalCategory
 -- predicate tests the essential image of a fully faithful braided tensor embedding.
 #check IsLagrangianEmbedding
 
--- Proposition 9.13.5 · p. 313. Statement only. A nondegenerate braided C is braided equivalent to
--- the center of a pointed fusion category exactly when it contains a Lagrangian subcategory. Witt
--- theory detects arbitrary centers via Lagrangian algebras. Derive the pointed rank condition from
--- a Lagrangian subcategory and prove the converse.
-#check Witt.isCenter_iff_hasLagrangian
-#check CentralCondensation.pointed_of_end_finrank
+-- Proposition 9.13.5 · p. 313. A nondegenerate braided fusion category has a
+-- Lagrangian subcategory exactly when it is a pointed center. In one direction
+-- the central representation embedding has square-root dimension. Conversely,
+-- the regular function algebra of the Lagrangian subcategory has as many
+-- independent endomorphisms as its FP dimension. Its module category is thus
+-- pointed, and central induction gives the required braided equivalence.
+#check IsLagrangianEmbedding.hasLagrangianRepresentation
+#check FusionImage.isLagrangianEmbedding_of_dim_sq
+#check Deequivariantization.representationAlgebra_rank
+#check Deequivariantization.representationAlgebra_lagrangian
+#check PointedFusionCategory.hasLagrangianRepresentation_of_center
+#check lagrangianRepresentation_iff_pointedCenter
 
--- Corollary 9.13.6 · p. 313. Statement only. C is group-theoretical exactly when its center
--- contains a Lagrangian subcategory. Witt triviality permits any center. Prove the pointed-center
--- criterion 9.13.5 and recover the required Lagrangian subcategory in both directions.
-#check Witt.class_eq_zero_iff_isCenter
-#check IsGroupTheoreticalFusion.exists_bimodulePresentation
+-- Corollary 9.13.6 · p. 313. A fusion category is group-theoretical exactly
+-- when its center has a Lagrangian subcategory. In the reverse direction
+-- the pointed Morita partner is exhibited as a category of twisted graded spaces.
+#check IsGroupTheoreticalFusion.hasLagrangianRepresentation
+#check groupTheoretical_iff_lagrangianRepresentation
 
--- Proposition 9.13.8 · p. 313. Statement only. For integral C, it suffices to find a
--- self-centralizing fusion subcategory of Z(C).
+-- Proposition 9.13.8 · p. 313. Partial proof. A pointed Morita partner gives
+-- a self-centralizing Tannakian subcategory of the center. Conversely, when
+-- FPdim(C) is odd, a self-centralizing symmetric subcategory has the same odd
+-- dimension as C. Over ℂ it is Tannakian by 9.9.32, so 9.13.6 applies.
+-- EGNO refers the general integral case to [DrGNO1, Theorem 4.8].
+#check IsGroupTheoreticalFusion.hasLagrangianRepresentation
+#check FusionImage.globalFPDim_sq_of_selfCentralizing
+#check groupTheoretical_of_selfCentralizing_of_odd
 
 /-! ### §9.14. Fusion categories of prime power dimension -/
 
@@ -723,20 +760,25 @@ open CategoryTheory MonoidalCategory
 #check FusionGrading.exists_twistedEquivalence
 #check PointedFusionCategory.primePresentation
 
--- Corollary 9.14.6 · p. 314. Partial proof. The cyclic group algebra classification
--- up to twist with a 3-cocycle needs a splitting hypothesis on the base field. Over ℚ
--- the algebra of functions on C₃ is not isomorphic to any group algebra, and twisting
--- does not change multiplication. The classification over an algebraically closed field remains.
+-- Corollary 9.14.6 · p. 314. Partial proof. Over an algebraically closed field
+-- of characteristic zero the ordinary Hopf case gives a cyclic group algebra.
+-- The quasi-Hopf assertion requires a comparison of associators up to twist.
+-- Over ℚ the algebra of functions on C₃ is not a group algebra, even after
+-- varying the associator, since a gauge twist leaves multiplication unchanged.
+#check PrimeDimension.kacZhu
 #check PrimeDimension.rationalCyclicFunctions_not_groupAlgebra
 
--- Corollary 9.14.7 · p. 314. Partial proof. Every characteristic-zero Hopf algebra of
--- prime dimension is semisimple. A nonidentity grouplike element then gives the cyclic
--- group algebra identification, even in arbitrary characteristic. Over ℚ the function
--- algebra on C₃ disproves the identification as printed. Over an algebraically closed
--- field, it remains to produce the nonidentity grouplike element.
+-- Corollary 9.14.7 · p. 314. Partial proof. Over an algebraically
+-- closed field of characteristic zero a Hopf algebra of prime dimension p is
+-- isomorphic to k[C_p]. Over an arbitrary characteristic-zero field it is
+-- semisimple, commutative and cocommutative. The isomorphism holds after
+-- extension to an algebraically closed field. The ℚ-valued functions on C₃
+-- disprove the group-algebra assertion over the original field.
 #check PrimeDimension.isSemisimpleRing
-#check PrimeDimension.cyclicGroupAlgebraEquiv
-#check PrimeDimension.finrank_rationalCyclicFunctions
+#check PrimeDimension.commute
+#check PrimeDimension.isCocomm
+#check PrimeDimension.kacZhu
+#check PrimeDimension.kacZhu_baseChange
 #check PrimeDimension.rationalCyclicFunctions_not_groupAlgebra
 
 -- Conjecture 9.14.8 · p. 315. The book conjectures the same classification for arbitrary finite
@@ -744,26 +786,47 @@ open CategoryTheory MonoidalCategory
 -- proposition records this conjecture.
 #check PrimeDimensionSemisimplicityConjecture
 
--- Proposition 9.14.9 · p. 315. Statement only. In dimension p² a fusion category is pointed, except
--- that for p = 2 the Ising categories also occur.
+-- Proposition 9.14.9 · p. 315. Partial proof. Over ℂ a category of dimension
+-- p² is pointed except for the two nonpointed Ising categories at p = 2.
+-- The proof constructs tensor equivalences with the two Tambara–Yamagami models
+-- and distinguishes the signs. The other algebraically closed fields and the
+-- identification with the specific quantum-group models C₂(q) remain.
+#check FusionGrading.pointed_of_odd_prime_square
+#check FusionGrading.pointed_of_integral_prime_square
+#check FusionGrading.isingEquivalence_of_four_nonpointed
+#check FusionGrading.prime_square_classification
+#check TambaraYamagami.cyclic_two_equivalent_iff
 
--- Corollary 9.14.10 · p. 315. Statement only. Semisimple Hopf algebras of dimension p² in
--- characteristic zero are the group algebras of the two abelian groups of that order over the
--- standing field.
+-- Corollary 9.14.10 · p. 315. Partial proof. Over an algebraically
+-- closed field of characteristic zero a semisimple Hopf algebra of dimension p²
+-- is the group algebra of C_(p²) or C_p × C_p. The classification also holds
+-- after scalar extension from any characteristic-zero field. Over ℚ the function
+-- Hopf algebra of C₉ is a counterexample to the unqualified statement.
+#check group_prime_square_cases
+#check PrimeSquareDimension.classification
+#check PrimeSquareDimension.classification_baseChange
+#check PrimeDimension.rationalCyclicFunctionsNine_not_groupAlgebra
 
 -- Remark 9.14.11 · p. 315. Taft algebras give nonsemisimple examples of dimension p².
 
--- Proposition 9.14.12 · p. 315. Statement only. For maximal symmetric K in a nilpotent braided
--- fusion category, the adjoint of K′ is contained in K.
+-- Proposition 9.14.12 · p. 315. For a maximal symmetric fusion subcategory K
+-- of a nilpotent braided fusion category, the adjoint subcategory of its
+-- centralizer is contained in K. Descend the central series and use maximality.
+#check ClosedSimpleClasses.adjoint_centralizer_le_of_maximal_symmetric
 
--- Corollary 9.14.13 · p. 316. Statement only. The centralizer K′ then has a faithful grading with
--- neutral component K by an abelian group, uniquely up to equivalence.
+-- Corollary 9.14.13 · p. 316. The centralizer of K has a faithful abelian
+-- grading with neutral component K. The neutral component determines the
+-- grading group and grading up to equivalence.
+#check ClosedSimpleClasses.centralizerGrading_of_maximal_symmetric
 
 -- Theorem 9.14.14 · p. 316. Statement only. If integral braided C contains symmetric K with (K′)_ad
 -- ⊆ K then C is group-theoretical.
 
--- Corollary 9.14.15 · p. 316. Statement only. Integral nilpotent braided fusion categories are
--- group-theoretical.
+-- Corollary 9.14.15 · p. 316. Statement only. Every integral nilpotent braided
+-- fusion category is group-theoretical. A maximal symmetric subcategory
+-- supplies the adjoint inclusion required by 9.14.14. The group-theoretical
+-- conclusion still depends on that theorem.
+#check ClosedSimpleClasses.exists_symmetric_centralizer_adjoint
 
 -- Corollary 9.14.16 · p. 317. Statement only. Every integral fusion category of prime-power FP
 -- dimension is group-theoretical.

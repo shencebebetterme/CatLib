@@ -38,7 +38,7 @@ theorem forget_inverseTwist_trace [RigidCategory (Center C)] (p : PivotalStructu
 section Induction
 variable (k : Type*) [Field k] [IsAlgClosed k]
   {D : Type*} [Category* D] [Abelian D] [Linear k D] [MonoidalCategory D]
-  [RigidCategory D] [MonoidalPreadditive D] [IsFusionCategory k D] [Fintype (SimpleClass D)]
+  [RigidCategory D] [MonoidalPreadditive D] [IsMultifusionCategory k D] [Fintype (SimpleClass D)]
 
 attribute [local instance] Abelian.hasFiniteBiproducts
 

@@ -65,9 +65,9 @@ theorem finite_underlying_multifusion_tensorFunctors {J : Type*} (F : J → C �
         (congrArg Fin.val (congrFun (congrFun (eq x) i) t)).symm
 end
 
-/-- EGNO 9.1.5 for a fusion source and arbitrary multifusion target.
+/-- EGNO 9.1.5 for an arbitrary multifusion source and target.
 Both the underlying functor and its strong monoidal structure may vary. -/
-theorem finite_tensorFunctors_to_multifusion [CharZero k] [FusionCategory k C]
+theorem finite_tensorFunctors_to_multifusion [CharZero k] [MultifusionCategory k C]
     [MultifusionCategory k D] {J : Type*} (F : J → C ⥤ D)
     [∀ j, (F j).Additive] [∀ j, (F j).Monoidal] [∀ j, (F j).Linear k] :
     ∃ s : Finset J, ∀ j, ∃ i ∈ s, ∃ e : F j ≅ F i, e.hom.IsMonoidal :=

@@ -16,7 +16,7 @@ open CatLib CategoryTheory CategoryTheory.MonoidalCategory
 
 variable (k : Type*) [Field k] [IsAlgClosed k]
   {C : Type*} [Category* C] [Abelian C] [Linear k C] [MonoidalCategory C] [RigidCategory C]
-  [MonoidalPreadditive C] [IsFusionCategory k C] [Fintype (SimpleClass C)]
+  [MonoidalPreadditive C] [IsMultifusionCategory k C] [Fintype (SimpleClass C)]
 
 /-- After tensoring on the left, evaluation still distinguishes maps into the end. -/
 theorem endEvaluation_detects (V : C) : DetectsTensorEnd (endEvaluation k V) :=
@@ -47,7 +47,7 @@ namespace CatLib.FusionCategory
 
 open CategoryTheory
 
-variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C] [FusionCategory k C]
+variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C] [MultifusionCategory k C]
 
 /-- The right adjoint to central forgetting, constructed by summing conjugates
 over the finite set of simple isomorphism classes. -/

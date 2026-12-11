@@ -19,7 +19,7 @@ open Functor.Monoidal Functor.LaxMonoidal Functor.OplaxMonoidal
 set_option backward.isDefEq.respectTransparency false
 
 variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Category* D]
-    [FusionCategory k C] [MonoidalCategory D] (F : C ⥤ D) [F.Monoidal]
+    [MultifusionCategory k C] [MonoidalCategory D] (F : C ⥤ D) [F.Monoidal]
 
 local notation "A" => cochainEnd k F
 

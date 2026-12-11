@@ -23,7 +23,7 @@ open scoped Classical
 
 variable (k : Type*) [Field k] [IsAlgClosed k]
   {C : Type*} [Category* C] [Abelian C] [Linear k C] [MonoidalCategory C] [RigidCategory C]
-  [MonoidalPreadditive C] [IsFusionCategory k C]
+  [MonoidalPreadditive C] [IsMultifusionCategory k C]
 
 attribute [local instance] Abelian.hasFiniteBiproducts
 

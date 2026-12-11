@@ -57,7 +57,7 @@ def tensorHomNatEquiv : (tensorLeft (G.obj P) ⟶ 𝟭 C) ≃ (F ⋙ tensorLeft 
 end Transport
 
 variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Category* D]
-    [FusionCategory k C] [MonoidalCategory D]
+    [MultifusionCategory k C] [MonoidalCategory D]
 
 local notation "I" => FusionCategory.centralInduction k C
 local notation "adj" => FusionCategory.centralInductionAdjunction k C

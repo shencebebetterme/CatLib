@@ -16,7 +16,7 @@ attribute [local instance 2000] RightRigidCategory.rightDual
 
 variable (k : Type*) [Field k] [IsAlgClosed k]
   {C : Type*} [Category* C] [Abelian C] [Linear k C] [MonoidalCategory C]
-  [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C] [Fintype (SimpleClass C)]
+  [RigidCategory C] [MonoidalPreadditive C] [IsMultifusionCategory k C] [Fintype (SimpleClass C)]
 attribute [local instance] Abelian.hasFiniteBiproducts
 
 /-- Put the summands of the end at the unit in the form X ⊗ X*. -/

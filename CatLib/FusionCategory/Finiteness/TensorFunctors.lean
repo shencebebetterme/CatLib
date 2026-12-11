@@ -22,10 +22,11 @@ open CategoryTheory DavydovYetter
 set_option backward.isDefEq.respectTransparency false
 
 variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
-    {C D : Type*} [Category* C] [Category* D] [FusionCategory k C]
+    {C D : Type*} [Category* C] [Category* D]
     {ι : Type*}
 
 section Target
+variable [MultifusionCategory k C]
 variable [MonoidalCategory D] [Preadditive D] [MonoidalPreadditive D]
     [Linear k D] [MonoidalLinear k D] [∀ X Y : D, Module.Finite k (X ⟶ Y)]
     (T : ι → C ⥤ D) [∀ i, (T i).Additive] [∀ i, (T i).Monoidal] [∀ i, (T i).Linear k]
@@ -69,7 +70,7 @@ theorem finite_tensorFunctors_of_finite_underlying
 
 end Target
 
-variable [FusionCategory k D] (T : ι → C ⥤ D)
+variable [FusionCategory k C] [FusionCategory k D] (T : ι → C ⥤ D)
     [∀ i, (T i).Additive] [∀ i, (T i).Monoidal] [∀ i, (T i).Linear k]
 
 /-- **Finiteness of tensor functors**. Between two fusion categories there are

@@ -26,7 +26,7 @@ private theorem tensorRightMate_left {C : Type*} [Category* C] [MonoidalCategory
 
 variable (k : Type*) [Field k] [IsAlgClosed k]
   {C : Type*} [Category* C] [Abelian C] [Linear k C] [MonoidalCategory C]
-  [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C] [Fintype (SimpleClass C)]
+  [RigidCategory C] [MonoidalPreadditive C] [IsMultifusionCategory k C] [Fintype (SimpleClass C)]
 
 attribute [local instance] Abelian.hasFiniteBiproducts
 

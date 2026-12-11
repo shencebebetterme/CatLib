@@ -3,6 +3,7 @@ module
 public import CatLib.TensorCategory.Semisimple.GrothendieckRing
 public import CatLib.FusionCategory.Grothendieck.GrothendieckEquiv
 public import CatLib.FusionCategory.ModuleSupport
+public import CatLib.TensorCategory.Semisimple.MarkedGrothendieckRing
 public import CatLib.FusionRing.Dimension.PositiveModulePerron
 public import CatLib.FusionRing.PositiveBasisModules
 public import CatLib.FusionRing.BasisEmbedding
@@ -170,7 +171,7 @@ theorem moduleActionMatrix_rightDual (X : C) :
 
 end Representation
 
-variable [FusionCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
+variable [MultifusionCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
     [LinearModuleCategory C M k] [Fintype (SimpleClass M)] (ss : ∀ m : M, IsFiniteSemisimple m)
     [Fintype (SimpleClass C)]
 
@@ -179,13 +180,10 @@ namespace Categorification
 variable {ι A : Type*} [Ring A] {B : BasedRingData ι A}
 variable (Q : Categorification B k C)
 
+omit [Fintype (SimpleClass C)] in
 /-- A categorification identifies the specified duality with right duality in `C`. -/
 theorem indices_dual (i : ι) : Q.indices (B.dual i) = fusionDualClass k (Q.indices i) := by
-  apply B.dual_embedding (fusionBasedRingData (C := C) k)
-    (Q.ringEquiv.trans (grothendieckFusionEquiv k)).toRingHom Q.indices.toEmbedding _ i
-  intro j
-  change grothendieckFusionEquiv k (Q.ringEquiv (B.basis j)) = fusionClassBasis k (Q.indices j)
-  rw [Q.on_basis,grothendieckFusionEquiv_of,fusionObjectClass_rep]
+  exact Q.indices_dualClass k i
 
 /-- The action of a prescribed based ring `A ≃ K₀(C)` on the free abelian
 group with basis `Irr(M)`. This structure is local to the choice of action. -/

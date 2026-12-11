@@ -1,0 +1,5 @@
+import CatLib.FusionCategory.Finiteness.DualModuleRank
+
+#check CatLib.DualModuleCategory.exists_equivalence_of_moduleEquivalence
+#check CatLib.DualModuleCategory.finite_of_bounded_module_rank
+#print axioms CatLib.DualModuleCategory.finite_of_bounded_module_rank

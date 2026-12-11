@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.Rigidity.DavydovYetter
 public import CatLib.FusionCategory.Center.Fusion
+public import CatLib.FusionCategory.Center.MultifusionMaschke
 
 /-! # Cohomological Ocneanu rigidity
 
@@ -20,15 +21,13 @@ noncomputable section
 namespace CatLib
 open CategoryTheory MonoidalCategory Limits
 set_option backward.isDefEq.respectTransparency false
-variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
+variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [MultifusionCategory k C]
 
 /-- The adjunction unit `Z → I_C(U Z)` splits centrally for every `Z ∈ Z(C)`. -/
 theorem FusionCategory.centralInductionUnit_split [CharZero k] (Z : Center C) :
     IsSplitMono ((FusionCategory.centralInductionAdjunction k C).unit.app Z) := by
-  let := FusionCategory.center k C
-  let := (FusionCategory.center k C).rigid
-  let := FusionCategory.projective k Z
-  let := injective_of_projective Z
+  let : Injective Z := FusionCenter.injective_of_multifusion k Z
+  let : Injective ((𝟭 (Center C)).obj Z) := inferInstanceAs (Injective Z)
   exact IsSplitMono.mk' ⟨Injective.factorThru (𝟙 _) _, Injective.comp_factorThru ..⟩
 
 namespace DavydovYetter
@@ -85,7 +84,7 @@ end DavydovYetter
 
 /-- Cohomological Ocneanu rigidity for a fusion category. Its associator
 deformation group `H³_DY(𝟭 C)` vanishes, as do all higher groups. -/
-theorem ocneanuRigidity [CharZero k] (C : Type*) [Category* C] [FusionCategory k C]
+theorem ocneanuRigidity [CharZero k] (C : Type*) [Category* C] [MultifusionCategory k C]
     {n : ℕ} (hn : 0 < n) : IsZero (DavydovYetter.cohomology k (𝟭 C) n) :=
   DavydovYetter.ocneanu k (𝟭 C) hn
 

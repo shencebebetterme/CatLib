@@ -24,7 +24,7 @@ open scoped MonoidalLeftAction
 attribute [local instance] endofunctorMonoidalCategory Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 
-variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C] [FusionCategory k C]
+variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C] [MultifusionCategory k C]
   {M N P : Type*} [Category* M] [Category* N] [Category* P]
   [Abelian M] [Abelian N] [Abelian P] [Linear k M] [Linear k N] [Linear k P]
   [MonoidalLeftAction C M] [MonoidalLeftAction C N]
@@ -128,7 +128,7 @@ set_option backward.isDefEq.respectTransparency false
 attribute [local instance] endofunctorMonoidalCategory
 universe u
 variable {k : Type u} [Field k] [IsAlgClosed k] {I : Type u} [Finite I]
-  {C : Type*} [Category* C] [FusionCategory k C]
+  {C : Type*} [Category* C] [MultifusionCategory k C]
   {M N : Type*} [Category.{u} M] [Category.{u} N] [Abelian M] [Abelian N]
   [Linear k M] [Linear k N] [MonoidalLeftAction C M] [MonoidalLeftAction C N]
   [LinearModuleCategory C M k] [LinearModuleCategory C N k]
@@ -149,6 +149,7 @@ instance : (model k C s ss).Monoidal := by unfold model; infer_instance
 instance : (model k C s ss).Additive := by unfold model; infer_instance
 instance : (model k C s ss).Linear k := by unfold model; infer_instance
 
+omit [Finite I] in
 /-- The labels of the homogeneous lines give exactly the chosen table
 of the original action, `[Xᵢ ⊙ Sₐ : S_b]`. -/
 theorem table_model (i : SimpleClass C) (a b : I) :

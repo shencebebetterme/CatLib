@@ -1,5 +1,13 @@
 module
 
+public import CatLib.HopfAlgebra.Radford.Bosonization
+
+public import CatLib.HopfAlgebra.Radford.SmashCoproduct
+
+public import CatLib.FusionCategory.Grading.NeutralDominance
+public import CatLib.FusionCategory.Grading.IntrinsicDimension
+public import CatLib.HopfAlgebra.Radford.YetterDrinfeld
+
 public import CatLib.TensorCategory.Crossed.RepresentationEmbedding
 public import CatLib.FusionCategory.Grading.PivotalDimension
 public import CatLib.FusionCategory.Grading.NeutralRestriction
@@ -1052,24 +1060,28 @@ open CategoryTheory MonoidalCategory
 -- Example 8.23.10 · p. 252. For a pointed pre-metric group the quotient by an isotropic subgroup of
 -- the radical models this braided de-equivariantization.
 
--- Proposition 8.23.11 · p. 252. Partial proof. Rep(G) embeds linearly and braid-preservingly
--- in the center. Its centralizer consists of the objects with neutral carrier. Restricting
--- their half-braidings gives a braided tensor functor to the center of the neutral component.
--- Identify that functor with the de-equivariantization equivalence.
+-- Proposition 8.23.11 · p. 252. Partial proof. Rep(G) embeds as a braided tensor
+-- subcategory of Z(C). Its centralizer consists of the objects with neutral carrier.
+-- Restricting half-braidings gives a dominant braided tensor functor to Z(C₁).
+-- Its factorization through de-equivariantization and the resulting equivalence remain.
 #check FusionGrading.representationBraided
 #check FusionGrading.representationFullyFaithful
 #check FusionGrading.centralizes_all_representations_iff
-#check FusionGrading.neutralRestriction
 #check FusionGrading.neutralRestrictionBraided
+#check FusionGrading.neutral_induction
+#check FusionGrading.neutralRestriction_dominant
 
--- Corollary 8.23.12 · p. 253. Partial proof. A faithful grading gives
--- dim Z(C) = |G|² dim Z(C₁) when C has a pivot. The pivot restricts to C₁, and
--- the products d(i)d(i*) show that all components have the same intrinsic weight.
--- No sphericality is needed. Remove the pivot or complete the descent of 8.23.11.
-#check BasedRingData.characterWeight_eq_card_mul_neutral
+-- Corollary 8.23.12 · p. 253. Partial proof. For a faithful G-grading the center
+-- dimension formula holds when C is pivotal, and also for braided C over ℂ.
+-- The intrinsic formula dim(C) = |G| dim(C₁) holds for every complex fusion
+-- category by sphericalization. The center-square identity for a general
+-- nonpivotal source, or full central descent in 8.23.11, would finish the proof.
 #check FusionGrading.categoricalDim_of_pivotal
-#check FusionGrading.neutralPivotal
 #check FusionGrading.centerCategoricalDim_of_pivotal
+#check FusionGrading.categoricalDim_of_pivotalCover
+#check FusionGrading.categoricalDim_complex
+#check FusionGrading.centerCategoricalDim_of_braided
+#check FusionGrading.centerCategoricalDim_of_squares
 
 -- Corollary 8.23.13 · p. 253. Partial proof. Equivariantization multiplies the
 -- intrinsic dimension of the center by |G|² when both categories admit pivots, or
@@ -1109,14 +1121,19 @@ open CategoryTheory MonoidalCategory
 -- Example 8.25.2 · p. 257. Over kG, Yetter–Drinfeld modules are G-graded G-modules with
 -- conjugation-equivariant grading, giving the explicit coproduct of the bosonization on p. 257.
 
--- Theorem 8.25.3 · p. 257. Partial proof. A split Hopf inclusion gives the subalgebra
--- of coinvariants, the multiplication equivalence B ⊗ K ≃ A and the smash multiplication
--- formula. These computations allow infinite-dimensional inputs. Construct the braided
--- Hopf coalgebra structure on B and establish the biproduct Hopf isomorphism.
-#check RadfordBiproduct.coinvariants_toSubmodule
+-- Theorem 8.25.3 · p. 257. Partial proof. The coinvariants B of a Hopf projection
+-- have the induced coalgebra, action and compatible coaction. The linear isomorphism
+-- B ⊗ K ≃ A gives the smash product and coproduct formulas in any dimension.
+-- The bosonization is Hopf-isomorphic to A. The remaining clause is to
+-- package the coinvariant operations as a Hopf object in the braided category.
 #check RadfordBiproduct.normalEquiv
-#check RadfordBiproduct.cross_relation
 #check RadfordBiproduct.normalForm_mul
+#check RadfordBiproduct.coalgebra
+#check RadfordBiproduct.projectionCoalgHom_surjective
+#check RadfordBiproduct.compatible
+#check RadfordBiproduct.normalForm_comul
+#check RadfordBiproduct.bosonizationEquiv
+#check RadfordBiproduct.bosonization_antipode
 
 -- Proposition 8.25.5 · p. 258. Partial proof. With a nonnegative Hopf grading whose degree
 -- zero is the coradical, the grouplikes give a split group algebra projection. The induced

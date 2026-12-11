@@ -2,7 +2,7 @@ module
 
 public import CatLib.FusionCategory.Finiteness.FixedRankModules
 
-/-! # Deformations of a semisimple module category over a fusion category -/
+/-! # Deformations of a semisimple module category over a multifusion category -/
 
 @[expose] public section
 noncomputable section
@@ -10,7 +10,7 @@ namespace CatLib.LinearAction
 open CategoryTheory MonoidalCategory DavydovYetter
 attribute [local instance] endofunctorMonoidalCategory
 variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
-    (C : Type*) [Category* C] [FusionCategory k C] {M : Type*} [Category* M]
+    (C : Type*) [Category* C] [MultifusionCategory k C] {M : Type*} [Category* M]
     [Abelian M] [Linear k M] [MonoidalLeftAction C M] [LinearModuleCategory C M k]
     [Finite (SimpleClass M)] (ss : ∀ m : M, IsFiniteSemisimple m)
 local instance : (CategoryTheory.Equivalence.refl : M ≌ M).functor.Linear k :=

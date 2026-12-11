@@ -17,7 +17,7 @@ open CategoryTheory MonoidalCategory Module
 open scoped MonoidalLeftAction
 set_option backward.isDefEq.respectTransparency false
 universe u v
-variable (k : Type u) [Field k] [IsAlgClosed k] (C : Type*) [Category* C] [FusionCategory k C]
+variable (k : Type u) [Field k] [IsAlgClosed k] (C : Type*) [Category* C] [MultifusionCategory k C]
 open scoped Classical
 local notation "I" => SimpleClass C
 local notation "B" => GrothendieckRing.semisimpleBasedRingData k (IsMultifusionCategory.semisimple (C := C) k)
@@ -29,7 +29,7 @@ variable [CharZero k] {J : Type*} {N : J → Type v}
   (ssN : ∀ j (X : N j), IsFiniteSemisimple X)
 
 include ssN in
-/-- The fixed-rank assertion of EGNO 9.1.6(i) for a fusion source. The
+/-- The fixed-rank assertion of EGNO 9.1.6(i) for a multifusion source. The
 semisimple module categories in the family may be decomposable or zero. -/
 theorem finite_family_of_fixed_rank {n : ℕ} (l : ∀ j, Fin n ≃ SimpleClass (N j)) :
     ∃ s : Finset J, ∀ j, ∃ i ∈ s, Nonempty (ModuleEquivalence C (N i) (N j)) := by

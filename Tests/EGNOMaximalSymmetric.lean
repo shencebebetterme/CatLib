@@ -1,0 +1,13 @@
+import CatLib.FusionCategory.Grading.MaximalSymmetricGrading
+
+open CatLib ClosedSimpleClasses
+
+#check adjoint_centralizer_le_of_maximal_symmetric
+#check exists_unique_faithful_abelian_grading
+#check centralizerGrading_of_maximal_symmetric
+#check exists_symmetric_centralizer_adjoint
+
+#print axioms adjoint_centralizer_le_of_maximal_symmetric
+#print axioms exists_unique_faithful_abelian_grading
+#print axioms centralizerGrading_of_maximal_symmetric
+#print axioms exists_symmetric_centralizer_adjoint
