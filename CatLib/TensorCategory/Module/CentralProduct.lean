@@ -43,13 +43,14 @@ local notation "R" Z:max => Sigma.fst (G.obj (F.obj Z))
 
 include T e h in
 /-- The central comparison descends from pure tensors to the relative product. -/
-theorem exists_central_comparison :
-    Nonempty (CentralTranslationComparison P ((F ⋙ G) ⋙ CenterOpposite.functor E)) := by
+theorem exists_central_comparison_on_pure :
+    ∃ i : CentralTranslationComparison P ((F ⋙ G) ⋙ CenterOpposite.functor E),
+      ∀ Z m n, (i.iso Z (b m n)).hom = ((A).centralIso e h Z m n).hom := by
   have ex (Z : Center C) : ∃ i : MonoidalLeftAction.actionLeft P Z.1 ≅ actionRight P (R Z),
       ∀ m n, i.hom.app (b m n) = ((A).centralIso e h Z m n).hom :=
     T.toRelativeDeligneTensorProduct.exists_iso_of_restriction ((A).centralBalancedIso e h Z)
   choose i hi using ex
-  refine ⟨T.toRelativeDeligneTensorProduct.ofPureComparisons (F := F ⋙ G) i ?_ ?_ ?_ ?_⟩
+  refine ⟨T.toRelativeDeligneTensorProduct.ofPureComparisons (F := F ⋙ G) i ?_ ?_ ?_ ?_, hi⟩
   · intro Z W f m n
     rw [hi, hi]
     exact (A).centralIso_center e h Z f m n
@@ -76,5 +77,11 @@ theorem exists_central_comparison :
   · intro Z W m n
     rw [hi, hi, hi]
     exact (A).centralIso_tensor e h Z W m n
+
+include T e h in
+/-- Existence of a comparison on the relative tensor product. -/
+theorem exists_central_comparison :
+    Nonempty (CentralTranslationComparison P ((F ⋙ G) ⋙ CenterOpposite.functor E)) :=
+  (T.exists_central_comparison_on_pure e h).nonempty
 
 end CatLib.BimoduleTensorProduct
