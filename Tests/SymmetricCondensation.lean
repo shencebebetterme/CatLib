@@ -4,9 +4,9 @@ import CatLib.FusionCategory.Symmetric.CondensationInduction
 
 noncomputable section
 open CategoryTheory Limits CatLib
-universe u
+universe u v
 
-variable {C : Type u} [Category.{0} C] [FusionCategory ℂ C] [SymmetricCategory C]
+variable {C : Type u} [Category.{v} C] [FusionCategory ℂ C] [SymmetricCategory C]
     (pos : IsPositiveSymmetric C) (A : C) [MonObj A] (h : IsConnectedEtaleAlgebraObject ℂ A)
 
 example (M : RightModules A) : IsLocalModule A M := isLocalModule_of_symmetric A M
@@ -23,7 +23,7 @@ example :
     IsTannakian ℂ (LocalModules A) → IsTannakian ℂ C :=
   IsTannakian.of_localModules ℂ A h
 
-example (step : ∀ (D : Type u) [Category.{0} D] [FusionCategory ℂ D] [SymmetricCategory D],
+example (step : ∀ (D : Type (max u v)) [Category.{v} D] [FusionCategory ℂ D] [SymmetricCategory D],
     IsPositiveSymmetric D → (∃ i : SimpleClass D, i ≠ fusionUnitClass ℂ) →
     ¬ IsCompletelyAnisotropic ℂ D) :
     ∃ (G : Type) (_ : Group G), Finite G ∧ Nonempty (LinearBraidedEquivalence ℂ C (FDRep ℂ G)) :=
@@ -37,6 +37,9 @@ example (step : ∀ (D : Type u) [Category.{0} D] [FusionCategory ℂ D] [Symmet
 #print axioms LocalModules.globalFPDim_of_symmetric
 #print axioms LocalModules.height_lt_of_symmetric
 #print axioms IsPositiveSymmetric.localModules
+#print axioms UnitHom.Small.functor
+#print axioms UnitHom.Small.faithful
+#print axioms UnitHom.Small.braided
 #print axioms isTannakian_of_unitClass
 #print axioms IsTannakian.of_braided
 #print axioms IsTannakian.of_localModules

@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Symmetric.Condensation
+public import CatLib.CategoryTheory.Linear.SmallUnitHom
 public import CatLib.FusionCategory.Dimension.Dominant
 public import CatLib.FusionCategory.Trivialization
 public import CatLib.TensorCategory.Tannaka.Reconstruction
@@ -23,10 +24,25 @@ namespace CatLib
 open CategoryTheory MonoidalCategory Limits
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
-universe u v
+universe u v w
 
 section Fiber
-variable (k : Type v) [Field k] [IsAlgClosed k]
+variable (k : Type w) [Field k] [IsAlgClosed k]
+
+/-- When the unit is scalar and generates under sums, the small coordinate
+model of `Hom(𝟙,−)` preserves the tensor product and braiding. -/
+@[instance_reducible] def UnitHom.Small.braided {C : Type u} [Category.{v} C] [Preadditive C]
+    [Linear k C] [HasFiniteBiproducts C] [MonoidalCategory C] [BraidedCategory C]
+    [MonoidalPreadditive C] [MonoidalLinear k C] [∀ X : C, Module.Finite k (𝟙_ C ⟶ X)]
+    (scalar : Function.Bijective (algebraMap k (End (𝟙_ C))))
+    (units : ∀ X : C, IsSumOfTensorUnits X) :
+    (UnitHom.Small.functor (C := C) k).Braided := by
+  let F := UnitHom.Small.functor (C := C) k
+  letI : IsIso (Functor.LaxMonoidal.ε F) := UnitHom.Small.isIso_unitMap k scalar
+  letI (X Y : C) : IsIso (Functor.LaxMonoidal.μ F X Y) :=
+    isIso_tensorator_of_sumOfUnits F (units X) Y
+  exact { toMonoidal := Functor.Monoidal.ofLaxMonoidal F
+          braided := Functor.LaxBraided.braided (F := F) }
 
 /-- In rank one the braided equivalence `Hom(𝟙,−) : C ≌ Vecₖ` gives
 a fiber functor into all `k`-modules. -/
@@ -35,13 +51,13 @@ theorem isTannakian_of_unitClass (C : Type u) [Category.{v} C] [FusionCategory k
   let units := (fusionGlobalFPDim_eq_one_iff_sumOfTensorUnits k).mp
     ((fusionGlobalFPDim_eq_one_iff_unitClass k).mpr h)
   let scalars := IsTensorCategory.unit_scalars (C := C) (k := k)
-  let := UnitHom.braided k scalars units
-  let := UnitHom.isEquivalence k scalars units
-  let F := UnitHom.functor (C := C) k ⋙ (ModuleCat.isFG k).ι
+  let := UnitHom.Small.braided k scalars units
+  let := UnitHom.Small.faithful k units
+  let F := UnitHom.Small.functor (C := C) k
   let (X : C) : Projective X := projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) X
   have ex := exact_of_all_projective F
   exact ⟨F, inferInstance, inferInstance, inferInstance, ex.1, ex.2,
-    fun X => inferInstanceAs (FiniteDimensional k ((UnitHom.functor k).obj X))⟩
+    fun X => UnitHom.Small.finite k X⟩
 
 variable {C D : Type*} [Category* C] [Category* D]
     [FusionCategory k C] [FusionCategory k D] [SymmetricCategory C] [SymmetricCategory D]
@@ -89,12 +105,22 @@ end Fiber
 in every positive category of rank greater than one suffices for reconstruction.
 Each step strictly decreases `⌊FPdim(C)⌋₊`. -/
 theorem isTannakian_of_proper_condensation
-    (step : ∀ (D : Type u) [Category.{0} D] [FusionCategory ℂ D] [SymmetricCategory D],
+    (step : ∀ (D : Type (max u v)) [Category.{v} D] [FusionCategory ℂ D] [SymmetricCategory D],
       IsPositiveSymmetric D → (∃ i : SimpleClass D, i ≠ fusionUnitClass ℂ) →
       ¬ IsCompletelyAnisotropic ℂ D)
-    (C : Type u) [Category.{0} C] [FusionCategory ℂ C] [SymmetricCategory C]
+    (C : Type u) [Category.{v} C] [FusionCategory ℂ C] [SymmetricCategory C]
     (pos : IsPositiveSymmetric C) : IsTannakian ℂ C := by
   classical
+  -- Passing once to modules over the tensor unit puts objects and all
+  -- subsequent module categories in the same universe.
+  suffices claim : ∀ (D : Type (max u v)) [Category.{v} D] [FusionCategory ℂ D]
+      [SymmetricCategory D], IsPositiveSymmetric D → IsTannakian ℂ D by
+    let h := isConnectedEtale_tensorUnit ℂ (IsTensorCategory.unit_scalars (C := C) (k := ℂ))
+    let := LocalModules.braidedFusion ℂ (𝟙_ C) h
+    let := (LocalModules.braidedFusion ℂ (𝟙_ C) h).rigid
+    exact IsTannakian.of_localModules ℂ (𝟙_ C) h (claim _ (pos.localModules _ h))
+  clear pos
+  intro C _ _ _ pos
   generalize hn : ⌊fusionGlobalFPDim (C := C) ℂ⌋₊ = n
   induction n using Nat.strong_induction_on generalizing C with
   | h n ih =>
