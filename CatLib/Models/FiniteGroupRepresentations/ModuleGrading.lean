@@ -86,9 +86,10 @@ theorem inc_linear (g : G) :
     have z : (A) ⊴ₗ (0 : S.A ⟶ S.A) = 0 := (actionLeft M (A)).map_zero _ _
     rw [z, zero_comp, comp_zero]
 
-/-- Extend an endomorphism freely, then restrict to the indicated summand. -/
-def component (g : G) : (S.A ⟶ S.A) →ₗ[k] (S.A ⟶ S.A) where
-  toFun f := inc S g ≫ (A) ⊴ₗ f ≫ S.a
+/-- Extend a morphism freely, then restrict to the indicated summand. -/
+def homComponent (R : LeftActionModules M (functionAlgebra k G).X) (g : G) :
+    (S.A ⟶ R.A) →ₗ[k] (S.A ⟶ R.A) where
+  toFun f := inc S g ≫ (A) ⊴ₗ f ≫ R.a
   map_add' f h := by
     have add : (A) ⊴ₗ (f+h) = (A) ⊴ₗ f + (A) ⊴ₗ h :=
       (actionLeft M (A)).map_add
@@ -99,16 +100,42 @@ def component (g : G) : (S.A ⟶ S.A) →ₗ[k] (S.A ⟶ S.A) where
     rw [sm, Linear.smul_comp, Linear.comp_smul]
     rfl
 
-theorem component_mem (g : G) (f : S.A ⟶ S.A) :
-    component S g f ∈ degree S g := by
-  change proj S g ≫ inc S g ≫ (A) ⊴ₗ f ≫ S.a =
-    (A) ⊴ₗ (inc S g ≫ (A) ⊴ₗ f ≫ S.a) ≫ S.a
+theorem homComponent_linear (R : LeftActionModules M (functionAlgebra k G).X)
+    (g : G) (f : S.A ⟶ R.A) :
+    proj S g ≫ homComponent S R g f = (A) ⊴ₗ homComponent S R g f ≫ R.a := by
+  change proj S g ≫ inc S g ≫ (A) ⊴ₗ f ≫ R.a =
+    (A) ⊴ₗ (inc S g ≫ (A) ⊴ₗ f ≫ R.a) ≫ R.a
   rw [← Category.assoc, inc_linear]
   simp only [Category.assoc, actionHomRight_comp]
   erw [← action_exchange_assoc (pointwise k G) f, tensor_actionHomRight]
   simp only [Category.assoc]
   erw [Iso.inv_hom_id_assoc, action_assoc]
   rfl
+
+theorem sum_homComponent (R : LeftActionModules M (functionAlgebra k G).X)
+    (f : S.A ⟶ R.A) : ∑ g, homComponent S R g f = f := by
+  have eq (g : G) : (T).η.app S.A ≫ proj S g = 𝟙 S.A := by
+    change ((λₗ[FDRep k G] S.A).inv ≫ η[(A)] ⊵ₗ S.A) ≫
+      translate k G g ⊵ₗ S.A ≫ S.a = _
+    rw [Category.assoc, ← comp_actionHomLeft_assoc, IsMonHom.one_hom, ← Category.assoc]
+    exact S.unit
+  calc
+    _ = ∑ g, (T).η.app S.A ≫ (proj S g ≫ inc S g) ≫ (A) ⊴ₗ f ≫ R.a := by
+      apply Finset.sum_congr rfl
+      intro g _
+      rw [Category.assoc, ← Category.assoc, eq]
+      erw [Category.id_comp]
+      rfl
+    _ = f := by
+      erw [← Preadditive.comp_sum, ← Preadditive.sum_comp, sum_proj_inc, Category.id_comp]
+      have nat : f ≫ (T).η.app R.A = (T).η.app S.A ≫ (A) ⊴ₗ f := (T).η.naturality f
+      erw [← Category.assoc, ← nat, Category.assoc, R.unit, Category.comp_id]
+
+/-- Component in degree g of an endomorphism of the carrier. -/
+abbrev component (g : G) := homComponent S S g
+
+theorem component_mem (g : G) (f : S.A ⟶ S.A) :
+    component S g f ∈ degree S g := homComponent_linear S S g f
 
 theorem component_eq [DecidableEq G] (g h : G) (f : S.A ⟶ S.A) (hf : f ∈ degree S h) :
     component S g f = if g = h then f else 0 := by
@@ -117,23 +144,24 @@ theorem component_eq [DecidableEq G] (g h : G) (f : S.A ⟶ S.A) (hf : f ∈ deg
   rw [← hf, ← Category.assoc, inc_proj]
   split <;> simp
 
-theorem sum_component (f : S.A ⟶ S.A) : ∑ g, component S g f = f := by
-  have eq (g : G) : (T).η.app S.A ≫ proj S g = 𝟙 S.A := by
-    change ((λₗ[FDRep k G] S.A).inv ≫ η[(A)] ⊵ₗ S.A) ≫
-      translate k G g ⊵ₗ S.A ≫ S.a = _
-    rw [Category.assoc, ← comp_actionHomLeft_assoc, IsMonHom.one_hom, ← Category.assoc]
-    exact S.unit
-  calc
-    _ = ∑ g, (T).η.app S.A ≫ (proj S g ≫ inc S g) ≫ (A) ⊴ₗ f ≫ S.a := by
-      apply Finset.sum_congr rfl
-      intro g _
-      rw [Category.assoc, ← Category.assoc, eq]
-      erw [Category.id_comp]
-      rfl
-    _ = f := by
-      erw [← Preadditive.comp_sum, ← Preadditive.sum_comp, sum_proj_inc, Category.id_comp]
-      have nat : f ≫ (T).η.app S.A = (T).η.app S.A ≫ (A) ⊴ₗ f := (T).η.naturality f
-      erw [← Category.assoc, ← nat, Category.assoc, S.unit, Category.comp_id]
+theorem sum_component (f : S.A ⟶ S.A) : ∑ g, component S g f = f :=
+  sum_homComponent S S f
+
+/-- A nonzero map of carriers gives a nonzero homogeneous component.
+For simple modules this identifies one with a translate of the other. -/
+theorem exists_translation_iso (R : LeftActionModules M (functionAlgebra k G).X)
+    [Simple S] [Simple R] (f : S.A ⟶ R.A) (nf : f ≠ 0) :
+    ∃ g : G, Nonempty (((translation k M g).functor.obj S) ≅ R) := by
+  obtain ⟨g, ng⟩ : ∃ g, homComponent S R g f ≠ 0 := by
+    by_contra! h
+    exact nf ((sum_homComponent S R f).symm.trans (Finset.sum_eq_zero fun i _ => h i))
+  let := (actionLeft_exact (M := M) (A)).2
+  let : Simple ((translation k M g).functor.obj S) := simple_obj _ S
+  let p : (translation k M g).functor.obj S ⟶ R :=
+    ⟨homComponent S R g f, (homComponent_linear S R g f).symm⟩
+  have np : p ≠ 0 := fun e => ng (congrArg (fun t => t.f) e)
+  let := isIso_of_hom_simple np
+  exact ⟨g, ⟨asIso p⟩⟩
 
 theorem degree_independent : iSupIndep (degree S) := by
   classical

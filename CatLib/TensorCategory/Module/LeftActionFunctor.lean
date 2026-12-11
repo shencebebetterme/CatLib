@@ -56,16 +56,17 @@ def map : ModuleFunctor C M N ⥤ (LeftActionModules M A ⥤ LeftActionModules N
   map_id _ := rfl
   map_comp a b := by apply NatTrans.ext; funext m; apply Monad.Algebra.Hom.ext; rfl
 
-attribute [local instance] endofunctorMonoidalCategory
-
-/-- Lifting a composite of module functors agrees with composing the lifted
-functors. The comparison is the identity on carriers. -/
-instance : (map (M := M) (N := M) A).Monoidal := by
-  let ε : 𝟭 (LeftActionModules M A) ≅ (map A).obj (ModuleFunctor.id C M) :=
+/-- The identity induces the identity on algebra modules. -/
+def mapId (M : Type*) [Category* M] [MonoidalLeftAction C M] :
+    𝟭 (LeftActionModules M A) ≅ (map A).obj (ModuleFunctor.id C M) :=
     NatIso.ofComponents (fun m => Monad.Algebra.isoMk (by exact Iso.refl m.A) (by
       change A ⊴ₗ 𝟙 _ ≫ 𝟙 _ ≫ m.a = m.a ≫ 𝟙 _
       simp)) (fun f => Monad.Algebra.Hom.ext (by change f.f ≫ 𝟙 _ = 𝟙 _ ≫ f.f; simp))
-  let μ (F G : ModuleFunctor C M M) : (map A).obj F ⋙ (map A).obj G ≅ (map A).obj (F.comp G) :=
+
+/-- The induced functor respects composition, including between different module categories. -/
+def mapComp {P : Type*} [Category* P] [MonoidalLeftAction C P]
+    (F : ModuleFunctor C M N) (G : ModuleFunctor C N P) :
+    (map A).obj F ⋙ (map A).obj G ≅ (map A).obj (F.comp G) :=
     NatIso.ofComponents (fun m => Monad.Algebra.isoMk (Iso.refl _) (by
       change A ⊴ₗ 𝟙 _ ≫ (μₗ G.toFunctor A _ ≫ G.toFunctor.map (μₗ F.toFunctor A _)) ≫
         G.toFunctor.map (F.toFunctor.map m.a) =
@@ -73,18 +74,25 @@ instance : (map (M := M) (N := M) A).Monoidal := by
       simp)) (fun f => Monad.Algebra.Hom.ext (by
         change G.toFunctor.map (F.toFunctor.map f.f) ≫ 𝟙 _ = 𝟙 _ ≫ G.toFunctor.map (F.toFunctor.map f.f)
         simp))
+
+attribute [local instance] endofunctorMonoidalCategory
+
+/-- Lifting a composite of module functors agrees with composing the lifted
+functors. The comparison is the identity on carriers. -/
+instance : (map (M := M) (N := M) A).Monoidal := by
   refine Functor.CoreMonoidal.toMonoidal {
-    εIso := ε
-    μIso := μ
+    εIso := mapId A M
+    μIso := mapComp A
     μIso_hom_natural_left := ?_
     μIso_hom_natural_right := ?_
     associativity := ?_
     left_unitality := ?_
     right_unitality := ?_ }
   all_goals intros; ext m
-  all_goals dsimp [ε, μ, map, mapTransformation, mapFunctor, ModuleFunctor.whiskerLeft,
+  all_goals dsimp [mapId, mapComp, map, mapTransformation, mapFunctor, ModuleFunctor.whiskerLeft,
     ModuleFunctor.whiskerRight, ModuleFunctor.comp, ModuleFunctor.isoMk, ModuleFunctor.id]
-  all_goals simp [ofAction] <;> rfl
+  all_goals simp [ofAction]
+  all_goals rfl
 
 section RightAction
 variable {D : Type*} [Category* D] [MonoidalCategory D] [MonoidalRightAction D M] [b : BimoduleCategory C D M]

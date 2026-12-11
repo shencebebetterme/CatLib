@@ -4,7 +4,7 @@ public import CatLib.RepresentationTheory.Projective.Action
 public import CatLib.RepresentationTheory.Projective.Generator
 public import CatLib.TensorCategory.Module.ExactActionProjectives
 public import CatLib.TensorCategory.Module.RelativeDeligneDominance
-public import CatLib.CategoryTheory.Abelian.FiniteWattsEvaluation
+public import CatLib.CategoryTheory.Abelian.GeneratorComparison
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
 public import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 public import CatLib.Models.FiniteVectorSpaces
@@ -95,21 +95,6 @@ theorem columnMap_bijective (V : FDRep k G) (r : Fin (Module.finrank k V) → (V
   exact ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank
     (le_antisymm le (LinearMap.finrank_le_finrank_of_surjective surj))).mpr surj, surj⟩
 
-/-- A comparison of right-exact additive functors is invertible as soon
-as it is invertible at a projective generator. -/
-theorem isIso_of_generator {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
-    {F G : A ⥤ B} [F.Additive] [G.Additive] [PreservesFiniteColimits F]
-    [PreservesFiniteColimits G] {P : A} [Projective P] (gen : GeneratesByFiniteSums P)
-    (s : F ⟶ G) [IsIso (s.app P)] : IsIso s := by
-  have comm (a : P ⟶ P) : G.map a ≫ inv (s.app P) = inv (s.app P) ≫ F.map a := by
-    apply (cancel_mono (s.app P)).mp
-    simp only [Category.assoc, IsIso.inv_hom_id, Category.comp_id, s.naturality,
-      IsIso.inv_hom_id_assoc]
-  obtain ⟨r, hr, _⟩ := TensorPresentation.existsUnique_natTrans P gen (inv (s.app P)) comm
-  refine ⟨r, TensorPresentation.natTrans_ext P gen ?_, TensorPresentation.natTrans_ext P gen ?_⟩
-  · simp [hr]
-  · simp [hr]
-
 /-- The column map is natural in the module-category argument. -/
 def columnComparison (V : FDRep k G) :
     (linearCoyoneda k M).obj (Opposite.op U) ⋙ tensorLeft V.V.obj ⟶
@@ -136,6 +121,6 @@ theorem columnComparison_isIso [Projective U]
   obtain ⟨r, coord, total⟩ := split V
   let e := LinearEquiv.ofBijective _ (columnMap_bijective t c covariance V r coord total)
   let : IsIso ((columnComparison c V).app U) := inferInstanceAs (IsIso e.toModuleIso.hom)
-  exact isIso_of_generator gen _
+  exact TensorPresentation.isIso_of_generator gen _
 
 end CatLib.ProjectiveRep

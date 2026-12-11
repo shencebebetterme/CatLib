@@ -37,7 +37,7 @@ example :
   inferInstanceAs ((homFunctor ψ U t one mul).Linear k)
 
 #print axioms CatLib.ProjectiveRep.columnMap_bijective
-#print axioms CatLib.ProjectiveRep.isIso_of_generator
+#print axioms CatLib.TensorPresentation.isIso_of_generator
 #print axioms CatLib.ProjectiveRep.columnComparison_isIso
 #print axioms CatLib.ProjectiveRep.homFunctorLeftLinear
 #print axioms CatLib.ProjectiveRep.homModuleEquivalence
