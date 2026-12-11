@@ -50,7 +50,7 @@ public import CatLib.TensorCategory.IntegralFiber.Classification
 public import CatLib.HopfAlgebra.GroupLikeOrder
 public import CatLib.TensorCategory.CanonicalImageDimension
 public import CatLib.TensorCategory.Distinguished.DoubleDual
-public import CatLib.HopfAlgebra.QuasiRep.Integrals
+public import CatLib.HopfAlgebra.QuasiRep.Unimodular
 public import CatLib.CategoryTheory.Abelian.ExternalEnd
 public import CatLib.CategoryTheory.Abelian.SubquotientImageFiniteness
 public import CatLib.CategoryTheory.Abelian.KrullSchmidt

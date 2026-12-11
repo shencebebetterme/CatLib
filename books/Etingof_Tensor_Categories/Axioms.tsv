@@ -1201,17 +1201,33 @@ Chapter06.lean	327	QuasiAntipode.integralEquiv	CatLib.QuasiAntipode.integralEqui
 Chapter06.lean	328	QuasiBialgebra.IsQuasiHopf.finrank_leftIntegrals	CatLib.QuasiBialgebra.IsQuasiHopf.finrank_leftIntegrals	Classical.choice, Quot.sound, propext
 Chapter06.lean	329	QuasiBialgebra.IsQuasiHopf.finrank_rightIntegrals	CatLib.QuasiBialgebra.IsQuasiHopf.finrank_rightIntegrals	Classical.choice, Quot.sound, propext
 Chapter06.lean	334	mul_mem_leftIntegrals	CatLib.mul_mem_leftIntegrals	Quot.sound, propext
-Chapter06.lean	343	integral_sq_ne_zero_iff	CatLib.integral_sq_ne_zero_iff	Classical.choice, Quot.sound, propext
-Chapter06.lean	344	normalized_integral_idempotent	CatLib.normalized_integral_idempotent	Classical.choice, Quot.sound, propext
-Chapter06.lean	348	IsUnimodularCategory	CatLib.IsUnimodularCategory	Classical.choice, Quot.sound, propext
-Chapter06.lean	349	HasCoincidentIntegrals	CatLib.HasCoincidentIntegrals	Quot.sound, propext
-Chapter06.lean	355	FusionCategory.isUnimodular	CatLib.FusionCategory.isUnimodular	Classical.choice, Quot.sound, propext
-Chapter06.lean	363	leftQuantumTrace_projective_eq_zero	CatLib.leftQuantumTrace_projective_eq_zero	Classical.choice, Quot.sound, propext
-Chapter06.lean	364	leftQuantumTrace_factors	CatLib.leftQuantumTrace_factors	Classical.choice, Quot.sound, propext
-Chapter06.lean	365	leftQuantumTrace_sum_factors	CatLib.leftQuantumTrace_sum_factors	Classical.choice, Quot.sound, propext
-Chapter06.lean	366	SimpleProjectiveCovers.cartan_mulVec_leftQuantumTrace	CatLib.SimpleProjectiveCovers.cartan_mulVec_leftQuantumTrace	Classical.choice, Quot.sound, propext
-Chapter06.lean	367	SimpleProjectiveCovers.cartan_det_eq_zero	CatLib.SimpleProjectiveCovers.cartan_det_eq_zero	Classical.choice, Quot.sound, propext
-Chapter06.lean	368	FiniteTensorCategory.cartanDegenerate	CatLib.FiniteTensorCategory.cartanDegenerate	Classical.choice, Quot.sound, propext
+Chapter06.lean	338	integralCharacter	CatLib.integralCharacter	Classical.choice, Quot.sound, propext
+Chapter06.lean	339	mul_eq_integralCharacter_smul	CatLib.mul_eq_integralCharacter_smul	Classical.choice, Quot.sound, propext
+Chapter06.lean	340	QuasiBialgebra.IsQuasiHopf.distinguishedCharacter	CatLib.QuasiBialgebra.IsQuasiHopf.distinguishedCharacter	Classical.choice, Quot.sound, propext
+Chapter06.lean	341	QuasiBialgebra.IsQuasiHopf.mul_eq_distinguishedCharacter_smul	CatLib.QuasiBialgebra.IsQuasiHopf.mul_eq_distinguishedCharacter_smul	Classical.choice, Quot.sound, propext
+Chapter06.lean	342	FiniteModuleRep.cover_integralCharacter	CatLib.FiniteModuleRep.cover_integralCharacter	Classical.choice, Quot.sound, propext
+Chapter06.lean	343	QuasiAntipode.isDistinguishedObject_ofCharacter	CatLib.QuasiAntipode.isDistinguishedObject_ofCharacter	Classical.choice, Quot.sound, propext
+Chapter06.lean	344	QuasiAntipode.iso_of_isDistinguishedObject	CatLib.QuasiAntipode.iso_of_isDistinguishedObject	Classical.choice, Quot.sound, propext
+Chapter06.lean	349	integral_sq_ne_zero_iff	CatLib.integral_sq_ne_zero_iff	Classical.choice, Quot.sound, propext
+Chapter06.lean	350	normalized_integral_idempotent	CatLib.normalized_integral_idempotent	Classical.choice, Quot.sound, propext
+Chapter06.lean	351	exists_normalized_leftIntegral_of_isSemisimpleRing	CatLib.exists_normalized_leftIntegral_of_isSemisimpleRing	Classical.choice, Quot.sound, propext
+Chapter06.lean	352	QuasiBialgebra.IsQuasiHopf.semisimple_rep_of_counit_ne_zero	CatLib.QuasiBialgebra.IsQuasiHopf.semisimple_rep_of_counit_ne_zero	Classical.choice, Quot.sound, propext
+Chapter06.lean	353	QuasiBialgebra.IsQuasiHopf.semisimple_iff_rep	CatLib.QuasiBialgebra.IsQuasiHopf.semisimple_iff_rep	Classical.choice, Quot.sound, propext
+Chapter06.lean	354	QuasiBialgebra.IsQuasiHopf.semisimple_iff_counit_ne_zero	CatLib.QuasiBialgebra.IsQuasiHopf.semisimple_iff_counit_ne_zero	Classical.choice, Quot.sound, propext
+Chapter06.lean	355	QuasiBialgebra.IsQuasiHopf.semisimple_tfae	CatLib.QuasiBialgebra.IsQuasiHopf.semisimple_tfae	Classical.choice, Quot.sound, propext
+Chapter06.lean	359	IsUnimodularCategory	CatLib.IsUnimodularCategory	Classical.choice, Quot.sound, propext
+Chapter06.lean	360	HasCoincidentIntegrals	CatLib.HasCoincidentIntegrals	Quot.sound, propext
+Chapter06.lean	361	QuasiBialgebra.IsQuasiHopf.hasCoincidentIntegrals_iff_character	CatLib.QuasiBialgebra.IsQuasiHopf.hasCoincidentIntegrals_iff_character	Classical.choice, Quot.sound, propext
+Chapter06.lean	362	QuasiAntipode.isUnimodularCategory_iff	CatLib.QuasiAntipode.isUnimodularCategory_iff	Classical.choice, Quot.sound, propext
+Chapter06.lean	368	FusionCategory.isUnimodular	CatLib.FusionCategory.isUnimodular	Classical.choice, Quot.sound, propext
+Chapter06.lean	369	QuasiBialgebra.IsQuasiHopf.distinguishedCharacter_eq_counit	CatLib.QuasiBialgebra.IsQuasiHopf.distinguishedCharacter_eq_counit	Classical.choice, Quot.sound, propext
+Chapter06.lean	370	QuasiBialgebra.IsQuasiHopf.hasCoincidentIntegrals	CatLib.QuasiBialgebra.IsQuasiHopf.hasCoincidentIntegrals	Classical.choice, Quot.sound, propext
+Chapter06.lean	378	leftQuantumTrace_projective_eq_zero	CatLib.leftQuantumTrace_projective_eq_zero	Classical.choice, Quot.sound, propext
+Chapter06.lean	379	leftQuantumTrace_factors	CatLib.leftQuantumTrace_factors	Classical.choice, Quot.sound, propext
+Chapter06.lean	380	leftQuantumTrace_sum_factors	CatLib.leftQuantumTrace_sum_factors	Classical.choice, Quot.sound, propext
+Chapter06.lean	381	SimpleProjectiveCovers.cartan_mulVec_leftQuantumTrace	CatLib.SimpleProjectiveCovers.cartan_mulVec_leftQuantumTrace	Classical.choice, Quot.sound, propext
+Chapter06.lean	382	SimpleProjectiveCovers.cartan_det_eq_zero	CatLib.SimpleProjectiveCovers.cartan_det_eq_zero	Classical.choice, Quot.sound, propext
+Chapter06.lean	383	FiniteTensorCategory.cartanDegenerate	CatLib.FiniteTensorCategory.cartanDegenerate	Classical.choice, Quot.sound, propext
 Chapter07.lean	44	MonoidalLeftAction.actionUnitNatIso	CategoryTheory.MonoidalCategory.MonoidalLeftAction.actionUnitNatIso	Classical.choice, Quot.sound, propext
 Chapter07.lean	48	MonoidalLeftAction	CategoryTheory.MonoidalCategory.MonoidalLeftAction	none
 Chapter07.lean	54	monoidalLeftActionEquiv	CatLib.monoidalLeftActionEquiv	Classical.choice, Quot.sound, propext

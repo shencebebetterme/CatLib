@@ -11,11 +11,11 @@ This register follows the printed page numbers of Etingof, Gelaki, Nikshych and 
 | [3 · ℤ₊-rings](#chapter-3) | 28 | 0 | 0 | 0 | 0 | 0 | **28** |
 | [4 · Tensor categories](#chapter-4) | 33 | 4 | 0 | 0 | 1 | 0 | **38** |
 | [5 · Representation categories of Hopf algebras](#chapter-5) | 24 | 0 | 1 | 2 | 0 | 0 | **27** |
-| [6 · Finite tensor categories](#chapter-6) | 24 | 1 | 1 | 0 | 0 | 0 | **26** |
+| [6 · Finite tensor categories](#chapter-6) | 26 | 0 | 0 | 0 | 0 | 0 | **26** |
 | [7 · Module categories](#chapter-7) | 23 | 21 | 36 | 0 | 0 | 0 | **80** |
 | [8 · Braided categories](#chapter-8) | 37 | 15 | 31 | 0 | 0 | 1 | **84** |
 | [9 · Fusion categories](#chapter-9) | 17 | 18 | 51 | 1 | 1 | 0 | **88** |
-| **All chapters** | 217 | 63 | 120 | 3 | 2 | 1 | **406** |
+| **All chapters** | 219 | 62 | 119 | 3 | 2 | 1 | **406** |
 
 ## How to read the evidence
 
@@ -191,6 +191,7 @@ lake env lean Tests/EGNOQuasiClassification.lean
 lake env lean Tests/EGNOQuasiCoassoc.lean
 lake env lean Tests/EGNOQuasiComparison.lean
 lake env lean Tests/EGNOQuasiCounit.lean
+lake env lean Tests/EGNOQuasiDistinguishedCharacter.lean
 lake env lean Tests/EGNOQuasiDual.lean
 lake env lean Tests/EGNOQuasiFiniteAntipode.lean
 lake env lean Tests/EGNOQuasiFrobenius.lean
@@ -198,6 +199,7 @@ lake env lean Tests/EGNOQuasiGauge.lean
 lake env lean Tests/EGNOQuasiGlobalDimension.lean
 lake env lean Tests/EGNOQuasiHopfClassification.lean
 lake env lean Tests/EGNOQuasiIntegrals.lean
+lake env lean Tests/EGNOQuasiMaschke.lean
 lake env lean Tests/EGNOQuasiNicholsZoeller.lean
 lake env lean Tests/EGNOQuasiOfHopf.lean
 lake env lean Tests/EGNOQuasiPairingIdentities.lean
@@ -207,6 +209,7 @@ lake env lean Tests/EGNOQuasiRep.lean
 lake env lean Tests/EGNOQuasiRepDual.lean
 lake env lean Tests/EGNOQuasiRepFPDim.lean
 lake env lean Tests/EGNOQuasiTwist.lean
+lake env lean Tests/EGNOQuasiUnimodular.lean
 lake env lean Tests/EGNOQuasiUniqueness.lean
 lake env lean Tests/EGNOReconstruction.lean
 lake env lean Tests/EGNORegularImage.lean
@@ -249,7 +252,7 @@ lake env lean Tests/EGNOWeightDecomposition.lean
 lake env python scripts/audit_egno.py
 ```
 
-The [axiom ledger](Axioms.tsv) contains **1661 checks** across all nine readers, including checks of definitions and repeated uses. The [audit script](../../scripts/audit_egno.py) resolves each name in the original imports and namespace context, elaborates compound expressions and runs Lean’s `#print axioms`. It checks registry links, statuses and declaration lists against the readers and fails on errors, missing reports or additional axioms. The [adapter tests](../../Tests/EGNOAdapters.lean) and the additional clients listed above exercise the declarations directly. A clean dependency report does not establish that a type matches the book. That judgment is recorded below.
+The [axiom ledger](Axioms.tsv) contains **1677 checks** across all nine readers, including checks of definitions and repeated uses. The [audit script](../../scripts/audit_egno.py) resolves each name in the original imports and namespace context, elaborates compound expressions and runs Lean’s `#print axioms`. It checks registry links, statuses and declaration lists against the readers and fails on errors, missing reports or additional axioms. The [adapter tests](../../Tests/EGNOAdapters.lean) and the additional clients listed above exercise the declarations directly. A clean dependency report does not establish that a type matches the book. That judgment is recorded below.
 
 | Reported axiom set | Checks |
 |:--|--:|
@@ -257,7 +260,7 @@ The [axiom ledger](Axioms.tsv) contains **1661 checks** across all nine readers,
 | `propext` | 6 |
 | `Quot.sound` | 3 |
 | `Quot.sound, propext` | 60 |
-| `Classical.choice, Quot.sound, propext` | 1508 |
+| `Classical.choice, Quot.sound, propext` | 1524 |
 
 ## Chapter 1
 
@@ -451,9 +454,9 @@ The [axiom ledger](Axioms.tsv) contains **1661 checks** across all nine readers,
 | [6.4.3](Reading/Chapter06.lean#L291)<br>Corollary, p. 126 | The double duals of the simples and their covers for one duality are conjugate by Xρ to those for the other duality. | Fully proved | `IsProjectiveCover.doubleDual_cover_iso`<br>`IsDistinguishedObject.doubleDual_projective_iso`<br>`IsDistinguishedObject.doubleDual_covers_iso`<br>`IsDistinguishedObject.doubleDual_simple_iso` | Dualizing 6.4.2 reverses tensor order. Applying it again gives both objectwise isomorphisms, for arbitrary choices of covers. | — |
 | [6.4.5](Reading/Chapter06.lean#L302)<br>Corollary, p. 127 | A finite-dimensional quasi-Hopf algebra is isomorphic to its linear dual as a left module. | Fully proved | `QuasiFiberStructure.finrank_of_invertible`<br>`QuasiFiberStructure.finrank_dual`<br>`SimpleProjectiveCovers.integralRegularObject_selfDual`<br>`QuasiBialgebra.IsQuasiHopf.exists_frobeniusEquiv`<br>`QuasiBialgebra.IsQuasiHopf.frobenius` | Compare the multiplicities of the regular projective and its dual by 6.4.1 and fiber dimensions. The resulting Frobenius equivalence uses (aφ)(b) = φ(ba). | — |
 | [6.5.3](Reading/Chapter06.lean#L322)<br>Proposition, p. 127 | Left and right integrals of a finite-dimensional quasi-Hopf algebra each form a line. | Fully proved | `frobenius_mem_leftIntegrals`<br>`frobenius_apply_leftIntegral`<br>`finrank_leftIntegrals_of_frobenius`<br>`QuasiAntipode.integralEquiv`<br>`QuasiBialgebra.IsQuasiHopf.finrank_leftIntegrals`<br>`QuasiBialgebra.IsQuasiHopf.finrank_rightIntegrals` | The Frobenius preimage of the counit spans the left integrals. Transport along the bijective antipode gives the right integral line. | — |
-| [6.5.5](Reading/Chapter06.lean#L336)<br>Proposition, p. 128 | For Rep(H) the distinguished simple is the one-dimensional representation given by the distinguished character α. | Statement only | — | Compare the character on integrals with the distinguished simple in the representation category. | High |
-| [6.5.6](Reading/Chapter06.lean#L339)<br>Proposition, p. 128 | For a nonzero left integral I in a finite-dimensional quasi-Hopf algebra, semisimplicity, ε(I) ≠ 0, I² ≠ 0 and normalizability to an idempotent are equivalent. | Partially proved | `integral_sq_ne_zero_iff`<br>`normalized_integral_idempotent` | The conditions on ε(I), I² and normalization are related by direct calculation. Relate existence of a normalized integral to semisimplicity in both directions. | High |
-| [6.6.1](Reading/Chapter06.lean#L359)<br>Theorem, p. 129 | A natural isomorphism between the identity and the double dual forces the Cartan determinant of a nonsemisimple finite tensor category to vanish in the ground field. | Fully proved | `leftQuantumTrace_projective_eq_zero`<br>`leftQuantumTrace_factors`<br>`leftQuantumTrace_sum_factors`<br>`SimpleProjectiveCovers.cartan_mulVec_leftQuantumTrace`<br>`SimpleProjectiveCovers.cartan_det_eq_zero`<br>`FiniteTensorCategory.cartanDegenerate` | The simple traces give a nonzero kernel vector. The split-field proof only requires the natural transformation to be invertible at the unit and imposes no tensor compatibility. | — |
+| [6.5.5](Reading/Chapter06.lean#L336)<br>Proposition, p. 128 | The distinguished simple in Rep(H) is the line with the character α given by right multiplication on left integrals. | Fully proved | `integralCharacter`<br>`mul_eq_integralCharacter_smul`<br>`QuasiBialgebra.IsQuasiHopf.distinguishedCharacter`<br>`QuasiBialgebra.IsQuasiHopf.mul_eq_distinguishedCharacter_smul`<br>`FiniteModuleRep.cover_integralCharacter`<br>`QuasiAntipode.isDistinguishedObject_ofCharacter`<br>`QuasiAntipode.iso_of_isDistinguishedObject` | A nonzero invariant vector in the distinguished cover detects a nonzero restriction of the character quotient of the regular module. The resulting simple quotient determines the head. | — |
+| [6.5.6](Reading/Chapter06.lean#L346)<br>Proposition, p. 128 | For a nonzero left integral, semisimplicity is equivalent to nonzero counit, nonzero square and rescaling to an idempotent by a nonzero scalar. | Fully proved | `integral_sq_ne_zero_iff`<br>`normalized_integral_idempotent`<br>`exists_normalized_leftIntegral_of_isSemisimpleRing`<br>`QuasiBialgebra.IsQuasiHopf.semisimple_rep_of_counit_ne_zero`<br>`QuasiBialgebra.IsQuasiHopf.semisimple_iff_rep`<br>`QuasiBialgebra.IsQuasiHopf.semisimple_iff_counit_ne_zero`<br>`QuasiBialgebra.IsQuasiHopf.semisimple_tfae` | A normalized integral makes the unit projective, so 4.2.13 applies. The converse uses the augmentation ideal in a semisimple ring. All four conditions are equivalent over arbitrary fields. | — |
+| [6.6.1](Reading/Chapter06.lean#L374)<br>Theorem, p. 129 | A natural isomorphism between the identity and the double dual forces the Cartan determinant of a nonsemisimple finite tensor category to vanish in the ground field. | Fully proved | `leftQuantumTrace_projective_eq_zero`<br>`leftQuantumTrace_factors`<br>`leftQuantumTrace_sum_factors`<br>`SimpleProjectiveCovers.cartan_mulVec_leftQuantumTrace`<br>`SimpleProjectiveCovers.cartan_det_eq_zero`<br>`FiniteTensorCategory.cartanDegenerate` | The simple traces give a nonzero kernel vector. The split-field proof only requires the natural transformation to be invertible at the unit and imposes no tensor compatibility. | — |
 
 ## Chapter 7
 

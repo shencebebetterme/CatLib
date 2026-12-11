@@ -6,7 +6,7 @@ public import CatLib.TensorCategory.IntegralFiber.Classification
 public import CatLib.HopfAlgebra.GroupLikeOrder
 public import CatLib.TensorCategory.CanonicalImageDimension
 public import CatLib.TensorCategory.Distinguished.DoubleDual
-public import CatLib.HopfAlgebra.QuasiRep.Integrals
+public import CatLib.HopfAlgebra.QuasiRep.Unimodular
 
 public import CatLib.TensorCategory.CartanDegenerate
 public import CatLib.TensorCategory.DominantEquivalence
@@ -333,26 +333,41 @@ open CategoryTheory MonoidalCategory
 -- Right multiplication preserves the left integral space; its one-dimensional action is α.
 #check mul_mem_leftIntegrals
 
--- Proposition 6.5.5 · p. 128. Statement only. For Rep(H) the distinguished simple is
--- the one-dimensional representation given by the distinguished character α.
+-- Proposition 6.5.5 · p. 128. The action I x = α(x) I on the left integral line
+-- defines a character. Its representation is the simple head of the distinguished cover.
+#check integralCharacter
+#check mul_eq_integralCharacter_smul
+#check QuasiBialgebra.IsQuasiHopf.distinguishedCharacter
+#check QuasiBialgebra.IsQuasiHopf.mul_eq_distinguishedCharacter_smul
+#check FiniteModuleRep.cover_integralCharacter
+#check QuasiAntipode.isDistinguishedObject_ofCharacter
+#check QuasiAntipode.iso_of_isDistinguishedObject
 
--- Proposition 6.5.6 · p. 128. For a nonzero left integral I in a finite-dimensional quasi-Hopf
--- algebra, semisimplicity, ε(I) ≠ 0, I² ≠ 0 and normalizability to an idempotent are equivalent.
--- Partial proof. The conditions on ε(I), I² and normalization are related by direct calculation.
--- Relate existence of a normalized integral to semisimplicity in both directions.
+-- Proposition 6.5.6 · p. 128. For a nonzero left integral I in a finite-dimensional
+-- quasi-Hopf algebra, semisimplicity, ε(I) ≠ 0, I² ≠ 0 and rescaling to an idempotent
+-- by a nonzero scalar are equivalent. The proof works over an arbitrary field.
 #check integral_sq_ne_zero_iff
 #check normalized_integral_idempotent
+#check exists_normalized_leftIntegral_of_isSemisimpleRing
+#check QuasiBialgebra.IsQuasiHopf.semisimple_rep_of_counit_ne_zero
+#check QuasiBialgebra.IsQuasiHopf.semisimple_iff_rep
+#check QuasiBialgebra.IsQuasiHopf.semisimple_iff_counit_ne_zero
+#check QuasiBialgebra.IsQuasiHopf.semisimple_tfae
 
--- Definition 6.5.7 · p. 128. The distinguished class is the unit; on a quasi-Hopf
--- algebra the corresponding condition is equality of the two integral subspaces.
+-- Definition 6.5.7 · p. 128. For Rep(H), the distinguished class is the unit exactly
+-- when α = ε, equivalently when the left and right integral spaces coincide.
 #check IsUnimodularCategory
 #check HasCoincidentIntegrals
+#check QuasiBialgebra.IsQuasiHopf.hasCoincidentIntegrals_iff_character
+#check QuasiAntipode.isUnimodularCategory_iff
 
 -- Remark 6.5.8 · p. 128. The name recalls the equality of left and right Haar measures.
 
 -- Remark 6.5.9 · p. 128. A semisimple finite tensor category is unimodular.
--- Statement only for the quasi-Hopf consequence that α = ε and the integral lines agree.
+-- For semisimple H we obtain α = ε and equality of both integral lines.
 #check FusionCategory.isUnimodular
+#check QuasiBialgebra.IsQuasiHopf.distinguishedCharacter_eq_counit
+#check QuasiBialgebra.IsQuasiHopf.hasCoincidentIntegrals
 
 /-! ### §6.6. Degeneracy of the Cartan matrix -/
 
