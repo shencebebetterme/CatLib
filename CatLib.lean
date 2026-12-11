@@ -93,6 +93,7 @@ public import CatLib.TensorCategory.Module.HopfBimoduleKernel
 public import CatLib.TensorCategory.Module.HopfBimoduleDistinguished
 public import CatLib.TensorCategory.Module.HopfBimoduleTrace
 public import CatLib.HopfAlgebra.IntegralPairingTrace
+public import CatLib.HopfAlgebra.CosemisimpleCharZero
 public import CatLib.HopfAlgebra.QuantumDouble.Semisimple
 public import CatLib.HopfAlgebra.IntegralPairingRight
 public import CatLib.TensorCategory.Module.HopfBimoduleDeligne
@@ -112,6 +113,7 @@ public import CatLib.TensorCategory.Module.HochschildUnit
 public import CatLib.TensorCategory.Module.HochschildFiniteComparison
 public import CatLib.TensorCategory.Module.HochschildSeparable
 public import CatLib.TensorCategory.Module.MultifusionOcneanu
+public import CatLib.FusionCategory.Deformation.MultifusionAssociatorRigidity
 public import CatLib.TensorCategory.Equivariantization.CategoricalDimension
 public import CatLib.TensorCategory.Module.CanonicalDimensionFusion
 public import CatLib.TensorCategory.Module.CanonicalDimensionUnimodular
@@ -175,6 +177,10 @@ public import CatLib.TensorCategory.Center.Factorizable
 public import CatLib.TensorCategory.Center.FactorizationCriterion
 public import CatLib.HopfAlgebra.Quantum.DrinfeldFourth
 public import CatLib.HopfAlgebra.QuantumDouble.AntipodeOrder
+public import CatLib.TensorCategory.Distinguished.BraidedRadfordComparison
+public import CatLib.TensorCategory.Distinguished.FactorizableUnimodular
+public import CatLib.HopfAlgebra.FiniteModuleRep.RibbonRecovery
+public import CatLib.TensorCategory.Center.FiniteInducedModules
 public import CatLib.FusionCategory.Pointed.PreMetricIdentification
 public import CatLib.HopfAlgebra.FiniteModuleRep.Drinfeld
 

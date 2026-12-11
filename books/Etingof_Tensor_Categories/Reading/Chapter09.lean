@@ -13,6 +13,7 @@ public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
 public import CatLib.FusionCategory.Rigidity.ConventionalComplex
 public import CatLib.TensorCategory.Module.HochschildSeparable
 public import CatLib.TensorCategory.Module.MultifusionOcneanu
+public import CatLib.FusionCategory.Deformation.MultifusionAssociatorRigidity
 public import CatLib.FusionCategory.Sphericalization.AbelianDimensionField
 public import CatLib.FusionCategory.Sphericalization.PositivePivot
 public import CatLib.FusionCategory.Symmetric.Deligne
@@ -62,11 +63,14 @@ open CategoryTheory MonoidalCategory
 #check InternalHochschild.multifusionCanonical_separable
 #check InternalHochschild.ocneanu_multifusion
 
--- Theorem 9.1.4 · p. 276. Ocneanu rigidity excludes nontrivial deformations. Only finitely many
--- equivalence classes of multifusion categories have any prescribed based Grothendieck ring.
--- Partial proof. Formal associator rigidity and finiteness at fixed based ring hold for fusion
--- realizations. Remove the simple-unit hypothesis on realizations.
-#check DavydovYetter.FormalAssociator.rigidity
+-- Theorem 9.1.4 · p. 276. Partial proof. For multifusion categories the formal associator
+-- is rigid: one gauge over k⟦t⟧ trivializes the entire deformation. The comparison with the
+-- ordinary pentagon coordinates also covers first-order deformations. Finiteness of the
+-- equivalence classes at a fixed based ring is proved for fusion categories. That clause
+-- remains open here when the tensor unit is decomposable.
+#check DavydovYetter.multifusion_range_d₂_eq_ker_d₃
+#check DavydovYetter.AssociatorDeformation.multifusion_rigidity
+#check DavydovYetter.FormalAssociator.multifusion_rigidity
 #check Categorification.finite_categorifications
 
 -- Theorem 9.1.5 · p. 277. Tensor functors between two fixed multifusion categories are

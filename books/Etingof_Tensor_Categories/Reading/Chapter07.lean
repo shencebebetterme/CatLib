@@ -37,6 +37,7 @@ public import CatLib.TensorCategory.Module.HopfBimoduleKernel
 public import CatLib.TensorCategory.Module.HopfBimoduleDistinguished
 public import CatLib.TensorCategory.Module.HopfBimoduleTrace
 public import CatLib.HopfAlgebra.IntegralPairingTrace
+public import CatLib.HopfAlgebra.CosemisimpleCharZero
 public import CatLib.HopfAlgebra.QuantumDouble.Semisimple
 public import CatLib.HopfAlgebra.IntegralPairingRight
 public import CatLib.TensorCategory.Module.HopfBimoduleDeligne
@@ -1218,8 +1219,11 @@ end
 -- book also defines the dimension of each block Cᵢⱼ by restricting this sum.
 #check categoricalDimOfIso
 
--- Example 7.21.4 · p. 179. For a semisimple Hopf algebra H, dim(Rep H) equals the ordinary trace of
--- S² on H.
+-- Example 7.21.4 · p. 179. On each simple matrix block the square of the antipode
+-- acts by conjugation. Its trace is the squared norm of that simple representation.
+-- Summing gives the categorical dimension in any characteristic.
+#check FiniteModuleRep.simpleBlocks
+#check IntegralPairing.trace_antipode_sq_eq_categoricalDim
 
 -- In §§7.21.5–8 the category C is fusion.
 

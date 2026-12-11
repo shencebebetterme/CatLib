@@ -56,7 +56,12 @@ public import CatLib.TensorCategory.Center.BraidedDeligneFunctor
 public import CatLib.TensorCategory.Center.Factorizable
 public import CatLib.TensorCategory.Center.FactorizationCriterion
 public import CatLib.HopfAlgebra.Quantum.DrinfeldFourth
+public import CatLib.HopfAlgebra.CosemisimpleCharZero
 public import CatLib.HopfAlgebra.QuantumDouble.AntipodeOrder
+public import CatLib.TensorCategory.Distinguished.BraidedRadfordComparison
+public import CatLib.TensorCategory.Distinguished.FactorizableUnimodular
+public import CatLib.HopfAlgebra.FiniteModuleRep.RibbonRecovery
+public import CatLib.TensorCategory.Center.FiniteInducedModules
 public import CatLib.FusionCategory.Pointed.PreMetricIdentification
 public import CatLib.HopfAlgebra.FiniteModuleRep.Drinfeld
 
@@ -400,8 +405,14 @@ open CategoryTheory MonoidalCategory
 -- finite-dimensional Hopf algebra.
 #check AntipodeTwiceDimensionQuestion
 
--- Corollary 8.9.11 · p. 216. Statement only. A finite-dimensional semisimple Hopf algebra in
--- characteristic zero is cosemisimple.
+-- Corollary 8.9.11 · p. 216. A finite-dimensional semisimple Hopf algebra over any
+-- characteristic-zero field is cosemisimple. Over the algebraic closure Example 7.21.4
+-- and Theorem 7.21.12 give nonzero Tr(S²). The normalized integral and trace descend
+-- the trace criterion of 7.18.10 to the original field.
+#check IntegralPairing.trace_antipode_sq_eq_categoricalDim
+#check IntegralPairing.isSemisimpleRing_baseChange
+#check IntegralPairing.trace_antipode_sq_baseChange
+#check IntegralPairing.cosemisimple_of_semisimple_charZero
 
 /-! ### §8.10. Ribbon monoidal categories -/
 
@@ -432,18 +443,21 @@ open CategoryTheory MonoidalCategory
 #check drinfeldIso_hom
 #check FusionCenter.drinfeldNatIso
 
--- Theorem 8.10.7 · p. 218. Statement only. For distinguished D, moving D* past the double right
--- dual and evaluating D ⊗ D* in Radford's δ_X gives the same comparison as the two Drinfeld
--- isomorphisms in (8.36).
+-- Theorem 8.10.7 · p. 218. After crossing the distinguished object past the second dual and
+-- evaluating, the Radford isomorphism is the composite of the two Drinfeld maps in (8.36).
+#check Radford.isomorphism_drinfeld
 
--- Corollary 8.10.8 · p. 219. Statement only. The distinguished invertible object of a finite
--- braided tensor category centralizes every object.
+-- Corollary 8.10.8 · p. 219. The distinguished invertible object centralizes every object.
+-- Compare 8.10.7 for the given braiding and for its reverse.
+#check Radford.distinguished_centralizes
 
 -- Remark 8.10.9 · p. 219. The centrality of the tensor functor C ⊠ Cᵒᵖ → C gives a second proof
 -- that the distinguished invertible is transparent.
 
--- Proposition 8.10.10 · p. 219. Statement only. A factorizable finite tensor category is
--- unimodular.
+-- Proposition 8.10.10 · p. 219. In a factorizable finite tensor category, a transparent
+-- simple is isomorphic to the unit. Apply this to the distinguished simple from 8.10.8.
+#check FusionCenter.simple_iso_unit_of_factorizable
+#check FusionCenter.isUnimodular_of_isFactorizable
 
 -- Remark 8.10.11 · p. 220. The proof on p. 219 obtains unimodularity from centralization of the
 -- distinguished object and full faithfulness of the center factorization.
@@ -475,9 +489,13 @@ open CategoryTheory MonoidalCategory
 -- (v⊗v)(R₂₁R)⁻¹.
 #check QuasitriangularStructure.RibbonElement
 
--- Proposition 8.11.2 · p. 221. Statement only. Ribbon elements give precisely the ribbon structures
--- on representations compatible with the chosen R-matrix. With the coproduct identity of 8.11.1 and
--- balancing convention (8.32), the twist acts by v⁻¹.
+-- Proposition 8.11.2 · p. 221. Partial proof. On finite-dimensional modules a ribbon element
+-- acts by its inverse to give the twist (authors’ correction). For finite-dimensional H this
+-- is a bijection on structures for the fixed R-braiding. Reconstruction from finite-dimensional
+-- modules for arbitrary H and the passage to the stated equivalence classes are not asserted.
+#check QuasitriangularStructure.RibbonElement.toRibbonStructure
+#check QuasitriangularStructure.RibbonElement.toRibbonStructure_hom_app
+#check QuasitriangularStructure.ribbonElementEquiv
 
 -- Example 8.11.3 · p. 221. Part (i): for every triangular Hopf algebra, v = 1 satisfies all the
 -- ribbon-element axioms. Part (ii), identifying the Drinfeld element of the double of a finite group as
@@ -492,13 +510,14 @@ open CategoryTheory MonoidalCategory
 #check TensorFunctor.unitInternalHom
 #check TensorFunctor.unitInternalHom_eval
 
--- Lemma 8.12.2 · p. 222. A = I_C(1) is a commutative algebra in Z(C); I_C identifies C with right
--- A-modules there, and this equivalence respects the relative tensor structure. Partial proof. The
--- commutative algebra and monoidal reconstruction are available for fusion inputs. Extend descent
--- and the relative tensor comparison to finite tensor categories.
-#check FusionCenter.canonicalAlgebra
-#check FusionCenter.canonicalAlgebraModules
-#check FusionCenter.canonicalAlgebraModulesMonoidal
+-- Lemma 8.12.2 · p. 222. The right adjoint I to central forgetting makes I(1) a commutative
+-- algebra in Z(C). The assignment X ↦ I(X) is a linear strong monoidal equivalence with
+-- its right modules, using the relative tensor product for the inverse braiding. Exactness
+-- and central epimorphisms extend the tensor comparison from free objects to every object.
+#check CentralEnd.finiteAdjunction
+#check FusionCenter.inducedUnit_commutative_reverse
+#check CentralEnd.inducedModulesEquivalence
+#check CentralEnd.inducedModulesEquivalenceMonoidal
 
 -- Theorem 8.12.3 · p. 222. Two finite tensor categories are categorically Morita equivalent
 -- exactly when their centers are braided equivalent over k. For the reverse implication the errata
@@ -814,11 +833,14 @@ open CategoryTheory MonoidalCategory
 #check FusionCenter.ribbonGlobalDimension_ne_zero_over
 #check FusionCenter.normalized_sMatrix_orthogonality_over
 
--- Corollary 8.20.17 · p. 244. Statement only. Semisimplicity and cosemisimplicity of H imply Tr(S²)
--- ≠ 0 in any characteristic.
+-- Corollary 8.20.17 · p. 244. A semisimple and cosemisimple finite-dimensional Hopf algebra
+-- has nonzero Tr(S²). The forward implication of the integral criterion works over every field,
+-- using the alternative proof in Remark 8.20.18.
+#check IntegralPairing.larson_radford
 
 -- Remark 8.20.18 · p. 244. For integrals normalized by λ(I) = 1, Tr(S²) is ε(I)λ(1). Here I belongs
 -- to H and λ belongs to H*.
+#check IntegralPairing.trace_antipode_sq
 
 /-! ### §8.21. Dimensions of centralizers -/
 
