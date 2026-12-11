@@ -16,16 +16,22 @@ public import CatLib.TensorCategory.Deequivariantization.CanonicalEmbedding
 public import CatLib.TensorCategory.Equivariantization.RepNaturality
 public import CatLib.TensorCategory.Deequivariantization.FunctorRecovery
 public import CatLib.FusionCategory.Morita.BimoduleAutomorphisms
-public import CatLib.FusionCategory.Grading.PicardCenter
+public import CatLib.FusionCategory.Morita.ProductClasses
+public import CatLib.FusionCategory.Grading.ComponentCenterLift
 public import CatLib.TensorCategory.Extension.Cohomology
 public import CatLib.TensorCategory.Extension.Trivial
 public import CatLib.FusionCategory.Center.IdentityAutCenter
 public import CatLib.FusionCategory.Center.ActionObstructionLifts
 public import CatLib.TensorCategory.Extension.CorrectionTorsor
 public import CatLib.FusionCategory.Grading.PicardClassification
+public import CatLib.FusionCategory.Grading.MarkedClasses
+public import CatLib.FusionCategory.Grading.MarkingEquivalence
+public import CatLib.FusionCategory.Grading.ExtensionObstructions
 
 /-! # Group actions, gradings, reconstruction and gauging
 
 The underlying action is coherent. For a crossed braiding the ordinary braiding on
 `Cᴳ` uses the equivariance of its second argument on each homogeneous summand.
+Faithful gradings are classified by their bimodule products and balanced
+associators. The two obstructions and both torsors use those same data.
 -/

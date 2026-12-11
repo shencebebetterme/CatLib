@@ -230,7 +230,7 @@ linear, strong monoidal and braided.
     regular categories by the universal balanced product. Two representatives
     have the same class exactly when there is a bimodule equivalence between
     them. The regular bimodule gives a distinguished class for `D = C`.
-    [Relative products of classes](CatLib/FusionCategory/Morita/CenterMultiplication.lean) act multiplicatively on the center. Existence of arbitrary such products and the group laws on all classes remain open.
+    [Relative products of classes](CatLib/FusionCategory/Morita/CenterMultiplication.lean) act multiplicatively on the center. [Independence of representatives](CatLib/FusionCategory/Morita/ProductRepresentatives.lean) lets one compute a specified product on any equivalent input and output bimodules. [Phase 6](Phase6.md) uses this relation for classifying extensions. Existence of arbitrary such products and the group laws on all classes remain open.
     [Bimodule classes](CatLib/FusionCategory/Morita/InvertibleClasses.lean),
     [bimodule functors and transformations](CatLib/TensorCategory/Module/BimoduleFunctors.lean).
 11. **Brauer–Picard isomorphism.** The central action induces

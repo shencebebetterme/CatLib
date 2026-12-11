@@ -71,6 +71,8 @@ public import CatLib.Symmetry
 #check CatLib.PicardMultiplication.classOf_multiplicative
 #check CatLib.PicardMultiplication.obstruction₃_eq_zero_iff
 #check CatLib.FusionGrading.componentCenterAction
+#check CatLib.FusionGrading.componentCenterLift
+#check CatLib.FusionGrading.component_obstruction₃_eq_zero
 
 -- On a system of lifted module associators the pentagon gives a scalar
 -- 4-cocycle. A rescaling solves the pentagon iff the class vanishes.
@@ -168,3 +170,85 @@ open CatLib.PicardMultiplication
 #check CatLib.FusionGrading.picardPresentation
 #check CatLib.FusionGrading.picardReconstruction
 #check CatLib.FusionGrading.picardReconstructionNeutral
+
+/-! ## The two obstruction steps on bimodule categories -/
+
+-- Start with normalized multiplicative classes. Each relative product
+-- can be computed on any chosen representatives.
+#check CatLib.InvertibleBimoduleClass.isProduct_of_iff
+#check CatLib.InvertibleBimoduleClass.exists_picardMultiplication_iff
+#check CatLib.BimoduleTensorProduct.transportEquiv
+
+-- O₃ = 0 iff one can choose pairings with balanced associativity maps.
+-- No pentagon or choice of triple-product comparison is required here.
+#check CatLib.InvertibleBimoduleClass.IsMultiplicative.obstruction₃_eq_zero_iff_products
+#check CatLib.InvertibleBimoduleClass.IsMultiplicative.obstruction₃_eq_zero_iff_products_on
+#check CatLib.PicardMultiplication.RealizesComparisons.associative_iff_compatible
+#check CatLib.PicardMultiplication.obstruction₃_eq_zero_iff_associativeProducts
+
+-- H²(G,Inv(Z(B))) acts simply transitively on product classes.
+-- Equality allows a bimodule equivalence J_g in every component.
+#check AssociativeProducts
+#check ProductIso
+#check AssociativeProducts.classOf_eq_iff_productIso
+#check AssociativeProducts.liftEquiv
+#check AssociativeProducts.torsor
+#check AssociativeProducts.vadd_mk
+
+-- The four action and balancing squares force a scalar pentagon defect.
+-- The resulting O₄ is independent of the reassociation and of the product
+-- representative. Vanishing gives a faithful grading with marked unit fiber.
+#check CompatibleReassociation
+#check CompatibleReassociation.hasDefect
+#check CatLib.PicardMultiplication.obstruction₄_eq
+#check ProductIso.obstruction₄_congr
+#check AssociativeProducts.obstruction₄
+#check AssociativeProducts.obstruction₄_eq_zero_iff
+#check CatLib.PicardMultiplication.obstruction₄_eq_zero_iff
+#check AssociativeProducts.extension
+
+-- For fixed products, H³(G,kˣ) acts by rescaling the associators.
+-- The quotient permits all balanced bimodule tensorators.
+#check CoherentReassociation
+#check CoherentReassociation.classOf_eq_iff_balanced
+#check CoherentReassociation.torsor
+#check CoherentReassociation.vadd_mk
+#check AssociativeProducts.associatorTorsor
+#check ProductIso.associatorClassesEquiv_vadd
+
+-- With only the classes c(g) prescribed, the two successive tests use
+-- any one choice of representatives. The zero locus parametrizes the
+-- product classes which admit pentagons.
+#check CatLib.InvertibleBimoduleClass.IsMultiplicative.obstruction₃_eq_zero_iff_classes
+#check CatLib.InvertibleBimoduleClass.Extension.nonempty_iff_zero_locus
+#check CatLib.InvertibleBimoduleClass.IsMultiplicative.extension_iff
+#check CatLib.InvertibleBimoduleClass.IsMultiplicative.extension
+
+/-! ## Classification by Brauer–Picard data -/
+
+-- Over a fixed B the comparison includes the triangle of neutral functors.
+#check CatLib.InvertibleBimoduleClass.Extension
+#check CatLib.InvertibleBimoduleClass.Extension.nonempty_iff
+#check CatLib.InvertibleBimoduleClass.Extension.system
+#check CatLib.InvertibleBimoduleClass.Extension.marking
+#check CatLib.InvertibleBimoduleClass.Extension.component
+#check CatLib.InvertibleBimoduleClass.Extension.multiplicationIso
+#check CatLib.InvertibleBimoduleClass.Extension.classification_over
+
+-- Allowing the base to vary, extract and realize give inverse bijections
+-- on classes up to degree-preserving linear tensor equivalence.
+#check CatLib.FusionGrading.brauerPicardExtension
+#check CatLib.FusionGrading.picard_obstruction₄_eq_zero
+#check CatLib.FusionGrading.brauerPicardReconstruction
+#check CatLib.FusionGrading.balancedClassification
+#check CatLib.FusionGrading.brauerPicardClassification
+
+-- For a given base B, the marking is a fully faithful tensor functor
+-- with essential image C₁. Its equivalence with C₁ is constructed.
+#check CatLib.FusionGrading.Model.Marking
+#check CatLib.FusionGrading.Model.Marking.equivalence
+#check CatLib.FusionGrading.MarkedModel.classOf_eq_iff
+#check CatLib.FusionGrading.MarkedBrauerPicardData.realize_eq_iff
+#check CatLib.FusionGrading.markedBrauerPicardClassification
+#check CatLib.FusionGrading.markedBrauerPicardClassification_mk
+#check CatLib.FusionGrading.markedBrauerPicardClassification_symm_mk
