@@ -1,5 +1,7 @@
 module
 
+public import CatLib.TensorCategory.Reconstruction.Bialgebra
+
 public import CatLib.HopfAlgebra.Quantum.TwistedDoubleAntipode
 
 public import CatLib.HopfAlgebra.FiniteBialgebraPrimitives
@@ -41,9 +43,24 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 /-! ### §5.2. Bialgebras -/
 
--- Theorem 5.2.1 · p. 92. Statement only. Given a finite ring category with fiber functor F, tensor
--- comparison induces a coassociative comultiplication on End(F). Evaluation at the unit gives its counit,
--- and both maps preserve multiplication and unit.
+-- Theorem 5.2.1 · p. 92. The algebra End(F) is a finite-dimensional bialgebra. Use 1.8.15
+-- to transport the tensorator conjugation to Δ. Testing on three fibers reduces coassociativity
+-- to the monoidal functor axiom and naturality at the associator. The two unit laws say that
+-- evaluation at the tensor unit is the counit. Both maps are unital algebra homomorphisms.
+#check externalEndAlgEquiv
+#check FiberEnd.comul
+#check FiberEnd.comul_app
+#check FiberEnd.comul_apply
+#check FiberEnd.counit
+#check FiberEnd.app_unit
+#check FiberEnd.tensor_ext
+#check FiberEnd.triple_naturality
+#check FiberEnd.coassoc
+#check FiberEnd.rTensor_counit_comul
+#check FiberEnd.lTensor_counit_comul
+#check FiberEnd.bialgebra
+#check FiberEnd.ofFiberFunctor
+#check FiberEnd.finite_of_fiberFunctor
 
 -- Definition 5.2.2 · p. 92. A bialgebra combines a unital associative algebra and a counital coalgebra
 -- with compatible multiplication and comultiplication. A morphism preserves both structures.
