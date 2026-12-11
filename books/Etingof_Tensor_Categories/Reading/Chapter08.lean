@@ -1,5 +1,10 @@
 module
 
+public import CatLib.FusionCategory.Grading.RepresentationCentralizer
+public import CatLib.TensorCategory.Equivariantization.CenterCategoricalDimension
+
+public import CatLib.HopfAlgebra.YetterDrinfeld.NicholsIdeal
+
 public import CatLib.Modular.DatumArithmetic
 public import CatLib.Modular.DatumOfRibbon
 public import CatLib.Modular.GaussSumTorsion
@@ -1041,19 +1046,26 @@ open CategoryTheory MonoidalCategory
 -- Example 8.23.10 · p. 252. For a pointed pre-metric group the quotient by an isotropic subgroup of
 -- the radical models this braided de-equivariantization.
 
--- Proposition 8.23.11 · p. 252. Statement only. A faithfully G-graded C supplies a Tannakian E =
--- Rep(G) in Z(C) such that (E′)_G is braided equivalent to the center of the neutral component.
+-- Proposition 8.23.11 · p. 252. Partial proof. The canonical functor from Rep(G) to
+-- the center of a faithfully G-graded category is linear, braided, strong monoidal and
+-- fully faithful. Its centralizer consists precisely of central objects whose carriers
+-- are neutral. The braided equivalence after de-equivariantization remains open.
+#check FusionGrading.representationBraided
+#check FusionGrading.representationFullyFaithful
+#check FusionGrading.centralizes_all_representations_iff
 
 -- Corollary 8.23.12 · p. 253. Statement only. A faithful G-grading gives dim Z(C) = |G|² dim
 -- Z(C₁). The center FP formula does not compute categorical dimension. Combine categorical center
 -- dimensions with the graded neutral-component comparison.
 #check FusionCenter.globalFPDim_center
 
--- Corollary 8.23.13 · p. 253. Statement only. Equivariantization gives dim Z(Cᴳ) = |G|² dim Z(C).
--- Combining the two FP formulas gives the analogous numerical statement for FP dimensions. Prove
--- the categorical formula via 7.21.15 and 9.3.4.
-#check EquivariantObject.globalFPDim
-#check FusionCenter.globalFPDim_center
+-- Corollary 8.23.13 · p. 253. Partial proof. Equivariantization multiplies the
+-- intrinsic dimension of the center by |G|² when both categories admit pivots, or
+-- when both are braided. Without those structures, 7.21.15 reduces the identity to
+-- two center-square formulas. This reduction alone does not prove the general case.
+#check EquivariantObject.centerCategoricalDim_of_pivotal
+#check EquivariantObject.centerCategoricalDim_of_braided
+#check EquivariantObject.centerCategoricalDim_of_squares
 
 /-! ### §8.24. Braided G-crossed categories -/
 
@@ -1094,8 +1106,11 @@ open CategoryTheory MonoidalCategory
 -- Remark 8.25.8 · p. 258. Tensoring the factors of the canonical algebra may fail to preserve its
 -- internal commutativity because the tensor functor need not be braided.
 
--- Proposition 8.25.9 · p. 259. Statement only. The tensor Hopf algebra on V has a largest graded
--- Hopf ideal contained in degrees at least two.
+-- Proposition 8.25.9 · p. 259. The tensor Hopf algebra has a largest graded Hopf
+-- ideal contained in degrees at least two. The sum of all candidates is again an
+-- ideal, a coideal and a graded Yetter–Drinfeld subobject stable under the antipode.
+#check YetterDrinfeld.IsGradedHopfIdeal.iSup
+#check YetterDrinfeld.exists_largest_tensorHopfIdeal
 
 -- Remark 8.25.10 · p. 259. This largest ideal can be zero.
 

@@ -1,5 +1,17 @@
 module
 
+public import CatLib.FusionCategory.Symmetric.Dominant
+public import CatLib.HopfAlgebra.PrimeDimension
+public import CatLib.HopfAlgebra.PrimeDimensionField
+
+public import CatLib.FusionCategory.Center.InductionBidualBlocks
+
+public import CatLib.FusionCategory.Symmetric.OddDimension
+
+public import CatLib.FusionCategory.Center.HopfBimoduleCrossing
+public import CatLib.HopfAlgebra.LarsonRadfordInvolutive
+public import CatLib.FusionCategory.Pointed.TrivialFormFiber
+
 public import CatLib.FusionCategory.Symmetric.ExteriorPower
 public import CatLib.FusionCategory.Symmetric.IntegerSpherical
 public import CatLib.FusionCategory.Symmetric.ParityGrading
@@ -106,11 +118,13 @@ open CategoryTheory MonoidalCategory
 #check FiniteHopfAlgebra.finite_semisimple_family
 #check FiniteHopfAlgebra.finite_semisimple_classes
 
--- Corollary 9.1.8 · p. 277. Multifusion categories, tensor functors between them and semisimple
--- Hopf algebras in characteristic zero admit number-field models. Partial proof. Pointed fusion
--- categories admit models with roots of unity as associator coefficients. Descend general
--- multifusion categories, tensor functors and semisimple Hopf algebras to number fields.
+-- Corollary 9.1.8 · p. 277. Partial proof. Pointed fusion categories admit
+-- cyclotomic models. For a finite-dimensional Hopf algebra in characteristic zero,
+-- all structure constants and a chosen vector descend to a finitely generated
+-- subfield of the base. Such a subfield can be transcendental. Number-field
+-- descent for general multifusion categories, functors and Hopf algebras remains.
 #check PointedFusionCategory.exists_integral_form
+#check ScalarDescent.exists_field_of_definition
 
 /-! ### §9.2. Induction to the center -/
 
@@ -134,16 +148,21 @@ open CategoryTheory MonoidalCategory
 -- Remark 9.2.3 · p. 278. Induction of the unit gives an algebra in the center; its underlying
 -- algebra is the sum of the matrix algebras X ⊗ X*.
 
--- Lemma 9.2.4 · p. 278. Statement only. The half-braiding of I(1) is obtained by tensoring the
--- comparison of the two free Hopf bimodule functors in (7.55).
+-- Lemma 9.2.4 · p. 278. Partial proof. On the rank-one endofunctor, the crossing on
+-- actual tensor products is the regular action applied to (7.55). It is natural in
+-- module transformations. Identifying this crossing with the half-braiding of the
+-- right induced unit under the equivalence of §7.16 remains open.
+#check HopfBimodule.sectionCrossing_natural
+#check HopfBimodule.tensorCrossing_eq_map_ρ
 
 /-! ### §9.3. Duality for fusion categories -/
 
--- Lemma 9.3.1 · p. 279. Statement only. From any natural identification φ with the double dual,
--- the summandwise map in (9.7) identifies I(1) with its double dual inside the center.
--- Paired-block calculations are available. Verify the prescribed summandwise comparison as a
--- morphism in the center for arbitrary natural φ.
-#check FusionCenter.induction_unit_paired_block
+-- Lemma 9.3.1 · p. 279. A natural isomorphism φ with the double dual gives the
+-- prescribed central isomorphism I(1) ≅ I(1)**. Its diagonal block is the inverse
+-- mate on the left dual tensored with φ on the right, followed by the bidual
+-- tensorator. All off-diagonal entries vanish. A family on simple labels suffices.
+#check FusionCenter.inductionUnit_bidualIso_of_naturalIso
+#check FusionCenter.exists_inductionUnit_bidualIso
 
 -- Theorem 9.3.2 · p. 279. The center of every fusion category over an algebraically
 -- closed field of characteristic zero is fusion. The regular trace splits the central
@@ -279,11 +298,17 @@ open CategoryTheory MonoidalCategory
 -- FP dimensions.
 #check IsWeaklyIntegralFusion.existsUnique_positivePivot
 
--- Corollary 9.6.7 · p. 286. Statement only. Over a field of characteristic zero a
--- finite-dimensional semisimple Hopf algebra has involutory antipode.
+-- Corollary 9.6.7 · p. 286. The antipode of a finite-dimensional semisimple Hopf
+-- algebra over any field of characteristic zero squares to the identity. For the field
+-- step, descend the structure constants and a normalized integral to a countable
+-- subfield, embed it in ℂ and check the equality on a basis.
+#check ScalarDescent.exists_field_of_definition
+#check IntegralPairing.antipode_sq_eq_one
 
--- Remark 9.6.8 · p. 286. Since the antipode squared is the identity, its trace in characteristic
--- zero is the nonzero ordinary dimension, giving cosemisimplicity.
+-- Remark 9.6.8 · p. 286. The trace of the squared antipode is the ordinary dimension.
+-- It is nonzero in characteristic zero, giving cosemisimplicity by the trace criterion.
+#check IntegralPairing.trace_antipode_sq_eq_finrank
+#check IntegralPairing.cosemisimple_of_semisimple_charZero
 
 -- Proposition 9.6.9 · p. 286. In a weakly integral fusion category, each simple
 -- dimension is the square root of a positive integer. The square class of that
@@ -442,8 +467,12 @@ open CategoryTheory MonoidalCategory
 -- Remark 9.9.23 · p. 295. Doplicher–Roberts reconstruction gives an analogous characterization of
 -- compact-group representations in the symmetric C*-setting.
 
--- Corollary 9.9.24 · p. 296. Statement only. If the quadratic function of a pointed braided fusion
--- category is identically one, it admits a braided tensor functor to Vec.
+-- Corollary 9.9.24 · p. 296. A trivial quadratic form gives a braided tensor functor
+-- to finite-dimensional vector spaces. We use the alternative from §8.4: the trivial
+-- homomorphism to the group of simple vector spaces preserves the quadratic form, so
+-- fullness lifts it to a braided functor. The argument works in every characteristic.
+#check PointedBraidedFusion.nonempty_arrow_of_trivial_form
+#check exists_braided_fiber_of_trivial_fusionForm
 
 -- Corollary 9.9.25 · p. 296. A symmetric fusion category in characteristic zero is braided
 -- equivalent to Rep(G,z) for a finite group with distinguished central involution (possibly the
@@ -467,18 +496,24 @@ open CategoryTheory MonoidalCategory
 -- Remark 9.9.29 · p. 297. The twists appearing in this classification are described by the
 -- subgroup-and-cocycle correspondence of 7.12.24.
 
--- Lemma 9.9.31 · p. 297. Statement only. For a surjective braided tensor functor between symmetric
--- fusion categories, its source is Tannakian iff its target is. The complex positivity criterion
--- is available. Prove positivity ascends and descends along dominant braided functors, and extend
--- the field.
-#check isTannakian_iff_positive
+-- Lemma 9.9.31 · p. 297. Partial proof. Pulling back a symmetric fiber functor gives
+-- the implication from target to source. Conversely a super fiber functor has even
+-- parity on the image of a Tannakian source, by preservation of symmetric dimension.
+-- Dominance extends even parity to every subquotient. This proves the equivalence over
+-- ℂ and over any algebraically closed characteristic-zero field with super-Tannakian target.
+#check symmetricDimension_map
+#check IsTannakian.of_braided
+#check IsTannakian.of_dominant_of_super
+#check isTannakian_iff_of_dominant
 
--- Corollary 9.9.32 · p. 297. Statement only. Odd total FP dimension forces a symmetric fusion
--- category to be Tannakian. Otherwise the positive component is either the whole category or has
--- half its dimension. The complex parity and positivity results are inputs. Identify the positive
--- component, compute its index and extend the field.
-#check exists_positive_symmetry
-#check isTannakian_iff_positive
+-- Corollary 9.9.32 · p. 297. Partial proof. In any sign grading the neutral component
+-- is the whole category or has half its FP dimension. Integrality rules out the latter
+-- for odd dimension. Over ℂ the corrected parity and Deligne's positivity criterion
+-- then give a symmetric fiber functor. Extend that last step to all algebraically
+-- closed characteristic-zero fields.
+#check FusionGrading.neutral_eq_top_or_twice_fpDim
+#check FusionGrading.neutral_eq_top_of_odd_fpDim
+#check isTannakian_of_odd_fpDim
 
 -- Remark 9.9.34 · p. 298. In positive characteristic symmetric fusion categories can fail to be
 -- integral and can lack a fiber functor to ordinary vector spaces.
@@ -653,12 +688,21 @@ open CategoryTheory MonoidalCategory
 -- with the cyclic group of order p.
 #check PointedFusionCategory.exists_twistedGradedEquivalence
 
--- Corollary 9.14.6 · p. 314. Statement only. A semisimple quasi-Hopf algebra of prime dimension in
--- characteristic zero is twist equivalent to the cyclic group algebra with associator given by a
--- 3-cocycle.
+-- Corollary 9.14.6 · p. 314. Partial proof. The cyclic group algebra classification
+-- up to twist with a 3-cocycle needs a splitting hypothesis on the base field. Over ℚ
+-- the algebra of functions on C₃ is not isomorphic to any group algebra, and twisting
+-- does not change multiplication. The classification over an algebraically closed field remains.
+#check PrimeDimension.rationalCyclicFunctions_not_groupAlgebra
 
--- Corollary 9.14.7 · p. 314. Statement only. A Hopf algebra of prime dimension over the standing
--- algebraically closed field of characteristic zero is the cyclic group algebra.
+-- Corollary 9.14.7 · p. 314. Partial proof. Every characteristic-zero Hopf algebra of
+-- prime dimension is semisimple. A nonidentity grouplike element then gives the cyclic
+-- group algebra identification, even in arbitrary characteristic. Over ℚ the function
+-- algebra on C₃ disproves the identification as printed. Over an algebraically closed
+-- field, it remains to produce the nonidentity grouplike element.
+#check PrimeDimension.isSemisimpleRing
+#check PrimeDimension.cyclicGroupAlgebraEquiv
+#check PrimeDimension.finrank_rationalCyclicFunctions
+#check PrimeDimension.rationalCyclicFunctions_not_groupAlgebra
 
 -- Conjecture 9.14.8 · p. 315. The book conjectures the same classification for arbitrary finite
 -- tensor categories of prime FP dimension. By 9.14.5 the remaining assertion is semisimplicity. The
@@ -735,8 +779,13 @@ open CategoryTheory MonoidalCategory
 -- structure maps over the local domain and prove obstruction vanishing and uniqueness.
 #check PointedFusionCategory.good_reduction
 
--- Theorem 9.16.2 · p. 321. Statement only. For a finite-dimensional semisimple and cosemisimple
--- Hopf algebra over any field, S² = id and its dimension is nonzero as a scalar of the field.
+-- Theorem 9.16.2 · p. 321. Partial proof. For a finite-dimensional semisimple and
+-- cosemisimple Hopf algebra the fourth antipode power is the identity over every
+-- field. In characteristic zero its square is the identity and the dimension is
+-- nonzero. In positive characteristic the full statement uses the lifting theorem.
+#check IntegralPairing.antipode_four_of_semisimple_dual
+#check IntegralPairing.antipode_sq_eq_one
+#check IntegralPairing.trace_antipode_sq_eq_finrank
 
 /-! ### §9.17. Bibliographical notes -/
 

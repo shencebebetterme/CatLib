@@ -1,5 +1,22 @@
 module
 
+public import CatLib.FusionCategory.Symmetric.Dominant
+public import CatLib.HopfAlgebra.PrimeDimension
+public import CatLib.HopfAlgebra.PrimeDimensionField
+
+public import CatLib.FusionCategory.Center.InductionBidualBlocks
+
+public import CatLib.FusionCategory.Symmetric.OddDimension
+
+public import CatLib.FusionCategory.Grading.RepresentationCentralizer
+public import CatLib.TensorCategory.Equivariantization.CenterCategoricalDimension
+
+public import CatLib.FusionCategory.Center.HopfBimoduleCrossing
+public import CatLib.HopfAlgebra.LarsonRadfordInvolutive
+public import CatLib.FusionCategory.Pointed.TrivialFormFiber
+
+public import CatLib.HopfAlgebra.YetterDrinfeld.NicholsIdeal
+
 -- Analysis
 public import CatLib.Analysis.SphericalLaplacian
 
