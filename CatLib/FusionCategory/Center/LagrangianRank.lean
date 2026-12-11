@@ -48,12 +48,10 @@ variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] [FusionCategory k D]
   (A : D) [MonObj A] [IsCommMonObj A] (lag : IsLagrangianAlgebra k A)
   (nd : IsMugerNondegenerate D)
 
-include nd in
+include lag nd in
 /-- For a Lagrangian algebra A, the free central lift D → Z(D_A)
 is an equivalence, braided for the reverse braiding on D. -/
-theorem lagrangian_induction :
-    letI := RightModules.rigid k A lag.1.1.2
-    (induction A).IsEquivalence := by
+theorem lagrangian_induction : (induction A).IsEquivalence := by
   let := RightModules.rigid k A lag.1.1.2
   let := RightModules.fusion k A lag.1
   let := FusionCategory.center k (RightModules A)
