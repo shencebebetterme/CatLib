@@ -1,7 +1,11 @@
 module
 
+public import CatLib.TensorCategory.ExactQuantumTrace
 public import CatLib.TensorCategory.GrothendieckDimension
+public import CatLib.TensorCategory.Pivotal.Character
+public import CatLib.TensorCategory.Pivotal.FiniteLengthTrace
 public import CatLib.TensorCategory.PointedChevalley
+public import CatLib.TensorCategory.QuantumTraceLaws
 public import CatLib.TensorCategory.Semisimple.GrothendieckRing
 public import CatLib.TensorCategory.Semisimple.TensorUnitEnd
 public import CatLib.FusionCategory.Center.CharacterProjector
@@ -292,16 +296,29 @@ section Chapter04
 
 -- Proposition 4.7.3 · p. 74. Dualizing exchanges left and right traces, direct sums add traces,
 -- and cyclic permutation applies the double dual to the moved map. In a tensor category, traces
--- multiply under tensor products. Partial proof. Cyclicity and the mate comparison are available,
--- with sum and product formulas for pivotal dimensions. Prove both trace formulas for arbitrary
--- maps to double duals.
+-- multiply under tensor products. Both traces apply to arbitrary maps into the appropriate double
+-- dual, without a chosen pivot. The nested tensor formulas give ordinary multiplication when the
+-- inner trace is scalar, as it is in a tensor category.
+#check leftQuantumTrace_eq_rightQuantumTrace_mate
+#check rightQuantumTrace_eq_leftQuantumTrace_mate
+#check leftQuantumTrace_biproduct
+#check rightQuantumTrace_biproduct
 #check FusionCenter.leftQuantumTrace_cyclic
-#check PivotalStructure.rightTrace_eq_leftTrace_mate
-#check FusionCenter.pivotalDimension_biproduct
-#check FusionCenter.pivotalDimension_tensor
+#check rightQuantumTrace_cyclic
+#check leftQuantumTrace_tensor_nested
+#check rightQuantumTrace_tensor_nested
+#check leftQuantumTrace_tensor
+#check rightQuantumTrace_tensor
 
--- Proposition 4.7.5 · p. 74. Statement only. Quantum trace splits as the sum of the traces on a
--- stable subobject and its quotient, on both the left and right.
+-- Proposition 4.7.5 · p. 74. Quantum trace splits as the sum of the traces on a stable subobject
+-- and its quotient, on both the left and right. The induced quotient map exists uniquely. Both
+-- trace identities hold for nonsplit short exact sequences in any abelian rigid monoidal category
+-- with biadditive tensor product.
+#check leftQuantumTrace_of_stable
+#check rightQuantumTrace_of_stable
+#check leftQuantumTrace_shortExact
+#check rightQuantumTrace_shortExact
+#check PivotalStructure.dim_shortExact
 
 -- Definition 4.7.7 · p. 74. A pivotal structure gives an identity-to-double-dual natural
 -- isomorphism compatible with the canonical tensor comparison.
@@ -323,28 +340,33 @@ section Chapter04
 #check PivotalStructure.leftTrace_id
 
 -- Proposition 4.7.12 · p. 74. Pivotal dimension defines a ring character on the Grothendieck ring.
--- Partial proof. The character is defined over any algebraically closed field for fusion
--- categories. In nonsemisimple categories prove trace additivity for nonsplit exact sequences as
--- in 4.7.5.
-#check CharacterProjector.pivotalCharacterOver
-#check CharacterProjector.pivotalCharacterOver_of
+-- Additivity on every short exact sequence gives the character on the exact Grothendieck ring.
+-- Neither finite rank nor semisimplicity is required.
+#check PivotalStructure.dim_shortExact
+#check PivotalStructure.dim_tensor
+#check PivotalStructure.dim_unit
+#check PivotalStructure.character
+#check PivotalStructure.character_of
 
 -- Corollary 4.7.13 · p. 75. Pivotal dimensions in a finite tensor category are integral over the
--- image of ℤ in k. Partial proof. The proof uses fusion matrices over an algebraically closed
--- field. Extend it to finite tensor categories via 4.7.12.
-#check FusionCenter.pivotalDimension_isIntegral
+-- image of ℤ in k. The basis of simple classes makes the Grothendieck ring finite over ℤ. The
+-- character preserves integrality. Finitely many simple classes suffice even without enough
+-- projectives.
+#check GrothendieckRing.compositionBasis
+#check PivotalStructure.dim_isIntegral
 
 -- Definition 4.7.14 · p. 75. A spherical structure is a pivotal structure satisfying dim(X) =
 -- dim(X*) for every X. Mathlib writes the chosen dual Xᘁ.
 #check PivotalStructure.IsSpherical
 #check SphericalCategory.dim_dual
 
--- Theorem 4.7.15 · p. 75. The two closures agree on all endomorphisms. In the split
--- semisimple case, cyclicity reduces both traces to the diagonal of a decomposition
--- into simples. Equality of the dimensions of dual objects then suffices on each summand.
-#check SphericalCategory.traceSpherical
-#check PivotalStructure.isTraceSpherical_of_split
-#check PivotalStructure.isTraceSpherical_iff_isSpherical
+-- Theorem 4.7.15 · p. 75. In a spherical tensor category, the two pivotal traces agree on every
+-- endomorphism. Subtract an eigenvalue from the endomorphism. The remaining map has proper image,
+-- so cyclicity reduces both traces to an object of smaller length. This works over an
+-- algebraically closed field without assuming semisimplicity.
+#check PivotalStructure.rightTrace_cyclic
+#check PivotalStructure.isTraceSpherical_of_locallyFinite
+#check PivotalStructure.isTraceSpherical_iff_of_locallyFinite
 
 /-! ### §4.8. Semisimple multitensor categories -/
 

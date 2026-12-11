@@ -1,5 +1,10 @@
 module
 
+public import CatLib.TensorCategory.CartanDegenerate
+public import CatLib.TensorCategory.DominantEquivalence
+public import CatLib.TensorCategory.ImageDimension
+public import CatLib.TensorCategory.InjectiveDimension
+public import CatLib.TensorCategory.RegularImageConsequences
 public import CatLib.TensorCategory.RegularProjective
 public import CatLib.FusionCategory.Dimension.Lagrange
 public import CatLib.FusionCategory.Witt.Uniqueness
@@ -114,39 +119,48 @@ open CategoryTheory MonoidalCategory
 -- of finite dimension modulo twists and isomorphism with integral finite tensor
 -- categories modulo tensor equivalence.
 
--- Theorem 6.1.16 · p. 121. Statement only. A surjective quasi-tensor functor preserves projectives.
-#check FiniteTensorStatements.preservesProjectives
+-- Theorem 6.1.16 · p. 121. A surjective quasi-tensor functor preserves projectives. The weighted
+-- Hom bound on simples propagates to subquotients of all images. Equality forces each projective
+-- cover to have projective image. Neither semisimplicity nor tensor coherence is assumed.
+#check QuasiTensorStructure.regularWeight_tensor
+#check QuasiTensorStructure.exists_regularWeight_scalar
+#check QuasiTensorStructure.projective_image_cover
+#check QuasiTensorStructure.preservesProjectives_of_dominant
 
 /-! ### §6.2. Categorical freeness -/
 
 -- Theorem 6.2.1 · p. 122. A surjective quasi-tensor functor carries R_C to (FPdim(C)/FPdim(D)) R_D
--- in the complexified projective group. Partial proof. For based rings a positive unital map
--- meeting every target basis class gives the scaling formula. Pass from semisimple coordinates to
--- projectives for surjective quasi-tensor functors.
-#check FiniteTensorStatements.regularObjectImage
-#check PositiveBasis.map_canonical_regular
+-- in the complexified projective group. The equality holds coefficient by coefficient on
+-- projective covers. The stronger weight formula pairs the image with every target object. All
+-- coefficients are real, so the same equality holds after complexification.
+#check QuasiTensorStructure.preservesProjectives_of_dominant
+#check QuasiTensorStructure.regularWeight_eq
+#check QuasiTensorStructure.regularObjectImage
 
 -- Corollary 6.2.2 · p. 123. The ratio FPdim(C)/FPdim(D) is at least one and is an algebraic
--- integer. It equals ∑ᵢ FPdim(Xᵢ) dim Hom(F(Pᵢ),𝟙_D). Partial proof. The weighted Hom sum and the
--- regular-element ratio are integral in their respective fusion settings. Identify them and extend
--- the lower bound and equality to projective covers. Subcategory indices use the opposite functor
--- hypothesis.
-#check regularHomWeight_isIntegral
-#check PositiveBasis.map_canonical_regular
+-- integer. It equals ∑ᵢ FPdim(Xᵢ) dim Hom(F(Pᵢ),𝟙_D). The coefficient at the tensor unit is a sum
+-- of algebraic integers, with a contribution of at least one from the source unit cover.
+#check QuasiTensorStructure.dimensionRatio_eq_sum
+#check QuasiTensorStructure.one_le_dimensionRatio
+#check QuasiTensorStructure.dimensionRatio_isIntegral
 
 -- Remark 6.2.3 · p. 123. For fusion categories this specializes 3.3.13(3) to the fusion rings.
 
--- Lemma 6.2.4 · p. 123. Statement only. For a surjective quasi-tensor functor F : C → D with right
--- adjoint I, FPdim(I(Y)) = FPdim(C) FPdim(Y) / FPdim(D). The fusion adjunction gives a weighted
--- sum. Deduce the pointwise scaling factor for arbitrary surjective quasi-tensor functors from
--- 6.2.1.
-#check FiniteTensorStatements.rightAdjointDimension
-#check fusionFPDim_adjoint_pairing
-#check fusionGlobalFPDim_adjoint_sum
+-- Lemma 6.2.4 · p. 123. For a surjective quasi-tensor functor F : C → D with right adjoint I,
+-- FPdim(I(Y)) = FPdim(C) FPdim(Y) / FPdim(D). A linear adjunction turns the regular weight into
+-- the dimension of the right adjoint. No exactness assumption on the right adjoint is needed.
+#check QuasiTensorStructure.regularWeight_eq
+#check QuasiTensorStructure.rightAdjointDimension
 
--- Corollary 6.2.5 · p. 123. Statement only. A surjective quasi-tensor image of an
--- integral finite tensor category is integral; F(R_C) is a direct sum of copies of R_D
--- with integer multiplicity FPdim(C)/FPdim(D).
+-- Corollary 6.2.5 · p. 123. A surjective quasi-tensor image of an integral finite tensor category
+-- is integral. F(R_C) is a direct sum of copies of R_D with integer multiplicity
+-- FPdim(C)/FPdim(D). For integral sources the ratio is a positive natural number. The isomorphism
+-- of actual biproducts follows by comparing the multiplicities of the indecomposable projective
+-- covers.
+#check QuasiTensorStructure.dimensionRatio_nat
+#check QuasiTensorStructure.integral_of_dominant
+#check SimpleProjectiveCovers.integralRegularObject
+#check QuasiTensorStructure.map_integralRegularObject
 
 -- Corollary 6.2.6 · p. 124. Statement only. A finite-dimensional quasi-Hopf algebra
 -- H is free over a quasi-Hopf subalgebra B, so dim B divides dim H.
@@ -162,41 +176,48 @@ open CategoryTheory MonoidalCategory
 /-! ### §6.3. Injective and surjective tensor functors -/
 
 -- Proposition 6.3.1 · p. 124. An injective tensor functor from a finite tensor category to a
--- locally finite tensor category sends simples to simples. Partial proof. Full faithfulness
--- preserves simples and captures constituents between fusion categories. Prove the result for
--- finite tensor sources and locally finite targets.
-#check FiniteTensorStatements.preservesSimples
-#check FusionImage.simple
-#check FusionImage.constituent
+-- locally finite tensor category sends simples to simples. The source is finite. Local finiteness
+-- suffices for the target, with no semisimplicity assumption on either side.
+#check IsTensorFunctor.simple_obj_of_full
 
 -- Remark 6.3.2 · p. 124. Restriction from 2 × 2 matrices to upper triangular matrices
 -- is exact and fully faithful on these modules, but the natural two-dimensional simple
 -- acquires an invariant line. This example concerns abelian categories.
 
 -- Proposition 6.3.3 · p. 125. For an injective tensor functor C → D, FPdim(C) ≤ FPdim(D), with
--- equality exactly for equivalences. Partial proof. The fusion image has the source dimension, and
--- equal dimensions imply equivalence in the fusion case. Extend the criterion to all fully
--- faithful finite tensor functors.
-#check FiniteTensorStatements.injectiveDimension
-#check FusionImage.globalFPDim_le
-#check FusionImage.fpDim
-#check FusionImage.isEquivalence_of_globalFPDim
-#check categoricalLagrange
+-- equality exactly for equivalences. Compare projective covers of corresponding simples. Equality
+-- forces every target simple to occur and every cover comparison to be invertible. Proposition
+-- 6.3.1 supplies preservation of simples.
+#check QuasiTensorStructure.image_cover_epi
+#check QuasiTensorStructure.dimension_bound_of_simple
+#check QuasiTensorStructure.injectiveDimension_of_simple
+#check IsTensorFunctor.injectiveDimension
 
 -- Proposition 6.3.4 · p. 125. For a surjective tensor functor C → D, FPdim(C) ≥ FPdim(D), with
--- equality exactly for equivalences. Partial proof. Both the bound and the equality criterion hold
--- for dominant functors between fusion categories. Extend them to arbitrary finite tensor
--- categories.
-#check FiniteTensorStatements.surjectiveDimension
-#check globalFPDim_le_of_dominant
-#check isEquivalence_iff_globalFPDim_of_dominant
+-- equality exactly for equivalences. The comparison holds even for dominant quasi-tensor functors.
+-- At equality the right adjoint preserves FP dimensions, and both adjunction maps are
+-- isomorphisms.
+#check FiniteTensorCategory.isIso_of_mono_of_fpDim_eq
+#check QuasiTensorStructure.surjectiveDimension
+#check IsTensorFunctor.surjectiveDimension
 
--- Corollary 6.3.5 · p. 126. Statement only. The dimension of the subquotient image equals
--- the source dimension precisely for injective F and the target dimension precisely for surjective F.
-#check subquotientImage
+-- Corollary 6.3.5 · p. 126. The dimension of the subquotient image equals the source dimension
+-- precisely for injective F and the target dimension precisely for surjective F. Partial proof.
+-- Both criteria hold for any finite tensor category presenting the subquotient image by a full
+-- tensor embedding and a corestriction. The image condition is proved equivalent to dominance of
+-- the corestriction. Construct this finite tensor structure and the two tensor functors
+-- canonically for every F.
+#check IsTensorFunctor.subquotientImage_iff
+#check IsTensorFunctor.dominant_iff_image
+#check IsTensorFunctor.imageDimension
+#check IsTensorFunctor.subquotientImageDimension
 
--- Corollary 6.3.6 · p. 126. Statement only. A tensor functor factoring through a
--- category of dimension below both end categories can be neither injective nor surjective.
+-- Corollary 6.3.6 · p. 126. A tensor functor factoring through a category of dimension below both
+-- end categories can be neither injective nor surjective. The factorization may be given up to
+-- natural isomorphism. Fullness would force the first factor to be full, and dominance would force
+-- the second to be dominant. Either contradicts the dimension bound.
+#check IsDominant.of_comp_iso
+#check IsTensorFunctor.not_full_not_dominant
 
 /-! ### §6.4. The distinguished invertible object -/
 
@@ -261,9 +282,16 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §6.6. Degeneracy of the Cartan matrix -/
 
--- Theorem 6.6.1 · p. 129. Statement only. In a nonsemisimple finite tensor category,
--- a natural isomorphism Id ≅ ** forces the Cartan determinant to vanish in k.
-#check FiniteTensorStatements.cartanDegenerate
+-- Theorem 6.6.1 · p. 129. A natural isomorphism between the identity and the double dual forces
+-- the Cartan determinant of a nonsemisimple finite tensor category to vanish in the ground field.
+-- The simple traces give a nonzero kernel vector. The split-field proof only requires the natural
+-- transformation to be invertible at the unit and imposes no tensor compatibility.
+#check leftQuantumTrace_projective_eq_zero
+#check leftQuantumTrace_factors
+#check leftQuantumTrace_sum_factors
+#check SimpleProjectiveCovers.cartan_mulVec_leftQuantumTrace
+#check SimpleProjectiveCovers.cartan_det_eq_zero
+#check FiniteTensorCategory.cartanDegenerate
 
 /-! ### §6.7. Bibliographical notes -/
 

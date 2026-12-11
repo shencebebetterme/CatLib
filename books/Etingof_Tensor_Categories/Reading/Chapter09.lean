@@ -1,5 +1,8 @@
 module
 
+public import CatLib.FusionCategory.Symmetric.ExteriorPower
+public import CatLib.FusionCategory.Symmetric.IntegerSpherical
+public import CatLib.FusionCategory.Symmetric.ParityGrading
 public import CatLib.Modular.SphericalClassEquation
 public import CatLib.FusionCategory.Dimension.MoritaConsequences
 public import CatLib.FusionCategory.Finiteness.FiberFunctors
@@ -348,25 +351,37 @@ open CategoryTheory MonoidalCategory
 -- the quadratic relations id−σ and id+σ.
 
 -- Corollary 9.9.11 · p. 294. Symmetric fusion categories in characteristic zero are integral.
--- Partial proof. The FP integrality theorem is over ℂ. Integer-valued categorical dimensions over
--- general fields still need comparison with FP dimensions.
-#check integral_of_symmetric
+-- Embed the algebraic FP character values into the ground field. The projector image makes the
+-- dimension quotient an integer. The Perron bound forces equality in absolute value for each
+-- simple, without an embedding of the ground field into ℂ.
 #check FusionCenter.symmetricDimension_int
+#check CharacterProjector.quotient_is_dimension
+#check integer_spherical_quotient
+#check fpDim_eq_abs_of_integer_spherical
+#check integral_of_symmetric_over
+#check IsIntegralFusion.isWeaklyIntegral
 
 -- Example 9.9.12 · p. 294. A pointed braided fusion category with quadratic form q is positive
 -- precisely when q is identically one.
 
 -- Corollary 9.9.13 · p. 294. For a positive symmetric fusion category and dim(X) = d ≥ 0, the
--- (d+1)-st exterior power of X vanishes. Partial proof. The complex proof kills the projector for
--- every degree above d. Identify its exterior-power image and extend the field.
-#check IsPositiveSymmetric.antisymmetrizer_eq_zero
+-- (d+1)-st exterior power of X vanishes. The exterior power is the image of the alternating
+-- idempotent. Nonnegative integer dimensions on the simples suffice to prove vanishing for every
+-- degree above d, over any algebraically closed field of characteristic zero.
+#check exteriorPower
+#check isZero_of_symmetricDimension_eq_zero
+#check antisymmetrizer_eq_zero_of_positive
+#check isZero_exteriorPower_of_lt
 
 -- Corollary 9.9.14 · p. 294. There is a unique parity grading of a complex symmetric fusion
--- category with positive even part and strictly negative dimensions for nonzero odd objects.
--- Partial proof. A parity giving a positive Koszul modification exists over ℂ. Prove the two
--- homogeneous sign conditions and uniqueness of the grading.
-#check exists_positive_symmetry
-#check Parity.dimension_koszul
+-- category with positive even part and strictly negative dimensions for nonzero odd objects. The
+-- two degrees are the integer units ±1. The sign conditions apply to every homogeneous object.
+-- They determine each simple degree uniquely, including when the odd component is zero.
+#check Parity.grading
+#check Parity.app_of_component
+#check Parity.signed_dimension
+#check FusionGrading.HasDimensionSigns
+#check existsUnique_signGrading
 
 -- Definition 9.9.16 · p. 295. Tannakian means admitting a braided fiber functor to
 -- finite-dimensional ordinary vector spaces.

@@ -5,6 +5,7 @@ public import CatLib.Modular.DatumOfRibbon
 public import CatLib.Modular.GaussSumTorsion
 public import CatLib.Modular.NormalizedRibbon
 public import CatLib.Modular.ProjectiveActionOver
+public import CatLib.TensorCategory.Condensation.FreeCentral
 public import CatLib.FusionCategory.Center.DeligneFactorization
 public import CatLib.FusionCategory.Center.MoritaCriterion
 public import CatLib.FusionCategory.Center.ProjectiveCongruence
@@ -267,11 +268,14 @@ open CategoryTheory MonoidalCategory
 -- center of twisted graded spaces gives the algebra of functions on G in the center.
 
 -- Proposition 8.8.10 · p. 213. For commutative algebra A, the free-module functor X ↦ X ⊗ A is
--- central. Partial proof. CatLib constructs the lift from the reverse braiding with the positive
--- module convention and explicit coequalizer hypotheses. Match the book’s module convention and
--- discharge preservation.
-#check CentralCondensation.induction
-#check CentralCondensation.inductionBraided
+-- central. The inverse crossing in the left action gives EGNO’s module tensor product. The lift
+-- uses the original source braiding on generators. Base rigidity supplies preservation of
+-- coequalizers. Rigidity of the module category is unnecessary.
+#check RightModules.negativeFreeMonoidal
+#check CentralCondensation.inductionForgetIso_monoidal
+#check RightModules.freeCentralStructure
+#check RightModules.freeCentralStructure_crossing
+#check RightModules.negativeFree_isTensorFunctor
 
 /-! ### §8.9. The Drinfeld morphism -/
 
