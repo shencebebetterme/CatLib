@@ -5,6 +5,8 @@ public import CatLib.HopfAlgebra.QuasiRep.GlobalDimension
 public import CatLib.TensorCategory.IntegralFiber.Classification
 public import CatLib.HopfAlgebra.GroupLikeOrder
 public import CatLib.TensorCategory.CanonicalImageDimension
+public import CatLib.TensorCategory.Distinguished.DoubleDual
+public import CatLib.HopfAlgebra.QuasiRep.Integrals
 
 public import CatLib.TensorCategory.CartanDegenerate
 public import CatLib.TensorCategory.DominantEquivalence
@@ -272,21 +274,38 @@ open CategoryTheory MonoidalCategory
 
 -- Take D(i) to be the simple quotient of the dual of Pᵢ and put ρ = D(0), where 0 labels the unit.
 
--- Lemma 6.4.1 · p. 126. Statement only. The simple object Xρ has a two-sided tensor inverse.
-#check IsTensorInvertible
+-- Lemma 6.4.1 · p. 126. The distinguished simple Xρ is invertible. The projective Hom
+-- calculation shows that Xρ ⊗ Xρ* has the class of the unit. In Mathlib, EGNO's X* is Xᘁ.
+#check exists_distinguishedObject
+#check IsDistinguishedObject.nonempty_iso
+#check IsDistinguishedObject.finrank_hom
+#check IsDistinguishedObject.finrank_hom_dual
+#check IsDistinguishedObject.isTensorInvertible
 
--- Lemma 6.4.2 · p. 126. Statement only. Tensoring the right dual of Pᵢ with Xρ on
--- the right gives P_D(i); the same formula holds for the simple quotients.
+-- Lemma 6.4.2 · p. 126. The dual Pᵢ* is isomorphic to P_{*i} ⊗ Xρ and has head *Xᵢ ⊗ Xρ.
+-- Here P_{*i} is the chosen projective cover of the opposite dual *Xᵢ.
+#check IsDistinguishedObject.dual_cover
+#check IsDistinguishedObject.dual_projective_iso
+#check IsDistinguishedObject.dual_simple_iso
 
--- Corollary 6.4.3 · p. 126. Statement only. For each simple and each projective cover,
--- the double left dual is isomorphic to Xρ* ⊗ (double right dual) ⊗ Xρ.
+-- Corollary 6.4.3 · p. 126. Iterating 6.4.2 gives Xᵢ** ≅ Xρ* ⊗ **Xᵢ ⊗ Xρ and
+-- the corresponding isomorphisms for projective covers, with either choice of cover.
+#check IsProjectiveCover.doubleDual_cover_iso
+#check IsDistinguishedObject.doubleDual_projective_iso
+#check IsDistinguishedObject.doubleDual_covers_iso
+#check IsDistinguishedObject.doubleDual_simple_iso
 
 -- Definition 6.4.4 · p. 127. The distinguished object is the simple covered by
 -- the dual of a projective cover of the tensor unit.
 #check IsDistinguishedObject
 
--- Corollary 6.4.5 · p. 127. Statement only. Every finite-dimensional quasi-Hopf
--- algebra H is isomorphic to its linear dual as a left H-module (the Frobenius property).
+-- Corollary 6.4.5 · p. 127. The dual regular projective has the same multiplicities as
+-- the regular projective. This gives H ≅ H* as left H-modules, with (aφ)(b) = φ(ba).
+#check QuasiFiberStructure.finrank_of_invertible
+#check QuasiFiberStructure.finrank_dual
+#check SimpleProjectiveCovers.integralRegularObject_selfDual
+#check QuasiBialgebra.IsQuasiHopf.exists_frobeniusEquiv
+#check QuasiBialgebra.IsQuasiHopf.frobenius
 
 -- Remark 6.4.6 · p. 127. Theorem 7.18.7 characterizes the same object using Hopf bimodules.
 
@@ -300,8 +319,14 @@ open CategoryTheory MonoidalCategory
 -- Remark 6.5.2 · p. 127. The basis sum in a finite group algebra is a two-sided integral.
 #check groupAlgebra_sum_mem_integrals
 
--- Proposition 6.5.3 · p. 127. Statement only. For a finite-dimensional quasi-Hopf algebra
--- the spaces of left and right integrals each have dimension one.
+-- Proposition 6.5.3 · p. 127. Under the Frobenius isomorphism the left integrals are
+-- precisely the preimages of multiples of ε. The antipode gives the right integral line.
+#check frobenius_mem_leftIntegrals
+#check frobenius_apply_leftIntegral
+#check finrank_leftIntegrals_of_frobenius
+#check QuasiAntipode.integralEquiv
+#check QuasiBialgebra.IsQuasiHopf.finrank_leftIntegrals
+#check QuasiBialgebra.IsQuasiHopf.finrank_rightIntegrals
 
 -- Example 6.5.4 · p. 127. Statement only. In the Taft algebra with generators g,x and
 -- parameter n, (∑ₐ gᵃ)xⁿ⁻¹ and xⁿ⁻¹(∑ₐ gᵃ), 0 ≤ a < n, span different integral lines.
