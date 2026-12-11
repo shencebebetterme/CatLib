@@ -25,8 +25,11 @@ def check_coverage():
     registry = (BOOK / "Coverage.md").read_text(encoding="utf-8")
     entries = [line for line in registry.splitlines() if "](Reading/Chapter" in line]
     expected = []
+    by_chapter = {}
     for reader in sorted((BOOK / "Reading").glob("Chapter*.lean")):
         source = reader.read_text(encoding="utf-8")
+        counts = Counter()
+        by_chapter[int(reader.stem.removeprefix("Chapter"))] = counts
         for heading in HEADING.finditer(source):
             kind, ref, pages, paragraph = heading.groups()
             line = source.count("\n", 0, heading.start()) + 1
@@ -49,13 +52,23 @@ def check_coverage():
                 raise ValueError(f"No checked evidence for {ref}")
             names = "<br>".join(f"`{term}`" for term in terms) or "—"
             expected.append((link, status, names))
+            counts[status] += 1
     for row, (link, status, names) in zip(entries, expected, strict=True):
         reference, statement, label, checks, scope, difficulty = row[2:-2].split(" | ")
         if (reference, label, checks) != (link, status, names):
             raise ValueError(f"Stale coverage entry for {link}")
         if not statement or not scope or (difficulty == "—") != (status in {"Fully proved", "Withdrawn"}):
             raise ValueError(f"Incomplete coverage entry for {link}")
-    print(f"{len(entries)} numbered coverage entries match their readers")
+    # A correct list of individual entries can still have a stale summary table.
+    columns = ("Fully proved", "Partially proved", "Statement only", "Conjecture", "Question", "Withdrawn")
+    by_chapter["All chapters"] = sum(by_chapter.values(), Counter())
+    for chapter, counts in by_chapter.items():
+        prefix = f"| [{chapter} ·" if isinstance(chapter, int) else "| **All chapters**"
+        rows = [line for line in registry.splitlines() if line.startswith(prefix)]
+        summary = [str(counts[label]) for label in columns] + [f"**{counts.total()}**"]
+        if len(rows) != 1 or rows[0][2:-2].split(" | ")[1:] != summary:
+            raise ValueError(f"Stale coverage summary for {chapter}: expected {summary}")
+    print(f"{len(entries)} numbered coverage entries and chapter totals match their readers")
 
 
 def audit(chapter):

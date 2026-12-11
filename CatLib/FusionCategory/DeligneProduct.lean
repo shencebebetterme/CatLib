@@ -4,13 +4,15 @@ public import CatLib.CategoryTheory.Linear.MatrixTensor
 public import CatLib.CategoryTheory.Linear.MonoidalTensorProduct
 public import CatLib.FusionCategory.Dimension.Deligne
 public import CatLib.FusionCategory.Equivalence
+public import CatLib.TensorCategory.Exactness.ProjectiveTensorPairing
 
-/-! # The Deligne tensor product of fusion categories
+/-! # The Deligne tensor product of multifusion categories
 
 Finite formal sums of pure pairs carry componentwise tensor product and
 duals. The multiplicity-space equivalence with vector spaces graded by pairs
 of simple labels supplies the abelian and semisimple structures. The
-resulting fusion category realizes the Deligne universal property.
+resulting multifusion category realizes the Deligne universal property.
+Only the last step, proving simplicity of the unit, uses fusion inputs.
 See EGNO, *Tensor Categories*, §§1.11 and 4.6.
 -/
 
@@ -21,10 +23,12 @@ namespace CatLib.DeligneTensorProduct
 universe u
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
-variable (k : Type u) [Field k] [IsAlgClosed k] (C D : Type (u+1)) [Category.{u} C] [Category.{u} D]
-  [FusionCategory k C] [FusionCategory k D]
+section Multifusion
 
-/-- The fusion Deligne model, with finite families of pure pairs as objects. -/
+variable (k : Type u) [Field k] [IsAlgClosed k] (C D : Type (u+1)) [Category.{u} C] [Category.{u} D]
+  [MultifusionCategory k C] [MultifusionCategory k D]
+
+/-- The matrix Deligne model, with finite families of pure pairs as objects. -/
 abbrev FusionProduct := Mat_ (LinearTensorProduct k C D)
 
 local notation "Q" => FusionProduct k C D
@@ -47,6 +51,69 @@ instance : (gradedProductEquivalence k C D).functor.Additive :=
 instance : (gradedProductEquivalence k C D).functor.Linear k :=
   inferInstanceAs ((Mat_.lift (multiplicityTensor (k := k) c d)).Linear k)
 
+/-- EGNO 4.6.2. The product of multifusion categories is multifusion.
+The tensor product and chosen duals are componentwise on pure pairs. -/
+@[instance_reducible] def multifusionProductCategory : MultifusionCategory k Q := by
+  let e := gradedProductEquivalence k C D
+  letI := abelianOfEquivalence e.functor
+  have ss := isFiniteSemisimple_of_equivalence e (GradedVec.semisimple k)
+  letI : Finite (SimpleClass G) := Finite.of_equiv _ (GradedVec.simpleClassEquiv k)
+  letI : Finite (SimpleClass Q) := Finite.of_equiv (SimpleClass G) (SimpleClass.equivOfEquivalence e).symm
+  letI : LocallyFinite k Q := {
+    hom_finite X Y := FiniteDimensional.of_injective (e.functor.mapLinearMap k) e.functor.map_injective
+    finite_length X := (ss X).hasFiniteLength }
+  letI : IsMultitensorCategory k Q := {}
+  letI := IsMultifusionCategory.ofSemisimple k Q ss
+  exact MultifusionCategory.ofExisting k Q
+
+attribute [local instance] multifusionProductCategory
+
+/-- The Deligne universal property for the matrix model of the multifusion product.
+`ofMultifusion` is the same universal property in the graded model. -/
+def ofMultifusionMatrix : DeligneTensorProduct.{u,u+1} k C D Q := by
+  let (X : C) : Projective X :=
+    projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) X
+  let (X : D) : Projective X :=
+    projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) X
+  let (X : Q) : Projective X :=
+    projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) X
+  apply ofSemisimpleGenerators k (Mat_.embedding L) (Functor.FullyFaithful.ofFullyFaithful _)
+  intro M
+  let e := (Fintype.equivFin M.ι).symm
+  refine ⟨_, fun i => M.X (e i), ⟨?_⟩⟩
+  exact biproduct.whiskerEquiv (g := fun i => (Mat_.embedding L).obj (M.X i)) e
+    (fun _ => Iso.refl _) ≪≫ (Mat_.isoBiproductEmbedding M).symm
+
+/-- The universal exterior bifunctor agrees with the one-by-one matrix on each pure pair. -/
+def ofMultifusionExteriorIso :
+    (ofMultifusionMatrix k C D).tensor.obj ≅ LinearTensorProduct.exterior k C D ⋙ Mat_.embedding L := by
+  let (X : C) : Projective X :=
+    projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) X
+  let (X : D) : Projective X :=
+    projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) X
+  exact exteriorOfGeneratorsIso k (Mat_.embedding L)
+
+/-- The exterior bifunctor for the constructed model is strong monoidal. -/
+instance ofMultifusionExteriorMonoidal : (ofMultifusionMatrix k C D).tensor.obj.Monoidal :=
+  Functor.Monoidal.transport (ofMultifusionExteriorIso k C D).symm
+
+/-- The comparison from the singleton-matrix functor respects the tensor constraints. -/
+instance ofMultifusionExteriorIso_isMonoidal :
+    (ofMultifusionExteriorIso k C D).symm.hom.IsMonoidal :=
+  Functor.Monoidal.natTransIsMonoidal_of_transport (ofMultifusionExteriorIso k C D).symm
+
+end Multifusion
+
+section Fusion
+
+variable (k : Type u) [Field k] [IsAlgClosed k] (C D : Type (u+1)) [Category.{u} C] [Category.{u} D]
+  [FusionCategory k C] [FusionCategory k D]
+
+local notation "Q" => FusionProduct k C D
+local notation "L" => LinearTensorProduct k C D
+local notation "c" => labelEquiv k C
+local notation "d" => labelEquiv k D
+
 /-- The matrix tensor unit corresponds to the graded line indexed by the two tensor units. -/
 def gradedUnitIso : (gradedProductEquivalence k C D).functor.obj (𝟙_ Q) ≅
     GradedVec.line k ((c).symm (fusionUnitClass k), (d).symm (fusionUnitClass k)) := by
@@ -62,43 +129,25 @@ def gradedUnitIso : (gradedProductEquivalence k C D).functor.obj (𝟙_ Q) ≅
 /-- The inherited matrix category is a fusion category for every pair of fusion categories
 over an algebraically closed field. Its tensor product and rigid structure are componentwise on pairs. -/
 @[instance_reducible] def fusionProductCategory : FusionCategory k Q := by
+  letI := multifusionProductCategory k C D
   let e := gradedProductEquivalence k C D
-  letI := abelianOfEquivalence e.functor
-  have ss := isFiniteSemisimple_of_equivalence e (GradedVec.semisimple k)
-  letI : Finite (SimpleClass G) := Finite.of_equiv _ (GradedVec.simpleClassEquiv k)
-  letI : Finite (SimpleClass Q) := Finite.of_equiv (SimpleClass G) (SimpleClass.equivOfEquivalence e).symm
-  letI : LocallyFinite k Q := {
-    hom_finite X Y := FiniteDimensional.of_injective (e.functor.mapLinearMap k) e.functor.map_injective
-    finite_length X := (ss X).hasFiniteLength }
-  letI : IsMultitensorCategory k Q := {}
   letI : Simple (e.functor.obj (𝟙_ Q)) := Simple.of_iso (gradedUnitIso k C D)
   letI : Simple (𝟙_ Q) := e.functor.simple_of_simple_obj _
-  letI := IsFusionCategory.ofSemisimple k Q ss (split_of_isAlgClosed Q k (𝟙_ Q))
+  letI : IsFusionCategory k Q :=
+    { (inferInstance : IsMultifusionCategory k Q) with
+      unit_scalars := split_of_isAlgClosed Q k (𝟙_ Q) }
   exact FusionCategory.ofExisting k Q
 
 attribute [local instance] fusionProductCategory
 
 /-- The abelian universal property of the fusion product. -/
-def ofFusion : DeligneTensorProduct.{u,u+1} k C D Q := by
-  let (X : C) : Projective X := FusionCategory.projective k X
-  let (X : D) : Projective X := FusionCategory.projective k X
-  let (X : Q) : Projective X := FusionCategory.projective k X
-  apply ofSemisimpleGenerators k (Mat_.embedding L) (Functor.FullyFaithful.ofFullyFaithful _)
-  intro M
-  let e := (Fintype.equivFin M.ι).symm
-  exact ⟨_, fun i => M.X (e i), ⟨biproduct.whiskerEquiv (g := fun i => (Mat_.embedding L).obj (M.X i)) e (fun _ => Iso.refl _) ≪≫
-    (Mat_.isoBiproductEmbedding M).symm⟩⟩
+abbrev ofFusion : DeligneTensorProduct.{u,u+1} k C D Q :=
+  ofMultifusionMatrix k C D
 
 /-- The universal exterior bifunctor agrees with the one-by-one matrix on each pure pair. -/
-def ofFusionExteriorIso :
-    (ofFusion k C D).tensor.obj ≅ LinearTensorProduct.exterior k C D ⋙ Mat_.embedding L := by
-  let (X : C) : Projective X := FusionCategory.projective k X
-  let (X : D) : Projective X := FusionCategory.projective k X
-  let (X : Q) : Projective X := FusionCategory.projective k X
-  exact exteriorOfGeneratorsIso k (Mat_.embedding L)
-
-/-- The exterior bifunctor for the constructed model is strong monoidal. -/
-instance : (ofFusion k C D).tensor.obj.Monoidal := Functor.Monoidal.transport (ofFusionExteriorIso k C D).symm
+abbrev ofFusionExteriorIso :
+    (ofFusion k C D).tensor.obj ≅ LinearTensorProduct.exterior k C D ⋙ Mat_.embedding L :=
+  ofMultifusionExteriorIso k C D
 
 /-- Unconditional multiplicativity of the global FP dimension of the constructed fusion product. -/
 theorem fusionProduct_globalFPDim :
@@ -109,5 +158,7 @@ theorem fusionProduct_globalFPDim :
 theorem fusionProduct_objFPDim (X : C) (Y : D) :
     fusionFPDim k ((ofFusion k C D).tensor.obj.obj (X,Y)) = fusionFPDim k X * fusionFPDim k Y :=
   RightExactBilinearFunctor.fpDim_obj k _ _ _
+
+end Fusion
 
 end CatLib.DeligneTensorProduct

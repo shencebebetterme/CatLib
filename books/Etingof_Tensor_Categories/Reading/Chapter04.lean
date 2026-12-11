@@ -2,6 +2,7 @@ module
 
 public import CatLib.TensorCategory.OneSidedRigidity
 public import CatLib.TensorCategory.UnitExtensionVec
+public import CatLib.TensorCategory.DeligneTensorLift
 public import CatLib.TensorCategory.ExactQuantumTrace
 public import CatLib.TensorCategory.GrothendieckDimension
 public import CatLib.TensorCategory.Pivotal.Character
@@ -297,16 +298,30 @@ section Chapter04
 
 /-! ### §4.6. Deligne’s tensor product of tensor categories -/
 
--- Proposition 4.6.1 · p. 73. The factorwise tensor product equips the Deligne product of two
--- multiring categories with a multiring structure. The ring and rigidity conditions pass to the
--- product. Partial proof. The construction realizes the product for fusion inputs. Supply the
--- general multiring structure and compatibility.
-#check DeligneTensorProduct.ofFusion
-#check DeligneTensorProduct.ofFusionExteriorIso
+-- Proposition 4.6.1 · p. 73. The Deligne product of multiring categories is multiring.
+-- Ring, multitensor and tensor structures pass to the product. Partial proof. The chosen
+-- Deligne products give right exact linear lifts T_C and T_D. Their exterior product, after
+-- the middle swap on pure inputs, has the required factorwise formula. Exactness as in
+-- 1.11.2, coherent regrouping on all objects, the unit and duality remain in general.
+#check MultiringCategory.tensorBilinear
+#check DeligneTensorProduct.tensorLift
+#check DeligneTensorProduct.tensorLiftIso
+#check DeligneTensorProduct.mapFunctors
+#check DeligneTensorProduct.mapFunctorsIso
+#check DeligneTensorProduct.factorwiseMultiplication
+#check DeligneTensorProduct.factorwiseMultiplicationIso
+#check DeligneTensorProduct.multiplicationOnPairsIso
+#check DeligneTensorProduct.ofMultifusionExteriorIso
+#check DeligneTensorProduct.ofMultifusionExteriorIso_isMonoidal
 
--- Corollary 4.6.2 · p. 73. Deligne products preserve the respective tensor, multitensor, fusion
--- and multifusion conditions. Partial proof. The fusion product is available. Extend preservation
--- to the multitensor, multifusion and nonsemisimple tensor cases.
+-- Corollary 4.6.2 · p. 73. Deligne products preserve the respective tensor, multitensor,
+-- fusion and multifusion conditions. Partial proof. Over an algebraically closed field the
+-- matrix model gives both semisimple clauses, with no simplicity hypothesis on the units
+-- for multifusion. The nonsemisimple tensor and multitensor cases still need 4.6.1.
+#check DeligneTensorProduct.multifusionProductCategory
+#check DeligneTensorProduct.ofMultifusionMatrix
+#check DeligneTensorProduct.ofMultifusionExteriorMonoidal
+#check DeligneTensorProduct.fusionProductCategory
 #check DeligneTensorProduct.ofFusion
 #check DeligneTensorProduct.fusionProduct_globalFPDim
 
