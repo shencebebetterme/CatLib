@@ -1,6 +1,6 @@
 import CatLib.FusionCategory.Deformation.AssociatorOrbit
 import CatLib.FusionCategory.Deformation.AssociatorEquivalence
-import CatLib.FusionCategory.Deformation.AssociatorReconstruction
+import CatLib.FusionCategory.Deformation.AssociatorBasedRing
 
 /-! # Clients of the polynomial associator scheme -/
 
@@ -94,3 +94,19 @@ example (e : I ≃ SimpleClass C) (split : IsSplit k C)
 #print axioms exists_associatorPoint_of_multiplicities
 
 end Reconstruction
+
+section BasedRing
+variable {R : Type*} [Ring R] {B : BasedRingData I R}
+    {C : Type*} [Category.{0} C] [FusionCategory k C] [IsAlgClosed k]
+    (Q : Categorification B k C)
+
+example : Nonempty (FusionCategory k Q.associator.Space) := ⟨Q.associatorFusion⟩
+example : Nonempty Q.associatorEquivalence.functor.Monoidal := ⟨inferInstance⟩
+example (h : B.IsUnital) : Nonempty ((B.recouplingRules h).Recoupling k) := ⟨Q.associator⟩
+
+#print axioms PositiveBasis.card_slots
+#print axioms Categorification.coeff_eq_multiplicity
+#print axioms Categorification.associatorFusion
+#print axioms Categorification.exists_recoupling
+
+end BasedRing
