@@ -4,6 +4,9 @@ public import CatLib.TensorCategory.OneSidedRigidity
 public import CatLib.TensorCategory.UnitExtensionVec
 public import CatLib.TensorCategory.DeligneTensorLift
 public import CatLib.TensorCategory.GroupRingClassification
+public import CatLib.RepresentationTheory.Chevalley
+public import CatLib.RepresentationTheory.UnipotentInvariants
+public import CatLib.TensorCategory.LoewyCriterion
 public import CatLib.TensorCategory.ExactQuantumTrace
 public import CatLib.TensorCategory.GrothendieckDimension
 public import CatLib.TensorCategory.Pivotal.Character
@@ -526,11 +529,31 @@ section Chapter04
 
 /-! ### §4.12. Chevalley property of tensor categories -/
 
--- Theorem 4.12.1 · p. 81. Statement only. Over a characteristic-zero field, tensor products of
--- simple finite-dimensional representations of a group or Lie algebra are semisimple.
+-- Theorem 4.12.1 · p. 81. In characteristic zero, the tensor product of two simple
+-- finite-dimensional representations of a group or Lie algebra is semisimple. Partial proof.
+-- The group cases below cover finite images, commuting images over an algebraically closed
+-- field, and complex unitary representations. For Lie algebras, solvable ideals act by
+-- scalars under the indicated splitting hypotheses. The general algebraic envelope,
+-- complete reducibility for reductive groups and the unrestricted Lie case remain open.
+#check RepresentationTheory.semisimple_iff_of_span_eq
+#check RepresentationTheory.chevalley_group_of_finite_image
+#check RepresentationTheory.chevalley_group_of_commute
+#check RepresentationTheory.chevalley_group_of_unitary
+#check RepresentationTheory.scalar_action_of_solvable_ideal
+#check RepresentationTheory.tensor_scalar_action_of_solvable_ideal
+#check RepresentationTheory.lieTensorSubmoduleEquiv
+#check RepresentationTheory.chevalley_lie_of_solvable
 
--- Lemma 4.12.2 · p. 81. Statement only. The algebraic group obtained by Zariski closure of the
--- image of a completely reducible representation in the proof is reductive.
+-- Lemma 4.12.2 · p. 81. A Zariski-closed subgroup of GL(V) acting completely reducibly
+-- on V is reductive. Partial proof. Over any field a normal subgroup of unipotent operators
+-- acts trivially, and is trivial for a faithful representation. The bridge to the geometric
+-- unipotent radical and the algebraic-group definition of reductivity is still missing.
+#check RepresentationTheory.normalInvariants
+#check RepresentationTheory.isTrivial_of_irreducible_of_normal_fixed
+#check RepresentationTheory.isTrivial_of_semisimple_of_normal_fixed
+#check RepresentationTheory.exists_nonzero_fixed_of_unipotent
+#check RepresentationTheory.isTrivial_of_semisimple_of_normal_unipotent
+#check RepresentationTheory.eq_bot_of_faithful_of_normal_unipotent
 
 -- Definition 4.12.3 · p. 81. The Chevalley property requires semisimple objects to form a tensor
 -- subcategory.
@@ -549,12 +572,26 @@ section Chapter04
 #check PointedTensorCategory
 #check PointedFusionCategory
 
--- Proposition 4.12.6 · p. 81. Statement only. Under the Chevalley property the Loewy length of X ⊗
--- Y is bounded by the sum of lengths in the Loewy filtration of X and Y minus one (for nonzero
--- objects).
+-- Proposition 4.12.6 · pp. 81–82. With the Chevalley property, the Loewy length of X ⊗ Y
+-- is at most Lw(X) + Lw(Y) − 1, and Cᵢ ⊗ Cⱼ lies in Cᵢ₊ⱼ. Modulo the preceding target
+-- layer, the map on each pair of layers factors through the tensor of successive quotients.
+-- This source is semisimple, so its image lies in the socle of the target quotient.
+#check IsSocle.factors
+#check shortExact_pullback_cokernel
+#check tensor_quotient_desc
+#check HasChevalleyProperty.tensor_step
+#check IsSocleLayer.tensor_factors
+#check IsSocleLayer.tensor_top
+#check HasChevalleyProperty.loewyLength_tensor_le
+#check HasChevalleyProperty.tensor_mem_coradical
 
--- Remark 4.12.7 · p. 82. The inequality applied to pairs of simples conversely gives the Chevalley
--- property.
+-- Remark 4.12.7 · p. 82. The bound on pairs of simples suffices for the Chevalley property.
+#check simple_leftDual_of_simple
+#check simple_rightDual_of_simple
+#check IsFiniteSemisimple.duals
+#check hasChevalleyProperty_iff_simple_tensor
+#check loewyLength_le_one_iff
+#check hasChevalleyProperty_iff_loewyLength_simple_tensor_le
 
 /-! ### §4.13. Groupoids -/
 

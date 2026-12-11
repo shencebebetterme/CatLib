@@ -16,6 +16,9 @@ public import CatLib.TensorCategory.OneSidedRigidity
 public import CatLib.TensorCategory.UnitExtensionVec
 public import CatLib.TensorCategory.DeligneTensorLift
 public import CatLib.TensorCategory.GroupRingClassification
+public import CatLib.RepresentationTheory.Chevalley
+public import CatLib.RepresentationTheory.UnipotentInvariants
+public import CatLib.TensorCategory.LoewyCriterion
 public import CatLib.CategoryTheory.Abelian.ExternalEnd
 public import CatLib.CategoryTheory.Abelian.SubquotientImageFiniteness
 public import CatLib.CategoryTheory.Abelian.KrullSchmidt

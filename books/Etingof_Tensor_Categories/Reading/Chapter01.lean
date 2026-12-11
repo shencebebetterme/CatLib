@@ -4,6 +4,7 @@ public import CatLib.CategoryTheory.Abelian.TensorAdjunction
 public import CatLib.CategoryTheory.Abelian.ExternalEnd
 public import CatLib.CategoryTheory.Abelian.SubquotientImageFiniteness
 public import CatLib.CategoryTheory.Abelian.Coradical
+public import CatLib.CategoryTheory.Abelian.LoewyLength
 public import CatLib.HopfAlgebra.BasicAlgebraUniqueness
 public import CatLib.HopfAlgebra.CoendCongr
 public import CatLib.HopfAlgebra.SkewPrimitiveNaturality
@@ -530,13 +531,22 @@ end
 -- Definition 1.13.1 · p. 16. The socle filtration starts with the maximal semisimple subobject; each
 -- next layer is the socle of the preceding quotient.
 #check IsSocle
+#check HasFiniteLength.exists_semisimple_socle
+#check exists_semisimple_socle
+#check IsSocle.semisimple
 #check IsSocleLayer
 #check IsSocleLayer.unique
+#check IsSocleLayer.exists_layer
+#check exists_socleLayer_top
+#check loewyLength
+#check loewyLength_spec
+#check loewyLength_le
 
 -- Definition 1.13.2 · p. 17. Filtering by the number of socle layers gives the categorical coradical
 -- filtration. Matrix coefficients of comodules in each stage give the coalgebra filtration.
 #check coradicalFiltration
 #check coradicalFiltration_mono
+#check mem_coradicalFiltration_iff_loewyLength_le
 
 -- Exercise 1.13.3(i) · p. 17. The dual version uses the annihilators of powers of the
 -- Jacobson radical. The stages increase and exhaust the coalgebra in arbitrary dimension.
