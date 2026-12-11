@@ -7,6 +7,7 @@ public import CatLib.FusionCategory.Finiteness.GrothendieckMaps
 public import CatLib.FusionCategory.Finiteness.Pivotal
 public import CatLib.FusionCategory.Finiteness.FiberFunctors
 public import CatLib.FusionCategory.Finiteness.ModuleCategories
+public import CatLib.FusionCategory.Finiteness.RankFiniteness
 public import CatLib.FusionCategory.Finiteness.RankSubspaces
 public import CatLib.FusionCategory.Finiteness.SmallRank
 public import CatLib.FusionCategory.Dimension.Lagrange

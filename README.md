@@ -41,6 +41,8 @@ The book indexes import chapters in printed order. Open a chapter at its numbere
 [`CatLib.Models`](CatLib/Models.lean) collects constructions and catalogs independently of
 [`CatLib.Classification`](CatLib/Classification.lean). Individual modules give narrower imports. See the [arithmetic of dimensions](results/ArithmeticOfDimensions.lean) and [modular rank-finiteness](results/ModularRankFiniteness.lean) readers for the hypotheses of the dimension and conductor estimates.
 
+[Ocneanu finiteness](CatLib/FusionCategory/Finiteness/Categorifications.lean) counts realizations of a fixed based ring up to linear tensor equivalence. [Modular rank-finiteness](CatLib/FusionCategory/Finiteness/RankFiniteness.lean) counts complex modular categories of bounded rank up to linear ribbon equivalence. Its arithmetic proof uses the [included Lean sources for the unit equation theorem](vendor/SubspaceTheorems/README.md).
+
 | Working with | Start here |
 | --- | --- |
 | Finite abelian and tensor categories | [Finite abelian categories](CatLib/CategoryTheory/Abelian/Finite.lean), [tensor categories](CatLib/TensorCategory/Basic.lean), [duals](CatLib/CategoryTheory/Monoidal/Duality/DualUniqueness.lean) |

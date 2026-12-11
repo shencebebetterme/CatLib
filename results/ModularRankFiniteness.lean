@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Finiteness.RankFiniteness
 public import CatLib.FusionCategory.Finiteness.RankSubspaces
 public import CatLib.FusionCategory.Finiteness.SmallRank
 
@@ -11,12 +12,21 @@ open CatLib CatLib.FusionCenter
 -- numbering and preserves the linear tensor structure, braiding and twist.
 #check ModularRankModel
 #check ModularRankModel.ribbonSetoid
+#check ModularRankModel.finite
+
+-- A bound on rank gives finitely many ribbon classes and possible
+-- global FP dimensions. Representatives come from the given family.
+#check finite_modular_family_of_rank_le
+#check finite_modular_quotient_of_rank_le
+#check modular_globalFPDim_le_of_rank_le
+#check finite_modular_dimensions_of_rank_le
+
+-- Equivalent criteria for finiteness of ribbon classes.
 #check finite_ribbon_quotient_iff_finite_tables
 #check finite_ribbon_quotient_iff_bounded_dimension
 #check finite_ribbon_quotient_iff_bounded_rank_and_multiplicity
 
--- Unconditional results include all ranks in the weakly integral case
--- and every modular category of rank at most three.
+-- Independent proofs for weakly integral categories and small ranks.
 #check ModularRankModel.finite_weaklyIntegral
 #check ModularRankModel.finite_of_rank_le_three
 #check finite_tensor_family_of_rank_le_three
@@ -26,16 +36,19 @@ open CatLib CatLib.FusionCenter
 #check rankConductor
 #check rankUnits_fg
 #check rankSolutions
+#check finite_properUnitSolutions
+#check rankSolutions_finite
 #check modular_rank_solution
 #check modular_table_rank_solution
 #check ModularRankModel.finite_iff_finite_inverseDimension
 #check ModularRankModel.finite_iff_uniform_exponent
+#check ModularRankModel.uniform_exponent
+#check ModularRankModel.finite_of_rankSolutions
 
--- The unrestricted reduction still requires an arithmetic estimate.
--- Each conditional theorem displays the remaining input explicitly.
+-- An alternative derivation from a subspace estimate uses hyperplane covers.
+-- The theorem ModularRankModel.finite above has no such premise.
 #check SUnits.prod_weight
 #check UnitEquation.SubspaceBound.hyperplaneCover
 #check UnitEquation.HyperplaneCover.finite_properUnitSolutions
 #check rankSubspaceEstimate
-#check ModularRankModel.finite_of_rankSolutions
 #check ModularRankModel.finite_of_subspace

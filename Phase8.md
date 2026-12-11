@@ -7,7 +7,7 @@ The goals below distinguish infinitesimal rigidity from finiteness up to equival
 1. **Deformations.** Central induction and the relative center of `F : C ⥤ D` give a relative injective resolution. Applying `Hom(P,−)` gives Davydov–Yetter cohomology. A splitting in `Z(C)` gives `Hⁿ_DY(F) = 0` for `n > 0`. The identity functor and a general tensor functor yield the two forms of cohomological Ocneanu rigidity.
 2. **Finiteness.** For fixed fusion rules, count linear tensor equivalence classes of realizations. For fixed source and target count monoidal natural isomorphism classes of tensor functors. Bounds on the images of simples control the underlying linear functors. Passing from vanishing tangent classes to finiteness of orbits requires a separate argument.
 3. **Divisibility.** A fusion subcategory `D ⊆ C` has algebraic integer index `FPdim(C) / FPdim(D)`. For a complex spherical fusion category, Cauchy's theorem compares the prime ideals dividing the spherical global dimension and the Frobenius–Schur exponent in the cyclotomic integer ring of the exponent.
-4. **Rank.** For each rank, bound modular fusion rules, then control their realizations and ribbon structures up to braided ribbon equivalence. The arithmetic approach uses Cauchy's theorem, a conductor bound and finiteness of nondegenerate unit equations.
+4. **Rank.** For any bound on the rank, there are finitely many complex modular categories up to linear ribbon equivalence. A conductor bound and categorical Cauchy place the normalized dimension rows in one unit equation per rank. Its finite solution set bounds the fusion rules, so Ocneanu finiteness applies.
 5. **Analytic tests.** The fusion algebra and the weighted function algebra are related by a Fourier transform. Positivity of the dual convolution is necessary for a unitary categorification. Negative tests must apply to categories realizing the input rules.
 6. **Reduction.** Good reduction at `p` requires a common integral form with matching fusion rules, semisimple rigid special fiber and the prescribed geometric generic fiber. For group-theoretical fusion categories the predicted good primes are precisely those dividing no simple FP dimension.
 
@@ -49,11 +49,20 @@ The fixed-ring construction uses `k : Type`, finite labels in `Type` and `Catego
 
 ### Phase 8B — Modular rank-finiteness
 
-**[Unconditional cases](Tests/ModularFiniteness.lean).** The equivalence relation on `ModularRankModel n` forgets the numbering of the simple classes and preserves the linear tensor structure, braiding and twist. `ModularRankModel.finite_weaklyIntegral` covers every rank. [The low-rank result](Tests/SmallRankFiniteness.lean) `ModularRankModel.finite_of_rank_le_three` needs no weak-integrality assumption. The library also gives finite families of tensor representatives and ribbon classes under a bound on global FP dimension.
+**[Rank-finiteness](Tests/UnrestrictedModularRank.lean).** For each `n : ℕ`, [`ModularRankModel.finite`](CatLib/FusionCategory/Finiteness/RankFiniteness.lean) proves `Finite (Quotient (ModularRankModel.ribbonSetoid n))`. The equivalence relation forgets the numbering of the simples and preserves the complex linear tensor structure, braiding and twist. The theorem requires neither weak integrality nor pseudo-unitarity.
 
-**[Reduction for arbitrary rank](Tests/RankArithmetic.lean).** A uniform twist conductor and categorical Cauchy put the normalized weights `|dᵢ|² / ∑ⱼ |dⱼ|²` in a fixed finitely generated group of units in a cyclotomic number field. Each row is positive with sum one. The Perron character and field norm bound the fusion tables from these arithmetic data. Finitely many tables give finitely many ribbon classes via Phase 8A. Theorems `ModularRankModel.finite_iff_uniform_exponent` and `finite_iff_finite_inverseDimension` give equivalent criteria.
+```text
+rank → twist conductor and finite prime support → finitely generated group Γ
+categorical Cauchy → positive dimension rows in Γ with sum one
+unit equation theorem → finite rows → bounded fusion tables
+Ocneanu finiteness + transport of braidings and twists → finite ribbon classes
+```
 
-**[The remaining number-theoretic step](Tests/RankSubspaces.lean).** `ModularRankModel.finite_of_subspace` has the explicit premise `rankSubspaceEstimate n`. This is the exponent-one subspace estimate for independent systems of linear forms on unit tuples in the rank field. At each place, replacing a maximal coordinate form by the sum gives the required product inequality by the product formula. From a finite hyperplane cover, a minimal vanishing relation bounds a ratio of two coordinates. Merging the two terms then proves finiteness of proper solutions by induction. The subspace estimate itself is unproved, so this is a conditional result for unrestricted rank.
+1. **[Arithmetic of the rows](Tests/RankArithmetic.lean).** At fixed rank the weights `|dᵢ|² / ∑ⱼ |dⱼ|²` lie in a single finitely generated subgroup of the units of a cyclotomic field. Positivity excludes nonempty vanishing subsums. [`finite_properUnitSolutions`](CatLib/NumberTheory/UnitEquationFiniteness.lean) applies the several-variable unit equation theorem to an arbitrary finitely generated subgroup of a number field's units. The [upstream Lean sources and compatibility notes](vendor/SubspaceTheorems/README.md) are included for reproducible builds.
+2. **[Dimensions and fusion tables](Tests/BoundedModularRank.lean).** The Perron entry of the row is `1 / FPdim(C)`. This gives a uniform dimension bound and finitely many possible global FP dimensions for all ranks `n ≤ N`, with arbitrary object and Hom universes. The field norm also bounds fusion coefficients. The theorem `ModularRankModel.uniform_exponent` gives a uniform power of the rank conductor clearing the denominator of `1 / dim(C)`.
+3. **[Ribbon equivalence](Tests/ModularFiniteness.lean).** At each table, transport of braidings and twists refines finitely many tensor classes to finitely many ribbon classes. For any family of ranks at most `N`, `finite_modular_family_of_rank_le` selects a finite set of representatives within that family. As in the fixed-ring theorem, the categorical quotients allow arbitrary object universes and use `Category.{0}`.
+
+There are also independent proofs for [weakly integral categories](Tests/ModularFiniteness.lean) and [rank at most three](Tests/SmallRankFiniteness.lean). An [alternative reduction via hyperplane covers](Tests/RankSubspaces.lean) takes the explicit hypothesis `rankSubspaceEstimate n`. The main theorem uses the proved unit equation theorem directly.
 
 ### Other finiteness results
 
@@ -72,9 +81,8 @@ The fixed-ring construction uses `k : Type`, finite labels in `Type` and `Catego
 
 ## Remaining dependencies
 
-1. The unrestricted modular rank theorem still requires the number-field subspace estimate described above, or an independent uniform denominator bound.
-2. The Schur obstruction for an arbitrary unbraided unitary fusion category still requires a categorical positivity argument for higher-dimensional representation coefficients.
-3. The common-ring reduction predicate uses a linear tensor equivalence in characteristic zero and a rigid special fiber. Connecting the new recoupling presentations to an integral form, comparison with lifting along a prescribed p-adic embedding and sufficiency of the simple-dimension test for all group-theoretical categories remain to be proved.
+1. The Schur obstruction for an arbitrary unbraided unitary fusion category still requires a categorical positivity argument for higher-dimensional representation coefficients.
+2. The common-ring reduction predicate uses a linear tensor equivalence in characteristic zero and a rigid special fiber. Connecting the new recoupling presentations to an integral form, comparison with lifting along a prescribed p-adic embedding and sufficiency of the simple-dimension test for all group-theoretical categories remain to be proved.
 
 ## References
 
@@ -82,6 +90,7 @@ The fixed-ring construction uses `k : Type`, finite labels in `Type` and `Catego
 - Gainutdinov, Haferkamp and Schweigert, [Davydov–Yetter cohomology, comonads and Ocneanu rigidity](https://arxiv.org/abs/1910.06094), §3.
 - Faitg, Gainutdinov and Schweigert, [Davydov–Yetter cohomology and relative homological algebra](https://arxiv.org/abs/2202.12287), §§2 and 4.
 - Bruillard, Ng, Rowell and Wang, [Rank-finiteness for modular categories](https://arxiv.org/abs/1310.7050), §3.
+- Ralf Stephan, [Subspace Theorems, the several-variable unit equation](https://github.com/rwst/Subspace-Theorems/blob/e345643c2531c6902c38d316c3490f5b55b182cc/DiophantineApproximation/UnitEquationSeveral.lean#L489).
 - Evertse, [The Subspace Theorem](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-subspace.pdf), for the number-theoretic input.
 - Liu, Palcoux and Wu, [Fusion bialgebras and Fourier analysis](https://arxiv.org/abs/1910.12059), §§2 and 8.
 - Etingof, Nikshych and Ostrik, [On a necessary condition for unitary categorification of fusion rings](https://arxiv.org/abs/2102.13239), Theorem 4.1.

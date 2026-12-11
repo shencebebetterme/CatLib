@@ -13,8 +13,9 @@ For any family of rank-`n` complex modular categories, the following are equival
 
 The forward implication uses character independence on the based rings.
 Categorical Cauchy places each inverse dimension in the fixed localization,
-and the field-norm bound gives the converse. The issue for unrestricted
-rank-finiteness is uniformity of the exponent across the whole family.
+and the field-norm bound gives the converse. The theorem
+`ModularRankModel.uniform_exponent` in `RankFiniteness` gives the common
+exponent for all complex modular categories of rank `n`.
 -/
 
 @[expose] public section

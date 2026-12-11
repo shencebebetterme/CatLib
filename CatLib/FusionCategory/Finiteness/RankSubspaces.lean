@@ -6,9 +6,10 @@ public import CatLib.NumberTheory.SUnitSubspaces
 /-!
 # From the number-field subspace estimate to modular rank-finiteness
 
-The only external premise below is a height inequality with an exceptional
-union of linear subspaces. All intervening steps, including proper unit
-finiteness and passage to ribbon equivalence classes, are proved here.
+This alternative proof starts with a height inequality outside a finite
+union of linear subspaces. It derives proper unit finiteness and then
+finiteness of ribbon classes. The unconditional `ModularRankModel.finite`
+in `RankFiniteness` uses the several-variable unit equation theorem directly.
 
 See Bruillard, Ng, Rowell and Wang, *Rank-finiteness for modular categories*,
 Theorems 3.1 and 3.19.
