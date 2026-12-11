@@ -67,7 +67,9 @@ private theorem lift_self_centralizing (S : Sub) (j : SimpleClass S.Category)
   have amb : Centralizes j.rep.obj j.rep.obj := congrArg S.property.ι.map h
   exact ((amb.of_mono_right e.hom).symm.of_mono_right e.hom)
 
-private theorem rank_lt (S : Sub) (lt : S < ⊤) [Fintype (SimpleClass S.Category)] :
+/-- A proper fusion subcategory has fewer simple isomorphism classes than
+the ambient category. This gives a natural measure for categorical induction. -/
+theorem ClosedSimpleClasses.rank_lt_of_lt_top (S : Sub) (lt : S < ⊤) [Fintype (SimpleClass S.Category)] :
     Fintype.card (SimpleClass S.Category) < Fintype.card (SimpleClass C) := by
   classical
   have missing : ∃ i, ¬S.mem i := by
@@ -127,7 +129,7 @@ private theorem primePower_self_centralizing (n : ℕ) (p : ℕ) (hp : p.Prime) 
           intro X
           rw [T.fpDim_obj]
           exact integral X.obj
-        obtain ⟨j,nu,hc⟩ := ih _ ((rank_lt T properT).trans_eq rank) rfl ndT intT x nz ((T.fpDim_obj _).trans dx)
+        obtain ⟨j,nu,hc⟩ := ih _ ((T.rank_lt_of_lt_top properT).trans_eq rank) rfl ndT intT x nz ((T.fpDim_obj _).trans dx)
         exact lift_self_centralizing T j nu hc
       obtain ⟨m',_,em⟩ := (Nat.dvd_prime_pow hp).mp (prod ▸ dvd_mul_right m l)
       obtain ⟨l',_,el⟩ := (Nat.dvd_prime_pow hp).mp (prod ▸ dvd_mul_left l m)

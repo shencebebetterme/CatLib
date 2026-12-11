@@ -1,5 +1,17 @@
 module
 
+public import CatLib.FusionCategory.SuperWitt.TwoPrimeTannakian
+public import CatLib.TensorCategory.SchurObstruction
+
+public import CatLib.FusionCategory.Grading.CenterCategoricalDimension
+public import CatLib.FusionCategory.Grading.CategoricalDimension
+
+public import CatLib.FusionCategory.Symmetric.FreeSummands
+
+public import CatLib.FusionCategory.Grading.NeutralDescentEquivalence
+
+public import CatLib.FusionCategory.Grading.PrimePowerCenter
+
 public import CatLib.FusionCategory.Grading.NeutralDescent
 
 public import CatLib.FusionCategory.Sphericalization.Equivariantization

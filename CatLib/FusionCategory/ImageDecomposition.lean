@@ -126,10 +126,11 @@ variable [CharZero k] (ff : F.FullyFaithful) (gg : G.FullyFaithful)
   (test : ∀ W, G.essImage W ↔ ∀ X, Centralizes (F.obj X) W)
   (nd : IsMugerNondegenerate C)
 
-omit [CharZero k] in
-include ff nd in
 /-- A fully faithful braided tensor functor on nondegenerate `C` has nondegenerate image. -/
-theorem nondegenerate_image [Fintype (SimpleClass E)] : IsMugerNondegenerate (classes k F ff).Category := by
+theorem nondegenerate_image (k : Type*) [Field k] [IsAlgClosed k] {C E : Type*}
+    [Category* C] [Category* E] [BraidedFusionCategory k C] [BraidedFusionCategory k E]
+    (F : C ⥤ E) [F.Additive] [F.Linear k] [F.Braided] (ff : F.FullyFaithful)
+    (nd : IsMugerNondegenerate C) [Fintype (SimpleClass E)] : IsMugerNondegenerate (classes k F ff).Category := by
   let := ff.faithful
   let S := classes k F ff
   let L := equivalenceToFullImage F ff S.property (property k F ff)

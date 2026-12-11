@@ -1,0 +1,8 @@
+import CatLib.FusionCategory.Grading.NeutralDescentDimension
+open CatLib
+
+#check FusionGrading.globalFPDim_neutral_eq
+#print axioms FusionGrading.card_mul_globalFPDim_neutralCarriers
+#print axioms FusionGrading.neutralFunctionAlgebra_fpDim
+#print axioms FusionGrading.neutralDescent_globalFPDim
+#print axioms FusionGrading.neutralDescent_isEquivalence

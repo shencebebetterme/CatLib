@@ -6,6 +6,7 @@ public import CatLib.TensorCategory.Sphericalization.SquareEquivalence
 
 @[expose] public section
 noncomputable section
+universe w
 namespace CatLib.SphericalCover
 open CategoryTheory MonoidalCategory FusionCenter CategoricalGroupAction
 set_option backward.isDefEq.respectTransparency false
@@ -23,10 +24,10 @@ private theorem inv_eq_hom {X : C} (e : X ≅ X) (h : e.hom ≫ e.hom = 𝟙 X) 
 /-- The tensor comparison of the equivariantization equivalence is the identity on carriers. -/
 def squareTensorIso (X Y : P) :
     letI := coverMonoidal hp u hu
-    letI := squareMonoidalAction p hp u hu
-    (squareFunctor p).obj X ⊗ (squareFunctor p).obj Y ≅ (squareFunctor p).obj (X ⊗ Y) := by
+    letI := squareMonoidalAction.{w} p hp u hu
+    (squareFunctor.{w} p).obj X ⊗ (squareFunctor.{w} p).obj Y ≅ (squareFunctor.{w} p).obj (X ⊗ Y) := by
   letI := coverMonoidal hp u hu
-  letI := squareMonoidalAction p hp u hu
+  letI := squareMonoidalAction.{w} p hp u hu
   exact EquivariantObject.isoMk (Iso.refl _) fun g => by
     rcases eq_one_or_generator g with rfl | rfl
     · change (𝟙 _ ≫ (𝟙 X.obj ⊗ₘ 𝟙 Y.obj)) ≫ 𝟙 _ = 𝟙 _ ≫ 𝟙 _
@@ -40,8 +41,8 @@ def squareTensorIso (X Y : P) :
 /-- The respective equivariant units have identical action maps. -/
 def squareUnitIso :
     letI := coverMonoidal hp u hu
-    letI := squareMonoidalAction p hp u hu
-    𝟙_ (EquivariantObject CoverGroup C) ≅ (squareFunctor p).obj (𝟙_ P) :=
+    letI := squareMonoidalAction.{w} p hp u hu
+    𝟙_ (EquivariantObject CoverGroup.{w} C) ≅ (squareFunctor.{w} p).obj (𝟙_ P) :=
   EquivariantObject.isoMk (Iso.refl _) fun g => by
     rcases eq_one_or_generator g with rfl | rfl
     · rfl
@@ -53,13 +54,13 @@ def squareUnitIso :
 with both forgetful functors on carriers and arrows. -/
 @[instance_reducible] def squareFunctorMonoidal :
     letI := coverMonoidal hp u hu
-    letI := squareMonoidalAction p hp u hu
-    (squareFunctor p).Monoidal := by
+    letI := squareMonoidalAction.{w} p hp u hu
+    (squareFunctor.{w} p).Monoidal := by
   letI := coverMonoidal hp u hu
-  letI := squareMonoidalAction p hp u hu
+  letI := squareMonoidalAction.{w} p hp u hu
   exact Functor.CoreMonoidal.toMonoidal {
-    εIso := squareUnitIso p hp u hu
-    μIso := squareTensorIso p hp u hu
+    εIso := squareUnitIso.{w} p hp u hu
+    μIso := squareTensorIso.{w} p hp u hu
     μIso_hom_natural_left := fun f Y => EquivariantObject.Hom.ext (by
       change (f.1 ⊗ₘ 𝟙 Y.obj) ≫ 𝟙 _ = 𝟙 _ ≫ f.1 ▷ Y.obj
       simp)

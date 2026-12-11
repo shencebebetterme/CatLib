@@ -1,5 +1,12 @@
 module
 
+public import CatLib.FusionCategory.SuperWitt.TwoPrimeTannakian
+public import CatLib.TensorCategory.SchurObstruction
+
+public import CatLib.FusionCategory.Symmetric.FreeSummands
+
+public import CatLib.FusionCategory.Grading.PrimePowerCenter
+
 public import CatLib.FusionCategory.Sphericalization.Equivariantization
 public import CatLib.FusionCategory.Grading.PrimePowerSolvability
 
@@ -575,11 +582,22 @@ open CategoryTheory MonoidalCategory
 -- Lemma 9.10.8 · p. 299. Statement only. For rigid M one can extend scalars to an algebra B where
 -- the unit splits off M_B iff every nonnegative symmetric power of M is nonzero.
 
--- Corollary 9.10.9 · p. 300. Statement only. For positive integral dimension d and each 0 ≤ i ≤ d,
--- a scalar extension splits off i unit summands from X.
+-- Corollary 9.10.9 · p. 300. Partial proof. For every i ≤ d, the single
+-- trivializing algebra of a Tannakian fusion category splits off i copies of
+-- its unit from X and leaves d − i copies. This applies to positive symmetric
+-- categories over ℂ. EGNO assumes only positive integral dimension of X in a
+-- symmetric category, and allows the extension algebra in its ind-completion.
+#check IsTannakian.exists_trivializingAlgebra
+#check IsPositiveSymmetric.exists_trivializingAlgebra
+#check TrivializesByFreeModules.split
 
--- Lemma 9.10.10 · p. 300. Statement only. In a positive symmetric fusion category all of X becomes
--- a sum of d units at i = d.
+-- Lemma 9.10.10 · p. 300. Partial proof. For any algebra A in the fusion
+-- category, if FPdim(X) = d, the underlying FP dimensions show that a complement
+-- after splitting d regular summands is zero. This proves the positive symmetric
+-- assertion over ℂ for every such A, including nonseparable A. For an algebra
+-- in the ind-completion, EGNO instead kills the complement by exterior powers.
+#check RightModules.isZero_complement_of_full_rank
+#check IsPositiveSymmetric.isZero_free_complement
 
 -- Corollary 9.10.11 · p. 300. Partial proof. One connected étale algebra A
 -- trivializes every free module X ⊗ A, with exactly dim(X) copies of A.
@@ -630,8 +648,16 @@ open CategoryTheory MonoidalCategory
 -- prove uniqueness.
 #check isSuperTannakian_of_symmetric
 
--- Proposition 9.11.6 · p. 303. Statement only. Subexponential growth implies the Schur-vanishing
--- condition.
+-- Proposition 9.11.6 · p. 303. Partial proof. For an object with exponentially
+-- bounded tensor lengths, some tensor degree admits no injective linear action
+-- of the permutation group algebra. Schur’s lemma and left exactness of Hom
+-- bound End(Xⁿ) by length(Xⁿ)², while the group algebra has dimension n!.
+-- Maschke’s theorem then supplies an annihilated irreducible left ideal for
+-- any such algebra action. Identify the ideal for the canonical action with
+-- the Schur functor indexed by the corresponding partition.
+#check ObjectCompositionSeries.finrank_hom_le
+#check HasSubexponentialGrowth.exists_degree_not_injective
+#check HasSubexponentialGrowth.exists_annihilated_simple_ideal
 
 -- Remark 9.11.7 · p. 303. Reconstruction yields the classification of triangular finite-dimensional
 -- Hopf algebras in characteristic zero, including nonsemisimple ones.
@@ -844,8 +870,16 @@ open CategoryTheory MonoidalCategory
 -- conclusion still depends on that theorem.
 #check ClosedSimpleClasses.exists_symmetric_centralizer_adjoint
 
--- Corollary 9.14.16 · p. 317. Statement only. Every integral fusion category of prime-power FP
--- dimension is group-theoretical.
+-- Corollary 9.14.16 · p. 317. Partial proof. For prime-power dimension over ℂ
+-- the center is nilpotent, and integrality passes to it. It therefore contains
+-- the maximal symmetric subcategory with the adjoint inclusion used by EGNO.
+-- For integral dimensions p and p², pointedness gives group-theoreticality
+-- directly. Higher powers still require the group-theoretical conclusion in
+-- 9.14.15 and descent along the Morita equivalence and fusion subcategory.
+#check FusionCenter.integral_center
+#check FusionCenter.nilpotent_center_of_primePower
+#check FusionCenter.exists_symmetric_center_of_primePower
+#check FusionCenter.groupTheoretical_of_prime_or_prime_square
 
 -- Remark 9.14.17 · p. 317. For odd prime-power FP dimension, integrality follows already from
 -- 9.6.10.
@@ -895,9 +929,16 @@ open CategoryTheory MonoidalCategory
 #check SuperCenter.oddLine_multiplicity_tensor_dual
 #check SuperCenter.exists_odd_simple_outside_center
 
--- Proposition 9.15.6 · p. 318. Statement only. In a slightly degenerate integral braided category,
--- a simple of positive, nontrivial odd prime-power dimension forces a nontrivial Tannakian
--- subcategory.
+-- Proposition 9.15.6 · p. 318. Partial proof. Over ℂ a simple object of
+-- dimension pʳ with p odd prime and r > 0 forces a nontrivial Tannakian
+-- subcategory in a slightly degenerate integral fusion category. The vanishing
+-- S-row gives a projectively centralizing partner. Passing to a proper
+-- subcategory retains the prime-power simple, and descent ends at a genuine
+-- Tannakian embedding. The general characteristic-zero base field remains.
+#check FusionCenter.ribbonRowSum_of_not_transparent
+#check SuperCenter.exists_nontransparent_prime_to_partner
+#check exists_nontrivial_tannakian_of_symmetric
+#check SuperCenter.exists_tannakian_of_prime_power
 
 -- Proposition 9.15.7 · p. 319. Partial proof. An integral nondegenerate braided
 -- category of dimension pᵃqᵇ > 1 should have a nonunit invertible simple. Removing
@@ -909,13 +950,14 @@ open CategoryTheory MonoidalCategory
 #check IsIntegralFusion.simple_dimension_dvd
 #check invertible_or_symmetric_of_two_prime_dimension
 
--- Lemma 9.15.8 · p. 319. Partial proof. For a slightly degenerate integral
--- category of dimension 2ʳqˢ > 2 with exactly two invertible classes, 9.15.5
--- supplies an odd-dimensional simple outside the center. Both invertibles are
--- transparent. Over ℂ divisibility forces that simple to have dimension qᵉ
--- with e > 0. The Tannakian conclusion now requires Proposition 9.15.6.
+-- Lemma 9.15.8 · p. 319. Partial proof. In dimension 2ʳqˢ > 2 with exactly
+-- two invertible classes, both are transparent. For slightly degenerate
+-- integral C over ℂ, Corollary 9.15.5 and divisibility give a nontransparent
+-- simple of dimension qᵉ with e > 0. Proposition 9.15.6 produces the actual
+-- nontrivial Tannakian subcategory. Extend the argument to other fields.
 #check SuperCenter.invertible_is_transparent_of_card_two
 #check SuperCenter.exists_odd_prime_power_simple
+#check SuperCenter.exists_tannakian_of_two_invertibles
 
 -- Theorem 9.15.9 · p. 319. Partial proof. A fusion category of dimension pʳqˢ
 -- is solvable. Over ℂ the prime-power case follows from the cyclic extension

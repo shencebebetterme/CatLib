@@ -1,5 +1,10 @@
 module
 
+public import CatLib.FusionCategory.Grading.CenterCategoricalDimension
+public import CatLib.FusionCategory.Grading.CategoricalDimension
+
+public import CatLib.FusionCategory.Grading.NeutralDescentEquivalence
+
 public import CatLib.FusionCategory.Grading.NeutralDescent
 
 public import CatLib.HopfAlgebra.Radford.PointedBosonization
@@ -1065,32 +1070,29 @@ open CategoryTheory MonoidalCategory
 -- Example 8.23.10 · p. 252. For a pointed pre-metric group the quotient by an isotropic subgroup of
 -- the radical models this braided de-equivariantization.
 
--- Proposition 8.23.11 · p. 252. Partial proof. Rep(G) embeds as a braided tensor
--- subcategory of Z(C). Its centralizer consists of the objects with neutral carrier.
--- Restricting half-braidings gives a dominant braided tensor functor to Z(C₁).
--- Evaluation at the identity of G gives a functor from the de-equivariantization
--- to Z(C₁). Its composite with free induction is restriction, so it is dominant.
--- It remains to establish the full braided tensor equivalence.
+-- Proposition 8.23.11 · p. 252. Rep(G) embeds as a braided tensor subcategory
+-- of Z(C), and its centralizer consists of the objects with neutral carrier.
+-- Restriction to Z(C₁) factors through the de-equivariantization by the function
+-- algebra on G. The descended functor is braided and dominant. Equality of
+-- global FP dimensions then gives a linear braided tensor equivalence.
 #check FusionGrading.representationBraided
 #check FusionGrading.representationFullyFaithful
 #check FusionGrading.centralizes_all_representations_iff
-#check FusionGrading.neutralRestrictionBraided
-#check FusionGrading.neutral_induction
-#check FusionGrading.neutralRestriction_dominant
 #check FusionGrading.neutralDescentFreeIso
 #check FusionGrading.neutralDescent_dominant
+#check FusionGrading.neutralDescent_globalFPDim
+#check FusionGrading.neutralCenterEquivalence
 
--- Corollary 8.23.12 · p. 253. Partial proof. For a faithful G-grading the center
--- dimension formula holds when C is pivotal, and also for braided C over ℂ.
--- The intrinsic formula dim(C) = |G| dim(C₁) holds for every complex fusion
--- category by sphericalization. The center-square identity for a general
--- nonpivotal source, or full central descent in 8.23.11, would finish the proof.
-#check FusionGrading.categoricalDim_of_pivotal
-#check FusionGrading.centerCategoricalDim_of_pivotal
-#check FusionGrading.categoricalDim_of_pivotalCover
-#check FusionGrading.categoricalDim_complex
-#check FusionGrading.centerCategoricalDim_of_braided
-#check FusionGrading.centerCategoricalDim_of_squares
+-- Corollary 8.23.12 · p. 253. For a faithful G-grading, the categorical
+-- dimension of Z(C) is |G|² times the categorical dimension of Z(C₁).
+-- Centralizing Rep(G) gives one factor |G| and de-equivariantizing it gives
+-- the other by 8.23.11. This proof needs no pivotal structure on C.
+-- The formula dim(C) = |G| dim(C₁) also follows independently by sphericalization.
+#check FiniteGroupRepresentations.globalCategoricalDim
+#check Deequivariantization.categoricalDim_eq_card_mul_modules
+#check FusionGrading.categoricalDim_center_eq_card_mul_neutralCarriers
+#check FusionGrading.centerCategoricalDim_eq_card_sq_mul_neutral
+#check FusionGrading.categoricalDim_eq_card_mul_neutral
 
 -- Corollary 8.23.13 · p. 253. Partial proof. Equivariantization multiplies the
 -- intrinsic dimension of the center by |G|² when both categories admit pivots, or
