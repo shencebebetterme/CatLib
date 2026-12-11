@@ -54,4 +54,18 @@ noncomputable def homologyIso (n : ι) [(CochainComplex.of U d sq).HasHomology n
     (CochainComplex.of U d sq).homology n ≅ (complex d sq e).homology n :=
   HomologicalComplex.homologyMapIso (iso d sq e) n
 
+/-- A zero-preserving functor applied to `CochainComplex.of` yields
+the complex of mapped differentials, with identity components. -/
+def mapOfIso {D : Type*} [Category* D] [HasZeroMorphisms D] (F : C ⥤ D)
+    [F.PreservesZeroMorphisms] :
+    (F.mapHomologicalComplex _).obj (CochainComplex.of U d sq) ≅
+      CochainComplex.of (fun n => F.obj (U n)) (fun n => F.map (d n))
+        (fun n => by rw [← F.map_comp, sq, F.map_zero]) :=
+  HomologicalComplex.Hom.isoOfComponents (fun _ => Iso.refl _) (by
+    intro i j hij
+    change i + 1 = j at hij
+    subst j
+    simp only [Iso.refl_hom, Category.id_comp, Category.comp_id,
+      Functor.mapHomologicalComplex_obj_d, CochainComplex.of, CochainComplex.of_d])
+
 end CatLib.CochainTransport
