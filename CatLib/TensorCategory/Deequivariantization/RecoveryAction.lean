@@ -4,6 +4,7 @@ public import CatLib.TensorCategory.Deequivariantization.RecoveryShift
 public import CatLib.TensorCategory.Deequivariantization.RecoveryMonoidal
 public import CatLib.TensorCategory.Deequivariantization.DescentMonoidal
 public import CatLib.TensorCategory.Equivariantization.Finiteness
+public import CatLib.TensorCategory.Equivariantization.ModuleFunctor
 
 /-!
 # Equivariant tensor recovery after equivariantization
@@ -24,20 +25,6 @@ open CategoryTheory MonoidalCategory CategoricalGroupAction MonoidalLeftAction
 open Functor.LaxLeftLinear Functor.LeftLinear Functor.LaxMonoidal
 open scoped MonoidalLeftAction CentralMonObj
 set_option backward.isDefEq.respectTransparency false
-
-namespace CategoricalGroupAction
-
-variable {G C D : Type*} [Group G] [Category* C] [Category* D]
-    [CategoricalGroupAction G C] [CategoricalGroupAction G D]
-
-/-- The lineator of a module functor over `Discrete G` as a natural isomorphism
-`S_g ∘ F ≅ F ∘ T_g`. The action coherence is carried by `F.LeftLinear`. -/
-def lineatorIso (F : C ⥤ D) [F.LeftLinear (Discrete G)] (g : G) :
-    F ⋙ act D g ≅ act C g ⋙ F :=
-  NatIso.ofComponents (fun X => μₗIso F (Discrete.mk g) X)
-    (fun f => μₗ_naturality_right F (Discrete.mk g) f)
-
-end CategoricalGroupAction
 
 namespace EquivariantObject
 
