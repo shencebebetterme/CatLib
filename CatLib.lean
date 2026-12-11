@@ -79,6 +79,8 @@ public import CatLib.TensorCategory.Center.Dominance
 public import CatLib.TensorCategory.Center.Diagonal
 public import CatLib.HopfAlgebra.QuantumDouble.Reconstruction
 public import CatLib.HopfAlgebra.QuantumDouble.Canonical
+public import CatLib.HopfAlgebra.QuantumDouble.Gamma
+public import CatLib.HopfAlgebra.QuantumDouble.Presented
 public import CatLib.CategoryTheory.Monoidal.Duality.DualBraiding
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification
