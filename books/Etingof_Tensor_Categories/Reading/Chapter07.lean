@@ -42,6 +42,12 @@ public import CatLib.HopfAlgebra.IntegralPairingRight
 public import CatLib.TensorCategory.Module.HopfBimoduleDeligne
 public import CatLib.TensorCategory.Distinguished.RadfordUnitComparison
 public import CatLib.TensorCategory.Module.UnimodularFrobenius
+public import CatLib.TensorCategory.Module.CanonicalAlgebraPrefix
+public import CatLib.FusionCategory.Dimension.BlockDimension
+public import CatLib.FusionCategory.Dimension.BlockNorm
+public import CatLib.TensorCategory.Equivariantization.CategoricalDimension
+public import CatLib.TensorCategory.Module.CanonicalDimensionFusion
+public import CatLib.TensorCategory.Module.CanonicalDimensionUnimodular
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 public import CatLib.FusionCategory.Sphericalization.CanonicalCover
@@ -1208,12 +1214,19 @@ end
 
 -- In §§7.21.5–8 the category C is fusion.
 
--- Lemma 7.21.5 · p. 180. Statement only. Under the decomposition of the canonical algebra, A ≅ A**
--- corresponds to the family of isomorphisms on the dual simples normalized by the product-of-traces
--- condition on p. 180.
+-- Lemma 7.21.5 · p. 180. The canonical algebra comparison acts diagonally. On each
+-- simple summand, the product of the two left traces in EGNO's convention is its
+-- squared norm. The trace condition uniquely determines the fourth-dual component.
+#check CanonicalAlgebra.exteriorDecomposition
+#check CanonicalAlgebra.fusionComparison_unique
+#check CanonicalAlgebra.prefixTrace_eval
+#check CanonicalAlgebra.fusion_prefix_iff
+#check CanonicalAlgebra.fusion_prefix_eq_iff
 
--- Corollary 7.21.6 · p. 180. Statement only. For a fusion category, the trace of the comparison A
--- ≅ A** is the scalar dim(C).
+-- Corollary 7.21.6 · p. 180. For a fusion category the left trace of the canonical
+-- comparison is dim(C). Add the squared norms from the diagonal components in 7.21.5.
+#check CanonicalAlgebra.trace_eq_sum
+#check CanonicalAlgebra.fusion_dimension
 
 -- Theorem 7.21.7 · p. 180. The comparison δ_X of double duals is characterized on simples by
 -- Trᴸ(φ⁻¹) Trᴸ(φ ∘ δ_X⁻¹) = |X|², with φ as on p. 180. Write F for the double dual. The Lean
@@ -1251,15 +1264,20 @@ end
 -- Remark 7.21.11 · p. 181. The characteristic-zero multifusion pivotalization doubles categorical
 -- dimension. For a fusion category, pivotalization also doubles Frobenius–Perron dimension.
 
--- Theorem 7.21.12 · p. 181. Over an algebraically closed field of characteristic zero every block
--- of an indecomposable multifusion category has nonzero dimension. Over ℂ squared norms are
--- positive and the dimension is at least one, strictly so for any nontrivial C. Partial proof. For
--- a fusion category the global dimension is nonzero and every conjugate is at least one, strictly
--- greater for two or more simple classes. Treat the off-diagonal and diagonal blocks of a general
--- indecomposable multifusion category.
+-- Theorem 7.21.12 · p. 181. The dimensions of all blocks of an indecomposable
+-- multifusion category are nonzero in characteristic zero. Over ℂ its squared norms
+-- are positive. Partial proof. Each diagonal block is fusion. Off diagonal, the two
+-- traces live on different simple summands of the unit. Their product is nonzero
+-- and independent of the comparison. Positivity and noncancellation of sums over
+-- arbitrary off-diagonal blocks remain.
 #check FusionCenter.categoricalDimOfIso_ne_zero
 #check FusionCenter.squaredNormOfIso_positive
 #check FusionCenter.categoricalDimOfIso_sub_one_totallyNonnegative
+#check BlockMorita.blockFusion
+#check BlockMorita.diagonal_dimension_ne_zero
+#check BlockMorita.blockNormOfIso_independent
+#check BlockMorita.blockNorm_ne_zero
+#check BlockMorita.blockDimension_ne_zero_of_unique
 
 -- For a chosen pivot, each object dimension and each idempotent trace is an algebraic integer.
 #check FusionCenter.pivotalDimension_isIntegral
@@ -1277,23 +1295,40 @@ end
 #check FusionCenter.squaredNormOfIso_totallyPositive
 #check FusionCenter.categoricalDimOfIso_sub_one_totallyNonnegative
 
--- Proposition 7.21.15 · p. 182. Statement only. In characteristic zero, equivariantization of a
--- fusion category multiplies its categorical dimension by the group order. The available formula
--- computes FP dimension. Prove the categorical dimension identity for arbitrary
--- characteristic-zero fusion categories, without pseudo-unitarity.
-#check EquivariantObject.globalFPDim
+-- Proposition 7.21.15 · p. 182. For a finite group acting on a fusion category in
+-- characteristic zero, dim(Cᴳ) = |G| dim(C). Normalize the left trace on each simple,
+-- lift the comparison to equivariant objects and apply induction–restriction reciprocity.
+-- The same proof works whenever the group order is nonzero in the field.
+#check EquivariantObject.liftNormalizedComparison
+#check EquivariantObject.quantumDimension_forget
+#check EquivariantObject.globalCategoricalDim
 
--- Proposition 7.21.16 · p. 182. Statement only. For a fusion category the endomorphism ε m Δ e is
--- independent of the chosen self-duality of the canonical algebra.
+-- Proposition 7.21.16 · p. 182. For a fusion category the endomorphism ε m Δ e is
+-- independent of the Frobenius comparison. Its rescaling multiplies Δ and ε by inverse
+-- scalars, as in the corrected proof. Connectedness follows from simplicity of the unit.
+#check CanonicalAlgebra.dimensionEnd
+#check CanonicalAlgebra.change_of_form
+#check CanonicalAlgebra.change_comul_counit
+#check CanonicalAlgebra.internalEnd_dimension_independent
 
 -- Definition 7.21.17 · p. 183. Definition in prose. This composite in (7.75) is the dimension
 -- endomorphism.
 
--- Proposition 7.21.18 · p. 183. Statement only. For a fusion category the dimension endomorphism
--- is dim(C) times the identity of 1 ⊠ 1.
+-- Proposition 7.21.18 · p. 183. In the fusion case the dimension endomorphism is
+-- dim(C) times the identity of the enveloping unit. Identify the composite with the
+-- trace of the canonical comparison and apply 7.21.6.
+#check CanonicalAlgebra.dimensionEnd_eq_trace
+#check CanonicalAlgebra.fusion_dimensionEnd
 
--- Corollary 7.21.19 · p. 183. Statement only. In characteristic zero a multifusion category
--- admits a choice of Frobenius structure on its canonical algebra for which m ∘ Δ is invertible.
+-- Corollary 7.21.19 · p. 183. In characteristic zero a multifusion category has a
+-- canonical algebra admitting a Frobenius structure for which m Δ is invertible.
+-- Partial proof. The fusion case follows from the computed trace and its nonvanishing.
+-- For a decomposable unit the algebra is Frobenius. Interpolating with a separability
+-- section reduces the remaining assertion to separability of this particular algebra.
+#check CanonicalAlgebra.fusion_normalized_frobenius
+#check CanonicalAlgebra.multifusion_unimodular
+#check CanonicalAlgebra.exists_normalized_frobenius
+#check CanonicalAlgebra.enveloping_normalized_iff_separable
 
 /-! ### §7.22. Davydov-Yetter cohomology and deformations of tensor categories -/
 

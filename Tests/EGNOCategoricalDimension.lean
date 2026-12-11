@@ -1,0 +1,12 @@
+import CatLib.TensorCategory.Equivariantization.CategoricalDimension
+
+open CatLib
+
+#check FusionCenter.exists_normalized_comparison
+#check FusionCenter.quantumDimension_ext
+#check FusionCenter.dualComparisonTrace_sum
+#check EquivariantObject.quantumDimension_conjugateCarrier
+#check EquivariantObject.liftNormalizedComparison
+#check EquivariantObject.globalCategoricalDim
+#print axioms EquivariantObject.liftNormalizedComparison
+#print axioms EquivariantObject.globalCategoricalDim

@@ -98,6 +98,12 @@ public import CatLib.HopfAlgebra.IntegralPairingRight
 public import CatLib.TensorCategory.Module.HopfBimoduleDeligne
 public import CatLib.TensorCategory.Distinguished.RadfordUnitComparison
 public import CatLib.TensorCategory.Module.UnimodularFrobenius
+public import CatLib.TensorCategory.Module.CanonicalAlgebraPrefix
+public import CatLib.FusionCategory.Dimension.BlockDimension
+public import CatLib.FusionCategory.Dimension.BlockNorm
+public import CatLib.TensorCategory.Equivariantization.CategoricalDimension
+public import CatLib.TensorCategory.Module.CanonicalDimensionFusion
+public import CatLib.TensorCategory.Module.CanonicalDimensionUnimodular
 public import CatLib.CategoryTheory.Abelian.DeligneExact
 public import CatLib.CategoryTheory.Monoidal.Duality.DualBraiding
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
