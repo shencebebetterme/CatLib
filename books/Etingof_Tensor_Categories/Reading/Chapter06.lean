@@ -3,6 +3,8 @@ module
 public import CatLib.TensorCategory.ProjectiveSocle
 public import CatLib.HopfAlgebra.QuasiRep.GlobalDimension
 public import CatLib.TensorCategory.IntegralFiber.Classification
+public import CatLib.HopfAlgebra.GroupLikeOrder
+public import CatLib.TensorCategory.CanonicalImageDimension
 
 public import CatLib.TensorCategory.CartanDegenerate
 public import CatLib.TensorCategory.DominantEquivalence
@@ -187,16 +189,34 @@ open CategoryTheory MonoidalCategory
 #check SimpleProjectiveCovers.integralRegularObject
 #check QuasiTensorStructure.map_integralRegularObject
 
--- Corollary 6.2.6 · p. 124. Statement only. A finite-dimensional quasi-Hopf algebra
--- H is free over a quasi-Hopf subalgebra B, so dim B divides dim H.
+-- Corollary 6.2.6 · p. 124. A finite-dimensional quasi-Hopf algebra H is free over
+-- a quasi-Hopf subalgebra B. Restrict the regular representation and apply 6.2.5.
+-- The positive rank and the B-linear isomorphism with Bⁿ are both explicit conclusions.
+#check QuasiBialgebra.Embedding
+#check FiniteModuleRep.restrict_dominant
+#check QuasiBialgebra.Embedding.restrict_isTensorFunctor
+#check QuasiFiberStructure.exists_regular_vector
+#check FiniteModuleRep.free_of_regular_iso
+#check QuasiBialgebra.Embedding.exists_free_basis
+#check QuasiBialgebra.Embedding.free
+#check QuasiBialgebra.Embedding.finrank_dvd
+#check free_of_injective_bialgHom
+#check finrank_dvd_of_injective_bialgHom_of_field
 
--- Corollary 6.2.7 · p. 124. The grouplikes form a subgroup whose group algebra embeds in H. Its
--- order and the order of each grouplike divide dim(H). Partial proof. Multiplication, inverses and
--- linear independence are available. Construct the subgroup Hopf embedding and apply freeness for
--- divisibility.
+-- Corollary 6.2.7 · p. 124. The grouplikes form a group and its group algebra embeds
+-- as a Hopf subalgebra. Use Mathlib's linear independence directly. Apply 6.2.6 and
+-- Lagrange to get both divisibilities, extending the numerical result to arbitrary fields.
 #check linearIndep_groupLikeVal
 #check IsGroupLikeElem.mul
 #check IsGroupLikeElem.antipode_mul_cancel
+#check liftGroupLikeBialgHom_injective
+#check finite_groupLike
+#check groupLikeSubgroupMap_injective
+#check groupLikeSubgroupMap_antipode
+#check card_groupLike_dvd_finrank
+#check card_groupLike_subgroup_dvd_finrank
+#check orderOf_groupLike_dvd_finrank
+#check orderOf_dvd_finrank_of_isGroupLikeElem
 
 /-! ### §6.3. Injective and surjective tensor functors -/
 
@@ -226,15 +246,19 @@ open CategoryTheory MonoidalCategory
 #check QuasiTensorStructure.surjectiveDimension
 #check IsTensorFunctor.surjectiveDimension
 
--- Corollary 6.3.5 · p. 126. The dimension of the subquotient image equals the source dimension
--- precisely for injective F and the target dimension precisely for surjective F. Partial proof.
--- Both criteria hold for any finite tensor category presenting the subquotient image by a full
--- tensor embedding and a corestriction. The image condition is proved equivalent to dominance of
--- the corestriction. Construct this finite tensor structure and the two tensor functors
--- canonically for every F.
-#check IsTensorFunctor.subquotientImage_iff
-#check IsTensorFunctor.dominant_iff_image
-#check IsTensorFunctor.imageDimension
+-- Corollary 6.3.5 · p. 126. For the actual subquotient image, equality with the
+-- source dimension characterizes injectivity, and equality with the target dimension
+-- characterizes surjectivity. A quotient of maximal length in the image supplies
+-- projective presentations, so the canonical factorization is between finite tensor categories.
+#check subquotientImage.finiteAbelian
+#check subquotientImage.isTensorSubcategory
+#check subquotientImage.finiteTensorCategory
+#check subquotientImage.factorization
+#check subquotientImage.dominant_corestrict
+#check subquotientImage.isTensorFunctor_corestrict
+#check subquotientImage.isTensorFunctor_inclusion
+#check IsTensorFunctor.canonicalFactors_isEquivalence
+#check IsTensorFunctor.canonicalImageDimension
 #check IsTensorFunctor.subquotientImageDimension
 
 -- Corollary 6.3.6 · p. 126. A tensor functor factoring through a category of dimension below both
