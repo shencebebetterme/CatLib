@@ -1,7 +1,8 @@
 module
 
 public import CatLib.AlgebraicGeometry.CommonPoint
-public import CatLib.AlgebraicGeometry.TangentLifts
+public import CatLib.AlgebraicGeometry.FormalRigidity
+public import CatLib.AlgebraicGeometry.DualPoints
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.GroupTheory.GroupAction.Defs
 
@@ -9,9 +10,10 @@ public import Mathlib.GroupTheory.GroupAction.Defs
 # Finiteness and openness of rigid orbits
 
 Suppose an equivalence relation on `X` is parametrized by maps `Spec B → Spec A`
-from an integral affine variety. At each point require every tangent direction to
-lift to a vector field preserving the ideal of the parametrized image. In characteristic
-zero each kernel is then a minimal prime. Equal kernels give intersecting orbits by
+from an integral affine variety. If the differential is surjective at a smooth
+parameter, the orbit ideal vanishes to all orders. In characteristic zero, lifts
+of tangent vectors to vector fields give another criterion. Each kernel is then a
+minimal prime. Equal kernels give intersecting orbits by
 the weak Nullstellensatz. Thus the quotient is finite and all classes are clopen in
 the Zariski topology on `X`.
 
@@ -47,9 +49,9 @@ namespace OrbitChart
 
 variable {r : Setoid X} (P : OrbitChart k A B r)
 
-/-- The infinitesimal spanning condition for the orbit through `x`. -/
+/-- The orbit ideal vanishes to all orders at `x`. -/
 def RigidAt (x : X) : Prop :=
-  HasTangentLifts (P.point x) (RingHom.ker (P.orbitMap x))
+  ∀ n : ℕ, RingHom.ker (P.orbitMap x) ≤ RingHom.ker (P.point x) ^ n
 
 /-- Functions in the kernel of the parametrization vanish at all points of the orbit. -/
 theorem ker_le {x y : X} (hy : r y x) :
@@ -60,18 +62,33 @@ theorem ker_le {x y : X} (hy : r y x) :
   intro a ha
   rw [← hp, RingHom.mem_ker, AlgHom.comp_apply, RingHom.mem_ker.mp ha, map_zero]
 
-variable [IsDomain B] [IsNoetherianRing A] [CharZero k]
+/-- For a formally smooth parameter space, surjectivity at one parameter suffices. -/
+theorem rigidAt_of_tangentSurjective [Algebra.FormallySmooth k B]
+    {x : X} {e : B →ₐ[k] k} (he : e.comp (P.orbitMap x) = P.point x)
+    (ht : TangentSurjective (P.orbitMap x) e) : P.RigidAt x := by
+  intro n
+  rw [← he]
+  exact ht.ker_le_pow n
+
+/-- In characteristic zero, preserving vector fields give another criterion. -/
+theorem rigidAt_of_tangentLifts [IsNoetherianRing A] [CharZero k]
+    {x : X} (h : HasTangentLifts (P.point x) (RingHom.ker (P.orbitMap x))) :
+    P.RigidAt x := by
+  obtain ⟨D, hD, hJ⟩ := h.exists_euler
+  exact hD.le_pow (P.ker_le (r.refl x)) hJ
+
+variable [IsDomain B] [IsNoetherianRing A]
 
 /-- A rigid orbit fills an irreducible component densely. -/
 theorem minimalPrime {x : X} (h : P.RigidAt x) :
     IsMinimalPrime (RingHom.ker (P.orbitMap x)) := by
   have hle := P.ker_le (r.refl x)
   exact (IsMinimalPrime.iff_minimal _).mpr ⟨RingHom.ker_isPrime _, fun _ hq hqx =>
-    HasTangentLifts.le_prime h hle hq (hqx.trans hle)⟩
+    le_prime_of_le_all_pow (RingHom.ker_ne_top _) h hq (hqx.trans hle)⟩
 
 variable [IsAlgClosed k] [Algebra.FiniteType k B]
 
-omit [IsNoetherianRing A] [CharZero k] in
+omit [IsNoetherianRing A] in
 /-- Two orbits with equal vanishing ideals meet, hence coincide. -/
 theorem rel_of_ker_eq {x y : X}
     (h : RingHom.ker (P.orbitMap x) = RingHom.ker (P.orbitMap y)) : r y x := by
@@ -89,7 +106,7 @@ theorem rel_of_ker_eq {x y : X}
 theorem rel_iff_ker_le {x y : X} (hx : P.RigidAt x) (hy : P.RigidAt y) :
     r y x ↔ RingHom.ker (P.orbitMap x) ≤ RingHom.ker (P.point y) := by
   refine ⟨P.ker_le, fun he => P.rel_of_ker_eq ?_⟩
-  have hyx := HasTangentLifts.le_prime hy (P.ker_le (r.refl y)) (RingHom.ker_isPrime _) he
+  have hyx := le_prime_of_le_all_pow (RingHom.ker_ne_top _) hy (RingHom.ker_isPrime _) he
   exact le_antisymm (((IsMinimalPrime.iff_minimal _).mp (P.minimalPrime hx)).2
     (RingHom.ker_isPrime _) hyx) hyx
 
@@ -128,6 +145,26 @@ theorem isOpen_class (h : ∀ x, P.RigidAt x) (x : X) :
     exact hz (z.out_eq.symm.trans (Quotient.sound (r.trans (r.symm hy) hyx)))
   rw [← isClosed_compl_iff, he]
   exact (Set.toFinite _).isClosed_biUnion fun z _ => P.isClosed_class h z.out
+
+/-- Even if the ambient variety contains nonrigid points, any collection of rigid
+points has a finite set of orbit representatives drawn from that collection. -/
+theorem finite_representatives (S : Set X) (h : ∀ x ∈ S, P.RigidAt x) :
+    ∃ T : Finset X, (∀ y ∈ T, y ∈ S) ∧ ∀ x ∈ S, ∃ y ∈ T, r x y := by
+  classical
+  let f : S → minimalPrimes A := fun x =>
+    ⟨RingHom.ker (P.orbitMap x.val), P.minimalPrime (h _ x.property)⟩
+  have := (minimalPrimes.finite_of_isNoetherianRing A).to_subtype
+  let g : Set.range f → S := fun z => z.property.choose
+  have hf := Set.finite_range fun z => (g z).val
+  let T := hf.toFinset
+  refine ⟨T, ?_, ?_⟩
+  · intro y hy
+    obtain ⟨z, rfl⟩ := hf.mem_toFinset.mp hy
+    exact (g z).property
+  · intro x hx
+    let z : Set.range f := ⟨f ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩
+    refine ⟨(g z).val, hf.mem_toFinset.mpr ⟨z, rfl⟩, P.rel_of_ker_eq ?_⟩
+    exact congrArg Subtype.val (show f (g z) = z.val from z.property.choose_spec)
 
 end OrbitChart
 
