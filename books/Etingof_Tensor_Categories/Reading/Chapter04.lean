@@ -1,6 +1,7 @@
 module
 
 public import CatLib.TensorCategory.OneSidedRigidity
+public import CatLib.TensorCategory.UnitExtensionVec
 public import CatLib.TensorCategory.ExactQuantumTrace
 public import CatLib.TensorCategory.GrothendieckDimension
 public import CatLib.TensorCategory.Pivotal.Character
@@ -216,11 +217,25 @@ section Chapter04
 
 /-! ### §4.4. Absence of self-extensions of the unit object -/
 
--- Theorem 4.4.1 · p. 70. Statement only. In characteristic zero a finite ring category with simple
--- unit has Ext¹(𝟙,𝟙) = 0.
+-- Theorem 4.4.1 · pp. 70–71. In characteristic zero a finite ring category with simple
+-- unit has Ext¹(𝟙,𝟙) = 0. On the projective cover, a nonsplit extension would give a nilpotent
+-- endomorphism whose n-th power sends a top lift in V^⊗n to n! times the bottom.
+#check IsProjectiveCover.exists_nilpotent_lift
+#check UnitExtension.shortExact
+#check UnitExtension.factors_bottom
+#check UnitExtension.factorial_coefficient
+#check UnitExtension.not_nilpotent
+#check UnitExtension.split
+#check exists_shortExact_of_ext_one
+#check UnitExtension.ext_one_eq_zero
 
--- Corollary 4.4.2 · p. 71. Statement only. A finite ring category in characteristic zero with the
--- unit as its only simple up to isomorphism is equivalent to Vec.
+-- Corollary 4.4.2 · p. 71. In a finite ring category of characteristic zero whose only simple
+-- object is the unit up to isomorphism, every object is a finite sum of units. Hom(𝟙,−)
+-- gives a linear monoidal equivalence with Vec.
+#check UnitExtension.sumOfUnits
+#check UnitExtension.vecEquivalence
+#check UnitExtension.vecEquivalenceMonoidal
+#check UnitExtension.equivalentToVec
 
 -- Remark 4.4.3 · p. 71. The representations of the cyclic group of order p over a field of
 -- characteristic p give a counterexample in positive characteristic.

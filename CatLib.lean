@@ -13,6 +13,7 @@ public import CatLib.CategoryTheory.Abelian.FiniteWattsMonoidal
 public import CatLib.CategoryTheory.Monoidal.SkeletalCocycleClassification
 public import CatLib.CategoryTheory.Monoidal.CategoricalGroupClassification
 public import CatLib.TensorCategory.OneSidedRigidity
+public import CatLib.TensorCategory.UnitExtensionVec
 public import CatLib.CategoryTheory.Abelian.ExternalEnd
 public import CatLib.CategoryTheory.Abelian.SubquotientImageFiniteness
 public import CatLib.CategoryTheory.Abelian.KrullSchmidt
