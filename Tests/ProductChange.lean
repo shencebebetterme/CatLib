@@ -1,4 +1,4 @@
-import CatLib.FusionCategory.Morita.ProductReindex
+import CatLib.FusionCategory.Morita.ProductChange
 
 /-! The changes in both directions are implemented by actual module functors. -/
 
@@ -37,9 +37,23 @@ example (h : M.HasInverse) (α : F ≅ F) [α.hom.IsMonoidal] :
       e.PreservedBy (reindexTranslation e α) J.functor :=
   e.exists_changeEquivalence h α
 
+example (ht : T.Realizes e d f v) (hu : U.Realizes e d f w) (p : P.HasInverse)
+    (α : F ≅ F) (β : G ≅ G) (γ : H ≅ H) [α.hom.IsMonoidal] [β.hom.IsMonoidal] [γ.hom.IsMonoidal]
+    (J : BimoduleCategoryEquivalence C D M.carrier M.carrier)
+    (L : BimoduleCategoryEquivalence D E N.carrier N.carrier)
+    (K : BimoduleCategoryEquivalence C E P.carrier P.carrier)
+    [J.functor.toFunctor.Linear k] [L.functor.toFunctor.Linear k] [K.functor.toFunctor.Linear k]
+    (hJ : e.PreservedBy (reindexTranslation e α) J.functor)
+    (hL : d.PreservedBy (reindexTranslation d β) L.functor)
+    (hK : f.PreservedBy (reindexTranslation f γ) K.functor) :
+    (T.ofTargetEquivalence K).IsEquivalent (U.ofSourceEquivalence J L) ↔
+      v.hom ≫ γ.hom = Functor.whiskerRight α.hom G ≫ Functor.whiskerLeft F β.hom ≫ w.hom :=
+  ht.change_iff hu p α β γ J L K hJ hL hK
+
 #print axioms CatLib.CentralTranslationComparison.exists_changeIso
 #print axioms CatLib.CentralTranslationComparison.exists_changeEquivalence
 #print axioms CatLib.BalancedBifunctor.OuterActions.centralIso_precompose
 #print axioms CatLib.BalancedBifunctor.OuterActions.centralIso_postcompose_map
 #print axioms CatLib.BimoduleTensorProduct.Realizes.changeSource
 #print axioms CatLib.BimoduleTensorProduct.Realizes.changeTarget
+#print axioms CatLib.BimoduleTensorProduct.Realizes.change_iff
