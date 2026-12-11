@@ -152,14 +152,15 @@ variable {k : Type*} [Field k] {D N M : Type*} [Category* D] [MonoidalCategory D
 
 /-- Balanced transformations between restrictions of two right-exact functors
 lift to genuine natural transformations with the prescribed components. -/
-theorem exists_natTrans_of_restriction {F G : P ⥤ P} [PreservesFiniteColimits F]
+theorem exists_natTrans_of_restriction {Q : Type u} [Category.{v} Q] [Abelian Q] [Linear k Q]
+    {F G : P ⥤ Q} [PreservesFiniteColimits F]
     [PreservesFiniteColimits G] [F.Linear k] [G.Linear k]
     (a : T.tensor.obj.postcompose F ⟶ T.tensor.obj.postcompose G) :
     ∃ t : F ⟶ G, ∀ n m, t.app (T.tensor.obj.toFunctor.obj (n,m)) = a.hom.app (n,m) := by
-  let R := relativeDeligneRestriction P k T.tensor
-  let := T.universal P
-  let F' : RightExactLinearFunctor k P P := ⟨F, inferInstanceAs (PreservesFiniteColimits F), inferInstance⟩
-  let G' : RightExactLinearFunctor k P P := ⟨G, inferInstanceAs (PreservesFiniteColimits G), inferInstance⟩
+  let R := relativeDeligneRestriction Q k T.tensor
+  let := T.universal Q
+  let F' : RightExactLinearFunctor k P Q := ⟨F, inferInstanceAs (PreservesFiniteColimits F), inferInstance⟩
+  let G' : RightExactLinearFunctor k P Q := ⟨G, inferInstanceAs (PreservesFiniteColimits G), inferInstance⟩
   obtain ⟨t, ht⟩ := R.map_surjective (ObjectProperty.homMk a : R.obj F' ⟶ R.obj G')
   exact ⟨t.hom, fun n m => congrArg (fun b : R.obj F' ⟶ R.obj G' => b.hom.hom.app (n,m)) ht⟩
 
