@@ -16,6 +16,7 @@ public import CatLib.HopfAlgebra.Reduced.Basic
 public import CatLib.HopfAlgebra.Generation.Pointed
 public import CatLib.TensorCategory.Reconstruction.Quasi.Bialgebra
 public import CatLib.TensorCategory.Reconstruction.Quasi.UniquenessNormalized
+public import CatLib.TensorCategory.Reconstruction.Quasi.Classification
 
 public import CatLib.HopfAlgebra.Quantum.TwistedDoubleAntipode
 
@@ -496,6 +497,12 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check QuasiFiberStructure.twist
 #check QuasiFiberStructure.twist_comp
 
+-- Exercise 5.12.3 · p. 110. Transport along the two unit comparisons normalizes any
+-- quasi-fiber functor, preserving its underlying exact linear functor.
+#check QuasiFiberStructure.normalized
+#check QuasiFiberStructure.normalized_isNormalized
+#check QuasiFiberStructure.exists_normalized
+
 -- Proposition 5.12.4 · p. 111. Diagram (5.20) defines Φ on three fibers. Comparing the two
 -- iterates of Δ gives (5.21), and the pentagon gives (5.22). Normalization and the triangle
 -- give (5.23) and (5.24). No monoidal coherence of the quasi-fiber functor is assumed.
@@ -517,16 +524,32 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check QuasiBialgebra
 #check QuasiBialgebra.ofBialgebra
 
--- Definition 5.12.6 · p. 111. A twist J is an invertible tensor, counit-normalized in each leg. It
--- sends Δ to J⁻¹Δ(−)J and changes Φ by (5.25). The identity twist recovers both. The pentagon for the
--- general twisted associator remains unproved here.
+-- Definition 5.12.6 · p. 111. A twist T is an invertible tensor normalized on both legs.
+-- Changing comparisons sends Δ to T⁻¹Δ(−)T and Φ to the five-factor product of §5.12.
 #check QuasiBialgebra.Twist
 #check QuasiBialgebra.Twist.twistedDelta
 #check QuasiBialgebra.Twist.twistedAssociator
 #check QuasiBialgebra.Twist.trivial_twistedAssociator
+#check FiberEnd.quasiComul_twist
+#check FiberEnd.quasiAssociator_twist
+#check FiberEnd.exists_normalizedTwist
 
--- Theorem 5.12.7 · p. 112. Statement only. Finite ring categories admitting a quasi-fiber functor
--- correspond to finite-dimensional quasi-bialgebras up to twist equivalence and isomorphism.
+-- Theorem 5.12.7 · p. 112. Taking End(F) and taking finite representations with the
+-- forgetful functor give inverse bijections on classes. The pair includes the underlying
+-- functor up to natural isomorphism. Its tensor comparison can vary by a twist.
+#check QuasiFiberEquivalent
+#check QuasiBialgebra.GaugeEquiv
+#check QuasiBialgebra.monoidalCategory
+#check QuasiBialgebra.ringCategory
+#check QuasiBialgebra.quasiFiberStructure_isNormalized
+#check FiberEnd.quasiReconstruction_of_quasiFiber
+#check FiberEnd.pullbackGaugeEquiv
+#check QuasiBialgebra.GaugeEquiv.quasiFiberEquivalent
+#check QuasiBialgebra.recover
+#check QuasiFiberPair.ofQuasiFiber
+#check QuasiFiberPair.classification
+#check QuasiFiberPair.classification_mk
+#check QuasiFiberPair.classification_symm_mk
 
 -- Proposition 5.12.8 · p. 112. With EGNO left duals (Mathlib RightRigidCategory), the
 -- dimensions of the fibers are FP dimensions. Exact functors with these simple dimensions
