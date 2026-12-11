@@ -1,4 +1,4 @@
-import CatLib.FusionCategory.Grading.PicardAssociativity
+import CatLib.FusionCategory.Grading.PicardVanishing
 
 /-! Balanced reassociation and the monoidal comparison maps on the center. -/
 
@@ -11,6 +11,9 @@ variable {k G : Type u} [Field k] [IsAlgClosed k] [CharZero k] [Group G]
 
 example (a : P.Reassociation) (h : P.CompatibleReassociation a) : P.CoherentTranslations :=
   h.coherentTranslations
+
+example (a : P.Reassociation) (h : P.CompatibleReassociation a) : P.obstruction₃ = 0 :=
+  h.obstruction₃_eq_zero
 
 example (t : P.centerRepresentatives.Comparisons)
     (h : P.RealizesComparisons t) (q : P.HasTripleComparisons) :
@@ -25,3 +28,6 @@ example (t : P.centerRepresentatives.Comparisons)
 #print axioms CatLib.PicardMultiplication.CompatibleReassociation.coherentTranslations
 #print axioms CatLib.PicardMultiplication.RealizesComparisons.associative_iff_reassociation
 #print axioms CatLib.PicardMultiplication.exists_reassociation_of_obstruction₃_eq_zero
+#print axioms CatLib.PicardMultiplication.exists_realized_comparisons
+#print axioms CatLib.PicardMultiplication.CompatibleReassociation.obstruction₃_eq_zero
+#print axioms CatLib.PicardMultiplication.obstruction₃_eq_zero_iff_reassociation_of_comparisons
