@@ -40,6 +40,9 @@ public import CatLib.HopfAlgebra.Generation.Pointed
 public import CatLib.TensorCategory.Reconstruction.Quasi.Bialgebra
 public import CatLib.TensorCategory.Reconstruction.Quasi.UniquenessNormalized
 public import CatLib.TensorCategory.Reconstruction.Quasi.Classification
+public import CatLib.TensorCategory.Reconstruction.Quasi.HopfClassification
+public import CatLib.HopfAlgebra.QuasiRep.FiniteAntipode
+public import CatLib.HopfAlgebra.QuasiRep.FPDim
 public import CatLib.CategoryTheory.Abelian.ExternalEnd
 public import CatLib.CategoryTheory.Abelian.SubquotientImageFiniteness
 public import CatLib.CategoryTheory.Abelian.KrullSchmidt

@@ -17,6 +17,9 @@ public import CatLib.HopfAlgebra.Generation.Pointed
 public import CatLib.TensorCategory.Reconstruction.Quasi.Bialgebra
 public import CatLib.TensorCategory.Reconstruction.Quasi.UniquenessNormalized
 public import CatLib.TensorCategory.Reconstruction.Quasi.Classification
+public import CatLib.TensorCategory.Reconstruction.Quasi.HopfClassification
+public import CatLib.HopfAlgebra.QuasiRep.FiniteAntipode
+public import CatLib.HopfAlgebra.QuasiRep.FPDim
 
 public import CatLib.HopfAlgebra.Quantum.TwistedDoubleAntipode
 
@@ -565,25 +568,59 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 /-! ### §5.13. Quasi-bialgebras with an antipode and quasi-Hopf algebras -/
 
--- Proposition 5.13.1 · p. 113. Statement only. For the reconstructed quasi-antipode, contracting
--- Φ¹βS(Φ²)αΦ³ over a decomposition of Φ gives 1; contracting S(φ¹)αφ²βS(φ³) over Φ⁻¹ gives 1.
+-- Proposition 5.13.1 · p. 113. Choose ξ by 5.12.8. Its pairing gives S by transposition,
+-- and comparison with the transported evaluation and coevaluation gives α and β. The two
+-- triangles give the contractions of Φ and Φ⁻¹ in (5.28), using only EGNO left duals.
+#check FiberEnd.quasiDualStructure
+#check FiberEnd.quasiDualIso
+#check FiberEnd.quasiAntipode
+#check FiberEnd.quasiAlpha
+#check FiberEnd.quasiBeta
+#check FiberEnd.quasi_eval_identity
+#check FiberEnd.quasi_coeval_identity
+#check FiberEnd.quasiEvaluation_coevaluation
+#check FiberEnd.quasiCoevaluation_evaluation
+#check FiberEnd.quasi_triangle
+#check FiberEnd.quasi_triangle_inv
+#check FiberEnd.quasiAntipodeOfIso
+#check FiberEnd.reconstructedQuasiAntipode
 
--- Definition 5.13.2 · p. 113. A quasi-antipode is an algebra antihomomorphism S and elements α,β
--- satisfying the two antipode contractions (5.27) and the two associator contractions (5.28). A
--- quasi-Hopf algebra admits such a triple with bijective S.
+-- Definition 5.13.2 · p. 113. A quasi-antipode satisfies (5.27) and (5.28). It gives
+-- EGNO left duals in Rep(H). Bijectivity gives duals on both sides.
 #check QuasiAntipode
 #check QuasiBialgebra.IsQuasiHopf
+#check QuasiAntipode.dualEvaluation
+#check QuasiAntipode.dualCoevaluation
+#check QuasiAntipode.rightRigidCategory
+#check QuasiAntipode.rigidCategory
+#check QuasiAntipode.isTensorCategory
 
--- Remark 5.13.3 · p. 113. Statement only. For a finite-dimensional quasi-bialgebra with quasi-antipode the
--- antihomomorphism S is automatically bijective.
+-- Remark 5.13.3 · p. 113. For finite-dimensional H, every quasi-antipode is bijective.
+-- By 4.2.10 the action on duals detects the action on all modules, including the regular one.
+#check QuasiAntipode.bijective
+#check QuasiAntipode.isQuasiHopf
 
 -- Remark 5.13.5 · p. 114. Changing the chosen duality identification conjugates the quasi-antipode data.
 
 -- Example 5.13.6 · p. 114. A normalized 3-cocycle on a finite group twists the associator of its function
 -- algebra diagonally in the point-mass basis, realizing the twisted graded category.
 
--- Theorem 5.13.7 · p. 114. Statement only. Finite tensor categories admitting a quasi-fiber functor
--- correspond to finite-dimensional quasi-Hopf algebras up to twisting and isomorphism.
+-- Theorem 5.13.7 · p. 114. Finite tensor categories admitting a quasi-fiber functor
+-- correspond to finite-dimensional quasi-Hopf algebras up to isomorphism and twist.
+-- On the category side equivalence forgets the functor, by 5.12.8. On the algebra side
+-- it forgets the choice of quasi-antipode.
+#check FiberEnd.quasiAntipode_bijective
+#check FiberEnd.isQuasiHopf
+#check QuasiFiberTensorCategory.ofQuasiFiber
+#check QuasiFiberTensorCategory.equivalent_iff
+#check FiniteQuasiHopfAlgebra.representations
+#check QuasiFiberTensorCategory.classification
+#check QuasiFiberTensorCategory.classification_mk
+#check QuasiFiberTensorCategory.classification_symm_mk
+
+-- Exercise 5.13.8 · p. 114. The vector-space dimension is FP dimension on Rep(H).
+#check QuasiAntipode.fpDim_eq_finrank
+#check QuasiAntipode.fpDim_eq_finrank_of_finiteDimensional
 
 -- Remark 5.13.9 · p. 114. Dual coquasi-bialgebra and coquasi-Hopf reconstruction extends the formalism to
 -- categories of possibly infinite rank.
