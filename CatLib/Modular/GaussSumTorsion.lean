@@ -29,6 +29,25 @@ local notation "g₊" => positiveGaussSum k r
 
 include hm
 
+/-- EGNO 8.16.2. For either normalization of the Hopf-link matrix,
+the scalar in the cubic relation is the inverse multiplicative central charge. -/
+theorem normalized_modular_relations {z : k} (hz : z ^ 2 = D) :
+    (z⁻¹ • S) ^ 4 = 1 ∧
+      ((z⁻¹ • S) * T) ^ 3 = (g₊ / z)⁻¹ • (z⁻¹ • S) ^ 2 := by
+  have nz : z ≠ 0 := fun ez => ribbonGlobalDimension_ne_zero_over k r hm
+    (hz.symm.trans (by simp [ez]))
+  have e : (g₊ / z)⁻¹ = g₋ / z := by
+    apply inv_eq_of_mul_eq_one_right
+    rw [div_mul_div_comm, positive_mul_negativeGaussSum k r hm, ← sq, hz]
+    exact div_self (ribbonGlobalDimension_ne_zero_over k r hm)
+  constructor
+  · rw [smul_pow, sMatrix_pow_four_over k r hm, smul_smul, ← hz,
+      ← pow_mul, inv_pow, inv_mul_cancel₀ (pow_ne_zero 4 nz), one_smul]
+  · rw [smul_mul_assoc, smul_pow, sMatrix_mul_inverseTwist_cube_over k r hm,
+      smul_pow, smul_smul, smul_smul, e]
+    congr 1
+    ring
+
 /-- For either choice of `z² = dim(C)` and a common period `N` of the twists,
 the order of `τ⁺ / z` divides `4 · rank(C) · N`. -/
 theorem normalizedGaussSum_pow_eq_one {z : k} (hz : z ^ 2 = D) {N : ℕ}

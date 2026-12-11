@@ -1,5 +1,8 @@
 module
 
+public import CatLib.CategoryTheory.Monoidal.ActionEquiv
+public import CatLib.FusionCategory.Dimension.TotalPositivity
+public import CatLib.FusionCategory.Sphericalization.CanonicalCover
 public import CatLib.FusionCategory.Dimension.MoritaConsequences
 public import CatLib.FusionCategory.Morita.BimoduleCenterEquivalence
 public import CatLib.FusionCategory.Rigidity.ConventionalComplex
@@ -45,12 +48,11 @@ open CategoryTheory MonoidalCategory
 #check MonoidalLeftAction
 
 -- Proposition 7.1.3 · p. 132. Module category structures on M correspond to monoidal functors from
--- C into the endofunctors of M. Partial proof. Currying and its inverse recover the functor up to
--- isomorphism. Prove both inverse laws as a correspondence of monoidal structures, with
--- composition in Mathlib’s reversed order.
-#check MonoidalLeftAction.curriedActionMopMonoidal
-#check MonoidalLeftAction.actionOfMonoidalFunctorToEndofunctorMop
-#check MonoidalLeftAction.curriedActionActionOfMonoidalFunctorToEndofunctorMopIso
+-- C into the endofunctors of M. Both inverse laws hold for the full monoidal structures. A left
+-- action uses the monoidal opposite of the endofunctor category to account for the order of
+-- composition.
+#check monoidalLeftActionEquiv
+#check monoidalRightActionEquiv
 
 -- Definition 7.1.4 · p. 132. A full subcategory is stable under action by all objects.
 #check IsModuleSubcategory
@@ -696,21 +698,29 @@ end
 /-! ### §7.19. Radford’s isomorphism for the fourth dual -/
 
 -- Theorem 7.19.1 · p. 177. The double left dual of V is naturally monoidally isomorphic to D ⊗
--- (double right dual of V) ⊗ D⁻¹. Partial proof. The complex fusion case has a monoidal
--- fourth-dual comparison. Prove the distinguished-object conjugation formula without
--- semisimplicity.
-#check BalancedCover.fourthDual_monoidal
+-- (double right dual of V) ⊗ D⁻¹. Partial proof. The fusion case admits a canonical fourth-dual
+-- comparison over every algebraically closed field. Prove the formula with the distinguished
+-- invertible object for nonsemisimple finite tensor categories.
+#check FusionCenter.canonicalFourthDual
+#check FusionCenter.canonicalFourthDual_tensor
+#check FusionCenter.canonicalFourthDual_unit
 
 -- Corollary 7.19.2 · p. 177. Some positive powers, with the same exponent, of the left and right
--- double-dual functors are monoidally isomorphic. Partial proof. The complex fusion comparison
--- controls the fourth dual. Derive common powers for finite tensor categories with nontrivial
--- distinguished object.
-#check BalancedCover.fourthDual_monoidal
+-- double-dual functors are monoidally isomorphic. Partial proof. The fourth-dual comparison gives
+-- the fusion case over every algebraically closed field. Treat finite tensor categories with a
+-- nontrivial distinguished object.
+#check FusionCenter.canonicalFourthDual
+#check FusionCenter.canonicalFourthDual_tensor
+#check FusionCenter.canonicalFourthDual_unit
 
 -- Corollary 7.19.3 · p. 177. In a fusion category the identity and the fourth dual are canonically
--- monoidally isomorphic. Partial proof. The balanced comparison gives monoidality over ℂ. Compare
--- it to the canonical Radford construction and extend the field.
-#check BalancedCover.fourthDual_monoidal
+-- monoidally isomorphic. Squaring a natural comparison balanced on simples gives a natural
+-- isomorphism independent of all lift choices. Both tensor and unit laws hold. This is a direct
+-- fusion-category construction.
+#check FusionCenter.canonicalFourthDual
+#check FusionCenter.canonicalFourthDual_tensor
+#check FusionCenter.canonicalFourthDual_unit
+#check FusionCenter.canonicalFourthDual_eq_square
 
 -- Remark 7.19.4 · p. 177. The square of a pivotal structure and the canonical fourth-dual
 -- identification differ by a monoidal automorphism of the identity.
@@ -765,38 +775,50 @@ end
 -- ≅ A** is the scalar dim(C).
 
 -- Theorem 7.21.7 · p. 180. The comparison δ_X of double duals is characterized on simples by
--- Trᴸ(φ⁻¹) Trᴸ(φ ∘ δ_X⁻¹) = |X|², with φ as on p. 180. Partial proof. The balanced lift satisfies
--- a trace normalization over ℂ. Derive the specified characterization for arbitrary comparisons
--- and the canonical δ.
-#check BalancedCover.balanced_simple
+-- Trᴸ(φ⁻¹) Trᴸ(φ ∘ δ_X⁻¹) = |X|², with φ as on p. 180. Write F for the double dual. The Lean
+-- theorem takes the inverse of the book’s φ as its input. The second trace then uses g_X followed
+-- by F(φ). This identity determines g_X uniquely.
+#check FusionCenter.canonicalFourthDual_trace_product
+#check FusionCenter.canonicalFourthDual_app_iff
 
 -- Corollary 7.21.8 · p. 180. In a fusion category, for φ : V → **V the left trace of φ* is the
--- left trace of δᵥ⁻¹ ∘ φ. Partial proof. The balanced comparison is compatible with mates over ℂ.
--- Prove the trace identity for arbitrary maps using the canonical δ.
-#check BalancedCover.comparison_mate
+-- left trace of δᵥ⁻¹ ∘ φ. In fourth-dual coordinates take V = F(X) and f from F(X) to X. The
+-- corrected composite applies f first, then g_X. Cyclicity gives the equivalent formula with F(f).
+#check FusionCenter.canonicalFourthDual_trace
+#check FusionCenter.canonicalFourthDual_trace_mate
 
--- Definition 7.21.9 · p. 181. Definition in prose. A lift consists of X and f : X → X** with f**
+-- Definition 7.21.9 · p. 181. A lift consists of X and f : X → X** with f**
 -- ∘ f = gₓ. In the fusion case g is canonical. For multifusion categories in characteristic zero
 -- the construction uses a chosen compatible g. Semisimplicity of the order-two equivariantization
 -- requires characteristic other than two.
+#check NormalizedLift
+#check SphericalCover
+#check FusionCenter.CanonicalCover.Cover
 
 -- Corollary 7.21.10 · p. 181. The pivotalization of a fusion category formed with the canonical
--- fourth-dual identification carries a spherical structure. Partial proof. CatLib builds a
--- spherical fusion cover over ℂ from its balanced fourth-dual comparison. Identify the canonical
--- presentation and extend the field.
-#check BalancedCover.coverFusionCategory
-#check BalancedCover.coverPivotal_spherical
+-- fourth-dual identification carries a spherical structure. The monoidal category of normalized
+-- lifts has inverse-transpose duals and a tautological pivot. Its dimensions agree on dual objects
+-- over every algebraically closed field. This argument does not require the cover to be
+-- semisimple.
+#check FusionCenter.canonicalFourthDual_lift_balanced
+#check FusionCenter.canonicalFourthDual_dual
+#check FusionCenter.CanonicalCover.monoidal
+#check FusionCenter.CanonicalCover.rigid
+#check FusionCenter.CanonicalCover.pivotal
+#check FusionCenter.CanonicalCover.pivotal_isSpherical
 
 -- Remark 7.21.11 · p. 181. The characteristic-zero multifusion pivotalization doubles categorical
 -- dimension. For a fusion category, pivotalization also doubles Frobenius–Perron dimension.
 
 -- Theorem 7.21.12 · p. 181. Over an algebraically closed field of characteristic zero every block
 -- of an indecomposable multifusion category has nonzero dimension. Over ℂ squared norms are
--- positive and the dimension is at least one, strictly so for any nontrivial C. Partial
--- proof. Fusion nonvanishing and complex positivity are proved. Treat each block of an
--- indecomposable multifusion category and the strict bound for nontrivial categories.
+-- positive and the dimension is at least one, strictly so for any nontrivial C. Partial proof. For
+-- a fusion category the global dimension is nonzero and every conjugate is at least one, strictly
+-- greater for two or more simple classes. Treat the off-diagonal and diagonal blocks of a general
+-- indecomposable multifusion category.
 #check FusionCenter.categoricalDimOfIso_ne_zero
 #check FusionCenter.squaredNormOfIso_positive
+#check FusionCenter.categoricalDimOfIso_sub_one_totallyNonnegative
 
 -- For a chosen pivot, each object dimension and each idempotent trace is an algebraic integer.
 #check FusionCenter.pivotalDimension_isIntegral
@@ -807,11 +829,12 @@ end
 #check IsTotallyPositiveAlgebraic
 
 -- Proposition 7.21.14 · p. 182. Squared norms of simples are totally positive; dim(C) − 1 is
--- totally nonnegative in characteristic zero. Partial proof. Both inequalities hold for every
--- rational automorphism of ℂ on complex fusion categories. Extend from complex inputs to arbitrary
--- algebraically closed fields of characteristic zero.
-#check squaredNorm_conjugate_positive
-#check intrinsicDimension_sub_one_totallyNonnegative
+-- totally nonnegative in characteristic zero. An integral Gram matrix has each squared norm as an
+-- eigenvalue. Its characteristic polynomial controls every complex embedding of the algebraic part
+-- of the field. Subtracting the unit contribution leaves a sum of positive conjugates.
+#check FusionCenter.simpleDoubleDualIso
+#check FusionCenter.squaredNormOfIso_totallyPositive
+#check FusionCenter.categoricalDimOfIso_sub_one_totallyNonnegative
 
 -- Proposition 7.21.15 · p. 182. Statement only. In characteristic zero, equivariantization of a
 -- fusion category multiplies its categorical dimension by the group order. The available formula

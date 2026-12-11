@@ -1,5 +1,9 @@
 module
 
+public import CatLib.TensorCategory.GrothendieckDimension
+public import CatLib.TensorCategory.PointedChevalley
+public import CatLib.TensorCategory.Semisimple.GrothendieckRing
+public import CatLib.TensorCategory.Semisimple.TensorUnitEnd
 public import CatLib.FusionCategory.Center.CharacterProjector
 public import CatLib.FusionCategory.DeligneProduct
 public import CatLib.FusionCategory.Grading.CentralSeries
@@ -129,11 +133,13 @@ section Chapter04
 -- all right duals.
 
 -- Lemma 4.2.11 · p. 68. Duality permutes the finite set of simple classes of each fixed FP
--- dimension. This step enters the proof of 4.2.10. Partial proof. In a fusion category duality
--- preserves FP dimension and is involutive on classes. Derive the permutation assuming only one
--- side of rigidity.
-#check fusionFPDim_dual_rep
-#check fusionDualClass_involutive
+-- dimension. This step enters the proof of 4.2.10. EGNO left duality preserves FP dimension and
+-- permutes the simple classes in each FP dimension stratum. No right duals or semisimplicity are
+-- needed.
+#check GrothendieckRing.fpDim_dual
+#check GrothendieckRing.simple_dual_rep
+#check GrothendieckRing.simpleDualPermutation
+#check GrothendieckRing.simpleDualPermutation_apply
 
 -- Proposition 4.2.12 · p. 68. For an exact pairing X,Y and projective P, the objects P ⊗ X
 -- and Y ⊗ P are projective. This uses exactness of tensoring with the given dual.
@@ -148,14 +154,19 @@ section Chapter04
 
 /-! ### §4.3. Semisimplicity of the unit object -/
 
--- Theorem 4.3.1 · p. 69. Statement only. End(𝟙) in a multiring category is a finite product of
--- copies of the algebraically closed ground field. The checked ingredient is its commutativity.
-#check tensorUnit_comp_comm
+-- Theorem 4.3.1 · p. 69. End(𝟙) in a multiring category is a finite product of copies of the
+-- algebraically closed ground field. Biexactness rules out nonzero nilpotents. The
+-- finite-dimensional algebra splits over an algebraically closed field, with no duality
+-- assumption.
+#check MultiringCategory.isReduced_end_tensorUnit
+#check MultiringCategory.isSemisimpleRing_end_tensorUnit
+#check MultiringCategory.exists_end_tensorUnit_algEquiv_pi
 
 -- Corollary 4.3.2 · p. 69. In a multiring category the unit is a direct sum of pairwise
--- nonisomorphic indecomposables. Partial proof. The multifusion multiplicity bound treats simple
--- summands. Remove semisimplicity and decompose the unit into distinct indecomposable summands.
-#check tensorUnitMultiplicity_le_one
+-- nonisomorphic indecomposables. Any finite-length unit decomposes into indecomposables. Distinct
+-- summands have zero Hom groups between them by commutativity of End(𝟙).
+#check HasFiniteLength.tensorUnit_decomposition
+#check tensorUnit_summands_orthogonal
 
 -- Remark 4.3.4 · p. 69. If 𝟙 = ⊕ᵢ 𝟙ᵢ, the blocks Cᵢⱼ = 𝟙ᵢ ⊗ C ⊗ 𝟙ⱼ decompose C. Products vanish for
 -- mismatched inner indices. Diagonal blocks are ring categories, and taking duals exchanges the
@@ -170,12 +181,11 @@ section Chapter04
 #check Bicategory
 
 -- Theorem 4.3.8 · p. 69. With left duals, the unit of a ring category is simple. In a multiring
--- category it is a direct sum of pairwise nonisomorphic simples. Partial proof. Part (i) is
--- proved, as is multiplicity-freeness for multifusion categories. Establish part (ii) for a
--- multiring category with only the specified one-sided duals.
-#check tensorUnitMultiplicity_le_one
+-- category it is a direct sum of pairwise nonisomorphic simples. Both conclusions use EGNO left
+-- duals, written RightRigidCategory in Mathlib. No semisimplicity or algebraic closure is
+-- required.
 #check RingCategory.simpleUnit
-#check FusionCategory.simpleUnit
+#check MultiringCategory.tensorUnit_decomposition
 
 -- Corollary 4.3.9 · p. 70. The printed directions are reversed. For a nonzero X with a dual and
 -- simple tensor unit, coevaluation out of the unit is a monomorphism and evaluation into the unit
@@ -202,13 +212,13 @@ section Chapter04
 /-! ### §4.5. Grothendieck ring and Frobenius-Perron dimension -/
 
 -- Lemma 4.5.1 · p. 72. Composition-factor multiplication on the free abelian group of simples of a
--- multiring category is associative. Partial proof. The fusion matrix identities prove the
--- multifusion case. Identify the exact-sequence presentation with the free group on simples beyond
--- multifusion categories.
-#check fusionMatrix_tensor
-#check fusionMatrix_mul_eq_sum
-#check fusionClassBasis_mul_coeff
-#check GrothendieckRing.of_tensor
+-- multiring category is associative. Composition factors give coordinates on the exact-sequence
+-- quotient. This works for nonsplit extensions and infinitely many simple classes.
+#check GrothendieckRing.coordinates
+#check GrothendieckRing.compositionBasis
+#check GrothendieckRing.compositionMul_single
+#check GrothendieckRing.compositionMul_assoc
+#check GrothendieckRing.compositionPositiveBasis
 
 -- Definition 4.5.2 · p. 72. Tensor product gives the multiplication on the Grothendieck group. The
 -- object presentation imposes exact-sequence, isomorphism, unit and tensor relations and has a
@@ -220,14 +230,17 @@ section Chapter04
 
 -- Remark 4.5.3 · p. 72. The coefficients [Xᵢ ⊗ Xⱼ : Xₖ] are the fusion rules. In the split
 -- semisimple case they equal the dimensions of Hom(Xₖ, Xᵢ ⊗ Xⱼ).
+#check GrothendieckRing.coordinates_count
+#check GrothendieckRing.coordinates_hom
 #check fusionMultiplicity
 #check fusionMultiplicity_congr
 #check fusionMatrix
 
 -- Proposition 4.5.4 · p. 72. The Grothendieck ring of a ring category with left duals is a
--- transitive unital ℤ₊-ring. Partial proof. The fusion case supplies a based ring. Establish
--- transitivity in the nonsemisimple, one-sided rigid setting.
-#check fusionBasedRingData_isFusion
+-- transitive unital ℤ₊-ring. The class of the unit is a basis vector. Both transitivity conditions
+-- use only the one-sided rigidity in the book.
+#check GrothendieckRing.compositionPositiveBasis_isUnital
+#check GrothendieckRing.compositionPositiveBasis_isTransitive
 
 -- Example 4.5.5 · p. 72. For finite G, the left regular representation tensored with V is dim(V)
 -- copies of itself, and FPdim(V) is ordinary vector-space dimension. For the trivial group this
@@ -239,12 +252,14 @@ section Chapter04
 -- Remark 4.5.6 · p. 72. A quasi-tensor functor induces a unital positive Grothendieck-ring map. The
 -- lifting property checks the exact-sequence and tensor-product equations.
 #check GrothendieckRing.lift_of
+#check QuasiTensorStructure.grothendieckMap_of
 
 -- Proposition 4.5.7 · p. 73. When the source and target tensor categories have finitely many
--- simple classes, a quasi-tensor functor preserves FP dimensions. Partial proof. Additive functors
--- preserving tensor products and the unit up to isomorphism suffice between fusion categories.
--- Extend to nonsplit extensions and finite simple rank without semisimplicity.
-#check fusionFPDim_map
+-- simple classes, a quasi-tensor functor preserves FP dimensions. Exactness and the unit and
+-- tensor isomorphisms suffice. Finite simple rank is required on both sides, without
+-- semisimplicity.
+#check QuasiTensorStructure.grothendieckMap
+#check QuasiTensorStructure.fpDim_map
 
 -- Remark 4.5.8 · p. 73. The finite-simple-class condition matters for FPdim preservation. Block
 -- decomposition categorifies the Peirce decomposition.
@@ -308,10 +323,11 @@ section Chapter04
 #check PivotalStructure.leftTrace_id
 
 -- Proposition 4.7.12 · p. 74. Pivotal dimension defines a ring character on the Grothendieck ring.
--- Partial proof. The character is constructed for complex fusion categories. General descent to
--- exact-sequence relations needs 4.7.5.
-#check CharacterProjector.pivotalCharacter
-#check CharacterProjector.pivotalCharacter_of
+-- Partial proof. The character is defined over any algebraically closed field for fusion
+-- categories. In nonsemisimple categories prove trace additivity for nonsplit exact sequences as
+-- in 4.7.5.
+#check CharacterProjector.pivotalCharacterOver
+#check CharacterProjector.pivotalCharacterOver_of
 
 -- Corollary 4.7.13 · p. 75. Pivotal dimensions in a finite tensor category are integral over the
 -- image of ℤ in k. Partial proof. The proof uses fusion matrices over an algebraically closed
@@ -361,12 +377,12 @@ section Chapter04
 
 -- Proposition 4.9.1 · p. 76. The Grothendieck ring of a semisimple multitensor category is based,
 -- and unital based for a tensor category. The finite cases give multifusion and fusion rings
--- respectively. Partial proof. The multifusion and fusion conclusions are proved. Remove the
--- finite-rank restriction and handle general semisimple multitensor categories.
-#check fusionClassBasis_mul_coeff
-#check multifusionBasedRingData_isMultifusion
-#check fusionBasedRingData_isFusion
-#check grothendieckFusionEquiv
+-- respectively. The based ring uses categorical duals and the Hom pairing at arbitrary simple
+-- rank. Finiteness of the simple classes is used only for the multifusion and fusion conclusions.
+#check GrothendieckRing.semisimpleBasedRingData
+#check GrothendieckRing.semisimpleBasedRingData_isUnital
+#check GrothendieckRing.semisimpleBasedRingData_isMultifusion
+#check GrothendieckRing.semisimpleBasedRingData_isFusion
 
 -- Remark 4.9.2 · p. 77. Without semisimplicity, the unit can occur more than once in X ⊗ X* for
 -- simple X, as for the two-dimensional simple of S₃ in characteristic two.
@@ -441,9 +457,10 @@ section Chapter04
 #check MultifusionCategory.hasChevalleyProperty
 
 -- Proposition 4.12.4 · p. 81. A tensor category whose simple objects are all invertible has the
--- Chevalley property. Partial proof. The semisimple case holds without pointedness. Deduce closure
--- for arbitrary pointed categories from invertibility of simple objects.
-#check MultifusionCategory.hasChevalleyProperty
+-- Chevalley property. Invertibility of the simples suffices. Closure under subquotients uses the
+-- finite length of objects, without semisimplicity of the ambient category.
+#check IsPointedTensorCategory.hasChevalleyProperty
+#check PointedTensorCategory.hasChevalleyProperty
 
 -- Remark 4.12.5 · p. 81. Tensor categories satisfying this invertibility hypothesis are called
 -- pointed.

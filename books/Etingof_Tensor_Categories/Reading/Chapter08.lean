@@ -1,5 +1,10 @@
 module
 
+public import CatLib.Modular.DatumArithmetic
+public import CatLib.Modular.DatumOfRibbon
+public import CatLib.Modular.GaussSumTorsion
+public import CatLib.Modular.NormalizedRibbon
+public import CatLib.Modular.ProjectiveActionOver
 public import CatLib.FusionCategory.Center.DeligneFactorization
 public import CatLib.FusionCategory.Center.MoritaCriterion
 public import CatLib.FusionCategory.Center.ProjectiveCongruence
@@ -437,24 +442,23 @@ open CategoryTheory MonoidalCategory
 -- the conjugacy classes labeling the two simples.
 
 -- Proposition 8.13.8 · p. 225. The balancing formula reads θ_X θ_Y s_XY = ∑_Z N_XY^Z θ_Z dim(Z).
--- Partial proof. Over ℂ this is the balancing sum for the unnormalized Hopf link. Extend to the
--- standing algebraically closed field of characteristic zero.
-#check FusionCenter.sMatrix_balancing_sum
+-- The balancing trace gives the identity over every algebraically closed field.
+#check FusionCenter.sMatrix_balancing_sum_over
 
 -- Remark 8.13.9 · p. 225. The relation between twists and S can be used to recover S from the
 -- fusion rules and the twist eigenvalues.
 
--- Proposition 8.13.10 · p. 225. For simple X,Y,Z, s_XY s_XZ = dim(X) ∑_W N_YZ^W s_XW. Partial
--- proof. Over ℂ the product identity agrees after symmetry of S. Remove the restriction to ℂ.
-#check FusionCenter.sMatrix_product
-#check FusionCenter.sMatrix_swap
+-- Proposition 8.13.10 · p. 225. For simple X,Y,Z, s_XY s_XZ = dim(X) ∑_W N_YZ^W s_XW. The product
+-- formula uses the categorical tensor multiplicities, without assuming modularity or
+-- characteristic zero.
+#check FusionCenter.sMatrix_product_over
 
 -- Proposition 8.13.11 · p. 226. Each normalized row Y ↦ s_XY/dim(X) is a character of the
--- Grothendieck ring with algebraic-integer values. Partial proof. Over ℂ the character is defined
--- on the actual Grothendieck ring and its simple values are integral. Extend the base field.
-#check FusionCenter.hopfLinkCharacter
-#check FusionCenter.hopfLinkCharacter_simple
-#check FusionCenter.hopfLinkRatio_isIntegral
+-- Grothendieck ring with algebraic-integer values. Normalization yields a character of the actual
+-- Grothendieck ring. Its integral basis proves integrality over ℤ.
+#check FusionCenter.hopfLinkCharacterOver
+#check FusionCenter.hopfLinkCharacter_simple_over
+#check FusionCenter.hopfLinkRatio_isIntegral_over
 
 -- Remark 8.13.12 · p. 226. The partial double-braiding trace extends the character construction to
 -- ribbon categories even when the pivotal dimension can vanish.
@@ -466,30 +470,30 @@ open CategoryTheory MonoidalCategory
 #check BasedRingData.character_orthogonality
 
 -- Proposition 8.14.2 · p. 227. For modular C, S² = dim(C)E, where E is the permutation matrix for
--- dualizing simples. Partial proof. Over ℂ the matrix product S · S is global dimension times the
--- dual permutation. Remove the restriction to ℂ.
-#check FusionCenter.sMatrix_square
+-- dualizing simples. Pairing with the dimension character detects the vacuum. This proves the
+-- matrix square and nonvanishing in any characteristic.
+#check FusionCenter.sMatrix_dimension_sum_over
+#check FusionCenter.sMatrix_square_over
+#check FusionCenter.ribbonGlobalDimension_ne_zero_over
 
 -- Remark 8.14.3 · p. 227. Invertibility of S thus forces dim(C) ≠ 0.
 
 -- Corollary 8.14.4 · p. 227. Verlinde's formula computes dim(C) N_YZ^W as ∑_X s_XY s_XZ
--- s_{X,W*}/dim(X). Partial proof. The complex formula uses actual tensor multiplicities with the
--- output label dualized. Extend to the standing field.
-#check FusionCenter.categorical_verlinde
+-- s_{X,W*}/dim(X). The dual label is on the output. The formula is valid in arbitrary
+-- characteristic for an invertible categorical S-matrix.
+#check FusionCenter.sMatrix_orthogonality_over
+#check FusionCenter.categorical_verlinde_over
 
 -- Corollary 8.14.5 · p. 228. Conjugation by the S-matrix simultaneously diagonalizes the fusion
--- matrices. Partial proof. The categorical intertwining identity holds over ℂ with input labels in
--- columns. Abstract modular data give conjugation over general fields. Establish the general
--- categorical case.
-#check FusionCenter.sMatrix_mul_fusionMatrix
-#check ModularDatum.fusionMatrix_conjugation
+-- matrices. Inputs index columns of CatLib fusion matrices. Left multiplication by S and right
+-- multiplication by its inverse diagonalize these matrices.
+#check FusionCenter.sMatrix_mul_fusionMatrix_over
+#check FusionCenter.fusionMatrix_conjugation_over
 
 -- Proposition 8.14.6 · p. 228. For each simple X in a modular category, dim(C)/dim(X)² is an
--- algebraic integer. Partial proof. Over ℂ squared norms equal squares of the real ribbon
--- dimensions. Extend integrality to arbitrary algebraically closed fields of characteristic zero.
-#check FusionCenter.ribbonCodegree_isIntegral
-#check FusionCenter.modular_codegree_isIntegral
-#check FusionCenter.ribbonSimpleDimension_real
+-- algebraic integer. The quotient is a sum of products of integral row characters evaluated on
+-- dual labels. No real or complex embedding is needed.
+#check FusionCenter.ribbonCodegree_isIntegral_over
 
 -- Theorem 8.14.7 · p. 228. The S-entries of a modular category all belong to one cyclotomic field.
 -- The book specifies ℂ here. A common multiple of the twist periods of the category and its center
@@ -500,40 +504,42 @@ open CategoryTheory MonoidalCategory
 
 -- Definition 8.15.1 · p. 229. Weight the squared simple dimensions by θ_X or its inverse, and sum
 -- over all simple classes to obtain the positive or negative Gauss sum.
+#check FusionCenter.positiveGaussSum
+#check FusionCenter.negativeGaussSum
 #check modularGaussSum
 
 -- Example 8.15.2 · p. 229. For C(G,q), twists are q(g) and every simple has dimension one, giving
 -- the group Gauss sums. The positive case is checked here.
 #check PreMetricForm.pointedGaussSum
 
--- Lemma 8.15.3 · p. 229. The sum ∑_X θ_X dim(X)s_XY equals dim(Y) θ_Y⁻¹ τ⁺. Partial proof. The
--- complex identity is multiplied through by the nonzero twist of Y. Extend it to the standing
--- field.
-#check FusionCenter.sMatrix_twist_dimension_sum
+-- Lemma 8.15.3 · p. 229. The sum ∑_X θ_X dim(X)s_XY equals dim(Y) θ_Y⁻¹ τ⁺. This is the positive
+-- Gauss sum identity for ribbon fusion categories over an algebraically closed field.
+#check FusionCenter.positiveGaussSum
+#check FusionCenter.sMatrix_positiveGaussSum
 
 -- Proposition 8.15.4 · p. 230. For modular C the positive and negative Gauss sums multiply to
--- dim(C). Partial proof. Over ℂ the conjugate positive Gauss sum is the negative one by reality of
--- dimensions and unit norm of twists. Prove the algebraic identity over the standing field.
-#check FusionCenter.gaussSum_mul_conj
-#check FusionCenter.ribbonTwist_norm_one
+-- dim(C). Apply S twice to the twist-weighted dimension vector and take its vacuum entry. This
+-- gives the product in arbitrary characteristic.
+#check FusionCenter.negativeGaussSum
+#check FusionCenter.positive_mul_negativeGaussSum
 
--- Corollary 8.15.5 · p. 230. In a modular category ∑_X θ_X⁻¹ dim(X)s_XY = dim(Y) θ_Y τ⁻. Partial
--- proof. The inverse-twist formula uses complex conjugation to express the negative Gauss sum.
--- Remove that field restriction.
-#check FusionCenter.sMatrix_inverse_twist_dimension_sum
+-- Corollary 8.15.5 · p. 230. In a modular category ∑_X θ_X⁻¹ dim(X)s_XY = dim(Y) θ_Y τ⁻. After
+-- 8.15.4 one cancels the positive Gauss sum. The formula uses inverse twists directly.
+#check FusionCenter.sMatrix_negativeGaussSum
 
 /-! ### §8.16. Representation of the modular group -/
 
 -- Theorem 8.16.1 · p. 231. With T the inverse-twist matrix, (ST)³ = τ⁻ S² and S⁴ = dim(C)² id; the
--- normalized matrices give a projective SL₂(ℤ)-representation. Partial proof. The complex
--- projective action and inverse-twist identities are available. Match both unnormalized powers and
--- scalars over the standing field.
-#check FusionCenter.sMatrix_inverseTwist_sMatrix
-#check FusionCenter.sMatrix_square
-#check FusionCenter.ribbonProjectiveRepresentation
-#check FusionCenter.centerNormalizedS_mul_inverseTwist_cube
+-- normalized matrices give a projective SL₂(ℤ)-representation. Both scalar identities hold over
+-- the ground field. The projective action sends the generators to the Hopf-link and inverse-twist
+-- classes. Dividing S by a square root of the dimension leaves its projective class unchanged.
+#check FusionCenter.sMatrix_inverseTwist_sMatrix_over
+#check FusionCenter.sMatrix_mul_inverseTwist_cube_over
+#check FusionCenter.sMatrix_pow_four_over
+#check FusionCenter.exists_ribbonProjectiveRepresentation_over
 
 -- Remark 8.16.2 · p. 231. Dividing S by a square root of dim(C) gives s⁴ = 1 and (st)³ = ξ(C)⁻¹s².
+#check FusionCenter.normalized_modular_relations
 
 -- Remark 8.16.3 · p. 231. The modular representation factors projectively through SL₂(ℤ/Nℤ) for a
 -- suitable N.
@@ -549,10 +555,12 @@ open CategoryTheory MonoidalCategory
 #check ModularDatum
 #check ModularDatum.vacuum_basis
 
--- Proposition 8.17.2 · p. 232. Statement only. A modular category gives a modular datum on its
--- simples with T_X = θ_X⁻¹. A categorification witness assumes agreement with a datum. Construct
--- the normalized-row based ring and check all datum axioms from an arbitrary modular category.
-#check ModularDatum.Categorification
+-- Proposition 8.17.2 · p. 232. A modular category gives a modular datum on its simples with T_X =
+-- θ_X⁻¹. Over the standing algebraically closed field of characteristic zero, the integral row
+-- ring is the image of the Grothendieck ring under the Hopf-link characters. The matrix relations
+-- and the agreement of twists are proved.
+#check FusionCenter.modularDatumOfRibbon
+#check FusionCenter.categorificationOfRibbon
 
 -- Definition 8.17.3 · p. 232. A categorification is a realization of the datum's based ring by a
 -- modular category matching the specified S and inverse twists.
@@ -561,11 +569,16 @@ open CategoryTheory MonoidalCategory
 
 -- Theorem 8.17.4 · p. 232. For D = ∑ dᵢ², D ≠ 0 and S² = DE. The character values and D/dᵢ² are
 -- algebraic integers, dimensions are totally real, D−1 is totally nonnegative, and normalized S is
--- totally unitary. Partial proof. Nonvanishing, inverse entries and character integrality hold for
--- abstract data. Complete the codegree, total reality, positivity and Galois unitarity statements.
-#check ModularDatum.globalDimension_mul_inverseVacuum
-#check ModularDatum.inverseEntry_eq_dual
+-- totally unitary. The row ring gives integrality and the inverse table gives orthogonality.
+-- Reality, the lower bound 1 and unitarity hold for every complex embedding of the algebraic
+-- integers in the field, for either choice of square root.
+#check ModularDatum.globalDimension_ne_zero
+#check ModularDatum.sMatrix_square
 #check ModularDatum.normalizedEntry_isIntegral
+#check ModularDatum.codegree_isIntegral
+#check ModularDatum.dimension_totallyReal
+#check ModularDatum.globalDimension_totallyNonnegative
+#check ModularDatum.normalized_totallyUnitary
 
 /-! ### §8.18. The Anderson-Moore-Vafa property and Verlinde categories -/
 
@@ -575,14 +588,15 @@ open CategoryTheory MonoidalCategory
 
 -- Corollary 8.18.2 · p. 234. For premodular C with D = dim(C), the twist exponent divides D^(5/2).
 -- For modular C the order of the normalized Gauss sum divides 4 D^(5/2) times the rank. Partial
--- proof. Vafa torsion is proved. Derive the quantitative divisibility and Gauss sum bounds.
+-- proof. For any common twist period N the normalized Gauss sum has order dividing 4 times the
+-- rank times N. It remains to establish the stated divisibility of the twist exponent by D^(5/2).
 #check Vafa.simpleTwist_isOfFinOrder
-#check FusionCenter.ribbonTwistLevel_dvd_iff
+#check FusionCenter.normalizedGaussSum_pow_eq_one
 
--- Corollary 8.18.3 · p. 234. Statement only. The multiplicative central charge of a modular
--- category is a root of unity. Complex norm one alone does not imply torsion. Prove a finite power
--- relation for the normalized Gauss sum.
-#check FusionCenter.multiplicativeCentralCharge_norm
+-- Corollary 8.18.3 · p. 234. The multiplicative central charge of a modular category is a root of
+-- unity. The determinant proof applies to either square root of the global dimension over the
+-- ground field.
+#check FusionCenter.normalizedGaussSum_isOfFinOrder
 
 -- Example 8.18.4 · p. 234. For the Ising rules 1,χ,X with X² = 1+χ, S has rows (1,1,√2), (1,1,−√2),
 -- (√2,−√2,0); the fermion's twist is −1.
@@ -604,7 +618,8 @@ open CategoryTheory MonoidalCategory
 
 -- Definition 8.19.1 · p. 237. Definition in prose. Normalize the mixed left-right partial trace of
 -- double braiding by d⁻(X)d⁺(Y). The result S̃ is independent of the chosen isomorphisms with
--- double duals.
+-- double duals. The checked formula specializes to the case of a ribbon structure.
+#check FusionCenter.normalizedRibbonMatrix
 
 -- Definition 8.19.2 · p. 237. Definition in prose. A braided fusion category is nondegenerate if S̃
 -- is invertible.
@@ -616,10 +631,11 @@ open CategoryTheory MonoidalCategory
 -- ordinary fusion multiplicities.
 
 -- Lemma 8.19.5 · p. 238. Pointwise products of normalized S̃ entries satisfy s̃_XY s̃_XZ = ∑_W
--- Ñ_YZ^W s̃_XW. Partial proof. The complex ribbon product formula handles a pivotal
--- specialization. Derive the normalized identity for braided fusion categories with no chosen
--- pivot.
-#check FusionCenter.sMatrix_product
+-- Ñ_YZ^W s̃_XW. Partial proof. The exact dimension-weighted coefficients give the product for
+-- ribbon fusion categories in all characteristics. Construct the mixed traces and the
+-- multiplicity-space trace without a chosen pivot.
+#check FusionCenter.normalizedRibbonMatrix
+#check FusionCenter.normalizedRibbonMatrix_product
 
 /-! ### §8.20. Centralizers and non-degeneracy -/
 
@@ -640,19 +656,20 @@ open CategoryTheory MonoidalCategory
 
 -- Proposition 8.20.5 · p. 240. A simple V is in D′ exactly when s̃_YV = 1 for every simple Y in D;
 -- outside D′ its column and row sums over D weighted by |Y|² both vanish. The forward implication
--- for the unnormalized S-matrix gives S(Y,V) = d(Y)d(V). Partial proof. The forward calculation is
--- for ribbon traces. Prove the converse and both weighted vanishing formulas for the pivot-free
--- normalized matrix.
-#check RibbonStructure.sMatrix_of_centralizes
+-- for the unnormalized S-matrix gives S(Y,V) = d(Y)d(V). Partial proof. A centralizing pair has
+-- normalized link one for any ribbon structure. Prove the converse and both weighted vanishing
+-- formulas for the pivot-free normalized matrix.
+#check FusionCenter.normalizedRibbonMatrix_of_centralizes
 
 -- Example 8.20.6 · p. 241. In a pointed category, the centralizer of the subcategory indexed by H
 -- is indexed by the orthogonal complement of H under the bicharacter.
 
 -- Theorem 8.20.7 · p. 241. The rank of S̃ restricted to the D rows counts D′-module components of
--- C. Thus C is nondegenerate precisely when C′ is Vec. Partial proof. The full ribbon matrix
--- criterion is available. Prove the restricted rank and component count without a ribbon
--- assumption.
-#check RibbonStructure.isModular_iff_isMugerNondegenerate_over
+-- C. Thus C is nondegenerate precisely when C′ is Vec. Partial proof. The full normalized ribbon
+-- matrix detects the trivial Müger center in characteristic zero. Derive the restricted rank and
+-- component count without a ribbon assumption.
+#check FusionCenter.normalizedRibbonMatrix_isUnit_iff
+#check FusionCenter.normalizedRibbonMatrix_isUnit_iff_muger
 
 -- For the modular implication, testing against all simple representatives picks out the unit.
 #check ModularFusionCategory.centralizes_simples_iff
@@ -672,10 +689,10 @@ open CategoryTheory MonoidalCategory
 -- components equals the rank of D.
 
 -- Proposition 8.20.12 · p. 243. For braided fusion categories, invertibility of S̃, triviality of
--- the symmetric center and factorizability are equivalent. Partial proof. The ribbon S criterion
--- and nondegenerate factorization are available. Prove the pivot-free normalized S comparison and
--- all converse implications.
-#check RibbonStructure.isModular_iff_isMugerNondegenerate_over
+-- the symmetric center and factorizability are equivalent. Partial proof. The normalized ribbon
+-- criterion in characteristic zero and the nondegenerate factorization are available. Establish
+-- the pivot-free comparison and the converse from factorizability.
+#check FusionCenter.normalizedRibbonMatrix_isUnit_iff_muger
 #check FusionCenter.braidedDeligneFactorization
 
 -- Corollary 8.20.13 · p. 243. The Drinfeld center of a fusion category is nondegenerate under the
@@ -693,11 +710,12 @@ open CategoryTheory MonoidalCategory
 
 -- Proposition 8.20.16 · p. 244. For nondegenerate braided fusion C over an algebraically closed
 -- field of any characteristic, dim(C) ≠ 0 and ∑_X |X|² s̃_XY s̃_{X*,Z} = (dim(C) / |Y|²) δ_YZ
--- (corrected denominator). Partial proof. Nonvanishing holds in characteristic zero. The corrected
--- normalized identity holds for complex modular categories. Remove the ribbon and field
--- restrictions and prove nonvanishing in positive characteristic.
+-- (corrected denominator). Partial proof. Both claims hold in arbitrary characteristic for modular
+-- ribbon categories. Remove the choice of ribbon and derive nonvanishing and orthogonality from
+-- braided nondegeneracy alone in positive characteristic.
 #check FusionCenter.categoricalDimOfIso_ne_zero
-#check FusionCenter.normalized_sMatrix_orthogonality
+#check FusionCenter.ribbonGlobalDimension_ne_zero_over
+#check FusionCenter.normalized_sMatrix_orthogonality_over
 
 -- Corollary 8.20.17 · p. 244. Statement only. Semisimplicity and cosemisimplicity of H imply Tr(S²)
 -- ≠ 0 in any characteristic.

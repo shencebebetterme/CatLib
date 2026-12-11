@@ -1,5 +1,6 @@
 module
 
+public import CatLib.TensorCategory.RegularProjective
 public import CatLib.FusionCategory.Dimension.Lagrange
 public import CatLib.FusionCategory.Witt.Uniqueness
 public import CatLib.FusionRing.Dimension.FPDimFunctoriality
@@ -36,17 +37,24 @@ open CategoryTheory MonoidalCategory
 #check factors_eq_of_finiteAbelian
 
 -- Proposition 6.1.1 · p. 119. Tensoring on either side preserves projectives and induces commuting
--- Grothendieck-ring actions on the projective Grothendieck group. Partial proof. Both functors
--- preserve projectives. Assemble this into commuting left and right actions on the projective
--- Grothendieck group.
+-- Grothendieck-ring actions on the projective Grothendieck group. The left action and the action
+-- of the opposite ring commute on the projective Grothendieck group. The projective class formulas
+-- identify each action with tensor product.
 #check projective_tensor_left
 #check projective_tensor_right
+#check SimpleProjectiveCovers.leftTensor_class
+#check SimpleProjectiveCovers.rightTensor_class
+#check SimpleProjectiveCovers.leftRepresentation_of
+#check SimpleProjectiveCovers.rightRepresentation_of
+#check SimpleProjectiveCovers.projectiveBimodule
 
 -- Proposition 6.1.2 · p. 119. The summand multiplicities of Pₖ in Pᵢ ⊗ Z and Z ⊗ Pᵢ are [Xₖ ⊗ Z* :
--- Xᵢ] and [*Z ⊗ Xₖ : Xᵢ], respectively. Partial proof. The Hom dimensions are computed. Lift the
--- two multiplicities to actual biproduct decompositions of projective objects.
-#check SimpleProjectiveCovers.tensorRight_coefficient
-#check SimpleProjectiveCovers.tensorLeft_coefficient
+-- Xᵢ] and [*Z ⊗ Xₖ : Xᵢ], respectively. Both formulas are biproduct isomorphisms. The split Hom
+-- hypothesis follows from algebraic closure, and finiteness of the simple classes from finite
+-- abelianness.
+#check SimpleProjectiveCovers.decomposition
+#check SimpleProjectiveCovers.tensorRightDecomposition
+#check SimpleProjectiveCovers.tensorLeftDecomposition
 
 -- Proposition 6.1.3 · p. 120. Duals of projectives are projective, and every projective
 -- object is injective. The proofs use the triangle identity and a split exact sequence.
@@ -82,13 +90,19 @@ open CategoryTheory MonoidalCategory
 #check FiniteVectorSpaces.fusionGlobalFPDim_eq_one
 
 -- Proposition 6.1.11 · p. 120. Both actions of z ∈ Gr(C) on the regular object R act by FPdim(z);
--- the image of R in Gr(C) ⊗ ℂ is a regular element. Partial proof. The fusion-ring identity covers
--- the semisimple coordinates. Prove both projective actions and the comparison to the ordinary
--- group.
-#check BasedRingData.fpDim_isRegularElement
+-- the image of R in Gr(C) ⊗ ℂ is a regular element. Both projective actions have the FP
+-- eigenvalue. The Cartan map intertwines the actions and sends the regular object to a nonzero
+-- regular vector in the simple basis.
+#check SimpleProjectiveCovers.fpDim_eq_dimensionCharacter
+#check SimpleProjectiveCovers.regularObject_action
+#check SimpleProjectiveCovers.cartanMap_action
+#check SimpleProjectiveCovers.regularImage_pairing
+#check SimpleProjectiveCovers.regularImage_isRegularElement
 
--- Remark 6.1.12 · p. 121. Statement only. If P covers the unit and N counts simple
--- classes, then N · FPdim(P) ≤ FPdim(C).
+-- Remark 6.1.12 · p. 121. If P covers the unit and N counts simple classes, then
+-- N · FPdim(P) ≤ FPdim(C). The estimate applies to any projective cover of the unit.
+#check SimpleProjectiveCovers.unitCover_fpDim_le
+#check FiniteTensorCategory.card_mul_unitCover_fpDim_le
 
 -- Definition 6.1.13 · p. 121. Integrality asks that every simple FP dimension be integral.
 #check SimpleProjectiveCovers.IsIntegral

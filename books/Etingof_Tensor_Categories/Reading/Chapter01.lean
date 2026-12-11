@@ -1,5 +1,6 @@
 module
 
+public import CatLib.CategoryTheory.Abelian.KrullSchmidt
 public import CatLib.CategoryTheory.Abelian.ProjectiveGeneratorCriterion
 
 public import CatLib.CategoryTheory.Semisimple.Deligne
@@ -127,11 +128,13 @@ end
 #check ObjectCompositionSeries
 
 -- Theorem 1.5.4 · p. 5. Any filtration of a finite-length object in an abelian category refines to
--- a composition series. Its multiset of simple factors is independent of the series. Partial
--- proof. Factor uniqueness holds in finite abelian categories, and Mathlib treats lattices. Extend
--- the finite case to arbitrary finite-length objects and refine a prescribed filtration.
-#check factors_eq_of_finiteAbelian
-#check CompositionSeries.jordan_holder
+-- a composition series. Its multiset of simple factors is independent of the series. The
+-- refinement contains every member of the prescribed finite chain of subobjects. Uniqueness holds
+-- in any abelian category, including across isomorphic objects.
+#check HasFiniteLength.exists_refinement
+#check ObjectCompositionSeries.Contains
+#check ObjectCompositionSeries.jordanHolder
+#check ObjectCompositionSeries.jordanHolder_of_iso
 
 -- Definition 1.5.5 · p. 5. The length counts successive simple factors in a composition series.
 #check ObjectCompositionSeries.length
@@ -140,8 +143,13 @@ end
 -- Mathlib additionally requires the object itself to be nonzero.
 #check Indecomposable
 
--- Theorem 1.5.7 · p. 5. Statement only. Every finite-length object is a finite direct sum of nonzero
--- indecomposable objects, with uniqueness up to permutation and isomorphism.
+-- Theorem 1.5.7 · p. 5. Every finite-length object is a finite direct sum of nonzero
+-- indecomposable objects, with uniqueness up to permutation and isomorphism. Finite length gives
+-- local endomorphism rings for the indecomposable summands. Any two decompositions admit a
+-- bijection of index sets matching the summands up to isomorphism.
+#check HasFiniteLength.exists_indecomposable_decomposition
+#check HasFiniteLength.isLocalRing_end
+#check HasFiniteLength.indecomposable_decomposition_unique
 
 -- Definition 1.5.8 · p. 5. For a length category, the Grothendieck group is free abelian on simple
 -- isomorphism classes. In finite abelian categories the class of an object is independent of its

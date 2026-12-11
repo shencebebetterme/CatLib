@@ -1,5 +1,6 @@
 module
 
+public import CatLib.Modular.SphericalClassEquation
 public import CatLib.FusionCategory.Dimension.MoritaConsequences
 public import CatLib.FusionCategory.Finiteness.FiberFunctors
 public import CatLib.FusionCategory.Finiteness.ModuleCategories
@@ -123,32 +124,32 @@ open CategoryTheory MonoidalCategory
 #check DualModuleCategory.multifusion
 
 -- Proposition 9.3.4 · p. 280. The categorical dimension of the center of a fusion category is the
--- square of the categorical dimension of the category. Partial proof. The complex spherical case
--- and a square identity for self-dual characters are proved. Identify the intrinsic dimensions
--- without assuming a spherical pivot, over the whole standing field.
-#check FusionCenter.center_ribbon_globalDimension_square
-#check FusionCenter.center_globalDimension_square
+-- square of the categorical dimension of the category. Partial proof. The square identity holds
+-- for spherical fusion categories over the standing field, and for self-dual characters. Remove
+-- the spherical hypothesis for intrinsic categorical dimensions.
 #check FusionCenter.center_globalDimension_square_over
+#check FusionCenter.center_ribbon_globalDimension_square_over
+#check FusionCenter.sphericalCenter_dimension_square
 
 -- Corollary 9.3.5 · p. 280. In a ribbon fusion category the ratio dim(C)/dim(X) is an algebraic
--- integer for every simple X. Partial proof. The ratio is integral for modular categories over ℂ.
--- Remove nondegeneracy and extend the field. The quotient by global FP dimension in 9.4.2 is a
--- different result.
-#check FusionCenter.modularDimension_div_simple
+-- integer for every simple X. Lifting a simple to the modular center makes the square of this
+-- quotient a formal codegree. The original ribbon category may be degenerate.
+#check FusionCenter.ribbonDimension_div_simple
 
 -- Corollary 9.3.6 · p. 280. The dimension of each irreducible representation of a finite group
--- over an algebraically closed field of characteristic zero divides the group order. Partial
--- proof. Extend character-degree divisibility from complex representations to algebraically closed
--- fields of characteristic zero.
+-- over an algebraically closed field of characteristic zero divides the group order. Class sums
+-- act by integral scalars. Character orthogonality and integral closedness of ℤ give divisibility
+-- over every algebraically closed field of characteristic zero.
+#check CatLib.FiniteGroupCharacter.class_scalar_isIntegral
 #check CatLib.FiniteGroupCharacter.characterDegreeDividesOrder
 
 -- Theorem 9.3.7 · p. 281. For spherical fusion C the class equation is dim(C) = 1 + ∑_{Z≠1}
 -- [F(Z):1] dim(Z), over simple central Z. Each nonzero summand dimension divides dim(C) in the
--- algebraic integers. Partial proof. CatLib computes the induced-unit dimension and gives a
--- decomposition from multiplicities over ℂ. Derive the general class equation and each summand’s
--- divisibility.
-#check CharacterProjector.induction_unit_sum_sq
-#check inducedUnit_decomposition_of_multiplicities
+-- algebraic integers. The multiplicities are dimensions of Hom(𝟙, F(Z)). The vacuum term is one.
+-- The modular codegree in the center proves divisibility for each central simple, including those
+-- with zero multiplicity.
+#check FusionCenter.sphericalClassEquation
+#check FusionCenter.sphericalClass_divisibility
 
 -- Example 9.3.8 · p. 281. For Rep(G), each conjugacy class spans a simple subobject of I(1) of
 -- dimension equal to the size of that class. Summing gives the class equation.
