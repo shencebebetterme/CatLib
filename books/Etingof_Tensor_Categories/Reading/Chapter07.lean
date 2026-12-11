@@ -7,6 +7,9 @@ public import CatLib.TensorCategory.Module.Reachability
 public import CatLib.TensorCategory.Module.Irreducible
 public import CatLib.TensorCategory.Module.RelativeTensorNaturality
 public import CatLib.TensorCategory.Module.GrothendieckGenerator
+public import CatLib.HopfAlgebra.Heisenberg.HopfModules
+public import CatLib.HopfAlgebra.Heisenberg.InternalHom
+public import CatLib.TensorCategory.Module.ExactDual
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 public import CatLib.FusionCategory.Sphericalization.CanonicalCover
 public import CatLib.FusionCategory.Dimension.MoritaConsequences
@@ -402,8 +405,12 @@ end
 -- Example 7.9.10 · p. 149. When D is a C-module through a tensor functor F with right adjoint I,
 -- the internal Hom [1,Y] is I(Y).
 
--- Example 7.9.11 · p. 150. For the fiber functor on representations of a finite-dimensional H, the
--- internal endomorphisms of k form H* with the right translation action.
+-- Example 7.9.11 · p. 150. For the fiber functor on representations of a finite-dimensional H,
+-- the internal endomorphisms of k form the convolution algebra H* with right translations.
+#check FiniteModuleRep.dualInternalHom
+#check FiniteModuleRep.dualInternalHom_endAlgebra
+#check FiniteModuleRep.dualEquiv_action
+#check FiniteModuleRep.dualEquiv_mul
 
 -- Definition 7.9.12 · p. 150. Definition in prose. The canonical algebra is the internal
 -- endomorphism algebra of 1 for the C ⊠ Cᵒᵖ action on C.
@@ -435,14 +442,26 @@ end
 #check ModuleInternalHom.generator_iff_positive
 #check ModuleInternalHom.exists_moduleEquivalence_of_positive_generator
 
--- Corollary 7.10.7 · p. 152. Statement only. For finite-dimensional H, V ↦ V ⊗ H* identifies Vec
--- with left H*-modules in Rep(H), and H* # H identifies with the full matrix algebra End_k(H*).
+-- Corollary 7.10.7 · p. 152. For finite-dimensional H, the Heisenberg double H* # H acts as the
+-- full matrix algebra on H*. Restricting along the two factors gives the equivalence from Vec
+-- to internal left H*-modules in Rep(H) by V ↦ V ⊗ H*, with the indicated actions and maps.
+#check HeisenbergDouble.endEquiv
+#check HeisenbergDouble.endEquiv_tmul
+#check HeisenbergDouble.tmul_mul_tmul_of_comul
+#check HeisenbergDouble.presentation
+#check SmashProductPresentation.moduleEquivalence
+#check HopfModules.equivalence
+#check HopfModules.action_tmul
+#check HopfModules.smul_tmul
+#check HopfModules.map_tmul
 
--- Definition 7.10.8 · p. 152. Definition in prose. A Hopf module here is a left H*-module object in
--- left H-modules for the translation action on H*.
+-- Definition 7.10.8 · p. 152. A Hopf module here is a left H*-module object in left H-modules
+-- for the translation action on H*.
+#check HopfModules
 
--- Definition 7.10.9 · p. 152. Definition in prose. H* # H, with this action, is the Heisenberg
--- double.
+-- Definition 7.10.9 · p. 152. H* # H, with this action, is the Heisenberg double.
+#check HeisenbergDouble
+#check HeisenbergDouble.linearEquiv
 
 -- Remark 7.10.11 · p. 153. The fundamental theorem extends to arbitrary Hopf algebras, using a
 -- compatible left-module and right-comodule structure in place of the dual algebra.
@@ -457,10 +476,10 @@ end
 #check tensorByBimodule.functorCategoryAbelian
 
 -- Lemma 7.11.3 · p. 154. Over a multitensor category with enough projectives, composition is
--- biexact for three finite exact module categories. Partial proof. Each additive module functor is
--- exact under the stated action assumptions. Establish biexactness of composition in the functor
--- categories themselves.
+-- biexact for three finite exact module categories. Both pre- and postcomposition have left and
+-- right adjoints induced by module adjunctions.
 #check additive_moduleFunctor_exact
+#check RightExactModuleFunctor.composition_biexact
 
 -- Lemma 7.11.4 · p. 154. Between finite exact module categories every additive k-linear
 -- module functor has both adjoints. The proof gives this for any locally finite target.
@@ -471,21 +490,24 @@ end
 -- the unit.
 #check moduleFunctor_preservesProjectives
 
--- Proposition 7.11.6 · p. 154. With C finite multitensor and the module categories finite and
--- exact, their module-functor category is finite. Partial proof. The finite semisimple endofunctor
--- case and bimodules over fusion categories are covered. Treat different exact modules over a
--- finite multitensor category.
-#check DualModuleCategory.finiteMultitensor
-#check LeftActionModules.finiteAbelianBimodules
+-- Proposition 7.11.6 · p. 154. For finite multitensor C the category of module functors between
+-- two finite exact module categories is finite abelian. The bimodule presentation also works
+-- for right-exact functors between finite modules without the exact action hypothesis.
+#check RightExactModuleFunctor.exists_presentation
+#check RightExactModuleFunctor.finiteBimodules
+#check RightExactModuleFunctor.abelian
+#check RightExactModuleFunctor.finiteAbelian
 
 /-! ### §7.12. Dual tensor categories and categorical Morita equivalence -/
 
 -- Throughout §7.12, C is finite multitensor and its module categories M and N are finite and exact.
 
--- Definition 7.12.2 · p. 155. The dual tensor category C*_M consists of module endofunctors of M with
--- composition as tensor product.
+-- Definition 7.12.2 · p. 155. The dual tensor category C*_M consists of module endofunctors of M
+-- with composition as tensor product. Module adjoints give left and right duals (Exercise 7.12.1).
 #check DualModuleCategory
 #check RightExactModuleFunctor
+#check RightExactModuleFunctor.dualRigid
+#check DualModuleCategory.finiteMultitensorOfExact
 
 -- Example 7.12.3 · p. 155. Right tensoring describes the dual of the regular module category as the
 -- tensor-reverse of C.
