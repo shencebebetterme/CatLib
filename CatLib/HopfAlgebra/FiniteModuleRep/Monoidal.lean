@@ -1,6 +1,7 @@
 module
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.Tensor
+public import CatLib.HopfAlgebra.ModuleRep.Monoidal
 
 /-!
 # The monoidal category of finite-dimensional bialgebra representations
@@ -26,52 +27,20 @@ variable {k : Type u} {A : Type v} [Field k] [Ring A] [Bialgebra k A]
 /-- Coassociativity identifies the two actions on a triple tensor product. -/
 theorem associator_comm (a : A) (t : X.V ⊗[k] Y.V ⊗[k] Z.V) :
     TensorProduct.assoc k X.V Y.V Z.V ((tensor (tensor X Y) Z).ρ a t) =
-      (tensor X (tensor Y Z)).ρ a (TensorProduct.assoc k X.V Y.V Z.V t) := by
-  let α := (TensorProduct.assoc k X.V Y.V Z.V).toLinearMap
-  suffices h : α ∘ₗ (tensor (tensor X Y) Z).ρ a = (tensor X (tensor Y Z)).ρ a ∘ₗ α from
-    LinearMap.congr_fun h t
-  refine TensorProduct.ext_threefold fun x y z => ?_
-  change TensorProduct.assoc k X.V Y.V Z.V
-      ((tensor (tensor X Y) Z).ρ a (x ⊗ₜ[k] y ⊗ₜ[k] z)) =
-    (tensor X (tensor Y Z)).ρ a (x ⊗ₜ[k] (y ⊗ₜ[k] z))
-  have left := tensor_ρ_apply_tmul (tensor X Y) Z a (x ⊗ₜ[k] y) z
-  have right := tensor_ρ_apply_tmul X (tensor Y Z) a x (y ⊗ₜ[k] z)
-  rw [eval_tensor] at left right
-  refine (congrArg (TensorProduct.assoc k X.V Y.V Z.V) left).trans (Eq.trans ?_ right.symm)
-  rw [← LinearMap.map_rTensor, ← LinearMap.map_lTensor]
-  exact (TensorProduct.map_map_assoc (X.eval x) (Y.eval y) (Z.eval z) _).symm.trans
-    (congrArg (TensorProduct.map (X.eval x) (TensorProduct.map (Y.eval y) (Z.eval z)))
-      (coassoc_apply a))
+      (tensor X (tensor Y Z)).ρ a (TensorProduct.assoc k X.V Y.V Z.V t) :=
+  ModuleRep.associator_comm X.asModuleRep Y.asModuleRep Z.asModuleRep a t
 
 /-- The left counit law makes the left unitor linear over the bialgebra. -/
 theorem leftUnitor_comm (a : A) (t : k ⊗[k] X.V) :
     TensorProduct.lid k X.V ((tensor (unit k A) X).ρ a t) =
-      X.ρ a (TensorProduct.lid k X.V t) := by
-  let l := (TensorProduct.lid k X.V).toLinearMap
-  suffices h : l ∘ₗ (tensor (unit k A) X).ρ a = X.ρ a ∘ₗ l from LinearMap.congr_fun h t
-  refine TensorProduct.ext' fun (r : k) x => ?_
-  change TensorProduct.lid k X.V ((tensor (unit k A) X).ρ a (r ⊗ₜ[k] x)) =
-    X.ρ a (r • x)
-  have h := tensor_ρ_apply_tmul (unit k A) X a r x
-  rw [eval_unit, ← LinearMap.map_rTensor, rTensor_counit_comul, TensorProduct.map_tmul] at h
-  refine (congrArg (TensorProduct.lid k X.V) h).trans ?_
-  rw [TensorProduct.lid_tmul, map_smul]
-  exact congrArg (fun c : k => c • X.ρ a x) (one_mul r)
+      X.ρ a (TensorProduct.lid k X.V t) :=
+  ModuleRep.leftUnitor_comm X.asModuleRep a t
 
 /-- The right counit law makes the right unitor linear over the bialgebra. -/
 theorem rightUnitor_comm (a : A) (t : X.V ⊗[k] k) :
     TensorProduct.rid k X.V ((tensor X (unit k A)).ρ a t) =
-      X.ρ a (TensorProduct.rid k X.V t) := by
-  let r := (TensorProduct.rid k X.V).toLinearMap
-  suffices h : r ∘ₗ (tensor X (unit k A)).ρ a = X.ρ a ∘ₗ r from LinearMap.congr_fun h t
-  refine TensorProduct.ext' fun x (c : k) => ?_
-  change TensorProduct.rid k X.V ((tensor X (unit k A)).ρ a (x ⊗ₜ[k] c)) =
-    X.ρ a (c • x)
-  have h := tensor_ρ_apply_tmul X (unit k A) a x c
-  rw [eval_unit, ← LinearMap.map_lTensor, lTensor_counit_comul, TensorProduct.map_tmul] at h
-  refine (congrArg (TensorProduct.rid k X.V) h).trans ?_
-  rw [TensorProduct.rid_tmul, map_smul]
-  exact congrArg (fun r : k => r • X.ρ a x) (one_mul c)
+      X.ρ a (TensorProduct.rid k X.V t) :=
+  ModuleRep.rightUnitor_comm X.asModuleRep a t
 
 /-- The usual associator, regarded as an isomorphism of representations. -/
 def associatorIso : tensor (tensor X Y) Z ≅ tensor X (tensor Y Z) :=

@@ -46,6 +46,9 @@ public import CatLib.TensorCategory.Module.CanonicalAlgebraPrefix
 public import CatLib.FusionCategory.Dimension.BlockDimension
 public import CatLib.FusionCategory.Dimension.BlockNonvanishing
 public import CatLib.TensorCategory.CoendReconstruction.ForgetfulFaces
+public import CatLib.TensorCategory.Module.CanonicalMultifusionFrobenius
+public import CatLib.TensorCategory.Module.HochschildDegree
+public import CatLib.TensorCategory.Module.HochschildMultiplication
 public import CatLib.TensorCategory.Equivariantization.CategoricalDimension
 public import CatLib.TensorCategory.Module.CanonicalDimensionFusion
 public import CatLib.TensorCategory.Module.CanonicalDimensionUnimodular
@@ -1318,15 +1321,15 @@ end
 #check CanonicalAlgebra.dimensionEnd_eq_trace
 #check CanonicalAlgebra.fusion_dimensionEnd
 
--- Corollary 7.21.19 · p. 183. In characteristic zero a multifusion category has a
--- canonical algebra admitting a Frobenius structure for which m Δ is invertible.
--- Partial proof. The fusion case follows from the computed trace and its nonvanishing.
--- For a decomposable unit the algebra is Frobenius. Interpolating with a separability
--- section reduces the remaining assertion to separability of this particular algebra.
-#check CanonicalAlgebra.fusion_normalized_frobenius
-#check CanonicalAlgebra.multifusion_unimodular
-#check CanonicalAlgebra.exists_normalized_frobenius
-#check CanonicalAlgebra.enveloping_normalized_iff_separable
+-- Corollary 7.21.19 · p. 183. In characteristic zero the canonical algebra of a
+-- multifusion category admits a Frobenius structure for which multiplication after
+-- comultiplication is invertible (authors’ correction). The column argument proves
+-- projectivity of the bimodules even for disconnected multifusion categories.
+-- Separability then gives the required choice of the Frobenius structure.
+#check DualModuleCategory.endofunctors_semisimple_of_multifusion
+#check CanonicalAlgebra.bimodule_projective
+#check CanonicalAlgebra.enveloping_separable
+#check CanonicalAlgebra.enveloping_normalized_frobenius
 
 /-! ### §7.22. Davydov-Yetter cohomology and deformations of tensor categories -/
 
@@ -1350,11 +1353,13 @@ end
 -- Example 7.22.6 · p. 184. For a reductive algebraic group in characteristic zero the cohomology of
 -- Rep(G) is (Λⁿ Lie G)^G.
 
--- Proposition 7.22.7 · p. 185. Statement only. The Davydov–Yetter complex of C identifies with the
--- canonical algebra's Hochschild complex described on p. 185. The comparison is with a cobar
--- complex. Construct the Hochschild comparison for the canonical algebra, including its
--- differential.
-#check DavydovYetter.Multilinear.comparisonIso
+-- Proposition 7.22.7 · p. 185. Partial proof. In each degree, the Hochschild
+-- cochains of the canonical algebra identify with natural endomorphisms of the
+-- actual tensor functor. The internal bar complex has both multiplication faces.
+-- Matching those faces across the degreewise comparison remains.
+#check InternalHochschild.tensorFunctorEquiv
+#check InternalHochschild.differential_eq
+#check InternalHochschild.coefficient_mul_eval
 
 -- Example 7.22.8 · p. 185. In the fusion case A⁽ⁿ⁾ decomposes as a sum indexed by n-tuples of
 -- simples, with the last n factors given by the duals in reverse order.

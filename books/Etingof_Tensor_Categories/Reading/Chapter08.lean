@@ -43,6 +43,7 @@ public import CatLib.TensorCategory.Module.ModuleFunctors
 public import CatLib.HopfAlgebra.Quantum.UniversalRMatrix
 public import CatLib.HopfAlgebra.QuantumDouble.UniversalRUniqueness
 public import CatLib.HopfAlgebra.QuantumDouble.UniversalRFactorizable
+public import CatLib.HopfAlgebra.ModuleRep.TwistBraided
 
 namespace books.Etingof_Tensor_Categories
 
@@ -157,8 +158,18 @@ open CategoryTheory MonoidalCategory
 -- Remark 8.3.12 · p. 200. The small quantum groups of simple Lie algebras also admit universal
 -- R-matrices under the root-of-unity conventions in the text.
 
--- Proposition 8.3.14 · p. 200. Statement only. Twisting by J transports R to (J₂₁)⁻¹ R J and gives
--- a braided equivalence of representation categories; triangularity is preserved.
+-- Proposition 8.3.14 · p. 200. For a normalized twist J, the coproduct is
+-- J⁻¹ Δ J and the new R-matrix is (J₂₁)⁻¹ R J. The cocycle gives the two
+-- twisted hexagons and the unit conjugating the antipode. The equivalence
+-- fixes every module and intertwiner. Its tensorator acts by J, so it
+-- preserves the braiding. Neither the algebra nor its modules need be finite-dimensional.
+#check TwistedBy.hopfAlgebra
+#check QuasitriangularStructure.twist
+#check QuasitriangularStructure.twist_isTriangular_iff
+#check ModuleRep.moduleEquivalence
+#check ModuleRep.retagEquivalence
+#check ModuleRep.twistMonoidal
+#check ModuleRep.twistBraided
 
 -- Example 8.3.16 · p. 200. Twisting the coopposite quasitriangular Hopf algebra by R restores the
 -- original pair.

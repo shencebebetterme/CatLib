@@ -1,6 +1,7 @@
 module
 
-public import CatLib.HopfAlgebra.FiniteModuleRep.Basic
+public import CatLib.HopfAlgebra.FiniteModuleRep.AllModules
+public import CatLib.HopfAlgebra.ModuleRep.Tensor
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 public import Mathlib.RingTheory.Bialgebra.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
@@ -29,7 +30,7 @@ variable [Algebra k A] (X Y : FiniteModuleRep k A)
 
 /-- Fixing a vector turns the representation into a linear map out of the algebra. -/
 def eval (x : X.V) : A →ₗ[k] X.V :=
-  (LinearMap.applyₗ (R := k) x).comp X.ρ.toLinearMap
+  X.asModuleRep.eval x
 
 @[simp] theorem eval_apply (x : X.V) (a : A) : X.eval x a = X.ρ a x := rfl
 
@@ -40,7 +41,7 @@ theorem eval_map (f : X ⟶ Y) (x : X.V) :
 
 /-- The two commuting actions of `A` on the factors of the tensor product. -/
 def tensorAction : A ⊗[k] A →ₐ[k] Module.End k (X.V ⊗[k] Y.V) :=
-  Module.endTensorEndAlgHom.comp (Algebra.TensorProduct.map X.ρ Y.ρ)
+  X.asModuleRep.tensorAction Y.asModuleRep
 
 @[simp] theorem tensorAction_tmul (a b : A) :
     X.tensorAction Y (a ⊗ₜ[k] b) = TensorProduct.map (X.ρ a) (Y.ρ b) :=
@@ -48,10 +49,8 @@ def tensorAction : A ⊗[k] A →ₐ[k] Module.End k (X.V ⊗[k] Y.V) :=
 
 /-- Evaluating the tensor action is the tensor product of the two evaluations. -/
 theorem tensorAction_apply_tmul (t : A ⊗[k] A) (x : X.V) (y : Y.V) :
-    X.tensorAction Y t (x ⊗ₜ[k] y) = TensorProduct.map (X.eval x) (Y.eval y) t := by
-  induction t using TensorProduct.inductionOn with
-  | tmul a b => simp
-  | add a b ha hb => rw [map_add, LinearMap.add_apply, ha, hb, map_add]
+    X.tensorAction Y t (x ⊗ₜ[k] y) = TensorProduct.map (X.eval x) (Y.eval y) t :=
+  ModuleRep.tensorAction_apply_tmul X.asModuleRep Y.asModuleRep t x y
 
 end Algebra
 
@@ -97,17 +96,8 @@ variable {X Y} {X' Y' : FiniteModuleRep k A}
 /-- Tensor products of intertwiners again intertwine the actions. -/
 def tensorMap (f : X ⟶ X') (g : Y ⟶ Y') : tensor X Y ⟶ tensor X' Y' where
   hom := f.hom ⊗ₘ g.hom
-  comm a t := by
-    change TensorProduct.map f.hom.hom g.hom.hom ((tensor X Y).ρ a t) =
-      (tensor X' Y').ρ a (TensorProduct.map f.hom.hom g.hom.hom t)
-    let p := TensorProduct.map f.hom.hom g.hom.hom
-    suffices eq : p ∘ₗ (tensor X Y).ρ a = (tensor X' Y').ρ a ∘ₗ p from
-      LinearMap.congr_fun eq t
-    refine TensorProduct.ext' fun x y => ?_
-    change p ((tensor X Y).ρ a (x ⊗ₜ[k] y)) = (tensor X' Y').ρ a (p (x ⊗ₜ[k] y))
-    unfold p
-    rw [tensor_ρ_apply_tmul, TensorProduct.map_tmul, tensor_ρ_apply_tmul, TensorProduct.map_map,
-      eval_map, eval_map]
+  comm a t :=
+    ModuleRep.comm (ModuleRep.tensorMap ((toAll k A).map f) ((toAll k A).map g)) a t
 
 @[simp] theorem tensorMap_hom (f : X ⟶ X') (g : Y ⟶ Y') :
     (tensorMap f g).hom = f.hom ⊗ₘ g.hom := rfl

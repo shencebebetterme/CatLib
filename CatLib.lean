@@ -102,6 +102,9 @@ public import CatLib.TensorCategory.Module.CanonicalAlgebraPrefix
 public import CatLib.FusionCategory.Dimension.BlockDimension
 public import CatLib.FusionCategory.Dimension.BlockNonvanishing
 public import CatLib.TensorCategory.CoendReconstruction.ForgetfulFaces
+public import CatLib.TensorCategory.Module.CanonicalMultifusionFrobenius
+public import CatLib.TensorCategory.Module.HochschildDegree
+public import CatLib.TensorCategory.Module.HochschildMultiplication
 public import CatLib.TensorCategory.Equivariantization.CategoricalDimension
 public import CatLib.TensorCategory.Module.CanonicalDimensionFusion
 public import CatLib.TensorCategory.Module.CanonicalDimensionUnimodular
@@ -151,6 +154,7 @@ public import CatLib.HopfAlgebra.Quantum.TwistedDoubleR
 public import CatLib.HopfAlgebra.Quantum.UniversalRMatrix
 public import CatLib.HopfAlgebra.QuantumDouble.UniversalRUniqueness
 public import CatLib.HopfAlgebra.QuantumDouble.UniversalRFactorizable
+public import CatLib.HopfAlgebra.ModuleRep.TwistBraided
 
 -- Lie groups, Lie algebras and root systems
 public import CatLib.LieTheory.AffineCurrents
