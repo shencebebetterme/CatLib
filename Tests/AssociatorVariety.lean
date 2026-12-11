@@ -1,4 +1,4 @@
-import CatLib.FusionCategory.Deformation.AssociatorPentagon
+import CatLib.FusionCategory.Deformation.AssociatorBlocks
 
 /-! # Clients of the polynomial associator scheme -/
 
@@ -30,3 +30,15 @@ example (R : Type) [CommRing R] [Algebra k R] (A : N.Recoupling R) :
 #print axioms associatorAlgebraEquiv
 #print axioms associatorAlgebraEquiv_comp
 #print axioms Recoupling.blockPentagon
+
+example (g h : N.VertexGauge k) (A : N.Recoupling k) :
+    (g * h) • A = g • (h • A) := mul_smul _ _ _
+
+example (g : N.VertexGauge k) (A : N.Recoupling k) (a b c d x y : I) :
+    (g • A).forward a b c d x y * (N.rightGauge k a b c d y g).val =
+      (N.leftGauge k a b c d x g).val * A.forward a b c d x y := by
+  rw [Recoupling.smul_forward,gaugeForward,Slots.changeBasis_intertwines]
+
+#print axioms BlockPentagon.transport
+#print axioms BlockEquations.gauge
+#print axioms vertexGaugeAction
