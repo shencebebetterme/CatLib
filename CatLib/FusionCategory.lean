@@ -12,6 +12,8 @@ public import CatLib.FusionCategory.Sphericalization
 public import CatLib.FusionCategory.Dimension.FrobeniusPerron
 public import CatLib.FusionCategory.Dimension.PseudoUnitary
 public import CatLib.FusionCategory.Dimension.CharacterEquality
+public import CatLib.FusionCategory.Dimension.TotalPositivity
+public import CatLib.FusionCategory.Symmetric.ParityGrading
 public import CatLib.FusionCategory.Dimension.GaloisConjugate
 public import CatLib.FusionCategory.Dimension.Casimir
 

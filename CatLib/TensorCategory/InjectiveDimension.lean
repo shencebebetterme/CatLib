@@ -18,17 +18,12 @@ open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 
-variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Category* D]
-    [FiniteTensorCategory k C] [FiniteTensorCategory k D] {F : C ⥤ D} [F.Additive]
+section
+variable (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]
+    [TensorCategory k C] [TensorCategory k D] {F : C ⥤ D} [F.Additive]
     (q : QuasiTensorStructure k F)
     (simple : ∀ X : C, Simple X → Simple (F.obj X))
 
-local notation "I" => SimpleClass C
-local notation "J" => SimpleClass D
-local notation "dC" => dimensionCharacter (C := C) k
-local notation "dD" => dimensionCharacter (C := D) k
-
-omit [IsAlgClosed k] in
 include q simple in
 /-- A simple quotient of an image is the image of a simple constituent. -/
 theorem simple_quotient_image {X : C} {Y : D} [Simple Y] (f : F.obj X ⟶ Y) (nz : f ≠ 0) :
@@ -48,6 +43,18 @@ theorem simple_quotient_image {X : C} {Y : D} [Simple Y] (f : F.obj X ⟶ Y) (nz
       have := isIso_of_hom_simple ng
       exact ⟨_, hs, ⟨asIso g⟩⟩
     · exact ih _ h
+
+end
+
+variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Category* D]
+    [FiniteTensorCategory k C] [FiniteTensorCategory k D] {F : C ⥤ D} [F.Additive]
+    (q : QuasiTensorStructure k F)
+    (simple : ∀ X : C, Simple X → Simple (F.obj X))
+
+local notation "I" => SimpleClass C
+local notation "J" => SimpleClass D
+local notation "dC" => dimensionCharacter (C := C) k
+local notation "dD" => dimensionCharacter (C := D) k
 
 variable [F.Full]
 

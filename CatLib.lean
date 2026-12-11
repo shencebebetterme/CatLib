@@ -7,8 +7,10 @@ public import CatLib.Analysis.SphericalLaplacian
 public import CatLib.CategoryTheory.Semisimple.Deligne
 public import CatLib.FusionCategory.DeligneProduct
 public import CatLib.CategoryTheory.Abelian.Filtrations
+public import CatLib.CategoryTheory.Abelian.KrullSchmidt
 public import CatLib.CategoryTheory.Abelian.QuasiFrobeniusDimension
 public import CatLib.CategoryTheory.CoherentFamily
+public import CatLib.CategoryTheory.Monoidal.ActionEquiv
 public import CatLib.CategoryTheory.Monoidal.Duality.DualBraiding
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification

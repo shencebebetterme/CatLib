@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Sphericalization.DimensionPairSearch
+public import CatLib.FusionCategory.Sphericalization.CanonicalCover
 public import CatLib.FusionCategory.Sphericalization.CenterCyclotomicAction
 public import CatLib.FusionCategory.Sphericalization.ComplexSignQuotient
 public import CatLib.FusionCategory.Sphericalization.IntrinsicGaloisComparison
