@@ -235,114 +235,132 @@ Chapter01.lean	590	surjective_of_surjective_mod_square	CatLib.surjective_of_surj
 Chapter01.lean	591	surjective_of_surjective_mod_jacobson_sq_algHom	CatLib.surjective_of_surjective_mod_jacobson_sq_algHom	Classical.choice, Quot.sound, propext
 Chapter01.lean	592	Coradical.surjective_on_quotient	CatLib.Coradical.surjective_on_quotient	Classical.choice, Quot.sound, propext
 Chapter01.lean	593	injective_of_injOn_coradical_one	CatLib.injective_of_injOn_coradical_one	Classical.choice, Quot.sound, propext
-Chapter02.lean	33	MonoidalCategory	CategoryTheory.MonoidalCategory	none
-Chapter02.lean	34	MonoidalCategory.pentagon	CategoryTheory.MonoidalCategory.pentagon	none
-Chapter02.lean	38	MonoidalCategoryStruct.tensorUnit	CategoryTheory.MonoidalCategoryStruct.tensorUnit	none
-Chapter02.lean	45	ObjectProperty.IsMonoidal	CategoryTheory.ObjectProperty.IsMonoidal	none
-Chapter02.lean	48	MonoidalOpposite	CategoryTheory.MonoidalOpposite	none
-Chapter02.lean	51	Opposite	Opposite	none
-Chapter02.lean	56	MonoidalCategoryStruct.leftUnitor	CategoryTheory.MonoidalCategoryStruct.leftUnitor	none
-Chapter02.lean	57	MonoidalCategoryStruct.rightUnitor	CategoryTheory.MonoidalCategoryStruct.rightUnitor	none
-Chapter02.lean	62	leftUnitor_unit_tensor	CatLib.leftUnitor_unit_tensor	Classical.choice, Quot.sound, propext
-Chapter02.lean	63	rightUnitor_tensor_unit	CatLib.rightUnitor_tensor_unit	Classical.choice, Quot.sound, propext
-Chapter02.lean	66	MonoidalCategory.triangle	CategoryTheory.MonoidalCategory.triangle	none
-Chapter02.lean	70	MonoidalCategory.leftUnitor_tensor_hom	CategoryTheory.MonoidalCategory.leftUnitor_tensor_hom	Classical.choice, Quot.sound, propext
-Chapter02.lean	71	MonoidalCategory.rightUnitor_tensor_hom	CategoryTheory.MonoidalCategory.rightUnitor_tensor_hom	Classical.choice, Quot.sound, propext
-Chapter02.lean	74	MonoidalCategory.unitors_equal	CategoryTheory.MonoidalCategory.unitors_equal	Classical.choice, Quot.sound, propext
-Chapter02.lean	78	existsUnique_unitIso	CatLib.existsUnique_unitIso	Classical.choice, Quot.sound, propext
-Chapter02.lean	82	MonoidalCategory	CategoryTheory.MonoidalCategory	none
-Chapter02.lean	89	tensorUnit_comp_comm	CatLib.tensorUnit_comp_comm	Classical.choice, Quot.sound, propext
-Chapter02.lean	90	tensorUnit_tensorHom	CatLib.tensorUnit_tensorHom	Classical.choice, Quot.sound, propext
-Chapter02.lean	100	monoidalOfHasFiniteCoproducts	CategoryTheory.monoidalOfHasFiniteCoproducts	Classical.choice, Quot.sound, propext
-Chapter02.lean	119	GradedVec.convolutionι	CatLib.GradedVec.convolutionι	Classical.choice, Quot.sound, propext
-Chapter02.lean	120	GradedVec.convolution_ext	CatLib.GradedVec.convolution_ext	Classical.choice, Quot.sound, propext
-Chapter02.lean	121	GradedVec.monoidal	CatLib.GradedVec.monoidal	Classical.choice, Quot.sound, propext
-Chapter02.lean	122	GradedVec.lineTensorIso	CatLib.GradedVec.lineTensorIso	Classical.choice, Quot.sound, propext
-Chapter02.lean	123	GradedVec.lineUnitIso	CatLib.GradedVec.lineUnitIso	Classical.choice, Quot.sound, propext
-Chapter02.lean	127	IsAssociatorCocycle	CatLib.IsAssociatorCocycle	none
-Chapter02.lean	128	TwistedGradedVec	CatLib.TwistedGradedVec	Classical.choice, Quot.sound, propext
-Chapter02.lean	129	GradedVec.twistAssociator	CatLib.GradedVec.twistAssociator	Classical.choice, Quot.sound, propext
-Chapter02.lean	138	endofunctorMonoidalCategory	CategoryTheory.endofunctorMonoidalCategory	Classical.choice, Quot.sound, propext
-Chapter02.lean	142	Bimod.tensorBimod	Bimod.tensorBimod	Classical.choice, Quot.sound, propext
-Chapter02.lean	151	Functor.Monoidal	CategoryTheory.Functor.Monoidal	none
-Chapter02.lean	152	Functor.Monoidal.μIso	CategoryTheory.Functor.Monoidal.μIso	propext
-Chapter02.lean	156	Functor.Monoidal	CategoryTheory.Functor.Monoidal	none
-Chapter02.lean	159	Functor.LaxMonoidal.left_unitality	CategoryTheory.Functor.LaxMonoidal.left_unitality	none
-Chapter02.lean	160	Functor.LaxMonoidal.right_unitality	CategoryTheory.Functor.LaxMonoidal.right_unitality	none
-Chapter02.lean	164	Functor.CoreMonoidal	CategoryTheory.Functor.CoreMonoidal	none
-Chapter02.lean	168	Functor.Monoidal.εIso	CategoryTheory.Functor.Monoidal.εIso	propext
-Chapter02.lean	176	NatTrans.IsMonoidal	CategoryTheory.NatTrans.IsMonoidal	Classical.choice, Quot.sound, propext
-Chapter02.lean	179	NatTrans.IsMonoidal.unit	CategoryTheory.NatTrans.IsMonoidal.unit	Classical.choice, Quot.sound, propext
-Chapter02.lean	183	Functor.Monoidal	CategoryTheory.Functor.Monoidal	none
-Chapter02.lean	189	forget₂ (Rep ℚ (Multiplicative ℤ)) (ModuleCat ℚ)	(expression)	Classical.choice, Quot.sound, propext
-Chapter02.lean	196	FiniteBimodule	CatLib.FiniteBimodule	Classical.choice, Quot.sound, propext
-Chapter02.lean	197	FiniteEilenbergWatts.tensorFunctor	CatLib.FiniteEilenbergWatts.tensorFunctor	Classical.choice, Quot.sound, propext
-Chapter02.lean	198	FiniteEilenbergWatts.tensorIncl_balance	CatLib.FiniteEilenbergWatts.tensorIncl_balance	Classical.choice, Quot.sound, propext
-Chapter02.lean	199	FiniteEilenbergWatts.tensorIncl_naturality	CatLib.FiniteEilenbergWatts.tensorIncl_naturality	Classical.choice, Quot.sound, propext
-Chapter02.lean	200	FiniteEilenbergWatts.tensorIncl_map	CatLib.FiniteEilenbergWatts.tensorIncl_map	Classical.choice, Quot.sound, propext
-Chapter02.lean	201	FiniteEilenbergWatts.tensorIncl_universal	CatLib.FiniteEilenbergWatts.tensorIncl_universal	Classical.choice, Quot.sound, propext
-Chapter02.lean	207	FiniteEilenbergWatts.evaluation	CatLib.FiniteEilenbergWatts.evaluation	Classical.choice, Quot.sound, propext
-Chapter02.lean	208	FiniteEilenbergWatts.evaluation_obj_action	CatLib.FiniteEilenbergWatts.evaluation_obj_action	Classical.choice, Quot.sound, propext
-Chapter02.lean	209	FiniteEilenbergWatts.existsUnique_extension	CatLib.FiniteEilenbergWatts.existsUnique_extension	Classical.choice, Quot.sound, propext
-Chapter02.lean	210	FiniteEilenbergWatts.leftTensorRegularIso	CatLib.FiniteEilenbergWatts.leftTensorRegularIso	Classical.choice, Quot.sound, propext
-Chapter02.lean	211	RightExactLinearFunctor.tensor_obj	CatLib.RightExactLinearFunctor.tensor_obj	Classical.choice, Quot.sound, propext
-Chapter02.lean	212	FiniteEilenbergWatts.tensorUnit_action	CatLib.FiniteEilenbergWatts.tensorUnit_action	Classical.choice, Quot.sound, propext
-Chapter02.lean	213	FiniteEilenbergWatts.relativePair_balance	CatLib.FiniteEilenbergWatts.relativePair_balance	Classical.choice, Quot.sound, propext
-Chapter02.lean	214	FiniteEilenbergWatts.relativePair_action	CatLib.FiniteEilenbergWatts.relativePair_action	Classical.choice, Quot.sound, propext
-Chapter02.lean	215	FiniteEilenbergWatts.relativePair_bimodule	CatLib.FiniteEilenbergWatts.relativePair_bimodule	Classical.choice, Quot.sound, propext
-Chapter02.lean	216	FiniteEilenbergWatts.relativePair_tensorHom	CatLib.FiniteEilenbergWatts.relativePair_tensorHom	Classical.choice, Quot.sound, propext
-Chapter02.lean	217	FiniteEilenbergWatts.monoidalEquivalence	CatLib.FiniteEilenbergWatts.monoidalEquivalence	Classical.choice, Quot.sound, propext
-Chapter02.lean	218	FiniteEilenbergWatts.finite_eilenbergWatts	CatLib.FiniteEilenbergWatts.finite_eilenbergWatts	Classical.choice, Quot.sound, propext
-Chapter02.lean	247	CategoricalGroupAction	CatLib.CategoricalGroupAction	propext
-Chapter02.lean	248	CategoricalGroupAction.equivalence	CatLib.CategoricalGroupAction.equivalence	Classical.choice, Quot.sound, propext
-Chapter02.lean	249	MonoidalGroupAction	CatLib.MonoidalGroupAction	Classical.choice, Quot.sound, propext
-Chapter02.lean	253	EquivariantObject	CatLib.EquivariantObject	Classical.choice, Quot.sound, propext
-Chapter02.lean	254	EquivariantObject.Hom	CatLib.EquivariantObject.Hom	Classical.choice, Quot.sound, propext
-Chapter02.lean	255	EquivariantObject.forget	CatLib.EquivariantObject.forget	Classical.choice, Quot.sound, propext
-Chapter02.lean	256	EquivariantObject.tensorObj	CatLib.EquivariantObject.tensorObj	Classical.choice, Quot.sound, propext
-Chapter02.lean	262	fun (C : Type*) [Category* C] [MonoidalCategory C] ↦ Bicategory.Strict (MonoidalSingleObj C)	(expression)	Quot.sound, propext
-Chapter02.lean	266	endofunctorMonoidalCategory	CategoryTheory.endofunctorMonoidalCategory	Classical.choice, Quot.sound, propext
-Chapter02.lean	270	finProdFinEquiv	finProdFinEquiv	Classical.choice, Quot.sound, propext
-Chapter02.lean	274	Matrix.kronecker	Matrix.kronecker	Quot.sound
-Chapter02.lean	278	Strictification.wordStrict	CatLib.Strictification.wordStrict	Classical.choice, Quot.sound, propext
-Chapter02.lean	279	Strictification.strictMonoidalEquivalence	CatLib.Strictification.strictMonoidalEquivalence	Classical.choice, Quot.sound, propext
-Chapter02.lean	280	Strictification.strictMonoidalEquivalence_isMonoidal	CatLib.Strictification.strictMonoidalEquivalence_isMonoidal	Classical.choice, Quot.sound, propext
-Chapter02.lean	287	Skeleton	CategoryTheory.Skeleton	Classical.choice, Quot.sound, propext
-Chapter02.lean	293	FreeMonoidalCategory.subsingleton_hom	CategoryTheory.FreeMonoidalCategory.subsingleton_hom	Classical.choice, Quot.sound, propext
-Chapter02.lean	302	HasRightDual	CategoryTheory.HasRightDual	none
-Chapter02.lean	303	ExactPairing	CategoryTheory.ExactPairing	none
-Chapter02.lean	307	HasLeftDual	CategoryTheory.HasLeftDual	none
-Chapter02.lean	310	hasLeftDualRightDual	CategoryTheory.hasLeftDualRightDual	none
-Chapter02.lean	311	hasRightDualLeftDual	CategoryTheory.hasRightDualLeftDual	none
-Chapter02.lean	315	existsUnique_rightDualIso	CatLib.existsUnique_rightDualIso	Classical.choice, Quot.sound, propext
-Chapter02.lean	316	existsUnique_leftDualIso	CatLib.existsUnique_leftDualIso	Classical.choice, Quot.sound, propext
-Chapter02.lean	320	tensorLeftHomEquiv	CategoryTheory.tensorLeftHomEquiv	Classical.choice, Quot.sound, propext
-Chapter02.lean	321	tensorRightHomEquiv	CategoryTheory.tensorRightHomEquiv	Classical.choice, Quot.sound, propext
-Chapter02.lean	322	tensorLeftAdjunction	CategoryTheory.tensorLeftAdjunction	Classical.choice, Quot.sound, propext
-Chapter02.lean	323	tensorRightAdjunction	CategoryTheory.tensorRightAdjunction	Classical.choice, Quot.sound, propext
-Chapter02.lean	327	tensorLeftAdjunction	CategoryTheory.tensorLeftAdjunction	Classical.choice, Quot.sound, propext
-Chapter02.lean	328	tensorRightAdjunction	CategoryTheory.tensorRightAdjunction	Classical.choice, Quot.sound, propext
-Chapter02.lean	334	RigidCategory	CategoryTheory.RigidCategory	none
-Chapter02.lean	338	FGModuleCat.rightRigidCategory	FGModuleCat.rightRigidCategory	Classical.choice, Quot.sound, propext
-Chapter02.lean	342	Representation.dual	Representation.dual	Quot.sound, propext
-Chapter02.lean	346	GradedVec.rigid_iff_isUnit	CatLib.GradedVec.rigid_iff_isUnit	Classical.choice, Quot.sound, propext
-Chapter02.lean	347	GradedVec.linePairing	CatLib.GradedVec.linePairing	Classical.choice, Quot.sound, propext
-Chapter02.lean	348	GradedVec.rigid	CatLib.GradedVec.rigid	Classical.choice, Quot.sound, propext
-Chapter02.lean	349	TwistedGradedVec.rigid	CatLib.TwistedGradedVec.rigid	Classical.choice, Quot.sound, propext
-Chapter02.lean	356	IsTensorInvertible	CatLib.IsTensorInvertible	none
-Chapter02.lean	357	isTensorInvertible_iff_pairing_isIso	CatLib.isTensorInvertible_iff_pairing_isIso	Classical.choice, Quot.sound, propext
-Chapter02.lean	358	IsTensorInvertible.isEquivalence_tensorLeft	CatLib.IsTensorInvertible.isEquivalence_tensorLeft	Classical.choice, Quot.sound, propext
-Chapter02.lean	359	IsTensorInvertible.isEquivalence_tensorRight	CatLib.IsTensorInvertible.isEquivalence_tensorRight	Classical.choice, Quot.sound, propext
-Chapter02.lean	364	GradedVec.simple_tensorInvertible	CatLib.GradedVec.simple_tensorInvertible	Classical.choice, Quot.sound, propext
-Chapter02.lean	369	IsTensorInvertible.dual	CatLib.IsTensorInvertible.dual	Classical.choice, Quot.sound, propext
-Chapter02.lean	370	IsTensorInvertible.dualIso	CatLib.IsTensorInvertible.dualIso	Classical.choice, Quot.sound, propext
-Chapter02.lean	371	IsTensorInvertible.tensor	CatLib.IsTensorInvertible.tensor	Classical.choice, Quot.sound, propext
-Chapter02.lean	375	IsCategoricalGroup	CatLib.IsCategoricalGroup	none
-Chapter02.lean	385	Bicategory.Strict	CategoryTheory.Bicategory.Strict	propext
-Chapter02.lean	389	Bicategory	CategoryTheory.Bicategory	none
-Chapter02.lean	399	Bimod.tensorBimod	Bimod.tensorBimod	Classical.choice, Quot.sound, propext
-Chapter02.lean	403	MonoidalSingleObj	CategoryTheory.MonoidalSingleObj	none
-Chapter02.lean	404	EndMonoidal	CategoryTheory.EndMonoidal	none
+Chapter02.lean	34	MonoidalCategory	CategoryTheory.MonoidalCategory	none
+Chapter02.lean	35	MonoidalCategory.pentagon	CategoryTheory.MonoidalCategory.pentagon	none
+Chapter02.lean	39	MonoidalCategoryStruct.tensorUnit	CategoryTheory.MonoidalCategoryStruct.tensorUnit	none
+Chapter02.lean	46	ObjectProperty.IsMonoidal	CategoryTheory.ObjectProperty.IsMonoidal	none
+Chapter02.lean	49	MonoidalOpposite	CategoryTheory.MonoidalOpposite	none
+Chapter02.lean	52	Opposite	Opposite	none
+Chapter02.lean	57	MonoidalCategoryStruct.leftUnitor	CategoryTheory.MonoidalCategoryStruct.leftUnitor	none
+Chapter02.lean	58	MonoidalCategoryStruct.rightUnitor	CategoryTheory.MonoidalCategoryStruct.rightUnitor	none
+Chapter02.lean	63	leftUnitor_unit_tensor	CatLib.leftUnitor_unit_tensor	Classical.choice, Quot.sound, propext
+Chapter02.lean	64	rightUnitor_tensor_unit	CatLib.rightUnitor_tensor_unit	Classical.choice, Quot.sound, propext
+Chapter02.lean	67	MonoidalCategory.triangle	CategoryTheory.MonoidalCategory.triangle	none
+Chapter02.lean	71	MonoidalCategory.leftUnitor_tensor_hom	CategoryTheory.MonoidalCategory.leftUnitor_tensor_hom	Classical.choice, Quot.sound, propext
+Chapter02.lean	72	MonoidalCategory.rightUnitor_tensor_hom	CategoryTheory.MonoidalCategory.rightUnitor_tensor_hom	Classical.choice, Quot.sound, propext
+Chapter02.lean	75	MonoidalCategory.unitors_equal	CategoryTheory.MonoidalCategory.unitors_equal	Classical.choice, Quot.sound, propext
+Chapter02.lean	79	existsUnique_unitIso	CatLib.existsUnique_unitIso	Classical.choice, Quot.sound, propext
+Chapter02.lean	83	MonoidalCategory	CategoryTheory.MonoidalCategory	none
+Chapter02.lean	90	tensorUnit_comp_comm	CatLib.tensorUnit_comp_comm	Classical.choice, Quot.sound, propext
+Chapter02.lean	91	tensorUnit_tensorHom	CatLib.tensorUnit_tensorHom	Classical.choice, Quot.sound, propext
+Chapter02.lean	101	monoidalOfHasFiniteCoproducts	CategoryTheory.monoidalOfHasFiniteCoproducts	Classical.choice, Quot.sound, propext
+Chapter02.lean	120	GradedVec.convolutionι	CatLib.GradedVec.convolutionι	Classical.choice, Quot.sound, propext
+Chapter02.lean	121	GradedVec.convolution_ext	CatLib.GradedVec.convolution_ext	Classical.choice, Quot.sound, propext
+Chapter02.lean	122	GradedVec.monoidal	CatLib.GradedVec.monoidal	Classical.choice, Quot.sound, propext
+Chapter02.lean	123	GradedVec.lineTensorIso	CatLib.GradedVec.lineTensorIso	Classical.choice, Quot.sound, propext
+Chapter02.lean	124	GradedVec.lineUnitIso	CatLib.GradedVec.lineUnitIso	Classical.choice, Quot.sound, propext
+Chapter02.lean	128	IsAssociatorCocycle	CatLib.IsAssociatorCocycle	none
+Chapter02.lean	129	SkeletalCocycle	CatLib.SkeletalCocycle	none
+Chapter02.lean	130	SkeletalCocycle.monoidalCategory	CatLib.SkeletalCocycle.monoidalCategory	Quot.sound, propext
+Chapter02.lean	131	TwistedGradedVec	CatLib.TwistedGradedVec	Classical.choice, Quot.sound, propext
+Chapter02.lean	132	GradedVec.twistAssociator	CatLib.GradedVec.twistAssociator	Classical.choice, Quot.sound, propext
+Chapter02.lean	141	endofunctorMonoidalCategory	CategoryTheory.endofunctorMonoidalCategory	Classical.choice, Quot.sound, propext
+Chapter02.lean	145	Bimod.tensorBimod	Bimod.tensorBimod	Classical.choice, Quot.sound, propext
+Chapter02.lean	154	Functor.Monoidal	CategoryTheory.Functor.Monoidal	none
+Chapter02.lean	155	Functor.Monoidal.μIso	CategoryTheory.Functor.Monoidal.μIso	propext
+Chapter02.lean	159	Functor.Monoidal	CategoryTheory.Functor.Monoidal	none
+Chapter02.lean	162	Functor.LaxMonoidal.left_unitality	CategoryTheory.Functor.LaxMonoidal.left_unitality	none
+Chapter02.lean	163	Functor.LaxMonoidal.right_unitality	CategoryTheory.Functor.LaxMonoidal.right_unitality	none
+Chapter02.lean	167	Functor.CoreMonoidal	CategoryTheory.Functor.CoreMonoidal	none
+Chapter02.lean	171	Functor.Monoidal.εIso	CategoryTheory.Functor.Monoidal.εIso	propext
+Chapter02.lean	179	NatTrans.IsMonoidal	CategoryTheory.NatTrans.IsMonoidal	Classical.choice, Quot.sound, propext
+Chapter02.lean	182	NatTrans.IsMonoidal.unit	CategoryTheory.NatTrans.IsMonoidal.unit	Classical.choice, Quot.sound, propext
+Chapter02.lean	186	Functor.Monoidal	CategoryTheory.Functor.Monoidal	none
+Chapter02.lean	192	forget₂ (Rep ℚ (Multiplicative ℤ)) (ModuleCat ℚ)	(expression)	Classical.choice, Quot.sound, propext
+Chapter02.lean	199	FiniteBimodule	CatLib.FiniteBimodule	Classical.choice, Quot.sound, propext
+Chapter02.lean	200	FiniteEilenbergWatts.tensorFunctor	CatLib.FiniteEilenbergWatts.tensorFunctor	Classical.choice, Quot.sound, propext
+Chapter02.lean	201	FiniteEilenbergWatts.tensorIncl_balance	CatLib.FiniteEilenbergWatts.tensorIncl_balance	Classical.choice, Quot.sound, propext
+Chapter02.lean	202	FiniteEilenbergWatts.tensorIncl_naturality	CatLib.FiniteEilenbergWatts.tensorIncl_naturality	Classical.choice, Quot.sound, propext
+Chapter02.lean	203	FiniteEilenbergWatts.tensorIncl_map	CatLib.FiniteEilenbergWatts.tensorIncl_map	Classical.choice, Quot.sound, propext
+Chapter02.lean	204	FiniteEilenbergWatts.tensorIncl_universal	CatLib.FiniteEilenbergWatts.tensorIncl_universal	Classical.choice, Quot.sound, propext
+Chapter02.lean	210	FiniteEilenbergWatts.evaluation	CatLib.FiniteEilenbergWatts.evaluation	Classical.choice, Quot.sound, propext
+Chapter02.lean	211	FiniteEilenbergWatts.evaluation_obj_action	CatLib.FiniteEilenbergWatts.evaluation_obj_action	Classical.choice, Quot.sound, propext
+Chapter02.lean	212	FiniteEilenbergWatts.existsUnique_extension	CatLib.FiniteEilenbergWatts.existsUnique_extension	Classical.choice, Quot.sound, propext
+Chapter02.lean	213	FiniteEilenbergWatts.leftTensorRegularIso	CatLib.FiniteEilenbergWatts.leftTensorRegularIso	Classical.choice, Quot.sound, propext
+Chapter02.lean	214	RightExactLinearFunctor.tensor_obj	CatLib.RightExactLinearFunctor.tensor_obj	Classical.choice, Quot.sound, propext
+Chapter02.lean	215	FiniteEilenbergWatts.tensorUnit_action	CatLib.FiniteEilenbergWatts.tensorUnit_action	Classical.choice, Quot.sound, propext
+Chapter02.lean	216	FiniteEilenbergWatts.relativePair_balance	CatLib.FiniteEilenbergWatts.relativePair_balance	Classical.choice, Quot.sound, propext
+Chapter02.lean	217	FiniteEilenbergWatts.relativePair_action	CatLib.FiniteEilenbergWatts.relativePair_action	Classical.choice, Quot.sound, propext
+Chapter02.lean	218	FiniteEilenbergWatts.relativePair_bimodule	CatLib.FiniteEilenbergWatts.relativePair_bimodule	Classical.choice, Quot.sound, propext
+Chapter02.lean	219	FiniteEilenbergWatts.relativePair_tensorHom	CatLib.FiniteEilenbergWatts.relativePair_tensorHom	Classical.choice, Quot.sound, propext
+Chapter02.lean	220	FiniteEilenbergWatts.monoidalEquivalence	CatLib.FiniteEilenbergWatts.monoidalEquivalence	Classical.choice, Quot.sound, propext
+Chapter02.lean	221	FiniteEilenbergWatts.finite_eilenbergWatts	CatLib.FiniteEilenbergWatts.finite_eilenbergWatts	Classical.choice, Quot.sound, propext
+Chapter02.lean	236	SkeletalCocycle.eq_functor	CatLib.SkeletalCocycle.eq_functor	Quot.sound, propext
+Chapter02.lean	237	SkeletalCocycle.eq_of_natTrans	CatLib.SkeletalCocycle.eq_of_natTrans	Classical.choice, Quot.sound, propext
+Chapter02.lean	238	SkeletalCocycle.gaugeEquiv	CatLib.SkeletalCocycle.gaugeEquiv	Classical.choice, Quot.sound, propext
+Chapter02.lean	239	SkeletalCocycle.nonempty_monoidal_iff	CatLib.SkeletalCocycle.nonempty_monoidal_iff	Classical.choice, Quot.sound, propext
+Chapter02.lean	240	SkeletalCocycle.isoEquiv	CatLib.SkeletalCocycle.isoEquiv	Classical.choice, Quot.sound, propext
+Chapter02.lean	241	SkeletalCocycle.monoidalIso_iff_ratio_zero	CatLib.SkeletalCocycle.monoidalIso_iff_ratio_zero	Classical.choice, Quot.sound, propext
+Chapter02.lean	242	AssociatorGauge.h1Equiv	CatLib.AssociatorGauge.h1Equiv	Classical.choice, Quot.sound, propext
+Chapter02.lean	243	SkeletalCocycle.monoidalIsoTorsor	CatLib.SkeletalCocycle.monoidalIsoTorsor	Classical.choice, Quot.sound, propext
+Chapter02.lean	244	SkeletalCocycle.structureClass_surjective	CatLib.SkeletalCocycle.structureClass_surjective	Classical.choice, Quot.sound, propext
+Chapter02.lean	245	SkeletalCocycle.structureClass_eq_iff	CatLib.SkeletalCocycle.structureClass_eq_iff	Classical.choice, Quot.sound, propext
+Chapter02.lean	246	SkeletalCocycle.structureClassTorsor	CatLib.SkeletalCocycle.structureClassTorsor	Classical.choice, Quot.sound, propext
+Chapter02.lean	247	AssociatorGauge.classes_vsub	CatLib.AssociatorGauge.classes_vsub	Classical.choice, Quot.sound, propext
+Chapter02.lean	248	associatorAutAction_conj	CatLib.associatorAutAction_conj	Classical.choice, Quot.sound, propext
+Chapter02.lean	249	SkeletalCocycle.equivalent_iff_outerOrbit	CatLib.SkeletalCocycle.equivalent_iff_outerOrbit	Classical.choice, Quot.sound, propext
+Chapter02.lean	250	SkeletalCocycle.class_eq_iff	CatLib.SkeletalCocycle.class_eq_iff	Classical.choice, Quot.sound, propext
+Chapter02.lean	251	SkeletalCocycle.classification	CatLib.SkeletalCocycle.classification	Classical.choice, Quot.sound, propext
+Chapter02.lean	266	CategoricalGroupAction	CatLib.CategoricalGroupAction	propext
+Chapter02.lean	267	CategoricalGroupAction.equivalence	CatLib.CategoricalGroupAction.equivalence	Classical.choice, Quot.sound, propext
+Chapter02.lean	268	MonoidalGroupAction	CatLib.MonoidalGroupAction	Classical.choice, Quot.sound, propext
+Chapter02.lean	272	EquivariantObject	CatLib.EquivariantObject	Classical.choice, Quot.sound, propext
+Chapter02.lean	273	EquivariantObject.Hom	CatLib.EquivariantObject.Hom	Classical.choice, Quot.sound, propext
+Chapter02.lean	274	EquivariantObject.forget	CatLib.EquivariantObject.forget	Classical.choice, Quot.sound, propext
+Chapter02.lean	275	EquivariantObject.tensorObj	CatLib.EquivariantObject.tensorObj	Classical.choice, Quot.sound, propext
+Chapter02.lean	281	fun (C : Type*) [Category* C] [MonoidalCategory C] ↦ Bicategory.Strict (MonoidalSingleObj C)	(expression)	Quot.sound, propext
+Chapter02.lean	285	endofunctorMonoidalCategory	CategoryTheory.endofunctorMonoidalCategory	Classical.choice, Quot.sound, propext
+Chapter02.lean	289	finProdFinEquiv	finProdFinEquiv	Classical.choice, Quot.sound, propext
+Chapter02.lean	293	Matrix.kronecker	Matrix.kronecker	Quot.sound
+Chapter02.lean	297	Strictification.wordStrict	CatLib.Strictification.wordStrict	Classical.choice, Quot.sound, propext
+Chapter02.lean	298	Strictification.strictMonoidalEquivalence	CatLib.Strictification.strictMonoidalEquivalence	Classical.choice, Quot.sound, propext
+Chapter02.lean	299	Strictification.strictMonoidalEquivalence_isMonoidal	CatLib.Strictification.strictMonoidalEquivalence_isMonoidal	Classical.choice, Quot.sound, propext
+Chapter02.lean	306	Skeleton	CategoryTheory.Skeleton	Classical.choice, Quot.sound, propext
+Chapter02.lean	312	FreeMonoidalCategory.subsingleton_hom	CategoryTheory.FreeMonoidalCategory.subsingleton_hom	Classical.choice, Quot.sound, propext
+Chapter02.lean	321	HasRightDual	CategoryTheory.HasRightDual	none
+Chapter02.lean	322	ExactPairing	CategoryTheory.ExactPairing	none
+Chapter02.lean	326	HasLeftDual	CategoryTheory.HasLeftDual	none
+Chapter02.lean	329	hasLeftDualRightDual	CategoryTheory.hasLeftDualRightDual	none
+Chapter02.lean	330	hasRightDualLeftDual	CategoryTheory.hasRightDualLeftDual	none
+Chapter02.lean	334	existsUnique_rightDualIso	CatLib.existsUnique_rightDualIso	Classical.choice, Quot.sound, propext
+Chapter02.lean	335	existsUnique_leftDualIso	CatLib.existsUnique_leftDualIso	Classical.choice, Quot.sound, propext
+Chapter02.lean	339	tensorLeftHomEquiv	CategoryTheory.tensorLeftHomEquiv	Classical.choice, Quot.sound, propext
+Chapter02.lean	340	tensorRightHomEquiv	CategoryTheory.tensorRightHomEquiv	Classical.choice, Quot.sound, propext
+Chapter02.lean	341	tensorLeftAdjunction	CategoryTheory.tensorLeftAdjunction	Classical.choice, Quot.sound, propext
+Chapter02.lean	342	tensorRightAdjunction	CategoryTheory.tensorRightAdjunction	Classical.choice, Quot.sound, propext
+Chapter02.lean	346	tensorLeftAdjunction	CategoryTheory.tensorLeftAdjunction	Classical.choice, Quot.sound, propext
+Chapter02.lean	347	tensorRightAdjunction	CategoryTheory.tensorRightAdjunction	Classical.choice, Quot.sound, propext
+Chapter02.lean	353	RigidCategory	CategoryTheory.RigidCategory	none
+Chapter02.lean	357	FGModuleCat.rightRigidCategory	FGModuleCat.rightRigidCategory	Classical.choice, Quot.sound, propext
+Chapter02.lean	361	Representation.dual	Representation.dual	Quot.sound, propext
+Chapter02.lean	365	GradedVec.rigid_iff_isUnit	CatLib.GradedVec.rigid_iff_isUnit	Classical.choice, Quot.sound, propext
+Chapter02.lean	366	GradedVec.linePairing	CatLib.GradedVec.linePairing	Classical.choice, Quot.sound, propext
+Chapter02.lean	367	GradedVec.rigid	CatLib.GradedVec.rigid	Classical.choice, Quot.sound, propext
+Chapter02.lean	368	TwistedGradedVec.rigid	CatLib.TwistedGradedVec.rigid	Classical.choice, Quot.sound, propext
+Chapter02.lean	375	IsTensorInvertible	CatLib.IsTensorInvertible	none
+Chapter02.lean	376	isTensorInvertible_iff_pairing_isIso	CatLib.isTensorInvertible_iff_pairing_isIso	Classical.choice, Quot.sound, propext
+Chapter02.lean	377	IsTensorInvertible.isEquivalence_tensorLeft	CatLib.IsTensorInvertible.isEquivalence_tensorLeft	Classical.choice, Quot.sound, propext
+Chapter02.lean	378	IsTensorInvertible.isEquivalence_tensorRight	CatLib.IsTensorInvertible.isEquivalence_tensorRight	Classical.choice, Quot.sound, propext
+Chapter02.lean	383	GradedVec.simple_tensorInvertible	CatLib.GradedVec.simple_tensorInvertible	Classical.choice, Quot.sound, propext
+Chapter02.lean	388	IsTensorInvertible.dual	CatLib.IsTensorInvertible.dual	Classical.choice, Quot.sound, propext
+Chapter02.lean	389	IsTensorInvertible.dualIso	CatLib.IsTensorInvertible.dualIso	Classical.choice, Quot.sound, propext
+Chapter02.lean	390	IsTensorInvertible.tensor	CatLib.IsTensorInvertible.tensor	Classical.choice, Quot.sound, propext
+Chapter02.lean	394	IsCategoricalGroup	CatLib.IsCategoricalGroup	none
+Chapter02.lean	404	Bicategory.Strict	CategoryTheory.Bicategory.Strict	propext
+Chapter02.lean	408	Bicategory	CategoryTheory.Bicategory	none
+Chapter02.lean	418	Bimod.tensorBimod	Bimod.tensorBimod	Classical.choice, Quot.sound, propext
+Chapter02.lean	422	MonoidalSingleObj	CategoryTheory.MonoidalSingleObj	none
+Chapter02.lean	423	EndMonoidal	CategoryTheory.EndMonoidal	none
 Chapter03.lean	38	PositiveBasis	CatLib.PositiveBasis	Classical.choice, Quot.sound, propext
 Chapter03.lean	39	PositiveBasis.IsUnital	CatLib.PositiveBasis.IsUnital	Classical.choice, Quot.sound, propext
 Chapter03.lean	47	BasedRingData	CatLib.BasedRingData	Classical.choice, Quot.sound, propext

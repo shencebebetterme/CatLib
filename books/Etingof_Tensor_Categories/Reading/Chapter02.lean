@@ -1,6 +1,7 @@
 module
 
 public import CatLib.CategoryTheory.Abelian.FiniteWattsMonoidal
+public import CatLib.CategoryTheory.Monoidal.SkeletalCocycleClassification
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification
 public import CatLib.CategoryTheory.Monoidal.Duality.DualUniqueness
 public import CatLib.CategoryTheory.Monoidal.UnitUniqueness
@@ -122,9 +123,11 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check GradedVec.lineTensorIso
 #check GradedVec.lineUnitIso
 
--- Example 2.3.8 · p. 28. Multiplying the associator in the graded model by a multiplicative 3-cocycle
--- yields another monoidal category: the pentagon is precisely its cocycle equation.
+-- Example 2.3.8 · p. 28. The skeletal groupoid has one object per degree with automorphism
+-- group A. The pentagon is the cocycle equation. Its linear counterpart uses A = kˣ.
 #check IsAssociatorCocycle
+#check SkeletalCocycle
+#check SkeletalCocycle.monoidalCategory
 #check TwistedGradedVec
 #check GradedVec.twistAssociator
 
@@ -225,11 +228,27 @@ example {C D E : Type*} [Category* C] [Category* D] [Category* E] [MonoidalCateg
 
 /-! ### §2.6. Monoidal functors between categories of graded vector spaces -/
 
--- Proposition 2.6.1 · p. 33. Statement only. For fixed f with compatible degree-three classes,
--- the isomorphism classes of tensor structures form an H²-torsor. Two choices admit an
--- isomorphism exactly when their ratio is a coboundary. The set of isomorphisms, when nonempty,
--- is an H¹-torsor. Associators on fixed G and A up to the specified equivalence are classified by
--- H³.
+-- Proposition 2.6.1 · pp. 33–34. Functors between the skeletal groupoids fix A on arrows.
+-- (i) For fixed f, an isomorphism exists exactly when the tensorator ratio has zero H² class.
+-- When nonempty the isomorphism set is an H¹-torsor, with H¹ = Hom(G₁,A).
+-- (ii) If [ω₁] = f∗[ω₂], the isomorphism classes of tensor structures form an H²-torsor.
+-- (iii) Allowing relabeling by automorphisms of G gives H³(G,A)/Out(G).
+#check SkeletalCocycle.eq_functor
+#check SkeletalCocycle.eq_of_natTrans
+#check SkeletalCocycle.gaugeEquiv
+#check SkeletalCocycle.nonempty_monoidal_iff
+#check SkeletalCocycle.isoEquiv
+#check SkeletalCocycle.monoidalIso_iff_ratio_zero
+#check AssociatorGauge.h1Equiv
+#check SkeletalCocycle.monoidalIsoTorsor
+#check SkeletalCocycle.structureClass_surjective
+#check SkeletalCocycle.structureClass_eq_iff
+#check SkeletalCocycle.structureClassTorsor
+#check AssociatorGauge.classes_vsub
+#check associatorAutAction_conj
+#check SkeletalCocycle.equivalent_iff_outerOrbit
+#check SkeletalCocycle.class_eq_iff
+#check SkeletalCocycle.classification
 
 -- Remark 2.6.2 · p. 34. The same classification applies to additive monoidal functors between the
 -- linearized, cocycle-twisted graded categories.
