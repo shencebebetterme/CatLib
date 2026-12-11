@@ -31,16 +31,18 @@ def evaluate {T : C} {n : D} (t : F.obj T ⟶ n) (X : C) : (X ⟶ T) →ₗ[k] (
     evaluate k F t X f = F.map f ≫ t := rfl
 
 /-- Assemble maps on a finite biproduct after applying an additive functor. -/
-private def descMap {ι : Type} [Fintype ι] (V : ι → C) {n : D} (a : ∀ i, F.obj (V i) ⟶ n) :
+def descMap {ι : Type} [Fintype ι] (V : ι → C) {n : D} (a : ∀ i, F.obj (V i) ⟶ n) :
     F.obj (⨁ V) ⟶ n := (F.mapBiproduct V).hom ≫ biproduct.desc a
 
-private theorem ι_descMap {ι : Type} [Fintype ι] (V : ι → C) {n : D}
+/-- On each summand the assembled map restricts to the prescribed component. -/
+theorem ι_descMap {ι : Type} [Fintype ι] (V : ι → C) {n : D}
     (a : ∀ i, F.obj (V i) ⟶ n) (i : ι) : F.map (biproduct.ι V i) ≫ descMap F V a = a i := by
   have eq : biproduct.ι (F.obj ∘ V) i ≫ (F.mapBiproduct V).inv = F.map (biproduct.ι V i) := by
     exact biproduct.ι_desc _ _
   rw [← eq, descMap, Category.assoc, Iso.inv_hom_id_assoc, biproduct.ι_desc]
 
-private theorem mapBiproduct_ext {ι : Type} [Fintype ι] (V : ι → C) {n : D}
+/-- Maps from the image of a finite biproduct are determined by their components. -/
+theorem mapBiproduct_ext {ι : Type} [Fintype ι] (V : ι → C) {n : D}
     {a b : F.obj (⨁ V) ⟶ n} (h : ∀ i, F.map (biproduct.ι V i) ≫ a = F.map (biproduct.ι V i) ≫ b) :
     a = b := by
   apply (cancel_epi (F.mapBiproduct V).inv).1
@@ -50,7 +52,9 @@ private theorem mapBiproduct_ext {ι : Type} [Fintype ι] (V : ι → C) {n : D}
 
 variable [∀ X Y : C, FiniteDimensional k (X ⟶ Y)]
 
-private theorem epi_basisDesc (P X : C) (sep : IsSeparator P) :
+/-- Evaluation along a basis of the maps from a separator gives an epimorphism
+from a finite direct sum of copies of the separator. -/
+theorem epi_basisDesc (P X : C) (sep : IsSeparator P) :
     Epi (biproduct.desc (Module.finBasis k (P ⟶ X))) := by
   classical
   let b := Module.finBasis k (P ⟶ X)

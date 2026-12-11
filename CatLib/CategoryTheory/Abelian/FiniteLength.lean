@@ -56,9 +56,9 @@ theorem of_measure (L : A → ℕ) (hpos : ∀ X, ¬ IsZero X → 0 < L X)
     exact ⟨.snoc (ShortComplex.mk _ _ (kernel.condition p))
       { exact := ShortComplex.exact_kernel p } simple s⟩
 
-/-- A faithful exact functor to a finite abelian category detects finite length. -/
+/-- A faithful exact functor to a locally finite abelian category detects finite length. -/
 theorem of_faithful_exact (k : Type*) [Field k] {B : Type*} [Category* B]
-    [Abelian B] [Linear k B] [FiniteAbelianCategory k B] (F : A ⥤ B) [F.Additive]
+    [Abelian B] [Linear k B] [LocallyFinite k B] (F : A ⥤ B) [F.Additive]
     [F.Faithful] [PreservesFiniteLimits F] [PreservesFiniteColimits F] (X : A) :
     HasFiniteLength X := by
   classical
