@@ -1,0 +1,115 @@
+module
+
+public import CatLib.CategoryTheory.Monoidal.DeligneTensorator
+
+/-! # Strong monoidal functors descended along a Deligne exterior product
+
+The exterior tensorator extends uniquely in its two variables. The pentagon
+and the two unit laws are diagrams of separately right exact functors, so
+their restrictions to exterior objects suffice. The coherence calculations
+use the same bifunctor diagrams as Mathlib's monoidal localization theorem.
+-/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.DeligneTensorProduct
+open CategoryTheory Limits MonoidalCategory Functor MonoidalCategory.Functor
+open Functor.Monoidal Functor.LaxMonoidal Functor.OplaxMonoidal
+set_option backward.isDefEq.respectTransparency false
+universe u v
+variable {k : Type*} [Field k]
+    {C D P : Type*} [Category* C] [Category* D] [Category* P]
+    [Abelian C] [Abelian D] [Abelian P] [Linear k C] [Linear k D] [Linear k P]
+    {A : Type u} [Category.{v} A] [Abelian A] [Linear k A]
+    [MonoidalCategory (C × D)] [MonoidalCategory P] [RigidCategory P] [MonoidalPreadditive P] [MonoidalLinear k P]
+    [MonoidalCategory A] [RigidCategory A] [MonoidalPreadditive A] [MonoidalLinear k A]
+    (T : DeligneTensorProduct.{v,u} k C D P)
+variable [T.tensor.obj.Monoidal] (F : P ⥤ A) [F.Linear k] [PreservesFiniteColimits F]
+    (G : C × D ⥤ A) [G.Monoidal] (e : T.tensor.obj ⋙ F ≅ G)
+local notation "rex" => rightExactLinear k P A
+
+set_option backward.defeqAttrib.useBackward true in
+/-- A right exact linear functor inherits a strong monoidal structure from
+a monoidal functor on exterior products and an isomorphism of restrictions. -/
+def coreMonoidalOfExterior : F.CoreMonoidal := by
+  refine Functor.CoreMonoidal.ofBifunctor
+    (εIso G ≪≫ e.symm.app _ ≪≫ F.mapIso (εIso T.tensor.obj).symm) (T.tensoratorOfExterior F G e) ?_ ?_ ?_
+  · apply T.hom₃_ext
+    · intro x
+      constructor
+      · intro y
+        change rex (F ⋙ tensorLeft (F.obj x ⊗ F.obj y))
+        exact ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩
+      · intro z
+        change rex ((F ⋙ tensorLeft (F.obj x)) ⋙ tensorRight (F.obj z))
+        exact ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩
+    · intro x
+      constructor
+      · intro y
+        change rex ((tensorLeft y ⋙ tensorLeft x) ⋙ F)
+        exact ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩
+      · intro z
+        change rex ((tensorRight z ⋙ tensorLeft x) ⋙ F)
+        exact ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩
+    · intro y z
+      change rex ((F ⋙ tensorRight (F.obj y)) ⋙ tensorRight (F.obj z))
+      exact ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩
+    · intro y z
+      change rex (tensorRight (y ⊗ z) ⋙ F)
+      exact ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩
+    · intro x y z
+      dsimp
+      rw [tensoratorOfExterior_app, tensoratorOfExterior_app,
+        tensoratorOfExterior_app_iso T F G e (μIso T.tensor.obj _ _) (Iso.refl _),
+        tensoratorOfExterior_app_iso T F G e (Iso.refl _) (μIso T.tensor.obj _ _)]
+      monoidal_simps
+      simp only [comp_obj, μIso_hom, Iso.refl_hom, Category.id_comp, μIso_inv, Iso.refl_inv,
+        MonoidalCategory.whiskerLeft_id, Category.comp_id, Functor.map_comp, Category.assoc,
+        ← comp_whiskerRight_assoc, δ_μ_map_assoc, Iso.inv_hom_id_app, id_whiskerRight,
+        whisker_exchange_assoc, ← MonoidalCategory.whiskerLeft_comp_assoc, whiskerRight_tensor]
+      simp [← whisker_exchange_assoc, tensor_whiskerLeft_symm, -tensor_whiskerLeft,
+        ← Functor.LaxMonoidal.associativity_assoc G, ← Functor.map_comp]
+  · apply T.hom_ext
+    · change rex (F ⋙ tensorLeft (𝟙_ A))
+      exact ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩
+    · exact ⟨inferInstanceAs (PreservesFiniteColimits F),inferInstance⟩
+    · intro x
+      have h := NatTrans.congr_app ((T.tensoratorOfExterior F G e).hom.naturality (εIso T.tensor.obj).inv) (T.tensor.obj.obj x)
+      dsimp at h ⊢
+      monoidal_simps
+      simp [reassoc_of% h, tensoratorOfExterior_app, ← comp_whiskerRight_assoc,
+        -comp_whiskerRight, tensorHom_def, ← whisker_exchange_assoc, ← Functor.map_comp]
+  · apply T.hom_ext
+    · change rex (F ⋙ tensorRight (𝟙_ A))
+      exact ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩
+    · exact ⟨inferInstanceAs (PreservesFiniteColimits F),inferInstance⟩
+    · intro x
+      have h := ((T.tensoratorOfExterior F G e).hom.app (T.tensor.obj.obj x)).naturality (εIso T.tensor.obj).inv
+      dsimp at h ⊢
+      monoidal_simps
+      simp [reassoc_of% h, tensoratorOfExterior_app, tensorHom_def,
+        whisker_exchange_assoc, ← MonoidalCategory.whiskerLeft_comp_assoc, ← Functor.map_comp]
+
+@[instance_reducible]
+def monoidalOfExterior : F.Monoidal := (T.coreMonoidalOfExterior F G e).toMonoidal
+
+@[reassoc] theorem monoidalOfExterior_ε :
+    letI := T.monoidalOfExterior F G e
+    ε F = ε G ≫ e.inv.app _ ≫ F.map (η T.tensor.obj) := rfl
+
+@[reassoc] theorem monoidalOfExterior_μ (x y : C × D) :
+    letI := T.monoidalOfExterior F G e
+    μ F (T.tensor.obj.obj x) (T.tensor.obj.obj y) =
+      (e.hom.app x ⊗ₘ e.hom.app y) ≫ μ G x y ≫ e.inv.app (x ⊗ y) ≫ F.map (δ T.tensor.obj x y) :=
+  T.tensoratorOfExterior_app F G e x y
+
+/-- The original comparison on exterior products is monoidal. -/
+theorem monoidalOfExterior_isMonoidal :
+    letI := T.monoidalOfExterior F G e
+    e.hom.IsMonoidal := by
+  let := T.monoidalOfExterior F G e
+  refine ⟨?_, fun x y => ?_⟩
+  · simp [monoidalOfExterior_ε]
+  · simp [monoidalOfExterior_μ]
+
+end CatLib.DeligneTensorProduct

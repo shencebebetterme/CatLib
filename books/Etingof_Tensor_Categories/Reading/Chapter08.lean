@@ -52,7 +52,11 @@ public import CatLib.GroupTheory.SymmetricMultiplier
 public import CatLib.TensorCategory.Module.DualCenterBraiding
 public import CatLib.TensorCategory.Module.BraidedInductionGeneral
 public import CatLib.TensorCategory.Module.BraidedInductionExact
-public import CatLib.HopfAlgebra.Quantum.RAntipode
+public import CatLib.TensorCategory.Center.BraidedDeligneFunctor
+public import CatLib.TensorCategory.Center.Factorizable
+public import CatLib.TensorCategory.Center.FactorizationCriterion
+public import CatLib.HopfAlgebra.Quantum.DrinfeldFourth
+public import CatLib.HopfAlgebra.FiniteModuleRep.Drinfeld
 
 namespace books.Etingof_Tensor_Categories
 
@@ -275,24 +279,27 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §8.6. Factorizable braided tensor categories -/
 
--- Proposition 8.6.1 · p. 208. The braided lifts from C and Cʳᵉᵛ to Z(C) are fully faithful and
--- combine to give a braided tensor functor from their Deligne product. Partial proof.
--- The pair is braided before descent. The Deligne equivalence uses nondegenerate fusion inputs in
--- characteristic zero. Supply the general tensor lift without nondegeneracy.
-#check centerOfBraided_preservesBraiding
+-- Proposition 8.6.1 · p. 208. The positive and negative fully faithful lifts to the center
+-- induce a braided tensor functor on their Deligne product. On exterior pairs its tensorator
+-- agrees with the two half-braidings. Exactness and faithfulness follow for a simple unit.
 #check centerOfBraidedFullyFaithful
-#check FusionCenter.pairFunctorBraided
-#check FusionCenter.pairBilinear
-#check FusionCenter.braidedDeligneFactorization
+#check FusionCenter.centerLiftPositive
+#check FusionCenter.centerLiftNegative
+#check FusionCenter.centerLiftBraided
+#check FusionCenter.centerLiftIso_isMonoidal
+#check FusionCenter.centerLift_isTensorFunctor
 
--- Definition 8.6.2 · p. 209. Definition in prose. A braided tensor category is factorizable when
--- its canonical functor C ⊠ Cʳᵉᵛ → Z(C) is an equivalence.
+-- Definition 8.6.2 · p. 209. Factorizability means the canonical functor from C ⊠ Cʳᵉᵛ to the
+-- center is an equivalence. This property is independent of the choice of Deligne product.
+#check FusionCenter.IsFactorizable
+#check FusionCenter.isFactorizable_iff
 
--- Proposition 8.6.3 · p. 209. The center of a finite tensor category is factorizable. Partial
--- proof. For fusion inputs in characteristic zero, the center is nondegenerate and its two copies
--- give the factorization. Extend to finite tensor categories.
-#check FusionCenter.isMugerNondegenerate_center
+-- Proposition 8.6.3 · p. 209. Partial proof. The center of a finite tensor category is
+-- factorizable. The fusion case in characteristic zero is known. In the general case, an
+-- equivalence agreeing on both exterior inclusions suffices. The center-of-product and Morita
+-- comparisons in the book must still be identified on these two inclusions.
 #check FusionCenter.braidedDeligneFactorization
+#check FusionCenter.isFactorizable_of_sections
 
 /-! ### §8.7. Module categories over braided tensor categories -/
 
@@ -357,14 +364,17 @@ open CategoryTheory MonoidalCategory
 -- braids, then evaluates.
 #check drinfeldIso_hom
 
--- Proposition 8.9.5 · p. 215. Partial proof. Contracting the hexagons with the antipode
--- and inverse antipode gives both formulas for R⁻¹ in (i), for arbitrary H. The remaining
--- clauses identify the Drinfeld morphism with the action of u and compute u⁻¹, S², Δu,
--- the central element uS(u) and the grouplike u⁻¹S(u) implementing S⁴.
-#check QuasitriangularStructure.counitFirst_R
-#check QuasitriangularStructure.counitLast_R
+-- Proposition 8.9.5 · p. 215. Partial proof. Both antipode formulas for R⁻¹ hold. The unit
+-- u = ∑ S(bᵢ)aᵢ acts as the categorical Drinfeld map, its inverse is ∑ bᵢ S²(aᵢ), and
+-- conjugation by u implements S². The unit uS(u) is central and g⁻¹xg = S⁴(x)
+-- for g = u⁻¹S(u). The coproduct formula for u and grouplikeness of g remain.
 #check QuasitriangularStructure.antipode_first_R
 #check QuasitriangularStructure.inverse_last_R
+#check FiniteModuleRep.drinfeldIso_apply
+#check QuasitriangularStructure.drinfeldUnit_inv_val
+#check QuasitriangularStructure.antipode_sq_conjugate
+#check QuasitriangularStructure.centralDrinfeldUnit_commutes
+#check QuasitriangularStructure.antipode_fourth
 
 -- Corollary 8.9.7 · p. 215. Statement only. For a finite-dimensional Hopf algebra, S⁴ acts by
 -- conjugation with the distinguished grouplike and the two winding actions of the distinguished

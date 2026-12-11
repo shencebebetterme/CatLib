@@ -11,6 +11,7 @@ public import CatLib.FusionCategory.Finiteness.SmallRank
 public import CatLib.FusionCategory.GoodReduction.Pointed
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
 public import CatLib.FusionCategory.Rigidity.ConventionalComplex
+public import CatLib.TensorCategory.Module.HochschildSeparable
 public import CatLib.FusionCategory.Sphericalization.AbelianDimensionField
 public import CatLib.FusionCategory.Sphericalization.PositivePivot
 public import CatLib.FusionCategory.Symmetric.Deligne
@@ -39,9 +40,14 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §9.1. Ocneanu rigidity (absence of deformations) -/
 
--- Proposition 9.1.1 · p. 275. Statement only. A separable algebra object has zero positive Hochschild
--- cohomology. The bimodule splitting used by the contraction is the condition in §7.8.
-#check IsSeparableAlgebraObject
+-- Proposition 9.1.1 · p. 275. A separable algebra object has vanishing positive Hochschild
+-- cohomology. The splitting of multiplication contracts the bar complex for any coefficient
+-- bimodule. In the book the splitting comes from the Frobenius coproduct followed by the
+-- inverse of multiplication after comultiplication.
+#check MonadBar.contractingHomotopy
+#check InternalHochschild.exists_primitive_of_separable
+#check InternalHochschild.isZero_homology_of_separable
+#check InternalHochschild.isZero_homology_of_frobenius
 
 -- Remark 9.1.2 · p. 276. Projectivity of the regular bimodule also yields vanishing of its higher
 -- self-Ext groups.

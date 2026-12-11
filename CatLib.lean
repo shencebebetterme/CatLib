@@ -105,6 +105,11 @@ public import CatLib.TensorCategory.CoendReconstruction.ForgetfulFaces
 public import CatLib.TensorCategory.Module.CanonicalMultifusionFrobenius
 public import CatLib.TensorCategory.Module.HochschildDegree
 public import CatLib.TensorCategory.Module.HochschildMultiplication
+public import CatLib.TensorCategory.Module.HochschildRightFace
+public import CatLib.TensorCategory.Module.HochschildInnerFaces
+public import CatLib.TensorCategory.Module.HochschildTensorIdentity
+public import CatLib.TensorCategory.Module.HochschildUnit
+public import CatLib.TensorCategory.Module.HochschildSeparable
 public import CatLib.TensorCategory.Equivariantization.CategoricalDimension
 public import CatLib.TensorCategory.Module.CanonicalDimensionFusion
 public import CatLib.TensorCategory.Module.CanonicalDimensionUnimodular
@@ -163,7 +168,11 @@ public import CatLib.GroupTheory.SymmetricMultiplier
 public import CatLib.TensorCategory.Module.DualCenterBraiding
 public import CatLib.TensorCategory.Module.BraidedInductionGeneral
 public import CatLib.TensorCategory.Module.BraidedInductionExact
-public import CatLib.HopfAlgebra.Quantum.RAntipode
+public import CatLib.TensorCategory.Center.BraidedDeligneFunctor
+public import CatLib.TensorCategory.Center.Factorizable
+public import CatLib.TensorCategory.Center.FactorizationCriterion
+public import CatLib.HopfAlgebra.Quantum.DrinfeldFourth
+public import CatLib.HopfAlgebra.FiniteModuleRep.Drinfeld
 
 -- Lie groups, Lie algebras and root systems
 public import CatLib.LieTheory.AffineCurrents
