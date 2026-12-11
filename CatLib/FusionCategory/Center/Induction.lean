@@ -4,6 +4,7 @@ public import CatLib.TensorCategory.Basic
 
 public import CatLib.FusionCategory.Center.EndCrossing
 public import CatLib.FusionCategory.Center.EndAdjunction
+public import CatLib.TensorCategory.Center.Adjunction
 
 /-! # Central induction and its adjunction -/
 
@@ -18,35 +19,27 @@ variable (k : Type*) [Field k] [IsAlgClosed k]
   [MonoidalPreadditive C] [IsFusionCategory k C] [Fintype (SimpleClass C)]
 
 /-- After tensoring on the left, evaluation still distinguishes maps into the end. -/
-theorem endEvaluation_detects (V : C) : DetectsTensorEnd (endEvaluation k V) := by
-  intro A T f g h
-  apply (leftEndEquiv k A T V).injective
-  ext X
-  simpa only [leftEndEquiv_app] using h X
+theorem endEvaluation_detects (V : C) : DetectsTensorEnd (endEvaluation k V) :=
+  CentralEnd.endEvaluation_detects (endPresentation k) V
 
 /-- The tensor isomorphism of the end satisfies its defining evaluation equation. -/
 theorem endCrossing_evaluation (V : C) :
-    CrossingEvaluation (endEvaluation k V) (fun T => endCrossingIso k T V) := by
-  intro T U
-  have h := congrArg (fun a : tensorLeft (inductionEnd V ⊗ T) ⟶ tensorRight V ⋙ tensorLeft T => a.app U)
-    (endCrossingIso_spec k T V)
-  simpa only [leftEndEquiv_app, rightEndEquiv_app, id_whiskerRight, Category.id_comp] using h
+    CrossingEvaluation (endEvaluation k V) (fun T => endCrossingIso k T V) :=
+  CentralEnd.endCrossing_evaluation (endPresentation k) V
 
 /-- ENO's direct sum of conjugates equipped with its canonical half-braiding. -/
 def centralInductionObj (V : C) : Center C :=
-  ⟨inductionEnd V, halfBraidingOfEvaluation _ _ (endEvaluation_detects k V) (endCrossing_evaluation k V)⟩
+  CentralEnd.centralInductionObj (endPresentation k) V
 
 /-- Central forgetting has the direct sum of conjugates as the object of its right adjoint. -/
 def inductionAdjunction : Σ I : C ⥤ Center C, Center.forget C ⊣ I :=
-  centralInductionAdjunction k (fun V => (centralInductionObj k V).2) (endEvaluation_detects k)
-    (endCrossing_evaluation k)
+  CentralEnd.inductionAdjunction (endPresentation k)
 
 /-- The counit of any central right adjoint identifies its underlying object with
 the induction end, without any prior semisimplicity assumption on the center. -/
 theorem inductionComparison_isIso {I : C ⥤ Center C} (adj : Center.forget C ⊣ I) (V : C) :
     IsIso (inductionComparison k adj V) :=
-  isIso_inductionComparison k (centralInductionObj k V).2 (endEvaluation_detects k V)
-    (endCrossing_evaluation k V) adj
+  CentralEnd.inductionComparison_isIso (endPresentation k) adj V
 
 end CatLib.FusionCenter
 

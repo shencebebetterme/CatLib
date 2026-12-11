@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.Center.CentralEnd
 public import CatLib.FusionCategory.Center.TraceUnit
+public import CatLib.TensorCategory.Center.EndLift
 
 /-! # Evaluation and lifts for the central induction end
 
@@ -51,45 +52,30 @@ theorem inductionEndEquiv_app {A V : C} (g : A ⟶ inductionEnd V) (X : C) :
   rw [Category.comp_id] at h
   exact congrArg (fun a : tensorLeft A ⟶ tensorRight V => a.app X) h
 
+/-- The sum over simple conjugates realizes the general central end. Keeping
+the original equivalence here preserves its concrete projection formula. -/
+def endPresentation : CentralEnd.Presentation C where
+  obj := inductionEnd
+  ev := endEvaluation k
+  homEquiv := inductionEndEquiv k
+  homEquiv_app := inductionEndEquiv_app k
+
 /-- Evaluate the universal natural family on the tensor unit. -/
 def endCounit (V : C) : inductionEnd V ⟶ V :=
   (ρ_ _).inv ≫ (inductionEndEquiv k _ V (𝟙 _)).app (𝟙_ C) ≫ (λ_ V).hom
-
-/-- The half-braiding turns an underlying map into a natural family. -/
-def centralFamily {V : C} (Z : Center C) (f : Z.1 ⟶ V) : tensorLeft Z.1 ⟶ tensorRight V where
-  app T := (Z.2.β T).hom ≫ T ◁ f
-  naturality T U a := by
-    change (Z.1 ◁ a) ≫ (Z.2.β U).hom ≫ U ◁ f = ((Z.2.β T).hom ≫ T ◁ f) ≫ (a ▷ V)
-    rw [Z.2.naturality_assoc, Category.assoc, whisker_exchange]
 
 /-- Lift a map out of a central object to the underlying end. -/
 def endLift {V : C} (Z : Center C) (f : Z.1 ⟶ V) : Z.1 ⟶ inductionEnd V :=
   (inductionEndEquiv k _ V).symm (centralFamily Z f)
 
 theorem endLift_counit {V : C} (Z : Center C) (f : Z.1 ⟶ V) :
-    endLift k Z f ≫ endCounit k V = f := by
-  let g := endLift k Z f
-  have h := congrArg (fun a : tensorLeft Z.1 ⟶ tensorRight V => a.app (𝟙_ C))
-    (inductionEndEquiv_precomp k g (𝟙 _))
-  rw [Category.comp_id] at h
-  change (inductionEndEquiv k _ V g).app (𝟙_ C) = (g ▷ 𝟙_ C) ≫ _ at h
-  change (inductionEndEquiv k _ V ((inductionEndEquiv k _ V).symm _)).app (𝟙_ C) = _ at h
-  rw [Equiv.apply_symm_apply] at h
-  change (Z.2.β (𝟙_ C)).hom ≫ (𝟙_ C) ◁ f = (g ▷ 𝟙_ C) ≫ _ at h
-  change g ≫ (ρ_ _).inv ≫ _ ≫ (λ_ V).hom = _
-  rw [rightUnitor_inv_naturality_assoc, ← Category.assoc (g ▷ 𝟙_ C), ← h,
-    halfBraiding_unit]
-  simp
+    endLift k Z f ≫ endCounit k V = f :=
+  CentralEnd.endLift_counit (endPresentation k) Z f
 
 /-- Lifting commutes with precomposition by a morphism of central objects. -/
 theorem endLift_natural {V : C} {Z W : Center C} (g : W ⟶ Z) (f : Z.1 ⟶ V) :
-    endLift k W (g.f ≫ f) = g.f ≫ endLift k Z f := by
-  apply (inductionEndEquiv k _ V).injective
-  rw [inductionEndEquiv_precomp]
-  simp only [endLift, Equiv.apply_symm_apply]
-  ext T
-  change (W.2.β T).hom ≫ T ◁ (g.f ≫ f) = (g.f ▷ T) ≫ (Z.2.β T).hom ≫ T ◁ f
-  rw [g.comm_assoc, whiskerLeft_comp]
+    endLift k W (g.f ≫ f) = g.f ≫ endLift k Z f :=
+  CentralEnd.endLift_natural (endPresentation k) g f
 
 /-- The right adjoint's counit induces a canonical comparison to the end. -/
 def inductionComparison {I : C ⥤ Center C} (adj : Center.forget C ⊣ I) (V : C) :
@@ -97,14 +83,13 @@ def inductionComparison {I : C ⥤ Center C} (adj : Center.forget C ⊣ I) (V : 
 
 theorem inductionComparison_counit {I : C ⥤ Center C} (adj : Center.forget C ⊣ I) (V : C) :
     inductionComparison k adj V ≫ endCounit k V = adj.counit.app V :=
-  endLift_counit k _ _
+  CentralEnd.inductionComparison_counit (endPresentation k) adj V
 
 /-- On every central test object the comparison sends the adjunct of a map to
 its canonical lift into the end. -/
 theorem adjunct_inductionComparison {I : C ⥤ Center C} (adj : Center.forget C ⊣ I)
     {Z : Center C} {V : C} (f : Z.1 ⟶ V) :
-    ((adj.homEquiv Z V) f).f ≫ inductionComparison k adj V = endLift k Z f := by
-  rw [inductionComparison, ← endLift_natural]
-  exact congrArg (endLift k Z) ((adj.homEquiv Z V).symm_apply_apply f)
+    ((adj.homEquiv Z V) f).f ≫ inductionComparison k adj V = endLift k Z f :=
+  CentralEnd.adjunct_inductionComparison (endPresentation k) adj f
 
 end CatLib.FusionCenter

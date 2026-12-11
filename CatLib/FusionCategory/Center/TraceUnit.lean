@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Center.Trace
+public import CatLib.TensorCategory.Center.EndHalfBraiding
 
 /-! # The twist on the induced tensor unit
 
@@ -36,16 +37,6 @@ theorem centerDrinfeld_evaluation (X : Center C) :
   apply (tensorRightHomEquiv _ (X.1ᘁ) ((X.1ᘁ : C)ᘁ) _).injective
   rw [tensorRightHomEquiv_whiskerRight_comp_evaluation]
   simp [centerDrinfeld]
-
-omit [RightRigidCategory C] in
-/-- The half-braiding of a central object with the tensor unit is the
-canonical composite of the two unit constraints. -/
-theorem halfBraiding_unit (X : Center C) :
-    (X.2.β (𝟙_ C)).hom = (ρ_ X.1).hom ≫ (λ_ X.1).inv := by
-  calc
-    _ = (β_ X (𝟙_ (Center C))).hom.f := rfl
-    _ = _ := by
-      rw [braiding_tensorUnit_right, Center.comp_f, Center.rightUnitor_hom_f, Center.leftUnitor_inv_f]
 
 omit [RightRigidCategory C] in
 private theorem halfBraiding_comm_of_iso_unit {X Y : Center C} (f : X.1 ⟶ Y.1)
