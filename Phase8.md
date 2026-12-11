@@ -13,7 +13,7 @@ The goals below distinguish infinitesimal rigidity from finiteness up to equival
 
 ## Verified statements and their scope
 
-Import [CatLib.Rigidity](CatLib/Rigidity.lean) for the entire development. The two Lean readers [Rigidity and finiteness](results/RigidityAndFiniteness.lean) and [Categorification obstructions](results/CategorificationObstructions.lean) display the precise hypotheses. Each linked client imports individual modules and checks axioms. Run `lake build` to compile the library and both readers. Run a client directly with `lake env lean Tests/CategoricalCauchy.lean` or the corresponding file name.
+Import [CatLib.Rigidity](CatLib/Rigidity.lean) for the development. The readers cover [deformations](results/DavydovYetter.lean), [Ocneanu finiteness](results/OcneanuFiniteness.lean), [modular rank-finiteness](results/ModularRankFiniteness.lean), [divisibility](results/RigidityAndFiniteness.lean) and [categorification obstructions](results/CategorificationObstructions.lean). Run `lake build` for the library and readers. Each linked standalone client can be checked separately, for example with `lake env lean Tests/Categorifications.lean`.
 
 ### Rigidity and divisibility
 
@@ -21,7 +21,41 @@ Import [CatLib.Rigidity](CatLib/Rigidity.lean) for the entire development. The t
 - [Categorical Lagrange](Tests/CategoricalLagrange.lean) constructs `S.indexObject : Center C` of underlying dimension `FPdim(C) / FPdim(S)`. This index is an algebraic integer, equal to one exactly for the whole category and at least two for a proper subcategory. The theorem `categoricalLagrange` takes a fully faithful linear tensor functor.
 - [Categorical Cauchy](Tests/CategoricalCauchy.lean) uses `N = FSexp(C)`, defined as the order of the canonical twist in the spherical center. For a spherical complex fusion category and each prime ideal `P` of the integers in `ℚ(ζ_N)`, `categoricalCauchy_cyclotomic` proves `dim(C) ∈ P ↔ N ∈ P`. The proof combines the prime part of the congruence representation with regular indicators. Neither divisibility theorem requires a braiding on the input category.
 
-### Finiteness
+### Phase 8A — Deformation theory and Ocneanu finiteness
+
+**[Fixed based ring](Tests/Categorifications.lean).** For a finite based ring `B` and an algebraically closed field `k` of characteristic zero, `Categorification.finite_categorifications` proves `Finite (Quotient (realizationSetoid B k))`. An object of this quotient is represented by an actual fusion category admitting a based identification `K₀(C) ≃ B`. Its equivalences are linear monoidal equivalences. The marked theorem `finite_based_classes` retains the identification of simples. The family theorem `finite_family` selects representatives from the input family, including when that family is empty.
+
+The main implications are as follows.
+
+```text
+relative central induction → evaluation in each variable → cochain comparison
+central splitting → averaging → H²(F) = 0 and H³(C) = 0 → formal rigidity
+fixed based ring → multiplicity spaces → pentagon variety and vertex gauge group
+H³(C) = 0 → normalized gauge lifts → open fusion orbits → finite categorifications
+positive K₀ maps → finite underlying functors
+H²(F) = 0 → finite tensorator classes
+finite underlying functors + finite tensorator classes → finite tensor functors
+bounded module tables + finite tensor functors → finite module categories
+```
+
+1. **[Cochain comparison](Tests/ConventionalComplex.lean).** For a linear tensor functor `F : C ⥤ D`, a fusion source and a Hom-finite linear monoidal target suffice. For `A,B ∈ Z(F)` with `B` right-dualizable, `DavydovYetter.Multilinear.comparisonIso` compares the relative resolution to multivariable natural families. The comparison evaluates one end factor per argument. [The face identities](Tests/MultilinearFaces.lean) give the two coefficient crossings and the alternating adjacent products. The theorem `d_apply` computes this differential on every cochain. The resulting `cohomologyEquiv` works without characteristic zero. A universe lift accommodates categories with large object types and small Hom spaces.
+2. **[Deformations of functors](Tests/FunctorDeformation.lean) and [associators](Tests/AssociatorDeformation.lean).** The first-order classifications are `TensorDeformation.classEquiv` and `AssociatorDeformation.classEquiv`. The low-degree cochains use the tensorator and associator as coordinates. Differentiating the coherence equations yields cocycles. Changes of basis reducing to the identity act by coboundaries. [Degree two](Tests/SecondVanishing.lean) and [degree three](Tests/ThirdVanishing.lean) admit explicit primitives by averaging the last variable. Successive gauge corrections give formal trivializations.
+3. **[Reconstruction](Tests/AssociatorVariety.lean).** The based multiplication coefficients specify multiplicity spaces. The coordinate ring represents normalized pentagons with forward and inverse matrices, and the gauge algebra represents invertible vertex basis changes. `Categorification.associatorEquivalence` compares the graded realization to the input category. The [tangent calculation](Tests/RecouplingTangent.lean) normalizes the primitive on unit vertices, so its matrix gauge stays in the specified group.
+4. **[Open orbits](Tests/OpenGauge.lean).** A [surjective orbit differential](Tests/RigidOrbits.lean) lifts formal parameters over complete augmented algebras. The orbit ideal lies in every power of the point ideal and is a minimal prime. Chevalley's theorem and rational lifting give a nonempty open in the orbit. Translating it proves openness in the entire normalized pentagon variety. Every fusion point meets this criterion. The [fusion locus](Tests/AssociatorLocus.lean) is open and its finitely many orbits are relatively closed.
+5. **[Tensor functors](Tests/TensorFunctors.lean).** There are finitely many [effective unital maps on Grothendieck rings](Tests/GrothendieckFiniteness.lean). Their restriction matrices determine the underlying linear functors up to isomorphism. The [quadratic tensorator equations](Tests/Tensorators.lean) use the algebraic group of units of `End(F)`. Theorem `finite_tensorFunctors` selects a finite subfamily up to **monoidal** natural isomorphism.
+6. **Further structures.** [Fiber functors](Tests/FiberFunctors.lean) are treated as functors to `ModuleCat k` with finite-dimensional values. Pivotal structures number at most the rank. For [indecomposable semisimple module categories](Tests/ModuleCategories.lean), bounded action tables and comparison of linear endofunctor models give `SemisimpleModuleModel.finite_classes` up to module equivalence.
+
+The fixed-ring construction uses `k : Type`, finite labels in `Type` and `Category.{0} C` with objects in arbitrary `Type u`. The module-category model takes its Hom universe to be the field universe. The tensor-functor theorem allows arbitrary object and Hom universes. The results address fusion categories. The multifusion extension in ENO Theorem 2.30 is a further generalization.
+
+### Phase 8B — Modular rank-finiteness
+
+**[Unconditional cases](Tests/ModularFiniteness.lean).** The equivalence relation on `ModularRankModel n` forgets the numbering of the simple classes and preserves the linear tensor structure, braiding and twist. `ModularRankModel.finite_weaklyIntegral` covers every rank. [The low-rank result](Tests/SmallRankFiniteness.lean) `ModularRankModel.finite_of_rank_le_three` needs no weak-integrality assumption. The library also gives finite families of tensor representatives and ribbon classes under a bound on global FP dimension.
+
+**[Reduction for arbitrary rank](Tests/RankArithmetic.lean).** A uniform twist conductor and categorical Cauchy put the normalized weights `|dᵢ|² / ∑ⱼ |dⱼ|²` in a fixed finitely generated group of units in a cyclotomic number field. Each row is positive with sum one. The Perron character and field norm bound the fusion tables from these arithmetic data. Finitely many tables give finitely many ribbon classes via Phase 8A. Theorems `ModularRankModel.finite_iff_uniform_exponent` and `finite_iff_finite_inverseDimension` give equivalent criteria.
+
+**[The remaining number-theoretic step](Tests/RankSubspaces.lean).** `ModularRankModel.finite_of_subspace` has the explicit premise `rankSubspaceEstimate n`. This is the exponent-one subspace estimate for independent systems of linear forms on unit tuples in the rank field. At each place, replacing a maximal coordinate form by the sum gives the required product inequality by the product formula. From a finite hyperplane cover, a minimal vanishing relation bounds a ratio of two coordinates. Merging the two terms then proves finiteness of proper solutions by induction. The subspace estimate itself is unproved, so this is a conditional result for unrestricted rank.
+
+### Other finiteness results
 
 - [Tensor functors and pointed categorifications](Tests/Finiteness.lean) give a finite list of underlying linear functors for any fixed fusion source and target. When the source is pointed, `finite_tensorFunctors_of_pointed` gives representatives up to monoidal natural isomorphism. A torsion gauge bounds the defects of ordinary comparisons. Likewise, `finite_pointed_categorifications` covers the realizations of `ℤ[G]` by a finite family of graded tensor categories indexed by `H³(G,kˣ)`.
 - [Monoidal comparisons](Tests/MonoidalTransformations.lean) prove linear independence of distinct monoidal natural transformations into a strong monoidal functor. For two fixed linear tensor functors the number of such transformations is bounded by `∑ᵢ dim Hom(F(Sᵢ),G(Sᵢ))`. This also applies to nonpointed categories.
@@ -38,10 +72,9 @@ Import [CatLib.Rigidity](CatLib/Rigidity.lean) for the entire development. The t
 
 ## Remaining dependencies
 
-1. A comparison with the classical complex of multilinear natural transformations would connect the relative resolution to the usual deformation equations. The passage from tangent-space vanishing to finiteness of gauge orbits for general associators and tensorators has yet to be formalized.
-2. For general modular rank-finiteness one still needs control of the number-field unit equations outside the weakly integral case and finiteness of tensor realizations of arbitrary fusion tables. The fixed-category finiteness of braidings and twists supplies the last step once tensor models are finite.
-3. The Schur obstruction for an arbitrary unbraided unitary fusion category still requires a categorical positivity argument for higher-dimensional representation coefficients.
-4. The common-ring reduction predicate uses a linear tensor equivalence in characteristic zero and a rigid special fiber. A construction of recoupling presentations from arbitrary fusion categories, comparison with lifting along a prescribed p-adic embedding and sufficiency of the simple-dimension test for all group-theoretical categories remain to be proved.
+1. The unrestricted modular rank theorem still requires the number-field subspace estimate described above, or an independent uniform denominator bound.
+2. The Schur obstruction for an arbitrary unbraided unitary fusion category still requires a categorical positivity argument for higher-dimensional representation coefficients.
+3. The common-ring reduction predicate uses a linear tensor equivalence in characteristic zero and a rigid special fiber. Connecting the new recoupling presentations to an integral form, comparison with lifting along a prescribed p-adic embedding and sufficiency of the simple-dimension test for all group-theoretical categories remain to be proved.
 
 ## References
 
@@ -49,6 +82,7 @@ Import [CatLib.Rigidity](CatLib/Rigidity.lean) for the entire development. The t
 - Gainutdinov, Haferkamp and Schweigert, [Davydov–Yetter cohomology, comonads and Ocneanu rigidity](https://arxiv.org/abs/1910.06094), §3.
 - Faitg, Gainutdinov and Schweigert, [Davydov–Yetter cohomology and relative homological algebra](https://arxiv.org/abs/2202.12287), §§2 and 4.
 - Bruillard, Ng, Rowell and Wang, [Rank-finiteness for modular categories](https://arxiv.org/abs/1310.7050), §3.
+- Evertse, [The Subspace Theorem](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-subspace.pdf), for the number-theoretic input.
 - Liu, Palcoux and Wu, [Fusion bialgebras and Fourier analysis](https://arxiv.org/abs/1910.12059), §§2 and 8.
 - Etingof, Nikshych and Ostrik, [On a necessary condition for unitary categorification of fusion rings](https://arxiv.org/abs/2102.13239), Theorem 4.1.
 - Etingof and Gelaki, [Reductions of tensor categories modulo primes](https://arxiv.org/abs/1102.2517), §§2–3.

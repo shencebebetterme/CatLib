@@ -17,7 +17,8 @@ The [Lean index](results.lean) groups the readers below. To find the assumptions
 | Centers and modularity | [Central induction](results/CenterInduction.lean) · [Modular categories](results/ModularCategories.lean) · [Modular data](results/ModularData.lean) · [Indicators and congruence](results/IndicatorsAndCongruence.lean) · [Sphericalization](results/Sphericalization.lean) |
 | Algebras and modules | [Algebra objects and modules](results/AlgebraObjectsAndModules.lean) · [Anyon condensation](results/AnyonCondensation.lean) · [Categorical Morita theory](results/CategoricalMoritaTheory.lean) |
 | Categorical symmetry and Witt theory | [Group actions, reconstruction and gauging](results/CategoricalSymmetry.lean) · [Fusion extensions and obstructions](results/FusionExtensions.lean) · [Witt classes, condensation and central charge](results/Witt.lean) · [Super-Witt group](results/SuperWitt.lean) · [Phase 6 dependencies](Phase6.md) · [Phase 7 dependencies](Phase7.md) |
-| Rigidity, finiteness and obstructions | [Davydov–Yetter cohomology, divisibility and finiteness](results/RigidityAndFiniteness.lean) · [Schur tests and good reduction](results/CategorificationObstructions.lean) · [Phase 8 dependencies and scope](Phase8.md) |
+| Deformations and finiteness | [Davydov–Yetter cochains and rigidity](results/DavydovYetter.lean) · [Ocneanu finiteness](results/OcneanuFiniteness.lean) · [Modular rank-finiteness](results/ModularRankFiniteness.lean) |
+| Divisibility and obstructions | [Davydov–Yetter cohomology, divisibility and finiteness](results/RigidityAndFiniteness.lean) · [Schur tests and good reduction](results/CategorificationObstructions.lean) · [Phase 8 dependencies and scope](Phase8.md) |
 | Models and classification | [Fusion spaces and recoupling](results/FusionSpaces.lean) · [Concrete fusion categories](results/ConcreteFusionCategories.lean) · [Tambara–Yamagami](results/TambaraYamagami.lean) · [SU(2)ₖ](results/SlTwo.lean) · [Pointed and group-theoretical categories](results/PointedAndGroupTheoretical.lean) · [Low-rank fusion rings](results/LowRankFusionRings.lean) |
 | Representations and surfaces | [Hopf algebras and quantum groups](results/HopfAndQuantumGroups.lean) · [Lie theory and representations](results/LieAndRepresentationTheory.lean) · [Conformal blocks and modular functors](results/ConformalBlocksAndModularFunctors.lean) |
 
@@ -38,7 +39,7 @@ The book indexes import chapters in printed order. Open a chapter at its numbere
 [`CatLib.TensorCategory`](CatLib/TensorCategory.lean), [`CatLib.FusionCategory`](CatLib/FusionCategory.lean),
 [`CatLib.FusionRing`](CatLib/FusionRing.lean), or [`CatLib.Modular`](CatLib/Modular.lean).
 [`CatLib.Models`](CatLib/Models.lean) collects constructions and catalogs independently of
-[`CatLib.Classification`](CatLib/Classification.lean). Individual modules give narrower imports. The [arbitrary-rank fusion category guide](docs/fusion-category-foundations.md) follows the results of Dong–Palcoux–Plessis and records the hypotheses of the modular and conductor estimates.
+[`CatLib.Classification`](CatLib/Classification.lean). Individual modules give narrower imports. See the [arithmetic of dimensions](results/ArithmeticOfDimensions.lean) and [modular rank-finiteness](results/ModularRankFiniteness.lean) readers for the hypotheses of the dimension and conductor estimates.
 
 | Working with | Start here |
 | --- | --- |

@@ -20,9 +20,9 @@ variable {I M R S : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M
 
 omit [Fintype I] in
 theorem map_vertex (a b c : I) :
-    GeneralLinearGroup.map f (N.vertex R a b c u) =
-      N.vertex S a b c (mapGauge f u) := by
-  unfold vertex
+    GeneralLinearGroup.map f (N.vertexAction R a b c u) =
+      N.vertexAction S a b c (mapGauge f u) := by
+  unfold vertexAction
   split
   · apply Units.ext
     ext i j

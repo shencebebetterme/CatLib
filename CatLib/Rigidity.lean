@@ -1,6 +1,14 @@
 module
 
-public import CatLib.FusionCategory.Rigidity.Ocneanu
+public import CatLib.FusionCategory.Rigidity.ConventionalComplex
+public import CatLib.FusionCategory.Finiteness.Categorifications
+public import CatLib.FusionCategory.Finiteness.OpenGauge
+public import CatLib.FusionCategory.Finiteness.GrothendieckMaps
+public import CatLib.FusionCategory.Finiteness.Pivotal
+public import CatLib.FusionCategory.Finiteness.FiberFunctors
+public import CatLib.FusionCategory.Finiteness.ModuleCategories
+public import CatLib.FusionCategory.Finiteness.RankSubspaces
+public import CatLib.FusionCategory.Finiteness.SmallRank
 public import CatLib.FusionCategory.Dimension.Lagrange
 public import CatLib.FusionCategory.Dimension.Cauchy
 public import CatLib.FusionCategory.Finiteness.PointedRank
@@ -16,7 +24,7 @@ public import CatLib.Models.TambaraYamagami.GoodReduction
 
 /-! # Rigidity, finiteness and categorification obstructions
 
-Relative central cohomology, categorical divisibility, finiteness theorems,
+Cochain comparison, deformation theory, open gauge orbits, finiteness and divisibility,
 fusion bialgebras, Schur tests and reduction of tensor categories. See
 `Phase8.md` for the hypotheses and the dependency graph.
 -/

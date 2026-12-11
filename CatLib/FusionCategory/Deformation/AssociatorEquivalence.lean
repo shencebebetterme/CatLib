@@ -55,12 +55,12 @@ set_option backward.isDefEq.respectTransparency false
 `i` to `∑ j, Uᵢⱼ • pure j` in the same graded piece. -/
 def tensorator (X Y : GradedVec k I) : N.tensor X Y ⟶ N.tensor X Y :=
   hom fun c => N.desc X Y c fun a b i =>
-    ∑ j, (N.vertex k a b c u).val i j • N.pure X Y a b c j
+    ∑ j, (N.vertexAction k a b c u).val i j • N.pure X Y a b c j
 
 omit [Fintype I] in
 theorem inactive (a b c : I) (i j : M) (h : ¬ N.allows a b c i) :
-    (N.vertex k a b c u).val i j = if i = j then 1 else 0 := by
-  unfold vertex
+    (N.vertexAction k a b c u).val i j = if i = j then 1 else 0 := by
+  unfold vertexAction
   split
   · change extend (fun i => N.allows a b c i) _ i j = _
     simp [extend,h]
@@ -69,7 +69,7 @@ theorem inactive (a b c : I) (i j : M) (h : ¬ N.allows a b c i) :
 theorem tensorator_pure (X Y : GradedVec k I) (a b c : I) (i : M)
     (x : Fiber X a) (y : Fiber Y b) :
     component (tensorator u X Y) c (N.pure X Y a b c i x y) =
-      contract (N.vertex k a b c u).val (fun j => N.pure X Y a b c j x y) i := by
+      contract (N.vertexAction k a b c u).val (fun j => N.pure X Y a b c j x y) i := by
   by_cases h : N.allows a b c i
   · simp [tensorator,h,contract,LinearMap.sum_apply]
   · have hrow (j : M) := inactive u a b c i j h

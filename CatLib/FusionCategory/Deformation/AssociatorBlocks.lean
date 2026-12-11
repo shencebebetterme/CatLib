@@ -201,16 +201,16 @@ variable (u : N.VertexGauge R)
 omit [Fintype I] in
 theorem leftGauge_comm (a b c d x : I) :
     Commute (N.leftGauge R a b c d x u).val (N.leftMask R a b c d x) := by
-  show ((N.vertex R a b x u).val ⊗ₖ (N.vertex R x c d u).val) * _ =
-    _ * ((N.vertex R a b x u).val ⊗ₖ (N.vertex R x c d u).val)
+  show ((N.vertexAction R a b x u).val ⊗ₖ (N.vertexAction R x c d u).val) * _ =
+    _ * ((N.vertexAction R a b x u).val ⊗ₖ (N.vertexAction R x c d u).val)
   rw [leftMask,← mul_kronecker_mul,← mul_kronecker_mul,
     (vertex_comm u a b x).eq,(vertex_comm u x c d).eq]
 
 omit [Fintype I] in
 theorem rightGauge_comm (a b c d y : I) :
     Commute (N.rightGauge R a b c d y u).val (N.rightMask R a b c d y) := by
-  show ((N.vertex R b c y u).val ⊗ₖ (N.vertex R a y d u).val) * _ =
-    _ * ((N.vertex R b c y u).val ⊗ₖ (N.vertex R a y d u).val)
+  show ((N.vertexAction R b c y u).val ⊗ₖ (N.vertexAction R a y d u).val) * _ =
+    _ * ((N.vertexAction R b c y u).val ⊗ₖ (N.vertexAction R a y d u).val)
   rw [rightMask,← mul_kronecker_mul,← mul_kronecker_mul,
     (vertex_comm u b c y).eq,(vertex_comm u a y d).eq]
 

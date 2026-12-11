@@ -34,6 +34,9 @@ public import results.SuperWitt
 
 -- Rigidity, finiteness and categorification obstructions
 public import results.RigidityAndFiniteness
+public import results.DavydovYetter
+public import results.OcneanuFiniteness
+public import results.ModularRankFiniteness
 public import results.CategorificationObstructions
 
 -- Models and classification

@@ -67,18 +67,18 @@ theorem tangentGauge_reduces :
   rw [tangentGauge, Slots.fst_basis, Matrix.one_apply]
 
 theorem fst_vertex (a b c : I) (i j : M) :
-    ((N.vertex (DualNumber k) a b c (A.tangentGauge u)).val i j).fst =
+    ((N.vertexAction (DualNumber k) a b c (A.tangentGauge u)).val i j).fst =
       if i = j then 1 else 0 := by
   have he := map_vertex (residueDual k).toRingHom (A.tangentGauge u) a b c
   rw [A.tangentGauge_reduces, map_one] at he
   exact (congrArg (fun g => (Units.val g : Matrix M M k) i j) he).trans Matrix.one_apply
 
 theorem snd_vertex (hu : A.Normalized u) (a b c : I) (i j : M) :
-    ((N.vertex (DualNumber k) a b c (A.tangentGauge u)).val i j).snd =
+    ((N.vertexAction (DualNumber k) a b c (A.tangentGauge u)).val i j).snd =
       A.vertexEntry u a b c i j := by
   by_cases h : a ≠ N.unit ∧ b ≠ N.unit
   · let t : N.GaugeVertex := ⟨(a,b,c),h⟩
-    unfold vertex
+    unfold vertexAction
     rw [dite_eq_left h]
     change (Slots.extend (fun s => N.allows a b c s) (A.tangentGauge u t).val i j).snd = _
     by_cases hi : N.allows a b c i
@@ -90,7 +90,7 @@ theorem snd_vertex (hu : A.Normalized u) (a b c : I) (i j : M) :
       split <;> rfl
   · have hz : a = N.unit ∨ b = N.unit := by tauto
     rw [hu a b c i j hz]
-    unfold vertex
+    unfold vertexAction
     rw [dite_eq_right h]
     change ((1 : Matrix M M (DualNumber k)) i j).snd = 0
     by_cases hij : i = j <;> simp [Matrix.one_apply, hij]
@@ -106,8 +106,8 @@ theorem snd_left_mul (hu : A.Normalized u) (a b c d x y : I) (i j l m : M) :
         inl (A.F a b c d (x,p) (y,l,m)) := rfl
   have le (p : M × M) :
       (N.leftGauge (DualNumber k) a b c d x (A.tangentGauge u)).val (i,j) p =
-      (N.vertex _ a b x (A.tangentGauge u)).val i p.1 *
-        (N.vertex _ x c d (A.tangentGauge u)).val j p.2 := rfl
+      (N.vertexAction _ a b x (A.tangentGauge u)).val i p.1 *
+        (N.vertexAction _ x c d (A.tangentGauge u)).val j p.2 := rfl
   simp only [Matrix.mul_apply, snd_sum, Fintype.sum_prod_type, le, ev, Recoupling.snd_mul,
     fst_inl, snd_inl, mul_zero, add_zero, A.fst_vertex u, A.snd_vertex u hu,
     add_mul, Finset.sum_add_distrib]
@@ -123,8 +123,8 @@ theorem snd_mul_right (hu : A.Normalized u) (D : N.Recoupling (DualNumber k))
        (∑ r, A.F a b c d (x,i,j) (y,l,r) * A.vertexEntry u a y d r m)) := by
   have re (p : M × M) :
       (N.rightGauge (DualNumber k) a b c d y (A.tangentGauge u)).val p (l,m) =
-      (N.vertex _ b c y (A.tangentGauge u)).val p.1 l *
-        (N.vertex _ a y d (A.tangentGauge u)).val p.2 m := rfl
+      (N.vertexAction _ b c y (A.tangentGauge u)).val p.1 l *
+        (N.vertexAction _ a y d (A.tangentGauge u)).val p.2 m := rfl
   simp only [Matrix.mul_apply, snd_sum, Fintype.sum_prod_type, re, forward, Matrix.of_apply,
     Recoupling.snd_mul, fst_mul, A.fst_F D hD, A.fst_vertex u, A.snd_vertex u hu,
     mul_add, Finset.sum_add_distrib]

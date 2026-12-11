@@ -90,7 +90,7 @@ def mask (a b c : I) : Matrix M M R :=
   diagonal fun i => if N.allows a b c i then 1 else 0
 
 /-- On a vertex with a unit input the normalized gauge acts trivially. -/
-def vertex (a b c : I) : N.VertexGauge R →* (Matrix M M R)ˣ :=
+def vertexAction (a b c : I) : N.VertexGauge R →* (Matrix M M R)ˣ :=
   if h : a ≠ N.unit ∧ b ≠ N.unit then
     (Units.map (Slots.extendHom (R := R) (fun i => N.allows a b c i))).comp
       (Pi.evalMonoidHom (fun t : N.GaugeVertex => (Matrix (N.VertexSlots t) (N.VertexSlots t) R)ˣ)
@@ -99,15 +99,15 @@ def vertex (a b c : I) : N.VertexGauge R →* (Matrix M M R)ˣ :=
 
 variable {N R} (u : N.VertexGauge R)
 
-@[simp] theorem vertex_left (a b : I) : N.vertex R N.unit a b u = 1 := by
-  simp [vertex]
+@[simp] theorem vertex_left (a b : I) : N.vertexAction R N.unit a b u = 1 := by
+  simp [vertexAction]
 
-@[simp] theorem vertex_right (a b : I) : N.vertex R a N.unit b u = 1 := by
-  simp [vertex]
+@[simp] theorem vertex_right (a b : I) : N.vertexAction R a N.unit b u = 1 := by
+  simp [vertexAction]
 
 theorem vertex_comm (a b c : I) :
-    Commute (N.vertex R a b c u).val (N.mask R a b c) := by
-  unfold vertex
+    Commute (N.vertexAction R a b c u).val (N.mask R a b c) := by
+  unfold vertexAction
   split
   · exact Slots.extend_comm _ _
   · exact Commute.one_left _
@@ -116,7 +116,7 @@ variable (N R)
 
 /-- Basis change on the tree `((a b)ₓ c)ᵈ`. -/
 def leftGauge (a b c d x : I) : N.VertexGauge R →* (SlotPair M R)ˣ where
-  toFun g := GeneralLinearGroup.kronecker (N.vertex R a b x g) (N.vertex R x c d g)
+  toFun g := GeneralLinearGroup.kronecker (N.vertexAction R a b x g) (N.vertexAction R x c d g)
   map_one' := by
     apply Units.ext
     simp [GeneralLinearGroup.kronecker]
@@ -126,7 +126,7 @@ def leftGauge (a b c d x : I) : N.VertexGauge R →* (SlotPair M R)ˣ where
 
 /-- Basis change on the tree `(a (b c)ᵧ)ᵈ`. -/
 def rightGauge (a b c d y : I) : N.VertexGauge R →* (SlotPair M R)ˣ where
-  toFun g := GeneralLinearGroup.kronecker (N.vertex R b c y g) (N.vertex R a y d g)
+  toFun g := GeneralLinearGroup.kronecker (N.vertexAction R b c y g) (N.vertexAction R a y d g)
   map_one' := by
     apply Units.ext
     simp [GeneralLinearGroup.kronecker]
@@ -208,8 +208,8 @@ def gaugeBackward (u : N.VertexGauge R) (G : Blocks I M R) : Blocks I M R :=
     (N.leftGauge R a b c d x u) (G a b c d x y)
 
 theorem BlockPentagon.gauge (p : BlockPentagon F) : BlockPentagon (gaugeForward u F) :=
-  p.transport (fun a b c => (N.vertex R a b c u).val)
-    (fun a b c => (N.vertex R a b c u).isUnit)
+  p.transport (fun a b c => (N.vertexAction R a b c u).val)
+    (fun a b c => (N.vertexAction R a b c u).isUnit)
     fun a b c d x y => changeBasis_intertwines (N.leftGauge R a b c d x u)
       (N.rightGauge R a b c d y u) _
 

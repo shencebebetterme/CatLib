@@ -1,0 +1,72 @@
+module
+
+public import CatLib.FusionCategory.Finiteness.Categorifications
+public import CatLib.FusionCategory.Finiteness.OpenGauge
+public import CatLib.FusionCategory.Finiteness.GrothendieckMaps
+public import CatLib.FusionCategory.Finiteness.Pivotal
+public import CatLib.FusionCategory.Finiteness.FiberFunctors
+public import CatLib.FusionCategory.Finiteness.ModuleCategories
+
+/-! # Ocneanu finiteness of tensor categories, functors and module categories -/
+
+open CatLib CatLib.FusionMultiplicity CatLib.FusionMultiplicity.Rules
+
+-- A marking K₀(C) ≃ B fixes the simple labels. Reconstruction uses the
+-- full multiplicity spaces, so its vertex groups need not be one-dimensional.
+#check Categorification
+#check PositiveBasis.recouplingRules
+#check Categorification.coeff_eq_multiplicity
+#check Categorification.associator
+#check Categorification.associatorFusion
+#check Categorification.associatorEquivalence
+#check Categorification.basedEquivalent_of_mem_orbit
+
+-- Solutions of the matrix pentagon are represented by an affine algebra.
+-- A product of general linear groups acts by changes of vertex bases.
+#check associatorVariety
+#check associatorVarietyEquiv
+#check associatorAlgebraEquiv
+#check VertexGauge
+#check gaugeAlgebraEquiv
+#check vertexGaugeAction
+#check Recoupling.specialize_comp_orbitMap
+#check VertexGauge.equivalence_monoidal
+
+-- Infinitesimal gauges are coboundaries. A rigid orbit is open in the
+-- ambient variety, and only finitely many fusion orbits occur.
+#check Recoupling.tangentCochain_closed
+#check Recoupling.tangentGauge_smul
+#check Recoupling.infinitesimallyRigid_of_rigid
+#check Recoupling.formal_rigidity
+#check Affine.TangentSurjective.formal_lift
+#check Affine.OrbitChart.isOpen_orbit
+#check fusionLocus
+#check isOpen_fusion_orbit_ambient
+#check isOpen_fusionLocus
+#check finite_fusion_orbits
+
+-- The first quotient respects the chosen marking. The second forgets it.
+#check Categorification.finite_family
+#check Categorification.finite_based_classes
+#check Categorification.realizationSetoid
+#check Categorification.finite_categorifications
+
+-- A positive map on K₀ fixes the underlying functor up to ordinary
+-- isomorphism. Counting tensorators then gives monoidal isomorphism classes.
+#check GrothendieckRing.finite_preservesEffective
+#check GrothendieckRing.finite_fusionMaps
+#check GrothendieckRing.fusionMap_eq_iff
+#check DavydovYetter.finite_tensorator_classes
+#check finite_tensorFunctors_of_finite_underlying
+#check finite_tensorFunctors
+#check finite_fiberFunctors
+#check finite_pivotalStructures
+#check card_pivotalStructures_le
+
+-- A bounded action table and a tensor functor into linear endofunctors
+-- determine the module category up to module equivalence.
+#check Categorification.exists_bounded_module_table
+#check LinearAction.modelIso
+#check LinearAction.moduleEquivalenceOfModelIso
+#check SemisimpleModuleModel.finite_family
+#check SemisimpleModuleModel.finite_classes
