@@ -16,6 +16,8 @@ public import CatLib.TensorCategory.Module.DoubleDualExact
 public import CatLib.TensorCategory.Module.PostcompositionExact
 public import CatLib.TensorCategory.Module.MoritaTwoEquivalence
 public import CatLib.TensorCategory.Module.MoritaCompositionWitness
+public import CatLib.Models.FiniteGroupRepresentations.ModuleClassification
+public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 public import CatLib.FusionCategory.Sphericalization.CanonicalCover
 public import CatLib.FusionCategory.Dimension.MoritaConsequences
@@ -157,12 +159,18 @@ open CategoryTheory MonoidalCategory
 
 -- Example 7.4.7 · p. 136. A tensor functor F : C → D makes D a C-module by X ⊙ Y = F(X) ⊗ Y.
 
--- Example 7.4.9 · p. 136. Restricting a G-representation to a subgroup L, then tensoring it with a
--- projective L-representation, preserves its multiplier ψ. This gives a Rep(G)-action on Repψ(L).
+-- Example 7.4.9 · p. 136. Restriction and tensor product act on projective representations.
+-- The multiplier convention is ρ(g)ρ(h) = ψ(g,h)ρ(gh). For normalized ψ the same category
+-- is the finite-dimensional module category of the twisted group algebra.
+#check ProjectiveRep
+#check ProjectiveRep.ρ_mul_apply
+#check ProjectiveRep.subgroupAction
+#check ProjectiveRep.algebraEquivalence
+#check ProjectiveRep.linearModuleCategory
 
--- Example 7.4.10 · p. 137. Actions of Vec_G are coherent actions of G by autoequivalences.
--- Transitive simple-object orbits give the subgroup and stabilizer cocycle in the semisimple
--- indecomposable case.
+-- Example 7.4.10 · p. 137. The stabilizer of a simple object determines the subgroup.
+-- For finite G the graded result also allows an associator twist. Take ω = 1 for Vec_G.
+#check TwistedGradedVec.exists_twistedSubgroupModuleEquivalence
 
 -- Remark 7.4.12 · p. 137. The subgroup and cocycle parametrizations for indecomposable semisimple
 -- module categories over Vec_G and Rep(G) agree in the examples above.
@@ -615,13 +623,26 @@ end
 
 -- Example 7.12.19 · p. 158. The dual of Vec_G relative to Vec is Rep(G).
 
--- Corollary 7.12.20 · p. 158. Statement only. Every indecomposable exact Rep(G)-module category for
--- finite G arises from projective representations of a subgroup with fixed multiplier.
+-- Corollary 7.12.20 · p. 158. Every nonzero indecomposable exact Rep(G)-module category
+-- for finite G over an algebraically closed field is equivalent to Repψ(H). The Morita
+-- argument uses modules over Fun(G,k). Translation grades the endomorphisms of a simple
+-- module's carrier. The support is H, and a homogeneous basis gives the multiplier ψ.
+-- The nonzero condition is explicit since CatLib's indecomposability test allows zero.
+#check FiniteGroupRepresentations.finiteTensorCategory
+#check FiniteGroupRepresentations.exists_projective_separator
+#check FiniteGroupRepresentations.ModuleFrame.frame_spans
+#check FiniteGroupRepresentations.ModuleFrame.degree_independent
+#check FiniteGroupRepresentations.ModuleFrame.degree_spans
+#check FiniteGroupRepresentations.ModuleFrame.exists_basis
+#check FiniteGroupRepresentations.ModuleFrame.col_covariance
+#check ProjectiveRep.homModuleEquivalence
+#check FiniteGroupRepresentations.exists_projectiveRep_equivalence
 
 -- Definition 7.12.21 · p. 159. Definition in prose. A cocycle is nondegenerate when its twisted
 -- group algebra is simple. A finite group admitting one is of central type.
 
 -- Theorem 7.12.23 · p. 160. Statement only. Every finite group of central type is solvable.
+-- EGNO cites Howlett and Isaacs. Their method uses the classification of finite simple groups.
 
 -- Corollary 7.12.24 · p. 160. Statement only. Gauge classes of twists of kG correspond to conjugacy
 -- classes of subgroups with nondegenerate cocycle class.
