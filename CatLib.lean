@@ -155,6 +155,15 @@ public import CatLib.HopfAlgebra.Quantum.UniversalRMatrix
 public import CatLib.HopfAlgebra.QuantumDouble.UniversalRUniqueness
 public import CatLib.HopfAlgebra.QuantumDouble.UniversalRFactorizable
 public import CatLib.HopfAlgebra.ModuleRep.TwistBraided
+public import CatLib.FusionCategory.Pointed.BraidedQuadratic
+public import CatLib.FusionCategory.Pointed.BraidedReconstruction
+public import CatLib.CategoryTheory.Monoidal.SkeletalBraidedFunctor
+public import CatLib.Models.GradedVec.Twist.BraidedClassification
+public import CatLib.GroupTheory.SymmetricMultiplier
+public import CatLib.TensorCategory.Module.DualCenterBraiding
+public import CatLib.TensorCategory.Module.BraidedInductionGeneral
+public import CatLib.TensorCategory.Module.BraidedInductionExact
+public import CatLib.HopfAlgebra.Quantum.RAntipode
 
 -- Lie groups, Lie algebras and root systems
 public import CatLib.LieTheory.AffineCurrents

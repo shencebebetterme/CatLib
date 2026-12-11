@@ -44,6 +44,15 @@ public import CatLib.HopfAlgebra.Quantum.UniversalRMatrix
 public import CatLib.HopfAlgebra.QuantumDouble.UniversalRUniqueness
 public import CatLib.HopfAlgebra.QuantumDouble.UniversalRFactorizable
 public import CatLib.HopfAlgebra.ModuleRep.TwistBraided
+public import CatLib.FusionCategory.Pointed.BraidedQuadratic
+public import CatLib.FusionCategory.Pointed.BraidedReconstruction
+public import CatLib.CategoryTheory.Monoidal.SkeletalBraidedFunctor
+public import CatLib.Models.GradedVec.Twist.BraidedClassification
+public import CatLib.GroupTheory.SymmetricMultiplier
+public import CatLib.TensorCategory.Module.DualCenterBraiding
+public import CatLib.TensorCategory.Module.BraidedInductionGeneral
+public import CatLib.TensorCategory.Module.BraidedInductionExact
+public import CatLib.HopfAlgebra.Quantum.RAntipode
 
 namespace books.Etingof_Tensor_Categories
 
@@ -208,18 +217,42 @@ open CategoryTheory MonoidalCategory
 #check PreMetricForm
 #check PreMetricForm.IsMetric
 
--- Lemma 8.4.2 · p. 204. Statement only. In a pointed braided fusion category, the scalar of the
--- self-braiding of the invertible object of class g defines a quadratic function.
+-- Lemma 8.4.2 · p. 204. The scalar by which a homogeneous line crosses itself depends only
+-- on its isomorphism class. Its polarization is the double braiding and it is invariant under
+-- inversion. These identities give the quadratic form on the group of invertible classes.
+#check PointedBraiding.self_spec_of_iso
+#check PointedBraiding.self_mul
+#check PointedBraiding.monodromy_mul
+#check PointedBraiding.self_inv
+#check PointedBraiding.fusionForm
 
--- Definition 8.4.7 · p. 205. Definition in prose. Abelian degree-three cohomology is pairs
--- (associator,braiding) satisfying the cocycle and hexagon identities modulo abelian coboundaries.
+-- Definition 8.4.7 · p. 205. Quotient the group of associator–braiding pairs satisfying the
+-- pentagon and the two hexagons by the image of the boundary. With the associator boundary
+-- printed in (8.12) and the hexagons (8.11), the braiding boundary is j(y,x)/j(x,y).
+-- The printed reciprocal fails the right hexagon, already over ℂ for G = ℤ/3.
+#check AbelianThreeCocycle.Laws
+#check AbelianThreeCocycle.boundary
+#check AbelianThreeCocycle.Cohomology
 
--- Theorem 8.4.9 · p. 205. Statement only. Evaluating a braided cocycle on the diagonal induces an
--- isomorphism from abelian H³(G,kˣ) to the group of quadratic forms.
+-- Theorem 8.4.9 · p. 205. Evaluation of the braiding on the diagonal induces an isomorphism
+-- from abelian third cohomology to quadratic forms. The proof treats cyclic groups first
+-- and uses the decomposition of finite abelian groups. It allows arbitrary coefficient groups A
+-- with commutative multiplication, including kˣ in the book's setting.
+#check AbelianThreeCocycle.trace_mk
+#check AbelianThreeCocycle.trace_surjective
+#check AbelianThreeCocycle.trace_injective
+#check AbelianThreeCocycle.traceEquiv
 
--- Theorem 8.4.12 · p. 206. Statement only. Up to isomorphism of braided functors, pointed braided
--- fusion categories in characteristic zero are equivalent to pre-metric groups with orthogonal
--- homomorphisms.
+-- Theorem 8.4.12 · p. 206. Partial proof. Every pointed braided fusion category has a braided
+-- graded model. Every pre-metric group occurs, and isometry characterizes braided equivalence
+-- of models. On the groupoids of lines, arbitrary form-preserving homomorphisms lift uniquely
+-- up to monoidal isomorphism. The full morphism assertion also concerns noninvertible functors
+-- between the additive categories.
+#check PointedFusionCategory.exists_braidedGradedEquivalence
+#check AbelianThreeCocycle.exists_braided_realization
+#check AbelianThreeCocycle.braided_equivalent_iff_isometry
+#check AbelianThreeCocycle.braidedFunctor_iff
+#check AbelianThreeCocycle.braidedFunctor_unique
 
 /-! ### §8.5. The center as a braided category -/
 
@@ -227,12 +260,11 @@ open CategoryTheory MonoidalCategory
 -- central object. The center in Mathlib uses the outward-facing half-braiding.
 #check Center.braidedCategoryCenter
 
--- Proposition 8.5.3 · p. 207. For an indecomposable exact module M of finite tensor C, Z(C*_M) is
--- braided equivalent to Z(C) with reversed braiding. Partial proof. CatLib uses the monoidal
--- opposite in the Morita dual. Undo that convention and prove the reversed braiding comparison for
--- general exact modules.
-#check DualModuleCategory.centerEquivalence
-#check MoritaDualEquivalence.braidedCenterEquivalence
+-- Proposition 8.5.3 · p. 207. The center of the dual is braided equivalent to the center
+-- with reversed braiding. The comparison tracks the monoidal opposite in the endofunctor
+-- product. A nonzero module over a finite tensor category is faithful, as required for transport.
+#check DualModuleCategory.faithful_of_nonzero
+#check DualModuleCategory.braidedCenterOfNonzero
 
 -- Example 8.5.4 · p. 207. A central G-graded space is a G-equivariant vector bundle on G for
 -- conjugation. Simple finite-group examples are labeled by conjugacy classes and irreducibles of
@@ -264,8 +296,17 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §8.7. Module categories over braided tensor categories -/
 
--- Proposition 8.7.1 · p. 210. Statement only. Given a module category M, the two ways of moving X
--- past the action yield tensor functors C → C*_M and Cᵒᵖ → C*_M.
+-- Proposition 8.7.1 · p. 210. Positive and negative induction are strong monoidal.
+-- Their module constraints in (8.20) use the crossing and the inverse of the opposite crossing.
+-- The negative source has its tensor factors reversed. On an exact nonzero module over a
+-- finite tensor category the resulting functors to the dual are also linear, exact and faithful.
+#check ModuleFunctor.braidedInduction
+#check ModuleFunctor.reverseBraidedInduction
+#check ModuleFunctor.translationFunctorIso
+#check DualModuleCategory.positiveInduction_constraint
+#check DualModuleCategory.negativeInduction_constraint
+#check DualModuleCategory.positive_isTensorFunctor
+#check DualModuleCategory.negative_isTensorFunctor
 
 -- Remark 8.7.2 · p. 210. A left module category over a braided tensor category has a compatible
 -- right action.
@@ -316,9 +357,14 @@ open CategoryTheory MonoidalCategory
 -- braids, then evaluates.
 #check drinfeldIso_hom
 
--- Proposition 8.9.5 · p. 215. Statement only. For R = ∑ aᵢ ⊗ bᵢ, u = ∑ S(bᵢ)aᵢ implements S² by
--- conjugation; u⁻¹ = ∑ bᵢ S²(aᵢ), Δ(u) = (u⊗u)(R₂₁R)⁻¹ and uS(u) is central. The grouplike u⁻¹S(u)
--- implements S⁴ by inverse conjugation.
+-- Proposition 8.9.5 · p. 215. Partial proof. Contracting the hexagons with the antipode
+-- and inverse antipode gives both formulas for R⁻¹ in (i), for arbitrary H. The remaining
+-- clauses identify the Drinfeld morphism with the action of u and compute u⁻¹, S², Δu,
+-- the central element uS(u) and the grouplike u⁻¹S(u) implementing S⁴.
+#check QuasitriangularStructure.counitFirst_R
+#check QuasitriangularStructure.counitLast_R
+#check QuasitriangularStructure.antipode_first_R
+#check QuasitriangularStructure.inverse_last_R
 
 -- Corollary 8.9.7 · p. 215. Statement only. For a finite-dimensional Hopf algebra, S⁴ acts by
 -- conjugation with the distinguished grouplike and the two winding actions of the distinguished

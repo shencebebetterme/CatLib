@@ -1757,216 +1757,244 @@ Chapter07.lean	1349	FiniteRightComodule.Hochschild.cohomologyEquiv	CatLib.Finite
 Chapter07.lean	1360	InternalHochschild.tensorFunctorEquiv	CatLib.InternalHochschild.tensorFunctorEquiv	Classical.choice, Quot.sound, propext
 Chapter07.lean	1361	InternalHochschild.differential_eq	CatLib.InternalHochschild.differential_eq	Classical.choice, Quot.sound, propext
 Chapter07.lean	1362	InternalHochschild.coefficient_mul_eval	CatLib.InternalHochschild.coefficient_mul_eval	Classical.choice, Quot.sound, propext
-Chapter08.lean	63	BraidedCategory.braiding	CategoryTheory.BraidedCategory.braiding	none
-Chapter08.lean	64	BraidedCategory.hexagon_forward	CategoryTheory.BraidedCategory.hexagon_forward	none
-Chapter08.lean	65	BraidedCategory.hexagon_reverse	CategoryTheory.BraidedCategory.hexagon_reverse	none
-Chapter08.lean	68	BraidedCategory	CategoryTheory.BraidedCategory	none
-Chapter08.lean	74	reverseBraiding	CategoryTheory.reverseBraiding	Classical.choice, Quot.sound, propext
-Chapter08.lean	78	Functor.Braided	CategoryTheory.Functor.Braided	none
-Chapter08.lean	81	Functor.Braided.toMonoidal_injective	CategoryTheory.Functor.Braided.toMonoidal_injective	none
-Chapter08.lean	85	BraidedCategory.yang_baxter	CategoryTheory.BraidedCategory.yang_baxter	Classical.choice, Quot.sound, propext
-Chapter08.lean	88	SymmetricCategory	CategoryTheory.SymmetricCategory	none
-Chapter08.lean	89	SymmetricCategory.symmetry	CategoryTheory.SymmetricCategory.symmetry	none
-Chapter08.lean	95	CategoryTheory.braiding_hom_apply	CategoryTheory.braiding_hom_apply	Classical.choice, Quot.sound, propext
-Chapter08.lean	117	QuasitriangularStructure	CatLib.QuasitriangularStructure	Quot.sound, propext
-Chapter08.lean	123	QuasitriangularStructure.IsTriangular	CatLib.QuasitriangularStructure.IsTriangular	Quot.sound, propext
-Chapter08.lean	126	QuasitriangularStructure.ofCocommutative	CatLib.QuasitriangularStructure.ofCocommutative	Quot.sound, propext
-Chapter08.lean	127	QuasitriangularStructure.ofCocommutative_isTriangular	CatLib.QuasitriangularStructure.ofCocommutative_isTriangular	Quot.sound, propext
-Chapter08.lean	143	QuantumDouble.quasitriangular	CatLib.QuantumDouble.quasitriangular	Classical.choice, Quot.sound, propext
-Chapter08.lean	144	QuantumDouble.universalR_eq_sum	CatLib.QuantumDouble.universalR_eq_sum	Classical.choice, Quot.sound, propext
-Chapter08.lean	145	QuantumDouble.presentedQuasitriangular	CatLib.QuantumDouble.presentedQuasitriangular	Classical.choice, Quot.sound, propext
-Chapter08.lean	146	QuantumDouble.map_presentedR	CatLib.QuantumDouble.map_presentedR	Classical.choice, Quot.sound, propext
-Chapter08.lean	147	QuantumDouble.multiplication_of_quasitriangular	CatLib.QuantumDouble.multiplication_of_quasitriangular	Classical.choice, Quot.sound, propext
-Chapter08.lean	148	QuantumDouble.drinfeldEquiv_apply	CatLib.QuantumDouble.drinfeldEquiv_apply	Classical.choice, Quot.sound, propext
-Chapter08.lean	149	QuantumDouble.drinfeldMap_bijective	CatLib.QuantumDouble.drinfeldMap_bijective	Classical.choice, Quot.sound, propext
-Chapter08.lean	150	QuantumDouble.not_isTriangular	CatLib.QuantumDouble.not_isTriangular	Classical.choice, Quot.sound, propext
-Chapter08.lean	166	TwistedBy.hopfAlgebra	CatLib.TwistedBy.hopfAlgebra	Classical.choice, Quot.sound, propext
-Chapter08.lean	167	QuasitriangularStructure.twist	CatLib.QuasitriangularStructure.twist	Classical.choice, Quot.sound, propext
-Chapter08.lean	168	QuasitriangularStructure.twist_isTriangular_iff	CatLib.QuasitriangularStructure.twist_isTriangular_iff	Classical.choice, Quot.sound, propext
-Chapter08.lean	169	ModuleRep.moduleEquivalence	CatLib.ModuleRep.moduleEquivalence	Classical.choice, Quot.sound, propext
-Chapter08.lean	170	ModuleRep.retagEquivalence	CatLib.ModuleRep.retagEquivalence	Classical.choice, Quot.sound, propext
-Chapter08.lean	171	ModuleRep.twistMonoidal	CatLib.ModuleRep.twistMonoidal	Classical.choice, Quot.sound, propext
-Chapter08.lean	172	ModuleRep.twistBraided	CatLib.ModuleRep.twistBraided	Classical.choice, Quot.sound, propext
-Chapter08.lean	208	PreMetricForm	CatLib.PreMetricForm	Quot.sound, propext
-Chapter08.lean	209	PreMetricForm.IsMetric	CatLib.PreMetricForm.IsMetric	Quot.sound, propext
-Chapter08.lean	228	Center.braidedCategoryCenter	CategoryTheory.Center.braidedCategoryCenter	Classical.choice, Quot.sound, propext
-Chapter08.lean	234	DualModuleCategory.centerEquivalence	CatLib.DualModuleCategory.centerEquivalence	Classical.choice, Quot.sound, propext
-Chapter08.lean	235	MoritaDualEquivalence.braidedCenterEquivalence	CatLib.MoritaDualEquivalence.braidedCenterEquivalence	Classical.choice, Quot.sound, propext
-Chapter08.lean	250	centerOfBraided_preservesBraiding	CatLib.centerOfBraided_preservesBraiding	Classical.choice, Quot.sound, propext
-Chapter08.lean	251	centerOfBraidedFullyFaithful	CatLib.centerOfBraidedFullyFaithful	Classical.choice, Quot.sound, propext
-Chapter08.lean	252	FusionCenter.pairFunctorBraided	CatLib.FusionCenter.pairFunctorBraided	Classical.choice, Quot.sound, propext
-Chapter08.lean	253	FusionCenter.pairBilinear	CatLib.FusionCenter.pairBilinear	Classical.choice, Quot.sound, propext
-Chapter08.lean	254	FusionCenter.braidedDeligneFactorization	CatLib.FusionCenter.braidedDeligneFactorization	Classical.choice, Quot.sound, propext
-Chapter08.lean	262	FusionCenter.isMugerNondegenerate_center	CatLib.FusionCenter.isMugerNondegenerate_center	Classical.choice, Quot.sound, propext
-Chapter08.lean	263	FusionCenter.braidedDeligneFactorization	CatLib.FusionCenter.braidedDeligneFactorization	Classical.choice, Quot.sound, propext
-Chapter08.lean	277	IsCommMonObj	CategoryTheory.IsCommMonObj	none
-Chapter08.lean	281	CentralStructure	CatLib.CentralStructure	Classical.choice, Quot.sound, propext
-Chapter08.lean	289	TensorFunctor.inducedUnit_commutative	CatLib.TensorFunctor.inducedUnit_commutative	Classical.choice, Quot.sound, propext
-Chapter08.lean	298	RightModules.negativeFreeMonoidal	CatLib.RightModules.negativeFreeMonoidal	Classical.choice, Quot.sound, propext
-Chapter08.lean	299	CentralCondensation.inductionForgetIso_monoidal	CatLib.CentralCondensation.inductionForgetIso_monoidal	Classical.choice, Quot.sound, propext
-Chapter08.lean	300	RightModules.freeCentralStructure	CatLib.RightModules.freeCentralStructure	Classical.choice, Quot.sound, propext
-Chapter08.lean	301	RightModules.freeCentralStructure_crossing	CatLib.RightModules.freeCentralStructure_crossing	Classical.choice, Quot.sound, propext
-Chapter08.lean	302	RightModules.negativeFree_isTensorFunctor	CatLib.RightModules.negativeFree_isTensorFunctor	Classical.choice, Quot.sound, propext
-Chapter08.lean	308	braiding_dual_mate	CatLib.braiding_dual_mate	Classical.choice, Quot.sound, propext
-Chapter08.lean	309	inverse_braiding_dual_mate	CatLib.inverse_braiding_dual_mate	Classical.choice, Quot.sound, propext
-Chapter08.lean	313	FusionCenter.drinfeldIso_tensor	CatLib.FusionCenter.drinfeldIso_tensor	Classical.choice, Quot.sound, propext
-Chapter08.lean	317	drinfeldIso_hom	CatLib.drinfeldIso_hom	Classical.choice, Quot.sound, propext
-Chapter08.lean	332	AntipodeTwiceDimensionQuestion	CatLib.AntipodeTwiceDimensionQuestion	Classical.choice, Quot.sound, propext
-Chapter08.lean	341	BraidingTwist	CatLib.BraidingTwist	Classical.choice, Quot.sound, propext
-Chapter08.lean	342	BalancedCategory.twist	CatLib.BalancedCategory.twist	Classical.choice, Quot.sound, propext
-Chapter08.lean	343	RibbonStructure	CatLib.RibbonStructure	Classical.choice, Quot.sound, propext
-Chapter08.lean	344	RibbonCategory.ribbon	CatLib.RibbonCategory.ribbon	Classical.choice, Quot.sound, propext
-Chapter08.lean	362	drinfeldIso	CatLib.drinfeldIso	Classical.choice, Quot.sound, propext
-Chapter08.lean	363	drinfeldIso_hom	CatLib.drinfeldIso_hom	Classical.choice, Quot.sound, propext
-Chapter08.lean	364	FusionCenter.drinfeldNatIso	CatLib.FusionCenter.drinfeldNatIso	Classical.choice, Quot.sound, propext
-Chapter08.lean	384	BraidingTwist.toPivotal	CatLib.BraidingTwist.toPivotal	Classical.choice, Quot.sound, propext
-Chapter08.lean	385	BraidingTwist.isSpherical_iff_isRibbon	CatLib.BraidingTwist.isSpherical_iff_isRibbon	Classical.choice, Quot.sound, propext
-Chapter08.lean	386	RibbonStructure.isTraceSpherical	CatLib.RibbonStructure.isTraceSpherical	Classical.choice, Quot.sound, propext
-Chapter08.lean	393	RibbonStructure.pivotalDimension_eq_closure	CatLib.RibbonStructure.pivotalDimension_eq_closure	Classical.choice, Quot.sound, propext
-Chapter08.lean	394	RibbonCategory.trace_eq	CatLib.RibbonCategory.trace_eq	Classical.choice, Quot.sound, propext
-Chapter08.lean	399	RibbonStructure.ribbonTorsor	CatLib.RibbonStructure.ribbonTorsor	Classical.choice, Quot.sound, propext
-Chapter08.lean	400	RibbonStructure.selfInverse_iff_square	CatLib.RibbonStructure.selfInverse_iff_square	Classical.choice, Quot.sound, propext
-Chapter08.lean	401	RibbonStructure.selfInverse_iff_on_simples	CatLib.RibbonStructure.selfInverse_iff_on_simples	Classical.choice, Quot.sound, propext
-Chapter08.lean	407	QuasitriangularStructure.RibbonElement	CatLib.QuasitriangularStructure.RibbonElement	Quot.sound, propext
-Chapter08.lean	416	QuasitriangularStructure.ribbonOne	CatLib.QuasitriangularStructure.ribbonOne	Quot.sound, propext
-Chapter08.lean	423	TensorFunctor.unitInternalHom	CatLib.TensorFunctor.unitInternalHom	Classical.choice, Quot.sound, propext
-Chapter08.lean	424	TensorFunctor.unitInternalHom_eval	CatLib.TensorFunctor.unitInternalHom_eval	Classical.choice, Quot.sound, propext
-Chapter08.lean	430	FusionCenter.canonicalAlgebra	CatLib.FusionCenter.canonicalAlgebra	Classical.choice, Quot.sound, propext
-Chapter08.lean	431	FusionCenter.canonicalAlgebraModules	CatLib.FusionCenter.canonicalAlgebraModules	Classical.choice, Quot.sound, propext
-Chapter08.lean	432	FusionCenter.canonicalAlgebraModulesMonoidal	CatLib.FusionCenter.canonicalAlgebraModulesMonoidal	Classical.choice, Quot.sound, propext
-Chapter08.lean	440	AreCategoricallyMoritaEquivalent	CatLib.AreCategoricallyMoritaEquivalent	Classical.choice, Quot.sound, propext
-Chapter08.lean	441	HaveEquivalentCenters	CatLib.HaveEquivalentCenters	Classical.choice, Quot.sound, propext
-Chapter08.lean	442	categoricallyMoritaEquivalent_iff_equivalentCenters	CatLib.categoricallyMoritaEquivalent_iff_equivalentCenters	Classical.choice, Quot.sound, propext
-Chapter08.lean	448	PremodularCategory	CatLib.PremodularCategory	Quot.sound, propext
-Chapter08.lean	449	PremodularCategory.toSphericalFusionCategory	CatLib.PremodularCategory.toSphericalFusionCategory	Classical.choice, Quot.sound, propext
-Chapter08.lean	453	RibbonStructure.sMatrix	CatLib.RibbonStructure.sMatrix	Classical.choice, Quot.sound, propext
-Chapter08.lean	460	RibbonStructure.IsModular	CatLib.RibbonStructure.IsModular	Classical.choice, Quot.sound, propext
-Chapter08.lean	461	ModularFusionCategory.modular	CatLib.ModularFusionCategory.modular	Classical.choice, Quot.sound, propext
-Chapter08.lean	462	ModularFusionCategory.isUnit_sMatrix	CatLib.ModularFusionCategory.isUnit_sMatrix	Classical.choice, Quot.sound, propext
-Chapter08.lean	466	PreMetricForm.pointedS	CatLib.PreMetricForm.pointedS	Quot.sound, propext
-Chapter08.lean	467	PreMetricForm.pointedS_comm	CatLib.PreMetricForm.pointedS_comm	Quot.sound, propext
-Chapter08.lean	474	FusionCenter.sMatrix_balancing_sum_over	CatLib.FusionCenter.sMatrix_balancing_sum_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	482	FusionCenter.sMatrix_product_over	CatLib.FusionCenter.sMatrix_product_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	487	FusionCenter.hopfLinkCharacterOver	CatLib.FusionCenter.hopfLinkCharacterOver	Classical.choice, Quot.sound, propext
-Chapter08.lean	488	FusionCenter.hopfLinkCharacter_simple_over	CatLib.FusionCenter.hopfLinkCharacter_simple_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	489	FusionCenter.hopfLinkRatio_isIntegral_over	CatLib.FusionCenter.hopfLinkRatio_isIntegral_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	498	BasedRingData.character_orthogonality	CatLib.BasedRingData.character_orthogonality	Classical.choice, Quot.sound, propext
-Chapter08.lean	503	FusionCenter.sMatrix_dimension_sum_over	CatLib.FusionCenter.sMatrix_dimension_sum_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	504	FusionCenter.sMatrix_square_over	CatLib.FusionCenter.sMatrix_square_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	505	FusionCenter.ribbonGlobalDimension_ne_zero_over	CatLib.FusionCenter.ribbonGlobalDimension_ne_zero_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	512	FusionCenter.sMatrix_orthogonality_over	CatLib.FusionCenter.sMatrix_orthogonality_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	513	FusionCenter.categorical_verlinde_over	CatLib.FusionCenter.categorical_verlinde_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	518	FusionCenter.sMatrix_mul_fusionMatrix_over	CatLib.FusionCenter.sMatrix_mul_fusionMatrix_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	519	FusionCenter.fusionMatrix_conjugation_over	CatLib.FusionCenter.fusionMatrix_conjugation_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	524	FusionCenter.ribbonCodegree_isIntegral_over	CatLib.FusionCenter.ribbonCodegree_isIntegral_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	529	FusionCenter.sMatrix_cyclotomic	CatLib.FusionCenter.sMatrix_cyclotomic	Classical.choice, Quot.sound, propext
-Chapter08.lean	535	FusionCenter.positiveGaussSum	CatLib.FusionCenter.positiveGaussSum	Classical.choice, Quot.sound, propext
-Chapter08.lean	536	FusionCenter.negativeGaussSum	CatLib.FusionCenter.negativeGaussSum	Classical.choice, Quot.sound, propext
-Chapter08.lean	537	modularGaussSum	CatLib.modularGaussSum	Classical.choice, Quot.sound, propext
-Chapter08.lean	541	PreMetricForm.pointedGaussSum	CatLib.PreMetricForm.pointedGaussSum	Classical.choice, Quot.sound, propext
-Chapter08.lean	545	FusionCenter.positiveGaussSum	CatLib.FusionCenter.positiveGaussSum	Classical.choice, Quot.sound, propext
-Chapter08.lean	546	FusionCenter.sMatrix_positiveGaussSum	CatLib.FusionCenter.sMatrix_positiveGaussSum	Classical.choice, Quot.sound, propext
-Chapter08.lean	551	FusionCenter.negativeGaussSum	CatLib.FusionCenter.negativeGaussSum	Classical.choice, Quot.sound, propext
-Chapter08.lean	552	FusionCenter.positive_mul_negativeGaussSum	CatLib.FusionCenter.positive_mul_negativeGaussSum	Classical.choice, Quot.sound, propext
-Chapter08.lean	556	FusionCenter.sMatrix_negativeGaussSum	CatLib.FusionCenter.sMatrix_negativeGaussSum	Classical.choice, Quot.sound, propext
-Chapter08.lean	564	FusionCenter.sMatrix_inverseTwist_sMatrix_over	CatLib.FusionCenter.sMatrix_inverseTwist_sMatrix_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	565	FusionCenter.sMatrix_mul_inverseTwist_cube_over	CatLib.FusionCenter.sMatrix_mul_inverseTwist_cube_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	566	FusionCenter.sMatrix_pow_four_over	CatLib.FusionCenter.sMatrix_pow_four_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	567	FusionCenter.exists_ribbonProjectiveRepresentation_over	CatLib.FusionCenter.exists_ribbonProjectiveRepresentation_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	570	FusionCenter.normalized_modular_relations	CatLib.FusionCenter.normalized_modular_relations	Classical.choice, Quot.sound, propext
-Chapter08.lean	583	ModularDatum	CatLib.ModularDatum	Classical.choice, Quot.sound, propext
-Chapter08.lean	584	ModularDatum.vacuum_basis	CatLib.ModularDatum.vacuum_basis	Classical.choice, Quot.sound, propext
-Chapter08.lean	590	FusionCenter.modularDatumOfRibbon	CatLib.FusionCenter.modularDatumOfRibbon	Classical.choice, Quot.sound, propext
-Chapter08.lean	591	FusionCenter.categorificationOfRibbon	CatLib.FusionCenter.categorificationOfRibbon	Classical.choice, Quot.sound, propext
-Chapter08.lean	595	ModularDatum.Categorification	CatLib.ModularDatum.Categorification	Classical.choice, Quot.sound, propext
-Chapter08.lean	596	ModularDatum.Categorification.modularFusionCategory	CatLib.ModularDatum.Categorification.modularFusionCategory	Classical.choice, Quot.sound, propext
-Chapter08.lean	603	ModularDatum.globalDimension_ne_zero	CatLib.ModularDatum.globalDimension_ne_zero	Classical.choice, Quot.sound, propext
-Chapter08.lean	604	ModularDatum.sMatrix_square	CatLib.ModularDatum.sMatrix_square	Classical.choice, Quot.sound, propext
-Chapter08.lean	605	ModularDatum.normalizedEntry_isIntegral	CatLib.ModularDatum.normalizedEntry_isIntegral	Classical.choice, Quot.sound, propext
-Chapter08.lean	606	ModularDatum.codegree_isIntegral	CatLib.ModularDatum.codegree_isIntegral	Classical.choice, Quot.sound, propext
-Chapter08.lean	607	ModularDatum.dimension_totallyReal	CatLib.ModularDatum.dimension_totallyReal	Classical.choice, Quot.sound, propext
-Chapter08.lean	608	ModularDatum.globalDimension_totallyNonnegative	CatLib.ModularDatum.globalDimension_totallyNonnegative	Classical.choice, Quot.sound, propext
-Chapter08.lean	609	ModularDatum.normalized_totallyUnitary	CatLib.ModularDatum.normalized_totallyUnitary	Classical.choice, Quot.sound, propext
-Chapter08.lean	615	Vafa.category_equations	CatLib.Vafa.category_equations	Classical.choice, Quot.sound, propext
-Chapter08.lean	621	Vafa.simpleTwist_isOfFinOrder	CatLib.Vafa.simpleTwist_isOfFinOrder	Classical.choice, Quot.sound, propext
-Chapter08.lean	622	FusionCenter.normalizedGaussSum_pow_eq_one	CatLib.FusionCenter.normalizedGaussSum_pow_eq_one	Classical.choice, Quot.sound, propext
-Chapter08.lean	627	FusionCenter.normalizedGaussSum_isOfFinOrder	CatLib.FusionCenter.normalizedGaussSum_isOfFinOrder	Classical.choice, Quot.sound, propext
-Chapter08.lean	631	Ising.ribbon	CatLib.Ising.ribbon	Classical.choice, Quot.sound, propext
-Chapter08.lean	632	Ising.dimension_spin	CatLib.Ising.dimension_spin	Classical.choice, Quot.sound, propext
-Chapter08.lean	633	Ising.twist_fermion	CatLib.Ising.twist_fermion	Classical.choice, Quot.sound, propext
-Chapter08.lean	634	Ising.sMatrix_eq	CatLib.Ising.sMatrix_eq	Classical.choice, Quot.sound, propext
-Chapter08.lean	635	Ising.S_eq_braiding_sum	CatLib.Ising.S_eq_braiding_sum	Classical.choice, Quot.sound, propext
-Chapter08.lean	636	Ising.S_squared	CatLib.Ising.S_squared	Classical.choice, Quot.sound, propext
-Chapter08.lean	637	Ising.modular	CatLib.Ising.modular	Classical.choice, Quot.sound, propext
-Chapter08.lean	650	FusionCenter.normalizedRibbonMatrix	CatLib.FusionCenter.normalizedRibbonMatrix	Classical.choice, Quot.sound, propext
-Chapter08.lean	665	FusionCenter.normalizedRibbonMatrix	CatLib.FusionCenter.normalizedRibbonMatrix	Classical.choice, Quot.sound, propext
-Chapter08.lean	666	FusionCenter.normalizedRibbonMatrix_product	CatLib.FusionCenter.normalizedRibbonMatrix_product	Classical.choice, Quot.sound, propext
-Chapter08.lean	672	Centralizes	CatLib.Centralizes	Classical.choice, Quot.sound, propext
-Chapter08.lean	673	Centralizes.symm	CatLib.Centralizes.symm	Classical.choice, Quot.sound, propext
-Chapter08.lean	674	braidedCentralizer	CatLib.braidedCentralizer	Classical.choice, Quot.sound, propext
-Chapter08.lean	675	le_braidedCentralizer_iff	CatLib.le_braidedCentralizer_iff	Classical.choice, Quot.sound, propext
-Chapter08.lean	676	Centralizes.of_mono_right	CatLib.Centralizes.of_mono_right	Classical.choice, Quot.sound, propext
-Chapter08.lean	677	Centralizes.of_epi_right	CatLib.Centralizes.of_epi_right	Classical.choice, Quot.sound, propext
-Chapter08.lean	690	FusionCenter.normalizedRibbonMatrix_of_centralizes	CatLib.FusionCenter.normalizedRibbonMatrix_of_centralizes	Classical.choice, Quot.sound, propext
-Chapter08.lean	699	FusionCenter.normalizedRibbonMatrix_isUnit_iff	CatLib.FusionCenter.normalizedRibbonMatrix_isUnit_iff	Classical.choice, Quot.sound, propext
-Chapter08.lean	700	FusionCenter.normalizedRibbonMatrix_isUnit_iff_muger	CatLib.FusionCenter.normalizedRibbonMatrix_isUnit_iff_muger	Classical.choice, Quot.sound, propext
-Chapter08.lean	703	ModularFusionCategory.centralizes_simples_iff	CatLib.ModularFusionCategory.centralizes_simples_iff	Classical.choice, Quot.sound, propext
-Chapter08.lean	714	ClosedSimpleClasses.nondegenerate_iff_inf_centralizer	CatLib.ClosedSimpleClasses.nondegenerate_iff_inf_centralizer	Classical.choice, Quot.sound, propext
-Chapter08.lean	723	FusionCenter.normalizedRibbonMatrix_isUnit_iff_muger	CatLib.FusionCenter.normalizedRibbonMatrix_isUnit_iff_muger	Classical.choice, Quot.sound, propext
-Chapter08.lean	724	FusionCenter.braidedDeligneFactorization	CatLib.FusionCenter.braidedDeligneFactorization	Classical.choice, Quot.sound, propext
-Chapter08.lean	729	FusionCenter.isMugerNondegenerate_center	CatLib.FusionCenter.isMugerNondegenerate_center	Classical.choice, Quot.sound, propext
-Chapter08.lean	733	FusionCenter.ribbonCenterOfSpherical	CatLib.FusionCenter.ribbonCenterOfSpherical	Classical.choice, Quot.sound, propext
-Chapter08.lean	734	SphericalFusionCategory.modularCenterOver	CatLib.SphericalFusionCategory.modularCenterOver	Classical.choice, Quot.sound, propext
-Chapter08.lean	744	FusionCenter.categoricalDimOfIso_ne_zero	CatLib.FusionCenter.categoricalDimOfIso_ne_zero	Classical.choice, Quot.sound, propext
-Chapter08.lean	745	FusionCenter.ribbonGlobalDimension_ne_zero_over	CatLib.FusionCenter.ribbonGlobalDimension_ne_zero_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	746	FusionCenter.normalized_sMatrix_orthogonality_over	CatLib.FusionCenter.normalized_sMatrix_orthogonality_over	Classical.choice, Quot.sound, propext
-Chapter08.lean	760	ClosedSimpleClasses.doubleCentralizer_of_contains_center	CatLib.ClosedSimpleClasses.doubleCentralizer_of_contains_center	Classical.choice, Quot.sound, propext
-Chapter08.lean	765	ClosedSimpleClasses.doubleCentralizer	CatLib.ClosedSimpleClasses.doubleCentralizer	Classical.choice, Quot.sound, propext
-Chapter08.lean	770	ClosedSimpleClasses.fpDim_mul_eq_sup_mul_inf	CatLib.ClosedSimpleClasses.fpDim_mul_eq_sup_mul_inf	Classical.choice, Quot.sound, propext
-Chapter08.lean	775	ClosedSimpleClasses.braidedDecomposition	CatLib.ClosedSimpleClasses.braidedDecomposition	Classical.choice, Quot.sound, propext
-Chapter08.lean	776	ClosedSimpleClasses.decompositionIso	CatLib.ClosedSimpleClasses.decompositionIso	Classical.choice, Quot.sound, propext
-Chapter08.lean	777	ClosedSimpleClasses.decompositionExteriorBraided	CatLib.ClosedSimpleClasses.decompositionExteriorBraided	Classical.choice, Quot.sound, propext
-Chapter08.lean	778	ClosedSimpleClasses.nondegenerate_centralizer_iff	CatLib.ClosedSimpleClasses.nondegenerate_centralizer_iff	Classical.choice, Quot.sound, propext
-Chapter08.lean	783	ClosedSimpleClasses.fpDim_mul_centralizer	CatLib.ClosedSimpleClasses.fpDim_mul_centralizer	Classical.choice, Quot.sound, propext
-Chapter08.lean	788	ClosedSimpleClasses.fpDim_mul_eq_sup_mul_inf	CatLib.ClosedSimpleClasses.fpDim_mul_eq_sup_mul_inf	Classical.choice, Quot.sound, propext
-Chapter08.lean	792	ClosedSimpleClasses.fpDim_mul_centralizer_of_ambient_nondegenerate	CatLib.ClosedSimpleClasses.fpDim_mul_centralizer_of_ambient_nondegenerate	Classical.choice, Quot.sound, propext
-Chapter08.lean	803	HasScalarDoubleBraiding	CatLib.HasScalarDoubleBraiding	Classical.choice, Quot.sound, propext
-Chapter08.lean	804	ProjectivelyCentralizes	CatLib.ProjectivelyCentralizes	Classical.choice, Quot.sound, propext
-Chapter08.lean	808	projectiveCentralizer	CatLib.projectiveCentralizer	Classical.choice, Quot.sound, propext
-Chapter08.lean	826	TensorIdentityAut.monodromyHom	CatLib.TensorIdentityAut.monodromyHom	Classical.choice, Quot.sound, propext
-Chapter08.lean	827	TensorIdentityAut.monodromyEquiv	CatLib.TensorIdentityAut.monodromyEquiv	Classical.choice, Quot.sound, propext
-Chapter08.lean	828	TensorIdentityAut.monodromyEquiv_spec	CatLib.TensorIdentityAut.monodromyEquiv_spec	Classical.choice, Quot.sound, propext
-Chapter08.lean	836	EquivariantObject.RegularRep.functor	CatLib.EquivariantObject.RegularRep.functor	Classical.choice, Quot.sound, propext
-Chapter08.lean	837	EquivariantObject.RegularRep.functorBraided	CatLib.EquivariantObject.RegularRep.functorBraided	Classical.choice, Quot.sound, propext
-Chapter08.lean	838	EquivariantObject.RegularRep.frame	CatLib.EquivariantObject.RegularRep.frame	Classical.choice, Quot.sound, propext
-Chapter08.lean	839	EquivariantObject.RepFrame.underlyingFullyFaithful	CatLib.EquivariantObject.RepFrame.underlyingFullyFaithful	Classical.choice, Quot.sound, propext
-Chapter08.lean	848	Deequivariantization.centralRecovery	CatLib.Deequivariantization.centralRecovery	Classical.choice, Quot.sound, propext
-Chapter08.lean	849	Deequivariantization.centralRecoveryMonoidal	CatLib.Deequivariantization.centralRecoveryMonoidal	Classical.choice, Quot.sound, propext
-Chapter08.lean	850	Deequivariantization.centralRecoverySquare	CatLib.Deequivariantization.centralRecoverySquare	Classical.choice, Quot.sound, propext
-Chapter08.lean	861	IsBraidedGroupAction	CatLib.IsBraidedGroupAction	Classical.choice, Quot.sound, propext
-Chapter08.lean	862	IsBraidedGroupAction.braidedFunctor	CatLib.IsBraidedGroupAction.braidedFunctor	Classical.choice, Quot.sound, propext
-Chapter08.lean	863	EquivariantObject.braidingIso	CatLib.EquivariantObject.braidingIso	Classical.choice, Quot.sound, propext
-Chapter08.lean	872	LocalModules.braidedFusion	CatLib.LocalModules.braidedFusion	Classical.choice, Quot.sound, propext
-Chapter08.lean	883	FusionCenter.globalFPDim_center	CatLib.FusionCenter.globalFPDim_center	Classical.choice, Quot.sound, propext
-Chapter08.lean	888	EquivariantObject.globalFPDim	CatLib.EquivariantObject.globalFPDim	Classical.choice, Quot.sound, propext
-Chapter08.lean	889	FusionCenter.globalFPDim_center	CatLib.FusionCenter.globalFPDim_center	Classical.choice, Quot.sound, propext
-Chapter08.lean	905	CrossedBraiding.gauging	CatLib.CrossedBraiding.gauging	Classical.choice, Quot.sound, propext
-Chapter08.lean	906	CrossedBraiding.gaugedFusion	CatLib.CrossedBraiding.gaugedFusion	Classical.choice, Quot.sound, propext
-Chapter08.lean	907	CrossedBraiding.ofCentralSupport	CatLib.CrossedBraiding.ofCentralSupport	Classical.choice, Quot.sound, propext
-Chapter08.lean	908	CrossedBraiding.gauging_nondegenerate_iff	CatLib.CrossedBraiding.gauging_nondegenerate_iff	Classical.choice, Quot.sound, propext
-Chapter08.lean	909	CentralSquare.recoveryIso_monoidal	CatLib.CentralSquare.recoveryIso_monoidal	Classical.choice, Quot.sound, propext
-Chapter08.lean	922	HopfObj	CategoryTheory.HopfObj	Classical.choice, Quot.sound, propext
-Chapter08.lean	951	Witt.class_eq_iff_isCenter	CatLib.Witt.class_eq_iff_isCenter	Classical.choice, Quot.sound, propext
-Chapter08.lean	952	Witt.class_eq_iff_stablyEquivalent	CatLib.Witt.class_eq_iff_stablyEquivalent	Classical.choice, Quot.sound, propext
-Chapter08.lean	953	Witt.exists_unique_anisotropic	CatLib.Witt.exists_unique_anisotropic	Classical.choice, Quot.sound, propext
-Chapter08.lean	958	InvertibleBimoduleClass.centerTransport	CatLib.InvertibleBimoduleClass.centerTransport	Classical.choice, Quot.sound, propext
-Chapter08.lean	959	InvertibleBimoduleClass.IsProduct.centerAction_eq	CatLib.InvertibleBimoduleClass.IsProduct.centerAction_eq	Classical.choice, Quot.sound, propext
-Chapter08.lean	968	FusionGrading.componentCenterLift	CatLib.FusionGrading.componentCenterLift	Classical.choice, Quot.sound, propext
-Chapter08.lean	969	FusionGrading.component_obstruction₃_eq_zero	CatLib.FusionGrading.component_obstruction₃_eq_zero	Classical.choice, Quot.sound, propext
-Chapter08.lean	970	FusionGrading.component_obstruction₄_eq_zero	CatLib.FusionGrading.component_obstruction₄_eq_zero	Classical.choice, Quot.sound, propext
-Chapter08.lean	971	PicardMultiplication.exists_realization_of_obstruction₃_eq_zero	CatLib.PicardMultiplication.exists_realization_of_obstruction₃_eq_zero	Classical.choice, Quot.sound, propext
-Chapter08.lean	983	FusionCenter.ribbon_projective_gamma_le_ker_iff	CatLib.FusionCenter.ribbon_projective_gamma_le_ker_iff	Classical.choice, Quot.sound, propext
-Chapter08.lean	984	finite_modular_family_of_rank_le	CatLib.finite_modular_family_of_rank_le	Classical.choice, Quot.sound, propext
+Chapter08.lean	72	BraidedCategory.braiding	CategoryTheory.BraidedCategory.braiding	none
+Chapter08.lean	73	BraidedCategory.hexagon_forward	CategoryTheory.BraidedCategory.hexagon_forward	none
+Chapter08.lean	74	BraidedCategory.hexagon_reverse	CategoryTheory.BraidedCategory.hexagon_reverse	none
+Chapter08.lean	77	BraidedCategory	CategoryTheory.BraidedCategory	none
+Chapter08.lean	83	reverseBraiding	CategoryTheory.reverseBraiding	Classical.choice, Quot.sound, propext
+Chapter08.lean	87	Functor.Braided	CategoryTheory.Functor.Braided	none
+Chapter08.lean	90	Functor.Braided.toMonoidal_injective	CategoryTheory.Functor.Braided.toMonoidal_injective	none
+Chapter08.lean	94	BraidedCategory.yang_baxter	CategoryTheory.BraidedCategory.yang_baxter	Classical.choice, Quot.sound, propext
+Chapter08.lean	97	SymmetricCategory	CategoryTheory.SymmetricCategory	none
+Chapter08.lean	98	SymmetricCategory.symmetry	CategoryTheory.SymmetricCategory.symmetry	none
+Chapter08.lean	104	CategoryTheory.braiding_hom_apply	CategoryTheory.braiding_hom_apply	Classical.choice, Quot.sound, propext
+Chapter08.lean	126	QuasitriangularStructure	CatLib.QuasitriangularStructure	Quot.sound, propext
+Chapter08.lean	132	QuasitriangularStructure.IsTriangular	CatLib.QuasitriangularStructure.IsTriangular	Quot.sound, propext
+Chapter08.lean	135	QuasitriangularStructure.ofCocommutative	CatLib.QuasitriangularStructure.ofCocommutative	Quot.sound, propext
+Chapter08.lean	136	QuasitriangularStructure.ofCocommutative_isTriangular	CatLib.QuasitriangularStructure.ofCocommutative_isTriangular	Quot.sound, propext
+Chapter08.lean	152	QuantumDouble.quasitriangular	CatLib.QuantumDouble.quasitriangular	Classical.choice, Quot.sound, propext
+Chapter08.lean	153	QuantumDouble.universalR_eq_sum	CatLib.QuantumDouble.universalR_eq_sum	Classical.choice, Quot.sound, propext
+Chapter08.lean	154	QuantumDouble.presentedQuasitriangular	CatLib.QuantumDouble.presentedQuasitriangular	Classical.choice, Quot.sound, propext
+Chapter08.lean	155	QuantumDouble.map_presentedR	CatLib.QuantumDouble.map_presentedR	Classical.choice, Quot.sound, propext
+Chapter08.lean	156	QuantumDouble.multiplication_of_quasitriangular	CatLib.QuantumDouble.multiplication_of_quasitriangular	Classical.choice, Quot.sound, propext
+Chapter08.lean	157	QuantumDouble.drinfeldEquiv_apply	CatLib.QuantumDouble.drinfeldEquiv_apply	Classical.choice, Quot.sound, propext
+Chapter08.lean	158	QuantumDouble.drinfeldMap_bijective	CatLib.QuantumDouble.drinfeldMap_bijective	Classical.choice, Quot.sound, propext
+Chapter08.lean	159	QuantumDouble.not_isTriangular	CatLib.QuantumDouble.not_isTriangular	Classical.choice, Quot.sound, propext
+Chapter08.lean	175	TwistedBy.hopfAlgebra	CatLib.TwistedBy.hopfAlgebra	Classical.choice, Quot.sound, propext
+Chapter08.lean	176	QuasitriangularStructure.twist	CatLib.QuasitriangularStructure.twist	Classical.choice, Quot.sound, propext
+Chapter08.lean	177	QuasitriangularStructure.twist_isTriangular_iff	CatLib.QuasitriangularStructure.twist_isTriangular_iff	Classical.choice, Quot.sound, propext
+Chapter08.lean	178	ModuleRep.moduleEquivalence	CatLib.ModuleRep.moduleEquivalence	Classical.choice, Quot.sound, propext
+Chapter08.lean	179	ModuleRep.retagEquivalence	CatLib.ModuleRep.retagEquivalence	Classical.choice, Quot.sound, propext
+Chapter08.lean	180	ModuleRep.twistMonoidal	CatLib.ModuleRep.twistMonoidal	Classical.choice, Quot.sound, propext
+Chapter08.lean	181	ModuleRep.twistBraided	CatLib.ModuleRep.twistBraided	Classical.choice, Quot.sound, propext
+Chapter08.lean	217	PreMetricForm	CatLib.PreMetricForm	Quot.sound, propext
+Chapter08.lean	218	PreMetricForm.IsMetric	CatLib.PreMetricForm.IsMetric	Quot.sound, propext
+Chapter08.lean	223	PointedBraiding.self_spec_of_iso	CatLib.PointedBraiding.self_spec_of_iso	Classical.choice, Quot.sound, propext
+Chapter08.lean	224	PointedBraiding.self_mul	CatLib.PointedBraiding.self_mul	Classical.choice, Quot.sound, propext
+Chapter08.lean	225	PointedBraiding.monodromy_mul	CatLib.PointedBraiding.monodromy_mul	Classical.choice, Quot.sound, propext
+Chapter08.lean	226	PointedBraiding.self_inv	CatLib.PointedBraiding.self_inv	Classical.choice, Quot.sound, propext
+Chapter08.lean	227	PointedBraiding.fusionForm	CatLib.PointedBraiding.fusionForm	Classical.choice, Quot.sound, propext
+Chapter08.lean	233	AbelianThreeCocycle.Laws	CatLib.AbelianThreeCocycle.Laws	propext
+Chapter08.lean	234	AbelianThreeCocycle.boundary	CatLib.AbelianThreeCocycle.boundary	Quot.sound, propext
+Chapter08.lean	235	AbelianThreeCocycle.Cohomology	CatLib.AbelianThreeCocycle.Cohomology	Classical.choice, Quot.sound, propext
+Chapter08.lean	241	AbelianThreeCocycle.trace_mk	CatLib.AbelianThreeCocycle.trace_mk	Classical.choice, Quot.sound, propext
+Chapter08.lean	242	AbelianThreeCocycle.trace_surjective	CatLib.AbelianThreeCocycle.trace_surjective	Classical.choice, Quot.sound, propext
+Chapter08.lean	243	AbelianThreeCocycle.trace_injective	CatLib.AbelianThreeCocycle.trace_injective	Classical.choice, Quot.sound, propext
+Chapter08.lean	244	AbelianThreeCocycle.traceEquiv	CatLib.AbelianThreeCocycle.traceEquiv	Classical.choice, Quot.sound, propext
+Chapter08.lean	251	PointedFusionCategory.exists_braidedGradedEquivalence	CatLib.PointedFusionCategory.exists_braidedGradedEquivalence	Classical.choice, Quot.sound, propext
+Chapter08.lean	252	AbelianThreeCocycle.exists_braided_realization	CatLib.AbelianThreeCocycle.exists_braided_realization	Classical.choice, Quot.sound, propext
+Chapter08.lean	253	AbelianThreeCocycle.braided_equivalent_iff_isometry	CatLib.AbelianThreeCocycle.braided_equivalent_iff_isometry	Classical.choice, Quot.sound, propext
+Chapter08.lean	254	AbelianThreeCocycle.braidedFunctor_iff	CatLib.AbelianThreeCocycle.braidedFunctor_iff	Classical.choice, Quot.sound, propext
+Chapter08.lean	255	AbelianThreeCocycle.braidedFunctor_unique	CatLib.AbelianThreeCocycle.braidedFunctor_unique	Classical.choice, Quot.sound, propext
+Chapter08.lean	261	Center.braidedCategoryCenter	CategoryTheory.Center.braidedCategoryCenter	Classical.choice, Quot.sound, propext
+Chapter08.lean	266	DualModuleCategory.faithful_of_nonzero	CatLib.DualModuleCategory.faithful_of_nonzero	Classical.choice, Quot.sound, propext
+Chapter08.lean	267	DualModuleCategory.braidedCenterOfNonzero	CatLib.DualModuleCategory.braidedCenterOfNonzero	Classical.choice, Quot.sound, propext
+Chapter08.lean	282	centerOfBraided_preservesBraiding	CatLib.centerOfBraided_preservesBraiding	Classical.choice, Quot.sound, propext
+Chapter08.lean	283	centerOfBraidedFullyFaithful	CatLib.centerOfBraidedFullyFaithful	Classical.choice, Quot.sound, propext
+Chapter08.lean	284	FusionCenter.pairFunctorBraided	CatLib.FusionCenter.pairFunctorBraided	Classical.choice, Quot.sound, propext
+Chapter08.lean	285	FusionCenter.pairBilinear	CatLib.FusionCenter.pairBilinear	Classical.choice, Quot.sound, propext
+Chapter08.lean	286	FusionCenter.braidedDeligneFactorization	CatLib.FusionCenter.braidedDeligneFactorization	Classical.choice, Quot.sound, propext
+Chapter08.lean	294	FusionCenter.isMugerNondegenerate_center	CatLib.FusionCenter.isMugerNondegenerate_center	Classical.choice, Quot.sound, propext
+Chapter08.lean	295	FusionCenter.braidedDeligneFactorization	CatLib.FusionCenter.braidedDeligneFactorization	Classical.choice, Quot.sound, propext
+Chapter08.lean	303	ModuleFunctor.braidedInduction	CatLib.ModuleFunctor.braidedInduction	Classical.choice, Quot.sound, propext
+Chapter08.lean	304	ModuleFunctor.reverseBraidedInduction	CatLib.ModuleFunctor.reverseBraidedInduction	Classical.choice, Quot.sound, propext
+Chapter08.lean	305	ModuleFunctor.translationFunctorIso	CatLib.ModuleFunctor.translationFunctorIso	Classical.choice, Quot.sound, propext
+Chapter08.lean	306	DualModuleCategory.positiveInduction_constraint	CatLib.DualModuleCategory.positiveInduction_constraint	Classical.choice, Quot.sound, propext
+Chapter08.lean	307	DualModuleCategory.negativeInduction_constraint	CatLib.DualModuleCategory.negativeInduction_constraint	Classical.choice, Quot.sound, propext
+Chapter08.lean	308	DualModuleCategory.positive_isTensorFunctor	CatLib.DualModuleCategory.positive_isTensorFunctor	Classical.choice, Quot.sound, propext
+Chapter08.lean	309	DualModuleCategory.negative_isTensorFunctor	CatLib.DualModuleCategory.negative_isTensorFunctor	Classical.choice, Quot.sound, propext
+Chapter08.lean	318	IsCommMonObj	CategoryTheory.IsCommMonObj	none
+Chapter08.lean	322	CentralStructure	CatLib.CentralStructure	Classical.choice, Quot.sound, propext
+Chapter08.lean	330	TensorFunctor.inducedUnit_commutative	CatLib.TensorFunctor.inducedUnit_commutative	Classical.choice, Quot.sound, propext
+Chapter08.lean	339	RightModules.negativeFreeMonoidal	CatLib.RightModules.negativeFreeMonoidal	Classical.choice, Quot.sound, propext
+Chapter08.lean	340	CentralCondensation.inductionForgetIso_monoidal	CatLib.CentralCondensation.inductionForgetIso_monoidal	Classical.choice, Quot.sound, propext
+Chapter08.lean	341	RightModules.freeCentralStructure	CatLib.RightModules.freeCentralStructure	Classical.choice, Quot.sound, propext
+Chapter08.lean	342	RightModules.freeCentralStructure_crossing	CatLib.RightModules.freeCentralStructure_crossing	Classical.choice, Quot.sound, propext
+Chapter08.lean	343	RightModules.negativeFree_isTensorFunctor	CatLib.RightModules.negativeFree_isTensorFunctor	Classical.choice, Quot.sound, propext
+Chapter08.lean	349	braiding_dual_mate	CatLib.braiding_dual_mate	Classical.choice, Quot.sound, propext
+Chapter08.lean	350	inverse_braiding_dual_mate	CatLib.inverse_braiding_dual_mate	Classical.choice, Quot.sound, propext
+Chapter08.lean	354	FusionCenter.drinfeldIso_tensor	CatLib.FusionCenter.drinfeldIso_tensor	Classical.choice, Quot.sound, propext
+Chapter08.lean	358	drinfeldIso_hom	CatLib.drinfeldIso_hom	Classical.choice, Quot.sound, propext
+Chapter08.lean	364	QuasitriangularStructure.counitFirst_R	CatLib.QuasitriangularStructure.counitFirst_R	Quot.sound, propext
+Chapter08.lean	365	QuasitriangularStructure.counitLast_R	CatLib.QuasitriangularStructure.counitLast_R	Quot.sound, propext
+Chapter08.lean	366	QuasitriangularStructure.antipode_first_R	CatLib.QuasitriangularStructure.antipode_first_R	Quot.sound, propext
+Chapter08.lean	367	QuasitriangularStructure.inverse_last_R	CatLib.QuasitriangularStructure.inverse_last_R	Classical.choice, Quot.sound, propext
+Chapter08.lean	378	AntipodeTwiceDimensionQuestion	CatLib.AntipodeTwiceDimensionQuestion	Classical.choice, Quot.sound, propext
+Chapter08.lean	387	BraidingTwist	CatLib.BraidingTwist	Classical.choice, Quot.sound, propext
+Chapter08.lean	388	BalancedCategory.twist	CatLib.BalancedCategory.twist	Classical.choice, Quot.sound, propext
+Chapter08.lean	389	RibbonStructure	CatLib.RibbonStructure	Classical.choice, Quot.sound, propext
+Chapter08.lean	390	RibbonCategory.ribbon	CatLib.RibbonCategory.ribbon	Classical.choice, Quot.sound, propext
+Chapter08.lean	408	drinfeldIso	CatLib.drinfeldIso	Classical.choice, Quot.sound, propext
+Chapter08.lean	409	drinfeldIso_hom	CatLib.drinfeldIso_hom	Classical.choice, Quot.sound, propext
+Chapter08.lean	410	FusionCenter.drinfeldNatIso	CatLib.FusionCenter.drinfeldNatIso	Classical.choice, Quot.sound, propext
+Chapter08.lean	430	BraidingTwist.toPivotal	CatLib.BraidingTwist.toPivotal	Classical.choice, Quot.sound, propext
+Chapter08.lean	431	BraidingTwist.isSpherical_iff_isRibbon	CatLib.BraidingTwist.isSpherical_iff_isRibbon	Classical.choice, Quot.sound, propext
+Chapter08.lean	432	RibbonStructure.isTraceSpherical	CatLib.RibbonStructure.isTraceSpherical	Classical.choice, Quot.sound, propext
+Chapter08.lean	439	RibbonStructure.pivotalDimension_eq_closure	CatLib.RibbonStructure.pivotalDimension_eq_closure	Classical.choice, Quot.sound, propext
+Chapter08.lean	440	RibbonCategory.trace_eq	CatLib.RibbonCategory.trace_eq	Classical.choice, Quot.sound, propext
+Chapter08.lean	445	RibbonStructure.ribbonTorsor	CatLib.RibbonStructure.ribbonTorsor	Classical.choice, Quot.sound, propext
+Chapter08.lean	446	RibbonStructure.selfInverse_iff_square	CatLib.RibbonStructure.selfInverse_iff_square	Classical.choice, Quot.sound, propext
+Chapter08.lean	447	RibbonStructure.selfInverse_iff_on_simples	CatLib.RibbonStructure.selfInverse_iff_on_simples	Classical.choice, Quot.sound, propext
+Chapter08.lean	453	QuasitriangularStructure.RibbonElement	CatLib.QuasitriangularStructure.RibbonElement	Quot.sound, propext
+Chapter08.lean	462	QuasitriangularStructure.ribbonOne	CatLib.QuasitriangularStructure.ribbonOne	Quot.sound, propext
+Chapter08.lean	469	TensorFunctor.unitInternalHom	CatLib.TensorFunctor.unitInternalHom	Classical.choice, Quot.sound, propext
+Chapter08.lean	470	TensorFunctor.unitInternalHom_eval	CatLib.TensorFunctor.unitInternalHom_eval	Classical.choice, Quot.sound, propext
+Chapter08.lean	476	FusionCenter.canonicalAlgebra	CatLib.FusionCenter.canonicalAlgebra	Classical.choice, Quot.sound, propext
+Chapter08.lean	477	FusionCenter.canonicalAlgebraModules	CatLib.FusionCenter.canonicalAlgebraModules	Classical.choice, Quot.sound, propext
+Chapter08.lean	478	FusionCenter.canonicalAlgebraModulesMonoidal	CatLib.FusionCenter.canonicalAlgebraModulesMonoidal	Classical.choice, Quot.sound, propext
+Chapter08.lean	486	AreCategoricallyMoritaEquivalent	CatLib.AreCategoricallyMoritaEquivalent	Classical.choice, Quot.sound, propext
+Chapter08.lean	487	HaveEquivalentCenters	CatLib.HaveEquivalentCenters	Classical.choice, Quot.sound, propext
+Chapter08.lean	488	categoricallyMoritaEquivalent_iff_equivalentCenters	CatLib.categoricallyMoritaEquivalent_iff_equivalentCenters	Classical.choice, Quot.sound, propext
+Chapter08.lean	494	PremodularCategory	CatLib.PremodularCategory	Quot.sound, propext
+Chapter08.lean	495	PremodularCategory.toSphericalFusionCategory	CatLib.PremodularCategory.toSphericalFusionCategory	Classical.choice, Quot.sound, propext
+Chapter08.lean	499	RibbonStructure.sMatrix	CatLib.RibbonStructure.sMatrix	Classical.choice, Quot.sound, propext
+Chapter08.lean	506	RibbonStructure.IsModular	CatLib.RibbonStructure.IsModular	Classical.choice, Quot.sound, propext
+Chapter08.lean	507	ModularFusionCategory.modular	CatLib.ModularFusionCategory.modular	Classical.choice, Quot.sound, propext
+Chapter08.lean	508	ModularFusionCategory.isUnit_sMatrix	CatLib.ModularFusionCategory.isUnit_sMatrix	Classical.choice, Quot.sound, propext
+Chapter08.lean	512	PreMetricForm.pointedS	CatLib.PreMetricForm.pointedS	Quot.sound, propext
+Chapter08.lean	513	PreMetricForm.pointedS_comm	CatLib.PreMetricForm.pointedS_comm	Quot.sound, propext
+Chapter08.lean	520	FusionCenter.sMatrix_balancing_sum_over	CatLib.FusionCenter.sMatrix_balancing_sum_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	528	FusionCenter.sMatrix_product_over	CatLib.FusionCenter.sMatrix_product_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	533	FusionCenter.hopfLinkCharacterOver	CatLib.FusionCenter.hopfLinkCharacterOver	Classical.choice, Quot.sound, propext
+Chapter08.lean	534	FusionCenter.hopfLinkCharacter_simple_over	CatLib.FusionCenter.hopfLinkCharacter_simple_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	535	FusionCenter.hopfLinkRatio_isIntegral_over	CatLib.FusionCenter.hopfLinkRatio_isIntegral_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	544	BasedRingData.character_orthogonality	CatLib.BasedRingData.character_orthogonality	Classical.choice, Quot.sound, propext
+Chapter08.lean	549	FusionCenter.sMatrix_dimension_sum_over	CatLib.FusionCenter.sMatrix_dimension_sum_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	550	FusionCenter.sMatrix_square_over	CatLib.FusionCenter.sMatrix_square_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	551	FusionCenter.ribbonGlobalDimension_ne_zero_over	CatLib.FusionCenter.ribbonGlobalDimension_ne_zero_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	558	FusionCenter.sMatrix_orthogonality_over	CatLib.FusionCenter.sMatrix_orthogonality_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	559	FusionCenter.categorical_verlinde_over	CatLib.FusionCenter.categorical_verlinde_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	564	FusionCenter.sMatrix_mul_fusionMatrix_over	CatLib.FusionCenter.sMatrix_mul_fusionMatrix_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	565	FusionCenter.fusionMatrix_conjugation_over	CatLib.FusionCenter.fusionMatrix_conjugation_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	570	FusionCenter.ribbonCodegree_isIntegral_over	CatLib.FusionCenter.ribbonCodegree_isIntegral_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	575	FusionCenter.sMatrix_cyclotomic	CatLib.FusionCenter.sMatrix_cyclotomic	Classical.choice, Quot.sound, propext
+Chapter08.lean	581	FusionCenter.positiveGaussSum	CatLib.FusionCenter.positiveGaussSum	Classical.choice, Quot.sound, propext
+Chapter08.lean	582	FusionCenter.negativeGaussSum	CatLib.FusionCenter.negativeGaussSum	Classical.choice, Quot.sound, propext
+Chapter08.lean	583	modularGaussSum	CatLib.modularGaussSum	Classical.choice, Quot.sound, propext
+Chapter08.lean	587	PreMetricForm.pointedGaussSum	CatLib.PreMetricForm.pointedGaussSum	Classical.choice, Quot.sound, propext
+Chapter08.lean	591	FusionCenter.positiveGaussSum	CatLib.FusionCenter.positiveGaussSum	Classical.choice, Quot.sound, propext
+Chapter08.lean	592	FusionCenter.sMatrix_positiveGaussSum	CatLib.FusionCenter.sMatrix_positiveGaussSum	Classical.choice, Quot.sound, propext
+Chapter08.lean	597	FusionCenter.negativeGaussSum	CatLib.FusionCenter.negativeGaussSum	Classical.choice, Quot.sound, propext
+Chapter08.lean	598	FusionCenter.positive_mul_negativeGaussSum	CatLib.FusionCenter.positive_mul_negativeGaussSum	Classical.choice, Quot.sound, propext
+Chapter08.lean	602	FusionCenter.sMatrix_negativeGaussSum	CatLib.FusionCenter.sMatrix_negativeGaussSum	Classical.choice, Quot.sound, propext
+Chapter08.lean	610	FusionCenter.sMatrix_inverseTwist_sMatrix_over	CatLib.FusionCenter.sMatrix_inverseTwist_sMatrix_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	611	FusionCenter.sMatrix_mul_inverseTwist_cube_over	CatLib.FusionCenter.sMatrix_mul_inverseTwist_cube_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	612	FusionCenter.sMatrix_pow_four_over	CatLib.FusionCenter.sMatrix_pow_four_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	613	FusionCenter.exists_ribbonProjectiveRepresentation_over	CatLib.FusionCenter.exists_ribbonProjectiveRepresentation_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	616	FusionCenter.normalized_modular_relations	CatLib.FusionCenter.normalized_modular_relations	Classical.choice, Quot.sound, propext
+Chapter08.lean	629	ModularDatum	CatLib.ModularDatum	Classical.choice, Quot.sound, propext
+Chapter08.lean	630	ModularDatum.vacuum_basis	CatLib.ModularDatum.vacuum_basis	Classical.choice, Quot.sound, propext
+Chapter08.lean	636	FusionCenter.modularDatumOfRibbon	CatLib.FusionCenter.modularDatumOfRibbon	Classical.choice, Quot.sound, propext
+Chapter08.lean	637	FusionCenter.categorificationOfRibbon	CatLib.FusionCenter.categorificationOfRibbon	Classical.choice, Quot.sound, propext
+Chapter08.lean	641	ModularDatum.Categorification	CatLib.ModularDatum.Categorification	Classical.choice, Quot.sound, propext
+Chapter08.lean	642	ModularDatum.Categorification.modularFusionCategory	CatLib.ModularDatum.Categorification.modularFusionCategory	Classical.choice, Quot.sound, propext
+Chapter08.lean	649	ModularDatum.globalDimension_ne_zero	CatLib.ModularDatum.globalDimension_ne_zero	Classical.choice, Quot.sound, propext
+Chapter08.lean	650	ModularDatum.sMatrix_square	CatLib.ModularDatum.sMatrix_square	Classical.choice, Quot.sound, propext
+Chapter08.lean	651	ModularDatum.normalizedEntry_isIntegral	CatLib.ModularDatum.normalizedEntry_isIntegral	Classical.choice, Quot.sound, propext
+Chapter08.lean	652	ModularDatum.codegree_isIntegral	CatLib.ModularDatum.codegree_isIntegral	Classical.choice, Quot.sound, propext
+Chapter08.lean	653	ModularDatum.dimension_totallyReal	CatLib.ModularDatum.dimension_totallyReal	Classical.choice, Quot.sound, propext
+Chapter08.lean	654	ModularDatum.globalDimension_totallyNonnegative	CatLib.ModularDatum.globalDimension_totallyNonnegative	Classical.choice, Quot.sound, propext
+Chapter08.lean	655	ModularDatum.normalized_totallyUnitary	CatLib.ModularDatum.normalized_totallyUnitary	Classical.choice, Quot.sound, propext
+Chapter08.lean	661	Vafa.category_equations	CatLib.Vafa.category_equations	Classical.choice, Quot.sound, propext
+Chapter08.lean	667	Vafa.simpleTwist_isOfFinOrder	CatLib.Vafa.simpleTwist_isOfFinOrder	Classical.choice, Quot.sound, propext
+Chapter08.lean	668	FusionCenter.normalizedGaussSum_pow_eq_one	CatLib.FusionCenter.normalizedGaussSum_pow_eq_one	Classical.choice, Quot.sound, propext
+Chapter08.lean	673	FusionCenter.normalizedGaussSum_isOfFinOrder	CatLib.FusionCenter.normalizedGaussSum_isOfFinOrder	Classical.choice, Quot.sound, propext
+Chapter08.lean	677	Ising.ribbon	CatLib.Ising.ribbon	Classical.choice, Quot.sound, propext
+Chapter08.lean	678	Ising.dimension_spin	CatLib.Ising.dimension_spin	Classical.choice, Quot.sound, propext
+Chapter08.lean	679	Ising.twist_fermion	CatLib.Ising.twist_fermion	Classical.choice, Quot.sound, propext
+Chapter08.lean	680	Ising.sMatrix_eq	CatLib.Ising.sMatrix_eq	Classical.choice, Quot.sound, propext
+Chapter08.lean	681	Ising.S_eq_braiding_sum	CatLib.Ising.S_eq_braiding_sum	Classical.choice, Quot.sound, propext
+Chapter08.lean	682	Ising.S_squared	CatLib.Ising.S_squared	Classical.choice, Quot.sound, propext
+Chapter08.lean	683	Ising.modular	CatLib.Ising.modular	Classical.choice, Quot.sound, propext
+Chapter08.lean	696	FusionCenter.normalizedRibbonMatrix	CatLib.FusionCenter.normalizedRibbonMatrix	Classical.choice, Quot.sound, propext
+Chapter08.lean	711	FusionCenter.normalizedRibbonMatrix	CatLib.FusionCenter.normalizedRibbonMatrix	Classical.choice, Quot.sound, propext
+Chapter08.lean	712	FusionCenter.normalizedRibbonMatrix_product	CatLib.FusionCenter.normalizedRibbonMatrix_product	Classical.choice, Quot.sound, propext
+Chapter08.lean	718	Centralizes	CatLib.Centralizes	Classical.choice, Quot.sound, propext
+Chapter08.lean	719	Centralizes.symm	CatLib.Centralizes.symm	Classical.choice, Quot.sound, propext
+Chapter08.lean	720	braidedCentralizer	CatLib.braidedCentralizer	Classical.choice, Quot.sound, propext
+Chapter08.lean	721	le_braidedCentralizer_iff	CatLib.le_braidedCentralizer_iff	Classical.choice, Quot.sound, propext
+Chapter08.lean	722	Centralizes.of_mono_right	CatLib.Centralizes.of_mono_right	Classical.choice, Quot.sound, propext
+Chapter08.lean	723	Centralizes.of_epi_right	CatLib.Centralizes.of_epi_right	Classical.choice, Quot.sound, propext
+Chapter08.lean	736	FusionCenter.normalizedRibbonMatrix_of_centralizes	CatLib.FusionCenter.normalizedRibbonMatrix_of_centralizes	Classical.choice, Quot.sound, propext
+Chapter08.lean	745	FusionCenter.normalizedRibbonMatrix_isUnit_iff	CatLib.FusionCenter.normalizedRibbonMatrix_isUnit_iff	Classical.choice, Quot.sound, propext
+Chapter08.lean	746	FusionCenter.normalizedRibbonMatrix_isUnit_iff_muger	CatLib.FusionCenter.normalizedRibbonMatrix_isUnit_iff_muger	Classical.choice, Quot.sound, propext
+Chapter08.lean	749	ModularFusionCategory.centralizes_simples_iff	CatLib.ModularFusionCategory.centralizes_simples_iff	Classical.choice, Quot.sound, propext
+Chapter08.lean	760	ClosedSimpleClasses.nondegenerate_iff_inf_centralizer	CatLib.ClosedSimpleClasses.nondegenerate_iff_inf_centralizer	Classical.choice, Quot.sound, propext
+Chapter08.lean	769	FusionCenter.normalizedRibbonMatrix_isUnit_iff_muger	CatLib.FusionCenter.normalizedRibbonMatrix_isUnit_iff_muger	Classical.choice, Quot.sound, propext
+Chapter08.lean	770	FusionCenter.braidedDeligneFactorization	CatLib.FusionCenter.braidedDeligneFactorization	Classical.choice, Quot.sound, propext
+Chapter08.lean	775	FusionCenter.isMugerNondegenerate_center	CatLib.FusionCenter.isMugerNondegenerate_center	Classical.choice, Quot.sound, propext
+Chapter08.lean	779	FusionCenter.ribbonCenterOfSpherical	CatLib.FusionCenter.ribbonCenterOfSpherical	Classical.choice, Quot.sound, propext
+Chapter08.lean	780	SphericalFusionCategory.modularCenterOver	CatLib.SphericalFusionCategory.modularCenterOver	Classical.choice, Quot.sound, propext
+Chapter08.lean	790	FusionCenter.categoricalDimOfIso_ne_zero	CatLib.FusionCenter.categoricalDimOfIso_ne_zero	Classical.choice, Quot.sound, propext
+Chapter08.lean	791	FusionCenter.ribbonGlobalDimension_ne_zero_over	CatLib.FusionCenter.ribbonGlobalDimension_ne_zero_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	792	FusionCenter.normalized_sMatrix_orthogonality_over	CatLib.FusionCenter.normalized_sMatrix_orthogonality_over	Classical.choice, Quot.sound, propext
+Chapter08.lean	806	ClosedSimpleClasses.doubleCentralizer_of_contains_center	CatLib.ClosedSimpleClasses.doubleCentralizer_of_contains_center	Classical.choice, Quot.sound, propext
+Chapter08.lean	811	ClosedSimpleClasses.doubleCentralizer	CatLib.ClosedSimpleClasses.doubleCentralizer	Classical.choice, Quot.sound, propext
+Chapter08.lean	816	ClosedSimpleClasses.fpDim_mul_eq_sup_mul_inf	CatLib.ClosedSimpleClasses.fpDim_mul_eq_sup_mul_inf	Classical.choice, Quot.sound, propext
+Chapter08.lean	821	ClosedSimpleClasses.braidedDecomposition	CatLib.ClosedSimpleClasses.braidedDecomposition	Classical.choice, Quot.sound, propext
+Chapter08.lean	822	ClosedSimpleClasses.decompositionIso	CatLib.ClosedSimpleClasses.decompositionIso	Classical.choice, Quot.sound, propext
+Chapter08.lean	823	ClosedSimpleClasses.decompositionExteriorBraided	CatLib.ClosedSimpleClasses.decompositionExteriorBraided	Classical.choice, Quot.sound, propext
+Chapter08.lean	824	ClosedSimpleClasses.nondegenerate_centralizer_iff	CatLib.ClosedSimpleClasses.nondegenerate_centralizer_iff	Classical.choice, Quot.sound, propext
+Chapter08.lean	829	ClosedSimpleClasses.fpDim_mul_centralizer	CatLib.ClosedSimpleClasses.fpDim_mul_centralizer	Classical.choice, Quot.sound, propext
+Chapter08.lean	834	ClosedSimpleClasses.fpDim_mul_eq_sup_mul_inf	CatLib.ClosedSimpleClasses.fpDim_mul_eq_sup_mul_inf	Classical.choice, Quot.sound, propext
+Chapter08.lean	838	ClosedSimpleClasses.fpDim_mul_centralizer_of_ambient_nondegenerate	CatLib.ClosedSimpleClasses.fpDim_mul_centralizer_of_ambient_nondegenerate	Classical.choice, Quot.sound, propext
+Chapter08.lean	849	HasScalarDoubleBraiding	CatLib.HasScalarDoubleBraiding	Classical.choice, Quot.sound, propext
+Chapter08.lean	850	ProjectivelyCentralizes	CatLib.ProjectivelyCentralizes	Classical.choice, Quot.sound, propext
+Chapter08.lean	854	projectiveCentralizer	CatLib.projectiveCentralizer	Classical.choice, Quot.sound, propext
+Chapter08.lean	872	TensorIdentityAut.monodromyHom	CatLib.TensorIdentityAut.monodromyHom	Classical.choice, Quot.sound, propext
+Chapter08.lean	873	TensorIdentityAut.monodromyEquiv	CatLib.TensorIdentityAut.monodromyEquiv	Classical.choice, Quot.sound, propext
+Chapter08.lean	874	TensorIdentityAut.monodromyEquiv_spec	CatLib.TensorIdentityAut.monodromyEquiv_spec	Classical.choice, Quot.sound, propext
+Chapter08.lean	882	EquivariantObject.RegularRep.functor	CatLib.EquivariantObject.RegularRep.functor	Classical.choice, Quot.sound, propext
+Chapter08.lean	883	EquivariantObject.RegularRep.functorBraided	CatLib.EquivariantObject.RegularRep.functorBraided	Classical.choice, Quot.sound, propext
+Chapter08.lean	884	EquivariantObject.RegularRep.frame	CatLib.EquivariantObject.RegularRep.frame	Classical.choice, Quot.sound, propext
+Chapter08.lean	885	EquivariantObject.RepFrame.underlyingFullyFaithful	CatLib.EquivariantObject.RepFrame.underlyingFullyFaithful	Classical.choice, Quot.sound, propext
+Chapter08.lean	894	Deequivariantization.centralRecovery	CatLib.Deequivariantization.centralRecovery	Classical.choice, Quot.sound, propext
+Chapter08.lean	895	Deequivariantization.centralRecoveryMonoidal	CatLib.Deequivariantization.centralRecoveryMonoidal	Classical.choice, Quot.sound, propext
+Chapter08.lean	896	Deequivariantization.centralRecoverySquare	CatLib.Deequivariantization.centralRecoverySquare	Classical.choice, Quot.sound, propext
+Chapter08.lean	907	IsBraidedGroupAction	CatLib.IsBraidedGroupAction	Classical.choice, Quot.sound, propext
+Chapter08.lean	908	IsBraidedGroupAction.braidedFunctor	CatLib.IsBraidedGroupAction.braidedFunctor	Classical.choice, Quot.sound, propext
+Chapter08.lean	909	EquivariantObject.braidingIso	CatLib.EquivariantObject.braidingIso	Classical.choice, Quot.sound, propext
+Chapter08.lean	918	LocalModules.braidedFusion	CatLib.LocalModules.braidedFusion	Classical.choice, Quot.sound, propext
+Chapter08.lean	929	FusionCenter.globalFPDim_center	CatLib.FusionCenter.globalFPDim_center	Classical.choice, Quot.sound, propext
+Chapter08.lean	934	EquivariantObject.globalFPDim	CatLib.EquivariantObject.globalFPDim	Classical.choice, Quot.sound, propext
+Chapter08.lean	935	FusionCenter.globalFPDim_center	CatLib.FusionCenter.globalFPDim_center	Classical.choice, Quot.sound, propext
+Chapter08.lean	951	CrossedBraiding.gauging	CatLib.CrossedBraiding.gauging	Classical.choice, Quot.sound, propext
+Chapter08.lean	952	CrossedBraiding.gaugedFusion	CatLib.CrossedBraiding.gaugedFusion	Classical.choice, Quot.sound, propext
+Chapter08.lean	953	CrossedBraiding.ofCentralSupport	CatLib.CrossedBraiding.ofCentralSupport	Classical.choice, Quot.sound, propext
+Chapter08.lean	954	CrossedBraiding.gauging_nondegenerate_iff	CatLib.CrossedBraiding.gauging_nondegenerate_iff	Classical.choice, Quot.sound, propext
+Chapter08.lean	955	CentralSquare.recoveryIso_monoidal	CatLib.CentralSquare.recoveryIso_monoidal	Classical.choice, Quot.sound, propext
+Chapter08.lean	968	HopfObj	CategoryTheory.HopfObj	Classical.choice, Quot.sound, propext
+Chapter08.lean	997	Witt.class_eq_iff_isCenter	CatLib.Witt.class_eq_iff_isCenter	Classical.choice, Quot.sound, propext
+Chapter08.lean	998	Witt.class_eq_iff_stablyEquivalent	CatLib.Witt.class_eq_iff_stablyEquivalent	Classical.choice, Quot.sound, propext
+Chapter08.lean	999	Witt.exists_unique_anisotropic	CatLib.Witt.exists_unique_anisotropic	Classical.choice, Quot.sound, propext
+Chapter08.lean	1004	InvertibleBimoduleClass.centerTransport	CatLib.InvertibleBimoduleClass.centerTransport	Classical.choice, Quot.sound, propext
+Chapter08.lean	1005	InvertibleBimoduleClass.IsProduct.centerAction_eq	CatLib.InvertibleBimoduleClass.IsProduct.centerAction_eq	Classical.choice, Quot.sound, propext
+Chapter08.lean	1014	FusionGrading.componentCenterLift	CatLib.FusionGrading.componentCenterLift	Classical.choice, Quot.sound, propext
+Chapter08.lean	1015	FusionGrading.component_obstruction₃_eq_zero	CatLib.FusionGrading.component_obstruction₃_eq_zero	Classical.choice, Quot.sound, propext
+Chapter08.lean	1016	FusionGrading.component_obstruction₄_eq_zero	CatLib.FusionGrading.component_obstruction₄_eq_zero	Classical.choice, Quot.sound, propext
+Chapter08.lean	1017	PicardMultiplication.exists_realization_of_obstruction₃_eq_zero	CatLib.PicardMultiplication.exists_realization_of_obstruction₃_eq_zero	Classical.choice, Quot.sound, propext
+Chapter08.lean	1029	FusionCenter.ribbon_projective_gamma_le_ker_iff	CatLib.FusionCenter.ribbon_projective_gamma_le_ker_iff	Classical.choice, Quot.sound, propext
+Chapter08.lean	1030	finite_modular_family_of_rank_le	CatLib.finite_modular_family_of_rank_le	Classical.choice, Quot.sound, propext
 Chapter09.lean	44	IsSeparableAlgebraObject	CatLib.IsSeparableAlgebraObject	none
 Chapter09.lean	53	DavydovYetter.Multilinear.ocneanu	CatLib.DavydovYetter.Multilinear.ocneanu	Classical.choice, Quot.sound, propext
 Chapter09.lean	54	ocneanuRigidity	CatLib.ocneanuRigidity	Classical.choice, Quot.sound, propext

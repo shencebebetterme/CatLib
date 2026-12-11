@@ -1,0 +1,46 @@
+import CatLib.GroupTheory.AbelianTraceKernel
+import CatLib.GroupTheory.SymmetricMultiplier
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Tactic.NormNum
+
+/-! The first and second formulas of the printed (8.12) do not give a
+boundary when combined literally with (8.11). Over ℂ, let G = ℤ/3 and
+let j(1,2)=2, with every other value 1. The right hexagon on (1,1,1)
+has left side 8 and right side 2. -/
+
+open CatLib CatLib.AbelianThreeCocycle
+
+namespace PrintedCoboundary
+
+abbrev G := Multiplicative (ZMod 3)
+noncomputable def two : ℂˣ := Units.mk0 2 (by norm_num)
+noncomputable def j (x y : G) : ℂˣ := if x.toAdd = 1 ∧ y.toAdd = 2 then two else 1
+
+example : ¬ Laws (associatorCoboundary j) (fun x y => j x y / j y x) := by
+  intro h
+  let g : G := Multiplicative.ofAdd 1
+  have e := congrArg (fun u : ℂˣ => (u : ℂ)) (h.hexagon_right g g g)
+  have a : j g g = 1 := by apply ite_eq_right; decide
+  have b : j g (g*g) = two := by apply ite_eq_left; decide
+  have c : j (g*g) g = 1 := by apply ite_eq_right; decide
+  norm_num [associatorCoboundary, a, b, c, two] at e
+
+example : Laws (associatorCoboundary j) (fun x y => j y x / j x y) := (boundary G ℂˣ j).property
+
+end PrintedCoboundary
+
+variable {G A : Type*} [CommGroup G] [CommGroup A]
+
+example [Finite G] (q : quadraticForms G A) : ∃ v : Cohomology G A, trace G A v = q :=
+  trace_surjective q
+
+#print axioms Laws.preMetricForm
+#print axioms trace_mk
+#print axioms exists_bicharacter_of_halves
+#print axioms trace_surjective_of_odd
+#print axioms exists_cocycle_of_cyclic
+#print axioms trace_surjective
+#print axioms trace_injective
+#print axioms traceEquiv
+#print axioms exists_gauge_of_symmetric
+#print axioms boundary_eq_iff

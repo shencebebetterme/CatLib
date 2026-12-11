@@ -1,0 +1,171 @@
+module
+
+public import CatLib.Models.GradedVec.Twist.Braiding
+public import CatLib.Models.GradedVec.Twist.Classification
+public import CatLib.GroupTheory.AbelianTraceKernel
+public import CatLib.TensorCategory.BraidedAutoequivalence
+
+/-! # Realization and classification of the braided graded models
+
+The actual self-crossing on the degree-a line is multiplication by c(a,a).
+Every quadratic form on a finite abelian group therefore has a pointed
+braided realization. An isometry lifts to a linear braided equivalence
+by regrading and changing the tensorator on homogeneous vectors.
+-/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.AbelianThreeCocycle
+open CategoryTheory MonoidalCategory GradedVec TwistedGradedVec
+universe u
+variable {k G H : Type u} [Field k] [CommGroup G] [CommGroup H]
+attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+
+/-- The finite-dimensional graded spaces of a braided cocycle. -/
+abbrev Vec (v : cocycles G kˣ) := TwistedGradedVec v.val.1 (Laws.pentagon v.property)
+
+/-- On the line in degree a the self-crossing is its diagonal scalar. -/
+theorem self_line (v : cocycles G kˣ) (a : G) :
+    letI := twistedBraiding v.property
+    let L : Vec v := line k a
+    (β_ L L).hom = (v.val.2 a a : k) • 𝟙 (L ⊗ L) := by
+  let := twistedBraiding v.property
+  apply ObjectProperty.hom_ext
+  apply homogeneousTensor_ext
+  intro i j x y
+  change (crossing v.val.2 (line k a).obj (line k a).obj).app ⟨i*j⟩
+    (pureTensor _ _ rfl x y) = (v.val.2 a a : k) • pureTensor _ _ rfl x y
+  rw [crossing_pure]
+  by_cases hi : a = i
+  · subst i
+    by_cases hj : a = j
+    · subst j
+      obtain ⟨r,rfl⟩ := exists_smul_lineVector a x
+      obtain ⟨s,rfl⟩ := exists_smul_lineVector a y
+      simp only [pureTensor_smul_left, pureTensor_smul_right, smul_smul, mul_comm r s]
+    · simp [@Subsingleton.elim _ (line_off k hj) y 0]
+  · simp [@Subsingleton.elim _ (line_off k hi) x 0]
+
+/-- Essential surjectivity on quadratic forms via actual braided pointed
+fusion categories, including positive characteristic. -/
+theorem exists_braided_realization [Finite G] (q : quadraticForms G kˣ) :
+    ∃ v : cocycles G kˣ, letI := twistedBraiding v.property
+      ∀ a : G, let L : Vec v := line k a
+        (β_ L L).hom = (q.val a : k) • 𝟙 (L ⊗ L) := by
+  obtain ⟨v,hv⟩ := exists_cocycle q
+  exact ⟨v, fun a => (self_line v a).trans (by rw [hv])⟩
+
+theorem gauge_crossing {v w : cocycles G kˣ} {j : G → G → kˣ}
+    (h : v = w * boundary G kˣ j) (X Y : Discrete G ⥤ ModuleCat k) :
+    pairScale (fun a b => (j a b : k)) X Y ≫ crossing v.val.2 X Y =
+      crossing w.val.2 X Y ≫ pairScale (fun a b => (j a b : k)) Y X := by
+  apply homogeneousTensor_ext
+  intro a b x y
+  simp only [NatTrans.comp_app, ModuleCat.comp_apply, crossing_pure, pairScale_pureTensor, map_smul, smul_smul]
+  apply congrArg (· • _)
+  have hg := congrArg (fun p : cocycles G kˣ => p.val.2 a b) h
+  change v.val.2 a b = w.val.2 a b * (j b a / j a b) at hg
+  rw [← mul_div_assoc, eq_div_iff_mul_eq', mul_comm (v.val.2 a b)] at hg
+  exact congrArg Units.val hg
+
+/-- On the same degree group, an abelian boundary changes the actual
+graded tensorator by j and preserves the braiding. -/
+def gaugeEquivalence (v w : cocycles G kˣ) (j : G → G → kˣ) (h : v = w * boundary G kˣ j) :
+    letI := twistedBraiding v.property
+    letI := twistedBraiding w.property
+    LinearBraidedEquivalence k (Vec v) (Vec w) := by
+  letI := twistedBraiding v.property
+  letI := twistedBraiding w.property
+  have gauge : IsAssociatorGauge v.val.1 w.val.1 j :=
+    fun x y z => congrArg (fun p : cocycles G kˣ => p.val.1 x y z) h
+  let E := changeTwist (Laws.pentagon v.property) (Laws.pentagon w.property)
+  let m := gaugeMonoidal (Laws.pentagon v.property) (Laws.pentagon w.property) gauge
+  refine { equiv := E
+           braided := { m with braided := ?_ }
+           additive := inferInstanceAs (𝟭 (GradedVec k G)).Additive
+           linear := inferInstanceAs ((𝟭 (GradedVec k G)).Linear k) }
+  exact fun X Y => ObjectProperty.hom_ext _ (gauge_crossing h X.obj Y.obj)
+
+theorem reindex_crossing (c : H → H → kˣ) (e : G ≃* H) (X Y : Discrete H ⥤ ModuleCat k) :
+    reindexTensorHom e X Y ≫ Functor.whiskerLeft (Discrete.equivalence e.toEquiv).functor (crossing c X Y) =
+      crossing (fun a b => c (e a) (e b)) (reindexDiagram e.toEquiv X) (reindexDiagram e.toEquiv Y) ≫
+        reindexTensorHom e Y X := by
+  apply homogeneousTensor_ext
+  intro a b x y
+  simp only [NatTrans.comp_app, ModuleCat.comp_apply, crossing_pure, reindexTensorHom_pure, map_smul]
+  change (crossing c X Y).app _ (pureTensor X Y _ x y) = _
+  rw [crossing_pure]
+  rfl
+
+/-- Pullback by a degree isomorphism preserves the weighted crossing. -/
+def regradeEquivalence (w : cocycles H kˣ) (e : G ≃* H) :
+    letI := twistedBraiding w.property
+    letI := twistedBraiding (pull e.toMonoidHom w).property
+    LinearBraidedEquivalence k (Vec w) (Vec (pull e.toMonoidHom w)) := by
+  letI := twistedBraiding w.property
+  letI := twistedBraiding (pull e.toMonoidHom w).property
+  let E := regrade e (Laws.pentagon w.property)
+  let m := regradeMonoidal e (Laws.pentagon w.property)
+  refine { equiv := E
+           braided := { m with braided := ?_ }
+           additive := Functor.additive_of_preserves_binary_products (reindex (k := k) e.toEquiv).functor
+           linear := reindexLinear e.toEquiv }
+  exact fun X Y => ObjectProperty.hom_ext _ (reindex_crossing w.val.2 e X.obj Y.obj)
+
+/-- An isomorphism of the quadratic groups gives a braided tensor equivalence
+of the actual model categories. -/
+def equivalenceOfIsometry [Finite G] (v : cocycles G kˣ) (w : cocycles H kˣ)
+    (e : G ≃* H) (t : ∀ a, v.val.2 a a = w.val.2 (e a) (e a)) :
+    letI := twistedBraiding v.property
+    letI := twistedBraiding w.property
+    LinearBraidedEquivalence k (Vec v) (Vec w) := by
+  let u := pull e.toMonoidHom w
+  have hex := exists_boundary (v/u) (fun a => div_eq_one.mpr (t a))
+  let j := hex.choose
+  have hj : v = u * boundary G kˣ j := by rw [hex.choose_spec, mul_comm, div_mul_cancel]
+  letI := twistedBraiding v.property
+  letI := twistedBraiding w.property
+  letI := twistedBraiding u.property
+  exact (gaugeEquivalence v u j hj).trans (regradeEquivalence w e).symm
+
+/-- Conversely a linear braided equivalence preserves the diagonal on every
+line, up to the induced group isomorphism. -/
+theorem exists_isometry_of_equivalence (v : cocycles G kˣ) (w : cocycles H kˣ) :
+    letI := twistedBraiding v.property
+    letI := twistedBraiding w.property
+    LinearBraidedEquivalence k (Vec v) (Vec w) →
+      ∃ e : G ≃* H, ∀ a, v.val.2 a a = w.val.2 (e a) (e a) := by
+  let := twistedBraiding v.property
+  let := twistedBraiding w.property
+  intro E
+  let F := E.equiv.functor
+  let e := gradingGroupOfEquivalence v.val.1 (Laws.pentagon v.property) (Laws.pentagon w.property) E.equiv
+  refine ⟨e, fun a => ?_⟩
+  let X : Vec v := line k a
+  let Y : Vec w := line k (e a)
+  obtain ⟨i : F.obj X ≅ Y⟩ := maps_line_to_gradingGroupOfEquivalence
+    (Laws.pentagon v.property) (Laws.pentagon w.property) E.equiv a
+  have source : (β_ (F.obj X) (F.obj X)).hom = (v.val.2 a a : k) • 𝟙 _ := by
+    apply (cancel_mono (Functor.LaxMonoidal.μ F X X)).mp
+    rw [← Functor.LaxBraided.braided, self_line, F.map_smul, F.map_id, Linear.comp_smul,
+      Category.comp_id, Linear.smul_comp, Category.id_comp]
+  have eq := BraidedCategory.braiding_naturality i.hom i.hom
+  rw [self_line w (e a), source, Linear.comp_smul, Linear.smul_comp, Category.comp_id, Category.id_comp] at eq
+  have ne : i.hom ⊗ₘ i.hom ≠ 0 := by
+    intro h
+    have zero := (Limits.IsZero.iff_id_eq_zero (Y ⊗ Y)).mpr (by
+      simpa [h] using ((i ⊗ᵢ i).inv_hom_id).symm)
+    have lineIso : Y ⊗ Y ≅ (show Vec w from line k (e a * e a)) := GradedVec.lineTensorIso k _ _
+    exact Simple.not_isZero (line k (e a * e a)) (zero.of_iso lineIso.symm)
+  exact Units.ext (smul_left_injective k ne eq.symm)
+
+/-- Isometry classification of the models by actual linear braided equivalences. -/
+theorem braided_equivalent_iff_isometry [Finite G] (v : cocycles G kˣ) (w : cocycles H kˣ) :
+    letI := twistedBraiding v.property
+    letI := twistedBraiding w.property
+    Nonempty (LinearBraidedEquivalence k (Vec v) (Vec w)) ↔
+      ∃ e : G ≃* H, ∀ a, v.val.2 a a = w.val.2 (e a) (e a) :=
+  ⟨fun ⟨E⟩ => exists_isometry_of_equivalence v w E,
+    fun ⟨e, t⟩ => ⟨equivalenceOfIsometry v w e t⟩⟩
+
+end CatLib.AbelianThreeCocycle
