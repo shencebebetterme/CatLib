@@ -24,10 +24,6 @@ variable {k G : Type u} [Field k] [Group G] {B : Type (u+1)} [Category.{u} B] [F
 namespace PicardMultiplication
 variable (P : PicardMultiplication k G B)
 
-/-- The original piece `M_g` is invertible by multiplication with `M_{g⁻¹}`. -/
-theorem hasInverse (g : G) : (P.piece g).HasInverse :=
-  ⟨P.piece g⁻¹, ⟨P.inversePair g⟩⟩
-
 /-- The original relative products witness `[M_g][M_h] = [M_{gh}]`. -/
 theorem classOf_multiplicative : InvertibleBimoduleClass.IsMultiplicative P.classOf :=
   InvertibleBimoduleClass.isMultiplicative_of (fun g => ⟨P.piece g, P.hasInverse g⟩)

@@ -53,6 +53,10 @@ def inversePair (g : G) : InverseBimoduleCategories.{u,u+1} k B B
   left := P.pairing (mul_inv_cancel g)
   right := P.pairing (inv_mul_cancel g)
 
+/-- The original piece `M_g` is invertible by multiplication with `M_{g⁻¹}`. -/
+theorem hasInverse (g : G) : (P.piece g).HasInverse :=
+  ⟨P.piece g⁻¹, ⟨P.inversePair g⟩⟩
+
 /-- The class of `M_g` in the set of invertible bimodule categories. -/
 def classOf (g : G) : InvertibleBimoduleClass.{u+1,u} k B B :=
   InvertibleBimoduleClass.ofInversePair (P.piece g) (P.piece g⁻¹) (P.inversePair g)
