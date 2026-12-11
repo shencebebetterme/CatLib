@@ -1,5 +1,11 @@
 module
 
+public import CatLib.TensorCategory.Crossed.TwistedLocalBraiding
+
+public import CatLib.FusionCategory.Pointed.DiagonalQuotient
+public import CatLib.FusionCategory.Grading.TwoPrimeSolvability
+public import CatLib.Models.GradedVec.Twist.Solvable
+
 public import CatLib.FusionCategory.Center.DualDimension
 public import CatLib.FusionCategory.Center.IntrinsicDimensionSquare
 public import CatLib.FusionCategory.Grading.PrimeDeequivariantization

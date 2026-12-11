@@ -1,0 +1,27 @@
+import CatLib.FusionCategory.Grading.TwoPrimeSolvability
+import CatLib.Models.GradedVec.Twist.Solvable
+
+open CategoryTheory
+open CatLib
+
+#check exists_prime_cyclic_quotient
+#check FusionGrading.cyclicExtension_of_quotient
+#check FusionGrading.cyclicallyNilpotent_of_solvable
+#check cyclicallyNilpotent_of_pointed_two_prime_dimension
+#check TwistedGradedVec.solvable_of_solvable
+#check TwistedGradedVec.cyclicallyNilpotent_of_solvable
+#check TwistedGradedVec.cyclicallyNilpotent_of_two_prime_order
+#check IsGroupTheoreticalFusion.solvable_of_two_prime_dimension
+#check FiniteGroupRepresentations.groupTheoretical
+#check FiniteGroupRepresentations.solvable_of_two_prime_order
+
+#print axioms exists_prime_cyclic_quotient
+#print axioms FusionGrading.cyclicExtension_of_quotient
+#print axioms FusionGrading.cyclicallyNilpotent_of_solvable
+#print axioms cyclicallyNilpotent_of_pointed_two_prime_dimension
+#print axioms TwistedGradedVec.solvable_of_solvable
+#print axioms TwistedGradedVec.cyclicallyNilpotent_of_solvable
+#print axioms TwistedGradedVec.cyclicallyNilpotent_of_two_prime_order
+#print axioms IsGroupTheoreticalFusion.solvable_of_two_prime_dimension
+#print axioms FiniteGroupRepresentations.groupTheoretical
+#print axioms FiniteGroupRepresentations.solvable_of_two_prime_order

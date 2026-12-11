@@ -1,5 +1,9 @@
 module
 
+public import CatLib.FusionCategory.Pointed.DiagonalQuotient
+public import CatLib.FusionCategory.Grading.TwoPrimeSolvability
+public import CatLib.Models.GradedVec.Twist.Solvable
+
 public import CatLib.FusionCategory.Center.DualDimension
 public import CatLib.FusionCategory.Center.IntrinsicDimensionSquare
 public import CatLib.FusionCategory.Grading.PrimeDeequivariantization
@@ -411,8 +415,17 @@ open CategoryTheory MonoidalCategory
 -- target of a surjective tensor functor; its diagonal components are called components of a
 -- quotient.
 
--- Proposition 9.7.9 · p. 289. Statement only. Group-theoretical fusion categories are closed under
--- fusion subcategories and diagonal components of quotients.
+-- Proposition 9.7.9 · p. 289. Fusion subcategories and diagonal components of
+-- quotients of a group-theoretical category are group-theoretical. Partial proof.
+-- For a pointed source its subcategories remain pointed. In a multifusion quotient,
+-- a diagonal simple is a retract of the image of an invertible. Tensoring by it
+-- preserves simples in its block, so its FP dimension is one. For a general source
+-- one must still realize these blocks in the restriction of a pointed module dual.
+#check ClosedSimpleClasses.pointed_of_pointed
+#check IsDominant.exists_simple_retract_of_semisimple
+#check BlockMorita.simple_tensor_of_ambient_retract
+#check BlockMorita.pointed_of_dominant_pointed
+#check groupTheoretical_of_pointed
 
 /-! ### §9.8. Weakly group-theoretical fusion categories -/
 
@@ -436,12 +449,18 @@ open CategoryTheory MonoidalCategory
 -- assertions.
 #check AreCategoricallyMoritaEquivalent.weaklyGroupTheoretical
 
--- Proposition 9.8.5 · p. 290. Solvability is preserved under extensions or equivariantizations by
--- solvable groups, Morita equivalence, tensor products, subcategories and components of quotients.
--- Vec_G^ω and Rep(G) are solvable iff G is solvable; every nontrivial solvable fusion category has
--- a nontrivial invertible. Partial proof. Morita closure preserves the cyclic tower. The other
--- closure operations, group tests and existence of a nontrivial invertible remain.
+-- Proposition 9.8.5 · p. 290. Solvability is closed under the listed group and
+-- category operations. Vec_G^ω and Rep(G) are solvable iff G is solvable, and
+-- a nontrivial solvable category has a nonunit invertible. Partial proof.
+-- Morita equivalence preserves solvability. A solvable grading group lifts its
+-- prime cyclic quotients to a tower if the neutral subcategory has a cyclic
+-- tower. In particular this proves the construction for Vec_G^ω and solvable G.
+-- The other closures, the full group tests, and the invertible conclusion remain.
 #check AreCategoricallyMoritaEquivalent.solvable
+#check FusionGrading.cyclicExtension_of_quotient
+#check FusionGrading.cyclicallyNilpotent_of_solvable
+#check TwistedGradedVec.cyclicallyNilpotent_of_solvable
+#check TwistedGradedVec.solvable_of_solvable
 
 -- Question 9.8.6 · p. 291. The book asks whether all semisimple Hopf representation categories are
 -- weakly group-theoretical, and asks the analogous question for quasi-Hopf algebras. The checked
@@ -974,13 +993,19 @@ open CategoryTheory MonoidalCategory
 #check SuperCenter.exists_odd_prime_power_simple
 #check SuperCenter.exists_tannakian_of_two_invertibles
 
--- Theorem 9.15.9 · p. 319. Partial proof. A fusion category of dimension pʳqˢ
--- is solvable. Over ℂ the prime-power case follows from the cyclic extension
--- tower in 9.14.3, with the category itself as its Morita partner. For two
--- distinct primes with both exponents positive, the reduction of the center to
--- a cyclic Tannakian subcategory and induction on dimension remain.
-#check solvable_of_cyclicallyNilpotent
+-- Theorem 9.15.9 · p. 319. Every fusion category of FP dimension pʳqˢ is
+-- solvable. Partial proof. Over ℂ, 9.14.3 proves the prime-power case.
+-- For a group-theoretical category over any algebraically closed field of
+-- characteristic zero, its pointed Morita partner has the same FP dimension.
+-- The two-prime group theorem and the grading give a tower of cyclic extensions.
+-- This includes Rep(G), while the construction for Vec_G^ω works in arbitrary
+-- characteristic. For a general category, produce a cyclic Tannakian subcategory
+-- of its center and carry out the induction using 9.8.3.
 #check solvable_of_primePower
+#check cyclicallyNilpotent_of_pointed_two_prime_dimension
+#check IsGroupTheoreticalFusion.solvable_of_two_prime_dimension
+#check TwistedGradedVec.cyclicallyNilpotent_of_two_prime_order
+#check FiniteGroupRepresentations.solvable_of_two_prime_order
 
 /-! ### §9.16. Lifting theory -/
 

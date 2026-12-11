@@ -1,5 +1,7 @@
 module
 
+public import CatLib.TensorCategory.Crossed.TwistedLocalBraiding
+
 public import CatLib.FusionCategory.Center.IntrinsicDimensionActions
 public import CatLib.TensorCategory.Crossed.RecoverCrossing
 public import CatLib.TensorCategory.Crossed.TwistedLocalGrading
@@ -1123,9 +1125,10 @@ open CategoryTheory MonoidalCategory
 -- fusion category gives a braided category with its fully faithful braided copy
 -- of Rep(G). For a fixed action, matrix entries of the gauged braiding on induced
 -- objects recover every degree and every crossed braiding. In the reverse direction,
--- twisted locality gives the crossing on modules of a known degree. Existence and
--- uniqueness of that degree for each simple and the inverse laws on equivalence
--- classes remain.
+-- unique twisted-local degrees for the simple modules suffice to construct the
+-- crossed braiding, including both hexagons. For general Tannakian input, derive
+-- the degrees from the Galois algebra and identify the regauged braiding under
+-- the descent equivalence.
 #check CrossedBraiding.gauging
 #check CrossedBraiding.gaugedFusion
 #check CrossedBraiding.gaugedRepBraided
@@ -1136,6 +1139,7 @@ open CategoryTheory MonoidalCategory
 #check CentralSquare.recoveryIso_monoidal
 #check GaloisAlgebra.twistedCrossingIso
 #check GaloisAlgebra.exists_twistedLocalGrading
+#check GaloisAlgebra.exists_crossedBraiding_of_simple_charges
 
 -- Remark 8.24.4 · p. 256. The equivariantization is nondegenerate exactly when the neutral
 -- component is nondegenerate and the grading faithful.
