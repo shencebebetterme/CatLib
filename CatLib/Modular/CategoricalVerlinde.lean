@@ -1,5 +1,6 @@
 module
 
+public import CatLib.Modular.VerlindeOver
 public import CatLib.Modular.FormalCodegree
 public import CatLib.Modular.CentralCharge
 public import CatLib.Modular.RibbonTwistLevel
@@ -28,10 +29,8 @@ local notation "d" => ribbonSimpleDimension r
 local notation "D" => ∑ i : L, (d i) ^ 2
 
 /-- The character of a simple label has algebraic integer values on all simples. -/
-theorem hopfLinkRatio_isIntegral (i j : L) : IsIntegral ℤ (S i j / d i) := by
-  have h := grothendieck_character_isIntegral (hopfLinkCharacter r i) (GrothendieckRing.of j.rep)
-  rw [hopfLinkCharacter_simple] at h
-  simpa only [sMatrix_swap r j i, ribbonSimpleDimension] using h
+theorem hopfLinkRatio_isIntegral (i j : L) : IsIntegral ℤ (S i j / d i) :=
+  hopfLinkRatio_isIntegral_over ℂ r i j
 
 /-- A common cyclotomic field for all categorical Hopf links. Use a common
 period of the twists in the category and in its spherical center. -/
@@ -71,75 +70,39 @@ theorem sMatrix_cyclotomic :
 variable (hm : r.IsModular ℂ)
 include hm
 
-/-- EGNO 8.14.6 with the algebraic square, using the reality of ribbon dimensions. -/
-theorem ribbonCodegree_isIntegral (i : L) : IsIntegral ℤ (D / d i ^ 2) := by
-  have h := modular_codegree_isIntegral r hm i
-  simpa only [Complex.ofReal_div, Complex.ofReal_sum, ← Complex.normSq_eq_norm_sq,
-    Complex.normSq_eq_conj_mul_self, ribbonSimpleDimension_real, ← sq] using h
+/-- EGNO 8.14.6 with the algebraic square, specialized to the complex field. -/
+theorem ribbonCodegree_isIntegral (i : L) : IsIntegral ℤ (D / d i ^ 2) :=
+  ribbonCodegree_isIntegral_over ℂ r hm i
 
 /-- The modular case of EGNO 9.3.5, by multiplying the codegree by the dimension. -/
-theorem modularDimension_div_simple (i : L) : IsIntegral ℤ (D / d i) := by
-  have hi : IsIntegral ℤ (d i) := by
-    rw [simpleDimension_pivotal]
-    exact pivotalDimension_isIntegral ℂ _ _
-  have nz : d i ≠ 0 := ribbonDimension_ne_zero r i
-  rw [show D / d i = D / d i ^ 2 * d i by field_simp]
-  exact (ribbonCodegree_isIntegral r hm i).mul hi
+theorem modularDimension_div_simple (i : L) : IsIntegral ℤ (D / d i) :=
+  modularDimension_div_simple_over ℂ r hm i
 
 /-- Categorical orthogonality in the book's normalization. -/
 theorem sMatrix_orthogonality (i j : L) :
-    ∑ a : L, S i a * S (fusionDualClass ℂ j) a = if i = j then D else 0 := by
-  have h := congrArg (fun m : Matrix L L ℂ ↦ m j i) (modular_sMatrix_conjTranspose_mul r hm)
-  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.star_def,
-    Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, Complex.ofReal_sum,
-    ← Complex.normSq_eq_norm_sq, Complex.normSq_eq_conj_mul_self,
-    ribbonSimpleDimension_real, ← sq] at h
-  simpa only [sMatrix_dual_left, sMatrix_swap r i, sMatrix_swap r j,
-    mul_comm, eq_comm, mul_ite, ite_mul, one_mul, zero_mul, mul_one, mul_zero] using h
+    ∑ a : L, S i a * S (fusionDualClass ℂ j) a = if i = j then D else 0 :=
+  sMatrix_orthogonality_over ℂ r hm i j
 
 /-- EGNO 8.20.16, with the denominator from the errata, for a complex modular
 category. Divide each Hopf link by the dimensions of both of its labels. -/
 theorem normalized_sMatrix_orthogonality (i j : L) :
     ∑ a : L, (d a) ^ 2 * (S a i / (d a * d i)) *
       (S (fusionDualClass ℂ a) j / (d (fusionDualClass ℂ a) * d j)) =
-        if i = j then D / (d i) ^ 2 else 0 := by
-  calc
-    _ = (∑ a : L, S i a * S (fusionDualClass ℂ j) a) / (d i * d j) := by
-      rw [Finset.sum_div]
-      refine Finset.sum_congr rfl fun a _ ↦ ?_
-      rw [ribbonSimpleDimension_dual, sMatrix_dual_left, sMatrix_dual_left,
-        sMatrix_swap r a i, sMatrix_swap r a j]
-      have ha : d a ≠ 0 := ribbonDimension_ne_zero r a
-      have hi : d i ≠ 0 := ribbonDimension_ne_zero r i
-      have hj : d j ≠ 0 := ribbonDimension_ne_zero r j
-      field_simp
-    _ = _ := by
-      rw [sMatrix_orthogonality r hm]
-      by_cases h : i = j <;> simp [h, sq]
+        if i = j then D / (d i) ^ 2 else 0 :=
+  normalized_sMatrix_orthogonality_over ℂ r hm i j
 
 /-- EGNO 8.14.2. The square of S is the global dimension times charge conjugation. -/
 theorem sMatrix_square (i j : L) :
-    (S * S) i j = if i = fusionDualClass ℂ j then D else 0 := by
-  rw [Matrix.mul_apply, ← sMatrix_orthogonality r hm, fusionDualClass_involutive]
-  simp_rw [sMatrix_swap r j]
+    (S * S) i j = if i = fusionDualClass ℂ j then D else 0 :=
+  sMatrix_square_over ℂ r hm i j
 
 /-- EGNO 8.14.4 for the actual tensor multiplicities. The dual output
 label implements conjugation, and the denominator is the simple dimension. -/
 theorem categorical_verlinde (i j m : L) :
     D * (fusionMultiplicity ℂ i.rep j.rep m.rep : ℂ) =
       ∑ a : L, S i a * S j a * S (fusionDualClass ℂ m) a / d a := by
-  let N (l : L) : ℂ := fusionMultiplicity ℂ i.rep j.rep l.rep
-  have row (a : L) : S i a * S j a * S (fusionDualClass ℂ m) a / d a =
-      ∑ l : L, N l * (S l a * S (fusionDualClass ℂ m) a) := by
-    rw [sMatrix_swap r j a, sMatrix_product, Finset.sum_mul, Finset.sum_div]
-    refine Finset.sum_congr rfl fun l _ ↦ ?_
-    dsimp only [N]
-    have hn : d a ≠ 0 := ribbonDimension_ne_zero r a
-    field_simp
-  simp_rw [row]
-  rw [Finset.sum_comm]
-  simp_rw [← Finset.mul_sum, sMatrix_orthogonality r hm]
-  simp [N, mul_comm]
+  simp_rw [sMatrix_swap r i, sMatrix_swap r j, sMatrix_swap r (fusionDualClass ℂ m)]
+  exact categorical_verlinde_over ℂ r hm i j m
 
 omit hm in
 /-- EGNO 8.14.5 in intertwining form. CatLib stores the input simple in the
@@ -148,12 +111,7 @@ before one assumes modularity to make the change of basis invertible. -/
 theorem sMatrix_mul_fusionMatrix (i : L) :
     S * (Nat.castRingHom ℂ).mapMatrix (fusionMatrix ℂ i.rep) =
       diagonal (fun a => S i a / d a) * S := by
-  ext a b
-  rw [Matrix.mul_apply, diagonal_mul, div_mul_eq_mul_div]
-  apply (eq_div_iff (show d a ≠ 0 from ribbonDimension_ne_zero r a)).mpr
-  rw [sMatrix_product, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun l _ => ?_
-  change S a l * (fusionMultiplicity ℂ i.rep b.rep l.rep : ℂ) * d a = _
-  rw [sMatrix_swap r a l, mul_comm (S l a)]
+  simp_rw [sMatrix_swap r i]
+  exact sMatrix_mul_fusionMatrix_over ℂ r i
 
 end CatLib.FusionCenter

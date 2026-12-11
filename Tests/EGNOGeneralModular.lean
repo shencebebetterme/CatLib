@@ -1,0 +1,69 @@
+import CatLib.Modular.GaussSumTorsion
+import CatLib.Modular.NormalizedRibbon
+import CatLib.Modular.DatumArithmetic
+import CatLib.Modular.SphericalClassEquation
+import CatLib.RepresentationTheory.ClassOperators
+
+/-! # EGNO §§8.13–20 and 9.3 over the ground field -/
+
+open CategoryTheory CatLib CatLib.FusionCenter
+open scoped Classical MatrixGroups
+
+section
+variable {k C : Type*} [Field k] [IsAlgClosed k] [Category* C] [FusionCategory k C]
+    [BraidedCategory C] [Fintype (SimpleClass C)] (r : RibbonStructure C) (hm : r.IsModular k)
+
+local notation "L" => SimpleClass C
+local notation "S" => r.sMatrix k
+local notation "d" => ribbonSimpleDimensionOver k r
+local notation "D" => ∑ a : L, d a ^ 2
+
+-- These tests deliberately have no characteristic restriction.
+example (i j m : L) :
+    D * (fusionMultiplicity k i.rep j.rep m.rep : k) =
+      ∑ a : L, S a i * S a j * S a (fusionDualClass k m) / d a :=
+  categorical_verlinde_over k r hm i j m
+
+example : positiveGaussSum k r * negativeGaussSum k r = D :=
+  positive_mul_negativeGaussSum k r hm
+
+example {z : k} (hz : z ^ 2 = D) : IsOfFinOrder (positiveGaussSum k r / z) :=
+  normalizedGaussSum_isOfFinOrder k r hm hz
+
+example : IsUnit (normalizedRibbonMatrix k r) :=
+  (normalizedRibbonMatrix_isUnit_iff k r).mpr hm
+
+example : ∃ ρ : SL(2, ℤ) →* PGL(L, k),
+    ρ ModularGroup.S = Matrix.ProjGenLinGroup.mk (isUnit_sMatrix_over k r hm).unit ∧
+    ρ ModularGroup.T = Matrix.ProjGenLinGroup.mk (ribbonTranslationGLOver k r) :=
+  exists_ribbonProjectiveRepresentation_over k r hm
+
+-- No modularity assumption is available in this example.
+example [CharZero k] (X : C) [Simple X] : IsIntegral ℤ (D / ribbonTrace k r X (𝟙 X)) :=
+  ribbonDimension_div_simple k r X
+end
+
+section
+variable {K I : Type*} [Field K] [Fintype I] [DecidableEq I] (M : ModularDatum K I)
+
+example (i : I) : IsIntegral ℤ ((∑ a, M.S M.vacuum a ^ 2) / M.S M.vacuum i ^ 2) :=
+  M.codegree_isIntegral i
+
+example (σ : integralClosure ℤ K →+* ℂ) (z : ℂ) (hz : z ^ 2 = σ M.integralGlobalDimension) :
+    Matrix.of (fun i j => σ (M.integralEntry i j) / z) ∈ Matrix.unitaryGroup I ℂ :=
+  M.normalized_totallyUnitary σ hz
+end
+
+example {k G V : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Fintype G]
+    [AddCommGroup V] [Module k V] [FiniteDimensional k V] (ρ : Representation k G V)
+    [ρ.IsIrreducible] : Module.finrank k V ∣ Fintype.card G :=
+  FiniteGroupCharacter.characterDegreeDividesOrder ρ
+
+#print axioms CatLib.FusionCenter.categorical_verlinde_over
+#print axioms CatLib.FusionCenter.exists_ribbonProjectiveRepresentation_over
+#print axioms CatLib.FusionCenter.normalizedGaussSum_isOfFinOrder
+#print axioms CatLib.ModularDatum.normalized_totallyUnitary
+#print axioms CatLib.FusionCenter.ribbonDimension_div_simple
+#print axioms CatLib.FusionCenter.sphericalClassEquation
+#print axioms CatLib.FusionCenter.sphericalClass_divisibility
+#print axioms CatLib.FiniteGroupCharacter.characterDegreeDividesOrder

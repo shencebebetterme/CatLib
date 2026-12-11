@@ -15,23 +15,38 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory CatLib
 open CatLib.FusionCenter
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
+section
+variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Abelian C] [Linear k C] [MonoidalCategory C]
+  [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C] [Fintype (SimpleClass C)]
+  (p : PivotalStructure C) (χ : GrothendieckRing C →+* k)
+
+/-- Pivotal dimension extends to a character on the Grothendieck ring. -/
+def pivotalCharacterOver : GrothendieckRing C →+* k :=
+  GrothendieckRing.lift (pivotalDimension k p)
+    (fun e => congrArg (TensorCategory.unitEndEquiv (C := C) (k := k)).symm (pivotalDimension_iso p e))
+    (fun S hs => by
+      rw [pivotalDimension_sum_simples k p S.X₂, pivotalDimension_sum_simples k p S.X₁,
+        pivotalDimension_sum_simples k p S.X₃]
+      simp only [fusion_hom_finrank_shortExact k _ S hs, Nat.cast_add, add_mul, Finset.sum_add_distrib])
+    (pivotalDimension_tensor k p) (pivotalDimension_unit_over k p)
+
+@[simp] theorem pivotalCharacterOver_of (X : C) :
+    pivotalCharacterOver k p (GrothendieckRing.of X) = pivotalDimension k p X :=
+  GrothendieckRing.lift_of ..
+
+end
+
 variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]
   [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory ℂ C] [Fintype (SimpleClass C)]
   (p : PivotalStructure C) (χ : GrothendieckRing C →+* ℂ)
 
 /-- Pivotal dimension extends to a character on the Grothendieck ring. -/
 def pivotalCharacter : GrothendieckRing C →+* ℂ :=
-  GrothendieckRing.lift (pivotalDimension ℂ p)
-    (fun e => congrArg (TensorCategory.unitEndEquiv (C := C) (k := ℂ)).symm (pivotalDimension_iso p e))
-    (fun S hs => by
-      rw [pivotalDimension_sum_simples ℂ p S.X₂, pivotalDimension_sum_simples ℂ p S.X₁,
-        pivotalDimension_sum_simples ℂ p S.X₃]
-      simp only [fusion_hom_finrank_shortExact ℂ _ S hs, Nat.cast_add, add_mul, Finset.sum_add_distrib])
-    (pivotalDimension_tensor ℂ p) (pivotalDimension_unit p)
+  pivotalCharacterOver ℂ p
 
 @[simp] theorem pivotalCharacter_of (X : C) :
     pivotalCharacter p (GrothendieckRing.of X) = pivotalDimension ℂ p X :=
-  GrothendieckRing.lift_of ..
+  pivotalCharacterOver_of ℂ p X
 
 /-- The formal codegree of a one-dimensional character fixed by duality. -/
 def codegree : ℂ := ∑ i : SimpleClass C, χ (GrothendieckRing.of i.rep) ^ 2

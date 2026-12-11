@@ -12,6 +12,25 @@ noncomputable section
 namespace CatLib.FusionCenter
 open CategoryTheory MonoidalCategory
 
+section
+variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Abelian C]
+  [Linear k C] [MonoidalCategory C] [RigidCategory C] [MonoidalPreadditive C]
+  [IsFusionCategory k C] [BraidedCategory C]
+
+/-- The balancing relation turns the S-entry weighted by the two twists
+into the trace of the twist on the tensor product. -/
+theorem twist_mul_sMatrix_over (r : RibbonStructure C) (i j : SimpleClass C) :
+    twistScalar k r i * twistScalar k r j * r.sMatrix k i j =
+      ribbonTrace k r (i.rep ⊗ j.rep) (r.θ.hom.app (i.rep ⊗ j.rep)) := by
+  rw [r.tensor, ← twistScalar_smul_id k r i, ← twistScalar_smul_id k r j]
+  simp only [tensorHom_def, MonoidalLinear.smul_whiskerRight, MonoidalLinear.whiskerLeft_smul,
+    id_whiskerRight, whiskerLeft_id, Linear.comp_smul,
+    Category.comp_id, smul_smul, map_smul, smul_eq_mul]
+  rw [mul_comm (twistScalar k r i) (twistScalar k r j)]
+  rfl
+
+end
+
 variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]
   [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory ℂ C] [BraidedCategory C]
 
@@ -24,13 +43,8 @@ theorem sMatrix_swap (r : RibbonStructure C) (i j : SimpleClass C) :
 into the trace of the twist on the tensor product. -/
 theorem twist_mul_sMatrix (r : RibbonStructure C) (i j : SimpleClass C) :
     twistScalar ℂ r i * twistScalar ℂ r j * r.sMatrix ℂ i j =
-      ribbonTrace ℂ r (i.rep ⊗ j.rep) (r.θ.hom.app (i.rep ⊗ j.rep)) := by
-  rw [r.tensor, ← twistScalar_smul_id ℂ r i, ← twistScalar_smul_id ℂ r j]
-  simp only [tensorHom_def, MonoidalLinear.smul_whiskerRight, MonoidalLinear.whiskerLeft_smul,
-    id_whiskerRight, whiskerLeft_id, Linear.comp_smul,
-    Category.comp_id, smul_smul, map_smul, smul_eq_mul]
-  rw [mul_comm (twistScalar ℂ r i) (twistScalar ℂ r j)]
-  rfl
+      ribbonTrace ℂ r (i.rep ⊗ j.rep) (r.θ.hom.app (i.rep ⊗ j.rep)) :=
+  twist_mul_sMatrix_over ℂ r i j
 
 /-- Tensoring both labels with a self-inverse object preserves the
 twist-weighted S-entry. -/

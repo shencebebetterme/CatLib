@@ -116,6 +116,22 @@ theorem center_globalDimension_square_over
   change χ (GrothendieckRing.of (inductionEnd i.rep)) = _
   simpa only [hdual, ← sq] using character_induction_over k χ i.rep
 
+/-- The ribbon dimension of the Drinfeld center of a spherical fusion category
+is the square of its pivotal global dimension. -/
+theorem center_ribbon_globalDimension_square_over (p : PivotalStructure C) (r : RibbonStructure (Center C))
+    (ht : CenterTwistInducedBy p r.toBraidingTwist)
+    (hdual : ∀ i : SimpleClass C, pivotalDimension k p (i.repᘁ : C) = pivotalDimension k p i.rep) :
+    ∑ b : SimpleClass (Center C), ribbonTrace k r b.rep (𝟙 _) ^ 2 =
+      (∑ i : SimpleClass C, pivotalDimension k p i.rep ^ 2) ^ 2 := by
+  simp_rw [centerDimension_eq_pivotalDimension_over k p r ht]
+  apply induction_gram_square k (pivotalDimension k p) (pivotalDimension_sum_simples k p)
+  intro i
+  change pivotalDimension k p (inductionEnd i.rep) = _
+  unfold inductionEnd
+  rw [pivotalDimension_biproduct, Finset.sum_mul]
+  simp_rw [pivotalDimension_tensor, hdual]
+  exact Finset.sum_congr rfl fun j _ => by ring
+
 end
 
 variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]
@@ -144,14 +160,7 @@ theorem center_ribbon_globalDimension_square (p : PivotalStructure C) (r : Ribbo
     (ht : CenterTwistInducedBy p r.toBraidingTwist)
     (hdual : ∀ i : SimpleClass C, pivotalDimension ℂ p (i.repᘁ : C) = pivotalDimension ℂ p i.rep) :
     ∑ b : SimpleClass (Center C), ribbonTrace ℂ r b.rep (𝟙 _) ^ 2 =
-      (∑ i : SimpleClass C, pivotalDimension ℂ p i.rep ^ 2) ^ 2 := by
-  simp_rw [centerDimension_eq_pivotalDimension p r ht]
-  apply induction_gram_square ℂ (pivotalDimension ℂ p) (pivotalDimension_sum_simples ℂ p)
-  intro i
-  change pivotalDimension ℂ p (inductionEnd i.rep) = _
-  unfold inductionEnd
-  rw [pivotalDimension_biproduct, Finset.sum_mul]
-  simp_rw [pivotalDimension_tensor, hdual]
-  exact Finset.sum_congr rfl fun j _ => by ring
+      (∑ i : SimpleClass C, pivotalDimension ℂ p i.rep ^ 2) ^ 2 :=
+  center_ribbon_globalDimension_square_over ℂ p r ht hdual
 
 end CatLib.FusionCenter

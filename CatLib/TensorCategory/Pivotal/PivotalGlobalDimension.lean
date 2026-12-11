@@ -20,21 +20,33 @@ open scoped ComplexConjugate
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 
+section
+variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Abelian C] [Linear k C] [MonoidalCategory C]
+  [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C] [Fintype (SimpleClass C)]
+
+omit [Fintype (SimpleClass C)] in
+/-- The unit is simple and is its own tensor square, so its nonzero pivotal
+dimension is one. -/
+theorem pivotalDimension_unit_over (p : PivotalStructure C) : pivotalDimension k p (𝟙_ C) = 1 := by
+  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
+  let d := pivotalDimension k p (𝟙_ C)
+  have hn : d ≠ 0 := fun h => simple_leftQuantumTrace_ne_zero k (𝟙_ C) (p.iso.app (𝟙_ C))
+    ((map_eq_zero_iff (TensorCategory.unitEndEquiv (C := C) (k := k)).symm
+      (TensorCategory.unitEndEquiv (C := C) (k := k)).symm.injective).mp h)
+  have h : d * d = d := (pivotalDimension_tensor k p (𝟙_ C) (𝟙_ C)).symm.trans
+    (congrArg (TensorCategory.unitEndEquiv (C := C) (k := k)).symm (pivotalDimension_iso p (λ_ (𝟙_ C))))
+  exact (mul_eq_left₀ hn).mp (by simpa [mul_comm] using h)
+
+end
+
 variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]
   [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory ℂ C] [Fintype (SimpleClass C)]
 
 omit [Fintype (SimpleClass C)] in
 /-- The unit is simple and is its own tensor square, so its nonzero pivotal
 dimension is one. -/
-theorem pivotalDimension_unit (p : PivotalStructure C) : pivotalDimension ℂ p (𝟙_ C) = 1 := by
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit ℂ
-  let d := pivotalDimension ℂ p (𝟙_ C)
-  have hn : d ≠ 0 := fun h => simple_leftQuantumTrace_ne_zero ℂ (𝟙_ C) (p.iso.app (𝟙_ C))
-    ((map_eq_zero_iff (TensorCategory.unitEndEquiv (C := C) (k := ℂ)).symm
-      (TensorCategory.unitEndEquiv (C := C) (k := ℂ)).symm.injective).mp h)
-  have h : d * d = d := (pivotalDimension_tensor ℂ p (𝟙_ C) (𝟙_ C)).symm.trans
-    (congrArg (TensorCategory.unitEndEquiv (C := C) (k := ℂ)).symm (pivotalDimension_iso p (λ_ (𝟙_ C))))
-  exact (mul_eq_left₀ hn).mp (by simpa [mul_comm] using h)
+theorem pivotalDimension_unit (p : PivotalStructure C) : pivotalDimension ℂ p (𝟙_ C) = 1 :=
+  pivotalDimension_unit_over ℂ p
 
 private theorem dimension_norm_sum_pos (p : PivotalStructure C) :
     0 < ∑ i : SimpleClass C, Complex.normSq (pivotalDimension ℂ p i.rep) := by
