@@ -15,6 +15,7 @@ public import CatLib.TensorCategory.Module.DualIndecomposable
 public import CatLib.TensorCategory.Module.DoubleDualExact
 public import CatLib.TensorCategory.Module.PostcompositionExact
 public import CatLib.TensorCategory.Module.MoritaTwoEquivalence
+public import CatLib.TensorCategory.Module.MoritaCompositionWitness
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 public import CatLib.FusionCategory.Sphericalization.CanonicalCover
 public import CatLib.FusionCategory.Dimension.MoritaConsequences
@@ -603,13 +604,14 @@ end
 #check MoritaDualEquivalence
 #check AreCategoricallyMoritaEquivalent
 
--- Proposition 7.12.18 · p. 158. Categorical Morita equivalence is reflexive, symmetric and
--- transitive. Partial proof. The regular module gives reflexivity. Symmetry and transitivity use
--- the fusion center criterion over an algebraically closed field of characteristic zero. General
--- finite tensor categories remain.
+-- Proposition 7.12.18 · p. 158. Categorical Morita equivalence is an equivalence relation on
+-- finite tensor categories. Finiteness and faithfulness of the module witnesses follow from
+-- the scalar unit of the partner. Apply the second dual to reverse a comparison and use
+-- Theorem 7.12.16 on objects and endofunctors to compose comparisons.
 #check areCategoricallyMoritaEquivalent_refl
-#check AreCategoricallyMoritaEquivalent.symm
-#check AreCategoricallyMoritaEquivalent.trans
+#check AreCategoricallyMoritaEquivalent.exists_finite_faithful
+#check AreCategoricallyMoritaEquivalent.symm_of_finiteTensor
+#check AreCategoricallyMoritaEquivalent.trans_of_finiteTensor
 
 -- Example 7.12.19 · p. 158. The dual of Vec_G relative to Vec is Rep(G).
 
