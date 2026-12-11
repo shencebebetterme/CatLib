@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Grading.PicardMultiplication
+public import CatLib.TensorCategory.Module.BalancedTriple
 
 /-!
 # Triple products of homogeneous bimodule categories
@@ -44,5 +45,12 @@ def tripleRight (g h l : G) :
 /-- A choice of reassociations with the two degrees of multiplication
 recorded in the functors. -/
 abbrev Reassociation := ∀ g h l, P.tripleLeft g h l ≅ P.tripleRight g h l
+
+/-- The reassociations respect both outer actions and the two internal
+balancings, without imposing a pentagon on quadruples. -/
+def CompatibleReassociation (a : P.Reassociation) : Prop :=
+  ∀ g h l, BalancedBifunctor.IsReassociation (P.product g h).outer
+    (P.productTo (mul_assoc g h l)).outer (P.product h l).outer
+    (P.product g (h*l)).outer (a g h l)
 
 end CatLib.PicardMultiplication
