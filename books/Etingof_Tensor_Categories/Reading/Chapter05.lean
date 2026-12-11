@@ -1,6 +1,6 @@
 module
 
-public import CatLib.TensorCategory.Reconstruction.Classification
+public import CatLib.TensorCategory.Reconstruction.HopfClassification
 
 public import CatLib.HopfAlgebra.Quantum.TwistedDoubleAntipode
 
@@ -95,10 +95,21 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 /-! ### §5.3. Hopf algebras -/
 
--- Proposition 5.3.1 · p. 94. The left and right convolution products of the antipode with the identity
--- both equal the unit composed with the counit.
-#check HopfAlgebra.mul_antipode_rTensor_comul
-#check HopfAlgebra.mul_antipode_lTensor_comul
+-- Proposition 5.3.1 · p. 94. Transpose the endomorphism at X* using the image under F of the
+-- dual pairing. EGNO calls X* the left dual, written Xᘁ in Mathlib. The two contractions
+-- of the coproduct reduce by naturality at evaluation and coevaluation to ε times the identity.
+-- This constructs the antipode from one-sided duality and proves both convolution laws.
+#check FiberEnd.antipode
+#check FiberEnd.antipode_app
+#check FiberEnd.antipode_evaluation
+#check FiberEnd.antipode_coevaluation
+#check FiberEnd.coevaluation_mul_antipode
+#check FiberEnd.mul_antipode_evaluation
+#check FiberEnd.coevaluation_comul
+#check FiberEnd.comul_evaluation
+#check FiberEnd.mul_antipode_lTensor_comul
+#check FiberEnd.mul_antipode_rTensor_comul
+#check FiberEnd.hopfOfFiberFunctor
 
 -- Definition 5.3.2 · p. 94. An antipode on a bialgebra is a linear map satisfying the two convolution
 -- inverse laws. Mathlib's HopfAlgebra packages this data.
@@ -115,9 +126,21 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check HopfAlgebra.antipode_one
 #check HopfAlgebra.counit_antipode
 
--- Corollary 5.3.7 · p. 95. Statement only. On a finite-dimensional H-module, the transpose of the action
--- precomposed with S defines the left dual. An invertible S gives the right dual using S⁻¹, hence
--- rigidity.
+-- Corollary 5.3.7 · p. 95. On the ordinary dual vector space the transpose of ρ(S(a))
+-- gives EGNO's left dual (Mathlib's right dual). For bijective S, use S⁻¹ for the opposite
+-- dual and transport the first pairing along the bidual isomorphism. Only the representations
+-- must be finite-dimensional. The evaluation and coevaluation are the ordinary ones in Vec.
+#check FiniteModuleRep.dual_ρ_apply
+#check FiniteModuleRep.dualEvaluation_apply
+#check FiniteModuleRep.dualCoevaluation_apply
+#check FiniteModuleRep.exactPairing
+#check FiniteModuleRep.rightRigidCategory
+#check FiniteModuleRep.inverseDual_ρ_apply
+#check FiniteModuleRep.bidualIso
+#check FiniteModuleRep.inverseExactPairing
+#check FiniteModuleRep.inverseEvaluation_apply
+#check FiniteModuleRep.inverseCoevaluation_apply
+#check FiniteModuleRep.rigidCategory
 
 -- Remark 5.3.8 · p. 96. The analogous dual coactions on a finite-dimensional comodule are obtained by
 -- transposing the coefficient matrix and applying S or S⁻¹.
@@ -134,15 +157,27 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- separate bijectivity axiom.
 #check HopfAlgebra
 
--- Theorem 5.3.12 · p. 96. Statement only. Finite tensor categories equipped with a fiber functor
--- correspond, up to compatible equivalence, to finite-dimensional Hopf algebras up to isomorphism, via
--- endomorphisms and finite representations.
+-- Theorem 5.3.12 · p. 96. Restrict the bijection of 5.2.3 using the antipode of 5.3.1
+-- and rigidity from 5.3.7. Every bialgebra isomorphism between Hopf algebras respects S.
+-- The two maps on classes use the chosen fiber functor and the representation category.
+-- Bijectivity in the book's convention follows from 5.3.15.
+#check antipode_bialgEquiv
+#check TensorFiberPair.tensorCategory
+#check TensorFiberPair.antipode_bijective
+#check TensorFiberPair.endHopfAlgebra
+#check FiniteHopfAlgebra.antipode_bijective
+#check FiniteHopfAlgebra.representations
+#check TensorFiberPair.classification
 
--- Proposition 5.3.15 · p. 96. In finite dimension the existence of an antipode implies its
--- bijectivity. Partial proof. CatLib proves bijectivity for the twisted double construction,
--- including its untwisted case. General finite-dimensional Hopf algebras remain.
-#check finiteAntipodeStatement
-#check TwistedDouble.antipode_bijective
+-- Proposition 5.3.15 · pp. 96–97. In finite dimension an antipode is bijective.
+-- Project onto a stabilized image of an even power of S. This algebra map agrees with
+-- the identity on that image. The two contractions of the triple coproduct give uniqueness
+-- of the convolution inverse, so agreement descends one power at a time to all of H.
+#check algHom_ext_of_antipode
+#check algHom_ext_of_antipode_pow
+#check rangeProjection
+#check antipodeEvenPower
+#check finite_antipode_bijective
 
 -- Remark 5.3.16 · p. 97. Invertibility in 5.3.15 also follows categorically from the equivalence given by
 -- dualization in 4.2.10.

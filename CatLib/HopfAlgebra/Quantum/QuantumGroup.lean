@@ -53,8 +53,8 @@ structure IsBialgebraTwist (k : Type*) [Field k] {H : Type*} [Ring H] [Bialgebra
   cocycle : (Coalgebra.comul (R := k)).lTensor H J.val * ((1 : H) ⊗ₜ[k] J.val) =
     TensorProduct.assoc k H H H ((Coalgebra.comul (R := k)).rTensor H J.val * (J.val ⊗ₜ[k] (1 : H)))
 
-/-- Statement only (5.3.15). Finite dimensionality forces bijectivity of the
-antipode of `H`, for any field `k`. -/
+/-- Formulation of EGNO 5.3.15. The proof over every field is
+`CatLib.finite_antipode_bijective` in `CatLib.HopfAlgebra.FiniteAntipode`. -/
 def finiteAntipodeStatement (k H : Type*) [Field k] [Ring H] [HopfAlgebra k H]
     [FiniteDimensional k H] : Prop := HasBijectiveAntipode k H
 
