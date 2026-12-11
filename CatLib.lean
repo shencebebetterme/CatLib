@@ -97,6 +97,8 @@ public import CatLib.HopfAlgebra.QuantumDouble.Semisimple
 public import CatLib.HopfAlgebra.IntegralPairingRight
 public import CatLib.TensorCategory.Module.HopfBimoduleDeligne
 public import CatLib.TensorCategory.Distinguished.RadfordUnitComparison
+public import CatLib.TensorCategory.Module.UnimodularFrobenius
+public import CatLib.CategoryTheory.Abelian.DeligneExact
 public import CatLib.CategoryTheory.Monoidal.Duality.DualBraiding
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification

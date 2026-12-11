@@ -1,0 +1,10 @@
+import CatLib.CategoryTheory.Abelian.DeligneExact
+
+open CatLib
+
+#check DeligneTensorProduct.mono_map_pair
+#check DeligneTensorProduct.preservesFiniteLimits_left
+#check DeligneTensorProduct.preservesFiniteLimits_right
+#print axioms DeligneTensorProduct.exterior_projectives_hom_ext
+#print axioms DeligneTensorProduct.preservesFiniteLimits_left
+#print axioms DeligneTensorProduct.preservesFiniteLimits_right

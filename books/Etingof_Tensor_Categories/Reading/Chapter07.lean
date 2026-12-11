@@ -41,6 +41,7 @@ public import CatLib.HopfAlgebra.QuantumDouble.Semisimple
 public import CatLib.HopfAlgebra.IntegralPairingRight
 public import CatLib.TensorCategory.Module.HopfBimoduleDeligne
 public import CatLib.TensorCategory.Distinguished.RadfordUnitComparison
+public import CatLib.TensorCategory.Module.UnimodularFrobenius
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 public import CatLib.FusionCategory.Sphericalization.CanonicalCover
@@ -1158,16 +1159,28 @@ end
 
 /-! ### §7.20. The canonical Frobenius algebra of a unimodular category -/
 
--- Proposition 7.20.1 · p. 178. Statement only. Transporting the dual of multiplication through the
--- canonical self-duality φ of A gives a coassociative coproduct and transports the dual of its unit
--- to a counit.
+-- Proposition 7.20.1 · p. 178. For a right-module isomorphism A* ≅ A, transport the dual
+-- of multiplication and the dual of the unit by (7.67) and (7.68). The two triangle
+-- identities give a counital coalgebra and its coproduct satisfies both bimodule equations.
+#check FrobeniusPairing.ofRegularIso
+#check FrobeniusPairing.ofRegularIso_comul
+#check FrobeniusPairing.ofRegularIso_counit
+#check FrobeniusPairing.isFrobenius_ofRegularIso
 
 -- Definition 7.20.3 · p. 178. The coproduct of a Frobenius algebra object intertwines
 -- multiplication on both sides.
 #check IsFrobeniusAlgebraObject
 
--- Corollary 7.20.4 · p. 178. Statement only. The canonical algebra of a unimodular multitensor
--- category is Frobenius in C ⊠ Cᵒᵖ.
+-- Corollary 7.20.4 · p. 178. The canonical algebra of a unimodular multitensor category
+-- is Frobenius. Duality at the unit extends to the enveloping category from an exterior
+-- projective generator. Restricted Yoneda gives (7.66). Apply Proposition 7.20.1.
+-- For a simple unit this formulation of unimodularity agrees with Definition 6.5.7.
+#check isUnimodularMultitensorCategory_iff
+#check DeligneTensorProduct.isUnimodular
+#check HopfBimodule.envelopingExactAction
+#check HopfBimodule.unimodularRegularIso
+#check HopfBimodule.canonical_isFrobenius_of_product
+#check HopfBimodule.envelopingAlgebra_frobenius
 
 -- Remark 7.20.5 · p. 178. The Frobenius structure can depend on φ even up to isomorphism. In a
 -- tensor category, multiplying φ by t ∈ kˣ scales the coproduct by t and the counit by t⁻¹.

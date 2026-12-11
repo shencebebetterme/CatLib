@@ -20,6 +20,7 @@ public import CatLib.HopfAlgebra.FiniteDualCoalgebra
 public import CatLib.HopfAlgebra.Coalgebra
 public import CatLib.CategoryTheory.Abelian.CompositionFactors
 public import CatLib.CategoryTheory.Abelian.Deligne
+public import CatLib.CategoryTheory.Abelian.DeligneExact
 public import CatLib.CategoryTheory.Abelian.Filtrations
 public import CatLib.Models.GradedVec.Finiteness
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
@@ -501,13 +502,17 @@ end
 -- Proposition 1.11.2 · p. 15. The locally finite Deligne product exists and is unique up to unique
 -- compatible equivalence. Coalgebras realize it by tensor product. The external product is biexact
 -- with the tensor Hom formula, and biexact bifunctors induce exact functors. Partial proof. The
--- comparison gives uniqueness. CatLib constructs split semisimple products and labels their
--- simples. General coalgebra realization, exactness and Hom comparison remain.
+-- comparison gives uniqueness. With enough projectives the linear Deligne property gives
+-- the Hom formula and separate exactness. General locally finite existence, coalgebra
+-- realization, and exactness of the functor induced by a biexact bifunctor remain.
 #check DeligneTensorProduct.comparison
 #check DeligneTensorProduct.comparisonTensorIso
 #check DeligneTensorProduct.ofSplitSemisimple
 #check DeligneTensorProduct.simpleEquiv
 #check DeligneTensorProduct.simpleEquivRepIso
+#check DeligneTensorProduct.homEquiv
+#check DeligneTensorProduct.preservesFiniteLimits_left
+#check DeligneTensorProduct.preservesFiniteLimits_right
 
 /-! ### §1.12. The finite dual of an algebra -/
 
