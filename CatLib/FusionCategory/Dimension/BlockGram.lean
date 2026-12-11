@@ -4,7 +4,7 @@ public import CatLib.FusionCategory.Dimension.BlockTraceTensor
 public import CatLib.FusionCategory.Dimension.BlockSignedMultiplicity
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 import all CatLib.TensorCategory.Pivotal.BalancedMultiplicity
-import all CatLib.TensorCategory.Pivotal.PairedTrace
+public import CatLib.TensorCategory.Pivotal.PairedTrace
 
 /-! # A Gram matrix for the squared norm of a multifusion simple
 
@@ -74,7 +74,7 @@ omit [CharZero k] in
 private theorem norm_product {X : C} [Simple X] (s : X ≅ (doubleDual C).obj X) :
     blockNormOfIso k u v s = unitComponent k u (leftQuantumTrace s.hom) *
       unitComponent k v (leftQuantumTrace (rightAdjointMate s.inv)) := by
-  have h := rightClosure s (𝟙 X)
+  have h := dualQuantumTrace_eq_closure s (𝟙 X)
   simp only [rightAdjointMate_id, whiskerLeft_id, Category.id_comp] at h
   exact congrArg (unitComponent k u (leftQuantumTrace s.hom) * ·)
     (congrArg (unitComponent k v) (End.ext h.symm))

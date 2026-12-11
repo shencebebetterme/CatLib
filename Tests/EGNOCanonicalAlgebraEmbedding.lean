@@ -1,0 +1,6 @@
+import CatLib.TensorCategory.Center.CanonicalAlgebraEmbedding
+
+#check CatLib.CentralEnd.equivalenceOfCanonicalEmbedding
+#check CatLib.CentralEnd.morita_of_canonical_embedding
+#print axioms CatLib.CentralEnd.equivalenceOfCanonicalEmbedding
+#print axioms CatLib.CentralEnd.morita_of_canonical_embedding

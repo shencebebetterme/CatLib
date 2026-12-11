@@ -1,7 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Dimension.BlockTraceFunctional
-import all CatLib.TensorCategory.Pivotal.PairedTrace
+public import CatLib.TensorCategory.Pivotal.PairedTrace
 
 /-! # Balanced tensor products measured at the unit
 
@@ -33,9 +33,9 @@ theorem MeasuredBalanced.dual {X : C} {s : X ≅ (doubleDual C).obj X} (hs : Mea
 
 private theorem closure_eq {X : C} [Simple X] (x : X ≅ (doubleDual C).obj X)
     (hx : MeasuredBalanced k l x) (f : X ⟶ X) :
-    l (η_ X (Xᘁ) ≫ f ▷ (Xᘁ : C) ≫ capL x) = l (cupR x ≫ (Xᘁ : C) ◁ f ≫ ε_ X (Xᘁ)) := by
-  have hl := leftClosure x (𝟙 X)
-  have hr := rightClosure x (𝟙 X)
+    l (η_ X (Xᘁ) ≫ f ▷ (Xᘁ : C) ≫ bidualCap x) = l (bidualCup x ≫ (Xᘁ : C) ◁ f ≫ ε_ X (Xᘁ)) := by
+  have hl := leftQuantumTrace_eq_closure x (𝟙 X)
+  have hr := dualQuantumTrace_eq_closure x (𝟙 X)
   simp only [rightAdjointMate_id, Category.id_comp, id_whiskerRight, whiskerLeft_id] at hl hr
   have h := (congrArg l hl).symm.trans (hx.trans (congrArg l hr))
   obtain ⟨c,hc⟩ := endomorphism_simple_eq_smul_id k f
@@ -52,6 +52,6 @@ theorem measured_tensor_balanced {X Y : C} [Simple X] [Simple Y]
     l (leftQuantumTrace (f ≫ t.hom)).asHom = l (leftQuantumTrace (fᘁ ≫ t.invᘁ)).asHom := by
   dsimp only
   rw [tensorLeftClosure, tensorRightClosure, closure_eq k l x hx, ← closure_eq k l y hy]
-  exact congrArg l (close_interchange _ _ _ _ f)
+  exact congrArg l (partialTrace_interchange _ _ _ _ f)
 
 end CatLib.BlockMorita

@@ -1,0 +1,4 @@
+import CatLib.TensorCategory.Condensation.AlgebraIso
+
+#check CatLib.RightModules.restrictIsoEquivalence
+#print axioms CatLib.RightModules.restrictIsoEquivalenceNegativeMonoidal

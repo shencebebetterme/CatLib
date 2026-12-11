@@ -1,0 +1,7 @@
+import CatLib.TensorCategory.Center.TransportedInduction
+
+#check CatLib.CentralEnd.transportedAlgebraModules
+#check CatLib.CentralEnd.transportedAlgebraModulesMonoidal
+#check CatLib.CentralEnd.isIso_of_mono_transportedAlgebra
+#print axioms CatLib.CentralEnd.transportedAlgebraModulesMonoidal
+#print axioms CatLib.CentralEnd.isIso_of_mono_transportedAlgebra

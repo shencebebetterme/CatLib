@@ -1,0 +1,8 @@
+import CatLib.TensorCategory.Center.ExactCenterCriterion
+
+#check CatLib.FiniteTensorCategory.globalFPDim_reverse
+#check CatLib.DualModuleCategory.exists_epi_centralTranslation
+#check CatLib.DualModuleCategory.dominant_of_exact_centralTranslations
+#print axioms CatLib.FiniteTensorCategory.globalFPDim_reverse
+#print axioms CatLib.DualModuleCategory.exists_epi_centralTranslation
+#print axioms CatLib.morita_of_centers_of_exact_centralTranslations

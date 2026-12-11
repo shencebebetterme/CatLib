@@ -1,5 +1,6 @@
 module
 
+public import CatLib.TensorCategory.Semisimple.GrothendieckRing
 public import CatLib.FusionCategory.Grothendieck.GrothendieckEquiv
 public import CatLib.FusionCategory.ModuleSupport
 public import CatLib.FusionRing.Dimension.PositiveModulePerron
@@ -97,7 +98,8 @@ theorem ModuleEquivalence.moduleActionMatrix_map {N : Type*} [Category* N] [Abel
 
 end Action
 
-variable [FusionCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
+section Representation
+variable [MultifusionCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
     [LinearModuleCategory C M k]
 
 /-- Decompose the acting object to obtain `N(X) = ∑ᵢ [X : i] N(i)`. -/
@@ -146,9 +148,10 @@ def moduleActionRepresentation : GrothendieckRing C →+* Matrix L L ℤ :=
       ext t s
       exact congrArg Nat.cast (Linear.homCongr k (Iso.refl t.rep) ((actionRight C s.rep).mapIso e)).finrank_eq)
     (fun S h => by
+      let (i : I) : Projective i.rep := projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) _
       rw [moduleActionMatrix_expand k S.X₂,moduleActionMatrix_expand k S.X₁,
         moduleActionMatrix_expand k S.X₃]
-      simp only [fusion_hom_finrank_shortExact k _ S h,
+      simp only [finrank_projectiveHom_shortExact k _ S h,
         Nat.cast_add, add_smul, Finset.sum_add_distrib])
     (moduleActionMatrix_tensor k ss) (moduleActionMatrix_unit k)
 
@@ -164,6 +167,12 @@ theorem moduleActionMatrix_rightDual (X : C) :
   ext t s
   exact congrArg Nat.cast (((ss ((Xᘁ) ⊙ₗ s.rep)).finrank_simple_swap k t).trans
     (LinearAdjunction.homEquiv k (actionDualAdjunction M X (Xᘁ)) s.rep t.rep).finrank_eq.symm)
+
+end Representation
+
+variable [FusionCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
+    [LinearModuleCategory C M k] [Fintype (SimpleClass M)] (ss : ∀ m : M, IsFiniteSemisimple m)
+    [Fintype (SimpleClass C)]
 
 namespace Categorification
 

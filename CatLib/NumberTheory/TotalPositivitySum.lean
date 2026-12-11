@@ -1,0 +1,37 @@
+module
+
+public import CatLib.NumberTheory.TotalPositivity
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+
+/-! # A nonempty sum of totally positive algebraic elements -/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.IsTotallyPositiveAlgebraic
+
+variable {k : Type*} [Field k] [CharZero k] {ι : Type*} [Fintype ι] [Nonempty ι]
+
+theorem sum {a : ι → k} (h : ∀ i, IsTotallyPositiveAlgebraic (a i)) :
+    IsTotallyPositiveAlgebraic (∑ i, a i) := by
+  classical
+  let b (i : ι) : algebraicClosure ℚ k := ⟨a i, (h i).choose⟩
+  let x := ∑ i, b i
+  have hx : (x : k) = ∑ i, a i := by simp [x, b]
+  have mem : (∑ i, a i) ∈ algebraicClosure ℚ k := hx ▸ x.property
+  refine ⟨mem, fun σ => ?_⟩
+  choose t ht eq using fun i => (h i).choose_spec σ
+  refine ⟨∑ i, t i, Finset.sum_pos (fun i _ => ht i) Finset.univ_nonempty, ?_⟩
+  rw [show (⟨∑ i, a i, mem⟩ : algebraicClosure ℚ k) = x from Subtype.ext hx.symm]
+  simp only [x, map_sum, Complex.ofReal_sum]
+  exact Finset.sum_congr rfl fun i _ => eq i
+
+theorem ne_zero {a : k} (h : IsTotallyPositiveAlgebraic a) : a ≠ 0 := by
+  obtain ⟨mem,pos⟩ := h
+  let σ : algebraicClosure ℚ k →ₐ[ℚ] ℂ := IsAlgClosed.lift
+  obtain ⟨r,hr,eq⟩ := pos σ
+  intro z
+  have hz : (⟨_,mem⟩ : algebraicClosure ℚ k) = 0 := Subtype.ext z
+  rw [hz, map_zero] at eq
+  exact (Complex.ofReal_ne_zero.mpr hr.ne') eq.symm
+
+end CatLib.IsTotallyPositiveAlgebraic
