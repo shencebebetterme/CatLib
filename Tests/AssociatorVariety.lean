@@ -1,6 +1,6 @@
 import CatLib.FusionCategory.Deformation.AssociatorOrbit
 import CatLib.FusionCategory.Deformation.AssociatorEquivalence
-import CatLib.FusionCategory.Deformation.AssociatorBasedRing
+import CatLib.FusionCategory.Deformation.AssociatorFiniteness
 
 /-! # Clients of the polynomial associator scheme -/
 
@@ -110,3 +110,25 @@ example (h : B.IsUnital) : Nonempty ((B.recouplingRules h).Recoupling k) := ⟨Q
 #print axioms Categorification.exists_recoupling
 
 end BasedRing
+
+section Families
+universe u
+variable {R : Type*} [Ring R] {B : BasedRingData I R} [IsAlgClosed k]
+    {J : Type*} (X : J → Type u) [∀ j, Category.{0} (X j)] [∀ j, FusionCategory k (X j)]
+    (F : ∀ j, Categorification B k (X j))
+
+example (h : ∀ j, (F j).associator.InfinitesimallyRigid) :
+    ∃ T : Finset J, ∀ i, ∃ j ∈ T, (F j).BasedEquivalent (F i) :=
+  Categorification.finite_family_of_infinitesimallyRigid F h
+
+example (h : ∀ {C : Type u} [Category.{0} C] [FusionCategory k C]
+    (Q : Categorification B k C), Q.associator.InfinitesimallyRigid) :
+    Finite (Quotient (Categorification.modelSetoid.{u} B k)) :=
+  Categorification.finite_quotient_of_infinitesimallyRigid B k h
+
+#print axioms Categorification.basedEquivalent_of_mem_orbit
+#print axioms Categorification.finite_family_of_infinitesimallyRigid
+#print axioms Categorification.finite_of_infinitesimallyRigid
+#print axioms Categorification.finite_quotient_of_infinitesimallyRigid
+
+end Families
