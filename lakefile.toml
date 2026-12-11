@@ -17,6 +17,18 @@ name = "papers"
 [[lean_lib]]
 name = "results"
 
+# The dependency closure for the several-variable unit equation.
+# See vendor/SubspaceTheorems/README.md for provenance and compatibility edits.
+[[lean_lib]]
+name = "ArithmeticHeights"
+srcDir = "vendor/SubspaceTheorems"
+globs = ["ArithmeticHeights.+"]
+
+[[lean_lib]]
+name = "DiophantineApproximation"
+srcDir = "vendor/SubspaceTheorems"
+globs = ["DiophantineApproximation.+"]
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
