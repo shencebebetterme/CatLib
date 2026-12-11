@@ -1,6 +1,9 @@
 module
 
 public import CatLib.CategoryTheory.Monoidal.ActionEquiv
+public import CatLib.TensorCategory.Module.LinearActionEquiv
+public import CatLib.TensorCategory.Module.DirectSum
+public import CatLib.TensorCategory.Module.Reachability
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 public import CatLib.FusionCategory.Sphericalization.CanonicalCover
 public import CatLib.FusionCategory.Dimension.MoritaConsequences
@@ -98,16 +101,28 @@ open CategoryTheory MonoidalCategory
 -- over k. The action is k-bilinear on morphisms and exact in its C argument.
 #check LinearModuleCategory
 
--- Proposition 7.3.3 · p. 135. Such actions correspond to exact monoidal functors from C into left
--- exact endofunctors of M. Partial proof. Currying is monoidal. Identify the left-exact
--- endofunctor subcategory and prove exactness and the inverse correspondence.
-#check MonoidalLeftAction.curriedActionMopMonoidal
+-- Proposition 7.3.3 · p. 135. Currying gives a bijection with exact k-linear strong
+-- monoidal functors to left-exact endofunctors. Pointwise kernels and dual adjunctions
+-- give the two exactness assertions of the footnote, without pointwise cokernels.
+#check LeftExactEnd
+#check LeftExactEnd.forget_preservesFiniteLimits
+#check LeftExactEnd.TensorFunctor
+#check LinearModuleStructure.obj_exact
+#check LinearModuleStructure.eval_exact
+#check linearModuleCategoryEquiv
 
--- Proposition 7.3.4 · p. 135. Statement only. Componentwise action and coherence maps give the
--- direct sum of two C-module categories a C-action.
+-- Proposition 7.3.4 · p. 135. The componentwise action, associator and unitor give
+-- M₁ × M₂ its direct-sum module structure. Concatenation gives finite length.
+#check AbelianProduct.abelian
+#check ObjectCompositionSeries.prod
+#check AbelianProduct.locallyFinite
+#check ModuleDirectSum.action
+#check ModuleDirectSum.actionRight_eq
+#check ModuleDirectSum.linearModuleCategory
+#check ModuleDirectSum.isExactModuleAction
 
--- Definition 7.3.5 · p. 135. Definition in prose. The resulting module category on M₁ ⊕ M₂ is their
--- direct sum.
+-- Definition 7.3.5 · p. 135. Use the product category with both componentwise structures.
+-- The scopes CatLib.AbelianProduct and CatLib.ModuleDirectSum activate these instances.
 
 -- Definition 7.3.6 · p. 135. Definition in prose. An indecomposable module category admits no
 -- module equivalence to a sum of two nonzero module categories.
@@ -187,12 +202,17 @@ open CategoryTheory MonoidalCategory
 
 -- Remark 7.6.5 · p. 139. Such module categories are quasi-Frobenius.
 
--- Lemma 7.6.6 · p. 139. For simples X and Y, the condition that Y occur in L ⊙ X for some L
--- defines an equivalence relation. Partial proof. Simple quotients give the relation for
--- semisimple module categories. Handle arbitrary composition factors under exact actions.
-#check simpleActionOrbit.refl
-#check simpleActionOrbit.symm
-#check simpleActionOrbit.trans
+-- Lemma 7.6.6 · p. 139. Reachability uses arbitrary simple subquotients of translates.
+-- A projective over the unit gives a translate surjecting onto that subquotient, and
+-- taking the mate of the epimorphism gives the reverse relation.
+#check ActionReachable
+#check ObjectCompositionSeries.mem_factors_iff_isSubquotientOf
+#check IsSubquotientOf.exists_translate_epi
+#check ActionReachable.exists_translate_epi
+#check ActionReachable.refl
+#check ActionReachable.symm
+#check ActionReachable.trans
+#check actionOrbitSetoid
 
 -- Proposition 7.6.7 · p. 140. An exact module category decomposes into the direct sum of the exact
 -- subcategories associated to these equivalence classes. Partial proof. Semisimple orbit
