@@ -1,5 +1,10 @@
 module
 
+public import CatLib.FusionCategory.Center.DualDimension
+public import CatLib.FusionCategory.Center.IntrinsicDimensionSquare
+public import CatLib.FusionCategory.Grading.PrimeDeequivariantization
+public import CatLib.FusionCategory.Dimension.TwoPrimeInvertible
+
 public import CatLib.FusionCategory.SuperWitt.TwoPrimeTannakian
 public import CatLib.TensorCategory.SchurObstruction
 
@@ -224,18 +229,15 @@ open CategoryTheory MonoidalCategory
 -- and adjoint duals give the multifusion structure.
 #check DualModuleCategory.multifusion
 
--- Proposition 9.3.4 · p. 280. The intrinsic dimension of Z(C) equals dim(C)².
--- Partial proof. For a pivotal C, restriction and induction pair dim(X) with dim(X*).
--- For a braided C, the positive and negative sections in Z(C) are mutual centralizers.
--- For arbitrary C the canonical sphericalization is now linearly tensor equivalent
--- to its order-two equivariantization. Conclude the dimension computation by
--- proving the unconditional change of center dimension in 8.23.13.
-#check FusionCenter.categoricalDimOfIso_eq_pivotal_sum
+-- Proposition 9.3.4 · p. 280. For every fusion category over an algebraically closed
+-- field of characteristic zero, dim Z(C) = dim(C)². Apply the pivotal calculation
+-- to the sphericalization, identify it with the order-two equivariantization,
+-- and cancel the factor 4 using 8.23.13.
 #check FusionCenter.pivotal_center_dimension_square
-#check FusionCenter.braided_center_dimension_square
 #check FusionCenter.CanonicalCover.equivariantizationEquivalence
-#check FusionCenter.CanonicalCover.equivariantizationMonoidal
-#check FusionCenter.CanonicalCover.equivariantizationLinear
+#check FusionCenter.sphericalization_center_square
+#check FusionCenter.center_square_of_sphericalization
+#check FusionCenter.center_dimension_square
 
 -- Corollary 9.3.5 · p. 280. In a ribbon fusion category the ratio dim(C)/dim(X) is an algebraic
 -- integer for every simple X. Lifting a simple to the modular center makes the square of this
@@ -260,14 +262,13 @@ open CategoryTheory MonoidalCategory
 -- Example 9.3.8 · p. 281. For Rep(G), each conjugacy class spans a simple subobject of I(1) of
 -- dimension equal to the size of that class. Summing gives the class equation.
 
--- Proposition 9.3.9 · p. 281. Morita dual fusion categories have the same intrinsic
--- categorical dimension. Partial proof. Their centers have equal dimension unconditionally.
--- Positivity gives the conclusion whenever (9.8) holds on both sides, in particular for
--- pivotal partners or braided partners. The remaining case is the generality of 9.3.4.
+-- Proposition 9.3.9 · p. 281. Morita dual fusion categories have equal intrinsic
+-- dimensions. Their centers have equal dimensions, so 9.3.4 gives equality of
+-- squares. Total positivity selects the same square root.
 #check AreCategoricallyMoritaEquivalent.center_categoricalDim
 #check AreCategoricallyMoritaEquivalent.categoricalDim_of_center_squares
-#check AreCategoricallyMoritaEquivalent.categoricalDim_of_pivotal
-#check AreCategoricallyMoritaEquivalent.categoricalDim_of_braided
+#check AreCategoricallyMoritaEquivalent.categoricalDim
+#check DualModuleCategory.globalCategoricalDim
 
 -- Lemma 9.3.10 · p. 281. The rationalized forgetful map from the Grothendieck ring
 -- of the center surjects onto the rationalized integral center of the Grothendieck ring.
@@ -729,13 +730,25 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §9.13. Recognizing group-theoretical fusion categories -/
 
--- Proposition 9.13.1 · p. 311. Statement only. If a Tannakian Rep(G) in Z(C) lands in Vec under
--- forgetting, C is a faithful G-extension.
+-- Proposition 9.13.1 · p. 311. If Rep(G) in Z(C) forgets to sums of units,
+-- C is a faithful G-extension. Partial proof. For a group of prime order a
+-- nontrivial representation line lies over the unit. Its half-braiding gives
+-- scalar degrees on the simples and yields a faithful grading by G. For an
+-- arbitrary group one must reconstruct the degrees from the entire fiber functor.
+#check TensorIdentityAut.exists_cyclic_grading
+#check TensorIdentityAut.exists_prime_grading_of_unit_lift
+#check exists_prime_grading_of_central_embedding
+#check FiniteGroupRepresentations.pointed_of_commutative
+#check FiniteGroupRepresentations.exists_grading_of_prime_central_rep
 
--- Proposition 9.13.2 · p. 312. For a nondegenerate braided fusion category containing Rep(G),
--- de-equivariantization has faithful G-grading. Partial proof. The criterion applies to a supplied
--- crossed grading. Construct it from the Tannakian embedding and identify the neutral
--- de-equivariantization.
+-- Proposition 9.13.2 · p. 312. A nondegenerate braided category containing
+-- Rep(G) has a faithfully G-graded de-equivariantization. Partial proof.
+-- For every prime-order G, central induction is fully faithful and free
+-- induction of a representation splits into copies of the regular module.
+-- This gives the grading of the actual de-equivariantization by 9.13.1.
+-- For general G the criterion below still requires a supplied crossed grading.
+#check Deequivariantization.free_isSumOfTensorUnits
+#check Deequivariantization.exists_grading_of_prime
 #check CrossedBraiding.gauging_nondegenerate_iff
 
 -- Definition 9.13.4 · p. 313. A Lagrangian subcategory is Tannakian and equals its centralizer. The
@@ -940,15 +953,17 @@ open CategoryTheory MonoidalCategory
 #check exists_nontrivial_tannakian_of_symmetric
 #check SuperCenter.exists_tannakian_of_prime_power
 
--- Proposition 9.15.7 · p. 319. Partial proof. An integral nondegenerate braided
--- category of dimension pᵃqᵇ > 1 should have a nonunit invertible simple. Removing
--- the unit in the dimension sum gives a nonunit simple of dimension prime to q
--- when q divides the total. Over ℂ, divisibility and 9.15.2 give an invertible
--- simple or a nontrivial symmetric fusion subcategory. Finish the latter case
--- using the solvable group in Deligne’s classification and extend the field.
-#check exists_nonunit_prime_to_dimension
-#check IsIntegralFusion.simple_dimension_dvd
+-- Proposition 9.15.7 · p. 319. An integral nondegenerate braided category
+-- of dimension pᵃqᵇ > 1 contains a nonunit invertible simple. Partial proof.
+-- Over ℂ the dimension argument gives either such a simple or a nontrivial
+-- symmetric subcategory. In the latter case Burnside's theorem and a
+-- nontrivial linear character produce the required simple. Extending the
+-- symmetric-category and dimension arguments to all characteristic-zero
+-- algebraically closed fields remains.
 #check invertible_or_symmetric_of_two_prime_dimension
+#check FiniteGroupCharacter.solvable_of_card_dvd_two_prime_powers
+#check FiniteGroupRepresentations.exists_characterLine_of_two_prime_order
+#check exists_invertible_of_two_prime_dimension
 
 -- Lemma 9.15.8 · p. 319. Partial proof. In dimension 2ʳqˢ > 2 with exactly
 -- two invertible classes, both are transparent. For slightly degenerate

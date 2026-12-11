@@ -1,5 +1,15 @@
 module
 
+public import CatLib.FusionCategory.Center.DualDimension
+public import CatLib.FusionCategory.Center.IntrinsicDimensionSquare
+public import CatLib.FusionCategory.Grading.PrimeDeequivariantization
+public import CatLib.FusionCategory.Dimension.TwoPrimeInvertible
+
+public import CatLib.FusionCategory.Center.IntrinsicDimensionActions
+public import CatLib.TensorCategory.Crossed.RecoverCrossing
+public import CatLib.TensorCategory.Crossed.TwistedLocalGrading
+public import CatLib.TensorCategory.Crossed.TwistedLocalIso
+
 public import CatLib.FusionCategory.SuperWitt.TwoPrimeTannakian
 public import CatLib.TensorCategory.SchurObstruction
 

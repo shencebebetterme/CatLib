@@ -1,5 +1,10 @@
 module
 
+public import CatLib.FusionCategory.Center.IntrinsicDimensionActions
+public import CatLib.TensorCategory.Crossed.RecoverCrossing
+public import CatLib.TensorCategory.Crossed.TwistedLocalGrading
+public import CatLib.TensorCategory.Crossed.TwistedLocalIso
+
 public import CatLib.FusionCategory.Grading.CenterCategoricalDimension
 public import CatLib.FusionCategory.Grading.CategoricalDimension
 
@@ -1072,6 +1077,8 @@ open CategoryTheory MonoidalCategory
 
 -- Proposition 8.23.11 · p. 252. Rep(G) embeds as a braided tensor subcategory
 -- of Z(C), and its centralizer consists of the objects with neutral carrier.
+-- With Mathlib's left representations the forward crossing uses ρ(g⁻¹) and
+-- its inverse uses ρ(g), reversing the displayed convention in (8.103).
 -- Restriction to Z(C₁) factors through the de-equivariantization by the function
 -- algebra on G. The descended functor is braided and dominant. Equality of
 -- global FP dimensions then gives a linear braided tensor equivalence.
@@ -1092,15 +1099,16 @@ open CategoryTheory MonoidalCategory
 #check Deequivariantization.categoricalDim_eq_card_mul_modules
 #check FusionGrading.categoricalDim_center_eq_card_mul_neutralCarriers
 #check FusionGrading.centerCategoricalDim_eq_card_sq_mul_neutral
+#check FusionGrading.centerCategoricalDim_of_faithful
 #check FusionGrading.categoricalDim_eq_card_mul_neutral
 
--- Corollary 8.23.13 · p. 253. Partial proof. Equivariantization multiplies the
--- intrinsic dimension of the center by |G|² when both categories admit pivots, or
--- when both are braided. Without those structures, 7.21.15 reduces the identity to
--- two center-square formulas. This reduction alone does not prove the general case.
-#check EquivariantObject.centerCategoricalDim_of_pivotal
-#check EquivariantObject.centerCategoricalDim_of_braided
-#check EquivariantObject.centerCategoricalDim_of_squares
+-- Corollary 8.23.13 · p. 253. Equivariantization multiplies the intrinsic dimension
+-- of the center by |G|². The equivariant center Z(C)ᴳ embeds in Z(Cᴳ) as the
+-- centralizer of Rep(G). The centralizer formula supplies one factor |G| and
+-- equivariantization supplies the other. This argument also applies to the
+-- order-two action used in the proof of 9.3.4.
+#check EquivariantObject.centerCategoricalDim_eq_card_sq_mul
+#check EquivariantObject.centerCategoricalDim_of_action
 
 /-! ### §8.24. Braided G-crossed categories -/
 
@@ -1112,17 +1120,22 @@ open CategoryTheory MonoidalCategory
 -- equivalences.
 
 -- Theorem 8.24.3 · p. 255. Partial proof. Equivariantization of a braided G-crossed
--- fusion category gives a braided fusion category with its fully faithful braided copy
--- of Rep(G). Central support gives a converse construction for compatible inputs.
--- Construct the inverse for an arbitrary Tannakian embedding and establish the two
--- inverse laws on equivalence classes.
+-- fusion category gives a braided category with its fully faithful braided copy
+-- of Rep(G). For a fixed action, matrix entries of the gauged braiding on induced
+-- objects recover every degree and every crossed braiding. In the reverse direction,
+-- twisted locality gives the crossing on modules of a known degree. Existence and
+-- uniqueness of that degree for each simple and the inverse laws on equivalence
+-- classes remain.
 #check CrossedBraiding.gauging
 #check CrossedBraiding.gaugedFusion
 #check CrossedBraiding.gaugedRepBraided
 #check CrossedBraiding.gaugedRepFullyFaithful
+#check CrossedBraiding.crossingEntry_gauging
+#check CrossedBraiding.gauging_injective
 #check CrossedBraiding.ofCentralSupport
-#check CrossedBraiding.gauging_nondegenerate_iff
 #check CentralSquare.recoveryIso_monoidal
+#check GaloisAlgebra.twistedCrossingIso
+#check GaloisAlgebra.exists_twistedLocalGrading
 
 -- Remark 8.24.4 · p. 256. The equivariantization is nondegenerate exactly when the neutral
 -- component is nondegenerate and the grading faithful.
