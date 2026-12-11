@@ -1,0 +1,23 @@
+module
+
+import CatLib.FusionCategory.Deformation.MultifusionAssociatorRigidity
+
+open CategoryTheory CatLib.DavydovYetter
+
+#check CatLib.InternalHochschild.tensorBoundary_twoWord
+#check CatLib.InternalHochschild.tensorBoundary_threeWord
+#check multifusion_range_d₂_eq_ker_d₃
+#check multifusion_subsingleton_H3
+#check AssociatorDeformation.multifusion_rigidity
+#check FormalAssociator.multifusion_rigidity
+
+universe u
+example (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]
+    (C : Type (u+1)) [Category.{u} C] [CatLib.MultifusionCategory k C] (x : FormalAssociator C) :
+    Nonempty (FormalAssociator.Gauge x (FormalAssociator.trivial C)) :=
+  FormalAssociator.multifusion_rigidity k C x
+
+#print axioms CatLib.InternalHochschild.tensorBoundary_twoWord
+#print axioms CatLib.InternalHochschild.tensorBoundary_threeWord
+#print axioms multifusion_subsingleton_H3
+#print axioms FormalAssociator.multifusion_rigidity
