@@ -28,6 +28,10 @@ public import CatLib.HopfAlgebra.FiniteModuleRep.TensorCategory
 public import CatLib.TensorCategory.CoendReconstruction.HopfClassification
 public import CatLib.HopfAlgebra.Primitive.Symmetric
 public import CatLib.HopfAlgebra.Primitive.Enveloping
+public import CatLib.HopfAlgebra.Quantum.SL2.Uniqueness
+public import CatLib.HopfAlgebra.Functions.Classification
+public import CatLib.HopfAlgebra.EnvelopingInjection
+public import CatLib.HopfAlgebra.SymmetricCocycle
 public import CatLib.CategoryTheory.Abelian.ExternalEnd
 public import CatLib.CategoryTheory.Abelian.SubquotientImageFiniteness
 public import CatLib.CategoryTheory.Abelian.KrullSchmidt

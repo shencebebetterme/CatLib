@@ -5,6 +5,10 @@ public import CatLib.HopfAlgebra.FiniteModuleRep.TensorCategory
 public import CatLib.TensorCategory.CoendReconstruction.HopfClassification
 public import CatLib.HopfAlgebra.Primitive.Symmetric
 public import CatLib.HopfAlgebra.Primitive.Enveloping
+public import CatLib.HopfAlgebra.Quantum.SL2.Uniqueness
+public import CatLib.HopfAlgebra.Functions.Classification
+public import CatLib.HopfAlgebra.EnvelopingInjection
+public import CatLib.HopfAlgebra.SymmetricCocycle
 
 public import CatLib.HopfAlgebra.Quantum.TwistedDoubleAntipode
 
@@ -283,8 +287,21 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check QuantumSL2
 #check QuantumSL2Generator.Relation
 
--- Theorem 5.6.2 · p. 101. Statement only. The unique Hopf structure has K grouplike, ΔE=E⊗K+1⊗E,
--- ΔF=F⊗1+K⁻¹⊗F, εE=εF=0, S(K)=K⁻¹, S(E)=−EK⁻¹ and S(F)=−KF.
+-- Theorem 5.6.2 · p. 101. The prescribed Hopf operations on Uq(sl₂) are unique.
+-- Exercise 5.6.3 checks the relations and both convolution identities on generators.
+-- Squaring S gives conjugation by K, hence S is bijective even in infinite dimension.
+#check QuantumSL2.delta_relations
+#check QuantumSL2.anti_relations
+#check QuantumSL2.hopfAlgebra
+#check QuantumSL2.comul_gen
+#check QuantumSL2.counit_gen
+#check QuantumSL2.antipode_gen
+#check QuantumSL2.antipode_sq
+#check QuantumSL2.hasBijectiveAntipode
+#check QuantumSL2.unique
+#check QuantumSL2.isGroupLike_K
+#check QuantumSL2.isSkewPrimitive_E
+#check QuantumSL2.isSkewPrimitive_F
 
 -- Definition 5.6.4 · p. 101. The symmetric quantum integer [n]q is the quotient of qⁿ−q⁻ⁿ by q−q⁻¹.
 -- Negating n negates the value.
@@ -331,21 +348,39 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- independent.
 #check linearIndep_groupLikeVal
 
--- Corollary 5.9.3 · p. 106. Statement only. A finite-dimensional commutative Hopf algebra over an
--- algebraically closed field of characteristic zero is the function algebra on a finite group, unique up
--- to isomorphism.
+-- Corollary 5.9.3 · p. 106. A finite-dimensional commutative Hopf algebra over
+-- an algebraically closed field of characteristic zero is the function algebra
+-- of a finite group, unique up to isomorphism. Its characters form that group.
+#check FiniteFunctions.tangent_eq_zero
+#check FiniteFunctions.character_separates
+#check FiniteFunctions.card_characters
+#check FiniteFunctions.classification
+#check FiniteFunctions.classification_antipode
+#check FiniteFunctions.recover
+#check FiniteFunctions.unique
 
 /-! ### §5.10. The Cartier-Gabriel-Kostant theorem -/
 
--- Proposition 5.10.1 · p. 106. Statement only. In characteristic zero the homomorphism from the enveloping
--- algebra of the primitive Lie algebra into H is injective.
+-- Proposition 5.10.1 · p. 106. Over a characteristic-zero field U(Prim H) embeds
+-- in H. Use the word filtration for the injectivity criterion of 1.13.8, then 5.5.4.
+#check UniversalEnvelopingAlgebra.lift_injective_of_isPrimitiveElem
+#check Bialgebra.primitiveLieSubalgebra
+#check Bialgebra.primitiveEnvelopingMap
+#check Bialgebra.primitiveEnvelopingMap_ι
+#check Bialgebra.primitiveEnvelopingMap_range
+#check Bialgebra.primitiveEnvelopingMap_injective
 
 -- Theorem 5.10.2 · p. 106. Statement only. A cocommutative Hopf algebra over an algebraically closed field
 -- of characteristic zero is the smash product of the enveloping algebra of its primitives with the group
 -- algebra of its grouplikes, acting by conjugation.
 
--- Lemma 5.10.3 · p. 107. Statement only. A symmetric tensor u in S(V)⊗S(V) satisfying
--- (Δ⊗id)u+u⊗1=(id⊗Δ)u+1⊗u over characteristic zero equals Δw−w⊗1−1⊗w for some w.
+-- Lemma 5.10.3 · p. 107. A symmetric tensor u in S(V)⊗S(V) satisfying (5.18)
+-- over a characteristic-zero field equals Δw−w⊗1−1⊗w. Doubling on homogeneous
+-- polynomials has eigenvalue 2^d, and the cocycle equation rules out degree one.
+#check SymmetricAlgebra.Cocycle.IsCocycle.doubling
+#check SymmetricAlgebra.Cocycle.double_sub_two
+#check SymmetricAlgebra.Cocycle.mem_iSup_eigenspace_ne_two
+#check SymmetricAlgebra.exists_coboundary_of_symmetric_cocycle
 
 -- Remark 5.10.4 · p. 108. With trivial grouplikes the cocommutative characteristic-zero classification
 -- gives an enveloping algebra (Milnor–Moore).
