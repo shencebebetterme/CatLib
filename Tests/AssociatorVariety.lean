@@ -1,5 +1,6 @@
 import CatLib.FusionCategory.Deformation.AssociatorOrbit
 import CatLib.FusionCategory.Deformation.AssociatorEquivalence
+import CatLib.FusionCategory.Deformation.AssociatorReconstruction
 
 /-! # Clients of the polynomial associator scheme -/
 
@@ -72,3 +73,24 @@ example (A B : N.Recoupling k) (h : B ∈ MulAction.orbit (N.VertexGauge k) A) :
 
 #print axioms VertexGauge.equivalence_monoidal
 #print axioms Recoupling.equivalent_of_mem_orbit
+
+section Reconstruction
+variable {C : Type*} [Category.{0} C] [FusionCategory k C]
+
+example (P : N.Presentation k C) : Nonempty P.realization.functor.Monoidal := ⟨inferInstance⟩
+
+example (e : I ≃ SimpleClass C) (split : IsSplit k C)
+    (h : ∀ a b c, fusionMultiplicity k (e a).rep (e b).rep (e c).rep =
+      Fintype.card {m : M // N.allows a b c m}) :
+    ∃ (A : N.Recoupling k) (E : A.Space ≌ C), E.functor.Linear k ∧
+      Nonempty E.functor.Monoidal ∧ ∀ i, Nonempty (E.functor.obj (GradedVec.line k i) ≅ (e i).rep) :=
+  N.exists_recoupling_of_multiplicities k e split h
+
+#print axioms Presentation.normalized_triangle
+#print axioms Presentation.coeff_pentagon
+#print axioms Presentation.recoupling
+#print axioms Presentation.realization_monoidal
+#print axioms exists_recoupling_of_multiplicities
+#print axioms exists_associatorPoint_of_multiplicities
+
+end Reconstruction
