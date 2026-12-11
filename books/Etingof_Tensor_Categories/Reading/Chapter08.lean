@@ -1,5 +1,7 @@
 module
 
+public import CatLib.FusionCategory.Grading.NeutralDescent
+
 public import CatLib.HopfAlgebra.Radford.PointedBosonization
 public import CatLib.HopfAlgebra.YetterDrinfeld.NicholsCoproductIdeal
 
@@ -1066,13 +1068,17 @@ open CategoryTheory MonoidalCategory
 -- Proposition 8.23.11 · p. 252. Partial proof. Rep(G) embeds as a braided tensor
 -- subcategory of Z(C). Its centralizer consists of the objects with neutral carrier.
 -- Restricting half-braidings gives a dominant braided tensor functor to Z(C₁).
--- Its factorization through de-equivariantization and the resulting equivalence remain.
+-- Evaluation at the identity of G gives a functor from the de-equivariantization
+-- to Z(C₁). Its composite with free induction is restriction, so it is dominant.
+-- It remains to establish the full braided tensor equivalence.
 #check FusionGrading.representationBraided
 #check FusionGrading.representationFullyFaithful
 #check FusionGrading.centralizes_all_representations_iff
 #check FusionGrading.neutralRestrictionBraided
 #check FusionGrading.neutral_induction
 #check FusionGrading.neutralRestriction_dominant
+#check FusionGrading.neutralDescentFreeIso
+#check FusionGrading.neutralDescent_dominant
 
 -- Corollary 8.23.12 · p. 253. Partial proof. For a faithful G-grading the center
 -- dimension formula holds when C is pivotal, and also for braided C over ℂ.

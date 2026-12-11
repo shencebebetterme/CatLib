@@ -1,5 +1,11 @@
 module
 
+public import CatLib.FusionCategory.Sphericalization.Equivariantization
+public import CatLib.FusionCategory.Grading.PrimePowerSolvability
+
+public import CatLib.FusionCategory.SuperWitt.PointedFactorization
+public import CatLib.FusionCategory.Dimension.TwoPrimeSimples
+
 public import CatLib.FusionCategory.SuperWitt.OddDimension
 
 public import CatLib.FusionCategory.Finiteness.MultifusionRealizations
@@ -214,10 +220,15 @@ open CategoryTheory MonoidalCategory
 -- Proposition 9.3.4 · p. 280. The intrinsic dimension of Z(C) equals dim(C)².
 -- Partial proof. For a pivotal C, restriction and induction pair dim(X) with dim(X*).
 -- For a braided C, the positive and negative sections in Z(C) are mutual centralizers.
--- The case of C having neither structure still needs the pivotalization step of the proof.
+-- For arbitrary C the canonical sphericalization is now linearly tensor equivalent
+-- to its order-two equivariantization. Conclude the dimension computation by
+-- proving the unconditional change of center dimension in 8.23.13.
 #check FusionCenter.categoricalDimOfIso_eq_pivotal_sum
 #check FusionCenter.pivotal_center_dimension_square
 #check FusionCenter.braided_center_dimension_square
+#check FusionCenter.CanonicalCover.equivariantizationEquivalence
+#check FusionCenter.CanonicalCover.equivariantizationMonoidal
+#check FusionCenter.CanonicalCover.equivariantizationLinear
 
 -- Corollary 9.3.5 · p. 280. In a ribbon fusion category the ratio dim(C)/dim(X) is an algebraic
 -- integer for every simple X. Lifting a simple to the modular center makes the square of this
@@ -864,15 +875,15 @@ open CategoryTheory MonoidalCategory
 -- Definition 9.15.3 · p. 318. Definition in prose. A slightly degenerate braided fusion category
 -- has symmetric center equivalent to sVec with its signed braiding.
 
--- Proposition 9.15.4 · p. 318. Partial proof. The odd line in sVec has Drinfeld
--- dimension −1, which a braided tensor functor preserves. It cannot fix a centralizing
--- simple under tensor product. In the pointed case the transparent odd class is not
--- a square and its pre-metric group splits off an orthogonal metric complement.
--- Identify the factors by an actual braided Deligne-product equivalence.
+-- Proposition 9.15.4 · p. 318. The transparent odd line fixes no simple under
+-- tensor product. In the pointed case a sign character detects that odd line.
+-- Its even subcategory is pointed and nondegenerate, and sVec times this
+-- subcategory is braided tensor equivalent to the original category.
 #check SVec.drinfeldDimension_oddLine
 #check SVec.oddLine_tensor_not_iso
-#check PreMetricForm.not_square_of_radical
-#check PreMetricForm.exists_metric_complement
+#check SuperCenter.exists_sign
+#check SuperCenter.even_nondegenerate
+#check SuperCenter.exists_pointed_factorization
 
 -- Corollary 9.15.5 · p. 318. A slightly degenerate integral fusion category of
 -- dimension greater than two has an odd-dimensional simple outside its symmetric center.
@@ -888,17 +899,31 @@ open CategoryTheory MonoidalCategory
 -- a simple of positive, nontrivial odd prime-power dimension forces a nontrivial Tannakian
 -- subcategory.
 
--- Proposition 9.15.7 · p. 319. Statement only. An integral nondegenerate braided category of
--- dimension pᵃqᵇ with a+b > 0 contains a nontrivial invertible simple.
+-- Proposition 9.15.7 · p. 319. Partial proof. An integral nondegenerate braided
+-- category of dimension pᵃqᵇ > 1 should have a nonunit invertible simple. Removing
+-- the unit in the dimension sum gives a nonunit simple of dimension prime to q
+-- when q divides the total. Over ℂ, divisibility and 9.15.2 give an invertible
+-- simple or a nontrivial symmetric fusion subcategory. Finish the latter case
+-- using the solvable group in Deligne’s classification and extend the field.
+#check exists_nonunit_prime_to_dimension
+#check IsIntegralFusion.simple_dimension_dvd
+#check invertible_or_symmetric_of_two_prime_dimension
 
--- Lemma 9.15.8 · p. 319. Statement only. A slightly degenerate integral braided category of
--- dimension 2ʳqˢ > 2 with odd prime q and exactly two invertible simples has a nontrivial Tannakian
--- subcategory.
+-- Lemma 9.15.8 · p. 319. Partial proof. For a slightly degenerate integral
+-- category of dimension 2ʳqˢ > 2 with exactly two invertible classes, 9.15.5
+-- supplies an odd-dimensional simple outside the center. Both invertibles are
+-- transparent. Over ℂ divisibility forces that simple to have dimension qᵉ
+-- with e > 0. The Tannakian conclusion now requires Proposition 9.15.6.
+#check SuperCenter.invertible_is_transparent_of_card_two
+#check SuperCenter.exists_odd_prime_power_simple
 
--- Theorem 9.15.9 · p. 319. Statement only. The categorical Burnside theorem states that FP dimension
--- pʳqˢ forces a fusion category to be solvable. The checked definition gives the conclusion in terms of
--- the Morita partner and its tower of cyclic extensions.
-#check IsSolvableFusion
+-- Theorem 9.15.9 · p. 319. Partial proof. A fusion category of dimension pʳqˢ
+-- is solvable. Over ℂ the prime-power case follows from the cyclic extension
+-- tower in 9.14.3, with the category itself as its Morita partner. For two
+-- distinct primes with both exponents positive, the reduction of the center to
+-- a cyclic Tannakian subcategory and induction on dimension remain.
+#check solvable_of_cyclicallyNilpotent
+#check solvable_of_primePower
 
 /-! ### §9.16. Lifting theory -/
 

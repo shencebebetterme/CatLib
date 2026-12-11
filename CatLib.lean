@@ -1,5 +1,13 @@
 module
 
+public import CatLib.FusionCategory.Grading.NeutralDescent
+
+public import CatLib.FusionCategory.Sphericalization.Equivariantization
+public import CatLib.FusionCategory.Grading.PrimePowerSolvability
+
+public import CatLib.FusionCategory.SuperWitt.PointedFactorization
+public import CatLib.FusionCategory.Dimension.TwoPrimeSimples
+
 public import CatLib.FusionCategory.SuperWitt.OddDimension
 
 public import CatLib.FusionCategory.Finiteness.MultifusionRealizations
