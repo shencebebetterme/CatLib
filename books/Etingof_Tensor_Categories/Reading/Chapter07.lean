@@ -14,6 +14,7 @@ public import CatLib.TensorCategory.Module.DualProjectors
 public import CatLib.TensorCategory.Module.DualIndecomposable
 public import CatLib.TensorCategory.Module.DoubleDualExact
 public import CatLib.TensorCategory.Module.PostcompositionExact
+public import CatLib.TensorCategory.Module.MoritaTwoEquivalence
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 public import CatLib.FusionCategory.Sphericalization.CanonicalCover
 public import CatLib.FusionCategory.Dimension.MoritaConsequences
@@ -577,8 +578,24 @@ end
 -- Remark 7.12.15 · p. 157. Exact module categories, module functors and their compatible
 -- transformations constitute a 2-category.
 
--- Theorem 7.12.16 · p. 157. Statement only. For faithful exact M, N ↦ Fun_C(M,N) induces a
--- 2-equivalence between exact C-modules and exact modules over the tensor-reverse of C*_M.
+-- Theorem 7.12.16 · p. 157. For faithful exact M, N ↦ Fun_C(M,N) gives a 2-equivalence from
+-- finite exact C-modules to finite exact modules over the reverse dual. Postcomposition gives
+-- the functors on Hom categories. For a target R the inverse uses Fun_D(Fun_C(M,C),R), where
+-- D is the reverse dual. The final theorem collects both criteria in one universe.
+#check DualModuleCategory.moritaImage
+#check DualModuleCategory.moritaHom
+#check DualModuleCategory.moritaHomUnitIso
+#check DualModuleCategory.moritaHomCompIso
+#check DualModuleCategory.moritaHomCompIso_natural_left
+#check DualModuleCategory.moritaHomCompIso_natural_right
+#check DualModuleCategory.moritaHom_associativity
+#check DualModuleCategory.moritaHom_left_unitality
+#check DualModuleCategory.moritaHom_right_unitality
+#check DualModuleCategory.moritaHomEquivalence
+#check DualModuleCategory.moritaSecondDual_isEquivalence
+#check DualModuleCategory.moritaObjectEquivalence
+#check DualModuleCategory.moritaEssentiallySurjective
+#check DualModuleCategory.moritaTwoEquivalence
 
 -- Definition 7.12.17 · p. 157. Two finite multitensor categories are categorically Morita equivalent
 -- when an exact module category for C has a dual tensor equivalent over k to the monoidal reverse of D.

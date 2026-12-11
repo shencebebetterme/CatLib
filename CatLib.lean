@@ -70,6 +70,7 @@ public import CatLib.TensorCategory.Module.DualProjectors
 public import CatLib.TensorCategory.Module.DualIndecomposable
 public import CatLib.TensorCategory.Module.DoubleDualExact
 public import CatLib.TensorCategory.Module.PostcompositionExact
+public import CatLib.TensorCategory.Module.MoritaTwoEquivalence
 public import CatLib.CategoryTheory.Monoidal.Duality.DualBraiding
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification

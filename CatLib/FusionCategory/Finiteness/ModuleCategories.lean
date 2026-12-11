@@ -4,6 +4,7 @@ public import CatLib.FusionCategory.Finiteness.ModuleActionModels
 public import CatLib.FusionCategory.Finiteness.ModuleTables
 public import CatLib.FusionCategory.Finiteness.TensorFunctors
 public import CatLib.Classification.FiniteRepresentatives
+public import CatLib.TensorCategory.Module.ModuleEquivalenceComposition
 
 /-! # Finiteness of indecomposable semisimple module categories
 
@@ -24,26 +25,6 @@ open CategoryTheory MonoidalCategory
 open scoped MonoidalLeftAction
 attribute [local instance] endofunctorMonoidalCategory
 set_option backward.isDefEq.respectTransparency false
-
-namespace ModuleEquivalence
-variable (C M : Type*) [Category* C] [MonoidalCategory C] [Category* M] [MonoidalLeftAction C M]
-  {N P : Type*} [Category* N] [Category* P] [MonoidalLeftAction C N] [MonoidalLeftAction C P]
-
-/-- The identity equivalence of `M` has identity action comparisons. -/
-def refl : ModuleEquivalence C M M where
-  toModuleFunctor := ModuleFunctor.id C M
-  isEquivalence := inferInstanceAs (𝟭 M).IsEquivalence
-
-variable {C M}
-
-/-- Composition of module equivalences, with the composite lineator
-`X ⊙ G(Fm) ≅ G(X ⊙ Fm) ≅ G(F(X ⊙ m))`. -/
-def trans (F : ModuleEquivalence C M N) (G : ModuleEquivalence C N P) :
-    ModuleEquivalence C M P where
-  toModuleFunctor := F.toModuleFunctor.comp G.toModuleFunctor
-  isEquivalence := inferInstanceAs (F.toFunctor ⋙ G.toFunctor).IsEquivalence
-
-end ModuleEquivalence
 
 universe v u
 variable (k : Type u) [Field k] (C : Type*) [Category* C] [FusionCategory k C]
