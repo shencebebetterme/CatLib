@@ -10,6 +10,10 @@ public import CatLib.TensorCategory.Module.GrothendieckGenerator
 public import CatLib.HopfAlgebra.Heisenberg.HopfModules
 public import CatLib.HopfAlgebra.Heisenberg.InternalHom
 public import CatLib.TensorCategory.Module.ExactDual
+public import CatLib.TensorCategory.Module.DualProjectors
+public import CatLib.TensorCategory.Module.DualIndecomposable
+public import CatLib.TensorCategory.Module.DoubleDualExact
+public import CatLib.TensorCategory.Module.PostcompositionExact
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 public import CatLib.FusionCategory.Sphericalization.CanonicalCover
 public import CatLib.FusionCategory.Dimension.MoritaConsequences
@@ -518,37 +522,57 @@ end
 -- relative tensor product. The balanced product on bimodules is available in Mathlib.
 #check Bimod.tensorBimod
 
--- Lemma 7.12.6 · p. 155. The simple summands of the dual unit are the projector functors onto the
--- indecomposable components of M. Partial proof. For a nonzero indecomposable semisimple module
--- over a fusion category the dual unit is simple. Identify all component projectors in general.
-#check DualModuleCategory.finiteTensor
+-- Lemma 7.12.6 · p. 155. The identity module functor is the sum of the simple projectors
+-- onto the indecomposable components. On an object of component j, projector i is the identity
+-- if i = j and zero otherwise. The dual of a nonzero indecomposable module is finite tensor.
+#check DualModuleCategory.unitEndEquiv
+#check DualModuleCategory.unitEndEquiv_symm_app
+#check MultiringCategory.exists_simple_projectors
+#check DualModuleCategory.unit_projectors
+#check DualModuleCategory.finiteTensorOfExact
 
--- Lemma 7.12.7 · p. 156. Statement only. An exact module category is exact over its dual.
+-- Lemma 7.12.7 · p. 156. An exact module category is exact over its dual. Evaluation of a
+-- projective module functor at any object is projective, by the adjunction for precomposition.
+#check RightExactModuleFunctor.projective_obj
+#check DualModuleCategory.linearModuleCategory
+#check DualModuleCategory.isExactModuleAction
 
 -- Example 7.12.8 · p. 156. For right A-modules M,N the internal Hom for the dual action is the
 -- A-bimodule *M ⊗ N.
 
--- Definition 7.12.9 · p. 156. A module category is faithful when every simple unit summand acts by a
--- nonzero functor.
+-- Definition 7.12.9 · p. 156. Every simple unit summand acts nontrivially. Equivalently, all
+-- nonzero objects act nontrivially, or some orbit functor X ↦ X ⊙ m is faithful.
 #check IsFaithfulModuleCategory
+#check isFaithfulModuleCategory_iff_nonzero_action
+#check isFaithfulModuleCategory_iff_exists_faithful_actionRight
 
 -- Remark 7.12.10 · p. 156. The subsequent duality statements assume faithfulness.
 
--- Theorem 7.12.11 · p. 156. For a faithful exact action, the canonical action functor identifies C
--- with its double dual relative to M. Partial proof. The double action is an equivalence for
--- nonzero finite semisimple modules over fusion categories and for the regular action. Extend to
--- general faithful exact actions.
-#check DualModuleCategory.doubleDualIsEquivalence
-#check DualModuleCategory.regularDoubleDualIsEquivalence
+-- Theorem 7.12.11 · p. 156. The canonical action is a tensor equivalence with the double dual
+-- for a faithful module category. Rank-one functors recover transformations on translations.
+-- The counit of a faithful orbit gives a presentation of the unit. Its cokernel realizes
+-- each object of the double dual as a translation, even when the presentation does not split.
+#check DualModuleCategory.doubleDualAction
+#check DualModuleCategory.rankOneComparison
+#check DualModuleCategory.doubleDualFullyFaithfulOfFaithfulOrbit
+#check DualModuleCategory.doubleDualEssSurjOfFaithfulOrbit
+#check DualModuleCategory.doubleDualIsEquivalenceOfFaithful
 
 -- Remark 7.12.12 · p. 157. The double-dual equivalence is the counterpart of the double centralizer
 -- theorem for faithful projective modules.
 
--- Corollary 7.12.13 · p. 157. Statement only. Over a finite tensor category an exact module
--- category is indecomposable as a module category over its dual.
+-- Corollary 7.12.13 · p. 157. Over a finite tensor category an exact module category is
+-- indecomposable over its dual. Given any nonzero X and arbitrary Y, a rank-one module
+-- endofunctor sends X onto Y by an epimorphism.
+#check DualModuleCategory.exists_translate_epi_of_nonzero
+#check DualModuleCategory.indecomposable
 
--- Proposition 7.12.14 · p. 157. Statement only. The dual acts exactly on Fun_C(M₁,M) by
--- postcomposition for exact M₁,M.
+-- Proposition 7.12.14 · p. 157. The dual acts exactly on Fun_C(M₁,M) by postcomposition.
+-- Precomposition by a fixed module functor preserves projective objects by its exact right adjoint.
+#check DualModuleCategory.postcompositionAction
+#check RightExactModuleFunctor.precompose_projective
+#check DualModuleCategory.postcompositionLinearModuleCategory
+#check DualModuleCategory.postcompositionExact
 
 -- Remark 7.12.15 · p. 157. Exact module categories, module functors and their compatible
 -- transformations constitute a 2-category.

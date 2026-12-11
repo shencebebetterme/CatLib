@@ -66,6 +66,10 @@ public import CatLib.TensorCategory.Module.GrothendieckGenerator
 public import CatLib.HopfAlgebra.Heisenberg.HopfModules
 public import CatLib.HopfAlgebra.Heisenberg.InternalHom
 public import CatLib.TensorCategory.Module.ExactDual
+public import CatLib.TensorCategory.Module.DualProjectors
+public import CatLib.TensorCategory.Module.DualIndecomposable
+public import CatLib.TensorCategory.Module.DoubleDualExact
+public import CatLib.TensorCategory.Module.PostcompositionExact
 public import CatLib.CategoryTheory.Monoidal.Duality.DualBraiding
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification
