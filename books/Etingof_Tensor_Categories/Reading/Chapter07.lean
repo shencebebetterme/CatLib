@@ -30,6 +30,7 @@ public import CatLib.TensorCategory.Module.ExactCenterBimodule
 public import CatLib.TensorCategory.Module.ExactCenterMorita
 public import CatLib.TensorCategory.Center.CanonicalComparison
 public import CatLib.TensorCategory.Center.Dimension
+public import CatLib.TensorCategory.Module.ExactPairTensor
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 public import CatLib.FusionCategory.Sphericalization.CanonicalCover
@@ -922,17 +923,34 @@ end
 
 -- The exact faithful D-module category M is finite.
 
--- Definition 7.17.1 · p. 170. Definition in prose. For a tensor functor F : C → D and an exact
--- D-module M, the pair is exact when restriction makes M exact over C.
+-- Definition 7.17.1 · p. 170. For an exact faithful D-module category M, an
+-- exact pair requires the restricted action along F to be exact as well.
+#check RestrictAction.linearOfTensorFunctor
+#check IsExactPair
 
--- Definition 7.17.2 · p. 171. Definition in prose. The dual functor D*_M → C*_M restricts module
--- endofunctor structures along F; dualizing the pair twice recovers the original.
+-- Definition 7.17.2 · p. 171. F* restricts the lineator of a D-linear endofunctor
+-- to objects in the image of F. The action on the underlying objects is unchanged.
+#check dualTensorFunctor
+#check dualTensorFunctor_isTensorFunctor
+#check dualTensorFunctor_exactPair
 
--- Definition 7.17.3 · p. 171. Definition in prose. Injectivity and surjectivity of exact pairs are
--- defined by those of their tensor functors.
+-- Definition 7.17.3 · p. 171. A surjective pair has dominant tensor functor.
+-- An injective pair has fully faithful tensor functor.
+#check IsSurjectivePair
+#check IsInjectivePair
 
--- Theorem 7.17.4 · p. 171. Statement only. Dualization exchanges injective and surjective exact
--- pairs.
+-- Theorem 7.17.4 · p. 171. Dualization exchanges surjective and injective
+-- exact pairs. We use the subquotient image of §6.3 directly. For a dominant F
+-- the module square descends to all subquotients. For a full F the counit is
+-- monic, so each rank-one generator embeds in a restricted module endofunctor.
+-- This also works when the restricted module category decomposes.
+#check IsTensorFunctor.mono_counit_of_full
+#check DualModuleCategory.exists_epi_rankOne
+#check dualTensorFunctor_full_of_dominant
+#check dualTensorFunctor_dominant_of_mono_counit
+#check dualTensorFunctor_dominant_of_full
+#check IsSurjectivePair.dual
+#check IsInjectivePair.dual
 
 -- Proposition 7.17.5 · p. 171. Statement only. For a finite indecomposable multitensor category,
 -- the off-diagonal block Cᵢₖ gives a Morita equivalence of its diagonal blocks.

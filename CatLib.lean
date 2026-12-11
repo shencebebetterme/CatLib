@@ -86,6 +86,7 @@ public import CatLib.TensorCategory.Module.ExactCenterBimodule
 public import CatLib.TensorCategory.Module.ExactCenterMorita
 public import CatLib.TensorCategory.Center.CanonicalComparison
 public import CatLib.TensorCategory.Center.Dimension
+public import CatLib.TensorCategory.Module.ExactPairTensor
 public import CatLib.CategoryTheory.Monoidal.Duality.DualBraiding
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification
