@@ -766,114 +766,116 @@ Chapter04.lean	769	EquivariantObject.compositionFPDim_of_stabilizerRepresentatio
 Chapter04.lean	776	IsSplit	CatLib.IsSplit	Classical.choice, Quot.sound, propext
 Chapter04.lean	777	split_of_isAlgClosed	CatLib.split_of_isAlgClosed	Classical.choice, Quot.sound, propext
 Chapter04.lean	778	WeakBasedRingData	CatLib.WeakBasedRingData	none
-Chapter05.lean	31	QuasiFiberStructure	CatLib.QuasiFiberStructure	Classical.choice, Quot.sound, propext
-Chapter05.lean	32	IsFiberFunctor	CatLib.IsFiberFunctor	Classical.choice, Quot.sound, propext
-Chapter05.lean	36	forget₂ (Rep ℚ (Multiplicative ℤ)) (ModuleCat ℚ)	(expression)	Classical.choice, Quot.sound, propext
-Chapter05.lean	50	externalEndAlgEquiv	CatLib.externalEndAlgEquiv	Classical.choice, Quot.sound, propext
-Chapter05.lean	51	FiberEnd.comul	CatLib.FiberEnd.comul	Classical.choice, Quot.sound, propext
-Chapter05.lean	52	FiberEnd.comul_app	CatLib.FiberEnd.comul_app	Classical.choice, Quot.sound, propext
-Chapter05.lean	53	FiberEnd.comul_apply	CatLib.FiberEnd.comul_apply	Classical.choice, Quot.sound, propext
-Chapter05.lean	54	FiberEnd.counit	CatLib.FiberEnd.counit	Classical.choice, Quot.sound, propext
-Chapter05.lean	55	FiberEnd.app_unit	CatLib.FiberEnd.app_unit	Classical.choice, Quot.sound, propext
-Chapter05.lean	56	FiberEnd.tensor_ext	CatLib.FiberEnd.tensor_ext	Classical.choice, Quot.sound, propext
-Chapter05.lean	57	FiberEnd.triple_naturality	CatLib.FiberEnd.triple_naturality	Classical.choice, Quot.sound, propext
-Chapter05.lean	58	FiberEnd.coassoc	CatLib.FiberEnd.coassoc	Classical.choice, Quot.sound, propext
-Chapter05.lean	59	FiberEnd.rTensor_counit_comul	CatLib.FiberEnd.rTensor_counit_comul	Classical.choice, Quot.sound, propext
-Chapter05.lean	60	FiberEnd.lTensor_counit_comul	CatLib.FiberEnd.lTensor_counit_comul	Classical.choice, Quot.sound, propext
-Chapter05.lean	61	FiberEnd.bialgebra	CatLib.FiberEnd.bialgebra	Classical.choice, Quot.sound, propext
-Chapter05.lean	62	FiberEnd.ofFiberFunctor	CatLib.FiberEnd.ofFiberFunctor	Classical.choice, Quot.sound, propext
-Chapter05.lean	63	FiberEnd.finite_of_fiberFunctor	CatLib.FiberEnd.finite_of_fiberFunctor	Classical.choice, Quot.sound, propext
-Chapter05.lean	67	Bialgebra	Bialgebra	Quot.sound, propext
-Chapter05.lean	68	BialgHom	BialgHom	Quot.sound, propext
-Chapter05.lean	75	FiniteModuleRep.tensor_ρ_apply_tmul	CatLib.FiniteModuleRep.tensor_ρ_apply_tmul	Classical.choice, Quot.sound, propext
-Chapter05.lean	76	FiniteModuleRep.unit_ρ_apply	CatLib.FiniteModuleRep.unit_ρ_apply	Classical.choice, Quot.sound, propext
-Chapter05.lean	77	FiniteModuleRep.finiteAbelian	CatLib.FiniteModuleRep.finiteAbelian	Classical.choice, Quot.sound, propext
-Chapter05.lean	78	FiniteModuleRep.ringCategory	CatLib.FiniteModuleRep.ringCategory	Classical.choice, Quot.sound, propext
-Chapter05.lean	79	FiniteModuleRep.isFiberFunctor	CatLib.FiniteModuleRep.isFiberFunctor	Classical.choice, Quot.sound, propext
-Chapter05.lean	80	FiberEquivalent	CatLib.FiberEquivalent	Classical.choice, Quot.sound, propext
-Chapter05.lean	81	FiberEnd.comparison_isEquivalence	CatLib.FiberEnd.comparison_isEquivalence	Classical.choice, Quot.sound, propext
-Chapter05.lean	82	FiberEnd.comparisonMonoidal	CatLib.FiberEnd.comparisonMonoidal	Classical.choice, Quot.sound, propext
-Chapter05.lean	83	FiberEnd.reconstruction	CatLib.FiberEnd.reconstruction	Classical.choice, Quot.sound, propext
-Chapter05.lean	84	FiniteModuleRep.endBialgEquiv	CatLib.FiniteModuleRep.endBialgEquiv	Classical.choice, Quot.sound, propext
-Chapter05.lean	85	FiniteModuleRep.endBialgEquiv_apply	CatLib.FiniteModuleRep.endBialgEquiv_apply	Classical.choice, Quot.sound, propext
-Chapter05.lean	86	FiberEnd.pullbackBialgEquiv	CatLib.FiberEnd.pullbackBialgEquiv	Classical.choice, Quot.sound, propext
-Chapter05.lean	87	FiniteModuleRep.restrict_fiberEquivalent	CatLib.FiniteModuleRep.restrict_fiberEquivalent	Classical.choice, Quot.sound, propext
-Chapter05.lean	88	FiberEnd.fiberEquivalent_iff	CatLib.FiberEnd.fiberEquivalent_iff	Classical.choice, Quot.sound, propext
-Chapter05.lean	89	FiberPair.representations_endBialgebra	CatLib.FiberPair.representations_endBialgebra	Classical.choice, Quot.sound, propext
-Chapter05.lean	90	FiniteBialgebra.endBialgebra_representations	CatLib.FiniteBialgebra.endBialgebra_representations	Classical.choice, Quot.sound, propext
-Chapter05.lean	91	FiberPair.classification	CatLib.FiberPair.classification	Classical.choice, Quot.sound, propext
-Chapter05.lean	102	FiberEnd.antipode	CatLib.FiberEnd.antipode	Classical.choice, Quot.sound, propext
-Chapter05.lean	103	FiberEnd.antipode_app	CatLib.FiberEnd.antipode_app	Classical.choice, Quot.sound, propext
-Chapter05.lean	104	FiberEnd.antipode_evaluation	CatLib.FiberEnd.antipode_evaluation	Classical.choice, Quot.sound, propext
-Chapter05.lean	105	FiberEnd.antipode_coevaluation	CatLib.FiberEnd.antipode_coevaluation	Classical.choice, Quot.sound, propext
-Chapter05.lean	106	FiberEnd.coevaluation_mul_antipode	CatLib.FiberEnd.coevaluation_mul_antipode	Classical.choice, Quot.sound, propext
-Chapter05.lean	107	FiberEnd.mul_antipode_evaluation	CatLib.FiberEnd.mul_antipode_evaluation	Classical.choice, Quot.sound, propext
-Chapter05.lean	108	FiberEnd.coevaluation_comul	CatLib.FiberEnd.coevaluation_comul	Classical.choice, Quot.sound, propext
-Chapter05.lean	109	FiberEnd.comul_evaluation	CatLib.FiberEnd.comul_evaluation	Classical.choice, Quot.sound, propext
-Chapter05.lean	110	FiberEnd.mul_antipode_lTensor_comul	CatLib.FiberEnd.mul_antipode_lTensor_comul	Classical.choice, Quot.sound, propext
-Chapter05.lean	111	FiberEnd.mul_antipode_rTensor_comul	CatLib.FiberEnd.mul_antipode_rTensor_comul	Classical.choice, Quot.sound, propext
-Chapter05.lean	112	FiberEnd.hopfOfFiberFunctor	CatLib.FiberEnd.hopfOfFiberFunctor	Classical.choice, Quot.sound, propext
-Chapter05.lean	116	HopfAlgebra	HopfAlgebra	Quot.sound, propext
-Chapter05.lean	120	HopfAlgebra.eq_antipode_of_convMul_id_eq_one	HopfAlgebra.eq_antipode_of_convMul_id_eq_one	Classical.choice, Quot.sound, propext
-Chapter05.lean	124	HopfAlgebra.antipode_mul_antidistrib	HopfAlgebra.antipode_mul_antidistrib	Classical.choice, Quot.sound, propext
-Chapter05.lean	125	comul_antipode_reverse	CatLib.comul_antipode_reverse	Classical.choice, Quot.sound, propext
-Chapter05.lean	126	HopfAlgebra.antipode_one	HopfAlgebra.antipode_one	Quot.sound, propext
-Chapter05.lean	127	HopfAlgebra.counit_antipode	HopfAlgebra.counit_antipode	Classical.choice, Quot.sound, propext
-Chapter05.lean	133	FiniteModuleRep.dual_ρ_apply	CatLib.FiniteModuleRep.dual_ρ_apply	Classical.choice, Quot.sound, propext
-Chapter05.lean	134	FiniteModuleRep.dualEvaluation_apply	CatLib.FiniteModuleRep.dualEvaluation_apply	Classical.choice, Quot.sound, propext
-Chapter05.lean	135	FiniteModuleRep.dualCoevaluation_apply	CatLib.FiniteModuleRep.dualCoevaluation_apply	Classical.choice, Quot.sound, propext
-Chapter05.lean	136	FiniteModuleRep.exactPairing	CatLib.FiniteModuleRep.exactPairing	Classical.choice, Quot.sound, propext
-Chapter05.lean	137	FiniteModuleRep.rightRigidCategory	CatLib.FiniteModuleRep.rightRigidCategory	Classical.choice, Quot.sound, propext
-Chapter05.lean	138	FiniteModuleRep.inverseDual_ρ_apply	CatLib.FiniteModuleRep.inverseDual_ρ_apply	Classical.choice, Quot.sound, propext
-Chapter05.lean	139	FiniteModuleRep.bidualIso	CatLib.FiniteModuleRep.bidualIso	Classical.choice, Quot.sound, propext
-Chapter05.lean	140	FiniteModuleRep.inverseExactPairing	CatLib.FiniteModuleRep.inverseExactPairing	Classical.choice, Quot.sound, propext
-Chapter05.lean	141	FiniteModuleRep.inverseEvaluation_apply	CatLib.FiniteModuleRep.inverseEvaluation_apply	Classical.choice, Quot.sound, propext
-Chapter05.lean	142	FiniteModuleRep.inverseCoevaluation_apply	CatLib.FiniteModuleRep.inverseCoevaluation_apply	Classical.choice, Quot.sound, propext
-Chapter05.lean	143	FiniteModuleRep.rigidCategory	CatLib.FiniteModuleRep.rigidCategory	Classical.choice, Quot.sound, propext
-Chapter05.lean	150	rightDualTensorIso	CategoryTheory.rightDualTensorIso	Classical.choice, Quot.sound, propext
-Chapter05.lean	154	HasBijectiveAntipode	CatLib.HasBijectiveAntipode	Quot.sound, propext
-Chapter05.lean	158	HopfAlgebra	HopfAlgebra	Quot.sound, propext
-Chapter05.lean	164	antipode_bialgEquiv	CatLib.antipode_bialgEquiv	Classical.choice, Quot.sound, propext
-Chapter05.lean	165	TensorFiberPair.tensorCategory	CatLib.TensorFiberPair.tensorCategory	Classical.choice, Quot.sound, propext
-Chapter05.lean	166	TensorFiberPair.antipode_bijective	CatLib.TensorFiberPair.antipode_bijective	Classical.choice, Quot.sound, propext
-Chapter05.lean	167	TensorFiberPair.endHopfAlgebra	CatLib.TensorFiberPair.endHopfAlgebra	Classical.choice, Quot.sound, propext
-Chapter05.lean	168	FiniteHopfAlgebra.antipode_bijective	CatLib.FiniteHopfAlgebra.antipode_bijective	Classical.choice, Quot.sound, propext
-Chapter05.lean	169	FiniteHopfAlgebra.representations	CatLib.FiniteHopfAlgebra.representations	Classical.choice, Quot.sound, propext
-Chapter05.lean	170	TensorFiberPair.classification	CatLib.TensorFiberPair.classification	Classical.choice, Quot.sound, propext
-Chapter05.lean	176	algHom_ext_of_antipode	CatLib.algHom_ext_of_antipode	Classical.choice, Quot.sound, propext
-Chapter05.lean	177	algHom_ext_of_antipode_pow	CatLib.algHom_ext_of_antipode_pow	Classical.choice, Quot.sound, propext
-Chapter05.lean	178	rangeProjection	CatLib.rangeProjection	Classical.choice, Quot.sound, propext
-Chapter05.lean	179	antipodeEvenPower	CatLib.antipodeEvenPower	Classical.choice, Quot.sound, propext
-Chapter05.lean	180	finite_antipode_bijective	CatLib.finite_antipode_bijective	Classical.choice, Quot.sound, propext
-Chapter05.lean	196	rightDualIso	CategoryTheory.rightDualIso	Classical.choice, Quot.sound, propext
-Chapter05.lean	211	UniversalEnvelopingAlgebra	UniversalEnvelopingAlgebra	Quot.sound, propext
-Chapter05.lean	214	Bialgebra.IsPrimitiveElem	Bialgebra.IsPrimitiveElem	Quot.sound, propext
-Chapter05.lean	232	QuantumSL2	CatLib.QuantumSL2	Classical.choice, Quot.sound, propext
-Chapter05.lean	233	QuantumSL2Generator.Relation	CatLib.QuantumSL2Generator.Relation	Classical.choice, Quot.sound, propext
-Chapter05.lean	240	quantumInteger	CatLib.quantumInteger	Classical.choice, Quot.sound, propext
-Chapter05.lean	241	quantumInteger_neg	CatLib.quantumInteger_neg	Classical.choice, Quot.sound, propext
-Chapter05.lean	267	finiteDual	CatLib.finiteDual	Classical.choice, Quot.sound, propext
-Chapter05.lean	276	finiteBialgebra_primitive_eq_zero	CatLib.finiteBialgebra_primitive_eq_zero	Classical.choice, Quot.sound, propext
-Chapter05.lean	281	linearIndep_groupLikeVal	linearIndep_groupLikeVal	Classical.choice, Quot.sound, propext
-Chapter05.lean	312	IsPointedTensorCategory	CatLib.IsPointedTensorCategory	none
-Chapter05.lean	316	TwistedGradedVec.pointed	CatLib.TwistedGradedVec.pointed	Classical.choice, Quot.sound, propext
-Chapter05.lean	320	IsPointedCoalgebra	CatLib.IsPointedCoalgebra	Classical.choice, Quot.sound, propext
-Chapter05.lean	331	pointedHopfGenerationConjecture	CatLib.pointedHopfGenerationConjecture	Classical.choice, Quot.sound, propext
-Chapter05.lean	335	TensorGeneratedBy	CatLib.TensorGeneratedBy	Classical.choice, Quot.sound, propext
-Chapter05.lean	342	pointedTensorGenerationConjecture	CatLib.pointedTensorGenerationConjecture	Classical.choice, Quot.sound, propext
-Chapter05.lean	349	QuasiFiberStructure.IsNormalized	CatLib.QuasiFiberStructure.IsNormalized	Classical.choice, Quot.sound, propext
-Chapter05.lean	353	QuasiFiberStructure.twist	CatLib.QuasiFiberStructure.twist	Classical.choice, Quot.sound, propext
-Chapter05.lean	354	QuasiFiberStructure.twist_comp	CatLib.QuasiFiberStructure.twist_comp	Classical.choice, Quot.sound, propext
-Chapter05.lean	362	QuasiBialgebra	CatLib.QuasiBialgebra	Quot.sound, propext
-Chapter05.lean	363	QuasiBialgebra.ofBialgebra	CatLib.QuasiBialgebra.ofBialgebra	Quot.sound, propext
-Chapter05.lean	368	QuasiBialgebra.Twist	CatLib.QuasiBialgebra.Twist	Quot.sound, propext
-Chapter05.lean	369	QuasiBialgebra.Twist.twistedDelta	CatLib.QuasiBialgebra.Twist.twistedDelta	Quot.sound, propext
-Chapter05.lean	370	QuasiBialgebra.Twist.twistedAssociator	CatLib.QuasiBialgebra.Twist.twistedAssociator	Quot.sound, propext
-Chapter05.lean	371	QuasiBialgebra.Twist.trivial_twistedAssociator	CatLib.QuasiBialgebra.Twist.trivial_twistedAssociator	Quot.sound, propext
-Chapter05.lean	380	QuasiFiberStructure.twist_comp	CatLib.QuasiFiberStructure.twist_comp	Classical.choice, Quot.sound, propext
-Chapter05.lean	393	QuasiAntipode	CatLib.QuasiAntipode	Quot.sound, propext
-Chapter05.lean	394	QuasiBialgebra.IsQuasiHopf	CatLib.QuasiBialgebra.IsQuasiHopf	Quot.sound, propext
-Chapter05.lean	414	IsBialgebraTwist	CatLib.IsBialgebraTwist	Quot.sound, propext
+Chapter05.lean	32	QuasiFiberStructure	CatLib.QuasiFiberStructure	Classical.choice, Quot.sound, propext
+Chapter05.lean	33	IsFiberFunctor	CatLib.IsFiberFunctor	Classical.choice, Quot.sound, propext
+Chapter05.lean	37	forget₂ (Rep ℚ (Multiplicative ℤ)) (ModuleCat ℚ)	(expression)	Classical.choice, Quot.sound, propext
+Chapter05.lean	51	externalEndAlgEquiv	CatLib.externalEndAlgEquiv	Classical.choice, Quot.sound, propext
+Chapter05.lean	52	FiberEnd.comul	CatLib.FiberEnd.comul	Classical.choice, Quot.sound, propext
+Chapter05.lean	53	FiberEnd.comul_app	CatLib.FiberEnd.comul_app	Classical.choice, Quot.sound, propext
+Chapter05.lean	54	FiberEnd.comul_apply	CatLib.FiberEnd.comul_apply	Classical.choice, Quot.sound, propext
+Chapter05.lean	55	FiberEnd.counit	CatLib.FiberEnd.counit	Classical.choice, Quot.sound, propext
+Chapter05.lean	56	FiberEnd.app_unit	CatLib.FiberEnd.app_unit	Classical.choice, Quot.sound, propext
+Chapter05.lean	57	FiberEnd.tensor_ext	CatLib.FiberEnd.tensor_ext	Classical.choice, Quot.sound, propext
+Chapter05.lean	58	FiberEnd.triple_naturality	CatLib.FiberEnd.triple_naturality	Classical.choice, Quot.sound, propext
+Chapter05.lean	59	FiberEnd.coassoc	CatLib.FiberEnd.coassoc	Classical.choice, Quot.sound, propext
+Chapter05.lean	60	FiberEnd.rTensor_counit_comul	CatLib.FiberEnd.rTensor_counit_comul	Classical.choice, Quot.sound, propext
+Chapter05.lean	61	FiberEnd.lTensor_counit_comul	CatLib.FiberEnd.lTensor_counit_comul	Classical.choice, Quot.sound, propext
+Chapter05.lean	62	FiberEnd.bialgebra	CatLib.FiberEnd.bialgebra	Classical.choice, Quot.sound, propext
+Chapter05.lean	63	FiberEnd.ofFiberFunctor	CatLib.FiberEnd.ofFiberFunctor	Classical.choice, Quot.sound, propext
+Chapter05.lean	64	FiberEnd.finite_of_fiberFunctor	CatLib.FiberEnd.finite_of_fiberFunctor	Classical.choice, Quot.sound, propext
+Chapter05.lean	68	Bialgebra	Bialgebra	Quot.sound, propext
+Chapter05.lean	69	BialgHom	BialgHom	Quot.sound, propext
+Chapter05.lean	76	FiniteModuleRep.tensor_ρ_apply_tmul	CatLib.FiniteModuleRep.tensor_ρ_apply_tmul	Classical.choice, Quot.sound, propext
+Chapter05.lean	77	FiniteModuleRep.unit_ρ_apply	CatLib.FiniteModuleRep.unit_ρ_apply	Classical.choice, Quot.sound, propext
+Chapter05.lean	78	FiniteModuleRep.finiteAbelian	CatLib.FiniteModuleRep.finiteAbelian	Classical.choice, Quot.sound, propext
+Chapter05.lean	79	FiniteModuleRep.ringCategory	CatLib.FiniteModuleRep.ringCategory	Classical.choice, Quot.sound, propext
+Chapter05.lean	80	FiniteModuleRep.isFiberFunctor	CatLib.FiniteModuleRep.isFiberFunctor	Classical.choice, Quot.sound, propext
+Chapter05.lean	81	FiberEquivalent	CatLib.FiberEquivalent	Classical.choice, Quot.sound, propext
+Chapter05.lean	82	FiberEnd.comparison_isEquivalence	CatLib.FiberEnd.comparison_isEquivalence	Classical.choice, Quot.sound, propext
+Chapter05.lean	83	FiberEnd.comparisonMonoidal	CatLib.FiberEnd.comparisonMonoidal	Classical.choice, Quot.sound, propext
+Chapter05.lean	84	FiberEnd.reconstruction	CatLib.FiberEnd.reconstruction	Classical.choice, Quot.sound, propext
+Chapter05.lean	85	FiniteModuleRep.endBialgEquiv	CatLib.FiniteModuleRep.endBialgEquiv	Classical.choice, Quot.sound, propext
+Chapter05.lean	86	FiniteModuleRep.endBialgEquiv_apply	CatLib.FiniteModuleRep.endBialgEquiv_apply	Classical.choice, Quot.sound, propext
+Chapter05.lean	87	FiberEnd.pullbackBialgEquiv	CatLib.FiberEnd.pullbackBialgEquiv	Classical.choice, Quot.sound, propext
+Chapter05.lean	88	FiniteModuleRep.restrict_fiberEquivalent	CatLib.FiniteModuleRep.restrict_fiberEquivalent	Classical.choice, Quot.sound, propext
+Chapter05.lean	89	FiberEnd.fiberEquivalent_iff	CatLib.FiberEnd.fiberEquivalent_iff	Classical.choice, Quot.sound, propext
+Chapter05.lean	90	FiberPair.representations_endBialgebra	CatLib.FiberPair.representations_endBialgebra	Classical.choice, Quot.sound, propext
+Chapter05.lean	91	FiniteBialgebra.endBialgebra_representations	CatLib.FiniteBialgebra.endBialgebra_representations	Classical.choice, Quot.sound, propext
+Chapter05.lean	92	FiberPair.classification	CatLib.FiberPair.classification	Classical.choice, Quot.sound, propext
+Chapter05.lean	103	FiberEnd.antipode	CatLib.FiberEnd.antipode	Classical.choice, Quot.sound, propext
+Chapter05.lean	104	FiberEnd.antipode_app	CatLib.FiberEnd.antipode_app	Classical.choice, Quot.sound, propext
+Chapter05.lean	105	FiberEnd.antipode_evaluation	CatLib.FiberEnd.antipode_evaluation	Classical.choice, Quot.sound, propext
+Chapter05.lean	106	FiberEnd.antipode_coevaluation	CatLib.FiberEnd.antipode_coevaluation	Classical.choice, Quot.sound, propext
+Chapter05.lean	107	FiberEnd.coevaluation_mul_antipode	CatLib.FiberEnd.coevaluation_mul_antipode	Classical.choice, Quot.sound, propext
+Chapter05.lean	108	FiberEnd.mul_antipode_evaluation	CatLib.FiberEnd.mul_antipode_evaluation	Classical.choice, Quot.sound, propext
+Chapter05.lean	109	FiberEnd.coevaluation_comul	CatLib.FiberEnd.coevaluation_comul	Classical.choice, Quot.sound, propext
+Chapter05.lean	110	FiberEnd.comul_evaluation	CatLib.FiberEnd.comul_evaluation	Classical.choice, Quot.sound, propext
+Chapter05.lean	111	FiberEnd.mul_antipode_lTensor_comul	CatLib.FiberEnd.mul_antipode_lTensor_comul	Classical.choice, Quot.sound, propext
+Chapter05.lean	112	FiberEnd.mul_antipode_rTensor_comul	CatLib.FiberEnd.mul_antipode_rTensor_comul	Classical.choice, Quot.sound, propext
+Chapter05.lean	113	FiberEnd.hopfOfFiberFunctor	CatLib.FiberEnd.hopfOfFiberFunctor	Classical.choice, Quot.sound, propext
+Chapter05.lean	117	HopfAlgebra	HopfAlgebra	Quot.sound, propext
+Chapter05.lean	121	HopfAlgebra.eq_antipode_of_convMul_id_eq_one	HopfAlgebra.eq_antipode_of_convMul_id_eq_one	Classical.choice, Quot.sound, propext
+Chapter05.lean	125	HopfAlgebra.antipode_mul_antidistrib	HopfAlgebra.antipode_mul_antidistrib	Classical.choice, Quot.sound, propext
+Chapter05.lean	126	comul_antipode_reverse	CatLib.comul_antipode_reverse	Classical.choice, Quot.sound, propext
+Chapter05.lean	127	HopfAlgebra.antipode_one	HopfAlgebra.antipode_one	Quot.sound, propext
+Chapter05.lean	128	HopfAlgebra.counit_antipode	HopfAlgebra.counit_antipode	Classical.choice, Quot.sound, propext
+Chapter05.lean	134	FiniteModuleRep.dual_ρ_apply	CatLib.FiniteModuleRep.dual_ρ_apply	Classical.choice, Quot.sound, propext
+Chapter05.lean	135	FiniteModuleRep.dualEvaluation_apply	CatLib.FiniteModuleRep.dualEvaluation_apply	Classical.choice, Quot.sound, propext
+Chapter05.lean	136	FiniteModuleRep.dualCoevaluation_apply	CatLib.FiniteModuleRep.dualCoevaluation_apply	Classical.choice, Quot.sound, propext
+Chapter05.lean	137	FiniteModuleRep.exactPairing	CatLib.FiniteModuleRep.exactPairing	Classical.choice, Quot.sound, propext
+Chapter05.lean	138	FiniteModuleRep.rightRigidCategory	CatLib.FiniteModuleRep.rightRigidCategory	Classical.choice, Quot.sound, propext
+Chapter05.lean	139	FiniteModuleRep.inverseDual_ρ_apply	CatLib.FiniteModuleRep.inverseDual_ρ_apply	Classical.choice, Quot.sound, propext
+Chapter05.lean	140	FiniteModuleRep.bidualIso	CatLib.FiniteModuleRep.bidualIso	Classical.choice, Quot.sound, propext
+Chapter05.lean	141	FiniteModuleRep.inverseExactPairing	CatLib.FiniteModuleRep.inverseExactPairing	Classical.choice, Quot.sound, propext
+Chapter05.lean	142	FiniteModuleRep.inverseEvaluation_apply	CatLib.FiniteModuleRep.inverseEvaluation_apply	Classical.choice, Quot.sound, propext
+Chapter05.lean	143	FiniteModuleRep.inverseCoevaluation_apply	CatLib.FiniteModuleRep.inverseCoevaluation_apply	Classical.choice, Quot.sound, propext
+Chapter05.lean	144	FiniteModuleRep.rigidCategory	CatLib.FiniteModuleRep.rigidCategory	Classical.choice, Quot.sound, propext
+Chapter05.lean	145	FiniteModuleRep.isTensorCategory	CatLib.FiniteModuleRep.isTensorCategory	Classical.choice, Quot.sound, propext
+Chapter05.lean	146	FiniteModuleRep.finiteTensorCategory	CatLib.FiniteModuleRep.finiteTensorCategory	Classical.choice, Quot.sound, propext
+Chapter05.lean	153	rightDualTensorIso	CategoryTheory.rightDualTensorIso	Classical.choice, Quot.sound, propext
+Chapter05.lean	157	HasBijectiveAntipode	CatLib.HasBijectiveAntipode	Quot.sound, propext
+Chapter05.lean	161	HopfAlgebra	HopfAlgebra	Quot.sound, propext
+Chapter05.lean	167	antipode_bialgEquiv	CatLib.antipode_bialgEquiv	Classical.choice, Quot.sound, propext
+Chapter05.lean	168	TensorFiberPair.tensorCategory	CatLib.TensorFiberPair.tensorCategory	Classical.choice, Quot.sound, propext
+Chapter05.lean	169	TensorFiberPair.antipode_bijective	CatLib.TensorFiberPair.antipode_bijective	Classical.choice, Quot.sound, propext
+Chapter05.lean	170	TensorFiberPair.endHopfAlgebra	CatLib.TensorFiberPair.endHopfAlgebra	Classical.choice, Quot.sound, propext
+Chapter05.lean	171	FiniteHopfAlgebra.antipode_bijective	CatLib.FiniteHopfAlgebra.antipode_bijective	Classical.choice, Quot.sound, propext
+Chapter05.lean	172	FiniteHopfAlgebra.representations	CatLib.FiniteHopfAlgebra.representations	Classical.choice, Quot.sound, propext
+Chapter05.lean	173	TensorFiberPair.classification	CatLib.TensorFiberPair.classification	Classical.choice, Quot.sound, propext
+Chapter05.lean	179	algHom_ext_of_antipode	CatLib.algHom_ext_of_antipode	Classical.choice, Quot.sound, propext
+Chapter05.lean	180	algHom_ext_of_antipode_pow	CatLib.algHom_ext_of_antipode_pow	Classical.choice, Quot.sound, propext
+Chapter05.lean	181	rangeProjection	CatLib.rangeProjection	Classical.choice, Quot.sound, propext
+Chapter05.lean	182	antipodeEvenPower	CatLib.antipodeEvenPower	Classical.choice, Quot.sound, propext
+Chapter05.lean	183	finite_antipode_bijective	CatLib.finite_antipode_bijective	Classical.choice, Quot.sound, propext
+Chapter05.lean	199	rightDualIso	CategoryTheory.rightDualIso	Classical.choice, Quot.sound, propext
+Chapter05.lean	214	UniversalEnvelopingAlgebra	UniversalEnvelopingAlgebra	Quot.sound, propext
+Chapter05.lean	217	Bialgebra.IsPrimitiveElem	Bialgebra.IsPrimitiveElem	Quot.sound, propext
+Chapter05.lean	235	QuantumSL2	CatLib.QuantumSL2	Classical.choice, Quot.sound, propext
+Chapter05.lean	236	QuantumSL2Generator.Relation	CatLib.QuantumSL2Generator.Relation	Classical.choice, Quot.sound, propext
+Chapter05.lean	243	quantumInteger	CatLib.quantumInteger	Classical.choice, Quot.sound, propext
+Chapter05.lean	244	quantumInteger_neg	CatLib.quantumInteger_neg	Classical.choice, Quot.sound, propext
+Chapter05.lean	270	finiteDual	CatLib.finiteDual	Classical.choice, Quot.sound, propext
+Chapter05.lean	279	finiteBialgebra_primitive_eq_zero	CatLib.finiteBialgebra_primitive_eq_zero	Classical.choice, Quot.sound, propext
+Chapter05.lean	284	linearIndep_groupLikeVal	linearIndep_groupLikeVal	Classical.choice, Quot.sound, propext
+Chapter05.lean	315	IsPointedTensorCategory	CatLib.IsPointedTensorCategory	none
+Chapter05.lean	319	TwistedGradedVec.pointed	CatLib.TwistedGradedVec.pointed	Classical.choice, Quot.sound, propext
+Chapter05.lean	323	IsPointedCoalgebra	CatLib.IsPointedCoalgebra	Classical.choice, Quot.sound, propext
+Chapter05.lean	334	pointedHopfGenerationConjecture	CatLib.pointedHopfGenerationConjecture	Classical.choice, Quot.sound, propext
+Chapter05.lean	338	TensorGeneratedBy	CatLib.TensorGeneratedBy	Classical.choice, Quot.sound, propext
+Chapter05.lean	345	pointedTensorGenerationConjecture	CatLib.pointedTensorGenerationConjecture	Classical.choice, Quot.sound, propext
+Chapter05.lean	352	QuasiFiberStructure.IsNormalized	CatLib.QuasiFiberStructure.IsNormalized	Classical.choice, Quot.sound, propext
+Chapter05.lean	356	QuasiFiberStructure.twist	CatLib.QuasiFiberStructure.twist	Classical.choice, Quot.sound, propext
+Chapter05.lean	357	QuasiFiberStructure.twist_comp	CatLib.QuasiFiberStructure.twist_comp	Classical.choice, Quot.sound, propext
+Chapter05.lean	365	QuasiBialgebra	CatLib.QuasiBialgebra	Quot.sound, propext
+Chapter05.lean	366	QuasiBialgebra.ofBialgebra	CatLib.QuasiBialgebra.ofBialgebra	Quot.sound, propext
+Chapter05.lean	371	QuasiBialgebra.Twist	CatLib.QuasiBialgebra.Twist	Quot.sound, propext
+Chapter05.lean	372	QuasiBialgebra.Twist.twistedDelta	CatLib.QuasiBialgebra.Twist.twistedDelta	Quot.sound, propext
+Chapter05.lean	373	QuasiBialgebra.Twist.twistedAssociator	CatLib.QuasiBialgebra.Twist.twistedAssociator	Quot.sound, propext
+Chapter05.lean	374	QuasiBialgebra.Twist.trivial_twistedAssociator	CatLib.QuasiBialgebra.Twist.trivial_twistedAssociator	Quot.sound, propext
+Chapter05.lean	383	QuasiFiberStructure.twist_comp	CatLib.QuasiFiberStructure.twist_comp	Classical.choice, Quot.sound, propext
+Chapter05.lean	396	QuasiAntipode	CatLib.QuasiAntipode	Quot.sound, propext
+Chapter05.lean	397	QuasiBialgebra.IsQuasiHopf	CatLib.QuasiBialgebra.IsQuasiHopf	Quot.sound, propext
+Chapter05.lean	417	IsBialgebraTwist	CatLib.IsBialgebraTwist	Quot.sound, propext
 Chapter06.lean	36	FiniteMultitensorCategory	CatLib.FiniteMultitensorCategory	Classical.choice, Quot.sound, propext
 Chapter06.lean	37	FiniteTensorCategory	CatLib.FiniteTensorCategory	Classical.choice, Quot.sound, propext
 Chapter06.lean	38	SimpleProjectiveCovers.choose	CatLib.SimpleProjectiveCovers.choose	Classical.choice, Quot.sound, propext

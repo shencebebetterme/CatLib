@@ -1,6 +1,7 @@
 module
 
 public import CatLib.TensorCategory.Reconstruction.HopfClassification
+public import CatLib.HopfAlgebra.FiniteModuleRep.TensorCategory
 
 public import CatLib.HopfAlgebra.Quantum.TwistedDoubleAntipode
 
@@ -141,6 +142,8 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check FiniteModuleRep.inverseEvaluation_apply
 #check FiniteModuleRep.inverseCoevaluation_apply
 #check FiniteModuleRep.rigidCategory
+#check FiniteModuleRep.isTensorCategory
+#check FiniteModuleRep.finiteTensorCategory
 
 -- Remark 5.3.8 · p. 96. The analogous dual coactions on a finite-dimensional comodule are obtained by
 -- transposing the coefficient matrix and applying S or S⁻¹.

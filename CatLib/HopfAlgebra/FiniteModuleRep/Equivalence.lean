@@ -1,8 +1,7 @@
 module
 
-public import CatLib.HopfAlgebra.FiniteModuleRep.Basic
+public import CatLib.HopfAlgebra.FiniteModuleRep.Abelian
 public import CatLib.HopfAlgebra.ModuleFiberExact
-public import Mathlib.CategoryTheory.Abelian.Transfer
 
 /-!
 # Finite-dimensional representations and finitely generated modules
@@ -20,10 +19,7 @@ open CategoryTheory Limits
 open scoped ModuleCat
 set_option backward.isDefEq.respectTransparency false
 
-universe u v
-
-instance forget_obj_finite {k : Type u} {A : Type v} [Field k] [Ring A] [Algebra k A]
-    (X : FiniteModuleRep k A) : FiniteDimensional k ((forget k A).obj X) := X.finite
+universe u
 
 variable (k A : Type u) [Field k] [Ring A] [Algebra k A]
 
@@ -105,28 +101,10 @@ def fgEquivalence : FiniteModuleRep k A ≌ FGModuleCat.{u} A where
 instance fgEquivalence_linear : (fgEquivalence k A).functor.Linear k :=
   toFG_linear k A
 
-/-- Finite-dimensional representations of a finite-dimensional algebra form
-an abelian category, over an arbitrary field. -/
-instance abelian : Abelian (FiniteModuleRep k A) := by
-  let := IsNoetherianRing.of_finite k A
-  letI : HasFiniteProducts (FiniteModuleRep k A) :=
-    ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence (fgEquivalence k A).functor⟩
-  exact abelianOfEquivalence (fgEquivalence k A).functor
-
 /-- The finiteness conditions of EGNO Definition 1.8.5. -/
 instance finiteAbelian : FiniteAbelianCategory k (FiniteModuleRep k A) := by
   let := IsNoetherianRing.of_finite k A
   let := finiteAbelian_fgModuleCat k A
   exact FiniteAbelianCategory.ofLinearEquivalence k (fgEquivalence k A)
-
-instance forget_preservesFiniteLimits : PreservesFiniteLimits (forget k A) := by
-  let := IsNoetherianRing.of_finite k A
-  let : (toFG k A).IsEquivalence := (fgEquivalence k A).isEquivalence_functor
-  exact preservesFiniteLimits_of_natIso (toFGForgetIso k A)
-
-instance forget_preservesFiniteColimits : PreservesFiniteColimits (forget k A) := by
-  let := IsNoetherianRing.of_finite k A
-  let : (toFG k A).IsEquivalence := (fgEquivalence k A).isEquivalence_functor
-  exact preservesFiniteColimits_of_natIso (toFGForgetIso k A)
 
 end CatLib.FiniteModuleRep

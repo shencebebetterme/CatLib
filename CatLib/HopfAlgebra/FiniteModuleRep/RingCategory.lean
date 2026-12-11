@@ -13,7 +13,7 @@ public import Mathlib.CategoryTheory.Abelian.ShortExact
 After applying a faithful exact functor to finite-dimensional vector spaces,
 each short exact sequence splits. A monoidal comparison therefore proves
 exactness of tensoring on either side, even without duals or semisimplicity.
-We apply this argument to the representations of a finite-dimensional bialgebra.
+We apply this argument to the finite-dimensional representations of any bialgebra.
 -/
 
 @[expose] public section
@@ -21,7 +21,7 @@ noncomputable section
 namespace CatLib
 open CategoryTheory Limits MonoidalCategory
 
-universe u
+universe u v
 
 namespace IsFiberFunctorBase
 
@@ -111,9 +111,9 @@ end IsFiberFunctorBase
 
 namespace FiniteModuleRep
 
-variable (k A : Type u) [Field k] [Ring A] [Bialgebra k A] [FiniteDimensional k A]
+variable (k : Type u) (A : Type v) [Field k] [Ring A] [Bialgebra k A]
 
-/-- The forgetful functor on finite-dimensional bialgebra representations
+/-- The forgetful functor on finite-dimensional representations of any bialgebra
 is a fiber functor over any field. -/
 theorem isFiberFunctor : IsFiberFunctor k (forget k A) where
   faithful := inferInstance
@@ -122,8 +122,8 @@ theorem isFiberFunctor : IsFiberFunctor k (forget k A) where
   preservesFiniteColimits := inferInstance
   finite := fun X => X.finite
 
-/-- EGNO 5.2.3. The finite-dimensional representations of a finite-dimensional
-bialgebra form a ring category. No antipode is needed. -/
+/-- EGNO 5.2.3. The finite-dimensional representations of any bialgebra form a
+ring category. No antipode is needed. -/
 instance ringCategory : RingCategory k (FiniteModuleRep k A) :=
   IsFiberFunctorBase.ringCategory (isFiberFunctor k A)
 
