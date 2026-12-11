@@ -25,6 +25,11 @@ public import CatLib.HopfAlgebra.QuantumDouble.Reconstruction
 public import CatLib.HopfAlgebra.QuantumDouble.Canonical
 public import CatLib.HopfAlgebra.QuantumDouble.Gamma
 public import CatLib.HopfAlgebra.QuantumDouble.Presented
+public import CatLib.HopfAlgebra.YetterDrinfeld.TensorCategory
+public import CatLib.TensorCategory.Module.ExactCenterBimodule
+public import CatLib.TensorCategory.Module.ExactCenterMorita
+public import CatLib.TensorCategory.Center.CanonicalComparison
+public import CatLib.TensorCategory.Center.Dimension
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 public import CatLib.FusionCategory.Sphericalization.CanonicalCover
@@ -828,50 +833,90 @@ end
 
 /-! ### §7.15. Yetter-Drinfeld modules -/
 
--- Definition 7.15.2 · p. 166. Definition in prose. A left-left Yetter–Drinfeld module satisfies
--- τ(hz) = ∑ h₁ z₋₁ S(h₃) ⊗ h₂ z₀ for its coaction τ(z) = ∑ z₋₁ ⊗ z₀.
+-- Definition 7.15.2 · p. 166. A left action and left coaction satisfy (7.48),
+-- τ(hz) = ∑ h₁ z₋₁ S(h₃) ⊗ h₂ z₀. Flipping the coaction identifies left comodules
+-- with right comodules for the coopposite. The tensor action uses Δ, as corrected.
+#check LeftCoaction.underlyingEquiv_leftCoact
+#check YetterDrinfeld.Compatible
+#check YetterDrinfeld.compatible_iff
+#check YetterDrinfeldModule
+#check YetterDrinfeldModule.Hom.comm
+#check YetterDrinfeldModule.tensor_ρ_apply
+#check YetterDrinfeldModule.tensor_leftCoact
+#check YetterDrinfeldModule.unit_ρ_apply
+#check YetterDrinfeldModule.unit_leftCoact
 
--- Proposition 7.15.3 · p. 166. Statement only. The tensor category of finite-dimensional
--- Yetter–Drinfeld modules is the center of finite-dimensional comodules.
+-- Proposition 7.15.3 · p. 166. The center of finite-dimensional left K-comodules
+-- is tensor equivalent to finite-dimensional Yetter–Drinfeld modules. Only the
+-- objects must be finite dimensional. Reconstruct the action from coefficients
+-- as in §5.4, use (7.48) for colinearity and invert the crossing by the antipode.
+#check leftComoduleTensorCategory
+#check YetterDrinfeld.exists_coefficient
+#check YetterDrinfeld.action_unique
+#check YetterDrinfeld.colinear_iff
+#check YetterDrinfeld.action_compatible
+#check YetterDrinfeld.halfBraidingOfAction
+#check YetterDrinfeld.action_lift
+#check YetterDrinfeldModule.fromCenterFullyFaithful
+#check YetterDrinfeldModule.equivalence
+#check YetterDrinfeldModule.tensorCategory
+#check YetterDrinfeldModule.tensorEquivalence
 
 /-! ### §7.16. Invariants of categorical Morita equivalence -/
 
 -- The faithful exact module category in this section is finite.
 
--- Theorem 7.16.1 · p. 166. For a faithful exact M, the dual of C ⊠ C*_M at M identifies
--- canonically with Z(C). Partial proof. Central translation is an equivalence for nonzero finite
--- semisimple bimodules whose right action realizes the dual. Compare with the Deligne-product
--- action and extend to faithful exact modules.
-#check DualModuleCategory.centerActionIsEquivalenceOfDoubleDual
-#check FiniteSemisimpleBimoduleCategory.centralEndofunctor_isEquivalence
+-- Theorem 7.16.1 · p. 166. The dual of C ⊠ C*_M at a finite faithful exact
+-- module category M is canonically equivalent to Z(C). Partial proof. Apply
+-- 7.12.11 to the simultaneous endofunctors and recover (7.49) from the two
+-- lineators. As for 7.13.8, identifying this with the action of the monoidal
+-- Deligne product still requires the comparison of Exercise 7.4.3.
+#check DualModuleCategory.simultaneousActionIsEquivalence
+#check DualModuleCategory.bimoduleCenterEquivalence
+#check DualModuleCategory.bimoduleCenterEquivalence_linear
+#check DualModuleCategory.bimoduleCenterEquivalence_monoidal
+#check DualModuleCategory.simultaneousLineator_translation
 
--- Corollary 7.16.2 · p. 167. C and its dual relative to an exact indecomposable module category
--- have tensor-equivalent centers. Partial proof. The comparison uses a double-action equivalence,
--- available for fusion Morita witnesses. Remove that condition for arbitrary exact indecomposable
--- modules.
-#check DualModuleCategory.centerEquivalence
-#check AreCategoricallyMoritaEquivalent.equivalentCenters
+-- Corollary 7.16.2 · p. 167. The centers of C and its dual over M are tensor
+-- equivalent. Both compare with the same simultaneous endofunctors. The comparison
+-- reverses braiding in functional composition order, before passing to the opposite.
+#check DualModuleCategory.dualCenterComparisonIsEquivalence
+#check DualModuleCategory.centerEquivalenceOfFaithful
+#check MoritaDualEquivalence.braidedCenterEquivalenceOfFaithful
+#check AreCategoricallyMoritaEquivalent.equivalentCentersOfFiniteTensor
 
 -- Remark 7.16.3 · p. 167. For M = Mod_C(A), the center equivalence sends Z to Z ⊗ A with left
 -- action induced by moving A past Z by its half-braiding.
 
 -- Remark 7.16.4 · p. 167. The equivalence of centers preserves braiding, as proved in 8.5.3.
 
--- Proposition 7.16.5 · p. 167. For F : Z(C) → C and its right adjoint I, FI(1) is the tensor image
--- of *A. For tensor C, FPdim(I(1)) equals FPdim(C). Partial proof. The FP dimension equality holds
--- for fusion categories in characteristic zero. Prove the dual-algebra identification of FI(1) and
--- general finite tensor formula.
-#check FusionCenter.canonicalAlgebra_dimension
+-- Proposition 7.16.5 · p. 167. FI(𝟙) is the tensor image of *A and, for a
+-- finite tensor category, FPdim(I(𝟙)) = FPdim(C). Partial proof. Part (i) follows
+-- from (7.38) at the unit given the remaining comparison over evaluation in
+-- 7.13.8. Part (ii) holds without that input. Test the induction end against
+-- projective covers and sum the multiplicities, even for arbitrary I(V).
+#check DualModuleCategory.reverseInternalHomComparison
+#check CentralEnd.inductionUnitIso
+#check SimpleProjectiveCovers.natTransEquiv
+#check CentralEnd.finrank_hom_induction
+#check CentralEnd.fpDim_induction
+#check CentralEnd.fpDim_induction_unit
 
--- Theorem 7.16.6 · p. 168. The Frobenius–Perron dimension of the center of a finite tensor
--- category is FPdim(C)². Partial proof. The center square formula holds for fusion categories in
--- characteristic zero. Extend to nonsemisimple finite tensor categories and other characteristics.
-#check FusionCenter.globalFPDim_center
+-- Theorem 7.16.6 · p. 168. FPdim(Z(C)) = FPdim(C)² for a finite tensor
+-- category. Apply 6.2.4 to the dominant forgetful functor (7.13.11), then
+-- use the dimension equality in 7.16.5(ii), as corrected.
+#check CentralEnd.forget_isTensorFunctor
+#check CentralEnd.fpDim_induction_unit_ratio
+#check CentralEnd.globalFPDim_center
 
--- Corollary 7.16.7 · p. 168. Categorical Morita equivalence preserves Frobenius–Perron dimension.
--- Partial proof. The global FP dimensions agree for fusion Morita witnesses over algebraically
--- closed fields. Prove invariance for finite tensor categories.
-#check AreCategoricallyMoritaEquivalent.globalFPDim
+-- Corollary 7.16.7 · p. 168. An exact indecomposable module category and its
+-- duality data give FPdim(C) = FPdim(C*_M). Compare the squares using 7.16.2
+-- and 7.16.6, then use positivity. A simple object witnesses that M is nonzero.
+#check IsIndecomposableModuleCategory.finiteAbelian_of_exact
+#check DualModuleCategory.finiteTensorOfIndecomposable
+#check FiniteTensorCategory.globalFPDim_equivalence
+#check CentralEnd.globalFPDim_of_center_equivalence
+#check DualModuleCategory.globalFPDim_of_exact
 
 /-! ### §7.17. Duality for tensor functors and Lagrange’s Theorem -/
 
