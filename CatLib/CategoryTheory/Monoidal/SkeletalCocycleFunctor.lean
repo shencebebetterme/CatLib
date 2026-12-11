@@ -1,6 +1,7 @@
 module
 
 public import CatLib.CategoryTheory.Monoidal.SkeletalCocycle
+public import CatLib.CategoryTheory.Monoidal.CategoricalGroupModelFunctor
 public import CatLib.CategoryTheory.Monoidal.TensorCompatibility
 public import Mathlib.Algebra.Group.Equiv.Defs
 
@@ -26,25 +27,9 @@ local notation "P" => (fun a b c => η (f a) (f b) (f c))
 local notation "J" => {j : G → G → A // IsAssociatorGauge ω P j}
 
 /-- EGNO (2.30). The unit comparison is forced to be `μ(1,1)⁻¹`. -/
-def gaugeCoreMonoidal (j : J) : (F).CoreMonoidal where
-  εIso := scalarIso (SkeletalCocycle.ext (map_one f).symm) (j.val 1 1)⁻¹
-  μIso X Y := scalarIso (SkeletalCocycle.ext (map_mul f X.degree Y.degree).symm)
-    (j.val X.degree Y.degree)
-  μIso_hom_natural_left p X := by
-    apply Hom.ext
-    simp only [scalar_comp, scalar_whiskerRight, functor_map_scalar, scalarIso_hom, p.eq, mul_comm]
-  μIso_hom_natural_right X p := by
-    apply Hom.ext
-    simp only [scalar_comp, scalar_whiskerLeft, functor_map_scalar, scalarIso_hom, p.eq, mul_comm]
-  associativity X Y Z := by
-    apply Hom.ext
-    simpa [mul_assoc] using j.property.coherence X.degree Y.degree Z.degree
-  left_unitality X := by
-    apply Hom.ext
-    simpa [mul_assoc] using j.property.left_unit X.degree
-  right_unitality X := by
-    apply Hom.ext
-    simpa [mul_assoc] using j.property.right_unit X.degree
+def gaugeCoreMonoidal (j : J) : (F).CoreMonoidal :=
+  CategoricalGroupModel.gaugeCoreMonoidal hω.trivialAction hη.trivialAction f (MonoidHom.id A)
+    (fun _ _ => rfl) (j := j.val) j.property
 
 /-- Recover the comparison cochain from a strong monoidal structure. -/
 def tensorator (m : (F).Monoidal) (a b : G) : A :=
@@ -55,7 +40,7 @@ theorem tensorator_gauge (m : (F).Monoidal) :
     IsAssociatorGauge ω P (tensorator hω hη f m) := by
   intro a b c
   let j := tensorator hω hη f m
-  have eq := congrArg Hom.scalar (m.toLaxMonoidal.associativity ⟨a⟩ ⟨b⟩ ⟨c⟩)
+  have eq := congrArg CategoricalGroupModel.Hom.scalar (m.toLaxMonoidal.associativity ⟨a⟩ ⟨b⟩ ⟨c⟩)
   change j a b * (j (a*b) c * ω a b c) = η (f a) (f b) (f c) * (j b c * j a (b*c)) at eq
   rw [associatorCoboundary, ← mul_div_assoc, eq_div_iff_mul_eq', ← eq]
   change ω a b c * (j (a*b) c * j a b) = _
@@ -67,10 +52,10 @@ theorem monoidal_ext (m n : (F).Monoidal)
     (h : ∀ X Y, m.toLaxMonoidal.μ X Y = n.toLaxMonoidal.μ X Y) : m = n := by
   apply Functor.Monoidal.toLaxMonoidal_injective
   apply Functor.LaxMonoidal.ext
-  · have eq := congrArg Hom.scalar
+  · have eq := congrArg CategoricalGroupModel.Hom.scalar
       ((m.toLaxMonoidal.left_unitality ⟨1⟩).symm.trans (n.toLaxMonoidal.left_unitality ⟨1⟩))
     simp only [scalar_comp, scalar_whiskerRight, h] at eq
-    exact Hom.ext (mul_right_cancel eq)
+    exact CategoricalGroupModel.Hom.ext (mul_right_cancel eq)
   · exact funext fun X => funext (h X)
 
 /-- For a fixed map on degrees and the identity on coefficients, giving
@@ -80,7 +65,7 @@ def gaugeEquiv : J ≃ (F).Monoidal where
   toFun j := (gaugeCoreMonoidal hω hη f j).toMonoidal
   invFun m := ⟨tensorator hω hη f m, tensorator_gauge hω hη f m⟩
   left_inv _ := Subtype.ext rfl
-  right_inv m := monoidal_ext hω hη f _ m (fun _ _ => Hom.ext rfl)
+  right_inv m := monoidal_ext hω hη f _ m (fun _ _ => CategoricalGroupModel.Hom.ext rfl)
 
 /-- A fixed degree map supports a monoidal structure precisely when
 the source cocycle and pulled-back target cocycle are cohomologous. -/
@@ -118,7 +103,7 @@ a natural automorphism of the underlying functor. -/
 def scalarNatIso (s : G → A) : (F) ≅ (F) :=
   NatIso.ofComponents (fun X => scalarIso rfl (s X.degree)) (by
     intro X Y p
-    apply Hom.ext
+    apply CategoricalGroupModel.Hom.ext
     simp only [scalar_comp, functor_map_scalar, scalarIso_hom, p.eq, mul_comm])
 
 /-- EGNO (2.32)–(2.33). Monoidal isomorphisms are exactly the one-cochains
@@ -129,7 +114,7 @@ def isoEquiv (j l : J) :
       {s : G → A // ∀ a b, j.val a b * s (a*b) = l.val a b * (s b * s a)} where
   toFun t := ⟨fun a => (t.val.hom.app ⟨a⟩).scalar, by
     intro a b
-    have eq := congrArg Hom.scalar (t.property.tensor ⟨a⟩ ⟨b⟩)
+    have eq := congrArg CategoricalGroupModel.Hom.scalar (t.property.tensor ⟨a⟩ ⟨b⟩)
     let s (g : G) := (t.val.hom.app ⟨g⟩).scalar
     change j.val a b * s (a*b) = s a * s b * l.val a b at eq
     change j.val a b * s (a*b) = l.val a b * (s b * s a)
@@ -139,7 +124,7 @@ def isoEquiv (j l : J) :
     refine @isMonoidal_of_tensor _ _ _ _ _ _ _ _ (gaugeEquiv hω hη f j).toLaxMonoidal
       (gaugeEquiv hω hη f l) _ inferInstance ?_
     intro X Y
-    apply Hom.ext
+    apply CategoricalGroupModel.Hom.ext
     change j.val X.degree Y.degree * s.val (X.degree * Y.degree) =
       s.val X.degree * s.val Y.degree * l.val X.degree Y.degree
     rw [s.property]
@@ -149,7 +134,7 @@ def isoEquiv (j l : J) :
     apply Iso.ext
     apply NatTrans.ext
     funext X
-    exact Hom.ext rfl
+    exact CategoricalGroupModel.Hom.ext rfl
   right_inv _ := Subtype.ext rfl
 
 /-- Isomorphism criterion for two fixed tensorators. -/

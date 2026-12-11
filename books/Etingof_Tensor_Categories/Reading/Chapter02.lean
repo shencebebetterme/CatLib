@@ -2,6 +2,7 @@ module
 
 public import CatLib.CategoryTheory.Abelian.FiniteWattsMonoidal
 public import CatLib.CategoryTheory.Monoidal.SkeletalCocycleClassification
+public import CatLib.CategoryTheory.Monoidal.CategoricalGroupClassification
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification
 public import CatLib.CategoryTheory.Monoidal.Duality.DualUniqueness
 public import CatLib.CategoryTheory.Monoidal.UnitUniqueness
@@ -393,9 +394,22 @@ example {C D E : Type*} [Category* C] [Category* D] [Category* E] [MonoidalCateg
 -- tensor-invertible.
 #check IsCategoricalGroup
 
--- Theorem 2.11.5 · p. 44. Statement only. A categorical group determines (G,A,[ω]). Two triples
--- classify equivalent categorical groups exactly when group isomorphisms f and φ identify the
--- actions and satisfy φ∗[ω] = f∗[ω′], with pushforward on coefficients and pullback on the group.
+-- Theorem 2.11.5 · p. 44. On the skeleton, object classes form G and unit automorphisms form
+-- the G-module A. The associator satisfies the twisted cocycle equation (2.53). The corrected
+-- classification allows isomorphisms f and φ of both groups, with φ intertwining the actions
+-- and φ_*[ω] = f^*[ω′]. Thus triples are taken up to this relation.
+#check IsCategoricalGroup.objectGroup
+#check IsCategoricalGroup.scalar_tensorInverse
+#check IsCategoricalGroup.coefficientAction
+#check IsCategoricalGroup.associatorScalar_cocycle
+#check CategoricalGroupModel.isCategoricalGroup
+#check IsCategoricalGroup.reconstruction
+#check IsTwistedThreeCocycle.pushforward_eq_pullback_iff
+#check CategoricalGroupModel.equivalent_iff
+#check CategoricalGroupTriple.classOf_eq_iff
+#check CategoricalGroup.classification
+#check CategoricalGroup.classification_classOf
+#check CategoricalGroup.equivalent_iff
 
 /-! ### §2.12. 2-categories -/
 
