@@ -38,6 +38,9 @@ public import CatLib.TensorCategory.Module.HopfBimoduleDistinguished
 public import CatLib.TensorCategory.Module.HopfBimoduleTrace
 public import CatLib.HopfAlgebra.IntegralPairingTrace
 public import CatLib.HopfAlgebra.QuantumDouble.Semisimple
+public import CatLib.HopfAlgebra.IntegralPairingRight
+public import CatLib.TensorCategory.Module.HopfBimoduleDeligne
+public import CatLib.TensorCategory.Distinguished.RadfordUnitComparison
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 public import CatLib.FusionCategory.Sphericalization.CanonicalCover
@@ -502,6 +505,10 @@ end
 -- to one and expand endomorphisms in rank-one operators to compute their trace.
 #check IntegralPairing.form_bijective
 #check IntegralPairing.apply_leftIntegral_ne_zero
+#check IntegralPairing.apply_rightIntegral_ne_zero
+#check IntegralPairing.expand_left
+#check IntegralPairing.expand_right
+#check IntegralPairing.trace_antipode_sq_right
 #check IntegralPairing.exists_normalized_pair
 #check IntegralPairing.integral_expansion
 #check IntegralPairing.trace_eq
@@ -1049,14 +1056,14 @@ end
 #check HopfBimodule.dualObject_invertible
 #check HopfBimodule.dualObjectIso_unique
 
--- Theorem 7.18.7 · p. 174. D ≅ Xρ*. Partial proof. For any solution of (7.59), compare
--- the simple top and socle of a product of projectives. The proof takes the exterior Hom
--- formula and projectivity of exterior pairs as input, in addition to the tensor action.
+-- Theorem 7.18.7 · p. 174. The object of (7.59) is dual to the distinguished object Xρ.
+-- Compare the simple top and socle of a product of projectives. The linear Deligne
+-- universal property gives the exterior Hom formula and projectivity used in this comparison.
+#check DeligneTensorProduct.homEquiv
+#check DeligneTensorProduct.projective
 #check HopfBimodule.scalar_top_socle_exterior
-#check HopfBimodule.exists_map_to_exterior_top
-#check HopfBimodule.exists_hom_from_internalHom
-#check HopfBimodule.iso_dual_of_distinguished
-#check HopfBimodule.dualObject_iso
+#check HopfBimodule.deligne_iso_dual_of_distinguished
+#check HopfBimodule.dualObject_iso_of_product
 
 -- Lemma 7.18.8 · p. 174. For any projective P, (P ⊠ 1) ⊗ A is injective. The internal
 -- Hom functor into the regular module category preserves projectives, which are injective.
@@ -1065,11 +1072,11 @@ end
 #check HopfBimodule.injective_freeLeft
 
 -- Proposition 7.18.9 · p. 175. A map A → A** of nonzero left trace forces semisimplicity.
--- Partial proof. Split the unit off A ⊗ A* as corrected. The exterior Hom formula and
--- preservation of epimorphisms in the second variable imply projectivity of the unit of C.
+-- Split the unit off A ⊗ A* as in the errata. The Deligne property supplies the exterior
+-- Hom formula and preservation of epimorphisms used to detect projectivity of the unit.
 #check HopfBimodule.projective_of_tensor_of_trace
 #check HopfBimodule.projective_of_exterior
-#check HopfBimodule.semisimple_of_trace
+#check HopfBimodule.deligne_semisimple_of_trace
 
 -- Corollary 7.18.10 · p. 175. For finite-dimensional H, nonzero trace of S² forces
 -- semisimplicity and cosemisimplicity. Exercise 7.10.10 gives both directions by Maschke.
@@ -1112,26 +1119,32 @@ end
 
 /-! ### §7.19. Radford’s isomorphism for the fourth dual -/
 
--- Theorem 7.19.1 · p. 177. The double left dual of V is naturally monoidally isomorphic to D ⊗
--- (double right dual of V) ⊗ D⁻¹. Partial proof. The fusion case admits a canonical fourth-dual
--- comparison over every algebraically closed field. Prove the formula with the distinguished
--- invertible object for nonsemisimple finite tensor categories.
-#check FusionCenter.canonicalFourthDual
-#check FusionCenter.canonicalFourthDual_tensor
-#check FusionCenter.canonicalFourthDual_unit
+-- Theorem 7.19.1 · p. 177. The two double duals differ by conjugation. The outer
+-- factors of (7.64) are Xρ* and Xρ, since D here in EGNO denotes the dual of Xρ.
+-- The two transpositions of the projective Hom pairing give the comparison on every
+-- object. Their compatibility with tensor products gives the tensor equation.
+#check Radford.pairing
+#check Radford.Pairing.component_natural
+#check Radford.Pairing.component_tensor
+#check Radford.isomorphism
+#check Radford.isomorphism_tensor
+#check Radford.isomorphismMonoidal
+#check Radford.isomorphism_unit
 
--- Corollary 7.19.2 · p. 177. Some positive powers, with the same exponent, of the left and right
--- double-dual functors are monoidally isomorphic. Partial proof. The fourth-dual comparison gives
--- the fusion case over every algebraically closed field. Treat finite tensor categories with a
--- nontrivial distinguished object.
-#check FusionCenter.canonicalFourthDual
-#check FusionCenter.canonicalFourthDual_tensor
-#check FusionCenter.canonicalFourthDual_unit
+-- Corollary 7.19.2 · p. 177. A common positive power of the two double-dual functors
+-- is naturally tensor isomorphic. Iterate (7.64) and cancel the conjugating object
+-- when its power reaches the tensor unit. Finiteness of the simple classes suffices.
+#check IsTensorInvertible.exists_tensorPower_iso_unit
+#check Radford.Crossing.iterate
+#check Radford.exists_power_iso
+#check Radford.exists_power_monoidal
 
--- Corollary 7.19.3 · p. 177. In a fusion category the identity and the fourth dual are canonically
--- monoidally isomorphic. Squaring a natural comparison balanced on simples gives a natural
--- isomorphism independent of all lift choices. Both tensor and unit laws hold. This is a direct
--- fusion-category construction.
+-- Corollary 7.19.3 · p. 177. For a fusion category the identity and fourth dual are
+-- canonically monoidally isomorphic. The unimodular specialization also compares the
+-- two double duals. The separate fourth-dual construction verifies choice independence.
+#check Radford.unimodularIso
+#check Radford.unimodularIso_tensor
+#check Radford.unimodularIsoMonoidal
 #check FusionCenter.canonicalFourthDual
 #check FusionCenter.canonicalFourthDual_tensor
 #check FusionCenter.canonicalFourthDual_unit

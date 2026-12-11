@@ -94,6 +94,9 @@ public import CatLib.TensorCategory.Module.HopfBimoduleDistinguished
 public import CatLib.TensorCategory.Module.HopfBimoduleTrace
 public import CatLib.HopfAlgebra.IntegralPairingTrace
 public import CatLib.HopfAlgebra.QuantumDouble.Semisimple
+public import CatLib.HopfAlgebra.IntegralPairingRight
+public import CatLib.TensorCategory.Module.HopfBimoduleDeligne
+public import CatLib.TensorCategory.Distinguished.RadfordUnitComparison
 public import CatLib.CategoryTheory.Monoidal.Duality.DualBraiding
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification

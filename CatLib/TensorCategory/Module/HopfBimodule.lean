@@ -21,7 +21,7 @@ set_option backward.isDefEq.respectTransparency false
 
 universe u v w
 variable {k : Type*} [Field k] {C : Type u} {E : Type w} [Category.{v} C] [Category.{v} E]
-  [FiniteTensorCategory k C] [FiniteTensorCategory k E]
+  [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k E]
   [MonoidalLeftAction E C] [LinearModuleCategory E C k]
   {H : C → E} (h : ∀ V, ModuleInternalHom E (𝟙_ C) V (H V))
 

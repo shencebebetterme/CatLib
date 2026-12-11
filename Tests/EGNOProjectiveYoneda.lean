@@ -1,0 +1,7 @@
+import CatLib.CategoryTheory.Abelian.ProjectiveYoneda
+open CatLib
+
+#check exists_hom_of_projective_yoneda
+#check exists_iso_of_projective_yoneda
+#print axioms exists_hom_of_projective_yoneda
+#print axioms exists_iso_of_projective_yoneda

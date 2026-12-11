@@ -2,9 +2,7 @@ module
 
 public import CatLib.TensorCategory.Module.RelativeDeligne
 public import CatLib.TensorCategory.Exactness.ProjectiveTensorPairing
-public import Mathlib.CategoryTheory.Linear.Yoneda
-public import Mathlib.CategoryTheory.Abelian.Projective.Basic
-public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import CatLib.CategoryTheory.Abelian.ProjectiveHom
 
 /-! # Dominance of the relative Deligne product
 
@@ -24,23 +22,6 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 namespace CatLib
 set_option backward.isDefEq.respectTransparency false
 universe u v vT uT
-
-/-- For a projective object `X` the linear functor `Hom(X,-)` preserves
-finite colimits. Exactness and surjectivity follow by projective lifting. -/
-theorem linearCoyoneda_preservesFiniteColimits_of_projective (k : Type*) [Field k]
-    {P : Type*} [Category* P] [Abelian P] [Linear k P] (X : P) [Projective X] :
-    PreservesFiniteColimits ((linearCoyoneda k P).obj (op X)) := by
-  let F := (linearCoyoneda k P).obj (op X)
-  apply ((Functor.preservesFiniteColimits_tfae F).out 1 4).mp
-  intro S hs
-  let := hs.epi_g
-  constructor
-  · apply (ShortComplex.moduleCat_exact_iff_ker_sub_range _).2
-    intro a z
-    exact ⟨hs.exact.liftFromProjective a z, hs.exact.liftFromProjective_comp _ _⟩
-  · apply (ModuleCat.epi_iff_surjective _).2
-    intro a
-    exact ⟨Projective.factorThru a S.g, Projective.factorThru_comp _ _⟩
 
 namespace RelativeDeligneTensorProduct
 variable {k : Type u} [Field k] {C M N : Type*} [Category* C] [MonoidalCategory C]
