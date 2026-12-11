@@ -62,6 +62,27 @@ public import CatLib.TensorCategory.Distinguished.BraidedRadfordComparison
 public import CatLib.TensorCategory.Distinguished.FactorizableUnimodular
 public import CatLib.HopfAlgebra.FiniteModuleRep.RibbonRecovery
 public import CatLib.TensorCategory.Center.FiniteInducedModules
+public import CatLib.TensorCategory.Center.CanonicalAlgebraEmbedding
+public import CatLib.TensorCategory.Center.ExactCenterCriterion
+public import CatLib.Modular.VafaCentralChargeBound
+public import CatLib.Modular.NormalizedChoices
+public import CatLib.Modular.NormalizedFusionChoices
+public import CatLib.Modular.FusionTraceInteger
+public import CatLib.Modular.NormalizedRibbonComparison
+public import CatLib.FusionCategory.NonsphericalNondegeneracy
+public import CatLib.FusionCategory.NonsphericalOrthogonality
+public import CatLib.FusionCategory.Center.FactorizableCriterion
+public import CatLib.Modular.NormalizedVerlinde
+public import CatLib.FusionCategory.CentralizerColumns
+public import CatLib.FusionCategory.MugerBraidedDecomposition
+public import CatLib.FusionCategory.Grading.MonodromyGrading
+public import CatLib.FusionCategory.Grading.PointedCentralizer
+public import CatLib.FusionCategory.Dimension.Commuting
+public import CatLib.FusionCategory.ProjectiveCentralizerClasses
+public import CatLib.FusionCategory.Grading.InvertibleMonodromy
+public import CatLib.TensorCategory.Deequivariantization.BraidedFusion
+public import CatLib.FusionCategory.Dimension.CategoricalJoin
+public import CatLib.FusionCategory.CentralizerRows
 public import CatLib.FusionCategory.Pointed.PreMetricIdentification
 public import CatLib.HopfAlgebra.FiniteModuleRep.Drinfeld
 
@@ -519,14 +540,15 @@ open CategoryTheory MonoidalCategory
 #check CentralEnd.inducedModulesEquivalence
 #check CentralEnd.inducedModulesEquivalenceMonoidal
 
--- Theorem 8.12.3 · p. 222. Two finite tensor categories are categorically Morita equivalent
--- exactly when their centers are braided equivalent over k. For the reverse implication the errata
--- cite Ostrik–Utiralova, Corollary 5.14. Restricting an exact module action to one tensor factor
--- can lose exactness. Partial proof. The two implications hold for fusion categories over an
--- algebraically closed field of characteristic zero. EGNO allows arbitrary finite tensor
--- categories.
-#check AreCategoricallyMoritaEquivalent
-#check HaveEquivalentCenters
+-- Theorem 8.12.3 · p. 222. Partial proof. Categorical Morita equivalence gives a braided
+-- equivalence of centers for finite tensor categories. Conversely, an embedding of the
+-- transported canonical algebra into the canonical algebra of an exact Morita dual suffices.
+-- The corrected proof constructs that dual using a simple quotient algebra. This existence
+-- step uses Ostrik–Utiralova and Coulembier–Stroinski–Zorman and remains external here.
+#check AreCategoricallyMoritaEquivalent.equivalentCentersOfFiniteTensor
+#check CentralEnd.isIso_of_mono_transportedAlgebra
+#check CentralEnd.morita_of_canonical_embedding
+#check morita_of_centers_of_exact_centralTranslations
 #check categoricallyMoritaEquivalent_iff_equivalentCenters
 
 /-! ### §8.13. The S-matrix of a pre-modular category -/
@@ -702,12 +724,15 @@ open CategoryTheory MonoidalCategory
 -- through the three ways to couple the simple objects.
 #check Vafa.category_equations
 
--- Corollary 8.18.2 · p. 234. For premodular C with D = dim(C), the twist exponent divides D^(5/2).
--- For modular C the order of the normalized Gauss sum divides 4 D^(5/2) times the rank. Partial
--- proof. For any common twist period N the normalized Gauss sum has order dividing 4 times the
--- rank times N. It remains to establish the stated divisibility of the twist exponent by D^(5/2).
-#check Vafa.simpleTwist_isOfFinOrder
-#check FusionCenter.normalizedGaussSum_pow_eq_one
+-- Corollary 8.18.2 · p. 234. Partial proof. Part (ii) gives the full 4·rank·D^(5/2) bound
+-- on the order of the normalized Gauss sum for modular categories. For (i), the weighted
+-- Vafa equations bound each twist order by D²dᵢ in the algebraic integers. The full
+-- D^(5/2) period follows if each D/dᵢ² is integral, in particular for modular categories.
+-- The latter hypothesis can fail for a premodular category, so this does not finish (i).
+#check FusionCenter.twistOrder_divides_dimension_sq_mul_simple
+#check FusionCenter.exists_twistMatrix_period
+#check FusionCenter.modular_twistPeriod_divides_five_halves
+#check FusionCenter.centralChargeOrder_divides_five_halves
 
 -- Corollary 8.18.3 · p. 234. The multiplicative central charge of a modular category is a root of
 -- unity. The determinant proof applies to either square root of the global dimension over the
@@ -732,26 +757,36 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §8.19. A non-spherical generalization of the S-matrix -/
 
--- Definition 8.19.1 · p. 237. Definition in prose. Normalize the mixed left-right partial trace of
--- double braiding by d⁻(X)d⁺(Y). The result S̃ is independent of the chosen isomorphisms with
--- double duals. The checked formula specializes to the case of a ribbon structure.
-#check FusionCenter.normalizedRibbonMatrix
+-- Definition 8.19.1 · p. 237. Normalize the mixed trace of the double braiding by the
+-- negative dimension of X and the positive dimension of Y. On simples this value is
+-- independent of the natural comparison with the double dual and of the representatives.
+#check BraidedFusionTrace.normalizedS
+#check BraidedFusionTrace.normalizedS_eq_loop
+#check BraidedFusionTrace.normalizedS_choice
+#check BraidedFusionTrace.normalizedS_congr
 
--- Definition 8.19.2 · p. 237. Definition in prose. A braided fusion category is nondegenerate if S̃
--- is invertible.
+-- Definition 8.19.2 · p. 237. Nondegeneracy means that the normalized matrix
+-- of mixed traces on simple classes is invertible.
+#check BraidedFusionTrace.normalizedSMatrix
 
--- Remark 8.19.3 · p. 238. For a pre-modular category, normalizing S by the simple dimensions
--- preserves invertibility.
+-- Remark 8.19.3 · p. 238. In a ribbon fusion category the mixed-trace matrix agrees
+-- entry by entry with the ribbon S-matrix divided by the two simple dimensions.
+-- Its invertibility is equivalent to modularity.
+#check BraidedFusionTrace.normalizedS_eq_normalizedRibbonMatrix
+#check BraidedFusionTrace.normalizedS_isUnit_iff_modular
 
--- Remark 8.19.4 · p. 238. A pivotal structure identifies the coefficients T of (8.70) with
--- ordinary fusion multiplicities.
+-- Remark 8.19.4 · p. 238. One comparison with the double dual makes all the
+-- fusion-channel traces integral. A pivotal comparison gives the usual multiplicities.
+-- The normalized coefficients are independent of the comparison.
+#check BraidedFusionTrace.exists_comparison_integer_fusionTrace
+#check BraidedFusionTrace.pivotal_fusionTrace
+#check BraidedFusionTrace.normalizedFusion_choice
 
--- Lemma 8.19.5 · p. 238. Pointwise products of normalized S̃ entries satisfy s̃_XY s̃_XZ = ∑_W
--- Ñ_YZ^W s̃_XW. Partial proof. The exact dimension-weighted coefficients give the product for
--- ribbon fusion categories in all characteristics. Construct the mixed traces and the
--- multiplicity-space trace without a chosen pivot.
-#check FusionCenter.normalizedRibbonMatrix
-#check FusionCenter.normalizedRibbonMatrix_product
+-- Lemma 8.19.5 · p. 238. The product of two normalized entries in a fixed row expands
+-- with coefficients given by the normalized trace of the tensor defect on each multiplicity
+-- space. Both the defect and the mixed trace use the same choice of ψ.
+#check BraidedFusionTrace.normalizedFusion
+#check BraidedFusionTrace.normalizedS_product
 
 /-! ### §8.20. Centralizers and non-degeneracy -/
 
@@ -764,51 +799,68 @@ open CategoryTheory MonoidalCategory
 #check Centralizes.of_mono_right
 #check Centralizes.of_epi_right
 
--- Lemma 8.20.3 · p. 239. Statement only. Averaging a natural family β_U of automorphisms of U ⊗ V
--- over simples of D, with partial traces and d⁺ weights as in (8.74), gives H_U = id_U ⊗ H₁.
+-- Lemma 8.20.3 · p. 239. The average of the negative partial traces satisfies
+-- H_U = id_U ⊗ H₁. Composing trace-dual inclusions and projections, then rotating them
+-- by the two adjunctions, gives (8.75) with d⁺(X) and d⁺(Y). No pivot is required.
+#check Semisimple.isotypicProjector_eq_traceDualBasis
+#check Semisimple.averaging_local
+#check ClosedSimpleClasses.partialTraceAverage_eq_unit
 
 -- Remark 8.20.4 · p. 240. For graded spaces the averaging identity expresses invariance of counting
 -- measure under translation.
 
--- Proposition 8.20.5 · p. 240. A simple V is in D′ exactly when s̃_YV = 1 for every simple Y in D;
--- outside D′ its column and row sums over D weighted by |Y|² both vanish. The forward implication
--- for the unnormalized S-matrix gives S(Y,V) = d(Y)d(V). Partial proof. A centralizing pair has
--- normalized link one for any ribbon structure. Prove the converse and both weighted vanishing
--- formulas for the pivot-free normalized matrix.
-#check FusionCenter.normalizedRibbonMatrix_of_centralizes
+-- Proposition 8.20.5 · p. 240. A simple lies in the centralizer exactly when its normalized
+-- column is one on the subcategory. Outside the centralizer both weighted sums vanish.
+-- Equation (8.77) holds in every characteristic. Total positivity in characteristic zero
+-- ensures that the sum of squared norms inside the centralizer is nonzero.
+#check ClosedSimpleClasses.weightedColumn_smul_monodromy
+#check ClosedSimpleClasses.centralizes_iff_normalizedS_eq_one
+#check ClosedSimpleClasses.weightedColumn_eq_zero_iff
+#check ClosedSimpleClasses.weightedRow_eq_zero_iff
 
 -- Example 8.20.6 · p. 241. In a pointed category, the centralizer of the subcategory indexed by H
 -- is indexed by the orthogonal complement of H under the bicharacter.
 
--- Theorem 8.20.7 · p. 241. The rank of S̃ restricted to the D rows counts D′-module components of
--- C. Thus C is nondegenerate precisely when C′ is Vec. Partial proof. The full normalized ribbon
--- matrix detects the trivial Müger center in characteristic zero. Derive the restricted rank and
--- component count without a ribbon assumption.
-#check FusionCenter.normalizedRibbonMatrix_isUnit_iff
-#check FusionCenter.normalizedRibbonMatrix_isUnit_iff_muger
+-- Theorem 8.20.7 · p. 241. The normalized S-matrix restricted to the rows of D
+-- has rank equal to the number of indecomposable D′-module components of C.
+-- In particular, the full matrix is invertible exactly when the Müger center is Vec.
+#check ClosedSimpleClasses.rank_restrictedSMatrix
+#check muger_of_normalizedSMatrix_isUnit
+#check normalizedSMatrix_isUnit_iff_muger
 
 -- For the modular implication, testing against all simple representatives picks out the unit.
 #check ModularFusionCategory.centralizes_simples_iff
 
--- Lemma 8.20.8 · p. 242. Statement only. In a fixed D′-module component the column functions h_Y on
--- simples of D agree.
+-- Lemma 8.20.8 · p. 242. Simple objects in the same centralizer-module component
+-- have the same normalized column on the subcategory. A centralizing tensor factor can
+-- be removed from the monodromy, and the partial trace is natural on its simple quotients.
+#check BraidedFusionTrace.normalizedS_eq_of_centralizing_quotient
+#check ClosedSimpleClasses.normalizedS_eq_on_component
 
--- Lemma 8.20.9 · p. 242. Statement only. Two such functions have vanishing D-inner product exactly
--- for labels in different D′-module components.
+-- Lemma 8.20.9 · p. 242. Two restricted columns pair to zero under (8.79) exactly
+-- when their simples lie in distinct centralizer-module components. The converse uses
+-- the nonzero categorical dimensions in the sum over all second labels.
+#check ClosedSimpleClasses.columnForm_apply
+#check ClosedSimpleClasses.sum_columnPair
+#check ClosedSimpleClasses.columnForm_eq_zero_iff
 
 -- Corollary 8.20.10 · p. 243. A fusion subcategory D is nondegenerate precisely when its
 -- intersection with its ambient centralizer is Vec. The intersection is expressed as equality of
 -- closed sets of simple classes with the unit subcategory.
 #check ClosedSimpleClasses.nondegenerate_iff_inf_centralizer
 
--- Corollary 8.20.11 · p. 243. Statement only. For nondegenerate C, the number of D′-module
--- components equals the rank of D.
+-- Corollary 8.20.11 · p. 243. Invertibility of the full normalized matrix makes
+-- its restricted rows independent. The number of centralizer-module components
+-- is therefore the number of simple classes in the fusion subcategory.
+#check ClosedSimpleClasses.card_centralizerComponents_of_isUnit
 
--- Proposition 8.20.12 · p. 243. For braided fusion categories, invertibility of S̃, triviality of
--- the symmetric center and factorizability are equivalent. Partial proof. The normalized ribbon
--- criterion in characteristic zero and the nondegenerate factorization are available. Establish
--- the pivot-free comparison and the converse from factorizability.
-#check FusionCenter.normalizedRibbonMatrix_isUnit_iff_muger
+-- Proposition 8.20.12 · p. 243. For a braided fusion category the normalized S-matrix
+-- is invertible exactly when its Müger center is Vec, equivalently when the canonical
+-- functor from the Deligne product with its reverse braiding is an equivalence.
+-- Full faithfulness reflects the isomorphism between the two lifts of a transparent simple.
+#check normalizedSMatrix_isUnit_iff_muger
+#check FusionCenter.muger_of_fullyFaithful_centerLift
+#check FusionCenter.isFactorizable_iff_muger
 #check FusionCenter.braidedDeligneFactorization
 
 -- Corollary 8.20.13 · p. 243. The Drinfeld center of a fusion category is nondegenerate under the
@@ -824,14 +876,13 @@ open CategoryTheory MonoidalCategory
 -- Example 8.20.15 · p. 243. The quantum double of a complex semisimple Hopf algebra has modular
 -- representation category.
 
--- Proposition 8.20.16 · p. 244. For nondegenerate braided fusion C over an algebraically closed
--- field of any characteristic, dim(C) ≠ 0 and ∑_X |X|² s̃_XY s̃_{X*,Z} = (dim(C) / |Y|²) δ_YZ
--- (corrected denominator). Partial proof. Both claims hold in arbitrary characteristic for modular
--- ribbon categories. Remove the choice of ribbon and derive nonvanishing and orthogonality from
--- braided nondegeneracy alone in positive characteristic.
-#check FusionCenter.categoricalDimOfIso_ne_zero
-#check FusionCenter.ribbonGlobalDimension_ne_zero_over
-#check FusionCenter.normalized_sMatrix_orthogonality_over
+-- Proposition 8.20.16 · p. 244. Over an algebraically closed field of any characteristic,
+-- invertibility of the mixed-trace S-matrix forces dim(C) ≠ 0. Two columns pair to
+-- zero off the diagonal and to dim(C)/|Y|² on it, with the corrected normalization.
+-- Pairing with the unit gives the weighted column sum.
+#check BraidedFusionTrace.categoricalDim_ne_zero_of_normalizedSMatrix_isUnit
+#check BraidedFusionTrace.normalizedS_orthogonality
+#check BraidedFusionTrace.normalizedS_weighted_sum
 
 -- Corollary 8.20.17 · p. 244. A semisimple and cosemisimple finite-dimensional Hopf algebra
 -- has nonzero Tr(S²). The forward implication of the integral criterion works over every field,
@@ -844,10 +895,12 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §8.21. Dimensions of centralizers -/
 
--- Theorem 8.21.1 · p. 244. Centralizer dimensions satisfy dim(B∩D′)dim(D) = dim(D∩B′)dim(B). A
--- subcategory D containing C′ equals its double centralizer. Partial proof. Part (ii) follows from
--- the double centralizer theorem. Prove the categorical dimension identity in (i), without
--- replacing dimensions by FP dimensions.
+-- Theorem 8.21.1 · p. 244. The weighted column sums give the categorical dimension
+-- identity (8.80), hence (8.81). A subcategory containing the ambient Müger center
+-- equals its double centralizer.
+#check ClosedSimpleClasses.categoricalDim_eq_intrinsic
+#check ClosedSimpleClasses.categoricalDim_inf_centralizer_mul
+#check ClosedSimpleClasses.categoricalDim_mul_centralizer
 #check ClosedSimpleClasses.doubleCentralizer_of_contains_center
 
 -- Corollary 8.21.2 · p. 245. For any fusion subcategory D, its double centralizer equals the join
@@ -855,17 +908,17 @@ open CategoryTheory MonoidalCategory
 -- degenerate category.
 #check ClosedSimpleClasses.doubleCentralizer
 
--- Corollary 8.21.3 · p. 245. Statement only. In braided fusion C, dim(A)dim(B) = dim(A∨B)dim(A∩B).
--- The FP formula in 8.21.6 does not give the analogous categorical dimension identity without
--- further hypotheses.
-#check ClosedSimpleClasses.fpDim_mul_eq_sup_mul_inf
+-- Corollary 8.21.3 · p. 245. In a braided fusion category in characteristic zero,
+-- dim(A)dim(B) = dim(A∨B)dim(A∩B). The positive embedding in the Drinfeld center
+-- removes the nondegeneracy hypothesis from the intermediate formula.
+#check ClosedSimpleClasses.categoricalDim_mul_eq_sup_mul_inf_of_nondegenerate
+#check ClosedSimpleClasses.categoricalDim_mul_eq_sup_mul_inf
 
--- Theorem 8.21.4 · p. 245. If K is nondegenerate then K ⊠ K′ → C is a braided equivalence; K′ is
--- nondegenerate precisely when C is. The equivalence uses the transported braided Deligne product
--- and agrees with multiplication on exterior objects. Part (ii) compares the two centers.
-#check ClosedSimpleClasses.braidedDecomposition
-#check ClosedSimpleClasses.decompositionIso
-#check ClosedSimpleClasses.decompositionExteriorBraided
+-- Theorem 8.21.4 · p. 245. If K is nondegenerate, multiplication gives a braided
+-- equivalence K ⊠ K′ ≃ C on the componentwise braided Deligne product. The centralizer
+-- K′ is nondegenerate exactly when C is.
+#check ClosedSimpleClasses.mugerBraidedEquivalence
+#check ClosedSimpleClasses.mugerBraidedEquivalenceExterior
 #check ClosedSimpleClasses.nondegenerate_centralizer_iff
 
 -- Theorem 8.21.5 · p. 246. The centralizer dimension formula for Frobenius–Perron dimensions is
@@ -873,10 +926,11 @@ open CategoryTheory MonoidalCategory
 -- degenerate ambient category.
 #check ClosedSimpleClasses.fpDim_mul_centralizer
 
--- Lemma 8.21.6 · p. 246. Subcategories of a braided fusion category satisfy FPdim(A)FPdim(B) =
--- FPdim(A∨B)FPdim(A∩B). Join and intersection are taken in the lattice of fusion subcategories on
--- simple classes.
-#check ClosedSimpleClasses.fpDim_mul_eq_sup_mul_inf
+-- Lemma 8.21.6 · p. 246. If each simple of A commutes up to isomorphism with
+-- each simple of B, then FPdim(A)FPdim(B) = FPdim(A∨B)FPdim(A∩B).
+-- The regular-element proof works without an ambient braiding.
+#check ClosedSimpleClasses.CommutesOnSimples
+#check ClosedSimpleClasses.fpDim_mul_eq_sup_mul_inf_of_commute
 
 -- Corollary 8.21.7 · p. 247. In the nondegenerate case FPdim(D)FPdim(D′) = FPdim(C). Triviality of
 -- the ambient Müger center removes the intersection factor.
@@ -884,37 +938,57 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §8.22. Projective centralizers -/
 
--- Lemma 8.22.1 · p. 247. Statement only. Fix X. Objects crossing twice with X by scalar λ multiply
--- in degree λμ and dualize into degree λ⁻¹; their additive closure forms a fusion subcategory.
+-- Lemma 8.22.1 · p. 247. With X fixed, sectors of scalar double braiding multiply
+-- in degrees λμ and dualize in degree λ⁻¹. Their additive closure is a fusion
+-- subcategory. Partial proof. The sum in (8.93) is direct for nonzero X. As printed,
+-- X may be zero, in which case every scalar sector contains every object.
+#check ScalarMonodromy.tensor_right
+#check ScalarMonodromy.dual_right
+#check ScalarMonodromy.of_isZero_left
+#check scalarMonodromyClasses
+#check scalarMonodromyGrading
 
--- Remark 8.22.2 · p. 247. These scalar sectors grade the subcategory by kˣ.
+-- Remark 8.22.2 · p. 247. For nonzero X, the degree-λ objects are exactly
+-- the λ-sector of the resulting grading. When X = 0 every scalar acts identically
+-- on X ⊗ Y, so the scalar sectors need not be distinct.
+#check scalarMonodromyGrading_component
 
 -- Definition 8.22.3 · p. 247. For simple objects the double braiding must be a nonzero scalar. For
 -- arbitrary objects this condition is tested separately on pairs of simple constituents.
 #check HasScalarDoubleBraiding
 #check ProjectivelyCentralizes
 
--- Definition 8.22.4 · p. 247. The projective centralizer tests each object against every object of
--- the chosen full subcategory.
+-- Definition 8.22.4 · p. 247. The projective centralizer tests all objects of
+-- the chosen full subcategory and is itself a fusion subcategory.
 #check projectiveCentralizer
+#check projectiveCentralizerClasses_property
 
--- Proposition 8.22.5 · p. 248. Statement only. For simples X,Y, projective centralization is
--- equivalent both to X centralizing Y⊗Y* and to X⊗X* centralizing Y.
+-- Proposition 8.22.5 · p. 248. For simple X,Y projective centralization is equivalent
+-- both to centralizing Y ⊗ Y* and to X ⊗ X* centralizing Y.
+#check hasScalarDoubleBraiding_iff_centralizes_tensor_dual
+#check ProjectivelyCentralizes.symm
+#check projectivelyCentralizes_iff_centralizes_adjoint
 
--- Proposition 8.22.6 · p. 248. Statement only. The projective centralizer of K is both (K_ad)′ and
--- (K′)ᶜᵒ.
+-- Proposition 8.22.6 · p. 248. The projective centralizer of K equals (K_ad)′
+-- and the commutator subcategory of K′.
+#check braidedCentralizer_adjoint_eq_projective
+#check braidedCentralizer_adjoint_eq_commutator
 
--- Corollary 8.22.7 · p. 248. Statement only. (K′)_ad is contained in (Kᶜᵒ)′, with equality for
--- nondegenerate C.
+-- Corollary 8.22.7 · p. 248. The adjoint subcategory of K′ centralizes the
+-- commutator of K. In a nondegenerate ambient category this inclusion is equality.
+#check adjoint_centralizer_le_centralizer_commutator
+#check adjoint_centralizer_eq_centralizer_commutator
 
--- Corollary 8.22.8 · p. 248. Statement only. For nondegenerate C, the pointed and adjoint
--- subcategories are mutual centralizers.
+-- Corollary 8.22.8 · p. 248. In a nondegenerate braided fusion category the
+-- pointed and adjoint subcategories are mutual centralizers.
+#check commutator_trivial_eq_pointed
+#check adjoint_pointed_centralizers
 
--- Lemma 8.22.9 · p. 249. The double braiding gives a homomorphism from the group of invertible
--- simple classes to tensor automorphisms of the identity, an isomorphism for nondegenerate C.
--- Units of the monoidal skeleton encode invertible classes. In the nondegenerate case the
--- monodromy homomorphism is a group equivalence.
+-- Lemma 8.22.9 · p. 249. Double braiding gives a homomorphism from invertible
+-- simple classes to tensor automorphisms of the identity. Its component satisfies
+-- the coevaluation formula (8.95) and it is an isomorphism in the nondegenerate case.
 #check TensorIdentityAut.monodromyHom
+#check TensorIdentityAut.ofInvertible_coevaluation
 #check TensorIdentityAut.monodromyEquiv
 #check TensorIdentityAut.monodromyEquiv_spec
 
@@ -932,12 +1006,13 @@ open CategoryTheory MonoidalCategory
 -- Remark 8.23.2 · p. 250. The resulting symmetric fiber functor on Rep(G) is isomorphic to the
 -- usual forgetful functor.
 
--- Theorem 8.23.3 · p. 250. A braided lift of Rep(G) into Z(D) that remains fully faithful in D
--- exhibits D as an equivariantization of a fusion category by G. Partial proof. Central descent
--- gives monoidal recovery with the specified lift when the group order is invertible. Establish
--- the fusion structure for modules over an arbitrary such embedding.
-#check Deequivariantization.centralRecovery
-#check Deequivariantization.centralRecoveryMonoidal
+-- Theorem 8.23.3 · p. 250. A braided lift of Rep(G) to Z(D) whose underlying
+-- functor is fully faithful realizes D as the equivariantization of a fusion category.
+-- The constants in the regular function algebra split inside D, which forces
+-- the group order to be invertible in k. Descent then applies to its category of modules.
+#check Deequivariantization.card_ne_zero_of_fullyFaithful
+#check Deequivariantization.moduleFusion
+#check Deequivariantization.exists_monoidal_recovery
 #check Deequivariantization.centralRecoverySquare
 
 -- Definition 8.23.4 · p. 250. Definition in prose. The recovered fusion category D_G is the
@@ -946,21 +1021,22 @@ open CategoryTheory MonoidalCategory
 -- Remark 8.23.5 · p. 250. With their action and central embedding data included, equivariantization
 -- and de-equivariantization are mutually inverse up to equivalence.
 
--- Definition 8.23.6 · p. 251. A braided action preserves the braiding in each degree. Its equivariant
--- objects inherit a braiding and the forgetful functor preserves it. The centralizer assertion about
--- the image of Rep(G) remains unproved here.
+-- Definition 8.23.6 · p. 251. Under a braided action the equivariant category inherits
+-- the braiding, and the canonical copies of Rep(G) centralize every equivariant object.
 #check IsBraidedGroupAction
 #check IsBraidedGroupAction.braidedFunctor
 #check EquivariantObject.braidingIso
+#check EquivariantObject.RegularRep.transparent
 
 -- Example 8.23.7 · p. 251. A quadratic form descends along G → G/H if H is isotropic and in the
 -- radical of the polarized pairing.
 
--- Proposition 8.23.8 · p. 251. If Rep(G) embeds braided fully faithfully in D′, the braiding
--- descends to relative tensor products in D_G. Partial proof. Braided fusion is established for
--- local modules over a connected étale algebra. Show all modules for this central Rep(G) algebra
--- are local and identify the indicated quotient crossing.
-#check LocalModules.braidedFusion
+-- Proposition 8.23.8 · p. 251. A braided fully faithful copy of Rep(G) in the
+-- Müger center makes the de-equivariantization braided fusion. Its crossing on the
+-- relative tensor product satisfies (8.100), and the free-module functor is braided.
+#check Deequivariantization.braidedFusion
+#check RightModules.quotient_braiding_of_transparent
+#check RightModules.freeBraidedOfTransparent
 
 -- Example 8.23.10 · p. 252. For a pointed pre-metric group the quotient by an isotropic subgroup of
 -- the radical models this braided de-equivariantization.

@@ -5,6 +5,7 @@ public import CatLib.FusionCategory.Symmetric.IntegerSpherical
 public import CatLib.FusionCategory.Symmetric.ParityGrading
 public import CatLib.Modular.SphericalClassEquation
 public import CatLib.FusionCategory.Dimension.MoritaConsequences
+public import CatLib.FusionCategory.Dimension.MoritaCategorical
 public import CatLib.FusionCategory.Finiteness.FiberFunctors
 public import CatLib.FusionCategory.Finiteness.ModuleCategories
 public import CatLib.FusionCategory.Finiteness.SmallRank
@@ -14,6 +15,13 @@ public import CatLib.FusionCategory.Rigidity.ConventionalComplex
 public import CatLib.TensorCategory.Module.HochschildSeparable
 public import CatLib.TensorCategory.Module.MultifusionOcneanu
 public import CatLib.FusionCategory.Deformation.MultifusionAssociatorRigidity
+public import CatLib.FusionCategory.Deformation.ModuleAction
+public import CatLib.FusionCategory.Finiteness.FixedRankModules
+public import CatLib.FusionCategory.Finiteness.MultifusionTargets
+public import CatLib.FusionCategory.Finiteness.SemisimpleHopf
+public import CatLib.FusionCategory.Center.EnvelopingInternalHom
+public import CatLib.FusionCategory.Center.RationalSurjection
+public import CatLib.FusionCategory.Sphericalization.CyclotomicTraces
 public import CatLib.FusionCategory.Sphericalization.AbelianDimensionField
 public import CatLib.FusionCategory.Sphericalization.PositivePivot
 public import CatLib.FusionCategory.Symmetric.Deligne
@@ -73,24 +81,30 @@ open CategoryTheory MonoidalCategory
 #check DavydovYetter.FormalAssociator.multifusion_rigidity
 #check Categorification.finite_categorifications
 
--- Theorem 9.1.5 · p. 277. Tensor functors between two fixed multifusion categories are
--- deformation-rigid and have only finitely many isomorphism classes. Partial proof. CatLib proves
--- gauge rigidity and finite representatives for tensor functors between fusion categories. Extend
--- to multifusion source and target.
+-- Theorem 9.1.5 · p. 277. Tensor functors between fixed multifusion categories are rigid
+-- and have finitely many isomorphism classes. Partial proof. The underlying functors form
+-- finitely many classes for any two multifusion categories. For a fusion source the monoidal
+-- structures are rigid and there are finitely many tensor functors, also for multifusion
+-- targets. The monoidal claims for a general multifusion source remain open here.
+#check finite_underlying_multifusion_tensorFunctors
 #check DavydovYetter.tensor_formal_rigidity
-#check finite_tensorFunctors
+#check finite_tensorFunctors_to_multifusion
 
--- Corollary 9.1.6 · p. 277. Finite semisimple module categories are rigid. There are finitely many
--- at fixed rank and finitely many indecomposable ones up to equivalence. Partial proof. Finite
--- semisimple indecomposable modules over a fusion category give finitely many classes. Prove
--- module deformation rigidity, the fixed-rank conclusion and the multifusion case.
+-- Corollary 9.1.6 · p. 277. Finite semisimple module categories are rigid, finite in
+-- number at fixed rank and finite in number when indecomposable. Partial proof. All three
+-- assertions hold over a fusion source, including decomposable modules of fixed rank.
+-- The source in the book may have a nonsimple tensor unit.
+#check LinearAction.action_formal_rigidity
+#check LinearAction.action_subsingleton_H2
+#check SemisimpleModuleModel.finite_family_of_fixed_rank
 #check SemisimpleModuleModel.finite_classes
 
--- Corollary 9.1.7 · p. 277. Statement only. In characteristic zero there are only finitely many
--- isomorphism classes of semisimple Hopf algebras of fixed dimension. Finiteness of fiber functors
--- on a fixed fusion source is one input. Bound the possible sources and reconstruct all semisimple
--- Hopf algebras up to isomorphism.
-#check finite_fiberFunctors
+-- Corollary 9.1.7 · p. 277. There are finitely many Hopf isomorphism classes of
+-- semisimple Hopf algebras of a fixed dimension over an algebraically closed field of
+-- characteristic zero. Bound the fusion tables, classify the possible fiber functors,
+-- and recover the Hopf algebra. The quotient uses actual Hopf isomorphisms.
+#check FiniteHopfAlgebra.finite_semisimple_family
+#check FiniteHopfAlgebra.finite_semisimple_classes
 
 -- Corollary 9.1.8 · p. 277. Multifusion categories, tensor functors between them and semisimple
 -- Hopf algebras in characteristic zero admit number-field models. Partial proof. Pointed fusion
@@ -100,8 +114,11 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §9.2. Induction to the center -/
 
--- Lemma 9.2.1 · p. 278. Statement only. For the regular bimodule, the internal Hom of V,W is ⨁_X X
--- ⊠ (*V ⊗ *X ⊗ W), over the simple classes of C.
+-- Lemma 9.2.1 · p. 278. In the regular bimodule category the internal Hom of V and W is
+-- the sum of X ⊠ (ᘁV ⊗ (ᘁX ⊗ W)) over simple classes X. The isomorphism is obtained
+-- from the representing property, which is constructed on this sum for multifusion C.
+#check InternalHochschild.envelopingInternalHomIso
+#check InternalHochschild.multifusionEnvelopingInternalHom
 
 -- Proposition 9.2.2 · p. 278. The right adjoint to central forgetting has underlying
 -- object the direct sum of the conjugates (X ⊗ Y) ⊗ X* over the simple classes X.
@@ -139,13 +156,13 @@ open CategoryTheory MonoidalCategory
 -- and adjoint duals give the multifusion structure.
 #check DualModuleCategory.multifusion
 
--- Proposition 9.3.4 · p. 280. The categorical dimension of the center of a fusion category is the
--- square of the categorical dimension of the category. Partial proof. The square identity holds
--- for spherical fusion categories over the standing field, and for self-dual characters. Remove
--- the spherical hypothesis for intrinsic categorical dimensions.
-#check FusionCenter.center_globalDimension_square_over
-#check FusionCenter.center_ribbon_globalDimension_square_over
-#check FusionCenter.sphericalCenter_dimension_square
+-- Proposition 9.3.4 · p. 280. The intrinsic dimension of Z(C) equals dim(C)².
+-- Partial proof. For a pivotal C, restriction and induction pair dim(X) with dim(X*).
+-- For a braided C, the positive and negative sections in Z(C) are mutual centralizers.
+-- The case of C having neither structure still needs the pivotalization step of the proof.
+#check FusionCenter.categoricalDimOfIso_eq_pivotal_sum
+#check FusionCenter.pivotal_center_dimension_square
+#check FusionCenter.braided_center_dimension_square
 
 -- Corollary 9.3.5 · p. 280. In a ribbon fusion category the ratio dim(C)/dim(X) is an algebraic
 -- integer for every simple X. Lifting a simple to the modular center makes the square of this
@@ -170,33 +187,40 @@ open CategoryTheory MonoidalCategory
 -- Example 9.3.8 · p. 281. For Rep(G), each conjugacy class spans a simple subobject of I(1) of
 -- dimension equal to the size of that class. Summing gives the class equation.
 
--- Proposition 9.3.9 · p. 281. Statement only. For an indecomposable semisimple module category, C
--- and its relative dual have the same categorical dimension. FP dimension invariance is
--- insufficient. Compare intrinsic dimensions using the sphericalization and center arguments in
--- 9.3.4.
-#check AreCategoricallyMoritaEquivalent.globalFPDim
+-- Proposition 9.3.9 · p. 281. Morita dual fusion categories have the same intrinsic
+-- categorical dimension. Partial proof. Their centers have equal dimension unconditionally.
+-- Positivity gives the conclusion whenever (9.8) holds on both sides, in particular for
+-- pivotal partners or braided partners. The remaining case is the generality of 9.3.4.
+#check AreCategoricallyMoritaEquivalent.center_categoricalDim
+#check AreCategoricallyMoritaEquivalent.categoricalDim_of_center_squares
+#check AreCategoricallyMoritaEquivalent.categoricalDim_of_pivotal
+#check AreCategoricallyMoritaEquivalent.categoricalDim_of_braided
 
--- Lemma 9.3.10 · p. 281. Statement only. Rationally the forgetful map from Gr(Z(C)) surjects onto
--- the center of Gr(C). The transfer basis concerns endomorphisms of the induced unit. Prove
--- surjectivity onto the rational center of the Grothendieck ring.
-#check InducedUnit.transferBasis
+-- Lemma 9.3.10 · p. 281. The rationalized forgetful map from the Grothendieck ring
+-- of the center surjects onto the rationalized integral center of the Grothendieck ring.
+-- Induction realizes the based-ring averaging operator.
+#check BasedRingData.rational_center_surjective
+#check GrothendieckRing.centralForget_induction
+#check GrothendieckRing.rationalCentralForget_surjective
 
--- Theorem 9.3.11 · p. 281. Statement only. For an irreducible representation L of Gr(C), there is
--- a root of unity ξ such that every trace of the action of Gr(C) on L belongs to ℤ[ξ]. The
--- transfer realization uses a pivot over ℂ. Prove cyclotomic integrality of all matrix traces in
--- the general case.
-#check InducedUnit.irreducible_equiv_transfer
+-- Theorem 9.3.11 · p. 281. The traces of all virtual classes in an irreducible
+-- representation of Gr(C) lie in one cyclotomic integer ring. Partial proof. This
+-- holds over ℂ for every finite-dimensional representation without a choice of pivot.
+-- The passage from an arbitrary characteristic-zero base for C to this case remains.
+#check FusionCenter.trace_mem_spherical_center_field
+#check IntrinsicSphericalization.representation_traces_cyclotomic
 
--- Corollary 9.3.13 · p. 282. Statement only. Each irreducible representation of Gr(C) is defined
--- over a cyclotomic field.
+-- Corollary 9.3.13 · p. 282. Every irreducible representation of Gr(C) is defined
+-- over a cyclotomic field. Partial proof. A one-dimensional character for complex C
+-- descends as a ring homomorphism. Higher-dimensional representations also require
+-- descent of their Schur index. The book cites the Brauer group of the abelian closure of ℚ.
+#check IntrinsicSphericalization.character_defined_over_cyclotomic
 
--- Corollary 9.3.14 · p. 282. The FP dimensions of objects of a fusion category belong to ℤ[ξ] for
--- a single root of unity ξ. Partial proof. Individual FP dimensions are algebraic integers. The
--- intrinsic field contains the global FP dimension over ℂ. Establish one cyclotomic integer ring
--- containing all object FP dimensions.
-#check fusionFPDim_isIntegral
-#check IntrinsicSphericalization.dimensionField_cyclotomic
-#check IntrinsicSphericalization.globalFPDim_mem_dimensionField
+-- Corollary 9.3.14 · p. 282. One cyclotomic integer ring contains the FP dimensions
+-- of all objects. Partial proof. The complex case follows from the uniform trace
+-- theorem applied to the FP character. Extension to C over an arbitrary algebraically
+-- closed field of characteristic zero still requires descent or base change.
+#check IntrinsicSphericalization.fusionFPDim_cyclotomic
 
 /-! ### §9.4. Pseudo-unitary fusion categories -/
 

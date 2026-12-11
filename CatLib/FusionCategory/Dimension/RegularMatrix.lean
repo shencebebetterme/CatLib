@@ -142,20 +142,26 @@ theorem regularMatrix_mulVec (S : Sub) : S.regularMatrix k *ᵥ d = S.fpDim • 
   intro i _
   simp only [Matrix.smul_mulVec, realFusionMatrix_mulVec_fpDim, smul_smul, sq]
 
-theorem regularMatrix_comm [BraidedCategory C] (S T : Sub) : Commute (S.regularMatrix k) (T.regularMatrix k) := by
-  have comm (i j : I) : Commute (realFusionMatrix k i) (realFusionMatrix k j) := by
+/-- Regular matrices commute if the simple objects of the two subcategories commute pairwise. -/
+theorem regularMatrix_comm_of_simpleIso (S T : Sub)
+    (h : ∀ i j : I, S.mem i → T.mem j → Nonempty (i.rep ⊗ j.rep ≅ j.rep ⊗ i.rep)) : Commute (S.regularMatrix k) (T.regularMatrix k) := by
+  have comm (i j : I) (hi : S.mem i) (hj : T.mem j) : Commute (realFusionMatrix k i) (realFusionMatrix k j) := by
     change _ * _ = _ * _
     rw [realFusionMatrix_mul, realFusionMatrix_mul]
     apply Finset.sum_congr rfl
     intro l _
     exact congrArg (fun a : ℕ => (a : ℝ) • realFusionMatrix k l)
-      (Linear.homCongr k (Iso.refl l.rep) (β_ i.rep j.rep)).finrank_eq
+      (Linear.homCongr k (Iso.refl l.rep) (h i j hi hj).some).finrank_eq
   unfold regularMatrix
   apply Commute.sum_left
-  intro i _
+  intro i hi
   apply Commute.sum_right
-  intro j _
-  exact ((comm i j).smul_left _).smul_right _
+  intro j hj
+  exact ((comm i j (Finset.mem_filter.mp hi).2 (Finset.mem_filter.mp hj).2).smul_left _).smul_right _
+
+
+theorem regularMatrix_comm [BraidedCategory C] (S T : Sub) : Commute (S.regularMatrix k) (T.regularMatrix k) :=
+  S.regularMatrix_comm_of_simpleIso T (fun i j _ _ => ⟨β_ i.rep j.rep⟩)
 
 end ClosedSimpleClasses
 end CatLib

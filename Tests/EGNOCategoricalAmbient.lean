@@ -1,0 +1,6 @@
+import CatLib.FusionCategory.Dimension.CategoricalAmbient
+
+#check CatLib.ClosedSimpleClasses.categoricalDim_top
+#check CatLib.ClosedSimpleClasses.categoricalDim_mul_centralizer_eq_ambient
+#print axioms CatLib.ClosedSimpleClasses.categoricalDim_top
+#print axioms CatLib.ClosedSimpleClasses.categoricalDim_mul_centralizer_eq_ambient

@@ -1,0 +1,6 @@
+import CatLib.FusionCategory.ProjectiveCentralizerClasses
+
+#check CatLib.projectiveCentralizerClasses
+#check CatLib.projectiveCentralizerClasses_property
+#print axioms CatLib.projectiveCentralizerClasses_property
+

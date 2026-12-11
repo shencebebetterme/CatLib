@@ -1,0 +1,7 @@
+import CatLib.FusionCategory.MugerBraidedDecomposition
+
+#check CatLib.ClosedSimpleClasses.mugerBraidedEquivalence
+#check CatLib.ClosedSimpleClasses.mugerBraidedEquivalenceExterior
+#print axioms CatLib.ClosedSimpleClasses.mugerBraidedEquivalence
+#print axioms CatLib.ClosedSimpleClasses.mugerBraidedEquivalenceExterior
+
