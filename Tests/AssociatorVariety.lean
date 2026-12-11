@@ -1,4 +1,4 @@
-import CatLib.FusionCategory.Deformation.AssociatorBlocks
+import CatLib.FusionCategory.Deformation.AssociatorOrbit
 
 /-! # Clients of the polynomial associator scheme -/
 
@@ -42,3 +42,22 @@ example (g : N.VertexGauge k) (A : N.Recoupling k) (a b c d x y : I) :
 #print axioms BlockPentagon.transport
 #print axioms BlockEquations.gauge
 #print axioms vertexGaugeAction
+
+example : Algebra.FormallySmooth k (N.GaugeAlgebra k) := N.gaugeAlgebra_formallySmooth k
+example : IsDomain (N.GaugeAlgebra k) := N.gaugeAlgebra_isDomain k
+
+example (A : N.Recoupling k) (u : N.VertexGauge K) :
+    (gaugeSpecialize k u).comp A.orbitMap =
+      (u • A.map (algebraMap k K)).specialize k :=
+  A.specialize_comp_orbitMap u
+
+example (A : N.Recoupling k) : (N.gaugeIdentity k).comp A.orbitMap = A.specialize k :=
+  A.gaugeIdentity_comp_orbitMap
+
+#print axioms gaugeAlgebra_finitePresentation
+#print axioms gaugeAlgebra_formallySmooth
+#print axioms gaugeAlgebra_isDomain
+#print axioms gaugeAlgebraEquiv
+#print axioms Recoupling.map_smul
+#print axioms Recoupling.specialize_comp_orbitMap
+#print axioms Recoupling.gaugeIdentity_comp_orbitMap
