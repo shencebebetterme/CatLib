@@ -56,6 +56,8 @@ public import CatLib.TensorCategory.Center.BraidedDeligneFunctor
 public import CatLib.TensorCategory.Center.Factorizable
 public import CatLib.TensorCategory.Center.FactorizationCriterion
 public import CatLib.HopfAlgebra.Quantum.DrinfeldFourth
+public import CatLib.HopfAlgebra.QuantumDouble.AntipodeOrder
+public import CatLib.FusionCategory.Pointed.PreMetricIdentification
 public import CatLib.HopfAlgebra.FiniteModuleRep.Drinfeld
 
 namespace books.Etingof_Tensor_Categories
@@ -247,16 +249,16 @@ open CategoryTheory MonoidalCategory
 #check AbelianThreeCocycle.trace_injective
 #check AbelianThreeCocycle.traceEquiv
 
--- Theorem 8.4.12 · p. 206. Partial proof. Every pointed braided fusion category has a braided
--- graded model. Every pre-metric group occurs, and isometry characterizes braided equivalence
--- of models. On the groupoids of lines, arbitrary form-preserving homomorphisms lift uniquely
--- up to monoidal isomorphism. The full morphism assertion also concerns noninvertible functors
--- between the additive categories.
-#check PointedFusionCategory.exists_braidedGradedEquivalence
-#check AbelianThreeCocycle.exists_braided_realization
-#check AbelianThreeCocycle.braided_equivalent_iff_isometry
-#check AbelianThreeCocycle.braidedFunctor_iff
-#check AbelianThreeCocycle.braidedFunctor_unique
+-- Theorem 8.4.12 · p. 206. Pointed braided fusion categories, with braided tensor functors
+-- up to monoidal natural isomorphism, form a category equivalent to finite pre-metric groups.
+-- On objects the quadratic form is intrinsic self-braiding. Pushforward and a change of
+-- tensorator lift any form-preserving homomorphism, including a noninjective one. The proof
+-- works over an algebraically closed field in every characteristic.
+#check PointedBraidedFusion.classification
+#check PointedBraidedFusion.classification_fusionForm
+#check PointedBraidedFusion.Arrow.isTensorFunctor
+#check AbelianThreeCocycle.exists_functor_of_isometry
+#check exists_monoidalIso_of_braided_simpleIso
 
 /-! ### §8.5. The center as a braided category -/
 
@@ -364,24 +366,35 @@ open CategoryTheory MonoidalCategory
 -- braids, then evaluates.
 #check drinfeldIso_hom
 
--- Proposition 8.9.5 · p. 215. Partial proof. Both antipode formulas for R⁻¹ hold. The unit
--- u = ∑ S(bᵢ)aᵢ acts as the categorical Drinfeld map, its inverse is ∑ bᵢ S²(aᵢ), and
--- conjugation by u implements S². The unit uS(u) is central and g⁻¹xg = S⁴(x)
--- for g = u⁻¹S(u). The coproduct formula for u and grouplikeness of g remain.
+-- Proposition 8.9.5 · p. 215. Both antipode formulas give R⁻¹. The unit u = ∑ S(bᵢ)aᵢ
+-- implements the categorical Drinfeld map and conjugates x to S²(x). Its inverse and
+-- both orders of the coproduct formula are explicit. Testing the paired tensor identity
+-- on the regular module works even in infinite dimension. The unit uS(u) is central,
+-- and g = u⁻¹S(u) is grouplike with g⁻¹xg = S⁴(x).
 #check QuasitriangularStructure.antipode_first_R
 #check QuasitriangularStructure.inverse_last_R
 #check FiniteModuleRep.drinfeldIso_apply
 #check QuasitriangularStructure.drinfeldUnit_inv_val
 #check QuasitriangularStructure.antipode_sq_conjugate
+#check QuasitriangularStructure.delta_drinfeld
 #check QuasitriangularStructure.centralDrinfeldUnit_commutes
+#check QuasitriangularStructure.drinfeldG_groupLike
 #check QuasitriangularStructure.antipode_fourth
 
--- Corollary 8.9.7 · p. 215. Statement only. For a finite-dimensional Hopf algebra, S⁴ acts by
--- conjugation with the distinguished grouplike and the two winding actions of the distinguished
--- character, as in Radford's formula on p. 215.
+-- Corollary 8.9.7 · p. 215. The two partial counits of the ordered normal form in D(H)
+-- give g = a ⊗ α⁻¹. Restricting its inner action to H gives Radford's S⁴ formula.
+-- Pairing the winding action with a functional spells out the dual convention explicitly.
+#check QuantumDouble.drinfeldG_factors
+#check QuantumDouble.characterAlgHom
+#check QuantumDouble.winding_pair
+#check QuantumDouble.radford_fourth
 
--- Corollary 8.9.9 · p. 215. Statement only. The antipode order divides four times the dimension of
--- a finite-dimensional Hopf algebra.
+-- Corollary 8.9.9 · p. 215. The antipode order divides 4 dim H. The two grouplike factors
+-- in D(H) commute and each has order dividing dim H by 6.2.7. Hence their product raised
+-- to dim H is one, and the fourth-power conjugation formula gives the bound.
+#check QuantumDouble.dual_algebra_groupLike_commute
+#check QuantumDouble.drinfeldG_pow_finrank
+#check QuantumDouble.antipode_order_dvd
 
 -- Remark 8.9.10 · p. 216. The book records as open whether twice the dimension suffices for every
 -- finite-dimensional Hopf algebra.

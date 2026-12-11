@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.GoodReduction.Pointed
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
 public import CatLib.FusionCategory.Rigidity.ConventionalComplex
 public import CatLib.TensorCategory.Module.HochschildSeparable
+public import CatLib.TensorCategory.Module.MultifusionOcneanu
 public import CatLib.FusionCategory.Sphericalization.AbelianDimensionField
 public import CatLib.FusionCategory.Sphericalization.PositivePivot
 public import CatLib.FusionCategory.Symmetric.Deligne
@@ -52,12 +53,14 @@ open CategoryTheory MonoidalCategory
 -- Remark 9.1.2 · p. 276. Projectivity of the regular bimodule also yields vanishing of its higher
 -- self-Ext groups.
 
--- Theorem 9.1.3 · p. 276. Positive-degree Davydov–Yetter cohomology vanishes for a multifusion
--- category over an algebraically closed field of characteristic zero. Partial proof.
--- Positive-degree vanishing is proved for fusion categories, including the conventional cochain
--- comparison. Extend to multifusion categories with nonsimple unit.
-#check DavydovYetter.Multilinear.ocneanu
-#check ocneanuRigidity
+-- Theorem 9.1.3 · p. 276. The positive Davydov–Yetter cohomology of a multifusion category
+-- over an algebraically closed field of characteristic zero vanishes. Its canonical algebra
+-- is separable by 7.21.19. The comparison of complexes in 7.22.7 and the contraction in
+-- 9.1.1 give the result. The regular action on the matrix Deligne model supplies the envelope
+-- for a possibly decomposable unit.
+#check InternalHochschild.multifusionRegularEnvelopingAction
+#check InternalHochschild.multifusionCanonical_separable
+#check InternalHochschild.ocneanu_multifusion
 
 -- Theorem 9.1.4 · p. 276. Ocneanu rigidity excludes nontrivial deformations. Only finitely many
 -- equivalence classes of multifusion categories have any prescribed based Grothendieck ring.

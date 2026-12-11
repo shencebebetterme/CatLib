@@ -128,6 +128,34 @@ def equivalenceOfIsometry [Finite G] (v : cocycles G kˣ) (w : cocycles H kˣ)
   letI := twistedBraiding u.property
   exact (gaugeEquivalence v u j hj).trans (regradeEquivalence w e).symm
 
+/-- A linear braided functor preserves the diagonal scalar on any line
+whose image is identified with a target line. -/
+theorem diagonal_of_line_iso (v : cocycles G kˣ) (w : cocycles H kˣ) :
+    letI := twistedBraiding v.property
+    letI := twistedBraiding w.property
+    ∀ (F : Vec v ⥤ Vec w) [F.Additive] [F.Linear k] [F.Braided] (a : G) (b : H),
+      (F.obj (line k a) ≅ line k b) → v.val.2 a a = w.val.2 b b := by
+  let := twistedBraiding v.property
+  let := twistedBraiding w.property
+  intro F _ _ _ a b i
+  let X : Vec v := line k a
+  let Y : Vec w := line k b
+  have source : (β_ (F.obj X) (F.obj X)).hom = (v.val.2 a a : k) • 𝟙 _ := by
+    apply (cancel_mono (Functor.LaxMonoidal.μ F X X)).mp
+    rw [← Functor.LaxBraided.braided, self_line, F.map_smul, F.map_id, Linear.comp_smul,
+      Category.comp_id, Linear.smul_comp, Category.id_comp]
+  have eq := BraidedCategory.braiding_naturality i.hom i.hom
+  rw [self_line w b, source, Linear.comp_smul, Linear.smul_comp, Category.comp_id, Category.id_comp] at eq
+  have ne : i.hom ⊗ₘ i.hom ≠ 0 := by
+    intro h
+    have zero := (Limits.IsZero.iff_id_eq_zero (Y ⊗ Y)).mpr (by
+      calc
+        𝟙 _ = (i.inv ⊗ₘ i.inv) ≫ (i.hom ⊗ₘ i.hom) := (i ⊗ᵢ i).inv_hom_id.symm
+        _ = 0 := by rw [h, Limits.comp_zero])
+    have lineIso : Y ⊗ Y ≅ (show Vec w from line k (b*b)) := GradedVec.lineTensorIso k _ _
+    exact Simple.not_isZero (line k (b*b)) (zero.of_iso lineIso.symm)
+  exact Units.ext (smul_left_injective k ne eq.symm)
+
 /-- Conversely a linear braided equivalence preserves the diagonal on every
 line, up to the induced group isomorphism. -/
 theorem exists_isometry_of_equivalence (v : cocycles G kˣ) (w : cocycles H kˣ) :
@@ -145,19 +173,7 @@ theorem exists_isometry_of_equivalence (v : cocycles G kˣ) (w : cocycles H kˣ)
   let Y : Vec w := line k (e a)
   obtain ⟨i : F.obj X ≅ Y⟩ := maps_line_to_gradingGroupOfEquivalence
     (Laws.pentagon v.property) (Laws.pentagon w.property) E.equiv a
-  have source : (β_ (F.obj X) (F.obj X)).hom = (v.val.2 a a : k) • 𝟙 _ := by
-    apply (cancel_mono (Functor.LaxMonoidal.μ F X X)).mp
-    rw [← Functor.LaxBraided.braided, self_line, F.map_smul, F.map_id, Linear.comp_smul,
-      Category.comp_id, Linear.smul_comp, Category.id_comp]
-  have eq := BraidedCategory.braiding_naturality i.hom i.hom
-  rw [self_line w (e a), source, Linear.comp_smul, Linear.smul_comp, Category.comp_id, Category.id_comp] at eq
-  have ne : i.hom ⊗ₘ i.hom ≠ 0 := by
-    intro h
-    have zero := (Limits.IsZero.iff_id_eq_zero (Y ⊗ Y)).mpr (by
-      simpa [h] using ((i ⊗ᵢ i).inv_hom_id).symm)
-    have lineIso : Y ⊗ Y ≅ (show Vec w from line k (e a * e a)) := GradedVec.lineTensorIso k _ _
-    exact Simple.not_isZero (line k (e a * e a)) (zero.of_iso lineIso.symm)
-  exact Units.ext (smul_left_injective k ne eq.symm)
+  exact diagonal_of_line_iso v w F a (e a) i
 
 /-- Isometry classification of the models by actual linear braided equivalences. -/
 theorem braided_equivalent_iff_isometry [Finite G] (v : cocycles G kˣ) (w : cocycles H kˣ) :

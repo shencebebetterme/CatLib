@@ -109,7 +109,9 @@ public import CatLib.TensorCategory.Module.HochschildRightFace
 public import CatLib.TensorCategory.Module.HochschildInnerFaces
 public import CatLib.TensorCategory.Module.HochschildTensorIdentity
 public import CatLib.TensorCategory.Module.HochschildUnit
+public import CatLib.TensorCategory.Module.HochschildFiniteComparison
 public import CatLib.TensorCategory.Module.HochschildSeparable
+public import CatLib.TensorCategory.Module.MultifusionOcneanu
 public import CatLib.TensorCategory.Equivariantization.CategoricalDimension
 public import CatLib.TensorCategory.Module.CanonicalDimensionFusion
 public import CatLib.TensorCategory.Module.CanonicalDimensionUnimodular
@@ -172,6 +174,8 @@ public import CatLib.TensorCategory.Center.BraidedDeligneFunctor
 public import CatLib.TensorCategory.Center.Factorizable
 public import CatLib.TensorCategory.Center.FactorizationCriterion
 public import CatLib.HopfAlgebra.Quantum.DrinfeldFourth
+public import CatLib.HopfAlgebra.QuantumDouble.AntipodeOrder
+public import CatLib.FusionCategory.Pointed.PreMetricIdentification
 public import CatLib.HopfAlgebra.FiniteModuleRep.Drinfeld
 
 -- Lie groups, Lie algebras and root systems

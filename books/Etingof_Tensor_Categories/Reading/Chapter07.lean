@@ -53,6 +53,7 @@ public import CatLib.TensorCategory.Module.HochschildRightFace
 public import CatLib.TensorCategory.Module.HochschildInnerFaces
 public import CatLib.TensorCategory.Module.HochschildTensorIdentity
 public import CatLib.TensorCategory.Module.HochschildUnit
+public import CatLib.TensorCategory.Module.HochschildFiniteComparison
 public import CatLib.TensorCategory.Equivariantization.CategoricalDimension
 public import CatLib.TensorCategory.Module.CanonicalDimensionFusion
 public import CatLib.TensorCategory.Module.CanonicalDimensionUnimodular
@@ -1357,17 +1358,15 @@ end
 -- Example 7.22.6 · p. 184. For a reductive algebraic group in characteristic zero the cohomology of
 -- Rep(G) is (Λⁿ Lie G)^G.
 
--- Proposition 7.22.7 · p. 185. Partial proof. In every degree the Hochschild cochains
--- of the canonical algebra identify with natural endomorphisms of the tensor functor.
--- The n-fold product corresponds to its identity. The two outside faces insert identities
--- and inner faces multiply adjacent slots. To identify the complexes, these computations
--- still have to use the same rebracketing on every face of the alternating differential.
-#check InternalHochschild.tensorFunctorEquiv
+-- Proposition 7.22.7 · p. 185. For the canonical algebra of the regular enveloping
+-- action, the Hochschild complex is isomorphic to the Davydov–Yetter complex of the
+-- identity tensor functor. The differential on tensor-functor cochains is the alternating
+-- sum of their categorical faces. The n-fold product corresponds to the identity.
 #check InternalHochschild.tensorFunctorEquiv_multiplyWord
-#check InternalHochschild.wordComponents_leftFace
-#check InternalHochschild.coefficientWord_mergeFace
-#check InternalHochschild.lastComponent_rightFace
-#check InternalHochschild.differential_eq
+#check InternalHochschild.tensorFunctorEquiv_differential
+#check InternalHochschild.tensorComparisonIso
+#check InternalHochschild.finiteEnvelopingComparisonIso
+#check InternalHochschild.tensorCohomologyEquiv
 
 -- Example 7.22.8 · p. 185. In the fusion case A⁽ⁿ⁾ decomposes as a sum indexed by n-tuples of
 -- simples, with the last n factors given by the duals in reverse order.
