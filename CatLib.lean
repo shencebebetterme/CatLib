@@ -100,7 +100,8 @@ public import CatLib.TensorCategory.Distinguished.RadfordUnitComparison
 public import CatLib.TensorCategory.Module.UnimodularFrobenius
 public import CatLib.TensorCategory.Module.CanonicalAlgebraPrefix
 public import CatLib.FusionCategory.Dimension.BlockDimension
-public import CatLib.FusionCategory.Dimension.BlockNorm
+public import CatLib.FusionCategory.Dimension.BlockNonvanishing
+public import CatLib.TensorCategory.CoendReconstruction.ForgetfulFaces
 public import CatLib.TensorCategory.Equivariantization.CategoricalDimension
 public import CatLib.TensorCategory.Module.CanonicalDimensionFusion
 public import CatLib.TensorCategory.Module.CanonicalDimensionUnimodular
@@ -148,6 +149,8 @@ public import CatLib.HopfAlgebra.Quantum.FiberGauge
 public import CatLib.HopfAlgebra.Quantum.QuantumGroup
 public import CatLib.HopfAlgebra.Quantum.TwistedDoubleR
 public import CatLib.HopfAlgebra.Quantum.UniversalRMatrix
+public import CatLib.HopfAlgebra.QuantumDouble.UniversalRUniqueness
+public import CatLib.HopfAlgebra.QuantumDouble.UniversalRFactorizable
 
 -- Lie groups, Lie algebras and root systems
 public import CatLib.LieTheory.AffineCurrents

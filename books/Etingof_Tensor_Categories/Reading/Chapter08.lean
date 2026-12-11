@@ -41,6 +41,8 @@ public import CatLib.Models.Ising
 public import CatLib.Modular.Categorification
 public import CatLib.TensorCategory.Module.ModuleFunctors
 public import CatLib.HopfAlgebra.Quantum.UniversalRMatrix
+public import CatLib.HopfAlgebra.QuantumDouble.UniversalRUniqueness
+public import CatLib.HopfAlgebra.QuantumDouble.UniversalRFactorizable
 
 namespace books.Etingof_Tensor_Categories
 
@@ -132,8 +134,19 @@ open CategoryTheory MonoidalCategory
 -- Example 8.3.7 · p. 199. Sweedler's four-dimensional Hopf algebra has a one-parameter family of
 -- triangular structures specializing at zero to the super R-matrix.
 
--- Proposition 8.3.8 · p. 199. Statement only. The double of finite-dimensional H is quasitriangular
--- with universal R = ∑ hᵢ ⊗ hᵢ*, independent of the basis used to write the canonical tensor.
+-- Proposition 8.3.8 · p. 199. For finite-dimensional H, the canonical tensor of
+-- H and its dual is the universal R-matrix in either construction of D(H).
+-- Its intertwining identity forces the mixed product in the ordered coordinates.
+-- In the paragraph following the proposition, contraction against R₂₁R is a
+-- linear isomorphism. The double is nontriangular whenever dim(H) > 1.
+#check QuantumDouble.quasitriangular
+#check QuantumDouble.universalR_eq_sum
+#check QuantumDouble.presentedQuasitriangular
+#check QuantumDouble.map_presentedR
+#check QuantumDouble.multiplication_of_quasitriangular
+#check QuantumDouble.drinfeldEquiv_apply
+#check QuantumDouble.drinfeldMap_bijective
+#check QuantumDouble.not_isTriangular
 
 -- Example 8.3.9 · p. 199. The double of kG has algebra Fun(G) ⋊ kG for conjugation and R = ∑ g ⊗
 -- δ_g.

@@ -44,7 +44,8 @@ public import CatLib.TensorCategory.Distinguished.RadfordUnitComparison
 public import CatLib.TensorCategory.Module.UnimodularFrobenius
 public import CatLib.TensorCategory.Module.CanonicalAlgebraPrefix
 public import CatLib.FusionCategory.Dimension.BlockDimension
-public import CatLib.FusionCategory.Dimension.BlockNorm
+public import CatLib.FusionCategory.Dimension.BlockNonvanishing
+public import CatLib.TensorCategory.CoendReconstruction.ForgetfulFaces
 public import CatLib.TensorCategory.Equivariantization.CategoricalDimension
 public import CatLib.TensorCategory.Module.CanonicalDimensionFusion
 public import CatLib.TensorCategory.Module.CanonicalDimensionUnimodular
@@ -1264,20 +1265,17 @@ end
 -- Remark 7.21.11 · p. 181. The characteristic-zero multifusion pivotalization doubles categorical
 -- dimension. For a fusion category, pivotalization also doubles Frobenius–Perron dimension.
 
--- Theorem 7.21.12 · p. 181. The dimensions of all blocks of an indecomposable
--- multifusion category are nonzero in characteristic zero. Over ℂ its squared norms
--- are positive. Partial proof. Each diagonal block is fusion. Off diagonal, the two
--- traces live on different simple summands of the unit. Their product is nonzero
--- and independent of the comparison. Positivity and noncancellation of sums over
--- arbitrary off-diagonal blocks remain.
-#check FusionCenter.categoricalDimOfIso_ne_zero
-#check FusionCenter.squaredNormOfIso_positive
-#check FusionCenter.categoricalDimOfIso_sub_one_totallyNonnegative
-#check BlockMorita.blockFusion
-#check BlockMorita.diagonal_dimension_ne_zero
+-- Theorem 7.21.12 · p. 181. Every block of an indecomposable multifusion category
+-- over an algebraically closed field of characteristic zero has nonzero dimension.
+-- The two traces defining a squared norm can lie on different simple unit summands.
+-- The Gram matrix proves total positivity for every simple in the block. Summing
+-- gives positivity over ℂ and the strict dimension bound for a nontrivial fusion category.
 #check BlockMorita.blockNormOfIso_independent
-#check BlockMorita.blockNorm_ne_zero
-#check BlockMorita.blockDimension_ne_zero_of_unique
+#check BlockMorita.blockNorm_totallyPositive
+#check BlockMorita.blockDimension_ne_zero_of_indecomposable
+#check BlockMorita.blockNorm_positive
+#check BlockMorita.blockDimension_positive
+#check FusionCenter.categoricalDimOfIso_one_le
 
 -- For a chosen pivot, each object dimension and each idempotent trace is an algebraic integer.
 #check FusionCenter.pivotalDimension_isIntegral
@@ -1287,11 +1285,11 @@ end
 -- embedding into ℂ.
 #check IsTotallyPositiveAlgebraic
 
--- Proposition 7.21.14 · p. 182. Squared norms of simples are totally positive; dim(C) − 1 is
--- totally nonnegative in characteristic zero. An integral Gram matrix has each squared norm as an
--- eigenvalue. Its characteristic polynomial controls every complex embedding of the algebraic part
--- of the field. Subtracting the unit contribution leaves a sum of positive conjugates.
-#check FusionCenter.simpleDoubleDualIso
+-- Proposition 7.21.14 · p. 182. Every simple squared norm is a totally positive
+-- algebraic integer. The integral Gram matrix works for off-diagonal blocks too.
+-- For a fusion category, subtracting the unit contribution leaves a sum of
+-- totally positive conjugates, so dim(C) − 1 is totally nonnegative.
+#check BlockMorita.blockNorm_totallyPositive
 #check FusionCenter.squaredNormOfIso_totallyPositive
 #check FusionCenter.categoricalDimOfIso_sub_one_totallyNonnegative
 
@@ -1336,9 +1334,16 @@ end
 -- functor F is the cohomology of endomorphisms of the iterated F-tensor functors with their
 -- alternating differential.
 
--- Proposition 7.22.3 · p. 184. Statement only. For Hopf algebra comodules and the forgetful
--- functor, the n-cochains are all linear functionals on A⊗ⁿ. The differential computes Hochschild
--- cohomology with trivial coefficients.
+-- Proposition 7.22.3 · p. 184. For the forgetful functor on finite-dimensional
+-- comodules the cochains are the full duals of the tensor powers of H. The authors’
+-- correction removes the invariance condition. Matrix entries identify the two
+-- outer cofaces with the counit and the internal cofaces with adjacent products.
+-- This gives Hochschild cohomology with trivial coefficients in every degree.
+#check FiniteRightComodule.cochainsEquiv
+#check FiniteRightComodule.Hochschild.d_matrix
+#check FiniteRightComodule.Hochschild.eq_d_iff
+#check FiniteRightComodule.Hochschild.comparisonIso
+#check FiniteRightComodule.Hochschild.cohomologyEquiv
 
 -- Example 7.22.5 · p. 184. Davydov–Yetter cohomology of Vec_G is group cohomology Hⁿ(G,k).
 
@@ -1363,8 +1368,10 @@ end
 -- Remark 7.23.10 · p. 188. Every weak Hopf algebra arises by twisting a regular one with the same
 -- multiplication.
 
--- Proposition 7.23.11 · p. 188. Statement only. Reconstruction from a fiber functor to bimodules
--- over a semisimple algebra R realizes C as representations of a weak Hopf algebra with base R.
+-- Proposition 7.23.11 · p. 188. Statement only. The algebra Endₖ(F) reconstructs
+-- C as representations of a weak Hopf algebra with base R. EGNO credits Szlachányi.
+-- Exercise 7.23.12 indicates how a separability idempotent lifts the coproduct.
+-- The weak antipode and the tensor equivalence over the general base remain open here.
 
 /-! ### §7.24. Bibliographical notes -/
 

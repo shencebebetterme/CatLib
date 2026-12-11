@@ -12,8 +12,11 @@ open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Limits
 namespace CatLib.FusionCenter
 set_option backward.isDefEq.respectTransparency false
 
-variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Abelian C] [Linear k C] [MonoidalCategory C] [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C]
+variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Abelian C] [Linear k C] [MonoidalCategory C] [RigidCategory C] [MonoidalPreadditive C]
 attribute [local instance] Abelian.hasFiniteBiproducts
+
+section MatrixEntries
+variable [IsMultifusionCategory k C]
 
 omit [IsAlgClosed k] in
 include k in
@@ -38,14 +41,20 @@ private theorem same_simple_matrix_ext {W : C} {u v : W ⟶ W}
       simpa using SimpleClass.of_eq_iff.mpr ⟨asIso q⟩
     exact (zero _).trans (zero _).symm
 
-/-- Moving a lift between two simple test maps writes its left and right
-quantum trace pairings as ordinary scalar matrix coefficients. -/
-theorem balanced_ratio (p : 𝟭 C ≅ doubleDual C)
-    (hp : ∀ i : SimpleClass C, quantumDimension k (p.app i.rep).hom =
-      quantumDimension k (X := (i.repᘁ : C)) (rightAdjointMate (p.app i.rep).inv))
+end MatrixEntries
+
+section Measured
+variable [IsMultifusionCategory k C]
+
+/-- Testing the left and right traces against any linear functional which
+separates the simple traces suffices to identify the two ratios. -/
+theorem balanced_ratio_of_functional (l : (𝟙_ C ⟶ 𝟙_ C) →ₗ[k] k)
+    (p : 𝟭 C ≅ doubleDual C)
+    (hp : ∀ i : SimpleClass C, l (leftQuantumTrace (p.app i.rep).hom).asHom ≠ 0 ∧
+      l (leftQuantumTrace (p.app i.rep).hom).asHom = l (leftQuantumTrace (rightAdjointMate (p.app i.rep).inv)).asHom)
     {W : C} (t : W ≅ (doubleDual C).obj W)
-    (ht : ∀ f : W ⟶ W, leftQuantumTrace (f ≫ t.hom) =
-      leftQuantumTrace (rightAdjointMate f ≫ rightAdjointMate t.inv)) :
+    (ht : ∀ f : W ⟶ W, l (leftQuantumTrace (f ≫ t.hom)).asHom =
+      l (leftQuantumTrace (rightAdjointMate f ≫ rightAdjointMate t.inv)).asHom) :
     t.hom ≫ (p.app W).inv = (p.app W).hom ≫ t.inv := by
   let F := doubleDual C
   let u := t.hom ≫ (p.app W).inv
@@ -72,24 +81,34 @@ theorem balanced_ratio (p : 𝟭 C ≅ doubleDual C)
   have tr := ht (b ≫ a)
   rw [Category.assoc, leftQuantumTrace_cyclic b, comp_rightAdjointMate, Category.assoc (aᘁ),
     leftQuantumTrace_cyclic (aᘁ)] at tr
-  have tr' : leftQuantumTrace (a ≫ t.hom ≫ F.map b) =
-      leftQuantumTrace (rightAdjointMate (F.map a ≫ t.inv ≫ b)) := by
+  have tr' : l (leftQuantumTrace (a ≫ t.hom ≫ F.map b)).asHom =
+      l (leftQuantumTrace (rightAdjointMate (F.map a ≫ t.inv ≫ b))).asHom := by
     simpa only [F, doubleDual, comp_rightAdjointMate, Category.assoc] using tr
-  rw [lc, rc] at tr'
-  have hm : rightAdjointMate (d • s.inv) = d • rightAdjointMate s.inv := by simp [rightAdjointMate]
-  rw [hm] at tr'
-  have hsc := congrArg (TensorCategory.unitEndEquiv (C := C) (k := k)).symm tr'
-  change (quantumDimensionLinear k S) (c • s.hom) =
-    (quantumDimensionLinear k (Sᘁ : C)) (d • rightAdjointMate s.inv) at hsc
-  rw [map_smul, map_smul] at hsc
-  change c * quantumDimension k s.hom = d * quantumDimension k (X := (Sᘁ : C)) (rightAdjointMate s.inv) at hsc
-  rw [← hp i] at hsc
-  have hne : quantumDimension k s.hom ≠ 0 := by
-    intro hz
-    apply simple_leftQuantumTrace_ne_zero k S s
-    exact (map_eq_zero_iff _ (TensorCategory.unitEndEquiv (C := C) (k := k)).symm.injective).mp hz
-  have hcd := mul_right_cancel₀ hne hsc
-  exact hc.symm.trans (hcd ▸ hd)
+  rw [lc, rc, show rightAdjointMate (d • s.inv) = d • rightAdjointMate s.inv by simp [rightAdjointMate]] at tr'
+  have scal {Z : C} (z : Z ⟶ (doubleDual C).obj Z) (x : k) :
+      l (leftQuantumTrace (x • z)).asHom = x * l (leftQuantumTrace z).asHom := by
+    simp [leftQuantumTrace, Linear.smul_comp, Linear.comp_smul]
+  rw [scal, scal, ← (hp i).2] at tr'
+  exact hc.symm.trans ((mul_right_cancel₀ (hp i).1 tr') ▸ hd)
+
+end Measured
+
+variable [IsFusionCategory k C]
+
+/-- Moving a lift between two simple test maps writes its left and right
+quantum trace pairings as ordinary scalar matrix coefficients. -/
+theorem balanced_ratio (p : 𝟭 C ≅ doubleDual C)
+    (hp : ∀ i : SimpleClass C, quantumDimension k (p.app i.rep).hom =
+      quantumDimension k (X := (i.repᘁ : C)) (rightAdjointMate (p.app i.rep).inv))
+    {W : C} (t : W ≅ (doubleDual C).obj W)
+    (ht : ∀ f : W ⟶ W, leftQuantumTrace (f ≫ t.hom) =
+      leftQuantumTrace (rightAdjointMate f ≫ rightAdjointMate t.inv)) :
+    t.hom ≫ (p.app W).inv = (p.app W).hom ≫ t.inv := by
+  let l := (TensorCategory.unitEndEquiv (k := k) (C := C)).symm.toLinearEquiv.toLinearMap.comp
+    (End.linearEquiv (X := 𝟙_ C) (R := k)).symm.toLinearMap
+  exact balanced_ratio_of_functional k l p (fun i =>
+    ⟨simple_quantumDimension_ne_zero (X := i.rep) k (p.app i.rep), hp i⟩) t
+    (fun f => congrArg (fun a : End (𝟙_ C) => l a.asHom) (ht f))
 
 /-- A balanced lift has the same fourth-dual square as a natural comparison `p`
 whose simple components have equal left and right dimensions. -/

@@ -1,0 +1,47 @@
+import CatLib.HopfAlgebra.QuantumDouble.UniversalRUniqueness
+import CatLib.HopfAlgebra.QuantumDouble.UniversalRFactorizable
+
+open CatLib CatLib.QuantumDouble CategoryTheory WithConv
+open scoped TensorProduct RingTheory.LinearMap
+
+noncomputable section
+
+universe u v
+variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
+attribute [local instance] dualCopHopfAlgebra
+
+example : QuasitriangularStructure k (Presented k H) := presentedQuasitriangular k H
+
+example {ι : Type*} [Fintype ι] (b : Module.Basis ι k H) :
+    (quasitriangular k H).R.val =
+      ∑ n, ofAlgebra k H (b n) ⊗ₜ[k] ofDual k H (toConv (b.coord n)) :=
+  universalR_eq_sum k H b
+
+example {A : Type v} [Ring A] [HopfAlgebra k A]
+    (i : H →ₐc[k] A) (j : WithConv (Module.Dual k H) →ₐc[k] A)
+    (q : QuasitriangularStructure k A) (eq : q.R = canonicalImage k H i.toAlgHom j.toAlgHom)
+    (bij : Function.Bijective (OrderedPresentation.ordered i.toAlgHom j.toAlgHom))
+    (s t : H ⊗[k] WithConv (Module.Dual k H)) :
+    (LinearEquiv.ofBijective _ bij).symm
+      (OrderedPresentation.ordered i.toAlgHom j.toAlgHom s * OrderedPresentation.ordered i.toAlgHom j.toAlgHom t) =
+      (orderedEquiv k H).symm (orderedEquiv k H s * orderedEquiv k H t) :=
+  multiplication_of_quasitriangular k H i j q eq bij s t
+
+example : Function.Bijective (drinfeldMap k H) := drinfeldMap_bijective k H
+example (h : 1 < Module.finrank k H) : ¬ (quasitriangular k H).IsTriangular :=
+  not_isTriangular k H h
+
+#print axioms canonicalImage_eq_sum
+#print axioms canonicalImage_deltaFirst
+#print axioms canonicalImage_deltaLast
+#print axioms universalR_apply
+#print axioms quasitriangular
+#print axioms presentedQuasitriangular
+#print axioms map_presentedR
+#print axioms canonical_intertwiner_expansion
+#print axioms cross_of_canonical_intertwiner
+#print axioms equivOfCanonicalIntertwiner
+#print axioms multiplication_of_quasitriangular
+#print axioms drinfeldEquiv_apply
+#print axioms drinfeldMap_bijective
+#print axioms not_isTriangular

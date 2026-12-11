@@ -18,11 +18,14 @@ set_option backward.isDefEq.respectTransparency false
 
 variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
   {C : Type*} [Category* C] [Abelian C] [Linear k C] [MonoidalCategory C]
-  [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C]
+  [RigidCategory C] [MonoidalPreadditive C]
 
 def simplePair (p : 𝟭 C ≅ doubleDual C) (i : SimpleClass C) : PivotalPair C := ⟨i.rep, p.app i.rep⟩
 
 variable (p : 𝟭 C ≅ doubleDual C) (T : PivotalPair C)
+
+section FixedSpaces
+variable [IsMultifusionCategory k C]
 
 private def ratio : T.obj ⟶ T.obj := T.lift.hom ≫ p.inv.app T.obj
 
@@ -63,7 +66,7 @@ private def fixedProj (h : ratio p T ≫ ratio p T = 𝟙 _) :
   kernel.lift _ ((2 : k)⁻¹ • (𝟙 _ + ratio p T)) (by
     simp [Linear.smul_comp, Preadditive.comp_sub, Preadditive.add_comp, h, add_comm])
 
-omit [IsAlgClosed k] [MonoidalPreadditive C] [IsFusionCategory k C] in
+omit [IsAlgClosed k] [MonoidalPreadditive C] in
 private theorem fixed_split (h : ratio p T ≫ ratio p T = 𝟙 _) :
     kernel.ι _ ≫ fixedProj k p T h = 𝟙 _ := by
   let j := kernel.ι (ratio p T - 𝟙 _)
@@ -96,6 +99,9 @@ private def fixedOut (h : ratio p T ≫ ratio p T = 𝟙 _) (i : SimpleClass C) 
   map_add' f g := Preadditive.comp_add _ _ _ _ _ _
   map_smul' r f := Linear.comp_smul _ _ _ _ r _
 
+end FixedSpaces
+
+variable [IsFusionCategory k C]
 variable (hp : ∀ i : SimpleClass C, Balanced (p.app i.rep))
   (ht : ∀ f : T.obj ⟶ T.obj, leftQuantumTrace (f ≫ T.lift.hom) =
     leftQuantumTrace (rightAdjointMate f ≫ rightAdjointMate T.lift.inv))
