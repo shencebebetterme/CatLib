@@ -1,4 +1,5 @@
 import CatLib.FusionCategory.Deformation.AssociatorOrbit
+import CatLib.FusionCategory.Deformation.AssociatorEquivalence
 
 /-! # Clients of the polynomial associator scheme -/
 
@@ -61,3 +62,13 @@ example (A : N.Recoupling k) : (N.gaugeIdentity k).comp A.orbitMap = A.specializ
 #print axioms Recoupling.map_smul
 #print axioms Recoupling.specialize_comp_orbitMap
 #print axioms Recoupling.gaugeIdentity_comp_orbitMap
+
+example (u : N.VertexGauge k) (A : N.Recoupling k) :
+    (VertexGauge.equivalence u A).functor.Monoidal := inferInstance
+
+example (A B : N.Recoupling k) (h : B ∈ MulAction.orbit (N.VertexGauge k) A) :
+    ∃ E : A.Space ≌ B.Space, E.functor.Linear k ∧ Nonempty E.functor.Monoidal :=
+  A.equivalent_of_mem_orbit h
+
+#print axioms VertexGauge.equivalence_monoidal
+#print axioms Recoupling.equivalent_of_mem_orbit
