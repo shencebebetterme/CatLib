@@ -31,6 +31,8 @@ public import CatLib.TensorCategory.Module.ExactCenterMorita
 public import CatLib.TensorCategory.Center.CanonicalComparison
 public import CatLib.TensorCategory.Center.Dimension
 public import CatLib.TensorCategory.Module.ExactPairTensor
+public import CatLib.TensorCategory.Module.BlockMorita
+public import CatLib.TensorCategory.Center.RelativeDominance
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 public import CatLib.FusionCategory.Sphericalization.CanonicalCover
@@ -952,12 +954,34 @@ end
 #check IsSurjectivePair.dual
 #check IsInjectivePair.dual
 
--- Proposition 7.17.5 · p. 171. Statement only. For a finite indecomposable multitensor category,
--- the off-diagonal block Cᵢₖ gives a Morita equivalence of its diagonal blocks.
+-- Proposition 7.17.5 · p. 171. In a finite indecomposable multitensor category the block Cᵢₖ
+-- implements a Morita equivalence of Cᵢᵢ and Cₖₖ. Use the columns as exact modules. Evaluation at
+-- the unit summand identifies the functors between them with right translations by Cᵢₖ.
+#check IsIndecomposableMultitensorCategory
+#check IsSerreTensorIdeal.exists_complement
+#check BlockMorita.columnExact
+#check BlockMorita.column_faithful
+#check BlockMorita.blockEquivalence
+#check BlockMorita.blockEquivalence_inverse_obj
+#check BlockMorita.translationComposition
+#check BlockMorita.diagonalEquivalenceMonoidal
+#check BlockMorita.blockFiniteTensor
+#check BlockMorita.blockDualEquivalence
+#check BlockMorita.blockMoritaEquivalent
 
--- Theorem 7.17.6 · p. 171. For a tensor subcategory C in finite tensor D, FPdim(D)/FPdim(C) is an
--- algebraic integer. Partial proof. The index is integral for fusion inclusions in characteristic
--- zero. The general finite tensor subcategory theorem remains.
+-- Theorem 7.17.6 · p. 171. For a tensor subcategory C of a finite tensor category D the index
+-- FPdim(D)/FPdim(C) is an algebraic integer. Restriction from Z(D) to the relative center Z_C(D)
+-- is dominant. The two dimensions are FPdim(D)² and FPdim(C) FPdim(D), so 6.2.2 applies.
+#check IsTensorSubcategory.finiteTensorCategory
+#check IsTensorSubcategory.isTensorFunctor_inclusion
+#check RelativeCenter.rigidCategory
+#check RelativeEnd.finiteAdjunction
+#check RelativeEnd.inductionHomEquiv
+#check RelativeEnd.exists_extension
+#check RelativeEnd.epi_comparison
+#check RelativeEnd.dominant_restrict
+#check RelativeCenter.globalFPDim_eq
+#check IsTensorSubcategory.index_isIntegral
 #check categoricalLagrange
 #check ClosedSimpleClasses.fpIndex_isIntegral
 
