@@ -1,119 +1,240 @@
 Reader	Line	Check	Resolved declaration	Axioms
-Chapter01.lean	35	CategoryTheory.NatTrans	CategoryTheory.NatTrans	none
-Chapter01.lean	36	Opposite	Opposite	none
-Chapter01.lean	42	Preadditive	CategoryTheory.Preadditive	none
-Chapter01.lean	43	HasFiniteBiproducts	CategoryTheory.Limits.HasFiniteBiproducts	Classical.choice, Quot.sound, propext
-Chapter01.lean	46	CategoryTheory.Linear	CategoryTheory.Linear	none
-Chapter01.lean	50	Functor.Additive	CategoryTheory.Functor.Additive	none
-Chapter01.lean	51	Functor.Linear	CategoryTheory.Functor.Linear	none
-Chapter01.lean	55	Functor.mapBiprod	CategoryTheory.Functor.mapBiprod	Classical.choice, Quot.sound, propext
-Chapter01.lean	56	mapBiprod_naturality	CatLib.mapBiprod_naturality	Classical.choice, Quot.sound, propext
-Chapter01.lean	62	Abelian	CategoryTheory.Abelian	Classical.choice, Quot.sound, propext
-Chapter01.lean	63	Abelian.coimageImageComparison	CategoryTheory.Abelian.coimageImageComparison	Classical.choice, Quot.sound, propext
-Chapter01.lean	67	Limits.IsImage.isoExt	CategoryTheory.Limits.IsImage.isoExt	propext
-Chapter01.lean	75	Abelian.mono_of_kernel_ι_eq_zero	CategoryTheory.Abelian.mono_of_kernel_ι_eq_zero	Classical.choice, Quot.sound, propext
-Chapter01.lean	76	Abelian.epi_of_cokernel_π_eq_zero	CategoryTheory.Abelian.epi_of_cokernel_π_eq_zero	Classical.choice, Quot.sound, propext
-Chapter01.lean	80	Subobject	CategoryTheory.Subobject	Classical.choice, Quot.sound, propext
-Chapter01.lean	81	IsSubquotientOf	CatLib.IsSubquotientOf	none
-Chapter01.lean	85	IsIndecomposableAbelianCategory	CatLib.IsIndecomposableAbelianCategory	Classical.choice, Quot.sound, propext
-Chapter01.lean	88	Abelian.freyd_mitchell	CategoryTheory.Abelian.freyd_mitchell	Classical.choice, Quot.sound, propext
-Chapter01.lean	94	Abelian.FreydMitchell.EmbeddingRing	CategoryTheory.Abelian.FreydMitchell.EmbeddingRing	Classical.choice, Quot.sound, propext
-Chapter01.lean	100	ShortComplex.exact_iff_isIso_imageToKernel'	CategoryTheory.ShortComplex.exact_iff_isIso_imageToKernel'	Classical.choice, Quot.sound, propext
-Chapter01.lean	101	ShortComplex.ShortExact	CategoryTheory.ShortComplex.ShortExact	Classical.choice, Quot.sound, propext
-Chapter01.lean	105	ShortComplex.ShortExact.extClass	CategoryTheory.ShortComplex.ShortExact.extClass	Classical.choice, Quot.sound, propext
-Chapter01.lean	111	Simple	CategoryTheory.Simple	none
-Chapter01.lean	112	IsFiniteSemisimple	CatLib.IsFiniteSemisimple	Classical.choice, Quot.sound, propext
-Chapter01.lean	117	isIso_of_hom_simple	CategoryTheory.isIso_of_hom_simple	Classical.choice, Quot.sound, propext
-Chapter01.lean	118	isIso_iff_nonzero	CategoryTheory.isIso_iff_nonzero	Classical.choice, Quot.sound, propext
-Chapter01.lean	127	HasFiniteLength	CatLib.HasFiniteLength	Classical.choice, Quot.sound, propext
-Chapter01.lean	128	ObjectCompositionSeries	CatLib.ObjectCompositionSeries	Classical.choice, Quot.sound, propext
-Chapter01.lean	134	HasFiniteLength.exists_refinement	CatLib.HasFiniteLength.exists_refinement	Classical.choice, Quot.sound, propext
-Chapter01.lean	135	ObjectCompositionSeries.Contains	CatLib.ObjectCompositionSeries.Contains	Classical.choice, Quot.sound, propext
-Chapter01.lean	136	ObjectCompositionSeries.jordanHolder	CatLib.ObjectCompositionSeries.jordanHolder	Classical.choice, Quot.sound, propext
-Chapter01.lean	137	ObjectCompositionSeries.jordanHolder_of_iso	CatLib.ObjectCompositionSeries.jordanHolder_of_iso	Classical.choice, Quot.sound, propext
-Chapter01.lean	140	ObjectCompositionSeries.length	CatLib.ObjectCompositionSeries.length	Classical.choice, Quot.sound, propext
-Chapter01.lean	144	Indecomposable	CategoryTheory.Indecomposable	Classical.choice, Quot.sound, propext
-Chapter01.lean	150	HasFiniteLength.exists_indecomposable_decomposition	CatLib.HasFiniteLength.exists_indecomposable_decomposition	Classical.choice, Quot.sound, propext
-Chapter01.lean	151	HasFiniteLength.isLocalRing_end	CatLib.HasFiniteLength.isLocalRing_end	Classical.choice, Quot.sound, propext
-Chapter01.lean	152	HasFiniteLength.indecomposable_decomposition_unique	CatLib.HasFiniteLength.indecomposable_decomposition_unique	Classical.choice, Quot.sound, propext
-Chapter01.lean	157	GrothendieckGroup	CatLib.GrothendieckGroup	Classical.choice, Quot.sound, propext
-Chapter01.lean	158	ObjectCompositionSeries.toGrothendieckGroup	CatLib.ObjectCompositionSeries.toGrothendieckGroup	Classical.choice, Quot.sound, propext
-Chapter01.lean	159	objectGrothendieckClass	CatLib.objectGrothendieckClass	Classical.choice, Quot.sound, propext
-Chapter01.lean	160	objectGrothendieckClass_shortExact	CatLib.objectGrothendieckClass_shortExact	Classical.choice, Quot.sound, propext
-Chapter01.lean	161	objectGrothendieckClass_eq	CatLib.objectGrothendieckClass_eq	Classical.choice, Quot.sound, propext
-Chapter01.lean	165	GradedVec.line	CatLib.GradedVec.line	Classical.choice, Quot.sound, propext
-Chapter01.lean	166	GradedVec.simpleClassEquiv	CatLib.GradedVec.simpleClassEquiv	Classical.choice, Quot.sound, propext
-Chapter01.lean	167	GradedVec.grothendieckGroupEquiv	CatLib.GradedVec.grothendieckGroupEquiv	Classical.choice, Quot.sound, propext
-Chapter01.lean	173	PreservesFiniteLimits	CategoryTheory.Limits.PreservesFiniteLimits	Classical.choice, Quot.sound, propext
-Chapter01.lean	174	PreservesFiniteColimits	CategoryTheory.Limits.PreservesFiniteColimits	Classical.choice, Quot.sound, propext
-Chapter01.lean	178	yoneda_preservesLimits	CategoryTheory.yoneda_preservesLimits	Classical.choice, Quot.sound, propext
-Chapter01.lean	179	coyoneda_preservesLimits	CategoryTheory.coyoneda_preservesLimits	Classical.choice, Quot.sound, propext
-Chapter01.lean	186	Projective	CategoryTheory.Projective	none
-Chapter01.lean	187	Injective	CategoryTheory.Injective	none
-Chapter01.lean	192	IsProjectiveCover	CatLib.IsProjectiveCover	none
-Chapter01.lean	193	IsProjectiveCover.nonempty_iso	CatLib.IsProjectiveCover.nonempty_iso	Classical.choice, Quot.sound, propext
-Chapter01.lean	194	IsProjectiveCover.indecomposable	CatLib.IsProjectiveCover.indecomposable	Classical.choice, Quot.sound, propext
-Chapter01.lean	198	IsInjectiveHull	CatLib.IsInjectiveHull	none
-Chapter01.lean	203	CategoryTheory.Abelian.Ext.comp	CategoryTheory.Abelian.Ext.comp	Classical.choice, Quot.sound, propext
-Chapter01.lean	206	groupCohomology.d₁₂	groupCohomology.d₁₂	Quot.sound, propext
-Chapter01.lean	210	groupCohomology.H0Iso	groupCohomology.H0Iso	Classical.choice, Quot.sound, propext
-Chapter01.lean	211	groupCohomology.H1IsoOfIsTrivial	groupCohomology.H1IsoOfIsTrivial	Classical.choice, Quot.sound, propext
-Chapter01.lean	218	Rep.FiniteCyclicGroup.groupCohomologyIsoEven	Rep.FiniteCyclicGroup.groupCohomologyIsoEven	Classical.choice, Quot.sound, propext
-Chapter01.lean	219	Rep.FiniteCyclicGroup.groupCohomologyIsoOdd	Rep.FiniteCyclicGroup.groupCohomologyIsoOdd	Classical.choice, Quot.sound, propext
-Chapter01.lean	224	CatLib.LocallyFinite	CatLib.LocallyFinite	Classical.choice, Quot.sound, propext
-Chapter01.lean	230	Functor.FullyFaithful	CategoryTheory.Functor.FullyFaithful	none
-Chapter01.lean	231	IsDominant	CatLib.IsDominant	none
-Chapter01.lean	236	finrank_hom_simple_simple_eq_zero_of_not_iso	CategoryTheory.finrank_hom_simple_simple_eq_zero_of_not_iso	Classical.choice, Quot.sound, propext
-Chapter01.lean	237	endomorphism_simple_eq_smul_id	CategoryTheory.endomorphism_simple_eq_smul_id	Classical.choice, Quot.sound, propext
-Chapter01.lean	238	split_of_isAlgClosed	CatLib.split_of_isAlgClosed	Classical.choice, Quot.sound, propext
-Chapter01.lean	244	HasFiniteAlgebraPresentation	CatLib.HasFiniteAlgebraPresentation	Classical.choice, Quot.sound, propext
-Chapter01.lean	245	FiniteAbelianCategory	CatLib.FiniteAbelianCategory	Classical.choice, Quot.sound, propext
-Chapter01.lean	249	FiniteAbelianCategory	CatLib.FiniteAbelianCategory	Classical.choice, Quot.sound, propext
-Chapter01.lean	250	presentationOfSimpleCovers	CatLib.presentationOfSimpleCovers	Classical.choice, Quot.sound, propext
-Chapter01.lean	255	SimpleProjectiveCovers.choose	CatLib.SimpleProjectiveCovers.choose	Classical.choice, Quot.sound, propext
-Chapter01.lean	269	FiniteLeftAdjoint.vectorFunctor_represented	CatLib.FiniteLeftAdjoint.vectorFunctor_represented	Classical.choice, Quot.sound, propext
-Chapter01.lean	274	coyonedaEquiv	CategoryTheory.coyonedaEquiv	Classical.choice, Quot.sound, propext
-Chapter01.lean	275	SimpleProjectiveCovers.count_factors_of_split	CatLib.SimpleProjectiveCovers.count_factors_of_split	Classical.choice, Quot.sound, propext
-Chapter01.lean	276	SimpleProjectiveCovers.count_factors_mul_finrank_end	CatLib.SimpleProjectiveCovers.count_factors_mul_finrank_end	Classical.choice, Quot.sound, propext
-Chapter01.lean	281	IndecomposableProjectiveClass	CatLib.IndecomposableProjectiveClass	Classical.choice, Quot.sound, propext
-Chapter01.lean	282	ProjectiveGrothendieckGroup	CatLib.ProjectiveGrothendieckGroup	Classical.choice, Quot.sound, propext
-Chapter01.lean	283	VirtualProjective	CatLib.VirtualProjective	Classical.choice, Quot.sound, propext
-Chapter01.lean	287	SimpleProjectiveCovers.cartan	CatLib.SimpleProjectiveCovers.cartan	Classical.choice, Quot.sound, propext
-Chapter01.lean	297	FiniteAbelianCategory.ofProjectiveSeparator	CatLib.FiniteAbelianCategory.ofProjectiveSeparator	Classical.choice, Quot.sound, propext
-Chapter01.lean	301	subquotientImage	CatLib.subquotientImage	none
-Chapter01.lean	310	Coalgebra	Coalgebra	Quot.sound, propext
-Chapter01.lean	314	RightCoaction	CatLib.RightCoaction	Quot.sound, propext
-Chapter01.lean	315	RightCoaction.regular	CatLib.RightCoaction.regular	Quot.sound, propext
-Chapter01.lean	322	IsGroupLikeElem	IsGroupLikeElem	Quot.sound, propext
-Chapter01.lean	326	groupLikeEquivSubcoalgebraLine	CatLib.groupLikeEquivSubcoalgebraLine	Classical.choice, Quot.sound, propext
-Chapter01.lean	330	MonoidAlgebra.comul_single	MonoidAlgebra.comul_single	Classical.choice, Quot.sound, propext
-Chapter01.lean	334	Coalgebra.skewPrimitive	Coalgebra.skewPrimitive	Quot.sound, propext
-Chapter01.lean	335	Coalgebra.isSkewPrimitiveElem_iff_comul_eq_tmul_add_tmul	Coalgebra.isSkewPrimitiveElem_iff_comul_eq_tmul_add_tmul	Quot.sound, propext
-Chapter01.lean	338	trivialSkewPrimitive	CatLib.trivialSkewPrimitive	Classical.choice, Quot.sound, propext
-Chapter01.lean	344	IsPointedCoalgebra	CatLib.IsPointedCoalgebra	Classical.choice, Quot.sound, propext
-Chapter01.lean	359	coend	CategoryTheory.Limits.coend	Classical.choice, Quot.sound, propext
-Chapter01.lean	367	DeligneTensorProduct	CatLib.DeligneTensorProduct	Classical.choice, Quot.sound, propext
-Chapter01.lean	368	DeligneTensorProduct.lift	CatLib.DeligneTensorProduct.lift	Classical.choice, Quot.sound, propext
-Chapter01.lean	369	DeligneTensorProduct.liftIso	CatLib.DeligneTensorProduct.liftIso	Classical.choice, Quot.sound, propext
-Chapter01.lean	370	DeligneTensorProduct.existsUnique_natTrans	CatLib.DeligneTensorProduct.existsUnique_natTrans	Classical.choice, Quot.sound, propext
-Chapter01.lean	377	DeligneTensorProduct.comparison	CatLib.DeligneTensorProduct.comparison	Classical.choice, Quot.sound, propext
-Chapter01.lean	378	DeligneTensorProduct.comparisonTensorIso	CatLib.DeligneTensorProduct.comparisonTensorIso	Classical.choice, Quot.sound, propext
-Chapter01.lean	379	DeligneTensorProduct.ofSplitSemisimple	CatLib.DeligneTensorProduct.ofSplitSemisimple	Classical.choice, Quot.sound, propext
-Chapter01.lean	380	DeligneTensorProduct.simpleEquiv	CatLib.DeligneTensorProduct.simpleEquiv	Classical.choice, Quot.sound, propext
-Chapter01.lean	381	DeligneTensorProduct.simpleEquivRepIso	CatLib.DeligneTensorProduct.simpleEquivRepIso	Classical.choice, Quot.sound, propext
-Chapter01.lean	387	finiteDual	CatLib.finiteDual	Classical.choice, Quot.sound, propext
-Chapter01.lean	392	FiniteDual.coalgebra	CatLib.FiniteDual.coalgebra	Classical.choice, Quot.sound, propext
-Chapter01.lean	393	FiniteDual.comul_eval	CatLib.FiniteDual.comul_eval	Classical.choice, Quot.sound, propext
-Chapter01.lean	394	FiniteDual.counit_apply	CatLib.FiniteDual.counit_apply	Classical.choice, Quot.sound, propext
-Chapter01.lean	398	FiniteDual.eq_bot_of_no_finite_dimensional_modules	CatLib.FiniteDual.eq_bot_of_no_finite_dimensional_modules	Classical.choice, Quot.sound, propext
-Chapter01.lean	404	IsSocle	CatLib.IsSocle	Classical.choice, Quot.sound, propext
-Chapter01.lean	405	IsSocleLayer	CatLib.IsSocleLayer	Classical.choice, Quot.sound, propext
-Chapter01.lean	406	IsSocleLayer.unique	CatLib.IsSocleLayer.unique	Classical.choice, Quot.sound, propext
-Chapter01.lean	410	coradicalFiltration	CatLib.coradicalFiltration	Classical.choice, Quot.sound, propext
-Chapter01.lean	411	coradicalFiltration_mono	CatLib.coradicalFiltration_mono	Classical.choice, Quot.sound, propext
-Chapter01.lean	416	IsCosemisimpleCoalgebra	CatLib.IsCosemisimpleCoalgebra	Classical.choice, Quot.sound, propext
-Chapter01.lean	425	linearIndep_groupLikeVal	linearIndep_groupLikeVal	Classical.choice, Quot.sound, propext
-Chapter01.lean	426	groupLikeEquivSubcoalgebraLine	CatLib.groupLikeEquivSubcoalgebraLine	Classical.choice, Quot.sound, propext
+Chapter01.lean	43	CategoryTheory.NatTrans	CategoryTheory.NatTrans	none
+Chapter01.lean	44	Opposite	Opposite	none
+Chapter01.lean	50	Preadditive	CategoryTheory.Preadditive	none
+Chapter01.lean	51	HasFiniteBiproducts	CategoryTheory.Limits.HasFiniteBiproducts	Classical.choice, Quot.sound, propext
+Chapter01.lean	54	CategoryTheory.Linear	CategoryTheory.Linear	none
+Chapter01.lean	58	Functor.Additive	CategoryTheory.Functor.Additive	none
+Chapter01.lean	59	Functor.Linear	CategoryTheory.Functor.Linear	none
+Chapter01.lean	63	Functor.mapBiprod	CategoryTheory.Functor.mapBiprod	Classical.choice, Quot.sound, propext
+Chapter01.lean	64	mapBiprod_naturality	CatLib.mapBiprod_naturality	Classical.choice, Quot.sound, propext
+Chapter01.lean	70	Abelian	CategoryTheory.Abelian	Classical.choice, Quot.sound, propext
+Chapter01.lean	71	Abelian.coimageImageComparison	CategoryTheory.Abelian.coimageImageComparison	Classical.choice, Quot.sound, propext
+Chapter01.lean	75	Limits.IsImage.isoExt	CategoryTheory.Limits.IsImage.isoExt	propext
+Chapter01.lean	83	Abelian.mono_of_kernel_ι_eq_zero	CategoryTheory.Abelian.mono_of_kernel_ι_eq_zero	Classical.choice, Quot.sound, propext
+Chapter01.lean	84	Abelian.epi_of_cokernel_π_eq_zero	CategoryTheory.Abelian.epi_of_cokernel_π_eq_zero	Classical.choice, Quot.sound, propext
+Chapter01.lean	88	Subobject	CategoryTheory.Subobject	Classical.choice, Quot.sound, propext
+Chapter01.lean	89	IsSubquotientOf	CatLib.IsSubquotientOf	none
+Chapter01.lean	93	IsIndecomposableAbelianCategory	CatLib.IsIndecomposableAbelianCategory	Classical.choice, Quot.sound, propext
+Chapter01.lean	96	Abelian.freyd_mitchell	CategoryTheory.Abelian.freyd_mitchell	Classical.choice, Quot.sound, propext
+Chapter01.lean	102	Abelian.FreydMitchell.EmbeddingRing	CategoryTheory.Abelian.FreydMitchell.EmbeddingRing	Classical.choice, Quot.sound, propext
+Chapter01.lean	108	ShortComplex.exact_iff_isIso_imageToKernel'	CategoryTheory.ShortComplex.exact_iff_isIso_imageToKernel'	Classical.choice, Quot.sound, propext
+Chapter01.lean	109	ShortComplex.ShortExact	CategoryTheory.ShortComplex.ShortExact	Classical.choice, Quot.sound, propext
+Chapter01.lean	113	ShortComplex.ShortExact.extClass	CategoryTheory.ShortComplex.ShortExact.extClass	Classical.choice, Quot.sound, propext
+Chapter01.lean	119	Simple	CategoryTheory.Simple	none
+Chapter01.lean	120	IsFiniteSemisimple	CatLib.IsFiniteSemisimple	Classical.choice, Quot.sound, propext
+Chapter01.lean	125	isIso_of_hom_simple	CategoryTheory.isIso_of_hom_simple	Classical.choice, Quot.sound, propext
+Chapter01.lean	126	isIso_iff_nonzero	CategoryTheory.isIso_iff_nonzero	Classical.choice, Quot.sound, propext
+Chapter01.lean	135	HasFiniteLength	CatLib.HasFiniteLength	Classical.choice, Quot.sound, propext
+Chapter01.lean	136	ObjectCompositionSeries	CatLib.ObjectCompositionSeries	Classical.choice, Quot.sound, propext
+Chapter01.lean	142	HasFiniteLength.exists_refinement	CatLib.HasFiniteLength.exists_refinement	Classical.choice, Quot.sound, propext
+Chapter01.lean	143	ObjectCompositionSeries.Contains	CatLib.ObjectCompositionSeries.Contains	Classical.choice, Quot.sound, propext
+Chapter01.lean	144	ObjectCompositionSeries.jordanHolder	CatLib.ObjectCompositionSeries.jordanHolder	Classical.choice, Quot.sound, propext
+Chapter01.lean	145	ObjectCompositionSeries.jordanHolder_of_iso	CatLib.ObjectCompositionSeries.jordanHolder_of_iso	Classical.choice, Quot.sound, propext
+Chapter01.lean	148	ObjectCompositionSeries.length	CatLib.ObjectCompositionSeries.length	Classical.choice, Quot.sound, propext
+Chapter01.lean	152	Indecomposable	CategoryTheory.Indecomposable	Classical.choice, Quot.sound, propext
+Chapter01.lean	158	HasFiniteLength.exists_indecomposable_decomposition	CatLib.HasFiniteLength.exists_indecomposable_decomposition	Classical.choice, Quot.sound, propext
+Chapter01.lean	159	HasFiniteLength.isLocalRing_end	CatLib.HasFiniteLength.isLocalRing_end	Classical.choice, Quot.sound, propext
+Chapter01.lean	160	HasFiniteLength.indecomposable_decomposition_unique	CatLib.HasFiniteLength.indecomposable_decomposition_unique	Classical.choice, Quot.sound, propext
+Chapter01.lean	165	GrothendieckGroup	CatLib.GrothendieckGroup	Classical.choice, Quot.sound, propext
+Chapter01.lean	166	ObjectCompositionSeries.toGrothendieckGroup	CatLib.ObjectCompositionSeries.toGrothendieckGroup	Classical.choice, Quot.sound, propext
+Chapter01.lean	167	objectGrothendieckClass	CatLib.objectGrothendieckClass	Classical.choice, Quot.sound, propext
+Chapter01.lean	168	objectGrothendieckClass_shortExact	CatLib.objectGrothendieckClass_shortExact	Classical.choice, Quot.sound, propext
+Chapter01.lean	169	objectGrothendieckClass_eq	CatLib.objectGrothendieckClass_eq	Classical.choice, Quot.sound, propext
+Chapter01.lean	173	GradedVec.line	CatLib.GradedVec.line	Classical.choice, Quot.sound, propext
+Chapter01.lean	174	GradedVec.simpleClassEquiv	CatLib.GradedVec.simpleClassEquiv	Classical.choice, Quot.sound, propext
+Chapter01.lean	175	GradedVec.grothendieckGroupEquiv	CatLib.GradedVec.grothendieckGroupEquiv	Classical.choice, Quot.sound, propext
+Chapter01.lean	181	PreservesFiniteLimits	CategoryTheory.Limits.PreservesFiniteLimits	Classical.choice, Quot.sound, propext
+Chapter01.lean	182	PreservesFiniteColimits	CategoryTheory.Limits.PreservesFiniteColimits	Classical.choice, Quot.sound, propext
+Chapter01.lean	186	yoneda_preservesLimits	CategoryTheory.yoneda_preservesLimits	Classical.choice, Quot.sound, propext
+Chapter01.lean	187	coyoneda_preservesLimits	CategoryTheory.coyoneda_preservesLimits	Classical.choice, Quot.sound, propext
+Chapter01.lean	194	Projective	CategoryTheory.Projective	none
+Chapter01.lean	195	Injective	CategoryTheory.Injective	none
+Chapter01.lean	200	IsProjectiveCover	CatLib.IsProjectiveCover	none
+Chapter01.lean	201	IsProjectiveCover.nonempty_iso	CatLib.IsProjectiveCover.nonempty_iso	Classical.choice, Quot.sound, propext
+Chapter01.lean	202	IsProjectiveCover.indecomposable	CatLib.IsProjectiveCover.indecomposable	Classical.choice, Quot.sound, propext
+Chapter01.lean	206	IsInjectiveHull	CatLib.IsInjectiveHull	none
+Chapter01.lean	211	CategoryTheory.Abelian.Ext.comp	CategoryTheory.Abelian.Ext.comp	Classical.choice, Quot.sound, propext
+Chapter01.lean	214	groupCohomology.d₁₂	groupCohomology.d₁₂	Quot.sound, propext
+Chapter01.lean	218	groupCohomology.H0Iso	groupCohomology.H0Iso	Classical.choice, Quot.sound, propext
+Chapter01.lean	219	groupCohomology.H1IsoOfIsTrivial	groupCohomology.H1IsoOfIsTrivial	Classical.choice, Quot.sound, propext
+Chapter01.lean	226	Rep.FiniteCyclicGroup.groupCohomologyIsoEven	Rep.FiniteCyclicGroup.groupCohomologyIsoEven	Classical.choice, Quot.sound, propext
+Chapter01.lean	227	Rep.FiniteCyclicGroup.groupCohomologyIsoOdd	Rep.FiniteCyclicGroup.groupCohomologyIsoOdd	Classical.choice, Quot.sound, propext
+Chapter01.lean	232	CatLib.LocallyFinite	CatLib.LocallyFinite	Classical.choice, Quot.sound, propext
+Chapter01.lean	238	Functor.FullyFaithful	CategoryTheory.Functor.FullyFaithful	none
+Chapter01.lean	239	IsDominant	CatLib.IsDominant	none
+Chapter01.lean	244	finrank_hom_simple_simple_eq_zero_of_not_iso	CategoryTheory.finrank_hom_simple_simple_eq_zero_of_not_iso	Classical.choice, Quot.sound, propext
+Chapter01.lean	245	endomorphism_simple_eq_smul_id	CategoryTheory.endomorphism_simple_eq_smul_id	Classical.choice, Quot.sound, propext
+Chapter01.lean	246	split_of_isAlgClosed	CatLib.split_of_isAlgClosed	Classical.choice, Quot.sound, propext
+Chapter01.lean	252	HasFiniteAlgebraPresentation	CatLib.HasFiniteAlgebraPresentation	Classical.choice, Quot.sound, propext
+Chapter01.lean	253	finiteAbelian_fgModuleCat	CatLib.finiteAbelian_fgModuleCat	Classical.choice, Quot.sound, propext
+Chapter01.lean	254	FiniteAbelianCategory.essentiallySmall	CatLib.FiniteAbelianCategory.essentiallySmall	Classical.choice, Quot.sound, propext
+Chapter01.lean	255	finiteAbelianCategory_iff_hasFiniteAlgebraPresentation	CatLib.finiteAbelianCategory_iff_hasFiniteAlgebraPresentation	Classical.choice, Quot.sound, propext
+Chapter01.lean	259	FiniteAbelianCategory	CatLib.FiniteAbelianCategory	Classical.choice, Quot.sound, propext
+Chapter01.lean	260	presentationOfSimpleCovers	CatLib.presentationOfSimpleCovers	Classical.choice, Quot.sound, propext
+Chapter01.lean	265	SimpleProjectiveCovers.choose	CatLib.SimpleProjectiveCovers.choose	Classical.choice, Quot.sound, propext
+Chapter01.lean	269	FiniteEilenbergWatts.Presentation	CatLib.FiniteEilenbergWatts.Presentation	Classical.choice, Quot.sound, propext
+Chapter01.lean	270	FiniteEilenbergWatts.rightAction	CatLib.FiniteEilenbergWatts.rightAction	Classical.choice, Quot.sound, propext
+Chapter01.lean	271	FiniteEilenbergWatts.pureTensor	CatLib.FiniteEilenbergWatts.pureTensor	Classical.choice, Quot.sound, propext
+Chapter01.lean	272	FiniteEilenbergWatts.balance	CatLib.FiniteEilenbergWatts.balance	Classical.choice, Quot.sound, propext
+Chapter01.lean	273	FiniteEilenbergWatts.naturality	CatLib.FiniteEilenbergWatts.naturality	Classical.choice, Quot.sound, propext
+Chapter01.lean	274	FiniteEilenbergWatts.universal	CatLib.FiniteEilenbergWatts.universal	Classical.choice, Quot.sound, propext
+Chapter01.lean	275	FiniteEilenbergWatts.TensorRepresentable	CatLib.FiniteEilenbergWatts.TensorRepresentable	Classical.choice, Quot.sound, propext
+Chapter01.lean	280	FiniteEilenbergWatts.regular_isSeparator	CatLib.FiniteEilenbergWatts.regular_isSeparator	Classical.choice, Quot.sound, propext
+Chapter01.lean	281	FiniteEilenbergWatts.tensorRepresentable_iff_isLeftAdjoint	CatLib.FiniteEilenbergWatts.tensorRepresentable_iff_isLeftAdjoint	Classical.choice, Quot.sound, propext
+Chapter01.lean	288	GeneratesByFiniteSums	CatLib.GeneratesByFiniteSums	Classical.choice, Quot.sound, propext
+Chapter01.lean	289	FiniteEilenbergWatts.regular_projective	CatLib.FiniteEilenbergWatts.regular_projective	Classical.choice, Quot.sound, propext
+Chapter01.lean	290	FiniteEilenbergWatts.regular_generates	CatLib.FiniteEilenbergWatts.regular_generates	Classical.choice, Quot.sound, propext
+Chapter01.lean	291	TensorPresentation.existsUnique_desc	CatLib.TensorPresentation.existsUnique_desc	Classical.choice, Quot.sound, propext
+Chapter01.lean	292	TensorPresentation.nonempty_iff	CatLib.TensorPresentation.nonempty_iff	Classical.choice, Quot.sound, propext
+Chapter01.lean	293	FiniteEilenbergWatts.canonical	CatLib.FiniteEilenbergWatts.canonical	Classical.choice, Quot.sound, propext
+Chapter01.lean	294	FiniteEilenbergWatts.canonical_pureTensor	CatLib.FiniteEilenbergWatts.canonical_pureTensor	Classical.choice, Quot.sound, propext
+Chapter01.lean	295	FiniteEilenbergWatts.presentation_iff	CatLib.FiniteEilenbergWatts.presentation_iff	Classical.choice, Quot.sound, propext
+Chapter01.lean	296	FiniteEilenbergWatts.tensorRepresentable_iff	CatLib.FiniteEilenbergWatts.tensorRepresentable_iff	Classical.choice, Quot.sound, propext
+Chapter01.lean	301	FiniteLeftAdjoint.vectorFunctor_represented	CatLib.FiniteLeftAdjoint.vectorFunctor_represented	Classical.choice, Quot.sound, propext
+Chapter01.lean	306	coyonedaEquiv	CategoryTheory.coyonedaEquiv	Classical.choice, Quot.sound, propext
+Chapter01.lean	307	SimpleProjectiveCovers.count_factors_of_split	CatLib.SimpleProjectiveCovers.count_factors_of_split	Classical.choice, Quot.sound, propext
+Chapter01.lean	308	SimpleProjectiveCovers.count_factors_mul_finrank_end	CatLib.SimpleProjectiveCovers.count_factors_mul_finrank_end	Classical.choice, Quot.sound, propext
+Chapter01.lean	313	IndecomposableProjectiveClass	CatLib.IndecomposableProjectiveClass	Classical.choice, Quot.sound, propext
+Chapter01.lean	314	ProjectiveGrothendieckGroup	CatLib.ProjectiveGrothendieckGroup	Classical.choice, Quot.sound, propext
+Chapter01.lean	315	VirtualProjective	CatLib.VirtualProjective	Classical.choice, Quot.sound, propext
+Chapter01.lean	319	SimpleProjectiveCovers.cartan	CatLib.SimpleProjectiveCovers.cartan	Classical.choice, Quot.sound, propext
+Chapter01.lean	326	externalEndAlgHom_bijective_of_represented	CatLib.externalEndAlgHom_bijective_of_represented	Classical.choice, Quot.sound, propext
+Chapter01.lean	327	externalEndAlgEquiv	CatLib.externalEndAlgEquiv	Classical.choice, Quot.sound, propext
+Chapter01.lean	328	externalEndAlgEquiv_tmul_app	CatLib.externalEndAlgEquiv_tmul_app	Classical.choice, Quot.sound, propext
+Chapter01.lean	329	externalEndAlgEquiv_tmul_apply	CatLib.externalEndAlgEquiv_tmul_apply	Classical.choice, Quot.sound, propext
+Chapter01.lean	336	IsSubquotientGenerator	CatLib.IsSubquotientGenerator	Classical.choice, Quot.sound, propext
+Chapter01.lean	337	IsSubquotientGenerator.finite_simples	CatLib.IsSubquotientGenerator.finite_simples	Classical.choice, Quot.sound, propext
+Chapter01.lean	338	IsSubquotientGenerator.finiteAbelian_iff_enoughProjectives	CatLib.IsSubquotientGenerator.finiteAbelian_iff_enoughProjectives	Classical.choice, Quot.sound, propext
+Chapter01.lean	339	FiniteAbelianCategory.ofProjectiveSeparator	CatLib.FiniteAbelianCategory.ofProjectiveSeparator	Classical.choice, Quot.sound, propext
+Chapter01.lean	343	subquotientImage	CatLib.subquotientImage	none
+Chapter01.lean	350	subquotientImage.isSubquotientOf_iff	CatLib.subquotientImage.isSubquotientOf_iff	Classical.choice, Quot.sound, propext
+Chapter01.lean	351	subquotientImage.exists_subquotientGenerator	CatLib.subquotientImage.exists_subquotientGenerator	Classical.choice, Quot.sound, propext
+Chapter01.lean	352	subquotientImage.finite_simples	CatLib.subquotientImage.finite_simples	Classical.choice, Quot.sound, propext
+Chapter01.lean	353	subquotientImage.finiteAbelian_iff_enoughProjectives	CatLib.subquotientImage.finiteAbelian_iff_enoughProjectives	Classical.choice, Quot.sound, propext
+Chapter01.lean	359	Coalgebra	Coalgebra	Quot.sound, propext
+Chapter01.lean	363	RightCoaction	CatLib.RightCoaction	Quot.sound, propext
+Chapter01.lean	364	RightCoaction.regular	CatLib.RightCoaction.regular	Quot.sound, propext
+Chapter01.lean	371	FiniteRightComodule	CatLib.FiniteRightComodule	Classical.choice, Quot.sound, propext
+Chapter01.lean	372	FiniteLeftComodule	CatLib.FiniteLeftComodule	Classical.choice, Quot.sound, propext
+Chapter01.lean	373	finiteRational.locallyFinite	CatLib.finiteRational.locallyFinite	Classical.choice, Quot.sound, propext
+Chapter01.lean	374	finiteRational.finiteAbelian	CatLib.finiteRational.finiteAbelian	Classical.choice, Quot.sound, propext
+Chapter01.lean	375	finiteRational.iff_coact	CatLib.finiteRational.iff_coact	Classical.choice, Quot.sound, propext
+Chapter01.lean	376	finiteRational.intertwiner_iff	CatLib.finiteRational.intertwiner_iff	Classical.choice, Quot.sound, propext
+Chapter01.lean	377	FiniteRightComodule.coaction	CatLib.FiniteRightComodule.coaction	Classical.choice, Quot.sound, propext
+Chapter01.lean	378	FiniteLeftComodule.coaction	CatLib.FiniteLeftComodule.coaction	Classical.choice, Quot.sound, propext
+Chapter01.lean	379	RightCoaction.toFiniteRightComodule	CatLib.RightCoaction.toFiniteRightComodule	Classical.choice, Quot.sound, propext
+Chapter01.lean	380	LeftCoaction.toFiniteLeftComodule	CatLib.LeftCoaction.toFiniteLeftComodule	Classical.choice, Quot.sound, propext
+Chapter01.lean	384	IsGroupLikeElem	IsGroupLikeElem	Quot.sound, propext
+Chapter01.lean	388	groupLikeEquivSubcoalgebraLine	CatLib.groupLikeEquivSubcoalgebraLine	Classical.choice, Quot.sound, propext
+Chapter01.lean	392	MonoidAlgebra.comul_single	MonoidAlgebra.comul_single	Classical.choice, Quot.sound, propext
+Chapter01.lean	396	Coalgebra.skewPrimitive	Coalgebra.skewPrimitive	Quot.sound, propext
+Chapter01.lean	397	Coalgebra.isSkewPrimitiveElem_iff_comul_eq_tmul_add_tmul	Coalgebra.isSkewPrimitiveElem_iff_comul_eq_tmul_add_tmul	Quot.sound, propext
+Chapter01.lean	400	trivialSkewPrimitive	CatLib.trivialSkewPrimitive	Classical.choice, Quot.sound, propext
+Chapter01.lean	406	GrouplikeExtension.coefficient_change	CatLib.GrouplikeExtension.coefficient_change	Classical.choice, Quot.sound, propext
+Chapter01.lean	407	GrouplikeExtension.ofSkewPrimitive	CatLib.GrouplikeExtension.ofSkewPrimitive	Classical.choice, Quot.sound, propext
+Chapter01.lean	408	GrouplikeExtension.equivalent_iff_classOf_eq	CatLib.GrouplikeExtension.equivalent_iff_classOf_eq	Classical.choice, Quot.sound, propext
+Chapter01.lean	409	GrouplikeExtension.skewPrimitiveEquiv	CatLib.GrouplikeExtension.skewPrimitiveEquiv	Classical.choice, Quot.sound, propext
+Chapter01.lean	410	GrouplikeExtension.yonedaClass_add_iff	CatLib.GrouplikeExtension.yonedaClass_add_iff	Classical.choice, Quot.sound, propext
+Chapter01.lean	411	GrouplikeExtension.yonedaClass_smul_iff	CatLib.GrouplikeExtension.yonedaClass_smul_iff	Classical.choice, Quot.sound, propext
+Chapter01.lean	412	GrouplikeExtension.yonedaClass_eq_zero_iff	CatLib.GrouplikeExtension.yonedaClass_eq_zero_iff	Classical.choice, Quot.sound, propext
+Chapter01.lean	413	GrouplikeExtension.skewPrimitiveEquiv_naturality	CatLib.GrouplikeExtension.skewPrimitiveEquiv_naturality	Classical.choice, Quot.sound, propext
+Chapter01.lean	416	IsPointedCoalgebra	CatLib.IsPointedCoalgebra	Classical.choice, Quot.sound, propext
+Chapter01.lean	422	IsPointedCoalgebra.commutative_mod_jacobson	CatLib.IsPointedCoalgebra.commutative_mod_jacobson	Classical.choice, Quot.sound, propext
+Chapter01.lean	423	isPointedCoalgebra_iff_commutative_mod_jacobson	CatLib.isPointedCoalgebra_iff_commutative_mod_jacobson	Classical.choice, Quot.sound, propext
+Chapter01.lean	433	FiniteAbelianCategory.basicGenerator	CatLib.FiniteAbelianCategory.basicGenerator	Classical.choice, Quot.sound, propext
+Chapter01.lean	434	FiniteAbelianCategory.basicFiber	CatLib.FiniteAbelianCategory.basicFiber	Classical.choice, Quot.sound, propext
+Chapter01.lean	435	FiniteAbelianCategory.finrank_basicFiber_obj_simple	CatLib.FiniteAbelianCategory.finrank_basicFiber_obj_simple	Classical.choice, Quot.sound, propext
+Chapter01.lean	436	MatrixCoefficient.isPointedCoalgebra_of_finrank_simple	CatLib.MatrixCoefficient.isPointedCoalgebra_of_finrank_simple	Classical.choice, Quot.sound, propext
+Chapter01.lean	437	MatrixCoefficient.coend_finiteDimensional	CatLib.MatrixCoefficient.coend_finiteDimensional	Classical.choice, Quot.sound, propext
+Chapter01.lean	438	finiteRational.eq_isFG	CatLib.finiteRational.eq_isFG	Classical.choice, Quot.sound, propext
+Chapter01.lean	439	FiniteRightComodule.dualEquivalence	CatLib.FiniteRightComodule.dualEquivalence	Classical.choice, Quot.sound, propext
+Chapter01.lean	440	MatrixCoefficient.dualModuleEquivalence	CatLib.MatrixCoefficient.dualModuleEquivalence	Classical.choice, Quot.sound, propext
+Chapter01.lean	441	FiniteAbelianCategory.basicCoend_pointed	CatLib.FiniteAbelianCategory.basicCoend_pointed	Classical.choice, Quot.sound, propext
+Chapter01.lean	442	FiniteAbelianCategory.basicAlgebra_finite	CatLib.FiniteAbelianCategory.basicAlgebra_finite	Classical.choice, Quot.sound, propext
+Chapter01.lean	443	FiniteAbelianCategory.basicAlgebra_commutative_mod_jacobson	CatLib.FiniteAbelianCategory.basicAlgebra_commutative_mod_jacobson	Classical.choice, Quot.sound, propext
+Chapter01.lean	444	FiniteAbelianCategory.basicEquivalence	CatLib.FiniteAbelianCategory.basicEquivalence	Classical.choice, Quot.sound, propext
+Chapter01.lean	445	FiniteAbelianCategory.basicEquivalence_linear	CatLib.FiniteAbelianCategory.basicEquivalence_linear	Classical.choice, Quot.sound, propext
+Chapter01.lean	446	FiniteAbelianCategory.nonempty_iso_of_finrank_simple	CatLib.FiniteAbelianCategory.nonempty_iso_of_finrank_simple	Classical.choice, Quot.sound, propext
+Chapter01.lean	447	MatrixCoefficient.coendCongr	CatLib.MatrixCoefficient.coendCongr	Classical.choice, Quot.sound, propext
+Chapter01.lean	448	MatrixCoefficient.coendCongr_coeff	CatLib.MatrixCoefficient.coendCongr_coeff	Classical.choice, Quot.sound, propext
+Chapter01.lean	449	moduleFiberEndAlgEquiv	CatLib.moduleFiberEndAlgEquiv	Classical.choice, Quot.sound, propext
+Chapter01.lean	450	basicAlgebra_unique	CatLib.basicAlgebra_unique	Classical.choice, Quot.sound, propext
+Chapter01.lean	460	LocallyFinite.of_faithful_exact	CatLib.LocallyFinite.of_faithful_exact	Classical.choice, Quot.sound, propext
+Chapter01.lean	461	coend	CategoryTheory.Limits.coend	Classical.choice, Quot.sound, propext
+Chapter01.lean	462	MatrixCoefficient.bifunctor	CatLib.MatrixCoefficient.bifunctor	Classical.choice, Quot.sound, propext
+Chapter01.lean	463	MatrixCoefficient.Coend	CatLib.MatrixCoefficient.Coend	Classical.choice, Quot.sound, propext
+Chapter01.lean	464	MatrixCoefficient.coeff	CatLib.MatrixCoefficient.coeff	Classical.choice, Quot.sound, propext
+Chapter01.lean	465	MatrixCoefficient.relation	CatLib.MatrixCoefficient.relation	Classical.choice, Quot.sound, propext
+Chapter01.lean	466	MatrixCoefficient.endEquivDual	CatLib.MatrixCoefficient.endEquivDual	Classical.choice, Quot.sound, propext
+Chapter01.lean	467	MatrixCoefficient.splitCoeff_eval	CatLib.MatrixCoefficient.splitCoeff_eval	Classical.choice, Quot.sound, propext
+Chapter01.lean	468	MatrixCoefficient.comul_coeff	CatLib.MatrixCoefficient.comul_coeff	Classical.choice, Quot.sound, propext
+Chapter01.lean	469	MatrixCoefficient.coalgebra	CatLib.MatrixCoefficient.coalgebra	Classical.choice, Quot.sound, propext
+Chapter01.lean	470	MatrixCoefficient.coaction	CatLib.MatrixCoefficient.coaction	Classical.choice, Quot.sound, propext
+Chapter01.lean	471	MatrixCoefficient.coact_natural	CatLib.MatrixCoefficient.coact_natural	Classical.choice, Quot.sound, propext
+Chapter01.lean	472	MatrixCoefficient.contract_evaluate	CatLib.MatrixCoefficient.contract_evaluate	Classical.choice, Quot.sound, propext
+Chapter01.lean	473	MatrixCoefficient.comparison	CatLib.MatrixCoefficient.comparison	Classical.choice, Quot.sound, propext
+Chapter01.lean	474	finiteRational.subquotient_of_coefficients	CatLib.finiteRational.subquotient_of_coefficients	Classical.choice, Quot.sound, propext
+Chapter01.lean	475	finiteRational.dominant_of_separates	CatLib.finiteRational.dominant_of_separates	Classical.choice, Quot.sound, propext
+Chapter01.lean	476	MatrixCoefficient.comparison_dominant	CatLib.MatrixCoefficient.comparison_dominant	Classical.choice, Quot.sound, propext
+Chapter01.lean	477	MatrixCoefficient.pointedCowedgeIsColimit	CatLib.MatrixCoefficient.pointedCowedgeIsColimit	Classical.choice, Quot.sound, propext
+Chapter01.lean	478	MatrixCoefficient.hasCoend	CatLib.MatrixCoefficient.hasCoend	Classical.choice, Quot.sound, propext
+Chapter01.lean	479	MatrixCoefficient.coeff_eq_zero_iff	CatLib.MatrixCoefficient.coeff_eq_zero_iff	Classical.choice, Quot.sound, propext
+Chapter01.lean	480	MatrixCoefficient.image_of_invariant	CatLib.MatrixCoefficient.image_of_invariant	Classical.choice, Quot.sound, propext
+Chapter01.lean	481	MatrixCoefficient.comparison_liftsSubobjects	CatLib.MatrixCoefficient.comparison_liftsSubobjects	Classical.choice, Quot.sound, propext
+Chapter01.lean	482	MatrixCoefficient.comparison_preservesFiniteLimits	CatLib.MatrixCoefficient.comparison_preservesFiniteLimits	Classical.choice, Quot.sound, propext
+Chapter01.lean	483	MatrixCoefficient.comparison_preservesFiniteColimits	CatLib.MatrixCoefficient.comparison_preservesFiniteColimits	Classical.choice, Quot.sound, propext
+Chapter01.lean	484	MatrixCoefficient.comparison_linear	CatLib.MatrixCoefficient.comparison_linear	Classical.choice, Quot.sound, propext
+Chapter01.lean	485	isEquivalence_of_dominant_of_liftsSubobjects	CatLib.isEquivalence_of_dominant_of_liftsSubobjects	Classical.choice, Quot.sound, propext
+Chapter01.lean	486	MatrixCoefficient.reconstruction	CatLib.MatrixCoefficient.reconstruction	Classical.choice, Quot.sound, propext
+Chapter01.lean	487	MatrixCoefficient.equivalence	CatLib.MatrixCoefficient.equivalence	Classical.choice, Quot.sound, propext
+Chapter01.lean	495	DeligneTensorProduct	CatLib.DeligneTensorProduct	Classical.choice, Quot.sound, propext
+Chapter01.lean	496	DeligneTensorProduct.lift	CatLib.DeligneTensorProduct.lift	Classical.choice, Quot.sound, propext
+Chapter01.lean	497	DeligneTensorProduct.liftIso	CatLib.DeligneTensorProduct.liftIso	Classical.choice, Quot.sound, propext
+Chapter01.lean	498	DeligneTensorProduct.existsUnique_natTrans	CatLib.DeligneTensorProduct.existsUnique_natTrans	Classical.choice, Quot.sound, propext
+Chapter01.lean	505	DeligneTensorProduct.comparison	CatLib.DeligneTensorProduct.comparison	Classical.choice, Quot.sound, propext
+Chapter01.lean	506	DeligneTensorProduct.comparisonTensorIso	CatLib.DeligneTensorProduct.comparisonTensorIso	Classical.choice, Quot.sound, propext
+Chapter01.lean	507	DeligneTensorProduct.ofSplitSemisimple	CatLib.DeligneTensorProduct.ofSplitSemisimple	Classical.choice, Quot.sound, propext
+Chapter01.lean	508	DeligneTensorProduct.simpleEquiv	CatLib.DeligneTensorProduct.simpleEquiv	Classical.choice, Quot.sound, propext
+Chapter01.lean	509	DeligneTensorProduct.simpleEquivRepIso	CatLib.DeligneTensorProduct.simpleEquivRepIso	Classical.choice, Quot.sound, propext
+Chapter01.lean	515	finiteDual	CatLib.finiteDual	Classical.choice, Quot.sound, propext
+Chapter01.lean	520	FiniteDual.coalgebra	CatLib.FiniteDual.coalgebra	Classical.choice, Quot.sound, propext
+Chapter01.lean	521	FiniteDual.comul_eval	CatLib.FiniteDual.comul_eval	Classical.choice, Quot.sound, propext
+Chapter01.lean	522	FiniteDual.counit_apply	CatLib.FiniteDual.counit_apply	Classical.choice, Quot.sound, propext
+Chapter01.lean	526	FiniteDual.eq_bot_of_no_finite_dimensional_modules	CatLib.FiniteDual.eq_bot_of_no_finite_dimensional_modules	Classical.choice, Quot.sound, propext
+Chapter01.lean	532	IsSocle	CatLib.IsSocle	Classical.choice, Quot.sound, propext
+Chapter01.lean	533	IsSocleLayer	CatLib.IsSocleLayer	Classical.choice, Quot.sound, propext
+Chapter01.lean	534	IsSocleLayer.unique	CatLib.IsSocleLayer.unique	Classical.choice, Quot.sound, propext
+Chapter01.lean	538	coradicalFiltration	CatLib.coradicalFiltration	Classical.choice, Quot.sound, propext
+Chapter01.lean	539	coradicalFiltration_mono	CatLib.coradicalFiltration_mono	Classical.choice, Quot.sound, propext
+Chapter01.lean	543	coalgebraCoradicalFiltration	CatLib.coalgebraCoradicalFiltration	Classical.choice, Quot.sound, propext
+Chapter01.lean	544	coalgebraCoradicalFiltration_mono	CatLib.coalgebraCoradicalFiltration_mono	Classical.choice, Quot.sound, propext
+Chapter01.lean	545	coalgebraCoradicalFiltration_exhaustive	CatLib.coalgebraCoradicalFiltration_exhaustive	Classical.choice, Quot.sound, propext
+Chapter01.lean	550	IsCosemisimpleCoalgebra	CatLib.IsCosemisimpleCoalgebra	Classical.choice, Quot.sound, propext
+Chapter01.lean	557	coradical_of_nonsplit_extension	CatLib.coradical_of_nonsplit_extension	Classical.choice, Quot.sound, propext
+Chapter01.lean	558	semisimple_iff_coradical_eq	CatLib.semisimple_iff_coradical_eq	Classical.choice, Quot.sound, propext
+Chapter01.lean	559	LocallyFinite.semisimple_iff_coradical_eq	CatLib.LocallyFinite.semisimple_iff_coradical_eq	Classical.choice, Quot.sound, propext
+Chapter01.lean	560	coalgebraCoradical_eq_iff_jacobson	CatLib.coalgebraCoradical_eq_iff_jacobson	Classical.choice, Quot.sound, propext
+Chapter01.lean	561	Coradical.regular_semisimple_of_jacobson_eq_bot	CatLib.Coradical.regular_semisimple_of_jacobson_eq_bot	Classical.choice, Quot.sound, propext
+Chapter01.lean	562	IsCosemisimpleCoalgebra.semisimple_module	CatLib.IsCosemisimpleCoalgebra.semisimple_module	Classical.choice, Quot.sound, propext
+Chapter01.lean	563	cosemisimple_iff_jacobson_eq_bot	CatLib.cosemisimple_iff_jacobson_eq_bot	Classical.choice, Quot.sound, propext
+Chapter01.lean	564	cosemisimple_iff_coradical_eq	CatLib.cosemisimple_iff_coradical_eq	Classical.choice, Quot.sound, propext
+Chapter01.lean	572	linearIndep_groupLikeVal	linearIndep_groupLikeVal	Classical.choice, Quot.sound, propext
+Chapter01.lean	573	groupLikeEquivSubcoalgebraLine	CatLib.groupLikeEquivSubcoalgebraLine	Classical.choice, Quot.sound, propext
+Chapter01.lean	574	IsPointedCoalgebra.coradical_zero_eq_span	CatLib.IsPointedCoalgebra.coradical_zero_eq_span	Classical.choice, Quot.sound, propext
+Chapter01.lean	575	skewPrimitive_mem_coradical_one	CatLib.skewPrimitive_mem_coradical_one	Classical.choice, Quot.sound, propext
+Chapter01.lean	576	IsPointedCoalgebra.coradical_one_le_span	CatLib.IsPointedCoalgebra.coradical_one_le_span	Classical.choice, Quot.sound, propext
+Chapter01.lean	577	mem_span_skewPrimitive_of_weight	CatLib.mem_span_skewPrimitive_of_weight	Classical.choice, Quot.sound, propext
+Chapter01.lean	578	TaftWilson.coradical_one_eq_span	CatLib.TaftWilson.coradical_one_eq_span	Classical.choice, Quot.sound, propext
+Chapter01.lean	579	TaftWilson.directSumMap_injective	CatLib.TaftWilson.directSumMap_injective	Classical.choice, Quot.sound, propext
+Chapter01.lean	580	TaftWilson.layerEquiv	CatLib.TaftWilson.layerEquiv	Classical.choice, Quot.sound, propext
+Chapter01.lean	581	TaftWilson.directSumMap_layerEquiv	CatLib.TaftWilson.directSumMap_layerEquiv	Classical.choice, Quot.sound, propext
+Chapter01.lean	582	TaftWilson.exists_nontrivial_skewPrimitive	CatLib.TaftWilson.exists_nontrivial_skewPrimitive	Classical.choice, Quot.sound, propext
+Chapter01.lean	589	mem_coalgebraCoradicalFiltration	CatLib.mem_coalgebraCoradicalFiltration	Classical.choice, Quot.sound, propext
+Chapter01.lean	590	surjective_of_surjective_mod_square	CatLib.surjective_of_surjective_mod_square	Classical.choice, Quot.sound, propext
+Chapter01.lean	591	surjective_of_surjective_mod_jacobson_sq_algHom	CatLib.surjective_of_surjective_mod_jacobson_sq_algHom	Classical.choice, Quot.sound, propext
+Chapter01.lean	592	Coradical.surjective_on_quotient	CatLib.Coradical.surjective_on_quotient	Classical.choice, Quot.sound, propext
+Chapter01.lean	593	injective_of_injOn_coradical_one	CatLib.injective_of_injOn_coradical_one	Classical.choice, Quot.sound, propext
 Chapter02.lean	32	MonoidalCategory	CategoryTheory.MonoidalCategory	none
 Chapter02.lean	33	MonoidalCategory.pentagon	CategoryTheory.MonoidalCategory.pentagon	none
 Chapter02.lean	37	MonoidalCategoryStruct.tensorUnit	CategoryTheory.MonoidalCategoryStruct.tensorUnit	none

@@ -6,7 +6,7 @@ This register follows the printed page numbers of Etingof, Gelaki, Nikshych and 
 
 | Chapter | Fully proved | Partially proved | Statement only | Conjecture | Question | Withdrawn | Total |
 |:--|--:|--:|--:|--:|--:|--:|--:|
-| [1 · Abelian categories](#chapter-1) | 8 | 2 | 10 | 0 | 0 | 0 | **20** |
+| [1 · Abelian categories](#chapter-1) | 16 | 4 | 0 | 0 | 0 | 0 | **20** |
 | [2 · Monoidal categories](#chapter-2) | 12 | 0 | 3 | 0 | 0 | 0 | **15** |
 | [3 · ℤ₊-rings](#chapter-3) | 28 | 0 | 0 | 0 | 0 | 0 | **28** |
 | [4 · Tensor categories](#chapter-4) | 24 | 6 | 7 | 0 | 1 | 0 | **38** |
@@ -15,7 +15,7 @@ This register follows the printed page numbers of Etingof, Gelaki, Nikshych and 
 | [7 · Module categories](#chapter-7) | 23 | 21 | 36 | 0 | 0 | 0 | **80** |
 | [8 · Braided categories](#chapter-8) | 37 | 15 | 31 | 0 | 0 | 1 | **84** |
 | [9 · Fusion categories](#chapter-9) | 17 | 18 | 51 | 1 | 1 | 0 | **88** |
-| **All chapters** | 167 | 67 | 166 | 3 | 2 | 1 | **406** |
+| **All chapters** | 175 | 69 | 156 | 3 | 2 | 1 | **406** |
 
 ## How to read the evidence
 
@@ -38,19 +38,37 @@ This register follows the printed page numbers of Etingof, Gelaki, Nikshych and 
 6. **Witt theory.** The zero class detects centers via Lagrangian algebras. For 9.13.5–6 the datum is a Lagrangian **subcategory** and the desired center must be the center of a **pointed** category.
 7. **Ocneanu rigidity and reconstruction.** Move from fusion to multifusion cochains and formal deformation theory in 9.1.3–6, keeping fixed ring, fixed rank and indecomposable module finiteness separate. Complex symmetric reconstruction in 9.9.22 and 9.9.26 still requires uniqueness and field extensions.
 
+### Chapter 1 dependencies still open
+
+Gabber’s existence theorem for projectives is the common missing step in 1.8.17 and 1.8.19. EGNO cites [De1, Proposition 2.14] without proof. In 1.9.15 the finite construction uses the sum of the projective covers. For infinitely many simples, the book instead uses injective hulls in the ind-completion. The general coalgebra argument for 1.11.2 depends on this step and still needs the tensor product universal property, the Hom formula and the exactness comparisons.
+
 ## Verification
 
 Run from the repository root.
 
 ```text
 lake build books.Etingof_Tensor_Categories.Etingof_Tensor_Categories
-lake env lean Tests/EGNOAdapters.lean
 lake env lean Tests/EGNOActionEquiv.lean
+lake env lean Tests/EGNOAdapters.lean
+lake env lean Tests/EGNOBasicAlgebraUniqueness.lean
+lake env lean Tests/EGNOBasicFiber.lean
+lake env lean Tests/EGNOBasicFiberUniqueness.lean
 lake env lean Tests/EGNOCartan.lean
 lake env lean Tests/EGNOCentral.lean
+lake env lean Tests/EGNOCoend.lean
+lake env lean Tests/EGNOCoendCongr.lean
+lake env lean Tests/EGNOCoendExact.lean
+lake env lean Tests/EGNOComoduleCoefficients.lean
+lake env lean Tests/EGNOCoradical.lean
+lake env lean Tests/EGNOCoradicalInjection.lean
+lake env lean Tests/EGNOCosemisimple.lean
 lake env lean Tests/EGNODominantEquivalence.lean
 lake env lean Tests/EGNOExactQuantumTrace.lean
+lake env lean Tests/EGNOExternalEnd.lean
 lake env lean Tests/EGNOFiltrations.lean
+lake env lean Tests/EGNOFiniteComodule.lean
+lake env lean Tests/EGNOFiniteEilenbergWatts.lean
+lake env lean Tests/EGNOFiniteTakeuchi.lean
 lake env lean Tests/EGNOFourthDual.lean
 lake env lean Tests/EGNOFullSubquotients.lean
 lake env lean Tests/EGNOGeneralModular.lean
@@ -59,20 +77,34 @@ lake env lean Tests/EGNOInjectiveDimension.lean
 lake env lean Tests/EGNOInjectiveSimples.lean
 lake env lean Tests/EGNOKrullSchmidt.lean
 lake env lean Tests/EGNOModularDatum.lean
+lake env lean Tests/EGNOModuleFiberEnd.lean
+lake env lean Tests/EGNOModuleFiberExact.lean
 lake env lean Tests/EGNOPivotalCharacter.lean
 lake env lean Tests/EGNOPointed.lean
+lake env lean Tests/EGNOPointedCoend.lean
+lake env lean Tests/EGNOPointedCoradical.lean
+lake env lean Tests/EGNOPointedDual.lean
 lake env lean Tests/EGNOProjectives.lean
+lake env lean Tests/EGNOReconstruction.lean
 lake env lean Tests/EGNORegularImage.lean
 lake env lean Tests/EGNORegularImageConsequences.lean
 lake env lean Tests/EGNORegularProjective.lean
 lake env lean Tests/EGNOSemisimpleRing.lean
 lake env lean Tests/EGNOSimpleDualPermutation.lean
+lake env lean Tests/EGNOSkewPrimitive.lean
+lake env lean Tests/EGNOSkewPrimitiveIndependence.lean
+lake env lean Tests/EGNOSkewPrimitiveNaturality.lean
+lake env lean Tests/EGNOSkewPrimitiveSpan.lean
+lake env lean Tests/EGNOSubobjectEquivalence.lean
+lake env lean Tests/EGNOSubquotientImage.lean
 lake env lean Tests/EGNOSymmetric.lean
+lake env lean Tests/EGNOTaftWilson.lean
+lake env lean Tests/EGNOTensorAdjunction.lean
 lake env lean Tests/EGNOTraceLaws.lean
 lake env python scripts/audit_egno.py
 ```
 
-The [axiom ledger](Axioms.tsv) contains **1045 checks** across all nine readers, including checks of definitions and repeated uses. The [audit script](../../scripts/audit_egno.py) resolves each name in the original imports and namespace context, elaborates compound expressions and runs Lean’s `#print axioms`. It checks registry links, statuses and declaration lists against the readers and fails on errors, missing reports or additional axioms. The [adapter tests](../../Tests/EGNOAdapters.lean) and the additional clients listed above exercise the declarations directly. A clean dependency report does not establish that a type matches the book. That judgment is recorded below.
+The [axiom ledger](Axioms.tsv) contains **1166 checks** across all nine readers, including checks of definitions and repeated uses. The [audit script](../../scripts/audit_egno.py) resolves each name in the original imports and namespace context, elaborates compound expressions and runs Lean’s `#print axioms`. It checks registry links, statuses and declaration lists against the readers and fails on errors, missing reports or additional axioms. The [adapter tests](../../Tests/EGNOAdapters.lean) and the additional clients listed above exercise the declarations directly. A clean dependency report does not establish that a type matches the book. That judgment is recorded below.
 
 | Reported axiom set | Checks |
 |:--|--:|
@@ -80,7 +112,7 @@ The [axiom ledger](Axioms.tsv) contains **1045 checks** across all nine readers,
 | `propext` | 6 |
 | `Quot.sound` | 2 |
 | `Quot.sound, propext` | 49 |
-| `Classical.choice, Quot.sound, propext` | 903 |
+| `Classical.choice, Quot.sound, propext` | 1024 |
 
 ## Chapter 1
 
@@ -88,26 +120,26 @@ The [axiom ledger](Axioms.tsv) contains **1045 checks** across all nine readers,
 
 | EGNO | Mathematical statement | Status | Checked declarations | Scope and remaining dependencies | Difficulty |
 |:--|:--|:--|:--|:--|:--|
-| [1.2.4](Reading/Chapter01.lean#L53)<br>Proposition, p. 2 | An additive functor carries a binary biproduct to a binary biproduct. Mathlib gives the comparison in the opposite direction to the display. | Fully proved | `Functor.mapBiprod`<br>`mapBiprod_naturality` | Complete under the stated hypotheses. | — |
-| [1.3.8](Reading/Chapter01.lean#L87)<br>Theorem, p. 3 | Freyd–Mitchell gives an exact fully faithful embedding into a module category. | Fully proved | `Abelian.freyd_mitchell` | Complete under the stated hypotheses. | — |
-| [1.5.2](Reading/Chapter01.lean#L114)<br>Lemma, p. 5 | A nonzero morphism between simple objects is an isomorphism. Consequently, all morphisms between nonisomorphic simples vanish, and each simple object has a division ring of endomorphisms. | Fully proved | `isIso_of_hom_simple`<br>`isIso_iff_nonzero` | Complete under the stated hypotheses. | — |
-| [1.5.4](Reading/Chapter01.lean#L130)<br>Theorem, p. 5 | Any filtration of a finite-length object in an abelian category refines to a composition series. Its multiset of simple factors is independent of the series. | Fully proved | `HasFiniteLength.exists_refinement`<br>`ObjectCompositionSeries.Contains`<br>`ObjectCompositionSeries.jordanHolder`<br>`ObjectCompositionSeries.jordanHolder_of_iso` | The refinement contains every member of the prescribed finite chain of subobjects. Uniqueness holds in any abelian category, including across isomorphic objects. | — |
-| [1.5.7](Reading/Chapter01.lean#L146)<br>Theorem, p. 5 | Every finite-length object is a finite direct sum of nonzero indecomposable objects, with uniqueness up to permutation and isomorphism. | Fully proved | `HasFiniteLength.exists_indecomposable_decomposition`<br>`HasFiniteLength.isLocalRing_end`<br>`HasFiniteLength.indecomposable_decomposition_unique` | Finite length gives local endomorphism rings for the indecomposable summands. Any two decompositions admit a bijection of index sets matching the summands up to isomorphism. | — |
-| [1.8.4](Reading/Chapter01.lean#L233)<br>Proposition, p. 9 | Nonisomorphic simple objects have zero Hom space. Over an algebraically closed field, each endomorphism of a simple in a locally finite category is a scalar multiple of the identity. | Fully proved | `finrank_hom_simple_simple_eq_zero_of_not_iso`<br>`endomorphism_simple_eq_smul_id`<br>`split_of_isAlgClosed` | Complete under the stated hypotheses. | — |
-| [1.8.10](Reading/Chapter01.lean#L263)<br>Proposition, p. 10 | For finite-dimensional A and B an additive k-linear functor on the finite module categories is tensor-representable exactly when it is right exact. | Statement only | — | Construct the ordinary finite-module tensor representation and characterize right and left exactness. Internal module functors in §7.11 have extra action data. | High |
-| [1.8.11](Reading/Chapter01.lean#L266)<br>Corollary, p. 10 | For a finite k-linear abelian source, every left-exact additive k-linear vector-valued functor with finite-dimensional values is naturally isomorphic, by linear maps, to Hom(T,−). | Fully proved | `FiniteLeftAdjoint.vectorFunctor_represented` | Complete under the stated hypotheses. | — |
-| [1.8.15](Reading/Chapter01.lean#L289)<br>Proposition, p. 11 | For two exact faithful functors from a finite category to finite vector spaces, tensoring natural endomorphisms identifies End(F₁) ⊗ End(F₂) with the endomorphisms of their external product. | Statement only | — | Reduce both functors to projective generators and identify the tensor product of their endomorphism algebras. | Moderate |
-| [1.8.17](Reading/Chapter01.lean#L293)<br>Proposition, p. 11 | If every object of a locally finite abelian category occurs as a subquotient of a finite sum of copies of a single X, the category has a projective generator and is finite. | Statement only | `FiniteAbelianCategory.ofProjectiveSeparator` | Construct a projective separator from the subquotient generator. The separator criterion alone assumes one. | High |
-| [1.8.19](Reading/Chapter01.lean#L303)<br>Proposition, p. 12 | The subquotient image of an exact functor from a finite abelian category to a locally finite one is finite. | Statement only | — | Show the image has the required abelian structure and a subquotient generator, then use 1.8.17. | Moderate |
-| [1.9.5](Reading/Chapter01.lean#L317)<br>Proposition, p. 12 | Finite-dimensional comodules over a coalgebra form a locally finite abelian category. This category is finite if the coalgebra is finite dimensional. | Statement only | — | Establish kernels, cokernels and length for finite comodules over arbitrary coalgebras. | High |
-| [1.9.12](Reading/Chapter01.lean#L340)<br>Proposition, p. 13 | Modulo the line spanned by g−h, (g,h)-skew-primitives identify with Ext¹(h,g) of the associated one-dimensional right comodules. | Statement only | — | Classify two-dimensional extensions including change of splitting and Baer sum. | High |
-| [1.9.15](Reading/Chapter01.lean#L350)<br>Theorem, p. 14 | An essentially small locally finite category over the book's algebraically closed field is equivalent to finite comodules for a pointed coalgebra, unique up to isomorphism. In finite dimension this gives a unique basic algebra. | Statement only | — | Construct the coalgebra and the equivalence for locally finite categories without a finiteness bound on simples. | Very high |
-| [1.10.1](Reading/Chapter01.lean#L356)<br>Theorem, p. 14 | Coend reconstruction identifies an essentially small k-linear abelian category equipped with an exact faithful k-linear functor to finite vector spaces with the finite right comodules of its coend. | Statement only | `coend` | Equip the coend with coalgebra structure and prove the comparison is fully faithful and essentially surjective. | Very high |
-| [1.11.2](Reading/Chapter01.lean#L372)<br>Proposition, p. 15 | The locally finite Deligne product exists and is unique up to unique compatible equivalence. Coalgebras realize it by tensor product. The external product is biexact with the tensor Hom formula, and biexact bifunctors induce exact functors. | Partially proved | `DeligneTensorProduct.comparison`<br>`DeligneTensorProduct.comparisonTensorIso`<br>`DeligneTensorProduct.ofSplitSemisimple`<br>`DeligneTensorProduct.simpleEquiv`<br>`DeligneTensorProduct.simpleEquivRepIso` | The comparison gives uniqueness. CatLib constructs split semisimple products and labels their simples. General coalgebra realization, exactness and Hom comparison remain. | Very high |
-| [1.12.2](Reading/Chapter01.lean#L389)<br>Proposition, p. 16 | Transposed multiplication takes values in the tensor square of the finite dual. Together with evaluation at the unit it defines a coalgebra for an arbitrary algebra over a field. | Fully proved | `FiniteDual.coalgebra`<br>`FiniteDual.comul_eval`<br>`FiniteDual.counit_apply` | Complete under the stated hypotheses. | — |
-| [1.13.5](Reading/Chapter01.lean#L418)<br>Proposition, p. 18 | A locally finite category is semisimple iff its first two coradical stages coincide. The corresponding coalgebra criterion is C₀=C₁. | Statement only | — | Develop the coradical filtration and detect nonsplit extensions in its first layer. | High |
-| [1.13.6](Reading/Chapter01.lean#L421)<br>Corollary, p. 18 | For a pointed coalgebra the grouplikes form a basis of C₀. The quotient C₁/C₀ is the sum over ordered grouplike pairs of skew-primitives modulo trivial ones. Mathlib proves linear independence. | Partially proved | `linearIndep_groupLikeVal`<br>`groupLikeEquivSubcoalgebraLine` | Grouplikes classify subcoalgebra lines and are independent. Identify the coradical span and compute the next layer. | High |
-| [1.13.8](Reading/Chapter01.lean#L428)<br>Proposition, p. 18 | A coalgebra homomorphism that is injective on the first coradical stage C₁ is injective on the whole coalgebra. | Statement only | — | Deduce injectivity from the first layer by induction on the exhaustive coradical filtration. | High |
+| [1.2.4](Reading/Chapter01.lean#L61)<br>Proposition, p. 2 | An additive functor carries a binary biproduct to a binary biproduct. Mathlib gives the comparison in the opposite direction to the display. | Fully proved | `Functor.mapBiprod`<br>`mapBiprod_naturality` | Complete under the stated hypotheses. | — |
+| [1.3.8](Reading/Chapter01.lean#L95)<br>Theorem, p. 3 | Freyd–Mitchell gives an exact fully faithful embedding into a module category. | Fully proved | `Abelian.freyd_mitchell` | Complete under the stated hypotheses. | — |
+| [1.5.2](Reading/Chapter01.lean#L122)<br>Lemma, p. 5 | A nonzero morphism between simple objects is an isomorphism. Consequently, all morphisms between nonisomorphic simples vanish, and each simple object has a division ring of endomorphisms. | Fully proved | `isIso_of_hom_simple`<br>`isIso_iff_nonzero` | Complete under the stated hypotheses. | — |
+| [1.5.4](Reading/Chapter01.lean#L138)<br>Theorem, p. 5 | Any filtration of a finite-length object in an abelian category refines to a composition series. Its multiset of simple factors is independent of the series. | Fully proved | `HasFiniteLength.exists_refinement`<br>`ObjectCompositionSeries.Contains`<br>`ObjectCompositionSeries.jordanHolder`<br>`ObjectCompositionSeries.jordanHolder_of_iso` | The refinement contains every member of the prescribed finite chain of subobjects. Uniqueness holds in any abelian category, including across isomorphic objects. | — |
+| [1.5.7](Reading/Chapter01.lean#L154)<br>Theorem, p. 5 | Every finite-length object is a finite direct sum of nonzero indecomposable objects, with uniqueness up to permutation and isomorphism. | Fully proved | `HasFiniteLength.exists_indecomposable_decomposition`<br>`HasFiniteLength.isLocalRing_end`<br>`HasFiniteLength.indecomposable_decomposition_unique` | Finite length gives local endomorphism rings for the indecomposable summands. Any two decompositions admit a bijection of index sets matching the summands up to isomorphism. | — |
+| [1.8.4](Reading/Chapter01.lean#L241)<br>Proposition, p. 9 | Nonisomorphic simple objects have zero Hom space. Over an algebraically closed field, each endomorphism of a simple in a locally finite category is a scalar multiple of the identity. | Fully proved | `finrank_hom_simple_simple_eq_zero_of_not_iso`<br>`endomorphism_simple_eq_smul_id`<br>`split_of_isAlgClosed` | Complete under the stated hypotheses. | — |
+| [1.8.10](Reading/Chapter01.lean#L283)<br>Proposition, p. 10 | For finite-dimensional A and B an additive k-linear functor on the finite module categories is tensor-representable exactly when it is right exact. | Fully proved | `GeneratesByFiniteSums`<br>`FiniteEilenbergWatts.regular_projective`<br>`FiniteEilenbergWatts.regular_generates`<br>`TensorPresentation.existsUnique_desc`<br>`TensorPresentation.nonempty_iff`<br>`FiniteEilenbergWatts.canonical`<br>`FiniteEilenbergWatts.canonical_pureTensor`<br>`FiniteEilenbergWatts.presentation_iff`<br>`FiniteEilenbergWatts.tensorRepresentable_iff` | Use V = F(A) with right action induced by right multiplication. Finite free presentations give the balanced tensor universal property naturally in X. The proof works over left Noetherian rings and checks agreement of the two k-actions for algebras. | — |
+| [1.8.11](Reading/Chapter01.lean#L298)<br>Corollary, p. 10 | For a finite k-linear abelian source, every left-exact additive k-linear vector-valued functor with finite-dimensional values is naturally isomorphic, by linear maps, to Hom(T,−). | Fully proved | `FiniteLeftAdjoint.vectorFunctor_represented` | Complete under the stated hypotheses. | — |
+| [1.8.15](Reading/Chapter01.lean#L321)<br>Proposition, p. 11 | For two exact faithful functors from a finite category to finite vector spaces, tensoring natural endomorphisms identifies End(F₁) ⊗ End(F₂) with the endomorphisms of their external product. | Fully proved | `externalEndAlgHom_bijective_of_represented`<br>`externalEndAlgEquiv`<br>`externalEndAlgEquiv_tmul_app`<br>`externalEndAlgEquiv_tmul_apply` | Evaluation at representing objects proves bijectivity. The algebra equivalence acts on pure tensors by the displayed component formula. Left exactness suffices and the two finite source categories may differ. | — |
+| [1.8.17](Reading/Chapter01.lean#L331)<br>Proposition, p. 11 | If every object of a locally finite abelian category occurs as a subquotient of a finite sum of copies of a single X, the category has a projective generator and is finite. | Partially proved | `IsSubquotientGenerator`<br>`IsSubquotientGenerator.finite_simples`<br>`IsSubquotientGenerator.finiteAbelian_iff_enoughProjectives`<br>`FiniteAbelianCategory.ofProjectiveSeparator` | Every simple occurs among the composition factors of X. This proves finiteness of simple classes and reduces the conclusion to enough projectives. EGNO cites Gabber via [De1, Prop. 2.14] for the missing existence argument. | High |
+| [1.8.19](Reading/Chapter01.lean#L345)<br>Proposition, p. 12 | The subquotient image of an exact functor from a finite abelian category to a locally finite one is finite. | Partially proved | `subquotientImage.isSubquotientOf_iff`<br>`subquotientImage.exists_subquotientGenerator`<br>`subquotientImage.finite_simples`<br>`subquotientImage.finiteAbelian_iff_enoughProjectives` | The image is locally finite abelian with exact inclusion. A separator in the source gives a subquotient generator in the image and hence finitely many simple classes. Enough projectives still requires the outstanding step in 1.8.17. | High |
+| [1.9.5](Reading/Chapter01.lean#L366)<br>Proposition, p. 12 | Finite-dimensional comodules over a coalgebra form a locally finite abelian category. This category is finite if the coalgebra is finite dimensional. | Fully proved | `FiniteRightComodule`<br>`FiniteLeftComodule`<br>`finiteRational.locallyFinite`<br>`finiteRational.finiteAbelian`<br>`finiteRational.iff_coact`<br>`finiteRational.intertwiner_iff`<br>`FiniteRightComodule.coaction`<br>`FiniteLeftComodule.coaction`<br>`RightCoaction.toFiniteRightComodule`<br>`LeftCoaction.toFiniteLeftComodule` | Both handedness conventions are covered by finite rational modules over the dual algebra. Rationality gives tensor coactions and the same intertwiners. Finite-dimensionality of the coalgebra is used only for the finiteness assertion. | — |
+| [1.9.12](Reading/Chapter01.lean#L402)<br>Proposition, p. 13 | Modulo the line spanned by g−h, (g,h)-skew-primitives identify with Ext¹(h,g) of the associated one-dimensional right comodules. | Fully proved | `GrouplikeExtension.coefficient_change`<br>`GrouplikeExtension.ofSkewPrimitive`<br>`GrouplikeExtension.equivalent_iff_classOf_eq`<br>`GrouplikeExtension.skewPrimitiveEquiv`<br>`GrouplikeExtension.yonedaClass_add_iff`<br>`GrouplikeExtension.yonedaClass_smul_iff`<br>`GrouplikeExtension.yonedaClass_eq_zero_iff`<br>`GrouplikeExtension.skewPrimitiveEquiv_naturality` | The Yoneda model takes short exact sequences modulo isomorphisms fixing both ends. Changing a lift adds a multiple of g−h. The linear equivalence respects Baer sum, scalar pushout and corestriction along coalgebra maps. | — |
+| [1.9.15](Reading/Chapter01.lean#L425)<br>Theorem, p. 14 | An essentially small locally finite category over the book's algebraically closed field is equivalent to finite comodules for a pointed coalgebra, unique up to isomorphism. In finite dimension this gives a unique basic algebra. | Partially proved | `FiniteAbelianCategory.basicGenerator`<br>`FiniteAbelianCategory.basicFiber`<br>`FiniteAbelianCategory.finrank_basicFiber_obj_simple`<br>`MatrixCoefficient.isPointedCoalgebra_of_finrank_simple`<br>`MatrixCoefficient.coend_finiteDimensional`<br>`finiteRational.eq_isFG`<br>`FiniteRightComodule.dualEquivalence`<br>`MatrixCoefficient.dualModuleEquivalence`<br>`FiniteAbelianCategory.basicCoend_pointed`<br>`FiniteAbelianCategory.basicAlgebra_finite`<br>`FiniteAbelianCategory.basicAlgebra_commutative_mod_jacobson`<br>`FiniteAbelianCategory.basicEquivalence`<br>`FiniteAbelianCategory.basicEquivalence_linear`<br>`FiniteAbelianCategory.nonempty_iso_of_finrank_simple`<br>`MatrixCoefficient.coendCongr`<br>`MatrixCoefficient.coendCongr_coeff`<br>`moduleFiberEndAlgEquiv`<br>`basicAlgebra_unique` | The finite case has a basic algebra, unique up to k-algebra isomorphism. Take Hom from the sum of simple covers and reconstruct by 1.10.1. More generally, any exact faithful k-linear functor taking simples to lines gives a pointed coend. For an unrestricted locally finite source the ind-completion argument constructing the functor and proving uniqueness of the pointed coalgebra is still missing. | Very high |
+| [1.10.1](Reading/Chapter01.lean#L454)<br>Theorem, p. 14 | An exact faithful k-linear functor from an essentially small k-linear abelian category to finite vector spaces makes the category locally finite and identifies it with the finite right comodules of its coend. | Fully proved | `LocallyFinite.of_faithful_exact`<br>`coend`<br>`MatrixCoefficient.bifunctor`<br>`MatrixCoefficient.Coend`<br>`MatrixCoefficient.coeff`<br>`MatrixCoefficient.relation`<br>`MatrixCoefficient.endEquivDual`<br>`MatrixCoefficient.splitCoeff_eval`<br>`MatrixCoefficient.comul_coeff`<br>`MatrixCoefficient.coalgebra`<br>`MatrixCoefficient.coaction`<br>`MatrixCoefficient.coact_natural`<br>`MatrixCoefficient.contract_evaluate`<br>`MatrixCoefficient.comparison`<br>`finiteRational.subquotient_of_coefficients`<br>`finiteRational.dominant_of_separates`<br>`MatrixCoefficient.comparison_dominant`<br>`MatrixCoefficient.pointedCowedgeIsColimit`<br>`MatrixCoefficient.hasCoend`<br>`MatrixCoefficient.coeff_eq_zero_iff`<br>`MatrixCoefficient.image_of_invariant`<br>`MatrixCoefficient.comparison_liftsSubobjects`<br>`MatrixCoefficient.comparison_preservesFiniteLimits`<br>`MatrixCoefficient.comparison_preservesFiniteColimits`<br>`MatrixCoefficient.comparison_linear`<br>`isEquivalence_of_dominant_of_liftsSubobjects`<br>`MatrixCoefficient.reconstruction`<br>`MatrixCoefficient.equivalence` | The coend is constructed as a filtered colimit of duals of pointed fibers. A vanishing coefficient has a single morphism witnessing it. This lifts invariant subspaces, so the exact, faithful and dominant comparison is a k-linear equivalence. This proof uses images in place of the sketched cotensor inverse. | — |
+| [1.11.2](Reading/Chapter01.lean#L500)<br>Proposition, p. 15 | The locally finite Deligne product exists and is unique up to unique compatible equivalence. Coalgebras realize it by tensor product. The external product is biexact with the tensor Hom formula, and biexact bifunctors induce exact functors. | Partially proved | `DeligneTensorProduct.comparison`<br>`DeligneTensorProduct.comparisonTensorIso`<br>`DeligneTensorProduct.ofSplitSemisimple`<br>`DeligneTensorProduct.simpleEquiv`<br>`DeligneTensorProduct.simpleEquivRepIso` | The comparison gives uniqueness. CatLib constructs split semisimple products and labels their simples. General coalgebra realization, exactness and Hom comparison remain. | Very high |
+| [1.12.2](Reading/Chapter01.lean#L517)<br>Proposition, p. 16 | Transposed multiplication takes values in the tensor square of the finite dual. Together with evaluation at the unit it defines a coalgebra for an arbitrary algebra over a field. | Fully proved | `FiniteDual.coalgebra`<br>`FiniteDual.comul_eval`<br>`FiniteDual.counit_apply` | Complete under the stated hypotheses. | — |
+| [1.13.5](Reading/Chapter01.lean#L552)<br>Proposition, p. 18 | A locally finite category is semisimple iff its first two coradical stages coincide. The corresponding coalgebra criterion is C₀=C₁. | Fully proved | `coradical_of_nonsplit_extension`<br>`semisimple_iff_coradical_eq`<br>`LocallyFinite.semisimple_iff_coradical_eq`<br>`coalgebraCoradical_eq_iff_jacobson`<br>`Coradical.regular_semisimple_of_jacobson_eq_bot`<br>`IsCosemisimpleCoalgebra.semisimple_module`<br>`cosemisimple_iff_jacobson_eq_bot`<br>`cosemisimple_iff_coradical_eq` | The categorical equivalence holds in every abelian length category by splitting extensions in the first layer. For arbitrary coalgebras, the dual filtration gives C₀ = C₁ iff J(C*) = 0. This is equivalent to the existence of stable complements in all finite-dimensional comodules. | — |
+| [1.13.6](Reading/Chapter01.lean#L566)<br>Corollary, p. 18 | For a pointed coalgebra the grouplikes form a basis of C₀, and C₁/C₀ is the direct sum of the (g,h)-skew primitives modulo k(g−h) over ordered grouplike pairs. A non-cosemisimple pointed coalgebra has a nontrivial skew primitive. | Fully proved | `linearIndep_groupLikeVal`<br>`groupLikeEquivSubcoalgebraLine`<br>`IsPointedCoalgebra.coradical_zero_eq_span`<br>`skewPrimitive_mem_coradical_one`<br>`IsPointedCoalgebra.coradical_one_le_span`<br>`mem_span_skewPrimitive_of_weight`<br>`TaftWilson.coradical_one_eq_span`<br>`TaftWilson.directSumMap_injective`<br>`TaftWilson.layerEquiv`<br>`TaftWilson.directSumMap_layerEquiv`<br>`TaftWilson.exists_nontrivial_skewPrimitive` | The grouplike coordinates separate C₀ and give weight vectors modulo C₀. Each weight is in the span of grouplikes and skew primitives. Left and right coordinates isolate each ordered pair, proving directness. The quotient uses the dual filtration from Exercise 1.13.3(i). | — |
+| [1.13.8](Reading/Chapter01.lean#L584)<br>Proposition, p. 18 | A coalgebra homomorphism that is injective on the first coradical stage C₁ is injective on the whole coalgebra. | Fully proved | `mem_coalgebraCoradicalFiltration`<br>`surjective_of_surjective_mod_square`<br>`surjective_of_surjective_mod_jacobson_sq_algHom`<br>`Coradical.surjective_on_quotient`<br>`injective_of_injOn_coradical_one` | Use the dual description C₁ = (J(C*)²)⊥ of Exercise 1.13.3(i). The algebra lemma lifts surjectivity modulo the radical square. Finite quotients of the dual detect individual vectors, so C may be infinite dimensional. The comparisons in Exercise 1.13.3(iv) are separate. | — |
 
 ## Chapter 2
 

@@ -7,6 +7,10 @@ public import CatLib.Analysis.SphericalLaplacian
 public import CatLib.CategoryTheory.Semisimple.Deligne
 public import CatLib.FusionCategory.DeligneProduct
 public import CatLib.CategoryTheory.Abelian.Filtrations
+public import CatLib.CategoryTheory.Abelian.Coradical
+public import CatLib.CategoryTheory.Abelian.TensorAdjunction
+public import CatLib.CategoryTheory.Abelian.ExternalEnd
+public import CatLib.CategoryTheory.Abelian.SubquotientImageFiniteness
 public import CatLib.CategoryTheory.Abelian.KrullSchmidt
 public import CatLib.CategoryTheory.Abelian.QuasiFrobeniusDimension
 public import CatLib.CategoryTheory.CoherentFamily
@@ -44,6 +48,10 @@ public import CatLib.FusionRing
 -- Hopf algebras and quantum groups
 public import CatLib.HopfAlgebra.AntipodeComultiplication
 public import CatLib.HopfAlgebra.FiniteDualCoalgebra
+public import CatLib.HopfAlgebra.BasicAlgebraUniqueness
+public import CatLib.HopfAlgebra.CoendCongr
+public import CatLib.HopfAlgebra.SkewPrimitiveNaturality
+public import CatLib.HopfAlgebra.TaftWilson
 public import CatLib.HopfAlgebra.GroupAlgebraIntegral
 public import CatLib.HopfAlgebra.GrouplikeLines
 public import CatLib.HopfAlgebra.Quantum.FiberGauge

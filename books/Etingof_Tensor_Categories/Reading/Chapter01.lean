@@ -1,5 +1,13 @@
 module
 
+public import CatLib.CategoryTheory.Abelian.TensorAdjunction
+public import CatLib.CategoryTheory.Abelian.ExternalEnd
+public import CatLib.CategoryTheory.Abelian.SubquotientImageFiniteness
+public import CatLib.CategoryTheory.Abelian.Coradical
+public import CatLib.HopfAlgebra.BasicAlgebraUniqueness
+public import CatLib.HopfAlgebra.CoendCongr
+public import CatLib.HopfAlgebra.SkewPrimitiveNaturality
+public import CatLib.HopfAlgebra.TaftWilson
 public import CatLib.CategoryTheory.Abelian.KrullSchmidt
 public import CatLib.CategoryTheory.Abelian.ProjectiveGeneratorCriterion
 
@@ -237,12 +245,14 @@ end
 #check endomorphism_simple_eq_smul_id
 #check split_of_isAlgClosed
 
--- Definition 1.8.5 · p. 9. A k-linear abelian category is finite if it is k-linearly equivalent to
--- finite-dimensional left modules over some finite-dimensional k-algebra. Over such an algebra the
--- finite modules are exactly the finitely generated ones. The equivalence with the intrinsic criterion
--- in 1.8.6 remains unproved here.
+-- Definition 1.8.5 · p. 9. A k-linear abelian category is finite if it is k-linearly
+-- equivalent to finite-dimensional left modules over some finite-dimensional k-algebra.
+-- For such algebras these are precisely the finitely generated modules. Reconstruction
+-- with a projective separator proves the equivalence with the intrinsic criterion of 1.8.6.
 #check HasFiniteAlgebraPresentation
-#check FiniteAbelianCategory
+#check finiteAbelian_fgModuleCat
+#check FiniteAbelianCategory.essentiallySmall
+#check finiteAbelianCategory_iff_hasFiniteAlgebraPresentation
 
 -- Definition 1.8.6 · p. 9. The intrinsic conditions are local finiteness, finitely many simple classes,
 -- and projective covers for all simples. These give enough projectives by induction on length.
@@ -256,12 +266,34 @@ end
 
 -- Definition 1.8.8 · p. 10. A tensor-representable additive k-linear functor from finite A-modules to
 -- finite B-modules is naturally isomorphic to V ⊗ₐ − for a (B,A)-bimodule V.
+#check FiniteEilenbergWatts.Presentation
+#check FiniteEilenbergWatts.rightAction
+#check FiniteEilenbergWatts.pureTensor
+#check FiniteEilenbergWatts.balance
+#check FiniteEilenbergWatts.naturality
+#check FiniteEilenbergWatts.universal
+#check FiniteEilenbergWatts.TensorRepresentable
 
--- Remark 1.8.9 · p. 10. Statement only. An additive k-linear functor from finite A-modules to finite
--- vector spaces is tensor-representable exactly when it has a right adjoint.
+-- Remark 1.8.9 · p. 10. An additive k-linear functor from finite A-modules to finite vector
+-- spaces is tensor-representable iff it has a right adjoint. The proof also allows finite
+-- B-modules in the target and uses the regular module as a projective separator.
+#check FiniteEilenbergWatts.regular_isSeparator
+#check FiniteEilenbergWatts.tensorRepresentable_iff_isLeftAdjoint
 
--- Proposition 1.8.10 · p. 10. Statement only. For finite-dimensional A and B an additive k-linear functor
--- on the finite module categories is tensor-representable exactly when it is right exact.
+-- Proposition 1.8.10 · p. 10. For finite-dimensional A and B an additive k-linear functor on the
+-- finite module categories is tensor-representable exactly when it is right exact. Use V = F(A)
+-- with right action induced by right multiplication. Finite free presentations give the balanced
+-- tensor universal property naturally in X. The proof works over left Noetherian rings and checks
+-- agreement of the two k-actions for algebras.
+#check GeneratesByFiniteSums
+#check FiniteEilenbergWatts.regular_projective
+#check FiniteEilenbergWatts.regular_generates
+#check TensorPresentation.existsUnique_desc
+#check TensorPresentation.nonempty_iff
+#check FiniteEilenbergWatts.canonical
+#check FiniteEilenbergWatts.canonical_pureTensor
+#check FiniteEilenbergWatts.presentation_iff
+#check FiniteEilenbergWatts.tensorRepresentable_iff
 
 -- Corollary 1.8.11 · p. 10. For a finite k-linear abelian source, every left-exact
 -- additive k-linear vector-valued functor with finite-dimensional values is naturally
@@ -286,22 +318,39 @@ end
 -- cover of a simple X.
 #check SimpleProjectiveCovers.cartan
 
--- Proposition 1.8.15 · p. 11. Statement only. For two exact faithful functors from a finite category to
--- finite vector spaces, tensoring natural endomorphisms identifies End(F₁) ⊗ End(F₂) with the
--- endomorphisms of their external product.
+-- Proposition 1.8.15 · p. 11. For two exact faithful functors from a finite category to finite
+-- vector spaces, tensoring natural endomorphisms identifies End(F₁) ⊗ End(F₂) with the
+-- endomorphisms of their external product. Evaluation at representing objects proves bijectivity.
+-- The algebra equivalence acts on pure tensors by the displayed component formula. Left exactness
+-- suffices and the two finite source categories may differ.
+#check externalEndAlgHom_bijective_of_represented
+#check externalEndAlgEquiv
+#check externalEndAlgEquiv_tmul_app
+#check externalEndAlgEquiv_tmul_apply
 
--- Proposition 1.8.17 · p. 11. Statement only. If every object of a locally finite abelian category occurs
--- as a subquotient of a finite sum of copies of a single X, the category has a projective generator and
--- is finite.
--- The separator criterion proves the final step once one constructs a projective separator.
+-- Proposition 1.8.17 · p. 11. If every object of a locally finite abelian category occurs as a
+-- subquotient of a finite sum of copies of a single X, the category has a projective generator and
+-- is finite. Partial proof. Every simple occurs among the composition factors of X. This proves
+-- finiteness of simple classes and reduces the conclusion to enough projectives. EGNO cites Gabber
+-- via [De1, Prop. 2.14] for the missing existence argument.
+#check IsSubquotientGenerator
+#check IsSubquotientGenerator.finite_simples
+#check IsSubquotientGenerator.finiteAbelian_iff_enoughProjectives
 #check FiniteAbelianCategory.ofProjectiveSeparator
 
 -- Definition 1.8.18 · p. 11. The image of an exact functor is the full subcategory on subquotients of its
 -- values.
 #check subquotientImage
 
--- Proposition 1.8.19 · p. 12. Statement only. The subquotient image of an exact functor from a finite
--- abelian category to a locally finite one is finite.
+-- Proposition 1.8.19 · p. 12. The subquotient image of an exact functor from a finite abelian
+-- category to a locally finite one is finite. Partial proof. The image is locally finite abelian
+-- with exact inclusion. A separator in the source gives a subquotient generator in the image and
+-- hence finitely many simple classes. Enough projectives still requires the outstanding step in
+-- 1.8.17.
+#check subquotientImage.isSubquotientOf_iff
+#check subquotientImage.exists_subquotientGenerator
+#check subquotientImage.finite_simples
+#check subquotientImage.finiteAbelian_iff_enoughProjectives
 
 /-! ### §1.9. Coalgebras -/
 
@@ -314,8 +363,21 @@ end
 #check RightCoaction
 #check RightCoaction.regular
 
--- Proposition 1.9.5 · p. 12. Statement only. Finite-dimensional comodules over a coalgebra form a locally
--- finite abelian category; this category is finite if the coalgebra is finite dimensional.
+-- Proposition 1.9.5 · p. 12. Finite-dimensional comodules over a coalgebra form a locally finite
+-- abelian category. This category is finite if the coalgebra is finite dimensional. Both
+-- handedness conventions are covered by finite rational modules over the dual algebra. Rationality
+-- gives tensor coactions and the same intertwiners. Finite-dimensionality of the coalgebra is used
+-- only for the finiteness assertion.
+#check FiniteRightComodule
+#check FiniteLeftComodule
+#check finiteRational.locallyFinite
+#check finiteRational.finiteAbelian
+#check finiteRational.iff_coact
+#check finiteRational.intertwiner_iff
+#check FiniteRightComodule.coaction
+#check FiniteLeftComodule.coaction
+#check RightCoaction.toFiniteRightComodule
+#check LeftCoaction.toFiniteLeftComodule
 
 -- Definition 1.9.7 · p. 13. A grouplike g satisfies Δg=g⊗g and εg=1. Over a field the latter follows from
 -- the former and g ≠ 0.
@@ -337,26 +399,92 @@ end
 -- Remark 1.9.11 · p. 13. Every scalar multiple of g−h is (g,h)-skew-primitive.
 #check trivialSkewPrimitive
 
--- Proposition 1.9.12 · p. 13. Statement only. Modulo the line spanned by g−h, (g,h)-skew-primitives
--- identify with Ext¹(h,g) of the associated one-dimensional right comodules.
+-- Proposition 1.9.12 · p. 13. Modulo the line spanned by g−h, (g,h)-skew-primitives identify with
+-- Ext¹(h,g) of the associated one-dimensional right comodules. The Yoneda model takes short exact
+-- sequences modulo isomorphisms fixing both ends. Changing a lift adds a multiple of g−h. The
+-- linear equivalence respects Baer sum, scalar pushout and corestriction along coalgebra maps.
+#check GrouplikeExtension.coefficient_change
+#check GrouplikeExtension.ofSkewPrimitive
+#check GrouplikeExtension.equivalent_iff_classOf_eq
+#check GrouplikeExtension.skewPrimitiveEquiv
+#check GrouplikeExtension.yonedaClass_add_iff
+#check GrouplikeExtension.yonedaClass_smul_iff
+#check GrouplikeExtension.yonedaClass_eq_zero_iff
+#check GrouplikeExtension.skewPrimitiveEquiv_naturality
 
 -- Definition 1.9.13 · p. 13. A pointed coalgebra has only one-dimensional simple right comodules.
 #check IsPointedCoalgebra
 
--- Remark 1.9.14 · p. 13. Statement only over the book's algebraically closed field. A finite-dimensional
--- coalgebra is pointed precisely when its dual algebra is basic, equivalently its quotient by the radical
--- is commutative.
+-- Remark 1.9.14 · p. 13. Over an algebraically closed field a finite-dimensional coalgebra
+-- is pointed iff its dual algebra is basic, equivalently commutative modulo its Jacobson
+-- radical. The quotient criterion works for arbitrary coalgebras. The forward implication
+-- holds over every field.
+#check IsPointedCoalgebra.commutative_mod_jacobson
+#check isPointedCoalgebra_iff_commutative_mod_jacobson
 
--- Theorem 1.9.15 · p. 14. Statement only. An essentially small locally finite category over the book's
--- algebraically closed field is equivalent to finite comodules for a pointed coalgebra, unique up to
--- isomorphism. In finite dimension this gives a unique basic algebra.
+-- Theorem 1.9.15 · p. 14. An essentially small locally finite category over the book's
+-- algebraically closed field is equivalent to finite comodules for a pointed coalgebra, unique up
+-- to isomorphism. In finite dimension this gives a unique basic algebra. Partial proof. The finite
+-- case has a basic algebra, unique up to k-algebra isomorphism. Take Hom from the sum of simple
+-- covers and reconstruct by 1.10.1. More generally, any exact faithful k-linear functor taking
+-- simples to lines gives a pointed coend. For an unrestricted locally finite source the
+-- ind-completion argument constructing the functor and proving uniqueness of the pointed coalgebra
+-- is still missing.
+#check FiniteAbelianCategory.basicGenerator
+#check FiniteAbelianCategory.basicFiber
+#check FiniteAbelianCategory.finrank_basicFiber_obj_simple
+#check MatrixCoefficient.isPointedCoalgebra_of_finrank_simple
+#check MatrixCoefficient.coend_finiteDimensional
+#check finiteRational.eq_isFG
+#check FiniteRightComodule.dualEquivalence
+#check MatrixCoefficient.dualModuleEquivalence
+#check FiniteAbelianCategory.basicCoend_pointed
+#check FiniteAbelianCategory.basicAlgebra_finite
+#check FiniteAbelianCategory.basicAlgebra_commutative_mod_jacobson
+#check FiniteAbelianCategory.basicEquivalence
+#check FiniteAbelianCategory.basicEquivalence_linear
+#check FiniteAbelianCategory.nonempty_iso_of_finrank_simple
+#check MatrixCoefficient.coendCongr
+#check MatrixCoefficient.coendCongr_coeff
+#check moduleFiberEndAlgEquiv
+#check basicAlgebra_unique
 
 /-! ### §1.10. The Coend construction -/
 
--- Theorem 1.10.1 · p. 14. Statement only. Coend reconstruction identifies an essentially small
--- k-linear abelian category equipped with an exact faithful k-linear functor to finite vector
--- spaces with the finite right comodules of its coend.
+-- Theorem 1.10.1 · p. 14. An exact faithful k-linear functor from an essentially small k-linear
+-- abelian category to finite vector spaces makes the category locally finite and identifies it
+-- with the finite right comodules of its coend. The coend is constructed as a filtered colimit of
+-- duals of pointed fibers. A vanishing coefficient has a single morphism witnessing it. This lifts
+-- invariant subspaces, so the exact, faithful and dominant comparison is a k-linear equivalence.
+-- This proof uses images in place of the sketched cotensor inverse.
+#check LocallyFinite.of_faithful_exact
 #check coend
+#check MatrixCoefficient.bifunctor
+#check MatrixCoefficient.Coend
+#check MatrixCoefficient.coeff
+#check MatrixCoefficient.relation
+#check MatrixCoefficient.endEquivDual
+#check MatrixCoefficient.splitCoeff_eval
+#check MatrixCoefficient.comul_coeff
+#check MatrixCoefficient.coalgebra
+#check MatrixCoefficient.coaction
+#check MatrixCoefficient.coact_natural
+#check MatrixCoefficient.contract_evaluate
+#check MatrixCoefficient.comparison
+#check finiteRational.subquotient_of_coefficients
+#check finiteRational.dominant_of_separates
+#check MatrixCoefficient.comparison_dominant
+#check MatrixCoefficient.pointedCowedgeIsColimit
+#check MatrixCoefficient.hasCoend
+#check MatrixCoefficient.coeff_eq_zero_iff
+#check MatrixCoefficient.image_of_invariant
+#check MatrixCoefficient.comparison_liftsSubobjects
+#check MatrixCoefficient.comparison_preservesFiniteLimits
+#check MatrixCoefficient.comparison_preservesFiniteColimits
+#check MatrixCoefficient.comparison_linear
+#check isEquivalence_of_dominant_of_liftsSubobjects
+#check MatrixCoefficient.reconstruction
+#check MatrixCoefficient.equivalence
 
 /-! ### §1.11. Deligne’s tensor product of locally finite abelian categories -/
 
@@ -410,23 +538,59 @@ end
 #check coradicalFiltration
 #check coradicalFiltration_mono
 
+-- Exercise 1.13.3(i) · p. 17. The dual version uses the annihilators of powers of the
+-- Jacobson radical. The stages increase and exhaust the coalgebra in arbitrary dimension.
+#check coalgebraCoradicalFiltration
+#check coalgebraCoradicalFiltration_mono
+#check coalgebraCoradicalFiltration_exhaustive
+
 -- Definition 1.13.4 · p. 18. A cosemisimple coalgebra is a direct sum of simple subcoalgebras. The Lean
 -- predicate uses the equivalent formulation in the book: every subcomodule of a finite-dimensional
 -- comodule has a complementary subcomodule.
 #check IsCosemisimpleCoalgebra
 
--- Proposition 1.13.5 · p. 18. Statement only. A locally finite category is semisimple iff its first two
--- coradical stages coincide; the corresponding coalgebra criterion is C₀=C₁.
+-- Proposition 1.13.5 · p. 18. A locally finite category is semisimple iff its first two coradical
+-- stages coincide. The corresponding coalgebra criterion is C₀=C₁. The categorical equivalence
+-- holds in every abelian length category by splitting extensions in the first layer. For arbitrary
+-- coalgebras, the dual filtration gives C₀ = C₁ iff J(C*) = 0. This is equivalent to the existence
+-- of stable complements in all finite-dimensional comodules.
+#check coradical_of_nonsplit_extension
+#check semisimple_iff_coradical_eq
+#check LocallyFinite.semisimple_iff_coradical_eq
+#check coalgebraCoradical_eq_iff_jacobson
+#check Coradical.regular_semisimple_of_jacobson_eq_bot
+#check IsCosemisimpleCoalgebra.semisimple_module
+#check cosemisimple_iff_jacobson_eq_bot
+#check cosemisimple_iff_coradical_eq
 
--- Corollary 1.13.6 · p. 18. For a pointed coalgebra the grouplikes form a basis of C₀. The
--- quotient C₁/C₀ is the sum over ordered grouplike pairs of skew-primitives modulo trivial ones.
--- Mathlib proves linear independence. Partial proof. Grouplikes classify subcoalgebra lines and
--- are independent. Identify the coradical span and compute the next layer.
+-- Corollary 1.13.6 · p. 18. For a pointed coalgebra the grouplikes form a basis of C₀, and C₁/C₀
+-- is the direct sum of the (g,h)-skew primitives modulo k(g−h) over ordered grouplike pairs. A
+-- non-cosemisimple pointed coalgebra has a nontrivial skew primitive. The grouplike coordinates
+-- separate C₀ and give weight vectors modulo C₀. Each weight is in the span of grouplikes and skew
+-- primitives. Left and right coordinates isolate each ordered pair, proving directness. The
+-- quotient uses the dual filtration from Exercise 1.13.3(i).
 #check linearIndep_groupLikeVal
 #check groupLikeEquivSubcoalgebraLine
+#check IsPointedCoalgebra.coradical_zero_eq_span
+#check skewPrimitive_mem_coradical_one
+#check IsPointedCoalgebra.coradical_one_le_span
+#check mem_span_skewPrimitive_of_weight
+#check TaftWilson.coradical_one_eq_span
+#check TaftWilson.directSumMap_injective
+#check TaftWilson.layerEquiv
+#check TaftWilson.directSumMap_layerEquiv
+#check TaftWilson.exists_nontrivial_skewPrimitive
 
--- Proposition 1.13.8 · p. 18. Statement only. A coalgebra homomorphism that is injective on the first
--- coradical stage C₁ is injective on the whole coalgebra.
+-- Proposition 1.13.8 · p. 18. A coalgebra homomorphism that is injective on the first coradical
+-- stage C₁ is injective on the whole coalgebra. Use the dual description C₁ = (J(C*)²)⊥ of
+-- Exercise 1.13.3(i). The algebra lemma lifts surjectivity modulo the radical square. Finite
+-- quotients of the dual detect individual vectors, so C may be infinite dimensional. The
+-- comparisons in Exercise 1.13.3(iv) are separate.
+#check mem_coalgebraCoradicalFiltration
+#check surjective_of_surjective_mod_square
+#check surjective_of_surjective_mod_jacobson_sq_algHom
+#check Coradical.surjective_on_quotient
+#check injective_of_injOn_coradical_one
 
 /-! ### §1.14. Bibliographical notes -/
 
