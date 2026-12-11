@@ -1,5 +1,6 @@
 module
 
+public import CatLib.CategoryTheory.Abelian.FiniteWattsMonoidal
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification
 public import CatLib.CategoryTheory.Monoidal.Duality.DualUniqueness
 public import CatLib.CategoryTheory.Monoidal.UnitUniqueness
@@ -190,11 +191,31 @@ example {C D E : Type*} [Category* C] [Category* D] [Category* E] [MonoidalCateg
 -- Example 2.5.2 · p. 32. Regrading along a homomorphism H → G adds together the components whose degrees
 -- have the same image. Multiplication of degrees makes this functor monoidal.
 
--- Example 2.5.3 · p. 32. Tensoring with a bimodule gives an endofunctor on modules. Relative tensor
--- product of bimodules corresponds to composition.
+-- Example 2.5.3 · p. 32. For finite-dimensional A, M acts on finite left modules by M ⊗[A] −.
+-- The balanced map is natural in both inputs. Unrestricted modules are a separate case.
+#check FiniteBimodule
+#check FiniteEilenbergWatts.tensorFunctor
+#check FiniteEilenbergWatts.tensorIncl_balance
+#check FiniteEilenbergWatts.tensorIncl_naturality
+#check FiniteEilenbergWatts.tensorIncl_map
+#check FiniteEilenbergWatts.tensorIncl_universal
 
--- Proposition 2.5.4 · p. 32. Statement only. For finite-dimensional A the resulting functor from finite
--- A-bimodules to right-exact k-linear endofunctors of finite A-modules is a monoidal equivalence.
+-- Proposition 2.5.4 · p. 32. Tensoring gives a monoidal equivalence from finite A-bimodules to
+-- right-exact k-linear endofunctors of finite A-modules, for any finite-dimensional k-algebra A.
+-- The inverse evaluates at A, with right multiplication inducing the second action (1.8.10).
+-- In EGNO's order M ⊗[A] N acts by applying N first, then M.
+#check FiniteEilenbergWatts.evaluation
+#check FiniteEilenbergWatts.evaluation_obj_action
+#check FiniteEilenbergWatts.existsUnique_extension
+#check FiniteEilenbergWatts.leftTensorRegularIso
+#check RightExactLinearFunctor.tensor_obj
+#check FiniteEilenbergWatts.tensorUnit_action
+#check FiniteEilenbergWatts.relativePair_balance
+#check FiniteEilenbergWatts.relativePair_action
+#check FiniteEilenbergWatts.relativePair_bimodule
+#check FiniteEilenbergWatts.relativePair_tensorHom
+#check FiniteEilenbergWatts.monoidalEquivalence
+#check FiniteEilenbergWatts.finite_eilenbergWatts
 
 -- Remark 2.5.5 · p. 32. Statement only. For unrestricted modules the analogous result uses right-exact
 -- functors commuting with filtered colimits.

@@ -7,7 +7,7 @@ This register follows the printed page numbers of Etingof, Gelaki, Nikshych and 
 | Chapter | Fully proved | Partially proved | Statement only | Conjecture | Question | Withdrawn | Total |
 |:--|--:|--:|--:|--:|--:|--:|--:|
 | [1 · Abelian categories](#chapter-1) | 16 | 4 | 0 | 0 | 0 | 0 | **20** |
-| [2 · Monoidal categories](#chapter-2) | 12 | 0 | 3 | 0 | 0 | 0 | **15** |
+| [2 · Monoidal categories](#chapter-2) | 13 | 0 | 2 | 0 | 0 | 0 | **15** |
 | [3 · ℤ₊-rings](#chapter-3) | 28 | 0 | 0 | 0 | 0 | 0 | **28** |
 | [4 · Tensor categories](#chapter-4) | 24 | 6 | 7 | 0 | 1 | 0 | **38** |
 | [5 · Representation categories of Hopf algebras](#chapter-5) | 4 | 2 | 19 | 2 | 0 | 0 | **27** |
@@ -15,7 +15,7 @@ This register follows the printed page numbers of Etingof, Gelaki, Nikshych and 
 | [7 · Module categories](#chapter-7) | 23 | 21 | 36 | 0 | 0 | 0 | **80** |
 | [8 · Braided categories](#chapter-8) | 37 | 15 | 31 | 0 | 0 | 1 | **84** |
 | [9 · Fusion categories](#chapter-9) | 17 | 18 | 51 | 1 | 1 | 0 | **88** |
-| **All chapters** | 175 | 69 | 156 | 3 | 2 | 1 | **406** |
+| **All chapters** | 176 | 69 | 155 | 3 | 2 | 1 | **406** |
 
 ## How to read the evidence
 
@@ -66,9 +66,13 @@ lake env lean Tests/EGNODominantEquivalence.lean
 lake env lean Tests/EGNOExactQuantumTrace.lean
 lake env lean Tests/EGNOExternalEnd.lean
 lake env lean Tests/EGNOFiltrations.lean
+lake env lean Tests/EGNOFiniteBimodule.lean
+lake env lean Tests/EGNOFiniteBimoduleLinear.lean
 lake env lean Tests/EGNOFiniteComodule.lean
 lake env lean Tests/EGNOFiniteEilenbergWatts.lean
 lake env lean Tests/EGNOFiniteTakeuchi.lean
+lake env lean Tests/EGNOFiniteWatts.lean
+lake env lean Tests/EGNOFiniteWattsEvaluation.lean
 lake env lean Tests/EGNOFourthDual.lean
 lake env lean Tests/EGNOFullSubquotients.lean
 lake env lean Tests/EGNOGeneralModular.lean
@@ -89,6 +93,7 @@ lake env lean Tests/EGNOReconstruction.lean
 lake env lean Tests/EGNORegularImage.lean
 lake env lean Tests/EGNORegularImageConsequences.lean
 lake env lean Tests/EGNORegularProjective.lean
+lake env lean Tests/EGNORightExactMonoidal.lean
 lake env lean Tests/EGNOSemisimpleRing.lean
 lake env lean Tests/EGNOSimpleDualPermutation.lean
 lake env lean Tests/EGNOSkewPrimitive.lean
@@ -104,7 +109,7 @@ lake env lean Tests/EGNOTraceLaws.lean
 lake env python scripts/audit_egno.py
 ```
 
-The [axiom ledger](Axioms.tsv) contains **1166 checks** across all nine readers, including checks of definitions and repeated uses. The [audit script](../../scripts/audit_egno.py) resolves each name in the original imports and namespace context, elaborates compound expressions and runs Lean’s `#print axioms`. It checks registry links, statuses and declaration lists against the readers and fails on errors, missing reports or additional axioms. The [adapter tests](../../Tests/EGNOAdapters.lean) and the additional clients listed above exercise the declarations directly. A clean dependency report does not establish that a type matches the book. That judgment is recorded below.
+The [axiom ledger](Axioms.tsv) contains **1184 checks** across all nine readers, including checks of definitions and repeated uses. The [audit script](../../scripts/audit_egno.py) resolves each name in the original imports and namespace context, elaborates compound expressions and runs Lean’s `#print axioms`. It checks registry links, statuses and declaration lists against the readers and fails on errors, missing reports or additional axioms. The [adapter tests](../../Tests/EGNOAdapters.lean) and the additional clients listed above exercise the declarations directly. A clean dependency report does not establish that a type matches the book. That judgment is recorded below.
 
 | Reported axiom set | Checks |
 |:--|--:|
@@ -112,7 +117,7 @@ The [axiom ledger](Axioms.tsv) contains **1166 checks** across all nine readers,
 | `propext` | 6 |
 | `Quot.sound` | 2 |
 | `Quot.sound, propext` | 49 |
-| `Classical.choice, Quot.sound, propext` | 1024 |
+| `Classical.choice, Quot.sound, propext` | 1042 |
 
 ## Chapter 1
 
@@ -147,21 +152,21 @@ The [axiom ledger](Axioms.tsv) contains **1166 checks** across all nine readers,
 
 | EGNO | Mathematical statement | Status | Checked declarations | Scope and remaining dependencies | Difficulty |
 |:--|:--|:--|:--|:--|:--|
-| [2.2.2](Reading/Chapter02.lean#L58)<br>Proposition, p. 23 | Removing one of two adjacent units gives the same morphism whichever one is removed, on either side of X. Each identity follows by cancelling the last unitor from its naturality square. | Fully proved | `leftUnitor_unit_tensor`<br>`rightUnitor_tensor_unit` | Complete under the stated hypotheses. | — |
-| [2.2.3](Reading/Chapter02.lean#L64)<br>Proposition, p. 23 | The triangle axiom compares the associator with left and right unitors. | Fully proved | `MonoidalCategory.triangle` | Complete under the stated hypotheses. | — |
-| [2.2.4](Reading/Chapter02.lean#L67)<br>Proposition, p. 24 | Both exterior unitor-associator diagrams commute. These formulas give the two orientations on tensor products. | Fully proved | `MonoidalCategory.leftUnitor_tensor_hom`<br>`MonoidalCategory.rightUnitor_tensor_hom` | Complete under the stated hypotheses. | — |
-| [2.2.5](Reading/Chapter02.lean#L72)<br>Corollary, p. 24 | The two unitors at the tensor unit coincide. | Fully proved | `MonoidalCategory.unitors_equal` | Complete under the stated hypotheses. | — |
-| [2.2.6](Reading/Chapter02.lean#L75)<br>Proposition, p. 25 | Two unit objects have a unique isomorphism that preserves their unit multiplications. Full faithfulness of left tensoring suffices. | Fully proved | `existsUnique_unitIso` | Complete under the stated hypotheses. | — |
-| [2.2.10](Reading/Chapter02.lean#L86)<br>Proposition, p. 26 | Endomorphisms of the tensor unit commute, and their tensor product identifies under the unitor with their composite. | Fully proved | `tensorUnit_comp_comm`<br>`tensorUnit_tensorHom` | Complete under the stated hypotheses. | — |
-| [2.4.3](Reading/Chapter02.lean#L157)<br>Proposition, p. 31 | The tensor comparison intertwines both unitors and the unit comparison. | Fully proved | `Functor.LaxMonoidal.left_unitality`<br>`Functor.LaxMonoidal.right_unitality` | Complete under the stated hypotheses. | — |
-| [2.5.4](Reading/Chapter02.lean#L196)<br>Proposition, p. 32 | For finite-dimensional A the resulting functor from finite A-bimodules to right-exact k-linear endofunctors of finite A-modules is a monoidal equivalence. | Statement only | — | Prove ordinary Eilenberg–Watts with bimodule maps and composition in the book’s tensor order. | High |
-| [2.6.1](Reading/Chapter02.lean#L207)<br>Proposition, p. 33 | For fixed f with compatible degree-three classes, the isomorphism classes of tensor structures form an H²-torsor. Two choices admit an isomorphism exactly when their ratio is a coboundary. The set of isomorphisms, when nonempty, is an H¹-torsor. Associators on fixed G and A up to the specified equivalence are classified by H³. | Statement only | — | Identify functor constraints, transformations and associators modulo coboundaries, with both torsor actions. | High |
-| [2.8.5](Reading/Chapter02.lean#L255)<br>Theorem, p. 36 | Words of objects under concatenation form a strict monoidal category. Evaluating a word gives a strong monoidal equivalence with C. | Fully proved | `Strictification.wordStrict`<br>`Strictification.strictMonoidalEquivalence`<br>`Strictification.strictMonoidalEquivalence_isMonoidal` | Complete under the stated hypotheses. | — |
-| [2.9.2](Reading/Chapter02.lean#L270)<br>Theorem, p. 40 | Coherence says that parallel composites of associators, unitors and inverses have the same value. In the free monoidal category each hom set is a subsingleton. | Fully proved | `FreeMonoidalCategory.subsingleton_hom` | Complete under the stated hypotheses. | — |
-| [2.10.5](Reading/Chapter02.lean#L292)<br>Proposition, p. 41 | On either side, any two duals have a unique isomorphism preserving evaluation and coevaluation. | Fully proved | `existsUnique_rightDualIso`<br>`existsUnique_leftDualIso` | Complete under the stated hypotheses. | — |
-| [2.10.8](Reading/Chapter02.lean#L297)<br>Proposition, p. 42 | Duality moves tensor factors across Hom, naturally in the two free variables. Both left and right tensoring adjunctions are available. | Fully proved | `tensorLeftHomEquiv`<br>`tensorRightHomEquiv`<br>`tensorLeftAdjunction`<br>`tensorRightAdjunction` | Complete under the stated hypotheses. | — |
-| [2.11.3](Reading/Chapter02.lean#L345)<br>Proposition, p. 44 | The dual of an invertible object is invertible, and its left and right duals are isomorphic. The tensor product of two invertibles has an inverse obtained by reversing the order of their inverses. | Fully proved | `IsTensorInvertible.dual`<br>`IsTensorInvertible.dualIso`<br>`IsTensorInvertible.tensor` | Complete under the stated hypotheses. | — |
-| [2.11.5](Reading/Chapter02.lean#L356)<br>Theorem, p. 44 | A categorical group determines (G,A,[ω]). Two triples classify equivalent categorical groups exactly when group isomorphisms f and φ identify the actions and satisfy φ∗[ω] = f∗[ω′], with pushforward on coefficients and pullback on the group. | Statement only | — | Skeletalize categorical groups and track the action and cohomology class under equivalence. | Very high |
+| [2.2.2](Reading/Chapter02.lean#L59)<br>Proposition, p. 23 | Removing one of two adjacent units gives the same morphism whichever one is removed, on either side of X. Each identity follows by cancelling the last unitor from its naturality square. | Fully proved | `leftUnitor_unit_tensor`<br>`rightUnitor_tensor_unit` | Complete under the stated hypotheses. | — |
+| [2.2.3](Reading/Chapter02.lean#L65)<br>Proposition, p. 23 | The triangle axiom compares the associator with left and right unitors. | Fully proved | `MonoidalCategory.triangle` | Complete under the stated hypotheses. | — |
+| [2.2.4](Reading/Chapter02.lean#L68)<br>Proposition, p. 24 | Both exterior unitor-associator diagrams commute. These formulas give the two orientations on tensor products. | Fully proved | `MonoidalCategory.leftUnitor_tensor_hom`<br>`MonoidalCategory.rightUnitor_tensor_hom` | Complete under the stated hypotheses. | — |
+| [2.2.5](Reading/Chapter02.lean#L73)<br>Corollary, p. 24 | The two unitors at the tensor unit coincide. | Fully proved | `MonoidalCategory.unitors_equal` | Complete under the stated hypotheses. | — |
+| [2.2.6](Reading/Chapter02.lean#L76)<br>Proposition, p. 25 | Two unit objects have a unique isomorphism that preserves their unit multiplications. Full faithfulness of left tensoring suffices. | Fully proved | `existsUnique_unitIso` | Complete under the stated hypotheses. | — |
+| [2.2.10](Reading/Chapter02.lean#L87)<br>Proposition, p. 26 | Endomorphisms of the tensor unit commute, and their tensor product identifies under the unitor with their composite. | Fully proved | `tensorUnit_comp_comm`<br>`tensorUnit_tensorHom` | Complete under the stated hypotheses. | — |
+| [2.4.3](Reading/Chapter02.lean#L158)<br>Proposition, p. 31 | The tensor comparison intertwines both unitors and the unit comparison. | Fully proved | `Functor.LaxMonoidal.left_unitality`<br>`Functor.LaxMonoidal.right_unitality` | Complete under the stated hypotheses. | — |
+| [2.5.4](Reading/Chapter02.lean#L203)<br>Proposition, p. 32 | For a finite-dimensional k-algebra A, tensoring gives a monoidal equivalence between finite A-bimodules and right-exact k-linear endofunctors of finite left A-modules. | Fully proved | `FiniteEilenbergWatts.evaluation`<br>`FiniteEilenbergWatts.evaluation_obj_action`<br>`FiniteEilenbergWatts.existsUnique_extension`<br>`FiniteEilenbergWatts.leftTensorRegularIso`<br>`RightExactLinearFunctor.tensor_obj`<br>`FiniteEilenbergWatts.tensorUnit_action`<br>`FiniteEilenbergWatts.relativePair_balance`<br>`FiniteEilenbergWatts.relativePair_action`<br>`FiniteEilenbergWatts.relativePair_bimodule`<br>`FiniteEilenbergWatts.relativePair_tensorHom`<br>`FiniteEilenbergWatts.monoidalEquivalence`<br>`FiniteEilenbergWatts.finite_eilenbergWatts` | EGNO’s inverse evaluates at A with right action from right multiplication. The proof uses 1.8.10 and representability of the bimodule Hom functor. The transported tensor satisfies the balanced universal property with the outer right action from N, and M ⊗[A] N acts by N first. No commutativity assumption on A. | — |
+| [2.6.1](Reading/Chapter02.lean#L228)<br>Proposition, p. 33 | For fixed f with compatible degree-three classes, the isomorphism classes of tensor structures form an H²-torsor. Two choices admit an isomorphism exactly when their ratio is a coboundary. The set of isomorphisms, when nonempty, is an H¹-torsor. Associators on fixed G and A up to the specified equivalence are classified by H³. | Statement only | — | Identify functor constraints, transformations and associators modulo coboundaries, with both torsor actions. | High |
+| [2.8.5](Reading/Chapter02.lean#L276)<br>Theorem, p. 36 | Words of objects under concatenation form a strict monoidal category. Evaluating a word gives a strong monoidal equivalence with C. | Fully proved | `Strictification.wordStrict`<br>`Strictification.strictMonoidalEquivalence`<br>`Strictification.strictMonoidalEquivalence_isMonoidal` | Complete under the stated hypotheses. | — |
+| [2.9.2](Reading/Chapter02.lean#L291)<br>Theorem, p. 40 | Coherence says that parallel composites of associators, unitors and inverses have the same value. In the free monoidal category each hom set is a subsingleton. | Fully proved | `FreeMonoidalCategory.subsingleton_hom` | Complete under the stated hypotheses. | — |
+| [2.10.5](Reading/Chapter02.lean#L313)<br>Proposition, p. 41 | On either side, any two duals have a unique isomorphism preserving evaluation and coevaluation. | Fully proved | `existsUnique_rightDualIso`<br>`existsUnique_leftDualIso` | Complete under the stated hypotheses. | — |
+| [2.10.8](Reading/Chapter02.lean#L318)<br>Proposition, p. 42 | Duality moves tensor factors across Hom, naturally in the two free variables. Both left and right tensoring adjunctions are available. | Fully proved | `tensorLeftHomEquiv`<br>`tensorRightHomEquiv`<br>`tensorLeftAdjunction`<br>`tensorRightAdjunction` | Complete under the stated hypotheses. | — |
+| [2.11.3](Reading/Chapter02.lean#L366)<br>Proposition, p. 44 | The dual of an invertible object is invertible, and its left and right duals are isomorphic. The tensor product of two invertibles has an inverse obtained by reversing the order of their inverses. | Fully proved | `IsTensorInvertible.dual`<br>`IsTensorInvertible.dualIso`<br>`IsTensorInvertible.tensor` | Complete under the stated hypotheses. | — |
+| [2.11.5](Reading/Chapter02.lean#L377)<br>Theorem, p. 44 | A categorical group determines (G,A,[ω]). Two triples classify equivalent categorical groups exactly when group isomorphisms f and φ identify the actions and satisfy φ∗[ω] = f∗[ω′], with pushforward on coefficients and pullback on the group. | Statement only | — | Skeletalize categorical groups and track the action and cohomology class under equivalence. | Very high |
 
 ## Chapter 3
 

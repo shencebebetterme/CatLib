@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.DeligneProduct
 public import CatLib.CategoryTheory.Abelian.Filtrations
 public import CatLib.CategoryTheory.Abelian.Coradical
 public import CatLib.CategoryTheory.Abelian.TensorAdjunction
+public import CatLib.CategoryTheory.Abelian.FiniteWattsMonoidal
 public import CatLib.CategoryTheory.Abelian.ExternalEnd
 public import CatLib.CategoryTheory.Abelian.SubquotientImageFiniteness
 public import CatLib.CategoryTheory.Abelian.KrullSchmidt
