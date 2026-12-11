@@ -4,6 +4,33 @@ public import CatLib.Symmetry
 
 /-! # Faithful gradings, fusion extensions and cohomological obstructions -/
 
+/-! ## Invertible bimodule categories and transport of centers -/
+
+-- An inverse under relative tensor product identifies the right action
+-- with the dual category and gives a braided equivalence of centers.
+#check CatLib.InverseBimoduleCategories.globalFPDim_eq
+#check CatLib.FiniteSemisimpleBimoduleCategory.HasInverse.moritaDual
+#check CatLib.FiniteSemisimpleBimoduleCategory.HasInverse.morita
+#check CatLib.FiniteSemisimpleBimoduleCategory.HasInverse.centerEquivalence
+-- The functor F is characterized by coherent comparisons Z • m ≅ m • F(Z).
+#check CatLib.FiniteSemisimpleBimoduleCategory.HasInverse.translationIso
+#check CatLib.FiniteSemisimpleBimoduleCategory.HasInverse.isomorphic_iff_translation
+#check CatLib.InvertibleBimoduleClass.centerTransport
+#check CatLib.InvertibleBimoduleClass.centerAction
+#check CatLib.InvertibleBimoduleClass.centerAction_regular
+-- The invertible objects of Z(C) act as bimodule autoequivalences of M.
+#check CatLib.FiniteSemisimpleBimoduleCategory.HasInverse.bimoduleEndEquivalence
+#check CatLib.FiniteSemisimpleBimoduleCategory.HasInverse.bimoduleAutomorphismEquiv
+#check CatLib.FiniteSemisimpleBimoduleCategory.HasInverse.exists_invertible_translation
+
+-- Relative products compose center transport. A multiplicative family
+-- supplies an actual group homomorphism into braided equivalence classes.
+#check CatLib.BimoduleTensorProduct.centerEquivalence_isomorphic
+#check CatLib.InvertibleBimoduleClass.IsProduct.centerAction_eq
+#check CatLib.InvertibleBimoduleClass.IsMultiplicative
+#check CatLib.InvertibleBimoduleClass.IsMultiplicative.centerHom
+#check CatLib.InvertibleBimoduleClass.IsMultiplicative.centerHom_eq_iff
+
 /-! ## Extension cohomology -/
 
 -- Vanishing in Mathlib's `H³(G,A)` and `H⁴(G,kˣ)` is expressed by explicit gauges.
@@ -35,6 +62,15 @@ public import CatLib.Symmetry
 #check CatLib.FusionCenter.liftClassification_of_vanishing
 #check CatLib.FusionCenter.liftTorsor
 #check CatLib.FusionCenter.liftTorsor_vadd_mk
+
+-- For bimodule classes, O₃ vanishes exactly when a coherent center
+-- action implements each translation. The lift classes form an H²-torsor.
+#check CatLib.InvertibleBimoduleClass.IsMultiplicative.obstruction₃
+#check CatLib.InvertibleBimoduleClass.IsMultiplicative.obstruction₃_eq_zero_iff
+#check CatLib.InvertibleBimoduleClass.IsMultiplicative.liftTorsor
+#check CatLib.PicardMultiplication.classOf_multiplicative
+#check CatLib.PicardMultiplication.obstruction₃_eq_zero_iff
+#check CatLib.FusionGrading.componentCenterAction
 
 -- On a system of lifted module associators the pentagon gives a scalar
 -- 4-cocycle. A rescaling solves the pentagon iff the class vanishes.

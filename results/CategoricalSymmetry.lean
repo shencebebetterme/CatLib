@@ -24,6 +24,14 @@ public import CatLib.Symmetry
 -- `FPdim(Cᴳ) = |G| * FPdim(C)`.
 #check CatLib.EquivariantObject.globalFPDim
 
+-- Equivariant functors and transformations descend. Tensor and composition
+-- comparisons make this compatible with equivalences of actions.
+#check CatLib.EquivariantObject.mapFunctor
+#check CatLib.EquivariantObject.mapTransformation
+#check CatLib.EquivariantObject.mapFunctorMonoidal
+#check CatLib.EquivariantObject.mapCompIso
+#check CatLib.EquivariantObject.mapEquivalence
+
 /-! ## Tannakian reconstruction and the function algebra -/
 
 -- Reconstruction produces `G ≃ Aut⊗(F)` and a braided equivalence intertwining `F`
@@ -36,10 +44,47 @@ public import CatLib.Symmetry
 #check CatLib.Tannaka.IsSuperFiberFunctor.reconstruct
 #check CatLib.isSuperTannakian_iff_exists_fdRep
 
+-- The canonical symmetric dimension is an integer. Over ℂ it is ±FPdim,
+-- and the ratio of spherical pivots supplies the required change of symmetry.
+#check CatLib.FusionCenter.trace_symmetrizer
+#check CatLib.FusionCenter.trace_antisymmetrizer
+#check CatLib.FusionCenter.symmetricDimension_int
+#check CatLib.integral_of_symmetric
+#check CatLib.norm_symmetricDimension_rep
+#check CatLib.PivotalStructure.parity
+#check CatLib.IsPositiveSymmetric
+#check CatLib.exists_positive_symmetry
+#check CatLib.Parity.isSuperTannakian_of_koszul
+
+-- Positive symmetry passes to local modules. A nontrivial connected
+-- étale algebra strictly lowers the global dimension in the induction.
+#check CatLib.IsPositiveSymmetric.antisymmetrizer_eq_zero
+#check CatLib.IsPositiveSymmetric.symmetrizer_ne_zero
+#check CatLib.IsPositiveSymmetric.separable_of_pairing
+#check CatLib.IsPositiveSymmetric.localModules
+#check CatLib.LocalModules.height_lt_of_symmetric
+#check CatLib.IsPositiveSymmetric.exists_detecting_character
+#check CatLib.OperatorSystem.Character.paired_bound
+#check CatLib.OperatorSystem.Character.exists_universal
+#check CatLib.IsPositiveSymmetric.exists_connected_etale
+
+-- Deligne's theorem over ℂ requires no choice of fiber functor.
+#check CatLib.isTannakian_iff_positive
+#check CatLib.isSuperTannakian_of_symmetric
+#check CatLib.exists_super_rep_equivalence
+
 #check CatLib.FiniteGroupRepresentations.functionAlgebra
 #check CatLib.FiniteGroupRepresentations.functionAlgebra_galois
 
 /-! ## De-equivariantization -/
+
+-- The canonical embedding V ↦ V ⊙ 𝟙 lands in Z(Cᴳ). Its image of the
+-- function algebra is Ind(𝟙), compatibly with right translations.
+#check CatLib.EquivariantObject.RegularRep.functor
+#check CatLib.EquivariantObject.RegularRep.frame
+#check CatLib.EquivariantObject.RepFrame.underlyingFullyFaithful
+#check CatLib.EquivariantObject.RepFrame.regularAlgebraIso
+#check CatLib.EquivariantObject.RepFrame.regularIso_translate
 
 -- The central commutative algebra `Ind(𝟙)` has pointwise multiplication.
 -- Its right modules recover `C` as a module category over `Cᴳ`.
@@ -49,6 +94,12 @@ public import CatLib.Symmetry
 #check CatLib.CentralMonObj.monoidal
 #check CatLib.CentralMonObj.freeMonoidal
 #check CatLib.EquivariantObject.recoveryMonoidal
+#check CatLib.EquivariantObject.regularModules_globalFPDim_div
+
+-- Recovery for the image of k^G carries the original coherent tensor action.
+#check CatLib.EquivariantObject.RepFrame.equivariantRecovery
+#check CatLib.EquivariantObject.RepFrame.recoveryMonoidal
+#check CatLib.EquivariantObject.RepFrame.recovery_lineator_monoidal
 
 -- Right translations act on modules over the image of `k^G`.
 -- Galois descent gives the comparison `C ≌ (C_G)ᴳ`.
@@ -56,6 +107,19 @@ public import CatLib.Symmetry
 #check CatLib.GaloisAlgebra.descent
 #check CatLib.Deequivariantization.centralRecovery
 #check CatLib.Deequivariantization.centralRecoveryMonoidal
+-- The comparison in the center identifies the given embedding with
+-- V ↦ V ⊙ 𝟙. Equivalences over Rep(G) induce equivariant equivalences.
+#check CatLib.Deequivariantization.centralRecoveryIso
+#check CatLib.Deequivariantization.centralRecoveryIso_monoidal
+#check CatLib.Deequivariantization.centralRecoverySquare
+#check CatLib.CentralSquare.deequivariantizeEquivalence
+#check CatLib.CentralSquare.deequivariantize_lineator_monoidal
+#check CatLib.CentralMonObj.BaseChange.freeComparison
+#check CatLib.CentralSquare.recoveryIso
+#check CatLib.CentralSquare.recoveryIso_monoidal
+#check CatLib.EquivariantObject.RegularRep.centralSquare
+#check CatLib.EquivariantObject.RegularRep.comparison_transformation
+#check CatLib.EquivariantObject.RegularRep.comparison_comp
 
 /-! ## Crossed braidings -/
 

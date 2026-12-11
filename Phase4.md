@@ -230,7 +230,7 @@ linear, strong monoidal and braided.
     regular categories by the universal balanced product. Two representatives
     have the same class exactly when there is a bimodule equivalence between
     them. The regular bimodule gives a distinguished class for `D = C`.
-    Multiplication by `⊠_C` on these classes and its group laws remain open.
+    [Relative products of classes](CatLib/FusionCategory/Morita/CenterMultiplication.lean) act multiplicatively on the center. Existence of arbitrary such products and the group laws on all classes remain open.
     [Bimodule classes](CatLib/FusionCategory/Morita/InvertibleClasses.lean),
     [bimodule functors and transformations](CatLib/TensorCategory/Module/BimoduleFunctors.lean).
 11. **Brauer–Picard isomorphism.** The central action induces
@@ -238,7 +238,7 @@ linear, strong monoidal and braided.
     monoidal natural isomorphism. CatLib constructs the target group for
     every linear braided monoidal category. Its inverse uses the adjoint
     monoidal quasi-inverse; equality detects precisely monoidal natural
-    isomorphism. The central action and its bijectivity remain open.
+    isomorphism. [Center transport](CatLib/FusionCategory/Morita/CentralAction.lean) is defined on all invertible bimodule classes. The [translation comparison](CatLib/FusionCategory/Morita/CenterTranslation.lean) characterizes the resulting equivalence by `Z • m ≅ m • F(Z)`. Its bijectivity on classes remains open.
     [Braided autoequivalence group](CatLib/TensorCategory/BraidedAutoequivalence.lean).
 
 [Selected declarations](results/CategoricalMoritaTheory.lean) · [Standalone client](Tests/CategoricalMorita.lean).
