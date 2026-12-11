@@ -126,21 +126,67 @@ local instance (L N P : RightModules A) :
   simp only [RightModules.forget_tensorator]
   exact quotient_crossing A M N
 
-variable [LeftRigidCategory (RightModules A)]
+/-- Balancing is reflected by the half-braiding. Cancel the crossing of the
+algebra with `N` in the module equation, then use locality of `M`. -/
+theorem centralInverseBalanced :
+    N.a ▷ M.obj.A.1 ≫ (M.obj.A.2.β N.A).inv ≫ tensorQuotient (underlying A M.obj) N =
+      (α_ N.A A M.obj.A.1).hom ≫ N.A ◁ (underlying A M.obj).action.braidedLeftAction ≫
+        (M.obj.A.2.β N.A).inv ≫ tensorQuotient (underlying A M.obj) N := by
+  let U := underlying A M.obj
+  let b := M.obj.A.2
+  let q := tensorQuotient U N
+  let g := (b.β N.A).inv ≫ q
+  have eq : (b.β N.A).hom ≫ g = q := Iso.hom_inv_id_assoc _ _
+  have h : M.obj.a.f ▷ N.A ≫ (b.β N.A).hom ≫ g =
+      (α_ M.obj.A.1 A N.A).hom ≫ M.obj.A.1 ◁ N.action.braidedLeftAction ≫ q := by
+    rw [eq]
+    exact tensorQuotient_balanced U N
+  rw [reassoc_of% M.obj.a.comm N.A] at h
+  change ((M.obj.A ⊗ (centralAlgebra A).X).2.β N.A).hom ≫ _ = _ at h
+  rw [Center.tensor_β] at h
+  have slide : (α_ M.obj.A.1 N.A A).inv ≫ (b.β N.A).hom ▷ A ≫
+      (α_ N.A M.obj.A.1 A).hom ≫ N.A ◁ M.obj.a.f ≫ g = M.obj.A.1 ◁ N.a ≫ q := by
+    apply (cancel_epi (M.obj.A.1 ◁ (β_ A N.A).hom)).mp
+    apply (cancel_epi (α_ M.obj.A.1 A N.A).hom).mp
+    simpa only [centralAlgebra, Functor.mapMon, Center.ofBraided, Center.ofBraidedObj,
+      Center.tensor_fst, Category.assoc, Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom,
+      whiskerRightIso_hom, RightModuleObject.braidedLeftAction, action, whiskerLeft_comp] using h
+  change _ ≫ g = _ ≫ _ ≫ g
+  apply (cancel_epi (b.β (N.A ⊗ A)).hom).mp
+  rw [← b.naturality_assoc, eq, b.monoidal]
+  simp only [Category.assoc, Iso.inv_hom_id_assoc]
+  change _ = _ ≫ _ ≫ _ ≫ N.A ◁ (b.β A).hom ≫ N.A ◁ ((β_ A M.obj.A.1).hom ≫ M.obj.a.f) ≫ g
+  rw [← whiskerLeft_comp_assoc, action_local]
+  exact slide.symm
+
+/-- Both directions descend to the balanced quotient. In particular the
+module category itself need not be rigid. -/
+instance crossing_isIso : IsIso (crossing A M N) := by
+  let U := underlying A M.obj
+  let g := tensorDesc N U _ (centralInverseBalanced A M N)
+  have p : tensorQuotient N U ≫ g = (M.obj.A.2.β N.A).inv ≫ tensorQuotient U N :=
+    tensorQuotient_desc ..
+  have iso : IsIso (crossing A M N).f := ⟨g, by
+    apply (cancel_epi (tensorQuotient U N)).mp
+    rw [quotient_crossing_assoc, p, Iso.hom_inv_id_assoc, Category.comp_id], by
+    apply (cancel_epi (tensorQuotient N U)).mp
+    rw [← Category.assoc, p, Category.assoc, quotient_crossing,
+      Iso.inv_hom_id_assoc, Category.comp_id]⟩
+  let : IsIso ((rightModuleMonad A).forget.map (crossing A M N)) := iso
+  exact isIso_of_reflects_iso (crossing A M N) (rightModuleMonad A).forget
 
 /-- A local central module induces a half-braiding on `UM` with every right `A`-module. -/
-def halfBraiding : HalfBraiding (underlying A M.obj) := by
-  apply FusionCenter.halfBraidingOfLax (fun T => crossing A M T)
-  · exact descendedHalfBraiding_natural (rightModuleMonad A).forget (underlying A M.obj)
-      M.obj.A.2 (fun T => crossing A M T) (fun T => tensorator_crossing A M T)
-  · exact crossing_unit A M
-  · intro N P
+def halfBraiding : HalfBraiding (underlying A M.obj) where
+  β T := asIso (crossing A M T)
+  naturality := descendedHalfBraiding_natural (rightModuleMonad A).forget (underlying A M.obj)
+    M.obj.A.2 (fun T => crossing A M T) (fun T => tensorator_crossing A M T)
+  monoidal N P := by
     have h := descendedHalfBraiding_hexagon (rightModuleMonad A).forget (underlying A M.obj)
       M.obj.A.2 (fun T => crossing A M T)
       (fun T => tensorator_crossing A M T) N P
     rw [Iso.eq_inv_comp]
     apply (cancel_mono (α_ N P _).hom).mp
-    simpa only [Category.assoc, Iso.inv_hom_id, Category.comp_id] using h
+    simpa only [asIso_hom, Category.assoc, Iso.inv_hom_id, Category.comp_id] using h
 
 /-- The central descent functor `Z(C)⁰_{A⁺} ⥤ Z(C_A)` sends `(M,b,ρ) ↦ ((M,ρ),b̄)`. -/
 def toCenter : LocalModules (centralAlgebra A).X ⥤ Center (RightModules A) where

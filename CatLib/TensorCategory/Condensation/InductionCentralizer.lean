@@ -17,7 +17,7 @@ set_option backward.isDefEq.respectTransparency false
 variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
   (A : C) [MonObj A] [IsCommMonObj A] [HasCoequalizers C]
   [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorLeft X)]
-  [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorRight X)] [LeftRigidCategory (RightModules A)]
+  [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorRight X)]
   (X : C) (N : RightModules A)
 
 /-- Inserting the algebra unit identifies `X ⊗ UN ≅ U(Ind(X) ⊗_A N)`. -/
@@ -59,7 +59,7 @@ theorem inductionTensorIso_hom :
   exact e.comm_assoc N.A _
 
 /-- An induced object and a local module in `Z(C_A)` have trivial double braiding. -/
-theorem induction_centralizes_local (M : LocalModules A) :
+theorem induction_centralizes_local [LeftRigidCategory (RightModules A)] (M : LocalModules A) :
     Centralizes ((induction A).obj X) ((LocalModules.centerEmbedding A).obj M) := by
   apply Center.ext
   apply Monad.Algebra.Hom.ext
@@ -147,7 +147,7 @@ theorem local_of_centralizes : IsLocalModule A W.1 := by
 
 /-- The essential image of `C_A⁰ → Z(C_A)` is the Müger centralizer of free
 induction. The witness is the original module of `W` with its induced locality proof. -/
-theorem local_essImage_iff :
+theorem local_essImage_iff [LeftRigidCategory (RightModules A)] (W : Center (RightModules A)) :
     (LocalModules.centerEmbedding A).essImage W ↔ ∀ Y, Centralizes ((induction A).obj Y) W := by
   constructor
   · rintro ⟨M, ⟨e⟩⟩ Y

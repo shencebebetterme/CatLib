@@ -35,7 +35,7 @@ def freeLocalLift : C ⥤ LocalModules (centralAlgebra A).X :=
 
 variable [HasCoequalizers C]
   [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorLeft X)]
-  [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorRight X)] [LeftRigidCategory (RightModules A)]
+  [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorRight X)]
 
 /-- Free induction into `Z(C_A)` with `X ↦ X⁻ ⊗ A⁺` and underlying carrier `X ⊗ A`. -/
 def induction : C ⥤ Center (RightModules A) := freeLocalLift A ⋙ toCenter A

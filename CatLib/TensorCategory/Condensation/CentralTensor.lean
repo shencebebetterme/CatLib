@@ -50,8 +50,6 @@ def underlyingTensorIso (M N : RightModules (centralAlgebra A).X) :
   ι_comp_coequalizerComparison (M.a ▷ N.A)
     ((α_ M.A (centralAlgebra A).X N.A).hom ≫ M.A ◁ N.action.braidedLeftAction) (Center.forget C)
 
-variable [LeftRigidCategory (RightModules A)]
-
 local instance (L N : RightModules A) : Epi (μ (rightModuleMonad A).forget L N) := by
   rw [forget_tensorator]; infer_instance
 local instance (L N P : RightModules A) :
@@ -98,7 +96,7 @@ local notation "V" => LocalModules.forget (Mon.X (centralAlgebra A)) ⋙ Center.
 
 omit [HasCoequalizers (Center C)] [∀ X : Center C, PreservesColimitsOfSize.{0,0} (tensorLeft X)]
   [∀ X : Center C, PreservesColimitsOfSize.{0,0} (tensorRight X)]
-  [PreservesColimitsOfShape WalkingParallelPair (Center.forget C)] [LeftRigidCategory (RightModules A)] in
+  [PreservesColimitsOfShape WalkingParallelPair (Center.forget C)] in
 /-- Forgetting from `Z(C_A)` to `C` has tensorator `q_{M,N}`. -/
 theorem centerForget_tensorator (M N : Center (RightModules A)) :
     μ (U) M N = tensorQuotient M.1 N.1 := by
