@@ -3,12 +3,13 @@ module
 public import CatLib.FusionCategory.Pointed.GradedPresentation
 public import CatLib.Models.GradedVec.Twist.Reconstruction
 
-/-! # Reconstruction of pointed fusion categories
+/-! # Reconstruction from group-labelled simple objects
 
-Every pointed fusion category over an algebraically closed field is linearly
-tensor equivalent to Vec_G^ω. The group consists of the invertible classes and
-the associator on homogeneous lines determines ω. See Etingof–Gelaki–Nikshych–
-Ostrik, *Tensor Categories*, §4.10.
+The associator on homogeneous lines determines the twist on graded spaces.
+For a split semisimple category with the multiplication rules of a group, the
+resulting equivalence preserves the prescribed labels even for an infinite group.
+Pointed fusion categories over an algebraically closed field are a special case.
+See Etingof–Gelaki–Nikshych–Ostrik, *Tensor Categories*, §4.10.
 -/
 
 @[expose] public section
@@ -18,13 +19,18 @@ open CategoryTheory CategoryTheory.MonoidalCategory
 universe u v
 variable (k : Type u) [Field k] {C : Type v} [Category.{u} C]
 
-/-- A graded multiplicity presentation promotes to a tensor equivalence Vec_G^ω ≌ C,
-with ω obtained by comparing associators on triples of homogeneous lines. -/
-theorem reconstructOn [Abelian C] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+section
+variable [Abelian C] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+
+/-- Comparing associators on triples of homogeneous lines produces a twist
+for which the given inverse functor is strong monoidal. Its action on objects
+and morphisms remains unchanged. -/
+theorem reconstructOnInverse
     {G : Type u} [Group G] (e : C ≌ GradedVec k G) [e.functor.Linear k]
     (u₀ : 𝟙_ (GradedVec k G) ≅ e.functor.obj (𝟙_ C))
     (v₂ : curriedTensorPre e.functor ≅ curriedTensorPost e.functor) :
-    ∃ (ω : G → G → G → kˣ) (hω : IsAssociatorCocycle ω) (E : TwistedGradedVec ω hω ≌ C),
+    ∃ (ω : G → G → G → kˣ) (hω : IsAssociatorCocycle ω),
+      let E : TwistedGradedVec ω hω ≌ C := e.symm
       E.functor.Linear k ∧ Nonempty E.functor.Monoidal := by
   let F := e.inverse
   let : F.Additive := Functor.additive_of_preserves_binary_products F
@@ -39,8 +45,34 @@ theorem reconstructOn [Abelian C] [Linear k C] [MonoidalCategory C] [MonoidalPre
   let μ := Semisimple.tensorComparison k F split (GradedVec.semisimple k) (fun i j => pair i.rep j.rep)
   let ω := GradedVec.associatorScalar F μ
   let hω := GradedVec.associatorScalar_isCocycle F ε μ
-  let E : TwistedGradedVec ω hω ≌ C := e.symm
-  exact ⟨ω, hω, E, inferInstanceAs (F.Linear k), ⟨(GradedVec.reconstructedCoreMonoidal F ε μ).toMonoidal⟩⟩
+  exact ⟨ω, hω, inferInstanceAs (F.Linear k), ⟨(GradedVec.reconstructedCoreMonoidal F ε μ).toMonoidal⟩⟩
+
+/-- A graded multiplicity presentation promotes to a tensor equivalence Vec_G^ω ≌ C. -/
+theorem reconstructOn
+    {G : Type u} [Group G] (e : C ≌ GradedVec k G) [e.functor.Linear k]
+    (u₀ : 𝟙_ (GradedVec k G) ≅ e.functor.obj (𝟙_ C))
+    (v₂ : curriedTensorPre e.functor ≅ curriedTensorPost e.functor) :
+    ∃ (ω : G → G → G → kˣ) (hω : IsAssociatorCocycle ω) (E : TwistedGradedVec ω hω ≌ C),
+      E.functor.Linear k ∧ Nonempty E.functor.Monoidal := by
+  obtain ⟨ω, hω, h⟩ := reconstructOnInverse k e u₀ v₂
+  exact ⟨ω, hω, e.symm, h⟩
+
+/-- EGNO 4.10.3, reconstruction with the basis of the group ring fixed.
+The equivalence carries each homogeneous line to its prescribed representative.
+No finiteness of the group or algebraic closure of the field is required. -/
+theorem reconstructWithLabels {G : Type u} [Group G]
+    (split : IsSplit k C) (ss : ∀ X : C, IsFiniteSemisimple X) (label : G ≃ SimpleClass C)
+    (unit : Nonempty ((label 1).rep ≅ 𝟙_ C))
+    (pair : ∀ g h : G, Nonempty ((label (g * h)).rep ≅ (label g).rep ⊗ (label h).rep)) :
+    ∃ (ω : G → G → G → kˣ) (hω : IsAssociatorCocycle ω) (E : TwistedGradedVec ω hω ≌ C),
+      E.functor.Linear k ∧ Nonempty E.functor.Monoidal ∧
+      ∀ g : G, Nonempty (E.functor.obj (GradedVec.line k g) ≅ (label g).rep) := by
+  obtain ⟨e, lin, ⟨u₀⟩, ⟨v₂⟩, lines⟩ := gradedPresentationWithLabels k split ss label unit pair
+  obtain ⟨ω, hω, hlin, mon⟩ := reconstructOnInverse k e u₀ v₂
+  exact ⟨ω, hω, e.symm, hlin, mon, fun g =>
+    ⟨e.inverse.mapIso (lines g).some.symm ≪≫ (e.unitIso.app _).symm⟩⟩
+
+end
 
 /-- Every pointed fusion category over an algebraically closed field admits a
 k-linear tensor equivalence Vec_G^ω ≌ C for a finite group G and a 3-cocycle ω. -/

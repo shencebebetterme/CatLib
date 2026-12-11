@@ -3,6 +3,7 @@ module
 public import CatLib.FusionCategory.Deformation.AssociatorBasedRing
 public import CatLib.FusionCategory.Deformation.RecouplingRigidity
 public import CatLib.TensorCategory.Classification
+public import CatLib.TensorCategory.CategorificationClasses
 
 /-! # Finiteness of families of infinitesimally rigid categorifications
 
@@ -56,12 +57,6 @@ variable {R : Type*} [Ring R] {B : BasedRingData I R} [IsAlgClosed k]
     [FusionCategory k C] [FusionCategory k D] (P : Categorification B k C)
     (Q : Categorification B k D)
 
-/-- A linear monoidal equivalence preserving the specified identification
-of the fusion ring, i.e. `F(Pᵢ) ≅ Qᵢ` for every basis element `i`. -/
-def BasedEquivalent : Prop :=
-  ∃ E : C ≌ D, E.functor.Linear k ∧ Nonempty E.functor.Monoidal ∧
-    ∀ i : I, Nonempty (E.functor.obj (P.indices i).rep ≅ (Q.indices i).rep)
-
 /-- A single gauge orbit gives a single based tensor equivalence class.
 This uses the original categorifications, including their chosen labels. -/
 theorem basedEquivalent_of_mem_orbit
@@ -96,31 +91,6 @@ theorem finite_family_of_infinitesimallyRigid {J : Type*}
     refine ⟨T,fun i => ?_⟩
     obtain ⟨j,hj,ho⟩ := cover i
     exact ⟨j,hj,(F j).basedEquivalent_of_mem_orbit (F i) ho⟩
-
-
-
-variable {P Q}
-
-omit [Fintype I] [DecidableEq I] [IsAlgClosed k] in
-theorem BasedEquivalent.refl (P : Categorification B k C) : P.BasedEquivalent P :=
-  ⟨CategoryTheory.Equivalence.refl,inferInstanceAs ((𝟭 C).Linear k),
-    ⟨inferInstanceAs (𝟭 C).Monoidal⟩,fun _ => ⟨Iso.refl _⟩⟩
-
-omit [Fintype I] [DecidableEq I] [IsAlgClosed k] in
-theorem BasedEquivalent.symm (h : P.BasedEquivalent Q) : Q.BasedEquivalent P := by
-  obtain ⟨E,lin,⟨mon⟩,labels⟩ := h
-  let := E.inverseMonoidal
-  exact ⟨E.symm,inferInstanceAs (E.inverse.Linear k),⟨inferInstance⟩,fun i =>
-    ⟨E.inverse.mapIso (labels i).some.symm ≪≫ (E.unitIso.app _).symm⟩⟩
-
-omit [Fintype I] [DecidableEq I] [IsAlgClosed k] in
-theorem BasedEquivalent.trans {Z : Type*} [Category.{0} Z] [FusionCategory k Z]
-    {W : Categorification B k Z} (h : P.BasedEquivalent Q) (g : Q.BasedEquivalent W) :
-    P.BasedEquivalent W := by
-  obtain ⟨E,lin,⟨mon⟩,e⟩ := h
-  obtain ⟨F,lin',⟨mon'⟩,f⟩ := g
-  exact ⟨E.trans F,inferInstanceAs ((E.functor ⋙ F.functor).Linear k),⟨inferInstance⟩,
-    fun i => ⟨F.functor.mapIso (e i).some ≪≫ (f i).some⟩⟩
 
 /-- All categorifications of `B` with objects in the chosen universe and
 small morphism spaces. The second component records the basis labelling. -/

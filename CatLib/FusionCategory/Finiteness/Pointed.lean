@@ -22,6 +22,7 @@ universe u v
 variable (k G : Type u) [Field k] [IsAlgClosed k] [Group G] [Finite G]
 local notation "H" => groupCohomology (trivialAssociatorCoefficients G kˣ) 3
 
+omit [Finite G] in
 /-- A realization of the pointed rules with group `G` is linearly tensor
 equivalent to `Vec_G^ξ` for a cohomology class on that same group. -/
 theorem PointedFusionCategory.exists_ofClass {C : Type v} [Category.{u} C]

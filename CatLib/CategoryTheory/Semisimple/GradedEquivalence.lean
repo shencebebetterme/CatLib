@@ -2,28 +2,81 @@ module
 
 public import CatLib.Models.GradedVec.Finiteness
 public import CatLib.CategoryTheory.Abelian.SimpleEquivalence
+import CatLib.CategoryTheory.Abelian.ProjectiveDecomposition
+import CatLib.CategoryTheory.Abelian.SubquotientImageFiniteness
+import CatLib.CategoryTheory.Semisimple.Multiplicity
 
 /-! # Multiplicity spaces in a split semisimple category
 
-Choosing representatives of the simple classes identifies a finite split semisimple
-linear category with vector spaces graded by those classes. This equivalence uses
-postcomposition on the spaces of maps out of a representative.
+Choosing representatives of the simple classes identifies a split semisimple
+linear category with finite-dimensional vector spaces graded by those classes.
+The set of labels may be infinite, as in EGNO 4.10.3. Each object has finite
+support because its simple subobjects occur among its composition factors.
 -/
 
 @[expose] public section
 noncomputable section
 open CategoryTheory CategoryTheory.Limits
 namespace CatLib
+attribute [local instance] Abelian.hasFiniteBiproducts
+
+section LocalFiniteness
+
+variable (k : Type*) [Field k] {C : Type*} [Category* C] [Abelian C] [Linear k C]
+
+/-- By Schur's lemma, Hom between split simples has dimension zero or one. -/
+private theorem hom_finite_of_split_simples (split : IsSplit k C)
+    (X Y : C) [Simple X] [Simple Y] : Module.Finite k (X ⟶ Y) := by
+  by_cases h : Nontrivial (X ⟶ Y)
+  · obtain ⟨f, hf⟩ := exists_ne (0 : X ⟶ Y)
+    have := isIso_of_hom_simple hf
+    let e := (AlgEquiv.ofBijective (Algebra.ofId k (End X)) (split X)).toLinearEquiv
+    exact Module.Finite.equiv (e ≪≫ₗ End.linearEquiv ≪≫ₗ Linear.homCongr k (Iso.refl X) (asIso f))
+  · have := not_nontrivial_iff_subsingleton.mp h
+    infer_instance
+
+/-- Finite direct sums of split simples have finite-dimensional Hom spaces
+and finite length, with no bound on the number of simple classes. -/
+theorem LocallyFinite.of_split_semisimple (split : IsSplit k C)
+    (ss : ∀ X : C, IsFiniteSemisimple X) : LocallyFinite k C where
+  finite_length X := (ss X).hasFiniteLength
+  hom_finite X Y := by
+    obtain ⟨n, V, hV, ⟨e⟩⟩ := ss X
+    obtain ⟨m, W, hW, ⟨d⟩⟩ := ss Y
+    have (i : Fin n) (j : Fin m) : Module.Finite k (V i ⟶ W j) :=
+      hom_finite_of_split_simples k split _ _
+    have (i : Fin n) : Module.Finite k (V i ⟶ ⨁ W) :=
+      Module.Finite.equiv (homBiproductLinearEquiv k (V i) W).symm
+    exact Module.Finite.equiv ((Linear.homCongr k e d ≪≫ₗ
+      biproductHomLinearEquiv k V (⨁ W)).symm)
+
+end LocalFiniteness
+
 namespace SimpleClass
 universe u
-variable {k I : Type u} [Field k] [Finite I] {C : Type*} [Category.{u} C]
+variable {k I : Type u} [Field k] {C : Type*} [Category.{u} C]
   [Abelian C] [Linear k C] [LocallyFinite k C] (e : I ≃ SimpleClass C)
-attribute [local instance] Abelian.hasFiniteBiproducts
+
+include k in
+/-- Only finitely many simple representatives have a nonzero map to `X`.
+This holds for every object of a locally finite category, even before
+assuming semisimplicity. -/
+theorem finite_multiplicity_support (X : C) : {i : I | Nontrivial ((e i).rep ⟶ X)}.Finite := by
+  classical
+  obtain ⟨s⟩ := LocallyFinite.finite_length (k := k) X
+  apply (s.factors.toFinset.finite_toSet.preimage e.injective.injOn).subset
+  intro i hi
+  have := (show Nontrivial ((e i).rep ⟶ X) from hi)
+  obtain ⟨f, hf⟩ := exists_ne (0 : (e i).rep ⟶ X)
+  have sub : IsSubquotientOf (e i).rep X :=
+    ⟨_, f, 𝟙 _, mono_of_nonzero_from_simple hf, inferInstance⟩
+  change e i ∈ s.factors.toFinset
+  simpa using s.mem_factors_of_subquotient k sub
 
 /-- The `i`-th homogeneous piece of `X` is its multiplicity space `Hom(Sᵢ,X)`. -/
 def multiplicities : C ⥤ GradedVec k I where
   obj X := ⟨Discrete.functor (fun i => ModuleCat.of k ((e i).rep ⟶ X)),
-    Set.toFinite _, fun i => inferInstanceAs (Module.Finite k ((e i).rep ⟶ X))⟩
+    finite_multiplicity_support (k := k) e X, fun i => inferInstanceAs (Module.Finite k ((e i).rep ⟶ X))⟩
   map f := ObjectProperty.homMk (Discrete.natTrans fun i => ModuleCat.ofHom (Linear.rightComp k (e i.as).rep f))
   map_comp f g := by
     ext i a
@@ -61,7 +114,6 @@ def multiplicitiesRepIso (i : I) : (multiplicities (k := k) e).obj (e i).rep ≅
 variable (ss : ∀ X : C, IsFiniteSemisimple X)
 
 include ss in
-omit [Finite I] in
 /-- A finite decomposition can use a prescribed numbering of the simple representatives. -/
 theorem exists_numbered_decomposition (X : C) :
     ∃ (n : ℕ) (v : Fin n → I), Nonempty (X ≅ ⨁ fun i => (e (v i)).rep) := by

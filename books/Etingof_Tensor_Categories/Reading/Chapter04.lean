@@ -3,6 +3,7 @@ module
 public import CatLib.TensorCategory.OneSidedRigidity
 public import CatLib.TensorCategory.UnitExtensionVec
 public import CatLib.TensorCategory.DeligneTensorLift
+public import CatLib.TensorCategory.GroupRingClassification
 public import CatLib.TensorCategory.ExactQuantumTrace
 public import CatLib.TensorCategory.GrothendieckDimension
 public import CatLib.TensorCategory.Pivotal.Character
@@ -469,13 +470,29 @@ section Chapter04
 -- solving the associator and rigidity equations modulo changes of basis.
 
 -- Proposition 4.10.3 · p. 78. Categorifications of the group basis of ℤ[G], with its labels fixed,
--- correspond to H³(G,kˣ) via twisted G-graded vector spaces. Partial proof. Pointed fusion
--- categories have twisted graded models, and cohomologous twists are equivalent. Prove the
--- fixed-label H³ bijection, including injectivity and arbitrary groups.
-#check PointedFusionCategory.exists_twistedGradedEquivalence
-#check TwistedGradedVec.equivalent_of_cohomologous
+-- correspond to H³(G,kˣ) via twisted G-graded vector spaces. The correction to 4.10.1 allows
+-- arbitrary G. Each object has finite support. Multiplicities transport the associator to
+-- a cocycle, and a label-preserving equivalence fixes the class by the argument of §2.6.
+#check GrothendieckRing.iso_of_eq_simple
+#check Categorification.groupRingUnitIso
+#check Categorification.groupRingMulIso
+#check Categorification.groupRingDualIso
+#check Categorification.groupRingEquiv
+#check SimpleClass.finite_multiplicity_support
+#check SimpleClass.gradedEquivalence
+#check PointedFusionCategory.gradedPresentationWithLabels
+#check PointedFusionCategory.reconstructWithLabels
+#check TwistedGradedVec.categorification
+#check TwistedGradedVec.categorification_basis
+#check TwistedGradedVec.equivalent_preserving_lines_iff
+#check TwistedGradedVec.model_equivalent_iff
+#check Categorification.SemisimpleModel.existsUnique_groupRingModel
+#check Categorification.groupRingClassification
+#check Categorification.groupRingClassification_model
 
 -- Remark 4.10.4 · p. 78. Forgetting the labels also divides by the action of Out(G).
+#check TwistedGradedVec.equivalent_iff_groupIso_cohomologyClass
+#check TwistedGradedVec.equivalent_iff_outerOrbit
 
 -- Example 4.10.5 · p. 79. For the Tambara–Yamagami ring, gX = Xg = X and X² is the sum of the
 -- elements of G, so FPdim(X) = √|G|. The complex categorifications require abelian G, a
