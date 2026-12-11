@@ -28,7 +28,9 @@ theorem annularTransferEnd_multiplicity_trace {V X : C} (K : X ⊗ V ⟶ V ⊗ X
   have comp (u : B ⟶ centralInductionObj ℂ V) :
       e (F u) = annularTransferLinear ℂ p K B (e u) := by
     change (u ≫ annularTransferEnd ℂ p K).f ≫ a.counit.app V = annularTransfer p K B (u.f ≫ a.counit.app V)
-    have c : a.counit.app V = endCounit ℂ V := by change 𝟙 _ ≫ _ = _; simp
+    have c : a.counit.app V = endCounit ℂ V := by
+      change 𝟙 _ ≫ endCounit ℂ V = _
+      rw [Category.id_comp]
     rw [c]
     exact annularTransferEnd_adjunction ℂ p K B u
   have conj : e.conj F = annularTransferLinear ℂ p K B := by

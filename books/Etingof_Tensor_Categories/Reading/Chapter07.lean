@@ -17,6 +17,12 @@ public import CatLib.TensorCategory.Module.PostcompositionExact
 public import CatLib.TensorCategory.Module.MoritaTwoEquivalence
 public import CatLib.TensorCategory.Module.MoritaCompositionWitness
 public import CatLib.Models.FiniteGroupRepresentations.ModuleClassification
+public import CatLib.Models.FiniteGroupRepresentations.TwistClassification
+public import CatLib.TensorCategory.Module.InternalHomComparison
+public import CatLib.TensorCategory.Center.Dominance
+public import CatLib.TensorCategory.Center.Diagonal
+public import CatLib.HopfAlgebra.QuantumDouble.Reconstruction
+public import CatLib.HopfAlgebra.QuantumDouble.Canonical
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 public import CatLib.FusionCategory.Sphericalization.CanonicalCover
@@ -638,14 +644,37 @@ end
 #check ProjectiveRep.homModuleEquivalence
 #check FiniteGroupRepresentations.exists_projectiveRep_equivalence
 
--- Definition 7.12.21 · p. 159. Definition in prose. A cocycle is nondegenerate when its twisted
--- group algebra is simple. A finite group admitting one is of central type.
+-- Definition 7.12.21 · p. 159. A multiplier is nondegenerate when its twisted group
+-- algebra is simple. A group of central type admits one. Normalization preserves the
+-- cohomology class, so choosing normalized multipliers loses no classes.
+#check ProjectiveRep.TwistedGroupAlgebra
+#check ProjectiveRep.Nondegenerate
+#check IsCentralType
+#check isCentralType_iff
+#check ProjectiveRep.cohomologyClass_normalize
+#check ProjectiveRep.exists_normalized_of_class
+#check IsCentralType.card_isSquare
 
 -- Theorem 7.12.23 · p. 160. Statement only. Every finite group of central type is solvable.
 -- EGNO cites Howlett and Isaacs. Their method uses the classification of finite simple groups.
 
--- Corollary 7.12.24 · p. 160. Statement only. Gauge classes of twists of kG correspond to conjugacy
--- classes of subgroups with nondegenerate cocycle class.
+-- Corollary 7.12.24 · p. 160. Twists of kG up to gauge correspond bijectively to
+-- conjugacy classes of pairs (H,[ψ]) with [ψ] nondegenerate. The forward map uses
+-- 5.14.4 and 7.12.20. For the inverse, the simple twisted group algebra gives Vec,
+-- and the action recovers the fiber functor. Translating the regular module accounts
+-- for conjugating H, and rescaling the basis changes ψ by a coboundary.
+#check FiniteGroupRepresentations.twistFiberClassification
+#check ProjectiveRep.nondegenerate_iff
+#check ProjectiveRep.conjugate_iff_cohomologyClass
+#check ProjectiveRep.Conjugate.equivalence
+#check ProjectiveRep.conjugate_of_equivalence
+#check FiniteFiberFunctor.vecEquivalence_iff
+#check OrbitHom.exists_fiber
+#check ProjectiveRep.Pair.Classes
+#check FiniteGroupRepresentations.RealizesPair
+#check FiniteGroupRepresentations.twistPairClassification
+#check FiniteGroupRepresentations.twistPairClassification_eq_iff
+#check FiniteGroupRepresentations.twistPairClassification_symm_eq_iff
 
 -- Example 7.12.25 · p. 160. The crossed product by a finite group action is categorically Morita
 -- equivalent to the equivariantization.
@@ -654,11 +683,19 @@ end
 -- With the tensor-reverse in the Morita convention, Rep(H) is categorically Morita equivalent to
 -- Rep(H*).
 
--- Proposition 7.12.28 · p. 161. Statement only. The C-internal Hom [X,Y] acting on Z is canonically
--- isomorphic to the dual of the C*_M-internal Hom [Z,X] acting on Y.
+-- Proposition 7.12.28 · p. 161. The C-internal Hom [X,Y] acting on Z is canonically
+-- isomorphic to the dual of [Z,X] over the dual category acting on Y. In the final
+-- evaluation argument on this page both functors corepresent F ↦ Hom(Z,F(X)).
+-- The comparison therefore uses no choice of an algebra presenting M.
+#check DualModuleCategory.rankOneHomEquiv
+#check DualModuleCategory.dualInternalHom
+#check DualModuleCategory.rankOneIsoDual
+#check DualModuleCategory.internalHomComparison
+#check DualModuleCategory.exists_internalHomComparison
 
--- Remark 7.12.29 · p. 161. This comparison of the two internal Homs intertwines the action of C as
--- in (7.39).
+-- Remark 7.12.29 · p. 161. The comparison is a module isomorphism. Its compatibility
+-- with the two lineators is precisely the square (7.39).
+#check DualModuleCategory.rankOneIsoDual_comm
 
 /-! ### §7.13. The center construction -/
 
@@ -674,35 +711,74 @@ end
 -- Remark 7.13.4 · p. 163. The monoidal forgetful functor returns the underlying object.
 #check Center.forget
 
--- Proposition 7.13.8 · p. 163. The center is the dual of C ⊠ Cᵒᵖ relative to its regular bimodule
--- C. In particular the center of a finite multitensor category is finite. Partial proof. The
--- fusion center is finite in characteristic zero. Central translation covers semisimple bimodules
--- with dual right action. Identify the Deligne-product dual and extend to finite multitensor
--- categories.
-#check fusionCategory_center
-#check FiniteSemisimpleBimoduleCategory.centralEndofunctor_isEquivalence
+-- Proposition 7.13.8 · p. 163. The center identifies with endofunctors of C as
+-- a regular C-bimodule, and is finite for every finite multitensor C. Partial proof.
+-- The equivalence is linear and monoidal. Evaluating the right lineator of X ↦ X ⊗ Z
+-- at the unit gives (7.44). The end applied to an injective cogenerator gives finiteness.
+-- This uses the two commuting actions of 7.1.7. The comparison with the single action
+-- of a separately constructed monoidal Deligne product in Exercise 7.4.3 is outstanding.
+#check BimoduleFunctor.regularCenterEquivalence
+#check BimoduleFunctor.regularCenter_monoidal
+#check BimoduleFunctor.regularCenter_linear
+#check BimoduleFunctor.regularCenter_crossing
+#check BimoduleFunctor.regularCenter_tensorator
+#check BimoduleFunctor.regular_exact
+#check CentralEnd.exists_end
+#check CentralEnd.finiteAdjunction
+#check CentralEnd.finiteAbelian
+#check CentralEnd.finiteMultitensor
+#check CentralEnd.finiteTensor
 
 -- Remark 7.13.10 · p. 163. This endofunctor description corresponds to realizing the center of a
 -- ring as its regular bimodule endomorphisms.
 
--- Corollary 7.13.11 · p. 163. Every object of a finite multitensor category is a subquotient of
--- the underlying object of some central object. Partial proof. The split counit exhibits objects
--- as retracts in the fusion case. Establish subquotient dominance without semisimplicity.
-#check FusionCenter.centralInductionCounitSplitEpi
+-- Corollary 7.13.11 · p. 163. For a finite tensor category the forgetful functor
+-- is dominant. The cited 7.12.13 requires a simple unit. In fact over a split field
+-- one obtains an epimorphism by extending a projective presentation at the unit.
+-- The preceding multitensor hypothesis alone cannot suffice. All off-diagonal blocks
+-- of these subquotients vanish, whereas Mat₂(Vec) has nonzero off-diagonal objects.
+#check BimoduleFunctor.regularCenterForgetIso
+#check BimoduleFunctor.dominant_forget_iff_evaluateUnit
+#check SimpleProjectiveCovers.exists_natTrans_of_simple
+#check CentralEnd.epi_evaluation_unit
+#check CentralEnd.exists_central_epi
+#check CentralEnd.epi_counit
+#check CentralEnd.dominant_forget
+#check CenterDiagonal.offDiagonal_isZero
+#check CenterDiagonal.not_dominant
 
 /-! ### §7.14. The quantum double construction for Hopf algebras -/
 
--- Definition 7.14.1 · p. 164. Definition in prose. The quantum double of a finite-dimensional Hopf
--- algebra H is reconstructed from the composite fiber functor Z(Rep H) → Rep H → Vec.
+-- Definition 7.14.1 · p. 164. Reconstruct the quantum double from the composite
+-- fiber functor Z(Rep H) → Rep H → Vec, using the Hopf structure of 5.3.1.
+#check QuantumDouble.fiber
+#check QuantumDouble.isFiberFunctor
+#check QuantumDouble.reconstructed
+#check QuantumDouble.hopf
+#check QuantumDouble.finiteDimensional
+#check QuantumDouble.antipode_bijective
 
--- Proposition 7.14.3 · p. 164. Statement only. For the canonical tensor R in H ⊗ H*ᶜᵒᵖ, its inverse
--- is (S ⊗ id)R = (id ⊗ S⁻¹)R.
+-- Proposition 7.14.3 · p. 164. The canonical tensor corresponds to the identity
+-- under convolution. Both antipode equations give its inverse. In (7.45) S⁻¹ on
+-- the second leg is the inverse antipode of H*ᶜᵒᵖ, hence the transpose of S on H.
+#check QuantumDouble.convEquiv
+#check QuantumDouble.dualAntipode_laws
+#check QuantumDouble.dualCopAntipode_laws
+#check QuantumDouble.canonical
+#check QuantumDouble.canonical_eq_sum
+#check QuantumDouble.canonical_inv_left
+#check QuantumDouble.canonical_inv_right
 
 -- Definition 7.14.5 · p. 165. Definition in prose. The Drinfeld double is generated by H and H*ᶜᵒᵖ
 -- with the cross relation (7.46).
 
--- Proposition 7.14.6 · p. 165. Statement only. Finite-dimensional D(H)-modules are equivalent to
--- central objects of Rep(H).
+-- Proposition 7.14.6 · p. 165. Representations of D(H) identify with the center
+-- of Rep H. Partial proof. Reconstruction gives the tensor equivalence over Vec
+-- for 7.14.1. It remains to identify the algebra presented by (7.46) with this end.
+#check QuantumDouble.comparison
+#check QuantumDouble.comparison_obj_ρ
+#check QuantumDouble.comparison_isEquivalence
+#check QuantumDouble.reconstruction
 
 -- Proposition 7.14.8 · p. 165. Statement only. Ordered multiplication identifies H ⊗ H*ᶜᵒᵖ linearly
 -- with D(H); the cross relations generate a Hopf ideal, and the equivalence of 7.14.6 is monoidal.

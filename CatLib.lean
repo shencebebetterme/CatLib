@@ -73,6 +73,12 @@ public import CatLib.TensorCategory.Module.PostcompositionExact
 public import CatLib.TensorCategory.Module.MoritaTwoEquivalence
 public import CatLib.TensorCategory.Module.MoritaCompositionWitness
 public import CatLib.Models.FiniteGroupRepresentations.ModuleClassification
+public import CatLib.Models.FiniteGroupRepresentations.TwistClassification
+public import CatLib.TensorCategory.Module.InternalHomComparison
+public import CatLib.TensorCategory.Center.Dominance
+public import CatLib.TensorCategory.Center.Diagonal
+public import CatLib.HopfAlgebra.QuantumDouble.Reconstruction
+public import CatLib.HopfAlgebra.QuantumDouble.Canonical
 public import CatLib.CategoryTheory.Monoidal.Duality.DualBraiding
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification

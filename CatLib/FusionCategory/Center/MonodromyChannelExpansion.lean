@@ -140,7 +140,8 @@ theorem induction_channel_trace_pairing (hs : p.IsSpherical) {V : C} {B : Center
   change leftQuantumTrace (v.f ≫ u.f ≫ p.iso.hom.app _) =
     leftQuantumTrace (u.f ≫ v.f ≫ p.iso.hom.app _)
   have hn : v.f ≫ p.iso.hom.app B.1 =
-      p.iso.hom.app (inductionEnd V) ≫ (doubleDual C).map v.f := p.iso.hom.naturality v.f
+      p.iso.hom.app ((endPresentation ℂ).obj V) ≫ (doubleDual C).map v.f :=
+    p.iso.hom.naturality v.f
   rw [leftQuantumTrace_cyclic, Category.assoc, ← hn]
 
 include ht in
