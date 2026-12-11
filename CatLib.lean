@@ -46,6 +46,7 @@ public import CatLib.HopfAlgebra.QuasiRep.FPDim
 public import CatLib.HopfAlgebra.FiniteModuleRep.TwistClassification
 public import CatLib.TensorCategory.ProjectiveSocle
 public import CatLib.HopfAlgebra.QuasiRep.GlobalDimension
+public import CatLib.TensorCategory.IntegralFiber.Classification
 public import CatLib.CategoryTheory.Abelian.ExternalEnd
 public import CatLib.CategoryTheory.Abelian.SubquotientImageFiniteness
 public import CatLib.CategoryTheory.Abelian.KrullSchmidt

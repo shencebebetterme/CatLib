@@ -2,6 +2,7 @@ module
 
 public import CatLib.TensorCategory.ProjectiveSocle
 public import CatLib.HopfAlgebra.QuasiRep.GlobalDimension
+public import CatLib.TensorCategory.IntegralFiber.Classification
 
 public import CatLib.TensorCategory.CartanDegenerate
 public import CatLib.TensorCategory.DominantEquivalence
@@ -120,12 +121,28 @@ open CategoryTheory MonoidalCategory
 -- Definition 6.1.13 · p. 121. Integrality asks that every simple FP dimension be integral.
 #check SimpleProjectiveCovers.IsIntegral
 
--- Proposition 6.1.14 · p. 121. Statement only. A finite tensor category is integral
--- exactly when it is tensor equivalent to Rep(H) for some finite-dimensional quasi-Hopf H.
+-- Proposition 6.1.14 · p. 121. Integrality is equivalent to a tensor equivalence with
+-- Rep(H) for a finite-dimensional quasi-Hopf algebra. Take the projective P of (6.1)
+-- and use Hom(P,−) as in (6.4). In place of the extension via 1.11.2, lift bases along
+-- the tensor products of covers and extend invertibility from simple pairs by exactness.
+#check SimpleProjectiveCovers.integralFiber_finrank
+#check SimpleProjectiveCovers.integralFiberBase
+#check SimpleProjectiveCovers.liftTensorBasis_coverBasis
+#check integralTensorIso
+#check SimpleProjectiveCovers.integralQuasiFiber
+#check SimpleProjectiveCovers.integralQuasiFiber_apply
+#check SimpleProjectiveCovers.isIntegral_iff_exists_quasiFiber
+#check SimpleProjectiveCovers.isIntegral_of_representation
+#check SimpleProjectiveCovers.isIntegral_iff_quasiHopf
 
--- Corollary 6.1.15 · p. 121. Statement only. H ↦ Rep(H) bijects quasi-Hopf algebras
--- of finite dimension modulo twists and isomorphism with integral finite tensor
--- categories modulo tensor equivalence.
+-- Corollary 6.1.15 · p. 121. H ↦ Rep(H) bijects finite-dimensional quasi-Hopf algebras
+-- modulo twists and isomorphisms with integral finite tensor categories modulo tensor
+-- equivalence. By 5.13.7 the chosen quasi-fiber functor does not enter the relation.
+#check IntegralTensorCategory.equivalent_iff
+#check IntegralTensorCategory.forgetFiber
+#check IntegralTensorCategory.classification
+#check IntegralTensorCategory.classification_mk
+#check IntegralTensorCategory.classification_symm_mk
 
 -- Theorem 6.1.16 · p. 121. A surjective quasi-tensor functor preserves projectives. The weighted
 -- Hom bound on simples propagates to subquotients of all images. Equality forces each projective
