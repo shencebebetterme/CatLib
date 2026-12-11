@@ -32,6 +32,9 @@ public import CatLib.HopfAlgebra.Quantum.SL2.Uniqueness
 public import CatLib.HopfAlgebra.Functions.Classification
 public import CatLib.HopfAlgebra.EnvelopingInjection
 public import CatLib.HopfAlgebra.SymmetricCocycle
+public import CatLib.HopfAlgebra.Cartier.SmashProduct
+public import CatLib.HopfAlgebra.Cartier.MilnorMoore
+public import CatLib.HopfAlgebra.Functions.Monoid
 public import CatLib.CategoryTheory.Abelian.ExternalEnd
 public import CatLib.CategoryTheory.Abelian.SubquotientImageFiniteness
 public import CatLib.CategoryTheory.Abelian.KrullSchmidt

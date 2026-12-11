@@ -14,16 +14,16 @@ derivation lemma of Tannaka reconstruction therefore kills every tangent.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FiniteFunctions
+namespace CatLib
 
 open Coalgebra Module WithConv
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency false
 
-variable {k H : Type*} [Field k] [CommRing H] [HopfAlgebra k H]
+variable {k H : Type*} [Field k] [CommRing H]
 
 /-- Convolution on the left by a character translates a Leibniz rule. -/
-private theorem translate_leibniz (u : H →ₐ[k] H) (f d : H →ₗ[k] H)
+theorem conv_leibniz [Bialgebra k H] (u : H →ₐ[k] H) (f d : H →ₗ[k] H)
     (hd : ∀ x y, d (x*y) = f x * d y + d x * f y) (x y : H) :
     let U := toConv u.toLinearMap
     (U * toConv d) (x*y) = (U * toConv f) x * (U * toConv d) y +
@@ -45,6 +45,9 @@ private theorem translate_leibniz (u : H →ₐ[k] H) (f d : H →ₗ[k] H)
   | add a c ha hc =>
     simp only [add_mul, map_add, ha, hc]
     exact add_add_add_comm ..
+
+namespace FiniteFunctions
+variable [HopfAlgebra k H]
 
 /-- The tangent space of a finite commutative Hopf algebra at any rational point
 vanishes in characteristic zero. Algebraic closure is unnecessary here. -/
@@ -79,7 +82,7 @@ theorem tangent_eq_zero [CharZero k] [FiniteDimensional k H]
       change algebraMap k H (d (r*s)) = algebraMap k H (χ r) * algebraMap k H (d s) +
         algebraMap k H (d r) * algebraMap k H (χ s)
       rw [hd, map_add, map_mul, map_mul]
-    have h := translate_leibniz u _ _ ht x y
+    have h := conv_leibniz u _ _ ht x y
     dsimp only [toConv_ofConv] at h
     rw [uj] at h
     exact h.trans (congrArg (x * D.ofConv y + ·) (mul_comm (D.ofConv x) y))
@@ -99,4 +102,5 @@ theorem character_separates [CharZero k] [IsAlgClosed k] [FiniteDimensional k H]
     (x : H) (hx : x ≠ 0) : ∃ χ : H →ₐ[k] k, χ x ≠ 0 :=
   Tannaka.character_separates tangent_eq_zero x hx
 
-end CatLib.FiniteFunctions
+end FiniteFunctions
+end CatLib

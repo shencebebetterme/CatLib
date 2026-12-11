@@ -9,6 +9,9 @@ public import CatLib.HopfAlgebra.Quantum.SL2.Uniqueness
 public import CatLib.HopfAlgebra.Functions.Classification
 public import CatLib.HopfAlgebra.EnvelopingInjection
 public import CatLib.HopfAlgebra.SymmetricCocycle
+public import CatLib.HopfAlgebra.Cartier.SmashProduct
+public import CatLib.HopfAlgebra.Cartier.MilnorMoore
+public import CatLib.HopfAlgebra.Functions.Monoid
 
 public import CatLib.HopfAlgebra.Quantum.TwistedDoubleAntipode
 
@@ -184,6 +187,21 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check FiniteHopfAlgebra.antipode_bijective
 #check FiniteHopfAlgebra.representations
 #check TensorFiberPair.classification
+
+-- Exercise 5.3.13 · p. 96. For functions on a finite monoid and the algebra of
+-- any monoid, an antipode exists exactly when every element is invertible.
+-- In both cases inversion gives an involutive antipode. The affine group scheme
+-- observation is separate from these two monoid statements.
+#check FiniteFunctions.admitsAntipode_iff
+#check FiniteFunctions.antipode_apply
+#check FiniteFunctions.functions_antipode_involutive
+#check FiniteFunctions.monoidAlgebra_admitsAntipode_iff
+#check FiniteFunctions.monoidAlgebra_antipode_of
+#check FiniteFunctions.monoidAlgebra_antipode_involutive
+
+-- Exercise 5.3.14 · p. 96. The grouplikes form a group with inversion induced by S.
+#check GroupLike.toUnits
+#check GroupLike.val_inv
 
 -- Proposition 5.3.15 · pp. 96–97. In finite dimension an antipode is bijective.
 -- Project onto a stabilized image of an even power of S. This algebra map agrees with
@@ -370,9 +388,25 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check Bialgebra.primitiveEnvelopingMap_range
 #check Bialgebra.primitiveEnvelopingMap_injective
 
--- Theorem 5.10.2 · p. 106. Statement only. A cocommutative Hopf algebra over an algebraically closed field
--- of characteristic zero is the smash product of the enveloping algebra of its primitives with the group
--- algebra of its grouplikes, acting by conjugation.
+-- Theorem 5.10.2 · pp. 106–107. For H cocommutative over an algebraically closed
+-- field of characteristic zero, the grouplikes act on Prim H by conjugation.
+-- The regular comodule splits into translates of the identity block U(Prim H).
+-- Use doubling on the word filtration for the induction after (5.17). In Mathlib's
+-- skew monoid algebra the normal form is a finite sum of x[g], sent to xg in H.
+#check weightSpace_isInternal
+#check Cartier.mem_weightSpace_iff
+#check Primitive.mem_primitiveAlgebra_of_reducedComul
+#check Cartier.identityBlock
+#check Cartier.primitiveAction
+#check Cartier.envelopingAction
+#check Cartier.action_mul
+#check Cartier.smashMap_injective
+#check Cartier.smashMap_surjective
+#check Cartier.smashEquiv
+#check Cartier.smashEquiv_single
+#check Cartier.counit_single
+#check Cartier.comul_single
+#check Cartier.smashEquiv_antipode
 
 -- Lemma 5.10.3 · p. 107. A symmetric tensor u in S(V)⊗S(V) satisfying (5.18)
 -- over a characteristic-zero field equals Δw−w⊗1−1⊗w. Doubling on homogeneous
@@ -382,8 +416,10 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check SymmetricAlgebra.Cocycle.mem_iSup_eigenspace_ne_two
 #check SymmetricAlgebra.exists_coboundary_of_symmetric_cocycle
 
--- Remark 5.10.4 · p. 108. With trivial grouplikes the cocommutative characteristic-zero classification
--- gives an enveloping algebra (Milnor–Moore).
+-- Remark 5.10.4 · p. 108. With only the trivial grouplike, the preceding
+-- classification identifies H with U(Prim H) via the canonical map.
+#check Cartier.milnorMoore
+#check Cartier.milnorMoore_ι
 
 -- Corollary 5.10.5 · p. 108. Statement only. A commutative Hopf algebra over a characteristic-zero field
 -- is reduced, even without finite dimensionality.

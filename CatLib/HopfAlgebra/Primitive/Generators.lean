@@ -13,7 +13,7 @@ variable {k A : Type*} [Field k] [CharZero k] [Ring A] [Bialgebra k A]
 
 /-- In characteristic zero the eigenvalue of doubling distinguishes degree
 one from every higher degree. -/
-private theorem two_sub_pow_ne_zero (k : Type*) [Field k] [CharZero k] (n : ℕ) :
+theorem two_sub_pow_ne_zero (k : Type*) [Field k] [CharZero k] (n : ℕ) :
     (2 : k) - 2 ^ (n + 2) ≠ 0 := by
   apply sub_ne_zero.mpr
   have h : (2 : ℕ) ^ 1 < 2 ^ (n + 2) :=
