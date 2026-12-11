@@ -1,6 +1,6 @@
 module
 
-public import CatLib.FusionCategory.Symmetric.IntegralDimension
+public import CatLib.FusionCategory.Symmetric.IntegerSpherical
 public import CatLib.FusionCategory.Dimension.SphericalPerron
 public import CatLib.FusionCategory.Dimension.RegularHom
 public import CatLib.FusionCategory.Dimension.SphericalPerronField
@@ -57,25 +57,15 @@ theorem weaklyIntegral_of_rational_spherical (p : PivotalStructure C) (hs : p.Is
 the FP dimension on every object, including mixed sums of both signs. -/
 theorem integral_of_integer_spherical (p : PivotalStructure C) (hs : p.IsSpherical)
     (h : ∀ i : SimpleClass C, ∃ z : ℤ, pivotalDimension ℂ p i.rep = z) :
-    IsIntegralFusion (C := C) ℂ := by
-  let := FiniteAbelianCategory.finite_simples (C := C) (k := ℂ)
-  let := Fintype.ofFinite (SimpleClass C)
-  choose z hz using h
-  have hw := weaklyIntegral_of_rational_spherical p hs fun i => ⟨z i, by simp [hz]⟩
-  have hv (i : SimpleClass C) : fusionFPDim ℂ i.rep = ((|z i| : ℤ) : ℝ) := by
-    rw [← norm_pivotalDimension_eq_of_weaklyIntegral p hs hw, hz, Complex.norm_intCast,
-      Int.cast_abs]
-  intro X
-  exact ⟨∑ i : SimpleClass C, (Module.finrank ℂ (i.rep ⟶ X) : ℤ) * |z i|,
-    by rw [fusionFPDim_sum_simples]; simp [hv]⟩
+    IsIntegralFusion (C := C) ℂ :=
+  integral_of_integer_spherical_over ℂ p hs h
 
 variable [SymmetricCategory C]
 
 /-- Every symmetric complex fusion category is integral. The proof uses
 only the braiding, with no fiber functor or positivity hypothesis. -/
 theorem integral_of_symmetric : IsIntegralFusion (C := C) ℂ :=
-  integral_of_integer_spherical _ (symmetricRibbon C).isSpherical fun i =>
-    symmetricDimension_int ℂ i.rep
+  integral_of_symmetric_over ℂ
 
 /-- For a simple `X`, the canonical symmetric dimension is `±FPdim(X)`. -/
 theorem norm_symmetricDimension_rep (i : SimpleClass C) :

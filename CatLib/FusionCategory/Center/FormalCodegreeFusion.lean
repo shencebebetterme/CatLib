@@ -126,19 +126,20 @@ theorem transferEnd_fusion (p : PivotalStructure C) (i j : SimpleClass C) :
   rw [← transferEnd_tensor]
   exact transferEnd_sum_simples k p _
 
-section Complex
+section Unit
 attribute [local instance 2000] RightRigidCategory.rightDual
-variable {D : Type*} [Category* D] [Abelian D] [Linear ℂ D] [MonoidalCategory D] [RigidCategory D]
-  [MonoidalPreadditive D] [IsFusionCategory ℂ D] [Fintype (SimpleClass D)]
+variable {D : Type*} [Category* D] [Abelian D] [Linear k D] [MonoidalCategory D] [RigidCategory D]
+  [MonoidalPreadditive D] [IsFusionCategory k D] [Fintype (SimpleClass D)]
 
+include k in
 omit [Fintype (SimpleClass D)] in
 /-- A strand labelled by the unit acts by the identity. -/
-theorem transfer_unit (p : PivotalStructure D) (Z : Center D) (f : Z.1 ⟶ 𝟙_ D) :
+theorem transfer_unit_over (p : PivotalStructure D) (Z : Center D) (f : Z.1 ⟶ 𝟙_ D) :
     transfer p (𝟙_ D) Z f = f := by
   let V := 𝟙_ D
   let B := (Vᘁ : D)
-  have hdim : p.dim V = 1 := (TensorCategory.unitEndEquiv (k := ℂ) (C := D)).symm.injective
-    ((pivotalDimension_unit p).trans (map_one _).symm)
+  have hdim : p.dim V = 1 := (TensorCategory.unitEndEquiv (k := k) (C := D)).symm.injective
+    ((pivotalDimension_unit_over k p).trans (map_one _).symm)
   have hv : η_ V B ≫ pivotalCap p V = 𝟙 V := congrArg End.asHom hdim
   unfold transfer closeStrand
   rw [show (Z.2.β (𝟙_ D)).hom = _ from halfBraiding_unit Z]
@@ -147,12 +148,23 @@ theorem transfer_unit (p : PivotalStructure D) (Z : Center D) (f : Z.1 ⟶ 𝟙_
     _ = f ≫ (η_ V B ≫ pivotalCap p V) := by rw [whisker_exchange]; dsimp only [V]; monoidal
     _ = f := by rw [hv, Category.comp_id]
 
-theorem transferEnd_unit_rep (p : PivotalStructure D) :
-    transferEnd ℂ p (fusionUnitClass (C := D) ℂ).rep = 𝟙 _ := by
-  let a := (inductionAdjunction (C := D) ℂ).2
+theorem transferEnd_unit_rep_over (p : PivotalStructure D) :
+    transferEnd k p (fusionUnitClass (C := D) k).rep = 𝟙 _ := by
+  let a := (inductionAdjunction (C := D) k).2
   apply (a.homEquiv _ _).symm.injective
-  change (transferEnd ℂ p _).f ≫ a.counit.app _ = (𝟙 _) ≫ _
-  rw [transferEnd_counit, transfer_iso p (fusionUnitClassRepIso (C := D) ℂ), transfer_unit, Category.id_comp]
+  change (transferEnd k p _).f ≫ a.counit.app _ = (𝟙 _) ≫ _
+  rw [transferEnd_counit, transfer_iso p (fusionUnitClassRepIso (C := D) k), transfer_unit_over k, Category.id_comp]
+end Unit
+
+section Complex
+variable {D : Type*} [Category* D] [Abelian D] [Linear ℂ D] [MonoidalCategory D] [RigidCategory D]
+  [MonoidalPreadditive D] [IsFusionCategory ℂ D]
+
+theorem transfer_unit (p : PivotalStructure D) (Z : Center D) (f : Z.1 ⟶ 𝟙_ D) :
+    transfer p (𝟙_ D) Z f = f := transfer_unit_over ℂ p Z f
+
+theorem transferEnd_unit_rep [Fintype (SimpleClass D)] (p : PivotalStructure D) :
+    transferEnd ℂ p (fusionUnitClass (C := D) ℂ).rep = 𝟙 _ := transferEnd_unit_rep_over ℂ p
 end Complex
 
 end CatLib.FusionCenter

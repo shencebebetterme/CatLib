@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Symmetric.Positive
+public import CatLib.FusionCategory.Symmetric.ExteriorPower
 
 /-!
 # Vanishing and nonvanishing of Young projectors
@@ -22,27 +23,15 @@ include h
 
 /-- A projective summand with zero symmetric dimension is zero. -/
 theorem trace_idempotent_eq_zero_iff {X : C} (f : X ⟶ X) (hf : f ≫ f = f) :
-    ribbonTrace ℂ (symmetricRibbon C) X f = 0 ↔ f = 0 := by
-  refine ⟨fun ht => ?_, fun e => by rw [e, map_zero]⟩
-  obtain ⟨Y, i, e, hi, he⟩ := IsIdempotentComplete.idempotents_split X f hf
-  have d : symmetricDimension ℂ Y = 0 := by
-    rw [← he] at ht
-    have cyc := (symmetricRibbon C).trace_cyclic e i
-    rw [hi] at cyc
-    refine Eq.trans ?_ ht
-    apply congrArg (TensorCategory.unitEndEquiv (C := C) (k := ℂ)).symm
-    refine Eq.trans ?_ cyc.symm
-    apply End.ext
-    rw [RibbonStructure.pivotalDimension_eq_closure, RibbonStructure.trace_eq_closure,
-      Category.id_comp]
-  have z := of_not_not (fun nz => h.dim_ne_zero Y nz d)
-  rw [← he, z.eq_of_tgt e 0, zero_comp]
+    ribbonTrace ℂ (symmetricRibbon C) X f = 0 ↔ f = 0 :=
+  trace_idempotent_eq_zero_iff_of_positive ℂ
+    (fun Y hy => of_not_not fun nz => h.dim_ne_zero Y nz hy) f hf
 
 /-- For `n > dim X` the entire alternating operator vanishes. -/
 theorem antisymmetrizer_eq_zero (X : C) {d n : ℕ}
-    (hd : symmetricDimension ℂ X = d) (hn : d < n) : antisymmetrizer ℂ X n = 0 := by
-  rw [← h.trace_idempotent_eq_zero_iff _ ((tensorCrossing X).neg.projector_idempotent _ _ _),
-    trace_antisymmetrizer, hd, Ring.choose_natCast, Nat.choose_eq_zero_of_lt hn, Nat.cast_zero]
+    (hd : symmetricDimension ℂ X = d) (hn : d < n) : antisymmetrizer ℂ X n = 0 :=
+  antisymmetrizer_eq_zero_of_positive ℂ
+    (fun Y hy => of_not_not fun nz => h.dim_ne_zero Y nz hy) X hd hn
 
 /-- A nonzero object has positive integer dimension for this symmetry. -/
 theorem exists_dim_pos (X : C) (hx : ¬ IsZero X) :
