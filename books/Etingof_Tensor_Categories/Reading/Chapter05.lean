@@ -14,6 +14,8 @@ public import CatLib.HopfAlgebra.Cartier.MilnorMoore
 public import CatLib.HopfAlgebra.Functions.Monoid
 public import CatLib.HopfAlgebra.Reduced.Basic
 public import CatLib.HopfAlgebra.Generation.Pointed
+public import CatLib.TensorCategory.Reconstruction.Quasi.Bialgebra
+public import CatLib.TensorCategory.Reconstruction.Quasi.UniquenessNormalized
 
 public import CatLib.HopfAlgebra.Quantum.TwistedDoubleAntipode
 
@@ -494,9 +496,21 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check QuasiFiberStructure.twist
 #check QuasiFiberStructure.twist_comp
 
--- Proposition 5.12.4 · p. 111. Statement only. Reconstruction from a normalized quasi-fiber functor gives
--- (id⊗Δ)Δ=Φ((Δ⊗id)Δ)Φ⁻¹, the pentagon (5.22), the ordinary left and right counit identities, and
--- (id⊗ε⊗id)(Φ)=1⊗1.
+-- Proposition 5.12.4 · p. 111. Diagram (5.20) defines Φ on three fibers. Comparing the two
+-- iterates of Δ gives (5.21), and the pentagon gives (5.22). Normalization and the triangle
+-- give (5.23) and (5.24). No monoidal coherence of the quasi-fiber functor is assumed.
+#check FiberEnd.quasiComul
+#check FiberEnd.quasiCounit
+#check FiberEnd.quasiAssociator
+#check FiberEnd.quasiAssociator_diagram
+#check FiberEnd.quasi_coassoc
+#check FiberEnd.quasiAssociatorIso_pentagon
+#check FiberEnd.quasiAssociator_pentagon
+#check FiberEnd.quasiCounit_left
+#check FiberEnd.quasiCounit_right
+#check FiberEnd.quasiAssociator_normalized
+#check FiberEnd.quasiBialgebra
+#check FiberEnd.quasiEnd_finiteDimensional
 
 -- Definition 5.12.5 · p. 111. A quasi-bialgebra is a unital algebra with algebra maps Δ and ε and an
 -- invertible associator Φ satisfying the four identities of 5.12.4.
@@ -514,11 +528,14 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- Theorem 5.12.7 · p. 112. Statement only. Finite ring categories admitting a quasi-fiber functor
 -- correspond to finite-dimensional quasi-bialgebras up to twist equivalence and isomorphism.
 
--- Proposition 5.12.8 · p. 112. On a finite ring category with left duals, a quasi-fiber functor,
--- when it exists, is unique up to twisting. Partial proof. The twist compares two tensor
--- constraints on a fixed underlying functor. Prove that the underlying functors are isomorphic
--- under one-sided rigidity.
+-- Proposition 5.12.8 · p. 112. With EGNO left duals (Mathlib RightRigidCategory), the
+-- dimensions of the fibers are FP dimensions. Exact functors with these simple dimensions
+-- are isomorphic. Transporting the tensor maps gives the twist, normalized if both pairs are.
+#check QuasiFiberStructure.finrank_eq_fpDim
+#check QuasiFiberStructure.nonempty_iso
 #check QuasiFiberStructure.twist_comp
+#check QuasiFiberStructure.unique_up_to_twist
+#check QuasiFiberStructure.unique_up_to_normalized_twist
 
 -- Remark 5.12.10 · p. 112. Uniqueness can fail for an infinite category: fiber functors on complex
 -- Rep(SL₂) may send the standard representation to any integer dimension at least two.
