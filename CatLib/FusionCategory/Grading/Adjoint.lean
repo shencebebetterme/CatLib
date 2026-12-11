@@ -79,28 +79,8 @@ theorem fusion_coeff_dual_ne_zero_iff (i l : SimpleClass C) :
 the simple labels, before any iteration. -/
 theorem adjointSubcategory_support (S : Set (SimpleClass C)) :
     adjointSubcategory (simpleSupport S) = simpleSupport ((B).adjointSupport S) := by
-  let R := ClosedSimpleClasses.generated k {l | ∃ i ∈ S, (B).coeff i ((B).dual i) l ≠ 0}
-  have hr := R.isTensor
-  funext X
-  apply propext
-  constructor
-  · intro hx
-    apply hx R.property hr (hr.serre k)
-    rintro Y ⟨V,hv,hV,⟨e⟩⟩
-    let i := SimpleClass.of V
-    let d : i.rep ≅ V := SimpleClass.repOfIso V
-    have hi : i ∈ S := hv i ⟨d.hom, by intro h; exact id_nonzero _ ((cancel_mono d.hom).mp (by simp [h]))⟩
-    apply hr.of_iso (e ≪≫ (d.symm ⊗ᵢ dualIso d)).symm
-    intro l hl
-    exact BasedRingData.Generated.of_mem ⟨i, hi, (fusion_coeff_dual_ne_zero_iff k i l).mpr hl⟩
-  · intro hx Q hq _ hgen
-    apply (hq.iff_support k X).mpr
-    intro l hl
-    apply hq.of_generated k _ (hx l hl)
-    rintro j ⟨i,hi,hn⟩
-    obtain ⟨f,hf⟩ := (fusion_coeff_dual_ne_zero_iff k i j).mp hn
-    let := mono_of_nonzero_from_simple hf
-    exact hq.of_mono f (hgen _ ⟨i.rep, (simpleSupport.rep_iff S i).mpr hi, inferInstance,
-      ⟨Iso.refl _⟩⟩)
+  exact adjointSubcategory_support_of_generators B (IsMultifusionCategory.semisimple (k := k))
+    (fusion_coeff_dual_ne_zero_iff k) (fun hq => hq.of_generated k) S
+    (ClosedSimpleClasses.generated k {l | ∃ i ∈ S, (B).coeff i ((B).dual i) l ≠ 0}).isTensor
 
 end CatLib

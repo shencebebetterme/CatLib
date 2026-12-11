@@ -35,14 +35,8 @@ theorem fusionUniversalGradingGroup_finite : Finite (fusionUniversalGradingGroup
 
 /-- The upper central series in `C` is supported on that of `K₀(C)`. -/
 theorem tensorUpperCentral_support (n : ℕ) :
-    tensorUpperCentral (C := C) n = simpleSupport ((B).upperCentralSeries n) := by
-  induction n with
-  | zero =>
-    funext X
-    exact propext ⟨fun _ _ _ => Set.mem_univ _, fun _ => trivial⟩
-  | succ n ih =>
-    rw [tensorUpperCentral, ih, adjointSubcategory_support k]
-    rfl
+    tensorUpperCentral (C := C) n = simpleSupport ((B).upperCentralSeries n) :=
+  (B).tensorUpperCentral_support_of_adjoint (adjointSubcategory_support k) n
 
 /-- The full neutral component consists of the objects generated under
 sums, subquotients, duals and tensor products by the simple `X ⊗ Xᘁ`. -/
@@ -67,20 +61,9 @@ theorem FusionGrading.adjoint_le_neutral {G : Type*} [Group G] (γ : FusionGradi
 support contains just the label of the unit. -/
 theorem tensorUpperCentral_trivial_iff (n : ℕ) :
     (∀ X : C, tensorUpperCentral n X ↔ IsSumOfTensorUnits X) ↔
-      (B).upperCentralSeries n = {i | (B).basis i = 1} := by
-  have e : {i | (B).basis i = 1} = ({fusionUnitClass k} : Set (SimpleClass C)) := by
-    ext i
-    change fusionClassBasis k i = 1 ↔ i = fusionUnitClass k
-    rw [← fusionClassBasis_unit k, (fusionClassBasis k).injective.eq_iff]
-  rw [e, tensorUpperCentral_support k C]
-  simp only [← simpleSupport_unit_iff k]
-  constructor
-  · intro h
-    ext i
-    simpa only [simpleSupport.rep_iff] using h i.rep
-  · intro h
-    rw [h]
-    exact fun _ => Iff.rfl
+      (B).upperCentralSeries n = {i | (B).basis i = 1} :=
+  (B).tensorUpperCentral_trivial_of_support (IsMultifusionCategory.semisimple (k := k))
+    (fusionUnitClassRepIso k) (fusionClassBasis_unit k) n (tensorUpperCentral_support k C n)
 
 /-- Categorical nilpotence is equivalent to nilpotence of the full based
 Grothendieck ring. No choice of numbering appears in the conclusion. -/
