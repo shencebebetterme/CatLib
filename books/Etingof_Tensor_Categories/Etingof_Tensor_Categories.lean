@@ -21,9 +21,11 @@ For corrected statements and hypotheses see the authors’
 [November 2026 errata](https://math.mit.edu/~etingof/EGNOcorr.pdf).
 
 Read the entries in the book's order. Hover over a checked name for its type or use F12
-to open its definition or proof. “Statement only” marks a book result whose full proof
-is still open in this library. A named ingredient or special case has its own scope in
-the entry. Conjectures and questions retain their status in this edition.
+to open its definition or proof. The [coverage registry](Coverage.md) lists the exact
+scope and remaining dependencies by EGNO number. “Partial proof” identifies a proved
+part or restricted case. “Statement only” may be followed by related ingredients.
+Conjectures and questions retain their status in this edition. The [axiom ledger](Axioms.tsv)
+records the dependency report for each checked name or expression in Chapters 1–9.
 
 In the duality notation, EGNO's `X*` has evaluation `X* ⊗ X ⟶ 𝟙`. Its Mathlib name
 is `HasRightDual.rightDual X`, written `Xᘁ`. For the unit, Mathlib writes `𝟙_ C`.

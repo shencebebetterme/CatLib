@@ -30,14 +30,14 @@ theorem HasFiniteLength.exists_simple_mono {Y : C} (finite : HasFiniteLength Y) 
       let := hs.mono_f
       exact ⟨X, s, i ≫ S.f, mono_comp _ _⟩
 
-variable (k : Type*) [Field k] [Linear k C] [FiniteAbelianCategory k C]
+variable (k : Type*) [Field k] [Linear k C]
 
 include k in
 /-- A finite direct sum of projectives presenting the simple representatives is
 a projective separator. Every nonzero image admits a map from one summand. -/
-theorem FiniteAbelianCategory.exists_projective_separator : ∃ P : C, Projective P ∧ IsSeparator P := by
+theorem LocallyFinite.exists_projective_separator [LocallyFinite k C] [EnoughProjectives C]
+    [Finite (SimpleClass C)] : ∃ P : C, Projective P ∧ IsSeparator P := by
   classical
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
   let := Fintype.ofFinite (SimpleClass C)
   let V (i : SimpleClass C) := Projective.over i.rep
   let P := ⨁ V
@@ -64,5 +64,12 @@ theorem FiniteAbelianCategory.exists_projective_separator : ∃ P : C, Projectiv
   have z : i ≫ Abelian.image.ι f = 0 := (cancel_epi q).1 (by simpa using e)
   have zi : i = 0 := (cancel_mono (Abelian.image.ι f)).1 (by simpa using z)
   exact id_nonzero S ((cancel_mono i).1 (by simp [zi]))
+
+include k in
+/-- Finite abelian categories have a projective generator. -/
+theorem FiniteAbelianCategory.exists_projective_separator [FiniteAbelianCategory k C] :
+    ∃ P : C, Projective P ∧ IsSeparator P := by
+  let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
+  exact LocallyFinite.exists_projective_separator k
 
 end CatLib

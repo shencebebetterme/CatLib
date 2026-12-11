@@ -1,5 +1,7 @@
 module
 
+public import CatLib.HopfAlgebra.Quantum.TwistedDoubleAntipode
+
 public import CatLib.HopfAlgebra.FiniteBialgebraPrimitives
 public import CatLib.HopfAlgebra.AntipodeComultiplication
 public import CatLib.HopfAlgebra.Quantum.FiberGauge
@@ -100,9 +102,11 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- correspond, up to compatible equivalence, to finite-dimensional Hopf algebras up to isomorphism, via
 -- endomorphisms and finite representations.
 
--- Proposition 5.3.15 · p. 96. Statement only. In finite dimension the existence of an antipode implies its
--- bijectivity.
+-- Proposition 5.3.15 · p. 96. In finite dimension the existence of an antipode implies its
+-- bijectivity. Partial proof. CatLib proves bijectivity for the twisted double construction,
+-- including its untwisted case. General finite-dimensional Hopf algebras remain.
 #check finiteAntipodeStatement
+#check TwistedDouble.antipode_bijective
 
 -- Remark 5.3.16 · p. 97. Invertibility in 5.3.15 also follows categorically from the equivalence given by
 -- dualization in 4.2.10.
@@ -298,8 +302,11 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- Theorem 5.12.7 · p. 112. Statement only. Finite ring categories admitting a quasi-fiber functor
 -- correspond to finite-dimensional quasi-bialgebras up to twist equivalence and isomorphism.
 
--- Proposition 5.12.8 · p. 112. Statement only. On a finite ring category with left duals, a quasi-fiber
--- functor, when it exists, is unique up to twisting.
+-- Proposition 5.12.8 · p. 112. On a finite ring category with left duals, a quasi-fiber functor,
+-- when it exists, is unique up to twisting. Partial proof. The twist compares two tensor
+-- constraints on a fixed underlying functor. Prove that the underlying functors are isomorphic
+-- under one-sided rigidity.
+#check QuasiFiberStructure.twist_comp
 
 -- Remark 5.12.10 · p. 112. Uniqueness can fail for an infinite category: fiber functors on complex
 -- Rep(SL₂) may send the standard representation to any integer dimension at least two.

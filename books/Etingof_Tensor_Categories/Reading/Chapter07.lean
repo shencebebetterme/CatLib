@@ -1,5 +1,13 @@
 module
 
+public import CatLib.FusionCategory.Dimension.MoritaConsequences
+public import CatLib.FusionCategory.Morita.BimoduleCenterEquivalence
+public import CatLib.FusionCategory.Rigidity.ConventionalComplex
+public import CatLib.FusionCategory.Sphericalization.PositivePivot
+public import CatLib.TensorCategory.Equivariantization.Dimension
+public import CatLib.TensorCategory.Module.BimoduleAbelian
+public import CatLib.TensorCategory.Module.GeneratorCriteria
+
 public import CatLib.TensorCategory.Module.ModuleFunctorAdjoints
 public import CatLib.TensorCategory.Module.ExactModuleConverse
 public import CatLib.TensorCategory.Module.InternalHomExactness
@@ -36,10 +44,10 @@ open CategoryTheory MonoidalCategory
 -- triangle.
 #check MonoidalLeftAction
 
--- Proposition 7.1.3 · p. 132. Statement only for the full correspondence of monoidal structures.
--- Passing to the curried action gives a strong monoidal functor to endofunctors. The monoidal opposite
--- accounts for Mathlib's composition order; the inverse construction recovers the functor up to
--- isomorphism.
+-- Proposition 7.1.3 · p. 132. Module category structures on M correspond to monoidal functors from
+-- C into the endofunctors of M. Partial proof. Currying and its inverse recover the functor up to
+-- isomorphism. Prove both inverse laws as a correspondence of monoidal structures, with
+-- composition in Mathlib’s reversed order.
 #check MonoidalLeftAction.curriedActionMopMonoidal
 #check MonoidalLeftAction.actionOfMonoidalFunctorToEndofunctorMop
 #check MonoidalLeftAction.curriedActionActionOfMonoidalFunctorToEndofunctorMopIso
@@ -88,8 +96,10 @@ open CategoryTheory MonoidalCategory
 -- over k. The action is k-bilinear on morphisms and exact in its C argument.
 #check LinearModuleCategory
 
--- Proposition 7.3.3 · p. 135. Statement only. Such actions correspond to exact monoidal functors
--- from C into left exact endofunctors of M.
+-- Proposition 7.3.3 · p. 135. Such actions correspond to exact monoidal functors from C into left
+-- exact endofunctors of M. Partial proof. Currying is monoidal. Identify the left-exact
+-- endofunctor subcategory and prove exactness and the inverse correspondence.
+#check MonoidalLeftAction.curriedActionMopMonoidal
 
 -- Proposition 7.3.4 · p. 135. Statement only. Componentwise action and coherence maps give the
 -- direct sum of two C-module categories a C-action.
@@ -159,8 +169,10 @@ open CategoryTheory MonoidalCategory
 -- projective object mapping onto it.
 #check enoughProjectives_of_exactModuleAction
 
--- Corollary 7.6.2 · p. 139. Statement only. An exact module category with finitely many isomorphism
--- classes of simples is finite.
+-- Corollary 7.6.2 · p. 139. An exact module category with finitely many isomorphism classes of
+-- simples is finite. Acting on a projective presentation of the unit supplies enough projectives.
+-- Finite simple rank then gives a projective separator.
+#check finiteAbelian_of_exactModuleAction
 
 -- Lemma 7.6.3 · p. 139. Acting by a projective in an exact module category
 -- splits monomorphisms. The dual-action adjunction then gives injectivity.
@@ -173,11 +185,18 @@ open CategoryTheory MonoidalCategory
 
 -- Remark 7.6.5 · p. 139. Such module categories are quasi-Frobenius.
 
--- Lemma 7.6.6 · p. 139. Statement only. For simples X and Y, the condition that Y occur in L ⊙ X
--- for some L defines an equivalence relation.
+-- Lemma 7.6.6 · p. 139. For simples X and Y, the condition that Y occur in L ⊙ X for some L
+-- defines an equivalence relation. Partial proof. Simple quotients give the relation for
+-- semisimple module categories. Handle arbitrary composition factors under exact actions.
+#check simpleActionOrbit.refl
+#check simpleActionOrbit.symm
+#check simpleActionOrbit.trans
 
--- Proposition 7.6.7 · p. 140. Statement only. An exact module category decomposes into the direct
--- sum of the exact subcategories associated to these equivalence classes.
+-- Proposition 7.6.7 · p. 140. An exact module category decomposes into the direct sum of the exact
+-- subcategories associated to these equivalence classes. Partial proof. Semisimple orbit
+-- components are indecomposable. Prove the direct-sum equivalence and exactness for general exact
+-- modules.
+#check simpleActionOrbit.indecomposable
 
 -- Definition 7.6.8 · p. 140. Definition in prose. The indecomposable summands in (7.9) are its
 -- components.
@@ -196,8 +215,10 @@ open CategoryTheory MonoidalCategory
 -- Example 7.7.1 · p. 140. Modules over upper triangular two-by-two matrices form an indecomposable
 -- Vec-module category whose Grothendieck module decomposes.
 
--- Proposition 7.7.2 · p. 141. Statement only. The Grothendieck module of an indecomposable exact
--- module category is irreducible as a positive based module.
+-- Proposition 7.7.2 · p. 141. The Grothendieck module of an indecomposable exact module category
+-- is irreducible as a positive based module. Partial proof. Semisimple reachability gives the
+-- orbit argument. Prove irreducibility of the based module for general exact actions.
+#check IsIndecomposableSemisimpleAction.exists_translate_epi
 
 /-! ### §7.8. Algebras in multitensor categories -/
 
@@ -273,8 +294,10 @@ end
 -- simultaneously left and right A-linear.
 #check IsSeparableAlgebraObject
 
--- Proposition 7.8.30 · p. 146. Statement only. Right modules over a separable algebra in a fusion
--- category form a semisimple category.
+-- Proposition 7.8.30 · p. 146. Right modules over a separable algebra in a fusion category form a
+-- semisimple category. The separation of the module monad splits every module over the separable
+-- algebra.
+#check RightModules.semisimple_of_fusion
 
 -- Remark 7.8.31 · p. 146. A separable algebra in a fusion category is exact.
 
@@ -341,15 +364,22 @@ end
 
 /-! ### §7.10. Characterization of module categories in terms of algebras -/
 
--- Theorem 7.10.1 · p. 150. Statement only. If [m,−] is right exact and each object is a quotient of
--- X ⊙ m for some X, then [m,−] is an equivalence to right modules over [m,m].
+-- Theorem 7.10.1 · p. 150. If [m,−] is right exact and each object is a quotient of X ⊙ m for some
+-- X, then [m,−] is an equivalence to right modules over [m,m]. The quotient hypothesis makes
+-- evaluation epic. Monadic reconstruction then gives an equivalence of module categories.
+#check ModuleInternalHom.epi_eval_of_generator
+#check ModuleInternalHom.reconstructionOfGenerator
 
 -- Example 7.10.2 · p. 151. For a generator X of the regular module category, Y ↦ Y ⊗ X* gives an
 -- equivalence to right modules over X ⊗ X*, and Y ↦ X ⊗ Y gives the equivalence to left modules.
 
--- Corollary 7.10.5 · p. 152. Statement only. Finite module categories are categories of right
--- modules over internal algebras; for an exact module category and a positive Grothendieck
--- generator m one may take [m,m].
+-- Corollary 7.10.5 · p. 152. Finite module categories are categories of right modules over
+-- internal algebras; for an exact module category and a positive Grothendieck generator m one may
+-- take [m,m]. Partial proof. Finite semisimple categories and right-exact internal Homs with a
+-- generator are covered. Construct such Homs in the full finite case and prove the exact-case
+-- generator criterion.
+#check ModuleInternalHom.exists_moduleEquivalence
+#check ModuleInternalHom.reconstructionOfGenerator
 
 -- Corollary 7.10.7 · p. 152. Statement only. For finite-dimensional H, V ↦ V ⊗ H* identifies Vec
 -- with left H*-modules in Rep(H), and H* # H identifies with the full matrix algebra End_k(H*).
@@ -365,12 +395,18 @@ end
 
 /-! ### §7.11. Categories of module functors -/
 
--- Proposition 7.11.1 · p. 154. Statement only. Right-exact module functors between right-module
--- categories over A and B are realized by tensoring over A with (A,B)-bimodules. In particular the
--- functor category is abelian.
+-- Proposition 7.11.1 · p. 154. Right-exact module functors between right-module categories over A
+-- and B are realized by tensoring over A with (A,B)-bimodules. In particular the functor category
+-- is abelian. Evaluation at the regular module inverts relative tensor product. Left actions on
+-- right modules give abelianness.
+#check tensorByBimodule.bimoduleEquivalence
+#check tensorByBimodule.functorCategoryAbelian
 
--- Lemma 7.11.3 · p. 154. Statement only. Over a multitensor category with enough projectives,
--- composition is biexact for three finite exact module categories.
+-- Lemma 7.11.3 · p. 154. Over a multitensor category with enough projectives, composition is
+-- biexact for three finite exact module categories. Partial proof. Each additive module functor is
+-- exact under the stated action assumptions. Establish biexactness of composition in the functor
+-- categories themselves.
+#check additive_moduleFunctor_exact
 
 -- Lemma 7.11.4 · p. 154. Between finite exact module categories every additive k-linear
 -- module functor has both adjoints. The proof gives this for any locally finite target.
@@ -381,8 +417,12 @@ end
 -- the unit.
 #check moduleFunctor_preservesProjectives
 
--- Proposition 7.11.6 · p. 154. Statement only. With C finite multitensor and the module categories
--- finite and exact, their module-functor category is finite.
+-- Proposition 7.11.6 · p. 154. With C finite multitensor and the module categories finite and
+-- exact, their module-functor category is finite. Partial proof. The finite semisimple endofunctor
+-- case and bimodules over fusion categories are covered. Treat different exact modules over a
+-- finite multitensor category.
+#check DualModuleCategory.finiteMultitensor
+#check LeftActionModules.finiteAbelianBimodules
 
 /-! ### §7.12. Dual tensor categories and categorical Morita equivalence -/
 
@@ -402,8 +442,10 @@ end
 -- relative tensor product. The balanced product on bimodules is available in Mathlib.
 #check Bimod.tensorBimod
 
--- Lemma 7.12.6 · p. 155. Statement only. The simple summands of the dual unit are the projector
--- functors onto the indecomposable components of M.
+-- Lemma 7.12.6 · p. 155. The simple summands of the dual unit are the projector functors onto the
+-- indecomposable components of M. Partial proof. For a nonzero indecomposable semisimple module
+-- over a fusion category the dual unit is simple. Identify all component projectors in general.
+#check DualModuleCategory.finiteTensor
 
 -- Lemma 7.12.7 · p. 156. Statement only. An exact module category is exact over its dual.
 
@@ -416,8 +458,12 @@ end
 
 -- Remark 7.12.10 · p. 156. The subsequent duality statements assume faithfulness.
 
--- Theorem 7.12.11 · p. 156. Statement only. For a faithful exact action, the canonical action
--- functor identifies C with its double dual relative to M.
+-- Theorem 7.12.11 · p. 156. For a faithful exact action, the canonical action functor identifies C
+-- with its double dual relative to M. Partial proof. The double action is an equivalence for
+-- nonzero finite semisimple modules over fusion categories and for the regular action. Extend to
+-- general faithful exact actions.
+#check DualModuleCategory.doubleDualIsEquivalence
+#check DualModuleCategory.regularDoubleDualIsEquivalence
 
 -- Remark 7.12.12 · p. 157. The double-dual equivalence is the counterpart of the double centralizer
 -- theorem for faithful projective modules.
@@ -440,8 +486,13 @@ end
 #check MoritaDualEquivalence
 #check AreCategoricallyMoritaEquivalent
 
--- Proposition 7.12.18 · p. 158. Statement only. Categorical Morita equivalence is reflexive,
--- symmetric and transitive.
+-- Proposition 7.12.18 · p. 158. Categorical Morita equivalence is reflexive, symmetric and
+-- transitive. Partial proof. The regular module gives reflexivity. Symmetry and transitivity use
+-- the fusion center criterion over an algebraically closed field of characteristic zero. General
+-- finite tensor categories remain.
+#check areCategoricallyMoritaEquivalent_refl
+#check AreCategoricallyMoritaEquivalent.symm
+#check AreCategoricallyMoritaEquivalent.trans
 
 -- Example 7.12.19 · p. 158. The dual of Vec_G relative to Vec is Rep(G).
 
@@ -483,14 +534,21 @@ end
 -- Remark 7.13.4 · p. 163. The monoidal forgetful functor returns the underlying object.
 #check Center.forget
 
--- Proposition 7.13.8 · p. 163. Statement only. The center is the dual of C ⊠ Cᵒᵖ relative to its
--- regular bimodule C. In particular the center of a finite multitensor category is finite.
+-- Proposition 7.13.8 · p. 163. The center is the dual of C ⊠ Cᵒᵖ relative to its regular bimodule
+-- C. In particular the center of a finite multitensor category is finite. Partial proof. The
+-- fusion center is finite in characteristic zero. Central translation covers semisimple bimodules
+-- with dual right action. Identify the Deligne-product dual and extend to finite multitensor
+-- categories.
+#check fusionCategory_center
+#check FiniteSemisimpleBimoduleCategory.centralEndofunctor_isEquivalence
 
 -- Remark 7.13.10 · p. 163. This endofunctor description corresponds to realizing the center of a
 -- ring as its regular bimodule endomorphisms.
 
--- Corollary 7.13.11 · p. 163. Statement only. Every object of a finite multitensor category is a
--- subquotient of the underlying object of some central object.
+-- Corollary 7.13.11 · p. 163. Every object of a finite multitensor category is a subquotient of
+-- the underlying object of some central object. Partial proof. The split counit exhibits objects
+-- as retracts in the fusion case. Establish subquotient dominance without semisimplicity.
+#check FusionCenter.centralInductionCounitSplitEpi
 
 /-! ### §7.14. The quantum double construction for Hopf algebras -/
 
@@ -526,25 +584,40 @@ end
 
 -- The faithful exact module category in this section is finite.
 
--- Theorem 7.16.1 · p. 166. Statement only. For a faithful exact M, the dual of C ⊠ C*_M at M
--- identifies canonically with Z(C).
+-- Theorem 7.16.1 · p. 166. For a faithful exact M, the dual of C ⊠ C*_M at M identifies
+-- canonically with Z(C). Partial proof. Central translation is an equivalence for nonzero finite
+-- semisimple bimodules whose right action realizes the dual. Compare with the Deligne-product
+-- action and extend to faithful exact modules.
+#check DualModuleCategory.centerActionIsEquivalenceOfDoubleDual
+#check FiniteSemisimpleBimoduleCategory.centralEndofunctor_isEquivalence
 
--- Corollary 7.16.2 · p. 167. Statement only. C and its dual relative to an exact indecomposable
--- module category have tensor-equivalent centers.
+-- Corollary 7.16.2 · p. 167. C and its dual relative to an exact indecomposable module category
+-- have tensor-equivalent centers. Partial proof. The comparison uses a double-action equivalence,
+-- available for fusion Morita witnesses. Remove that condition for arbitrary exact indecomposable
+-- modules.
+#check DualModuleCategory.centerEquivalence
+#check AreCategoricallyMoritaEquivalent.equivalentCenters
 
 -- Remark 7.16.3 · p. 167. For M = Mod_C(A), the center equivalence sends Z to Z ⊗ A with left
 -- action induced by moving A past Z by its half-braiding.
 
 -- Remark 7.16.4 · p. 167. The equivalence of centers preserves braiding, as proved in 8.5.3.
 
--- Proposition 7.16.5 · p. 167. Statement only. For F : Z(C) → C and its right adjoint I, FI(1) is
--- the tensor image of *A. For tensor C, FPdim(I(1)) equals FPdim(C).
+-- Proposition 7.16.5 · p. 167. For F : Z(C) → C and its right adjoint I, FI(1) is the tensor image
+-- of *A. For tensor C, FPdim(I(1)) equals FPdim(C). Partial proof. The FP dimension equality holds
+-- for fusion categories in characteristic zero. Prove the dual-algebra identification of FI(1) and
+-- general finite tensor formula.
+#check FusionCenter.canonicalAlgebra_dimension
 
--- Theorem 7.16.6 · p. 168. Statement only. The Frobenius–Perron dimension of the center of a finite
--- tensor category is FPdim(C)².
+-- Theorem 7.16.6 · p. 168. The Frobenius–Perron dimension of the center of a finite tensor
+-- category is FPdim(C)². Partial proof. The center square formula holds for fusion categories in
+-- characteristic zero. Extend to nonsemisimple finite tensor categories and other characteristics.
+#check FusionCenter.globalFPDim_center
 
--- Corollary 7.16.7 · p. 168. Statement only. Categorical Morita equivalence preserves
--- Frobenius–Perron dimension.
+-- Corollary 7.16.7 · p. 168. Categorical Morita equivalence preserves Frobenius–Perron dimension.
+-- Partial proof. The global FP dimensions agree for fusion Morita witnesses over algebraically
+-- closed fields. Prove invariance for finite tensor categories.
+#check AreCategoricallyMoritaEquivalent.globalFPDim
 
 /-! ### §7.17. Duality for tensor functors and Lagrange’s Theorem -/
 
@@ -565,8 +638,11 @@ end
 -- Proposition 7.17.5 · p. 171. Statement only. For a finite indecomposable multitensor category,
 -- the off-diagonal block Cᵢₖ gives a Morita equivalence of its diagonal blocks.
 
--- Theorem 7.17.6 · p. 171. Statement only. For a tensor subcategory C in finite tensor D,
--- FPdim(D)/FPdim(C) is an algebraic integer.
+-- Theorem 7.17.6 · p. 171. For a tensor subcategory C in finite tensor D, FPdim(D)/FPdim(C) is an
+-- algebraic integer. Partial proof. The index is integral for fusion inclusions in characteristic
+-- zero. The general finite tensor subcategory theorem remains.
+#check categoricalLagrange
+#check ClosedSimpleClasses.fpIndex_isIntegral
 
 -- Remark 7.17.7 · p. 172. For graded vector spaces this is Lagrange's theorem for subgroups of
 -- finite groups.
@@ -619,14 +695,22 @@ end
 
 /-! ### §7.19. Radford’s isomorphism for the fourth dual -/
 
--- Theorem 7.19.1 · p. 177. Statement only. The double left dual of V is naturally monoidally
--- isomorphic to D ⊗ (double right dual of V) ⊗ D⁻¹.
+-- Theorem 7.19.1 · p. 177. The double left dual of V is naturally monoidally isomorphic to D ⊗
+-- (double right dual of V) ⊗ D⁻¹. Partial proof. The complex fusion case has a monoidal
+-- fourth-dual comparison. Prove the distinguished-object conjugation formula without
+-- semisimplicity.
+#check BalancedCover.fourthDual_monoidal
 
--- Corollary 7.19.2 · p. 177. Statement only. Some positive powers, with the same exponent, of the
--- left and right double-dual functors are monoidally isomorphic.
+-- Corollary 7.19.2 · p. 177. Some positive powers, with the same exponent, of the left and right
+-- double-dual functors are monoidally isomorphic. Partial proof. The complex fusion comparison
+-- controls the fourth dual. Derive common powers for finite tensor categories with nontrivial
+-- distinguished object.
+#check BalancedCover.fourthDual_monoidal
 
--- Corollary 7.19.3 · p. 177. Statement only. In a fusion category the identity and the fourth dual
--- are canonically monoidally isomorphic.
+-- Corollary 7.19.3 · p. 177. In a fusion category the identity and the fourth dual are canonically
+-- monoidally isomorphic. Partial proof. The balanced comparison gives monoidality over ℂ. Compare
+-- it to the canonical Radford construction and extend the field.
+#check BalancedCover.fourthDual_monoidal
 
 -- Remark 7.19.4 · p. 177. The square of a pivotal structure and the canonical fourth-dual
 -- identification differ by a monoidal automorphism of the identity.
@@ -680,26 +764,37 @@ end
 -- Corollary 7.21.6 · p. 180. Statement only. For a fusion category, the trace of the comparison A
 -- ≅ A** is the scalar dim(C).
 
--- Theorem 7.21.7 · p. 180. Statement only. The comparison δ_X of double duals is characterized on
--- simples by Trᴸ(φ⁻¹) Trᴸ(φ ∘ δ_X⁻¹) = |X|², with φ as on p. 180.
+-- Theorem 7.21.7 · p. 180. The comparison δ_X of double duals is characterized on simples by
+-- Trᴸ(φ⁻¹) Trᴸ(φ ∘ δ_X⁻¹) = |X|², with φ as on p. 180. Partial proof. The balanced lift satisfies
+-- a trace normalization over ℂ. Derive the specified characterization for arbitrary comparisons
+-- and the canonical δ.
+#check BalancedCover.balanced_simple
 
--- Corollary 7.21.8 · p. 180. Statement only. In a fusion category, for φ : V → **V the left trace
--- of φ* is the left trace of δᵥ⁻¹ ∘ φ.
+-- Corollary 7.21.8 · p. 180. In a fusion category, for φ : V → **V the left trace of φ* is the
+-- left trace of δᵥ⁻¹ ∘ φ. Partial proof. The balanced comparison is compatible with mates over ℂ.
+-- Prove the trace identity for arbitrary maps using the canonical δ.
+#check BalancedCover.comparison_mate
 
 -- Definition 7.21.9 · p. 181. Definition in prose. A lift consists of X and f : X → X** with f**
 -- ∘ f = gₓ. In the fusion case g is canonical. For multifusion categories in characteristic zero
 -- the construction uses a chosen compatible g. Semisimplicity of the order-two equivariantization
 -- requires characteristic other than two.
 
--- Corollary 7.21.10 · p. 181. Statement only. The pivotalization of a fusion category formed with
--- the canonical fourth-dual identification carries a spherical structure.
+-- Corollary 7.21.10 · p. 181. The pivotalization of a fusion category formed with the canonical
+-- fourth-dual identification carries a spherical structure. Partial proof. CatLib builds a
+-- spherical fusion cover over ℂ from its balanced fourth-dual comparison. Identify the canonical
+-- presentation and extend the field.
+#check BalancedCover.coverFusionCategory
+#check BalancedCover.coverPivotal_spherical
 
 -- Remark 7.21.11 · p. 181. The characteristic-zero multifusion pivotalization doubles categorical
 -- dimension. For a fusion category, pivotalization also doubles Frobenius–Perron dimension.
 
--- Theorem 7.21.12 · p. 181. Global dimension is nonzero for every fusion category
--- over an algebraically closed field of characteristic zero. Over ℂ each simple
--- object has positive real squared norm.
+-- Theorem 7.21.12 · p. 181. Over an algebraically closed field of characteristic zero every block
+-- of an indecomposable multifusion category has nonzero dimension. Over ℂ squared norms are
+-- positive and the dimension is at least one, strictly so for any nontrivial C. Partial
+-- proof. Fusion nonvanishing and complex positivity are proved. Treat each block of an
+-- indecomposable multifusion category and the strict bound for nontrivial categories.
 #check FusionCenter.categoricalDimOfIso_ne_zero
 #check FusionCenter.squaredNormOfIso_positive
 
@@ -711,11 +806,18 @@ end
 -- embedding into ℂ.
 #check IsTotallyPositiveAlgebraic
 
--- Proposition 7.21.14 · p. 182. Statement only. Squared norms of simples are totally positive;
--- dim(C) − 1 is totally nonnegative in characteristic zero.
+-- Proposition 7.21.14 · p. 182. Squared norms of simples are totally positive; dim(C) − 1 is
+-- totally nonnegative in characteristic zero. Partial proof. Both inequalities hold for every
+-- rational automorphism of ℂ on complex fusion categories. Extend from complex inputs to arbitrary
+-- algebraically closed fields of characteristic zero.
+#check squaredNorm_conjugate_positive
+#check intrinsicDimension_sub_one_totallyNonnegative
 
 -- Proposition 7.21.15 · p. 182. Statement only. In characteristic zero, equivariantization of a
--- fusion category multiplies its categorical dimension by the group order.
+-- fusion category multiplies its categorical dimension by the group order. The available formula
+-- computes FP dimension. Prove the categorical dimension identity for arbitrary
+-- characteristic-zero fusion categories, without pseudo-unitarity.
+#check EquivariantObject.globalFPDim
 
 -- Proposition 7.21.16 · p. 182. Statement only. For a fusion category the endomorphism ε m Δ e is
 -- independent of the chosen self-duality of the canonical algebra.
@@ -745,7 +847,10 @@ end
 -- Rep(G) is (Λⁿ Lie G)^G.
 
 -- Proposition 7.22.7 · p. 185. Statement only. The Davydov–Yetter complex of C identifies with the
--- canonical algebra's Hochschild complex described on p. 185.
+-- canonical algebra's Hochschild complex described on p. 185. The comparison is with a cobar
+-- complex. Construct the Hochschild comparison for the canonical algebra, including its
+-- differential.
+#check DavydovYetter.Multilinear.comparisonIso
 
 -- Example 7.22.8 · p. 185. In the fusion case A⁽ⁿ⁾ decomposes as a sum indexed by n-tuples of
 -- simples, with the last n factors given by the duals in reverse order.

@@ -33,7 +33,8 @@ private theorem root_sq (z : ℂ) : root z ^ 2 = z := by
     apply Complex.ext <;> simp [h.1]
   · exact (IsAlgClosed.exists_pow_nat_eq z (by decide : 0 < 2)).choose_spec
 
-private theorem lift_eq_of_trace_eq {X : C} [Simple X] (f g : X ≅ (doubleDual C).obj X)
+/-- On a simple object the quantum trace determines a comparison with its double dual. -/
+theorem lift_eq_of_trace_eq {X : C} [Simple X] (f g : X ≅ (doubleDual C).obj X)
     (h : quantumDimension ℂ f.hom = quantumDimension ℂ g.hom) : f.hom = g.hom := by
   obtain ⟨c, hc⟩ := endomorphism_simple_eq_smul_id ℂ (f.hom ≫ g.inv)
   have hf : c • g.hom = f.hom := by simpa [Linear.smul_comp] using hc =≫ g.hom

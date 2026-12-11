@@ -1,5 +1,12 @@
 module
 
+public import CatLib.FusionCategory.Center.CharacterProjector
+public import CatLib.FusionCategory.DeligneProduct
+public import CatLib.FusionCategory.Grading.CentralSeries
+public import CatLib.FusionCategory.Pointed.Classification
+public import CatLib.FusionCategory.Sphericalization.Saturation
+public import CatLib.TensorCategory.Equivariantization.Dimension
+
 import CatLib.Models.TambaraYamagami.Dimension
 import CatLib.Models.TambaraYamagami.Pentagon
 
@@ -121,8 +128,12 @@ section Chapter04
 -- Proposition 4.2.10 · p. 67. Statement only. Finite ring categories with all left duals also admit
 -- all right duals.
 
--- Lemma 4.2.11 · p. 68. Statement only. Duality permutes the finite set of simple classes of each
--- fixed FP dimension. This step enters the proof of 4.2.10.
+-- Lemma 4.2.11 · p. 68. Duality permutes the finite set of simple classes of each fixed FP
+-- dimension. This step enters the proof of 4.2.10. Partial proof. In a fusion category duality
+-- preserves FP dimension and is involutive on classes. Derive the permutation assuming only one
+-- side of rigidity.
+#check fusionFPDim_dual_rep
+#check fusionDualClass_involutive
 
 -- Proposition 4.2.12 · p. 68. For an exact pairing X,Y and projective P, the objects P ⊗ X
 -- and Y ⊗ P are projective. This uses exactness of tensoring with the given dual.
@@ -141,9 +152,9 @@ section Chapter04
 -- copies of the algebraically closed ground field. The checked ingredient is its commutativity.
 #check tensorUnit_comp_comm
 
--- Corollary 4.3.2 · p. 69. In a multifusion category over an algebraically closed field, the
--- multiplicity of each simple in the tensor unit is at most one. Statement only for the
--- decomposition into pairwise nonisomorphic indecomposables in the general multiring setting.
+-- Corollary 4.3.2 · p. 69. In a multiring category the unit is a direct sum of pairwise
+-- nonisomorphic indecomposables. Partial proof. The multifusion multiplicity bound treats simple
+-- summands. Remove semisimplicity and decompose the unit into distinct indecomposable summands.
 #check tensorUnitMultiplicity_le_one
 
 -- Remark 4.3.4 · p. 69. If 𝟙 = ⊕ᵢ 𝟙ᵢ, the blocks Cᵢⱼ = 𝟙ᵢ ⊗ C ⊗ 𝟙ⱼ decompose C. Products vanish for
@@ -158,9 +169,10 @@ section Chapter04
 -- Cᵢⱼ and composition given by tensoring.
 #check Bicategory
 
--- Theorem 4.3.8 · p. 69. EGNO left duals suffice for simplicity of the unit in a ring category,
--- over any field. The multifusion multiplicity bound is checked over an algebraically closed
--- field. Statement only for the full multiring decomposition in (ii).
+-- Theorem 4.3.8 · p. 69. With left duals, the unit of a ring category is simple. In a multiring
+-- category it is a direct sum of pairwise nonisomorphic simples. Partial proof. Part (i) is
+-- proved, as is multiplicity-freeness for multifusion categories. Establish part (ii) for a
+-- multiring category with only the specified one-sided duals.
 #check tensorUnitMultiplicity_le_one
 #check RingCategory.simpleUnit
 #check FusionCategory.simpleUnit
@@ -189,10 +201,10 @@ section Chapter04
 
 /-! ### §4.5. Grothendieck ring and Frobenius-Perron dimension -/
 
--- Lemma 4.5.1 · p. 72. In a multifusion category over an algebraically closed field, left
--- multiplication by X is represented by M(X); the associator gives M(X ⊗ Y) = M(X)M(Y), with the
--- coefficients of (4.7). Statement only for the result on the free abelian group of simples in a
--- general multiring category.
+-- Lemma 4.5.1 · p. 72. Composition-factor multiplication on the free abelian group of simples of a
+-- multiring category is associative. Partial proof. The fusion matrix identities prove the
+-- multifusion case. Identify the exact-sequence presentation with the free group on simples beyond
+-- multifusion categories.
 #check fusionMatrix_tensor
 #check fusionMatrix_mul_eq_sum
 #check fusionClassBasis_mul_coeff
@@ -212,8 +224,10 @@ section Chapter04
 #check fusionMultiplicity_congr
 #check fusionMatrix
 
--- Proposition 4.5.4 · p. 72. Statement only. The Grothendieck ring of a ring category with left
--- duals is a transitive unital ℤ₊-ring.
+-- Proposition 4.5.4 · p. 72. The Grothendieck ring of a ring category with left duals is a
+-- transitive unital ℤ₊-ring. Partial proof. The fusion case supplies a based ring. Establish
+-- transitivity in the nonsemisimple, one-sided rigid setting.
+#check fusionBasedRingData_isFusion
 
 -- Example 4.5.5 · p. 72. For finite G, the left regular representation tensored with V is dim(V)
 -- copies of itself, and FPdim(V) is ordinary vector-space dimension. For the trivial group this
@@ -226,20 +240,29 @@ section Chapter04
 -- lifting property checks the exact-sequence and tensor-product equations.
 #check GrothendieckRing.lift_of
 
--- Proposition 4.5.7 · p. 73. Statement only. When the source and target tensor categories have
--- finitely many simple classes, a quasi-tensor functor preserves FP dimensions.
+-- Proposition 4.5.7 · p. 73. When the source and target tensor categories have finitely many
+-- simple classes, a quasi-tensor functor preserves FP dimensions. Partial proof. Additive functors
+-- preserving tensor products and the unit up to isomorphism suffice between fusion categories.
+-- Extend to nonsplit extensions and finite simple rank without semisimplicity.
+#check fusionFPDim_map
 
 -- Remark 4.5.8 · p. 73. The finite-simple-class condition matters for FPdim preservation. Block
 -- decomposition categorifies the Peirce decomposition.
 
 /-! ### §4.6. Deligne’s tensor product of tensor categories -/
 
--- Proposition 4.6.1 · p. 73. Statement only. The factorwise tensor product equips the Deligne
--- product of two multiring categories with a multiring structure. The ring and rigidity conditions
--- pass to the product.
+-- Proposition 4.6.1 · p. 73. The factorwise tensor product equips the Deligne product of two
+-- multiring categories with a multiring structure. The ring and rigidity conditions pass to the
+-- product. Partial proof. The construction realizes the product for fusion inputs. Supply the
+-- general multiring structure and compatibility.
+#check DeligneTensorProduct.ofFusion
+#check DeligneTensorProduct.ofFusionExteriorIso
 
--- Corollary 4.6.2 · p. 73. Statement only. Deligne products preserve the respective tensor,
--- multitensor, fusion and multifusion conditions.
+-- Corollary 4.6.2 · p. 73. Deligne products preserve the respective tensor, multitensor, fusion
+-- and multifusion conditions. Partial proof. The fusion product is available. Extend preservation
+-- to the multitensor, multifusion and nonsemisimple tensor cases.
+#check DeligneTensorProduct.ofFusion
+#check DeligneTensorProduct.fusionProduct_globalFPDim
 
 /-! ### §4.7. Quantum traces, pivotal and spherical categories -/
 
@@ -252,9 +275,15 @@ section Chapter04
 -- tensor category.
 #check TensorCategory.unitEndEquiv
 
--- Proposition 4.7.3 · p. 74. Statement only. Dualizing exchanges left and right trace, direct sums
--- add traces, tensor products multiply them, and moving an endomorphism around a trace applies the
--- double-dual functor to it.
+-- Proposition 4.7.3 · p. 74. Dualizing exchanges left and right traces, direct sums add traces,
+-- and cyclic permutation applies the double dual to the moved map. In a tensor category, traces
+-- multiply under tensor products. Partial proof. Cyclicity and the mate comparison are available,
+-- with sum and product formulas for pivotal dimensions. Prove both trace formulas for arbitrary
+-- maps to double duals.
+#check FusionCenter.leftQuantumTrace_cyclic
+#check PivotalStructure.rightTrace_eq_leftTrace_mate
+#check FusionCenter.pivotalDimension_biproduct
+#check FusionCenter.pivotalDimension_tensor
 
 -- Proposition 4.7.5 · p. 74. Statement only. Quantum trace splits as the sum of the traces on a
 -- stable subobject and its quotient, on both the left and right.
@@ -278,11 +307,16 @@ section Chapter04
 #check PivotalStructure.dim
 #check PivotalStructure.leftTrace_id
 
--- Proposition 4.7.12 · p. 74. Statement only. Pivotal dimension defines a ring character on the
--- Grothendieck ring.
+-- Proposition 4.7.12 · p. 74. Pivotal dimension defines a ring character on the Grothendieck ring.
+-- Partial proof. The character is constructed for complex fusion categories. General descent to
+-- exact-sequence relations needs 4.7.5.
+#check CharacterProjector.pivotalCharacter
+#check CharacterProjector.pivotalCharacter_of
 
--- Corollary 4.7.13 · p. 75. Statement only. Pivotal dimensions in a finite tensor category are
--- integral over the image of ℤ in k.
+-- Corollary 4.7.13 · p. 75. Pivotal dimensions in a finite tensor category are integral over the
+-- image of ℤ in k. Partial proof. The proof uses fusion matrices over an algebraically closed
+-- field. Extend it to finite tensor categories via 4.7.12.
+#check FusionCenter.pivotalDimension_isIntegral
 
 -- Definition 4.7.14 · p. 75. A spherical structure is a pivotal structure satisfying dim(X) =
 -- dim(X*) for every X. Mathlib writes the chosen dual Xᘁ.
@@ -307,10 +341,12 @@ section Chapter04
 -- 7.19.5.
 
 -- Question 4.8.3 · p. 76. As posed in this edition, does every semisimple tensor category admit a
--- pivotal structure? Does it admit a spherical structure? These existence predicates can be applied
--- separately to any such category.
+-- pivotal structure? Does it admit a spherical structure? These existence predicates can be
+-- applied separately to any such category. The criterion concerns complex fusion categories.
+-- Existence on a cover does not supply a pivot on the original category.
 #check AdmitsPivotalStructure
 #check AdmitsSphericalStructure
+#check IntrinsicSphericalization.spherical_iff_saturated_tensor
 
 -- Proposition 4.8.4 · p. 76. In a semisimple tensor category, an isomorphism from a simple
 -- object to its double dual has nonzero quantum trace for each of the two choices of duality.
@@ -323,10 +359,10 @@ section Chapter04
 
 /-! ### §4.9. Grothendieck rings of semisimple tensor categories -/
 
--- Proposition 4.9.1 · p. 76. For multifusion categories over an algebraically closed field, the
--- integral span of the simple fusion matrices has the stated basis, unit, duality and τ-pairing. A
--- simple tensor unit gives a fusion ring, canonically isomorphic to the exact-sequence
--- presentation. Statement only for general semisimple multitensor categories of infinite rank.
+-- Proposition 4.9.1 · p. 76. The Grothendieck ring of a semisimple multitensor category is based,
+-- and unital based for a tensor category. The finite cases give multifusion and fusion rings
+-- respectively. Partial proof. The multifusion and fusion conclusions are proved. Remove the
+-- finite-rank restriction and handle general semisimple multitensor categories.
 #check fusionClassBasis_mul_coeff
 #check multifusionBasedRingData_isMultifusion
 #check fusionBasedRingData_isFusion
@@ -352,8 +388,12 @@ section Chapter04
 -- Remark 4.10.2 · p. 78. Choosing bases of the multiplicity spaces expresses categorification as
 -- solving the associator and rigidity equations modulo changes of basis.
 
--- Proposition 4.10.3 · p. 78. Statement only. Categorifications of the group basis of ℤ[G], with
--- its labels fixed, correspond to H³(G,kˣ) via twisted G-graded vector spaces.
+-- Proposition 4.10.3 · p. 78. Categorifications of the group basis of ℤ[G], with its labels fixed,
+-- correspond to H³(G,kˣ) via twisted G-graded vector spaces. Partial proof. Pointed fusion
+-- categories have twisted graded models, and cohomologous twists are equivalent. Prove the
+-- fixed-label H³ bijection, including injectivity and arbitrary groups.
+#check PointedFusionCategory.exists_twistedGradedEquivalence
+#check TwistedGradedVec.equivalent_of_cohomologous
 
 -- Remark 4.10.4 · p. 78. Forgetting the labels also divides by the action of Out(G).
 
@@ -400,8 +440,10 @@ section Chapter04
 #check HasChevalleyProperty
 #check MultifusionCategory.hasChevalleyProperty
 
--- Proposition 4.12.4 · p. 81. Statement only. A tensor category whose simple objects are all
--- invertible has the Chevalley property.
+-- Proposition 4.12.4 · p. 81. A tensor category whose simple objects are all invertible has the
+-- Chevalley property. Partial proof. The semisimple case holds without pointedness. Deduce closure
+-- for arbitrary pointed categories from invertibility of simple objects.
+#check MultifusionCategory.hasChevalleyProperty
 
 -- Remark 4.12.5 · p. 81. Tensor categories satisfying this invertibility hypothesis are called
 -- pointed.
@@ -455,12 +497,18 @@ section Chapter04
 -- the representations factoring through G/Z(G). The same holds for reductive complex algebraic
 -- groups.
 
--- Proposition 4.14.7 · p. 84. Statement only. Serre tensor subcategories containing the adjoint
--- category correspond to subgroups of U(C) by taking the union of their homogeneous components.
+-- Proposition 4.14.7 · p. 84. Serre tensor subcategories containing the adjoint category
+-- correspond to subgroups of U(C) by taking the union of their homogeneous components. Partial
+-- proof. The neutral component is identified in the fusion case. Prove the two inverse subgroup
+-- and Serre-subcategory constructions.
+#check fusionUniversalGrading_neutral
 
--- Corollary 4.14.8 · p. 85. Statement only. Faithful gradings up to equivalence correspond to the
--- normal subgroups in the preceding description. The associated subcategory is the neutral
--- component.
+-- Corollary 4.14.8 · p. 85. Faithful gradings up to equivalence correspond to the normal subgroups
+-- in the preceding description. The associated subcategory is the neutral component. Partial
+-- proof. The universal factorization is available for fusion categories. Identify equivalent
+-- gradings by kernels and remove finite semisimplicity.
+#check fusionUniversalGrading_lift
+#check fusionUniversalGrading_faithful
 
 -- Remark 4.14.9 · p. 85. If the Grothendieck ring is commutative then U(C) is abelian.
 
@@ -523,8 +571,11 @@ section Chapter04
 -- irreducible representations of the central extension of its stabilizer with the prescribed scalar
 -- character.
 
--- Proposition 4.15.9 · p. 87. Statement only. The equivariant simple indexed by X and a stabilizer
--- representation V has FP dimension dim(V)[G:G_X]FPdim(X).
+-- Proposition 4.15.9 · p. 87. The equivariant simple indexed by X and a stabilizer representation
+-- V has FP dimension dim(V)[G:G_X]FPdim(X). Partial proof. Forgetting preserves FP dimension in
+-- the fusion setting. Compute the underlying orbit sum with the projective stabilizer
+-- multiplicity.
+#check EquivariantObject.fpDim_forget
 
 /-! ### §4.16. Multitensor categories over arbitrary fields -/
 

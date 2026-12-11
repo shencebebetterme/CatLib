@@ -1,5 +1,9 @@
 module
 
+public import CatLib.CategoryTheory.Abelian.ProjectiveGeneratorCriterion
+
+public import CatLib.CategoryTheory.Semisimple.Deligne
+
 public import CatLib.CategoryTheory.Abelian.FiniteLeftAdjoint
 public import CatLib.HopfAlgebra.GrouplikeLines
 public import CatLib.HopfAlgebra.FiniteDualCoalgebra
@@ -122,10 +126,10 @@ end
 #check HasFiniteLength
 #check ObjectCompositionSeries
 
--- Theorem 1.5.4 · p. 5. Jordan–Hölder factor uniqueness holds for every finite abelian category
--- over a field: any two composition series have the same multiset of simple isomorphism classes.
--- Mathlib also proves Jordan–Hölder for lattices. Statement only for the general abelian-category
--- theorem, including refinement of a given filtration.
+-- Theorem 1.5.4 · p. 5. Any filtration of a finite-length object in an abelian category refines to
+-- a composition series. Its multiset of simple factors is independent of the series. Partial
+-- proof. Factor uniqueness holds in finite abelian categories, and Mathlib treats lattices. Extend
+-- the finite case to arbitrary finite-length objects and refine a prescribed filtration.
 #check factors_eq_of_finiteAbelian
 #check CompositionSeries.jordan_holder
 
@@ -209,7 +213,7 @@ end
 /-! ### §1.8. Locally finite (artinian) and finite abelian categories -/
 
 -- Definition 1.8.1 · p. 9. Local finiteness means hom-finiteness and finite length of each object.
-#check LocallyFinite
+#check CatLib.LocallyFinite
 
 -- Remark 1.8.2 · p. 9. EGNO uses “artinian category” for its locally finite k-linear abelian categories.
 
@@ -281,6 +285,8 @@ end
 -- Proposition 1.8.17 · p. 11. Statement only. If every object of a locally finite abelian category occurs
 -- as a subquotient of a finite sum of copies of a single X, the category has a projective generator and
 -- is finite.
+-- The separator criterion proves the final step once one constructs a projective separator.
+#check FiniteAbelianCategory.ofProjectiveSeparator
 
 -- Definition 1.8.18 · p. 11. The image of an exact functor is the full subcategory on subquotients of its
 -- values.
@@ -355,12 +361,16 @@ end
 #check DeligneTensorProduct.liftIso
 #check DeligneTensorProduct.existsUnique_natTrans
 
--- Proposition 1.11.2 · p. 15. Part (ii): the universal property gives a comparison equivalence
--- between two Deligne products that identifies their exterior bifunctors. Statement only for
--- general existence, realization by tensoring coalgebras, biexactness and the Hom-space formula,
--- and exactness of the functor induced by a biexact bifunctor.
+-- Proposition 1.11.2 · p. 15. The locally finite Deligne product exists and is unique up to unique
+-- compatible equivalence. Coalgebras realize it by tensor product. The external product is biexact
+-- with the tensor Hom formula, and biexact bifunctors induce exact functors. Partial proof. The
+-- comparison gives uniqueness. CatLib constructs split semisimple products and labels their
+-- simples. General coalgebra realization, exactness and Hom comparison remain.
 #check DeligneTensorProduct.comparison
 #check DeligneTensorProduct.comparisonTensorIso
+#check DeligneTensorProduct.ofSplitSemisimple
+#check DeligneTensorProduct.simpleEquiv
+#check DeligneTensorProduct.simpleEquivRepIso
 
 /-! ### §1.12. The finite dual of an algebra -/
 
@@ -400,10 +410,12 @@ end
 -- Proposition 1.13.5 · p. 18. Statement only. A locally finite category is semisimple iff its first two
 -- coradical stages coincide; the corresponding coalgebra criterion is C₀=C₁.
 
--- Corollary 1.13.6 · p. 18. Statement only. For a pointed coalgebra the grouplikes form a basis of C₀. The
--- quotient C₁/C₀ is the sum over ordered grouplike pairs of skew-primitives modulo trivial ones. Mathlib
--- proves linear independence.
+-- Corollary 1.13.6 · p. 18. For a pointed coalgebra the grouplikes form a basis of C₀. The
+-- quotient C₁/C₀ is the sum over ordered grouplike pairs of skew-primitives modulo trivial ones.
+-- Mathlib proves linear independence. Partial proof. Grouplikes classify subcoalgebra lines and
+-- are independent. Identify the coradical span and compute the next layer.
 #check linearIndep_groupLikeVal
+#check groupLikeEquivSubcoalgebraLine
 
 -- Proposition 1.13.8 · p. 18. Statement only. A coalgebra homomorphism that is injective on the first
 -- coradical stage C₁ is injective on the whole coalgebra.

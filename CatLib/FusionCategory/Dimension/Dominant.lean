@@ -50,6 +50,33 @@ theorem faithful_of_fusionTensorFunctor : F.Faithful := by
   rw [fusionFPDim_of_isZero k z] at eq
   exact pos.ne' eq.symm
 
+/-- The counit of a dominant tensor functor gives `FPdim(Y) ≤ FPdim(UY)`
+for its right adjoint `U`. -/
+theorem fusionFPDim_le_adjoint_of_dominant {U : D ⥤ C} (dom : IsDominant F)
+    (a : F ⊣ U) (Y : D) : fusionFPDim k Y ≤ fusionFPDim k (U.obj Y) := by
+  let : Projective Y := projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) Y
+  let : Injective Y := injective_of_projective Y
+  let := dom.epi_counit a Y
+  have eq := fusionFPDim_kernel_add_of_epi k (a.counit.app Y)
+  change fusionFPDim k (F.obj (U.obj Y)) = _ + fusionFPDim k Y at eq
+  rw [fusionFPDim_map k F (fun A B => (Functor.Monoidal.μIso F A B).symm)
+    (Functor.Monoidal.εIso F).symm] at eq
+  rw [eq]
+  exact le_add_of_nonneg_left ENNReal.toReal_nonneg
+
+/-- EGNO 6.3.4 for fusion categories. Dominance bounds the dimension of the
+target by the dimension of the source. -/
+theorem globalFPDim_le_of_dominant [F.Linear k] (dom : IsDominant F) :
+    fusionGlobalFPDim (C := D) k ≤ fusionGlobalFPDim (C := C) k := by
+  let := SimpleClass.fintype k C
+  let := SimpleClass.fintype k D
+  obtain ⟨U, ⟨a⟩⟩ := SemisimpleAdjoint.exists_rightAdjoint k F
+  rw [fusionGlobalFPDim_adjoint_sum k a, fusionGlobalFPDim_numbering k (Equiv.refl (SimpleClass D))]
+  refine Finset.sum_le_sum fun j _ => ?_
+  rw [sq]
+  exact mul_le_mul_of_nonneg_left (fusionFPDim_le_adjoint_of_dominant k F dom a j.rep)
+    (fusionFPDim_rep_pos k j).le
+
 /-- A dominant linear tensor functor `C → D` between fusion categories over an algebraically closed field is an
 equivalence precisely when `FPdim(C) = FPdim(D)`. -/
 theorem isEquivalence_iff_globalFPDim_of_dominant [F.Linear k] (dom : IsDominant F) :
@@ -75,12 +102,8 @@ theorem isEquivalence_iff_globalFPDim_of_dominant [F.Linear k] (dom : IsDominant
     (Functor.Monoidal.εIso F).symm X
   let d (j : SimpleClass D) := fusionFPDim k j.rep
   let err (j : SimpleClass D) := fusionFPDim k (U.obj j.rep) - d j
-  have nonneg (j : SimpleClass D) : 0 ≤ err j := by
-    have eq := fusionFPDim_kernel_add_of_epi k (a.counit.app j.rep)
-    change fusionFPDim k (F.obj (U.obj j.rep)) = _ + d j at eq
-    rw [fmap] at eq
-    dsimp only [err]
-    linarith [show 0 ≤ fusionFPDim k (kernel (a.counit.app j.rep)) from ENNReal.toReal_nonneg]
+  have nonneg (j : SimpleClass D) : 0 ≤ err j :=
+    sub_nonneg.mpr (fusionFPDim_le_adjoint_of_dominant k F dom a j.rep)
   have zero : ∑ j, d j * err j = 0 := by
     rw [fusionGlobalFPDim_adjoint_sum k a,
       fusionGlobalFPDim_numbering k (Equiv.refl (SimpleClass D))] at dim

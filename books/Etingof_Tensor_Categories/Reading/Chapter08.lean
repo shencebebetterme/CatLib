@@ -1,5 +1,23 @@
 module
 
+public import CatLib.FusionCategory.Center.DeligneFactorization
+public import CatLib.FusionCategory.Center.MoritaCriterion
+public import CatLib.FusionCategory.Center.ProjectiveCongruence
+public import CatLib.FusionCategory.Finiteness.RankFiniteness
+public import CatLib.FusionCategory.Grading.ComponentCenterLift
+public import CatLib.FusionCategory.Grading.ComponentFactorSystem
+public import CatLib.FusionCategory.Grading.RealizeComparisons
+public import CatLib.FusionCategory.MugerIntersection
+public import CatLib.FusionCategory.Witt.Cancellation
+public import CatLib.FusionCategory.Witt.CentralFunctor
+public import CatLib.Modular.CategoricalVerlinde
+public import CatLib.Modular.MugerCriterion
+public import CatLib.TensorCategory.Crossed.Nondegenerate
+public import CatLib.TensorCategory.Crossed.Trivial
+public import CatLib.TensorCategory.Deequivariantization.CanonicalEmbedding
+public import CatLib.TensorCategory.Deequivariantization.FunctorRecovery
+public import CatLib.TensorCategory.Equivariantization.RepFullyFaithful
+
 import CatLib.Modular.Centralizer
 
 public import CatLib.TensorCategory.Ribbon.RibbonStructures
@@ -179,8 +197,12 @@ open CategoryTheory MonoidalCategory
 -- central object. The center in Mathlib uses the outward-facing half-braiding.
 #check Center.braidedCategoryCenter
 
--- Proposition 8.5.3 · p. 207. Statement only. For an indecomposable exact module M of finite tensor
--- C, Z(C*_M) is braided equivalent to Z(C) with reversed braiding.
+-- Proposition 8.5.3 · p. 207. For an indecomposable exact module M of finite tensor C, Z(C*_M) is
+-- braided equivalent to Z(C) with reversed braiding. Partial proof. CatLib uses the monoidal
+-- opposite in the Morita dual. Undo that convention and prove the reversed braiding comparison for
+-- general exact modules.
+#check DualModuleCategory.centerEquivalence
+#check MoritaDualEquivalence.braidedCenterEquivalence
 
 -- Example 8.5.4 · p. 207. A central G-graded space is a G-equivariant vector bundle on G for
 -- conjugation. Simple finite-group examples are labeled by conjugacy classes and irreducibles of
@@ -191,18 +213,24 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §8.6. Factorizable braided tensor categories -/
 
--- Proposition 8.6.1 · p. 208. Statement only for the combined functor from the Deligne product. The
--- original and reverse braidings furnish fully faithful braided lifts from C and Cʳᵉᵛ to Z(C); together
--- they induce the functor (8.18). The two checked results establish the single-factor lift for any
--- chosen braiding.
+-- Proposition 8.6.1 · p. 208. The braided lifts from C and Cʳᵉᵛ to Z(C) are fully faithful and
+-- combine to give a braided tensor functor from their Deligne product. Partial proof.
+-- The pair is braided before descent. The Deligne equivalence uses nondegenerate fusion inputs in
+-- characteristic zero. Supply the general tensor lift without nondegeneracy.
 #check centerOfBraided_preservesBraiding
 #check centerOfBraidedFullyFaithful
+#check FusionCenter.pairFunctorBraided
+#check FusionCenter.pairBilinear
+#check FusionCenter.braidedDeligneFactorization
 
 -- Definition 8.6.2 · p. 209. Definition in prose. A braided tensor category is factorizable when
 -- its canonical functor C ⊠ Cʳᵉᵛ → Z(C) is an equivalence.
 
--- Proposition 8.6.3 · p. 209. Statement only. The center of a finite tensor category is
--- factorizable.
+-- Proposition 8.6.3 · p. 209. The center of a finite tensor category is factorizable. Partial
+-- proof. For fusion inputs in characteristic zero, the center is nondegenerate and its two copies
+-- give the factorization. Extend to finite tensor categories.
+#check FusionCenter.isMugerNondegenerate_center
+#check FusionCenter.braidedDeligneFactorization
 
 /-! ### §8.7. Module categories over braided tensor categories -/
 
@@ -225,14 +253,20 @@ open CategoryTheory MonoidalCategory
 -- Remark 8.8.7 · p. 212. The forgetful functor from the center is central via the identity lift.
 -- Every braided functor gains a central structure by composing with the lift of 8.6.1.
 
--- Proposition 8.8.8 · p. 212. Statement only. The right adjoint of a central tensor functor takes
--- the tensor unit to a commutative algebra.
+-- Proposition 8.8.8 · p. 212. The right adjoint of a central tensor functor takes the tensor unit
+-- to a commutative algebra. Apply the adjoint construction to the composite of the braided central
+-- lift with the forgetful functor.
+#check TensorFunctor.inducedUnit_commutative
 
 -- Example 8.8.9 · p. 213. For Rep(G) → Vec that algebra is Fun(G); the forgetful functor from the
 -- center of twisted graded spaces gives the algebra of functions on G in the center.
 
--- Proposition 8.8.10 · p. 213. Statement only. For commutative algebra A, the free-module functor X
--- ↦ X ⊗ A is central.
+-- Proposition 8.8.10 · p. 213. For commutative algebra A, the free-module functor X ↦ X ⊗ A is
+-- central. Partial proof. CatLib constructs the lift from the reverse braiding with the positive
+-- module convention and explicit coequalizer hypotheses. Match the book’s module convention and
+-- discharge preservation.
+#check CentralCondensation.induction
+#check CentralCondensation.inductionBraided
 
 /-! ### §8.9. The Drinfeld morphism -/
 
@@ -350,19 +384,29 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §8.12. Characterization of Morita equivalence -/
 
--- Lemma 8.12.1 · p. 221. Statement only. For the right adjoint I_C of the center forgetful functor,
--- I_C(X) represents the Z(C)-internal Hom [1,X].
+-- Lemma 8.12.1 · p. 221. For the right adjoint I_C of the center forgetful functor, I_C(X)
+-- represents the Z(C)-internal Hom [1,X]. Apply the general representing construction to central
+-- forgetting. Its representing object is the right adjoint applied to X.
+#check TensorFunctor.unitInternalHom
+#check TensorFunctor.unitInternalHom_eval
 
--- Lemma 8.12.2 · p. 222. Statement only. A = I_C(1) is a commutative algebra in Z(C); I_C
--- identifies C with right A-modules there, and this equivalence respects the relative tensor
--- structure.
+-- Lemma 8.12.2 · p. 222. A = I_C(1) is a commutative algebra in Z(C); I_C identifies C with right
+-- A-modules there, and this equivalence respects the relative tensor structure. Partial proof. The
+-- commutative algebra and monoidal reconstruction are available for fusion inputs. Extend descent
+-- and the relative tensor comparison to finite tensor categories.
+#check FusionCenter.canonicalAlgebra
+#check FusionCenter.canonicalAlgebraModules
+#check FusionCenter.canonicalAlgebraModulesMonoidal
 
--- Theorem 8.12.3 · p. 222. Statement only. Two finite tensor categories are categorically Morita
--- equivalent exactly when their centers are braided equivalent over k. For the reverse implication
--- the errata cite Ostrik–Utiralova, Corollary 5.14. Restricting an exact module action to one
--- tensor factor can lose exactness.
+-- Theorem 8.12.3 · p. 222. Two finite tensor categories are categorically Morita equivalent
+-- exactly when their centers are braided equivalent over k. For the reverse implication the errata
+-- cite Ostrik–Utiralova, Corollary 5.14. Restricting an exact module action to one tensor factor
+-- can lose exactness. Partial proof. The two implications hold for fusion categories over an
+-- algebraically closed field of characteristic zero. EGNO allows arbitrary finite tensor
+-- categories.
 #check AreCategoricallyMoritaEquivalent
 #check HaveEquivalentCenters
+#check categoricallyMoritaEquivalent_iff_equivalentCenters
 
 /-! ### §8.13. The S-matrix of a pre-modular category -/
 
@@ -392,17 +436,25 @@ open CategoryTheory MonoidalCategory
 -- Example 8.13.6 · p. 224. For Z(Vec_G) the entries are character sums over commuting elements in
 -- the conjugacy classes labeling the two simples.
 
--- Proposition 8.13.8 · p. 225. Statement only. The balancing formula reads θ_X θ_Y s_XY = ∑_Z
--- N_XY^Z θ_Z dim(Z).
+-- Proposition 8.13.8 · p. 225. The balancing formula reads θ_X θ_Y s_XY = ∑_Z N_XY^Z θ_Z dim(Z).
+-- Partial proof. Over ℂ this is the balancing sum for the unnormalized Hopf link. Extend to the
+-- standing algebraically closed field of characteristic zero.
+#check FusionCenter.sMatrix_balancing_sum
 
 -- Remark 8.13.9 · p. 225. The relation between twists and S can be used to recover S from the
 -- fusion rules and the twist eigenvalues.
 
--- Proposition 8.13.10 · p. 225. Statement only. For simple X,Y,Z, s_XY s_XZ = dim(X) ∑_W N_YZ^W
--- s_XW.
+-- Proposition 8.13.10 · p. 225. For simple X,Y,Z, s_XY s_XZ = dim(X) ∑_W N_YZ^W s_XW. Partial
+-- proof. Over ℂ the product identity agrees after symmetry of S. Remove the restriction to ℂ.
+#check FusionCenter.sMatrix_product
+#check FusionCenter.sMatrix_swap
 
--- Proposition 8.13.11 · p. 226. Statement only. Each normalized row Y ↦ s_XY/dim(X) is a character
--- of the Grothendieck ring with algebraic-integer values.
+-- Proposition 8.13.11 · p. 226. Each normalized row Y ↦ s_XY/dim(X) is a character of the
+-- Grothendieck ring with algebraic-integer values. Partial proof. Over ℂ the character is defined
+-- on the actual Grothendieck ring and its simple values are integral. Extend the base field.
+#check FusionCenter.hopfLinkCharacter
+#check FusionCenter.hopfLinkCharacter_simple
+#check FusionCenter.hopfLinkRatio_isIntegral
 
 -- Remark 8.13.12 · p. 226. The partial double-braiding trace extends the character construction to
 -- ribbon categories even when the pivotal dimension can vanish.
@@ -413,22 +465,36 @@ open CategoryTheory MonoidalCategory
 -- pairing obtained by summing over basis elements and their duals.
 #check BasedRingData.character_orthogonality
 
--- Proposition 8.14.2 · p. 227. Statement only. For modular C, S² = dim(C)E, where E is the
--- permutation matrix for dualizing simples.
+-- Proposition 8.14.2 · p. 227. For modular C, S² = dim(C)E, where E is the permutation matrix for
+-- dualizing simples. Partial proof. Over ℂ the matrix product S · S is global dimension times the
+-- dual permutation. Remove the restriction to ℂ.
+#check FusionCenter.sMatrix_square
 
 -- Remark 8.14.3 · p. 227. Invertibility of S thus forces dim(C) ≠ 0.
 
--- Corollary 8.14.4 · p. 227. Statement only. Verlinde's formula computes dim(C) N_YZ^W as ∑_X s_XY
--- s_XZ s_{X,W*}/dim(X).
+-- Corollary 8.14.4 · p. 227. Verlinde's formula computes dim(C) N_YZ^W as ∑_X s_XY s_XZ
+-- s_{X,W*}/dim(X). Partial proof. The complex formula uses actual tensor multiplicities with the
+-- output label dualized. Extend to the standing field.
+#check FusionCenter.categorical_verlinde
 
--- Corollary 8.14.5 · p. 228. Statement only. Conjugation by the S-matrix simultaneously
--- diagonalizes the fusion matrices.
+-- Corollary 8.14.5 · p. 228. Conjugation by the S-matrix simultaneously diagonalizes the fusion
+-- matrices. Partial proof. The categorical intertwining identity holds over ℂ with input labels in
+-- columns. Abstract modular data give conjugation over general fields. Establish the general
+-- categorical case.
+#check FusionCenter.sMatrix_mul_fusionMatrix
+#check ModularDatum.fusionMatrix_conjugation
 
--- Proposition 8.14.6 · p. 228. Statement only. For each simple X in a modular category,
--- dim(C)/dim(X)² is an algebraic integer.
+-- Proposition 8.14.6 · p. 228. For each simple X in a modular category, dim(C)/dim(X)² is an
+-- algebraic integer. Partial proof. Over ℂ squared norms equal squares of the real ribbon
+-- dimensions. Extend integrality to arbitrary algebraically closed fields of characteristic zero.
+#check FusionCenter.ribbonCodegree_isIntegral
+#check FusionCenter.modular_codegree_isIntegral
+#check FusionCenter.ribbonSimpleDimension_real
 
--- Theorem 8.14.7 · p. 228. Statement only. The S-entries of a modular category all belong to one
--- cyclotomic field.
+-- Theorem 8.14.7 · p. 228. The S-entries of a modular category all belong to one cyclotomic field.
+-- The book specifies ℂ here. A common multiple of the twist periods of the category and its center
+-- gives a single primitive root for all entries.
+#check FusionCenter.sMatrix_cyclotomic
 
 /-! ### §8.15. Gauss sums and the central charge -/
 
@@ -440,18 +506,32 @@ open CategoryTheory MonoidalCategory
 -- the group Gauss sums. The positive case is checked here.
 #check PreMetricForm.pointedGaussSum
 
--- Lemma 8.15.3 · p. 229. Statement only. The sum ∑_X θ_X dim(X)s_XY equals dim(Y) θ_Y⁻¹ τ⁺.
+-- Lemma 8.15.3 · p. 229. The sum ∑_X θ_X dim(X)s_XY equals dim(Y) θ_Y⁻¹ τ⁺. Partial proof. The
+-- complex identity is multiplied through by the nonzero twist of Y. Extend it to the standing
+-- field.
+#check FusionCenter.sMatrix_twist_dimension_sum
 
--- Proposition 8.15.4 · p. 230. Statement only. For modular C the positive and negative Gauss sums
--- multiply to dim(C).
+-- Proposition 8.15.4 · p. 230. For modular C the positive and negative Gauss sums multiply to
+-- dim(C). Partial proof. Over ℂ the conjugate positive Gauss sum is the negative one by reality of
+-- dimensions and unit norm of twists. Prove the algebraic identity over the standing field.
+#check FusionCenter.gaussSum_mul_conj
+#check FusionCenter.ribbonTwist_norm_one
 
--- Corollary 8.15.5 · p. 230. Statement only. In a modular category ∑_X θ_X⁻¹ dim(X)s_XY = dim(Y)
--- θ_Y τ⁻.
+-- Corollary 8.15.5 · p. 230. In a modular category ∑_X θ_X⁻¹ dim(X)s_XY = dim(Y) θ_Y τ⁻. Partial
+-- proof. The inverse-twist formula uses complex conjugation to express the negative Gauss sum.
+-- Remove that field restriction.
+#check FusionCenter.sMatrix_inverse_twist_dimension_sum
 
 /-! ### §8.16. Representation of the modular group -/
 
--- Theorem 8.16.1 · p. 231. Statement only. With T the inverse-twist matrix, (ST)³ = τ⁻ S² and S⁴ =
--- dim(C)² id; the normalized matrices give a projective SL₂(ℤ)-representation.
+-- Theorem 8.16.1 · p. 231. With T the inverse-twist matrix, (ST)³ = τ⁻ S² and S⁴ = dim(C)² id; the
+-- normalized matrices give a projective SL₂(ℤ)-representation. Partial proof. The complex
+-- projective action and inverse-twist identities are available. Match both unnormalized powers and
+-- scalars over the standing field.
+#check FusionCenter.sMatrix_inverseTwist_sMatrix
+#check FusionCenter.sMatrix_square
+#check FusionCenter.ribbonProjectiveRepresentation
+#check FusionCenter.centerNormalizedS_mul_inverseTwist_cube
 
 -- Remark 8.16.2 · p. 231. Dividing S by a square root of dim(C) gives s⁴ = 1 and (st)³ = ξ(C)⁻¹s².
 
@@ -470,16 +550,22 @@ open CategoryTheory MonoidalCategory
 #check ModularDatum.vacuum_basis
 
 -- Proposition 8.17.2 · p. 232. Statement only. A modular category gives a modular datum on its
--- simples with T_X = θ_X⁻¹.
+-- simples with T_X = θ_X⁻¹. A categorification witness assumes agreement with a datum. Construct
+-- the normalized-row based ring and check all datum axioms from an arbitrary modular category.
+#check ModularDatum.Categorification
 
 -- Definition 8.17.3 · p. 232. A categorification is a realization of the datum's based ring by a
 -- modular category matching the specified S and inverse twists.
 #check ModularDatum.Categorification
 #check ModularDatum.Categorification.modularFusionCategory
 
--- Theorem 8.17.4 · p. 232. Statement only. For D = ∑ dᵢ², D ≠ 0 and S² = DE. The character values
--- and D/dᵢ² are algebraic integers, dimensions are totally real, D−1 is totally nonnegative, and
--- normalized S is totally unitary.
+-- Theorem 8.17.4 · p. 232. For D = ∑ dᵢ², D ≠ 0 and S² = DE. The character values and D/dᵢ² are
+-- algebraic integers, dimensions are totally real, D−1 is totally nonnegative, and normalized S is
+-- totally unitary. Partial proof. Nonvanishing, inverse entries and character integrality hold for
+-- abstract data. Complete the codegree, total reality, positivity and Galois unitarity statements.
+#check ModularDatum.globalDimension_mul_inverseVacuum
+#check ModularDatum.inverseEntry_eq_dual
+#check ModularDatum.normalizedEntry_isIntegral
 
 /-! ### §8.18. The Anderson-Moore-Vafa property and Verlinde categories -/
 
@@ -487,12 +573,16 @@ open CategoryTheory MonoidalCategory
 -- through the three ways to couple the simple objects.
 #check Vafa.category_equations
 
--- Corollary 8.18.2 · p. 234. Each simple twist has finite order. The quantitative
--- divisibility bound and the bound on the normalized Gauss sum are further conclusions.
+-- Corollary 8.18.2 · p. 234. For premodular C with D = dim(C), the twist exponent divides D^(5/2).
+-- For modular C the order of the normalized Gauss sum divides 4 D^(5/2) times the rank. Partial
+-- proof. Vafa torsion is proved. Derive the quantitative divisibility and Gauss sum bounds.
 #check Vafa.simpleTwist_isOfFinOrder
+#check FusionCenter.ribbonTwistLevel_dvd_iff
 
 -- Corollary 8.18.3 · p. 234. Statement only. The multiplicative central charge of a modular
--- category is a root of unity.
+-- category is a root of unity. Complex norm one alone does not imply torsion. Prove a finite power
+-- relation for the normalized Gauss sum.
+#check FusionCenter.multiplicativeCentralCharge_norm
 
 -- Example 8.18.4 · p. 234. For the Ising rules 1,χ,X with X² = 1+χ, S has rows (1,1,√2), (1,1,−√2),
 -- (√2,−√2,0); the fermion's twist is −1.
@@ -525,8 +615,11 @@ open CategoryTheory MonoidalCategory
 -- Remark 8.19.4 · p. 238. A pivotal structure identifies the coefficients T of (8.70) with
 -- ordinary fusion multiplicities.
 
--- Lemma 8.19.5 · p. 238. Statement only. Pointwise products of normalized S̃ entries satisfy s̃_XY
--- s̃_XZ = ∑_W Ñ_YZ^W s̃_XW.
+-- Lemma 8.19.5 · p. 238. Pointwise products of normalized S̃ entries satisfy s̃_XY s̃_XZ = ∑_W
+-- Ñ_YZ^W s̃_XW. Partial proof. The complex ribbon product formula handles a pivotal
+-- specialization. Derive the normalized identity for braided fusion categories with no chosen
+-- pivot.
+#check FusionCenter.sMatrix_product
 
 /-! ### §8.20. Centralizers and non-degeneracy -/
 
@@ -545,16 +638,21 @@ open CategoryTheory MonoidalCategory
 -- Remark 8.20.4 · p. 240. For graded spaces the averaging identity expresses invariance of counting
 -- measure under translation.
 
--- Proposition 8.20.5 · p. 240. Statement only. A simple V is in D′ exactly when s̃_YV = 1 for every
--- simple Y in D; outside D′ its column and row sums over D weighted by |Y|² both vanish.
--- The forward implication for the unnormalized S-matrix gives S(Y,V) = d(Y)d(V).
+-- Proposition 8.20.5 · p. 240. A simple V is in D′ exactly when s̃_YV = 1 for every simple Y in D;
+-- outside D′ its column and row sums over D weighted by |Y|² both vanish. The forward implication
+-- for the unnormalized S-matrix gives S(Y,V) = d(Y)d(V). Partial proof. The forward calculation is
+-- for ribbon traces. Prove the converse and both weighted vanishing formulas for the pivot-free
+-- normalized matrix.
 #check RibbonStructure.sMatrix_of_centralizes
 
 -- Example 8.20.6 · p. 241. In a pointed category, the centralizer of the subcategory indexed by H
 -- is indexed by the orthogonal complement of H under the bicharacter.
 
--- Theorem 8.20.7 · p. 241. Statement only. The rank of S̃ restricted to the D rows counts D′-module
--- components of C. Thus C is nondegenerate precisely when C′ is Vec.
+-- Theorem 8.20.7 · p. 241. The rank of S̃ restricted to the D rows counts D′-module components of
+-- C. Thus C is nondegenerate precisely when C′ is Vec. Partial proof. The full ribbon matrix
+-- criterion is available. Prove the restricted rank and component count without a ribbon
+-- assumption.
+#check RibbonStructure.isModular_iff_isMugerNondegenerate_over
 
 -- For the modular implication, testing against all simple representatives picks out the unit.
 #check ModularFusionCategory.centralizes_simples_iff
@@ -565,28 +663,41 @@ open CategoryTheory MonoidalCategory
 -- Lemma 8.20.9 · p. 242. Statement only. Two such functions have vanishing D-inner product exactly
 -- for labels in different D′-module components.
 
--- Corollary 8.20.10 · p. 243. Statement only. A fusion subcategory D is nondegenerate precisely
--- when its intersection with its ambient centralizer is Vec.
+-- Corollary 8.20.10 · p. 243. A fusion subcategory D is nondegenerate precisely when its
+-- intersection with its ambient centralizer is Vec. The intersection is expressed as equality of
+-- closed sets of simple classes with the unit subcategory.
+#check ClosedSimpleClasses.nondegenerate_iff_inf_centralizer
 
 -- Corollary 8.20.11 · p. 243. Statement only. For nondegenerate C, the number of D′-module
 -- components equals the rank of D.
 
--- Proposition 8.20.12 · p. 243. Statement only. For braided fusion categories, invertibility of S̃,
--- triviality of the symmetric center and factorizability are equivalent.
+-- Proposition 8.20.12 · p. 243. For braided fusion categories, invertibility of S̃, triviality of
+-- the symmetric center and factorizability are equivalent. Partial proof. The ribbon S criterion
+-- and nondegenerate factorization are available. Prove the pivot-free normalized S comparison and
+-- all converse implications.
+#check RibbonStructure.isModular_iff_isMugerNondegenerate_over
+#check FusionCenter.braidedDeligneFactorization
 
--- Corollary 8.20.13 · p. 243. Statement only. The Drinfeld center of a fusion category is
--- nondegenerate under the chapter's characteristic-zero hypothesis.
+-- Corollary 8.20.13 · p. 243. The Drinfeld center of a fusion category is nondegenerate under the
+-- chapter's characteristic-zero hypothesis. The proof gives triviality of the Müger center in the
+-- standing characteristic-zero fusion setting.
+#check FusionCenter.isMugerNondegenerate_center
 
--- Corollary 8.20.14 · p. 243. The center of a spherical fusion category is modular.
--- The canonical ribbon structure is constructed here.
+-- Corollary 8.20.14 · p. 243. The center of a spherical fusion category is modular. The modular
+-- structure combines the canonical ribbon center with nondegeneracy over the standing field.
 #check FusionCenter.ribbonCenterOfSpherical
+#check SphericalFusionCategory.modularCenterOver
 
 -- Example 8.20.15 · p. 243. The quantum double of a complex semisimple Hopf algebra has modular
 -- representation category.
 
--- Proposition 8.20.16 · p. 244. Statement only. For nondegenerate braided fusion C over an
--- algebraically closed field of any characteristic, dim(C) ≠ 0 and ∑_X |X|² s̃_XY s̃_{X*,Z} =
--- dim(C) δ_YZ.
+-- Proposition 8.20.16 · p. 244. For nondegenerate braided fusion C over an algebraically closed
+-- field of any characteristic, dim(C) ≠ 0 and ∑_X |X|² s̃_XY s̃_{X*,Z} = (dim(C) / |Y|²) δ_YZ
+-- (corrected denominator). Partial proof. Nonvanishing holds in characteristic zero. The corrected
+-- normalized identity holds for complex modular categories. Remove the ribbon and field
+-- restrictions and prove nonvanishing in positive characteristic.
+#check FusionCenter.categoricalDimOfIso_ne_zero
+#check FusionCenter.normalized_sMatrix_orthogonality
 
 -- Corollary 8.20.17 · p. 244. Statement only. Semisimplicity and cosemisimplicity of H imply Tr(S²)
 -- ≠ 0 in any characteristic.
@@ -596,25 +707,43 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §8.21. Dimensions of centralizers -/
 
--- Theorem 8.21.1 · p. 244. Statement only. Centralizer dimensions satisfy dim(B∩D′)dim(D) =
--- dim(D∩B′)dim(B). A subcategory D containing C′ equals its double centralizer.
+-- Theorem 8.21.1 · p. 244. Centralizer dimensions satisfy dim(B∩D′)dim(D) = dim(D∩B′)dim(B). A
+-- subcategory D containing C′ equals its double centralizer. Partial proof. Part (ii) follows from
+-- the double centralizer theorem. Prove the categorical dimension identity in (i), without
+-- replacing dimensions by FP dimensions.
+#check ClosedSimpleClasses.doubleCentralizer_of_contains_center
 
--- Corollary 8.21.2 · p. 245. Statement only. For any fusion subcategory D, its double centralizer
--- equals the join of D and the symmetric center C′.
+-- Corollary 8.21.2 · p. 245. For any fusion subcategory D, its double centralizer equals the join
+-- of D and the symmetric center C′. The join with the ambient Müger center is essential in a
+-- degenerate category.
+#check ClosedSimpleClasses.doubleCentralizer
 
 -- Corollary 8.21.3 · p. 245. Statement only. In braided fusion C, dim(A)dim(B) = dim(A∨B)dim(A∩B).
+-- The FP formula in 8.21.6 does not give the analogous categorical dimension identity without
+-- further hypotheses.
+#check ClosedSimpleClasses.fpDim_mul_eq_sup_mul_inf
 
--- Theorem 8.21.4 · p. 245. Statement only. If K is nondegenerate then K ⊠ K′ → C is a braided
--- equivalence; K′ is nondegenerate precisely when C is.
+-- Theorem 8.21.4 · p. 245. If K is nondegenerate then K ⊠ K′ → C is a braided equivalence; K′ is
+-- nondegenerate precisely when C is. The equivalence uses the transported braided Deligne product
+-- and agrees with multiplication on exterior objects. Part (ii) compares the two centers.
+#check ClosedSimpleClasses.braidedDecomposition
+#check ClosedSimpleClasses.decompositionIso
+#check ClosedSimpleClasses.decompositionExteriorBraided
+#check ClosedSimpleClasses.nondegenerate_centralizer_iff
 
--- Theorem 8.21.5 · p. 246. Statement only. The centralizer dimension formula for Frobenius–Perron
--- dimensions is FPdim(D)FPdim(D′) = FPdim(C)FPdim(D∩C′).
+-- Theorem 8.21.5 · p. 246. The centralizer dimension formula for Frobenius–Perron dimensions is
+-- FPdim(D)FPdim(D′) = FPdim(C)FPdim(D∩C′). The intersection term is retained for a possibly
+-- degenerate ambient category.
+#check ClosedSimpleClasses.fpDim_mul_centralizer
 
--- Lemma 8.21.6 · p. 246. Statement only. Subcategories of a braided fusion category satisfy
--- FPdim(A)FPdim(B) = FPdim(A∨B)FPdim(A∩B).
+-- Lemma 8.21.6 · p. 246. Subcategories of a braided fusion category satisfy FPdim(A)FPdim(B) =
+-- FPdim(A∨B)FPdim(A∩B). Join and intersection are taken in the lattice of fusion subcategories on
+-- simple classes.
+#check ClosedSimpleClasses.fpDim_mul_eq_sup_mul_inf
 
--- Corollary 8.21.7 · p. 247. Statement only. In the nondegenerate case FPdim(D)FPdim(D′) =
--- FPdim(C).
+-- Corollary 8.21.7 · p. 247. In the nondegenerate case FPdim(D)FPdim(D′) = FPdim(C). Triviality of
+-- the ambient Müger center removes the intersection factor.
+#check ClosedSimpleClasses.fpDim_mul_centralizer_of_ambient_nondegenerate
 
 /-! ### §8.22. Projective centralizers -/
 
@@ -644,21 +773,35 @@ open CategoryTheory MonoidalCategory
 -- Corollary 8.22.8 · p. 248. Statement only. For nondegenerate C, the pointed and adjoint
 -- subcategories are mutual centralizers.
 
--- Lemma 8.22.9 · p. 249. Statement only. The double braiding gives a homomorphism from the group of
--- invertible simple classes to tensor automorphisms of the identity, an isomorphism for
--- nondegenerate C.
+-- Lemma 8.22.9 · p. 249. The double braiding gives a homomorphism from the group of invertible
+-- simple classes to tensor automorphisms of the identity, an isomorphism for nondegenerate C.
+-- Units of the monoidal skeleton encode invertible classes. In the nondegenerate case the
+-- monodromy homomorphism is a group equivalence.
+#check TensorIdentityAut.monodromyHom
+#check TensorIdentityAut.monodromyEquiv
+#check TensorIdentityAut.monodromyEquiv_spec
 
 /-! ### §8.23. De-equivariantization -/
 
--- Proposition 8.23.1 · p. 249. Statement only. A G-action on C gives a canonical braided lift of
--- Rep(G) → Cᴳ into Z(Cᴳ); forgetting to C takes the embedded representations into the trivial
--- subcategory Vec.
+-- Proposition 8.23.1 · p. 249. A G-action on C gives a canonical braided lift of Rep(G) → Cᴳ into
+-- Z(Cᴳ); forgetting to C takes the embedded representations into the trivial subcategory Vec. The
+-- underlying object is the finite copower of the unit by the representation. The frame identifies
+-- the action and tensor constraints.
+#check EquivariantObject.RegularRep.functor
+#check EquivariantObject.RegularRep.functorBraided
+#check EquivariantObject.RegularRep.frame
+#check EquivariantObject.RepFrame.underlyingFullyFaithful
 
 -- Remark 8.23.2 · p. 250. The resulting symmetric fiber functor on Rep(G) is isomorphic to the
 -- usual forgetful functor.
 
--- Theorem 8.23.3 · p. 250. Statement only. A braided lift of Rep(G) into Z(D) that remains fully
--- faithful in D exhibits D as an equivariantization of a fusion category by G.
+-- Theorem 8.23.3 · p. 250. A braided lift of Rep(G) into Z(D) that remains fully faithful in D
+-- exhibits D as an equivariantization of a fusion category by G. Partial proof. Central descent
+-- gives monoidal recovery with the specified lift when the group order is invertible. Establish
+-- the fusion structure for modules over an arbitrary such embedding.
+#check Deequivariantization.centralRecovery
+#check Deequivariantization.centralRecoveryMonoidal
+#check Deequivariantization.centralRecoverySquare
 
 -- Definition 8.23.4 · p. 250. Definition in prose. The recovered fusion category D_G is the
 -- de-equivariantization.
@@ -676,8 +819,11 @@ open CategoryTheory MonoidalCategory
 -- Example 8.23.7 · p. 251. A quadratic form descends along G → G/H if H is isotropic and in the
 -- radical of the polarized pairing.
 
--- Proposition 8.23.8 · p. 251. Statement only. If Rep(G) embeds braided fully faithfully in D′, the
--- braiding descends to relative tensor products in D_G.
+-- Proposition 8.23.8 · p. 251. If Rep(G) embeds braided fully faithfully in D′, the braiding
+-- descends to relative tensor products in D_G. Partial proof. Braided fusion is established for
+-- local modules over a connected étale algebra. Show all modules for this central Rep(G) algebra
+-- are local and identify the indicated quotient crossing.
+#check LocalModules.braidedFusion
 
 -- Example 8.23.10 · p. 252. For a pointed pre-metric group the quotient by an isotropic subgroup of
 -- the radical models this braided de-equivariantization.
@@ -685,9 +831,16 @@ open CategoryTheory MonoidalCategory
 -- Proposition 8.23.11 · p. 252. Statement only. A faithfully G-graded C supplies a Tannakian E =
 -- Rep(G) in Z(C) such that (E′)_G is braided equivalent to the center of the neutral component.
 
--- Corollary 8.23.12 · p. 253. Statement only. A faithful G-grading gives dim Z(C) = |G|² dim Z(C₁).
+-- Corollary 8.23.12 · p. 253. Statement only. A faithful G-grading gives dim Z(C) = |G|² dim
+-- Z(C₁). The center FP formula does not compute categorical dimension. Combine categorical center
+-- dimensions with the graded neutral-component comparison.
+#check FusionCenter.globalFPDim_center
 
 -- Corollary 8.23.13 · p. 253. Statement only. Equivariantization gives dim Z(Cᴳ) = |G|² dim Z(C).
+-- Combining the two FP formulas gives the analogous numerical statement for FP dimensions. Prove
+-- the categorical formula via 7.21.15 and 9.3.4.
+#check EquivariantObject.globalFPDim
+#check FusionCenter.globalFPDim_center
 
 /-! ### §8.24. Braided G-crossed categories -/
 
@@ -698,9 +851,16 @@ open CategoryTheory MonoidalCategory
 -- Remark 8.24.2 · p. 254. The neutral component is braided and G acts there by braided
 -- equivalences.
 
--- Theorem 8.24.3 · p. 255. Statement only. Equivariantization identifies braided G-crossed fusion
--- categories with braided fusion categories equipped with a Tannakian Rep(G) subcategory, up to the
--- specified equivalences.
+-- Theorem 8.24.3 · p. 255. Equivariantization identifies braided G-crossed fusion categories with
+-- braided fusion categories equipped with a Tannakian Rep(G) subcategory, up to the specified
+-- equivalences. Partial proof. Gauging, construction from central support and monoidal recovery
+-- for compatible functors are available. Construct the inverse for arbitrary Tannakian embeddings
+-- and show that the two constructions are inverse on equivalence classes.
+#check CrossedBraiding.gauging
+#check CrossedBraiding.gaugedFusion
+#check CrossedBraiding.ofCentralSupport
+#check CrossedBraiding.gauging_nondegenerate_iff
+#check CentralSquare.recoveryIso_monoidal
 
 -- Remark 8.24.4 · p. 256. The equivariantization is nondegenerate exactly when the neutral
 -- component is nondegenerate and the grading faithful.
@@ -742,11 +902,28 @@ open CategoryTheory MonoidalCategory
 
 -- §8.27.1 (pp. 262–263) gives the Witt relation by requiring one category times the reverse
 -- of the other to be a Drinfeld center. Completely anisotropic categories represent Witt classes.
+#check Witt.class_eq_iff_isCenter
+#check Witt.class_eq_iff_stablyEquivalent
+#check Witt.exists_unique_anisotropic
+
 -- §8.27.2 (pp. 263–264) identifies the Brauer–Picard group with braided autoequivalences of the
--- center; pointed examples yield orthogonal groups. §8.27.3 (pp. 264–265) obtains the core
+-- center. The checks give center transport and its product law. Bijectivity on classes and
+-- the calculation of the orthogonal group for the pointed examples are separate steps.
+#check InvertibleBimoduleClass.centerTransport
+#check InvertibleBimoduleClass.IsProduct.centerAction_eq
+
+-- §8.27.3 (pp. 264–265) obtains the core
 -- by de-equivariantizing a maximal Tannakian subcategory's centralizer.
 -- §8.27.4 (pp. 265–266) describes group extensions by homotopy classes of maps into the
 -- Brauer–Picard classifying space, with obstruction and torsor descriptions of the data.
+-- An existing faithful grading supplies the lift and vanishing of both obstructions.
+-- Conversely, when O₃ vanishes one can choose binary products realizing associative comparisons
+-- on the center. This leaves the full homotopy classification as a separate step.
+#check FusionGrading.componentCenterLift
+#check FusionGrading.component_obstruction₃_eq_zero
+#check FusionGrading.component_obstruction₄_eq_zero
+#check PicardMultiplication.exists_realization_of_obstruction₃_eq_zero
+
 -- §8.27.5 (p. 266) discusses categorification of representation rings and Verlinde algebras.
 -- §8.27.6 (pp. 266–268) describes the modular representation categories of suitable vertex
 -- operator algebras. §8.27.7 (pp. 268–270) identifies the monodromy of the
@@ -756,6 +933,10 @@ open CategoryTheory MonoidalCategory
 -- §8.27.9 (pp. 270–272) extends ribbon link invariants to modular functors and 3-manifold
 -- invariants. §8.27.10 (p. 272) gives the congruence subgroup theorem for the modular
 -- representation and the finiteness of modular categories of fixed rank.
+-- CatLib proves both statements for complex modular categories.
+#check FusionCenter.ribbon_projective_gamma_le_ker_iff
+#check finite_modular_family_of_rank_le
+
 -- §8.27.11 (pp. 272–273) describes modular invariants via matrices commuting with the modular
 -- representation. §8.27.12 (pp. 273–274) relates modular categories to character sheaves.
 -- §8.27.13 (p. 274) discusses braid statistics of anyons. §8.27.14 (p. 274) relates

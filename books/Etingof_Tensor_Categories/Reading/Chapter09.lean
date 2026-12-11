@@ -1,5 +1,19 @@
 module
 
+public import CatLib.FusionCategory.Dimension.MoritaConsequences
+public import CatLib.FusionCategory.Finiteness.FiberFunctors
+public import CatLib.FusionCategory.Finiteness.ModuleCategories
+public import CatLib.FusionCategory.Finiteness.SmallRank
+public import CatLib.FusionCategory.GoodReduction.Pointed
+public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
+public import CatLib.FusionCategory.Rigidity.ConventionalComplex
+public import CatLib.FusionCategory.Sphericalization.AbelianDimensionField
+public import CatLib.FusionCategory.Sphericalization.PositivePivot
+public import CatLib.FusionCategory.Symmetric.Deligne
+public import CatLib.FusionCategory.Witt.Cancellation
+public import CatLib.Modular.CategoricalVerlinde
+public import CatLib.TensorCategory.Crossed.Nondegenerate
+
 public import CatLib.FusionCategory.FusionCategoryIntegrality
 public import CatLib.TensorCategory.Classification
 public import CatLib.FusionCategory.Center.DimensionSquare
@@ -28,24 +42,44 @@ open CategoryTheory MonoidalCategory
 -- Remark 9.1.2 · p. 276. Projectivity of the regular bimodule also yields vanishing of its higher
 -- self-Ext groups.
 
--- Theorem 9.1.3 · p. 276. Statement only. Positive-degree Davydov–Yetter cohomology vanishes for a
--- multifusion category over an algebraically closed field of characteristic zero.
+-- Theorem 9.1.3 · p. 276. Positive-degree Davydov–Yetter cohomology vanishes for a multifusion
+-- category over an algebraically closed field of characteristic zero. Partial proof.
+-- Positive-degree vanishing is proved for fusion categories, including the conventional cochain
+-- comparison. Extend to multifusion categories with nonsimple unit.
+#check DavydovYetter.Multilinear.ocneanu
+#check ocneanuRigidity
 
--- Theorem 9.1.4 · p. 276. Statement only. Ocneanu rigidity excludes nontrivial deformations. Only
--- finitely many equivalence classes of multifusion categories have any prescribed based
--- Grothendieck ring.
+-- Theorem 9.1.4 · p. 276. Ocneanu rigidity excludes nontrivial deformations. Only finitely many
+-- equivalence classes of multifusion categories have any prescribed based Grothendieck ring.
+-- Partial proof. Formal associator rigidity and finiteness at fixed based ring hold for fusion
+-- realizations. Remove the simple-unit hypothesis on realizations.
+#check DavydovYetter.FormalAssociator.rigidity
+#check Categorification.finite_categorifications
 
--- Theorem 9.1.5 · p. 277. Statement only. Tensor functors between two fixed multifusion categories
--- are deformation-rigid and have only finitely many isomorphism classes.
+-- Theorem 9.1.5 · p. 277. Tensor functors between two fixed multifusion categories are
+-- deformation-rigid and have only finitely many isomorphism classes. Partial proof. CatLib proves
+-- gauge rigidity and finite representatives for tensor functors between fusion categories. Extend
+-- to multifusion source and target.
+#check DavydovYetter.tensor_formal_rigidity
+#check finite_tensorFunctors
 
--- Corollary 9.1.6 · p. 277. Statement only. Finite semisimple module categories are rigid. There
--- are finitely many at fixed rank and finitely many indecomposable ones up to equivalence.
+-- Corollary 9.1.6 · p. 277. Finite semisimple module categories are rigid. There are finitely many
+-- at fixed rank and finitely many indecomposable ones up to equivalence. Partial proof. Finite
+-- semisimple indecomposable modules over a fusion category give finitely many classes. Prove
+-- module deformation rigidity, the fixed-rank conclusion and the multifusion case.
+#check SemisimpleModuleModel.finite_classes
 
 -- Corollary 9.1.7 · p. 277. Statement only. In characteristic zero there are only finitely many
--- isomorphism classes of semisimple Hopf algebras of fixed dimension.
+-- isomorphism classes of semisimple Hopf algebras of fixed dimension. Finiteness of fiber functors
+-- on a fixed fusion source is one input. Bound the possible sources and reconstruct all semisimple
+-- Hopf algebras up to isomorphism.
+#check finite_fiberFunctors
 
--- Corollary 9.1.8 · p. 277. Statement only. Multifusion categories, tensor functors between them
--- and semisimple Hopf algebras in characteristic zero admit number-field models.
+-- Corollary 9.1.8 · p. 277. Multifusion categories, tensor functors between them and semisimple
+-- Hopf algebras in characteristic zero admit number-field models. Partial proof. Pointed fusion
+-- categories admit models with roots of unity as associator coefficients. Descend general
+-- multifusion categories, tensor functors and semisimple Hopf algebras to number fields.
+#check PointedFusionCategory.exists_integral_form
 
 /-! ### §9.2. Induction to the center -/
 
@@ -71,8 +105,11 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §9.3. Duality for fusion categories -/
 
--- Lemma 9.3.1 · p. 279. Statement only. From any natural identification φ with the double dual, the
--- summandwise map in (9.7) identifies I(1) with its double dual inside the center.
+-- Lemma 9.3.1 · p. 279. Statement only. From any natural identification φ with the double dual,
+-- the summandwise map in (9.7) identifies I(1) with its double dual inside the center.
+-- Paired-block calculations are available. Verify the prescribed summandwise comparison as a
+-- morphism in the center for arbitrary natural φ.
+#check FusionCenter.induction_unit_paired_block
 
 -- Theorem 9.3.2 · p. 279. The center of every fusion category over an algebraically
 -- closed field of characteristic zero is fusion. The regular trace splits the central
@@ -80,53 +117,84 @@ open CategoryTheory MonoidalCategory
 #check fusionCategory_center
 #check FusionCenter.fusion_of_dimension_ne_zero
 
--- Corollary 9.3.3 · p. 279. Statement only. The dual of a fusion category relative to a finite
--- semisimple module category is multifusion.
+-- Corollary 9.3.3 · p. 279. The dual of a fusion category relative to a finite semisimple module
+-- category is multifusion. With the finite semisimple module assumption, the composition tensor
+-- and adjoint duals give the multifusion structure.
+#check DualModuleCategory.multifusion
 
--- Proposition 9.3.4 · p. 280. The square formula for a spherical pivot over ℂ,
--- and the corresponding formula for a self-dual ring character.
+-- Proposition 9.3.4 · p. 280. The categorical dimension of the center of a fusion category is the
+-- square of the categorical dimension of the category. Partial proof. The complex spherical case
+-- and a square identity for self-dual characters are proved. Identify the intrinsic dimensions
+-- without assuming a spherical pivot, over the whole standing field.
 #check FusionCenter.center_ribbon_globalDimension_square
 #check FusionCenter.center_globalDimension_square
+#check FusionCenter.center_globalDimension_square_over
 
--- Corollary 9.3.5 · p. 280. Statement only. In a ribbon fusion category the ratio dim(C)/dim(X) is
--- an algebraic integer for every simple X.
+-- Corollary 9.3.5 · p. 280. In a ribbon fusion category the ratio dim(C)/dim(X) is an algebraic
+-- integer for every simple X. Partial proof. The ratio is integral for modular categories over ℂ.
+-- Remove nondegeneracy and extend the field. The quotient by global FP dimension in 9.4.2 is a
+-- different result.
+#check FusionCenter.modularDimension_div_simple
 
--- Corollary 9.3.6 · p. 280. Statement only over a general algebraically closed field of characteristic
--- zero. The dimension of an irreducible representation of a finite group divides its order. Kostrikin
--- proves the complex case using class operators and character orthogonality.
+-- Corollary 9.3.6 · p. 280. The dimension of each irreducible representation of a finite group
+-- over an algebraically closed field of characteristic zero divides the group order. Partial
+-- proof. Extend character-degree divisibility from complex representations to algebraically closed
+-- fields of characteristic zero.
 #check CatLib.FiniteGroupCharacter.characterDegreeDividesOrder
 
--- Theorem 9.3.7 · p. 281. Statement only. For spherical fusion C the class equation is dim(C) = 1 +
--- ∑_{Z≠1} [F(Z):1] dim(Z), over simple central Z. Each nonzero summand dimension divides dim(C) in
--- the algebraic integers.
+-- Theorem 9.3.7 · p. 281. For spherical fusion C the class equation is dim(C) = 1 + ∑_{Z≠1}
+-- [F(Z):1] dim(Z), over simple central Z. Each nonzero summand dimension divides dim(C) in the
+-- algebraic integers. Partial proof. CatLib computes the induced-unit dimension and gives a
+-- decomposition from multiplicities over ℂ. Derive the general class equation and each summand’s
+-- divisibility.
+#check CharacterProjector.induction_unit_sum_sq
+#check inducedUnit_decomposition_of_multiplicities
 
 -- Example 9.3.8 · p. 281. For Rep(G), each conjugacy class spans a simple subobject of I(1) of
 -- dimension equal to the size of that class. Summing gives the class equation.
 
 -- Proposition 9.3.9 · p. 281. Statement only. For an indecomposable semisimple module category, C
--- and its relative dual have the same categorical dimension.
+-- and its relative dual have the same categorical dimension. FP dimension invariance is
+-- insufficient. Compare intrinsic dimensions using the sphericalization and center arguments in
+-- 9.3.4.
+#check AreCategoricallyMoritaEquivalent.globalFPDim
 
 -- Lemma 9.3.10 · p. 281. Statement only. Rationally the forgetful map from Gr(Z(C)) surjects onto
--- the center of Gr(C).
+-- the center of Gr(C). The transfer basis concerns endomorphisms of the induced unit. Prove
+-- surjectivity onto the rational center of the Grothendieck ring.
+#check InducedUnit.transferBasis
 
--- Theorem 9.3.11 · p. 281. Statement only. For an irreducible representation L of Gr(C), there is a
--- root of unity ξ such that every trace of the action of Gr(C) on L belongs to ℤ[ξ].
+-- Theorem 9.3.11 · p. 281. Statement only. For an irreducible representation L of Gr(C), there is
+-- a root of unity ξ such that every trace of the action of Gr(C) on L belongs to ℤ[ξ]. The
+-- transfer realization uses a pivot over ℂ. Prove cyclotomic integrality of all matrix traces in
+-- the general case.
+#check InducedUnit.irreducible_equiv_transfer
 
 -- Corollary 9.3.13 · p. 282. Statement only. Each irreducible representation of Gr(C) is defined
 -- over a cyclotomic field.
 
--- Corollary 9.3.14 · p. 282. Statement only. The FP dimensions of objects of a fusion category
--- belong to ℤ[ξ] for a single root of unity ξ.
+-- Corollary 9.3.14 · p. 282. The FP dimensions of objects of a fusion category belong to ℤ[ξ] for
+-- a single root of unity ξ. Partial proof. Individual FP dimensions are algebraic integers. The
+-- intrinsic field contains the global FP dimension over ℂ. Establish one cyclotomic integer ring
+-- containing all object FP dimensions.
+#check fusionFPDim_isIntegral
+#check IntrinsicSphericalization.dimensionField_cyclotomic
+#check IntrinsicSphericalization.globalFPDim_mem_dimensionField
 
 /-! ### §9.4. Pseudo-unitary fusion categories -/
 
--- Proposition 9.4.1 · p. 282. Statement only. For complex fusion C, |X|² ≤ FPdim(X)² for simple X, and summing
--- gives dim(C) ≤ FPdim(C). Ingredients for the two sides.
+-- Proposition 9.4.1 · p. 282. For complex fusion C, |X|² ≤ FPdim(X)² for simple X, and summing
+-- gives dim(C) ≤ FPdim(C). The simple bound allows any double-dual comparison. The identity
+-- automorphism gives the total bound in the second theorem.
 #check squaredNormOfIso
 #check fusionFPDim
+#check squaredNorm_le_fpDim_sq
+#check IntrinsicSphericalization.conjugate_intrinsicDimension_bounds
 
--- Proposition 9.4.2 · p. 282. Statement only. For a complex fusion category the quotient
--- dim(C)/FPdim(C) is an algebraic integer at most one.
+-- Proposition 9.4.2 · p. 282. For a complex fusion category the quotient dim(C)/FPdim(C) is an
+-- algebraic integer at most one. The intrinsic dimension divided by global FP dimension is
+-- integral, real, positive and at most one.
+#check intrinsicDimension_ratio
 
 -- Remark 9.4.3 · p. 283. Equality of the two total dimensions forces termwise equality of squared
 -- norms and squared simple FP dimensions.
@@ -143,8 +211,11 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §9.5. Canonical spherical structure -/
 
--- Proposition 9.5.1 · p. 284. Statement only. A pseudo-unitary category has a unique spherical
--- structure whose simple dimensions equal the positive FP dimensions.
+-- Proposition 9.5.1 · p. 284. A pseudo-unitary category has a unique spherical structure whose
+-- simple dimensions equal the positive FP dimensions. The spherical pivot is determined by its
+-- values on simple representatives.
+#check IsPseudoUnitary.existsUnique_positivePivot
+#check PivotalStructure.ext_of_simple_dimensions
 
 /-! ### §9.6. Integral and weakly integral fusion categories -/
 
@@ -158,11 +229,14 @@ open CategoryTheory MonoidalCategory
 -- Remark 9.6.4 · p. 285. Integral fusion categories are exactly those realized as representations
 -- of finite-dimensional semisimple quasi-Hopf algebras.
 
--- Proposition 9.6.5 · p. 285. Statement only. A complex weakly integral fusion category is
--- pseudo-unitary.
+-- Proposition 9.6.5 · p. 285. A complex weakly integral fusion category is pseudo-unitary. The
+-- proof applies the conjugate dimension bounds to the intrinsic quotient.
+#check IntrinsicSphericalization.pseudoUnitary_of_weaklyIntegral
 
--- Corollary 9.6.6 · p. 286. Statement only. In particular its spherical structure with positive
--- simple dimensions is unique.
+-- Corollary 9.6.6 · p. 286. In particular its spherical structure with positive simple dimensions
+-- is unique. Weak integrality supplies pseudo-unitarity and hence the unique spherical pivot with
+-- FP dimensions.
+#check IsWeaklyIntegralFusion.existsUnique_positivePivot
 
 -- Corollary 9.6.7 · p. 286. Statement only. Over a field of characteristic zero a
 -- finite-dimensional semisimple Hopf algebra has involutory antipode.
@@ -180,8 +254,12 @@ open CategoryTheory MonoidalCategory
 -- FP dimensions to be integers.
 #check isIntegralFusion_of_odd_globalFPDim
 
--- Proposition 9.6.11 · p. 286. Statement only. Passing to a dual relative to an indecomposable
--- semisimple module category preserves both integrality and weak integrality.
+-- Proposition 9.6.11 · p. 286. Passing to a dual relative to an indecomposable semisimple module
+-- category preserves both integrality and weak integrality. An exact module and a tensor
+-- equivalence to its dual are the Morita witness. The proof also works for any fusion category
+-- equivalent to this dual.
+#check AreCategoricallyMoritaEquivalent.integral
+#check AreCategoricallyMoritaEquivalent.weaklyIntegral
 
 /-! ### §9.7. Group-theoretical fusion categories -/
 
@@ -206,6 +284,7 @@ open CategoryTheory MonoidalCategory
 
 -- Remark 9.7.7 · p. 288. Group-theoretical categories are integral by Morita invariance of
 -- integrality.
+#check IsGroupTheoreticalFusion.integral
 
 -- Definition 9.7.8 · p. 289. Definition in prose. A quotient multifusion category D of C is the
 -- target of a surjective tensor functor; its diagonal components are called components of a
@@ -229,14 +308,19 @@ open CategoryTheory MonoidalCategory
 -- Lemma 9.8.3 · p. 289. Statement only. If A is a G-extension of A₀ and B₀ is Morita equivalent to
 -- A₀, then some G-extension of B₀ is Morita equivalent to A.
 
--- Proposition 9.8.4 · p. 290. Statement only. Weakly group-theoretical categories are closed under
--- graded extensions, equivariantization, Morita equivalence, tensor products, centers,
--- subcategories and components of quotients.
+-- Proposition 9.8.4 · p. 290. Weakly group-theoretical categories are closed under graded
+-- extensions, equivariantization, Morita equivalence, tensor products, centers, subcategories and
+-- components of quotients. Partial proof. Morita closure follows by keeping the same nilpotent
+-- witness. Prove the extension, equivariantization, product, center, inclusion and quotient
+-- assertions.
+#check AreCategoricallyMoritaEquivalent.weaklyGroupTheoretical
 
--- Proposition 9.8.5 · p. 290. Statement only. Solvability is preserved under extensions or
--- equivariantizations by solvable groups, Morita equivalence, tensor products, subcategories and
--- components of quotients. Vec_G^ω and Rep(G) are solvable iff G is solvable; every nontrivial
--- solvable fusion category has a nontrivial invertible.
+-- Proposition 9.8.5 · p. 290. Solvability is preserved under extensions or equivariantizations by
+-- solvable groups, Morita equivalence, tensor products, subcategories and components of quotients.
+-- Vec_G^ω and Rep(G) are solvable iff G is solvable; every nontrivial solvable fusion category has
+-- a nontrivial invertible. Partial proof. Morita closure preserves the cyclic tower. The other
+-- closure operations, group tests and existence of a nontrivial invertible remain.
+#check AreCategoricallyMoritaEquivalent.solvable
 
 -- Question 9.8.6 · p. 291. The book asks whether all semisimple Hopf representation categories are
 -- weakly group-theoretical, and asks the analogous question for quasi-Hopf algebras. The checked
@@ -262,18 +346,26 @@ open CategoryTheory MonoidalCategory
 -- Remark 9.9.6 · p. 292. They are the homogeneous pieces of the quotients of the tensor algebra by
 -- the quadratic relations id−σ and id+σ.
 
--- Corollary 9.9.11 · p. 294. Statement only. Symmetric fusion categories in characteristic zero are
--- integral.
+-- Corollary 9.9.11 · p. 294. Symmetric fusion categories in characteristic zero are integral.
+-- Partial proof. The FP integrality theorem is over ℂ. Integer-valued categorical dimensions over
+-- general fields still need comparison with FP dimensions.
+#check integral_of_symmetric
+#check FusionCenter.symmetricDimension_int
 
 -- Example 9.9.12 · p. 294. A pointed braided fusion category with quadratic form q is positive
 -- precisely when q is identically one.
 
--- Corollary 9.9.13 · p. 294. Statement only. For a positive symmetric fusion category and dim(X) =
--- d ≥ 0, the (d+1)-st exterior power of X vanishes.
+-- Corollary 9.9.13 · p. 294. For a positive symmetric fusion category and dim(X) = d ≥ 0, the
+-- (d+1)-st exterior power of X vanishes. Partial proof. The complex proof kills the projector for
+-- every degree above d. Identify its exterior-power image and extend the field.
+#check IsPositiveSymmetric.antisymmetrizer_eq_zero
 
--- Corollary 9.9.14 · p. 294. Statement only. There is a unique parity grading of a complex
--- symmetric fusion category with positive even part and strictly negative dimensions for nonzero
--- odd objects.
+-- Corollary 9.9.14 · p. 294. There is a unique parity grading of a complex symmetric fusion
+-- category with positive even part and strictly negative dimensions for nonzero odd objects.
+-- Partial proof. A parity giving a positive Koszul modification exists over ℂ. Prove the two
+-- homogeneous sign conditions and uniqueness of the grading.
+#check exists_positive_symmetry
+#check Parity.dimension_koszul
 
 -- Definition 9.9.16 · p. 295. Tannakian means admitting a braided fiber functor to
 -- finite-dimensional ordinary vector spaces.
@@ -285,9 +377,14 @@ open CategoryTheory MonoidalCategory
 -- Definition 9.9.19 · p. 295. Definition in prose. The regular algebra A_F is the algebra
 -- associated to a symmetric fiber functor F by its adjoint-at-the-unit construction.
 
--- Theorem 9.9.22 · p. 295. Statement only. A positive symmetric fusion category in characteristic
--- zero admits a symmetric fiber functor, unique up to isomorphism, and the functor to
--- representations of its tensor automorphism group is an equivalence.
+-- Theorem 9.9.22 · p. 295. A positive symmetric fusion category in characteristic zero admits a
+-- symmetric fiber functor, unique up to isomorphism, and the functor to representations of its
+-- tensor automorphism group is an equivalence. Partial proof. Over ℂ positivity gives existence,
+-- and reconstruction applies to a given symmetric fiber functor. Prove uniqueness and extend the
+-- field.
+#check IsPositiveSymmetric.isTannakian
+#check Tannaka.reconstruct
+#check isTannakian_iff_exists_fdRep
 
 -- Remark 9.9.23 · p. 295. Doplicher–Roberts reconstruction gives an analogous characterization of
 -- compact-group representations in the symmetric C*-setting.
@@ -295,12 +392,20 @@ open CategoryTheory MonoidalCategory
 -- Corollary 9.9.24 · p. 296. Statement only. If the quadratic function of a pointed braided fusion
 -- category is identically one, it admits a braided tensor functor to Vec.
 
--- Corollary 9.9.25 · p. 296. Statement only. A symmetric fusion category in characteristic zero is
--- braided equivalent to Rep(G,z) for a finite group with distinguished central involution (possibly
--- the identity), unique up to isomorphism.
+-- Corollary 9.9.25 · p. 296. A symmetric fusion category in characteristic zero is braided
+-- equivalent to Rep(G,z) for a finite group with distinguished central involution (possibly the
+-- identity), unique up to isomorphism. Partial proof. The complex classification gives a finite
+-- group with a central element squaring to one and a braided equivalence. Prove uniqueness of the
+-- pair and extend the field.
+#check exists_super_rep_equivalence
+#check isSuperTannakian_iff_exists_fdRep
 
--- Theorem 9.9.26 · p. 297. Statement only. Every symmetric fusion category in characteristic zero
--- admits a super fiber functor, unique up to isomorphism, yielding reconstruction as Rep(G_F,z_F).
+-- Theorem 9.9.26 · p. 297. Every symmetric fusion category in characteristic zero admits a super
+-- fiber functor, unique up to isomorphism, yielding reconstruction as Rep(G_F,z_F). Partial proof.
+-- Existence and reconstruction hold for complex symmetric fusion categories. Prove uniqueness of
+-- the super fiber functor and extend the field.
+#check isSuperTannakian_of_symmetric
+#check Tannaka.IsSuperFiberFunctor.reconstruct
 
 -- Proposition 9.9.28 · p. 297. Statement only. A finite-dimensional triangular semisimple Hopf
 -- algebra over the standing field is obtained from a finite group, central parity element and twist
@@ -310,11 +415,17 @@ open CategoryTheory MonoidalCategory
 -- subgroup-and-cocycle correspondence of 7.12.24.
 
 -- Lemma 9.9.31 · p. 297. Statement only. For a surjective braided tensor functor between symmetric
--- fusion categories, its source is Tannakian iff its target is.
+-- fusion categories, its source is Tannakian iff its target is. The complex positivity criterion
+-- is available. Prove positivity ascends and descends along dominant braided functors, and extend
+-- the field.
+#check isTannakian_iff_positive
 
 -- Corollary 9.9.32 · p. 297. Statement only. Odd total FP dimension forces a symmetric fusion
 -- category to be Tannakian. Otherwise the positive component is either the whole category or has
--- half its dimension.
+-- half its dimension. The complex parity and positivity results are inputs. Identify the positive
+-- component, compute its index and extend the field.
+#check exists_positive_symmetry
+#check isTannakian_iff_positive
 
 -- Remark 9.9.34 · p. 298. In positive characteristic symmetric fusion categories can fail to be
 -- integral and can lack a fiber functor to ordinary vector spaces.
@@ -353,11 +464,17 @@ open CategoryTheory MonoidalCategory
 -- Lemma 9.11.3 · p. 302. Statement only. A quasi-tensor functor into a finite tensor category
 -- supplies the exponential bound by the FP dimension of its image.
 
--- Theorem 9.11.4 · p. 302. Statement only. A symmetric tensor category of subexponential growth in
--- characteristic zero has a super fiber functor unique up to isomorphism.
+-- Theorem 9.11.4 · p. 302. A symmetric tensor category of subexponential growth in characteristic
+-- zero has a super fiber functor unique up to isomorphism. Partial proof. Existence holds for
+-- complex fusion inputs. Deduce existence from growth alone and prove uniqueness in the general
+-- symmetric tensor setting.
+#check isSuperTannakian_of_symmetric
 
--- Theorem 9.11.5 · p. 302. Statement only. The same existence and uniqueness hold when every object
--- is annihilated by some Schur functor.
+-- Theorem 9.11.5 · p. 302. The same existence and uniqueness hold when every object is annihilated
+-- by some Schur functor. Partial proof. Existence holds for complex fusion inputs. Handle general
+-- Schur-finite objects by constructing and specializing the universal super splitting algebra and
+-- prove uniqueness.
+#check isSuperTannakian_of_symmetric
 
 -- Proposition 9.11.6 · p. 303. Statement only. Subexponential growth implies the Schur-vanishing
 -- condition.
@@ -365,8 +482,11 @@ open CategoryTheory MonoidalCategory
 -- Remark 9.11.7 · p. 303. Reconstruction yields the classification of triangular finite-dimensional
 -- Hopf algebras in characteristic zero, including nonsemisimple ones.
 
--- Theorem 9.11.9 · p. 303. Statement only. The reconstructed supergroup with parity element has
--- representation category symmetrically equivalent to the original category.
+-- Theorem 9.11.9 · p. 303. The reconstructed supergroup with parity element has representation
+-- category symmetrically equivalent to the original category. Partial proof. Complex fusion
+-- reconstruction gives a finite group with parity. Construct the affine supergroup and the
+-- comparison equivalence without finite semisimplicity.
+#check Tannaka.IsSuperFiberFunctor.reconstruct
 
 -- Remark 9.11.10 · p. 304. For representations of an affine supergroup the reconstruction adds the
 -- parity automorphism by a semidirect C₂; the central parity element records how it acts on
@@ -378,8 +498,11 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §9.12. The Deligne categories Rep(St ), Rep(GLt ), Rep(Ot ), Rep(Sp2t ) -/
 
--- Lemma 9.12.1 · p. 306. Statement only. Compose partition diagrams by gluing and deleting isolated
--- middle blocks; each deleted block contributes one scalar factor t.
+-- Lemma 9.12.1 · p. 306. Statement only. Compose partition diagrams by gluing and deleting
+-- isolated middle blocks; each deleted block contributes one scalar factor t. The sample partition
+-- coefficient is defined. Prove the general gluing law, counting deleted blocks and checking
+-- associativity.
+#check partitionExampleCoefficient
 
 -- Example 9.12.2 · p. 306. With boundary colors fixed as in the book, two disconnected middle
 -- components have independent colors, giving n² compatible assignments.
@@ -428,18 +551,28 @@ open CategoryTheory MonoidalCategory
 -- Proposition 9.13.1 · p. 311. Statement only. If a Tannakian Rep(G) in Z(C) lands in Vec under
 -- forgetting, C is a faithful G-extension.
 
--- Proposition 9.13.2 · p. 312. Statement only. For a nondegenerate braided fusion category
--- containing Rep(G), de-equivariantization has faithful G-grading.
+-- Proposition 9.13.2 · p. 312. For a nondegenerate braided fusion category containing Rep(G),
+-- de-equivariantization has faithful G-grading. Partial proof. The criterion applies to a supplied
+-- crossed grading. Construct it from the Tannakian embedding and identify the neutral
+-- de-equivariantization.
+#check CrossedBraiding.gauging_nondegenerate_iff
 
 -- Definition 9.13.4 · p. 313. A Lagrangian subcategory is Tannakian and equals its centralizer. The
 -- predicate tests the essential image of a fully faithful braided tensor embedding.
 #check IsLagrangianEmbedding
 
 -- Proposition 9.13.5 · p. 313. Statement only. A nondegenerate braided C is braided equivalent to
--- the center of a pointed fusion category exactly when it contains a Lagrangian subcategory.
+-- the center of a pointed fusion category exactly when it contains a Lagrangian subcategory. Witt
+-- theory detects arbitrary centers via Lagrangian algebras. Derive the pointed rank condition from
+-- a Lagrangian subcategory and prove the converse.
+#check Witt.isCenter_iff_hasLagrangian
+#check CentralCondensation.pointed_of_end_finrank
 
 -- Corollary 9.13.6 · p. 313. Statement only. C is group-theoretical exactly when its center
--- contains a Lagrangian subcategory.
+-- contains a Lagrangian subcategory. Witt triviality permits any center. Prove the pointed-center
+-- criterion 9.13.5 and recover the required Lagrangian subcategory in both directions.
+#check Witt.class_eq_zero_iff_isCenter
+#check IsGroupTheoreticalFusion.exists_bimodulePresentation
 
 -- Proposition 9.13.8 · p. 313. Statement only. For integral C, it suffices to find a
 -- self-centralizing fusion subcategory of Z(C).
@@ -449,16 +582,23 @@ open CategoryTheory MonoidalCategory
 -- Proposition 9.14.1 · p. 314. Statement only. A fusion category of FP dimension pⁿ with n ≥ 1 has
 -- a faithful cyclic grading of order p.
 
--- Corollary 9.14.3 · p. 314. Statement only. Prime-power FP dimension implies nilpotence. The categorical upper
--- central series used in the conclusion is defined in Chapter 4.
+-- Corollary 9.14.3 · p. 314. Prime-power FP dimension implies nilpotence. The categorical upper
+-- central series used in the conclusion is defined in Chapter 4. Partial proof. The central series
+-- agrees with the based-ring construction, and pointed inputs are nilpotent. Use 9.14.1
+-- inductively for all prime-power dimensions.
 #check IsNilpotentFusion
+#check isNilpotentFusion_iff_basedRing
+#check nilpotent_of_pointed
 
 -- Remark 9.14.4 · p. 314. The group-theoretic specialization states that finite p-groups are
 -- nilpotent.
 #check IsPGroup.isNilpotent
 
--- Corollary 9.14.5 · p. 314. Statement only. If FPdim(C) is prime p, C is the category of
--- C_p-graded vector spaces with associator twisted by some 3-cocycle.
+-- Corollary 9.14.5 · p. 314. If FPdim(C) is prime p, C is the category of C_p-graded vector spaces
+-- with associator twisted by some 3-cocycle. Partial proof. The twisted model is known once
+-- pointedness is given. Deduce pointedness from prime dimension and identify the grading group
+-- with the cyclic group of order p.
+#check PointedFusionCategory.exists_twistedGradedEquivalence
 
 -- Corollary 9.14.6 · p. 314. Statement only. A semisimple quasi-Hopf algebra of prime dimension in
 -- characteristic zero is twist equivalent to the cyclic group algebra with associator given by a
@@ -536,9 +676,11 @@ open CategoryTheory MonoidalCategory
 /-! ### §9.16. Lifting theory -/
 
 -- Theorem 9.16.1 · p. 320. Statement only. A fusion category of nonzero global dimension over k
--- lifts uniquely up to equivalence over a complete Noetherian local domain with residue field k.
--- A characteristic-zero domain gives a lift to characteristic zero, in particular for the
--- Witt-vector construction.
+-- lifts uniquely up to equivalence over a complete Noetherian local domain with residue field k. A
+-- characteristic-zero domain gives a lift to characteristic zero, in particular for the
+-- Witt-vector construction. Reduction of a pointed model goes in the opposite direction. Lift
+-- structure maps over the local domain and prove obstruction vanishing and uniqueness.
+#check PointedFusionCategory.good_reduction
 
 -- Theorem 9.16.2 · p. 321. Statement only. For a finite-dimensional semisimple and cosemisimple
 -- Hopf algebra over any field, S² = id and its dimension is nonzero as a scalar of the field.
@@ -560,6 +702,11 @@ open CategoryTheory MonoidalCategory
 -- §9.18.3 (p. 323). Cyclotomic traces and the Galois-unit condition on formal codegrees
 -- obstruct categorification. The book records the conjecture that only finitely many
 -- based rings of any fixed rank admit categorification.
+-- The codegree result below covers one-dimensional characters over ℂ. The rank bound
+-- is for complex fusion categories of rank at most three.
+#check IntrinsicSphericalization.ordinaryCodegree_isDNumber
+#check finite_tensor_family_of_rank_le_three
+
 -- §9.18.4 (pp. 323–324). C*-tensor categories admit Hilbert-space realizations in
 -- the compact quantum group setting under the fiber-functor hypotheses described there.
 

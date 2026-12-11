@@ -1,5 +1,11 @@
 module
 
+public import CatLib.FusionCategory.Dimension.Lagrange
+public import CatLib.FusionCategory.Witt.Uniqueness
+public import CatLib.FusionRing.Dimension.FPDimFunctoriality
+public import Mathlib.RingTheory.Bialgebra.GroupLike
+public import Mathlib.RingTheory.HopfAlgebra.GroupLike
+
 public import CatLib.CategoryTheory.Abelian.QuasiFrobeniusDimension
 public import CatLib.HopfAlgebra.GroupAlgebraIntegral
 public import books.Etingof_Tensor_Categories.Reading.FiniteTensorStatements
@@ -29,14 +35,16 @@ open CategoryTheory MonoidalCategory
 #check SimpleProjectiveCovers.count_factors_of_split
 #check factors_eq_of_finiteAbelian
 
--- Proposition 6.1.1 · p. 119. Tensoring on the left or right by any object preserves
--- projectives. Statement only for the induced commuting actions of Gr(C) on K₀(C).
+-- Proposition 6.1.1 · p. 119. Tensoring on either side preserves projectives and induces commuting
+-- Grothendieck-ring actions on the projective Grothendieck group. Partial proof. Both functors
+-- preserve projectives. Assemble this into commuting left and right actions on the projective
+-- Grothendieck group.
 #check projective_tensor_left
 #check projective_tensor_right
 
--- Proposition 6.1.2 · p. 119. In projective coordinates the coefficient at k for Pᵢ ⊗ Z is
--- [Xₖ ⊗ Z* : Xᵢ]. For Z ⊗ Pᵢ it is [*Z ⊗ Xₖ : Xᵢ]. The Lean equalities compute these
--- Hom dimensions. The direct-sum isomorphisms in the book are statement only.
+-- Proposition 6.1.2 · p. 119. The summand multiplicities of Pₖ in Pᵢ ⊗ Z and Z ⊗ Pᵢ are [Xₖ ⊗ Z* :
+-- Xᵢ] and [*Z ⊗ Xₖ : Xᵢ], respectively. Partial proof. The Hom dimensions are computed. Lift the
+-- two multiplicities to actual biproduct decompositions of projective objects.
 #check SimpleProjectiveCovers.tensorRight_coefficient
 #check SimpleProjectiveCovers.tensorLeft_coefficient
 
@@ -73,8 +81,11 @@ open CategoryTheory MonoidalCategory
 -- and global FP dimension one. Statement only for general H.
 #check FiniteVectorSpaces.fusionGlobalFPDim_eq_one
 
--- Proposition 6.1.11 · p. 120. Statement only. Both actions of z ∈ Gr(C) on the
--- regular object R act by FPdim(z); the image of R in Gr(C) ⊗ ℂ is a regular element.
+-- Proposition 6.1.11 · p. 120. Both actions of z ∈ Gr(C) on the regular object R act by FPdim(z);
+-- the image of R in Gr(C) ⊗ ℂ is a regular element. Partial proof. The fusion-ring identity covers
+-- the semisimple coordinates. Prove both projective actions and the comparison to the ordinary
+-- group.
+#check BasedRingData.fpDim_isRegularElement
 
 -- Remark 6.1.12 · p. 121. Statement only. If P covers the unit and N counts simple
 -- classes, then N · FPdim(P) ≤ FPdim(C).
@@ -94,18 +105,30 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §6.2. Categorical freeness -/
 
--- Theorem 6.2.1 · p. 122. Statement only. A surjective quasi-tensor functor carries
--- R_C to (FPdim(C)/FPdim(D)) R_D in the complexified projective group.
+-- Theorem 6.2.1 · p. 122. A surjective quasi-tensor functor carries R_C to (FPdim(C)/FPdim(D)) R_D
+-- in the complexified projective group. Partial proof. For based rings a positive unital map
+-- meeting every target basis class gives the scaling formula. Pass from semisimple coordinates to
+-- projectives for surjective quasi-tensor functors.
 #check FiniteTensorStatements.regularObjectImage
+#check PositiveBasis.map_canonical_regular
 
--- Corollary 6.2.2 · p. 123. Statement only. The ratio FPdim(C)/FPdim(D) is at least
--- one and is an algebraic integer. It equals ∑ᵢ FPdim(Xᵢ) dim Hom(F(Pᵢ),𝟙_D).
+-- Corollary 6.2.2 · p. 123. The ratio FPdim(C)/FPdim(D) is at least one and is an algebraic
+-- integer. It equals ∑ᵢ FPdim(Xᵢ) dim Hom(F(Pᵢ),𝟙_D). Partial proof. The weighted Hom sum and the
+-- regular-element ratio are integral in their respective fusion settings. Identify them and extend
+-- the lower bound and equality to projective covers. Subcategory indices use the opposite functor
+-- hypothesis.
+#check regularHomWeight_isIntegral
+#check PositiveBasis.map_canonical_regular
 
 -- Remark 6.2.3 · p. 123. For fusion categories this specializes 3.3.13(3) to the fusion rings.
 
--- Lemma 6.2.4 · p. 123. Statement only. The right adjoint scales object dimensions
--- by the same ratio.
+-- Lemma 6.2.4 · p. 123. Statement only. For a surjective quasi-tensor functor F : C → D with right
+-- adjoint I, FPdim(I(Y)) = FPdim(C) FPdim(Y) / FPdim(D). The fusion adjunction gives a weighted
+-- sum. Deduce the pointwise scaling factor for arbitrary surjective quasi-tensor functors from
+-- 6.2.1.
 #check FiniteTensorStatements.rightAdjointDimension
+#check fusionFPDim_adjoint_pairing
+#check fusionGlobalFPDim_adjoint_sum
 
 -- Corollary 6.2.5 · p. 123. Statement only. A surjective quasi-tensor image of an
 -- integral finite tensor category is integral; F(R_C) is a direct sum of copies of R_D
@@ -114,28 +137,45 @@ open CategoryTheory MonoidalCategory
 -- Corollary 6.2.6 · p. 124. Statement only. A finite-dimensional quasi-Hopf algebra
 -- H is free over a quasi-Hopf subalgebra B, so dim B divides dim H.
 
--- Corollary 6.2.7 · p. 124. Mathlib proves linear independence of the grouplikes
--- of H. Statement only for the subgroup-algebra inclusion and the consequences
--- |G(H)| ∣ dim H and ord(g) ∣ dim H.
+-- Corollary 6.2.7 · p. 124. The grouplikes form a subgroup whose group algebra embeds in H. Its
+-- order and the order of each grouplike divide dim(H). Partial proof. Multiplication, inverses and
+-- linear independence are available. Construct the subgroup Hopf embedding and apply freeness for
+-- divisibility.
 #check linearIndep_groupLikeVal
+#check IsGroupLikeElem.mul
+#check IsGroupLikeElem.antipode_mul_cancel
 
 /-! ### §6.3. Injective and surjective tensor functors -/
 
--- Proposition 6.3.1 · p. 124. Statement only. An injective tensor functor from a finite
--- tensor category to a locally finite tensor category sends simples to simples.
+-- Proposition 6.3.1 · p. 124. An injective tensor functor from a finite tensor category to a
+-- locally finite tensor category sends simples to simples. Partial proof. Full faithfulness
+-- preserves simples and captures constituents between fusion categories. Prove the result for
+-- finite tensor sources and locally finite targets.
 #check FiniteTensorStatements.preservesSimples
+#check FusionImage.simple
+#check FusionImage.constituent
 
 -- Remark 6.3.2 · p. 124. Restriction from 2 × 2 matrices to upper triangular matrices
 -- is exact and fully faithful on these modules, but the natural two-dimensional simple
 -- acquires an invariant line. This example concerns abelian categories.
 
--- Proposition 6.3.3 · p. 125. Statement only. Injectivity gives the dimension inequality
--- from source to target; equality characterizes equivalences.
+-- Proposition 6.3.3 · p. 125. For an injective tensor functor C → D, FPdim(C) ≤ FPdim(D), with
+-- equality exactly for equivalences. Partial proof. The fusion image has the source dimension, and
+-- equal dimensions imply equivalence in the fusion case. Extend the criterion to all fully
+-- faithful finite tensor functors.
 #check FiniteTensorStatements.injectiveDimension
+#check FusionImage.globalFPDim_le
+#check FusionImage.fpDim
+#check FusionImage.isEquivalence_of_globalFPDim
+#check categoricalLagrange
 
--- Proposition 6.3.4 · p. 125. Statement only. Surjectivity reverses that inequality,
--- again with equality precisely for equivalences.
+-- Proposition 6.3.4 · p. 125. For a surjective tensor functor C → D, FPdim(C) ≥ FPdim(D), with
+-- equality exactly for equivalences. Partial proof. Both the bound and the equality criterion hold
+-- for dominant functors between fusion categories. Extend them to arbitrary finite tensor
+-- categories.
 #check FiniteTensorStatements.surjectiveDimension
+#check globalFPDim_le_of_dominant
+#check isEquivalence_iff_globalFPDim_of_dominant
 
 -- Corollary 6.3.5 · p. 126. Statement only. The dimension of the subquotient image equals
 -- the source dimension precisely for injective F and the target dimension precisely for surjective F.
@@ -187,8 +227,10 @@ open CategoryTheory MonoidalCategory
 -- Proposition 6.5.5 · p. 128. Statement only. For Rep(H) the distinguished simple is
 -- the one-dimensional representation given by the distinguished character α.
 
--- Proposition 6.5.6 · p. 128. For a nonzero left integral I, ε(I) ≠ 0 iff I² ≠ 0,
--- and then I/ε(I) is idempotent. Statement only for equivalence with semisimplicity of H.
+-- Proposition 6.5.6 · p. 128. For a nonzero left integral I in a finite-dimensional quasi-Hopf
+-- algebra, semisimplicity, ε(I) ≠ 0, I² ≠ 0 and normalizability to an idempotent are equivalent.
+-- Partial proof. The conditions on ε(I), I² and normalization are related by direct calculation.
+-- Relate existence of a normalized integral to semisimplicity in both directions.
 #check integral_sq_ne_zero_iff
 #check normalized_integral_idempotent
 
