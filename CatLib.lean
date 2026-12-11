@@ -25,6 +25,9 @@ public import CatLib.TensorCategory.Semisimple.CentralSeries
 public import CatLib.TensorCategory.Equivariantization.MultiplicityDimension
 public import CatLib.TensorCategory.Reconstruction.HopfClassification
 public import CatLib.HopfAlgebra.FiniteModuleRep.TensorCategory
+public import CatLib.TensorCategory.CoendReconstruction.HopfClassification
+public import CatLib.HopfAlgebra.Primitive.Symmetric
+public import CatLib.HopfAlgebra.Primitive.Enveloping
 public import CatLib.CategoryTheory.Abelian.ExternalEnd
 public import CatLib.CategoryTheory.Abelian.SubquotientImageFiniteness
 public import CatLib.CategoryTheory.Abelian.KrullSchmidt

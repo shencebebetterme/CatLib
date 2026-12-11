@@ -2,6 +2,9 @@ module
 
 public import CatLib.TensorCategory.Reconstruction.HopfClassification
 public import CatLib.HopfAlgebra.FiniteModuleRep.TensorCategory
+public import CatLib.TensorCategory.CoendReconstruction.HopfClassification
+public import CatLib.HopfAlgebra.Primitive.Symmetric
+public import CatLib.HopfAlgebra.Primitive.Enveloping
 
 public import CatLib.HopfAlgebra.Quantum.TwistedDoubleAntipode
 
@@ -145,8 +148,14 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check FiniteModuleRep.isTensorCategory
 #check FiniteModuleRep.finiteTensorCategory
 
--- Remark 5.3.8 · p. 96. The analogous dual coactions on a finite-dimensional comodule are obtained by
--- transposing the coefficient matrix and applying S or S⁻¹.
+-- Remark 5.3.8 · p. 96. Transpose the coefficient matrix and apply S or S⁻¹.
+-- The two resulting comodule pairings use the ordinary contractions in vector spaces.
+#check RightCoaction.dualOf_eval
+#check FiniteRightComodule.dualEvaluation_apply
+#check FiniteRightComodule.dualCoevaluation_apply
+#check FiniteRightComodule.inverseDual_coefficient
+#check FiniteRightComodule.inverseEvaluation_apply
+#check FiniteRightComodule.inverseCoevaluation_apply
 
 -- Remark 5.3.9 · p. 96. The antipode reverses the coproduct, reflecting reversal of factors by rigid
 -- duality.
@@ -190,9 +199,33 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 /-! ### §5.4. Reconstruction theory in the infinite setting -/
 
--- Theorem 5.4.1 · p. 98. Statement only. Taking Coend(F) and finite-dimensional comodules gives inverse
--- classifications for ring categories with fiber functor and bialgebras, left-dual ring categories and
--- bialgebras with antipode, and tensor categories and Hopf algebras.
+-- Theorem 5.4.1 · p. 98. Extend 1.10.1 to tensor products by multiplying coefficients
+-- on the tensor fiber. To recover H, evaluate the coefficients of finite right comodules.
+-- Cyclic submodules give injectivity and finite quotients of the dual give surjectivity.
+-- The three bijections on classes distinguish arbitrary bialgebras, bialgebras with
+-- an antipode (EGNO left duals) and those with an invertible antipode (both duals).
+#check MatrixCoefficient.coeff_mul_coeff
+#check MatrixCoefficient.bialgebra
+#check FiniteRightComodule.tensor_coact
+#check FiniteRightComodule.isFiberFunctor
+#check FiniteRightComodule.ringCategory
+#check MatrixCoefficient.comparison_monoidal
+#check MatrixCoefficient.fiberEquivalent
+#check FiniteRightComodule.recoverCoeff_injective
+#check FiniteRightComodule.recoverCoeff_surjective
+#check FiniteRightComodule.coendBialgEquiv
+#check MatrixCoefficient.pushBialgEquiv
+#check FiniteRightComodule.corestrict_fiberEquivalent
+#check MatrixCoefficient.fiberEquivalent_iff
+#check RingFiberPair.classification
+#check MatrixCoefficient.antipode_coeff_pair
+#check MatrixCoefficient.hopfAlgebra
+#check FiniteRightComodule.rightRigidCategory
+#check LeftDualFiberPair.classification
+#check MatrixCoefficient.hasBijectiveAntipode
+#check FiniteRightComodule.rigidCategory
+#check FiniteRightComodule.isTensorCategory
+#check RigidFiberPair.classification
 
 -- Remark 5.4.2 · p. 98. Uniqueness of left duals gives another proof of uniqueness of the reconstructed
 -- antipode.
@@ -208,16 +241,31 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 /-! ### §5.5. More examples of Hopf algebras -/
 
--- Example 5.5.1 · p. 99. For U(g), generators from g are primitive, and the resulting tensor products of
--- modules agree with those of Lie representations. The underlying enveloping algebra is available in
--- Mathlib.
+-- Example 5.5.1 · p. 99. The primitive coproduct on Lie generators extends to the enveloping
+-- algebra. The counit kills generators and the antipode negates them.
 #check UniversalEnvelopingAlgebra
+#check UniversalEnvelopingAlgebra.instHopfAlgebra
+#check UniversalEnvelopingAlgebra.comul_ι
+#check UniversalEnvelopingAlgebra.counit_ι
+#check UniversalEnvelopingAlgebra.antipode_ι
 
 -- Definition 5.5.2 · p. 99. The primitives are the (1,1)-skew-primitives in the bialgebra.
 #check Bialgebra.IsPrimitiveElem
 
--- Proposition 5.5.4 · p. 100. Statement only. In characteristic zero the primitives of the symmetric
--- algebra S(V) are precisely V, and the primitives of U(g) are precisely g.
+-- Proposition 5.5.4 · p. 100. The primitives of S(V) are V and those of U(g) are g.
+-- Evaluate P(x + y) = P(x) + P(y) at y = x. A primitive doubles, while the leading term
+-- in degree n is multiplied by 2^n. In U(g), permuting letters changes only lower degrees.
+-- The ordered-word representation proves injectivity on g by acting on the empty word.
+#check Primitive.commutator_mem_words
+#check Primitive.insert_leading
+#check Primitive.lower_degree
+#check Primitive.isPrimitiveElem_iff_mem
+#check SymmetricAlgebra.isPrimitiveElem_iff
+#check SymmetricAlgebra.primitiveEquiv
+#check UniversalEnvelopingAlgebra.ι_injective
+#check UniversalEnvelopingAlgebra.primitive_eq_range
+#check UniversalEnvelopingAlgebra.primitiveEquiv
+#check UniversalEnvelopingAlgebra.primitiveEquiv_lie
 
 -- Remark 5.5.5 · p. 100. In characteristic p the pth power of a primitive in the symmetric algebra is
 -- again primitive.

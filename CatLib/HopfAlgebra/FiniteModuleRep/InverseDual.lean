@@ -75,7 +75,7 @@ theorem inverseEvaluation_apply (x : X.V) (φ : Module.Dual k X.V) :
     (ε_ (inverseDual h X) X).hom.hom (x ⊗ₜ[k] φ) = (show k from φ x) := rfl
 
 /-- Coevaluation is the ordinary copairing, with the functional first. -/
-private theorem coevaluation_dual (V : Type u) [AddCommGroup V] [Module k V]
+theorem coevaluation_dual (V : Type*) [AddCommGroup V] [Module k V]
     [FiniteDimensional k V] :
     TensorProduct.map LinearMap.id (Module.evalEquiv k V).symm.toLinearMap ∘ₗ
         coevaluation k (Module.Dual k V) =
