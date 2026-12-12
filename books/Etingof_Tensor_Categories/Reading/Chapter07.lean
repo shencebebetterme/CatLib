@@ -12,6 +12,8 @@ public import CatLib.RepresentationTheory.Projective.CentralAction
 public import CatLib.RepresentationTheory.Projective.PSLThreePrime
 public import CatLib.RepresentationTheory.Projective.CentralNormalizer
 public import CatLib.RepresentationTheory.Projective.CoprimeNormalizer
+public import CatLib.RepresentationTheory.Projective.SymplecticRankTwo
+public import CatLib.RepresentationTheory.Projective.ThreeMultiplierPrimes
 public import CatLib.RepresentationTheory.Projective.CyclicComponent
 public import CatLib.RepresentationTheory.Projective.Centralizer
 public import CatLib.HopfAlgebra.Weak.Ordinary
@@ -745,9 +747,13 @@ end
 -- |A|, and the character cocycle stays nonprincipal on every nonsolvable
 -- subgroup of the faithful quotient. This proves the radical is abelian
 -- if all normal nilpotent subgroups are abelian.
--- Howlett–Isaacs 7.3 now needs only their §2 prime theorem. The test
--- holds for alternating groups, all simple PSLₙ(q) and simple groups of
--- the tabulated orders. The general simple group input remains open.
+-- Howlett–Isaacs 7.3 now needs only their §2 prime theorem on simple
+-- sections of G. The test holds for the alternating, projective
+-- special linear and projective symplectic families and the listed
+-- orders. By Wielandt, among three distinct prime divisors passing
+-- the multiplier test at least one passes the index test. Burnside
+-- supplies three primes when the multiplier is trivial. The general
+-- simple group input remains open.
 -- For the radical step, Frattini's argument gives a proper normalizer
 -- N(P) supplementing a nilpotent p′-group K. Here P fixes Z(K).
 -- Lift to a central extension and pass to a minimal central section.
@@ -819,6 +825,14 @@ end
 #check HasHowlettIsaacsPrime.psl_of_four_le
 #check HasHowlettIsaacsPrime.psl
 #check HasHowlettIsaacsPrime.projectiveSpecialLinearGroup
+#check HasHowlettIsaacsPrime.symplectic
+#check HasHowlettIsaacsPrime.psp
+#check wielandt_indices
+#check satisfiesCp_of_three
+#check exists_index_prime
+#check HasHowlettIsaacsPrime.of_three
+#check HasHowlettIsaacsPrime.of_three_cyclic
+#check HasHowlettIsaacsPrime.of_trivial_multiplier
 #check exists_radical_section
 #check IsCentralType.MinimalCounterexample.not_satisfiesCp
 #check IsCentralType.MinimalCounterexample.component_primes
@@ -875,6 +889,9 @@ end
 #check IsCentralType.normalizer_of_coprime
 #check IsCentralType.MinimalCounterexample.radical_nilpotent
 #check IsCentralType.isSolvable_of_prime_theorem
+#check IsCentralType.exists_section_without_prime
+#check IsCentralType.exists_multiplier_obstruction
+#check IsCentralType.isSolvable_of_section_primes
 
 -- Corollary 7.12.24 · p. 160. Twists of kG up to gauge correspond bijectively to
 -- conjugacy classes of pairs (H,[ψ]) with [ψ] nondegenerate. The forward map uses
