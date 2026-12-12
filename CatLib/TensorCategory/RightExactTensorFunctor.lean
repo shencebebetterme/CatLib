@@ -20,13 +20,19 @@ set_option backward.isDefEq.respectTransparency false
 variable (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]
     [Abelian C] [Linear k C] [MonoidalCategory C] [RightRigidCategory C]
     [MonoidalPreadditive C] [MultiringCategory k C]
-    [Abelian D] [Linear k D] [MonoidalCategory D] [RigidCategory D] [MonoidalPreadditive D]
+
+section
+/- Right tensoring preserves epimorphisms, e.g. in any closed symmetric category.
+Duals in the target outside the essential image are unnecessary. -/
+variable [Abelian D] [Linear k D] [MonoidalCategory D]
+    [∀ Z : D, (tensorRight Z).PreservesEpimorphisms] [MonoidalPreadditive D]
     (F : C ⥤ D) [F.Additive] [F.Monoidal] [PreservesFiniteColimits F]
 
 omit [Abelian D] [Linear k D] [MonoidalPreadditive D] [F.Additive] in
 include k in
-/-- In the presence of duals, a right exact strong monoidal additive functor preserves monomorphisms. -/
-theorem preservesMonomorphisms_of_rightExactMonoidal : F.PreservesMonomorphisms := by
+/-- A right exact strong monoidal functor from a rigid source preserves
+monomorphisms if right tensoring in the target preserves epimorphisms. -/
+theorem preservesMonomorphisms_of_rightExactMonoidal_of_tensorRight : F.PreservesMonomorphisms := by
   constructor
   intro X Y f _
   let S := ShortComplex.mk f (cokernel.π f) (cokernel.condition f)
@@ -48,10 +54,10 @@ theorem preservesMonomorphisms_of_rightExactMonoidal : F.PreservesMonomorphisms 
 
 omit [Linear k D] [MonoidalPreadditive D] in
 include k in
-/-- A right exact strong monoidal additive functor with duals is exact. -/
-theorem shortExact_of_rightExactMonoidal (S : ShortComplex C) (h : S.ShortExact) :
+/-- It therefore takes short exact sequences to short exact sequences. -/
+theorem shortExact_of_rightExactMonoidal_of_tensorRight (S : ShortComplex C) (h : S.ShortExact) :
     (S.map F).ShortExact := by
-  let := preservesMonomorphisms_of_rightExactMonoidal k F
+  let := preservesMonomorphisms_of_rightExactMonoidal_of_tensorRight k F
   let := h.mono_f
   obtain ⟨he,hp⟩ := (Functor.preservesFiniteColimits_iff_forall_exact_map_and_epi F).mp
     (inferInstanceAs (PreservesFiniteColimits F)) S h
@@ -59,15 +65,39 @@ theorem shortExact_of_rightExactMonoidal (S : ShortComplex C) (h : S.ShortExact)
 
 /-- For tensor categories, right exactness and linearity of a strong monoidal
 functor suffice for EGNO's faithfulness and short exact sequence axioms. -/
-theorem isTensorFunctor_of_rightExactMonoidal [Simple (𝟙_ C)] [F.Linear k]
+theorem isTensorFunctor_of_rightExactMonoidal_of_tensorRight [Simple (𝟙_ C)] [F.Linear k]
     (nz : ¬ IsZero (𝟙_ D)) : IsTensorFunctor k F := by
-  let := preservesMonomorphisms_of_rightExactMonoidal k F
+  let := preservesMonomorphisms_of_rightExactMonoidal_of_tensorRight k F
   let : F.Faithful := faithful_of_detects_zero F fun X z => by
     by_contra hx
     let := (coevaluation_mono_evaluation_epi X (Xᘁ : C) (fun eq => hx ((IsZero.iff_id_eq_zero X).2 eq))).2
     have zt := ((tensorLeft (F.obj (Xᘁ))).map_isZero z).of_iso (Functor.Monoidal.μIso F (Xᘁ) X).symm
     exact nz ((IsZero.of_epi (F.map (ε_ X (Xᘁ))) zt).of_iso (Functor.Monoidal.εIso F))
   exact { (inferInstance : F.Faithful), (inferInstance : F.Linear k) with
-    exactSeq := shortExact_of_rightExactMonoidal k F }
+    exactSeq := shortExact_of_rightExactMonoidal_of_tensorRight k F }
+
+end
+
+variable [Abelian D] [Linear k D] [MonoidalCategory D] [RigidCategory D] [MonoidalPreadditive D]
+    (F : C ⥤ D) [F.Additive] [F.Monoidal] [PreservesFiniteColimits F]
+
+omit [Abelian D] [Linear k D] [MonoidalPreadditive D] [F.Additive] in
+include k in
+/-- A right exact strong monoidal functor between rigid categories preserves monomorphisms. -/
+theorem preservesMonomorphisms_of_rightExactMonoidal : F.PreservesMonomorphisms :=
+  preservesMonomorphisms_of_rightExactMonoidal_of_tensorRight k F
+
+omit [Linear k D] [MonoidalPreadditive D] in
+include k in
+/-- A right exact strong monoidal additive functor between rigid categories is exact. -/
+theorem shortExact_of_rightExactMonoidal (S : ShortComplex C) (h : S.ShortExact) :
+    (S.map F).ShortExact :=
+  shortExact_of_rightExactMonoidal_of_tensorRight k F S h
+
+/-- A right exact linear strong monoidal functor to a nonzero rigid category
+is a tensor functor. -/
+theorem isTensorFunctor_of_rightExactMonoidal [Simple (𝟙_ C)] [F.Linear k]
+    (nz : ¬ IsZero (𝟙_ D)) : IsTensorFunctor k F :=
+  isTensorFunctor_of_rightExactMonoidal_of_tensorRight k F nz
 
 end CatLib

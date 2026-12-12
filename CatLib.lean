@@ -40,6 +40,13 @@ public import CatLib.RepresentationTheory.PartitionDiagram.BraidedInterpolation
 public import CatLib.HopfAlgebra.Lifting.EtingofGelaki
 public import CatLib.FusionCategory.Symmetric.SimultaneousSplitting
 public import CatLib.RepresentationTheory.PartitionDiagram.SimpleImages
+public import CatLib.FusionCategory.Symmetric.FiniteSplitting
+public import CatLib.RepresentationTheory.PartitionDiagram.Nonabelian
+public import CatLib.RepresentationTheory.OrientedBrauer.Universal
+public import CatLib.RepresentationTheory.OrientedBrauer.SignedUniversal
+public import CatLib.FusionCategory.GoodReduction.FusionLift
+public import CatLib.FusionCategory.Symmetric.SuperTarget
+public import CatLib.RepresentationTheory.OrientedBrauer.Restriction
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
