@@ -14,6 +14,7 @@ public import CatLib.RepresentationTheory.Projective.CentralNormalizer
 public import CatLib.RepresentationTheory.Projective.CoprimeNormalizer
 public import CatLib.RepresentationTheory.Projective.SymplecticRankTwo
 public import CatLib.RepresentationTheory.Projective.ThreeMultiplierPrimes
+public import CatLib.RepresentationTheory.Projective.SimpleSectionObstruction
 public import CatLib.RepresentationTheory.Projective.CyclicComponent
 public import CatLib.RepresentationTheory.Projective.Centralizer
 public import CatLib.HopfAlgebra.Weak.Ordinary
@@ -748,12 +749,16 @@ end
 -- subgroup of the faithful quotient. This proves the radical is abelian
 -- if all normal nilpotent subgroups are abelian.
 -- Howlett–Isaacs 7.3 now needs only their §2 prime theorem on simple
--- sections of G. The test holds for the alternating, projective
--- special linear and projective symplectic families and the listed
--- orders. By Wielandt, among three distinct prime divisors passing
+-- sections of G. The test holds for the alternating groups, the
+-- simple PSL, PSU and PSp families and the listed orders. In the
+-- unitary case the proof uses a cyclic Singer subgroup and an index
+-- bound from a hyperbolic embedding or the two opposite root groups.
+-- By Wielandt, among three distinct prime divisors passing
 -- the multiplier test at least one passes the index test. Burnside
--- supplies three primes when the multiplier is trivial. The general
--- simple group input remains open.
+-- supplies three primes when the multiplier is trivial. In any
+-- exceptional section, outside two primes every prime divisor has
+-- noncyclic Sylow subgroups and fails the central extension test.
+-- The remaining simple group cases and classification are open.
 -- For the radical step, Frattini's argument gives a proper normalizer
 -- N(P) supplementing a nilpotent p′-group K. Here P fixes Z(K).
 -- Lift to a central extension and pass to a minimal central section.
@@ -827,6 +832,15 @@ end
 #check HasHowlettIsaacsPrime.projectiveSpecialLinearGroup
 #check HasHowlettIsaacsPrime.symplectic
 #check HasHowlettIsaacsPrime.psp
+#check CatLib.Unitary.exists_singer_subgroup
+#check CatLib.Unitary.hyperbolic_degree
+#check CatLib.Unitary.three_degree_cube
+#check CatLib.Unitary.card_psu_four_two
+#check CatLib.Unitary.card_psu_five_two
+#check HasHowlettIsaacsPrime.unitary_of_four_le
+#check HasHowlettIsaacsPrime.unitary_three
+#check HasHowlettIsaacsPrime.of_psu
+#check HasHowlettIsaacsPrime.projectiveSpecialUnitaryGroup
 #check wielandt_indices
 #check satisfiesCp_of_three
 #check exists_index_prime
@@ -892,6 +906,11 @@ end
 #check IsCentralType.exists_section_without_prime
 #check IsCentralType.exists_multiplier_obstruction
 #check IsCentralType.isSolvable_of_section_primes
+#check exists_index_exception_pair
+#check SimpleSectionObstruction
+#check simpleSectionObstruction_of_no_prime
+#check IsCentralType.exists_obstructed_section
+#check IsCentralType.isSolvable_of_remaining_sections
 
 -- Corollary 7.12.24 · p. 160. Twists of kG up to gauge correspond bijectively to
 -- conjugacy classes of pairs (H,[ψ]) with [ψ] nondegenerate. The forward map uses
