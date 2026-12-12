@@ -64,6 +64,9 @@ public import CatLib.TensorCategory.Tannaka.SuperTensor
 public import CatLib.RepresentationTheory.OrientedBrauer.Semisimple
 public import CatLib.FusionCategory.Sphericalization.CyclotomicMultiplicity
 public import CatLib.FusionCategory.Symmetric.DeligneEssentiallySmall
+public import CatLib.Models.VerlindeTwo.QuantumRecoupling
+public import CatLib.Models.VerlindeTwo.DividedIntertwining
+public import CatLib.FusionCategory.Sphericalization.AlgebraicDescent
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -78,6 +81,7 @@ public import CatLib.FusionCategory.Grading.MonodromyDirect
 public import CatLib.HopfAlgebra.FiniteModuleRep.RibbonCounterexample
 public import CatLib.HopfAlgebra.FiniteModuleRep.RibbonFiniteCounterexample
 public import CatLib.TensorCategory.Center.FiniteMoritaCriterion
+public import CatLib.RepresentationTheory.Projective.CyclicComponent
 public import CatLib.RepresentationTheory.Projective.Centralizer
 public import CatLib.HopfAlgebra.Weak.Ordinary
 public import CatLib.TensorCategory.Reconstruction.Weak.Reconstruction

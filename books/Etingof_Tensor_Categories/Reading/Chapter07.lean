@@ -1,5 +1,6 @@
 module
 
+public import CatLib.RepresentationTheory.Projective.CyclicComponent
 public import CatLib.RepresentationTheory.Projective.Centralizer
 public import CatLib.HopfAlgebra.Weak.Ordinary
 public import CatLib.TensorCategory.Reconstruction.Weak.Reconstruction
@@ -710,12 +711,19 @@ end
 #check ProjectiveRep.exists_normalized_of_class
 #check IsCentralType.card_isSquare
 
--- Theorem 7.12.23 · p. 160. Every finite group of central type is solvable. Partial proof.
--- Footnote 5 uses the quotient by the cyclic center of an ordinary central-type group.
--- The lift below is faithful and irreducible, with degree squared equal to the center index.
--- A nonidentity element cannot have cyclic centralizer. Hence solvability follows if,
--- outside some solvable normal subgroup, elements of order prime to a fixed prime p
--- have cyclic centralizers. The unrestricted Howlett–Isaacs theorem remains open in Lean.
+-- Theorem 7.12.23 · p. 160. Every finite group of central type is solvable.
+-- Partial proof. Footnote 5 passes to the quotient by a cyclic center.
+-- A faithful irreducible lift has degree squared equal to the center index.
+-- Conjugation forces a nontrivial projective commutator on each
+-- nonidentity centralizer. This gives the solvability criterion below.
+-- Passman's restriction argument preserves the original nondegenerate
+-- multiplier on Hall subgroups, in particular on all Sylow subgroups.
+-- For a perfect subgroup with disjoint distinct conjugates, the
+-- Liebler–Yellen argument also forces nondegeneracy on its abelian
+-- Sylow p-subgroups when p does not divide the outer automorphism
+-- group order. This excludes nontrivial cyclic and nonsquare cases.
+-- The remaining component analysis and the full Howlett–Isaacs
+-- induction using the classification of finite simple groups remain.
 #check IsCentralType.exists_projective_basis
 #check IsCentralType.exists_cyclic_central_extension
 #check ProjectiveRep.character_extensionRepresentation_ne_zero_iff
@@ -723,6 +731,21 @@ end
 #check ProjectiveRep.exists_noncommuting_lift
 #check IsCentralType.not_isCyclic_centralizer
 #check IsCentralType.isSolvable_of_cyclic_centralizers
+#check ProjectiveRep.card_dvd_index_mul_degree_sq
+#check ProjectiveRep.nondegenerate_restrict_of_coprime
+#check IsCentralType.of_coprime_index
+#check IsCentralType.sylow
+#check IsCentralType.not_isCyclic_sylow
+#check ProjectiveRep.commutatorCharacter
+#check ProjectiveRep.commutatorScalar_perfect
+#check ProjectiveRep.normalizer_power
+#check ProjectiveRep.commute_of_hall_radical
+#check ProjectiveRep.nondegenerate_abelian_component
+#check IsCentralType.abelian_hall_component
+#check IsCentralType.abelian_sylow_perfect_normal
+#check IsCentralType.dvd_outer_of_cyclic_sylow
+#check IsCentralType.excludes_simple_normal
+#check IsCentralType.excludes_nonsquare_simple_normal
 
 -- Corollary 7.12.24 · p. 160. Twists of kG up to gauge correspond bijectively to
 -- conjugacy classes of pairs (H,[ψ]) with [ψ] nondegenerate. The forward map uses
