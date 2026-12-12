@@ -1,10 +1,10 @@
 # Fifty papers on fusion categories, modularity and categorical constructions
 
-[All four Lean readers](../Influential.lean) · [How to check the proofs](#checking-the-proofs) · [Research areas in CatLib](../../README.md#browse-definitions-and-theorems)
+[Lean proof inventory](Proofs.md) · [All four readers](../Influential.lean) · [How to check the proofs](#checking-the-proofs) · [Research areas in CatLib](../../README.md#browse-definitions-and-theorems)
 
 The selection follows three problems in CatLib. Which fusion rules can be realized? How much of a modular category can be recovered from its invariants? How do centers, extensions and condensation change a category? I prioritized results that support several later arguments, supply a general construction or give an obstruction usable in classification. The numbers give a thematic reading order. Influence is a judgment about these research problems, without a citation-count ranking.
 
-**How to read the list.** Follow a paper title to the source and its number to the statement, hypotheses, proof files and limits of coverage. The last column names the result one can use in Lean. Each entry has at least one checked theorem or construction. Some are categorical forms of results from conformal field theory. Others cover a special case or one implication. Neither the presence of a paper nor a successful axiom audit implies that all its main theorems have been formalized.
+**How to read the list.** Follow a paper title to the source and its number to the statement, hypotheses, proof files and limits of coverage. The last column names the result one can use in Lean. Each entry has at least one checked theorem or construction. The [proof inventory](Proofs.md) distinguishes new declarations from earlier results. Some are categorical forms of results from conformal field theory. Others cover a special case or one implication. Neither the presence of a paper nor a successful axiom audit implies that all its main theorems have been formalized.
 
 ## Where to start
 
@@ -37,7 +37,7 @@ flowchart LR
 | --- | --- | --- |
 | [01](Modular.md#p01) | Erik Verlinde, [Fusion rules and modular transformations in 2D conformal field theory](https://doi.org/10.1016/0550-3213(88)90603-7) | Diagonalize fusion matrices and recover multiplicities from the categorical S-matrix. |
 | [02](Modular.md#p02) | Cumrun Vafa, [Toward classification of conformal theories](https://doi.org/10.1016/0370-2693(88)91603-6) | Prove finite order of simple twists and, in the modular case, of the multiplicative central charge. |
-| [03](Modular.md#p03) | Michael Müger, [On the Structure of Modular Categories](https://arxiv.org/abs/math/0201017v1) | Take the double centralizer and split off a nondegenerate fusion subcategory by braided equivalence. |
+| [03](Modular.md#p03) | Michael Müger, [On the Structure of Modular Categories](https://arxiv.org/abs/math/0201017v1) | Take the double centralizer and split off a nondegenerate factor by ribbon equivalence. |
 | [04](Modular.md#p04) | Kenichi Shimizu, [Non-degeneracy conditions for braided finite tensor categories](https://arxiv.org/abs/1602.06534v2) | Derive a trivial Müger center from factorization without semisimplicity. The converse here is for fusion categories. |
 | [05](Modular.md#p05) | Pavel Etingof, [On Vafa's theorem for tensor categories](https://arxiv.org/abs/math/0207007v1) | Bound the twist period by a divisibility relation involving the global dimension. |
 | [06](Modular.md#p06) | A. Coste and T. Gannon, [Remarks on Galois symmetry in rational conformal field theories](https://doi.org/10.1016/0370-2693(94)91226-2) | Compute signed Galois permutations and the resulting parity constraint on modular invariants. |
@@ -94,7 +94,7 @@ flowchart LR
 
 | No. | Paper | Selected result in Lean |
 | --- | --- | --- |
-| [39](Foundations.md#p39) | Saunders Mac Lane, [Natural associativity and commutativity](https://www.mscs.dal.ca/~selinger/papers/papers/graphical-bib/public/MacLane-natural-associativity-and-commutativity-1963.pdf) | Prove coherence of associativity and units and evaluate words to give a monoidal equivalence. |
+| [39](Foundations.md#p39) | Saunders Mac Lane, [Natural associativity and commutativity](https://www.mscs.dal.ca/~selinger/papers/papers/graphical-bib/public/MacLane-natural-associativity-and-commutativity-1963.pdf#page=6) | Prove coherence of associativity and units and evaluate words to give a monoidal equivalence. |
 | [40](Foundations.md#p40) | Joachim Kock, [Elementary remarks on units in monoidal categories](https://arxiv.org/abs/math/0507349) | Compare cancellable units and recover the unique unit map compatible with a tensorator. |
 | [41](Foundations.md#p41) | André Joyal and Ross Street, [Braided tensor categories](https://doi.org/10.1016/aima.1993.1055) | Strictify braided categories and classify pointed braided fusion categories via pre-metric groups. |
 | [42](Foundations.md#p42) | John C. Baez and Aaron D. Lauda, [Higher-Dimensional Algebra V. 2-Groups](https://arxiv.org/abs/math/0307200) | Classify categorical groups up to equivalence by their groups, modules and third cohomology classes. |
@@ -105,7 +105,7 @@ flowchart LR
 | [47](Foundations.md#p47) | David E. Radford, [The structure of Hopf algebras with a projection](https://doi.org/10.1016/0021-8693(85)90124-3) | Recover a split Hopf projection from its braided coinvariants by bosonization. |
 | [48](Foundations.md#p48) | John W. Barrett and Bruce W. Westbury, [Spherical categories](https://arxiv.org/abs/hep-th/9310164v2) | Construct the spherical quotient by negligible morphisms and prove nondegeneracy of its trace over a field. |
 | [49](Foundations.md#p49) | Pavel Etingof and Victor Ostrik, [On semisimplification of tensor categories](https://arxiv.org/abs/1801.04409v4) | Classify the simples in the abelian semisimplification and characterize when the result is fusion. |
-| [50](Foundations.md#p50) | César Galindo, [On braided and ribbon unitary fusion categories](https://arxiv.org/abs/1209.2022v3) | Parametrize ribbon structures and prove uniqueness of a unitary ribbon for a fixed dagger. |
+| [50](Foundations.md#p50) | César Galindo, [On braided and ribbon unitary fusion categories](https://arxiv.org/abs/1209.2022v3) | Prove uniqueness for a fixed dagger and existence for pseudo-unitary inputs with a unitary braiding. |
 
 ## Checking the proofs
 
@@ -117,6 +117,6 @@ foreach ($name in 'InfluentialModular','InfluentialMorita','InfluentialFusion','
 }
 ```
 
-The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The four reader tests contain 45, 54, 53 and 65 axiom checks respectively, and the trace quotient test has eight. All 225 checks reported only the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`.
+The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The four reader tests contain 52, 54, 53 and 73 axiom checks respectively, and the trace quotient test has eight. All 240 checks reported only the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 The guides follow the [contribution guide](../../CONTRIBUTION.md) and [implementation principles](../../principles.md). When an existing result suffices, the reader points to it directly. For new proofs, import the linked subject module under `CatLib` to use it without loading an entire reader. Examples include [factorization and transparent objects](../../CatLib/TensorCategory/Center/TransparentObjects.lean), [descent of half-braidings](../../CatLib/FusionCategory/Center/LocalDescent.lean), [specialization away from finitely many primes](../../CatLib/FusionCategory/GoodReduction/Existence.lean) and [semisimplification](../../CatLib/TensorCategory/Pivotal/Semisimplification.lean).

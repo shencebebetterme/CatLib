@@ -15,7 +15,7 @@ public import CatLib.TensorCategory.Distinguished.RadfordUnitComparison
 public import CatLib.HopfAlgebra.Radford.BraidedHopf
 public import CatLib.HopfAlgebra.Radford.Bosonization
 public import CatLib.TensorCategory.Pivotal.Semisimplification
-public import CatLib.FusionCategory.Dimension.PositiveRibbon
+public import CatLib.FusionCategory.Dimension.UnitaryRibbon
 
 /-! # Papers 39–50. Coherence, reconstruction and semisimplification
 
@@ -130,3 +130,12 @@ open CategoryTheory CatLib
 #check RibbonStructure.ribbonTorsor
 #check pseudoUnitary_iff_existsUnique_positiveRibbon
 #check IsUnitaryRibbon.unique
+-- The twist is automatically unitary. Standard solutions compute the positive trace.
+#check IsUnitaryIso.of_scalar_torsion
+#check unitary_app_of_simple
+#check RibbonStructure.twist_unitary
+#check DualitySolution.closures_of_positive_dimension
+#check FusionCenter.PositiveRibbon.hasStandardSolutions
+#check isUnitaryRibbon_iff_positive
+#check pseudoUnitary_iff_existsUnique_unitaryRibbon
+#check existsUnique_unitaryRibbon_of_weaklyIntegral

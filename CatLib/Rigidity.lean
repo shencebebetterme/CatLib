@@ -22,6 +22,9 @@ public import CatLib.FusionCategory.Obstruction.Schur
 public import CatLib.FusionCategory.GoodReduction.Pointed
 public import CatLib.FusionCategory.GoodReduction.Valuation
 public import CatLib.Models.TambaraYamagami.GoodReduction
+public import CatLib.FusionCategory.Dimension.IntrinsicCodegree
+public import CatLib.FusionCategory.GoodReduction.Existence
+public import CatLib.FusionCategory.Obstruction.HigherSchur
 
 /-! # Rigidity, finiteness and categorification obstructions
 

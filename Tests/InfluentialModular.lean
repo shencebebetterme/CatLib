@@ -13,6 +13,19 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 section Factorization
 universe u
 
+-- The restricted twists on the two factors give a ribbon category equivalent to C.
+section Splitting
+open DeligneTensorProduct ClosedSimpleClasses
+attribute [local instance] ClosedSimpleClasses.fusionCategory fusionProductCategory productBraiding
+example {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] {C : Type (u+1)}
+    [CategoryTheory.Category.{u} C] [BraidedFusionCategory k C] [Fintype (SimpleClass C)]
+    (S : ClosedSimpleClasses k C) (nd : IsMugerNondegenerate S.Category) (r : RibbonStructure C) :
+    ∃ t : RibbonStructure (FusionProduct k S.Category S.centralizer.Category),
+      RibbonStructure.EquivalentOver k r t := by
+  obtain ⟨t, _, ht⟩ := S.mugerRibbonSplitting nd r
+  exact ⟨t, ht⟩
+end Splitting
+
 -- Factorizability rules out transparent extensions of the unit even
 -- when C is not semisimple. The conclusion is an object isomorphism.
 example (k : Type u) [Field k] (C : Type (u+1))
@@ -85,6 +98,13 @@ end ComplexModular
 #print axioms ClosedSimpleClasses.nondegenerate_centralizer_iff
 #print axioms ClosedSimpleClasses.mugerBraidedEquivalence
 #print axioms ClosedSimpleClasses.mugerBraidedEquivalenceExterior
+#print axioms DeligneTensorProduct.productEnd
+#print axioms DeligneTensorProduct.eq_productEnd_iff
+#print axioms ClosedSimpleClasses.multiplication_twist
+#print axioms ClosedSimpleClasses.muger_map_productEnd
+#print axioms ClosedSimpleClasses.muger_exists_productRibbon
+#print axioms ClosedSimpleClasses.mugerRibbonEquivalence
+#print axioms ClosedSimpleClasses.mugerRibbonSplitting
 #print axioms DeligneTensorProduct.jointlyEpic_of_swap
 #print axioms DeligneTensorProduct.sum_of_swap
 #print axioms trivialMuger_of_fullyFaithful

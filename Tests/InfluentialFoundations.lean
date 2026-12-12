@@ -99,6 +99,14 @@ example {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] [DaggerCategory 
     {r s : RibbonStructure C} (hr : IsUnitaryRibbon r) (hs : IsUnitaryRibbon s) :
     r.θ = s.θ := by rw [hr.unique hs]
 
+-- A weakly integral unitary braided category has a canonical ribbon
+-- whose standard solutions give its categorical trace.
+example {C : Type*} [Category* C] [UnitaryBraidedFusionCategory C]
+    (hw : IsWeaklyIntegralFusion (C := C) ℂ) :
+    ∃ r : RibbonStructure C, FusionCenter.PositiveRibbon r ∧ r.HasStandardSolutions := by
+  obtain ⟨r, h, _⟩ := existsUnique_unitaryRibbon_of_weaklyIntegral hw
+  exact ⟨r, h.positive, h.standard_solutions⟩
+
 #print axioms FreeMonoidalCategory.subsingleton_hom
 #print axioms Strictification.strictMonoidalEquivalence
 #print axioms Strictification.strictMonoidalEquivalence_isMonoidal
@@ -164,3 +172,11 @@ example {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] [DaggerCategory 
 #print axioms RibbonStructure.ribbonTorsor
 #print axioms pseudoUnitary_iff_existsUnique_positiveRibbon
 #print axioms IsUnitaryRibbon.unique
+#print axioms IsUnitaryIso.of_scalar_torsion
+#print axioms unitary_app_of_simple
+#print axioms RibbonStructure.twist_unitary
+#print axioms DualitySolution.closures_of_positive_dimension
+#print axioms FusionCenter.PositiveRibbon.hasStandardSolutions
+#print axioms isUnitaryRibbon_iff_positive
+#print axioms pseudoUnitary_iff_existsUnique_unitaryRibbon
+#print axioms existsUnique_unitaryRibbon_of_weaklyIntegral

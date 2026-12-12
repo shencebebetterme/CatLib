@@ -29,7 +29,7 @@ flowchart TD
 ## Coherence and classification
 
 <a id="p39"></a>
-### 39 · Saunders Mac Lane, [Natural associativity and commutativity](https://www.mscs.dal.ca/~selinger/papers/papers/graphical-bib/public/MacLane-natural-associativity-and-commutativity-1963.pdf) (1963)
+### 39 · Saunders Mac Lane, [Natural associativity and commutativity](https://www.mscs.dal.ca/~selinger/papers/papers/graphical-bib/public/MacLane-natural-associativity-and-commutativity-1963.pdf#page=6) (1963)
 
 **Theorem 3.1, associativity.** Parallel composites built from the structural maps agree. The modern unital form is Mathlib’s [thinness of the free monoidal category](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monoidal/Free/Coherence.html#CategoryTheory.FreeMonoidalCategory.subsingleton_hom). For an actual category, [evaluation of words](../../CatLib/CategoryTheory/Monoidal/MonoidalStrictification.lean) gives a monoidal equivalence from a strict model. This entry covers associativity and units. It leaves the paper’s symmetric coherence results separate.
 
@@ -92,7 +92,11 @@ For a spherical tensor category over an algebraically closed field, [semisimplif
 <a id="p50"></a>
 ### 50 · César Galindo, [On braided and ribbon unitary fusion categories](https://arxiv.org/abs/1209.2022v3) (2024 revision)
 
-**Proposition 3.4 and uniqueness in Theorem 3.5.** Given one ribbon structure, the [torsor of ribbon structures](../../CatLib/TensorCategory/Ribbon/RibbonStructures.lean) is parametrized by the involutive tensor automorphisms of the identity. A complex braided fusion category is pseudo-unitary exactly when it has a [unique positive ribbon](../../CatLib/FusionCategory/Dimension/PositiveRibbon.lean). Thus two unitary ribbon structures for a fixed dagger coincide, including the natural transformations on nonsimple objects. Existence for arbitrary unitary braidings and automatic unitarity of every braiding in Theorem 3.2 remain separate problems.
+**Proposition 3.4 and Theorem 3.5 with a pseudo-unitarity hypothesis for existence.** Given one ribbon structure, the [torsor of ribbon structures](../../CatLib/TensorCategory/Ribbon/RibbonStructures.lean) is parametrized by the involutive tensor automorphisms of the identity. A complex braided fusion category is pseudo-unitary exactly when it has a [unique positive ribbon](../../CatLib/FusionCategory/Dimension/PositiveRibbon.lean). Thus two unitary ribbon structures for a fixed dagger coincide, including the natural transformations on nonsimple objects.
+
+In a complex braided fusion category with a compatible C*-structure, [every ribbon twist is unitary](../../CatLib/TensorCategory/Unitary/Twist.lean). Vafa gives finite-order scalars on simple objects, and dagger naturality extends the result to every object. With a unitary tensor structure the two [standard closures](../../CatLib/TensorCategory/Unitary/PositiveStandard.lean) on a simple have positive common value, whose square is the intrinsic squared norm. This identifies both closures with the positive ribbon trace.
+
+For a unitary braided fusion category, [positivity is equivalent to CatLib’s unitary ribbon condition](../../CatLib/FusionCategory/Dimension/UnitaryRibbon.lean). Consequently pseudo-unitarity implies existence and uniqueness, in particular for weakly integral categories. The general implication from unitarity to pseudo-unitarity and automatic unitarity of arbitrary braidings in Theorem 3.2 remain open here.
 
 ## Checking this collection
 
