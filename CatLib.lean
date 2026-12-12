@@ -62,6 +62,8 @@ public import CatLib.RepresentationTheory.SpechtMultiplicity
 public import CatLib.TensorCategory.Tannaka.MixedGeneric
 public import CatLib.TensorCategory.Tannaka.SuperTensor
 public import CatLib.RepresentationTheory.OrientedBrauer.Semisimple
+public import CatLib.FusionCategory.Sphericalization.CyclotomicMultiplicity
+public import CatLib.FusionCategory.Symmetric.DeligneEssentiallySmall
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -69,6 +71,7 @@ public import CatLib.FusionCategory.Center.InductionUnitCrossing
 public import CatLib.HopfAlgebra.AssociatedGraded.Bosonization
 public import CatLib.TensorCategory.Crossed.TannakianEmbedding
 public import CatLib.TensorCategory.Crossed.RecoverGauging
+public import CatLib.Models.GradedVec.NonfactorizableCenter
 public import CatLib.TensorCategory.Center.FactorizableCenter
 public import CatLib.Modular.PremodularTwistBound
 public import CatLib.FusionCategory.Grading.MonodromyDirect

@@ -61,6 +61,8 @@ public import CatLib.RepresentationTheory.SpechtMultiplicity
 public import CatLib.TensorCategory.Tannaka.MixedGeneric
 public import CatLib.TensorCategory.Tannaka.SuperTensor
 public import CatLib.RepresentationTheory.OrientedBrauer.Semisimple
+public import CatLib.FusionCategory.Sphericalization.CyclotomicMultiplicity
+public import CatLib.FusionCategory.Symmetric.DeligneEssentiallySmall
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -388,16 +390,30 @@ open CategoryTheory MonoidalCategory
 #check cyclotomic_traces_of_complex
 #check FusionCategory.representation_traces_cyclotomic
 
--- Corollary 9.3.13 · p. 282. Every irreducible representation of Gr(C) is defined
--- over a cyclotomic field. Partial proof. The character case holds over arbitrary
--- algebraically closed fields of characteristic zero. For higher dimensions
--- a rank-one operator in the cyclotomic span suffices, by the orbit-basis
--- argument. EGNO obtains splitting from the vanishing of Br(ℚᵃᵇ), still needed.
+-- Corollary 9.3.13 · p. 282. Every irreducible representation of Gr(C)
+-- is defined over a cyclotomic field. Partial proof. Work over the
+-- union of all cyclotomic fields. The trace pairing and density give
+-- a central simple algebra of operators. If its Brauer class splits,
+-- compress a matrix unit and descend to one finite cyclotomic field.
+-- A one-dimensional common eigenspace with cyclotomic eigenvalues
+-- yields the required operator directly. This includes a simple
+-- eigenvalue of a finite-order element. For arbitrary representations
+-- the missing input is the vanishing of Br(ℚᵃᵇ) used in EGNO.
 #check IntrinsicSphericalization.character_defined_over_cyclotomic
 #check FusionCategory.character_defined_over_cyclotomic
 #check exists_basis_of_matrix_coefficient
 #check matrix_coefficient_mem_of_rank_one
 #check FusionCategory.cyclotomic_basis_of_rank_one
+#check ActionSpan.dense
+#check ActionSpan.centralSimple
+#check ActionSpan.compression_of_matrix
+#check ActionSpan.rank_one_of_trivial_brauer
+#check ActionSpan.rank_one_of_eigenspace
+#check cyclotomicUnion.span
+#check FusionCategory.traces_in_cyclotomicUnion
+#check FusionCategory.cyclotomic_basis_of_trivial_brauer
+#check FusionCategory.cyclotomic_basis_of_eigenspace
+#check FusionCategory.cyclotomic_basis_of_finite_order
 
 -- Corollary 9.3.14 · p. 282. One cyclotomic integer ring contains the FP dimensions
 -- of all objects. Apply 9.3.11 to the complex-valued FP character. The
@@ -825,49 +841,30 @@ open CategoryTheory MonoidalCategory
 #check QuasiTensorStructure.length_tensorPower_le
 #check QuasiTensorStructure.subexponentialGrowth
 
--- Theorem 9.11.4 · p. 302. Partial proof. For a small source,
--- the growth bound gives a super fiber functor over an extension
--- field. Descent to k remains outside the fusion case. Uniqueness
--- holds for every essentially small source, with no growth restriction,
--- by finite-stage descent of mixed characters.
-#check HasSubexponentialGrowth.exists_superFiberFunctorOver
-#check isSuperTannakian_of_symmetric_over
+-- Theorem 9.11.4 · p. 302. For an essentially small symmetric tensor
+-- category over an algebraically closed field of characteristic zero,
+-- subexponential growth supplies a permutation relation for each object.
+-- Applying 9.11.5 gives a super fiber functor over the original field.
+-- Any two are isomorphic by an even monoidal natural transformation.
+#check HasSubexponentialGrowth.exists_relation
+#check HasSubexponentialGrowth.isSuperTannakian_of_essentiallySmall
+#check IsSuperTannakian.exists_unique_fiber
 #check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_essentiallySmall
-#check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_finite
-#check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_tensorGenerated
 
--- Theorem 9.11.5 · p. 302. Partial proof. The mixed coend has a nonzero
--- commutative quotient by a nil ideal. Translations and Chevalley's
--- theorem lift characters between finite stages. Gluing gives an even
--- tensor isomorphism on every essentially small source, with no finite
--- generation hypothesis.
--- For existence on a small source, extend the tensor product to Ind by
--- pointwise Kan extension and adjoin the odd line via Koszul symmetry.
--- Deligne 2.9–2.11 give a faithful exact braided tensor functor splitting
--- any prescribed finite family of short exact sequences and expressing
--- any prescribed finite family of objects as sums of even and odd lines.
--- Take the reduced product along an ultrafilter containing every tail
--- of the finite requests. The Schur relation bounds the total number
--- of lines for each object, so one parity profile occurs on a large
--- set. A residue character of the unit endomorphisms then evaluates
--- the even and odd matrix entries simultaneously. The resulting functor
--- is faithful and exact, over an extension field. The mixed coefficient
--- algebra also admits a character retaining two independent scalar
--- embeddings. Descent to k remains.
-#check isSuperTannakian_of_symmetric_over
-#check Tannaka.SignedCoefficients.commutative_reduction
-#check MatrixCoefficient.Mixed.nontrivial
-#check MatrixCoefficient.Mixed.extend_character
-#check MatrixCoefficient.Mixed.exists_character
-#check MatrixCoefficient.Mixed.exists_evenIso
-#check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_essentiallySmall
+-- Theorem 9.11.5 · p. 302. A vanishing invariant Schur functor gives a
+-- nonzero permutation relation. This works for the irreducible module
+-- of any partition and also for arbitrary nonzero representations.
+-- Deligne's splitting argument in Ind, with an odd line adjoined, splits
+-- any finite family of objects and short exact sequences. Uniform rank
+-- bounds let a reduced product split them simultaneously. A character
+-- of the unit endomorphisms then gives a super fiber functor over an
+-- algebraically closed extension.
 #check TensorPermutation.relation_of_zero_schurPoints
 #check TensorPermutation.HasRelation.map
 #check TensorPermutation.HasRelation.bound
 #check OddLine.split_alternative
 #check SplittingTarget.split_of_zero_schurPoints
 #check SplittingTarget.split_finite
-#check HasSubexponentialGrowth.exists_relation
 #check exists_point_algebra
 #check SplittingTarget.split_unit_epi
 #check SplittingTarget.split_epi
@@ -900,9 +897,39 @@ open CategoryTheory MonoidalCategory
 #check Tannaka.isSuperFiberFunctorOver_self_iff
 #check exists_superFiberFunctorOver_of_relations
 #check exists_superFiberFunctorOver_of_zero_schurPoints
+#check SplittingTarget.specialize_closed
+-- For descent, compare two linearly disjoint copies of the extension.
+-- A character of the signed mixed algebra gives an even comparison.
+-- Each finite diagram specializes to a rational one. The possible
+-- comparison matrices on a single object stabilize by Noetherianity
+-- and Chevalley's theorem. Zorn's lemma gives simultaneous bases for
+-- all objects, making the arrows, unit, tensorators and parity rational.
 #check MatrixCoefficient.Mixed.source_independent
 #check MatrixCoefficient.Mixed.scalarPair_injective
 #check MatrixCoefficient.Mixed.generic_character
+#check Tannaka.IsSuperFiberFunctorOver.exists_evenIso_independent
+#check Affine.specialize_independent
+#check Affine.MatrixCoset.Parametrization.eq_of_vanishing
+#check Affine.MatrixDescent.stable_projection
+#check Affine.MatrixDescent.finite_rational
+#check Affine.MatrixDescent.exists_ground_frames
+#check Tannaka.IsSuperFiberFunctorOver.groundBasis
+#check Tannaka.GroundBasis.comparison_monoidal
+#check Tannaka.GroundBasis.superFiberFunctor
+#check isSuperTannakian_of_relations
+#check isSuperTannakian_of_zero_schurPoints
+#check TensorPermutation.HasRelation.reflect
+#check IsSuperTannakian.pullback
+#check isSuperTannakian_of_relations_of_essentiallySmall
+#check isSuperTannakian_of_schurFinite
+-- Uniqueness uses mixed characters and requires no growth bound.
+#check Tannaka.SignedCoefficients.commutative_reduction
+#check MatrixCoefficient.Mixed.nontrivial
+#check MatrixCoefficient.Mixed.extend_character
+#check MatrixCoefficient.Mixed.exists_character
+#check MatrixCoefficient.Mixed.exists_evenIso
+#check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_essentiallySmall
+#check IsSuperTannakian.exists_unique_fiber
 
 -- Proposition 9.11.6 · p. 303. In characteristic zero a symmetric tensor category
 -- of subexponential growth is Schur-finite. For every X, all sufficiently large
