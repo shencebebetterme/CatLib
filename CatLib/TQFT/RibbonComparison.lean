@@ -22,10 +22,10 @@ set_option backward.isDefEq.respectTransparency false
 variable {ι : Type*} {Q : Word ι → Word ι → Type*} {S : Planar.Rules (RibbonGenerator Q)}
     {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
     {F G : Ribbons S ⥤ C} [F.Braided] [G.Braided]
-    (e : BoundaryComparison F G)
+    (e : WireComparison F G)
 
 theorem commutes_over (X Y : Word ι) : e.Commutes (over X Y) := by
-  unfold BoundaryComparison.Commutes
+  unfold WireComparison.Commutes
   let A : Ribbons S := ⟨X⟩
   let B : Ribbons S := ⟨Y⟩
   change F.map (β_ A B).hom ≫ _ = _ ≫ G.map (β_ A B).hom
@@ -54,7 +54,7 @@ theorem commutes_twist (X : Word ι) (h : e.Commutes (twist X 1)) (m : ℤ) :
     e.Commutes (twist X m) := by
   have transport {f g : RibbonDiagram Q X X} (eq : classOf S f = classOf S g)
       (hg : e.Commutes g) : e.Commutes f := by
-    unfold BoundaryComparison.Commutes at *
+    unfold WireComparison.Commutes at *
     unfold classOf at eq
     rw [eq]
     exact hg
@@ -75,7 +75,7 @@ theorem commutes_twist (X : Word ι) (h : e.Commutes (twist X 1)) (m : ℤ) :
     exact inverse e (twist X t) (twist X (-t)) (twist_inverse S X t)
       (by have w := twist_inverse S X (-t); rw [neg_neg] at w; exact w) (pos (n+1))
 
-variable [RigidCategory C] (r : RibbonStructure C)
+variable (e : BoundaryComparison F G) [RigidCategory C] (r : RibbonStructure C)
     (hF : ∀ X, F.map ((ribbon S).θ.hom.app X) = r.θ.hom.app (F.obj X))
     (hG : ∀ X, G.map ((ribbon S).θ.hom.app X) = r.θ.hom.app (G.obj X))
     (q : ∀ {X Y} (c : Q X Y), e.Commutes (RibbonDiagram.coupon c))
@@ -90,10 +90,10 @@ theorem comparison_unique :
   intro X Y c
   cases c with
   | coupon c => exact q c
-  | over X Y => exact commutes_over e X Y
-  | under X Y => exact commutes_under e X Y
+  | over X Y => exact commutes_over e.toWireComparison X Y
+  | under X Y => exact commutes_under e.toWireComparison X Y
   | twist X m =>
-    apply commutes_twist e X _ m
+    apply commutes_twist e.toWireComparison X _ m
     let A : Ribbons S := ⟨X⟩
     change F.map ((ribbon S).θ.hom.app A) ≫ _ = _ ≫ G.map ((ribbon S).θ.hom.app A)
     rw [hF, hG]

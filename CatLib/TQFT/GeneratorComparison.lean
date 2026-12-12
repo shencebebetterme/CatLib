@@ -24,20 +24,24 @@ variable {ι : Type*} {Q : Word ι → Word ι → Type*}
     {R : Rules Q} {C : Type*} [Category* C] [MonoidalCategory C]
     (F G : Presented R ⥤ C) [F.Monoidal] [G.Monoidal]
 
-/-- A comparison on signed boundaries. It respects the structural wires,
-the unit, the tensor comparisons, cups and caps. It has no coupon field. -/
-structure BoundaryComparison where
+/-- An isomorphism on structural wires with `ε_F ≫ e_𝟙 = ε_G` and
+`μ_F ≫ e_(X ⊗ Y) = (e_X ⊗ e_Y) ≫ μ_G`. -/
+structure WireComparison where
   wordIso : wires R ⋙ F ≅ wires R ⋙ G
   unit : ε F ≫ wordIso.hom.app (𝟙_ (Word ι)) = ε G
   tensor (X Y : Word ι) : μ F ⟨X⟩ ⟨Y⟩ ≫ wordIso.hom.app (X ⊗ Y) =
       (wordIso.hom.app X ⊗ₘ wordIso.hom.app Y) ≫ μ G ⟨X⟩ ⟨Y⟩
+
+/-- A monoidal comparison on wires respecting every cup and cap.
+Its naturality on any additional coupons remains to be checked. -/
+structure BoundaryComparison extends WireComparison F G where
   cup (X : Word ι) : F.map (ofDiagram R (.cup X)) ≫ wordIso.hom.app (X ⊗ X.reverse) =
       wordIso.hom.app (𝟙_ (Word ι)) ≫ G.map (ofDiagram R (.cup X))
   cap (X : Word ι) : F.map (ofDiagram R (.cap X)) ≫ wordIso.hom.app (𝟙_ (Word ι)) =
       wordIso.hom.app (X.reverse ⊗ X) ≫ G.map (ofDiagram R (.cap X))
 
-namespace BoundaryComparison
-variable {F G} (e : BoundaryComparison F G)
+namespace WireComparison
+variable {F G} (e : WireComparison F G)
     {X Y Z U V : Word ι}
 
 /-- The naturality square for one diagram `f : X → Y`. -/
@@ -64,6 +68,11 @@ theorem parallel {f : Planar Q X Y} {g : Planar Q U V}
   rw [← μ_natural_assoc, e.tensor, ← Category.assoc, tensorHom_comp_tensorHom,
     hf, hg, ← tensorHom_comp_tensorHom, Category.assoc, μ_natural, ← Category.assoc]
   erw [← e.tensor X U, Category.assoc]
+
+end WireComparison
+
+namespace BoundaryComparison
+variable {F G} (e : BoundaryComparison F G) {X Y : Word ι}
 
 /-- Generator test. Commutation with coupons implies commutation with all
 diagrams, even with arbitrary additional relations `R`. -/
