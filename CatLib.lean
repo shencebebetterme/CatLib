@@ -1,5 +1,21 @@
 module
 
+public import CatLib.HopfAlgebra.TensorAntipode
+public import CatLib.CategoryTheory.Abelian.FiniteModuleDuality
+public import CatLib.CategoryTheory.Abelian.FiniteOpposite
+public import CatLib.CategoryTheory.Abelian.LinearFreydMitchell
+public import CatLib.CategoryTheory.Abelian.RepresentingGenerator
+public import CatLib.CategoryTheory.Abelian.RightModuleTensor
+public import CatLib.CategoryTheory.Linear.CopowerYoneda
+public import CatLib.CategoryTheory.Linear.EilenbergWatts
+public import CatLib.CategoryTheory.Monoidal.SkeletalNormalization
+public import CatLib.GroupTheory.CyclicCohomology
+public import CatLib.GroupTheory.ExtensionH2
+public import CatLib.GroupTheory.NonabelianH1
+public import CatLib.HopfAlgebra.ComoduleTensor.CorestrictionDominant
+public import CatLib.HopfAlgebra.FiniteModuleRep.Opposite
+public import CatLib.TensorCategory.Module.MatrixAlgebraConverse
+public import CatLib.TensorCategory.Module.MatrixAlgebraLeft
 public import CatLib.HopfAlgebra.Opposite
 public import CatLib.TensorCategory.Equivariantization.UnitOrbit
 public import CatLib.TensorCategory.Module.SeparableExt

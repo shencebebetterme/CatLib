@@ -1,5 +1,7 @@
 module
 
+public import CatLib.CategoryTheory.Monoidal.SkeletalNormalization
+public import CatLib.CategoryTheory.Linear.EilenbergWatts
 public import CatLib.CategoryTheory.Abelian.FiniteWattsMonoidal
 public import CatLib.CategoryTheory.Monoidal.SkeletalCocycleClassification
 public import CatLib.CategoryTheory.Monoidal.CategoricalGroupClassification
@@ -92,6 +94,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 -- Remark 2.2.9 · p. 25. Once the associative tensor product is fixed, units, when they exist, are unique
 -- up to unique compatible isomorphism.
+#check existsUnique_unitIso
 
 -- Proposition 2.2.10 · p. 26. Endomorphisms of the tensor unit commute, and their tensor product
 -- identifies under the unitor with their composite.
@@ -146,9 +149,18 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 -- Exercise 2.3.9 · p. 28. On δ_g verify l = ω(1,1,g)⁻¹ and r = ω(g,1,1). The triangle gives
 -- ω(g,1,h) = ω(g,1,1)ω(1,1,h). Thus trivial unitors correspond to normalization ω(g,1,h) = 1.
+#check GradedVec.twistLeftUnitor_line
+#check GradedVec.twistRightUnitor_line
+#check IsAssociatorCocycle.unit_factorization
+#check IsAssociatorCocycle.normalized_iff_unit_values
+#check SkeletalCocycle.normalized_iff_unitors
+#check GradedVec.normalized_iff_diagram_unitors
+#check GradedVec.normalized_iff_unitors
 
 -- Remark 2.3.10 · p. 28. Cohomologous associator cocycles yield equivalent monoidal categories as in
--- 2.6.1.
+-- 2.6.1. The same conclusion holds for their linear graded versions.
+#check SkeletalCocycle.equivalent_iff
+#check TwistedGradedVec.equivalent_of_cohomologous
 
 -- Remark 2.3.11 · p. 28. Group-valued gradings and invertible arrows lead to categorical groups in §2.11.
 
@@ -244,8 +256,20 @@ example {C D E : Type*} [Category* C] [Category* D] [Category* E] [MonoidalCateg
 #check FiniteEilenbergWatts.monoidalEquivalence
 #check FiniteEilenbergWatts.finite_eilenbergWatts
 
--- Remark 2.5.5 · p. 32. Statement only. For unrestricted modules the analogous result uses right-exact
--- functors commuting with filtered colimits.
+-- Remark 2.5.5 · p. 32. For any unital k-algebra A, tensoring gives a k-linear monoidal
+-- equivalence between k-central A-bimodules and right exact k-linear endofunctors
+-- of all left A-modules commuting with filtered colimits. Every sum is a filtered
+-- colimit of finite subsums. The inverse evaluates at A. The balanced universal
+-- property identifies the transported tensor with the tensor product over A.
+#check ModuleEilenbergWatts.preservesColimits
+#check ModuleEilenbergWatts.evaluation_obj_action
+#check ModuleEilenbergWatts.existsUnique_extension
+#check ModuleEilenbergWatts.leftTensorRegularIso
+#check ModuleEilenbergWatts.tensorIncl_universal
+#check ModuleEilenbergWatts.relativePair_bimodule
+#check ModuleEilenbergWatts.relativePair_tensorHom
+#check ModuleEilenbergWatts.monoidalEquivalence
+#check ModuleEilenbergWatts.eilenbergWatts
 
 -- Example 2.5.6 · p. 33. A monoidal endomorphism of the identity on S-graded vector spaces scales the
 -- s-piece by a multiplicative function S → k. These scalars can vanish away from the units of S.
@@ -278,7 +302,13 @@ example {C D E : Type*} [Category* C] [Category* D] [Category* E] [MonoidalCateg
 -- linearized, cocycle-twisted graded categories.
 
 -- Remark 2.6.3 · p. 34. Associator cocycles may be chosen normalized, with ω(g,1,h)=1, by changing by a
--- coboundary. In EGNO’s convention the new representative is ω · d³(μ).
+-- coboundary. Take μ(g,1) = ω(g,1,1) and μ(1,h) = ω(1,1,h)⁻¹. In EGNO’s corrected
+-- convention the new representative is ω · d³(μ), with tensorator μ⁻¹ from the old one.
+#check IsAssociatorCocycle.exists_normalizing_cochain
+#check IsAssociatorCocycle.normalized_mul_coboundary
+#check IsAssociatorCocycle.exists_normalized
+#check SkeletalCocycle.equivalent_normalized
+#check TwistedGradedVec.equivalent_normalized
 
 -- Example 2.6.4 · p. 34. For G=ℤ/n and complex coefficients, H³(G,ℂˣ)≅ℤ/n. The automorphism x↦ax acts on
 -- this parameter by a².

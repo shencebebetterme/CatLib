@@ -35,11 +35,45 @@ example {k : Type} [Field k] [IsAlgClosed k] (χ : ZMod 2 → ZMod 2 → kˣ)
   rw [TambaraYamagami.weaklyIntegral_not_integral_iff, ZMod.card]
   norm_num
 
+-- The opposite category exchanges the two minimality conditions.
+example (k : Type*) [Field k] (C : Type*) [Category* C] [Abelian C] [Linear k C]
+    [FiniteAbelianCategory k C] (X : C) : ∃ (I : C) (i : X ⟶ I), IsInjectiveHull i :=
+  FiniteAbelianCategory.exists_injective_hull k X
+
+example {G A : Type*} [Group G] [Group A] (ρ : G →* MulAut A) :
+    NonabelianH1.Classes ρ ≃ (SemidirectProduct.toGroupExtension ρ).ConjClasses :=
+  NonabelianH1.classification ρ
+
+#print axioms FiniteCopower.tensorHomEquiv_naturality
+#print axioms linear_freyd_mitchell
+#print axioms RightModuleTensor.map_shortExact
+#print axioms fourthDifferential
+#print axioms NonabelianH1.classification
+#print axioms NonabelianH1.abelianClassification
+#print axioms ExtensionH2.classification
+#print axioms ExtensionH2.centralClassification
+#print axioms CyclicCohomology.evenZModIso
+#print axioms CyclicCohomology.oddZMod
+#print axioms FiniteAbelianCategory.represented_by_projective_generator
+#print axioms unique_representing_iso
+#print axioms representedEndAlgEquiv
+#print axioms FiniteModuleDuality.equivalence
+#print axioms FiniteAbelianCategory.op
+#print axioms FiniteAbelianCategory.exists_injective_hull
+#print axioms FiniteRightComodule.dominant_corestrict_iff
+#print axioms GradedVec.normalized_iff_unitors
+#print axioms ModuleEilenbergWatts.eilenbergWatts
+#print axioms IsAssociatorCocycle.normalized_mul_coboundary
+#print axioms TwistedGradedVec.equivalent_normalized
+#print axioms ModuleInternalHom.exists_matrixAlgebra_of_morita
+#print axioms ModuleInternalHom.matrixLeftModuleEquivalence
 #print axioms PositiveModuleBasis.irreducible_and_finite_of_indecomposable
 #print axioms EquivariantObject.simpleUnit_iff_transitive
 #print axioms EquivariantObject.isTensorCategory_iff_transitive
 #print axioms CrossedProduct.singleTensorSingleIso
 #print axioms antipode_sq_of_cocomm
+#print axioms FiniteModuleRep.oppositeEquivalence_isMonoidal
+#print axioms HasBijectiveAntipode.tensorProduct
 #print axioms MulOpposite.hopfAlgebraOpCop
 #print axioms MulOpposite.antipodeEquivOpCop
 #print axioms MulOpposite.cooppositeEquivOp

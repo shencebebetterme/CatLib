@@ -1,38 +1,42 @@
 module
 
-public import CatLib.CategoryTheory.Abelian.DeligneBiexact
-public import CatLib.CategoryTheory.Abelian.DeligneSquare
-public import CatLib.HopfAlgebra.ComoduleTensor.Deligne
-
-public import CatLib.HopfAlgebra.Takeuchi
-
-public import CatLib.CategoryTheory.Abelian.TensorAdjunction
-public import CatLib.CategoryTheory.Abelian.ExternalEnd
-public import CatLib.CategoryTheory.Abelian.Gabber
+public import CatLib.CategoryTheory.Abelian.CompositionFactors
 public import CatLib.CategoryTheory.Abelian.Coradical
+public import CatLib.CategoryTheory.Abelian.Deligne
+public import CatLib.CategoryTheory.Abelian.DeligneBiexact
+public import CatLib.CategoryTheory.Abelian.DeligneExact
+public import CatLib.CategoryTheory.Abelian.DeligneSquare
+public import CatLib.CategoryTheory.Abelian.ExternalEnd
+public import CatLib.CategoryTheory.Abelian.Filtrations
+public import CatLib.CategoryTheory.Abelian.FiniteLeftAdjoint
+public import CatLib.CategoryTheory.Abelian.FiniteModuleDuality
+public import CatLib.CategoryTheory.Abelian.FiniteOpposite
+public import CatLib.CategoryTheory.Abelian.Gabber
+public import CatLib.CategoryTheory.Abelian.KrullSchmidt
+public import CatLib.CategoryTheory.Abelian.LinearFreydMitchell
 public import CatLib.CategoryTheory.Abelian.LoewyLength
+public import CatLib.CategoryTheory.Abelian.ProjectiveGeneratorCriterion
+public import CatLib.CategoryTheory.Abelian.RepresentingGenerator
+public import CatLib.CategoryTheory.Abelian.RightModuleTensor
+public import CatLib.CategoryTheory.Abelian.TensorAdjunction
+public import CatLib.CategoryTheory.Linear.CopowerYoneda
+public import CatLib.CategoryTheory.Semisimple.Deligne
+public import CatLib.GroupTheory.CyclicCohomology
+public import CatLib.GroupTheory.ExtensionH2
+public import CatLib.GroupTheory.NonabelianH1
 public import CatLib.HopfAlgebra.BasicAlgebraUniqueness
+public import CatLib.HopfAlgebra.Coalgebra
 public import CatLib.HopfAlgebra.CoendCongr
+public import CatLib.HopfAlgebra.ComoduleTensor.CorestrictionDominant
+public import CatLib.HopfAlgebra.ComoduleTensor.Deligne
+public import CatLib.HopfAlgebra.FiniteDualCoalgebra
+public import CatLib.HopfAlgebra.GrouplikeLines
 public import CatLib.HopfAlgebra.SkewPrimitiveNaturality
 public import CatLib.HopfAlgebra.TaftWilson
-public import CatLib.CategoryTheory.Abelian.KrullSchmidt
-public import CatLib.CategoryTheory.Abelian.ProjectiveGeneratorCriterion
-
-public import CatLib.CategoryTheory.Semisimple.Deligne
-
-public import CatLib.CategoryTheory.Abelian.FiniteLeftAdjoint
-public import CatLib.HopfAlgebra.GrouplikeLines
-public import CatLib.HopfAlgebra.FiniteDualCoalgebra
-public import CatLib.HopfAlgebra.Coalgebra
-public import CatLib.CategoryTheory.Abelian.CompositionFactors
-public import CatLib.CategoryTheory.Abelian.Deligne
-public import CatLib.CategoryTheory.Abelian.DeligneExact
-public import CatLib.CategoryTheory.Abelian.Filtrations
+public import CatLib.HopfAlgebra.Takeuchi
 public import CatLib.Models.GradedVec.Finiteness
-import CatLib.CategoryTheory.Linear.FiniteCopower
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
-import Mathlib.CategoryTheory.Abelian.FreydMitchell
 import Mathlib.CategoryTheory.Limits.Shapes.End
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.FiniteCyclic
 import Mathlib.RingTheory.Coalgebra.MonoidAlgebra
@@ -49,7 +53,9 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 /-! ### §1.1. Categorical prerequisites and notation -/
 
--- pp. 1–2. EGNO writes the opposite category as the dual category Cᵛ. A natural transformation is a morphism of functors.
+-- pp. 1–2. EGNO writes the opposite category as the dual category Cᵛ. The general
+-- corrections use “natural” and “functorial” interchangeably for morphisms of functors.
+-- In an abelian category “injection” and “surjection” mean mono and epi.
 -- An equivalence has a quasi-inverse and natural isomorphisms from the composites to the
 -- identities. Local smallness bounds the hom types. Essential smallness also allows a small
 -- choice of representatives.
@@ -57,6 +63,8 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check CategoryTheory.LocallySmall
 #check CategoryTheory.EssentiallySmall
 #check CategoryTheory.NatTrans
+#check Mono
+#check Epi
 #check Opposite
 
 /-! ### §1.2. Additive categories -/
@@ -69,10 +77,15 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- Definition 1.2.2 · p. 2. Composition is bilinear over the ground field.
 #check CategoryTheory.Linear
 
--- The general corrections use V ⊗ X for the copower by a finite-dimensional vector space.
--- Hom(Y,V ⊗ X) ≅ V ⊗ Hom(Y,X) by choosing a basis. The dual universal property below
--- identifies maps out of the same object with linear families of maps out of X.
+-- General correction 1. For finite-dimensional V the linear endofunctor V ⊗ −
+-- satisfies Hom(Y,V ⊗ X) ≅ V ⊗ Hom(Y,X), naturally in both Y and X. The inverse
+-- sends v ⊗ f to the composite of f with the column ι(v). The same object
+-- represents linear families of maps out of X.
 #check FiniteCopower.obj
+#check FiniteCopower.functor
+#check FiniteCopower.tensorHomEquiv
+#check FiniteCopower.tensorHomEquiv_tmul
+#check FiniteCopower.tensorHomEquiv_naturality
 #check FiniteCopower.homEquiv
 
 -- Definition 1.2.3 · p. 2. An additive functor preserves sums of arrows. Over k the maps on homs must also
@@ -128,8 +141,13 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- Theorem 1.3.8 · p. 3. Freyd–Mitchell gives an exact fully faithful embedding into a module category.
 #check Abelian.freyd_mitchell
 
--- Remark 1.3.9 · p. 3. Statement only. For a k-linear category one can choose the embedding ring to be a
--- k-algebra and the embedding to be k-linear.
+-- Remark 1.3.9 · p. 3. For a k-linear abelian category one can take a k-algebra and
+-- a k-linear embedding. If the original embedding lands in R-modules, the images
+-- of scalar endomorphisms commute with R. This gives an action of k ⊗[ℤ] R
+-- without changing the underlying abelian groups. Any commutative base k works.
+#check LinearFreydMitchell.action_tmul
+#check LinearFreydMitchell.lift
+#check linear_freyd_mitchell
 
 -- Remark 1.3.10 · p. 3. The ring used by Freyd–Mitchell depends on the construction.
 #check Abelian.FreydMitchell.EmbeddingRing
@@ -227,14 +245,25 @@ end
 -- use the covariant functor Cᵒᵖ ⥤ D in these tests (correction on p. 6).
 #check PreservesFiniteLimits
 #check PreservesFiniteColimits
+#check Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono
+#check Functor.preservesFiniteColimits_iff_forall_exact_map_and_epi
 
 -- Example 1.6.2 · p. 6. Covariant representables preserve limits; the analogous assertion for Hom(−,Y)
 -- uses the opposite category.
 #check yoneda_preservesLimits
 #check coyoneda_preservesLimits
 
--- Example 1.6.3 · p. 6. Statement only for arbitrary bimodules. Tensoring left modules with a fixed right
--- module preserves cokernels and thus is right exact.
+-- Example 1.6.3 · p. 6. For any ring A and right A-module M, tensoring with M sends
+-- left A-modules to abelian groups and is right exact. Impose balancing on M ⊗[ℤ] V.
+-- Currying gives the adjunction to Homℤ(M,−), so Exercise 1.6.4 applies.
+#check RightModuleTensor.tensorFunctor
+#check RightModuleTensor.balance
+#check RightModuleTensor.existsUnique_lift
+#check RightModuleTensor.map_tmul
+#check RightModuleTensor.adjunction
+#check RightModuleTensor.additive
+#check RightModuleTensor.rightExact
+#check RightModuleTensor.map_shortExact
 
 -- Exercise 1.6.4 · p. 6. A left adjoint between abelian categories is right exact, and a right
 -- adjoint is left exact. In fact the adjoints preserve all existing colimits and limits,
@@ -271,23 +300,55 @@ end
 #check groupCohomologyIsoExt
 
 -- Example 1.7.1 · p. 8. The low-degree inhomogeneous differentials give explicit cocycle equations. This
--- is the degree-one differential.
+-- uses degrees 0 through 3 in Mathlib, one less than the book's differential indices.
+#check groupCohomology.d₀₁
 #check groupCohomology.d₁₂
+#check groupCohomology.d₂₃
+#check inhomogeneousCochains.d_hom_apply
+#check fourthDifferential
 
 -- Example 1.7.2 · p. 8. In degree zero one obtains invariants. For trivial action degree one gives
--- homomorphisms from the group. The extension classification in degree two is stated in the text.
+-- homomorphisms from the group. For arbitrary action it classifies splittings of A ⋊ G → G
+-- up to A-conjugacy. H² classifies extensions of G by A inducing the given action.
+-- A choice of section gives a factor set and changing the section contributes a
+-- coboundary. Its crossed product recovers the extension. With trivial action these
+-- are precisely the central extensions.
 #check groupCohomology.H0Iso
 #check groupCohomology.H1IsoOfIsTrivial
+#check NonabelianH1.abelianClassification
+#check ExtensionH2.hasAction_iff
+#check ExtensionH2.factor_cocycle
+#check ExtensionH2.factor_change
+#check ExtensionH2.Crossed.equivOfFactor
+#check ExtensionH2.extensionClass_eq_iff
+#check ExtensionH2.extensionClass_eq_zero_iff
+#check ExtensionH2.exists_representative
+#check ExtensionH2.classification
+#check ExtensionH2.hasAction_one_iff
+#check ExtensionH2.centralClassification
 
 -- Remark 1.7.3 · p. 8. With nonabelian coefficients a crossed homomorphism satisfies
 -- a(gh) = a(g)·g(a(h)). Its class in H¹ corresponds to a splitting G → A ⋊ G up to
--- conjugacy by A.
+-- conjugacy by A. The action is (a • f)(g) = a f(g) g(a)⁻¹. For abelian coefficients
+-- the resulting orbit set agrees with ordinary H¹ via the degree-one differential.
+#check NonabelianH1.Cocycle
+#check NonabelianH1.smul_val
+#check NonabelianH1.splittingEquiv
+#check NonabelianH1.classification
+#check NonabelianH1.abelianEquiv
 
 -- Example 1.7.4 · p. 8. For the trivial integral module of a cyclic group of order n, H⁰ is ℤ, positive
--- even cohomology is ℤ/n, and odd cohomology vanishes. Mathlib computes both parities for any module by a
--- periodic resolution.
+-- even cohomology is ℤ/n, and odd cohomology vanishes. In the periodic resolution the
+-- generator acts trivially and the norm is multiplication by n.
 #check Rep.FiniteCyclicGroup.groupCohomologyIsoEven
 #check Rep.FiniteCyclicGroup.groupCohomologyIsoOdd
+#check CyclicCohomology.zeroIso
+#check CyclicCohomology.norm_apply
+#check CyclicCohomology.odd
+#check CyclicCohomology.even_presentation
+#check CyclicCohomology.evenIso
+#check CyclicCohomology.oddZMod
+#check CyclicCohomology.evenZModIso
 
 -- Exercise 1.7.5 · p. 8. Compute the cohomology ring H*(ℤ/n,ℤ) ≅ ℤ[x]/(nx), deg x = 2. The parity
 -- formulas above give the groups. Identifying cup powers of x as generators remains separate.
@@ -325,10 +386,32 @@ end
 #check FiniteAbelianCategory
 #check presentationOfSimpleCovers
 
--- Remark 1.8.7 · p. 10. Simple projective covers can be chosen in a finite abelian category. The text also
--- identifies the opposite of a finite module category using the opposite algebra, and concludes the
--- existence of injective hulls.
+-- p. 10, after 1.8.6. Every exact faithful k-linear functor F to finite-dimensional
+-- vector spaces is Hom(P,−) for a projective generator P, unique up to a unique
+-- compatible isomorphism. Evaluation at the universal vector identifies End(F)
+-- with End(P)ᵐᵒᵖ since the natural transformations act by precomposition.
+#check FiniteAbelianCategory.exists_projective_separator
+#check FiniteAbelianCategory.represented_by_projective_generator
+#check unique_representing_iso
+#check representedEndAlgEquiv
+
+-- Remark 1.8.7 · p. 10. The opposite of a finite abelian category is finite.
+-- On finite modules over A this is vector-space duality into modules over Aᵐᵒᵖ.
+-- Intrinsically one uses the same length on the opposite and turns an injective
+-- cogenerator into a projective generator. Dualizing projective covers now gives
+-- injective hulls for all objects.
+#check FiniteModuleDuality.equivalence
+#check FiniteModuleDuality.equivalence_linear
+#check FiniteModuleDuality.equivalence_inverse_linear
+#check FiniteModuleDuality.dualEquiv
+#check FiniteModuleDuality.dualEquiv_smul
+#check FiniteModuleDuality.dualEquiv_map
+#check LocallyFinite.op
+#check FiniteAbelianCategory.op
 #check SimpleProjectiveCovers.choose
+#check FiniteAbelianCategory.exists_projective_cover
+#check IsProjectiveCover.unop
+#check FiniteAbelianCategory.exists_injective_hull
 
 -- Definition 1.8.8 · p. 10. A tensor-representable additive k-linear functor from finite A-modules to
 -- finite B-modules is naturally isomorphic to V ⊗ₐ − for a (B,A)-bimodule V.
@@ -462,7 +545,13 @@ end
 #check LeftCoaction.toFiniteLeftComodule
 
 -- Exercise 1.9.6 · p. 13. For a coalgebra map f, show that corestriction of finite comodules is
--- dominant in the sense of 1.8.3 exactly when f is surjective.
+-- dominant in the sense of 1.8.3 exactly when f is surjective. Corestriction maps each
+-- coefficient space by f. Taking their sum recovers the range of f, even in infinite
+-- dimension. The criterion for dominance uses finite sums and subquotients.
+#check FiniteRightComodule.corestrictEquiv_smul
+#check FiniteRightComodule.coefficientSpace_corestrict
+#check FiniteRightComodule.iSup_coefficientSpace_corestrict
+#check FiniteRightComodule.dominant_corestrict_iff
 
 -- Definition 1.9.7 · p. 13. A grouplike g satisfies Δg=g⊗g and εg=1. Over a field the latter follows from
 -- the former and g ≠ 0.

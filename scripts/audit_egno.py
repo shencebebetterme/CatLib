@@ -73,6 +73,21 @@ def check_coverage():
         summary = [str(counts[label]) for label in columns] + [f"**{counts.total()}**"]
         if len(rows) != 1 or rows[0][2:-2].split(" | ")[1:] != summary:
             raise ValueError(f"Stale coverage summary for {chapter}: expected {summary}")
+    with (BOOK / "SourceIndex.tsv").open(encoding="utf-8", newline="") as file:
+        items = list(csv.DictReader(file, delimiter="\t"))
+    groups = {
+        "Definition": {"Definition"},
+        "Theorem, proposition, lemma or corollary": {"Theorem", "Proposition", "Lemma", "Corollary"},
+        "Conjecture or question": {"Conjecture", "Question"},
+        "Example": {"Example"},
+        "Exercise": {"Exercise"},
+        "Remark": {"Remark"},
+    }
+    for label, kinds in groups.items():
+        checks = [int(item["Checks"]) for item in items if item["Reader kind"] in kinds]
+        row = f"| {label} | {len(checks)} | {sum(n > 0 for n in checks)} |"
+        if row not in registry.splitlines():
+            raise ValueError(f"Stale source summary. Expected {row}")
     print(f"{len(entries)} numbered coverage entries and chapter totals match their readers")
 
 
@@ -81,12 +96,15 @@ def audit(chapter):
     commands = []
     checks = {}
     for number, line in enumerate(reader.read_text(encoding="utf-8").splitlines(), 1):
-        if not line.startswith("#check "):
+        if not line.startswith(("#check ", "#synth ")):
             commands.append(line)
             continue
         term = line.removeprefix("#check ").strip()
         name = term
-        if " " in term:
+        if term.startswith("#synth "):
+            name = f"auditInstance{number}"
+            commands.append(f"noncomputable def {name} : {term.removeprefix('#synth ')} := inferInstance")
+        elif " " in term:
             # Elaborate the entire expression, including its synthesized instances.
             name = f"auditExpression{number}"
             commands.append(f"def {name} := {term}")

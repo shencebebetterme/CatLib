@@ -1,5 +1,7 @@
 module
 
+public import CatLib.TensorCategory.Module.MatrixAlgebraLeft
+public import CatLib.TensorCategory.Module.MatrixAlgebraConverse
 public import CatLib.RepresentationTheory.Projective.PerfectInertia
 public import CatLib.RepresentationTheory.Projective.SimpleReduction
 public import CatLib.RepresentationTheory.Projective.ExceptionalRadical
@@ -430,6 +432,9 @@ end
 -- and contract the middle factors for multiplication.
 -- Use the regular internal Hom [X,X] and its composition product.
 #check ModuleInternalHom.matrixAlgebra
+#check ModuleInternalHom.matrixUnit
+#check ModuleInternalHom.matrixMul
+#check ModuleInternalHom.matrixEval
 #check ModuleInternalHom.regular
 #check ModuleInternalHom.endAlgebra
 
@@ -498,9 +503,12 @@ end
 -- Example 7.8.18 · p. 145. Internal matrix algebras X ⊗ X* with X generating the regular module
 -- category are Morita equivalent to the unit. Every algebra Morita equivalent to the unit arises
 -- in this way.
--- The check proves the forward assertion for any two such generators. The converse
--- requires identifying an arbitrary algebra with the internal end of its regular module.
+-- Under a module equivalence with the unit, the image of the regular right module is
+-- a generator X. Its internal endomorphism algebra X ⊗ X* recovers the original algebra.
 #check ModuleInternalHom.matrixMoritaEquivalence
+#check ModuleInternalHom.matrixMoritaUnit
+#check ModuleInternalHom.exists_matrixAlgebra_of_moduleEquivalence
+#check ModuleInternalHom.exists_matrixAlgebra_of_morita
 
 -- Exercise 7.8.19 · p. 145. Over Vec, take A = k[ε]/(ε²). The simple quotient has no
 -- module section: the annihilator of ε is (ε). Thus the module category fails 7.5.4.
@@ -665,9 +673,15 @@ end
 
 -- Example 7.10.2 · p. 151. For a generator X of the regular module category, Y ↦ Y ⊗ X* gives an
 -- equivalence to right modules over X ⊗ X*, and Y ↦ X ⊗ Y gives the equivalence to left modules.
--- Both require generation. The checks prove the right-module statement.
+-- Both use the generator hypothesis. The second is a right C-module equivalence,
+-- expressed as a left module equivalence for the reversed tensor product.
 #check ModuleInternalHom.matrixModuleEquivalence
 #check ModuleInternalHom.matrixModuleEquivalence_obj
+#check ModuleInternalHom.matrixLeftComparison_action
+#check ModuleInternalHom.matrixLeftModuleEquivalence
+#check ModuleInternalHom.matrixLeftModuleEquivalence_obj
+#check ModuleInternalHom.matrixLeftEquivalence
+#check ModuleInternalHom.matrixLeftEquivalence_map
 
 -- Exercise 7.10.3 · p. 152. The functor [m,−] is exact for projective m and also for
 -- arbitrary m in an exact module category. The adjunction gives left exactness.

@@ -1,5 +1,7 @@
 module
 
+public import CatLib.HopfAlgebra.TensorAntipode
+public import CatLib.HopfAlgebra.FiniteModuleRep.Opposite
 public import CatLib.HopfAlgebra.Opposite
 public import CatLib.TensorCategory.Reconstruction.HopfClassification
 public import CatLib.HopfAlgebra.FiniteModuleRep.TensorCategory
@@ -269,15 +271,24 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- Exercise 5.3.17 · p. 97. Reverse the product, the coproduct or both. Use S⁻¹ for a
 -- single reversal and S for both. Identify H with the double reversal and Hᵒᵖ with Hᶜᵒᵖ,
 -- then show that Rep(Hᵐᵒᵖ) is tensor equivalent to Rep(H) with tensor order reversed.
--- For a commutative or cocommutative bialgebra with antipode, S² = id. The checks
--- prove the Hopf isomorphisms and both involution assertions. The equivalence on
--- representations remains to be constructed.
+-- For (i), restrict along the antipode isomorphism from the co-opposite to the
+-- opposite. The flip of tensor factors intertwines the co-opposite action with
+-- the reversed product of Definition 2.1.5. The arrows keep their direction.
+-- For (ii), a commutative or cocommutative bialgebra with antipode satisfies S² = id.
 #check MulOpposite.hopfAlgebraOpCop
 #check MulOpposite.antipode_opCop
 #check MulOpposite.antipode_opCop_bijective
 #check MulOpposite.antipodeEquivOpCop
 #check MulOpposite.cooppositeEquivOp
 #check CatLib.antipode_bialgEquiv
+#check FiniteModuleRep.coopposite_flip_comm
+#check FiniteModuleRep.cooppositeTensorIso
+#check FiniteModuleRep.cooppositeEquivalence
+#check FiniteModuleRep.oppositeEquivalence
+#check FiniteModuleRep.oppositeEquivalence_linear
+#check FiniteModuleRep.oppositeEquivalence_isMonoidal
+#check FiniteModuleRep.oppositeEquivalence_action
+#check FiniteModuleRep.oppositeEquivalence_tensorator
 #check PrimeDimension.antipode_sq_of_commute
 #check antipode_sq_of_cocomm
 
@@ -298,7 +309,9 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 -- Exercise 5.3.19 · p. 97. Tensor products preserve bialgebras and bialgebras with antipode.
 -- The antipode is S_A ⊗ S_B, so it is bijective when both factors are.
+#check TensorProduct.instBialgebra
 #check TensorProduct.antipode_def
+#check HasBijectiveAntipode.tensorProduct
 
 /-! ### §5.4. Reconstruction theory in the infinite setting -/
 
