@@ -97,7 +97,7 @@ public import CatLib.RepresentationTheory.Projective.CentralNormalizer
 public import CatLib.RepresentationTheory.Projective.CoprimeNormalizer
 public import CatLib.RepresentationTheory.Projective.SymplecticRankTwo
 public import CatLib.RepresentationTheory.Projective.ThreeMultiplierPrimes
-public import CatLib.RepresentationTheory.Projective.SimpleSectionObstruction
+public import CatLib.RepresentationTheory.Projective.ClassificationReduction
 public import CatLib.RepresentationTheory.Projective.CyclicComponent
 public import CatLib.RepresentationTheory.Projective.Centralizer
 public import CatLib.HopfAlgebra.Weak.Ordinary

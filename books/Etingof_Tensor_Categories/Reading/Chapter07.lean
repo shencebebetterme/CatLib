@@ -14,7 +14,7 @@ public import CatLib.RepresentationTheory.Projective.CentralNormalizer
 public import CatLib.RepresentationTheory.Projective.CoprimeNormalizer
 public import CatLib.RepresentationTheory.Projective.SymplecticRankTwo
 public import CatLib.RepresentationTheory.Projective.ThreeMultiplierPrimes
-public import CatLib.RepresentationTheory.Projective.SimpleSectionObstruction
+public import CatLib.RepresentationTheory.Projective.ClassificationReduction
 public import CatLib.RepresentationTheory.Projective.CyclicComponent
 public import CatLib.RepresentationTheory.Projective.Centralizer
 public import CatLib.HopfAlgebra.Weak.Ordinary
@@ -758,7 +758,9 @@ end
 -- supplies three primes when the multiplier is trivial. In any
 -- exceptional section, outside two primes every prime divisor has
 -- noncyclic Sylow subgroups and fails the central extension test.
--- The remaining simple group cases and classification are open.
+-- The last adapter transports a classification of concrete groups in
+-- Type 0 to every universe. The classification and the remaining
+-- prime tests on its models are explicit hypotheses.
 -- For the radical step, Frattini's argument gives a proper normalizer
 -- N(P) supplementing a nilpotent p′-group K. Here P fixes Z(K).
 -- Lift to a central extension and pass to a minimal central section.
@@ -911,6 +913,7 @@ end
 #check simpleSectionObstruction_of_no_prime
 #check IsCentralType.exists_obstructed_section
 #check IsCentralType.isSolvable_of_remaining_sections
+#check IsCentralType.isSolvable_of_classification
 
 -- Corollary 7.12.24 · p. 160. Twists of kG up to gauge correspond bijectively to
 -- conjugacy classes of pairs (H,[ψ]) with [ψ] nondegenerate. The forward map uses
