@@ -287,12 +287,12 @@ foreach ($name in 'InfluentialModular','InfluentialMorita','InfluentialFusion','
     'InfluentialClassification','InfluentialSymmetry','InfluentialTopology','InfluentialReconstruction',
     'InfluentialHigher','InfluentialHigherAlgebra','InfluentialHigherCenters',
     'InfluentialHigherCondensation','InfluentialPointedHigher','InfluentialStructural',
-    'InfluentialStateSum','TraceQuotient','HigherPivotal','HigherUnitary','HigherTenJ') {
+    'InfluentialStateSum','TraceQuotient','HigherPivotal','HigherUnitary','HigherTenJ','HigherTriangulation') {
     lake env lean -DautoImplicit=false "Tests/$name.lean"
     if ($LASTEXITCODE) { throw "$name failed" }
 }
 ```
 
-The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The fifteen reader tests contain 1,203 axiom checks, including 209 in the state-sum client. The trace quotient test adds eight. The [pivotal](../../Tests/HigherPivotal.lean), [unitary](../../Tests/HigherUnitary.lean) and [10j](../../Tests/HigherTenJ.lean) clients add 45, 61 and 43 checks. All 1,360 checks used at most the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`. Counts include repeated checks in independent clients.
+The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The fifteen reader tests contain 1,203 axiom checks, including 209 in the state-sum client. The trace quotient test adds eight. The [pivotal](../../Tests/HigherPivotal.lean), [unitary](../../Tests/HigherUnitary.lean), [10j](../../Tests/HigherTenJ.lean) and [simplicial](../../Tests/HigherTriangulation.lean) clients add 45, 61, 43 and 21 checks. All 1,381 checks used at most the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`. Counts include repeated checks in independent clients.
 
 The guides follow the [contribution guide](../../CONTRIBUTION.md) and [implementation principles](../../principles.md). When an existing result suffices, the reader points to it directly. For new proofs, import the linked subject module under `CatLib` to use it without loading an entire reader. Examples include [factorization and transparent objects](../../CatLib/TensorCategory/Center/TransparentObjects.lean), [descent of half-braidings](../../CatLib/FusionCategory/Center/LocalDescent.lean), [specialization away from finitely many primes](../../CatLib/FusionCategory/GoodReduction/Existence.lean) and [semisimplification](../../CatLib/TensorCategory/Pivotal/Semisimplification.lean).

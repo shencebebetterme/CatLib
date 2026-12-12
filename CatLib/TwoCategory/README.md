@@ -94,7 +94,7 @@ The [pointed classification](Structural/Rigidity/README.md) proves finiteness up
 
 ## Phase 10 · Higher traces and four-dimensional state sums
 
-[The state-sum guide](StateSum.md) connects [pivotal traces](StateSum/Pivotal/README.md) to the [normalized 10j contraction](StateSum/TenJ/README.md). The input can be an ordered closed simplex list. The [unitary theory](StateSum/Unitary/README.md) gives dagger and C*-structures and proves boundary reflection positivity for complex finite-group models.
+[The state-sum guide](StateSum.md) connects [pivotal traces](StateSum/Pivotal/README.md) to the [normalized 10j contraction](StateSum/TenJ/README.md). The input can be an ordered closed simplex list or a [triangulation](StateSum/Incidence/Complex.lean) of a Mathlib simplicial complex. The [unitary theory](StateSum/Unitary/README.md) gives dagger and C*-structures and proves boundary reflection positivity for complex finite-group models.
 
 The [pointed invariant](StateSum/Pointed/Invariant.lean) takes a fourth cohomology class and a combinatorial presentation class. The [examples](../../Tests/InfluentialStateSum.lean) include the three move types and a nonzero twist. The general categorical sum still needs the non-pointed move identities and a comparison with PL equivalence.
 
@@ -107,7 +107,7 @@ foreach ($name in 'TwoAudit','TwoCategory','TwoYoneda','TwoCondensation','TwoRes
     'Gray','GrayMonoid','TwoOmega','TwoStrong','TwoModels','InfluentialHigher',
     'GradedTwoVect','PointedPentagon','HigherRep','PointedLinearAlgebra','PointedComputation','InfluentialPointedHigher',
     'HigherConnected','HigherDimension','HigherRigidity','InfluentialStructural',
-    'HigherPivotal','HigherTenJ','HigherUnitary','InfluentialStateSum') {
+    'HigherPivotal','HigherTenJ','HigherUnitary','HigherTriangulation','InfluentialStateSum') {
     lake env lean -DautoImplicit=false "Tests/$name.lean"
     if ($LASTEXITCODE) { throw "$name failed" }
 }
