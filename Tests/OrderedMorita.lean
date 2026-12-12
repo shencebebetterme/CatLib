@@ -2,6 +2,7 @@ import CatLib.TwoCategory.Morita.Ordered.Centralizer
 import CatLib.TwoCategory.Morita.Ordered.External
 import Mathlib.Algebra.Group.Pointwise.Set.Basic
 import Mathlib.Algebra.Group.Nat.Defs
+import Mathlib.Algebra.Group.End
 
 /-! # Client tests for Morita theory of ordered monoids -/
 namespace CatLib.TwoCategory.Gray.Ordered.Tests
@@ -45,6 +46,29 @@ example : ¬ (∃ F : (modules single).Maps (modules allNat),
 example (g : (RightAction.regular (Set ℕ)).Centralizer) (s : Set ℕ) :
     g.val s = s * g.val 1 :=
   (RightAction.centralizer_formula (RightAction.regular (Set ℕ)).identity 1 rfl g s).symm
+
+/-- Constant endomorphisms detect the order of noncommutative products. -/
+def endUnit : Gray.Algebra (gray (Set (Function.End Bool))) ⟨1⟩ :=
+  algebra le_rfl (one_mul _).le
+
+def fixedMap (b : Bool) : Function.End Bool := fun _ => b
+
+def constant (b : Bool) : Bimodule endUnit endUnit :=
+  ⟨{fixedMap b}, one_mul _, mul_one _⟩
+
+theorem constant_relative (x y : Bool) : relative (constant x) (constant y) = constant y := by
+  apply Subtype.ext
+  change ({fixedMap y} : Set (Function.End Bool)) * {fixedMap x} = {fixedMap y}
+  rw [Set.singleton_mul_singleton]
+  rfl
+
+example : relative (constant false) (constant true) ≠ relative (constant true) (constant false) := by
+  rw [constant_relative, constant_relative]
+  intro h
+  have p : fixedMap true = fixedMap false :=
+    Set.singleton_injective (congrArg Subtype.val h)
+  have : true = false := congrFun p true
+  contradiction
 
 #print axioms module_ext
 #print axioms cyclic

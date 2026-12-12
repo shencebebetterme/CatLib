@@ -7,7 +7,7 @@ public import CatLib.TwoCategory.Morita.Ordered.Comparison
 Suppose the regular right module is a retract of `X`. Then every monotone
 self-map commuting with all equivariant endomorphisms of `X` is right
 translation by a unique element of the original monoid. Evaluation at
-the chosen generator followed by projection computes this element.
+the chosen lift of the unit followed by projection computes this element.
 -/
 
 @[expose] public section
