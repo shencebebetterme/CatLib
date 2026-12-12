@@ -2,7 +2,7 @@ module
 
 public import CatLib.TensorCategory.DeligneFusion
 public import CatLib.RepresentationTheory.Reductive
-public import CatLib.RepresentationTheory.ChevalleyLie
+public import CatLib.RepresentationTheory.ChevalleyGroup
 
 public import CatLib.CategoryTheory.Abelian.DeligneBiexact
 public import CatLib.CategoryTheory.Abelian.DeligneSquare
