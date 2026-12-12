@@ -1,10 +1,10 @@
-# Eighty papers on fusion categories, modularity and categorical constructions
+# Ninety papers on fusion categories, modularity and categorical constructions
 
-[Lean proof inventory](Proofs.md) · [All eight readers](../Influential.lean) · [How to check the proofs](#checking-the-proofs) · [Research areas in CatLib](../../README.md#browse-definitions-and-theorems)
+[Lean proof inventory](Proofs.md) · [All nine readers](../Influential.lean) · [How to check the proofs](#checking-the-proofs) · [Research areas in CatLib](../../README.md#browse-definitions-and-theorems)
 
-**New entries 51–80.** Browse [classification and dimension](Classification.md), [symmetry and gauging](Symmetry.md), [topology and modular functors](Topology.md), or [reconstruction and Hopf algebras](Reconstruction.md). The first 50 numbers and links are unchanged.
+**New entries 81–90.** Follow [bicategories and fusion 2-categories](Higher.md) from mates and Yoneda through condensation, generators and braided delooping. The first 80 numbers and links are unchanged.
 
-The selection follows four problems in CatLib. Which fusion rules can be realized? How much of a modular category can be recovered from its invariants? How do centers, extensions and condensation change a category? Which algebraic structures can we recover from a tensor category and its fiber functor? I prioritized results that support several later arguments, supply a general construction or give an obstruction usable in classification. The numbers give a thematic reading order. Influence is a judgment about these research problems, without a citation-count ranking.
+The selection follows five problems in CatLib. Which fusion rules can be realized? How much of a modular category can be recovered from its invariants? How do centers, extensions and condensation change a category? Which algebraic structures can we recover from a tensor category and its fiber functor? What can a generator or the tensor unit tell us about a fusion 2-category? I prioritized results that support several later arguments, supply a general construction or give an obstruction usable in classification. The numbers give a thematic reading order. Influence is a judgment about these research problems, without a citation-count ranking.
 
 **How to read the list.** Follow a paper title to the source and its number to the statement, hypotheses, proof files and limits of coverage. The last column names the result one can use in Lean. Each entry has at least one checked theorem or construction. The [proof inventory](Proofs.md) distinguishes new declarations from earlier results. Some are categorical forms of results from conformal field theory. Others cover a special case or one implication. Neither the presence of a paper nor a successful axiom audit implies that all its main theorems have been formalized.
 
@@ -20,8 +20,9 @@ The selection follows four problems in CatLib. Which fusion rules can be realize
 | How does a group action change the category? | [Stabilizer representations](Symmetry.md#p61) → [de-equivariantization](Symmetry.md#p62) → [modularity after gauging](Symmetry.md#p63) → [dimension change](Symmetry.md#p64) |
 | What can I compute on a surface? | [Handle insertion](Topology.md#p66) → [torus action](Topology.md#p67) → [involution trace](Topology.md#p68) → [surgery normalization](Topology.md#p70) |
 | When do representations determine an algebra? | [Pointed presentations](Reconstruction.md#p71) → [quasi-fiber reconstruction](Reconstruction.md#p75) → [rigidity criterion](Reconstruction.md#p78) |
+| What does a fusion 2-category recover from its objects? | [Condensations](Higher.md#p86) → [simple objects](Higher.md#p87) → [generators](Higher.md#p88) → [loops](Higher.md#p89) → [delooping](Higher.md#p90) |
 
-The eight guides contain dependency diagrams. The arrows below indicate mathematical uses across guides.
+The nine guides contain dependency diagrams. The arrows below indicate mathematical uses across guides.
 
 ```mermaid
 flowchart LR
@@ -37,6 +38,7 @@ flowchart LR
   E --> G["58–64 · Group actions and gauging"]
   A --> V["65–70 · Surface blocks and surgery"]
   D --> H["71–80 · Reconstruction and Hopf algebras"]
+  M --> B["81–90 · Bicategories and fusion 2-categories"]
 ```
 
 ## 01–13 · Modularity, indicators and finiteness
@@ -175,17 +177,35 @@ flowchart LR
 | [79](Reconstruction.md#p79) | W. D. Nichols and M. B. Zoeller, [A Hopf algebra freeness theorem](https://doi.org/10.2307/2374514) | Prove freeness over a Hopf subalgebra over algebraically closed fields and dimension divisibility over any field. |
 | [80](Reconstruction.md#p80) | Richard G. Larson and David E. Radford, [Finite-dimensional cosemisimple Hopf algebras in characteristic 0 are semisimple](https://doi.org/10.1016/0021-8693(88)90107-X) | In characteristic zero, relate cosemisimplicity to involutivity and semisimplicity of finite-dimensional representations. |
 
+## 81–90 · Bicategories and fusion 2-categories
+
+[Proof guide](Higher.md) · [Lean reader](Higher.lean) · [Client tests](../../Tests/InfluentialHigher.lean) · [Dependency audit](../../CatLib/TwoCategory/README.md)
+
+| No. | Paper | Selected result in Lean |
+| --- | --- | --- |
+| [81](Higher.md#p81) | Jean Bénabou, [Introduction to bicategories](https://doi.org/10.1007/BFb0074299) | Turn a monoidal category into a one-object bicategory and identify adjoints with duals. |
+| [82](Higher.md#p82) | G. M. Kelly and Ross Street, [Review of the elements of 2-categories](https://doi.org/10.1007/BFb0063101) | Paste mates horizontally and vertically, and transfer linear combinations across adjunctions. |
+| [83](Higher.md#p83) | Tom Leinster, [Basic Bicategories](https://arxiv.org/abs/math/9810017) | Prove bicategorical Yoneda and strictify by the image of the representables. |
+| [84](Higher.md#p84) | Josep Elgueta, [A strict totally coordinatized version of Kapranov and Voevodsky’s 2-category 2Vect](https://arxiv.org/abs/math/0406475) | Compute hom categories by matrices and decompose a 2-vector space into copies of Vect. |
+| [85](Higher.md#p85) | Xiao-Wu Chen, [A note on separable functors and monads](https://arxiv.org/abs/1403.1332) | Split separable monads in Cat by the free–forgetful adjunction. |
+| [86](Higher.md#p86) | Davide Gaiotto and Theo Johnson-Freyd, [Condensations in higher categories](https://arxiv.org/abs/1905.09566) | Compose 2-condensations and split their induced nonunital monads. |
+| [87](Higher.md#p87) | Christopher L. Douglas and David J. Reutter, [Fusion 2-categories and a state-sum invariant for 4-manifolds](https://arxiv.org/abs/1812.11933) | Reconstruct a finite semisimple 2-category as modules and prove braided fusion of loops at the unit. |
+| [88](Higher.md#p88) | Thibault D. Décoppet, [Multifusion Categories and Finite Semisimple 2-Categories](https://arxiv.org/abs/2012.15774) | Construct a generator and prove the comparison at any generator is locally an equivalence. |
+| [89](Higher.md#p89) | André Joyal and Joachim Kock, [Weak units and homotopy 3-types](https://arxiv.org/abs/math/0602084) | Construct the braiding on unit endomorphisms from interchange and unit comparisons. |
+| [90](Higher.md#p90) | Eugenia Cheng and Nick Gurski, [The periodic table of n-categories for low dimensions II. Degenerate tricategories](https://arxiv.org/abs/0706.2307) | Deloop a braided category and recover its original braiding. |
+
 ## Checking the proofs
 
 ```powershell
 lake build papers.Influential
 foreach ($name in 'InfluentialModular','InfluentialMorita','InfluentialFusion','InfluentialFoundations',
-    'InfluentialClassification','InfluentialSymmetry','InfluentialTopology','InfluentialReconstruction','TraceQuotient') {
+    'InfluentialClassification','InfluentialSymmetry','InfluentialTopology','InfluentialReconstruction',
+    'InfluentialHigher','TraceQuotient') {
     lake env lean -DautoImplicit=false "Tests/$name.lean"
     if ($LASTEXITCODE) { throw "$name failed" }
 }
 ```
 
-The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The eight reader tests contain 52, 54, 53, 73, 24, 34, 23 and 49 axiom checks respectively, and the trace quotient test has eight. All 370 checks reported only the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`.
+The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The nine reader tests contain 52, 54, 53, 73, 24, 34, 23, 49 and 64 axiom checks respectively, and the trace quotient test has eight. All 434 checks reported only the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 The guides follow the [contribution guide](../../CONTRIBUTION.md) and [implementation principles](../../principles.md). When an existing result suffices, the reader points to it directly. For new proofs, import the linked subject module under `CatLib` to use it without loading an entire reader. Examples include [factorization and transparent objects](../../CatLib/TensorCategory/Center/TransparentObjects.lean), [descent of half-braidings](../../CatLib/FusionCategory/Center/LocalDescent.lean), [specialization away from finitely many primes](../../CatLib/FusionCategory/GoodReduction/Existence.lean) and [semisimplification](../../CatLib/TensorCategory/Pivotal/Semisimplification.lean).
