@@ -18,6 +18,8 @@ public import CatLib.TensorCategory.SchurGrowth
 public import CatLib.FusionCategory.Grading.CentralGrading
 public import CatLib.FusionCategory.Grading.PrimeSquareTransfer
 public import CatLib.FusionCategory.Witt.IntegralLagrangian
+public import CatLib.HopfAlgebra.QuasiRep.PrimeCyclic
+public import CatLib.HopfAlgebra.QuasiRep.GroupTheoreticalPrimePower
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
