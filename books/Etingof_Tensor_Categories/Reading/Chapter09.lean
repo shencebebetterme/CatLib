@@ -37,6 +37,8 @@ public import CatLib.CategoryTheory.Monoidal.SchurTransport
 public import CatLib.CategoryTheory.Monoidal.OddLine
 public import CatLib.RepresentationTheory.PartitionDiagram.BraidedInterpolation
 public import CatLib.HopfAlgebra.Lifting.EtingofGelaki
+public import CatLib.FusionCategory.Symmetric.SimultaneousSplitting
+public import CatLib.RepresentationTheory.PartitionDiagram.SimpleImages
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -814,10 +816,12 @@ open CategoryTheory MonoidalCategory
 -- commutative quotient by a nil ideal. Translations and Chevalley's
 -- theorem lift characters between finite stages. Gluing gives an even
 -- tensor isomorphism on every essentially small source, with no finite
--- generation hypothesis. For existence, Schur vanishing bounds the
--- number of independent lines after extension. For a nonzero dualizable
--- object either it or its parity shift has all symmetric powers nonzero.
--- Iterate splitting and specialize to obtain general existence.
+-- generation hypothesis.
+-- For existence, Deligne 2.9 splits each finite family into even and odd
+-- lines by successive scalar extensions in a nonzero closed cocomplete
+-- symmetric abelian category with a separator, a compact unit and a
+-- dualizable odd line. The Ind enlargement, exactness, simultaneous global
+-- splitting and descent to a k-valued functor remain open.
 #check isSuperTannakian_of_symmetric_over
 #check Tannaka.SignedCoefficients.commutative_reduction
 #check MatrixCoefficient.Mixed.nontrivial
@@ -829,6 +833,8 @@ open CategoryTheory MonoidalCategory
 #check TensorPermutation.HasRelation.map
 #check TensorPermutation.HasRelation.bound
 #check OddLine.split_alternative
+#check SplittingTarget.split_of_zero_schurPoints
+#check SplittingTarget.split_finite
 
 -- Proposition 9.11.6 · p. 303. In characteristic zero a symmetric tensor category
 -- of subexponential growth is Schur-finite. For every X, all sufficiently large
@@ -901,9 +907,11 @@ open CategoryTheory MonoidalCategory
 -- Matrices constant on simultaneous color orbits lift to diagrams.
 -- Multiplication of functions on disjoint sets of positions gives
 -- the tensor comparison. The full additive symmetric monoidal functor
--- extends to sums and idempotent summands. Nonabelianness at n,
--- partition labels, images and polynomial dimensions, and semisimplicity
--- away from nonnegative integers remain.
+-- extends to sums and idempotent summands. A surviving indecomposable
+-- has simple image. Each simple occurs from exactly one such class,
+-- by minimizing the endomorphism dimension and lifting idempotents.
+-- Nonabelianness at n, identification of those classes with specific
+-- partitions, generic dimensions and semisimplicity remain.
 #check PartitionDiagram.orbitEquiv
 #check PartitionDiagram.evaluate_injective
 #check PartitionDiagram.exists_evaluate
@@ -916,6 +924,11 @@ open CategoryTheory MonoidalCategory
 #check PartitionDiagram.specializeBraided
 #check AdditiveEnvelope.completeBraided
 #check PartitionDiagram.interpolateBraided
+#check lift_idempotent
+#check PartitionDiagram.interpolate_simple_or_zero
+#check PartitionDiagram.interpolate_injective
+#check PartitionDiagram.exists_survivor
+#check PartitionDiagram.interpolate_essSurj
 
 -- Remark 9.12.6 · p. 307. A nonzero orbit diagram maps to zero
 -- exactly when it prescribes more distinct blocks than available
