@@ -1,0 +1,8 @@
+module
+
+import CatLib.GroupTheory.MinimalNormalComponent
+
+#check CatLib.exists_subnormal_component_or_normal_pgroup
+#print axioms CatLib.exists_subnormal_component_or_normal_pgroup
+#check CatLib.exists_component_or_normal_pgroup
+#print axioms CatLib.exists_component_or_normal_pgroup

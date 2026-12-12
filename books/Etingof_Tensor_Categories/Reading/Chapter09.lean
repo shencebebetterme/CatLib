@@ -67,6 +67,7 @@ public import CatLib.Models.VerlindeTwo.QuantumRecoupling
 public import CatLib.Models.VerlindeTwo.DividedIntertwining
 public import CatLib.FusionCategory.Sphericalization.AlgebraicDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicBasis
+public import CatLib.Models.VerlindeTwo.QuantumQuotient
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -1399,19 +1400,22 @@ open CategoryTheory MonoidalCategory
 -- proposition records this conjecture.
 #check PrimeDimensionSemisimplicityConjecture
 
--- Proposition 9.14.9 · p. 315. Partial proof. A category of dimension
--- p² is pointed except for the two nonpointed Ising categories at p = 2.
--- The proof constructs tensor equivalences with both Tambara–Yamagami
--- models over every algebraically closed field of characteristic zero.
--- For the quantum model, work in the three sl₂ Weyl modules below
--- the affine wall at 3. The maps for allowed channels intertwine
--- the four generators, integral weights and all divided powers.
--- Contract the two inclusions of the left tree against the projections
--- of the right tree. Schur's lemma reduces each matrix to its entry
--- at the highest vector. With the coproduct of 5.6.2, the vacuum
--- entry is −(q + q⁻¹)/2, so the root in the earlier parametrization
--- is −q. This gives a tensor equivalence with the explicit level-two
--- recoupling. The comparison with the full tilting quotient remains.
+-- Proposition 9.14.9 · p. 315. A category of dimension p² is pointed
+-- except for the two nonpointed Ising categories at p = 2.
+-- Use the explicit sl₂ truncated product of Example 8.18.5. Start
+-- with the three Weyl modules below the affine wall at 3. Objects
+-- are summands of finite sums of tensor words. Intertwiners preserve
+-- the integer weights, the four generators and all divided powers.
+-- In each binary product, the complement of the retained channels
+-- is negligible for Tr(Kf). Resolution of identities then gives the
+-- three Schur generators of the actual trace quotient.
+-- The path inclusions and projections exhibit both threefold products
+-- as biproducts. The matrix of ordinary reassociation in those bases
+-- gives the quantum recoupling, with vacuum entry −(q + q⁻¹)/2.
+-- Thus the earlier parameter is −q. The comparison is natural and
+-- the projection is strong monoidal on arbitrary summands.
+-- This construction uses the tensor-generated model of the tilting
+-- category. It needs no classification of indecomposable tiltings.
 #check FusionGrading.pointed_of_odd_prime_square
 #check FusionGrading.pointed_of_integral_prime_square
 #check FusionGrading.isingEquivalence_of_four_nonpointed
@@ -1448,6 +1452,34 @@ open CategoryTheory MonoidalCategory
 #check VerlindeTwo.recoupling_on_modules
 #check VerlindeTwo.Reduced
 #check VerlindeTwo.prime_square
+#check VerlindeTwo.DividedIntertwines
+#check VerlindeTwo.inc_divided
+#check VerlindeTwo.proj_divided
+#check VerlindeTwo.path_divided
+#check VerlindeTwo.complement_negligible
+#check VerlindeTwo.pair_resolution
+#check VerlindeTwo.Envelope.resolve
+#check VerlindeTwo.Envelope.negligible_iff
+#check VerlindeTwo.Summand.representation_gen
+#check VerlindeTwo.Summand.sourceMonoidal
+#check VerlindeTwo.Summand.qtrace
+#check VerlindeTwo.Summand.channelIsBilimit
+#check VerlindeTwo.Summand.generators
+#check VerlindeTwo.Summand.comparison
+#check VerlindeTwo.Summand.pairCoordinates_inclusion
+#check VerlindeTwo.Summand.leftTreeIsBilimit
+#check VerlindeTwo.Summand.rightTreeIsBilimit
+#check VerlindeTwo.Summand.recoupling_in_quotient
+#check VerlindeTwo.Summand.tensorModules_naturality
+#check VerlindeTwo.Summand.tensorModules_weights
+#check VerlindeTwo.Summand.associator_on_alcove
+#check VerlindeTwo.Summand.projection_associativity
+#check VerlindeTwo.Summand.projection_left_unit
+#check VerlindeTwo.Summand.projection_right_unit
+#check VerlindeTwo.Summand.projectionMonoidal
+#check VerlindeTwo.Summand.fusion
+#check VerlindeTwo.Summand.rank
+#check VerlindeTwo.prime_square_quotient
 
 -- Corollary 9.14.10 · p. 315. Partial proof. Over an algebraically
 -- closed field of characteristic zero a semisimple Hopf algebra of dimension p²

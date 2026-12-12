@@ -1,5 +1,7 @@
 module
 
+public import CatLib.RepresentationTheory.Projective.PerfectInertia
+public import CatLib.RepresentationTheory.Projective.SimpleReduction
 public import CatLib.RepresentationTheory.Projective.CyclicComponent
 public import CatLib.RepresentationTheory.Projective.Centralizer
 public import CatLib.HopfAlgebra.Weak.Ordinary
@@ -722,8 +724,14 @@ end
 -- Liebler–Yellen argument also forces nondegeneracy on its abelian
 -- Sylow p-subgroups when p does not divide the outer automorphism
 -- group order. This excludes nontrivial cyclic and nonsquare cases.
--- The remaining component analysis and the full Howlett–Isaacs
--- induction using the classification of finite simple groups remain.
+-- For every normal N, projective Clifford theory constructs a subgroup
+-- I of G/N of central type with |N| = [G/N : I] d². For perfect N
+-- this index divides the order of Out(N). Induction reduces a possible
+-- counterexample to a nonabelian simple section without the stated Hall
+-- obstruction or one occurring in the automorphisms of an abelian
+-- p-group with a solvable subgroup of p-power index in the section.
+-- These tests leave cases open. The general Howlett–Isaacs result
+-- requires further analysis of the solvable radical and simple groups.
 #check IsCentralType.exists_projective_basis
 #check IsCentralType.exists_cyclic_central_extension
 #check ProjectiveRep.character_extensionRepresentation_ne_zero_iff
@@ -746,6 +754,16 @@ end
 #check IsCentralType.dvd_outer_of_cyclic_sylow
 #check IsCentralType.excludes_simple_normal
 #check IsCentralType.excludes_nonsquare_simple_normal
+#check exists_component_or_normal_pgroup
+#check IsCentralType.exists_inertia
+#check IsCentralType.perfect_inertia
+#check IsCentralType.dvd_outer_of_odd_valuation
+#check IsCentralType.solvable_inertia_alternative
+#check IsCentralType.pgroup_inertia_alternative
+#check HasHallObstruction
+#check HasSolvableIndexAction
+#check IsCentralType.exists_exceptional_simple_section
+#check IsCentralType.isSolvable_of_simple_sections
 
 -- Corollary 7.12.24 · p. 160. Twists of kG up to gauge correspond bijectively to
 -- conjugacy classes of pairs (H,[ψ]) with [ψ] nondegenerate. The forward map uses
