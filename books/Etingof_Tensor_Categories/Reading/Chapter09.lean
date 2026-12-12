@@ -59,6 +59,8 @@ public import CatLib.RepresentationTheory.OrientedBrauer.MatchingBasis
 public import CatLib.RepresentationTheory.PartitionDiagram.SpechtInterpolation
 public import CatLib.RepresentationTheory.SpechtMultiplicity
 public import CatLib.TensorCategory.Tannaka.MixedGeneric
+public import CatLib.TensorCategory.Tannaka.SuperTensor
+public import CatLib.RepresentationTheory.OrientedBrauer.Semisimple
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -923,18 +925,50 @@ open CategoryTheory MonoidalCategory
 -- Remark 9.11.7 · p. 303. Reconstruction yields the classification of triangular finite-dimensional
 -- Hopf algebras in characteristic zero, including nonsemisimple ones.
 
--- Theorem 9.11.9 · p. 303. Partial proof. Reconstruction for symmetric fusion
--- categories gives a finite group with parity over the standing field.
--- Construct the affine supergroup and comparison without finite semisimplicity.
+-- Theorem 9.11.9 · p. 303. Apply 1.10.1 and 5.4.1 to the functor
+-- with parity forgotten. The parity automorphism gives a character
+-- of the ordinary coend. In the dual form of AEG, Theorem 3.1.1,
+-- we work with coordinate functions and right comodules. We keep
+-- the coalgebra and change multiplication and antipode by left
+-- translation on odd inputs. The two crossing signs of a matrix
+-- coefficient give supercommutativity for this new multiplication.
+-- Every comodule has exactly one compatible parity, given by the
+-- distinguished point. The comparison recovers the original parity.
+-- In tensor products the Koszul sign cancels the translation.
+#check MatrixCoefficient.tensorCharacter
+#check MatrixCoefficient.parityCharacter
+#check ParityCharacter.comul_parity
+#check ParityCharacter.superMul
+#check ParityCharacter.superMul_assoc
+#check ParityCharacter.comul_superMul
+#check ParityCharacter.superAntipode_left
+#check ParityCharacter.superAntipode_right
+#check MatrixCoefficient.entry_degree
+#check MatrixCoefficient.superEntry_exchange
+#check MatrixCoefficient.superEntry_comm
+#check MatrixCoefficient.parityCharacter_supercommutative
+#check MatrixCoefficient.supergroup
+#check MatrixCoefficient.parityPoint
+#check AffineSupergroup.ParityPoint.Rep
+#check AffineSupergroup.ParityPoint.action_even
+#check AffineSupergroup.ParityPoint.map_even
+#check AffineSupergroup.ParityPoint.withParity_equivalence
+#check MatrixCoefficient.superComparison
+#check MatrixCoefficient.comparison_parity
+#check MatrixCoefficient.coact_super_tensor
+#check MatrixCoefficient.superComparison_isEquivalence
+#check Tannaka.IsSuperFiberFunctor.reconstruct_affine
 #check Tannaka.IsSuperFiberFunctor.reconstruct_over
 
 -- Remark 9.11.10 · p. 304. For representations of an affine supergroup the reconstruction adds the
 -- parity automorphism by a semidirect C₂; the central parity element records how it acts on
 -- objects.
 
--- Definition 9.11.11 · p. 304. Definition in prose. For a commutative Hopf superalgebra A, the
--- group functor represented by A on commutative superalgebras is the proalgebraic supergroup
--- Spec(A).
+-- Definition 9.11.11 · p. 304. Describe Spec(A) by its representing
+-- supercommutative Hopf superalgebra. Parity is an involution.
+#check HopfSuperalgebra
+#check AffineSupergroup
+#check AffineSupergroup.ParityPoint
 
 /-! ### §9.12. The Deligne categories Rep(St ), Rep(GLt ), Rep(Ot ), Rep(Sp2t ) -/
 
@@ -1091,17 +1125,22 @@ open CategoryTheory MonoidalCategory
 -- completion of its oriented-diagram category.
 #check Idempotents.Karoubi
 
--- Theorem 9.12.10 · p. 308. Partial proof. For (ii), present the rigid
+-- Theorem 9.12.10 · p. 308. For (ii), present the rigid
 -- symmetric category by a dual pair with circle value t, then complete
 -- under sums and retracts. Evaluation on the positive strand identifies
 -- classes of k-linear symmetric monoidal functors with isomorphism
 -- classes of objects of dimension t. Adding the tensor unit gives
 -- restriction (iv). At p−q, (iii) specializes to the tautological
 -- GL(p|q) representation using free modules over finite-dimensional
--- supercommutative test algebras. The functor is nonfaithful. Straightening spans by
--- oriented matchings. Singleton rows in the partition category
--- distinguish them for every t. Generic semisimplicity and
--- nonabelianness at integers remain.
+-- supercommutative test algebras. The functor is nonfaithful.
+-- For (i), straightening spans by oriented matchings. Singleton rows
+-- distinguish them for every t. Contraction and the integral spectrum
+-- of Jucys–Murphy operators give nondegenerate trace off ℤ. On new
+-- summands in minimal words, only the finite shuffle group contributes
+-- to endomorphisms. Maschke gives regularity, hence Schur's lemma.
+-- At integers, existence of kernels would force every symmetric
+-- tensor evaluation to be faithful by polynomial bounds on ranks
+-- along long rows. This contradicts the super specialization.
 #check OrientedBrauer.DeligneGL
 #check OrientedBrauer.dimension_generator
 #check OrientedBrauer.iso_of_generator
@@ -1122,20 +1161,36 @@ open CategoryTheory MonoidalCategory
 #check OrientedBrauer.Matching.value_linearIndependent
 #check OrientedBrauer.normalForm_span
 #check OrientedBrauer.glBasis
+#check JucysMurphy.eigenvalue_int
+#check OrientedBrauer.casimir_scalar
+#check OrientedBrauer.cross_eigenvalue
+#check OrientedBrauer.invariant_pairing
+#check OrientedBrauer.trace_detects
+#check OrientedBrauer.shuffle_group
+#check OrientedBrauer.regular_new
+#check OrientedBrauer.schur_of_trace
+#check OrientedBrauer.gl_generic
+#check OrientedBrauer.Weight.polynomial_total
+#check OrientedBrauer.polynomial_dimension
+#check OrientedBrauer.normalized_rank
+#check OrientedBrauer.functional_eq_zero
+#check OrientedBrauer.faithful_of_kernels
+#check OrientedBrauer.not_abelian_gl_int
 
 -- Definition 9.12.12 · p. 310. Definition in prose. The orthogonal Deligne category is obtained by
 -- taking the additive and idempotent completions of the orthogonal diagram category.
 
--- Theorem 9.12.13 · p. 310. Partial proof. In (ii), impose a self-duality
+-- Theorem 9.12.13 · p. 310. In (ii), impose a self-duality
 -- with symmetry sign +1 or −1. Evaluation classifies linear symmetric
 -- monoidal functors up to isomorphism by the isometry class of the form.
 -- For (iv) add a unit line or a hyperbolic alternating plane.
 -- The functor in (iii) evaluates nonfaithfully on kᵖ|²ᑫ with its even
 -- symmetric form and OSp(p|2q) action, natural over finite-dimensional
--- supercommutative test algebras. The same
--- straightening argument applies with each symmetry sign. An odd
+-- supercommutative test algebras. For (i), the same proof by
+-- contraction and shuffles works with both symmetry signs. An odd
 -- singleton at parameter −t distinguishes the skew matchings.
--- Semisimplicity at nonintegers and nonabelianness at integers remain.
+-- At integers, the skew form on a parity reversal also gives a
+-- nonfaithful evaluation, so the kernel obstruction applies to Sp.
 #check OrientedBrauer.DeligneO
 #check OrientedBrauer.DeligneSp
 #check OrientedBrauer.SignedForm
@@ -1156,6 +1211,13 @@ open CategoryTheory MonoidalCategory
 #check OrientedBrauer.finrank_hom
 #check OrientedBrauer.orthogonalBasis
 #check OrientedBrauer.symplecticBasis
+#check OrientedBrauer.orthogonal_generic
+#check OrientedBrauer.symplectic_generic
+#check OrientedBrauer.evaluateSuperSp_not_faithful
+#check OrientedBrauer.not_abelian_orthogonal_int
+#check OrientedBrauer.not_abelian_symplectic_int
+#check OrientedBrauer.abelian_iff
+#check OrientedBrauer.trace_nondegenerate_iff
 
 -- Remark 9.12.15 · p. 311. The dimensions of spaces of invariant tensors give superexponential
 -- growth in these generic Deligne categories, excluding a supergroup realization.
