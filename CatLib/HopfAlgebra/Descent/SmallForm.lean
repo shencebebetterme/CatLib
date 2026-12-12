@@ -2,7 +2,7 @@ module
 
 public import CatLib.HopfAlgebra.Descent.Structure
 
-/-! # A Hopf algebra over its field of structure constants -/
+/-! # A Hopf algebra over its ring of structure constants -/
 
 @[expose] public section
 noncomputable section
@@ -10,12 +10,12 @@ namespace CatLib.ScalarDescent
 open Module Coalgebra HopfAlgebra
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency false
-variable (k : Type*) {K H ι : Type*} [Field k] [Field K] [Algebra k K] [Ring H] [HopfAlgebra K H]
+variable (k : Type*) {K H ι : Type*} [CommRing k] [Field K] [Algebra k K] [Ring H] [HopfAlgebra K H]
     [Algebra k H] [IsScalarTower k K H] (b : Basis ι K H)
 local notation "W" => Submodule.span k (Set.range b)
 
 /-- Conditions for the structure maps of a Hopf algebra to be defined on
-the smaller-field span of its specified basis. -/
+the span over a subring of its specified basis. -/
 structure DefinedOver : Prop where
   unit_mem : (1 : H) ∈ W
   mul_mem (i j : ι) : b i * b j ∈ W
@@ -39,7 +39,7 @@ theorem mul_mem_span {x y : H} (hx : x ∈ W) (hy : y ∈ W) : x*y ∈ W := by
   · intro c x y _ _ h; rw [mul_smul_comm]; exact (W).smul_mem c h
 
 /-- The algebra consists of vectors whose basis coordinates belong to the
-smaller field. -/
+smaller ring. -/
 def algebra : Subalgebra k H where
   carrier := W
   zero_mem' := (W).zero_mem
@@ -47,6 +47,8 @@ def algebra : Subalgebra k H where
   one_mem' := d.unit_mem
   mul_mem' := d.mul_mem_span
   algebraMap_mem' c := by rw [Algebra.algebraMap_eq_smul_one]; exact (W).smul_mem c d.unit_mem
+
+variable [IsDomain k] [IsTorsionFree k K]
 
 /-- The comparison with the original algebra is its inclusion. -/
 def model : BasisModel k K ι d.algebra H where

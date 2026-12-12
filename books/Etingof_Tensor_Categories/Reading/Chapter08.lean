@@ -1,5 +1,6 @@
 module
 
+public import CatLib.TensorCategory.Crossed.GaugingCorrespondence
 public import CatLib.HopfAlgebra.AssociatedGraded.Bosonization
 public import CatLib.TensorCategory.Crossed.TannakianEmbedding
 public import CatLib.TensorCategory.Crossed.RecoverGauging
@@ -1175,12 +1176,13 @@ open CategoryTheory MonoidalCategory
 -- Remark 8.24.2 · p. 254. The neutral component is braided and G acts there by braided
 -- equivalences.
 
--- Theorem 8.24.3 · p. 255. Partial proof. Equivariantization of a braided G-crossed
+-- Theorem 8.24.3 · p. 255. Equivariantization of a braided G-crossed
 -- fusion category gives a braided category with a marked copy of Rep(G).
 -- Conversely the Galois algebra determines one twisted-local degree per simple.
 -- Both composites recover the input up to equivalence, including the marked
--- embedding and the crossed structure. Transport along arbitrary equivalences
--- still needs checking for the stated bijection of equivalence classes.
+-- embedding and the crossed structure. Transport along equivalences makes
+-- the two operations inverse on equivalence classes. The group is fixed and
+-- equivalences preserve its Rep(G) embedding up to monoidal isomorphism.
 #check CrossedBraiding.gauging
 #check CrossedBraiding.gaugedFusion
 #check CrossedBraiding.gaugedRepBraided
@@ -1199,6 +1201,12 @@ open CategoryTheory MonoidalCategory
 #check CrossedBraiding.PreservesGauging.component
 #check CrossedBraiding.PreservesGauging.cross
 #check CrossedBraiding.exists_crossed_equivalence
+#check CrossedBraiding.CrossedEquivalence.exists_marked_equivalence
+#check Gauging.Marked.IsReduction.congr
+#check Gauging.isReduction_deequivariantize
+#check Gauging.equivariantize_deequivariantize
+#check Gauging.deequivariantize_equivariantize
+#check Gauging.correspondence
 
 -- Remark 8.24.4 · p. 256. The equivariantization is nondegenerate exactly when the neutral
 -- component is nondegenerate and the grading faithful.

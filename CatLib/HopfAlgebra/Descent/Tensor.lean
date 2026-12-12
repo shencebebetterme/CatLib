@@ -10,7 +10,7 @@ noncomputable section
 namespace CatLib.ScalarDescent.BasisModel
 open Module
 open scoped TensorProduct
-variable {k K : Type*} [Field k] [Field K] [Algebra k K]
+variable {k K : Type*} [CommRing k] [Field K] [Algebra k K]
     {U V W U' V' : Type*} [AddCommGroup U] [AddCommGroup V] [AddCommGroup W]
     [AddCommGroup U'] [AddCommGroup V'] [Module k U] [Module k V] [Module k W] [Module k U'] [Module k V']
     {X Y Z X' Y' : Type*} [AddCommGroup X] [AddCommGroup Y] [AddCommGroup Z]

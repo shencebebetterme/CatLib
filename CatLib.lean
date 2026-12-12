@@ -1,5 +1,9 @@
 module
 
+public import CatLib.TensorCategory.Crossed.GaugingCorrespondence
+public import CatLib.FusionCategory.Finiteness.HopfNumberField
+public import CatLib.FusionCategory.Finiteness.TensoratorDescent
+public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
 public import CatLib.FusionCategory.Center.InductionUnitCrossing
 public import CatLib.HopfAlgebra.AssociatedGraded.Bosonization
 public import CatLib.TensorCategory.Crossed.TannakianEmbedding
