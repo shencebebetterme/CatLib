@@ -6,12 +6,22 @@ The examples use the paper reader alone. The final block audits each
 selected endpoint, including results already proved elsewhere in CatLib.
 -/
 
-open CategoryTheory MonoidalCategory CatLib CatLib.FusionCenter
+open CategoryTheory CategoryTheory.Limits MonoidalCategory CatLib CatLib.FusionCenter
 open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
 
 section Factorization
 universe u
+
+-- Factorizability rules out transparent extensions of the unit even
+-- when C is not semisimple. The conclusion is an object isomorphism.
+example (k : Type u) [Field k] (C : Type (u+1))
+    [Category.{u} C] [TensorCategory k C] [BraidedCategory C]
+    {Q : Type (u+1)} [Category.{u} Q] [Abelian Q] [Linear k Q]
+    (T : DeligneTensorProduct.{u,u+1} k C C Q)
+    (h : IsFactorizable k C T) (X : C) (tr : ∀ Y, Centralizes X Y) :
+    ∃ n : ℕ, Nonempty (X ≅ ⨁ fun _ : Fin n => 𝟙_ C) :=
+  (congrFun (trivialMuger_of_factorizable k C T h) X).mp (fun Y _ => tr Y)
 
 -- The two equivalent tests of trivial Müger center use the same braiding.
 example (k : Type u) [Field k] [IsAlgClosed k] [CharZero k] (C : Type (u+1))
@@ -75,6 +85,10 @@ end ComplexModular
 #print axioms ClosedSimpleClasses.nondegenerate_centralizer_iff
 #print axioms ClosedSimpleClasses.mugerBraidedEquivalence
 #print axioms ClosedSimpleClasses.mugerBraidedEquivalenceExterior
+#print axioms DeligneTensorProduct.jointlyEpic_of_swap
+#print axioms DeligneTensorProduct.sum_of_swap
+#print axioms trivialMuger_of_fullyFaithful
+#print axioms trivialMuger_of_factorizable
 #print axioms isFactorizable_iff_muger
 #print axioms RibbonStructure.isModular_iff_isMugerNondegenerate_over
 #print axioms Vafa.twistUnit_isOfFinOrder

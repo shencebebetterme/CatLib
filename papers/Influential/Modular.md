@@ -17,6 +17,7 @@ flowchart TD
   A["Rigidity, semisimplicity and ribbon traces"] --> V["01 · Hopf characters and Verlinde"]
   A --> T["02, 05 · Twist torsion and order bound"]
   A --> M["03, 04 · Centralizers and factorization"]
+  E["Exterior Hom spaces in a Deligne product"] --> S["04 · Factorizable implies trivial Müger center"]
   V --> G["06 · Signed Galois permutations"]
   R["08 · Pivotal rotation"] --> I["09 · Central induction trace and exponent"]
   T --> I
@@ -56,7 +57,9 @@ flowchart TD
 
 ### 04 · Kenichi Shimizu, [Non-degeneracy conditions for braided finite tensor categories](https://arxiv.org/abs/1602.06534v2) (2016)
 
-**Partial, Theorem 1.1 (2) ↔ (4).** [`isFactorizable_iff_muger`](../../CatLib/FusionCategory/Center/FactorizableCriterion.lean) tests whether the canonical functor `C ⊠ Cʳᵉᵛ ⥤ Z(C)` is an equivalence by triviality of the Müger center. For a ribbon structure, the [S-matrix criterion](../../CatLib/Modular/MugerCriterion.lean) gives a third test. The Lean proof uses braided fusion categories over an algebraically closed field of characteristic zero. Shimizu's nonsemisimple extension, coend pairing and weak factorizability remain open here.
+**Partial, Theorem 1.1 (2) ↔ (4), also Theorem 4.2.** [`trivialMuger_of_factorizable`](../../CatLib/TensorCategory/Center/TransparentObjects.lean) proves (2) ⇒ (4) for a braided tensor category over any field with a Deligne product in CatLib's universes. Full faithfulness of the canonical functor `C ⊠ Cʳᵉᵛ ⥤ Z(C)` suffices. For a transparent object `X`, it gives `X ⊠ 1 ≅ 1 ⊠ X`. The [exterior Hom formula](../../CatLib/CategoryTheory/Abelian/DeligneExteriorHom.lean) then shows that the maps `1 ⟶ X` are jointly epic. Consequently `X` splits as a sum of units even when the category contains nonsplit extensions.
+
+[`isFactorizable_iff_muger`](../../CatLib/FusionCategory/Center/FactorizableCriterion.lean) gives both directions for braided fusion categories over an algebraically closed field of characteristic zero. With a ribbon structure, the [S-matrix criterion](../../CatLib/Modular/MugerCriterion.lean) gives a third test. The general converse, coend pairing and weak factorizability remain open here.
 
 <a id="p05"></a>
 

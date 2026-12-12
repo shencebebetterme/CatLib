@@ -5,6 +5,7 @@ public import CatLib.Modular.VafaCentralChargeBound
 public import CatLib.FusionCategory.Dimension.NondegenerateCategorical
 public import CatLib.FusionCategory.MugerBraidedDecomposition
 public import CatLib.FusionCategory.Center.FactorizableCriterion
+public import CatLib.TensorCategory.Center.TransparentObjects
 public import CatLib.Modular.MugerCriterion
 public import CatLib.Modular.GaloisPermutation
 public import CatLib.Modular.GaloisParity
@@ -53,7 +54,12 @@ open CatLib CatLib.FusionCenter
 
 /-! ## 04. Shimizu. Non-degeneracy conditions (1602.06534) -/
 
--- Theorem 1.1, (2) ↔ (4) in the fusion case. The canonical functor
+-- Theorem 1.1, (2) ⇒ (4) even without semisimplicity.
+#check DeligneTensorProduct.jointlyEpic_of_swap
+#check DeligneTensorProduct.sum_of_swap
+#check trivialMuger_of_fullyFaithful
+#check trivialMuger_of_factorizable
+-- Theorem 4.2, (2) ↔ (4) in the fusion case. The canonical functor
 -- `C ⊠ Cʳᵉᵛ ⥤ Z(C)` is an equivalence exactly for trivial Müger center.
 #check isFactorizable_iff_muger
 #check RibbonStructure.isModular_iff_isMugerNondegenerate_over
