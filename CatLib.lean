@@ -28,6 +28,12 @@ public import CatLib.FusionCategory.SuperWitt.BurnsideTransfer
 public import CatLib.FusionCategory.Grading.CategoricalBurnside
 public import CatLib.HopfAlgebra.WittBialgebraLift
 public import CatLib.HopfAlgebra.PassmanQuinn
+public import CatLib.TensorCategory.Tannaka.SuperDescent
+public import CatLib.RepresentationTheory.PartitionDiagram.DeligneRep
+public import CatLib.RepresentationTheory.PartitionDiagram.Symmetry
+public import CatLib.FusionCategory.GoodReduction.PointedLiftingTheorem
+public import CatLib.FusionCategory.GoodReduction.LiftUniqueness
+public import CatLib.HopfAlgebra.Lifting.DiagonalCommutator
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent

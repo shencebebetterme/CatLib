@@ -27,6 +27,12 @@ public import CatLib.FusionCategory.SuperWitt.BurnsideTransfer
 public import CatLib.FusionCategory.Grading.CategoricalBurnside
 public import CatLib.HopfAlgebra.WittBialgebraLift
 public import CatLib.HopfAlgebra.PassmanQuinn
+public import CatLib.TensorCategory.Tannaka.SuperDescent
+public import CatLib.RepresentationTheory.PartitionDiagram.DeligneRep
+public import CatLib.RepresentationTheory.PartitionDiagram.Symmetry
+public import CatLib.FusionCategory.GoodReduction.PointedLiftingTheorem
+public import CatLib.FusionCategory.GoodReduction.LiftUniqueness
+public import CatLib.HopfAlgebra.Lifting.DiagonalCommutator
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -791,27 +797,28 @@ open CategoryTheory MonoidalCategory
 #check QuasiTensorStructure.length_tensorPower_le
 #check QuasiTensorStructure.subexponentialGrowth
 
--- Theorem 9.11.4 · p. 302. Partial proof. In characteristic zero over an
--- algebraically closed field, existence holds in the fusion case. Uniqueness
--- also holds for finite abelian categories and essentially small categories
--- with finitely many tensor generators, without semisimplicity. General
--- existence follows from the proposed 9.11.5 via the proved 9.11.6.
+-- Theorem 9.11.4 · p. 302. Partial proof. Existence holds in the fusion
+-- case. Proposition 9.11.6 reduces the general existence claim to 9.11.5.
+-- Uniqueness holds for every essentially small source, with no growth
+-- restriction, by finite-stage descent of mixed characters.
 #check isSuperTannakian_of_symmetric_over
+#check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_essentiallySmall
 #check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_finite
 #check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_tensorGenerated
 
--- Theorem 9.11.5 · p. 302. Partial proof. Existence holds in the fusion
--- case. For uniqueness the mixed coend has a nonzero commutative quotient.
--- A character gives an even isomorphism, and finite tensor generation
--- provides a character by the Nullstellensatz. Open are general existence
--- via a super splitting algebra and uniqueness without finite generation.
+-- Theorem 9.11.5 · p. 302. Partial proof. The mixed coend has a nonzero
+-- commutative quotient by a nil ideal. Translations and Chevalley's
+-- theorem lift characters between finite stages. Gluing gives an even
+-- tensor isomorphism on every essentially small source, with no finite
+-- generation hypothesis. General existence beyond fusion via a super
+-- splitting algebra remains open.
 #check isSuperTannakian_of_symmetric_over
-#check Tannaka.SignedCoefficients.exists_commutative_quotient
+#check Tannaka.SignedCoefficients.commutative_reduction
 #check MatrixCoefficient.Mixed.nontrivial
-#check MatrixCoefficient.Mixed.finiteType_of_tensorGenerated
+#check MatrixCoefficient.Mixed.extend_character
+#check MatrixCoefficient.Mixed.exists_character
 #check MatrixCoefficient.Mixed.exists_evenIso
-#check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_represented
-#check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_tensorGenerated
+#check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_essentiallySmall
 
 -- Proposition 9.11.6 · p. 303. In characteristic zero a symmetric tensor category
 -- of subexponential growth is Schur-finite. For every X, all sufficiently large
@@ -863,16 +870,40 @@ open CategoryTheory MonoidalCategory
 -- Remark 9.12.3 · p. 307. End([m]) in the partition diagram category is the partition algebra
 -- P_{m,t}.
 
--- Definition 9.12.4 · p. 307. Deligne's symmetric-group category is the idempotent completion of
--- the additive partition-diagram category. Mathlib supplies the idempotent-completion construction.
+-- Definition 9.12.4 · p. 307. Each row is a finite set. Morphisms
+-- have a basis of partitions of the two rows. Gluing removes loops
+-- for the scalar t, while juxtaposition gives the symmetric tensor
+-- product on rows. Take formal finite sums and split idempotents.
+#check PartitionDiagram.Row
+#check PartitionDiagram.diagram_comp
+#check PartitionDiagram.glue_assoc
+#check PartitionDiagram.parallel_comp
+#check PartitionDiagram.cross_natural
 #check Idempotents.Karoubi
+#check PartitionDiagram.DeligneRep
+#check PartitionDiagram.rows
 
--- Theorem 9.12.5 · p. 307. Statement only. Indecomposables are labeled by partitions, with generic
--- polynomial dimensions. Away from nonnegative integers the category is semisimple; at n the
--- functor to Rep(S_n) kills the negligible objects and realizes the surviving simples.
+-- Theorem 9.12.5 · p. 307. Partial proof. At n, specialize rows
+-- to finite-dimensional permutation representations on colorings.
+-- Matrices constant on simultaneous color orbits lift to diagrams.
+-- The full additive functor extends to sums and idempotent summands.
+-- The symmetric monoidal comparison after completion, nonabelianness,
+-- partition labels, their images and polynomial dimensions, and
+-- semisimplicity away from nonnegative integers remain.
+#check PartitionDiagram.orbitEquiv
+#check PartitionDiagram.evaluate_injective
+#check PartitionDiagram.exists_evaluate
+#check PartitionDiagram.specialize
+#check PartitionDiagram.interpolate
+#check PartitionDiagram.interpolate_additive
+#check PartitionDiagram.interpolate_full
 
--- Remark 9.12.6 · p. 307. At nonnegative integer parameters the comparison to Rep(S_n) is additive
--- and symmetric monoidal but may fail to be faithful.
+-- Remark 9.12.6 · p. 307. A nonzero orbit diagram maps to zero
+-- exactly when it prescribes more distinct blocks than available
+-- colors. The comparison fails to be faithful at every n, even zero.
+#check PartitionDiagram.orbit_ne_zero
+#check PartitionDiagram.specialize_orbit_zero_iff
+#check PartitionDiagram.interpolate_not_faithful
 
 -- Remark 9.12.7 · p. 307. The partition λ is viewed at large n by adding a long first row of length
 -- n−|λ|.
@@ -1209,20 +1240,30 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §9.16. Lifting theory -/
 
--- Theorem 9.16.1 · p. 320. Statement only. A fusion category of nonzero global dimension over k
--- lifts uniquely up to equivalence over a complete Noetherian local domain with residue field k. A
--- characteristic-zero domain gives a lift to characteristic zero, in particular for the
--- Witt-vector construction. Reduction of a pointed model goes in the opposite direction. Lift
--- structure maps over the local domain and prove obstruction vanishing and uniqueness.
+-- Theorem 9.16.1 · p. 320. Partial proof. Split pointed categories
+-- of nonzero dimension lift over a Henselian local ring, with integral
+-- gauge uniqueness. For arbitrary fusion rules, nonzero categorical
+-- dimension gives vanishing H³. Two lifts of the same rigid recoupling
+-- over a complete local ring are related by an integral gauge reducing
+-- to the identity, and all corresponding field fibers are equivalent.
+-- Existence for general fusion categories requires lifting the pentagon.
 #check PointedFusionCategory.good_reduction
+#check PointedFusionCategory.exists_henselian_lift
+#check PointedForm.exists_unique_lift
+#check PointedForm.lift_equivalence
+#check PointedForm.equivalent_fibers
+#check DavydovYetter.subsingleton_H3_of_dimension_ne_zero
+#check FusionMultiplicity.Rules.Recoupling.unique_lift_of_dimension_ne_zero
+#check FusionMultiplicity.Rules.Recoupling.equivalent_lifts_of_dimension_ne_zero
 
 -- Theorem 9.16.2 · p. 321. Partial proof. For a semisimple and
 -- cosemisimple finite-dimensional Hopf algebra, the dimension is nonzero
 -- in every characteristic. The antipode squares to the identity in
 -- characteristic zero, for p > (dim H)² by Passman–Quinn, or given a
 -- geometric Witt bialgebra lift. The antipode lifts automatically.
--- The general small positive characteristic case still needs existence
--- of the lift or an independent proof of involutivity.
+-- The infinitesimal coproduct obstruction admits a correction by a
+-- derivation. Construct the successive lifts and their limit to settle
+-- the remaining small positive characteristics.
 #check IntegralPairing.antipode_four_of_semisimple_dual
 #check IntegralPairing.antipode_sq_eq_one
 #check IntegralPairing.trace_antipode_sq_eq_finrank
@@ -1231,6 +1272,8 @@ open CategoryTheory MonoidalCategory
 #check HasWittBialgebraLift
 #check AntipodeLifting.of_special_fiber
 #check IntegralPairing.antipode_sq_and_finrank_of_geometric_lifting
+#check HopfLifting.cocycle_boundary
+#check HopfLifting.correct_obstruction
 
 /-! ### §9.17. Bibliographical notes -/
 

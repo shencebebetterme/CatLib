@@ -53,7 +53,7 @@ theorem evaluateAt_translate {P Q : D} (g : P ⟶ Q ⊗ A) (Y X : C) :
   unfold translate
   monoidal
 
-variable [CharZero k]
+variable [HasSplitCentralUnit k C]
 
 /-- Translation invariance follows from centrality of the splitting. -/
 theorem integrate_translate {P Q : D} (g : P ⟶ Q ⊗ A) (Y : C) :

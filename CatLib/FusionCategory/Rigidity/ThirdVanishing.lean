@@ -21,8 +21,8 @@ open CategoryTheory MonoidalCategory
 set_option backward.isDefEq.respectTransparency false
 
 /-- Scalar multiplication commutes with integration, `∫ r • t = r • ∫ t`. -/
-theorem Averages.smul {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
-    {C D : Type*} [Category* C] [Category* D] [FusionCategory k C]
+theorem Averages.smul {k : Type*} [Field k] [IsAlgClosed k]
+    {C D : Type*} [Category* C] [Category* D] [FusionCategory k C] [HasSplitCentralUnit k C]
     [MonoidalCategory D] [Preadditive D] [MonoidalPreadditive D] [Linear k D] [MonoidalLinear k D]
     {F : C ⥤ D} [F.Monoidal] {P Q : D}
     {t : ∀ X, P ⊗ F.obj X ⟶ Q ⊗ F.obj X} {a : P ⟶ Q}
@@ -72,8 +72,8 @@ theorem closed_faces (hc : d₃ C k c = 0) (W X Y Z : C) :
 
 end Monoidal
 
-variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
-    {C : Type*} [Category* C] [FusionCategory k C] (c : AssociatorCochain C)
+variable (k : Type*) [Field k] [IsAlgClosed k]
+    {C : Type*} [Category* C] [FusionCategory k C] [HasSplitCentralUnit k C] (c : AssociatorCochain C)
 
 /-- Averaging `c(X,Y,Z) ≫ α⁻¹` over `Z` gives a natural two-cochain in `X,Y`. -/
 theorem exists_two_average :
@@ -160,8 +160,8 @@ theorem d₂_neg_averageLast (hc : d₃ C k c = 0) :
 
 end AssociatorCochain
 
-variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] {C : Type*}
-    [Category* C] [FusionCategory k C]
+variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*}
+    [Category* C] [FusionCategory k C] [HasSplitCentralUnit k C]
 
 /-- A linear choice of primitive `Z³ → C²` for all third cocycles. -/
 def threeCocyclePrimitive : ThreeCocycles C k →ₗ[k] TwoCochain (𝟭 C) :=
@@ -183,8 +183,8 @@ theorem range_d₂_eq_ker_d₃ :
     exact ⟨_,AssociatorCochain.d₂_neg_averageLast k c hc⟩
 
 /-- Ocneanu rigidity in degree three, `H³_DY(C) = 0` for any fusion category
-over an algebraically closed field of characteristic zero. -/
-theorem subsingleton_H3 (C : Type*) [Category* C] [FusionCategory k C] :
+with split central induction unit, including in positive characteristic. -/
+theorem subsingleton_H3 (C : Type*) [Category* C] [FusionCategory k C] [HasSplitCentralUnit k C] :
     Subsingleton (H3 C k) := by
   constructor
   intro x y

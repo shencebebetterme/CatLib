@@ -28,15 +28,25 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Cate
 
 local notation "A" => cochainEnd k F
 
+/-- The splitting of the adjunction unit at the tensor unit used in
+Davydov–Yetter averaging. Semisimplicity of the center suffices, as
+does characteristic zero without extra hypotheses. -/
+class HasSplitCentralUnit (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C]
+    [MultifusionCategory k C] : Prop where
+  split : IsSplitMono ((FusionCategory.centralInductionAdjunction k C).unit.app (𝟙_ (Center C)))
+
+instance (priority := 100) [CharZero k] : HasSplitCentralUnit k C :=
+  ⟨FusionCategory.centralInductionUnit_split k (𝟙_ (Center C))⟩
+
 /-- The central retraction used for averaging. -/
-def integral [CharZero k] : coinducedUnit k F ⟶ 𝟙_ (RelativeCenter F) := by
-  let := FusionCategory.centralInductionUnit_split k (𝟙_ (Center C))
+def integral [HasSplitCentralUnit k C] : coinducedUnit k F ⟶ 𝟙_ (RelativeCenter F) := by
+  let := HasSplitCentralUnit.split (k := k) (C := C)
   let := coaugmentation_split k F
   exact retraction (coaugmentation k F)
 
-theorem coaugmentation_integral [CharZero k] :
+theorem coaugmentation_integral [HasSplitCentralUnit k C] :
     (coaugmentation k F).f ≫ (integral k F).f = 𝟙 (𝟙_ D) := by
-  let := FusionCategory.centralInductionUnit_split k (𝟙_ (Center C))
+  let := HasSplitCentralUnit.split (k := k) (C := C)
   let := coaugmentation_split k F
   exact congrArg (fun f => f.f) (IsSplitMono.id (coaugmentation k F))
 
@@ -48,7 +58,7 @@ theorem coaugmentation_integral [CharZero k] :
     F.obj X ◁ 𝟙 (𝟙_ D) ≫ (ρ_ (F.obj X)).hom = _
   simp
 
-variable [CharZero k]
+variable [HasSplitCentralUnit k C]
 
 /-- The central retraction evaluates an end coefficient in the last tensor position. -/
 def integrate {P Q : D} (f : P ⟶ Q ⊗ A) : P ⟶ Q :=
