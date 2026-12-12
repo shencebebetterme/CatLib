@@ -7,8 +7,7 @@ public import CatLib.TwoCategory.Local.Gray.Thin
 public import CatLib.TwoCategory.Local.Gray.UnitAction
 public import CatLib.TwoCategory.Local.TwoVect.Examples
 public import CatLib.TwoCategory.Local.TwoVect.Lineator
-public import CatLib.TwoCategory.Local.TwoVect.InternalSplitting
-public import CatLib.TwoCategory.Local.Connected
+public import CatLib.TwoCategory.Local.Lagrangian
 public import CatLib.TwoCategory.Local.Examples
 public import CatLib.TwoCategory.Local.Ordered.Interfaces
 public import CatLib.TwoCategory.Local.Ordered.Terminal

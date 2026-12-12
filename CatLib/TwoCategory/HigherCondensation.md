@@ -17,7 +17,7 @@ open CategoryTheory CatLib CatLib.TwoCategory
 #check TwoVect.BraidedModCat.regularLoops
 #check TwoVect.BraidedModCat.connected_iff
 #check TwoVect.BraidedModCat.modular_iff_loopsVec
-#check TwoVect.LocalModule.nondegenerate_of_biequivalence
+#check TwoVect.LocalModule.biequivalence_iff
 #check Gray.Ordered.Alg.interfaceCosets
 ```
 
@@ -52,6 +52,8 @@ flowchart TD
   V --> M["Regular loops and the Müger center"]
   V --> C["Connectedness and reconstruction"]
   M --> W["S-matrix and Lagrangian obstruction"]
+  W --> J["Recognition of the underlying 2Vect bicategory"]
+  C --> J
   R --> Q["Ordered products, interfaces and iteration"]
 ```
 
@@ -89,6 +91,23 @@ See [rank](Local/Rank.lean), [the equivalence with Vec](Local/Vacuum.lean), [mod
 
 The [internal boundary obstruction](Local/Boundary.lean) follows even from an unpointed biequivalence with 2Vect. The [connectedness criterion](Local/Connected.lean) tests a further requirement on all simple braided modules. Each must contain a nonzero transparent object. Under connectedness the regular module generates, and ordinary condensation completeness suffices to reconstruct the underlying bicategory as modules over its regular loops.
 
+## When is the underlying bicategory 2Vect?
+
+For a braided fusion category `A` in the Deligne universes, [the recognition theorem](Local/Lagrangian.lean) proves the following equivalence of propositions.
+
+> The underlying local-module bicategory is biequivalent to 2Vect if and only if it is connected and `A` is Müger nondegenerate.
+
+Here connectedness means any two simple **module objects** are joined by a nonzero local 1-cell. It is a separate hypothesis from simplicity of the algebra unit. In the braided-module presentation the test is particularly concrete. Every simple module category must have some nonzero `m` with `σ(X,m) = 𝟙` for every `X`. For ribbon input the [client proof](../../Tests/InfluentialHigherCondensation.lean) uses modularity to reduce the criterion to just this existence test.
+
+The reverse implication constructs the comparison, with no prior assumption about global splitting completeness.
+
+1. A nonzero arrow from the simple regular module to a simple target has a right adjoint with split counit. This gives a condensation. Object sums and simple decompositions then prove generation.
+2. [Local reconstruction](LocalEquivalence.lean) identifies hom categories with module functors between the representables. The loop category consists of finite sums of the unit. [Automatic module linearity](Local/Forget.lean) constructs the lineator on each linear functor and proves all natural transformations commute with it.
+3. [Shrinking hom spaces](Local/Resize.lean) puts the representable in the standard universe of 2Vect. [Additivity of rank](Local/RankComparison.lean) shows that a sum of `n` copies of the regular object maps to rank `n`. The [resulting pseudofunctor](Local/Recognition.lean) is therefore essentially surjective. Its value at the regular object is equivalent to Vec.
+4. [A separate argument using adjoints](Local/TrivialComponent.lean) shows that all simple objects are equivalent in this situation. Thus ordinary splitting completeness suffices for finite semisimplicity here, with no further count of braiding orbits.
+
+This proves a criterion for the underlying bicategories. The full Lagrangian result needs both the derivation of connectedness from nondegeneracy and compatibility of the comparison with the tensor product and braiding.
+
 ## Scope of tensor products and boundaries
 
 [Ordered models](Local/Ordered/README.md) realize relative tensor products, induced crossings, duality tests, condensation in centers, iteration and Morita transport. In the group model the interfaces are described by subsets of double cosets. The terminal boundary there has a one-object ordered target. It does not establish the braided equivalence with 2Vect in the Lagrangian definition.
@@ -102,7 +121,8 @@ lake build CatLib papers
 foreach ($name in 'GrayLocal','GrayLocalBicategory','GrayLocalAdjoints','GrayBimodule',
     'ModCatSums','ModCatDecomposition','TwoVectLocal','TwoVectLocalClasses',
     'TwoVectLocalSums','TwoVectInternalSums','TwoVectInternalSplitting',
-    'OrderedLocal','InfluentialHigherCondensation') {
+    'LocalRankComparison','LocalForget','TrivialComponent','OrderedLocal',
+    'InfluentialHigherCondensation') {
     lake env lean -DautoImplicit=false "Tests/$name.lean"
     if ($LASTEXITCODE) { throw "$name failed" }
 }

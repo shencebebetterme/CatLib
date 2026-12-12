@@ -37,7 +37,20 @@ example (K : Type u) [Field K] [IsAlgClosed K] [CharZero K] :
     ¬ Nonempty (Biequivalence (BraidedModCat.{u,u+1} K (SVec K)) (TwoVect.{u,u+1} K)) :=
   super_no_biequivalence K
 
+/-- In the modular case the remaining object test is precisely the
+existence of a transparent nonzero object in every simple module. -/
+theorem modular_twoVect_iff {L : Type u} [Field L] [IsAlgClosed L] [CharZero L]
+    {D : Type (u+1)} [Category.{u} D] [BraidedFusionCategory L D]
+    (r : RibbonStructure D) (h : r.IsModular L) :
+    Nonempty (Biequivalence (BraidedModCat.{u,u+1} L D) (TwoVect.{u,u+1} L)) ↔
+      ∀ M : BraidedModCat.{u,u+1} L D, SimpleObject M →
+        ∃ m : M.base, M.transparent m ∧ ¬ Limits.IsZero m := by
+  rw [BraidedModCat.biequivalence_iff]
+  exact and_iff_right (r.isMugerNondegenerate_of_isModular L h)
+
 end HigherCondensationTests
+
+#print axioms HigherCondensationTests.modular_twoVect_iff
 
 #print axioms HigherCondensationTests.singular_obstruction
 #print axioms HigherCondensationTests.modular_loops
@@ -132,6 +145,22 @@ end HigherCondensationTests
 #print axioms TwoVect.LocalModule.regularLoops
 #print axioms TwoVect.LocalModule.rankOne_iff
 #print axioms TwoVect.LocalModule.nondegenerate_of_biequivalence
+#print axioms Linked.equivalent_of_rank_one
+#print axioms Connected.finiteSimpleObjects_of_rank_one
+#print axioms connected_of_biequivalence_twoVect
+#print axioms ModCat.forget_full
+#print axioms ModCat.forget_isEquivalence
+#print axioms TwoVect.Resize.pseudofunctor
+#print axioms TwoVect.simpleClassPiEquiv
+#print axioms TwoVect.card_simpleClass_fin
+#print axioms Comparison.local_toTwoVect
+#print axioms Comparison.twoVectOfGenerator
+#print axioms Comparison.twoVectOfConnected
+#print axioms TwoVect.BraidedModCat.biequivalence_iff
+#print axioms TwoVect.LocalModule.trivialization
+#print axioms TwoVect.LocalModule.biequivalence_iff
+#print axioms TwoVect.LocalModule.regularToVec
+#print axioms TwoVect.LocalModule.finiteSemisimple_of_connected
 #print axioms TwoVect.BraidedModCat.modular_iff_loopsVec
 #print axioms TwoVect.BraidedModCat.fibonacciLoops
 #print axioms TwoVect.BraidedModCat.super_no_biequivalence

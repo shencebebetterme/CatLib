@@ -2,7 +2,7 @@
 
 [Lean proof inventory](Proofs.md) · [All twelve readers](../Influential.lean) · [How to check the proofs](#checking-the-proofs) · [Research areas in CatLib](../../README.md#browse-definitions-and-theorems)
 
-**New entries 99–100** cover [higher anyon condensation](HigherCondensation.md). Begin with the [two descriptions of a local module](HigherCondensation.md#p99) and the [obstruction to a Lagrangian algebra](HigherCondensation.md#p100). The numbering of the first 98 papers is unchanged.
+**New entries 99–100** cover [higher anyon condensation](HigherCondensation.md). Begin with the [two descriptions of a local module](HigherCondensation.md#p99) and the [2Vect criterion for local modules](HigherCondensation.md#p100). The numbering of the first 98 papers is unchanged.
 
 The selection follows five problems in CatLib. Which fusion rules can be realized? How much of a modular category can be recovered from its invariants? How do centers, extensions and condensation change a category? Which algebraic structures can we recover from a tensor category and its fiber functor? What can a generator or the tensor unit tell us about a fusion 2-category? I prioritized results that support several later arguments, supply a general construction or give an obstruction usable in classification. The numbers give a thematic reading order. Influence is a judgment about these research problems, without a citation-count ranking.
 
@@ -231,7 +231,7 @@ flowchart LR
 | No. | Paper | Selected result in Lean |
 | --- | --- | --- |
 | [99](HigherCondensation.md#p99) | Alexei Davydov and Dmitri Nikshych, [Braided Picard groups and graded extensions of braided tensor categories](https://arxiv.org/abs/2006.08022) | Construct braided module categories and identify regular local endomorphisms with the Müger center. |
-| [100](HigherCondensation.md#p100) | Thibault D. Décoppet and Hao Xu, [Local Modules in Braided Monoidal 2-Categories](https://arxiv.org/abs/2307.02843) | Construct the Gray local 2-category, lift adjunctions, compare internal local modules in 2Vect, and test the Lagrangian condition on loops. |
+| [100](HigherCondensation.md#p100) | Thibault D. Décoppet and Hao Xu, [Local Modules in Braided Monoidal 2-Categories](https://arxiv.org/abs/2307.02843) | Construct the Gray local 2-category and prove that, for braided fusion input, connectedness and Müger nondegeneracy characterize an underlying biequivalence with 2Vect. |
 
 ## Checking the proofs
 
@@ -246,6 +246,6 @@ foreach ($name in 'InfluentialModular','InfluentialMorita','InfluentialFusion','
 }
 ```
 
-The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The twelve reader tests contain 52, 54, 53, 73, 24, 34, 23, 49, 64, 50, 95 and 120 axiom checks respectively, and the trace quotient test has eight. All 699 checks used at most the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`.
+The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The twelve reader tests contain 52, 54, 53, 73, 24, 34, 23, 49, 64, 50, 95 and 137 axiom checks respectively, and the trace quotient test has eight. All 716 checks used at most the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 The guides follow the [contribution guide](../../CONTRIBUTION.md) and [implementation principles](../../principles.md). When an existing result suffices, the reader points to it directly. For new proofs, import the linked subject module under `CatLib` to use it without loading an entire reader. Examples include [factorization and transparent objects](../../CatLib/TensorCategory/Center/TransparentObjects.lean), [descent of half-braidings](../../CatLib/FusionCategory/Center/LocalDescent.lean), [specialization away from finitely many primes](../../CatLib/FusionCategory/GoodReduction/Existence.lean) and [semisimplification](../../CatLib/TensorCategory/Pivotal/Semisimplification.lean).

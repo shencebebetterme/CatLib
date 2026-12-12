@@ -13,6 +13,7 @@ flowchart TD
   D --> B["Biequivalence of underlying bicategories"]
   N --> O["Obstruction to a Lagrangian algebra in 2Vect"]
   B --> O
+  O --> V["Underlying biequivalence with connectedness"]
   G["100 · Two Gray holonomy pastings"] --> F["Local 2-category and adjunctions"]
   F --> S["Local finite semisimplicity"]
   G --> P["Ordered tensor products, boundaries and interfaces"]
@@ -37,7 +38,7 @@ flowchart TD
 | What does locality require? | [The Gray construction](../../CatLib/TwoCategory/Local/Gray/README.md) implements the holonomy diagrams and both pastings of equation (24), constructs the strict 2-category, and lifts adjunctions and equivalences of module maps. |
 | How is this related to paper 99? | [Deligne restriction](../../CatLib/TwoCategory/Local/TwoVect/Comparison.lean) gives the underlying biequivalence in Proposition 3.1.3. [The lineator comparison](../../CatLib/TwoCategory/Local/TwoVect/Lineator.lean) checks the global locality square. |
 | What can be proved about finiteness? | [Simple decompositions](../../CatLib/TwoCategory/Local/Decomposition.lean) and [lifting of nonunital splittings](../../CatLib/TwoCategory/Local/Splitting.lean) give a criterion using ordinary splitting data and finiteness of braiding orbits. The general Gray argument assumes finite semisimple module hom categories and additive forgetful functors. |
-| Can a candidate be Lagrangian? | [Definition 3.3.1 and Example 3.3.2](https://arxiv.org/pdf/2307.02843#page=33) motivate the [internal obstruction](../../CatLib/TwoCategory/Local/Boundary.lean). Even an underlying biequivalence with 2Vect forces nondegeneracy. The [Fibonacci and super examples](../../CatLib/TwoCategory/Local/Examples.lean) test the criterion. |
+| Can a candidate be Lagrangian? | [Definition 3.3.1 and Example 3.3.2](https://arxiv.org/pdf/2307.02843#page=33) motivate the [internal obstruction](../../CatLib/TwoCategory/Local/Boundary.lean). Even an underlying biequivalence with 2Vect forces nondegeneracy. With connectedness of the local bicategory, nondegeneracy suffices for the [underlying biequivalence](../../CatLib/TwoCategory/Local/Lagrangian.lean). The [Fibonacci and super examples](../../CatLib/TwoCategory/Local/Examples.lean) test the criterion. |
 | Where do tensor products and interfaces work? | [Ordered models](../../CatLib/TwoCategory/Local/Ordered/README.md) prove relative universality, induced braiding, iteration, Morita comparisons and a double-coset description of interfaces. They have different finiteness and duality properties from the linear setting. |
 
-**Scope.** Theorem 2.3.4 and Corollary 2.3.5 remain open in their full generality. In particular, adjoints of local 1-cells and duals of local objects under a relative tensor product are different requirements. The converse to the Lagrangian obstruction requires the global braided monoidal equivalence with 2Vect. No claim of a classification of physical gapped boundaries follows from the ordered examples.
+**Scope.** Theorem 2.3.4 and Corollary 2.3.5 remain open in their full generality. In particular, adjoints of local 1-cells and duals of local objects under a relative tensor product are different requirements. The Lagrangian converse still requires deriving connectedness from nondegeneracy and exhibiting a braided monoidal equivalence with 2Vect. No claim of a classification of physical gapped boundaries follows from the ordered examples.
