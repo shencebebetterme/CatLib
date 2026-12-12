@@ -1,6 +1,10 @@
 module
 
 public import CatLib.TensorCategory.Crossed.GaugingCorrespondence
+public import CatLib.FusionCategory.Finiteness.NumberFieldTensorFunctor
+public import CatLib.FusionCategory.Grading.WeakSubquotients
+public import CatLib.FusionCategory.Symmetric.DimensionSignsOver
+public import CatLib.TensorCategory.Tannaka.DeligneClassification
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent

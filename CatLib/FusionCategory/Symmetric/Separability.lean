@@ -1,6 +1,6 @@
 module
 
-public import CatLib.FusionCategory.Symmetric.Positive
+public import CatLib.FusionCategory.Symmetric.PositiveOver
 public import CatLib.FusionCategory.FrobeniusSeparability
 public import CatLib.FusionCategory.Witt.Anisotropic
 public import CatLib.CategoryTheory.Monoidal.Duality.DualUniqueness
@@ -98,9 +98,10 @@ theorem IsConnectedEtaleAlgebraObject.not_anisotropic {k : Type*} [Field k]
   let := isIso_of_hom_simple nz
   exact hi (i.of_rep.symm.trans ((SimpleClass.of_eq_iff.mpr ⟨asIso (f ≫ u.hom)⟩).trans j.of_rep))
 
-namespace IsPositiveSymmetric
-variable {C : Type*} [Category* C] [FusionCategory ℂ C] [SymmetricCategory C]
-    (pos : IsPositiveSymmetric C)
+namespace IsPositiveSymmetricOver
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+    {C : Type*} [Category* C] [FusionCategory k C] [SymmetricCategory C]
+    (pos : IsPositiveSymmetricOver k C)
 
 include pos
 
@@ -110,28 +111,51 @@ theorem drinfeldTrace_ne_zero (X : C) (hx : ¬ IsZero X) :
     (leftQuantumTrace (drinfeldIso X).hom).asHom ≠ 0 := by
   intro z
   apply pos.dim_ne_zero X hx
-  change (TensorCategory.unitEndEquiv C ℂ).symm
+  change (TensorCategory.unitEndEquiv C k).symm
     (leftQuantumTrace (𝟙 X ≫ (drinfeldIso X).hom)) = 0
   rw [Category.id_comp, show leftQuantumTrace (drinfeldIso X).hom = 0 from End.ext z, map_zero]
 
 /-- A connected commutative algebra with perfect pairing `t(ab)` is separable. -/
 theorem separable_of_pairing (A : C) [MonObj A] [IsCommMonObj A]
-    (connected : Module.finrank ℂ (𝟙_ C ⟶ A) = 1) (t : A ⟶ 𝟙_ C)
+    (connected : Module.finrank k (𝟙_ C ⟶ A) = 1) (t : A ⟶ 𝟙_ C)
     [IsIso (FrobeniusPairing.toDual t)] : IsSeparableAlgebraObject A := by
-  apply FrobeniusPairing.separable_of_connected_pairing ℂ A connected t
+  apply FrobeniusPairing.separable_of_connected_pairing k A connected t
   apply pos.drinfeldTrace_ne_zero
   intro z
   let : Subsingleton (𝟙_ C ⟶ A) := ⟨fun f g => z.eq_of_tgt f g⟩
-  exact Nat.zero_ne_one ((Module.finrank_zero_of_subsingleton (R := ℂ)).symm.trans connected)
+  exact Nat.zero_ne_one ((Module.finrank_zero_of_subsingleton (R := k)).symm.trans connected)
 
 /-- A nonunit simple in a connected commutative algebra with a perfect
 form gives a proper connected étale condensation. -/
 theorem not_anisotropic_of_pairing (A : C) [MonObj A] [IsCommMonObj A]
+    (connected : Module.finrank k (𝟙_ C ⟶ A) = 1) (t : A ⟶ 𝟙_ C)
+    [IsIso (FrobeniusPairing.toDual t)] (i : SimpleClass C) (hi : i ≠ fusionUnitClass k)
+    (f : i.rep ⟶ A) (hf : f ≠ 0) : ¬ IsCompletelyAnisotropic k C :=
+  IsConnectedEtaleAlgebraObject.not_anisotropic
+    ⟨⟨inferInstance, pos.separable_of_pairing A connected t⟩, connected⟩ i hi f hf
+
+end IsPositiveSymmetricOver
+
+namespace IsPositiveSymmetric
+variable {C : Type*} [Category* C] [FusionCategory ℂ C] [SymmetricCategory C]
+    (pos : IsPositiveSymmetric C)
+
+include pos
+
+theorem drinfeldTrace_ne_zero (X : C) (hx : ¬ IsZero X) :
+    (leftQuantumTrace (drinfeldIso X).hom).asHom ≠ 0 :=
+  pos.toOver.drinfeldTrace_ne_zero X hx
+
+theorem separable_of_pairing (A : C) [MonObj A] [IsCommMonObj A]
+    (connected : Module.finrank ℂ (𝟙_ C ⟶ A) = 1) (t : A ⟶ 𝟙_ C)
+    [IsIso (FrobeniusPairing.toDual t)] : IsSeparableAlgebraObject A :=
+  pos.toOver.separable_of_pairing A connected t
+
+theorem not_anisotropic_of_pairing (A : C) [MonObj A] [IsCommMonObj A]
     (connected : Module.finrank ℂ (𝟙_ C ⟶ A) = 1) (t : A ⟶ 𝟙_ C)
     [IsIso (FrobeniusPairing.toDual t)] (i : SimpleClass C) (hi : i ≠ fusionUnitClass ℂ)
     (f : i.rep ⟶ A) (hf : f ≠ 0) : ¬ IsCompletelyAnisotropic ℂ C :=
-  IsConnectedEtaleAlgebraObject.not_anisotropic
-    ⟨⟨inferInstance, pos.separable_of_pairing A connected t⟩, connected⟩ i hi f hf
+  pos.toOver.not_anisotropic_of_pairing A connected t i hi f hf
 
 end IsPositiveSymmetric
 end CatLib

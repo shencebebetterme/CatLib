@@ -77,11 +77,13 @@ theorem pre_alternating_swap (a : OperatorFamily W V) {x y : OperatorFamily W X}
     Iso.inv_hom_id, Category.comp_id, ← pre_comp, ← pre_product_right, ← S.comm hy hx,
     ← product_assoc]
 
+variable {K : Type*} [AddCommGroup K] [Module k K]
+
 /-- A functional that kills all admissible last factors also kills every
 signed insertion of a word of admissible factors. -/
 theorem insert_zero (P : OperatorFamily W X → Prop) (n : ℕ) (x : Fin (n+1) → OperatorFamily W X)
     (hx : ∀ i, x i ∈ S.space _) (hp : ∀ i, P (x i))
-    (L : OperatorFamily W (pwr (n+1)) →ₗ[k] k)
+    (L : OperatorFamily W (pwr (n+1)) →ₗ[k] K)
     (hL : ∀ a z, a ∈ S.space (pwr n) → z ∈ S.space X → P z → L (a.product z) = 0) :
     L ((tensorWord (n+1) x).pre ((A).insert (I) n)) = 0 := by
   induction n with
@@ -103,7 +105,7 @@ entries in that column are zero. -/
 theorem alternating_last (P : OperatorFamily W X → Prop) (n : ℕ)
     (x : Fin (n+1) → OperatorFamily W X) (hx : ∀ i, x i ∈ S.space _)
     (hp : ∀ i : Fin n, P (x i.succ))
-    (L : OperatorFamily W (pwr (n+1)) →ₗ[k] k)
+    (L : OperatorFamily W (pwr (n+1)) →ₗ[k] K)
     (hL : ∀ a z, a ∈ S.space (pwr n) → z ∈ S.space X → P z → L (a.product z) = 0) :
     L ((tensorWord (n+1) x).pre ((A).sum (I) (n+1))) =
       L (((tensorWord n (fun i => x i.succ)).pre ((A).sum (I) n)).product (x 0)) := by

@@ -1,6 +1,6 @@
 module
 
-public import CatLib.FusionCategory.Symmetric.Positive
+public import CatLib.FusionCategory.Symmetric.PositiveOver
 public import CatLib.FusionCategory.LocalModuleTrace
 public import CatLib.FusionCategory.Dimension.LocalModules
 public import CatLib.FusionCategory.Witt.Anisotropic
@@ -111,6 +111,39 @@ theorem FusionCenter.ribbonTrace_id_eq_symmetricDimension (k : Type*) [Field k]
 
 /-- Positivity of the symmetry descends along connected étale condensation.
 Both dimensions of `UM` are those of `M` multiplied by the dimension of `A`. -/
+theorem IsPositiveSymmetricOver.localModules {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+    {C : Type*} [Category* C] [FusionCategory k C]
+    [SymmetricCategory C] (pos : IsPositiveSymmetricOver k C) (A : C) [MonObj A]
+    (h : IsConnectedEtaleAlgebraObject k A) :
+    letI := h.1.1
+    letI := LocalModules.braidedFusion k A h
+    letI := (LocalModules.braidedFusion k A h).rigid
+    IsPositiveSymmetricOver k (LocalModules A) := by
+  let := h.1.1
+  let := LocalModules.braidedFusion k A h
+  let := (LocalModules.braidedFusion k A h).rigid
+  have nz : ribbonTrace k (symmetricRibbon C) A (𝟙 A) ≠ 0 := by
+    rw [ribbonTrace_id_eq_symmetricDimension]
+    exact pos.dim_ne_zero A h.not_isZero
+  intro i
+  let M := i.rep
+  have tr := LocalModules.ribbonTrace_forget k A h (symmetricRibbon C) rfl nz M (𝟙 M)
+  rw [(LocalModules.forget A).map_id] at tr
+  change ribbonTrace k (symmetricRibbon C) M.obj.A (𝟙 _) =
+    _ * ribbonTrace k (symmetricRibbon (LocalModules A)) M (𝟙 M) at tr
+  rw [ribbonTrace_id_eq_symmetricDimension, ribbonTrace_id_eq_symmetricDimension,
+    ribbonTrace_id_eq_symmetricDimension] at tr
+  obtain ⟨a,ha,ea,_⟩ := pos.exists_dim_pos A h.not_isZero
+  obtain ⟨d,ed,_⟩ := pos.dimensions M.obj.A
+  obtain ⟨z,ez⟩ := symmetricDimension_int k M
+  rw [ed,ea,ez] at tr
+  have eq : (d : ℤ) = (a : ℤ) * z := by exact_mod_cast tr
+  have nonneg : 0 ≤ z := by
+    by_contra! hn
+    have := mul_neg_of_pos_of_neg (show (0 : ℤ) < a by omega) hn
+    omega
+  exact ⟨z.toNat, ez.trans (by rw [← Int.cast_natCast, Int.toNat_of_nonneg nonneg])⟩
+
 theorem IsPositiveSymmetric.localModules {C : Type*} [Category* C] [FusionCategory ℂ C]
     [SymmetricCategory C] (pos : IsPositiveSymmetric C) (A : C) [MonObj A]
     (h : IsConnectedEtaleAlgebraObject ℂ A) :
@@ -121,18 +154,6 @@ theorem IsPositiveSymmetric.localModules {C : Type*} [Category* C] [FusionCatego
   let := h.1.1
   let := LocalModules.braidedFusion ℂ A h
   let := (LocalModules.braidedFusion ℂ A h).rigid
-  have nz : ribbonTrace ℂ (symmetricRibbon C) A (𝟙 A) ≠ 0 := by
-    rw [ribbonTrace_id_eq_symmetricDimension]
-    exact pos.dim_ne_zero A h.not_isZero
-  intro i
-  let M := i.rep
-  have tr := LocalModules.ribbonTrace_forget ℂ A h (symmetricRibbon C) rfl nz M (𝟙 M)
-  rw [(LocalModules.forget A).map_id] at tr
-  change ribbonTrace ℂ (symmetricRibbon C) M.obj.A (𝟙 _) =
-    _ * ribbonTrace ℂ (symmetricRibbon (LocalModules A)) M (𝟙 M) at tr
-  rw [ribbonTrace_id_eq_symmetricDimension, ribbonTrace_id_eq_symmetricDimension,
-    ribbonTrace_id_eq_symmetricDimension, pos.dim_eq M.obj.A, LocalModules.fpDim_carrier ℂ A h,
-    Complex.ofReal_mul, ← pos.dim_eq A] at tr
-  exact mul_left_cancel₀ (pos.dim_ne_zero A h.not_isZero) tr.symm
+  exact (pos.toOver.localModules A h).toComplex
 
 end CatLib

@@ -65,6 +65,26 @@ variable {C : Type u} [Category.{v} C]
 
 /-- The forgetful functor of `Rep(G,u)`, pulled back along a braided equivalence,
 is a super fiber functor with parity `u`. -/
+theorem Tannaka.superFiberFunctor_of_rep {k : Type w} [Field k] [NeZero (2 : k)]
+    [Abelian C] [Linear k C] [MonoidalCategory C] [RightRigidCategory C] [SymmetricCategory C]
+    (ss : ∀ X : C, IsFiniteSemisimple X) {G : Type w} [Group G]
+    (u : G) (hu : ∀ g, g * u = u * g) (sq : u * u = 1)
+    (E : letI : BraidedCategory (FDRep k G) := (representationSymmetry k u hu sq).toBraidedCategory
+         LinearBraidedEquivalence k C (FDRep k G)) :
+    letI : BraidedCategory (FDRep k G) := (representationSymmetry k u hu sq).toBraidedCategory
+    IsSuperFiberFunctor (underlying E.equiv.functor) (actionAut E.equiv.functor u) := by
+  let : BraidedCategory (FDRep k G) := (representationSymmetry k u hu sq).toBraidedCategory
+  let F := underlying E.equiv.functor
+  let (X : C) : Projective X := projective_of_semisimple ss X
+  have ex := exact_of_all_projective F
+  refine ⟨⟨inferInstance, inferInstance, ex.1, ex.2, fun X =>
+    inferInstanceAs (FiniteDimensional k (E.equiv.functor.obj X))⟩,
+    actionAut_square E.equiv.functor u sq, ?_⟩
+  intro X Y
+  exact congrArg (fun f => f.hom.hom)
+    (Functor.LaxBraided.braided (F := E.equiv.functor) X Y)
+
+/-- A braided equivalence to `Rep(G,u)` exhibits the source as super-Tannakian. -/
 theorem isSuperTannakian_of_rep {k : Type w} [Field k] [NeZero (2 : k)]
     [Abelian C] [Linear k C] [MonoidalCategory C] [RightRigidCategory C] [SymmetricCategory C]
     (ss : ∀ X : C, IsFiniteSemisimple X) {G : Type w} [Group G]
@@ -72,16 +92,8 @@ theorem isSuperTannakian_of_rep {k : Type w} [Field k] [NeZero (2 : k)]
     (E : letI : BraidedCategory (FDRep k G) := (representationSymmetry k u hu sq).toBraidedCategory
          LinearBraidedEquivalence k C (FDRep k G)) : IsSuperTannakian k C := by
   let : BraidedCategory (FDRep k G) := (representationSymmetry k u hu sq).toBraidedCategory
-  let F := underlying E.equiv.functor
-  let (X : C) : Projective X := projective_of_semisimple ss X
-  have ex := exact_of_all_projective F
-  refine ⟨F, inferInstance, actionAut E.equiv.functor u,
-    ⟨⟨inferInstance, inferInstance, ex.1, ex.2, fun X =>
-      inferInstanceAs (FiniteDimensional k (E.equiv.functor.obj X))⟩,
-      actionAut_square E.equiv.functor u sq, ?_⟩⟩
-  intro X Y
-  exact congrArg (fun f => f.hom.hom)
-    (Functor.LaxBraided.braided (F := E.equiv.functor) X Y)
+  exact ⟨underlying E.equiv.functor, inferInstance, actionAut E.equiv.functor u,
+    superFiberFunctor_of_rep ss u hu sq E⟩
 
 /-- Super-Tannakian recognition over `ℂ` with the actual Koszul symmetry on `FDRep ℂ G`. -/
 theorem isSuperTannakian_iff_exists_fdRep (C : Type u) [Category.{v} C]

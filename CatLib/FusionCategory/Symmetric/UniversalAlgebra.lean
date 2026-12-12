@@ -100,14 +100,16 @@ theorem perfect_pairing (t : A ⟶ 𝟙_ C) (ht : h.one ≫ t = 𝟙 _) :
 end OperatorSystem.Character.IsUniversal
 
 namespace OperatorSystem.Character.IsUniversal
-variable {C : Type*} [Category* C] [FusionCategory ℂ C] [SymmetricCategory C]
-    {W : ℕ → C} {S : OperatorSystem ℂ W} {χ : S.Character} {A : C}
-    {u : OperatorFamily W A} (h : χ.IsUniversal u) (pos : IsPositiveSymmetric C)
+section
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+    {C : Type*} [Category* C] [FusionCategory k C] [SymmetricCategory C]
+    {W : ℕ → C} {S : OperatorSystem k W} {χ : S.Character} {A : C}
+    {u : OperatorFamily W A} (h : χ.IsUniversal u) (pos : IsPositiveSymmetricOver k C)
 
 /-- In a positive symmetric category the representing algebra is connected étale. -/
-theorem connected_etale (pos : IsPositiveSymmetric C) :
+theorem connected_etale_over (pos : IsPositiveSymmetricOver k C) :
     letI := h.algebra
-    IsConnectedEtaleAlgebraObject ℂ A := by
+    IsConnectedEtaleAlgebraObject k A := by
   let := h.algebra
   let := h.commutative
   obtain ⟨t,ht⟩ := h.exists_form
@@ -117,15 +119,32 @@ theorem connected_etale (pos : IsPositiveSymmetric C) :
 include h pos in
 /-- A nonzero character class on a nonunit simple yields a proper connected
 étale algebra in the ambient symmetric category. -/
-theorem not_anisotropic (i : SimpleClass C) (hi : i ≠ fusionUnitClass ℂ)
+theorem not_anisotropic_over (i : SimpleClass C) (hi : i ≠ fusionUnitClass k)
     (a : OperatorFamily W i.rep) (ha : a ∈ S.space i.rep) (hne : ¬ χ.Equivalent a 0) :
-    ¬ IsCompletelyAnisotropic ℂ C := by
+    ¬ IsCompletelyAnisotropic k C := by
   let := h.algebra
-  apply (h.connected_etale pos).not_anisotropic i hi (h.classify a ha)
+  apply (h.connected_etale_over pos).not_anisotropic i hi (h.classify a ha)
   intro z
   have eq := h.classify_spec a ha
   rw [z, pre_zero] at eq
   exact hne eq
+
+end
+
+variable {C : Type*} [Category* C] [FusionCategory ℂ C] [SymmetricCategory C]
+    {W : ℕ → C} {S : OperatorSystem ℂ W} {χ : S.Character} {A : C}
+    {u : OperatorFamily W A} (h : χ.IsUniversal u) (pos : IsPositiveSymmetric C)
+
+theorem connected_etale (pos : IsPositiveSymmetric C) :
+    letI := h.algebra
+    IsConnectedEtaleAlgebraObject ℂ A :=
+  h.connected_etale_over pos.toOver
+
+include h pos in
+theorem not_anisotropic (i : SimpleClass C) (hi : i ≠ fusionUnitClass ℂ)
+    (a : OperatorFamily W i.rep) (ha : a ∈ S.space i.rep) (hne : ¬ χ.Equivalent a 0) :
+    ¬ IsCompletelyAnisotropic ℂ C :=
+  h.not_anisotropic_over pos.toOver i hi a ha hne
 
 end OperatorSystem.Character.IsUniversal
 end CatLib

@@ -50,7 +50,8 @@ instance map_monoidal : (p.map F).IsMonoidal where
 end Parity
 
 section Change
-variable {C : Type*} [Category* C] (k : Type*) [Field k] [NeZero (2 : k)]
+universe w
+variable {C : Type*} [Category* C] (k : Type w) [Field k] [NeZero (2 : k)]
   [FusionCategory k C] [SymmetricCategory C] (p : Parity C)
 
 /-- The dimension for the Koszul-modified symmetry is the original trace of parity. -/
@@ -75,8 +76,10 @@ theorem Parity.dimension_koszul (X : C) :
 
 /-- A symmetric fiber functor for the modified symmetry realizes the
 original category in super vector spaces, with parity `F(p_X)`. -/
-theorem Parity.isSuperTannakian_of_koszul
-    (h : letI := p.koszul k; IsTannakian k C) : IsSuperTannakian k C := by
+theorem Parity.exists_superFiberFunctor_of_koszul
+    (h : letI := p.koszul k; IsTannakian k C) :
+    ∃ (F : C ⥤ ModuleCat.{w} k) (_ : F.Monoidal) (z : TensorAut F),
+      IsSuperFiberFunctor F z ∧ ∀ X, F.map (p.app X) = z.asIso.hom.hom.app X := by
   obtain ⟨F,b,hF⟩ := h
   let : F.Monoidal := b.toMonoidal
   have braided (X Y : C) : μ F X Y ≫ F.map (p.cross k X Y) =
@@ -86,7 +89,7 @@ theorem Parity.isSuperTannakian_of_koszul
   let z := asTensorAut (p.map F)
   have sq (X : C) : F.map (p.app X) ≫ F.map (p.app X) = 𝟙 _ := by
     rw [← F.map_comp, p.square, F.map_id]
-  refine ⟨F, inferInstance, z, ⟨hF, ?_, ?_⟩⟩
+  refine ⟨F, inferInstance, z, ⟨hF, ?_, ?_⟩, fun _ => rfl⟩
   · apply Aut.ext
     apply Iso.ext
     apply LaxMonoidalFunctor.hom_ext
@@ -103,6 +106,12 @@ theorem Parity.isSuperTannakian_of_koszul
     rw [cross, F.map_comp, ← Category.assoc, map_sign, Category.assoc] at eq
     rw [Category.assoc, ← eq, ← Category.assoc, sign_square k _ _ (sq X) (sq Y),
       Category.id_comp]
+
+/-- Forgetting the specified lift gives the super-Tannakian property. -/
+theorem Parity.isSuperTannakian_of_koszul
+    (h : letI := p.koszul k; IsTannakian k C) : IsSuperTannakian k C := by
+  obtain ⟨F, m, z, hF, _⟩ := p.exists_superFiberFunctor_of_koszul k h
+  exact ⟨F, m, z, hF⟩
 
 end Change
 

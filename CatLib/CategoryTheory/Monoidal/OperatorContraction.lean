@@ -95,27 +95,27 @@ theorem contract_scale (a : OperatorFamily W (V ⊗ X)) (e : 𝟙_ C ⟶ X ⊗ Y
   rw [contract, contract, scale_product a hr hy, scale_pre]
 
 namespace Character
-variable (χ : S.Character)
+variable {K : Type*} [Field K] [Algebra k K] (χ : S.CharacterOver K)
 
 /-- A test extending the scalar character to operators with parameter `V`.
 It satisfies `t(a · r) = t(a) χ(r)` for all scalar operators `r` in `S`. -/
 structure Test (V : C) where
-  eval : OperatorFamily W V →ₗ[k] k
+  eval : OperatorFamily W V →ₗ[k] K
   scale {a : OperatorFamily W V} {r : OperatorFamily W (𝟙_ C)} :
     a ∈ S.space _ → r ∈ S.space _ → eval (a.scale r) = eval a * χ.eval r
 
 /-- The scalar character itself tests the empty word. -/
-def scalarTest : χ.Test (𝟙_ C) where
+def scalarTest : Test χ (𝟙_ C) where
   eval := χ.eval
   scale ha hr := by
     rw [OperatorFamily.scale, ← unitors_inv_equal]
     exact χ.mul ha hr
 
 variable [MonoidalPreadditive C] [MonoidalLinear k C]
-  {χ : S.Character} (t : χ.Test V) (e : 𝟙_ C ⟶ X ⊗ Y) {y : OperatorFamily W Y}
+  {χ : S.CharacterOver K} (t : Test χ V) (e : 𝟙_ C ⟶ X ⊗ Y) {y : OperatorFamily W Y}
 
 /-- Extend a test by pairing its final argument with `y`. -/
-def Test.extend (hy : y ∈ S.space _) : χ.Test (V ⊗ X) where
+def Test.extend (hy : y ∈ S.space _) : Test χ (V ⊗ X) where
   eval := t.eval.comp (contractLinear k V e y)
   scale {a r} ha hr := by
     change t.eval ((a.scale r).contract e y) = t.eval (a.contract e y) * χ.eval r
