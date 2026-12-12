@@ -88,6 +88,8 @@ public import CatLib.RepresentationTheory.Projective.SimpleReduction
 public import CatLib.RepresentationTheory.Projective.ExceptionalRadical
 public import CatLib.RepresentationTheory.Projective.MinimalCohomology
 public import CatLib.RepresentationTheory.Projective.SimpleGroupPrimes
+public import CatLib.RepresentationTheory.Projective.FullyRamifiedReduction
+public import CatLib.RepresentationTheory.Projective.PSL2Prime
 public import CatLib.RepresentationTheory.Projective.CyclicComponent
 public import CatLib.RepresentationTheory.Projective.Centralizer
 public import CatLib.HopfAlgebra.Weak.Ordinary
