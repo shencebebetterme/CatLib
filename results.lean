@@ -51,6 +51,7 @@ public import results.LowRankFusionRings
 public import results.HopfAndQuantumGroups
 public import results.LieAndRepresentationTheory
 public import results.ConformalBlocksAndModularFunctors
+public import results.RibbonDiagrams
 
 /-! # Selected CatLib definitions and theorems
 
