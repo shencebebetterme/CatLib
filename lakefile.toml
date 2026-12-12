@@ -29,6 +29,15 @@ name = "DiophantineApproximation"
 srcDir = "vendor/SubspaceTheorems"
 globs = ["DiophantineApproximation.+"]
 
+# The Albert–Brauer–Hasse–Noether theorem for cyclotomic descent.
+# See vendor/ClassField/README.md for the source revision and license.
+[[lean_lib]]
+name = "Lib"
+srcDir = "vendor/ClassField/src"
+globs = ["Lib.+"]
+moreLeanArgs = ["--tstack=400000"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, maxHeartbeats = 4000000 }
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
