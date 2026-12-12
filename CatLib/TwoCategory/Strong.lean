@@ -22,6 +22,55 @@ The converse uses only the underlying equivalence of categories.
 
 @[expose] public section
 noncomputable section
+namespace CatLib.UnitHom
+open CategoryTheory Limits MonoidalCategory
+attribute [local instance] Abelian.hasFiniteBiproducts
+universe v u t
+
+set_option backward.isDefEq.respectTransparency false in
+/-- A finite linear braided category with simple unit in which every
+object is a finite sum of units is braided equivalent to vector spaces.
+The field and the morphisms may live in different universes. -/
+def equivalenceSmall (k : Type t) [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C]
+    [Abelian C] [Linear k C] [FiniteAbelianCategory k C] [MonoidalCategory C]
+    [MonoidalPreadditive C] [MonoidalLinear k C] [BraidedCategory C] [Simple (𝟙_ C)]
+    (units : ∀ X : C, IsSumOfTensorUnits X) :
+    LinearBraidedEquivalence k C (FGModuleCat.{t} k) := by
+  letI : LocallySmall.{t} C := ⟨fun X Y =>
+    ⟨_, ⟨(Module.finBasis k (X ⟶ Y)).equivFun.toEquiv⟩⟩⟩
+  let E := ShrinkHoms.equivalence.{t} C
+  let e := Monoidal.equivalenceTransported E
+  let D := Monoidal.Transported E
+  letI := Preadditive.ofFullyFaithful e.fullyFaithfulInverse
+  letI := e.fullyFaithfulInverse.additive_ofFullyFaithful
+  letI := linearOfFullyFaithful k e.inverse e.fullyFaithfulInverse
+  letI := linearFunctor_ofFullyFaithful k e.inverse e.fullyFaithfulInverse
+  letI : e.symm.functor.Additive := ‹e.inverse.Additive›
+  letI : e.functor.Additive := e.symm.inverse_additive
+  letI : e.symm.functor.Linear k := ‹e.inverse.Linear k›
+  letI : e.functor.Linear k := Equivalence.inverseLinear (R := k) e.symm
+  letI := monoidalPreadditiveOfEpiTensorators e.inverse
+  letI := monoidalLinearOfEpiTensorators e.inverse k
+  letI : HasFiniteProducts D := ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence e.inverse⟩
+  letI : Abelian D := abelianOfEquivalence e.inverse
+  letI := FiniteAbelianCategory.ofLinearEquivalence k e.symm
+  letI := simple_obj e.functor (𝟙_ C)
+  letI : Simple (𝟙_ D) := Simple.of_iso (Functor.Monoidal.εIso e.functor)
+  have sc := split_of_isAlgClosed D k (𝟙_ D)
+  have sums (X : D) : IsSumOfTensorUnits X :=
+    (isSumOfTensorUnits_map_iff e.inverse e.fullyFaithfulInverse X).mp
+      (units (e.inverse.obj X))
+  let H := UnitHom.functor (C := D) k
+  letI : H.IsEquivalence := UnitHom.isEquivalence k sc sums
+  let L : LinearBraidedEquivalence k C D := { equiv := e }
+  exact L.trans {
+    equiv := H.asEquivalence
+    braided := UnitHom.braided k sc sums
+    additive := inferInstanceAs H.Additive
+    linear := inferInstanceAs (H.Linear k) }
+
+end CatLib.UnitHom
+
 namespace CatLib.TwoCategory.Gray
 open CategoryTheory Limits MonoidalCategory
 attribute [local instance] Abelian.hasFiniteBiproducts
@@ -146,39 +195,7 @@ def IsStronglyFusion.omegaEquivalenceSmall (h : IsStronglyFusion k G) :
   letI := h.finite
   letI := h.simple
   letI := LocallyFiniteSemisimple.finite (k := k) G.unit G.unit
-  let C := EndMonoidal G.unit
-  letI : LocallySmall.{t} C := ⟨fun X Y =>
-    ⟨_, ⟨(Module.finBasis k (X ⟶ Y)).equivFun.toEquiv⟩⟩⟩
-  let E := ShrinkHoms.equivalence.{t} C
-  let e := Monoidal.equivalenceTransported E
-  let D := Monoidal.Transported E
-  letI := Preadditive.ofFullyFaithful e.fullyFaithfulInverse
-  letI := e.fullyFaithfulInverse.additive_ofFullyFaithful
-  letI := linearOfFullyFaithful k e.inverse e.fullyFaithfulInverse
-  letI := linearFunctor_ofFullyFaithful k e.inverse e.fullyFaithfulInverse
-  letI : e.symm.functor.Additive := ‹e.inverse.Additive›
-  letI : e.functor.Additive := e.symm.inverse_additive
-  letI : e.symm.functor.Linear k := ‹e.inverse.Linear k›
-  letI : e.functor.Linear k := Equivalence.inverseLinear (R := k) e.symm
-  letI := monoidalPreadditiveOfEpiTensorators e.inverse
-  letI := monoidalLinearOfEpiTensorators e.inverse k
-  letI : HasFiniteProducts D := ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence e.inverse⟩
-  letI : Abelian D := abelianOfEquivalence e.inverse
-  letI := FiniteAbelianCategory.ofLinearEquivalence k e.symm
-  letI := simple_obj e.functor (𝟙_ C)
-  letI : Simple (𝟙_ D) := Simple.of_iso (Functor.Monoidal.εIso e.functor)
-  have sc := split_of_isAlgClosed D k (𝟙_ D)
-  have sums (X : D) : IsSumOfTensorUnits X :=
-    (isSumOfTensorUnits_map_iff e.inverse e.fullyFaithfulInverse X).mp
-      (h.omega_sumOfUnits (e.inverse.obj X))
-  let H := UnitHom.functor (C := D) k
-  letI : H.IsEquivalence := UnitHom.isEquivalence k sc sums
-  let L : LinearBraidedEquivalence k C D := { equiv := e }
-  exact L.trans {
-    equiv := H.asEquivalence
-    braided := UnitHom.braided k sc sums
-    additive := inferInstanceAs H.Additive
-    linear := inferInstanceAs (H.Linear k) }
+  exact UnitHom.equivalenceSmall k h.omega_sumOfUnits
 
 /-- Bosonic strong fusion is equivalent to a braided identification of
 the loop category with finite-dimensional vector spaces. -/

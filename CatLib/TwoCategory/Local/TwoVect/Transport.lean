@@ -4,7 +4,8 @@ public import CatLib.TwoCategory.Local.TwoVect.Basic
 
 /-! # Transport of module braidings
 
-A fully faithful module functor pulls back any module braiding.
+Faithful module functors reflect the two coherence laws.
+Fully faithful module functors also pull back any module braiding.
 Each edge of the two source diagrams is compared with the corresponding
 target edge by the lineator, or by a composite of two lineators.
 -/
@@ -41,11 +42,11 @@ private theorem Square.symm (h : Square F i j f g) : Square F j i f.symm g.symm 
   rw [← Category.assoc, ← h, Category.assoc, ← Functor.map_comp, Iso.symm_hom, Iso.symm_hom,
     Iso.hom_inv_id, F.map_id, Category.comp_id, Iso.hom_inv_id_assoc]
 
-private theorem Square.eq (ff : F.FullyFaithful) (h : Square F i j f g)
+private theorem Square.eq [F.Faithful] (h : Square F i j f g)
     (k : Square F i j f' g') (e : g = g') : f = f' := by
   subst g'
   unfold Square at h k
-  exact Iso.ext (ff.map_injective ((cancel_epi i.hom).mp (h.trans k.symm)))
+  exact Iso.ext (F.map_injective ((cancel_epi i.hom).mp (h.trans k.symm)))
 
 end Squares
 
@@ -85,27 +86,33 @@ private theorem assoc_square (X Y : C) (m : M) :
     Square F (μₗIso F (X ⊗ Y) m) (nested F X Y m) (αₗ X Y m) (αₗ X Y (F.obj m)) :=
   μₗ_associativity F X Y m
 
+variable (t : ActionIso C M)
+  (square : ∀ (X : C) (m : M), μₗ F X m ≫ F.map (t.hom.app (X,m)) =
+    s.hom.app (X,F.obj m) ≫ μₗ F X m)
+
+include square in
 private theorem outer_square (X Y : C) (m : M) :
-    Square F (nested F X Y m) (nested F X Y m) ((pullback ff s).app (X, Y ⊙ₗ m))
+    Square F (nested F X Y m) (nested F X Y m) (t.app (X, Y ⊙ₗ m))
       (s.app (X,Y ⊙ₗ F.obj m)) := by
-  change (X ⊴ₗ μₗ F Y m ≫ μₗ F X (Y ⊙ₗ m)) ≫ F.map ((pullback ff s).hom.app (X,Y ⊙ₗ m)) =
+  change (X ⊴ₗ μₗ F Y m ≫ μₗ F X (Y ⊙ₗ m)) ≫ F.map (t.hom.app (X,Y ⊙ₗ m)) =
     s.hom.app (X,Y ⊙ₗ F.obj m) ≫ X ⊴ₗ μₗ F Y m ≫ μₗ F X (Y ⊙ₗ m)
   have e := s.hom.naturality (𝟙 X ×ₘ μₗ F Y m)
   change (𝟙 X ⊵ₗ _ ≫ X ⊴ₗ μₗ F Y m) ≫ s.hom.app (X,F.obj (Y ⊙ₗ m)) =
     s.hom.app (X,Y ⊙ₗ F.obj m) ≫ 𝟙 X ⊵ₗ _ ≫ X ⊴ₗ μₗ F Y m at e
   simp only [id_actionHomLeft, Category.id_comp] at e
-  rw [Category.assoc, pullback_app, ← Category.assoc, e, Category.assoc]
+  rw [Category.assoc, square, ← Category.assoc, e, Category.assoc]
   erw [Category.id_comp]
 
+include square in
 private theorem inner_square (X Y : C) (m : M) :
     Square F (nested F X Y m) (nested F X Y m)
-      ((actionLeft M X).mapIso ((pullback ff s).app (Y,m)))
+      ((actionLeft M X).mapIso (t.app (Y,m)))
       ((actionLeft N X).mapIso (s.app (Y,F.obj m))) := by
   change (X ⊴ₗ μₗ F Y m ≫ μₗ F X (Y ⊙ₗ m)) ≫
-      F.map (X ⊴ₗ (pullback ff s).hom.app (Y,m)) =
+      F.map (X ⊴ₗ t.hom.app (Y,m)) =
     X ⊴ₗ s.hom.app (Y,F.obj m) ≫ X ⊴ₗ μₗ F Y m ≫ μₗ F X (Y ⊙ₗ m)
   rw [Category.assoc, ← μₗ_naturality_right, ← Category.assoc, ← actionHomRight_comp,
-    pullback_app, actionHomRight_comp, Category.assoc]
+    square, actionHomRight_comp, Category.assoc]
   rfl
 
 variable [BraidedCategory C]
@@ -114,32 +121,38 @@ private theorem cross_square (X Y : C) (m : M) :
     Square F (μₗIso F (X ⊗ Y) m) (μₗIso F (Y ⊗ X) m) (cross X Y m) (cross X Y (F.obj m)) :=
   (μₗ_naturality_left F (β_ X Y).hom m).symm
 
-theorem pullback_laws (h : s.BraidingLaws) : (pullback ff s).BraidingLaws where
+include square in
+/-- A faithful module functor detects both holonomy diagrams. -/
+theorem laws_of_faithful [F.Faithful] (h : s.BraidingLaws) : t.BraidingLaws where
   unit m := by
     apply Iso.ext
-    apply ff.map_injective
+    apply F.map_injective
     apply (cancel_epi (μₗ F (𝟙_ C) m)).mp
     have e := congrArg Iso.hom (h.unit (F.obj m))
     change s.hom.app (𝟙_ C,F.obj m) = 𝟙 _ at e
-    change μₗ F (𝟙_ C) m ≫ F.map ((pullback ff s).hom.app (𝟙_ C,m)) = _ ≫ F.map (𝟙 _)
-    erw [pullback_app, e, F.map_id, Category.comp_id, Category.id_comp]
+    change μₗ F (𝟙_ C) m ≫ F.map (t.hom.app (𝟙_ C,m)) = _ ≫ F.map (𝟙 _)
+    erw [square, e, F.map_id, Category.comp_id, Category.id_comp]
   slide X Y m := by
     have a := assoc_square (F := F) X Y m
     have b := assoc_square (F := F) Y X m
     have p := cross_square (F := F) X Y m
     have q := cross_square (F := F) Y X m
-    exact Square.eq ff ((outer_square ff s X Y m).trans
+    exact Square.eq ((outer_square s t square X Y m).trans
         (a.symm.trans (q.symm.trans b)))
-      (a.symm.trans (p.trans (b.trans (inner_square ff s Y X m))))
+      (a.symm.trans (p.trans (b.trans (inner_square s t square Y X m))))
       (h.slide X Y (F.obj m))
   tensor X Y m := by
     have a := assoc_square (F := F) Y X m
     have p := cross_square (F := F) X Y m
     have q := cross_square (F := F) Y X m
-    have t : Square F (μₗIso F (X ⊗ Y) m) (μₗIso F (X ⊗ Y) m)
-        ((pullback ff s).app (X ⊗ Y,m)) (s.app (X ⊗ Y,F.obj m)) := pullback_app ff s _ _
-    exact Square.eq ff (t.trans (p.trans a))
-      (q.symm.trans (a.trans ((inner_square ff s Y X m).trans (outer_square ff s Y X m))))
+    have z : Square F (μₗIso F (X ⊗ Y) m) (μₗIso F (X ⊗ Y) m)
+        (t.app (X ⊗ Y,m)) (s.app (X ⊗ Y,F.obj m)) := square _ _
+    exact Square.eq (z.trans (p.trans a))
+      (q.symm.trans (a.trans ((inner_square s t square Y X m).trans (outer_square s t square Y X m))))
       (h.tensor X Y (F.obj m))
+
+theorem pullback_laws (h : s.BraidingLaws) : (pullback ff s).BraidingLaws := by
+  let := ff.faithful
+  exact laws_of_faithful s _ (pullback_app ff s) h
 
 end CatLib.TwoCategory.TwoVect.ActionIso
