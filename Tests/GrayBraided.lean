@@ -1,6 +1,7 @@
 import CatLib.TwoCategory.Gray.Braided.Ordered
 import CatLib.TwoCategory.Gray.Braided.Reverse
 import CatLib.TwoCategory.Gray.Braided.Adjoint
+import CatLib.TwoCategory.Gray.Braided.Compare
 import Mathlib.CategoryTheory.Thin
 import Mathlib.Algebra.Order.Group.Int
 import Mathlib.Algebra.Order.Monoid.TypeTags
@@ -9,7 +10,7 @@ import Mathlib.Algebra.Order.Monoid.TypeTags
 
 namespace CatLib.TwoCategory.Gray.Tests
 open CategoryTheory
-open scoped Bicategory
+open scoped Bicategory Pseudofunctor.StrongTrans
 
 section
 variable {B : Type*} [Bicategory B] [Bicategory.Strict B] {G : MonoidStructure B}
@@ -33,6 +34,18 @@ example : (b.component (G.obj Y Z) X).inv ≅ b.crossing.backward.expandR X Y Z 
   b.reverseR X Y Z
 
 example (s : Syllepsis b) : s.reverse.braid = b.braid := s.reverse_braid
+
+example (s : Syllepsis b) : s.reverse.mateR X Y Z = b.hex.R X Y Z := s.mateR_eq X Y Z
+
+example (s : Syllepsis b) : b.crossing.backward ≅ b.braid := s.inverseIso
+
+example (c d : CrossingEquivalence G) (h : c.forward = d.forward) :
+    Pseudofunctor.StrongTrans.Modification c.backward d.backward := (c.inverseIso d h).hom.as
+
+example (f : X ⟶ Z) (g : Y ⟶ W) :
+    Bicategory.mateEquiv (b.component X Y).adj (b.component Z W).adj (b.braid.slide f g).hom =
+      (b.crossing.backward.slide g f).inv :=
+  Crossing.mate_slide b.crossing f g
 
 example (s : Symmetry b) : (s.component X Y).inv = b.braid.atPair Y X := rfl
 
@@ -78,6 +91,21 @@ end
 #print axioms triple_iff_triangle
 #print axioms Symmetry.component
 #print axioms Symmetry.ofTriangle
+#print axioms Crossing.mate_iff_cancel
+#print axioms Crossing.mate_slide
+#print axioms CrossingEquivalence.comparison
+#print axioms CrossingEquivalence.comparison_iff
+#print axioms CrossingEquivalence.existsUnique_comparison
+#print axioms CrossingEquivalence.inverseIso
+#print axioms Syllepsis.inverseIso
+#print axioms Crossing.mate_naturality
+#print axioms Crossing.inverseCell_iff
+#print axioms Braiding.mateR_iff
+#print axioms Braiding.mateS_iff
+#print axioms Braiding.mateR_natural
+#print axioms Braiding.mateS_natural
+#print axioms Syllepsis.mateR_eq
+#print axioms Syllepsis.mateS_eq
 #print axioms Braiding.reverseR
 #print axioms Braiding.reverseS
 #print axioms Braiding.reverse

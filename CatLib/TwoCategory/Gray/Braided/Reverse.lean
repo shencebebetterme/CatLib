@@ -1,6 +1,6 @@
 module
 
-public import CatLib.TwoCategory.Gray.Braided.Symmetry
+public import CatLib.TwoCategory.Gray.Braided.MateHexagon
 
 /-! # Reversing the crossing
 
@@ -22,23 +22,15 @@ variable {B : Type*} [Bicategory B] [Strict B] {G : MonoidStructure B}
 namespace Braiding
 variable (b : Braiding G)
 
-/-- Two inverses of a 1-cell are isomorphic via insertion and cancellation. -/
-def compareInverse {X Y : B} {f : X ⟶ Y} {x y : Y ⟶ X}
-    (p : x ≫ f ≅ 𝟙 Y) (q : f ≫ y ≅ 𝟙 X) : x ≅ y :=
-  (ρ_ x).symm ≪≫ whiskerLeftIso x q.symm ≪≫ (α_ _ _ _).symm ≪≫
-    whiskerRightIso p y ≪≫ λ_ y
-
 /-- The inverse of `YZ|X` splits at `Y,Z` using the other hexagon. -/
 def reverseR (X Y Z : B) :
     b.crossing.backward.atPair X (G.obj Y Z) ≅ b.crossing.backward.expandR X Y Z :=
-  compareInverse (b.crossing.cancelRev.cell X (G.obj Y Z))
-    (whiskerRightIso (b.hex.S Y Z X) _ ≪≫ b.crossing.cancel.expandedS Y Z X)
+  b.mateR X Y Z
 
 /-- The inverse of `Z|XY` splits at `X,Y` using the other hexagon. -/
 def reverseS (X Y Z : B) :
     b.crossing.backward.atPair (G.obj X Y) Z ≅ b.crossing.backward.expandS X Y Z :=
-  compareInverse (b.crossing.cancelRev.cell (G.obj X Y) Z)
-    (whiskerRightIso (b.hex.R Z X Y) _ ≪≫ b.crossing.cancel.expandedR Z X Y)
+  b.mateS X Y Z
 
 variable [∀ (X Y : B) (f g : X ⟶ Y), Subsingleton (f ≅ g)]
 
@@ -78,4 +70,18 @@ def reverse : Braiding G where
   congr
 
 end Braiding
+
+namespace Syllepsis
+variable {b : Braiding G} (s : Syllepsis b)
+
+/-- If the original crossing is chosen as its transposed inverse, the
+reversed hexagon computed by mates is precisely the original one. -/
+theorem mateR_eq (X Y Z : B) : s.reverse.mateR X Y Z = b.hex.R X Y Z :=
+  (s.reverse.mateR_iff X Y Z (b.hex.R X Y Z)).mpr (s.left Y Z X)
+
+/-- The second reversed hexagon is recovered by the other syllepsis equation. -/
+theorem mateS_eq (X Y Z : B) : s.reverse.mateS X Y Z = b.hex.S X Y Z :=
+  (s.reverse.mateS_iff X Y Z (b.hex.S X Y Z)).mpr (s.right Z X Y)
+
+end Syllepsis
 end CatLib.TwoCategory.Gray
