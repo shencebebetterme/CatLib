@@ -1,5 +1,23 @@
 module
 
+public import CatLib.CategoryTheory.Monoidal.SymmetricPower
+public import CatLib.FusionCategory.Dimension.IntegralSubcategory
+public import CatLib.FusionCategory.Grading.MultifusionQuotient
+public import CatLib.FusionCategory.Grading.WeakIntegrality
+public import CatLib.FusionRing.FinitePositiveModules
+public import CatLib.HopfAlgebra.AntipodeInvolutive
+public import CatLib.HopfAlgebra.Functions.Quasitriangular
+public import CatLib.HopfAlgebra.Primitive.Operations
+public import CatLib.HopfAlgebra.Quantum.Coquasitriangular
+public import CatLib.HopfAlgebra.Taft.Integrals
+public import CatLib.HopfAlgebra.YetterDrinfeld.NicholsAlgebra
+public import CatLib.Models.FiniteGroupRepresentations.Isocategorical
+public import CatLib.Models.FiniteGroupRepresentations.PseudoUnitary
+public import CatLib.Models.FiniteVectorSpaces.Growth
+public import CatLib.Models.TambaraYamagami.Integrality
+public import CatLib.TensorCategory.CrossedProduct
+public import CatLib.TensorCategory.Module.MatrixAlgebra
+public import CatLib.TensorCategory.Tannaka.RegularAlgebra
 public import CatLib.TensorCategory.Crossed.GaugingCorrespondence
 public import CatLib.FusionCategory.Finiteness.NumberFieldTensorFunctor
 public import CatLib.FusionCategory.Grading.WeakSubquotients
