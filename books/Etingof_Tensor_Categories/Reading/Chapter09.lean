@@ -4,6 +4,14 @@ public import CatLib.FusionCategory.Finiteness.NumberFieldTensorFunctor
 public import CatLib.FusionCategory.Grading.WeakSubquotients
 public import CatLib.FusionCategory.Symmetric.DimensionSignsOver
 public import CatLib.TensorCategory.Tannaka.DeligneClassification
+public import CatLib.FusionCategory.Finiteness.TensorFunctorForm
+public import CatLib.FusionCategory.Grading.SolvableProducts
+public import CatLib.FusionCategory.Grading.SolvableInvertible
+public import CatLib.Models.FiniteGroupRepresentations.Solvable
+public import CatLib.TensorCategory.Tannaka.TriangularClassification
+public import CatLib.FusionCategory.Symmetric.EtaleSplitting
+public import CatLib.FusionCategory.Symmetric.FullRank
+public import CatLib.FusionCategory.Grading.FaithfulDeequivariantization
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -191,7 +199,8 @@ open CategoryTheory MonoidalCategory
 -- and a tensor functor between two such categories have structure matrices
 -- over a common number field. Choose simple frames and specialize the open
 -- gauge orbits for the associators and tensorator. Include both unitors,
--- their inverses and the functor unit. For semisimple Hopf algebras use
+-- their inverses and the functor unit. The framed categories give actual
+-- forms and scalar-extension equivalences. For semisimple Hopf algebras use
 -- the normalized integral and the finite list in 9.1.7 to specialize a basis.
 #check PointedFusionCategory.exists_integral_form
 #check ScalarDescent.exists_field_of_definition
@@ -200,8 +209,11 @@ open CategoryTheory MonoidalCategory
 #check Categorification.exists_numberField_form
 #check FusionCategory.exists_numberField_form
 #check MultifusionCategory.exists_numberField_coordinates
+#check IsScalarExtension.equivalence
+#check MultifusionCategory.exists_numberField_form
 #check DavydovYetter.exists_numberField_tensorator
 #check DavydovYetter.exists_numberField_tensorFunctor
+#check DavydovYetter.exists_numberField_tensorFunctor_form
 #check ScalarDescent.dense_specialization
 #check ScalarDescent.generic_equivalent_specialization
 #check ScalarDescent.exists_numberField_basis
@@ -509,7 +521,8 @@ open CategoryTheory MonoidalCategory
 -- categories are closed under extensions, Morita equivalence, fusion
 -- subcategories and diagonal components of quotients. Apply 9.8.3 to
 -- extend a nilpotent partner and 9.7.9's diagonal argument to subquotients.
--- Equivariantizations, products and centers remain.
+-- Products and centers follow from nilpotent towers for the factors.
+-- Equivariantization remains.
 #check AreCategoricallyMoritaEquivalent.weaklyGroupTheoretical
 #check HaveEquivalentCenters.weaklyGroupTheoretical
 #check FusionGrading.weaklyGroupTheoretical
@@ -517,19 +530,26 @@ open CategoryTheory MonoidalCategory
 #check IsWeaklyGroupTheoreticalFusion.of_full
 #check IsWeaklyGroupTheoreticalFusion.subcategory
 #check IsWeaklyGroupTheoreticalFusion.quotient_diagonal
+#check IsWeaklyGroupTheoreticalFusion.deligne
+#check IsWeaklyGroupTheoreticalFusion.center
 
--- Proposition 9.8.5 · p. 290. Solvability is closed under the listed group and
--- category operations. Vec_G^ω and Rep(G) are solvable iff G is solvable, and
--- a nontrivial solvable category has a nonunit invertible. Partial proof.
--- Morita equivalence preserves solvability. A solvable grading group lifts its
--- prime cyclic quotients to a tower if the neutral subcategory has a cyclic
--- tower. In particular this proves the construction for Vec_G^ω and solvable G.
--- The other closures, the full group tests, and the invertible conclusion remain.
+-- Proposition 9.8.5 · p. 290. Partial proof. Solvability is stable under
+-- extensions by solvable groups, Morita equivalences, products, centers,
+-- subcategories and diagonal components of quotients. Equivariantization
+-- remains. Both Vec_G^ω and Rep(G) are solvable exactly for solvable G.
+-- Commutator descent gives necessity. A character of the last cyclic
+-- layer yields a nonunit invertible in every nontrivial solvable category.
 #check AreCategoricallyMoritaEquivalent.solvable
 #check FusionGrading.cyclicExtension_of_quotient
 #check FusionGrading.cyclicallyNilpotent_of_solvable
-#check TwistedGradedVec.cyclicallyNilpotent_of_solvable
-#check TwistedGradedVec.solvable_of_solvable
+#check FusionGrading.solvable
+#check IsSolvableFusion.deligne
+#check IsSolvableFusion.center
+#check IsSolvableFusion.subcategory
+#check IsSolvableFusion.quotient_diagonal
+#check FiniteGroupRepresentations.solvable_iff
+#check TwistedGradedVec.solvable_iff
+#check IsSolvableFusion.exists_invertible
 
 -- Question 9.8.6 · p. 291. The book asks whether all semisimple Hopf representation categories are
 -- weakly group-theoretical, and asks the analogous question for quasi-Hopf algebras. The checked
@@ -638,9 +658,17 @@ open CategoryTheory MonoidalCategory
 #check Tannaka.IsSuperFiberFunctor.exists_evenIso
 #check Tannaka.IsSuperFiberFunctor.reconstruct_over
 
--- Proposition 9.9.28 · p. 297. Statement only. A finite-dimensional triangular semisimple Hopf
--- algebra over the standing field is obtained from a finite group, central parity element and twist
--- of its group algebra.
+-- Proposition 9.9.28 · p. 297. Every semisimple triangular Hopf algebra over an algebraically
+-- closed field of characteristic zero is isomorphic to a twist of k[G] for a finite group G.
+-- Semisimplicity forces finite dimension by the normalized integral. The central parity element
+-- z satisfies z² = 1 and may be the identity. The twisted coproduct is J⁻¹ Δ J and the universal
+-- R-matrix is (J₂₁)⁻¹ R_z J, where R_z = (1 ⊗ 1 + 1 ⊗ z + z ⊗ 1 − z ⊗ z)/2.
+#check finite_of_semisimple
+#check ParityR.formula
+#check FiniteGroupRepresentations.parityStructure_triangular
+#check FiniteGroupRepresentations.parityBraidedEquivalence
+#check QuasitriangularStructure.exists_twist_of_braided
+#check QuasitriangularStructure.exists_groupAlgebra_twist
 
 -- Remark 9.9.29 · p. 297. The twists appearing in this classification are described by the
 -- subgroup-and-cocycle correspondence of 7.12.24.
@@ -672,22 +700,37 @@ open CategoryTheory MonoidalCategory
 
 -- Example 9.10.6 · p. 299. The symmetric algebra of an A-module is a commutative A-algebra.
 
--- Lemma 9.10.8 · p. 299. Statement only. For rigid M one can extend scalars to an algebra B where
--- the unit splits off M_B iff every nonnegative symmetric power of M is nonzero.
+-- Lemma 9.10.8 · p. 299. Partial proof. If the unit splits off after
+-- scalar extension, every symmetric power survives. Conversely, in a
+-- fusion category an object with all symmetric powers nonzero has a
+-- nonzero even part. Trivializing that part gives a connected étale
+-- splitting algebra. For arbitrary rigid modules over ind-algebras
+-- EGNO uses the quotient of a symmetric algebra by one relation.
+#check AlternatingPower.symmetrizer_ne_zero_after_split
+#check Parity.symmetrizer_zero_of_odd
+#check symmetrizer_ne_zero_iff_etale_split
 
--- Corollary 9.10.9 · p. 300. Partial proof. For every i ≤ d, a single
--- trivializing algebra splits off i copies of its unit and leaves d − i
--- copies. This covers positive symmetric fusion categories in characteristic
--- zero. EGNO only requires that X itself have positive integral dimension.
-#check IsPositiveSymmetricOver.exists_trivializingAlgebra
-#check TrivializesByFreeModules.split
+-- Corollary 9.10.9 · p. 300. If dim(X) = d > 0, any i ≤ d copies of
+-- the unit split off after scalar extension. The even part of X has
+-- dimension at least d. Trivialize it in the neutral subcategory, then
+-- transport free modules along the inclusion. The whole category need
+-- not be positive, and the extension can be taken connected étale.
+#check Parity.even_retract
+#check RightModules.freeMapIso
+#check IsTannakian.split_retract
+#check exists_free_summands_of_dimension
 
--- Lemma 9.10.10 · p. 300. Partial proof. After splitting d unit summands,
--- the underlying FP dimensions force the complement to vanish for every
--- algebra object in the positive symmetric fusion category, including
--- nonseparable algebras. EGNO allows algebras in the ind-completion.
-#check RightModules.isZero_complement_of_full_rank
-#check IsPositiveSymmetricOver.isZero_free_complement
+-- Lemma 9.10.10 · p. 300. The complement after splitting off d units
+-- vanishes in the positive case. The (d+1)-fold alternator vanishes
+-- after any additive braided scalar extension. Inserting and projecting
+-- out each distinguished unit in turn leaves the identity on the
+-- complement. The free-module result permits the algebra to live in
+-- a larger category, without rigidity or finite length there.
+#check AlternatingPower.functor_natural
+#check AlternatingPower.lower
+#check AlternatingPower.isZero_complement
+#check IsPositiveSymmetricOver.isZero_after_extension
+#check IsPositiveSymmetricOver.isZero_free_complement_in
 
 -- Corollary 9.10.11 · p. 300. One connected étale algebra trivializes
 -- all objects of a positive symmetric fusion category, with free ranks
@@ -826,15 +869,16 @@ open CategoryTheory MonoidalCategory
 #check FiniteGroupRepresentations.pointed_of_commutative
 #check FiniteGroupRepresentations.exists_grading_of_prime_central_rep
 
--- Proposition 9.13.2 · p. 312. A nondegenerate braided category containing
--- Rep(G) has a faithfully G-graded de-equivariantization. Partial proof.
--- For every prime-order G, central induction is fully faithful and free
--- induction of a representation splits into copies of the regular module.
--- This gives the grading of the actual de-equivariantization by 9.13.1.
--- For general G the criterion below still requires a supplied crossed grading.
+-- Proposition 9.13.2 · p. 312. In a nondegenerate braided fusion category,
+-- de-equivariantization by Rep(G) has a faithful G-grading. Use 8.24.3
+-- to recover the original category by gauging the twisted-local grading.
+-- Nondegeneracy is invariant under this equivalence and forces every
+-- degree to occur.
 #check Deequivariantization.free_isSumOfTensorUnits
-#check Deequivariantization.exists_grading_of_prime
+#check Deequivariantization.exists_crossed_recovery
+#check IsMugerNondegenerate.of_equivalence
 #check CrossedBraiding.gauging_nondegenerate_iff
+#check Deequivariantization.exists_faithful_grading
 
 -- Definition 9.13.4 · p. 313. A Lagrangian subcategory is Tannakian and equals its centralizer. The
 -- predicate tests the essential image of a fully faithful braided tensor embedding.
@@ -862,11 +906,11 @@ open CategoryTheory MonoidalCategory
 -- Proposition 9.13.8 · p. 313. Partial proof. A pointed Morita partner gives
 -- a self-centralizing Tannakian subcategory of the center. Conversely, when
 -- FPdim(C) is odd, a self-centralizing symmetric subcategory has the same odd
--- dimension as C. Over ℂ it is Tannakian by 9.9.32, so 9.13.6 applies.
+-- dimension as C. It is Tannakian by 9.9.32, so 9.13.6 applies.
 -- EGNO refers the general integral case to [DrGNO1, Theorem 4.8].
 #check IsGroupTheoreticalFusion.hasLagrangianRepresentation
 #check FusionImage.globalFPDim_sq_of_selfCentralizing
-#check groupTheoretical_of_selfCentralizing_of_odd
+#check groupTheoretical_of_selfCentralizing_of_odd_over
 
 /-! ### §9.14. Fusion categories of prime power dimension -/
 

@@ -5,6 +5,14 @@ public import CatLib.FusionCategory.Finiteness.NumberFieldTensorFunctor
 public import CatLib.FusionCategory.Grading.WeakSubquotients
 public import CatLib.FusionCategory.Symmetric.DimensionSignsOver
 public import CatLib.TensorCategory.Tannaka.DeligneClassification
+public import CatLib.FusionCategory.Finiteness.TensorFunctorForm
+public import CatLib.FusionCategory.Grading.SolvableProducts
+public import CatLib.FusionCategory.Grading.SolvableInvertible
+public import CatLib.Models.FiniteGroupRepresentations.Solvable
+public import CatLib.TensorCategory.Tannaka.TriangularClassification
+public import CatLib.FusionCategory.Symmetric.EtaleSplitting
+public import CatLib.FusionCategory.Symmetric.FullRank
+public import CatLib.FusionCategory.Grading.FaithfulDeequivariantization
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
