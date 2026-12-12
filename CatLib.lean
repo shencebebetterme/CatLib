@@ -155,7 +155,7 @@ public import CatLib.TensorCategory.CanonicalImageDimension
 public import CatLib.TensorCategory.Distinguished.DoubleDual
 public import CatLib.HopfAlgebra.QuasiRep.Unimodular
 public import CatLib.CategoryTheory.Abelian.ExternalEnd
-public import CatLib.CategoryTheory.Abelian.SubquotientImageFiniteness
+public import CatLib.CategoryTheory.Abelian.Gabber
 public import CatLib.CategoryTheory.Abelian.KrullSchmidt
 public import CatLib.CategoryTheory.Abelian.QuasiFrobeniusDimension
 public import CatLib.CategoryTheory.CoherentFamily

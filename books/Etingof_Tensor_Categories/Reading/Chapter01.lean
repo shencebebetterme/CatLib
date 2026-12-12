@@ -2,7 +2,7 @@ module
 
 public import CatLib.CategoryTheory.Abelian.TensorAdjunction
 public import CatLib.CategoryTheory.Abelian.ExternalEnd
-public import CatLib.CategoryTheory.Abelian.SubquotientImageFiniteness
+public import CatLib.CategoryTheory.Abelian.Gabber
 public import CatLib.CategoryTheory.Abelian.Coradical
 public import CatLib.CategoryTheory.Abelian.LoewyLength
 public import CatLib.HopfAlgebra.BasicAlgebraUniqueness
@@ -331,28 +331,30 @@ end
 #check externalEndAlgEquiv_tmul_apply
 
 -- Proposition 1.8.17 · p. 11. If every object of a locally finite abelian category occurs as a
--- subquotient of a finite sum of copies of a single X, the category has a projective generator and
--- is finite. Partial proof. Every simple occurs among the composition factors of X. This proves
--- finiteness of simple classes and reduces the conclusion to enough projectives. EGNO cites Gabber
--- via [De1, Prop. 2.14] for the missing existence argument.
+-- subquotient of a finite sum of copies of a single G, the category has a projective generator and
+-- is finite. Following Gabber (Deligne, §§2.14–2.16), maximize dim Hom(P,G) over essential
+-- epimorphisms P → S onto a fixed simple S. The resulting P is projective.
 #check IsSubquotientGenerator
 #check IsSubquotientGenerator.finite_simples
-#check IsSubquotientGenerator.finiteAbelian_iff_enoughProjectives
-#check FiniteAbelianCategory.ofProjectiveSeparator
+#check IsEssentialEpi.exists_restriction
+#check IsEssentialEpi.hom_bound
+#check IsEssentialEpi.exists_maximal
+#check IsEssentialEpi.isIso_of_hom_bound
+#check IsEssentialEpi.projective_of_maximal
+#check IsSubquotientGenerator.exists_cover
+#check IsSubquotientGenerator.finiteAbelian
+#check IsSubquotientGenerator.exists_projective_separator
 
 -- Definition 1.8.18 · p. 11. The image of an exact functor is the full subcategory on subquotients of its
 -- values.
 #check subquotientImage
 
 -- Proposition 1.8.19 · p. 12. The subquotient image of an exact functor from a finite abelian
--- category to a locally finite one is finite. Partial proof. The image is locally finite abelian
--- with exact inclusion. A separator in the source gives a subquotient generator in the image and
--- hence finitely many simple classes. Enough projectives still requires the outstanding step in
--- 1.8.17.
+-- category to a locally finite one is finite. The image of a separator generates by subquotients,
+-- so 1.8.17 applies. Additivity and preservation of epimorphisms suffice.
 #check subquotientImage.isSubquotientOf_iff
 #check subquotientImage.exists_subquotientGenerator
-#check subquotientImage.finite_simples
-#check subquotientImage.finiteAbelian_iff_enoughProjectives
+#check subquotientImage.finiteAbelian_of_locallyFinite
 
 /-! ### §1.9. Coalgebras -/
 
