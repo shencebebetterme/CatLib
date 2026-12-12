@@ -1,12 +1,12 @@
 # The categorical 10j symbol and normalized state sum
 
-Import `CatLib.TwoCategory.StateSum.TenJ.Examples`. The namespace is `CatLib.TwoCategory.StateSum.TenJ`. [HigherTenJ.lean](../../../../Tests/HigherTenJ.lean) is a standalone Lean client with axiom checks.
+Import `CatLib.TwoCategory.StateSum`. The namespace is `CatLib.TwoCategory.StateSum.TenJ`. [HigherTenJ.lean](../../../../Tests/HigherTenJ.lean) is a standalone Lean client with axiom checks.
 
 The reference is Douglas–Reutter, [*Fusion 2-categories and a state-sum invariant for 4-manifolds*](https://arxiv.org/abs/1812.11933). The local construction uses [§3.3, Definitions 3.3.6–10 and Figure 1](https://arxiv.org/pdf/1812.11933#page=64). The normalization follows [Definitions 3.3.11–12](https://arxiv.org/pdf/1812.11933#page=68).
 
 ## Evaluating a finite diagram
 
-For `K : Geometry T ι σ`, use `K.partition k S h`. Here `G` is a Gray monoid on a strict bicategory `B`, `S : Surface G` specifies planar adjunctions and compatible duality data, and `h : Gray.TensorLinear k G`. The normalized sum uses finite semisimplicity of `B`, simplicity of the tensor unit, and an algebraically closed field `k` of characteristic zero. The front-closure expression is defined before imposing `S.Spherical`. The theorem `Geometry.partition_expansion` uses that extra condition to allow a different choice of front or back closure at every 4-simplex for each colouring.
+For `K : Geometry T ι σ`, use `K.partition k S h`. Here `G` is a Gray monoid on a strict bicategory `B`, `S : Surface G` specifies planar adjunctions and compatible duality data, and `h : Gray.TensorLinear k G`. The normalized sum uses finite semisimplicity of `B`, simplicity of the tensor unit, and an algebraically closed field `k` of characteristic zero. The front-closure expression is defined before imposing `S.Spherical`. The theorem `Geometry.partition_expansion` uses that extra condition to allow a different choice of front or back **source** closure at every 4-simplex for each colouring. To change both the cut and the side, use [`Geometry.partition_four_closures`](Closure.lean). It assumes all four traces agree on the identity 2-cells of simple 1-morphisms. The dual bases still come from the front pairing. `Surface.fourClosures_iff_spherical_and_cut` separates the two comparisons.
 
 A finite incidence array supplies the following data.
 
@@ -66,5 +66,6 @@ Front, Module, Pivotal.Surface → Spherical
 Spherical, Structural.Dimension.Basic → Colors
 Colors, Geometry → Partition → Expansion
 Partition, Structural.Dimension.Bounds, Local.TrivialComponent → RankOne
+Expansion, Pivotal.Caps → Closure
 Expansion, RankOne → Examples
 ```

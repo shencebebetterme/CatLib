@@ -31,7 +31,7 @@ flowchart TD
 <a id="p39"></a>
 ### 39 · Saunders Mac Lane, [Natural associativity and commutativity](https://www.mscs.dal.ca/~selinger/papers/papers/graphical-bib/public/MacLane-natural-associativity-and-commutativity-1963.pdf#page=6) (1963)
 
-**Theorem 3.1, associativity.** Parallel composites built from the structural maps agree. The modern unital form is Mathlib’s [thinness of the free monoidal category](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monoidal/Free/Coherence.html#CategoryTheory.FreeMonoidalCategory.subsingleton_hom). For an actual category, [evaluation of words](../../CatLib/CategoryTheory/Monoidal/MonoidalStrictification.lean) gives a monoidal equivalence from a strict model. This entry covers associativity and units. It leaves the paper’s symmetric coherence results separate.
+**Theorem 3.1, associativity.** Composites of associators and unitors between the same formal source and target words agree. Equality of the evaluated objects alone does not suffice. The modern unital form is Mathlib’s [thinness of the free monoidal category](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monoidal/Free/Coherence.html#CategoryTheory.FreeMonoidalCategory.subsingleton_hom). For an actual category, [evaluation of words](../../CatLib/CategoryTheory/Monoidal/MonoidalStrictification.lean) gives a monoidal equivalence from a strict model. This entry covers associativity and units. It leaves the paper’s symmetric coherence results separate.
 
 <a id="p40"></a>
 ### 40 · Joachim Kock, [Elementary remarks on units in monoidal categories](https://arxiv.org/abs/math/0507349) (2006 revision)
@@ -63,7 +63,7 @@ flowchart TD
 <a id="p45"></a>
 ### 45 · Pavel Etingof and Victor Ostrik, [Finite tensor categories](https://arxiv.org/abs/math/0301027v2) (2003)
 
-**Theorem 2.5 and Corollary 2.8.** A dominant additive quasi-tensor functor `F : C ⥤ D` between finite tensor categories over an algebraically closed field [preserves projectives](../../CatLib/TensorCategory/RegularImage.lean). When the source is integral, the [image of the regular object](../../CatLib/TensorCategory/RegularImageConsequences.lean) is isomorphic to a sum of `FPdim(C) / FPdim(D)` copies of the target regular object. The proof of positivity and integrality of this multiplicity comes with the object isomorphism. For nonintegral categories the reader includes the projective multiplicity formula.
+**Theorem 2.5 and Corollary 2.8.** A dominant additive quasi-tensor functor `F : C ⥤ D` between finite tensor categories over an algebraically closed field [preserves projectives](../../CatLib/TensorCategory/RegularImage.lean). Here [quasi-tensor](../../CatLib/TensorCategory/TensorStructure.lean) includes faithful, exact and linear, with natural tensor and unit isomorphisms. When the source is integral, the [image of the regular object](../../CatLib/TensorCategory/RegularImageConsequences.lean) is isomorphic to a sum of `FPdim(C) / FPdim(D)` copies of the target regular object. The proof of positivity and integrality of this multiplicity comes with the object isomorphism. For nonintegral categories the reader includes the projective multiplicity formula.
 
 <a id="p46"></a>
 ### 46 · Pavel Etingof, Dmitri Nikshych and Victor Ostrik, [An analogue of Radford’s S⁴-formula for finite tensor categories](https://arxiv.org/abs/math/0404504v1) (2004)
@@ -85,7 +85,7 @@ flowchart TD
 <a id="p49"></a>
 ### 49 · Pavel Etingof and Victor Ostrik, [On semisimplification of tensor categories](https://arxiv.org/abs/1801.04409v4) (2019 revision)
 
-**Lemmas 2.2–2.3 and Proposition 2.4.** The [trace radical test](../../CatLib/CategoryTheory/Abelian/TraceRadical.lean) reduces to entries between indecomposables. An entry survives exactly when it is an isomorphism onto an object of nonzero dimension. The [linear quotient](../../CatLib/CategoryTheory/Semisimple/TraceQuotient.lean) has these surviving isomorphism classes as its simple classes. The equivalence with graded vector spaces is linear. The tensor product comes from projection as in 48.
+**Lemmas 2.2–2.3 and Proposition 2.4.** In a locally finite abelian category over an algebraically closed field, the [trace radical test](../../CatLib/CategoryTheory/Abelian/TraceRadical.lean) reduces to entries between indecomposables. An entry survives exactly when it is an isomorphism onto an object of nonzero dimension. The [linear quotient](../../CatLib/CategoryTheory/Semisimple/TraceQuotient.lean) has these surviving isomorphism classes as its simple classes. The equivalence with graded vector spaces is linear. The tensor product comes from projection as in 48.
 
 For a spherical tensor category over an algebraically closed field, [semisimplification](../../CatLib/TensorCategory/Pivotal/Semisimplification.lean) has a tensor category structure and finite semisimple decompositions. It is fusion precisely when there are finitely many surviving classes. The Lean construction uses objects in `Type (u+1)`, Hom spaces over a field in `Type u` and a `u`-small set of surviving labels. Local finiteness supplies finite length and finite-dimensional Hom spaces. This covers the abelian case, leaving the Karoubian generalization in Theorem 2.6 and its applications separate.
 

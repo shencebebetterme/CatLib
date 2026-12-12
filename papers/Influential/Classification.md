@@ -50,7 +50,9 @@ flowchart TD
 
 ### 54 · Jacob Siehler, [Near-group categories](https://arxiv.org/abs/math/0209073) (2002)
 
-**§1 and Theorem 1.1, partial.** For a group of simple labels and one remaining simple `M`, [`category_nearGroup_square`](../../CatLib/FusionCategory/Grothendieck/NearGroup.lean) derives `[M]² = ∑_g [g] + m[M]` from isomorphisms of tensor products. Siehler's order bound for `m > 0` is `|G| ≤ m + 1`. The new [`nearGroupC3_order_control`](../../CatLib/Classification/RankFour/DualPairTables.lean) proves it for `G = C₃` and identifies equality with the representation table of `A₄`. Strict inequality is then equivalent to `3 ∣ m`. The general bound and maximal-order associator classification remain outside the proof. For `m = 0` see [31](Fusion.md#p31).
+**§1 and Theorem 1.1, partial.** For a group of invertible labels and one remaining simple `M`, [`category_nearGroup_square`](../../CatLib/FusionCategory/Grothendieck/NearGroup.lean) derives `[M]² = ∑_g [g] + m[M]` from isomorphisms of tensor products. For **abelian** `G` and `m > 0`, the order bound is `|G| ≤ m + 1`. The abelian hypothesis matters. Nikshych and Ostrik give a [dihedral counterexample of order eight with multiplicity two](https://arxiv.org/pdf/1309.4822#page=22) and prove the [abelian bound in Theorem A.14(i)](https://arxiv.org/pdf/1309.4822#page=25).
+
+For a complex fusion category with the specified dual-pair numbering and table `nearGroupC3 m`, [`nearGroupC3_order_control`](../../CatLib/Classification/RankFour/DualPairTables.lean) proves the bound for `G = C₃`. Equality implies that the fusion table is the representation table of `A₄`. Strict inequality is equivalent to `3 ∣ m`. The general abelian bound and maximal-order associator classification remain outside the proof. For `m = 0` see [31](Fusion.md#p31).
 
 <a id="p55"></a>
 

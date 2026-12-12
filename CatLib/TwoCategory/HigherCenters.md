@@ -41,7 +41,7 @@ A relative central object consists of a label $z$ commuting with $r(H)$ and a no
 $$
 c(a,b)+c(ab,d)=c(b,d)+c(a,bd).
 $$
-A gauge $f:c\to c'$ at a fixed label satisfies $c(a,b)+f(ab)=f(a)+f(b)+c'(a,b)$. In the absolute case [realization](Center/Realization.lean) recovers genuine pseudonatural crossings, their expansion cells, central arrows and modifications. The equivalence on object types identifies different witnesses of the adjunctions underlying the same half-braiding. The [hom equivalence](../../Tests/TwoRealization.lean) works for any two normalized ambient central objects.
+A gauge $f:c\to c'$ at a fixed label satisfies $c(a,b)+f(ab)=f(a)+f(b)+c'(a,b)$. In the absolute case [realization](Center/Realization.lean) recovers genuine pseudonatural crossings, their expansion cells, central arrows and modifications. The precise object comparison is `centerClassification G K : Z₁ G K ≃ Quotient (sameHalfBraiding G K)`. It identifies normalized ambient data differing only in witnesses of adjoint equivalence. Gauges remain 1-cells. The [hom equivalence](../../Tests/TwoRealization.lean) works for any two normalized ambient central objects.
 
 For the regular bimodule, $(p,a)\in G\times H$ acts on $i$ by $p^{-1}i\,r(a)$. An arrow from $i$ to $j$ with second coordinate $a$ must have $p=i\,r(a)j^{-1}$. The [coordinate equivalences](Center/Action.lean) check this description on objects, transformations and modification equations. Evaluating at $i=1$ restricts the compositor to the stabilizer $(r(a),a)$.
 
@@ -57,7 +57,7 @@ a\longmapsto c_X(a,w)-c_X(w,a).
 $$
 The [cocycle calculation](Center/Crossing.lean) proves additivity and gauge invariance. The scalar in the first [hexagon](Center/Hexagon.lean) is $c_X(y,z)$. The second expansion is strict. Their Yang–Baxter pastings agree by the commutator formula. On $(\mathbb Z/2)^2$ the [Heisenberg example](../../Tests/TwoBraided.lean) uses $c(a,b)=a_1b_2$ to obstruct a syllepsis.
 
-The existence of an isomorphism from each individual double crossing to the identity is [pointwise centralization](Center/Monodromy.lean). [Coherent transparency](Gray/Braided/Transparency.lean) additionally requires a family natural in the test object and compatible with its tensor product. The [cyclic group of order two](../../Tests/TwoTransparency.lean) distinguishes the two conditions.
+The existence of an isomorphism from each individual double crossing to the identity is [pointwise centralization](Center/Monodromy.lean). The theorem [`transport_transparent`](Center/Invariance.lean) transports this pointwise condition for every test object. [Coherent transparency](Gray/Braided/Transparency.lean) additionally requires a family natural in the test object and compatible with its tensor product. The [cyclic group of order two](../../Tests/TwoTransparency.lean) distinguishes the two conditions.
 
 For abelian labels with separating characters, [naturality](Center/Transparency.lean) against endomorphisms of the unit forces the central label to be the identity. Evaluating the product equation on objects with trivial cocycles supplies the gauge reducing the original cocycle to zero. For finite abelian labels and $K=\mathbb C^\times$, [character duality](Center/Characters.lean) discharges the separation hypothesis. The theorem classifies **underlying objects admitting coherent contractions** up to equivalence. It does not classify all choices of contraction.
 

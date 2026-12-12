@@ -8,6 +8,12 @@ simple `X` belongs to that component, its contribution is
 `(loopDim k X)⁻¹`, the reciprocal of the intrinsic categorical global
 dimension of its fusion category of endomorphisms.
 
+[Décoppet, Definition 5.2.5 and Remark 5.2.7](https://arxiv.org/pdf/2211.04917#page=36)
+also defines a dimension using the regular algebra of a fusion 2-category
+and its monoidal structure. The results here concern the Douglas–Reutter
+invariant of the underlying bicategory. They give no general comparison
+with the regular algebra definition.
+
 The assumptions are an algebraically closed field of characteristic
 zero, local finite semisimplicity, adjoints and a finite component set.
 The last condition is automatic for the bundled `FiniteSemisimple k B`.

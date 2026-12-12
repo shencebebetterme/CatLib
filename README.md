@@ -4,7 +4,7 @@
 
 For integrating results from another book, paper, or Lean library, follow the [contribution guide](CONTRIBUTION.md).
 
-The [Phase 1 theorem statements and dependencies](Phase1.md) describe the braided fusion category development.
+The [Phase 1 theorem statements and dependencies](Phase1.md) describe the braided fusion category development. The [definitions and theorem audit](CatLib/TwoCategory/Audit/README.md) compares the ordinary and higher category results with their sources and identifies open comparisons.
 
 ## Browse definitions and theorems
 

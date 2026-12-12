@@ -24,7 +24,7 @@ flowchart TD
 <a id="p65"></a>
 ### 65 · Gregory Moore and Nathan Seiberg, [Classical and quantum conformal field theory](https://doi.org/10.1007/BF01238857) (1989)
 
-**Categorical form, §4, equations (4.6)–(4.8).** Fusion and exchange matrices must give consistent maps for distinct paths through intermediate channels. In the multiplicity-free case [`symbol_pentagon`](../../CatLib/FusionCategory/FusionMultiplicity/Extract.lean) extracts the scalar pentagon from a natural associator on graded spaces. [Rescaling trivalent bases](../../CatLib/FusionCategory/FusionChannels/Gauge.lean) preserves it.
+**Categorical form, §4, equations (4.6)–(4.8).** Fusion and exchange matrices must give consistent maps for distinct paths through intermediate channels. In the multiplicity-free case [`symbol_pentagon`](../../CatLib/FusionCategory/FusionMultiplicity/Extract.lean) extracts the scalar pentagon from a natural associator on graded spaces satisfying the categorical pentagon. [Rescaling trivalent bases](../../CatLib/FusionCategory/FusionChannels/Gauge.lean) preserves it.
 
 Conversely, for orthogonal recoupling data the [associator pentagon](../../CatLib/FusionCategory/FusionChannels/Coherence.lean) holds on arbitrary graded objects. Given invertible crossing coefficients on allowed channels satisfying both scalar hexagons, [`Recoupling.braided`](../../CatLib/FusionCategory/FusionChannels/Braiding.lean) constructs the braiding, to which the Yang–Baxter identity applies. The Lean results address the genus-zero constraints, leaving the analytic chiral vertex operators and higher-genus consistency conditions open.
 

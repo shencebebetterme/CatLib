@@ -48,6 +48,11 @@ If a lift exists, choosing one identifies the classes of lifts with
 `H³(S,A)`. The client tests transfer the Klein four calculation to an
 inequivalence of skeletons and a criterion for lifting subgroup inclusions.
 
+In the boundary convention of [Wang, Li, Hu and Wan, equation (3.11)](https://arxiv.org/pdf/1807.11083#page=12),
+`π|S · δα = 1`. Thus their boundary factor uses `α = j⁻¹`.
+[StateSum.subgroup_cancellation](../../StateSum/Pointed/Defect.lean)
+applies this inverse to the signed list of boundary tetrahedra.
+
 The model retains invertible scalars and homogeneous labels. Theorems
 here concern normal, strictly unital maps preserving those scalars.
 The additive completion, an algebra on the direct sum of subgroup

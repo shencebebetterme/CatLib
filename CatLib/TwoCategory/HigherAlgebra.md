@@ -61,9 +61,9 @@ The [regular module is free on Vect](TwoVect/Module/Free.lean) for every algebra
 
 ### Conventions and evaluation
 
-With internal left modules the regular object of Mod(A) is A. A functor to Mod(B) sends it to a left B-module. The images of right translations in A supply the commuting right A-action. Thus the bimodule has type **(B,A)** and acts on M by tensoring on the left. [Décoppet](https://arxiv.org/abs/2208.08722) uses right internal modules and left external actions.
+With internal left modules the regular object of Mod(A) is A. A pseudofunctor to Mod(B) sends it to a left B-module. The images of right translations in A supply the commuting right A-action. Thus the bimodule has type **(B,A)**. The proposed inverse to evaluation would tensor this bimodule with M on the left. Constructing that inverse for general linear inputs remains open. [Décoppet, Theorem 5.1.2](https://arxiv.org/pdf/2208.08722#page=42), uses right internal modules and left external actions.
 
-[External Gray actions](Gray/External/Basic.lean) are cubical pseudofunctors with strict unit and associativity equations. There are regular actions on both sides, bimodules, strictly equivariant [pseudofunctors](Gray/External/Linear.lean), [pseudonatural transformations and modifications](Gray/External/Transformation.lean). A module object lies in the original 2-category. An external module 2-category has its own objects, morphisms and 2-cells.
+[External Gray actions](Gray/External/Basic.lean) are cubical pseudofunctors with strict unit and associativity equations. There are regular actions on both sides, bimodules, strictly equivariant [pseudofunctors](Gray/External/Linear.lean), [pseudonatural transformations and modifications](Gray/External/Transformation.lean). The equality `Linear.comm` imposes strict equivariance. [Definition 4.1.4](https://arxiv.org/pdf/2208.08722#page=33) allows an equivariance equivalence and two invertible modifications. A module object lies in the original 2-category. An external module 2-category has its own objects, morphisms and 2-cells.
 
 For the linear comparison take A multifusion over an algebraically closed characteristic-zero field in the same universes as its module categories.
 

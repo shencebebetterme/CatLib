@@ -16,9 +16,9 @@ flowchart LR
 <a id="p101"></a>
 ### 101 · Theo Johnson-Freyd and Matthew Yu, [Fusion 2-categories with no line operators are grouplike](https://arxiv.org/abs/2010.07950) (2020)
 
-**Paper.** Under the strongly fusion hypotheses, indecomposable objects form a finite group up to equivalence.
+**Paper.** Over ℂ, [Theorem A](https://arxiv.org/pdf/2010.07950#page=1) treats `ΩC ≃ Vec`. The indecomposable objects form a finite group up to equivalence. For `ΩC ≃ sVec`, [Theorem B](https://arxiv.org/pdf/2010.07950#page=2) identifies this group as a central double cover of the component group.
 
-**In Lean.** For the graded model over an algebraically closed field, every simple object is equivalent to a unique delta object. Convolution of two deltas gives the delta at the product. Reversal of grades supplies both inverses. The endomorphism category of each simple object is linearly equivalent to finite-dimensional vector spaces. Distinct simple grades admit only zero 1-cells. The proofs use the [graded matrix and convolution calculations](../../CatLib/TwoCategory/Pointed/Graded/README.md). The abstract theorem for arbitrary strongly fusion inputs, including the fermionic case, remains outside this calculation.
+**In Lean.** For the graded model over an algebraically closed field, every simple object is equivalent to a unique delta object. Convolution of two deltas gives the delta at the product. Reversal of grades supplies both inverses. The endomorphism category of each simple object is linearly equivalent to finite-dimensional vector spaces. Distinct simple grades admit only zero 1-cells. The proofs use the [graded matrix and convolution calculations](../../CatLib/TwoCategory/Pointed/Graded/README.md). `Gray.IsStronglyFusion` uses the bosonic convention. The general proofs of Theorems A and B remain outside this calculation.
 
 <a id="p102"></a>
 ### 102 · Josep Elgueta, [Representation theory of 2-groups on finite dimensional 2-vector spaces](https://arxiv.org/abs/math/0408120) (2004)

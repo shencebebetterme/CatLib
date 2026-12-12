@@ -1,5 +1,6 @@
 import CatLib.TensorCategory.Semisimple.Recognition
 import CatLib.TensorCategory.Pivotal.SphericalTrace
+import CatLib.FusionCategory.Center.Trace
 import CatLib.Modular.MugerCriterion
 import CatLib.Modular.VerlindeOver
 import CatLib.Modular.DatumOfRibbon
@@ -52,6 +53,8 @@ theorem inverseTwist [CharZero k] (h : r.IsModular k) (i : SimpleClass C) :
 #print axioms isMultifusionCategory_iff_finite_semisimple
 #print axioms isFusionCategory_iff_multifusion_scalar_unit
 #print axioms isFusionCategory_iff_finite_semisimple_simple_unit
+#print axioms pivotal_unit_component
+#print axioms FusionCenter.twist_tensorUnit
 #print axioms spherical
 #print axioms muger
 #print axioms verlinde
@@ -65,5 +68,26 @@ open CatLib.TwoCategory.StateSum
 #print axioms TenJ.Geometry.partition_four_closures
 #print axioms Gauss.ordinary_iff
 #print axioms Gauss.admits_iff_ordinary
+
+/-- The same tetrahedron in the two lists has zero signed boundary,
+even for a chain with no cells. -/
+def cancellingCut : Gauss.Cut ([] : Chain (Fin 4)) where
+  pos := [id]
+  neg := [id]
+  balance := List.Perm.refl _
+
+/-- The support condition is necessary. Any nonidentity label on the
+extra slots extends to a flat field but fails the ordinary coloring test. -/
+theorem unsupported {G : Type*} [Group G] (g : G) (hg : g ≠ 1) :
+    Gauss.Admits cancellingCut (fun _ => g) ∧
+      ¬ ∃ f : Ordinary ([] : Chain (Fin 4)) G, Gauss.read cancellingCut f.val.val = fun _ => g := by
+  constructor
+  · exact ⟨fun _ _ => g, by simp [Flat], rfl⟩
+  · intro h
+    have i : Gauss.Port cancellingCut :=
+      ⟨(0,1),id,by simp [cancellingCut],0,rfl,rfl⟩
+    exact hg (((Gauss.ordinary_iff cancellingCut _).mp h).2 i (by simp [Edge]))
+
+#print axioms unsupported
 
 end AcademicStatements

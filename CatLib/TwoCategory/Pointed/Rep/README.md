@@ -63,8 +63,17 @@ The following declarations are in `Pointed.Rep`.
    `M ↦ Hom(induce hω H ψ hψ, M)`. `reconstruction` upgrades it to a
    biequivalence assuming all 2-condensation monads in `Rep hω` split.
 
-See [Ostrik, §§2–3](https://arxiv.org/pdf/math/0202130) for subgroup
-algebras and their tensor categories of bimodules.
+See [Ostrik, Example 2.1 and §3](https://arxiv.org/pdf/math/0202130#page=2)
+for subgroup algebras and their tensor categories of bimodules. CatLib
+uses the equation `ψ(x,y) ψ(xy,z) = ω(x,y,z) ψ(y,z) ψ(x,yz)` for the
+multiplication on homogeneous basis vectors. With the inhomogeneous
+differential having first factor `ψ(y,z)`, this reads `δψ = (ω|H)⁻¹`.
+
+The [higher double](../Double.lean) takes these **left** module
+bicategories at the centralizers. [Kong, Tian and Zhou, §3.1.2](https://arxiv.org/pdf/1905.04644#page=14)
+use right module categories. The transgressed cocycle agrees term by
+term. A comparison of the left and right module constructions would
+also have to account for the order of the tensor factors.
 
 ## Dependencies and validation
 

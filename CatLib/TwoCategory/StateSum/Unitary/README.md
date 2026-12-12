@@ -16,12 +16,14 @@ Reflecting the two triangle diagrams gives
 `DaggerBicategory.reverse`, an involutive correspondence between
 adjunctions `f ⊣ g` and `g ⊣ f`.
 
-`DaggerBicategory` only asks for the local involutions, compatibility
-with whiskering and unitary coherence. `CStarBicategory` uses the given
-local complex-linear C*-categories and bilinear composition. This
-provides conjugate linearity, positive squares and complete morphism
-norms satisfying the C*-identity, in the setting of
-[Chen, Hernández Palomares, Jones and Penneys, Definition 2.2](https://arxiv.org/abs/2105.12010).
+`DaggerBicategory` asks for local daggers, compatibility with whiskering
+and unitary coherence. This part works even without vector spaces of
+2-cells. [Chen, Hernández Palomares, Jones and Penneys, Definition 2.2](https://arxiv.org/pdf/2105.12010#page=5)
+also require conjugate linearity for their dagger. In CatLib this
+enters at `CStarBicategory`, with bilinear composition and local
+[C*-categories](../../../CategoryTheory/Dagger.lean). The latter carry
+positive squares and complete submultiplicative morphism norms satisfying
+the C*-identity. The paper describes the norm spectrally.
 
 * [Norm](Norm.lean) derives contractivity of complex-linear dagger
   functors through the induced star homomorphisms on endomorphism
