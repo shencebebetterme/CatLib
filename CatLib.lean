@@ -1,5 +1,9 @@
 module
 
+public import CatLib.FusionCategory.Center.InductionUnitCrossing
+public import CatLib.HopfAlgebra.AssociatedGraded.Bosonization
+public import CatLib.TensorCategory.Crossed.TannakianEmbedding
+public import CatLib.TensorCategory.Crossed.RecoverGauging
 public import CatLib.TensorCategory.Center.FactorizableCenter
 public import CatLib.Modular.PremodularTwistBound
 public import CatLib.FusionCategory.Grading.MonodromyDirect
