@@ -67,6 +67,20 @@ The book indexes import chapters in printed order. Open a chapter at its numbere
 | Tambara–Yamagami categories | [Construction](CatLib/Models/TambaraYamagami/Realization.lean), [classification](CatLib/Models/TambaraYamagami/ClassificationTheorem.lean), [equivalence criterion](CatLib/Models/TambaraYamagami/EquivalenceCriterion.lean), [Frobenius–Perron dimensions](CatLib/Models/TambaraYamagami/CategoricalDimension.lean), [pentagon criterion](CatLib/Models/TambaraYamagami/Pentagon.lean), [cyclic formulas](CatLib/Models/TambaraYamagami/Cyclic.lean), [Ising associator comparison](CatLib/Models/Ising/TambaraYamagami.lean), [rank-three through rank-six catalog identifications](CatLib/Models/TambaraYamagami/Catalog.lean) |
 | Lie groups, weights and representations | [Lie groups](CatLib/LieTheory/LieGroups.lean), [Weyl chambers](CatLib/LieTheory/RootSystem/Chambers.lean), [Verma modules](CatLib/LieTheory/HighestWeight/VermaModule.lean), [unitary representations](CatLib/RepresentationTheory/Unitary.lean) |
 
+### Choose a subject import
+
+Use `import CatLib` for the full library. [CatLib.lean](CatLib.lean) lists the subject imports.
+Each can be used independently. For a single construction, follow the imports in the subject file to its defining module.
+
+| Topic | Entry points |
+| --- | --- |
+| Category theory | [Abelian categories](CatLib/CategoryTheory/Abelian.lean) · [Monoidal categories](CatLib/CategoryTheory/Monoidal.lean) · [Eilenberg–Watts evaluation](CatLib/CategoryTheory/Linear/EilenbergWatts/Evaluation.lean) · [Full Eilenberg–Watts equivalence and balanced tensors](CatLib/CategoryTheory/Linear/EilenbergWatts.lean) |
+| Tensor categories | [Finite structure](CatLib/TensorCategory/FiniteStructure.lean) · [Centers](CatLib/TensorCategory/Center.lean) · [Reconstruction](CatLib/TensorCategory/Reconstruction.lean) · [Tannaka theory](CatLib/TensorCategory/Tannaka.lean) · [Gauging](CatLib/TensorCategory/Crossed.lean) |
+| Fusion categories | [Braiding and centralizers](CatLib/FusionCategory/Braided.lean) · [Dimensions](CatLib/FusionCategory/Dimension.lean) · [Gradings](CatLib/FusionCategory/Grading.lean) · [Finiteness](CatLib/FusionCategory/Finiteness.lean) · [Witt theory](CatLib/FusionCategory/Witt.lean) |
+| Hopf algebras and representations | [Pointed Hopf algebras](CatLib/HopfAlgebra/Pointed.lean) · [Quantum groups](CatLib/HopfAlgebra/Quantum.lean) · [Projective representations](CatLib/RepresentationTheory/Projective.lean) · [Interpolation](CatLib/RepresentationTheory/Interpolation.lean) |
+
+For example, [the grading client](Tests/GradingImports.lean) proves weak integrality and compares isocategorical groups without importing rank-three classification. For the prime-square classification, add `import CatLib.FusionCategory.Grading.PrimeSquareTransfer`.
+
 ### Choose a module category import
 
 For an algebra `A : Mon C`, the category `RightModules A.X` carries a **left action** of `C`.
@@ -77,6 +91,8 @@ any monoidal category. See the [module category guide](Phase2.md) for the hypoth
 | --- | --- |
 | Free modules, the forgetful functor and the action | [`CatLib.TensorCategory.Module.InternalRightModules`](CatLib/TensorCategory/Module/InternalRightModules.lean) |
 | Module functors, relative tensor products and reconstruction | [`CatLib.TensorCategory.Module`](CatLib/TensorCategory/Module.lean) |
+| Duals, Morita equivalences and induction | [`CatLib.TensorCategory.Module.Duality`](CatLib/TensorCategory/Module/Duality.lean) · [`CatLib.TensorCategory.Module.Morita`](CatLib/TensorCategory/Module/Morita.lean) |
+| Canonical algebras, Hochschild cohomology and rigidity | [`CatLib.TensorCategory.Module.Frobenius`](CatLib/TensorCategory/Module/Frobenius.lean) · [`CatLib.TensorCategory.Module.Cohomology`](CatLib/TensorCategory/Module/Cohomology.lean) |
 | Algebras in a fusion category without a braiding | [`CatLib.FusionCategory.AlgebraModules`](CatLib/FusionCategory/AlgebraModules.lean) |
 | Dual categories, categorical Morita equivalence and relative Deligne products | [`CatLib.FusionCategory.Morita`](CatLib/FusionCategory/Morita.lean) |
 | Tensor products of right modules over commutative algebras, local modules and condensation | [`CatLib.FusionCategory.Condensation`](CatLib/FusionCategory/Condensation.lean) |

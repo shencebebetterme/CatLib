@@ -45,6 +45,14 @@ to collect these files for clients. Keep a standalone test with only the intende
 When an unwanted dependency has previously slipped in, use `assert_not_exists` on a
 representative declaration as in [the foundation tests](Tests/ModuleFoundations.lean).
 
+To export a new result through `import CatLib`, add its `public import` to the closest
+[subject entry point](README.md#choose-a-subject-import). For example,
+[`CatLib.TensorCategory.Module.Cohomology`](CatLib/TensorCategory/Module/Cohomology.lean)
+collects Hochschild calculations and the Ocneanu vanishing theorem. Keep applications
+that use low-rank classification separate from general constructions. The
+[grading client](Tests/GradingImports.lean) checks this boundary and the
+[root client](Tests/SubjectExports.lean) checks that the applications remain accessible.
+
 Write formulas in Lean comments using Unicode notation in backticks. For example, the two
 maps in the regular module adjunction are `f ↦ η[A] ≫ f.f` and `g ↦ (λ_ A).inv ≫ g ▷ A ≫ M.a`.
 Include a short explanation of the objects and the role of the maps.

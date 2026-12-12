@@ -1,0 +1,39 @@
+module
+
+public import CatLib.HopfAlgebra.AntipodeComultiplication
+public import CatLib.HopfAlgebra.AntipodeInvolutive
+public import CatLib.HopfAlgebra.BasicAlgebraUniqueness
+public import CatLib.HopfAlgebra.Cartier.MilnorMoore
+public import CatLib.HopfAlgebra.Cartier.SmashProduct
+public import CatLib.HopfAlgebra.CoendCongr
+public import CatLib.HopfAlgebra.CosemisimpleCharZero
+public import CatLib.HopfAlgebra.EnvelopingInjection
+public import CatLib.HopfAlgebra.FiniteDualCoalgebra
+public import CatLib.HopfAlgebra.Functions.Classification
+public import CatLib.HopfAlgebra.Functions.Monoid
+public import CatLib.HopfAlgebra.Functions.Quasitriangular
+public import CatLib.HopfAlgebra.GroupAlgebraIntegral
+public import CatLib.HopfAlgebra.IntegralPairingRight
+public import CatLib.HopfAlgebra.IntegralPairingTrace
+public import CatLib.HopfAlgebra.LarsonRadfordInvolutive
+public import CatLib.HopfAlgebra.Lifting.DiagonalCommutator
+public import CatLib.HopfAlgebra.Lifting.EtingofGelaki
+public import CatLib.HopfAlgebra.Opposite
+public import CatLib.HopfAlgebra.PassmanQuinn
+public import CatLib.HopfAlgebra.Pointed
+public import CatLib.HopfAlgebra.PrimeDimension
+public import CatLib.HopfAlgebra.PrimeDimensionClassification
+public import CatLib.HopfAlgebra.PrimeDimensionField
+public import CatLib.HopfAlgebra.PrimeSquareDimension
+public import CatLib.HopfAlgebra.Primitive.Enveloping
+public import CatLib.HopfAlgebra.Primitive.Operations
+public import CatLib.HopfAlgebra.Primitive.Symmetric
+public import CatLib.HopfAlgebra.Quantum
+public import CatLib.HopfAlgebra.Reduced.Basic
+public import CatLib.HopfAlgebra.Representations
+public import CatLib.HopfAlgebra.SymmetricCocycle
+public import CatLib.HopfAlgebra.Takeuchi
+public import CatLib.HopfAlgebra.TensorAntipode
+public import CatLib.HopfAlgebra.WittBialgebraLift
+
+/-! # Hopf algebras, structure theorems and representations -/

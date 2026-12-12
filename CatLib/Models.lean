@@ -15,6 +15,7 @@ public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.Twist.GradingGroup
 public import CatLib.Models.Fibonacci
 public import CatLib.Models.FiniteVectorSpaces.Dimension
+public import CatLib.Models.FiniteVectorSpaces.Growth
 public import CatLib.Models.GradedVec.ParityTwist
 public import CatLib.Models.Ising
 public import CatLib.Models.RankFive.Pointed
@@ -29,6 +30,7 @@ public import CatLib.Models.RankTwo.Realizations
 public import CatLib.Models.SlTwo.Catalog
 public import CatLib.Models.TambaraYamagami
 public import CatLib.Models.TambaraYamagami.Catalog
+public import CatLib.Models.TambaraYamagami.Integrality
 public import CatLib.Models.GradedVec.Twist.DoubleRepresentationGroup
 public import CatLib.Models.GradedVec.Twist.DoubleSubcategoryOrder
 

@@ -1,10 +1,23 @@
 module
 
+-- Ribbon structure, categorical traces and nondegeneracy
 public import CatLib.Modular.HopfLink
+public import CatLib.Modular.MugerCriterion
+public import CatLib.Modular.PremodularTwistBound
+public import CatLib.Modular.VafaCentralChargeBound
+public import CatLib.Modular.FusionTraceInteger
+
+-- Modular data and choices of normalization
 public import CatLib.Modular.DatumArithmetic
 public import CatLib.Modular.DatumOfRibbon
 public import CatLib.Modular.GaussSumTorsion
 public import CatLib.Modular.NormalizedRibbon
+public import CatLib.Modular.NormalizedChoices
+public import CatLib.Modular.NormalizedFusionChoices
+public import CatLib.Modular.NormalizedRibbonComparison
+public import CatLib.Modular.NormalizedVerlinde
+
+-- Examples, Verlinde formulas and Galois actions
 public import CatLib.Modular.SphericalClassEquation
 public import CatLib.Modular.SignedFourierBounds
 public import CatLib.Modular.SlTwo
