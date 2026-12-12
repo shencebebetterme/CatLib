@@ -39,7 +39,7 @@ flowchart TD
 ### 01 · Erik Verlinde, [Fusion rules and modular transformations in 2D conformal field theory](https://doi.org/10.1016/0550-3213(88)90603-7) (1988)
 
 **Categorical form.** A modular ribbon fusion category over an algebraically closed field has
-`D Nᵢⱼᵐ = ∑ₐ Sₐᵢ Sₐⱼ Sₐ,ₘᘁ / dₐ`. The left side counts the copies of a simple in a tensor product, so this tests proposed fusion rules against braiding data. [`fusionMatrix_conjugation_over` and `categorical_verlinde_over`](../../CatLib/Modular/VerlindeOver.lean) prove simultaneous diagonalization and inversion. Identifying a CFT character transformation with the categorical matrix lies outside this result.
+`D Nᵢⱼᵐ = ∑ₐ Sₐᵢ Sₐⱼ Sₐ,ₘᘁ / dₐ`. Here `Nᵢⱼᵐ` counts copies of `m` in `i ⊗ j`. Its image in the ground field enters the formula, which tests proposed fusion rules against braiding data. [`fusionMatrix_conjugation_over` and `categorical_verlinde_over`](../../CatLib/Modular/VerlindeOver.lean) prove simultaneous diagonalization and inversion. Identifying a CFT character transformation with the categorical matrix lies outside this result.
 
 <a id="p02"></a>
 
