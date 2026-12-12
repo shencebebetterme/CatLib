@@ -7,7 +7,7 @@ public import Mathlib.CategoryTheory.Linear.FunctorCategory
 /-! # Transposition on the endomorphism algebra (EGNO §5.3)
 
 EGNO's left dual `X*` is Mathlib's `Xᘁ`, with coevaluation into `X ⊗ Xᘁ`.
-Transporting this exact pairing along the strong monoidal functor lets us
+Transporting this exact pairing along the separable Frobenius functor lets us
 transpose an endomorphism on `F(Xᘁ)` directly to one on `F(X)`. No choice of a
 basis, second duality, or finiteness of the source is required.
 -/
@@ -44,7 +44,8 @@ theorem eq_of_coevaluation (p : ExactPairing V W) {f g : V ⟶ U}
 end Pairing
 
 variable (k : Type w) [Field k] {C : Type*} [Category* C] [MonoidalCategory C]
-    (F : C ⥤ ModuleCat.{w} k) [F.Monoidal] [RightRigidCategory C]
+    (F : C ⥤ ModuleCat.{w} k) [F.LaxMonoidal] [F.OplaxMonoidal] [IsSeparableFrobenius F]
+    [RightRigidCategory C]
 
 /-- The component of the antipode at `X` is the transpose of the component at
 `Xᘁ`, taken with respect to the transported pairing. -/

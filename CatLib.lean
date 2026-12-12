@@ -1,6 +1,12 @@
 module
 
 public import CatLib.RepresentationTheory.Projective.Centralizer
+public import CatLib.HopfAlgebra.Weak.Ordinary
+public import CatLib.TensorCategory.Reconstruction.Weak.Reconstruction
+public import CatLib.TensorCategory.Reconstruction.Weak.TensorConstraints
+public import CatLib.TensorCategory.Reconstruction.Weak.TensorImage
+public import CatLib.TensorCategory.Module.RegularDeligneInduction
+public import CatLib.TensorCategory.Module.PairCenter
 public import CatLib.TensorCategory.DeligneFusion
 public import CatLib.RepresentationTheory.Reductive
 public import CatLib.RepresentationTheory.ChevalleyGroup

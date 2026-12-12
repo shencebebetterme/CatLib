@@ -1,6 +1,12 @@
 module
 
 public import CatLib.RepresentationTheory.Projective.Centralizer
+public import CatLib.HopfAlgebra.Weak.Ordinary
+public import CatLib.TensorCategory.Reconstruction.Weak.Reconstruction
+public import CatLib.TensorCategory.Reconstruction.Weak.TensorConstraints
+public import CatLib.TensorCategory.Reconstruction.Weak.TensorImage
+public import CatLib.TensorCategory.Module.RegularDeligneInduction
+public import CatLib.TensorCategory.Module.PairCenter
 public import CatLib.CategoryTheory.Monoidal.ActionEquiv
 public import CatLib.TensorCategory.Module.LinearActionEquiv
 public import CatLib.TensorCategory.Module.DirectSum
@@ -772,11 +778,19 @@ end
 #check Center.forget
 
 -- Proposition 7.13.8 · p. 163. The center identifies with endofunctors of C as
--- a regular C-bimodule, and is finite for every finite multitensor C. Partial proof.
+-- a regular C-bimodule, and is finite for every finite multitensor C.
 -- The equivalence is linear and monoidal. Evaluating the right lineator of X ↦ X ⊗ Z
 -- at the unit gives (7.44). The end applied to an injective cogenerator gives finiteness.
--- This uses the two commuting actions of 7.1.7. The comparison with the single action
--- of a separately constructed monoidal Deligne product in Exercise 7.4.3 is outstanding.
+-- Lift the sandwich action to the entire monoidal Deligne product. Restriction to
+-- pure pairs recovers the two commuting lineators and is a tensor equivalence.
+#check actionRight_preservesFiniteLimits
+#check InternalHochschild.deligneAction
+#check InternalHochschild.deligneRegularEnvelopingAction
+#check InternalHochschild.deligneLinearModule
+#check InternalHochschild.RegularEnvelopingAction.dualCenterEquivalence
+#check InternalHochschild.centerEquivalence
+#check InternalHochschild.centerEquivalence_monoidal
+#check InternalHochschild.centerEquivalence_linear
 #check BimoduleFunctor.regularCenterEquivalence
 #check BimoduleFunctor.regularCenter_monoidal
 #check BimoduleFunctor.regularCenter_linear
@@ -920,10 +934,17 @@ end
 -- The faithful exact module category in this section is finite.
 
 -- Theorem 7.16.1 · p. 166. The dual of C ⊠ C*_M at a finite faithful exact
--- module category M is canonically equivalent to Z(C). Partial proof. Apply
--- 7.12.11 to the simultaneous endofunctors and recover (7.49) from the two
--- lineators. As for 7.13.8, identifying this with the action of the monoidal
--- Deligne product still requires the comparison of Exercise 7.4.3.
+-- module category M is canonically equivalent to Z(C). Extend (X,F) ↦ F(X ⊙ −)
+-- along the Deligne functor. Restriction recovers the two commuting lineators.
+-- Apply 7.12.11 to the simultaneous endofunctors and recover (7.49).
+#check DualModuleCategory.PairEvaluation.pureMonoidal
+#check DualModuleCategory.PairEvaluation.extension
+#check DualModuleCategory.PairEvaluation.simultaneous
+#check DualModuleCategory.PairEvaluation.linearModule
+#check DualModuleCategory.SimultaneousAction.dualBimoduleEquivalence
+#check DualModuleCategory.SimultaneousAction.dualCenterEquivalence
+#check DualModuleCategory.deligneCenterEquivalence
+#check DualModuleCategory.deligneCenterEquivalence_tensor
 #check DualModuleCategory.simultaneousActionIsEquivalence
 #check DualModuleCategory.bimoduleCenterEquivalence
 #check DualModuleCategory.bimoduleCenterEquivalence_linear
@@ -944,10 +965,14 @@ end
 -- Remark 7.16.4 · p. 167. The equivalence of centers preserves braiding, as proved in 8.5.3.
 
 -- Proposition 7.16.5 · p. 167. FI(𝟙) is the tensor image of *A and, for a
--- finite tensor category, FPdim(I(𝟙)) = FPdim(C). Partial proof. Part (i) follows
--- from (7.38) at the unit given the remaining comparison over evaluation in
--- 7.13.8. Part (ii) holds without that input. Test the induction end against
--- projective covers and sum the multiplicities, even for arbitrary I(V).
+-- finite tensor category, FPdim(I(𝟙)) = FPdim(C). For (i) apply (7.38)
+-- at the unit. The equivalence in 7.13.8 preserves evaluation there.
+-- For (ii) test the induction end against projective covers and sum the
+-- multiplicities. This argument works for arbitrary I(V).
+#check InternalHochschild.RegularEnvelopingAction.exactAction
+#check InternalHochschild.RegularEnvelopingAction.evaluationIso
+#check InternalHochschild.RegularEnvelopingAction.inductionUnitIso
+#check InternalHochschild.deligneInductionUnitIso
 #check DualModuleCategory.reverseInternalHomComparison
 #check CentralEnd.inductionUnitIso
 #check SimpleProjectiveCovers.natTransEquiv
@@ -1389,17 +1414,57 @@ end
 
 /-! ### §7.23. Weak Hopf algebras -/
 
--- Definition 7.23.1 · p. 186. Definition in prose. A weak Hopf algebra has multiplicative
+-- Definition 7.23.1 · p. 186. A weak Hopf algebra has multiplicative
 -- coproduct, weak unit and counit identities, and an antipode satisfying the two counital
 -- identities and the weak convolution-inverse identity (7.83–7.88).
+#check IsWeakBialgebra
+#check IsWeakAntipode
+#check IsWeakHopfAlgebra
+#check WeakBialgebra.target
+#check WeakBialgebra.source
+
+-- Exercise 7.23.2(ii). Unital coproduct and multiplicative counit are
+-- equivalent. On a nonzero algebra either gives an ordinary Hopf algebra.
+#check IsWeakBialgebra.comul_one_iff_counit_mul
+#check IsWeakBialgebra.counit_one_of_comul_one
+#check IsWeakHopfAlgebra.ofHopfAlgebra
+#check IsWeakHopfAlgebra.toHopfAlgebra
+
+-- Exercise 7.23.5, tensor product construction. The image of Δ(1) carries
+-- the action via Δ. The constraints below in 7.23.11 concern reconstructed A.
+#check WeakBialgebra.tensorSpace
+#check IsWeakBialgebra.tensor
+#check IsWeakBialgebra.tensor_ρ
+#check IsWeakBialgebra.tensorMap
 
 -- Remark 7.23.10 · p. 188. Every weak Hopf algebra arises by twisting a regular one with the same
 -- multiplication.
 
--- Proposition 7.23.11 · p. 188. Statement only. The algebra Endₖ(F) reconstructs
--- C as representations of a weak Hopf algebra with base R. EGNO credits Szlachányi.
--- Exercise 7.23.12 indicates how a separability idempotent lifts the coproduct.
--- The weak antipode and the tensor equivalence over the general base remain open here.
+-- Proposition 7.23.11 · p. 188. The algebra Endₖ(F) reconstructs C as
+-- representations of a weak Hopf algebra with base R (Szlachányi). Present
+-- the tensor functor to R-bimodules by its balanced tensor products. Following
+-- Exercise 7.23.12, split these using a separability idempotent. Weighted
+-- matrix traces work even when a block size vanishes in k. Duality gives
+-- the weak antipode. The comparison identifies the unit with the target
+-- base and the tensor product with the image of Δ(1), including constraints.
+#check BimoduleTensor
+#check FrobeniusSystem.exists_of_semisimple
+#check BimoduleTensor.split_μ
+#check BimoduleTensor.isSeparableFrobenius
+#check FiberEnd.Weak.coalgebra
+#check FiberEnd.Weak.isWeakBialgebra
+#check FiberEnd.Weak.isWeakAntipode
+#check BimoduleTensor.baseEquiv
+#check BimoduleTensor.target_range
+#check BimoduleTensor.unit_action
+#check FiberEnd.Weak.comparisonMonoidal
+#check FiberEnd.Weak.merge_action_split
+#check FiberEnd.Weak.tensorIso
+#check FiberEnd.Weak.tensorIso_natural
+#check FiberEnd.Weak.split_associator
+#check FiberEnd.Weak.split_leftUnitor
+#check FiberEnd.Weak.split_rightUnitor
+#check BimoduleTensor.reconstruction
 
 /-! ### §7.24. Bibliographical notes -/
 

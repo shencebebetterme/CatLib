@@ -22,16 +22,13 @@ set_option backward.isDefEq.respectTransparency false
 
 universe w
 variable (k : Type w) [Field k] {C : Type*} [Category* C] [MonoidalCategory C]
-    (F : C ⥤ ModuleCat.{w} k) [F.Monoidal]
+    (F : C ⥤ ModuleCat.{w} k)
 
-private theorem app_unit_eq_smul (a : End F) :
-    a.asHom.app (𝟙_ C) = counit k F a • 𝟙 _ :=
-  ModuleCat.hom_ext (LinearMap.ext (app_unit k F a))
+section Frobenius
 
-variable [Abelian C] [Linear k C] [FiniteAbelianCategory k C] [RightRigidCategory C]
-
-section LeftExact
-variable [F.Additive] [F.Linear k] [PreservesFiniteLimits F] [∀ X, FiniteDimensional k (F.obj X)]
+variable [F.LaxMonoidal] [F.OplaxMonoidal] [IsSeparableFrobenius F]
+    [Abelian C] [Linear k C] [FiniteAbelianCategory k C] [RightRigidCategory C]
+    [F.Additive] [F.Linear k] [PreservesFiniteLimits F] [∀ X, FiniteDimensional k (F.obj X)]
 
 /-- EGNO (5.3), tested by precomposing with the cup. For a pure tensor `a ⊗ b`,
 transpose the action of `b` across the cup to obtain `a S(b)`. -/
@@ -63,6 +60,19 @@ theorem mul_antipode_evaluation (X : C) (t : End F ⊗[k] End F) :
     change F.obj (Xᘁ) ◁ (b.asHom.app X ≫ (antipode k F a).asHom.app X) ≫ _ = _
     rw [whiskerLeft_comp, Category.assoc, antipode_evaluation, ← Category.assoc,
       ← tensorHom_def']
+
+end Frobenius
+
+variable [F.Monoidal]
+
+private theorem app_unit_eq_smul (a : End F) :
+    a.asHom.app (𝟙_ C) = counit k F a • 𝟙 _ :=
+  ModuleCat.hom_ext (LinearMap.ext (app_unit k F a))
+
+variable [Abelian C] [Linear k C] [FiniteAbelianCategory k C] [RightRigidCategory C]
+
+section LeftExact
+variable [F.Additive] [F.Linear k] [PreservesFiniteLimits F] [∀ X, FiniteDimensional k (F.obj X)]
 
 /-- EGNO (5.4). The action of the coproduct on a coevaluation is multiplication
 by the counit. -/
