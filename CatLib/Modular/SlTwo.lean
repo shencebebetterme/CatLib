@@ -12,5 +12,5 @@ public import CatLib.Modular.SlTwo.EvenFusion
 `CatLib.SlTwo.SU2 k` is the modular tensor category and
 `CatLib.SlTwo.SU2.Hilbert k` is its unitary realization. The low-level
 files also give closed formulas for the semion and Ising examples.
-For a guide to the proofs and numerical conventions see `results.SlTwo`.
+For a guide to the proofs and numerical conventions see `results.Models.SlTwo`.
 -/

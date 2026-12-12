@@ -1,4 +1,4 @@
-import results.AlgebraObjectsAndModules
+import results.Algebras.AlgebraObjectsAndModules
 
 open CategoryTheory MonoidalCategory Limits CatLib
 

@@ -1,4 +1,4 @@
-import results.PointedAndGroupTheoretical
+import results.Models.PointedAndGroupTheoretical
 
 open CatLib CategoryTheory
 

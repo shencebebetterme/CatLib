@@ -10,9 +10,9 @@ nondegenerate when its transparent objects form `Vec`.
 
 | Target | Proved statement and entry point |
 | --- | --- |
-| 1 | The Deligne product exists for finite split semisimple inputs, including the underlying categories of every pair of fusion categories in this phase. The universal property includes all natural transformations. The extension to general finite abelian inputs remains open. [Deligne product](results/DeligneTensorProduct.lean) |
+| 1 | The Deligne product exists for finite split semisimple inputs, including the underlying categories of every pair of fusion categories in this phase. The universal property includes all natural transformations. The extension to general finite abelian inputs remains open. [Deligne product](results/Foundations/DeligneTensorProduct.lean) |
 | 2 | For every pair of fusion categories over an algebraically closed field, finite sums of pure pairs form a fusion Deligne product. Tensor and duals on pure pairs are componentwise. Both object and global FP dimensions multiply. [Fusion product](CatLib/FusionCategory/DeligneProduct.lean), [model-independent dimension formulas](CatLib/FusionCategory/Dimension/Deligne.lean) |
-| 3 | The centralizer of a collection is a full replete braided fusion subcategory. The Müger center has the inherited symmetric structure. [Centralizers](results/ModularCategories.lean) |
+| 3 | The centralizer of a collection is a full replete braided fusion subcategory. The Müger center has the inherited symmetric structure. [Centralizers](results/Modular/ModularCategories.lean) |
 | 4 | Invertibility of the ribbon S-matrix is equivalent to triviality of the Müger center over every algebraically closed field of characteristic zero. [S-matrix criterion](CatLib/Modular/MugerCriterion.lean) |
 | 5 | For every fusion subcategory, $\mathrm{FPdim}(D)\mathrm{FPdim}(D')=\mathrm{FPdim}(C)\mathrm{FPdim}(D\cap C')$. Restriction to the relative center computes the nondegenerate case. Passing to the two sections in the Drinfeld center gives the ambient-transparent factor. [Centralizer dimension formula](CatLib/FusionCategory/Dimension/CentralizerFormula.lean) |
 | 6 | For every fusion subcategory, $D''=D\vee C'$. In particular $D''=D$ when the ambient category is nondegenerate. [Double centralization](CatLib/FusionCategory/MugerDoubleCentralizer.lean) |

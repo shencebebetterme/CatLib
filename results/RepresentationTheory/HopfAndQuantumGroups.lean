@@ -83,7 +83,7 @@ twisted double illustrates how an associator modifies coassociativity.
 Fix a finite group G, a field k and a normalized associator cocycle
 `ω : G → G → G → kˣ`. Write `E(g,x)` for the basis element indexed by `(g,x)`.
 The full quasi-Hopf theorem and the braided equivalence for its representations
-are in `results.PointedAndGroupTheoretical`.
+are in `results.Models.PointedAndGroupTheoretical`.
 -/
 
 -- The flux projections `p_g = E(g,1)` form a complete orthogonal family.

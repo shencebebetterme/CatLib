@@ -19,7 +19,7 @@ The targets below use a finite group `G` and an algebraically closed field `k` o
 
 ## What the Lean results establish
 
-[Symmetry and gauging](results/CategoricalSymmetry.lean) covers coherent actions, induction and averaging, Deligne reconstruction over `ℂ`, both monoidal descent comparisons and the nondegeneracy criterion. [Gradings and the central series](results/FusionSubcategoriesAndGradings.lean) covers the universal grading, the iterated adjoint construction and implications between the nilpotence conditions.
+[Symmetry and gauging](results/Symmetry/CategoricalSymmetry.lean) covers coherent actions, induction and averaging, Deligne reconstruction over `ℂ`, both monoidal descent comparisons and the nondegeneracy criterion. [Gradings and the central series](results/Fusion/FusionSubcategoriesAndGradings.lean) covers the universal grading, the iterated adjoint construction and implications between the nilpotence conditions.
 
 ### Symmetric fusion categories
 
@@ -38,7 +38,7 @@ The central functor `V ↦ V ⊙ 𝟙` embeds `Rep(G)` in `Z(Cᴳ)`. Its image o
 
 ### From homogeneous multiplication to fusion categories
 
-The [extension reader](results/FusionExtensions.lean) organizes the following constructions.
+The [extension reader](results/Symmetry/FusionExtensions.lean) organizes the following constructions.
 
 1. For a faithful grading, restriction of the tensor product realizes `C_g ⊠_(C₁) C_h ≃ C_(g*h)`. The proof extends balanced functors from pure tensors to retracts and transports both outer module actions. This gives inverse bimodule pairs, classes and coherent multiplication maps.
 2. Conversely the homogeneous pieces may be given as a linear category with orthogonal fibers and coherent multiplication. Each fiber has a finite semisimple model. The unit has scalar endomorphisms and splits off a product of degrees `g⁻¹,g` for every `g`. Duals are required only in degree one. Adjoint functors for tensoring assemble from the pieces and yield the remaining duals.

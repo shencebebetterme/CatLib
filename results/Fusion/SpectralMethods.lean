@@ -8,8 +8,8 @@ public import CatLib.NumberTheory.MaclaurinBounds
 
 /-! # Eigenvalues, traces and reconstruction from finite data
 
-For applications to fusion matrices see `results.GrothendieckRingsAndDimensions`.
-For Gram matrices of restriction from the center see `results.CenterInduction`.
+For applications to fusion matrices see `results.Fusion.GrothendieckRingsAndDimensions`.
+For Gram matrices of restriction from the center see `results.Modular.CenterInduction`.
 -/
 
 /-! ## Perron–Frobenius theory -/

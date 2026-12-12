@@ -35,7 +35,7 @@ uses a braiding and a commutative algebra for this purpose.
 | Balanced tensor product and reconstruction → Morita equivalence | Two algebra objects are linked by mutually inverse bimodules under relative tensor product exactly when their right module categories are equivalent as module categories. |
 | Action on simples → dimensions | For a nonzero indecomposable finite semisimple module category, there is a unique positive additive dimension on objects with \(d(X\triangleright m)=\operatorname{FPdim}(X)d(m)\) and \(\sum_{s\text{ simple}}d(s)^2=\operatorname{FPdim}(\mathcal C)\). |
 
-The [algebra and module reader](results/AlgebraObjectsAndModules.lean) collects the Lean
+The [algebra and module reader](results/Algebras/AlgebraObjectsAndModules.lean) collects the Lean
 entry points for all nine rows. Several statements hold more generally.
 
 - [Semisimplicity](CatLib/TensorCategory/Module/ModuleSemisimplicity.lean) works over

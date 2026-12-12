@@ -20,7 +20,7 @@ linear, strong monoidal and braided.
 
 1. **Module functors and transformations.** The category `Fun_C(M,N)` and its
    full subcategory of right-exact linear functors exist. Evaluation gives
-   `Fun_C(C,M) ≌ M` for every left action. [Module functors](results/CategoricalMoritaTheory.lean)
+   `Fun_C(C,M) ≌ M` for every left action. [Module functors](results/Algebras/CategoricalMoritaTheory.lean)
 2. **Dual category.** `DualModuleCategory C M k` has the right-exact linear
    module endofunctors as objects, with tensor `F ⊗ G = F ∘ G`.
    For the regular module, `X ↦ (− ⊗ X)` is a linear strong monoidal
@@ -241,6 +241,6 @@ linear, strong monoidal and braided.
     isomorphism. [Center transport](CatLib/FusionCategory/Morita/CentralAction.lean) is defined on all invertible bimodule classes. The [translation comparison](CatLib/FusionCategory/Morita/CenterTranslation.lean) characterizes the resulting equivalence by `Z • m ≅ m • F(Z)`. Its bijectivity on classes remains open.
     [Braided autoequivalence group](CatLib/TensorCategory/BraidedAutoequivalence.lean).
 
-[Selected declarations](results/CategoricalMoritaTheory.lean) · [Standalone client](Tests/CategoricalMorita.lean).
+[Selected declarations](results/Algebras/CategoricalMoritaTheory.lean) · [Standalone client](Tests/CategoricalMorita.lean).
 See Etingof, Gelaki, Nikshych and Ostrik, [*Tensor Categories*, §§7.12–7.16](https://math.mit.edu/~etingof/egnobookfinal.pdf),
 and Etingof, Nikshych and Ostrik, [*Fusion categories and homotopy theory*, Theorem 1.1](https://arxiv.org/abs/0909.3140).

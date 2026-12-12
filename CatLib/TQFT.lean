@@ -28,9 +28,9 @@ public import CatLib.TQFT.TreeMoves
 `CatLib.TQFT.RibbonTangle.evaluate` interprets typed diagrams in a ribbon
 category. The empty coupon signature gives the closed diagram value
 `CatLib.TQFT.LinkDiagram.value`. For a guide to these declarations and
-the scope of the algebraic surgery results, see `results.RibbonDiagrams`.
+the scope of the algebraic surgery results, see `results.TQFT.RibbonDiagrams`.
 
-`results.SurfaceStates` covers categorical sewing, fusion trees and the
-higher-genus Verlinde formula. `results.FiniteGaugeTheory` covers the
+`results.TQFT.SurfaceStates` covers categorical sewing, fusion trees and the
+higher-genus Verlinde formula. `results.TQFT.FiniteGaugeTheory` covers the
 untwisted finite path integral and its trace and vacuum calculations.
 -/

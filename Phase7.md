@@ -2,7 +2,7 @@
 
 ## Statements and dependencies
 
-Work over an algebraically closed field of characteristic zero. The [Witt reader](results/Witt.lean) and [super-Witt reader](results/SuperWitt.lean) list the checked Lean declarations. Equivalences are linear braided tensor equivalences.
+Work over an algebraically closed field of characteristic zero. The [Witt reader](results/WittTheory/Witt.lean) and [super-Witt reader](results/WittTheory/SuperWitt.lean) list the checked Lean declarations. Equivalences are linear braided tensor equivalences.
 
 ## Ordinary Witt classes
 

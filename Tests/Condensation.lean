@@ -1,4 +1,4 @@
-import results.AnyonCondensation
+import results.Algebras.AnyonCondensation
 
 open CategoryTheory MonoidalCategory CatLib
 noncomputable section

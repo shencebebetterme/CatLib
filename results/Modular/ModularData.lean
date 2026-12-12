@@ -64,7 +64,7 @@ by the inverse twist in this convention.
 
 /-! ## The affine sl₂ tables at every level
 
-The reader `results.SlTwo` connects these formulas to `SU2 k` and its unitary
+The reader `results.Models.SlTwo` connects these formulas to `SU2 k` and its unitary
 model. In particular `SU2.normalizedS_eq` identifies the unitary sine matrix
 with the rescaled categorical trace of the double braiding.
 -/

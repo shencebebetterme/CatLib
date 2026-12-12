@@ -68,7 +68,7 @@ public import CatLib.Models.TambaraYamagami.Dimension
 #check CatLib.TambaraYamagami.fpDim_eq
 #check CatLib.TambaraYamagami.globalFPDim_eq
 
--- See `results.TambaraYamagami` for the categorical classification,
+-- See `results.Models.TambaraYamagami` for the categorical classification,
 -- including both choices of sign and the Ising associator.
 
 /-! ## Further realizations by fusion tables -/

@@ -13,7 +13,7 @@ The goals below distinguish infinitesimal rigidity from finiteness up to equival
 
 ## Verified statements and their scope
 
-Import [CatLib.Rigidity](CatLib/Rigidity.lean) for the development. The readers cover [deformations](results/DavydovYetter.lean), [Ocneanu finiteness](results/OcneanuFiniteness.lean), [modular rank-finiteness](results/ModularRankFiniteness.lean), [divisibility](results/RigidityAndFiniteness.lean) and [categorification obstructions](results/CategorificationObstructions.lean). Run `lake build` for the library and readers. Each linked standalone client can be checked separately, for example with `lake env lean Tests/Categorifications.lean`.
+Import [CatLib.Rigidity](CatLib/Rigidity.lean) for the development. The readers cover [deformations](results/Finiteness/DavydovYetter.lean), [Ocneanu finiteness](results/Finiteness/OcneanuFiniteness.lean), [modular rank-finiteness](results/Finiteness/ModularRankFiniteness.lean), [divisibility](results/Finiteness/RigidityAndFiniteness.lean) and [categorification obstructions](results/Finiteness/CategorificationObstructions.lean). Run `lake build` for the library and readers. Each linked standalone client can be checked separately, for example with `lake env lean Tests/Categorifications.lean`.
 
 ### Rigidity and divisibility
 

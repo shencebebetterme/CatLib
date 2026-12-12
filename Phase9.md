@@ -61,16 +61,16 @@ D6 + module and bimodule categories → 9F  Boundaries and defects
 
 | Need | Start here | Check before extending |
 | --- | --- | --- |
-| Coherence and evaluation | Mathlib `CategoryTheory.Monoidal.Free.Coherence`, `CategoryTheory.Monoidal.Braided.Basic`, [pivotal and ribbon reader](results/PivotalAndRibbon.lean) | Reuse monoidal coherence, Yang–Baxter, cyclicity and duality of traces. |
-| Fusion coordinates | [Fusion spaces](results/FusionSpaces.lean), [matrix pentagon](CatLib/FusionCategory/FusionMultiplicity/Associator.lean), [inverse matrices](CatLib/FusionCategory/FusionMultiplicity/Symbols.lean), [basis changes](CatLib/FusionCategory/Deformation/AssociatorBlocks.lean) | The recoupling API includes arbitrary multiplicities. Identify its coordinates with the actual Hom spaces used below. |
+| Coherence and evaluation | Mathlib `CategoryTheory.Monoidal.Free.Coherence`, `CategoryTheory.Monoidal.Braided.Basic`, [pivotal and ribbon reader](results/Foundations/PivotalAndRibbon.lean) | Reuse monoidal coherence, Yang–Baxter, cyclicity and duality of traces. |
+| Fusion coordinates | [Fusion spaces](results/Models/FusionSpaces.lean), [matrix pentagon](CatLib/FusionCategory/FusionMultiplicity/Associator.lean), [inverse matrices](CatLib/FusionCategory/FusionMultiplicity/Symbols.lean), [basis changes](CatLib/FusionCategory/Deformation/AssociatorBlocks.lean) | The recoupling API includes arbitrary multiplicities. Identify its coordinates with the actual Hom spaces used below. |
 | Dimensions | [Simple dimensions](CatLib/TensorCategory/Pivotal/SimpleDimension.lean), [pivotal dimensions](CatLib/TensorCategory/Pivotal/PivotalDimension.lean), [global dimension](CatLib/FusionCategory/Dimension/GlobalDimension.lean) | Use `FusionCenter.categoricalDimOfIso_ne_zero` after identifying the spherical sum with the categorical dimension. |
-| Handles, modular matrices and actions | [Handle object](CatLib/Modular/HopfLink.lean), [modular data](results/ModularData.lean), [genus-one representations](results/IndicatorsAndCongruence.lean) | CatLib uses the positive Hopf matrix and inverse twist for its modular generators. The BK matrix reverses one color. |
+| Handles, modular matrices and actions | [Handle object](CatLib/Modular/HopfLink.lean), [modular data](results/Modular/ModularData.lean), [genus-one representations](results/Modular/IndicatorsAndCongruence.lean) | CatLib uses the positive Hopf matrix and inverse twist for its modular generators. The BK matrix reverses one color. |
 | Surface calculations | [Surface blocks](CatLib/ModularFunctor/SurfaceBlocks.lean), [surgery scalars](CatLib/ModularFunctor/SurfaceInvariants.lean), [BK reader](books/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors/Reading/Chapter05.lean) | `sewing_finrank` takes the sewing map as an input. `surgeryScalar` takes a link evaluation and correction exponent as inputs. Construct these inputs. |
 | Finite tensors and simplices | Mathlib `LinearAlgebra.PiTensorProduct.Basic`, `LinearAlgebra.Contraction`, `AlgebraicTopology.SimplicialComplex.Basic` | Reuse `PiTensorProduct.reindex`, `tmulEquiv`, `contractLeft`, `contractRight` and the abstract simplicial complex API. |
 
 ## 9A — Ribbon diagrams and link evaluation
 
-Import [CatLib.TQFT](CatLib/TQFT.lean) or browse the [ribbon diagrams reader](results/RibbonDiagrams.lean).
+Import [CatLib.TQFT](CatLib/TQFT.lean) or browse the [ribbon diagrams reader](results/TQFT/RibbonDiagrams.lean).
 Composition `f ≫ g` applies `f` first. Positive crossings use `(β_ X Y).hom`, and a positive curl contributes `θ`.
 The presentation has formal signed boundaries and local moves. The geometric comparison belongs to [D1](#d1-framed-isotopy-and-ribbon-coherence).
 
@@ -151,7 +151,7 @@ Complete this step before the simple-channel calculations in A5. It uses 0 and t
 
 ## 9B — Algebraic modular functors
 
-The [surface states reader](results/SurfaceStates.lean) collects the constructions below. The two sewing maps and the handle spectrum give independent proofs of block dimension identities. The [Verlinde client](Tests/Verlinde.lean) compares both cuts at genus two. The [signed client](Tests/MarkedBlocks.lean) recovers the three-point formula with a dualized incoming label.
+The [surface states reader](results/TQFT/SurfaceStates.lean) collects the constructions below. The two sewing maps and the handle spectrum give independent proofs of block dimension identities. The [Verlinde client](Tests/Verlinde.lean) compares both cuts at genus two. The [signed client](Tests/MarkedBlocks.lean) recovers the three-point formula with a dualized incoming label.
 
 ### B1. Handle object and marked surface blocks
 
@@ -200,7 +200,7 @@ The [fusion tree client](Tests/FusionTree.lean) uses the [complete cut system](C
 - [ ] Construct the `Z` rotation, `B` exchange, `F` fusion and inverse cutting maps, including block braids and unit moves. Distinguish removal of a cut from an F-matrix change of tree.
 - [ ] Construct the one-holed torus `S` operator **with an arbitrary boundary label** and its inverse using the handle and ribbon calculus. Derive boundary twists. Recover CatLib's matrices when the boundary label is the unit.
 
-**Client test.** Compute operators on a four-point sphere and a punctured torus. Verify that the unit-boundary specialization agrees with the existing [projective torus action](results/IndicatorsAndCongruence.lean).
+**Client test.** Compute operators on a four-point sphere and a punctured torus. Verify that the unit-boundary specialization agrees with the existing [projective torus action](results/Modular/IndicatorsAndCongruence.lean).
 
 ### B5. Relations and anomaly
 
@@ -370,11 +370,11 @@ Implement each example as soon as its prerequisites are ready. A small suite sho
 | 3 | `Vec_G^ω` | Derive the ordered cocycle product with the sign fixed by C4. Check invariance under a coboundary by cancellation on internal faces. |
 | 4 | Fibonacci and Ising | Test nontrivial recoupling, more than one intermediate edge label and the vertex normalization. |
 | 5 | A realized category with multiplicities | For example, build or reuse `Rep(A₄)` and verify that the three-dimensional simple occurs twice in its tensor square. Test an invertible non-diagonal basis change. A numerical fusion table alone cannot test the tensor maps. |
-| 6 | `SU(2)ₖ` | Compare the general categorical weights with the [existing Racah results](results/SlTwo.lean) after matching gauges and pivotal conventions. |
+| 6 | `SU(2)ₖ` | Compare the general categorical weights with the [existing Racah results](results/Models/SlTwo.lean) after matching gauges and pivotal conventions. |
 
 ### Finite gauge theory as an independent comparison
 
-The [finite gauge reader](results/FiniteGaugeTheory.lean) treats the untwisted count on the path component of a basepoint. For these path integrals the holonomy sets must be finite. Finite generation of the fundamental group suffices.
+The [finite gauge reader](results/TQFT/FiniteGaugeTheory.lean) treats the untwisted count on the path component of a basepoint. For these path integrals the holonomy sets must be finite. Finite generation of the fundamental group suffices.
 
 - [x] Express `Z(X) = |Hom(π₁ X,G)| / |G|` as a sum of inverse automorphism orders and prove basepoint and homotopy invariance.
 - [x] Construct the state space of functions on conjugacy classes of fields. Prove `Z(X × S¹) = Tr(id on V(X))` using the fundamental group of the topological product.
@@ -444,7 +444,7 @@ Use compact oriented piecewise-linear (PL) manifolds throughout. Record boundary
 
 **`TV_C(M) = RT_{Z(C)}(M)`.**
 
-- [ ] Use [modularCenterOver](results/ModularCategories.lean) with the ribbon structure induced by the given spherical structure. Apply [center_ribbon_globalDimension_square_over](CatLib/FusionCategory/Center/DimensionSquare.lean) to get `K_{Z(C)} = K_C²`. Extend the [center Gauss sum calculation over ℂ](results/ModularData.lean) to the target field and prove `p+ = p− = K_C`. Choose `D_{Z(C)} = K_C`, so the surgery anomaly factor is one.
+- [ ] Use [modularCenterOver](results/Modular/ModularCategories.lean) with the ribbon structure induced by the given spherical structure. Apply [center_ribbon_globalDimension_square_over](CatLib/FusionCategory/Center/DimensionSquare.lean) to get `K_{Z(C)} = K_C²`. Extend the [center Gauss sum calculation over ℂ](results/Modular/ModularData.lean) to the target field and prove `p+ = p− = K_C`. Choose `D_{Z(C)} = K_C`, so the surgery anomaly factor is one.
 - [ ] Construct a basis of the TV torus space by solid tori with core lines labeled by simples of `Z(C)`. Define the line evaluation using half-braidings, prove the basis theorem and compute the coefficients of the surgery filling vector in this basis.
 - [ ] Evaluate the TV map of a framed link exterior on these basis vectors. Identify the result with the ribbon link evaluation in `Z(C)`, including the normalization from `S³`. Glue the solid tori back and compare the resulting sum term by term with D3.
 - [ ] Deduce the equality for all `M` by D2 and disjoint union. The two sides must use the independently constructed invariants of D5 and D3. A natural equivalence of the full bordism functors would require a separate proof.
@@ -456,7 +456,7 @@ Use compact oriented piecewise-linear (PL) manifolds throughout. Record boundary
 Start with the TV theory of D6. Incoming and outgoing surfaces carry state spaces and serve as gluing interfaces. A physical boundary carries a boundary condition and can meet those surfaces along a corner.
 
 - [ ] Define decorated bordisms with collars and corners. Specify the strata, incidence and orientation rules for bulk regions, physical boundaries, separating walls, defect lines and junction points. Construct gluing and disjoint union for matching decorations.
-- [ ] Label bulk regions by spherical fusion categories, boundary conditions by finite semisimple module categories and walls by bimodule categories with compatible traces. Describe a boundary as a wall to `Vec`. Label lines between wall labels by bimodule functors and point junctions by bimodule natural transformations. Reuse [module categories](results/AlgebraObjectsAndModules.lean) and [categorical Morita theory](results/CategoricalMoritaTheory.lean).
+- [ ] Label bulk regions by spherical fusion categories, boundary conditions by finite semisimple module categories and walls by bimodule categories with compatible traces. Describe a boundary as a wall to `Vec`. Label lines between wall labels by bimodule functors and point junctions by bimodule natural transformations. Reuse [module categories](results/Algebras/AlgebraObjectsAndModules.lean) and [categorical Morita theory](results/Algebras/CategoricalMoritaTheory.lean).
 - [ ] Construct local tensors from the actions, module constraints, traces and junction maps. Prove invariance under changes of adapted triangulation and isotopies of the labeled strata. Establish relative move connectivity with fixed gluing data.
 - [ ] Extend D6 to a symmetric monoidal functor on decorated bordisms. Prove the sewing laws at boundaries and across walls, removal of the regular identity wall and recovery of the original TV functor on undecorated inputs.
 

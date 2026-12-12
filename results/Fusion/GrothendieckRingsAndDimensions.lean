@@ -11,7 +11,7 @@ public import CatLib.TensorCategory.FiniteTensor
 /-! # Grothendieck rings and Frobenius–Perron dimensions
 
 The inputs here are objects, functors and categories. For the theory
-starting with a based ring or a multiplication table, see `results.FusionRings`.
+starting with a based ring or a multiplication table, see `results.Fusion.FusionRings`.
 -/
 
 /-! ## Classes of objects and the ring presentation -/

@@ -136,6 +136,6 @@ of characteristic zero unless a declaration has weaker hypotheses.
     [Q-systems](CatLib/TensorCategory/Condensation/QSystem.lean),
     [orthogonal summands](CatLib/TensorCategory/Condensation/DaggerRetracts.lean).
 
-[Selected declarations](results/AnyonCondensation.lean) · [Standalone client](Tests/Condensation.lean).
+[Selected declarations](results/Algebras/AnyonCondensation.lean) · [Standalone client](Tests/Condensation.lean).
 Conventions and sources follow Davydov, Müger, Nikshych and Ostrik,
 [*The Witt group of non-degenerate braided fusion categories*, §§3–4](https://arxiv.org/abs/1009.2117).

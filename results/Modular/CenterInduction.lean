@@ -12,7 +12,7 @@ public import CatLib.FusionCategory.Center.CharacterProjector
 
 Write `U : Center C ⥤ C` for forgetting a half-braiding and `I` for
 its right adjoint. For nondegeneracy, modularity and the dimension of
-the center, see `results.ModularCategories`.
+the center, see `results.Modular.ModularCategories`.
 -/
 
 /-! ## Half-braidings and the relative center -/

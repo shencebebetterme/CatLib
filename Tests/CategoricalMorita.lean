@@ -1,4 +1,4 @@
-import results.CategoricalMoritaTheory
+import results.Algebras.CategoricalMoritaTheory
 
 open CategoryTheory MonoidalCategory MonoidalLeftAction CatLib
 open scoped MonoidalLeftAction

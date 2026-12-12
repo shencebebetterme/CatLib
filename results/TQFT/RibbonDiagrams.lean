@@ -7,8 +7,8 @@ public import CatLib.TQFT
 
 The diagram category uses a presentation by local moves. The scalar
 calculations at the end require extra hypotheses on the coefficient field
-and the category. See also `results.PivotalAndRibbon` for the trace API
-and `results.ModularData` for modular conventions.
+and the category. See also `results.Foundations.PivotalAndRibbon` for the trace API
+and `results.Modular.ModularData` for modular conventions.
 -/
 
 open CatLib CatLib.TQFT

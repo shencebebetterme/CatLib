@@ -117,7 +117,7 @@ For the DPR coefficients and projective induction see [Witherspoon, §§1–2](h
 
 ## SU(2) at every level
 
-The [construction](CatLib/Modular/SlTwo/SU2.lean) takes a natural number `k`. Its two models are `CatLib.SlTwo.SU2 k` and `CatLib.SlTwo.SU2.Hilbert k`. Forgetting orthonormal bases is a braided linear monoidal equivalence that preserves the twist. The [reader](results/SlTwo.lean) lists the main definitions and theorems.
+The [construction](CatLib/Modular/SlTwo/SU2.lean) takes a natural number `k`. Its two models are `CatLib.SlTwo.SU2 k` and `CatLib.SlTwo.SU2.Hilbert k`. Forgetting orthonormal bases is a braided linear monoidal equivalence that preserves the twist. The [reader](results/Models/SlTwo.lean) lists the main definitions and theorems.
 
 1. The [quantum Racah formula](CatLib/Modular/SlTwo/Racah.lean) gives real associator matrices on the truncated Clebsch–Gordan channels. At level zero only the vacuum remains.
 2. For positive levels, the [balanced recurrence](CatLib/Modular/SlTwo/RacahRecurrence.lean) and the [fundamental crossing calculation](CatLib/Modular/SlTwo/RacahHexagon.lean) prove the identities with last input of weight one. [Pentagon induction](CatLib/CategoryTheory/Monoidal/PentagonInduction.lean) and [hexagon induction](CatLib/Modular/SlTwo/GeneratorHexagon.lean) extend these identities along tensor products and retracts. The [full coherence theorems](CatLib/Modular/SlTwo/RacahPentagon.lean) have no input beyond the level and labels.

@@ -65,7 +65,7 @@ braiding. Their compatibility controls the trace and duality of a ribbon categor
 #check CatLib.RibbonStructure.selfInverse_iff_on_simples
 
 -- A premodular category is ribbon fusion. Modularity adds `det S ≠ 0`.
--- The centralizer criterion is in `results.ModularCategories`.
+-- The centralizer criterion is in `results.Modular.ModularCategories`.
 #check CatLib.PremodularCategory
 #check CatLib.RibbonFusionCategory
 #check CatLib.PremodularCategory.toSphericalFusionCategory
