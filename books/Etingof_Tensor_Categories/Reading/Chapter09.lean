@@ -53,6 +53,7 @@ public import CatLib.FusionCategory.GoodReduction.SplitLift
 public import CatLib.FusionCategory.GoodReduction.NoLocalLift
 public import CatLib.RepresentationTheory.PartitionDiagram.Classification
 public import CatLib.RepresentationTheory.OrientedBrauer.Integral
+public import CatLib.FusionCategory.Symmetric.GlobalSplitting
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -817,10 +818,12 @@ open CategoryTheory MonoidalCategory
 #check QuasiTensorStructure.length_tensorPower_le
 #check QuasiTensorStructure.subexponentialGrowth
 
--- Theorem 9.11.4 · p. 302. Partial proof. Existence holds in the fusion
--- case. Proposition 9.11.6 reduces the general existence claim to 9.11.5.
--- Uniqueness holds for every essentially small source, with no growth
--- restriction, by finite-stage descent of mixed characters.
+-- Theorem 9.11.4 · p. 302. Partial proof. For a small source,
+-- the growth bound gives a super fiber functor over an extension
+-- field. Descent to k remains outside the fusion case. Uniqueness
+-- holds for every essentially small source, with no growth restriction,
+-- by finite-stage descent of mixed characters.
+#check HasSubexponentialGrowth.exists_superFiberFunctorOver
 #check isSuperTannakian_of_symmetric_over
 #check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_essentiallySmall
 #check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_finite
@@ -836,7 +839,12 @@ open CategoryTheory MonoidalCategory
 -- Deligne 2.9–2.11 give a faithful exact braided tensor functor splitting
 -- any prescribed finite family of short exact sequences and expressing
 -- any prescribed finite family of objects as sums of even and odd lines.
--- The global construction and descent to a k-valued functor remain.
+-- Take the reduced product along an ultrafilter containing every tail
+-- of the finite requests. The Schur relation bounds the total number
+-- of lines for each object, so one parity profile occurs on a large
+-- set. A residue character of the unit endomorphisms then evaluates
+-- the even and odd matrix entries simultaneously. The resulting functor
+-- is faithful and exact, over an extension field. Descent to k remains.
 #check isSuperTannakian_of_symmetric_over
 #check Tannaka.SignedCoefficients.commutative_reduction
 #check MatrixCoefficient.Mixed.nontrivial
@@ -870,6 +878,19 @@ open CategoryTheory MonoidalCategory
 #check SplittingTarget.ind
 #check SplittingTarget.finite_splitting
 #check SplittingTarget.finite_splitting_of_growth
+#check ReducedProduct.functor
+#check ReducedProduct.braidedFunctor
+#check ReducedProduct.splitting
+#check ReducedProduct.frame
+#check UnitCharacter.exists_field
+#check OddLine.cross_square
+#check SuperFrame.Reduction.tensorFunctor
+#check SuperFrame.Reduction.involution_square
+#check SuperFrame.Reduction.braided
+#check SuperFrame.Reduction.exists_superFiberFunctorOver
+#check Tannaka.isSuperFiberFunctorOver_self_iff
+#check exists_superFiberFunctorOver_of_relations
+#check exists_superFiberFunctorOver_of_zero_schurPoints
 
 -- Proposition 9.11.6 · p. 303. In characteristic zero a symmetric tensor category
 -- of subexponential growth is Schur-finite. For every X, all sufficiently large
