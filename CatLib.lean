@@ -20,6 +20,14 @@ public import CatLib.FusionCategory.Grading.PrimeSquareTransfer
 public import CatLib.FusionCategory.Witt.IntegralLagrangian
 public import CatLib.HopfAlgebra.QuasiRep.PrimeCyclic
 public import CatLib.HopfAlgebra.QuasiRep.GroupTheoreticalPrimePower
+public import CatLib.FusionCategory.Symmetric.ScalarSplitting
+public import CatLib.TensorCategory.Tannaka.SuperFiniteUniqueness
+public import CatLib.TensorCategory.Tannaka.TensorGeneratedUniqueness
+public import CatLib.FusionCategory.Dimension.BurnsideRibbon
+public import CatLib.FusionCategory.SuperWitt.BurnsideTransfer
+public import CatLib.FusionCategory.Grading.CategoricalBurnside
+public import CatLib.HopfAlgebra.WittBialgebraLift
+public import CatLib.HopfAlgebra.PassmanQuinn
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
