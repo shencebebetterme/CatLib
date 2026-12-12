@@ -16,8 +16,8 @@ noncomputable section
 namespace CatLib
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 universe u
-variable {k G : Type u} [Field k] [Group G]
 namespace GradedVec
+variable {k G : Type u} [CommRing k] [Group G]
 attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
 local notation "D" => Discrete G ⥤ ModuleCat k
 
@@ -110,6 +110,7 @@ theorem gauge_right (X : D) :
 
 end GradedVec
 namespace TwistedGradedVec
+variable {k G : Type u} [Field k] [Group G]
 open GradedVec
 attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
 set_option backward.isDefEq.respectTransparency false
