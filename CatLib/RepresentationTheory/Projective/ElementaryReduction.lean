@@ -82,7 +82,7 @@ theorem normalizers_of_elementary_two (two : ElementaryTwoNormalizers.{u, max u 
   obtain ⟨J,U,M,Q,ψ,e,_,_,bad,lt,odd,comm,full,fix,exp,_⟩ := d.exists_elementary_failure no
   exact bad (two E J U M Q ψ p e lt odd comm full fix exp)
 
-/-- The final deduction with the two remaining inputs displayed. -/
+/-- The conditional deduction used in `CoprimeNormalizer`. -/
 theorem isSolvable_of_elementary_two {G : Type v} [Group G] [Finite G]
     (h : IsCentralType k G) (two : ElementaryTwoNormalizers.{u, max u v} k)
     (prime : ∀ (S : Type v) [Group S] [Finite S] [IsSimpleGroup S],

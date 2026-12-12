@@ -11,8 +11,8 @@ Howlett–Isaacs 6.1 first chooses a nilpotent normal subgroup F of the
 radical with a nonnilpotent extension M by a p-group. We use a maximal
 such F, so the Fitting subgroup theorem is unnecessary. A normal
 p′-complement K and a Sylow p-subgroup P of M give the proper
-supplement H = N(P). The missing character-theoretic assertion is that
-H itself is of central type. The reduction narrows this assertion to the
+supplement H = N(P). The module `CoprimeNormalizer` proves that H is
+of central type. Here we reduce the radical argument to the
 case where P acts nontrivially on K but fixes its center pointwise.
 -/
 
@@ -57,7 +57,7 @@ theorem failed_normalizer (m : MinimalCounterexample k G)
 
 end MinimalCounterexample
 
-/-- The remaining normalizer input, restricted to the case of a
+/-- The local normalizer input, restricted to the case of a
 nontrivial action fixing the center of a nilpotent p′-group. -/
 def HasCentralTypeNormalizers (k : Type u) [Field k] : Prop :=
   ∀ (D : Type v) [Group D] [Finite D], IsCentralType k D →

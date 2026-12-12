@@ -3,7 +3,7 @@ module
 public import CatLib.RepresentationTheory.Projective.NormalizerReduction
 public import CatLib.RepresentationTheory.Projective.SquarefreeNormalizer
 
-/-! # Remaining fully ramified case of the Howlett–Isaacs reduction
+/-! # The fully ramified case of the Howlett–Isaacs reduction
 
 Combine the character descent in §3 with the Sylow normalizer in §6
 and the final argument of §7. All prime and character hypotheses in
@@ -17,7 +17,7 @@ open Subgroup ProjectiveRep
 universe u v w
 variable {k : Type u} [Field k] [IsAlgClosed k] {G : Type v} [Group G] [Finite G]
 
-/-- The outstanding character assertion is restricted to configurations
+/-- The normalizer assertion is restricted to configurations
 in which every minimal central section above A is fully ramified. -/
 def FullyRamifiedNormalizers (k : Type u) [Field k] : Prop :=
   ∀ (E : Type w) [Group E] [Finite E] (D A K P : Subgroup E) (χ : E → kˣ) (p : ℕ),
@@ -71,7 +71,7 @@ theorem normalizers_of_fully_ramified
   exact bad (full E J U N Q ψ q e lt ram)
 
 include h in
-/-- Theorem 7.12.23 conditional on the remaining character and simple
+/-- Theorem 7.12.23 conditional on the local character and simple
 group statements. -/
 theorem isSolvable_of_fully_ramified
     (full : FullyRamifiedNormalizers.{u, max u v} k)

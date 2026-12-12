@@ -10,6 +10,8 @@ public import CatLib.RepresentationTheory.Projective.PSL2Prime
 public import CatLib.RepresentationTheory.Projective.ElementaryReduction
 public import CatLib.RepresentationTheory.Projective.CentralAction
 public import CatLib.RepresentationTheory.Projective.PSLThreePrime
+public import CatLib.RepresentationTheory.Projective.CentralNormalizer
+public import CatLib.RepresentationTheory.Projective.CoprimeNormalizer
 public import CatLib.RepresentationTheory.Projective.CyclicComponent
 public import CatLib.RepresentationTheory.Projective.Centralizer
 public import CatLib.HopfAlgebra.Weak.Ordinary
@@ -743,8 +745,7 @@ end
 -- |A|, and the character cocycle stays nonprincipal on every nonsolvable
 -- subgroup of the faithful quotient. This proves the radical is abelian
 -- if all normal nilpotent subgroups are abelian.
--- Howlett–Isaacs 7.3, Steps 2 and 3, reduce the general case to their
--- radical supplement and simple group prime theorems. The prime test
+-- Howlett–Isaacs 7.3 now needs only their §2 prime theorem. The test
 -- holds for alternating groups, all simple PSLₙ(q) and simple groups of
 -- the tabulated orders. The general simple group input remains open.
 -- For the radical step, Frattini's argument gives a proper normalizer
@@ -755,9 +756,12 @@ end
 -- For nondegenerate pairing split off the orthogonal complement.
 -- Fixed sections descend directly. On moved sections a paired orbit
 -- product bounds the scalar obstruction by a sign, so sections of
--- odd order descend as well. In particular 4 ∤ |K| suffices.
--- It remains to treat odd p acting on a symplectic elementary abelian
--- 2-section of square order with no nonzero common fixed vector.
+-- odd order descend as well. In the elementary abelian 2-case we
+-- split off a fixed subspace for a central section of the action.
+-- On the moved summand a trace identity and a determinant calculation
+-- force the projective lifts to commute. Induction handles the fixed
+-- summand. Averaging now proves full ramification on the normalizer,
+-- so the solvable radical of a minimal counterexample is nilpotent.
 #check IsCentralType.exists_projective_basis
 #check IsCentralType.exists_cyclic_central_extension
 #check ProjectiveRep.character_extensionRepresentation_ne_zero_iff
@@ -855,6 +859,22 @@ end
 #check IsCentralType.normalizer_of_not_four_dvd
 #check IsCentralType.ElementaryTwoNormalizers
 #check IsCentralType.isSolvable_of_elementary_two
+#check ProjectiveRep.CoprimeWeight.mem_of_regular_central
+#check exists_cyclic_central_section
+#check ProjectiveRep.InvariantWeight.exists_fixed_orthogonal
+#check ProjectiveRep.InvariantWeight.exists_regular_split
+#check ProjectiveRep.InvariantWeight.exists_model
+#check ProjectiveRep.WeightModel.exists_implementer
+#check ProjectiveRep.WeightModel.Implements.trace_ne
+#check ProjectiveRep.WeightModel.scalar_of_odd
+#check ProjectiveRep.WeightModel.exists_commuting_pair
+#check ProjectiveRep.WeightModel.mem_of_commuting_implementer
+#check ProjectiveRep.CoprimeWeight.elementary_normalizer
+#check ProjectiveRep.CoprimeWeight.normalizer_ramified
+#check IsCentralType.elementary_two
+#check IsCentralType.normalizer_of_coprime
+#check IsCentralType.MinimalCounterexample.radical_nilpotent
+#check IsCentralType.isSolvable_of_prime_theorem
 
 -- Corollary 7.12.24 · p. 160. Twists of kG up to gauge correspond bijectively to
 -- conjugacy classes of pairs (H,[ψ]) with [ψ] nondegenerate. The forward map uses
