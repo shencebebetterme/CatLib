@@ -1,5 +1,11 @@
 module
 
+public import CatLib.CategoryTheory.Abelian.DeligneBiexact
+public import CatLib.CategoryTheory.Abelian.DeligneSquare
+public import CatLib.HopfAlgebra.ComoduleTensor.FiniteDeligne
+public import CatLib.FusionCategory.Grading.MoritaExtension
+public import CatLib.FusionCategory.Symmetric.GroupTheoretical
+
 public import CatLib.HopfAlgebra.Takeuchi
 
 public import CatLib.TensorCategory.Crossed.TwistedLocalBraiding

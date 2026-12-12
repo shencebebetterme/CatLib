@@ -1,5 +1,8 @@
 module
 
+public import CatLib.FusionCategory.Grading.MoritaExtension
+public import CatLib.FusionCategory.Symmetric.GroupTheoretical
+
 public import CatLib.FusionCategory.Pointed.DiagonalQuotient
 public import CatLib.FusionCategory.Grading.TwoPrimeSolvability
 public import CatLib.Models.GradedVec.Twist.Solvable
@@ -439,8 +442,16 @@ open CategoryTheory MonoidalCategory
 -- their nilpotent partners do. Every nilpotent category is its own witness.
 #check weaklyGroupTheoretical_of_nilpotent
 
--- Lemma 9.8.3 · p. 289. Statement only. If A is a G-extension of A₀ and B₀ is Morita equivalent to
--- A₀, then some G-extension of B₀ is Morita equivalent to A.
+-- Lemma 9.8.3 · pp. 289–290. If A is a G-extension of A₀ and B₀ is Morita equivalent to
+-- A₀, some G-extension of B₀ is Morita equivalent to A. Represent B₀ by bimodules over a
+-- connected separable algebra in A₀. The ambient bimodules inherit the grading from A.
+-- Their neutral component is linearly tensor equivalent to B₀.
+#check AreCategoricallyMoritaEquivalent.exists_connected_presentation
+#check FusionGrading.existsUnique_component_of_simple_bimod
+#check FusionGrading.tensorBimod_support
+#check FusionGrading.exists_faithful_bimodule_grading
+#check FusionGrading.exists_connected_bimodule_extension
+#check FusionGrading.exists_morita_extension
 
 -- Proposition 9.8.4 · p. 290. Weakly group-theoretical categories are closed under graded
 -- extensions, equivariantization, Morita equivalence, tensor products, centers, subcategories and
@@ -893,14 +904,21 @@ open CategoryTheory MonoidalCategory
 -- grading group and grading up to equivalence.
 #check ClosedSimpleClasses.centralizerGrading_of_maximal_symmetric
 
--- Theorem 9.14.14 · p. 316. Statement only. If integral braided C contains symmetric K with (K′)_ad
--- ⊆ K then C is group-theoretical.
+-- Theorem 9.14.14 · p. 316. If integral braided C contains symmetric K with (K′)_ad ⊆ K,
+-- then C is group-theoretical. Partial proof. This holds for a Tannakian ambient category
+-- and, over ℂ, for any symmetric ambient category. The general argument still requires
+-- the self-centralizing diagonal in Z(C) and the criterion in 9.13.8.
+#check IsTannakian.groupTheoretical
+#check pointedMoritaWitness_of_symmetric
+#check groupTheoretical_of_symmetric
 
--- Corollary 9.14.15 · p. 316. Statement only. Every integral nilpotent braided
--- fusion category is group-theoretical. A maximal symmetric subcategory
--- supplies the adjoint inclusion required by 9.14.14. The group-theoretical
--- conclusion still depends on that theorem.
+-- Corollary 9.14.15 · p. 316. Every integral nilpotent braided fusion category is
+-- group-theoretical. Partial proof. A maximal symmetric subcategory supplies the adjoint
+-- inclusion required by 9.14.14. The Tannakian and complex symmetric ambient cases follow
+-- independently of nilpotence. The general braided conclusion still needs 9.14.14.
 #check ClosedSimpleClasses.exists_symmetric_centralizer_adjoint
+#check IsTannakian.groupTheoretical
+#check groupTheoretical_of_symmetric
 
 -- Corollary 9.14.16 · p. 317. Partial proof. For prime-power dimension over ℂ
 -- the center is nilpotent, and integrality passes to it. It therefore contains
@@ -999,8 +1017,10 @@ open CategoryTheory MonoidalCategory
 -- characteristic zero, its pointed Morita partner has the same FP dimension.
 -- The two-prime group theorem and the grading give a tower of cyclic extensions.
 -- This includes Rep(G), while the construction for Vec_G^ω works in arbitrary
--- characteristic. For a general category, produce a cyclic Tannakian subcategory
--- of its center and carry out the induction using 9.8.3.
+-- characteristic. In the nonintegral reduction the authors' correction invokes 9.8.5(i).
+-- For integral categories the cyclic Tannakian reduction and induction remain. The Morita
+-- transport needed in the induction is 9.8.3.
+#check FusionGrading.exists_morita_extension
 #check solvable_of_primePower
 #check cyclicallyNilpotent_of_pointed_two_prime_dimension
 #check IsGroupTheoreticalFusion.solvable_of_two_prime_dimension
