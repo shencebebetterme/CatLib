@@ -4,6 +4,7 @@ public import CatLib.TensorCategory.Crossed.GaugingCorrespondence
 public import CatLib.HopfAlgebra.AssociatedGraded.Bosonization
 public import CatLib.TensorCategory.Crossed.TannakianEmbedding
 public import CatLib.TensorCategory.Crossed.RecoverGauging
+public import CatLib.Models.GradedVec.NonfactorizableCenter
 public import CatLib.TensorCategory.Center.FactorizableCenter
 public import CatLib.Modular.PremodularTwistBound
 public import CatLib.FusionCategory.Grading.MonodromyDirect
@@ -368,10 +369,16 @@ open CategoryTheory MonoidalCategory
 #check FusionCenter.IsFactorizable
 #check FusionCenter.isFactorizable_iff
 
--- Proposition 8.6.3 · p. 209. The center of every finite tensor category is factorizable.
--- Morita duality identifies the two exterior factors with the positive and negative
--- sections. The printed statement omits finiteness, which its proof uses in 8.5.3.
--- Partial proof. The result here covers the entire finite case in any characteristic.
+-- Proposition 8.6.3 · p. 209. The center of every finite tensor category
+-- is factorizable. Morita duality identifies the two exterior factors
+-- with the positive and negative sections. This holds in any characteristic.
+-- Partial proof. The printed claim omits finiteness, which is needed in
+-- 7.13.8 and 8.5.3. It fails for finite-dimensional vector spaces graded
+-- by the infinite dihedral group. Central objects have conjugation-stable
+-- finite support, so no reflection occurs. The nontrivial sign character
+-- is invisible on all such objects. Its half-braiding on the unit thus
+-- gives a transparent object that obstructs fullness. The monoidal
+-- Deligne product exists in this example.
 #check FusionCenter.braidedDeligneFactorization
 #check FusionCenter.isFactorizable_of_sections
 #check DeligneTensorProduct.centerComparison_isEquivalence
@@ -380,6 +387,15 @@ open CategoryTheory MonoidalCategory
 #check InternalHochschild.RegularEnvelopingAction.positiveSection
 #check FusionCenter.isFactorizable_center
 #check FusionCenter.exists_factorizable_center
+#check FusionCenter.centerLift_not_full
+#check TensorIdentityAut.not_factorizable_center
+#check GradedVec.characterAut
+#check GradedVec.finite_conjugates
+#check GradedVec.InfiniteDihedral.not_finite
+#check GradedVec.InfiniteDihedral.infinite_reflection_class
+#check GradedVec.InfiniteDihedral.sign_fixes_center
+#check GradedVec.InfiniteDihedral.not_factorizable
+#check GradedVec.InfiniteDihedral.exists_nonfactorizable_center
 
 /-! ### §8.7. Module categories over braided tensor categories -/
 
