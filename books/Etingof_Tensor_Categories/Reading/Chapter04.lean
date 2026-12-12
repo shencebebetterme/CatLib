@@ -1,5 +1,13 @@
 module
 
+public import CatLib.TensorCategory.Equivariantization.UnitOrbit
+import CatLib.Classification.RankTwo.MainTheorem
+import CatLib.FusionCategory.FusionMultiplicity.Associator
+import CatLib.Modular.SlTwo.EvenFusion
+import CatLib.Modular.SlTwo.Racah
+import CatLib.TensorCategory.CrossedProduct
+import CatLib.HopfAlgebra.QuasiRep.Maschke
+import CatLib.TensorCategory.Equivariantization.StabilizerIrreducible
 public import CatLib.TensorCategory.DeligneFusion
 public import CatLib.RepresentationTheory.Reductive
 public import CatLib.RepresentationTheory.ChevalleyGroup
@@ -180,7 +188,10 @@ section Chapter04
 #check projective_unit_iff_semisimple
 
 -- Remark 4.2.14 · p. 68. For Rep(G) of a finite group this specializes to Maschke's criterion.
--- Averaging over G splits the augmentation when |G| is invertible in k.
+-- Averaging over G splits the augmentation when |G| is invertible in k. For finite-dimensional
+-- Hopf algebras the corrected criterion is semisimplicity iff ε(I) ≠ 0 for a nonzero left
+-- integral I. The result below also covers finite-dimensional quasi-Hopf algebras.
+#check QuasiBialgebra.IsQuasiHopf.semisimple_iff_counit_ne_zero
 
 /-! ### §4.3. Semisimplicity of the unit object -/
 
@@ -198,6 +209,12 @@ section Chapter04
 #check HasFiniteLength.tensorUnit_decomposition
 #check tensorUnit_summands_orthogonal
 
+-- Exercise 4.3.3 · p. 69. Distinct unit summands tensor to zero, each squares canonically to
+-- itself and is its own left and right dual. The first two assertions use orthogonality and the
+-- unit subobject calculation.
+#check tensorUnit_summands_orthogonal
+#check MultiringCategory.isIso_whiskerLeft_unit_subobject
+
 -- Remark 4.3.4 · p. 69. If 𝟙 = ⊕ᵢ 𝟙ᵢ, the blocks Cᵢⱼ = 𝟙ᵢ ⊗ C ⊗ 𝟙ⱼ decompose C. Products vanish for
 -- mismatched inner indices. Diagonal blocks are ring categories, and taking duals exchanges the
 -- indices.
@@ -205,6 +222,9 @@ section Chapter04
 -- Definition 4.3.5 · p. 69. The full subcategories cut out by left and right unit summands are the
 -- components of C.
 #check tensorUnitBlock
+
+-- Exercise 4.3.6 · p. 69. Prove the block decomposition and product rules for the components of
+-- Remark 4.3.4.
 
 -- Remark 4.3.7 · p. 69. The component indices serve as objects of a bicategory, with hom-categories
 -- Cᵢⱼ and composition given by tensoring.
@@ -224,6 +244,10 @@ section Chapter04
 
 -- Remark 4.3.10 · p. 70. An exact linear monoidal functor from a ring category with left duals to a
 -- multiring category is faithful.
+
+-- Exercise 4.3.11 · p. 70. For nonzero X ∈ Cᵢⱼ and Y ∈ Cⱼₖ in a multiring category with left duals
+-- prove X ⊗ Y ≠ 0 and ℓ(X ⊗ Y) ≥ ℓ(X)ℓ(Y). In the ring case prove invertibles simple. In the
+-- multiring case prove X ⊗ X* ≅ 𝟙 implies X is invertible.
 
 -- Example 4.3.12 · p. 70. Pointwise tensor product on representations of the one-arrow quiver has
 -- the indecomposable, nonsimple unit (k → k) given by the identity.
@@ -286,6 +310,10 @@ section Chapter04
 #check GrothendieckRing.compositionPositiveBasis_isUnital
 #check GrothendieckRing.compositionPositiveBasis_isTransitive
 
+-- With the finiteness assumption from the correction on p. 72, a ring category with left
+-- duals has a finite-rank transitive unital Grothendieck ring. Hence §3.3 supplies FP
+-- dimensions and a regular object.
+
 -- Example 4.5.5 · p. 72. For finite G, the left regular representation tensored with V is dim(V)
 -- copies of itself, and FPdim(V) is ordinary vector-space dimension. For the trivial group this
 -- can be calculated directly: the fusion matrix of a finite-dimensional space is the scalar matrix
@@ -307,6 +335,9 @@ section Chapter04
 
 -- Remark 4.5.8 · p. 73. The finite-simple-class condition matters for FPdim preservation. Block
 -- decomposition categorifies the Peirce decomposition.
+
+-- Exercise 4.5.9 · p. 73. In a finite tensor category prove X is invertible if and only if
+-- FPdim(X) = 1.
 
 /-! ### §4.6. Deligne’s tensor product of tensor categories -/
 
@@ -381,6 +412,11 @@ section Chapter04
 #check leftQuantumTrace_tensor
 #check rightQuantumTrace_tensor
 
+-- Exercise 4.7.4 · p. 74. Prove the quantum trace identities in Proposition 4.7.3 for both choices
+-- of duality. See the preceding checks.
+#check leftQuantumTrace_tensor
+#check rightQuantumTrace_tensor
+
 -- Proposition 4.7.5 · p. 74. Quantum trace splits as the sum of the traces on a stable subobject
 -- and its quotient, on both the left and right. The induced quotient map exists uniquely. Both
 -- trace identities hold for nonsplit short exact sequences in any abelian rigid monoidal category
@@ -390,6 +426,11 @@ section Chapter04
 #check leftQuantumTrace_shortExact
 #check rightQuantumTrace_shortExact
 #check PivotalStructure.dim_shortExact
+
+-- Exercise 4.7.6 · p. 74. Prove additivity for a stable subobject and the quotient as in
+-- Proposition 4.7.5.
+#check leftQuantumTrace_shortExact
+#check rightQuantumTrace_shortExact
 
 -- Definition 4.7.7 · p. 74. A pivotal structure gives an identity-to-double-dual natural
 -- isomorphism compatible with the canonical tensor comparison.
@@ -401,6 +442,9 @@ section Chapter04
 #check PivotalCategory
 #check PivotalCategory.pivotal
 #check AdmitsPivotalStructure
+
+-- Exercise 4.7.9 · p. 74. For a pivotal structure a, show a on V* is the inverse of the dual of a
+-- on V. Applying this twice identifies a on V** with the double dual of a on V.
 
 -- Example 4.7.10 · p. 74. Finite vector spaces, group-graded spaces and finite-dimensional
 -- representations have their usual pivotal maps to the double dual.
@@ -439,6 +483,11 @@ section Chapter04
 #check PivotalStructure.isTraceSpherical_of_locallyFinite
 #check PivotalStructure.isTraceSpherical_iff_of_locallyFinite
 
+-- Exercise 4.7.16 · p. 75. When nonempty, pivotal structures form a torsor under Aut⊗(id). Fixing
+-- a spherical structure a, the spherical structures form a torsor under the subgroup of η with
+-- η²_X = id_X on each simple X of nonzero a-dimension. The restriction to nonzero dimension is
+-- essential.
+
 /-! ### §4.8. Semisimple multitensor categories -/
 
 -- Proposition 4.8.1 · p. 76. The two duals of every object of a semisimple multitensor
@@ -457,8 +506,9 @@ section Chapter04
 #check AdmitsSphericalStructure
 #check IntrinsicSphericalization.spherical_iff_saturated_tensor
 
--- Proposition 4.8.4 · p. 76. In a semisimple tensor category, an isomorphism from a simple
--- object to its double dual has nonzero quantum trace for each of the two choices of duality.
+-- Proposition 4.8.4 · p. 76. In a semisimple tensor category let a : V ≅ V** with V simple.
+-- Both Trᴸ(a) and Trᴿ(a⁻¹) are nonzero. Apply the second check at V**, identifying its
+-- opposite double dual with V. This uses the inverse as in the correction to (4.9).
 #check leftQuantumTrace_ne_zero_of_semisimple
 #check rightQuantumTrace_ne_zero_of_semisimple
 
@@ -483,9 +533,32 @@ section Chapter04
 
 -- Example 4.9.3 · p. 77. For sl₂ over ℂ, Vᵢ ⊗ Vⱼ contains each of Vᵢ₊ⱼ, Vᵢ₊ⱼ₋₂, …, V|ᵢ₋ⱼ| once.
 
--- Example 4.9.4 · p. 77. In the sl₂ case, admissible triangles have even perimeter and satisfy the
--- triangle inequalities. The four triangles of a tetrahedron specify a possible entry of the
--- associator, a 6j-symbol.
+-- Equations (4.12)–(4.13) use the multiplicity spaces Hᵏᵢⱼ = Hom(Xₖ,Xᵢ ⊗ Xⱼ).
+-- For fixed input and output simples the associator identifies the two direct sums
+-- over intermediate simples. Each block from a left path to a right path is a 6j-symbol.
+-- Here is the finite-label, basis-dependent version with multiplicities.
+#check FusionMultiplicity.Path
+#check FusionMultiplicity.Rules.Recoupling.F
+#check FusionMultiplicity.Rules.assocHom_pure
+
+-- Example 4.9.4 · p. 77. The source and target of an sl₂ associator entry are both nonzero
+-- exactly when (i₁,i₂,j), (j,i₃,i₄), (i₁,l,i₄), (i₂,i₃,l) satisfy the triangle inequalities
+-- and have even perimeter. These are faces of an abstract tetrahedron. No geometric realization
+-- is assumed, nor does admissibility force the numerical entry to be nonzero.
+
+-- Exercise 4.9.5 · p. 78. Write the pentagon identity entrywise in 6j-symbols. For Rep(sl₂(ℂ))
+-- this gives the Elliott–Biedenharn relation. The check gives the finite matrix identity.
+#check FusionMultiplicity.Rules.Recoupling.pentagon
+
+-- Example 4.9.6 · p. 78. For Rep(U_q(sl₂)) with q not a root of unity, the associator entries are
+-- called q-Racah coefficients or quantum 6j-symbols. The erratum reclassifies this item as an
+-- example. The following level-k Racah formula is a root-of-unity counterpart only.
+#check SlTwo.racahF
+#check SlTwo.racahF_supported
+
+-- Equation (4.14) records evaluation and coevaluation as dual vectors and vectors in the
+-- multiplicity spaces for unit summands. Together with the 6j-symbols they satisfy polynomial
+-- equations coming from the pentagon, triangle and duality identities.
 
 /-! ### §4.10. Categorification of based rings -/
 
@@ -534,6 +607,22 @@ section Chapter04
 
 -- Example 4.10.6 · p. 79. The level-k sl₂ Verlinde ring truncates Clebsch–Gordan at the upper wall.
 -- In VᵢVⱼ the summands Vᵢ₊ⱼ₋₂ₗ run from l = max(i+j−k,0) to min(i,j).
+#check SlTwo.fusion
+#check SlTwo.table_laws
+
+-- Exercise 4.10.7 · p. 79. For the level-k sl₂ Verlinde ring show FPdim(Vⱼ) = [j+1]_q with q =
+-- exp(πi/(k+2)). The quantum integer is expressed by its real sine quotient.
+#check SlTwo.fpDim_eq
+#check SlTwo.qNumber_succ
+#check SlTwo.qdim_eq_div_sin
+
+-- Even labels span a subring. At level 3 this gives the Yang–Lee basis 1,X with X² = 1 + X
+-- and FPdim(X) = (1 + √5)/2. The non-categorifiability over ℂ of X² = 1 + nX for n > 1
+-- is an additional claim from [Os2]. The rank-two classification proves that bound.
+#check SlTwo.evenWeight_closed
+#check RankTwo.fibonacci_categoryTable
+#check RankTwo.Presentation.coefficient_le_one
+#check RankTwo.classification
 
 -- Remark 4.10.8 · p. 79. A skeletal presentation does not by itself make the identity an
 -- associator. Naturality still imposes equations on maps.
@@ -543,6 +632,10 @@ section Chapter04
 -- Definition 4.11.1 · p. 80. A full tensor subcategory contains the unit and is closed under
 -- subquotients, tensor products and duals. Its additive structure includes finite direct sums.
 #check IsTensorSubcategory
+
+-- Exercise 4.11.2 · p. 80. Classify tensor subcategories of Vec_G^ω by subgroups via support. For
+-- finite G over an algebraically closed field of characteristic zero, classify those of Rep(G) by
+-- normal N, via representations of G/N.
 
 -- Lemma 4.11.3 · p. 80. For every simple object X some strictly positive tensor power of X
 -- admits a nonzero map from the tensor unit.
@@ -636,22 +729,43 @@ section Chapter04
 #check loewyLength_le_one_iff
 #check hasChevalleyProperty_iff_loewyLength_simple_tensor_le
 
+-- Exercise 4.12.8 · p. 82. Over a field of characteristic p > 0 and for G finite, prove Repₖ(G)
+-- has the Chevalley property exactly when G has a normal Sylow p-subgroup.
+
 /-! ### §4.13. Groupoids -/
 
 -- A groupoid has invertible arrows. For a finite object set, vector spaces graded by its arrows
 -- carry convolution indexed by composable factorizations. A one-object groupoid recovers group
--- grading.
+-- grading. In the pair groupoid of a set there is one arrow between each pair of objects.
+-- An action gives the transformation groupoid with arrows x → gx. In the graded category
+-- both duals have component (V_(g⁻¹))* at g, including the vector-space dual omitted on p. 82.
 #check Groupoid
 #check SingleObj
 
+-- The unit has one summand per object of the groupoid. Thus the graded category is tensor
+-- exactly in the one-object case, and its (x,y) block is graded by arrows from y to x.
+
+-- Exercise 4.13.1 · p. 83. Choose representatives xᵢ of the components of a finite groupoid. Show
+-- its graded category is noncanonically monoidally equivalent to the direct sum of matrix
+-- categories over Vec_{Aut(xᵢ)}, of sizes the component cardinalities.
+
 -- Remark 4.13.2 · p. 83. Banded infinite matrices of finite-dimensional vector spaces illustrate
 -- why the finite-length requirement on a multitensor category matters.
+
+-- Exercise 4.13.3 · p. 83. For a finite pair groupoid identify invertible classes with
+-- permutations of its objects. For the Jacobi matrices of Remark 4.13.2 show that one-sided
+-- invertibility as in Exercise 4.3.11(4) need not imply invertibility.
 
 /-! ### §4.14. The adjoint subcategory and universal grading -/
 
 -- Definition 4.14.1 · p. 83. A Serre subcategory is closed under subobjects, quotients and
 -- extensions. In a finite-length category it is determined by the simple classes it contains.
 #check ObjectProperty.IsSerreClass
+
+-- A grading is a decomposition into components C_g with C_g ⊗ C_h ⊆ C_gh.
+-- The neutral component is a tensor subcategory and C is its extension. A trivial grading
+-- has only that component, and a faithful grading has every component nonzero.
+-- For semisimple C this is equivalent to grading the simple basis of Gr(C).
 
 -- Definition 4.14.2 · p. 84. Throughout this section C is semisimple, as specified in the
 -- authors’ correction on p. 83. Its simple classes may form an infinite set. Grading their
@@ -746,17 +860,27 @@ section Chapter04
 
 -- Remark 4.14.17 · p. 86. Rep(G) for a finite group is nilpotent precisely when G is nilpotent.
 
+-- Exercise 4.14.18 · p. 86. Prove nilpotence descends to Serre tensor subcategories and to targets
+-- of dominant tensor functors.
+
 /-! ### §4.15. Equivariantization of tensor categories -/
 
 -- Definition 4.15.1 · p. 86. A coherent action by tensor autoequivalences gives a strong
 -- monoidal forgetful functor. A tensor category stays tensor. For a fusion category and
 -- finite G, the fusion conclusion holds whenever the group order is invertible in k.
 -- For a multitensor category the corrected criterion for a simple equivariant unit is
--- transitivity on the simple unit summands. The general criterion remains open here.
+-- transitivity on the simple unit summands. This criterion allows any acting group.
+-- The simple-unit equivalence works over any field. Over the algebraically closed
+-- field of the book it also characterizes when equivariantization is tensor.
 #check TensorGroupAction
 #check EquivariantObject.tensorObj
 #check EquivariantObject.associatorIso
 #check EquivariantObject.forget
+#check EquivariantObject.isMultitensorCategory
+#check EquivariantObject.forget_isTensorFunctor
+#check EquivariantObject.TransitiveOnSummands
+#check EquivariantObject.simpleUnit_iff_transitive
+#check EquivariantObject.isTensorCategory_iff_transitive
 #check EquivariantObject.isTensorCategory
 #check EquivariantObject.finiteTensor
 #check EquivariantObject.isFusion
@@ -765,15 +889,32 @@ section Chapter04
 -- category of G.
 #check Rep
 
+-- Exercise 4.15.3 · p. 86. For N normal in G, construct an action of G/N on Rep(N) whose
+-- equivariantization is equivalent to Rep(G).
+
 -- Example 4.15.4 · p. 86. Equivariantization of G-graded vector spaces by conjugation gives their
 -- Drinfeld center.
 #check Center
 
--- Definition 4.15.5 · p. 86. In the crossed product coming from an action T, the pair (X,g) times
--- (Y,h) is (X ⊗ T_g(Y), gh).
+-- Definition 4.15.5 · pp. 86–87. For finite G acting on a tensor category C, the crossed
+-- product has abelian category C ⊠ Vec_G. Its multiplication sends (X,g),(Y,h) to
+-- (X ⊗ T_g(Y), gh), with unit (𝟙,e). The grading has components C ⊗ (𝟙,g) and neutral
+-- component C. The following graded-family construction proves (4.22) and gives the
+-- homogeneous constraints. The full coherence proof and comparison with the Deligne
+-- product are separate.
+#check CrossedProduct.single
+#check CrossedProduct.tensor
+#check CrossedProduct.unit
+#check CrossedProduct.singleTensorSingleIso
+#check CrossedProduct.associator
+#check CrossedProduct.leftUnitor
+#check CrossedProduct.rightUnitor
 
 -- Example 4.15.6 · p. 87. The crossed product of Vec with the trivial action of G is the category
--- of G-graded spaces.
+-- of G-graded spaces. For trivial action the summand indexed by g in degree t is
+-- X_g ⊗ Y_(g⁻¹t), as in (2.17). The comparison of monoidal categories remains open here.
+#check CrossedProduct.summand
+#check GradedVec.convolutionι
 
 -- Remark 4.15.7 · p. 87. The crossed product and equivariantization are dual relative to a module
 -- category. See 7.12.19.
@@ -781,7 +922,8 @@ section Chapter04
 -- Remark 4.15.8 · p. 87. A lift of g ∈ G_X specifies an isomorphism T_g X ≅ X. The
 -- multiplicity representation on Hom(X,Forg Y) uses its inverse, so we embed λ by λ⁻¹
 -- times the unit comparison to obtain central weight one. The central extension and the
--- action are constructed here. Irreducibility and the full classification remain separate.
+-- action are constructed here. For finite G and simple Y, a nonzero multiplicity space
+-- is irreducible in arbitrary characteristic. The full bijection remains separate.
 #check CategoricalGroupAction.mem_simpleStabilizer_iff
 #check CategoricalGroupAction.StabilizerLift
 #check CategoricalGroupAction.StabilizerLift.groupExtensionOfSplit
@@ -789,6 +931,7 @@ section Chapter04
 #check CategoricalGroupAction.StabilizerLift.groupExtension_central
 #check CategoricalGroupAction.StabilizerLift.multiplicityRepresentation_apply
 #check CategoricalGroupAction.StabilizerLift.multiplicityRepresentation_scalar
+#check CategoricalGroupAction.StabilizerLift.multiplicityRepresentation_irreducible
 
 -- Proposition 4.15.9 · p. 87. For finite G as in 4.15.5, in the finite-simple-rank setting
 -- of 4.5.7, the corresponding simple Y satisfies FPdim(Y) = dim(V)[G:G_X]FPdim(X).
@@ -815,6 +958,13 @@ section Chapter04
 #check IsSplit
 #check split_of_isAlgClosed
 #check WeakBasedRingData
+-- For example the real rotation plane of C₃ splits over ℂ. For finite-group representations
+-- splitness means every absolutely irreducible representation is defined over the base field.
+-- The cited result [EtG10] for b² = n·1 allows exactly n = 4^m over some characteristic-zero
+-- field and restricts n to 1 or 4 over global fields and ℝ. This classification remains open
+-- here. Over a commutative ring the split equations use free multiplicity spaces, invertible
+-- recoupling matrices and duality data. The finite recoupling equations make sense over rings.
+#check FusionMultiplicity.Rules.Recoupling
 
 /-! ### §4.17. Bibliographical notes -/
 

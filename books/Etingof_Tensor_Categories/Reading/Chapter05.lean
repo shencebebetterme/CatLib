@@ -1,9 +1,21 @@
 module
 
+public import CatLib.HopfAlgebra.Opposite
 public import CatLib.TensorCategory.Reconstruction.HopfClassification
 public import CatLib.HopfAlgebra.FiniteModuleRep.TensorCategory
 public import CatLib.TensorCategory.CoendReconstruction.HopfClassification
 public import CatLib.HopfAlgebra.Primitive.Symmetric
+public import CatLib.HopfAlgebra.Primitive.Operations
+public import CatLib.HopfAlgebra.Taft.Integrals
+public import CatLib.HopfAlgebra.Coopposite
+public import CatLib.HopfAlgebra.AntipodeInvolutive
+public import CatLib.HopfAlgebra.PrimeDimensionLemmas
+public import CatLib.HopfAlgebra.Quantum.TwistHopfAlgebra
+public import CatLib.HopfAlgebra.QuantumDouble.IntegralDual
+public import CatLib.HopfAlgebra.FiniteDualCoalgebra
+public import CatLib.HopfAlgebra.AssociatedGraded.Bosonization
+import Mathlib.RingTheory.HopfAlgebra.Primitive
+import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 public import CatLib.HopfAlgebra.Primitive.Enveloping
 public import CatLib.HopfAlgebra.Quantum.SL2.Uniqueness
 public import CatLib.HopfAlgebra.Quantum.DrinfeldJimbo
@@ -111,8 +123,26 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check FiniteBialgebra.endBialgebra_representations
 #check FiberPair.classification
 
--- Remark 5.2.4 · p. 93. The reconstruction can be strengthened to a contravariant equivalence, with
--- functors compatible with the fiber functors on the categorical side.
+-- Remark 5.2.4 · p. 93. Rep gives an equivalence of groupoids. On one side the arrows are
+-- bialgebra isomorphisms. On the other they are isomorphism classes of equivalences over Vec.
+-- The bijection on isomorphism classes above is the object-level assertion.
+
+-- Exercise 5.2.5 · p. 93. Dualize a finite-dimensional bialgebra by transposing the product,
+-- coproduct, unit and counit. These declarations treat the case with an antipode.
+#check QuantumDouble.dualBialgebra
+#check QuantumDouble.dual_comul
+#check QuantumDouble.dualComul_apply
+
+-- Exercise 5.2.6 · p. 93. For finite M, identify the endomorphisms of the forgetful functor on
+-- M-graded spaces with Fun(M,k), and its dual with k[M]. The checks give Δf(x,y) = f(xy)
+-- and ε(f) = f(1). In k[M] every basis vector is grouplike, even for infinite M.
+#check FiniteFunctions.comul_apply
+#check FiniteFunctions.counit_apply
+
+-- Exercise 5.2.7 · p. 93. Reconstruct a bialgebra from a biexact monoidal structure on all
+-- H-modules with monoidal forgetful functor, without finiteness assumptions. The subsequent
+-- comodule tensor product sends coefficients a,b to ab in that order.
+#check FiniteRightComodule.coefficientSpace_tensor
 
 /-! ### §5.3. Hopf algebras -/
 
@@ -135,6 +165,16 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- Definition 5.3.2 · p. 94. An antipode on a bialgebra is a linear map satisfying the two convolution
 -- inverse laws. Mathlib's HopfAlgebra packages this data.
 #check HopfAlgebra
+
+-- Exercise 5.3.3 · p. 94. On a finite-dimensional Hopf dual, transpose the antipode.
+#check QuantumDouble.dualAntipode_apply
+#check QuantumDouble.dualAntipode_laws
+#check QuantumDouble.dualHopfAlgebra
+
+-- Exercise 5.3.4 · p. 94. The finite dual of any bialgebra is a bialgebra.
+-- These checks give the underlying coalgebra and its evaluation formula.
+#check FiniteDual.coalgebra
+#check FiniteDual.comul_eval
 
 -- Proposition 5.3.5 · p. 95. A convolution inverse of the identity coincides with the antipode; uniqueness
 -- already follows from one side when an antipode exists.
@@ -226,8 +266,39 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- Remark 5.3.16 · p. 97. Invertibility in 5.3.15 also follows categorically from the equivalence given by
 -- dualization in 4.2.10.
 
+-- Exercise 5.3.17 · p. 97. Reverse the product, the coproduct or both. Use S⁻¹ for a
+-- single reversal and S for both. Identify H with the double reversal and Hᵒᵖ with Hᶜᵒᵖ,
+-- then show that Rep(Hᵐᵒᵖ) is tensor equivalent to Rep(H) with tensor order reversed.
+-- For a commutative or cocommutative bialgebra with antipode, S² = id. The checks
+-- prove the Hopf isomorphisms and both involution assertions. The equivalence on
+-- representations remains to be constructed.
+#check MulOpposite.hopfAlgebraOpCop
+#check MulOpposite.antipode_opCop
+#check MulOpposite.antipode_opCop_bijective
+#check MulOpposite.antipodeEquivOpCop
+#check MulOpposite.cooppositeEquivOp
+#check CatLib.antipode_bialgEquiv
+#check PrimeDimension.antipode_sq_of_commute
+#check antipode_sq_of_cocomm
+
 -- Definition 5.3.18 · p. 97. Reversing multiplication, respectively comultiplication, gives the opposite,
 -- respectively co-opposite, bialgebra. For Hopf algebras each uses the inverse antipode.
+-- The opposite uses Mathlib's coalgebra on Hᵐᵒᵖ. Its convolution identities
+-- follow by interchanging the two equations for the co-opposite.
+#check MulOpposite.bialgebra
+#check MulOpposite.counit_op
+#check MulOpposite.comul_op
+#check MulOpposite.hopfAlgebra
+#check MulOpposite.antipode_op
+#check MulOpposite.antipode_bijective
+#check Coopposite.bialgebra
+#check Coopposite.comul_equiv
+#check Coopposite.hopfAlgebra
+#check Coopposite.antipode_of
+
+-- Exercise 5.3.19 · p. 97. Tensor products preserve bialgebras and bialgebras with antipode.
+-- The antipode is S_A ⊗ S_B, so it is bijective when both factors are.
+#check TensorProduct.antipode_def
 
 /-! ### §5.4. Reconstruction theory in the infinite setting -/
 
@@ -263,13 +334,16 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- antipode.
 #check rightDualIso
 
--- Remark 5.4.3 · p. 98. In infinite dimension the antipode may fail to be bijective. The finite comodule
--- category can then have left duals without right duals.
+-- Remark 5.4.3 · p. 98. Proposition 5.3.15 can fail in infinite dimension. A nonbijective
+-- antipode can give a finite-dimensional comodule category with left duals but no right duals.
 
 -- Example 5.4.4 · p. 98. The coend of algebraic representations recovers regular functions on the affine
 -- group. For representations of a discrete group it gives its proalgebraic completion. In characteristic
 -- zero semisimple, triangular and unipotent representations give the proreductive, prosolvable and
 -- prounipotent completions; finite quotients give the profinite completion.
+-- In (vi) the canonical homomorphism has dense image for the inverse limit of the Zariski
+-- topologies on the algebraic groups. It need not be injective. In (vii) the characteristic-zero
+-- Lie algebra versions use all, semisimple, triangular and unipotent representations respectively.
 
 /-! ### §5.5. More examples of Hopf algebras -/
 
@@ -283,6 +357,12 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 -- Definition 5.5.2 · p. 99. The primitives are the (1,1)-skew-primitives in the bialgebra.
 #check Bialgebra.IsPrimitiveElem
+
+-- Exercise 5.5.3 · p. 100. Primitives are closed under Lie brackets. Their counit is zero
+-- and their antipode is negation.
+#check Bialgebra.IsPrimitiveElem.commutator
+#check Bialgebra.counit_eq_zero_of_comul_eq_tmul_add_tmul
+#check Bialgebra.IsPrimitiveElem.antipode_eq_neg
 
 -- Proposition 5.5.4 · p. 100. The primitives of S(V) are V and those of U(g) are g.
 -- Evaluate P(x + y) = P(x) + P(y) at y = x. A primitive doubles, while the leading term
@@ -301,12 +381,37 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 -- Remark 5.5.5 · p. 100. In characteristic p the pth power of a primitive in the symmetric algebra is
 -- again primitive.
+#check Bialgebra.IsPrimitiveElem.pow_char
 
 -- Example 5.5.6 · p. 100. For a primitive nth root q, the Taft algebra has dimension n², with gⁿ=1, xⁿ=0
 -- and gx=q xg. Its coproduct makes g grouplike and x (1,g)-skew-primitive.
+-- At n = 2 this is Sweedler’s algebra. The checks give the augmented presentation and a
+-- basis from the stated dimension. Constructing the Hopf structure is part of Exercise 5.5.9.
+#check TaftGenerators
+#check TaftGenerators.span_monomial
+#check TaftGenerators.linearIndependent_monomial
+-- Under the stated coproduct the antipode has square q on x. The algebra is neither
+-- commutative nor cocommutative, and x is outside the span of 1−g.
+#check TaftGenerators.not_commute
+#check TaftGenerators.nontrivial_skewPrimitive
+#check TaftGenerators.antipode_sq_x
+#check TaftGenerators.antipode_sq_ne_one
+#check TaftGenerators.not_cocomm
+
+-- Exercise 5.5.7 · p. 100. For a (g,h)-skew-primitive x, ε(x) = 0 and S(x) = −g⁻¹xh⁻¹.
+-- Multiplication on the left by a and on the right by b translates (g,h) to (agb,ahb).
+#check Coalgebra.counit_eq_zero_of_comul_eq_tmul_add_tmul
+#check Coalgebra.IsSkewPrimitiveElem.antipode_eq
+#check Coalgebra.IsSkewPrimitiveElem.translate
 
 -- Example 5.5.8 · p. 100. The Nichols example of dimension 2ⁿ⁺¹ adjoins an involution to the exterior
 -- algebra on n generators, acting by sign. Each generator is skew-primitive relative to the involution.
+
+-- Exercise 5.5.9 · p. 101. Verify the Hopf structures on U(𝔤), Taft and Nichols algebras
+-- from Examples 5.5.1, 5.5.6 and 5.5.8.
+
+-- Exercise 5.5.10 · p. 101. Give H ⋊ k[G] the unique Hopf structure extending both factors
+-- when G acts by Hopf automorphisms. Identify its representations with Rep(H)ᴳ.
 
 /-! ### §5.6. The quantum group Uq (sl2 ) -/
 
@@ -316,7 +421,6 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check QuantumSL2Generator.Relation
 
 -- Theorem 5.6.2 · p. 101. The prescribed Hopf operations on Uq(sl₂) are unique.
--- Exercise 5.6.3 checks the relations and both convolution identities on generators.
 -- Squaring S gives conjugation by K, hence S is bijective even in infinite dimension.
 #check QuantumSL2.delta_relations
 #check QuantumSL2.anti_relations
@@ -331,23 +435,45 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check QuantumSL2.isSkewPrimitive_E
 #check QuantumSL2.isSkewPrimitive_F
 
+-- Exercise 5.6.3 · p. 101. Verify the formulas of 5.6.2 on all the defining relations
+-- and check the two antipode identities on the generators.
+#check QuantumSL2.delta_relations
+#check QuantumSL2.anti_relations
+#check QuantumSL2.hopfAlgebra
+
 -- Definition 5.6.4 · p. 101. The symmetric quantum integer [n]q is the quotient of qⁿ−q⁻ⁿ by q−q⁻¹.
 -- Negating n negates the value.
 #check quantumInteger
 #check quantumInteger_neg
+-- The product of [1]q through [n]q is the symmetric quantum factorial.
+#check QuantumGroup.quantumFactorial
+#check QuantumGroup.quantumFactorial_succ
 
 -- Remark 5.6.5 · p. 102. Writing K=qʰ heuristically gives h as the limit of (K−K⁻¹)/(q−q⁻¹) at q=1.
+
+-- Integral forms and quantum Frobenius · pp. 101–103. The De Concini–Kac form uses E, F, K±¹,
+-- Lusztig’s form uses divided powers Eⁿ/[n]ᵥ! and Fⁿ/[n]ᵥ! before specialization. Both are Hopf
+-- forms. For odd order ℓ ≥ 3 the small quotient imposes Eˡ = Fˡ = 0 and Kˡ = 1 and has dimension ℓ³.
+-- The corrected maps are Uᴰᴷ_q ↠ u_q ↪ Uᴸ,ᴵ_q, where Uᴸ,ᴵ_q = Uᴸ_q/(Kˡ−1). Their composite is the
+-- specialization of the integral inclusion followed by this last quotient. Killing E, F, K−1 in
+-- Uᴸ,ᴵ_q gives U(sl₂) in characteristic zero and the divided-power hyperalgebra in positive
+-- characteristic. For prime ℓ the text also describes reduction to the restricted enveloping
+-- algebra and reduction of quantum Frobenius to Frobenius. These specializations remain open here.
 
 /-! ### §5.7. The quantum group Uq (g) -/
 
 -- Definition 5.7.1 · p. 103. For a symmetrizable Cartan matrix, Uq(g) has Chevalley generators Eᵢ,Fᵢ,Kᵢ±¹.
 -- The toral conjugation and commutator laws are supplemented by the positive and negative quantum Serre
--- relations (5.12–5.15). Use the integral Serre polynomials at roots of unity.
+-- relations (5.12–5.15). The commutator uses Kᵢ−Kᵢ⁻¹. The Serre coefficients are specialized
+-- Gaussian binomials, defined even at a zero of a quantum factorial.
 -- Whenever [1−aᵢⱼ]! is invertible they give precisely the printed divided-power relations.
 #check QuantumGroup.Datum
 #check QuantumGroup.Datum.ofFinite
 #check QuantumGroup.U
 #check QuantumGroup.relations
+#check QuantumGroup.commutator
+#check QuantumGroup.quantumChoose
+#check QuantumGroup.quantumChoose_mul_factorials
 #check QuantumGroup.lift
 #check QuantumGroup.nodeMap
 #check QuantumGroup.serre_expansion
@@ -381,12 +507,36 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 /-! ### §5.8. Representations of quantum groups and quantum function algebras -/
 
+-- Highest weights · p. 104. For generic q, the sl₂ Verma module has basis Fʲv and is simple
+-- for integral λ < 0. For λ ≥ 0 its simple quotient Vλ has dimension λ+1. Equation (5.16)
+-- decomposes Vᵢ ⊗ Vⱼ into Vᵢ₊ⱼ₋₂ₜ for 0 ≤ t ≤ min(i,j). In higher rank, Eᵢv = 0 and
+-- Kᵢv = qᵢ^⟨λ,αᵢ∨⟩v with qᵢ = qᵈⁱ. For dominant λ the relations Fᵢ^(⟨λ,αᵢ∨⟩+1)v = 0
+-- yield the simple quotient. Its Weyl character gives the classical tensor product rules.
+
 -- Remark 5.8.1 · p. 104. For generic q, finite-dimensional irreducibles of Uq(sl₂) are highest-weight
 -- type-I modules tensored by a sign character; in rank r there are 2ʳ sign choices.
 
+-- Exercise 5.8.2 · p. 104. Establish the Verma basis and the PBW basis FⁱKʲEʳ with
+-- i,r ≥ 0 and j ∈ ℤ. Determine the center and its action on each Vλ for generic q.
+
+-- Small quantum sl₂ · pp. 104–105. At odd order ℓ, V₀,…,Vₗ₋₁ descend to the small quantum
+-- group. In its Grothendieck ring apply (5.16) with Vₘ replaced by 2Vₘ₋ₗ + V₂ₗ₋ₘ₋₂ only
+-- for ℓ ≤ m ≤ 2ℓ−2. Thus V₁Vₗ₋₁ = 2V₀ + 2Vₗ₋₂. This is a class identity in a
+-- nonsemisimple category. The two copies of the unit obstruct the weak based-ring axiom.
+
+-- Exercise 5.8.3 · p. 105. Prove that V₀,…,Vₗ₋₁ exhaust the small quantum group simples.
+-- Compute the tensor products and compare with the restricted theory in characteristic ℓ.
+
+-- Exercise 5.8.4 · p. 105. For odd order ℓ ≥ 3 prove centrality of Eˡ, Fˡ, Kˡ in Uq(sl₂).
+-- Describe the simple modules and the Grothendieck ring. Compare with modular sl₂.
+
 -- Definition 5.8.5 · p. 105. The quantum function algebra is the coend of the fiber functor on type-I
 -- representations, equivalently the span of their matrix coefficients in the finite dual.
+-- The underlying sum is ⨁λ Vλ ⊗ Vλ*. At q = 1 one recovers the regular functions on G.
+-- The check here is the ambient finite dual. It does not construct the type-I subspace.
 #check finiteDual
+
+-- Exercise 5.8.6 · p. 105. Express the Hopf operations on Oq(G) in matrix-coefficient bases.
 
 -- Remark 5.8.7 · p. 106. Dualizing quantum Frobenius gives a map of coordinate Hopf algebras. Reduction at
 -- a prime order root yields the usual Frobenius map on functions.
@@ -427,6 +577,8 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- Theorem 5.10.2 · pp. 106–107. For H cocommutative over an algebraically closed
 -- field of characteristic zero, the grouplikes act on Prim H by conjugation.
 -- The regular comodule splits into translates of the identity block U(Prim H).
+-- In the book’s filtration proof both coalgebras are pointed, so a coalgebra map
+-- preserves their coradical filtrations. The final associated graded comparison uses S(𝔤).
 -- Use doubling on the word filtration for the induction after (5.17). In Mathlib's
 -- skew monoid algebra the normal form is a finite sum of x[g], sent to xg in H.
 #check weightSpace_isInternal
@@ -454,6 +606,10 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 -- Remark 5.10.4 · p. 108. With only the trivial grouplike, the preceding
 -- classification identifies H with U(Prim H) via the canonical map.
+-- The positive-characteristic counterexample (5.19) takes p an odd prime. Add
+-- ∑_{0<i<p} (binom(p,i)/p) xⁱ ⊗ xᵖ⁻ⁱ to the primitive formula for Δ(y) in k[x,y],
+-- using integer coefficients before reduction. The resulting y is outside the subalgebra
+-- generated by the primitives. The checks cover the characteristic-zero assertion.
 #check Cartier.milnorMoore
 #check Cartier.milnorMoore_ι
 
@@ -469,7 +625,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check commutativeHopfAlgebra_isReduced
 
 -- Remark 5.10.6 · p. 108. Reducedness specializes in finite dimension to the étale function-algebra
--- description over an algebraically closed field.
+-- description over an algebraically closed field in Corollary 5.9.3.
 
 /-! ### §5.11. Pointed tensor categories and Hopf algebras -/
 
@@ -485,8 +641,15 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- equivalently when its category of finite comodules is pointed.
 #check IsPointedCoalgebra
 
+-- Exercise 5.11.4 · p. 108. Prove pointedness for cocommutative Hopf algebras over
+-- the book’s algebraically closed field, for Taft and Nichols algebras, and for Uq(𝔤).
+
 -- Remark 5.11.5 · p. 109. For a pointed Hopf algebra the coradical filtration is multiplicative and
 -- antipode stable, giving an associated graded Hopf algebra.
+#check Coradical.filteredAlgebra
+#check Coradical.filteredAntipode
+#check IsPointedCoalgebra.associatedGraded
+#check IsPointedCoalgebra.associatedGraded_pointed
 
 -- Example 5.11.6 · p. 109. Taft algebras and the exterior-algebra examples are coradically
 -- graded. For q of infinite multiplicative order, the Eᵢ commute with all Fⱼ in the associated
@@ -591,6 +754,9 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check QuasiFiberStructure.unique_up_to_twist
 #check QuasiFiberStructure.unique_up_to_normalized_twist
 
+-- Exercise 5.12.9 · p. 112. Extend 5.2.7 to normalized quasi-tensor constraints, obtaining
+-- a quasi-bialgebra and a monoidal equivalence on all modules.
+
 -- Remark 5.12.10 · p. 112. Uniqueness can fail for an infinite category: fiber functors on complex
 -- Rep(SL₂) may send the standard representation to any integer dimension at least two.
 
@@ -628,10 +794,19 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check QuasiAntipode.bijective
 #check QuasiAntipode.isQuasiHopf
 
+-- Exercise 5.13.4 · p. 113. For a unit u, replace (S,α,β) by (uSu⁻¹,uα,βu⁻¹).
+-- Show that every other quasi-antipode arises this way for exactly one u.
+
 -- Remark 5.13.5 · p. 114. Changing the chosen duality identification conjugates the quasi-antipode data.
 
 -- Example 5.13.6 · p. 114. A normalized 3-cocycle on a finite group twists the associator of its function
 -- algebra diagonally in the point-mass basis, realizing the twisted graded category.
+-- With S acting by inversion, the corrected quasi-antipode has α(g) = ω(g,g⁻¹,g)⁻¹
+-- and β(g) = 1. This check is the categorical associator on homogeneous tensors.
+#check GradedVec.twistAssociator_homogeneous
+
+-- Twisting the quasi-antipode · p. 114. For J = ∑ aᵢ ⊗ bᵢ and J⁻¹ = ∑ cᵢ ⊗ dᵢ, retain S
+-- and take αᴶ = ∑ S(aᵢ)αbᵢ, βᴶ = ∑ cᵢβS(dᵢ).
 
 -- Theorem 5.13.7 · p. 114. Finite tensor categories admitting a quasi-fiber functor
 -- correspond to finite-dimensional quasi-Hopf algebras up to isomorphism and twist.
@@ -659,6 +834,15 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- (id⊗Δ)(J)(1⊗J)=(Δ⊗id)(J)(J⊗1).
 #check IsBialgebraTwist
 
+-- Exercise 5.14.2 · p. 115. With Q = m(S ⊗ id)J the twisted antipode is Q⁻¹ S(−) Q.
+-- Its conjugating unit has inverse m(id ⊗ S)J⁻¹, even in infinite dimension.
+#check TwistedBy.antipodeUnit
+#check TwistedBy.antipodeMap
+#check TwistedBy.left_antipode_identity
+#check TwistedBy.right_antipode_identity
+#check TwistedBy.hopfAlgebra
+#check TwistedBy.antipode_bijective
+
 -- Remark 5.14.3 · p. 115. Twisting preserves the tensor category of modules. The twisted antipode is
 -- conjugated by the invertible element obtained by contracting J against S.
 
@@ -683,10 +867,32 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 /-! ### §5.15. Bibliographical notes -/
 
--- pp. 115–116. Historical references for reconstruction, quantum groups and twisting.
+-- pp. 115–116. The notes cite [Taf] for finite-dimensional antipodes of unbounded order
+-- and [Nic] for the characteristic-zero pointed Hopf classification with grouplikes ℤ/2ℤ.
+-- For semisimple Lie algebras, [Dr2, Dr3, Ji] give the quantum R-matrix construction
+-- behind the braiding on representations. These historical results are not proved here.
+
 /-! ### §5.16. Other results -/
 
--- §5.16.1, pp. 117–118. A quantized enveloping algebra is a topologically free Hopf deformation of U(g) over k⟦ℏ⟧. Its first-order antisymmetric coproduct induces a Lie cobracket. Statement only. Every Lie bialgebra in characteristic zero admits a functorial quantization; the text describes the application to coconnected Hopf algebras.
+-- §5.16.1 · p. 117. Quantization of Lie bialgebras. A quantized enveloping algebra A is
+-- a Hopf algebra in topologically free k⟦ℏ⟧-modules with A/ℏA ≅ U(𝔤). The module V⟦ℏ⟧
+-- has completed tensor product (V ⊗ W)⟦ℏ⟧ with W⟦ℏ⟧. The formal quantum-group example
+-- takes q = exp(ℏ/2) and Kᵢ = exp(ℏhᵢ/2).
+--
+-- Statement only. For finite-dimensional 𝔤 there is a duality of quantized enveloping
+-- algebras with bidual A. The text relates this theory in characteristic zero to Poisson
+-- formal groups. For a lift x of x₀ define δ(x₀) by reducing (Δx − Δᵒᵖx)/ℏ modulo ℏ.
+-- This is independent of the lift. On 𝔤 it lands in ∧²𝔤, satisfies co-Jacobi, and is
+-- a Lie algebra 1-cocycle for the adjoint action. These conditions on δ define a Lie
+-- bialgebra. The pair (𝔤,δ) is the quasiclassical limit and A is its quantization.
+--
+-- External results, statement only. In characteristic zero Etingof and Kazhdan [EtKa1,
+-- EtKa2] quantize every Lie bialgebra. The functor on Lie bialgebras over k⟦ℏ⟧ is an
+-- equivalence with quantized enveloping algebras over k. The application in [EtG9]
+-- classifies coconnected Hopf algebras, whose only simple comodule is the trivial one,
+-- using Lie bialgebras. The quasi-Hopf analogues treat flat deformations of U(𝔤)
+-- with a possibly nontrivial associator [EnH, SaS].
+
 end Chapter05
 
 end books.Etingof_Tensor_Categories

@@ -1,0 +1,241 @@
+Bullet	Erratum page	Book pages	Reader reference	Correction
+1	1	2	1.2.3	Additivity uses homomorphisms of abelian groups.
+2	1	4	§1.4	Pull back along the diagonal in the Baer sum.
+3	1	6	1.6.1	For contravariant exactness take the opposite of the source.
+4	1	9	1.8.3	Dominance tests all target objects.
+5	1	11	1.8.13	The coefficient field for virtual projectives may differ from the base field.
+6	1	12	1.9.1	Spelling of comultiplication.
+7	1	12	1.9.4	Use independent outer tensors in the hint.
+8	1	14	§1.10	Use essential smallness and sum over a skeleton.
+9	1	14–15	1.10.1	Require k-linearity also in Exercise 1.10.2(i).
+10	2	17	§1.13	Start the coradical recursion at zero and set C₋₁ = 0.
+11	2	24	2.2.5	Set X and Y to the unit in the proof.
+12	2	30	2.3.15	The tangle category has object 0 as unit.
+13	2	30	2.4.2	Point to §2.6.
+14	2	31	§2.5	Use the identity of F(X) in (2.27).
+15	2	33	§2.6	Distinguish the skeletal categories from linear graded spaces.
+16	2	33–34	2.6.1	Check both cohomological obstructions and qualify the torsor by nonemptiness.
+17	2	34	2.6.3	Multiply by the coboundary d³μ.
+18	2	35	2.6.7	Restrict the cohomology comparison to positive degrees.
+19	2	36	2.7.3	Require k-linear actions and take equivalence classes.
+20	2	38	2.8.6	Modify the tensor product on morphisms along with the associator.
+21	2	39	2.9.1	The count is Catalan number n−1.
+22	2	41	2.10.5	Uniqueness requires preservation of the duality data.
+23	2	42	2.10.9	Use the dual on the opposite side.
+24	2	43	2.10.14	Invert ω(g,g⁻¹,g) in the duality scalar.
+25	2	43	2.10.14	Cite 2.10.7(b).
+26	2	43	2.10.16	Exchange left and right in the module projectivity test.
+27	2	44	2.11.5	Classify triples up to compatible group and module isomorphisms.
+28	2	45–46	2.12.2	Use the corrected bicategory pentagon and triangle.
+29	2	47	§2.13	Bibliography spelling of Leinster.
+30	3	49	3.1.4	Unit coefficients are one in any ℤ₊-ring, even without a duality.
+31	3	54	3.3.6	The eigenvector is for the transpose of the left multiplication matrix.
+32	3	54	3.3.9	Conjugate left multiplication by the duality permutation to obtain right multiplication by X*.
+33	3	56	§3.4	Restore the based module definition and adjointness of action matrices.
+34	3	57	3.4.3	Require basedness in (i) and include the finite-rank lemma.
+35	4	59	3.5.8	Allow N = 0.
+36	4	62	3.7.3	Supply the semisimplicity argument for a finite-dimensional star algebra.
+37	4	62	3.7.7	Use complex-linear extension of the involution in the indicated step.
+38	4	67	4.2.8	Cite Definition 4.2.3.
+39	4	68	4.2.14	Test semisimplicity by the nonzero counit of a nonzero left integral.
+40	4	70	4.3.9	Require nonzero objects for the coevaluation assertion.
+41	4	72	§4.5	Impose finiteness before Example 4.5.5.
+42	4	72	4.5.6	The homomorphism must preserve the unit.
+43	4	74	4.7.3	Restrict trace multiplicativity to tensor categories.
+44	4	74	4.7.11	Use the left trace in the dimension formula.
+45	4	75	4.7.15	Interchange the object and coefficient-space labels.
+46	4	75	4.7.16	Retain simples of nonzero dimension.
+47	4	76	4.8.4	Take the right trace of the inverse comparison.
+48	4	77	4.9.4	Apply all four triangle and parity tests.
+49	4	78	4.9.6	Reclassify the printed exercise as an example.
+50	4	78	4.10.1	Use a semisimple multitensor category at arbitrary rank.
+51	4	82	§4.13	Dualize the vector space at the inverse groupoid arrow.
+52	5	83	4.13.3	Repair the references to Remark 4.13.2 and Exercise 4.3.11.
+53	5	83	§4.14	Require semisimplicity for the grading correspondence and 4.14.3.
+54	5	86	4.15.1	The action must be transitive on the simple unit summands.
+55	5	96	5.3.13	Prove the displayed assertion.
+56	5	97	5.3.17	Grammar of the commutativity assertion.
+57	5	98	5.4.3	Cite Proposition 5.3.15.
+58	5	99	5.4.4	Use the Zariski topology on algebraic groups.
+59	5	101	5.6.2	Assert uniqueness of the specified Hopf structure.
+60	5	102	§5.6	Factor through the small quantum group into the type I quotient of the Lusztig form.
+61	5	103	§5.7	Use Kᵢ − Kᵢ⁻¹ in (5.13).
+62	5	103	§5.7	Use quantum binomial coefficients in the Serre relations.
+63	5	104	§5.8	Use the root-dependent parameter qᵢ for highest-weight eigenvalues.
+64	5	105	5.8.2	Bound m above by 2ℓ−2 as well as below by ℓ.
+65	5	107	5.10.2	Use the symmetric algebra on the primitive Lie algebra.
+66	5	107	5.10.2	Apply functoriality of the coradical filtration to pointed coalgebras.
+67	5	108	5.10.4	Require an odd prime.
+68	5	108	5.10.6	Cite 5.9.3.
+69	6	109	5.11.6	Take q away from roots of unity.
+70	6	114	5.13.6	Use the reciprocal cocycle factor in α.
+71	6	119	§6.1	Start with a finite multitensor category.
+72	6	120	6.1.10	Require G finite.
+73	6	125	6.3.4	Use the two Grothendieck groups of the target.
+74	6	128	6.5.10	Unimodularity is equivalent to even n.
+75	6	129	§6.6	Exchange the evaluation and coevaluation in the displayed formula.
+76	6	134	7.2.2	Correct the module naturality square.
+77	6	135	§7.3	Use linear endofunctors in the footnote.
+78	6	136	7.4.6	Use ordinary endofunctors and cite 7.3.3.
+79	6	137	7.4.10	The cohomology class of Ψ determines the module category up to equivalence.
+80	6	137	7.4.11	Pull ψ back along inverse conjugation on gLg⁻¹.
+81	6	139	7.6.6	Use the dual adjoint to left multiplication by S.
+82	6	140	7.6.9	Use a projective cover of the unit to ensure exactness and faithfulness.
+83	6	142	7.8.3	Use L for the subgroup and the base field consistently.
+84	6	142	7.8.3	The coboundary of ψ is the inverse restricted associator.
+85	6	143	7.8.6	Correct the dual object in the codomain of q.
+86	6	144	7.8.11	Require X to generate the regular module category.
+87	6	145	7.8.18	Impose the generation condition on the matrix algebras.
+88	6	145	7.8.20	Assume enough projectives.
+89	6	145	7.8.24	M and N are right modules.
+90	6	146	7.8.27	Balance the product over B.
+91	6	148	7.9.7	Require the tensor category hypothesis for (2).
+92	6	151	7.10.1	The lower Hom spaces are module maps over A.
+93	6	151	7.10.2	Require a generator of the regular module category.
+94	7	152	7.10.4	For an exact module category test generation on composition factors.
+95	7	154	§7.11	Use finite exact module categories.
+96	7	155	7.11.6	Justify finiteness of simple module functors.
+97	7	155	§7.12	Require finite multitensor and finite exact module categories.
+98	7	155	§7.12	Use X* when moving X from target to source.
+99	7	159	7.12.22	Exclude the specified modular characteristics.
+100	7	159	7.12.22	Use the corrected semidirect product coordinates in the cocycle and hint.
+101	7	160	7.12.25	Apply the action only to V in X ⊗ T_g(V).
+102	7	160–161	7.12.26	Pass to the coopposite dual in the dual category.
+103	7	161	7.12.27	Target representations of the coopposite dual.
+104	7	162	§7.13	The unit crossing first removes the right unit and then inserts the left.
+105	7	164	§7.14	Use the correct tensor factors for the Yang–Baxter equation with Z.
+106	7	166	7.14.11	Use twist equivalence and match the Taft parameter to q².
+107	7	166	7.14.12	State twist equivalence for the double.
+108	7	166	7.15.2	Tensor K-modules via the original coproduct, also in 7.15.4.
+109	7	166	§7.16	Require the faithful exact module category to be finite.
+110	7	167	7.16.3	Use the bimodule Z ⊗ A.
+111	7	168	7.16.6	Correct the references including 7.16.5(ii).
+112	7	169	7.16.9	Use FP dimension and impose dual semisimplicity for the sum of squares.
+113	7	170	§7.17	Require a finite faithful exact module category.
+114	7	171	7.17.5	Require C finite and indecomposable.
+115	8	172	§7.18	Extend (7.54) left exactly in both variables using Hom(W*,X).
+116	8	172	7.18.2	Use left exact endofunctors.
+117	8	172–173	7.18.3	Correct the conversion to bimodules and the product (7.54).
+118	8	173	7.18.4	Keep the dual algebra and use the corrected bimodule product.
+119	8	173	§7.18	End (7.58) with evaluation.
+120	8	175	§7.18	The external unit is a direct summand of A ⊗ A*.
+121	8	175	7.18.12	Use a left integral in the dual Hopf algebra.
+122	8	178	7.20.5	The Frobenius structure can depend on the chosen isomorphism.
+123	8	180	7.21.5	Restrict 7.21.5–8 and the preceding construction to fusion categories.
+124	8	180	7.21.8	Compose φ with δ⁻¹ in the correct order.
+125	8	180–181	7.21.9	Use the multifusion pivotalization and require characteristic different from two for semisimplicity.
+126	9	181	7.21.10	Restrict to fusion categories with the canonical pivotalization.
+127	9	181	7.21.11	Keep categorical dimension doubling in the multifusion case and restrict FP dimension doubling to fusion.
+128	9	181	7.21.12	Use the corrected pivotal calculation and reduction.
+129	9	182	7.21.15	Impose characteristic zero and the fusion hypothesis.
+130	9	182–183	7.21.16	Restrict 7.21.16–18 to fusion categories and track reciprocal scalings.
+131	9	183	7.21.17	Dim is an endomorphism.
+132	9	183 and 276	7.21.19	Choose a Frobenius structure with invertible mΔ in characteristic zero, also for 9.1.3.
+133	10	184	7.22.2	Degree zero consists of endomorphisms of the unit acting equally from both sides.
+134	10	184	7.22.3	Remove the extra invariance requirement for comodule categories.
+135	10	185	§7.22	Use the corrected Hochschild differential with both end terms.
+136	10	188	7.23.12	Use a nondegenerate separability tensor.
+137	10	188	7.23.13	Restrict the choices of separability tensor to nondegenerate ones.
+138	10	188	§7.23	Use R-modules for M.
+139	10	192	§7.25.1	Require an eigenvector with every entry nonzero.
+140	10	200	8.3.11	The exponent in Kˢ1ⱼ is sj.
+141	10	201	8.3.20	For left coactions apply R with the Y coefficient first.
+142	10	201	8.3.21	Use cotriangular terminology.
+143	10	201	8.3.22	Test R(a,b)R(b,a) = 1.
+144	10	202	8.3.25	Reverse the second crossing and impose the opposite coproduct equation.
+145	10	203	8.3.28	Use M₀,ₙ₊₁.
+146	10	205	§8.4	Take k₁/k₂ in the coboundary equation.
+147	10	207	8.5.4	Hold g fixed and sum over x.
+148	10	208	8.5.5	Describe the center via Yetter–Drinfeld modules over the finite dual.
+149	11	208	8.5.7	Keep simples whose two indices have the same parity.
+150	11	209	8.6.4	Use minimal quasitriangularity in (ii) and (iii).
+151	11	210	8.7.3	Derive the two Hopf maps from the coopposite dual using R⁻¹ and R respectively.
+152	11	211	8.8.2	Correct the quantum symmetric power and use i < j in the commutation relation.
+153	12	212	8.8.5	Exchange signs and use the opposite bimodule target with the corrected source.
+154	12	213	8.8.8	Take module morphisms in the final Hom space.
+155	12	215	8.9.8	Use an integral of the dual of the double.
+156	12	216	8.10.2	The group double twist is u⁻¹.
+157	12	216	8.10.2	The quantum exponent is N(N+2)/2.
+158	12	217	8.10.5	Withdraw the lemma because the scalar may vanish in positive characteristic.
+159	12	218	§8.10	Use the internal tensor product and corrected composites in (8.36).
+160	12	220	§8.10	Evaluate the dual object at the end of (8.40).
+161	12	221	8.10.16	Require the tensor automorphism to square to the identity on all objects.
+162	12	221	8.11.2	The balancing acts by the inverse ribbon element in the book's convention.
+163	12	223–224	8.12.3	Supply a separate exactness proof for restriction to one factor.
+164	12	224	8.13.6	Replace the final category label by C.
+165	12	228	8.14.5	Orient the fusion matrices consistently with the diagonalization.
+166	12	228	8.14.7	Correct the subscript of K₀.
+167	12	228	8.14.7	Pair h_X(Y) with h_X(Y*) in (8.55).
+168	12	229	8.14.7	Use the sign and permuted label on the normalized dimension.
+169	12	229	8.14.7	Use f in the Galois formula.
+170	12	232	8.17.1	Refer to part (2).
+171	12	232	§8.17	Correct the opening wording.
+172	12	233	§8.18.1	Invert the specified twist ratio to TₚT_q/Tₛ.
+173	12	235	8.18.5	Use q = exp(πi/ℓ) and compatible fractional powers.
+174	13	236	8.18.5	Correct the twist exponent to m(m+2)/2.
+175	13	236	8.18.7	Require q² primitive of order five.
+176	13	236	8.18.8	Apply the inverse dual after φ.
+177	13	236	8.18.9	Require nilpotent action of x on finite-dimensional modules.
+178	13	237	8.18.9	Use the nonspherical pivotal extension of semisimplification.
+179	13	237	§8.18.2	Correct the verb describing categorification.
+180	13	238	8.19.4	Distinguish a pivotal structure from sphericality.
+181	13	240	8.20.3	Use d₊(Y)⁻¹ without assuming a pivotal dimension.
+182	13	242	8.20.8	Use d₊(Z)⁻¹.
+183	13	242	8.20.9	Use the dimension of D.
+184	13	244	8.20.16	Sum over simple objects of the category.
+185	13	244	8.20.16	Include the denominator |Y|² for normalized orthogonality.
+186	13	244	8.20.18	Evaluate the dual integral on an integral in H.
+187	13	250	8.23.3	Use the inverse crossing to define the left action.
+188	13	251–252	8.23.8	Cross M with the product N ⊗ A.
+189	13	252	8.23.10	Allow a degenerate pre-metric quotient.
+190	13	254	§8.24	Use T_h(Y) in the inverse tensorator in (8.105).
+191	13	257	§8.25.1	Choose a basis of V.
+192	14	257	8.25.3	Distinguish the projection p from the Hopf map π.
+193	14	257	8.25.3	Drop the coradical grading claim for the tensor bosonization.
+194	14	257	8.25.4	Use skew primitives for the prescribed V.
+195	14	259	8.25.12	Test simple modules and pointedness of the dual.
+196	14	260	8.25.16	Use Eᵢ = Kᵢeᵢ and −n < aᵢⱼ off the diagonal.
+197	14	263	§8.27.1	Exclude only nontrivial connected étale algebras in complete anisotropy.
+198	14	264	§8.27.3	Take E maximal Tannakian in C.
+199	14	268	§8.27.7	Use invariant completed triple tensors for the associator and the flip after the exponential.
+200	14	269	§8.27.7	Let tᵢⱼ act on the corresponding factors of V.
+201	14	270	§8.27.9	Color each link component independently with its own dimension weight.
+202	14	271	§8.27.9	Use outgoing minus incoming boundary for the cobordism.
+203	14	271	§8.27.9	Correct the spelling of Heegaard.
+204	15	275–276	9.1.1	Use the degree n−1 differential after contraction, including in 9.1.3.
+205	15	277	9.1.6	Require finite semisimple module categories.
+206	15	280	9.3.4	Start with a spherical structure to sum dimension squares.
+207	15	281	9.3.8	Take the span of each conjugacy class, of dimension its cardinality.
+208	15	283	9.4.6	Use the q-integer indexed by m+1 in the squared norm.
+209	15	285	9.6.3	Exempt level four from the nonintegrality assertion.
+210	15	285	9.6.4	Require a nonsquare group order for the nonintegral example.
+211	15	287	9.7.2	Use inverse restricted ω and the left-module orbit set L∖G.
+212	15	287	9.7.3	Restrict to trivial ω and pull back by inverse conjugation.
+213	15	297	9.9.28	Allow z to have order one or two.
+214	15	298	§9.10	Use symmetric monoidal modules and scalar extension without rigidity or exactness.
+215	15	303	9.11.8	Form the coend of the functor after forgetting parity.
+216	15	303	9.11.8	Reconstruct comodules over the coend.
+217	15	306	§9.12.1	Write refinement as P ≤ P′.
+218	15	309	9.12.11	Compute d_λ in rank equal to the number of parts.
+219	15	310	§9.12.3	Use successive differences of parts as fundamental weight coefficients.
+220	15	312	9.13.2	Index the homogeneous components by simples in the de-equivariantization.
+221	15	316	9.14.13	The neutral component is K.
+222	15	318	9.15.6	Require a strictly positive exponent.
+223	15	319	9.15.9	Cite 9.8.5(i) for solvable extensions.
+224	16	320	9.16.1	Require a complete local Noetherian domain and use compatible lifts, with characteristic zero for mixed characteristic lifting.
+225	16	322	§9.17	Correct the attribution to [EtG1].
+226	16	325	Bibliography	AAITV title and page range.
+227	16	326	Bibliography	BakK series name.
+228	16	326	Bibliography	BocEK2 and BocEK3 name and spacing.
+229	16	327	Bibliography	Da1 arXiv identifier.
+230	16	327	Bibliography	deBG author spelling.
+231	16	329	Bibliography	EHKR author spelling.
+232	16	329	Bibliography	Fi2 stray formatting.
+233	16	330	Bibliography	Gr title accents.
+234	16	331	Bibliography	Kir1 arXiv identifier.
+235	16	332	Bibliography	LaR1 year.
+236	16	334	Bibliography	NSSFS name and journal title.
+237	16	335	Bibliography	Sa title spelling.
+238	16	337	Bibliography	Z page range.
+239	16	340	Index	Spelling of comultiplication.
+240	16	342	Index	Spelling of Radford biproduct.

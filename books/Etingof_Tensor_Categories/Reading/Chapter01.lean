@@ -29,6 +29,8 @@ public import CatLib.CategoryTheory.Abelian.Deligne
 public import CatLib.CategoryTheory.Abelian.DeligneExact
 public import CatLib.CategoryTheory.Abelian.Filtrations
 public import CatLib.Models.GradedVec.Finiteness
+import CatLib.CategoryTheory.Linear.FiniteCopower
+import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
 import Mathlib.CategoryTheory.Abelian.FreydMitchell
 import Mathlib.CategoryTheory.Limits.Shapes.End
@@ -48,6 +50,12 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 /-! ### §1.1. Categorical prerequisites and notation -/
 
 -- pp. 1–2. EGNO writes the opposite category as the dual category Cᵛ. A natural transformation is a morphism of functors.
+-- An equivalence has a quasi-inverse and natural isomorphisms from the composites to the
+-- identities. Local smallness bounds the hom types. Essential smallness also allows a small
+-- choice of representatives.
+#check CategoryTheory.Equivalence
+#check CategoryTheory.LocallySmall
+#check CategoryTheory.EssentiallySmall
 #check CategoryTheory.NatTrans
 #check Opposite
 
@@ -60,6 +68,12 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 -- Definition 1.2.2 · p. 2. Composition is bilinear over the ground field.
 #check CategoryTheory.Linear
+
+-- The general corrections use V ⊗ X for the copower by a finite-dimensional vector space.
+-- Hom(Y,V ⊗ X) ≅ V ⊗ Hom(Y,X) by choosing a basis. The dual universal property below
+-- identifies maps out of the same object with linear families of maps out of X.
+#check FiniteCopower.obj
+#check FiniteCopower.homEquiv
 
 -- Definition 1.2.3 · p. 2. An additive functor preserves sums of arrows. Over k the maps on homs must also
 -- preserve scalar multiplication.
@@ -90,11 +104,22 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- cokernel projection.
 #check Abelian.mono_of_kernel_ι_eq_zero
 #check Abelian.epi_of_cokernel_π_eq_zero
+-- In an abelian category an arrow is invertible exactly when it is both mono and epi.
+#check isIso_iff_mono_and_epi
 
 -- Definition 1.3.5 · p. 3. Subobjects are represented by mono arrows up to isomorphism. Taking an epi
 -- quotient gives a subquotient.
 #check Subobject
 #check IsSubquotientOf
+
+-- Exercise 1.3.6 · p. 3. Subquotients of subquotients of Y are subquotients of Y. This includes
+-- subobjects of quotients.
+#check IsSubquotientOf.trans
+
+-- A quotient Y/X is the cokernel of X ↪ Y. Objects of the direct sum of additive categories
+-- are families with finite support, with componentwise morphisms. The sum is abelian exactly
+-- when each summand is abelian.
+#check cokernel
 
 -- Definition 1.3.7 · p. 3. An abelian category is indecomposable if it does not split as a direct sum
 -- of two nonzero abelian categories.
@@ -119,6 +144,14 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- Definition 1.4.2 · p. 4. An extension of Y by X is a short exact sequence with outer terms X and Y, up
 -- to isomorphism fixed at the ends. The map below assigns its Ext¹ class.
 #check ShortComplex.ShortExact.extClass
+
+-- Baer addition first pulls the sum of two extensions back along the diagonal of Y,
+-- equivalently taking the kernel of πp − π′p′. Then quotient by the antidiagonal copy of X.
+-- The correction on p. 4 changes the first of these two subobjects only.
+
+-- Exercise 1.4.3 · p. 4. Verify that Baer addition gives an abelian group. For modules over a
+-- k-algebra A with k algebraically closed, identify Ext¹(Y,X) with derivations A → Homₖ(Y,X)
+-- modulo inner derivations. The description by derivations is open here.
 
 /-! ### §1.5. Length of objects and the Jordan-Hölder theorem -/
 
@@ -182,10 +215,16 @@ end
 #check GradedVec.simpleClassEquiv
 #check GradedVec.grothendieckGroupEquiv
 
+-- Exercise 1.5.10 · p. 6. For a finite-length abelian category prove uniqueness of its
+-- decomposition into indecomposable blocks. Two simples belong to one block exactly when linked by
+-- a chain of nonzero Ext¹ groups in either direction. For finite modules over a finite-dimensional
+-- algebra over an algebraically closed field, identify blocks with characters of the center.
+
 /-! ### §1.6. Projective and injective objects -/
 
 -- Definition 1.6.1 · p. 6. An additive functor between abelian categories is left exact when it preserves
--- finite limits and right exact when it preserves finite colimits.
+-- finite limits and right exact when it preserves finite colimits. For a contravariant functor
+-- use the covariant functor Cᵒᵖ ⥤ D in these tests (correction on p. 6).
 #check PreservesFiniteLimits
 #check PreservesFiniteColimits
 
@@ -196,6 +235,12 @@ end
 
 -- Example 1.6.3 · p. 6. Statement only for arbitrary bimodules. Tensoring left modules with a fixed right
 -- module preserves cokernels and thus is right exact.
+
+-- Exercise 1.6.4 · p. 6. A left adjoint between abelian categories is right exact, and a right
+-- adjoint is left exact. In fact the adjoints preserve all existing colimits and limits,
+-- respectively.
+#check Adjunction.leftAdjoint_preservesColimits
+#check Adjunction.rightAdjoint_preservesLimits
 
 -- Definition 1.6.5 · p. 6. Projectives lift maps along epimorphisms and injectives extend maps along
 -- monomorphisms. These are the lifting formulations of exact Hom.
@@ -215,8 +260,16 @@ end
 
 /-! ### §1.7. Higher Ext groups and group cohomology -/
 
--- p. 7. The higher extension groups admit Yoneda composition. For group modules they compute group cohomology.
+-- p. 7. Compute Extⁿ(M,N) from Hom(P•,N) for a projective resolution P• of M.
+-- The result is independent of the resolution. Degree zero is Hom and degree one
+-- classifies extensions as in §1.4. Short exact sequences in the second argument
+-- yield long exact Ext sequences. Group cohomology uses the trivial first argument.
+#check ProjectiveResolution
+#check CategoryTheory.Abelian.Ext.addEquiv₀
 #check CategoryTheory.Abelian.Ext.comp
+#check CategoryTheory.Abelian.Ext.covariantSequence_exact
+#check groupCohomologyIsoExt
+
 -- Example 1.7.1 · p. 8. The low-degree inhomogeneous differentials give explicit cocycle equations. This
 -- is the degree-one differential.
 #check groupCohomology.d₁₂
@@ -226,13 +279,18 @@ end
 #check groupCohomology.H0Iso
 #check groupCohomology.H1IsoOfIsTrivial
 
--- Remark 1.7.3 · p. 8. With nonabelian coefficients a crossed homomorphism satisfies a(gh)=a(g)·g(a(h)).
+-- Remark 1.7.3 · p. 8. With nonabelian coefficients a crossed homomorphism satisfies
+-- a(gh) = a(g)·g(a(h)). Its class in H¹ corresponds to a splitting G → A ⋊ G up to
+-- conjugacy by A.
 
 -- Example 1.7.4 · p. 8. For the trivial integral module of a cyclic group of order n, H⁰ is ℤ, positive
 -- even cohomology is ℤ/n, and odd cohomology vanishes. Mathlib computes both parities for any module by a
 -- periodic resolution.
 #check Rep.FiniteCyclicGroup.groupCohomologyIsoEven
 #check Rep.FiniteCyclicGroup.groupCohomologyIsoOdd
+
+-- Exercise 1.7.5 · p. 8. Compute the cohomology ring H*(ℤ/n,ℤ) ≅ ℤ[x]/(nx), deg x = 2. The parity
+-- formulas above give the groups. Identifying cup powers of x as generators remains separate.
 
 /-! ### §1.8. Locally finite (artinian) and finite abelian categories -/
 
@@ -336,6 +394,11 @@ end
 #check externalEndAlgEquiv_tmul_app
 #check externalEndAlgEquiv_tmul_apply
 
+-- Exercise 1.8.16 · p. 11. Prove the endomorphism algebra comparison of Proposition 1.8.15 on
+-- elementary tensors.
+#check externalEndAlgEquiv
+#check externalEndAlgEquiv_tmul_app
+
 -- Proposition 1.8.17 · p. 11. If every object of a locally finite abelian category occurs as a
 -- subquotient of a finite sum of copies of a single G, the category has a projective generator and
 -- is finite. Following Gabber (Deligne, §§2.14–2.16), maximize dim Hom(P,G) over essential
@@ -373,6 +436,15 @@ end
 #check RightCoaction
 #check RightCoaction.regular
 
+-- Exercise 1.9.3 · p. 12. Dualize a coalgebra to an algebra and a finite-dimensional algebra to a
+-- coalgebra. Left and right comodules give right and left modules over the dual respectively, with
+-- a converse in finite dimension. See the finite-comodule comparison below.
+
+-- Exercise 1.9.4 · p. 12. Each coalgebra is a sum of finite-dimensional subcoalgebras, and
+-- similarly for comodules. In the hint take the outer pairs cᵢ⁽¹⁾ ⊗ cᵢ⁽³⁾ linearly independent.
+-- The check covers the coalgebra assertion.
+#check FiniteSubcoalgebra.exists_mem
+
 -- Proposition 1.9.5 · p. 12. Finite-dimensional comodules over a coalgebra form a locally finite
 -- abelian category. This category is finite if the coalgebra is finite dimensional. Both
 -- handedness conventions are covered by finite rational modules over the dual algebra. Rationality
@@ -388,6 +460,9 @@ end
 #check FiniteLeftComodule.coaction
 #check RightCoaction.toFiniteRightComodule
 #check LeftCoaction.toFiniteLeftComodule
+
+-- Exercise 1.9.6 · p. 13. For a coalgebra map f, show that corestriction of finite comodules is
+-- dominant in the sense of 1.8.3 exactly when f is surjective.
 
 -- Definition 1.9.7 · p. 13. A grouplike g satisfies Δg=g⊗g and εg=1. Over a field the latter follows from
 -- the former and g ≠ 0.
@@ -473,6 +548,12 @@ end
 
 /-! ### §1.10. The Coend construction -/
 
+-- In (1.9), choose representatives of the essentially small source. The diagram for End(F)
+-- has the two maps End(FX) → Hom(FX,FY) ← End(FY) given by composing with F(f).
+-- Take its limit for End(F) and the colimit of the dual diagram for Coend(F).
+#check MatrixCoefficient.relation
+#check MatrixCoefficient.endEquivDual
+
 -- Theorem 1.10.1 · p. 14. An exact faithful k-linear functor from an essentially small k-linear
 -- abelian category to finite vector spaces makes the category locally finite and identifies it
 -- with the finite right comodules of its coend. The coend is constructed as a filtered colimit of
@@ -507,6 +588,12 @@ end
 #check isEquivalence_of_dominant_of_liftsSubobjects
 #check MatrixCoefficient.reconstruction
 #check MatrixCoefficient.equivalence
+
+-- Exercise 1.10.2 · p. 15. For the exact faithful k-linear F of 1.10.1 show that I represents
+-- F(−)* and is injective, F(I) is the coend coalgebra, I has the indicated left coaction and
+-- cotensor with I is quasi-inverse to F. Identify I for finite or affine algebraic groups with
+-- 𝒪(G) under right translation. These explicit identifications are separate from the equivalence
+-- above.
 
 /-! ### §1.11. Deligne’s tensor product of locally finite abelian categories -/
 
@@ -598,11 +685,19 @@ end
 #check coradicalFiltration_mono
 #check mem_coradicalFiltration_iff_loewyLength_le
 
--- Exercise 1.13.3(i) · p. 17. The dual version uses the annihilators of powers of the
--- Jacobson radical. The stages increase and exhaust the coalgebra in arbitrary dimension.
+-- Exercise 1.13.3 · p. 17. (i) Relate the filtration to annihilators of powers of the dual
+-- radical, including the infinite-dimensional case. (ii) Prove compatibility with Δ. (iii) Show C₀
+-- is the direct sum of simple subcoalgebras and deduce independence of grouplikes. (iv) Compare
+-- the coend, matrix coefficient and recursive constructions. The checks cover the dual filtration,
+-- its exhaustion and independence.
 #check coalgebraCoradicalFiltration
 #check coalgebraCoradicalFiltration_mono
 #check coalgebraCoradicalFiltration_exhaustive
+#check linearIndep_groupLikeVal
+
+-- The recursion starts at n = 0. Equation (1.11) reads gr(C) = ⨁ᵢ≥₀ Cᵢ/Cᵢ₋₁ with C₋₁ = 0.
+-- Its degree filtration is its coradical filtration. A graded coalgebra with this property
+-- is coradically graded. A lifting of a graded coalgebra D is a coalgebra C with gr(C) ≅ D.
 
 -- Definition 1.13.4 · p. 18. A cosemisimple coalgebra is a direct sum of simple subcoalgebras. The Lean
 -- predicate uses the equivalent formulation in the book: every subcomodule of a finite-dimensional
@@ -640,6 +735,9 @@ end
 #check TaftWilson.layerEquiv
 #check TaftWilson.directSumMap_layerEquiv
 #check TaftWilson.exists_nontrivial_skewPrimitive
+
+-- Exercise 1.13.7 · p. 18. For pointed C and n ≥ 1 show that Cₙ is spanned by x with Δx = g ⊗ x +
+-- x ⊗ h + w for grouplikes g,h and w ∈ Cₙ₋₁ ⊗ Cₙ₋₁. The preceding result treats n = 1.
 
 -- Proposition 1.13.8 · p. 18. A coalgebra homomorphism that is injective on the first coradical
 -- stage C₁ is injective on the whole coalgebra. Use the dual description C₁ = (J(C*)²)⊥ of

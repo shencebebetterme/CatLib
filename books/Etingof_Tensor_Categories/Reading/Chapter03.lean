@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionRing.FinitePositiveModules
 public import CatLib.FusionRing.PositiveBasisModules
 public import CatLib.FusionRing.Dimension.SmallDimensions
 public import CatLib.FusionRing.Grading.AdjointComponents
@@ -51,6 +52,10 @@ section Chapter03
 -- coefficient one. The proof works for infinite bases and uses only positivity.
 #check PositiveBasis.unit_coeff_eq_one
 
+-- Exercise 3.1.5 · p. 49. The unit summands in a positive ring are orthogonal idempotents. In a
+-- based ring the involution fixes them. Show also that a given positive basis admits at most one
+-- based-ring duality.
+
 -- Proposition 3.1.6 · p. 49. The coefficient of k* in ij equals that of i* in jk. Applying the
 -- identity twice gives the third cyclic ordering.
 #check BasedRingData.coeff_cyclic
@@ -64,12 +69,20 @@ section Chapter03
 -- central element for every x.
 #check BasedRingData.centralAverage_mem_center
 
--- Example 3.1.9 · p. 50. In ℤ[G] the coefficient of g in a product of basis elements counts a
--- single factorization with the prescribed factors. Inversion gives the dual, and finite G gives a
--- fusion ring. Other examples include matrix units, representation rings, Yang–Lee and Ising fusion
--- rules.
+-- Example 3.1.9 · pp. 50–51. (i) Matrix units with transpose give a multifusion ring,
+-- with diagonal units and fusion only in size one. (ii) In ℤ[G], inversion gives the
+-- dual, and finite G gives a fusion ring.
 #check groupRingBased
 #check groupRing_isFusion
+-- (iii) A class sum pairs with its inverse with weight the class size. See §3.8.
+-- (iv) Complex representation rings of finite groups are commutative fusion rings. For
+-- abelian G this is ℤ[Ĝ]. For S₃ one has χ² = 1, χV = V and V² = 1 + χ + V.
+-- (v) Over ℝ the rotation representation of C₃, and in characteristic two the simple
+-- plane of S₃, give multiplicity greater than one for the unit in V ⊗ V*.
+-- (vi) Compact Lie groups and reductive complex algebraic groups give unital based rings.
+-- For SU(2) and SL₂(ℂ), see the Clebsch–Gordan rule in 4.9.3.
+-- (vii) Yang–Lee has X² = 1 + X. (viii) Ising has χ² = 1, χV = V and V² = 1 + χ.
+-- Both have trivial involution. For their realizations see §4.10.
 
 /-! ### §3.2. The Frobenius-Perron theorem -/
 
@@ -84,6 +97,10 @@ section Chapter03
 -- Definition 3.3.1 · p. 53. Transitivity means that any basis vector can be reached from any other
 -- by multiplying by a suitable basis vector on either prescribed side.
 #check PositiveBasis.IsTransitive
+
+-- Exercise 3.3.2 · p. 53. Every unital based ring is transitive, by taking constituents of X*Z and
+-- ZX*.
+#check BasedRingData.isTransitive_of_unital
 
 -- Definition 3.3.3 · p. 53. On a finite transitive unital basis, FPdim is the additive extension of
 -- the spectral radius of left multiplication by each basis vector.
@@ -157,17 +174,40 @@ section Chapter03
 -- have nonnegative integral coefficients.
 #check PositiveModuleBasis
 
+-- A positive submodule is spanned by a stable subset of the basis. The basis of a direct
+-- sum is the disjoint union. Indecomposability excludes a partition into two nonempty
+-- stable subsets.
+#check PositiveModuleBasis.IsStable
+#check PositiveModuleBasis.IsIndecomposable
+
 -- The errata supply the missing definition of a based module. In its distinguished
 -- basis, the action of the dual of each ring element is the transpose of its action.
 #check PositiveModuleBasis.IsBased
+
+-- The distinction is substantive even at finite rank. In the correction on p. 56,
+-- b² = 1 + 2b and b* = b, but bv = v + w and bw = 2v + w give a nonsymmetric matrix.
 
 -- Definition 3.4.2 · p. 56. A nonzero proper subset of the module basis cannot span a submodule in
 -- an irreducible positive module.
 #check PositiveModuleBasis.IsIrreducible
 
--- Exercise 3.4.3(i) · p. 57. In a based positive module each stable subset has stable
--- complement. Consequently irreducibility and indecomposability agree at any rank.
+-- Exercise 3.4.3 · p. 57. (i) For a based positive module, stability passes to complements and
+-- irreducibility is equivalent to indecomposability. (ii) Give an indecomposable reducible
+-- positive module without these hypotheses.
+#check PositiveModuleBasis.IsBased.stable_compl
 #check PositiveModuleBasis.irreducible_iff_indecomposable
+
+-- The counterexample in the erratum uses the representation ring of sl₂. Its j-dimensional
+-- simple acts by jv on v and by jw + ((j³ − j)/6)v on w. The line through v is stable but
+-- its coordinate complement is not.
+
+-- Additional lemma in the correction to 3.4.3(i). For a finite-rank based ring, every
+-- indecomposable positive module is irreducible of finite rank. No transpose assumption or
+-- finite module basis is needed. Average the commutator with a stable coordinate projection
+-- using the identity from 3.1.8. Each term is nonnegative and the sum vanishes.
+#check BasedRingData.average_mul_swap
+#check PositiveModuleBasis.stable_compl_of_finite_rank
+#check PositiveModuleBasis.irreducible_and_finite_of_indecomposable
 
 -- Proposition 3.4.4 · p. 57. Every nonzero irreducible positive module over a
 -- fusion ring has a positive common eigenvector with character FPdim. Every positive
@@ -187,6 +227,10 @@ section Chapter03
 #check PositiveModuleBasis.exists_bounded_action_table
 #check PositiveModuleBasis.finite_action_tables
 #check PositiveModuleBasis.based_equiv_of_same_table
+
+-- Exercise 3.4.7 · p. 57. Classify irreducible positive modules over ℤ[G] by conjugacy classes of
+-- subgroups. Do the same classification for the representation ring of S₃ separately in
+-- characteristics 2, 3 and all others.
 
 /-! ### §3.5. Graded based rings -/
 
@@ -281,6 +325,9 @@ section Chapter03
 -- Example 3.6.10 · p. 61. In the representation ring of a finite group G, the based subring of G/N
 -- has commutator the representation ring of G/[G,N].
 
+-- Exercise 3.6.11 · p. 61. For a based subring B of a commutative based ring, show (Bᶜᵒ)ₐ𝒹 ⊆ B ⊆
+-- (Bₐ𝒹)ᶜᵒ.
+
 /-! ### §3.7. Complexified ℤ₊ -rings and ∗-algebras -/
 
 -- Definition 3.7.1 · p. 62. Complex conjugate linearity, involutivity and reversal of
@@ -316,7 +363,15 @@ section Chapter03
 
 -- In the weak version of 3.1.3, the value of τ on a paired product may be a positive integer
 -- depending on its index. Class sums of a finite group then have weights equal to their class sizes.
+-- Finite rank gives a weak multifusion ring, and a basis containing 1 gives a weak fusion
+-- ring in finite rank. In the double-coset convolution algebra for H ≤ G the characteristic
+-- functions of the double cosets S have weights |S|/|H|. The finite-rank version also
+-- admits Frobenius–Perron dimensions.
 #check WeakBasedRingData
+#check BasedRingData.toWeak
+
+-- Exercise 3.8.1 · p. 63. Determine the analogues of the chapter’s results for weak based rings,
+-- with positive weights in the duality pairing.
 
 /-! ### §3.9. Bibliographical notes -/
 

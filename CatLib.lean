@@ -1,5 +1,8 @@
 module
 
+public import CatLib.HopfAlgebra.Opposite
+public import CatLib.TensorCategory.Equivariantization.UnitOrbit
+public import CatLib.TensorCategory.Module.SeparableExt
 public import CatLib.CategoryTheory.Monoidal.SymmetricPower
 public import CatLib.FusionCategory.Dimension.IntegralSubcategory
 public import CatLib.FusionCategory.Grading.MultifusionQuotient

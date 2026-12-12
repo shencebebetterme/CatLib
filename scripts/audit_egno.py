@@ -13,6 +13,11 @@ from pathlib import Path
 import re
 import subprocess
 
+if __package__:
+    from .check_egno_sources import check_sources
+else:
+    from check_egno_sources import check_sources
+
 BOOK = Path("books/Etingof_Tensor_Categories")
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 HEADING = re.compile(
@@ -117,6 +122,8 @@ def audit(chapter):
 
 
 def main():
+    check_sources()
+    check_coverage()
     with ThreadPoolExecutor(max_workers=2) as pool:
         rows = [row for chapter in pool.map(audit, range(1, 10)) for row in chapter]
     counts = Counter(row[-1] for row in rows)
@@ -130,7 +137,6 @@ def main():
     extra = {a for group in counts for a in group.split(", ")} - STANDARD - {"none"}
     if extra:
         raise SystemExit(f"Review additional axioms in Axioms.tsv: {sorted(extra)}")
-    check_coverage()
 
 
 if __name__ == "__main__":

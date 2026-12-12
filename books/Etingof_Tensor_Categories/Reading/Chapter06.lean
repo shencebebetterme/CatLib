@@ -1,6 +1,7 @@
 module
 
 public import CatLib.TensorCategory.ProjectiveSocle
+public import CatLib.TensorCategory.Equivariantization.Dimension
 public import CatLib.HopfAlgebra.QuasiRep.GlobalDimension
 public import CatLib.TensorCategory.IntegralFiber.Classification
 public import CatLib.HopfAlgebra.GroupLikeOrder
@@ -22,6 +23,7 @@ public import Mathlib.RingTheory.HopfAlgebra.GroupLike
 
 public import CatLib.CategoryTheory.Abelian.QuasiFrobeniusDimension
 public import CatLib.HopfAlgebra.GroupAlgebraIntegral
+public import CatLib.HopfAlgebra.Taft.Integrals
 public import books.Etingof_Tensor_Categories.Reading.FiniteTensorStatements
 public import CatLib.Models.FiniteVectorSpaces.Dimension
 
@@ -107,6 +109,11 @@ open CategoryTheory MonoidalCategory
 #check QuasiAntipode.globalFPDim_eq_finrank
 #check FiniteVectorSpaces.fusionGlobalFPDim_eq_one
 
+-- Exercise 6.1.10 · p. 120. For a finite group G acting on a finite tensor category C,
+-- both C ⋊ G and Cᴳ have FP dimension |G| FPdim(C). The check covers Cᴳ in the fusion
+-- case with |G| nonzero in k.
+#check EquivariantObject.globalFPDim
+
 -- Proposition 6.1.11 · p. 120. Both actions of z ∈ Gr(C) on the regular object R act by FPdim(z);
 -- the image of R in Gr(C) ⊗ ℂ is a regular element. Both projective actions have the FP
 -- eigenvalue. The Cartan map intertwines the actions and sends the regular object to a nonzero
@@ -155,6 +162,10 @@ open CategoryTheory MonoidalCategory
 #check QuasiTensorStructure.exists_regularWeight_scalar
 #check QuasiTensorStructure.projective_image_cover
 #check QuasiTensorStructure.preservesProjectives_of_dominant
+
+-- Exercise 6.1.17 · p. 122. A quasi-Hopf subalgebra is a unital subalgebra closed under
+-- coproduct and antipode with the associator and inverse in its tensor cube. Prove that
+-- semisimplicity descends to such subalgebras in arbitrary characteristic.
 
 /-! ### §6.2. Categorical freeness -/
 
@@ -241,7 +252,8 @@ open CategoryTheory MonoidalCategory
 #check IsTensorFunctor.injectiveDimension
 
 -- Proposition 6.3.4 · p. 125. For a surjective tensor functor C → D, FPdim(C) ≥ FPdim(D), with
--- equality exactly for equivalences. The comparison holds even for dominant quasi-tensor functors.
+-- equality exactly for equivalences. In the corrected argument use Gr(D) and K₀(D)
+-- for the target regular object. The comparison holds even for dominant quasi-tensor functors.
 -- At equality the right adjoint preserves FP dimensions, and both adjunction maps are
 -- isomorphisms.
 #check FiniteTensorCategory.isIso_of_mono_of_fpDim_eq
@@ -328,8 +340,14 @@ open CategoryTheory MonoidalCategory
 #check QuasiBialgebra.IsQuasiHopf.finrank_leftIntegrals
 #check QuasiBialgebra.IsQuasiHopf.finrank_rightIntegrals
 
--- Example 6.5.4 · p. 127. Statement only. In the Taft algebra with generators g,x and
--- parameter n, (∑ₐ gᵃ)xⁿ⁻¹ and xⁿ⁻¹(∑ₐ gᵃ), 0 ≤ a < n, span different integral lines.
+-- Example 6.5.4 · p. 127. The left integral (∑ₐ gᵃ)xⁿ⁻¹ and the right integral
+-- xⁿ⁻¹(∑ₐ gᵃ), 0 ≤ a < n, are nonzero by the normal form basis from 5.5.6.
+-- Left multiplication by g acts on them by 1 and qⁿ⁻¹ respectively, so they are nonproportional.
+#check TaftGenerators.leftIntegral_mem
+#check TaftGenerators.rightIntegral_mem
+#check TaftGenerators.g_mul_rightIntegral
+#check TaftGenerators.integrals
+
 -- Right multiplication preserves the left integral space; its one-dimensional action is α.
 #check mul_mem_leftIntegrals
 
@@ -369,8 +387,17 @@ open CategoryTheory MonoidalCategory
 #check QuasiBialgebra.IsQuasiHopf.distinguishedCharacter_eq_counit
 #check QuasiBialgebra.IsQuasiHopf.hasCoincidentIntegrals
 
+-- Exercise 6.5.10 · p. 128. Compute the projective covers and distinguished objects of the
+-- Nichols and Taft examples. In (i) the corrected criterion for Nichols is that n be even.
+-- In (ii) the right Taft integral from 6.5.4 is outside the left integral line.
+-- In (iii) show that small quantum sl₂ at odd order is unimodular while its dual is not.
+-- Compute the distinguished grouplike and compare with the associated graded Hopf algebra.
+#check TaftGenerators.rightIntegral_not_mem
+
 /-! ### §6.6. Degeneracy of the Cartan matrix -/
 
+-- In the trace composite use coev_P followed by φ_P on the P factor, then ev_{P*}.
+-- This is the corrected order on p. 129.
 -- Theorem 6.6.1 · p. 129. A natural isomorphism between the identity and the double dual forces
 -- the Cartan determinant of a nonsemisimple finite tensor category to vanish in the ground field.
 -- The simple traces give a nonzero kernel vector. The split-field proof only requires the natural
@@ -386,6 +413,8 @@ open CategoryTheory MonoidalCategory
 
 -- The chapter traces categorical freeness to the finite tensor category analogue of
 -- Nichols–Zoeller freeness and relates Cartan degeneracy to the result of Lorenz.
+-- In the finite-dimensional Hopf case the distinguished character is the distinguished
+-- grouplike of the dual Hopf algebra. The construction of the character is in 6.5.5.
 
 end Chapter06
 

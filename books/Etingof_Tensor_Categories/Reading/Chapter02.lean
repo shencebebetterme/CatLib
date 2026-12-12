@@ -10,6 +10,9 @@ public import CatLib.TensorCategory.Equivariantization
 public import CatLib.Models.GradedVec.Categories
 public import CatLib.Models.GradedVec.Twist
 public import CatLib.CategoryTheory.Monoidal.Duality.Invertible
+import CatLib.CategoryTheory.Monoidal.Duality.MapPairing
+import CatLib.TensorCategory.Tannaka.Uniqueness
+import Mathlib.Combinatorics.Enumerative.Catalan.Tree
 import Mathlib.Algebra.Category.FGModuleCat.Basic
 import Mathlib.CategoryTheory.Bicategory.SingleObj
 import Mathlib.CategoryTheory.Monoidal.Bimod
@@ -39,8 +42,8 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- recovers that isomorphism from either unitor.
 #check MonoidalCategoryStruct.tensorUnit
 
--- Remark 2.1.3 · p. 22. Tensor product descends to an associative unital multiplication on isomorphism
--- classes of objects.
+-- Remark 2.1.3 · p. 22. See 2.2.8 for the unitor formulation. Tensor product induces
+-- an associative unital multiplication on isomorphism classes of objects.
 
 -- Definition 2.1.4 · p. 22. A full monoidal subcategory is specified by an object predicate containing the
 -- unit and closed under tensor.
@@ -77,6 +80,10 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 -- Proposition 2.2.6 · p. 25. Two unit objects have a unique isomorphism that preserves
 -- their unit multiplications. Full faithfulness of left tensoring suffices.
+#check existsUnique_unitIso
+
+-- Exercise 2.2.7 · p. 25. Check that the canonical comparison of two units in Proposition 2.2.6
+-- intertwines their multiplications ι and ι′.
 #check existsUnique_unitIso
 
 -- Definition 2.2.8 · p. 25. The unitor presentation used by Mathlib imposes the pentagon and triangle
@@ -124,6 +131,11 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check GradedVec.lineTensorIso
 #check GradedVec.lineUnitIso
 
+-- Exercise 2.3.7 · p. 27. A G-action on an abelian group A gives the skeletal monoidal groupoid
+-- with objects G, automorphisms A and tensor a ⊗ b = a · g(b) over (g,h). Take the trivial
+-- associator in the model of §2.11.
+#check CategoricalGroupModel.isCategoricalGroup
+
 -- Example 2.3.8 · p. 28. The skeletal groupoid has one object per degree with automorphism
 -- group A. The pentagon is the cocycle equation. Its linear counterpart uses A = kˣ.
 #check IsAssociatorCocycle
@@ -131,6 +143,9 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check SkeletalCocycle.monoidalCategory
 #check TwistedGradedVec
 #check GradedVec.twistAssociator
+
+-- Exercise 2.3.9 · p. 28. On δ_g verify l = ω(1,1,g)⁻¹ and r = ω(g,1,1). The triangle gives
+-- ω(g,1,h) = ω(g,1,1)ω(1,1,h). Thus trivial unitors correspond to normalization ω(g,1,h) = 1.
 
 -- Remark 2.3.10 · p. 28. Cohomologous associator cocycles yield equivalent monoidal categories as in
 -- 2.6.1.
@@ -148,6 +163,9 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- Example 2.3.14 · p. 29. Tangles form a monoidal category under side-by-side juxtaposition, with
 -- composition given by stacking.
 
+-- Exercise 2.3.15 · p. 29. Prove that juxtaposition of tangles defines a bifunctor and supplies
+-- the monoidal constraints. Its unit object is 0 (correction on p. 30).
+
 /-! ### §2.4. Monoidal functors and their morphisms -/
 
 -- Definition 2.4.1 · p. 30. A strong monoidal functor has invertible tensor comparison maps that obey the
@@ -156,10 +174,15 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check Functor.Monoidal.μIso
 
 -- Remark 2.4.2 · p. 30. A monoidal structure on the same underlying functor can exist in several
--- inequivalent ways.
+-- inequivalent ways. See §2.6 for the classification.
 #check Functor.Monoidal
 
 -- Proposition 2.4.3 · p. 31. The tensor comparison intertwines both unitors and the unit comparison.
+#check Functor.LaxMonoidal.left_unitality
+#check Functor.LaxMonoidal.right_unitality
+
+-- Exercise 2.4.4 · p. 31. Prove the two unit compatibilities of Proposition 2.4.3. The identity in
+-- (2.27) is the identity of F(X).
 #check Functor.LaxMonoidal.left_unitality
 #check Functor.LaxMonoidal.right_unitality
 
@@ -255,10 +278,19 @@ example {C D E : Type*} [Category* C] [Category* D] [Category* E] [MonoidalCateg
 -- linearized, cocycle-twisted graded categories.
 
 -- Remark 2.6.3 · p. 34. Associator cocycles may be chosen normalized, with ω(g,1,h)=1, by changing by a
--- coboundary.
+-- coboundary. In EGNO’s convention the new representative is ω · d³(μ).
 
 -- Example 2.6.4 · p. 34. For G=ℤ/n and complex coefficients, H³(G,ℂˣ)≅ℤ/n. The automorphism x↦ax acts on
 -- this parameter by a².
+
+-- Exercise 2.6.5 · p. 34. Verify that the cyclic cocycles in Example 2.6.4, indexed by s ∈ ℤ/n,
+-- represent all classes in H³(ℤ/n,ℂˣ).
+
+-- Exercise 2.6.6 · p. 35. Write cocycles representing all classes in H²ᵐ⁺¹(ℤ/n,ℂˣ), m ≥ 1, using
+-- powers of the integral degree-two class and the degree-one character.
+
+-- Exercise 2.6.7 · p. 35. Compute H*(ℤ/n,kˣ) for algebraically closed k, distinguishing whether
+-- the characteristic divides n. The comparison with roots of unity concerns positive degrees only.
 
 /-! ### §2.7. Group actions on categories and equivariantization -/
 
@@ -274,6 +306,9 @@ example {C D E : Type*} [Category* C] [Category* D] [Category* E] [MonoidalCateg
 #check EquivariantObject.Hom
 #check EquivariantObject.forget
 #check EquivariantObject.tensorObj
+
+-- Exercise 2.7.3 · p. 36. For k-linear autoequivalences, classify actions on Vec up to equivalence
+-- by H²(G,kˣ). In the monoidal case every such action is equivalent to the trivial action.
 
 /-! ### §2.8. The Mac Lane strictness theorem -/
 
@@ -300,13 +335,22 @@ example {C D E : Type*} [Category* C] [Category* D] [Category* E] [MonoidalCateg
 #check Strictification.strictMonoidalEquivalence_isMonoidal
 
 -- Remark 2.8.6 · p. 38. A skeletal graded category with cohomologically nontrivial associator illustrates
--- why strictification can require additional isomorphic objects.
+-- why strictification can require additional isomorphic objects. On a covering group with
+-- d³μ = f*ω, trivializing the associator also changes the tensor on arrows. For a : g → g′
+-- and b : h → h′ it becomes ab μ(g,h) μ(g′,h′)⁻¹ (correction on p. 38).
 
 -- Remark 2.8.7 · p. 39. Every category has a skeleton. Requiring strictness and skeletality simultaneously
 -- can obstruct monoidal equivalence.
 #check Skeleton
 
+-- Exercise 2.8.8 · p. 39. Show every monoidal category is monoidally equivalent to a skeletal one
+-- with identity unitors, by transporting along chosen representatives and tensor comparisons.
+
 /-! ### §2.9. The coherence theorem -/
+
+-- Exercise 2.9.1 · p. 39. Full parenthesizations of n ≥ 1 ordered factors correspond to binary
+-- trees with n − 1 internal vertices. Their number is Catalan(n − 1), with the corrected index.
+#check BinaryTree.treesOfNumNodesEq_card_eq_catalan
 
 -- Theorem 2.9.2 · p. 40. Coherence says that parallel composites of associators, unitors and inverses have
 -- the same value. In the free monoidal category each hom set is a subsingleton.
@@ -330,10 +374,23 @@ example {C D E : Type*} [Category* C] [Category* D] [Category* E] [MonoidalCateg
 #check hasLeftDualRightDual
 #check hasRightDualLeftDual
 
+-- Exercise 2.10.4 · p. 41. In End(C), identify left and right duals of F with left and right
+-- adjoints to F, respectively, in the book’s convention for composition.
+
 -- Proposition 2.10.5 · p. 41. On either side, any two duals have a unique
 -- isomorphism preserving evaluation and coevaluation.
 #check existsUnique_rightDualIso
 #check existsUnique_leftDualIso
+
+-- Exercise 2.10.6 · p. 42. Transport both dual pairings along a strong monoidal functor, inserting
+-- the tensor and unit comparisons in the evaluation and coevaluation.
+#check mapExactPairing
+
+-- Exercise 2.10.7 · p. 42. Both mates reverse composition. For either duality the dual of a tensor
+-- product uses the duals of its factors in reverse order.
+#check rightAdjointMate_comp
+#check leftAdjointMate_comp
+#check ExactPairing.tensor
 
 -- Proposition 2.10.8 · p. 42. Duality moves tensor factors across Hom, naturally in the two free
 -- variables. Both left and right tensoring adjunctions are available.
@@ -350,7 +407,8 @@ example {C D E : Type*} [Category* C] [Category* D] [Category* E] [MonoidalCateg
 -- Remark 2.10.10 · p. 42. A dual represents the appropriate tensor-Hom functor, explaining uniqueness via
 -- Yoneda.
 
--- Definition 2.10.11 · p. 42. A rigid monoidal category admits left and right duals for every object.
+-- Definition 2.10.11 · p. 42. An object is rigid if it has both duals. A rigid monoidal
+-- category has this property at every object.
 #check RigidCategory
 
 -- Example 2.10.12 · p. 42. Finite-dimensional spaces have their ordinary vector-space duals. Mathlib
@@ -363,10 +421,20 @@ example {C D E : Type*} [Category* C] [Category* D] [Category* E] [MonoidalCateg
 
 -- Example 2.10.14 · p. 43. Vec_G is rigid exactly when every degree in the monoid is invertible.
 -- In a group, δ_g pairs with δ_(g⁻¹). A homogeneous basis extends duality to all objects.
+-- For normalized ω and identity coevaluation the evaluation scalar is ω(g,g⁻¹,g)⁻¹.
+-- The rigidity checks are independent of that choice of normalization.
 #check GradedVec.rigid_iff_isUnit
 #check GradedVec.linePairing
 #check GradedVec.rigid
 #check TwistedGradedVec.rigid
+
+-- Exercise 2.10.15 · p. 43. A monoidal transformation between strong monoidal functors on rigid
+-- categories is invertible. Right rigidity of the source suffices.
+#check Tannaka.isIso_of_monoidal
+
+-- Exercise 2.10.16 · p. 43. An A-bimodule has a left dual exactly when it is finitely generated
+-- projective as a right module, and conversely with the sides exchanged. For modules over
+-- commutative A the two criteria coincide.
 
 /-! ### §2.11. Invertible objects and Gr-categories -/
 
@@ -418,7 +486,10 @@ example {C D E : Type*} [Category* C] [Category* D] [Category* E] [MonoidalCateg
 #check Bicategory.Strict
 
 -- Definition 2.12.2 · p. 45. A weak 2-category has associator and unitors for horizontal composition,
--- subject to pentagon and triangle.
+-- subject to the corrected pentagon and triangle. The 2-cells compose vertically in
+-- each hom-category and horizontally by whiskering. Lean writes compositions in diagram order.
+#check Bicategory.pentagon
+#check Bicategory.triangle
 #check Bicategory
 
 -- Remark 2.12.3 · p. 46. The terminology 0-cells, 1-cells and 2-cells refers to objects, arrows and

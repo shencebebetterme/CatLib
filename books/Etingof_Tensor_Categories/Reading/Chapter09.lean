@@ -1,5 +1,21 @@
 module
 
+public import CatLib.TensorCategory.Module.SeparableExt
+public import CatLib.FusionCategory.Dimension.IntegralSubcategory
+public import CatLib.Models.FiniteVectorSpaces.Growth
+public import CatLib.Models.TambaraYamagami.Integrality
+public import CatLib.CategoryTheory.Monoidal.SymmetricPower
+public import CatLib.FusionCategory.Grading.WeakIntegrality
+public import CatLib.Models.FiniteGroupRepresentations.PseudoUnitary
+public import CatLib.TensorCategory.Tannaka.RegularAlgebra
+public import CatLib.Models.FiniteGroupRepresentations.Isocategorical
+public import CatLib.FusionCategory.Grading.MultifusionQuotient
+public import CatLib.FusionCategory.GoodReduction.Dimension
+public import CatLib.FusionCategory.Grothendieck.NearGroup
+public import CatLib.FusionCategory.Center.IdentityAutBasic
+public import CatLib.TensorCategory.Unitary.Basic
+public import CatLib.Models.FiniteGroupRepresentations.TwistClassification
+public import CatLib.TensorCategory.IntegralFiber.Reconstruction
 public import CatLib.FusionCategory.Finiteness.NumberFieldTensorFunctor
 public import CatLib.FusionCategory.Grading.WeakSubquotients
 public import CatLib.FusionCategory.Symmetric.DimensionSignsOver
@@ -195,14 +211,21 @@ open CategoryTheory MonoidalCategory
 -- Proposition 9.1.1 · p. 275. A separable algebra object has vanishing positive Hochschild
 -- cohomology. The splitting of multiplication contracts the bar complex for any coefficient
 -- bimodule. In the book the splitting comes from the Frobenius coproduct followed by the
--- inverse of multiplication after comultiplication.
+-- inverse of multiplication after comultiplication. In the book's contraction
+-- identity here and in 9.1.3 the outgoing differential after lowering degree is dₙ₋₁.
 #check MonadBar.contractingHomotopy
 #check InternalHochschild.exists_primitive_of_separable
 #check InternalHochschild.isZero_homology_of_separable
 #check InternalHochschild.isZero_homology_of_frobenius
 
--- Remark 9.1.2 · p. 276. Projectivity of the regular bimodule also yields vanishing of its higher
--- self-Ext groups.
+-- Remark 9.1.2 · p. 276. The alternative argument identifies Hochschild cohomology
+-- with Ext from the regular bimodule to itself. The checks prove the vanishing
+-- step. For separable A and B, first form right B-modules and then left A-objects
+-- in that semisimple category. All bimodules are projective, so all positive Ext
+-- groups vanish. The comparison with the Hochschild complex is separate.
+#check Bimodule.actionModuleEquivalence
+#check Bimodule.semisimple_of_separable
+#check Bimodule.ext_subsingleton_of_separable
 
 -- Theorem 9.1.3 · p. 276. The positive Davydov–Yetter cohomology of a multifusion category
 -- over an algebraically closed field of characteristic zero vanishes. Its canonical algebra
@@ -313,6 +336,12 @@ open CategoryTheory MonoidalCategory
 #check HopfBimodule.inductionUnitComparison
 #check HopfBimodule.inductionUnit_crossing
 
+-- Exercise 9.2.5 · p. 279. Identify the group of invertible subobjects of I(𝟙) with the tensor
+-- automorphisms of the identity. The first step gives the unit a central structure using such
+-- an automorphism.
+#check TensorIdentityAut.centralUnit
+#check TensorIdentityAut.centralUnit_crossing
+
 /-! ### §9.3. Duality for fusion categories -/
 
 -- Lemma 9.3.1 · p. 279. A natural isomorphism φ with the double dual gives the
@@ -334,8 +363,9 @@ open CategoryTheory MonoidalCategory
 #check DualModuleCategory.multifusion
 
 -- Proposition 9.3.4 · p. 280. For every fusion category over an algebraically closed
--- field of characteristic zero, dim Z(C) = dim(C)². Apply the pivotal calculation
--- to the sphericalization, identify it with the order-two equivariantization,
+-- field of characteristic zero, dim Z(C) = dim(C)². In the book's first step
+-- use sphericality for ∑ d(X)². A pivotal structure alone gives ∑ d(X)d(X*).
+-- Apply the dimension formula to the sphericalization, identify it with the order-two equivariantization,
 -- and cancel the factor 4 using 8.23.13.
 #check FusionCenter.pivotal_center_dimension_square
 #check FusionCenter.CanonicalCover.equivariantizationEquivalence
@@ -395,6 +425,11 @@ open CategoryTheory MonoidalCategory
 #check cyclotomic_traces_of_complex
 #check FusionCategory.representation_traces_cyclotomic
 
+-- Exercise 9.3.12 · p. 282. For an irreducible L of a finite-rank based ring over an
+-- algebraically closed field of characteristic zero, show that ∑ᵢ Tr(bᵢ|L)bᵢ* is a nonzero
+-- multiple of the central primitive idempotent for L. It kills every other simple
+-- representation.
+
 -- Corollary 9.3.13 · p. 282. Every irreducible representation of Gr(C)
 -- is defined over a cyclotomic field. A finite integral basis makes
 -- the representation finite dimensional. Use 9.3.11 for its traces
@@ -452,6 +487,7 @@ open CategoryTheory MonoidalCategory
 
 -- Remark 9.4.3 · p. 283. Equality of the two total dimensions forces termwise equality of squared
 -- norms and squared simple FP dimensions.
+#check squaredNorm_eq_fpDim_sq
 
 -- Definition 9.4.4 · p. 283. A complex fusion category is pseudo-unitary when its categorical and
 -- Frobenius–Perron dimensions coincide.
@@ -459,6 +495,12 @@ open CategoryTheory MonoidalCategory
 
 -- Example 9.4.5 · p. 283. The category of complex representations of a finite group is
 -- pseudo-unitary.
+#check FiniteGroupRepresentations.pseudoUnitary
+
+-- Exercise 9.4.6 · p. 283. In Cₖ(q) prove |Vₘ|² = [m+1]²_q (corrected index, so |V₀|² = 1) and
+-- determine pseudo-unitarity as a function of q. Compute the two Yang–Lee squared norms,
+-- identify the pseudo-unitary choice and show their Deligne product has integral categorical
+-- dimension but nonintegral FP dimension.
 
 -- Remark 9.4.7 · p. 283. The unitary structure of a C*-fusion category implies pseudo-unitarity via
 -- positive quantum dimensions.
@@ -480,8 +522,26 @@ open CategoryTheory MonoidalCategory
 #check IsWeaklyIntegralFusion
 #check IsIntegralFusion.isWeaklyIntegral
 
+-- Exercise 9.6.2 · p. 285. If all object dimensions of a spherical fusion category are
+-- integers, show it is integral and each simple dimension equals ± its FP dimension.
+
+-- Exercise 9.6.3 · p. 285. For q primitive of order eight, show that the Ising category C₂(q)
+-- is weakly integral but fails integrality. For k > 2 exclude weak integrality except at k = 4.
+-- The erratum gives dimensions 1, √3, 2, √3, 1 at level four, totaling 12 after
+-- squaring. The check covers the Tambara–Yamagami model for the order-two case.
+#check TambaraYamagami.weaklyIntegral_not_integral_iff
+
 -- Remark 9.6.4 · p. 285. Integral fusion categories are exactly those realized as representations
 -- of finite-dimensional semisimple quasi-Hopf algebras.
+#check SimpleProjectiveCovers.isIntegral_iff_quasiHopf
+
+-- p. 285, corrected example. In a Tambara–Yamagami category on G, the exceptional
+-- simple has dimension √|G|. The global dimension is 2|G|. This gives weak integrality
+-- without integrality exactly when |G| is not a square. Ising has |G| = 2.
+#check TambaraYamagami.line_fpDim
+#check TambaraYamagami.globalFPDim
+#check TambaraYamagami.integral_iff_isSquare
+#check TambaraYamagami.weaklyIntegral_not_integral_iff
 
 -- Proposition 9.6.5 · p. 285. A complex weakly integral fusion category is pseudo-unitary. The
 -- proof applies the conjugate dimension bounds to the intrinsic quotient.
@@ -530,6 +590,19 @@ open CategoryTheory MonoidalCategory
 #check AreCategoricallyMoritaEquivalent.integral
 #check AreCategoricallyMoritaEquivalent.weaklyIntegral
 
+-- Exercise 9.6.12 · p. 287. Deduce that the adjoint subcategory of a weakly integral category
+-- is integral from the grading of 9.6.9. Its simples have neutral square class.
+#check IsWeaklyIntegralFusion.adjoint_le_integral
+#check integralClasses_iff
+
+-- Exercise 9.6.13 · p. 287. Show that objects of integral FP dimension form a fusion
+-- subcategory, even without any integrality assumption on the ambient fusion category.
+-- Remove one simple summand at a time and use positivity in the based ring.
+#check integral_fpDim_constituent
+#check integralClasses
+#check integralClasses_iff
+#check ClosedSimpleClasses.fusionCategory
+
 /-! ### §9.7. Group-theoretical fusion categories -/
 
 -- Definition 9.7.1 · p. 287. Group-theoretical fusion categories are exactly the categories Morita
@@ -548,6 +621,12 @@ open CategoryTheory MonoidalCategory
 -- Example 9.7.4 · p. 288. Simple objects of the dual are described by L-double cosets and
 -- irreducible projective representations of the stabilizer L ∩ gLg⁻¹ with the induced multiplier.
 
+-- Exercise 9.7.5 · p. 288. Given an action of a finite group G on a finite group L, show that
+-- the smash product kᴸ # kG is semisimple in characteristic zero and that its representations
+-- form the G-equivariantization of Vec_L and are group-theoretical. For an exact factorization
+-- K = GL construct the corresponding bismash Hopf algebra from the mutual actions and prove
+-- semisimplicity and group-theoreticality.
+
 -- Remark 9.7.6 · p. 288. Equivariantization can carry a group-theoretical category outside the
 -- group-theoretical class.
 
@@ -555,9 +634,10 @@ open CategoryTheory MonoidalCategory
 -- integrality.
 #check IsGroupTheoreticalFusion.integral
 
--- Definition 9.7.8 · p. 289. Definition in prose. A quotient multifusion category D of C is the
--- target of a surjective tensor functor; its diagonal components are called components of a
--- quotient.
+-- Definition 9.7.8 · p. 289. A multifusion category D is a quotient of a fusion category C
+-- when there exists a dominant tensor functor C → D, in the sense of corrected 1.8.3.
+#check IsMultifusionQuotient
+#check IsMultifusionQuotient.refl
 
 -- Proposition 9.7.9 · p. 289. Fusion subcategories and diagonal blocks of
 -- quotients of a group-theoretical category are group-theoretical. Use the
@@ -572,6 +652,7 @@ open CategoryTheory MonoidalCategory
 #check IsGroupTheoreticalFusion.subcategory
 #check HaveEquivalentCenters.exists_quotient_diagonal
 #check IsGroupTheoreticalFusion.quotient_diagonal
+#check IsMultifusionQuotient.groupTheoretical
 
 /-! ### §9.8. Weakly group-theoretical fusion categories -/
 
@@ -583,6 +664,9 @@ open CategoryTheory MonoidalCategory
 
 -- Remark 9.8.2 · p. 289. Weakly group-theoretical categories have integral total FP dimension since
 -- their nilpotent partners do. Every nilpotent category is its own witness.
+#check ClosedSimpleClasses.exists_nat_fpDim_of_nilpotent
+#check IsNilpotentFusion.weaklyIntegral
+#check IsWeaklyGroupTheoreticalFusion.weaklyIntegral
 #check weaklyGroupTheoretical_of_nilpotent
 
 -- Lemma 9.8.3 · pp. 289–290. If A is a G-extension of A₀ and B₀ is Morita equivalent to
@@ -610,6 +694,7 @@ open CategoryTheory MonoidalCategory
 #check IsWeaklyGroupTheoreticalFusion.of_full
 #check IsWeaklyGroupTheoreticalFusion.subcategory
 #check IsWeaklyGroupTheoreticalFusion.quotient_diagonal
+#check IsMultifusionQuotient.weaklyGroupTheoretical
 #check IsWeaklyGroupTheoreticalFusion.deligne
 #check IsWeaklyGroupTheoreticalFusion.center
 #check GaloisAlgebra.exists_graded_partner
@@ -630,6 +715,7 @@ open CategoryTheory MonoidalCategory
 #check IsSolvableFusion.center
 #check IsSolvableFusion.subcategory
 #check IsSolvableFusion.quotient_diagonal
+#check IsMultifusionQuotient.solvable
 #check FiniteGroupRepresentations.solvable_iff
 #check TwistedGradedVec.solvable_iff
 #check IsSolvableFusion.exists_invertible
@@ -645,19 +731,51 @@ open CategoryTheory MonoidalCategory
 -- Example 9.9.1 · p. 291. In the pointed example symmetry means trivial polarization. More
 -- generally a central involution z in G changes the symmetry of Rep(G) by the parity sign to form
 -- Rep(G,z).
+#check FiniteGroupRepresentations.parityStructure
+#check FiniteGroupRepresentations.parityStructure_action
 
 -- Remark 9.9.2 · p. 291. Rep(G,z) consists of super-representations of G on which z acts by the
 -- parity operator.
+#check FiniteGroupRepresentations.parityBraidedEquivalence
 
 -- Example 9.9.3 · p. 291. For C₂ and its nontrivial element, the resulting symmetric category is
 -- sVec.
 
--- Definition 9.9.5 · p. 292. Definition in prose. Symmetric and exterior powers in characteristic
--- zero are maximal quotients of tensor powers with trivial and sign symmetric-group actions,
--- respectively.
+-- Exercise 9.9.4 · p. 291. Realize each pointed symmetric category in 9.9.1(1) as Rep(G,z). The
+-- symmetry relation makes the braid action on V^⊗n descend to Sₙ.
+#check InvolutiveCrossing.permutationAction
+
+-- Definition 9.9.5 · p. 292. Symmetric and exterior powers are the maximal quotients of the
+-- tensor power on which adjacent swaps act by +1 and −1 respectively. The images
+-- below satisfy those universal properties whenever n! is invertible, in particular
+-- in the book's characteristic-zero setting.
+#check symmetricPower
+#check exteriorPower
+#check InvolutiveCrossing.adjacent_projection
+#check symmetricPower_quotient
+#check antisymmetrizer_quotient
 
 -- Remark 9.9.6 · p. 292. They are the homogeneous pieces of the quotients of the tensor algebra by
 -- the quadratic relations id−σ and id+σ.
+
+-- Exercise 9.9.7 · p. 292. Construct the Lie bracket of an associative algebra by commutators
+-- and the orthogonal and symplectic subalgebras of End(V) by the corresponding form. Work out
+-- super skew symmetry, super Jacobi and gl and osp in sVec. Show that Lie modules form a
+-- symmetric tensor category. Define internal bialgebras and Hopf algebras and construct the
+-- tensor structures on modules and comodules.
+
+-- Exercise 9.9.8 · p. 293. Compute the categorical dimension of the simple x in the pointed
+-- symmetric category of 9.9.1(1) as q(x).
+
+-- Exercise 9.9.9 · p. 293. In characteristic zero, for dim V = α prove dim SⁿV = (α+n−1 choose
+-- n) and dim ⋀ⁿV = (α choose n). In characteristic p, use the p-cycle to show all object
+-- dimensions lie in the prime field. The checks calculate the two characteristic-zero traces.
+#check FusionCenter.trace_symmetrizer
+#check FusionCenter.trace_antisymmetrizer
+
+-- Exercise 9.9.10 · p. 294. Deduce α ∈ ℤ from algebraic integrality of both binomial sequences
+-- in 9.9.9 for all degrees. The exterior sequence alone suffices.
+#check intCast_of_integral_choose
 
 -- Corollary 9.9.11 · p. 294. Symmetric fusion categories in characteristic zero are integral.
 -- Embed the algebraic FP character values into the ground field. The projector image makes the
@@ -695,6 +813,11 @@ open CategoryTheory MonoidalCategory
 #check FusionGrading.HasDimensionSignsOver
 #check existsUnique_signGrading_over
 
+-- Exercise 9.9.15 · p. 294. Multiply the symmetry on a pair of odd homogeneous objects by −1.
+-- Prove symmetry, involutivity of this change and the sign change of the dimension on odd
+-- objects. Applied to 9.9.14 it produces a positive category.
+#check Parity.dimension_koszul
+
 -- Definition 9.9.16 · p. 295. Tannakian means admitting a braided fiber functor to
 -- finite-dimensional ordinary vector spaces.
 #check IsTannakian
@@ -702,8 +825,22 @@ open CategoryTheory MonoidalCategory
 -- Remark 9.9.17 · p. 295. This symmetric fiber functor carries the extra requirement of preserving
 -- the given symmetry.
 
--- Definition 9.9.19 · p. 295. Definition in prose. The regular algebra A_F is the algebra
--- associated to a symmetric fiber functor F by its adjoint-at-the-unit construction.
+-- Exercise 9.9.18 · p. 295. Show that a Tannakian fusion category has positive dimensions.
+#check isTannakian_iff_positive_over
+
+-- Definition 9.9.19 · p. 295. For a symmetric fiber functor F with right adjoint I, the
+-- regular algebra A_F = I(𝟙) is commutative. Its modules are sums of the free
+-- module A_F, with multiplicity space Hom(𝟙,M). The checks give the algebra
+-- and commutativity without a separate lift of F to the center.
+#check TensorFunctor.inducedUnitAlgebra
+#check TensorFunctor.inducedUnit_commutative_of_braided
+
+-- Exercise 9.9.20 · p. 295. Identify F as a tensor functor with X ↦ Hom(𝟙, X ⊗ A_F).
+
+-- Exercise 9.9.21 · p. 295. Identify the group G_F of tensor automorphisms of F with the
+-- algebra automorphisms of A_F. In the comparison functor to Rep(G_F), g acts on F(X) by its
+-- component at X.
+#check Tannaka.TensorAut
 
 -- Theorem 9.9.22 · p. 295. Over an algebraically closed field of characteristic zero, positivity
 -- gives a symmetric fiber functor. Any two such functors are tensor-isomorphic. For the uniqueness
@@ -742,6 +879,9 @@ open CategoryTheory MonoidalCategory
 #check Tannaka.IsSuperFiberFunctor.exists_evenIso
 #check Tannaka.IsSuperFiberFunctor.reconstruct_over
 
+-- Exercise 9.9.27 · p. 297. Obtain the super fiber functor theorem 9.9.26 from the ordinary one
+-- 9.9.22 by changing the symmetry according to parity.
+
 -- Proposition 9.9.28 · p. 297. Every semisimple triangular Hopf algebra over an algebraically
 -- closed field of characteristic zero is isomorphic to a twist of k[G] for a finite group G.
 -- Semisimplicity forces finite dimension by the normalized integral. The central parity element
@@ -756,6 +896,11 @@ open CategoryTheory MonoidalCategory
 
 -- Remark 9.9.29 · p. 297. The twists appearing in this classification are described by the
 -- subgroup-and-cocycle correspondence of 7.12.24.
+#check FiniteGroupRepresentations.twistPairClassification
+
+-- Exercise 9.9.30 · p. 297. Prove the equivalence of positivity, the Tannakian property, purely
+-- even image for every super fiber functor and symmetric equivalence with Rep(G) for some
+-- finite G.
 
 -- Lemma 9.9.31 · p. 297. Dominant braided tensor functors between symmetric
 -- fusion categories preserve and reflect the Tannakian property. Pull back an
@@ -774,15 +919,49 @@ open CategoryTheory MonoidalCategory
 #check FusionGrading.neutral_eq_top_of_odd_fpDim
 #check isTannakian_of_odd_fpDim_over
 
+-- Exercise 9.9.33 · p. 298. Identify A_F with the inverse image of the left translation algebra
+-- Fun(G_F) under the comparison equivalence. Show that multiplication has a unique bimodule
+-- splitting. By uniqueness of the fiber functor, the isomorphism class of this algebra depends
+-- only on the category.
+#check FiniteGroupRepresentations.functionAlgebra
+
 -- Remark 9.9.34 · p. 298. In positive characteristic symmetric fusion categories can fail to be
 -- integral and can lack a fiber functor to ordinary vector spaces.
 
 /-! ### §9.10. Existence of a fiber functor -/
 
+-- p. 298, corrected convention. For a commutative ind-algebra A, C_A consists
+-- of A-modules in Ind(C), with tensor product over A and unit A. This is a
+-- symmetric monoidal category. General modules need not be dualizable and
+-- relative tensor product need not be exact. The extension functors below
+-- are symmetric monoidal in this sense.
+
 -- Example 9.10.1 · p. 298. In the ind-completion of Vec one can use arbitrary commutative
 -- k-algebras. Symmetric algebras are examples of commutative ind-algebras.
 
+-- Exercise 9.10.2 · p. 298. Show that Sᵖ(M ⊕ N) splits into the sum of SⁱM ⊗_A SʲN over i+j =
+-- p. Prove the exterior power version as well.
+
+-- Exercise 9.10.3 · p. 299. For ordinary vector spaces, prove that the rigid A-modules are
+-- precisely the finitely generated projective modules.
+
+-- Exercise 9.10.4 · p. 299. Check that dualizability is preserved by finite sums, tensor
+-- products and retracts. The dimension of a dualizable module is the trace of its identity in
+-- End_A(A) ≃ Hom(𝟙,A).
+
+-- Exercise 9.10.5 · p. 299. Prove additivity and multiplicativity of dimension and
+-- dualizability of symmetric and exterior powers of dualizable modules.
+
+-- For X in C the free module X ⊗ A is dualizable. Scalar extension carries the
+-- dimension to its image and commutes with symmetric and exterior powers.
+-- A commutative A-algebra is a commutative algebra B with an algebra map A → B.
+
 -- Example 9.10.6 · p. 299. The symmetric algebra of an A-module is a commutative A-algebra.
+
+-- Exercise 9.10.7 · p. 299. Prove the universal property of S•(M) by extending each A-linear
+-- map M → B uniquely to an A-algebra map for commutative B. Scalar extension M ↦ M ⊗_A B is
+-- symmetric monoidal, preserves duals and both powers, and sends the trace to its image under
+-- Hom(𝟙,A) → Hom(𝟙,B).
 
 -- Lemma 9.10.8 · p. 299. For a dualizable module, all symmetric powers
 -- survive iff the regular module splits off after a nonzero commutative
@@ -830,20 +1009,34 @@ open CategoryTheory MonoidalCategory
 #check IsTannakian.exists_trivializingAlgebra
 #check IsPositiveSymmetricOver.exists_trivializingAlgebra
 
+-- Exercise 9.10.12 · p. 301. With R = Hom(𝟙,A), identify finite sums of A with finite free
+-- R-modules by the symmetric monoidal functor Hom(𝟙,−).
+
 -- Corollary 9.10.13 · p. 301. For any positive symmetric fusion category
 -- take the coefficient algebra R = k. Its braided fiber functor factors
 -- through finite-dimensional vector spaces and preserves the free ranks.
 #check IsFiberFunctor.finiteTarget
 #check exists_braided_finiteFree_of_positive_over
 
+-- Exercise 9.10.14 · p. 301. For invertible X with trivial self-braiding, show S•(X) = T•(X)
+-- and Hom(𝟙,S•(X)) = k[y]. Prove that imposing y = 1 gives a commutative semisimple algebra and
+-- use it to reprove 9.9.24.
+
 /-! ### §9.11. Deligne’s theorem for infinite categories -/
+
+-- pp. 301–302. For a supervector space V of dimension m|n with m,n > 0,
+-- the natural module for gl(V) illustrates why a sign change need not make
+-- all dimensions positive. When m = n even a simple can have dimension zero.
 
 -- Definition 9.11.1 · p. 302. Subexponential growth in the book means the composition lengths of
 -- tensor powers of each X admit a bound b_X^n for all n, with b_X > 0.
 #check HasSubexponentialGrowth
 
 -- Example 9.11.2 · p. 302. The length of V^{⊗n} in Vec is (dim V)ⁿ, so nonzero V admits the optimal
--- base dim(V); zero V admits any positive base.
+-- base dim(V). For zero V any positive base works, including in degree zero.
+#check FiniteVectorSpaces.length_eq_finrank
+#check FiniteVectorSpaces.length_tensorPower
+#check FiniteVectorSpaces.subexponentialGrowth
 
 -- Lemma 9.11.3 · p. 302. For a quasi-tensor functor into a finite tensor category,
 -- each composition factor has nonzero image of FP dimension at least one. Exactness,
@@ -966,6 +1159,14 @@ open CategoryTheory MonoidalCategory
 -- Remark 9.11.7 · p. 303. Reconstruction yields the classification of triangular finite-dimensional
 -- Hopf algebras in characteristic zero, including nonsemisimple ones.
 
+-- Exercise 9.11.8 · p. 303. For V of superdimension m|n, prove S^λ(V) vanishes exactly if λₘ₊₁
+-- ≥ n+1, or equivalently the diagram contains an (m+1) by (n+1) rectangle.
+
+-- p. 303, corrected reconstruction. Write F₁ for F followed by forgetting parity.
+-- The ordinary Hopf algebra H is Coend(F₁), and reconstruction gives the category
+-- of finite-dimensional H-comodules. The tensor involution induces a character
+-- of H. Its adjoint action splits H into even and odd parts.
+
 -- Theorem 9.11.9 · p. 303. Apply 1.10.1 and 5.4.1 to the functor
 -- with parity forgotten. The parity automorphism gives a character
 -- of the ordinary coend. In the dual form of AEG, Theorem 3.1.1,
@@ -1005,13 +1206,31 @@ open CategoryTheory MonoidalCategory
 -- parity automorphism by a semidirect C₂; the central parity element records how it acts on
 -- objects.
 
--- Definition 9.11.11 · p. 304. Describe Spec(A) by its representing
--- supercommutative Hopf superalgebra. Parity is an involution.
+-- Definition 9.11.11 · p. 304. The functor of points of Spec(A) on supercommutative
+-- algebras is represented by the Hopf superalgebra A. The odd part generates
+-- a nil ideal stable under the Hopf operations. The quotient represents the even
+-- group. For a tensor generator the coefficient algebra is finitely generated.
 #check HopfSuperalgebra
 #check AffineSupergroup
 #check AffineSupergroup.ParityPoint
 
+-- Exercise 9.11.12 · p. 304. Describe the coordinate algebra of GL(m|n), its points over an
+-- exterior algebra and its even group GLₘ × GLₙ. Construct the Berezinian generating the
+-- character group, calculate it on local Artinian superalgebras and restrict it to
+-- det(a)/det(b) on the even group. Repeat the group construction for the two forms defining
+-- OSp. Compute both Lie superalgebras via left-invariant derivations and identify
+-- representations with compatible actions of the even group and Lie superalgebra.
+
+-- Exercise 9.11.13 · p. 305. Write a finite supergroup as G₀ acting on a purely odd V, with
+-- dual coordinate algebra kG₀ ⋉ ⋀V. Deduce the finite symmetric classification with a central
+-- parity element acting by −1 on V, the Chevalley property and nonzero simple dimensions.
+-- Classify the case of two simples both invertible, and test the decomposition on GL(m|n).
+
 /-! ### §9.12. The Deligne categories Rep(St ), Rep(GLt ), Rep(Ot ), Rep(Sp2t ) -/
+
+-- §9.12.1 (pp. 305–307). Symmetric groups. Orbits of colorings by n colors are
+-- partitions with at most n blocks. In the corrected order P ≤ P′ means that P refines P′. The diagram
+-- indexed by P sums the exact orbit indicators of its coarsenings P′.
 
 -- Lemma 9.12.1 · p. 306. The equality-pattern matrices satisfy e_P e_Q = n^N e_(P*Q).
 -- Glue P and Q on the middle row. An incompatible boundary has no extensions.
@@ -1026,6 +1245,8 @@ open CategoryTheory MonoidalCategory
 
 -- Remark 9.12.3 · p. 307. End([m]) in the partition diagram category is the partition algebra
 -- P_{m,t}.
+#check PartitionDiagram.diagram
+#check PartitionDiagram.diagram_comp
 
 -- Definition 9.12.4 · p. 307. Each row is a finite set. Morphisms
 -- have a basis of partitions of the two rows. Gluing removes loops
@@ -1159,12 +1380,16 @@ open CategoryTheory MonoidalCategory
 -- Remark 9.12.7 · p. 307. The partition λ is viewed at large n by adding a long first row of length
 -- n−|λ|.
 
+-- §9.12.2 (pp. 307–309). General linear groups. Mixed tensor words use one color
+-- for the defining object and the other for its dual. Oriented matchings compose
+-- by gluing, with each closed component evaluated at t.
+
 -- Remark 9.12.8 · p. 308. End([r,s]) is the walled Brauer algebra; duality interchanges the two
 -- colors in oriented diagrams.
 
 -- Definition 9.12.9 · p. 308. The interpolated GL category is the Karoubi envelope of the additive
 -- completion of its oriented-diagram category.
-#check Idempotents.Karoubi
+#check OrientedBrauer.DeligneGL
 
 -- Theorem 9.12.10 · p. 308. For (ii), present the rigid
 -- symmetric category by a dual pair with circle value t, then complete
@@ -1218,8 +1443,23 @@ open CategoryTheory MonoidalCategory
 #check OrientedBrauer.faithful_of_kernels
 #check OrientedBrauer.not_abelian_gl_int
 
--- Definition 9.12.12 · p. 310. Definition in prose. The orthogonal Deligne category is obtained by
--- taking the additive and idempotent completions of the orthogonal diagram category.
+-- Exercise 9.12.11 · p. 309. Derive the integer-valued interpolation (9.18) for the dimension
+-- of X_{λ,μ} from the Weyl formula. For λ with r parts the factor d_λ is the dimension for GLᵣ
+-- of highest weight λ, as corrected in the erratum. Use the analogous rank for μ.
+
+-- §9.12.3 (pp. 309–311). Orthogonal and symplectic groups. For the orthogonal
+-- group, invariant tensors vanish in odd degree. Matchings span in degree 2m
+-- and are linearly independent for rank at least m.
+#check OrientedBrauer.orthogonalBasis
+
+-- Definition 9.12.12 · p. 310. Complete the unoriented matching category under sums and
+-- retracts to get Rep(Oₜ). A loop contributes t, a row of r strands is self-dual
+-- of dimension tʳ. Changing the form sign gives the symplectic version. Changing
+-- the braiding by the parity of the row exchanges the orthogonal parameter t
+-- with the symplectic parameter −t.
+#check OrientedBrauer.SignedDeligne
+#check OrientedBrauer.DeligneO
+#check OrientedBrauer.DeligneSp
 
 -- Theorem 9.12.13 · p. 310. In (ii), impose a self-duality
 -- with symmetry sign +1 or −1. Evaluation classifies linear symmetric
@@ -1260,8 +1500,19 @@ open CategoryTheory MonoidalCategory
 #check OrientedBrauer.abelian_iff
 #check OrientedBrauer.trace_nondegenerate_iff
 
+-- p. 310, corrected stable highest weight. At nonintegral t a partition λ
+-- labels the new summand of S^λV, occurring once and absent in smaller degrees.
+-- At sufficiently large orthogonal rank the weight is ∑ᵢ(λᵢ−λᵢ₊₁)ωᵢ, with λᵣ₊₁ = 0.
+
+-- Exercise 9.12.14 · p. 311. Interpolate the orthogonal Weyl dimension formula for X_λ and
+-- verify that the resulting polynomial takes integer values at integral arguments.
+
 -- Remark 9.12.15 · p. 311. The dimensions of spaces of invariant tensors give superexponential
 -- growth in these generic Deligne categories, excluding a supergroup realization.
+
+-- Exercise 9.12.16 · p. 311. Over an algebraically closed field of characteristic p, construct
+-- the Karoubian Rep(Sₜ) for each t. Exclude any symmetric monoidal functor to a symmetric
+-- tensor category when t lies outside the prime field, even without assuming faithfulness.
 
 /-! ### §9.13. Recognizing group-theoretical fusion categories -/
 
@@ -1288,12 +1539,16 @@ open CategoryTheory MonoidalCategory
 -- de-equivariantization by Rep(G) has a faithful G-grading. Use 8.24.3
 -- to recover the original category by gauging the twisted-local grading.
 -- Nondegeneracy is invariant under this equivalence and forces every
--- degree to occur.
+-- degree to occur. In (9.20) the simples of degree g are those X in the
+-- de-equivariantized category C_G with i_X = g.
 #check Deequivariantization.free_isSumOfTensorUnits
 #check Deequivariantization.exists_crossed_recovery
 #check IsMugerNondegenerate.of_equivalence
 #check CrossedBraiding.gauging_nondegenerate_iff
 #check Deequivariantization.exists_faithful_grading
+
+-- Exercise 9.13.3 · p. 313. In the de-equivariantization of 9.13.2, show that T_g sends a
+-- simple of degree h to one of degree ghg⁻¹.
 
 -- Definition 9.13.4 · p. 313. A Lagrangian subcategory is Tannakian and equals its centralizer. The
 -- predicate tests the essential image of a fully faithful braided tensor embedding.
@@ -1317,6 +1572,10 @@ open CategoryTheory MonoidalCategory
 -- the pointed Morita partner is exhibited as a category of twisted graded spaces.
 #check IsGroupTheoreticalFusion.hasLagrangianRepresentation
 #check groupTheoretical_iff_lagrangianRepresentation
+
+-- Exercise 9.13.7 · p. 313. Use an Ising category to test 9.13.5 and 9.13.6 with a
+-- self-centralizing subcategory lacking the Tannakian hypothesis. Integrality of the ambient
+-- category changes the answer in the next result.
 
 -- Proposition 9.13.8 · p. 313. An integral fusion category is group-theoretical
 -- iff the center contains a self-centralizing subcategory. For the reverse
@@ -1345,6 +1604,9 @@ open CategoryTheory MonoidalCategory
 #check FusionGrading.exists_prime_grading
 #check FusionCategory.exists_complex_simpleClasses
 #check FusionGrading.exists_prime_grading_of_charZero
+
+-- Exercise 9.14.2 · p. 314. Show that a semisimple Hopf algebra of dimension pⁿ, n > 0, has a
+-- nonidentity central grouplike element.
 
 -- Corollary 9.14.3 · p. 314. A fusion category of prime-power
 -- FP dimension is cyclically nilpotent. Apply 9.14.1 to the category and its successive
@@ -1538,6 +1800,7 @@ open CategoryTheory MonoidalCategory
 
 -- Remark 9.14.17 · p. 317. For odd prime-power FP dimension, integrality follows already from
 -- 9.6.10.
+#check isIntegralFusion_of_odd_globalFPDim
 
 /-! ### §9.15. Burnside’s theorem for fusion categories -/
 
@@ -1564,8 +1827,11 @@ open CategoryTheory MonoidalCategory
 #check exists_symmetric_of_prime_power_simple
 #check exists_symmetric_of_prime_power_simple_of_charZero
 
--- Definition 9.15.3 · p. 318. Definition in prose. A slightly degenerate braided fusion category
--- has symmetric center equivalent to sVec with its signed braiding.
+-- Definition 9.15.3 · p. 318. A braided fusion category is slightly degenerate when its
+-- symmetric center is braided equivalent to sVec. Among degenerate categories
+-- this excludes precisely those with a nontrivial Tannakian subcategory in the center.
+#check SuperCenter
+#check IsSlightlyDegenerate
 
 -- Proposition 9.15.4 · p. 318. The transparent odd line fixes no simple under
 -- tensor product. In the pointed case a sign character detects that odd line.
@@ -1703,27 +1969,64 @@ open CategoryTheory MonoidalCategory
 /-! ### §9.17. Bibliographical notes -/
 
 -- Sources for rigidity, pseudo-unitarity, Deligne classification and lifting theory.
+-- The corrected source for 9.16.2 is [EtG1] (bibliographical note on p. 322).
 
 /-! ### §9.18. Other results -/
 
--- §9.18.1 (p. 322). Isocategorical finite groups have tensor-equivalent representation
--- categories. Retaining the symmetry distinguishes the group up to isomorphism.
--- §9.18.2 (pp. 322–323). The authors ask whether every weakly integral fusion category
--- is weakly group-theoretical and whether every fusion category has the Frobenius property.
--- The quotient in the latter question is required to be an algebraic integer.
+-- §9.18.1 (p. 322). Isocategorical groups have tensor-equivalent representation
+-- categories. A symmetric equivalence recovers the group up to isomorphism.
+-- Without symmetry the book compares split and nonsplit extensions of Sp₂ₘ(𝔽₂)
+-- by its natural module for m ≥ 3. The general description uses extensions by
+-- a common module with an invariant nondegenerate skew pairing. The order agrees,
+-- and if 4 does not divide the order, the groups are isomorphic. Only the order
+-- assertion is proved here for arbitrary isocategorical groups.
+#check Isocategorical
+#check Isocategorical.card_eq
+
+-- §9.18.2 (pp. 322–323). The authors ask whether every weakly integral fusion
+-- category is weakly group-theoretical and whether every fusion category has the
+-- Frobenius property. The quotient in the latter question must be an algebraic integer.
+-- The book cites the Frobenius property for weakly group-theoretical categories
+-- and for weakly integral categories of dimension < 120. It records weak group
+-- theoreticality in dimension pqr and, for nondegenerate braided categories,
+-- in integral dimension < 1800 or odd integral dimension < 33075. For distinct odd
+-- primes p,q,r and in dimension 60 it records group-theoreticality. These cited
+-- bounds are statements only. The checked propositions express the two questions.
 #check WeakIntegralityQuestion
 #check HasFrobeniusProperty
 
--- §9.18.3 (p. 323). Cyclotomic traces and the Galois-unit condition on formal codegrees
--- obstruct categorification. The book records the conjecture that only finitely many
--- based rings of any fixed rank admit categorification.
--- The codegree result below covers one-dimensional characters over ℂ. The rank bound
--- is for complex fusion categories of rank at most three.
+-- §9.18.3 (p. 323). In addition to the cyclotomic trace test of 9.3.11, the
+-- eigenvalues α of multiplication by ∑ᵢ bᵢbᵢ* must be d-numbers, so σ(α)/α
+-- is an algebraic unit for each Galois automorphism σ. The book conjectures
+-- finiteness of categorifiable based rings at fixed rank. The codegree check
+-- covers one-dimensional complex characters, the rank bound ranks up to three.
 #check IntrinsicSphericalization.ordinaryCodegree_isDNumber
 #check finite_tensor_family_of_rank_le_three
 
--- §9.18.4 (pp. 323–324). C*-tensor categories admit Hilbert-space realizations in
--- the compact quantum group setting under the fiber-functor hypotheses described there.
+-- A near-group category has one noninvertible simple X. Its ring is determined
+-- by the group G of invertibles and the coefficient n of X in X². Setting n = 0
+-- gives the Tambara–Yamagami rule. The book cites that n ≥ |G| forces G abelian
+-- and |G| ∣ n, and asks about finiteness of n for fixed G. The check gives the
+-- square formula from a labeling by G and one exceptional simple.
+#check category_nearGroup_square
+
+-- §9.18.4 (pp. 323–324). C*-tensor categories have Banach morphism spaces,
+-- submultiplicative composition and an involutive conjugate-linear dagger
+-- with ‖f* f‖ = ‖f‖². Examples include Hilb and bimodules from finite-index
+-- subfactors. The checks give the analytic and monoidal structure.
+#check CStarCategory
+#check UnitaryMonoidalCategory
+#check UnitaryFusionCategory
+
+-- A compact quantum group has a coassociative unital *-homomorphism Δ on a
+-- unital C*-algebra A. Both (A ⊗ 1)Δ(A) and (1 ⊗ A)Δ(A) must span dense
+-- subspaces of A ⊗ A. In finite dimension cancellation gives an antipode.
+-- Conjugate representations supply duals. Commutative A gives functions on
+-- an ordinary compact group. Woronowicz reconstruction uses a unitary Hilb
+-- fiber functor, while Doplicher–Roberts reconstructs an ordinary compact
+-- group in the symmetric setting. The book also gives the type-I quantum
+-- group completions, free unitary and orthogonal groups and quantum permutations.
+-- The analytic reconstruction theorems are statements only.
 
 end Chapter09
 

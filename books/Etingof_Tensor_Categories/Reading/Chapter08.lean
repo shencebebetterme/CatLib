@@ -1,5 +1,17 @@
 module
 
+public import CatLib.HopfAlgebra.Functions.Quasitriangular
+public import CatLib.Models.GradedVec.Twist.DoubleTMatrix
+public import CatLib.Models.SuperVectorSpaces
+public import CatLib.HopfAlgebra.Quantum.Coquasitriangular
+public import CatLib.HopfAlgebra.YetterDrinfeld.NicholsAlgebra
+public import CatLib.HopfAlgebra.YetterDrinfeld.Monoidal
+public import CatLib.GroupTheory.QuadraticBicharacter
+public import CatLib.TensorCategory.Pivotal.Semisimplification
+public import CatLib.Modular.CentralCharge
+public import CatLib.Modular.SlTwo.SU2
+public import CatLib.ModularFunctor.HandleBlocks
+public import CatLib.ModularFunctor.TorusSurgery
 public import CatLib.TensorCategory.Crossed.GaugingCorrespondence
 public import CatLib.HopfAlgebra.AssociatedGraded.Bosonization
 public import CatLib.TensorCategory.Crossed.TannakianEmbedding
@@ -161,6 +173,16 @@ open CategoryTheory MonoidalCategory
 -- inverse crossing in the opposite order.
 #check reverseBraiding
 
+-- Exercise 8.1.5 · p. 196. Verify both hexagons for the reversed crossing.
+#check reverseBraiding
+
+-- Exercise 8.1.6 · p. 196. Express the crossings with the unit through the unitors. Deduce that
+-- these crossings are mutual inverses.
+#check braiding_leftUnitor
+#check braiding_rightUnitor
+#check braiding_inv_tensorUnit_left
+#check braiding_tensorUnit_right
+
 -- Definition 8.1.7 · p. 196. A strong monoidal functor is braided when it intertwines crossings
 -- through its tensor constraints.
 #check Functor.Braided
@@ -168,8 +190,18 @@ open CategoryTheory MonoidalCategory
 -- Remark 8.1.8 · p. 196. Braidedness is a property of a fixed monoidal functor.
 #check Functor.Braided.toMonoidal_injective
 
+-- Exercise 8.1.9 · p. 196. Give the tensor-reversed category a braiding and make the identity on
+-- objects into a braided equivalence with it.
+#check MonoidalOpposite.instBraiding
+#check MonoidalOpposite.mopFunctor_μ
+#check MonoidalOpposite.unmopFunctor_μ
+
 -- Proposition 8.1.10 · p. 196. The braid relation for three objects follows from naturality and the
 -- hexagons. Mathlib includes the associators explicitly.
+#check BraidedCategory.yang_baxter
+
+-- Exercise 8.1.11 · p. 197. Insert associators in the braid relation and prove it without the
+-- strictness assumption.
 #check BraidedCategory.yang_baxter
 
 -- Definition 8.1.12 · p. 197. In a symmetric category crossing twice gives the identity.
@@ -184,9 +216,15 @@ open CategoryTheory MonoidalCategory
 
 -- Example 8.2.2 · p. 197. For super vector spaces over a field of characteristic different from two
 -- the swap on homogeneous inputs of degrees i,j carries the sign (−1)ⁱʲ.
+-- CatLib's characteristic-zero model uses the parity involution of a representation of ℤ/2.
+#check SVec
+#check SVec.oddLine_crossing
 
 -- Example 8.2.3 · p. 197. A tensor structure on the identity of Vec_G defined by a cocycle μ
--- preserves the ordinary braiding exactly when μ(g,h) = μ(h,g).
+-- preserves the ordinary braiding exactly when μ(g,h) = μ(h,g). For the identity on
+-- the abelian grading group this is the crossing part of the tensorator equation.
+#check AbelianThreeCocycle.tensorator_boundary
+#check AbelianThreeCocycle.gauge_crossing
 
 -- Example 8.2.4 · p. 197. Braids are tangles whose strands progress monotonically in the vertical
 -- coordinate; juxtaposition and crossing define their braided category.
@@ -198,14 +236,24 @@ open CategoryTheory MonoidalCategory
 -- Remark 8.2.6 · p. 198. The braid group is the fundamental group of the unordered configuration
 -- space of n distinct points of the plane.
 
+-- Exercise 8.2.7 · p. 198. Associate a braid to a composite of structural isomorphisms between
+-- tensor words. Prove that equal braids give equal maps with fixed source and target.
+
 /-! ### §8.3. Quasitriangular Hopf algebras -/
 
 -- Definition 8.3.1 · p. 198. A universal R-matrix is an invertible element of H ⊗ H satisfying (Δ⊗id)R
 -- = R₁₃R₂₃, (id⊗Δ)R = R₁₃R₁₂ and Δᵒᵖ(h) = R Δ(h) R⁻¹.
 #check QuasitriangularStructure
 
+-- On all H-modules the crossing is the flip after the action of R. In the other direction the book
+-- recovers R by undoing the flip on the regular module and evaluating at 1 ⊗ 1. The checks
+-- construct the crossing and verify the braided axioms.
+#check ModuleRep.braidingIso
+#check ModuleRep.braidedCategory
+
 -- Remark 8.3.2 · p. 198. R satisfies R₁₂R₁₃R₂₃ = R₂₃R₁₃R₁₂, and (R₂₁)⁻¹ realizes the reverse
--- braiding.
+-- braiding. The check proves the three-leg equation.
+#check QuasitriangularStructure.yangBaxter
 
 -- Definition 8.3.3 · p. 198. Triangularity imposes R₂₁ = R⁻¹.
 #check QuasitriangularStructure.IsTriangular
@@ -216,6 +264,7 @@ open CategoryTheory MonoidalCategory
 
 -- Example 8.3.5 · p. 199. The function Hopf algebra on a nonabelian finite group cannot be
 -- quasitriangular since its one-dimensional graded simples need not tensor-commute.
+#check FiniteFunctions.quasitriangular_iff_commutative
 
 -- Example 8.3.6 · p. 199. For k[C₂] in characteristic different from two, the trivial and super
 -- R-matrices yield inequivalent symmetric categories.
@@ -238,13 +287,22 @@ open CategoryTheory MonoidalCategory
 #check QuantumDouble.not_isTriangular
 
 -- Example 8.3.9 · p. 199. The double of kG has algebra Fun(G) ⋊ kG for conjugation and R = ∑ g ⊗
--- δ_g.
+-- δ_g. The checks compute the double's action in homogeneous coordinates and its crossing
+-- on finite right modules, allowing a normalized associator cocycle.
+#check TwistedDouble.tensorVector_basis
+#check TwistedDouble.braiding_tensorVector
 
 -- Example 8.3.10 · p. 200. For odd-order q, the small quantum group of sl₂ inherits
 -- quasitriangularity from the double of the Taft algebra.
 
+-- Exercise 8.3.11 · p. 200. Derive the truncated universal R-matrix of the small quantum group for
+-- sl₂ from the Taft double. For the weight idempotents use Kˢ1ⱼ = qˢʲ1ⱼ.
+
 -- Remark 8.3.12 · p. 200. The small quantum groups of simple Lie algebras also admit universal
 -- R-matrices under the root-of-unity conventions in the text.
+
+-- Exercise 8.3.13 · p. 200. For generic q, prove local termination of the R-series on
+-- finite-dimensional type I modules for quantum sl₂ and verify the braiding.
 
 -- Proposition 8.3.14 · p. 200. For a normalized twist J, the coproduct is
 -- J⁻¹ Δ J and the new R-matrix is (J₂₁)⁻¹ R J. The cocycle gives the two
@@ -259,35 +317,70 @@ open CategoryTheory MonoidalCategory
 #check ModuleRep.twistMonoidal
 #check ModuleRep.twistBraided
 
+-- Exercise 8.3.15 · p. 200. Prove the twist formula and the braided equivalence of 8.3.14.
+#check QuasitriangularStructure.twist
+#check ModuleRep.twistBraided
+
 -- Example 8.3.16 · p. 200. Twisting the coopposite quasitriangular Hopf algebra by R restores the
--- original pair.
+-- original pair. CatLib checks the flipped twist for the opposite direction.
+#check QuasitriangularStructure.flipped_isTwist
 
 -- Example 8.3.17 · p. 200. A twist J of kG makes its twist triangular with R = (J₂₁)⁻¹ J.
+#check QuasitriangularStructure.ofCocommutative_isTriangular
+#check QuasitriangularStructure.twist_isTriangular_iff
 
 -- Remark 8.3.18 · p. 201. Reconstruction for braided categories equipped with quasi-fiber functors
 -- gives the quasi-Hopf versions of these structures.
 
--- Definition 8.3.19 · p. 201. Definition in prose. The convolution-invertible R-form on H⊗H is
--- multiplicative against each coproduct in the orders displayed on p. 201, and interchanges
--- ordinary with reversed multiplication.
+-- Definition 8.3.19 · p. 201. The R-form on H ⊗ H is convolution-invertible. It is multiplicative in
+-- the first argument and reverses multiplication in the second under convolution. It intertwines
+-- ordinary and opposite products. Cotriangularity means transposition gives its convolution
+-- inverse.
+#check CoquasitriangularStructure
+#check CoquasitriangularStructure.antipode_bijective
+#check CoquasitriangularStructure.mul_left
+#check CoquasitriangularStructure.mul_right
+#check CoquasitriangularStructure.interchange
+#check CoquasitriangularStructure.IsCotriangular
 
 -- Example 8.3.20 · p. 201. For finite-dimensional H the universal R defines a coquasitriangular
 -- form on H*; triangularity dualizes to cotriangularity.
 
+-- For left coactions the corrected crossing sends x ⊗ y to ∑ R(y₋₁,x₋₁) y₀ ⊗ x₀. Symmetric
+-- crossings correspond to cotriangular forms. The checks give the underlying linear map and its
+-- value for pure coactions.
+#check CoquasitriangularStructure.leftCrossing
+#check CoquasitriangularStructure.leftCrossing_tmul
+
 -- Example 8.3.21 · p. 201. A commutative Hopf algebra is cotriangular with R-form ε ⊗ ε.
+#check CoquasitriangularStructure.ofCommutative
+#check CoquasitriangularStructure.ofCommutative_isCotriangular
 
 -- Example 8.3.22 · p. 201. A bicharacter on an abelian group extends linearly to a
--- coquasitriangular form on its group algebra. Cotriangularity requires R(g,h)R(h,g) = 1; the word
--- “symmetric” on p. 201 must be read with this condition.
+-- coquasitriangular form on its group algebra. For a given R-form, cotriangularity is equivalent
+-- to R(g,h)R(h,g) = 1 for every pair. The check proves this corrected test on the group basis.
+#check CoquasitriangularStructure.groupAlgebra_isCotriangular_iff
+
+-- Exercise 8.3.23 · p. 201. Dualize the type I braiding to an R-form on the quantum function
+-- algebra of SL₂ and compare the resulting comodule braiding with 8.3.13.
 
 -- Remark 8.3.24 · p. 201. A Hopf 2-cocycle transforms a coquasitriangular form by convolution in
 -- the dual of the twist formula.
 
+-- Exercise 8.3.25 · p. 202. Write the coboundary axioms with associators and identify them with
+-- involutive tensor structures from C to Cᵒᵖ. Use b_{Y,X} ∘ b_{X,Y} = id and require both R₂₁R = 1
+-- and Δᵒᵖ(h) = R⁻¹Δ(h)R for the Hopf version. Treat symmetric categories, the formal inverse square
+-- root of monodromy, and generic quantum sl₂.
+
 -- Remark 8.3.26 · p. 202. Type-I quantum group representations have a coboundary structure whose
 -- crystal limit still has the cactus commutor.
 
+-- Exercise 8.3.27 · p. 202. Present the cactus group by interval reversals, map it onto Sₙ, and
+-- study the kernel for n ≤ 4. Construct the action on tensor powers and the pure action on mixed
+-- tensors. Relate the latter to the prounipotent completion of the pure braid group.
+
 -- Remark 8.3.28 · p. 203. Pure cactus groups have a geometric realization by fundamental groups of
--- real genus-zero moduli spaces of stable marked curves.
+-- real genus-zero moduli spaces of stable curves with n + 1 labeled points, M̅₀,ₙ₊₁(ℝ).
 
 /-! ### §8.4. Pre-metric groups and pointed braided fusion categories -/
 
@@ -305,6 +398,28 @@ open CategoryTheory MonoidalCategory
 #check PointedBraiding.self_inv
 #check PointedBraiding.fusionForm
 
+-- Exercise 8.4.3 · p. 204. In a pointed skeleton translate the pentagon and both hexagons into the
+-- three cocycle identities for (ω,c) and verify the converse.
+#check AbelianThreeCocycle.Laws
+#check GradedVec.twistedBraiding
+
+-- Exercise 8.4.4 · p. 204. With trivial associator, prove that the crossings are exactly the
+-- bicharacters. The check constructs the cocycle from a bicharacter.
+#check AbelianThreeCocycle.ofBicharacter
+
+-- Exercise 8.4.5 · p. 204. Identify the quadratic form on the simple lines as q(g) = c(g,g) and
+-- deduce its quadratic identities directly from the cocycle equations.
+#check AbelianThreeCocycle.self_line
+#check AbelianThreeCocycle.diagonal_mul
+#check AbelianThreeCocycle.diagonal_inv
+
+-- Exercise 8.4.6 · p. 204. Classify braided tensor functors between pointed skeletons by a group
+-- map f and a tensorator satisfying the boundary equations. For fixed f an isomorphism of
+-- tensorators k₁ → k₂ requires d²λ = k₁/k₂ (corrected on p. 205).
+#check AbelianThreeCocycle.tensorator_boundary
+#check AbelianThreeCocycle.braidedFunctor_iff
+#check AbelianThreeCocycle.boundary_eq_iff
+
 -- Definition 8.4.7 · p. 205. Quotient the group of associator–braiding pairs satisfying the
 -- pentagon and the two hexagons by the image of the boundary. With the associator boundary
 -- printed in (8.12) and the hexagons (8.11), the braiding boundary is j(y,x)/j(x,y).
@@ -312,6 +427,12 @@ open CategoryTheory MonoidalCategory
 #check AbelianThreeCocycle.Laws
 #check AbelianThreeCocycle.boundary
 #check AbelianThreeCocycle.Cohomology
+
+-- Exercise 8.4.8 · p. 205. Classify pointed braided fusion categories with identified simple group
+-- G by abelian third cohomology. Removing the identification gives the Aut(G)-orbits.
+#check AbelianThreeCocycle.gaugeEquivalence
+#check AbelianThreeCocycle.regradeEquivalence
+#check AbelianThreeCocycle.braided_equivalent_iff_isometry
 
 -- Theorem 8.4.9 · p. 205. Evaluation of the braiding on the diagonal induces an isomorphism
 -- from abelian third cohomology to quadratic forms. The proof treats cyclic groups first
@@ -321,6 +442,15 @@ open CategoryTheory MonoidalCategory
 #check AbelianThreeCocycle.trace_surjective
 #check AbelianThreeCocycle.trace_injective
 #check AbelianThreeCocycle.traceEquiv
+
+-- Exercise 8.4.10 · p. 205. For G finite abelian of odd order, realize any quadratic form as the
+-- diagonal of a bicharacter by halving in G.
+#check AbelianThreeCocycle.exists_bicharacter_of_halves
+#check AbelianThreeCocycle.trace_surjective_of_odd
+
+-- Exercise 8.4.11 · p. 205. Prove that the ordinary associator class vanishes exactly when q is the
+-- diagonal of a bicharacter. Deduce the symmetric case and the equivalent order test on elements of
+-- 2-power order.
 
 -- Theorem 8.4.12 · p. 206. Pointed braided fusion categories, with braided tensor functors
 -- up to monoidal natural isomorphism, form a category equivalent to finite pre-metric groups.
@@ -333,11 +463,20 @@ open CategoryTheory MonoidalCategory
 #check AbelianThreeCocycle.exists_functor_of_isometry
 #check exists_monoidalIso_of_braided_simpleIso
 
+-- Exercise 8.4.13 · p. 206. Split a symmetric 2-cocycle on a finite abelian group with values in kˣ
+-- as a coboundary.
+#check AbelianThreeCocycle.exists_gauge_of_symmetric
+
 /-! ### §8.5. The center as a braided category -/
 
 -- Proposition 8.5.1 · p. 207. The center is braided by evaluating a half-braiding on the other
 -- central object. The center in Mathlib uses the outward-facing half-braiding.
 #check Center.braidedCategoryCenter
+
+-- Exercise 8.5.2 · p. 207. Identify the center of the tensor-reversed category with the center
+-- carrying its reversed braiding.
+#check CenterOpposite.functor
+#check CenterOpposite.braided
 
 -- Proposition 8.5.3 · p. 207. The center of the dual is braided equivalent to the center
 -- with reversed braiding. The comparison tracks the monoidal opposite in the endofunctor
@@ -347,10 +486,26 @@ open CategoryTheory MonoidalCategory
 
 -- Example 8.5.4 · p. 207. A central G-graded space is a G-equivariant vector bundle on G for
 -- conjugation. Simple finite-group examples are labeled by conjugacy classes and irreducibles of
--- their centralizers.
+-- their centralizers. For each g the operators u_{g,x} assemble as u_g = ⨁ₓ u_{g,x}.
+-- Taking the trivial cocycle specializes the twisted-double description to this example.
+#check TwistedDouble.exists_braidedCenterEquivalence
+#check TwistedDouble.centerClassification
+
+-- Exercise 8.5.5 · p. 208. For an affine proalgebraic group G, identify the center of
+-- finite-dimensional O(G)-modules with finite-dimensional Yetter–Drinfeld modules over the finite
+-- dual O(G)° using the crossing v ⊗ w ↦ ∑ v₋₁·w ⊗ v₀ (corrected exercise).
 
 -- Example 8.5.6 · p. 208. For finite-dimensional H, Z(Rep H) is Rep(D(H)) with its canonical
--- braiding. For comodules the corresponding description uses Yetter–Drinfeld modules.
+-- braiding. The universal tensor acts by the crossing followed by a flip. For comodules the
+-- comparison with Yetter–Drinfeld modules uses the coopposite and a bijective antipode.
+#check QuantumDouble.center_fiberEquivalent
+#check QuantumDouble.universalR_apply
+#check YetterDrinfeldModule.tensorEquivalence
+#check YetterDrinfeldModule.gamma_toCenter
+
+-- Exercise 8.5.7 · p. 208. For generic q and the Hopf algebra with gx = q²xg and Δx = x ⊗ g + 1 ⊗
+-- x, identify the center of finite-dimensional comodules with the full subcategory of type I
+-- quantum sl₂ modules tensored with Vec_ℤ on V_N ⊠ δⱼ with j ≡ N mod 2. Compute its braiding.
 
 /-! ### §8.6. Factorizable braided tensor categories -/
 
@@ -397,6 +552,10 @@ open CategoryTheory MonoidalCategory
 #check GradedVec.InfiniteDihedral.not_factorizable
 #check GradedVec.InfiniteDihedral.exists_nonfactorizable_center
 
+-- Exercise 8.6.4 · p. 209. For finite-dimensional H compare factorizability of Rep(H) with
+-- nondegeneracy of R₂₁R. In (ii)–(iii) use minimality instead. Both legs of R generate the unique
+-- minimal Hopf subalgebra, which is the image of the double of the first-leg Hopf algebra.
+
 /-! ### §8.7. Module categories over braided tensor categories -/
 
 -- Proposition 8.7.1 · p. 210. Positive and negative induction are strong monoidal.
@@ -414,11 +573,35 @@ open CategoryTheory MonoidalCategory
 -- Remark 8.7.2 · p. 210. A left module category over a braided tensor category has a compatible
 -- right action.
 
+-- Exercise 8.7.3 · p. 210. For finite-dimensional H prove that R⁺(f) = (id ⊗ f)R⁻¹ and R⁻(f) = (f ⊗
+-- id)R are Hopf maps from H*ᶜᵒᵖ onto the first and second leg subalgebras. Identify the latter as
+-- the coopposite dual of the former. Compare restriction with both inductions under the
+-- dual-category equivalence using S⁻¹ on coaction coefficients and the braided change of source for
+-- H⁻.
+
 /-! ### §8.8. Commutative algebras and central functors -/
 
 -- Definition 8.8.1 · p. 210. Commutativity of a monoid object means multiplication is invariant
 -- under its self-braiding.
 #check IsCommMonObj
+
+-- Exercise 8.8.2 · p. 210. Compare commutativity for opposite crossings and for H-module algebras.
+-- Form the universal quantum symmetric algebra, multiply tensor products of algebras, and compute
+-- examples on graded lines, super vector spaces and the quantum plane. The corrected formulas are
+-- S_qᴺ X = X_N ⊠ V_N and xⱼxᵢ = qxᵢxⱼ for i < j in the higher-rank polynomial algebra. Check its
+-- Hilbert series.
+
+-- Exercise 8.8.3 · p. 212. Turn a right A-module into a bimodule using either crossing with the
+-- commutative algebra A. The central algebra construction works for a chosen half-braiding.
+#check CentralMonObj.leftAction
+#check CentralMonObj.bimodule
+#check CentralMonObj.toBimodFullyFaithful
+
+-- Exercise 8.8.4 · p. 212. Show that the two induced tensor products of right A-modules are
+-- opposite to one another.
+
+-- Exercise 8.8.5 · p. 212. Realize H⁺ and H⁻ by the free module functor followed respectively by F⁻
+-- and F⁺ into Bimod_C(A)ᵒᵖ. The negative induction has source Cᵒᵖ.
 
 -- Definition 8.8.6 · p. 212. A central structure on F is a braided lift through the center together
 -- with a monoidal identification of its underlying functor with F.
@@ -452,6 +635,9 @@ open CategoryTheory MonoidalCategory
 #check braiding_dual_mate
 #check inverse_braiding_dual_mate
 
+-- Exercise 8.9.2 · p. 214. Dualize the crossing of X and Y and identify it with the crossing of
+-- their duals under the tensor-dual identifications.
+
 -- Proposition 8.9.3 · p. 214. The double braiding relates the Drinfeld comparison
 -- on a tensor product to the tensor of the two comparisons.
 #check FusionCenter.drinfeldIso_tensor
@@ -475,6 +661,10 @@ open CategoryTheory MonoidalCategory
 #check QuasitriangularStructure.drinfeldG_groupLike
 #check QuasitriangularStructure.antipode_fourth
 
+-- Exercise 8.9.6 · p. 215. Compute u and its eigenvalues in the finite group double, where u is
+-- central and g = 1. For type I quantum sl₂ compute u on V_N as K times q raised to −N(N+2)/2 and
+-- deduce g = K⁻².
+
 -- Corollary 8.9.7 · p. 215. The two partial counits of the ordered normal form in D(H)
 -- give g = a ⊗ α⁻¹. Restricting its inner action to H gives Radford's S⁴ formula.
 -- Pairing the winding action with a functional spells out the dual convention explicitly.
@@ -482,6 +672,9 @@ open CategoryTheory MonoidalCategory
 #check QuantumDouble.characterAlgHom
 #check QuantumDouble.winding_pair
 #check QuantumDouble.radford_fourth
+
+-- Exercise 8.9.8 · p. 215. For a left integral λ in D(H)* prove ∑ λ(x₁)x₂ = λ(x)g. Recover the
+-- distinguished character of H from the factor α.
 
 -- Corollary 8.9.9 · p. 215. The antipode order divides 4 dim H. The two grouplike factors
 -- in D(H) commute and each has order dividing dim H by 6.2.7. Hence their product raised
@@ -513,13 +706,16 @@ open CategoryTheory MonoidalCategory
 #check RibbonCategory.ribbon
 
 -- Example 8.10.2 · p. 216. For the double of a finite group the twist acts by u⁻¹. In the type-I
--- quantum sl₂ example the twist eigenvalue is q raised to N(N+2)/2.
+-- quantum sl₂ example the twist eigenvalue is q raised to N(N+2)/2. For the group case
+-- the check computes the twist on a homogeneous component in the graded-center model.
+#check TwistedGradedVec.twist_on_flux
 
 -- Remark 8.10.3 · p. 216. Framed oriented tangles give the geometric interpretation of the twist
 -- and its compatibility with duality.
 
 -- Remark 8.10.4 · p. 217. The ribbon identity in pointed categories recovers the polarization law
 -- for the quadratic function of a pre-metric group.
+#check PointedBraiding.self_mul
 
 -- Lemma 8.10.5 · p. 217. Withdrawn in the official errata. In symmetric Rep(G) in characteristic
 -- p, the indicated scalar can vanish on a simple of dimension divisible by p. Proposition 8.10.6
@@ -565,6 +761,9 @@ open CategoryTheory MonoidalCategory
 #check RibbonStructure.pivotalDimension_eq_closure
 #check RibbonCategory.trace_eq
 
+-- Exercise 8.10.15 · p. 221. Show that the trace of the inverse self-crossing of a simple X equals
+-- θ_X⁻¹ dim(X).
+
 -- Remark 8.10.16 · p. 221. When ribbon structures exist, they form a torsor under tensor
 -- automorphisms of the identity whose square is the identity on every object. In a fusion
 -- category it suffices to test simple objects.
@@ -603,6 +802,9 @@ open CategoryTheory MonoidalCategory
 -- ribbon-element axioms. Part (ii), identifying the Drinfeld element of the double of a finite group as
 -- a ribbon element, is statement only.
 #check QuasitriangularStructure.ribbonOne
+
+-- Exercise 8.11.4 · p. 221. Construct a ribbon element for the small quantum group of sl₂ at a root
+-- of unity of odd order.
 
 /-! ### §8.12. Characterization of Morita equivalence -/
 
@@ -660,7 +862,10 @@ open CategoryTheory MonoidalCategory
 #check RibbonStructure.sMatrix
 
 -- Remark 8.13.3 · p. 224. S is symmetric, unchanged by dualizing both simple labels, and its unit
--- row is the vector of dimensions.
+-- row is the vector of dimensions. The dual transfer check here assumes modularity.
+#check RibbonStructure.sMatrix_comm
+#check FusionCenter.sMatrix_vacuum_over
+#check FusionCenter.sMatrix_move_dual_over
 
 -- Definition 8.13.4 · p. 224. Modularity asks for a nonzero determinant of the unnormalized
 -- S-matrix over the base field. The category carries the ribbon structure used for these traces.
@@ -674,7 +879,14 @@ open CategoryTheory MonoidalCategory
 #check PreMetricForm.pointedS_comm
 
 -- Example 8.13.6 · p. 224. For Z(Vec_G) the entries are character sums over commuting elements in
--- the conjugacy classes labeling the two simples.
+-- the conjugacy classes labeling the two simples. In a label (C,V) the chosen element a lies in C.
+#check TwistedGradedVec.sMatrix_eq_sum
+#check TwistedDouble.fluxCharacter_label
+
+-- Exercise 8.13.7 · p. 225. Derive the character formula for the Hopf links of Z(Vec_G) and the
+-- twist scalar χ_V(a)/dim V for the label (C,V) of (8.47).
+#check TwistedDouble.normalizedS_label
+#check TwistedDouble.twistScalar_label
 
 -- Proposition 8.13.8 · p. 225. The balancing formula reads θ_X θ_Y s_XY = ∑_Z N_XY^Z θ_Z dim(Z).
 -- The balancing trace gives the identity over every algebraically closed field.
@@ -682,6 +894,7 @@ open CategoryTheory MonoidalCategory
 
 -- Remark 8.13.9 · p. 225. The relation between twists and S can be used to recover S from the
 -- fusion rules and the twist eigenvalues.
+#check FusionCenter.sMatrix_balancing_sum_over
 
 -- Proposition 8.13.10 · p. 225. For simple X,Y,Z, s_XY s_XZ = dim(X) ∑_W N_YZ^W s_XW. The product
 -- formula uses the categorical tensor multiplicities, without assuming modularity or
@@ -698,6 +911,10 @@ open CategoryTheory MonoidalCategory
 -- Remark 8.13.12 · p. 226. The partial double-braiding trace extends the character construction to
 -- ribbon categories even when the pivotal dimension can vanish.
 
+-- Exercise 8.13.13 · p. 226. Trace the second leg of R₂₁R with the pivot to construct the
+-- Drinfeld–Reshetikhin ring map to the center. Identify the action on simples and compute the
+-- quantum sl₂ Casimir, its classical limit, eigenvalues and polynomial generators.
+
 /-! ### §8.14. Modular categories -/
 
 -- Lemma 8.14.1 · p. 227. Distinct ring characters are orthogonal for the
@@ -712,6 +929,7 @@ open CategoryTheory MonoidalCategory
 #check FusionCenter.ribbonGlobalDimension_ne_zero_over
 
 -- Remark 8.14.3 · p. 227. Invertibility of S thus forces dim(C) ≠ 0.
+#check FusionCenter.ribbonGlobalDimension_ne_zero_over
 
 -- Corollary 8.14.4 · p. 227. Verlinde's formula computes dim(C) N_YZ^W as ∑_X s_XY s_XZ
 -- s_{X,W*}/dim(X). The dual label is on the output. The formula is valid in arbitrary
@@ -720,14 +938,15 @@ open CategoryTheory MonoidalCategory
 #check FusionCenter.categorical_verlinde_over
 
 -- Corollary 8.14.5 · p. 228. Conjugation by the S-matrix simultaneously diagonalizes the fusion
--- matrices. Inputs index columns of CatLib fusion matrices. Left multiplication by S and right
+-- matrices. With the corrected entries N^Z_{X,Y} = N_{ZX}^Y the book uses S⁻¹N^Z S. CatLib
+-- places inputs in columns, transposing the matrix. Left multiplication by S and right
 -- multiplication by its inverse diagonalize these matrices.
 #check FusionCenter.sMatrix_mul_fusionMatrix_over
 #check FusionCenter.fusionMatrix_conjugation_over
 
 -- Proposition 8.14.6 · p. 228. For each simple X in a modular category, dim(C)/dim(X)² is an
 -- algebraic integer. The quotient is a sum of products of integral row characters evaluated on
--- dual labels. No real or complex embedding is needed.
+-- dual labels. The corrected (8.55) sums h_X(Y)h_X(Y*) over Y with X fixed.
 #check FusionCenter.ribbonCodegree_isIntegral_over
 
 -- Theorem 8.14.7 · p. 228. The S-entries of a modular category all belong to one cyclotomic field.
@@ -758,11 +977,23 @@ open CategoryTheory MonoidalCategory
 #check FusionCenter.negativeGaussSum
 #check FusionCenter.positive_mul_negativeGaussSum
 
+-- Equation (8.60), p. 230. After a complex embedding use the positive square root to define the
+-- multiplicative central charge ξ = τ⁺/√dim(C). Hence ξ² = τ⁺/τ⁻. For a complex modular category
+-- the norm of τ⁺ gives the denominator.
+#check FusionCenter.multiplicativeCentralCharge
+#check FusionCenter.gaussSum_norm
+#check FusionCenter.multiplicativeCentralCharge_eq
+#check FusionCenter.multiplicativeCentralCharge_norm
+
 -- Corollary 8.15.5 · p. 230. In a modular category ∑_X θ_X⁻¹ dim(X)s_XY = dim(Y) θ_Y τ⁻. After
 -- 8.15.4 one cancels the positive Gauss sum. The formula uses inverse twists directly.
 #check FusionCenter.sMatrix_negativeGaussSum
 
 /-! ### §8.16. Representation of the modular group -/
+
+-- Equations (8.62)–(8.63). The generators s and t of SL₂(ℤ) satisfy s⁴ = 1 and (st)³ = s².
+-- A pair in any group satisfying these relations determines a homomorphism from SL₂(ℤ).
+#check ModularGroupPresentation.exists_hom
 
 -- Theorem 8.16.1 · p. 231. With T the inverse-twist matrix, (ST)³ = τ⁻ S² and S⁴ = dim(C)² id; the
 -- normalized matrices give a projective SL₂(ℤ)-representation. Both scalar identities hold over
@@ -777,7 +1008,9 @@ open CategoryTheory MonoidalCategory
 #check FusionCenter.normalized_modular_relations
 
 -- Remark 8.16.3 · p. 231. The modular representation factors projectively through SL₂(ℤ/Nℤ) for a
--- suitable N.
+-- suitable N. Over ℂ the kernel contains the corresponding principal congruence subgroup.
+#check FusionCenter.exists_ribbon_projective_congruence
+#check FusionCenter.ribbon_projective_range_finite
 
 -- Remark 8.16.4 · p. 231. The torus mapping class group is SL₂(ℤ); modular functors extend the
 -- construction to higher genus.
@@ -817,8 +1050,11 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §8.18. The Anderson-Moore-Vafa property and Verlinde categories -/
 
+-- §8.18.1 (pp. 233–235). The Anderson–Moore–Vafa property.
+
 -- Theorem 8.18.1 · p. 233. The four-label equations relate powers of the twists
--- through the three ways to couple the simple objects.
+-- through the three ways to couple the simple objects. The ratio in the determinant calculation
+-- on p. 233 is TₚT_q/Tₛ in the inverse-twist convention.
 #check Vafa.category_equations
 
 -- Corollary 8.18.2 · p. 234. In a premodular category the order of T divides
@@ -855,8 +1091,40 @@ open CategoryTheory MonoidalCategory
 #check Ising.S_squared
 #check Ising.modular
 
+-- §8.18.2 (pp. 235–237). Verlinde categories.
+
 -- Example 8.18.5 · p. 235. The simply laced Verlinde formulas use q = exp(πi/ℓ) and compatible
 -- fractional powers. The level alcove indexes the simples, and the Weyl sum gives S.
+-- For sl₂ use Lusztig’s quantum group. At level k = ℓ − 2 the twist on V_m is q^{m(m+2)/2}.
+-- The checks realize these sl₂ rules at every level by the complex recoupling model.
+#check SlTwo.SU2.modular
+#check SlTwo.SU2.rank
+#check SlTwo.SU2.tensorLines
+#check SlTwo.SU2.twist_line
+#check SlTwo.twist_def
+
+-- Exercise 8.18.6 · p. 236. Classify the pointed subcategory of the sl₂ Verlinde category by the
+-- level modulo four. Compute S, identify the Weil representation and determine a congruence level.
+-- The checks give the weight-indexed Hopf links and their sine normalization.
+#check SlTwo.SU2.sMatrix_eq
+#check SlTwo.SU2.normalizedS_eq
+
+-- Exercise 8.18.7 · p. 236. For q² of order five, check that V₀ and V₂ at level three generate the
+-- Yang–Lee rule X² = 1 + X for the two indicated choices of q.
+
+-- Exercise 8.18.8 · p. 236. Determine when two level-k categories are tensor equivalent by testing
+-- q′ = q or q⁻¹. The trace in the hint is Tr_L((φ*)⁻¹ ∘ φ).
+
+-- Exercise 8.18.9 · p. 236. Quotient a spherical category by negligible morphisms. Determine its
+-- simples and tensor structure, the conditions for fusion, and the examples from cyclic Sylow
+-- groups, finite-dimensional nilpotent k[x]-modules, ℤ/p and primitive k[x]/(xᵖ). For the Taft
+-- algebra use the pivotal element g, compare left and right negligibility and classify
+-- indecomposables. The corrected based ring has basis uᵃ ⊗ Vⱼ in ℤ[ℤ/(2n)] ⊗ Ver_{n−2} with a ≡ j
+-- mod 2. Compare with Verlinde categories and examine factorization via the stable category and
+-- exactness. The checks cover the general spherical quotient.
+#check PivotalStructure.semisimplification_isTensor
+#check PivotalStructure.semisimplification_semisimple
+#check PivotalStructure.semisimplification_fusion_iff
 
 -- Remark 8.18.10 · p. 237. The section gives references for the related positive-characteristic
 -- Verlinde construction.
@@ -872,7 +1140,10 @@ open CategoryTheory MonoidalCategory
 #check BraidedFusionTrace.normalizedS_congr
 
 -- Definition 8.19.2 · p. 237. Nondegeneracy means that the normalized matrix
--- of mixed traces on simple classes is invertible.
+-- of mixed traces on simple classes is invertible. In characteristic zero this agrees with
+-- triviality of the Müger center, as proved in 8.20.7.
+#check IsMugerNondegenerate
+#check normalizedSMatrix_isUnit_iff_muger
 #check BraidedFusionTrace.normalizedSMatrix
 
 -- Remark 8.19.3 · p. 238. In a ribbon fusion category the mixed-trace matrix agrees
@@ -904,6 +1175,9 @@ open CategoryTheory MonoidalCategory
 #check le_braidedCentralizer_iff
 #check Centralizes.of_mono_right
 #check Centralizes.of_epi_right
+
+-- Exercise 8.20.2 · p. 239. Prove that the tensor product of two commutative algebras centralizing
+-- each other remains commutative.
 
 -- Lemma 8.20.3 · p. 239. The average of the negative partial traces satisfies
 -- H_U = id_U ⊗ H₁. Composing trace-dual inclusions and projections, then rotating them
@@ -939,13 +1213,14 @@ open CategoryTheory MonoidalCategory
 
 -- Lemma 8.20.8 · p. 242. Simple objects in the same centralizer-module component
 -- have the same normalized column on the subcategory. A centralizing tensor factor can
--- be removed from the monodromy, and the partial trace is natural on its simple quotients.
+-- be removed from the monodromy. The trace on the simple quotient uses 1/d⁺(Z).
 #check BraidedFusionTrace.normalizedS_eq_of_centralizing_quotient
 #check ClosedSimpleClasses.normalizedS_eq_on_component
 
 -- Lemma 8.20.9 · p. 242. Two restricted columns pair to zero under (8.79) exactly
 -- when their simples lie in distinct centralizer-module components. The converse uses
--- the nonzero categorical dimensions in the sum over all second labels.
+-- the nonzero categorical dimensions in the sum over all second labels. The dimension in
+-- the final calculation on p. 242 is dim(D).
 #check ClosedSimpleClasses.columnForm_apply
 #check ClosedSimpleClasses.sum_columnPair
 #check ClosedSimpleClasses.columnForm_eq_zero_iff
@@ -1116,17 +1391,25 @@ open CategoryTheory MonoidalCategory
 -- Theorem 8.23.3 · p. 250. A braided lift of Rep(G) to Z(D) whose underlying
 -- functor is fully faithful realizes D as the equivariantization of a fusion category.
 -- The constants in the regular function algebra split inside D, which forces
--- the group order to be invertible in k. Descent then applies to its category of modules.
+-- the group order to be invertible in k. Descent applies to its category of modules. With
+-- the book’s inward half-braiding, the left action uses γ_N⁻¹ to move A past N.
 #check Deequivariantization.card_ne_zero_of_fullyFaithful
 #check Deequivariantization.moduleFusion
 #check Deequivariantization.exists_monoidal_recovery
 #check Deequivariantization.centralRecoverySquare
 
--- Definition 8.23.4 · p. 250. Definition in prose. The recovered fusion category D_G is the
--- de-equivariantization.
+-- Definition 8.23.4 · p. 250. The de-equivariantization D_G is the category of right modules
+-- over the image of the function algebra kᴳ. Right translations give the action on modules.
+#check Deequivariantization.algebra
+#check Deequivariantization.Modules
+#check Deequivariantization.action
+#check Deequivariantization.moduleTensor
 
 -- Remark 8.23.5 · p. 250. With their action and central embedding data included, equivariantization
 -- and de-equivariantization are mutually inverse up to equivalence.
+#check Deequivariantization.recovery
+#check EquivariantObject.recovery
+#check EquivariantObject.recoveryActionIso_monoidal
 
 -- Definition 8.23.6 · p. 251. Under a braided action the equivariant category inherits
 -- the braiding, and the canonical copies of Rep(G) centralize every equivariant object.
@@ -1140,10 +1423,14 @@ open CategoryTheory MonoidalCategory
 
 -- Proposition 8.23.8 · p. 251. A braided fully faithful copy of Rep(G) in the
 -- Müger center makes the de-equivariantization braided fusion. Its crossing on the
--- relative tensor product satisfies (8.100), and the free-module functor is braided.
+-- relative tensor product satisfies (8.100), and the free-module functor is braided. In the
+-- descent diagrams cross M with N ⊗ A and use ρ_N ∘ c_{A,N} as the left action.
 #check Deequivariantization.braidedFusion
 #check RightModules.quotient_braiding_of_transparent
 #check RightModules.freeBraidedOfTransparent
+
+-- Exercise 8.23.9 · p. 252. Find a finite abelian cover of a pre-metric group on which the
+-- pulled-back quadratic form is the diagonal of a bicharacter.
 
 -- Example 8.23.10 · p. 252. For a pointed pre-metric group the quotient by an isotropic subgroup of
 -- the radical models this braided de-equivariantization.
@@ -1185,12 +1472,20 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §8.24. Braided G-crossed categories -/
 
--- Definition 8.24.1 · p. 253. Definition in prose. A G-crossed braiding uses a grading, a
+-- Definition 8.24.1 · p. 253. A G-crossed braiding uses a grading, a
 -- conjugation-compatible G-action and isomorphisms X ⊗ Y ≅ T_g(Y) ⊗ X for homogeneous X of degree
--- g, satisfying equivariance and both crossed hexagons.
+-- g, satisfying equivariance and both crossed hexagons. In (8.105) the inverse tensorator
+-- acts on T_h(Y) and X.
+#check CrossedBraiding
+#check CrossedBraiding.translate
+#check CrossedBraiding.cross
+#check CrossedBraiding.equivariance
+#check CrossedBraiding.hexagon_forward
+#check CrossedBraiding.hexagon_reverse
 
 -- Remark 8.24.2 · p. 254. The neutral component is braided and G acts there by braided
--- equivalences.
+-- equivalences. The check constructs the neutral braiding.
+#check CrossedBraiding.neutralBraided
 
 -- Theorem 8.24.3 · p. 255. Equivariantization of a braided G-crossed
 -- fusion category gives a braided category with a marked copy of Rep(G).
@@ -1226,8 +1521,19 @@ open CategoryTheory MonoidalCategory
 
 -- Remark 8.24.4 · p. 256. The equivariantization is nondegenerate exactly when the neutral
 -- component is nondegenerate and the grading faithful.
+#check CrossedBraiding.gauging_nondegenerate_iff
 
 /-! ### §8.25. Braided Hopf algebras, Nichols algebras, pointed Hopf algebras -/
+
+-- §8.25.1 (p. 256). For an internal bialgebra the coproduct is multiplicative into the tensor
+-- product algebra with the crossing between the middle factors. A Hopf algebra also has a
+-- convolution antipode. The checks specialize these laws to left-left Yetter–Drinfeld modules.
+#check YetterDrinfeld.BraidedHopfAlgebra
+#check YetterDrinfeld.BraidedHopfAlgebra.comul_mul
+#check YetterDrinfeld.BraidedHopfAlgebra.antipode_mul_id
+
+-- Exercise 8.25.1 · p. 256. Use R⁻¹ to define the coproduct on B # H and prove the ordinary
+-- bialgebra or Hopf algebra axioms for this smash product.
 
 -- Example 8.25.2 · p. 257. Over kG, Yetter–Drinfeld modules are G-graded G-modules with
 -- conjugation-equivariant grading, giving the explicit coproduct of the bosonization on p. 257.
@@ -1235,13 +1541,24 @@ open CategoryTheory MonoidalCategory
 -- Theorem 8.25.3 · p. 257. For a split Hopf projection A → K, its coinvariants
 -- B form a braided Hopf algebra in left-left Yetter–Drinfeld modules. Multiplication
 -- gives a Hopf isomorphism B # K ≅ A. The action, coaction, braided multiplication
--- law, two antipode identities and the smash coproduct use no dimension bound.
+-- law, two antipode identities and the smash coproduct use no dimension bound. The projection
+-- onto B is p(a) = ∑ a₁ i(S(π(a₂))) for the inclusion i.
+#check RadfordBiproduct.projection_apply
 #check RadfordBiproduct.braidedHopfAlgebra
 #check RadfordBiproduct.normalForm_mul
 #check RadfordBiproduct.normalForm_comul
 #check RadfordBiproduct.bosonizationEquiv
 #check RadfordBiproduct.bosonizationEquiv_pure
 #check RadfordBiproduct.bosonization_antipode
+
+-- On T(V) take the generators to be primitive. For G-graded V the bosonization has Δ(v) = v ⊗ 1 +
+-- g⁻¹ ⊗ v for v of degree g in the book’s convention. It is pointed, but its tensor grading need
+-- not be coradical. For the trivial group a nonzero commutator xy − yx of generators is primitive
+-- in degree two.
+
+-- Exercise 8.25.4 · p. 257. Take V = ⨁ₕ Prim_{1,h}(H), with Δx = 1 ⊗ x + x ⊗ h in degree h and
+-- conjugation action. Show that for H generated by grouplikes and skew primitives the map T(V) # kG
+-- → H fixing G and sending the copy of x to xh⁻¹ is a surjective Hopf map.
 
 -- Proposition 8.25.5 · p. 258. For a pointed Hopf algebra A, the coradical
 -- filtration gives a graded Hopf algebra with the same group of grouplikes.
@@ -1259,8 +1576,21 @@ open CategoryTheory MonoidalCategory
 #check RadfordBiproduct.pointedBraidedHopfAlgebra
 #check RadfordBiproduct.pointedBosonizationEquiv
 
+-- Exercise 8.25.6 · p. 258. Check the split projection and Radford decomposition of the associated
+-- graded pointed Hopf algebra in 8.25.5.
+#check IsPointedCoalgebra.associatedGradedProjection_split
+#check IsPointedCoalgebra.associatedGradedBosonization
+
+-- Exercise 8.25.7 · p. 258. Tensor the factors of the canonical algebra to obtain an internal Hopf
+-- algebra. Identify the braided dual H* for Rep(H) and the modified quantum function algebra in the
+-- type I example.
+
 -- Remark 8.25.8 · p. 258. Tensoring the factors of the canonical algebra may fail to preserve its
 -- internal commutativity because the tensor functor need not be braided.
+
+-- §8.25.2 (pp. 258–259). Classifying pointed Hopf algebras first requires finding the coradically
+-- graded biproducts B # kG, then classifying liftings with that associated graded algebra.
+-- Generation by grouplikes and skew primitives makes B a quotient of T(B[1]).
 
 -- Proposition 8.25.9 · p. 259. Summing all candidates gives the greatest
 -- homogeneous two-sided ideal in tensor degrees ≥ 2 satisfying the coproduct
@@ -1272,13 +1602,37 @@ open CategoryTheory MonoidalCategory
 
 -- Remark 8.25.10 · p. 259. This largest ideal can be zero.
 
--- Definition 8.25.11 · p. 259. Definition in prose. The Nichols algebra B(V) is the quotient by
--- that largest ideal; equivalently it is the smallest such graded braided Hopf algebra generated by
--- V in degree one.
+-- Definition 8.25.11 · p. 259. The Nichols algebra B(V) is the quotient by that largest ideal.
+-- Given the braided Hopf structure on T(V), the checks build the underlying quotient algebra,
+-- prove injectivity on V, and obtain a surjection from every eligible quotient. In particular a
+-- finite-dimensional candidate suffices. Transport of the braided Hopf structure to the quotient
+-- and the assertion of equality for finite-dimensional quotients in the abelian case are separate.
+#check YetterDrinfeld.BraidedHopfAlgebra.nicholsIdeal_isGreatest
+#check YetterDrinfeld.BraidedHopfAlgebra.NicholsAlgebra
+#check YetterDrinfeld.BraidedHopfAlgebra.nicholsProjection
+#check YetterDrinfeld.BraidedHopfAlgebra.nicholsProjection_eq_iff
+#check YetterDrinfeld.BraidedHopfAlgebra.nicholsProjection_ι_injective
+#check YetterDrinfeld.BraidedHopfAlgebra.toNichols_surjective
+#check YetterDrinfeld.BraidedHopfAlgebra.finiteDimensional_nicholsAlgebra
+
+-- Exercise 8.25.12 · p. 259. For a cyclic group and a homogeneous line, determine the Nichols
+-- algebra and identify the Taft bosonization at primitive order. Study rigidity and generalized
+-- Taft liftings. In (v) classify simple H(q,n)-modules and show that H(q,n)* is not pointed.
+
+-- Exercise 8.25.13 · p. 260. For odd n > 1 and weights q² and q⁻² in degree K, compute the
+-- n²-dimensional Nichols algebra with eⁿ = fⁿ = 0 and ef = q²fe. Identify its bosonization with
+-- gr(u_q(sl₂)) and classify its nontrivial lifting.
+
+-- Exercise 8.25.14 · p. 260. Extend the preceding cyclic examples to the infinite cyclic group and
+-- arbitrary nonzero q.
+
+-- Exercise 8.25.15 · p. 260. For the sign action in odd degree show that the Nichols algebra is
+-- exterior and that the bosonization has dimension 2^(dim V + 1).
 
 -- Example 8.25.16 · p. 260. For diagonal Cartan data the finite-type criterion uses the
 -- root-of-unity hypotheses and −n < aᵢⱼ for i ≠ j, so the braiding determines the off-diagonal
--- entries.
+-- entries. For symmetric Cartan data B(V) is finite dimensional exactly when A is positive
+-- definite. Its bosonization gives the positive quantum Borel with Eᵢ = Kᵢeᵢ.
 
 /-! ### §8.26. Bibliographical notes -/
 
@@ -1287,7 +1641,11 @@ open CategoryTheory MonoidalCategory
 /-! ### §8.27. Other results -/
 
 -- §8.27.1 (pp. 262–263) gives the Witt relation by requiring one category times the reverse
--- of the other to be a Drinfeld center. Completely anisotropic categories represent Witt classes.
+-- of the other to be a Drinfeld center. Each class has a unique completely anisotropic
+-- representative. This excludes nontrivial connected étale algebras, with Hom(1,A) = k.
+-- The maximal étale algebra in the construction must also be connected.
+#check IsCompletelyAnisotropic
+#check Witt.exists_anisotropic_reduction
 #check Witt.class_eq_iff_isCenter
 #check Witt.class_eq_iff_stablyEquivalent
 #check Witt.exists_unique_anisotropic
@@ -1298,8 +1656,11 @@ open CategoryTheory MonoidalCategory
 #check InvertibleBimoduleClass.centerTransport
 #check InvertibleBimoduleClass.IsProduct.centerAction_eq
 
--- §8.27.3 (pp. 264–265) obtains the core
--- by de-equivariantizing a maximal Tannakian subcategory's centralizer.
+-- §8.27.3 (pp. 264–265). For E maximal Tannakian in C, de-equivariantize E′ by E.
+-- The core is independent of E and weakly anisotropic. The ordinary, super and Ising types
+-- are distinguished by C′ and the symmetric center of C_pt. For ordinary and super types
+-- the pointed and simple factors are unique, using products over Vec or sVec respectively.
+
 -- §8.27.4 (pp. 265–266) describes group extensions by homotopy classes of maps into the
 -- Brauer–Picard classifying space, with obstruction and torsor descriptions of the data.
 -- An existing faithful grading supplies the lift and vanishing of both obstructions.
@@ -1310,23 +1671,45 @@ open CategoryTheory MonoidalCategory
 #check FusionGrading.component_obstruction₄_eq_zero
 #check PicardMultiplication.exists_realization_of_obstruction₃_eq_zero
 
--- §8.27.5 (p. 266) discusses categorification of representation rings and Verlinde algebras.
+-- §8.27.5 (p. 266). For SLₙ the representation and Verlinde rings are categorified by
+-- quantum groups up to cocycle twisting of the associator. The check gives the sl₂
+-- Verlinde realization at all levels.
+#check SlTwo.SU2.realization
+
 -- §8.27.6 (pp. 266–268) describes the modular representation categories of suitable vertex
--- operator algebras. §8.27.7 (pp. 268–270) identifies the monodromy of the
--- Knizhnik–Zamolodchikov equations with the braid action from quantum groups.
--- §8.27.8 (p. 270) records the property F conjecture: braid group images on every tensor
+-- operator algebras.
+
+-- §8.27.7 (pp. 268–270) identifies the monodromy of the
+-- Knizhnik–Zamolodchikov equations with the braid action from quantum groups. The associator
+-- lies in the diagonal invariants of U(𝔤)^{⊗3}[[ℏ]]. The braiding is σ ∘ exp(ℏt/2), and tᵢⱼ acts
+-- in factors i and j of the tensor power of V.
+
+-- §8.27.8 (p. 270). The property F conjecture says braid group images on every tensor
 -- power of every object are finite exactly when the category is weakly integral.
+
 -- §8.27.9 (pp. 270–272) extends ribbon link invariants to modular functors and 3-manifold
--- invariants. §8.27.10 (p. 272) gives the congruence subgroup theorem for the modular
+-- invariants. Color each link component independently and weight each tuple by the product of
+-- the simple dimensions. A cobordism S₁ → S₂ has oriented boundary S₂ − S₁. The checks give
+-- the state-space dimension and the normalization under a surgery blow-up.
+#check ModularFunctor.surfaceBlock_verlinde
+#check FusionCenter.surgeryScalar_blowup
+
+-- §8.27.10 (p. 272) gives the congruence subgroup theorem for the modular
 -- representation and the finiteness of modular categories of fixed rank.
--- CatLib proves both statements for complex modular categories.
+-- Higher Frobenius–Schur indicators record the cyclic action on Hom(1, X^{⊗n}).
+-- CatLib proves the congruence and finiteness statements for complex modular categories.
 #check FusionCenter.ribbon_projective_gamma_le_ker_iff
 #check finite_modular_family_of_rank_le
 
 -- §8.27.11 (pp. 272–273) describes modular invariants via matrices commuting with the modular
--- representation. §8.27.12 (pp. 273–274) relates modular categories to character sheaves.
--- §8.27.13 (p. 274) discusses braid statistics of anyons. §8.27.14 (p. 274) relates
--- classification of pointed finite tensor categories to basic quasi-Hopf algebras up to twist.
+-- representation. The entries are nonnegative integers, with vacuum multiplicity one.
+
+-- §8.27.12 (pp. 273–274) relates modular categories to character sheaves.
+
+-- §8.27.13 (p. 274) discusses braid statistics of anyons.
+
+-- §8.27.14 (p. 274) relates classification of pointed finite tensor categories to basic
+-- quasi-Hopf algebras up to twist. Here basic means that every simple module has dimension one.
 
 end Chapter08
 
