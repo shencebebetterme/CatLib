@@ -56,6 +56,9 @@ public import CatLib.RepresentationTheory.OrientedBrauer.Integral
 public import CatLib.FusionCategory.Symmetric.GlobalSplitting
 public import CatLib.RepresentationTheory.PartitionDiagram.PaddedImage
 public import CatLib.RepresentationTheory.OrientedBrauer.MatchingBasis
+public import CatLib.RepresentationTheory.PartitionDiagram.SpechtInterpolation
+public import CatLib.RepresentationTheory.SpechtMultiplicity
+public import CatLib.TensorCategory.Tannaka.MixedGeneric
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -846,7 +849,9 @@ open CategoryTheory MonoidalCategory
 -- of lines for each object, so one parity profile occurs on a large
 -- set. A residue character of the unit endomorphisms then evaluates
 -- the even and odd matrix entries simultaneously. The resulting functor
--- is faithful and exact, over an extension field. Descent to k remains.
+-- is faithful and exact, over an extension field. The mixed coefficient
+-- algebra also admits a character retaining two independent scalar
+-- embeddings. Descent to k remains.
 #check isSuperTannakian_of_symmetric_over
 #check Tannaka.SignedCoefficients.commutative_reduction
 #check MatrixCoefficient.Mixed.nontrivial
@@ -893,6 +898,9 @@ open CategoryTheory MonoidalCategory
 #check Tannaka.isSuperFiberFunctorOver_self_iff
 #check exists_superFiberFunctorOver_of_relations
 #check exists_superFiberFunctorOver_of_zero_schurPoints
+#check MatrixCoefficient.Mixed.source_independent
+#check MatrixCoefficient.Mixed.scalarPair_injective
+#check MatrixCoefficient.Mixed.generic_character
 
 -- Proposition 9.11.6 · p. 303. In characteristic zero a symmetric tensor category
 -- of subexponential growth is Schur-finite. For every X, all sufficiently large
@@ -960,10 +968,11 @@ open CategoryTheory MonoidalCategory
 #check KaroubiTensor.restrictIso
 #check KaroubiTensor.crossing
 
--- Theorem 9.12.5 · p. 307. Partial proof. For (i), the group algebra
+-- Theorem 9.12.5 · p. 307. For (i), the group algebra
 -- quotient on a minimal row detects the Young projector of a unique
 -- partition. This labels the indecomposables for all parameters.
--- At n, specialize rows to finite-dimensional permutation representations on colorings.
+-- At n, specialize rows to finite-dimensional permutation
+-- representations on colorings.
 -- Matrices constant on simultaneous color orbits lift to diagrams.
 -- Multiplication of functions on disjoint sets of positions gives
 -- the tensor comparison. The full additive symmetric monoidal functor
@@ -982,7 +991,13 @@ open CategoryTheory MonoidalCategory
 -- below its first row. At that degree the place projector for the
 -- remaining partition has rank one on the color projector's image.
 -- Thus specialization pads the label by a first row, or gives zero
--- if the row would be too short. The dimension polynomials remain.
+-- if the row would be too short.
+-- For the dimension formula in (i), a constant Young projector cuts
+-- out the labeled object once, together with summands of smaller size.
+-- Permutation diagrams introduce no closed blocks. Thus Hom dimensions
+-- between these cuts are independent of t. Triangular subtraction
+-- determines the multiplicities and hence the dimension polynomial.
+-- For a label of size r only 0, ..., 2r−1 can be exceptional.
 #check PartitionDiagram.orbitEquiv
 #check PartitionDiagram.evaluate_injective
 #check PartitionDiagram.exists_evaluate
@@ -1043,6 +1058,21 @@ open CategoryTheory MonoidalCategory
 #check PartitionDiagram.interpolate_tail
 #check PartitionDiagram.interpolate_pad
 #check PartitionDiagram.interpolate_zero_iff
+#check Specht.firstOccurrenceEquiv
+#check PartitionDiagram.interpolate_injective_on
+#check PartitionDiagram.Stable.iso
+#check PartitionDiagram.dimension_eq_trace
+#check PartitionDiagram.dimension_specialize
+#check PartitionDiagram.rowTrace_projector
+#check PartitionDiagram.pairing_piece
+#check PartitionDiagram.pairing_leading
+#check PartitionDiagram.AdditiveValue.triangular
+#check PartitionDiagram.stable_multiplicity
+#check PartitionDiagram.dimensionPolynomial
+#check PartitionDiagram.dimension_labeled
+#check PartitionDiagram.dimensionPolynomial_nat
+#check PartitionDiagram.interpolatesSpecht_iff
+#check PartitionDiagram.trace_labeled
 
 -- Remark 9.12.6 · p. 307. A nonzero orbit diagram maps to zero
 -- exactly when it prescribes more distinct blocks than available
