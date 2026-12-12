@@ -23,7 +23,7 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 /-- The block of a genus-`g` surface with ordered boundary labels `labels`, for a chosen
 handle object `H`. Each handle contributes a copy of `H` before the boundary labels.
 The right-associated tensor product ends in the tensor unit (Corollary 5.5.4). -/
-def surfaceBlock (H : C) (g : ℕ) (labels : List C) : Type v :=
+abbrev surfaceBlock (H : C) (g : ℕ) (labels : List C) : Type v :=
   𝟙_ C ⟶ (List.replicate g H ++ labels).foldr (· ⊗ ·) (𝟙_ C)
 
 /-- In the separating sewing of Example 5.4.2, `A i` and `B i` are the two component
