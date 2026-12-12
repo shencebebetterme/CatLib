@@ -1,5 +1,9 @@
 module
 
+public import CatLib.TensorCategory.DeligneFusion
+public import CatLib.RepresentationTheory.Reductive
+public import CatLib.RepresentationTheory.ChevalleyLie
+
 public import CatLib.TensorCategory.OneSidedRigidity
 public import CatLib.TensorCategory.UnitExtensionVec
 public import CatLib.TensorCategory.DeligneTensorLift
@@ -307,10 +311,24 @@ section Chapter04
 /-! ### §4.6. Deligne’s tensor product of tensor categories -/
 
 -- Proposition 4.6.1 · p. 73. The Deligne product of multiring categories is multiring.
--- Ring, multitensor and tensor structures pass to the product. Partial proof. The chosen
--- Deligne products give right exact linear lifts T_C and T_D. Their exterior product, after
--- the middle swap on pure inputs, has the required factorwise formula. Exactness as in
--- 1.11.2, coherent regrouping on all objects, the unit and duality remain in general.
+-- Ring, multitensor and tensor structures pass to the product. Extend multiplication on
+-- exterior pairs in both variables. Uniqueness transports the pentagon and triangle, and
+-- 1.11.2 gives exactness. Dualize an exterior presentation to obtain duals by kernels.
+#check DeligneTensorProduct.liftPair
+#check DeligneTensorProduct.multiplicationIso
+#check DeligneTensorProduct.productAssociator
+#check DeligneTensorProduct.productPentagon
+#check DeligneTensorProduct.productTriangle
+#check DeligneTensorProduct.productMonoidal
+#check DeligneTensorProduct.productExteriorMonoidal
+#check DeligneTensorProduct.productMultiring
+#check DeligneTensorProduct.productRing
+#check DeligneTensorProduct.exists_exterior_presentation
+#check MultiringCategory.leftDual_of_presentation
+#check MultiringCategory.rightDual_of_presentation
+#check DeligneTensorProduct.productRigid
+#check DeligneTensorProduct.productMultitensor
+#check DeligneTensorProduct.productTensor
 #check MultiringCategory.tensorBilinear
 #check DeligneTensorProduct.tensorLift
 #check DeligneTensorProduct.tensorLiftIso
@@ -323,9 +341,12 @@ section Chapter04
 #check DeligneTensorProduct.ofMultifusionExteriorIso_isMonoidal
 
 -- Corollary 4.6.2 · p. 73. Deligne products preserve the respective tensor, multitensor,
--- fusion and multifusion conditions. Partial proof. Over an algebraically closed field the
--- matrix model gives both semisimple clauses, with no simplicity hypothesis on the units
--- for multifusion. The nonsemisimple tensor and multitensor cases still need 4.6.1.
+-- fusion and multifusion conditions. In the semisimple cases, exterior pairs of simples
+-- exhaust the simple classes of the product.
+#check DeligneTensorProduct.productMultitensor
+#check DeligneTensorProduct.productTensor
+#check DeligneTensorProduct.productMultifusion
+#check DeligneTensorProduct.productFusion
 #check DeligneTensorProduct.multifusionProductCategory
 #check DeligneTensorProduct.ofMultifusionMatrix
 #check DeligneTensorProduct.ofMultifusionExteriorMonoidal
@@ -535,10 +556,14 @@ section Chapter04
 
 -- Theorem 4.12.1 · p. 81. In characteristic zero, the tensor product of two simple
 -- finite-dimensional representations of a group or Lie algebra is semisimple. Partial proof.
--- The group cases below cover finite images, commuting images over an algebraically closed
--- field, and complex unitary representations. For Lie algebras, solvable ideals act by
--- scalars under the indicated splitting hypotheses. The general algebraic envelope,
--- complete reducibility for reductive groups and the unrestricted Lie case remain open.
+-- Passing to the algebraic envelope preserves complete reducibility. The group case is
+-- known for finite images, commuting split images and complex unitary representations.
+-- The Lie proof uses Weyl's theorem for the joint traceless image when the actions split.
+-- The unrestricted group case and descent for nonsplit Lie representations remain.
+#check RepresentationTheory.semisimple_envelope_iff
+#check RepresentationTheory.reductive_envelope
+#check LieTheory.weyl_complete_reducibility
+#check RepresentationTheory.chevalley_lie_of_triangularizable
 #check RepresentationTheory.semisimple_iff_of_span_eq
 #check RepresentationTheory.chevalley_group_of_finite_image
 #check RepresentationTheory.chevalley_group_of_commute
@@ -549,9 +574,14 @@ section Chapter04
 #check RepresentationTheory.chevalley_lie_of_solvable
 
 -- Lemma 4.12.2 · p. 81. A Zariski-closed subgroup of GL(V) acting completely reducibly
--- on V is reductive. Partial proof. Over any field a normal subgroup of unipotent operators
--- acts trivially, and is trivial for a faithful representation. The bridge to the geometric
--- unipotent radical and the algebraic-group definition of reductivity is still missing.
+-- on V is reductive. Use the book's algebraically closed field in any characteristic.
+-- The connected unipotent radical is the greatest connected closed normal unipotent
+-- subgroup. The fixed-vector argument rules out even abstract normal unipotent subgroups.
+#check UnitGroup.zariski
+#check UnitGroup.IsZariskiClosed
+#check UnitGroup.IsUnipotentRadical
+#check UnitGroup.IsReductive
+#check RepresentationTheory.reductive_of_semisimple
 #check RepresentationTheory.normalInvariants
 #check RepresentationTheory.isTrivial_of_irreducible_of_normal_fixed
 #check RepresentationTheory.isTrivial_of_semisimple_of_normal_fixed
