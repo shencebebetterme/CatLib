@@ -6,6 +6,7 @@ public import CatLib.TensorCategory.CoendReconstruction.HopfClassification
 public import CatLib.HopfAlgebra.Primitive.Symmetric
 public import CatLib.HopfAlgebra.Primitive.Enveloping
 public import CatLib.HopfAlgebra.Quantum.SL2.Uniqueness
+public import CatLib.HopfAlgebra.Quantum.DrinfeldJimbo
 public import CatLib.HopfAlgebra.Functions.Classification
 public import CatLib.HopfAlgebra.EnvelopingInjection
 public import CatLib.HopfAlgebra.SymmetricCocycle
@@ -341,10 +342,36 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 -- Definition 5.7.1 · p. 103. For a symmetrizable Cartan matrix, Uq(g) has Chevalley generators Eᵢ,Fᵢ,Kᵢ±¹.
 -- The toral conjugation and commutator laws are supplemented by the positive and negative quantum Serre
--- relations (5.12–5.14).
+-- relations (5.12–5.15). Use the integral Serre polynomials at roots of unity.
+-- Whenever [1−aᵢⱼ]! is invertible they give precisely the printed divided-power relations.
+#check QuantumGroup.Datum
+#check QuantumGroup.Datum.ofFinite
+#check QuantumGroup.U
+#check QuantumGroup.relations
+#check QuantumGroup.lift
+#check QuantumGroup.nodeMap
+#check QuantumGroup.serre_expansion
+#check QuantumGroup.serre_eq_zero_iff_divided
+#check QuantumGroup.dividedSerre_E
+#check QuantumGroup.dividedSerre_F
 
--- Theorem 5.7.2 · p. 103. Statement only. The generator-wise formulas of 5.6.2, with Kᵢ, Eᵢ and Fᵢ in
--- place of K,E,F, extend uniquely to a Hopf structure on Uq(g).
+-- Theorem 5.7.2 · p. 103. The formulas of 5.6.2 at each node extend uniquely to a Hopf
+-- structure on Uq(g). The two Serre polynomials are skew primitive in the tensor
+-- calculation. Their antipode images vanish in the quotient. The Chevalley involution
+-- conjugates the antipode to its inverse. Uniqueness only needs the values on Eᵢ,Fᵢ,Kᵢ.
+#check QuantumGroup.serre_coproduct
+#check QuantumGroup.serre_coproduct_flip
+#check QuantumGroup.serre_antipode
+#check QuantumGroup.serre_antipode_left
+#check QuantumGroup.delta_relations
+#check QuantumGroup.epsilon_relations
+#check QuantumGroup.anti_relations
+#check QuantumGroup.hopfAlgebra
+#check QuantumGroup.comul_gen
+#check QuantumGroup.counit_gen
+#check QuantumGroup.antipode_gen
+#check QuantumGroup.hasBijectiveAntipode
+#check QuantumGroup.unique
 
 -- Remark 5.7.3 · p. 103. At q=1 the quantum Chevalley–Serre relations recover the classical
 -- enveloping-algebra relations in the indicated limit.
