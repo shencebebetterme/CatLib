@@ -38,6 +38,8 @@ public import CatLib.CategoryTheory.Monoidal.SchurTransport
 public import CatLib.CategoryTheory.Monoidal.OddLine
 public import CatLib.RepresentationTheory.PartitionDiagram.BraidedInterpolation
 public import CatLib.HopfAlgebra.Lifting.EtingofGelaki
+public import CatLib.FusionCategory.Symmetric.SimultaneousSplitting
+public import CatLib.RepresentationTheory.PartitionDiagram.SimpleImages
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent

@@ -28,18 +28,21 @@ private def balancingDiagram : D ⥤ WalkingParallelPair ⥤ C where
   map_id X := by ext j; cases j <;> simp; rfl
   map_comp f g := by ext j; cases j <;> simp
 
-/-- The balanced quotient of a right exact family is right exact in its first argument. -/
-theorem preservesCoequalizers_tensorRight
-    [PreservesColimitsOfShape WalkingParallelPair (F ⋙ (rightModuleMonad R).forget)] :
-    PreservesColimitsOfShape WalkingParallelPair ((F ⋙ tensorRight N) ⋙ (rightModuleMonad R).forget) := by
+/-- Balanced tensoring preserves colimits of a given shape whenever
+the underlying family and the ambient tensor products preserve them. -/
+theorem preservesColimitsOfShape_tensorRight (J : Type*) [Category* J]
+    [∀ X : C, PreservesColimitsOfShape J (tensorRight X)]
+    [HasColimitsOfShape J C]
+    [PreservesColimitsOfShape J (F ⋙ (rightModuleMonad R).forget)] :
+    PreservesColimitsOfShape J ((F ⋙ tensorRight N) ⋙ (rightModuleMonad R).forget) := by
   let U := (rightModuleMonad R).forget
   let d := balancingDiagram F N
-  let : PreservesColimitsOfShape WalkingParallelPair d :=
+  let : PreservesColimitsOfShape J d :=
     preservesColimitsOfShape_of_evaluation _ _ fun j => by
       cases j with
-      | zero => exact inferInstanceAs (PreservesColimitsOfShape WalkingParallelPair
+      | zero => exact inferInstanceAs (PreservesColimitsOfShape J
           ((F ⋙ U) ⋙ tensorRight R ⋙ tensorRight N.A))
-      | one => exact inferInstanceAs (PreservesColimitsOfShape WalkingParallelPair
+      | one => exact inferInstanceAs (PreservesColimitsOfShape J
           ((F ⋙ U) ⋙ tensorRight N.A))
   let e : d ⋙ colim ≅ (F ⋙ tensorRight N) ⋙ U := NatIso.ofComponents
     (fun _ => Iso.refl _) (fun f => by
@@ -54,5 +57,10 @@ theorem preservesCoequalizers_tensorRight
       rw [forget_tensorator, forget_tensorator] at h
       exact h)
   exact preservesColimitsOfShape_of_natIso e
+/-- The balanced quotient of a right exact family is right exact in its first argument. -/
+theorem preservesCoequalizers_tensorRight
+    [PreservesColimitsOfShape WalkingParallelPair (F ⋙ (rightModuleMonad R).forget)] :
+    PreservesColimitsOfShape WalkingParallelPair ((F ⋙ tensorRight N) ⋙ (rightModuleMonad R).forget) := by
+  exact preservesColimitsOfShape_tensorRight F N WalkingParallelPair
 
 end CatLib.RightModules
