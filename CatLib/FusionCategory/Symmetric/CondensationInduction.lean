@@ -104,38 +104,46 @@ end Fiber
 /-- Symmetric condensation induction. A single proper connected étale algebra
 in every positive category of rank greater than one suffices for reconstruction.
 Each step strictly decreases `⌊FPdim(C)⌋₊`. -/
-theorem isTannakian_of_proper_condensation
-    (step : ∀ (D : Type (max u v)) [Category.{v} D] [FusionCategory ℂ D] [SymmetricCategory D],
-      IsPositiveSymmetric D → (∃ i : SimpleClass D, i ≠ fusionUnitClass ℂ) →
-      ¬ IsCompletelyAnisotropic ℂ D)
-    (C : Type u) [Category.{v} C] [FusionCategory ℂ C] [SymmetricCategory C]
-    (pos : IsPositiveSymmetric C) : IsTannakian ℂ C := by
+theorem isTannakian_of_proper_condensation_over (k : Type w) [Field k] [IsAlgClosed k] [CharZero k]
+    (step : ∀ (D : Type (max u v)) [Category.{v} D] [FusionCategory k D] [SymmetricCategory D],
+      IsPositiveSymmetricOver k D → (∃ i : SimpleClass D, i ≠ fusionUnitClass k) →
+      ¬ IsCompletelyAnisotropic k D)
+    (C : Type u) [Category.{v} C] [FusionCategory k C] [SymmetricCategory C]
+    (pos : IsPositiveSymmetricOver k C) : IsTannakian k C := by
   classical
   -- Passing once to modules over the tensor unit puts objects and all
   -- subsequent module categories in the same universe.
-  suffices claim : ∀ (D : Type (max u v)) [Category.{v} D] [FusionCategory ℂ D]
-      [SymmetricCategory D], IsPositiveSymmetric D → IsTannakian ℂ D by
-    let h := isConnectedEtale_tensorUnit ℂ (IsTensorCategory.unit_scalars (C := C) (k := ℂ))
-    let := LocalModules.braidedFusion ℂ (𝟙_ C) h
-    let := (LocalModules.braidedFusion ℂ (𝟙_ C) h).rigid
-    exact IsTannakian.of_localModules ℂ (𝟙_ C) h (claim _ (pos.localModules _ h))
+  suffices claim : ∀ (D : Type (max u v)) [Category.{v} D] [FusionCategory k D]
+      [SymmetricCategory D], IsPositiveSymmetricOver k D → IsTannakian k D by
+    let h := isConnectedEtale_tensorUnit k (IsTensorCategory.unit_scalars (C := C) (k := k))
+    let := LocalModules.braidedFusion k (𝟙_ C) h
+    let := (LocalModules.braidedFusion k (𝟙_ C) h).rigid
+    exact IsTannakian.of_localModules k (𝟙_ C) h (claim _ (pos.localModules _ h))
   clear pos
   intro C _ _ _ pos
-  generalize hn : ⌊fusionGlobalFPDim (C := C) ℂ⌋₊ = n
+  generalize hn : ⌊fusionGlobalFPDim (C := C) k⌋₊ = n
   induction n using Nat.strong_induction_on generalizing C with
   | h n ih =>
-    by_cases h : ∃ i : SimpleClass C, i ≠ fusionUnitClass ℂ
+    by_cases h : ∃ i : SimpleClass C, i ≠ fusionUnitClass k
     · have witness := step C pos h
       unfold IsCompletelyAnisotropic at witness
       push Not at witness
       obtain ⟨A,m,hA,proper⟩ := witness
       let := hA.1.1
-      let := LocalModules.braidedFusion ℂ A hA
-      let := (LocalModules.braidedFusion ℂ A hA).rigid
-      have drop := LocalModules.height_lt_of_symmetric ℂ A hA (fun e => proper.false e.some)
+      let := LocalModules.braidedFusion k A hA
+      let := (LocalModules.braidedFusion k A hA).rigid
+      have drop := LocalModules.height_lt_of_symmetric k A hA (fun e => proper.false e.some)
       rw [hn] at drop
-      exact IsTannakian.of_localModules ℂ A hA (ih _ drop _ (pos.localModules A hA) rfl)
+      exact IsTannakian.of_localModules k A hA (ih _ drop _ (pos.localModules A hA) rfl)
     · push Not at h
-      exact isTannakian_of_unitClass ℂ C h
+      exact isTannakian_of_unitClass k C h
+
+theorem isTannakian_of_proper_condensation
+    (step : ∀ (D : Type (max u v)) [Category.{v} D] [FusionCategory ℂ D] [SymmetricCategory D],
+      IsPositiveSymmetric D → (∃ i : SimpleClass D, i ≠ fusionUnitClass ℂ) →
+      ¬ IsCompletelyAnisotropic ℂ D)
+    (C : Type u) [Category.{v} C] [FusionCategory ℂ C] [SymmetricCategory C]
+    (pos : IsPositiveSymmetric C) : IsTannakian ℂ C :=
+  isTannakian_of_proper_condensation_over ℂ (fun D _ _ _ h => step D h.toComplex) C pos.toOver
 
 end CatLib

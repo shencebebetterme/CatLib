@@ -69,17 +69,19 @@ theorem Coordinates.component (p : χ.Coordinates X) (r : Fin p.size → k) (j :
 
 end Pair
 
-variable {C : Type*} [Category* C] [FusionCategory ℂ C] [SymmetricCategory C]
-    {W : ℕ → C} {S : OperatorSystem ℂ W} (χ : S.Character)
+section
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+    {C : Type*} [Category* C] [FusionCategory k C] [SymmetricCategory C]
+    {W : ℕ → C} {S : OperatorSystem k W} (χ : S.Character)
 
 /-- Positive symmetry bounds the number of required columns by `dim X`. -/
-theorem exists_coordinates (pos : IsPositiveSymmetric C) (X : C) (hx : ¬ Limits.IsZero X) :
-    ∃ p : χ.Coordinates X, (p.size : ℝ) ≤ fusionFPDim ℂ X := by
-  obtain ⟨d,_,hd⟩ := pos.exists_dim_pos X hx
+theorem exists_coordinates_over (pos : IsPositiveSymmetricOver k C) (X : C) (hx : ¬ Limits.IsZero X) :
+    ∃ p : χ.Coordinates X, (p.size : ℝ) ≤ fusionFPDim k X := by
+  obtain ⟨d,_,hd,e⟩ := pos.exists_dim_pos X hx
   let B := (χ.cupForm X).compl₁₂ (S.space X).subtype (S.space (Xᘁ : C)).subtype
   have bound (n : ℕ) (x : Fin n → S.space X) (y : Fin n → S.space (Xᘁ : C))
       (h : ∀ i j, B (x i) (y j) = if i = j then 1 else 0) : n ≤ d :=
-    χ.paired_bound pos X d hd n (fun i => x i) (fun j => y j)
+    χ.paired_bound_over pos X d hd n (fun i => x i) (fun j => y j)
       (fun i => (x i).property) (fun i => (y i).property) h
   obtain ⟨n,x,y,le,dual,span⟩ := exists_finite_pairing B d bound
   refine ⟨⟨n, fun i => x i, fun i => y i, fun i => (x i).property,
@@ -90,10 +92,16 @@ theorem exists_coordinates (pos : IsPositiveSymmetric C) (X : C) (hx : ¬ Limits
     rw [map_sum, LinearMap.sum_apply]
     simp only [map_smul, LinearMap.smul_apply, smul_eq_mul]
     exact span ⟨a,ha⟩ ⟨b,hb⟩
-  · have e : fusionFPDim ℂ X = d := by
-      rw [pos.dim_eq] at hd
-      exact_mod_cast hd
-    rw [e]
+  · rw [e]
     exact_mod_cast le
+
+end
+
+variable {C : Type*} [Category* C] [FusionCategory ℂ C] [SymmetricCategory C]
+    {W : ℕ → C} {S : OperatorSystem ℂ W} (χ : S.Character)
+
+theorem exists_coordinates (pos : IsPositiveSymmetric C) (X : C) (hx : ¬ Limits.IsZero X) :
+    ∃ p : χ.Coordinates X, (p.size : ℝ) ≤ fusionFPDim ℂ X :=
+  χ.exists_coordinates_over pos.toOver X hx
 
 end CatLib.OperatorSystem.Character

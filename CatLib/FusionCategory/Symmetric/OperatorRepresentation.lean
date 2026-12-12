@@ -43,8 +43,10 @@ theorem OperatorSystem.exists_family_on_biproduct {I : Type*} [Fintype I] (V : I
 end Assembly
 
 namespace OperatorSystem.Character
-variable {C : Type*} [Category* C] [FusionCategory ℂ C] [SymmetricCategory C]
-  {W : ℕ → C} {S : OperatorSystem ℂ W} (χ : S.Character)
+section
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+    {C : Type*} [Category* C] [FusionCategory k C] [SymmetricCategory C]
+  {W : ℕ → C} {S : OperatorSystem k W} (χ : S.Character)
 attribute [local instance] Abelian.hasFiniteBiproducts
 
 section Coordinates
@@ -60,9 +62,10 @@ abbrev representingObject : C := ⨁ χ.block p
 def column (i : SimpleClass C) (j : Fin (p i).size) : i.rep ⟶ χ.representingObject p :=
   biproduct.ι (fun _ : Fin (p i).size => i.rep) j ≫ biproduct.ι (χ.block p) i
 
+omit [CharZero k] in
 /-- Schur's lemma reduces every map out of a simple to its own block. -/
 theorem column_span (i : SimpleClass C) (f : i.rep ⟶ χ.representingObject p) :
-    ∃ r : Fin (p i).size → ℂ, f = ∑ j, r j • χ.column p i j := by
+    ∃ r : Fin (p i).size → k, f = ∑ j, r j • χ.column p i j := by
   classical
   let v (i : SimpleClass C) (_ : Fin (p i).size) := i.rep
   have decomp (a : SimpleClass C) :
@@ -77,7 +80,7 @@ theorem column_span (i : SimpleClass C) (f : i.rep ⟶ χ.representingObject p) 
       by_contra h
       exact ne (SimpleClass.eq_of_nonzero_to_iso_rep (Iso.refl a.rep) _ h).symm
     rw [z, zero_comp]
-  choose r hr using fun j => endomorphism_simple_eq_smul_id ℂ
+  choose r hr using fun j => endomorphism_simple_eq_smul_id k
     (f ≫ biproduct.π (χ.block p) i ≫ biproduct.π (v i) j)
   refine ⟨r, ?_⟩
   calc
@@ -95,19 +98,20 @@ theorem column_span (i : SimpleClass C) (f : i.rep ⟶ χ.representingObject p) 
       rw [← hr j, Linear.smul_comp, Category.id_comp, Linear.smul_comp]
       rfl
 
+omit [CharZero k] in
 /-- Realize all coordinate systems simultaneously on a single object of `C`. -/
 theorem universal_of_coordinates :
     ∃ u : OperatorFamily W (χ.representingObject p), χ.IsUniversal u := by
   choose v hv ev using fun i => S.exists_family_on_biproduct
     (fun _ : Fin (p i).size => i.rep) (p i).col (p i).col_mem
   obtain ⟨u,hu,eu⟩ := S.exists_family_on_biproduct (χ.block p) v hv
-  have eval (i : SimpleClass C) (r : Fin (p i).size → ℂ) :
+  have eval (i : SimpleClass C) (r : Fin (p i).size → k) :
       u.pre (∑ j, r j • χ.column p i j) = ∑ j, r j • (p i).col j := by
     rw [pre_sum]
     apply Finset.sum_congr rfl
     intro j _
     rw [pre_smul, column, ← pre_comp, eu, ev]
-  refine ⟨u, χ.isUniversal_of_simples (IsMultifusionCategory.semisimple (k := ℂ)) u hu ?_ ?_⟩
+  refine ⟨u, χ.isUniversal_of_simples (IsMultifusionCategory.semisimple (k := k)) u hu ?_ ?_⟩
   · intro i a ha
     obtain ⟨r,hr⟩ := (p i).expand a ha
     exact ⟨_, (eval i r).symm ▸ hr⟩
@@ -125,12 +129,20 @@ end Coordinates
 
 /-- Every character on a commuting system in a positive symmetric fusion
 category has a representing object for its radical quotient. -/
-theorem exists_universal (pos : IsPositiveSymmetric C) :
+theorem exists_universal_over (pos : IsPositiveSymmetricOver k C) :
     ∃ (A : C) (u : OperatorFamily W A), χ.IsUniversal u := by
-  let := FiniteAbelianCategory.finite_simples (k := ℂ) (C := C)
+  let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
   let := Fintype.ofFinite (SimpleClass C)
-  choose p _ using fun i : SimpleClass C => χ.exists_coordinates pos i.rep (Simple.not_isZero _)
+  choose p _ using fun i : SimpleClass C => χ.exists_coordinates_over pos i.rep (Simple.not_isZero _)
   exact ⟨_, χ.universal_of_coordinates p⟩
+
+end
+
+variable {C : Type*} [Category* C] [FusionCategory ℂ C] [SymmetricCategory C]
+  {W : ℕ → C} {S : OperatorSystem ℂ W} (χ : S.Character)
+theorem exists_universal (pos : IsPositiveSymmetric C) :
+    ∃ (A : C) (u : OperatorFamily W A), χ.IsUniversal u :=
+  χ.exists_universal_over pos.toOver
 
 end OperatorSystem.Character
 end CatLib

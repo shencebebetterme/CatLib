@@ -55,22 +55,37 @@ theorem IsTannakian.positive (h : IsTannakian ℂ C) : IsPositiveSymmetric C := 
   rw [hF.symmetricDimension_eq_finrank, fusionFPDim_eq_finrank_of_tensorFunctor F hF.finite,
     Complex.ofReal_natCast]
 
+section
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+    {C : Type*} [Category* C] [FusionCategory k C] [SymmetricCategory C]
+
 /-- Every nonzero object of a positive symmetric fusion category admits
 a nonzero map to a connected étale algebra. For `X` simple the map is monic. -/
-theorem IsPositiveSymmetric.exists_connected_etale (pos : IsPositiveSymmetric C)
+theorem IsPositiveSymmetricOver.exists_connected_etale (pos : IsPositiveSymmetricOver k C)
     (X : C) (hx : ¬ Limits.IsZero X) :
-    ∃ (A : C) (_ : MonObj A), IsConnectedEtaleAlgebraObject ℂ A ∧ ∃ f : X ⟶ A, f ≠ 0 := by
+    ∃ (A : C) (_ : MonObj A), IsConnectedEtaleAlgebraObject k A ∧ ∃ f : X ⟶ A, f ≠ 0 := by
   obtain ⟨W,S,χ,a,ha,ne⟩ := pos.exists_detecting_character X hx
-  obtain ⟨A,u,h⟩ := χ.exists_universal pos
-  refine ⟨A,h.algebra,h.connected_etale pos,h.classify a ha,fun z => ne ?_⟩
+  obtain ⟨A,u,h⟩ := χ.exists_universal_over pos
+  refine ⟨A,h.algebra,h.connected_etale_over pos,h.classify a ha,fun z => ne ?_⟩
   have e := h.classify_spec a ha
   rwa [z, OperatorFamily.pre_zero] at e
 
 /-- A positive symmetric category with a nonunit simple is not completely anisotropic. -/
-theorem IsPositiveSymmetric.not_anisotropic (pos : IsPositiveSymmetric C)
-    (h : ∃ i : SimpleClass C, i ≠ fusionUnitClass ℂ) : ¬ IsCompletelyAnisotropic ℂ C := by
+theorem IsPositiveSymmetricOver.not_anisotropic (pos : IsPositiveSymmetricOver k C)
+    (h : ∃ i : SimpleClass C, i ≠ fusionUnitClass k) : ¬ IsCompletelyAnisotropic k C := by
   obtain ⟨i,hi⟩ := h
   obtain ⟨A,_,et,f,hf⟩ := pos.exists_connected_etale i.rep (Simple.not_isZero _)
   exact et.not_anisotropic i hi f hf
+
+end
+
+theorem IsPositiveSymmetric.exists_connected_etale (pos : IsPositiveSymmetric C)
+    (X : C) (hx : ¬ Limits.IsZero X) :
+    ∃ (A : C) (_ : MonObj A), IsConnectedEtaleAlgebraObject ℂ A ∧ ∃ f : X ⟶ A, f ≠ 0 :=
+  pos.toOver.exists_connected_etale X hx
+
+theorem IsPositiveSymmetric.not_anisotropic (pos : IsPositiveSymmetric C)
+    (h : ∃ i : SimpleClass C, i ≠ fusionUnitClass ℂ) : ¬ IsCompletelyAnisotropic ℂ C :=
+  pos.toOver.not_anisotropic h
 
 end CatLib

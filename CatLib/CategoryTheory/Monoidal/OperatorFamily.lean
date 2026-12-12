@@ -156,11 +156,14 @@ variable {k} {W : ℕ → C} (S : OperatorSystem k W)
 
 /-- A linear functional multiplicative on the scalar part of the system.
 Values on the complementary subspace have no significance. -/
-structure Character where
-  eval : OperatorFamily W (𝟙_ C) →ₗ[k] k
+structure CharacterOver (K : Type*) [Field K] [Algebra k K] where
+  eval : OperatorFamily W (𝟙_ C) →ₗ[k] K
   one : eval (unit W) = 1
   mul {a b : OperatorFamily W (𝟙_ C)} : a ∈ S.space _ → b ∈ S.space _ →
     eval ((a.product b).pre (λ_ (𝟙_ C)).inv) = eval a * eval b
+
+/-- A character with values in the original ground field. -/
+abbrev Character := S.CharacterOver k
 
 end OperatorSystem
 end CatLib

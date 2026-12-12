@@ -1,5 +1,9 @@
 module
 
+public import CatLib.FusionCategory.Finiteness.NumberFieldTensorFunctor
+public import CatLib.FusionCategory.Grading.WeakSubquotients
+public import CatLib.FusionCategory.Symmetric.DimensionSignsOver
+public import CatLib.TensorCategory.Tannaka.DeligneClassification
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -183,19 +187,21 @@ open CategoryTheory MonoidalCategory
 #check FiniteHopfAlgebra.finite_semisimple_family
 #check FiniteHopfAlgebra.finite_semisimple_classes
 
--- Corollary 9.1.8 · p. 277. Partial proof. Fusion categories and semisimple
--- Hopf algebras descend to number fields. For fusion rules use an algebraic
--- point of the open gauge orbit. For Hopf algebras use a normalized integral,
--- 9.1.7 and a dense family of specializations. Tensorators descend when the
--- associativity equations have algebraic coefficients in the chosen coordinates.
--- General multifusion sources and the required functor coordinates remain.
+-- Corollary 9.1.8 · p. 277. In characteristic zero a multifusion category
+-- and a tensor functor between two such categories have structure matrices
+-- over a common number field. Choose simple frames and specialize the open
+-- gauge orbits for the associators and tensorator. Include both unitors,
+-- their inverses and the functor unit. For semisimple Hopf algebras use
+-- the normalized integral and the finite list in 9.1.7 to specialize a basis.
 #check PointedFusionCategory.exists_integral_form
 #check ScalarDescent.exists_field_of_definition
 #check Affine.exists_numberField_point
 #check FusionMultiplicity.Rules.Recoupling.exists_numberField_gauge
 #check Categorification.exists_numberField_form
 #check FusionCategory.exists_numberField_form
+#check MultifusionCategory.exists_numberField_coordinates
 #check DavydovYetter.exists_numberField_tensorator
+#check DavydovYetter.exists_numberField_tensorFunctor
 #check ScalarDescent.dense_specialization
 #check ScalarDescent.generic_equivalent_specialization
 #check ScalarDescent.exists_numberField_basis
@@ -462,17 +468,19 @@ open CategoryTheory MonoidalCategory
 -- target of a surjective tensor functor; its diagonal components are called components of a
 -- quotient.
 
--- Proposition 9.7.9 · p. 289. Fusion subcategories and diagonal components of
--- quotients of a group-theoretical category are group-theoretical. Partial proof.
--- For a pointed source its subcategories remain pointed. In a multifusion quotient,
--- a diagonal simple is a retract of the image of an invertible. Tensoring by it
--- preserves simples in its block, so its FP dimension is one. For a general source
--- one must still realize these blocks in the restriction of a pointed module dual.
+-- Proposition 9.7.9 · p. 289. Fusion subcategories and diagonal blocks of
+-- quotients of a group-theoretical category are group-theoretical. Use the
+-- pointed Morita partner, restrict its module action and identify the relevant
+-- block of the dual. In a multifusion quotient take any simple summand of the unit.
 #check ClosedSimpleClasses.pointed_of_pointed
 #check IsDominant.exists_simple_retract_of_semisimple
 #check BlockMorita.simple_tensor_of_ambient_retract
 #check BlockMorita.pointed_of_dominant_pointed
-#check groupTheoretical_of_pointed
+#check HaveEquivalentCenters.exists_restricted_diagonal
+#check IsGroupTheoreticalFusion.of_full
+#check IsGroupTheoreticalFusion.subcategory
+#check HaveEquivalentCenters.exists_quotient_diagonal
+#check IsGroupTheoreticalFusion.quotient_diagonal
 
 /-! ### §9.8. Weakly group-theoretical fusion categories -/
 
@@ -497,12 +505,18 @@ open CategoryTheory MonoidalCategory
 #check FusionGrading.exists_connected_bimodule_extension
 #check FusionGrading.exists_morita_extension
 
--- Proposition 9.8.4 · p. 290. Weakly group-theoretical categories are closed under graded
--- extensions, equivariantization, Morita equivalence, tensor products, centers, subcategories and
--- components of quotients. Partial proof. Morita closure follows by keeping the same nilpotent
--- witness. Prove the extension, equivariantization, product, center, inclusion and quotient
--- assertions.
+-- Proposition 9.8.4 · p. 290. Partial proof. Weakly group-theoretical
+-- categories are closed under extensions, Morita equivalence, fusion
+-- subcategories and diagonal components of quotients. Apply 9.8.3 to
+-- extend a nilpotent partner and 9.7.9's diagonal argument to subquotients.
+-- Equivariantizations, products and centers remain.
 #check AreCategoricallyMoritaEquivalent.weaklyGroupTheoretical
+#check HaveEquivalentCenters.weaklyGroupTheoretical
+#check FusionGrading.weaklyGroupTheoretical
+#check TensorConstituents.nilpotent_diagonal
+#check IsWeaklyGroupTheoreticalFusion.of_full
+#check IsWeaklyGroupTheoreticalFusion.subcategory
+#check IsWeaklyGroupTheoreticalFusion.quotient_diagonal
 
 -- Proposition 9.8.5 · p. 290. Solvability is closed under the listed group and
 -- category operations. Vec_G^ω and Rep(G) are solvable iff G is solvable, and
@@ -564,15 +578,18 @@ open CategoryTheory MonoidalCategory
 #check antisymmetrizer_eq_zero_of_positive
 #check isZero_exteriorPower_of_lt
 
--- Corollary 9.9.14 · p. 294. There is a unique parity grading of a complex symmetric fusion
--- category with positive even part and strictly negative dimensions for nonzero odd objects. The
--- two degrees are the integer units ±1. The sign conditions apply to every homogeneous object.
--- They determine each simple degree uniquely, including when the odd component is zero.
+-- Corollary 9.9.14 · p. 294. The signs of symmetric dimensions determine
+-- a unique parity grading. Nonzero even objects have positive dimension
+-- and nonzero odd objects have negative dimension. Equality in the triangle
+-- inequality for simple tensor products forces multiplicative signs.
+#check exists_parity_of_signs
+#check exists_positive_symmetry_over
 #check Parity.grading
 #check Parity.app_of_component
-#check Parity.signed_dimension
-#check FusionGrading.HasDimensionSigns
-#check existsUnique_signGrading
+#check Parity.dimension_neutral
+#check Parity.dimension_odd
+#check FusionGrading.HasDimensionSignsOver
+#check existsUnique_signGrading_over
 
 -- Definition 9.9.16 · p. 295. Tannakian means admitting a braided fiber functor to
 -- finite-dimensional ordinary vector spaces.
@@ -584,12 +601,14 @@ open CategoryTheory MonoidalCategory
 -- Definition 9.9.19 · p. 295. Definition in prose. The regular algebra A_F is the algebra
 -- associated to a symmetric fiber functor F by its adjoint-at-the-unit construction.
 
--- Theorem 9.9.22 · p. 295. A positive symmetric fusion category in characteristic zero admits a
--- symmetric fiber functor, unique up to isomorphism, and the functor to representations of its
--- tensor automorphism group is an equivalence. Partial proof. Over ℂ positivity gives existence,
--- and reconstruction applies to a given symmetric fiber functor. Prove uniqueness and extend the
--- field.
-#check IsPositiveSymmetric.isTannakian
+-- Theorem 9.9.22 · p. 295. Over an algebraically closed field of characteristic zero, positivity
+-- gives a symmetric fiber functor. Any two such functors are tensor-isomorphic. For the uniqueness
+-- proof, the dual of the mixed coalgebra is the commutative algebra of the two regular objects.
+-- Its character gives the tensor isomorphism. The comparison with representations of the tensor
+-- automorphism group is an equivalence for any such functor.
+#check IsPositiveSymmetricOver.isTannakian
+#check Tannaka.Representative.mixed_cocommutative
+#check Tannaka.exists_monoidalIso_of_braided
 #check Tannaka.reconstruct
 #check isTannakian_iff_exists_fdRep
 
@@ -603,20 +622,21 @@ open CategoryTheory MonoidalCategory
 #check PointedBraidedFusion.nonempty_arrow_of_trivial_form
 #check exists_braided_fiber_of_trivial_fusionForm
 
--- Corollary 9.9.25 · p. 296. A symmetric fusion category in characteristic zero is braided
--- equivalent to Rep(G,z) for a finite group with distinguished central involution (possibly the
--- identity), unique up to isomorphism. Partial proof. The complex classification gives a finite
--- group with a central element squaring to one and a braided equivalence. Prove uniqueness of the
--- pair and extend the field.
-#check exists_super_rep_equivalence
-#check isSuperTannakian_iff_exists_fdRep
+-- Corollary 9.9.25 · p. 296. Over an algebraically closed field of characteristic zero, every
+-- symmetric fusion category is braided equivalent to Rep(G,z) for a finite group and a central
+-- element of square one. The pair is unique up to isomorphism, including when z is the identity.
+#check exists_super_rep_equivalence_over
+#check Tannaka.IsSuperFiberFunctor.equiv_of_rep
+#check Tannaka.super_pair_unique
 
--- Theorem 9.9.26 · p. 297. Every symmetric fusion category in characteristic zero admits a super
--- fiber functor, unique up to isomorphism, yielding reconstruction as Rep(G_F,z_F). Partial proof.
--- Existence and reconstruction hold for complex symmetric fusion categories. Prove uniqueness of
--- the super fiber functor and extend the field.
-#check isSuperTannakian_of_symmetric
-#check Tannaka.IsSuperFiberFunctor.reconstruct
+-- Theorem 9.9.26 · p. 297. A symmetric fusion category over an algebraically closed field of
+-- characteristic zero has a super fiber functor. All such functors send the same tensor involution
+-- to parity, so the tensor isomorphism from 9.9.22(ii) is even. The comparison functor to
+-- Rep(G_F,z_F) is a braided equivalence recovering F on the underlying vector spaces.
+#check isSuperTannakian_of_symmetric_over
+#check Tannaka.IsSuperFiberFunctor.parity_of_koszul
+#check Tannaka.IsSuperFiberFunctor.exists_evenIso
+#check Tannaka.IsSuperFiberFunctor.reconstruct_over
 
 -- Proposition 9.9.28 · p. 297. Statement only. A finite-dimensional triangular semisimple Hopf
 -- algebra over the standing field is obtained from a finite group, central parity element and twist
@@ -625,24 +645,22 @@ open CategoryTheory MonoidalCategory
 -- Remark 9.9.29 · p. 297. The twists appearing in this classification are described by the
 -- subgroup-and-cocycle correspondence of 7.12.24.
 
--- Lemma 9.9.31 · p. 297. Partial proof. Pulling back a symmetric fiber functor gives
--- the implication from target to source. Conversely a super fiber functor has even
--- parity on the image of a Tannakian source, by preservation of symmetric dimension.
--- Dominance extends even parity to every subquotient. This proves the equivalence over
--- ℂ and over any algebraically closed characteristic-zero field with super-Tannakian target.
+-- Lemma 9.9.31 · p. 297. Dominant braided tensor functors between symmetric
+-- fusion categories preserve and reflect the Tannakian property. Pull back an
+-- ordinary fiber functor in one direction. In the other, parity is even on the
+-- image and hence on all its subquotients by dominance.
 #check symmetricDimension_map
 #check IsTannakian.of_braided
 #check IsTannakian.of_dominant_of_super
-#check isTannakian_iff_of_dominant
+#check isTannakian_iff_of_dominant_over
 
--- Corollary 9.9.32 · p. 297. Partial proof. In any sign grading the neutral component
--- is the whole category or has half its FP dimension. Integrality rules out the latter
--- for odd dimension. Over ℂ the corrected parity and Deligne's positivity criterion
--- then give a symmetric fiber functor. Extend that last step to all algebraically
--- closed characteristic-zero fields.
+-- Corollary 9.9.32 · p. 297. The neutral part of the sign grading is Tannakian.
+-- It is the entire category or has half its FP dimension. Integrality rules
+-- out the latter when the total FP dimension is odd.
+#check Parity.neutral_isTannakian_over
 #check FusionGrading.neutral_eq_top_or_twice_fpDim
 #check FusionGrading.neutral_eq_top_of_odd_fpDim
-#check isTannakian_of_odd_fpDim
+#check isTannakian_of_odd_fpDim_over
 
 -- Remark 9.9.34 · p. 298. In positive characteristic symmetric fusion categories can fail to be
 -- integral and can lack a fiber functor to ordinary vector spaces.
@@ -657,40 +675,33 @@ open CategoryTheory MonoidalCategory
 -- Lemma 9.10.8 · p. 299. Statement only. For rigid M one can extend scalars to an algebra B where
 -- the unit splits off M_B iff every nonnegative symmetric power of M is nonzero.
 
--- Corollary 9.10.9 · p. 300. Partial proof. For every i ≤ d, the single
--- trivializing algebra of a Tannakian fusion category splits off i copies of
--- its unit from X and leaves d − i copies. This applies to positive symmetric
--- categories over ℂ. EGNO assumes only positive integral dimension of X in a
--- symmetric category, and allows the extension algebra in its ind-completion.
-#check IsTannakian.exists_trivializingAlgebra
-#check IsPositiveSymmetric.exists_trivializingAlgebra
+-- Corollary 9.10.9 · p. 300. Partial proof. For every i ≤ d, a single
+-- trivializing algebra splits off i copies of its unit and leaves d − i
+-- copies. This covers positive symmetric fusion categories in characteristic
+-- zero. EGNO only requires that X itself have positive integral dimension.
+#check IsPositiveSymmetricOver.exists_trivializingAlgebra
 #check TrivializesByFreeModules.split
 
--- Lemma 9.10.10 · p. 300. Partial proof. For any algebra A in the fusion
--- category, if FPdim(X) = d, the underlying FP dimensions show that a complement
--- after splitting d regular summands is zero. This proves the positive symmetric
--- assertion over ℂ for every such A, including nonseparable A. For an algebra
--- in the ind-completion, EGNO instead kills the complement by exterior powers.
+-- Lemma 9.10.10 · p. 300. Partial proof. After splitting d unit summands,
+-- the underlying FP dimensions force the complement to vanish for every
+-- algebra object in the positive symmetric fusion category, including
+-- nonseparable algebras. EGNO allows algebras in the ind-completion.
 #check RightModules.isZero_complement_of_full_rank
-#check IsPositiveSymmetric.isZero_free_complement
+#check IsPositiveSymmetricOver.isZero_free_complement
 
--- Corollary 9.10.11 · p. 300. Partial proof. One connected étale algebra A
--- trivializes every free module X ⊗ A, with exactly dim(X) copies of A.
--- This holds for every positive symmetric fusion category over ℂ, and for
--- every Tannakian fusion category over an algebraically closed field of
--- characteristic zero. We use the image of the regular function algebra.
--- The positivity-to-fiber-functor step over other ground fields remains.
+-- Corollary 9.10.11 · p. 300. One connected étale algebra trivializes
+-- all objects of a positive symmetric fusion category, with free ranks
+-- equal to their symmetric dimensions. Use 9.9.22(i), proved independently
+-- by condensation, and transport the regular function algebra.
 #check TrivializesByFreeModules
 #check IsTannakian.exists_trivializingAlgebra
-#check IsPositiveSymmetric.exists_trivializingAlgebra
+#check IsPositiveSymmetricOver.exists_trivializingAlgebra
 
--- Corollary 9.10.13 · p. 301. Partial proof. For a positive symmetric fusion category
--- over ℂ, take the coefficient algebra R = ℂ. Its braided fiber functor factors through
--- finite-dimensional vector spaces, and each free rank equals the symmetric dimension.
--- This uses the independent condensation proof of positivity. Establish existence over
--- the other algebraically closed characteristic-zero fields in the book.
+-- Corollary 9.10.13 · p. 301. For any positive symmetric fusion category
+-- take the coefficient algebra R = k. Its braided fiber functor factors
+-- through finite-dimensional vector spaces and preserves the free ranks.
 #check IsFiberFunctor.finiteTarget
-#check exists_braided_finiteFree_of_positive
+#check exists_braided_finiteFree_of_positive_over
 
 /-! ### §9.11. Deligne’s theorem for infinite categories -/
 
@@ -711,17 +722,18 @@ open CategoryTheory MonoidalCategory
 #check QuasiTensorStructure.length_tensorPower_le
 #check QuasiTensorStructure.subexponentialGrowth
 
--- Theorem 9.11.4 · p. 302. A symmetric tensor category of subexponential growth in characteristic
--- zero has a super fiber functor unique up to isomorphism. Partial proof. Existence holds for
--- complex fusion inputs. Deduce existence from growth alone and prove uniqueness in the general
--- symmetric tensor setting.
-#check isSuperTannakian_of_symmetric
+-- Theorem 9.11.4 · p. 302. Partial proof. Existence and uniqueness of
+-- the super fiber functor hold in the fusion case over every algebraically
+-- closed characteristic-zero field. Replace finite semisimplicity by
+-- subexponential growth for the full theorem.
+#check isSuperTannakian_of_symmetric_over
+#check Tannaka.IsSuperFiberFunctor.exists_evenIso
 
--- Theorem 9.11.5 · p. 302. The same existence and uniqueness hold when every object is annihilated
--- by some Schur functor. Partial proof. Existence holds for complex fusion inputs. Handle general
--- Schur-finite objects by constructing and specializing the universal super splitting algebra and
--- prove uniqueness.
-#check isSuperTannakian_of_symmetric
+-- Theorem 9.11.5 · p. 302. Partial proof. Existence and uniqueness of a
+-- super fiber functor hold in the fusion case. The general Schur-finite
+-- case requires constructing and specializing a super splitting algebra.
+#check isSuperTannakian_of_symmetric_over
+#check Tannaka.IsSuperFiberFunctor.exists_evenIso
 
 -- Proposition 9.11.6 · p. 303. Partial proof. For an object with exponentially
 -- bounded tensor lengths, some tensor degree admits no injective linear action
@@ -737,11 +749,10 @@ open CategoryTheory MonoidalCategory
 -- Remark 9.11.7 · p. 303. Reconstruction yields the classification of triangular finite-dimensional
 -- Hopf algebras in characteristic zero, including nonsemisimple ones.
 
--- Theorem 9.11.9 · p. 303. The reconstructed supergroup with parity element has representation
--- category symmetrically equivalent to the original category. Partial proof. Complex fusion
--- reconstruction gives a finite group with parity. Construct the affine supergroup and the
--- comparison equivalence without finite semisimplicity.
-#check Tannaka.IsSuperFiberFunctor.reconstruct
+-- Theorem 9.11.9 · p. 303. Partial proof. Reconstruction for symmetric fusion
+-- categories gives a finite group with parity over the standing field.
+-- Construct the affine supergroup and comparison without finite semisimplicity.
+#check Tannaka.IsSuperFiberFunctor.reconstruct_over
 
 -- Remark 9.11.10 · p. 304. For representations of an affine supergroup the reconstruction adds the
 -- parity automorphism by a semidirect C₂; the central parity element records how it acts on
@@ -950,19 +961,19 @@ open CategoryTheory MonoidalCategory
 
 -- Theorem 9.14.14 · p. 316. If integral braided C contains symmetric K with (K′)_ad ⊆ K,
 -- then C is group-theoretical. Partial proof. This holds for a Tannakian ambient category
--- and, over ℂ, for any symmetric ambient category. The general argument still requires
+-- and for any symmetric ambient category. The general argument still requires
 -- the self-centralizing diagonal in Z(C) and the criterion in 9.13.8.
 #check IsTannakian.groupTheoretical
 #check pointedMoritaWitness_of_symmetric
-#check groupTheoretical_of_symmetric
+#check groupTheoretical_of_symmetric_over
 
 -- Corollary 9.14.15 · p. 316. Every integral nilpotent braided fusion category is
 -- group-theoretical. Partial proof. A maximal symmetric subcategory supplies the adjoint
--- inclusion required by 9.14.14. The Tannakian and complex symmetric ambient cases follow
+-- inclusion required by 9.14.14. The Tannakian and symmetric ambient cases follow
 -- independently of nilpotence. The general braided conclusion still needs 9.14.14.
 #check ClosedSimpleClasses.exists_symmetric_centralizer_adjoint
 #check IsTannakian.groupTheoretical
-#check groupTheoretical_of_symmetric
+#check groupTheoretical_of_symmetric_over
 
 -- Corollary 9.14.16 · p. 317. Partial proof. For prime-power dimension over ℂ
 -- the center is nilpotent, and integrality passes to it. It therefore contains
