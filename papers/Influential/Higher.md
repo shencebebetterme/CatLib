@@ -73,7 +73,9 @@ Over an algebraically closed field in the chosen universes, the hom category bet
 
 **Loops.** In the strict-unit Gray monoid convention, [Fusion](../../CatLib/TwoCategory/Fusion.lean) proves that the loops at a simple tensor unit form a braided fusion category over an algebraically closed field. The theorem identifies the braiding with the actual interchange crossing from [89](#p89). The unit generates in the connected case. In characteristic zero and matching universes, [the comparison at the unit](../../CatLib/TwoCategory/Connected.lean) is a biequivalence of the underlying bicategories. A monoidal structure on this comparison remains to be constructed.
 
-[Strong](../../CatLib/TwoCategory/Strong.lean) treats the bosonic convention of [Johnson-Freyd and Yu](https://arxiv.org/abs/2010.07950). It proves the rank-one criterion, symmetry of the crossing, and over an algebraically closed field a linear braided equivalence with Vect. The group classification of simple objects and the four-manifold invariant are separate problems.
+[Strong](../../CatLib/TwoCategory/Strong.lean) treats the bosonic convention of [Johnson-Freyd and Yu](https://arxiv.org/abs/2010.07950). It proves the rank-one criterion, symmetry of the crossing, and over an algebraically closed field a linear braided equivalence with Vect. See [pointed classification](Structural.md#p108) for the scalar models.
+
+**Sections 2.2–3.4 and Appendix B.** Continue with [traces and dimensions](StateSum.md#p109), [the normalized 10j sum](StateSum.md#p111) and [pointed bistellar invariance](StateSum.md#p112). The general PL invariance theorem is open in Lean.
 
 <a id="p88"></a>
 ### 88 · Thibault D. Décoppet, [Multifusion Categories and Finite Semisimple 2-Categories](https://arxiv.org/abs/2012.15774) (2020)

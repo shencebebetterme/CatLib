@@ -1,10 +1,10 @@
-# 108 papers on fusion categories, modularity and categorical constructions
+# 113 papers on fusion categories, modularity and categorical constructions
 
-[Lean proof inventory](Proofs.md) · [All fourteen readers](../Influential.lean) · [How to check the proofs](#checking-the-proofs) · [Research areas in CatLib](../../README.md#browse-definitions-and-theorems)
+[Lean proof inventory](Proofs.md) · [All fifteen readers](../Influential.lean) · [How to check the proofs](#checking-the-proofs) · [Research areas in CatLib](../../README.md#browse-definitions-and-theorems)
 
-**New entries 105–108** cover [structure and classification of fusion 2-categories](Structural.md). Start with [the connected component](../../CatLib/TwoCategory/Structural/Connected/README.md) for reconstruction, or [the scalar pointed case](Structural.md#p108) for classification and rigidity. The first 104 numbers are unchanged.
+**New entries 109–113** connect [higher traces to four-dimensional state sums](StateSum.md). Continue from [Douglas–Reutter](Higher.md#p87) to the [categorical partition function](StateSum.md#p111) and the [pointed invariant](StateSum.md#p112). The first 108 numbers are unchanged.
 
-The selection follows five problems in CatLib. Which fusion rules can be realized? How much of a modular category can be recovered from its invariants? How do centers, extensions and condensation change a category? Which algebraic structures can we recover from a tensor category and its fiber functor? What can a generator or the tensor unit tell us about a fusion 2-category? I prioritized results that support several later arguments, supply a general construction or give an obstruction usable in classification. The numbers give a thematic reading order. Influence is a judgment about these research problems, without a citation-count ranking.
+The selection follows six problems in CatLib. Which fusion rules can be realized? How much of a modular category can be recovered from its invariants? How do centers, extensions and condensation change a category? Which algebraic structures can we recover from a tensor category and its fiber functor? What can a generator or the tensor unit tell us about a fusion 2-category? How do higher traces give an invariant of a four-dimensional triangulation? I prioritized results that support several later arguments, supply a general construction or give an obstruction usable in classification. The numbers give a thematic reading order. Influence is a judgment about these research problems, without a citation-count ranking.
 
 **How to read the list.** Follow a paper title to the source and its number to the statement, hypotheses, proof files and limits of coverage. The last column names the result one can use in Lean. Each entry has at least one checked theorem or construction. The [proof inventory](Proofs.md) distinguishes new declarations from earlier results. Some are categorical forms of results from conformal field theory. Others cover a special case or one implication. Neither the presence of a paper nor a successful axiom audit implies that all its main theorems have been formalized.
 
@@ -26,8 +26,9 @@ The selection follows five problems in CatLib. Which fusion rules can be realize
 | Which stabilizers survive a twist? | [Graded objects](PointedHigher.md#p101) → [2-representations](PointedHigher.md#p102) → [the Klein four calculation](../../CatLib/TwoCategory/Pointed/Pattern.lean) |
 | Can a condensation leave only 2Vect? | [Braided module categories](HigherCondensation.md#p99) → [holonomy and local loops](HigherCondensation.md#p100) → [Fibonacci and super vector spaces](../../CatLib/TwoCategory/Local/Examples.lean) |
 | When do unit loops recover the full bicategory? | [Components and dimensions](Structural.md#p105) → [connected reconstruction](Structural.md#p106) → [graded extensions](Structural.md#p107) |
+| How does a 4-cocycle determine a partition function? | [Higher traces](StateSum.md#p109) → [10j maps](StateSum.md#p111) → [bistellar invariance](StateSum.md#p112) → [boundary states](StateSum.md#p113) |
 
-The fourteen guides contain dependency diagrams. The arrows below indicate mathematical uses across guides.
+The fifteen guides contain dependency diagrams. The arrows below indicate mathematical uses across guides.
 
 ```mermaid
 flowchart LR
@@ -55,6 +56,9 @@ flowchart LR
   HA --> ST["105–108 · Structure, extensions and rigidity"]
   PT --> ST
   HC --> ST
+  ST --> Z["109–113 · Higher traces and four-dimensional state sums"]
+  PT --> Z
+  B --> Z
 ```
 
 ## 01–13 · Modularity, indicators and finiteness
@@ -205,7 +209,7 @@ flowchart LR
 | [84](Higher.md#p84) | Josep Elgueta, [A strict totally coordinatized version of Kapranov and Voevodsky’s 2-category 2Vect](https://arxiv.org/abs/math/0406475) | Compute hom categories by matrices and decompose a 2-vector space into copies of Vect. |
 | [85](Higher.md#p85) | Xiao-Wu Chen, [A note on separable functors and monads](https://arxiv.org/abs/1403.1332) | Split separable monads in Cat by the free–forgetful adjunction. |
 | [86](Higher.md#p86) | Davide Gaiotto and Theo Johnson-Freyd, [Condensations in higher categories](https://arxiv.org/abs/1905.09566) | Compose 2-condensations and split their induced nonunital monads. |
-| [87](Higher.md#p87) | Christopher L. Douglas and David J. Reutter, [Fusion 2-categories and a state-sum invariant for 4-manifolds](https://arxiv.org/abs/1812.11933) | Reconstruct a finite semisimple 2-category as modules and prove braided fusion of loops at the unit. |
+| [87](Higher.md#p87) | Christopher L. Douglas and David J. Reutter, [Fusion 2-categories and a state-sum invariant for 4-manifolds](https://arxiv.org/abs/1812.11933) | Reconstruct a finite semisimple 2-category as modules and prove braided fusion of loops at the unit. Continue with the [state sum](StateSum.md#p111). |
 | [88](Higher.md#p88) | Thibault D. Décoppet, [Multifusion Categories and Finite Semisimple 2-Categories](https://arxiv.org/abs/2012.15774) | Construct a generator and prove the comparison at any generator is locally an equivalence. |
 | [89](Higher.md#p89) | André Joyal and Joachim Kock, [Weak units and homotopy 3-types](https://arxiv.org/abs/math/0602084) | Construct the braiding on unit endomorphisms from interchange and unit comparisons. |
 | [90](Higher.md#p90) | Eugenia Cheng and Nick Gurski, [The periodic table of n-categories for low dimensions II. Degenerate tricategories](https://arxiv.org/abs/0706.2307) | Deloop a braided category and recover its original braiding. |
@@ -263,6 +267,18 @@ flowchart LR
 | [107](Structural.md#p107) | Thibault Didier Décoppet, [Extension Theory and Fermionic Strongly Fusion 2-Categories](https://arxiv.org/abs/2403.03211) | Classify scalar extensions of a fixed group sequence and compute the obstruction for a split extension of order 32. |
 | [108](Structural.md#p108) | Thibault D. Décoppet, Peter Huston, Theo Johnson-Freyd, Dmitri Nikshych, David Penneys, Julia Plavnik, David Reutter and Matthew Yu, [The Classification of Fusion 2-Categories](https://arxiv.org/abs/2411.05907) | Prove bounded-rank finiteness and formal rigidity of scalar pointed models and specialize their symmetry groups. |
 
+## 109–113 · Four-dimensional state sums
+
+[Proof guide](StateSum.md) · [Lean reader](StateSum.lean) · [Client tests](../../Tests/InfluentialStateSum.lean)
+
+| No. | Paper | Result in Lean |
+| --- | --- | --- |
+| [109](StateSum.md#p109) | John W. Barrett, Catherine Meusburger and Gregor Schaumann, [Gray categories with duals and their diagrams](https://arxiv.org/abs/1211.0529) | Prove cyclicity, perfect trace pairings and tests for agreement of four diagram closures. |
+| [110](StateSum.md#p110) | Quan Chen, Roberto Hernández Palomares, Corey Jones and David Penneys, [Q-system completion for C* 2-categories](https://arxiv.org/abs/2105.12010) | Construct unitary braided loop categories and prove norm estimates for composing and reflecting 2-cells. |
+| [111](StateSum.md#p111) | Marco Mackaay, [Spherical 2-categories and 4-manifold invariants](https://arxiv.org/abs/math/9805030) | Construct the two 10j tensors, trace-dual contraction and normalized sum on fixed incidence data using Douglas–Reutter’s formulation. |
+| [112](StateSum.md#p112) | Yidun Wan, Juven Wang and Huan He, [Twisted Gauge Theory Model of Topological Phases in Three Dimensions](https://arxiv.org/abs/1409.3216) | Prove the pointed Pachner identities, descent to fourth cohomology and a boundary gauge projector. |
+| [113](StateSum.md#p113) | Hongyu Wang, Yingcheng Li, Yuting Hu and Yidun Wan, [Gapped Boundary Theory of the Twisted Gauge Theory Model of Three-Dimensional Topological Orders](https://arxiv.org/abs/1807.11083) | Prove subgroup and folded interface cancellation, transfer matrix composition and boundary reflection positivity. |
+
 ## Checking the proofs
 
 ```powershell
@@ -270,12 +286,13 @@ lake build papers.Influential
 foreach ($name in 'InfluentialModular','InfluentialMorita','InfluentialFusion','InfluentialFoundations',
     'InfluentialClassification','InfluentialSymmetry','InfluentialTopology','InfluentialReconstruction',
     'InfluentialHigher','InfluentialHigherAlgebra','InfluentialHigherCenters',
-    'InfluentialHigherCondensation','InfluentialPointedHigher','InfluentialStructural','TraceQuotient') {
+    'InfluentialHigherCondensation','InfluentialPointedHigher','InfluentialStructural',
+    'InfluentialStateSum','TraceQuotient','HigherPivotal','HigherUnitary','HigherTenJ') {
     lake env lean -DautoImplicit=false "Tests/$name.lean"
     if ($LASTEXITCODE) { throw "$name failed" }
 }
 ```
 
-The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The fourteen reader tests contain 52, 54, 53, 73, 24, 34, 23, 49, 64, 50, 95, 137, 131 and 155 axiom checks respectively, and the trace quotient test has eight. All 1,002 checks used at most the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`.
+The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The fifteen reader tests contain 1,203 axiom checks, including 209 in the state-sum client. The trace quotient test adds eight. The [pivotal](../../Tests/HigherPivotal.lean), [unitary](../../Tests/HigherUnitary.lean) and [10j](../../Tests/HigherTenJ.lean) clients add 45, 61 and 43 checks. All 1,360 checks used at most the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`. Counts include repeated checks in independent clients.
 
 The guides follow the [contribution guide](../../CONTRIBUTION.md) and [implementation principles](../../principles.md). When an existing result suffices, the reader points to it directly. For new proofs, import the linked subject module under `CatLib` to use it without loading an entire reader. Examples include [factorization and transparent objects](../../CatLib/TensorCategory/Center/TransparentObjects.lean), [descent of half-braidings](../../CatLib/FusionCategory/Center/LocalDescent.lean), [specialization away from finitely many primes](../../CatLib/FusionCategory/GoodReduction/Existence.lean) and [semisimplification](../../CatLib/TensorCategory/Pivotal/Semisimplification.lean).

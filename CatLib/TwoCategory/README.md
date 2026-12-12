@@ -1,6 +1,6 @@
 # Bicategories and fusion 2-categories
 
-[Lean imports](../TwoCategory.lean) · [Papers 81–90](../../papers/Influential/Higher.md) · [Papers 91–93](../../papers/Influential/HigherAlgebra.md) · [Algebras and higher Morita theory](HigherAlgebra.md) · [Papers 94–98](../../papers/Influential/HigherCenters.md) · [Papers 99–100](../../papers/Influential/HigherCondensation.md) · [Papers 101–104](../../papers/Influential/PointedHigher.md) · [Papers 105–108](../../papers/Influential/Structural.md) · [Reconstruction examples](../../Tests/TwoReconstruction.lean)
+[Lean imports](../TwoCategory.lean) · [Papers 81–90](../../papers/Influential/Higher.md) · [Papers 91–93](../../papers/Influential/HigherAlgebra.md) · [Algebras and higher Morita theory](HigherAlgebra.md) · [Papers 94–98](../../papers/Influential/HigherCenters.md) · [Papers 99–100](../../papers/Influential/HigherCondensation.md) · [Papers 101–104](../../papers/Influential/PointedHigher.md) · [Papers 105–108](../../papers/Influential/Structural.md) · [Papers 109–113](../../papers/Influential/StateSum.md) · [Reconstruction examples](../../Tests/TwoReconstruction.lean)
 
 Import `CatLib.TwoCategory` and open `CategoryTheory CatLib CatLib.TwoCategory`. For a smaller import, follow the file links below. The notation `f ≫ g` applies `f` first. In particular `Hom(G,X)` is a **left** module over `End(G)` by precomposition and the action on the regular module by its endomorphisms is right multiplication.
 
@@ -92,15 +92,22 @@ The [computation guide](Pointed.md) works through C₂, C₂ × C₂ and S₃. I
 
 The [pointed classification](Structural/Rigidity/README.md) proves finiteness up to bounded rank, formal rigidity, and an obstruction to extending a twist. The [paper guide](../../papers/Influential/Structural.md) identifies the scope of these results and the missing comparison for a general connected Morita representative.
 
+## Phase 10 · Higher traces and four-dimensional state sums
+
+[The state-sum guide](StateSum.md) connects [pivotal traces](StateSum/Pivotal/README.md) to the [normalized 10j contraction](StateSum/TenJ/README.md). The input can be an ordered closed simplex list. The [unitary theory](StateSum/Unitary/README.md) gives dagger and C*-structures and proves boundary reflection positivity for complex finite-group models.
+
+The [pointed invariant](StateSum/Pointed/Invariant.lean) takes a fourth cohomology class and a combinatorial presentation class. The [examples](../../Tests/InfluentialStateSum.lean) include the three move types and a nonzero twist. The general categorical sum still needs the non-pointed move identities and a comparison with PL equivalence.
+
 ## Checking the development
 
 ```powershell
-lake build CatLib.TwoCategory papers.Influential.Higher papers.Influential.PointedHigher papers.Influential.Structural
+lake build CatLib.TwoCategory papers.Influential.Higher papers.Influential.PointedHigher papers.Influential.Structural papers.Influential.StateSum
 foreach ($name in 'TwoAudit','TwoCategory','TwoYoneda','TwoCondensation','TwoResolution',
     'TwoVect','TwoVectSums','TwoModules','TwoEmbedding','TwoComparison','TwoReconstruction',
     'Gray','GrayMonoid','TwoOmega','TwoStrong','TwoModels','InfluentialHigher',
     'GradedTwoVect','PointedPentagon','HigherRep','PointedLinearAlgebra','PointedComputation','InfluentialPointedHigher',
-    'HigherConnected','HigherDimension','HigherRigidity','InfluentialStructural') {
+    'HigherConnected','HigherDimension','HigherRigidity','InfluentialStructural',
+    'HigherPivotal','HigherTenJ','HigherUnitary','InfluentialStateSum') {
     lake env lean -DautoImplicit=false "Tests/$name.lean"
     if ($LASTEXITCODE) { throw "$name failed" }
 }
