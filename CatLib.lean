@@ -67,6 +67,7 @@ public import CatLib.FusionCategory.Symmetric.DeligneEssentiallySmall
 public import CatLib.Models.VerlindeTwo.QuantumRecoupling
 public import CatLib.Models.VerlindeTwo.DividedIntertwining
 public import CatLib.FusionCategory.Sphericalization.AlgebraicDescent
+public import CatLib.FusionCategory.Sphericalization.CyclotomicBasis
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent

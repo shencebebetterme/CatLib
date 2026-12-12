@@ -66,6 +66,7 @@ public import CatLib.FusionCategory.Symmetric.DeligneEssentiallySmall
 public import CatLib.Models.VerlindeTwo.QuantumRecoupling
 public import CatLib.Models.VerlindeTwo.DividedIntertwining
 public import CatLib.FusionCategory.Sphericalization.AlgebraicDescent
+public import CatLib.FusionCategory.Sphericalization.CyclotomicBasis
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -394,16 +395,17 @@ open CategoryTheory MonoidalCategory
 #check FusionCategory.representation_traces_cyclotomic
 
 -- Corollary 9.3.13 · p. 282. Every irreducible representation of Gr(C)
--- is defined over a cyclotomic field. Partial proof. Work over the
--- union of all cyclotomic fields. The trace pairing and density give
--- a central simple algebra of operators. If its Brauer class splits,
--- compress a matrix unit and descend to one finite cyclotomic field.
--- A one-dimensional common eigenspace with cyclotomic eigenvalues
--- yields the required operator directly. This includes a simple
--- eigenvalue of a finite-order element. For arbitrary representations
--- it suffices to split irreducible matrices over an algebraic closure
--- of ℚ. Equal traces give conjugacy after scalar extension. The
--- remaining input is cyclotomic splitting, e.g. via Br(ℚᵃᵇ) = 0.
+-- is defined over a cyclotomic field. A finite integral basis makes
+-- the representation finite dimensional. Use 9.3.11 for its traces
+-- and pass to an algebraic closure of ℚ by trace conjugacy. The
+-- semilinear conjugators have a scalar factor set. Enlarge the
+-- cyclotomic field to kill its finitely many local obstructions.
+-- Albert–Brauer–Hasse–Noether then kills the global class. The
+-- corrected semilinear action supplies a basis of fixed vectors.
+-- The final declaration constructs the representation over one
+-- finite cyclotomic field and checks scalar extension entry by entry.
+-- The rank-one and eigenspace arguments below also give direct
+-- descent criteria without the local-to-global theorem.
 #check IntrinsicSphericalization.character_defined_over_cyclotomic
 #check FusionCategory.character_defined_over_cyclotomic
 #check exists_basis_of_matrix_coefficient
@@ -422,6 +424,9 @@ open CategoryTheory MonoidalCategory
 #check ActionSpan.equiv_of_trace
 #check ActionSpan.algebraic_matrix
 #check FusionCategory.cyclotomic_basis_of_algebraic_matrix
+#check CyclotomicSplitting.algebraic_matrix_model
+#check FusionCategory.cyclotomic_basis
+#check FusionCategory.cyclotomic_realization
 
 -- Corollary 9.3.14 · p. 282. One cyclotomic integer ring contains the FP dimensions
 -- of all objects. Apply 9.3.11 to the complex-valued FP character. The
