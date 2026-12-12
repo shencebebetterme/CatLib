@@ -1,7 +1,7 @@
 module
 
 public import CatLib.TwoCategory.Condensation
-public import CatLib.TwoCategory.Fusion
+public import CatLib.TwoCategory.Connected
 public import CatLib.TwoCategory.Gray.Actions
 public import CatLib.TwoCategory.Gray.Coherent
 public import CatLib.TwoCategory.Gray.Ordered
