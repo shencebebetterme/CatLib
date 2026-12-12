@@ -54,6 +54,8 @@ public import CatLib.FusionCategory.GoodReduction.NoLocalLift
 public import CatLib.RepresentationTheory.PartitionDiagram.Classification
 public import CatLib.RepresentationTheory.OrientedBrauer.Integral
 public import CatLib.FusionCategory.Symmetric.GlobalSplitting
+public import CatLib.RepresentationTheory.PartitionDiagram.PaddedImage
+public import CatLib.RepresentationTheory.OrientedBrauer.MatchingBasis
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -961,8 +963,7 @@ open CategoryTheory MonoidalCategory
 -- Theorem 9.12.5 · p. 307. Partial proof. For (i), the group algebra
 -- quotient on a minimal row detects the Young projector of a unique
 -- partition. This labels the indecomposables for all parameters.
--- At n, specialize rows
--- to finite-dimensional permutation representations on colorings.
+-- At n, specialize rows to finite-dimensional permutation representations on colorings.
 -- Matrices constant on simultaneous color orbits lift to diagrams.
 -- Multiplication of functions on disjoint sets of positions gives
 -- the tensor comparison. The full additive symmetric monoidal functor
@@ -976,8 +977,12 @@ open CategoryTheory MonoidalCategory
 -- factorial entries. Away from ℕ, nondegeneracy and induction on row
 -- length reduce Schur's lemma to Maschke's theorem. This gives an
 -- abelian semisimple symmetric tensor category, with every indecomposable
--- simple. The image formula in terms of partitions and the dimension
--- polynomials are still to be proved.
+-- simple. For (iii), project simultaneously on colors and positions.
+-- The first occurrence of a Specht module is at the number of boxes
+-- below its first row. At that degree the place projector for the
+-- remaining partition has rank one on the color projector's image.
+-- Thus specialization pads the label by a first row, or gives zero
+-- if the row would be too short. The dimension polynomials remain.
 #check PartitionDiagram.orbitEquiv
 #check PartitionDiagram.evaluate_injective
 #check PartitionDiagram.exists_evaluate
@@ -1025,6 +1030,19 @@ open CategoryTheory MonoidalCategory
 #check PartitionDiagram.iso_of_shape
 #check PartitionDiagram.classification
 #check PartitionDiagram.classification_apply
+#check Specht.depthTailEquiv
+#check Specht.joint_rank
+#check Specht.joint_pad_rank
+#check Specht.colors_occurs
+#check Specht.colors_vanish
+#check Specht.tail_of_fixed
+#check PartitionDiagram.symbol_on_first_row
+#check PartitionDiagram.interpolate_places
+#check PartitionDiagram.retract_at_depth
+#check PartitionDiagram.shape_of_image
+#check PartitionDiagram.interpolate_tail
+#check PartitionDiagram.interpolate_pad
+#check PartitionDiagram.interpolate_zero_iff
 
 -- Remark 9.12.6 · p. 307. A nonzero orbit diagram maps to zero
 -- exactly when it prescribes more distinct blocks than available
@@ -1050,9 +1068,10 @@ open CategoryTheory MonoidalCategory
 -- classes of objects of dimension t. Adding the tensor unit gives
 -- restriction (iv). At p−q, (iii) specializes to the tautological
 -- GL(p|q) representation using free modules over finite-dimensional
--- supercommutative test algebras. The functor is nonfaithful. The
--- matching basis, generic semisimplicity and nonabelianness at integers
--- remain.
+-- supercommutative test algebras. The functor is nonfaithful. Straightening spans by
+-- oriented matchings. Singleton rows in the partition category
+-- distinguish them for every t. Generic semisimplicity and
+-- nonabelianness at integers remain.
 #check OrientedBrauer.DeligneGL
 #check OrientedBrauer.dimension_generator
 #check OrientedBrauer.iso_of_generator
@@ -1065,6 +1084,14 @@ open CategoryTheory MonoidalCategory
 #check OrientedBrauer.specializeGL
 #check OrientedBrauer.specializeGLGenerator
 #check OrientedBrauer.specializeGL_not_faithful
+#check OrientedBrauer.Gate.straightens
+#check OrientedBrauer.encodes_all
+#check OrientedBrauer.cups_top
+#check OrientedBrauer.Matching.pattern_injective
+#check OrientedBrauer.Matching.eval_value
+#check OrientedBrauer.Matching.value_linearIndependent
+#check OrientedBrauer.normalForm_span
+#check OrientedBrauer.glBasis
 
 -- Definition 9.12.12 · p. 310. Definition in prose. The orthogonal Deligne category is obtained by
 -- taking the additive and idempotent completions of the orthogonal diagram category.
@@ -1075,8 +1102,10 @@ open CategoryTheory MonoidalCategory
 -- For (iv) add a unit line or a hyperbolic alternating plane.
 -- The functor in (iii) evaluates nonfaithfully on kᵖ|²ᑫ with its even
 -- symmetric form and OSp(p|2q) action, natural over finite-dimensional
--- supercommutative test algebras. The matching basis, semisimplicity
--- at nonintegers and nonabelianness at integers remain.
+-- supercommutative test algebras. The same
+-- straightening argument applies with each symmetry sign. An odd
+-- singleton at parameter −t distinguishes the skew matchings.
+-- Semisimplicity at nonintegers and nonabelianness at integers remain.
 #check OrientedBrauer.DeligneO
 #check OrientedBrauer.DeligneSp
 #check OrientedBrauer.SignedForm
@@ -1091,6 +1120,12 @@ open CategoryTheory MonoidalCategory
 #check OrientedBrauer.specializeO
 #check OrientedBrauer.specializeOGenerator
 #check OrientedBrauer.specializeO_not_faithful
+#check OrientedBrauer.Matching.skew_linearIndependent
+#check OrientedBrauer.normalForm_linearIndependent
+#check OrientedBrauer.matchingBasis
+#check OrientedBrauer.finrank_hom
+#check OrientedBrauer.orthogonalBasis
+#check OrientedBrauer.symplecticBasis
 
 -- Remark 9.12.15 · p. 311. The dimensions of spaces of invariant tensors give superexponential
 -- growth in these generic Deligne categories, excluding a supergroup realization.
