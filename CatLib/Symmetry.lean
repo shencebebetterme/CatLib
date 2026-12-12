@@ -2,7 +2,9 @@ module
 
 public import CatLib.FusionCategory.Grading.Nilpotence
 public import CatLib.TensorCategory.Equivariantization.Dimension
+public import CatLib.TensorCategory.Equivariantization.StabilizerIrreducible
 public import CatLib.TensorCategory.Crossed.Nondegenerate
+public import CatLib.TensorCategory.Crossed.ModularGauging
 public import CatLib.TensorCategory.Crossed.Trivial
 public import CatLib.TensorCategory.Crossed.TrivialGrading
 public import CatLib.TensorCategory.Tannaka.Reconstruction

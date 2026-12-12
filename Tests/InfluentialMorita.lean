@@ -1,0 +1,138 @@
+import papers.Influential.Morita
+
+/-! # Applications of the module and center results
+
+These tests use only the reader. The final block audits the declarations
+in the reader and their new supporting lemmas.
+-/
+
+open CategoryTheory MonoidalCategory MonoidalOpposite Limits CatLib CatLib.FusionCenter
+attribute [local instance] Abelian.hasFiniteBiproducts centerRigid
+
+section Modules
+attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
+attribute [local instance] FiniteMultitensorCategory.reverseTensor
+universe v u
+variable (k : Type*) [Field k] (C M : Type u) [Category.{v} C] [Category.{v} M]
+  [Abelian M] [Linear k M]
+
+-- A decomposable action cannot admit a connected separable presentation.
+example [IsAlgClosed k] [CharZero k] [FusionCategory k C]
+    [MonoidalLeftAction C M] [LinearModuleCategory C M k]
+    (hd : ¬ IsIndecomposableSemisimpleAction (C := C) (M := M))
+    (A : C) [MonObj A] (sep : IsSeparableAlgebraObject A)
+    (E : ModuleEquivalence C M (RightModules A)) [E.toFunctor.Linear k] :
+    Module.finrank k (𝟙_ C ⟶ A) ≠ 1 := by
+  intro h
+  exact hd ((ModuleInternalHom.indecomposable_iff_connected_presentation k C M).mpr
+    ⟨Mon.mk A, sep, h, E, inferInstance⟩).2.2
+
+-- Finiteness and exactness apply to the same universal tensor functor.
+example [FiniteMultitensorCategory k C] [FiniteAbelianCategory k M]
+    [MonoidalRightAction C M] [LinearModuleCategory Cᴹᵒᵖ M k]
+    (N : Type u) [Category.{v} N] [Abelian N] [Linear k N] [FiniteAbelianCategory k N]
+    [MonoidalLeftAction C N] [LinearModuleCategory C N k]
+    (P : Type (max u v)) [Category.{v} P] [Abelian P] [Linear k P]
+    (T : RelativeDeligneTensorProduct.{v,max u v} (C := C) (M := M) (N := N) (P := P) k)
+    (m : M) (n : N) :
+    FiniteAbelianCategory k P ∧ PreservesFiniteLimits (T.tensor.obj.first n) ∧
+      PreservesFiniteLimits (T.tensor.obj.second m) :=
+  ⟨T.finiteAbelian k, T.exterior_biexact.1 n, T.exterior_biexact.2 m⟩
+
+end Modules
+
+section Condensation
+variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] {C : Type*} [Category* C]
+    [FusionCategory k C] [BraidedCategory C] (A : C) [MonObj A]
+    (h : IsConnectedEtaleAlgebraObject k A)
+
+-- The descent functor itself is essentially surjective even for degenerate C.
+example :
+    letI := h.1.1
+    letI := RightModules.rigid k A h.1.2
+    (CentralCondensation.toCenter A).EssSurj := by
+  let := h.1.1
+  let := RightModules.rigid k A h.1.2
+  exact (CentralCondensation.localCenterEquivalence k A h).equiv.essSurj_functor
+
+-- A modular local category has a modular center.
+example (r : RibbonStructure C) (ht : r.θ.hom.app A = 𝟙 A) (nd : IsMugerNondegenerate C) :
+    letI := LocalModules.modular k A h r ht nd
+    Nonempty (ModularFusionCategory k (Center (LocalModules A))) := by
+  let := LocalModules.modular k A h r ht nd
+  exact ⟨SphericalFusionCategory.modularCenterOver k _⟩
+
+end Condensation
+
+section Doubles
+attribute [local instance] TwistedDouble.repBraidedFusion
+universe u
+variable {G k : Type u} [Group G] [Fintype G] [Field k] [IsAlgClosed k] [CharZero k]
+    {ω : G → G → G → kˣ} (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
+
+-- Centralizers reverse any inclusion of the parameterized subcategories.
+example (P Q : DoubleTriple ω) (le : P.K ≤ Q.K) (rev : Q.H ≤ P.H)
+    (agree : ∀ a ∈ P.K, ∀ b ∈ Q.H, P.B a b = Q.B a b) :
+    (TwistedDouble.subcategoryClassification h n Q).centralizer ≤
+      (TwistedDouble.subcategoryClassification h n P).centralizer := by
+  rw [TwistedDouble.subcategoryClassification_centralizer,
+    TwistedDouble.subcategoryClassification_centralizer,
+    TwistedDouble.subcategoryClassification_le_iff]
+  exact ⟨rev, le, fun a ha b hb => congrArg Inv.inv (agree b hb a ha).symm⟩
+
+end Doubles
+
+#print axioms ModuleInternalHom.reconstructionFromSimple
+#print axioms ModuleInternalHom.indecomposable_iff_connected_presentation
+#print axioms RelativeDeligneTensorProduct.exists_finite_bimoduleModel
+#print axioms LeftActionModules.bimoduleComparison
+#print axioms RelativeDeligneTensorProduct.finiteAbelian
+#print axioms RelativeDeligneTensorProduct.exterior_biexact
+#print axioms FullCenter.ofFusion
+#print axioms FullCenter.homEquiv
+#print axioms FullCenter.moritaAlgebraIso
+#print axioms FullCenter.algebraIso_of_morita
+#print axioms SphericalFusionCategory.modularCenterOver
+#print axioms FusionCenter.center_ribbon_globalDimension_square_over
+#print axioms FusionCenter.center_gaussSums
+#print axioms CentralCondensation.centralAlgebra_connectedEtale
+#print axioms CentralCondensation.localCenterEquivalence
+#print axioms LocalModules.twist_restriction_matrix
+#print axioms LocalModules.modular
+#print axioms LocalModules.globalFPDim
+#print axioms Witt.charge_local
+#print axioms Witt.condensation
+#print axioms Witt.exists_anisotropic_reduction
+#print axioms Witt.exists_unique_anisotropic
+#print axioms Witt.class_eq_iff_stablyEquivalent
+#print axioms SuperWitt.baseChange
+#print axioms SuperWitt.baseChange_classOf
+#print axioms SuperWitt.baseChange_of_minimalExtension
+#print axioms SuperWitt.baseChange_eq_zero_of_fpDim_four
+#print axioms lagrangianRepresentation_iff_pointedCenter
+#print axioms FusionGrading.neutralCarriers_essImage_iff_centralizes
+#print axioms FusionGrading.neutralCenterEquivalence
+#print axioms TwistedDouble.subcategoryClassification
+#print axioms TwistedDouble.subcategoryClassification_iff
+#print axioms TwistedDouble.subcategoryClassification_centralizer
+#print axioms TwistedDouble.subcategoryClassification_le_iff
+#print axioms TwistedDouble.subcategoryClassification_symmetric_iff
+#print axioms TwistedGradedVec.connectedEtale_iff_datum
+#print axioms TwistedGradedVec.lagrangian_iff_fullSupport
+#print axioms TwistedEtaleDatum.fullSupportIsoFullCenter
+#print axioms TwistedGradedVec.connectedEtale_condensation
+#print axioms RightModules.freeMonoidal
+#print axioms LocalModules.centerEmbedding
+#print axioms CentralCondensation.inductionForgetIso
+#print axioms CentralCondensation.negativeCenterFactorization
+#print axioms RelativeDeligneTensorProduct.exists_finite_leftAlgebraPresentation
+#print axioms LeftActionModules.exterior_leftExact_first
+#print axioms LeftActionModules.exterior_leftExact_second
+#print axioms FusionCenter.negativeGaussSum_eq_conj
+#print axioms CentralCondensation.toCenterAdditive
+#print axioms CentralCondensation.toCenterLinear
+#print axioms FusionCenter.twistScalar_eq_of_restriction
+#print axioms LocalModules.twist_restriction
+#print axioms ClosedSimpleClasses.centralizer_comapEquivalence
+#print axioms DoubleTriple.objects_le_iff
+#print axioms TwistedDouble.repBraidedFusion
