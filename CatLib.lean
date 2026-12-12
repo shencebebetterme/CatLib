@@ -1,5 +1,6 @@
 module
 
+public import CatLib.RepresentationTheory.Projective.Centralizer
 public import CatLib.TensorCategory.DeligneFusion
 public import CatLib.RepresentationTheory.Reductive
 public import CatLib.RepresentationTheory.ChevalleyGroup
