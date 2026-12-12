@@ -1,5 +1,6 @@
 module
 
+public import CatLib.Classification.RankFour.DualPairTables
 public import CatLib.Classification.RankFour.GradedMultiplicity
 public import CatLib.Classification.RankFour.ShortQuadraticChart
 public import CatLib.Classification.RankFour.Invertible
@@ -12,6 +13,7 @@ public import CatLib.Classification.RankThree.Consequences
 public import CatLib.Classification.RankThree.MainTheorem
 public import CatLib.Classification.RankTwo.Center.CenterBraiding
 public import CatLib.Classification.RankTwo.MainTheorem
+public import CatLib.Classification.RankTwo.ModularMatrix
 public import CatLib.Classification.RankTwo.Pivotal.BraidedPivotBraid
 public import CatLib.Classification.RankTwo.SphericalCover.SphericalCoverSection
 

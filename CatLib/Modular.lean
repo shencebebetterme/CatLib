@@ -15,5 +15,8 @@ public import CatLib.Modular.RibbonMatrixUnitary
 public import CatLib.FusionCategory.Center.CongruenceIntersection
 public import CatLib.FusionCategory.Center.ProjectiveGalois
 public import CatLib.Modular.GaloisParity
+public import CatLib.Modular.HigherGaussGalois
+public import CatLib.ModularFunctor.HandleBlocks
+public import CatLib.ModularFunctor.TorusSurgery
 
 /-! # Modular data, categorical S-matrices and the Verlinde formula -/

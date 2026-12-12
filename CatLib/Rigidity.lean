@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.Rigidity.ConventionalComplex
 public import CatLib.FusionCategory.Finiteness.Categorifications
+public import CatLib.FusionCategory.Finiteness.ConjugateDimension
 public import CatLib.FusionCategory.Finiteness.OpenGauge
 public import CatLib.FusionCategory.Finiteness.GrothendieckMaps
 public import CatLib.FusionCategory.Finiteness.Pivotal

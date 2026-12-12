@@ -30,6 +30,9 @@ public import CatLib.TensorCategory.Recoupling.HomCoordinates
 public import CatLib.TensorCategory.Ribbon.SMatrix
 public import CatLib.CategoryTheory.Abelian.ModuleEilenbergWatts
 public import CatLib.CategoryTheory.Monoidal.BraidedStrictification
+public import CatLib.CategoryTheory.Monoidal.FrobeniusTransformations
+public import CatLib.HopfAlgebra.LarsonRadfordCriterion
+public import CatLib.TensorCategory.Reconstruction.Quasi.RigidityCriterion
 public import CatLib.TensorCategory.Center.TransparentObjects
 public import CatLib.TensorCategory.Module.RelativeDeligneExact
 public import CatLib.TensorCategory.Pivotal.Semisimplification
