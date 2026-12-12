@@ -5,6 +5,8 @@ public import CatLib.RepresentationTheory.Projective.SimpleReduction
 public import CatLib.RepresentationTheory.Projective.ExceptionalRadical
 public import CatLib.RepresentationTheory.Projective.MinimalCohomology
 public import CatLib.RepresentationTheory.Projective.SimpleGroupPrimes
+public import CatLib.RepresentationTheory.Projective.FullyRamifiedReduction
+public import CatLib.RepresentationTheory.Projective.PSL2Prime
 public import CatLib.RepresentationTheory.Projective.CyclicComponent
 public import CatLib.RepresentationTheory.Projective.Centralizer
 public import CatLib.HopfAlgebra.Weak.Ordinary
@@ -740,8 +742,16 @@ end
 -- if all normal nilpotent subgroups are abelian.
 -- Howlett–Isaacs 7.3, Steps 2 and 3, reduce the general case to their
 -- radical supplement and simple group prime theorems. The prime test
--- holds for alternating groups and for simple groups of the tabulated
--- orders. These cases leave both general inputs open.
+-- holds for alternating groups, PSL₂(q) for q ≥ 4 and simple groups of
+-- the tabulated orders. The general simple group input remains open.
+-- For the radical step, Frattini's argument gives a proper normalizer
+-- N(P) supplementing a nilpotent p′-group K. Here P fixes Z(K).
+-- Lift to a central extension and pass to a minimal central section.
+-- If the character extends, its inertia group gives a smaller problem
+-- with the same regularity test. Both fixed and moved sections work.
+-- This proves the normalizer assertion for squarefree |K|. The full
+-- assertion still needs the case of fully ramified central sections
+-- in the character correspondence of Howlett–Isaacs §3.
 #check IsCentralType.exists_projective_basis
 #check IsCentralType.exists_cyclic_central_extension
 #check ProjectiveRep.character_extensionRepresentation_ne_zero_iff
@@ -792,6 +802,8 @@ end
 #check HasHowlettIsaacsPrime.of_factorial
 #check HasHowlettIsaacsPrime.alternating
 #check HasHowlettIsaacsPrime.of_table
+#check HasHowlettIsaacsPrime.of_mulEquiv
+#check HasHowlettIsaacsPrime.psl2
 #check exists_radical_section
 #check IsCentralType.MinimalCounterexample.not_satisfiesCp
 #check IsCentralType.MinimalCounterexample.component_primes
@@ -800,6 +812,28 @@ end
 #check IsCentralType.MinimalCounterexample.nilpotent_radical
 #check IsCentralType.MinimalCounterexample.exceptional_component
 #check IsCentralType.isSolvable_of_howlett_isaacs
+#check exists_nonnilpotent_layer
+#check exists_normal_nilpotent_complement
+#check normalizer_sup_complement
+#check IsCentralType.MinimalCounterexample.failed_normalizer
+#check IsCentralType.isSolvable_of_normalizers
+#check ProjectiveRep.isSimpleRing_iff_no_regular
+#check ProjectiveRep.InvariantWeight
+#check ProjectiveRep.NoRegularCosets
+#check IsCentralType.exists_relative_lift
+#check ProjectiveRep.isCentralType_of_no_regular_cosets
+#check ProjectiveRep.WeightInertia.noRegularCosets_iff
+#check ProjectiveRep.InvariantWeight.exists_extension
+#check ProjectiveRep.InvariantWeight.exists_weightInertia_of_coprime
+#check ProjectiveRep.InvariantWeight.pairing_dichotomy
+#check exists_central_chief_section
+#check coprime_section_dichotomy
+#check ProjectiveRep.CoprimeWeight.scalar_descent
+#check ProjectiveRep.CoprimeWeight.exists_fully_ramified_failure
+#check ProjectiveRep.NoRegularCosets.isSquare
+#check IsCentralType.normalizer_of_squarefree
+#check IsCentralType.FullyRamifiedNormalizers
+#check IsCentralType.isSolvable_of_fully_ramified
 
 -- Corollary 7.12.24 · p. 160. Twists of kG up to gauge correspond bijectively to
 -- conjugacy classes of pairs (H,[ψ]) with [ψ] nondegenerate. The forward map uses

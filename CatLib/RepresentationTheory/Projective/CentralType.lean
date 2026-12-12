@@ -121,16 +121,17 @@ theorem extensionProjection_ker_eq_center :
 
 end ProjectiveRep
 
-namespace IsCentralType
 variable [Finite G] [IsAlgClosed k]
 
 /-- The nondegenerate twisted algebra gives projective operators which are
-a basis of the full endomorphism algebra on their irreducible column space. -/
-theorem exists_projective_basis (h : IsCentralType k G) :
-    ∃ (ψ : G → G → kˣ) (X : ProjectiveRep ψ) (_ : Nontrivial X.V)
+a basis of the full endomorphism algebra on their irreducible column space,
+with the prescribed multiplier. -/
+theorem ProjectiveRep.exists_basis_of_isSimpleRing {ψ : G → G → kˣ}
+    (hc : IsActionGroupoidCocycle (1 : G →* Equiv.Perm Unit) (fun _ => ψ))
+    (hs : IsSimpleRing (TwistedActionAlgebra.algebra _ _ hc)) :
+    ∃ (X : ProjectiveRep ψ) (_ : Nontrivial X.V)
       (b : Basis G k (End k X.V)), ∀ g, b g = X.ρ g := by
   let := Fintype.ofFinite G
-  obtain ⟨ψ, hc, hs⟩ := h
   let A := TwistedActionAlgebra.algebra _ _ hc
   let a := TwistedActionAlgebra.basis _ _ hc
   let : FiniteDimensional k A := Module.Finite.of_basis a
@@ -150,11 +151,21 @@ theorem exists_projective_basis (h : IsCentralType k G) :
           TwistedActionAlgebra.basis_mul _ _ hc ((),g) ((),h)
       rw [← map_mul, hm, map_smul] }
   let r : Unit × G ≃ G := ⟨Prod.snd, fun g ↦ ((),g), fun _ ↦ rfl, fun _ ↦ rfl⟩
-  refine ⟨ψ, X, inferInstanceAs (Nontrivial (Fin n → k)),
+  refine ⟨X, inferInstanceAs (Nontrivial (Fin n → k)),
     (a.reindex r).map e.toLinearEquiv, ?_⟩
   intro g
   rw [Basis.map_apply, Basis.reindex_apply]
   rfl
+
+namespace IsCentralType
+
+/-- A group of central type has a projective representation whose
+operators form a basis of its endomorphism algebra. -/
+theorem exists_projective_basis (h : IsCentralType k G) :
+    ∃ (ψ : G → G → kˣ) (X : ProjectiveRep ψ) (_ : Nontrivial X.V)
+      (b : Basis G k (End k X.V)), ∀ g, b g = X.ρ g := by
+  obtain ⟨ψ, hc, hs⟩ := h
+  exact ⟨ψ, ProjectiveRep.exists_basis_of_isSimpleRing hc hs⟩
 
 /-- EGNO 7.12.23, footnote 5. The group in EGNO is the quotient by the cyclic
 center of a finite group of central type in the ordinary character-theoretic

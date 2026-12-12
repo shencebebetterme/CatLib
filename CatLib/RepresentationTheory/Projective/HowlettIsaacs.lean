@@ -50,12 +50,12 @@ variable {k : Type u} [Field k] {G : Type v} [Group G] [Finite G]
 
 namespace MinimalCounterexample
 
-/-- Step 1. A proper supplement of central type would already have
-solvable image equal to the quotient by the solvable radical. -/
-theorem nilpotent_radical (m : MinimalCounterexample k G)
-    (supp : HasRadicalSupplements.{u, v} k) : Group.IsNilpotent (solvableRadical G) := by
-  by_contra nn
-  obtain ⟨I, c, ne, top⟩ := supp G m.central nn
+/-- A proper supplement to the radical in a minimal counterexample
+cannot itself be of central type. -/
+theorem not_centralType_supplement (m : MinimalCounterexample k G)
+    (I : Subgroup G) (ne : I ≠ ⊤) (top : I ⊔ solvableRadical G = ⊤) :
+    ¬ IsCentralType k I := by
+  intro c
   have lt : Nat.card I < Nat.card G := by
     rw [← I.index_mul_card]
     exact lt_mul_of_one_lt_left Nat.card_pos (one_lt_index_of_ne_top ne)
@@ -69,6 +69,14 @@ theorem nilpotent_radical (m : MinimalCounterexample k G)
     exact top
   let := Group.isSolvable_of_surjective onto
   exact m.nonsolvable (Group.isSolvable_of_subgroup_quotient R)
+
+/-- Step 1. A proper supplement of central type would already have
+solvable image equal to the quotient by the solvable radical. -/
+theorem nilpotent_radical (m : MinimalCounterexample k G)
+    (supp : HasRadicalSupplements.{u, v} k) : Group.IsNilpotent (solvableRadical G) := by
+  by_contra nn
+  obtain ⟨I, c, ne, top⟩ := supp G m.central nn
+  exact m.not_centralType_supplement I ne top c
 
 variable [IsAlgClosed k]
 
