@@ -2,6 +2,7 @@ module
 
 public import CatLib.TwoCategory.Gray.Braided.Adjoint
 public import CatLib.TwoCategory.Gray.Braided.Compare
+public import CatLib.TwoCategory.Gray.Braided.Fusion
 public import CatLib.TwoCategory.Gray.Braided.Reverse
 public import CatLib.TwoCategory.Center.Action
 public import CatLib.TwoCategory.Center.Ambient

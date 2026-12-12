@@ -113,3 +113,9 @@ open CategoryTheory CatLib CatLib.TwoCategory
 #check HigherCenter.particleEquiv
 #check HigherCenter.doubleSlide_eq_framedS
 #check HigherCenter.complex_transparent_iff
+#check Gray.Braiding.loop_symmetry_of_braiding
+#check Gray.BraidedFusion.omega
+#check Gray.BraidedFusion.omega_sMatrix_rank
+#check Gray.BraidedFusion.omega_modular_iff_vec
+#check Gray.BraidedFusion.canonical_modular_iff
+#check Gray.IsFusion.no_braiding_of_nondegenerate_loops

@@ -7,6 +7,7 @@ import CatLib.TwoCategory.HigherCenters
 
 open CategoryTheory CatLib.TwoCategory
 #check Gray.Braiding.centralFullyFaithful
+#check Gray.BraidedFusion.omega_sMatrix_rank
 #check HigherCenter.centerToEnd
 #check HigherCenter.Bitorsor.braidedCenters
 #check Gray.Ordered.Alg.braidedCenterEquivalence
@@ -23,6 +24,14 @@ The comparison theorems have different hypotheses. Choose the row that matches t
 | A commuting pair of simply transitive group actions | [Braided transport](Center/Invariance.lean) | Scalar centers with fixed $K$. The [balanced products](Center/Balanced.lean) are products of bisets. |
 | Algebra corners in a partially ordered monoid with monotone multiplication | [Braided Morita equivalence](Morita/Ordered/Center/Gray.lean) | Inverse bimodules give an equivalence of ordinary Drinfeld centers and a braided biequivalence of their locally discrete lifts. |
 | Abelian surface and particle groups with a bicharacter | [Framed pairing](Pairing/Trace.lean) and [orthogonal splitting](Pairing/Factorization.lean) | A pointed Gray monoid with scalar 2-cells. Finiteness hypotheses enter the duality and matrix theorems. |
+
+## Ordinary loops and higher pairings
+
+For any braided Gray monoid, [the first hexagon](Gray/Braided/LoopUnit.lean) makes the crossing at the pair of tensor units idempotent up to isomorphism. It is also an equivalence, so it is isomorphic to the identity. Straightening that component and applying [pseudonaturality](Gray/Braided/Loops.lean) shows that the existing Eckmann–Hilton braiding on loops is symmetric. There is no extra normalization hypothesis.
+
+[Gray.BraidedFusion](Gray/Braided/Fusion.lean) combines a fusion 2-category in CatLib's Gray convention with a braiding. Over an algebraically closed field its loops form a symmetric fusion category. For **any** ribbon structure on the loops, $S_{ij}=d_i d_j$ for the pivotal dimensions $d_i$. The unit entry is one, so this ordinary S-matrix has rank exactly one. If a fusion 2-category has Müger nondegenerate loops with more than one simple class, it admits no Gray braiding.
+
+In characteristic zero, the loops are modular exactly when they are linearly braided equivalent to finite-dimensional vector spaces. The [client](../../Tests/TwoBraidedFusion.lean) also applies the criterion to the canonical identity twist. This explains why the higher framed pairing below uses a surface and a loop as its two inputs.
 
 ## Why the center comparison works
 
@@ -74,10 +83,11 @@ The comparison and transport examples do not prove the corresponding theorems fo
 lake build CatLib.TwoCategory.HigherCenters papers.Influential.HigherCenters
 foreach ($name in 'GrayBraided','GrayHalf','TwoCenter','TwoAmbient','TwoRealization',
     'TwoBraided','TwoBitorsor','OrderedCenter','TwoInvariance','TwoTransparency',
-    'TwoPairing','TwoFactorization','InfluentialHigherCenters') {
+    'TwoPairing','TwoFactorization','GraySymmetricLoops','GrayLoopUnit',
+    'TwoBraidedFusion','InfluentialHigherCenters') {
     lake env lean -DautoImplicit=false "Tests/$name.lean"
     if ($LASTEXITCODE) { throw "$name failed" }
 }
 ```
 
-The twelve subject clients contain 215 axiom checks. The [paper client](../../Tests/InfluentialHigherCenters.lean) checks all 89 declarations in the [reader](../../papers/Influential/HigherCenters.lean).
+The fifteen subject clients contain 253 axiom checks. The [paper client](../../Tests/InfluentialHigherCenters.lean) checks all 95 declarations in the [reader](../../papers/Influential/HigherCenters.lean).

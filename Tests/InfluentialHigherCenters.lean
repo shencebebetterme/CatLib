@@ -116,3 +116,9 @@ end
 #print axioms HigherCenter.particleEquiv
 #print axioms HigherCenter.doubleSlide_eq_framedS
 #print axioms HigherCenter.complex_transparent_iff
+#print axioms Gray.Braiding.loop_symmetry_of_braiding
+#print axioms Gray.BraidedFusion.omega
+#print axioms Gray.BraidedFusion.omega_sMatrix_rank
+#print axioms Gray.BraidedFusion.omega_modular_iff_vec
+#print axioms Gray.BraidedFusion.canonical_modular_iff
+#print axioms Gray.IsFusion.no_braiding_of_nondegenerate_loops
