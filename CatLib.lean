@@ -1,5 +1,8 @@
 module
 
+public import CatLib.HopfAlgebra.FiniteModuleRep.RibbonCounterexample
+public import CatLib.HopfAlgebra.FiniteModuleRep.RibbonFiniteCounterexample
+public import CatLib.TensorCategory.Center.FiniteMoritaCriterion
 public import CatLib.RepresentationTheory.Projective.Centralizer
 public import CatLib.HopfAlgebra.Weak.Ordinary
 public import CatLib.TensorCategory.Reconstruction.Weak.Reconstruction

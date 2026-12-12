@@ -48,7 +48,7 @@ def dualHomEquiv (Z : Center C) : ModuleCentralFamily M Z ≃
 end ModuleCentralFamily
 
 namespace FullCenter
-variable (k : Type*) [Field k] {C : Type*} [Category* C] [FusionCategory k C]
+variable (k : Type*) [Field k] {C : Type*} [Category* C] [FiniteTensorCategory k C]
   {A : C} [MonObj A] (P : FullCenter A)
 local notation "M" => RightModules A
 local notation "D" => DualModuleCategory C M k

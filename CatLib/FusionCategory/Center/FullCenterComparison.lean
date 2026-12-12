@@ -46,7 +46,7 @@ theorem isIso_of_map_comp_bijective {C D : Type*} [Category* C] [Category* D]
   rw [← hu, eq, F.map_id]
 
 namespace FullCenter
-variable (k : Type*) [Field k] {C : Type*} [Category* C] [FusionCategory k C]
+variable (k : Type*) [Field k] {C : Type*} [Category* C] [FiniteTensorCategory k C]
     {A : C} [MonObj A] (P : FullCenter A)
 local notation "M" => RightModules A
 local notation "D" => DualModuleCategory C M k
