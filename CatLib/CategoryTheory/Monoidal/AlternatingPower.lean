@@ -103,7 +103,7 @@ def comparison (X : C) : ∀ n, obj (F.obj X) n ≅ F.obj (obj X n)
 
 omit [Preadditive C] [Preadditive D] [MonoidalPreadditive C] [MonoidalPreadditive D]
   [F.Additive] in
-private theorem map_swap (X V : C) :
+theorem map_swap (X V : C) :
     rightSwap (F.obj X) (F.obj V) ≫ μ F V X ▷ F.obj X ≫ μ F (V ⊗ X) X =
     μ F V X ▷ F.obj X ≫ μ F (V ⊗ X) X ≫ F.map (rightSwap X V) := by
   rw [rightSwap, rightSwap, F.map_comp, F.map_comp, Functor.LaxMonoidal.associativity_assoc,

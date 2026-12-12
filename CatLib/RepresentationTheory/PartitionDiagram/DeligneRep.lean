@@ -25,7 +25,7 @@ def rows {k : Type*} [Field k] (t : k) : Row t ⥤ DeligneRep t :=
 
 variable (k : Type) [Field k] (n : ℕ)
 
-local instance : IsIdempotentComplete (FDRep k (Equiv.Perm (Fin n))) := by
+local instance representationsSplit : IsIdempotentComplete (FDRep k (Equiv.Perm (Fin n))) := by
   rw [isIdempotentComplete_iff_hasEqualizer_of_id_and_idempotent]
   intros
   infer_instance

@@ -33,6 +33,10 @@ public import CatLib.RepresentationTheory.PartitionDiagram.Symmetry
 public import CatLib.FusionCategory.GoodReduction.PointedLiftingTheorem
 public import CatLib.FusionCategory.GoodReduction.LiftUniqueness
 public import CatLib.HopfAlgebra.Lifting.DiagonalCommutator
+public import CatLib.CategoryTheory.Monoidal.SchurTransport
+public import CatLib.CategoryTheory.Monoidal.OddLine
+public import CatLib.RepresentationTheory.PartitionDiagram.BraidedInterpolation
+public import CatLib.HopfAlgebra.Lifting.EtingofGelaki
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -810,8 +814,10 @@ open CategoryTheory MonoidalCategory
 -- commutative quotient by a nil ideal. Translations and Chevalley's
 -- theorem lift characters between finite stages. Gluing gives an even
 -- tensor isomorphism on every essentially small source, with no finite
--- generation hypothesis. General existence beyond fusion via a super
--- splitting algebra remains open.
+-- generation hypothesis. For existence, Schur vanishing bounds the
+-- number of independent lines after extension. For a nonzero dualizable
+-- object either it or its parity shift has all symmetric powers nonzero.
+-- Iterate splitting and specialize to obtain general existence.
 #check isSuperTannakian_of_symmetric_over
 #check Tannaka.SignedCoefficients.commutative_reduction
 #check MatrixCoefficient.Mixed.nontrivial
@@ -819,6 +825,10 @@ open CategoryTheory MonoidalCategory
 #check MatrixCoefficient.Mixed.exists_character
 #check MatrixCoefficient.Mixed.exists_evenIso
 #check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_essentiallySmall
+#check TensorPermutation.relation_of_zero_schurPoints
+#check TensorPermutation.HasRelation.map
+#check TensorPermutation.HasRelation.bound
+#check OddLine.split_alternative
 
 -- Proposition 9.11.6 · p. 303. In characteristic zero a symmetric tensor category
 -- of subexponential growth is Schur-finite. For every X, all sufficiently large
@@ -873,7 +883,7 @@ open CategoryTheory MonoidalCategory
 -- Definition 9.12.4 · p. 307. Each row is a finite set. Morphisms
 -- have a basis of partitions of the two rows. Gluing removes loops
 -- for the scalar t, while juxtaposition gives the symmetric tensor
--- product on rows. Take formal finite sums and split idempotents.
+-- product on rows. It extends to finite sums and idempotent summands.
 #check PartitionDiagram.Row
 #check PartitionDiagram.diagram_comp
 #check PartitionDiagram.glue_assoc
@@ -882,14 +892,18 @@ open CategoryTheory MonoidalCategory
 #check Idempotents.Karoubi
 #check PartitionDiagram.DeligneRep
 #check PartitionDiagram.rows
+#check KaroubiTensor.product
+#check KaroubiTensor.restrictIso
+#check KaroubiTensor.crossing
 
 -- Theorem 9.12.5 · p. 307. Partial proof. At n, specialize rows
 -- to finite-dimensional permutation representations on colorings.
 -- Matrices constant on simultaneous color orbits lift to diagrams.
--- The full additive functor extends to sums and idempotent summands.
--- The symmetric monoidal comparison after completion, nonabelianness,
--- partition labels, their images and polynomial dimensions, and
--- semisimplicity away from nonnegative integers remain.
+-- Multiplication of functions on disjoint sets of positions gives
+-- the tensor comparison. The full additive symmetric monoidal functor
+-- extends to sums and idempotent summands. Nonabelianness at n,
+-- partition labels, images and polynomial dimensions, and semisimplicity
+-- away from nonnegative integers remain.
 #check PartitionDiagram.orbitEquiv
 #check PartitionDiagram.evaluate_injective
 #check PartitionDiagram.exists_evaluate
@@ -897,6 +911,11 @@ open CategoryTheory MonoidalCategory
 #check PartitionDiagram.interpolate
 #check PartitionDiagram.interpolate_additive
 #check PartitionDiagram.interpolate_full
+#check PartitionDiagram.combineIso
+#check PartitionDiagram.tensor_natural
+#check PartitionDiagram.specializeBraided
+#check AdditiveEnvelope.completeBraided
+#check PartitionDiagram.interpolateBraided
 
 -- Remark 9.12.6 · p. 307. A nonzero orbit diagram maps to zero
 -- exactly when it prescribes more distinct blocks than available
@@ -1256,14 +1275,14 @@ open CategoryTheory MonoidalCategory
 #check FusionMultiplicity.Rules.Recoupling.unique_lift_of_dimension_ne_zero
 #check FusionMultiplicity.Rules.Recoupling.equivalent_lifts_of_dimension_ne_zero
 
--- Theorem 9.16.2 · p. 321. Partial proof. For a semisimple and
--- cosemisimple finite-dimensional Hopf algebra, the dimension is nonzero
--- in every characteristic. The antipode squares to the identity in
--- characteristic zero, for p > (dim H)² by Passman–Quinn, or given a
--- geometric Witt bialgebra lift. The antipode lifts automatically.
--- The infinitesimal coproduct obstruction admits a correction by a
--- derivation. Construct the successive lifts and their limit to settle
--- the remaining small positive characteristics.
+-- Theorem 9.16.2 · p. 321. For any finite-dimensional semisimple
+-- and cosemisimple Hopf algebra the antipode squares to the identity
+-- and the dimension is nonzero in the field. In positive characteristic
+-- pass to an algebraic closure, lift the matrix algebra and correct
+-- its coproduct successively over the Witt ring. The limiting bialgebra
+-- admits an antipode. Prove involutivity on the characteristic-zero
+-- generic fiber and descend it. Passman–Quinn gives the dimension
+-- assertion directly and a separate proof for p > (dim H)².
 #check IntegralPairing.antipode_four_of_semisimple_dual
 #check IntegralPairing.antipode_sq_eq_one
 #check IntegralPairing.trace_antipode_sq_eq_finrank
@@ -1274,6 +1293,12 @@ open CategoryTheory MonoidalCategory
 #check IntegralPairing.antipode_sq_and_finrank_of_geometric_lifting
 #check HopfLifting.cocycle_boundary
 #check HopfLifting.correct_obstruction
+#check HopfLifting.lift_coproduct
+#check HopfLifting.counit_identities
+#check HopfLifting.bialgebraLift
+#check hasWittBialgebraLift
+#check IntegralPairing.antipode_sq_and_finrank
+#check IntegralPairing.semisimple_pair_iff
 
 /-! ### §9.17. Bibliographical notes -/
 
