@@ -15,6 +15,7 @@ public import CatLib.TensorCategory.CartanDegenerate
 public import CatLib.TensorCategory.ImageDimension
 public import CatLib.TensorCategory.PointedChevalley
 public import CatLib.TensorCategory.Semisimple.GrothendieckRing
+public import CatLib.TensorCategory.Semisimple.Recognition
 public import CatLib.TensorCategory.Semisimple.TensorUnitEnd
 public import CatLib.TensorCategory.Equivariantization
 public import CatLib.TensorCategory.Exactness.ProjectiveTensorPairing

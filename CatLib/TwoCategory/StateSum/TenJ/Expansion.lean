@@ -45,7 +45,7 @@ variable [CharZero k] [FiniteSemisimple k B] {E : Type*} {T : E × E × E → Ty
     [Fintype E] [∀ a, Fintype (T a)] (K : Geometry T ι σ)
 
 /-- State sum in arbitrary dependent bases and with arbitrary choices of
-surface closure. Inner sums are over all complete states above a fixed
+front or back source closure. Inner sums are over all complete states above a fixed
 colouring. The left side has no basis or closure parameter. -/
 theorem Geometry.partition_expansion (hs : S.Spherical)
     {κ : Coloring G T → ι → Type*} [∀ c i, Fintype (κ c i)]

@@ -8,12 +8,13 @@ public import CatLib.Models.GradedVec.Twist.Gauge
 
 /-! # The flux presentation of the higher twisted double
 
-The target of Kong, Tian and Zhou, Theorem 3.3, in CatLib's left module
-convention. A block is the bicategory of finite semisimple module
-categories over the twisted centralizer. We compute simple objects in a
-block and the braided category of the ordinary double of its coefficients.
-The comparison to half-braidings on a completed monoidal 2-category is a
-separate question.
+This is a left-module analogue of the blocks in Kong, Tian and Zhou,
+§3.1.2 and Theorem 3.3 (https://arxiv.org/abs/1905.04644). They use
+right modules. CatLib uses the same alternating insertion cochain and
+left modules over the resulting twisted centralizer category. We compute
+simple objects in a block and the braided category of the ordinary double
+of its coefficients. A comparison of module conventions, the equivalence
+with a completed center and the tensor product between blocks remain open.
 -/
 
 @[expose] public section

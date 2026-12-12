@@ -50,7 +50,7 @@ variable {ι σ : Type*} [Fintype ι] [Fintype σ] (N : Network G ι σ)
 /-- The scalar of the canonical associated state of this fixed labelling. -/
 def amplitude : k := N.frontValue S.planar h (bends S)
 
-/-- In the spherical case any choice of closure at each individual simplex
+/-- Under the sphericality test, either source closure at each simplex
 gives the same global contraction, for every choice of local bases. -/
 theorem amplitude_eq_sum (hs : S.Spherical) (back : σ → Bool) [DecidableEq ι]
     {κ : ι → Type*} [∀ i, Fintype (κ i)] (b : ∀ i, Module.Basis (κ i) k (N.tetra i).Pos) :

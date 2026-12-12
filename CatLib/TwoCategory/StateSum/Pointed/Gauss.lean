@@ -18,14 +18,15 @@ open scoped Classical
 
 variable {V G k : Type*} [Group G] [Field k] {C : Chain V}
 
-/-- A choice of internal pairings. The residual lists are the signed
-boundary, with repeated faces retained. -/
+/-- A signed boundary presentation. The difference of the lists agrees
+with that of the two boundary lists. This permits adding the same
+tetrahedron on both sides, even one outside the chain. -/
 structure Cut (C : Chain V) where
   pos : List (Tet V)
   neg : List (Tet V)
   balance : (boundary C true ++ neg).Perm (boundary C false ++ pos)
 
-/-- Only the consecutive edges of uncancelled tetrahedra are needed. -/
+/-- Consecutive edge slots of the chosen tetrahedra. -/
 def On (d : Cut C) (x y : V) : Prop :=
   ∃ t ∈ d.pos ++ d.neg, ∃ i : Fin 3, t i.castSucc = x ∧ t i.succ = y
 
@@ -187,8 +188,49 @@ theorem project_twice [CharZero k] (f : (Port d → G) → k)
     project d M (project d M f) (read d g) = project d M f (read d g) :=
   project_fixed d M _ _ (fun s => project_covariant d M f s h)
 
-/-- Boundary conditions that admit a flat extension through the region. -/
+/-- A flat extension, with no constraint on labels outside the region.
+See `admits_iff_ordinary` for slots supported on actual edges. -/
 def Admits (a : Port d → G) : Prop := ∃ g, Flat C g ∧ read d g = a
+
+omit [Fintype V] [Fintype G] in
+/-- An ordinary extension exists exactly when a flat extension exists
+and every observed slot outside the chain is labelled by the unit. -/
+theorem ordinary_iff (a : Port d → G) :
+    (∃ g : Ordinary C G, read d g.val.val = a) ↔
+      Admits d a ∧ ∀ i : Port d, ¬ Edge C i.val.1 i.val.2 → a i = 1 := by
+  constructor
+  · rintro ⟨g,rfl⟩
+    refine ⟨⟨g.val.val,g.val.property.flat,rfl⟩,fun i h => ?_⟩
+    change g.val.val i.val.1 i.val.2 = 1
+    by_cases e : i.val.1 = i.val.2
+    · rw [e,g.property]
+    · exact g.val.property.outside _ _ e h
+  · rintro ⟨⟨g,h,rfl⟩,z⟩
+    let f : FieldData V G := fun x y => if Edge C x y then g x y else 1
+    have l : Legal C f := by
+      constructor
+      · intro c hc i j k
+        simpa only [f,Edge.of_mem hc,↓reduceIte] using h c hc i j k
+      · intro x y _ n
+        simp [f,n]
+    have t (x : V) : f x x = 1 := by
+      by_cases e : Edge C x x
+      · exact l.flat.loop e
+      · simp [f,e]
+    refine ⟨⟨⟨f,l⟩,t⟩,funext fun i => ?_⟩
+    change f i.val.1 i.val.2 = g i.val.1 i.val.2
+    unfold f
+    split
+    · rfl
+    · next n => exact (z i n).symm
+
+omit [Fintype V] [Fintype G] in
+/-- On supported observations the flat fields and the ordinary colorings
+have the same boundary restrictions. -/
+theorem admits_iff_ordinary (s : ∀ i : Port d, Edge C i.val.1 i.val.2) (a : Port d → G) :
+    Admits d a ↔ ∃ g : Ordinary C G, read d g.val.val = a := by
+  rw [ordinary_iff]
+  exact ⟨fun h => ⟨h,fun i e => (e (s i)).elim⟩,And.left⟩
 
 /-- The finite gauge projector, acting by zero on forbidden boundary
 labels. Its domain contains all functions on the exposed edges. -/

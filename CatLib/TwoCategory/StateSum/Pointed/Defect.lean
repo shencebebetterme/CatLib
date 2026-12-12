@@ -3,14 +3,16 @@ module
 public import CatLib.TwoCategory.StateSum.Pointed.Boundary
 public import CatLib.TwoCategory.Structural.Rigidity.Restriction
 
-/-! # Folded interfaces and subgroup projectors
+/-! # Folded interfaces and subgroup constraints
 
 The wall condition is a monoidal gauge between the two restrictions
 to the common subgroup. It cancels the ratio of the two bulk
 amplitudes. A signed list of incident tetrahedra specifies its
 coupling to the boundary state spaces. Compare Wang–Li–Hu–Wan,
 *Gapped Boundary Theory of the Twisted Gauge Theory Model of
-Three-Dimensional Topological Orders*, on the subgroup constraint.
+Three-Dimensional Topological Orders*, equation (3.11)
+(https://arxiv.org/abs/1807.11083). Their boundary cochain is
+`α = j⁻¹` when `fourCoboundary j` is the restricted bulk cocycle.
 -/
 
 @[expose] public section
@@ -99,8 +101,9 @@ theorem subgroup_cancellation {S : Subgroup G} (t : Trivialization M.scalar S)
     amplitude M C (push S.subtype g) * counterterm t.j (boundarySlots C) (Function.uncurry g) = 1 := by
   rw [subgroup_stokes t h,counterterm_boundary,mul_inv_cancel]
 
-/-- Project onto the subgroup on each edge, and multiply by the
-inverse action on the signed interface tetrahedra. -/
+/-- Restrict to pairs of labels in the subgroup on each edge and
+weight them by the inverse action on the signed interface tetrahedra.
+This kernel may relate two different gauge groups. -/
 def kernel (W : Wall M N S) (T : List (Slot I)) (a : I → G) (b : I → H) : k :=
   if h : ∀ i, (a i,b i) ∈ S then
     (counterterm W.iso.scalar T (fun i => ⟨_,h i⟩)).val else 0

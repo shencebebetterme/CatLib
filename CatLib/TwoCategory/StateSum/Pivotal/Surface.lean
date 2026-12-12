@@ -90,7 +90,7 @@ def front (u : f ⟶ f) := S.planar.frontCell (S.positive X) u
 /-- Back surface evaluation `TrB(u)` using the source cup. -/
 def back (u : f ⟶ f) := S.planar.backCell (S.negative X) u
 
-/-- Equality on the identity strands, the sphericality test of DR 2.3.2. -/
+/-- Trace equality on identity strands as in DR 2.3.2. The pivotal laws of DR 2.2.4 are separate. -/
 def Spherical : Prop := ∀ (X : B) (u : 𝟙 X ⟶ 𝟙 X), S.front u = S.back u
 
 /-- The inner front strand can be evaluated first. -/
