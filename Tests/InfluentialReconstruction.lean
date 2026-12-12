@@ -1,0 +1,133 @@
+import papers.Influential.Reconstruction
+
+/-! # Applications of the reconstruction reader -/
+
+open CategoryTheory CatLib
+
+universe u
+
+section Comodules
+variable (k : Type u) [Field k] (C : Type*) [Category* C] [Abelian C] [Linear k C]
+    [EssentiallySmall.{u} C] [LocallyFinite k C]
+
+-- The same splitting hypothesis supplies a coalgebra realization and a square.
+example (h : IsSplit k C) :
+    ∃ A : Type u, ∃ (_ : AddCommGroup A) (_ : Module k A) (_ : Coalgebra k A),
+      IsPointedCoalgebra k A ∧ Nonempty (C ≌ FiniteRightComodule k A) := by
+  obtain ⟨A, a, m, c, p, e, _⟩ := exists_pointedCoalgebra_of_split k C h
+  exact ⟨A, a, m, c, p, ⟨e⟩⟩
+
+example (h : IsSplit k C) :
+    ∃ (P : Type (u+1)) (_ : Category.{u} P) (_ : Abelian P) (_ : Linear k P),
+      LocallyFinite k P ∧ Nonempty (DeligneTensorProduct.{u,u} k C C P) := by
+  obtain ⟨P, c, a, l, _, f, p⟩ := exists_deligneTensorProduct_of_split.{u,u} k C C h h
+  exact ⟨P, c, a, l, f, p⟩
+end Comodules
+
+section Duality
+variable {C D : Type*} [Category* C] [MonoidalCategory C] [Category* D] [MonoidalCategory D]
+    {F G : C ⥤ D} [F.LaxMonoidal] [F.OplaxMonoidal] [G.LaxMonoidal] [G.OplaxMonoidal]
+    [IsFrobeniusMonoidal F] [IsFrobeniusMonoidal G]
+    (a : F ⟶ G) [a.IsMonoidal] [IsComonoidal a]
+
+example (X Y : C) [ExactPairing X Y] {Z : D} (b c : Z ⟶ F.obj X)
+    (h : b ≫ a.app X = c ≫ a.app X) : b = c := by
+  letI := isIso_app_of_pairing a X Y
+  exact (cancel_mono (a.app X)).mp h
+
+example [RightRigidCategory C] : Nonempty (F ≅ G) := by
+  letI := isIso_of_monoidal_comonoidal a
+  exact ⟨asIso a⟩
+end Duality
+
+section Quasi
+variable {k H : Type*} [Field k] [Ring H] [Algebra k H] [FiniteDimensional k H]
+    (Q : QuasiBialgebra k H)
+
+-- One side of duals forces the other via the quasi-antipode on H itself.
+example :
+    letI := Q.monoidalCategory
+    RightRigidCategory (FiniteModuleRep k H) → Nonempty (RigidCategory (FiniteModuleRep k H)) := by
+  letI := Q.monoidalCategory
+  intro d
+  exact Q.isQuasiHopf_iff_rigid.mp (Q.isQuasiHopf_iff_rightRigid.mpr ⟨d⟩)
+
+example :
+    letI := Q.monoidalCategory
+    RightRigidCategory (FiniteModuleRep k H) → ∃ s : QuasiAntipode Q, Function.Bijective s.S := by
+  letI := Q.monoidalCategory
+  intro d
+  let s := Q.quasiAntipodeOfRightRigid d
+  exact ⟨s, s.bijective⟩
+end Quasi
+
+section Hopf
+variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
+
+example : Module.finrank k H ∣ Module.finrank k (QuantumDouble.Presented k H) := by
+  rw [QuantumDouble.finrank_presented, sq]
+  exact dvd_mul_right _ _
+
+example {B : Type*} [Ring B] [HopfAlgebra k B] (f : B →ₐc[k] H) (hf : Function.Injective f) :
+    Module.finrank k B ∣ Module.finrank k (QuantumDouble.Presented k H) := by
+  rw [QuantumDouble.finrank_presented, sq]
+  exact dvd_mul_of_dvd_left (finrank_dvd_of_injective_bialgHom_of_field k f hf) _
+
+example [CharZero k] (h : IsCosemisimpleCoalgebra k H) (X : FiniteModuleRep k H) :
+    IsSemisimpleRing H ∧ IsFiniteSemisimple X := by
+  have hs := (IntegralPairing.cosemisimple_iff_involutive k H).mp h
+  exact ⟨(IntegralPairing.semisimple_pair_of_involutive k H hs).1,
+    (IntegralPairing.cosemisimple_iff_semisimple_representations k H).mp h X⟩
+end Hopf
+
+/-! ## Axiom audit -/
+
+#print axioms exists_pointedCoalgebra_of_split
+#print axioms exists_pointedCoalgebra
+#print axioms pointedCoalgebra_unique_of_presentations
+#print axioms FiniteRightComodule.deligne
+#print axioms exists_deligneTensorProduct_of_split
+#print axioms exists_deligneTensorProduct
+#print axioms exists_finiteAbelianDeligne
+#print axioms mapFrobeniusPairing
+#print axioms mapFrobeniusPairing_of_separable
+#print axioms IsFrobeniusMonoidal.map_whiskerRight_whiskerLeft
+#print axioms IsFrobeniusMonoidal.map_whiskerLeft_whiskerRight
+#print axioms isIso_of_pairing_maps
+#print axioms isIso_app_of_pairing
+#print axioms isIso_of_monoidal_comonoidal
+#print axioms BimoduleTensor.isSeparableFrobenius
+#print axioms FiberEnd.Weak.isWeakBialgebra
+#print axioms FiberEnd.Weak.isWeakAntipode
+#print axioms BimoduleTensor.weakHopf_of_system
+#print axioms BimoduleTensor.reconstruction
+#print axioms FiberEnd.quasiReconstruction_of_quasiFiber
+#print axioms FiberEnd.reconstructedQuasiAntipode
+#print axioms QuasiFiberTensorCategory.end_isQuasiHopf
+#print axioms QuasiFiberTensorCategory.classification
+#print axioms QuantumDouble.multiplicationEquiv
+#print axioms QuantumDouble.multiplicationEquiv_tmul
+#print axioms QuantumDouble.finrank_presented
+#print axioms QuantumDouble.doubleEquiv
+#print axioms QuantumDouble.presentedR_eq_sum
+#print axioms QuantumDouble.presentedQuasitriangular
+#print axioms QuantumDouble.center_fiberEquivalent
+#print axioms QuasiBialgebra.monoidalCategory
+#print axioms QuasiBialgebra.GaugeEquiv.quasiFiberEquivalent
+#print axioms QuasiAntipode.exactPairing
+#print axioms QuasiAntipode.rigidCategory
+#print axioms QuasiAntipode.isTensorCategory
+#print axioms QuasiAntipode.pullback
+#print axioms QuasiBialgebra.quasiAntipodeOfRightRigid
+#print axioms QuasiBialgebra.isQuasiHopf_iff_rightRigid
+#print axioms QuasiBialgebra.isQuasiHopf_iff_rigid
+#print axioms QuasiAntipode.bijective
+#print axioms QuasiBialgebra.Embedding.exists_free_basis
+#print axioms free_of_injective_bialgHom
+#print axioms finrank_dvd_of_injective_bialgHom_of_field
+#print axioms IntegralPairing.larson_radford
+#print axioms IntegralPairing.antipode_sq_eq_one
+#print axioms IntegralPairing.antipode_sq_of_cosemisimple
+#print axioms IntegralPairing.semisimple_pair_of_involutive
+#print axioms IntegralPairing.cosemisimple_iff_involutive
+#print axioms IntegralPairing.cosemisimple_iff_semisimple_representations
