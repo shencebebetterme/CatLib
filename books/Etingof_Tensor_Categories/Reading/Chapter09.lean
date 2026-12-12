@@ -19,6 +19,14 @@ public import CatLib.FusionCategory.Grading.PrimeSquareTransfer
 public import CatLib.FusionCategory.Witt.IntegralLagrangian
 public import CatLib.HopfAlgebra.QuasiRep.PrimeCyclic
 public import CatLib.HopfAlgebra.QuasiRep.GroupTheoreticalPrimePower
+public import CatLib.FusionCategory.Symmetric.ScalarSplitting
+public import CatLib.TensorCategory.Tannaka.SuperFiniteUniqueness
+public import CatLib.TensorCategory.Tannaka.TensorGeneratedUniqueness
+public import CatLib.FusionCategory.Dimension.BurnsideRibbon
+public import CatLib.FusionCategory.SuperWitt.BurnsideTransfer
+public import CatLib.FusionCategory.Grading.CategoricalBurnside
+public import CatLib.HopfAlgebra.WittBialgebraLift
+public import CatLib.HopfAlgebra.PassmanQuinn
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -712,15 +720,21 @@ open CategoryTheory MonoidalCategory
 
 -- Example 9.10.6 · p. 299. The symmetric algebra of an A-module is a commutative A-algebra.
 
--- Lemma 9.10.8 · p. 299. Partial proof. If the unit splits off after
--- scalar extension, every symmetric power survives. Conversely, in a
--- fusion category an object with all symmetric powers nonzero has a
--- nonzero even part. Trivializing that part gives a connected étale
--- splitting algebra. For arbitrary rigid modules over ind-algebras
--- EGNO uses the quotient of a symmetric algebra by one relation.
+-- Lemma 9.10.8 · p. 299. For a dualizable module, all symmetric powers
+-- survive iff the regular module splits off after a nonzero commutative
+-- extension. Work in the closed abelian category of modules, with a
+-- finitely presentable unit and countable products, coproducts and chains.
+-- Nonvanishing powers detect a nonnilpotent contraction. Inverting it
+-- makes the generator and the rescaled covector into splitting maps.
 #check AlternatingPower.symmetrizer_ne_zero_after_split
 #check Parity.symmetrizer_zero_of_odd
 #check symmetrizer_ne_zero_iff_etale_split
+#check exists_contraction_algebra
+#check retract_of_contraction
+#check symmetrizer_ne_zero_iff_split
+#check LocalModules.extensionEquivalence
+#check LocalModules.extensionMap
+#check LocalModules.symmetrizer_ne_zero_iff_extension
 
 -- Corollary 9.10.9 · p. 300. If dim(X) = d > 0, any i ≤ d copies of
 -- the unit split off after scalar extension. The even part of X has
@@ -777,18 +791,27 @@ open CategoryTheory MonoidalCategory
 #check QuasiTensorStructure.length_tensorPower_le
 #check QuasiTensorStructure.subexponentialGrowth
 
--- Theorem 9.11.4 · p. 302. Partial proof. Existence and uniqueness of
--- the super fiber functor hold in the fusion case over every algebraically
--- closed characteristic-zero field. Replace finite semisimplicity by
--- subexponential growth for the full theorem.
+-- Theorem 9.11.4 · p. 302. Partial proof. In characteristic zero over an
+-- algebraically closed field, existence holds in the fusion case. Uniqueness
+-- also holds for finite abelian categories and essentially small categories
+-- with finitely many tensor generators, without semisimplicity. General
+-- existence follows from the proposed 9.11.5 via the proved 9.11.6.
 #check isSuperTannakian_of_symmetric_over
-#check Tannaka.IsSuperFiberFunctor.exists_evenIso
+#check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_finite
+#check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_tensorGenerated
 
--- Theorem 9.11.5 · p. 302. Partial proof. Existence and uniqueness of a
--- super fiber functor hold in the fusion case. The general Schur-finite
--- case requires constructing and specializing a super splitting algebra.
+-- Theorem 9.11.5 · p. 302. Partial proof. Existence holds in the fusion
+-- case. For uniqueness the mixed coend has a nonzero commutative quotient.
+-- A character gives an even isomorphism, and finite tensor generation
+-- provides a character by the Nullstellensatz. Open are general existence
+-- via a super splitting algebra and uniqueness without finite generation.
 #check isSuperTannakian_of_symmetric_over
-#check Tannaka.IsSuperFiberFunctor.exists_evenIso
+#check Tannaka.SignedCoefficients.exists_commutative_quotient
+#check MatrixCoefficient.Mixed.nontrivial
+#check MatrixCoefficient.Mixed.finiteType_of_tensorGenerated
+#check MatrixCoefficient.Mixed.exists_evenIso
+#check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_represented
+#check Tannaka.IsSuperFiberFunctor.exists_evenIso_of_tensorGenerated
 
 -- Proposition 9.11.6 · p. 303. In characteristic zero a symmetric tensor category
 -- of subexponential growth is Schur-finite. For every X, all sufficiently large
@@ -1087,25 +1110,28 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §9.15. Burnside’s theorem for fusion categories -/
 
--- Lemma 9.15.1 · p. 317. Partial proof. For coprime simple dimensions the
--- normalized Hopf link is integral. A nonzero integral average of roots of
--- unity forces all monodromy eigenvalues of positive weight to agree.
--- The dichotomy holds over ℂ for every integral braided fusion category,
--- and over any algebraically closed characteristic-zero field given a ribbon
--- structure with positive integral simple dimensions. Remove that extra datum.
+-- Lemma 9.15.1 · p. 317. For coprime simple dimensions the normalized
+-- Hopf link is integral. A nonzero integral average of roots of unity
+-- forces the monodromy eigenvalues to agree. A common field of definition
+-- and descent of the positive ribbon structure give the dichotomy over
+-- every algebraically closed field of characteristic zero.
 #check normalized_link_isIntegral_of_coprime
 #check eq_of_integral_root_average_over
 #check FusionCenter.projectivelyCentralizes_or_link_eq_zero
 #check FusionCenter.integral_coprime_link
+#check IsWeaklyIntegralFusion.exists_positive_ribbon
+#check IsIntegralFusion.exists_positive_ribbon
+#check FusionCenter.integral_coprime_link_of_charZero
 
--- Corollary 9.15.2 · p. 317. Partial proof. Over ℂ, an integral nondegenerate
--- braided fusion category with a simple object of dimension pʳ > 1 contains
--- a nontrivial symmetric fusion subcategory. S-orthogonality gives a nonzero
--- link with coprime dimension, and the proper subcategory argument gives the
--- symmetric witness. The proof over other characteristic-zero fields remains.
+-- Corollary 9.15.2 · p. 317. An integral nondegenerate braided
+-- fusion category with a simple object of dimension pʳ > 1 contains a
+-- nontrivial symmetric fusion subcategory. S-orthogonality gives a nonzero
+-- link of coprime dimension. Apply the proper subcategory argument to
+-- a common braided form and transfer the symmetric subcategory.
 #check FusionCenter.exists_nonzero_link_prime_to
 #check FusionCenter.exists_proper_of_simple_prime_power
 #check exists_symmetric_of_prime_power_simple
+#check exists_symmetric_of_prime_power_simple_of_charZero
 
 -- Definition 9.15.3 · p. 318. Definition in prose. A slightly degenerate braided fusion category
 -- has symmetric center equivalent to sVec with its signed braiding.
@@ -1130,53 +1156,56 @@ open CategoryTheory MonoidalCategory
 #check SuperCenter.oddLine_multiplicity_tensor_dual
 #check SuperCenter.exists_odd_simple_outside_center
 
--- Proposition 9.15.6 · p. 318. Partial proof. Over ℂ a simple object of
--- dimension pʳ with p odd prime and r > 0 forces a nontrivial Tannakian
--- subcategory in a slightly degenerate integral fusion category. The vanishing
--- S-row gives a projectively centralizing partner. Passing to a proper
--- subcategory retains the prime-power simple, and descent ends at a genuine
--- Tannakian embedding. The general characteristic-zero base field remains.
+-- Proposition 9.15.6 · p. 318. A simple object of dimension pʳ with
+-- odd prime p and r > 0 forces a nontrivial Tannakian subcategory in a
+-- slightly degenerate integral fusion category. The vanishing S-row
+-- produces a projectively centralizing partner. The resulting Tannakian
+-- subcategory descends via the common braided form.
 #check FusionCenter.ribbonRowSum_of_not_transparent
 #check SuperCenter.exists_nontransparent_prime_to_partner
 #check exists_nontrivial_tannakian_of_symmetric
 #check SuperCenter.exists_tannakian_of_prime_power
+#check SuperCenter.exists_tannakian_of_prime_power_of_charZero
 
--- Proposition 9.15.7 · p. 319. An integral nondegenerate braided category
--- of dimension pᵃqᵇ > 1 contains a nonunit invertible simple. Partial proof.
--- Over ℂ the dimension argument gives either such a simple or a nontrivial
--- symmetric subcategory. In the latter case Burnside's theorem and a
--- nontrivial linear character produce the required simple. Extending the
--- symmetric-category and dimension arguments to all characteristic-zero
--- algebraically closed fields remains.
+-- Proposition 9.15.7 · p. 319. An integral nondegenerate braided
+-- category of dimension pᵃqᵇ > 1 contains a nonunit invertible simple.
+-- The dimension argument gives either such a simple or a nontrivial
+-- symmetric subcategory. In the latter case use Burnside's theorem
+-- and a nontrivial linear character.
 #check invertible_or_symmetric_of_two_prime_dimension
 #check FiniteGroupCharacter.solvable_of_card_dvd_two_prime_powers
 #check FiniteGroupRepresentations.exists_characterLine_of_two_prime_order
 #check exists_invertible_of_two_prime_dimension
+#check exists_invertible_of_two_prime_dimension_of_charZero
 
--- Lemma 9.15.8 · p. 319. Partial proof. In dimension 2ʳqˢ > 2 with exactly
--- two invertible classes, both are transparent. For slightly degenerate
--- integral C over ℂ, Corollary 9.15.5 and divisibility give a nontransparent
--- simple of dimension qᵉ with e > 0. Proposition 9.15.6 produces the actual
--- nontrivial Tannakian subcategory. Extend the argument to other fields.
+-- Lemma 9.15.8 · p. 319. In dimension 2ʳqˢ > 2 with exactly two
+-- invertible classes, both are transparent. For slightly degenerate
+-- integral C, Corollary 9.15.5 and divisibility give a nontransparent
+-- simple of dimension qᵉ with e > 0. Apply Proposition 9.15.6.
 #check SuperCenter.invertible_is_transparent_of_card_two
 #check SuperCenter.exists_odd_prime_power_simple
 #check SuperCenter.exists_tannakian_of_two_invertibles
+#check SuperCenter.exists_tannakian_of_two_invertibles_of_charZero
 
--- Theorem 9.15.9 · p. 319. Every fusion category of FP dimension pʳqˢ is
--- solvable. Partial proof. Corollary 9.14.3 proves the prime-power case.
--- For a group-theoretical category over any algebraically closed field of
--- characteristic zero, its pointed Morita partner has the same FP dimension.
--- The two-prime group theorem and the grading give a tower of cyclic extensions.
--- This includes Rep(G), while the construction for Vec_G^ω works in arbitrary
--- characteristic. In the nonintegral reduction the authors' correction invokes 9.8.5(i).
--- For integral categories the cyclic Tannakian reduction and induction remain. The Morita
--- transport needed in the induction is 9.8.3.
+-- Theorem 9.15.9 · p. 319. Every fusion category of FP dimension
+-- pʳqˢ is solvable. In the nonintegral case use a faithful binary
+-- grading and 9.8.5(i), as in the authors' correction. In the integral
+-- case the center is nilpotent or contains a nontrivial Tannakian
+-- subcategory. The first case is group-theoretical. In the second
+-- pass to a graded Morita partner and induct on the smaller dimension
+-- of its neutral component. Use 9.8.3 to transport the resulting tower.
 #check FusionGrading.exists_morita_extension
 #check solvable_of_primePower_of_charZero
 #check cyclicallyNilpotent_of_pointed_two_prime_dimension
 #check IsGroupTheoreticalFusion.solvable_of_two_prime_dimension
 #check TwistedGradedVec.cyclicallyNilpotent_of_two_prime_order
 #check FiniteGroupRepresentations.solvable_of_two_prime_order
+#check integral_or_binary_grading
+#check nilpotent_or_tannakian_of_two_prime_dimension
+#check FusionGrading.solvable_of_two_prime
+#check exists_graded_partner_of_tannakian
+#check solvable_of_two_prime_tannakian
+#check solvable_of_two_prime_dimension
 
 /-! ### §9.16. Lifting theory -/
 
@@ -1187,13 +1216,21 @@ open CategoryTheory MonoidalCategory
 -- structure maps over the local domain and prove obstruction vanishing and uniqueness.
 #check PointedFusionCategory.good_reduction
 
--- Theorem 9.16.2 · p. 321. Partial proof. For a finite-dimensional semisimple and
--- cosemisimple Hopf algebra the fourth antipode power is the identity over every
--- field. In characteristic zero its square is the identity and the dimension is
--- nonzero. In positive characteristic the full statement uses the lifting theorem.
+-- Theorem 9.16.2 · p. 321. Partial proof. For a semisimple and
+-- cosemisimple finite-dimensional Hopf algebra, the dimension is nonzero
+-- in every characteristic. The antipode squares to the identity in
+-- characteristic zero, for p > (dim H)² by Passman–Quinn, or given a
+-- geometric Witt bialgebra lift. The antipode lifts automatically.
+-- The general small positive characteristic case still needs existence
+-- of the lift or an independent proof of involutivity.
 #check IntegralPairing.antipode_four_of_semisimple_dual
 #check IntegralPairing.antipode_sq_eq_one
 #check IntegralPairing.trace_antipode_sq_eq_finrank
+#check IntegralPairing.finrank_ne_zero_of_semisimple_pair
+#check IntegralPairing.antipode_sq_of_large_char
+#check HasWittBialgebraLift
+#check AntipodeLifting.of_special_fiber
+#check IntegralPairing.antipode_sq_and_finrank_of_geometric_lifting
 
 /-! ### §9.17. Bibliographical notes -/
 

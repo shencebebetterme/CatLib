@@ -1,9 +1,7 @@
 module
 
-public import CatLib.CategoryTheory.Monoidal.OperatorCharacter
+public import CatLib.CategoryTheory.Monoidal.OperatorDetection
 public import CatLib.CategoryTheory.Monoidal.OperatorRadical
-public import CatLib.CategoryTheory.Monoidal.OperatorRealization
-public import CatLib.CategoryTheory.Monoidal.TruncatedSymmetric
 public import CatLib.FusionCategory.Symmetric.PositiveOver
 public import CatLib.FusionCategory.Symmetric.OperatorFiniteValues
 
@@ -38,27 +36,7 @@ theorem exists_nonnilpotent_pair_over (k : Type*) [Field k] [IsAlgClosed k] [Cha
     (X : C) (hs : ∀ n, symmetrizer k X n ≠ 0) :
     ∃ (W : ℕ → C) (a : OperatorFamily W X) (b : OperatorFamily W (Xᘁ : C)),
       CommutingPair a b ∧ ¬ IsNilpotent (scalar k W ((a.product b).pre (η_ X (Xᘁ)))) := by
-  have stage (n : ℕ) := exists_commuting_operators (lower k X n) (raise k X n)
-    (lower_comm k X n) ((operatorsCommute_self_iff _).mp (raise_comm k X n))
-  choose W a b ι l r c inj zero val using stage
-  let a' : OperatorFamily W X := a
-  let b' : OperatorFamily W (Xᘁ : C) := b
-  let t := scalar k W ((a'.product b').pre (η_ X (Xᘁ)))
-  refine ⟨W, a', b', ⟨l,r,c⟩, ?_⟩
-  rintro ⟨n,hn⟩
-  have calc_step (i : ℕ) : ι n ((step k X n)^[i] (𝟙 _)) =
-      ι n (𝟙 _) ≫ (t n ^ i).asHom := by
-    induction i with
-    | zero => exact (Category.comp_id _).symm
-    | succ i ih =>
-      rw [Function.iterate_succ_apply', step, val, ih, pow_succ']
-      exact Category.assoc _ _ _
-  have e : t n ^ n = 0 := by
-    simpa only [Pi.pow_apply, Pi.zero_apply] using congrFun hn n
-  apply iterate_ne_zero k X n (hs n)
-  apply inj n
-  rw [calc_step, e, zero]
-  exact Limits.comp_zero
+  exact exists_nonnilpotent_pair_of_dual k X hs
 
 /-- Every nonzero object has a family surviving the radical of some
 character. All stages of the construction are objects of `C`. -/
