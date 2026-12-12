@@ -1,5 +1,7 @@
 module
 
+public import CatLib.HopfAlgebra.Takeuchi
+
 public import CatLib.TensorCategory.Crossed.TwistedLocalBraiding
 
 public import CatLib.FusionCategory.Pointed.DiagonalQuotient

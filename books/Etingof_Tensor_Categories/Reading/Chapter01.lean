@@ -1,5 +1,7 @@
 module
 
+public import CatLib.HopfAlgebra.Takeuchi
+
 public import CatLib.CategoryTheory.Abelian.TensorAdjunction
 public import CatLib.CategoryTheory.Abelian.ExternalEnd
 public import CatLib.CategoryTheory.Abelian.Gabber
@@ -428,12 +430,24 @@ end
 
 -- Theorem 1.9.15 · p. 14. An essentially small locally finite category over the book's
 -- algebraically closed field is equivalent to finite comodules for a pointed coalgebra, unique up
--- to isomorphism. In finite dimension this gives a unique basic algebra. Partial proof. The finite
--- case has a basic algebra, unique up to k-algebra isomorphism. Take Hom from the sum of simple
--- covers and reconstruct by 1.10.1. More generally, any exact faithful k-linear functor taking
--- simples to lines gives a pointed coend. For an unrestricted locally finite source the
--- ind-completion argument constructing the functor and proving uniqueness of the pointed coalgebra
--- is still missing.
+-- to isomorphism. In finite dimension this gives a unique basic algebra. Take injective envelopes
+-- of the simples in Ind(Cᵒᵖ). The associated exact functor to vector spaces takes simples to lines,
+-- so 1.10.1 gives a pointed coalgebra. Mixed matrix coefficients identify any two such functors,
+-- hence the coalgebras. The proof works more generally when all simples are split.
+#check maximal_mono_restriction
+#check exists_injective_envelope
+#check RestrictedHom.simple_ind
+#check RestrictedHom.cover_op
+#check RestrictedHom.finrank_rep
+#check SimpleLine.finite
+#check SimpleLine.faithful
+#check exists_simpleLine_functor
+#check exists_pointedCoalgebra_of_split
+#check exists_pointedCoalgebra
+#check MatrixCoefficient.simpleCoefficients_independent
+#check MatrixCoefficient.simpleLine_unique
+#check pointedCoalgebra_unique
+#check pointedCoalgebra_unique_of_presentations
 #check FiniteAbelianCategory.basicGenerator
 #check FiniteAbelianCategory.basicFiber
 #check FiniteAbelianCategory.finrank_basicFiber_obj_simple

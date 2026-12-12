@@ -59,15 +59,12 @@ theorem exists_restriction {X Y : C} (finite : HasFiniteLength X) (p : X ⟶ Y) 
   rw [← eq]
   infer_instance
 
-variable (k : Type*) [Field k] [Linear k C]
-
-/-- Every map from an essential extension of S to another simple object
-factors uniquely through S. -/
-def homToSimpleEquiv {P S : C} [Simple S] {p : P ⟶ S} (hp : IsEssentialEpi p)
-    (T : C) [Simple T] : (S ⟶ T) ≃ₗ[k] (P ⟶ T) := by
+/-- A simple quotient of P factors through its essential simple quotient S.
+This also applies in the opposite of an ind-category, without a chosen
+linear structure there. -/
+theorem factors {P S T : C} [Simple S] [Simple T] {p : P ⟶ S}
+    (hp : IsEssentialEpi p) (f : P ⟶ T) : ∃ g : S ⟶ T, p ≫ g = f := by
   let := hp.epi
-  refine LinearEquiv.ofBijective (Linear.leftComp k T p) ⟨fun _ _ h => (cancel_epi p).mp h, ?_⟩
-  intro f
   by_cases hf : f = 0
   · exact ⟨0, by simp [hf]⟩
   let := epi_of_nonzero_to_simple hf
@@ -80,7 +77,17 @@ def homToSimpleEquiv {P S : C} [Simple S] {p : P ⟶ S} (hp : IsEssentialEpi p)
   let : Epi g := epi_of_epi_fac hfg
   have ng : g ≠ 0 := fun h => id_nonzero S ((cancel_epi g).mp (by simp [h]))
   let := isIso_of_hom_simple ng
-  exact ⟨inv g, by change p ≫ inv g = f; simp [← hfg]⟩
+  exact ⟨inv g, by simp [← hfg]⟩
+
+variable (k : Type*) [Field k] [Linear k C]
+
+/-- Every map from an essential extension of S to another simple object
+factors uniquely through S. -/
+def homToSimpleEquiv {P S : C} [Simple S] {p : P ⟶ S} (hp : IsEssentialEpi p)
+    (T : C) [Simple T] : (S ⟶ T) ≃ₗ[k] (P ⟶ T) := by
+  let := hp.epi
+  refine LinearEquiv.ofBijective (Linear.leftComp k T p) ⟨fun _ _ h => (cancel_epi p).mp h, ?_⟩
+  exact hp.factors
 
 /-- Deligne 2.15. The sum of the dimensions of Hom(S,T) over the
 composition factors T bounds Hom(P,X) uniformly in the essential cover P. -/
