@@ -1,6 +1,7 @@
 module
 
 public import CatLib.TwoCategory.Local.Adjoints
+public import CatLib.TwoCategory.Local.SimpleMorphism
 public import CatLib.TwoCategory.Local.Semisimple
 public import CatLib.TwoCategory.Local.TwoVect.Regular
 
@@ -24,20 +25,8 @@ variable {k : Type w} [Field k] [IsAlgClosed k] [CharZero k] {C : Type t} [Categ
   (M N : BraidedModCat.{v,u} k C)
 
 /-- The forgetful functor preserves and reflects simple 1-cells. -/
-theorem simple_iff (F : M ⟶ N) : Simple F ↔ Simple F.obj := by
-  let P := preserves M N
-  let : P.ι.PreservesMonomorphisms := P.preservesMonomorphisms_ι_of_isNormalEpiCategory
-  constructor
-  · intro h
-    constructor
-    intro Y f _
-    let Y' : P.FullSubcategory := ⟨Y, P.prop_of_mono f F.property⟩
-    let f' : Y' ⟶ F := P.homMk f
-    let : P.ι.ReflectsMonomorphisms := Functor.reflectsMonomorphisms_of_faithful _
-    let : Mono f' := P.ι.mono_of_mono_map (show Mono (P.ι.map f') from inferInstanceAs (Mono f))
-    change IsIso (P.ι.map f') ↔ P.ι.map f' ≠ 0
-    rw [isIso_iff_of_reflects_iso f' P.ι, ne_eq, P.ι.map_eq_zero_iff, Simple.mono_isIso_iff_nonzero]
-  · exact fun h => @Functor.simple_of_simple_obj _ _ _ _ _ _ P.ι _ _ _ _ F h
+theorem simple_iff (F : M ⟶ N) : Simple F ↔ Simple F.obj :=
+  Local.simple_iff (preserves M N) F
 
 /-- Simplicity of a braided module category is detected on the underlying module. -/
 theorem simpleObject_iff : SimpleObject M ↔ SimpleObject M.base :=
