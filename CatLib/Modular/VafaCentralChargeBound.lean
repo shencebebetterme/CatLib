@@ -15,19 +15,26 @@ variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] {C : Type*} [Categor
   (hm : r.IsModular k)
 local notation "I" => SimpleClass C
 
+/-- A bound on the least common order of the diagonal entries gives
+a period of the twist matrix with the same divisibility bound. -/
+theorem exists_twistMatrix_period_of_integral {x : k}
+    (bound : IsIntegral ℤ (x / (Finset.univ.lcm fun i : I => orderOf (twistUnit k r i) : ℕ))) :
+    ∃ N : ℕ, 0 < N ∧ (Matrix.diagonal (twistScalar k r)) ^ N = 1 ∧ IsIntegral ℤ (x / N) := by
+  let N := Finset.univ.lcm fun i : I => orderOf (twistUnit k r i)
+  refine ⟨N, Nat.pos_of_ne_zero (Finset.lcm_ne_zero_iff.mpr fun i _ =>
+    (twistUnit_isOfFinOrder k r i).orderOf_pos.ne'), ?_, bound⟩
+  have period (i : I) : twistScalar k r i ^ N = 1 := congrArg Units.val
+    (orderOf_dvd_iff_pow_eq_one.mp (Finset.dvd_lcm (Finset.mem_univ i)) : twistUnit k r i ^ N = 1)
+  rw [Matrix.diagonal_pow, ← Matrix.diagonal_one]
+  exact congrArg Matrix.diagonal (funext period)
+
 /-- A matrix period with the algebraic-integer bound of EGNO 8.18.2(i)
 under the squared-dimension divisibility used in its proof. -/
 theorem exists_twistMatrix_period {z : k} (hz : z^2 = ∑ i : I, ribbonSimpleDimensionOver k r i ^ 2)
     (codes : ∀ i : I, IsIntegral ℤ ((∑ j : I, ribbonSimpleDimensionOver k r j ^ 2) /
       ribbonSimpleDimensionOver k r i ^ 2)) :
-    ∃ N : ℕ, 0 < N ∧ (Matrix.diagonal (twistScalar k r)) ^ N = 1 ∧ IsIntegral ℤ (z^5 / N) := by
-  let N := Finset.univ.lcm fun i : I => orderOf (twistUnit k r i)
-  refine ⟨N, Nat.pos_of_ne_zero (Finset.lcm_ne_zero_iff.mpr fun i _ =>
-    (twistUnit_isOfFinOrder k r i).orderOf_pos.ne'), ?_, twistPeriod_divides_five_halves k r hz codes⟩
-  have period (i : I) : twistScalar k r i ^ N = 1 := congrArg Units.val
-    (orderOf_dvd_iff_pow_eq_one.mp (Finset.dvd_lcm (Finset.mem_univ i)) : twistUnit k r i ^ N = 1)
-  rw [Matrix.diagonal_pow, ← Matrix.diagonal_one]
-  exact congrArg Matrix.diagonal (funext period)
+    ∃ N : ℕ, 0 < N ∧ (Matrix.diagonal (twistScalar k r)) ^ N = 1 ∧ IsIntegral ℤ (z^5 / N) :=
+  exists_twistMatrix_period_of_integral k r (twistPeriod_divides_five_halves k r hz codes)
 
 include hm in
 /-- EGNO 8.18.2(ii). The order of either normalized Gauss sum divides

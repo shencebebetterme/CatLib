@@ -1,5 +1,8 @@
 module
 
+public import CatLib.TensorCategory.Center.FactorizableCenter
+public import CatLib.Modular.PremodularTwistBound
+public import CatLib.FusionCategory.Grading.MonodromyDirect
 public import CatLib.HopfAlgebra.FiniteModuleRep.RibbonCounterexample
 public import CatLib.HopfAlgebra.FiniteModuleRep.RibbonFiniteCounterexample
 public import CatLib.TensorCategory.Center.FiniteMoritaCriterion
@@ -361,12 +364,18 @@ open CategoryTheory MonoidalCategory
 #check FusionCenter.IsFactorizable
 #check FusionCenter.isFactorizable_iff
 
--- Proposition 8.6.3 · p. 209. Partial proof. The center of a finite tensor category is
--- factorizable. The fusion case in characteristic zero is known. In the general case, an
--- equivalence agreeing on both exterior inclusions suffices. The center-of-product and Morita
--- comparisons in the book must still be identified on these two inclusions.
+-- Proposition 8.6.3 · p. 209. The center of every finite tensor category is factorizable.
+-- Morita duality identifies the two exterior factors with the positive and negative
+-- sections. The printed statement omits finiteness, which its proof uses in 8.5.3.
+-- Partial proof. The result here covers the entire finite case in any characteristic.
 #check FusionCenter.braidedDeligneFactorization
 #check FusionCenter.isFactorizable_of_sections
+#check DeligneTensorProduct.centerComparison_isEquivalence
+#check InternalHochschild.RegularEnvelopingAction.regularPairIso
+#check InternalHochschild.RegularEnvelopingAction.negativeSection
+#check InternalHochschild.RegularEnvelopingAction.positiveSection
+#check FusionCenter.isFactorizable_center
+#check FusionCenter.exists_factorizable_center
 
 /-! ### §8.7. Module categories over braided tensor categories -/
 
@@ -792,11 +801,20 @@ open CategoryTheory MonoidalCategory
 -- through the three ways to couple the simple objects.
 #check Vafa.category_equations
 
--- Corollary 8.18.2 · p. 234. Partial proof. Part (ii) gives the full 4·rank·D^(5/2) bound
--- on the order of the normalized Gauss sum for modular categories. For (i), the weighted
--- Vafa equations bound each twist order by D²dᵢ in the algebraic integers. The full
--- D^(5/2) period follows if each D/dᵢ² is integral, in particular for modular categories.
--- The latter hypothesis can fail for a premodular category, so this does not finish (i).
+-- Corollary 8.18.2 · p. 234. In a premodular category the order of T divides
+-- D^(5/2) in the algebraic integers. In the modular case the order of the normalized
+-- Gauss sum divides 4·rank·D^(5/2). For (i) use the weighted Vafa equations for all
+-- characters, pair the equations for i and i*, and sum by column orthogonality.
+-- This avoids assuming D/dᵢ² integral, which fails already for the plane of Repℂ(S₃).
+#check BasedRingData.exists_orthogonal_characters
+#check Vafa.character_weighted_vafa
+#check Vafa.character_twist_tmul
+#check FusionTable.Laws.twistOrder_dvd_casimir_sq
+#check CharacterProjector.dual_quotient_is_dimension
+#check Vafa.period_of_codegrees
+#check FusionCenter.character_casimir_eq_dualCodegree
+#check FusionCenter.premodular_twistPeriod_divides_five_halves
+#check FusionCenter.exists_premodular_twistMatrix_period
 #check FusionCenter.twistOrder_divides_dimension_sq_mul_simple
 #check FusionCenter.exists_twistMatrix_period
 #check FusionCenter.modular_twistPeriod_divides_five_halves
@@ -1015,6 +1033,7 @@ open CategoryTheory MonoidalCategory
 #check ScalarMonodromy.of_isZero_left
 #check scalarMonodromyClasses
 #check scalarMonodromyGrading
+#check exists_scalarMonodromyGrading_iff
 
 -- Remark 8.22.2 · p. 247. For nonzero X, the degree-λ objects are exactly
 -- the λ-sector of the resulting grading. When X = 0 every scalar acts identically

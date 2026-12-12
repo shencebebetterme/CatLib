@@ -1,4 +1,4 @@
-import CatLib.FusionCategory.Grading.MonodromyGrading
+import CatLib.FusionCategory.Grading.MonodromyDirect
 
 #check CatLib.scalarMonodromyClasses
 #check CatLib.scalarMonodromyGrading
@@ -8,4 +8,4 @@ import CatLib.FusionCategory.Grading.MonodromyGrading
 #print axioms CatLib.scalarMonodromyClasses
 #print axioms CatLib.scalarMonodromyGrading
 #print axioms CatLib.scalarMonodromyGrading_spec
-
+#print axioms CatLib.exists_scalarMonodromyGrading_iff
