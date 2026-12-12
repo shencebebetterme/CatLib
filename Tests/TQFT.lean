@@ -19,3 +19,24 @@ example (i : ι) :
 #print axioms Ribbons.comparison_unique_on_colors
 #print axioms LinkDiagram.scalar_hopf
 #print axioms LinkDiagram.normalized_negative
+
+
+/-! The same import exposes the algebraic and finite gauge trace theorems. -/
+noncomputable section Blocks
+open ModularFunctor
+variable (k : Type*) [Field k] [IsAlgClosed k] (B : Type*) [Category* B]
+    [FusionCategory k B] [Fintype (SimpleClass B)]
+
+example (g : ℕ) (L : List B) : Module.Finite k (block k B g L) := block_finite k B g L
+example : block k B 1 [] ≃ₗ[k] (SimpleClass B → k) := torusCoordinates k B
+example (p : IsPointedTensorCategory (C := B)) (g : ℕ) :
+    Module.finrank k (block k B g []) = Fintype.card (SimpleClass B) ^ g :=
+  pointed_closed_finrank k p g
+
+end Blocks
+
+#print axioms ModularFunctor.marked_verlinde
+#print axioms ModularFunctor.FusionTree.surfaceEquiv
+#print axioms LinkDiagram.centerLens_periodic_iff
+#print axioms FiniteGauge.invariant_threeSphere
+#print axioms FiniteGauge.trace_identity

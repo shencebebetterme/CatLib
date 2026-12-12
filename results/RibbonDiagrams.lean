@@ -112,3 +112,27 @@ and accounts for the signature factor only.
 #check LinkingMatrix.normalized_slide
 #check LinkDiagram.normalized_positive
 #check LinkDiagram.normalized_negative
+
+
+/-! ## Split and lens surgery
+
+The split-diagram law has factor `D`. Surgery on the `p`-framed unknot
+computes the standard presentation of `L(p,1)`. In the center of a
+spherical fusion category the positive-framing values are normalized
+regular indicators and their least positive period is `FSexp(C)`.
+Presentation independence for arbitrary surgery links remains separate.
+-/
+#check LinkDiagram.surgery
+#check LinkDiagram.surgery_split
+#check LinkDiagram.lens
+#check LinkDiagram.lens_eq_sum
+#check LinkDiagram.lens_zero
+#check LinkDiagram.lens_one
+#check LinkDiagram.lens_neg_one
+#check LinkDiagram.lens_vacuum
+#check LinkDiagram.centerLens_modularWord
+#check LinkDiagram.centerLens_eq_regularIndicator
+#check LinkDiagram.centerLens_neg
+#check LinkDiagram.centerLens_eq_one_iff
+#check LinkDiagram.centerLens_periodic_iff
+#check LinkDiagram.centerLens_coprime

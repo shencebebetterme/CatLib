@@ -151,24 +151,30 @@ Complete this step before the simple-channel calculations in A5. It uses 0 and t
 
 ## 9B — Algebraic modular functors
 
+The [surface states reader](results/SurfaceStates.lean) collects the constructions below. The two sewing maps and the handle spectrum give independent proofs of block dimension identities. The [Verlinde client](Tests/Verlinde.lean) compares both cuts at genus two. The [signed client](Tests/MarkedBlocks.lean) recovers the three-point formula with a dualized incoming label.
+
 ### B1. Handle object and marked surface blocks
 
-- [ ] Specialize the existing `handleObject` to `H = ⨁ᵢ Xᵢ ⊗ Xᵢᘁ`. Construct its injections and projections and prove covariance under changes of representative and enumeration.
-- [ ] Use `ModularFunctor.surfaceBlock` to construct the finite-dimensional space
+- [x] Specialize the existing `handleObject` to `H = ⨁ᵢ Xᵢ ⊗ Xᵢᘁ`. Construct its injections and projections and prove covariance under changes of representative and enumeration.
+- [x] Use `ModularFunctor.surfaceBlock` to construct the finite-dimensional space
   `V(g,L) = Hom(𝟙, H^⊗g ⊗ X₁ ⊗ ⋯ ⊗ Xₙ)`
   with the actual bracketing used by the library. Make the action of label morphisms explicit.
-- [ ] Specify oriented marked boundary circles, incoming dual labels, cyclic orders and disconnected surfaces. Assign `k` to the empty surface and tensor products to disjoint unions.
-- [ ] Compute the vacuum sphere, disk, two-point sphere, pair of pants and unpunctured torus. Identify the torus basis using actual coevaluations with their normalization.
+- [x] Interpret an ordered list of signed boundary colors using their actual representatives and right duals in [MarkedBlocks](CatLib/TQFT/MarkedBlocks.lean).
+- [ ] Organize marked circles into cyclic orders and disconnected surfaces. Assign `k` to the empty surface and tensor products to disjoint unions.
+- [x] Compute the vacuum sphere, disk, two-point sphere, pair of pants and unpunctured torus. Identify the torus basis using actual coevaluations with their normalization.
 
 **Client test.** Realize `V(1,[]) ≃ₗ[k] (SimpleClass C → k)` and identify the annulus with the corresponding Hom space.
 
+**Pointed example.** [PointedBlocks](CatLib/TQFT/PointedBlocks.lean) uses invertibility of the coevaluation to identify the ordered block with functions from tuples of simple labels to the genus-zero block, even without a braiding. The [graded client](Tests/PointedBlocks.lean) tests the ordered charge constraint for cocycle-twisted graded vector spaces.
+
 ### B2. Construct the sewing maps
 
-- [ ] For a separating seam, specialize S1 to the two blocks, with the required rebracketings and explicit braid paths. Construct the linear inverse.
-- [ ] For a nonseparating seam, distribute Hom and tensor over the handle biproduct to prove
+- [x] For a separating seam, specialize S1 to the two blocks, with the required rebracketings and explicit braid paths. Construct the linear inverse.
+- [x] For a nonseparating seam, distribute Hom and tensor over the handle biproduct to prove
   `⨁ᵢ V(g,L ++ [Xᵢ,Xᵢᘁ]) ≃ₗ[k] V(g+1,L)`
   with the prescribed movement of the handle to its standard position.
-- [ ] Prove vacuum insertion and propagation, compatibility with orientation reversal, naturality in the remaining labels and compatibility with disjoint union.
+- [x] Prove [vacuum insertion and propagation](CatLib/TQFT/Vacuum.lean) at any specified position in the boundary list.
+- [ ] Prove compatibility with orientation reversal, naturality in the remaining labels and compatibility with disjoint union.
 - [ ] Prove that independently sewing two disjoint seams commutes after the canonical reindexing. Compare successive separating and nonseparating sewings on a common cut system.
 - [ ] Construct the duality pairing for opposite orientations. State whether the comparison uses the reverse ribbon category. Prove nondegeneracy and the sewing law for this pairing.
 
@@ -176,14 +182,16 @@ Complete this step before the simple-channel calculations in A5. It uses 0 and t
 
 ### B3. Fusion trees and generalized Verlinde formula
 
-- [ ] Build the direct sum over internal simple labels of tensor products of trivalent Hom spaces for a chosen fusion tree. Construct its equivalence with the categorical block by iterated sewing.
-- [ ] Identify changes of tree and adjacent exchanges with the actual F- and R-maps. Prove their matrix formulas with all fusion multiplicities.
-- [ ] Derive dimension recurrences for separating and nonseparating sewings. Identify the handle operator on the fusion ring with multiplication by `∑ᵢ [Xᵢ][Xᵢᘁ]`.
-- [ ] In the modular case diagonalize this operator with the categorical S-matrix. For `s = S / D` and outgoing simple labels prove
+- [x] Build the direct sum over internal simple labels of tensor products of trivalent Hom spaces for a chosen fusion tree. Construct its equivalence with the categorical block by iterated sewing.
+- [x] Identify changes of tree and adjacent exchanges with the actual F- and R-maps. Prove their matrix formulas with all fusion multiplicities.
+- [x] Derive dimension recurrences for separating and nonseparating sewings. Identify the handle operator on the fusion ring with multiplication by `∑ᵢ [Xᵢ][Xᵢᘁ]`.
+- [x] In the modular case diagonalize this operator with the categorical S-matrix. For `s = S / D` and outgoing simple labels prove
   `dim V(g;i₁,…,iₙ) = ∑ⱼ s₀ⱼ^(2−2g−n) ∏ₐ sᵢₐⱼ`.
   Cast the finite dimension into the coefficient field, use integer exponents and prove `s₀ⱼ ≠ 0`. Dualize incoming labels.
 
 **Client test.** Recover the fusion coefficient on a three-point sphere with the output dualized, the rank on the torus and agreement of both sewing recurrences at genus two.
+
+The [fusion tree client](Tests/FusionTree.lean) uses the [complete cut system](CatLib/TQFT/CutSystem.lean) and [tree realization](CatLib/TQFT/TreeBlocks.lean) in a fixed cut order. [TreeMoves](CatLib/TQFT/TreeMoves.lean) identifies local changes with the [multiplicity-resolved matrices](CatLib/TQFT/FusionMoves.lean). Coherence here concerns trees with a fixed order of leaves. The relations for moving between different cut systems remain in B4–B5.
 
 ### B4. Markings and elementary operators
 
@@ -364,6 +372,16 @@ Implement each example as soon as its prerequisites are ready. A small suite sho
 | 5 | A realized category with multiplicities | For example, build or reuse `Rep(A₄)` and verify that the three-dimensional simple occurs twice in its tensor square. Test an invertible non-diagonal basis change. A numerical fusion table alone cannot test the tensor maps. |
 | 6 | `SU(2)ₖ` | Compare the general categorical weights with the [existing Racah results](results/SlTwo.lean) after matching gauges and pivotal conventions. |
 
+### Finite gauge theory as an independent comparison
+
+The [finite gauge reader](results/FiniteGaugeTheory.lean) treats the untwisted count on the path component of a basepoint. For these path integrals the holonomy sets must be finite. Finite generation of the fundamental group suffices.
+
+- [x] Express `Z(X) = |Hom(π₁ X,G)| / |G|` as a sum of inverse automorphism orders and prove basepoint and homotopy invariance.
+- [x] Construct the state space of functions on conjugacy classes of fields. Prove `Z(X × S¹) = Tr(id on V(X))` using the fundamental group of the topological product.
+- [x] Use two stereographic charts to prove simple connectivity of `Sⁿ` for `n ≥ 2`. Compute `Z(S³) = |G|⁻¹`, `Z(S² × S¹) = 1` and the commuting triple count on `T³`. The [client](Tests/FiniteGauge.lean) specializes to the two-element gauge group.
+- [x] For `Γ ⋊ₑ ℤ`, prove the trace formula for the actual action on functions on `Hom(Γ,G)/G`. Show that inner automorphisms act trivially.
+- [ ] Construct the fundamental group identification for general topological mapping tori. Compare the connected count with the triangulated `Vec_G` state sum from C10.
+
 ## 9D — From presentations to manifolds and bordisms
 
 Use compact oriented piecewise-linear (PL) manifolds throughout. Record boundary parametrizations, collars and the equivalence relation on each type of geometric input. Use the same model of closed 3-manifolds for surgery and triangulations.
@@ -385,6 +403,8 @@ Use compact oriented piecewise-linear (PL) manifolds throughout. Record boundary
 **Client test.** Identify surgery on the empty link and on each signed stabilization with `S³`. Identify surgery on the zero-framed unknot with `S¹ × S²`.
 
 ### D3. The RT invariant of a closed 3-manifold
+
+- [x] At the level of presentations, prove the [split surgery formula](CatLib/TQFT/SplitSurgery.lean) and compute the standard unknot presentation of `L(p,1)`. For spherical centers, [LensSurgery](CatLib/TQFT/LensSurgery.lean) identifies the vacuum matrix entry with the normalized regular indicator in positive framing and detects the exact Frobenius–Schur period. The diagram family and its linking matrix are supplied separately.
 
 - [ ] For a modular tensor category `B` and a choice `D² = K_B`, evaluate the `n` components of a surgery link in the Kirby color. With `σ(L)` the signature of its linking matrix, prove the formula
   `RT_B(S³_L) = D^(−n−1) · (D / p+)^σ(L) · F_B(L; Ω,…,Ω)`
@@ -455,6 +475,8 @@ Start with the TV theory of D6. Incoming and outgoing surfaces carry state space
 - [ ] Run `lake build` for affected modules and readers, `lake env lean Tests/<Client>.lean` for each client and a final full `lake build`. Confirm that the main results depend only on standard Lean axioms. Record sources, conventions and any outstanding hypotheses.
 
 ## Mathematical references
+
+- **Finite gauge theory.** [Freed and Quinn, *Chern–Simons Theory with Finite Gauge Group*](https://arxiv.org/abs/hep-th/9111004), §2, for the finite path integral and its normalization.
 
 - **9A.** [Reshetikhin and Turaev, *Ribbon graphs and their invariants derived from quantum groups*](https://doi.org/10.1007/BF02096491) for ribbon evaluation. [Shum, *Tortile tensor categories*](https://doi.org/10.1016/0022-4049(92)00039-T) for the geometric coherence theorem.
 - **9B.** [Bakalov and Kirillov, *On the Lego–Teichmüller game*](https://arxiv.org/abs/math/9809057) for markings and moves. [Gilmer and Masbaum, *Maslov index, Lagrangians, Mapping Class Groups and TQFT*](https://arxiv.org/abs/0912.4706) for central extensions.

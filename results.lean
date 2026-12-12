@@ -52,6 +52,8 @@ public import results.HopfAndQuantumGroups
 public import results.LieAndRepresentationTheory
 public import results.ConformalBlocksAndModularFunctors
 public import results.RibbonDiagrams
+public import results.SurfaceStates
+public import results.FiniteGaugeTheory
 
 /-! # Selected CatLib definitions and theorems
 
