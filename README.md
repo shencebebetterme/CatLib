@@ -14,6 +14,7 @@ The [Lean index](results.lean) groups the readers below. To find the assumptions
 | --- | --- |
 | Category foundations | [Finite abelian categories](results/FiniteAbelianCategories.lean) · [Tensor and fusion categories](results/TensorCategories.lean) · [Deligne tensor products](results/DeligneTensorProduct.lean) · [Pivotal and ribbon structures](results/PivotalAndRibbon.lean) · [Unitary categories](results/UnitaryCategories.lean) |
 | Higher categories | [Bicategories and fusion 2-categories](CatLib/TwoCategory/README.md) · [Lean overview](papers/Influential/Higher.lean) · [Seven models](Tests/TwoModels.lean) |
+| Higher algebra | [Algebras, modules and Morita theory](CatLib/TwoCategory/HigherAlgebra.md) · [Lean reader](papers/Influential/HigherAlgebra.lean) · [Separable multiplications](Tests/TwoEnveloping.lean) |
 | Fusion rules and dimensions | [Fusion rings](results/FusionRings.lean) · [Grothendieck rings and FP dimensions](results/GrothendieckRingsAndDimensions.lean) · [Subcategories and gradings](results/FusionSubcategoriesAndGradings.lean) · [Eigenvalues, traces and moments](results/SpectralMethods.lean) · [Arithmetic of dimensions](results/ArithmeticOfDimensions.lean) |
 | Centers and modularity | [Central induction](results/CenterInduction.lean) · [Modular categories](results/ModularCategories.lean) · [Modular data](results/ModularData.lean) · [Indicators and congruence](results/IndicatorsAndCongruence.lean) · [Sphericalization](results/Sphericalization.lean) |
 | Algebras and modules | [Algebra objects and modules](results/AlgebraObjectsAndModules.lean) · [Anyon condensation](results/AnyonCondensation.lean) · [Categorical Morita theory](results/CategoricalMoritaTheory.lean) |
@@ -29,7 +30,7 @@ The book indexes import chapters in printed order. Open a chapter at its numbere
 
 | Source | Lean entry point |
 | --- | --- |
-| Ninety papers on fusion categories, modularity and categorical constructions | [Reading guide and proof coverage](papers/Influential/README.md) · [Lean readers](papers/Influential.lean) |
+| Ninety-three papers on fusion categories, modularity and categorical constructions | [Reading guide and proof coverage](papers/Influential/README.md) · [Lean readers](papers/Influential.lean) |
 | Etingof, Gelaki, Nikshych and Ostrik, *Tensor Categories* | [Chapter index](books/Etingof_Tensor_Categories/Etingof_Tensor_Categories.lean) |
 | Bakalov and Kirillov, *Lectures on Tensor Categories and Modular Functors* | [Chapter index](books/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors.lean) |
 | Kirillov, *An Introduction to Lie Groups and Lie Algebras* | [Chapter index](books/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras.lean) |

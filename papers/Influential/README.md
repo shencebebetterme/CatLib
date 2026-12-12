@@ -1,8 +1,8 @@
-# Ninety papers on fusion categories, modularity and categorical constructions
+# Ninety-three papers on fusion categories, modularity and categorical constructions
 
-[Lean proof inventory](Proofs.md) · [All nine readers](../Influential.lean) · [How to check the proofs](#checking-the-proofs) · [Research areas in CatLib](../../README.md#browse-definitions-and-theorems)
+[Lean proof inventory](Proofs.md) · [All ten readers](../Influential.lean) · [How to check the proofs](#checking-the-proofs) · [Research areas in CatLib](../../README.md#browse-definitions-and-theorems)
 
-**New entries 81–90.** Follow [bicategories and fusion 2-categories](Higher.md) from mates and Yoneda through condensation, generators and braided delooping. The first 80 numbers and links are unchanged.
+**New entries 91–93.** [Algebras and higher Morita theory](HigherAlgebra.md) covers Décoppet’s three papers on module 2-categories, separable algebras and Morita theory. Follow [the scope of the comparison](HigherAlgebra.md#p93) for what has been proved. The first 90 numbers are unchanged.
 
 The selection follows five problems in CatLib. Which fusion rules can be realized? How much of a modular category can be recovered from its invariants? How do centers, extensions and condensation change a category? Which algebraic structures can we recover from a tensor category and its fiber functor? What can a generator or the tensor unit tell us about a fusion 2-category? I prioritized results that support several later arguments, supply a general construction or give an obstruction usable in classification. The numbers give a thematic reading order. Influence is a judgment about these research problems, without a citation-count ranking.
 
@@ -21,8 +21,9 @@ The selection follows five problems in CatLib. Which fusion rules can be realize
 | What can I compute on a surface? | [Handle insertion](Topology.md#p66) → [torus action](Topology.md#p67) → [involution trace](Topology.md#p68) → [surgery normalization](Topology.md#p70) |
 | When do representations determine an algebra? | [Pointed presentations](Reconstruction.md#p71) → [quasi-fiber reconstruction](Reconstruction.md#p75) → [rigidity criterion](Reconstruction.md#p78) |
 | What does a fusion 2-category recover from its objects? | [Condensations](Higher.md#p86) → [simple objects](Higher.md#p87) → [generators](Higher.md#p88) → [loops](Higher.md#p89) → [delooping](Higher.md#p90) |
+| How does an algebra determine a module 2-category? | [Algebras in 2Vect](HigherAlgebra.md#p92) → [internal ends](HigherAlgebra.md#p91) → [higher Morita theory](HigherAlgebra.md#p93) |
 
-The nine guides contain dependency diagrams. The arrows below indicate mathematical uses across guides.
+The ten guides contain dependency diagrams. The arrows below indicate mathematical uses across guides.
 
 ```mermaid
 flowchart LR
@@ -39,6 +40,7 @@ flowchart LR
   A --> V["65–70 · Surface blocks and surgery"]
   D --> H["71–80 · Reconstruction and Hopf algebras"]
   M --> B["81–90 · Bicategories and fusion 2-categories"]
+  B --> HA["91–93 · Algebras and higher Morita theory"]
 ```
 
 ## 01–13 · Modularity, indicators and finiteness
@@ -194,18 +196,28 @@ flowchart LR
 | [89](Higher.md#p89) | André Joyal and Joachim Kock, [Weak units and homotopy 3-types](https://arxiv.org/abs/math/0602084) | Construct the braiding on unit endomorphisms from interchange and unit comparisons. |
 | [90](Higher.md#p90) | Eugenia Cheng and Nick Gurski, [The periodic table of n-categories for low dimensions II. Degenerate tricategories](https://arxiv.org/abs/0706.2307) | Deloop a braided category and recover its original braiding. |
 
+## 91–93 · Algebras and higher Morita theory
+
+[Proof guide](HigherAlgebra.md) · [Lean reader](HigherAlgebra.lean) · [Client tests](../../Tests/InfluentialHigherAlgebra.lean)
+
+| No. | Paper | Selected result in Lean |
+| --- | --- | --- |
+| [91](HigherAlgebra.md#p91) | Thibault D. Décoppet, [Finite Semisimple Module 2-Categories](https://arxiv.org/abs/2107.11037) | Construct external actions and reconstruct a reflective ordered module from the internal end of its generator. |
+| [92](HigherAlgebra.md#p92) | Thibault D. Décoppet, [Rigid and Separable Algebras in Fusion 2-Categories](https://arxiv.org/abs/2205.06453) | Identify algebras in 2Vect with linear monoidal presentations and split multiplication for multifusion input in characteristic zero. |
+| [93](HigherAlgebra.md#p93) | Thibault D. Décoppet, [The Morita Theory of Fusion 2-Categories](https://arxiv.org/abs/2208.08722) | Identify modifications with bimodule transformations and prove Morita biequivalence for reflective ordered modules. |
+
 ## Checking the proofs
 
 ```powershell
 lake build papers.Influential
 foreach ($name in 'InfluentialModular','InfluentialMorita','InfluentialFusion','InfluentialFoundations',
     'InfluentialClassification','InfluentialSymmetry','InfluentialTopology','InfluentialReconstruction',
-    'InfluentialHigher','TraceQuotient') {
+    'InfluentialHigher','InfluentialHigherAlgebra','TraceQuotient') {
     lake env lean -DautoImplicit=false "Tests/$name.lean"
     if ($LASTEXITCODE) { throw "$name failed" }
 }
 ```
 
-The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The nine reader tests contain 52, 54, 53, 73, 24, 34, 23, 49 and 64 axiom checks respectively, and the trace quotient test has eight. All 434 checks reported only the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`.
+The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The ten reader tests contain 52, 54, 53, 73, 24, 34, 23, 49, 64 and 50 axiom checks respectively, and the trace quotient test has eight. All 484 checks used at most the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 The guides follow the [contribution guide](../../CONTRIBUTION.md) and [implementation principles](../../principles.md). When an existing result suffices, the reader points to it directly. For new proofs, import the linked subject module under `CatLib` to use it without loading an entire reader. Examples include [factorization and transparent objects](../../CatLib/TensorCategory/Center/TransparentObjects.lean), [descent of half-braidings](../../CatLib/FusionCategory/Center/LocalDescent.lean), [specialization away from finitely many primes](../../CatLib/FusionCategory/GoodReduction/Existence.lean) and [semisimplification](../../CatLib/TensorCategory/Pivotal/Semisimplification.lean).
