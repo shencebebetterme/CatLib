@@ -71,16 +71,19 @@ theorem scalar_descent (ab : A < B) (bk : B ≤ K) (normal : G ≤ normalizer (B
   exact ⟨J, φ, d.descend i bk pj, CoprimeInertia.relIndex_lt ab bk i.upper.le,
     fun h => fail (d.of_inertia_normalizer i pj bk central minimal h)⟩
 
-/-- After scalar descent only the nondegenerate alternating pairing
-case can remain. The quantifier ranges over *every* central chief
-section in the resulting group. -/
-theorem exists_fully_ramified_failure
+/-- Minimality within one ambient group and one prime. We retain the
+inclusions of the nilpotent sections for divisibility arguments. -/
+def SmallerSections (k : Type*) [Field k] (A K : Subgroup E) (p : ℕ) : Prop :=
+  ∀ (D U L T : Subgroup E) (ψ : E → kˣ), A ≤ U → L ≤ K → CoprimeWeight D U L T ψ p →
+    U.relIndex L < A.relIndex K → NoRegularCosets (D ⊓ normalizer (T : Set E)) U ψ
+
+omit [Finite E] [IsAlgClosed k] in
+/-- Choose a failed instance minimizing the order of the nilpotent quotient. -/
+theorem exists_minimal_failure
     (fail : ¬ NoRegularCosets (G ⊓ normalizer (P : Set E)) A χ) :
     ∃ (D U L T : Subgroup E) (ψ : E → kˣ), CoprimeWeight D U L T ψ p ∧ A ≤ U ∧ L ≤ K ∧
       ¬ NoRegularCosets (D ⊓ normalizer (T : Set E)) U ψ ∧ U < L ∧
-      ∀ B : Subgroup E, U < B → B ≤ L → D ≤ normalizer (B : Set E) → ⁅L,B⁆ ≤ U →
-        (∀ C : Subgroup E, D ≤ normalizer (C : Set E) → U < C → C ≤ B → B ≤ C) →
-        NoRegularCosets B U ψ := by
+      SmallerSections k U L p := by
   classical
   let Bad (n : ℕ) := ∃ (D U L T : Subgroup E) (ψ : E → kˣ), U.relIndex L = n ∧
     CoprimeWeight D U L T ψ p ∧ A ≤ U ∧ L ≤ K ∧ ¬ NoRegularCosets (D ⊓ normalizer (T : Set E)) U ψ
@@ -93,12 +96,28 @@ theorem exists_fully_ramified_failure
       simpa only [eq] using e.product
     exact no (by rw [inf_of_le_left t]; exact e.ramified))
   refine ⟨D, U, L, T, ψ, e, au, lk, no, lt, ?_⟩
+  intro F V M Q ξ uv ml small smaller
+  by_contra bad
+  exact Nat.find_min ex (smaller.trans_eq size)
+    ⟨_, _, _, _, _, rfl, small, au.trans uv, ml.trans lk, bad⟩
+
+/-- After scalar descent only the nondegenerate alternating pairing
+case can remain. The quantifier ranges over *every* central chief
+section in the resulting group. -/
+theorem exists_fully_ramified_failure
+    (fail : ¬ NoRegularCosets (G ⊓ normalizer (P : Set E)) A χ) :
+    ∃ (D U L T : Subgroup E) (ψ : E → kˣ), CoprimeWeight D U L T ψ p ∧ A ≤ U ∧ L ≤ K ∧
+      ¬ NoRegularCosets (D ⊓ normalizer (T : Set E)) U ψ ∧ U < L ∧
+      ∀ B : Subgroup E, U < B → B ≤ L → D ≤ normalizer (B : Set E) → ⁅L,B⁆ ≤ U →
+        (∀ C : Subgroup E, D ≤ normalizer (C : Set E) → U < C → C ≤ B → B ≤ C) →
+        NoRegularCosets B U ψ := by
+  obtain ⟨D, U, L, T, ψ, e, au, lk, no, lt, min⟩ := d.exists_minimal_failure fail
+  refine ⟨D, U, L, T, ψ, e, au, lk, no, lt, ?_⟩
   intro B ab bk normal central minimal
   rcases e.weight.pairing_dichotomy ab.le (bk.trans e.kg) normal
     ((commutator_mono_left bk).trans central) minimal with sym | full
   · obtain ⟨J, φ, small, smaller, bad⟩ := e.scalar_descent ab bk normal central minimal sym no
-    exact (Nat.find_min ex (smaller.trans_eq size)
-      ⟨_, _, _, _, _, rfl, small, au.trans ab.le, inf_le_left.trans lk, bad⟩).elim
+    exact (bad (min _ _ _ _ _ ab.le inf_le_left small smaller)).elim
   · exact full
 
 end CoprimeWeight

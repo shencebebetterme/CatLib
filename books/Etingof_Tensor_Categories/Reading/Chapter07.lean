@@ -7,6 +7,9 @@ public import CatLib.RepresentationTheory.Projective.MinimalCohomology
 public import CatLib.RepresentationTheory.Projective.SimpleGroupPrimes
 public import CatLib.RepresentationTheory.Projective.FullyRamifiedReduction
 public import CatLib.RepresentationTheory.Projective.PSL2Prime
+public import CatLib.RepresentationTheory.Projective.ElementaryReduction
+public import CatLib.RepresentationTheory.Projective.CentralAction
+public import CatLib.RepresentationTheory.Projective.PSLThreePrime
 public import CatLib.RepresentationTheory.Projective.CyclicComponent
 public import CatLib.RepresentationTheory.Projective.Centralizer
 public import CatLib.HopfAlgebra.Weak.Ordinary
@@ -742,16 +745,19 @@ end
 -- if all normal nilpotent subgroups are abelian.
 -- Howlett–Isaacs 7.3, Steps 2 and 3, reduce the general case to their
 -- radical supplement and simple group prime theorems. The prime test
--- holds for alternating groups, PSL₂(q) for q ≥ 4 and simple groups of
+-- holds for alternating groups, all simple PSLₙ(q) and simple groups of
 -- the tabulated orders. The general simple group input remains open.
 -- For the radical step, Frattini's argument gives a proper normalizer
 -- N(P) supplementing a nilpotent p′-group K. Here P fixes Z(K).
 -- Lift to a central extension and pass to a minimal central section.
 -- If the character extends, its inertia group gives a smaller problem
 -- with the same regularity test. Both fixed and moved sections work.
--- This proves the normalizer assertion for squarefree |K|. The full
--- assertion still needs the case of fully ramified central sections
--- in the character correspondence of Howlett–Isaacs §3.
+-- For nondegenerate pairing split off the orthogonal complement.
+-- Fixed sections descend directly. On moved sections a paired orbit
+-- product bounds the scalar obstruction by a sign, so sections of
+-- odd order descend as well. In particular 4 ∤ |K| suffices.
+-- It remains to treat odd p acting on a symplectic elementary abelian
+-- 2-section of square order with no nonzero common fixed vector.
 #check IsCentralType.exists_projective_basis
 #check IsCentralType.exists_cyclic_central_extension
 #check ProjectiveRep.character_extensionRepresentation_ne_zero_iff
@@ -804,6 +810,11 @@ end
 #check HasHowlettIsaacsPrime.of_table
 #check HasHowlettIsaacsPrime.of_mulEquiv
 #check HasHowlettIsaacsPrime.psl2
+#check HasHowlettIsaacsPrime.psl33
+#check HasHowlettIsaacsPrime.psl3
+#check HasHowlettIsaacsPrime.psl_of_four_le
+#check HasHowlettIsaacsPrime.psl
+#check HasHowlettIsaacsPrime.projectiveSpecialLinearGroup
 #check exists_radical_section
 #check IsCentralType.MinimalCounterexample.not_satisfiesCp
 #check IsCentralType.MinimalCounterexample.component_primes
@@ -834,6 +845,16 @@ end
 #check IsCentralType.normalizer_of_squarefree
 #check IsCentralType.FullyRamifiedNormalizers
 #check IsCentralType.isSolvable_of_fully_ramified
+#check ProjectiveRep.InvariantWeight.exists_orthogonal
+#check ProjectiveRep.InvariantWeight.commutator_sq
+#check ProjectiveRep.InvariantWeight.commutator_odd
+#check ProjectiveRep.InvariantWeight.commutator_central
+#check ProjectiveRep.CoprimeWeight.odd_orthogonal_descent
+#check ProjectiveRep.CoprimeWeight.elementary_full
+#check ProjectiveRep.CoprimeWeight.exists_elementary_failure
+#check IsCentralType.normalizer_of_not_four_dvd
+#check IsCentralType.ElementaryTwoNormalizers
+#check IsCentralType.isSolvable_of_elementary_two
 
 -- Corollary 7.12.24 · p. 160. Twists of kG up to gauge correspond bijectively to
 -- conjugacy classes of pairs (H,[ψ]) with [ψ] nondegenerate. The forward map uses
