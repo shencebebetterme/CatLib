@@ -1,0 +1,69 @@
+module
+
+public import Mathlib.CategoryTheory.Bicategory.End
+public import Mathlib.CategoryTheory.Monoidal.Linear
+
+/-! # Linear bicategories
+
+Use the given preadditive and linear structures on the hom categories.
+Whiskering is additive and linear in the moving 2-cell. On each endomorphism
+category this induces Mathlib's monoidal versions of these laws.
+-/
+
+@[expose] public section
+namespace CatLib.TwoCategory
+open CategoryTheory Bicategory
+
+variable (B : Type*) [Bicategory B] [∀ X Y : B, Preadditive (X ⟶ Y)]
+
+/-- Both functors of horizontal composition preserve sums of parallel 2-cells. -/
+class LocallyAdditive : Prop where
+  whiskerLeft_add {X Y Z : B} (f : X ⟶ Y) {g h : Y ⟶ Z} (u v : g ⟶ h) :
+    f ◁ (u + v) = f ◁ u + f ◁ v
+  add_whiskerRight {X Y Z : B} {g h : X ⟶ Y} (u v : g ⟶ h) (f : Y ⟶ Z) :
+    (u + v) ▷ f = u ▷ f + v ▷ f
+
+/-- A locally linear bicategory has bilinear composition on hom categories.
+The scalar action `r • u` is the given one on each space of 2-cells. -/
+class LocallyLinear (k : Type*) [Field k] (B : Type*) [Bicategory B]
+    [∀ X Y : B, Preadditive (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)] : Prop
+    extends LocallyAdditive B where
+  whiskerLeft_smul {X Y Z : B} (f : X ⟶ Y) {g h : Y ⟶ Z} (r : k) (u : g ⟶ h) :
+    f ◁ (r • u) = r • (f ◁ u)
+  smul_whiskerRight {X Y Z : B} {g h : X ⟶ Y} (r : k) (u : g ⟶ h) (f : Y ⟶ Z) :
+    (r • u) ▷ f = r • (u ▷ f)
+
+variable {B} {X Y Z : B}
+
+section Additive
+variable [LocallyAdditive B]
+
+instance precompAdditive (Z : B) (f : X ⟶ Y) : (precomp Z f).Additive where
+  map_add {_g _h u v} := LocallyAdditive.whiskerLeft_add f u v
+
+instance postcompAdditive (X : B) (f : Y ⟶ Z) : (postcomp X f).Additive where
+  map_add {_g _h u v} := LocallyAdditive.add_whiskerRight u v f
+
+/-- The monoidal product on `EndMonoidal X` is additive on morphisms in each variable. -/
+instance endPreadditive (X : B) : MonoidalPreadditive (X ⟶ X) where
+  whiskerLeft_zero {f g h} := (precomp X f).map_zero g h
+  zero_whiskerRight {f g h} := (postcomp X f).map_zero g h
+  whiskerLeft_add {f _g _h} u v := LocallyAdditive.whiskerLeft_add f u v
+  add_whiskerRight {f _g _h} u v := LocallyAdditive.add_whiskerRight u v f
+
+end Additive
+
+variable (k : Type*) [Field k] [∀ X Y : B, Linear k (X ⟶ Y)] [LocallyLinear k B]
+
+instance precompLinear (Z : B) (f : X ⟶ Y) : (precomp Z f).Linear k where
+  map_smul u r := LocallyLinear.whiskerLeft_smul f r u
+
+instance postcompLinear (X : B) (f : Y ⟶ Z) : (postcomp X f).Linear k where
+  map_smul u r := LocallyLinear.smul_whiskerRight r u f
+
+/-- Horizontal composition restricts to a `k`-linear tensor on `EndMonoidal X`. -/
+instance endLinear (X : B) : MonoidalLinear k (X ⟶ X) where
+  whiskerLeft_smul f := LocallyLinear.whiskerLeft_smul f
+  smul_whiskerRight r _ _ u f := LocallyLinear.smul_whiskerRight r u f
+
+end CatLib.TwoCategory
