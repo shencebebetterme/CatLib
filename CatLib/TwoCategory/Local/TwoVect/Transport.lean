@@ -42,11 +42,11 @@ private theorem Square.symm (h : Square F i j f g) : Square F j i f.symm g.symm 
   rw [← Category.assoc, ← h, Category.assoc, ← Functor.map_comp, Iso.symm_hom, Iso.symm_hom,
     Iso.hom_inv_id, F.map_id, Category.comp_id, Iso.hom_inv_id_assoc]
 
-private theorem Square.eq [F.Faithful] (h : Square F i j f g)
-    (k : Square F i j f' g') (e : g = g') : f = f' := by
+private theorem Square.map_eq (h : Square F i j f g)
+    (k : Square F i j f' g') (e : g = g') : F.map f.hom = F.map f'.hom := by
   subst g'
   unfold Square at h k
-  exact Iso.ext (F.map_injective ((cancel_epi i.hom).mp (h.trans k.symm)))
+  exact (cancel_epi i.hom).mp (h.trans k.symm)
 
 end Squares
 
@@ -121,35 +121,54 @@ private theorem cross_square (X Y : C) (m : M) :
     Square F (μₗIso F (X ⊗ Y) m) (μₗIso F (Y ⊗ X) m) (cross X Y m) (cross X Y (F.obj m)) :=
   (μₗ_naturality_left F (β_ X Y).hom m).symm
 
-include square in
-/-- A faithful module functor detects both holonomy diagrams. -/
-theorem laws_of_faithful [F.Faithful] (h : s.BraidingLaws) : t.BraidingLaws where
+/-- Check both diagrams after a jointly faithful family of module functors. -/
+theorem laws_of_jointly_faithful {ι : Type*} {D : ι → Type*} [∀ i, Category* (D i)]
+    [∀ i, MonoidalLeftAction C (D i)] (F : ∀ i, M ⥤ D i) [∀ i, (F i).LeftLinear C]
+    (joint : ∀ {a b : M} {f g : a ⟶ b}, (∀ i, (F i).map f = (F i).map g) → f = g)
+    (s : ∀ i, ActionIso C (D i)) (t : ActionIso C M)
+    (square : ∀ i (X : C) (m : M), μₗ (F i) X m ≫ (F i).map (t.hom.app (X,m)) =
+      (s i).hom.app (X,(F i).obj m) ≫ μₗ (F i) X m)
+    (h : ∀ i, (s i).BraidingLaws) : t.BraidingLaws where
   unit m := by
     apply Iso.ext
-    apply F.map_injective
-    apply (cancel_epi (μₗ F (𝟙_ C) m)).mp
-    have e := congrArg Iso.hom (h.unit (F.obj m))
-    change s.hom.app (𝟙_ C,F.obj m) = 𝟙 _ at e
-    change μₗ F (𝟙_ C) m ≫ F.map (t.hom.app (𝟙_ C,m)) = _ ≫ F.map (𝟙 _)
-    erw [square, e, F.map_id, Category.comp_id, Category.id_comp]
+    apply joint
+    intro i
+    apply (cancel_epi (μₗ (F i) (𝟙_ C) m)).mp
+    have e := congrArg Iso.hom ((h i).unit ((F i).obj m))
+    change (s i).hom.app (𝟙_ C,(F i).obj m) = 𝟙 _ at e
+    change μₗ (F i) (𝟙_ C) m ≫ (F i).map (t.hom.app (𝟙_ C,m)) = _ ≫ (F i).map (𝟙 _)
+    erw [(square i), e, (F i).map_id, Category.comp_id, Category.id_comp]
   slide X Y m := by
-    have a := assoc_square (F := F) X Y m
-    have b := assoc_square (F := F) Y X m
-    have p := cross_square (F := F) X Y m
-    have q := cross_square (F := F) Y X m
-    exact Square.eq ((outer_square s t square X Y m).trans
+    apply Iso.ext
+    apply joint
+    intro i
+    have a := assoc_square (F := (F i)) X Y m
+    have b := assoc_square (F := (F i)) Y X m
+    have p := cross_square (F := (F i)) X Y m
+    have q := cross_square (F := (F i)) Y X m
+    exact Square.map_eq ((outer_square (s i) t (square i) X Y m).trans
         (a.symm.trans (q.symm.trans b)))
-      (a.symm.trans (p.trans (b.trans (inner_square s t square Y X m))))
-      (h.slide X Y (F.obj m))
+      (a.symm.trans (p.trans (b.trans (inner_square (s i) t (square i) Y X m))))
+      ((h i).slide X Y ((F i).obj m))
   tensor X Y m := by
-    have a := assoc_square (F := F) Y X m
-    have p := cross_square (F := F) X Y m
-    have q := cross_square (F := F) Y X m
-    have z : Square F (μₗIso F (X ⊗ Y) m) (μₗIso F (X ⊗ Y) m)
-        (t.app (X ⊗ Y,m)) (s.app (X ⊗ Y,F.obj m)) := square _ _
-    exact Square.eq (z.trans (p.trans a))
-      (q.symm.trans (a.trans ((inner_square s t square Y X m).trans (outer_square s t square Y X m))))
-      (h.tensor X Y (F.obj m))
+    apply Iso.ext
+    apply joint
+    intro i
+    have a := assoc_square (F := (F i)) Y X m
+    have p := cross_square (F := (F i)) X Y m
+    have q := cross_square (F := (F i)) Y X m
+    have z : Square (F i) (μₗIso (F i) (X ⊗ Y) m) (μₗIso (F i) (X ⊗ Y) m)
+        (t.app (X ⊗ Y,m)) ((s i).app (X ⊗ Y,(F i).obj m)) := (square i) _ _
+    exact Square.map_eq (z.trans (p.trans a))
+      (q.symm.trans (a.trans ((inner_square (s i) t (square i) Y X m).trans (outer_square (s i) t (square i) Y X m))))
+      ((h i).tensor X Y ((F i).obj m))
+
+
+include square in
+/-- A faithful module functor detects both holonomy diagrams. -/
+theorem laws_of_faithful [F.Faithful] (h : s.BraidingLaws) : t.BraidingLaws :=
+  laws_of_jointly_faithful (D := fun _ : Unit => N) (fun _ => F)
+    (fun e => F.map_injective (e ())) (fun _ => s) t (fun _ => square) (fun _ => h)
 
 theorem pullback_laws (h : s.BraidingLaws) : (pullback ff s).BraidingLaws := by
   let := ff.faithful
