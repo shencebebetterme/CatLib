@@ -2,7 +2,7 @@ module
 
 public import CatLib.CategoryTheory.Abelian.DeligneBiexact
 public import CatLib.CategoryTheory.Abelian.DeligneSquare
-public import CatLib.HopfAlgebra.ComoduleTensor.FiniteDeligne
+public import CatLib.HopfAlgebra.ComoduleTensor.Deligne
 
 public import CatLib.HopfAlgebra.Takeuchi
 
@@ -519,13 +519,15 @@ end
 #check DeligneTensorProduct.liftIso
 #check DeligneTensorProduct.existsUnique_natTrans
 
--- Proposition 1.11.2 · p. 15. The locally finite Deligne product exists and is unique up to unique
--- compatible equivalence. Coalgebras realize it by tensor product. The external product is biexact
--- with the tensor Hom formula, and biexact bifunctors induce exact functors. Partial proof. The
--- comparison proves (ii). For (iv), extend the tensor of two contravariant Hom functors.
--- For (v), lift epis onto simple pairs and then induct on the length of the quotient. The
--- regular generators give (iii) for finite-dimensional coalgebras. Extending the universal
--- property to arbitrary coalgebras in (iii), needed also for (i), remains.
+-- Proposition 1.11.2 · pp. 15–16. The locally finite Deligne product exists and is unique
+-- up to compatible equivalence. Coalgebras realize it by tensor product. The exterior product
+-- is biexact with the tensor Hom formula, and biexact bifunctors induce exact functors.
+-- For (i), use essentially small models as in 1.9.15. For (iii), prove the universal property
+-- on finite subcoalgebras using regular generators, then glue the lifts and transformations.
+-- For (iv), extend the tensor of contravariant Hom functors. For (v), test on simple pairs
+-- and induct on the length of the quotient.
+#check exists_deligneTensorProduct
+#check exists_deligneTensorProduct_of_split
 #check DeligneTensorProduct.ofEquivalences
 #check DeligneTensorProduct.ofSquare
 #check RightCoaction.exterior
@@ -537,6 +539,14 @@ end
 #check FiniteRightComodule.IsRegularGenerator.mapTensor_bijective
 #check DeligneTensorProduct.universal_of_projective_generators
 #check FiniteRightComodule.finiteDeligne
+#check FiniteSubcoalgebra.exists_mem
+#check FiniteRightComodule.exists_finite_stage
+#check FiniteRightComodule.exists_finite_tensor_stage
+#check FiniteRightComodule.corestrictExterior
+#check FiniteRightComodule.subcoalgebraStages
+#check FiniteRightComodule.stage_universal
+#check DeligneStages.deligne
+#check FiniteRightComodule.deligne
 #check DeligneTensorProduct.comparison
 #check DeligneTensorProduct.comparisonTensorIso
 #check DeligneTensorProduct.ofSplitSemisimple

@@ -2,7 +2,7 @@ module
 
 public import CatLib.CategoryTheory.Abelian.DeligneBiexact
 public import CatLib.CategoryTheory.Abelian.DeligneSquare
-public import CatLib.HopfAlgebra.ComoduleTensor.FiniteDeligne
+public import CatLib.HopfAlgebra.ComoduleTensor.Deligne
 public import CatLib.FusionCategory.Grading.MoritaExtension
 public import CatLib.FusionCategory.Symmetric.GroupTheoretical
 
