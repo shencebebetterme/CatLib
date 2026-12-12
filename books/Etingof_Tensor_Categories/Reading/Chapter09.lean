@@ -1,5 +1,8 @@
 module
 
+public import CatLib.FusionCategory.Finiteness.HopfNumberField
+public import CatLib.FusionCategory.Finiteness.TensoratorDescent
+public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
 public import CatLib.FusionCategory.Center.InductionUnitCrossing
 public import CatLib.FusionCategory.Grading.MoritaExtension
 public import CatLib.FusionCategory.Symmetric.GroupTheoretical
@@ -180,13 +183,23 @@ open CategoryTheory MonoidalCategory
 #check FiniteHopfAlgebra.finite_semisimple_family
 #check FiniteHopfAlgebra.finite_semisimple_classes
 
--- Corollary 9.1.8 · p. 277. Partial proof. Pointed fusion categories admit
--- cyclotomic models. For a finite-dimensional Hopf algebra in characteristic zero,
--- all structure constants and a chosen vector descend to a finitely generated
--- subfield of the base. Such a subfield can be transcendental. Number-field
--- descent for general multifusion categories, functors and Hopf algebras remains.
+-- Corollary 9.1.8 · p. 277. Partial proof. Fusion categories and semisimple
+-- Hopf algebras descend to number fields. For fusion rules use an algebraic
+-- point of the open gauge orbit. For Hopf algebras use a normalized integral,
+-- 9.1.7 and a dense family of specializations. Tensorators descend when the
+-- associativity equations have algebraic coefficients in the chosen coordinates.
+-- General multifusion sources and the required functor coordinates remain.
 #check PointedFusionCategory.exists_integral_form
 #check ScalarDescent.exists_field_of_definition
+#check Affine.exists_numberField_point
+#check FusionMultiplicity.Rules.Recoupling.exists_numberField_gauge
+#check Categorification.exists_numberField_form
+#check FusionCategory.exists_numberField_form
+#check DavydovYetter.exists_numberField_tensorator
+#check ScalarDescent.dense_specialization
+#check ScalarDescent.generic_equivalent_specialization
+#check ScalarDescent.exists_numberField_basis
+#check ScalarDescent.exists_numberField_form
 
 /-! ### §9.2. Induction to the center -/
 
@@ -295,23 +308,35 @@ open CategoryTheory MonoidalCategory
 #check GrothendieckRing.rationalCentralForget_surjective
 
 -- Theorem 9.3.11 · p. 281. The traces of all virtual classes in an irreducible
--- representation of Gr(C) lie in one cyclotomic integer ring. Partial proof. This
--- holds over ℂ for every finite-dimensional representation without a choice of pivot.
--- The passage from an arbitrary characteristic-zero base for C to this case remains.
+-- representation of Gr(C) lie in one cyclotomic integer ring. Use 9.1.8 to
+-- realize the same fusion rules over ℂ. The proof there goes through the
+-- sphericalization and the modular center. Specializing the representation
+-- matrices preserves their algebraic traces, even over a different field.
 #check FusionCenter.trace_mem_spherical_center_field
 #check IntrinsicSphericalization.representation_traces_cyclotomic
+#check FusionCategory.exists_complex_categoryTable
+#check FusionCategory.exists_complex_grothendieck
+#check exists_matrix_specialization
+#check exists_algebraic_trace_model
+#check cyclotomic_traces_of_complex
+#check FusionCategory.representation_traces_cyclotomic
 
 -- Corollary 9.3.13 · p. 282. Every irreducible representation of Gr(C) is defined
--- over a cyclotomic field. Partial proof. A one-dimensional character for complex C
--- descends as a ring homomorphism. Higher-dimensional representations also require
--- descent of their Schur index. The book cites the Brauer group of the abelian closure of ℚ.
+-- over a cyclotomic field. Partial proof. The character case holds over arbitrary
+-- algebraically closed fields of characteristic zero. For higher dimensions
+-- a rank-one operator in the cyclotomic span suffices, by the orbit-basis
+-- argument. EGNO obtains splitting from the vanishing of Br(ℚᵃᵇ), still needed.
 #check IntrinsicSphericalization.character_defined_over_cyclotomic
+#check FusionCategory.character_defined_over_cyclotomic
+#check exists_basis_of_matrix_coefficient
+#check matrix_coefficient_mem_of_rank_one
+#check FusionCategory.cyclotomic_basis_of_rank_one
 
 -- Corollary 9.3.14 · p. 282. One cyclotomic integer ring contains the FP dimensions
--- of all objects. Partial proof. The complex case follows from the uniform trace
--- theorem applied to the FP character. Extension to C over an arbitrary algebraically
--- closed field of characteristic zero still requires descent or base change.
+-- of all objects. Apply 9.3.11 to the complex-valued FP character. The
+-- category itself may be over any algebraically closed characteristic-zero field.
 #check IntrinsicSphericalization.fusionFPDim_cyclotomic
+#check FusionCategory.fusionFPDim_cyclotomic
 
 /-! ### §9.4. Pseudo-unitary fusion categories -/
 
@@ -375,6 +400,15 @@ open CategoryTheory MonoidalCategory
 -- step, descend the structure constants and a normalized integral to a countable
 -- subfield, embed it in ℂ and check the equality on a basis.
 #check ScalarDescent.exists_field_of_definition
+#check Affine.exists_numberField_point
+#check FusionMultiplicity.Rules.Recoupling.exists_numberField_gauge
+#check Categorification.exists_numberField_form
+#check FusionCategory.exists_numberField_form
+#check DavydovYetter.exists_numberField_tensorator
+#check ScalarDescent.dense_specialization
+#check ScalarDescent.generic_equivalent_specialization
+#check ScalarDescent.exists_numberField_basis
+#check ScalarDescent.exists_numberField_form
 #check IntegralPairing.antipode_sq_eq_one
 
 -- Remark 9.6.8 · p. 286. The trace of the squared antipode is the ordinary dimension.

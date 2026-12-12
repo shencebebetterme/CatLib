@@ -22,27 +22,32 @@ open Polynomial
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency false
 
-variable {V : Type*} [AddCommGroup V] [Module ℂ V] {A : Type*} [Ring A] [Module.Finite ℤ A]
+section
+variable {k : Type*} [Field k] {V : Type*} [AddCommGroup V] [Module k V]
 
-theorem integral_of_eigenvalue_of_integral_endomorphism {T : Module.End ℂ V} (ht : IsIntegral ℤ T)
-    {r : ℂ} (hr : T.HasEigenvalue r) : IsIntegral ℤ r := by
+theorem integral_of_eigenvalue_of_integral_endomorphism {T : Module.End k V} (ht : IsIntegral ℤ T)
+    {r : k} (hr : T.HasEigenvalue r) : IsIntegral ℤ r := by
   obtain ⟨v,hv,nv⟩ := hr.exists_hasEigenvector
   obtain ⟨P,mon,ann⟩ := ht
   refine ⟨P,mon,?_⟩
-  let Q := P.map (algebraMap ℤ ℂ)
+  let Q := P.map (algebraMap ℤ k)
   have zero : aeval T Q = 0 := by rw [show Q = _ from rfl, aeval_map_algebraMap]; exact ann
   have eq := Module.End.aeval_apply_of_hasEigenvector (p := Q) (show T.HasEigenvector r v from ⟨hv,nv⟩)
   rw [zero,LinearMap.zero_apply] at eq
   change aeval r P = 0
   simpa only [Q,eval_map_algebraMap] using (smul_eq_zero.mp eq.symm).resolve_right nv
 
-theorem integral_trace_of_integral_endomorphism [FiniteDimensional ℂ V] {T : Module.End ℂ V}
-    (ht : IsIntegral ℤ T) : IsIntegral ℤ (LinearMap.trace ℂ V T) := by
+theorem integral_trace_of_integral_endomorphism [IsAlgClosed k] [FiniteDimensional k V] {T : Module.End k V}
+    (ht : IsIntegral ℤ T) : IsIntegral ℤ (LinearMap.trace k V T) := by
   rw [Module.End.trace_eq_sum_roots_charpoly_of_splits (IsAlgClosed.splits T.charpoly)]
   apply IsIntegral.multiset_sum
   intro r hr
   apply integral_of_eigenvalue_of_integral_endomorphism ht
   exact (Module.End.hasEigenvalue_iff_isRoot_charpoly T r).mpr ((mem_roots T.charpoly_monic.ne_zero).mp hr)
+
+end
+
+variable {V : Type*} [AddCommGroup V] [Module ℂ V] {A : Type*} [Ring A] [Module.Finite ℤ A]
 
 /-- An algebraic-integer combination of elements of a finite integral
 algebra acts integrally in every complex representation. -/

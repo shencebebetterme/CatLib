@@ -8,7 +8,7 @@ public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-! # Scalar descent with prescribed bases
 
-A comparison identifies a basis of a smaller vector space with a basis over
+A comparison identifies a basis of a smaller module with a basis over
 the larger field. The same holds after tensoring comparisons. A linear map
 whose values on the specified basis lie in the smaller space lifts uniquely.
 -/
@@ -18,7 +18,7 @@ noncomputable section
 namespace CatLib.ScalarDescent
 open Module
 open scoped TensorProduct
-variable {k K : Type*} [Field k] [Field K] [Algebra k K]
+variable {k K : Type*} [CommRing k] [Field K] [Algebra k K]
     {U V W : Type*} [AddCommGroup U] [AddCommGroup V] [AddCommGroup W]
     [Module k U] [Module k V] [Module k W]
     {X Y Z : Type*} [AddCommGroup X] [AddCommGroup Y] [AddCommGroup Z]
@@ -27,8 +27,8 @@ variable {k K : Type*} [Field k] [Field K] [Algebra k K]
     [IsScalarTower k K X] [IsScalarTower k K Y] [IsScalarTower k K Z]
     {ι κ : Type*}
 
-/-- A small-field model of a vector space with the same basis labels. -/
-structure BasisModel (k K ι U X : Type*) [Field k] [Field K] [Algebra k K]
+/-- A scalar restriction model of a vector space with the same basis labels. -/
+structure BasisModel (k K ι U X : Type*) [CommRing k] [Field K] [Algebra k K]
     [AddCommGroup U] [Module k U] [AddCommGroup X] [Module K X] [Module k X] where
   source : Basis ι k U
   target : Basis ι K X
@@ -38,7 +38,7 @@ structure BasisModel (k K ι U X : Type*) [Field k] [Field K] [Algebra k K]
 namespace BasisModel
 variable (m : BasisModel k K ι U X) (n : BasisModel k K κ V Y)
 
-theorem injective : Function.Injective m.incl := by
+theorem injective [IsDomain k] [IsTorsionFree k K] : Function.Injective m.incl := by
   apply LinearMap.injective_of_linearIndependent m.source.span_eq
   simpa only [Function.comp_def,m.basis_eq] using m.target.linearIndependent.restrict_scalars' k
 
@@ -47,7 +47,7 @@ theorem range_eq : LinearMap.range m.incl = Submodule.span k (Set.range m.target
   rw [← Submodule.map_top,← m.source.span_eq,Submodule.map_span,← Set.range_comp]
   simp only [Function.comp_def,m.basis_eq]
 
-/-- Compare tensor products using the given small and large fields, respectively. -/
+/-- Compare tensor products using the given coefficient ring and larger field, respectively. -/
 def tensor : BasisModel k K (ι × κ) (U ⊗[k] V) (X ⊗[K] Y) where
   source := m.source.tensorProduct n.source
   target := m.target.tensorProduct n.target
@@ -58,7 +58,7 @@ def tensor : BasisModel k K (ι × κ) (U ⊗[k] V) (X ⊗[K] Y) where
 @[simp] theorem tensor_incl_tmul (u : U) (v : V) :
     (m.tensor n).incl (u ⊗ₜ[k] v) = m.incl u ⊗ₜ[K] n.incl v := rfl
 
-/-- Lift a large-field linear map that carries basis vectors to the small form. -/
+/-- Lift a field-linear map that carries basis vectors to the small form. -/
 def descend (f : X →ₗ[K] Y) (h : ∀ i, f (m.target i) ∈ LinearMap.range n.incl) : U →ₗ[k] V :=
   m.source.constr k fun i => (h i).choose
 
@@ -70,16 +70,17 @@ theorem incl_descend (f : X →ₗ[K] Y) (h : ∀ i, f (m.target i) ∈ LinearMa
   simp only [LinearMap.comp_apply,descend,Basis.constr_basis,m.basis_eq,LinearMap.restrictScalars_apply]
   exact (h i).choose_spec
 
-/-- A basis over a larger field induces a model on its small-field span. -/
-def ofBasis (k : Type*) [Field k] [Algebra k K] [Module k X] [IsScalarTower k K X] (b : Basis ι K X) :
+/-- A basis over a larger field induces a model on its span over the coefficient ring. -/
+def ofBasis (k : Type*) [CommRing k] [IsDomain k] [Algebra k K] [IsTorsionFree k K]
+    [Module k X] [IsScalarTower k K X] (b : Basis ι K X) :
     BasisModel k K ι (Submodule.span k (Set.range b)) X where
   source := b.restrictScalars k
   target := b
   incl := Submodule.subtype _
   basis_eq := b.restrictScalars_apply k
 
-/-- Compare the scalar fields themselves as one-dimensional spaces. -/
-def scalar (k K : Type*) [Field k] [Field K] [Algebra k K] : BasisModel k K Unit k K where
+/-- Compare the scalar rings themselves as one-dimensional spaces. -/
+def scalar (k K : Type*) [CommRing k] [Field K] [Algebra k K] : BasisModel k K Unit k K where
   source := Basis.singleton Unit k
   target := Basis.singleton Unit K
   incl := Algebra.linearMap k K

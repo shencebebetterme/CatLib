@@ -5,7 +5,7 @@ public import Mathlib.RingTheory.HopfAlgebra.Basic
 
 /-! # Descent of Hopf identities along a basis comparison
 
-Once the coproduct, counit and antipode preserve a smaller field of
+Once the coproduct, counit and antipode preserve a smaller ring of
 coefficients, their identities are reflected by the injective comparison
 on the appropriate tensor powers.
 -/
@@ -16,7 +16,7 @@ namespace CatLib.ScalarDescent.BasisModel
 open Module Coalgebra Bialgebra HopfAlgebra
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency false
-variable {k K : Type*} [Field k] [Field K] [Algebra k K]
+variable {k K : Type*} [CommRing k] [IsDomain k] [Field K] [Algebra k K] [Module.IsTorsionFree k K]
     {A H ι : Type*} [Ring A] [Algebra k A] [Ring H] [HopfAlgebra K H]
     [Algebra k H] [IsScalarTower k K H] (m : BasisModel k K ι A H)
     (unit : m.incl 1 = 1) (mul : ∀ x y, m.incl (x*y) = m.incl x * m.incl y)
@@ -60,9 +60,9 @@ variable {k K : Type*} [Field k] [Field K] [Algebra k K]
       rw [ceL,hd,lTensor_counit_comul,tensor_incl_tmul]
       simp [c,scalar] }
   let bial : Bialgebra k A := Bialgebra.mk' k A
-    (by apply (algebraMap k K).injective; change algebraMap k K (e 1) = _; rw [he,unit,counit_one,map_one])
+    (by apply FaithfulSMul.algebraMap_injective k K; change algebraMap k K (e 1) = _; rw [he,unit,counit_one,map_one])
     (fun {x y} => by
-      apply (algebraMap k K).injective
+      apply FaithfulSMul.algebraMap_injective k K
       change algebraMap k K (e (x*y)) = algebraMap k K (e x * e y)
       rw [he,mul,counit_mul,map_mul,he,he])
     (by apply a.injective; change a.incl (d 1) = _; rw [hd,unit,Bialgebra.comul_one,Algebra.TensorProduct.one_def,
