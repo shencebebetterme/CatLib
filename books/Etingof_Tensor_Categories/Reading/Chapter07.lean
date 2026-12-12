@@ -1,5 +1,6 @@
 module
 
+public import CatLib.RepresentationTheory.Projective.Centralizer
 public import CatLib.CategoryTheory.Monoidal.ActionEquiv
 public import CatLib.TensorCategory.Module.LinearActionEquiv
 public import CatLib.TensorCategory.Module.DirectSum
@@ -703,8 +704,19 @@ end
 #check ProjectiveRep.exists_normalized_of_class
 #check IsCentralType.card_isSquare
 
--- Theorem 7.12.23 · p. 160. Statement only. Every finite group of central type is solvable.
--- EGNO cites Howlett and Isaacs. Their method uses the classification of finite simple groups.
+-- Theorem 7.12.23 · p. 160. Every finite group of central type is solvable. Partial proof.
+-- Footnote 5 uses the quotient by the cyclic center of an ordinary central-type group.
+-- The lift below is faithful and irreducible, with degree squared equal to the center index.
+-- A nonidentity element cannot have cyclic centralizer. Hence solvability follows if,
+-- outside some solvable normal subgroup, elements of order prime to a fixed prime p
+-- have cyclic centralizers. The unrestricted Howlett–Isaacs theorem remains open in Lean.
+#check IsCentralType.exists_projective_basis
+#check IsCentralType.exists_cyclic_central_extension
+#check ProjectiveRep.character_extensionRepresentation_ne_zero_iff
+#check IsCentralType.card_ne_zero_in_field
+#check ProjectiveRep.exists_noncommuting_lift
+#check IsCentralType.not_isCyclic_centralizer
+#check IsCentralType.isSolvable_of_cyclic_centralizers
 
 -- Corollary 7.12.24 · p. 160. Twists of kG up to gauge correspond bijectively to
 -- conjugacy classes of pairs (H,[ψ]) with [ψ] nondegenerate. The forward map uses
