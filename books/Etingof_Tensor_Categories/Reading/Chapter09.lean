@@ -63,6 +63,9 @@ public import CatLib.TensorCategory.Tannaka.SuperTensor
 public import CatLib.RepresentationTheory.OrientedBrauer.Semisimple
 public import CatLib.FusionCategory.Sphericalization.CyclotomicMultiplicity
 public import CatLib.FusionCategory.Symmetric.DeligneEssentiallySmall
+public import CatLib.Models.VerlindeTwo.QuantumRecoupling
+public import CatLib.Models.VerlindeTwo.DividedIntertwining
+public import CatLib.FusionCategory.Sphericalization.AlgebraicDescent
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -398,7 +401,9 @@ open CategoryTheory MonoidalCategory
 -- A one-dimensional common eigenspace with cyclotomic eigenvalues
 -- yields the required operator directly. This includes a simple
 -- eigenvalue of a finite-order element. For arbitrary representations
--- the missing input is the vanishing of Br(ℚᵃᵇ) used in EGNO.
+-- it suffices to split irreducible matrices over an algebraic closure
+-- of ℚ. Equal traces give conjugacy after scalar extension. The
+-- remaining input is cyclotomic splitting, e.g. via Br(ℚᵃᵇ) = 0.
 #check IntrinsicSphericalization.character_defined_over_cyclotomic
 #check FusionCategory.character_defined_over_cyclotomic
 #check exists_basis_of_matrix_coefficient
@@ -414,6 +419,9 @@ open CategoryTheory MonoidalCategory
 #check FusionCategory.cyclotomic_basis_of_trivial_brauer
 #check FusionCategory.cyclotomic_basis_of_eigenspace
 #check FusionCategory.cyclotomic_basis_of_finite_order
+#check ActionSpan.equiv_of_trace
+#check ActionSpan.algebraic_matrix
+#check FusionCategory.cyclotomic_basis_of_algebraic_matrix
 
 -- Corollary 9.3.14 · p. 282. One cyclotomic integer ring contains the FP dimensions
 -- of all objects. Apply 9.3.11 to the complex-valued FP character. The
@@ -1388,10 +1396,17 @@ open CategoryTheory MonoidalCategory
 
 -- Proposition 9.14.9 · p. 315. Partial proof. A category of dimension
 -- p² is pointed except for the two nonpointed Ising categories at p = 2.
--- The proof constructs tensor equivalences with the two Tambara–Yamagami models
--- over every algebraically closed field of characteristic zero, with
--- τ = (q + q⁻¹)/2 for a primitive eighth root q. The identification with
--- the specific tilting-module quotients C₂(q) of 8.18.5 remains.
+-- The proof constructs tensor equivalences with both Tambara–Yamagami
+-- models over every algebraically closed field of characteristic zero.
+-- For the quantum model, work in the three sl₂ Weyl modules below
+-- the affine wall at 3. The maps for allowed channels intertwine
+-- the four generators, integral weights and all divided powers.
+-- Contract the two inclusions of the left tree against the projections
+-- of the right tree. Schur's lemma reduces each matrix to its entry
+-- at the highest vector. With the coproduct of 5.6.2, the vacuum
+-- entry is −(q + q⁻¹)/2, so the root in the earlier parametrization
+-- is −q. This gives a tensor equivalence with the explicit level-two
+-- recoupling. The comparison with the full tilting quotient remains.
 #check FusionGrading.pointed_of_odd_prime_square
 #check FusionGrading.pointed_of_integral_prime_square
 #check FusionGrading.isingEquivalence_of_four_nonpointed
@@ -1400,6 +1415,34 @@ open CategoryTheory MonoidalCategory
 #check FusionGrading.simple_sq_of_prime_square_of_charZero
 #check FusionGrading.prime_square_classification_of_charZero
 #check TambaraYamagami.ising_equivalent_iff
+#check VerlindeTwo.representation
+#check VerlindeTwo.tensorRepresentation_gen
+#check VerlindeTwo.channel_iff
+#check VerlindeTwo.inc
+#check VerlindeTwo.proj
+#check VerlindeTwo.retract
+#check VerlindeTwo.inc_linear
+#check VerlindeTwo.proj_linear
+#check VerlindeTwo.inc_weight
+#check VerlindeTwo.proj_weight
+#check VerlindeTwo.pairAction_pow
+#check VerlindeTwo.vector_raise_four
+#check VerlindeTwo.vector_lower_four
+#check VerlindeTwo.inc_dividedPower
+#check VerlindeTwo.proj_dividedPower
+#check VerlindeTwo.schur
+#check VerlindeTwo.quantumDimension_ne_zero
+#check VerlindeTwo.orthogonal
+#check VerlindeTwo.pathMatrix
+#check VerlindeTwo.path_intertwines
+#check VerlindeTwo.different_outputs
+#check VerlindeTwo.path_highest
+#check VerlindeTwo.path_scalar
+#check VerlindeTwo.overlap_eq
+#check VerlindeTwo.quantumRecoupling_eq
+#check VerlindeTwo.recoupling_on_modules
+#check VerlindeTwo.Reduced
+#check VerlindeTwo.prime_square
 
 -- Corollary 9.14.10 · p. 315. Partial proof. Over an algebraically
 -- closed field of characteristic zero a semisimple Hopf algebra of dimension p²
