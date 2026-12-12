@@ -1,5 +1,8 @@
 module
 
+public import CatLib.HopfAlgebra.AssociatedGraded.Bosonization
+public import CatLib.TensorCategory.Crossed.TannakianEmbedding
+public import CatLib.TensorCategory.Crossed.RecoverGauging
 public import CatLib.TensorCategory.Center.FactorizableCenter
 public import CatLib.Modular.PremodularTwistBound
 public import CatLib.FusionCategory.Grading.MonodromyDirect
@@ -1173,13 +1176,11 @@ open CategoryTheory MonoidalCategory
 -- equivalences.
 
 -- Theorem 8.24.3 · p. 255. Partial proof. Equivariantization of a braided G-crossed
--- fusion category gives a braided category with its fully faithful braided copy
--- of Rep(G). For a fixed action, matrix entries of the gauged braiding on induced
--- objects recover every degree and every crossed braiding. In the reverse direction,
--- unique twisted-local degrees for the simple modules suffice to construct the
--- crossed braiding, including both hexagons. For general Tannakian input, derive
--- the degrees from the Galois algebra and identify the regauged braiding under
--- the descent equivalence.
+-- fusion category gives a braided category with a marked copy of Rep(G).
+-- Conversely the Galois algebra determines one twisted-local degree per simple.
+-- Both composites recover the input up to equivalence, including the marked
+-- embedding and the crossed structure. Transport along arbitrary equivalences
+-- still needs checking for the stated bijection of equivalence classes.
 #check CrossedBraiding.gauging
 #check CrossedBraiding.gaugedFusion
 #check CrossedBraiding.gaugedRepBraided
@@ -1191,6 +1192,13 @@ open CategoryTheory MonoidalCategory
 #check GaloisAlgebra.twistedCrossingIso
 #check GaloisAlgebra.exists_twistedLocalGrading
 #check GaloisAlgebra.exists_crossedBraiding_of_simple_charges
+#check GaloisAlgebra.existsUnique_twistedLocal
+#check GaloisAlgebra.comparison_braided_of_quotient
+#check Deequivariantization.exists_crossed_recovery
+#check Deequivariantization.exists_gaugedRepIso
+#check CrossedBraiding.PreservesGauging.component
+#check CrossedBraiding.PreservesGauging.cross
+#check CrossedBraiding.exists_crossed_equivalence
 
 -- Remark 8.24.4 · p. 256. The equivariantization is nondegenerate exactly when the neutral
 -- component is nondegenerate and the grading faithful.
@@ -1211,10 +1219,19 @@ open CategoryTheory MonoidalCategory
 #check RadfordBiproduct.bosonizationEquiv_pure
 #check RadfordBiproduct.bosonization_antipode
 
--- Proposition 8.25.5 · p. 258. Partial proof. For a coradically graded
--- pointed Hopf algebra the group-algebra projection, braided Hopf coinvariants
--- and bosonization isomorphism now all exist. For an arbitrary pointed A,
--- construct gr(A) from its coradical filtration and compare its grouplikes.
+-- Proposition 8.25.5 · p. 258. For a pointed Hopf algebra A, the coradical
+-- filtration gives a graded Hopf algebra with the same group of grouplikes.
+-- Project to degree zero and apply Radford's theorem. The coinvariants are
+-- a braided Hopf algebra and their biproduct with the group algebra is gr(A).
+#check IsPointedCoalgebra.associatedGraded
+#check IsPointedCoalgebra.coradicalGrading_stage
+#check IsPointedCoalgebra.associatedGradedLayer
+#check IsPointedCoalgebra.associatedGraded_pointed
+#check IsPointedCoalgebra.associatedGraded_coradical
+#check IsPointedCoalgebra.associatedGradedGroup
+#check IsPointedCoalgebra.associatedGradedProjection_split
+#check IsPointedCoalgebra.associatedGradedBraidedHopf
+#check IsPointedCoalgebra.associatedGradedBosonization
 #check RadfordBiproduct.pointedBraidedHopfAlgebra
 #check RadfordBiproduct.pointedBosonizationEquiv
 

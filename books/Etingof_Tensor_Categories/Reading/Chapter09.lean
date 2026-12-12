@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Center.InductionUnitCrossing
 public import CatLib.FusionCategory.Grading.MoritaExtension
 public import CatLib.FusionCategory.Symmetric.GroupTheoretical
 
@@ -209,12 +210,21 @@ open CategoryTheory MonoidalCategory
 -- Remark 9.2.3 · p. 278. Induction of the unit gives an algebra in the center; its underlying
 -- algebra is the sum of the matrix algebras X ⊗ X*.
 
--- Lemma 9.2.4 · p. 278. Partial proof. On the rank-one endofunctor, the crossing on
--- actual tensor products is the regular action applied to (7.55). It is natural in
--- module transformations. Identifying this crossing with the half-braiding of the
--- right induced unit under the equivalence of §7.16 remains open.
+-- Lemma 9.2.4 · p. 278. Applying the regular action to (7.55) gives the
+-- half-braiding on I(𝟙). The rank-one functor corepresents evaluation followed by
+-- Hom(𝟙,−). Semisimplicity of the center (9.3.2) identifies it with right induction
+-- by comparing multiplicities. The two lineators then give (9.6), oriented as
+-- Y ⊗ I(𝟙) → I(𝟙) ⊗ Y, the inverse of Mathlib's half-braiding.
+#check HopfBimodule.unitHomAdjunction
+#check HopfBimodule.unitRankOneHom
+#check HopfBimodule.unitRankOne_multiplicity
+#check HopfBimodule.unitRankOneCenterIso
+#check HopfBimodule.unitRankOneBimoduleIso
 #check HopfBimodule.sectionCrossing_natural
 #check HopfBimodule.tensorCrossing_eq_map_ρ
+#check HopfBimodule.tensorCrossing_regular
+#check HopfBimodule.inductionUnitComparison
+#check HopfBimodule.inductionUnit_crossing
 
 /-! ### §9.3. Duality for fusion categories -/
 
