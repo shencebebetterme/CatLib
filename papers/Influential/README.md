@@ -1,8 +1,10 @@
-# Fifty papers on fusion categories, modularity and categorical constructions
+# Eighty papers on fusion categories, modularity and categorical constructions
 
-[Lean proof inventory](Proofs.md) · [All four readers](../Influential.lean) · [How to check the proofs](#checking-the-proofs) · [Research areas in CatLib](../../README.md#browse-definitions-and-theorems)
+[Lean proof inventory](Proofs.md) · [All eight readers](../Influential.lean) · [How to check the proofs](#checking-the-proofs) · [Research areas in CatLib](../../README.md#browse-definitions-and-theorems)
 
-The selection follows three problems in CatLib. Which fusion rules can be realized? How much of a modular category can be recovered from its invariants? How do centers, extensions and condensation change a category? I prioritized results that support several later arguments, supply a general construction or give an obstruction usable in classification. The numbers give a thematic reading order. Influence is a judgment about these research problems, without a citation-count ranking.
+**New entries 51–80.** Browse [classification and dimension](Classification.md), [symmetry and gauging](Symmetry.md), [topology and modular functors](Topology.md), or [reconstruction and Hopf algebras](Reconstruction.md). The first 50 numbers and links are unchanged.
+
+The selection follows four problems in CatLib. Which fusion rules can be realized? How much of a modular category can be recovered from its invariants? How do centers, extensions and condensation change a category? Which algebraic structures can we recover from a tensor category and its fiber functor? I prioritized results that support several later arguments, supply a general construction or give an obstruction usable in classification. The numbers give a thematic reading order. Influence is a judgment about these research problems, without a citation-count ranking.
 
 **How to read the list.** Follow a paper title to the source and its number to the statement, hypotheses, proof files and limits of coverage. The last column names the result one can use in Lean. Each entry has at least one checked theorem or construction. The [proof inventory](Proofs.md) distinguishes new declarations from earlier results. Some are categorical forms of results from conformal field theory. Others cover a special case or one implication. Neither the presence of a paper nor a successful axiom audit implies that all its main theorems have been formalized.
 
@@ -14,8 +16,12 @@ The selection follows three problems in CatLib. Which fusion rules can be realiz
 | How can I recognize the same category in different presentations? | [Module categories](Morita.md#p14) → [Morita equivalence and centers](Fusion.md#p29) → [pointed centers](Morita.md#p22) → [twisted doubles](Morita.md#p24) |
 | What determines the modular representation? | [Indicators and exponents](Modular.md#p09) → [congruence level](Modular.md#p10) → [Galois action](Modular.md#p12) |
 | How do I build new examples? | [Graded extensions](Fusion.md#p30), [local modules](Morita.md#p19), [condensation](Morita.md#p26) and [semisimplification](Foundations.md#p49) give four approaches. |
+| Which low-rank fusion rings survive the categorical constraints? | [Rank two](Classification.md#p51) → [rank three](Classification.md#p52) → [rank four with a dual pair](Classification.md#p53) → [rank-two modular data](Classification.md#p57) |
+| How does a group action change the category? | [Stabilizer representations](Symmetry.md#p61) → [de-equivariantization](Symmetry.md#p62) → [modularity after gauging](Symmetry.md#p63) → [dimension change](Symmetry.md#p64) |
+| What can I compute on a surface? | [Handle insertion](Topology.md#p66) → [torus action](Topology.md#p67) → [involution trace](Topology.md#p68) → [surgery normalization](Topology.md#p70) |
+| When do representations determine an algebra? | [Pointed presentations](Reconstruction.md#p71) → [quasi-fiber reconstruction](Reconstruction.md#p75) → [rigidity criterion](Reconstruction.md#p78) |
 
-The four guides contain dependency diagrams. The arrows below indicate mathematical uses across guides.
+The eight guides contain dependency diagrams. The arrows below indicate mathematical uses across guides.
 
 ```mermaid
 flowchart LR
@@ -27,6 +33,10 @@ flowchart LR
   A["01–06 · Modular data and arithmetic"] --> R["13 · Rank-finiteness"]
   O["34–38 · Cohomology, deformations and obstructions"] --> F["27 · Rigidity and finiteness"]
   F --> R
+  F --> C["51–57 · Classification and dimension"]
+  E --> G["58–64 · Group actions and gauging"]
+  A --> V["65–70 · Surface blocks and surgery"]
+  D --> H["71–80 · Reconstruction and Hopf algebras"]
 ```
 
 ## 01–13 · Modularity, indicators and finiteness
@@ -107,16 +117,75 @@ flowchart LR
 | [49](Foundations.md#p49) | Pavel Etingof and Victor Ostrik, [On semisimplification of tensor categories](https://arxiv.org/abs/1801.04409v4) | Classify the simples in the abelian semisimplification and characterize when the result is fusion. |
 | [50](Foundations.md#p50) | César Galindo, [On braided and ribbon unitary fusion categories](https://arxiv.org/abs/1209.2022v3) | Prove uniqueness for a fixed dagger and existence for pseudo-unitary inputs with a unitary braiding. |
 
+## 51–57 · Classification and dimension
+
+[Proof guide](Classification.md) · [Lean reader](Classification.lean) · [Client tests](../../Tests/InfluentialClassification.lean)
+
+| No. | Paper | Selected result in Lean |
+| --- | --- | --- |
+| [51](Classification.md#p51) | Viktor Ostrik, [Fusion categories of rank 2](https://arxiv.org/abs/math/0203255v1) | The nonunit generator squares to 1 or 1 + X. Both rings have tensor realizations. |
+| [52](Classification.md#p52) | Victor Ostrik, [Pivotal fusion categories of rank 3](https://arxiv.org/abs/1309.4822v1) | Every complex rank-three fusion category admits a spherical structure and realizes one of five based rings. |
+| [53](Classification.md#p53) | Hannah K. Larson, [Pseudo-unitary non-self-dual fusion categories of rank 4](https://arxiv.org/abs/1401.1879v2) | One nontrivial dual pair leaves six possible rank-four multiplication tables, even without pseudo-unitarity. |
+| [54](Classification.md#p54) | Jacob Siehler, [Near-group categories](https://arxiv.org/abs/math/0209073) | Derive the near-group fusion rule and prove the positive-multiplicity order bound for C₃. |
+| [55](Classification.md#p55) | Pavel Etingof, Shlomo Gelaki and Viktor Ostrik, [Classification of fusion categories of dimension pq](https://arxiv.org/abs/math/0304194) | For p < q, a nonintegral simple forces p = 2, a pointed neutral component and just one simple of dimension √q outside it. |
+| [56](Classification.md#p56) | Victor Ostrik, [Remarks on global dimensions of fusion categories](https://arxiv.org/abs/1804.08761) | At fixed intrinsic dimension, families admitting pseudo-unitary conjugates have finitely many tensor-equivalence classes. |
+| [57](Classification.md#p57) | Eric Rowell, Richard Stong and Zhenghan Wang, [On classification of modular tensor categories](https://arxiv.org/abs/0712.1377v4) | Determine the rank-two Hopf-link matrix, including both possible equations for the nonunit dimension. |
+
+## 58–64 · Symmetry and gauging
+
+[Proof guide](Symmetry.md) · [Lean reader](Symmetry.lean) · [Client tests](../../Tests/InfluentialSymmetry.lean)
+
+| No. | Paper | Selected result in Lean |
+| --- | --- | --- |
+| [58](Symmetry.md#p58) | Viktor Ostrik, [Module categories over the Drinfeld double of a finite group](https://arxiv.org/abs/math/0202130v2) | Present indecomposable semisimple module categories over twisted graded spaces by a subgroup and cochain. |
+| [59](Symmetry.md#p59) | Simon Willerton, [The twisted Drinfeld double of a finite group via gerbes and finite groupoids](https://arxiv.org/abs/math/0503266v1) | Use projective representations of centralizers to classify the simple modules of a twisted double. |
+| [60](Symmetry.md#p60) | Antoine Coste, Terry Gannon and Philippe Ruelle, [Finite Group Modular Data](https://arxiv.org/abs/hep-th/0001158v2) | Compute the Hopf matrix, twists and fusion coefficients from commuting fluxes and projective characters. |
+| [61](Symmetry.md#p61) | Sebastian Burciu and Sonia Natale, [Fusion rules of equivariantizations of fusion categories](https://arxiv.org/abs/1206.6625v2) | Determine the orbit and dimension of a simple equivariant object and prove irreducibility of the stabilizer representation. |
+| [62](Symmetry.md#p62) | Michael Müger, [Galois extensions of braided tensor categories and braided crossed G-categories](https://arxiv.org/abs/math/0209093v2) | Recover a braided fusion category from the crossed braiding obtained by de-equivariantizing along Rep(G). |
+| [63](Symmetry.md#p63) | Alexander Kirillov Jr., [On G-equivariant modular categories](https://arxiv.org/abs/math/0401119v1) | Construct the gauged braiding and test modularity for supplied ribbons using faithfulness and neutral modularity. |
+| [64](Symmetry.md#p64) | Shawn X. Cui, César Galindo, Julia Yael Plavnik and Zhenghan Wang, [On Gauging Symmetry of Modular Categories](https://arxiv.org/abs/1510.03475v3) | Gauging a faithful extension multiplies global FP dimension by the square of the group order and preserves and reflects weak integrality. |
+
+## 65–70 · Topology and modular functors
+
+[Proof guide](Topology.md) · [Lean reader](Topology.lean) · [Client tests](../../Tests/InfluentialTopology.lean)
+
+| No. | Paper | Selected result in Lean |
+| --- | --- | --- |
+| [65](Topology.md#p65) | Gregory Moore and Nathan Seiberg, [Classical and quantum conformal field theory](https://doi.org/10.1007/BF01238857) | Reconstruct braidings from multiplicity-free consistency equations on graded vector spaces. |
+| [66](Topology.md#p66) | Arnaud Beauville, [Conformal blocks, fusion rules and the Verlinde formula](https://arxiv.org/abs/alg-geom/9405001v1) | Compute categorical block dimensions for every genus and ordered list of boundary labels using the spectrum of handle insertion. |
+| [67](Topology.md#p67) | Volodymyr Lyubashenko, [Invariants of 3-manifolds and projective representations of mapping class groups via quantum groups at roots of unity](https://arxiv.org/abs/hep-th/9405167v2) | Obtain the projective SL(2,ℤ) action on the closed torus from the Hopf matrix and inverse twists. |
+| [68](Topology.md#p68) | Peter Bantay, [On generalizations of Verlinde's formula](https://arxiv.org/abs/hep-th/0007164v1) | Express the trace of the torus involution as the sum of squares of second indicators. |
+| [69](Topology.md#p69) | Siu-Hung Ng, Andrew Schopieray and Yilong Wang, [Higher Gauss sums of modular categories](https://arxiv.org/abs/1812.11234v2) | Prove the Galois formula for higher Gauss sums in nonnegative degrees and nonvanishing at indices coprime to the twist level. |
+| [70](Topology.md#p70) | N. Reshetikhin and V. G. Turaev, [Invariants of 3-manifolds via link polynomials and quantum groups](https://doi.org/10.1007/BF01239527) | Show that the surgery normalization cancels the factors for either sign of a framed unknot insertion. |
+
+## 71–80 · Reconstruction and Hopf algebras
+
+[Proof guide](Reconstruction.md) · [Lean reader](Reconstruction.lean) · [Client tests](../../Tests/InfluentialReconstruction.lean)
+
+| No. | Paper | Selected result in Lean |
+| --- | --- | --- |
+| [71](Reconstruction.md#p71) | Mitsuhiro Takeuchi, [Morita theorems for categories of comodules](https://zbmath.org/0385.18007) | Present a split locally finite abelian category by finite comodules over a pointed coalgebra, unique up to isomorphism. |
+| [72](Reconstruction.md#p72) | Ignacio López Franco, [Tensor products of finitely cocomplete and abelian categories](https://arxiv.org/abs/1212.1545) | Construct Deligne products of split locally finite categories and of finite abelian categories over any field. |
+| [73](Reconstruction.md#p73) | Brian Day and Craig Pastro, [Note on Frobenius monoidal functors](https://arxiv.org/abs/0801.4107v2) | Frobenius monoidal functors preserve dual pairs. Transformations respecting both structures are invertible at dualizable objects. |
+| [74](Reconstruction.md#p74) | Micah Blake McCurdy, [Graphical Methods for Tannaka Duality of Weak Bialgebras and Weak Hopf Algebras in Arbitrary Braided Monoidal Categories](https://arxiv.org/abs/1110.5542) | Reconstruct a weak bialgebra from a separable Frobenius functor to vector spaces and a weak antipode from duality. |
+| [75](Reconstruction.md#p75) | Shahn Majid, [Tannaka–Krein theorem for quasi-Hopf algebras and other results](https://doi.org/10.1090/conm/134/1187289) | Reconstruct a finite quasi-Hopf algebra from a rigid finite category and its quasi-fiber functor. |
+| [76](Reconstruction.md#p76) | Vladimir G. Drinfeld, [Quantum groups](https://maths-people.anu.edu.au/~nwhite/crystals/drinfeldICM.pdf#page=19) | Construct the quantum double by cross relations, compute its universal R-matrix and compare its modules with the center. |
+| [77](Reconstruction.md#p77) | Vladimir G. Drinfeld, [Quasi-Hopf algebras](https://www.mathnet.ru/eng/aa53) | Construct tensor products and duals of modules and the equivalence induced by a change of gauge. |
+| [78](Reconstruction.md#p78) | Peter Schauenburg, [Two characterizations of finite quasi-Hopf algebras](https://arxiv.org/abs/math/0207069) | Recover a quasi-antipode on a finite quasi-bialgebra from right rigidity of its finite modules. |
+| [79](Reconstruction.md#p79) | W. D. Nichols and M. B. Zoeller, [A Hopf algebra freeness theorem](https://doi.org/10.2307/2374514) | Prove freeness over a Hopf subalgebra over algebraically closed fields and dimension divisibility over any field. |
+| [80](Reconstruction.md#p80) | Richard G. Larson and David E. Radford, [Finite-dimensional cosemisimple Hopf algebras in characteristic 0 are semisimple](https://doi.org/10.1016/0021-8693(88)90107-X) | In characteristic zero, relate cosemisimplicity to involutivity and semisimplicity of finite-dimensional representations. |
+
 ## Checking the proofs
 
 ```powershell
 lake build papers.Influential
-foreach ($name in 'InfluentialModular','InfluentialMorita','InfluentialFusion','InfluentialFoundations','TraceQuotient') {
+foreach ($name in 'InfluentialModular','InfluentialMorita','InfluentialFusion','InfluentialFoundations',
+    'InfluentialClassification','InfluentialSymmetry','InfluentialTopology','InfluentialReconstruction','TraceQuotient') {
     lake env lean -DautoImplicit=false "Tests/$name.lean"
     if ($LASTEXITCODE) { throw "$name failed" }
 }
 ```
 
-The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The four reader tests contain 52, 54, 53 and 73 axiom checks respectively, and the trace quotient test has eight. All 240 checks reported only the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`.
+The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The eight reader tests contain 52, 54, 53, 73, 24, 34, 23 and 49 axiom checks respectively, and the trace quotient test has eight. All 370 checks reported only the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 The guides follow the [contribution guide](../../CONTRIBUTION.md) and [implementation principles](../../principles.md). When an existing result suffices, the reader points to it directly. For new proofs, import the linked subject module under `CatLib` to use it without loading an entire reader. Examples include [factorization and transparent objects](../../CatLib/TensorCategory/Center/TransparentObjects.lean), [descent of half-braidings](../../CatLib/FusionCategory/Center/LocalDescent.lean), [specialization away from finitely many primes](../../CatLib/FusionCategory/GoodReduction/Existence.lean) and [semisimplification](../../CatLib/TensorCategory/Pivotal/Semisimplification.lean).
