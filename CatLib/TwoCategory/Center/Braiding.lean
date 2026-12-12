@@ -23,10 +23,10 @@ local notation "Ω" => Central (MonoidHom.id G)
 open Gray Gray.Crossing.Hexagons
 set_option maxHeartbeats 1400000
 
-private theorem trans_value {x y : C} {f g h : x ⟶ y} (i : f ≅ g) (j : g ≅ h) :
+theorem trans_value {x y : C} {f g h : x ⟶ y} (i : f ≅ g) (j : g ≅ h) :
     (i ≪≫ j).hom.app () = i.hom.app () + j.hom.app () := rfl
 
-private theorem eq_value {x y : C} {f g : x ⟶ y} (e : f = g) :
+theorem eq_value {x y : C} {f g : x ⟶ y} (e : f = g) :
     (eqToIso e).hom.app () = 0 := by
   subst g
   rfl
