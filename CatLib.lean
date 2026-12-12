@@ -68,6 +68,7 @@ public import CatLib.Models.VerlindeTwo.QuantumRecoupling
 public import CatLib.Models.VerlindeTwo.DividedIntertwining
 public import CatLib.FusionCategory.Sphericalization.AlgebraicDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicBasis
+public import CatLib.Models.VerlindeTwo.QuantumQuotient
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -82,6 +83,8 @@ public import CatLib.FusionCategory.Grading.MonodromyDirect
 public import CatLib.HopfAlgebra.FiniteModuleRep.RibbonCounterexample
 public import CatLib.HopfAlgebra.FiniteModuleRep.RibbonFiniteCounterexample
 public import CatLib.TensorCategory.Center.FiniteMoritaCriterion
+public import CatLib.RepresentationTheory.Projective.PerfectInertia
+public import CatLib.RepresentationTheory.Projective.SimpleReduction
 public import CatLib.RepresentationTheory.Projective.CyclicComponent
 public import CatLib.RepresentationTheory.Projective.Centralizer
 public import CatLib.HopfAlgebra.Weak.Ordinary
