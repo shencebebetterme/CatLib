@@ -2,6 +2,9 @@ module
 
 public import CatLib.RepresentationTheory.Projective.PerfectInertia
 public import CatLib.RepresentationTheory.Projective.SimpleReduction
+public import CatLib.RepresentationTheory.Projective.ExceptionalRadical
+public import CatLib.RepresentationTheory.Projective.MinimalCohomology
+public import CatLib.RepresentationTheory.Projective.SimpleGroupPrimes
 public import CatLib.RepresentationTheory.Projective.CyclicComponent
 public import CatLib.RepresentationTheory.Projective.Centralizer
 public import CatLib.HopfAlgebra.Weak.Ordinary
@@ -730,8 +733,15 @@ end
 -- counterexample to a nonabelian simple section without the stated Hall
 -- obstruction or one occurring in the automorphisms of an abelian
 -- p-group with a solvable subgroup of p-power index in the section.
--- These tests leave cases open. The general Howlett–Isaacs result
--- requires further analysis of the solvable radical and simple groups.
+-- In a smallest counterexample each minimal abelian normal subgroup A
+-- has centralizer equal to the solvable radical. The inertia index is
+-- |A|, and the character cocycle stays nonprincipal on every nonsolvable
+-- subgroup of the faithful quotient. This proves the radical is abelian
+-- if all normal nilpotent subgroups are abelian.
+-- Howlett–Isaacs 7.3, Steps 2 and 3, reduce the general case to their
+-- radical supplement and simple group prime theorems. The prime test
+-- holds for alternating groups and for simple groups of the tabulated
+-- orders. These cases leave both general inputs open.
 #check IsCentralType.exists_projective_basis
 #check IsCentralType.exists_cyclic_central_extension
 #check ProjectiveRep.character_extensionRepresentation_ne_zero_iff
@@ -764,6 +774,32 @@ end
 #check HasSolvableIndexAction
 #check IsCentralType.exists_exceptional_simple_section
 #check IsCentralType.isSolvable_of_simple_sections
+#check IsCentralType.excludes_cyclic_sylow_section
+#check IsCentralType.excludes_cyclic_sylow_component
+#check SatisfiesMp.of_cyclic
+#check satisfiesMp_iff_central
+#check IsCentralType.excludes_sylow_section
+#check IsCentralType.exists_minimal_counterexample
+#check ProjectiveRep.Clifford.support_formula
+#check IsCentralType.MinimalCounterexample.scalar_inertia
+#check IsCentralType.MinimalCounterexample.radical_eq_centralizer
+#check IsCentralType.MinimalCounterexample.exists_nonprincipal_character
+#check IsCentralType.MinimalCounterexample.nontrivial_character_H1
+#check IsCentralType.MinimalCounterexample.abelian_radical
+#check IsCentralType.MinimalCounterexample.nonabelian_normal_pgroup
+#check SatisfiesCp
+#check HasHowlettIsaacsPrime
+#check HasHowlettIsaacsPrime.of_factorial
+#check HasHowlettIsaacsPrime.alternating
+#check HasHowlettIsaacsPrime.of_table
+#check exists_radical_section
+#check IsCentralType.MinimalCounterexample.not_satisfiesCp
+#check IsCentralType.MinimalCounterexample.component_primes
+#check IsCentralType.MinimalCounterexample.exceptional_component_or_pgroup
+#check HasRadicalSupplements
+#check IsCentralType.MinimalCounterexample.nilpotent_radical
+#check IsCentralType.MinimalCounterexample.exceptional_component
+#check IsCentralType.isSolvable_of_howlett_isaacs
 
 -- Corollary 7.12.24 · p. 160. Twists of kG up to gauge correspond bijectively to
 -- conjugacy classes of pairs (H,[ψ]) with [ψ] nondegenerate. The forward map uses

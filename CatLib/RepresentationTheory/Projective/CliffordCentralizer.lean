@@ -27,7 +27,7 @@ variable {k G M : Type*} [Field k] [Group G] [AddCommGroup M] [Module k M]
 include hc in
 /-- The regular projective action, on coordinates in the field universe,
 allows the commutator calculation for an arbitrary normalized cocycle. -/
-private theorem exists_regular [Finite G] : ∃ X : ProjectiveRep ψ, Nontrivial X.V := by
+theorem exists_regular [Finite G] : ∃ X : ProjectiveRep ψ, Nontrivial X.V := by
   let := Fintype.ofFinite G
   let A := TwistedActionAlgebra.algebra _ _ hc
   let b := TwistedActionAlgebra.basis _ _ hc
