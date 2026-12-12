@@ -1,8 +1,8 @@
-# 104 papers on fusion categories, modularity and categorical constructions
+# 108 papers on fusion categories, modularity and categorical constructions
 
-[Lean proof inventory](Proofs.md) · [All thirteen readers](../Influential.lean) · [How to check the proofs](#checking-the-proofs) · [Research areas in CatLib](../../README.md#browse-definitions-and-theorems)
+[Lean proof inventory](Proofs.md) · [All fourteen readers](../Influential.lean) · [How to check the proofs](#checking-the-proofs) · [Research areas in CatLib](../../README.md#browse-definitions-and-theorems)
 
-**New entries 101–104** cover [pointed fusion 2-categories](PointedHigher.md). Start with [the finite gauge calculations](../../CatLib/TwoCategory/Pointed.md) for C₂, C₂ × C₂ and S₃, then follow [loop transgression](PointedHigher.md#p103) to [subgroup boundaries](PointedHigher.md#p104). The first 100 numbers are unchanged.
+**New entries 105–108** cover [structure and classification of fusion 2-categories](Structural.md). Start with [the connected component](../../CatLib/TwoCategory/Structural/Connected/README.md) for reconstruction, or [the scalar pointed case](Structural.md#p108) for classification and rigidity. The first 104 numbers are unchanged.
 
 The selection follows five problems in CatLib. Which fusion rules can be realized? How much of a modular category can be recovered from its invariants? How do centers, extensions and condensation change a category? Which algebraic structures can we recover from a tensor category and its fiber functor? What can a generator or the tensor unit tell us about a fusion 2-category? I prioritized results that support several later arguments, supply a general construction or give an obstruction usable in classification. The numbers give a thematic reading order. Influence is a judgment about these research problems, without a citation-count ranking.
 
@@ -25,8 +25,9 @@ The selection follows five problems in CatLib. Which fusion rules can be realize
 | What can the double crossing detect? | [Braided coherence](HigherCenters.md#p95) → [higher centers](HigherCenters.md#p94) → [transparent objects and the framed pairing](HigherCenters.md#p98) |
 | Which stabilizers survive a twist? | [Graded objects](PointedHigher.md#p101) → [2-representations](PointedHigher.md#p102) → [the Klein four calculation](../../CatLib/TwoCategory/Pointed/Pattern.lean) |
 | Can a condensation leave only 2Vect? | [Braided module categories](HigherCondensation.md#p99) → [holonomy and local loops](HigherCondensation.md#p100) → [Fibonacci and super vector spaces](../../CatLib/TwoCategory/Local/Examples.lean) |
+| When do unit loops recover the full bicategory? | [Components and dimensions](Structural.md#p105) → [connected reconstruction](Structural.md#p106) → [graded extensions](Structural.md#p107) |
 
-The thirteen guides contain dependency diagrams. The arrows below indicate mathematical uses across guides.
+The fourteen guides contain dependency diagrams. The arrows below indicate mathematical uses across guides.
 
 ```mermaid
 flowchart LR
@@ -51,6 +52,9 @@ flowchart LR
   AC --> PT
   O --> PT
   D --> HC
+  HA --> ST["105–108 · Structure, extensions and rigidity"]
+  PT --> ST
+  HC --> ST
 ```
 
 ## 01–13 · Modularity, indicators and finiteness
@@ -225,7 +229,7 @@ flowchart LR
 | [94](HigherCenters.md#p94) | John C. Baez and Martin Neuchl, [Higher-Dimensional Algebra I: Braided Monoidal 2-Categories](https://arxiv.org/abs/q-alg/9511013) | Lift a Gray braiding to half-braidings and classify normalized scalar center objects and their hom categories. |
 | [95](HigherCenters.md#p95) | Nick Gurski, [Loop spaces, and coherence for monoidal and braided monoidal bicategories](https://arxiv.org/abs/1102.0981) | Compare Yang–Baxter pastings and prove uniqueness of the inverse modification compatible with chosen cancellations. |
 | [96](HigherCenters.md#p96) | Daniel Schäppi, [The formal theory of Tannaka duality](https://arxiv.org/abs/1112.5213) | Relate symmetry to the adjoint triangle and construct coherent contractions from a syllepsis. |
-| [97](HigherCenters.md#p97) | Thibault D. Décoppet, [Drinfeld Centers and Morita Equivalence Classes of Fusion 2-Categories](https://arxiv.org/abs/2211.04917) | Recover the scalar center from bimodule endofunctors and transport braided centers by bitorsors and ordered Morita equivalences. |
+| [97](HigherCenters.md#p97) | Thibault D. Décoppet, [Drinfeld Centers and Morita Equivalence Classes of Fusion 2-Categories](https://arxiv.org/abs/2211.04917) | Recover the scalar center from bimodule endofunctors and transport braided centers by bitorsors and ordered Morita equivalences. See also [connectedness and Witt equivalence](Structural.md#p106). |
 | [98](HigherCenters.md#p98) | Theo Johnson-Freyd and David Reutter, [Minimal nondegenerate extensions](https://arxiv.org/abs/2105.15167) | Identify the double slide with the framed pairing, detect transparent objects in finite abelian scalar centers and factor the pointed matrix. |
 
 ## 99–100 · Higher anyon condensation
@@ -248,6 +252,17 @@ flowchart LR
 | [103](PointedHigher.md#p103) | Liang Kong, Yin Tian and Shan Zhou, [The center of monoidal 2-categories in 3+1D Dijkgraaf-Witten Theory](https://arxiv.org/abs/1905.04644) | Transgress the pentagonator, construct centralizer blocks and decide the Klein stabilizer test. |
 | [104](PointedHigher.md#p104) | Thibault D. Décoppet and Matthew Yu, [Fiber 2-Functors and Tambara-Yamagami Fusion 2-Categories](https://arxiv.org/abs/2306.08117) | Classify the scalar skeleton and lift subgroup data to simple sectors, walls and reduced Lagrangian algebras. |
 
+## 105–108 · Structural theory of fusion 2-categories
+
+[Proof guide](Structural.md) · [Lean reader](Structural.lean) · [Client tests](../../Tests/InfluentialStructural.lean)
+
+| No. | Paper | Construction or theorem |
+| --- | --- | --- |
+| [105](Structural.md#p105) | Thibault D. Décoppet, [On the Dualizability of Fusion 2-Categories](https://arxiv.org/abs/2311.16827) | Recognize equivalent condensates via separable loop algebras and compute the Douglas–Reutter dimension componentwise. |
+| [106](Structural.md#p106) | Thibault D. Décoppet and Sean Sanford, [Compact Semisimple Tensor 2-Categories are Morita Connected](https://arxiv.org/abs/2412.15019) | Reconstruct the unit component, prove a support criterion for connectedness and trivialize scalar twists on finite covers. |
+| [107](Structural.md#p107) | Thibault Didier Décoppet, [Extension Theory and Fermionic Strongly Fusion 2-Categories](https://arxiv.org/abs/2403.03211) | Classify scalar extensions of a fixed group sequence and compute the obstruction for a split extension of order 32. |
+| [108](Structural.md#p108) | Thibault D. Décoppet, Peter Huston, Theo Johnson-Freyd, Dmitri Nikshych, David Penneys, Julia Plavnik, David Reutter and Matthew Yu, [The Classification of Fusion 2-Categories](https://arxiv.org/abs/2411.05907) | Prove bounded-rank finiteness and formal rigidity of scalar pointed models and specialize their symmetry groups. |
+
 ## Checking the proofs
 
 ```powershell
@@ -255,12 +270,12 @@ lake build papers.Influential
 foreach ($name in 'InfluentialModular','InfluentialMorita','InfluentialFusion','InfluentialFoundations',
     'InfluentialClassification','InfluentialSymmetry','InfluentialTopology','InfluentialReconstruction',
     'InfluentialHigher','InfluentialHigherAlgebra','InfluentialHigherCenters',
-    'InfluentialHigherCondensation','InfluentialPointedHigher','TraceQuotient') {
+    'InfluentialHigherCondensation','InfluentialPointedHigher','InfluentialStructural','TraceQuotient') {
     lake env lean -DautoImplicit=false "Tests/$name.lean"
     if ($LASTEXITCODE) { throw "$name failed" }
 }
 ```
 
-The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The thirteen reader tests contain 52, 54, 53, 73, 24, 34, 23, 49, 64, 50, 95, 137 and 131 axiom checks respectively, and the trace quotient test has eight. All 847 checks used at most the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`.
+The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The fourteen reader tests contain 52, 54, 53, 73, 24, 34, 23, 49, 64, 50, 95, 137, 131 and 155 axiom checks respectively, and the trace quotient test has eight. All 1,002 checks used at most the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 The guides follow the [contribution guide](../../CONTRIBUTION.md) and [implementation principles](../../principles.md). When an existing result suffices, the reader points to it directly. For new proofs, import the linked subject module under `CatLib` to use it without loading an entire reader. Examples include [factorization and transparent objects](../../CatLib/TensorCategory/Center/TransparentObjects.lean), [descent of half-braidings](../../CatLib/FusionCategory/Center/LocalDescent.lean), [specialization away from finitely many primes](../../CatLib/FusionCategory/GoodReduction/Existence.lean) and [semisimplification](../../CatLib/TensorCategory/Pivotal/Semisimplification.lean).

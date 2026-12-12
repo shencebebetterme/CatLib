@@ -2,6 +2,7 @@ module
 
 public import CatLib.TwoCategory.Structural.Connected.Presentation
 public import CatLib.TwoCategory.Structural.Connected.Unit
+public import CatLib.TwoCategory.Structural.Cover.Neutral
 public import CatLib.TwoCategory.Structural.Cover.Summands
 public import CatLib.TwoCategory.Structural.Dimension.Components
 public import CatLib.TwoCategory.Structural.Dimension.Fusion

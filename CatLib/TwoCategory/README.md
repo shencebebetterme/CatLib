@@ -1,6 +1,6 @@
 # Bicategories and fusion 2-categories
 
-[Lean imports](../TwoCategory.lean) · [Papers 81–90](../../papers/Influential/Higher.md) · [Papers 91–93](../../papers/Influential/HigherAlgebra.md) · [Algebras and higher Morita theory](HigherAlgebra.md) · [Papers 94–98](../../papers/Influential/HigherCenters.md) · [Papers 99–100](../../papers/Influential/HigherCondensation.md) · [Papers 101–104](../../papers/Influential/PointedHigher.md) · [Reconstruction examples](../../Tests/TwoReconstruction.lean)
+[Lean imports](../TwoCategory.lean) · [Papers 81–90](../../papers/Influential/Higher.md) · [Papers 91–93](../../papers/Influential/HigherAlgebra.md) · [Algebras and higher Morita theory](HigherAlgebra.md) · [Papers 94–98](../../papers/Influential/HigherCenters.md) · [Papers 99–100](../../papers/Influential/HigherCondensation.md) · [Papers 101–104](../../papers/Influential/PointedHigher.md) · [Papers 105–108](../../papers/Influential/Structural.md) · [Reconstruction examples](../../Tests/TwoReconstruction.lean)
 
 Import `CatLib.TwoCategory` and open `CategoryTheory CatLib CatLib.TwoCategory`. For a smaller import, follow the file links below. The notation `f ≫ g` applies `f` first. In particular `Hom(G,X)` is a **left** module over `End(G)` by precomposition and the action on the regular module by its endomorphisms is right multiplication.
 
@@ -86,14 +86,21 @@ The [condensation guide](HigherCondensation.md) describes the strict Gray 2-cate
 
 The [computation guide](Pointed.md) works through C₂, C₂ × C₂ and S₃. It separates the [graded linear bicategory](Pointed/Graded/README.md), [scalar pentagonators](Pointed/Pentagon/README.md), [2-representations](Pointed/Rep/README.md) and [flux presentation](Pointed/Double.lean). The Klein example proves nonvanishing of a circle-valued four-cocycle, decides all stabilizers and classifies the subgroups on which the twist admits a trivialization. [Papers 101–104](../../papers/Influential/PointedHigher.md) state the comparison problems still open for the completed higher center.
 
+## Phase 9 · Structure and classification
+
+[Structural theory](Structural.md) gives a test for when the comparison at the tensor unit is a biequivalence. For disconnected input the comparison recovers the [unit component](Structural/Connected/README.md). Each component contributes one reciprocal loop dimension to the [Douglas–Reutter invariant](Structural/Dimension/README.md).
+
+The [pointed classification](Structural/Rigidity/README.md) proves finiteness up to bounded rank, formal rigidity, and an obstruction to extending a twist. The [paper guide](../../papers/Influential/Structural.md) identifies the scope of these results and the missing comparison for a general connected Morita representative.
+
 ## Checking the development
 
 ```powershell
-lake build CatLib.TwoCategory papers.Influential.Higher
+lake build CatLib.TwoCategory papers.Influential.Higher papers.Influential.PointedHigher papers.Influential.Structural
 foreach ($name in 'TwoAudit','TwoCategory','TwoYoneda','TwoCondensation','TwoResolution',
     'TwoVect','TwoVectSums','TwoModules','TwoEmbedding','TwoComparison','TwoReconstruction',
     'Gray','GrayMonoid','TwoOmega','TwoStrong','TwoModels','InfluentialHigher',
-    'GradedTwoVect','PointedPentagon','HigherRep','PointedLinearAlgebra','PointedComputation','InfluentialPointedHigher') {
+    'GradedTwoVect','PointedPentagon','HigherRep','PointedLinearAlgebra','PointedComputation','InfluentialPointedHigher',
+    'HigherConnected','HigherDimension','HigherRigidity','InfluentialStructural') {
     lake env lean -DautoImplicit=false "Tests/$name.lean"
     if ($LASTEXITCODE) { throw "$name failed" }
 }
