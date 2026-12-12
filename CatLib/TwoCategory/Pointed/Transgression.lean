@@ -10,7 +10,7 @@ import Mathlib.Tactic.LinearCombination
 Work on the entire conjugation groupoid before restricting to a flux.
 The arrows out of `g` are labelled by `x` and end at `x⁻¹gx`.
 On a stabilizer this gives the alternating insertion formula of
-Kong, Tian and Zhou, §3.2. The additive bar differential anticommutes
+Kong, Tian and Zhou, §3.1. The additive bar differential anticommutes
 with insertion in our sign convention, hence the inverse in the gauge.
 -/
 
