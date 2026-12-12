@@ -17,6 +17,8 @@ public import CatLib.TensorCategory.SchurGrowth
 public import CatLib.FusionCategory.Grading.CentralGrading
 public import CatLib.FusionCategory.Grading.PrimeSquareTransfer
 public import CatLib.FusionCategory.Witt.IntegralLagrangian
+public import CatLib.HopfAlgebra.QuasiRep.PrimeCyclic
+public import CatLib.HopfAlgebra.QuasiRep.GroupTheoreticalPrimePower
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -976,13 +978,21 @@ open CategoryTheory MonoidalCategory
 #check FusionGrading.exists_twistedEquivalence
 #check PointedFusionCategory.primePresentation_of_charZero
 
--- Corollary 9.14.6 · p. 314. Partial proof. Over an algebraically closed field
--- of characteristic zero the ordinary Hopf case gives a cyclic group algebra.
--- The quasi-Hopf assertion requires a comparison of associators up to twist.
--- Over ℚ the algebra of functions on C₃ is not a group algebra, even after
--- varying the associator, since a gauge twist leaves multiplication unchanged.
+-- Corollary 9.14.6 · p. 314. Partial proof. Over an algebraically closed
+-- field of characteristic zero, 9.14.5 makes every simple representation
+-- one-dimensional. Commutativity gives an ordinary coproduct. Transport it
+-- to k[C_p] and evaluate the associator on triples of characters. This gives
+-- the 3-cocycle and a gauge equivalence with identity twist. As printed over
+-- an arbitrary field the conclusion fails for the rational functions on C₃.
+#check QuasiBialgebra.IsQuasiHopf.commute_of_prime
+#check QuasiAntipode.ordinaryHopf
 #check PrimeDimension.kacZhu
+#check QuasiBialgebra.Character.scalar_pentagon
+#check QuasiBialgebra.Character.ext₃
+#check QuasiBialgebra.Character.transport
+#check QuasiBialgebra.IsQuasiHopf.cyclic_of_prime
 #check PrimeDimension.rationalCyclicFunctions_not_groupAlgebra
+#check PrimeDimension.rationalCyclicFunctions_no_gauge
 
 -- Corollary 9.14.7 · p. 314. Partial proof. Over an algebraically
 -- closed field of characteristic zero a Hopf algebra of prime dimension p is
@@ -1039,32 +1049,38 @@ open CategoryTheory MonoidalCategory
 -- grading group and grading up to equivalence.
 #check ClosedSimpleClasses.centralizerGrading_of_maximal_symmetric
 
--- Theorem 9.14.14 · p. 316. If integral braided C contains symmetric K with (K′)_ad ⊆ K,
--- then C is group-theoretical. Partial proof. This holds for a Tannakian ambient category
--- and for any symmetric ambient category. The general argument still requires
--- the self-centralizing diagonal in Z(C) and the criterion in 9.13.8.
+-- Theorem 9.14.14 · p. 316. If integral braided C contains symmetric K with
+-- (K′)_ad ⊆ K, then C is group-theoretical. In Z(C) the positive and negative
+-- monodromy scalars cancel on the diagonal generators. Intersections with
+-- the two sections give self-centrality, so 9.13.8 applies.
 #check IsTannakian.groupTheoretical
 #check pointedMoritaWitness_of_symmetric
 #check groupTheoretical_of_symmetric_over
+#check FusionCenter.DiagonalGenerator.centralizes
+#check FusionCenter.diagonal_selfCentralizing
+#check groupTheoretical_of_adjoint_centralizer_le
 
--- Corollary 9.14.15 · p. 316. Every integral nilpotent braided fusion category is
--- group-theoretical. Partial proof. A maximal symmetric subcategory supplies the adjoint
--- inclusion required by 9.14.14. The Tannakian and symmetric ambient cases follow
--- independently of nilpotence. The general braided conclusion still needs 9.14.14.
+-- Corollary 9.14.15 · p. 316. Every integral nilpotent braided fusion category
+-- is group-theoretical. A maximal symmetric subcategory supplies the adjoint
+-- inclusion required by 9.14.14.
 #check ClosedSimpleClasses.exists_symmetric_centralizer_adjoint
-#check IsTannakian.groupTheoretical
-#check groupTheoretical_of_symmetric_over
+#check groupTheoretical_of_adjoint_centralizer_le
+#check groupTheoretical_of_integral_nilpotent_braided
 
--- Corollary 9.14.16 · p. 317. Partial proof. For prime-power dimension over ℂ
--- the center is nilpotent, and integrality passes to it. It therefore contains
--- the maximal symmetric subcategory with the adjoint inclusion used by EGNO.
--- For integral dimensions p and p², pointedness gives group-theoreticality
--- directly. Higher powers still require the group-theoretical conclusion in
--- 9.14.15 and descent along the Morita equivalence and fusion subcategory.
+-- Corollary 9.14.16 · p. 317. An integral fusion category of prime-power
+-- dimension is group-theoretical. Its center is integral and nilpotent by
+-- 9.14.3. Apply 9.14.15 and descend along the dominant forgetful functor
+-- by 9.7.9. This includes semisimple Hopf and quasi-Hopf algebras.
 #check FusionCenter.integral_center
 #check FusionCenter.nilpotent_center_of_primePower
 #check FusionCenter.exists_symmetric_center_of_primePower
 #check FusionCenter.groupTheoretical_of_prime_or_prime_square
+#check IsGroupTheoreticalFusion.quotient
+#check groupTheoretical_of_integral_nilpotent_center
+#check groupTheoretical_of_integral_primePower_over
+#check groupTheoretical_of_integral_primePower
+#check QuasiBialgebra.IsQuasiHopf.groupTheoretical_of_primePower
+#check FiniteModuleRep.groupTheoretical_of_primePower
 
 -- Remark 9.14.17 · p. 317. For odd prime-power FP dimension, integrality follows already from
 -- 9.6.10.
