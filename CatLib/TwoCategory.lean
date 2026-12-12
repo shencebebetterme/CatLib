@@ -1,0 +1,20 @@
+module
+
+public import CatLib.TwoCategory.Condensation
+public import CatLib.TwoCategory.Fusion
+public import CatLib.TwoCategory.Gray.Actions
+public import CatLib.TwoCategory.Gray.Coherent
+public import CatLib.TwoCategory.Gray.Ordered
+public import CatLib.TwoCategory.Modules.Embedding
+public import CatLib.TwoCategory.Rewriting
+public import CatLib.TwoCategory.Single
+public import CatLib.TwoCategory.Strictification
+public import CatLib.TwoCategory.Strong
+public import CatLib.TwoCategory.TwoVect
+public import CatLib.TwoCategory.Universal
+
+/-! # Bicategories, semisimplicity and fusion 2-categories
+
+See the [dependency audit and examples](TwoCategory/README.md) for
+individual imports, conventions and the current scope of reconstruction.
+-/

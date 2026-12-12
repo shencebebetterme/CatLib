@@ -410,6 +410,7 @@ public import CatLib.RepresentationTheory.Unitary
 
 -- Tensor categories, module categories and ribbon structure
 public import CatLib.TensorCategory
+public import CatLib.TwoCategory
 
 -- Categorical symmetry and Witt theory
 public import CatLib.Symmetry
