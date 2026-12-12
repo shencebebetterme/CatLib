@@ -51,6 +51,8 @@ public import CatLib.RepresentationTheory.PartitionDiagram.Semisimple
 public import CatLib.RepresentationTheory.OrientedBrauer.SuperEvaluation
 public import CatLib.FusionCategory.GoodReduction.SplitLift
 public import CatLib.FusionCategory.GoodReduction.NoLocalLift
+public import CatLib.RepresentationTheory.PartitionDiagram.Classification
+public import CatLib.RepresentationTheory.OrientedBrauer.Integral
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -935,7 +937,10 @@ open CategoryTheory MonoidalCategory
 #check KaroubiTensor.restrictIso
 #check KaroubiTensor.crossing
 
--- Theorem 9.12.5 · p. 307. Partial proof. At n, specialize rows
+-- Theorem 9.12.5 · p. 307. Partial proof. For (i), the group algebra
+-- quotient on a minimal row detects the Young projector of a unique
+-- partition. This labels the indecomposables for all parameters.
+-- At n, specialize rows
 -- to finite-dimensional permutation representations on colorings.
 -- Matrices constant on simultaneous color orbits lift to diagrams.
 -- Multiplication of functions on disjoint sets of positions gives
@@ -950,7 +955,8 @@ open CategoryTheory MonoidalCategory
 -- factorial entries. Away from ℕ, nondegeneracy and induction on row
 -- length reduce Schur's lemma to Maschke's theorem. This gives an
 -- abelian semisimple symmetric tensor category, with every indecomposable
--- simple. Partition labels and the dimension polynomials remain.
+-- simple. The image formula in terms of partitions and the dimension
+-- polynomials are still to be proved.
 #check PartitionDiagram.orbitEquiv
 #check PartitionDiagram.evaluate_injective
 #check PartitionDiagram.exists_evaluate
@@ -985,6 +991,19 @@ open CategoryTheory MonoidalCategory
 #check PartitionDiagram.generic_semisimple
 #check PartitionDiagram.generic_tensor
 #check PartitionDiagram.abelian_iff
+#check Specht.classification
+#check Specht.projector_corner
+#check Specht.compress
+#check PartitionDiagram.symbol_comp
+#check PartitionDiagram.symbol_short
+#check PartitionDiagram.symbol_ne_zero
+#check PartitionDiagram.HasShape
+#check PartitionDiagram.labeled
+#check PartitionDiagram.labeled_shape
+#check PartitionDiagram.labeled_indecomposable
+#check PartitionDiagram.iso_of_shape
+#check PartitionDiagram.classification
+#check PartitionDiagram.classification_apply
 
 -- Remark 9.12.6 · p. 307. A nonzero orbit diagram maps to zero
 -- exactly when it prescribes more distinct blocks than available
@@ -1008,9 +1027,11 @@ open CategoryTheory MonoidalCategory
 -- under sums and retracts. Evaluation on the positive strand identifies
 -- classes of k-linear symmetric monoidal functors with isomorphism
 -- classes of objects of dimension t. Adding the tensor unit gives
--- restriction (iv). Evaluation at kᵖ|ᑫ is nonfaithful. Comparison
--- with the matching basis, semisimplicity at nonintegers,
--- nonabelianness and the GL(p|q) action at integers remain.
+-- restriction (iv). At p−q, (iii) specializes to the tautological
+-- GL(p|q) representation using free modules over finite-dimensional
+-- supercommutative test algebras. The functor is nonfaithful. The
+-- matching basis, generic semisimplicity and nonabelianness at integers
+-- remain.
 #check OrientedBrauer.DeligneGL
 #check OrientedBrauer.dimension_generator
 #check OrientedBrauer.iso_of_generator
@@ -1020,6 +1041,9 @@ open CategoryTheory MonoidalCategory
 #check OrientedBrauer.restrictGLGenerator
 #check OrientedBrauer.evaluateSuperGL
 #check OrientedBrauer.evaluateSuperGL_not_faithful
+#check OrientedBrauer.specializeGL
+#check OrientedBrauer.specializeGLGenerator
+#check OrientedBrauer.specializeGL_not_faithful
 
 -- Definition 9.12.12 · p. 310. Definition in prose. The orthogonal Deligne category is obtained by
 -- taking the additive and idempotent completions of the orthogonal diagram category.
@@ -1028,9 +1052,10 @@ open CategoryTheory MonoidalCategory
 -- with symmetry sign +1 or −1. Evaluation classifies linear symmetric
 -- monoidal functors up to isomorphism by the isometry class of the form.
 -- For (iv) add a unit line or a hyperbolic alternating plane.
--- Evaluation on kᵖ|²ᑫ with its even symmetric form is nonfaithful.
--- The matching basis, semisimplicity at nonintegers, nonabelianness
--- and the OSp(p|2q) action at integers remain.
+-- The functor in (iii) evaluates nonfaithfully on kᵖ|²ᑫ with its even
+-- symmetric form and OSp(p|2q) action, natural over finite-dimensional
+-- supercommutative test algebras. The matching basis, semisimplicity
+-- at nonintegers and nonabelianness at integers remain.
 #check OrientedBrauer.DeligneO
 #check OrientedBrauer.DeligneSp
 #check OrientedBrauer.SignedForm
@@ -1042,6 +1067,9 @@ open CategoryTheory MonoidalCategory
 #check OrientedBrauer.superForm
 #check OrientedBrauer.evaluateSuperO
 #check OrientedBrauer.evaluateSuperO_not_faithful
+#check OrientedBrauer.specializeO
+#check OrientedBrauer.specializeOGenerator
+#check OrientedBrauer.specializeO_not_faithful
 
 -- Remark 9.12.15 · p. 311. The dimensions of spaces of invariant tensors give superexponential
 -- growth in these generic Deligne categories, excluding a supergroup realization.

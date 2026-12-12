@@ -52,6 +52,8 @@ public import CatLib.RepresentationTheory.PartitionDiagram.Semisimple
 public import CatLib.RepresentationTheory.OrientedBrauer.SuperEvaluation
 public import CatLib.FusionCategory.GoodReduction.SplitLift
 public import CatLib.FusionCategory.GoodReduction.NoLocalLift
+public import CatLib.RepresentationTheory.PartitionDiagram.Classification
+public import CatLib.RepresentationTheory.OrientedBrauer.Integral
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
