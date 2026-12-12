@@ -1,5 +1,9 @@
 module
 
+public import CatLib.CategoryTheory.Abelian.DeligneBiexact
+public import CatLib.CategoryTheory.Abelian.DeligneSquare
+public import CatLib.HopfAlgebra.ComoduleTensor.FiniteDeligne
+
 public import CatLib.HopfAlgebra.Takeuchi
 
 public import CatLib.CategoryTheory.Abelian.TensorAdjunction
@@ -518,17 +522,32 @@ end
 -- Proposition 1.11.2 · p. 15. The locally finite Deligne product exists and is unique up to unique
 -- compatible equivalence. Coalgebras realize it by tensor product. The external product is biexact
 -- with the tensor Hom formula, and biexact bifunctors induce exact functors. Partial proof. The
--- comparison gives uniqueness. With enough projectives the linear Deligne property gives
--- the Hom formula and separate exactness. General locally finite existence, coalgebra
--- realization, and exactness of the functor induced by a biexact bifunctor remain.
+-- comparison proves (ii). For (iv), extend the tensor of two contravariant Hom functors.
+-- For (v), lift epis onto simple pairs and then induct on the length of the quotient. The
+-- regular generators give (iii) for finite-dimensional coalgebras. Extending the universal
+-- property to arbitrary coalgebras in (iii), needed also for (i), remains.
+#check DeligneTensorProduct.ofEquivalences
+#check DeligneTensorProduct.ofSquare
+#check RightCoaction.exterior
+#check FiniteRightComodule.exteriorBilinear
+#check FiniteRightComodule.exterior_exact_left
+#check FiniteRightComodule.exterior_exact_right
+#check FiniteRightComodule.dualRegular_one
+#check FiniteRightComodule.IsRegularGenerator.tensor
+#check FiniteRightComodule.IsRegularGenerator.mapTensor_bijective
+#check DeligneTensorProduct.universal_of_projective_generators
+#check FiniteRightComodule.finiteDeligne
 #check DeligneTensorProduct.comparison
 #check DeligneTensorProduct.comparisonTensorIso
 #check DeligneTensorProduct.ofSplitSemisimple
 #check DeligneTensorProduct.simpleEquiv
 #check DeligneTensorProduct.simpleEquivRepIso
-#check DeligneTensorProduct.homEquiv
-#check DeligneTensorProduct.preservesFiniteLimits_left
-#check DeligneTensorProduct.preservesFiniteLimits_right
+#check DeligneTensorProduct.exteriorHomEquiv
+#check DeligneTensorProduct.exteriorHomEquiv_tmul
+#check DeligneTensorProduct.exterior_biexact
+#check DeligneTensorProduct.exists_iso_simple_pair
+#check DeligneTensorProduct.preservesFiniteLimits_of_biexact
+#check DeligneTensorProduct.lift_exact
 
 /-! ### §1.12. The finite dual of an algebra -/
 
