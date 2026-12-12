@@ -26,18 +26,25 @@ variable {B : Type u} [Bicategory.{w,v} B] [Strict B] {G : MonoidStructure B}
 section
 variable [LocallyFiniteSemisimple k B] (N : Network G ι σ)
 
-/-- Complete-state action for assigned basis indices. The positive leg
-of each tetrahedron receives its basis vector, the negative leg its
-trace-dual, and each simplex may be closed on either side. -/
-def Network.completeAction {κ : ι → Type*}
+/-- Deliver each basis vector and its front trace-dual to the two
+tetrahedron occurrences. Only the final closure of the resulting
+coupon depends on `close`. -/
+def Network.actionWith {κ : ι → Type*}
     (b : ∀ i, Module.Basis (κ i) k (N.tetra i).Pos)
-    (back : σ → Bool) (a : ∀ i, κ i) : k :=
+    (close : ∀ u : σ, ((N.simplex u).start ⟶ (N.simplex u).start) → (𝟙 G.unit ⟶ 𝟙 G.unit))
+    (a : ∀ i, κ i) : k :=
   ∏ u,
     let x := N.deliver (k := k) (fun i => b i (a i))
       (fun i => (N.pairing (surface S.planar h (bends S)) i).toPerfPair.symm
         ((b i).coord (a i))) u
-    let w := (N.simplex u).coupon (N.pos u) x
-    scalar k G.unit (if back u then S.back w else S.front w)
+    scalar k G.unit (close u ((N.simplex u).coupon (N.pos u) x))
+
+/-- Complete-state action with a choice of front or back source
+closure at each simplex. -/
+def Network.completeAction {κ : ι → Type*}
+    (b : ∀ i, Module.Basis (κ i) k (N.tetra i).Pos)
+    (back : σ → Bool) (a : ∀ i, κ i) : k :=
+  N.actionWith k S h b (fun u w => if back u then S.back w else S.front w) a
 
 end
 

@@ -85,11 +85,7 @@ variable [LocallyFiniteSemisimple k B] (N : Network G ι σ)
 simplex. The two tetrahedral legs are dual for the front trace. -/
 def Network.actionAt {κ : ι → Type*} (b : ∀ i, Module.Basis (κ i) k (N.tetra i).Pos)
     (c : σ → Surface.Closure) (a : ∀ i, κ i) : k :=
-  ∏ u,
-    let x := N.deliver (k := k) (fun i => b i (a i))
-      (fun i => (N.pairing (surface S.planar lin (bends S)) i).toPerfPair.symm
-        ((b i).coord (a i))) u
-    scalar k G.unit (S.evaluate ((N.simplex u).coupon (N.pos u) x) (c u))
+  N.actionWith k S lin b (fun u w => S.evaluate w (c u)) a
 
 omit [Fintype ι] in
 theorem Network.actionAt_eq (h : S.FourClosures)
