@@ -1,6 +1,6 @@
 # Bicategories and fusion 2-categories
 
-[Lean imports](../TwoCategory.lean) · [Papers 81–90](../../papers/Influential/Higher.md) · [Lean reader](../../papers/Influential/Higher.lean) · [Reconstruction examples](../../Tests/TwoReconstruction.lean)
+[Lean imports](../TwoCategory.lean) · [Papers 81–90](../../papers/Influential/Higher.md) · [Papers 91–93](../../papers/Influential/HigherAlgebra.md) · [Algebras and higher Morita theory](HigherAlgebra.md) · [Reconstruction examples](../../Tests/TwoReconstruction.lean)
 
 Import `CatLib.TwoCategory` and open `CategoryTheory CatLib CatLib.TwoCategory`. For a smaller import, follow the file links below. The notation `f ≫ g` applies `f` first. In particular `Hom(G,X)` is a **left** module over `End(G)` by precomposition and the action on the regular module by its endomorphisms is right multiplication.
 
@@ -69,6 +69,10 @@ The [Eckmann–Hilton proof](Gray/EckmannHilton.lean) only uses the tensor and i
 | [Modules](Modules.lean) | Finite semisimple left modules, linear module functors and module transformations. The [regular embedding](Modules/Embedding.lean) is locally an equivalence. Over an algebraically closed field of characteristic zero in matching universes each module is a condensation of the regular one. For fusion input the module bicategory is connected. | A coherent relative tensor product, the braided comparison for loops of that product, and a monoidal upgrade of connected reconstruction. |
 
 [Seven benchmarks](../../Tests/TwoModels.lean) check the crossing and the regular-module results for Vect, sVect, Rep(ℤ₂), Rep(S₃), Ising, Fibonacci and SU(2)₄. They also check the decomposition into *k* + 1 copies of Vect for every SU(2) level *k* and rank 25 of the endofunctor category at level four. These decompositions forget the monoidal structure. [Ordered examples](../../Tests/GrayMonoid.lean) exercise duals and nonexistence of duals in Gray monoids.
+
+## Phases 4–5 · Higher algebra
+
+The [higher algebra guide](HigherAlgebra.md) covers Gray pseudomonoids, algebra and module objects in 2Vect, evaluation at the regular module and the ordered Morita biequivalence. It states the orientation of the actions, the remaining hypotheses and [how to check the additional clients](HigherAlgebra.md#reproduce-the-checks).
 
 ## Checking the development
 
