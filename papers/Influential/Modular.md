@@ -1,0 +1,123 @@
+# 01–13 · Modularity, indicators and finiteness
+
+[Lean reader](Modular.lean) · [Standalone applications and axiom checks](../../Tests/InfluentialModular.lean)
+
+For CatLib's low-rank classification work, these results connect three kinds of evidence. Tensor products give exact multiplicities. A ribbon structure gives traces and twists. Arithmetic then controls which data can occur and how many categories can realize them. In particular, the order of the twist can be tested independently by rotation traces and by the kernel of the modular action.
+
+The numbers identify papers, in reading order. A **theorem** below is the indicated result within the stated hypotheses. A **categorical form** translates conformal-field-theory data to the ribbon category setting. A **partial** entry identifies a restriction of a theorem. None of these descriptions assert coverage of every result in a paper.
+
+Write `dᵢ` for a simple ribbon dimension, `D = ∑ᵢ dᵢ²`, `δ² = D`, `θᵢ` for the twist and `Sᵢⱼ` for the unnormalized positive Hopf link. CatLib's translation generator uses `θᵢ⁻¹`. The rotation indexed by `n` acts on degree `n+1`. All category results use actual objects or categorical functors. The intermediate arithmetic may also apply to abstract modular data. The default ground field below is ℂ.
+
+## Dependencies
+
+The arrows give a mathematical route through the results. For example, the paired lifts and the induction trace reduce an indicator to a sum over pairs of simples. The axiom audit follows the actual Lean imports, which also include independent proofs.
+
+```mermaid
+flowchart TD
+  A["Rigidity, semisimplicity and ribbon traces"] --> V["01 · Hopf characters and Verlinde"]
+  A --> T["02, 05 · Twist torsion and order bound"]
+  A --> M["03, 04 · Centralizers and factorization"]
+  V --> G["06 · Signed Galois permutations"]
+  R["08 · Pivotal rotation"] --> I["09 · Central induction trace and exponent"]
+  T --> I
+  M --> B["07, 09 · Pair formula for indicators"]
+  I --> B
+  I --> K["10 · Exact congruence levels"]
+  K --> K1["11 · Intersection with Γ₁"]
+  G --> H["12 · Squared Galois action on twists"]
+  M --> H
+  H --> F["13 · Rank-finiteness"]
+  K --> F
+  U["Cauchy theorem, unit equations and Ocneanu finiteness"] --> F
+```
+
+## Structural and arithmetic results
+
+<a id="p01"></a>
+
+### 01 · Erik Verlinde, [Fusion rules and modular transformations in 2D conformal field theory](https://doi.org/10.1016/0550-3213(88)90603-7) (1988)
+
+**Categorical form.** A modular ribbon fusion category over an algebraically closed field has
+`D Nᵢⱼᵐ = ∑ₐ Sₐᵢ Sₐⱼ Sₐ,ₘᘁ / dₐ`. The left side counts the copies of a simple in a tensor product, so this tests proposed fusion rules against braiding data. [`fusionMatrix_conjugation_over` and `categorical_verlinde_over`](../../CatLib/Modular/VerlindeOver.lean) prove simultaneous diagonalization and inversion. Identifying a CFT character transformation with the categorical matrix lies outside this result.
+
+<a id="p02"></a>
+
+### 02 · Cumrun Vafa, [Toward classification of conformal theories](https://doi.org/10.1016/0370-2693(88)91603-6) (1988)
+
+**Categorical form.** The rationality constraints become torsion of the twist on each simple of a ribbon fusion category and torsion of the multiplicative central charge in the modular case. [`simpleTwist_isOfFinOrder`](../../CatLib/TensorCategory/Ribbon/Vafa/Torsion.lean) concerns an endomorphism of the simple itself. [`normalizedGaussSum_isOfFinOrder`](../../CatLib/Modular/GaussSumTorsion.lean) handles either choice of `δ`. This justifies cyclotomic calculations. The proof does not construct Virasoro representations.
+
+<a id="p03"></a>
+
+### 03 · Michael Müger, [On the Structure of Modular Categories](https://arxiv.org/abs/math/0201017v1) (2002)
+
+**Theorem 3.2 and the braided part of Theorem 4.2.** In a nondegenerate braided fusion category in characteristic zero, [`doubleCentralizer_of_ambient_nondegenerate`](../../CatLib/FusionCategory/MugerDoubleCentralizer.lean) gives `A″ = A`. For a spherical pivot, [`categoricalDim_mul_centralizer_spherical`](../../CatLib/FusionCategory/Dimension/NondegenerateCategorical.lean) gives `dim(A) dim(A′) = D` using categorical dimensions. With `A` nondegenerate, [`mugerBraidedEquivalence`](../../CatLib/FusionCategory/MugerBraidedDecomposition.lean) splits off `A` by tensor multiplication `A ⊠ A′ ≃ C`. The Deligne equivalence uses the library's size convention and records the linear braided structure. Twist preservation of that equivalence and iteration to prime factors are separate steps.
+
+<a id="p04"></a>
+
+### 04 · Kenichi Shimizu, [Non-degeneracy conditions for braided finite tensor categories](https://arxiv.org/abs/1602.06534v2) (2016)
+
+**Partial, Theorem 1.1 (2) ↔ (4).** [`isFactorizable_iff_muger`](../../CatLib/FusionCategory/Center/FactorizableCriterion.lean) tests whether the canonical functor `C ⊠ Cʳᵉᵛ ⥤ Z(C)` is an equivalence by triviality of the Müger center. For a ribbon structure, the [S-matrix criterion](../../CatLib/Modular/MugerCriterion.lean) gives a third test. The Lean proof uses braided fusion categories over an algebraically closed field of characteristic zero. Shimizu's nonsemisimple extension, coend pairing and weak factorizability remain open here.
+
+<a id="p05"></a>
+
+### 05 · Pavel Etingof, [On Vafa's theorem for tensor categories](https://arxiv.org/abs/math/0207007v1) (2002)
+
+**Theorem 5.1.** In characteristic zero, the common order `N` of the simple twists of a modular category satisfies `δ⁵/N` integral over ℤ. This restricts possible twist orders even when `D` is nonintegral. [`modular_twistPeriod_divides_five_halves`](../../CatLib/Modular/VafaDimensionBound.lean) and the [multiplicative central-charge bound](../../CatLib/Modular/VafaCentralChargeBound.lean) cover the semisimple bounds. Theorem 4.1 on unipotence in finite tensor categories is separate.
+
+<a id="p06"></a>
+
+### 06 · A. Coste and T. Gannon, [Remarks on Galois symmetry in rational conformal field theories](https://doi.org/10.1016/0370-2693(94)91226-2) (1994)
+
+**Categorical form, chiral fusion ring and modular invariants.** An automorphism of the coefficient field permutes the normalized Hopf characters. Consequently the columns of `s = S / δ` obey `σ(sᵢₐ) = εₐ sᵢ,π(a)` with `εₐ = ±1`. [`galois_columns` and `ribbon_galois_signed_permutation`](../../CatLib/Modular/GaloisPermutation.lean) derive the signs from orthogonality. For the convention see also [Dong–Lin–Ng, (4.2)–(4.5)](https://arxiv.org/pdf/1201.6644v7#page=22).
+
+For any matrix `Z` of nonnegative integers commuting with the categorical `S`, [`ribbon_galois_parity`](../../CatLib/Modular/GaloisParity.lean) proves `Zᵢⱼ = Z_{π(i),π(j)}` and rules out couplings between labels of different signs. This applies to torus partition-function multiplicities once their commutation with the categorical matrix is known.
+
+## Indicators and the modular action
+
+<a id="p07"></a>
+
+### 07 · Peter Bantay, [The Frobenius–Schur indicator in Conformal Field Theory](https://arxiv.org/abs/hep-th/9610192v2) (1996)
+
+**Categorical form, equation (5) at the vacuum.** For a simple `a` in a complex modular category,
+`D ν₂(a) = ∑ᵢⱼ Nᵢⱼᵃ dᵢ dⱼ (θᵢ/θⱼ)²`.
+[`modular_secondIndicator`](../../CatLib/FusionCategory/Indicators/ModularFormula.lean) derives this formula by decomposing central induction in the basis of paired braided lifts. The [pivotal transpose](../../CatLib/FusionCategory/Indicators/FrobeniusSchur.lean) gives zero for a non-self-dual simple and a sign for a self-dual one. Thus one can test the proposed duality of a label directly. This is the vacuum specialization, without the other two-point blocks.
+
+<a id="p08"></a>
+
+### 08 · Siu-Hung Ng and Peter Schauenburg, [Higher Frobenius–Schur Indicators for Pivotal Categories](https://arxiv.org/abs/math/0503167v2) (2005)
+
+**Theorem 5.1, complex coefficients.** On the invariant tensors of degree `m > 0`, [pivotal rotation](../../CatLib/FusionCategory/Indicators/HigherRotationIndicator.lean) satisfies `Rᵐ = 1`. For a finite-dimensional invariant space, [`cyclicRotationTrace_pow_integral` and `cyclicRotationTrace_conj`](../../CatLib/FusionCategory/Indicators/WindingArithmetic.lean) give integrality in `ℚ(ζₘ)` and conjugation of complementary windings. [`cyclicRotationLinear_conj`](../../CatLib/FusionCategory/Indicators/RotationTransport.lean) transports the operator along any object isomorphism. Invariance under an arbitrary pivotal equivalence of categories is a stronger assertion.
+
+<a id="p09"></a>
+
+### 09 · Siu-Hung Ng and Peter Schauenburg, [Frobenius–Schur Indicators and Exponents of Spherical Categories](https://arxiv.org/abs/math/0601012v3) (2006)
+
+**Theorems 4.1, 5.5 and 7.7, with the pair formula of 7.5 in the dual convention.** For spherical fusion categories the [induction formula](../../CatLib/FusionCategory/Indicators/HigherIndicator.lean) identifies the trace of `θᵐ` on `I(V)` with `D νₘ(Vᘁ)`. In a modular category [`modular_rotationIndicator`](../../CatLib/FusionCategory/Indicators/ModularFormula.lean) evaluates it by the sum in 07 with power `m`. The [higher Gauss sum equality test](../../CatLib/Modular/HigherGaussSum.lean) and [`frobeniusSchurExponent_dvd_iff`](../../CatLib/FusionCategory/Indicators/Exponent.lean) show that the central twist order divides `m` exactly when `νₘ(V) = dim(V)` for **every object**. Although CatLib defines the exponent using the center, the converse from the traces is proved. In a modular category the same test detects its own twist order.
+
+<a id="p10"></a>
+
+### 10 · Siu-Hung Ng and Peter Schauenburg, [Congruence Subgroups and Generalized Frobenius–Schur Indicators](https://arxiv.org/abs/0806.2493v3) (2008)
+
+**Theorems 6.7–6.8, complex coefficients.** For the [canonical linear action of a spherical center](../../CatLib/FusionCategory/Center/CongruenceTheorem.lean) and the [projective action of any modular category](../../CatLib/FusionCategory/Center/ProjectiveCongruence.lean), the kernel contains `Γ(m)` exactly when the twist order divides `m`. This permits calculations in a finite quotient of `SL(2,ℤ)`. The projective statement does not give the exact kernel of every linear lift.
+
+<a id="p11"></a>
+
+### 11 · Peter Bantay, [The kernel of the modular representation and the Galois action in RCFT](https://arxiv.org/abs/math/0102149v2) (2001)
+
+**Categorical form, Theorem 3.** At the exact twist level `N`, one has `ker ρ ∩ Γ₁(N) = Γ(N)`. The [subgroup lemma](../../CatLib/Modular/CongruenceIntersection.lean) reduces an element of `Γ₁(N)` to a translation power. The [categorical applications](../../CatLib/FusionCategory/Center/CongruenceIntersection.lean) cover the linear center and projective modular representations of 10. A [rank-dependent bound](../../CatLib/FusionCategory/Finiteness/ModularTwists.lean) makes the search for possible twist spectra finite. The RCFT character representation with an arbitrary normalization is outside this proof.
+
+<a id="p12"></a>
+
+### 12 · Chongying Dong, Xingjun Lin and Siu-Hung Ng, [Congruence Property In Conformal Field Theory](https://arxiv.org/abs/1201.6644v7) (2012)
+
+**Partial, Lemma 4.2 and Theorem II(iii).** [`centerSquaredTwistSymmetry`](../../CatLib/FusionCategory/Center/WindingOne.lean) treats the canonical center action. For a general complex modular category [`ribbon_galois_twist_ratios`](../../CatLib/FusionCategory/Center/ProjectiveGalois.lean) proves that the character permutation `π` also satisfies `σ²(θᵢ/θⱼ) = θ_{π(i)}/θ_{π(j)}`. This removes the choice of overall scalar from a useful arithmetic test. The linear normalization for every lift and the vertex-operator-algebra conjecture are outside these results.
+
+<a id="p13"></a>
+
+### 13 · Paul Bruillard, Siu-Hung Ng, Eric C. Rowell and Zhenghan Wang, [Rank-finiteness for modular categories](https://arxiv.org/abs/1310.7050v3) (2013)
+
+**Theorems 3.9 and 3.1.** The [categorical Cauchy theorem](../../CatLib/FusionCategory/Dimension/Cauchy.lean) identifies the prime ideals containing `D` with those containing the exponent in the corresponding cyclotomic integer ring. A unit equation and rigidity then give [`ModularRankModel.finite` and `finite_modular_family_of_rank_le`](../../CatLib/FusionCategory/Finiteness/RankFiniteness.lean). The quotient is by complex-linear ribbon equivalence, with small Hom types and arbitrary object universe. No weak integrality or positivity is assumed. This proves finiteness without claiming an explicit enumeration.
+
+## Checking this collection
+
+Run `lake build papers.Influential.Modular` and `lake env lean Tests/InfluentialModular.lean`. The client compares the S-matrix and factorization tests, applies Bantay's formula to non-self-dual simples, recovers the projective period from rotation traces, and computes the vacuum correction in the Galois action. Its `#print axioms` block follows the reader in source order.

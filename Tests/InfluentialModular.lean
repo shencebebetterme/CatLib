@@ -1,0 +1,109 @@
+import papers.Influential.Modular
+
+/-! # Clients for the modular papers
+
+The examples use the paper reader alone. The final block audits each
+selected endpoint, including results already proved elsewhere in CatLib.
+-/
+
+open CategoryTheory MonoidalCategory CatLib CatLib.FusionCenter
+open scoped Classical
+attribute [local instance] Abelian.hasFiniteBiproducts
+
+section Factorization
+universe u
+
+-- The two equivalent tests of trivial Müger center use the same braiding.
+example (k : Type u) [Field k] [IsAlgClosed k] [CharZero k] (C : Type (u+1))
+    [Category.{u} C] [BraidedFusionCategory k C] {Q : Type (u+1)} [Category.{u} Q]
+    [Abelian Q] [Linear k Q] (T : DeligneTensorProduct.{u,u+1} k C C Q)
+    (r : RibbonStructure C) :
+    (centerLift k C T).IsEquivalence ↔ r.IsModular k :=
+  (isFactorizable_iff_muger k C T).trans (r.isModular_iff_isMugerNondegenerate_over k).symm
+
+end Factorization
+
+section ComplexModular
+variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C]
+    [Fintype (SimpleClass C)] (r : RibbonStructure C) (hm : r.IsModular ℂ)
+local notation "L" => SimpleClass C
+local notation "P" => r.toBraidingTwist.toPivotal
+local notation "d" => ribbonSimpleDimension r
+local notation "t" => twistScalar ℂ r
+
+include hm
+
+-- The same signed permutation works for every proposed modular invariant.
+example {δ : ℂ} (hδ : δ ^ 2 = ∑ i : L, ribbonSimpleDimensionOver ℂ r i ^ 2)
+    (σ : ℂ ≃+* ℂ) :
+    ∃ π : Equiv.Perm L, ∃ ε : L → ℂ,
+      (∀ a i, σ (r.sMatrix ℂ i a / δ) = ε a * (r.sMatrix ℂ i (π a) / δ)) ∧
+      ∀ Z : Matrix L L ℕ, Commute (r.sMatrix ℂ) (Z.map (Nat.cast : ℕ → ℂ)) →
+        ∀ i j, ε i ≠ ε j → Z i j = 0 := by
+  obtain ⟨π, ε, _, move, parity⟩ := ribbon_galois_parity ℂ r hm hδ σ
+  exact ⟨π, ε, move, fun Z h i j ne => Classical.byContradiction fun nz => ne ((parity Z h i j).2 nz)⟩
+
+-- The modular sum must vanish when there is no identification with the dual.
+example (a : L) (h : ¬ Nonempty (a.rep ≅ a.repᘁ)) :
+    (∑ i : L, ∑ j : L, (fusionMultiplicity ℂ i.rep j.rep a.rep : ℂ) *
+      (t i / t j) ^ 2 * (d i * d j)) = 0 := by
+  rw [← modular_secondIndicator r hm a, secondIndicator_of_not_selfDual P a.rep h, mul_zero]
+
+-- The projective kernel and the entire family of rotation traces give
+-- the same period test, including for non-simple objects.
+example (n : ℕ) :
+    CongruenceSubgroup.Gamma (n+1) ≤ (ribbonProjectiveRepresentation r hm).ker ↔
+      ∀ V : C, LinearMap.trace ℂ _ (cyclicRotationLinear ℂ P V n) =
+        pivotalDimension ℂ P V :=
+  (ribbon_projective_gamma_le_ker_iff r hm (n+1)).trans
+    (ribbonTwistLevel_dvd_iff_rotation r hm n)
+
+-- The image of the vacuum supplies the projective scalar in Galois symmetry.
+example (σ : ℂ ≃+* ℂ) :
+    ∃ π : Equiv.Perm L, ∀ i, σ (σ (t i)) = t (π i) / t (π (fusionUnitClass ℂ)) := by
+  obtain ⟨π, _, move⟩ := ribbon_galois_twist_ratios r hm σ
+  exact ⟨π, fun i => by simpa only [twistScalar_vacuum, div_one] using move i (fusionUnitClass ℂ)⟩
+
+end ComplexModular
+
+#print axioms fusionMatrix_conjugation_over
+#print axioms categorical_verlinde_over
+#print axioms Vafa.simpleTwist_isOfFinOrder
+#print axioms normalizedGaussSum_isOfFinOrder
+#print axioms ClosedSimpleClasses.doubleCentralizer_of_ambient_nondegenerate
+#print axioms ClosedSimpleClasses.categoricalDim_mul_centralizer_spherical
+#print axioms ClosedSimpleClasses.nondegenerate_centralizer_iff
+#print axioms ClosedSimpleClasses.mugerBraidedEquivalence
+#print axioms ClosedSimpleClasses.mugerBraidedEquivalenceExterior
+#print axioms isFactorizable_iff_muger
+#print axioms RibbonStructure.isModular_iff_isMugerNondegenerate_over
+#print axioms Vafa.twistUnit_isOfFinOrder
+#print axioms modular_twistPeriod_divides_five_halves
+#print axioms centralChargeOrder_divides_five_halves
+#print axioms ModularDatum.galois_columns
+#print axioms ribbon_galois_signed_permutation
+#print axioms ribbon_galois_parity
+#print axioms modular_secondIndicator
+#print axioms secondIndicator_of_not_selfDual
+#print axioms secondIndicator_selfDual
+#print axioms cyclicRotationTrace_iso
+#print axioms cyclicRotationLinear_pow
+#print axioms cyclicRotationTrace_pow_integral
+#print axioms cyclicRotationTrace_conj
+#print axioms CatLib.induction_twist_trace_rotation
+#print axioms higherGaussSum_center
+#print axioms regularIndicator_eq_dimension_iff
+#print axioms frobeniusSchurExponent_dvd_iff
+#print axioms modular_rotationIndicator
+#print axioms ribbonTwistLevel_dvd_iff_rotation
+#print axioms center_gamma_le_ker_iff
+#print axioms ribbon_projective_gamma_le_ker_iff
+#print axioms ribbon_projective_range_finite
+#print axioms center_ker_inf_gammaOne
+#print axioms ribbon_projective_ker_inf_gammaOne
+#print axioms ribbonTwistLevel_dvd_rankBound
+#print axioms centerSquaredTwistSymmetry
+#print axioms ribbon_galois_twist_ratios
+#print axioms categoricalCauchy_cyclotomic
+#print axioms ModularRankModel.finite
+#print axioms finite_modular_family_of_rank_le
