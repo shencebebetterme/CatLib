@@ -78,7 +78,9 @@ theorem transportedAlgebra_lagrangian [CharZero k] :
 end FusionCenter
 
 /-- Package the center equivalence and its scalar compatibility as a linear braided equivalence. -/
-theorem HaveEquivalentCenters.nonempty_linearBraidedEquivalence (h : HaveEquivalentCenters k B C) :
+theorem HaveEquivalentCenters.nonempty_linearBraidedEquivalence {k : Type*} [Field k]
+    {B C : Type*} [Category* B] [Category* C] [FiniteTensorCategory k B]
+    [FiniteTensorCategory k C] (h : HaveEquivalentCenters k B C) :
     Nonempty (LinearBraidedEquivalence k (Center B) (Center C)) := by
   obtain ⟨e, ⟨br⟩, lin⟩ := h
   let : e.functor.Additive := Functor.additive_of_preserves_binary_products _

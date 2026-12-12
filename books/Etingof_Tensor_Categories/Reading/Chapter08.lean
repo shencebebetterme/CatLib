@@ -1,5 +1,8 @@
 module
 
+public import CatLib.HopfAlgebra.FiniteModuleRep.RibbonCounterexample
+public import CatLib.HopfAlgebra.FiniteModuleRep.RibbonFiniteCounterexample
+public import CatLib.TensorCategory.Center.FiniteMoritaCriterion
 public import CatLib.TensorCategory.Crossed.TwistedLocalBraiding
 
 public import CatLib.FusionCategory.Center.IntrinsicDimensionActions
@@ -547,12 +550,25 @@ open CategoryTheory MonoidalCategory
 #check QuasitriangularStructure.RibbonElement
 
 -- Proposition 8.11.2 · p. 221. Partial proof. On finite-dimensional modules a ribbon element
--- acts by its inverse to give the twist (authors’ correction). For finite-dimensional H this
--- is a bijection on structures for the fixed R-braiding. Reconstruction from finite-dimensional
--- modules for arbitrary H and the passage to the stated equivalence classes are not asserted.
+-- acts by its inverse to give the twist (authors’ correction). For finite-dimensional H
+-- the bijection descends to classes if the equivalence preserves the forgetful tensor
+-- functor up to monoidal isomorphism. Omitting this condition fails already for functions
+-- on (ℤ/2)³ in characteristic different from two. For infinite-dimensional H even the
+-- same twist can come from two nonisomorphic ribbon elements.
 #check QuasitriangularStructure.RibbonElement.toRibbonStructure
 #check QuasitriangularStructure.RibbonElement.toRibbonStructure_hom_app
 #check QuasitriangularStructure.ribbonElementEquiv
+#check QuasitriangularStructure.RibbonIsomorphic
+#check QuasitriangularStructure.RibbonFiberEquivalent
+#check QuasitriangularStructure.ribbonFiberEquivalent_of_isomorphic
+#check QuasitriangularStructure.ribbonFiberEquivalent_iff
+#check QuasitriangularStructure.ribbonClassEquiv
+#check QuasitriangularStructure.ribbonClassEquiv_mk
+#check QuasitriangularStructure.RibbonEquivalent
+#check RibbonCube.unmarked_counterexample
+#check InvisibleInvolution.infinite_dimensional
+#check InvisibleInvolution.invisible
+#check InvisibleInvolution.distinct_classes_same_twist
 
 -- Example 8.11.3 · p. 221. Part (i): for every triangular Hopf algebra, v = 1 satisfies all the
 -- ribbon-element axioms. Part (ii), identifying the Drinfeld element of the double of a finite group as
@@ -576,16 +592,32 @@ open CategoryTheory MonoidalCategory
 #check CentralEnd.inducedModulesEquivalence
 #check CentralEnd.inducedModulesEquivalenceMonoidal
 
--- Theorem 8.12.3 · p. 222. Partial proof. Categorical Morita equivalence gives a braided
--- equivalence of centers for finite tensor categories. Conversely, an embedding of the
--- transported canonical algebra into the canonical algebra of an exact Morita dual suffices.
--- The corrected proof constructs that dual using a simple quotient algebra. This existence
--- step uses Ostrik–Utiralova and Coulembier–Stroinski–Zorman and remains external here.
+-- Theorem 8.12.3 · p. 222. Finite tensor categories are categorically Morita
+-- equivalent exactly when their centers are braided tensor equivalent. For the
+-- converse follow Ostrik–Utiralova 5.13–14. A simple quotient of the forgotten
+-- algebra gives an exact module category by the stable radical argument. Lift the
+-- quotient to the full center, compare with the canonical algebra of the reversed
+-- dual, then use FP dimensions to prove that the resulting embedding is invertible.
 #check AreCategoricallyMoritaEquivalent.equivalentCentersOfFiniteTensor
+#check Bimodule.AlgebraQuotient.monObj
+#check Bimodule.exists_simple_quotient
+#check CentralEnd.exists_simple_transported_quotient
+#check exists_stable_cover
+#check exact_of_stable_radical_zero
+#check Bimodule.stableRadical_zero_of_simple
+#check Bimodule.exact_of_simple
+#check Bimodule.finiteTensorOfSimple
+#check CentralEnd.fullCenterMap_mono
+#check FullCenter.canonicalComparison_isMonHom
+#check CenterOpposite.comparison_isMonHom
+#check CentralEnd.moduleCenterEquivalence
 #check CentralEnd.isIso_of_mono_transportedAlgebra
 #check CentralEnd.morita_of_canonical_embedding
 #check morita_of_centers_of_exact_centralTranslations
 #check categoricallyMoritaEquivalent_iff_equivalentCenters
+#check CentralEnd.morita_of_simple_quotient
+#check LinearBraidedEquivalence.moritaOfFiniteCenters
+#check finiteMoritaEquivalent_iff_equivalentCenters
 
 /-! ### §8.13. The S-matrix of a pre-modular category -/
 
