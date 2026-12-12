@@ -12,6 +12,7 @@ public import CatLib.TwoCategory.Modules.Embedding
 public import CatLib.TwoCategory.Pointed
 public import CatLib.TwoCategory.Rewriting
 public import CatLib.TwoCategory.Single
+public import CatLib.TwoCategory.StateSum
 public import CatLib.TwoCategory.Strictification
 public import CatLib.TwoCategory.Strong
 public import CatLib.TwoCategory.Structural
