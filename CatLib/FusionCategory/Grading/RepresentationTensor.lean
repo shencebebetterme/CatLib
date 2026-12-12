@@ -38,7 +38,8 @@ private theorem cross_left (X : Center C) {Y W : Center C} (U : C) (f f' : Y.1 �
       rw [← whisker_exchange]; monoidal
     _ = _ := by rw [h]; monoidal
 
-private theorem cross_product {X Y Z W : Center C} (U : C) (f f' : X.1 ⟶ Z.1)
+/-- Two compatible partial crossings give a compatible crossing on tensor products. -/
+theorem cross_product {X Y Z W : Center C} (U : C) (f f' : X.1 ⟶ Z.1)
     (g g' : Y.1 ⟶ W.1) (hf : f ▷ U ≫ (Z.2.β U).hom = (X.2.β U).hom ≫ U ◁ f')
     (hg : g ▷ U ≫ (W.2.β U).hom = (Y.2.β U).hom ≫ U ◁ g') :
     (f ⊗ₘ g) ▷ U ≫ ((Z ⊗ W).2.β U).hom = ((X ⊗ Y).2.β U).hom ≫ U ◁ (f' ⊗ₘ g') := by
@@ -132,4 +133,3 @@ instance representationMonoidal : γ.representationFunctor.Monoidal := Functor.C
     exact h }
 
 end CatLib.FusionGrading
-

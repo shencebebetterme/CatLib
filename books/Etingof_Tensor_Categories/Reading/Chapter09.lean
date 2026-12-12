@@ -12,6 +12,11 @@ public import CatLib.TensorCategory.Tannaka.TriangularClassification
 public import CatLib.FusionCategory.Symmetric.EtaleSplitting
 public import CatLib.FusionCategory.Symmetric.FullRank
 public import CatLib.FusionCategory.Grading.FaithfulDeequivariantization
+public import CatLib.FusionCategory.Grading.EquivariantExtension
+public import CatLib.TensorCategory.SchurGrowth
+public import CatLib.FusionCategory.Grading.CentralGrading
+public import CatLib.FusionCategory.Grading.PrimeSquareTransfer
+public import CatLib.FusionCategory.Witt.IntegralLagrangian
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -517,12 +522,13 @@ open CategoryTheory MonoidalCategory
 #check FusionGrading.exists_connected_bimodule_extension
 #check FusionGrading.exists_morita_extension
 
--- Proposition 9.8.4 · p. 290. Partial proof. Weakly group-theoretical
+-- Proposition 9.8.4 · p. 290. Weakly group-theoretical
 -- categories are closed under extensions, Morita equivalence, fusion
 -- subcategories and diagonal components of quotients. Apply 9.8.3 to
 -- extend a nilpotent partner and 9.7.9's diagonal argument to subquotients.
 -- Products and centers follow from nilpotent towers for the factors.
--- Equivariantization remains.
+-- The bimodules over the regular Galois algebra give a faithfully graded
+-- Morita partner of the equivariantization.
 #check AreCategoricallyMoritaEquivalent.weaklyGroupTheoretical
 #check HaveEquivalentCenters.weaklyGroupTheoretical
 #check FusionGrading.weaklyGroupTheoretical
@@ -532,11 +538,14 @@ open CategoryTheory MonoidalCategory
 #check IsWeaklyGroupTheoreticalFusion.quotient_diagonal
 #check IsWeaklyGroupTheoreticalFusion.deligne
 #check IsWeaklyGroupTheoreticalFusion.center
+#check GaloisAlgebra.exists_graded_partner
+#check EquivariantObject.exists_graded_partner
+#check IsWeaklyGroupTheoreticalFusion.equivariantization
 
--- Proposition 9.8.5 · p. 290. Partial proof. Solvability is stable under
--- extensions by solvable groups, Morita equivalences, products, centers,
--- subcategories and diagonal components of quotients. Equivariantization
--- remains. Both Vec_G^ω and Rep(G) are solvable exactly for solvable G.
+-- Proposition 9.8.5 · p. 290. Solvability is stable under
+-- extensions and equivariantizations by solvable groups, Morita equivalences,
+-- products, centers, subcategories and diagonal components of quotients.
+-- Both Vec_G^ω and Rep(G) are solvable exactly for solvable G.
 -- Commutator descent gives necessity. A character of the last cyclic
 -- layer yields a nonunit invertible in every nontrivial solvable category.
 #check AreCategoricallyMoritaEquivalent.solvable
@@ -550,6 +559,7 @@ open CategoryTheory MonoidalCategory
 #check FiniteGroupRepresentations.solvable_iff
 #check TwistedGradedVec.solvable_iff
 #check IsSolvableFusion.exists_invertible
+#check IsSolvableFusion.equivariantization
 
 -- Question 9.8.6 · p. 291. The book asks whether all semisimple Hopf representation categories are
 -- weakly group-theoretical, and asks the analogous question for quasi-Hopf algebras. The checked
@@ -778,16 +788,23 @@ open CategoryTheory MonoidalCategory
 #check isSuperTannakian_of_symmetric_over
 #check Tannaka.IsSuperFiberFunctor.exists_evenIso
 
--- Proposition 9.11.6 · p. 303. Partial proof. For an object with exponentially
--- bounded tensor lengths, some tensor degree admits no injective linear action
--- of the permutation group algebra. Schur’s lemma and left exactness of Hom
--- bound End(Xⁿ) by length(Xⁿ)², while the group algebra has dimension n!.
--- Maschke’s theorem then supplies an annihilated irreducible left ideal for
--- any such algebra action. Identify the ideal for the canonical action with
--- the Schur functor indexed by the corresponding partition.
-#check ObjectCompositionSeries.finrank_hom_le
-#check HasSubexponentialGrowth.exists_degree_not_injective
-#check HasSubexponentialGrowth.exists_annihilated_simple_ideal
+-- Proposition 9.11.6 · p. 303. In characteristic zero a symmetric tensor category
+-- of subexponential growth is Schur-finite. For every X, all sufficiently large
+-- even square partitions give zero. A surviving Young symmetrizer of side 2m would
+-- give at least (m!)^m independent endomorphisms by diagonal permutations. This
+-- exceeds the square of the length bound. The invariant-tensor description is
+-- natural both in X and in the object representing a test point.
+#check TensorPermutation.action_natural
+#check RectangularTableau.shape_parts
+#check RectangularTableau.rep_irreducible
+#check RectangularTableau.schur
+#check RectangularTableau.invariantsHom
+#check RectangularTableau.invariantsHom_pre
+#check RectangularTableau.invariantsHom_post
+#check RectangularTableau.factorial_le_finrank
+#check HasSubexponentialGrowth.eventually_square_schur_isZero
+#check HasSubexponentialGrowth.exists_square_schur_isZero
+#check HasSubexponentialGrowth.exists_square_invariants_zero
 
 -- Remark 9.11.7 · p. 303. Reconstruction yields the classification of triangular finite-dimensional
 -- Hopf algebras in characteristic zero, including nonsemisimple ones.
@@ -859,10 +876,18 @@ open CategoryTheory MonoidalCategory
 /-! ### §9.13. Recognizing group-theoretical fusion categories -/
 
 -- Proposition 9.13.1 · p. 311. If Rep(G) in Z(C) forgets to sums of units,
--- C is a faithful G-extension. Partial proof. For a group of prime order a
--- nontrivial representation line lies over the unit. Its half-braiding gives
--- scalar degrees on the simples and yields a faithful grading by G. For an
--- arbitrary group one must reconstruct the degrees from the entire fiber functor.
+-- C is a faithful G-extension. The unit columns form a symmetric fiber
+-- functor. Crossing a simple object induces a tensor automorphism of this
+-- functor, and hence a degree. The half-braiding hexagon gives multiplication.
+-- Fullness forces the indicator of the support in the regular representation
+-- to be G-invariant, so every degree occurs.
+#check CentralFiber.exists_frame
+#check CentralFiber.operator_monoidal
+#check CentralFiber.degree_apply
+#check CentralFiber.degree_mul
+#check CentralFiber.fixed_vector
+#check CentralFiber.faithful
+#check CentralFiber.exists_grading
 #check TensorIdentityAut.exists_cyclic_grading
 #check TensorIdentityAut.exists_prime_grading_of_unit_lift
 #check exists_prime_grading_of_central_embedding
@@ -903,46 +928,53 @@ open CategoryTheory MonoidalCategory
 #check IsGroupTheoreticalFusion.hasLagrangianRepresentation
 #check groupTheoretical_iff_lagrangianRepresentation
 
--- Proposition 9.13.8 · p. 313. Partial proof. A pointed Morita partner gives
--- a self-centralizing Tannakian subcategory of the center. Conversely, when
--- FPdim(C) is odd, a self-centralizing symmetric subcategory has the same odd
--- dimension as C. It is Tannakian by 9.9.32, so 9.13.6 applies.
--- EGNO refers the general integral case to [DrGNO1, Theorem 4.8].
+-- Proposition 9.13.8 · p. 313. An integral fusion category is group-theoretical
+-- iff the center contains a self-centralizing subcategory. For the reverse
+-- implication in [DrGNO1, Theorem 4.8], take the Tannakian part of index at
+-- most two and extend its algebra to a Lagrangian algebra. Apply 9.13.1 to
+-- the resulting Morita partner. Its integral components have FP dimension
+-- at most two, so every simple is invertible.
 #check IsGroupTheoreticalFusion.hasLagrangianRepresentation
 #check FusionImage.globalFPDim_sq_of_selfCentralizing
 #check groupTheoretical_of_selfCentralizing_of_odd_over
+#check exists_representation_of_index_le_two
+#check exists_partner_trivializing_representation
+#check FusionGrading.pointed_of_integral_small_components
+#check groupTheoretical_of_selfCentralizing
+#check groupTheoretical_iff_selfCentralizing
 
 /-! ### §9.14. Fusion categories of prime power dimension -/
 
--- Proposition 9.14.1 · p. 314. Partial proof. A complex fusion category of dimension
--- pⁿ, n > 0, has a faithful grading by C_p. The class equation produces a central
--- lift of the unit, and hence a character of the universal grading. Over another
--- algebraically closed characteristic-zero field the proof works with a spherical
--- pivot having the required dimensions. Remove that extra hypothesis.
+-- Proposition 9.14.1 · p. 314. A fusion category of dimension pⁿ, n > 0,
+-- admits a faithful grading by C_p. Over the complex numbers the class
+-- equation produces a central lift of the unit. Over an algebraically closed
+-- field of characteristic zero transfer the grading along the identification
+-- of simple classes preserving all fusion multiplicities.
 #check FusionCenter.exists_central_dimension_one
 #check FusionGrading.exists_prime_grading_of_spherical
 #check FusionGrading.exists_prime_grading
+#check FusionCategory.exists_complex_simpleClasses
+#check FusionGrading.exists_prime_grading_of_charZero
 
--- Corollary 9.14.3 · p. 314. Partial proof. A complex fusion category of prime-power
+-- Corollary 9.14.3 · p. 314. A fusion category of prime-power
 -- FP dimension is cyclically nilpotent. Apply 9.14.1 to the category and its successive
 -- neutral subcategories. Their FP dimensions decrease by a factor p at each step.
--- The analogous existence of prime gradings over other base fields remains open.
 #check ClosedSimpleClasses.neutral_cyclicExtension
 #check cyclicallyNilpotent_of_primePower
 #check nilpotent_of_primePower
+#check cyclicallyNilpotent_of_primePower_of_charZero
+#check nilpotent_of_primePower_of_charZero
 
 -- Remark 9.14.4 · p. 314. The group-theoretic specialization states that finite p-groups are
 -- nilpotent.
 #check IsPGroup.isNilpotent
 
--- Corollary 9.14.5 · p. 314. Partial proof. Prime FP dimension over ℂ implies a
--- faithful cyclic grading and then pointedness. The category is monoidally equivalent
--- to C_p-graded vector spaces with a 3-cocycle associator. The reconstruction from a
--- given grading works over any algebraically closed field. Generalize the grading
--- existence step from 9.14.1.
-#check FusionGrading.pointed_of_prime_globalFPDim
+-- Corollary 9.14.5 · p. 314. Prime FP dimension gives a faithful cyclic
+-- grading with one invertible simple per degree. The associator determines
+-- a 3-cocycle on C_p. The reconstruction gives a linear tensor equivalence.
+#check FusionGrading.pointed_of_prime_globalFPDim_of_charZero
 #check FusionGrading.exists_twistedEquivalence
-#check PointedFusionCategory.primePresentation
+#check PointedFusionCategory.primePresentation_of_charZero
 
 -- Corollary 9.14.6 · p. 314. Partial proof. Over an algebraically closed field
 -- of characteristic zero the ordinary Hopf case gives a cyclic group algebra.
@@ -970,16 +1002,20 @@ open CategoryTheory MonoidalCategory
 -- proposition records this conjecture.
 #check PrimeDimensionSemisimplicityConjecture
 
--- Proposition 9.14.9 · p. 315. Partial proof. Over ℂ a category of dimension
+-- Proposition 9.14.9 · p. 315. Partial proof. A category of dimension
 -- p² is pointed except for the two nonpointed Ising categories at p = 2.
 -- The proof constructs tensor equivalences with the two Tambara–Yamagami models
--- and distinguishes the signs. The other algebraically closed fields and the
--- identification with the specific quantum-group models C₂(q) remain.
+-- over every algebraically closed field of characteristic zero, with
+-- τ = (q + q⁻¹)/2 for a primitive eighth root q. The identification with
+-- the specific tilting-module quotients C₂(q) of 8.18.5 remains.
 #check FusionGrading.pointed_of_odd_prime_square
 #check FusionGrading.pointed_of_integral_prime_square
 #check FusionGrading.isingEquivalence_of_four_nonpointed
 #check FusionGrading.prime_square_classification
 #check TambaraYamagami.cyclic_two_equivalent_iff
+#check FusionGrading.simple_sq_of_prime_square_of_charZero
+#check FusionGrading.prime_square_classification_of_charZero
+#check TambaraYamagami.ising_equivalent_iff
 
 -- Corollary 9.14.10 · p. 315. Partial proof. Over an algebraically
 -- closed field of characteristic zero a semisimple Hopf algebra of dimension p²
@@ -1111,7 +1147,7 @@ open CategoryTheory MonoidalCategory
 #check SuperCenter.exists_tannakian_of_two_invertibles
 
 -- Theorem 9.15.9 · p. 319. Every fusion category of FP dimension pʳqˢ is
--- solvable. Partial proof. Over ℂ, 9.14.3 proves the prime-power case.
+-- solvable. Partial proof. Corollary 9.14.3 proves the prime-power case.
 -- For a group-theoretical category over any algebraically closed field of
 -- characteristic zero, its pointed Morita partner has the same FP dimension.
 -- The two-prime group theorem and the grading give a tower of cyclic extensions.
@@ -1120,7 +1156,7 @@ open CategoryTheory MonoidalCategory
 -- For integral categories the cyclic Tannakian reduction and induction remain. The Morita
 -- transport needed in the induction is 9.8.3.
 #check FusionGrading.exists_morita_extension
-#check solvable_of_primePower
+#check solvable_of_primePower_of_charZero
 #check cyclicallyNilpotent_of_pointed_two_prime_dimension
 #check IsGroupTheoreticalFusion.solvable_of_two_prime_dimension
 #check TwistedGradedVec.cyclicallyNilpotent_of_two_prime_order

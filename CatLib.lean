@@ -13,6 +13,11 @@ public import CatLib.TensorCategory.Tannaka.TriangularClassification
 public import CatLib.FusionCategory.Symmetric.EtaleSplitting
 public import CatLib.FusionCategory.Symmetric.FullRank
 public import CatLib.FusionCategory.Grading.FaithfulDeequivariantization
+public import CatLib.FusionCategory.Grading.EquivariantExtension
+public import CatLib.TensorCategory.SchurGrowth
+public import CatLib.FusionCategory.Grading.CentralGrading
+public import CatLib.FusionCategory.Grading.PrimeSquareTransfer
+public import CatLib.FusionCategory.Witt.IntegralLagrangian
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
