@@ -47,6 +47,11 @@ public import CatLib.RepresentationTheory.OrientedBrauer.SignedUniversal
 public import CatLib.FusionCategory.GoodReduction.FusionLift
 public import CatLib.FusionCategory.Symmetric.SuperTarget
 public import CatLib.RepresentationTheory.OrientedBrauer.Restriction
+public import CatLib.FusionCategory.Symmetric.IndTarget
+public import CatLib.RepresentationTheory.PartitionDiagram.Semisimple
+public import CatLib.RepresentationTheory.OrientedBrauer.SuperEvaluation
+public import CatLib.FusionCategory.GoodReduction.SplitLift
+public import CatLib.FusionCategory.GoodReduction.NoLocalLift
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent

@@ -46,6 +46,11 @@ public import CatLib.RepresentationTheory.OrientedBrauer.SignedUniversal
 public import CatLib.FusionCategory.GoodReduction.FusionLift
 public import CatLib.FusionCategory.Symmetric.SuperTarget
 public import CatLib.RepresentationTheory.OrientedBrauer.Restriction
+public import CatLib.FusionCategory.Symmetric.IndTarget
+public import CatLib.RepresentationTheory.PartitionDiagram.Semisimple
+public import CatLib.RepresentationTheory.OrientedBrauer.SuperEvaluation
+public import CatLib.FusionCategory.GoodReduction.SplitLift
+public import CatLib.FusionCategory.GoodReduction.NoLocalLift
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -824,14 +829,12 @@ open CategoryTheory MonoidalCategory
 -- theorem lift characters between finite stages. Gluing gives an even
 -- tensor isomorphism on every essentially small source, with no finite
 -- generation hypothesis.
--- For existence, Deligne 2.9 splits each finite family into even and odd
--- lines by successive scalar extensions in a nonzero closed cocomplete
--- symmetric abelian category with a separator and compact unit.
--- The odd line is supplied by the sign involution with Koszul braiding.
--- Deligne 2.10 and the finite part of 2.11 also split any finite family
--- of short exact sequences by a faithful exact tensor functor.
--- Constructing the enlargement, global splitting and descent to
--- a k-valued functor remain open.
+-- For existence on a small source, extend the tensor product to Ind by
+-- pointwise Kan extension and adjoin the odd line via Koszul symmetry.
+-- Deligne 2.9–2.11 give a faithful exact braided tensor functor splitting
+-- any prescribed finite family of short exact sequences and expressing
+-- any prescribed finite family of objects as sums of even and odd lines.
+-- The global construction and descent to a k-valued functor remain.
 #check isSuperTannakian_of_symmetric_over
 #check Tannaka.SignedCoefficients.commutative_reduction
 #check MatrixCoefficient.Mixed.nontrivial
@@ -855,6 +858,16 @@ open CategoryTheory MonoidalCategory
 #check SplittingTarget.withParity
 #check SplittingTarget.split_families
 #check SplittingTarget.split_families_of_growth
+#check IndTensor.extend_leftAdjoint
+#check IndTensor.monoidal
+#check IndTensor.symmetric
+#check IndTensor.closed
+#check IndTensor.yonedaBraided
+#check IndTensor.monoidalLinear
+#check IndTensor.yonedaLinear
+#check SplittingTarget.ind
+#check SplittingTarget.finite_splitting
+#check SplittingTarget.finite_splitting_of_growth
 
 -- Proposition 9.11.6 · p. 303. In characteristic zero a symmetric tensor category
 -- of subexponential growth is Schur-finite. For every X, all sufficiently large
@@ -933,7 +946,11 @@ open CategoryTheory MonoidalCategory
 -- At n, the all-distinct orbit on n+1 vertices has no cokernel.
 -- A long cycle acting on distinct colors would have incompatible
 -- traces on the hom spaces out of that cokernel and its source.
--- Partition labels, generic dimensions and semisimplicity remain.
+-- For (ii), the pairing of reversed orbits is diagonal with falling
+-- factorial entries. Away from ℕ, nondegeneracy and induction on row
+-- length reduce Schur's lemma to Maschke's theorem. This gives an
+-- abelian semisimple symmetric tensor category, with every indecomposable
+-- simple. Partition labels and the dimension polynomials remain.
 #check PartitionDiagram.orbitEquiv
 #check PartitionDiagram.evaluate_injective
 #check PartitionDiagram.exists_evaluate
@@ -956,6 +973,18 @@ open CategoryTheory MonoidalCategory
 #check PartitionDiagram.trace_cokernel_cycle
 #check PartitionDiagram.no_cokernel
 #check PartitionDiagram.not_abelian
+#check PartitionDiagram.rowPairing
+#check PartitionDiagram.close_probe
+#check PartitionDiagram.close_nondegenerate
+#check PartitionDiagram.factor_diagram
+#check PartitionDiagram.regular_new
+#check PartitionDiagram.iso_of_nonzero
+#check SchurOnIndecomposables.abelian
+#check PartitionDiagram.genericAbelian
+#check PartitionDiagram.simple_of_indecomposable
+#check PartitionDiagram.generic_semisimple
+#check PartitionDiagram.generic_tensor
+#check PartitionDiagram.abelian_iff
 
 -- Remark 9.12.6 · p. 307. A nonzero orbit diagram maps to zero
 -- exactly when it prescribes more distinct blocks than available
@@ -979,8 +1008,9 @@ open CategoryTheory MonoidalCategory
 -- under sums and retracts. Evaluation on the positive strand identifies
 -- classes of k-linear symmetric monoidal functors with isomorphism
 -- classes of objects of dimension t. Adding the tensor unit gives
--- restriction (iv). The matching basis, semisimplicity at nonintegers,
--- nonabelianness and supergroup specialization at integers remain.
+-- restriction (iv). Evaluation at kᵖ|ᑫ is nonfaithful. Comparison
+-- with the matching basis, semisimplicity at nonintegers,
+-- nonabelianness and the GL(p|q) action at integers remain.
 #check OrientedBrauer.DeligneGL
 #check OrientedBrauer.dimension_generator
 #check OrientedBrauer.iso_of_generator
@@ -988,6 +1018,8 @@ open CategoryTheory MonoidalCategory
 #check OrientedBrauer.universalProperty_apply
 #check OrientedBrauer.restrictGL
 #check OrientedBrauer.restrictGLGenerator
+#check OrientedBrauer.evaluateSuperGL
+#check OrientedBrauer.evaluateSuperGL_not_faithful
 
 -- Definition 9.12.12 · p. 310. Definition in prose. The orthogonal Deligne category is obtained by
 -- taking the additive and idempotent completions of the orthogonal diagram category.
@@ -996,8 +1028,9 @@ open CategoryTheory MonoidalCategory
 -- with symmetry sign +1 or −1. Evaluation classifies linear symmetric
 -- monoidal functors up to isomorphism by the isometry class of the form.
 -- For (iv) add a unit line or a hyperbolic alternating plane.
+-- Evaluation on kᵖ|²ᑫ with its even symmetric form is nonfaithful.
 -- The matching basis, semisimplicity at nonintegers, nonabelianness
--- and orthosymplectic specialization at integers remain.
+-- and the OSp(p|2q) action at integers remain.
 #check OrientedBrauer.DeligneO
 #check OrientedBrauer.DeligneSp
 #check OrientedBrauer.SignedForm
@@ -1006,6 +1039,9 @@ open CategoryTheory MonoidalCategory
 #check OrientedBrauer.signedUniversal_apply
 #check OrientedBrauer.restrictO
 #check OrientedBrauer.restrictSp
+#check OrientedBrauer.superForm
+#check OrientedBrauer.evaluateSuperO
+#check OrientedBrauer.evaluateSuperO_not_faithful
 
 -- Remark 9.12.15 · p. 311. The dimensions of spaces of invariant tensors give superexponential
 -- growth in these generic Deligne categories, excluding a supergroup realization.
@@ -1321,14 +1357,15 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §9.16. Lifting theory -/
 
--- Theorem 9.16.1 · p. 320. Partial proof. The split pointed case works
--- over a Henselian local ring. Over a complete local ring with algebraically
--- closed residue field, vanishing H⁴ corrects each successive pentagon
--- defect for arbitrary fusion multiplicities. The limit and the vacuum
--- contractions give a rigid lift with the original fusion table on each
--- field fiber. Vanishing H³ gives gauge uniqueness in the fixed special
--- presentation. General split residue fields and the printed local-ring
--- hypothesis still need separate treatment.
+-- Theorem 9.16.1 · p. 320. Use the corrected hypothesis of a complete
+-- local Noetherian domain (EGNO errata, §9.16). For any split fusion
+-- category of nonzero dimension, H⁴ removes successive pentagon
+-- obstructions. The limit and the two vacuum contractions produce a
+-- rigid lift. H³ gives an integral change of bases reducing to the
+-- identity. Every field fiber has the original fusion table and is
+-- unique up to linear tensor equivalence. The proof works over any
+-- complete local base and includes descent to arbitrary residue fields.
+-- The uncorrected claim fails for a C₃ associator over 𝔽₇ with base ℤ₍₇₎.
 #check PointedFusionCategory.good_reduction
 #check PointedFusionCategory.exists_henselian_lift
 #check PointedForm.exists_unique_lift
@@ -1344,6 +1381,16 @@ open CategoryTheory MonoidalCategory
 #check FusionMultiplicity.Rules.RigidForm.exists_unique_lift
 #check RecouplingPresentation.exists_unique_lift
 #check FusionCategory.exists_unique_lift
+#check FusionMultiplicity.Rules.RigidForm.exists_unique_lift_of_dimension
+#check RecouplingPresentation.exists_unique_lift_of_split
+#check FusionCategory.exists_unique_lift_of_split
+#check LiftingExample.reduction_surjective
+#check LiftingExample.ker_reduction
+#check LiftingExample.fraction_field
+#check LiftingExample.not_complete
+#check LiftingExample.dimension
+#check LiftingExample.no_recoupling_lift
+#check LiftingExample.counterexample
 
 -- Theorem 9.16.2 · p. 321. For any finite-dimensional semisimple
 -- and cosemisimple Hopf algebra the antipode squares to the identity
