@@ -10,8 +10,9 @@ public import papers.Influential.Topology
 public import papers.Influential.Reconstruction
 public import papers.Influential.Higher
 public import papers.Influential.HigherAlgebra
+public import papers.Influential.HigherCenters
 
-/-! # Ninety-three papers on fusion categories, modularity and categorical constructions
+/-! # Ninety-eight papers on fusion categories, modularity and categorical constructions
 
 The [reading guide](Influential/README.md) identifies the source results,
 their precise Lean scope and applications in standalone tests.

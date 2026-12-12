@@ -1,0 +1,58 @@
+# 94–98 · Higher centers and braidings
+
+[Paper list](README.md) · [Lean reader](HigherCenters.lean) · [Applications](../../Tests/InfluentialHigherCenters.lean) · [Proof inventory](Proofs.md#higher-centers-and-braidings) · [Library guide](../../CatLib/TwoCategory/HigherCenters.md)
+
+For the two center comparisons start with [97](#p97). The labels of a scalar center give a particularly small example in which the modifications carry mathematical information. The [finite example](../../Tests/TwoTransparency.lean) shows why a double crossing that contracts separately at every object need not define a transparent object.
+
+```mermaid
+flowchart LR
+  B["95 · Braided coherence"] --> H["94 · Half-braidings"]
+  B --> S["96 · Syllepsis"]
+  H --> C["97 · Bimodule endofunctors"]
+  M["93 · Morita theory"] --> C
+  C --> T["Transport by inverse bimodules"]
+  H --> P["98 · Character probes"]
+  S --> P
+  P --> F["Orthogonal factorization"]
+```
+
+<a id="p94"></a>
+### 94 · John C. Baez and Martin Neuchl, [Higher-Dimensional Algebra I: Braided Monoidal 2-Categories](https://arxiv.org/abs/q-alg/9511013) (1995)
+
+Section 3.1 constructs the center using half-braidings. In [Half](../../CatLib/TwoCategory/Gray/Braided/Half.lean), fixing one variable of a Gray braiding produces a pseudonatural half-braiding. Its expansion through a product is an invertible modification, and the two expansions through a triple coincide. The induced functor on each hom category is fully faithful. This statement concerns the lift of morphisms between objects already equipped with the canonical half-braiding.
+
+In the [scalar model](../../CatLib/TwoCategory/Center/Realization.lean), central objects are classified by a central label and a normalized scalar 2-cocycle. The classification forgets choices of adjunction witnesses while keeping the crossing and comparison cells. For any two normalized objects the corresponding hom categories are equivalent. [Braiding](../../CatLib/TwoCategory/Center/Braiding.lean) proves all four higher coherence equations in this model. Horizontal composition and the tensor on the center of an arbitrary Gray monoid remain open.
+
+<a id="p95"></a>
+### 95 · Nick Gurski, [Loop spaces, and coherence for monoidal and braided monoidal bicategories](https://arxiv.org/abs/1102.0981) (2011)
+
+The definitions and diagrams on pp. 12–16 motivate the [two hexagon modifications](../../CatLib/TwoCategory/Gray/Braided/Hexagon.lean) and the [four equations](../../CatLib/TwoCategory/Gray/Braided/Coherence.lean). One equation identifies the two Yang–Baxter pastings. The mixed equation explicitly uses the interchange between disjoint crossings.
+
+[Comparison of chosen inverses](../../CatLib/TwoCategory/Gray/Braided/Compare.lean) produces the unique inverse modification compatible with the given forward contractions. The [reversal construction](../../CatLib/TwoCategory/Gray/Braided/Reverse.lean) gives reversed hexagon components and proves involutivity when parallel invertible 2-cells are unique. General reversal coherence and the topological coherence theorem for free braided monoidal bicategories remain open.
+
+<a id="p96"></a>
+### 96 · Daniel Schäppi, [The formal theory of Tannaka duality](https://arxiv.org/abs/1112.5213) (2011)
+
+Definitions 11.3.1 and 11.4.1 provide the Gray monoid setting. CatLib takes the contraction from the double crossing to the identity. [Symmetry](../../CatLib/TwoCategory/Gray/Braided/Symmetry.lean) imposes both product laws for the syllepsis, then equates the two ways of contracting a triple crossing. [Adjoint](../../CatLib/TwoCategory/Gray/Braided/Adjoint.lean) relates this last equation to the adjunction triangle. The [ordered construction](../../CatLib/TwoCategory/Gray/Braided/Ordered.lean) gives a symmetry from commutativity.
+
+Every syllepsis supplies a [coherent contraction](../../CatLib/TwoCategory/Gray/Braided/Transparency.lean) at each object. The reader covers this part of the paper's categorical infrastructure. The Tannakian reconstruction theorem is outside this entry.
+
+<a id="p97"></a>
+### 97 · Thibault D. Décoppet, [Drinfeld Centers and Morita Equivalence Classes of Fusion 2-Categories](https://arxiv.org/abs/2211.04917) (2022)
+
+Lemma 2.2.1 identifies the center with regular bimodule endofunctors. Theorem 2.3.2 gives braided Morita invariance for multifusion 2-categories. These two questions extend the [higher Morita reader](HigherAlgebra.md#p93).
+
+* For a group homomorphism $r:H\to G$ and an abelian scalar group $K$, [evaluation at the stabilizer](../../CatLib/TwoCategory/Center/Comparison.lean) gives the relative comparison. The [inverse construction](../../CatLib/TwoCategory/Center/Extension.lean) extends a cocycle to the action groupoid. It preserves the tensor pseudofunctor, including its effect on modifications. Take $r=\mathrm{id}$ for the absolute center.
+* A [bitorsor](../../CatLib/TwoCategory/Center/Balanced.lean) composes with its opposite to give the regular bisets by the balanced universal properties. Its [braided transport](../../CatLib/TwoCategory/Center/Invariance.lean) preserves both hexagon cells. Moving the basepoint gives a pseudonatural comparison whose components are equivalences.
+* For [ordered corners](../../CatLib/TwoCategory/Morita/Ordered/Center/Invariance.lean) inverse bimodules transport central elements by conjugation. The proof gives braided functors between ordinary Drinfeld centers and a [strict braided biequivalence](../../CatLib/TwoCategory/Morita/Ordered/Center/Gray.lean) of the locally discrete models.
+
+Neither model implements the general proof for separable modules over multifusion 2-categories. In particular the scalar construction precedes semisimple and condensation completion.
+
+<a id="p98"></a>
+### 98 · Theo Johnson-Freyd and David Reutter, [Minimal nondegenerate extensions](https://arxiv.org/abs/2105.15167) (2021)
+
+Section 2.7, especially equation (11), motivates the framed pairing between surfaces and particles. In the [pointed construction](../../CatLib/TwoCategory/Pairing/Trace.lean) the two slides are pasted and closed. For complex invertible scalar 2-cells, [character probes](../../CatLib/TwoCategory/Center/Characters.lean) identify the particles at the center unit with all complex characters. The scalar of the double slide is the framed entry of the evaluation table.
+
+For a finite abelian label group, coherent transparency of a scalar center object is equivalent to its being equivalent to the unit. This concerns the underlying object admitting a contraction. Classifying all choices of contraction would require more. The [pairing results](../../CatLib/TwoCategory/Pairing/Fourier.lean) prove orthogonality, inversion and double centralization, and the [factorization criterion](../../CatLib/TwoCategory/Pairing/Factorization.lean) splits the matrix as a Kronecker product under the two additive equivalences.
+
+The finite Fourier arguments apply to bicharacter tables. They do not prove existence of minimal extensions or a general criterion for nondegeneracy of a braided fusion 2-category.

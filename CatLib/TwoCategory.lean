@@ -6,6 +6,7 @@ public import CatLib.TwoCategory.Gray.Actions
 public import CatLib.TwoCategory.Gray.Coherent
 public import CatLib.TwoCategory.Gray.Ordered
 public import CatLib.TwoCategory.HigherAlgebra
+public import CatLib.TwoCategory.HigherCenters
 public import CatLib.TwoCategory.Modules.Embedding
 public import CatLib.TwoCategory.Rewriting
 public import CatLib.TwoCategory.Single
