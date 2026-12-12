@@ -14,6 +14,7 @@ public import CatLib.TwoCategory.Rewriting
 public import CatLib.TwoCategory.Single
 public import CatLib.TwoCategory.Strictification
 public import CatLib.TwoCategory.Strong
+public import CatLib.TwoCategory.Structural
 public import CatLib.TwoCategory.TwoVect
 public import CatLib.TwoCategory.Universal
 
