@@ -1,0 +1,55 @@
+module
+
+public import CatLib.FusionCategory.SimpleModuleGenerator
+public import CatLib.FusionCategory.ModuleIndecomposable
+public import CatLib.FusionCategory.Witt.ComponentPresentation
+public import CatLib.FusionCategory.Witt.InternalEndSeparability
+public import CatLib.TensorCategory.Module.CanonicalDimension
+
+/-! # Connected presentations of indecomposable module categories
+
+Following Ostrik, *Module categories, weak Hopf algebras and modular invariants*,
+§3.3, Theorem 1, evaluate internal Hom out of a simple object `i`. Its endomorphism
+algebra is connected and separable, so this presentation also gives the converse.
+-/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.ModuleInternalHom
+open CategoryTheory MonoidalCategory MonoidalLeftAction
+set_option backward.isDefEq.respectTransparency false
+
+universe v
+variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
+  (C M : Type*) [Category.{v} C] [FusionCategory k C]
+  [Category.{v} M] [Abelian M] [Linear k M]
+  [MonoidalLeftAction C M] [LinearModuleCategory C M k]
+
+/-- Nonzero semisimple indecomposable module categories are precisely
+`C_A` for connected separable algebras `A`, up to linear module equivalence.
+The forward functor sends `n ↦ [i,n]` with `A = [i,i]` for a simple `i`. -/
+theorem indecomposable_iff_connected_presentation :
+    (Nonempty (SimpleClass M) ∧ (∀ n : M, IsFiniteSemisimple n) ∧
+      IsIndecomposableSemisimpleAction (C := C) (M := M)) ↔
+    ∃ A : Mon C, IsSeparableAlgebraObject A.X ∧ Module.finrank k (𝟙_ C ⟶ A.X) = 1 ∧
+      ∃ E : ModuleEquivalence C M (RightModules A.X), E.toFunctor.Linear k := by
+  constructor
+  · rintro ⟨⟨i⟩,ss,irr⟩
+    choose H rep using fun n : M => exists_rep (C := C) k i.rep n
+    let h (n : M) := (rep n).some
+    let E := reconstructionFromSimple ss irr i h
+    exact ⟨endAlgebra (h i.rep), separable_endAlgebra k h ss,
+      CanonicalAlgebra.connected_internalEnd k (h i.rep), E,
+      ModuleFunctor.linearOfAction k E.toModuleFunctor⟩
+  · rintro ⟨A,sep,dim,E,_⟩
+    have ss := RightModules.semisimple_of_fusion k sep
+    let reg := RightModules.regular A.X
+    let : Simple reg := RightModules.simple_regular_of_finrank_one k A.X (ss _) dim
+    let := simple_obj E.inverse.toFunctor reg
+    let e := E.toFunctor.asEquivalence
+    let : e.functor.Additive := Functor.additive_of_preserves_binary_products _
+    exact ⟨⟨SimpleClass.of (E.inverse.toFunctor.obj reg)⟩, isFiniteSemisimple_of_equivalence e ss,
+      E.indecomposable_of_equivalence ss
+        (RightModules.indecomposable_of_separable_of_finrank_one k A.X sep dim)⟩
+
+end CatLib.ModuleInternalHom
