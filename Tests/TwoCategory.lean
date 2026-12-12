@@ -16,6 +16,13 @@ example {ι : Type*} {D : ι → B} (p : ProductCone D X) {f g : Z ⟶ X}
     (w : ∀ i, f ≫ p.π i ⟶ g ≫ p.π i) : ∃! u : f ⟶ g, ∀ i, u ▷ p.π i = w i :=
   p.existsUnique_cell w
 
+example {ι : Type*} {D : ι → B} (p : CoproductCocone D X) (q : CoproductCocone D Y) :
+    Nonempty (Bicategory.Equivalence X Y) := ⟨p.unique q⟩
+
+example {ι : Type*} {D : ι → B} (p : CoproductCocone D X) {f g : X ⟶ Z}
+    (w : ∀ i, p.ι₀ i ≫ f ⟶ p.ι₀ i ≫ g) : ∃! u : f ⟶ g, ∀ i, p.ι₀ i ◁ u = w i :=
+  p.existsUnique_cell w
+
 variable (k : Type*) [Field k] [∀ X Y : B, Abelian (X ⟶ Y)]
   [∀ X Y : B, Linear k (X ⟶ Y)] [LocallyFiniteSemisimple k B] [HasAdjoints B]
 
@@ -35,6 +42,8 @@ example (C : Type*) [Category* C] [MultifusionCategory k C] :
 #print axioms TwoCategory.ProductCone.existsUnique_cell
 #print axioms TwoCategory.CoproductCocone.ιDesc
 #print axioms TwoCategory.CoproductCocone.hom_ext
+#print axioms TwoCategory.CoproductCocone.unique
+#print axioms TwoCategory.CoproductCocone.existsUnique_cell
 #print axioms TwoCategory.rightAdjointIso_trans
 #print axioms TwoCategory.leftAdjointIso
 #print axioms TwoCategory.adjunctionEquivPairing

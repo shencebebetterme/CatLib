@@ -8,7 +8,7 @@ public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 
 For a family of objects the comparison functors have target a dependent
 product of hom categories. Their equivalences give the universal property
-on both 1-cells and 2-cells. Products are unique up to adjoint equivalence.
+on both 1-cells and 2-cells. Both are unique up to adjoint equivalence.
 -/
 
 @[expose] public section
@@ -98,6 +98,30 @@ theorem hom_ext {f g : P ⟶ Z} {u v : f ⟶ g} (h : ∀ i, c.ι₀ i ◁ u = c.
     u = v := by
   let := c.couniversal Z
   exact (restrict c.ι₀ Z).map_injective (funext h)
+
+/-- Every family of restrictions comes from a unique 2-cell out of the coproduct. -/
+theorem existsUnique_cell {f g : P ⟶ Z} (w : ∀ i, c.ι₀ i ≫ f ⟶ c.ι₀ i ≫ g) :
+    ∃! u : f ⟶ g, ∀ i, c.ι₀ i ◁ u = w i := by
+  let := c.couniversal Z
+  let u := (restrict c.ι₀ Z).preimage (X := f) (Y := g) w
+  have t : ∀ i, c.ι₀ i ◁ u = w i := by
+    intro i
+    exact congrFun ((restrict c.ι₀ Z).map_preimage (X := f) (Y := g) w) i
+  exact ⟨u, t, fun v hv => c.hom_ext (fun i => (hv i).trans (t i).symm)⟩
+
+/-- Glue component isomorphisms to an invertible 2-cell. -/
+def isoMk {f g : P ⟶ Z} (e : ∀ i, c.ι₀ i ≫ f ≅ c.ι₀ i ≫ g) : f ≅ g :=
+  letI := c.couniversal Z
+  (restrict c.ι₀ Z).preimageIso (Pi.isoMk e)
+
+/-- Restrict the round trip between two coproducts to each summand. -/
+def roundTrip (d : CoproductCocone D Q) : c.desc d.ι₀ ≫ d.desc c.ι₀ ≅ 𝟙 P :=
+  c.isoMk fun i => (α_ _ _ _).symm ≪≫ (c.ιDesc d.ι₀ i ▷ᵢ d.desc c.ι₀) ≪≫
+    d.ιDesc c.ι₀ i ≪≫ (ρ_ _).symm
+
+/-- A discrete bicolimit is unique up to adjoint equivalence. -/
+def unique (d : CoproductCocone D Q) : Bicategory.Equivalence P Q :=
+  Bicategory.Equivalence.mkOfAdjointifyCounit (c.roundTrip d).symm (d.roundTrip c)
 
 end CoproductCocone
 
