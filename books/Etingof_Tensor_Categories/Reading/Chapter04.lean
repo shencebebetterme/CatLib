@@ -2,7 +2,7 @@ module
 
 public import CatLib.TensorCategory.DeligneFusion
 public import CatLib.RepresentationTheory.Reductive
-public import CatLib.RepresentationTheory.ChevalleyLie
+public import CatLib.RepresentationTheory.ChevalleyGroup
 
 public import CatLib.TensorCategory.OneSidedRigidity
 public import CatLib.TensorCategory.UnitExtensionVec
@@ -555,11 +555,20 @@ section Chapter04
 /-! ### §4.12. Chevalley property of tensor categories -/
 
 -- Theorem 4.12.1 · p. 81. In characteristic zero, the tensor product of two simple
--- finite-dimensional representations of a group or Lie algebra is semisimple. Partial proof.
--- Passing to the algebraic envelope preserves complete reducibility. The group case is
--- known for finite images, commuting split images and complex unitary representations.
--- The Lie proof uses Weyl's theorem for the joint traceless image when the actions split.
--- The unrestricted group case and descent for nonsplit Lie representations remain.
+-- finite-dimensional representations of any group or Lie algebra is semisimple.
+-- The Lie proof applies Weyl's theorem to the joint traceless image and descends
+-- a projection from the algebraic closure. For groups, use the Lie stabilizer of
+-- a subrepresentation. Its equivariant projection has finite orbit by differentiation
+-- of matrix coefficients. Averaging over this orbit gives a group-equivariant splitting.
+#check RepresentationTheory.chevalley_group
+#check RepresentationTheory.chevalley_lie
+#check RepresentationTheory.chevalley_lie_of_semisimple
+#check LieTheory.completelyReducible_baseChange
+#check LieTheory.completelyReducible_of_baseChange
+#check RepresentationTheory.tensorStabilizer
+#check RepresentationTheory.semisimple_of_normalized_action
+#check RepresentationTheory.FunctionTangent.finite_conjugates_of_commute
+#check RepresentationTheory.exists_complement_of_finite_orbit
 #check RepresentationTheory.semisimple_envelope_iff
 #check RepresentationTheory.reductive_envelope
 #check LieTheory.weyl_complete_reducibility
