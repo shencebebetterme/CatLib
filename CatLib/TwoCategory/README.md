@@ -1,6 +1,6 @@
 # Bicategories and fusion 2-categories
 
-[Lean imports](../TwoCategory.lean) · [Papers 81–90](../../papers/Influential/Higher.md) · [Papers 91–93](../../papers/Influential/HigherAlgebra.md) · [Algebras and higher Morita theory](HigherAlgebra.md) · [Papers 94–98](../../papers/Influential/HigherCenters.md) · [Papers 99–100](../../papers/Influential/HigherCondensation.md) · [Reconstruction examples](../../Tests/TwoReconstruction.lean)
+[Lean imports](../TwoCategory.lean) · [Papers 81–90](../../papers/Influential/Higher.md) · [Papers 91–93](../../papers/Influential/HigherAlgebra.md) · [Algebras and higher Morita theory](HigherAlgebra.md) · [Papers 94–98](../../papers/Influential/HigherCenters.md) · [Papers 99–100](../../papers/Influential/HigherCondensation.md) · [Papers 101–104](../../papers/Influential/PointedHigher.md) · [Reconstruction examples](../../Tests/TwoReconstruction.lean)
 
 Import `CatLib.TwoCategory` and open `CategoryTheory CatLib CatLib.TwoCategory`. For a smaller import, follow the file links below. The notation `f ≫ g` applies `f` first. In particular `Hom(G,X)` is a **left** module over `End(G)` by precomposition and the action on the regular module by its endomorphisms is right multiplication.
 
@@ -82,13 +82,18 @@ The [center guide](HigherCenters.md) covers Gray braiding coherence, the scalar 
 
 The [condensation guide](HigherCondensation.md) describes the strict Gray 2-category of local modules, the Deligne comparison in 2Vect, simple decompositions, and the obstruction to a Lagrangian algebra. The [ordered examples](Local/Ordered/README.md) calculate relative tensor products, successive condensations and subgroup interfaces. [Papers 99–100](../../papers/Influential/HigherCondensation.md) locate the results in the literature and state the remaining hypotheses.
 
+## Phase 8 · Pointed and group-theoretical models
+
+The [computation guide](Pointed.md) works through C₂, C₂ × C₂ and S₃. It separates the [graded linear bicategory](Pointed/Graded/README.md), [scalar pentagonators](Pointed/Pentagon/README.md), [2-representations](Pointed/Rep/README.md) and [flux presentation](Pointed/Double.lean). The Klein example proves nonvanishing of a circle-valued four-cocycle, decides all stabilizers and classifies the subgroups on which the twist admits a trivialization. [Papers 101–104](../../papers/Influential/PointedHigher.md) state the comparison problems still open for the completed higher center.
+
 ## Checking the development
 
 ```powershell
 lake build CatLib.TwoCategory papers.Influential.Higher
 foreach ($name in 'TwoAudit','TwoCategory','TwoYoneda','TwoCondensation','TwoResolution',
     'TwoVect','TwoVectSums','TwoModules','TwoEmbedding','TwoComparison','TwoReconstruction',
-    'Gray','GrayMonoid','TwoOmega','TwoStrong','TwoModels','InfluentialHigher') {
+    'Gray','GrayMonoid','TwoOmega','TwoStrong','TwoModels','InfluentialHigher',
+    'GradedTwoVect','PointedPentagon','HigherRep','PointedLinearAlgebra','PointedComputation','InfluentialPointedHigher') {
     lake env lean -DautoImplicit=false "Tests/$name.lean"
     if ($LASTEXITCODE) { throw "$name failed" }
 }

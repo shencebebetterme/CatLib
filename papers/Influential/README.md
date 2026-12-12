@@ -1,8 +1,8 @@
-# One hundred papers on fusion categories, modularity and categorical constructions
+# 104 papers on fusion categories, modularity and categorical constructions
 
-[Lean proof inventory](Proofs.md) · [All twelve readers](../Influential.lean) · [How to check the proofs](#checking-the-proofs) · [Research areas in CatLib](../../README.md#browse-definitions-and-theorems)
+[Lean proof inventory](Proofs.md) · [All thirteen readers](../Influential.lean) · [How to check the proofs](#checking-the-proofs) · [Research areas in CatLib](../../README.md#browse-definitions-and-theorems)
 
-**New entries 99–100** cover [higher anyon condensation](HigherCondensation.md). Begin with the [two descriptions of a local module](HigherCondensation.md#p99) and the [2Vect criterion for local modules](HigherCondensation.md#p100). The numbering of the first 98 papers is unchanged.
+**New entries 101–104** cover [pointed fusion 2-categories](PointedHigher.md). Start with [the finite gauge calculations](../../CatLib/TwoCategory/Pointed.md) for C₂, C₂ × C₂ and S₃, then follow [loop transgression](PointedHigher.md#p103) to [subgroup boundaries](PointedHigher.md#p104). The first 100 numbers are unchanged.
 
 The selection follows five problems in CatLib. Which fusion rules can be realized? How much of a modular category can be recovered from its invariants? How do centers, extensions and condensation change a category? Which algebraic structures can we recover from a tensor category and its fiber functor? What can a generator or the tensor unit tell us about a fusion 2-category? I prioritized results that support several later arguments, supply a general construction or give an obstruction usable in classification. The numbers give a thematic reading order. Influence is a judgment about these research problems, without a citation-count ranking.
 
@@ -23,9 +23,10 @@ The selection follows five problems in CatLib. Which fusion rules can be realize
 | What does a fusion 2-category recover from its objects? | [Condensations](Higher.md#p86) → [simple objects](Higher.md#p87) → [generators](Higher.md#p88) → [loops](Higher.md#p89) → [delooping](Higher.md#p90) |
 | How does an algebra determine a module 2-category? | [Algebras in 2Vect](HigherAlgebra.md#p92) → [internal ends](HigherAlgebra.md#p91) → [higher Morita theory](HigherAlgebra.md#p93) |
 | What can the double crossing detect? | [Braided coherence](HigherCenters.md#p95) → [higher centers](HigherCenters.md#p94) → [transparent objects and the framed pairing](HigherCenters.md#p98) |
+| Which stabilizers survive a twist? | [Graded objects](PointedHigher.md#p101) → [2-representations](PointedHigher.md#p102) → [the Klein four calculation](../../CatLib/TwoCategory/Pointed/Pattern.lean) |
 | Can a condensation leave only 2Vect? | [Braided module categories](HigherCondensation.md#p99) → [holonomy and local loops](HigherCondensation.md#p100) → [Fibonacci and super vector spaces](../../CatLib/TwoCategory/Local/Examples.lean) |
 
-The twelve guides contain dependency diagrams. The arrows below indicate mathematical uses across guides.
+The thirteen guides contain dependency diagrams. The arrows below indicate mathematical uses across guides.
 
 ```mermaid
 flowchart LR
@@ -46,6 +47,9 @@ flowchart LR
   HA --> HC["94–98 · Higher centers and braidings"]
   HC --> AC["99–100 · Higher anyon condensation"]
   L --> AC
+  G --> PT["101–104 · Pointed 2-categories and finite gauge theories"]
+  AC --> PT
+  O --> PT
   D --> HC
 ```
 
@@ -233,6 +237,17 @@ flowchart LR
 | [99](HigherCondensation.md#p99) | Alexei Davydov and Dmitri Nikshych, [Braided Picard groups and graded extensions of braided tensor categories](https://arxiv.org/abs/2006.08022) | Construct braided module categories and identify regular local endomorphisms with the Müger center. |
 | [100](HigherCondensation.md#p100) | Thibault D. Décoppet and Hao Xu, [Local Modules in Braided Monoidal 2-Categories](https://arxiv.org/abs/2307.02843) | Construct the Gray local 2-category and prove that, for braided fusion input, connectedness and Müger nondegeneracy characterize an underlying biequivalence with 2Vect. |
 
+## 101–104 · Pointed fusion 2-categories
+
+[Proof guide](PointedHigher.md) · [Lean reader](PointedHigher.lean) · [Client tests](../../Tests/InfluentialPointedHigher.lean)
+
+| No. | Paper | Construction or theorem |
+| --- | --- | --- |
+| [101](PointedHigher.md#p101) | Theo Johnson-Freyd and Matthew Yu, [Fusion 2-categories with no line operators are grouplike](https://arxiv.org/abs/2010.07950) | Compute the simple graded objects, their linear loop categories and both convolution inverses. |
+| [102](PointedHigher.md#p102) | Josep Elgueta, [Representation theory of 2-groups on finite dimensional 2-vector spaces](https://arxiv.org/abs/math/0408120) | Compare module categories with weak actions on homogeneous lines, intertwiners and modifications. |
+| [103](PointedHigher.md#p103) | Liang Kong, Yin Tian and Shan Zhou, [The center of monoidal 2-categories in 3+1D Dijkgraaf-Witten Theory](https://arxiv.org/abs/1905.04644) | Transgress the pentagonator, construct centralizer blocks and decide the Klein stabilizer test. |
+| [104](PointedHigher.md#p104) | Thibault D. Décoppet and Matthew Yu, [Fiber 2-Functors and Tambara-Yamagami Fusion 2-Categories](https://arxiv.org/abs/2306.08117) | Classify the scalar skeleton and lift subgroup data to simple sectors, walls and reduced Lagrangian algebras. |
+
 ## Checking the proofs
 
 ```powershell
@@ -240,12 +255,12 @@ lake build papers.Influential
 foreach ($name in 'InfluentialModular','InfluentialMorita','InfluentialFusion','InfluentialFoundations',
     'InfluentialClassification','InfluentialSymmetry','InfluentialTopology','InfluentialReconstruction',
     'InfluentialHigher','InfluentialHigherAlgebra','InfluentialHigherCenters',
-    'InfluentialHigherCondensation','TraceQuotient') {
+    'InfluentialHigherCondensation','InfluentialPointedHigher','TraceQuotient') {
     lake env lean -DautoImplicit=false "Tests/$name.lean"
     if ($LASTEXITCODE) { throw "$name failed" }
 }
 ```
 
-The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The twelve reader tests contain 52, 54, 53, 73, 24, 34, 23, 49, 64, 50, 95 and 137 axiom checks respectively, and the trace quotient test has eight. All 716 checks used at most the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`.
+The readers expose original declarations with `#check`. The tests apply them to new inputs and inspect dependencies with `#print axioms`. The [trace quotient test](../../Tests/TraceQuotient.lean) also exercises the linear construction independently of monoidal structure. The thirteen reader tests contain 52, 54, 53, 73, 24, 34, 23, 49, 64, 50, 95, 137 and 131 axiom checks respectively, and the trace quotient test has eight. All 847 checks used at most the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 The guides follow the [contribution guide](../../CONTRIBUTION.md) and [implementation principles](../../principles.md). When an existing result suffices, the reader points to it directly. For new proofs, import the linked subject module under `CatLib` to use it without loading an entire reader. Examples include [factorization and transparent objects](../../CatLib/TensorCategory/Center/TransparentObjects.lean), [descent of half-braidings](../../CatLib/FusionCategory/Center/LocalDescent.lean), [specialization away from finitely many primes](../../CatLib/FusionCategory/GoodReduction/Existence.lean) and [semisimplification](../../CatLib/TensorCategory/Pivotal/Semisimplification.lean).
