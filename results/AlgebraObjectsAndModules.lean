@@ -10,6 +10,7 @@ open CategoryTheory CatLib
 
 -- An internal algebra has a unit and associative multiplication.
 #check MonObj
+#check Mon
 -- Multiplication admits a bimodule section.
 #check IsSeparableAlgebraObject
 -- A Frobenius algebra has comultiplication intertwining the regular actions.
