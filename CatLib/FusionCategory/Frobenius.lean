@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Frobenius.BraidPadding
 public import CatLib.FusionCategory.Frobenius.BraidedGrading
 public import CatLib.FusionCategory.Frobenius.CoinvariantTwist
 public import CatLib.FusionCategory.Frobenius.ColumnStages
@@ -14,14 +15,18 @@ public import CatLib.FusionCategory.Frobenius.InvariantProjection
 public import CatLib.FusionCategory.Frobenius.InvariantQuotient
 public import CatLib.FusionCategory.Frobenius.LocalConstruction
 public import CatLib.FusionCategory.Frobenius.LocalMatrices
+public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
 public import CatLib.FusionCategory.Frobenius.Meridian
 public import CatLib.FusionCategory.Frobenius.MeridianContraction
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.OddTensor
 public import CatLib.FusionCategory.Frobenius.OuterEndpoints
+public import CatLib.FusionCategory.Frobenius.PeriodicAlgebra
 public import CatLib.FusionCategory.Frobenius.SourceBasis
 public import CatLib.FusionCategory.Frobenius.StrongFrobenius
+public import CatLib.FusionCategory.Frobenius.SubmoduleDefect
+public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.WordCovers
 public import CatLib.NumberTheory.UltrametricDeterminant
 

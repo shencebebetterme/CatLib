@@ -94,6 +94,10 @@ The homological localization and the four-point period argument are open.
 #check PermutationSpan.dimension_bound
 #check FreeColumn.card_le_of_mono
 #check ColumnStages.card_le
+#check GradedColumn.card_le_of_trunc
+#check BraidCoinvariants.infinite_obstruction
+#check GradedColumn.exists_tailShift
+#check GradedColumn.exists_periodic_algebra
 #check BraidCoinvariants.positiveQuotient_invariants
 #check BraidCoinvariants.quotientMul_braiding
 #check BraidCoinvariants.quotientMul_assoc
@@ -110,6 +114,14 @@ The homological localization and the four-point period argument are open.
 #check Hochschild.compareHomologyThree
 #check Hochschild.period_factors_supported
 #check Hochschild.period_endpoints
+#check Hochschild.exists_power_smul_mem_range
+#check Hochschild.high_degree_of_localization
+#check Hochschild.period_factors_of_localization
+#check TwistQuotient.summand
+#check TwistQuotient.vanishing
+#check BraidPadding.exists_embedding
+#check highUnitBraidSpectrum_iff
+#check highUnitBraidCharacters_iff
 #check isIntegral_eigenvalue_of_integral_traces
 #check monochromaticBraidSpectrum_iff_characters
 #check braid_eigenvalue_isUnit
@@ -161,6 +173,11 @@ the filtrations and the source presentations remain open.
 #check exists_small_defect
 #check contraction_loss_le
 #check contraction_gain_nonpos
+#check detValue_exact
+#check detValue_exact_le
+#check restrictedChange_defect
+#check FiltrationSquare.ofSubmodules
+#check FiltrationSquare.theta_weighted
 #check FiltrationSquare.weighted_gain
 #check FiltrationPath.exists_step
 #check WordCoordinates.Gain.subquotient

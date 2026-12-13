@@ -65,6 +65,11 @@ end
 #print axioms Palcoux.theorem11_of_local_constructions
 #print axioms BraidCoinvariants.finiteType_invariants
 #print axioms ColumnStages.card_le
+#print axioms GradedColumn.exists_periodic_algebra
+#print axioms Hochschild.period_factors_of_localization
+#print axioms TwistQuotient.vanishing
+#print axioms highUnitBraidCharacters_iff
+#print axioms FiltrationSquare.ofSubmodules
 #print axioms CyclicContraction.product_isIntegral
 #print axioms MeridianExpansion.resolved
 #print axioms IntegralTensors.sourceNorm
