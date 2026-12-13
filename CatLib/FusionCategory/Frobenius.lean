@@ -18,6 +18,9 @@ public import CatLib.FusionCategory.Frobenius.BraidEntry
 public import CatLib.FusionCategory.Frobenius.BraidPadding
 public import CatLib.FusionCategory.Frobenius.BraidTransport
 public import CatLib.FusionCategory.Frobenius.BraidedGrading
+public import CatLib.FusionCategory.Frobenius.BundleJoin
+public import CatLib.FusionCategory.Frobenius.BundleLoop
+public import CatLib.FusionCategory.Frobenius.BundleSplit
 public import CatLib.FusionCategory.Frobenius.CayleyAverage
 public import CatLib.FusionCategory.Frobenius.CayleyCycle
 public import CatLib.FusionCategory.Frobenius.CayleyIdentity
@@ -85,6 +88,7 @@ public import CatLib.FusionCategory.Frobenius.DiagonalComparison
 public import CatLib.FusionCategory.Frobenius.DiagonalInterval
 public import CatLib.FusionCategory.Frobenius.DiagramCriterion
 public import CatLib.FusionCategory.Frobenius.DiagramPlace
+public import CatLib.FusionCategory.Frobenius.EdgeResolution
 public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
 public import CatLib.FusionCategory.Frobenius.ExtendedBalance
 public import CatLib.FusionCategory.Frobenius.ExtendedPair
@@ -218,6 +222,7 @@ public import CatLib.FusionCategory.Frobenius.SeparateColumns
 public import CatLib.FusionCategory.Frobenius.SimpleColors
 public import CatLib.FusionCategory.Frobenius.SimpleExpressions
 public import CatLib.FusionCategory.Frobenius.SlotBasis
+public import CatLib.FusionCategory.Frobenius.SlotBundles
 public import CatLib.FusionCategory.Frobenius.SlotFrames
 public import CatLib.FusionCategory.Frobenius.SlotGauge
 public import CatLib.FusionCategory.Frobenius.SlotPaths
@@ -233,6 +238,7 @@ public import CatLib.FusionCategory.Frobenius.StructuralEntry
 public import CatLib.FusionCategory.Frobenius.StructuralVector
 public import CatLib.FusionCategory.Frobenius.StructuralWords
 public import CatLib.FusionCategory.Frobenius.SubmoduleDefect
+public import CatLib.FusionCategory.Frobenius.Tangle
 public import CatLib.FusionCategory.Frobenius.TensorAxes
 public import CatLib.FusionCategory.Frobenius.TensorBalance
 public import CatLib.FusionCategory.Frobenius.TensorCommutant

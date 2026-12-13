@@ -449,6 +449,16 @@ end
 #print axioms Contraction.contractions_of_closed
 #print axioms LocalTensor.contraction_bounds
 #print axioms BraidCoordinates.word_lattice_of_diagrams
+#print axioms Contraction.Bundle.Same.tensor
+#print axioms Contraction.Bundle.Built.split
+#print axioms Contraction.Bundle.Built.split_left
+#print axioms Contraction.glue_sum
+#print axioms Contraction.closeRight_test
+#print axioms Contraction.loop_sum
+#print axioms Contraction.Expansion.bound
+#print axioms Contraction.Expansion.trace
+#print axioms Contraction.Expansion.meridian
+#print axioms Contraction.Bundle.resolved_rect
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

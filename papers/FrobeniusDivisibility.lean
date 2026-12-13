@@ -498,6 +498,16 @@ representing object and central action. The scalar lifts follow from
 #check Contraction.contractions_of_closed
 #check LocalTensor.contraction_bounds
 #check BraidCoordinates.word_lattice_of_diagrams
+#check Contraction.Bundle.Same.tensor
+#check Contraction.Bundle.Built.split
+#check Contraction.Bundle.Built.split_left
+#check Contraction.glue_sum
+#check Contraction.closeRight_test
+#check Contraction.loop_sum
+#check Contraction.Expansion.bound
+#check Contraction.Expansion.trace
+#check Contraction.Expansion.meridian
+#check Contraction.Bundle.resolved_rect
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace
