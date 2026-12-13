@@ -20,15 +20,15 @@ local notation "J" => Ind.yoneda (C := C)
 variable [HasFiniteColimits C] [MonoidalCategory C]
     {A A' B B' D : C} {X X' Y Y' Z : Ind C}
 
-variable [LeftRigidCategory C] [SymmetricCategory C] {W : Ind C}
+variable [LeftRigidCategory C] [BraidedCategory C] {W : Ind C}
 
-omit [LeftRigidCategory C] [SymmetricCategory C] in
+omit [LeftRigidCategory C] [BraidedCategory C] in
 @[reassoc] theorem pair_tensorR (x : (J).obj A ⟶ X) (y : (J).obj B ⟶ Y) :
     pair (𝟙 _) y ≫ (tensorR Y).map x = pair x y := by
   change pair _ _ ≫ push x (𝟙 Y) = _
   rw [pair_push, Category.id_comp, Category.comp_id]
 
-omit [LeftRigidCategory C] [SymmetricCategory C] in
+omit [LeftRigidCategory C] [BraidedCategory C] in
 @[reassoc] theorem pair_tensorL (x : (J).obj A ⟶ X) (y : (J).obj B ⟶ Y) :
     pair x (𝟙 _) ≫ (tensorL X).map y = pair x y := by
   change pair _ _ ≫ push (𝟙 X) y = _
@@ -43,7 +43,7 @@ theorem tripleLeft_ext {f g : product (product X Y) Z ⟶ W}
   intro D z
   rw [pair_tensorR_assoc, pair_tensorR_assoc, h]
 
-omit [SymmetricCategory C] in
+omit [BraidedCategory C] in
 theorem tripleRight_ext {f g : product X (product Y Z) ⟶ W}
     (h : ∀ (A B D : C) (x : (J).obj A ⟶ X) (y : (J).obj B ⟶ Y) (z : (J).obj D ⟶ Z),
       pair x (pair y z) ≫ f = pair x (pair y z) ≫ g) : f = g := by
@@ -54,7 +54,7 @@ theorem tripleRight_ext {f g : product X (product Y Z) ⟶ W}
   rw [pair_tensorL_assoc, pair_tensorL_assoc, h]
 
 section
-omit [LeftRigidCategory C] [SymmetricCategory C]
+omit [LeftRigidCategory C] [BraidedCategory C]
 
 def assocOnPair (x : (J).obj A ⟶ X) (y : (J).obj B ⟶ Y) (Z : Ind C) :
     product ((J).obj (A ⊗ B)) Z ⟶ product X (product Y Z) :=
@@ -120,7 +120,7 @@ def assocInv (X Y Z : Ind C) : product X (product Y Z) ⟶ product (product X Y)
         pair_assocInvOnPair, pair_assocInvOnPair, ← Functor.map_comp_assoc,
         associator_inv_naturality_right, Functor.map_comp, Category.assoc, pair_pre_right])
 
-omit [SymmetricCategory C] in
+omit [BraidedCategory C] in
 @[reassoc] theorem pair_assocInv (x : (J).obj A ⟶ X) (y : (J).obj B ⟶ Y) (z : (J).obj D ⟶ Z) :
     pair x (pair y z) ≫ assocInv X Y Z = (J).map (α_ A B D).inv ≫ pair (pair x y) z := by
   rw [← pair_tensorL x (pair y z), Category.assoc, assocInv, pair_pairDesc, pair_assocInvOnPair]

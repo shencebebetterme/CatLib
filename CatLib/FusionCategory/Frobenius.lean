@@ -10,11 +10,13 @@ public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
 public import CatLib.FusionCategory.Frobenius.FiltrationLift
 public import CatLib.FusionCategory.Frobenius.FiniteAlgebraCrossing
 public import CatLib.FusionCategory.Frobenius.HochschildPeriod
+public import CatLib.FusionCategory.Frobenius.IndBimodule
+public import CatLib.FusionCategory.Frobenius.IndColumns
 public import CatLib.FusionCategory.Frobenius.IntegralTensors
 public import CatLib.FusionCategory.Frobenius.InvariantFiniteness
 public import CatLib.FusionCategory.Frobenius.InvariantProjection
 public import CatLib.FusionCategory.Frobenius.InvariantQuotient
-public import CatLib.FusionCategory.Frobenius.Lemma24
+public import CatLib.FusionCategory.Frobenius.LocalChains
 public import CatLib.FusionCategory.Frobenius.LocalConstruction
 public import CatLib.FusionCategory.Frobenius.LocalMatrices
 public import CatLib.FusionCategory.Frobenius.LocalizedPeriod

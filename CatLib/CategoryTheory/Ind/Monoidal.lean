@@ -20,7 +20,7 @@ local notation "J" => Ind.yoneda (C := C)
 variable [HasFiniteColimits C] [MonoidalCategory C]
     {A A' B B' D : C} {X X' Y Y' Z : Ind C}
 
-variable [LeftRigidCategory C] [SymmetricCategory C] {W V : Ind C}
+variable [LeftRigidCategory C] [BraidedCategory C] {W V : Ind C}
 
 theorem four_ext {f g : product (product (product W X) Y) Z ⟶ V}
     (h : ∀ (A B D E : C) (a : (J).obj A ⟶ W) (b : (J).obj B ⟶ X)
@@ -66,14 +66,14 @@ theorem assoc_natural {Z' : Ind C} (f : X ⟶ X') (g : Y ⟶ Y') (h : Z ⟶ Z') 
   intros
   rw [pair_push_assoc, pair_push, pair_assoc, pair_assoc_assoc, pair_push, pair_push]
 
-omit [LeftRigidCategory C] [SymmetricCategory C] in
+omit [LeftRigidCategory C] [BraidedCategory C] in
 theorem leftUnit_natural (f : X ⟶ Y) :
     push (𝟙 (unit C)) f ≫ leftUnit Y = leftUnit X ≫ f := by
   apply repLeft_ext
   intros
   rw [pair_push_assoc, Category.comp_id, pair_leftUnit, pair_leftUnit_assoc]
 
-omit [LeftRigidCategory C] [SymmetricCategory C] in
+omit [LeftRigidCategory C] [BraidedCategory C] in
 theorem rightUnit_natural (f : X ⟶ Y) :
     push f (𝟙 (unit C)) ≫ rightUnit Y = rightUnit X ≫ f := by
   apply repRight_ext

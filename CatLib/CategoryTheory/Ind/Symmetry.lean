@@ -2,7 +2,7 @@ module
 
 public import CatLib.CategoryTheory.Ind.Monoidal
 
-/-! # Symmetry and the tensor structure on the Yoneda inclusion -/
+/-! # Braiding, symmetry and the tensor structure on the Yoneda inclusion -/
 
 @[expose] public section
 noncomputable section
@@ -16,7 +16,9 @@ variable [HasFiniteColimits C] [MonoidalCategory C]
     {A A' B B' D : C} {X X' Y Y' Z : Ind C}
 
 open BraidedCategory
-variable [LeftRigidCategory C] [SymmetricCategory C]
+variable [LeftRigidCategory C]
+section
+variable [BraidedCategory C]
 
 theorem hexagon_product (X Y Z : Ind C) :
     assoc X Y Z ≫ swap X (product Y Z) ≫ assoc Y Z X =
@@ -29,18 +31,31 @@ theorem hexagon_product (X Y Z : Ind C) :
     ← Functor.map_comp_assoc, ← Functor.map_comp_assoc, Category.assoc, hexagon_forward,
     Category.assoc]
 
-/-- The original symmetry extends uniquely on pairs of points. -/
-scoped instance symmetric : SymmetricCategory (Ind C) where
+theorem hexagon_reverse_product (X Y Z : Ind C) :
+    assocInv X Y Z ≫ swap (product X Y) Z ≫ assocInv Z X Y =
+      push (𝟙 X) (swap Y Z) ≫ assocInv X Z Y ≫ push (swap X Z) (𝟙 Y) := by
+  apply tripleRight_ext
+  intro A B D a b d
+  rw [pair_assocInv_assoc, pair_swap_assoc, pair_assocInv, pair_push_assoc, pair_swap,
+    Category.comp_id, ← pair_pre_right_assoc, pair_assocInv_assoc, pair_push, Category.comp_id,
+    pair_swap, ← pair_pre_left, ← Functor.map_comp_assoc, ← Functor.map_comp_assoc,
+    ← Functor.map_comp_assoc, ← Functor.map_comp_assoc, Category.assoc, hexagon_reverse,
+    Category.assoc]
+
+/-- Both hexagon identities extend from the original category. -/
+scoped instance braided : BraidedCategory (Ind C) where
   braiding := swapIso
   braiding_naturality_left f Z := swap_natural f (𝟙 Z)
   braiding_naturality_right X _ _ f := swap_natural (𝟙 X) f
   hexagon_forward := hexagon_product
-  hexagon_reverse X Y Z := by
-    have eq : α_ Z X Y ≪≫ swapIso Z (X ⊗ Y) ≪≫ α_ X Y Z =
-        whiskerRightIso (swapIso Z X) Y ≪≫ α_ X Z Y ≪≫
-          whiskerLeftIso X (swapIso Z Y) := Iso.ext (hexagon_product Z X Y)
-    simpa only [Iso.trans_inv, Category.assoc] using! congrArg Iso.inv eq
+  hexagon_reverse := hexagon_reverse_product
+
+end
+
+scoped instance symmetric [SymmetricCategory C] : SymmetricCategory (Ind C) where
   symmetry := swap_swap
+
+variable [BraidedCategory C]
 
 /-- Pairs of isomorphisms identify the product with a representable. -/
 theorem isIso_pair (x : (J).obj A ⟶ X) (y : (J).obj B ⟶ Y) [IsIso x] [IsIso y] :

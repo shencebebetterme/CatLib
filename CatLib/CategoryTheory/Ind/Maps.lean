@@ -85,7 +85,8 @@ instance tensorL_isLeftAdjoint [LeftRigidCategory C] (X : Ind C) :
     change _ ≫ 𝟙 _ = 𝟙 _ ≫ push _ _
     rw [Category.id_comp, Category.comp_id, push_id_left])
 
-variable [SymmetricCategory C]
+section
+variable [BraidedCategory C]
 
 /-- The interchange is determined by its effect on pairs of points. -/
 def swap (X Y : Ind C) : product X Y ⟶ product Y X :=
@@ -109,14 +110,42 @@ def swap (X Y : Ind C) : product X Y ⟶ product Y X :=
   intros
   rw [pair_push_assoc, pair_swap, pair_swap_assoc, pair_push]
 
-theorem swap_swap (X Y : Ind C) : swap X Y ≫ swap Y X = 𝟙 _ := by
+/-- The inverse crossing uses the inverse braiding with arguments reversed. -/
+def swapInv (X Y : Ind C) : product X Y ⟶ product Y X :=
+  productDesc (fun A B x y => (J).map (β_ B A).inv ≫ pair y x)
+    (by
+      intros
+      rw [← Functor.map_comp_assoc, braiding_inv_naturality_left, Functor.map_comp,
+        Category.assoc, pair_pre_right])
+    (by
+      intros
+      rw [← Functor.map_comp_assoc, braiding_inv_naturality_right, Functor.map_comp,
+        Category.assoc, pair_pre_left])
+
+@[reassoc] theorem pair_swapInv (x : (J).obj A ⟶ X) (y : (J).obj B ⟶ Y) :
+    pair x y ≫ swapInv X Y = (J).map (β_ B A).inv ≫ pair y x := by
+  rw [swapInv, pair_productDesc]
+
+end
+
+theorem swap_swap [SymmetricCategory C] (X Y : Ind C) : swap X Y ≫ swap Y X = 𝟙 _ := by
   apply product_ext
   intros
   rw [pair_swap_assoc, pair_swap, ← Functor.map_comp_assoc, SymmetricCategory.symmetry,
     (J).map_id, Category.id_comp, Category.comp_id]
 
+variable [BraidedCategory C]
+
 def swapIso (X Y : Ind C) : product X Y ≅ product Y X :=
-  ⟨swap X Y,swap Y X,swap_swap X Y,swap_swap Y X⟩
+  ⟨swap X Y, swapInv Y X, by
+    apply product_ext
+    intros
+    rw [pair_swap_assoc, pair_swapInv, ← Functor.map_comp_assoc, Iso.hom_inv_id,
+      (J).map_id, Category.id_comp, Category.comp_id], by
+    apply product_ext
+    intros
+    rw [pair_swapInv_assoc, pair_swap, ← Functor.map_comp_assoc, Iso.inv_hom_id,
+      (J).map_id, Category.id_comp, Category.comp_id]⟩
 
 instance tensorR_isLeftAdjoint [LeftRigidCategory C] (Y : Ind C) :
     (tensorR Y).IsLeftAdjoint :=

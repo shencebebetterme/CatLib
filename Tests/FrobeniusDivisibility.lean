@@ -85,6 +85,22 @@ end
 #print axioms FullFiber.modular_high_degree
 #print axioms FiberPairing.cup_mul
 
+section
+open scoped CatLib.IndTensor
+open BraidCoinvariants.IndAlgebra
+variable {C : Type} [SmallCategory C] [FusionCategory ℂ C] [BraidedCategory C] (X : C)
+
+example : IsCommMonObj (total X) := inferInstance
+
+example (V : Ind C) : Projective (Hochschild.freeBimod (total X) V) :=
+  Hochschild.coinvariant_free_projective X V
+end
+
+#print axioms BraidCoinvariants.IndAlgebra.columnsEquiv_product
+#print axioms Hochschild.coinvariant_resolutions
+#print axioms Hochschild.traceFunctor_free
+#print axioms FullFiber.localChainsThree
+#print axioms ColoredBraid.ContentGrading.high_degree_zero
 #print axioms invariant_of_epic_mul
 #print axioms BraidCoinvariants.finiteType_invariants_complex
 #print axioms BraidCoinvariants.finite_columns_complex
@@ -135,6 +151,8 @@ open Lean in
 run_cmd do
   let env ← getEnv
   let roots := [`CatLib.FusionCategory.Frobenius, `papers.FrobeniusDivisibility,
+    `CatLib.CategoryTheory.Ind, `CatLib.CategoryTheory.Linear.ScalarExtension,
+    `CatLib.CategoryTheory.Linear.MonoidalScalarExtension,
     `CatLib.NumberTheory.BoundedCoordinates, `CatLib.NumberTheory.BoundedPowers,
     `CatLib.NumberTheory.BoundedPowerSums, `CatLib.NumberTheory.IntegralPowerSums,
     `CatLib.NumberTheory.FinitePlaceTest, `CatLib.NumberTheory.FinitePlaceExtension,

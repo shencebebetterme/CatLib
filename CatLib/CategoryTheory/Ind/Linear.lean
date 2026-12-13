@@ -88,9 +88,9 @@ scoped instance yonedaLinear : (J).Linear k where
     rw [Category.id_comp, Category.comp_id] at e
     rw [e, ← Functor.map_comp, Linear.smul_comp, Category.id_comp]
 
-variable [MonoidalCategory C] [LeftRigidCategory C] [SymmetricCategory C]
+variable [MonoidalCategory C] [LeftRigidCategory C] [BraidedCategory C]
 
-omit [MonoidalCategory C] [LeftRigidCategory C] [SymmetricCategory C] in
+omit [MonoidalCategory C] [LeftRigidCategory C] [BraidedCategory C] in
 private theorem tensor_additive (F : Ind C ⥤ Ind C) [F.IsLeftAdjoint] : F.Additive := by
   have := preservesBinaryBiproducts_of_preservesBinaryCoproducts F
   exact CategoryTheory.Functor.additive_of_preservesBinaryBiproducts _
@@ -107,14 +107,14 @@ scoped instance preadditive : MonoidalPreadditive (Ind C) := by
 
 variable [MonoidalPreadditive C] [MonoidalLinear k C]
 
-omit [LeftRigidCategory C] [SymmetricCategory C] in
+omit [LeftRigidCategory C] [BraidedCategory C] in
 theorem pair_smul_left (r : k) (x : (J).obj A ⟶ X) (y : (J).obj B ⟶ Y) :
     pair (r • x) y = r • pair x y := by
   rw [show r • x = (J).map (r • 𝟙 A) ≫ x by simp [Linear.smul_comp], ← pair_pre_left,
     MonoidalLinear.smul_whiskerRight, id_whiskerRight, Functor.map_smul, (J).map_id,
     Linear.smul_comp, Category.id_comp]
 
-omit [LeftRigidCategory C] [SymmetricCategory C] in
+omit [LeftRigidCategory C] [BraidedCategory C] in
 theorem pair_smul_right (r : k) (x : (J).obj A ⟶ X) (y : (J).obj B ⟶ Y) :
     pair x (r • y) = r • pair x y := by
   rw [show r • y = (J).map (r • 𝟙 B) ≫ y by simp [Linear.smul_comp], ← pair_pre_right,
