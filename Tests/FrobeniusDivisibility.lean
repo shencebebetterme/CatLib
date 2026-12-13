@@ -261,6 +261,13 @@ end
 #print axioms ValuedDescent.realize_closed
 #print axioms ValuedDescent.extend_valuation
 #print axioms ValuedDescent.realize
+#print axioms Reynolds.map_act
+#print axioms Reynolds.lift_group
+#print axioms Reynolds.descend_basis
+#print axioms Reynolds.finite_group_field
+#print axioms Reynolds.integral_basis_finite
+#print axioms Reynolds.integral_basis_in
+#print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved
 #print axioms IntegralTensors.sourceNorm
 #print axioms WordCoordinates.endpointsOfOuter

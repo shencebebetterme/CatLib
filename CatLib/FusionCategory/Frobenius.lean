@@ -30,6 +30,7 @@ public import CatLib.FusionCategory.Frobenius.ColumnStages
 public import CatLib.FusionCategory.Frobenius.ComparisonImage
 public import CatLib.FusionCategory.Frobenius.ComparisonProduct
 public import CatLib.FusionCategory.Frobenius.CoordinateTrace
+public import CatLib.FusionCategory.Frobenius.DescendMatrices
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
 public import CatLib.FusionCategory.Frobenius.DiagonalComparison
 public import CatLib.FusionCategory.Frobenius.DiagonalInterval
@@ -38,6 +39,7 @@ public import CatLib.FusionCategory.Frobenius.ExtendedBalance
 public import CatLib.FusionCategory.Frobenius.ExtendedPair
 public import CatLib.FusionCategory.Frobenius.FiltrationLift
 public import CatLib.FusionCategory.Frobenius.FiniteAlgebraCrossing
+public import CatLib.FusionCategory.Frobenius.FiniteBasis
 public import CatLib.FusionCategory.Frobenius.FiniteBicommutant
 public import CatLib.FusionCategory.Frobenius.FiniteBimodule
 public import CatLib.FusionCategory.Frobenius.FiniteDerived

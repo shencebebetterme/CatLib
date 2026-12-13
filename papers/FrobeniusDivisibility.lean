@@ -364,6 +364,13 @@ the filtrations and the source presentations remain open.
 #check ValuedDescent.realize_closed
 #check ValuedDescent.extend_valuation
 #check ValuedDescent.realize
+#check Reynolds.map_act
+#check Reynolds.lift_group
+#check Reynolds.descend_basis
+#check Reynolds.finite_group_field
+#check Reynolds.integral_basis_finite
+#check Reynolds.integral_basis_in
+#check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace
 #check basisSize.row
 #check test_of_inversePairing
