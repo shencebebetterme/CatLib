@@ -62,6 +62,11 @@ end
 #print axioms ColoredBraid.gradedMul_assoc
 #print axioms Hochschild.period_factors_supported
 #print axioms ColoredBraid.exists_integral_form
+#print axioms center_inverseTrace_meridian
+#print axioms MeridianExpansion.integral_edge
+#print axioms BlockFrame.exists_bounded
+#print axioms SourceFrames.exists_coordinates_with_lifts
+#print axioms WordCoordinates.scalarLifts_of_filtrations
 #print axioms WordFrame.coordinates
 #print axioms WordCoordinates.exists_projection_of_frame
 #print axioms WordCoordinates.Gain.contractions

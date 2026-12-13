@@ -112,6 +112,12 @@ and representing object identities are also inputs.
 
 #check exists_absoluteValue_of_finitePlace
 #check exists_pow_between_of_finitePlace
+#check inverseTrace_tree
+#check inverseTrace_meridian
+#check center_inverseTrace_meridian
+#check MeridianExpansion.integral_edge
+#check BlockFrame.exists_bounded
+#check SourceFrames.exists_coordinates
 #check WordMoves.regroup
 #check BlockNorm.ofFinite_tensor_le
 #check WordFrame.coordinates
@@ -119,6 +125,7 @@ and representing object identities are also inputs.
 #check WordCoordinates.norm_bent
 #check WordCoordinates.norm_test
 #check WordCoordinates.exists_projection_of_frame
+#check WordCoordinates.exists_repeated_projection
 #check ScalarLift.decompose_iff
 #check WordCoordinates.Gain.contractions
 #check WordCoordinates.scalarLifts_iff_no_gain
@@ -128,6 +135,13 @@ and representing object identities are also inputs.
 #check exists_small_defect
 #check contraction_loss_le
 #check contraction_gain_nonpos
+#check FiltrationSquare.weighted_gain
+#check FiltrationPath.exists_step
+#check WordCoordinates.Gain.subquotient
+#check WordCoordinates.Endpoints.loss_ge
+#check WordCoordinates.HasFiltrations
+#check WordCoordinates.scalarLifts_of_filtrations
+#check SourceFrames.exists_coordinates_with_lifts
 #check WordNormBounds.HasScalarLifts
 #check WordNormBounds.partialTrace_pow_le
 #check WordNormBounds.trace_le_one_of_expansion
