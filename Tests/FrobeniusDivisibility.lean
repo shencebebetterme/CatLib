@@ -499,6 +499,15 @@ end
 #print axioms FusionTree.SumFrame.single
 #print axioms FusionTree.SumFrame.test
 #print axioms FusionTree.SumFrame.orth
+#print axioms FusionTree.Presentations.eval_tensor
+#print axioms FusionTree.Presentations.hasFrame
+#print axioms FusionTree.Presentations.trace
+#print axioms FusionTree.Presentations.orth
+#print axioms FusionTree.Presentations.sourceNorm
+#print axioms FusionTree.Presentations.size_lift
+#print axioms FusionTree.Presentations.size_join
+#print axioms FusionTree.Presentations.supports
+#print axioms BraidCoordinates.source_norm_of_characters
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

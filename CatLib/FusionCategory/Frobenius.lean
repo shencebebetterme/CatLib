@@ -217,7 +217,12 @@ public import CatLib.FusionCategory.Frobenius.Polarization
 public import CatLib.FusionCategory.Frobenius.PolarizationBound
 public import CatLib.FusionCategory.Frobenius.PortArities
 public import CatLib.FusionCategory.Frobenius.PortModels
+public import CatLib.FusionCategory.Frobenius.PresentationCover
 public import CatLib.FusionCategory.Frobenius.PresentationEstimate
+public import CatLib.FusionCategory.Frobenius.PresentedFusion
+public import CatLib.FusionCategory.Frobenius.PresentedMoves
+public import CatLib.FusionCategory.Frobenius.PresentedNorm
+public import CatLib.FusionCategory.Frobenius.PresentedWords
 public import CatLib.FusionCategory.Frobenius.ProductAverage
 public import CatLib.FusionCategory.Frobenius.ProductSlide
 public import CatLib.FusionCategory.Frobenius.RadialPolynomial
@@ -241,6 +246,7 @@ public import CatLib.FusionCategory.Frobenius.SlotGauge
 public import CatLib.FusionCategory.Frobenius.SlotPaths
 public import CatLib.FusionCategory.Frobenius.SmallTwist
 public import CatLib.FusionCategory.Frobenius.SourceBasis
+public import CatLib.FusionCategory.Frobenius.SourcePlace
 public import CatLib.FusionCategory.Frobenius.SpecializedMatrices
 public import CatLib.FusionCategory.Frobenius.Specializes
 public import CatLib.FusionCategory.Frobenius.SphericalPlace

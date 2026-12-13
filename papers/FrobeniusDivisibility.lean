@@ -548,6 +548,15 @@ representing object and central action. The scalar lifts follow from
 #check FusionTree.SumFrame.single
 #check FusionTree.SumFrame.test
 #check FusionTree.SumFrame.orth
+#check FusionTree.Presentations.eval_tensor
+#check FusionTree.Presentations.hasFrame
+#check FusionTree.Presentations.trace
+#check FusionTree.Presentations.orth
+#check FusionTree.Presentations.sourceNorm
+#check FusionTree.Presentations.size_lift
+#check FusionTree.Presentations.size_join
+#check FusionTree.Presentations.supports
+#check BraidCoordinates.source_norm_of_characters
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace
