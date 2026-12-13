@@ -126,6 +126,8 @@ end
 #print axioms BraidCoinvariants.IndAlgebra.regular_finiteBimod
 #print axioms BraidCoinvariants.IndAlgebra.finite_kernel
 #print axioms BraidCoinvariants.IndAlgebra.finite_presentation
+#print axioms BraidCoinvariants.IndAlgebra.free_finite
+#print axioms BraidCoinvariants.IndAlgebra.regular_resolution
 #print axioms Hochschild.derivedTraceZero
 #print axioms Hochschild.Bar.resolution
 #print axioms Hochschild.Bar.comparison

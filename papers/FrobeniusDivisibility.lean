@@ -178,6 +178,10 @@ The homological localization and the four-point period argument are open.
 #check BraidCoinvariants.IndAlgebra.regular_finiteBimod
 #check BraidCoinvariants.IndAlgebra.finite_kernel
 #check BraidCoinvariants.IndAlgebra.finite_presentation
+#check BraidCoinvariants.IndAlgebra.exists_wrap
+#check BraidCoinvariants.IndAlgebra.free_finite
+#check BraidCoinvariants.IndAlgebra.finite_resolution
+#check BraidCoinvariants.IndAlgebra.regular_resolution
 #check Hochschild.indTrace_rightExact
 #check Hochschild.coinvariant_trace_free
 #check Hochschild.derivedTraceIso
