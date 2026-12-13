@@ -6,6 +6,7 @@ public import CatLib.FusionCategory.Frobenius.BarPeriod
 public import CatLib.FusionCategory.Frobenius.BarScalars
 public import CatLib.FusionCategory.Frobenius.BraidPadding
 public import CatLib.FusionCategory.Frobenius.BraidedGrading
+public import CatLib.FusionCategory.Frobenius.ClearComparison
 public import CatLib.FusionCategory.Frobenius.CoefficientModule
 public import CatLib.FusionCategory.Frobenius.CoinvariantTwist
 public import CatLib.FusionCategory.Frobenius.ColorChains
@@ -38,6 +39,7 @@ public import CatLib.FusionCategory.Frobenius.InvariantProjection
 public import CatLib.FusionCategory.Frobenius.InvariantQuotient
 public import CatLib.FusionCategory.Frobenius.LocalBar
 public import CatLib.FusionCategory.Frobenius.LocalChains
+public import CatLib.FusionCategory.Frobenius.LocalComparison
 public import CatLib.FusionCategory.Frobenius.LocalConstruction
 public import CatLib.FusionCategory.Frobenius.LocalCycles
 public import CatLib.FusionCategory.Frobenius.LocalLift
@@ -50,10 +52,14 @@ public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.OddTensor
 public import CatLib.FusionCategory.Frobenius.OrdinaryScalars
 public import CatLib.FusionCategory.Frobenius.OuterEndpoints
+public import CatLib.FusionCategory.Frobenius.PartialComparison
 public import CatLib.FusionCategory.Frobenius.PeriodicAlgebra
+public import CatLib.FusionCategory.Frobenius.PointComparison
+public import CatLib.FusionCategory.Frobenius.PointExact
 public import CatLib.FusionCategory.Frobenius.SourceBasis
 public import CatLib.FusionCategory.Frobenius.StrongFrobenius
 public import CatLib.FusionCategory.Frobenius.SubmoduleDefect
+public import CatLib.FusionCategory.Frobenius.TraceInsertion
 public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.WordCovers
 public import CatLib.NumberTheory.UltrametricDeterminant

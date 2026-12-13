@@ -156,6 +156,14 @@ end
 #print axioms ColoredBraid.Dilation.localLifting_iff
 #print axioms ColoredBraid.Dilation.high_comparison
 #print axioms ColoredBraid.Dilation.high_period_endpoints
+#print axioms Hochschild.extend_comparison
+#print axioms Hochschild.clear_segment
+#print axioms Hochschild.clear_derived
+#print axioms BraidCoinvariants.IndAlgebra.localExactFor_of_points
+#print axioms Hochschild.Bar.local_factor
+#print axioms Hochschild.Bar.local_factor_image
+#print axioms BraidCoinvariants.IndAlgebra.local_insertion_image
+#print axioms BraidCoinvariants.IndAlgebra.localLifting_of_insertion
 #print axioms Hochschild.Bar.classThree_in_range_iff
 #print axioms Hochschild.Bar.period_endpoints
 #print axioms FullFiber.localChainsThree

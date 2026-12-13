@@ -220,6 +220,14 @@ The local lifting and the geometric construction of the period remain open.
 #check ColoredBraid.Dilation.localLifting_iff
 #check ColoredBraid.Dilation.high_comparison
 #check ColoredBraid.Dilation.high_period_endpoints
+#check Hochschild.extend_comparison
+#check Hochschild.clear_segment
+#check Hochschild.clear_derived
+#check BraidCoinvariants.IndAlgebra.localExactFor_of_points
+#check Hochschild.Bar.local_factor
+#check Hochschild.Bar.local_factor_image
+#check BraidCoinvariants.IndAlgebra.local_insertion_image
+#check BraidCoinvariants.IndAlgebra.localLifting_of_insertion
 #check Hochschild.Bar.boundary_three
 #check Hochschild.Bar.boundary_four
 #check Hochschild.Bar.compareWindow
