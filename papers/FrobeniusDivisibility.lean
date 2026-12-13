@@ -435,6 +435,13 @@ the filtrations and the source presentations remain open.
 #check WordCoordinates.cut_pair_of_frame
 #check WordCoordinates.CutPair.variation_bound
 #check WordCoordinates.CutPair.weighted_loss
+#check WordCoordinates.Context.quotient
+#check WordCoordinates.Context.collapse_bound
+#check WordCoordinates.Context.stages
+#check WordCoordinates.Context.Stages.insert
+#check WordCoordinates.Context.Stages.contract
+#check WordCoordinates.Context.Stages.loss
+#check WordCoordinates.Context.Stages.change_lower
 #check FiltrationSquare.theta_weighted
 #check FiltrationSquare.weighted_gain
 #check FiltrationPath.exists_step

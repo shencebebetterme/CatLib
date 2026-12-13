@@ -226,6 +226,13 @@ end
 #print axioms WordCoordinates.cut_pair_of_frame
 #print axioms WordCoordinates.CutPair.variation_bound
 #print axioms WordCoordinates.CutPair.weighted_loss
+#print axioms WordCoordinates.Context.quotient
+#print axioms WordCoordinates.Context.collapse_bound
+#print axioms WordCoordinates.Context.stages
+#print axioms WordCoordinates.Context.Stages.insert
+#print axioms WordCoordinates.Context.Stages.contract
+#print axioms WordCoordinates.Context.Stages.loss
+#print axioms WordCoordinates.Context.Stages.change_lower
 #print axioms CyclicContraction.product_isIntegral
 #print axioms Polarization.multinomial_bound
 #print axioms Polarization.of_log_loss

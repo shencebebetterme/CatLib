@@ -32,6 +32,10 @@ public import CatLib.FusionCategory.Frobenius.ColumnStages
 public import CatLib.FusionCategory.Frobenius.ComparisonImage
 public import CatLib.FusionCategory.Frobenius.ComparisonProduct
 public import CatLib.FusionCategory.Frobenius.ComplexLimit
+public import CatLib.FusionCategory.Frobenius.ContextBases
+public import CatLib.FusionCategory.Frobenius.ContextContraction
+public import CatLib.FusionCategory.Frobenius.ContextInsertion
+public import CatLib.FusionCategory.Frobenius.ContextLoss
 public import CatLib.FusionCategory.Frobenius.ContractionDefect
 public import CatLib.FusionCategory.Frobenius.CoordinateTrace
 public import CatLib.FusionCategory.Frobenius.CutBasis
@@ -161,6 +165,7 @@ public import CatLib.FusionCategory.Frobenius.ValuedOrbit
 public import CatLib.FusionCategory.Frobenius.ValuedRational
 public import CatLib.FusionCategory.Frobenius.ValuedSpecialization
 public import CatLib.FusionCategory.Frobenius.ValuedUltrapower
+public import CatLib.FusionCategory.Frobenius.WordContext
 public import CatLib.FusionCategory.Frobenius.WordCovers
 public import CatLib.FusionCategory.Frobenius.WordOrbits
 public import CatLib.NumberTheory.UltrametricDeterminant
