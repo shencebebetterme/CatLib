@@ -452,6 +452,17 @@ the filtrations and the source presentations remain open.
 #check TensorCut.Fits.restrict
 #check TensorCut.quotient
 #check TensorCut.Fits.regroup
+#check BasisPair.Restricts.defect
+#check TensorCut.meet
+#check TensorCut.image_quotient
+#check TensorCut.splits
+#check TensorCut.Family.Upper.three
+#check TensorCut.Family.Upper.refine
+#check TensorCut.slide_isometry
+#check TensorCut.restore_killed
+#check TensorCut.restore_image
+#check TensorCut.restore_norm
+#check TensorCut.step_loss
 #check FiltrationSquare.theta_weighted
 #check FiltrationSquare.weighted_gain
 #check FiltrationPath.exists_step

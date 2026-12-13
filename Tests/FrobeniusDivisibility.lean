@@ -243,6 +243,17 @@ end
 #print axioms TensorCut.Fits.restrict
 #print axioms TensorCut.quotient
 #print axioms TensorCut.Fits.regroup
+#print axioms BasisPair.Restricts.defect
+#print axioms TensorCut.meet
+#print axioms TensorCut.image_quotient
+#print axioms TensorCut.splits
+#print axioms TensorCut.Family.Upper.three
+#print axioms TensorCut.Family.Upper.refine
+#print axioms TensorCut.slide_isometry
+#print axioms TensorCut.restore_killed
+#print axioms TensorCut.restore_image
+#print axioms TensorCut.restore_norm
+#print axioms TensorCut.step_loss
 #print axioms CyclicContraction.product_isIntegral
 #print axioms Polarization.multinomial_bound
 #print axioms Polarization.of_log_loss
