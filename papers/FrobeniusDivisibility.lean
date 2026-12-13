@@ -417,6 +417,16 @@ representing object and central action. The scalar lifts follow from
 #check LocalTensor.integral_of_packed
 #check LocalTensor.stages
 #check LocalTensor.simultaneous
+#check TreeFrame.reconstruct
+#check TreeFrame.trace_dual
+#check TreeFrame.bounded_comparison
+#check TreeFrame.join
+#check FusionTree.frame
+#check FusionTree.bounded_units
+#check TreeFrame.projection_le
+#check FusionTree.vertex_row
+#check FusionTree.compare
+#check FusionTree.compare_lattices
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

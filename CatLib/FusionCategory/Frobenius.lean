@@ -88,6 +88,7 @@ public import CatLib.FusionCategory.Frobenius.FrameLift
 public import CatLib.FusionCategory.Frobenius.FrontContraction
 public import CatLib.FusionCategory.Frobenius.FrontSection
 public import CatLib.FusionCategory.Frobenius.FullComparison
+public import CatLib.FusionCategory.Frobenius.FusionTree
 public import CatLib.FusionCategory.Frobenius.GaugeAscent
 public import CatLib.FusionCategory.Frobenius.GaugeData
 public import CatLib.FusionCategory.Frobenius.GaugeFibers
@@ -197,6 +198,14 @@ public import CatLib.FusionCategory.Frobenius.TensorCut
 public import CatLib.FusionCategory.Frobenius.TensorPacking
 public import CatLib.FusionCategory.Frobenius.TensorStages
 public import CatLib.FusionCategory.Frobenius.TraceInsertion
+public import CatLib.FusionCategory.Frobenius.TreeBasis
+public import CatLib.FusionCategory.Frobenius.TreeComparison
+public import CatLib.FusionCategory.Frobenius.TreeFrame
+public import CatLib.FusionCategory.Frobenius.TreeGrowth
+public import CatLib.FusionCategory.Frobenius.TreeJoin
+public import CatLib.FusionCategory.Frobenius.TreeLattice
+public import CatLib.FusionCategory.Frobenius.TreeTransition
+public import CatLib.FusionCategory.Frobenius.TreeVertex
 public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.TwistSlide
 public import CatLib.FusionCategory.Frobenius.VacuumCharacter

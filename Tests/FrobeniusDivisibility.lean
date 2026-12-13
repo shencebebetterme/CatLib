@@ -368,6 +368,16 @@ end
 #print axioms LocalTensor.integral_of_packed
 #print axioms LocalTensor.stages
 #print axioms LocalTensor.simultaneous
+#print axioms TreeFrame.reconstruct
+#print axioms TreeFrame.trace_dual
+#print axioms TreeFrame.bounded_comparison
+#print axioms TreeFrame.join
+#print axioms FusionTree.frame
+#print axioms FusionTree.bounded_units
+#print axioms TreeFrame.projection_le
+#print axioms FusionTree.vertex_row
+#print axioms FusionTree.compare
+#print axioms FusionTree.compare_lattices
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved
