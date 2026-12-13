@@ -8,6 +8,7 @@ public import CatLib.FusionCategory.Frobenius.BarEigen
 public import CatLib.FusionCategory.Frobenius.BarMap
 public import CatLib.FusionCategory.Frobenius.BarPeriod
 public import CatLib.FusionCategory.Frobenius.BarScalars
+public import CatLib.FusionCategory.Frobenius.BasisPair
 public import CatLib.FusionCategory.Frobenius.BoundedGerms
 public import CatLib.FusionCategory.Frobenius.BraidPadding
 public import CatLib.FusionCategory.Frobenius.BraidedGrading
@@ -40,10 +41,12 @@ public import CatLib.FusionCategory.Frobenius.ContractionDefect
 public import CatLib.FusionCategory.Frobenius.CoordinateTrace
 public import CatLib.FusionCategory.Frobenius.CutBasis
 public import CatLib.FusionCategory.Frobenius.CutComparison
+public import CatLib.FusionCategory.Frobenius.CutFits
 public import CatLib.FusionCategory.Frobenius.CutMiddle
 public import CatLib.FusionCategory.Frobenius.CutNorm
 public import CatLib.FusionCategory.Frobenius.CutSplitting
 public import CatLib.FusionCategory.Frobenius.CutSubquotient
+public import CatLib.FusionCategory.Frobenius.CutTransition
 public import CatLib.FusionCategory.Frobenius.CutWeights
 public import CatLib.FusionCategory.Frobenius.DescendMatrices
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
@@ -125,6 +128,7 @@ public import CatLib.FusionCategory.Frobenius.OrbitPolynomial
 public import CatLib.FusionCategory.Frobenius.OrdinaryScalars
 public import CatLib.FusionCategory.Frobenius.OuterDecomposition
 public import CatLib.FusionCategory.Frobenius.OuterEndpoints
+public import CatLib.FusionCategory.Frobenius.PairWidth
 public import CatLib.FusionCategory.Frobenius.PartialComparison
 public import CatLib.FusionCategory.Frobenius.PeriodicAlgebra
 public import CatLib.FusionCategory.Frobenius.PermutationMinor
@@ -152,6 +156,7 @@ public import CatLib.FusionCategory.Frobenius.StrongFrobenius
 public import CatLib.FusionCategory.Frobenius.SubmoduleDefect
 public import CatLib.FusionCategory.Frobenius.TensorBalance
 public import CatLib.FusionCategory.Frobenius.TensorCommutant
+public import CatLib.FusionCategory.Frobenius.TensorCut
 public import CatLib.FusionCategory.Frobenius.TensorPacking
 public import CatLib.FusionCategory.Frobenius.TraceInsertion
 public import CatLib.FusionCategory.Frobenius.TwistQuotient

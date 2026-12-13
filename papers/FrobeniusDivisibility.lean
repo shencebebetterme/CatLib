@@ -442,6 +442,16 @@ the filtrations and the source presentations remain open.
 #check WordCoordinates.Context.Stages.contract
 #check WordCoordinates.Context.Stages.loss
 #check WordCoordinates.Context.Stages.change_lower
+#check BasisPair.Projects.part_eq
+#check BasisPair.two
+#check BasisPair.three
+#check BasisPair.Projects.width
+#check TensorCut.sides_nat
+#check TensorCut.Split.restrict
+#check TensorCut.Split.project
+#check TensorCut.Fits.restrict
+#check TensorCut.quotient
+#check TensorCut.Fits.regroup
 #check FiltrationSquare.theta_weighted
 #check FiltrationSquare.weighted_gain
 #check FiltrationPath.exists_step

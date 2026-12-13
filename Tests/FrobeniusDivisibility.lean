@@ -233,6 +233,16 @@ end
 #print axioms WordCoordinates.Context.Stages.contract
 #print axioms WordCoordinates.Context.Stages.loss
 #print axioms WordCoordinates.Context.Stages.change_lower
+#print axioms BasisPair.Projects.part_eq
+#print axioms BasisPair.two
+#print axioms BasisPair.three
+#print axioms BasisPair.Projects.width
+#print axioms TensorCut.sides_nat
+#print axioms TensorCut.Split.restrict
+#print axioms TensorCut.Split.project
+#print axioms TensorCut.Fits.restrict
+#print axioms TensorCut.quotient
+#print axioms TensorCut.Fits.regroup
 #print axioms CyclicContraction.product_isIntegral
 #print axioms Polarization.multinomial_bound
 #print axioms Polarization.of_log_loss
