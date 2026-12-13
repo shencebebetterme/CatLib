@@ -33,6 +33,10 @@ example (h : AllCentralBounds) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_central_bounds s X u h
 
+example (h : LocalConstructions) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_local_constructions s X u h
+
 example [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_braided s X u
@@ -58,6 +62,17 @@ end
 
 #print axioms Palcoux.theorem11_iff_central_bounds
 #print axioms Palcoux.theorem11_of_exceptional_traces
+#print axioms Palcoux.theorem11_of_local_constructions
+#print axioms BraidCoinvariants.finiteType_invariants
+#print axioms ColumnStages.card_le
+#print axioms CyclicContraction.product_isIntegral
+#print axioms MeridianExpansion.resolved
+#print axioms IntegralTensors.sourceNorm
+#print axioms WordCoordinates.endpointsOfOuter
+#print axioms DiagonalObject.close_partialTrace
+#print axioms DiagonalObject.contractive_of_filtrations
+#print axioms ModuleLink.module_divisibility_of_oddTensor
+#print axioms ordinary_iff_strong
 #print axioms ColoredBraid.wordQuotient_existsUnique_iff
 #print axioms ColoredBraid.gradedMul_assoc
 #print axioms Hochschild.period_factors_supported
@@ -93,6 +108,7 @@ run_cmd do
     `CatLib.NumberTheory.BoundedCoordinates, `CatLib.NumberTheory.BoundedPowers,
     `CatLib.NumberTheory.BoundedPowerSums, `CatLib.NumberTheory.IntegralPowerSums,
     `CatLib.NumberTheory.FinitePlaceTest, `CatLib.NumberTheory.FinitePlaceExtension,
+    `CatLib.NumberTheory.FinitePlaceNonarchimedean,
     `CatLib.NumberTheory.PowerBounded, `CatLib.NumberTheory.TraceLattice,
     `CatLib.NumberTheory.UltrametricDeterminant]
   let mut count : Nat := 0

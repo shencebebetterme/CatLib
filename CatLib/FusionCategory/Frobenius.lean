@@ -2,18 +2,27 @@ module
 
 public import CatLib.FusionCategory.Frobenius.BraidedGrading
 public import CatLib.FusionCategory.Frobenius.CoinvariantTwist
+public import CatLib.FusionCategory.Frobenius.ColumnStages
 public import CatLib.FusionCategory.Frobenius.CoordinateTrace
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
 public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
 public import CatLib.FusionCategory.Frobenius.FiltrationLift
 public import CatLib.FusionCategory.Frobenius.FiniteAlgebraCrossing
 public import CatLib.FusionCategory.Frobenius.HochschildPeriod
+public import CatLib.FusionCategory.Frobenius.IntegralTensors
 public import CatLib.FusionCategory.Frobenius.InvariantProjection
+public import CatLib.FusionCategory.Frobenius.InvariantQuotient
+public import CatLib.FusionCategory.Frobenius.LocalConstruction
 public import CatLib.FusionCategory.Frobenius.LocalMatrices
 public import CatLib.FusionCategory.Frobenius.Meridian
+public import CatLib.FusionCategory.Frobenius.MeridianContraction
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
+public import CatLib.FusionCategory.Frobenius.OddTensor
+public import CatLib.FusionCategory.Frobenius.OuterEndpoints
 public import CatLib.FusionCategory.Frobenius.SourceBasis
+public import CatLib.FusionCategory.Frobenius.StrongFrobenius
+public import CatLib.FusionCategory.Frobenius.WordCovers
 public import CatLib.NumberTheory.UltrametricDeterminant
 
 /-! # Frobenius divisibility in complex fusion categories
@@ -25,6 +34,8 @@ public import CatLib.NumberTheory.UltrametricDeterminant
 * `Frobenius.divisibility_of_exceptional_traces` reduces the general case
   to a single central generator at finitely many places per spherical
   category and pivot. The estimates at those places are open.
+* `Frobenius.divisibility_of_local_constructions` derives these estimates
+  from source norms, integral presentations and the §7 filtrations.
 * `Frobenius.graded_divisibility` and `Frobenius.ModuleLink.module_divisibility`
   expose the dependencies in §9.
 

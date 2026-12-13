@@ -49,6 +49,13 @@ theorem theorem11_of_exceptional_traces
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   divisibility_of_exceptional_traces h C s X u
 
+/-- For the general conclusion the remaining local input is a simultaneous
+choice of source norms, compatible presentations and determinant refinements.
+The partial trace estimate and the power bounds are derived. -/
+theorem theorem11_of_local_constructions (h : LocalConstructions) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  divisibility_of_local_constructions h C s X u
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -84,6 +91,14 @@ The homological localization and the four-point period argument are open.
 #check BraidCoinvariants.unitProjection_idempotent
 #check FreeColumn.SplitFamily.products
 #check FreeColumn.free_products_crossing
+#check PermutationSpan.dimension_bound
+#check FreeColumn.card_le_of_mono
+#check ColumnStages.card_le
+#check BraidCoinvariants.positiveQuotient_invariants
+#check BraidCoinvariants.quotientMul_braiding
+#check BraidCoinvariants.quotientMul_assoc
+#check BraidCoinvariants.finite_columns
+#check BraidCoinvariants.finiteType_invariants
 #check ColoredBraid.decomposition
 #check ColoredBraid.wordQuotient_existsUnique_iff
 #check ColoredBraid.epi_gradedMul
@@ -105,18 +120,29 @@ The homological localization and the four-point period argument are open.
 
 /-! ## §§5–8. Norm estimates and the inverse trace tensor
 
-`hasContractiveDiagonal_of_coordinates` uses the block estimates, scalar
-lifts, and a common denominator for the expansion. The product pivot
-and representing object identities are also inputs.
+`DiagonalObject.contractive_of_filtrations` uses the actual product pivot,
+representing object and central action. The geometric realization of
+the filtrations and the source presentations remain open.
 -/
 
 #check exists_absoluteValue_of_finitePlace
+#check nonarchimedean_of_finitePlace
 #check exists_pow_between_of_finitePlace
 #check inverseTrace_tree
 #check inverseTrace_meridian
 #check center_inverseTrace_meridian
 #check MeridianExpansion.integral_edge
+#check MeridianExpansion.resolved
+#check CyclicContraction.eigenvalue_isIntegral
+#check CyclicContraction.product_isIntegral
+#check CyclicContraction.product_le_one_of_finitePlace
+#check basisSize.row
+#check test_of_inversePairing
+#check IntegralTensors.sourceNorm
+#check UltrametricNormLaws.exists_orthonormal
+#check UltrametricNormLaws.quotient_basis
 #check BlockFrame.exists_bounded
+#check SourceNorm.frames
 #check SourceFrames.exists_coordinates
 #check WordMoves.regroup
 #check BlockNorm.ofFinite_tensor_le
@@ -138,6 +164,10 @@ and representing object identities are also inputs.
 #check FiltrationSquare.weighted_gain
 #check FiltrationPath.exists_step
 #check WordCoordinates.Gain.subquotient
+#check subquotient_basis
+#check WordCoordinates.bottom_basis
+#check WordCoordinates.top_basis
+#check WordCoordinates.endpointsOfOuter
 #check WordCoordinates.Endpoints.loss_ge
 #check WordCoordinates.HasFiltrations
 #check WordCoordinates.scalarLifts_of_filtrations
@@ -148,6 +178,22 @@ and representing object identities are also inputs.
 #check actionPartialTrace_represented
 #check hasContractiveDiagonal_of_expansion
 #check hasContractiveDiagonal_of_coordinates
+#check delignePivotal_left
+#check delignePivotal_right
+#check delignePivotal_spherical
+#check simple_generator_cover
+#check generator_word_retract
+#check DiagonalObject.evaluate
+#check DiagonalObject.insert_dinatural
+#check DiagonalObject.dimension
+#check DiagonalObject.action_diagonalTest
+#check DiagonalObject.action_tensor
+#check DiagonalObject.iteratedAction_eq
+#check DiagonalObject.expansion
+#check DiagonalObject.PairMoves.close_le
+#check DiagonalObject.close_partialTrace
+#check DiagonalObject.trace_le
+#check DiagonalObject.contractive_of_filtrations
 #check traceDual_traceDualBasis
 #check deligneDiagonal_eq_sum
 #check deligneTrace_iff
@@ -163,6 +209,9 @@ and representing object identities are also inputs.
 #check ratio_le_one_off_exceptional
 #check centralBounds_of_exceptional_traces
 #check divisibility_of_exceptional_traces
+#check HasLocalConstruction.contractive
+#check LocalConstructions.centralBounds
+#check divisibility_of_local_constructions
 
 /-! ## Proposition 9.1 and Theorem 1.2
 
@@ -179,5 +228,12 @@ takes a linking presentation and a realization of the graded corner.
 #check ModuleLink.squaredNorm_positive_integral
 #check ModuleLink.hasGradedCorner_of_product
 #check ModuleLink.module_divisibility
+
+#check graded_fpDivisibility
+#check OddProduct.diagonal
+#check OddTensor.squared_norm
+#check ModuleLink.module_divisibility_of_oddTensor
+#check StrongFrobenius.ordinary
+#check ordinary_iff_strong
 
 end CatLib.Frobenius.Palcoux
