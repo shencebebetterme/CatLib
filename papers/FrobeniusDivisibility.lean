@@ -41,6 +41,14 @@ theorem theorem11_of_central_bounds (h : AllCentralBounds) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   divisibility_of_central_bounds h C s X u
 
+/-- For each spherical category and pivot the required tests concern
+only one object and the finite support of the simple dimensions. -/
+theorem theorem11_of_exceptional_traces
+    (h : ∀ (E : Type 1) [Category.{0} E] [FusionCategory ℂ E] [Fintype (SimpleClass E)]
+      (r : PivotalStructure E), r.IsSpherical → ExceptionalTraceEstimates r) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  divisibility_of_exceptional_traces h C s X u
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -70,21 +78,50 @@ The homological localization and the four-point period argument are open.
 #check BraidCoinvariants.epi_mul
 #check BraidCoinvariants.mul_assoc
 #check BraidCoinvariants.braiding_mul
+#check BraidCoinvariants.twist_obj
+#check BraidCoinvariants.InvariantAlgebra
+#check BraidCoinvariants.ColumnModule
+#check BraidCoinvariants.unitProjection_idempotent
+#check FreeColumn.SplitFamily.products
+#check FreeColumn.free_products_crossing
+#check ColoredBraid.decomposition
+#check ColoredBraid.wordQuotient_existsUnique_iff
+#check ColoredBraid.epi_gradedMul
+#check ColoredBraid.gradedMul_assoc
+#check ColoredBraid.braiding_gradedMul
 #check Hochschild.boundaryOne_comp_boundaryTwo
+#check Hochschild.boundaryTwo_comp_boundaryThree
+#check Hochschild.boundaryThree_comp_boundaryFour
+#check Hochschild.compareHomologyThree
+#check Hochschild.period_factors_supported
+#check Hochschild.period_endpoints
 #check isIntegral_eigenvalue_of_integral_traces
 #check monochromaticBraidSpectrum_iff_characters
 #check braid_eigenvalue_isUnit
 #check braid_closure_isIntegral
+#check ColoredBraid.eigenvalue_isUnit
+#check exists_projective_integral_form
+#check ColoredBraid.exists_integral_form
 
 /-! ## §§5–8. Norm estimates and the inverse trace tensor
 
-`hasContractiveDiagonal_of_expansion` lists the needed estimates, the
-closing identity and the action on test columns. The direct extraction
-uses only the word norm. The power argument also works from local matrices.
+`hasContractiveDiagonal_of_coordinates` uses the block estimates, scalar
+lifts, and a common denominator for the expansion. The product pivot
+and representing object identities are also inputs.
 -/
 
 #check exists_absoluteValue_of_finitePlace
 #check exists_pow_between_of_finitePlace
+#check WordMoves.regroup
+#check BlockNorm.ofFinite_tensor_le
+#check WordFrame.coordinates
+#check WordCoordinates.norm
+#check WordCoordinates.norm_bent
+#check WordCoordinates.norm_test
+#check WordCoordinates.exists_projection_of_frame
+#check ScalarLift.decompose_iff
+#check WordCoordinates.Gain.contractions
+#check WordCoordinates.scalarLifts_iff_no_gain
 #check abv_det_le_prod
 #check weighted_detValue_le
 #check exists_better_refinement
@@ -96,6 +133,7 @@ uses only the word norm. The power argument also works from local matrices.
 #check WordNormBounds.trace_le_one_of_expansion
 #check actionPartialTrace_represented
 #check hasContractiveDiagonal_of_expansion
+#check hasContractiveDiagonal_of_coordinates
 #check traceDual_traceDualBasis
 #check deligneDiagonal_eq_sum
 #check deligneTrace_iff
@@ -106,6 +144,11 @@ uses only the word norm. The power argument also works from local matrices.
 #check boundedDiagonal_of_local_matrices
 #check isIntegral_of_bounded_diagonal
 #check divisibility_of_local_traces
+#check centralGenerator_summand
+#check exceptionalPlaces_finite
+#check ratio_le_one_off_exceptional
+#check centralBounds_of_exceptional_traces
+#check divisibility_of_exceptional_traces
 
 /-! ## Proposition 9.1 and Theorem 1.2
 

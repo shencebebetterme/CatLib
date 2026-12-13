@@ -1,13 +1,18 @@
 module
 
-public import CatLib.FusionCategory.Frobenius.BraidedCoinvariants
 public import CatLib.FusionCategory.Frobenius.BraidedGrading
-public import CatLib.FusionCategory.Frobenius.BraidSpectrum
+public import CatLib.FusionCategory.Frobenius.CoinvariantTwist
+public import CatLib.FusionCategory.Frobenius.CoordinateTrace
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
-public import CatLib.FusionCategory.Frobenius.Hochschild
+public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
+public import CatLib.FusionCategory.Frobenius.FiniteAlgebraCrossing
+public import CatLib.FusionCategory.Frobenius.HochschildPeriod
+public import CatLib.FusionCategory.Frobenius.InvariantProjection
 public import CatLib.FusionCategory.Frobenius.LocalMatrices
-public import CatLib.FusionCategory.Frobenius.LocalTrace
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
+public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
+public import CatLib.FusionCategory.Frobenius.ScalarGain
+public import CatLib.FusionCategory.Frobenius.WordProjection
 public import CatLib.NumberTheory.UltrametricDeterminant
 
 /-! # Frobenius divisibility in complex fusion categories
@@ -16,9 +21,9 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   of Palcoux, Hexagon 2612.01644v1.
 * `Frobenius.divisibility_of_braided` and `Frobenius.divisibility_of_pointed`
   establish special cases.
-* `Frobenius.divisibility_of_central_bounds` and
-  `Frobenius.divisibility_of_local_traces` are conditional reductions.
-  The general estimates are open.
+* `Frobenius.divisibility_of_exceptional_traces` reduces the general case
+  to a single central generator at finitely many places per spherical
+  category and pivot. The estimates at those places are open.
 * `Frobenius.graded_divisibility` and `Frobenius.ModuleLink.module_divisibility`
   expose the dependencies in §9.
 

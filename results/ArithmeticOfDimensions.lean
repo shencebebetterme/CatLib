@@ -81,4 +81,6 @@ objects in complex fusion categories. Here `σ` denotes a field automorphism.
 #check CatLib.Frobenius.isIntegral_of_bounded_diagonal
 #check CatLib.Frobenius.centralBounds_iff
 #check CatLib.Frobenius.divisibility_of_central_bounds
+#check CatLib.Frobenius.exceptionalPlaces_finite
+#check CatLib.Frobenius.divisibility_of_exceptional_traces
 #check CatLib.Frobenius.graded_divisibility_sqrt

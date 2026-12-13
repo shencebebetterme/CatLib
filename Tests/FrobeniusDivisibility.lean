@@ -46,7 +46,26 @@ example [BraidedCategory C] (pu : IsPseudoUnitary C) :
   (divisibility_of_braided C).fpDim pu X
 end
 
+section
+variable {C : Type 1} [Category.{0} C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
+    (p : PivotalStructure C)
+
+example : (exceptionalPlaces p).Finite := exceptionalPlaces_finite p
+
+example (h : ExceptionalTraceEstimates p) : CentralBounds p :=
+  centralBounds_of_exceptional_traces p h
+end
+
 #print axioms Palcoux.theorem11_iff_central_bounds
+#print axioms Palcoux.theorem11_of_exceptional_traces
+#print axioms ColoredBraid.wordQuotient_existsUnique_iff
+#print axioms ColoredBraid.gradedMul_assoc
+#print axioms Hochschild.period_factors_supported
+#print axioms ColoredBraid.exists_integral_form
+#print axioms WordFrame.coordinates
+#print axioms WordCoordinates.exists_projection_of_frame
+#print axioms WordCoordinates.Gain.contractions
+#print axioms hasContractiveDiagonal_of_coordinates
 #print axioms Palcoux.theorem11_braided
 #print axioms Palcoux.theorem11_pointed
 #print axioms diagonal_action
@@ -69,7 +88,8 @@ run_cmd do
     `CatLib.NumberTheory.BoundedCoordinates, `CatLib.NumberTheory.BoundedPowers,
     `CatLib.NumberTheory.BoundedPowerSums, `CatLib.NumberTheory.IntegralPowerSums,
     `CatLib.NumberTheory.FinitePlaceTest, `CatLib.NumberTheory.FinitePlaceExtension,
-    `CatLib.NumberTheory.PowerBounded, `CatLib.NumberTheory.UltrametricDeterminant]
+    `CatLib.NumberTheory.PowerBounded, `CatLib.NumberTheory.TraceLattice,
+    `CatLib.NumberTheory.UltrametricDeterminant]
   let mut count : Nat := 0
   for mod in env.header.moduleNames, data in env.header.moduleData do
     unless roots.any (·.isPrefixOf mod) do continue
