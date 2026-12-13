@@ -20,6 +20,7 @@ public import CatLib.FusionCategory.Frobenius.BraidBound
 public import CatLib.FusionCategory.Frobenius.BraidEntry
 public import CatLib.FusionCategory.Frobenius.BraidPadding
 public import CatLib.FusionCategory.Frobenius.BraidTransport
+public import CatLib.FusionCategory.Frobenius.BraidValues
 public import CatLib.FusionCategory.Frobenius.BraidedGrading
 public import CatLib.FusionCategory.Frobenius.BundleJoin
 public import CatLib.FusionCategory.Frobenius.BundleLoop
@@ -31,6 +32,7 @@ public import CatLib.FusionCategory.Frobenius.CayleyOmega
 public import CatLib.FusionCategory.Frobenius.CayleyRows
 public import CatLib.FusionCategory.Frobenius.CentralPoint
 public import CatLib.FusionCategory.Frobenius.ChangeEntries
+public import CatLib.FusionCategory.Frobenius.CharacterPlace
 public import CatLib.FusionCategory.Frobenius.ClearComparison
 public import CatLib.FusionCategory.Frobenius.ClearPoint
 public import CatLib.FusionCategory.Frobenius.ClosedResidue

@@ -535,6 +535,11 @@ representing object and central action. The scalar lifts follow from
 #check Contraction.Mark.crossing
 #check BraidCoordinates.fixed_moves
 #check BraidCoordinates.word_lattice_of_links
+#check Contraction.colored_closure_isIntegral
+#check Contraction.framing_mem
+#check Contraction.braidValues_integral
+#check Contraction.integral_links_of_characters
+#check BraidCoordinates.word_lattice_of_characters
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

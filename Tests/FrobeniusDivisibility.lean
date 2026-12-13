@@ -486,6 +486,11 @@ end
 #print axioms Contraction.Mark.crossing
 #print axioms BraidCoordinates.fixed_moves
 #print axioms BraidCoordinates.word_lattice_of_links
+#print axioms Contraction.colored_closure_isIntegral
+#print axioms Contraction.framing_mem
+#print axioms Contraction.braidValues_integral
+#print axioms Contraction.integral_links_of_characters
+#print axioms BraidCoordinates.word_lattice_of_characters
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved
