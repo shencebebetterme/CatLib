@@ -33,6 +33,7 @@ public import CatLib.FusionCategory.Frobenius.CayleyRows
 public import CatLib.FusionCategory.Frobenius.CentralPoint
 public import CatLib.FusionCategory.Frobenius.ChangeEntries
 public import CatLib.FusionCategory.Frobenius.CharacterPlace
+public import CatLib.FusionCategory.Frobenius.CharacterTransfer
 public import CatLib.FusionCategory.Frobenius.ClearComparison
 public import CatLib.FusionCategory.Frobenius.ClearPoint
 public import CatLib.FusionCategory.Frobenius.ClosedResidue
@@ -92,6 +93,7 @@ public import CatLib.FusionCategory.Frobenius.DescendMatrices
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
 public import CatLib.FusionCategory.Frobenius.DiagonalComparison
 public import CatLib.FusionCategory.Frobenius.DiagonalInterval
+public import CatLib.FusionCategory.Frobenius.DiagonalWords
 public import CatLib.FusionCategory.Frobenius.DiagramCriterion
 public import CatLib.FusionCategory.Frobenius.DiagramPlace
 public import CatLib.FusionCategory.Frobenius.EdgeResolution
@@ -147,6 +149,7 @@ public import CatLib.FusionCategory.Frobenius.InvariantFiniteness
 public import CatLib.FusionCategory.Frobenius.InvariantProjection
 public import CatLib.FusionCategory.Frobenius.InvariantQuotient
 public import CatLib.FusionCategory.Frobenius.InverseCoordinates
+public import CatLib.FusionCategory.Frobenius.LatticeTransfer
 public import CatLib.FusionCategory.Frobenius.LeftColumns
 public import CatLib.FusionCategory.Frobenius.LeftProjection
 public import CatLib.FusionCategory.Frobenius.LimitAbsolute
@@ -222,9 +225,11 @@ public import CatLib.FusionCategory.Frobenius.PresentationEstimate
 public import CatLib.FusionCategory.Frobenius.PresentedFusion
 public import CatLib.FusionCategory.Frobenius.PresentedMoves
 public import CatLib.FusionCategory.Frobenius.PresentedNorm
+public import CatLib.FusionCategory.Frobenius.PresentedRows
 public import CatLib.FusionCategory.Frobenius.PresentedWords
 public import CatLib.FusionCategory.Frobenius.ProductAverage
 public import CatLib.FusionCategory.Frobenius.ProductSlide
+public import CatLib.FusionCategory.Frobenius.PullFrames
 public import CatLib.FusionCategory.Frobenius.RadialPolynomial
 public import CatLib.FusionCategory.Frobenius.RealizeLimit
 public import CatLib.FusionCategory.Frobenius.RealizeSlots

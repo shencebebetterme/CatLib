@@ -557,6 +557,14 @@ representing object and central action. The scalar lifts follow from
 #check FusionTree.Presentations.size_join
 #check FusionTree.Presentations.supports
 #check BraidCoordinates.source_norm_of_characters
+#check FusionTree.SumFrame.pull_frames
+#check FusionTree.SumFrame.frames_of_dimensions
+#check DiagonalObject.cleared_of_word_lattice
+#check DiagonalObject.DiagonalWords.trace
+#check DiagonalObject.DiagonalWords.contractive
+#check DiagonalObject.HasTransfer.contractive
+#check DiagonalObject.exceptional_of_lattices
+#check BraidCoordinates.exceptional_of_characters
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

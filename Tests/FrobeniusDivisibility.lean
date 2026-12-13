@@ -508,6 +508,14 @@ end
 #print axioms FusionTree.Presentations.size_join
 #print axioms FusionTree.Presentations.supports
 #print axioms BraidCoordinates.source_norm_of_characters
+#print axioms FusionTree.SumFrame.pull_frames
+#print axioms FusionTree.SumFrame.frames_of_dimensions
+#print axioms DiagonalObject.cleared_of_word_lattice
+#print axioms DiagonalObject.DiagonalWords.trace
+#print axioms DiagonalObject.DiagonalWords.contractive
+#print axioms DiagonalObject.HasTransfer.contractive
+#print axioms DiagonalObject.exceptional_of_lattices
+#print axioms BraidCoordinates.exceptional_of_characters
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved
