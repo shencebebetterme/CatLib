@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Frobenius.ArrowBounds
 public import CatLib.FusionCategory.Frobenius.BalancedEquations
 public import CatLib.FusionCategory.Frobenius.BalancedPair
 public import CatLib.FusionCategory.Frobenius.BalancedPoint
@@ -23,6 +24,7 @@ public import CatLib.FusionCategory.Frobenius.CayleyIdentity
 public import CatLib.FusionCategory.Frobenius.CayleyOmega
 public import CatLib.FusionCategory.Frobenius.CayleyRows
 public import CatLib.FusionCategory.Frobenius.CentralPoint
+public import CatLib.FusionCategory.Frobenius.ChangeEntries
 public import CatLib.FusionCategory.Frobenius.ClearComparison
 public import CatLib.FusionCategory.Frobenius.ClearPoint
 public import CatLib.FusionCategory.Frobenius.ClosedResidue
@@ -163,11 +165,14 @@ public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.NormalizedVertices
 public import CatLib.FusionCategory.Frobenius.NumberedFrames
 public import CatLib.FusionCategory.Frobenius.OddTensor
+public import CatLib.FusionCategory.Frobenius.OperationBounds
+public import CatLib.FusionCategory.Frobenius.OperationEntries
 public import CatLib.FusionCategory.Frobenius.OrbitConstant
 public import CatLib.FusionCategory.Frobenius.OrbitPolynomial
 public import CatLib.FusionCategory.Frobenius.OrdinaryScalars
 public import CatLib.FusionCategory.Frobenius.OuterDecomposition
 public import CatLib.FusionCategory.Frobenius.OuterEndpoints
+public import CatLib.FusionCategory.Frobenius.PackedBlock
 public import CatLib.FusionCategory.Frobenius.PadTensors
 public import CatLib.FusionCategory.Frobenius.PadWords
 public import CatLib.FusionCategory.Frobenius.PairWidth
@@ -209,15 +214,19 @@ public import CatLib.FusionCategory.Frobenius.SourceBasis
 public import CatLib.FusionCategory.Frobenius.SpecializedMatrices
 public import CatLib.FusionCategory.Frobenius.Specializes
 public import CatLib.FusionCategory.Frobenius.SphericalPlace
+public import CatLib.FusionCategory.Frobenius.StageWords
 public import CatLib.FusionCategory.Frobenius.StrongFrobenius
+public import CatLib.FusionCategory.Frobenius.StructuralArrows
 public import CatLib.FusionCategory.Frobenius.StructuralEntry
 public import CatLib.FusionCategory.Frobenius.StructuralVector
 public import CatLib.FusionCategory.Frobenius.StructuralWords
 public import CatLib.FusionCategory.Frobenius.SubmoduleDefect
+public import CatLib.FusionCategory.Frobenius.TensorAxes
 public import CatLib.FusionCategory.Frobenius.TensorBalance
 public import CatLib.FusionCategory.Frobenius.TensorCommutant
 public import CatLib.FusionCategory.Frobenius.TensorCut
 public import CatLib.FusionCategory.Frobenius.TensorPacking
+public import CatLib.FusionCategory.Frobenius.TensorPorts
 public import CatLib.FusionCategory.Frobenius.TensorStages
 public import CatLib.FusionCategory.Frobenius.TraceInsertion
 public import CatLib.FusionCategory.Frobenius.TreeBasis
@@ -249,7 +258,10 @@ public import CatLib.FusionCategory.Frobenius.ValuedUltrapower
 public import CatLib.FusionCategory.Frobenius.WordContext
 public import CatLib.FusionCategory.Frobenius.WordCovers
 public import CatLib.FusionCategory.Frobenius.WordExpression
+public import CatLib.FusionCategory.Frobenius.WordLattice
+public import CatLib.FusionCategory.Frobenius.WordOperations
 public import CatLib.FusionCategory.Frobenius.WordOrbits
+public import CatLib.FusionCategory.Frobenius.WordPlace
 public import CatLib.FusionCategory.Frobenius.WordSlots
 public import CatLib.NumberTheory.UltrametricDeterminant
 
