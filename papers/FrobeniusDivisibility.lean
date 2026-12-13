@@ -402,6 +402,13 @@ representing object and central action. The scalar lifts follow from
 #check BraidCoordinates.pull
 #check BraidCoordinates.finite
 #check UltraLimit.limit_braid
+#check LineScales.recoupling
+#check LineScales.braid_map
+#check Vacuum.transform
+#check Vacuum.correction
+#check UltraLimit.Specializes.unit_limit
+#check UltraLimit.limit_vacuum
+#check UltraLimit.limit_structural
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

@@ -353,6 +353,13 @@ end
 #print axioms BraidCoordinates.pull
 #print axioms BraidCoordinates.finite
 #print axioms UltraLimit.limit_braid
+#print axioms LineScales.recoupling
+#print axioms LineScales.braid_map
+#print axioms Vacuum.transform
+#print axioms Vacuum.correction
+#print axioms UltraLimit.Specializes.unit_limit
+#print axioms UltraLimit.limit_vacuum
+#print axioms UltraLimit.limit_structural
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

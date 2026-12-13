@@ -123,8 +123,10 @@ public import CatLib.FusionCategory.Frobenius.LimitAbsolute
 public import CatLib.FusionCategory.Frobenius.LimitBalls
 public import CatLib.FusionCategory.Frobenius.LimitBraid
 public import CatLib.FusionCategory.Frobenius.LimitGauge
+public import CatLib.FusionCategory.Frobenius.LimitStructural
 public import CatLib.FusionCategory.Frobenius.LimitValues
 public import CatLib.FusionCategory.Frobenius.LineBlocks
+public import CatLib.FusionCategory.Frobenius.LineScales
 public import CatLib.FusionCategory.Frobenius.LocalBar
 public import CatLib.FusionCategory.Frobenius.LocalChains
 public import CatLib.FusionCategory.Frobenius.LocalComparison
@@ -171,6 +173,7 @@ public import CatLib.FusionCategory.Frobenius.RadialPolynomial
 public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
 public import CatLib.FusionCategory.Frobenius.RootDistances
+public import CatLib.FusionCategory.Frobenius.ScaleStabilizer
 public import CatLib.FusionCategory.Frobenius.ScaledPoints
 public import CatLib.FusionCategory.Frobenius.SelectedChains
 public import CatLib.FusionCategory.Frobenius.SeparateColumns
@@ -178,6 +181,7 @@ public import CatLib.FusionCategory.Frobenius.SimpleColors
 public import CatLib.FusionCategory.Frobenius.SmallTwist
 public import CatLib.FusionCategory.Frobenius.SourceBasis
 public import CatLib.FusionCategory.Frobenius.SpecializedMatrices
+public import CatLib.FusionCategory.Frobenius.Specializes
 public import CatLib.FusionCategory.Frobenius.SphericalPlace
 public import CatLib.FusionCategory.Frobenius.StrongFrobenius
 public import CatLib.FusionCategory.Frobenius.SubmoduleDefect
@@ -188,6 +192,8 @@ public import CatLib.FusionCategory.Frobenius.TensorPacking
 public import CatLib.FusionCategory.Frobenius.TraceInsertion
 public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.TwistSlide
+public import CatLib.FusionCategory.Frobenius.VacuumCharacter
+public import CatLib.FusionCategory.Frobenius.VacuumCorrection
 public import CatLib.FusionCategory.Frobenius.ValuationSeparation
 public import CatLib.FusionCategory.Frobenius.ValueCuts
 public import CatLib.FusionCategory.Frobenius.ValuedChains
