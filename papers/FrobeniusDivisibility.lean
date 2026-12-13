@@ -76,7 +76,9 @@ theorem theorem11_pointed (pt : IsPointedTensorCategory (C := C)) :
 
 /-! ## §§2–4. Coinvariants, braid characters and spectra
 
-The homological localization and the four-point period argument are open.
+The finite multigraded Hochschild module is constructed in all degrees.
+Degree-three surjectivity in high content reduces to local lifting of cycles.
+The local lifting and the geometric construction of the period remain open.
 -/
 
 #check BraidCoinvariants.existsUnique_iff
@@ -208,6 +210,16 @@ The homological localization and the four-point period argument are open.
 #check Hochschild.Bar.mapChains_scalar
 #check ColoredBraid.Dilation.scale_mul
 #check ColoredBraid.Dilation.spans_homology_all
+#check BraidCoinvariants.IndAlgebra.homology_smul
+#check BraidCoinvariants.IndAlgebra.homology_finite
+#check BraidCoinvariants.IndAlgebra.comparison_cokernel_finite
+#check BraidCoinvariants.IndAlgebra.comparison_power_of_fiber
+#check ColoredBraid.Dilation.homologyGrading
+#check ColoredBraid.Dilation.high_degree_image
+#check Hochschild.Bar.lifts_iff
+#check ColoredBraid.Dilation.localLifting_iff
+#check ColoredBraid.Dilation.high_comparison
+#check ColoredBraid.Dilation.high_period_endpoints
 #check Hochschild.Bar.boundary_three
 #check Hochschild.Bar.boundary_four
 #check Hochschild.Bar.compareWindow

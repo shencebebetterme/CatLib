@@ -1,15 +1,19 @@
 module
 
+public import CatLib.FusionCategory.Frobenius.BarEigen
 public import CatLib.FusionCategory.Frobenius.BarMap
 public import CatLib.FusionCategory.Frobenius.BarPeriod
 public import CatLib.FusionCategory.Frobenius.BarScalars
 public import CatLib.FusionCategory.Frobenius.BraidPadding
 public import CatLib.FusionCategory.Frobenius.BraidedGrading
+public import CatLib.FusionCategory.Frobenius.CoefficientModule
 public import CatLib.FusionCategory.Frobenius.CoinvariantTwist
 public import CatLib.FusionCategory.Frobenius.ColorChains
 public import CatLib.FusionCategory.Frobenius.ColorHomology
+public import CatLib.FusionCategory.Frobenius.ColorPeriod
 public import CatLib.FusionCategory.Frobenius.ColorSpectrum
 public import CatLib.FusionCategory.Frobenius.ColumnStages
+public import CatLib.FusionCategory.Frobenius.ComparisonImage
 public import CatLib.FusionCategory.Frobenius.CoordinateTrace
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
 public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
@@ -20,6 +24,8 @@ public import CatLib.FusionCategory.Frobenius.FiniteDerived
 public import CatLib.FusionCategory.Frobenius.FiniteHomology
 public import CatLib.FusionCategory.Frobenius.FiniteResolution
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
+public import CatLib.FusionCategory.Frobenius.GradedHomology
+public import CatLib.FusionCategory.Frobenius.HighComparison
 public import CatLib.FusionCategory.Frobenius.HochschildPeriod
 public import CatLib.FusionCategory.Frobenius.IndBar
 public import CatLib.FusionCategory.Frobenius.IndBimodule
@@ -33,6 +39,8 @@ public import CatLib.FusionCategory.Frobenius.InvariantQuotient
 public import CatLib.FusionCategory.Frobenius.LocalBar
 public import CatLib.FusionCategory.Frobenius.LocalChains
 public import CatLib.FusionCategory.Frobenius.LocalConstruction
+public import CatLib.FusionCategory.Frobenius.LocalCycles
+public import CatLib.FusionCategory.Frobenius.LocalLift
 public import CatLib.FusionCategory.Frobenius.LocalMatrices
 public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
 public import CatLib.FusionCategory.Frobenius.Meridian

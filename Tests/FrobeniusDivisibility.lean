@@ -111,6 +111,12 @@ noncomputable example (p : PivotalStructure C) (n : ℕ) :
     (Hochschild.indComplex p (total X)).homology n ≅ Hochschild.derivedTrace p (total X) n :=
   Hochschild.coinvariant_homology p X n
 
+example (p : PivotalStructure C) (n : ℕ) :
+    letI := homologyModule X p n
+    Module.Finite (BraidCoinvariants.InvariantAlgebra X)
+      ((Hochschild.indComplex p (total X)).homology n) :=
+  homology_finite X p n
+
 noncomputable example (p : PivotalStructure C) :
     (Hochschild.Bar.ordinaryWindow (total X) ℂ).homology ⟶
       (Hochschild.indComplex p (total X)).homology 3 :=
@@ -140,6 +146,16 @@ end
 #print axioms Hochschild.Bar.mapChains_scalar
 #print axioms ColoredBraid.Dilation.scale_mul
 #print axioms ColoredBraid.Dilation.spans_homology_all
+#print axioms BraidCoinvariants.IndAlgebra.homology_smul
+#print axioms BraidCoinvariants.IndAlgebra.homology_finite
+#print axioms BraidCoinvariants.IndAlgebra.comparison_cokernel_finite
+#print axioms BraidCoinvariants.IndAlgebra.comparison_power_of_fiber
+#print axioms ColoredBraid.Dilation.homologyGrading
+#print axioms ColoredBraid.Dilation.high_degree_image
+#print axioms Hochschild.Bar.lifts_iff
+#print axioms ColoredBraid.Dilation.localLifting_iff
+#print axioms ColoredBraid.Dilation.high_comparison
+#print axioms ColoredBraid.Dilation.high_period_endpoints
 #print axioms Hochschild.Bar.classThree_in_range_iff
 #print axioms Hochschild.Bar.period_endpoints
 #print axioms FullFiber.localChainsThree
