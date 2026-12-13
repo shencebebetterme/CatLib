@@ -8,6 +8,7 @@ public import CatLib.FusionCategory.Frobenius.BarEigen
 public import CatLib.FusionCategory.Frobenius.BarMap
 public import CatLib.FusionCategory.Frobenius.BarPeriod
 public import CatLib.FusionCategory.Frobenius.BarScalars
+public import CatLib.FusionCategory.Frobenius.BoundedGerms
 public import CatLib.FusionCategory.Frobenius.BraidPadding
 public import CatLib.FusionCategory.Frobenius.BraidedGrading
 public import CatLib.FusionCategory.Frobenius.CayleyAverage
@@ -18,6 +19,7 @@ public import CatLib.FusionCategory.Frobenius.CayleyRows
 public import CatLib.FusionCategory.Frobenius.CentralPoint
 public import CatLib.FusionCategory.Frobenius.ClearComparison
 public import CatLib.FusionCategory.Frobenius.ClearPoint
+public import CatLib.FusionCategory.Frobenius.ClosedResidue
 public import CatLib.FusionCategory.Frobenius.CoefficientModule
 public import CatLib.FusionCategory.Frobenius.CoinvariantTwist
 public import CatLib.FusionCategory.Frobenius.ColorChains
@@ -29,6 +31,7 @@ public import CatLib.FusionCategory.Frobenius.ColumnSection
 public import CatLib.FusionCategory.Frobenius.ColumnStages
 public import CatLib.FusionCategory.Frobenius.ComparisonImage
 public import CatLib.FusionCategory.Frobenius.ComparisonProduct
+public import CatLib.FusionCategory.Frobenius.ComplexLimit
 public import CatLib.FusionCategory.Frobenius.CoordinateTrace
 public import CatLib.FusionCategory.Frobenius.DescendMatrices
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
@@ -76,6 +79,9 @@ public import CatLib.FusionCategory.Frobenius.IntervalFaces
 public import CatLib.FusionCategory.Frobenius.InvariantFiniteness
 public import CatLib.FusionCategory.Frobenius.InvariantProjection
 public import CatLib.FusionCategory.Frobenius.InvariantQuotient
+public import CatLib.FusionCategory.Frobenius.LimitAbsolute
+public import CatLib.FusionCategory.Frobenius.LimitBalls
+public import CatLib.FusionCategory.Frobenius.LimitValues
 public import CatLib.FusionCategory.Frobenius.LocalBar
 public import CatLib.FusionCategory.Frobenius.LocalChains
 public import CatLib.FusionCategory.Frobenius.LocalComparison
@@ -125,6 +131,7 @@ public import CatLib.FusionCategory.Frobenius.SimpleColors
 public import CatLib.FusionCategory.Frobenius.SmallTwist
 public import CatLib.FusionCategory.Frobenius.SourceBasis
 public import CatLib.FusionCategory.Frobenius.SpecializedMatrices
+public import CatLib.FusionCategory.Frobenius.SphericalPlace
 public import CatLib.FusionCategory.Frobenius.StrongFrobenius
 public import CatLib.FusionCategory.Frobenius.SubmoduleDefect
 public import CatLib.FusionCategory.Frobenius.TensorBalance
