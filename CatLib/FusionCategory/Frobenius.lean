@@ -1,11 +1,14 @@
 module
 
-public import CatLib.FusionCategory.Frobenius.Braided
+public import CatLib.FusionCategory.Frobenius.BraidedCoinvariants
+public import CatLib.FusionCategory.Frobenius.BraidedGrading
 public import CatLib.FusionCategory.Frobenius.BraidSpectrum
-public import CatLib.FusionCategory.Frobenius.Coinvariants
+public import CatLib.FusionCategory.Frobenius.DeterminantComparison
+public import CatLib.FusionCategory.Frobenius.Hochschild
 public import CatLib.FusionCategory.Frobenius.LocalMatrices
 public import CatLib.FusionCategory.Frobenius.LocalTrace
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
+public import CatLib.NumberTheory.UltrametricDeterminant
 
 /-! # Frobenius divisibility in complex fusion categories
 

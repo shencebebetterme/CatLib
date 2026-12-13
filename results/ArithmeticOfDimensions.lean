@@ -8,6 +8,7 @@ public import CatLib.FusionCategory.Dimension.SphericalGlobalDNumber
 public import CatLib.FusionCategory.Dimension.CharacterDNumber
 public import CatLib.FusionCategory.Dimension.PositiveCharacter
 public import CatLib.FusionCategory.Dimension.PerronField
+public import CatLib.FusionCategory.Frobenius
 
 /-! # Arithmetic of dimensions and formal codegrees
 
@@ -63,3 +64,21 @@ objects in complex fusion categories. Here `σ` denotes a field automorphism.
 
 -- The ratio `dim(C) / FPdim(C)` is an algebraic integer.
 #check CatLib.spherical_global_dimension_quotient
+
+/-! ## Frobenius divisibility -/
+
+-- The intrinsic quotient is dim(C)² / |X|². The braided and pointed
+-- theorems require no chosen pivotal structure.
+#check CatLib.Frobenius.Divisibility
+#check CatLib.Frobenius.divisibility_of_braided
+#check CatLib.Frobenius.divisibility_of_pointed
+#check CatLib.Frobenius.Divisibility.pivotal
+#check CatLib.Frobenius.Divisibility.fpDim
+#check CatLib.Frobenius.graded_divisibility_sqrt_of_braided
+
+-- For a general category the power estimate is an explicit hypothesis.
+#check CatLib.Frobenius.diagonal_action
+#check CatLib.Frobenius.isIntegral_of_bounded_diagonal
+#check CatLib.Frobenius.centralBounds_iff
+#check CatLib.Frobenius.divisibility_of_central_bounds
+#check CatLib.Frobenius.graded_divisibility_sqrt

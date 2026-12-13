@@ -137,19 +137,26 @@ theorem graded_divisibility (u : X ≅ (doubleDual C).obj X) :
   rw [dim, ← squaredNormOfIso_map ℂ e.functor u v]
   exact graded_divisibility_standard h δ hd b Y v
 
-/-- Proposition 9.1 for the positive real square root `|X|` of the squared norm. -/
-theorem graded_divisibility_sqrt (u : X ≅ (doubleDual C).obj X) :
+omit h hf [Fintype G] in
+/-- For a fixed simple, integrality of the squared quotient implies
+integrality of the quotient by the positive real norm `|X|`. -/
+theorem graded_divisibility_sqrt_of_squared (u : X ≅ (doubleDual C).obj X)
+    (sq : IsIntegral ℤ (categoricalDimOfIso ℂ t ^ 2 / squaredNormOfIso ℂ u)) :
     IsIntegral ℤ (categoricalDimOfIso ℂ t / (Real.sqrt (squaredNormOfIso ℂ u).re : ℂ)) := by
   let s := simpleDoubleDualIso (C := C) ℂ
   obtain ⟨r,hr,eq⟩ := squaredNormOfIso_positive s (SimpleClass.of X)
   have hu := (squaredNormOfIso_congr ℂ (SimpleClass.repOfIso X) _ u).symm.trans eq
   apply IsIntegral.of_pow (by decide : 0 < 2)
   rw [div_pow, hu, Complex.ofReal_re, ← Complex.ofReal_pow, Real.sq_sqrt hr.le, ← hu]
-  exact graded_divisibility h γ hf t X u
+  exact sq
 
-/-- The Frobenius–Perron assertion in Proposition 9.1 for a pseudo-unitary
-category, with the actual neutral component as numerator. -/
-theorem graded_divisibility_fpDim (pu : IsPseudoUnitary C) :
+omit h hf [Fintype G] in
+/-- In a pseudo-unitary category the neutral dimension and squared norm
+can be evaluated using Frobenius–Perron dimensions in the same category. -/
+theorem graded_divisibility_fpDim_of_squared (pu : IsPseudoUnitary C)
+    (hsq : ∀ t : ∀ j : SimpleClass (γ.Component 1), j.rep ≅ (doubleDual _).obj j.rep,
+      IsIntegral ℤ (categoricalDimOfIso ℂ t ^ 2 /
+        squaredNormOfIso ℂ (BalancedCover.comparison.app X))) :
     IsIntegral ℤ (fusionGlobalFPDim (C := γ.Component 1) ℂ / fusionFPDim ℂ X) := by
   let := SimpleClass.fintype ℂ (γ.Component 1)
   let b := simpleDoubleDualIso (C := γ.Component 1) ℂ
@@ -163,10 +170,22 @@ theorem graded_divisibility_fpDim (pu : IsPseudoUnitary C) :
     rw [← squaredNormOfIso_map ℂ F (b i) v, squaredNorm_eq_fpDim_sq pu,
       fusionFPDim_map ℂ F (fun A B => (Functor.Monoidal.μIso F A B).symm)
         (Functor.Monoidal.εIso F).symm, Complex.ofReal_pow]
-  have sq := graded_divisibility h γ hf b X (BalancedCover.comparison.app X)
+  have sq := hsq b
   rw [dim, squaredNorm_eq_fpDim_sq pu (X := X), ← div_pow, ← Complex.ofReal_div,
     ← Complex.ofReal_pow] at sq
   apply IsIntegral.of_pow (by decide : 0 < 2)
   exact (isIntegral_algebraMap_iff (B := ℂ)).mp sq
+
+/-- Proposition 9.1 for the positive real square root `|X|` of the squared norm. -/
+theorem graded_divisibility_sqrt (u : X ≅ (doubleDual C).obj X) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ t / (Real.sqrt (squaredNormOfIso ℂ u).re : ℂ)) :=
+  graded_divisibility_sqrt_of_squared γ t X u (graded_divisibility h γ hf t X u)
+
+/-- The Frobenius–Perron assertion in Proposition 9.1 for a pseudo-unitary
+category, with the actual neutral component as numerator. -/
+theorem graded_divisibility_fpDim (pu : IsPseudoUnitary C) :
+    IsIntegral ℤ (fusionGlobalFPDim (C := γ.Component 1) ℂ / fusionFPDim ℂ X) :=
+  graded_divisibility_fpDim_of_squared γ X pu fun b ↦
+    graded_divisibility h γ hf b X (BalancedCover.comparison.app X)
 
 end CatLib.Frobenius

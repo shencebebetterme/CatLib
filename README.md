@@ -36,6 +36,7 @@ The book indexes import chapters in printed order. Open a chapter at its numbere
 | Source | Lean entry point |
 | --- | --- |
 | 113 papers on fusion categories, modularity and categorical constructions | [Reading guide and proof coverage](papers/Influential/README.md) · [Lean readers](papers/Influential.lean) |
+| Palcoux, *Frobenius divisibility for fusion categories and their module categories* | [Checked cases and open dependencies](papers/FrobeniusDivisibility/README.md) · [Lean reader](papers/FrobeniusDivisibility.lean) · [Tests](Tests/FrobeniusDivisibility.lean) |
 | Etingof, Gelaki, Nikshych and Ostrik, *Tensor Categories* | [Chapter index](books/Etingof_Tensor_Categories/Etingof_Tensor_Categories.lean) |
 | Bakalov and Kirillov, *Lectures on Tensor Categories and Modular Functors* | [Chapter index](books/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors.lean) |
 | Kirillov, *An Introduction to Lie Groups and Lie Algebras* | [Chapter index](books/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras.lean) |

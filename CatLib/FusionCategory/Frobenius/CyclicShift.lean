@@ -1,7 +1,6 @@
 module
 
 public import CatLib.FusionCategory.Frobenius.PartialTraceEstimate
-public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
 /-! # The cyclic shift construction in Lemma 8.1
 
@@ -56,23 +55,21 @@ private theorem assemble (hs : s.DirectSumBounds) (hX : Word X)
 variable {k : Type*} [Field k] [Linear k C] [MonoidalLinear k C]
 
 /-- Construct the intertwining epimorphism and the norm-controlled shift.
-Surjectivity of the absolute value allows a shift of size `R^(1/m)` for
-every strict upper bound `R`, also when the return arrow is zero. -/
+Density of the scalar sizes to the `m`th power suffices for any strict
+upper bound `R`, also when the return arrow is zero. -/
 theorem hasControlledShifts (hs : s.DirectSumBounds) (v : AbsoluteValue k ℝ≥0)
-    (full : Function.Surjective v)
+    (dense : ∀ m : ℕ, 0 < m → ∀ {A R : ℝ≥0}, A < R → ∃ a : k, A < v a ^ m ∧ v a ^ m ≤ R)
     (scalar : ∀ {A D}, Word A → Word D → ∀ (a : k) (f : A ⟶ D), s.size (a • f) = v a * s.size f)
     (hX : Word X) (hW : Word W) (L : X ⊗ B ⟶ B)
     (π : W ⟶ B) (i : B ⟶ W) (hi : i ≫ π = 𝟙 B) :
     s.HasControlledShifts L π i := by
   intro m hm R hR
-  obtain ⟨a, ha⟩ := full (R ^ ((m : ℝ)⁻¹))
-  have hv : v a ^ m = R := by rw [ha, NNReal.rpow_inv_natCast_pow _ hm.ne']
-  have hRpos : 0 < R := lt_of_le_of_lt (by simp) hR
+  obtain ⟨a, ha, hv⟩ := dense m hm hR
   have hpos : 0 < v a := by
     apply pos_of_ne_zero
     intro h
-    rw [h, zero_pow hm.ne'] at hv
-    exact hRpos.ne hv
+    rw [h, zero_pow hm.ne'] at ha
+    exact (not_lt_of_ge bot_le) ha
   have hn : a ≠ 0 := by
     intro h
     exact hpos.ne (by rw [h, map_zero])
@@ -95,7 +92,7 @@ theorem hasControlledShifts (hs : s.DirectSumBounds) (v : AbsoluteValue k ℝ≥
     (show (i ≫ inc) ≫ q = 𝟙 B by rw [Category.assoc, hq₀, hi])
   suffices ∃ M : X ⊗ (⨁ U) ⟶ ⨁ U, M ≫ q = X ◁ q ≫ L ∧ s.size M ≤ v a by
     obtain ⟨M, hM, hsize⟩ := this
-    exact ⟨_, hp, M, q, hepi, hM, (pow_le_pow_left₀ (by simp) hsize m).trans_eq hv⟩
+    exact ⟨_, hp, M, q, hepi, hM, (pow_le_pow_left₀ (by simp) hsize m).trans hv⟩
   apply s.assemble hs hX U hU L q
   rintro ⟨j, hj⟩
   rw [hq, MonoidalLinear.whiskerLeft_smul, Linear.smul_comp]
@@ -115,9 +112,9 @@ theorem hasControlledShifts (hs : s.DirectSumBounds) (v : AbsoluteValue k ℝ≥
     · rw [Linear.smul_comp, Category.assoc, hq₀]
       simp only [A, Category.assoc, hi, Category.comp_id]
     · have hA : s.size A ≤ v a ^ j * v a := by
-        rw [last] at hv hR
-        rw [← pow_succ, hv]
-        exact hR.le
+        rw [last] at ha
+        rw [← pow_succ]
+        exact ha.le
       rw [scalar (hw (j+1)) hp, map_pow, map_inv₀, inv_pow,
         inv_mul_le_iff₀ (pow_pos hpos j)]
       exact (s.comp_le (hw (j+1)) hW hp A _).trans
@@ -127,11 +124,11 @@ theorem hasControlledShifts (hs : s.DirectSumBounds) (v : AbsoluteValue k ℝ≥
 input `W` retracted onto `B`, the norm of the partial trace to the
 `m`th power is at most the norm of the retracted `m`-fold action. -/
 theorem partialTrace_pow_le (hs : s.DirectSumBounds) (v : AbsoluteValue k ℝ≥0)
-    (full : Function.Surjective v)
+    (dense : ∀ m : ℕ, 0 < m → ∀ {A R : ℝ≥0}, A < R → ∃ a : k, A < v a ^ m ∧ v a ^ m ≤ R)
     (scalar : ∀ {A D}, Word A → Word D → ∀ (a : k) (f : A ⟶ D), s.size (a • f) = v a * s.size f)
     (hX : Word X) (hW : Word W) (hl : s.HasScalarLifts B) (L : X ⊗ B ⟶ B)
     (π : W ⟶ B) (i : B ⟶ W) (hi : i ≫ π = 𝟙 B) (m : ℕ) (hm : 0 < m) :
     s.size (actionPartialTrace p L) ^ m ≤ s.size (iteratedAction L π m ≫ i) :=
-  s.trace_pow_le hX hl (s.hasControlledShifts hs v full scalar hX hW L π i hi) m hm
+  s.trace_pow_le hX hl (s.hasControlledShifts hs v dense scalar hX hW L π i hi) m hm
 
 end CatLib.Frobenius.WordNormBounds

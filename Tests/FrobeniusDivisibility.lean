@@ -1,0 +1,84 @@
+import papers.FrobeniusDivisibility
+import Lean.Util.CollectAxioms
+
+/-! Client checks for Hexagon 2612.01644v1. -/
+
+open CategoryTheory CatLib CatLib.Frobenius CatLib.FusionCenter
+open scoped TensorProduct
+
+section
+variable {C : Type*} [Category* C] [FusionCategory ℂ C] (p : PivotalStructure C)
+    (X V : C) [Simple X] (D : ℂ)
+
+-- Any pair of dual bases gives the manuscript's formula on the full block.
+example {ι : Type*} [Fintype ι] (f g : ι → (V ⟶ V)) (h : TraceDual ℂ p f g) :
+    blockAction ℂ X X V (End.of (D • ∑ i, f i ⊗ₜ[ℂ] g i)) =
+      (D / pivotalDimension ℂ p X) • (TensorProduct.comm ℂ (X ⟶ V) (X ⟶ V)).toLinearMap := by
+  rw [← traceTensor_eq_sum ℂ p D h]
+  exact diagonal_action ℂ p X V D
+
+example : blockAction ℂ X X V (diagonal ℂ p V D ^ 2) =
+    (D / pivotalDimension ℂ p X) ^ 2 • 1 :=
+  diagonal_sq ℂ p X V D
+
+-- The estimate concerns all powers of the whole endomorphism.
+example (i : X ⟶ V) (q : V ⟶ X) (hi : i ≫ q = 𝟙 X)
+    (h : BoundedDiagonal p V D) : IsIntegral ℤ (D / pivotalDimension ℂ p X) :=
+  isIntegral_of_bounded_diagonal p i q hi D h
+
+variable (s : ∀ j : SimpleClass C, j.rep ≅ (doubleDual C).obj j.rep)
+    (u : X ≅ (doubleDual C).obj X)
+
+example (h : AllCentralBounds) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_central_bounds s X u h
+
+example [BraidedCategory C] :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_braided s X u
+
+example [BraidedCategory C] [Fintype (SimpleClass C)] :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s / pivotalDimension ℂ p X) :=
+  (divisibility_of_braided C).pivotal p s X
+
+example [BraidedCategory C] (pu : IsPseudoUnitary C) :
+    IsIntegral ℤ (fusionGlobalFPDim (C := C) ℂ / fusionFPDim ℂ X) :=
+  (divisibility_of_braided C).fpDim pu X
+end
+
+#print axioms Palcoux.theorem11_iff_central_bounds
+#print axioms Palcoux.theorem11_braided
+#print axioms Palcoux.theorem11_pointed
+#print axioms diagonal_action
+#print axioms diagonal_sq
+#print axioms isIntegral_of_bounded_diagonal
+#print axioms hasContractiveDiagonal_of_expansion
+#print axioms divisibility_of_local_traces
+#print axioms BraidCoinvariants.braiding_mul
+#print axioms Hochschild.boundaryOne_comp_boundaryTwo
+#print axioms graded_divisibility_sqrt
+#print axioms graded_divisibility_sqrt_of_braided
+#print axioms ModuleLink.module_divisibility
+
+-- Fail if any exported declaration in the reader or its new mathematical
+-- modules acquires a dependency outside Lean's standard logical axioms.
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let roots := [`CatLib.FusionCategory.Frobenius, `papers.FrobeniusDivisibility,
+    `CatLib.NumberTheory.BoundedCoordinates, `CatLib.NumberTheory.BoundedPowers,
+    `CatLib.NumberTheory.BoundedPowerSums, `CatLib.NumberTheory.IntegralPowerSums,
+    `CatLib.NumberTheory.FinitePlaceTest, `CatLib.NumberTheory.FinitePlaceExtension,
+    `CatLib.NumberTheory.PowerBounded, `CatLib.NumberTheory.UltrametricDeterminant]
+  let mut count : Nat := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    unless roots.any (·.isPrefixOf mod) do continue
+    for name in data.constNames do
+      if (env.setExporting true).find? name |>.isNone then continue
+      let axioms ← collectAxioms name
+      for ax in axioms do
+        unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+          throwError "{name} depends on {ax}"
+      count := count + 1
+  if count == 0 then throwError "No declarations found for the Frobenius audit"
+  logInfo m!"Checked axiom dependencies of {count} exported declarations."

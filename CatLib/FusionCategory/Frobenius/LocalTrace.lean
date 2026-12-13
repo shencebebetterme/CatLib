@@ -3,7 +3,7 @@ module
 public import CatLib.FusionCategory.Frobenius.LocalNorm
 public import CatLib.FusionCategory.Frobenius.CyclicShift
 public import CatLib.FusionCategory.Frobenius.Converse
-public import CatLib.NumberTheory.FinitePlaceTest
+public import CatLib.NumberTheory.FinitePlaceExtension
 
 /-! # From a contractive closing map to intrinsic divisibility
 
@@ -49,7 +49,9 @@ theorem hasContractiveDiagonal_of_expansion
       pivotalDimension ℂ r ((J).obj (X, 𝟙_ Cᴹᵒᵖ)) = pivotalDimension ℂ p X)
     (hR : ∀ (Y : C) [Simple Y],
       pivotalDimension ℂ r ((J).obj (𝟙_ C, mop Y)) = pivotalDimension ℂ p Y)
-    (hs : s.DirectSumBounds) (full : Function.Surjective w)
+    (hs : s.DirectSumBounds)
+    {K : IntermediateField ℚ ℂ} [NumberField K] (v : FinitePlace K)
+    (hw : ∀ a : K, (w (a : ℂ) : ℝ) = v a)
     (scalar : ∀ {A B}, Word A → Word B → ∀ (c : ℂ) (f : A ⟶ B), s.size (c • f) = w c * s.size f)
     (hV : Word ((J).obj (V, mop V))) {X W B : E} (hX : Word X) (hW : Word W)
     (hl : s.HasScalarLifts B) (dim : pivotalDimension ℂ r B = D)
@@ -74,7 +76,8 @@ theorem hasContractiveDiagonal_of_expansion
     dsimp only
     rw [← pair, actionPartialTrace_scalar ℂ r L _ _ (act a b), dim, mul_comm]
   rw [← eq]
-  have shifts := s.hasControlledShifts hs w full scalar hX hW L π i hi
+  have shifts := s.hasControlledShifts hs w
+    (fun m hm _ _ ↦ exists_pow_between_of_finitePlace v w hw m hm) scalar hX hW L π i hi
   exact (bound _).trans (s.trace_le_one_of_expansion hX hW hl shifts Z hZ F M hd)
 
 end Close
@@ -88,6 +91,20 @@ def LocalTraceEstimates : Prop :=
     ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (v : FinitePlace K),
       ∃ w : AbsoluteValue ℂ ℝ≥0, (∀ a : K, w (a : ℂ) ≤ 1 → v a ≤ 1) ∧
         HasContractiveDiagonal p Z.1 (sumSquares p) w
+
+/-- Choosing extensions is automatic if the estimate is proved uniformly
+for absolute values with the finite place's normalization. -/
+theorem localTraceEstimates_of_extensions
+    (h : ∀ (Z : Center C), 𝟙 Z.1 ≠ 0 →
+      ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (v : FinitePlace K)
+        (u : AbsoluteValue ℂ ℝ≥0), (∀ a : K, (u (a : ℂ) : ℝ) = v a) →
+          HasContractiveDiagonal p Z.1 (sumSquares p) u) :
+    LocalTraceEstimates p := by
+  intro Z hz K _ v
+  obtain ⟨u, hu⟩ := exists_absoluteValue_of_finitePlace K v
+  refine ⟨u, fun a ha ↦ ?_, h Z hz K v u hu⟩
+  rw [← hu]
+  exact_mod_cast ha
 
 /-- The finite-place criterion can be applied directly to the algebraic
 dimension ratio by using a single projected endomorphism at each place. -/
