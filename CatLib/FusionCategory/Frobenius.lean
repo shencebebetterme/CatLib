@@ -106,6 +106,7 @@ public import CatLib.FusionCategory.Frobenius.EdgeResolution
 public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
 public import CatLib.FusionCategory.Frobenius.ExtendedBalance
 public import CatLib.FusionCategory.Frobenius.ExtendedPair
+public import CatLib.FusionCategory.Frobenius.ExteriorAssociators
 public import CatLib.FusionCategory.Frobenius.ExteriorBounds
 public import CatLib.FusionCategory.Frobenius.ExteriorFunctor
 public import CatLib.FusionCategory.Frobenius.ExteriorLattice
@@ -113,6 +114,7 @@ public import CatLib.FusionCategory.Frobenius.ExteriorLift
 public import CatLib.FusionCategory.Frobenius.ExteriorSource
 public import CatLib.FusionCategory.Frobenius.ExteriorSums
 public import CatLib.FusionCategory.Frobenius.ExteriorTest
+public import CatLib.FusionCategory.Frobenius.ExteriorUnitors
 public import CatLib.FusionCategory.Frobenius.ExteriorWords
 public import CatLib.FusionCategory.Frobenius.FiltrationLift
 public import CatLib.FusionCategory.Frobenius.FiniteAlgebraCrossing
@@ -140,6 +142,8 @@ public import CatLib.FusionCategory.Frobenius.GaugeReduction
 public import CatLib.FusionCategory.Frobenius.GaugeSpecialization
 public import CatLib.FusionCategory.Frobenius.GeneratorAction
 public import CatLib.FusionCategory.Frobenius.GeneratorTest
+public import CatLib.FusionCategory.Frobenius.GradedCoherence
+public import CatLib.FusionCategory.Frobenius.GradedDuality
 public import CatLib.FusionCategory.Frobenius.GradedHomology
 public import CatLib.FusionCategory.Frobenius.GradedSource
 public import CatLib.FusionCategory.Frobenius.HighComparison
@@ -253,6 +257,7 @@ public import CatLib.FusionCategory.Frobenius.PortArities
 public import CatLib.FusionCategory.Frobenius.PortModels
 public import CatLib.FusionCategory.Frobenius.PresentationCover
 public import CatLib.FusionCategory.Frobenius.PresentationEstimate
+public import CatLib.FusionCategory.Frobenius.PresentedCoherence
 public import CatLib.FusionCategory.Frobenius.PresentedFusion
 public import CatLib.FusionCategory.Frobenius.PresentedMoves
 public import CatLib.FusionCategory.Frobenius.PresentedNorm
@@ -297,10 +302,13 @@ public import CatLib.FusionCategory.Frobenius.StructuralEntry
 public import CatLib.FusionCategory.Frobenius.StructuralVector
 public import CatLib.FusionCategory.Frobenius.StructuralWords
 public import CatLib.FusionCategory.Frobenius.SubmoduleDefect
+public import CatLib.FusionCategory.Frobenius.SumAssociators
 public import CatLib.FusionCategory.Frobenius.SumBasis
+public import CatLib.FusionCategory.Frobenius.SumDuality
 public import CatLib.FusionCategory.Frobenius.SumNorm
 public import CatLib.FusionCategory.Frobenius.SumTensor
 public import CatLib.FusionCategory.Frobenius.SumTest
+public import CatLib.FusionCategory.Frobenius.SumUnitors
 public import CatLib.FusionCategory.Frobenius.Tangle
 public import CatLib.FusionCategory.Frobenius.TargetCover
 public import CatLib.FusionCategory.Frobenius.TargetLift
@@ -330,6 +338,7 @@ public import CatLib.FusionCategory.Frobenius.TreeTransport
 public import CatLib.FusionCategory.Frobenius.TreeVertex
 public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.TwistSlide
+public import CatLib.FusionCategory.Frobenius.UnitComparison
 public import CatLib.FusionCategory.Frobenius.UnitExpressions
 public import CatLib.FusionCategory.Frobenius.VacuumArrows
 public import CatLib.FusionCategory.Frobenius.VacuumCharacter
