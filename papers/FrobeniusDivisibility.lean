@@ -228,6 +228,11 @@ The local lifting and the geometric construction of the period remain open.
 #check Hochschild.Bar.local_factor_image
 #check BraidCoinvariants.IndAlgebra.local_insertion_image
 #check BraidCoinvariants.IndAlgebra.localLifting_of_insertion
+#check Hochschild.compareTwo_injective
+#check Hochschild.selected_induction
+#check Hochschild.Bar.inserts_ordinary
+#check BraidCoinvariants.IndAlgebra.exactAtPoints_cokernel
+#check BraidCoinvariants.IndAlgebra.localLifting_of_middle
 #check Hochschild.Bar.boundary_three
 #check Hochschild.Bar.boundary_four
 #check Hochschild.Bar.compareWindow

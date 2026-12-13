@@ -15,6 +15,7 @@ public import CatLib.FusionCategory.Frobenius.ColorPeriod
 public import CatLib.FusionCategory.Frobenius.ColorSpectrum
 public import CatLib.FusionCategory.Frobenius.ColumnStages
 public import CatLib.FusionCategory.Frobenius.ComparisonImage
+public import CatLib.FusionCategory.Frobenius.ComparisonProduct
 public import CatLib.FusionCategory.Frobenius.CoordinateTrace
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
 public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
@@ -28,11 +29,15 @@ public import CatLib.FusionCategory.Frobenius.FiniteTrace
 public import CatLib.FusionCategory.Frobenius.GradedHomology
 public import CatLib.FusionCategory.Frobenius.HighComparison
 public import CatLib.FusionCategory.Frobenius.HochschildPeriod
+public import CatLib.FusionCategory.Frobenius.ImageComplex
 public import CatLib.FusionCategory.Frobenius.IndBar
 public import CatLib.FusionCategory.Frobenius.IndBimodule
 public import CatLib.FusionCategory.Frobenius.IndColumns
 public import CatLib.FusionCategory.Frobenius.IndDilation
+public import CatLib.FusionCategory.Frobenius.IndMiddleBar
+public import CatLib.FusionCategory.Frobenius.IndPair
 public import CatLib.FusionCategory.Frobenius.IndTrace
+public import CatLib.FusionCategory.Frobenius.IndUnitPart
 public import CatLib.FusionCategory.Frobenius.IntegralTensors
 public import CatLib.FusionCategory.Frobenius.InvariantFiniteness
 public import CatLib.FusionCategory.Frobenius.InvariantProjection
@@ -47,6 +52,9 @@ public import CatLib.FusionCategory.Frobenius.LocalMatrices
 public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
 public import CatLib.FusionCategory.Frobenius.Meridian
 public import CatLib.FusionCategory.Frobenius.MeridianContraction
+public import CatLib.FusionCategory.Frobenius.MiddleBar
+public import CatLib.FusionCategory.Frobenius.MiddleComparison
+public import CatLib.FusionCategory.Frobenius.MiddleProjector
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.OddTensor
@@ -54,8 +62,10 @@ public import CatLib.FusionCategory.Frobenius.OrdinaryScalars
 public import CatLib.FusionCategory.Frobenius.OuterEndpoints
 public import CatLib.FusionCategory.Frobenius.PartialComparison
 public import CatLib.FusionCategory.Frobenius.PeriodicAlgebra
+public import CatLib.FusionCategory.Frobenius.PointCokernel
 public import CatLib.FusionCategory.Frobenius.PointComparison
 public import CatLib.FusionCategory.Frobenius.PointExact
+public import CatLib.FusionCategory.Frobenius.SelectedChains
 public import CatLib.FusionCategory.Frobenius.SourceBasis
 public import CatLib.FusionCategory.Frobenius.StrongFrobenius
 public import CatLib.FusionCategory.Frobenius.SubmoduleDefect

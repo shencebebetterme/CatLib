@@ -164,6 +164,11 @@ end
 #print axioms Hochschild.Bar.local_factor_image
 #print axioms BraidCoinvariants.IndAlgebra.local_insertion_image
 #print axioms BraidCoinvariants.IndAlgebra.localLifting_of_insertion
+#print axioms Hochschild.compareTwo_injective
+#print axioms Hochschild.selected_induction
+#print axioms Hochschild.Bar.inserts_ordinary
+#print axioms BraidCoinvariants.IndAlgebra.exactAtPoints_cokernel
+#print axioms BraidCoinvariants.IndAlgebra.localLifting_of_middle
 #print axioms Hochschild.Bar.classThree_in_range_iff
 #print axioms Hochschild.Bar.period_endpoints
 #print axioms FullFiber.localChainsThree
