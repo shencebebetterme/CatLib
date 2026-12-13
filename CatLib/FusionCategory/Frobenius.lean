@@ -112,8 +112,10 @@ public import CatLib.FusionCategory.Frobenius.Polarization
 public import CatLib.FusionCategory.Frobenius.PolarizationBound
 public import CatLib.FusionCategory.Frobenius.ProductAverage
 public import CatLib.FusionCategory.Frobenius.ProductSlide
+public import CatLib.FusionCategory.Frobenius.RadialPolynomial
 public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
+public import CatLib.FusionCategory.Frobenius.RootDistances
 public import CatLib.FusionCategory.Frobenius.ScaledPoints
 public import CatLib.FusionCategory.Frobenius.SelectedChains
 public import CatLib.FusionCategory.Frobenius.SeparateColumns
@@ -130,8 +132,12 @@ public import CatLib.FusionCategory.Frobenius.TraceInsertion
 public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.TwistSlide
 public import CatLib.FusionCategory.Frobenius.ValuationSeparation
+public import CatLib.FusionCategory.Frobenius.ValueCuts
+public import CatLib.FusionCategory.Frobenius.ValuedChains
 public import CatLib.FusionCategory.Frobenius.ValuedConjugate
+public import CatLib.FusionCategory.Frobenius.ValuedDescent
 public import CatLib.FusionCategory.Frobenius.ValuedOrbit
+public import CatLib.FusionCategory.Frobenius.ValuedRational
 public import CatLib.FusionCategory.Frobenius.ValuedSpecialization
 public import CatLib.FusionCategory.Frobenius.ValuedUltrapower
 public import CatLib.FusionCategory.Frobenius.WordCovers

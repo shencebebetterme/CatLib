@@ -356,6 +356,14 @@ the filtrations and the source presentations remain open.
 #check ValuedDescent.simultaneous
 #check ValuedDescent.valued_conjugate
 #check ValuedDescent.Realizable.algebraic
+#check ValuedDescent.threshold
+#check ValuedDescent.realize_cut
+#check ValuedDescent.sphere
+#check ValuedDescent.polynomial_comparisons
+#check ValuedDescent.rational
+#check ValuedDescent.realize_closed
+#check ValuedDescent.extend_valuation
+#check ValuedDescent.realize
 #check CyclicContraction.product_le_one_of_finitePlace
 #check basisSize.row
 #check test_of_inversePairing

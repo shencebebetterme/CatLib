@@ -253,6 +253,14 @@ end
 #print axioms ValuedDescent.simultaneous
 #print axioms ValuedDescent.valued_conjugate
 #print axioms ValuedDescent.Realizable.algebraic
+#print axioms ValuedDescent.threshold
+#print axioms ValuedDescent.realize_cut
+#print axioms ValuedDescent.sphere
+#print axioms ValuedDescent.polynomial_comparisons
+#print axioms ValuedDescent.rational
+#print axioms ValuedDescent.realize_closed
+#print axioms ValuedDescent.extend_valuation
+#print axioms ValuedDescent.realize
 #print axioms MeridianExpansion.resolved
 #print axioms IntegralTensors.sourceNorm
 #print axioms WordCoordinates.endpointsOfOuter
