@@ -2,7 +2,7 @@ module
 
 public import CatLib.Modular.HopfLink
 public import CatLib.TensorCategory.Ribbon.Hierarchy
-import CatLib.Modular.LatticeCharacter
+import CatLib.Modular.AffineCharacters
 import CatLib.Modular.SlTwo.WeylString
 import CatLib.HopfAlgebra.FiniteModuleRep.Ribbon
 import CatLib.Modular.ProjectiveActionOver
@@ -267,15 +267,24 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 -- with (λ+ρ,θ∨)≤κ. For sl₂ it is [−1,κ−1]. The unshifted finite Weyl subgroup is:
 #check RootPairing.weylGroup
 
--- Lemma 3.3.7 · pp. 64–65. Statement only. For f in ℂ[P] invariant or anti-invariant
+-- Lemma 3.3.7 · pp. 64–65. For f in ℂ[P] invariant or anti-invariant
 -- under W, f(q^{2μ}) transforms under the affine action by the same sign. Equality of
 -- evaluations on all invariant f characterizes membership in the same affine Weyl orbit.
+-- Write P as the integral dual of the coroot lattice. For any finite group of
+-- isometries of the pairing, test the orbit sums of all monomials. Independence
+-- of characters recovers an orbit representative modulo κQ∨, even on a wall.
+#check weightExponential_eq_iff
+#check evalWeight_affine
+#check evalWeight_eq_iff_affineOrbit
 -- In type A₁, evaluating the defining character gives twice the cosine;
 -- equality of two such values detects a sign change and a full period.
 #check SlTwo.fundamentalCharacter_eq_iff_affineOrbit
 
--- Corollary 3.3.8 · p. 65. Statement only. The extension δ(q^{2(λ+ρ)})/δ(q^{2ρ})
+-- Corollary 3.3.8 · p. 65. The extension δ(q^{2(λ+ρ)})/δ(q^{2ρ})
 -- of quantum dimension to all weights is anti-invariant for the shifted affine action.
+-- Use the alternating sum for δ with ε the Weyl determinant character.
+#check signedWeightSum
+#check shiftedDimension_affine
 -- In rank one the sine numerator is unchanged by translations through a full period
 -- and changes sign under reflection. The denominator stays fixed.
 #check SlTwo.extendedQuantumDimension_affine

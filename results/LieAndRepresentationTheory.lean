@@ -4,6 +4,8 @@ public import CatLib.LieTheory.EnvelopingAlgebra.Casimir
 public import CatLib.LieTheory.DerivedNilpotent
 public import CatLib.LieTheory.EnvelopingAlgebra.Commutator
 public import CatLib.LieTheory.EnvelopingAlgebra.Factorization
+public import CatLib.LieTheory.EnvelopingAlgebra.PrincipalSymbol
+public import CatLib.LieTheory.LocallyNilpotentGenerators
 public import CatLib.LieTheory.EnvelopingAlgebra.SplitCasimir
 public import CatLib.LieTheory.HighestWeight.BGG
 public import CatLib.LieTheory.HighestWeight.CharacterOperations
@@ -99,6 +101,17 @@ public import CatLib.RepresentationTheory.Unitary
 #check CatLib.LieTheory.enveloping_product_classes_commute
 #check CatLib.LieTheory.filteredPBW
 #check CatLib.LieTheory.envelopingFactorization
+
+-- On successive filtration quotients the principal symbol gives a
+-- multiplicative equivalence with the homogeneous pieces of Sym(L).
+#check CatLib.LieTheory.PBW.gradedEquiv
+#check CatLib.LieTheory.PBW.symbol_word
+#check CatLib.LieTheory.PBW.symbol_mul
+#check CatLib.LieTheory.PBW.noZeroDivisors
+
+-- In characteristic zero, local nilpotence on Lie generators suffices to
+-- make a finitely generated module finite-dimensional when L is finite-dimensional.
+#check CatLib.LieTheory.finiteDimensional_of_locallyNilpotent_generators
 
 -- For a finite basis and a nondegenerate form B, the Casimir `∑ i, eᵢ * eⁱ`
 -- is basis independent. Invariance of B makes it central in `U(L)`.

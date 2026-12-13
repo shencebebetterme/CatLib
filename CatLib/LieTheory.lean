@@ -8,6 +8,7 @@ public import CatLib.LieTheory.EnvelopingAlgebra.Casimir
 public import CatLib.LieTheory.EnvelopingAlgebra.Commutator
 public import CatLib.LieTheory.EnvelopingAlgebra.Factorization
 public import CatLib.LieTheory.EnvelopingAlgebra.FilteredPBW
+public import CatLib.LieTheory.EnvelopingAlgebra.PrincipalSymbol
 public import CatLib.LieTheory.EnvelopingAlgebra.SplitCasimir
 public import CatLib.LieTheory.HighestWeight.BGG
 public import CatLib.LieTheory.HighestWeight.Casimir
@@ -21,6 +22,7 @@ public import CatLib.LieTheory.InvariantFlag
 public import CatLib.LieTheory.KillingSign
 public import CatLib.LieTheory.LieGroups
 public import CatLib.LieTheory.LocallyNilpotentBasis
+public import CatLib.LieTheory.LocallyNilpotentGenerators
 public import CatLib.LieTheory.OneParameter
 public import CatLib.LieTheory.OpenSubgroup
 public import CatLib.LieTheory.PerfectSpecialLinear

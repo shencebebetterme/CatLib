@@ -17,7 +17,7 @@ import CatLib.ConformalBlocks.LogarithmicResidues
 import CatLib.ConformalBlocks.Thickening
 import CatLib.LieTheory.CharacterSplitting
 import CatLib.LieTheory.HighestWeight.Casimir
-import CatLib.LieTheory.LocallyNilpotentBasis
+import CatLib.LieTheory.LocallyNilpotentGenerators
 import CatLib.Models.VerlindeTwo.QuantumQuotient
 import CatLib.Modular.SlTwo.SU2
 import Mathlib.LinearAlgebra.ExteriorPower.Basis
@@ -113,15 +113,19 @@ section Chapter07
 -- vacuum L₀ at a new marked point via its highest-weight vector preserves coinvariants.
 -- Proposition 7.3.6 · p. 179. Statement only. Integral-level integrable insertions have
 -- finite-dimensional coinvariants on each compact marked curve.
--- Lemma 7.3.7 · p. 179. Statement only. If generators of a finite-dimensional Lie
+-- Lemma 7.3.7 · p. 179. If Lie generators of a finite-dimensional Lie
 -- algebra act locally nilpotently on a finitely generated module, that module is
 -- finite-dimensional.
--- A vector-space basis acting locally nilpotently suffices in arbitrary
--- characteristic. Acting on a generator by ordered PBW monomials produces
--- only finitely many vectors. Extending this to Lie generators alone
--- requires an additional argument (the text uses Gabber's theorem).
+-- In characteristic zero, the stable range of ad x acts trivially if x acts
+-- locally nilpotently. Interpolate the finite exponential of ad x on y to
+-- place [x,y] in the linear span of locally nilpotent elements. Extract a
+-- basis from this span, then apply ordered PBW monomials to the generators.
+#check LocallyNilpotentOn.ad_bound
+#check LocallyNilpotentOn.lie_mem_span
+#check span_locallyNilpotent_eq_top
 #check finite_orderedPowers
 #check finiteDimensional_of_locallyNilpotent_basis
+#check finiteDimensional_of_locallyNilpotent_generators
 -- Proposition 7.3.8 · pp. 179–180. Statement only. On ℙ¹ the coinvariants of Weyl
 -- modules are the ordinary 𝔤-coinvariants of the tensor of their tops. For integrable
 -- quotients also divide by the image of T^(k+1), where T=Σᵢ zᵢ eθ^(i) for finite zᵢ.

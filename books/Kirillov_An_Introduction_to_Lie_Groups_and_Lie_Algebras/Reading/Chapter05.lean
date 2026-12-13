@@ -8,6 +8,7 @@ import CatLib.LieTheory.TriangularMatrices
 
 public import CatLib.LieTheory.EnvelopingAlgebra.Commutator
 public import CatLib.LieTheory.EnvelopingAlgebra.Factorization
+import CatLib.LieTheory.EnvelopingAlgebra.PrincipalSymbol
 import CatLib.RepresentationTheory.Chevalley
 import CatLib.LieTheory.SolvableSeries
 import CatLib.LieTheory.SpecialLinear
@@ -103,10 +104,16 @@ The enveloping algebra itself and its modules need not be finite-dimensional. -/
 #check filteredPBW
 #check envelopingBasis
 
--- Theorem 5.12 (pp. 74–75). Statement only. The symbol map
+-- Theorem 5.12 (pp. 74–75). The symbol map
 -- Sym(L) → gr U(L) is a graded-algebra isomorphism, sending each product of p
 -- vectors to its class modulo Uₚ₋₁.
-#check filteredPBW
+-- Use the inverse map degree by degree. Its kernel on F p is the preceding
+-- filtered piece, including zero below the unit. It sends each word to its
+-- symmetric product and takes filtered multiplication to multiplication in Sym.
+#check PBW.gradedEquiv
+#check PBW.gradedEquiv_apply
+#check PBW.symbol_word
+#check PBW.symbol_mul
 #check enveloping_product_classes_commute
 
 -- Corollary 5.13 (p. 75). The canonical Lie homomorphism L → U(L) is injective.
@@ -121,7 +128,10 @@ The enveloping algebra itself and its modules need not be finite-dimensional. -/
 #check envelopingProductMap_tmul
 #check envelopingFactorization
 
--- Corollary 5.15 (p. 75). Statement only. U(L) has no zero divisors.
+-- Corollary 5.15 (p. 75). U(L) has no zero divisors. Nonzero top symbols
+-- multiply to a nonzero element of the symmetric algebra.
+#check PBW.exists_symbol_ne_zero
+#check PBW.noZeroDivisors
 
 -- Theorem 5.16 (p. 75). Statement only. In characteristic zero, averaging a
 -- degree-p word over all p! orderings induces an L-module isomorphism Sym(L) ≃ U(L).
