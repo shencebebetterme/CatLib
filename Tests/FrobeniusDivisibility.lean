@@ -335,6 +335,12 @@ end
 #print axioms UltraLimit.complex_spherical
 #print axioms residue_prime_of_finitePlace
 #print axioms exists_spherical_of_finitePlace
+#print axioms ValuedDescent.coefficient_section
+#print axioms inverseNorm_gauge
+#print axioms bounded_rigidForm
+#print axioms fusion_specialization
+#print axioms valuation_specialization
+#print axioms UltraLimit.limit_gauge
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

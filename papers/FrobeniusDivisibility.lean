@@ -384,6 +384,12 @@ representing object and central action. The scalar lifts follow from
 #check UltraLimit.complex_spherical
 #check residue_prime_of_finitePlace
 #check exists_spherical_of_finitePlace
+#check ValuedDescent.coefficient_section
+#check inverseNorm_gauge
+#check bounded_rigidForm
+#check fusion_specialization
+#check valuation_specialization
+#check UltraLimit.limit_gauge
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace
