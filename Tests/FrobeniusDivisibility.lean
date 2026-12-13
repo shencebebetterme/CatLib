@@ -169,6 +169,11 @@ end
 #print axioms Hochschild.Bar.inserts_ordinary
 #print axioms BraidCoinvariants.IndAlgebra.exactAtPoints_cokernel
 #print axioms BraidCoinvariants.IndAlgebra.localLifting_of_middle
+#print axioms Hochschild.Bar.front_contraction
+#print axioms Hochschild.Bar.lift_middle_cycle
+#print axioms BraidCoinvariants.BaseColumns.simple_sections
+#print axioms BraidCoinvariants.IndAlgebra.middleExact_of_free
+#print axioms BraidCoinvariants.IndAlgebra.localLifting_of_free_split
 #print axioms Hochschild.Bar.classThree_in_range_iff
 #print axioms Hochschild.Bar.period_endpoints
 #print axioms FullFiber.localChainsThree

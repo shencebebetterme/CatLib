@@ -13,6 +13,7 @@ public import CatLib.FusionCategory.Frobenius.ColorChains
 public import CatLib.FusionCategory.Frobenius.ColorHomology
 public import CatLib.FusionCategory.Frobenius.ColorPeriod
 public import CatLib.FusionCategory.Frobenius.ColorSpectrum
+public import CatLib.FusionCategory.Frobenius.ColumnSection
 public import CatLib.FusionCategory.Frobenius.ColumnStages
 public import CatLib.FusionCategory.Frobenius.ComparisonImage
 public import CatLib.FusionCategory.Frobenius.ComparisonProduct
@@ -26,6 +27,8 @@ public import CatLib.FusionCategory.Frobenius.FiniteDerived
 public import CatLib.FusionCategory.Frobenius.FiniteHomology
 public import CatLib.FusionCategory.Frobenius.FiniteResolution
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
+public import CatLib.FusionCategory.Frobenius.FrontContraction
+public import CatLib.FusionCategory.Frobenius.FrontSection
 public import CatLib.FusionCategory.Frobenius.GradedHomology
 public import CatLib.FusionCategory.Frobenius.HighComparison
 public import CatLib.FusionCategory.Frobenius.HochschildPeriod
@@ -54,6 +57,8 @@ public import CatLib.FusionCategory.Frobenius.Meridian
 public import CatLib.FusionCategory.Frobenius.MeridianContraction
 public import CatLib.FusionCategory.Frobenius.MiddleBar
 public import CatLib.FusionCategory.Frobenius.MiddleComparison
+public import CatLib.FusionCategory.Frobenius.MiddleCycles
+public import CatLib.FusionCategory.Frobenius.MiddleFreeness
 public import CatLib.FusionCategory.Frobenius.MiddleProjector
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
@@ -65,7 +70,9 @@ public import CatLib.FusionCategory.Frobenius.PeriodicAlgebra
 public import CatLib.FusionCategory.Frobenius.PointCokernel
 public import CatLib.FusionCategory.Frobenius.PointComparison
 public import CatLib.FusionCategory.Frobenius.PointExact
+public import CatLib.FusionCategory.Frobenius.ScaledPoints
 public import CatLib.FusionCategory.Frobenius.SelectedChains
+public import CatLib.FusionCategory.Frobenius.SeparateColumns
 public import CatLib.FusionCategory.Frobenius.SourceBasis
 public import CatLib.FusionCategory.Frobenius.StrongFrobenius
 public import CatLib.FusionCategory.Frobenius.SubmoduleDefect
