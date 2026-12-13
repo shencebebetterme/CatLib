@@ -31,11 +31,15 @@ public import CatLib.FusionCategory.Frobenius.CayleyIdentity
 public import CatLib.FusionCategory.Frobenius.CayleyOmega
 public import CatLib.FusionCategory.Frobenius.CayleyRows
 public import CatLib.FusionCategory.Frobenius.CenterInputs
+public import CatLib.FusionCategory.Frobenius.CentralComparison
+public import CatLib.FusionCategory.Frobenius.CentralJoin
 public import CatLib.FusionCategory.Frobenius.CentralLift
 public import CatLib.FusionCategory.Frobenius.CentralPair
 public import CatLib.FusionCategory.Frobenius.CentralPoint
+public import CatLib.FusionCategory.Frobenius.CentralTensor
 public import CatLib.FusionCategory.Frobenius.CentralWiring
 public import CatLib.FusionCategory.Frobenius.ChangeEntries
+public import CatLib.FusionCategory.Frobenius.ChangeTensor
 public import CatLib.FusionCategory.Frobenius.CharacterPlace
 public import CatLib.FusionCategory.Frobenius.CharacterTransfer
 public import CatLib.FusionCategory.Frobenius.ClearComparison
@@ -113,6 +117,7 @@ public import CatLib.FusionCategory.Frobenius.ExteriorLattice
 public import CatLib.FusionCategory.Frobenius.ExteriorLift
 public import CatLib.FusionCategory.Frobenius.ExteriorSource
 public import CatLib.FusionCategory.Frobenius.ExteriorSums
+public import CatLib.FusionCategory.Frobenius.ExteriorTensor
 public import CatLib.FusionCategory.Frobenius.ExteriorTest
 public import CatLib.FusionCategory.Frobenius.ExteriorUnitors
 public import CatLib.FusionCategory.Frobenius.ExteriorWords
@@ -265,7 +270,10 @@ public import CatLib.FusionCategory.Frobenius.PresentedRows
 public import CatLib.FusionCategory.Frobenius.PresentedWords
 public import CatLib.FusionCategory.Frobenius.ProductAverage
 public import CatLib.FusionCategory.Frobenius.ProductSlide
+public import CatLib.FusionCategory.Frobenius.PullCoherence
+public import CatLib.FusionCategory.Frobenius.PullDualJoin
 public import CatLib.FusionCategory.Frobenius.PullFrames
+public import CatLib.FusionCategory.Frobenius.PullOperations
 public import CatLib.FusionCategory.Frobenius.RadialPolynomial
 public import CatLib.FusionCategory.Frobenius.RealizeLimit
 public import CatLib.FusionCategory.Frobenius.RealizeSlots
