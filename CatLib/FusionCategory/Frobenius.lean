@@ -87,6 +87,7 @@ public import CatLib.FusionCategory.Frobenius.FiniteResolution
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
 public import CatLib.FusionCategory.Frobenius.FischerPairing
 public import CatLib.FusionCategory.Frobenius.FrameLift
+public import CatLib.FusionCategory.Frobenius.FrameSpecialization
 public import CatLib.FusionCategory.Frobenius.FrontContraction
 public import CatLib.FusionCategory.Frobenius.FrontSection
 public import CatLib.FusionCategory.Frobenius.FullComparison
@@ -185,6 +186,8 @@ public import CatLib.FusionCategory.Frobenius.PresentationEstimate
 public import CatLib.FusionCategory.Frobenius.ProductAverage
 public import CatLib.FusionCategory.Frobenius.ProductSlide
 public import CatLib.FusionCategory.Frobenius.RadialPolynomial
+public import CatLib.FusionCategory.Frobenius.RealizeLimit
+public import CatLib.FusionCategory.Frobenius.RealizeSlots
 public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
 public import CatLib.FusionCategory.Frobenius.RootDistances
@@ -204,6 +207,7 @@ public import CatLib.FusionCategory.Frobenius.SpecializedMatrices
 public import CatLib.FusionCategory.Frobenius.Specializes
 public import CatLib.FusionCategory.Frobenius.SphericalPlace
 public import CatLib.FusionCategory.Frobenius.StrongFrobenius
+public import CatLib.FusionCategory.Frobenius.StructuralEntry
 public import CatLib.FusionCategory.Frobenius.SubmoduleDefect
 public import CatLib.FusionCategory.Frobenius.TensorBalance
 public import CatLib.FusionCategory.Frobenius.TensorCommutant

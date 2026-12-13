@@ -396,6 +396,11 @@ end
 #print axioms BraidCoordinates.forward_bound
 #print axioms BraidCoordinates.backward_bound
 #print axioms BraidCoordinates.limit_frames
+#print axioms BraidCoordinates.gauge_realize
+#print axioms BraidCoordinates.realize_limit
+#print axioms BraidCoordinates.Structural.specialize
+#print axioms BraidCoordinates.specialize_family
+#print axioms BraidCoordinates.simultaneous_frames
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

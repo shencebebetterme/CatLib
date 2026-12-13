@@ -445,6 +445,11 @@ representing object and central action. The scalar lifts follow from
 #check BraidCoordinates.forward_bound
 #check BraidCoordinates.backward_bound
 #check BraidCoordinates.limit_frames
+#check BraidCoordinates.gauge_realize
+#check BraidCoordinates.realize_limit
+#check BraidCoordinates.Structural.specialize
+#check BraidCoordinates.specialize_family
+#check BraidCoordinates.simultaneous_frames
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace
