@@ -31,6 +31,8 @@ public import CatLib.FusionCategory.Frobenius.CayleyIdentity
 public import CatLib.FusionCategory.Frobenius.CayleyOmega
 public import CatLib.FusionCategory.Frobenius.CayleyRows
 public import CatLib.FusionCategory.Frobenius.CenterInputs
+public import CatLib.FusionCategory.Frobenius.CentralLift
+public import CatLib.FusionCategory.Frobenius.CentralPair
 public import CatLib.FusionCategory.Frobenius.CentralPoint
 public import CatLib.FusionCategory.Frobenius.ChangeEntries
 public import CatLib.FusionCategory.Frobenius.CharacterPlace
@@ -98,12 +100,15 @@ public import CatLib.FusionCategory.Frobenius.DiagonalWords
 public import CatLib.FusionCategory.Frobenius.DiagramCriterion
 public import CatLib.FusionCategory.Frobenius.DiagramPlace
 public import CatLib.FusionCategory.Frobenius.DualCoordinate
+public import CatLib.FusionCategory.Frobenius.DualFrames
 public import CatLib.FusionCategory.Frobenius.EdgeResolution
 public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
 public import CatLib.FusionCategory.Frobenius.ExtendedBalance
 public import CatLib.FusionCategory.Frobenius.ExtendedPair
 public import CatLib.FusionCategory.Frobenius.ExteriorBounds
+public import CatLib.FusionCategory.Frobenius.ExteriorFunctor
 public import CatLib.FusionCategory.Frobenius.ExteriorLattice
+public import CatLib.FusionCategory.Frobenius.ExteriorLift
 public import CatLib.FusionCategory.Frobenius.ExteriorSource
 public import CatLib.FusionCategory.Frobenius.ExteriorSums
 public import CatLib.FusionCategory.Frobenius.ExteriorTest
@@ -134,6 +139,7 @@ public import CatLib.FusionCategory.Frobenius.GaugeSpecialization
 public import CatLib.FusionCategory.Frobenius.GeneratorAction
 public import CatLib.FusionCategory.Frobenius.GeneratorTest
 public import CatLib.FusionCategory.Frobenius.GradedHomology
+public import CatLib.FusionCategory.Frobenius.GradedSource
 public import CatLib.FusionCategory.Frobenius.HighComparison
 public import CatLib.FusionCategory.Frobenius.HighInterval
 public import CatLib.FusionCategory.Frobenius.HochschildPeriod
@@ -160,6 +166,7 @@ public import CatLib.FusionCategory.Frobenius.InverseCoordinates
 public import CatLib.FusionCategory.Frobenius.LatticeTransfer
 public import CatLib.FusionCategory.Frobenius.LeftColumns
 public import CatLib.FusionCategory.Frobenius.LeftProjection
+public import CatLib.FusionCategory.Frobenius.LiftedRows
 public import CatLib.FusionCategory.Frobenius.LimitAbsolute
 public import CatLib.FusionCategory.Frobenius.LimitBalls
 public import CatLib.FusionCategory.Frobenius.LimitBraid
@@ -186,6 +193,7 @@ public import CatLib.FusionCategory.Frobenius.MarkedHom
 public import CatLib.FusionCategory.Frobenius.MarkedMoves
 public import CatLib.FusionCategory.Frobenius.MarkedTests
 public import CatLib.FusionCategory.Frobenius.MatrixAverage
+public import CatLib.FusionCategory.Frobenius.MatrixSource
 public import CatLib.FusionCategory.Frobenius.Meridian
 public import CatLib.FusionCategory.Frobenius.MeridianContraction
 public import CatLib.FusionCategory.Frobenius.MiddleBar
@@ -213,7 +221,9 @@ public import CatLib.FusionCategory.Frobenius.OuterEndpoints
 public import CatLib.FusionCategory.Frobenius.PackedBlock
 public import CatLib.FusionCategory.Frobenius.PadTensors
 public import CatLib.FusionCategory.Frobenius.PadWords
+public import CatLib.FusionCategory.Frobenius.PairSource
 public import CatLib.FusionCategory.Frobenius.PairWidth
+public import CatLib.FusionCategory.Frobenius.PairedMates
 public import CatLib.FusionCategory.Frobenius.PartialComparison
 public import CatLib.FusionCategory.Frobenius.PathBound
 public import CatLib.FusionCategory.Frobenius.PathCoefficients
@@ -282,6 +292,7 @@ public import CatLib.FusionCategory.Frobenius.TensorBalance
 public import CatLib.FusionCategory.Frobenius.TensorCommutant
 public import CatLib.FusionCategory.Frobenius.TensorCut
 public import CatLib.FusionCategory.Frobenius.TensorPacking
+public import CatLib.FusionCategory.Frobenius.TensorPartner
 public import CatLib.FusionCategory.Frobenius.TensorPorts
 public import CatLib.FusionCategory.Frobenius.TensorStages
 public import CatLib.FusionCategory.Frobenius.TraceInsertion
@@ -301,8 +312,10 @@ public import CatLib.FusionCategory.Frobenius.TwistSlide
 public import CatLib.FusionCategory.Frobenius.UnitExpressions
 public import CatLib.FusionCategory.Frobenius.VacuumArrows
 public import CatLib.FusionCategory.Frobenius.VacuumCharacter
+public import CatLib.FusionCategory.Frobenius.VacuumCoordinates
 public import CatLib.FusionCategory.Frobenius.VacuumCorrection
 public import CatLib.FusionCategory.Frobenius.VacuumExpressions
+public import CatLib.FusionCategory.Frobenius.VacuumPairings
 public import CatLib.FusionCategory.Frobenius.ValuationSeparation
 public import CatLib.FusionCategory.Frobenius.ValueCuts
 public import CatLib.FusionCategory.Frobenius.ValuedChains
@@ -312,6 +325,7 @@ public import CatLib.FusionCategory.Frobenius.ValuedOrbit
 public import CatLib.FusionCategory.Frobenius.ValuedRational
 public import CatLib.FusionCategory.Frobenius.ValuedSpecialization
 public import CatLib.FusionCategory.Frobenius.ValuedUltrapower
+public import CatLib.FusionCategory.Frobenius.WordBall
 public import CatLib.FusionCategory.Frobenius.WordContext
 public import CatLib.FusionCategory.Frobenius.WordCovers
 public import CatLib.FusionCategory.Frobenius.WordDiagrams
@@ -319,6 +333,7 @@ public import CatLib.FusionCategory.Frobenius.WordExpression
 public import CatLib.FusionCategory.Frobenius.WordLattice
 public import CatLib.FusionCategory.Frobenius.WordOperations
 public import CatLib.FusionCategory.Frobenius.WordOrbits
+public import CatLib.FusionCategory.Frobenius.WordPartner
 public import CatLib.FusionCategory.Frobenius.WordPlace
 public import CatLib.FusionCategory.Frobenius.WordSlots
 public import CatLib.NumberTheory.UltrametricDeterminant
