@@ -172,6 +172,12 @@ The homological localization and the four-point period argument are open.
 #check Hochschild.coinvariant_resolutions
 #check Hochschild.Rotation.trace_balance
 #check Hochschild.Rotation.traceFreeIso
+#check Hochschild.Invariant.trace_eq
+#check BraidCoinvariants.IndAlgebra.outer_tmul
+#check BraidCoinvariants.IndAlgebra.noetherian_enveloping
+#check BraidCoinvariants.IndAlgebra.regular_finiteBimod
+#check BraidCoinvariants.IndAlgebra.finite_kernel
+#check BraidCoinvariants.IndAlgebra.finite_presentation
 #check Hochschild.indTrace_rightExact
 #check Hochschild.coinvariant_trace_free
 #check Hochschild.derivedTraceIso

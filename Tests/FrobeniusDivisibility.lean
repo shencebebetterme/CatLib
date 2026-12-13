@@ -122,6 +122,10 @@ end
 #print axioms Hochschild.traceFunctor_free
 #print axioms Hochschild.coinvariant_trace_free
 #print axioms Hochschild.indTrace_rightExact
+#print axioms Hochschild.Invariant.trace_eq
+#print axioms BraidCoinvariants.IndAlgebra.regular_finiteBimod
+#print axioms BraidCoinvariants.IndAlgebra.finite_kernel
+#print axioms BraidCoinvariants.IndAlgebra.finite_presentation
 #print axioms Hochschild.derivedTraceZero
 #print axioms Hochschild.Bar.resolution
 #print axioms Hochschild.Bar.comparison

@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Frobenius.DeterminantComparison
 public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
 public import CatLib.FusionCategory.Frobenius.FiltrationLift
 public import CatLib.FusionCategory.Frobenius.FiniteAlgebraCrossing
+public import CatLib.FusionCategory.Frobenius.FiniteBimodule
 public import CatLib.FusionCategory.Frobenius.HochschildPeriod
 public import CatLib.FusionCategory.Frobenius.IndBar
 public import CatLib.FusionCategory.Frobenius.IndBimodule
