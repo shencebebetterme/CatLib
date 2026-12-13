@@ -1,0 +1,160 @@
+module
+
+public import CatLib.FusionCategory.Frobenius.OddProduct
+public import CatLib.FusionCategory.Frobenius.FPGrading
+public import CatLib.TensorCategory.Module.DualExactAction
+
+/-! # The strong Frobenius property and ordinary FP divisibility
+
+The FP conclusion of Theorem 1.2 only needs the structural part of the odd
+product construction. No formula for the traces of the odd objects occurs.
+In Corollary 9.2 the same construction gives the forward implication from
+ordinary FP divisibility, with no pseudo-unitarity hypothesis. The regular
+left action gives the converse unconditionally.
+-/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.Frobenius
+open CategoryTheory MonoidalCategory MonoidalLeftAction FusionCenter DeligneTensorProduct Limits
+open scoped MonoidalLeftAction Classical
+attribute [local instance] Abelian.hasFiniteBiproducts fusionProductCategory
+  ClosedSimpleClasses.fusionCategory FusionGrading.neutralFusionCategory
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 800000
+
+namespace OddProduct
+
+universe w
+variable {C D B : Type 1} [Category.{0} C] [Category.{0} D] [Category.{0} B]
+  [FusionCategory ℂ C] [FusionCategory ℂ D] [FusionCategory ℂ B] [Fintype (SimpleClass B)]
+  {M : Type*} [Category* M] [Abelian M] [MonoidalLeftAction C M]
+  [Fintype (SimpleClass M)] [Nonempty (SimpleClass M)]
+  {γ : FusionGrading ℂ B ℤˣ} (P : OddProduct C M γ)
+  (morita : AreCategoricallyMoritaEquivalent.{w,0} ℂ C D)
+  (e : γ.Component 1 ≌ FusionProduct ℂ C D) [e.functor.Monoidal] [e.functor.Linear ℂ]
+  (irr : IsIndecomposableSemisimpleAction (C := C) (M := M))
+  (ss : ∀ Y : M, IsFiniteSemisimple Y)
+  {d : M → ℝ} (hd : IsModuleFPDimension (C := C) ℂ d)
+  (hN : (∑ i : SimpleClass M, d i.rep ^ 2) = fusionGlobalFPDim (C := C) ℂ)
+
+include morita e
+
+private theorem neutral :
+    γ.neutralClasses.fpDim = fusionGlobalFPDim (C := C) ℂ ^ 2 := by
+  let : e.functor.Additive := Functor.additive_of_preserves_binary_products _
+  rw [← γ.globalFPDim_neutral_eq, fusionGlobalFPDim_equivalence ℂ e,
+    fusionProduct_globalFPDim, ← morita.globalFPDim, pow_two]
+
+include P
+
+omit [Fintype (SimpleClass M)] in
+/-- Pseudo-unitarity of the base passes to its parity-graded extension. -/
+theorem pseudoUnitary (pu : IsPseudoUnitary C) : IsPseudoUnitary B := by
+  let := SimpleClass.fintype ℂ C
+  let := SimpleClass.fintype ℂ D
+  let := SimpleClass.fintype ℂ (FusionProduct ℂ C D)
+  let := SimpleClass.fintype ℂ (γ.Component 1)
+  let s := simpleDoubleDualIso (C := C) ℂ
+  let r := simpleDoubleDualIso (C := D) ℂ
+  let t := simpleDoubleDualIso (C := γ.Component 1) ℂ
+  let z := simpleDoubleDualIso (C := FusionProduct ℂ C D) ℂ
+  apply pseudoUnitary_of_corner γ P.faithful pu s t
+  · rw [categoricalDimOfIso_equivalence ℂ t z e, categoricalDim_deligne ℂ s r z,
+      ← morita.categoricalDim s r, pow_two]
+  · rw [γ.globalFPDim_neutral_eq, neutral morita e]
+
+include irr ss hd hN
+
+/-- Under the structural odd-product hypotheses, strong FP divisibility follows
+from graded FP divisibility for the ambient category. -/
+theorem strong_of_graded
+    (graded : ∀ Y : B, [Simple Y] → IsIntegral ℤ (γ.neutralClasses.fpDim / fusionFPDim ℂ Y))
+    (J : M) [Simple J] : IsIntegral ℤ (fusionGlobalFPDim (C := C) ℂ / d J) := by
+  have h₀ := neutral morita e
+  obtain ⟨s, _, fp⟩ := P.diagonal hd irr ss hN h₀ J
+  have hi := graded ((P.row (SimpleClass.of J)).obj J)
+  rw [h₀, fp, ← div_pow] at hi
+  exact IsIntegral.of_pow (by decide : 0 < 2) hi
+
+/-- The FP part of Theorem 1.2 for pseudo-unitary categories from
+Theorem 1.1 and the odd product, without any assumptions about odd traces. -/
+theorem strong_of_pseudoUnitary
+    (h : ∀ (E : Type 1) [Category.{0} E] [FusionCategory ℂ E], Divisibility E)
+    (pu : IsPseudoUnitary C) (J : M) [Simple J] :
+    IsIntegral ℤ (fusionGlobalFPDim (C := C) ℂ / d J) := by
+  apply P.strong_of_graded morita e irr ss hd hN _ J
+  intro Y _
+  rw [← γ.globalFPDim_neutral_eq]
+  exact graded_divisibility_fpDim h γ P.faithful Y (P.pseudoUnitary morita e pu)
+
+end OddProduct
+
+/-- The strong Frobenius property on finite semisimple complex module
+categories, in the standard object and morphism universes. -/
+def StrongFrobenius (C : Type 1) [Category.{0} C] [FusionCategory ℂ C] : Prop :=
+  ∀ (M : Type 1) [Category.{0} M] [Abelian M] [Linear ℂ M] [MonoidalLeftAction C M]
+    [FiniteAbelianCategory ℂ M] [LinearModuleCategory C M ℂ]
+    [Fintype (SimpleClass M)] [Nonempty (SimpleClass M)],
+    IsIndecomposableSemisimpleAction (C := C) (M := M) →
+    (∀ J : M, IsFiniteSemisimple J) →
+    ∀ d : M → ℝ, IsModuleFPDimension (C := C) ℂ d →
+      (∑ i : SimpleClass M, d i.rep ^ 2) = fusionGlobalFPDim (C := C) ℂ →
+      ∀ (J : M) [Simple J], IsIntegral ℤ (fusionGlobalFPDim (C := C) ℂ / d J)
+
+/-- The reverse direction of Corollary 9.2 holds for each category separately.
+Use its regular left action, generated by the tensor unit. -/
+theorem StrongFrobenius.ordinary {C : Type 1} [Category.{0} C] [FusionCategory ℂ C]
+    (h : StrongFrobenius C) : FPDivisibility C := by
+  let := SimpleClass.fintype ℂ C
+  let := regularLinearModuleCategory (C := C) ℂ
+  let : Nonempty (SimpleClass C) := ⟨fusionUnitClass ℂ⟩
+  let : Simple (𝟙_ C) := Simple.of_iso (fusionUnitClassRepIso ℂ).symm
+  have ss : ∀ J : C, IsFiniteSemisimple J := IsMultifusionCategory.semisimple (k := ℂ)
+  have irr : IsIndecomposableSemisimpleAction (C := C) (M := C) := by
+    refine IsIndecomposableSemisimpleAction.of_simple_generator ss (𝟙_ C) fun j => ?_
+    exact ⟨j.rep, (ρ_ j.rep).hom, inferInstance⟩
+  have hd : IsModuleFPDimension (C := C) ℂ (fusionFPDim (C := C) ℂ) :=
+    { simple_pos := fusionFPDim_rep_pos ℂ
+      sum := fusionFPDim_of_decomposition ℂ
+      action := fusionFPDim_tensor ℂ }
+  exact h C irr ss _ hd (fusionGlobalFPDim_numbering ℂ (Equiv.refl (SimpleClass C))).symm
+
+universe w
+/-- The outstanding categorical construction in §9.2, restricted to the
+structural data needed for the FP statements. -/
+def HasOddProducts (C : Type 1) [Category.{0} C] [FusionCategory ℂ C] : Prop :=
+  ∀ (M : Type 1) [Category.{0} M] [Abelian M] [Linear ℂ M] [MonoidalLeftAction C M]
+    [FiniteAbelianCategory ℂ M] [LinearModuleCategory C M ℂ]
+    [Fintype (SimpleClass M)] [Nonempty (SimpleClass M)],
+    IsIndecomposableSemisimpleAction (C := C) (M := M) →
+    (∀ J : M, IsFiniteSemisimple J) →
+    ∃ (D B : Type 1) (_ : Category.{0} D) (_ : Category.{0} B)
+      (_ : FusionCategory ℂ D) (_ : FusionCategory ℂ B) (_ : Fintype (SimpleClass B))
+      (γ : FusionGrading ℂ B ℤˣ) (e : γ.Component 1 ≌ FusionProduct ℂ C D),
+      Nonempty (OddProduct C M γ) ∧ AreCategoricallyMoritaEquivalent.{w,0} ℂ C D ∧
+      Nonempty e.functor.Monoidal ∧ e.functor.Linear ℂ
+
+/-- Conditional strong Frobenius property for a pseudo-unitary category.
+This implication uses Theorem 1.1, with no conditions on odd traces. -/
+theorem HasOddProducts.strong_of_pseudoUnitary
+    {C : Type 1} [Category.{0} C] [FusionCategory ℂ C]
+    (hp : HasOddProducts C)
+    (h : ∀ (E : Type 1) [Category.{0} E] [FusionCategory ℂ E], Divisibility E)
+    (pu : IsPseudoUnitary C) : StrongFrobenius C := by
+  intro M _ _ _ _ _ _ _ _ irr ss d hd hN J _
+  obtain ⟨D, B, _, _, _, _, _, γ, e, ⟨P⟩, morita, ⟨mon⟩, lin⟩ := hp M irr ss
+  exact P.strong_of_pseudoUnitary morita e irr ss hd hN h pu J
+
+/-- Conditional Corollary 9.2. The implication to all module categories
+needs the odd product construction. The converse is unconditional. -/
+theorem ordinary_iff_strong
+    (hp : ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], HasOddProducts C) :
+    (∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], FPDivisibility C) ↔
+    (∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], StrongFrobenius C) := by
+  refine ⟨?_, fun h C _ _ => (h C).ordinary⟩
+  intro h C _ _ M _ _ _ _ _ _ _ _ irr ss d hd hN J _
+  obtain ⟨D, B, _, _, _, _, _, γ, e, ⟨P⟩, morita, ⟨mon⟩, lin⟩ := hp C M irr ss
+  exact P.strong_of_graded morita e irr ss hd hN (graded_fpDivisibility h γ P.faithful) J
+
+end CatLib.Frobenius
