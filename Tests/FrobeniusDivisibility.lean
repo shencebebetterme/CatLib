@@ -491,6 +491,14 @@ end
 #print axioms Contraction.braidValues_integral
 #print axioms Contraction.integral_links_of_characters
 #print axioms BraidCoordinates.word_lattice_of_characters
+#print axioms FusionTree.SumFrame.entry_assemble
+#print axioms FusionTree.SumFrame.norm_le_iff
+#print axioms FusionTree.SumFrame.comp
+#print axioms FusionTree.SumFrame.trace
+#print axioms FusionTree.SumFrame.tensor_le
+#print axioms FusionTree.SumFrame.single
+#print axioms FusionTree.SumFrame.test
+#print axioms FusionTree.SumFrame.orth
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

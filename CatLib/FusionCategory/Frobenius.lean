@@ -251,6 +251,10 @@ public import CatLib.FusionCategory.Frobenius.StructuralEntry
 public import CatLib.FusionCategory.Frobenius.StructuralVector
 public import CatLib.FusionCategory.Frobenius.StructuralWords
 public import CatLib.FusionCategory.Frobenius.SubmoduleDefect
+public import CatLib.FusionCategory.Frobenius.SumBasis
+public import CatLib.FusionCategory.Frobenius.SumNorm
+public import CatLib.FusionCategory.Frobenius.SumTensor
+public import CatLib.FusionCategory.Frobenius.SumTest
 public import CatLib.FusionCategory.Frobenius.Tangle
 public import CatLib.FusionCategory.Frobenius.TensorAxes
 public import CatLib.FusionCategory.Frobenius.TensorBalance

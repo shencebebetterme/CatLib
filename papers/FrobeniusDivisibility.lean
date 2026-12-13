@@ -540,6 +540,14 @@ representing object and central action. The scalar lifts follow from
 #check Contraction.braidValues_integral
 #check Contraction.integral_links_of_characters
 #check BraidCoordinates.word_lattice_of_characters
+#check FusionTree.SumFrame.entry_assemble
+#check FusionTree.SumFrame.norm_le_iff
+#check FusionTree.SumFrame.comp
+#check FusionTree.SumFrame.trace
+#check FusionTree.SumFrame.tensor_le
+#check FusionTree.SumFrame.single
+#check FusionTree.SumFrame.test
+#check FusionTree.SumFrame.orth
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace
