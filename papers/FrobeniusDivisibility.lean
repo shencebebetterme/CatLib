@@ -315,6 +315,11 @@ the filtrations and the source presentations remain open.
 #check Polarization.polar_diagonal
 #check Polarization.invariant
 #check Polarization.integral_invariant
+#check PlacePermutation.pivot
+#check PlacePermutation.alternating_zero
+#check PlacePermutation.span_good
+#check PlacePermutation.integral_span
+#check PlacePermutation.integral_evaluation
 #check CyclicContraction.product_le_one_of_finitePlace
 #check basisSize.row
 #check test_of_inversePairing

@@ -212,6 +212,11 @@ end
 #print axioms Polarization.polar_diagonal
 #print axioms Polarization.invariant
 #print axioms Polarization.integral_invariant
+#print axioms PlacePermutation.pivot
+#print axioms PlacePermutation.alternating_zero
+#print axioms PlacePermutation.span_good
+#print axioms PlacePermutation.integral_span
+#print axioms PlacePermutation.integral_evaluation
 #print axioms MeridianExpansion.resolved
 #print axioms IntegralTensors.sourceNorm
 #print axioms WordCoordinates.endpointsOfOuter
