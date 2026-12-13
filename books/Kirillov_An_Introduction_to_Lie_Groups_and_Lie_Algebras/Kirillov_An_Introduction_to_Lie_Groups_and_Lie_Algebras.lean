@@ -30,11 +30,14 @@ Examples with a narrower calculation say which part they verify.
   The spherical Laplacian and its rotation symmetry are in
   `CatLib.Analysis.SphericalLaplacian`. The general Lie subgroup and integration
   theorems still require geometric arguments.
+* Chapter 5 uses `CatLib.LieTheory.EnvelopingAlgebra.FilteredPBW` to prove
+  the ordered monomial basis theorem in any characteristic. The basis
+  gives the multiplication isomorphism for complementary subalgebras.
 * Chapters 5–6 use the radical quotient in `CatLib.LieTheory.SolvableSeries`
   and the scalar action of solvable ideals in `CatLib.RepresentationTheory.Chevalley`.
   `CatLib.LieTheory.CompleteReducibility` proves Weyl's theorem and the first
-  Whitehead lemma. The invariant form and opposite weight space arguments are
-  in `CatLib.LieTheory.Semisimple`.
+  Whitehead lemma. Applying complete reducibility to the adjoint image in
+  `CatLib.LieTheory.Reductive` splits off the center of a reductive algebra.
 * Chapters 7–8 and Appendix A use `CatLib.LieTheory.RootSystem` and
   `CatLib.LieTheory.HighestWeight`. The Casimir calculation is explicit for
   sl₂ and for a supplied normalized root basis. The general normalization,

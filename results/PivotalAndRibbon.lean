@@ -2,11 +2,13 @@ module
 
 public import CatLib.TensorCategory.Pivotal.TraceIdentities
 public import CatLib.TensorCategory.Pivotal.PivotalDimension
+public import CatLib.TensorCategory.Ribbon.DrinfeldComparison
 public import CatLib.TensorCategory.Ribbon.Hierarchy
 public import CatLib.TensorCategory.Ribbon.RibbonPivotal
 public import CatLib.TensorCategory.Ribbon.Spherical
 public import CatLib.TensorCategory.Ribbon.RibbonStructures
 public import CatLib.TensorCategory.Ribbon.NegligibleMorphisms
+public import CatLib.TensorCategory.Ribbon.NegligibleIdeal
 
 /-! # Pivotal, spherical and ribbon structures
 
@@ -73,6 +75,10 @@ braiding. Their compatibility controls the trace and duality of a ribbon categor
 #check CatLib.ModularFusionCategory
 #check CatLib.ModularTensorCategory
 
+-- The ribbon structure relates the Drinfeld comparison on a dual
+-- to the dual of the comparison on the original object.
+#check CatLib.RibbonStructure.drinfeldIso_inv_dual
+
 /-! ## The trace quotient -/
 
 -- A morphism `f : X ⟶ Y` is negligible if every closure `trace (f ≫ g)`
@@ -81,3 +87,11 @@ braiding. Their compatibility controls the trace and duality of a ribbon categor
 #check CatLib.NegligibleMorphism
 #check CatLib.NegligibleObject
 #check CatLib.quotient_eq_iff_negligible
+
+-- Negligible maps are closed under tensor product and duality. A finite
+-- biproduct is negligible exactly when every summand is, and the quotient
+-- sends precisely the negligible objects to zero.
+#check CatLib.NegligibleMorphism.tensorLeft
+#check CatLib.NegligibleMorphism.rightMate
+#check CatLib.negligibleObject_biproduct_iff
+#check CatLib.isZero_project_iff_negligible

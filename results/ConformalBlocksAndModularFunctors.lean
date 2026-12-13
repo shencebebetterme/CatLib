@@ -28,6 +28,9 @@ or lift data as explicit inputs.
 #check CatLib.ConformalBlocks.currentAction_class_zero
 #check CatLib.ConformalBlocks.conformalBlockEquivAnnihilator
 
+-- Forming coinvariants commutes with reduction modulo a coefficient ideal.
+#check CatLib.ConformalBlocks.coinvariants_modIdeal
+
 /-! ## Affine currents and conformal weights -/
 
 -- A symmetric invariant form B on a complex Lie algebra defines a central extension
@@ -60,6 +63,9 @@ or lift data as explicit inputs.
 #check CatLib.ConformalBlocks.chargeMultiplier_eq_iff
 
 /-! ## Surface blocks and sewing -/
+
+-- A dual label at infinity identifies the genus-zero block with Hom(W,Y).
+#check CatLib.ModularFunctor.blockWithDualAtInfinity
 
 -- In any monoidal category, g copies of a chosen handle H precede the ordered labels
 -- in `Hom(𝟙, H ⊗ ⋯ ⊗ H ⊗ X₁ ⊗ ⋯ ⊗ Xₙ ⊗ 𝟙)`.

@@ -137,7 +137,7 @@ noncomputable def envelopingMonomial {n : ℕ} (b : Module.Basis (Fin n) K L) (a
     UniversalEnvelopingAlgebra K L :=
   (List.ofFn fun i => UniversalEnvelopingAlgebra.ι K (b i) ^ a i).prod
 
-/-- Statement only (PBW, Theorem 5.11). For every finite ordered basis `b`
+/-- Filtered PBW (Kirillov 5.11). For every finite ordered basis `b`
 of `L` over `K`, ordered monomials of degree at most `p` are linearly
 independent, and their span in the enveloping algebra is the `p`th filtered piece. -/
 def FilteredPBW {n : ℕ} (b : Module.Basis (Fin n) K L) (p : ℕ) : Prop :=

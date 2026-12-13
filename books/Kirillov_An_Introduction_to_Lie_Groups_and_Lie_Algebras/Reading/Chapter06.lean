@@ -2,6 +2,8 @@ module
 
 public import CatLib.LieTheory.Semisimple
 public import CatLib.LieTheory.CompleteReducibility
+public import CatLib.LieTheory.KillingSign
+public import CatLib.LieTheory.Reductive
 public import CatLib.LieTheory.EnvelopingAlgebra.Casimir
 public import Mathlib.Algebra.Lie.CartanExists
 public import Mathlib.Algebra.Lie.Classical
@@ -75,7 +77,10 @@ end
 -- on g/z(g). Conversely, negative definite κ realizes a real semisimple g as Lie(K) for compact K.
 -- Remark 6.11 (p. 91). Statement only. Every connected integration of such a g is compact,
 -- including the simply connected integration.
--- Lemma 6.12 (p. 91). Statement only. Positive definiteness of κ on a real g forces g = 0.
+-- Lemma 6.12 (p. 91). Any invariant positive definite form makes κ negative
+-- semidefinite. Applying this to κ itself shows that positive definiteness forces g = 0.
+#check killingForm_nonpos_of_invariant_posDef
+#check subsingleton_of_posDef_killingForm
 -- Theorem 6.13 (p. 91). Statement only. A complex semisimple g is the complexification
 -- of a compact real form, unique up to conjugacy. For any connected complex integration G,
 -- the corresponding compact real group can be chosen inside G.
@@ -121,8 +126,11 @@ end
 -- Remark 6.23 (p. 94). Splitting extensions of the trivial module gives the same proof as
 -- Ext¹(ℂ,V) = 0. Statement only for the further results on this page. Hⁱ(g,V) = 0 for i > 0
 -- and nontrivial irreducible V. For compact simply connected G, Hⁱ(Lie(G),ℝ) ≅ Hⁱ(G,ℝ).
--- Theorem 6.24 (p. 94). Statement only. A reductive algebra is the internal direct sum
--- of its center and a semisimple ideal.
+-- Theorem 6.24 (p. 94). A reductive algebra is the internal direct sum of its
+-- center and a semisimple ideal. The adjoint image is semisimple by 5.40.
+-- Apply 6.20 to its action on the original Lie algebra.
+#check semisimple_ad_range
+#check exists_semisimple_complement_center
 
 /-! ## 6.4. Semisimple elements and toral subalgebras -/
 

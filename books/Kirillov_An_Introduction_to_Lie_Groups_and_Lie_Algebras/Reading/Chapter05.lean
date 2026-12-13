@@ -1,6 +1,7 @@
 module
 
-public import CatLib.LieTheory.EnvelopingAlgebra.Filtration
+public import CatLib.LieTheory.EnvelopingAlgebra.Commutator
+public import CatLib.LieTheory.EnvelopingAlgebra.Factorization
 import CatLib.RepresentationTheory.Chevalley
 import CatLib.LieTheory.SolvableSeries
 import CatLib.LieTheory.SpecialLinear
@@ -69,30 +70,46 @@ The enveloping algebra itself and its modules need not be finite-dimensional. -/
 #check envelopingFiltration
 
 -- Proposition 5.8 (pp. 73–74). Multiplication adds the bounds on word length.
--- Statement only for the sharper bracket bound [Uₚ,U_q] ⊆ U_{p+q−1} (p+q > 0)
--- and for spanning Uₚ by basis monomials in increasing order of degree sum ≤ p.
+-- The Leibniz rule lowers the bracket bound to p+q−1. Swapping adjacent
+-- generators changes a word by a lower-degree term, so ordered words span.
 #check mul_mem_envelopingFiltration
+#check lie_mem_envelopingFiltration
+#check envelopingWord_sub_mem_of_perm
+#check orderedWords_span
 
 -- Corollary 5.9 (p. 74). Each filtered piece of a finite-dimensional Lie algebra
 -- is finite-dimensional even though the enveloping algebra can be infinite-dimensional.
 #check finite_envelopingFiltration
 
--- Corollary 5.10 (p. 74). Statement only. The associated graded algebra
--- ⊕ Uₚ/Uₚ₋₁ (with U₋₁=0) is commutative.
+-- Corollary 5.10 (p. 74). Homogeneous products in gr U(L) commute.
+-- In total degree zero the two products are already equal in U(L).
+-- In positive degree they agree modulo U_{p+q−1}.
+#check enveloping_degree_zero_commute
+#check enveloping_product_classes_commute
 
--- Theorem 5.11 (p. 74). Statement only. The nondecreasing basis words of total
--- degree at most p form a basis for Uₚ. The predicate records independence and span.
-#check FilteredPBW
+-- Theorem 5.11 (p. 74). Acting on the empty word recovers the ordered
+-- word itself, proving linear independence. Reindexing by exponent vectors
+-- gives the filtered basis and, without the degree bound, a basis of U(L).
+#check orderedWords_linearIndependent
+#check PBW.indexEquiv
+#check filteredPBW
+#check envelopingBasis
 
 -- Theorem 5.12 (pp. 74–75). Statement only. The symbol map
 -- Sym(L) → gr U(L) is a graded-algebra isomorphism, sending each product of p
 -- vectors to its class modulo Uₚ₋₁.
 
--- Corollary 5.13 (p. 75). Statement only. The canonical Lie homomorphism L → U(L)
--- is injective, so L embeds as the degree-one generators.
+-- Corollary 5.13 (p. 75). The canonical Lie homomorphism L → U(L) is injective.
+-- The degree-one proof works whenever the underlying module over the base
+-- ring is free, with no bound on the rank or on the characteristic.
+#check UniversalEnvelopingAlgebra.ι_injective
 
--- Corollary 5.14 (p. 75). Statement only. For subalgebras L₁,L₂ complementary
--- as vector spaces, multiplication gives a linear isomorphism U(L₁)⊗U(L₂) ≃ U(L).
+-- Corollary 5.14 (p. 75). For two subalgebras complementary as vector
+-- spaces, multiplication gives a linear isomorphism U(L₁)⊗U(L₂) ≃ U(L).
+-- Order the first basis before the second. This works in finite dimension
+-- even if the two subalgebras do not commute.
+#check envelopingProductMap_tmul
+#check envelopingFactorization
 
 -- Corollary 5.15 (p. 75). Statement only. U(L) has no zero divisors.
 

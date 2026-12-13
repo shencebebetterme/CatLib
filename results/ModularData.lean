@@ -1,14 +1,18 @@
 module
 
 public import CatLib.FusionCategory.Center.Verlinde
+public import CatLib.Models.GradedVec.Twist.DoubleGauss
 public import CatLib.Modular.Categorification
+public import CatLib.Modular.ComplexHopfLink
+public import CatLib.Modular.EncirclingProjector
+public import CatLib.Modular.OrientedVerlinde
 public import CatLib.Modular.RibbonTwistLevel
 public import CatLib.Modular.Verlinde
 public import CatLib.Modular.SlTwo.EvenFusion
 
 /-! # Ribbon matrices, modular data and Verlinde formulas
 
-The categorical formulas use the positive Hopf link. Write `θᵢ` for the
+The first section uses the positive Hopf link. Write `θᵢ` for the
 twist on a simple object, `dᵢ` for its ribbon dimension and `N(i,j,m)`
 for its tensor product multiplicities. The modular generator `T` acts
 by the inverse twist in this convention.
@@ -39,11 +43,36 @@ by the inverse twist in this convention.
 #check CatLib.FusionCenter.ribbonGaussSum
 #check CatLib.FusionCenter.sMatrix_inverseTwist_sMatrix
 
+/-! ## Bakalov–Kirillov orientation
+
+Dualizing the first label in the Hopf link pairs the resulting matrix
+with the positive twist. The cubic relation over ℂ holds even before
+assuming modularity.
+-/
+
+#check CatLib.FusionCenter.hopfLink_twist_cube_complex
+#check CatLib.FusionCenter.dimension_encircling_pair
+
+-- Under modularity the normalized matrices give an SL₂(ℤ) action.
+-- The anomaly has finite multiplicative order.
+#check CatLib.FusionCenter.normalized_hopfLink_relations
+#check CatLib.FusionCenter.exists_oriented_modular_representation
+#check CatLib.FusionCenter.anomaly_isOfFinOrder
+
+-- The normalized columns give characters identifying the scalar extension
+-- of the fusion ring with the algebra of functions on the simple labels.
+#check CatLib.FusionCenter.hopfLinkEquiv
+#check CatLib.FusionCenter.hopfLink_verlinde
+
 /-! ## The Drinfeld center of a spherical fusion category -/
 
 -- For the induced ribbon structure on `Z(C)`, the Gauss sum is
 -- `D = dim(C)`. The matrix `s = S / D` is unitary and `(s T)³ = s²`.
 #check CatLib.FusionCenter.centerGaussSum_eq_dimension
+
+-- For twisted finite-group graded vector spaces both center Gauss sums
+-- equal the order of the group.
+#check CatLib.TwistedGradedVec.centerGaussSums
 #check CatLib.FusionCenter.centerNormalizedS
 #check CatLib.FusionCenter.centerNormalizedS_unitary
 #check CatLib.FusionCenter.centerNormalizedS_mul_inverseTwist_cube

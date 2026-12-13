@@ -1,10 +1,15 @@
 module
 
 public import CatLib.LieTheory.EnvelopingAlgebra.Casimir
+public import CatLib.LieTheory.EnvelopingAlgebra.Commutator
+public import CatLib.LieTheory.EnvelopingAlgebra.Factorization
+public import CatLib.LieTheory.EnvelopingAlgebra.SplitCasimir
 public import CatLib.LieTheory.HighestWeight.BGG
 public import CatLib.LieTheory.HighestWeight.CharacterOperations
 public import CatLib.LieTheory.HighestWeight.WeylCharacter
+public import CatLib.LieTheory.KillingSign
 public import CatLib.LieTheory.LieGroups
+public import CatLib.LieTheory.Reductive
 public import CatLib.LieTheory.RootSystem.Chambers
 public import CatLib.LieTheory.RootSystem.Classical
 public import CatLib.LieTheory.Semisimple
@@ -35,10 +40,33 @@ public import CatLib.RepresentationTheory.Unitary
 -- each regular `x : L` lies in a unique Cartan subalgebra.
 #check CatLib.LieTheory.regular_existsUnique_cartan
 
+-- The radical quotient has trivial radical. In characteristic zero, Weyl's
+-- theorem and the first Whitehead lemma apply to finite-dimensional modules
+-- over a finite-dimensional semisimple Lie algebra.
+#check CatLib.LieTheory.quotient_radical_hasTrivialRadical
+#check CatLib.LieTheory.weyl_complete_reducibility
+#check CatLib.LieTheory.firstWhiteheadLemma
+
+-- A reductive Lie algebra splits as the center plus a semisimple ideal.
+-- A real Lie algebra with positive definite Killing form is zero.
+#check CatLib.LieTheory.exists_semisimple_complement_center
+#check CatLib.LieTheory.subsingleton_of_posDef_killingForm
+
+-- In any characteristic, ordered monomials of degree at most p give a
+-- basis of the pth filtered piece for a finite basis of L. For complementary
+-- subalgebras A and B, multiplication identifies U(A) ⊗ U(B) with U(L).
+#check CatLib.LieTheory.lie_mem_envelopingFiltration
+#check CatLib.LieTheory.enveloping_product_classes_commute
+#check CatLib.LieTheory.filteredPBW
+#check CatLib.LieTheory.envelopingFactorization
+
 -- For a finite basis and a nondegenerate form B, the Casimir `∑ i, eᵢ * eⁱ`
 -- is basis independent. Invariance of B makes it central in `U(L)`.
 #check CatLib.LieTheory.casimirOfBasis_eq
 #check CatLib.LieTheory.casimirOfBasis_mem_center
+
+-- The split Casimir satisfies the infinitesimal braid relation in U(L)⊗³.
+#check CatLib.LieTheory.splitCasimir_infinitesimal_braid
 
 /-! ## Root systems and Weyl chambers -/
 

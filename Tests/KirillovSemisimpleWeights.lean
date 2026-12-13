@@ -1,9 +1,16 @@
 import CatLib.LieTheory.CompleteReducibility
 import CatLib.LieTheory.HighestWeight.Casimir
+import CatLib.LieTheory.KillingSign
+import CatLib.LieTheory.Reductive
 import CatLib.LieTheory.RootSystem.Classical
 
 open CatLib.LieTheory LieAlgebra Module
 open scoped TensorProduct
+
+example {L : Type*} [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]
+    (hp : ∀ x : L, x ≠ 0 → 0 < killingForm ℝ L x x) (x : L) : x = 0 := by
+  have := subsingleton_of_posDef_killingForm hp
+  exact Subsingleton.elim x 0
 
 section
 variable {K L M : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
@@ -52,3 +59,15 @@ example (σ : Equiv.Perm (Fin 3)) :
       (Pi.single (σ i) (1 : ℤ) - Pi.single (σ j) 1 : Fin 3 → ℤ) =
       -(Pi.single i 1 - Pi.single j 1) :=
   typeA_negation_not_permutation 0 1 2 (by decide) (by decide) (by decide) σ
+
+-- The complementary ideal realizes the adjoint quotient internally.
+example (K L : Type*) [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
+    [FiniteDimensional K L] [LieAlgebra.HasCentralRadical K L] :
+    ∃ J : LieIdeal K L, LieAlgebra.IsSemisimple K J ∧
+      Nonempty (J ≃ₗ⁅K⁆ (L ⧸ LieAlgebra.center K L)) := by
+  obtain ⟨J, h, hs⟩ := CatLib.LieTheory.exists_semisimple_complement_center K L
+  exact ⟨J, hs, ⟨CatLib.LieTheory.complementEquivQuotient _ _ h⟩⟩
+
+#print axioms CatLib.LieTheory.firstWhiteheadLemma
+#print axioms CatLib.LieTheory.subsingleton_of_posDef_killingForm
+#print axioms CatLib.LieTheory.exists_semisimple_complement_center
