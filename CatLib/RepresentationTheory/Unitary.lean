@@ -74,4 +74,20 @@ theorem sumTranslatedInner_invariant {G V : Type*} [Group G] [Fintype G]
   simp only [← Module.End.mul_apply, ← map_mul]
   exact Equiv.sum_comp (Equiv.mulRight h) (fun g => B.inner (ρ g v) (ρ g w))
 
+/-- A real-valued unit character of a compact group has `|χ g| = 1`.
+Translation of a point where the absolute value attains its maximum gives the upper bound.
+Applying that bound to `g⁻¹` gives equality (Kirillov, Lemma 4.35). -/
+theorem abs_character_eq_one_of_compact {G : Type*} [Group G] [TopologicalSpace G]
+    [CompactSpace G] (χ : G →* ℝˣ) (hc : Continuous (fun x ↦ (χ x : ℝ))) (g : G) :
+    |(χ g : ℝ)| = 1 := by
+  obtain ⟨a, _, ha⟩ := isCompact_univ.exists_isMaxOn Set.univ_nonempty hc.abs.continuousOn
+  have hle (x : G) : |(χ x : ℝ)| ≤ 1 := by
+    have h := ha (Set.mem_univ (x * a))
+    change |(χ (x * a) : ℝ)| ≤ |(χ a : ℝ)| at h
+    rw [map_mul, Units.val_mul, abs_mul] at h
+    exact (mul_le_mul_iff_of_pos_right (abs_pos.mpr (χ a).ne_zero)).mp (by simpa using h)
+  apply le_antisymm (hle g)
+  have h := hle g⁻¹
+  simpa [map_inv, abs_inv, inv_le_one₀ (abs_pos.mpr (χ g).ne_zero)] using h
+
 end CatLib.RepresentationTheory

@@ -1,6 +1,7 @@
 module
 
 public import CatLib.LieTheory.LieGroups
+public import CatLib.LieTheory.ScalarExtension
 public import Mathlib.Algebra.Lie.Abelian
 public import Mathlib.Algebra.Lie.AdjointAction.Derivation
 public import Mathlib.Algebra.Lie.BaseChange
@@ -173,10 +174,15 @@ example {L : Type*} [LieRing L] [IsLieAbelian L] (x y : L) : ⁅x, y⁆ = 0 :=
 -- to A is x ↦ Ax. Reversing Mathlib's bracket gives x ↦ A(Bx)−B(Ax).
 #check bracket_linear_fields
 
--- Proposition 3.27 (p. 36). Statement only. For the left action of G on itself,
--- the field of x at g is d(RightMul g)₁ x, right-invariant and equal to x at 1.
--- Corollary 3.28 (p. 36). Statement only. Evaluation at 1 identifies those
--- right-invariant fields, with Kirillov's bracket, with Lie(G) as Lie algebras.
+-- Proposition 3.27 (p. 36). The orbit map for left multiplication at g is
+-- h ↦ hg. Its derivative at 1 gives the right-invariant extension of x.
+#check rightInvariantField
+#check rightInvariantField_mul
+#check rightInvariantField_one
+
+-- Corollary 3.28 (p. 36). Evaluation at 1 determines a right-invariant field.
+-- Statement only for preservation of Kirillov's bracket by this identification.
+#check rightInvariantField_eq_extension
 -- Mathlib uses left-invariant fields and its usual sign for the following identity.
 #check mulInvariantVector_mlieBracket
 
@@ -187,12 +193,16 @@ example {L : Type*} [LieRing L] [IsLieAbelian L] (x y : L) : ⁅x, y⁆ = 0 :=
 -- G/Gₘ → M is an immersion, and Tₘ(Gm) ≃ Lie(G)/Lie(Gₘ) as vector spaces.
 #check isClosed_point_stabilizer
 
--- Corollary 3.30 (p. 37). Statement only. For a Lie homomorphism f, ker f is
--- closed and Lie(ker f)=ker(df₁). The induced G₁/ker f → G₂ is an immersion.
--- If im f is embedded the induced map to it is an isomorphism of Lie groups.
+-- Corollary 3.30 (p. 37). The kernel of a continuous homomorphism to a Hausdorff
+-- group is closed. Statement only for Lie(ker f)=ker(df₁), the induced immersion,
+-- and its smooth inverse onto an embedded image.
+example {G H : Type*} [Group G] [Group H] [TopologicalSpace G] [TopologicalSpace H]
+    [T1Space H] (f : G →* H) (hf : Continuous f) : IsClosed (f.ker : Set G) :=
+  (isClosed_singleton (x := (1 : H))).preimage hf
 
--- Corollary 3.31 (p. 37). Statement only. The stabilizer of v in a group
--- representation is a closed Lie subgroup with tangent algebra {x | x·v=0}.
+-- Corollary 3.31 (p. 37). A vector stabilizer in a continuous representation
+-- is closed. Statement only for the embedded subgroup and its tangent algebra {x | x·v=0}.
+#check isClosed_point_stabilizer
 
 -- Example 3.32 (p. 37). For the stabilizer of a bilinear form B, the
 -- infinitesimal condition is B(Xv,w)+B(v,Xw)=0 for every v,w. Statement only
@@ -209,8 +219,13 @@ example {L : Type*} [LieRing L] [IsLieAbelian L] (x y : L) : ⁅x, y⁆ = 0 :=
 -- Definition 3.34 (p. 38). The center is the Lie ideal of elements commuting with all x.
 #check LieAlgebra.center
 
--- Theorem 3.35 (p. 38). Statement only. For connected G, Z(G) is a closed Lie
--- subgroup with Lie(Z(G))=Z(Lie(G)). At the algebra level the center is ker(ad).
+-- Theorem 3.35 (p. 38). The group center is the closed centralizer of the whole
+-- group. Statement only for the embedded Lie structure and Lie(Z(G))=Z(Lie(G))
+-- when G is connected. At the algebra level the center is ker(ad).
+example (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] :
+    IsClosed (Subgroup.center G : Set G) := by
+  rw [Subgroup.coe_center, ← Set.centralizer_univ]
+  exact Set.isClosed_centralizer _
 #check LieDerivation.ad_ker_eq_center
 
 /-! ### 3.7. Campbell–Hausdorff formula -/
@@ -300,11 +315,13 @@ end Integration
 -- puts the scalar factor first, ℂ ⊗[ℝ] g, and extends brackets by complex bilinearity.
 #check LieAlgebra.ExtendScalars.bracket_tmul
 
--- Example 3.50 (p. 43). Statement only. The complexification of the skew-Hermitian
--- Lie algebra u(n) is gl(n,ℂ): every complex matrix splits uniquely as a skew-Hermitian
--- matrix plus i times a skew-Hermitian matrix. The star-algebra decomposition supplies
--- its underlying real and imaginary parts.
-#check Complex.I_smul_mem_skewAdjoint_iff_isSelfAdjoint
+-- Example 3.50 (p. 43). Every complex matrix splits uniquely as u+i v with
+-- u and v skew-Hermitian. Statement only for bundling this identification into
+-- the complex Lie algebra isomorphism from ℂ ⊗[ℝ] u(n) to gl(n,ℂ).
+example (n : Type*) [Fintype n] [DecidableEq n] :
+    Function.Bijective (fun p : skewAdjoint (Matrix n n ℂ) × skewAdjoint (Matrix n n ℂ) ↦
+      (p.1 : Matrix n n ℂ) + Complex.I • (p.2 : Matrix n n ℂ)) :=
+  bijective_skewAdjoint_decomposition
 
 -- Definition 3.51 (p. 43). A real form of a connected complex Lie group G is a
 -- closed real Lie subgroup K for which Lie(K) is a real form of Lie(G). Statement

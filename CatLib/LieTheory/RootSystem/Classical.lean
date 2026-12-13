@@ -5,12 +5,30 @@ public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Algebra.Notation.Support
 public import Mathlib.Data.Set.Card
+public import Mathlib.LinearAlgebra.Reflection
+import Mathlib.LinearAlgebra.Pi
 
 /-! # Coordinate roots of the classical matrix Lie algebras -/
 
 @[expose] public section
 
 namespace CatLib.LieTheory
+
+/-- On a coordinate root system of type A with three distinct indices `a,b,c`, no
+permutation `σ` acts as negation on every root `eᵢ - eⱼ`. Indeed it would have to
+exchange `a` with both `b` and `c`. -/
+theorem typeA_negation_not_permutation {ι : Type*} [DecidableEq ι]
+    (a b c : ι) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (σ : Equiv.Perm ι) :
+    ¬ ∀ i j : ι, i ≠ j →
+      (Pi.single (σ i) (1 : ℤ) - Pi.single (σ j) 1 : ι → ℤ) =
+        -(Pi.single i 1 - Pi.single j 1) := by
+  intro h
+  have exchange (j : ι) (hj : a ≠ j) : σ a = j := by
+    have he := congrFun (h a j hj) (σ a)
+    by_contra hne
+    simp [Pi.single_apply, σ.injective.ne hj, hne] at he
+    split at he <;> omega
+  exact hbc ((exchange b hab).symm.trans (exchange c hac))
 
 /-- Index a pair of coordinates `i < j < n` by choosing the larger coordinate first. -/
 abbrev IncreasingPair (n : ℕ) := (j : Fin n) × Fin j.val
@@ -134,4 +152,31 @@ theorem ncard_positiveRootsBC (n : ℕ) {a : ℤ} (ha : a ≠ 0) :
   rw [Set.ncard_range_of_injective (positiveRootBC_injective n ha), Nat.card_eq_fintype_card,
     card_positiveRootIndicesBC]
 
+variable {R ι : Type*} [CommRing R] [DecidableEq ι]
+/-- The reflection with root `eᵢ − eⱼ` and coroot `x ↦ xᵢ − xⱼ` swaps coordinates.
+For `i = j` the formula specializes to the identity. -/
+theorem reflection_difference_coordinates (i j : ι) (x : ι → R) :
+    Module.preReflection (Pi.single i 1 - Pi.single j 1)
+      ((LinearMap.proj i : (ι → R) →ₗ[R] R) - LinearMap.proj j) x = x ∘ Equiv.swap i j := by
+  ext k
+  by_cases hi : k = i <;> by_cases hj : k = j <;>
+    simp_all [Module.preReflection_apply, Equiv.swap_apply_def]
+
+/-- The axial root `eᵢ` with coroot `x ↦ 2 * xᵢ` flips coordinate `i` and fixes the rest. -/
+theorem reflection_axial_coordinates (i : ι) (x : ι → R) :
+    Module.preReflection (Pi.single i 1) (2 • (LinearMap.proj i : (ι → R) →ₗ[R] R)) x =
+      Function.update x i (-x i) := by
+  ext k
+  by_cases hi : k = i <;> simp_all [Module.preReflection_apply, Function.update]
+  ring
+
+/-- The reflection with root `eᵢ + eⱼ` and coroot `x ↦ xᵢ + xⱼ` exchanges and
+negates the two coordinates (Kirillov, Appendix A.4). -/
+theorem reflection_sum_coordinates (i j : ι) (hij : i ≠ j) (x : ι → R) :
+    Module.preReflection (Pi.single i 1 + Pi.single j 1)
+      ((LinearMap.proj i : (ι → R) →ₗ[R] R) + LinearMap.proj j) x =
+      Function.update (Function.update x i (-x j)) j (-x i) := by
+  ext k
+  by_cases hi : k = i <;> by_cases hj : k = j <;>
+    simp_all [Module.preReflection_apply, Function.update]
 end CatLib.LieTheory

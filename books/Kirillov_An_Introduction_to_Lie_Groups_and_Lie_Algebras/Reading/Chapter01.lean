@@ -34,6 +34,7 @@ section Chapter01
 
 -- p. 12. Rotation commutes with the spherical Laplacian. The algebraic consequence
 -- applies to any commuting pair: B preserves each eigenspace of A (k = 1).
+#check sphericalLaplacian_comp_linearIsometryEquiv
 example {V : Type*} [AddCommGroup V] [Module ℂ V] (A B : Module.End ℂ V)
     (h : Commute A B) (μ : ℂ) :
     Set.MapsTo B (A.eigenspace μ) (A.eigenspace μ) :=

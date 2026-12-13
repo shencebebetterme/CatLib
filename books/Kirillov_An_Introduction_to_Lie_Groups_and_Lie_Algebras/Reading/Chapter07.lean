@@ -1,12 +1,14 @@
 module
 
 public import CatLib.LieTheory.RootSystem.Chambers
+public import CatLib.LieTheory.RootSystem.Classical
 public import Mathlib.Algebra.Lie.SerreConstruction
 public import Mathlib.GroupTheory.Coxeter.Length
 public import Mathlib.GroupTheory.Perm.Sign
 public import Mathlib.LinearAlgebra.QuadraticForm.Dual
 public import Mathlib.LinearAlgebra.RootSystem.Finite.G2
 public import Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basis
+import Mathlib.Tactic.Linarith
 
 /-!
 # Chapter 7. Root Systems
@@ -76,8 +78,10 @@ example {ι K : Type*} [DecidableEq ι] [CommRing K] (x : ι → K) (i j : ι) (
 #check RootPairing.Equiv.weightEquiv_reflection
 -- Example 7.8 (p. 109). The reflections of Aₙ₋₁ are all transpositions, generating Sₙ.
 -- For A₁ this is the two-element group acting by sign. For Aₙ with n > 2, negation is
--- a root-system automorphism outside W (statement only for this last observation).
+-- a root-system automorphism outside W. A permutation negating every coordinate
+-- difference would have to swap one index simultaneously with two others.
 #check Equiv.Perm.closure_isSwap
+#check typeA_negation_not_permutation
 
 /-! ## 7.3. Pairs of roots and rank two root systems -/
 
@@ -287,6 +291,35 @@ example : CartanMatrix.G₂ 0 1 * CartanMatrix.G₂ 1 0 = 3 := by decide
 -- 1/p+1/q+1/r>1. Up to order the solutions are (2,2,n), (2,3,3), (2,3,4), (2,3,5),
 -- giving Dₙ₊₂, E₆, E₇, E₈. This is the principal-submatrix step.
 #check Matrix.PosDef.submatrix
+
+-- The arithmetic step in (7.32), for ordered arms. The denominators are one
+-- more than the arm lengths, so all three are at least two.
+example (p q r : ℕ) (hp : 2 ≤ p) (hpq : p ≤ q) (hqr : q ≤ r) :
+    1 / (p : ℚ) + 1 / (q : ℚ) + 1 / (r : ℚ) > 1 ↔
+      p = 2 ∧ (q = 2 ∨ (q = 3 ∧ r ≤ 5)) := by
+  have inv (a b : ℕ) (ha : 0 < a) (hab : a ≤ b) : 1 / (b : ℚ) ≤ 1 / (a : ℚ) :=
+    one_div_le_one_div_of_le (by exact_mod_cast ha) (by exact_mod_cast hab)
+  constructor
+  · intro h
+    have pe : p = 2 := by
+      by_contra! hn
+      linarith [inv 3 p (by decide) (by omega), inv 3 q (by decide) (by omega),
+        inv 3 r (by decide) (by omega)]
+    subst p
+    refine ⟨rfl, ?_⟩
+    have qle : q ≤ 3 := by
+      by_contra! hn
+      linarith [inv 4 q (by decide) hn, inv 4 r (by decide) (by omega)]
+    rcases (show q = 2 ∨ q = 3 by omega) with hq | hq
+    · exact Or.inl hq
+    · subst q
+      refine Or.inr ⟨rfl, ?_⟩
+      by_contra! hr
+      linarith [inv 6 r (by decide) hr]
+  · rintro ⟨rfl, rfl | ⟨rfl, hr⟩⟩
+    · have : (0 : ℚ) < r := by exact_mod_cast (show 0 < r by omega)
+      linarith [one_div_pos.mpr this]
+    · linarith [inv r 5 (by omega) hr]
 
 end Chapter07
 

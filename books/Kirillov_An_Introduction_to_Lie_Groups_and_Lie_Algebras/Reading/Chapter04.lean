@@ -1,9 +1,16 @@
 module
 
+public import CatLib.Analysis.SphericalLaplacian
+public import CatLib.LieTheory.HighestWeight.VermaModule
 public import CatLib.RepresentationTheory.Unitary
 public import CatLib.LieTheory.Weights
+public import CatLib.LieTheory.ScalarExtension
+public import CatLib.LieTheory.SpecialLinear
+public import CatLib.LieTheory.CompleteReducibility
+import CatLib.RepresentationTheory.Chevalley
 public import CatLib.RepresentationTheory.Eigenspace
 public import Mathlib.Algebra.Lie.Sl2
+import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Algebra.Lie.Abelian
 import Mathlib.Algebra.Lie.InvariantForm
 import Mathlib.Algebra.Lie.Semisimple.Defs
@@ -43,11 +50,17 @@ group it uses smooth ones. Mathlib's `Representation` stores the algebraic actio
 -- holomorphic) representations and intertwiners of G to representations and intertwiners
 -- of Lie(G). For connected, simply connected G this functor is an equivalence.
 -- For a connected quotient G = G̃/Z, the representation of G̃ descends exactly
--- when each element of the discrete central subgroup Z acts trivially.
+-- when each element of the discrete central subgroup Z acts trivially. The algebraic
+-- descent for the representation homomorphism is the quotient universal property.
+#check QuotientGroup.lift
+#check QuotientGroup.lift_comp_mk'
 
--- Lemma 4.4 (p. 50). Statement only. A complex representation of a real Lie algebra
--- extends uniquely to a complex-linear action of its complexification by
--- ρ(x + iy) = ρ(x) + iρ(y). The two actions have the same intertwining maps.
+-- Lemma 4.4 (p. 50). For N = Endℂ(V), a real Lie homomorphism extends uniquely
+-- to a complex Lie homomorphism by a ⊗ x ↦ a • ρ(x). A complex-linear
+-- map intertwines the extensions exactly when it intertwines the original actions.
+#check liftLieBaseChange
+#check liftLieBaseChange_unique
+#check intertwines_liftLieBaseChange_iff
 
 -- Example 4.5 (p. 50). Statement only. Restriction and differentiation identify the
 -- categories of holomorphic SL₂(ℂ)-representations, smooth SU(2)-representations,
@@ -108,8 +121,9 @@ example {k L : Type*} [CommRing k] [LieRing L] [LieAlgebra k L]
 #check Representation.IsIrreducible
 #check LieModule.IsIrreducible
 
--- Example 4.17 (p. 52). Statement only. For n ≥ 1 the defining representation
--- of SL(n,ℂ) on ℂⁿ is irreducible.
+-- Example 4.17 (p. 52). For n ≥ 1 the defining representation of SL(n,ℂ)
+-- on ℂⁿ is irreducible. The invariant-subspace argument works over every field.
+#check specialLinearGroup_standard_irreducible
 
 -- Definition 4.18 (p. 53). A completely reducible representation is a direct sum
 -- of irreducibles. Equivalently every subrepresentation has a complement.
@@ -153,7 +167,9 @@ example {k L : Type*} [CommRing k] [LieRing L] [LieAlgebra k L]
 -- ⊕ᵢ Aᵢ ⊗ id with Aᵢ ∈ End(ℂⁿⁱ). Multiplicity one gives scalar blocks.
 
 -- Proposition 4.26 (p. 55). An irreducible finite-dimensional complex module
--- of an abelian group or abelian Lie algebra has dimension one. Group version below.
+-- of an abelian group or abelian Lie algebra has dimension one. The Lie case
+-- follows from solvability of an abelian algebra.
+#check CatLib.RepresentationTheory.finrank_eq_one_of_isSolvable_of_isIrreducible
 #check Representation.IsIrreducible.finrank_eq_one_of_isMulCommutative
 
 -- Example 4.27 (p. 55). The characters of ℝ are t ↦ exp(λt) for λ ∈ ℂ.
@@ -203,8 +219,9 @@ end
 -- orientation-preserving adjoint action: a reflection in O(2) reverses its Lie algebra.
 -- The associated positive density remains bi-invariant.
 
--- Lemma 4.35 (p. 57). Statement only. A continuous character from a compact
--- group into ℝˣ has values of absolute value one.
+-- Lemma 4.35 (p. 57). A continuous character from a compact group into ℝˣ
+-- has absolute value one at every group element.
+#check abs_character_eq_one_of_compact
 
 -- Theorem 4.36 (p. 57). On compact G the Haar probability measure is unique
 -- and invariant under both translations and inversion. Here is uniqueness.
@@ -278,8 +295,15 @@ end
 
 /-! ### §4.8. Representations of sl(2, ℂ) -/
 
--- Theorem 4.52 (p. 62). Statement only. Every finite-dimensional complex
--- sl₂-module is a direct sum of irreducibles, by the compact form SU(2).
+-- Theorem 4.52 (p. 62). Every finite-dimensional complex sl₂-module is a
+-- direct sum of irreducibles. Apply Weyl's theorem to the traceless matrix algebra.
+section
+local notation "sl₂" => LieAlgebra.SpecialLinear.sl (Fin 2) ℂ
+example (V : Type*) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    [LieRingModule sl₂ V] [LieModule ℂ sl₂ V] : ComplementedLattice (LieSubmodule ℂ sl₂ V) := by
+  have := specialLinear_semisimple (K := ℂ) (n := Fin 2)
+  exact weyl_complete_reducibility ℂ sl₂ V
+end
 
 -- Remark 4.53 (p. 62). Section 6.3 gives an algebraic proof for semisimple Lie algebras.
 -- Equation (4.5) fixes [e,f]=h, [h,e]=2e, [h,f]=−2f.
@@ -302,15 +326,21 @@ end
 #check IsSl2Triple.HasPrimitiveVectorWith.lie_h_pow_toEnd_f
 #check IsSl2Triple.HasPrimitiveVectorWith.lie_e_pow_succ_toEnd_f
 
--- Lemma 4.58 (p. 63). Statement only. These formulas on a free basis (vₖ)ₖ≥₀
--- give the Verma module M(λ). Each finite-dimensional irreducible of highest
--- weight λ is its quotient by a submodule.
+-- Lemma 4.58 (p. 63). The Verma module presents the positive-root and Cartan
+-- relations on the highest vector. A module generated by such a vector is its quotient
+-- by the kernel of the induced map. In an irreducible module any nonzero vector is cyclic.
+-- Statement only for the infinite free basis (vₖ)ₖ≥₀ of the sl₂ Verma module.
+#check vermaQuotientEquiv
 
 -- Theorem 4.59 (p. 64). Statement only for classification. For each n ≥ 0 the
 -- string v₀,…,vₙ of weights n,n−2,…,−n, with the preceding actions and f vₙ=0,
 -- is simple. These modules are pairwise nonisomorphic and exhaust the finite-dimensional
--- irreducibles. The checked ingredient forces the highest weight to be a natural number.
+-- irreducibles. Lean finds a highest vector, proves its weight n is natural, and shows that its
+-- lowering string is nonzero through degree n and terminates in degree n+1.
+#check IsSl2Triple.exists_hasPrimitiveVectorWith
 #check IsSl2Triple.HasPrimitiveVectorWith.exists_nat
+#check IsSl2Triple.HasPrimitiveVectorWith.pow_toEnd_f_ne_zero_of_eq_nat
+#check IsSl2Triple.HasPrimitiveVectorWith.pow_toEnd_f_eq_zero_of_eq_nat
 
 -- Theorem 4.60 (p. 65). Statement only. The weights are integral, and opposite
 -- weight spaces have equal dimensions. Correction to the displayed arrows:
@@ -323,8 +353,9 @@ end
 -- infinitesimal rotations. Separation of variables reduces a radial potential
 -- to an ordinary differential equation for each angular eigenvalue.
 
--- Lemma 4.62 (p. 66). Statement only. The spherical Laplacian on smooth
--- complex-valued functions on S² intertwines the rotation action of SO(3).
+-- Lemma 4.62 (p. 66). For each orthogonal map of the ambient space the induced
+-- pullback commutes with the spherical Laplacian. Take the inverse rotation for the left action.
+#check CatLib.sphericalLaplacian_comp_linearIsometryEquiv
 
 -- Lemma 4.63 (pp. 67–68). Statement only. Restrictions of polynomials of degree
 -- ≤ n to S² have basis zᵖ(√(1−z²))^|k| exp(ikφ), with p ≥ 0, k ∈ ℤ,

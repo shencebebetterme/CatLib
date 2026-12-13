@@ -1,6 +1,9 @@
 module
 
 public import CatLib.LieTheory.EnvelopingAlgebra.Filtration
+import CatLib.RepresentationTheory.Chevalley
+import CatLib.LieTheory.SolvableSeries
+import CatLib.LieTheory.SpecialLinear
 import Mathlib.Algebra.Lie.AdjointAction.JordanChevalley
 import Mathlib.Algebra.Lie.CartanCriterion
 import Mathlib.Algebra.Lie.Classical
@@ -56,8 +59,9 @@ The enveloping algebra itself and its modules need not be finite-dimensional. -/
 
 -- Proposition 5.7 (p. 73). The adjoint action extends to derivations of U(L)
 -- by x·a = ι(x)a − aι(x). Vanishing of these commutators characterizes the center.
--- Statement only for uniqueness of the derivation extension.
+-- A linear derivation is determined by its values on the generators.
 #check enveloping_mem_center_iff
+#check enveloping_derivation_ext
 
 /-! ### §5.2. Poincaré–Birkhoff–Witt theorem -/
 
@@ -111,8 +115,11 @@ The enveloping algebra itself and its modules need not be finite-dimensional. -/
 -- Lemma 5.20 (p. 76). The derived ideal is the least ideal giving an abelian quotient.
 #check abelian_quotient_iff_derived_le
 
--- Example 5.21 (p. 76). All commutators have trace zero. Statement only for
--- the converse span computation: over ℝ or ℂ both [glₙ,glₙ] and [slₙ,slₙ] equal slₙ.
+-- Example 5.21 (p. 76). Over ℂ, [glₙ,glₙ] consists of all traceless matrices.
+-- The semisimplicity of slₙ also gives [slₙ,slₙ]=slₙ. Statement only here for
+-- the two reverse inclusions over ℝ; the trace vanishes on brackets over either field.
+#check mem_matrix_derived_iff_trace_zero
+#check semisimple_commutator_eq_top
 #check LieAlgebra.matrix_trace_commutator_zero
 
 /-! ### §5.4. Solvable and nilpotent Lie algebras -/
@@ -149,9 +156,11 @@ The enveloping algebra itself and its modules need not be finite-dimensional. -/
 
 -- Theorem 5.29 (pp. 77–78). Solvability and nilpotency pass to subalgebras and
 -- quotients and can be checked after complexification. Nilpotency implies
--- solvability. Extensions of solvable algebras are solvable. Checked below are
--- solvable base change, restriction, quotient and the nilpotent-to-solvable implication.
--- Statement only for the remaining parts here.
+-- solvability. An extension with solvable kernel and solvable quotient is solvable.
+#check isSolvable_of_ker
+#check isNilpotent_tensorProduct_iff
+#check Function.Injective.lieAlgebra_isNilpotent
+#check Function.Surjective.lieAlgebra_isNilpotent
 #check LieAlgebra.isSolvable_tensorProduct_iff
 #check Function.Injective.lieAlgebra_isSolvable
 #check Function.Surjective.lieAlgebra_isSolvable
@@ -168,9 +177,10 @@ The enveloping algebra itself and its modules need not be finite-dimensional. -/
 -- simultaneous χ-weight space.
 #check LieModule.exists_nontrivial_weightSpace_of_isSolvable
 
--- Corollary 5.32 (p. 79). Statement only. Irreducibles of a solvable algebra
--- over ℂ have dimension one. A solvable complex algebra has a full flag of
--- ideals, and a complex algebra is solvable iff its derived algebra is nilpotent.
+-- Corollary 5.32 (p. 79). Irreducibles of a solvable complex algebra have
+-- dimension one. Statement only for the full flag of ideals and the equivalence
+-- between solvability and nilpotence of the derived algebra.
+#check CatLib.RepresentationTheory.finrank_eq_one_of_isSolvable_of_isIrreducible
 
 -- Theorem 5.33 (p. 79). A Lie algebra of nilpotent endomorphisms admits a
 -- common strictly upper triangular basis. The checked form of Engel gives
@@ -207,8 +217,10 @@ end
 #check LieAlgebra.radicalIsSolvable
 #check LieAlgebra.LieIdeal.solvable_iff_le_radical
 
--- Theorem 5.40 (p. 81). Statement only. L/rad(L) has trivial solvable radical,
--- and a solvable ideal I with semisimple quotient must equal rad(L).
+-- Theorem 5.40 (p. 81). L/rad(L) has trivial solvable radical.
+-- Conversely a solvable ideal I whose quotient has trivial radical equals rad(L).
+#check quotient_radical_hasTrivialRadical
+#check eq_radical_of_quotient_hasTrivialRadical
 
 -- Theorem 5.41 (p. 81). Statement only. In characteristic zero, the radical
 -- admits a complementary semisimple Lie subalgebra. The sum is direct as vector
@@ -220,9 +232,11 @@ end
 -- The group written here is the orientation-preserving Euclidean group of ℝ³.
 #check LieAlgebra.SemiDirectSum.lie_eq_mk
 
--- Theorem 5.43 (p. 81). Statement only. In each finite-dimensional irreducible
--- complex representation ρ, every element of rad(L) acts by a scalar, and
--- [L,rad(L)] is contained in ker ρ.
+-- Theorem 5.43 (p. 81). Every solvable ideal, in particular the radical,
+-- acts by scalars on an irreducible complex module. Consequently its brackets
+-- with L act trivially.
+#check CatLib.RepresentationTheory.scalar_action_of_solvable_ideal
+#check CatLib.RepresentationTheory.solvableIdeal_bracket_acts_trivially
 
 -- Definition 5.44 (p. 82). Reductivity means rad(L) equals the center;
 -- equivalently the quotient by the center is semisimple in the book's setting.
@@ -246,7 +260,10 @@ end
 -- Theorem 5.48 (p. 83). Statement only. If the trace form of some finite-dimensional
 -- representation of L is nondegenerate then the radical of L equals its center.
 
--- Theorem 5.49 (p. 83). Statement only. All classical Lie algebras in §2.7 are
+-- Theorem 5.49 (p. 83). The traceless matrix algebra over ℂ is semisimple.
+#check specialLinear_semisimple
+-- Statement only for the remaining classical cases and decompositions. All
+-- classical Lie algebras in §2.7 are
 -- reductive. Over K = ℝ or ℂ, slₙ(K), soₙ(K) for n > 2, and sp₂ₙ(K) are semisimple,
 -- as is suₙ over ℝ. The decompositions glₙ = K·I ⊕ slₙ and uₙ = iℝ·I ⊕ suₙ
 -- exhibit their one-dimensional centers for n ≥ 1.
@@ -282,10 +299,10 @@ example :
 -- for the checked decomposition and the remaining polynomial assertions.
 #check Module.End.isNilpotent_isSemisimple_unique
 
--- Lemma 5.55 (p. 84). Statement only. A complex matrix Lie algebra L is solvable
--- if tr(xy)=0 for every x∈[L,L], y∈L. The checked ingredient gives nilpotence
--- of the derived action under the stronger assumption that its entire trace form vanishes.
-#check LieModule.isNilpotent_derivedSeries_of_traceForm_eq_zero
+-- Lemma 5.55 (p. 84). If tr(xy)=0 for x∈[L,L] and y∈L, then the defining
+-- matrix representation has zero trace form on [L,L] × [L,L]. The criterion
+-- below works for any faithful finite-dimensional representation in characteristic zero.
+#check isSolvable_of_derived_traceForm_eq_zero
 
 /-! ### §5.9. Jordan decomposition -/
 

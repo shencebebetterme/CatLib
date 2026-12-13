@@ -101,4 +101,49 @@ theorem weyl_complete_reducibility : ComplementedLattice (LieSubmodule k L M) :=
         rw [comm,hm,lie_zero] }
   exact ⟨K,LieSubmodule.isCompl_toSubmodule.mp (LinearMap.isCompl_of_proj (p := U.toSubmodule) hr)⟩
 
+/-- Whitehead's first lemma. For a semisimple Lie algebra `L` in characteristic zero and
+finite-dimensional coefficients `M`, every cocycle `f : L →ₗ[k] M` is of the form
+`f x = ⁅x, v⁆` for a single `v : M`. -/
+theorem firstWhiteheadLemma : FirstCohomologyVanishes k L M := by
+  intro f hf
+  have cocycle (x y : L) : f ⁅x, y⁆ = ⁅x, f y⁆ - ⁅y, f x⁆ :=
+    (sub_eq_zero.mp (DFunLike.congr_fun (DFunLike.congr_fun hf x) y)).symm
+  -- On the extension, x acts by (a,v) ↦ (0,[x,v] + a f(x)).
+  let : LieRingModule L (k × M) :=
+    { bracket := fun x p ↦ (0, ⁅x, p.2⁆ + p.1 • f x)
+      add_lie := by intros; ext <;> simp [add_lie, smul_add]; abel
+      lie_add := by intros; ext <;> simp [lie_add, add_smul]; abel
+      leibniz_lie := by
+        intro x y p
+        apply Prod.ext
+        · simp
+        · change ⁅x, ⁅y, p.2⁆ + p.1 • f y⁆ + (0 : k) • f x =
+              (⁅⁅x, y⁆, p.2⁆ + p.1 • f ⁅x, y⁆) + (⁅y, ⁅x, p.2⁆ + p.1 • f x⁆ + (0 : k) • f y)
+          simp only [lie_add, lie_smul, zero_smul, add_zero, leibniz_lie x y p.2,
+            cocycle, smul_sub]
+          abel }
+  let : LieModule k L (k × M) :=
+    { smul_lie := by
+        intro a x p
+        apply Prod.ext
+        · exact (mul_zero a).symm
+        · change ⁅a • x, p.2⁆ + p.1 • f (a • x) = a • (⁅x, p.2⁆ + p.1 • f x)
+          simp [smul_lie, smul_add, smul_comm a p.1]
+      lie_smul := by
+        intro a x p
+        apply Prod.ext
+        · exact (mul_zero a).symm
+        · change ⁅x, a • p.2⁆ + (a * p.1) • f x = a • (⁅x, p.2⁆ + p.1 • f x)
+          simp [lie_smul, smul_add, mul_smul] }
+  obtain ⟨⟨a, m⟩, ha, hm⟩ := exists_invariant_lift k L (k × M) (LinearMap.fst k k M)
+    (fun _ _ ↦ rfl) (1, 0)
+  change a = 1 at ha
+  subst a
+  refine ⟨-m, fun x ↦ ?_⟩
+  have heq := congrArg Prod.snd (hm x)
+  change ⁅x, m⁆ + (1 : k) • f x = 0 at heq
+  rw [one_smul] at heq
+  rw [lie_neg]
+  exact eq_neg_of_add_eq_zero_left ((add_comm _ _).trans heq)
+
 end CatLib.LieTheory

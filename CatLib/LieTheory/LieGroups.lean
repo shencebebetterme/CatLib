@@ -122,4 +122,40 @@ def IntegratesLieHom
     (φ : GroupLieAlgebra I G →ₗ⁅𝕜⁆ GroupLieAlgebra J G') : Prop :=
   ∀ v : GroupLieAlgebra I G, (map_one F ▸ mfderiv I J F 1 v : TangentSpace J (1 : G')) = φ v
 
+section RightInvariant
+
+variable {𝕜 E H G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace G] [ChartedSpace H G]
+    [Group G]
+/-- Right translation extends `v : T₁G` to the field `g ↦ d(R_g)₁ v`. -/
+noncomputable def rightInvariantField (v : GroupLieAlgebra I G) (g : G) : TangentSpace I g :=
+  mfderiv I I (· * g) (1 : G) v
+/-- At the identity, the right-translated field recovers its initial vector `v`. -/
+theorem rightInvariantField_one [IsManifold I 1 G] (v : GroupLieAlgebra I G) : rightInvariantField v (1 : G) = v := by
+  have h : (fun g : G ↦ g * 1) = id := funext mul_one
+  unfold rightInvariantField
+  erw [h, mfderiv_id]
+  rfl
+set_option backward.isDefEq.respectTransparency false in
+/-- Right translation of the field value at `g` by `a` gives its value at `g * a`.
+This is the differential of `R_(g*a) = R_a ∘ R_g` (Kirillov, Proposition 3.27). -/
+theorem rightInvariantField_mul [LieGroup I 1 G] (v : GroupLieAlgebra I G) (g a : G) :
+    mfderiv I I (· * a) g (rightInvariantField v g) = rightInvariantField v (g * a) := by
+  have h : (fun x : G ↦ x * (g * a)) = (· * a) ∘ (· * g) := funext (fun x ↦ (mul_assoc x g a).symm)
+  unfold rightInvariantField
+  rw [h, mfderiv_comp (I' := I) _ mdifferentiable_mul_right.mdifferentiableAt
+    mdifferentiable_mul_right.mdifferentiableAt]
+  let D : G → E →L[𝕜] E := fun p ↦ mfderiv I I (· * a) p
+  exact congrArg (fun p ↦ D p (mfderiv I I (· * g) 1 v)) (one_mul g).symm
+/-- Every field preserved by right translation is the extension of `V 1`
+(Kirillov, Theorem 2.27). -/
+theorem rightInvariantField_eq_extension (V : (g : G) → TangentSpace I g)
+    (h : ∀ g a : G, mfderiv I I (· * a) g (V g) = V (g * a)) :
+    rightInvariantField (V 1) = V := by
+  funext g
+  have he := h 1 g
+  change mfderiv I I (· * g) 1 (V 1) = V g
+  exact he.trans (congrArg (fun p ↦ (V p : E)) (one_mul g))
+end RightInvariant
+
 end CatLib.LieTheory

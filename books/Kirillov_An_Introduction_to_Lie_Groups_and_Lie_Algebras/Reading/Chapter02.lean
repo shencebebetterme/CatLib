@@ -196,7 +196,11 @@ example (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 -- Theorem 2.27 (p. 21). Evaluation at 1 identifies invariant fields with T₁G.
 -- The local theorem proves uniqueness of the left-invariant extension, and the
--- formula below recovers its initial value. The right-invariant version is statement only.
+-- formula below recovers its initial value. For right translations the same
+-- evaluation and extension are inverse by the two right-invariance identities.
+#check rightInvariantField_mul
+#check rightInvariantField_one
+#check rightInvariantField_eq_extension
 #check leftInvariantField_eq_extension
 section
 variable {𝕜 E H G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]

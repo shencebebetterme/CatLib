@@ -3,6 +3,7 @@ module
 public import CatLib.LieTheory.HighestWeight.VermaModule
 public import CatLib.LieTheory.HighestWeight.WeylCharacter
 public import CatLib.LieTheory.HighestWeight.BGG
+public import CatLib.LieTheory.HighestWeight.Casimir
 public import CatLib.LieTheory.HighestWeight.CharacterOperations
 public import CatLib.LieTheory.EnvelopingAlgebra.Casimir
 public import Mathlib.Algebra.Lie.Weights.Killing
@@ -139,8 +140,10 @@ section Chapter08
 
 /-! ### §8.4. Bernstein–Gelfand–Gelfand resolution -/
 
--- Lemma 8.27 (p. 139). Statement only. Every nonzero singular weight vector of
--- weight μ in M(λ) generates an embedded M(μ).
+-- Lemma 8.27 (p. 139). For a singular weight vector of weight μ in M(λ), the
+-- universal property constructs the map M(μ) → M(λ) sending its generator to that vector.
+#check vermaLift
+-- Statement only. If the vector is nonzero, the map is injective.
 -- Theorem 8.28 (pp. 139–140). Statement only. For dominant integral λ each Mᵢ from
 -- Theorem 8.25 is M(sᵢ·λ), and their sum is the kernel of M(λ) → L(λ).
 
@@ -238,17 +241,24 @@ example {R : Type*} [CommRing R] (x y z : R) :
 -- linear isomorphism from the invariant symmetric tensors S(𝔤)^G onto the center of U(𝔤).
 -- Theorem 8.50 (p. 148). Statement only. Restricting polynomials to the Cartan gives an
 -- algebra isomorphism S(𝔤)^G ≃ S(𝔥)^W, using the invariant form to identify the duals.
--- Example 8.51 (p. 149). Statement only. For a symmetric invariant tensor ∑ aᵢ⊗bᵢ,
--- symmetrization is ∑ aᵢ bᵢ. For a basis and its dual under an invariant nondegenerate
--- symmetric form, this is the Casimir element. The centrality of that element is checked in §6.3.
+-- Example 8.51 (p. 149). For a symmetric invariant tensor ∑ aᵢ⊗bᵢ, averaging
+-- the two orders gives ∑ aᵢ bᵢ in U(𝔤). With a basis and its dual under an
+-- invariant nondegenerate symmetric form this is the central Casimir element of §6.3.
+#check quadraticSymmetrization_eq_product
+#check envelopingProduct_tmul
 #check casimirOfBasis_mem_center
 
 -- Theorem 8.52 (pp. 149–150). Statement only. Each central z acts on every highest
 -- weight module of weight λ by χz(λ+ρ), for a unique polynomial χz in S(𝔥).
 -- The assignment is an algebra homomorphism into the W-invariants.
 
--- Example 8.53 (p. 150). Statement only for the Casimir action. Its eigenvalue is
--- (λ,λ+2ρ). Completing the square gives χC(μ) = (μ,μ)−(ρ,ρ).
+-- Example 8.53 (p. 150). In a basis of Cartan vectors and normalized pairs of
+-- opposite root vectors the Casimir acts on the highest vector by the sum of
+-- the Cartan products and positive-root brackets. In rank one this gives λ(λ+2)/2.
+-- Statement only for identifying the sum in all ranks with (λ,λ+2ρ).
+-- Completing the square gives χC(μ) = (μ,μ)−(ρ,ρ).
+#check casimirOfBasis_act_highest
+#check slTwo_casimir_act_highest
 example {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
     (B : LinearMap.BilinForm K V) (hB : B.IsSymm) (μ ρ : V) :
     B (μ + ρ) (μ + ρ) - B ρ ρ = B μ (μ + (2 : K) • ρ) := by

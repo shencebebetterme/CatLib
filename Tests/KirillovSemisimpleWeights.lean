@@ -1,0 +1,54 @@
+import CatLib.LieTheory.CompleteReducibility
+import CatLib.LieTheory.HighestWeight.Casimir
+import CatLib.LieTheory.RootSystem.Classical
+
+open CatLib.LieTheory LieAlgebra Module
+open scoped TensorProduct
+
+section
+variable {K L M : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
+    [FiniteDimensional K L] [AddCommGroup M] [Module K M] [LieRingModule L M]
+    [LieModule K L M] [FiniteDimensional K M]
+
+example [IsSemisimple K L] (f : L →ₗ[K] M) (hf : LieModule.Cohomology.d₁₂ K L M f = 0) :
+    ∃ m, ∀ x, f x = ⁅x, m⁆ := firstWhiteheadLemma K L M f hf
+
+example [IsAlgClosed K] [IsSimple K L] (B : LinearMap.BilinForm K L) (hB : B.lieInvariant L) :
+    ∃ c : K, B = c • killingForm K L := invariantForm_eq_smul_killingForm B hB
+
+example (x y : L) :
+    (2 : K)⁻¹ • (envelopingProduct (x ⊗ₜ[K] y + y ⊗ₜ[K] x) +
+      envelopingProduct (y ⊗ₜ[K] x + x ⊗ₜ[K] y)) =
+       UniversalEnvelopingAlgebra.ι K x * UniversalEnvelopingAlgebra.ι K y +
+       UniversalEnvelopingAlgebra.ι K y * UniversalEnvelopingAlgebra.ι K x := by
+  have hs : TensorProduct.comm K L L (x ⊗ₜ[K] y + y ⊗ₜ[K] x) = x ⊗ₜ[K] y + y ⊗ₜ[K] x := by
+    simp [add_comm]
+  simpa only [map_add, TensorProduct.comm_tmul, envelopingProduct_tmul] using
+    quadraticSymmetrization_eq_product _ hs
+
+example {h e f : L} (s : IsSl2Triple h e f) {v : M} (hv : s.HasPrimitiveVectorWith v (2 : K)) :
+    ⁅e, ⁅f, v⁆⁆ + ⁅f, ⁅e, v⁆⁆ + (2 : K)⁻¹ • ⁅h, ⁅h, v⁆⁆ = (4 : K) • v := by
+  rw [slTwo_casimir_act_highest s hv]
+  norm_num
+
+example (b : Basis (Fin 2) K L) (B : LinearMap.BilinForm K L)
+    (hB : B.Nondegenerate) (h₂ : ((2 : K) • B).Nondegenerate) :
+    (2 : K) • casimirOfBasis (2 • B) h₂ b = casimirOfBasis B hB b :=
+  smul_casimirOfBasis 2 B hB h₂ b
+
+example : finrank K (tracelessDiagonal K (Fin 4)) = 3 := by
+  simp [finrank_tracelessDiagonal]
+
+example [IsAlgClosed K] (H : LieSubalgebra K L) (ht : IsToral H)
+    (B : LinearMap.BilinForm K L) (hB : B.lieInvariant H) (hn : B.Nondegenerate)
+    (hs : B.IsSymm) (α : H → K) :
+    (B.compl₁₂ (LieModule.weightSpace L α).toSubmodule.subtype
+      (LieModule.weightSpace L (-α)).toSubmodule.subtype).IsPerfPair :=
+  perfectPair_opposite_weightSpaces (toral_iSup_weightSpace H ht) B hB hn hs α
+end
+
+example (σ : Equiv.Perm (Fin 3)) :
+    ¬ ∀ i j : Fin 3, i ≠ j →
+      (Pi.single (σ i) (1 : ℤ) - Pi.single (σ j) 1 : Fin 3 → ℤ) =
+      -(Pi.single i 1 - Pi.single j 1) :=
+  typeA_negation_not_permutation 0 1 2 (by decide) (by decide) (by decide) σ

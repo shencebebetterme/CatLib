@@ -40,11 +40,13 @@ section AppendixA
 #check ncard_positiveRootsA
 #check CartanMatrix.A
 
--- Statement only. W = Sₙ₊₁ permutes coordinates; the simple reflections exchange
--- neighbors. P consists of tuples integral modulo common translation, and Q of
+-- Reflection in eᵢ−eⱼ exchanges the two coordinates, in particular for adjacent
+-- simple roots. Statement only for the full Weyl group and the remaining data:
+-- W = Sₙ₊₁. P consists of tuples integral modulo common translation, and Q of
 -- integral, sum-zero representatives. P/Q ≅ ℤ/(n+1). The chamber is x₁>⋯>xₙ₊₁;
 -- for P₊ use weak inequalities in P. Here θ=e₁−eₙ₊₁ and ρ=(n,n−1,…,0)
 -- modulo common translation. Both Coxeter numbers equal n+1.
+#check reflection_difference_coordinates
 
 /-! ### §A.2. Bₙ = so(2n+1, ℂ), n ≥ 1 (pp. 161–162) -/
 
@@ -69,11 +71,14 @@ section AppendixA
 -- the column, so transpose Mathlib's B to read the printed B matrix.
 #check CartanMatrix.B_transpose
 
--- Statement only. Signed permutations act as W. The last simple reflection flips xₙ;
--- the others exchange neighbors. Q=ℤⁿ; P consists of all-integral or all-half-integral
+-- The last simple reflection flips xₙ and the others exchange neighbors.
+-- Statement only for the group identification and the lattice and Coxeter data:
+-- signed permutations form W. Q=ℤⁿ; P consists of all-integral or all-half-integral
 -- tuples, so P/Q ≅ ℤ/2. The chamber is x₁>⋯>xₙ>0; P₊ is its closure intersected with P.
 -- ρ=(n−1/2,…,1/2). For n≥2, θ=e₁+e₂, h=2n and h∨=2n−1. In B₁ the only positive
 -- root is e₁, and h=h∨=2 (the e₂ in the displayed highest root requires n≥2).
+#check reflection_axial_coordinates
+#check reflection_difference_coordinates
 
 /-! ### §A.3. Cₙ = sp(n, ℂ), n ≥ 1 (p. 163) -/
 
@@ -112,11 +117,13 @@ section AppendixA
 #check CartanMatrix.D_three'
 
 -- Statement only. W permutes coordinates and flips an even number of signs.
--- The last reflection exchanges and negates the last two coordinates. P consists of
+-- Reflection in eₙ₋₁+eₙ exchanges and negates those coordinates as checked below.
+-- P consists of
 -- all-integral or all-half-integral tuples; Q consists of integral tuples of even sum.
 -- P/Q ≅ (ℤ/2)² for even n and ℤ/4 for odd n. The chamber is x₁>⋯>xₙ₋₁>|xₙ|;
 -- for dominant weights impose weak inequalities and membership in P.
 -- ρ=(n−1,n−2,…,0), θ=e₁+e₂ and h=h∨=2n−2. For D₂ each A₁ component has a highest root.
+#check reflection_sum_coordinates
 
 end AppendixA
 

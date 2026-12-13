@@ -38,6 +38,33 @@ theorem doubledCasimir_commutes {A : Type*} [Ring A] (e f h : A)
   · change h * _ = _ * h
     linear_combination (norm := noncomm_ring) 2 * (hhe * f + e * hhf + hhf * e + f * hhe)
 
+section Derivation
+
+variable {K L : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
+local notation "U" => UniversalEnvelopingAlgebra K L
+/-- Two linear derivations of the enveloping algebra coincide if they agree on all
+generators `ι x`. The Leibniz rule then determines them on words (Kirillov, Proposition 5.7). -/
+theorem enveloping_derivation_ext (D E : U →ₗ[K] U)
+    (hD : ∀ x y, D (x * y) = D x * y + x * D y)
+    (hE : ∀ x y, E (x * y) = E x * y + x * E y)
+    (h : ∀ x : L, D (UniversalEnvelopingAlgebra.ι K x) = E (UniversalEnvelopingAlgebra.ι K x)) :
+    D = E := by
+  have one (F : U →ₗ[K] U) (hF : ∀ x y, F (x * y) = F x * y + x * F y) : F 1 = 0 := by
+    have he := hF 1 1
+    simp only [one_mul, mul_one] at he
+    exact add_left_cancel (show F 1 + F 1 = F 1 + 0 by simpa using he.symm)
+  let q := UniversalEnvelopingAlgebra.mkAlgHom K L
+  have hq : Function.Surjective q := RingCon.mkₐ_surjective (α := K) _
+  ext z
+  obtain ⟨t,rfl⟩ := hq z
+  induction t using TensorAlgebra.induction with
+  | algebraMap r =>
+    rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one, map_smul, map_smul, one D hD, one E hE]
+  | ι x => exact h x
+  | mul a b ha hb => rw [map_mul, hD, hE, ha, hb]
+  | add a b ha hb => rw [map_add, map_add, map_add, ha, hb]
+end Derivation
+
 variable (K L : Type*) [Field K] [LieRing L] [LieAlgebra K L]
 
 /-- For an abelian Lie algebra `L` over `K`, the enveloping relations and

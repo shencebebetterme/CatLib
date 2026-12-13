@@ -23,9 +23,22 @@ Go to Definition (F12) to open its source. Entries marked **Statement only** giv
 book's claim and identify any part for which this reader supplies a checked proof.
 Examples with a narrower calculation say which part they verify.
 
-The common library places enveloping algebras, root systems, and highest weight modules
-under `CatLib.LieTheory`. For Chapter 4, `CatLib.RepresentationTheory.Unitary` develops
-invariant inner products and complete reducibility.
+## Where the proofs live
+
+* Chapters 2–4 use `CatLib.LieTheory.LieGroups` for invariant fields and
+  `CatLib.RepresentationTheory.Unitary` for compact group representations.
+  The spherical Laplacian and its rotation symmetry are in
+  `CatLib.Analysis.SphericalLaplacian`. The general Lie subgroup and integration
+  theorems still require geometric arguments.
+* Chapters 5–6 use the radical quotient in `CatLib.LieTheory.SolvableSeries`
+  and the scalar action of solvable ideals in `CatLib.RepresentationTheory.Chevalley`.
+  `CatLib.LieTheory.CompleteReducibility` proves Weyl's theorem and the first
+  Whitehead lemma. The invariant form and opposite weight space arguments are
+  in `CatLib.LieTheory.Semisimple`.
+* Chapters 7–8 and Appendix A use `CatLib.LieTheory.RootSystem` and
+  `CatLib.LieTheory.HighestWeight`. The Casimir calculation is explicit for
+  sl₂ and for a supplied normalized root basis. The general normalization,
+  classification and highest-weight character results retain their scope notes.
 
 The literature survey (pp. 155–157) gives references before the appendices. Appendix B
 points back to the chapter readings by lecture. Exercises are outside this reader.

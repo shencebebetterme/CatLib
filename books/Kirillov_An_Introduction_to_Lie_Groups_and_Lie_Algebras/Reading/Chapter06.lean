@@ -1,6 +1,7 @@
 module
 
 public import CatLib.LieTheory.Semisimple
+public import CatLib.LieTheory.CompleteReducibility
 public import CatLib.LieTheory.EnvelopingAlgebra.Casimir
 public import Mathlib.Algebra.Lie.CartanExists
 public import Mathlib.Algebra.Lie.Classical
@@ -94,19 +95,28 @@ end
 -- Example 6.16 (p. 92). For the trace form on sl₂, the basis h,e,f has B-dual
 -- h/2,f,e. The resulting Casimir is h²/2 + ef + fe.
 #check doubledCasimir_commutes
--- Remark 6.17 (p. 92). Statement only. In a simple complex algebra every invariant
--- bilinear form is a scalar multiple of κ, so the nondegenerate Casimirs differ by scaling.
+-- Remark 6.17 (p. 92). In a simple complex algebra every invariant bilinear form is a
+-- scalar multiple of κ. Multiplying the form by c rescales its Casimir by c⁻¹.
+#check invariantForm_eq_smul_killingForm
+#check smul_casimirOfBasis
 -- Proposition 6.18 (pp. 92–93). Statement only. For any nontrivial irreducible V there is
 -- a central element of U(g) acting on V by a nonzero scalar and on the trivial module by zero.
+-- The trace-form Casimir on the complementary ideal gives an equivariant operator that
+-- is nonnilpotent and is killed by any map onto a trivial quotient.
+#check exists_equivariant_of_nontrivial_action
+#check trace_traceCasimir
 -- Remark 6.19 (p. 93). Statement only. The single Casimir for κ acts by a nonzero
 -- scalar on every nontrivial irreducible V.
--- Theorem 6.20 (p. 93). Statement only. Every finite-dimensional complex representation V
--- of a semisimple Lie algebra satisfies the complement property below.
-#check HasInvariantComplements
+-- Theorem 6.20 (p. 93). Every invariant subspace of a finite-dimensional representation
+-- of a semisimple Lie algebra has an invariant complement, in characteristic zero.
+#check weyl_complete_reducibility
 
--- Lemma 6.21 (p. 93). Statement only. H¹(g,V) vanishes for irreducible V.
--- Lemma 6.22 (p. 93). Statement only. H¹(g,V) vanishes for arbitrary finite-dimensional V.
-#check FirstCohomologyVanishes
+-- Lemma 6.21 (p. 93). An irreducible finite-dimensional module has vanishing H¹.
+-- The proof of the general case also covers this restriction.
+#check firstWhiteheadLemma
+-- Lemma 6.22 (p. 93). For every finite-dimensional V, lift 1 in the trivial quotient
+-- of the extension defined by a cocycle. The lift yields a vector whose coboundary is that cocycle.
+#check firstWhiteheadLemma
 
 -- Remark 6.23 (p. 94). Splitting extensions of the trivial module gives the same proof as
 -- Ext¹(ℂ,V) = 0. Statement only for the further results on this page. Hⁱ(g,V) = 0 for i > 0
@@ -132,13 +142,21 @@ end
 -- Definition 6.29 (p. 96). Torality combines commutativity and adjoint semisimplicity.
 #check IsToral
 
--- Theorem 6.30 (p. 96). Statement only for the full toral case. For toral h, g is
--- the direct sum of simultaneous eigenspaces gα, with h ⊆ g₀. Brackets add weights.
--- Every symmetric invariant nondegenerate B makes gα orthogonal to gβ for α+β ≠ 0,
--- and pairs gα perfectly with g₋α. The target here gives the bracket component.
+-- Theorem 6.30 (p. 96). For toral h the ordinary weight spaces agree with the
+-- independent generalized ones and span g, with h ⊆ g₀. Brackets add weights.
+-- For any invariant B, gα and gβ are orthogonal if α+β ≠ 0. When B is symmetric
+-- and nondegenerate, its restriction to gα × g₋α is a perfect pairing.
+#check genWeightSpace_eq_weightSpace_of_semisimple
+#check toral_iSup_weightSpace
+#check mem_zeroWeightSpace_of_mem_abelian
+#check LieModule.iSupIndep_genWeightSpace
+#check invariantForm_orthogonal_weightSpaces
+#check perfectPair_opposite_weightSpaces
 #check LieAlgebra.rootSpaceProduct
--- Lemma 6.31 (p. 96). Statement only. B restricts nondegenerately to g₀, which is reductive
--- and contains the two Jordan components of each of its elements.
+-- Lemma 6.31 (p. 96). At weight zero the preceding perfect pairing makes B
+-- nondegenerate on g₀. Statement only for reductivity of g₀ and its closure
+-- under taking the two Jordan components.
+#check LinearMap.IsPerfPair.nondegenerate
 
 /-! ## 6.5. Cartan subalgebra -/
 
@@ -157,8 +175,9 @@ end
 -- Corollary 6.36 (p. 97). A Cartan subalgebra exists, even as an Engel subalgebra.
 #check LieAlgebra.exists_isCartanSubalgebra_engel
 -- Equation (6.1) (p. 97). The common Cartan dimension is the rank (see 6.52).
--- Example 6.37 (p. 97). Statement only. In sl(n,ℂ), n ≥ 1, the traceless diagonals
--- have dimension n−1, which gives the rank.
+-- Example 6.37 (p. 97). In sl(n,ℂ), n ≥ 1, the traceless diagonal matrices
+-- have dimension n−1. Statement only for identifying this dimension with the Lie rank.
+#check finrank_tracelessDiagonal
 
 /-! ## 6.6. Root decomposition and root systems -/
 

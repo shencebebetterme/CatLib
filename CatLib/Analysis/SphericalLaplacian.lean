@@ -44,4 +44,42 @@ theorem sphericalLaplacian_const [FiniteDimensional ℝ E] (c : ℂ) (x : sphere
     simp [radialExtension, hy]
   simpa [sphericalLaplacian] using (InnerProductSpace.laplacian_congr_nhds heq).eq_of_nhds
 
+/-- Orthogonal changes of variables preserve the Euclidean Laplacian:
+`Δ (f ∘ u) x = Δ f (u x)`. Compute the traces in two orthonormal bases related by `u`. -/
+theorem laplacian_comp_linearIsometryEquiv [FiniteDimensional ℝ E]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (u : E ≃ₗᵢ[ℝ] E) (f : E → F) (x : E) :
+    Laplacian.laplacian (f ∘ u) x = Laplacian.laplacian f (u x) := by
+  let b := stdOrthonormalBasis ℝ E
+  rw [InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis (f ∘ u) b,
+    InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis f (b.map u)]
+  dsimp only
+  have h := u.toContinuousLinearEquiv.iteratedFDerivWithin_comp_right f
+    (s := Set.univ) uniqueDiffOn_univ (x := x) (Set.mem_univ _) 2
+  simp only [Set.preimage_univ, iteratedFDerivWithin_univ] at h
+  rw [show (f ∘ u) = f ∘ u.toContinuousLinearEquiv from rfl, h]
+  apply Finset.sum_congr rfl
+  intro i _
+  simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply]
+  apply congrArg (iteratedFDeriv ℝ 2 f (u x))
+  funext j
+  fin_cases j <;> rfl
+
+/-- Pullback by an orthogonal map intertwines the spherical Laplacian. The map on
+the sphere is the restriction of `u`. This gives Kirillov, Lemma 4.62, for rotations of `ℝ³`. -/
+theorem sphericalLaplacian_comp_linearIsometryEquiv [FiniteDimensional ℝ E]
+    (u : E ≃ₗᵢ[ℝ] E) (f : sphere (0 : E) 1 → ℂ) (x : sphere (0 : E) 1) :
+    let U := fun y : sphere (0 : E) 1 ↦
+      (⟨u y, mem_sphere_zero_iff_norm.mpr (by simp)⟩ :
+        sphere (0 : E) 1)
+    sphericalLaplacian (f ∘ U) x = sphericalLaplacian f (U x) := by
+  dsimp only [sphericalLaplacian]
+  rw [← laplacian_comp_linearIsometryEquiv u (radialExtension f) x]
+  apply congrArg (fun F : E → ℂ ↦ Laplacian.laplacian F (x : E))
+  funext y
+  by_cases hy : y = 0
+  · simp [hy, radialExtension]
+  · have huy : u y ≠ 0 := fun h ↦ hy (u.injective (by simpa using h))
+    simp [radialExtension, hy, huy, NormedSpace.normalize]
+
 end CatLib

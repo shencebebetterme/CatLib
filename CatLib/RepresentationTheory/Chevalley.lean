@@ -227,4 +227,37 @@ theorem chevalley_lie_of_solvable [IsSolvable L] :
   exact ⟨Q, LieSubmodule.isCompl_toSubmodule.mp hP⟩
 
 end Lie
+
+open LieModule LieAlgebra
+
+/-- Over a characteristic-zero field splitting the action, an irreducible module for
+a solvable Lie algebra has `finrank K V = 1`. Lie's theorem makes every line invariant. -/
+theorem finrank_eq_one_of_isSolvable_of_isIrreducible
+    (K L V : Type*) [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
+    [AddCommGroup V] [Module K V] [Module.Finite K V] [LieRingModule L V] [LieModule K L V]
+    [LieAlgebra.IsSolvable L] [LieModule.IsTriangularizable K L V]
+    [LieModule.IsIrreducible K L V] : Module.finrank K V = 1 := by
+  have := LieModule.nontrivial_of_isIrreducible K L V
+  obtain ⟨χ, hχ⟩ := scalar_action_of_solvable K L V
+  obtain ⟨v,hv0⟩ := exists_ne (0 : V)
+  let line : LieSubmodule K L V :=
+    { Submodule.span K {v} with
+      lie_mem := fun {x w} hw ↦ hχ x w ▸ Submodule.smul_mem _ _ hw }
+  have hline : line = ⊤ := (IsSimpleOrder.eq_bot_or_eq_top line).resolve_left (by
+    intro h
+    have hv' : v ∈ line := Submodule.mem_span_singleton_self _
+    rw [h] at hv'
+    exact hv0 hv')
+  apply (finrank_eq_one_iff_of_nonzero' v hv0).mpr
+  intro w
+  exact Submodule.mem_span_singleton.mp (show w ∈ line from hline ▸ LieSubmodule.mem_top w)
+/-- In an irreducible triangularizable module the commutator `⁅x,y⁆` with an
+element `y` of a solvable ideal acts as zero (Kirillov, Theorem 5.43). -/
+theorem solvableIdeal_bracket_acts_trivially
+    (k L V : Type*) [Field k] [CharZero k] [LieRing L] [LieAlgebra k L]
+    [AddCommGroup V] [Module k V] [LieRingModule L V] [LieModule k L V]
+    [Module.Finite k V] [IsTriangularizable k L V] [IsIrreducible k L V]
+    (I : LieIdeal k L) [IsSolvable I] (x : L) (y : I) (v : V) : ⁅⁅x,(y : L)⁆,v⁆ = 0 := by
+  obtain ⟨χ, hχ⟩ := scalar_action_of_solvable_ideal k L V I
+  rw [lie_lie, hχ y v, lie_smul, hχ y, sub_self]
 end CatLib.RepresentationTheory
