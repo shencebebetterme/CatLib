@@ -249,6 +249,13 @@ The local lifting and the geometric construction of the period remain open.
 #check FullFiber.diagonal_localLifting
 #check FullFiber.diagonal_comparison
 #check FullFiber.exists_diagonal_comparison
+#check TwistQuotient.interval_class_zero
+#check Hochschild.atZero_fixed
+#check Hochschild.atOne_fixed
+#check FullFiber.product_slides
+#check indTwist_slide
+#check ColoredBraid.Dilation.high_intervals
+#check FullFiber.diagonal_intervals
 #check Hochschild.Bar.boundary_three
 #check Hochschild.Bar.boundary_four
 #check Hochschild.Bar.compareWindow

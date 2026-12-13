@@ -185,6 +185,13 @@ end
 #print axioms FullFiber.diagonal_localLifting
 #print axioms FullFiber.diagonal_comparison
 #print axioms FullFiber.exists_diagonal_comparison
+#print axioms TwistQuotient.interval_class_zero
+#print axioms Hochschild.atZero_fixed
+#print axioms Hochschild.atOne_fixed
+#print axioms FullFiber.product_slides
+#print axioms indTwist_slide
+#print axioms ColoredBraid.Dilation.high_intervals
+#print axioms FullFiber.diagonal_intervals
 #print axioms Hochschild.Bar.classThree_in_range_iff
 #print axioms Hochschild.Bar.period_endpoints
 #print axioms FullFiber.localChainsThree
