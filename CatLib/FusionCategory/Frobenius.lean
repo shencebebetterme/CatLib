@@ -32,6 +32,7 @@ public import CatLib.FusionCategory.Frobenius.ColumnStages
 public import CatLib.FusionCategory.Frobenius.ComparisonImage
 public import CatLib.FusionCategory.Frobenius.ComparisonProduct
 public import CatLib.FusionCategory.Frobenius.ComplexLimit
+public import CatLib.FusionCategory.Frobenius.ContractionDefect
 public import CatLib.FusionCategory.Frobenius.CoordinateTrace
 public import CatLib.FusionCategory.Frobenius.DescendMatrices
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
@@ -97,6 +98,7 @@ public import CatLib.FusionCategory.Frobenius.MeridianContraction
 public import CatLib.FusionCategory.Frobenius.MiddleBar
 public import CatLib.FusionCategory.Frobenius.MiddleComparison
 public import CatLib.FusionCategory.Frobenius.MiddleCycles
+public import CatLib.FusionCategory.Frobenius.MiddleDefect
 public import CatLib.FusionCategory.Frobenius.MiddleFreeness
 public import CatLib.FusionCategory.Frobenius.MiddleProjector
 public import CatLib.FusionCategory.Frobenius.MixedInvariant
@@ -108,6 +110,7 @@ public import CatLib.FusionCategory.Frobenius.OddTensor
 public import CatLib.FusionCategory.Frobenius.OrbitConstant
 public import CatLib.FusionCategory.Frobenius.OrbitPolynomial
 public import CatLib.FusionCategory.Frobenius.OrdinaryScalars
+public import CatLib.FusionCategory.Frobenius.OuterDecomposition
 public import CatLib.FusionCategory.Frobenius.OuterEndpoints
 public import CatLib.FusionCategory.Frobenius.PartialComparison
 public import CatLib.FusionCategory.Frobenius.PeriodicAlgebra

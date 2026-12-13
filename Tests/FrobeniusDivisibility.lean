@@ -206,6 +206,12 @@ end
 #print axioms TwistQuotient.vanishing
 #print axioms highUnitBraidCharacters_iff
 #print axioms FiltrationSquare.ofSubmodules
+#print axioms detValue_subquotient_le
+#print axioms contraction_defect
+#print axioms ScalarLift.decompose_outer
+#print axioms ScalarLift.cup_parts
+#print axioms ScalarLift.aroundAdj
+#print axioms ScalarLift.middle_loss
 #print axioms CyclicContraction.product_isIntegral
 #print axioms Polarization.multinomial_bound
 #print axioms Polarization.of_log_loss

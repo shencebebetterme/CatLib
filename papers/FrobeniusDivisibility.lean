@@ -415,6 +415,12 @@ the filtrations and the source presentations remain open.
 #check detValue_exact_le
 #check restrictedChange_defect
 #check FiltrationSquare.ofSubmodules
+#check detValue_subquotient_le
+#check contraction_defect
+#check ScalarLift.decompose_outer
+#check ScalarLift.cup_parts
+#check ScalarLift.aroundAdj
+#check ScalarLift.middle_loss
 #check FiltrationSquare.theta_weighted
 #check FiltrationSquare.weighted_gain
 #check FiltrationPath.exists_step
