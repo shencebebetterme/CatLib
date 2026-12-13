@@ -341,6 +341,13 @@ end
 #print axioms fusion_specialization
 #print axioms valuation_specialization
 #print axioms UltraLimit.limit_gauge
+#print axioms algebraic_of_finite_fibers
+#print axioms common_point_of_finite_fibers
+#print axioms GaugeData.joint_eval
+#print axioms GaugeData.same_orbit
+#print axioms GaugeData.finiteChoices_map
+#print axioms GaugeData.valuation_reduction
+#print axioms UltraLimit.limit_joint
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

@@ -76,6 +76,7 @@ public import CatLib.FusionCategory.Frobenius.FiniteBicommutant
 public import CatLib.FusionCategory.Frobenius.FiniteBimodule
 public import CatLib.FusionCategory.Frobenius.FiniteDerived
 public import CatLib.FusionCategory.Frobenius.FiniteDiagrams
+public import CatLib.FusionCategory.Frobenius.FiniteFiberAlgebraic
 public import CatLib.FusionCategory.Frobenius.FiniteHomology
 public import CatLib.FusionCategory.Frobenius.FiniteResolution
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
@@ -84,6 +85,10 @@ public import CatLib.FusionCategory.Frobenius.FrameLift
 public import CatLib.FusionCategory.Frobenius.FrontContraction
 public import CatLib.FusionCategory.Frobenius.FrontSection
 public import CatLib.FusionCategory.Frobenius.FullComparison
+public import CatLib.FusionCategory.Frobenius.GaugeAscent
+public import CatLib.FusionCategory.Frobenius.GaugeData
+public import CatLib.FusionCategory.Frobenius.GaugeFibers
+public import CatLib.FusionCategory.Frobenius.GaugeReduction
 public import CatLib.FusionCategory.Frobenius.GaugeSpecialization
 public import CatLib.FusionCategory.Frobenius.GeneratorAction
 public import CatLib.FusionCategory.Frobenius.GeneratorTest

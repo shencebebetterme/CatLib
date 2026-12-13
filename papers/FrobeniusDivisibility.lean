@@ -390,6 +390,13 @@ representing object and central action. The scalar lifts follow from
 #check fusion_specialization
 #check valuation_specialization
 #check UltraLimit.limit_gauge
+#check algebraic_of_finite_fibers
+#check common_point_of_finite_fibers
+#check GaugeData.joint_eval
+#check GaugeData.same_orbit
+#check GaugeData.finiteChoices_map
+#check GaugeData.valuation_reduction
+#check UltraLimit.limit_joint
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace
