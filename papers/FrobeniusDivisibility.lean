@@ -200,6 +200,14 @@ The homological localization and the four-point period argument are open.
 #check Hochschild.Bar.comparison
 #check Hochschild.indHomologyIso
 #check Hochschild.coinvariant_homology
+#check BraidCoinvariants.IndAlgebra.trace_free_finite
+#check Hochschild.finite_derived
+#check BraidCoinvariants.IndAlgebra.derivedTrace_finite
+#check Hochschild.Bar.coefficient_apply
+#check Hochschild.Bar.mapThree_scalar
+#check Hochschild.Bar.mapChains_scalar
+#check ColoredBraid.Dilation.scale_mul
+#check ColoredBraid.Dilation.spans_homology_all
 #check Hochschild.Bar.boundary_three
 #check Hochschild.Bar.boundary_four
 #check Hochschild.Bar.compareWindow

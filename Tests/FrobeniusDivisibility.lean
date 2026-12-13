@@ -132,6 +132,14 @@ end
 #print axioms Hochschild.Bar.resolution
 #print axioms Hochschild.Bar.comparison
 #print axioms Hochschild.coinvariant_homology
+#print axioms BraidCoinvariants.IndAlgebra.trace_free_finite
+#print axioms Hochschild.finite_derived
+#print axioms BraidCoinvariants.IndAlgebra.derivedTrace_finite
+#print axioms Hochschild.Bar.coefficient_apply
+#print axioms Hochschild.Bar.mapThree_scalar
+#print axioms Hochschild.Bar.mapChains_scalar
+#print axioms ColoredBraid.Dilation.scale_mul
+#print axioms ColoredBraid.Dilation.spans_homology_all
 #print axioms Hochschild.Bar.classThree_in_range_iff
 #print axioms Hochschild.Bar.period_endpoints
 #print axioms FullFiber.localChainsThree
