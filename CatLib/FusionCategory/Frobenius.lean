@@ -10,6 +10,9 @@ public import CatLib.FusionCategory.Frobenius.BarMap
 public import CatLib.FusionCategory.Frobenius.BarPeriod
 public import CatLib.FusionCategory.Frobenius.BarScalars
 public import CatLib.FusionCategory.Frobenius.BasisPair
+public import CatLib.FusionCategory.Frobenius.BendComposition
+public import CatLib.FusionCategory.Frobenius.BendInverse
+public import CatLib.FusionCategory.Frobenius.BendTensor
 public import CatLib.FusionCategory.Frobenius.BoundedGerms
 public import CatLib.FusionCategory.Frobenius.BoundedRigidity
 public import CatLib.FusionCategory.Frobenius.BraidAction
@@ -155,6 +158,7 @@ public import CatLib.FusionCategory.Frobenius.LimitStructural
 public import CatLib.FusionCategory.Frobenius.LimitValues
 public import CatLib.FusionCategory.Frobenius.LineBlocks
 public import CatLib.FusionCategory.Frobenius.LineScales
+public import CatLib.FusionCategory.Frobenius.LinkPlace
 public import CatLib.FusionCategory.Frobenius.LocalBar
 public import CatLib.FusionCategory.Frobenius.LocalChains
 public import CatLib.FusionCategory.Frobenius.LocalComparison
@@ -165,6 +169,9 @@ public import CatLib.FusionCategory.Frobenius.LocalMatrices
 public import CatLib.FusionCategory.Frobenius.LocalSeparablePoint
 public import CatLib.FusionCategory.Frobenius.LocalTensor
 public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
+public import CatLib.FusionCategory.Frobenius.MarkedHom
+public import CatLib.FusionCategory.Frobenius.MarkedMoves
+public import CatLib.FusionCategory.Frobenius.MarkedTests
 public import CatLib.FusionCategory.Frobenius.MatrixAverage
 public import CatLib.FusionCategory.Frobenius.Meridian
 public import CatLib.FusionCategory.Frobenius.MeridianContraction
@@ -265,6 +272,7 @@ public import CatLib.FusionCategory.Frobenius.TreeVertex
 public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.TwistSlide
 public import CatLib.FusionCategory.Frobenius.UnitExpressions
+public import CatLib.FusionCategory.Frobenius.VacuumArrows
 public import CatLib.FusionCategory.Frobenius.VacuumCharacter
 public import CatLib.FusionCategory.Frobenius.VacuumCorrection
 public import CatLib.FusionCategory.Frobenius.VacuumExpressions
@@ -279,6 +287,7 @@ public import CatLib.FusionCategory.Frobenius.ValuedSpecialization
 public import CatLib.FusionCategory.Frobenius.ValuedUltrapower
 public import CatLib.FusionCategory.Frobenius.WordContext
 public import CatLib.FusionCategory.Frobenius.WordCovers
+public import CatLib.FusionCategory.Frobenius.WordDiagrams
 public import CatLib.FusionCategory.Frobenius.WordExpression
 public import CatLib.FusionCategory.Frobenius.WordLattice
 public import CatLib.FusionCategory.Frobenius.WordOperations
