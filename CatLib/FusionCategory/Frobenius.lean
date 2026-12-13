@@ -19,6 +19,7 @@ public import CatLib.FusionCategory.Frobenius.LocalMatrices
 public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
 public import CatLib.FusionCategory.Frobenius.Meridian
 public import CatLib.FusionCategory.Frobenius.MeridianContraction
+public import CatLib.FusionCategory.Frobenius.ModularFiber
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.OddTensor

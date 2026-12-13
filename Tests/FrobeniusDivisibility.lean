@@ -65,14 +65,22 @@ end
 #print axioms Palcoux.theorem11_of_local_constructions
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
-open BraidCoinvariants
+open BraidCoinvariants CategoryTheory.MonoidalCategory
 
 example : Algebra.FiniteType ℂ (InvariantAlgebra X) :=
   finiteType_invariants_complex X
 
 example : Module.Finite (InvariantAlgebra X) (ColumnModule X U) :=
   finite_columns_complex X U
+
+example (m : Ideal (InvariantAlgebra X)) [m.IsMaximal] :
+    Module.finrank ℂ (𝟙_ C ⟶ (fiberModel X m).A) = 1 :=
+  (fiberModel X m).connected
 end
+#print axioms FullFiber.lagrangian
+#print axioms FullFiber.modular_lagrangian
+#print axioms FullFiber.modular_localized_simple
+#print axioms FiberPairing.cup_mul
 
 #print axioms invariant_of_epic_mul
 #print axioms BraidCoinvariants.finiteType_invariants_complex
