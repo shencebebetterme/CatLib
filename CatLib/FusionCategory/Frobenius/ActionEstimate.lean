@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Frobenius.CenterExpansion
+public import CatLib.FusionCategory.Frobenius.IntegralPresentation
 public import CatLib.FusionCategory.Frobenius.TraceIdentity
 public import CatLib.FusionCategory.Frobenius.GeneratorCovers
 public import CatLib.FusionCategory.Frobenius.DiagonalMoves
@@ -36,41 +37,27 @@ local notation "J" => T.tensor.obj
 local notation "B₀" => obj ℂ T
 local notation "H" => pair ℂ T
 
-/-- Only the indicated fragment of the source norm on the center
-is needed for the expansion. The trace test is the upper bound
-on the defect of duality in Lemma 5.1. -/
-structure ColumnNorm (C : Type 1) [Category.{0} C] [FusionCategory ℂ C]
-    (w : AbsoluteValue ℂ ℝ≥0) where
-  p : PivotalStructure C
-  size : ∀ ⦃A B : C⦄, (A ⟶ B) → ℝ≥0
-  scalar : ∀ {A B : C} (c : ℂ) (f : A ⟶ B), size (c • f) = w c * size f
-  M : ℝ≥0
-  one_le : 1 ≤ M
-  traceTest : ∀ {A B : C} (f : A ⟶ B), f ≠ 0 →
-    ∃ g : B ⟶ A, 0 < size g ∧ size f * size g ≤ M * w (comparisonTrace ℂ p.iso A (f ≫ g))
-  orth : ∀ (A : C) (i : SimpleClass C), ∃ n,
-    ∃ b : Basis (Fin n) ℂ (i.rep ⟶ A), ∀ f, size f = Finset.univ.sup fun j => w (b.repr f j)
-
-theorem ColumnNorm.frames {A : Type 1} [Category.{0} A] [FusionCategory ℂ A]
-    [Fintype (SimpleClass A)] (c : ColumnNorm A w) (h : IsNonarchimedean w) :
+theorem boundedFrames {A : Type 1} [Category.{0} A] [FusionCategory ℂ A]
+    [Fintype (SimpleClass A)] {p : PivotalStructure A} (c : SourceNorm p w)
+    (h : IsNonarchimedean w) :
     ∃ frame : ∀ U : A, BlockFrame SimpleClass.rep U,
-      (∀ U j, c.size ((frame U).ι j) ≤ 1) ∧ ∀ U j, c.size ((frame U).π j) ≤ c.M :=
-  BlockFrame.exists_bounded c.p w c.size c.M c.traceTest h c.orth
+      (∀ U j, c.r ((frame U).ι j) ≤ 1) ∧ ∀ U j, c.r ((frame U).π j) ≤ c.K :=
+  BlockFrame.exists_bounded p w c.r c.K c.test h c.orth
 
 variable {Allowed : Center C → Prop} (p : PivotalStructure C)
-    (c : ColumnNorm (Center C) w) (h : SourceMoves p c.size)
-    (d : PairMoves ℂ T s c.size Allowed)
+    (c : SourceNorm (centerPivotal p) w) (h : SourceMoves p c.r)
+    (d : PairMoves ℂ T s c.r Allowed)
     (simple : ∀ j : SimpleClass (Center C), Allowed j.rep)
 
 include hw h d simple in
-theorem cleared_of_columnNorm (ha : IsNonarchimedean w) : ∃ z : ℂ, z ≠ 0 ∧ ClearedRows ℂ T s Allowed z := by
+theorem cleared_of_sourceNorm (ha : IsNonarchimedean w) : ∃ z : ℂ, z ≠ 0 ∧ ClearedRows ℂ T s Allowed z := by
   let := SimpleClass.fintype ℂ (Center C)
-  obtain ⟨frame, col, row⟩ := c.frames ha
-  have hm : 0 < c.M := zero_lt_one.trans_le c.one_le
+  obtain ⟨frame, col, row⟩ := boundedFrames c ha
+  have hm : 0 < c.K := zero_lt_one.trans_le c.one_le
   obtain ⟨z, hz, hz'⟩ := exists_pow_between_of_finitePlace v w hw 1 (by decide)
     (one_div_pos.mpr hm)
   rw [pow_one] at hz hz'
-  exact ⟨z, (w.pos_iff.mp hz), rows_of_frame ℂ T s z c.size w c.M
+  exact ⟨z, (w.pos_iff.mp hz), rows_of_frame ℂ T s z c.r w c.K
     ((le_div_iff₀ hm).mp hz') c.scalar simple (d.lift h) frame col row⟩
 
 variable [Fintype (SimpleClass C)] (gen : Allowed (centralGenerator C))
@@ -105,7 +92,7 @@ theorem trace_le (hs : t.norm.DirectSumBounds) (hl : t.norm.HasScalarLifts B₀)
     {U : Center C} (hU : Allowed U) :
     t.norm.size (actionPartialTrace r (action ℂ T U.1)) ≤ 1 :=
   trace_le_of_rows T t v hw p c h d simple gen hs hl
-    (cleared_of_columnNorm T v hw p c h d simple t.norm_nonarchimedean) hU
+    (cleared_of_sourceNorm T v hw p c h d simple t.norm_nonarchimedean) hU
 
 include hw h d simple gen in
 theorem contractive (hp : p.IsSpherical)
