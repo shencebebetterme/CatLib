@@ -4,6 +4,7 @@ module
 public import CatLib.Analysis.SphericalLaplacian
 public import CatLib.CategoryTheory
 public import CatLib.CommutativeAlgebra.DivisorReduction
+public import CatLib.CommutativeAlgebra.FreeThickenings
 public import CatLib.GroupTheory
 public import CatLib.LinearAlgebra
 public import CatLib.NumberTheory

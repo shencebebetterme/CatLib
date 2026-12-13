@@ -1,6 +1,13 @@
 module
 
 public import CatLib.ConformalBlocks.Monodromy
+import CatLib.ConformalBlocks.LogarithmicResidues
+import CatLib.Modular.AlgebraicGaussSums
+import Mathlib.Algebra.Homology.QuasiIso
+import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
+import Mathlib.LinearAlgebra.Projection
+import Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous
+import Mathlib.Topology.Covering.FundamentalGroupCircle
 public import CatLib.ConformalBlocks.KnizhnikZamolodchikov
 public import CatLib.LieTheory.EnvelopingAlgebra.SplitCasimir
 public import CatLib.ModularFunctor.SurfaceBlocks
@@ -52,6 +59,15 @@ example : ContractibleSpace UpperHalfPlane := inferInstance
 -- undecorated moduli space on the locus without automorphisms.
 -- Theorem 6.1.6 · p. 143. Statement only. T_{g,n} is contractible, the pure mapping class
 -- action is holomorphic with finite stabilizers, and its orbit space is connected M_{g,n}.
+-- In the unpointed torus model of 6.1.3, positive determinant gives
+-- holomorphy. Proper discontinuity gives finite stabilizers and the orbit
+-- space is connected. The analytic moduli interpretation remains separate.
+#check UpperHalfPlane.mdifferentiable_smul
+open scoped UpperHalfPlane MatrixGroups in
+example (z : ℍ) : (MulAction.stabilizer 𝒮ℒ z : Set 𝒮ℒ).Finite :=
+  ProperlyDiscontinuousSMul.finite_stabilizer z
+open scoped UpperHalfPlane MatrixGroups in
+example : ConnectedSpace (Quotient (MulAction.orbitRel 𝒮ℒ ℍ)) := inferInstance
 -- Remark 6.1.7 · p. 143. The coarse space is irreducible and quasiprojective over ℂ.
 -- The stabilizer is the pointed curve's automorphism group.
 -- Theorem 6.1.8 · p. 143. Statement only. M_{g,n} is a coarse moduli space. A proper
@@ -96,6 +112,15 @@ example (q z s : ℂ) : z ^ 2 * (q * s ^ 2) = q * (z * s) ^ 2 := by ring
 
 -- Lemma 6.2.5 · p. 150. Statement only. At a one-node curve the normal line to the
 -- boundary is canonically the tensor product of the two branch tangent lines, by x y = q.
+-- The clutching tensor never vanishes. This checks the linear algebra
+-- independently of the construction of the normal bundle on the stack.
+open scoped TensorProduct in
+example {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
+    (v : V) (w : W) (hv : v ≠ 0) (hw : w ≠ 0) : v ⊗ₜ[ℂ] w ≠ 0 := by
+  obtain ⟨φ, hφ⟩ := Module.Projective.exists_dual_eq_one ℂ hv
+  intro h
+  have e := congrArg (TensorProduct.lid ℂ W) (congrArg (φ.rTensor W) h)
+  exact hw (by simpa [hφ] using e)
 -- Remark 6.2.6 · p. 150. With k nodes, their k smoothing lines sum to the normal space
 -- of the intersection stratum.
 -- (6.2.7)–(6.2.11) · p. 151. Clutching identifies the two marks and tensors their tangent
@@ -117,6 +142,11 @@ example (q z s : ℂ) : z ^ 2 * (q * s ^ 2) = q * (z * s) ^ 2 := by ring
 -- Residues on each smooth branch have locally constant conjugacy class. Under (6.3.4),
 -- all residue eigenvalue differences avoid nonzero integers and a positive circuit
 -- acts by exp(−2πi Resᵢ ∇), in a suitable common identification.
+-- The winding number handles a single circle. The derivative and turn
+-- formulas give the scalar logarithmic system on the covering coordinate.
+#check AddCircle.windingNumberIso
+#check logHorizontal_deriv
+#check logHorizontal_turn
 -- Example 6.3.3 · p. 154. For ∇=d−[[0,0],[z,1]] dz/z, one solution is (1,z log z).
 -- In w=log z its derivative and continuation show precisely where the logarithm survives
 -- despite exp(2πi A(0))=1.
@@ -132,6 +162,9 @@ example (q z s : ℂ) : z ^ 2 * (q * s ^ 2) = q * (z * s) ^ 2 := by ring
 -- logarithmic extension in a regular-singular meromorphic class whose residue eigenvalues
 -- belong to that section.
 -- Corollary 6.3.9 · p. 155. Statement only. Every such class has a nonresonant log representative.
+-- Once a logarithmic extension with the chosen representatives exists,
+-- the nonresonance condition follows from the section property.
+#check residueSection_nonresonant
 -- Theorem 6.3.10 · p. 155. Statement only. Regularity along the smooth part of a normal
 -- crossings divisor implies regularity along the whole divisor.
 -- Theorem 6.3.11 · p. 155. Statement only. A holomorphic flat bundle on the complement
@@ -153,6 +186,10 @@ example (q z s : ℂ) : z ^ 2 * (q * s ^ 2) = q * (z * s) ^ 2 := by ring
 -- Lemma 6.3.17 · p. 158. Statement only. For transverse divisors meeting at a point
 -- on a surface, the iterated normal bundles identify canonically with its tangent
 -- plane. The two iterated specializations are canonically isomorphic.
+-- For complementary tangent lines the normal to either line is the
+-- other line, and their direct sum recovers the tangent plane.
+#check Submodule.quotientEquivOfIsCompl
+#check Submodule.prodEquivOfIsCompl
 
 /-! ### 6.4. Complex-analytic modular functors -/
 
@@ -233,6 +270,9 @@ example (q z s : ℂ) : z ^ 2 * (q * s ^ 2) = q * (z * s) ^ 2 := by ring
 #check Module.Basis.exteriorPower
 -- Lemma 6.7.2 · p. 167. Statement only. A quasi-isomorphism of bounded complexes of
 -- vector bundles induces an isomorphism of their determinant lines.
+-- On homology in each degree Mathlib provides the induced isomorphism.
+-- The alternating determinant comparison for complexes is still needed.
+#check isoOfQuasiIsoAt
 -- Remark 6.7.3 · p. 168. The determinant normally includes a parity recording signs.
 -- Definition 6.7.4 · p. 168. For π:C→S set Q=det Rπ_*O_C. On a smooth connected
 -- fiber this is the dual of det H¹(C,O_C), canonically trivial in genus zero.
@@ -253,12 +293,17 @@ example (q z s : ℂ) : z ^ 2 * (q * s ^ 2) = q * (z * s) ^ 2 := by ring
 -- a determinant representative removes the choice of sign.
 -- Theorem 6.7.12 · p. 171. Statement only. A topological modular functor of multiplier
 -- K and a complex modular functor of charge a are equivalent for K=exp(πia).
+#check exists_chargeMultiplier_iff
 #check chargeMultiplier_eq_iff
 -- Corollary 6.7.13 · p. 171. Statement only. Each complex modular tensor category gives
 -- a complex modular functor with exp(πia)=p⁺/p⁻. Conversely the functor yields weak
 -- ribbon structure, modular with that ratio under rigidity. EGNO computes both sums
 -- by evaluating the same expression at twists and inverse twists.
 #check modularGaussSum
+-- For a modular input the product is the nonzero global dimension.
+-- Thus the ratio is nonzero and admits an additive charge as above.
+#check FusionCenter.positive_mul_negativeGaussSum
+#check FusionCenter.ribbonGlobalDimension_ne_zero_over
 -- (6.7.10) · p. 171. For rational conformal field theories the announced relation is
 -- a=c/2 and hence K=exp(πic/2). Chapter 7 establishes the WZW case.
 
