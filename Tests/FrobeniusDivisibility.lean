@@ -80,6 +80,9 @@ end
 #print axioms FullFiber.lagrangian
 #print axioms FullFiber.modular_lagrangian
 #print axioms FullFiber.modular_localized_simple
+#print axioms FullFiber.modular_localized
+#print axioms FullFiber.lemma24
+#print axioms FullFiber.modular_high_degree
 #print axioms FiberPairing.cup_mul
 
 #print axioms invariant_of_epic_mul

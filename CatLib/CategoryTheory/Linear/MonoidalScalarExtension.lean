@@ -2,10 +2,10 @@ module
 
 public import CatLib.CategoryTheory.Linear.ScalarExtension
 
-/-! # Tensoring over the extended field
+/-! # Tensoring over a commutative extension algebra
 
 The canonical inclusion is strict monoidal and braided. Tensoring in
-either variable commutes with the action of the larger field.
+either variable commutes with the action of the extension algebra.
 -/
 
 @[expose] public section
@@ -16,7 +16,7 @@ open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] linear
 
-variable {K L C : Type*} [Field K] [Field L] [Algebra K L]
+variable {K L C : Type*} [Field K] [CommRing L] [Algebra K L]
   [Category* C] [Preadditive C] [Linear K C] [MonoidalCategory C]
   [MonoidalPreadditive C] [MonoidalLinear K C]
 local notation "D" => ScalarExtension K L C

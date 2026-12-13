@@ -140,6 +140,15 @@ The homological localization and the four-point period argument are open.
 #check FullFiber.reverseProductTwist_colors
 #check FullFiber.modular_lagrangian
 #check FullFiber.modular_localized_simple
+#check FullFiber.modular_localized
+#check FullFiber.modular_free
+#check RingExtension.isIso_of_reduce
+#check RingExtension.separable_of_etale
+#check BraidCoinvariants.BaseColumns.evalHom_product
+#check BraidCoinvariants.BaseColumns.isMonHom_generator
+#check FullFiber.lemma24
+#check ColoredBraid.high_degree_mem_range
+#check FullFiber.modular_high_degree
 #check BraidCoinvariants.exists_power_smul_mem_columns_of_fiber
 #check Hochschild.boundaryOne_comp_boundaryTwo
 #check Hochschild.boundaryTwo_comp_boundaryThree

@@ -18,7 +18,7 @@ open CategoryTheory MonoidalCategory LinearTensorProduct
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency false
 
-variable {K L C : Type*} [Field K] [Field L] [Algebra K L]
+variable {K L C : Type*} [Field K] [CommRing L] [Algebra K L]
   [Category* C] [Preadditive C] [Linear K C]
 local notation "D" => ScalarExtension K L C
 
@@ -62,7 +62,7 @@ def of : C ⥤ D where
 instance : (of K L C).Additive where
   map_add := TensorProduct.tmul_add _ _ _
 
-instance : (of K L C).Faithful where
+instance [Nontrivial L] : (of K L C).Faithful where
   map_injective {X Y} f g h := by
     apply sub_eq_zero.mp
     apply (Module.FaithfullyFlat.one_tmul_eq_zero_iff (A := L) (R := K) _ _).mp
