@@ -64,6 +64,13 @@ theorem theorem11_of_center_inputs (h : AllCenterInputs) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   divisibility_of_center_inputs h C s X u
 
+/-- The source, word norm, mate bounds and simultaneous lifts in the
+matrix product are constructed. The remaining compatibility condition
+concerns the target presentations for this source. -/
+theorem theorem11_of_target_presentations (h : RecoupledCenter.AllInputs) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  RecoupledCenter.divisibility h C s X u
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -607,6 +614,13 @@ representing object and central action. The scalar lifts follow from
 #check RecoupledCenter.factor_ne
 #check RecoupledCenter.factor_le
 #check RecoupledCenter.source
+#check IntegralPresentation.prod
+#check IntegralPresentation.close
+#check PairSource.accepts
+#check PairSource.cleared
+#check PairSource.contractive
+#check RecoupledCenter.exceptional
+#check RecoupledCenter.divisibility
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

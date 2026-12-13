@@ -37,6 +37,10 @@ example (h : LocalConstructions) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_local_constructions s X u h
 
+example (h : RecoupledCenter.AllInputs) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_target_presentations s X u h
+
 example [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_braided s X u
@@ -64,6 +68,7 @@ end
 #print axioms Palcoux.theorem11_of_exceptional_traces
 #print axioms Palcoux.theorem11_of_local_constructions
 #print axioms Palcoux.theorem11_of_center_inputs
+#print axioms Palcoux.theorem11_of_target_presentations
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -552,6 +557,13 @@ end
 #print axioms RecoupledCenter.factor_ne
 #print axioms RecoupledCenter.factor_le
 #print axioms RecoupledCenter.source
+#print axioms IntegralPresentation.prod
+#print axioms IntegralPresentation.close
+#print axioms PairSource.accepts
+#print axioms PairSource.cleared
+#print axioms PairSource.contractive
+#print axioms RecoupledCenter.exceptional
+#print axioms RecoupledCenter.divisibility
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

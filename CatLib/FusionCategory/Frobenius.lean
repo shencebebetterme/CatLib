@@ -166,6 +166,7 @@ public import CatLib.FusionCategory.Frobenius.InverseCoordinates
 public import CatLib.FusionCategory.Frobenius.LatticeTransfer
 public import CatLib.FusionCategory.Frobenius.LeftColumns
 public import CatLib.FusionCategory.Frobenius.LeftProjection
+public import CatLib.FusionCategory.Frobenius.LiftClosure
 public import CatLib.FusionCategory.Frobenius.LiftedRows
 public import CatLib.FusionCategory.Frobenius.LimitAbsolute
 public import CatLib.FusionCategory.Frobenius.LimitBalls
@@ -287,6 +288,8 @@ public import CatLib.FusionCategory.Frobenius.SumNorm
 public import CatLib.FusionCategory.Frobenius.SumTensor
 public import CatLib.FusionCategory.Frobenius.SumTest
 public import CatLib.FusionCategory.Frobenius.Tangle
+public import CatLib.FusionCategory.Frobenius.TargetPairs
+public import CatLib.FusionCategory.Frobenius.TargetPlaces
 public import CatLib.FusionCategory.Frobenius.TensorAxes
 public import CatLib.FusionCategory.Frobenius.TensorBalance
 public import CatLib.FusionCategory.Frobenius.TensorCommutant
