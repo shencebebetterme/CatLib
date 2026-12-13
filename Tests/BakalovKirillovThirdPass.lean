@@ -7,6 +7,7 @@ import CatLib.Modular.VerlindePresentation
 import CatLib.Models.GradedVec.Twist.DoubleTransport
 import CatLib.TensorCategory.Ribbon.Alcove
 import CatLib.CategoryTheory.Monoidal.Duality.WeakContraction
+import CatLib.CategoryTheory.Monoidal.Duality.UnitChannel
 import CatLib.ModularFunctor.SewingMatrices
 import CatLib.ModularFunctor.SewingCoherence
 import CatLib.ConformalBlocks.TangentCoordinates
@@ -48,6 +49,7 @@ example (x : Fin 3 → ℂ) (n : Fin 3 → ℤ) :
 #print axioms VerlindePresentation.quotient
 #print axioms ModularFunctor.twoPointSupport_counterexample
 #print axioms ModularFunctor.Sewing.flatten_unique
+#print axioms WeakRigidity.rigid_iff_all_unitChannels
 #print axioms rigidOfCompositionSewing
 #print axioms ConformalBlocks.charge_of_surgery
 #print axioms ConformalBlocks.ellipticCoordinate_pole_not_mem

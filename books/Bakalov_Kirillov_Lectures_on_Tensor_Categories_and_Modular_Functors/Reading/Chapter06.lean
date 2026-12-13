@@ -1,7 +1,13 @@
 module
 
 public import CatLib.ConformalBlocks.Monodromy
-import CatLib.ConformalBlocks.LogarithmicResidues
+import CatLib.ConformalBlocks.CentralCharge
+import CatLib.ConformalBlocks.TangentCoordinates
+import CatLib.CategoryTheory.Monoidal.ArtinBraid
+import CatLib.ConformalBlocks.NormalCrossingMonodromy
+import CatLib.ConformalBlocks.ColatticeDeterminant
+import CatLib.ConformalBlocks.NodeCharts
+import CatLib.ConformalBlocks.SewingTensor
 import CatLib.Modular.AlgebraicGaussSums
 import Mathlib.Algebra.Homology.QuasiIso
 import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
@@ -68,6 +74,17 @@ example (z : ℍ) : (MulAction.stabilizer 𝒮ℒ z : Set 𝒮ℒ).Finite :=
   ProperlyDiscontinuousSMul.finite_stabilizer z
 open scoped UpperHalfPlane MatrixGroups in
 example : ConnectedSpace (Quotient (MulAction.orbitRel 𝒮ℒ ℍ)) := inferInstance
+-- For the sphere with three ordered points normalized to 0, 1 and ∞,
+-- the logarithms of the three tangent decorations give a contractible
+-- chart. The integer translations are free and holomorphic. The fibers
+-- of the quotient map are exactly their orbits. Identifying the deck
+-- group with geometric mapping classes is an additional step.
+#check decoratedTriple
+#check tangentShift_add
+#check tangentShift_free
+#check tangentShift_holomorphic
+#check tangentCoordinates_fiber
+#check tangentCoordinates_quotient
 -- Remark 6.1.7 · p. 143. The coarse space is irreducible and quasiprojective over ℂ.
 -- The stabilizer is the pointed curve's automorphism group.
 -- Theorem 6.1.8 · p. 143. Statement only. M_{g,n} is a coarse moduli space. A proper
@@ -121,6 +138,10 @@ example {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module �
   intro h
   have e := congrArg (TensorProduct.lid ℂ W) (congrArg (φ.rTensor W) h)
   exact hw (by simpa [hφ] using e)
+-- In nonlinear formal coordinates the mixed first jet transforms by the
+-- product of both branch derivatives. Identifying these charts with the
+-- stack's normal bundle still requires the nodal deformation theorem.
+#check plumbing_mixed_first_jet
 -- Remark 6.2.6 · p. 150. With k nodes, their k smoothing lines sum to the normal space
 -- of the intersection stratum.
 -- (6.2.7)–(6.2.11) · p. 151. Clutching identifies the two marks and tensors their tangent
@@ -131,6 +152,9 @@ example {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module �
 -- Nested insertions obey the following chart identity. For disjoint pairs the geometric
 -- gluings commute up to canonical isomorphism, via the two-node stratum (Statement only).
 #check sewingChart_assoc
+-- In a common affine chart the two local node equations commute as algebra
+-- quotients, fixing the classes of all functions from the original chart.
+#check swapPlumbingEquations_mk
 
 /-! ### 6.3. Connections with regular singularities -/
 
@@ -147,6 +171,11 @@ example {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module �
 #check AddCircle.windingNumberIso
 #check logHorizontal_deriv
 #check logHorizontal_turn
+-- The real torus of the punctured chart has k independent winding numbers.
+-- In a simultaneous constant-residue model every deck factor is computed
+-- on a common fiber; reduction of a varying flat system remains.
+#check torusWinding
+#check commutingResidues_turn
 -- Example 6.3.3 · p. 154. For ∇=d−[[0,0],[z,1]] dz/z, one solution is (1,z log z).
 -- In w=log z its derivative and continuation show precisely where the logarithm survives
 -- despite exp(2πi A(0))=1.
@@ -165,6 +194,11 @@ example {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module �
 -- Once a logarithmic extension with the chosen representatives exists,
 -- the nonresonance condition follows from the section property.
 #check residueSection_nonresonant
+-- For diagonal systems integral monomial gauges explicitly put all residues
+-- in the half-open strip, where no two differ by a nonzero integer.
+#check stripResidue_gauge
+#check stripResidue_re
+#check stripResidue_nonresonant
 -- Theorem 6.3.10 · p. 155. Statement only. Regularity along the smooth part of a normal
 -- crossings divisor implies regularity along the whole divisor.
 -- Theorem 6.3.11 · p. 155. Statement only. A holomorphic flat bundle on the complement
@@ -190,6 +224,9 @@ example {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module �
 -- other line, and their direct sum recovers the tangent plane.
 #check Submodule.quotientEquivOfIsCompl
 #check Submodule.prodEquivOfIsCompl
+-- The normal circuits commute in the constant transverse logarithmic
+-- model. Commutation of specialization on arbitrary connections remains.
+#check commutingResidues_turn_commute
 
 /-! ### 6.4. Complex-analytic modular functors -/
 
@@ -211,6 +248,10 @@ example {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module �
 -- p⁺/p⁻=1 when rigid. EGNO supplies the nonsingularity predicate.
 #check surfaceBlock
 #check surfaceBlock_verlinde
+-- The braid action on tensor powers satisfies the Artin relations. On
+-- the vacuum torus, equality of the two Gauss sums removes the anomaly.
+#check ArtinBraid.action
+#check vacuumTorus_zeroCharge
 #check RibbonStructure.IsModular
 -- Remark 6.4.5 · p. 160. Putting the dual of W at infinity identifies these blocks with
 -- Hom(W,W₁⊗⋯⊗Wₙ), with tangent −∂_(1/z) at infinity.
@@ -237,6 +278,10 @@ example {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module �
 -- over dominant weights λ, on the invariant tensors of the two components. The
 -- nonresonance argument for Casimir residues is checked below.
 #check rationalResidues_nonresonant
+-- Each finite-dimensional factor supplies a basis-independent sewing
+-- tensor annihilated by the diagonal Lie action.
+#check sewingTensor_eq_sum
+#check sewingTensor_lie_zero
 -- Proposition 6.5.4 · p. 164. Statement only. The resulting weakly rigid tensor
 -- structure is the Drinfeld structure of §1.4 and in particular is rigid.
 
@@ -273,6 +318,10 @@ example {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module �
 -- On homology in each degree Mathlib provides the induced isomorphism.
 -- The alternating determinant comparison for complexes is still needed.
 #check isoOfQuasiIsoAt
+-- Degreewise isomorphisms on cohomology give the map on the full tensor of
+-- even determinants and the dual tensor of odd determinants. Comparing
+-- this tensor canonically with the determinant of the terms is still open.
+#check gradedDeterminantEquiv
 -- Remark 6.7.3 · p. 168. The determinant normally includes a parity recording signs.
 -- Definition 6.7.4 · p. 168. For π:C→S set Q=det Rπ_*O_C. On a smooth connected
 -- fiber this is the dual of det H¹(C,O_C), canonically trivial in genus zero.
@@ -295,11 +344,19 @@ example {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module �
 -- K and a complex modular functor of charge a are equivalent for K=exp(πia).
 #check exists_chargeMultiplier_iff
 #check chargeMultiplier_eq_iff
+-- The generator condition determines the action at all integer windings
+-- and computes the projective factor of a product in any local section.
+#check central_charge_iff
+#check charge_section_product
 -- Corollary 6.7.13 · p. 171. Statement only. Each complex modular tensor category gives
 -- a complex modular functor with exp(πia)=p⁺/p⁻. Conversely the functor yields weak
 -- ribbon structure, modular with that ratio under rigidity. EGNO computes both sums
 -- by evaluating the same expression at twists and inverse twists.
 #check modularGaussSum
+-- Squaring the normalized surgery anomaly removes the choice of square
+-- root. Its additive charges form a single coset of the even integers.
+#check surgeryAnomaly_square
+#check charge_of_surgery
 -- For a modular input the product is the nonzero global dimension.
 -- Thus the ratio is nonzero and admits an additive charge as above.
 #check FusionCenter.positive_mul_negativeGaussSum

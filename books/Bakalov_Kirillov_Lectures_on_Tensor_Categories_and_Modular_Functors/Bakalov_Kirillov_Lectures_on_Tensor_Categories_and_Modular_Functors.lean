@@ -29,11 +29,16 @@ The accompanying `Coverage.md` reviews every remaining marker from revision
 scope of each match. The second review follows the 84 partial entries at
 `e9d4911`. It includes the arbitrary-rank affine orbit and sign calculations
 in §3.3, rational splitting for the torus and the Lie-generator proof in §7.3.
+The third review follows all 75 entries unchanged at `a4e8255`. It separates
+proofs of the printed claim from deductions with unproved inputs and from
+special cases. See 5.3.9 and 7.2.2 for corrections to the printed arguments.
 
 ## Where the proofs live
 
 * Chapters 1–2 use CatLib's strictification, quantum group and ribbon infrastructure.
   `CatLib.LieTheory.EnvelopingAlgebra.SplitCasimir` proves the infinitesimal braid relation.
+  `CatLib.LieTheory.KZCurvature` proves flatness on finite configuration spaces.
+  `CatLib.LieTheory.HighestWeight.ClebschGordan` treats the integral character ring.
   `CatLib.TensorCategory.Ribbon.DrinfeldComparison` accounts for the direction of ψ.
   The analytic KZ construction, Drinfeld–Kohno equivalence and ribbon-tangle
   evaluation theorem remain open.
@@ -42,7 +47,8 @@ in §3.3, rational splitting for the torus and the Lie-generator proof in §7.3.
   linear lift in this convention. `ComplexHopfLink` proves the complex cubic
   identities before imposing invertibility. `EncirclingProjector` and `HopfLinkEquiv`
   give the two-strand projector and the scalar-extended fusion algebra.
-  The finite group double uses the center of graded vector spaces. The general
+  `CatLib.Models.GradedVec.Twist.DoubleTransport` proves the transporter formula
+  and the dual-label theorem in the center model of the finite group double. The general
   tilting quotient is open, with separate results for the negligible ideal,
   the level-two quantum trace quotient and the SU(2) categories at every level.
 * Chapters 4–5 use the modular-group presentation, the handle vacuum, sewing

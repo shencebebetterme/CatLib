@@ -1,5 +1,9 @@
 module
 
+public import CatLib.CategoryTheory.Monoidal.ArtinBraid
+public import CatLib.LieTheory.KZCurvature
+public import CatLib.HopfAlgebra.Quantum.HighestTensorWeight
+public import CatLib.Modular.SlTwo.GenericParameter
 public import CatLib.CategoryTheory.CoherentFamily
 public import CatLib.RepresentationTheory.DoubleCharacters
 public import CatLib.ConformalBlocks.KnizhnikZamolodchikov
@@ -124,7 +128,12 @@ end
 -- Theorem 1.2.2 (Artin) · p. 16. Statement only for the topological presentation.
 -- Adjacent crossings bᵢ generate Bₙ, with bᵢbⱼ = bⱼbᵢ for |i−j| > 1 and
 -- bᵢbᵢ₊₁bᵢ = bᵢ₊₁bᵢbᵢ₊₁. The latter identity in a braided category is checked.
-#check BraidedCategory.yang_baxter
+-- The presented group acts on tensor powers and maps onto the endpoint permutation group.
+#check ArtinBraid.GroupOn
+#check ArtinBraid.crossing_distant
+#check ArtinBraid.crossing_braid
+#check ArtinBraid.endpointPerm_surjective
+#check ArtinBraid.action_generator
 
 -- Definition 1.2.3 · pp. 16–17. A natural crossing of ordered tensor factors
 -- determines structural isomorphisms depending only on the represented braid.
@@ -140,6 +149,8 @@ end
 #check BraidedCategory.hexagon_reverse
 -- Evaluation also transports the braiding to the strict category of words.
 #check Strictification.evaluation_braiding
+-- All words representing the same algebraic braid act identically on the tensor power.
+#check ArtinBraid.action
 
 -- Definition 1.2.7 · p. 18. A second crossing in the opposite order cancels the first.
 #check SymmetricCategory.symmetry
@@ -179,6 +190,11 @@ end
 -- For an ordinary universal R-matrix EGNO constructs the crossing and its braided axioms.
 #check ModuleRep.braidingIso
 #check ModuleRep.braidedCategory
+-- The coproduct adds total weights and annihilates tensors of highest vectors by Eᵢ.
+-- Any existing crossing intertwines the toral actions and hence preserves total weight.
+#check QuantumGroup.tensor_hasWeight
+#check QuantumGroup.tensor_annihilated_E
+#check QuantumGroup.hasWeight_map
 
 -- (1.3.16–18) and Theorem 1.3.2 (Lusztig) · p. 21. Statement only. Specialize the
 -- divided-power integral form at q = exp(πi/(mκ)), where m is the ratio of squared root
@@ -186,6 +202,9 @@ end
 -- dominant integral weights and tensor multiplicities as for the classical Lie algebra.
 -- For q² of infinite order every explicit sl₂ Weyl string is simple.
 #check SlTwo.weylString_invariantSubspaces
+-- At precisely BK's parameter, κ outside ℚ forces the square of q to have infinite order.
+#check SlTwo.orderOf_exp_parameter_sq
+#check SlTwo.irrational_weylString_simple
 
 -- Remark 1.3.3 · p. 21. The classical fusion ring does not characterize the monoidal
 -- structure. The text states the ±κ equivalence criterion for slₙ. Its literal parameter
@@ -229,12 +248,18 @@ end
 -- Theorem 1.4.6 (Drinfeld, Kazhdan–Lusztig) · p. 23. Statement only. This KZ category
 -- and the type-one quantum-group category at q = exp(πi/(mκ)) are braided equivalent.
 
--- Lemma 1.4.7 · p. 23. Statement only for analytic flatness and local existence.
+-- Lemma 1.4.7 · p. 23. Statement only for the local horizontal extension.
 -- On the configuration space of distinct zᵢ,
 -- κ∂ᵢf = ∑ⱼ≠ᵢ Ωᵢⱼ f/(zᵢ−zⱼ) is flat: each fiber vector has a unique local horizontal
 -- extension. The infinitesimal braid relation [Ω₁₂+Ω₁₃,Ω₂₃]=0 enters the curvature.
 -- The Belavin–Drinfeld classification gives Ω/(z−w) as the singular part, up to equivalence.
 #check LieTheory.splitCasimir_infinitesimal_braid
+-- For symmetric residues satisfying the infinitesimal braid and disjointness
+-- relations, the off-diagonal derivatives agree and the commutator vanishes.
+-- This gives zero curvature on every finite configuration, with 1/κ in the residues.
+#check LieTheory.KZ.bracket_zero
+#check LieTheory.KZ.partial_coefficient
+#check LieTheory.KZ.curvature_zero
 
 -- Remark 1.4.8 · pp. 24–25. Solutions are translation invariant; under simultaneous
 -- dilation by c they acquire the factor c^(∑ᵢ<ⱼ Ωᵢⱼ/κ) on the chosen branch.

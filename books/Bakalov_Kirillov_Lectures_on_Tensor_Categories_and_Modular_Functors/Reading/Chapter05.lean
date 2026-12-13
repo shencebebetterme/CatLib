@@ -1,6 +1,14 @@
 module
 
 public import CatLib.ModularFunctor.SurfaceBlocks
+public import CatLib.ModularFunctor.SewingCoherence
+public import CatLib.ModularFunctor.VacuumTorus
+public import CatLib.ModularFunctor.SewingMatrices
+public import CatLib.ModularFunctor.TorusCubic
+public import CatLib.CategoryTheory.LabeledFibers
+public import CatLib.CategoryTheory.Semisimple.CompositionSewing
+public import CatLib.CategoryTheory.Monoidal.Duality.WeakContraction
+public import CatLib.CategoryTheory.Monoidal.Duality.UnitChannel
 public import CatLib.ModularFunctor.HandleBlocks
 public import CatLib.Modular.ProjectiveActionOver
 public import CatLib.CategoryTheory.Semisimple.FiniteFunctorAdjoint
@@ -73,6 +81,8 @@ discussion resumes in the middle of 5.1.5 on p. 95.
 -- Example 5.1.11 · p. 96. Statement only. Γ₁,₁ has presentation ⟨s,t | (st)³=s²⟩;
 -- s² is central and s⁴ is the inverse boundary twist.
 #check square_commutes_of_torus_relation
+-- Substitution u=t⁻¹ and v=tst converts the cubic presentation to the three-strand braid relation.
+#check torusBraidGenerators
 -- Example 5.1.12 · p. 97. Statement only. Compactly supported mapping classes of the
 -- plane with n tangent-marked points form the framed braid group ℤⁿ ⋊ Bₙ, with the
 -- braid permuting coordinates.
@@ -124,6 +134,7 @@ discussion resumes in the middle of 5.1.5 on p. 95.
 -- Example 5.2.9 · p. 107. Statement only for the presentation by moves. On the
 -- one-holed torus (ST)³ = S², S²T = TS² and S⁴ is the inverse boundary twist.
 #check square_commutes_of_torus_relation
+#check torusBraidGenerators
 -- Theorem 5.2.10 · pp. 107–108. Statement only. In arbitrary genus, adjoining
 -- the S-move and relations MF8–MF9 gives a connected and simply connected complex.
 
@@ -155,6 +166,10 @@ discussion resumes in the middle of 5.1.5 on p. 95.
 #check tensorLeftHomEquiv
 #check RibbonStructure
 #check rigidWeakDual
+-- In represented blocks sewing through the simple cut is the sum of compositions.
+-- It is an isomorphism for a finite split simple-label set.
+#check Semisimple.compositionSewEquiv
+#check Semisimple.compositionSew_single
 -- Definition 5.3.4 · p. 111. A weak dual corepresents X ↦ Hom(𝟙,V⊗X). Weak rigidity
 -- requires this assignment to give a contravariant equivalence. Applying the Hom
 -- equivalence to the identity supplies a coevaluation. Rigidity supplies weak duals.
@@ -180,35 +195,68 @@ def SemisimpleWeakRigidityQuestion (C : Type*) [Category* C] [Abelian C] [Monoid
 -- give the expected representing objects when they already exist.
 #check Semisimple.corepresentable
 #check rigidWeakDual
+#check Semisimple.compositionSewEquiv
 -- Lemma 5.3.9 · p. 112. Statement only (MS data). There is an involution i ↦ i*
 -- with dim⟨Vᵢ,Vⱼ⟩ = δᵢ,ⱼ* and R ≅ ⨁ᵢ Vᵢ ⊠ Vᵢ*. EGNO proves the involution under
 -- the stronger hypothesis that the starting category is already fusion.
 #check fusionDualClass_involutive
 #check fusionMultiplicity_unit
+-- In the finite matrix argument, ABA=A gives the stated involution when the sewing
+-- matrix B also has full support. Full support of A alone, as assumed in the printed
+-- matrix exercise, is insufficient: A can be all ones with B=diag(1,0).
+#check sewingMatrices_eq_involution
+#check twoPointSupport_counterexample
 -- Lemma 5.3.10 · p. 113. Statement only. All composites of the flattening maps
 -- (5.3.10) from a nested tensor word to the flat word agree.
+-- Index the internal cuts by a finite set. The induction reduces arbitrary
+-- removal orders to the squares for two cuts. Realizing those local squares
+-- for the nested and disjoint MS sewing maps remains.
+#check Sewing.changeCut
+#check Sewing.Composite
+#check Sewing.flatten_unique
 -- For the structural maps of an already constructed monoidal category, the coherence
 -- theorem gives a unique composite in the free monoidal category on the letters.
 #check FreeMonoidalCategory.subsingleton_hom
 -- Lemma 5.3.11 · p. 114. Statement only. Flattening A ⊗ (𝟙 ⊗ B) and deleting the
 -- unit commute in the reconstruction from MS data.
+-- Present each comparison as G⁻¹ followed by sewing. A common two-cut
+-- refinement gives the triangle once its three sewing orders are identified.
+#check Sewing.deleteUnit
 -- For structural unitors and associators of an existing monoidal category this is the triangle.
 #check MonoidalCategory.triangle
 -- Corollary 5.3.12 · p. 114. Statement only for the reconstruction: the unitors
 -- obtained from (5.3.13) obey the triangle. The required equation in Mathlib is:
 #check MonoidalCategory.triangle
--- Proposition 5.3.13 · pp. 115–116. Statement only. In a semisimple weakly rigid
+-- Proposition 5.3.13 · pp. 115–116. In a semisimple weakly rigid
 -- category with V** ≅ V, project id ⊗ i_Vᵢ : Vᵢ* → (Vᵢ* ⊗ Vᵢ) ⊗ Vᵢ* onto the
 -- unit channel of the first pair. The resulting aᵢ : 𝟙 → Vᵢ* ⊗ Vᵢ is nonzero
 -- for every i iff the category is rigid.
 -- In an already rigid semisimple category, an isomorphism of a simple to its
 -- double dual has nonzero left quantum trace (EGNO, Proposition 4.8.4).
 #check leftQuantumTrace_ne_zero_of_semisimple
--- Proposition 5.3.14 · p. 116. Statement only. If sewing on the reconstructed Hom
+-- When the evaluation and simple endomorphism spaces are one-dimensional, a nonzero
+-- choice of unit projection can be normalized iff its projected weak cup is nonzero.
+#check WeakRigidity.exists_contraction_iff_projectedCup_ne_zero
+-- For the general test, a double-dual identification splits off the unit
+-- before any rigidity assumption. Composing the first pair with a
+-- projection p onto this summand records the coefficient as an endomorphism
+-- of Vᵢ*. A nonzero endomorphism is invertible, so its inverse normalizes p.
+-- Conversely, when Vᵢ has a right dual the projection corresponds to p by
+-- adjunction. Essential surjectivity of weak duality supplies left duals.
+#check WeakRigidity.unitChannel_exists
+#check WeakRigidity.projectedCup_ne_zero
+#check WeakRigidity.contraction_of_projectedCup
+#check WeakRigidity.rigid_iff_unitChannel
+#check WeakRigidity.rigid_iff_all_unitChannels
+-- Proposition 5.3.14 · p. 116. If sewing on the reconstructed Hom
 -- blocks is contraction by a single e : ⨁ᵢ Vᵢ* ⊗ Vᵢ → 𝟙, its restrictions give
 -- evaluations making the semisimple weakly ribbon category rigid.
--- In the forward direction an exact dual pairing corepresents the two-point block.
-#check rigidWeakDual
+-- Restricting the single morphism to a simple channel gives the pairing e below.
+-- Composition sewing applied to two identities gives the double-cup identity.
+-- Weak corepresentability then gives both snakes, and finite biproducts give all duals.
+#check WeakRigidity.contractsCup_of_composition
+#check WeakRigidity.exactPairingOfContractsCup
+#check rigidOfCompositionSewing
 
 /-! ## 5.4. Modular functors in genus zero and tensor categories -/
 
@@ -221,6 +269,8 @@ def SemisimpleWeakRigidityQuestion (C : Type*) [Category* C] [Abelian C] [Monoid
 -- tensor the block for each complementary sphere, as in (5.4.4).
 #check CoherentFamily.coverEquivalence
 #check blockWithDualAtInfinity
+-- On represented blocks the separating sewing isomorphism composes through each simple.
+#check Semisimple.compositionSewEquiv
 -- Example 5.4.2 · pp. 118–119. On the four-holed sphere F identifies
 -- ⨁ᵢ ⟨A,B,Vᵢ⟩ ⊗ ⟨Vᵢ*,C,D⟩ with ⟨A,B,C,D⟩; Z then gives ⟨D,A,B,C⟩.
 -- Taking dimensions gives the sum of products of the two three-point multiplicities.
@@ -237,6 +287,8 @@ def SemisimpleWeakRigidityQuestion (C : Type*) [Category* C] [Abelian C] [Monoid
 #check FusionCenter.exists_ribbonProjectiveRepresentation_over
 #check surfaceBlock_verlinde
 #check RibbonStructure.IsModular
+-- With p⁺=p⁻, the actual unmarked torus block carries a linear action with unmodified twists.
+#check vacuumTorus_zeroCharge
 -- Lemma 5.5.2 · pp. 120–123. Statement only. Write S ∈ Aut(H) as blocks
 -- Sⱼᵢ : Vᵢ⊗Vᵢ* → Vⱼ⊗Vⱼ*. The twice-holed torus relation MF9 is equivalent to the
 -- ribbon morphism equality (5.5.4) for every triple of simple labels i,j,k.
@@ -248,6 +300,9 @@ def SemisimpleWeakRigidityQuestion (C : Type*) [Category* C] [Abelian C] [Monoid
 #check handleObject
 #check surfaceBlock_verlinde
 #check FusionCenter.exists_ribbonProjectiveRepresentation_over
+-- For the unmarked genus-one space the action is explicitly linear on Hom(𝟙,H).
+#check vacuumTorusCoordinates
+#check vacuumTorus_zeroCharge
 -- Remark 5.5.5 · p. 123. For arbitrary multiplicative central charge the action is
 -- projective. For the unmarked torus CatLib constructs the homomorphism to PGL on
 -- simple labels, sending T to the inverse twist in its matrix convention.
@@ -274,6 +329,10 @@ example {I : Type*} [DecidableEq I] (boundary : Finset I) (a b : I) :
 -- are equivalent, by labeling the total group's boundary sets and reassembling its fibers.
 -- On objects the total set is recovered by taking the disjoint union of fibers.
 #check Equiv.sigmaFiberEquiv
+-- Reassembly by the Grothendieck construction also recovers the arrows, and
+-- relabeling in a groupoid gives a groupoid total space. Tower operations remain.
+#check labeledFiberEquivalence
+#check groupoidOfLabeledFibers
 -- Definition 5.6.7 · p. 126. A tower functor preserves the boundary functor, disjoint
 -- unions and gluing by coherent isomorphisms equivariant under relabeling.
 -- Example 5.6.9 · p. 126. Taking the boundary of an object is a tower functor to Sets.
@@ -346,6 +405,10 @@ example {I : Type*} [DecidableEq I] (boundary : Finset I) (a b : I) :
 #check square_commutes_of_torus_relation
 -- In the closed-torus presentation, squaring s² = γ⁻¹c gives s⁴ = γ⁻².
 #check torus_lift_fourth
+-- In the one-holed presentation the central boundary generator is uniquely γs².
+#check torusLift_eliminate_boundary
+-- The underlying one-holed presentation admits lifts respecting its single cubic relation.
+#check torusCubic_centralExtension_splits
 -- Remark 5.7.8 · p. 133. Statement only. The one-holed torus extension splits; the
 -- closed torus extension splits over ℚ but not ℤ. In genus > 1 the closed surface
 -- extension remains nonsplit over ℚ.
@@ -354,7 +417,8 @@ example {I : Type*} [DecidableEq I] (boundary : Finset I) (a b : I) :
 #check no_splitting_of_torus_fourth_power
 -- In fact every rational central extension of SL₂(ℤ) splits. Lift S
 -- and ST, then correct the fourth and third powers inside the kernel.
--- The one-holed case and the high-genus obstruction remain.
+-- The cubic presentation also splits for every central kernel. The high-genus obstruction remains.
+#check torusCubic_centralExtension_splits
 #check rational_torus_splits
 -- Definition 5.7.9 · p. 133. A charge-κ MF is a representation of extended Teich
 -- with sphere space k, in which the positive central generator acts as κ times identity.
@@ -369,6 +433,8 @@ example {I : Type*} [DecidableEq I] (boundary : Finset I) (a b : I) :
 -- Lego presentation γ is central (MF10) and the square relation in MF8 gains γ⁻¹.
 #check modularGaussSum
 #check CatLib.FusionCenter.positive_mul_negativeGaussSum
+-- Squaring the normalized surgery anomaly gives exactly p⁺/p⁻ for either rank choice.
+#check surgeryAnomaly_square
 #check liftedProduct_centralCharge
 
 /-! ## 5.8. From 2D MF to 3D TQFT -/
@@ -382,6 +448,9 @@ example {I : Type*} [DecidableEq I] (boundary : Finset I) (a b : I) :
 -- Theorem 5.8.2 (Crane) · pp. 137–138. Statement only. Sewing vacuum labels on a
 -- cut system gives a handlebody vector independent of the cuts and invariant under
 -- boundary maps that extend over the handlebody.
+-- For a fixed cut system, meridian twists on any subset of handles fix this vector.
+#check handleVacuum_meridian
+#check handlebodyState_handlewise
 -- (5.8.1) · p. 138. The vacuum pairing of a genus-g splitting is multiplied by
 -- D^(g−1). The checked scalar identity proves invariance under the normalization
 -- change on stabilization given the torus-vacuum pairing s₀₀ = D⁻¹.

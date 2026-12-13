@@ -1,5 +1,12 @@
 module
 
+public import CatLib.HopfAlgebra.Quantum.WeylVectorPivot
+public import CatLib.LieTheory.HighestWeight.ClebschGordan
+public import CatLib.HopfAlgebra.Quantum.InverseRibbonElement
+public import CatLib.TensorCategory.Ribbon.DiagramEvaluation
+public import CatLib.TensorCategory.Ribbon.SkeinCoefficients
+public import CatLib.TensorCategory.Ribbon.BraidClosure
+public import CatLib.HopfAlgebra.FiniteModuleRep.PivotTwist
 public import CatLib.Modular.HopfLink
 public import CatLib.TensorCategory.Ribbon.SimpleDimension
 public import CatLib.TensorCategory.Ribbon.Hierarchy
@@ -84,14 +91,20 @@ example (X Y : C) : GrothendieckRing.of X * GrothendieckRing.of Y =
   simpa only [GrothendieckRing.of_tensor] using GrothendieckRing.of_iso (β_ X Y)
 end
 
--- Example 2.1.10 · p. 32. Statement only for the representation ring identification.
+-- Example 2.1.10 · p. 32. Statement only for passage from the classical
+-- and generic quantum module categories to the formal string basis.
 -- For sl₂, Vₘ⊗Vₙ contains once each Vₖ with |m−n|≤k≤m+n and m+n+k even.
 -- The resulting character ring is ℤ[x,x⁻¹] invariant under inversion; generic q gives
 -- the same ring. For V₂ ⊗ V₃ the occurring highest weights are 1,3,5.
 example : (Finset.range 6).filter (fun k => 1 ≤ k ∧ Even (2 + 3 + k)) = {1, 3, 5} := by decide
--- The Laurent character of each classical sl₂ string and the truncated fusion rule
--- in the level-k category are available separately.
+-- For m ≤ n the product has exactly the terms n−m+2i, 0 ≤ i ≤ m.
+-- The coefficient at n+1 after multiplication by x−x⁻¹ recovers the simple
+-- multiplicity, giving a unique integral expansion of every invariant character.
 #check LieTheory.slTwo_character_identity
+#check LieTheory.RankOne.clebsch_gordan
+#check LieTheory.RankOne.expansion_coeff
+#check LieTheory.RankOne.character_ring
+-- For comparison, the level-k category has a truncated tensor rule.
 #check SlTwo.SU2.tensorLines
 
 -- Lemma 2.1.11 · pp. 32–33. Under the unit and reversed-tensor dual identifications
@@ -143,10 +156,16 @@ example : (Finset.range 6).filter (fun k => 1 ≤ k ∧ Even (2 + 3 + k)) = {1, 
 -- δ=ψ⁻¹. The two crossings in the balancing axiom cancel.
 #check symmetricRibbon
 
--- Proposition 2.2.4 · p. 34. Statement only in general rank. For generic quantum g the pivotal
--- isomorphism δ_V acts by q^(2ρ) since S²(a)=q^(2ρ) a q^(−2ρ).
--- For sl₂ this is conjugation by K on every element of the algebra.
-#check QuantumSL2.antipode_sq
+-- Proposition 2.2.4 · p. 34. Statement only. Finite-dimensional type-one modules
+-- form a ribbon category with balancing δ_V=q^(2ρ). The positive-root word is
+-- group-like, implements S², and yields a pivotal map to the bidual. It acts on
+-- weight λ by q^((2ρ,λ)). The canonical braiding from the completed universal R
+-- and the ribbon compatibility of its twist remain open at general rank.
+#check QuantumGroup.torusWord_on_weight
+#check QuantumGroup.twoRho_on_weight
+#check QuantumGroup.antipode_sq_twoRho
+#check QuantumGroup.exists_twoRho_pivotal
+#check FiniteModuleRep.pivotalOfGroupLike_apply
 
 -- Lemma 2.2.5 · p. 34. Statement only. Write R₂₁⁻¹=∑ aⱼ⊗bⱼ. In the completion,
 -- u⁻¹=∑ S⁻¹(aⱼ)bⱼ and the twist is the central operator u⁻¹ q^(2ρ).
@@ -155,6 +174,11 @@ example : (Finset.range 6).filter (fun k => 1 ≤ k ∧ Even (2 + 3 + k)) = {1, 
 #check FiniteModuleRep.drinfeldIso_apply
 #check QuasitriangularStructure.drinfeldUnit_inv_val
 #check QuasitriangularStructure.antipode_sq_conjugate
+-- For an ordinary R-matrix the flipped inverse gives precisely ∑ S⁻¹(aⱼ)bⱼ,
+-- and u⁻¹ times any pivot implementing S² is central.
+#check QuasitriangularStructure.drinfeldUnit_inv_inverseFlippedR
+#check QuasitriangularStructure.drinfeld_pivot_central
+#check FiniteModuleRep.pivot_comp_drinfeld_inverse
 
 -- Theorem 2.2.7 · p. 35. Statement only as printed. Drinfeld's category admits a ribbon
 -- structure with twist exp(πiD/κ), D the quadratic Casimir; the text specifies the usual
@@ -211,6 +235,9 @@ example (m n : ℕ) : (-1 : ℤ) ^ (m+n) = (-1 : ℤ)^m * (-1 : ℤ)^n := pow_ad
 -- For symmetric target categories the evaluation of an oriented Brauer expression
 -- respects the defining algebraic relations of the diagram category.
 #check OrientedBrauer.value_eq
+-- Arbitrary braided ribbon targets satisfy the algebraic moves for colored coupons,
+-- crossings, snakes, balancing, and the three-strand braid relation inside larger diagrams.
+#check RibbonDiagram.eval_move
 
 -- Example 2.3.9 · p. 42. Twisting a two-strand ribbon equals twisting both factors and
 -- making a full crossing of the two strands.
@@ -221,17 +248,26 @@ example (m n : ℕ) : (-1 : ℤ) ^ (m+n) = (-1 : ℤ)^m * (-1 : ℤ)^n := pow_ad
 -- tensors (up to the canonical structural identifications).
 -- The corresponding functor on algebraically presented symmetric diagrams is explicit.
 #check OrientedBrauer.evaluate
+#check RibbonDiagram.evaluation
 
 -- Corollary 2.3.11 · p. 43. Statement only. A colored framed link has empty input and
 -- output, hence gives an isotopy-invariant scalar in End(𝟙)=k. Quantum-group link
 -- invariants expand in 1/κ with finite-type (Vassiliev) coefficients.
 #check TensorCategory.unitEndEquiv
+-- When the two crossing resolutions agree at the classical specialization, the alternating
+-- resolution of more than r double points has zero degree-r coefficient.
+#check ArtinBraid.closure_conjugate
+#check Vassiliev.coefficient_resolution_eq_zero
 
 -- Proposition 2.3.12 · p. 43. Closing a strand after reversal takes the mate
 -- of its endomorphism and preserves the trace, in particular dim(V*)=dim(V).
 -- Statement only for reversal inside an arbitrary colored tangle.
 #check RibbonStructure.trace_mate
 #check RibbonStructure.trace_id_dual
+-- Coupons slide across a bend with their mates, including under composition and tensor.
+#check RibbonDiagram.Move.turnCup
+#check RibbonDiagram.Move.turnCap
+#check RibbonDiagram.Move.reverseStack
 
 /-! ## 2.4. Semisimple categories -/
 

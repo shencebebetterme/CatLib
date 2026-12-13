@@ -12,13 +12,20 @@ public import Mathlib.Algebra.LieRinehartAlgebra.Defs
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
 public import Mathlib.RingTheory.LaurentSeries
 import CatLib.CommutativeAlgebra.FreeThickenings
-import CatLib.ConformalBlocks.CurrentDescent
+import CatLib.ConformalBlocks.CoinvariantBaseChange
+import CatLib.ConformalBlocks.ColatticeDeterminant
+import CatLib.ConformalBlocks.FormalCoordinateFlow
+import CatLib.ConformalBlocks.LaurentPolarization
+import CatLib.ConformalBlocks.NormalCrossingMonodromy
+import CatLib.ConformalBlocks.PrincipalParts
+import CatLib.ConformalBlocks.SewingTensor
 import CatLib.ConformalBlocks.LogarithmicResidues
 import CatLib.ConformalBlocks.Thickening
 import CatLib.LieTheory.CharacterSplitting
 import CatLib.LieTheory.HighestWeight.Casimir
 import CatLib.LieTheory.LocallyNilpotentGenerators
 import CatLib.Models.VerlindeTwo.QuantumQuotient
+import CatLib.Models.VerlindeTwo.ThreePoint
 import CatLib.Modular.SlTwo.SU2
 import Mathlib.LinearAlgebra.ExteriorPower.Basis
 import Mathlib.RingTheory.PowerSeries.Substitution
@@ -46,14 +53,24 @@ section Chapter07
 -- by means of conformal blocks is a separate assertion.
 #check SlTwo.SU2.modular
 #check SlTwo.SU2.labels
+-- Moving the outgoing line to infinity recovers the three-point block.
+-- Its rank determines the truncated tensor product at every level.
+#check SlTwo.SU2.threePoint
+#check SlTwo.SU2.threePoint_rank
+#check SlTwo.SU2.tensorLines
 -- Theorem 7.0.2 (Finkelberg, as stated in this edition) · pp. 173–174. Statement only.
 -- At κ=k+h∨ this is equivalent as a modular tensor category to the root-of-unity
 -- quantum-group subquotient Cⁱⁿᵗ(𝔤,κ) from §3.3.
 -- Correction to the attribution: Finkelberg's 2013 erratum excludes E₆ and E₇
 -- at level 1 and E₈ at levels 1 and 2 from his proof (doi:10.1007/s00039-013-0230-y).
--- On the quantum-group side, the level-two sl₂ quotient has rank three.
--- Equality of ranks alone does not supply Finkelberg's equivalence.
+-- At level two the highest weights identify all the quantum channels
+-- with the summands of the recoupling model. Matching associators,
+-- braidings and the affine category remains a separate problem.
 #check VerlindeTwo.Summand.rank
+#check VerlindeTwo.Summand.tensorPair
+#check VerlindeTwo.Summand.lineDecomposition
+#check VerlindeTwo.channel_rank
+#check VerlindeTwo.channelEquiv
 
 /-! ### 7.1. Preliminaries on affine Lie algebras -/
 
@@ -82,11 +99,28 @@ section Chapter07
 -- further pole at q. Its order is bounded using the prescribed orders and the genus.
 -- For disconnected nodal curves allow an auxiliary point on every component.
 -- Theorem 7.2.2 · p. 176. Statement only. At a smooth q, the quotient
--- ℂ((t))/(ℂ[[t]]+O(C−q)) is finite-dimensional. The denominator contains
--- t^(−N)ℂ[t⁻¹]+ℂ[[t]] for a topologically bounded N, including the nodal case.
+-- ℂ((t))/(ℂ[[t]]+O(C−q)) is finite-dimensional, including the nodal case.
+-- The printed stronger pure-monomial containment fails for general parameters.
 -- For the local series ingredient, Mathlib writes each nonzero Laurent series as an
 -- integral power of the parameter times a power series with nonzero constant term.
 #check LaurentSeries.single_order_mul_powerSeriesPart
+-- If every order n>N occurs, cancel the leading coefficient at one order
+-- at a time. The first N polar monomials then span the quotient regardless
+-- of the lower terms in those expansions. It remains to realize the pole
+-- orders by global meromorphic functions using Riemann–Roch.
+#check hasEventualPoleOrders_of_order
+#check principalParts_span_of_eventualPoleOrders
+#check finiteDimensional_principalParts_of_eventualPoleOrders
+#check finrank_principalParts_le_of_eventualPoleOrders
+-- On an elliptic curve ℂ/Λ at q=0 take the local parameter t=exp(w)−1.
+-- The invariant holomorphic differential dw becomes dt/(1+t). For n≥0,
+-- a global function with principal part t^(−n−1) would give a differential
+-- with unique residue (−1)^n, contradicting the global residue theorem.
+-- This disproves the second assertion for every N in this coordinate.
+-- Finite codimension only requires spanning modulo finitely many lower
+-- polar terms, and is unaffected by the counterexample.
+#check ellipticCoordinate_pole_residue
+#check ellipticCoordinate_pole_not_mem
 
 /-! ### 7.3. Conformal blocks: definition -/
 
@@ -107,8 +141,13 @@ section Chapter07
 -- inclusion for the affine singular vectors is still required.
 #check coinvariants_quotient
 #check coinvariants_quotient_mk
+-- Only the defining singular generators need to vanish in coinvariants.
+#check coinvariants_quotient_lieSpan
 -- Corollary 7.3.4 · p. 179. Statement only. For Oₖ-insertions on a connected curve
 -- with one integrable insertion, all can be replaced by their maximal integrable quotients.
+-- The same generator criterion applies to an arbitrary quotient insertion;
+-- identifying the maximal integrable kernel and proving vanishing remain.
+#check coinvariants_quotient_lieSpan
 -- Corollary 7.3.5 · p. 179. Statement only. For integrable insertions, inserting the
 -- vacuum L₀ at a new marked point via its highest-weight vector preserves coinvariants.
 -- Proposition 7.3.6 · p. 179. Statement only. Integral-level integrable insertions have
@@ -140,6 +179,12 @@ section Chapter07
 -- Theorem 7.4.1 · p. 181. Statement only. For smooth families with formal local
 -- coordinates and integrable labels, the coinvariants form a vector bundle, with
 -- projectively flat connection, functorial under base change.
+-- Coinvariants commute with every coefficient-algebra extension when both
+-- currents and insertions extend. This identifies classes of pure tensors.
+-- Identifying geometric currents after base change and lissity remain.
+#check currentRelations_baseChange
+#check coinvariantsBaseChange
+#check coinvariantsBaseChange_symm_mk
 -- Lemma 7.4.2 · p. 182. At a stalk, quotienting coinvariants by 𝔪ₛ is canonically
 -- equivalent to taking coinvariants after quotienting the representation by 𝔪ₛ.
 -- The proof works over any coefficient ideal. Coherence of the sheaf and identification
@@ -153,12 +198,18 @@ section Chapter07
 -- Weyl module L₀ has eigenvalue Δλ−d, where Δλ=(λ,λ+2ρ)/(2(k+h∨)).
 #check conformalWeight
 #check sugawaraCharge
+-- Polynomial vector fields satisfy the Witt commutator on all Laurent
+-- polynomials, prior to the central extension and Sugawara construction.
+#check wittMode_commutator
 -- The rank-one input to Δ is the highest-weight Casimir eigenvalue.
 #check slTwo_casimir_act_highest
 -- A numerical specialization of (7.4.5), with dim sl₂=3 and h∨=2.
 example (k : ℕ) : sugawaraCharge k 3 2 = (k : ℚ) * 3 / (k + 2) := rfl
 -- Lemma 7.4.5 · p. 184. Statement only. For a global meromorphic vector field ξ and
 -- current a⊗f, the commutator is a⊗ξ(f). The field acts on coinvariants by a scalar.
+-- Locally the commutator with multiplication by any Laurent monomial has
+-- precisely the derivative coefficient. Global residue cancellation remains.
+#check wittMode_commutator_shift
 -- Lemma 7.4.6 · pp. 184–185. Statement only. A vector field on the base lifts on the
 -- total family off the marked sections, allowing poles there.
 -- Lemma 7.4.7 · p. 185. Statement only. The local action of a lift obeys the Leibniz
@@ -171,6 +222,9 @@ example (k : ℕ) : sugawaraCharge k 3 2 = (k : ℚ) * 3 / (k + 2) := rfl
 #check preserves_currentRelations
 #check currentDescent
 #check currentDescent_sub
+-- A scalar commutator defect modulo currents gives exactly scalar
+-- curvature downstairs. Computing the defect of geometric lifts remains.
+#check currentDescent_curvature
 -- Theorem 7.4.9 · p. 186. Statement only. The sheaf of coinvariants carries an action
 -- of D_{Q^(c/2)} on the base, with Q the determinant line. See Theorem 7.10.1.
 -- Example 7.4.10 · p. 186. With moving points and coordinates tᵢ=u−zᵢ on a fixed
@@ -187,6 +241,10 @@ example (k : ℕ) : sugawaraCharge k 3 2 = (k : ℚ) * 3 / (k + 2) := rfl
 -- On the logarithmic cover the degree factor cancels the integral shift
 -- in the residue. Descent of the equivariant insertion still needs proof.
 #check graded_log_deriv
+-- Invertible coordinate changes intertwining currents induce invertible
+-- maps on the quotient. The geometric scaling intertwiner remains.
+#check coinvariantsOfCoordinateChange
+#check coinvariantsOfCoordinateChange_mk
 -- Corollary 7.4.14 · p. 188. Statement only. The canonical extension to z=0 is
 -- logarithmic; a homogeneous representative f(z)⊗ᵢvᵢ is regular when f has pole
 -- order at most −deg vⱼ, and its basis representative vanishes to that order.
@@ -203,6 +261,13 @@ example (k : ℕ) : sugawaraCharge k 3 2 = (k : ℚ) * 3 / (k + 2) := rfl
 -- compositional inverses. An action on the modules must still be integrated.
 #check PowerSeries.subst_substInvOfIsUnit_left
 #check PowerSeries.subst_substInvOfIsUnit_right
+-- The additive subgroup t/(1−at) has infinitesimal generator t²∂ₜ.
+-- Finite exponentials integrate a nilpotent operator on a truncation.
+-- Integration of the full positive-mode Lie algebra on the affine
+-- module, including compatibility among its different modes, remains.
+#check quadraticCoordinateFlow_add
+#check quadraticCoordinateFlow_generator
+#check nilpotentModeFlow
 -- Remark 7.5.3 · p. 189. Allowing nontrivial linear term introduces exp(2πiΔλ),
 -- which can obstruct integration to the whole formal coordinate group.
 -- Definition 7.5.4 · pp. 189–190. A Harish-Chandra pair (𝔤,K) has Lie K ⊆ 𝔤 and
@@ -256,6 +321,9 @@ example (x y : ℂ) (hx : x ≠ 0) (k l : ℕ) :
 -- Proposition 7.6.9 · pp. 193–194. Statement only. For a smooth special family with
 -- integrable labels the thickened coinvariants are lisse projective log-D-modules;
 -- base fields vanishing on D act trivially on the reduction.
+-- Arbitrary algebra base change applies in particular to each truncated
+-- coefficient ring. The geometric log connection and lissity remain.
+#check coinvariantsBaseChange_symm_mk
 
 /-! ### 7.7. Coinvariants for singular curves -/
 
@@ -290,19 +358,30 @@ example (x y : ℂ) (hx : x ≠ 0) (k l : ℕ) :
 -- (−q)^(−deg eλᵢ) eλᵢ⊗eλᵢ* ⊗ q^Δλ gives an isomorphism from τ⁽ⁿ⁾ to the twisted
 -- coinvariants of the auxiliary normalized family. The sum is finite modulo q^(n+1).
 -- For a fixed label and coefficients grouped by degree the sum stabilizes
--- after n. The actual inserted tensors and sewing isomorphism remain open.
-#check sewingSum_truncate
+-- after n. Each actual homogeneous canonical tensor is basis-independent
+-- and diagonal-invariant. Descent through the affine current relations and
+-- invertibility of sewing on the twisted coinvariants remain open.
+#check sewingTensor_eq_sum
+#check sewingTensor_lie_zero
+#check gradedSewingTensor_stabilizes
 -- Proposition 7.8.7 · pp. 199–200. Statement only. Multiplying on the first extra
 -- homogeneous factor by (−q)^(deg v′) identifies the twisted normalized graded
 -- quotients with those of the monodromic normalization bundle.
 -- Theorem 7.8.8 · p. 201. Statement only. The original sheaf is lisse with logarithmic
 -- connection and its boundary specialization, pulled back by clutching, is canonically
 -- isomorphic to the normalized sum.
+-- Scalar extension commutes with the full finite sum on the normalized
+-- side. Identifying the smoothed sheaf with this sum remains open.
+#check normalizedBlockBaseChange
 -- Corollary 7.8.9 · p. 201. Statement only. Boundary monodromy on coinvariants is
 -- diagonalizable with eigenvalues exp(−2πiΔλ).
 -- On a scalar summand the positive loop gives this sign. The decomposition
 -- into such summands requires the normalization theorem.
 #check logHorizontal_turn
+-- On the normalized finite label sum these eigenspaces span, including
+-- collisions between different labels' eigenvalues. The geometric
+-- identification with the smoothed module requires Theorem 7.8.8.
+#check boundarySummandMonodromy_eigenspaces
 
 /-! ### 7.9. WZW modular functor -/
 
@@ -312,6 +391,8 @@ example (x y : ℂ) (hx : x ≠ 0) (k l : ℕ) :
 -- gives the WZW modular functor on conformal blocks, of additive charge c/2.
 -- On scalars duality inverts the multiplier of the coinvariants.
 #check chargeMultiplier_neg
+-- On the contragredient Lie module the central scalar itself changes sign.
+#check dual_scalar_charge
 -- Corollary 7.9.3 · p. 202. Statement only. In Oₖⁱⁿᵗ the tensor unit is L₀, the twist
 -- is exp(2πiL₀), and Hom(𝟙,V₁⊠⋯⊠Vₙ) is the fiber of blocks on the standard
 -- punctured sphere. The text invokes rigidity; its modular matrices also act on affine
@@ -326,6 +407,14 @@ example (x y : ℂ) (hx : x ≠ 0) (k l : ℕ) :
 -- sl₂ level. The comparison with affine characters is still needed.
 #check SlTwo.SU2.normalizedS_eq
 #check SlTwo.SU2.twist_line
+-- For every rank-one label, the ribbon twist agrees with the exponential
+-- of the Sugawara conformal weight of the finite-dimensional top.
+example (k : ℕ) (j : SlTwo.Weight k) :
+    SlTwo.twist k j = Complex.exp (2 * Real.pi * Complex.I *
+      conformalWeight ((j.val : ℂ) * (j.val + 2) / 2) ((k : ℂ) + 2)) := by
+  unfold SlTwo.twist conformalWeight
+  congr 1
+  ring
 -- Theorem 7.9.4 · pp. 202–203. Statement only. For k∉ℚ the blocks define a genus-zero
 -- modular functor with Drinfeld's ribbon category, using Weyl labels.
 -- Remark 7.9.5 · p. 203. Finiteness and nodal factorization are the two steps requiring
@@ -387,17 +476,28 @@ example (x y : ℂ) (hx : x ≠ 0) (k l : ℕ) :
 example (V : Type*) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] :
     Module.finrank ℂ (⋀[ℂ]^(Module.finrank ℂ V) V) = 1 := by
   rw [exteriorPower.finrank_eq, Nat.choose_self]
+-- The colattice hypotheses make the full indicated tensor product a line.
+#check colatticeDeterminant_finrank
 -- Proposition 7.10.21 · p. 208. Statement only. The central extension over the
 -- stabilizer of X acts on this line with central weight one. Its kernel splits the extension.
 -- For any character of nonzero central weight the restriction of the
 -- projection to its kernel is a Lie isomorphism. This proves the splitting
 -- step here and at weight −2 in 7.10.23, given the respective line actions.
 #check characterKernelEquiv
+-- An action on an actual line produces its character by trace; a central
+-- scalar acts with that same weight in the character.
+#check determinantCharacter_bracket
+#check determinantCharacter_scalar
 -- Lemma 7.10.22 · p. 209. Statement only. For global meromorphic functions X=O(C−p),
 -- local fields F and regular local lattice F₀, H⁰(C,O)=X∩F₀ and H¹(C,O)=F/(X+F₀).
 -- Proposition 7.10.23 · p. 209. Statement only. The Virasoro extension over global
 -- meromorphic vector fields splits by acting on det H⁰(C,O)* ⊗ det H¹(C,O);
 -- its central element acts there by −2.
+-- Opposite Laurent modes cross the regular lattice on a finite interval.
+-- The trace of their crossing blocks gives −2 times (m³−m)/12. Extending
+-- the action to the determinant of global cohomology remains.
+#check wittMode_single
+#check witt_polarization_trace
 -- Definition 7.10.24 · p. 210. A Lie algebroid has an O-linear anchor to vector fields,
 -- preserving brackets and giving [x,fy]=f[x,y]+anchor(x)(f)y. Its action on a sheaf
 -- satisfies the corresponding Leibniz rule. The sectionwise formulation in Mathlib is

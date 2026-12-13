@@ -12,6 +12,7 @@ public import CatLib.CategoryTheory.Semisimple.SupportedFunctor
 public import CatLib.CategoryTheory.LabeledFibers
 public import CatLib.CategoryTheory.Monoidal.ArtinBraid
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakContraction
+public import CatLib.CategoryTheory.Monoidal.Duality.UnitChannel
 public import CatLib.CategoryTheory.Semisimple.CompositionSewing
 
 /-! # Abelian, linear and monoidal categories -/

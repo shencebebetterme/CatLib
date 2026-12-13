@@ -1,9 +1,13 @@
 module
 
 public import CatLib.ModularFunctor.SurfaceInvariants
+public import CatLib.ModularFunctor.SolidTorus
+public import CatLib.ModularFunctor.CollarGluing
 public import CatLib.ModularFunctor.SurfaceBlocks
 public import CatLib.ModularFunctor.HandleBlocks
 public import CatLib.ModularFunctor.TorusSurgery
+public import CatLib.ModularFunctor.VacuumTorus
+public import CatLib.ModularFunctor.FrobeniusCorrelators
 public import CatLib.Modular.ProjectiveActionOver
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.CategoryTheory.CoherentFamily
@@ -33,6 +37,10 @@ section Chapter04
 -- the pushout of the boundary inclusions. Statement only for (i), (iii): the quotient
 -- is an oriented manifold, and its homeomorphism type depends only on the isotopy class of f.
 #check gluingHomeomorph
+-- With a collar presented as a product attached to a core, an isotopy on the
+-- outer boundary extends by the identity on the core and gives the gluing comparison.
+#check collaredBoundaryExtension
+#check gluingHomeomorphOfCollarIsotopy
 
 -- Examples 4.1.2 · p. 72. Statement only. Two solid tori glued meridian to meridian
 -- give S² × S¹; interchanging meridian and longitude gives S³. General gluings give lens spaces.
@@ -40,6 +48,10 @@ section Chapter04
 -- Theorem 4.1.3 · pp. 72–73. Statement only. The action on H₁ identifies the oriented
 -- torus mapping class group with SL₂(ℤ). Both −I and [[1,k],[0,1]] extend over the
 -- solid torus. The checked expression gives the integer matrix of the meridional twist.
+#check SolidTorus.shear
+#check SolidTorus.shear_boundary
+#check SolidTorus.reversal
+#check SolidTorus.reversal_boundary
 #check standardTorusRelations
 #check ModularGroup.coe_T_zpow
 
@@ -88,6 +100,10 @@ example {k : Type*} [Field k] (D a : kˣ) : surgeryScalar D a 1 0 ((D : k) ^ 2) 
 -- The signed blow-up calculation in 4.1.12 allows an arbitrary unnormalized scalar
 -- and therefore also applies to a split unknot disjoint from the colored component.
 #check FusionCenter.surgeryScalar_blowup
+-- A normalized untwisted Kirby loop projects any open color onto its vacuum summands.
+-- This controls encircling a colored strand. General colored handle slides remain geometric.
+#check kirbyVacuumProjector_on_simple
+#check kirbyVacuumProjector_idempotent
 
 /-! ## 4.2. Topological quantum field theory -/
 
@@ -119,6 +135,10 @@ example {k : Type*} [Field k] (D a : kˣ) : surgeryScalar D a 1 0 ((D : k) ^ 2) 
 -- Here the theorem uses the usual 2D axioms: imposing 4.2.1(iv) literally at d = 1
 -- would also require A ≅ k. The checked implication gives the nondegenerate trace form.
 #check Coalgebra.IsFrobenius.nondegenerate_compr₂_mul_counit
+-- For a connected surface, insert μΔ(1) per handle and pair the product of the
+-- boundary inputs with the counit. These correlators obey both kinds of sewing.
+#check surfaceCorrelator_separating
+#check surfaceCorrelator_nonseparating
 
 -- Lemma 4.3.2 · p. 80. Statement only. Disjoint interior circles cut any compact
 -- oriented surface with boundary into disks, cylinders and pairs of pants.
@@ -146,6 +166,8 @@ example {k : Type*} [Field k] (D a : kˣ) : surgeryScalar D a 1 0 ((D : k) ^ 2) 
 -- The surgery blow-up factor and the dimension of the candidate surface block are checked.
 #check FusionCenter.surgeryScalar_blowup
 #check surfaceBlock_verlinde
+-- The anomaly-free generators act linearly on the categorical torus block Hom(𝟙,H).
+#check vacuumTorus_zeroCharge
 -- Remark 4.4.4 · p. 83. Statement only (Funar [Fu]).
 -- A multiplicative complex invariant of connected sums taking conjugate values under
 -- reversal comes from an essentially unique unextended TQFT, in the cited formulation.
@@ -188,6 +210,10 @@ example {C : Type*} [Category* C] [MonoidalCategory C] {U V W : C}
 -- S acts on Hom(W,H) by the S_W of Theorem 3.1.17.
 -- The algebraic vacuum torus carries the projective representation on simple labels.
 #check FusionCenter.exists_ribbonProjectiveRepresentation_over
+-- The coevaluation lines of the handle give simple-label coordinates on Hom(𝟙,H).
+-- They transport the normalized Hopf-link matrix to this space in the vacuum case.
+#check vacuumTorusCoordinates
+#check vacuumTorus_zeroCharge
 -- Example 4.5.7 · p. 90. Statement only. Surgery on the special link of Fig. 4.15
 -- presents the cylinder on a one-marked torus and gives the identity on Hom(W,H).
 -- Example 4.5.8 · pp. 90–91. The adjacent exchange of marked points on the sphere
