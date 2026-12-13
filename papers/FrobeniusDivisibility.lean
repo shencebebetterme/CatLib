@@ -349,6 +349,13 @@ the filtrations and the source presentations remain open.
 #check Reynolds.specialize_act
 #check Reynolds.unit_ball
 #check Reynolds.integral_basis_extension
+#check ValuedDescent.closed
+#check ValuedDescent.Realizable.embed
+#check ValuedDescent.of_embed
+#check ValuedDescent.incomparable
+#check ValuedDescent.simultaneous
+#check ValuedDescent.valued_conjugate
+#check ValuedDescent.Realizable.algebraic
 #check CyclicContraction.product_le_one_of_finitePlace
 #check basisSize.row
 #check test_of_inversePairing

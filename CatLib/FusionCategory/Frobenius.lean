@@ -41,6 +41,7 @@ public import CatLib.FusionCategory.Frobenius.FiniteAlgebraCrossing
 public import CatLib.FusionCategory.Frobenius.FiniteBicommutant
 public import CatLib.FusionCategory.Frobenius.FiniteBimodule
 public import CatLib.FusionCategory.Frobenius.FiniteDerived
+public import CatLib.FusionCategory.Frobenius.FiniteDiagrams
 public import CatLib.FusionCategory.Frobenius.FiniteHomology
 public import CatLib.FusionCategory.Frobenius.FiniteResolution
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
@@ -128,8 +129,11 @@ public import CatLib.FusionCategory.Frobenius.TensorPacking
 public import CatLib.FusionCategory.Frobenius.TraceInsertion
 public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.TwistSlide
+public import CatLib.FusionCategory.Frobenius.ValuationSeparation
+public import CatLib.FusionCategory.Frobenius.ValuedConjugate
 public import CatLib.FusionCategory.Frobenius.ValuedOrbit
 public import CatLib.FusionCategory.Frobenius.ValuedSpecialization
+public import CatLib.FusionCategory.Frobenius.ValuedUltrapower
 public import CatLib.FusionCategory.Frobenius.WordCovers
 public import CatLib.FusionCategory.Frobenius.WordOrbits
 public import CatLib.NumberTheory.UltrametricDeterminant
