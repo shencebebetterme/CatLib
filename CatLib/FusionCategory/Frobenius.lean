@@ -54,6 +54,7 @@ public import CatLib.FusionCategory.Frobenius.ContractionDefect
 public import CatLib.FusionCategory.Frobenius.ContractionGraph
 public import CatLib.FusionCategory.Frobenius.ContractionMerge
 public import CatLib.FusionCategory.Frobenius.ContractionPartition
+public import CatLib.FusionCategory.Frobenius.ContractionPorts
 public import CatLib.FusionCategory.Frobenius.ContractionRouting
 public import CatLib.FusionCategory.Frobenius.ContractionScale
 public import CatLib.FusionCategory.Frobenius.ContractionSlice
@@ -205,6 +206,8 @@ public import CatLib.FusionCategory.Frobenius.PointComparison
 public import CatLib.FusionCategory.Frobenius.PointExact
 public import CatLib.FusionCategory.Frobenius.Polarization
 public import CatLib.FusionCategory.Frobenius.PolarizationBound
+public import CatLib.FusionCategory.Frobenius.PortArities
+public import CatLib.FusionCategory.Frobenius.PortModels
 public import CatLib.FusionCategory.Frobenius.PresentationEstimate
 public import CatLib.FusionCategory.Frobenius.ProductAverage
 public import CatLib.FusionCategory.Frobenius.ProductSlide
@@ -213,6 +216,7 @@ public import CatLib.FusionCategory.Frobenius.RealizeLimit
 public import CatLib.FusionCategory.Frobenius.RealizeSlots
 public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
+public import CatLib.FusionCategory.Frobenius.RibbonRealization
 public import CatLib.FusionCategory.Frobenius.RootDistances
 public import CatLib.FusionCategory.Frobenius.RowTransport
 public import CatLib.FusionCategory.Frobenius.ScaleStabilizer

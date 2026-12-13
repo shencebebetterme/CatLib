@@ -508,6 +508,17 @@ representing object and central action. The scalar lifts follow from
 #check Contraction.Expansion.trace
 #check Contraction.Expansion.meridian
 #check Contraction.Bundle.resolved_rect
+#check Contraction.Realizes.join
+#check Contraction.Realizes.loop
+#check Contraction.Diagram.realizes
+#check Contraction.closed_of_links
+#check Contraction.Ports.atVertex
+#check Contraction.Ports.two
+#check Contraction.diagram_bounds
+#check Contraction.OnPorts.constant
+#check Contraction.OnPorts.bilinear
+#check Contraction.OnPorts.pairing
+#check Contraction.OnPorts.twoOutput
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

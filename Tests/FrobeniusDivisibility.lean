@@ -459,6 +459,17 @@ end
 #print axioms Contraction.Expansion.trace
 #print axioms Contraction.Expansion.meridian
 #print axioms Contraction.Bundle.resolved_rect
+#print axioms Contraction.Realizes.join
+#print axioms Contraction.Realizes.loop
+#print axioms Contraction.Diagram.realizes
+#print axioms Contraction.closed_of_links
+#print axioms Contraction.Ports.atVertex
+#print axioms Contraction.Ports.two
+#print axioms Contraction.diagram_bounds
+#print axioms Contraction.OnPorts.constant
+#print axioms Contraction.OnPorts.bilinear
+#print axioms Contraction.OnPorts.pairing
+#print axioms Contraction.OnPorts.twoOutput
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved
