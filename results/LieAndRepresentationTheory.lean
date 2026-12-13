@@ -1,14 +1,23 @@
 module
 
 public import CatLib.LieTheory.EnvelopingAlgebra.Casimir
+public import CatLib.LieTheory.DerivedNilpotent
 public import CatLib.LieTheory.EnvelopingAlgebra.Commutator
 public import CatLib.LieTheory.EnvelopingAlgebra.Factorization
 public import CatLib.LieTheory.EnvelopingAlgebra.SplitCasimir
 public import CatLib.LieTheory.HighestWeight.BGG
 public import CatLib.LieTheory.HighestWeight.CharacterOperations
+public import CatLib.LieTheory.HighestWeight.IntegrablePart
+public import CatLib.LieTheory.InvariantFlag
 public import CatLib.LieTheory.HighestWeight.WeylCharacter
 public import CatLib.LieTheory.KillingSign
 public import CatLib.LieTheory.LieGroups
+public import CatLib.LieTheory.OneParameter
+public import CatLib.LieTheory.PerfectSpecialLinear
+public import CatLib.LieTheory.RegularLocus
+public import CatLib.LieTheory.RootSystem.ChamberOrbit
+public import CatLib.LieTheory.SimpleSlTwo
+public import CatLib.LieTheory.SurjectiveDifferential
 public import CatLib.LieTheory.Reductive
 public import CatLib.LieTheory.RootSystem.Chambers
 public import CatLib.LieTheory.RootSystem.Classical
@@ -16,6 +25,7 @@ public import CatLib.LieTheory.Semisimple
 public import CatLib.LieTheory.TraceCriterion
 public import CatLib.Models.FiniteGroupRepresentations
 public import CatLib.RepresentationTheory.ClassOperators
+public import CatLib.RepresentationTheory.CompactAveraging
 public import CatLib.RepresentationTheory.ProjectiveRightAction
 public import CatLib.RepresentationTheory.Unitary
 
@@ -28,6 +38,27 @@ public import CatLib.RepresentationTheory.Unitary
 
 -- For a real square matrix X, `exp ((s+t) • X) = exp (s • X) * exp (t • X)`.
 #check CatLib.LieTheory.matrix_exp_add_time
+
+-- A surjective differential at the identity implies surjectivity for a
+-- connected target. A differentiable one-parameter group in a Banach
+-- algebra is determined by its derivative at zero.
+#check CatLib.LieTheory.surjective_of_surjective_mfderiv_one
+#check CatLib.LieTheory.oneParameter_eq_exp
+
+/-! ## Solvable actions and matrix Lie algebras -/
+
+-- In finite dimension over an algebraically closed field of characteristic
+-- zero, solvability gives a simultaneous upper triangular basis. It is
+-- equivalent to nilpotence of the derived algebra.
+#check CatLib.LieTheory.exists_upperTriangular_basis
+#check CatLib.LieTheory.exists_ideal_flag_basis
+#check CatLib.LieTheory.isSolvable_iff_isNilpotent_derived
+
+-- The matrix-unit argument works in characteristic zero over both ℝ and ℂ.
+-- In rank one the adjoint action over ℂ is irreducible.
+#check CatLib.LieTheory.specialLinear_perfect
+#check CatLib.LieTheory.mem_matrix_derived_iff_trace_zero_charZero
+#check CatLib.LieTheory.slTwo_adjoint_irreducible
 
 /-! ## Semisimplicity and enveloping algebras -/
 
@@ -47,6 +78,7 @@ public import CatLib.RepresentationTheory.Unitary
 -- If the field is also algebraically closed and L is semisimple,
 -- each regular `x : L` lies in a unique Cartan subalgebra.
 #check CatLib.LieTheory.regular_existsUnique_cartan
+#check CatLib.LieTheory.regularLocus_topology
 
 -- The radical quotient has trivial radical. In characteristic zero, Weyl's
 -- theorem and the first Whitehead lemma apply to finite-dimensional modules
@@ -89,6 +121,8 @@ public import CatLib.RepresentationTheory.Unitary
 -- In a finite-dimensional real weight space, two regular points share a chamber
 -- exactly when their positive coroot evaluations have the same index set.
 #check CatLib.LieTheory.weylChamberAt_eq_iff_positiveRoots_eq
+#check CatLib.LieTheory.weylGroup_transitive_chambers
+#check CatLib.LieTheory.weylGroup_transitive_simpleSystems
 
 -- For a finite reduced crystallographic pairing over a field of characteristic
 -- zero, the half-sum ρ of positive roots satisfies `⟨ρ, αᵢ∨⟩ = 1` for each simple coroot.
@@ -101,6 +135,11 @@ public import CatLib.RepresentationTheory.Unitary
 #check CatLib.LieTheory.ncard_positiveRootsD
 
 /-! ## Highest weights and characters -/
+
+-- Local finiteness under every simple-root subalgebra cuts out an
+-- integrable submodule stable under the entire Lie algebra.
+#check CatLib.LieTheory.mem_integrablePart
+#check CatLib.LieTheory.isIntegrableFor_integrablePart
 
 -- The weight shift is `⁅L_α,V_μ⁆ ⊆ V_(μ+α)`. For subalgebras H and N, the
 -- Verma module imposes `N • v = 0` and `h • v = μ(h) • v` on the class of 1.
@@ -128,6 +167,10 @@ public import CatLib.RepresentationTheory.Unitary
 #check CatLib.LieTheory.typeA_denominator
 
 /-! ## Group representations -/
+
+-- Averaging the initial Hermitian product makes the action unitary.
+#check CatLib.RepresentationTheory.integralTranslatedInner_invariant
+#check CatLib.RepresentationTheory.compactRepresentation_semisimple
 
 -- For finite G and a field k with `(Nat.card G : k) ≠ 0`, every object
 -- of `FDRep k G` decomposes as a finite biproduct of simple representations.

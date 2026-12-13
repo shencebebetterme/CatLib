@@ -1,6 +1,10 @@
 module
 
 public import CatLib.ConformalBlocks.Coinvariants
+public import CatLib.CommutativeAlgebra.FreeThickenings
+public import CatLib.ConformalBlocks.CurrentDescent
+public import CatLib.ConformalBlocks.LogarithmicResidues
+public import CatLib.ConformalBlocks.Thickening
 public import CatLib.ConformalBlocks.KnizhnikZamolodchikov
 public import CatLib.ConformalBlocks.Monodromy
 public import CatLib.ConformalBlocks.TangentMarkings
@@ -30,6 +34,19 @@ or lift data as explicit inputs.
 
 -- Forming coinvariants commutes with reduction modulo a coefficient ideal.
 #check CatLib.ConformalBlocks.coinvariants_modIdeal
+
+-- A quotient by current relations leaves coinvariants unchanged.
+-- Operator lifts differing by a scalar modulo the relations induce
+-- identical projective operators.
+#check CatLib.ConformalBlocks.coinvariants_quotient
+#check CatLib.ConformalBlocks.currentDescent_sub
+
+-- On a logarithmic chart, the powers of the defining ideal give Lie
+-- submodules. At a Noetherian local stalk, freeness of a finite module
+-- can be tested on all thickenings.
+#check CatLib.ConformalBlocks.thickeningRelations
+#check CatLib.ConformalBlocks.regularAction_specialFiber
+#check CatLib.free_of_free_thickenings
 
 /-! ## Affine currents and conformal weights -/
 
@@ -61,6 +78,8 @@ or lift data as explicit inputs.
 #check CatLib.ConformalBlocks.resonantLogSolution_turn
 #check CatLib.ConformalBlocks.resonantLogSolution_changes
 #check CatLib.ConformalBlocks.chargeMultiplier_eq_iff
+#check CatLib.ConformalBlocks.exists_chargeMultiplier_iff
+#check CatLib.ConformalBlocks.logHorizontal_turn
 
 /-! ## Surface blocks and sewing -/
 

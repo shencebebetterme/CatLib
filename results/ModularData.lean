@@ -5,6 +5,8 @@ public import CatLib.Models.GradedVec.Twist.DoubleGauss
 public import CatLib.Modular.Categorification
 public import CatLib.Modular.ComplexHopfLink
 public import CatLib.Modular.EncirclingProjector
+public import CatLib.Modular.LatticeCharacter
+public import CatLib.Modular.SlTwo.WeylString
 public import CatLib.Modular.OrientedVerlinde
 public import CatLib.Modular.RibbonTwistLevel
 public import CatLib.Modular.Verlinde
@@ -98,6 +100,18 @@ assuming modularity.
 #check CatLib.ModularDatum.normalizedEntry_isIntegral
 #check CatLib.ModularDatum.verlinde
 #check CatLib.ModularDatum.verlinde_normalized
+
+/-! ## Lattice characters and Weyl strings -/
+
+-- Dualizing the coroot lattice twice identifies the annihilator in
+-- the level quotient. Character orthogonality then evaluates the sum.
+#check CatLib.levelPairing_annihilator
+#check CatLib.levelPairingCharacter_sum
+
+-- Below the root order the rank-one string is irreducible, and the
+-- Cartan trace on a string of length n+1 is the quantum integer [n+1].
+#check CatLib.SlTwo.weylString_invariantSubspaces
+#check CatLib.SlTwo.weylString_trace
 
 /-! ## The affine sl₂ tables at every level
 

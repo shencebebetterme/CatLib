@@ -24,6 +24,11 @@ for its type and use go-to-definition to open its proof in Mathlib or CatLib.
 in this project. An explicitly identified ingredient or special case has the
 scope of its Lean type.
 
+The accompanying `Coverage.md` reviews every remaining marker from revision
+`00dbfca` in printed order, with links to these chapters and the precise
+scope of each match. It includes the rank-one Weyl-string calculation
+and the finite lattice character sum in §3.3.
+
 ## Where the proofs live
 
 * Chapters 1–2 use CatLib's strictification, quantum group and ribbon infrastructure.
@@ -42,8 +47,10 @@ scope of its Lean type.
 * Chapters 4–5 use the modular-group presentation, the handle vacuum, sewing
   calculations and corepresentability of finite-support functors. Kirby invariance,
   Turaev's field theory and the Moore–Seiberg reconstruction remain open.
-* Chapters 6–7 check dual insertion at infinity, current-algebra coinvariants
-  modulo an ideal and continuity for Tate lattices. The comparison of topological
+* Chapters 6–7 check dual insertion at infinity, current-algebra coinvariants,
+  logarithmic actions on thickenings and continuity for Tate lattices.
+  `CatLib.CommutativeAlgebra.FreeThickenings` proves the local freeness
+  criterion over Noetherian local rings. The comparison of topological
   and analytic modular functors, WZW factorization and the determinant-line
   central charge theorem await full proofs.
 -/

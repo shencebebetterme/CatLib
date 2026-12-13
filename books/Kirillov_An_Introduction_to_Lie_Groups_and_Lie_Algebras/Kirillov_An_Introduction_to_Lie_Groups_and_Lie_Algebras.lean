@@ -23,23 +23,34 @@ Go to Definition (F12) to open its source. Entries marked **Statement only** giv
 book's claim and identify any part for which this reader supplies a checked proof.
 Examples with a narrower calculation say which part they verify.
 
+The accompanying `Coverage.md` reviews all remaining markers from revision
+`00dbfca` in printed order. It links each to the relevant reading module
+and identifies the checked ingredients of unfinished proofs.
+
 ## Where the proofs live
 
 * Chapters 2–4 use `CatLib.LieTheory.LieGroups` for invariant fields and
   `CatLib.RepresentationTheory.Unitary` for compact group representations.
+  `CatLib.LieTheory.SurjectiveDifferential` gives the range theorem for
+  Lie homomorphisms. `CatLib.RepresentationTheory.CompactAveraging`
+  proves complete reducibility by integration over the compact group.
   The spherical Laplacian and its rotation symmetry are in
   `CatLib.Analysis.SphericalLaplacian`. The general Lie subgroup and integration
   theorems still require geometric arguments.
 * Chapter 5 uses `CatLib.LieTheory.EnvelopingAlgebra.FilteredPBW` to prove
   the ordered monomial basis theorem in any characteristic. The basis
   gives the multiplication isomorphism for complementary subalgebras.
+  `CatLib.LieTheory.InvariantFlag` constructs a simultaneous triangular
+  basis, and `DerivedNilpotent` proves the derived algebra criterion.
 * Chapters 5–6 use the radical quotient in `CatLib.LieTheory.SolvableSeries`
   and the scalar action of solvable ideals in `CatLib.RepresentationTheory.Chevalley`.
   `CatLib.LieTheory.CompleteReducibility` proves Weyl's theorem and the first
   Whitehead lemma. Applying complete reducibility to the adjoint image in
   `CatLib.LieTheory.Reductive` splits off the center of a reductive algebra.
 * Chapters 7–8 and Appendix A use `CatLib.LieTheory.RootSystem` and
-  `CatLib.LieTheory.HighestWeight`. The Casimir calculation is explicit for
+  `CatLib.LieTheory.HighestWeight`. See `ChamberOrbit` for transitivity
+  and `IntegrablePart` for the submodule of integrable vectors.
+  The Casimir calculation is explicit for
   sl₂ and for a supplied normalized root basis. The general normalization,
   classification and highest-weight character results retain their scope notes.
 
