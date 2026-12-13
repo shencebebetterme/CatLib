@@ -10,6 +10,11 @@ public import CatLib.FusionCategory.Frobenius.BarPeriod
 public import CatLib.FusionCategory.Frobenius.BarScalars
 public import CatLib.FusionCategory.Frobenius.BraidPadding
 public import CatLib.FusionCategory.Frobenius.BraidedGrading
+public import CatLib.FusionCategory.Frobenius.CayleyAverage
+public import CatLib.FusionCategory.Frobenius.CayleyCycle
+public import CatLib.FusionCategory.Frobenius.CayleyIdentity
+public import CatLib.FusionCategory.Frobenius.CayleyOmega
+public import CatLib.FusionCategory.Frobenius.CayleyRows
 public import CatLib.FusionCategory.Frobenius.CentralPoint
 public import CatLib.FusionCategory.Frobenius.ClearComparison
 public import CatLib.FusionCategory.Frobenius.ClearPoint
@@ -39,6 +44,7 @@ public import CatLib.FusionCategory.Frobenius.FiniteDerived
 public import CatLib.FusionCategory.Frobenius.FiniteHomology
 public import CatLib.FusionCategory.Frobenius.FiniteResolution
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
+public import CatLib.FusionCategory.Frobenius.FischerPairing
 public import CatLib.FusionCategory.Frobenius.FrontContraction
 public import CatLib.FusionCategory.Frobenius.FrontSection
 public import CatLib.FusionCategory.Frobenius.FullComparison

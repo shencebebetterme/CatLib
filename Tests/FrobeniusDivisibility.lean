@@ -227,6 +227,15 @@ end
 #print axioms PlacePermutation.integral_mixed
 #print axioms PlacePermutation.multilinear_test
 #print axioms PlacePermutation.of_contractions
+#print axioms Fischer.adjoint
+#print axioms Cayley.inner_omega
+#print axioms Cayley.row_power
+#print axioms Cayley.term_insert
+#print axioms Cayley.cayley
+#print axioms Cayley.inner_D_pow
+#print axioms Cayley.average_D
+#print axioms Cayley.average_right
+#print axioms Cayley.average_bound
 #print axioms MeridianExpansion.resolved
 #print axioms IntegralTensors.sourceNorm
 #print axioms WordCoordinates.endpointsOfOuter

@@ -330,6 +330,15 @@ the filtrations and the source presentations remain open.
 #check PlacePermutation.integral_mixed
 #check PlacePermutation.multilinear_test
 #check PlacePermutation.of_contractions
+#check Fischer.adjoint
+#check Cayley.inner_omega
+#check Cayley.row_power
+#check Cayley.term_insert
+#check Cayley.cayley
+#check Cayley.inner_D_pow
+#check Cayley.average_D
+#check Cayley.average_right
+#check Cayley.average_bound
 #check CyclicContraction.product_le_one_of_finitePlace
 #check basisSize.row
 #check test_of_inversePairing
