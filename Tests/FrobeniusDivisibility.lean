@@ -82,6 +82,9 @@ end
 #print axioms FullFiber.modular_localized_simple
 #print axioms FullFiber.modular_localized
 #print axioms FullFiber.lemma24
+#print axioms FullFiber.relativeBar
+#print axioms Hochschild.homology_lift_split
+#print axioms Hochschild.homology_lift_iso
 #print axioms FullFiber.modular_high_degree
 #print axioms FiberPairing.cup_mul
 

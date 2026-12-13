@@ -155,6 +155,7 @@ The homological localization and the four-point period argument are open.
 #check BraidCoinvariants.BaseColumns.evalHom_product
 #check BraidCoinvariants.BaseColumns.isMonHom_generator
 #check FullFiber.lemma24
+#check FullFiber.relativeBar
 #check ColoredBraid.high_degree_mem_range
 #check FullFiber.modular_high_degree
 #check BraidCoinvariants.exists_power_smul_mem_columns_of_fiber
@@ -179,6 +180,10 @@ The homological localization and the four-point period argument are open.
 #check Hochschild.Bar.signed_contraction
 #check Hochschild.Bar.freeIso
 #check Hochschild.Bar.resolution
+#check Hochschild.Bar.contractible_iff_separable
+#check Hochschild.Bar.Contractible.boundary
+#check Hochschild.homology_lift_split
+#check Hochschild.homology_lift_iso
 #check Hochschild.Bar.trace_last
 #check Hochschild.Bar.trace_d
 #check Hochschild.Bar.boundary_comp

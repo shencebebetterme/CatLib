@@ -19,6 +19,7 @@ public import CatLib.FusionCategory.Frobenius.IntegralTensors
 public import CatLib.FusionCategory.Frobenius.InvariantFiniteness
 public import CatLib.FusionCategory.Frobenius.InvariantProjection
 public import CatLib.FusionCategory.Frobenius.InvariantQuotient
+public import CatLib.FusionCategory.Frobenius.LocalBar
 public import CatLib.FusionCategory.Frobenius.LocalChains
 public import CatLib.FusionCategory.Frobenius.LocalConstruction
 public import CatLib.FusionCategory.Frobenius.LocalMatrices
