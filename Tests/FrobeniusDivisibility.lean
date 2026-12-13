@@ -217,6 +217,11 @@ end
 #print axioms PlacePermutation.span_good
 #print axioms PlacePermutation.integral_span
 #print axioms PlacePermutation.integral_evaluation
+#print axioms FiniteBicommutant.mem_span
+#print axioms PlacePermutation.orbit_functional
+#print axioms PlacePermutation.gl_dense
+#print axioms PlacePermutation.schur_weyl
+#print axioms PlacePermutation.integral_commutant
 #print axioms MeridianExpansion.resolved
 #print axioms IntegralTensors.sourceNorm
 #print axioms WordCoordinates.endpointsOfOuter

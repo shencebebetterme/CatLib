@@ -320,6 +320,11 @@ the filtrations and the source presentations remain open.
 #check PlacePermutation.span_good
 #check PlacePermutation.integral_span
 #check PlacePermutation.integral_evaluation
+#check FiniteBicommutant.mem_span
+#check PlacePermutation.orbit_functional
+#check PlacePermutation.gl_dense
+#check PlacePermutation.schur_weyl
+#check PlacePermutation.integral_commutant
 #check CyclicContraction.product_le_one_of_finitePlace
 #check basisSize.row
 #check test_of_inversePairing
