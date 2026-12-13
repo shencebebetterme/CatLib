@@ -82,6 +82,7 @@ public import CatLib.FusionCategory.Frobenius.LocalLift
 public import CatLib.FusionCategory.Frobenius.LocalMatrices
 public import CatLib.FusionCategory.Frobenius.LocalSeparablePoint
 public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
+public import CatLib.FusionCategory.Frobenius.MatrixAverage
 public import CatLib.FusionCategory.Frobenius.Meridian
 public import CatLib.FusionCategory.Frobenius.MeridianContraction
 public import CatLib.FusionCategory.Frobenius.MiddleBar
@@ -90,10 +91,13 @@ public import CatLib.FusionCategory.Frobenius.MiddleCycles
 public import CatLib.FusionCategory.Frobenius.MiddleFreeness
 public import CatLib.FusionCategory.Frobenius.MiddleProjector
 public import CatLib.FusionCategory.Frobenius.MixedInvariant
+public import CatLib.FusionCategory.Frobenius.MixedOrbit
 public import CatLib.FusionCategory.Frobenius.MixedTuple
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.OddTensor
+public import CatLib.FusionCategory.Frobenius.OrbitConstant
+public import CatLib.FusionCategory.Frobenius.OrbitPolynomial
 public import CatLib.FusionCategory.Frobenius.OrdinaryScalars
 public import CatLib.FusionCategory.Frobenius.OuterEndpoints
 public import CatLib.FusionCategory.Frobenius.PartialComparison
@@ -105,7 +109,10 @@ public import CatLib.FusionCategory.Frobenius.PointComparison
 public import CatLib.FusionCategory.Frobenius.PointExact
 public import CatLib.FusionCategory.Frobenius.Polarization
 public import CatLib.FusionCategory.Frobenius.PolarizationBound
+public import CatLib.FusionCategory.Frobenius.ProductAverage
 public import CatLib.FusionCategory.Frobenius.ProductSlide
+public import CatLib.FusionCategory.Frobenius.RegularArithmetic
+public import CatLib.FusionCategory.Frobenius.RegularCoordinates
 public import CatLib.FusionCategory.Frobenius.ScaledPoints
 public import CatLib.FusionCategory.Frobenius.SelectedChains
 public import CatLib.FusionCategory.Frobenius.SeparateColumns

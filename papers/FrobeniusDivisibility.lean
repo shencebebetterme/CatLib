@@ -339,6 +339,12 @@ the filtrations and the source presentations remain open.
 #check Cayley.average_D
 #check Cayley.average_right
 #check Cayley.average_bound
+#check Reynolds.avg_translate
+#check Reynolds.integrate_bound
+#check Reynolds.orbit_constant
+#check Reynolds.act_lifts
+#check Reynolds.mixed_orbit_constant
+#check Reynolds.orbit_constants
 #check CyclicContraction.product_le_one_of_finitePlace
 #check basisSize.row
 #check test_of_inversePairing

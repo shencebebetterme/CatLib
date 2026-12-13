@@ -236,6 +236,12 @@ end
 #print axioms Cayley.average_D
 #print axioms Cayley.average_right
 #print axioms Cayley.average_bound
+#print axioms Reynolds.avg_translate
+#print axioms Reynolds.integrate_bound
+#print axioms Reynolds.orbit_constant
+#print axioms Reynolds.act_lifts
+#print axioms Reynolds.mixed_orbit_constant
+#print axioms Reynolds.orbit_constants
 #print axioms MeridianExpansion.resolved
 #print axioms IntegralTensors.sourceNorm
 #print axioms WordCoordinates.endpointsOfOuter
