@@ -119,6 +119,7 @@ public import CatLib.FusionCategory.Frobenius.SeparateColumns
 public import CatLib.FusionCategory.Frobenius.SimpleColors
 public import CatLib.FusionCategory.Frobenius.SmallTwist
 public import CatLib.FusionCategory.Frobenius.SourceBasis
+public import CatLib.FusionCategory.Frobenius.SpecializedMatrices
 public import CatLib.FusionCategory.Frobenius.StrongFrobenius
 public import CatLib.FusionCategory.Frobenius.SubmoduleDefect
 public import CatLib.FusionCategory.Frobenius.TensorBalance
@@ -127,6 +128,8 @@ public import CatLib.FusionCategory.Frobenius.TensorPacking
 public import CatLib.FusionCategory.Frobenius.TraceInsertion
 public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.TwistSlide
+public import CatLib.FusionCategory.Frobenius.ValuedOrbit
+public import CatLib.FusionCategory.Frobenius.ValuedSpecialization
 public import CatLib.FusionCategory.Frobenius.WordCovers
 public import CatLib.FusionCategory.Frobenius.WordOrbits
 public import CatLib.NumberTheory.UltrametricDeterminant

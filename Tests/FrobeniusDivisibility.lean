@@ -242,6 +242,10 @@ end
 #print axioms Reynolds.act_lifts
 #print axioms Reynolds.mixed_orbit_constant
 #print axioms Reynolds.orbit_constants
+#print axioms Reynolds.valued_specialization
+#print axioms Reynolds.specialize_act
+#print axioms Reynolds.unit_ball
+#print axioms Reynolds.integral_basis_extension
 #print axioms MeridianExpansion.resolved
 #print axioms IntegralTensors.sourceNorm
 #print axioms WordCoordinates.endpointsOfOuter
