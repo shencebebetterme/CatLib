@@ -83,6 +83,8 @@ public import CatLib.FusionCategory.Frobenius.MiddleComparison
 public import CatLib.FusionCategory.Frobenius.MiddleCycles
 public import CatLib.FusionCategory.Frobenius.MiddleFreeness
 public import CatLib.FusionCategory.Frobenius.MiddleProjector
+public import CatLib.FusionCategory.Frobenius.MixedInvariant
+public import CatLib.FusionCategory.Frobenius.MixedTuple
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.OddTensor
@@ -106,7 +108,9 @@ public import CatLib.FusionCategory.Frobenius.SmallTwist
 public import CatLib.FusionCategory.Frobenius.SourceBasis
 public import CatLib.FusionCategory.Frobenius.StrongFrobenius
 public import CatLib.FusionCategory.Frobenius.SubmoduleDefect
+public import CatLib.FusionCategory.Frobenius.TensorBalance
 public import CatLib.FusionCategory.Frobenius.TensorCommutant
+public import CatLib.FusionCategory.Frobenius.TensorPacking
 public import CatLib.FusionCategory.Frobenius.TraceInsertion
 public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.TwistSlide

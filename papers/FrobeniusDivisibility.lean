@@ -325,6 +325,11 @@ the filtrations and the source presentations remain open.
 #check PlacePermutation.gl_dense
 #check PlacePermutation.schur_weyl
 #check PlacePermutation.integral_commutant
+#check PlacePermutation.unbalanced_zero
+#check PlacePermutation.coefficients_intertwine
+#check PlacePermutation.integral_mixed
+#check PlacePermutation.multilinear_test
+#check PlacePermutation.of_contractions
 #check CyclicContraction.product_le_one_of_finitePlace
 #check basisSize.row
 #check test_of_inversePairing

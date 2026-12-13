@@ -222,6 +222,11 @@ end
 #print axioms PlacePermutation.gl_dense
 #print axioms PlacePermutation.schur_weyl
 #print axioms PlacePermutation.integral_commutant
+#print axioms PlacePermutation.unbalanced_zero
+#print axioms PlacePermutation.coefficients_intertwine
+#print axioms PlacePermutation.integral_mixed
+#print axioms PlacePermutation.multilinear_test
+#print axioms PlacePermutation.of_contractions
 #print axioms MeridianExpansion.resolved
 #print axioms IntegralTensors.sourceNorm
 #print axioms WordCoordinates.endpointsOfOuter
