@@ -1,5 +1,13 @@
 module
 
+public import CatLib.LieTheory.HighestWeight.StandardSlTwoWeights
+import CatLib.LieTheory.HighestWeight.WeightReflection
+public import CatLib.LieTheory.RotationRadical
+public import CatLib.RepresentationTheory.CharacterNorm
+public import CatLib.RepresentationTheory.SchurBlocks
+public import CatLib.RepresentationTheory.MatrixCoefficientIndependence
+public import CatLib.RepresentationTheory.UnitaryMatrixCoefficients
+public import CatLib.LieTheory.SpecialUnitaryRealForm
 public import CatLib.RepresentationTheory.CompactAveraging
 public import CatLib.LieTheory.OneParameter
 public import CatLib.CategoryTheory.Semisimple.SchurGenerators
@@ -71,6 +79,8 @@ group it uses smooth ones. Mathlib's `Representation` stores the algebraic actio
 -- Example 4.5 (p. 50). Statement only. Restriction and differentiation identify the
 -- categories of holomorphic SL₂(ℂ)-representations, smooth SU(2)-representations,
 -- complex-linear sl₂(ℂ)-modules and complex representations of su(2).
+-- The complexification of the traceless skew-Hermitian algebra supplies the concrete scalar extension.
+#check complexifySpecialUnitaryEquiv (Fin 2)
 #check liftLieBaseChange_unique
 #check intertwines_liftLieBaseChange_iff
 
@@ -174,6 +184,7 @@ example {k L : Type*} [CommRing k] [LieRing L] [LieAlgebra k L]
 -- for even n, and the Lie center is zero. SO(2) itself is abelian.
 #check Matrix.GeneralLinearGroup.center_eq_range_scalar
 #check Matrix.SpecialLinearGroup.mem_center_iff
+#check realOrthogonal_center_eq_bot
 example {A B : Matrix (Fin 2) (Fin 2) ℝ}
     (hA : A ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ)
     (hB : B ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ) : A * B = B * A := by
@@ -183,9 +194,12 @@ example {A B : Matrix (Fin 2) (Fin 2) ℝ}
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, ha, hb, hc, hd] <;> ring
 
--- Corollary 4.25 (p. 55). Statement only. For V = ⊕ᵢ ℂⁿⁱ ⊗ Vᵢ with pairwise
+-- Corollary 4.25 (p. 55). For V = ⊕ᵢ ℂⁿⁱ ⊗ Vᵢ with pairwise
 -- inequivalent irreducibles Vᵢ, an intertwining endomorphism is uniquely
 -- ⊕ᵢ Aᵢ ⊗ id with Aᵢ ∈ End(ℂⁿⁱ). Multiplicity one gives scalar blocks.
+-- Use α i = Fin (n i) to index the copies of Vᵢ in the standard basis.
+#check intertwiningBlock
+#check schur_blocks
 #check CatLib.SchurGenerators.fullyFaithful
 
 -- Proposition 4.26 (p. 55). An irreducible finite-dimensional complex module
@@ -276,15 +290,18 @@ end
 
 /-! ### §4.7. Orthogonality of characters and Peter–Weyl theorem -/
 
--- Theorem 4.41 (p. 58). Statement only. Matrix coefficients of inequivalent
+-- Theorem 4.41 (p. 58). Matrix coefficients of inequivalent
 -- irreducibles are orthogonal in L²(G). For an irreducible unitary basis,
 -- ⟨ρᵢⱼ,ρₖₗ⟩ = δᵢₖδⱼₗ / dim V.
-#check orthonormal_fourier
+#check integral_matrix_coefficients_eq_zero
+#check integral_matrix_coefficients_self
+#check integral_unitary_matrix_entries
 
--- Lemma 4.42 (p. 59). Statement only. Haar-averaging A : V → W under
+-- Lemma 4.42 (p. 59). Haar-averaging A : V → W under
 -- conjugation gives zero between inequivalent irreducibles, and gives
 -- (tr A / dim V) id for an endomorphism of an irreducible.
-#check Representation.averageMap_invariant
+#check haarAverageIntertwiner_eq_zero
+#check haarAverageIntertwiner_self
 
 -- Definition 4.43 (p. 59). The character is g ↦ tr(ρ(g)).
 #check Representation.character
@@ -299,35 +316,48 @@ end
 #check Representation.char_dual
 
 -- Theorem 4.45 (pp. 59–60). Irreducible characters are orthonormal for Haar
--- probability. Statement only for general compact groups. The finite-group version follows.
-#check orthonormal_fourier
-#check Representation.char_orthonormal
+-- probability. Taking the trace of the Haar projection counts intertwining operators.
+#check isProj_haarProjection
+#check haar_character_orthogonality
+#check unitary_character_inv
 
 -- Corollary 4.46 (p. 60). The character norm squared detects irreducibility
 -- by the value 1. The inner product with an irreducible character gives that
--- irreducible's multiplicity. Statement only for compact G; finite-group Hom dimension below.
-#check Representation.card_inv_mul_sum_char_mul_char_eq_finrank
+-- irreducible's multiplicity. The norm-one criterion uses complete reducibility from 4.40.
+-- For a finite direct sum of irreducibles the Haar pairing counts the isomorphic summands;
+-- character invariance transports this count through a representation equivalence.
+#check irreducible_iff_integral_character_norm_eq_one
+#check integral_character_mul_character_inv
+#check integral_character_directSum_multiplicity
+#check Representation.char_iso
 
--- Theorem 4.47 (pp. 60–61). Statement only. Sum over inequivalent irreducibles
+-- Theorem 4.47 (pp. 60–61). Sum over inequivalent irreducibles
 -- of φ⊗v ↦ (g ↦ φ(ρ(g)v)) intertwines the two actions with left and right translations.
 -- It is isometric on the algebraic direct sum when each V*⊗V product is divided by dim V.
+-- In orthonormal bases a finite coefficient sum has its Haar inner product given by
+-- the sum of coordinate pairings weighted by reciprocal dimensions.
+#check integral_unitaryEntry_sum
 -- Both translations can be checked before passing to L².
 example {G V : Type*} [Group G] [AddCommGroup V] [Module ℂ V]
     (ρ : Representation ℂ G V) (φ : Module.Dual ℂ V) (v : V) (a g b : G) :
     φ (ρ (a⁻¹ * g * b) v) = (φ.comp (ρ a⁻¹)) (ρ g (ρ b v)) := by
   simp [map_mul, Module.End.mul_apply]
 
--- Corollary 4.48 (p. 61). Statement only. This coefficient map on the algebraic
--- direct sum is injective.
-#check orthonormal_fourier
+-- Corollary 4.48 (p. 61). The matrix entries in chosen bases of any family of
+-- pairwise inequivalent irreducibles are linearly independent. They are precisely the
+-- images of a basis of the algebraic direct sum under the coefficient map.
+#check linearIndependent_matrixCoefficients
 
 -- Theorem 4.49 (p. 61). Statement only. Peter–Weyl extends the coefficient map
 -- to a unitary isomorphism from the Hilbert direct sum of V*⊗V onto L²(G).
+#check linearIndependent_matrixCoefficients
 #check fourierBasis
 #check hasSum_fourier_series_L2
 
 -- Corollary 4.50 (p. 61). Statement only. The characters of inequivalent
 -- irreducibles form a Hilbert basis of the conjugation-invariant subspace of L²(G).
+-- Orthogonality holds for all compact groups. Completeness is checked on the circle.
+#check haar_character_orthogonality
 #check fourierBasis
 #check circle_character_eq_exp_int
 
@@ -359,9 +389,12 @@ end
 -- them by 2, by substituting the two adjoint weights in the following identity.
 #check lie_weight_shift
 
--- Theorem 4.56 (p. 62). Statement only. The h-eigenspaces give an internal
--- direct-sum decomposition of every finite-dimensional complex sl₂-module.
-#check IsSl2Triple.HasPrimitiveVectorWith.lie_h_pow_toEnd_f
+-- Theorem 4.56 (p. 62). For the matrix Cartan generator diag(1,−1), the ordinary
+-- eigenspaces form an internal direct sum of every finite-dimensional complex sl₂-module.
+-- The integral weights already span, and eigenspaces for distinct scalars are independent.
+#check slTwoCartan_spanningTriple
+#check slTwo_integral_eigenspaces_span
+#check slTwoCartan_isInternal
 
 -- Lemma 4.57 (p. 63). A highest weight vector v of weight λ satisfies ev = 0.
 -- With vₖ = fᵏv/k!, h acts by λ−2k, f vₖ=(k+1)vₖ₊₁ and e vₖ=(λ−k+1)vₖ₋₁
@@ -381,15 +414,26 @@ end
 -- string v₀,…,vₙ of weights n,n−2,…,−n, with the preceding actions and f vₙ=0,
 -- is simple. These modules are pairwise nonisomorphic and exhaust the finite-dimensional
 -- irreducibles. Lean finds a highest vector, proves its weight n is natural, and shows that its
--- lowering string is nonzero through degree n and terminates in degree n+1.
+-- lowering string spans a finite simple for a spanning triple, has n+1 independent
+-- elements and terminates in degree n+1. Constructing the models for every n remains.
+#check slTwo_string_independent
+#check slTwo_stringBasis
+#check slTwo_string_finrank
 #check IsSl2Triple.exists_hasPrimitiveVectorWith
 #check IsSl2Triple.HasPrimitiveVectorWith.exists_nat
 #check IsSl2Triple.HasPrimitiveVectorWith.pow_toEnd_f_ne_zero_of_eq_nat
 #check IsSl2Triple.HasPrimitiveVectorWith.pow_toEnd_f_eq_zero_of_eq_nat
 
--- Theorem 4.60 (p. 65). Statement only. The weights are integral, and opposite
+-- Theorem 4.60 (p. 65). The weights are integral, and opposite
 -- weight spaces have equal dimensions. Correction to the displayed arrows:
 -- for n ≥ 0, eⁿ : V[−n] → V[n] and fⁿ : V[n] → V[−n] are isomorphisms.
+-- A finite simple for a spanning triple has a basis consisting of the lowering string.
+#check slTwo_stringBasis
+#check slTwo_eigenvalue_integral
+-- Lowering is injective by induction on the number of raises until the
+-- vector is killed. Apply the same argument to (−h,f,e) to get bijectivity.
+#check lowering_injective_weight
+#check lowering_bijective_weight
 #check IsSl2Triple.HasPrimitiveVectorWith.exists_nat
 #check IsSl2Triple.HasPrimitiveVectorWith.lie_h_pow_toEnd_f
 

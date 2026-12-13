@@ -26,8 +26,9 @@ scope of its Lean type.
 
 The accompanying `Coverage.md` reviews every remaining marker from revision
 `00dbfca` in printed order, with links to these chapters and the precise
-scope of each match. It includes the rank-one Weyl-string calculation
-and the finite lattice character sum in §3.3.
+scope of each match. The second review follows the 84 partial entries at
+`e9d4911`. It includes the arbitrary-rank affine orbit and sign calculations
+in §3.3, rational splitting for the torus and the Lie-generator proof in §7.3.
 
 ## Where the proofs live
 

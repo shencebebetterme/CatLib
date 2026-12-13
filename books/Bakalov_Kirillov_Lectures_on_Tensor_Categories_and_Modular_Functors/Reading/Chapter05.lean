@@ -8,13 +8,14 @@ public import CatLib.CategoryTheory.Semisimple.SupportedFunctor
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.ModularFunctor.SurfaceInvariants
 import CatLib.ModularFunctor.TorusExtension
+import CatLib.ModularFunctor.RationalTorus
 public import CatLib.CategoryTheory.CoherentFamily
 public import CatLib.FusionCategory.Grothendieck.FusionDuality
 public import CatLib.Modular.Basic
 public import CatLib.TensorCategory.Ribbon.Basic
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.CategoryTheory.Endomorphism
-import CatLib.LinearAlgebra.LagrangianSum
+import CatLib.LinearAlgebra.LagrangianLift
 import CatLib.TensorCategory.Pivotal.SemisimpleTraces
 import Mathlib.Logic.Equiv.Sum
 public import Mathlib.CategoryTheory.Monoidal.Free.Coherence
@@ -319,6 +320,10 @@ example {I : Type*} [DecidableEq I] (boundary : Finset I) (a b : I) :
 -- Restricting to N⊥ and passing to the quotient kills exactly N. The induced
 -- form is alternating and nondegenerate; the groupoid equivalence remains open here.
 #check exists_symplectic_reduction
+-- Taking orthogonal complements commutes with the lift. Hence every
+-- reduced Lagrangian gives a Lagrangian containing N.
+#check orthogonal_reduction_lift
+#check lagrangian_reduction_lift
 -- Corollary 5.7.2 · p. 131. Statement only. For positive genus π₁(Λ_V,L) ≅ ℤ;
 -- a positive generator rotates one basis line through a half-turn in a symplectic
 -- plane and fixes the other basis lines. Use the separate convention above at genus zero.
@@ -347,6 +352,10 @@ example {I : Type*} [DecidableEq I] (boundary : Finset I) (a b : I) :
 -- Given the closed-torus presentation, its integral splitting is impossible.
 -- A new lift changes the exponent −2 of its fourth power by a multiple of 4.
 #check no_splitting_of_torus_fourth_power
+-- In fact every rational central extension of SL₂(ℤ) splits. Lift S
+-- and ST, then correct the fourth and third powers inside the kernel.
+-- The one-holed case and the high-genus obstruction remain.
+#check rational_torus_splits
 -- Definition 5.7.9 · p. 133. A charge-κ MF is a representation of extended Teich
 -- with sphere space k, in which the positive central generator acts as κ times identity.
 -- Choosing arbitrary lifts therefore yields the projective composition law on Γ(Σ).

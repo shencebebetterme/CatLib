@@ -10,6 +10,15 @@ public import CatLib.LieTheory.EnvelopingAlgebra.SplitCasimir
 public import CatLib.LieTheory.HighestWeight.BGG
 public import CatLib.LieTheory.HighestWeight.CharacterOperations
 public import CatLib.LieTheory.HighestWeight.IntegrablePart
+public import CatLib.LieTheory.HighestWeight.FiniteIntegrable
+public import CatLib.LieTheory.HighestWeight.CasimirShift
+public import CatLib.LieTheory.HighestWeight.WeightBasisCharacters
+public import CatLib.LieTheory.HighestWeight.WeightReflection
+public import CatLib.LieTheory.RootSystem.ChamberGalleries
+public import CatLib.LieTheory.DetectingCasimir
+public import CatLib.RepresentationTheory.CharacterNorm
+public import CatLib.RepresentationTheory.SchurBlocks
+public import CatLib.RepresentationTheory.MatrixCoefficientIndependence
 public import CatLib.LieTheory.InvariantFlag
 public import CatLib.LieTheory.HighestWeight.WeylCharacter
 public import CatLib.LieTheory.KillingSign
@@ -117,6 +126,8 @@ public import CatLib.RepresentationTheory.Unitary
 -- is basis independent. Invariance of B makes it central in `U(L)`.
 #check CatLib.LieTheory.casimirOfBasis_eq
 #check CatLib.LieTheory.casimirOfBasis_mem_center
+#check CatLib.LieTheory.casimirOfBasis_act_shiftedNorm
+#check CatLib.LieTheory.exists_detecting_central_element
 
 -- The split Casimir satisfies the infinitesimal braid relation in U(L)⊗³.
 #check CatLib.LieTheory.splitCasimir_infinitesimal_braid
@@ -136,6 +147,14 @@ public import CatLib.RepresentationTheory.Unitary
 #check CatLib.LieTheory.weylChamberAt_eq_iff_positiveRoots_eq
 #check CatLib.LieTheory.weylGroup_transitive_chambers
 #check CatLib.LieTheory.weylGroup_transitive_simpleSystems
+
+-- The Weyl word exchange argument gives minimal length and the
+-- unique dominant point, including orbits meeting several walls.
+#check CatLib.LieTheory.WeylWord.shortest
+#check CatLib.LieTheory.WeylWord.longest
+#check CatLib.LieTheory.chamber_gallery
+#check CatLib.LieTheory.chamber_wall_count
+#check CatLib.LieTheory.unique_dominantIntegral
 
 -- For a finite reduced crystallographic pairing over a field of characteristic
 -- zero, the half-sum ρ of positive roots satisfies `⟨ρ, αᵢ∨⟩ = 1` for each simple coroot.
@@ -172,6 +191,11 @@ public import CatLib.RepresentationTheory.Unitary
 -- `[e^μ] ch(V) = dim V_μ` and characters add under finite direct sums.
 #check CatLib.LieTheory.formalCharacter_coeff
 #check CatLib.LieTheory.formalCharacter_directSum
+#check CatLib.LieTheory.formalCharacter_tensor
+#check CatLib.LieTheory.formalCharacter_dual
+#check CatLib.LieTheory.lowering_bijective_weight
+#check CatLib.LieTheory.weyl_weight_multiplicity
+#check CatLib.LieTheory.finiteDimensional_of_integrable
 
 -- The general Weyl identity is a predicate. The proved identities below are
 -- the rank-one character sum and the type A denominator `∏ i<j, (x i - x j)`.
@@ -184,6 +208,13 @@ public import CatLib.RepresentationTheory.Unitary
 -- Averaging the initial Hermitian product makes the action unitary.
 #check CatLib.RepresentationTheory.integralTranslatedInner_invariant
 #check CatLib.RepresentationTheory.compactRepresentation_semisimple
+
+-- Averaging on Hom computes the multiplicity pairing and implies
+-- independence of matrix coefficients across inequivalent irreducibles.
+#check CatLib.RepresentationTheory.haar_character_orthogonality
+#check CatLib.RepresentationTheory.linearIndependent_matrixCoefficients
+#check CatLib.RepresentationTheory.schur_blocks
+#check CatLib.RepresentationTheory.integral_character_directSum_multiplicity
 
 -- For finite G and a field k with `(Nat.card G : k) ≠ 0`, every object
 -- of `FDRep k G` decomposes as a finite biproduct of simple representations.

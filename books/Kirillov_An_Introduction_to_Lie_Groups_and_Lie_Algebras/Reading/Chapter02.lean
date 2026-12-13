@@ -1,5 +1,7 @@
 module
 
+public import CatLib.LieTheory.AdjointFixedVectors
+public import CatLib.LieTheory.SpecialLinearMatrices
 public import CatLib.LieTheory.SurjectiveDifferential
 public import CatLib.LieTheory.SpecialUnitaryTwo
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
@@ -238,10 +240,10 @@ example (v : GroupLieAlgebra I G) : mulInvariantVectorField v 1 = v := by
   rfl
 end
 
--- Theorem 2.28 (p. 21). Statement only. Evaluation at 1 gives a linear isomorphism
--- from bi-invariant vector fields onto {v ∈ T₁G | ∀ g ∈ G, Ad(g)v = v}.
-#check leftInvariantField_eq_extension
-#check rightInvariantField_eq_extension
+-- Theorem 2.28 (p. 21). Evaluation at 1 is a linear isomorphism from bi-invariant
+-- fields to the vectors fixed by every adjoint operator. The inverse extends by left translation.
+#check translations_eq_iff_adjoint_fixed
+#check biInvariantFieldEquivAdjointFixed
 
 /-! ### 2.7. Classical groups -/
 
@@ -284,6 +286,7 @@ end
 -- groups Lie groups with precisely those tangent spaces at 1, of the same dimension
 -- over the defining field. U(n), SU(n) and compact Sp(n) use real dimensions.
 #check Module.finrank_matrix
+#check finrank_specialLinear
 
 -- Tables 1–3 (p. 25). Statement only. For n ≥ 3, O(n) has two components and
 -- SO(n), U(n), SU(n), Sp(n) are connected. Their dimensions are n(n−1)/2,
@@ -293,6 +296,8 @@ end
 -- connected, with π₁ = ℤ and 0. O has two components and SO is connected. Their
 -- π₁ is ℤ/2 for n ≥ 3; in rank n=2 it is ℤ. For n ≥ 3, Spin(n) → SO(n)
 -- is the universal twofold cover. Mathlib constructs Spin from the Clifford algebra.
+-- The trace functional has rank one, giving dimension n²−1 in the SL column.
+#check finrank_specialLinear
 #check spinGroup
 
 end Chapter02

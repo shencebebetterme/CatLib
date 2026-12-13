@@ -1,6 +1,6 @@
 module
 
-public import CatLib.LieTheory.RootSystem.Classical
+public import CatLib.LieTheory.RootSystem.ClassicalLattices
 public import CatLib.LieTheory.Semisimple
 public import Mathlib.Algebra.Lie.Classical
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
@@ -47,6 +47,8 @@ section AppendixA
 -- for P₊ use weak inequalities in P. Here θ=e₁−eₙ₊₁ and ρ=(n,n−1,…,0)
 -- modulo common translation. Both Coxeter numbers equal n+1.
 #check reflection_difference_coordinates
+-- Normalize the final coordinate to zero. The coordinate-sum residue presents P/Q.
+#check typeA_coordinateLatticeQuotient
 #check ncard_positiveRootsA
 
 /-! ### §A.2. Bₙ = so(2n+1, ℂ), n ≥ 1 (pp. 161–162) -/
@@ -80,6 +82,8 @@ section AppendixA
 -- root is e₁, and h=h∨=2 (the e₂ in the displayed highest root requires n≥2).
 #check reflection_axial_coordinates
 #check reflection_difference_coordinates
+-- The short root together with all coordinate differences generates the full integral lattice.
+#check typeB_coordinateRootLattice
 
 /-! ### §A.3. Cₙ = sp(n, ℂ), n ≥ 1 (p. 163) -/
 
@@ -102,6 +106,9 @@ section AppendixA
 -- P₊ consists of decreasing (weakly) nonnegative integral tuples.
 -- θ=2e₁, ρ=(n,n−1,…,1), h=2n and h∨=n+1.
 #check reflection_axial_coordinates
+-- Coordinate-sum parity has kernel Q and computes the full index two in C.
+#check coordinateRootLattice_eq_ker
+#check typeC_coordinateLatticeQuotient
 #check ncard_positiveRootsBC
 
 /-! ### §A.4. Dₙ = so(2n, ℂ), n ≥ 2 (pp. 164–165) -/
@@ -127,6 +134,8 @@ section AppendixA
 -- for dominant weights impose weak inequalities and membership in P.
 -- ρ=(n−1,n−2,…,0), θ=e₁+e₂ and h=h∨=2n−2. For D₂ each A₁ component has a highest root.
 #check reflection_sum_coordinates
+-- The even-sum root lattice has index two among integral weights; half-integral weights enlarge P.
+#check typeD_integralLatticeQuotient
 #check ncard_positiveRootsD
 
 end AppendixA

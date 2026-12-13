@@ -2,6 +2,19 @@ module
 
 public import CatLib.LieTheory.EnvelopingAlgebra.Factorization
 public import CatLib.LieTheory.CompleteReducibility
+public import CatLib.LieTheory.HighestWeight.AdjointSlThree
+public import CatLib.LieTheory.HighestWeight.CasimirShift
+public import CatLib.LieTheory.HighestWeight.HighestGenerator
+public import CatLib.LieTheory.HighestWeight.CyclicWeightLine
+public import CatLib.LieTheory.HighestWeight.FiniteIntegrable
+import CatLib.LieTheory.HighestWeight.WeightReflection
+public import CatLib.LieTheory.HighestWeight.IntegralSlTwoWeights
+public import CatLib.LieTheory.HighestWeight.OrdinaryWeightQuotients
+public import CatLib.LieTheory.HighestWeight.SlTwoStrings
+public import CatLib.LieTheory.HighestWeight.WeightBasisCharacters
+public import CatLib.LieTheory.RootSystem.DominantOrbit
+public import CatLib.LieTheory.RootSystem.ChamberGalleries
+import CatLib.Modular.WeylDimensionProduct
 public import CatLib.LieTheory.HighestWeight.TypeAExamples
 public import CatLib.LieTheory.HighestWeight.IntegrablePart
 public import CatLib.LieTheory.RootSystem.ChamberOrbit
@@ -43,10 +56,13 @@ section Chapter08
 #check LieModule.iSupIndep_genWeightSpace
 #check LieModule.finite_genWeightSpace_ne_bot
 
--- Theorem 8.2 (p. 132). Statement only. A finite-dimensional 𝔤-module is the direct
--- sum of its ordinary 𝔥-weight spaces, and every occurring λ is integral on all coroots.
--- The generalized weight decomposition after restriction to 𝔥 supplies a first step.
-#check LieModule.iSup_genWeightSpace_eq_top
+-- Theorem 8.2 (p. 132). Restriction to each root sl₂ diagonalizes its coroot operator
+-- with integral eigenvalues. Since the coroots span 𝔥, every generalized weight space is
+-- an ordinary weight space. These independent spaces span the original module.
+#check slTwo_integral_eigenspaces_span_of_triple
+#check ordinaryWeight_coroot_integral
+#check iSup_ordinaryCartanWeights_eq_top
+#check ordinaryWeightSpaces_independent
 
 -- Lemma 8.3 (p. 132). A root vector of weight α carries V[λ] into V[λ + α].
 #check lie_mem_weightSpace_add
@@ -70,21 +86,25 @@ section Chapter08
 -- each weight space splits into the corresponding summands, so their characters add.
 #check formalCharacter_trivial
 #check formalCharacter_directSum
--- Statement only. Tensor product multiplies characters, and duality sends e^λ to e^(−λ).
-#check tensor_weightVector
+-- Collecting homogeneous bases proves both tensor multiplicativity and weight negation under duality.
+#check formalCharacter_tensor
+#check formalCharacter_dual
 
--- Theorem 8.8 (p. 133). Statement only. For every w ∈ W and weight λ of a finite-
+-- Theorem 8.8 (p. 133). For every w ∈ W and weight λ of a finite-
 -- dimensional module, dim V[wλ] = dim V[λ]. Thus W fixes the formal character.
-#check IsSl2Triple.HasPrimitiveVectorWith.lie_h_pow_toEnd_f
+-- The root-string injections preserve all Cartan eigenvalue conditions
+-- after reflection. Apply the inverse reflection and induct on a Weyl word.
+#check slTwo_stringBasis
+#check weyl_weight_multiplicity
 
 /-! ### §8.2. Highest weight representations and Verma modules -/
 
 -- Definition 8.9 (p. 134). A highest weight generator has weight λ and is killed by 𝔫⁺.
 #check IsHighestWeightGenerator
 
--- Theorem 8.10 (p. 134). Statement only. Every irreducible finite-dimensional
--- 𝔤-module admits a highest weight generator.
-#check IsSl2Triple.exists_hasPrimitiveVectorWith
+-- Theorem 8.10 (p. 134). A weight maximizing the chamber grading supplies an ordinary
+-- eigenvector killed by every positive root space. Irreducibility makes it cyclic.
+#check exists_highestWeightGenerator
 
 -- Equations (8.6–9), p. 134. The class of 1 generates M(λ) with the given Cartan
 -- eigenvalues and positive-root annihilators. Monomials multiply the relations on the left.
@@ -111,11 +131,16 @@ section Chapter08
 -- λ, U(𝔫⁻) → V is onto, V is a direct sum of finite-dimensional V[μ] with λ−μ ∈ Q₊,
 -- and dim V[λ] = 1. Parts (1) and (3) print Mλ where the proof uses V.
 #check vermaLift_surjective
+#check quotient_ordinaryWeightSpace_eq_map
 
--- Lemma 8.16 (p. 136). Statement only. If an abelian finite-dimensional 𝔥 acts with
+-- Lemma 8.16 (p. 136). If an abelian finite-dimensional 𝔥 acts with
 -- an ordinary weight decomposition into finite-dimensional spaces, submodules and
 -- quotients inherit that decomposition, even when the original module is infinite-dimensional.
-#check LieModule.eq_iSup_inf_genWeightSpace
+#check ordinaryWeightSpaces_independent
+#check submodule_iSup_ordinaryWeights
+#check quotient_ordinaryWeightSpace_eq_map
+#check quotient_ordinaryWeights_span
+#check quotient_ordinaryWeightSpace_finite
 
 -- Corollary 8.17 (p. 136). Statement only. The highest weight is unique in a highest
 -- weight module, and any two highest weight generators are proportional.
@@ -124,33 +149,44 @@ section Chapter08
 
 -- Theorem 8.18 (p. 137). Statement only. For every λ ∈ 𝔥*, M(λ) has a unique maximal
 -- proper submodule. Its quotient L(λ) is the unique simple highest weight module of weight λ.
+-- Once 8.14 establishes the top line and weight decomposition, the maximal submodule is unique.
+#check unique_maximal_of_cyclic_weightLine
 #check vermaQuotientEquiv
 
 -- Example 8.19 (p. 137). Statement only. For sl₂, L(λ) has dimension λ+1 if λ ∈ ℕ.
 -- For every other complex λ, M(λ) is already simple.
+#check slTwo_string_finrank
 #check IsSl2Triple.HasPrimitiveVectorWith.pow_toEnd_f_ne_zero_of_eq_nat
 #check IsSl2Triple.HasPrimitiveVectorWith.pow_toEnd_f_eq_zero_of_eq_nat
 
 -- Corollary 8.20 (p. 137). Statement only. Every finite-dimensional irreducible is L(λ)
--- for some λ. The paragraph before the corollary uses irreducibility.
+-- for some λ. Maximizing the chamber grading gives the generator for the Verma quotient.
+#check exists_highestWeightGenerator
+#check vermaQuotientEquiv
+#check unique_maximal_of_cyclic_weightLine
 
 -- Definition 8.21 (p. 137). A dominant integral weight takes nonnegative integer
 -- values on the positive coroots, equivalently on every simple coroot.
 #check IsDominantIntegralWeight
 #check weylVector_isDominantIntegral
 
--- Lemma 8.22 (pp. 137–138). Statement only. P₊ is P intersected with the closed
+-- Lemma 8.22 (pp. 137–138). P₊ is P intersected with the closed
 -- dominant chamber. Every W-orbit in P contains exactly one member of P₊.
-#check exists_weylGroup_weak_sign
+#check weyl_mem_integralWeights
+#check exists_dominantIntegral_in_orbit
+#check dominant_iff_integral_nonneg
+#check unique_dominantIntegral
 
 -- Theorem 8.23 (p. 138). Statement only. L(λ) is finite-dimensional iff λ ∈ P₊.
 #check IsSl2Triple.HasPrimitiveVectorWith.exists_nat
 -- Corollary 8.24 (p. 138). Statement only. λ ↦ L(λ) bijects P₊ with the isomorphism
 -- classes of irreducible finite-dimensional 𝔤-modules.
+#check exists_highestWeightGenerator
 
 -- Theorem 8.25 (p. 138). Statement only. Write nᵢ = λ(hᵢ) for λ ∈ P₊ and let Mᵢ be
 -- generated inside M(λ) by fᵢ^(nᵢ+1)vλ. Then M(λ)/(∑ Mᵢ) is finite-dimensional.
-#check IsSl2Triple.HasPrimitiveVectorWith.lie_e_pow_succ_toEnd_f
+#check slTwo_reflectedPrimitive
+#check integrable_of_cyclic_strings
 
 -- Example 8.26 (p. 139). For simple 𝔤 the adjoint weights are its roots (multiplicity 1)
 -- and 0 (multiplicity rank 𝔤). Its highest root θ in slₙ is e₁−eₙ.
@@ -166,9 +202,11 @@ section Chapter08
 #check vermaLift_ne_zero
 -- Theorem 8.28 (pp. 139–140). Statement only. For dominant integral λ each Mᵢ from
 -- Theorem 8.25 is M(sᵢ·λ), and their sum is the kernel of M(λ) → L(λ).
+#check slTwo_reflectedPrimitive
 
 -- Example 8.29 (p. 140). Statement only. In sl₂ one gets L(n) ≅ M(n)/M(−n−2).
 -- The printed −n−1 is a slip. Applying f exactly n+1 times lowers n to −n−2.
+#check slTwo_reflectedPrimitive
 example (n : ℤ) : n - 2 * (n + 1) = -n - 2 := by ring
 
 -- Equation (8.20), p. 140. Conjugating the Weyl action by translation by ρ gives the dot action.
@@ -180,6 +218,7 @@ example (n : ℤ) : n - 2 * (n + 1) = -n - 2 := by ring
 #check HasBGGResolution
 
 -- Example 8.31 (p. 140). Statement only. For sl₂ it is 0 → M(−n−2) → M(n) → L(n) → 0.
+#check slTwo_reflectedPrimitive
 -- Example 8.32 (p. 141). Statement only. For sl₃ the successive Weyl indices, from
 -- degree 3 down to degree 0, are {s₁s₂s₁}, {s₁s₂,s₂s₁}, {s₁,s₂}, {1}.
 -- The inclusions between these Verma modules give Bruhat order (up to the order convention),
@@ -208,7 +247,7 @@ example (n : ℤ) : n - 2 * (n + 1) = -n - 2 := by ring
 #check typeA_denominator
 
 -- Corollary 8.37 (p. 143). Statement only. ch L(λ) = A(λ+ρ)/Aρ and w(Aρ) = (−1)^ℓ(w) Aρ.
-#check weylAlternant
+#check weylAlternant_skew
 
 -- Definition 8.38 (p. 143). For an integral normalization of the form, push each
 -- monomial e^μ to q^(2(ρ,μ)). Evaluating this quantum dimension at q=1 sums multiplicities.
@@ -217,10 +256,15 @@ example (n : ℤ) : n - 2 * (n + 1) = -n - 2 := by ring
 -- Theorem 8.39 (pp. 143–144). Statement only. With [a] = q^a−q^(−a), the quantum
 -- dimension of L(λ) is ∏_{α>0} [(λ+ρ,α)]/[(ρ,α)]. In the displayed formula the second
 -- exponent in each difference lacks its minus sign. The proof uses opposite exponents.
+-- The following derives the product by swapping the two arguments of
+-- the Weyl sum. The character and denominator identities are inputs here.
+#check CatLib.alternant_swap
+#check CatLib.quantumDimension_of_weyl
 
 -- Corollary 8.40 (p. 144). Statement only. For λ ∈ P₊, dim L(λ) is the product over
 -- positive roots of ⟨λ+ρ,α∨⟩/⟨ρ,α∨⟩. The opening quantifier prints α for λ.
 #check weylDimensionProduct
+#check slTwo_string_finrank
 
 /-! ### §8.6. Multiplicities -/
 
@@ -244,10 +288,11 @@ example (n : ℤ) : n - 2 * (n + 1) = -n - 2 := by ring
 -- Example 8.44 (p. 146). Statement only. For 1 ≤ k < n, ∧ᵏ ℂⁿ has highest weight
 -- e₁+⋯+eₖ, a column of k boxes. The top exterior power is trivial on slₙ.
 -- More generally L(λ) occurs in the tensor power of degree ∑ λᵢ with Young symmetry λ.
--- Example 8.45 (p. 146). Statement only. For the adjoint of sl₃, e₁−e₃ has dominant
+-- Example 8.45 (p. 146). For the adjoint of sl₃, e₁−e₃ has dominant
 -- representative (2,1,0). Indeed e₁+e₂+e₃ vanishes on trace-zero diagonal matrices.
 #check diagonal_lie_matrixUnit
 #check strictlyUpper_lie_highestRoot
+#check slThree_highestRoot_cyclic
 example (h₁ h₂ h₃ : ℤ) (h : h₁ + h₂ + h₃ = 0) : h₁ - h₃ = 2 * h₁ + h₂ := by
   linear_combination -h
 
@@ -283,12 +328,16 @@ example {R : Type*} [CommRing R] (x y z : R) :
 -- weight module of weight λ by χz(λ+ρ), for a unique polynomial χz in S(𝔥).
 -- The assignment is an algebra homomorphism into the W-invariants.
 #check slTwo_casimir_act_highest
+#check casimirOfBasis_act_shiftedNorm
 
 -- Example 8.53 (p. 150). In a basis of Cartan vectors and normalized pairs of
 -- opposite root vectors the Casimir acts on the highest vector by the sum of
 -- the Cartan products and positive-root brackets. In rank one this gives λ(λ+2)/2.
--- Statement only for identifying the sum in all ranks with (λ,λ+2ρ).
+-- The invariant form identifies each opposite-root bracket with the corresponding root.
+-- Contracting with the dual Cartan basis gives (λ,λ+2ρ) in every rank.
 -- Completing the square gives χC(μ) = (μ,μ)−(ρ,ρ).
+#check invariantForm_pair_opposite
+#check casimirOfBasis_act_shiftedNorm
 #check casimirOfBasis_act_highest
 #check slTwo_casimir_act_highest
 example {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
@@ -321,9 +370,15 @@ example {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 #check integrablePart
 #check mem_integrablePart
 #check isIntegrableFor_integrablePart
--- Lemma 8.58 (p. 152). Statement only. Every integrable highest weight module
+-- Lemma 8.58 (p. 152). Every integrable highest weight module
 -- is finite-dimensional. In Theorem 8.25 the highest vector in the quotient generates
 -- a finite string for each simple root, hence the entire quotient is integrable.
+#check integrable_of_cyclic_strings
+-- In each finite cyclic sl₂-space the powers of a raising or lowering
+-- operator have distinct adjoint weights until they vanish. Apply BK 7.3.7
+-- to these Lie generators. This proof only needs cyclicity and integrability.
+#check nilpotent_weight_operator
+#check finiteDimensional_of_integrable
 
 end Chapter08
 

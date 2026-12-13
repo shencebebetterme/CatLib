@@ -1,5 +1,11 @@
 module
 
+public import CatLib.LieTheory.RootSystem.ConnectedDiagram
+public import CatLib.LieTheory.RootSystem.WeightQuotient
+public import CatLib.LieTheory.RootSystem.ChamberWalls
+public import CatLib.LieTheory.RootSystem.ChamberGalleries
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Realisation
+
 public import CatLib.LieTheory.RootSystem.ChamberOrbit
 public import Mathlib.GroupTheory.Coxeter.Inversion
 
@@ -140,7 +146,8 @@ example {E : Type*} [AddCommGroup E] (e₁ e₂ e₃ : E) :
 #check RootPairing.Base.span_int_coroot_support
 -- Equations (7.12)–(7.14) (pp. 113–114). The weight lattice P is the integral dual
 -- of Q∨. Its fundamental weights are dual to the simple coroots. Q ⊆ P.
--- Statement only for finiteness of P/Q, which follows from equal lattice ranks.
+-- Integral coroot coordinates and the simple-root basis give equal lattice ranks, so P/Q is finite.
+#check finite_weightLattice_quot_rootLattice
 #check integralWeights
 #check rootLattice_le_integralWeights
 #check RootPairing.Base.span_int_root_support
@@ -156,12 +163,16 @@ example : (!![1, 0; 0, 3] : Matrix (Fin 2) (Fin 2) ℤ).det = 3 := by decide
 -- Definition 7.22 (p. 115). Chambers are components of the complement of the
 -- root hyperplanes. For A₂, three lines through the origin bound six chambers.
 #check weylChamberAt
--- Lemma 7.23 (p. 116). The sign region is convex. Statement only for the remaining
--- polyhedral geometry. In positive rank the chamber closure is an
+-- Lemma 7.23 (p. 116). The sign region is convex. Its closure uses weak inequalities,
+-- and the boundary is where a coroot vanishes. Statement only for the facet description below.
+-- In positive rank the chamber closure is an
 -- unbounded convex polyhedral cone. Its boundary is the union of its closed facets,
 -- each in a root hyperplane. In rank one the facet is {0}, so unboundedness of the
 -- individual facets in the printed text requires rank at least two.
 #check convex_rootSignRegion
+#check closure_weylChamberAt
+#check mem_frontier_weylChamberAt
+#check weylChamberAt_unbounded
 #check weylChamberAt_eq_signRegion
 -- Lemma 7.24 (p. 116). Chambers correspond bijectively to
 -- polarizations by taking signs at a point. The positive chamber is determined by
@@ -170,14 +181,22 @@ example : (!![1, 0; 0, 3] : Matrix (Fin 2) (Fin 2) ℤ).det = 3 := by decide
 #check weylChamberAt_eq_iff_positiveRoots_eq
 -- Theorem 7.25 (p. 116). W acts transitively on the chambers.
 #check weylGroup_transitive_chambers
--- Lemma 7.26 (p. 116). Statement only. Any two chambers can be joined by a finite
+-- Lemma 7.26 (p. 116). Any two chambers can be joined by a finite
 -- sequence of chambers with each consecutive pair sharing a facet.
 #check closure_simpleReflections_eq_weylGroup
--- Lemma 7.27 (p. 116). Statement only. Reflection in the common wall exchanges
+#check simple_step
+#check chamber_gallery
+-- Lemma 7.27 (p. 116). Reflection in the common wall exchanges
 -- the two chambers meeting there.
+#check reflection_commonWall
 #check weylGroup_chamber_image
--- Corollary 7.28 (pp. 116–117). Statement only. Every chamber has rank(R) walls,
+-- Corollary 7.28 (pp. 116–117). Every chamber has rank(R) walls,
 -- and those of the positive chamber are the simple-root hyperplanes.
+-- Label each wall by its positive root. In the relative interior only
+-- that positive coroot vanishes. The point ρ + sᵢρ witnesses a simple wall.
+#check simple_wall_point
+#check positive_walls
+#check chamber_wall_count
 #check RootPairing.Base.toWeightBasis
 -- Corollary 7.29 (p. 117). The simple-root sets of two polarizations
 -- belong to one Weyl-group orbit.
@@ -209,17 +228,23 @@ example : (!![1, 0; 0, 3] : Matrix (Fin 2) (Fin 2) ℤ).det = 3 := by decide
 -- Lemma 7.36 (p. 118). The half-sum ρ of positive roots satisfies
 -- ⟨ρ,αᵢ∨⟩ = 1, equivalently sᵢρ = ρ−αᵢ.
 #check coroot_weylVector
--- Theorem 7.37 (p. 119). Statement only. The shortest simple-reflection word
+-- Theorem 7.37 (p. 119). The shortest simple-reflection word
 -- representing w has as many letters as w has inversions. Mathlib's general Coxeter
 -- length is defined by minimization over words.
+#check WeylWord.exchange
+#check WeylWord.inversion_le_length
+#check WeylWord.shortest
 #check CoxeterSystem.length
 #check CoxeterSystem.IsReduced.nodup_rightInvSeq
 #check CoxeterSystem.isRightInversion_of_mem_rightInvSeq
--- Corollary 7.38 (p. 119). Statement only. W acts simply transitively on chambers.
+-- Corollary 7.38 (p. 119). W acts simply transitively on chambers.
 -- Each orbit in E meets the closed positive chamber exactly once.
 #check exists_weylGroup_weak_sign
--- Lemma 7.39 (p. 119). Statement only. The unique element w₀ taking C₊ to −C₊ has
+#check WeylWord.unique_chamber_transporter
+#check WeylWord.fundamental_domain
+-- Lemma 7.39 (p. 119). The unique element w₀ taking C₊ to −C₊ has
 -- length |R₊|, strictly greater than the length of any other w.
+#check WeylWord.longest
 
 /-! ## 7.8. Dynkin diagrams and classification of root systems -/
 
@@ -231,6 +256,7 @@ example : (!![1, 0; 0, 3] : Matrix (Fin 2) (Fin 2) ℤ).det = 3 := by decide
 -- Lemma 7.42 (p. 120). Statement only. Orthogonal decompositions of R correspond to
 -- orthogonal partitions of its simple roots. Each component is generated by its
 -- own simple roots. The resulting irreducible decomposition is unique up to order.
+#check irreducible_iff_dynkin_connected
 #check RootPairing.Base.cartanMatrix_isIndecomposable
 -- Definition 7.43 (p. 120). Kirillov's aᵢⱼ pairs αⱼ with αᵢ∨. Accordingly his
 -- matrix is the transpose of b.cartanMatrix, whose (i,j) entry pairs αᵢ with αⱼ∨.
@@ -250,12 +276,15 @@ example : (!![1, 0; 0, 3] : Matrix (Fin 2) (Fin 2) ℤ).det = 3 := by decide
 -- The off-diagonal entries of the G₂ matrix give the triple bond.
 example : CartanMatrix.G₂ 0 1 * CartanMatrix.G₂ 1 0 = 3 := by decide
 -- Theorem 7.48 (pp. 121–122). The diagram encodes the matrix, which determines the
--- root system up to isomorphism. The direction from irreducibility to indecomposability
--- of the Cartan matrix is checked below. Statement only for its converse here.
+-- root system up to isomorphism. A reduced system of positive rank is irreducible
+-- exactly when paths of nonzero Cartan entries connect every pair of simple roots.
+#check irreducible_iff_dynkin_connected
 #check RootPairing.Base.equivOfCartanMatrixEq
 #check RootPairing.Base.cartanMatrix_isIndecomposable
 -- Theorem 7.49 (p. 122). Statement only. The irreducible reduced diagrams are Aₙ (n≥1),
 -- Bₙ and Cₙ (n≥2), Dₙ (n≥4), E₆, E₇, E₈, F₄ and G₂. All occur, with B₂ ≅ C₂.
+-- Each indecomposable finite Cartan matrix has an irreducible reduced realization.
+#check Matrix.IsFiniteCartan.isIrreducible_toRootPairing
 #check CartanMatrix.B_two
 #check CartanMatrix.C_two
 -- Remark 7.50 (pp. 122–123). B₁=C₁=A₁, B₂=C₂ after relabeling, D₂=A₁⊔A₁,
@@ -269,6 +298,7 @@ example : CartanMatrix.G₂ 0 1 * CartanMatrix.G₂ 1 0 = 3 := by decide
 -- Corollary 7.51 (p. 123). At most two squared lengths occur. Statement only for
 -- their maximum/minimum ratios by type: 1 for ADE, 2 for BCF, 3 for G₂.
 #check RootPairing.InvariantForm.exists_apply_eq_or
+#check RootPairing.EmbeddedG2.long_eq_three_mul_short
 
 /-! ## 7.9. Serre relations and classification of semisimple Lie algebras -/
 

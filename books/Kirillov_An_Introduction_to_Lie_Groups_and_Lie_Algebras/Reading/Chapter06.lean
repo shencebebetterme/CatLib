@@ -1,5 +1,10 @@
 module
 
+public import CatLib.LieTheory.RootSlTwo
+public import CatLib.LieTheory.CompactKilling
+public import CatLib.LieTheory.DetectingCasimir
+public import CatLib.LieTheory.CartanHyperplanes
+
 public import CatLib.LieTheory.RegularLocus
 
 public import CatLib.LieTheory.Semisimple
@@ -78,6 +83,9 @@ end
 -- κ is negative semidefinite with kernel the center, and induces a negative definite form
 -- on g/z(g). Conversely, negative definite κ realizes a real semisimple g as Lie(K) for compact K.
 #check killingForm_nonpos_of_invariant_posDef
+-- An invariant positive definite form gives central radical and exactly the center as the null space.
+#check reductive_of_invariant_posDef
+#check killingForm_self_eq_zero_iff_central
 -- Remark 6.11 (p. 91). Statement only. Every connected integration of such a g is compact,
 -- including the simply connected integration.
 -- Lemma 6.12 (p. 91). Any invariant positive definite form makes κ negative
@@ -107,11 +115,12 @@ end
 -- scalar multiple of κ. Multiplying the form by c rescales its Casimir by c⁻¹.
 #check invariantForm_eq_smul_killingForm
 #check smul_casimirOfBasis
--- Proposition 6.18 (pp. 92–93). Statement only. For any nontrivial irreducible V there is
+-- Proposition 6.18 (pp. 92–93). For any nontrivial irreducible V there is
 -- a central element of U(g) acting on V by a nonzero scalar and on the trivial module by zero.
 -- The trace-form Casimir on the complementary ideal gives an equivariant operator that
 -- is nonnilpotent and is killed by any map onto a trivial quotient.
 #check exists_equivariant_of_nontrivial_action
+#check exists_detecting_central_element
 #check trace_traceCasimir
 #check casimirOfBasis_mem_center
 -- Remark 6.19 (p. 93). Statement only. The single Casimir for κ acts by a nonzero
@@ -226,9 +235,10 @@ end
 #check LieAlgebra.IsKilling.root_apply_cartanEquivDual_symm_ne_zero
 #check LieAlgebra.IsKilling.exists_isSl2Triple_of_weight_isNonZero
 #check IsSl2Triple.h_eq_coroot
--- Lemma 6.43 (p. 100). Statement only for irreducibility. The sum of ℂhα and the
+-- Lemma 6.43 (p. 100). The sum of ℂhα and the
 -- root spaces for all nonzero integer multiples of α is the adjoint sl₂α-module.
 #check LieAlgebra.IsKilling.sl2SubmoduleOfRoot_eq_sup
+#check rootSlTwo_adjoint_irreducible
 
 -- Theorem 6.44 (pp. 100–101). Roots span H*, coroots span H, root spaces have dimension
 -- one, Cartan integers are integral, reflections permute roots, and only ±α are parallel
@@ -275,8 +285,12 @@ end
 -- Proposition 6.52 (p. 103). Statement only. dim H = rank(g). The regular elements
 -- of H are its open dense complement of the hyperplanes ker α for all roots α.
 #check LieAlgebra.isRegular_iff_finrank_engel_eq_rank
+-- Every prescribed Cartan has a point outside all root hyperplanes.
+#check exists_cartan_avoiding_roots
 -- Theorem 6.53 (pp. 103–104). The centralizer of a regular semisimple x is Cartan.
--- Statement only for the converse that every Cartan occurs as such a centralizer.
+-- Every Cartan occurs as the centralizer of a root-avoiding semisimple point.
+-- Statement only for global regularity of this point (equality of its Engel dimension to rank).
+#check cartan_centralizer_of_avoiding_roots
 #check regular_engel_isCartan
 #check regular_mem_engel_iff
 -- Corollary 6.54 (p. 104). With Definition 6.49 every regular x is

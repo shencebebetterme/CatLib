@@ -9,6 +9,7 @@ import CatLib.CategoryTheory.Abelian.Deligne
 import CatLib.CategoryTheory.Monoidal.BraidedStrictification
 import CatLib.LieTheory.EnvelopingAlgebra.SplitCasimir
 import CatLib.LieTheory.HighestWeight.Casimir
+import CatLib.LieTheory.HighestWeight.CasimirShift
 import CatLib.HopfAlgebra.Quantum.DrinfeldJimbo
 import CatLib.Models.FiniteVectorSpaces
 import CatLib.HopfAlgebra.Quantum.QuantumGroup
@@ -198,12 +199,15 @@ end
 #check LieTheory.splitCasimir_commute
 #check LieTheory.splitCasimir_deltaLast
 #check LieTheory.comul_casimirOfBasis
--- On a common eigenvector the eigenvalue is (cν−cλ−cμ)/2. Statement only
--- for the highest-weight evaluation cλ=(λ,λ+2ρ) with long roots of square 2.
+-- On a common eigenvector the eigenvalue is (cν−cλ−cμ)/2. For the invariant
+-- form normalized so long roots have square 2, cλ=(λ,λ+2ρ). The calculation
+-- works for any consistent scaling of the form and the dual basis.
 #check LieTheory.splitCasimir_eigenvalue
 -- A Cartan decomposition with normalized opposite root pairs gives the
 -- highest-vector calculation. For sl₂ the scalar is μ(μ+2)/2.
 #check LieTheory.casimirOfBasis_act_highest
+#check LieTheory.invariantForm_pair_opposite
+#check LieTheory.casimirOfBasis_act_shiftedNorm
 #check LieTheory.slTwo_casimir_act_highest
 
 -- Definition 1.4.2 · p. 22. A solution near zero with Ω₁₂-eigenvector v of eigenvalue λ

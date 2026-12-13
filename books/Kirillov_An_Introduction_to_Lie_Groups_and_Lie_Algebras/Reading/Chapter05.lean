@@ -1,5 +1,8 @@
 module
 
+public import CatLib.LieTheory.RotationRadical
+public import CatLib.LieTheory.AdjointInterpolation
+
 import CatLib.LieTheory.BracketSeries
 import CatLib.LieTheory.DerivedNilpotent
 import CatLib.LieTheory.InvariantFlag
@@ -280,9 +283,10 @@ end
 
 -- Example 5.42 (p. 81). For rotations acting on translations the semidirect
 -- bracket has translation component A₁b₂−A₂b₁ and rotation component [A₁,A₂].
--- Statement only for the identification of the translation ideal with the radical.
+-- The rotation projection has the translation ideal as kernel and radical.
 -- The group written here is the orientation-preserving Euclidean group of ℝ³.
 #check LieAlgebra.SemiDirectSum.lie_eq_mk
+#check radical_rotation_semidirect
 #check eq_radical_of_quotient_hasTrivialRadical
 
 -- Theorem 5.43 (p. 81). Every solvable ideal, in particular the radical,
@@ -319,6 +323,7 @@ end
 
 -- Theorem 5.49 (p. 83). The traceless matrix algebra over ℂ is semisimple.
 #check specialLinear_semisimple
+#check realOrthogonal_isSemisimple
 -- Statement only for the remaining classical cases and decompositions. All
 -- classical Lie algebras in §2.7 are
 -- reductive. Over K = ℝ or ℂ, slₙ(K), soₙ(K) for n > 2, and sp₂ₙ(K) are semisimple,
@@ -355,7 +360,7 @@ example :
 -- unique. For Aₛ semisimple part, ad(Aₛ) is the semisimple part of ad(A);
 -- both ad(Aₛ) and ad(conjSpec(Aₛ)) are polynomials in ad(A) vanishing at zero.
 -- Conjugation here acts on eigenvalues on each eigenspace. See 5.59–5.61
--- for the checked decomposition and the remaining polynomial assertions.
+-- for the decomposition and the polynomial identities.
 #check Module.End.isNilpotent_isSemisimple_unique
 
 -- Lemma 5.55 (p. 84). If tr(xy)=0 for x∈[L,L] and y∈L, then the defining
@@ -394,10 +399,12 @@ example :
 #check LieAlgebra.ad_mem_adjoin_of_isSemisimple
 #check LieAlgebra.ad_isSemisimple_of_isSemisimple
 
--- Theorem 5.61 (pp. 86–87). Statement only. Let S preserve the eigenspaces
+-- Theorem 5.61 (pp. 86–87). Let S preserve the eigenspaces
 -- of Aₛ and act by the conjugate eigenvalue on each. There exists Q ∈ tℂ[t]
 -- with ad(S) = Q(ad(A)), obtained by interpolation on differences of eigenvalues.
 #check LieAlgebra.ad_mem_adjoin_of_isSemisimple
+
+#check adjoint_conjugate_interpolation
 
 end Chapter05
 

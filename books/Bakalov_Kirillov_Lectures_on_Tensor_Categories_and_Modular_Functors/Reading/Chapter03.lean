@@ -3,6 +3,7 @@ module
 public import CatLib.Modular.HopfLink
 public import CatLib.TensorCategory.Ribbon.Hierarchy
 import CatLib.Modular.AffineCharacters
+import CatLib.Modular.WeylDimensionProduct
 import CatLib.Modular.SlTwo.WeylString
 import CatLib.HopfAlgebra.FiniteModuleRep.Ribbon
 import CatLib.Modular.ProjectiveActionOver
@@ -257,6 +258,13 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 -- (λ+ρ,α)=ℓκ for some root α and integer ℓ. It is χλ(q^{2ρ}); the Weyl denominator
 -- formula makes this a product of quantum-integer ratios.
 -- The form ( , ) gives squared length 2 to long roots, whereas (( , )) uses short roots.
+-- In all ranks, given the Weyl identities, swap the two arguments of the
+-- alternant and cancel the denominator. At the stated root of unity the
+-- result is a sine product. Its zeros are exactly the affine walls if ρ is
+-- interior. Identifying the specialized module character remains.
+#check quantumDimension_of_weyl
+#check weylQuantumProduct_eq_sine
+#check weylSineProduct_eq_zero_iff
 -- For a rank-one Weyl string the specialized trace and its precise vanishing test are checked.
 #check SlTwo.weylString_trace
 #check quantumInteger_eq_zero_iff
@@ -292,6 +300,9 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 -- Theorem 3.3.9 · pp. 65–66. Statement only. For dominant λ with (λ+ρ,θ∨)<κ,
 -- Vλ is irreducible and its quantum dimension is positive. Linkage restricts any
 -- highest weight of a subquotient to the shifted affine Weyl orbit of λ.
+-- For all types the product is positive when all shifted positive-root
+-- pairings and those of ρ lie strictly between 0 and κ.
+#check weylSineProduct_pos
 -- In rank one, irreducibility follows on the actual Weyl string; the surviving
 -- quantum dimensions are positive throughout the SU(2) alcove.
 #check SlTwo.weylString_invariantSubspaces

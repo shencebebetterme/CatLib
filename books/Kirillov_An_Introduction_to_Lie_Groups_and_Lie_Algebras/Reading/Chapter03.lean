@@ -1,5 +1,7 @@
 module
 
+public import CatLib.LieTheory.SpecialLinearMatrices
+public import CatLib.LieTheory.SpecialUnitaryRealForm
 public import CatLib.LieTheory.OneParameter
 public import CatLib.LieTheory.OpenSubgroup
 public import CatLib.LieTheory.SpecialUnitaryTwo
@@ -79,9 +81,11 @@ example (a : ℝ) : AddCircle.toCircle (a : AddCircle (1 : ℝ)) =
 #check hasFDerivAt_exp_zero
 #check NormedSpace.map_exp
 
--- Remark 3.8 (p. 31). Statement only. The exponential of a connected Lie group
--- can fail to be onto (e.g. SL₂(ℝ)). For a compact *connected* Lie group it is
--- surjective; the connectedness qualification is needed since exp stays in G⁰.
+-- Remark 3.8 (p. 31). The diagonal SL₂(ℝ) matrix with eigenvalues −2 and −1/2
+-- has no real logarithm. Any logarithm would commute with it and hence be diagonal.
+#check pos_of_exp_eq_diagonal
+#check exists_specialLinear_not_exp
+-- Statement only for surjectivity on general compact connected Lie groups. The circle case follows.
 #check Circle.exp_surjective
 
 -- Proposition 3.9 (p. 31). Statement only. A Lie morphism out of a connected group
@@ -360,8 +364,9 @@ noncomputable example (n : Type*) [Fintype n] [DecidableEq n] :
 -- to one of G when G is simply connected.
 
 -- Example 3.52 (p. 43). Statement only. SU(n) is a compact real form of SLₙ(ℂ).
--- The ambient skew-adjoint real form precedes the restriction to trace zero.
-#check complexifySkewAdjointEquiv
+-- The Lie algebra real form is proved in all ranks by complexifying traceless skew-Hermitian
+-- matrices. The compact Lie subgroup and its manifold tangent identification remain.
+#check complexifySpecialUnitaryEquiv
 
 /-! ### 3.10. Example: so(3,ℝ), su(2), and sl(2,ℂ) -/
 
