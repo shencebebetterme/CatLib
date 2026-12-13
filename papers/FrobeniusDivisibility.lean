@@ -310,6 +310,11 @@ the filtrations and the source presentations remain open.
 #check MeridianExpansion.resolved
 #check CyclicContraction.eigenvalue_isIntegral
 #check CyclicContraction.product_isIntegral
+#check Polarization.multinomial_bound
+#check Polarization.of_log_loss
+#check Polarization.polar_diagonal
+#check Polarization.invariant
+#check Polarization.integral_invariant
 #check CyclicContraction.product_le_one_of_finitePlace
 #check basisSize.row
 #check test_of_inversePairing

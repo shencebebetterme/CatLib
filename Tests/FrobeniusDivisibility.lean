@@ -207,6 +207,11 @@ end
 #print axioms highUnitBraidCharacters_iff
 #print axioms FiltrationSquare.ofSubmodules
 #print axioms CyclicContraction.product_isIntegral
+#print axioms Polarization.multinomial_bound
+#print axioms Polarization.of_log_loss
+#print axioms Polarization.polar_diagonal
+#print axioms Polarization.invariant
+#print axioms Polarization.integral_invariant
 #print axioms MeridianExpansion.resolved
 #print axioms IntegralTensors.sourceNorm
 #print axioms WordCoordinates.endpointsOfOuter

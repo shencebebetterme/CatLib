@@ -57,6 +57,7 @@ public import CatLib.FusionCategory.Frobenius.IndPair
 public import CatLib.FusionCategory.Frobenius.IndTrace
 public import CatLib.FusionCategory.Frobenius.IndTwist
 public import CatLib.FusionCategory.Frobenius.IndUnitPart
+public import CatLib.FusionCategory.Frobenius.IntegralPolarization
 public import CatLib.FusionCategory.Frobenius.IntegralTensors
 public import CatLib.FusionCategory.Frobenius.IntervalBlock
 public import CatLib.FusionCategory.Frobenius.IntervalCocycle
@@ -90,6 +91,8 @@ public import CatLib.FusionCategory.Frobenius.PeriodicAlgebra
 public import CatLib.FusionCategory.Frobenius.PointCokernel
 public import CatLib.FusionCategory.Frobenius.PointComparison
 public import CatLib.FusionCategory.Frobenius.PointExact
+public import CatLib.FusionCategory.Frobenius.Polarization
+public import CatLib.FusionCategory.Frobenius.PolarizationBound
 public import CatLib.FusionCategory.Frobenius.ProductSlide
 public import CatLib.FusionCategory.Frobenius.ScaledPoints
 public import CatLib.FusionCategory.Frobenius.SelectedChains
