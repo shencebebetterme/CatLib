@@ -34,6 +34,13 @@ public import CatLib.FusionCategory.Frobenius.ComparisonProduct
 public import CatLib.FusionCategory.Frobenius.ComplexLimit
 public import CatLib.FusionCategory.Frobenius.ContractionDefect
 public import CatLib.FusionCategory.Frobenius.CoordinateTrace
+public import CatLib.FusionCategory.Frobenius.CutBasis
+public import CatLib.FusionCategory.Frobenius.CutComparison
+public import CatLib.FusionCategory.Frobenius.CutMiddle
+public import CatLib.FusionCategory.Frobenius.CutNorm
+public import CatLib.FusionCategory.Frobenius.CutSplitting
+public import CatLib.FusionCategory.Frobenius.CutSubquotient
+public import CatLib.FusionCategory.Frobenius.CutWeights
 public import CatLib.FusionCategory.Frobenius.DescendMatrices
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
 public import CatLib.FusionCategory.Frobenius.DiagonalComparison
@@ -80,6 +87,8 @@ public import CatLib.FusionCategory.Frobenius.IntervalFaces
 public import CatLib.FusionCategory.Frobenius.InvariantFiniteness
 public import CatLib.FusionCategory.Frobenius.InvariantProjection
 public import CatLib.FusionCategory.Frobenius.InvariantQuotient
+public import CatLib.FusionCategory.Frobenius.LeftColumns
+public import CatLib.FusionCategory.Frobenius.LeftProjection
 public import CatLib.FusionCategory.Frobenius.LimitAbsolute
 public import CatLib.FusionCategory.Frobenius.LimitBalls
 public import CatLib.FusionCategory.Frobenius.LimitValues
