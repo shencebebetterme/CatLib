@@ -11,7 +11,9 @@ public import CatLib.FusionCategory.Frobenius.BarScalars
 public import CatLib.FusionCategory.Frobenius.BasisPair
 public import CatLib.FusionCategory.Frobenius.BoundedGerms
 public import CatLib.FusionCategory.Frobenius.BoundedRigidity
+public import CatLib.FusionCategory.Frobenius.BraidAction
 public import CatLib.FusionCategory.Frobenius.BraidPadding
+public import CatLib.FusionCategory.Frobenius.BraidTransport
 public import CatLib.FusionCategory.Frobenius.BraidedGrading
 public import CatLib.FusionCategory.Frobenius.CayleyAverage
 public import CatLib.FusionCategory.Frobenius.CayleyCycle
@@ -119,8 +121,10 @@ public import CatLib.FusionCategory.Frobenius.LeftColumns
 public import CatLib.FusionCategory.Frobenius.LeftProjection
 public import CatLib.FusionCategory.Frobenius.LimitAbsolute
 public import CatLib.FusionCategory.Frobenius.LimitBalls
+public import CatLib.FusionCategory.Frobenius.LimitBraid
 public import CatLib.FusionCategory.Frobenius.LimitGauge
 public import CatLib.FusionCategory.Frobenius.LimitValues
+public import CatLib.FusionCategory.Frobenius.LineBlocks
 public import CatLib.FusionCategory.Frobenius.LocalBar
 public import CatLib.FusionCategory.Frobenius.LocalChains
 public import CatLib.FusionCategory.Frobenius.LocalComparison

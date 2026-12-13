@@ -397,6 +397,11 @@ representing object and central action. The scalar lifts follow from
 #check GaugeData.finiteChoices_map
 #check GaugeData.valuation_reduction
 #check UltraLimit.limit_joint
+#check BraidCoordinates.coord_tensorator
+#check BraidCoordinates.entries_change
+#check BraidCoordinates.pull
+#check BraidCoordinates.finite
+#check UltraLimit.limit_braid
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

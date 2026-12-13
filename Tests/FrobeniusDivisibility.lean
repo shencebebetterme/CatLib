@@ -348,6 +348,11 @@ end
 #print axioms GaugeData.finiteChoices_map
 #print axioms GaugeData.valuation_reduction
 #print axioms UltraLimit.limit_joint
+#print axioms BraidCoordinates.coord_tensorator
+#print axioms BraidCoordinates.entries_change
+#print axioms BraidCoordinates.pull
+#print axioms BraidCoordinates.finite
+#print axioms UltraLimit.limit_braid
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved
