@@ -192,9 +192,15 @@ public import CatLib.FusionCategory.Frobenius.LocalMatrices
 public import CatLib.FusionCategory.Frobenius.LocalSeparablePoint
 public import CatLib.FusionCategory.Frobenius.LocalTensor
 public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
+public import CatLib.FusionCategory.Frobenius.MarkCoherence
+public import CatLib.FusionCategory.Frobenius.MarkDual
+public import CatLib.FusionCategory.Frobenius.MarkPresentation
+public import CatLib.FusionCategory.Frobenius.MarkedEstimate
 public import CatLib.FusionCategory.Frobenius.MarkedHom
 public import CatLib.FusionCategory.Frobenius.MarkedMoves
+public import CatLib.FusionCategory.Frobenius.MarkedPowers
 public import CatLib.FusionCategory.Frobenius.MarkedTests
+public import CatLib.FusionCategory.Frobenius.MarkedTrace
 public import CatLib.FusionCategory.Frobenius.MatrixAverage
 public import CatLib.FusionCategory.Frobenius.MatrixSource
 public import CatLib.FusionCategory.Frobenius.Meridian
@@ -274,6 +280,7 @@ public import CatLib.FusionCategory.Frobenius.SlotGauge
 public import CatLib.FusionCategory.Frobenius.SlotPaths
 public import CatLib.FusionCategory.Frobenius.SmallTwist
 public import CatLib.FusionCategory.Frobenius.SourceBasis
+public import CatLib.FusionCategory.Frobenius.SourceMark
 public import CatLib.FusionCategory.Frobenius.SourcePlace
 public import CatLib.FusionCategory.Frobenius.SpecializedMatrices
 public import CatLib.FusionCategory.Frobenius.Specializes
