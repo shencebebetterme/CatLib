@@ -44,6 +44,10 @@ public import CatLib.FusionCategory.Frobenius.CutComparison
 public import CatLib.FusionCategory.Frobenius.CutExact
 public import CatLib.FusionCategory.Frobenius.CutFamily
 public import CatLib.FusionCategory.Frobenius.CutFits
+public import CatLib.FusionCategory.Frobenius.CutGrowth
+public import CatLib.FusionCategory.Frobenius.CutInitial
+public import CatLib.FusionCategory.Frobenius.CutIterate
+public import CatLib.FusionCategory.Frobenius.CutMass
 public import CatLib.FusionCategory.Frobenius.CutMiddle
 public import CatLib.FusionCategory.Frobenius.CutNorm
 public import CatLib.FusionCategory.Frobenius.CutPieces
@@ -74,6 +78,7 @@ public import CatLib.FusionCategory.Frobenius.FiniteHomology
 public import CatLib.FusionCategory.Frobenius.FiniteResolution
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
 public import CatLib.FusionCategory.Frobenius.FischerPairing
+public import CatLib.FusionCategory.Frobenius.FrameLift
 public import CatLib.FusionCategory.Frobenius.FrontContraction
 public import CatLib.FusionCategory.Frobenius.FrontSection
 public import CatLib.FusionCategory.Frobenius.FullComparison
@@ -146,6 +151,7 @@ public import CatLib.FusionCategory.Frobenius.PointComparison
 public import CatLib.FusionCategory.Frobenius.PointExact
 public import CatLib.FusionCategory.Frobenius.Polarization
 public import CatLib.FusionCategory.Frobenius.PolarizationBound
+public import CatLib.FusionCategory.Frobenius.PresentationEstimate
 public import CatLib.FusionCategory.Frobenius.ProductAverage
 public import CatLib.FusionCategory.Frobenius.ProductSlide
 public import CatLib.FusionCategory.Frobenius.RadialPolynomial

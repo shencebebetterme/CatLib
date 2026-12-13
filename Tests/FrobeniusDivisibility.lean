@@ -254,6 +254,13 @@ end
 #print axioms TensorCut.restore_image
 #print axioms TensorCut.restore_norm
 #print axioms TensorCut.step_loss
+#print axioms TensorCut.Family.Upper.all_middle
+#print axioms TensorCut.Family.upper_iterate
+#print axioms TensorCut.Family.Upper.nonneg
+#print axioms WordCoordinates.scalarLifts_of_frame
+#print axioms StructuralMoves.coordinates_of_presentation
+#print axioms DiagonalObject.contractive_of_presentation
+#print axioms LocalConstructions.of_presentations
 #print axioms CyclicContraction.product_isIntegral
 #print axioms Polarization.multinomial_bound
 #print axioms Polarization.of_log_loss

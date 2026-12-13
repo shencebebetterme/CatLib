@@ -50,8 +50,9 @@ theorem theorem11_of_exceptional_traces
   divisibility_of_exceptional_traces h C s X u
 
 /-- For the general conclusion the remaining local input is a simultaneous
-choice of source norms, compatible presentations and determinant refinements.
-The partial trace estimate and the power bounds are derived. -/
+choice of source norms and compatible word presentations at suitable
+extensions of the exceptional places. The scalar lifting theorem,
+partial trace estimate and power bounds are derived. -/
 theorem theorem11_of_local_constructions (h : LocalConstructions) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   divisibility_of_local_constructions h C s X u
@@ -295,9 +296,9 @@ The local lifting and the geometric construction of the period remain open.
 
 /-! ## §§5–8. Norm estimates and the inverse trace tensor
 
-`DiagonalObject.contractive_of_filtrations` uses the actual product pivot,
-representing object and central action. The geometric realization of
-the filtrations and the source presentations remain open.
+`DiagonalObject.contractive_of_presentation` uses the actual product pivot,
+representing object and central action. The scalar lifts follow from
+`WordCoordinates.scalarLifts_of_frame`. The source data remain open.
 -/
 
 #check exists_absoluteValue_of_finitePlace
@@ -463,6 +464,13 @@ the filtrations and the source presentations remain open.
 #check TensorCut.restore_image
 #check TensorCut.restore_norm
 #check TensorCut.step_loss
+#check TensorCut.Family.Upper.all_middle
+#check TensorCut.Family.upper_iterate
+#check TensorCut.Family.Upper.nonneg
+#check WordCoordinates.scalarLifts_of_frame
+#check StructuralMoves.coordinates_of_presentation
+#check DiagonalObject.contractive_of_presentation
+#check LocalConstructions.of_presentations
 #check FiltrationSquare.theta_weighted
 #check FiltrationSquare.weighted_gain
 #check FiltrationPath.exists_step
