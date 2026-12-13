@@ -409,6 +409,14 @@ representing object and central action. The scalar lifts follow from
 #check UltraLimit.Specializes.unit_limit
 #check UltraLimit.limit_vacuum
 #check UltraLimit.limit_structural
+#check UltraLimit.MatrixLimit.invertible
+#check UltraLimit.BasisLimit.integral
+#check LocalTensor.transfer
+#check LocalTensor.complex_return
+#check LocalTensor.pad_block
+#check LocalTensor.integral_of_packed
+#check LocalTensor.stages
+#check LocalTensor.simultaneous
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

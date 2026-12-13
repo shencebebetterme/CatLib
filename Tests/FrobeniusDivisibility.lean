@@ -360,6 +360,14 @@ end
 #print axioms UltraLimit.Specializes.unit_limit
 #print axioms UltraLimit.limit_vacuum
 #print axioms UltraLimit.limit_structural
+#print axioms UltraLimit.MatrixLimit.invertible
+#print axioms UltraLimit.BasisLimit.integral
+#print axioms LocalTensor.transfer
+#print axioms LocalTensor.complex_return
+#print axioms LocalTensor.pad_block
+#print axioms LocalTensor.integral_of_packed
+#print axioms LocalTensor.stages
+#print axioms LocalTensor.simultaneous
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

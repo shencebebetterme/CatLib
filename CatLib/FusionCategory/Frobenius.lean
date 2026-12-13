@@ -37,6 +37,7 @@ public import CatLib.FusionCategory.Frobenius.ColumnStages
 public import CatLib.FusionCategory.Frobenius.ComparisonImage
 public import CatLib.FusionCategory.Frobenius.ComparisonProduct
 public import CatLib.FusionCategory.Frobenius.ComplexLimit
+public import CatLib.FusionCategory.Frobenius.ComplexTensors
 public import CatLib.FusionCategory.Frobenius.ContextBases
 public import CatLib.FusionCategory.Frobenius.ContextContraction
 public import CatLib.FusionCategory.Frobenius.ContextInsertion
@@ -123,6 +124,8 @@ public import CatLib.FusionCategory.Frobenius.LimitAbsolute
 public import CatLib.FusionCategory.Frobenius.LimitBalls
 public import CatLib.FusionCategory.Frobenius.LimitBraid
 public import CatLib.FusionCategory.Frobenius.LimitGauge
+public import CatLib.FusionCategory.Frobenius.LimitMatrix
+public import CatLib.FusionCategory.Frobenius.LimitMixed
 public import CatLib.FusionCategory.Frobenius.LimitStructural
 public import CatLib.FusionCategory.Frobenius.LimitValues
 public import CatLib.FusionCategory.Frobenius.LineBlocks
@@ -135,6 +138,7 @@ public import CatLib.FusionCategory.Frobenius.LocalCycles
 public import CatLib.FusionCategory.Frobenius.LocalLift
 public import CatLib.FusionCategory.Frobenius.LocalMatrices
 public import CatLib.FusionCategory.Frobenius.LocalSeparablePoint
+public import CatLib.FusionCategory.Frobenius.LocalTensor
 public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
 public import CatLib.FusionCategory.Frobenius.MatrixAverage
 public import CatLib.FusionCategory.Frobenius.Meridian
@@ -156,6 +160,8 @@ public import CatLib.FusionCategory.Frobenius.OrbitPolynomial
 public import CatLib.FusionCategory.Frobenius.OrdinaryScalars
 public import CatLib.FusionCategory.Frobenius.OuterDecomposition
 public import CatLib.FusionCategory.Frobenius.OuterEndpoints
+public import CatLib.FusionCategory.Frobenius.PadTensors
+public import CatLib.FusionCategory.Frobenius.PadWords
 public import CatLib.FusionCategory.Frobenius.PairWidth
 public import CatLib.FusionCategory.Frobenius.PartialComparison
 public import CatLib.FusionCategory.Frobenius.PeriodicAlgebra
@@ -189,6 +195,7 @@ public import CatLib.FusionCategory.Frobenius.TensorBalance
 public import CatLib.FusionCategory.Frobenius.TensorCommutant
 public import CatLib.FusionCategory.Frobenius.TensorCut
 public import CatLib.FusionCategory.Frobenius.TensorPacking
+public import CatLib.FusionCategory.Frobenius.TensorStages
 public import CatLib.FusionCategory.Frobenius.TraceInsertion
 public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.TwistSlide
