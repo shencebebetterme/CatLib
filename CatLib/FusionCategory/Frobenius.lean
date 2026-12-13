@@ -125,6 +125,7 @@ public import CatLib.FusionCategory.Frobenius.FiniteHomology
 public import CatLib.FusionCategory.Frobenius.FiniteResolution
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
 public import CatLib.FusionCategory.Frobenius.FischerPairing
+public import CatLib.FusionCategory.Frobenius.FlattenSums
 public import CatLib.FusionCategory.Frobenius.FrameLift
 public import CatLib.FusionCategory.Frobenius.FrameSpecialization
 public import CatLib.FusionCategory.Frobenius.FrontContraction
@@ -155,6 +156,7 @@ public import CatLib.FusionCategory.Frobenius.IndTwist
 public import CatLib.FusionCategory.Frobenius.IndUnitPart
 public import CatLib.FusionCategory.Frobenius.IntegralMinor
 public import CatLib.FusionCategory.Frobenius.IntegralPolarization
+public import CatLib.FusionCategory.Frobenius.IntegralSums
 public import CatLib.FusionCategory.Frobenius.IntegralTensors
 public import CatLib.FusionCategory.Frobenius.IntervalBlock
 public import CatLib.FusionCategory.Frobenius.IntervalCocycle
@@ -288,8 +290,12 @@ public import CatLib.FusionCategory.Frobenius.SumNorm
 public import CatLib.FusionCategory.Frobenius.SumTensor
 public import CatLib.FusionCategory.Frobenius.SumTest
 public import CatLib.FusionCategory.Frobenius.Tangle
+public import CatLib.FusionCategory.Frobenius.TargetCover
+public import CatLib.FusionCategory.Frobenius.TargetLift
 public import CatLib.FusionCategory.Frobenius.TargetPairs
 public import CatLib.FusionCategory.Frobenius.TargetPlaces
+public import CatLib.FusionCategory.Frobenius.TargetRigid
+public import CatLib.FusionCategory.Frobenius.TargetTags
 public import CatLib.FusionCategory.Frobenius.TensorAxes
 public import CatLib.FusionCategory.Frobenius.TensorBalance
 public import CatLib.FusionCategory.Frobenius.TensorCommutant
@@ -339,6 +345,7 @@ public import CatLib.FusionCategory.Frobenius.WordOrbits
 public import CatLib.FusionCategory.Frobenius.WordPartner
 public import CatLib.FusionCategory.Frobenius.WordPlace
 public import CatLib.FusionCategory.Frobenius.WordSlots
+public import CatLib.FusionCategory.Frobenius.WordSums
 public import CatLib.NumberTheory.UltrametricDeterminant
 
 /-! # Frobenius divisibility in complex fusion categories
