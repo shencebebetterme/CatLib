@@ -20,5 +20,6 @@ public import CatLib.LieTheory.ScalarExtension
 public import CatLib.LieTheory.Semisimple
 public import CatLib.LieTheory.SolvableSeries
 public import CatLib.LieTheory.SpecialLinear
+public import CatLib.LieTheory.TraceCriterion
 
 /-! # Lie groups, root systems and highest weights -/

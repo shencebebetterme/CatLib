@@ -13,6 +13,7 @@ public import CatLib.LieTheory.Reductive
 public import CatLib.LieTheory.RootSystem.Chambers
 public import CatLib.LieTheory.RootSystem.Classical
 public import CatLib.LieTheory.Semisimple
+public import CatLib.LieTheory.TraceCriterion
 public import CatLib.Models.FiniteGroupRepresentations
 public import CatLib.RepresentationTheory.ClassOperators
 public import CatLib.RepresentationTheory.ProjectiveRightAction
@@ -29,6 +30,13 @@ public import CatLib.RepresentationTheory.Unitary
 #check CatLib.LieTheory.matrix_exp_add_time
 
 /-! ## Semisimplicity and enveloping algebras -/
+
+-- Over a field of characteristic zero, a nondegenerate representation
+-- trace form forces reductivity. The Killing orthogonal of [L,L] equals
+-- the solvable radical, giving both directions of Cartan's criterion.
+#check CatLib.LieTheory.hasCentralRadical_of_nondegenerate_traceForm
+#check CatLib.LieTheory.radical_eq_killingCompl_derived
+#check CatLib.LieTheory.isSolvable_iff_killingForm_apply_lie_eq_zero
 
 -- For finite-dimensional Lie algebras over fields of characteristic zero,
 -- semisimplicity is equivalent to nondegeneracy of the Killing form and

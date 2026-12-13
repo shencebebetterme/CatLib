@@ -5,6 +5,7 @@ public import CatLib.LieTheory.EnvelopingAlgebra.Factorization
 import CatLib.RepresentationTheory.Chevalley
 import CatLib.LieTheory.SolvableSeries
 import CatLib.LieTheory.SpecialLinear
+import CatLib.LieTheory.TraceCriterion
 import Mathlib.Algebra.Lie.AdjointAction.JordanChevalley
 import Mathlib.Algebra.Lie.CartanCriterion
 import Mathlib.Algebra.Lie.Classical
@@ -274,8 +275,12 @@ end
 #check LieModule.traceForm_isSymm
 #check LieModule.traceForm_lieInvariant
 
--- Theorem 5.48 (p. 83). Statement only. If the trace form of some finite-dimensional
--- representation of L is nondegenerate then the radical of L equals its center.
+-- Theorem 5.48 (p. 83). On each irreducible subquotient over an algebraic
+-- closure, [L,rad L] acts by zero. Hence every trace form annihilates
+-- [L,rad L] over the original field. A nondegenerate one forces rad L = Z(L).
+#check traceForm_solvableIdeal_bracket
+#check traceForm_radical_bracket
+#check hasCentralRadical_of_nondegenerate_traceForm
 
 -- Theorem 5.49 (p. 83). The traceless matrix algebra over ℂ is semisimple.
 #check specialLinear_semisimple
@@ -300,10 +305,12 @@ example :
     let f : Matrix (Fin 3) (Fin 3) ℤ := !![0,0,0; -1,0,0; 0,2,0]
     (h * h).trace = 8 ∧ (e * f).trace = 4 ∧ (f * e).trace = 4 := by decide
 
--- Theorem 5.52 (p. 84). Cartan's solvability criterion: K(L,[L,L])=0 iff L
--- is solvable. Mathlib proves the implication to solvability. Statement only
--- here for vanishing from solvability.
+-- Theorem 5.52 (p. 84). Cartan's criterion in characteristic zero.
+-- The Killing orthogonal of [L,L] equals rad L. In particular the Killing
+-- form vanishes on L × [L,L] exactly when L is solvable.
 #check LieAlgebra.isSolvable_of_killingForm_apply_lie_eq_zero
+#check radical_eq_killingCompl_derived
+#check isSolvable_iff_killingForm_apply_lie_eq_zero
 
 -- Theorem 5.53 (p. 84). The radical vanishes exactly when the Killing form
 -- is nondegenerate. IsKilling expresses nondegeneracy.
