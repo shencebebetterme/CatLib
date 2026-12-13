@@ -32,13 +32,13 @@ theorem hopfLinkCharacter_injective_of_isModular : Function.Injective (hopfLinkC
   have proportional (k : L) : ribbonSimpleDimension r j * s.val i k =
       ribbonSimpleDimension r i * s.val j k := by
     have ev := DFunLike.congr_fun eq (GrothendieckRing.of k.rep)
-    rw [hopfLinkCharacter_simple,hopfLinkCharacter_simple,div_eq_div_iff
-      (ribbonDimension_ne_zero r i) (ribbonDimension_ne_zero r j)] at ev
+    simp only [hopfLinkCharacter_simple, ribbonTrace_id_eq_ribbonSimpleDimension] at ev
+    rw [div_eq_div_iff (ribbonSimpleDimension_ne_zero r i) (ribbonSimpleDimension_ne_zero r j)] at ev
     exact (mul_comm _ _).trans (ev.trans (mul_comm _ _))
   have e : ribbonSimpleDimension r j * ((s.val*s.inv) i i) =
       ribbonSimpleDimension r i * ((s.val*s.inv) j i) := by
     simp only [Matrix.mul_apply,Finset.mul_sum,←mul_assoc,proportional]
   rw [s.val_inv,Matrix.one_apply_eq,Matrix.one_apply_ne (Ne.symm ne),mul_one,mul_zero] at e
-  exact ribbonDimension_ne_zero r j e
+  exact ribbonSimpleDimension_ne_zero r j e
 
 end CatLib.FusionCenter

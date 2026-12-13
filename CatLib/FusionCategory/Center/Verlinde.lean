@@ -47,7 +47,7 @@ theorem center_verlinde (i j m : L) :
       ∑ l, N l * (r.sMatrix ℂ l a / D)
     rw [div_mul_div_comm,r.sMatrix_comm ℂ j a,sMatrix_product,
       Finset.sum_div,Finset.sum_div]
-    have dn : d a ≠ 0 := ribbonDimension_ne_zero r a
+    have dn := ribbonSimpleDimension_ne_zero r a
     have nz := sphericalGlobalDimension_ne_zero p hs
     apply Finset.sum_congr rfl
     intro l _

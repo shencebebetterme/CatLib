@@ -29,17 +29,16 @@ theorem ribbonRowSum_of_not_transparent (i : SimpleClass C) (outside : ¬ ∀ Y,
     exact (all ⟨Y,by rw [show S = ⊤ from rfl,ClosedSimpleClasses.property_top]; trivial⟩).symm)
   have norm (j : SimpleClass C) : squaredNormOfIso k (p.iso.app j.rep) = d j ^ 2 := by
     apply (squaredNorm_of_balanced k (s := p.iso.app j.rep) ?_).trans
-    · rw [show d j = pivotalDimension k p j.rep from ribbonTrace_id_eq_pivotalDimension k r _]
-      rfl
+    · rfl
     · exact (r.isSpherical j.rep).trans (congrArg leftQuantumTrace
         (pivotal_dual_component p (Iso.ext (pivotal_unit_component p)) j.rep))
   have link (j : SimpleClass C) : r.sMatrix k i j = d j * d i * normalizedS k p.iso j.rep i.rep := by
     rw [r.sMatrix_comm k i j]
     change quantumDimension k ((doubleBraiding j.rep i.rep).hom ≫ p.iso.hom.app (j.rep ⊗ i.rep)) = _
     rw [p.tensor]
-    have dim (l : SimpleClass C) : rightDim k p.iso l.rep = d l :=
-      (ribbonTrace_id_eq_pivotalDimension k r l.rep).symm
-    simpa only [dim,Iso.trans_hom,tensorIso_hom,Iso.app_hom,Category.assoc] using tensorComparison_link_trace k p.iso j.rep i.rep
+    have dim (l : SimpleClass C) : rightDim k p.iso l.rep = d l := rfl
+    simpa only [dim, Iso.trans_hom, tensorIso_hom, Iso.app_hom, Category.assoc] using
+      tensorComparison_link_trace k p.iso j.rep i.rep
   change ∑ j : SimpleClass C, d j * (r.sMatrix k i j / d i) = 0
   refine Eq.trans ?_ vanish
   unfold ClosedSimpleClasses.weightedColumn
@@ -47,6 +46,6 @@ theorem ribbonRowSum_of_not_transparent (i : SimpleClass C) (outside : ¬ ∀ Y,
   intro j
   change squaredNormOfIso k (p.iso.app j.val.rep) * _ = d j.val * (r.sMatrix k i j.val / d i)
   rw [norm,link]
-  field_simp [show d i ≠ 0 from ribbonDimension_ne_zero_over k r i]
+  field_simp [show d i ≠ 0 from ribbonSimpleDimensionOver_ne_zero k r i]
 
 end CatLib.FusionCenter

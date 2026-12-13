@@ -38,7 +38,7 @@ theorem PositiveRibbon.dimension_eq_fpDim (V : C) :
   rw [ribbonTrace_id_eq_pivotalDimension, pivotalDimension_sum_simples, fusionFPDim_sum_simples,
     Complex.ofReal_sum]
   unfold PositiveRibbon at h
-  simp only [← simpleDimension_pivotal, h, Complex.ofReal_mul, Complex.ofReal_natCast]
+  simp only [h, Complex.ofReal_mul, Complex.ofReal_natCast]
 
 include h in
 /-- In a positive ribbon category each connected étale algebra is twist-free,

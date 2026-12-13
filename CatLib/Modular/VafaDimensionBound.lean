@@ -24,24 +24,21 @@ local notation "θ" => twistUnit k r
 local notation "D" => ∑ i : I, d i ^ 2
 
 omit [CharZero k] [Fintype I] in
-private theorem simpleDim_integral (i : I) : IsIntegral ℤ (d i) := by
-  rw [ribbonSimpleDimensionOver,ribbonTrace_id_eq_pivotalDimension]
-  exact pivotalDimension_isIntegral k _ _
+private theorem simpleDim_integral (i : I) : IsIntegral ℤ (d i) :=
+  pivotalDimension_isIntegral k r.toBraidingTwist.toPivotal i.rep
 
 omit [CharZero k] in
 private theorem weightedTwist (R : Subalgebra ℤ k) (δ : I → R) (hd : ∀ i, ((δ i : R) : k) = d i)
     (i : I) : (((∑ j : I, δ j ^ 2)^2 * δ i) ⊗ₜ[ℤ] Additive.ofMul (θ i)) = 0 := by
   let e := (Fintype.equivFin I).symm
   let n := categoryTable k e
-  let p := r.toBraidingTwist.toPivotal
-  have w (j : I) : d j = pivotalDimension k p j.rep := ribbonTrace_id_eq_pivotalDimension k r j.rep
   have comm (a b c) : n a b c = n b a c := (Linear.homCongr k (Iso.refl (e c).rep)
     (β_ (e a).rep (e b).rep)).finrank_eq
   have left (i j) : (∑ s, δ (e s) * (n i j s : R)) = δ (e i) * δ (e j) := by
     apply (show Function.Injective R.val from Subtype.val_injective)
     simp only [map_sum, map_mul, map_natCast]
     change (∑ s, ((δ (e s) : R) : k) * (n i j s : k)) = ((δ (e i) : R) : k) * ((δ (e j) : R) : k)
-    simp_rw [hd,w]
+    simp_rw [hd, ribbonSimpleDimensionOver]
     rw [← pivotalDimension_tensor, pivotalDimension_sum_simples, ← Equiv.sum_comp e]
     apply Finset.sum_congr rfl
     intro s _
@@ -51,7 +48,9 @@ private theorem weightedTwist (R : Subalgebra ℤ k) (δ : I → R) (hd : ∀ i,
     simp only [map_sum, map_mul, map_natCast]
     change (∑ i, ((δ (e i) : R) : k) * (n i j s : k)) = ((δ (e j) : R) : k) * ((δ (e s) : R) : k)
     simp_rw [hd]
-    rw [← dual_fusion_dimension_sum_over k r (e j) (e s), ← Equiv.sum_comp e]
+    have h := dual_fusion_dimension_sum_over k r (e j) (e s)
+    simp only [ribbonTrace_id_eq_ribbonSimpleDimensionOver] at h
+    rw [← h, ← Equiv.sum_comp e]
     apply Finset.sum_congr rfl
     intro a _
     rw [comm a j]; exact mul_comm _ _
@@ -109,7 +108,7 @@ theorem twistPeriod_divides_five_halves {z : k} (hz : z^2 = D)
   have integral (i : I) : IsIntegral ℤ (z / d i) :=
     IsIntegral.of_pow (by decide : 0 < 2) (by rw [div_pow,hz]; exact codes i)
   have e := twistPeriod_divides_dimension_multiple k r id z (fun i => z/d i) integral
-    (fun i => (mul_div_cancel₀ _ (ribbonDimension_ne_zero_over k r i)).symm)
+    (fun i => (mul_div_cancel₀ _ (ribbonSimpleDimensionOver_ne_zero k r i)).symm)
   simpa only [id_eq,← hz, ← pow_mul, show 2*2 = 4 from rfl, ← pow_succ] using e
 
 /-- The modular twist-period bound from Etingof's proof. -/

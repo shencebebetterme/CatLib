@@ -37,7 +37,7 @@ theorem one_le_norm_conjugate_dimension_ratio (i : L) (σ : ℂ ≃ₐ[ℚ] ℂ)
       simpleDimension_pivotal,sphericalDimension_galois_real _ r.isSpherical σ,sq]
   have nonneg (j : L) : 0 ≤ ‖σ (d j)‖ ^ 2 := sq_nonneg _
   have pos : 0 < ‖σ (d i)‖ ^ 2 :=
-    pow_pos (norm_pos_iff.mpr ((map_ne_zero σ).mpr (ribbonDimension_ne_zero r i))) _
+    pow_pos (norm_pos_iff.mpr ((map_ne_zero σ).mpr (ribbonSimpleDimension_ne_zero r i))) _
   simp only [Complex.ofReal_sum,ribbonDimension_norm_sq,map_div₀,map_sum,map_pow,sqnorm]
   rw [← Complex.ofReal_sum,norm_div,Complex.norm_real,Complex.norm_real,
     Real.norm_of_nonneg (Finset.sum_nonneg fun j _ => nonneg j),Real.norm_of_nonneg pos.le]
@@ -53,11 +53,10 @@ theorem modular_globalFPDim_le_abs_norm (field : ∀ i, d i ∈ K) (a : K)
     fusionGlobalFPDim (C := C) ℂ ≤ ‖algebraMap ℚ ℂ (Algebra.norm ℚ a)‖ := by
   obtain ⟨i,hi⟩ := exists_modularWeight_inv_eq_globalFPDim r hm
   let b : K := ⟨d i ^ 2,K.pow_mem (field i) 2⟩
-  have nb : b ≠ 0 := fun e => pow_ne_zero 2 (ribbonDimension_ne_zero r i) (congrArg K.val e)
+  have nb : b ≠ 0 := fun e => pow_ne_zero 2 (ribbonSimpleDimension_ne_zero r i) (congrArg K.val e)
   have ib : IsIntegral ℤ b := by
     apply (isIntegral_algebraMap_iff (B := ℂ)).mp
     change IsIntegral ℤ (d i ^ 2)
-    rw [simpleDimension_pivotal]
     exact (pivotalDimension_isIntegral ℂ _ _).pow 2
   have id : (a : ℂ) / (b : ℂ) = (((modularWeight r i)⁻¹ : ℝ) : ℂ) := by
     rw [eq,modularWeight,inv_div,Complex.ofReal_div,ribbonDimension_norm_sq]
@@ -82,7 +81,6 @@ theorem modular_globalFPDim_le_of_denominator (field : ∀ i, d i ∈ K)
     intro h
     have hz : ((D : ℝ) : ℂ) = 0 := congrArg K.val h
     simp only [Complex.ofReal_sum,ribbonDimension_norm_sq] at hz
-    simp only [simpleDimension_pivotal] at hz
     exact sphericalGlobalDimension_ne_zero _ r.isSpherical hz
   have i : IsIntegral ℤ ((B : K) / a) := by
     apply (isIntegral_algebraMap_iff (B := ℂ)).mp

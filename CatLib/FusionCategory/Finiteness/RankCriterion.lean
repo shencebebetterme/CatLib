@@ -64,7 +64,7 @@ def inverseRibbonDimension : ℂ :=
 /-- The dimension row `dᵢ` belongs to the finite list of characters of the table. -/
 theorem ribbonDimension_mem_categoryTable_rows (e : Fin n ≃ SimpleClass C) :
     (fun i => ribbonSimpleDimension r (e i)) ∈ (categoryTable ℂ e).characterRows := by
-  simpa only [simpleDimension_pivotal,pivotalCharacter_of] using
+  simpa only [pivotalCharacter_of] using
     character_mem_categoryTable_rows e (pivotalCharacter r.toBraidingTwist.toPivotal)
 
 end Single

@@ -32,7 +32,7 @@ theorem positiveRibbon (hr : PositiveRibbon r) :
     rw [hr.dimension_eq_fpDim,Complex.ofReal_ne_zero]
     exact (fpDim_pos_of_connectedEtale ℂ h).ne'
   intro i
-  unfold ribbonSimpleDimension
+  rw [← ribbonTrace_id_eq_ribbonSimpleDimension]
   apply mul_left_cancel₀ hn
   erw [← ribbonTrace_forget ℂ A h r (hr.twist_eq_id h) hn i.rep (𝟙 i.rep),
     (forget A).map_id, hr.dimension_eq_fpDim, hr.dimension_eq_fpDim,

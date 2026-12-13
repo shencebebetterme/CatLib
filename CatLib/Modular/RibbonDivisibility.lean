@@ -45,12 +45,13 @@ theorem sphericalClass_divisibility (p : PivotalStructure C) (hs : p.IsSpherical
   let z := ribbonCenterOfSpherical k p hs
   have dim : ribbonSimpleDimensionOver k z (SimpleClass.of Z) = pivotalDimension k p Z.1 := by
     let e := (Center.forget C).mapIso (SimpleClass.repOfIso Z)
-    unfold ribbonSimpleDimensionOver
-    rw [centerDimension_eq_pivotalDimension_over k p z (centerBraidingTwist_induced p)]
+    rw [← ribbonTrace_id_eq_ribbonSimpleDimensionOver k z,
+      centerDimension_eq_pivotalDimension_over k p z (centerBraidingTwist_induced p)]
     exact congrArg (TensorCategory.unitEndEquiv (k := k) (C := C)).symm (pivotalDimension_iso p e)
   have square : (∑ b : SimpleClass (Center C), ribbonSimpleDimensionOver k z b ^ 2) =
-      (∑ i : SimpleClass C, pivotalDimension k p i.rep ^ 2) ^ 2 :=
-    sphericalCenter_dimension_square k p hs
+      (∑ i : SimpleClass C, pivotalDimension k p i.rep ^ 2) ^ 2 := by
+    simpa only [ribbonTrace_id_eq_ribbonSimpleDimensionOver] using
+      sphericalCenter_dimension_square k p hs
   have integral := ribbonCodegree_isIntegral_over k z
     (centerRibbon_isModular_over k p hs) (SimpleClass.of Z)
   rw [dim, square, ← div_pow] at integral
@@ -65,7 +66,7 @@ theorem ribbonDimension_div_simple [BraidedCategory C] (r : RibbonStructure C)
   let A := (Center.ofBraided C).obj X
   let : Simple ((Center.forget C).obj A) := inferInstanceAs (Simple X)
   let : Simple A := (Center.forget C).simple_of_simple_obj A
-  simp only [ribbonSimpleDimensionOver, ribbonTrace_id_eq_pivotalDimension]
+  rw [ribbonTrace_id_eq_pivotalDimension]
   exact sphericalClass_divisibility k r.toBraidingTwist.toPivotal r.isSpherical A
 
 end CatLib.FusionCenter

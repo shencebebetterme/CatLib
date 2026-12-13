@@ -42,6 +42,7 @@ def labelModuleIso (i : SimpleLabel ω) :
 
 theorem ribbonSimpleDimension_label (i : SimpleLabel ω) :
     ribbonSimpleDimension (centerRibbon h) (centerClassification h n i) = labelDimension i := by
+  rw [← ribbonTrace_id_eq_ribbonSimpleDimension]
   refine Eq.trans ?_ (quantumDim_simpleModule h n i.2.out)
   apply congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := Center (TwistedGradedVec ω h))).symm
   have eq := (centerRibbon h).trace_conjugate (labelModuleIso h n i) (𝟙 _)

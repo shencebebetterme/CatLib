@@ -16,7 +16,7 @@ example : Module.finrank ℂ (𝟙_ C ⟶ surfaceObject (C := C) ℂ 1 []) =
     Fintype.card (SimpleClass C) := by
   have h := surfaceBlock_verlinde ℂ r hm 1 []
   have nz (i : SimpleClass C) : ribbonSimpleDimensionOver ℂ r i ^ 2 ≠ 0 :=
-    pow_ne_zero _ (ribbonDimension_ne_zero_over ℂ r i)
+    pow_ne_zero _ (ribbonSimpleDimensionOver_ne_zero ℂ r i)
   simp only [List.map_nil, List.prod_nil, mul_one, pow_one,
     mul_div_cancel₀ _ (nz _), Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at h
   rw [mul_comm] at h

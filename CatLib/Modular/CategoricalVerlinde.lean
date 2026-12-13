@@ -54,16 +54,17 @@ theorem sMatrix_cyclotomic :
     intro x hx
     obtain ⟨a, _, rfl⟩ := prim.eq_pow_of_pow_eq_one (show x ^ n = 1 from hx)
     exact ℚ⟮ζ⟯.pow_mem (mem_adjoin_simple_self ℚ ζ) a
-  have dim (a : L) : d a ∈ K := by
-    rw [simpleDimension_pivotal]
-    exact pivotalDimension_mem_twistLevelField p r.isSpherical u
+  have dim (a : L) : d a ∈ K :=
+    pivotalDimension_mem_twistLevelField p r.isSpherical u
       (centerBraidingTwist_induced p) period a.rep
   have twist (a : L) : twistScalar ℂ r a ∈ K := subset_adjoin ℚ _ (base a)
   have nz (a : L) : twistScalar ℂ r a ≠ 0 :=
     (twistScalar_isOfFinOrder ℂ r a (Vafa.simpleTwist_isOfFinOrder ℂ r a)).isUnit.ne_zero
   apply lift
+  have h := sMatrix_balancing_sum r i j
+  simp only [ribbonTrace_id_eq_ribbonSimpleDimension] at h
   rw [show S i j = _ from (eq_div_iff (mul_ne_zero (nz i) (nz j))).mpr
-    ((mul_comm _ _).trans (sMatrix_balancing_sum r i j))]
+    ((mul_comm _ _).trans h)]
   exact K.div_mem (K.sum_mem fun a _ ↦ K.mul_mem
     (K.mul_mem (K.natCast_mem _) (twist a)) (dim a)) (K.mul_mem (twist i) (twist j))
 

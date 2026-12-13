@@ -37,8 +37,8 @@ theorem monodromyLoop_simple_scalar (i b : L) :
       InductionTrace.ribbonTrace_eq_underlying p r ht]
     rfl
   rw [← hc, map_smul, smul_eq_mul] at tr
-  rw [← hc, ← tr]
-  simp [ribbonSimpleDimension, ribbonDimension_ne_zero r b]
+  rw [← hc, ← tr, ribbonTrace_id_eq_ribbonSimpleDimension,
+    mul_div_cancel_right₀ _ (ribbonSimpleDimension_ne_zero r b)]
 
 omit [IsFusionCategory ℂ (Center C)] in
 /-- Evaluation of a central inclusion into the induction end recovers its
@@ -156,7 +156,8 @@ theorem induction_simple_channel_pairing (hs : p.IsSpherical) {V : C} [Simple V]
   obtain ⟨c, hc⟩ := endomorphism_simple_eq_smul_id ℂ
     ((endCounitSection ℂ V ≫ v.f) ≫ (u.f ≫ endCounit ℂ V))
   have h := induction_channel_trace_pairing p r ht hs u v
-  rw [huv, map_smul, smul_eq_mul, ← hc, Linear.smul_comp, Category.id_comp,
+  rw [huv, map_smul, smul_eq_mul, ribbonTrace_id_eq_ribbonSimpleDimension,
+    ← hc, Linear.smul_comp, Category.id_comp,
     ← quantumDimensionLinear_apply, map_smul, smul_eq_mul] at h
   rw [← hc]
   congr 1

@@ -45,6 +45,16 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Abelia
   [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C] [BraidedCategory C]
   (r : RibbonStructure C)
 
+/-- Dimension of the simple representative for the pivotal structure induced by `r`. -/
+abbrev ribbonSimpleDimensionOver (i : SimpleClass C) : k :=
+  pivotalDimension k r.toBraidingTwist.toPivotal i.rep
+
+omit [IsAlgClosed k] in
+/-- The ribbon trace of the identity computes the simple dimension. -/
+theorem ribbonTrace_id_eq_ribbonSimpleDimensionOver (i : SimpleClass C) :
+    ribbonTrace k r i.rep (𝟙 i.rep) = ribbonSimpleDimensionOver k r i :=
+  ribbonTrace_id_eq_pivotalDimension k r i.rep
+
 /-- The unnormalized Hopf-link trace on arbitrary objects. -/
 def hopfTraceOver (A X : C) : k := ribbonTrace k r (A ⊗ X) (doubleBraiding A X).hom
 
@@ -130,10 +140,13 @@ theorem hopfTrace_sum_simples_over (A X : C) : hopfTraceOver k r A X =
 
 omit [Fintype (SimpleClass C)] in
 /-- The ribbon dimension of every simple is nonzero. -/
+theorem ribbonSimpleDimensionOver_ne_zero (i : SimpleClass C) : ribbonSimpleDimensionOver k r i ≠ 0 :=
+  simple_quantumDimension_ne_zero (X := i.rep) k (r.toBraidingTwist.toPivotal.iso.app i.rep)
+
+omit [Fintype (SimpleClass C)] in
 theorem ribbonDimension_ne_zero_over (i : SimpleClass C) : ribbonTrace k r i.rep (𝟙 i.rep) ≠ 0 := by
-  change quantumDimension k ((𝟙 i.rep) ≫ r.toBraidingTwist.toPivotal.iso.hom.app i.rep) ≠ 0
-  rw [Category.id_comp]
-  exact simple_quantumDimension_ne_zero (X := i.rep) k (r.toBraidingTwist.toPivotal.iso.app i.rep)
+  rw [ribbonTrace_id_eq_ribbonSimpleDimensionOver]
+  exact ribbonSimpleDimensionOver_ne_zero k r i
 
 /-- Every normalized categorical S-row is a Grothendieck-ring character.
 The construction applies even to a degenerate ribbon fusion category. -/
@@ -229,6 +242,22 @@ section Fusion
 variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]
   [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory ℂ C] [BraidedCategory C]
   (r : RibbonStructure C)
+
+/-- Complex ribbon dimension of the simple class `i`. -/
+abbrev ribbonSimpleDimension (i : SimpleClass C) : ℂ :=
+  ribbonSimpleDimensionOver ℂ r i
+
+theorem ribbonTrace_id_eq_ribbonSimpleDimension (i : SimpleClass C) :
+    ribbonTrace ℂ r i.rep (𝟙 i.rep) = ribbonSimpleDimension r i :=
+  ribbonTrace_id_eq_ribbonSimpleDimensionOver ℂ r i
+
+theorem ribbonSimpleDimension_ne_zero (i : SimpleClass C) : ribbonSimpleDimension r i ≠ 0 :=
+  ribbonSimpleDimensionOver_ne_zero ℂ r i
+
+theorem simpleDimension_pivotal {A : Type*} [Category* A] [MonoidalCategory A] [BraidedCategory A]
+    [RigidCategory A] [Abelian A] [Linear ℂ A] [MonoidalPreadditive A] [IsFusionCategory ℂ A]
+    (r : RibbonStructure A) (i : SimpleClass A) :
+    ribbonSimpleDimension r i = pivotalDimension ℂ r.toBraidingTwist.toPivotal i.rep := rfl
 
 def hopfTrace (A X : C) : ℂ :=
   hopfTraceOver ℂ r A X

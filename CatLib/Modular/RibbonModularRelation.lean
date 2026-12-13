@@ -17,8 +17,7 @@ variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory 
   [Fintype (SimpleClass C)] (r : RibbonStructure C)
 local notation "L" => SimpleClass C
 
-/-- The simple dimensions and positive Gauss sum of a ribbon fusion category. -/
-def ribbonSimpleDimension (i : L) : ℂ := ribbonTrace ℂ r i.rep (𝟙 i.rep)
+/-- The positive Gauss sum of a ribbon fusion category. -/
 def ribbonGaussSum : ℂ := ∑ i : L, twistScalar ℂ r i * ribbonSimpleDimension r i ^ 2
 
 local notation "d" => ribbonSimpleDimension r
@@ -26,18 +25,11 @@ local notation "t" => twistScalar ℂ r
 local notation "S" => r.sMatrix ℂ
 local notation "g" => ribbonGaussSum r
 
-omit [Fintype L] in
-private theorem dim_eq_pivotal (i : L) :
-    d i = pivotalDimension ℂ r.toBraidingTwist.toPivotal i.rep := by
-  change quantumDimension ℂ (𝟙 _ ≫ _) = _
-  rw [Category.id_comp]; rfl
-
-theorem ribbonSimpleDimension_real (i : L) : conj (d i) = d i := by
-  rw [dim_eq_pivotal]
-  exact sphericalDimension_real _ r.isSpherical _
+theorem ribbonSimpleDimension_real (i : L) : conj (d i) = d i :=
+  sphericalDimension_real _ r.isSpherical _
 
 theorem ribbonSimpleDimension_dual (i : L) : d (fusionDualClass ℂ i) = d i := by
-  rw [dim_eq_pivotal,dim_eq_pivotal,pivotalDimension_dual_conj,sphericalDimension_real _ r.isSpherical]
+  rw [simpleDimension_pivotal, pivotalDimension_dual_conj, sphericalDimension_real _ r.isSpherical]
 
 theorem ribbonTwist_norm_one (i : L) : ‖t i‖ = 1 := by
   obtain ⟨n,pos,eq⟩ := isOfFinOrder_iff_pow_eq_one.mp
@@ -64,10 +56,9 @@ theorem sMatrix_dual_right (i j : L) : S i (fusionDualClass ℂ j) = conj (S i j
   have dual := fusionCharacter_dual_conj v unit (hopfCharacter_product r i) j
   change χ (GrothendieckRing.of _) = conj (χ (GrothendieckRing.of _)) at dual
   dsimp only [χ] at dual
-  rw [hopfLinkCharacter_simple,hopfLinkCharacter_simple,map_div₀] at dual
-  change _ / d i = _ / conj (d i) at dual
-  rw [ribbonSimpleDimension_real] at dual
-  exact (div_left_inj' (ribbonDimension_ne_zero r i)).mp dual
+  rw [hopfLinkCharacter_simple, hopfLinkCharacter_simple, map_div₀,
+    ribbonTrace_id_eq_ribbonSimpleDimension, ribbonSimpleDimension_real] at dual
+  exact (div_left_inj' (ribbonSimpleDimension_ne_zero r i)).mp dual
 
 theorem sMatrix_dual_left (i j : L) : S (fusionDualClass ℂ i) j = conj (S i j) := by
   rw [sMatrix_swap,sMatrix_dual_right,sMatrix_swap r j i]
@@ -75,20 +66,21 @@ theorem sMatrix_dual_left (i j : L) : S (fusionDualClass ℂ i) j = conj (S i j)
 theorem sMatrix_product (k i j : L) :
     S i k * S k j = ∑ l : L, (fusionMultiplicity ℂ i.rep j.rep l.rep : ℂ) * S l k * d k := by
   have h := hopfCharacter_product r k i j
-  simp only [hopfLinkCharacter_simple] at h
+  simp only [hopfLinkCharacter_simple, ribbonTrace_id_eq_ribbonSimpleDimension] at h
   have eq := congrArg (· * (d k * d k)) h
   change (_ / d k * (_ / d k)) * _ = (∑ l : L, _ * (S k l / d k)) * _ at eq
   rw [Finset.sum_mul] at eq
   rw [sMatrix_swap r i k]
   convert eq using 1
-  · field_simp [show d k ≠ 0 from ribbonDimension_ne_zero r k]
+  · field_simp [ribbonSimpleDimension_ne_zero r k]
   · apply Finset.sum_congr rfl; intro l _
     rw [sMatrix_swap r l k]
-    field_simp [show d k ≠ 0 from ribbonDimension_ne_zero r k]
+    field_simp [ribbonSimpleDimension_ne_zero r k]
 
 theorem sMatrix_inverse_twist_dimension_sum (i : L) :
     (∑ j : L, S i j * (t j)⁻¹ * d j) = conj g * t i * d i := by
   have h := congrArg conj (sMatrix_twist_dimension_sum r (fusionDualClass ℂ i))
+  simp only [ribbonTrace_id_eq_ribbonSimpleDimension] at h
   change conj (t _ * ∑ j, S _ j * t j * d j) = conj (g * d _) at h
   simp only [ribbonTwist_dual,map_mul,map_sum,sMatrix_dual_left,ribbonSimpleDimension_dual,
     ribbonSimpleDimension_real,Complex.conj_conj] at h
@@ -119,7 +111,8 @@ theorem sMatrix_inverseTwist_sMatrix (i j : L) :
     _ = conj g * (∑ l, n l * t l * d l) := by
       rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun l _ => by ring
     _ = _ := by
-      rw [show (∑ l, n l * t l * d l) = t i * t j * S i j from (sMatrix_balancing_sum r i j).symm]
+      rw [show (∑ l, n l * t l * d l) = t i * t j * S i j by
+        simpa only [ribbonTrace_id_eq_ribbonSimpleDimension] using (sMatrix_balancing_sum r i j).symm]
       ring
 
 end CatLib.FusionCenter

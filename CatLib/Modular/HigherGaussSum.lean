@@ -59,7 +59,7 @@ theorem higherGaussSum_eq_dimension_iff (n : ℕ) :
         ribbonSimpleDimension_real, sq]
     simp only [higherGaussSum, weight] at h
     exact phases_eq_one_of_sum_eq_mass
-      (fun i => sq_pos_of_pos (norm_pos_iff.mpr (ribbonDimension_ne_zero r i)))
+      (fun i => sq_pos_of_pos (norm_pos_iff.mpr (ribbonSimpleDimension_ne_zero r i)))
       (fun i => by rw [norm_pow, ribbonTwist_norm_one, one_pow]) h
   · intro h
     simp [higherGaussSum, h]

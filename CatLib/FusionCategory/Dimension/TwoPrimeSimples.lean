@@ -46,12 +46,12 @@ theorem IsIntegralFusion.simple_dimension_dvd (h : IsIntegralFusion (C := C) ℂ
     have e := fusionGlobalFPDim_numbering ℂ (Equiv.refl (SimpleClass C))
     simp only [Equiv.refl_apply] at e
     have e' := e.symm.trans total
-    change ∑ j, ribbonSimpleDimension r j ^ 2 = _
     calc
       _ = ∑ j : SimpleClass C, (fusionFPDim ℂ j.rep : ℂ) ^ 2 :=
         Finset.sum_congr rfl fun j _ => congrArg (· ^ 2) (positive j)
       _ = (N : ℂ) := by exact_mod_cast e'
-  have simpleDim : ribbonTrace ℂ r i.rep (𝟙 _) = (d : ℂ) := (positive i).trans (by exact_mod_cast dim)
+  have simpleDim : ribbonTrace ℂ r i.rep (𝟙 _) = (d : ℂ) :=
+    (positive.dimension i.rep).trans (by exact_mod_cast dim)
   have quotient := ribbonDimension_div_simple ℂ r i.rep
   rw [globalDim, simpleDim] at quotient
   apply dvd_of_integral_natCast_div _ quotient

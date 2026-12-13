@@ -57,7 +57,8 @@ local notation "N" => frobeniusSchurExponent p hs
 where `νₙ(C)` weights rotation traces by simple spherical dimensions. -/
 theorem higherGaussSum_center (n : ℕ) :
     higherGaussSum r (n+1) = D * regularIndicator p n := by
-  unfold higherGaussSum ribbonSimpleDimension regularIndicator
+  unfold higherGaussSum regularIndicator
+  simp_rw [← ribbonTrace_id_eq_ribbonSimpleDimension]
   rw [center_gaussSum_pow p r (centerBraidingTwist_induced p), Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
@@ -71,7 +72,7 @@ theorem regularIndicator_eq_dimension_iff (n : ℕ) :
     regularIndicator p n = D ↔ N ∣ n+1 := by
   have square := center_ribbon_globalDimension_square p r (centerBraidingTwist_induced p)
     (fun i => congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm (hs i.rep).symm)
-  change (∑ i, ribbonSimpleDimension r i ^ 2) = D ^ 2 at square
+  simp_rw [ribbonTrace_id_eq_ribbonSimpleDimension] at square
   rw [frobeniusSchurExponent, ← higherGaussSum_eq_dimension_iff, higherGaussSum_center, square,
     sq, mul_right_inj' (sphericalGlobalDimension_ne_zero p hs)]
 

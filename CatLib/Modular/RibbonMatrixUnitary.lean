@@ -64,22 +64,23 @@ theorem ribbonMatrix_unitary_of_gauss_mass (gn : g ≠ 0)
     change t (fusionDualClass ℂ i) * d (fusionDualClass ℂ i) = _
     rw [ribbonTwist_dual,ribbonSimpleDimension_dual]
   · intro i j
-    rw [val,hopfLinkCharacter_simple]
-    change _ = d i * (_ / d i)
-    field_simp [show d i ≠ 0 from ribbonDimension_ne_zero r i]
+    rw [val, hopfLinkCharacter_simple, ribbonTrace_id_eq_ribbonSimpleDimension]
+    field_simp [ribbonSimpleDimension_ne_zero r i]
   · intro i j
     have coeff (l : L) : B.coeff i j l = (fusionMultiplicity ℂ i.rep j.rep l.rep : ℤ) :=
       fusionClassBasis_mul_coeff ℂ i j l
-    simpa only [coeff,Int.cast_natCast,← mul_assoc,ribbonSimpleDimension] using (sMatrix_balancing_sum r i j).symm
+    simpa only [coeff, Int.cast_natCast, ← mul_assoc, ribbonTrace_id_eq_ribbonSimpleDimension]
+      using (sMatrix_balancing_sum r i j).symm
   · intro i
-    simp only [val,hopfLinkCharacter_simple]
+    simp only [val, hopfLinkCharacter_simple, ribbonTrace_id_eq_ribbonSimpleDimension]
     change (∑ j, (r.sMatrix ℂ i j / d i) * (t j * d j)) = g / t i
-    have dn : d i ≠ 0 := ribbonDimension_ne_zero r i
+    have dn := ribbonSimpleDimension_ne_zero r i
     have tn : t i ≠ 0 := fun h => by have eq := ribbonTwist_norm_one r i; simp [h] at eq
     have sum : (∑ j, (r.sMatrix ℂ i j / d i) * (t j * d j)) =
         (∑ j, r.sMatrix ℂ i j * t j * d j) / d i := by
       rw [Finset.sum_div]; exact Finset.sum_congr rfl fun j _ => by ring
     rw [sum,div_eq_div_iff dn tn,mul_comm]
-    exact sMatrix_twist_dimension_sum r i
+    simpa only [ribbonGaussSum, ribbonTrace_id_eq_ribbonSimpleDimension] using
+      sMatrix_twist_dimension_sum r i
 
 end CatLib.FusionCenter

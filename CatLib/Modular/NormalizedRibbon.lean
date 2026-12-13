@@ -33,8 +33,8 @@ theorem normalizedRibbonMatrix_of_centralizes (i j : L) (h : Centralizes i.rep j
     H i j = 1 := by
   change S i j / (d i * d j) = 1
   rw [r.sMatrix_of_centralizes k i j h]
-  have nz := mul_ne_zero (ribbonDimension_ne_zero_over k r i) (ribbonDimension_ne_zero_over k r j)
-  simpa only [ribbonSimpleDimensionOver, ribbonTrace_id_eq_pivotalDimension] using div_self nz
+  exact div_self (mul_ne_zero (ribbonSimpleDimensionOver_ne_zero k r i)
+    (ribbonSimpleDimensionOver_ne_zero k r j))
 
 variable [ft : Fintype (SimpleClass C)]
 
@@ -46,11 +46,7 @@ theorem normalizedRibbonMatrix_product (a i j : L) :
   simp only [normalizedRibbonMatrix, of_apply, div_mul_div_comm, sMatrix_product_over,
     Finset.sum_div]
   refine Finset.sum_congr rfl fun l _ => ?_
-  have ha : d a ≠ 0 := ribbonDimension_ne_zero_over k r a
-  have hi : d i ≠ 0 := ribbonDimension_ne_zero_over k r i
-  have hj : d j ≠ 0 := ribbonDimension_ne_zero_over k r j
-  have hl : d l ≠ 0 := ribbonDimension_ne_zero_over k r l
-  field_simp
+  field_simp [ribbonSimpleDimensionOver_ne_zero k r]
 
 /-- Scaling both axes by invertible diagonal matrices preserves nonsingularity. -/
 theorem normalizedRibbonMatrix_isUnit_iff : IsUnit H ↔ r.IsModular k := by
@@ -63,7 +59,7 @@ theorem normalizedRibbonMatrix_isUnit_iff : IsUnit H ↔ r.IsModular k := by
   have nz : A.det ≠ 0 := by
     rw [det_diagonal]
     exact Finset.prod_ne_zero_iff.mpr fun i _ =>
-      inv_ne_zero (ribbonDimension_ne_zero_over k r i)
+      inv_ne_zero (ribbonSimpleDimensionOver_ne_zero k r i)
   rw [e, Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero, det_mul, det_mul,
     mul_ne_zero_iff, mul_ne_zero_iff, and_iff_right nz, and_iff_left nz]
   let := FiniteAbelianCategory.finite_simples (k := k) (C := C)

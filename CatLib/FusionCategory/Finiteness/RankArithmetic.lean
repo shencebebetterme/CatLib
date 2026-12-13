@@ -67,12 +67,12 @@ def modularWeight (i : L) : ℝ := ‖d i‖ ^ 2 / D
 
 theorem modularWeight_pos (i : L) : 0 < modularWeight r i := by
   have pos (j : L) : 0 < ‖d j‖ ^ 2 :=
-    pow_pos (norm_pos_iff.mpr (ribbonDimension_ne_zero r j)) _
+    pow_pos (norm_pos_iff.mpr (ribbonSimpleDimension_ne_zero r j)) _
   exact div_pos (pos i) (Finset.sum_pos (fun j _ => pos j) ⟨i,Finset.mem_univ _⟩)
 
 theorem modularWeight_sum : ∑ i : L, modularWeight r i = 1 := by
   have pos : 0 < D := (div_pos_iff_of_pos_left
-    (pow_pos (norm_pos_iff.mpr (ribbonDimension_ne_zero r (fusionUnitClass ℂ))) 2)).mp
+    (pow_pos (norm_pos_iff.mpr (ribbonSimpleDimension_ne_zero r (fusionUnitClass ℂ))) 2)).mp
     (modularWeight_pos r (fusionUnitClass ℂ))
   unfold modularWeight
   rw [← Finset.sum_div,div_self pos.ne']
@@ -101,12 +101,10 @@ theorem modular_rank_arithmetic (e : Fin n ≃ L) :
     rwa [eq]
   constructor
   · intro i
-    rw [simpleDimension_pivotal]
     exact pivotalDimension_mem_twistLevelField p hs u hu
       ((ribbonTwistLevel_dvd_iff u _).mp period) i.rep
   · have mass : ((D : ℝ) : ℂ) = (sphericalDimensionInteger p : ℂ) := by
       simp only [Complex.ofReal_sum,ribbonDimension_norm_sq]
-      simp only [simpleDimension_pivotal]
       rfl
     rw [mass]
     apply inv_mem_integralAway_of_prime_support (sphericalGlobalDimension_ne_zero p hs)
@@ -134,7 +132,7 @@ theorem modular_rank_solution (e : Fin n ≃ L) :
     exact (rankField n).div_mem ((rankField n).pow_mem (field _) 2)
       ((rankField n).sum_mem fun j _ => (rankField n).pow_mem (field j) 2)
   · intro i
-    rw [modularWeight,Complex.ofReal_div,ribbonDimension_norm_sq,simpleDimension_pivotal,div_eq_mul_inv]
+    rw [modularWeight, Complex.ofReal_div, ribbonDimension_norm_sq, div_eq_mul_inv]
     exact (integralAway _).mul_mem (mem_integralAway _ ((pivotalDimension_isIntegral ℂ _ _).pow 2)) den
   · intro i
     rw [← Complex.ofReal_inv,modularWeight,inv_div]

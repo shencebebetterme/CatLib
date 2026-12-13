@@ -66,9 +66,7 @@ theorem premodular_twistPeriod_divides_five_halves {z : k} (hz : z^2 = D) :
   intro χ hn
   rw [character_casimir_eq_dualCodegree k e χ] at hn ⊢
   obtain ⟨X, hx⟩ := CharacterProjector.dual_quotient_is_dimension _ r.isSpherical _ hn
-  rw [hz]
-  simp only [ribbonSimpleDimensionOver, ribbonTrace_id_eq_pivotalDimension]
-  rw [hx]
+  rw [hz, hx]
   exact pivotalDimension_isIntegral k _ X
 
 /-- EGNO 8.18.2(i), including the period equation for the twist matrix. -/

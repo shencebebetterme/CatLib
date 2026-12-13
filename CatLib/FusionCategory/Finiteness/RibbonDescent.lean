@@ -73,7 +73,7 @@ theorem descend_positive_twist (s : RibbonStructure D) (hs : PositiveRibbon s)
     change r.right.field (d i / δ i) = _
     rw [map_div₀,div_eq_iff ((map_ne_zero_iff _ r.right.field.injective).mpr (nz i)),
       ← eq,← BraidingTwist.pivotal_eq_mul_drinfeld s.toBraidingTwist _ _
-        (twistScalar_smul_id ℂ s _).symm,← ribbonTrace_id_eq_pivotalDimension,hd,r.fpDim]
+        (twistScalar_smul_id ℂ s _).symm, hd, r.fpDim]
     exact (hs _).symm
   obtain ⟨b,hb⟩ := r.descend_twist s t twist
   refine ⟨b,fun i => ?_⟩

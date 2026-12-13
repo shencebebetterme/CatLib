@@ -32,13 +32,6 @@ local notation "d" => ribbonSimpleDimension r
 For a modular category the denominator is the positive square root of its global dimension. -/
 def multiplicativeCentralCharge : ℂ := g / (‖g‖ : ℂ)
 
-omit [Fintype L] in
-theorem simpleDimension_pivotal (i : L) :
-    d i = pivotalDimension ℂ r.toBraidingTwist.toPivotal i.rep := by
-  change quantumDimension ℂ (𝟙 i.rep ≫ r.θ.hom.app i.rep ≫ (drinfeldIso i.rep).hom) = _
-  rw [Category.id_comp]
-  rfl
-
 /-- The center Gauss sum computes the squared absolute value of the Gauss sum
 of a modular category, including categories without positive simple dimensions. -/
 theorem gaussSum_mul_conj (hm : r.IsModular ℂ) :
@@ -55,11 +48,11 @@ theorem gaussSum_mul_conj (hm : r.IsModular ℂ) :
   let e := braidedPairEquiv r p hs sep u hu
   have dim (i j : L) : ribbonSimpleDimension u (braidedPairLabel r sep (i,j)) = d i * d j := by
     let iso := (Center.forget A).mapIso (braidedPairLabelRepIso r sep i j)
-    rw [ribbonSimpleDimension, centerDimension_eq_pivotalDimension p u hu]
+    rw [← ribbonTrace_id_eq_ribbonSimpleDimension u, centerDimension_eq_pivotalDimension p u hu]
     have h := congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := A)).symm (pivotalDimension_iso p iso)
     change pivotalDimension ℂ p (braidedPairLabel r sep (i,j)).rep.1 =
       pivotalDimension ℂ p (i.rep ⊗ j.rep) at h
-    rw [h,pivotalDimension_tensor,simpleDimension_pivotal,simpleDimension_pivotal]
+    rw [h, pivotalDimension_tensor]
   calc
     _ = ribbonGaussSum u := by
       unfold ribbonGaussSum
@@ -71,16 +64,13 @@ theorem gaussSum_mul_conj (hm : r.IsModular ℂ) :
       rw [braidedPairEquiv_apply, braidedPairLabel_twist r p compat sep u hu, dim,
         map_mul, map_pow, ribbonSimpleDimension_real, ← Complex.inv_eq_conj (ribbonTwist_norm_one r j)]
       ring
-    _ = _ := by
-      rw [centerGaussSum_eq_dimension p hs u hu]
-      exact Finset.sum_congr rfl fun i _ => congrArg (fun x : ℂ => x^2) (simpleDimension_pivotal r i).symm
+    _ = _ := centerGaussSum_eq_dimension p hs u hu
 
 /-- The Gauss sum of a modular category is nonzero. -/
 theorem gaussSum_ne_zero (hm : r.IsModular ℂ) : g ≠ 0 := by
   intro hz
   have h := gaussSum_mul_conj r hm
   rw [hz,zero_mul] at h
-  simp_rw [simpleDimension_pivotal] at h
   exact sphericalGlobalDimension_ne_zero _ r.isSpherical h.symm
 
 /-- The positive square root is `|τ⁺(C)| = √(∑ i, |dᵢ|²)`. -/

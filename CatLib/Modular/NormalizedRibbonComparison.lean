@@ -20,15 +20,13 @@ equals the ribbon S-matrix divided entrywise by the two ribbon dimensions. -/
 theorem normalizedS_eq_normalizedRibbonMatrix (i j : SimpleClass C) :
     normalizedS k ψ i.rep j.rep = normalizedRibbonMatrix k r i j := by
   let p := r.toBraidingTwist.toPivotal
-  have dim (x : SimpleClass C) : ribbonSimpleDimensionOver k r x = rightDim k p.iso x.rep :=
-    ribbonTrace_id_eq_pivotalDimension k r x.rep
   have eq := tensorComparison_link_trace_of_iso k ψ i.rep j.rep (p.iso.app i.rep) (p.iso.app j.rep)
   change quantumDimension k ((doubleBraiding i.rep j.rep).hom ≫
     (p.iso.hom.app i.rep ⊗ₘ p.iso.hom.app j.rep) ≫ (doubleDualTensor i.rep j.rep).hom) = _ at eq
   rw [← p.tensor] at eq
   change r.sMatrix k i j = rightDim k p.iso i.rep * rightDim k p.iso j.rep * normalizedS k ψ i.rep j.rep at eq
-  change _ = r.sMatrix k i j / (ribbonSimpleDimensionOver k r i * ribbonSimpleDimensionOver k r j)
-  rw [dim, dim, eq, eq_div_iff (mul_ne_zero (rightDim_ne_zero k p.iso i.rep) (rightDim_ne_zero k p.iso j.rep))]
+  change _ = r.sMatrix k i j / (rightDim k p.iso i.rep * rightDim k p.iso j.rep)
+  rw [eq, eq_div_iff (mul_ne_zero (rightDim_ne_zero k p.iso i.rep) (rightDim_ne_zero k p.iso j.rep))]
   ring
 
 /-- On a pre-modular category invertibility of the matrix of mixed traces

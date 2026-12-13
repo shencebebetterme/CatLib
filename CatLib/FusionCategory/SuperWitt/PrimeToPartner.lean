@@ -64,7 +64,7 @@ theorem exists_nontransparent_prime_to_partner (integral : IsIntegralFusion (C :
     exact ⟨z.toNat,h.trans (by exact_mod_cast (Int.toNat_of_nonneg pos.le).symm)⟩
   choose d hd using natdim
   have dim (j) : ribbonSimpleDimensionOver ℂ r j = (d j : ℂ) := (pr j).trans (by exact_mod_cast hd j)
-  have nz (j) : (d j : ℂ) ≠ 0 := dim j ▸ ribbonDimension_ne_zero_over ℂ r j
+  have nz (j) : (d j : ℂ) ≠ 0 := dim j ▸ ribbonSimpleDimensionOver_ne_zero ℂ r j
   have one (j) (h : j ∈ t) : d j = 1 := by
     apply Nat.cast_injective (R := ℝ)
     rw [← hd]
@@ -82,9 +82,8 @@ theorem exists_nontransparent_prime_to_partner (integral : IsIntegralFusion (C :
   have mass : ∑ j ∈ t, (d j : ℂ) * x j = 2 := by
     have each (j) (h : j ∈ t) : (d j : ℂ) * x j = 1 := by
       have link := r.sMatrix_of_centralizes ℂ i j (((isTr j).mp h i.rep).symm)
-      have pd (l) : pivotalDimension ℂ r.toBraidingTwist.toPivotal l.rep = d l :=
-        (ribbonTrace_id_eq_pivotalDimension ℂ r _).symm.trans (dim l)
-      rw [pd,pd] at link
+      change _ = ribbonSimpleDimensionOver ℂ r i * ribbonSimpleDimensionOver ℂ r j at link
+      rw [dim i, dim j] at link
       simp [x,link,one j h,div_self (nz i)]
     rw [Finset.sum_congr rfl each]
     simp [t,ne]

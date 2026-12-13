@@ -49,9 +49,9 @@ theorem braidedPair_sMatrix_of_equiv (e : L × L ≃ M)
     rw [centerDimension_eq_pivotalDimension q u hu]
     have h := congrArg (TensorCategory.unitEndEquiv (k:=ℂ) (C:=A)).symm (pivotalDimension_iso q iso)
     change pivotalDimension ℂ q (e (a,b)).rep.1 = pivotalDimension ℂ q (a.rep ⊗ b.rep) at h
-    rw [h,pivotalDimension_tensor,←ribbonDimension_of_compatible_pivot q r hc,
-      ←ribbonDimension_of_compatible_pivot q r hc]
-    rfl
+    rw [h, pivotalDimension_tensor, ← ribbonDimension_of_compatible_pivot q r hc,
+      ← ribbonDimension_of_compatible_pivot q r hc, ribbonTrace_id_eq_ribbonSimpleDimension,
+      ribbonTrace_id_eq_ribbonSimpleDimension]
   have tw (a b : L) : twistScalar ℂ u (e (a,b)) = t a * (t b)⁻¹ := by
     let f := rep a b
     have nat := u.θ.hom.naturality f.hom
@@ -81,8 +81,9 @@ theorem braidedPair_sMatrix_of_equiv (e : L × L ≃ M)
         ←Complex.inv_eq_conj (ribbonTwist_norm_one r _)]
       ring
     _ = tprod * (r.sMatrix ℂ i k * conj (r.sMatrix ℂ j l)) := by
-      rw [show (∑ a, K i k a) = _ from (sMatrix_balancing_sum r i k).symm,
-        show (∑ b, K j l b) = _ from (sMatrix_balancing_sum r j l).symm]
+      have balance (x y : L) : (∑ a, K x y a) = t x * t y * r.sMatrix ℂ x y := by
+        simpa only [K, ribbonTrace_id_eq_ribbonSimpleDimension] using (sMatrix_balancing_sum r x y).symm
+      rw [balance, balance]
       simp only [map_mul,←Complex.inv_eq_conj (ribbonTwist_norm_one r _)]
       dsimp only [tprod]
       ring

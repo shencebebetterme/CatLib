@@ -9,6 +9,16 @@ import CatLib.RepresentationTheory.ClassOperators
 open CategoryTheory CatLib CatLib.FusionCenter
 open scoped Classical MatrixGroups
 
+-- Both simple dimension APIs reduce to the ribbon-induced pivotal dimension.
+example {k C : Type*} [Field k] [Category* C] [FusionCategory k C] [BraidedCategory C]
+    (r : RibbonStructure C) (i : SimpleClass C) :
+    ribbonSimpleDimensionOver k r i = pivotalDimension k r.toBraidingTwist.toPivotal i.rep := rfl
+
+example {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]
+    [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory ℂ C] [BraidedCategory C]
+    (r : RibbonStructure C) (i : SimpleClass C) :
+    ribbonSimpleDimension r i = ribbonSimpleDimensionOver ℂ r i := rfl
+
 section
 variable {k C : Type*} [Field k] [IsAlgClosed k] [Category* C] [FusionCategory k C]
     [BraidedCategory C] [Fintype (SimpleClass C)] (r : RibbonStructure C) (hm : r.IsModular k)

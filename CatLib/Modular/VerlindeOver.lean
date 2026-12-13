@@ -29,14 +29,12 @@ local notation "S" => r.sMatrix k
 local notation "u" => fusionUnitClass (C := C) k
 local notation "N" => fusionMultiplicity k
 
-/-- Ribbon dimension of the simple indexed by `i`, the trace of `𝟙 i.rep`. -/
-abbrev ribbonSimpleDimensionOver (i : L) : k := ribbonTrace k r i.rep (𝟙 i.rep)
-
 local notation "d" => ribbonSimpleDimensionOver k r
 
 omit [IsAlgClosed k] in
 /-- The unit row of the unnormalized matrix is the dimension character. -/
 theorem sMatrix_vacuum_over (i : L) : S u i = d i := by
+  rw [← ribbonTrace_id_eq_ribbonSimpleDimensionOver]
   let e := fusionUnitClassRepIso (C := C) k
   have h : (doubleBraiding (u).rep i.rep).hom = 𝟙 _ := by
     apply (cancel_epi (e.inv ▷ i.rep)).mp
@@ -50,8 +48,6 @@ theorem sMatrix_vacuum_over (i : L) : S u i = d i := by
 theorem ribbonSimpleDimension_dual_over (i : L) : d (fusionDualClass k i) = d i := by
   let p := r.toBraidingTwist.toPivotal
   let e := @SimpleClass.repOfIso _ _ _ (i.repᘁ) (simple_rightDual k i.rep)
-  unfold ribbonSimpleDimensionOver
-  rw [ribbonTrace_id_eq_pivotalDimension, ribbonTrace_id_eq_pivotalDimension]
   exact congrArg (TensorCategory.unitEndEquiv (k := k) (C := C)).symm
     ((pivotalDimension_iso p e).trans (r.isSpherical i.rep).symm)
 
@@ -61,7 +57,7 @@ local notation "D" => ∑ a : L, d a ^ 2
 /-- EGNO 8.13.11. The simple character values are integral over ℤ. -/
 theorem hopfLinkRatio_isIntegral_over (i j : L) : IsIntegral ℤ (S i j / d i) := by
   let : Module.Finite ℤ (GrothendieckRing C) := Module.Finite.of_basis (simpleBasis (C := C) k)
-  rw [show S i j / d i = _ from (hopfLinkCharacter_simple_over k r i j).symm]
+  rw [← ribbonTrace_id_eq_ribbonSimpleDimensionOver, ← hopfLinkCharacter_simple_over]
   exact (IsIntegral.of_finite ℤ (GrothendieckRing.of j.rep)).map
     (hopfLinkCharacterOver k r i).toIntAlgHom
 
@@ -74,11 +70,10 @@ theorem sMatrix_product_over (a i j : L) :
       ∑ l : L, (N i.rep j.rep l.rep : k) * χ (GrothendieckRing.of l.rep) := by
     rw [← map_mul, ← GrothendieckRing.of_tensor, GrothendieckRing.of_eq_sum_simples k]
     simp [fusionMultiplicity, zsmul_eq_mul]
-  simp only [χ, hopfLinkCharacter_simple_over] at prod
+  simp only [χ, hopfLinkCharacter_simple_over, ribbonTrace_id_eq_ribbonSimpleDimensionOver] at prod
   have h := congrArg (· * (d a * d a)) prod
   rw [Finset.sum_mul] at h
-  have nz : d a ≠ 0 := ribbonDimension_ne_zero_over k r a
-  change S a i / d a * (S a j / d a) * _ = ∑ l : L, _ * (S a l / d a) * _ at h
+  have nz := ribbonSimpleDimensionOver_ne_zero k r a
   convert h using 1
   · field_simp
   · exact Finset.sum_congr rfl fun l _ => by field_simp
@@ -90,7 +85,7 @@ theorem sMatrix_mul_fusionMatrix_over (i : L) :
       diagonal (fun a => S a i / d a) * S := by
   ext a b
   rw [Matrix.mul_apply, diagonal_mul, div_mul_eq_mul_div]
-  apply (eq_div_iff (show d a ≠ 0 from ribbonDimension_ne_zero_over k r a)).mpr
+  apply (eq_div_iff (ribbonSimpleDimensionOver_ne_zero k r a)).mpr
   rw [sMatrix_product_over, Finset.sum_mul]
   exact Finset.sum_congr rfl fun l _ => by
     change S a l * (N i.rep b.rep l.rep : k) * d a = _
@@ -140,8 +135,9 @@ theorem sMatrix_dimension_sum_over (a : L) :
     _ = _ := by
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun l _ => ?_
-      rw [show (∑ j : L, (N i.rep j.rep l.rep : k) * d j) = d i * d l from
-        dual_fusion_dimension_sum_over k r i l]
+      have dim := dual_fusion_dimension_sum_over k r i l
+      simp only [ribbonTrace_id_eq_ribbonSimpleDimensionOver] at dim
+      rw [dim]
       ring
 
 /-- EGNO 8.14.2. The square of the unnormalized S-matrix acts by duality
@@ -205,7 +201,7 @@ theorem categorical_verlinde_over (i j m : L) :
     rw [sMatrix_product_over, Finset.sum_mul, Finset.sum_div]
     refine Finset.sum_congr rfl fun l _ => ?_
     rw [r.sMatrix_comm k l a, r.sMatrix_comm k (fusionDualClass k m) a]
-    have nz : d a ≠ 0 := ribbonDimension_ne_zero_over k r a
+    have nz := ribbonSimpleDimensionOver_ne_zero k r a
     dsimp only [n]
     field_simp
   simp_rw [row]
@@ -226,11 +222,8 @@ theorem ribbonCodegree_isIntegral_over (i : L) : IsIntegral ℤ (D / d i ^ 2) :=
 
 /-- The modular case of EGNO 9.3.5. -/
 theorem modularDimension_div_simple_over (i : L) : IsIntegral ℤ (D / d i) := by
-  have hi : IsIntegral ℤ (d i) := by
-    unfold ribbonSimpleDimensionOver
-    rw [ribbonTrace_id_eq_pivotalDimension]
-    exact pivotalDimension_isIntegral k _ _
-  have nz : d i ≠ 0 := ribbonDimension_ne_zero_over k r i
+  have hi : IsIntegral ℤ (d i) := pivotalDimension_isIntegral k _ _
+  have nz := ribbonSimpleDimensionOver_ne_zero k r i
   rw [show D / d i = D / d i ^ 2 * d i by field_simp]
   exact (ribbonCodegree_isIntegral_over k r hm i).mul hi
 
@@ -246,9 +239,9 @@ theorem normalized_sMatrix_orthogonality_over (i j : L) :
       refine Finset.sum_congr rfl fun a _ => ?_
       rw [ribbonSimpleDimension_dual_over, sMatrix_move_dual_over k r hm,
         r.sMatrix_comm k i a, r.sMatrix_comm k (fusionDualClass k j) a]
-      have ha : d a ≠ 0 := ribbonDimension_ne_zero_over k r a
-      have hi : d i ≠ 0 := ribbonDimension_ne_zero_over k r i
-      have hj : d j ≠ 0 := ribbonDimension_ne_zero_over k r j
+      have ha := ribbonSimpleDimensionOver_ne_zero k r a
+      have hi := ribbonSimpleDimensionOver_ne_zero k r i
+      have hj := ribbonSimpleDimensionOver_ne_zero k r j
       field_simp
     _ = _ := by
       rw [sMatrix_orthogonality_over k r hm]

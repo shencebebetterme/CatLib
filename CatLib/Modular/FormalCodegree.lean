@@ -44,8 +44,8 @@ theorem modular_codegree (i : L) :
     Matrix.one_apply_eq,smul_eq_mul,mul_one] at h
   rw [Complex.ofReal_div,← h,Finset.sum_div]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [hopfLinkCharacter_simple,sMatrix_swap r j i,← Complex.normSq_eq_norm_sq,
-    Complex.normSq_eq_conj_mul_self]
+  rw [hopfLinkCharacter_simple, ribbonTrace_id_eq_ribbonSimpleDimension, sMatrix_swap r j i,
+    ← Complex.normSq_eq_norm_sq, Complex.normSq_eq_conj_mul_self]
   change _ = conj (r.sMatrix ℂ i j / d i) * (r.sMatrix ℂ i j / d i)
   rw [map_div₀,div_mul_div_comm]
 

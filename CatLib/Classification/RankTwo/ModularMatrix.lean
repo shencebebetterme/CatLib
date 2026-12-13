@@ -4,6 +4,7 @@ public import CatLib.Classification.RankTwo.MainTheorem
 public import CatLib.Classification.RankTwo.Center.CenterClassification
 public import CatLib.Modular.VerlindeOver
 public import CatLib.TensorCategory.Pivotal.PivotalGlobalDimension
+import CatLib.Modular.AlgebraicGaussSums
 
 /-! # Hopf links in rank two
 
@@ -40,13 +41,9 @@ theorem Presentation.diagonal_of_modular (P : Presentation ℂ C) (hm : r.IsModu
   have h := sMatrix_orthogonality_over ℂ r hm P.x u
   rw [du, ite_eq_right P.ne_unit, all, Finset.sum_insert (by simpa using P.ne_unit),
     Finset.sum_singleton, r.sMatrix_comm ℂ P.x u, sMatrix_vacuum_over, sMatrix_vacuum_over] at h
-  have one : ribbonSimpleDimensionOver ℂ r u = 1 := by
-    rw [ribbonSimpleDimensionOver, ribbonTrace_id_eq_pivotalDimension]
-    exact (congrArg _ (pivotalDimension_iso _ (fusionUnitClassRepIso ℂ))).trans
-      (pivotalDimension_unit _)
-  rw [one,mul_one,← add_one_mul] at h
+  rw [ribbonDimension_vacuum_over, mul_one, ← add_one_mul] at h
   exact eq_neg_of_add_eq_zero_left ((mul_eq_zero.mp h).resolve_right
-    (ribbonDimension_ne_zero_over ℂ r P.x))
+    (ribbonSimpleDimensionOver_ne_zero ℂ r P.x))
 
 /-- The matrix of a complex modular category in the order `(𝟙,X)` is
 `!![1,d;d,-1]` with `d² = 1` or `d² = 1 + d`. Here `X` is the given
@@ -60,12 +57,8 @@ theorem modular_matrix (hm : r.IsModular ℂ) (hr : Fintype.card (SimpleClass C)
   obtain rfl := (P.labels x).resolve_left hx
   refine ⟨?_,sMatrix_vacuum_over ℂ r _,(r.sMatrix_comm ℂ _ _).trans (sMatrix_vacuum_over ℂ r _),
     P.diagonal_of_modular r hm,?_⟩
-  · rw [sMatrix_vacuum_over, ribbonSimpleDimensionOver, ribbonTrace_id_eq_pivotalDimension]
-    exact (congrArg _ (pivotalDimension_iso _ (fusionUnitClassRepIso ℂ))).trans
-      (pivotalDimension_unit _)
+  · rw [sMatrix_vacuum_over, ribbonDimension_vacuum_over]
   · have eq := P.pivotalDimension_quadratic r.toBraidingTwist.toPivotal (pivotalDimension_unit _)
-    dsimp only [ribbonSimpleDimensionOver]
-    rw [ribbonTrace_id_eq_pivotalDimension]
     rcases Nat.le_one_iff_eq_zero_or_eq_one.mp (P.coefficient_le_one hr) with e|e
     · exact Or.inl (by simpa [e] using eq)
     · exact Or.inr (by simpa [e] using eq)

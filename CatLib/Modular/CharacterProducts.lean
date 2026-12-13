@@ -54,12 +54,12 @@ theorem hopfLinkCharacter_convex_product (pos : PositiveRibbon r) (a b i : L) :
     hopfLinkCharacter r a (v i) * hopfLinkCharacter r b (v i) / (fusionFPDim ℂ i.rep : ℂ) =
       ∑ l, (fusionProbability ℂ a b l : ℂ) * hopfLinkCharacter r l (v i) := by
   dsimp only
-  simp only [hopfLinkCharacter_simple,fusionProbability,Complex.ofReal_div,Complex.ofReal_mul,
-    Complex.ofReal_natCast,← pos _]
+  simp only [hopfLinkCharacter_simple, ribbonTrace_id_eq_ribbonSimpleDimension,
+    fusionProbability, Complex.ofReal_div, Complex.ofReal_mul, Complex.ofReal_natCast, ← pos _]
   change r.sMatrix ℂ a i / d a * (r.sMatrix ℂ b i / d b) / d i =
     ∑ l, (fusionMultiplicity ℂ a.rep b.rep l.rep : ℂ) * d l / (d a * d b) *
       (r.sMatrix ℂ l i / d l)
-  have nz (j : L) : d j ≠ 0 := ribbonDimension_ne_zero r j
+  have nz (j : L) : d j ≠ 0 := ribbonSimpleDimension_ne_zero r j
   rw [sMatrix_swap r b i,div_mul_div_comm,div_div,
     sMatrix_product r i a b,Finset.sum_div]
   refine Finset.sum_congr rfl fun j _ => ?_

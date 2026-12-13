@@ -84,7 +84,8 @@ def normalizedRowMap : GrothendieckRing C →+* (L → k) where
 theorem normalizedRowMap_simple (i j : L) :
     normalizedRowMap k r (GrothendieckRing.of i.rep) j = S i j / S u j := by
   change hopfLinkCharacterOver k r j (GrothendieckRing.of i.rep) = _
-  rw [hopfLinkCharacter_simple_over, r.sMatrix_comm k j i, sMatrix_vacuum_over]
+  rw [hopfLinkCharacter_simple_over, r.sMatrix_comm k j i, sMatrix_vacuum_over,
+    ribbonTrace_id_eq_ribbonSimpleDimensionOver]
 
 /-- Clearing the denominator of the character at `j` gives the corresponding
 coordinate of `S` times the multiplicity column. -/
@@ -97,9 +98,8 @@ theorem sMatrix_mulVec_simpleBasis (x : GrothendieckRing C) (j : L) :
   rw [map_sum, Finset.sum_mul]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_zsmul, zsmul_eq_mul, show b i = _ from simpleBasis_apply k i,
-    hopfLinkCharacter_simple_over]
-  have nz : d j ≠ 0 := ribbonDimension_ne_zero_over k r j
-  change _ = _ * (S j i / d j) * d j
+    hopfLinkCharacter_simple_over, ribbonTrace_id_eq_ribbonSimpleDimensionOver]
+  have nz := ribbonSimpleDimensionOver_ne_zero k r j
   field_simp
 
 variable [CharZero k] (hm : r.IsModular k)
@@ -158,7 +158,7 @@ def modularDatumOfRibbon (hm : r.IsModular k) : ModularDatum k L where
   «S» := r.sMatrix k
   T i := (Vafa.twistUnit k r i)⁻¹
   symmetric := by ext i j; exact r.sMatrix_comm k j i
-  dim_ne_zero i := by rw [sMatrix_vacuum_over]; exact ribbonDimension_ne_zero_over k r i
+  dim_ne_zero i := by rw [sMatrix_vacuum_over]; exact ribbonSimpleDimensionOver_ne_zero k r i
   dim_vacuum := by rw [sMatrix_vacuum_over, ribbonDimension_vacuum_over]
   rowRing := (normalizedRowMap k r).range
   based := normalizedRowBasis k r hm

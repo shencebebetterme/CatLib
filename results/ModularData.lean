@@ -16,6 +16,14 @@ by the inverse twist in this convention.
 
 /-! ## Ribbon fusion categories over ℂ -/
 
+-- The simple dimension `dᵢ` is the pivotal dimension of `i.rep` for the
+-- pivot induced by the ribbon. The complex version specializes the field to ℂ.
+#check CatLib.FusionCenter.ribbonSimpleDimensionOver
+#check CatLib.FusionCenter.ribbonSimpleDimension
+
+-- The ribbon trace of the identity on `i.rep` gives the same scalar.
+#check CatLib.FusionCenter.ribbonTrace_id_eq_ribbonSimpleDimension
+
 -- The twist acts by `θᵢ` on a simple object and by `Θ = diag(θᵢ)`
 -- on the coordinate space of simple labels.
 #check CatLib.FusionCenter.twistScalar_smul_id

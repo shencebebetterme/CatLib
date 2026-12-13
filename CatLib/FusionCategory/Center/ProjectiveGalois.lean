@@ -49,7 +49,6 @@ theorem braidedPair_character (i j x y : L) :
   rw [hopfLinkCharacter_simple, braidedPair_sMatrix P r (fun _ => rfl) u hu r.isSpherical sep,
     centerDimension_eq_pivotalDimension P u hu, dim, pivotalDimension_tensor, sMatrix_dual_right,
     div_mul_div_comm]
-  simp only [ribbonSimpleDimension, ribbonTrace_id_eq_pivotalDimension]
 
 include hu in
 /-- If `σ` moves the original Hopf characters by `π`, the paired central

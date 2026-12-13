@@ -28,7 +28,9 @@ variable [DaggerCategory C] {r s : RibbonStructure C}
 
 /-- A unitary ribbon has the canonical simple dimensions `dim i = FPdim i`. -/
 theorem IsUnitaryRibbon.positive (h : IsUnitaryRibbon r) : PositiveRibbon r :=
-  (positiveRibbon_iff r).mpr fun i => h.dimension_positive i.rep
+  (positiveRibbon_iff r).mpr fun i => by
+    rw [← ribbonTrace_id_eq_ribbonSimpleDimension]
+    exact h.dimension_positive i.rep
 
 /-- Galindo's uniqueness assertion on a fixed braided fusion category:
 two unitary ribbon structures coincide, including their twists on nonsimple objects. -/

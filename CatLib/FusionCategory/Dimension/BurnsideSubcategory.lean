@@ -28,15 +28,17 @@ theorem exists_nonzero_link_prime_to (r : RibbonStructure C) (modular : r.IsModu
   let u := fusionUnitClass (C := C) k
   let x (j : SimpleClass C) := r.sMatrix k i j / (d i : k)
   have dx : (d i : k) ≠ 0 := Nat.cast_ne_zero.mpr (pos i).ne'
-  have du : (d u : k) = 1 := (dim u).symm.trans (ribbonDimension_vacuum_over k r)
+  have simpleDim (l) : ribbonSimpleDimensionOver k r l = d l :=
+    (ribbonTrace_id_eq_ribbonSimpleDimensionOver k r l).symm.trans (dim l)
+  have du : (d u : k) = 1 := (simpleDim u).symm.trans (ribbonDimension_vacuum_over k r)
   have alg (j) : IsIntegral ℤ (x j) := by
-    simpa only [x, ribbonSimpleDimensionOver, dim] using hopfLinkRatio_isIntegral_over k r i j
+    simpa only [x, simpleDim] using hopfLinkRatio_isIntegral_over k r i j
   have vac : (d u : k) * x u = 1 := by
     rw [du,one_mul]
     dsimp [x,u]
-    rw [r.sMatrix_comm k i, sMatrix_vacuum_over, ribbonSimpleDimensionOver,dim,div_self dx]
+    rw [r.sMatrix_comm k i, sMatrix_vacuum_over, simpleDim, div_self dx]
   have total := sMatrix_dimension_sum_over k r modular i
-  simp [hi,ribbonSimpleDimensionOver,dim] at total
+  simp [hi, simpleDim] at total
   have zero : ∑ j, (d j : k) * x j = 0 := by
     simp only [x,mul_div_assoc',←Finset.sum_div]
     simpa only [mul_comm (r.sMatrix k i _),total,zero_div] using congrArg (fun a : k => a / (d i : k)) total
@@ -82,7 +84,7 @@ theorem exists_proper_of_simple_prime_power {C : Type*} [Category* C] [BraidedFu
     exact ⟨a.toNat,h.trans (by exact_mod_cast (Int.toNat_of_nonneg za.le).symm)⟩
   choose d hd using dims
   have hpos (l) : 0 < d l := by exact_mod_cast ((hd l) ▸ fusionFPDim_rep_pos ℂ l)
-  have hdim (l) : ribbonTrace ℂ r l.rep (𝟙 _) = d l := (pr l).trans (by exact_mod_cast hd l)
+  have hdim (l) : ribbonTrace ℂ r l.rep (𝟙 _) = d l := (pr.dimension l.rep).trans (by exact_mod_cast hd l)
   have large : 1 < fusionFPDim ℂ i.rep := hi ▸ (by exact_mod_cast one_lt_pow₀ hp.one_lt he.ne')
   have nu : i ≠ fusionUnitClass ℂ := by
     rintro rfl

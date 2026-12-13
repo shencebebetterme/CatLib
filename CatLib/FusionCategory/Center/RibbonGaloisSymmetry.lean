@@ -42,12 +42,13 @@ theorem centerHopf_galois_permutation (σ : ℂ ≃+* ℂ) :
     exact DFunLike.congr_fun h.symm x
   let v (i : L) := ribbonSimpleDimension r i / D
   let ε (i : L) := σ (v i) / v (π i)
-  have nz (i : L) : v i ≠ 0 := div_ne_zero (ribbonDimension_ne_zero r i) (sphericalGlobalDimension_ne_zero p hs)
+  have nz (i : L) : v i ≠ 0 :=
+    div_ne_zero (ribbonSimpleDimension_ne_zero r i) (sphericalGlobalDimension_ne_zero p hs)
   have row (i j : L) : S j i = v i * hopfLinkCharacter r i (GrothendieckRing.of j.rep) := by
-    rw [hopfLinkCharacter_simple]
+    rw [hopfLinkCharacter_simple, ribbonTrace_id_eq_ribbonSimpleDimension]
     change r.sMatrix ℂ j i / D = (_ / D) * (_ / ribbonSimpleDimension r i)
     rw [sMatrix_swap]
-    field_simp [sphericalGlobalDimension_ne_zero p hs,show ribbonSimpleDimension r i ≠ 0 from ribbonDimension_ne_zero r i]
+    field_simp [sphericalGlobalDimension_ne_zero p hs, ribbonSimpleDimension_ne_zero r i]
   have scale (i j : L) : σ (S j i) = ε i * S j (π i) := by
     rw [row,row,map_mul,move,← mul_assoc]
     congr 1

@@ -55,9 +55,7 @@ theorem positiveRibbon_iff : PositiveRibbon r ↔
     ∀ i : SimpleClass C, ∃ a : ℝ, 0 < a ∧ ribbonSimpleDimension r i = (a : ℂ) := by
   constructor
   · exact fun h i => ⟨_, fusionFPDim_rep_pos ℂ i, h i⟩
-  · intro h i
-    simp_rw [simpleDimension_pivotal] at h ⊢
-    exact PivotalStructure.dimension_eq_fpDim_of_positive _ h i
+  · exact fun h => PivotalStructure.dimension_eq_fpDim_of_positive r.toBraidingTwist.toPivotal h
 
 /-- The ribbon dimension at a simple scalar twist is `θ_X` times the closed crossing.
 This also holds for a pairing different from the chosen rigid structure. -/
@@ -76,9 +74,9 @@ theorem PositiveRibbon.dimension {r : RibbonStructure C} (h : PositiveRibbon r)
     (X : C) [Simple X] : ribbonTrace ℂ r X (𝟙 X) = (fusionFPDim ℂ X : ℂ) := by
   let i := SimpleClass.of X
   obtain ⟨e⟩ : Nonempty (X ≅ i.rep) := SimpleClass.of_eq_iff.mp i.of_rep.symm
-  rw [fusionFPDim_iso ℂ e, ← h i, ribbonSimpleDimension, ribbonTrace_id_eq_pivotalDimension,
-    ribbonTrace_id_eq_pivotalDimension]
-  exact congrArg (TensorCategory.unitEndEquiv C ℂ).symm (pivotalDimension_iso _ e)
+  rw [fusionFPDim_iso ℂ e, ← h i, ribbonTrace_id_eq_pivotalDimension]
+  exact congrArg (TensorCategory.unitEndEquiv C ℂ).symm
+    (pivotalDimension_iso r.toBraidingTwist.toPivotal e)
 
 /-- Characterization of the positive twist by the equation
 `a • closure(X,Y) = FPdim(X) • 𝟙`. -/

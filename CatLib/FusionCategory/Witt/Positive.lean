@@ -39,13 +39,13 @@ theorem pseudoUnitary_iff_positiveRibbon :
     refine ⟨r,(positiveRibbon_iff _).mpr fun i => ?_⟩
     obtain ⟨a,pos,dim⟩ := h i
     refine ⟨a,pos,?_⟩
-    change quantumDimension ℂ (𝟙 i.rep ≫ (p.iso.hom.app i.rep ≫ (drinfeldIso i.rep).inv) ≫
+    change quantumDimension ℂ ((p.iso.hom.app i.rep ≫ (drinfeldIso i.rep).inv) ≫
       (drinfeldIso i.rep).hom) = _
-    simpa only [Category.id_comp,Category.assoc,Iso.inv_hom_id,Category.comp_id] using
+    simpa only [Category.assoc, Iso.inv_hom_id, Category.comp_id] using
       (show quantumDimension ℂ (p.iso.hom.app i.rep) = _ from dim)
   · rintro ⟨r,h⟩
     apply PivotalStructure.isPseudoUnitary_of_positive _ r.isSpherical
-    simpa only [simpleDimension_pivotal] using (positiveRibbon_iff r).mp h
+    exact (positiveRibbon_iff r).mp h
 
 variable {r : RibbonStructure C} {s : RibbonStructure D}
 
@@ -121,8 +121,8 @@ theorem exists_positive_center_ribbon {B : Type*} [Category* B] [FusionCategory 
   let t := ribbonCenterOfSpherical ℂ p hs
   have ht : CenterTwistInducedBy p t.toBraidingTwist := centerBraidingTwist_induced p
   refine ⟨t,fun i => ?_,center_centralCharge p hs t ht⟩
-  rw [ribbonSimpleDimension,centerDimension_eq_pivotalDimension p t ht,← fpDim_center_underlying,
-    pivotalDimension_sum_simples, fusionFPDim_sum_simples, Complex.ofReal_sum]
+  rw [← ribbonTrace_id_eq_ribbonSimpleDimension, centerDimension_eq_pivotalDimension p t ht,
+    ← fpDim_center_underlying, pivotalDimension_sum_simples, fusionFPDim_sum_simples, Complex.ofReal_sum]
   simp only [p.dimension_eq_fpDim_of_positive h,Complex.ofReal_mul,Complex.ofReal_natCast]
 
 end FusionCenter

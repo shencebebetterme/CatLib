@@ -54,9 +54,7 @@ omit [Fintype (SimpleClass C)] [IsAlgClosed k] in
 /-- The ribbon dimension of the vacuum is one. -/
 theorem ribbonDimension_vacuum_over : d u = 1 := by
   let e := fusionUnitClassRepIso (C := C) k
-  unfold ribbonSimpleDimensionOver
-  rw [← ribbonTrace_tensorUnit k r, ribbonTrace_id_eq_pivotalDimension,
-    ribbonTrace_id_eq_pivotalDimension]
+  rw [← ribbonTrace_tensorUnit k r, ribbonTrace_id_eq_pivotalDimension]
   exact congrArg (TensorCategory.unitEndEquiv (k := k) (C := C)).symm
     (pivotalDimension_iso r.toBraidingTwist.toPivotal e)
 
@@ -65,8 +63,9 @@ theorem sMatrix_positiveGaussSum (i : L) :
     ∑ j : L, S i j * t j * d j = g * (t i)⁻¹ * d i := by
   have nz : t i ≠ 0 := (Vafa.twistUnit k r i).ne_zero
   apply mul_left_cancel₀ nz
-  rw [show t i * (∑ j : L, S i j * t j * d j) = g * d i from
-    sMatrix_twist_dimension_sum_over k r i]
+  have h := sMatrix_twist_dimension_sum_over k r i
+  simp only [ribbonTrace_id_eq_ribbonSimpleDimensionOver] at h
+  rw [show t i * (∑ j : L, S i j * t j * d j) = g * d i from h]
   field_simp
 
 variable (hm : r.IsModular k)
@@ -132,8 +131,9 @@ theorem sMatrix_inverseTwist_sMatrix_over (i j : L) :
       rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun l _ => by ring
     _ = _ := by
-      rw [show (∑ l, n l * t l * d l) = t i * t j * S i j from
-        (sMatrix_balancing_sum_over k r i j).symm]
+      have h := sMatrix_balancing_sum_over k r i j
+      simp only [ribbonTrace_id_eq_ribbonSimpleDimensionOver] at h
+      rw [show (∑ l, n l * t l * d l) = t i * t j * S i j from h.symm]
       ring
 
 end CatLib.FusionCenter

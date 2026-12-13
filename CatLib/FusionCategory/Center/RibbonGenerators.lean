@@ -29,7 +29,8 @@ include hs ht
 
 theorem centerGaussSum_eq_dimension : ribbonGaussSum r = D := by
   let := FusionCategory.ofExisting ℂ C
-  simpa only [ribbonGaussSum,ribbonSimpleDimension,mul_comm] using FusionCenter.center_gaussSum p hs r ht
+  simpa only [ribbonGaussSum, ribbonTrace_id_eq_ribbonSimpleDimension, mul_comm] using
+    FusionCenter.center_gaussSum p hs r ht
 
 theorem centerGaussSum_real : conj (ribbonGaussSum r) = ribbonGaussSum r := by
   rw [centerGaussSum_eq_dimension p hs r ht,map_sum]
@@ -41,7 +42,7 @@ theorem centerGaussSum_mass : ∑ i : L, ‖ribbonSimpleDimension r i‖^2 = ‖
   simp only [Complex.ofReal_sum,← Complex.normSq_eq_norm_sq,Complex.normSq_eq_conj_mul_self,
     ribbonSimpleDimension_real,centerGaussSum_real p hs r ht,←sq]
   rw [centerGaussSum_eq_dimension p hs r ht]
-  exact center_ribbon_globalDimension_square p r ht
+  simpa only [ribbonTrace_id_eq_ribbonSimpleDimension] using center_ribbon_globalDimension_square p r ht
     (fun i => congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm (hs i.rep).symm)
 
 /-- The normalized matrices of a spherical center satisfy the braid relation
@@ -134,15 +135,16 @@ theorem centerHopfCharacter_bijective : Function.Bijective (hopfLinkCharacter r)
     by_contra ne
     have proportional (k : L) : d j * S i k = d i * S j k := by
       have ev := DFunLike.congr_fun eq (GrothendieckRing.of k.rep)
-      rw [hopfLinkCharacter_simple,hopfLinkCharacter_simple,div_eq_div_iff
-        (ribbonDimension_ne_zero r i) (ribbonDimension_ne_zero r j)] at ev
+      rw [hopfLinkCharacter_simple, hopfLinkCharacter_simple,
+        ribbonTrace_id_eq_ribbonSimpleDimension, ribbonTrace_id_eq_ribbonSimpleDimension,
+        div_eq_div_iff (ribbonSimpleDimension_ne_zero r i) (ribbonSimpleDimension_ne_zero r j)] at ev
       change d j * (r.sMatrix ℂ i k / D) = d i * (r.sMatrix ℂ j k / D)
       rw [← mul_div_assoc,← mul_div_assoc,mul_comm (d j),mul_comm (d i)]
       exact congrArg (· / D) ev
     have h : d j * ((S * Sᴴ) i i) = d i * ((S * Sᴴ) j i) := by
       simp only [Matrix.mul_apply,Finset.mul_sum,←mul_assoc,proportional]
     rw [unit,Matrix.one_apply_eq,Matrix.one_apply_ne (Ne.symm ne),mul_one,mul_zero] at h
-    exact ribbonDimension_ne_zero r j h
+    exact ribbonSimpleDimension_ne_zero r j h
   exact ⟨inj,characters_exhaustive (simpleBasis (C := Center C) ℂ) (hopfLinkCharacter r) inj rfl⟩
 
 end CatLib.FusionCenter

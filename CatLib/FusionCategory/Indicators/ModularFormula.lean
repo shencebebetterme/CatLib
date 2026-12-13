@@ -57,8 +57,6 @@ theorem modular_inductionTwistTrace [IsFusionCategory ℂ (Center C)]
     have h : pivotalDimension ℂ P b.rep.1 = pivotalDimension ℂ P (i.rep ⊗ j.rep) :=
       congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm (pivotalDimension_iso P f)
     rw [h, pivotalDimension_tensor]
-    exact congrArg₂ (· * ·) (ribbonTrace_id_eq_pivotalDimension ℂ r i.rep).symm
-      (ribbonTrace_id_eq_pivotalDimension ℂ r j.rep).symm
   rw [adjoint_multiplicity ℂ (inductionAdjunction (C := C) ℂ).2, show e (i,j) = b from rfl,
     mult, dim, div_eq_mul_inv,
     braidedPairLabel_twist r P (fun _ => rfl) sep u hu]

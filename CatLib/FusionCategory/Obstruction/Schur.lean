@@ -79,8 +79,8 @@ theorem braided_character_product (pu : IsPseudoUnitary C)
   have ht : CenterTwistInducedBy p r.toBraidingTwist := centerBraidingTwist_induced p
   have pos : PositiveRibbon r := by
     intro i
-    rw [ribbonSimpleDimension,centerDimension_eq_pivotalDimension p r ht,← fpDim_center_underlying,
-      pivotalDimension_sum_simples,fusionFPDim_sum_simples,Complex.ofReal_sum]
+    rw [← ribbonTrace_id_eq_ribbonSimpleDimension, centerDimension_eq_pivotalDimension p r ht,
+      ← fpDim_center_underlying, pivotalDimension_sum_simples, fusionFPDim_sum_simples, Complex.ofReal_sum]
     simp only [p.dimension_eq_fpDim_of_positive h,Complex.ofReal_mul,Complex.ofReal_natCast]
   let U := ModularDimension.forgetRingHom (C := C)
   obtain ⟨a,b,mul⟩ := modular_character_product r pos (centerRibbon_isModular p hs) (α.comp U) (β.comp U)

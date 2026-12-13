@@ -66,9 +66,9 @@ theorem induction_loop_annularTransfer_spectrum (V X : C) (K : X ⊗ V ⟶ V ⊗
     change x ≫ P = monodromyLoop p b.rep i.rep ≫ x at natural
     rw [←Category.assoc,natural,monodromyLoop_simple_scalar p r ht,Linear.smul_comp,Category.id_comp,
       Linear.smul_comp]
-  change ribbonSimpleDimension r b * LinearMap.trace ℂ _ (Linear.rightComp ℂ b.rep (P ≫ F)) = _
-  rw [scalar,map_smul,smul_eq_mul,←mul_assoc,show ribbonSimpleDimension r b * c = r.sMatrix ℂ i b by
-    exact mul_div_cancel₀ _ (show ribbonSimpleDimension r b ≠ 0 from ribbonDimension_ne_zero r b)]
+  rw [ribbonTrace_id_eq_ribbonSimpleDimension, scalar, map_smul, smul_eq_mul, ← mul_assoc,
+    show ribbonSimpleDimension r b * c = r.sMatrix ℂ i b from
+      mul_div_cancel₀ _ (ribbonSimpleDimension_ne_zero r b)]
   rw [show F = annularTransferEnd ℂ p K from rfl,annularTransferEnd_multiplicity_trace]
 
 end CatLib.FusionCenter

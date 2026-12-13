@@ -61,6 +61,6 @@ theorem FusionCenter.PositiveRibbon.hasStandardSolutions [UnitaryBraidedFusionCa
   intro i
   obtain ⟨p,hs⟩ := exists_standard i.rep
   exact ⟨i.rep, i.repᘁ, ⟨Iso.refl _⟩, p, hs,
-    closures_of_positive_dimension p hs r (fusionFPDim_rep_pos ℂ i) (h i)⟩
+    closures_of_positive_dimension p hs r (fusionFPDim_rep_pos ℂ i) (h.dimension i.rep)⟩
 
 end CatLib

@@ -110,7 +110,7 @@ theorem integral_coprime_link (integral : IsIntegralFusion (C := C) ℂ) :
   choose d hd using dims
   have hpos (l) : 0 < d l := by exact_mod_cast ((hd l) ▸ fusionFPDim_rep_pos ℂ l)
   have hdim (l) : ribbonTrace ℂ r l.rep (𝟙 _) = d l :=
-    (pr l).trans (by exact_mod_cast hd l)
+    (pr.dimension l.rep).trans (by exact_mod_cast hd l)
   refine ⟨r,pr,?_⟩
   intro i j u v hi hj cop
   have vi : d i = u := by exact_mod_cast (hd i).symm.trans hi
