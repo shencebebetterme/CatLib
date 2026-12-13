@@ -2,6 +2,7 @@ module
 
 public import CatLib.LieTheory.AffineCurrents
 public import CatLib.LieTheory.EnvelopingAlgebra.Casimir
+public import CatLib.LieTheory.EnvelopingAlgebra.SplitCasimir
 public import CatLib.LieTheory.HighestWeight.BGG
 public import CatLib.LieTheory.HighestWeight.CharacterOperations
 public import CatLib.LieTheory.HighestWeight.VermaModule

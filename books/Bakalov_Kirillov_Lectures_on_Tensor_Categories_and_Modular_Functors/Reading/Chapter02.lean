@@ -6,6 +6,12 @@ public import CatLib.TensorCategory.Ribbon.Hierarchy
 public import CatLib.TensorCategory.Ribbon.NegligibleMorphisms
 import CatLib.Models.FiniteVectorSpaces
 import CatLib.HopfAlgebra.Coalgebra
+import CatLib.CategoryTheory.Monoidal.Duality.DualBraiding
+import CatLib.HopfAlgebra.FiniteModuleRep.Drinfeld
+import CatLib.HopfAlgebra.Quantum.DrinfeldConjugation
+import CatLib.HopfAlgebra.Quantum.SL2.Uniqueness
+import CatLib.TensorCategory.Ribbon.DrinfeldComparison
+import CatLib.FusionCategory.Center.Trace
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.RepresentationTheory.Character
 
@@ -53,7 +59,7 @@ section Chapter02
 -- dual. Transposing f gives the contravariant mate f*. Composition reverses.
 #check tensorRightHomEquiv
 #check tensorLeftHomEquiv
-#check rightAdjointMate_comp
+#check comp_rightAdjointMate
 
 -- Proposition 2.1.8 · p. 31. In an abelian rigid category with biadditive tensor,
 -- tensoring a short exact sequence on either side preserves exactness.
@@ -87,6 +93,9 @@ example : (Finset.range 6).filter (fun k => 1 ≤ k ∧ Even (2 + 3 + k)) = {1, 
 -- past W⊗W*. Both choices of over/undercrossing give the same contraction or insertion.
 #check ExactPairing.tensor
 #check rightDualTensorIso
+-- Bending a single input strand gives the corresponding crossing on a dual.
+#check braiding_dual_mate
+#check inverse_braiding_dual_mate
 
 /-! ## 2.2. Ribbon categories -/
 
@@ -99,23 +108,37 @@ example : (Finset.range 6).filter (fun k => 1 ≤ k ∧ Even (2 + 3 + k)) = {1, 
 #check pivotal_unit_component
 #check pivotal_dual_component
 
--- Lemma 2.2.2 · pp. 33–34. Statement only for ψ_{V⊗W}=σ_{WV}σ_{VW}(ψ_V⊗ψ_W),
--- ψ₁=id and ψ_{V*}=δ_V* ψ_V* δ_{V*}. BK's ψ points from V** to V; EGNO's Drinfeld
--- comparison points the other way. θ=ψδ obeys the twist tensor, unit and dual laws;
--- conversely such θ recovers δ.
+-- Lemma 2.2.2 · pp. 33–34. BK's ψ points from V** to V and is the inverse
+-- of EGNO's Drinfeld comparison. The tensor formula includes the double-dual
+-- tensor constraint. On the dual the two outer maps are δ_{V*}⁻¹ and δ_V*.
+-- The unit proof uses the balancing available in a ribbon category.
 #check drinfeldIso
+#check drinfeldIso_inv_tensor
+#check BraidingTwist.drinfeldIso_inv_unit
+#check RibbonStructure.drinfeldIso_inv_dual
+-- θ=ψδ obeys the twist tensor, unit and dual laws. The constructions recover θ.
+#check FusionCenter.pivotalBraidingTwist
+#check BraidingTwist.pivot_comp_drinfeld_inv
 #check BraidingTwist.tensor
+#check FusionCenter.twist_tensorUnit
 #check RibbonStructure.ribbon
 
 -- Corollary 2.2.3 · p. 34. For a symmetric rigid category the identity twist gives
 -- δ=ψ⁻¹. The two crossings in the balancing axiom cancel.
 #check symmetricRibbon
 
--- Proposition 2.2.4 · p. 34. Statement only. For generic quantum g the pivotal
+-- Proposition 2.2.4 · p. 34. Statement only in general rank. For generic quantum g the pivotal
 -- isomorphism δ_V acts by q^(2ρ) since S²(a)=q^(2ρ) a q^(−2ρ).
+-- For sl₂ this is conjugation by K on every element of the algebra.
+#check QuantumSL2.antipode_sq
 
 -- Lemma 2.2.5 · p. 34. Statement only. Write R₂₁⁻¹=∑ aⱼ⊗bⱼ. In the completion,
 -- u⁻¹=∑ S⁻¹(aⱼ)bⱼ and the twist is the central operator u⁻¹ q^(2ρ).
+-- For an ordinary quasitriangular Hopf algebra CatLib identifies the map on
+-- modules and proves the inverse formula in EGNO's convention ∑ bᵢ S²(aᵢ).
+#check FiniteModuleRep.drinfeldIso_apply
+#check QuasitriangularStructure.drinfeldUnit_inv_val
+#check QuasitriangularStructure.antipode_sq_conjugate
 
 -- Theorem 2.2.7 · p. 35. Statement only as printed. Drinfeld's category admits a ribbon
 -- structure with twist exp(πiD/κ), D the quadratic Casimir; the text specifies the usual
@@ -183,9 +206,11 @@ example (m n : ℕ) : (-1 : ℤ) ^ (m+n) = (-1 : ℤ)^m * (-1 : ℤ)^n := pow_ad
 -- invariants expand in 1/κ with finite-type (Vassiliev) coefficients.
 #check TensorCategory.unitEndEquiv
 
--- Proposition 2.3.12 · p. 43. Statement only. Reversing the orientation of one strand
--- and changing its label to its dual preserves evaluation. Closing the strand gives
--- dim(V*)=dim(V).
+-- Proposition 2.3.12 · p. 43. Closing a strand after reversal takes the mate
+-- of its endomorphism and preserves the trace, in particular dim(V*)=dim(V).
+-- Statement only for reversal inside an arbitrary colored tangle.
+#check RibbonStructure.trace_mate
+#check RibbonStructure.trace_id_dual
 
 /-! ## 2.4. Semisimple categories -/
 

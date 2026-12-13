@@ -22,6 +22,8 @@ public import CatLib.TensorCategory.Exactness.ProjectiveTensorPairing
 public import CatLib.TensorCategory.Exactness.TensorImages
 public import CatLib.TensorCategory.Module
 public import CatLib.TensorCategory.Ribbon.NegligibleMorphisms
+public import CatLib.TensorCategory.Ribbon.NegligibleIdeal
+public import CatLib.TensorCategory.Ribbon.DrinfeldComparison
 public import CatLib.TensorCategory.Ribbon.RibbonPivotal
 public import CatLib.TensorCategory.Ribbon.RibbonStructures
 public import CatLib.TensorCategory.Ribbon.SimpleDimension
