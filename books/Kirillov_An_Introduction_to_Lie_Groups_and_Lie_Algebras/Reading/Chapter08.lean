@@ -1,5 +1,12 @@
 module
 
+public import CatLib.LieTheory.EnvelopingAlgebra.Factorization
+public import CatLib.LieTheory.CompleteReducibility
+public import CatLib.LieTheory.HighestWeight.TypeAExamples
+public import CatLib.LieTheory.HighestWeight.IntegrablePart
+public import CatLib.LieTheory.RootSystem.ChamberOrbit
+public import CatLib.LieTheory.HighestWeight.WeightCalculations
+
 public import CatLib.LieTheory.HighestWeight.VermaModule
 public import CatLib.LieTheory.HighestWeight.WeylCharacter
 public import CatLib.LieTheory.HighestWeight.BGG
@@ -64,9 +71,11 @@ section Chapter08
 #check formalCharacter_trivial
 #check formalCharacter_directSum
 -- Statement only. Tensor product multiplies characters, and duality sends e^λ to e^(−λ).
+#check tensor_weightVector
 
 -- Theorem 8.8 (p. 133). Statement only. For every w ∈ W and weight λ of a finite-
 -- dimensional module, dim V[wλ] = dim V[λ]. Thus W fixes the formal character.
+#check IsSl2Triple.HasPrimitiveVectorWith.lie_h_pow_toEnd_f
 
 /-! ### §8.2. Highest weight representations and Verma modules -/
 
@@ -75,6 +84,7 @@ section Chapter08
 
 -- Theorem 8.10 (p. 134). Statement only. Every irreducible finite-dimensional
 -- 𝔤-module admits a highest weight generator.
+#check IsSl2Triple.exists_hasPrimitiveVectorWith
 
 -- Equations (8.6–9), p. 134. The class of 1 generates M(λ) with the given Cartan
 -- eigenvalues and positive-root annihilators. Monomials multiply the relations on the left.
@@ -95,14 +105,17 @@ section Chapter08
 
 -- Theorem 8.14 (p. 135). Statement only. u ↦ u vλ identifies U(𝔫⁻) with M(λ).
 -- The weights are exactly λ−Q₊. Their spaces are finite-dimensional and dim M(λ)[λ] = 1.
+#check envelopingFactorization
 
 -- Theorem 8.15 (pp. 135–136). Statement only. For any highest weight module V of weight
 -- λ, U(𝔫⁻) → V is onto, V is a direct sum of finite-dimensional V[μ] with λ−μ ∈ Q₊,
 -- and dim V[λ] = 1. Parts (1) and (3) print Mλ where the proof uses V.
+#check vermaLift_surjective
 
 -- Lemma 8.16 (p. 136). Statement only. If an abelian finite-dimensional 𝔥 acts with
 -- an ordinary weight decomposition into finite-dimensional spaces, submodules and
 -- quotients inherit that decomposition, even when the original module is infinite-dimensional.
+#check LieModule.eq_iSup_inf_genWeightSpace
 
 -- Corollary 8.17 (p. 136). Statement only. The highest weight is unique in a highest
 -- weight module, and any two highest weight generators are proportional.
@@ -111,9 +124,12 @@ section Chapter08
 
 -- Theorem 8.18 (p. 137). Statement only. For every λ ∈ 𝔥*, M(λ) has a unique maximal
 -- proper submodule. Its quotient L(λ) is the unique simple highest weight module of weight λ.
+#check vermaQuotientEquiv
 
 -- Example 8.19 (p. 137). Statement only. For sl₂, L(λ) has dimension λ+1 if λ ∈ ℕ.
 -- For every other complex λ, M(λ) is already simple.
+#check IsSl2Triple.HasPrimitiveVectorWith.pow_toEnd_f_ne_zero_of_eq_nat
+#check IsSl2Triple.HasPrimitiveVectorWith.pow_toEnd_f_eq_zero_of_eq_nat
 
 -- Corollary 8.20 (p. 137). Statement only. Every finite-dimensional irreducible is L(λ)
 -- for some λ. The paragraph before the corollary uses irreducibility.
@@ -125,13 +141,16 @@ section Chapter08
 
 -- Lemma 8.22 (pp. 137–138). Statement only. P₊ is P intersected with the closed
 -- dominant chamber. Every W-orbit in P contains exactly one member of P₊.
+#check exists_weylGroup_weak_sign
 
 -- Theorem 8.23 (p. 138). Statement only. L(λ) is finite-dimensional iff λ ∈ P₊.
+#check IsSl2Triple.HasPrimitiveVectorWith.exists_nat
 -- Corollary 8.24 (p. 138). Statement only. λ ↦ L(λ) bijects P₊ with the isomorphism
 -- classes of irreducible finite-dimensional 𝔤-modules.
 
 -- Theorem 8.25 (p. 138). Statement only. Write nᵢ = λ(hᵢ) for λ ∈ P₊ and let Mᵢ be
 -- generated inside M(λ) by fᵢ^(nᵢ+1)vλ. Then M(λ)/(∑ Mᵢ) is finite-dimensional.
+#check IsSl2Triple.HasPrimitiveVectorWith.lie_e_pow_succ_toEnd_f
 
 -- Example 8.26 (p. 139). For simple 𝔤 the adjoint weights are its roots (multiplicity 1)
 -- and 0 (multiplicity rank 𝔤). Its highest root θ in slₙ is e₁−eₙ.
@@ -144,6 +163,7 @@ section Chapter08
 -- universal property constructs the map M(μ) → M(λ) sending its generator to that vector.
 #check vermaLift
 -- Statement only. If the vector is nonzero, the map is injective.
+#check vermaLift_ne_zero
 -- Theorem 8.28 (pp. 139–140). Statement only. For dominant integral λ each Mᵢ from
 -- Theorem 8.25 is M(sᵢ·λ), and their sum is the kernel of M(λ) → L(λ).
 
@@ -172,10 +192,12 @@ example (n : ℤ) : n - 2 * (n + 1) = -n - 2 := by ring
 -- Lemma 8.33 (pp. 141–142). Statement only. In this completion,
 -- ch M(λ) = e^λ ∏_{α∈R⁺}(1−e^(−α))⁻¹. The coefficient at λ−β is the number of
 -- tuples (nα) of nonnegative integers with ∑ nα α = β (Kostant's partition function).
+#check filteredPBW
 
 -- Theorem 8.34 (p. 142). Statement only. For λ ∈ P₊, ch L(λ) times the Weyl
 -- denominator equals ∑_{w∈W} (−1)^ℓ(w) e^(w(λ+ρ)). Both sides lie in the group algebra.
 #check HasWeylCharacter
+#check slTwo_character_identity
 
 -- Remark 8.35 (p. 142). Kirillov derives the formula by taking the alternating
 -- character of the BGG resolution, and mentions proofs independent of that resolution.
@@ -183,6 +205,7 @@ example (n : ℤ) : n - 2 * (n + 1) = -n - 2 := by ring
 -- Corollary 8.36 (p. 143). Statement only. Aρ = e^ρ ∏_{α>0}(1−e^(−α)), the
 -- Weyl denominator identity, is Theorem 8.34 evaluated on the trivial representation.
 #check weylDenominator
+#check typeA_denominator
 
 -- Corollary 8.37 (p. 143). Statement only. ch L(λ) = A(λ+ρ)/Aρ and w(Aρ) = (−1)^ℓ(w) Aρ.
 #check weylAlternant
@@ -204,6 +227,7 @@ example (n : ℤ) : n - 2 * (n + 1) = -n - 2 := by ring
 -- Theorem 8.41 (pp. 144–145). Statement only. The characters ch L(λ), λ ∈ P₊, are
 -- a vector-space basis of ℂ[P]^W. Given ch V, the coefficient at any maximal occurring
 -- weight λ gives the multiplicity of L(λ). Subtract that many copies of ch L(λ) and repeat.
+#check weyl_complete_reducibility
 
 /-! ### §8.7. Representations of sl(n, ℂ) -/
 
@@ -211,14 +235,19 @@ example (n : ℤ) : n - 2 * (n + 1) = -n - 2 := by ring
 -- to zero identifies dominant weights with partitions with at most n−1 nonzero rows.
 #check YoungDiagram.rowLens
 
--- Example 8.42 (p. 146). Statement only. The defining module has weights eᵢ and
+-- Example 8.42 (p. 146). The defining module has weights eᵢ and
 -- highest weight e₁, drawn as a single box.
+#check diagonal_weight_iff_coordinate
+#check strictlyUpper_mulVec_first
+#check specialLinear_standard_irreducible
 -- Example 8.43 (p. 146). Statement only. Symᵏ ℂⁿ has highest weight k e₁, a row of k boxes.
 -- Example 8.44 (p. 146). Statement only. For 1 ≤ k < n, ∧ᵏ ℂⁿ has highest weight
 -- e₁+⋯+eₖ, a column of k boxes. The top exterior power is trivial on slₙ.
 -- More generally L(λ) occurs in the tensor power of degree ∑ λᵢ with Young symmetry λ.
 -- Example 8.45 (p. 146). Statement only. For the adjoint of sl₃, e₁−e₃ has dominant
 -- representative (2,1,0). Indeed e₁+e₂+e₃ vanishes on trace-zero diagonal matrices.
+#check diagonal_lie_matrixUnit
+#check strictlyUpper_lie_highestRoot
 example (h₁ h₂ h₃ : ℤ) (h : h₁ + h₂ + h₃ = 0) : h₁ - h₃ = 2 * h₁ + h₂ := by
   linear_combination -h
 
@@ -239,6 +268,8 @@ example {R : Type*} [CommRing R] (x y z : R) :
 
 -- Proposition 8.49 (p. 148). Statement only. PBW symmetrization restricts to a filtered
 -- linear isomorphism from the invariant symmetric tensors S(𝔤)^G onto the center of U(𝔤).
+#check quadraticSymmetrization_eq_product
+#check casimirOfBasis_mem_center
 -- Theorem 8.50 (p. 148). Statement only. Restricting polynomials to the Cartan gives an
 -- algebra isomorphism S(𝔤)^G ≃ S(𝔥)^W, using the invariant form to identify the duals.
 -- Example 8.51 (p. 149). For a symmetric invariant tensor ∑ aᵢ⊗bᵢ, averaging
@@ -251,6 +282,7 @@ example {R : Type*} [CommRing R] (x y z : R) :
 -- Theorem 8.52 (pp. 149–150). Statement only. Each central z acts on every highest
 -- weight module of weight λ by χz(λ+ρ), for a unique polynomial χz in S(𝔥).
 -- The assignment is an algebra homomorphism into the W-invariants.
+#check slTwo_casimir_act_highest
 
 -- Example 8.53 (p. 150). In a basis of Cartan vectors and normalized pairs of
 -- opposite root vectors the Casimir acts on the highest vector by the sum of
@@ -271,6 +303,7 @@ example {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 -- have the same degree-n term.
 -- Corollary 8.55 (p. 151). Statement only. χz(λ) = χz(μ) for every central z
 -- precisely when λ and μ are in the same W-orbit.
+#check slTwo_casimirScalar_eq_iff
 -- p. 151. Statement only. The Duflo isomorphism identifies invariant symmetric tensors
 -- with the enveloping center; here it is χ⁻¹ ∘ res. (S𝔥)^W is freely generated in
 -- degrees dᵢ+1, where dᵢ are the exponents. For slₙ they are 1,…,n−1. For a connected
@@ -281,8 +314,13 @@ example {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 -- Definition 8.56 (p. 151). Each simple-root sl₂ subalgebra acts locally finitely.
 #check IsIntegrableFor
 
--- Lemma 8.57 (p. 152). Statement only. The vectors generating finite-dimensional
+-- Lemma 8.57 (p. 152). The vectors generating finite-dimensional
 -- modules for every simple-root sl₂ form an integrable 𝔤-submodule of any representation.
+-- For any finite-dimensional sl₂-stable space N, the action maps 𝔤⊗N
+-- to a finite-dimensional sl₂-stable space containing all brackets with N.
+#check integrablePart
+#check mem_integrablePart
+#check isIntegrableFor_integrablePart
 -- Lemma 8.58 (p. 152). Statement only. Every integrable highest weight module
 -- is finite-dimensional. In Theorem 8.25 the highest vector in the quotient generates
 -- a finite string for each simple root, hence the entire quotient is integrable.

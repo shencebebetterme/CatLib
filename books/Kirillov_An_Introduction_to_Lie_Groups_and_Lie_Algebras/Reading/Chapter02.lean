@@ -1,5 +1,10 @@
 module
 
+public import CatLib.LieTheory.SurjectiveDifferential
+public import CatLib.LieTheory.SpecialUnitaryTwo
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Topology.Covering.Quotient
 public import CatLib.LieTheory.LieGroups
 public import Mathlib.Algebra.Lie.Classical
 public import Mathlib.Analysis.Normed.Algebra.Logarithm
@@ -69,10 +74,18 @@ end
 -- Statement only for the diffeomorphism SU(2) ≃ S³. Its coordinates are the first
 -- row (α, β) with |α|² + |β|² = 1; the second row is (−conj β, conj α).
 #check Matrix.mem_specialUnitaryGroup_iff
+#check suTwo_mem_iff
 
 -- Theorem 2.6 (p. 15). The identity component is normal. It is open in a locally
 -- connected group, so its quotient is discrete. The open component inherits the
--- Lie structure by restriction of charts (this last assertion is statement only).
+-- Lie structure by restriction of charts, using the open-subgroup theorem below.
+section
+variable {𝕜 E H G : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) [Group G] [TopologicalSpace G]
+    [ChartedSpace H G] [LieGroup I ∞ G] [IsTopologicalGroup G] [LocallyConnectedSpace G]
+#check openSubgroup_lieGroup I (Subgroup.connectedComponentOfOne G)
+  (show IsOpen (connectedComponent (1 : G)) from isOpen_connectedComponent)
+end
 #check identityComponent_normal
 example (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [LocallyConnectedSpace G] : DiscreteTopology (G ⧸ Subgroup.connectedComponentOfOne G) :=
@@ -84,6 +97,7 @@ example (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 -- and homomorphic projection; its kernel is discrete, central, and isomorphic to π₁(G).
 -- A checked instance of the fundamental group computation for ℝ → ℝ/pℤ (p > 0).
 #check AddCircle.windingNumberIso
+#check discrete_normal_le_center
 
 -- Definition 2.8 (p. 15). A closed Lie subgroup is a subgroup whose inclusion
 -- is an embedded submanifold over the same base field as G.
@@ -93,21 +107,29 @@ example (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 #check Subgroup.isClosed_of_isLocallyClosed
 -- Statement only for the converse. Every closed subgroup of a real Lie group
 -- admits an embedded real Lie subgroup structure.
+-- The open-subgroup case follows by restricting the ambient atlas.
+#check openSubgroup_lieGroup
 
 -- Corollary 2.10 (p. 16). Any identity neighborhood generates a connected G.
 #check closure_eq_top_of_identity_nhds
--- Statement only for part (2). A Lie homomorphism into a connected group with
+-- Part (2). A Lie homomorphism into a connected group with
 -- surjective differential at the identity is surjective.
+#check range_mem_nhds_of_surjective_mfderiv
+#check surjective_of_surjective_mfderiv_one
 
 -- Theorem 2.11 (p. 16). Statement only. For an embedded H of dimension k in an
 -- n-dimensional Lie group G, G/H is an (n−k)-manifold. Its projection is a locally
 -- trivial smooth bundle with fiber H and TₑH(G/H) ≃ TₑG/TₑH, where eH is the
 -- identity coset. For normal H, the quotient is a Lie group over the same field.
 #check QuotientGroup.mk
+#check QuotientGroup.isOpenMap_coe
+#check Subgroup.isQuotientCoveringMap
 
 -- Corollary 2.12 (pp. 16–17). Statement only. For connected H the projection
 -- induces π₀(G) ≃ π₀(G/H). For G and H connected the bundle gives the exact segment
 -- π₂(G/H) → π₁(H) → π₁(G) → π₁(G/H) → 1.
+#check Topology.IsCoinducing.preimage_connectedComponent
+#check Topology.IsCoinducing.image_connectedComponent
 
 /-! ### 2.3. Analytic subgroups and homomorphism theorem -/
 
@@ -162,6 +184,7 @@ example (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 -- Corollary 2.21 (p. 19). Statement only. The orbit is immersed with tangent at m
 -- isomorphic to Lie(G)/Lie(Gₘ) as vector spaces. If the orbit is embedded, the
 -- orbit identification G/Gₘ → Gm is a diffeomorphism.
+#check LinearMap.quotKerEquivRange
 
 -- Definition 2.22 (p. 19). A homogeneous G-manifold has a transitive smooth
 -- G-action. IsPretransitive expresses transitivity of its underlying action.
@@ -169,11 +192,13 @@ example (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 -- Corollary 2.23 (p. 19). Statement only. For a homogeneous G-space M the orbit
 -- map G → M at m is a locally trivial bundle with fiber Gₘ.
+#check MulAction.orbitEquivQuotientStabilizer
 
 -- Example 2.24 (pp. 19–20). Statement only. For n ≥ 2 the real and complex sphere
 -- actions give bundles SO(n−1) → SO(n) → Sⁿ⁻¹ and SU(n−1) → SU(n) → S²ⁿ⁻¹.
 -- More generally a transitive action on a set identifies it with G/H and hence
 -- equips it with a manifold structure when its stabilizer H is a closed Lie subgroup.
+#check Matrix.mem_specialOrthogonalGroup_fin_two_iff
 
 -- Example 2.25 (p. 20). Statement only. The complete real flags V₀ < ⋯ < Vₙ,
 -- dim Vᵢ = i, form GLₙ(ℝ)/B for the upper triangular subgroup B. Their manifold
@@ -215,6 +240,8 @@ end
 
 -- Theorem 2.28 (p. 21). Statement only. Evaluation at 1 gives a linear isomorphism
 -- from bi-invariant vector fields onto {v ∈ T₁G | ∀ g ∈ G, Ad(g)v = v}.
+#check leftInvariantField_eq_extension
+#check rightInvariantField_eq_extension
 
 /-! ### 2.7. Classical groups -/
 
@@ -239,6 +266,10 @@ end
 -- Statement only for the local logarithm identities. Near 0 and 1, exp and log
 -- are inverse; for commuting X,Y sufficiently near 1, log(XY) = log X + log Y.
 -- The neighborhood matters even for a complex scalar.
+#check hasStrictFDerivAt_exp_zero
+#check HasStrictFDerivAt.toOpenPartialHomeomorph
+#check Complex.log_exp
+#check Complex.exp_log
 
 -- Theorem 2.30 (pp. 23–24). Statement only. Near 1, matrix log takes each listed
 -- classical group bijectively to a neighborhood of 0 in its matrix Lie algebra,
@@ -247,10 +278,12 @@ end
 -- is XᵀJ + JX = 0; compact Sp also imposes the skew-Hermitian condition.
 #check LieAlgebra.SpecialLinear.sl
 #check LieAlgebra.Orthogonal.mem_so
+#check NormedSpace.exp_mem_unitary_of_mem_skewAdjoint
 
 -- Corollary 2.31 (p. 23). Statement only. These local charts make the classical
 -- groups Lie groups with precisely those tangent spaces at 1, of the same dimension
 -- over the defining field. U(n), SU(n) and compact Sp(n) use real dimensions.
+#check Module.finrank_matrix
 
 -- Tables 1–3 (p. 25). Statement only. For n ≥ 3, O(n) has two components and
 -- SO(n), U(n), SU(n), Sp(n) are connected. Their dimensions are n(n−1)/2,

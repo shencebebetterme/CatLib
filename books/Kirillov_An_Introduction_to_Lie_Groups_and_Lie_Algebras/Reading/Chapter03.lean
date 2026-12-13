@@ -1,5 +1,11 @@
 module
 
+public import CatLib.LieTheory.OneParameter
+public import CatLib.LieTheory.OpenSubgroup
+public import CatLib.LieTheory.SpecialUnitaryTwo
+public import CatLib.LieTheory.SkewAdjointRealForm
+public import CatLib.RepresentationTheory.TangentBilinear
+public import Mathlib.Topology.Covering.Quotient
 public import CatLib.LieTheory.LieGroups
 public import CatLib.LieTheory.ScalarExtension
 public import Mathlib.Algebra.Lie.Abelian
@@ -37,6 +43,7 @@ variable {𝕜 E G : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace �
 #check (∀ v : GroupLieAlgebra 𝓘(𝕜, E) G, ∃! γ : 𝕜 → G, IsOneParameterSubgroupWithVelocity γ v)
 end OneParameter
 #check exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless
+#check oneParameter_eq_exp
 
 -- Definition 3.2 (p. 30). Define exp(x) = γₓ(1). Uniqueness gives γₓ(t) = exp(tx).
 -- The tangent vector prescribing γₓ belongs to the following type.
@@ -60,6 +67,8 @@ example (a : ℝ) : AddCircle.toCircle (a : AddCircle (1 : ℝ)) =
 -- Proposition 3.6 (p. 30). Statement only. The complete flow of a left-invariant
 -- field through g is t ↦ g exp(tx), where x is its value at 1. For a right-invariant
 -- field the order reverses, t ↦ exp(tx) g.
+#check hasDerivAt_exp_smul_const
+#check hasDerivAt_exp_smul_const'
 
 -- Theorem 3.7 (pp. 30–31). Statement only for general Lie groups. exp(0)=1 and
 -- d exp₀=id. Locally exp and log are inverse diffeomorphisms, holomorphic over ℂ.
@@ -68,6 +77,7 @@ example (a : ℝ) : AddCircle.toCircle (a : AddCircle (1 : ℝ)) =
 -- Matrix exponentials provide the following checked cases.
 #check Matrix.exp_units_conj
 #check hasFDerivAt_exp_zero
+#check NormedSpace.map_exp
 
 -- Remark 3.8 (p. 31). Statement only. The exponential of a connected Lie group
 -- can fail to be onto (e.g. SL₂(ℝ)). For a compact *connected* Lie group it is
@@ -78,6 +88,7 @@ example (a : ℝ) : AddCircle.toCircle (a : AddCircle (1 : ℝ)) =
 -- is determined by its differential at 1. Once exponential coordinates give equality
 -- on a neighborhood, the checked theorem extends that equality to the whole group.
 #check hom_eq_of_eq_near_one
+#check oneParameter_eq_exp
 
 -- Example 3.10 (p. 31). The three skew coordinate-plane generators Jₓ,Jᵧ,J𝓏
 -- in so(3,ℝ) exponentiate to rotations by t about their respective axes (statement
@@ -111,6 +122,8 @@ example (a : ℝ) : AddCircle.toCircle (a : AddCircle (1 : ℝ)) =
 -- Lemma 3.15 (p. 33). ad(x)y=[x,y]. Statement only for the group comparison:
 -- d(Ad)₁ = ad and Ad(exp x) = exp(ad x) on the tangent algebra.
 #check LieAlgebra.ad
+-- For the algebraic matrix-coefficient tangent, conjugation differentiates to a commutator.
+#check CatLib.RepresentationTheory.FunctionTangent.action_linHom
 
 -- Theorem 3.16 (p. 33). The bracket on T₁G satisfies Jacobi, in derivation form.
 #check leibniz_lie
@@ -137,6 +150,8 @@ example {L : Type*} [LieRing L] [IsLieAbelian L] (x y : L) : ⁅x, y⁆ = 0 :=
 -- Statement only for functoriality of the differential and injectivity on Hom
 -- when the source group is connected. The precise comparison of the two morphisms is:
 #check IntegratesLieHom
+#check mfderiv_comp
+#check hom_eq_of_eq_near_one
 
 /-! ### 3.4. Subalgebras, ideals, and center -/
 
@@ -151,6 +166,7 @@ example {L : Type*} [LieRing L] [IsLieAbelian L] (x y : L) : ⁅x, y⁆ = 0 :=
 -- subgroup is a Lie subalgebra. For a closed normal H, Lie(H) is an ideal and
 -- Lie(G/H) ≃ Lie(G)/Lie(H). Conversely, if H and G are connected and H is closed
 -- with Lie(H) an ideal, then H is normal.
+#check LieHom.quotKerEquivRange
 
 /-! ### 3.5. Lie algebra of vector fields -/
 
@@ -169,6 +185,7 @@ example {L : Type*} [LieRing L] [IsLieAbelian L] (x y : L) : ⁅x, y⁆ = 0 :=
 -- Theorem 3.25 (p. 36). Statement only. Differentiating a left G-action gives
 -- x ↦ (m ↦ d/dt|₀ exp(tx)·m), a linear Lie morphism into fields with Kirillov's
 -- bracket. With Mathlib's bracket the same map reverses brackets.
+#check bracket_linear_fields
 
 -- Example 3.26 (p. 36). For the linear action the infinitesimal field associated
 -- to A is x ↦ Ax. Reversing Mathlib's bracket gives x ↦ A(Bx)−B(Ax).
@@ -192,6 +209,7 @@ example {L : Type*} [LieRing L] [IsLieAbelian L] (x y : L) : ⁅x, y⁆ = 0 :=
 -- the Lie structure: Lie(Gₘ) is the kernel of x ↦ ρ∗(x)(m), the orbit map
 -- G/Gₘ → M is an immersion, and Tₘ(Gm) ≃ Lie(G)/Lie(Gₘ) as vector spaces.
 #check isClosed_point_stabilizer
+#check LinearMap.quotKerEquivRange
 
 -- Corollary 3.30 (p. 37). The kernel of a continuous homomorphism to a Hausdorff
 -- group is closed. Statement only for Lie(ker f)=ker(df₁), the induced immersion,
@@ -199,15 +217,18 @@ example {L : Type*} [LieRing L] [IsLieAbelian L] (x y : L) : ⁅x, y⁆ = 0 :=
 example {G H : Type*} [Group G] [Group H] [TopologicalSpace G] [TopologicalSpace H]
     [T1Space H] (f : G →* H) (hf : Continuous f) : IsClosed (f.ker : Set G) :=
   (isClosed_singleton (x := (1 : H))).preimage hf
+#check LieHom.quotKerEquivRange
 
 -- Corollary 3.31 (p. 37). A vector stabilizer in a continuous representation
 -- is closed. Statement only for the embedded subgroup and its tangent algebra {x | x·v=0}.
 #check isClosed_point_stabilizer
+#check CatLib.RepresentationTheory.FunctionTangent.action_apply
 
 -- Example 3.32 (p. 37). For the stabilizer of a bilinear form B, the
 -- infinitesimal condition is B(Xv,w)+B(v,Xw)=0 for every v,w. Statement only
 -- for identifying this subspace with the tangent Lie algebra of the stabilizer.
 #check LinearMap.IsSkewAdjoint
+#check CatLib.RepresentationTheory.FunctionTangent.action_bilinear
 
 -- Example 3.33 (p. 38). Statement only for the group-to-algebra identifications.
 -- The Lie algebra of Aut(A) of a finite-dimensional associative algebra is Der(A),
@@ -215,6 +236,7 @@ example {G H : Type*} [Group G] [Group H] [TopologicalSpace G] [TopologicalSpace
 -- replace the associative multiplication by the Lie bracket in both conditions.
 #check Derivation
 #check LieDerivation
+#check CatLib.RepresentationTheory.FunctionTangent.action_bilinear
 
 -- Definition 3.34 (p. 38). The center is the Lie ideal of elements commuting with all x.
 #check LieAlgebra.center
@@ -284,6 +306,8 @@ end Integration
 -- Corollary 3.43 (p. 41). Statement only. For each such algebra there is a unique
 -- connected simply connected integrating group up to isomorphism. Every connected
 -- integration is its quotient by a discrete central subgroup.
+#check discrete_normal_le_center
+#check Subgroup.isQuotientCoveringMap
 -- Corollary 3.44 (p. 41). Statement only. The Lie functor gives an equivalence
 -- from connected simply connected Lie groups to finite-dimensional Lie algebras
 -- over ℝ or ℂ (choose the same field on both sides).
@@ -308,6 +332,7 @@ end Integration
 -- Lemma 3.48 (pp. 42–43). Statement only. Translate a subalgebra h ⊂ Lie(G) by
 -- right translations to obtain D. For sufficiently small neighborhoods U of 0 in h
 -- chosen as exponential charts, exp(U)g is a local integral manifold through g.
+#check rightInvariantField_mul
 
 /-! ### 3.9. Complex and real forms -/
 
@@ -316,12 +341,18 @@ end Integration
 #check LieAlgebra.ExtendScalars.bracket_tmul
 
 -- Example 3.50 (p. 43). Every complex matrix splits uniquely as u+i v with
--- u and v skew-Hermitian. Statement only for bundling this identification into
--- the complex Lie algebra isomorphism from ℂ ⊗[ℝ] u(n) to gl(n,ℂ).
+-- u and v skew-Hermitian. Complexifying the inclusion yields the Lie algebra
+-- isomorphism from ℂ ⊗[ℝ] u(n) to gl(n,ℂ).
+#check complexTensor_decompose
 example (n : Type*) [Fintype n] [DecidableEq n] :
     Function.Bijective (fun p : skewAdjoint (Matrix n n ℂ) × skewAdjoint (Matrix n n ℂ) ↦
       (p.1 : Matrix n n ℂ) + Complex.I • (p.2 : Matrix n n ℂ)) :=
   bijective_skewAdjoint_decomposition
+attribute [local instance 100] LieRing.ofAssociativeRing in
+open scoped TensorProduct in
+noncomputable example (n : Type*) [Fintype n] [DecidableEq n] :
+    (ℂ ⊗[ℝ] skewAdjointLie (A := Matrix n n ℂ)) ≃ₗ⁅ℂ⁆ Matrix n n ℂ :=
+  complexifySkewAdjointEquiv
 
 -- Definition 3.51 (p. 43). A real form of a connected complex Lie group G is a
 -- closed real Lie subgroup K for which Lie(K) is a real form of Lie(G). Statement
@@ -329,6 +360,8 @@ example (n : Type*) [Fintype n] [DecidableEq n] :
 -- to one of G when G is simply connected.
 
 -- Example 3.52 (p. 43). Statement only. SU(n) is a compact real form of SLₙ(ℂ).
+-- The ambient skew-adjoint real form precedes the restriction to trace zero.
+#check complexifySkewAdjointEquiv
 
 /-! ### 3.10. Example: so(3,ℝ), su(2), and sl(2,ℂ) -/
 
@@ -373,6 +406,7 @@ example :
 -- su(2) → so(3,ℝ) sends iσⱼ to −2Jⱼ and integrates to the double cover
 -- SU(2) → SO(3). After complexification, iσ₁ ↦ i(e+f), iσ₂ ↦ e−f, iσ₃ ↦ ih.
 -- Thus so(3,ℂ) ≃ sl₂(ℂ) sends Jₓ ↦ −i(e+f)/2, Jᵧ ↦ (f−e)/2, J𝓏 ↦ −ih/2.
+#check suTwo_mem_iff
 
 end Chapter03
 

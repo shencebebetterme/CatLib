@@ -1,5 +1,11 @@
 module
 
+public import CatLib.RepresentationTheory.CompactAveraging
+public import CatLib.LieTheory.OneParameter
+public import CatLib.CategoryTheory.Semisimple.SchurGenerators
+public import CatLib.RepresentationTheory.TangentOrbit
+public import CatLib.LieTheory.EnvelopingAlgebra.IndependentWords
+public import Mathlib.LinearAlgebra.UnitaryGroup
 public import CatLib.Analysis.SphericalLaplacian
 public import CatLib.LieTheory.HighestWeight.VermaModule
 public import CatLib.RepresentationTheory.Unitary
@@ -65,6 +71,8 @@ group it uses smooth ones. Mathlib's `Representation` stores the algebraic actio
 -- Example 4.5 (p. 50). Statement only. Restriction and differentiation identify the
 -- categories of holomorphic SL₂(ℂ)-representations, smooth SU(2)-representations,
 -- complex-linear sl₂(ℂ)-modules and complex representations of su(2).
+#check liftLieBaseChange_unique
+#check intertwines_liftLieBaseChange_iff
 
 -- Remark 4.6 (p. 50). The finite-dimensional qualification in Example 4.5 matters
 -- when comparing representations of the compact group and its complexification.
@@ -85,6 +93,8 @@ example {G : Type*} [Group G] (g : G) (z : ℂ) :
 #check LieSubmodule
 
 -- p. 51. Statement only. For connected G, a subspace is G-stable iff it is Lie(G)-stable.
+-- The representative-function tangent gives the forward implication algebraically.
+#check FunctionTangent.action_mem
 -- Lemma 4.10 (p. 51). On the dual take the inverse transpose, on a direct sum
 -- act componentwise, and on a tensor product act on both factors.
 #check Representation.dual
@@ -105,6 +115,7 @@ example {k L : Type*} [CommRing k] [LieRing L] [LieAlgebra k L]
 -- Statement only for the comparison: these subspaces agree for connected G.
 #check Representation.mem_invariants
 #check LieModule.mem_maxTrivSubmodule
+#check FunctionTangent.finite_range_of_vanish
 
 -- Example 4.14 (p. 52). The invariants of Hom(V,W) are precisely the intertwiners.
 -- Setting V = ℂ with trivial action identifies Wᴳ with Hom_G(ℂ,W).
@@ -132,6 +143,8 @@ example {k L : Type*} [CommRing k] [LieRing L] [LieAlgebra k L]
 -- Example 4.19 (p. 53). Statement only. Smooth representations of (ℝ,+) are
 -- t ↦ exp(tA). Isomorphism amounts to similarity of A. The representation is
 -- completely reducible iff A is diagonalizable, and irreducible iff its dimension is one.
+#check oneParameter_eq_exp
+#check Representation.IsIrreducible.finrank_eq_one_of_isMulCommutative
 
 -- Lemma 4.20 (p. 53). The eigenspaces of an intertwiner are stable. When the
 -- intertwiner is diagonalizable their direct sum exhausts the representation.
@@ -161,10 +174,19 @@ example {k L : Type*} [CommRing k] [LieRing L] [LieAlgebra k L]
 -- for even n, and the Lie center is zero. SO(2) itself is abelian.
 #check Matrix.GeneralLinearGroup.center_eq_range_scalar
 #check Matrix.SpecialLinearGroup.mem_center_iff
+example {A B : Matrix (Fin 2) (Fin 2) ℝ}
+    (hA : A ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ)
+    (hB : B ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ) : A * B = B * A := by
+  obtain ⟨ha, hb, _⟩ := Matrix.mem_specialOrthogonalGroup_fin_two_iff.mp hA
+  obtain ⟨hc, hd, _⟩ := Matrix.mem_specialOrthogonalGroup_fin_two_iff.mp hB
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two, ha, hb, hc, hd] <;> ring
 
 -- Corollary 4.25 (p. 55). Statement only. For V = ⊕ᵢ ℂⁿⁱ ⊗ Vᵢ with pairwise
 -- inequivalent irreducibles Vᵢ, an intertwining endomorphism is uniquely
 -- ⊕ᵢ Aᵢ ⊗ id with Aᵢ ∈ End(ℂⁿⁱ). Multiplicity one gives scalar blocks.
+#check CatLib.SchurGenerators.fullyFaithful
 
 -- Proposition 4.26 (p. 55). An irreducible finite-dimensional complex module
 -- of an abelian group or abelian Lie algebra has dimension one. The Lie case
@@ -174,8 +196,10 @@ example {k L : Type*} [CommRing k] [LieRing L] [LieAlgebra k L]
 
 -- Example 4.27 (p. 55). The characters of ℝ are t ↦ exp(λt) for λ ∈ ℂ.
 -- Those descending to ℝ/ℤ have λ = 2πik, k ∈ ℤ. The formula for the descended
--- family is checked here. Statement only for exhaustiveness.
+-- family and the exhaustion of all differentiable characters are both checked here.
 #check fourier_coe_apply
+#check oneParameter_eq_exp
+#check circle_character_eq_exp_int
 
 /-! ### §4.5. Complete reducibility of unitary representations. Representations of finite groups -/
 
@@ -218,6 +242,8 @@ end
 -- pulls it back with sign (−1)^dim G. On disconnected groups part (3) requires
 -- orientation-preserving adjoint action: a reflection in O(2) reverses its Lie algebra.
 -- The associated positive density remains bi-invariant.
+#check abs_character_eq_one_of_compact
+#check MeasureTheory.Measure.isHaarMeasure_eq_of_isProbabilityMeasure
 
 -- Lemma 4.35 (p. 57). A continuous character from a compact group into ℝˣ
 -- has absolute value one at every group element.
@@ -240,19 +266,25 @@ end
 -- class function f on U(n) equals its integral on the diagonal torus with
 -- density (1/n!) ∏_{i<j} |tᵢ−tⱼ|² relative to Haar probability on that torus.
 
--- Theorem 4.40 (p. 58). Statement only. Averaging a positive Hermitian product
+-- Theorem 4.40 (p. 58). Averaging a positive Hermitian product
 -- with Haar probability makes any finite-dimensional compact-group representation
--- unitary. Consequently it is completely reducible.
+-- unitary. Consequently it is completely reducible. Continuity of the orbit maps
+-- makes every integrand continuous, and positivity near the identity gives definiteness.
+#check integralTranslatedInner
+#check integralTranslatedInner_invariant
+#check compactRepresentation_semisimple
 
 /-! ### §4.7. Orthogonality of characters and Peter–Weyl theorem -/
 
 -- Theorem 4.41 (p. 58). Statement only. Matrix coefficients of inequivalent
 -- irreducibles are orthogonal in L²(G). For an irreducible unitary basis,
 -- ⟨ρᵢⱼ,ρₖₗ⟩ = δᵢₖδⱼₗ / dim V.
+#check orthonormal_fourier
 
 -- Lemma 4.42 (p. 59). Statement only. Haar-averaging A : V → W under
 -- conjugation gives zero between inequivalent irreducibles, and gives
 -- (tr A / dim V) id for an endomorphism of an irreducible.
+#check Representation.averageMap_invariant
 
 -- Definition 4.43 (p. 59). The character is g ↦ tr(ρ(g)).
 #check Representation.character
@@ -268,6 +300,7 @@ end
 
 -- Theorem 4.45 (pp. 59–60). Irreducible characters are orthonormal for Haar
 -- probability. Statement only for general compact groups. The finite-group version follows.
+#check orthonormal_fourier
 #check Representation.char_orthonormal
 
 -- Corollary 4.46 (p. 60). The character norm squared detects irreducibility
@@ -278,15 +311,25 @@ end
 -- Theorem 4.47 (pp. 60–61). Statement only. Sum over inequivalent irreducibles
 -- of φ⊗v ↦ (g ↦ φ(ρ(g)v)) intertwines the two actions with left and right translations.
 -- It is isometric on the algebraic direct sum when each V*⊗V product is divided by dim V.
+-- Both translations can be checked before passing to L².
+example {G V : Type*} [Group G] [AddCommGroup V] [Module ℂ V]
+    (ρ : Representation ℂ G V) (φ : Module.Dual ℂ V) (v : V) (a g b : G) :
+    φ (ρ (a⁻¹ * g * b) v) = (φ.comp (ρ a⁻¹)) (ρ g (ρ b v)) := by
+  simp [map_mul, Module.End.mul_apply]
 
 -- Corollary 4.48 (p. 61). Statement only. This coefficient map on the algebraic
 -- direct sum is injective.
+#check orthonormal_fourier
 
 -- Theorem 4.49 (p. 61). Statement only. Peter–Weyl extends the coefficient map
 -- to a unitary isomorphism from the Hilbert direct sum of V*⊗V onto L²(G).
+#check fourierBasis
+#check hasSum_fourier_series_L2
 
 -- Corollary 4.50 (p. 61). Statement only. The characters of inequivalent
 -- irreducibles form a Hilbert basis of the conjugation-invariant subspace of L²(G).
+#check fourierBasis
+#check circle_character_eq_exp_int
 
 -- Example 4.51 (p. 61). For the circle, Peter–Weyl gives the Fourier basis
 -- indexed by all integers. Its expansion converges in L² for every L² function.
@@ -318,6 +361,7 @@ end
 
 -- Theorem 4.56 (p. 62). Statement only. The h-eigenspaces give an internal
 -- direct-sum decomposition of every finite-dimensional complex sl₂-module.
+#check IsSl2Triple.HasPrimitiveVectorWith.lie_h_pow_toEnd_f
 
 -- Lemma 4.57 (p. 63). A highest weight vector v of weight λ satisfies ev = 0.
 -- With vₖ = fᵏv/k!, h acts by λ−2k, f vₖ=(k+1)vₖ₊₁ and e vₖ=(λ−k+1)vₖ₋₁
@@ -331,6 +375,7 @@ end
 -- by the kernel of the induced map. In an irreducible module any nonzero vector is cyclic.
 -- Statement only for the infinite free basis (vₖ)ₖ≥₀ of the sl₂ Verma module.
 #check vermaQuotientEquiv
+#check orderedWords_linearIndependent
 
 -- Theorem 4.59 (p. 64). Statement only for classification. For each n ≥ 0 the
 -- string v₀,…,vₙ of weights n,n−2,…,−n, with the preceding actions and f vₙ=0,
@@ -345,6 +390,8 @@ end
 -- Theorem 4.60 (p. 65). Statement only. The weights are integral, and opposite
 -- weight spaces have equal dimensions. Correction to the displayed arrows:
 -- for n ≥ 0, eⁿ : V[−n] → V[n] and fⁿ : V[n] → V[−n] are isomorphisms.
+#check IsSl2Triple.HasPrimitiveVectorWith.exists_nat
+#check IsSl2Triple.HasPrimitiveVectorWith.lie_h_pow_toEnd_f
 
 /-! ### §4.9. Spherical Laplace operator and hydrogen atom -/
 
@@ -352,6 +399,8 @@ end
 -- Δ = ∂ᵣ² + (2/r)∂ᵣ + r⁻² Δₛ. Here Δₛ = Jₓ² + Jᵧ² + J_z² for the three
 -- infinitesimal rotations. Separation of variables reduces a radial potential
 -- to an ordinary differential equation for each angular eigenvalue.
+#check CatLib.radialExtension_smul
+#check CatLib.sphericalLaplacian_const
 
 -- Lemma 4.62 (p. 66). For each orthogonal map of the ambient space the induced
 -- pullback commutes with the spherical Laplacian. Take the inverse rotation for the left action.
@@ -365,10 +414,12 @@ end
 -- Theorem 4.64 (p. 68). Statement only. These polynomial restrictions decompose
 -- as V₀ ⊕ V₂ ⊕ ⋯ ⊕ V₂ₙ; their spherical Laplacian eigenvalues are
 -- −k(k+1), 0 ≤ k ≤ n, each of multiplicity 2k+1.
+#check CatLib.sphericalLaplacian_const
 
 -- Theorem 4.65 (p. 68). Statement only. Every smooth spherical Laplacian
 -- eigenfunction on S² is a polynomial restriction. All eigenvalues are
 -- −k(k+1), k ≥ 0, with multiplicity 2k+1.
+#check CatLib.sphericalLaplacian_const
 
 end Chapter04
 

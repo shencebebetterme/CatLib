@@ -47,6 +47,7 @@ section AppendixA
 -- for P₊ use weak inequalities in P. Here θ=e₁−eₙ₊₁ and ρ=(n,n−1,…,0)
 -- modulo common translation. Both Coxeter numbers equal n+1.
 #check reflection_difference_coordinates
+#check ncard_positiveRootsA
 
 /-! ### §A.2. Bₙ = so(2n+1, ℂ), n ≥ 1 (pp. 161–162) -/
 
@@ -100,6 +101,8 @@ section AppendixA
 -- P=ℤⁿ and Q consists of the integral tuples of even sum, so P/Q ≅ ℤ/2.
 -- P₊ consists of decreasing (weakly) nonnegative integral tuples.
 -- θ=2e₁, ρ=(n,n−1,…,1), h=2n and h∨=n+1.
+#check reflection_axial_coordinates
+#check ncard_positiveRootsBC
 
 /-! ### §A.4. Dₙ = so(2n, ℂ), n ≥ 2 (pp. 164–165) -/
 
@@ -124,6 +127,7 @@ section AppendixA
 -- for dominant weights impose weak inequalities and membership in P.
 -- ρ=(n−1,n−2,…,0), θ=e₁+e₂ and h=h∨=2n−2. For D₂ each A₁ component has a highest root.
 #check reflection_sum_coordinates
+#check ncard_positiveRootsD
 
 end AppendixA
 

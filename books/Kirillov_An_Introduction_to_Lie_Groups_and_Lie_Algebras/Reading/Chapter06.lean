@@ -1,5 +1,7 @@
 module
 
+public import CatLib.LieTheory.RegularLocus
+
 public import CatLib.LieTheory.Semisimple
 public import CatLib.LieTheory.CompleteReducibility
 public import CatLib.LieTheory.KillingSign
@@ -75,6 +77,7 @@ end
 -- Theorem 6.10 (p. 91). Statement only. For a compact real Lie group, g is reductive,
 -- κ is negative semidefinite with kernel the center, and induces a negative definite form
 -- on g/z(g). Conversely, negative definite κ realizes a real semisimple g as Lie(K) for compact K.
+#check killingForm_nonpos_of_invariant_posDef
 -- Remark 6.11 (p. 91). Statement only. Every connected integration of such a g is compact,
 -- including the simply connected integration.
 -- Lemma 6.12 (p. 91). Any invariant positive definite form makes κ negative
@@ -110,6 +113,7 @@ end
 -- is nonnilpotent and is killed by any map onto a trivial quotient.
 #check exists_equivariant_of_nontrivial_action
 #check trace_traceCasimir
+#check casimirOfBasis_mem_center
 -- Remark 6.19 (p. 93). Statement only. The single Casimir for κ acts by a nonzero
 -- scalar on every nontrivial irreducible V.
 -- Theorem 6.20 (p. 93). Every invariant subspace of a finite-dimensional representation
@@ -126,6 +130,7 @@ end
 -- Remark 6.23 (p. 94). Splitting extensions of the trivial module gives the same proof as
 -- Ext¹(ℂ,V) = 0. Statement only for the further results on this page. Hⁱ(g,V) = 0 for i > 0
 -- and nontrivial irreducible V. For compact simply connected G, Hⁱ(Lie(G),ℝ) ≅ Hⁱ(G,ℝ).
+#check firstWhiteheadLemma
 -- Theorem 6.24 (p. 94). A reductive algebra is the internal direct sum of its
 -- center and a semisimple ideal. The adjoint image is semisimple by 5.40.
 -- Apply 6.20 to its action on the original Lie algebra.
@@ -142,6 +147,7 @@ end
 -- s, nilpotent n and [s,n] = 0. Every y commuting with x commutes with s. The operator
 -- decomposition applied to ad(x) supplies the semisimple and nilpotent parts in End(g).
 #check Module.End.exists_isNilpotent_isSemisimple
+#check LieDerivation.IsKilling.exists_eq_ad
 -- Lemma 6.27 (p. 95). Bracketing generalized eigenvectors adds their eigenvalues.
 #check LieModule.lie_mem_maxGenEigenspace_toEnd
 -- Corollary 6.28 (p. 95). A nonzero semisimple complex Lie algebra
@@ -165,6 +171,7 @@ end
 -- nondegenerate on g₀. Statement only for reductivity of g₀ and its closure
 -- under taking the two Jordan components.
 #check LinearMap.IsPerfPair.nondegenerate
+#check perfectPair_opposite_weightSpaces
 
 /-! ## 6.5. Cartan subalgebra -/
 
@@ -180,12 +187,14 @@ end
 -- proving self-centralization appears explicitly in Example 6.47 below.
 #check centralizes_diagonal_iff
 -- Theorem 6.35 (p. 97). Statement only. A toral subalgebra maximal by inclusion is Cartan.
+#check LieAlgebra.zeroRootSubalgebra_eq_iff_is_cartan
 -- Corollary 6.36 (p. 97). A Cartan subalgebra exists, even as an Engel subalgebra.
 #check LieAlgebra.exists_isCartanSubalgebra_engel
 -- Equation (6.1) (p. 97). The common Cartan dimension is the rank (see 6.52).
 -- Example 6.37 (p. 97). In sl(n,ℂ), n ≥ 1, the traceless diagonal matrices
 -- have dimension n−1. Statement only for identifying this dimension with the Lie rank.
 #check finrank_tracelessDiagonal
+#check centralizes_diagonal_iff
 
 /-! ## 6.6. Root decomposition and root systems -/
 
@@ -258,11 +267,14 @@ end
 -- Example 6.50 (p. 102). Statement only. In gl(n) the eigenvalue differences λᵢ−λⱼ
 -- of ad(x) give nullity Σ mλ² for algebraic multiplicities mλ. Rank is n for gl(n)
 -- and n−1 for sl(n), n ≥ 1. In both cases regularity means distinct eigenvalues.
--- Lemma 6.51 (pp. 102–103). Statement only for topology. The regular set is connected,
+#check diagonal_lie_matrixUnit
+-- Lemma 6.51 (pp. 102–103). The regular set is path connected,
 -- open and dense. It is the nonvanishing locus of one characteristic-polynomial coefficient.
 #check LieAlgebra.isRegular_iff_coeff_polyCharpoly_rank_ne_zero
+#check regularLocus_topology
 -- Proposition 6.52 (p. 103). Statement only. dim H = rank(g). The regular elements
 -- of H are its open dense complement of the hyperplanes ker α for all roots α.
+#check LieAlgebra.isRegular_iff_finrank_engel_eq_rank
 -- Theorem 6.53 (pp. 103–104). The centralizer of a regular semisimple x is Cartan.
 -- Statement only for the converse that every Cartan occurs as such a centralizer.
 #check regular_engel_isCartan

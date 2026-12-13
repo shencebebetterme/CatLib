@@ -1,10 +1,17 @@
 module
 
+import CatLib.LieTheory.BracketSeries
+import CatLib.LieTheory.DerivedNilpotent
+import CatLib.LieTheory.InvariantFlag
+import CatLib.LieTheory.SimpleSlTwo
+import CatLib.LieTheory.TriangularMatrices
+
 public import CatLib.LieTheory.EnvelopingAlgebra.Commutator
 public import CatLib.LieTheory.EnvelopingAlgebra.Factorization
 import CatLib.RepresentationTheory.Chevalley
 import CatLib.LieTheory.SolvableSeries
 import CatLib.LieTheory.SpecialLinear
+import CatLib.LieTheory.PerfectSpecialLinear
 import CatLib.LieTheory.TraceCriterion
 import Mathlib.Algebra.Lie.AdjointAction.JordanChevalley
 import Mathlib.Algebra.Lie.CartanCriterion
@@ -12,7 +19,7 @@ import Mathlib.Algebra.Lie.Classical
 import Mathlib.Algebra.Lie.LieTheorem
 import Mathlib.Algebra.Lie.SemiDirect
 import Mathlib.Algebra.Lie.Sl2
-import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
 
@@ -99,6 +106,8 @@ The enveloping algebra itself and its modules need not be finite-dimensional. -/
 -- Theorem 5.12 (pp. 74–75). Statement only. The symbol map
 -- Sym(L) → gr U(L) is a graded-algebra isomorphism, sending each product of p
 -- vectors to its class modulo Uₚ₋₁.
+#check filteredPBW
+#check enveloping_product_classes_commute
 
 -- Corollary 5.13 (p. 75). The canonical Lie homomorphism L → U(L) is injective.
 -- The degree-one proof works whenever the underlying module over the base
@@ -116,6 +125,7 @@ The enveloping algebra itself and its modules need not be finite-dimensional. -/
 
 -- Theorem 5.16 (p. 75). Statement only. In characteristic zero, averaging a
 -- degree-p word over all p! orderings induces an L-module isomorphism Sym(L) ≃ U(L).
+#check envelopingWord_sub_mem_of_perm
 
 /-! ### §5.3. Ideals and commutant -/
 
@@ -133,12 +143,12 @@ The enveloping algebra itself and its modules need not be finite-dimensional. -/
 -- Lemma 5.20 (p. 76). The derived ideal is the least ideal giving an abelian quotient.
 #check abelian_quotient_iff_derived_le
 
--- Example 5.21 (p. 76). Over ℂ, [glₙ,glₙ] consists of all traceless matrices.
--- The semisimplicity of slₙ also gives [slₙ,slₙ]=slₙ. Statement only here for
--- the two reverse inclusions over ℝ; the trace vanishes on brackets over either field.
-#check mem_matrix_derived_iff_trace_zero
-#check semisimple_commutator_eq_top
+-- Example 5.21 (p. 76). Over ℝ or ℂ, [glₙ,glₙ]=slₙ and [slₙ,slₙ]=slₙ.
+-- Opposite matrix units give diagonal differences. Bracketing with
+-- those differences gives twice each off-diagonal unit.
 #check LieAlgebra.matrix_trace_commutator_zero
+#check specialLinear_perfect
+#check mem_matrix_derived_iff_trace_zero_charZero
 
 /-! ### §5.4. Solvable and nilpotent Lie algebras -/
 
@@ -149,9 +159,10 @@ The enveloping algebra itself and its modules need not be finite-dimensional. -/
 
 -- Proposition 5.23 (p. 76). Termination of the derived series is equivalent
 -- to a finite subnormal series with abelian quotients and to vanishing of all
--- balanced binary brackets of depth n for some n. Statement only for the two
--- alternative characterizations; the recursion and abelian quotient criterion are checked.
+-- balanced binary brackets of depth n for some n.
 #check LieAlgebra.abelian_iff_derived_one_eq_bot
+#check solvable_iff_bracket_filtration
+#check solvable_iff_balancedLieBrackets
 
 -- Definition 5.24 (p. 76). Solvability means some derived-series term is zero.
 #check LieAlgebra.isSolvable_iff
@@ -160,17 +171,22 @@ The enveloping algebra itself and its modules need not be finite-dimensional. -/
 -- the whole algebra. On a Lie algebra take its adjoint module M = L.
 #check LieModule.lowerCentralSeries_succ
 
--- Proposition 5.26 (p. 77). Statement only for the equivalent descriptions:
+-- Proposition 5.26 (p. 77). The following conditions are equivalent.
 -- the lower central series terminates iff there is a finite ideal chain
 -- L = a₀ ⊇ ⋯ ⊇ aₖ = 0 with [L,aᵢ] ⊆ aᵢ₊₁, iff every sufficiently long
 -- left-nested bracket vanishes.
+#check nilpotent_iff_central_filtration
+#check nilpotent_iff_nested
 
 -- Definition 5.27 (p. 77). Nilpotency means the lower central series reaches zero.
 #check LieModule.isNilpotent_iff
 
--- Example 5.28 (p. 77). Statement only. Upper triangular matrices form a
--- solvable Lie algebra; the strictly upper triangular ones form a nilpotent
--- Lie algebra, since each bracket lowers the standard flag.
+-- Example 5.28 (p. 77). The commutator of upper triangular matrices
+-- has zero diagonal. Each further bracket with a strictly upper triangular
+-- matrix increases the minimum distance from the diagonal.
+#check triangularMatrixLie
+#check upperTriangular_isSolvable
+#check strictlyUpperTriangular_isNilpotent
 
 -- Theorem 5.29 (pp. 77–78). Solvability and nilpotency pass to subalgebras and
 -- quotients and can be checked after complexification. Nilpotency implies
@@ -186,9 +202,10 @@ The enveloping algebra itself and its modules need not be finite-dimensional. -/
 
 /-! ### §5.5. Lie's and Engel's theorems -/
 
--- Theorem 5.30 (p. 78). Statement only for the full flag formulation.
--- Any finite-dimensional complex representation of a solvable Lie algebra
--- admits a common upper triangularizing basis. The eigenline step follows.
+-- Theorem 5.30 (p. 78). A finite-dimensional complex representation of
+-- a solvable Lie algebra admits a common upper triangularizing basis.
+-- Extend an adapted basis of a maximal proper submodule by one vector.
+#check exists_upperTriangular_basis
 
 -- Proposition 5.31 (p. 78). A nonzero complex module for a solvable Lie algebra
 -- has a common eigenvector. Mathlib supplies a linear functional χ with nonzero
@@ -196,9 +213,13 @@ The enveloping algebra itself and its modules need not be finite-dimensional. -/
 #check LieModule.exists_nontrivial_weightSpace_of_isSolvable
 
 -- Corollary 5.32 (p. 79). Irreducibles of a solvable complex algebra have
--- dimension one. Statement only for the full flag of ideals and the equivalence
--- between solvability and nilpotence of the derived algebra.
+-- dimension one. The initial segments of an adapted adjoint basis span
+-- a full flag of ideals. The derived algebra acts by nilpotent operators
+-- on every finite-dimensional module, including itself.
 #check CatLib.RepresentationTheory.finrank_eq_one_of_isSolvable_of_isIrreducible
+#check exists_ideal_flag_basis
+#check isNilpotent_toEnd_of_mem_derived
+#check isSolvable_iff_isNilpotent_derived
 
 -- Theorem 5.33 (p. 79). A Lie algebra of nilpotent endomorphisms admits a
 -- common strictly upper triangular basis. The checked form of Engel gives
@@ -225,10 +246,12 @@ variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] [LieAlgebra.IsSimp
 #synth LieAlgebra.HasTrivialRadical K L
 end
 
--- Example 5.38 (p. 80). Statement only. The adjoint sl₂(ℂ)-module is
--- irreducible: an ideal stable under ad h is spanned by a subset of e,f,h,
--- and any one of these basis elements generates the whole ideal.
-#check LieAlgebra.SpecialLinear.sl (Fin 2) ℂ
+-- Example 5.38 (p. 80). The adjoint sl₂(ℂ)-module is irreducible.
+-- In dimension three a nontrivial splitting into complementary ideals
+-- would have an abelian summand, excluded by the Killing form.
+#check finrank_slTwo
+#check slTwo_isSimple ℂ
+#check slTwo_adjoint_irreducible ℂ
 
 -- Proposition 5.39 (p. 80). The radical is the unique largest solvable ideal.
 -- Its solvability uses the Noetherian hypothesis satisfied in finite dimension.
@@ -243,12 +266,14 @@ end
 -- Theorem 5.41 (p. 81). Statement only. In characteristic zero, the radical
 -- admits a complementary semisimple Lie subalgebra. The sum is direct as vector
 -- spaces and is a semidirect sum as Lie algebras.
+#check quotient_radical_hasTrivialRadical
 
 -- Example 5.42 (p. 81). For rotations acting on translations the semidirect
 -- bracket has translation component A₁b₂−A₂b₁ and rotation component [A₁,A₂].
 -- Statement only for the identification of the translation ideal with the radical.
 -- The group written here is the orientation-preserving Euclidean group of ℝ³.
 #check LieAlgebra.SemiDirectSum.lie_eq_mk
+#check eq_radical_of_quotient_hasTrivialRadical
 
 -- Theorem 5.43 (p. 81). Every solvable ideal, in particular the radical,
 -- acts by scalars on an irreducible complex module. Consequently its brackets
@@ -362,6 +387,7 @@ example :
 -- Theorem 5.61 (pp. 86–87). Statement only. Let S preserve the eigenspaces
 -- of Aₛ and act by the conjugate eigenvalue on each. There exists Q ∈ tℂ[t]
 -- with ad(S) = Q(ad(A)), obtained by interpolation on differences of eigenvalues.
+#check LieAlgebra.ad_mem_adjoin_of_isSemisimple
 
 end Chapter05
 
