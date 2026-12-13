@@ -34,6 +34,7 @@ public import CatLib.FusionCategory.Frobenius.CenterInputs
 public import CatLib.FusionCategory.Frobenius.CentralLift
 public import CatLib.FusionCategory.Frobenius.CentralPair
 public import CatLib.FusionCategory.Frobenius.CentralPoint
+public import CatLib.FusionCategory.Frobenius.CentralWiring
 public import CatLib.FusionCategory.Frobenius.ChangeEntries
 public import CatLib.FusionCategory.Frobenius.CharacterPlace
 public import CatLib.FusionCategory.Frobenius.CharacterTransfer
@@ -198,7 +199,9 @@ public import CatLib.FusionCategory.Frobenius.MarkPresentation
 public import CatLib.FusionCategory.Frobenius.MarkedEstimate
 public import CatLib.FusionCategory.Frobenius.MarkedHom
 public import CatLib.FusionCategory.Frobenius.MarkedMoves
+public import CatLib.FusionCategory.Frobenius.MarkedPlaces
 public import CatLib.FusionCategory.Frobenius.MarkedPowers
+public import CatLib.FusionCategory.Frobenius.MarkedRows
 public import CatLib.FusionCategory.Frobenius.MarkedTests
 public import CatLib.FusionCategory.Frobenius.MarkedTrace
 public import CatLib.FusionCategory.Frobenius.MatrixAverage
@@ -271,6 +274,7 @@ public import CatLib.FusionCategory.Frobenius.ScaleStabilizer
 public import CatLib.FusionCategory.Frobenius.ScaledPoints
 public import CatLib.FusionCategory.Frobenius.SelectedChains
 public import CatLib.FusionCategory.Frobenius.SeparateColumns
+public import CatLib.FusionCategory.Frobenius.SeparateRows
 public import CatLib.FusionCategory.Frobenius.SimpleColors
 public import CatLib.FusionCategory.Frobenius.SimpleExpressions
 public import CatLib.FusionCategory.Frobenius.SlotBasis
@@ -282,6 +286,7 @@ public import CatLib.FusionCategory.Frobenius.SmallTwist
 public import CatLib.FusionCategory.Frobenius.SourceBasis
 public import CatLib.FusionCategory.Frobenius.SourceMark
 public import CatLib.FusionCategory.Frobenius.SourcePlace
+public import CatLib.FusionCategory.Frobenius.SourceWiring
 public import CatLib.FusionCategory.Frobenius.SpecializedMatrices
 public import CatLib.FusionCategory.Frobenius.Specializes
 public import CatLib.FusionCategory.Frobenius.SphericalPlace

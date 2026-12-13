@@ -69,6 +69,7 @@ end
 #print axioms Palcoux.theorem11_of_local_constructions
 #print axioms Palcoux.theorem11_of_center_inputs
 #print axioms Palcoux.theorem11_of_target_presentations
+#print axioms Palcoux.theorem11_of_marked_lifts
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -596,6 +597,18 @@ end
 #print axioms SourceMark.covers
 #print axioms SourceMark.liftable
 #print axioms SourceMark.caps
+#print axioms FusionTree.SumFrame.projection_le
+#print axioms FusionTree.SumFrame.frame_at
+#print axioms CentralLift.hasSums
+#print axioms CentralLift.mate_pair
+#print axioms CentralLift.marked_rows
+#print axioms SourceMark.Wiring.local_bound
+#print axioms CentralLift.rows_wiring
+#print axioms CentralLift.local_bound
+#print axioms CentralLift.fitted_bound
+#print axioms RecoupledCenter.marked_ratio
+#print axioms RecoupledCenter.marked_spherical
+#print axioms RecoupledCenter.marked_divisibility
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

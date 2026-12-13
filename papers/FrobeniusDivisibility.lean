@@ -71,6 +71,13 @@ theorem theorem11_of_target_presentations (h : RecoupledCenter.AllInputs) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   RecoupledCenter.divisibility h C s X u
 
+/-- A separate presentation can be used for every positive power.
+The row estimate, marked target norm and diagonal bounds follow
+from the structural lifts in the matrix products and the braid inputs. -/
+theorem theorem11_of_marked_lifts (h : RecoupledCenter.AllMarkedInputs) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  RecoupledCenter.marked_divisibility h C s X u
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -653,6 +660,18 @@ representing object and central action. The scalar lifts follow from
 #check SourceMark.covers
 #check SourceMark.liftable
 #check SourceMark.caps
+#check FusionTree.SumFrame.projection_le
+#check FusionTree.SumFrame.frame_at
+#check CentralLift.hasSums
+#check CentralLift.mate_pair
+#check CentralLift.marked_rows
+#check SourceMark.Wiring.local_bound
+#check CentralLift.rows_wiring
+#check CentralLift.local_bound
+#check CentralLift.fitted_bound
+#check RecoupledCenter.marked_ratio
+#check RecoupledCenter.marked_spherical
+#check RecoupledCenter.marked_divisibility
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace
