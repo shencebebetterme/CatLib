@@ -238,6 +238,13 @@ The local lifting and the geometric construction of the period remain open.
 #check BraidCoinvariants.BaseColumns.simple_sections
 #check BraidCoinvariants.IndAlgebra.middleExact_of_free
 #check BraidCoinvariants.IndAlgebra.localLifting_of_free_split
+#check Hochschild.Bar.project_balance
+#check BraidCoinvariants.IndAlgebra.splitAt_of_separable
+#check BraidCoinvariants.IndAlgebra.localLifting_of_lemma24
+#check FullFiber.simple_lemma24
+#check ColoredBraid.Dilation.localLifting_of_colors
+#check ColoredBraid.Dilation.high_comparison_of_colors
+#check ColoredBraid.Dilation.period_endpoints_of_colors
 #check Hochschild.Bar.boundary_three
 #check Hochschild.Bar.boundary_four
 #check Hochschild.Bar.compareWindow

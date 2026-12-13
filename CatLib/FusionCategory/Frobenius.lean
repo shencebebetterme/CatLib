@@ -1,12 +1,18 @@
 module
 
+public import CatLib.FusionCategory.Frobenius.BalancedEquations
+public import CatLib.FusionCategory.Frobenius.BalancedPair
+public import CatLib.FusionCategory.Frobenius.BalancedPoint
+public import CatLib.FusionCategory.Frobenius.BalancedProjection
 public import CatLib.FusionCategory.Frobenius.BarEigen
 public import CatLib.FusionCategory.Frobenius.BarMap
 public import CatLib.FusionCategory.Frobenius.BarPeriod
 public import CatLib.FusionCategory.Frobenius.BarScalars
 public import CatLib.FusionCategory.Frobenius.BraidPadding
 public import CatLib.FusionCategory.Frobenius.BraidedGrading
+public import CatLib.FusionCategory.Frobenius.CentralPoint
 public import CatLib.FusionCategory.Frobenius.ClearComparison
+public import CatLib.FusionCategory.Frobenius.ClearPoint
 public import CatLib.FusionCategory.Frobenius.CoefficientModule
 public import CatLib.FusionCategory.Frobenius.CoinvariantTwist
 public import CatLib.FusionCategory.Frobenius.ColorChains
@@ -20,6 +26,8 @@ public import CatLib.FusionCategory.Frobenius.ComparisonProduct
 public import CatLib.FusionCategory.Frobenius.CoordinateTrace
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
 public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
+public import CatLib.FusionCategory.Frobenius.ExtendedBalance
+public import CatLib.FusionCategory.Frobenius.ExtendedPair
 public import CatLib.FusionCategory.Frobenius.FiltrationLift
 public import CatLib.FusionCategory.Frobenius.FiniteAlgebraCrossing
 public import CatLib.FusionCategory.Frobenius.FiniteBimodule
@@ -29,6 +37,9 @@ public import CatLib.FusionCategory.Frobenius.FiniteResolution
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
 public import CatLib.FusionCategory.Frobenius.FrontContraction
 public import CatLib.FusionCategory.Frobenius.FrontSection
+public import CatLib.FusionCategory.Frobenius.FullComparison
+public import CatLib.FusionCategory.Frobenius.GeneratorAction
+public import CatLib.FusionCategory.Frobenius.GeneratorTest
 public import CatLib.FusionCategory.Frobenius.GradedHomology
 public import CatLib.FusionCategory.Frobenius.HighComparison
 public import CatLib.FusionCategory.Frobenius.HochschildPeriod
@@ -52,6 +63,7 @@ public import CatLib.FusionCategory.Frobenius.LocalConstruction
 public import CatLib.FusionCategory.Frobenius.LocalCycles
 public import CatLib.FusionCategory.Frobenius.LocalLift
 public import CatLib.FusionCategory.Frobenius.LocalMatrices
+public import CatLib.FusionCategory.Frobenius.LocalSeparablePoint
 public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
 public import CatLib.FusionCategory.Frobenius.Meridian
 public import CatLib.FusionCategory.Frobenius.MeridianContraction
@@ -73,6 +85,7 @@ public import CatLib.FusionCategory.Frobenius.PointExact
 public import CatLib.FusionCategory.Frobenius.ScaledPoints
 public import CatLib.FusionCategory.Frobenius.SelectedChains
 public import CatLib.FusionCategory.Frobenius.SeparateColumns
+public import CatLib.FusionCategory.Frobenius.SimpleColors
 public import CatLib.FusionCategory.Frobenius.SourceBasis
 public import CatLib.FusionCategory.Frobenius.StrongFrobenius
 public import CatLib.FusionCategory.Frobenius.SubmoduleDefect

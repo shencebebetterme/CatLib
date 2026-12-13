@@ -174,6 +174,13 @@ end
 #print axioms BraidCoinvariants.BaseColumns.simple_sections
 #print axioms BraidCoinvariants.IndAlgebra.middleExact_of_free
 #print axioms BraidCoinvariants.IndAlgebra.localLifting_of_free_split
+#print axioms Hochschild.Bar.project_balance
+#print axioms BraidCoinvariants.IndAlgebra.splitAt_of_separable
+#print axioms BraidCoinvariants.IndAlgebra.localLifting_of_lemma24
+#print axioms FullFiber.simple_lemma24
+#print axioms ColoredBraid.Dilation.localLifting_of_colors
+#print axioms ColoredBraid.Dilation.high_comparison_of_colors
+#print axioms ColoredBraid.Dilation.period_endpoints_of_colors
 #print axioms Hochschild.Bar.classThree_in_range_iff
 #print axioms Hochschild.Bar.period_endpoints
 #print axioms FullFiber.localChainsThree
