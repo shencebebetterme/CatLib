@@ -122,6 +122,7 @@ public import CatLib.FusionCategory.Frobenius.IntervalFaces
 public import CatLib.FusionCategory.Frobenius.InvariantFiniteness
 public import CatLib.FusionCategory.Frobenius.InvariantProjection
 public import CatLib.FusionCategory.Frobenius.InvariantQuotient
+public import CatLib.FusionCategory.Frobenius.InverseCoordinates
 public import CatLib.FusionCategory.Frobenius.LeftColumns
 public import CatLib.FusionCategory.Frobenius.LeftProjection
 public import CatLib.FusionCategory.Frobenius.LimitAbsolute
@@ -160,6 +161,7 @@ public import CatLib.FusionCategory.Frobenius.MixedTuple
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.NormalizedVertices
+public import CatLib.FusionCategory.Frobenius.NumberedFrames
 public import CatLib.FusionCategory.Frobenius.OddTensor
 public import CatLib.FusionCategory.Frobenius.OrbitConstant
 public import CatLib.FusionCategory.Frobenius.OrbitPolynomial
@@ -197,6 +199,7 @@ public import CatLib.FusionCategory.Frobenius.ScaledPoints
 public import CatLib.FusionCategory.Frobenius.SelectedChains
 public import CatLib.FusionCategory.Frobenius.SeparateColumns
 public import CatLib.FusionCategory.Frobenius.SimpleColors
+public import CatLib.FusionCategory.Frobenius.SimpleExpressions
 public import CatLib.FusionCategory.Frobenius.SlotBasis
 public import CatLib.FusionCategory.Frobenius.SlotFrames
 public import CatLib.FusionCategory.Frobenius.SlotGauge
@@ -208,6 +211,8 @@ public import CatLib.FusionCategory.Frobenius.Specializes
 public import CatLib.FusionCategory.Frobenius.SphericalPlace
 public import CatLib.FusionCategory.Frobenius.StrongFrobenius
 public import CatLib.FusionCategory.Frobenius.StructuralEntry
+public import CatLib.FusionCategory.Frobenius.StructuralVector
+public import CatLib.FusionCategory.Frobenius.StructuralWords
 public import CatLib.FusionCategory.Frobenius.SubmoduleDefect
 public import CatLib.FusionCategory.Frobenius.TensorBalance
 public import CatLib.FusionCategory.Frobenius.TensorCommutant
@@ -218,16 +223,20 @@ public import CatLib.FusionCategory.Frobenius.TraceInsertion
 public import CatLib.FusionCategory.Frobenius.TreeBasis
 public import CatLib.FusionCategory.Frobenius.TreeCoefficient
 public import CatLib.FusionCategory.Frobenius.TreeComparison
+public import CatLib.FusionCategory.Frobenius.TreeConjugation
 public import CatLib.FusionCategory.Frobenius.TreeFrame
 public import CatLib.FusionCategory.Frobenius.TreeGrowth
 public import CatLib.FusionCategory.Frobenius.TreeJoin
 public import CatLib.FusionCategory.Frobenius.TreeLattice
 public import CatLib.FusionCategory.Frobenius.TreeTransition
+public import CatLib.FusionCategory.Frobenius.TreeTransport
 public import CatLib.FusionCategory.Frobenius.TreeVertex
 public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.TwistSlide
+public import CatLib.FusionCategory.Frobenius.UnitExpressions
 public import CatLib.FusionCategory.Frobenius.VacuumCharacter
 public import CatLib.FusionCategory.Frobenius.VacuumCorrection
+public import CatLib.FusionCategory.Frobenius.VacuumExpressions
 public import CatLib.FusionCategory.Frobenius.ValuationSeparation
 public import CatLib.FusionCategory.Frobenius.ValueCuts
 public import CatLib.FusionCategory.Frobenius.ValuedChains
@@ -239,7 +248,9 @@ public import CatLib.FusionCategory.Frobenius.ValuedSpecialization
 public import CatLib.FusionCategory.Frobenius.ValuedUltrapower
 public import CatLib.FusionCategory.Frobenius.WordContext
 public import CatLib.FusionCategory.Frobenius.WordCovers
+public import CatLib.FusionCategory.Frobenius.WordExpression
 public import CatLib.FusionCategory.Frobenius.WordOrbits
+public import CatLib.FusionCategory.Frobenius.WordSlots
 public import CatLib.NumberTheory.UltrametricDeterminant
 
 /-! # Frobenius divisibility in complex fusion categories
