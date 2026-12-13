@@ -17,6 +17,7 @@ public import CatLib.FusionCategory.Frobenius.CoefficientModule
 public import CatLib.FusionCategory.Frobenius.CoinvariantTwist
 public import CatLib.FusionCategory.Frobenius.ColorChains
 public import CatLib.FusionCategory.Frobenius.ColorHomology
+public import CatLib.FusionCategory.Frobenius.ColorModel
 public import CatLib.FusionCategory.Frobenius.ColorPeriod
 public import CatLib.FusionCategory.Frobenius.ColorSpectrum
 public import CatLib.FusionCategory.Frobenius.ColumnSection
@@ -25,6 +26,7 @@ public import CatLib.FusionCategory.Frobenius.ComparisonImage
 public import CatLib.FusionCategory.Frobenius.ComparisonProduct
 public import CatLib.FusionCategory.Frobenius.CoordinateTrace
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
+public import CatLib.FusionCategory.Frobenius.DiagonalComparison
 public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
 public import CatLib.FusionCategory.Frobenius.ExtendedBalance
 public import CatLib.FusionCategory.Frobenius.ExtendedPair
@@ -86,6 +88,7 @@ public import CatLib.FusionCategory.Frobenius.ScaledPoints
 public import CatLib.FusionCategory.Frobenius.SelectedChains
 public import CatLib.FusionCategory.Frobenius.SeparateColumns
 public import CatLib.FusionCategory.Frobenius.SimpleColors
+public import CatLib.FusionCategory.Frobenius.SmallTwist
 public import CatLib.FusionCategory.Frobenius.SourceBasis
 public import CatLib.FusionCategory.Frobenius.StrongFrobenius
 public import CatLib.FusionCategory.Frobenius.SubmoduleDefect

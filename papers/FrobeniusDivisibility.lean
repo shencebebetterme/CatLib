@@ -245,6 +245,10 @@ The local lifting and the geometric construction of the period remain open.
 #check ColoredBraid.Dilation.localLifting_of_colors
 #check ColoredBraid.Dilation.high_comparison_of_colors
 #check ColoredBraid.Dilation.period_endpoints_of_colors
+#check exists_small_braided
+#check FullFiber.diagonal_localLifting
+#check FullFiber.diagonal_comparison
+#check FullFiber.exists_diagonal_comparison
 #check Hochschild.Bar.boundary_three
 #check Hochschild.Bar.boundary_four
 #check Hochschild.Bar.compareWindow

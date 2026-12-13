@@ -181,6 +181,10 @@ end
 #print axioms ColoredBraid.Dilation.localLifting_of_colors
 #print axioms ColoredBraid.Dilation.high_comparison_of_colors
 #print axioms ColoredBraid.Dilation.period_endpoints_of_colors
+#print axioms exists_small_braided
+#print axioms FullFiber.diagonal_localLifting
+#print axioms FullFiber.diagonal_comparison
+#print axioms FullFiber.exists_diagonal_comparison
 #print axioms Hochschild.Bar.classThree_in_range_iff
 #print axioms Hochschild.Bar.period_endpoints
 #print axioms FullFiber.localChainsThree
