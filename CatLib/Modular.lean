@@ -11,6 +11,11 @@ public import CatLib.Modular.FusionTraceInteger
 public import CatLib.Modular.DatumArithmetic
 public import CatLib.Modular.DatumOfRibbon
 public import CatLib.Modular.GaussSumTorsion
+public import CatLib.Modular.OrientedHopfLink
+public import CatLib.Modular.ComplexHopfLink
+public import CatLib.Modular.EncirclingProjector
+public import CatLib.Modular.HopfLinkEquiv
+public import CatLib.Modular.OrientedVerlinde
 public import CatLib.Modular.NormalizedRibbon
 public import CatLib.Modular.NormalizedChoices
 public import CatLib.Modular.NormalizedFusionChoices

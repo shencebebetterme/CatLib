@@ -23,11 +23,38 @@ local notation "L" => SimpleClass C
 local notation "u" => fusionUnitClass (C := C) k
 local notation "castM" => RingHom.mapMatrix (Nat.castRingHom k)
 
+/-- The two boundary labels paired across the meridian of one handle. -/
+def handleSummand (j : Fin (Fintype.card L)) : C :=
+  let i := (Fintype.equivFin L).symm j
+  i.rep ⊗ (fusionDualClass k i).rep
+
 /-- The semisimple handle `H = ⨁ i, Xᵢ ⊗ Xᵢᘁ`, using representatives
 on both sides and a finite enumeration for the biproduct. -/
-def handleObject : C :=
-  let e := (Fintype.equivFin L).symm
-  ⨁ fun j => (e j).rep ⊗ (fusionDualClass k (e j)).rep
+def handleObject : C := ⨁ handleSummand (C := C) k
+
+/-- Coevaluation in the summand indexed by `j`, with the chosen representative
+of the dual label on the right. -/
+def handleCoevaluation (j : Fin (Fintype.card L)) : 𝟙_ C ⟶ handleSummand k j :=
+  let i := (Fintype.equivFin L).symm j
+  let := simple_rightDual k i.rep
+  let e : (fusionDualClass k i).rep ≅ (i.repᘁ : C) := SimpleClass.repOfIso _
+  η_ i.rep i.repᘁ ≫ i.rep ◁ e.inv
+
+/-- The vector supported in the tensor-unit summand of the handle object (BK 4.5.3). -/
+def handleVacuum : 𝟙_ C ⟶ handleObject k :=
+  let j := Fintype.equivFin L u
+  handleCoevaluation k j ≫ biproduct.ι (handleSummand k) j
+
+/-- Projecting the vacuum to its unit summand recovers that summand's coevaluation. -/
+theorem handleVacuum_π_unit :
+    handleVacuum k ≫ biproduct.π (handleSummand k) (Fintype.equivFin L u) =
+      handleCoevaluation k (Fintype.equivFin L u) := by
+  simp [handleVacuum]
+
+/-- Every other simple-label component of the vacuum vanishes. -/
+theorem handleVacuum_π_ne (j : Fin (Fintype.card L)) (hj : Fintype.equivFin L u ≠ j) :
+    handleVacuum k ≫ biproduct.π (handleSummand k) j = 0 := by
+  simp [handleVacuum, hj]
 
 /-- The actual categorical handle object realizes the regular handle matrix. -/
 theorem fusionMatrix_handleObject :
@@ -47,6 +74,11 @@ theorem fusionMatrix_handleObject :
 labels. Maps to this object from the unit are the surface block. -/
 def surfaceObject (g : ℕ) (xs : List L) : C :=
   (List.replicate g (handleObject k) ++ xs.map SimpleClass.rep).foldr (· ⊗ ·) (𝟙_ C)
+
+/-- The tensor powers of the vacuum give the algebraic states in BK Remark 4.5.4. -/
+def handlebodyState : (g : ℕ) → (𝟙_ C ⟶ surfaceObject (C := C) k g [])
+  | 0 => 𝟙 _
+  | g + 1 => (λ_ (𝟙_ C)).inv ≫ (handleVacuum k ⊗ₘ handlebodyState g)
 
 variable [BraidedCategory C]
 

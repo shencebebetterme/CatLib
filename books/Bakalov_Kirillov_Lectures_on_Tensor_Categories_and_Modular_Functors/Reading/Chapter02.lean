@@ -6,7 +6,8 @@ public import CatLib.TensorCategory.Ribbon.Hierarchy
 public import CatLib.TensorCategory.Ribbon.NegligibleMorphisms
 import CatLib.Models.FiniteVectorSpaces
 import CatLib.HopfAlgebra.Coalgebra
-import CatLib.CategoryTheory.Monoidal.Duality.DualBraiding
+import CatLib.CategoryTheory.Monoidal.Duality.TensorMates
+import CatLib.Modular.NormalizedDualMates
 import CatLib.HopfAlgebra.FiniteModuleRep.Drinfeld
 import CatLib.HopfAlgebra.Quantum.DrinfeldConjugation
 import CatLib.HopfAlgebra.Quantum.SL2.Uniqueness
@@ -88,11 +89,19 @@ example : (Finset.range 6).filter (fun k => 1 ≤ k ∧ Even (2 + 3 + k)) = {1, 
 
 -- Lemma 2.1.11 · pp. 32–33. Under the unit and reversed-tensor dual identifications
 -- (αᵤᵥ𝓌)* = α𝓌*ᵥ*ᵤ*. Dualizing a crossing gives the crossing on the two duals.
--- Statement only for the associator, crossing and (co)evaluation identities (iii–vi):
--- contract both pairs after moving W* past V*⊗V; dually insert both cups then move V*
+-- For (v–vi), contract both pairs after moving W* past V*⊗V.
+-- Dually, insert both cups then move V*
 -- past W⊗W*. Both choices of over/undercrossing give the same contraction or insertion.
 #check ExactPairing.tensor
 #check rightDualTensorIso
+#check exactPairing_mate_associator
+#check exactPairing_mate_braiding
+#check exactPairing_mate_inverse_braiding
+#check BraidedFusionTrace.rightDualTensor_braiding
+#check exactPairing_tensor_evaluation_braiding
+#check exactPairing_tensor_evaluation_inverse_braiding
+#check exactPairing_tensor_coevaluation_braiding
+#check exactPairing_tensor_coevaluation_inverse_braiding
 -- Bending a single input strand gives the corresponding crossing on a dual.
 #check braiding_dual_mate
 #check inverse_braiding_dual_mate

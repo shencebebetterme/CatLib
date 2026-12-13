@@ -193,4 +193,16 @@ theorem exists_hom {H : Type*} [Group H] (s t : H) (four : s^4=1) (cube : (s*t)^
   rw [map_mul,x] at y
   exact ⟨ρ,x,mul_left_cancel y⟩
 
+/-- The two generator relations characterize homomorphisms out of SL₂(ℤ) uniquely. -/
+theorem existsUnique_hom {H : Type*} [Group H] (s t : H)
+    (four : s ^ 4 = 1) (cube : (s * t) ^ 3 = s ^ 2) :
+    ∃! ρ : SL(2,ℤ) →* H, ρ S = s ∧ ρ T = t := by
+  obtain ⟨ρ, hS, hT⟩ := exists_hom s t four cube
+  refine ⟨ρ, ⟨hS, hT⟩, fun τ hτ => MonoidHom.eq_of_eqOn_dense SpecialLinearGroup.SL2Z_generators ?_⟩
+  intro g hg
+  rcases hg with rfl | hg
+  · exact hτ.1.trans hS.symm
+  · obtain rfl : g = T := Set.mem_singleton_iff.mp hg
+    exact hτ.2.trans hT.symm
+
 end CatLib.ModularGroupPresentation

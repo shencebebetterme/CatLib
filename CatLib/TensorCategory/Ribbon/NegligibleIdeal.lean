@@ -88,4 +88,43 @@ theorem leftDual (h : NegligibleObject r X) : NegligibleObject r (ᘁX) := by
   simpa using ((negligibleObject_iff_id r X).mp h).leftMate
 
 end NegligibleObject
+
+section Quotient
+variable (k : Type*) [Field k] {A : Type*} [Category* A] [Abelian A] [Linear k A]
+  [MonoidalCategory A] [RigidCategory A] [BraidedCategory A] [MonoidalPreadditive A]
+  [MonoidalLinear k A] (s : RibbonStructure A)
+
+/-- Exactly the negligible objects become zero under the trace projection.
+This test does not require a decomposition into indecomposables. -/
+theorem isZero_project_iff_negligible (X : A) :
+    IsZero ((s.toBraidingTwist.toPivotal.cyclicTrace k).project.obj X) ↔
+      NegligibleObject s X := by
+  rw [IsZero.iff_id_eq_zero, ← (s.toBraidingTwist.toPivotal.cyclicTrace k).project.map_id,
+    CyclicTrace.map_zero_iff,
+    ← negligible_iff_radical, negligibleObject_iff_id]
+
+variable [IsAlgClosed k] [LocallyFinite k A]
+include k
+
+/-- For one indecomposable the identity alone detects negligibility. -/
+theorem negligibleObject_iff_trace_id {X : A} (h : Indecomposable X) :
+    NegligibleObject s X ↔ (s.trace (𝟙 X)).asHom = 0 := by
+  rw [← isZero_project_iff_negligible k, CyclicTrace.isZero_project_iff _ h]
+  rfl
+
+/-- The abstract dimension criterion underlying BK 3.3.16. An object
+decomposed into indecomposables is negligible precisely when every summand
+has zero dimension. Cancellation of dimensions is insufficient. -/
+theorem negligibleObject_biproduct_iff {I : Type*} [Fintype I] {V : I → A}
+    [HasBiproduct V] (h : ∀ i, Indecomposable (V i)) :
+    NegligibleObject s (⨁ V) ↔ ∀ i, (s.trace (𝟙 (V i))).asHom = 0 := by
+  constructor
+  · intro n i
+    exact (negligibleObject_iff_trace_id k s (h i)).mp
+      (n.of_retract (biproduct.ι V i) (biproduct.π V i) (biproduct.ι_π_self V i))
+  · intro e
+    rw [negligibleObject_iff_id, negligible_iff_entries k s h h]
+    exact fun _ j => Or.inl (e j)
+
+end Quotient
 end CatLib

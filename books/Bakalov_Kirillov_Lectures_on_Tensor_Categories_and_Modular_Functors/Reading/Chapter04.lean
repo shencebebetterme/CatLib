@@ -2,6 +2,9 @@ module
 
 public import CatLib.ModularFunctor.SurfaceInvariants
 public import CatLib.ModularFunctor.SurfaceBlocks
+public import CatLib.ModularFunctor.HandleBlocks
+public import CatLib.ModularFunctor.TorusSurgery
+public import CatLib.Modular.ProjectiveActionOver
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.CategoryTheory.CoherentFamily
 public import CatLib.TensorCategory.Module.ModuleBraided
@@ -39,10 +42,11 @@ section Chapter04
 -- solid torus. The checked expression gives the integer matrix of the meridional twist.
 #check ModularGroup.coe_T_zpow
 
--- Theorem 4.1.4 · pp. 73–74. Mathlib proves generation and the calculation checks the
--- relations in SL₂(ℤ). Statement only: these two relations give a presentation.
+-- Theorem 4.1.4 · pp. 73–74. The standard integral matrices satisfy the two relations.
+-- A pair in any group satisfying them extends uniquely to a homomorphism from SL₂(ℤ).
 #check SpecialLinearGroup.SL2Z_generators
 #check standardTorusRelations
+#check CatLib.ModularGroupPresentation.existsUnique_hom
 
 -- Definition 4.1.5 · p. 74. Surgery removes open tubular neighborhoods of a link in
 -- S³ and attaches standard solid tori by the prescribed boundary identifications.
@@ -59,11 +63,11 @@ section Chapter04
 -- Theorem 4.1.11 (Kirby calculus) · p. 75. Statement only. Two links give oriented
 -- homeomorphic surgery manifolds iff Kirby–Fenn–Rourke moves and their mirror moves
 -- relate the links up to framed isotopy (the disk can meet zero or more strands).
--- Theorem 4.1.12 (Reshetikhin–Turaev) · pp. 75–76. Statement only. The scalar (4.1.2)
--- is independent of the framed link presenting a closed manifold. Its algebraic formula
--- uses the dimension-weighted sum of ribbon evaluations over all simple labels.
+-- Theorem 4.1.12 (Reshetikhin–Turaev) · pp. 75–76. The two signed blow-up factors in
+-- (4.1.2) cancel by the categorical Gauss sum identity. Independence of the link
+-- presentation still requires the ribbon-link evaluation and its handle-slide identity.
 #check surgeryScalar
-#check modularGaussSum
+#check CatLib.FusionCenter.surgeryScalar_blowup
 
 -- Examples 4.1.13 · p. 76. With the evaluations from §3.1, the empty presentation and
 -- the zero-framed unknot give τ(S³) = D⁻¹ and τ(S² × S¹) = 1.
@@ -80,6 +84,8 @@ example {k : Type*} [Field k] (D a : kˣ) : surgeryScalar D a 1 0 ((D : k) ^ 2) 
 -- agree iff related by the colored Kirby moves, whose moving annulus belongs to L.
 -- Theorem 4.1.16 · p. 76. Statement only. Replacing F⁻¹(L) by F⁻¹(Ω ∪ L) in (4.1.2)
 -- gives an invariant of the manifold together with its embedded colored ribbon link.
+-- The signed blow-up calculation in 4.1.12 allows an arbitrary unnormalized scalar
+-- and therefore also applies to a split unknot disjoint from the colored component.
 
 /-! ## 4.2. Topological quantum field theory -/
 
@@ -145,12 +151,16 @@ example {k : Type*} [Field k] (D a : kˣ) : surgeryScalar D a 1 0 ((D : k) ^ 2) 
 -- dualizes labels; the duality pairing has prefactor D⁻ᵍ and weight dᵢ⁻¹ for a handle
 -- summand. Compatible changes of parameterization identify all the resulting spaces.
 #check surfaceBlock
+#check handleObject
+#check surfaceBlock_verlinde
 #check CoherentFamily.coverEquivalence
 -- The surgery construction caps boundary components with standard handlebodies.
 -- A special link has coupons for caps, returning arcs for handles and uncolored
 -- annuli for surgery. Evaluation against all cap vectors determines the boundary vector.
--- Remark 4.4.5 · p. 87. Statement only. For p⁺/p⁻ ≠ 1 gluing acquires a scalar anomaly
--- and mapping class groups act projectively; §5.7 introduces the central extension.
+-- Remark 4.4.5 · p. 87. The unmarked torus has a projective SL₂(ℤ)-action on simple
+-- labels, with the categorical S-matrix and inverse ribbon twist as generators in
+-- CatLib's convention. General anomalous gluing and the actions in higher genus remain open.
+#check CatLib.FusionCenter.exists_ribbonProjectiveRepresentation_over
 
 /-! ## 4.5. Examples -/
 
@@ -161,10 +171,14 @@ example {C : Type*} [Category* C] [MonoidalCategory C] {U V W : C}
   Category.assoc φ f g
 -- Example 4.5.2 · p. 88. For a ball with outgoing ends only, its vector is
 -- F⁻¹(T) : 𝟙 ⟶ Wₜ. A shell containing a tangle acts by postcomposition as above.
--- Example 4.5.3 · p. 89. Statement only. The solid torus gives the unit inclusion
--- into the vacuum summand of Hom(𝟙,H) = ⨁ᵢ Hom(𝟙,Vᵢ ⊗ Vᵢ*).
--- Remark 4.5.4 · p. 89. Statement only. The genus-g handlebody gives the tensor
--- product of g such inclusions in Hom(𝟙,H^⊗g).
+-- Example 4.5.3 · p. 89. The handle vacuum projects to coevaluation in the tensor-unit
+-- summand and to zero in all other summands. Identifying it with the solid-torus
+-- bordism requires the RT functor of 4.4.3.
+#check handleVacuum_π_unit
+#check handleVacuum_π_ne
+-- Remark 4.5.4 · p. 89. The algebraic state of a genus-g handlebody is the tensor
+-- product of g copies of this vacuum. Its bordism interpretation depends on 4.4.3.
+#check handlebodyState
 -- Example 4.5.5 · pp. 89–90. Statement only. On the once-marked torus the geometric
 -- S acts on Hom(W,H) by the S_W of Theorem 3.1.17.
 -- Example 4.5.7 · p. 90. Statement only. Surgery on the special link of Fig. 4.15

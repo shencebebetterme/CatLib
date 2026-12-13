@@ -1,4 +1,5 @@
 import CatLib.LieTheory.EnvelopingAlgebra.SplitCasimir
+import CatLib.CategoryTheory.Monoidal.Duality.TensorMates
 import CatLib.TensorCategory.Ribbon.DrinfeldComparison
 import CatLib.TensorCategory.Ribbon.NegligibleIdeal
 
@@ -40,6 +41,13 @@ end
 #print axioms LieTheory.splitCasimir_commute
 #print axioms LieTheory.splitCasimir_infinitesimal_braid
 #print axioms LieTheory.splitCasimir_eigenvalue
+#print axioms exactPairing_mate_associator
+#print axioms exactPairing_mate_braiding
+#print axioms exactPairing_mate_inverse_braiding
+#print axioms exactPairing_tensor_evaluation_braiding
+#print axioms exactPairing_tensor_evaluation_inverse_braiding
+#print axioms exactPairing_tensor_coevaluation_braiding
+#print axioms exactPairing_tensor_coevaluation_inverse_braiding
 #print axioms drinfeldIso_inv_tensor
 #print axioms BraidingTwist.drinfeldIso_inv_unit
 #print axioms RibbonStructure.drinfeldIso_inv_dual
@@ -51,3 +59,5 @@ end
 #print axioms NegligibleObject.leftDual
 #print axioms NegligibleObject.rightDual
 #print axioms NegligibleObject.of_retract
+#print axioms isZero_project_iff_negligible
+#print axioms negligibleObject_biproduct_iff

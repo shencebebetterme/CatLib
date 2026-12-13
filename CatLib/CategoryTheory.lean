@@ -8,5 +8,6 @@ public import CatLib.CategoryTheory.Linear.EilenbergWatts
 public import CatLib.CategoryTheory.Monoidal
 public import CatLib.CategoryTheory.Semisimple.Deligne
 public import CatLib.CategoryTheory.Semisimple.RightAdjoint
+public import CatLib.CategoryTheory.Semisimple.SupportedFunctor
 
 /-! # Abelian, linear and monoidal categories -/

@@ -2,7 +2,9 @@ module
 
 public import CatLib.ConformalBlocks.Monodromy
 public import CatLib.ConformalBlocks.KnizhnikZamolodchikov
+public import CatLib.LieTheory.EnvelopingAlgebra.SplitCasimir
 public import CatLib.ModularFunctor.SurfaceBlocks
+public import CatLib.ModularFunctor.HandleBlocks
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.ConformalBlocks.TangentMarkings
 public import CatLib.TensorCategory.Ribbon.Basic
@@ -10,6 +12,7 @@ public import Mathlib.Algebra.Lie.Extension
 public import Mathlib.Algebra.LieRinehartAlgebra.Defs
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 public import Mathlib.LinearAlgebra.ExteriorPower.Basis
 
 /-! # Chapter 6. Moduli Spaces and Complex Modular Functors
@@ -38,6 +41,7 @@ section Chapter06
 -- Example 6.1.3 · p. 142. For the torus T₁ = ℍ, Γ₁ = SL₂(ℤ), and ℍ/Γ₁ ≅ ℂ.
 -- The fractional-linear action in the quotient is implemented.
 #check UpperHalfPlane.coe_specialLinearGroup_apply
+example : ContractibleSpace UpperHalfPlane := inferInstance
 
 -- Definition 6.1.4 · p. 142. Type (g,n) specifies genus and n ordered distinct smooth
 -- marked points, with a nonzero tangent at each. The cotangent normalized on that vector
@@ -169,9 +173,11 @@ example (q z s : ℂ) : z ^ 2 * (q * s ^ 2) = q * (z * s) ^ 2 := by ring
 -- transport. Conversely the functor yields a weakly ribbon category, modular with
 -- p⁺/p⁻=1 when rigid. EGNO supplies the nonsingularity predicate.
 #check surfaceBlock
+#check surfaceBlock_verlinde
 #check RibbonStructure.IsModular
 -- Remark 6.4.5 · p. 160. Putting the dual of W at infinity identifies these blocks with
 -- Hom(W,W₁⊗⋯⊗Wₙ), with tangent −∂_(1/z) at infinity.
+#check blockWithDualAtInfinity
 
 /-! ### 6.5. Example: Drinfeld's category -/
 
@@ -181,9 +187,11 @@ example (q z s : ℂ) : z ^ 2 * (q * s ^ 2) = q * (z * s) ^ 2 := by ring
 #check LieModule.maxTrivSubmodule
 -- The three-point ordinary KZ system in the real chamber is developed in §1.4.
 #check IsThreePointKZSolution
--- Lemma 6.5.1 · p. 161. Statement only. This connection is flat, permutation-equivariant
--- and extends uniquely to a PSL₂(ℂ)-invariant connection on the configuration space
--- allowing marks at infinity.
+-- Lemma 6.5.1 · p. 161. The algebraic three-point term in the KZ curvature vanishes by
+-- the infinitesimal braid relation for the split Casimir. Flatness of the connection as
+-- a differential form, permutation equivariance, and the unique PSL₂(ℂ)-invariant
+-- extension to configurations with marks at infinity remain open.
+#check CatLib.LieTheory.splitCasimir_infinitesimal_braid
 -- Remark 6.5.2 · p. 162. With one decorated mark fixed at infinity the remaining affine
 -- configurations are taken modulo translations. The inherited KZ connection agrees
 -- with the preceding one on invariants.

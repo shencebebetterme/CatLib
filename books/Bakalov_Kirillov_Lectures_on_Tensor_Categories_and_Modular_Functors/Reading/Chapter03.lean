@@ -5,8 +5,17 @@ public import CatLib.TensorCategory.Ribbon.Hierarchy
 import CatLib.RepresentationTheory.DoubleCharacters
 public import CatLib.LinearAlgebra.MonomialRelations
 public import CatLib.Modular.SlTwo.LevelTwo
-public import CatLib.TensorCategory.Ribbon.NegligibleMorphisms
+public import CatLib.TensorCategory.Ribbon.NegligibleIdeal
 public import CatLib.Modular.Verlinde
+import CatLib.TensorCategory.Pivotal.SphericalQuotient
+import CatLib.Modular.ComplexHopfLink
+import CatLib.Modular.EncirclingProjector
+import CatLib.Modular.OrientedVerlinde
+import CatLib.Modular.SlTwo.SU2
+import CatLib.ModularFunctor.HandleBlocks
+import CatLib.Models.GradedVec.Twist.DoubleTMatrix
+import CatLib.Models.GradedVec.Twist.DoubleGauss
+import CatLib.Models.VerlindeTwo.QuantumQuotient
 import CatLib.Models.FiniteGroupRepresentations
 import CatLib.Models.Ising
 import Mathlib.Algebra.Group.AddChar
@@ -31,6 +40,10 @@ section Chapter03
 -- and s̃ᵢ₀=dᵢ. A based-ring dual label in EGNO requires the split finite fusion assumptions.
 #check hopfLinkMatrix
 #check RibbonStructure.sMatrix
+#check FusionCenter.sMatrix_balancing_sum_over
+#check FusionCenter.hopfLinkMatrix_eq_conj
+#check FusionCenter.hopfLinkMatrix_transpose
+#check FusionCenter.hopfLink_vacuum
 
 -- Definition 3.1.1 · p. 48. The simple-label set is finite and s̃ is invertible.
 -- Row permutation leaves this test unchanged. EGNO's Ising category is a checked example.
@@ -51,62 +64,92 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 -- mapping class group motivates “modular”; higher genera recur in Chapter 4. An
 -- uncolored closed strand means the sum over colors j with coefficients dⱼ.
 
--- Lemma 3.1.4 · pp. 48–49. Statement only. A j-loop encircling a simple i-strand
--- evaluates to (s̃ᵢⱼ/dᵢ) id. Closing both sides and using End(Vᵢ)=k determines the scalar.
+-- Lemma 3.1.4 · pp. 48–49. A j-loop encircling a simple strand evaluates
+-- to (s̃ᵢⱼ/dᵢ) id. BK's orientation leaves the representative of i* open.
+#check FusionCenter.simple_encircling
+#check FusionCenter.hopfLink_encircling
 
--- Lemma 3.1.5 · p. 49. Statement only for the encircling identities. With p±=∑ θⱼ^±¹dⱼ²,
--- the ±1-twisted, dimension-weighted loop around Vᵢ acts by p±θᵢ^∓¹ (matching crossing).
-#check modularGaussSum
+-- Lemma 3.1.5 · p. 49. With p±=∑ θⱼ^±¹dⱼ², the twisted, dimension-weighted
+-- loop acts by p±θᵢ^∓¹. Over ℂ conjugation supplies the negative identity
+-- even before modularity. In the modular case both signs work over k.
+#check FusionCenter.positive_encircling
+#check FusionCenter.negative_encircling_complex
+#check FusionCenter.negative_encircling
 
--- Corollary 3.1.6 · p. 50. Statement only. The same positive-twist loop around Vᵢ⊗Vₖ
--- evaluates to p⁺ times its inverse twist, i.e. inverse twists on both factors and
--- the inverse double crossing.
+-- Corollary 3.1.6 · p. 50. Naturality extends the positive identity to all
+-- objects. For Vᵢ⊗Vₖ, balancing expands the inverse twist into two inverse
+-- twists and the inverse double crossing.
+#check FusionCenter.weightedEncircling_naturality
+#check FusionCenter.positive_encircling_obj
+#check BraidingTwist.tensor
 
 -- Theorem 3.1.7 · pp. 50–51. t=diag(θᵢ), cᵢⱼ=δᵢ,ⱼ*. Then (s̃t)³=p⁺s̃²,
 -- (s̃t⁻¹)³=p⁻s̃²c, c²=1, and c commutes with s̃ and t. If s̃ is invertible, s̃²=p⁺p⁻c.
--- Statement only for deriving these identities from a ribbon category. For EGNO modular
--- data the inverse-entry identity gives the dual-row orthogonality; Ising.S_squared
--- checks the square directly in one category with self-dual labels.
-#check inverseEntry_eq_dual
-#check Ising.S_squared
+-- The complex cubic identities hold even when s̃ is singular. The algebraic
+-- proofs over an arbitrary algebraically closed field use modularity.
+#check FusionCenter.dualLabelMatrix_sq
+#check FusionCenter.dualLabelMatrix_twist
+#check FusionCenter.dualLabelMatrix_hopfLink_complex
+#check FusionCenter.hopfLink_twist_cube_complex
+#check FusionCenter.hopfLink_inverseTwist_cube_complex
+#check FusionCenter.hopfLinkMatrix_square_gauss
+#check FusionCenter.hopfLink_twist_cube
+#check FusionCenter.hopfLink_inverseTwist_cube
 
--- Corollary 3.1.8 and (3.1.15–18) · pp. 51–52. Statement only in general.
+-- Corollary 3.1.8 and (3.1.15–18) · pp. 51–52.
 -- p⁺,p⁻ ≠ 0. Choose compatible D²=p⁺p⁻ and ζ⁶=p⁺/p⁻. For s=s̃/D, s²=c,
 -- s⁴=1 and (st)³=ζ³s², giving the projective modular action.
+#check FusionCenter.positive_mul_negativeGaussSum
+#check FusionCenter.ribbonGlobalDimension_ne_zero_over
+#check FusionCenter.normalized_hopfLink_relations
 
 -- Remark 3.1.9 · p. 52. Dividing t by ζ lifts these relations to the ordinary
 -- SL₂(ℤ) presentation, after extension of the scalar field when necessary.
--- Remark 3.1.10 · p. 52. Statement only. For a Hermitian MTC over ℂ the normalized
--- s and t are unitary.
+#check FusionCenter.exists_oriented_modular_representation
 
--- Corollary 3.1.11 · p. 52. Statement only. The dimension-weighted loop about a simple
--- i-strand gives D²δᵢ₀ id. A free such loop gives D²=∑ dᵢ². Encircling oppositely
--- directed i,j strands gives zero unless i=j; then it is D²/dᵢ times cup after cap.
+-- Remark 3.1.10 · p. 52. For real D the normalized s and t are unitary
+-- over ℂ. The proof uses conjugation of the Hopf-link characters.
+#check FusionCenter.normalized_hopfLink_adjoint_mul
+#check FusionCenter.twist_adjoint_mul
+
+-- Corollary 3.1.11 · p. 52. The dimension-weighted loop about a simple i-strand
+-- gives D²δᵢ₀ id. A free such loop gives D²=∑ dᵢ². Encircling oppositely
+-- directed i,j strands gives zero unless i=j, when it is D²/dᵢ times cup after cap.
 -- In particular D=1/s₀₀.
+#check FusionCenter.dimension_encircling
+#check FusionCenter.dimension_encircling_pair_ne
+#check FusionCenter.dimension_encircling_pair
 #check globalDimension_mul_inverseVacuum
 
--- Theorem 3.1.12 · p. 53. Statement only for the full ribbon-category construction.
+-- Theorem 3.1.12 · p. 53. CatLib puts the scalar factor first in the tensor product.
 -- Evaluating a loop colored by xⱼ on a simple i-strand sends the fusion algebra
 -- K₀(C)⊗k isomorphically to functions I→k. Its value is sⱼᵢ/s₀ᵢ; multiplication on
--- functions is pointwise. EGNO realizes the normalized rows as an integral ring basis.
-#check ModularDatum.basis_apply
-#check normalizedFusionCharacter
+-- functions is pointwise. Over characteristic zero the integral row ring
+-- also supplies the basis of a modular datum.
+#check FusionCenter.hopfLinkEquiv
+#check FusionCenter.hopfLinkEquiv_entry
+#check FusionCenter.modularDatumOfRibbon
+#check FusionCenter.categorificationOfRibbon
 
 -- Proposition 3.1.13 · p. 54. For (Nᵢ)ₐᵦ=Nᵢᵦᵃ, conjugation by s diagonalizes Nᵢ,
 -- with diagonal entries sᵢₐ/s₀ₐ. In the simple basis s exchanges fusion multiplication
--- and convolution xᵢ*xⱼ=δᵢⱼxᵢ/s₀ᵢ. The check proves the matrix identity for modular data.
+-- and convolution xᵢ*xⱼ=δᵢⱼxᵢ/s₀ᵢ. The second check uses the book's orientation.
 #check fusionMatrix_conjugation
+#check FusionCenter.hopfLink_fusion_conjugation
 
 -- Theorem 3.1.14 · p. 54. Verlinde's sum ∑ᵣ sᵢᵣsⱼᵣsₖ*ᵣ/s₀ᵣ gives Nᵢⱼᵏ.
 -- Both normalizations are checked for EGNO's modular datum. Simultaneous dualization
 -- in the entries amounts to reindexing the summation by r ↦ r*.
 #check verlinde
 #check verlinde_normalized
+#check FusionCenter.hopfLink_verlinde
 
 -- Definition 3.1.15 · pp. 54–55. H=⊕ᵢ Vᵢ⊗Vᵢ*, dim H=D². The blocks Sᵢⱼ are
 -- the open Hopf-link diagrams (3.1.32) weighted by dᵢ/D; T acts diagonally by
 -- θⱼ⊗id. C connects the j-summand to j* by (3.1.34), including the negative twist.
 #check handleObject
+#check CatLib.ModularFunctor.handleCoevaluation
+#check CatLib.ModularFunctor.fusionMatrix_handleObject
 
 -- Theorem 3.1.16 · pp. 55–57. Statement only. On H, S²=C, C²=S⁴=θ_H⁻¹ and
 -- (ST)³=ζ³ S². The assertion “central in End H” on p. 55 needs restriction:
@@ -120,10 +163,13 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 -- S and T on this basis are the normalized s and diagonal t from (3.1.16) and (3.1.8).
 #check tensorRightHomEquiv
 
--- Theorem 3.1.19 (Vafa) · pp. 57–58. Statement only for the derivation of the exponent
--- matrix from the lantern relation and for the general categorical torsion result.
--- All twists θᵢ and the anomaly ζ are roots of unity. The following proves the arithmetic
--- step: a nonsingular integral system of monomial relations forces torsion.
+-- Theorem 3.1.19 (Vafa) · pp. 57–58. All twists and every anomaly satisfying
+-- ζ⁶=p⁺/p⁻ are roots of unity. CatLib derives the equations on fusion channels
+-- and bounds the order of p⁺/D using the determinant of the modular relations.
+#check Vafa.category_equations
+#check Vafa.simpleTwist_isOfFinOrder
+#check FusionCenter.normalizedGaussSum_pow_eq_one
+#check FusionCenter.anomaly_isOfFinOrder
 #check torsion_of_monomial_relations
 
 -- Remark 3.1.20 · pp. 58–59. Over ℂ write θᵢ=exp(2πiΔᵢ), ζ=exp(2πic/24).
@@ -133,6 +179,7 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 -- modular datum supplies a finite integral row ring, so each of its evaluation
 -- characters has integral values over ℤ.
 #check normalizedEntry_isIntegral
+#check FusionCenter.hopfLink_entry_isIntegral
 
 /-! ## 3.2. Example: Quantum double of a finite group -/
 
@@ -151,10 +198,18 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 #check FDRep.char_orthonormal
 #check Subgroup.index_centralizer_eq_ncard
 
--- Theorem 3.2.1 · pp. 61–62. Statement only. The double is modular with simples
+-- Theorem 3.2.1 · pp. 61–62. The double is modular with simples
 -- ([g],π) where π is irreducible over Z(g). Duality sends (g,π) to (g⁻¹,π*).
 -- The twist is χπ(g)/χπ(1); p⁺=p⁻=|G|. Its normalized s-entry at (g,π),(g′,τ) is
 -- ∑ₓ χπ(xg′⁻¹x⁻¹)χτ(x⁻¹g⁻¹x) / (|Z(g)||Z(g′)|), over x with xg′x⁻¹ ∈ Z(g).
+-- The center model works over ℂ even for twisted doubles. Specialize the
+-- cocycle to one. Statement only for identifying the dual label and converting
+-- the conjugate commuting-pair sum to the single sum over transporters above.
+#check TwistedGradedVec.centerRibbon_modular
+#check TwistedDouble.centerClassification
+#check TwistedDouble.twistScalar_label
+#check TwistedGradedVec.centerGaussSums
+#check TwistedDouble.orientedS_label
 #check doubleCharacterEntry
 #check FDRep.char_dual
 -- For abelian G all centralizers are G, giving χπ(g′⁻¹)χτ(g⁻¹)/|G|.
@@ -176,6 +231,11 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 -- dim_q(Vₙ)=[n+1] vanishes iff κ∣n+1. The divisibility step below holds for arbitrary
 -- q≠q⁻¹ using the order of q². Statement only for irreducibility and the trace computation.
 #check quantumInteger_eq_zero_iff
+-- On the surviving lines of the SU(2)ₖ model (κ=k+2) the ribbon trace
+-- is the sine quotient, strictly positive throughout the alcove.
+#check SlTwo.SU2.trace_line
+#check SlTwo.qdim_eq_div_sin
+#check SlTwo.qdim_pos
 
 -- Theorem 3.3.5 · pp. 63–64. Statement only. For κ≥h∨ (in particular the interior
 -- levels considered in the text), the Weyl quantum dimension is zero exactly when
@@ -204,6 +264,9 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 -- splits as a sum of open-alcove Vν with fusion multiplicities, plus Z of quantum
 -- dimension zero. Objects of zero quantum dimension in the whole category do not form
 -- the ideal used below.
+-- At level two the quantum tensor product descends to the trace quotient.
+#check VerlindeTwo.Summand.tensorPair
+#check VerlindeTwo.Summand.lineDecomposition
 
 -- Definition 3.3.11 · p. 66. A tilting module T and its dual both have finite filtrations
 -- by Weyl modules (the book calls these composition series; Weyl factors can be reducible).
@@ -225,6 +288,9 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 
 -- Lemma 3.3.16 · p. 67. Statement only. The negligible tiltings are precisely finite
 -- sums of Tλ with λ outside the alcove, allowing multiplicities and the empty sum.
+-- The dimension criterion is proved for a finite sum of indecomposables
+-- in a locally finite abelian ribbon category over an algebraically closed field.
+#check negligibleObject_biproduct_iff
 
 -- Definition 3.3.17 · p. 67. An arrow f is negligible when tr(fg)=0 for every return
 -- map g. This includes every arrow to or from a negligible object.
@@ -232,17 +298,32 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 #check negligibleObject_iff_id
 
 -- Lemma 3.3.18 · p. 67. Negligible morphisms form an ideal under composition on
--- either side. Statement only for duals and tensor products of negligible morphisms
--- and for closure of negligible objects under duals, tensoring and direct summands.
+-- either side, duals and tensor products. The object ideal is closed under
+-- both duals, tensoring and direct summands, without semisimplicity.
 #check NegligibleMorphism.comp
 #check NegligibleMorphism.precomp
+#check NegligibleMorphism.rightMate
+#check NegligibleMorphism.leftMate
+#check NegligibleMorphism.tensorRight
+#check NegligibleMorphism.tensorLeft
+#check NegligibleObject.rightDual
+#check NegligibleObject.leftDual
+#check NegligibleObject.tensorRight
+#check NegligibleObject.tensorLeft
+#check NegligibleObject.of_retract
 
 -- Definition 3.3.19 · p. 67. Cⁱⁿᵗ has the same objects as the tilting category, with
 -- arrows modulo negligible morphisms. The congruence below constructs this quotient on
--- any linear ribbon category. Statement only for the tilting specialization: negligible
--- objects become zero, and the quotient is a split semisimple abelian ribbon category
--- with positive dimensions on nonzero objects.
+-- a linear ribbon category. Negligible objects become zero. CatLib constructs
+-- a spherical quotient with nondegenerate trace. Statement only for the general
+-- tilting specialization, its abelian ribbon structure and positivity.
 #check quotient_eq_iff_negligible
+#check isZero_project_iff_negligible
+#check PivotalStructure.sphericalQuotient
+#check PivotalStructure.sphericalQuotient_nondegenerate
+-- For the level-two sl₂ model the trace quotient is a fusion category of rank three.
+#check VerlindeTwo.Summand.fusion
+#check VerlindeTwo.Summand.rank
 
 -- Theorem 3.3.20 · pp. 67–68. Statement only. The quotient is modular, with simples
 -- indexed by the open alcove. The normalized s is the alternating sum
@@ -263,6 +344,13 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 -- character matrices agree after dividing the diagonal twist by ζ.
 #check slTwoS
 #check slTwoS_symm
+-- The recoupling construction gives these modular categories for every k≥0.
+-- Its identification with the general tilting quotient is a separate question.
+#check SlTwo.SU2.modular
+#check SlTwo.SU2.normalizedS_eq
+#check SlTwo.SU2.twist_line
+#check SlTwo.SU2.multiplicity
+#check SlTwo.verlinde
 -- At level 2 (κ=4), reordering the Ising labels and dividing the EGNO matrix by 2
 -- gives exactly the three-by-three sine table. This identifies the S entries.
 #check slTwoS_level_two_eq_ising

@@ -26,18 +26,24 @@ scope of its Lean type.
 
 ## Where the proofs live
 
-* Chapters 1–2 start with Mathlib's monoidal, braided and rigid categories. `CatLib.CategoryTheory.CoherentFamily`
-  constructs the category of coherent families, and `CatLib.TensorCategory.Ribbon.SimpleDimension`
-  proves nonvanishing of a split simple object's ribbon dimension. The general Drinfeld–Kohno equivalence and the
-  ribbon-tangle evaluation theorem are recorded as statements.
-* Chapter 3 derives diagonalization and the normalized Verlinde formula in `CatLib.Modular.Verlinde`
-  from the integral basis and character table of a `ModularDatum`. It also compares the level-two sine matrix with the categorical Ising
-  example. Constructing the full datum for an arbitrary BK modular category, the
-  quantum double, and the root-of-unity tilting quotient requires further proofs.
-* Chapters 4–5 check surgery normalizations, sewing calculations, and the relation
-  between rigid and weak duals. Kirby invariance, Turaev's field theory and the
-  Moore–Seiberg reconstruction remain statement-only entries.
-* Chapters 6–7 check examples of logarithmic monodromy, affine-current cocycles,
-  and coinvariants. The comparison of topological with analytic modular functors,
-  WZW factorization and the determinant-line central charge theorem await full proofs.
+* Chapters 1–2 use CatLib's strictification, quantum group and ribbon infrastructure.
+  `CatLib.LieTheory.EnvelopingAlgebra.SplitCasimir` proves the infinitesimal braid relation.
+  `CatLib.TensorCategory.Ribbon.DrinfeldComparison` accounts for the direction of ψ.
+  The analytic KZ construction, Drinfeld–Kohno equivalence and ribbon-tangle
+  evaluation theorem remain open.
+* In Chapter 3 the book reverses the first Hopf-link color and uses the positive
+  twist. `CatLib.Modular.OrientedHopfLink` proves the modular relations and their
+  linear lift in this convention. `ComplexHopfLink` proves the complex cubic
+  identities before imposing invertibility. `EncirclingProjector` and `HopfLinkEquiv`
+  give the two-strand projector and the scalar-extended fusion algebra.
+  The finite group double uses the center of graded vector spaces. The general
+  tilting quotient is open, with separate results for the negligible ideal,
+  the level-two quantum trace quotient and the SU(2) categories at every level.
+* Chapters 4–5 use the modular-group presentation, the handle vacuum, sewing
+  calculations and corepresentability of finite-support functors. Kirby invariance,
+  Turaev's field theory and the Moore–Seiberg reconstruction remain open.
+* Chapters 6–7 check dual insertion at infinity, current-algebra coinvariants
+  modulo an ideal and continuity for Tate lattices. The comparison of topological
+  and analytic modular functors, WZW factorization and the determinant-line
+  central charge theorem await full proofs.
 -/

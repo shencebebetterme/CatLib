@@ -26,6 +26,12 @@ The right-associated tensor product ends in the tensor unit (Corollary 5.5.4). -
 def surfaceBlock (H : C) (g : ℕ) (labels : List C) : Type v :=
   𝟙_ C ⟶ (List.replicate g H ++ labels).foldr (· ⊗ ·) (𝟙_ C)
 
+/-- Moving the left dual label at infinity to the source identifies the genus-zero
+block with morphisms from the corresponding outgoing label (BK Remark 6.4.5). -/
+def blockWithDualAtInfinity (W Y : C) [HasLeftDual W] :
+    (𝟙_ C ⟶ (ᘁW) ⊗ Y) ≃ (W ⟶ Y) :=
+  (tensorLeftHomEquiv (𝟙_ C) (ᘁW) W Y).symm.trans (ρ_ W).homFromEquiv
+
 /-- In the separating sewing of Example 5.4.2, `A i` and `B i` are the two component
 blocks with paired labels along the cut. A gluing equivalence `sew` to the uncut block
 `W` expresses its dimension as a sum of products, one product per simple label. -/

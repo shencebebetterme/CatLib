@@ -1,6 +1,10 @@
 module
 
 public import CatLib.ModularFunctor.SurfaceBlocks
+public import CatLib.ModularFunctor.HandleBlocks
+public import CatLib.Modular.ProjectiveActionOver
+public import CatLib.CategoryTheory.Semisimple.FiniteFunctorAdjoint
+public import CatLib.CategoryTheory.Semisimple.SupportedFunctor
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.ModularFunctor.SurfaceInvariants
 public import CatLib.CategoryTheory.CoherentFamily
@@ -9,6 +13,7 @@ public import CatLib.Modular.Basic
 public import CatLib.TensorCategory.Ribbon.Basic
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.CategoryTheory.Endomorphism
+public import Mathlib.CategoryTheory.Monoidal.Free.Coherence
 
 /-! # Chapter 5. Modular Functors
 
@@ -48,6 +53,7 @@ discussion resumes in the middle of 5.1.5 on p. 95.
 -- Example 5.1.5 · pp. 94–95. Γ₁ ≅ SL₂(ℤ). In its presentation on s,t the cubic
 -- relation alone implies s²t = ts². Meridian and longitude twists also generate it.
 #check square_commutes_of_torus_relation
+#check CatLib.ModularGroupPresentation.existsUnique_hom
 -- Definition 5.1.6 · p. 95. An extended surface has one oriented circle parameterization
 -- per boundary component; genus is calculated after capping. On reversal use the
 -- opposite circle orientation in the parameterization. Maps respect parameterizations.
@@ -117,10 +123,15 @@ discussion resumes in the middle of 5.1.5 on p. 95.
 
 /-! ## 5.3. Ribbon categories via the Hom spaces -/
 
--- Lemma 5.3.1 · p. 108. Statement only for existence: additive functors from the
--- split semisimple category to finite-dimensional vector spaces are exact, and finite
--- support on simple labels gives corepresentability (representability contravariantly).
+-- Lemma 5.3.1 · p. 108. Additive functors from a semisimple abelian category are exact.
+-- A linear functor to finite-dimensional vector spaces, nonzero on only finitely many
+-- split simple classes, is naturally Hom(T,–); the classes themselves can be infinite.
+-- Applying the same statement to the opposite split semisimple category represents a
+-- contravariant functor by Hom(–,T).
 -- Once corepresented, transformations F → F′ correspond to arrows X_F′ → X_F.
+#check CatLib.Semisimple.exact_of_semisimple
+#check CatLib.Semisimple.corepresentable_of_finiteSupport
+#check CatLib.Semisimple.corepresentedNatEquiv
 #check Functor.CorepresentableBy.uniqueUpToIso
 #check Coyoneda.fullyFaithful
 
@@ -162,8 +173,12 @@ def SemisimpleWeakRigidityQuestion (C : Type*) [Category* C] [Abelian C] [Monoid
 -- with dim⟨Vᵢ,Vⱼ⟩ = δᵢ,ⱼ* and R ≅ ⨁ᵢ Vᵢ ⊠ Vᵢ*. EGNO proves the involution under
 -- the stronger hypothesis that the starting category is already fusion.
 #check fusionDualClass_involutive
+#check fusionMultiplicity_unit
 -- Lemma 5.3.10 · p. 113. Statement only. All composites of the flattening maps
 -- (5.3.10) from a nested tensor word to the flat word agree.
+-- For the structural maps of an already constructed monoidal category, the coherence
+-- theorem gives a unique composite in the free monoidal category on the letters.
+#check FreeMonoidalCategory.subsingleton_hom
 -- Lemma 5.3.11 · p. 114. Statement only. Flattening A ⊗ (𝟙 ⊗ B) and deleting the
 -- unit commute in the reconstruction from MS data.
 -- Corollary 5.3.12 · p. 114. Statement only for the reconstruction: the unitors
@@ -208,9 +223,12 @@ def SemisimpleWeakRigidityQuestion (C : Type*) [Category* C] [Abelian C] [Monoid
 -- Corollary 5.5.4 · p. 123. Statement only for the action. With p⁺ = p⁻, Γ′g,n
 -- acts on Hom(𝟙,H^⊗g ⊗ W₁ ⊗ ⋯ ⊗ Wₙ). For g=n=1 it is the action of 3.1.17.
 #check surfaceBlock
+#check handleObject
+#check surfaceBlock_verlinde
 -- Remark 5.5.5 · p. 123. For arbitrary multiplicative central charge the action is
--- projective. EGNO's algebraic modular datum stores the torus cubic relation up to scalar.
-#check ModularDatum.cubic
+-- projective. For the unmarked torus CatLib constructs the homomorphism to PGL on
+-- simple labels, sending T to the inverse twist in its matrix convention.
+#check CatLib.FusionCenter.exists_ribbonProjectiveRepresentation_over
 
 /-! ## 5.6. Towers of groupoids -/
 
@@ -303,6 +321,7 @@ example {I : Type*} [DecidableEq I] (boundary : Finset I) (a b : I) :
 -- ratio when rigid (with the chapter's nondegeneracy convention). In the lifted
 -- Lego presentation γ is central (MF10) and the square relation in MF8 gains γ⁻¹.
 #check modularGaussSum
+#check CatLib.FusionCenter.positive_mul_negativeGaussSum
 
 /-! ## 5.8. From 2D MF to 3D TQFT -/
 
