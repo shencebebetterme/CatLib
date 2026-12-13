@@ -30,6 +30,7 @@ public import CatLib.FusionCategory.Frobenius.CayleyCycle
 public import CatLib.FusionCategory.Frobenius.CayleyIdentity
 public import CatLib.FusionCategory.Frobenius.CayleyOmega
 public import CatLib.FusionCategory.Frobenius.CayleyRows
+public import CatLib.FusionCategory.Frobenius.CenterInputs
 public import CatLib.FusionCategory.Frobenius.CentralPoint
 public import CatLib.FusionCategory.Frobenius.ChangeEntries
 public import CatLib.FusionCategory.Frobenius.CharacterPlace
@@ -189,6 +190,7 @@ public import CatLib.FusionCategory.Frobenius.MiddleProjector
 public import CatLib.FusionCategory.Frobenius.MixedInvariant
 public import CatLib.FusionCategory.Frobenius.MixedOrbit
 public import CatLib.FusionCategory.Frobenius.MixedTuple
+public import CatLib.FusionCategory.Frobenius.ModularPullback
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.NormalizedVertices
@@ -233,6 +235,7 @@ public import CatLib.FusionCategory.Frobenius.PullFrames
 public import CatLib.FusionCategory.Frobenius.RadialPolynomial
 public import CatLib.FusionCategory.Frobenius.RealizeLimit
 public import CatLib.FusionCategory.Frobenius.RealizeSlots
+public import CatLib.FusionCategory.Frobenius.RecoupledCenter
 public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
 public import CatLib.FusionCategory.Frobenius.RibbonRealization

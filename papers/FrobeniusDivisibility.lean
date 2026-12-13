@@ -57,6 +57,13 @@ theorem theorem11_of_local_constructions (h : LocalConstructions) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   divisibility_of_local_constructions h C s X u
 
+/-- The recoupling presentation, braided ribbon, modularity and dimension
+comparison are constructed from the spherical center. The remaining inputs
+on this one model are the high characters, braid expansion and compatible lifts. -/
+theorem theorem11_of_center_inputs (h : AllCenterInputs) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  divisibility_of_center_inputs h C s X u
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -565,6 +572,14 @@ representing object and central action. The scalar lifts follow from
 #check DiagonalObject.HasTransfer.contractive
 #check DiagonalObject.exceptional_of_lattices
 #check BraidCoordinates.exceptional_of_characters
+#check trace_pullback
+#check dimension_pullback
+#check nondegenerate_pullback
+#check modular_pullback
+#check RecoupledCenter.modular
+#check RecoupledCenter.dimension
+#check exceptional_of_center_inputs
+#check divisibility_of_center_inputs
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

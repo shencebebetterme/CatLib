@@ -63,6 +63,7 @@ end
 #print axioms Palcoux.theorem11_iff_central_bounds
 #print axioms Palcoux.theorem11_of_exceptional_traces
 #print axioms Palcoux.theorem11_of_local_constructions
+#print axioms Palcoux.theorem11_of_center_inputs
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -516,6 +517,14 @@ end
 #print axioms DiagonalObject.HasTransfer.contractive
 #print axioms DiagonalObject.exceptional_of_lattices
 #print axioms BraidCoordinates.exceptional_of_characters
+#print axioms trace_pullback
+#print axioms dimension_pullback
+#print axioms nondegenerate_pullback
+#print axioms modular_pullback
+#print axioms RecoupledCenter.modular
+#print axioms RecoupledCenter.dimension
+#print axioms exceptional_of_center_inputs
+#print axioms divisibility_of_center_inputs
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved
