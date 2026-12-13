@@ -580,6 +580,15 @@ representing object and central action. The scalar lifts follow from
 #check RecoupledCenter.dimension
 #check exceptional_of_center_inputs
 #check divisibility_of_center_inputs
+#check FusionTree.WordLattice.dual_coordinate
+#check FusionTree.Box.comp_le
+#check FusionTree.Box.tensor_le
+#check FusionTree.Box.trace_le
+#check FusionTree.Box.test
+#check FusionTree.Exterior.word_lattice
+#check FusionTree.Exterior.covers
+#check FusionTree.Exterior.supports
+#check FusionTree.Exterior.sums_le
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

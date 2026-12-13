@@ -525,6 +525,15 @@ end
 #print axioms RecoupledCenter.dimension
 #print axioms exceptional_of_center_inputs
 #print axioms divisibility_of_center_inputs
+#print axioms FusionTree.WordLattice.dual_coordinate
+#print axioms FusionTree.Box.comp_le
+#print axioms FusionTree.Box.tensor_le
+#print axioms FusionTree.Box.trace_le
+#print axioms FusionTree.Box.test
+#print axioms FusionTree.Exterior.word_lattice
+#print axioms FusionTree.Exterior.covers
+#print axioms FusionTree.Exterior.supports
+#print axioms FusionTree.Exterior.sums_le
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

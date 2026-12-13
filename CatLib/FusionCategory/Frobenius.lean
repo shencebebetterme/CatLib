@@ -97,10 +97,17 @@ public import CatLib.FusionCategory.Frobenius.DiagonalInterval
 public import CatLib.FusionCategory.Frobenius.DiagonalWords
 public import CatLib.FusionCategory.Frobenius.DiagramCriterion
 public import CatLib.FusionCategory.Frobenius.DiagramPlace
+public import CatLib.FusionCategory.Frobenius.DualCoordinate
 public import CatLib.FusionCategory.Frobenius.EdgeResolution
 public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
 public import CatLib.FusionCategory.Frobenius.ExtendedBalance
 public import CatLib.FusionCategory.Frobenius.ExtendedPair
+public import CatLib.FusionCategory.Frobenius.ExteriorBounds
+public import CatLib.FusionCategory.Frobenius.ExteriorLattice
+public import CatLib.FusionCategory.Frobenius.ExteriorSource
+public import CatLib.FusionCategory.Frobenius.ExteriorSums
+public import CatLib.FusionCategory.Frobenius.ExteriorTest
+public import CatLib.FusionCategory.Frobenius.ExteriorWords
 public import CatLib.FusionCategory.Frobenius.FiltrationLift
 public import CatLib.FusionCategory.Frobenius.FiniteAlgebraCrossing
 public import CatLib.FusionCategory.Frobenius.FiniteBasis
