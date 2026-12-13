@@ -8,7 +8,7 @@ public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 
 For points x : A → X and y : B → Y the universal map `pair x y` has source
 the representable associated to A ⊗ B. These maps determine morphisms out
-of the product, also after applying a colimit-preserving functor.
+of the product, also after applying a functor preserving filtered colimits.
 -/
 
 @[expose] public section
@@ -64,7 +64,23 @@ instance pair_id_isIso (A B : C) :
     pair x y ≫ (extend (factors X)).map g = pair x (y ≫ g) := by
   rw [pair, pair, Category.assoc, leg_post]
 
-variable {E : Type v} [Category.{u} E] (G : Ind C ⥤ E) [PreservesColimits G] {W : E}
+/-- Every point of a tensor product factors through two finite stages. -/
+theorem exists_pair {S : C} (f : (J).obj S ⟶ product X Y) :
+    ∃ (A B : C) (x : (J).obj A ⟶ X) (y : (J).obj B ⟶ Y) (v : S ⟶ A ⊗ B),
+      (J).map v ≫ pair x y = f := by
+  let : IsFinitelyPresentable.{u} ((J).obj S) :=
+    isFinitelyPresentable_iff_preservesFilteredColimitsOfSize.mpr (preservesFiltered S)
+  obtain ⟨b, g, h⟩ := IsFinitelyPresentable.exists_hom_of_isColimit
+    ((J).pointwiseLeftKanExtensionIsPointwiseLeftKanExtension (factors X) Y) f
+  obtain ⟨a, v, hv⟩ := IsFinitelyPresentable.exists_hom_of_isColimit
+    (isColimitOfPreserves ((evaluation C (Ind C)).obj b.left)
+      ((J).pointwiseLeftKanExtensionIsPointwiseLeftKanExtension left X)) g
+  change (J).obj S ⟶ (J).obj (a.left ⊗ b.left) at v
+  refine ⟨a.left, b.left, a.hom, b.hom, (J).preimage v, ?_⟩
+  rw [Functor.map_preimage, pair, ← Category.assoc]
+  exact (congrArg (· ≫ leg (factors X) b.hom) hv).trans h
+
+variable {E : Type v} [Category.{u} E] (G : Ind C ⥤ E) [PreservesFilteredColimits G] {W : E}
 
 /-- Testing a morphism by points in each tensor factor. -/
 theorem pair_ext {f g : G.obj (product X Y) ⟶ W}

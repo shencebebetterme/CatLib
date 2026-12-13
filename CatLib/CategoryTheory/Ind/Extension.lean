@@ -8,7 +8,7 @@ public import Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLim
 
 The pointwise left Kan extension evaluates at X by taking a colimit over
 the representable points of X. We use its universal property also after a
-colimit-preserving functor, for example evaluation in a functor category.
+functor preserving filtered colimits, for example evaluation in a functor category.
 -/
 
 @[expose] public section
@@ -42,7 +42,7 @@ instance leg_id_isIso (A : C) : IsIso (leg F (𝟙 ((J).obj A))) := by
   erw [leg, (extend F).map_id, Category.comp_id]
   exact ((J).pointwiseLeftKanExtensionIsPointwiseLeftKanExtension F ((J).obj A)).isIso_hom_app
 
-variable {E : Type w} [Category.{u} E] (G : D ⥤ E) [PreservesColimits G] {Z : E}
+variable {E : Type w} [Category.{u} E] (G : D ⥤ E) [PreservesFilteredColimits G] {Z : E}
 
 /-- A map out of the extended functor is determined by its values on legs. -/
 theorem leg_ext {f g : G.obj ((extend F).obj X) ⟶ Z}

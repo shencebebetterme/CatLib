@@ -87,18 +87,30 @@ end
 
 section
 open scoped CatLib.IndTensor
-open BraidCoinvariants.IndAlgebra
+open BraidCoinvariants.IndAlgebra CategoryTheory.MonoidalCategory
 variable {C : Type} [SmallCategory C] [FusionCategory ℂ C] [BraidedCategory C] (X : C)
 
 example : IsCommMonObj (total X) := inferInstance
 
 example (V : Ind C) : Projective (Hochschild.freeBimod (total X) V) :=
   Hochschild.coinvariant_free_projective X V
+
+example (p : PivotalStructure C) :
+    Limits.PreservesFiniteColimits (Hochschild.indTrace p (total X)) :=
+  Hochschild.indTrace_rightExact p _
+
+noncomputable example (p : PivotalStructure C) (V : Ind C) :
+    (Hochschild.indTrace p (total X)).obj (Hochschild.freeBimod (total X) V) ≃ₗ[ℂ]
+      (𝟙_ (Ind C) ⟶ total X ⊗ V) :=
+  Hochschild.coinvariant_trace_free p X V
 end
 
 #print axioms BraidCoinvariants.IndAlgebra.columnsEquiv_product
 #print axioms Hochschild.coinvariant_resolutions
 #print axioms Hochschild.traceFunctor_free
+#print axioms Hochschild.coinvariant_trace_free
+#print axioms Hochschild.indTrace_rightExact
+#print axioms Hochschild.derivedTraceZero
 #print axioms FullFiber.localChainsThree
 #print axioms ColoredBraid.ContentGrading.high_degree_zero
 #print axioms invariant_of_epic_mul

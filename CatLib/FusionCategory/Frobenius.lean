@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.Frobenius.FiniteAlgebraCrossing
 public import CatLib.FusionCategory.Frobenius.HochschildPeriod
 public import CatLib.FusionCategory.Frobenius.IndBimodule
 public import CatLib.FusionCategory.Frobenius.IndColumns
+public import CatLib.FusionCategory.Frobenius.IndTrace
 public import CatLib.FusionCategory.Frobenius.IntegralTensors
 public import CatLib.FusionCategory.Frobenius.InvariantFiniteness
 public import CatLib.FusionCategory.Frobenius.InvariantProjection

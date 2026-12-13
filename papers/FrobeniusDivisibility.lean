@@ -158,6 +158,10 @@ The homological localization and the four-point period argument are open.
 #check ColoredBraid.high_degree_mem_range
 #check FullFiber.modular_high_degree
 #check BraidCoinvariants.exists_power_smul_mem_columns_of_fiber
+#check IndTensor.exists_pair
+#check IndTensor.rotation_pair
+#check IndTensor.rotation_twice
+#check IndTensor.rotation_tensor
 #check Hochschild.traceFunctor
 #check Hochschild.traceFunctor_free
 #check Hochschild.traceFunctor_free_map
@@ -165,6 +169,12 @@ The homological localization and the four-point period argument are open.
 #check Hochschild.bimod_exact_iff
 #check Hochschild.coinvariant_free_projective
 #check Hochschild.coinvariant_resolutions
+#check Hochschild.Rotation.trace_balance
+#check Hochschild.Rotation.traceFreeIso
+#check Hochschild.indTrace_rightExact
+#check Hochschild.coinvariant_trace_free
+#check Hochschild.derivedTraceIso
+#check Hochschild.derivedTraceZero
 #check Ordered.invariantEquiv
 #check Ordered.boundaryOne_chainOne
 #check Ordered.boundaryOne_compareOne

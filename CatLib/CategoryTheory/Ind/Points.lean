@@ -73,16 +73,20 @@ def desc (s : ∀ (A : C), ((J).obj A ⟶ X) → ((J).obj A ⟶ Y))
   rw [points_post, desc, Functor.map_preimage]
   simp
 
-/-- A representable remains finitely presentable in the ind-completion. -/
-theorem compact (A : C) : IsFinitelyPresentable.{0} ((J).obj A) := by
+/-- Evaluation on a representable commutes with filtered colimits. -/
+theorem preservesFiltered (A : C) :
+    PreservesFilteredColimits (coyoneda.obj (op ((J).obj A))) := by
   let e : coyoneda.obj (op ((J).obj A)) ≅
       Ind.inclusion C ⋙ (evaluation _ _).obj (op A) :=
     NatIso.ofComponents (fun X => (points A X).toIso)
       (fun f => by ext x; exact points_post x f)
-  have : PreservesFilteredColimits (coyoneda.obj (op ((J).obj A))) := by
-    constructor
-    intro I _ _
-    exact preservesColimitsOfShape_of_natIso e.symm
+  constructor
+  intro I _ _
+  exact preservesColimitsOfShape_of_natIso e.symm
+
+/-- A representable remains finitely presentable in the ind-completion. -/
+theorem compact (A : C) : IsFinitelyPresentable.{0} ((J).obj A) := by
+  let := preservesFiltered A
   rw [isFinitelyPresentable_iff_preservesFilteredColimitsOfSize]
   exact preservesSmallestFilteredColimits_of_preservesFilteredColimits _
 
