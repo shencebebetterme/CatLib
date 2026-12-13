@@ -54,11 +54,11 @@ theorem essentiallySmall (C : Type*) [Category* C] [FusionCategory ℂ C] :
     (IsMultifusionCategory.semisimple (k := ℂ) ((fromSkeleton C).obj X)).exists_rep_decomposition
   exact ⟨⟨n, V⟩, toSkeleton_eq_iff.mpr ⟨iso.symm⟩⟩
 
-/-- It suffices to establish intrinsic divisibility in the universes of
-CatLib's matrix Deligne product. -/
-theorem divisibility_of_standard
-    (h : ∀ (E : Type 1) [Category.{0} E] [FusionCategory ℂ E], Divisibility E)
-    (C : Type*) [Category* C] [FusionCategory ℂ C] : Divisibility C := by
+/-- Transport the fusion structure to a linear tensor model in the universes
+of CatLib's matrix Deligne product. -/
+theorem exists_standard_model (C : Type*) [Category* C] [FusionCategory ℂ C] :
+    ∃ (D : Type 1) (_ : Category.{0} D) (_ : FusionCategory ℂ D) (e : C ≌ D),
+      e.functor.Linear ℂ ∧ Nonempty e.functor.Monoidal := by
   let := essentiallySmall C
   let E : C ≌ ULift.{1} (SmallModel.{0} C) := (equivSmallModel C).trans ULift.equivalence
   let e := Monoidal.equivalenceTransported E
@@ -71,6 +71,14 @@ theorem divisibility_of_standard
   let : e.functor.Linear ℂ := Equivalence.inverseLinear (R := ℂ) e.symm
   let : e.symm.functor.Monoidal := inferInstanceAs e.inverse.Monoidal
   let := FusionCategory.ofMonoidalEquivalence ℂ e.symm
+  exact ⟨_, inferInstance, inferInstance, e, inferInstance, ⟨inferInstance⟩⟩
+
+/-- It suffices to establish intrinsic divisibility in the universes of
+CatLib's matrix Deligne product. -/
+theorem divisibility_of_standard
+    (h : ∀ (E : Type 1) [Category.{0} E] [FusionCategory ℂ E], Divisibility E)
+    (C : Type*) [Category* C] [FusionCategory ℂ C] : Divisibility C := by
+  obtain ⟨D, c, f, e, lin, ⟨mon⟩⟩ := exists_standard_model C
   exact Divisibility.of_equivalence e (h _)
 
 end CatLib.Frobenius
