@@ -7,12 +7,16 @@ public import CatLib.CategoryTheory.Semisimple.FiniteFunctorAdjoint
 public import CatLib.CategoryTheory.Semisimple.SupportedFunctor
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.ModularFunctor.SurfaceInvariants
+import CatLib.ModularFunctor.TorusExtension
 public import CatLib.CategoryTheory.CoherentFamily
 public import CatLib.FusionCategory.Grothendieck.FusionDuality
 public import CatLib.Modular.Basic
 public import CatLib.TensorCategory.Ribbon.Basic
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.CategoryTheory.Endomorphism
+import CatLib.LinearAlgebra.LagrangianSum
+import CatLib.TensorCategory.Pivotal.SemisimpleTraces
+import Mathlib.Logic.Equiv.Sum
 public import Mathlib.CategoryTheory.Monoidal.Free.Coherence
 
 /-! # Chapter 5. Modular Functors
@@ -67,6 +71,7 @@ discussion resumes in the middle of 5.1.5 on p. 95.
 -- vectors, and negate the vectors when reversing orientation.
 -- Example 5.1.11 · p. 96. Statement only. Γ₁,₁ has presentation ⟨s,t | (st)³=s²⟩;
 -- s² is central and s⁴ is the inverse boundary twist.
+#check square_commutes_of_torus_relation
 -- Example 5.1.12 · p. 97. Statement only. Compactly supported mapping classes of the
 -- plane with n tangent-marked points form the framed braid group ℤⁿ ⋊ Bₙ, with the
 -- braid permuting coordinates.
@@ -148,6 +153,7 @@ discussion resumes in the middle of 5.1.5 on p. 95.
 -- composition, and exchange by braiding. These satisfy all seven MS axioms.
 #check tensorLeftHomEquiv
 #check RibbonStructure
+#check rigidWeakDual
 -- Definition 5.3.4 · p. 111. A weak dual corepresents X ↦ Hom(𝟙,V⊗X). Weak rigidity
 -- requires this assignment to give a contravariant equivalence. Applying the Hom
 -- equivalence to the identity supplies a coevaluation. Rigidity supplies weak duals.
@@ -169,6 +175,10 @@ def SemisimpleWeakRigidityQuestion (C : Type*) [Category* C] [Abelian C] [Monoid
 -- Theorem 5.3.8 · pp. 111–116. Statement only. The formulas (5.3.3)–(5.3.7)
 -- give MS data for any semisimple weakly ribbon category. Conversely every MS datum
 -- arises this way; duality and tensor product are recovered by corepresenting blocks.
+-- Finite semisimplicity supplies the corepresentability step; rigid duals
+-- give the expected representing objects when they already exist.
+#check Semisimple.corepresentable
+#check rigidWeakDual
 -- Lemma 5.3.9 · p. 112. Statement only (MS data). There is an involution i ↦ i*
 -- with dim⟨Vᵢ,Vⱼ⟩ = δᵢ,ⱼ* and R ≅ ⨁ᵢ Vᵢ ⊠ Vᵢ*. EGNO proves the involution under
 -- the stronger hypothesis that the starting category is already fusion.
@@ -181,6 +191,8 @@ def SemisimpleWeakRigidityQuestion (C : Type*) [Category* C] [Abelian C] [Monoid
 #check FreeMonoidalCategory.subsingleton_hom
 -- Lemma 5.3.11 · p. 114. Statement only. Flattening A ⊗ (𝟙 ⊗ B) and deleting the
 -- unit commute in the reconstruction from MS data.
+-- For structural unitors and associators of an existing monoidal category this is the triangle.
+#check MonoidalCategory.triangle
 -- Corollary 5.3.12 · p. 114. Statement only for the reconstruction: the unitors
 -- obtained from (5.3.13) obey the triangle. The required equation in Mathlib is:
 #check MonoidalCategory.triangle
@@ -188,9 +200,14 @@ def SemisimpleWeakRigidityQuestion (C : Type*) [Category* C] [Abelian C] [Monoid
 -- category with V** ≅ V, project id ⊗ i_Vᵢ : Vᵢ* → (Vᵢ* ⊗ Vᵢ) ⊗ Vᵢ* onto the
 -- unit channel of the first pair. The resulting aᵢ : 𝟙 → Vᵢ* ⊗ Vᵢ is nonzero
 -- for every i iff the category is rigid.
+-- In an already rigid semisimple category, an isomorphism of a simple to its
+-- double dual has nonzero left quantum trace (EGNO, Proposition 4.8.4).
+#check leftQuantumTrace_ne_zero_of_semisimple
 -- Proposition 5.3.14 · p. 116. Statement only. If sewing on the reconstructed Hom
 -- blocks is contraction by a single e : ⨁ᵢ Vᵢ* ⊗ Vᵢ → 𝟙, its restrictions give
 -- evaluations making the semisimple weakly ribbon category rigid.
+-- In the forward direction an exact dual pairing corepresents the two-point block.
+#check rigidWeakDual
 
 /-! ## 5.4. Modular functors in genus zero and tensor categories -/
 
@@ -202,6 +219,7 @@ def SemisimpleWeakRigidityQuestion (C : Type*) [Category* C] [Abelian C] [Monoid
 -- a nondegenerate genus-zero MF. For a cut surface, sum over labelings of cuts and
 -- tensor the block for each complementary sphere, as in (5.4.4).
 #check CoherentFamily.coverEquivalence
+#check blockWithDualAtInfinity
 -- Example 5.4.2 · pp. 118–119. On the four-holed sphere F identifies
 -- ⨁ᵢ ⟨A,B,Vᵢ⟩ ⊗ ⟨Vᵢ*,C,D⟩ with ⟨A,B,C,D⟩; Z then gives ⟨D,A,B,C⟩.
 -- Taking dimensions gives the sum of products of the two three-point multiplicities.
@@ -214,6 +232,9 @@ def SemisimpleWeakRigidityQuestion (C : Type*) [Category* C] [Abelian C] [Monoid
 -- Hom(A*,H) by 3.1.17. Conversely a nondegenerate extended MF on a semisimple
 -- abelian C whose reconstructed monoidal structure is rigid makes C modular with
 -- p⁺ = p⁻ and finitely many simple classes.
+-- Vacuum torus and dimensions of the proposed higher-genus blocks.
+#check FusionCenter.exists_ribbonProjectiveRepresentation_over
+#check surfaceBlock_verlinde
 #check RibbonStructure.IsModular
 -- Lemma 5.5.2 · pp. 120–123. Statement only. Write S ∈ Aut(H) as blocks
 -- Sⱼᵢ : Vᵢ⊗Vᵢ* → Vⱼ⊗Vⱼ*. The twice-holed torus relation MF9 is equivalent to the
@@ -225,6 +246,7 @@ def SemisimpleWeakRigidityQuestion (C : Type*) [Category* C] [Abelian C] [Monoid
 #check surfaceBlock
 #check handleObject
 #check surfaceBlock_verlinde
+#check FusionCenter.exists_ribbonProjectiveRepresentation_over
 -- Remark 5.5.5 · p. 123. For arbitrary multiplicative central charge the action is
 -- projective. For the unmarked torus CatLib constructs the homomorphism to PGL on
 -- simple labels, sending T to the inverse twist in its matrix convention.
@@ -249,6 +271,8 @@ example {I : Type*} [DecidableEq I] (boundary : Finset I) (a b : I) :
 -- functors to T_(S∖{a,b}), with the same compatibility and associativity.
 -- Proposition 5.6.6 · p. 126. Statement only. This fiber description and 5.6.1
 -- are equivalent, by labeling the total group's boundary sets and reassembling its fibers.
+-- On objects the total set is recovered by taking the disjoint union of fibers.
+#check Equiv.sigmaFiberEquiv
 -- Definition 5.6.7 · p. 126. A tower functor preserves the boundary functor, disjoint
 -- unions and gluing by coherent isomorphisms equivariant under relabeling.
 -- Example 5.6.9 · p. 126. Taking the boundary of an object is a tower functor to Sets.
@@ -289,6 +313,12 @@ example {I : Type*} [DecidableEq I] (boundary : Finset I) (a b : I) :
 -- Lemma 5.7.1 · pp. 130–131. Statement only. Direct sum maps Λ_V × Λ_W to Λ_(V⊕W).
 -- For isotropic N ⊂ V, N⊥/N is symplectic. Inverse image under N⊥ → N⊥/N lifts
 -- Lagrangians and induces an equivalence of the specified groupoids T.
+-- For the direct-sum form the orthogonal of S × T is S⊥ × T⊥, hence the
+-- sum of two Lagrangians is again Lagrangian.
+#check orthogonal_product
+-- Restricting to N⊥ and passing to the quotient kills exactly N. The induced
+-- form is alternating and nondegenerate; the groupoid equivalence remains open here.
+#check exists_symplectic_reduction
 -- Corollary 5.7.2 · p. 131. Statement only. For positive genus π₁(Λ_V,L) ≅ ℤ;
 -- a positive generator rotates one basis line through a half-turn in a symplectic
 -- plane and fixes the other basis lines. Use the separate convention above at genus zero.
@@ -299,6 +329,7 @@ example {I : Type*} [DecidableEq I] (boundary : Finset I) (a b : I) :
 -- map gives disjoint union on Lagrangians. Sewing different components preserves H.
 -- Sewing two ends of one component creates a cycle a with old H ≅ a⊥/ℝa and gives
 -- an equivalence of the specified path groupoids.
+#check orthogonal_product
 -- Definition 5.7.6 · p. 132. Extended Teich has pairs (Σ,L ∈ ΛΣ); an arrow consists
 -- of f and a path class from f_*L to L′. At each surface its automorphisms form
 -- a central extension of Γ(Σ) by ℤ, canonically split for genus zero.
@@ -306,9 +337,16 @@ example {I : Type*} [DecidableEq I] (boundary : Finset I) (a b : I) :
 -- Example 5.7.7 · pp. 132–133. Statement only. On the one-holed torus Λ ≅ ℝP¹.
 -- The lifted group has generators s,t,c,γ with s²=γ⁻¹c, (st)³=s² and c,γ central.
 -- For the closed torus impose c²=1 as well.
+-- In particular, the cubic relation forces the square to commute with t.
+#check square_commutes_of_torus_relation
+-- In the closed-torus presentation, squaring s² = γ⁻¹c gives s⁴ = γ⁻².
+#check torus_lift_fourth
 -- Remark 5.7.8 · p. 133. Statement only. The one-holed torus extension splits; the
 -- closed torus extension splits over ℚ but not ℤ. In genus > 1 the closed surface
 -- extension remains nonsplit over ℚ.
+-- Given the closed-torus presentation, its integral splitting is impossible.
+-- A new lift changes the exponent −2 of its fourth power by a multiple of 4.
+#check no_splitting_of_torus_fourth_power
 -- Definition 5.7.9 · p. 133. A charge-κ MF is a representation of extended Teich
 -- with sphere space k, in which the positive central generator acts as κ times identity.
 -- Choosing arbitrary lifts therefore yields the projective composition law on Γ(Σ).
@@ -322,6 +360,7 @@ example {I : Type*} [DecidableEq I] (boundary : Finset I) (a b : I) :
 -- Lego presentation γ is central (MF10) and the square relation in MF8 gains γ⁻¹.
 #check modularGaussSum
 #check CatLib.FusionCenter.positive_mul_negativeGaussSum
+#check liftedProduct_centralCharge
 
 /-! ## 5.8. From 2D MF to 3D TQFT -/
 
@@ -337,6 +376,9 @@ example {I : Type*} [DecidableEq I] (boundary : Finset I) (a b : I) :
 -- (5.8.1) · p. 138. The vacuum pairing of a genus-g splitting is multiplied by
 -- D^(g−1). The checked scalar identity proves invariance under the normalization
 -- change on stabilization given the torus-vacuum pairing s₀₀ = D⁻¹.
+-- The recursively constructed vacuum vector and its unit component are checked.
+#check handlebodyState
+#check handleVacuum_π_unit
 #check stabilization_scalar
 -- Proposition 5.8.3 · pp. 138–139. Statement only. For the MF of Theorem 5.5.1 the
 -- unextended 3D TQFT constructed by Heegaard splitting agrees with §4.4 on

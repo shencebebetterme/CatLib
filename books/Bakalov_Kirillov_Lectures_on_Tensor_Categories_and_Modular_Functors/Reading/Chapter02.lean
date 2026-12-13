@@ -4,6 +4,9 @@ public import CatLib.Modular.HopfLink
 public import CatLib.TensorCategory.Ribbon.SimpleDimension
 public import CatLib.TensorCategory.Ribbon.Hierarchy
 public import CatLib.TensorCategory.Ribbon.NegligibleMorphisms
+import CatLib.RepresentationTheory.OrientedBrauer.Evaluation
+import CatLib.Modular.SlTwo.SU2
+import CatLib.LieTheory.HighestWeight.WeylCharacter
 import CatLib.Models.FiniteVectorSpaces
 import CatLib.HopfAlgebra.Coalgebra
 import CatLib.CategoryTheory.Monoidal.Duality.TensorMates
@@ -86,6 +89,10 @@ end
 -- The resulting character ring is ℤ[x,x⁻¹] invariant under inversion; generic q gives
 -- the same ring. For V₂ ⊗ V₃ the occurring highest weights are 1,3,5.
 example : (Finset.range 6).filter (fun k => 1 ≤ k ∧ Even (2 + 3 + k)) = {1, 3, 5} := by decide
+-- The Laurent character of each classical sl₂ string and the truncated fusion rule
+-- in the level-k category are available separately.
+#check LieTheory.slTwo_character_identity
+#check SlTwo.SU2.tensorLines
 
 -- Lemma 2.1.11 · pp. 32–33. Under the unit and reversed-tensor dual identifications
 -- (αᵤᵥ𝓌)* = α𝓌*ᵥ*ᵤ*. Dualizing a crossing gives the crossing on the two duals.
@@ -201,6 +208,9 @@ example (m n : ℕ) : (-1 : ℤ) ^ (m+n) = (-1 : ℤ)^m * (-1 : ℤ)^n := pow_ad
 -- Theorem 2.3.8 (Reshetikhin–Turaev) · p. 42. Statement only. If parallel composites of
 -- ribbon structural maps and given coupon maps give isotopic colored framed tangles,
 -- their values in the ribbon category agree.
+-- For symmetric target categories the evaluation of an oriented Brauer expression
+-- respects the defining algebraic relations of the diagram category.
+#check OrientedBrauer.value_eq
 
 -- Example 2.3.9 · p. 42. Twisting a two-strand ribbon equals twisting both factors and
 -- making a full crossing of the two strands.
@@ -209,6 +219,8 @@ example (m n : ℕ) : (-1 : ℤ) ^ (m+n) = (-1 : ℤ)^m * (-1 : ℤ)^n := pow_ad
 -- Theorem 2.3.10 (Reshetikhin–Turaev) · pp. 42–43. Statement only. Evaluation of a
 -- colored ribbon tangle yields an isotopy-invariant morphism between its two boundary
 -- tensors (up to the canonical structural identifications).
+-- The corresponding functor on algebraically presented symmetric diagrams is explicit.
+#check OrientedBrauer.evaluate
 
 -- Corollary 2.3.11 · p. 43. Statement only. A colored framed link has empty input and
 -- output, hence gives an isotopy-invariant scalar in End(𝟙)=k. Quantum-group link

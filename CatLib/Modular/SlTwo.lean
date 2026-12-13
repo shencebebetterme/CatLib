@@ -1,6 +1,7 @@
 module
 
 public import CatLib.Modular.SlTwo.SU2
+public import CatLib.Modular.SlTwo.WeylString
 public import CatLib.Modular.SlTwo.RacahFundamentalRows
 public import CatLib.Modular.SlTwo.LowLevels
 public import CatLib.Modular.SlTwo.LevelOne

@@ -2,6 +2,7 @@ module
 
 -- Ribbon structure, categorical traces and nondegeneracy
 public import CatLib.Modular.HopfLink
+public import CatLib.Modular.LatticeCharacter
 public import CatLib.Modular.MugerCriterion
 public import CatLib.Modular.PremodularTwistBound
 public import CatLib.Modular.VafaCentralChargeBound

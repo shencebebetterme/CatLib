@@ -3,6 +3,8 @@ module
 public import CatLib.CategoryTheory.CoherentFamily
 public import CatLib.RepresentationTheory.DoubleCharacters
 public import CatLib.ConformalBlocks.KnizhnikZamolodchikov
+import CatLib.HopfAlgebra.ModuleRep.Braided
+import CatLib.Modular.SlTwo.WeylString
 import CatLib.CategoryTheory.Abelian.Deligne
 import CatLib.CategoryTheory.Monoidal.BraidedStrictification
 import CatLib.LieTheory.EnvelopingAlgebra.SplitCasimir
@@ -173,11 +175,16 @@ end
 #check QuantumGroup.unique
 -- Statement only for the representation theory. On weight modules the completed R-matrix gives
 -- P ∘ R as braiding; for formal q the simple labels and fusion multiplicities are classical.
+-- For an ordinary universal R-matrix EGNO constructs the crossing and its braided axioms.
+#check ModuleRep.braidingIso
+#check ModuleRep.braidedCategory
 
 -- (1.3.16–18) and Theorem 1.3.2 (Lusztig) · p. 21. Statement only. Specialize the
 -- divided-power integral form at q = exp(πi/(mκ)), where m is the ratio of squared root
 -- lengths. For κ ∉ ℚ the weight-module category is semisimple, with simples indexed by
 -- dominant integral weights and tensor multiplicities as for the classical Lie algebra.
+-- For q² of infinite order every explicit sl₂ Weyl string is simple.
+#check SlTwo.weylString_invariantSubspaces
 
 -- Remark 1.3.3 · p. 21. The classical fusion ring does not characterize the monoidal
 -- structure. The text states the ±κ equivalence criterion for slₙ. Its literal parameter

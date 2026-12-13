@@ -40,6 +40,7 @@ section Chapter04
 -- Theorem 4.1.3 · pp. 72–73. Statement only. The action on H₁ identifies the oriented
 -- torus mapping class group with SL₂(ℤ). Both −I and [[1,k],[0,1]] extend over the
 -- solid torus. The checked expression gives the integer matrix of the meridional twist.
+#check standardTorusRelations
 #check ModularGroup.coe_T_zpow
 
 -- Theorem 4.1.4 · pp. 73–74. The standard integral matrices satisfy the two relations.
@@ -86,6 +87,7 @@ example {k : Type*} [Field k] (D a : kˣ) : surgeryScalar D a 1 0 ((D : k) ^ 2) 
 -- gives an invariant of the manifold together with its embedded colored ribbon link.
 -- The signed blow-up calculation in 4.1.12 allows an arbitrary unnormalized scalar
 -- and therefore also applies to a split unknot disjoint from the colored component.
+#check FusionCenter.surgeryScalar_blowup
 
 /-! ## 4.2. Topological quantum field theory -/
 
@@ -141,6 +143,9 @@ example {k : Type*} [Field k] (D a : kˣ) : surgeryScalar D a 1 0 ((D : k) ^ 2) 
 -- Theorem 4.4.3 (Turaev) · p. 83. Statement only. An MTC with p⁺/p⁻ = 1 produces a
 -- C-extended 3D TQFT extending the closed colored RT invariants.
 #check RibbonStructure.IsModular
+-- The surgery blow-up factor and the dimension of the candidate surface block are checked.
+#check FusionCenter.surgeryScalar_blowup
+#check surfaceBlock_verlinde
 -- Remark 4.4.4 · p. 83. Statement only (Funar [Fu]).
 -- A multiplicative complex invariant of connected sums taking conjugate values under
 -- reversal comes from an essentially unique unextended TQFT, in the cited formulation.
@@ -181,6 +186,8 @@ example {C : Type*} [Category* C] [MonoidalCategory C] {U V W : C}
 #check handlebodyState
 -- Example 4.5.5 · pp. 89–90. Statement only. On the once-marked torus the geometric
 -- S acts on Hom(W,H) by the S_W of Theorem 3.1.17.
+-- The algebraic vacuum torus carries the projective representation on simple labels.
+#check FusionCenter.exists_ribbonProjectiveRepresentation_over
 -- Example 4.5.7 · p. 90. Statement only. Surgery on the special link of Fig. 4.15
 -- presents the cylinder on a one-marked torus and gives the identity on Hom(W,H).
 -- Example 4.5.8 · pp. 90–91. The adjacent exchange of marked points on the sphere
