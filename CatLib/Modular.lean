@@ -39,5 +39,9 @@ public import CatLib.Modular.GaloisParity
 public import CatLib.Modular.HigherGaussGalois
 public import CatLib.ModularFunctor.HandleBlocks
 public import CatLib.ModularFunctor.TorusSurgery
+public import CatLib.Modular.AlternatingFourier
+public import CatLib.Modular.LevelFourier
+public import CatLib.Modular.SlTwo.GenericParameter
+public import CatLib.Modular.VerlindePresentation
 
 /-! # Modular data, categorical S-matrices and the Verlinde formula -/

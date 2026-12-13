@@ -41,5 +41,9 @@ public import CatLib.TensorCategory.Module.RelativeDeligneExact
 public import CatLib.TensorCategory.Pivotal.Semisimplification
 public import CatLib.TensorCategory.Unitary.PositiveStandard
 public import CatLib.TensorCategory.Unitary.Twist
+public import CatLib.TensorCategory.Ribbon.Alcove
+public import CatLib.TensorCategory.Ribbon.BraidClosure
+public import CatLib.TensorCategory.Ribbon.DiagramEvaluation
+public import CatLib.TensorCategory.Ribbon.SkeinCoefficients
 
 /-! # Tensor categories, module categories and ribbon structures -/

@@ -68,5 +68,7 @@ public import CatLib.LieTheory.SpecialUnitaryTwo
 public import CatLib.LieTheory.SurjectiveDifferential
 public import CatLib.LieTheory.TraceCriterion
 public import CatLib.LieTheory.TriangularMatrices
+public import CatLib.LieTheory.HighestWeight.ClebschGordan
+public import CatLib.LieTheory.KZCurvature
 
 /-! # Lie groups, root systems and highest weights -/

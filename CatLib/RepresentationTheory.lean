@@ -16,5 +16,6 @@ public import CatLib.RepresentationTheory.SchurBlocks
 public import CatLib.RepresentationTheory.UnipotentInvariants
 public import CatLib.RepresentationTheory.Unitary
 public import CatLib.RepresentationTheory.UnitaryMatrixCoefficients
+public import CatLib.RepresentationTheory.DoubleTransport
 
 /-! # Group representations, invariant theory and interpolation -/

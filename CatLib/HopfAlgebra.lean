@@ -35,5 +35,11 @@ public import CatLib.HopfAlgebra.SymmetricCocycle
 public import CatLib.HopfAlgebra.Takeuchi
 public import CatLib.HopfAlgebra.TensorAntipode
 public import CatLib.HopfAlgebra.WittBialgebraLift
+public import CatLib.HopfAlgebra.FiniteModuleRep.Pivot
+public import CatLib.HopfAlgebra.FiniteModuleRep.PivotTwist
+public import CatLib.HopfAlgebra.Quantum.HighestTensorWeight
+public import CatLib.HopfAlgebra.Quantum.InverseRibbonElement
+public import CatLib.HopfAlgebra.Quantum.TorusPivot
+public import CatLib.HopfAlgebra.Quantum.WeylVectorPivot
 
 /-! # Hopf algebras, structure theorems and representations -/

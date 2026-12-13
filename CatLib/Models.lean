@@ -28,10 +28,12 @@ public import CatLib.Models.RankSix.Subrings
 public import CatLib.Models.RankThree.UnitaryRealizations
 public import CatLib.Models.RankTwo.Realizations
 public import CatLib.Models.SlTwo.Catalog
+public import CatLib.Models.VerlindeTwo.ThreePoint
 public import CatLib.Models.TambaraYamagami
 public import CatLib.Models.TambaraYamagami.Catalog
 public import CatLib.Models.TambaraYamagami.Integrality
 public import CatLib.Models.GradedVec.Twist.DoubleRepresentationGroup
 public import CatLib.Models.GradedVec.Twist.DoubleSubcategoryOrder
+public import CatLib.Models.GradedVec.Twist.DoubleTransport
 
 /-! # Concrete tensor categories and low-rank fusion rules -/
