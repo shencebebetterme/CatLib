@@ -12,6 +12,8 @@ public import CatLib.FusionCategory.Frobenius.BasisPair
 public import CatLib.FusionCategory.Frobenius.BoundedGerms
 public import CatLib.FusionCategory.Frobenius.BoundedRigidity
 public import CatLib.FusionCategory.Frobenius.BraidAction
+public import CatLib.FusionCategory.Frobenius.BraidBound
+public import CatLib.FusionCategory.Frobenius.BraidEntry
 public import CatLib.FusionCategory.Frobenius.BraidPadding
 public import CatLib.FusionCategory.Frobenius.BraidTransport
 public import CatLib.FusionCategory.Frobenius.BraidedGrading
@@ -124,6 +126,7 @@ public import CatLib.FusionCategory.Frobenius.LeftProjection
 public import CatLib.FusionCategory.Frobenius.LimitAbsolute
 public import CatLib.FusionCategory.Frobenius.LimitBalls
 public import CatLib.FusionCategory.Frobenius.LimitBraid
+public import CatLib.FusionCategory.Frobenius.LimitFrames
 public import CatLib.FusionCategory.Frobenius.LimitGauge
 public import CatLib.FusionCategory.Frobenius.LimitMatrix
 public import CatLib.FusionCategory.Frobenius.LimitMixed
@@ -155,6 +158,7 @@ public import CatLib.FusionCategory.Frobenius.MixedOrbit
 public import CatLib.FusionCategory.Frobenius.MixedTuple
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
+public import CatLib.FusionCategory.Frobenius.NormalizedVertices
 public import CatLib.FusionCategory.Frobenius.OddTensor
 public import CatLib.FusionCategory.Frobenius.OrbitConstant
 public import CatLib.FusionCategory.Frobenius.OrbitPolynomial
@@ -165,6 +169,10 @@ public import CatLib.FusionCategory.Frobenius.PadTensors
 public import CatLib.FusionCategory.Frobenius.PadWords
 public import CatLib.FusionCategory.Frobenius.PairWidth
 public import CatLib.FusionCategory.Frobenius.PartialComparison
+public import CatLib.FusionCategory.Frobenius.PathBound
+public import CatLib.FusionCategory.Frobenius.PathCoefficients
+public import CatLib.FusionCategory.Frobenius.PathEntries
+public import CatLib.FusionCategory.Frobenius.PathTransport
 public import CatLib.FusionCategory.Frobenius.PeriodicAlgebra
 public import CatLib.FusionCategory.Frobenius.PermutationMinor
 public import CatLib.FusionCategory.Frobenius.PermutationStraightening
@@ -180,11 +188,16 @@ public import CatLib.FusionCategory.Frobenius.RadialPolynomial
 public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
 public import CatLib.FusionCategory.Frobenius.RootDistances
+public import CatLib.FusionCategory.Frobenius.RowTransport
 public import CatLib.FusionCategory.Frobenius.ScaleStabilizer
 public import CatLib.FusionCategory.Frobenius.ScaledPoints
 public import CatLib.FusionCategory.Frobenius.SelectedChains
 public import CatLib.FusionCategory.Frobenius.SeparateColumns
 public import CatLib.FusionCategory.Frobenius.SimpleColors
+public import CatLib.FusionCategory.Frobenius.SlotBasis
+public import CatLib.FusionCategory.Frobenius.SlotFrames
+public import CatLib.FusionCategory.Frobenius.SlotGauge
+public import CatLib.FusionCategory.Frobenius.SlotPaths
 public import CatLib.FusionCategory.Frobenius.SmallTwist
 public import CatLib.FusionCategory.Frobenius.SourceBasis
 public import CatLib.FusionCategory.Frobenius.SpecializedMatrices
@@ -199,6 +212,7 @@ public import CatLib.FusionCategory.Frobenius.TensorPacking
 public import CatLib.FusionCategory.Frobenius.TensorStages
 public import CatLib.FusionCategory.Frobenius.TraceInsertion
 public import CatLib.FusionCategory.Frobenius.TreeBasis
+public import CatLib.FusionCategory.Frobenius.TreeCoefficient
 public import CatLib.FusionCategory.Frobenius.TreeComparison
 public import CatLib.FusionCategory.Frobenius.TreeFrame
 public import CatLib.FusionCategory.Frobenius.TreeGrowth
