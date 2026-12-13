@@ -63,6 +63,20 @@ end
 #print axioms Palcoux.theorem11_iff_central_bounds
 #print axioms Palcoux.theorem11_of_exceptional_traces
 #print axioms Palcoux.theorem11_of_local_constructions
+section
+variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
+open BraidCoinvariants
+
+example : Algebra.FiniteType ℂ (InvariantAlgebra X) :=
+  finiteType_invariants_complex X
+
+example : Module.Finite (InvariantAlgebra X) (ColumnModule X U) :=
+  finite_columns_complex X U
+end
+
+#print axioms invariant_of_epic_mul
+#print axioms BraidCoinvariants.finiteType_invariants_complex
+#print axioms BraidCoinvariants.finite_columns_complex
 #print axioms BraidCoinvariants.finiteType_invariants
 #print axioms ColumnStages.card_le
 #print axioms GradedColumn.exists_periodic_algebra

@@ -11,6 +11,7 @@ public import CatLib.FusionCategory.Frobenius.FiltrationLift
 public import CatLib.FusionCategory.Frobenius.FiniteAlgebraCrossing
 public import CatLib.FusionCategory.Frobenius.HochschildPeriod
 public import CatLib.FusionCategory.Frobenius.IntegralTensors
+public import CatLib.FusionCategory.Frobenius.InvariantFiniteness
 public import CatLib.FusionCategory.Frobenius.InvariantProjection
 public import CatLib.FusionCategory.Frobenius.InvariantQuotient
 public import CatLib.FusionCategory.Frobenius.LocalConstruction
