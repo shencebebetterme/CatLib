@@ -46,7 +46,17 @@ public import CatLib.FusionCategory.Frobenius.ContextBases
 public import CatLib.FusionCategory.Frobenius.ContextContraction
 public import CatLib.FusionCategory.Frobenius.ContextInsertion
 public import CatLib.FusionCategory.Frobenius.ContextLoss
+public import CatLib.FusionCategory.Frobenius.ContractionChain
 public import CatLib.FusionCategory.Frobenius.ContractionDefect
+public import CatLib.FusionCategory.Frobenius.ContractionGraph
+public import CatLib.FusionCategory.Frobenius.ContractionMerge
+public import CatLib.FusionCategory.Frobenius.ContractionPartition
+public import CatLib.FusionCategory.Frobenius.ContractionRouting
+public import CatLib.FusionCategory.Frobenius.ContractionScale
+public import CatLib.FusionCategory.Frobenius.ContractionSlice
+public import CatLib.FusionCategory.Frobenius.ContractionSlots
+public import CatLib.FusionCategory.Frobenius.ContractionStep
+public import CatLib.FusionCategory.Frobenius.ContractionWiring
 public import CatLib.FusionCategory.Frobenius.CoordinateTrace
 public import CatLib.FusionCategory.Frobenius.CutBasis
 public import CatLib.FusionCategory.Frobenius.CutComparison
@@ -73,6 +83,8 @@ public import CatLib.FusionCategory.Frobenius.DescendMatrices
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
 public import CatLib.FusionCategory.Frobenius.DiagonalComparison
 public import CatLib.FusionCategory.Frobenius.DiagonalInterval
+public import CatLib.FusionCategory.Frobenius.DiagramCriterion
+public import CatLib.FusionCategory.Frobenius.DiagramPlace
 public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
 public import CatLib.FusionCategory.Frobenius.ExtendedBalance
 public import CatLib.FusionCategory.Frobenius.ExtendedPair
