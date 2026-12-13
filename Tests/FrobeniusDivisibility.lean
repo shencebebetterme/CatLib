@@ -103,6 +103,15 @@ noncomputable example (p : PivotalStructure C) (V : Ind C) :
     (Hochschild.indTrace p (total X)).obj (Hochschild.freeBimod (total X) V) ≃ₗ[ℂ]
       (𝟙_ (Ind C) ⟶ total X ⊗ V) :=
   Hochschild.coinvariant_trace_free p X V
+
+noncomputable example (p : PivotalStructure C) (n : ℕ) :
+    (Hochschild.indComplex p (total X)).homology n ≅ Hochschild.derivedTrace p (total X) n :=
+  Hochschild.coinvariant_homology p X n
+
+noncomputable example (p : PivotalStructure C) :
+    (Hochschild.Bar.ordinaryWindow (total X) ℂ).homology ⟶
+      (Hochschild.indComplex p (total X)).homology 3 :=
+  Hochschild.Bar.mapThree _ (Hochschild.indRotation p)
 end
 
 #print axioms BraidCoinvariants.IndAlgebra.columnsEquiv_product
@@ -111,6 +120,11 @@ end
 #print axioms Hochschild.coinvariant_trace_free
 #print axioms Hochschild.indTrace_rightExact
 #print axioms Hochschild.derivedTraceZero
+#print axioms Hochschild.Bar.resolution
+#print axioms Hochschild.Bar.comparison
+#print axioms Hochschild.coinvariant_homology
+#print axioms Hochschild.Bar.classThree_in_range_iff
+#print axioms Hochschild.Bar.period_endpoints
 #print axioms FullFiber.localChainsThree
 #print axioms ColoredBraid.ContentGrading.high_degree_zero
 #print axioms invariant_of_epic_mul
