@@ -7,6 +7,7 @@ public import CatLib.FusionCategory.Center.InductionGram
 public import CatLib.FusionCategory.Center.RestrictionGram
 public import CatLib.FusionCategory.Center.InducedUnit
 public import CatLib.FusionCategory.Center.CharacterProjector
+public import CatLib.FusionCategory.Center.PivotalGaussSums
 
 /-! # Drinfeld centers, induction and character projectors
 
@@ -74,6 +75,25 @@ the center, see `results.ModularCategories`.
 #check CatLib.inducedUnit_end_finrank
 #check CatLib.inducedUnitSupport
 #check CatLib.inducedUnitSupport_twist
+
+/-! ## Gauss sums of pivotal centers -/
+
+-- Each simple in the restriction of a central simple has the same slope
+-- `d(iᘁ) / d(i)`. Thus either trace on `I(i)` gives the same first inverse
+-- twist moment, equal to `dim(C)` at the unit and zero elsewhere.
+#check CatLib.pivotalSlopeAut
+#check CatLib.FusionCenter.pivotalDimension_dual_restriction
+#check CatLib.FusionCenter.induction_inverseTwist_side
+
+-- Lin, Wang and Zheng, Theorem 1.1. For any pivot over `ℂ`, the sum
+-- `∑ X, dᵃ(X) * dᵇ(X) * θₓ ^ ε` over the center is `dim(C)` for either sign.
+#check CatLib.PivotalSide.dim
+#check CatLib.Vafa.balancedTwist_isOfFinOrder
+#check CatLib.FusionCenter.pivotal_center_gaussSum
+
+-- The paper uses the reversed braiding. Its twist at `X` is `θ(Xᘁ)⁻¹`.
+#check CatLib.FusionCenter.reversePivotalTwistScalar_eq
+#check CatLib.FusionCenter.pivotal_center_gaussSum_reverse
 
 /-! ## Formal codegrees as traces -/
 

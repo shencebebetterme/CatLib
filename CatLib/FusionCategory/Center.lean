@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Center.IntrinsicDimensionActions
 public import CatLib.FusionCategory.Center.IntrinsicDimensionSquare
 public import CatLib.FusionCategory.Center.MultifusionColumn
 public import CatLib.FusionCategory.Center.MultifusionMaschke
+public import CatLib.FusionCategory.Center.PivotalGaussSums
 public import CatLib.FusionCategory.Center.RationalSurjection
 public import CatLib.FusionCategory.Center.RelativeAdjunction
 
