@@ -1,10 +1,40 @@
 import papers.FrobeniusDivisibility
 import Lean.Util.CollectAxioms
 
-/-! Client checks for Hexagon 2612.01644v1. -/
+/-! Client checks for Hexagon 2612.01644, including version 2. -/
 
 open CategoryTheory CatLib CatLib.Frobenius CatLib.FusionCenter
 open scoped TensorProduct
+
+section
+open MonoidalCategory BlockMorita
+open scoped CatLib.SerreSubcategory CatLib.Frobenius.LocalBlock
+attribute [local instance] blockFusion Local.diagonalPreadditive ClosedSimpleClasses.fusionCategory
+
+-- Theorem 1.4, with only the strong Frobenius hypothesis on the smaller diagonal.
+-- In particular there is no distinctness, global divisibility or odd-product input.
+example {A : Type 1} [Category.{0} A] [MultifusionCategory ℂ A]
+    {U V : A} [Simple U] [Simple V] (u : Retract U (𝟙_ A)) (v : Retract V (𝟙_ A))
+    [Fintype (SimpleClass (Block u u))] (E : ClosedSimpleClasses ℂ (Block u u))
+    (J : Block u v) [Simple J] (h : Local.generated (LocalBlock.homObj J J) ≤ E)
+    (strong : StrongFrobenius E.Category) :
+    IsIntegral ℤ (E.fpDim / Real.sqrt (fusionFPDim ℂ (LocalBlock.homObj J J))) :=
+  Local.theorem1_4_fp u v E J ((Local.generated_le_iff E _).mp h) strong
+
+-- The adjoint criterion in (11.1) requires no commutativity or braiding.
+example {C : Type*} [Category* C] [FusionCategory ℂ C] (X : C) [Simple X] :
+    LocalChain.localSubcategory X = adjointSubcategory (LocalChain.generated X) ↔
+      LocalChain.localSubcategory X = LocalChain.localSubcategory (Xᘁ : C) :=
+  (LocalChain.proposition111 X).2.1.trans (LocalChain.proposition111 X).2.2
+
+-- Unconditional positive-root version of (1.2) for braided C.
+example {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C]
+    [Fintype (SimpleClass C)] (X : C) [Simple X] :
+    IsIntegral ℤ ((Local.generated (X ⊗ (Xᘁ : C))).categoricalDim /
+      (Palcoux.positiveNorm X : ℂ)) :=
+  (LocalChain.local_divisibility_braided X).1
+
+end
 
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] (p : PivotalStructure C)
@@ -1350,6 +1380,57 @@ end
 #print axioms graded_divisibility_sqrt
 #print axioms graded_divisibility_sqrt_of_braided
 #print axioms ModuleLink.module_divisibility
+
+-- Burciu and Palcoux, version 2
+#print axioms TotalDegree.charge_data
+#print axioms TotalDegree.example3_2
+#print axioms TotalDegree.unbounded
+#print axioms LocalChain.proposition91
+#print axioms LocalChain.proposition91_braided
+#print axioms LocalChain.kernelGrading_faithful
+#print axioms LocalChain.grading_index
+#print axioms LocalChain.adjoint_iff_all_gradings
+#print axioms Local.internalHom_fpDim
+#print axioms Local.internalEnd_fpDim
+#print axioms Local.rectangular_fpDim
+#print axioms Local.equation9_2
+#print axioms Local.diagonal_fpDim
+#print axioms LocalBlock.categorical_dimension_eq
+#print axioms ModuleLink.squaredNorm_of_corner
+#print axioms Local.orbit_iff_retract
+#print axioms Local.stable_complement
+#print axioms Local.orbitIndecomposable
+#print axioms Local.projectedHom
+#print axioms Local.proposition10_1
+#print axioms Local.right_coset
+#print axioms Local.theorem1_4_fp
+#print axioms Local.theorem1_4_pseudoUnitary
+#print axioms Local.corollary10_2_fp
+#print axioms Local.local_fp
+#print axioms Local.integer_quotient
+#print axioms LocalTrace.module_trace_orbit
+#print axioms LocalTrace.internalHomIso
+#print axioms LocalTrace.theorem1_4
+#print axioms LocalTrace.corollary10_2
+#print axioms Local.theorem1_4
+#print axioms Local.equation1_2
+#print axioms LocalChain.localClasses_inclusions
+#print axioms LocalChain.mem_localClasses_iff
+#print axioms LocalChain.generated_adjoint_divisibility
+#print axioms LocalChain.local_divisibility_of_dual_mem
+#print axioms LocalChain.local_divisibility_braided
+#print axioms LocalChain.local_dimension_symmetry
+#print axioms Local.fpDim_orbit
+#print axioms LocalBlock.generated_opposite_iff
+#print axioms Local.opposite_local_fpDim
+#print axioms LocalBlock.categoricalDim_orbit
+#print axioms Local.fpDim_block_sum
+#print axioms LocalBlock.categoricalDim_block_sum
+#print axioms LocalBlock.opposite_local_categoricalDim
+#print axioms LocalChain.chain_eq_generated
+#print axioms LocalChain.proposition111
+#print axioms CyclicExample.example112
+#print axioms CyclicExample.two_factors
 
 -- Fail if any exported declaration in the reader or its new mathematical
 -- modules acquires a dependency outside Lean's standard logical axioms.

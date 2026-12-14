@@ -1,6 +1,8 @@
 # Frobenius divisibility for fusion categories and their module categories
 
-[Sébastien Palcoux, Hexagon 2612.01644v1](https://hexagonmath.org/pdf/2612.01644v1) · [Lean reader](../FrobeniusDivisibility.lean) · [Client tests](../../Tests/FrobeniusDivisibility.lean)
+[Sebastian Burciu and Sébastien Palcoux, Hexagon 2612.01644v2](https://hexagonmath.org/pdf/2612.01644v2) · [Lean reader](../FrobeniusDivisibility.lean) · [Client tests](../../Tests/FrobeniusDivisibility.lean)
+
+**[Version 2 results and hypotheses](V2.md).** The local FP theorem uses the strong Frobenius property of the chosen subcategory. The categorical proof still needs a restricted linking presentation with graded corner and the inputs to Theorem 1.1. The proofs of Proposition 10.1 and Proposition 11.1 are unconditional. The detailed account of the older argument below uses [v1](https://hexagonmath.org/pdf/2612.01644v1) numbering.
 
 **Conditional proof of Theorem 1.1.** [ReferenceReduction.lean](../../CatLib/FusionCategory/Frobenius/ReferenceReduction.lean) proves all three assertions for any complex fusion category, assuming four propositions described below. These include geometric comparisons as well as the cited results. Lean proves Theorem 1.1 unconditionally for braided and pointed categories, and Proposition 9.1 for braided categories. Unconditional Theorems 1.1 and 1.2 remain open.
 

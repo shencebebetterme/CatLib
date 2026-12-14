@@ -4,7 +4,9 @@ public import CatLib.FusionCategory.Frobenius
 
 /-! # Frobenius divisibility for fusion categories and their module categories
 
-Reader for [Sébastien Palcoux, Hexagon 2612.01644v1](https://hexagonmath.org/pdf/2612.01644v1).
+Reader for [Burciu and Palcoux, Hexagon 2612.01644v2](https://hexagonmath.org/pdf/2612.01644v2).
+The final section collects the new results of v2. Older reference numbers
+and section numbers in the development follow v1.
 The conditional proof is `theorem11_full_of_references`. Its inputs
 include the geometric comparisons needed to express the references in
 group coordinates. See `papers/FrobeniusDivisibility/README.md` for the audit.
@@ -1543,5 +1545,77 @@ takes a linking presentation and a realization of the graded corner.
 #check ModuleLink.module_divisibility_of_oddTensor
 #check StrongFrobenius.ordinary
 #check ordinary_iff_strong
+
+/-! ## Additions in version 2
+
+The positive part of Theorem 1.4 is independent of the geometric inputs.
+The categorical part uses the four geometric hypotheses of Theorem 1.1
+and the graded linking presentation for the restricted adjunctions.
+The braided specialization of (1.2) is unconditional.
+-/
+
+/-! ### Example 3.2 -/
+
+#check TotalDegree.charge_data
+#check TotalDegree.example3_2
+#check TotalDegree.unbounded
+
+/-! ### Block dimensions in §9 -/
+
+#check LocalChain.proposition91
+#check LocalChain.proposition91_braided
+#check LocalChain.kernelGrading_faithful
+#check LocalChain.grading_index
+#check LocalChain.adjoint_iff_all_gradings
+#check Local.internalHom_fpDim
+#check Local.internalEnd_fpDim
+#check Local.rectangular_fpDim
+#check Local.equation9_2
+#check Local.diagonal_fpDim
+#check LocalBlock.categorical_dimension_eq
+#check ModuleLink.squaredNorm_of_corner
+
+/-! ### Restriction to one component and right cosets -/
+
+#check Local.orbit_iff_retract
+#check Local.stable_complement
+#check Local.orbitIndecomposable
+#check Local.projectedHom
+#check Local.proposition10_1
+#check Local.right_coset
+
+/-! ### Theorem 1.4 and Corollary 10.2 -/
+
+#check Local.theorem1_4_fp
+#check Local.theorem1_4_pseudoUnitary
+#check Local.corollary10_2_fp
+#check Local.local_fp
+#check Local.integer_quotient
+#check LocalTrace.module_trace_orbit
+#check LocalTrace.internalHomIso
+#check LocalTrace.theorem1_4
+#check LocalTrace.corollary10_2
+#check Local.theorem1_4
+#check Local.equation1_2
+
+/-! ### Local and adjoint subcategories -/
+
+#check LocalChain.localClasses_inclusions
+#check LocalChain.mem_localClasses_iff
+#check LocalChain.generated_adjoint_divisibility
+#check LocalChain.local_divisibility_of_dual_mem
+#check LocalChain.local_divisibility_braided
+#check LocalChain.local_dimension_symmetry
+#check Local.fpDim_orbit
+#check LocalBlock.generated_opposite_iff
+#check Local.opposite_local_fpDim
+#check LocalBlock.categoricalDim_orbit
+#check Local.fpDim_block_sum
+#check LocalBlock.categoricalDim_block_sum
+#check LocalBlock.opposite_local_categoricalDim
+#check LocalChain.chain_eq_generated
+#check LocalChain.proposition111
+#check CyclicExample.example112
+#check CyclicExample.two_factors
 
 end CatLib.Frobenius.Palcoux
