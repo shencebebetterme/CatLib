@@ -54,7 +54,7 @@ theorem highestBraidingA1 (k : ℕ) :
   rw [X.simpleRootFactor_highest Y 0 hx.toHighest]
 
 omit [BraidedCategory (t.WeightModules k)] in
-private theorem contract_cartan (hx : GradedHighest a.val X x) (φ : Module.Dual ℂ X.obj.V) :
+theorem contract_cartan (hx : GradedHighest a.val X x) (φ : Module.Dual ℂ X.obj.V) :
     _root_.contractLeft ℂ X.obj.V (t.cartanSwap k X (Xᘁ) (x ⊗ₜ[ℂ] φ)) =
       t.cartanPhase k a.integralLabel (-a.integralLabel) * φ x := by
   let := X.p.basis.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 ℂ X.obj.V)
