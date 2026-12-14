@@ -18,42 +18,6 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 600000
 
-private theorem independent_of_recurrence {ι : Type} (x : ι → ℂ) (hx : Function.Injective x)
-    (e : ι → ℕ → ℂ) (Q : ℕ → ℂ) (unit : ∀ i, e i 0 = 1)
-    (recurrence : ∀ i m, e i (m+1) + e i m * x i + (if m = 0 then 0 else e i (m-1)) = Q m)
-    (r : ℕ) (R : Finset ι) (hr : R.card ≤ r) (f : ι → ℂ)
-    (h : ∀ m < r, ∑ j ∈ R, f j * e j m = 0) : ∀ j ∈ R, f j = 0 := by
-  induction R using Finset.induction_on generalizing r f with
-  | empty => simp
-  | @insert i s hi ih =>
-    rw [card_insert_of_notMem hi] at hr
-    have hz : ∑ j ∈ insert i s, f j = 0 := by simpa [unit] using h 0 (by omega)
-    let g := fun j => f j * (x j - x i)
-    have hg (m : ℕ) (hm : m < r-1) : ∑ j ∈ s, g j * e j m = 0 := by
-      have hprev : ∑ j ∈ insert i s, f j * (if m = 0 then 0 else e j (m-1)) = 0 := by
-        by_cases he : m = 0
-        · simp [he]
-        simp only [ite_eq_right he]
-        exact h _ (by omega)
-      have he (j) : g j * e j m = f j * Q m - f j * e j (m+1) -
-          f j * (if m = 0 then 0 else e j (m-1)) - f j * e j m * x i := by
-        rw [← recurrence j m]
-        unfold g
-        ring
-      suffices ∑ j ∈ insert i s, g j * e j m = 0 by
-        rw [sum_insert hi] at this
-        simpa [g] using this
-      simp only [he, sum_sub_distrib, ← sum_mul, hz, h (m+1) (by omega), hprev, h m (by omega),
-        zero_mul, sub_zero]
-    have hzero (j) (hj : j ∈ s) : f j = 0 := by
-      have ne : j ≠ i := by rintro rfl; contradiction
-      exact (mul_eq_zero.mp (ih (r-1) (by omega) g hg j hj)).resolve_right (sub_ne_zero.mpr (hx.ne ne))
-    rw [sum_insert hi, sum_eq_zero hzero, add_zero] at hz
-    intro j hj
-    rcases mem_insert.mp hj with rfl|hs
-    · exact hz
-    exact hzero _ hs
-
 variable {n k : ℕ} (hn : 2 ≤ n) (hk : 1 ≤ k)
 local notation "T" => DynkinType.C n hn
 local notation "J" => Fin (n+1)
@@ -131,7 +95,7 @@ theorem elementary_independent (r : ℕ) (R : Finset J) (hr : R.card ≤ r) (f :
     (h : ∀ m < r, ∑ j ∈ R, f j * elementary hn k ((B) j.val).val m = 0) :
     ∀ j ∈ R, f j = 0 := by
   let P := poly hn k ((B) 0).val * quadratic (missing hn k 0)
-  refine independent_of_recurrence _ (missing_sum_injective hn hk)
+  refine VectorKernel.independent_of_recurrence _ (missing_sum_injective hn hk)
     (fun j => elementary hn k ((B) j.val).val) (fun m => P.coeff (m+1))
     (fun _ => elementary_zero _ _ _) ?_ r R hr f h
   intro i m

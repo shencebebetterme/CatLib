@@ -1,8 +1,7 @@
 module
 
 public import CatLib.Modular.WZW.TypeCPhase
-public import Mathlib.Algebra.Polynomial.Eval.Degree
-public import Mathlib.Algebra.Polynomial.Reverse
+public import CatLib.Modular.WZW.VectorKernel
 
 /-! # Laurent elementary characters and interpolation points in type C -/
 
@@ -19,7 +18,7 @@ local notation "T" => DynkinType.C n hn
 def kernel (b : Fin n → ℕ) (z : ℂ) : ℂ :=
   ∏ j, ((1 + z * letter hn k b j) * (1 + z * (letter hn k b j)⁻¹))
 
-def quadratic (x : ℂ) : ℂ[X] := (1 + X*C x) * (1 + X*C x⁻¹)
+export VectorKernel (quadratic quadratic_eq)
 
 def poly (b : Fin n → ℕ) : ℂ[X] := ∏ j, quadratic (letter hn k b j)
 
@@ -31,12 +30,6 @@ theorem eval_poly (b : Fin n → ℕ) (z : ℂ) : (poly hn k b).eval z = kernel 
 theorem elementary_zero (b : Fin n → ℕ) : elementary hn k b 0 = 1 := by
   rw [elementary, coeff_zero_eq_eval_zero, eval_poly]
   simp [kernel]
-
-theorem quadratic_eq {x : ℂ} (hx : x ≠ 0) :
-    quadratic x = 1 + X * C (x+x⁻¹) + X^2 := by
-  have he : C x * C x⁻¹ = (1 : ℂ[X]) := by rw [← map_mul, mul_inv_cancel₀ hx, map_one]
-  rw [quadratic,map_add]
-  linear_combination X^2 * he
 
 private theorem linear_ne_zero {x y : ℂ} (hx : x ≠ 0) :
     1 + (-1 / x) * y ≠ 0 ↔ y ≠ x := by

@@ -14,38 +14,12 @@ namespace CatLib.WZW.TypeC
 open Polynomial Finset
 open scoped Classical
 
-private theorem quadratic_reflect {x : ℂ} (hx : x ≠ 0) :
-    (quadratic x).natDegree ≤ 2 ∧ (quadratic x).reflect 2 = quadratic x := by
-  rw [quadratic_eq hx]
-  constructor
-  · apply (natDegree_add_le ..).trans
-    refine max_le ((natDegree_add_le ..).trans ?_) ?_
-    · exact max_le (by simp) ((natDegree_mul_le).trans (by simp))
-    · simp
-  · have e : (X : ℂ[X]).reflect 2 = X := by
-      simpa [revAt_le (show 1 ≤ 2 by decide)] using reflect_monomial 2 1 (R := ℂ)
-    rw [mul_comm X, reflect_add, reflect_add, reflect_one, reflect_C_mul, e,
-      reflect_monomial, revAt_le le_rfl, tsub_self, pow_zero]
-    ring
-
-private theorem prod_reflect {ι : Type*} (f : ι → ℂ) (hf : ∀ i, f i ≠ 0) (s : Finset ι) :
-    let p := ∏ i ∈ s, quadratic (f i)
-    p.natDegree ≤ 2*s.card ∧ p.reflect (2*s.card) = p := by
-  induction s using Finset.induction_on with
-  | empty => simp [reflect_one]
-  | @insert i s hi ih =>
-    obtain ⟨h,e⟩ := quadratic_reflect (hf i)
-    obtain ⟨hs,es⟩ := ih
-    dsimp only
-    rw [prod_insert hi, card_insert_of_notMem hi, mul_add, mul_one, add_comm (2*s.card)]
-    exact ⟨natDegree_mul_le.trans (add_le_add h hs),by rw [reflect_mul _ _ h hs,e,es]⟩
-
 variable {n : ℕ} (hn : 2 ≤ n) (k : ℕ)
 
 theorem poly_reflect (b : Fin n → ℕ) :
     (poly hn k b).natDegree ≤ 2*n ∧ (poly hn k b).reflect (2*n) = poly hn k b := by
   simpa only [poly,card_univ,Fintype.card_fin] using
-    prod_reflect (letter hn k b) (letter_ne_zero hn k b) univ
+    VectorKernel.prod_reflect (letter hn k b) (letter_ne_zero hn k b) univ
 
 theorem elementary_symm (b : Fin n → ℕ) (i : ℕ) (hi : i ≤ 2*n) :
     elementary hn k b i = elementary hn k b (2*n-i) := by
