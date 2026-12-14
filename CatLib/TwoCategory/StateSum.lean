@@ -1,7 +1,9 @@
 module
 
 public import CatLib.TwoCategory.StateSum.Incidence.Sphere
+public import CatLib.TwoCategory.StateSum.Pivotal.Automatic
 public import CatLib.TwoCategory.StateSum.Pivotal.Examples
+public import CatLib.TwoCategory.StateSum.Pivotal.PointedFolds
 public import CatLib.TwoCategory.StateSum.Pointed.Cycles
 public import CatLib.TwoCategory.StateSum.Pointed.Defect
 public import CatLib.TwoCategory.StateSum.Pointed.Examples

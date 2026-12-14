@@ -1,0 +1,98 @@
+module
+
+public import CatLib.TwoCategory.StateSum.Pivotal.Automatic
+public import CatLib.TwoCategory.StateSum.Pivotal.LoopRestriction
+
+/-! # Automatic sphericality
+
+Quan Chen, *Pivotal and spherical structures on fusion 2-categories*,
+[Hexagon 2612.01769v1](https://hexagonmath.org/pdf/2612.01769v1), §§2 and 4.
+
+The positive evaluation is `e_X` and the negative evaluation is `e_{X#}`.
+The source and target cuts of (1) are recorded in `Surface.Circular`.
+The tensor and adjoint laws are `Surface.Nested` and `Surface.FoldAdjoints`.
+-/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.Chen
+open CategoryTheory TwoCategory TwoCategory.StateSum TwoCategory.Gray
+
+variable {B : Type*} [Bicategory B] [Bicategory.Strict B] {G : MonoidStructure B}
+  {S : Surface G} (t : S.PivotalTraceData)
+  (k : Type*) [Field k] [IsAlgClosed k] [∀ X Y : B, Abelian (X ⟶ Y)]
+  [∀ X Y : B, Linear k (X ⟶ Y)]
+
+section
+variable [LocallyFiniteSemisimple k B] [SimpleObject G.unit] (lin : TensorLinear k G)
+  (X : B) [SimpleObject X]
+
+include t in
+/-- Lemma 2.1. Both spheres are nonzero, and the pivotal structure on
+the category of loops at a simple object is spherical on all traces. -/
+theorem lemma_2_1 :
+    letI := S.planar.hasAdjoints
+    letI := endRigid X
+    S.Bval k lin X (𝟙 _) ≠ 0 ∧ S.F k lin X (𝟙 _) ≠ 0 ∧
+      (S.compatible.loopPivotal X).IsTraceSpherical := by
+  let := S.planar.hasAdjoints
+  let := endRigid X
+  exact ⟨t.circular.Bval_ne_zero k lin t.folds X, S.F_ne_zero k lin X,
+    t.circular.loop_spherical k lin X⟩
+
+include t in
+/-- Invariance of `r_X` along nonzero 1-morphisms between simple objects. -/
+theorem ratio_linked (Y : B) [SimpleObject Y] (h : Linked X Y) :
+    S.ratio k lin X = S.ratio k lin Y :=
+  t.circular.ratio_linked k lin h
+
+omit [SimpleObject G.unit] in
+include t lin in
+/-- Lemma 4.1. Both left-loop insertions on the folds act by the same
+nonzero scalar. -/
+theorem lemma_4_1 :
+    ∃ a : k, a ≠ 0 ∧ S.planar.HasLoopScalar (S.positive X).ev a ∧
+      S.planar.HasLoopScalar (S.negative X).ev a :=
+  t.folds.loopScalar k lin X
+
+include t in
+/-- Proposition 4.2. The ratio is the quotient of the dimensions of
+`e_X* ≫ e_X` and `e_{X#}* ≫ e_{X#}`, both totally positive. -/
+theorem proposition_4_2 [CharZero k] :
+    IsTotallyPositiveAlgebraic (S.foldDim k (S.positive X).ev) ∧
+    IsTotallyPositiveAlgebraic (S.foldDim k (S.negative X).ev) ∧
+    S.ratio k lin X = S.foldDim k (S.positive X).ev / S.foldDim k (S.negative X).ev := by
+  obtain ⟨p,q⟩ := t.circular.fold_positive k lin t.folds X
+  exact ⟨p.1,q.1,(t.circular.ratio_formula k lin t.folds X).2.2⟩
+
+include t in
+/-- Lemma 4.3. The product formula holds for every coupon on the
+identity of the product, including a decomposable product. -/
+theorem lemma_4_3 (Y : B) [SimpleObject Y] (z : 𝟙 (G.obj X Y) ⟶ 𝟙 (G.obj X Y)) :
+    S.Bval k lin _ z = (S.ratio k lin X * S.ratio k lin Y) * S.F k lin _ z :=
+  t.nested.product t.circular k lin z
+
+include t in
+/-- Each simple summand `Z` of the tensor product realizes `r_X * r_Y`.
+Any nonzero arrow from `Z` suffices. -/
+theorem ratio_tensor (Y Z : B) [SimpleObject Y] [SimpleObject Z]
+    {j : Z ⟶ G.obj X Y} (hj : ¬ Limits.IsZero j) :
+    S.ratio k lin Z = S.ratio k lin X * S.ratio k lin Y :=
+  t.circular.ratio_of_map k lin hj (lemma_4_3 t k lin X Y)
+
+end
+
+variable [CharZero k]
+include t
+
+/-- Theorem B. Every pivotal prefusion 2-category is spherical. -/
+theorem theorem_B (h : IsPrefusion k G) : S.Spherical :=
+  h.spherical t
+
+/-- Theorem B on an arbitrary strand, in the target-cap notation of (1). -/
+theorem theorem_B_trace (h : IsPrefusion k G) {X Y : B} {u : X ⟶ Y} (α : u ⟶ u) :
+    S.backCap α = S.frontCap α := by
+  rw [← t.circular.back_eq, ← t.circular.front_eq]
+  exact (S.spherical_iff.mp (theorem_B t k h) α).symm
+
+end CatLib.Chen
