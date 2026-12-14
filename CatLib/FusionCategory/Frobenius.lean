@@ -87,6 +87,7 @@ public import CatLib.FusionCategory.Frobenius.ContractionStep
 public import CatLib.FusionCategory.Frobenius.ContractionWiring
 public import CatLib.FusionCategory.Frobenius.CoordinateTrace
 public import CatLib.FusionCategory.Frobenius.CutBasis
+public import CatLib.FusionCategory.Frobenius.CutCoherence
 public import CatLib.FusionCategory.Frobenius.CutComparison
 public import CatLib.FusionCategory.Frobenius.CutExact
 public import CatLib.FusionCategory.Frobenius.CutFamily
@@ -97,6 +98,7 @@ public import CatLib.FusionCategory.Frobenius.CutIterate
 public import CatLib.FusionCategory.Frobenius.CutMass
 public import CatLib.FusionCategory.Frobenius.CutMiddle
 public import CatLib.FusionCategory.Frobenius.CutNorm
+public import CatLib.FusionCategory.Frobenius.CutOperator
 public import CatLib.FusionCategory.Frobenius.CutPieces
 public import CatLib.FusionCategory.Frobenius.CutRefine
 public import CatLib.FusionCategory.Frobenius.CutRestore
@@ -120,6 +122,7 @@ public import CatLib.FusionCategory.Frobenius.DirectedTangle
 public import CatLib.FusionCategory.Frobenius.DualCoordinate
 public import CatLib.FusionCategory.Frobenius.DualFrames
 public import CatLib.FusionCategory.Frobenius.EdgeResolution
+public import CatLib.FusionCategory.Frobenius.EmptyBoundary
 public import CatLib.FusionCategory.Frobenius.EndpointSigns
 public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
 public import CatLib.FusionCategory.Frobenius.ExtendedBalance
@@ -155,6 +158,7 @@ public import CatLib.FusionCategory.Frobenius.FramedSlots
 public import CatLib.FusionCategory.Frobenius.FramedWords
 public import CatLib.FusionCategory.Frobenius.FrontContraction
 public import CatLib.FusionCategory.Frobenius.FrontSection
+public import CatLib.FusionCategory.Frobenius.FrontStrand
 public import CatLib.FusionCategory.Frobenius.FullComparison
 public import CatLib.FusionCategory.Frobenius.FusionTree
 public import CatLib.FusionCategory.Frobenius.GaugeAscent
@@ -173,6 +177,9 @@ public import CatLib.FusionCategory.Frobenius.HighComparison
 public import CatLib.FusionCategory.Frobenius.HighInterval
 public import CatLib.FusionCategory.Frobenius.HochschildPeriod
 public import CatLib.FusionCategory.Frobenius.ImageComplex
+public import CatLib.FusionCategory.Frobenius.Incoming
+public import CatLib.FusionCategory.Frobenius.IncomingCap
+public import CatLib.FusionCategory.Frobenius.IncomingCup
 public import CatLib.FusionCategory.Frobenius.IndBar
 public import CatLib.FusionCategory.Frobenius.IndBimodule
 public import CatLib.FusionCategory.Frobenius.IndColumns
@@ -259,6 +266,7 @@ public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.NormalizedVertices
 public import CatLib.FusionCategory.Frobenius.NumberedFrames
 public import CatLib.FusionCategory.Frobenius.OddTensor
+public import CatLib.FusionCategory.Frobenius.OpenDiagrams
 public import CatLib.FusionCategory.Frobenius.OperationBounds
 public import CatLib.FusionCategory.Frobenius.OperationEntries
 public import CatLib.FusionCategory.Frobenius.OrbitConstant
@@ -268,6 +276,7 @@ public import CatLib.FusionCategory.Frobenius.Orientation
 public import CatLib.FusionCategory.Frobenius.OrientedVacuum
 public import CatLib.FusionCategory.Frobenius.OuterDecomposition
 public import CatLib.FusionCategory.Frobenius.OuterEndpoints
+public import CatLib.FusionCategory.Frobenius.Outgoing
 public import CatLib.FusionCategory.Frobenius.PackedBlock
 public import CatLib.FusionCategory.Frobenius.PadTensors
 public import CatLib.FusionCategory.Frobenius.PadWords
@@ -293,6 +302,7 @@ public import CatLib.FusionCategory.Frobenius.Polarization
 public import CatLib.FusionCategory.Frobenius.PolarizationBound
 public import CatLib.FusionCategory.Frobenius.PortArities
 public import CatLib.FusionCategory.Frobenius.PortModels
+public import CatLib.FusionCategory.Frobenius.PositiveBraid
 public import CatLib.FusionCategory.Frobenius.PresentationCover
 public import CatLib.FusionCategory.Frobenius.PresentationEstimate
 public import CatLib.FusionCategory.Frobenius.PresentedCoherence
@@ -362,6 +372,7 @@ public import CatLib.FusionCategory.Frobenius.SumNorm
 public import CatLib.FusionCategory.Frobenius.SumTensor
 public import CatLib.FusionCategory.Frobenius.SumTest
 public import CatLib.FusionCategory.Frobenius.SumUnitors
+public import CatLib.FusionCategory.Frobenius.SwitchClosure
 public import CatLib.FusionCategory.Frobenius.Tangle
 public import CatLib.FusionCategory.Frobenius.TargetCover
 public import CatLib.FusionCategory.Frobenius.TargetLift
