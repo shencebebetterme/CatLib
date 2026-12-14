@@ -89,6 +89,10 @@ example (eg : Sphere.ConfigurationIntegrality) (h : Palcoux.AttachmentGeometry) 
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_attachments s X u eg h
 
+example (eg : Sphere.ConfigurationIntegrality) (h : Palcoux.DiskPaths) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_paths s X u eg h
+
 example [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_braided s X u
@@ -131,6 +135,7 @@ end
 #print axioms Palcoux.theorem11_of_matching
 #print axioms Palcoux.theorem11_of_finite_disks
 #print axioms Palcoux.theorem11_of_attachments
+#print axioms Palcoux.theorem11_of_paths
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -974,6 +979,24 @@ end
 #print axioms Disk.coordinates_action
 #print axioms Disk.realizes_four
 #print axioms Disk.internal_of_disjoint
+#print axioms Disk.layouts
+#print axioms Disk.full_block
+#print axioms Disk.suffix_action
+#print axioms Disk.zero_action
+#print axioms Disk.one_action
+#print axioms Disk.around_commutes
+#print axioms Disk.full_central
+#print axioms Disk.zero_inside
+#print axioms Disk.one_inside
+#print axioms Disk.Endpoints.disjoint
+#print axioms Disk.endpoint_zero
+#print axioms Disk.endpoint_one
+#print axioms Disk.attachment
+#print axioms Disk.active_order
+#print axioms Disk.fromPaths
+#print axioms Sphere.diagonalTable
+#print axioms Sphere.table_of_paths
+#print axioms Palcoux.central_bounds_of_paths
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

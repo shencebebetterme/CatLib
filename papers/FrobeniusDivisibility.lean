@@ -159,6 +159,13 @@ theorem theorem11_of_attachments (eg : Sphere.ConfigurationIntegrality)
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   theorem11_of_central_bounds s X u (central_bounds_of_attachments eg h)
 
+/-- It suffices to choose the two explicit pair loops on each four-point
+slice and verify the chamber relations for the resulting table. -/
+theorem theorem11_of_paths (eg : Sphere.ConfigurationIntegrality)
+    (h : DiskPaths) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  theorem11_of_central_bounds s X u (central_bounds_of_paths eg h)
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -1057,6 +1064,24 @@ representing object and central action. The scalar lifts follow from
 #check Disk.coordinates_action
 #check Disk.realizes_four
 #check Disk.internal_of_disjoint
+#check Disk.layouts
+#check Disk.full_block
+#check Disk.suffix_action
+#check Disk.zero_action
+#check Disk.one_action
+#check Disk.around_commutes
+#check Disk.full_central
+#check Disk.zero_inside
+#check Disk.one_inside
+#check Disk.Endpoints.disjoint
+#check Disk.endpoint_zero
+#check Disk.endpoint_one
+#check Disk.attachment
+#check Disk.active_order
+#check Disk.fromPaths
+#check Sphere.diagonalTable
+#check Sphere.table_of_paths
+#check Palcoux.central_bounds_of_paths
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace
