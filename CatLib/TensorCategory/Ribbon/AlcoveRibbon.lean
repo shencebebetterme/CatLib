@@ -103,6 +103,28 @@ theorem trace_line_iff (i : Subtype d.inside) (a : ℂ) :
   rw [← ((t).quotientInclusion d.family).map_injective.eq_iff]
   exact (r.project_unit_bijective ℂ).injective.eq_iff
 
+/-- An ambient Hopf-link calculation with a common scale `a` identifies
+the rescaled categorical S-matrix on the open alcove. -/
+theorem smul_sMatrix_eq (a : ℂ) (M : Matrix (Subtype d.inside) (Subtype d.inside) ℂ)
+    (trace : ∀ i j : Subtype d.inside,
+      a • (r.trace (doubleBraiding (d.T i) (d.T j)).hom).asHom = M i j • 𝟙 (𝟙_ C)) :
+    letI := d.ribbonFusion h hd
+    a • ((RibbonCategory.ribbon (C := d.Quotient)).sMatrix ℂ).submatrix
+      (d.simpleEquiv h) (d.simpleEquiv h) = M := by
+  let := d.ribbonFusion h hd
+  let R := RibbonCategory.ribbon (C := d.Quotient)
+  ext i j
+  let E := TensorCategory.unitEndEquiv (C := d.Quotient) (k := ℂ)
+  change a • E.symm (R.trace (doubleBraiding (d.simpleEquiv h i).rep
+    (d.simpleEquiv h j).rep).hom) = M i j
+  rw [← map_smul, E.symm_apply_eq]
+  apply End.ext
+  change a • (R.trace (doubleBraiding (d.simpleEquiv h i).rep (d.simpleEquiv h j).rep).hom).asHom =
+    M i j • 𝟙 (𝟙_ d.Quotient)
+  rw [R.trace_doubleBraiding_iso (d.repIso h i) (d.repIso h j)]
+  apply ((t).quotientInclusion d.family).map_injective
+  exact congrArg (t).project.map (trace i j)
+
 /-- A scalar Hopf-link identity on the ambient indecomposables gives the
 unnormalized categorical S-matrix in the order of the open alcove. -/
 theorem sMatrix_eq (M : Matrix (Subtype d.inside) (Subtype d.inside) ℂ)
@@ -111,16 +133,7 @@ theorem sMatrix_eq (M : Matrix (Subtype d.inside) (Subtype d.inside) ℂ)
     letI := d.ribbonFusion h hd
     ((RibbonCategory.ribbon (C := d.Quotient)).sMatrix ℂ).submatrix
       (d.simpleEquiv h) (d.simpleEquiv h) = M := by
-  let := d.ribbonFusion h hd
-  let R := RibbonCategory.ribbon (C := d.Quotient)
-  ext i j
-  apply (TensorCategory.unitEndEquiv (C := d.Quotient) (k := ℂ)).symm_apply_eq.mpr
-  apply End.ext
-  change (R.trace (doubleBraiding (d.simpleEquiv h i).rep (d.simpleEquiv h j).rep).hom).asHom =
-    M i j • 𝟙 (𝟙_ d.Quotient)
-  rw [R.trace_doubleBraiding_iso (d.repIso h i) (d.repIso h j)]
-  apply ((t).quotientInclusion d.family).map_injective
-  exact congrArg (t).project.map (trace i j)
+  simpa only [one_smul] using d.smul_sMatrix_eq h hd 1 M (by simpa only [one_smul] using trace)
 
 end AlcoveData
 end CatLib
