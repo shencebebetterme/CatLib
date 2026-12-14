@@ -13,6 +13,7 @@ public import CatLib.TwoCategory.Modules.CenterCompletion
 public import CatLib.TwoCategory.Modules.Enveloping
 public import CatLib.TwoCategory.Modules.BimoduleUnit
 public import CatLib.TwoCategory.Modules.WeakRestriction
+public import CatLib.TwoCategory.Modules.Relative.Pivotal
 public import CatLib.TwoCategory.Pointed
 public import CatLib.TwoCategory.Prefusion
 public import CatLib.TwoCategory.Rewriting

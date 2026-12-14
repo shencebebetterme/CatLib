@@ -62,6 +62,22 @@ variable (C : Type 1) [Category.{0} C] [FusionCategory ℂ C]
 example {P : Planar (BimCat ℂ C)} (c : Compatible P) : PivotalStructure C :=
   BimCat.pivot ℂ C c
 
+-- Use the actual relative tensor and regular bimodule, with no Gray model.
+example {P : Planar (Bimodules ℂ C)} (c : Compatible P) : AdmitsPivotalStructure C :=
+  Chen.theorem_A_1 C c
+
+example (p : LoopPivotal (Bimodules.tensor ℂ C) (Bimodules.unit ℂ C)) :
+    (Bimodules.pivot ℂ C p.compatible).IsTraceSpherical :=
+  Bimodules.pivot_trace_spherical ℂ C p
+
+example (p : LoopPivotal (Bimodules.tensor ℂ C) (Bimodules.unit ℂ C)) :
+    AdmitsSphericalStructure C :=
+  Chen.theorem_A_2 C p
+
+example (h : ¬ AdmitsSphericalStructure C) :
+    IsEmpty (LoopPivotal (Bimodules.tensor ℂ C) (Bimodules.unit ℂ C)) :=
+  Chen.theorem_A_2_obstruction C h
+
 -- A.2 without a simple-unit or trace hypothesis.
 example {G : Gray.MonoidStructure (BimCat ℂ C)} (lin : Gray.TensorLinear ℂ G)
     (d : Surface.RightDuals G) (n : d.surface.PositiveNested) (a : d.AdjointFolds)
@@ -83,6 +99,14 @@ example : (Skeleton.surface (Equiv.Perm (Fin 3)) (ZMod 5)ˣ).PivotalData :=
 
 end PivotalFusionTwoCategoriesTests
 
+#print axioms LoopDual.pair
+#print axioms LoopDual.loopTurn
+#print axioms LoopTurn.restrict_spherical_of_split
+#print axioms Bimodules.pivot_trace_spherical_at_free
+#print axioms Bimodules.pivot_trace_spherical
+#print axioms Chen.theorem_A_1
+#print axioms Chen.theorem_A_2
+#print axioms Chen.theorem_A_2_obstruction
 #print axioms Chen.theorem_A_planar
 #print axioms Chen.theorem_A_weak
 #print axioms Chen.theorem_A_pivotal

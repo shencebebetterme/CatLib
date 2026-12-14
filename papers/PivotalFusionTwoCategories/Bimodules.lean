@@ -1,6 +1,7 @@
 module
 
 public import CatLib.TwoCategory.Modules.WeakRestriction
+public import CatLib.TwoCategory.Modules.Relative.Pivotal
 public import CatLib.TwoCategory.StateSum.Pivotal.RibbonSpherical
 public import CatLib.TwoCategory.StateSum.Pivotal.Automatic
 public import CatLib.FusionCategory.Center.PivotalObstruction
@@ -8,6 +9,10 @@ public import CatLib.FusionCategory.Center.PivotalObstruction
 /-! # The free bimodule
 
 Quan Chen, [Hexagon 2612.01769v1](https://hexagonmath.org/pdf/2612.01769v1), §3.
+The direct model `Bimodules` uses the relative Deligne tensor with its
+weak associativity and unit constraints. We also give versions for the
+enveloping presentation `BimCat` and its strict models.
+
 In CatLib the composite `f ≫ g` applies `f` first. For the model by left
 modules over `C ⊠ Cᴹᵒᵖ`, right tensoring on the regular module therefore
 identifies the first factor with a full tensor subcategory of its loops.
@@ -19,6 +24,23 @@ namespace CatLib.Chen
 open CategoryTheory Bicategory TwoCategory TwoCategory.StateSum TwoCategory.Gray FusionCenter
 
 variable (C : Type 1) [Category.{0} C] [FusionCategory ℂ C]
+
+/-- Theorem A.1 using the two commuting actions on a bimodule. -/
+theorem theorem_A_1 {P : Planar (Bimodules ℂ C)} (c : Compatible P) :
+    AdmitsPivotalStructure C :=
+  ⟨Bimodules.pivot ℂ C c⟩
+
+/-- Theorem A.2 for the relative Deligne tensor with regular unit.
+Only the restriction of the pivotal structure to open loop diagrams
+is needed. The induced pivotal structure on C is trace-spherical. -/
+theorem theorem_A_2 (p : LoopPivotal (Bimodules.tensor ℂ C) (Bimodules.unit ℂ C)) :
+    AdmitsSphericalStructure C :=
+  Bimodules.spherical ℂ C p
+
+/-- The contrapositive of A.2 for the same tensor. -/
+theorem theorem_A_2_obstruction (h : ¬ AdmitsSphericalStructure C) :
+    IsEmpty (LoopPivotal (Bimodules.tensor ℂ C) (Bimodules.unit ℂ C)) :=
+  ⟨fun p => h (theorem_A_2 C p)⟩
 
 /-- Theorem A, first implication. A compatible planar structure on
 `Bim(C)` gives a pivotal structure on `C`. -/
