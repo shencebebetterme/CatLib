@@ -27,7 +27,23 @@ variable {B : Type*} [Bicategory B] [Bicategory.Strict B] {G : MonoidStructure B
 
 section
 variable [LocallyFiniteSemisimple k B] [SimpleObject G.unit] (lin : TensorLinear k G)
-  (X : B) [SimpleObject X]
+
+include p in
+/-- Equation (1). In each orientation the closed trace can be computed
+at the target using the right trace or at the source using the left trace. -/
+theorem equation_1 {X Y : B} {u : X ⟶ Y} (α : u ⟶ u) :
+    scalar k G.unit (S.backCap α) = S.Bval k lin Y ((S.planar.dual u).right α) ∧
+    S.Bval k lin Y ((S.planar.dual u).right α) = S.Bval k lin X ((S.planar.dual u).left α) ∧
+    scalar k G.unit (S.frontCap α) = S.F k lin Y ((S.planar.dual u).right α) ∧
+    S.F k lin Y ((S.planar.dual u).right α) = S.F k lin X ((S.planar.dual u).left α) := by
+  have c := p.traceData.circular
+  refine ⟨?_, (c.back_cut k lin α).symm, ?_, (c.front_cut k lin α).symm⟩
+  · rw [← c.back_eq, c.back_right α]
+    rfl
+  · rw [← c.front_eq, c.front_right α]
+    rfl
+
+variable (X : B) [SimpleObject X]
 
 include t in
 /-- Lemma 2.1. Both spheres are nonzero, and the pivotal structure on
@@ -96,5 +112,14 @@ theorem theorem_B (h : IsPrefusion k G) : S.Spherical :=
 theorem theorem_B_trace (h : IsPrefusion k G) {X Y : B} {u : X ⟶ Y} (α : u ⟶ u) :
     S.backCap α = S.frontCap α :=
   Surface.FourClosures.backCap_eq_frontCap (h.fourClosures_of_pivotal p) α
+
+/-- The scalar equality in Theorem B under the identification `End(𝟙 I) ≃ₗ[k] k`. -/
+theorem theorem_B_scalar (h : IsPrefusion k G) {X Y : B} {u : X ⟶ Y} (α : u ⟶ u) :
+    letI := h.finite.toLocallyFiniteSemisimple
+    letI := h.simple
+    scalar k G.unit (S.backCap α) = scalar k G.unit (S.frontCap α) := by
+  let := h.finite.toLocallyFiniteSemisimple
+  let := h.simple
+  exact congrArg (scalar k G.unit) (theorem_B_trace p k h α)
 
 end CatLib.Chen

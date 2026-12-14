@@ -71,6 +71,22 @@ theorem Circular.ratio_formula (X : B) [SimpleObject X] :
   exact ⟨mul_ne_zero na (c.Bval_ne_zero k lin d X),
     mul_ne_zero na (S.F_ne_zero k lin X), (mul_div_mul_left _ _ na).symm⟩
 
+variable (t : S.PivotalTraceData)
+
+include t in
+/-- The sphere ratio at any simple object is a root of unity, even
+before imposing characteristic zero or proving positivity. -/
+theorem PivotalTraceData.ratio_isOfFinOrder (dec : HasSimpleDecompositions B)
+    (fin : FiniteSimpleObjects B) (X : B) [SimpleObject X] :
+    IsOfFinOrder (S.ratio k lin X) := by
+  apply t.circular.ratio_isOfFinOrder k lin dec fin X
+  · intro Y _ z
+    exact t.nested.product t.circular k lin z
+  · intro Y _
+    rw [t.nested.Bval_tensor t.circular k lin]
+    exact mul_ne_zero (t.circular.Bval_ne_zero k lin t.folds Y)
+      (t.circular.Bval_ne_zero k lin t.folds X)
+
 variable [CharZero k]
 
 include c d lin in
@@ -91,20 +107,16 @@ theorem Circular.ratio_positive (X : B) [SimpleObject X] :
   rw [(c.ratio_formula k lin d X).2.2]
   exact hp.div hn
 
-variable (t : S.PivotalTraceData)
 include t k lin
 
 /-- Automatic sphericality from local finite semisimplicity, finite simple
 decompositions and finitely many equivalence classes of simple objects. -/
 theorem PivotalTraceData.spherical (dec : HasSimpleDecompositions B)
     (fin : FiniteSimpleObjects B) : S.Spherical := by
-  apply t.circular.spherical_of_ratio k lin dec fin (t.circular.ratio_positive k lin t.folds)
-  · intro X Y _ _ z
-    exact t.nested.product t.circular k lin z
-  · intro X Y _ _
-    rw [t.nested.Bval_tensor t.circular k lin]
-    exact mul_ne_zero (t.circular.Bval_ne_zero k lin t.folds X)
-      (t.circular.Bval_ne_zero k lin t.folds Y)
+  apply t.circular.spherical_of_simple k lin dec
+  intro X _
+  exact (t.circular.ratio_positive k lin t.folds X).eq_one_of_isOfFinOrder
+    (t.ratio_isOfFinOrder k lin dec fin X)
 
 /-- All four source and target evaluations agree on every closed coupon. -/
 theorem PivotalTraceData.fourClosures (dec : HasSimpleDecompositions B)

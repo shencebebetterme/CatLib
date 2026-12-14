@@ -15,6 +15,17 @@ variable {B : Type*} [Bicategory B] [Bicategory.Strict B] {G : Gray.MonoidStruct
   {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] [∀ X Y : B, Abelian (X ⟶ Y)]
   [∀ X Y : B, Linear k (X ⟶ Y)] {S : Surface G}
 
+-- Finiteness and multiplicativity already imply torsion in every characteristic.
+omit [CharZero k] in
+example (h : Gray.IsPrefusion k G) (p : S.PivotalData) (X : B) [SimpleObject X] :
+    letI := h.finite.toLocallyFiniteSemisimple
+    letI := h.simple
+    IsOfFinOrder (S.ratio k h.linear X) := by
+  let := h.finite.toLocallyFiniteSemisimple
+  let := h.simple
+  exact p.traceData.ratio_isOfFinOrder k h.linear h.finite.decomposition
+    h.finite.finiteSimples X
+
 -- Choose right duals only. The negative pair, the opposite comparisons
 -- and both cut identities are constructed by the library.
 example (h : Gray.IsPrefusion k G) (d : Surface.RightDuals G)
@@ -72,6 +83,7 @@ end PivotalFusionTwoCategoriesTests
 #print axioms Chen.theorem_A_obstruction
 #print axioms Chen.no_pivotal_of_no_spherical
 #print axioms Chen.theorem_A_of_charge
+#print axioms Chen.equation_1
 #print axioms Chen.lemma_2_1
 #print axioms Chen.corollary_3_1
 #print axioms Chen.center_related_vec
@@ -83,10 +95,13 @@ end PivotalFusionTwoCategoriesTests
 #print axioms Chen.ratio_tensor
 #print axioms Chen.theorem_B
 #print axioms Chen.theorem_B_trace
+#print axioms Chen.theorem_B_scalar
 #print axioms Surface.RightDuals.pivotalData
 #print axioms Surface.PositiveNested.toNested
 #print axioms Surface.InvolutiveFolds.foldAdjoints
 #print axioms Surface.PivotalData.traceData
+#print axioms isOfFinOrder_of_mul_mem_finite
+#print axioms Surface.PivotalTraceData.ratio_isOfFinOrder
 #print axioms Gray.IsPrefusion.fourClosures_iff_simple_back
 #print axioms Surface.PivotalTraceData.fourClosures
 #print axioms Skeleton.pivotalData

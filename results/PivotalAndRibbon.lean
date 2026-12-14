@@ -135,6 +135,7 @@ braiding. Their compatibility controls the trace and duality of a ribbon categor
 #check CatLib.TwoCategory.StateSum.Surface.Nested.product
 #check CatLib.TwoCategory.StateSum.Surface.Nested.ratio_tensor
 #check CatLib.TwoCategory.StateSum.Surface.PivotalTraceData
+#check CatLib.TwoCategory.StateSum.Surface.PivotalTraceData.ratio_isOfFinOrder
 #check CatLib.TwoCategory.Gray.IsPrefusion.spherical_of_pivotal
 #check CatLib.TwoCategory.Gray.IsPrefusion.fourClosures_of_pivotal
 #check CatLib.TwoCategory.Gray.IsPrefusion.fourClosures_iff_simple_back

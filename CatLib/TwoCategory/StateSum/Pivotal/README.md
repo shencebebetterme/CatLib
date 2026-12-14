@@ -99,8 +99,10 @@ algebraically closed field of characteristic zero.
   strands. [Folds](Folds.lean) proves that closing disjoint ends commutes.
   [NestedFolds](NestedFolds.lean) computes the ratio on tensor products.
 * [Ratio](Ratio.lean) resolves each coupon through a direct sum of objects.
-  Simple ratios form a finite multiplicatively closed set and total
-  positivity makes them all one.
+  Simple ratios form a finite multiplicatively closed set.
+  `PivotalTraceData.ratio_isOfFinOrder` gives torsion in any characteristic.
+  In characteristic zero, [total positivity](../../../NumberTheory/TotalPositivityQuotient.lean)
+  makes every ratio one.
 
 If `t : S.PivotalTraceData` is already available, [Automatic](Automatic.lean)
 provides `h.spherical t` and `h.fourClosures t`. The older fusion interface

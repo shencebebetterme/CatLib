@@ -106,6 +106,23 @@ theorem exists_ratio (dec : HasSimpleDecompositions B) {r : k}
   let := s j
   exact ⟨⟨D j, s j⟩, c.ratio_of_map k lin hf h⟩
 
+/-- The ratio on a simple region has finite multiplicative order. For
+this step it suffices to control products with that region on the right,
+in any characteristic. -/
+theorem ratio_isOfFinOrder (dec : HasSimpleDecompositions B) (fin : FiniteSimpleObjects B)
+    (X : B) [hX : SimpleObject X]
+    (mul : ∀ (Y : B) [SimpleObject Y] (z : 𝟙 (G.obj Y X) ⟶ 𝟙 (G.obj Y X)),
+      S.Bval k lin _ z = (S.ratio k lin Y * S.ratio k lin X) * S.F k lin _ z)
+    (nz : ∀ (Y : B) [SimpleObject Y], S.Bval k lin (G.obj Y X) (𝟙 _) ≠ 0) :
+    IsOfFinOrder (S.ratio k lin X) := by
+  have unit : IsUnit (S.ratio k lin X) := by
+    apply isUnit_iff_ne_zero.mpr
+    intro e
+    exact nz X (by rw [mul X, e, zero_mul, zero_mul])
+  apply isOfFinOrder_of_mul_mem_finite unit (c.finite_ratios k lin fin) ⟨⟨X,hX⟩,rfl⟩
+  rintro _ ⟨⟨Y,hY⟩,rfl⟩
+  exact c.exists_ratio k lin dec (mul Y) (nz Y)
+
 /-- Automatic sphericality from positivity on simple regions and the
 two closure identities on tensor products of simples. -/
 theorem spherical_of_ratio [CharZero k] (dec : HasSimpleDecompositions B)
@@ -118,10 +135,9 @@ theorem spherical_of_ratio [CharZero k] (dec : HasSimpleDecompositions B)
       S.Bval k lin (G.obj X Y) (𝟙 _) ≠ 0) :
     S.Spherical := by
   apply c.spherical_of_simple k lin dec
-  intro X hX
-  apply (pos X).eq_one_of_finite (c.finite_ratios k lin fin) ⟨⟨X,hX⟩,rfl⟩
-  rintro _ ⟨⟨Y,hY⟩,rfl⟩
-  exact c.exists_ratio k lin dec (mul Y X) (nz Y X)
+  intro X _
+  exact (pos X).eq_one_of_isOfFinOrder
+    (c.ratio_isOfFinOrder k lin dec fin X (fun Y _ => mul Y X) (fun Y _ => nz Y X))
 
 end Surface.Circular
 end CatLib.TwoCategory.StateSum

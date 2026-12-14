@@ -12,13 +12,14 @@ the results and prints their axiom dependencies.
 | Theorem A, first implication | [`theorem_A_planar`](Bimodules.lean) | A planar pivot on the bimodule bicategory induces a pivot on the fusion category. |
 | Theorem A, second implication | [`theorem_A_pivotal`, `theorem_A_presentation`](Bimodules.lean) | A pivotal Gray tensor induces a spherical pivot. The second version works on any biequivalent strict presentation. |
 | Theorem A, examples | [`theorem_A_obstruction`, `theorem_A_of_charge`, `no_pivotal_of_no_spherical`](Bimodules.lean) | Conditional on a nonpivotal input, a suitable center, or a category without spherical structure. |
+| Equation (1) | [`equation_1`](Automatic.lean) | Each scalar trace equals the evaluation of the right trace at the target and of the left trace at the source. |
 | Lemma 2.1 | [`lemma_2_1`](Automatic.lean) | Nonvanishing of both spheres and trace sphericality of the pivot on loops at a simple object. |
 | Corollary 3.1 | [`corollary_3_1`, `obstructions_of_unique_charge`](Completion.lean) | Conditional obstruction for the regular condensation embedding of the center delooping, together with Witt triviality. |
 | §4, invariance | [`ratio_linked`](Automatic.lean) | A nonzero 1-cell between simple objects suffices. |
 | Lemma 4.1 | [`lemma_4_1`](Automatic.lean) | The two folds have one common nonzero loop scalar. |
 | Proposition 4.2 | [`proposition_4_2`](Automatic.lean) | The sphere ratio is a quotient of two totally positive dimensions. |
 | Lemma 4.3 | [`lemma_4_3`, `ratio_tensor`](Automatic.lean) | Proportionality on every identity-strand coupon at the product and multiplicativity on simple summands. |
-| Theorem B | [`theorem_B`, `theorem_B_trace`](Automatic.lean) | From the open pivotal laws, deduce sphericality and equality of the back and front traces of every 2-endomorphism. |
+| Theorem B | [`theorem_B`, `theorem_B_trace`, `theorem_B_scalar`](Automatic.lean) | Sphericality and equality of the back and front traces of every 2-endomorphism, both in `End(𝟙 I)` and in `k`. |
 
 ## The pivotal hypotheses
 
@@ -52,9 +53,10 @@ before comparing the orientations.
    [Douglas–Reutter Proposition 2.2.9](../../CatLib/TwoCategory/StateSum/Pivotal/SurfaceRibbon.lean)
    and its front counterpart give `S.Circular`. These identities preserve
    orientation. The intermediate lemmas above accept `p.traceData`.
-4. [Automatic](../../CatLib/TwoCategory/StateSum/Pivotal/Automatic.lean)
-   proves equality of the orientations by positivity, multiplicativity
-   and finiteness of the simple sphere ratios. The result
+4. In [Automatic](../../CatLib/TwoCategory/StateSum/Pivotal/Automatic.lean),
+   `PivotalTraceData.ratio_isOfFinOrder` proves the root of unity step
+   in arbitrary characteristic. Total positivity then forces each ratio
+   to be one in characteristic zero. The result
    `h.fourClosures_of_pivotal p` compares both cuts on every strand.
 
 The [pointed example](../../CatLib/TwoCategory/StateSum/Pivotal/PointedRibbon.lean)
