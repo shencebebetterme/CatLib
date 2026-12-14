@@ -108,12 +108,11 @@ private theorem weighted_restricted (he : E ≤ block u v) :
 
 variable {W : A} [Simple W] (w : Retract W (𝟙_ A))
 
-/-- The comparison only requires support in a fixed column and two-way
-closure under tensoring with J and J*. No indecomposability is required. -/
-theorem restricted_transport (J : A) [Simple J] (hj : block u v J)
+/-- Equation (9.4) of Burciu–Palcoux–Shen. Neither support nor either
+ambient block in the chosen column has to be inhabited. -/
+theorem restricted_transport_of_column (J : A) [Simple J] (hj : block u v J)
     (he : E ≤ block u w) (hf : F ≤ block v w)
-    (f : ∀ X, F X → E (J ⊗ X)) (g : ∀ X, E X → F ((Jᘁ : A) ⊗ X))
-    (hw : ∃ t : SimpleClass A, block u w t.rep) :
+    (f : ∀ X, F X → E (J ⊗ X)) (g : ∀ X, E X → F ((Jᘁ : A) ⊗ X)) :
     restrictedDimension u w E = restrictedDimension v w F := by
   let := SimpleClass.fintype ℂ A
   obtain ⟨l,p,good⟩ := exists_balanced_functional (C := A) ℂ
@@ -123,13 +122,24 @@ theorem restricted_transport (J : A) [Simple J] (hj : block u v J)
   have hn : degree u p i ≠ 0 := left_ne_zero_of_mul
     ((norm_eq_mul u v p i) ▸ blockNorm_ne_zero ℂ u v hi :
       degree u p i * reverseDegree v p i ≠ 0)
-  obtain ⟨t,ht⟩ := hw
-  exact contract_weight hn (weight_ne_zero u w l p good ht)
+  -- The diagonal unit in this column already detects its weight.
+  have hu : block w w W := ⟨unit_row ℂ w,(columnUnit ℂ w).property⟩
+  have ht : block w w (SimpleClass.of W).rep :=
+    block_of_retract w w (Retract.ofIso (SimpleClass.repOfIso W)) hu
+  exact contract_weight hn (weight_ne_zero w w l p good ht)
     (degree_balance u v l p good hi)
     (compare_restricted_squares u v l p good E F hi
       (fun X h => E.prop_of_retract (Retract.ofIso (whiskerRightIso e X)) (f X h))
       (fun X h => F.prop_of_retract
         (Retract.ofIso (whiskerRightIso (dualIso e).symm X)) (g X h)))
     (weighted_restricted u w l p good E he) (weighted_restricted v w l p good F hf)
+
+/-- Specialization to a column with a chosen nonempty block. -/
+theorem restricted_transport (J : A) [Simple J] (hj : block u v J)
+    (he : E ≤ block u w) (hf : F ≤ block v w)
+    (f : ∀ X, F X → E (J ⊗ X)) (g : ∀ X, E X → F ((Jᘁ : A) ⊗ X))
+    (_hw : ∃ t : SimpleClass A, block u w t.rep) :
+    restrictedDimension u w E = restrictedDimension v w F :=
+  restricted_transport_of_column u v E F w J hj he hf f g
 
 end CatLib.Frobenius.LocalBlock
