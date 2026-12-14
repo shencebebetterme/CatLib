@@ -91,6 +91,13 @@ theorem theorem11_of_braid_inputs (h : RecoupledCenter.AllBraidInputs) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   RecoupledCenter.braid_divisibility h C s X u
 
+/-- The normalized pairings and a consistent strand orientation are
+constructed. It remains to close the directed tangle as a traced braid
+and prove the high unit characters. -/
+theorem theorem11_of_directed_inputs (h : RecoupledCenter.AllDirectedInputs) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  RecoupledCenter.directed_divisibility h C s X u
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -773,6 +780,22 @@ representing object and central action. The scalar lifts follow from
 #check Alexander.Framed.framing
 #check Alexander.Framed.eigenvalue
 #check Alexander.Framed.integral
+#check Alexander.close_trace
+#check Alexander.Traced.comp
+#check Alexander.Traced.tensor
+#check Alexander.Traced.integral
+#check Alexander.Signs.Witness.closed
+#check Alexander.Signs.Witness.cup
+#check Alexander.Signs.Witness.cap
+#check Alexander.route
+#check Alexander.orient_closed
+#check BraidCoordinates.Pairings.left_labels
+#check BraidCoordinates.Pairings.admits
+#check Alexander.integral_links
+#check RecoupledCenter.marked_spherical_of_links
+#check RecoupledCenter.directed_spherical
+#check RecoupledCenter.directed_bounds
+#check RecoupledCenter.directed_divisibility
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

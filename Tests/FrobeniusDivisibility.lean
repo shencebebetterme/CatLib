@@ -49,6 +49,10 @@ example (h : RecoupledCenter.AllBraidInputs) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_braid_inputs s X u h
 
+example (h : RecoupledCenter.AllDirectedInputs) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_directed_inputs s X u h
+
 example [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_braided s X u
@@ -80,6 +84,7 @@ end
 #print axioms Palcoux.theorem11_of_marked_lifts
 #print axioms Palcoux.theorem11_of_structural_inputs
 #print axioms Palcoux.theorem11_of_braid_inputs
+#print axioms Palcoux.theorem11_of_directed_inputs
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -707,6 +712,22 @@ end
 #print axioms Alexander.Framed.framing
 #print axioms Alexander.Framed.eigenvalue
 #print axioms Alexander.Framed.integral
+#print axioms Alexander.close_trace
+#print axioms Alexander.Traced.comp
+#print axioms Alexander.Traced.tensor
+#print axioms Alexander.Traced.integral
+#print axioms Alexander.Signs.Witness.closed
+#print axioms Alexander.Signs.Witness.cup
+#print axioms Alexander.Signs.Witness.cap
+#print axioms Alexander.route
+#print axioms Alexander.orient_closed
+#print axioms BraidCoordinates.Pairings.left_labels
+#print axioms BraidCoordinates.Pairings.admits
+#print axioms Alexander.integral_links
+#print axioms RecoupledCenter.marked_spherical_of_links
+#print axioms RecoupledCenter.directed_spherical
+#print axioms RecoupledCenter.directed_bounds
+#print axioms RecoupledCenter.directed_divisibility
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

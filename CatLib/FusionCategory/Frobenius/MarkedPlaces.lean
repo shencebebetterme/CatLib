@@ -84,10 +84,9 @@ def MarkedTargets (cup cap : P.I → ℂˣ) : Prop :=
       P.equiv (ribbon P p hp).isSpherical hw (factor_ne P p hp) (factor_le P p hp hw) h
       (Partner.extend (BraidCoordinates.Pairings.partner P.form q)) p
 
-theorem marked_ratio
+theorem marked_ratio_of_links
     (hr : BraidCoordinates.Pairings.Realizes P.form q cup cap)
-    (ha : BraidExpansion ℂ (ribbon P p hp) (VacuumArrows P.form cup cap))
-    (hc : HighUnitBraidCharacters ℂ P.form.Space)
+    (hl : IntegralLinks ℂ (ribbon P p hp).toBraidingTwist.toPivotal (VacuumArrows P.form cup cap))
     (ht : MarkedTargets P p hp q cup cap)
     (v : FinitePlace (pivotalDimensionField p)) (i : SimpleClass C) :
     v (fieldSumSquares p / simpleDimension p i) ≤ 1 := by
@@ -96,8 +95,8 @@ theorem marked_ratio
     let := P.equiv.inverseMonoidal
     let : P.equiv.inverse.Additive := Functor.additive_of_preserves_binary_products _
     let : P.equiv.inverse.Linear ℂ := Equivalence.inverseLinear (R := ℂ) P.equiv
-    obtain ⟨w,hw,hn,hs,hu,d,l,h⟩ := word_lattice_of_characters P.form cup cap
-      (ribbon P p hp) (modular P p hp) v (factor P p hp) rfl ha hc
+    obtain ⟨w,hw,hn,hs,hu,d,l,h⟩ := word_lattice_of_links P.form cup cap
+      (ribbon P p hp) (modular P p hp) v (factor P p hp) rfl hl
     exact CentralLift.fitted_bound (ofFusion ℂ P.form.Space P.form.Spaceᴹᵒᵖ) (ofFusion ℂ C Cᴹᵒᵖ)
       P.equiv (ribbon P p hp).isSpherical hn (factor_ne P p hp) (factor_le P p hp hn) h
       (Partner.extend (BraidCoordinates.Pairings.partner P.form q))
@@ -106,19 +105,32 @@ theorem marked_ratio
   · exact ratio_le_one_off_exceptional p v hv i
 
 
+theorem marked_ratio
+    (hr : BraidCoordinates.Pairings.Realizes P.form q cup cap)
+    (ha : BraidExpansion ℂ (ribbon P p hp) (VacuumArrows P.form cup cap))
+    (hc : HighUnitBraidCharacters ℂ P.form.Space)
+    (ht : MarkedTargets P p hp q cup cap)
+    (v : FinitePlace (pivotalDimensionField p)) (i : SimpleClass C) :
+    v (fieldSumSquares p / simpleDimension p i) ≤ 1 := by
+  exact marked_ratio_of_links P p hp q hr
+    (integral_links_of_characters (k := ℂ) (C := P.form.Space) (R := VacuumArrows P.form cup cap)
+      (ribbon P p hp) ha hc) ht v i
+
 def MarkedInputs : Prop :=
   HighUnitBraidCharacters ℂ P.form.Space ∧
     ∃ (a : BraidCoordinates.Pairings P.form) (u v : P.I → ℂˣ),
       BraidCoordinates.Pairings.Realizes P.form a u v ∧
       BraidExpansion ℂ (ribbon P p hp) (VacuumArrows P.form u v) ∧ MarkedTargets P p hp a u v
 
-theorem marked_spherical (h : MarkedInputs P p hp) : SphericalDivisibility p := by
-  obtain ⟨hc,q,u,v,hr,ha,ht⟩ := h
+theorem marked_spherical_of_links {cup cap : P.I → ℂˣ}
+    (hr : BraidCoordinates.Pairings.Realizes P.form q cup cap)
+    (hl : IntegralLinks ℂ (ribbon P p hp).toBraidingTwist.toPivotal (VacuumArrows P.form cup cap))
+    (ht : MarkedTargets P p hp q cup cap) : SphericalDivisibility p := by
   intro X _
   let i := SimpleClass.of X
   have hi : IsIntegral ℤ (fieldSumSquares p / simpleDimension p i) :=
     (isIntegral_iff_finitePlace_le_one _).mpr fun v =>
-      marked_ratio P p hp q hr ha hc ht v i
+      marked_ratio_of_links P p hp q hr hl ht v i
   have he : (simpleDimension p i : ℂ) = pivotalDimension ℂ p X :=
     congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm
       (pivotalDimension_iso p (SimpleClass.repOfIso X))
@@ -126,6 +138,12 @@ theorem marked_spherical (h : MarkedInputs P p hp) : SphericalDivisibility p := 
   change IsIntegral ℤ ((fieldSumSquares p / simpleDimension p i : pivotalDimensionField p) : ℂ) at hz
   rw [IntermediateField.coe_div, coe_fieldSumSquares, he] at hz
   exact hz
+
+theorem marked_spherical (h : MarkedInputs P p hp) : SphericalDivisibility p := by
+  obtain ⟨hc,q,u,v,hr,ha,ht⟩ := h
+  exact marked_spherical_of_links P p hp q hr
+    (integral_links_of_characters (k := ℂ) (C := P.form.Space) (R := VacuumArrows P.form u v)
+      (ribbon P p hp) ha hc) ht
 
 def AllMarkedInputs : Prop :=
   ∀ (B : Type 1) [Category.{0} B] [FusionCategory ℂ B] [Fintype (SimpleClass B)]
