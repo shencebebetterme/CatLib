@@ -1,0 +1,42 @@
+module
+
+public import CatLib.Models.WZW.Model
+public import CatLib.Modular.WZW.TypeAClosure
+
+/-! # Quantum-group models indexed by the full alcove
+
+The construction uses the actual Hopf pairing of the simple modules.
+In type A the vector-product calculation supplies tensor closure at
+every level.
+-/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.WZW.Model
+open CategoryTheory
+set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxHeartbeats 160000
+set_option maxHeartbeats 800000
+
+/-- All alcove labels survive. Closure of their products gives a modular model. -/
+def ofSurvivingClosed {t : DynkinType} {k : ℕ} {h : t.LongestAction k}
+    (hc : h.SurvivingClosed) : Model t k where
+  C := hc.Supported
+  modular := hc.modular
+  labels := hc.alcoveLabels
+  line := hc.alcoveLine
+  repIso := hc.alcoveLineIso
+  twist := hc.alcoveTwist
+
+/-- The type A quantum-group construction, including level zero. -/
+def quantumA (n k : ℕ) [NeZero n] : Model (.A n (NeZero.pos n)) k :=
+  ofSurvivingClosed (TypeA.closed (NeZero.pos n) k)
+
+theorem quantumA_sMatrix (n k : ℕ) [NeZero n]
+    (a b : Weight (.A n (NeZero.pos n)) k) :
+    let m := quantumA n k
+    (RibbonCategory.ribbon (C := m.C)).sMatrix ℂ (m.labels a) (m.labels b) =
+      ((DynkinType.A n (NeZero.pos n)).longestAction k).dimension a * b.actualCharacter a :=
+  (TypeA.closed (NeZero.pos n) k).alcove_sMatrix a b
+
+end CatLib.WZW.Model
