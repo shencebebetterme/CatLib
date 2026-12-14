@@ -29,17 +29,18 @@ def CutIndependent : Prop :=
   ∀ {X Y : B} {f : X ⟶ Y} (a : f ⟶ f),
     S.front a = S.frontCap a ∧ S.back a = S.backCap a
 
+/-- The cut condition of the state sum is the circularity used in
+the pivotal calculus. -/
+theorem cutIndependent_iff : S.CutIndependent ↔ S.Circular :=
+  ⟨fun h => ⟨fun u => (h u).1, fun u => (h u).2⟩,
+    fun c _ _ _ u => ⟨c.front_eq u, c.back_eq u⟩⟩
+
 /-- Sphericality compares sides. Agreement of the source and target
 evaluations is the other condition needed to compare all four. -/
 theorem fourClosures_iff_spherical_and_cut :
-    S.FourClosures ↔ S.Spherical ∧ S.CutIndependent := by
-  constructor
-  · intro q
-    exact ⟨fun _ a => (q a).1, fun a =>
-      ⟨(q a).2.1, (q a).1.symm.trans (q a).2.2⟩⟩
-  · rintro ⟨h,e⟩ X Y f a
-    have t := S.spherical_iff.mp h a
-    exact ⟨t,(e a).1,t.trans (e a).2⟩
+    S.FourClosures ↔ S.Spherical ∧ S.CutIndependent :=
+  ⟨fun h => ⟨h.spherical, S.cutIndependent_iff.mpr h.circular⟩,
+    fun h => (S.cutIndependent_iff.mp h.2).fourClosures h.1⟩
 
 /-- The four evaluations use either a source cup or a target cap. -/
 inductive Closure
@@ -112,8 +113,7 @@ theorem Geometry.partition_four_closures
       K.weight k S lin c.1 c.2 * (K.network G c.1 c.2).actionAt S k lin (b c) (cut c) a := by
   let := colorFintype k G T
   have all : S.FourClosures := (S.fourClosures_iff k lin).mpr test
-  have hs : S.Spherical := (S.fourClosures_iff_spherical_and_cut.mp all).1
-  rw [K.partition_expansion k S lin hs b (fun _ _ => false)]
+  rw [K.partition_expansion k S lin all.spherical b (fun _ _ => false)]
   simp only [Network.actionAt_eq S k lin _ all]
 
 /-- A pivotal prefusion input computes the normalized sum with arbitrary
@@ -127,10 +127,8 @@ theorem Geometry.partition_pivotal (t : S.PivotalTraceData)
     K.partition k S lin = ∑ c : Coloring G T, ∑ a : ∀ i, κ c i,
       K.weight k S lin c.1 c.2 * (K.network G c.1 c.2).actionAt S k lin (b c) (cut c a) a := by
   let := colorFintype k G T
-  have all : S.FourClosures := t.fourClosures k lin
-    (FinitePresemisimple.decomposition (k := k)) (FinitePresemisimple.finiteSimples (k := k))
-  have hs := (S.fourClosures_iff_spherical_and_cut.mp all).1
-  rw [K.partition_expansion k S lin hs b (fun _ _ => false)]
+  have all : S.FourClosures := (S.isPrefusion lin).fourClosures t
+  rw [K.partition_expansion k S lin all.spherical b (fun _ _ => false)]
   simp only [Network.actionAt_eq S k lin _ all]
 
 end TenJ

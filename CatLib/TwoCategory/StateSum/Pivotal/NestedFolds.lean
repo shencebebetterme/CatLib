@@ -54,15 +54,19 @@ end Compatible
 namespace Surface
 variable (S : Surface G)
 
-/-- Tensor laws for the folds (Douglas–Reutter C2–C3), allowing
+/-- Tensor laws for the positive folds (Douglas–Reutter C2–C3), allowing
 isomorphisms of the composite 1-cells. The transports change only
 the parenthesization, tensor unit, and name of the dual. -/
-structure Nested where
+structure PositiveNested where
   dual_tensor (X Y : B) : S.dual (G.obj X Y) = G.obj (S.dual Y) (S.dual X)
   positive (X Y : B) : (S.positive (G.obj X Y)).ev ≅
     eqToHom (congrArg (G.obj (G.obj X Y)) (dual_tensor X Y)) ≫
     eqToHom (G.assoc_obj (G.obj X Y) (S.dual Y) (S.dual X)).symm ≫
     G.R (contractRight X (S.positive Y).ev) (S.dual X) ≫ (S.positive X).ev
+
+/-- Tensor laws for both orientations of the folds. Under object
+involutivity, `PositiveNested.toNested` supplies the negative law. -/
+structure Nested extends S.PositiveNested where
   negative (X Y : B) : (S.negative (G.obj X Y)).ev ≅
     eqToHom (congrArg (fun A => G.obj A (G.obj X Y)) (dual_tensor X Y)) ≫
     G.α (S.dual Y) (S.dual X) (G.obj X Y) ≫
@@ -108,6 +112,14 @@ theorem Nested.product [SimpleObject X] [SimpleObject Y]
   have e : S.F k lin _ z = S.F k lin Y (S.closeLeft z) :=
     congrArg (scalar k G.unit) ((c.front_eq _).trans ((n.front z).trans (c.front_eq _).symm))
   rw [h, e, S.Bval_eq_ratio, c.mixed, S.Bval_eq_ratio, mul_assoc]
+
+include n c in
+/-- Every simple object mapping nontrivially to a product of simples
+realizes the product of their sphere ratios. -/
+theorem Nested.ratio_tensor [SimpleObject X] [SimpleObject Y] {Z : B} [SimpleObject Z]
+    {j : Z ⟶ G.obj X Y} (hj : ¬ Limits.IsZero j) :
+    S.ratio k lin Z = S.ratio k lin X * S.ratio k lin Y :=
+  c.ratio_of_map k lin hj (n.product c k lin)
 
 end Surface
 end CatLib.TwoCategory.StateSum

@@ -19,12 +19,6 @@ open scoped Classical
 
 variable {B : Type*} [Bicategory B] [Strict B] {G : MonoidStructure B} (S : Surface G)
 
-/-- The cut condition of the state sum is the circularity used in
-the pivotal calculus. -/
-theorem Surface.cutIndependent_iff : S.CutIndependent ↔ S.Circular :=
-  ⟨fun h => ⟨fun u => (h u).1, fun u => (h u).2⟩,
-    fun c _ _ _ u => ⟨c.front_eq u, c.back_eq u⟩⟩
-
 namespace TenJ.Geometry
 
 variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
@@ -75,10 +69,9 @@ theorem partition_ribbon {d : S.FoldAdjoints} (r : d.SurfaceRibbon)
       K.weightAt S k c (edge c) (tri c) *
         (K.network G c.1 c.2).mixedValue S lin (face c) (cell c) := by
   let := colorFintype k G T
-  have all : S.FourClosures := (r.traceData m w n).fourClosures k lin
-    (FinitePresemisimple.decomposition (k := k)) (FinitePresemisimple.finiteSimples (k := k))
-  have hs := (S.fourClosures_iff_spherical_and_cut.mp all).1
-  simp only [partition, term, K.weightAt_eq S k lin all, Network.mixedValue_eq_amplitude S lin _ hs]
+  have all : S.FourClosures := (S.isPrefusion lin).fourClosures (r.traceData m w n)
+  simp only [partition, term, K.weightAt_eq S k lin all,
+    Network.mixedValue_eq_amplitude S lin _ all.spherical]
 
 end TenJ.Geometry
 end CatLib.TwoCategory.StateSum

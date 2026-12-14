@@ -108,10 +108,8 @@ theorem PivotalTraceData.spherical (dec : HasSimpleDecompositions B)
 
 /-- All four source and target evaluations agree on every closed coupon. -/
 theorem PivotalTraceData.fourClosures (dec : HasSimpleDecompositions B)
-    (fin : FiniteSimpleObjects B) : S.FourClosures := by
-  intro X Y f u
-  have h := S.spherical_iff.mp (t.spherical k lin dec fin) u
-  exact ⟨h, t.circular.front_eq u, h.trans (t.circular.back_eq u)⟩
+    (fin : FiniteSimpleObjects B) : S.FourClosures :=
+  t.circular.fourClosures (t.spherical k lin dec fin)
 
 end Surface
 end CatLib.TwoCategory.StateSum
@@ -128,6 +126,11 @@ theorem IsPrefusion.spherical (h : IsPrefusion k G) (t : S.PivotalTraceData) : S
   let := h.finite.toLocallyFiniteSemisimple
   let := h.simple
   exact t.spherical k h.linear h.finite.decomposition h.finite.finiteSimples
+
+/-- Both cuts in both orientations agree on every 2-endomorphism. -/
+theorem IsPrefusion.fourClosures (h : IsPrefusion k G) (t : S.PivotalTraceData) :
+    S.FourClosures :=
+  t.circular.fourClosures (h.spherical t)
 
 /-- Specialization to the existing Gray fusion interface. -/
 theorem IsFusion.spherical (h : IsFusion k G) (t : S.PivotalTraceData) : S.Spherical :=

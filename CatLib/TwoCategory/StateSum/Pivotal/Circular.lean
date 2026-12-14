@@ -44,6 +44,26 @@ theorem backCap_iterated (u : f ⟶ f) :
     Ambi.map_right, Ambi.map_right, (S.compatible.identity Y).right, Ambi.identity_right]
 
 variable {S} (c : S.Circular)
+
+/-- Agreement at the source and invariance under changing the cut together
+identify the four closures of any coupon. -/
+theorem Circular.fourClosures (e : S.Circular) (h : S.Spherical) : S.FourClosures := by
+  intro X Y f u
+  have a := S.spherical_iff.mp h u
+  exact ⟨a, e.front_eq u, a.trans (e.back_eq u)⟩
+
+theorem FourClosures.spherical (h : S.FourClosures) : S.Spherical :=
+  fun _ u => (h u).1
+
+theorem FourClosures.circular (h : S.FourClosures) : S.Circular where
+  front_eq u := (h u).2.1
+  back_eq u := (h u).1.symm.trans (h u).2.2
+
+/-- The equality of the two orientations expressed using target caps. -/
+theorem FourClosures.backCap_eq_frontCap (h : S.FourClosures) (u : f ⟶ f) :
+    S.backCap u = S.frontCap u :=
+  (h u).2.2.symm.trans (h u).2.1
+
 include c in
 theorem Circular.front_right (u : f ⟶ f) :
     S.front u = S.front ((S.planar.dual f).right u) := by
