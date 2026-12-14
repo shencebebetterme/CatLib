@@ -14,5 +14,15 @@ example : WeightBasis D (FiniteModuleRep.inverseDual (Lusztig.hasBijectiveAntipo
 example (a : α) : p.dual.degree a = -p.degree a := rfl
 example (a : α) : p.inverseDual.degree a = -p.degree a := rfl
 
+example : (p.dual.tensor p).Preserves (WeightBasis.unit D) (FiniteModuleRep.dualEvaluation X) :=
+  p.dualEvaluation_preserves
+
+example : (WeightBasis.unit D).Preserves (p.tensor p.dual) (FiniteModuleRep.dualCoevaluation X) :=
+  p.dualCoevaluation_preserves
+
 #print axioms WeightBasis.dual
 #print axioms WeightBasis.inverseDual
+#print axioms WeightBasis.dualEvaluation_preserves
+#print axioms WeightBasis.dualCoevaluation_preserves
+#print axioms WeightBasis.inverseEvaluation_preserves
+#print axioms WeightBasis.inverseCoevaluation_preserves

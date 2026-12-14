@@ -194,5 +194,80 @@ def inverseDual (p : WeightBasis D X α) :
 @[simp] theorem dual_degree (a : α) : p.dual.degree a = -p.degree a := rfl
 @[simp] theorem inverseDual_degree (a : α) : p.inverseDual.degree a = -p.degree a := rfl
 
+omit [CharZero k] in
+/-- Coevaluation in the chosen homogeneous basis. The tensor on the
+left uses Mathlib's arbitrary vector-space basis. -/
+theorem coevaluation_eq [Fintype α] :
+    coevaluation k X.V 1 = ∑ a, p.basis a ⊗ₜ[k] p.basis.dualBasis a := by
+  apply (TensorProduct.comm k X.V (Module.Dual k X.V)).injective
+  apply (dualTensorHomEquiv k X.V X.V).injective
+  apply LinearMap.ext
+  intro x
+  rw [coevaluation_apply_one]
+  simp only [map_sum, TensorProduct.comm_tmul, LinearMap.sum_apply, dualTensorHomEquiv_tmul,
+    Basis.dualBasis_apply, Basis.coord_apply, Basis.sum_repr]
+
+/-- Evaluation contracts only equal basis indices, hence has degree zero. -/
+theorem dualEvaluation_preserves :
+    (p.dual.tensor p).Preserves (unit D) (FiniteModuleRep.dualEvaluation X) := by
+  let := p.basis.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 k X.V)
+  rintro ⟨a,b⟩ ⟨⟩ h
+  erw [Basis.tensorProduct_apply p.basis.dualBasis p.basis a b,
+    FiniteModuleRep.dualEvaluation_apply, Basis.dualBasis_apply_self] at h
+  have e : b = a := by
+    by_contra ne
+    erw [Basis.singleton_repr Unit k, ite_eq_right ne] at h
+    exact h rfl
+  change 0 = -p.degree a + p.degree b
+  rw [e, neg_add_cancel]
+
+/-- The coevaluation tensor is supported on opposite weights. -/
+theorem dualCoevaluation_preserves :
+    (unit D).Preserves (p.tensor p.dual) (FiniteModuleRep.dualCoevaluation X) := by
+  let := p.basis.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 k X.V)
+  rintro ⟨⟩ ⟨a,b⟩ h
+  erw [Basis.singleton_apply Unit k] at h
+  change (p.basis.tensorProduct p.basis.dualBasis).repr (coevaluation k X.V 1) (a,b) ≠ 0 at h
+  rw [p.coevaluation_eq, map_sum, Finsupp.finsetSum_apply] at h
+  obtain ⟨i,_,hi⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
+  rw [← Basis.tensorProduct_apply, Basis.repr_self, Finsupp.single_apply] at hi
+  have e : (i,i) = (a,b) := by by_contra ne; exact hi (ite_eq_right ne)
+  change p.degree a + -p.degree b = 0
+  rw [← (Prod.mk.inj e).1, ← (Prod.mk.inj e).2, add_neg_cancel]
+
+/-- Evaluation with the inverse-antipode action is graded in the reverse order. -/
+theorem inverseEvaluation_preserves :
+    letI := FiniteModuleRep.inverseExactPairing (hasBijectiveAntipode D) X
+    (p.tensor p.inverseDual).Preserves (unit D)
+      (ε_ (FiniteModuleRep.inverseDual (hasBijectiveAntipode D) X) X) := by
+  let := p.basis.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 k X.V)
+  rintro ⟨a,b⟩ ⟨⟩ h
+  erw [Basis.tensorProduct_apply p.basis p.basis.dualBasis a b,
+    FiniteModuleRep.inverseEvaluation_apply, Basis.dualBasis_apply_self] at h
+  have e : a = b := by
+    by_contra ne
+    erw [Basis.singleton_repr Unit k, ite_eq_right ne] at h
+    exact h rfl
+  change 0 = p.degree a + -p.degree b
+  rw [e, add_neg_cancel]
+
+/-- Coevaluation with the inverse-antipode action has reversed tensor factors. -/
+theorem inverseCoevaluation_preserves :
+    letI := FiniteModuleRep.inverseExactPairing (hasBijectiveAntipode D) X
+    (unit D).Preserves (p.inverseDual.tensor p)
+      (η_ (FiniteModuleRep.inverseDual (hasBijectiveAntipode D) X) X) := by
+  let := p.basis.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 k X.V)
+  rintro ⟨⟩ ⟨a,b⟩ h
+  erw [FiniteModuleRep.inverseCoevaluation_apply, Basis.singleton_apply Unit k] at h
+  change (p.basis.dualBasis.tensorProduct p.basis).repr
+    (TensorProduct.comm k X.V (Module.Dual k X.V) (coevaluation k X.V 1)) (a,b) ≠ 0 at h
+  rw [p.coevaluation_eq, map_sum, map_sum, Finsupp.finsetSum_apply] at h
+  obtain ⟨i,_,hi⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
+  rw [TensorProduct.comm_tmul, ← Basis.tensorProduct_apply, Basis.repr_self,
+    Finsupp.single_apply] at hi
+  have e : (i,i) = (a,b) := by by_contra ne; exact hi (ite_eq_right ne)
+  change -p.degree a + p.degree b = 0
+  rw [← (Prod.mk.inj e).1, ← (Prod.mk.inj e).2, neg_add_cancel]
+
 end WeightBasis
 end CatLib.QuantumGroup.Lusztig
