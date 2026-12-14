@@ -67,13 +67,41 @@ structure Estimates (r : Sizes D) (s : WordNormBounds ((T).pivot p) (T).Word) : 
   braid : ∀ {X}, (T).Word X → ∃ b : HalfBraiding X, ∀ {Y}, (T).Word Y →
     s.size (b.β Y).hom ≤ 1 ∧ s.size (b.β Y).inv ≤ 1
 
-/-- Proposition 6.1. A central pivotal tensor functor transports the
-source bounds to the full morphism spaces on presented images. -/
-theorem proposition61 [IsAlgClosed k] [F.Additive] [F.Linear k]
+omit [BraidedCategory D] in
+/-- In a fusion category, subquotient dominance supplies a word
+retraction for every target. No tensor generator needs to be chosen. -/
+theorem word_retract (dom : IsDominant F) (B : (T).Obj) :
+    ∃ W, (T).Word W ∧ ∃ (π : W ⟶ B) (i : B ⟶ W), i ≫ π = 𝟙 B := by
+  obtain ⟨X,U,f,g,hf,hg⟩ := dom ((T).eval.obj B)
+  let := ((IsMultifusionCategory.semisimple (k := k) U).quotient g
+    (LocallyFinite.finite_length (k := k) _)).2
+  obtain ⟨⟨⟨t, ht⟩⟩⟩ := ((IsMultifusionCategory.semisimple (k := k) (F.obj X)).quotient
+    (cokernel.π f) (LocallyFinite.finite_length (k := k) _)).2
+  let a := ShortComplex.Splitting.ofExactOfSection (ShortComplex.cokernelSequence f)
+    (ShortComplex.cokernelSequence_exact f) t ht hf
+  let r : F.obj X ⟶ U := a.r
+  have fr : f ≫ r = 𝟙 U := a.f_r
+  refine ⟨image (dual (k := k) F) X, (T).word_mem _, InducedCategory.homMk (r ≫ g),
+    InducedCategory.homMk (section_ g ≫ f), InducedCategory.hom_ext ?_⟩
+  change (section_ g ≫ f) ≫ r ≫ g = 𝟙 _
+  rw [Category.assoc, ← Category.assoc f, fr, Category.id_comp, IsSplitEpi.id]
+
+variable (p) (w) (F) in
+/-- The estimates of Proposition 6.1 with scalar lifting on every
+nonzero target, simultaneously for the same norm. -/
+structure ScalarEstimates (r : Sizes D)
+    (s : WordNormBounds ((T).pivot p) (T).Word) : Prop extends
+    Estimates (F := F) (p := p) (w := w) r s where
+  lifts : ∀ B : (T).Obj, 𝟙 B ≠ 0 → s.HasScalarLifts B
+
+/-- The construction of Proposition 6.1 gives Lemma 7.1 as soon as
+dominance is available. -/
+theorem proposition61_with_lifts [IsAlgClosed k] [F.Additive] [F.Linear k]
     (hw : IsNonarchimedean w) (hc : HasSphericalCompleteness w)
     (hr : Function.Surjective w) (hf : PreservesPivot F q p)
     (c : CentralLift (k := k) F) {r : Sizes D} (h : Hypotheses q w r) :
-    ∃ s : WordNormBounds ((T).pivot p) (T).Word, Estimates (F := F) (p := p) (w := w) r s := by
+    ∃ s : WordNormBounds ((T).pivot p) (T).Word, Estimates (F := F) (p := p) (w := w) r s ∧
+      (IsDominant F → ∀ B : (T).Obj, 𝟙 B ≠ 0 → s.HasScalarLifts B) := by
   let n := h.toSource.norm hc hr
   let d := dual (k := k) F
   have u : Coherent n := ⟨h.assoc, h.left, h.right⟩
@@ -84,12 +112,12 @@ theorem proposition61 [IsAlgClosed k] [F.Additive] [F.Linear k]
     caps n d u (cups v) g p (pivotal v hf)
   let := SimpleClass.fintype k D
   let := SimpleClass.fintype k (T).Obj
-  obtain ⟨t, -⟩ := (n.frames (IntegralPresentation.close n a) hw).exists_coordinates
+  obtain ⟨t, he⟩ := (n.frames (IntegralPresentation.close n a) hw).exists_coordinates
     ((T).pivot p) hw b.cup b.eval b.leftInv b.right b.rightInv b.cap
-  refine ⟨t.norm, ?_, t.norm_scalar, t.norm_id, t.norm_trace,
+  refine ⟨t.norm, ⟨?_, t.norm_scalar, t.norm_id, t.norm_trace,
     ⟨t.K ^ 33, one_le_pow₀ t.one_le, t.norm_test⟩,
     IntegralPresentation.wordSums n a h.sums (covers n d u (cups v) g) t,
-    t.norm_bent, ?_⟩
+    t.norm_bent, ?_⟩, ?_⟩
   · intro X Y x y f
     refine t.norm_lift (fun {a b} hab => ?_) ((T).word_mem x) ((T).word_mem y) _ _ ?_
     · obtain ⟨z,hz⟩ := hr b
@@ -102,5 +130,31 @@ theorem proposition61 [IsAlgClosed k] [F.Additive] [F.Linear k]
   · intro X hX
     obtain ⟨e, he⟩ := (IntegralPresentation.closure n a).cross hX
     exact ⟨e, fun hY => ⟨t.norm_good (he hY).1, t.norm_good (he hY).2⟩⟩
+  · intro dom B hn
+    choose W hW π i hi using fun j : SimpleClass (T).Obj => word_retract dom j.rep
+    let : ∀ j, Epi (π j) := fun j => epi_of_epi_fac (hi j)
+    intro P hp
+    exact t.scalarLifts_of_frame ((n.frames (IntegralPresentation.close n a) hw).target
+      ((T).pivot p) hw) rfl (fun _ _ => he) hc hr hn (D := W) hW π hp
+
+/-- Proposition 6.1. A central pivotal tensor functor transports the
+source bounds to the full morphism spaces on presented images. -/
+theorem proposition61 [IsAlgClosed k] [F.Additive] [F.Linear k]
+    (hw : IsNonarchimedean w) (hc : HasSphericalCompleteness w)
+    (hr : Function.Surjective w) (hf : PreservesPivot F q p)
+    (c : CentralLift (k := k) F) {r : Sizes D} (h : Hypotheses q w r) :
+    ∃ s : WordNormBounds ((T).pivot p) (T).Word, Estimates (F := F) (p := p) (w := w) r s := by
+  obtain ⟨s,hs,-⟩ := proposition61_with_lifts hw hc hr hf c h
+  exact ⟨s,hs⟩
+
+/-- Lemma 7.1 for a dominant central functor. The factorization through
+the pullback is recorded by the equation on the cup in `HasScalarLifts`. -/
+theorem lemma71 [IsAlgClosed k] [F.Additive] [F.Linear k]
+    (hw : IsNonarchimedean w) (hc : HasSphericalCompleteness w)
+    (hr : Function.Surjective w) (hf : PreservesPivot F q p)
+    (c : CentralLift (k := k) F) {r : Sizes D} (h : Hypotheses q w r) (dom : IsDominant F) :
+    ∃ s : WordNormBounds ((T).pivot p) (T).Word, ScalarEstimates p w F r s := by
+  obtain ⟨s,hs,hl⟩ := proposition61_with_lifts hw hc hr hf c h
+  exact ⟨s,hs,hl dom⟩
 
 end CatLib.Frobenius.CentralNorm
