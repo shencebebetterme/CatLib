@@ -72,6 +72,8 @@ open CatLib.TwoCategory.StateSum.TenJ
 #check Simplex.Change.form_invariance
 #check Network.Change.action_comp_boundary
 #check Network.Change.frontValue
+#check Geometry.amplitude_change
+#check Geometry.partition_change
 
 /- §4.3, Figures 13–14. Composition, its trace adjoint, and the two
 types of channel sum used in the pentagon calculation. -/

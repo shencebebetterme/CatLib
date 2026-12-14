@@ -65,6 +65,7 @@ end Dimension
 #print axioms Geometry.partition_pivotal
 #print axioms Network.Change.action_comp_boundary
 #print axioms Network.Change.frontValue
+#print axioms Geometry.partition_change
 #print axioms Gray.MonoidStructure.mate_interchanger
 #print axioms Simplex.shortSide_single
 #print axioms Simplex.shortSide_inverse

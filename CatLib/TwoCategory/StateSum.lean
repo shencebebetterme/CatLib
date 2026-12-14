@@ -14,8 +14,8 @@ public import CatLib.TwoCategory.StateSum.TenJ.Closure
 public import CatLib.TwoCategory.StateSum.TenJ.Examples
 public import CatLib.TwoCategory.StateSum.TenJ.Factorization
 public import CatLib.TwoCategory.StateSum.TenJ.PentagonMaps
+public import CatLib.TwoCategory.StateSum.TenJ.Representatives
 public import CatLib.TwoCategory.StateSum.TenJ.ShortInverse
-public import CatLib.TwoCategory.StateSum.TenJ.TransportInvariance
 public import CatLib.TwoCategory.StateSum.Unitary.Braided
 public import CatLib.TwoCategory.StateSum.Unitary.Sewing
 

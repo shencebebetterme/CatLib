@@ -53,6 +53,8 @@ For `q : Tetra G`, `q.left` and `q.right` are the two three-edge composites. The
 
 For [Lemma 4.1.4](https://arxiv.org/pdf/1812.11933#page=72), keep the edges fixed. [TransportInvariance](TransportInvariance.lean) takes isomorphisms of the triangles with matching choices on glued faces. `Simplex.Change.form_invariance` compares the oriented multilinear forms. `Network.Change.action_comp_boundary` compares their actions on the full tensor product, and `Network.Change.frontValue` compares the contracted numbers. The [five arc comparisons](TransportLift.lean) are proved from the Gray laws.
 
+For an incidence array, [`Geometry.change`](Representatives.lean) proves the matching condition from a single assignment of isomorphisms to triangles. `Geometry.partition_change` evaluates the weights and contraction using new triangle representatives for every colouring and proves equality with the original normalized sum.
+
 For [Lemma 4.3.7](https://arxiv.org/pdf/1812.11933#page=90), fix the external labels. [Short](Short.lean) gives a linear equivalence from the sum of the two-face channels through triangle `024` to the common boundary space. Its proof uses [reassociation](ShortGeometry.lean), the [mate of interchange](ExchangeMate.lean) and [composition through simples](ShortSquare.lean). [ShortInverse](ShortInverse.lean) computes the inverse by bending, inserting the trace copairing weighted by each simple strand dimension and undoing the bends.
 
 [PentagonMaps](PentagonMaps.lean) sums three-face composites over the edge `13` and triangles `013, 123, 134`. The unique expansion on the short path has the same sewn boundary. Theorems `reassociate_zPos` and `shortSide_zNeg` connect these maps to the original 10j symbols. The dimension-weighted inverse in bent coordinates still needs comparison with the transpose of the negative shortside map for the original face pairings.
@@ -63,7 +65,7 @@ For arbitrary channels, [Sewing](Sewing.lean) proves trace adjointness of cuttin
 
 `partition_empty` computes one. `Double.complex` gives the two orientations of a 4-simplex with five vertices, ten edges, ten triangles and five tetrahedra. `Simplex.double_apply` computes the two traced factors with the correct placements of dual vectors. `Top.double_network` and `Double.partition_eq` connect that example to the normalized sum.
 
-These are results for a fixed ordered incidence array with the chosen representatives and duality data. The construction does not establish the hypotheses that make an array a triangulated manifold, independence of the skeletal choices, general bistellar relations, or the PL invariance theorem 3.3.13. The separate pointed development treats cocycles and changes of triangulation in that setting.
+The categorical results use a fixed ordered incidence array with chosen edge objects and duality data. The hypotheses that make an array a triangulated manifold, independence of the edge choices, general bistellar relations and PL invariance in Theorem 3.3.13 remain open. The separate pointed development treats cocycles and changes of triangulation in that setting.
 
 ## Local dependencies
 
@@ -82,6 +84,7 @@ Expansion, Pivotal.Automatic → Closure
 Expansion, RankOne → Examples
 Transport → TransportFace → TransportNetwork
 TransportStrand → TransportLift → TransportInvariance
+TransportInvariance, Partition, Pivotal.DimensionPairing → Representatives
 Bubble → Sewing, Factor
 Sewing, Factor, Pivotal.Dimension → Resolution
 Resolution, Pivotal.DimensionPivotal → Factorization
