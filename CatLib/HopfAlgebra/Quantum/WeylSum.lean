@@ -18,7 +18,8 @@ open Module Finset
 set_option backward.isDefEq.respectTransparency false
 variable {k ι : Type} [Field k]
 
-private theorem sum_pascal (q : kˣ) (n : ℕ) (f : ℕ → k) :
+/-- Pascal recursion under a sum with arbitrary coefficients. -/
+theorem sum_choose_pascal (q : kˣ) (n : ℕ) (f : ℕ → k) :
     ∑ t ∈ range (n+2), quantumChoose q (n+1) t * f t =
       ∑ t ∈ range (n+1), quantumChoose q n t *
         (weight q t * f t + weight q (t-n) * f (t+1)) := by
@@ -41,7 +42,7 @@ theorem weyl_convolution (q : kˣ) (M r : ℕ) :
   induction r with
   | zero => simp
   | succ r ih =>
-    rw [sum_pascal, pow_succ' (-weight q (-1-M)), ← ih, mul_sum]
+    rw [sum_choose_pascal, pow_succ' (-weight q (-1-M)), ← ih, mul_sum]
     refine sum_congr rfl fun t _ => ?_
     have e : weight q ((t : ℤ)-r) * weight q (-1) * weight q (r+1) = weight q t := by
       rw [← weight_add, ← weight_add, show (t : ℤ)-r + -1 + (r+1) = t by omega]
