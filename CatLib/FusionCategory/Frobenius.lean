@@ -133,8 +133,16 @@ public import CatLib.FusionCategory.Frobenius.DirectedBraids
 public import CatLib.FusionCategory.Frobenius.DirectedClosure
 public import CatLib.FusionCategory.Frobenius.DirectedInputs
 public import CatLib.FusionCategory.Frobenius.DirectedTangle
+public import CatLib.FusionCategory.Frobenius.DiskAssembly
+public import CatLib.FusionCategory.Frobenius.DiskChart
+public import CatLib.FusionCategory.Frobenius.DiskColumns
+public import CatLib.FusionCategory.Frobenius.DiskFaces
+public import CatLib.FusionCategory.Frobenius.DiskInertia
 public import CatLib.FusionCategory.Frobenius.DiskMap
+public import CatLib.FusionCategory.Frobenius.DiskPentagon
 public import CatLib.FusionCategory.Frobenius.DiskPeriod
+public import CatLib.FusionCategory.Frobenius.DiskPieces
+public import CatLib.FusionCategory.Frobenius.DiskSlots
 public import CatLib.FusionCategory.Frobenius.DiskSystem
 public import CatLib.FusionCategory.Frobenius.DualBlock
 public import CatLib.FusionCategory.Frobenius.DualCoordinate
@@ -168,7 +176,9 @@ public import CatLib.FusionCategory.Frobenius.FiniteBimodule
 public import CatLib.FusionCategory.Frobenius.FiniteDerived
 public import CatLib.FusionCategory.Frobenius.FiniteDiagrams
 public import CatLib.FusionCategory.Frobenius.FiniteFiberAlgebraic
+public import CatLib.FusionCategory.Frobenius.FiniteGeometry
 public import CatLib.FusionCategory.Frobenius.FiniteHomology
+public import CatLib.FusionCategory.Frobenius.FinitePeriods
 public import CatLib.FusionCategory.Frobenius.FiniteResolution
 public import CatLib.FusionCategory.Frobenius.FiniteRestriction
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
@@ -216,6 +226,7 @@ public import CatLib.FusionCategory.Frobenius.IncomingCup
 public import CatLib.FusionCategory.Frobenius.IndBar
 public import CatLib.FusionCategory.Frobenius.IndBimodule
 public import CatLib.FusionCategory.Frobenius.IndColumns
+public import CatLib.FusionCategory.Frobenius.IndCovector
 public import CatLib.FusionCategory.Frobenius.IndDilation
 public import CatLib.FusionCategory.Frobenius.IndMiddleBar
 public import CatLib.FusionCategory.Frobenius.IndPair

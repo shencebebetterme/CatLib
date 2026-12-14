@@ -147,6 +147,12 @@ theorem theorem11_of_matching (eg : Sphere.ConfigurationIntegrality) (h : Period
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   theorem11_of_central_bounds s X u (central_bounds_of_matching eg h)
 
+/-- All remaining period identities can be imposed in the finite category. -/
+theorem theorem11_of_finite_disks (eg : Sphere.ConfigurationIntegrality)
+    (h : FiniteDiskGeometry) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  theorem11_of_central_bounds s X u (central_bounds_of_finite_disks eg h)
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -983,6 +989,36 @@ representing object and central action. The scalar lifts follow from
 #check Sphere.ordered_of_matching
 #check Palcoux.orderedGeometry_of_matching
 #check Palcoux.central_bounds_of_matching
+#check Disk.twist_middle
+#check Disk.twist_first
+#check Disk.slot_factor
+#check Disk.slot_scale
+#check Disk.fourChains_degree
+#check Disk.fourChains_factor
+#check Disk.fourPieces_degree
+#check Disk.chart
+#check Disk.match_pieces
+#check Disk.Assembly.pairing
+#check Disk.assembly
+#check Disk.joint_parts
+#check Disk.represent
+#check Disk.points_span
+#check Disk.Assembly.covector
+#check Disk.testFour
+#check Disk.testFive
+#check Disk.assembleFour
+#check Disk.inclusion_scale
+#check Disk.test_separate
+#check Disk.product_face
+#check Disk.right_face
+#check Disk.cyclic_face
+#check Disk.boundary_five
+#check Disk.pentagon_iff
+#check Disk.localPeriod
+#check Disk.matching
+#check Sphere.matching_of_finite
+#check Palcoux.matching_of_finite_disks
+#check Palcoux.central_bounds_of_finite_disks
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

@@ -81,6 +81,10 @@ example (eg : Sphere.ConfigurationIntegrality) (h : Palcoux.PeriodMatching) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_matching s X u eg h
 
+example (eg : Sphere.ConfigurationIntegrality) (h : Palcoux.FiniteDiskGeometry) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_finite_disks s X u eg h
+
 example [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_braided s X u
@@ -121,6 +125,7 @@ end
 #print axioms Palcoux.theorem11_of_diagonal_characters
 #print axioms Palcoux.theorem11_of_geometry
 #print axioms Palcoux.theorem11_of_matching
+#print axioms Palcoux.theorem11_of_finite_disks
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -902,6 +907,36 @@ end
 #print axioms Sphere.ordered_of_matching
 #print axioms Palcoux.orderedGeometry_of_matching
 #print axioms Palcoux.central_bounds_of_matching
+#print axioms Disk.twist_middle
+#print axioms Disk.twist_first
+#print axioms Disk.slot_factor
+#print axioms Disk.slot_scale
+#print axioms Disk.fourChains_degree
+#print axioms Disk.fourChains_factor
+#print axioms Disk.fourPieces_degree
+#print axioms Disk.chart
+#print axioms Disk.match_pieces
+#print axioms Disk.Assembly.pairing
+#print axioms Disk.assembly
+#print axioms Disk.joint_parts
+#print axioms Disk.represent
+#print axioms Disk.points_span
+#print axioms Disk.Assembly.covector
+#print axioms Disk.testFour
+#print axioms Disk.testFive
+#print axioms Disk.assembleFour
+#print axioms Disk.inclusion_scale
+#print axioms Disk.test_separate
+#print axioms Disk.product_face
+#print axioms Disk.right_face
+#print axioms Disk.cyclic_face
+#print axioms Disk.boundary_five
+#print axioms Disk.pentagon_iff
+#print axioms Disk.localPeriod
+#print axioms Disk.matching
+#print axioms Sphere.matching_of_finite
+#print axioms Palcoux.matching_of_finite_disks
+#print axioms Palcoux.central_bounds_of_finite_disks
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved
