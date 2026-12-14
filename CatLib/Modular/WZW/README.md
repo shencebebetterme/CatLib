@@ -57,7 +57,7 @@ The [divided-power specialization](DividedPowers.lean) `t.restricted k` is a Hop
 
 [HighestQuotient](HighestQuotient.lean) forms the cyclic module with the torus, raising and lowering relations of the label. [HighestStraightening](HighestStraightening.lean) gives its toral binomial eigenvalues, generation by the negative half and the exact lengths of the simple-root strings on any nonzero highest vector. [HighestLine](HighestLine.lean) proves that the highest weight space in a simple graded target is a line. [SimpleHighest](SimpleHighest.lean) proves existence and uniqueness of the isomorphism between two such targets that matches the chosen highest vectors.
 
-`a.simpleModule ha` selects a finite-dimensional simple graded target when `ha` proves that the label is realizable. The map from the universal module is surjective. The following constructions apply at all levels.
+`a.alcoveModule` in [AlcoveModule](AlcoveModule.lean) selects a finite-dimensional simple graded target for **every label in every type**. Its distinguished vector is `a.alcoveVector`. The canonical map `a.alcoveProjection` from the universal module is surjective. The [toral binomials](../../HopfAlgebra/Quantum/IntegralWeight.lean) have the prescribed eigenvalues throughout the simple target. The following constructions apply at all levels.
 
 | Type | Proof for a label `a` | Source of the fundamental weights |
 | --- | --- | --- |
@@ -65,9 +65,11 @@ The [divided-power specialization](DividedPowers.lean) `t.restricted k` is a Hop
 | B | `a.realizable_B` | [Spin and its tensor square](Spin.lean) |
 | C, D | `a.realizable_C`, `a.realizable_D` | [Quantum exterior tensors](VectorWedge.lean) and minuscule modules |
 | E₆, E₇ | `a.realizable_E₆`, `a.realizable_E₇` | [Exterior tensors, adjoint modules and contraction](ExceptionalRealizable.lean) |
+| E₈ | `a.realizable_E₈` | [Adjoint](E8Adjoint.lean), [exterior tensors](E8Wedge.lean) and [contraction](E8Contraction.lean) |
+| F₄ | `a.realizable_F₄` | [The 26-dimensional module](F4Short.lean) and [matched pairs](F4Realizable.lean) |
 | G₂ | `a.realizable_G₂` | [The seven-dimensional module and its square](G2Realizable.lean) |
 
-[ClassicalHighest](ClassicalHighest.lean) combines A, B, C and D. The map below is injective. It does not assert that every simple in the ambient category is an alcove module.
+The [standalone client](../../../Tests/WZWAlcoveModule.lean) uses the following embedding of all alcove labels. The ambient category can have additional simple objects.
 
 ```lean
 import CatLib.Modular.WZW
@@ -75,12 +77,13 @@ import CatLib.Modular.WZW
 open CatLib CatLib.WZW CategoryTheory
 noncomputable section
 
-example (t : DynkinType) (k : ℕ) (h : t.IsClassical) :
-    Weight t k ↪ SimpleClass (t.WeightModules k) :=
-  Weight.classicalSimpleClasses t k h
+example (t : DynkinType) (k : ℕ) : Weight t k ↪ SimpleClass (t.WeightModules k) :=
+  Weight.alcoveClasses t k
 
-example (k : ℕ) (a : Weight .E₇ k) : Simple (a.simpleModule a.realizable_E₇) :=
-  a.simple_simpleModule _
+example (k : ℕ) (a : Weight .E₈ k) : Simple a.alcoveModule := inferInstance
+
+example {t : DynkinType} {k : ℕ} (a : Weight t k) : a.alcoveModule.HasIntegralWeights :=
+  a.alcoveModule_integral
 ```
 
 For A₁ the [universal module](HighestRankOne.lean) itself is finite and simple. Its [canonical projection is an isomorphism](HighestRankOneTrace.lean), and its pivotal dimension is the WZW quantum dimension. For general rank, finite dimensionality and the Weyl character formula for the universal module remain open.
@@ -94,6 +97,8 @@ When both inputs are minuscule, [MinusculeTensor](MinusculeTensor.lean) identifi
 ### Braiding and the quotient
 
 The [Cartan factor](CartanFactor.lean) is natural for grading-preserving intertwiners. Its scalar is a bicharacter whose square is the level pairing. For each simple root, [RootFactor](RootFactor.lean) truncates the unipotent series at the first vanishing quantum factorial. The [coefficientwise identity](../../HopfAlgebra/Quantum/RootFactorIntegral.lean) is specialized before summation. The resulting [root crossing](RootCrossing.lean) intertwines all divided powers at that node, including orders where the quantum factorial vanishes. The two [coproduct identities](../../HopfAlgebra/Quantum/RootFactorCoproduct.lean) give [both hexagons](RootBraiding.lean) on the underlying vector spaces. In rank one `DynkinType.braidingA1 k` gives a braiding on all graded modules. Higher rank still needs the other positive-root factors and coherence for their product.
+
+[HighestTwist](HighestTwist.lean) computes the Drinfeld isomorphism on highest vectors when the braiding there agrees with the Cartan swap. This recovers the conformal twist on each simple highest module. For A₁ the normalization holds unconditionally. In the [ribbon ambient category](RibbonAmbient.lean), `a.alcoveRibbonA1` has the WZW [twist](RibbonTwist.lean) and quantum dimension for every level.
 
 [Tilting](Tilting.lean) proves `modularOfAlcove`. It takes a ribbon ambient category, an additive tensor and dual closed tilting family with classified indecomposables and their dimension signs, integrable labels, and a scaled Hopf-link formula. It constructs the trace quotient and proves modularity. [FromBalancing](FromBalancing.lean) replaces the Hopf-link input by twists, dimensions and tensor splittings up to negligible summands. `Model.ofTilting` packages the resulting category in the same interface as the concrete models. [Fusion](Fusion.lean) identifies the coefficients with actual Hom-space ranks under the corresponding hypotheses.
 

@@ -9,9 +9,7 @@ public import CatLib.Modular.WZW.Longest
 public import CatLib.Modular.WZW.RootBraiding
 public import CatLib.Modular.WZW.RankOneSpherical
 public import CatLib.Modular.WZW.Spherical
-public import CatLib.Modular.WZW.G2Realizable
-public import CatLib.Modular.WZW.ClassicalHighest
-public import CatLib.Modular.WZW.ExceptionalRealizable
+public import CatLib.Modular.WZW.RibbonTwist
 public import CatLib.Modular.WZW.HighestRankOneTrace
 public import CatLib.Modular.WZW.MinusculeTensor
 public import CatLib.Modular.WZW.GlobalDimension
@@ -28,9 +26,9 @@ integrable labels, `t.normalizedS k` for the Kac–Peterson matrix,
 `t.twistMatrix k` for the conformal twists, and `t.verlinde k` for the
 structure constants. The specialization `t.restricted k` acts on the
 ambient tensor category `t.Representations k`. Use `t.WeightModules k` for
-the pivotal tensor category with integral weights. `Weight.simpleModule`
-constructs the unique simple graded highest module for a realizable label.
-`Weight.realizable_classical` covers all levels and classical families.
+the spherical tensor category with integral weights. `Weight.alcoveModule`
+constructs the unique simple graded highest module for each label in
+every type. The rank-one braiding is `DynkinType.braidingA1`.
 
 `modularOfAlcove` and `modularOfBalancing` construct the modular tensor
 category of a tilting family given the representation-theoretic inputs.
