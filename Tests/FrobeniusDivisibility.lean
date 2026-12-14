@@ -53,6 +53,14 @@ example (h : RecoupledCenter.AllDirectedInputs) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_directed_inputs s X u h
 
+example (h : RecoupledCenter.CenterCharacters) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_center_characters s X u h
+
+example (h : RecoupledCenter.ModularSpectrum) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_modular_spectrum s X u h
+
 example [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_braided s X u
@@ -85,6 +93,8 @@ end
 #print axioms Palcoux.theorem11_of_structural_inputs
 #print axioms Palcoux.theorem11_of_braid_inputs
 #print axioms Palcoux.theorem11_of_directed_inputs
+#print axioms Palcoux.theorem11_of_center_characters
+#print axioms Palcoux.theorem11_of_modular_spectrum
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -741,6 +751,24 @@ end
 #print axioms Alexander.Family.first
 #print axioms Alexander.Operator.cap_good
 #print axioms Alexander.Operator.cup_good
+#print axioms Alexander.Operator.positive_negative
+#print axioms Alexander.Operator.pivotal_cap_good
+#print axioms Alexander.Operator.Both.dual
+#print axioms Alexander.Operator.Generated.both
+#print axioms Alexander.Operator.Generated.realize
+#print axioms Alexander.Operator.Generated.framing
+#print axioms Alexander.Operator.Generated.unframe
+#print axioms Alexander.Operator.Pair.compatible
+#print axioms Alexander.valid_move
+#print axioms Alexander.valid_change
+#print axioms Alexander.valid
+#print axioms Alexander.directed_closure
+#print axioms Alexander.links_of_characters
+#print axioms RecoupledCenter.of_characters
+#print axioms RecoupledCenter.character_bounded
+#print axioms RecoupledCenter.character_bounds
+#print axioms RecoupledCenter.character_divisibility
+#print axioms RecoupledCenter.characters_of_modular
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

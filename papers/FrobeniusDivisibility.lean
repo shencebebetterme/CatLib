@@ -98,6 +98,16 @@ theorem theorem11_of_directed_inputs (h : RecoupledCenter.AllDirectedInputs) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   RecoupledCenter.directed_divisibility h C s X u
 
+/-- It suffices to control the high-degree unit characters on the
+graded models of spherical centers. Directed closure is proved in Lean. -/
+theorem theorem11_of_center_characters (h : RecoupledCenter.CenterCharacters) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  RecoupledCenter.character_divisibility h C s X u
+
+theorem theorem11_of_modular_spectrum (h : RecoupledCenter.ModularSpectrum) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  theorem11_of_center_characters s X u (RecoupledCenter.characters_of_modular h)
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -809,6 +819,24 @@ representing object and central action. The scalar lifts follow from
 #check Alexander.Family.first
 #check Alexander.Operator.cap_good
 #check Alexander.Operator.cup_good
+#check Alexander.Operator.positive_negative
+#check Alexander.Operator.pivotal_cap_good
+#check Alexander.Operator.Both.dual
+#check Alexander.Operator.Generated.both
+#check Alexander.Operator.Generated.realize
+#check Alexander.Operator.Generated.framing
+#check Alexander.Operator.Generated.unframe
+#check Alexander.Operator.Pair.compatible
+#check Alexander.valid_move
+#check Alexander.valid_change
+#check Alexander.valid
+#check Alexander.directed_closure
+#check Alexander.links_of_characters
+#check RecoupledCenter.of_characters
+#check RecoupledCenter.character_bounded
+#check RecoupledCenter.character_bounds
+#check RecoupledCenter.character_divisibility
+#check RecoupledCenter.characters_of_modular
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

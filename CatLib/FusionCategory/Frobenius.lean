@@ -13,6 +13,7 @@ public import CatLib.FusionCategory.Frobenius.BasisPair
 public import CatLib.FusionCategory.Frobenius.BendComposition
 public import CatLib.FusionCategory.Frobenius.BendInverse
 public import CatLib.FusionCategory.Frobenius.BendTensor
+public import CatLib.FusionCategory.Frobenius.BoundaryInterpretation
 public import CatLib.FusionCategory.Frobenius.BoundedGerms
 public import CatLib.FusionCategory.Frobenius.BoundedRigidity
 public import CatLib.FusionCategory.Frobenius.BraidAction
@@ -33,6 +34,7 @@ public import CatLib.FusionCategory.Frobenius.CayleyCycle
 public import CatLib.FusionCategory.Frobenius.CayleyIdentity
 public import CatLib.FusionCategory.Frobenius.CayleyOmega
 public import CatLib.FusionCategory.Frobenius.CayleyRows
+public import CatLib.FusionCategory.Frobenius.CenterCharacters
 public import CatLib.FusionCategory.Frobenius.CenterInputs
 public import CatLib.FusionCategory.Frobenius.CentralComparison
 public import CatLib.FusionCategory.Frobenius.CentralDuality
@@ -96,6 +98,7 @@ public import CatLib.FusionCategory.Frobenius.CutGrowth
 public import CatLib.FusionCategory.Frobenius.CutInitial
 public import CatLib.FusionCategory.Frobenius.CutIterate
 public import CatLib.FusionCategory.Frobenius.CutMass
+public import CatLib.FusionCategory.Frobenius.CutMates
 public import CatLib.FusionCategory.Frobenius.CutMiddle
 public import CatLib.FusionCategory.Frobenius.CutNorm
 public import CatLib.FusionCategory.Frobenius.CutOperator
@@ -116,6 +119,7 @@ public import CatLib.FusionCategory.Frobenius.DiagonalInterval
 public import CatLib.FusionCategory.Frobenius.DiagonalWords
 public import CatLib.FusionCategory.Frobenius.DiagramCriterion
 public import CatLib.FusionCategory.Frobenius.DiagramPlace
+public import CatLib.FusionCategory.Frobenius.DirectedBraids
 public import CatLib.FusionCategory.Frobenius.DirectedClosure
 public import CatLib.FusionCategory.Frobenius.DirectedInputs
 public import CatLib.FusionCategory.Frobenius.DirectedTangle
@@ -166,6 +170,9 @@ public import CatLib.FusionCategory.Frobenius.GaugeData
 public import CatLib.FusionCategory.Frobenius.GaugeFibers
 public import CatLib.FusionCategory.Frobenius.GaugeReduction
 public import CatLib.FusionCategory.Frobenius.GaugeSpecialization
+public import CatLib.FusionCategory.Frobenius.GeneratedCrossings
+public import CatLib.FusionCategory.Frobenius.GeneratedDuals
+public import CatLib.FusionCategory.Frobenius.GeneratedTwist
 public import CatLib.FusionCategory.Frobenius.GeneratorAction
 public import CatLib.FusionCategory.Frobenius.GeneratorTest
 public import CatLib.FusionCategory.Frobenius.GradedCoherence
@@ -259,6 +266,7 @@ public import CatLib.FusionCategory.Frobenius.MiddleFreeness
 public import CatLib.FusionCategory.Frobenius.MiddleProjector
 public import CatLib.FusionCategory.Frobenius.MixedInvariant
 public import CatLib.FusionCategory.Frobenius.MixedOrbit
+public import CatLib.FusionCategory.Frobenius.MixedSlide
 public import CatLib.FusionCategory.Frobenius.MixedTuple
 public import CatLib.FusionCategory.Frobenius.ModularPullback
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
@@ -282,6 +290,7 @@ public import CatLib.FusionCategory.Frobenius.PadTensors
 public import CatLib.FusionCategory.Frobenius.PadWords
 public import CatLib.FusionCategory.Frobenius.PairSource
 public import CatLib.FusionCategory.Frobenius.PairWidth
+public import CatLib.FusionCategory.Frobenius.PairedBoundary
 public import CatLib.FusionCategory.Frobenius.PairedMates
 public import CatLib.FusionCategory.Frobenius.PartialClosure
 public import CatLib.FusionCategory.Frobenius.PartialComparison
@@ -403,6 +412,7 @@ public import CatLib.FusionCategory.Frobenius.TreeTransport
 public import CatLib.FusionCategory.Frobenius.TreeVertex
 public import CatLib.FusionCategory.Frobenius.TurnBounds
 public import CatLib.FusionCategory.Frobenius.TurnProduct
+public import CatLib.FusionCategory.Frobenius.TurnedCap
 public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.TwistSlide
 public import CatLib.FusionCategory.Frobenius.UnitComparison
