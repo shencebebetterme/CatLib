@@ -36,7 +36,7 @@ theorem typeOneTraceScalar_cyclic {X Y : t.TypeOneModules k} (f : X ⟶ Y) (g : 
 namespace LongestAction
 variable (h : t.LongestAction k)
 
-private theorem tr_closed_summand (hk : 1 ≤ k) {X : h.Modules} (a : Weight t (k+1))
+theorem tr_closed_summand (hk : 1 ≤ k) {X : h.Modules} (a : Weight t (k+1))
     (p : X.obj ⟶ a.closedModule hk) (i : a.closedModule hk ⟶ X.obj)
     (hi : i ≫ p = 𝟙 _) :
     typeOneTraceScalar X.obj ((p ≫ i) ≫ (h.balancing.θ.hom.app X).hom) =
