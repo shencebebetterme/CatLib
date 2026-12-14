@@ -1178,6 +1178,12 @@ representing object and central action. The scalar lifts follow from
 #check Disk.Slots.packed_semisimple
 #check Disk.Cuts.last_cut
 #check Disk.Slots.all_cuts
+#check Boundary.SplitFamily.subspace
+#check Disk.Slots.natural_cut
+#check Disk.Slots.natural_turn
+#check Disk.Slots.retract
+#check Disk.Slots.of_constant
+#check Disk.Slots.repeated_splitting
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

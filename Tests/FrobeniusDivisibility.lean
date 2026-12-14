@@ -1091,6 +1091,12 @@ end
 #print axioms Disk.Slots.packed_semisimple
 #print axioms Disk.Cuts.last_cut
 #print axioms Disk.Slots.all_cuts
+#print axioms Boundary.SplitFamily.subspace
+#print axioms Disk.Slots.natural_cut
+#print axioms Disk.Slots.natural_turn
+#print axioms Disk.Slots.retract
+#print axioms Disk.Slots.of_constant
+#print axioms Disk.Slots.repeated_splitting
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

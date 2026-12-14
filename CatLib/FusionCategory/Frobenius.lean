@@ -383,6 +383,7 @@ public import CatLib.FusionCategory.Frobenius.OpenDiagrams
 public import CatLib.FusionCategory.Frobenius.OperationBounds
 public import CatLib.FusionCategory.Frobenius.OperationEntries
 public import CatLib.FusionCategory.Frobenius.OperatorFamily
+public import CatLib.FusionCategory.Frobenius.OperatorSubspace
 public import CatLib.FusionCategory.Frobenius.OrbitConstant
 public import CatLib.FusionCategory.Frobenius.OrbitPolynomial
 public import CatLib.FusionCategory.Frobenius.OrderedRigidity
@@ -549,7 +550,9 @@ public import CatLib.FusionCategory.Frobenius.TriangleMap
 public import CatLib.FusionCategory.Frobenius.TrianglePresentation
 public import CatLib.FusionCategory.Frobenius.TriangleSheets
 public import CatLib.FusionCategory.Frobenius.TurnBounds
+public import CatLib.FusionCategory.Frobenius.TurnNaturality
 public import CatLib.FusionCategory.Frobenius.TurnProduct
+public import CatLib.FusionCategory.Frobenius.TurnRetract
 public import CatLib.FusionCategory.Frobenius.TurnedCap
 public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.TwistSlide
