@@ -102,7 +102,11 @@ public import CatLib.FusionCategory.Frobenius.CutComparison
 public import CatLib.FusionCategory.Frobenius.CutExact
 public import CatLib.FusionCategory.Frobenius.CutFamily
 public import CatLib.FusionCategory.Frobenius.CutFits
+public import CatLib.FusionCategory.Frobenius.CutFour
+public import CatLib.FusionCategory.Frobenius.CutGeometry
+public import CatLib.FusionCategory.Frobenius.CutGroup
 public import CatLib.FusionCategory.Frobenius.CutGrowth
+public import CatLib.FusionCategory.Frobenius.CutInduction
 public import CatLib.FusionCategory.Frobenius.CutInitial
 public import CatLib.FusionCategory.Frobenius.CutIterate
 public import CatLib.FusionCategory.Frobenius.CutMass
@@ -113,11 +117,15 @@ public import CatLib.FusionCategory.Frobenius.CutOperator
 public import CatLib.FusionCategory.Frobenius.CutPieces
 public import CatLib.FusionCategory.Frobenius.CutRefine
 public import CatLib.FusionCategory.Frobenius.CutRestore
+public import CatLib.FusionCategory.Frobenius.CutSemisimple
+public import CatLib.FusionCategory.Frobenius.CutSlices
 public import CatLib.FusionCategory.Frobenius.CutSlide
+public import CatLib.FusionCategory.Frobenius.CutSplit
 public import CatLib.FusionCategory.Frobenius.CutSplitting
 public import CatLib.FusionCategory.Frobenius.CutStepLoss
 public import CatLib.FusionCategory.Frobenius.CutSubquotient
 public import CatLib.FusionCategory.Frobenius.CutTransition
+public import CatLib.FusionCategory.Frobenius.CutTranslate
 public import CatLib.FusionCategory.Frobenius.CutWeights
 public import CatLib.FusionCategory.Frobenius.DefectTransport
 public import CatLib.FusionCategory.Frobenius.DescendMatrices
@@ -281,7 +289,10 @@ public import CatLib.FusionCategory.Frobenius.IntegralTensors
 public import CatLib.FusionCategory.Frobenius.IntervalArtin
 public import CatLib.FusionCategory.Frobenius.IntervalBlock
 public import CatLib.FusionCategory.Frobenius.IntervalCocycle
+public import CatLib.FusionCategory.Frobenius.IntervalExchange
 public import CatLib.FusionCategory.Frobenius.IntervalFaces
+public import CatLib.FusionCategory.Frobenius.IntervalGeneration
+public import CatLib.FusionCategory.Frobenius.IntervalInfinity
 public import CatLib.FusionCategory.Frobenius.IntervalOverlap
 public import CatLib.FusionCategory.Frobenius.IntervalProduct
 public import CatLib.FusionCategory.Frobenius.IntervalSlide
@@ -374,6 +385,7 @@ public import CatLib.FusionCategory.Frobenius.Outgoing
 public import CatLib.FusionCategory.Frobenius.PackedBlock
 public import CatLib.FusionCategory.Frobenius.PadTensors
 public import CatLib.FusionCategory.Frobenius.PadWords
+public import CatLib.FusionCategory.Frobenius.PairFactor
 public import CatLib.FusionCategory.Frobenius.PairSource
 public import CatLib.FusionCategory.Frobenius.PairWidth
 public import CatLib.FusionCategory.Frobenius.PairedBoundary
@@ -414,6 +426,7 @@ public import CatLib.FusionCategory.Frobenius.PresentedRows
 public import CatLib.FusionCategory.Frobenius.PresentedWords
 public import CatLib.FusionCategory.Frobenius.ProductAverage
 public import CatLib.FusionCategory.Frobenius.ProductDisk
+public import CatLib.FusionCategory.Frobenius.ProductLift
 public import CatLib.FusionCategory.Frobenius.ProductSlices
 public import CatLib.FusionCategory.Frobenius.ProductSlide
 public import CatLib.FusionCategory.Frobenius.Proposition41

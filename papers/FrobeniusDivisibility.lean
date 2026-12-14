@@ -172,6 +172,12 @@ theorem theorem11_of_disks (eg : Sphere.ConfigurationIntegrality)
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   theorem11_of_central_bounds s X u (central_bounds_of_disks eg h)
 
+/-- Use the interval subgroups and their explicit boundary products. -/
+theorem theorem11_of_cuts (eg : Sphere.ConfigurationIntegrality)
+    (h : CutRigidity) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  theorem11_of_central_bounds s X u (central_bounds_of_cuts eg h)
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -1136,6 +1142,28 @@ representing object and central action. The scalar lifts follow from
 #check Sphere.high_of_disks
 #check Palcoux.proposition41_of_disks
 #check Palcoux.central_bounds_of_disks
+#check Disk.Intervals.right_exchange
+#check Disk.Intervals.left_exchange
+#check Disk.pure_intervals
+#check Disk.pure_away
+#check Disk.Cuts.root
+#check Disk.Cuts.root_vanishing
+#check Disk.Cuts.separated
+#check Disk.Cuts.boundary_trivial
+#check Disk.Cuts.four
+#check Disk.Cuts.small
+#check Disk.Cuts.shift_loop
+#check Disk.Cuts.positions
+#check Disk.Cuts.pairs_iff
+#check Boundary.common_primitive
+#check Boundary.product_lift
+#check Disk.Cuts.induction_on_cuts
+#check Disk.Cuts.detect
+#check Sphere.Four.semisimple_of_central
+#check Disk.Cuts.Semisimple.ordered
+#check Disk.Cuts.Semisimple.slices
+#check Sphere.disks_of_cuts
+#check Palcoux.central_bounds_of_cuts
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

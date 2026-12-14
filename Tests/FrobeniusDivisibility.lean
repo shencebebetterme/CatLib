@@ -97,6 +97,10 @@ example (eg : Sphere.ConfigurationIntegrality) (h : Palcoux.DiskRigidity) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_disks s X u eg h
 
+example (eg : Sphere.ConfigurationIntegrality) (h : Palcoux.CutRigidity) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_cuts s X u eg h
+
 example [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_braided s X u
@@ -141,6 +145,7 @@ end
 #print axioms Palcoux.theorem11_of_attachments
 #print axioms Palcoux.theorem11_of_paths
 #print axioms Palcoux.theorem11_of_disks
+#print axioms Palcoux.theorem11_of_cuts
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -1050,6 +1055,28 @@ end
 #print axioms Sphere.high_of_disks
 #print axioms Palcoux.proposition41_of_disks
 #print axioms Palcoux.central_bounds_of_disks
+#print axioms Disk.Intervals.right_exchange
+#print axioms Disk.Intervals.left_exchange
+#print axioms Disk.pure_intervals
+#print axioms Disk.pure_away
+#print axioms Disk.Cuts.root
+#print axioms Disk.Cuts.root_vanishing
+#print axioms Disk.Cuts.separated
+#print axioms Disk.Cuts.boundary_trivial
+#print axioms Disk.Cuts.four
+#print axioms Disk.Cuts.small
+#print axioms Disk.Cuts.shift_loop
+#print axioms Disk.Cuts.positions
+#print axioms Disk.Cuts.pairs_iff
+#print axioms Boundary.common_primitive
+#print axioms Boundary.product_lift
+#print axioms Disk.Cuts.induction_on_cuts
+#print axioms Disk.Cuts.detect
+#print axioms Sphere.Four.semisimple_of_central
+#print axioms Disk.Cuts.Semisimple.ordered
+#print axioms Disk.Cuts.Semisimple.slices
+#print axioms Sphere.disks_of_cuts
+#print axioms Palcoux.central_bounds_of_cuts
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved
