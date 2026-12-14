@@ -5,7 +5,7 @@ public import CatLib.FusionCategory.Frobenius.NestedEvaluationTrace
 
 /-! # Two-sided action on the diagonal object
 
-The action of §8.1 of Hexagon 2612.01644v1 is determined on each
+The action of §8.1 of Hexagon 2612.01644v2 is determined on each
 summand by inserting the evaluation of that summand into the evaluation
 of the acting object. Naturality extends the defining identity to every
 external pair. The scalar action on the columns of §8.2 follows by

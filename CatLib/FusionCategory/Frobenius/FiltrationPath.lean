@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 /-!
 # A common filtration step for all contractions
 
-This is the real-valued argument around (7.2) of Hexagon 2612.01644.
+This is the real-valued argument around (7.2) of Hexagon 2612.01644v2.
 The two orders of a pair of filtrations have opposite determinant changes.
 Retaining the positive changes controls a whole sequence of contractions
 at one step, with the same choices of earlier subquotients.

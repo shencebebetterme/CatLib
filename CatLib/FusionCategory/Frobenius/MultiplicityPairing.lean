@@ -8,7 +8,7 @@ public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 
 /-! # Multiplicity pairings on a connected étale fiber
 
-The pairing used in Lemma 2.4 of Hexagon 2612.01644v1 pairs the
+The pairing used in Lemma 2.4 of Hexagon 2612.01644v2 pairs the
 `U`-column with the `Uᘁ`-column by closing the product against the
 unit projection. Its adjoint is the composite of duality, the Schur
 pairing on `U`, and multiplication by a nonzero simple dimension.

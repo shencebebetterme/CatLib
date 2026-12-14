@@ -9,7 +9,7 @@ public import CatLib.NumberTheory.FinitePlaceExtension
 
 Use the finite list of simple objects of the center, with multiplicities
 allowed to grow with the tensor exponent. A single scalar clears all
-composition-dual rows. This is the estimate in §8.1 of Hexagon 2612.01644v1.
+composition-dual rows. This is the estimate in §8.1 of Hexagon 2612.01644v2.
 -/
 
 @[expose] public section

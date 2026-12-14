@@ -9,7 +9,7 @@ import Mathlib.Tactic.Abel
 /-!
 # Low-degree Hochschild chains of invariant morphisms
 
-In §3 of Hexagon 2612.01644 the cyclic face moves the last factor to the front
+In §3 of Hexagon 2612.01644v2 the cyclic face moves the last factor to the front
 by pivotal duality. We construct the first two boundaries for a monoid object
 in the original category, and verify their composite is zero.
 -/

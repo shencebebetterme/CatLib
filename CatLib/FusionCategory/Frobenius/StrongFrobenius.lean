@@ -121,7 +121,7 @@ theorem StrongFrobenius.ordinary {C : Type 1} [Category.{0} C] [FusionCategory �
   exact h C irr ss _ hd (fusionGlobalFPDim_numbering ℂ (Equiv.refl (SimpleClass C))).symm
 
 universe w
-/-- The outstanding categorical construction in §9.2, restricted to the
+/-- The odd product of §9.3, restricted to the
 structural data needed for the FP statements. -/
 def HasOddProducts (C : Type 1) [Category.{0} C] [FusionCategory ℂ C] : Prop :=
   ∀ (M : Type 1) [Category.{0} M] [Abelian M] [Linear ℂ M] [MonoidalLeftAction C M]
@@ -146,8 +146,8 @@ theorem HasOddProducts.strong_of_pseudoUnitary
   obtain ⟨D, B, _, _, _, _, _, γ, e, ⟨P⟩, morita, ⟨mon⟩, lin⟩ := hp M irr ss
   exact P.strong_of_pseudoUnitary morita e irr ss hd hN h pu J
 
-/-- Conditional Corollary 9.2. The implication to all module categories
-needs the odd product construction. The converse is unconditional. -/
+/-- Corollary 9.2 via a supplied odd product. The unconditional proof
+`Palcoux.corollary92` in `ParityResults` constructs the required graded categories. -/
 theorem ordinary_iff_strong
     (hp : ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], HasOddProducts C) :
     (∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], FPDivisibility C) ↔

@@ -5,7 +5,7 @@ public import CatLib.FusionCategory.GoodReduction.Dimension
 
 /-! # Module squared norms in the pseudo-unitary case
 
-Burciu–Palcoux 2612.01644v2, §9, equation (9.5). In the parity corner
+Burciu–Palcoux 2612.01644v2, §9.3, equation (9.5). In the parity corner
 the norms are squares of norms. Positivity in the original linking
 category determines the sign after taking the square root.
 -/
@@ -23,7 +23,7 @@ variable {C M A : Type*} [Category* C] [Category* M] [Category* A]
     {u : Retract U (𝟙_ A)} {v : Retract V (𝟙_ A)}
     (L : ModuleLink C M u v) [FiniteAbelianCategory ℂ M]
 
-/-- Equation (9.5) for any realization of (9.1), without divisibility
+/-- Equation (9.5) for any realization of (9.4), without divisibility
 as an input. -/
 theorem squaredNorm_of_corner {d : M → ℝ} (corner : L.HasGradedCorner d)
     (pu : IsPseudoUnitary C) (J : M) [Simple J] :

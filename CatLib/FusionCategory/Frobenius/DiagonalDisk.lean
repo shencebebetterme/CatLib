@@ -5,7 +5,7 @@ public import CatLib.FusionCategory.Frobenius.HighAdjoint
 
 /-! # The diagonal block and the adjoint representation
 
-This proves the equivariance in (4.1) of Hexagon 2612.01644v1 for
+This proves the equivariance in (4.1) of Hexagon 2612.01644v2 for
 the disk braid group preserving the colors. The same diagonal labels
 occur in the Hochschild and interval comparisons.
 -/

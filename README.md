@@ -37,7 +37,7 @@ The book indexes import chapters in printed order. Open a chapter at its numbere
 | --- | --- |
 | 113 papers on fusion categories, modularity and categorical constructions | [Reading guide and proof coverage](papers/Influential/README.md) · [Lean readers](papers/Influential.lean) |
 | Lin, Wang and Zheng, *Pivotal and spherical structures on fusion categories* | [Theorem 1.1, Gauss sums of pivotal centers](papers/PivotalAndSpherical.lean) · [Proof](CatLib/FusionCategory/Center/PivotalGaussSums.lean) · [Tests](Tests/PivotalGaussSums.lean) |
-| Palcoux, *Frobenius divisibility for fusion categories and their module categories* | [Checked cases and open dependencies](papers/FrobeniusDivisibility/README.md) · [Lean reader](papers/FrobeniusDivisibility.lean) · [Tests](Tests/FrobeniusDivisibility.lean) |
+| Burciu, Palcoux and Shen, *Frobenius divisibility for fusion categories and their module categories* (v3) | [Revised results](papers/FrobeniusDivisibility/V3.md) · [Hypotheses](papers/FrobeniusDivisibility/README.md) · [Lean reader](papers/FrobeniusDivisibility.lean) · [Tests](Tests/FrobeniusV3.lean) |
 | Etingof, Gelaki, Nikshych and Ostrik, *Tensor Categories* | [Chapter index](books/Etingof_Tensor_Categories/Etingof_Tensor_Categories.lean) |
 | Bakalov and Kirillov, *Lectures on Tensor Categories and Modular Functors* | [Chapter index](books/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors.lean) |
 | Kirillov, *An Introduction to Lie Groups and Lie Algebras* | [Chapter index](books/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras.lean) |

@@ -67,7 +67,7 @@ def Gluing (S : Sections A r) (a : Chart n) (ω : Integral A Flag) : Prop :=
       ι (1,Four.zero r) = turn r w a x ∧ ι (1,Four.one r) = turn r w a y ∧
       ∀ f sf, Nonempty (Pullbacks ω (ends s x y) ι (S.form f sf).toIntegral)
 
-/-- The instances of Godfard [12, §2] and [13, Thm. 4.27, Rem. 5.4]
+/-- The instances of Godfard [15, §2] and [16, Thm. 4.27, Rem. 5.4]
 used here, expressed in genus-zero path coordinates. -/
 def CanonicalForms : Prop :=
   ∃ S : Sections A r, ∀ a : Chart n, ∃ ω : Integral A Flag, Gluing A S a ω

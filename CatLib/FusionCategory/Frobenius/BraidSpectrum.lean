@@ -10,7 +10,7 @@ For the Artin group acting on `X^⊗n`, integral character values are
 equivalent to integral spectra. Inverting the braid gives algebraic units.
 This concerns one repeated color, with arbitrary object `X`. The result
 does not construct the simultaneous lattices for color-preserving subgroups
-in Corollary 4.4 of Hexagon 2612.01644v1.
+in Corollary 4.4 of Hexagon 2612.01644v2.
 -/
 
 @[expose] public section

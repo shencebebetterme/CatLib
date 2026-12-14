@@ -11,7 +11,7 @@ import Mathlib.Tactic.Ring
 
 /-! # Bounded power sums and traces
 
-The last step of Lemma 5.2 of Hexagon 2612.01644v1 concerns the ordinary
+The last step of Lemma 5.2 of Hexagon 2612.01644v2 concerns the ordinary
 linear trace on the space obtained by cutting an edge. To isolate one term
 of the power sum, successive differences `S(n+1) - μ * S(n)` eliminate the
 other eigenvalues one at a time. This is Vandermonde elimination without a

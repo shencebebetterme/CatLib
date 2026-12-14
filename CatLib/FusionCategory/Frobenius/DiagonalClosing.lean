@@ -7,7 +7,7 @@ public import CatLib.FusionCategory.Frobenius.Representing
 # Closing the two exterior factors of the diagonal
 
 The Deligne Hom isomorphism reduces the first equality of §8.2 of
-Hexagon 2612.01644 to the two trace pairings in the original category.
+Hexagon 2612.01644v2 to the two trace pairings in the original category.
 -/
 
 @[expose] public section

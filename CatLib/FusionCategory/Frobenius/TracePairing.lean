@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Dual.Basis
 /-! # The inverse of the pivotal trace pairing
 
 For §8.2 of *Frobenius divisibility for fusion categories and their module
-categories* (Hexagon 2612.01644v1), we need the trace pairing on the whole
+categories* (Hexagon 2612.01644v2), we need the trace pairing on the whole
 endomorphism space of an object. The pairing is perfect for any pivot.
 Its inverse can be used through the reconstruction formula `TraceDual`.
 -/

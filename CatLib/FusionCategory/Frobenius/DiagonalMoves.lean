@@ -13,7 +13,7 @@ import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 The center supplies the unit ball, including the chosen pivotal structure.
 We transfer its arrows in pairs through the Deligne functor. This gives
 the control on the expansion, the two closing strands and the closing
-functional needed in §8 of Hexagon 2612.01644v1.
+functional needed in §8 of Hexagon 2612.01644v2.
 -/
 
 @[expose] public section

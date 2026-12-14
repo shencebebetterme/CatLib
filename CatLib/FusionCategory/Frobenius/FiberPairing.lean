@@ -11,7 +11,7 @@ import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 /-!
 # The perfect pairing on a connected étale fiber
 
-For Lemma 2.4 of Hexagon 2612.01644v1, choose any retraction of the
+For Lemma 2.4 of Hexagon 2612.01644v2, choose any retraction of the
 algebra unit. The transpose of multiplication followed by this
 retraction is invertible. Its inverse copairing spans the centralizing
 copairings, and its product is a nonzero scalar multiple of the unit.

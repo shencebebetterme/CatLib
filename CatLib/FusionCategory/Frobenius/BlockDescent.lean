@@ -4,7 +4,7 @@ public import CatLib.FusionCategory.Frobenius.FrameTensor
 
 /-! # Word norms from block frames and lifted maps
 
-The changing word lengths in Proposition 6.1 of Hexagon 2612.01644v1
+The changing word lengths in Proposition 6.1 of Hexagon 2612.01644v2
 enter only through the transition entries and the images of integral
 maps. Bending a map and postcomposing by a lifted isomorphism preserve
 the resulting norm exactly.

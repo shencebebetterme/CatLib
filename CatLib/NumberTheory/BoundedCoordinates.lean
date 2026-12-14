@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.TensorProduct.Tower
 /-! # Finite-place bounds on vectors
 
 The last step of §8.2 of *Frobenius divisibility for fusion categories and their
-module categories* (Hexagon 2612.01644) passes from powers of an endomorphism
+module categories* (Hexagon 2612.01644v2) passes from powers of an endomorphism
 to powers of a scalar. A fixed linear functional suffices for this passage.
 The coordinates used for estimates may be chosen separately after extension of
 scalars at each place.

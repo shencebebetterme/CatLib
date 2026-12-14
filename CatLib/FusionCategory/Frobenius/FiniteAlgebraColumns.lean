@@ -5,7 +5,7 @@ import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 /-! # Products of free columns over a braided commutative algebra
 
-The two identities of Lemma 2.1 of Hexagon 2612.01644v1 are identities
+The two identities of Lemma 2.1 of Hexagon 2612.01644v2 are identities
 of morphisms. Only the algebra object is required to be commutative.
 The ambient braiding need not be symmetric.
 -/

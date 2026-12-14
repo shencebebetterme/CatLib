@@ -6,7 +6,7 @@ public import CatLib.FusionCategory.Frobenius.HighDegree
 
 /-! # Support of multihomogeneous columns
 
-The final degree estimate of Proposition 3.1 of Hexagon 2612.01644v1
+The final degree estimate of Proposition 3.1 of Hexagon 2612.01644v2
 for the actual column modules of the braid coinvariants. Refine the
 positive invariants in the finite generation recursion by content.
 For a fixed high content, every monomial that survives projection has

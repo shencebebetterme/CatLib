@@ -8,7 +8,7 @@ public import Mathlib.RingTheory.Noetherian.Defs
 
 /-! # The support step for localized Hochschild differentials
 
-In §3.1 of Hexagon 2612.01644v1 local surjectivity outside a closed
+In the proof of Proposition 3.1 of Hexagon 2612.01644v2 local surjectivity outside a closed
 locus forces a power of its defining ideal to annihilate the cokernel.
 It suffices to test maximal ideals because the coefficient ring is
 Jacobson. The source of the differential need not be finitely generated.

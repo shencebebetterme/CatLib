@@ -1,7 +1,7 @@
 import papers.FrobeniusDivisibility
 import Lean.Util.CollectAxioms
 
-/-! Client checks for Hexagon 2612.01644, including version 2. -/
+/-! Client checks for Hexagon 2612.01644v2. -/
 
 open CategoryTheory CatLib CatLib.Frobenius CatLib.FusionCenter
 open scoped TensorProduct
@@ -10,6 +10,63 @@ section
 open MonoidalCategory BlockMorita
 open scoped CatLib.SerreSubcategory CatLib.Frobenius.LocalBlock
 attribute [local instance] blockFusion Local.diagonalPreadditive ClosedSimpleClasses.fusionCategory
+
+-- The ordinary-to-strong implication is a theorem about all fusion categories.
+-- No geometric reference or choice of graded extension occurs in its type.
+example :
+    (∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], FPDivisibility C) ↔
+    (∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], StrongFrobenius C) :=
+  Palcoux.corollary92
+
+section
+open External
+variable (eg : EsnaultGroechenig) (pure : PureBraids) (sec : OrderedForms) (inj : OrderedBoundary)
+include eg pure sec inj
+
+example {C : Type 1} [Category.{0} C] [FusionCategory ℂ C]
+    (pu : IsPseudoUnitary C) : StrongFrobenius C :=
+  Palcoux.strong_of_pseudoUnitary_of_references eg pure sec inj pu
+
+-- Both module quotients start from the action, with no linking data or FP vector.
+example {C M : Type 1} [Category.{0} C] [Category.{0} M] [FusionCategory ℂ C]
+    [Abelian M] [Linear ℂ M] [MonoidalLeftAction C M] [FiniteAbelianCategory ℂ M]
+    [LinearModuleCategory C M ℂ] [Nonempty (SimpleClass M)] [Fintype (SimpleClass C)]
+    (irr : IsIndecomposableSemisimpleAction (C := C) (M := M))
+    (ss : ∀ m : M, IsFiniteSemisimple m) (J : M) [Simple J]
+    {H : C} (a : ModuleInternalHom C J J H) :
+    let L := (Linking.canonical irr ss).link
+    IsIntegral ℤ (Palcoux.globalDim C ^ 2 / L.squaredNorm J) ∧
+    IsIntegral ℤ ((Local.generated H).categoricalDim ^ 2 / L.squaredNorm J) := by
+  let := SimpleClass.fintype ℂ M
+  constructor
+  · rw [Palcoux.globalDim_eq (C := C) (simpleDoubleDualIso ℂ)]
+    exact (Palcoux.theorem12_of_references eg pure sec inj irr ss).1 _ J
+  · exact Palcoux.local_module_of_references eg pure sec inj irr ss (Local.generated H)
+      a (Local.mem_generated H)
+
+-- The positive root in (1.2) works without a braiding or a choice of pivotal structure.
+example {C : Type 1} [Category.{0} C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
+    (X : C) [Simple X] :
+    IsIntegral ℤ ((Local.generated (X ⊗ (Xᘁ : C))).categoricalDim /
+      (Palcoux.positiveNorm X : ℂ)) := by
+  let s := (semisimple_iso_doubleDual ℂ (IsMultifusionCategory.semisimple (k := ℂ)) X).some
+  rw [Palcoux.positiveNorm,Palcoux.normSq_eq X s]
+  exact (Local.equation1_2_of_references eg pure sec inj X s).1
+
+-- Theorem 1.4, including coincident endpoints.
+example {A : Type 1} [Category.{0} A] [MultifusionCategory ℂ A]
+    {U V : A} [Simple U] [Simple V] {u : Retract U (𝟙_ A)} {v : Retract V (𝟙_ A)}
+    [Fintype (SimpleClass (Block u u))] (E : ClosedSimpleClasses ℂ (Block u u))
+    {J : A} [Simple J] (hj : block u v J) (h : Local.generated (LocalTrace.blockEnd hj) ≤ E)
+    (s : J ≅ (doubleDual A).obj J) :
+    IsIntegral ℤ (E.categoricalDim ^ 2 / blockNormOfIso ℂ u v s) :=
+  (Local.theorem1_4_of_references eg pure sec inj E hj h s).1
+
+example {H : Type*} [Ring H] [HopfAlgebra ℂ H] [FiniteDimensional ℂ H] [IsSemisimpleRing H]
+    (V : FiniteModuleRep ℂ H) [Simple V] : Module.finrank ℂ V.V ∣ Module.finrank ℂ H :=
+  Palcoux.kaplanskySixth_of_references eg pure sec inj V
+
+end
 
 -- Theorem 1.4, with only the strong Frobenius hypothesis on the smaller diagonal.
 -- In particular there is no distinctness, global divisibility or odd-product input.
@@ -1332,6 +1389,19 @@ end
 #print axioms Palcoux.theorem11_of_references
 #print axioms Palcoux.theorem11_full_of_references
 #print axioms Palcoux.theorem11_standard_of_references
+#print axioms Linking.canonical
+#print axioms ModuleLink.gradedCorner
+#print axioms ModuleLink.equation9_5
+#print axioms Palcoux.theorem12_of_references
+#print axioms Palcoux.corollary13_basedRing_of_references
+#print axioms Palcoux.corollary13_quasiHopf_of_references
+#print axioms Palcoux.kaplanskySixth_of_references
+#print axioms Local.theorem1_4_of_references
+#print axioms Local.equation1_2_of_references
+#print axioms Palcoux.corollary92
+#print axioms Palcoux.corollary102_of_references
+#print axioms Palcoux.theorem14_pseudoUnitary_of_references
+#print axioms Palcoux.integer_quotient_of_references
 #print axioms External.CollisionTree.commute
 #print axioms External.CollisionTree.product
 #print axioms External.disk_collision

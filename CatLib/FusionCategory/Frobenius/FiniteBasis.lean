@@ -107,7 +107,7 @@ theorem integral_basis_in [Algebra K L] [IsAlgClosed L]
   rw [he, ← map_act]
   exact (hσ _).mpr (hg z)
 
-/-- A finite stage of §5.4 over the original algebraically closed field. -/
+/-- A finite stage of §5.5 over the original algebraically closed field. -/
 theorem integral_basis [IsAlgClosed K] (hw : IsNonarchimedean w) {l : ℕ} (hl : l.Prime)
     (hwl : w l < 1) {x : Entry d p q → K} (hx : Contractions w x) :
     ∃ a : GroupTuple d K, ∀ z, w (act p q a x z) ≤ 1 := by

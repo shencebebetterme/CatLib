@@ -15,7 +15,7 @@ set_option maxHeartbeats 600000
 
 variable {G V : Type} [Group G] [AddCommGroup V] [Module ℂ V]
 
-/-- An integral local system in the sense of Esnault–Groechenig [6].
+/-- An integral local system in the sense of Esnault–Groechenig [7].
 The scalar extension isomorphism intertwines the actions on generators. -/
 def IntegralModel (ρ : Representation ℂ G V) : Prop :=
   ∃ (K : Type) (_ : Field K) (_ : NumberField K) (_ : Algebra K ℂ)

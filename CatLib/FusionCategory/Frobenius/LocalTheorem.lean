@@ -6,9 +6,9 @@ public import CatLib.FusionCategory.Frobenius.ReferenceReduction
 
 /-! # Local divisibility, Burciu and Palcoux 2612.01644v2
 
-These joint statements make the hypotheses on each branch explicit.
-The geometric inputs and the restricted graded corner are used only for
-categorical integrality. See theorem1_4_fp for the independent FP branch.
+This reduction of Theorem 1.4 and (1.2) uses a restricted graded corner.
+`ParityDivisibility` constructs the corner directly for the proof in §10.2.
+See `theorem1_4_fp` for the independent FP branch.
 -/
 
 @[expose] public section

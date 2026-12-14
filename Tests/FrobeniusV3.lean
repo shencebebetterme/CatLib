@@ -1,0 +1,72 @@
+import CatLib.FusionCategory.Frobenius
+
+/-! Type checks for the revised Burciu–Palcoux–Shen statements. -/
+
+open CategoryTheory MonoidalCategory Limits CatLib CatLib.Frobenius
+open scoped IndTensor NNReal
+
+section
+open ColoredBraid.Dilation Hochschild FullFiber BraidCoinvariants BraidCoinvariants.IndAlgebra
+attribute [local instance] Abelian.hasFiniteBiproducts tensorLeft_isLeftAdjoint_ind
+  tensorRight_isLeftAdjoint_ind
+set_option synthInstance.maxSize 4096
+set_option maxHeartbeats 900000
+
+-- The bound may depend on n. It works for every class in every such multidegree.
+example {I : Type} [Fintype I] {C : Type} [SmallCategory C]
+    [FusionCategory ℂ C] [BraidedCategory C] (F : I → C) [HasBiproduct F]
+    (p : PivotalStructure C) (nd : IsMugerNondegenerate C) (t : BraidingTwist C)
+    (ht : t.θ.hom.app (⨁ F) = 𝟙 (⨁ F)) (hc : FullColors F) (n : ℕ) :
+    ∃ b : ℕ, ∀ c : I → ℕ, (∀ i, b ≤ c i) →
+      (space (onOrdinaryHomology F p n) c).map (HomologicalComplex.homologyMap
+        (Bar.insertion (total (⨁ F)) (indRotation p)) n).hom = space (onHomology F p n) c :=
+  proposition31_graded F p nd t ht hc n
+end
+
+section
+open External ColoredBraid
+
+-- Choose one field and one split form before choosing any of the words.
+example (C : Type 1) [Category.{0} C] [BraidedFusionCategory ℂ C]
+    (eg : EsnaultGroechenig) (pure : PureBraids) (sec : OrderedForms) (inj : OrderedBoundary) :
+    ∃ (K : IntermediateField ℚ ℂ) (_ : NumberField K) (M : SplitBraidedForm K C),
+      ∀ {I : Type} [Finite I] {n : ℕ} (w : Fin n → I) (A : I → M.B)
+        [HasBiproduct A] (S : M.B), FullLattice (multiplicityAction w K A S) := by
+  obtain ⟨K,field,M,h,_⟩ := Palcoux.corollary45_of_references.{0} C eg pure sec inj
+  exact ⟨K,field,M,h⟩
+end
+
+section
+open CentralNorm FusionCenter
+variable {k : Type} [Field k] [IsAlgClosed k] {D E : Type 1}
+    [Category.{0} D] [Category.{0} E] [FusionCategory k D] [FusionCategory k E]
+    [BraidedCategory D] {q : PivotalStructure D} {p : PivotalStructure E}
+    {w : AbsoluteValue k ℝ≥0} {F : D ⥤ E} [F.Monoidal] [F.Additive] [F.Linear k]
+local notation "T" => SourceMark.tags (CentralNorm.dual (k := k) F)
+
+-- Both categories, the valued field and the central functor are parameters.
+example (hw : IsNonarchimedean w) (hc : HasSphericalCompleteness w)
+    (hr : Function.Surjective w) (hf : PreservesPivot F q p)
+    (c : CentralLift (k := k) F) {r : Sizes D} (h : Hypotheses q w r) :
+    ∃ s : WordNormBounds ((T).pivot p) (T).Word,
+      Estimates (F := F) (p := p) (w := w) r s :=
+  proposition61 hw hc hr hf c h
+end
+
+#print axioms ColoredBraid.Dilation.proposition31
+#print axioms ColoredBraid.Dilation.proposition31_graded
+#print axioms TotalDegree.monomialEquiv_mul
+#print axioms TotalDegree.invariant_basis
+#print axioms Palcoux.proposition42
+#print axioms Palcoux.corollary45_of_references
+#print axioms CentralNorm.proposition61
+#print axioms CentralNorm.proposition61_of_braided
+#print axioms CentralNorm.Estimates.dual_bounds
+#print axioms CentralNorm.lemma71
+#print axioms CentralNorm.lemma81
+#print axioms CentralLift.lemma82
+#print axioms RecoupledCenter.lemma82
+#print axioms Palcoux.proposition83
+#print axioms Palcoux.proposition83_generator
+#print axioms LocalBlock.restricted_transport_of_column
+#print axioms Palcoux.one_isaacs_of_references

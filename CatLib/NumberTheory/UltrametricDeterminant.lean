@@ -11,7 +11,7 @@ import Mathlib.Tactic.Linarith
 
 /-! # Ultrametric determinant comparison
 
-In the determinant comparison of §7 of Hexagon 2612.01644v1, an orthonormal
+In the determinant comparison of §7 of Hexagon 2612.01644v2, an orthonormal
 basis identifies a multiplicative norm with the maximum absolute value of
 its coordinates. The comparison is first proved for the determinant of a
 fixed family of vectors. Taking negative logarithms for a basis gives the

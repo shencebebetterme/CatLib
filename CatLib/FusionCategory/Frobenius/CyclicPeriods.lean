@@ -2,7 +2,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.ActivePeriods
 
-/-! # A sufficient test for cyclicity involving braids only -/
+/-! # A braid criterion for the cyclicity identity (4.3) in §4.3 -/
 
 @[expose] public section
 noncomputable section

@@ -6,7 +6,7 @@ public import CatLib.FusionCategory.Frobenius.DeligneTrace
 
 /-! # From the block coordinate estimates to the normalized tensor norm
 
-In §6 of Hexagon 2612.01644v1 the coordinate norm has bounded distortion
+In §6 of Hexagon 2612.01644v2 the coordinate norm has bounded distortion
 under the operations of the category. This file derives the reverse tensor
 estimate from the pivotal trace pairing and the uniform regrouping bound
 from the actual half-braidings. All input estimates refer to individual

@@ -6,7 +6,7 @@ public import CatLib.FusionCategory.Frobenius.WordSums
 
 The chosen-sum construction specializes to the standard biproduct
 and its canonical coordinate maps.
-See Hexagon 2612.01644v1, §8.
+See Hexagon 2612.01644v2, §8.
 -/
 
 @[expose] public section

@@ -5,7 +5,7 @@ public import CatLib.FusionCategory.Frobenius.PartialTraceEstimate
 
 /-! # Reading the local dimension bound inside a single word
 
-In §8.2 of Hexagon 2612.01644v1 the simple summand `X` of `V` need not
+In §8.2 of Hexagon 2612.01644v2 the simple summand `X` of `V` need not
 itself be a word. Precomposing by the exterior square of the retraction
 gives a nonzero eigenvector in the endomorphism algebra of the word
 `V ⊠ V`. Only that endomorphism space needs to carry a norm.

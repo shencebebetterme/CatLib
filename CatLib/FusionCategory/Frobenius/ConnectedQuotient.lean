@@ -10,7 +10,7 @@ public import CatLib.TensorCategory.Module.AlgebraTensor
 /-!
 # A connected étale quotient
 
-For §2.4 of Hexagon 2612.01644v1, transport the unit through a quotient
+For Lemma 2.4 in §2.2 of Hexagon 2612.01644v2, transport the unit through a quotient
 simple as a right ideal. Simplicity of the regular module gives
 connectedness by Schur's lemma. The stable radical vanishes on the
 regular target, so in characteristic zero the quotient is separable.
@@ -139,7 +139,7 @@ variable [CharZero k]
 theorem separable_of_simple_regular [Simple (regular A)] : IsSeparableAlgebraObject A :=
   (RightModules.separable_iff_semisimple k ⟨A⟩).mpr (semisimple_of_simple_regular k A)
 
-/-- The connected étale quotient used in the finite algebra step of §2.4. -/
+/-- The connected étale quotient used in the finite algebra step of Lemma 2.4. -/
 theorem exists_etale_quotient [BraidedCategory C] [IsCommMonObj A]
     (hn : 𝟙 A ≠ 0) :
     ∃ (E : Mon C) (q : A ⟶ E.X), Epi q ∧ IsMonHom q ∧ IsConnectedEtaleAlgebraObject k E.X := by

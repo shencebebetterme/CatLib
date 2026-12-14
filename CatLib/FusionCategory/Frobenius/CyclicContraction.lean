@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Counting meridians and closing a cut edge
 
-The numerical steps of Lemma 5.2 of Hexagon 2612.01644v1. Write `δ = D²`.
+The numerical steps of Lemma 5.2 of Hexagon 2612.01644v2. Write `δ = D²`.
 Each vertex with two outputs contributes a factor `δ`, and each edge
 outside the tree costs one such factor. In the case without a sink,
 one denominator remains, independently of the number of cyclic copies.

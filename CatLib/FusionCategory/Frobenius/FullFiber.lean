@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.LagrangianModules
 
 /-! # The Lagrangian step in a fiber with all colors present
 
-For Lemma 2.4 of Hexagon 2612.01644v1, a connected étale quotient
+For Lemma 2.4 of Hexagon 2612.01644v2, a connected étale quotient
 containing the full collection of generators must be Lagrangian.
 Every nonzero local module then has a nonzero ambient invariant.
 For a connected fiber with trivial twist this forces the first

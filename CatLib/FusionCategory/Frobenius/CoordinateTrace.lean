@@ -6,7 +6,7 @@ public import CatLib.FusionCategory.Frobenius.LocalTrace
 /-! # From lifted word maps to the local trace test
 
 The bound on the closing operation and the exact norm laws in §8 of
-Hexagon 2612.01644v1 follow from the block estimates in §6. For the
+Hexagon 2612.01644v2 follow from the block estimates in §6. For the
 expansion of the iterated action it suffices to clear one denominator
 in the source, independently of the exponent and the number of terms.
 -/

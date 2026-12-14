@@ -5,7 +5,7 @@ public import CatLib.FusionCategory.Frobenius.ProjectiveModel
 
 /-! # Integrality for cohomologically rigid local systems
 
-Separate the arithmetic theorem [6, Thm. 1.1] from the geometric
+Separate the arithmetic theorem [7, Thm. 1.1] from the geometric
 comparison used in its application. The compactification is described
 by its degree-one data and the images of punctured neighborhoods.
 -/
@@ -47,7 +47,7 @@ structure Compactification (G : Type) [Group G] where
     (∀ L ∈ neighborhoods, ∀ g ∈ L, Periodic A.ρ g) →
       middle A ≤ localKernel A neighborhoods
 
-/-- [6, Thm. 1.1] in monodromy coordinates. We impose quasi-unipotence
+/-- [7, Thm. 1.1] in monodromy coordinates. We impose quasi-unipotence
 on every local loop, in particular on the meridians. -/
 def RigidIntegrality (X : Compactification G) : Prop :=
   ∀ {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]

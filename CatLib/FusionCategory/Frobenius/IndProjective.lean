@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-! # Simple multiplicity spaces in the ind-completion
 
-For the semisimple ind-category of §2 of Hexagon 2612.01644v1, arbitrary
+For the semisimple ind-category of §2 of Hexagon 2612.01644v2, arbitrary
 families of linear maps on the simple multiplicity spaces assemble into
 unique morphisms. Thus monomorphisms split without any finiteness
 condition on those spaces, and every ind-object is projective.

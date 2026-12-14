@@ -7,7 +7,7 @@ public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 For each finite place of a number field it suffices to bound a cofinal set of
 powers, and the bound may depend on the place. In particular one can use
 even powers, as in the diagonal tensor argument of *Frobenius divisibility
-for fusion categories and their module categories* (Hexagon 2612.01644).
+for fusion categories and their module categories* (Hexagon 2612.01644v2).
 -/
 
 public section

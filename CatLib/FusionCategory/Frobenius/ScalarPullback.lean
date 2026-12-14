@@ -4,7 +4,7 @@ public import CatLib.FusionCategory.Frobenius.BlockDescent
 
 /-! # The pullback for scalar lifts
 
-The subobject of §7 of Hexagon 2612.01644v1 can be formed before
+The subobject of §7 of Hexagon 2612.01644v2 can be formed before
 embedding the image of the dual quotient in the ambient dual word.
 This realizes both decompositions of a cup and scalar lifts in the
 same pullback.

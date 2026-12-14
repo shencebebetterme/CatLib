@@ -9,7 +9,7 @@ import CatLib.TensorCategory.Pivotal.PivotalIntegrality
 
 /-! # Uniform projections onto subobjects of words
 
-In §7 of Hexagon 2612.01644v1, the two-sided trace estimate bounds the
+In §7 of Hexagon 2612.01644v2, the two-sided trace estimate bounds the
 morphism representing a functional of norm at most one. Postcompose this
 morphism with a chosen map to the simple object and scale by the simple
 dimension. Schur's lemma then gives the coordinate row. Summing the

@@ -9,7 +9,7 @@ public import Mathlib.RingTheory.LocalRing.Module
 
 /-! # Lifting a perfect pairing on a fiber
 
-Lemma 2.4 of Hexagon 2612.01644v1 uses paired multiplicity spaces.
+Lemma 2.4 of Hexagon 2612.01644v2 uses paired multiplicity spaces.
 The two color blocks can be different. Their targets are not assumed flat.
 Pull the pairing back to the finite free sources, where forming the dual
 commutes with arbitrary base change. Nakayama and equality of ranks then

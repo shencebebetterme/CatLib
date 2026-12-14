@@ -8,7 +8,7 @@ public import Mathlib.Algebra.Exact.Basic
 
 /-! # Relative determinant values for nonarchimedean norms
 
-The determinant change in §7 of Hexagon 2612.01644v1 is independent
+The determinant change in §7 of Hexagon 2612.01644v2 is independent
 of the fixed determinant vector. For two splittings inducing the same
 inclusion and projection, the change of basis is block triangular.
 This gives additivity under restriction followed by quotient.

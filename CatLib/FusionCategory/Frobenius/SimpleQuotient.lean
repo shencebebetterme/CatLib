@@ -8,7 +8,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 /-!
 # A simple right quotient of a braided commutative algebra
 
-For the braided commutative case of Lemma 2.2 of Hexagon 2612.01644v1,
+For the braided commutative case of Lemma 2.2 of Hexagon 2612.01644v2,
 a nonzero algebra with epimorphic multiplication admits a nonzero quotient
 with no nonzero proper right ideals. No unit is used. The dimension of
 the endomorphism space strictly decreases at every proper quotient step.

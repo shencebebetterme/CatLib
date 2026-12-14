@@ -8,7 +8,7 @@ public import CatLib.FusionCategory.Frobenius.FiltrationPath
 Compare the restricted norm on the sum with the quotient norm from
 addition. The determinant change is nonnegative and equals the defect
 in the four-term inclusion-exclusion formula. This is the calculation
-preceding (7.2) of Hexagon 2612.01644v1.
+preceding (7.2) of Hexagon 2612.01644v2.
 -/
 
 @[expose] public section

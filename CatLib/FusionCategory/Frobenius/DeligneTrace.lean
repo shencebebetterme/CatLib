@@ -6,7 +6,7 @@ public import CatLib.TensorCategory.Pivotal.PivotalTensor
 
 /-! # Identifying the diagonal by the pivotal trace in the Deligne product
 
-For the calculation in §8.2 of Hexagon 2612.01644v1 it suffices to compare
+For the calculation in §8.2 of Hexagon 2612.01644v2 it suffices to compare
 simple dimensions under the two inclusions. Cyclicity extends this to all
 arrows in each factor, and the strong monoidal structure gives the product
 formula for the trace of an exterior arrow.

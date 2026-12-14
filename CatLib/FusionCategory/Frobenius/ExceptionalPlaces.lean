@@ -11,7 +11,7 @@ Induce the sum of one representative of each simple class to the center.
 The underlying object has all simples as retracts, so a single diagonal
 bound at each exceptional place controls all dimension ratios at once.
 
-This reduces the local input for Theorem 1.1 of Hexagon 2612.01644v1.
+This reduces the local input for Theorem 1.1 of Hexagon 2612.01644v2.
 The field and finite set may vary with the category and pivot.
 -/
 

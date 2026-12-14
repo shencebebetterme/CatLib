@@ -8,7 +8,7 @@ import Mathlib.Tactic.Linarith
 
 /-! # Choosing filtrations by determinant comparison
 
-The numerical part of §7 of Hexagon 2612.01644v1 is independent of how
+The numerical part of §7 of Hexagon 2612.01644v2 is independent of how
 the norms on the subquotients are made. All determinant values here are
 additive. The normalized discrepancy is denoted by `b`.
 -/

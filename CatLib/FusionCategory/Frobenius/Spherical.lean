@@ -8,7 +8,7 @@ public import CatLib.FusionCategory.Center.CounitSection
 
 The only input to `divisibility_of_central_bounds` is the estimate on
 diagonals of underlying central objects. The estimate is a separate
-mathematical obligation, addressed in §§2–8 of Hexagon 2612.01644v1.
+mathematical obligation, addressed in §§2–8 of Hexagon 2612.01644v2.
 -/
 
 @[expose] public section

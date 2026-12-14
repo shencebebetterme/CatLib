@@ -6,7 +6,7 @@ public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 /-!
 # Uniform bounds for matrix entries in words
 
-In §6 of Hexagon 2612.01644 the blocks are images of simple objects.
+In §6 of Hexagon 2612.01644v2 the blocks are images of simple objects.
 Their images need not be simple. We only use a decomposition of each
 word and norms on the fixed block hom spaces. In particular the trace
 estimate and its reverse do not depend on the number of summands.

@@ -17,7 +17,7 @@ open groupCohomology Boundary Sphere Disk Disk.Cuts ArtinBraid
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 600000
 
-/-- Corollary 5.5(3) of [13] on an ordered framed sphere. The input
+/-- Corollary 5.5(3) of [16] on an ordered framed sphere. The input
 family indexes the components of the normalized boundary. -/
 def JointRestriction {G : Type} [Group G] {J : Type}
     {H : J → Type} [∀ j, Group (H j)] (boundary : ∀ j, H j →* G) : Prop :=
@@ -25,7 +25,7 @@ def JointRestriction {G : Type} [Group G] {J : Type}
     ∀ b : cocycles₁ B,
     (∀ j, H1π (pull B (boundary j)) (restrict b (boundary j)) = 0) → H1π B b = 0
 
-/-- Genus-zero instance in the gluing coordinates of [12, §2].
+/-- Genus-zero instance in the gluing coordinates of [15, §2].
 Here G is the fundamental group of the framed central component.
 The map to its image on the marked sphere is denoted by q. -/
 def NormalizedBoundary : Prop :=

@@ -54,7 +54,7 @@ open ArtinBraid Sphere Disk.Cuts
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 600000
 
-/-- [13, Cor. 5.5(3)] in the ordered coordinates of [12, §2].
+/-- [16, Cor. 5.5(3)] in the ordered coordinates of [15, §2].
 The central packets are in standard position. Each component of the
 normalized boundary splits them into two branches after reordering. -/
 def OrderedBoundary : Prop :=

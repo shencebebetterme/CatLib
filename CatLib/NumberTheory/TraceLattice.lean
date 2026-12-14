@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Module.LocalizedModule.Submodule
 /-! # Integral forms from characters
 
 An algebraic route to the lattice assertion in Corollary 4.4 of Hexagon
-2612.01644v1, given a semisimple representation over a number field and
+2612.01644v2, given a semisimple representation over a number field and
 integral character values. No finiteness of the monoid is needed.
 
 The image algebra is semisimple, so an idempotent detects each nonzero

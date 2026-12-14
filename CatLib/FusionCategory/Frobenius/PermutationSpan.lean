@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecificLimits.Normed
 
 /-! # Dimension of a family acting by permutations of words
 
-For Lemma 2.1 of Hexagon 2612.01644v1, use the Gram matrix indexed by
+For Lemma 2.1 of Hexagon 2612.01644v2, use the Gram matrix indexed by
 permutations of `n` positions. Its entries count words on which the two
 permutations agree. Their squares count agreements on ordered pairs of
 words. For each histogram of letter pairs, a row sum on that histogram

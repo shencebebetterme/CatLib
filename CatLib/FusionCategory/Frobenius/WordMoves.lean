@@ -7,7 +7,7 @@ import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 /-! # Regrouping tensor powers of arbitrary morphisms between central words
 
-In §6 of Hexagon 2612.01644v1, an arbitrary map between images of words
+In §6 of Hexagon 2612.01644v2, an arbitrary map between images of words
 need not commute with their central structures. Bend it into a column
 first. Only naturality in the second variable is used in this construction.
 -/

@@ -7,7 +7,7 @@ import Mathlib.Tactic.Abel
 # Degree three and four Hochschild boundaries
 
 The five terms in degree four have the signs and order of the pentagon
-in §4.3 of Hexagon 2612.01644. The last face uses the pivotal rotation
+in §4.3 of Hexagon 2612.01644v2. The last face uses the pivotal rotation
 of the initial block. No symmetry or braiding is needed.
 -/
 

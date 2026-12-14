@@ -6,7 +6,7 @@ public import CatLib.FusionCategory.Frobenius.SourceFrames
 
 /-! # Scalar lifts from a comparison of two filtrations
 
-This is the final contradiction of Lemma 7.1 in Hexagon 2612.01644v1.
+This is the final contradiction of Lemma 7.1 in Hexagon 2612.01644v2.
 The filtration criterion specifies refinement data and two endpoint
 norms on the same multiplicity spaces. The alternative proof in
 `FrameLift` starts directly from a word frame.

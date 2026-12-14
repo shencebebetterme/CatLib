@@ -7,7 +7,7 @@ import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 /-! # Unitization of an associative multiplication
 
-For Lemma 2.2 of Hexagon 2612.01644v1, adjoin a copy of the tensor unit.
+For Lemma 2.2 of Hexagon 2612.01644v2, adjoin a copy of the tensor unit.
 The old summand is the augmentation ideal and the new multiplication
 restricts to the original multiplication on it.
 -/

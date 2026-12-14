@@ -2,7 +2,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
 
-/-! # Frobenius–Perron dimensions of the odd coefficients in §9.2
+/-! # Frobenius–Perron dimensions of the odd coefficients in §9.3
 
 For each simple label `K`, suppose `J ↦ (J ⊠ K*, σ)` is an additive row
 of the odd component, intertwining the action of the first neutral factor.
@@ -10,8 +10,8 @@ Perron uniqueness determines a scalar per row. Duality exchanges the labels,
 so all rows have the same scalar after dividing by the second module dimension.
 The equal dimensions of homogeneous components determine that scalar.
 
-This proves the FP formula in (9.1) from structural data. Constructing the
-crossed product corner itself and comparing its traces remain separate tasks.
+This proves the FP formula in (9.4) from structural data. The direct
+construction of both identities is in `ParityCorner`.
 -/
 
 @[expose] public section

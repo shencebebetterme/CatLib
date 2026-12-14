@@ -5,7 +5,7 @@ public import CatLib.NumberTheory.BoundedPowers
 
 /-! # Extracting integrality from the diagonal endomorphism
 
-The estimates in §8.2 of Hexagon 2612.01644v1 concern an operator in the
+The estimates in §8.2 of Hexagon 2612.01644v2 concern an operator in the
 exterior product. A column and a retraction suffice to read off one scalar
 from each even power, without having to choose a number field containing
 the column, the retraction or even the simple dimension.

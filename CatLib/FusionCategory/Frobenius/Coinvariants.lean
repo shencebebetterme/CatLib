@@ -8,7 +8,7 @@ public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 /-!
 # Braid coinvariants in one total degree
 
-For §2 of Hexagon 2612.01644, construct the quotient of a tensor power by
+For §2 of Hexagon 2612.01644v2, construct the quotient of a tensor power by
 all Artin braids in a braided abelian monoidal category. Only finitely many
 relations are needed. Right duality lets us append one factor to the quotient.
 This construction concerns total degrees only.

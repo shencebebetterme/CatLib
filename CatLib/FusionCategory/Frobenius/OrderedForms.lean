@@ -18,7 +18,7 @@ set_option maxHeartbeats 650000
 
 variable {n r : ℕ} (V : Type) [AddCommGroup V] [Module ℂ V]
 
-/-- The four-point section of [13, Thm. 4.27] in path coordinates.
+/-- The four-point section of [16, Thm. 4.27] in path coordinates.
 The only change of variable required here exchanges zero and one. -/
 structure FourForms (r : ℕ) where
   form : ∀ (ρ : Representation ℂ (Ordered r 4) V),
@@ -73,7 +73,7 @@ end CatLib.Frobenius.Hodge
 namespace CatLib.Frobenius.External
 open Hodge
 
-/-- Ordered, color-independent instance of [12, §2] and [13, Thm. 4.27,
+/-- Ordered, color-independent instance of [15, §2] and [16, Thm. 4.27,
 Rem. 5.4], with algebraic attachment and frame-forgetting in path
 coordinates. -/
 def OrderedForms : Prop :=

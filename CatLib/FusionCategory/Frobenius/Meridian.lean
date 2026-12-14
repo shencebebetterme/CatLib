@@ -11,7 +11,7 @@ import CatLib.TensorCategory.Pivotal.PivotalIntegrality
 
 /-! # Resolving an inverse trace edge by a meridian
 
-In Lemma 5.2 of Hexagon 2612.01644v1, bend a pair of dual rectangular
+In Lemma 5.2 of Hexagon 2612.01644v2, bend a pair of dual rectangular
 bases around the right dual of the input. The resulting endomorphism
 is the unit projector. In a modular category the unnormalized sum of
 meridians is this projector times the global dimension.

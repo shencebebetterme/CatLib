@@ -4,9 +4,10 @@ public import CatLib.FusionCategory.Frobenius
 
 /-! # Frobenius divisibility for fusion categories and their module categories
 
-Reader for [Burciu and Palcoux, Hexagon 2612.01644v2](https://hexagonmath.org/pdf/2612.01644v2).
-The final section collects the new results of v2. Older reference numbers
-and section numbers in the development follow v1.
+The final section covers the revised Burciu–Palcoux–Shen manuscript (v3).
+The preceding sections follow [Burciu and Palcoux, Hexagon 2612.01644v2](https://hexagonmath.org/pdf/2612.01644v2).
+The geometric references [7], [15] and [16] in v2 correspond to [7], [14] and [15] in v3.
+The namespace `Palcoux` is retained for compatibility.
 The conditional proof is `theorem11_full_of_references`. Its inputs
 include the geometric comparisons needed to express the references in
 group coordinates. See `papers/FrobeniusDivisibility/README.md` for the audit.
@@ -17,19 +18,21 @@ namespace CatLib.Frobenius.Palcoux
 
 open CategoryTheory FusionCenter
 
-/-! ## Theorem 1.1 and the reduction in §1.2 -/
+/-! ## Theorem 1.1 and the reduction in §1.3 -/
 
 /-- Equation (1.1) in the standard universes. The reduction to these
 universes is `divisibility_of_standard`. -/
 def Theorem11 : Prop :=
   ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], Divisibility C
 
-/-- The entire quantified proposition, using [6], [12], [13] in
+/-- The entire quantified proposition, using [7], [15], [16] in
 the coordinates specified by the four input propositions. -/
 theorem theorem11_standard_of_references (eg : External.EsnaultGroechenig)
     (pure : External.PureBraids) (sec : External.OrderedForms)
     (inj : External.OrderedBoundary) : Theorem11 :=
   fun C _ _ => divisibility_of_references eg pure sec inj C
+
+#print axioms theorem11_standard_of_references
 
 /-- Theorem 1.1 is equivalent to the central power estimates.
 The reverse implication uses central induction and tensor powers.
@@ -226,9 +229,9 @@ theorem theorem11_pointed (pt : IsPointedTensorCategory (C := C)) :
 
 /-! ## §§2–4. Coinvariants, braid characters and spectra
 
-The finite multigraded Hochschild module is constructed in all degrees.
-Degree-three surjectivity in high content reduces to local lifting of cycles.
-The local lifting and the geometric construction of the period remain open.
+The proof of Proposition 3.1 uses local lifting of cycles.
+Example 3.2 explains why the degree bound is coordinatewise.
+Proposition 4.1 uses the four reference inputs listed below.
 -/
 
 #check BraidCoinvariants.existsUnique_iff
@@ -399,6 +402,15 @@ The local lifting and the geometric construction of the period remain open.
 #check FullFiber.diagonal_localLifting
 #check FullFiber.diagonal_comparison
 #check FullFiber.exists_diagonal_comparison
+
+/-! ### §3. Example 3.2 and the failure of a total-degree cutoff -/
+
+#check TotalDegree.charge_data
+#check TotalDegree.example3_2
+#check TotalDegree.unbounded
+
+/-! ### §§4.4–4.5. Vanishing and integral braid representations -/
+
 #check TwistQuotient.interval_class_zero
 #check Hochschild.atZero_fixed
 #check Hochschild.atOne_fixed
@@ -447,7 +459,9 @@ The local lifting and the geometric construction of the period remain open.
 
 `DiagonalObject.contractive_of_presentation` uses the actual product pivot,
 representing object and central action. The scalar lifts follow from
-`WordCoordinates.scalarLifts_of_frame`. The source data remain open.
+`WordCoordinates.scalarLifts_of_frame`. In §5, scalar extension and duality
+normalization are in §5.1, norm conventions in §5.2, contractions in §5.3,
+finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 -/
 
 #check exists_absoluteValue_of_finitePlace
@@ -935,6 +949,9 @@ representing object and central action. The scalar lifts follow from
 #check RecoupledCenter.character_bounds
 #check RecoupledCenter.character_divisibility
 #check RecoupledCenter.characters_of_modular
+
+/-! ### §4 revisited. Proposition 4.1 and its geometric inputs -/
+
 #check ColoredBraid.simple_iff
 #check ColoredBraid.SupportedSpectrum.extend
 #check ColoredBraid.SupportedSpectrum.raise
@@ -1269,6 +1286,7 @@ representing object and central action. The scalar lifts follow from
 #check Sphere.Four.FrameProjection.affine
 #check Sphere.Four.framed_periods
 #check Disk.reversible
+-- The signed rotation in §4.3, equation (4.3).
 #check Disk.cyclic_of_paths
 #check Disk.cyclic_choices
 #check Disk.Intervals.pass_step
@@ -1324,6 +1342,7 @@ representing object and central action. The scalar lifts follow from
 #check Hodge.Adapted.read
 #check Hodge.Polygon.cancel
 #check Hodge.five_of_canonical
+-- Godfard [15, §2 and Theorem 1.1] and [16, Theorem 4.27, Remark 5.4 and Corollary 5.5(3)].
 #check External.PureBraids
 #check External.CanonicalSection
 #check External.NormalizedBoundary
@@ -1359,6 +1378,7 @@ representing object and central action. The scalar lifts follow from
 #check External.IntegralModel
 #check External.IntegralModel.stableSpan
 #check External.RigidIntegrality
+-- Esnault–Groechenig [7, Theorem 1.1 and Remark 2.4], as used in §4.4.
 #check External.EsnaultGroechenig
 #check External.configuration
 #check Palcoux.proposition41_of_references
@@ -1522,74 +1542,101 @@ representing object and central action. The scalar lifts follow from
 #check LocalConstructions.centralBounds
 #check divisibility_of_local_constructions
 
-/-! ## Proposition 9.1 and Theorem 1.2
+/-! ## §9.1. Proposition 9.1 and faithful gradings
 
-The general grading reduction assumes Theorem 1.1. For braided categories
-the graded result follows unconditionally. The module result additionally
-takes a linking presentation and a realization of the graded corner.
+Proposition 9.1 uses the dimension of the adjoint subcategory. The neutral
+component of a faithful grading gives the equivalent family of bounds
+in the paragraph following the proof. The braided case is unconditional.
 -/
-
-#check graded_divisibility_sqrt
-#check graded_divisibility_fpDim
-#check graded_divisibility_sqrt_of_braided
-#check graded_divisibility_fpDim_of_braided
-#check ModuleLink.squaredNorm_traces
-#check ModuleLink.squaredNorm_positive_integral
-#check ModuleLink.hasGradedCorner_of_product
-#check ModuleLink.module_divisibility
-
-#check graded_fpDivisibility
-#check OddProduct.diagonal
-#check OddTensor.squared_norm
-#check ModuleLink.module_divisibility_of_oddTensor
-#check StrongFrobenius.ordinary
-#check ordinary_iff_strong
-
-/-! ## Additions in version 2
-
-The positive part of Theorem 1.4 is independent of the geometric inputs.
-The categorical part uses the four geometric hypotheses of Theorem 1.1
-and the graded linking presentation for the restricted adjunctions.
-The braided specialization of (1.2) is unconditional.
--/
-
-/-! ### Example 3.2 -/
-
-#check TotalDegree.charge_data
-#check TotalDegree.example3_2
-#check TotalDegree.unbounded
-
-/-! ### Block dimensions in §9 -/
 
 #check LocalChain.proposition91
 #check LocalChain.proposition91_braided
 #check LocalChain.kernelGrading_faithful
 #check LocalChain.grading_index
 #check LocalChain.adjoint_iff_all_gradings
+#check graded_divisibility_sqrt
+#check graded_divisibility_fpDim
+#check graded_divisibility_sqrt_of_braided
+#check graded_divisibility_fpDim_of_braided
+
+/-! ## §9.2. Internal ends and block normalization
+
+The internal end gives (9.1). The opposite-block comparison gives (9.2),
+and the sum over the rectangular block gives (9.3).
+-/
+
+#check ModuleLink.squaredNorm_traces
+#check ModuleLink.squaredNorm_positive_integral
 #check Local.internalHom_fpDim
 #check Local.internalEnd_fpDim
 #check Local.rectangular_fpDim
 #check Local.equation9_2
 #check Local.diagonal_fpDim
 #check LocalBlock.categorical_dimension_eq
-#check ModuleLink.squaredNorm_of_corner
 
-/-! ### Restriction to one component and right cosets -/
+/-! ## §9.3. Exchange of factors, (9.4)–(9.5) and Theorem 1.2
+
+The exchange construction realizes (9.4) for all simples at once.
+Pseudo-unitarity gives (9.5). Theorem 1.2 takes the action and the four
+reference inputs to Theorem 1.1.
+-/
+
+#check Linking.canonical
+#check ModuleLink.gradedCorner
+#check ModuleLink.equation9_5
+#check Palcoux.theorem12_of_references
+#check Palcoux.strong_of_pseudoUnitary_of_references
+
+/-! ### Corollary 1.3. Based rings and semisimple quasi-Hopf algebras -/
+
+#check Palcoux.corollary13_basedRing_of_references
+#check Palcoux.corollary13_quasiHopf_of_references
+#check Palcoux.kaplanskySixth_of_references
+
+/-! ### Corollary 9.2. Equivalence of the two universal FP assertions -/
+
+#check graded_fpDivisibility
+#check StrongFrobenius.ordinary
+#check Palcoux.corollary92
+
+/-! ### Alternative reductions using supplied odd-product data -/
+
+#check ModuleLink.hasGradedCorner_of_product
+#check ModuleLink.module_divisibility
+#check OddProduct.diagonal
+#check OddTensor.squared_norm
+#check ModuleLink.module_divisibility_of_oddTensor
+#check ModuleLink.squaredNorm_of_corner
+#check ordinary_iff_strong
+
+/-! ## §10.1. Restriction to one component, Proposition 10.1 and (10.1) -/
 
 #check Local.orbit_iff_retract
 #check Local.stable_complement
 #check Local.orbitIndecomposable
 #check Local.projectedHom
 #check Local.proposition10_1
-#check Local.right_coset
 
-/-! ### Theorem 1.4 and Corollary 10.2 -/
+/-! ## §10.2. Theorem 1.4, Corollary 10.2 and (1.2)
 
+The restricted exchange construction supplies the categorical quotient.
+The FP implications assume strong Frobenius for the smaller category.
+Pseudo-unitarity of that category suffices under the four reference inputs.
+-/
+
+#check Local.theorem1_4_of_references
 #check Local.theorem1_4_fp
-#check Local.theorem1_4_pseudoUnitary
+#check Palcoux.theorem14_pseudoUnitary_of_references
+#check Palcoux.local_module_of_references
+#check Palcoux.local_module_pseudoUnitary_of_references
+#check Palcoux.corollary102_of_references
 #check Local.corollary10_2_fp
+#check Local.equation1_2_of_references
 #check Local.local_fp
-#check Local.integer_quotient
+
+/-! ### Alternative reductions through restricted adjunctions and supplied corners -/
+
+#check Local.theorem1_4_pseudoUnitary
 #check LocalTrace.module_trace_orbit
 #check LocalTrace.internalHomIso
 #check LocalTrace.theorem1_4
@@ -1597,7 +1644,13 @@ The braided specialization of (1.2) is unconditional.
 #check Local.theorem1_4
 #check Local.equation1_2
 
-/-! ### Local and adjoint subcategories -/
+/-! ## §10.3. Right cosets, (10.2)–(10.3) and the integral case -/
+
+#check Local.right_coset
+#check Local.integer_quotient
+#check Palcoux.integer_quotient_of_references
+
+/-! ## §§1.1 and 11. The local subcategory and the adjoint subcategory -/
 
 #check LocalChain.localClasses_inclusions
 #check LocalChain.mem_localClasses_iff
@@ -1612,9 +1665,45 @@ The braided specialization of (1.2) is unconditional.
 #check Local.fpDim_block_sum
 #check LocalBlock.categoricalDim_block_sum
 #check LocalBlock.opposite_local_categoricalDim
+
+/-! ### Proposition 11.1 and criterion (11.1) -/
+
 #check LocalChain.chain_eq_generated
 #check LocalChain.proposition111
+
+/-! ### Example 11.2. Cyclic permutation of factors -/
+
 #check CyclicExample.example112
 #check CyclicExample.two_factors
+
+/-! ## Burciu, Palcoux and Shen, revised manuscript
+
+The v3 additions are indexed in `papers/FrobeniusDivisibility/V3.md`.
+The four reference inputs are explicit arguments to Corollary 4.5 and
+the 1-Isaacs implication. The homology comparison and the transfer of
+norms are independent of them.
+-/
+
+#check one_isaacs_of_references
+#check ColoredBraid.Dilation.proposition31
+#check ColoredBraid.Dilation.proposition31_graded
+#check TotalDegree.monomialEquiv
+#check TotalDegree.monomialEquiv_mul
+#check TotalDegree.invariant_basis
+#check proposition42
+#check ColoredBraid.exists_split_braided_form
+#check corollary45_of_references
+#check CentralNorm.proposition61
+#check CentralNorm.proposition61_of_braided
+#check CentralNorm.Estimates.dual_bounds
+#check CentralNorm.Estimates.isometry
+#check CentralNorm.SumWord.blocks
+#check CentralNorm.lemma71
+#check CentralNorm.lemma81
+#check CentralLift.lemma82
+#check RecoupledCenter.lemma82
+#check proposition83
+#check proposition83_generator
+#check LocalBlock.restricted_transport_of_column
 
 end CatLib.Frobenius.Palcoux

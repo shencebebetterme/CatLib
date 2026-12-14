@@ -5,9 +5,9 @@ public import CatLib.TensorCategory.Pivotal.PairingNorm
 
 /-! # Frobenius divisibility and its spherical form
 
-These are the two formulations in Theorem 1.1 of Sébastien Palcoux,
+These are the two formulations in Theorem 1.1 of Sebastian Burciu and Sébastien Palcoux,
 *Frobenius divisibility for fusion categories and their module categories*
-(Hexagon 2612.01644v1). The intrinsic formulation quantifies over all
+(Hexagon 2612.01644v2). The intrinsic formulation quantifies over all
 double-dual comparisons. A fusion category has such comparisons on simples
 by `FusionCenter.simpleDoubleDualIso`.
 -/

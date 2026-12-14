@@ -5,7 +5,7 @@ public import CatLib.FusionCategory.Frobenius.SourceBasis
 /-!
 # Source frames from a norm and integral word presentations
 
-In §6 of Hexagon 2612.01644v1 one chooses the simple-column bases before
+In §6 of Hexagon 2612.01644v2 one chooses the simple-column bases before
 passing to the target. The comparison maps for word presentations need
 only preserve the source unit ball. Neither their coefficients nor the
 frames of an arbitrary word are independent inputs.

@@ -7,7 +7,7 @@ public import CatLib.FusionCategory.Frobenius.FrameSpecialization
 /-! # Simultaneous integral coordinates for the word operations
 
 All the stage, comparison and specialization hypotheses are derived
-here. The arithmetic input is the finite contraction bound of §5.2.
+here. The arithmetic input is the finite contraction bound of §5.3.
 -/
 
 @[expose] public section

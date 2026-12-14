@@ -32,8 +32,8 @@ theorem divisibility_of_references (eg : EsnaultGroechenig) (pure : PureBraids)
     (C : Type*) [Category* C] [FusionCategory ℂ C] : Divisibility C :=
   divisibility_of_central_bounds (central_bounds_of_references eg pure sec inj) C
 
-/-- Palcoux, Theorem 1.1, equation (1.1), conditional on [6], [12],
-[13] with the geometric comparisons described in the inputs. -/
+/-- Burciu and Palcoux, Theorem 1.1, equation (1.1), conditional on [7], [15],
+[16] with the geometric comparisons described in the inputs. -/
 theorem theorem11_of_references {C : Type*} [Category* C] [FusionCategory ℂ C]
     (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
     (X : C) [Simple X] (u : X ≅ (doubleDual C).obj X)

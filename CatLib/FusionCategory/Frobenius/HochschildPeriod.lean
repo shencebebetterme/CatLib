@@ -9,7 +9,7 @@ import Mathlib.Tactic.Abel
 # Degree-three comparison and the period obstruction
 
 We use the actual comparison map from the ordinary Hochschild chains of
-the invariant algebra. As in §§3–4 of Hexagon 2612.01644, surjectivity on
+the invariant algebra. As in §§3–4 of Hexagon 2612.01644v2, surjectivity on
 degree-three homology and the two vanishings of Lemma 4.3 suffice for
 factorization through the boundary. It suffices to lift the classes of
 cycles selected by a linear map, such as projection to a single content.

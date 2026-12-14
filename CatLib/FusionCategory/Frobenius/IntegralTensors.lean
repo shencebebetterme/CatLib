@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.TensorProduct.Basis
 
 /-! # Integral tensors give the uniform trace estimate
 
-The two-output operation in §5.2 is the inverse trace tensor multiplied
+The two-output operation in §5.3 is the inverse trace tensor multiplied
 by a fixed scalar. In integral coordinates, every scaled dual row is in
 the opposite unit ball. Testing a largest coordinate gives the uniform
 trace defect required for the source norm.

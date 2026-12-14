@@ -6,7 +6,7 @@ public import CatLib.CategoryTheory.Abelian.DeligneHom
 
 /-! # The diagonal in a Deligne product
 
-In §8.2 of Hexagon 2612.01644v1, the second tensor factor has reversed
+In §8.2 of Hexagon 2612.01644v2, the second tensor factor has reversed
 monoidal product. Its arrows retain their direction. The Deligne Hom
 formula identifies the formal exterior endomorphism algebra with the
 actual endomorphisms in this product, preserving powers and their action

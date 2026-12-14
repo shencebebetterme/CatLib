@@ -7,7 +7,7 @@ public import CatLib.FusionCategory.Frobenius.DeterminantChange
 The first map identifies the intersection isometrically with the
 kernel of addition. The restricted norm on the sum is bounded by the
 quotient norm from the product, as needed for the determinant defect
-in §7 of Hexagon 2612.01644v1.
+in §7 of Hexagon 2612.01644v2.
 -/
 
 @[expose] public section

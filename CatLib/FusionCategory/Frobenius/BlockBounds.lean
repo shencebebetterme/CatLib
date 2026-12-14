@@ -5,7 +5,7 @@ public import CatLib.FusionCategory.Frobenius.CyclicShift
 
 /-! # Removing the bounded error in word coordinates
 
-For §6 of Hexagon 2612.01644v1, take tensor powers by repeated squaring.
+For §6 of Hexagon 2612.01644v2, take tensor powers by repeated squaring.
 The coarse estimates on the blocks are uniform in the words. Regrouping
 compares the paired powers with the two separate powers. No naturality
 of the half-braiding in its first argument is presumed.

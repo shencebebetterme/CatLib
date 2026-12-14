@@ -5,7 +5,7 @@ public import CatLib.FusionCategory.Frobenius.ActionIteration
 
 /-! # The endomorphism obtained by closing the diagonal action
 
-This is the algebraic identification in §8.2 of Hexagon 2612.01644v1.
+This is the algebraic identification in §8.2 of Hexagon 2612.01644v2.
 The representing object, its dimension and the action on test columns
 are computed here, independently of the existence of norms.
 -/

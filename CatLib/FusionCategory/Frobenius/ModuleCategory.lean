@@ -8,10 +8,10 @@ public import CatLib.FusionCategory.Grading.NeutralDescentDimension
 
 /-! # Off-diagonal squared norms and the module-category reduction
 
-Theorem 1.2 of Palcoux, Hexagon 2612.01644v1. A presentation of a module
+Theorem 1.2 of Burciu and Palcoux, Hexagon 2612.01644v2. A presentation of a module
 category in a linking multifusion category provides the two simple units
 at which to evaluate the traces. The construction of the graded corner
-of §9.2, including the dimension identities (9.1), is an explicit input.
+of §9.3, including the dimension identities (9.4), is an explicit input.
 -/
 
 @[expose] public section
@@ -98,7 +98,7 @@ private theorem trace_transport {X Y : A} (e : X ≅ Y) (a : Y ⟶ (doubleDual A
     (doubleDual A).map_id, Category.comp_id]
 
 /-- Passing to the dual exchanges the two endpoint traces, giving the
-identity `|J*|² = |J|²` used in the odd coefficient of (9.1). -/
+identity `|J*|² = |J|²` used in the odd coefficient of (9.4). -/
 theorem squaredNorm_dual [FiniteAbelianCategory ℂ M] (J : M) [Simple J]
     (a : L.image J ≅ (doubleDual A).obj (L.image J)) :
     blockNormOfIso ℂ v u (dualIso a).symm = L.squaredNorm J := by
@@ -170,9 +170,9 @@ end Corner
 namespace ModuleLink
 variable (L : ModuleLink C M u v)
 
-/-- The missing graded-corner construction of §9.2. A single parity-graded
+/-- The graded corner of §9.3. A single parity-graded
 fusion category must realize all the simple module objects by odd simples.
-The two equalities on odd objects are precisely (9.1). -/
+The two equalities on odd objects are precisely (9.4). -/
 def HasGradedCorner (d : M → ℝ) : Prop :=
   ∃ (B : Type 1) (_ : Category.{0} B) (_ : FusionCategory ℂ B)
     (_ : Fintype (SimpleClass B)) (γ : FusionGrading ℂ B ℤˣ)
@@ -191,7 +191,7 @@ universe w
 
 /-- For a neutral component equivalent to `C ⊠ D`, with `D` Morita dual
 to `C`, both dimension identities follow from Morita invariance and
-Deligne multiplicativity. It remains to construct the odd simples of (9.1). -/
+Deligne multiplicativity. It remains to construct the odd simples of (9.4). -/
 theorem hasGradedCorner_of_product
     {C D B : Type 1} [Category.{0} C] [Category.{0} D] [Category.{0} B]
     [FusionCategory ℂ C] [FusionCategory ℂ D] [FusionCategory ℂ B]
@@ -221,7 +221,7 @@ end Product
 variable (h : ∀ (E : Type 1) [Category.{0} E] [FusionCategory ℂ E], Divisibility E)
 include h
 
-/-- The odd object of (9.1) makes the graded divisibility quotient the
+/-- The odd object of (9.4) makes the graded divisibility quotient the
 square of the desired quotient `D² / |J|²`. -/
 theorem divides_of_corner {d : M → ℝ} (corner : L.HasGradedCorner d) : L.Divides := by
   obtain ⟨B, c, f, a, γ, s, t, dim, -, odd⟩ := corner
@@ -232,7 +232,7 @@ theorem divides_of_corner {d : M → ℝ} (corner : L.HasGradedCorner d) : L.Div
   rw [categoricalDimOfIso_independent ℂ r s]
   exact IsIntegral.of_pow (by decide : 0 < 2) hi
 
-/-- The FP identity in (9.1) similarly gives the strong Frobenius quotient
+/-- The FP identity in (9.4) similarly gives the strong Frobenius quotient
 for the dimension function realized by the corner. -/
 theorem fpDim_of_corner {d : M → ℝ} (corner : L.HasGradedCorner d) (pu : IsPseudoUnitary C)
     (J : M) [Simple J] : IsIntegral ℤ (fusionGlobalFPDim (C := C) ℂ / d J) := by
@@ -247,8 +247,8 @@ variable [Fintype (SimpleClass M)]
 
 /-- Conditional Theorem 1.2. Use a normalized module dimension vector, whose
 existence and uniqueness follow from `existsUnique_moduleFPDimension`.
-The open construction is the assertion that the graded corner realizes
-that vector and the two traces in the linking presentation. -/
+`ModuleLink.gradedCorner` in `ParityCorner` supplies the realization of
+that vector and the two traces in (9.4). -/
 theorem module_divisibility [FiniteAbelianCategory ℂ M] [LinearModuleCategory C M ℂ]
     [Nonempty (SimpleClass M)]
     (irr : IsIndecomposableSemisimpleAction (C := C) (M := M))

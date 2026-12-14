@@ -7,7 +7,7 @@ public import CatLib.TensorCategory.Module.Basic
 /-! # Partial traces of actions
 
 The sliding calculation of Lemma 8.1 and the scalar test of §8.2 of
-Hexagon 2612.01644v1 use only a pivot. No norm estimate is needed
+Hexagon 2612.01644v2 use only a pivot. No norm estimate is needed
 to identify the two closed morphisms.
 -/
 

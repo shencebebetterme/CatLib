@@ -8,7 +8,7 @@ public import CatLib.FusionCategory.Frobenius.Grading
 The diagonal subcategory of a product of braided fusion categories
 inherits a braiding along its fully faithful tensor inclusion. This lets
 us apply the braided divisibility theorem at every stage of the proof of
-Proposition 9.1 of Hexagon 2612.01644v1.
+the neutral-component bound in §9.1 of Hexagon 2612.01644v2.
 -/
 
 public section
@@ -99,7 +99,7 @@ variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C]
 
 include hf
 
-/-- Proposition 9.1 in squared form for any faithfully graded braided fusion
+/-- The squared neutral-component bound of §9.1 for a faithfully graded braided fusion
 category. Both the grading and the braiding pass to the standard model. -/
 theorem graded_divisibility_of_braided (u : X ≅ (doubleDual C).obj X) :
     IsIntegral ℤ (categoricalDimOfIso ℂ t ^ 2 / squaredNormOfIso ℂ u) := by

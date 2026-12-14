@@ -6,7 +6,7 @@ import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 /-! # Invariant columns act centrally on the graded multiplicity spaces
 
-The degree-`a` part of the scalar algebra in §2 of Hexagon 2612.01644v1
+The degree-`a` part of the scalar algebra in §2 of Hexagon 2612.01644v2
 is `Hom(𝟙, Bₐ)`. Its action on columns `U ⟶ Bᵦ` is obtained by tensoring
 and multiplying. Taking `U = 𝟙` recovers the product on invariants.
 -/

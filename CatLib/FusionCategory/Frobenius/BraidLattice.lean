@@ -5,7 +5,7 @@ public import CatLib.FusionCategory.Frobenius.BraidSpectrum
 
 /-! # Invariant lattices in restrictions of braid representations
 
-These are reductions of Corollary 4.4 of Hexagon 2612.01644v1. The input
+These are reductions of Corollary 4.4 of Hexagon 2612.01644v2. The input
 is the monochromatic spectrum assertion and a semisimple number-field
 representation. A scalar extension embedding gives integral characters.
 Alternatively, for a subgroup of the braid group one can pull a full

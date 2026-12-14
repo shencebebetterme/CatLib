@@ -5,7 +5,7 @@ public import CatLib.FusionCategory.Dimension.BlockUnitAction
 
 /-! # The odd trace in the crossed product corner
 
-To compute the intrinsic identity of (9.1), use the self-dual object
+To compute the intrinsic identity of (9.4), use the self-dual object
 `Y = (X ⊠ Z, σ)` with `Z = Xᘁ`. The square of `Y` has neutral coefficient
 `(X ⊗ Z, Z ⊗ X)`. The two pairings `X ⊣ Z` and `Z ⊣ X` give a cup and a cap
 on `Y`. The twisted tensor comparisons transport both triangle identities.
@@ -234,7 +234,7 @@ variable {C D B : Type 1} [Category.{0} C] [Category.{0} D] [Category.{0} B]
   (L : ModuleLink C M u v) {γ : FusionGrading ℂ B ℤˣ}
 
 omit [Fintype (SimpleClass B)] in
-/-- The intrinsic identity in (9.1) from the twisted tensor comparisons. -/
+/-- The intrinsic identity in (9.4) from the twisted tensor comparisons. -/
 theorem squaredNorm_of_oddTensor (J : M) (Y : B) [Simple Y]
     (T : OddTensor ℂ u v (L.image J) ((L.image J)ᘁ : A) Y)
     (s : Y ≅ (doubleDual B).obj Y) :
@@ -278,7 +278,7 @@ variable [Fintype (SimpleClass M)] [Nonempty (SimpleClass M)]
     Nonempty (OddTensor ℂ u v (L.image J) ((L.image J)ᘁ : A) ((P.row (SimpleClass.of J)).obj J)))
 include morita e irr ss tensor
 
-/-- The two identities (9.1) follow from a structural odd product with the
+/-- The two identities (9.4) follow from a structural odd product with the
 twisted tensor comparisons, for any normalized module FP vector. -/
 theorem hasGradedCorner_of_oddTensor (d : M → ℝ) (hd : IsModuleFPDimension (C := C) ℂ d)
     (hN : (∑ i : SimpleClass M, d i.rep ^ 2) = fusionGlobalFPDim (C := C) ℂ) :
@@ -293,7 +293,7 @@ theorem hasGradedCorner_of_oddTensor (d : M → ℝ) (hd : IsModuleFPDimension (
   exact ⟨b, L.squaredNorm_of_oddTensor J Y (tensor J).some b⟩
 
 /-- Theorem 1.2 conditional on Theorem 1.1 and the categorical construction
-in §9.2, with both numerical identities proved inside the reduction. -/
+in §9.3, with both numerical identities proved inside the reduction. -/
 theorem module_divisibility_of_oddTensor [FiniteAbelianCategory ℂ M] [LinearModuleCategory C M ℂ]
     (h : ∀ (E : Type 1) [Category.{0} E] [FusionCategory ℂ E], Divisibility E) :
     L.Divides ∧ (IsPseudoUnitary C → ∀ d : M → ℝ, IsModuleFPDimension (C := C) ℂ d →

@@ -4,7 +4,7 @@ public import CatLib.FusionCategory.Frobenius.BlockFrame
 
 /-! # Uniform tensor estimate from the two changes of coordinates
 
-In (6.2) of Hexagon 2612.01644v1 the decomposition of a product word
+In (6.2) of Hexagon 2612.01644v2 the decomposition of a product word
 need not be the product decomposition. Resolve each tensor of blocks
 in a fixed frame. Only individual entries in the two transition matrices
 and the fixed tensor tables enter the final bound.

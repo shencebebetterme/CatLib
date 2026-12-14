@@ -7,7 +7,7 @@ public import CatLib.CategoryTheory.Monoidal.Duality.DualPairings
 /-!
 # Padding a multiplicity representation with stationary strands
 
-For the passage to sphere blocks in §4 of Hexagon 2612.01644v1, a
+For the passage to sphere blocks in §4 of Hexagon 2612.01644v2, a
 coevaluation turns the incoming object into an extra strand. Additional
 stationary strands can carry the unit. All colors are realized in one
 fixed direct sum. This reduces the spectral question to arbitrarily

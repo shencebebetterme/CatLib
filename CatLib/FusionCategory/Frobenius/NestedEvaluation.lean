@@ -8,7 +8,7 @@ import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 # Nested evaluation for the diagonal action
 
 These are the contractions in the original category in §8.1 of Hexagon
-2612.01644. The reversed order on the second factor of the external product
+2612.01644v2. The reversed order on the second factor of the external product
 accounts for the order of the two tensor factors in the iteration formula.
 -/
 

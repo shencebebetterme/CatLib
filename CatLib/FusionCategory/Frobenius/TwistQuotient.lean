@@ -4,7 +4,7 @@ public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 
 /-! # The local coboundary condition and the twist quotient
 
-Algebraic step at the end of §4.4 of Hexagon 2612.01644v1. A cocycle
+Algebraic step at the end of §4.4 of Hexagon 2612.01644v2. A cocycle
 which is a coboundary on each boundary generator separately descends
 through the normal closure of their specified powers, provided those
 powers act trivially. The local primitives need not agree.

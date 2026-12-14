@@ -8,7 +8,7 @@ import CatLib.TensorCategory.Pivotal.PivotalIntegrality
 /-!
 # Simultaneous resolution of all edges outside a spanning tree
 
-In Lemma 5.2 of Hexagon 2612.01644v1, the remaining slots after the tree
+In Lemma 5.2 of Hexagon 2612.01644v2, the remaining slots after the tree
 joins form a multilinear functional. Expanding every unit projector in
 meridians costs one global dimension per slot. The integrality of the
 resolved link values is an input, and includes all choices of colors.

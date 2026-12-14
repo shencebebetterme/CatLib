@@ -7,7 +7,7 @@ import Mathlib.Topology.Order.IsLUB
 /-! # Ultrametric orthonormalization
 
 For a finite maximum of weighted coordinates one can absorb the weights
-in the linear maps and use elimination. In §5.4 of Hexagon 2612.01644v1
+in the linear maps and use elimination. In §5.5 of Hexagon 2612.01644v2
 the more general argument uses spherical completeness of the scalar
 field to find a best approximation in each orthonormal span.
 -/

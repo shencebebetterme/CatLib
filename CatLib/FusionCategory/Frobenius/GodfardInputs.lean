@@ -13,11 +13,11 @@ open CategoryTheory Sphere Boundary Disk.Slots
 set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 4096
 
-/-- [12, Thm. 1.1], pure braid part on a repeated object. -/
+/-- [15, Thm. 1.1], pure braid part on a repeated object. -/
 def PureBraids : Prop :=
   ∀ (M : Type 1) [Category.{0} M] [BraidedFusionCategory ℂ M], PureSplitting M
 
-/-- [12, §2] and [13, Thm. 4.27, Rem. 5.4], restricted to the
+/-- [15, §2] and [16, Thm. 4.27, Rem. 5.4], restricted to the
 genus-zero charts. This is uniform in the coefficient system. -/
 def CanonicalSection : Prop :=
   ∀ {I : Type 1} {n : ℕ} (w : Fin n → I) (r : ℕ), 5 ≤ n → 0 < r →

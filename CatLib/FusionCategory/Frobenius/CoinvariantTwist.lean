@@ -7,7 +7,7 @@ public import CatLib.FusionCategory.Center.Trace
 
 Braided commutativity removes the two crossings in the balancing law.
 Since multiplication is epic, triviality of the twist on the generator
-propagates to every degree, as in §2 of Hexagon 2612.01644v1.
+propagates to every degree, as in §2 of Hexagon 2612.01644v2.
 -/
 
 public section

@@ -132,7 +132,7 @@ end Powers
 def FPDivisibility (C : Type*) [Category* C] [FusionCategory ℂ C] : Prop :=
   ∀ (X : C) [Simple X], IsIntegral ℤ (fusionGlobalFPDim (C := C) ℂ / fusionFPDim ℂ X)
 
-/-- The FP analogue of Proposition 9.1 from ordinary FP divisibility in
+/-- The FP analogue of the neutral-component bound in §9.1 from ordinary FP divisibility in
 all categories. No assumption on the intrinsic categorical dimensions is needed. -/
 theorem graded_fpDivisibility
     (h : ∀ (E : Type 1) [Category.{0} E] [FusionCategory ℂ E], FPDivisibility E)

@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.Sphericalization.BalancedComparison
 The normalized comparison need not be a pivot. Its square and the square
 of a pivot are both monoidal fourth-dual comparisons. Their ratio belongs
 to the finite group of tensor automorphisms of the identity. This proves
-the root-of-unity step of §1.2 of Hexagon 2612.01644v1.
+the root-of-unity step of §1.3 of Hexagon 2612.01644v2.
 -/
 
 @[expose] public section

@@ -4,7 +4,7 @@ public import CatLib.FusionCategory.Frobenius.ScalarPullback
 
 /-! # Iterating a loss in scalar lifting
 
-In §7 of Hexagon 2612.01644v1 the source of a test map may be any
+In §7 of Hexagon 2612.01644v2 the source of a test map may be any
 word. This freedom allows bending extra output strands back into
 the input, even if the intermediate object is not a word. The
 corresponding norm comparison is stable under arbitrary tensor

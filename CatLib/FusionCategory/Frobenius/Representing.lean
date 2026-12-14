@@ -7,7 +7,7 @@ import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 /-! # The object representing two-sided evaluation
 
-For §8.1 of Hexagon 2612.01644v1 write the summands in the order
+For §8.1 of Hexagon 2612.01644v2 write the summands in the order
 `jᘁ ⊠ j`. This reindexes the simple labels by duality and lets us
 use the chosen evaluation of each right dual. Sewing through the
 simple labels gives the universal property for all external pairs.

@@ -5,7 +5,7 @@ public import Mathlib.Basic.NNReal.Basic
 
 /-! # From approximate lifts to partial trace bounds
 
-Lemmas 8.1–8.2 of Hexagon 2612.01644v1, in multiplicative notation.
+Lemmas 8.1–8.2 of Hexagon 2612.01644v2, in multiplicative notation.
 The estimates of Proposition 6.1 are required only on words. The closed
 object `B` may be a retract of a word without being a word itself.
 The cyclic shift construction, nearly optimal lifts, and a uniform bound

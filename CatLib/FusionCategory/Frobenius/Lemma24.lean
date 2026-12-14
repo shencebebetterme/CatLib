@@ -5,7 +5,7 @@ public import CatLib.FusionCategory.Frobenius.LocalEvaluation
 public import CatLib.FusionCategory.Frobenius.ResidueSplitting
 public import CatLib.FusionCategory.Frobenius.SpecializeColumns
 
-/-! # Lemma 2.4 of Hexagon 2612.01644v1
+/-! # Lemma 2.4 of Hexagon 2612.01644v2
 
 For the diagonal colors of any complex modular category, on the open set
 of full support the degree-one map is invertible over the local ring and

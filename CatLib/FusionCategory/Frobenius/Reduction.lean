@@ -8,7 +8,7 @@ public import CatLib.NumberTheory.PowerBounded
 
 /-! # From spherical divisibility to intrinsic divisibility
 
-Section 1.2 of Palcoux, Hexagon 2612.01644v1. First take a Deligne power,
+Section 1.3 of Burciu and Palcoux, Hexagon 2612.01644v2. First take a Deligne power,
 then sphericalize once. This order makes the factor `4` in the denominator
 estimate independent of the exponent, including at places above two.
 -/

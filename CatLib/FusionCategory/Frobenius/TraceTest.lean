@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Contraction
 
 /-! # Characterizing the diagonal tensor by product traces
 
-In §8.2 of Hexagon 2612.01644v1, closing an endomorphism against `a ⊠ b`
+In §8.2 of Hexagon 2612.01644v2, closing an endomorphism against `a ⊠ b`
 gives `D * tr(a ≫ b)`. The linear algebra here identifies that endomorphism
 in `End(V) ⊗ End(V)` and makes its independence of dual bases explicit.
 -/

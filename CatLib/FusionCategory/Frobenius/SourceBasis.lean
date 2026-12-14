@@ -7,7 +7,7 @@ import Mathlib.RingTheory.Valuation.Integral
 
 /-! # Uniformly bounded frames from the simple column spaces
 
-The frame of §6 of Hexagon 2612.01644v1 is indexed by the disjoint
+The frame of §6 of Hexagon 2612.01644v2 is indexed by the disjoint
 union of orthonormal bases of the simple column spaces. Cyclicity
 turns the test for a composition-dual row into the corresponding
 coordinate multiplied by the pivotal dimension of its simple label.

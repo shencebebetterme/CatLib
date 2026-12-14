@@ -9,7 +9,7 @@ import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 /-!
 # The two test columns of the diagonal action
 
-For `U = Vᘁ ⊗ V` the two columns in §8.2 of Hexagon 2612.01644 close to
+For `U = Vᘁ ⊗ V` the two columns in §8.2 of Hexagon 2612.01644v2 close to
 the pivotal trace of a composite. The first column is the actual mate of
 the test row, including the duality comparison of the tensor unit.
 -/

@@ -8,7 +8,7 @@ import CatLib.TensorCategory.Semisimple.FusionConstructors
 
 /-! # Ribbon traces from the spectra of multiplicity actions
 
-The opening of Lemma 5.2 of Hexagon 2612.01644v1 passes from integral
+The opening of Lemma 5.2 of Hexagon 2612.01644v2 passes from integral
 braid eigenvalues to integral closures of colored braids. The results here
 apply to any endomorphism satisfying the corresponding spectral or local
 trace bounds on each simple multiplicity space.

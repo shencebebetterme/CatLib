@@ -8,7 +8,7 @@ public import Mathlib.LinearAlgebra.TensorProduct.Basis
 
 For a simple `X`, composition with any row `V ⟶ X` is a scalar functional
 on `H_X = (X ⟶ V)`. Testing the first tensor factor against these rows
-reduces the flip identity in §8.2 of Hexagon 2612.01644v1 to cyclicity.
+reduces the flip identity in §8.2 of Hexagon 2612.01644v2 to cyclicity.
 This calculation needs a pivot, but does not use sphericity.
 -/
 

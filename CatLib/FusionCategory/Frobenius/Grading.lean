@@ -9,7 +9,8 @@ public import CatLib.NumberTheory.PowerBounded
 
 /-! # Divisibility by the dimension of the neutral component
 
-Proposition 9.1 of Palcoux, Hexagon 2612.01644v1. The diagonal powers
+The faithful-grading consequence of Proposition 9.1 in §9.1 of Burciu and
+Palcoux, Hexagon 2612.01644v2. The diagonal powers
 are constructed recursively from a Deligne product and the full fusion
 subcategory where the two degrees agree. Theorem 1.1 is an explicit input.
 -/
@@ -73,7 +74,7 @@ end Powers
 
 variable [Fintype G]
 
-/-- The squared form of Proposition 9.1. The ordinary divisibility theorem
+/-- The squared neutral-component bound of §9.1. The ordinary divisibility theorem
 for the diagonal powers yields `|G|² * (dim(C₁)² / |X|²)^n` integral for
 every `n > 0`, hence integrality without the group-order factor. -/
 theorem graded_divisibility_standard
@@ -176,12 +177,12 @@ theorem graded_divisibility_fpDim_of_squared (pu : IsPseudoUnitary C)
   apply IsIntegral.of_pow (by decide : 0 < 2)
   exact (isIntegral_algebraMap_iff (B := ℂ)).mp sq
 
-/-- Proposition 9.1 for the positive real square root `|X|` of the squared norm. -/
+/-- The faithful-grading bound of §9.1 for the positive real square root `|X|` of the squared norm. -/
 theorem graded_divisibility_sqrt (u : X ≅ (doubleDual C).obj X) :
     IsIntegral ℤ (categoricalDimOfIso ℂ t / (Real.sqrt (squaredNormOfIso ℂ u).re : ℂ)) :=
   graded_divisibility_sqrt_of_squared γ t X u (graded_divisibility h γ hf t X u)
 
-/-- The Frobenius–Perron assertion in Proposition 9.1 for a pseudo-unitary
+/-- The faithful-grading FP bound of §9.1 for a pseudo-unitary
 category, with the actual neutral component as numerator. -/
 theorem graded_divisibility_fpDim (pu : IsPseudoUnitary C) :
     IsIntegral ℤ (fusionGlobalFPDim (C := γ.Component 1) ℂ / fusionFPDim ℂ X) :=

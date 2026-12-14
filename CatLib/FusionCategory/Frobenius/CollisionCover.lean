@@ -59,7 +59,7 @@ theorem peripheral {I : Type*} (w : Fin n → I) : Peripheral w (Y.above (stabil
 
 end CollisionCharts
 
-/-- [6, Thm. 1.1] in degree-one coordinates for all intermediate
+/-- [7, Thm. 1.1] in degree-one coordinates for all intermediate
 configuration covers, with the comparison to local groups downstairs.
 The same charts serve every subgroup between pure and full braids. -/
 def OnConfigurationCovers : Prop :=

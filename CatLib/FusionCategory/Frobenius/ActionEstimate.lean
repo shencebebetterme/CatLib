@@ -12,7 +12,7 @@ import all CatLib.FusionCategory.Frobenius.LocalTrace
 
 /-! # Bounding the partial trace of the explicit diagonal action
 
-The inputs here come from §§5–7 of Hexagon 2612.01644v1. The word
+The inputs here come from §§5–7 of Hexagon 2612.01644v2. The word
 retraction, the dimension and scalar action of the diagonal object,
 and the expansion of every iterate are theorems.
 -/

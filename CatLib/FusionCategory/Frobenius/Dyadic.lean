@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
 /-! # Removing a uniform multiplicative error by repeated squaring
 
-For the tensor power step of §6 of Hexagon 2612.01644v1, the subsequence
+For the tensor power step of §6 of Hexagon 2612.01644v2, the subsequence
 of powers of two suffices. The two estimates on a sequence of sizes give
 nested intervals for its exponential growth rate, even if some term is zero.
 -/

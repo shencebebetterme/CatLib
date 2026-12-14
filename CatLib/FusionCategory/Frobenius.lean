@@ -4,6 +4,17 @@ public import CatLib.FusionCategory.Frobenius.ActivePeriods
 public import CatLib.FusionCategory.Frobenius.AdaptedSection
 public import CatLib.FusionCategory.Frobenius.AdjointDual
 public import CatLib.FusionCategory.Frobenius.AdjointTrace
+public import CatLib.FusionCategory.Frobenius.AllDegreeChains
+public import CatLib.FusionCategory.Frobenius.AllDegreeComparison
+public import CatLib.FusionCategory.Frobenius.AllDegreeDifferential
+public import CatLib.FusionCategory.Frobenius.AllDegreeDilation
+public import CatLib.FusionCategory.Frobenius.AllDegreeGrading
+public import CatLib.FusionCategory.Frobenius.AllDegreeImage
+public import CatLib.FusionCategory.Frobenius.AllDegreeInsertion
+public import CatLib.FusionCategory.Frobenius.AllDegreeMiddle
+public import CatLib.FusionCategory.Frobenius.AllDegreeRange
+public import CatLib.FusionCategory.Frobenius.AllDegreeSupport
+public import CatLib.FusionCategory.Frobenius.AllDegreeSurjection
 public import CatLib.FusionCategory.Frobenius.AlternateInput
 public import CatLib.FusionCategory.Frobenius.ArrowBounds
 public import CatLib.FusionCategory.Frobenius.AssociateMotion
@@ -29,6 +40,7 @@ public import CatLib.FusionCategory.Frobenius.BraidAction
 public import CatLib.FusionCategory.Frobenius.BraidBound
 public import CatLib.FusionCategory.Frobenius.BraidDeterminant
 public import CatLib.FusionCategory.Frobenius.BraidEntry
+public import CatLib.FusionCategory.Frobenius.BraidFunctor
 public import CatLib.FusionCategory.Frobenius.BraidGeometry
 public import CatLib.FusionCategory.Frobenius.BraidInputs
 public import CatLib.FusionCategory.Frobenius.BraidPadding
@@ -37,7 +49,14 @@ public import CatLib.FusionCategory.Frobenius.BraidRetract
 public import CatLib.FusionCategory.Frobenius.BraidSplitting
 public import CatLib.FusionCategory.Frobenius.BraidTransport
 public import CatLib.FusionCategory.Frobenius.BraidValues
+public import CatLib.FusionCategory.Frobenius.BraidedField
+public import CatLib.FusionCategory.Frobenius.BraidedFieldChange
+public import CatLib.FusionCategory.Frobenius.BraidedFieldEntries
+public import CatLib.FusionCategory.Frobenius.BraidedFieldForm
+public import CatLib.FusionCategory.Frobenius.BraidedFieldOrbit
+public import CatLib.FusionCategory.Frobenius.BraidedFieldWords
 public import CatLib.FusionCategory.Frobenius.BraidedGrading
+public import CatLib.FusionCategory.Frobenius.BraidedSpectrum
 public import CatLib.FusionCategory.Frobenius.BundleJoin
 public import CatLib.FusionCategory.Frobenius.BundleLoop
 public import CatLib.FusionCategory.Frobenius.BundleSplit
@@ -55,6 +74,18 @@ public import CatLib.FusionCategory.Frobenius.CentralEnds
 public import CatLib.FusionCategory.Frobenius.CentralFitted
 public import CatLib.FusionCategory.Frobenius.CentralJoin
 public import CatLib.FusionCategory.Frobenius.CentralLift
+public import CatLib.FusionCategory.Frobenius.CentralNorm
+public import CatLib.FusionCategory.Frobenius.CentralNormCenter
+public import CatLib.FusionCategory.Frobenius.CentralNormDiagonal
+public import CatLib.FusionCategory.Frobenius.CentralNormDual
+public import CatLib.FusionCategory.Frobenius.CentralNormFunctor
+public import CatLib.FusionCategory.Frobenius.CentralNormIsometry
+public import CatLib.FusionCategory.Frobenius.CentralNormLift
+public import CatLib.FusionCategory.Frobenius.CentralNormPresentation
+public import CatLib.FusionCategory.Frobenius.CentralNormSharp
+public import CatLib.FusionCategory.Frobenius.CentralNormSource
+public import CatLib.FusionCategory.Frobenius.CentralNormSums
+public import CatLib.FusionCategory.Frobenius.CentralNormTrace
 public import CatLib.FusionCategory.Frobenius.CentralPair
 public import CatLib.FusionCategory.Frobenius.CentralPoint
 public import CatLib.FusionCategory.Frobenius.CentralSplit
@@ -84,6 +115,7 @@ public import CatLib.FusionCategory.Frobenius.ColorModel
 public import CatLib.FusionCategory.Frobenius.ColorPadding
 public import CatLib.FusionCategory.Frobenius.ColorPeriod
 public import CatLib.FusionCategory.Frobenius.ColorSpectrum
+public import CatLib.FusionCategory.Frobenius.ColoredLattice
 public import CatLib.FusionCategory.Frobenius.ColumnSection
 public import CatLib.FusionCategory.Frobenius.ColumnStages
 public import CatLib.FusionCategory.Frobenius.CommutantProjection
@@ -110,6 +142,7 @@ public import CatLib.FusionCategory.Frobenius.ContractionSlots
 public import CatLib.FusionCategory.Frobenius.ContractionStep
 public import CatLib.FusionCategory.Frobenius.ContractionWiring
 public import CatLib.FusionCategory.Frobenius.CoordinateTrace
+public import CatLib.FusionCategory.Frobenius.Corollary13
 public import CatLib.FusionCategory.Frobenius.CrossAction
 public import CatLib.FusionCategory.Frobenius.CrossingPeriod
 public import CatLib.FusionCategory.Frobenius.CutBasis
@@ -162,6 +195,7 @@ public import CatLib.FusionCategory.Frobenius.DiagonalCharacters
 public import CatLib.FusionCategory.Frobenius.DiagonalComparison
 public import CatLib.FusionCategory.Frobenius.DiagonalDisk
 public import CatLib.FusionCategory.Frobenius.DiagonalInterval
+public import CatLib.FusionCategory.Frobenius.DiagonalMonomials
 public import CatLib.FusionCategory.Frobenius.DiagonalWords
 public import CatLib.FusionCategory.Frobenius.DiagramCriterion
 public import CatLib.FusionCategory.Frobenius.DiagramPlace
@@ -354,6 +388,7 @@ public import CatLib.FusionCategory.Frobenius.InvariantProjection
 public import CatLib.FusionCategory.Frobenius.InvariantQuotient
 public import CatLib.FusionCategory.Frobenius.InverseCoordinates
 public import CatLib.FusionCategory.Frobenius.InverseTwist
+public import CatLib.FusionCategory.Frobenius.Isaacs
 public import CatLib.FusionCategory.Frobenius.JoinMotion
 public import CatLib.FusionCategory.Frobenius.JointPeriods
 public import CatLib.FusionCategory.Frobenius.LabelTurns
@@ -378,6 +413,14 @@ public import CatLib.FusionCategory.Frobenius.LimitValues
 public import CatLib.FusionCategory.Frobenius.LineBlocks
 public import CatLib.FusionCategory.Frobenius.LineScales
 public import CatLib.FusionCategory.Frobenius.LinkPlace
+public import CatLib.FusionCategory.Frobenius.LinkingAction
+public import CatLib.FusionCategory.Frobenius.LinkingCorner
+public import CatLib.FusionCategory.Frobenius.LinkingEquivalence
+public import CatLib.FusionCategory.Frobenius.LinkingPoint
+public import CatLib.FusionCategory.Frobenius.LinkingPresentation
+public import CatLib.FusionCategory.Frobenius.LinkingReal
+public import CatLib.FusionCategory.Frobenius.LinkingResize
+public import CatLib.FusionCategory.Frobenius.LinkingTensor
 public import CatLib.FusionCategory.Frobenius.ListLayout
 public import CatLib.FusionCategory.Frobenius.ListPartition
 public import CatLib.FusionCategory.Frobenius.ListSemisimple
@@ -526,6 +569,23 @@ public import CatLib.FusionCategory.Frobenius.Panel
 public import CatLib.FusionCategory.Frobenius.PanelPentagon
 public import CatLib.FusionCategory.Frobenius.PanelReads
 public import CatLib.FusionCategory.Frobenius.Parabolic
+public import CatLib.FusionCategory.Frobenius.ParityCoherence
+public import CatLib.FusionCategory.Frobenius.ParityCorner
+public import CatLib.FusionCategory.Frobenius.ParityDimension
+public import CatLib.FusionCategory.Frobenius.ParityDivisibility
+public import CatLib.FusionCategory.Frobenius.ParityDual
+public import CatLib.FusionCategory.Frobenius.ParityExchange
+public import CatLib.FusionCategory.Frobenius.ParityFull
+public import CatLib.FusionCategory.Frobenius.ParityFusion
+public import CatLib.FusionCategory.Frobenius.ParityGenerators
+public import CatLib.FusionCategory.Frobenius.ParityMass
+public import CatLib.FusionCategory.Frobenius.ParityModule
+public import CatLib.FusionCategory.Frobenius.ParityOrbit
+public import CatLib.FusionCategory.Frobenius.ParityPairs
+public import CatLib.FusionCategory.Frobenius.ParityRestriction
+public import CatLib.FusionCategory.Frobenius.ParityResults
+public import CatLib.FusionCategory.Frobenius.ParityTrace
+public import CatLib.FusionCategory.Frobenius.ParityUniform
 public import CatLib.FusionCategory.Frobenius.PartialClosure
 public import CatLib.FusionCategory.Frobenius.PartialComparison
 public import CatLib.FusionCategory.Frobenius.PathBound
@@ -601,6 +661,7 @@ public import CatLib.FusionCategory.Frobenius.ScaledPoints
 public import CatLib.FusionCategory.Frobenius.SectionExchange
 public import CatLib.FusionCategory.Frobenius.SelectedChains
 public import CatLib.FusionCategory.Frobenius.SemisimpleBlocks
+public import CatLib.FusionCategory.Frobenius.SemisimpleDescent
 public import CatLib.FusionCategory.Frobenius.SeparateColumns
 public import CatLib.FusionCategory.Frobenius.SeparateRows
 public import CatLib.FusionCategory.Frobenius.SignMoves
@@ -671,6 +732,7 @@ public import CatLib.FusionCategory.Frobenius.TensorSemisimple
 public import CatLib.FusionCategory.Frobenius.TensorStages
 public import CatLib.FusionCategory.Frobenius.ThreeMarks
 public import CatLib.FusionCategory.Frobenius.TotalDegreeObstruction
+public import CatLib.FusionCategory.Frobenius.TraceCriteria
 public import CatLib.FusionCategory.Frobenius.TraceFreeRigidity
 public import CatLib.FusionCategory.Frobenius.TraceInsertion
 public import CatLib.FusionCategory.Frobenius.TracedBraids
@@ -703,6 +765,7 @@ public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.TwistSlide
 public import CatLib.FusionCategory.Frobenius.UnframedSplitting
 public import CatLib.FusionCategory.Frobenius.UniformAction
+public import CatLib.FusionCategory.Frobenius.UniformBraidLattice
 public import CatLib.FusionCategory.Frobenius.UniformLayout
 public import CatLib.FusionCategory.Frobenius.UnitComparison
 public import CatLib.FusionCategory.Frobenius.UnitExpressions
@@ -742,7 +805,7 @@ public import CatLib.NumberTheory.UltrametricDeterminant
 /-! # Frobenius divisibility in complex fusion categories
 
 * `Frobenius.Divisibility` is the intrinsic assertion of Theorem 1.1
-  of Palcoux, Hexagon 2612.01644v1.
+  of Burciu, Palcoux and Shen (revised manuscript).
 * `Frobenius.divisibility_of_braided` and `Frobenius.divisibility_of_pointed`
   establish special cases.
 * `Frobenius.divisibility_of_exceptional_traces` reduces the general case
@@ -750,8 +813,11 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   category and pivot.
 * `Frobenius.Palcoux.central_bounds_of_references` derives the power bounds
   from four external hypotheses via Proposition 4.1 and the marked trace estimates.
-* `Frobenius.graded_divisibility` and `Frobenius.ModuleLink.module_divisibility`
-  expose the dependencies in §9.
+* `Frobenius.LocalChain.proposition91` gives the adjoint-subcategory result in §9.1.
+  `Frobenius.Palcoux.theorem12_of_references` uses the constructions in §§9.2–9.3.
+  `Frobenius.Palcoux.corollary92` proves the equivalence in §9.3.
+* `Frobenius.Local.theorem1_4_of_references` and
+  `Frobenius.Palcoux.corollary102_of_references` give the local results in §10.2.
 
 The source reader is `papers.FrobeniusDivisibility`.
 -/
