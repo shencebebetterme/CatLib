@@ -102,14 +102,16 @@ theorem IsReducedWord.height_pos {l m : List (Fin t.rank)} {i : Fin t.rank}
 end DynkinType
 
 namespace Weight
-variable {t : DynkinType} {k : ℕ} (a : Weight t k)
+section
+variable {t : DynkinType} {k ℓ : ℕ} (a : Weight t ℓ)
+  (fac : ∀ i, quantumFactorial ((t.quantumDatum k).param i) (a.val i) ≠ 0)
   {X Y : t.WeightModules k} {x : X.obj.V}
   (hx : GradedHighest a.val X x) (hX : X.HasIntegralWeights) (hY : Y.HasIntegralWeights)
 local notation "D" => t.quantumDatum k
-include hx hX
+include fac hx hX
 
 /-- A conjugated raising operator at a positive root annihilates the highest vector. -/
-theorem rootVector_killed {l m : List (Fin t.rank)} {i : Fin t.rank}
+theorem rootVector_killed_of_factorial {l m : List (Fin t.rank)} {i : Fin t.rank}
     (h : t.IsReducedWord (l ++ i :: m)) {n : ℕ} (hn : 0 < n) :
     X.obj.ρ (rootVector (D) l .pos i n) x = 0 := by
   let b := a.degree + Weyl.degree (D) l (displacement (D) .pos i n)
@@ -117,12 +119,12 @@ theorem rootVector_killed {l m : List (Fin t.rank)} {i : Fin t.rank}
     unfold b
     rw [map_add]
     exact lt_add_of_pos_right _ (h.height_pos k hn)
-  obtain ⟨f,hf,e⟩ := a.negative_action hx.toBoundedHighest (rootVector (D) l .pos i n)
+  obtain ⟨f,hf,e⟩ := hx.toBoundedHighest.negative_action (D) a.val fac (rootVector (D) l .pos i n)
   have he := a.proj_negative hx hf b hb.le
   rw [e, ite_eq_right (fun hh => hb.ne (congrArg t.height hh)), smul_zero] at he
   exact (rootVector_shift hX l .pos i n hx.proj).symm.trans he
 
-theorem rootFactor_highest {l m : List (Fin t.rank)} {i : Fin t.rank}
+theorem rootFactor_highest_of_factorial {l m : List (Fin t.rank)} {i : Fin t.rank}
     (h : t.IsReducedWord (l ++ i :: m)) (y : Y.obj.V) :
     rootFactor X Y hX hY l i (x ⊗ₜ[ℂ] y) = x ⊗ₜ[ℂ] y := by
   rw [rootFactor_tmul, Finset.sum_eq_single_of_mem 0 (Finset.mem_range.mpr (Nat.succ_pos _))]
@@ -130,24 +132,55 @@ theorem rootFactor_highest {l m : List (Fin t.rank)} {i : Fin t.rank}
       LinearEquiv.conj_apply_apply, Module.End.one_apply, LinearEquiv.apply_symm_apply,
       RootSeries.coefficient_zero, one_smul]
   · intro n _ hn
-    rw [a.rootVector_killed hx hX h (Nat.pos_of_ne_zero hn), TensorProduct.zero_tmul, smul_zero]
+    rw [a.rootVector_killed_of_factorial fac hx hX h (Nat.pos_of_ne_zero hn), TensorProduct.zero_tmul, smul_zero]
 
-theorem factorsFrom_highest (l m : List (Fin t.rank)) (h : t.IsReducedWord (l ++ m))
+theorem factorsFrom_highest_of_factorial (l m : List (Fin t.rank)) (h : t.IsReducedWord (l ++ m))
     (y : Y.obj.V) :
     factorsFrom X Y hX hY l m (x ⊗ₜ[ℂ] y) = x ⊗ₜ[ℂ] y := by
   induction m generalizing l with
   | nil => rfl
   | cons i m ih =>
-    rw [factorsFrom, LinearEquiv.trans_apply, a.rootFactor_highest hx hX hY h]
+    rw [factorsFrom, LinearEquiv.trans_apply, a.rootFactor_highest_of_factorial fac hx hX hY h]
     exact ih _ (by simpa)
+
+theorem factors_highest_of_factorial {l : List (Fin t.rank)} (h : t.IsReducedWord l) (y : Y.obj.V) :
+    factors X Y hX hY l (x ⊗ₜ[ℂ] y) = x ⊗ₜ[ℂ] y :=
+  a.factorsFrom_highest_of_factorial fac hx hX hY [] l h y
+
+theorem longestFactors_highest_of_factorial (y : Y.obj.V) :
+    factors X Y hX hY t.longestWord (x ⊗ₜ[ℂ] y) = x ⊗ₜ[ℂ] y :=
+  a.factors_highest_of_factorial fac hx hX hY t.longestWord_reduced y
+
+end
+
+variable {t : DynkinType} {k : ℕ} (a : Weight t k)
+  {X Y : t.WeightModules k} {x : X.obj.V}
+  (hx : GradedHighest a.val X x) (hX : X.HasIntegralWeights) (hY : Y.HasIntegralWeights)
+local notation "D" => t.quantumDatum k
+include hx hX
+
+theorem rootVector_killed {l m : List (Fin t.rank)} {i : Fin t.rank}
+    (h : t.IsReducedWord (l ++ i :: m)) {n : ℕ} (hn : 0 < n) :
+    X.obj.ρ (rootVector (D) l .pos i n) x = 0 :=
+  a.rootVector_killed_of_factorial a.coord_factorial_ne_zero hx hX h hn
+
+theorem rootFactor_highest {l m : List (Fin t.rank)} {i : Fin t.rank}
+    (h : t.IsReducedWord (l ++ i :: m)) (y : Y.obj.V) :
+    rootFactor X Y hX hY l i (x ⊗ₜ[ℂ] y) = x ⊗ₜ[ℂ] y :=
+  a.rootFactor_highest_of_factorial a.coord_factorial_ne_zero hx hX hY h y
+
+theorem factorsFrom_highest (l m : List (Fin t.rank)) (h : t.IsReducedWord (l ++ m))
+    (y : Y.obj.V) :
+    factorsFrom X Y hX hY l m (x ⊗ₜ[ℂ] y) = x ⊗ₜ[ℂ] y :=
+  a.factorsFrom_highest_of_factorial a.coord_factorial_ne_zero hx hX hY l m h y
 
 theorem factors_highest {l : List (Fin t.rank)} (h : t.IsReducedWord l) (y : Y.obj.V) :
     factors X Y hX hY l (x ⊗ₜ[ℂ] y) = x ⊗ₜ[ℂ] y :=
-  a.factorsFrom_highest hx hX hY [] l h y
+  a.factors_highest_of_factorial a.coord_factorial_ne_zero hx hX hY h y
 
 theorem longestFactors_highest (y : Y.obj.V) :
     factors X Y hX hY t.longestWord (x ⊗ₜ[ℂ] y) = x ⊗ₜ[ℂ] y :=
-  a.factors_highest hx hX hY t.longestWord_reduced y
+  a.longestFactors_highest_of_factorial a.coord_factorial_ne_zero hx hX hY y
 
 end Weight
 end CatLib.WZW

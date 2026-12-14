@@ -23,9 +23,14 @@ variable {t : DynkinType} {k : ℕ} (a : Weight t k)
 variable {X Y : t.WeightModules k} {x : X.obj.V} {y : Y.obj.V}
 local notation "D" => t.quantumDatum k
 
+section
+variable {ℓ : ℕ} (a : Weight t ℓ)
+  (fac : ∀ i, quantumFactorial ((t.quantumDatum k).param i) (a.val i) ≠ 0)
+include fac
+
 /-- A relation on a nonzero bounded highest vector holds on every simple
 highest module of that label. The source need not be simple. -/
-theorem annihilator_le [Simple Y] (hx : GradedHighest a.val X x) (hy : GradedHighest a.val Y y) :
+theorem annihilator_le_of_factorial [Simple Y] (hx : GradedHighest a.val X x) (hy : GradedHighest a.val Y y) :
     LinearMap.ker (X.obj.eval x) ≤ LinearMap.ker (Y.obj.eval y) := by
   intro r hr
   change X.obj.ρ r x = 0 at hr
@@ -49,7 +54,7 @@ theorem annihilator_le [Simple Y] (hx : GradedHighest a.val X x) (hy : GradedHig
     rw [ite_eq_left rfl] at e
     exact e
   obtain ⟨u,hu⟩ := Y.cyclic hfix hb y
-  obtain ⟨c,hc⟩ := a.exists_topCoefficient (u * s)
+  obtain ⟨c,hc⟩ := a.exists_topCoefficient_of_factorial fac (u * s)
   have ex := hc X x hx
   have ey := hc Y y hy
   rw [map_mul, Module.End.mul_apply, hxs, map_zero, map_zero] at ex
@@ -59,13 +64,13 @@ theorem annihilator_le [Simple Y] (hx : GradedHighest a.val X x) (hy : GradedHig
 
 /-- Any graded simple highest module receives the unique map carrying
 the generator of a cyclic graded highest module to its top vector. -/
-theorem existsUnique_topMap [Simple Y] (hx : GradedHighest a.val X x)
+theorem existsUnique_topMap_of_factorial [Simple Y] (hx : GradedHighest a.val X x)
     (hy : GradedHighest a.val Y y) (cyc : ∀ v : X.obj.V, ∃ r, X.obj.ρ r x = v) :
     ∃! f : X ⟶ Y, f.val.hom.hom x = y := by
   have surj : Function.Surjective (X.obj.eval x) := cyc
-  let f := (X.obj.eval x).liftOfSurjective surj ⟨Y.obj.eval y, a.annihilator_le hx hy⟩
+  let f := (X.obj.eval x).liftOfSurjective surj ⟨Y.obj.eval y, a.annihilator_le_of_factorial fac hx hy⟩
   have app (r : t.restricted k) : f (X.obj.ρ r x) = Y.obj.ρ r y :=
-    LinearMap.equivOfSurjective_apply surj (a.annihilator_le hx hy)
+    LinearMap.equivOfSurjective_apply surj (a.annihilator_le_of_factorial fac hx hy)
   let g : X.obj ⟶ Y.obj := ⟨ModuleCat.ofHom f, fun u v => by
     obtain ⟨r,rfl⟩ := cyc v
     change f _ = Y.obj.ρ u (f _)
@@ -93,16 +98,36 @@ theorem existsUnique_topMap [Simple Y] (hx : GradedHighest a.val X x)
     rw [q.val.comm, hq]
     exact (app r).symm
 
-theorem existsUnique_topIso [Simple X] [Simple Y] (hx : GradedHighest a.val X x)
+theorem existsUnique_topIso_of_factorial [Simple X] [Simple Y] (hx : GradedHighest a.val X x)
     (hy : GradedHighest a.val Y y) :
     ∃! e : X ≅ Y, e.hom.val.hom.hom x = y := by
-  obtain ⟨f,hf,hu⟩ := a.existsUnique_topMap hx hy (X.cyclic hx.proj hx.ne_zero)
+  obtain ⟨f,hf,hu⟩ := a.existsUnique_topMap_of_factorial fac hx hy (X.cyclic hx.proj hx.ne_zero)
   have nf : f ≠ 0 := by
     intro he
     rw [he] at hf
     exact hy.ne_zero hf.symm
   let := isIso_of_hom_simple nf
   exact ⟨asIso f, hf, fun e h => Iso.ext (hu e.hom h)⟩
+
+end
+
+/-- A relation on a nonzero bounded highest vector holds on every simple
+highest module of that label. The source need not be simple. -/
+theorem annihilator_le [Simple Y] (hx : GradedHighest a.val X x) (hy : GradedHighest a.val Y y) :
+    LinearMap.ker (X.obj.eval x) ≤ LinearMap.ker (Y.obj.eval y) :=
+  a.annihilator_le_of_factorial a.coord_factorial_ne_zero hx hy
+
+/-- Any graded simple highest module receives the unique map carrying
+the generator of a cyclic graded highest module to its top vector. -/
+theorem existsUnique_topMap [Simple Y] (hx : GradedHighest a.val X x)
+    (hy : GradedHighest a.val Y y) (cyc : ∀ v : X.obj.V, ∃ r, X.obj.ρ r x = v) :
+    ∃! f : X ⟶ Y, f.val.hom.hom x = y :=
+  a.existsUnique_topMap_of_factorial a.coord_factorial_ne_zero hx hy cyc
+
+theorem existsUnique_topIso [Simple X] [Simple Y] (hx : GradedHighest a.val X x)
+    (hy : GradedHighest a.val Y y) :
+    ∃! e : X ≅ Y, e.hom.val.hom.hom x = y :=
+  a.existsUnique_topIso_of_factorial a.coord_factorial_ne_zero hx hy
 
 theorem label_eq_of_iso [Simple Y] {b : Weight t k} (hx : GradedHighest a.val X x)
     (hy : GradedHighest b.val Y y) (e : X ≅ Y) : a = b := by

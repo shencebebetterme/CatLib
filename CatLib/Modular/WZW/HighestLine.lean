@@ -72,7 +72,7 @@ variable {X : t.WeightModules k} {x : X.obj.V}
 
 /-- At or above the highest height, the only contribution from the
 negative part is the counit applied to its constant term. -/
-theorem proj_negative (h : GradedHighest a.val X x) {f : t.restricted k}
+theorem proj_negative {ℓ : ℕ} (a : Weight t ℓ) (h : GradedHighest a.val X x) {f : t.restricted k}
     (hf : f ∈ rootPart (D) .neg) (b : L) (hb : t.height a.degree ≤ t.height b) :
     X.p.proj b (X.obj.ρ f x) =
       specializedAugmentation (D) f • (if a.degree = b then x else 0) := by
@@ -104,24 +104,53 @@ theorem proj_negative (h : GradedHighest a.val X x) {f : t.restricted k}
       ite_eq_right (fun e => he.ne (congrArg t.height e)), smul_zero, map_zero,
       map_mul, counit_dp, ite_eq_right hn, zero_mul, zero_smul]
 
+section
+variable {ℓ : ℕ} (a : Weight t ℓ)
+  (hf : ∀ i, quantumFactorial ((t.quantumDatum k).param i) (a.val i) ≠ 0)
+include hf
+
+/-- The parameter level and the label bound can differ at the affine wall. -/
+theorem uniform_lowering_of_factorial (r : t.restricted k) :
+    ∃ f ∈ rootPart (D) .neg, ∀ (X : t.WeightModules k) (x : X.obj.V),
+      GradedHighest a.val X x → X.obj.ρ f x = X.obj.ρ r x := by
+  obtain ⟨f,hf',e⟩ := project_negative (D) a.val hf r
+  refine ⟨f,hf', fun X x h => ?_⟩
+  exact congrArg (ModuleRep.linear (highestLift (D) a.val h.toBoundedHighest)).hom e
+
+theorem exists_topCoefficient_of_factorial (r : t.restricted k) :
+    ∃ c : ℂ, ∀ (X : t.WeightModules k) (x : X.obj.V), GradedHighest a.val X x →
+      X.p.proj a.degree (X.obj.ρ r x) = c • x := by
+  obtain ⟨f,hf',e⟩ := a.uniform_lowering_of_factorial hf r
+  refine ⟨specializedAugmentation (D) f, fun X x h => ?_⟩
+  rw [← e X x h, a.proj_negative h hf' _ le_rfl, ite_eq_left rfl]
+
+/-- No other integral weight in a simple highest module has as large a height. -/
+theorem eq_of_height_ge_of_factorial [Simple X] (h : GradedHighest a.val X x)
+    {b : L} {y : X.obj.V} (hy : X.p.proj b y = y) (hn : y ≠ 0)
+    (hb : t.height a.degree ≤ t.height b) : a.degree = b := by
+  obtain ⟨r,hr⟩ := X.cyclic h.proj h.ne_zero y
+  obtain ⟨f,hf,e⟩ := h.toBoundedHighest.negative_action (D) a.val hf r
+  by_contra ne
+  have c := a.proj_negative h hf b hb
+  rw [e, hr, hy, ite_eq_right ne, smul_zero] at c
+  exact hn c
+
+
+end
+
 /-- A single lowering element realizes the action of `r` on every
 bounded highest vector of the given label. -/
 theorem uniform_lowering (r : t.restricted k) :
     ∃ f ∈ rootPart (D) .neg, ∀ (X : t.WeightModules k) (x : X.obj.V),
-      GradedHighest a.val X x → X.obj.ρ f x = X.obj.ρ r x := by
-  obtain ⟨f,hf,e⟩ := a.highestVector_cyclic_negative (project (D) a.val r)
-  rw [← project_eq_action] at e
-  refine ⟨f,hf, fun X x h => ?_⟩
-  exact congrArg (ModuleRep.linear (highestLift (D) a.val h.toBoundedHighest)).hom e
+      GradedHighest a.val X x → X.obj.ρ f x = X.obj.ρ r x :=
+  a.uniform_lowering_of_factorial a.coord_factorial_ne_zero r
 
 /-- The common scalar on the highest line obtained by projecting after
 applying an arbitrary element of the specialized quantum group. -/
 theorem exists_topCoefficient (r : t.restricted k) :
     ∃ c : ℂ, ∀ (X : t.WeightModules k) (x : X.obj.V), GradedHighest a.val X x →
-      X.p.proj a.degree (X.obj.ρ r x) = c • x := by
-  obtain ⟨f,hf,e⟩ := a.uniform_lowering r
-  refine ⟨specializedAugmentation (D) f, fun X x h => ?_⟩
-  rw [← e X x h, a.proj_negative h hf _ le_rfl, ite_eq_left rfl]
+      X.p.proj a.degree (X.obj.ρ r x) = c • x :=
+  a.exists_topCoefficient_of_factorial a.coord_factorial_ne_zero r
 
 /-- The highest weight space in a simple highest module is a line. -/
 theorem highest_line [Simple X] (h : GradedHighest a.val X x) (y : X.obj.V) :
@@ -133,13 +162,8 @@ theorem highest_line [Simple X] (h : GradedHighest a.val X x) (y : X.obj.V) :
 /-- No other integral weight in a simple highest module has as large a height. -/
 theorem eq_of_height_ge [Simple X] (h : GradedHighest a.val X x)
     {b : L} {y : X.obj.V} (hy : X.p.proj b y = y) (hn : y ≠ 0)
-    (hb : t.height a.degree ≤ t.height b) : a.degree = b := by
-  obtain ⟨r,hr⟩ := X.cyclic h.proj h.ne_zero y
-  obtain ⟨f,hf,e⟩ := a.negative_action h.toBoundedHighest r
-  by_contra ne
-  have c := a.proj_negative h hf b hb
-  rw [e, hr, hy, ite_eq_right ne, smul_zero] at c
-  exact hn c
+    (hb : t.height a.degree ≤ t.height b) : a.degree = b :=
+  a.eq_of_height_ge_of_factorial a.coord_factorial_ne_zero h hy hn hb
 
 theorem label_unique [Simple X] {b : Weight t k} {y : X.obj.V}
     (h : GradedHighest a.val X x) (g : GradedHighest b.val X y) : a = b := by

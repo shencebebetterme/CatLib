@@ -25,18 +25,20 @@ variable {t : DynkinType} {k : ℕ} {X Y : t.WeightModules k}
 local notation "p" => t.weightPivotal k
 
 /-- The positive Hopf loop acts on a highest vector by the weight sum. -/
-theorem partial_monodromy_sum [Simple X] [Fintype Y.Index]
+theorem partial_monodromy_probe {ℓ : ℕ} [Fintype Y.Index]
     (hX : X.HasIntegralWeights) (hY : Y.HasIntegralWeights)
     (f : X ⊗ Y ⟶ X ⊗ Y)
     (hf : ∀ z : X.obj.V ⊗[ℂ] Y.obj.V, f.val.hom.hom z = longestMonodromy hX hY z)
-    (a : Weight t k) {x : X.obj.V} (hx : GradedHighest a.val X x) :
+    (a : Weight t ℓ)
+    (hm : ∀ i, t.height (X.p.degree i) ≤ t.height a.degree)
+    {x : X.obj.V} (hx : X.p.proj a.degree x = x) :
     (pivotalPartialRight (p) f).val.hom.hom x =
-      (∑ i, t.phase k a (t.dynkinCoordinates.symm (Y.p.degree i))) • x := by
+      (∑ i, t.probePhase k a.val (t.dynkinCoordinates.symm (Y.p.degree i))) • x := by
   let g := pivotalPartialRight (p) f
   have hg : X.p.proj a.degree (g.val.hom.hom x) = g.val.hom.hom x := by
     have e := LinearMap.congr_fun (congrArg ModuleCat.Hom.hom (WeightModule.comm g a.degree)) x
     change X.p.proj a.degree (g.val.hom.hom x) = g.val.hom.hom (X.p.proj a.degree x) at e
-    rw [show X.p.proj a.degree x = x from hx.proj] at e
+    rw [hx] at e
     exact e
   rw [Finset.sum_smul]
   refine hg.symm.trans ?_
@@ -44,9 +46,19 @@ theorem partial_monodromy_sum [Simple X] [Fintype Y.Index]
   rw [partial_apply, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   have hy : Y.p.proj (Y.p.degree i) (Y.p.basis i) = Y.p.basis i := by simp
-  rw [Partial.close_map, hf, a.proj_monodromy hX hY hx hy, Partial.close_smul,
+  rw [Partial.close_map, hf, Weight.proj_monodromy_of_maximal hX hY a hm hx hy, Partial.close_smul,
     Partial.close_tmul]
-  erw [pivotalCap_basis (Y := Y) i, smul_smul, a.phase_eq_pivot_cartan]
+  erw [pivotalCap_basis (Y := Y) i, smul_smul, a.probePhase_eq_pivot_cartan]
+
+/-- The positive Hopf loop acts on a highest vector by the weight sum. -/
+theorem partial_monodromy_sum [Simple X] [Fintype Y.Index]
+    (hX : X.HasIntegralWeights) (hY : Y.HasIntegralWeights)
+    (f : X ⊗ Y ⟶ X ⊗ Y)
+    (hf : ∀ z : X.obj.V ⊗[ℂ] Y.obj.V, f.val.hom.hom z = longestMonodromy hX hY z)
+    (a : Weight t k) {x : X.obj.V} (hx : GradedHighest a.val X x) :
+    (pivotalPartialRight (p) f).val.hom.hom x =
+      (∑ i, t.phase k a (t.dynkinCoordinates.symm (Y.p.degree i))) • x :=
+  partial_monodromy_probe hX hY f hf a (a.basis_height_le a.coord_factorial_ne_zero hx) hx.proj
 
 /-- The positive Hopf loop acts on a highest vector by the normalized character. -/
 theorem partial_monodromy_highest [Simple X] [Fintype Y.Index]

@@ -67,7 +67,7 @@ theorem dominant_of_height (hx : X.obj.p.proj d x = x) (hn : x ≠ 0)
   (highestAt_of_height X hx hm i).nonneg hn
 
 /-- A maximal-height vector of specified alcove degree is a bounded highest vector. -/
-theorem highest_of_degree (a : Weight t k) (hx : X.obj.p.proj a.degree x = x) (hn : x ≠ 0)
+theorem highest_of_degree {ℓ : ℕ} (a : Weight t ℓ) (hx : X.obj.p.proj a.degree x = x) (hn : x ≠ 0)
     (hm : ∀ i, t.height (X.obj.p.degree i) ≤ t.height a.degree) :
     GradedHighest a.val X.obj x := by
   refine ⟨⟨⟨X.obj.hasWeight_of_proj hx, ?_⟩, ?_⟩,hn,hx⟩
