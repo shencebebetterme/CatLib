@@ -20,12 +20,14 @@ public import CatLib.FusionCategory.Frobenius.BraidBound
 public import CatLib.FusionCategory.Frobenius.BraidEntry
 public import CatLib.FusionCategory.Frobenius.BraidInputs
 public import CatLib.FusionCategory.Frobenius.BraidPadding
+public import CatLib.FusionCategory.Frobenius.BraidPlacement
 public import CatLib.FusionCategory.Frobenius.BraidTransport
 public import CatLib.FusionCategory.Frobenius.BraidValues
 public import CatLib.FusionCategory.Frobenius.BraidedGrading
 public import CatLib.FusionCategory.Frobenius.BundleJoin
 public import CatLib.FusionCategory.Frobenius.BundleLoop
 public import CatLib.FusionCategory.Frobenius.BundleSplit
+public import CatLib.FusionCategory.Frobenius.CarryBraid
 public import CatLib.FusionCategory.Frobenius.CayleyAverage
 public import CatLib.FusionCategory.Frobenius.CayleyCycle
 public import CatLib.FusionCategory.Frobenius.CayleyIdentity
@@ -145,6 +147,8 @@ public import CatLib.FusionCategory.Frobenius.FischerPairing
 public import CatLib.FusionCategory.Frobenius.FlattenSums
 public import CatLib.FusionCategory.Frobenius.FrameLift
 public import CatLib.FusionCategory.Frobenius.FrameSpecialization
+public import CatLib.FusionCategory.Frobenius.FramedSlots
+public import CatLib.FusionCategory.Frobenius.FramedWords
 public import CatLib.FusionCategory.Frobenius.FrontContraction
 public import CatLib.FusionCategory.Frobenius.FrontSection
 public import CatLib.FusionCategory.Frobenius.FullComparison
@@ -255,6 +259,8 @@ public import CatLib.FusionCategory.Frobenius.OperationEntries
 public import CatLib.FusionCategory.Frobenius.OrbitConstant
 public import CatLib.FusionCategory.Frobenius.OrbitPolynomial
 public import CatLib.FusionCategory.Frobenius.OrdinaryScalars
+public import CatLib.FusionCategory.Frobenius.Orientation
+public import CatLib.FusionCategory.Frobenius.OrientedVacuum
 public import CatLib.FusionCategory.Frobenius.OuterDecomposition
 public import CatLib.FusionCategory.Frobenius.OuterEndpoints
 public import CatLib.FusionCategory.Frobenius.PackedBlock
@@ -271,6 +277,9 @@ public import CatLib.FusionCategory.Frobenius.PathTransport
 public import CatLib.FusionCategory.Frobenius.PeriodicAlgebra
 public import CatLib.FusionCategory.Frobenius.PermutationMinor
 public import CatLib.FusionCategory.Frobenius.PermutationStraightening
+public import CatLib.FusionCategory.Frobenius.PlaceCoherence
+public import CatLib.FusionCategory.Frobenius.PlaceCrossing
+public import CatLib.FusionCategory.Frobenius.PlacementCycle
 public import CatLib.FusionCategory.Frobenius.PointCokernel
 public import CatLib.FusionCategory.Frobenius.PointComparison
 public import CatLib.FusionCategory.Frobenius.PointExact
