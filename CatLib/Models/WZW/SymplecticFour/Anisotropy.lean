@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.CondensableOrder
 public import CatLib.FusionCategory.Frobenius.FiberRigidity
 public import CatLib.FusionCategory.InvertibleSummand
 public import CatLib.FusionCategory.LagrangianTransport
@@ -127,6 +128,18 @@ theorem extension_iso_adjointCarrier (low : 4 ≤ fusionFPDim ℂ A) :
   · rename_i h
     by_contra ne
     exact h (supported ha i ne)
+
+include ha u in
+/-- A proper connected étale extension of the order-two regular algebra
+has the adjoint branching object. The new summands occur in a pair. -/
+theorem extension_iso_of_proper (h : ¬ IsIso u) : Nonempty (A ≅ adjointCarrier) := by
+  have e := fpDim_extension ha u
+  have pos : mult A adjointWeight ≠ 0 := by
+    intro hz
+    rw [hz, Nat.cast_zero, mul_zero, zero_mul, add_zero] at e
+    exact h (regular_etale.isIso_of_fpDim ha u ((regular_fpDim (Iso.refl T)).trans e.symm))
+  have n : 1 ≤ (mult A adjointWeight : ℝ) := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr pos
+  exact extension_iso_adjointCarrier ha u (by nlinarith [large])
 
 open MonObj in
 /-- To realize the adjoint algebra it is enough to give a connected

@@ -386,4 +386,13 @@ The ambient trace calculation allows a negligible complement in each product.
 #check CatLib.WZW.SymplecticFour.adjoint_etale_of_product
 #check CatLib.WZW.SymplecticFour.adjoint_etale_of_not_anisotropic
 #check CatLib.WZW.SymplecticFour.class_eq_ising_iff_not_anisotropic
+
+-- The spin construction of the adjoint algebra in W(sp₆,4).
+#check CatLib.WZW.SymplecticFour.Spin.spectrum
+#check CatLib.WZW.SymplecticFour.Spin.skein
+#check CatLib.WZW.SymplecticFour.Spin.path_relation
+#check CatLib.WZW.SymplecticFour.Spin.spin_quotient
+#check CatLib.WZW.SymplecticFour.adjointAlgebra
+#check CatLib.WZW.SymplecticFour.adjointAlgebra_etale
+#check CatLib.WZW.SymplecticFour.class_eq_ising
 #check CatLib.Ising.model21_class

@@ -92,7 +92,8 @@ theorem inverse_block {a : Label} {i : I} {f : X a ⟶ W} (hi : f ≫ p i = f) (
   unfold u
   rw [smul_smul, smul_smul, show rho.twist^2 * (a.twist / rho.twist) =
     rho.twist * a.twist by have := twist_ne rho; field_simp]
-  convert e.symm using 2 <;> ring
+  convert e.symm using 2
+  ring
 
 theorem block {a : Label} {i : I} {f : X a ⟶ W} (hi : f ≫ p i = f) (j : I) :
     (u a - b i * b j) • (f ≫ C.hom ≫ p j) =
