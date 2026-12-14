@@ -20,12 +20,12 @@ variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [Monoida
     [BraidedCategory C] [BraidedCategory D] (F : C ⥤ D) [F.Braided] (X : C)
 
 /-- Comparison for the parenthesization used in the Artin action. -/
-def powerIso : (n : ℕ) → word (F.obj X) n ≅ F.obj (word X n)
+def mapPowerIso : (n : ℕ) → word (F.obj X) n ≅ F.obj (word X n)
   | 0 => Functor.Monoidal.εIso F
-  | n+1 => combine (powerIso n) (Iso.refl _)
+  | n+1 => combine (mapPowerIso n) (Iso.refl _)
 
-theorem crossing_square (n i : ℕ) (hi : i + 1 < n) :
-    Square (powerIso F X n) (powerIso F X n)
+theorem map_crossing_square (n i : ℕ) (hi : i + 1 < n) :
+    Square (mapPowerIso F X n) (mapPowerIso F X n)
       (crossing X (𝟙_ C) n i).hom (crossing (F.obj X) (𝟙_ D) n i).hom := by
   induction n generalizing i with
   | zero => omega
@@ -35,7 +35,7 @@ theorem crossing_square (n i : ℕ) (hi : i + 1 < n) :
       cases n with
       | zero => omega
       | succ n =>
-        let a := powerIso F X n
+        let a := mapPowerIso F X n
         let b : F.obj X ≅ F.obj X := Iso.refl _
         have ha := associate a b b
         have hb := (identity a).tensor (swap b b)
@@ -49,7 +49,7 @@ theorem crossing_square (n i : ℕ) (hi : i + 1 < n) :
 
 /-- All positive and negative crossings commute with comparison. -/
 theorem move_square {n : ℕ} (b : GroupOn n) :
-    Square (powerIso F X n) (powerIso F X n) (move X b) (move (F.obj X) b) := by
+    Square (mapPowerIso F X n) (mapPowerIso F X n) (move X b) (move (F.obj X) b) := by
   have hb : b ∈ Subgroup.closure (Set.range (generator n)) := by
     rw [generator, PresentedGroup.closure_range_of]
     trivial
@@ -58,8 +58,8 @@ theorem move_square {n : ℕ} (b : GroupOn n) :
     obtain ⟨i,rfl⟩ := h
     unfold move
     rw [action_generator, action_generator]
-    exact crossing_square F X n i (by omega)
-  | one => simpa [move] using identity (powerIso F X n)
+    exact map_crossing_square F X n i (by omega)
+  | one => simpa [move] using identity (mapPowerIso F X n)
   | mul a b _ _ ha hb =>
     unfold move at *
     rw [map_mul, map_mul, Aut.mul_asIso, Aut.mul_asIso, Iso.trans_hom, Iso.trans_hom]
