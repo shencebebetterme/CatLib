@@ -25,8 +25,8 @@ def Theorem11 : Prop :=
 /-- The entire quantified proposition, using [6], [12], [13] in
 the coordinates specified by the four input propositions. -/
 theorem theorem11_standard_of_references (eg : External.EsnaultGroechenig)
-    (pure : External.PureBraids) (sec : External.CanonicalSection)
-    (inj : External.NormalizedBoundary) : Theorem11 :=
+    (pure : External.PureBraids) (sec : External.OrderedForms)
+    (inj : External.OrderedBoundary) : Theorem11 :=
   fun C _ _ => divisibility_of_references eg pure sec inj C
 
 /-- The exact logical strength of the missing power estimates.
@@ -1329,6 +1329,20 @@ representing object and central action. The scalar lifts follow from
 #check External.boundary_injection
 #check Sphere.high_of_godfard
 #check Palcoux.proposition41_of_godfard
+#check Disk.Cuts.reorder_surjective
+#check Disk.Cuts.chartMap_semisimple
+#check Hodge.Packets.triangle
+#check Hodge.Packets.endpoints
+#check External.OrderedForms
+#check Hodge.OnEdge.restrict_value
+#check Hodge.OnEdge.transport
+#check Hodge.five_of_ordered
+#check Disk.Cuts.orderedMoving_map
+#check Disk.Cuts.ordered_split_map
+#check External.OrderedBoundary
+#check External.OrderedBoundary.colored
+#check Sphere.high_of_ordered
+#check Palcoux.proposition41_of_ordered
 #check External.Periodic.mul
 #check External.periodic_product
 #check External.Peripheral

@@ -435,6 +435,12 @@ public import CatLib.FusionCategory.Frobenius.OperatorSubspace
 public import CatLib.FusionCategory.Frobenius.OperatorWeights
 public import CatLib.FusionCategory.Frobenius.OrbitConstant
 public import CatLib.FusionCategory.Frobenius.OrbitPolynomial
+public import CatLib.FusionCategory.Frobenius.OrderedBoundary
+public import CatLib.FusionCategory.Frobenius.OrderedChart
+public import CatLib.FusionCategory.Frobenius.OrderedEdge
+public import CatLib.FusionCategory.Frobenius.OrderedForms
+public import CatLib.FusionCategory.Frobenius.OrderedPeriods
+public import CatLib.FusionCategory.Frobenius.OrderedReduction
 public import CatLib.FusionCategory.Frobenius.OrderedRigidity
 public import CatLib.FusionCategory.Frobenius.OrdinaryScalars
 public import CatLib.FusionCategory.Frobenius.Orientation

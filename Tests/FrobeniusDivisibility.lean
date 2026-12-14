@@ -118,7 +118,7 @@ example (eg : Sphere.ConfigurationIntegrality) (ss : Palcoux.BraidSemisimplicity
 
 section
 variable (eg : External.EsnaultGroechenig) (pure : External.PureBraids)
-    (sec : External.CanonicalSection) (inj : External.NormalizedBoundary)
+    (sec : External.OrderedForms) (inj : External.OrderedBoundary)
 include eg pure sec inj
 
 example : Palcoux.Theorem11 := Palcoux.theorem11_standard_of_references eg pure sec inj
@@ -1253,6 +1253,20 @@ end
 #print axioms External.boundary_injection
 #print axioms Sphere.high_of_godfard
 #print axioms Palcoux.proposition41_of_godfard
+#print axioms Disk.Cuts.reorder_surjective
+#print axioms Disk.Cuts.chartMap_semisimple
+#print axioms Hodge.Packets.triangle
+#print axioms Hodge.Packets.endpoints
+#print axioms External.OrderedForms
+#print axioms Hodge.OnEdge.restrict_value
+#print axioms Hodge.OnEdge.transport
+#print axioms Hodge.five_of_ordered
+#print axioms Disk.Cuts.orderedMoving_map
+#print axioms Disk.Cuts.ordered_split_map
+#print axioms External.OrderedBoundary
+#print axioms External.OrderedBoundary.colored
+#print axioms Sphere.high_of_ordered
+#print axioms Palcoux.proposition41_of_ordered
 #print axioms External.Periodic.mul
 #print axioms External.periodic_product
 #print axioms External.Peripheral

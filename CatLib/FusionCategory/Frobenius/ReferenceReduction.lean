@@ -1,6 +1,6 @@
 module
 
-public import CatLib.FusionCategory.Frobenius.GodfardInputs
+public import CatLib.FusionCategory.Frobenius.OrderedReduction
 public import CatLib.FusionCategory.Frobenius.RigidIntegrality
 public import CatLib.FusionCategory.Frobenius.Pivotal
 
@@ -18,17 +18,17 @@ open CategoryTheory External FusionCenter
 
 /-- The simple-color braid spectrum, including all degrees by padding. -/
 theorem proposition41_of_references (eg : EsnaultGroechenig) (pure : PureBraids)
-    (sec : CanonicalSection) (inj : NormalizedBoundary) : Proposition41 :=
-  proposition41_of_godfard (configuration eg) pure sec inj
+    (sec : OrderedForms) (inj : OrderedBoundary) : Proposition41 :=
+  proposition41_of_ordered (configuration eg) pure sec inj
 
 /-- Power bounds at every finite place for every spherical center. -/
 theorem central_bounds_of_references (eg : EsnaultGroechenig) (pure : PureBraids)
-    (sec : CanonicalSection) (inj : NormalizedBoundary) : AllCentralBounds :=
+    (sec : OrderedForms) (inj : OrderedBoundary) : AllCentralBounds :=
   central_bounds_of_proposition41 (proposition41_of_references eg pure sec inj)
 
 /-- The general categorical statement, without any extra structure on C. -/
 theorem divisibility_of_references (eg : EsnaultGroechenig) (pure : PureBraids)
-    (sec : CanonicalSection) (inj : NormalizedBoundary)
+    (sec : OrderedForms) (inj : OrderedBoundary)
     (C : Type*) [Category* C] [FusionCategory ℂ C] : Divisibility C :=
   divisibility_of_central_bounds (central_bounds_of_references eg pure sec inj) C
 
@@ -38,7 +38,7 @@ theorem theorem11_of_references {C : Type*} [Category* C] [FusionCategory ℂ C]
     (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
     (X : C) [Simple X] (u : X ≅ (doubleDual C).obj X)
     (eg : EsnaultGroechenig) (pure : PureBraids)
-    (sec : CanonicalSection) (inj : NormalizedBoundary) :
+    (sec : OrderedForms) (inj : OrderedBoundary) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   divisibility_of_references eg pure sec inj C s X u
 
@@ -63,7 +63,7 @@ theorem theorem11_full_of_references {C : Type*} [Category* C] [FusionCategory �
     (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
     (X : C) [Simple X] (u : X ≅ (doubleDual C).obj X)
     (eg : EsnaultGroechenig) (pure : PureBraids)
-    (sec : CanonicalSection) (inj : NormalizedBoundary) :
+    (sec : OrderedForms) (inj : OrderedBoundary) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) ∧
     IsIntegral ℤ (categoricalDimOfIso ℂ s / (Real.sqrt (squaredNormOfIso ℂ u).re : ℂ)) ∧
     ∀ p : PivotalStructure C, IsIntegral ℤ (categoricalDimOfIso ℂ s / pivotalDimension ℂ p X) := by
