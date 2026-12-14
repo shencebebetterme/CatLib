@@ -16,4 +16,5 @@ example {k : ℕ} (hk : 1 ≤ k) :
   (realizable_adjoint_E₇ hk).simple
 
 #print axioms DynkinType.realizable_adjoint_E₆
+#print axioms DynkinType.adjoint_E₇
 #print axioms DynkinType.realizable_adjoint_E₇

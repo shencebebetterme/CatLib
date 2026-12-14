@@ -1,6 +1,7 @@
 module
 
 public import CatLib.HopfAlgebra.Quantum.MinusculePair
+public import CatLib.HopfAlgebra.Quantum.ShortWeights
 public import CatLib.Modular.WZW.Realizable
 
 /-! # Adjoint labels in exceptional minuscule pairs
@@ -41,12 +42,13 @@ private theorem reflectedLabel_mem (b : Weight t k) (hb : b.IsMinuscule)
 
 /-- Test for a fundamental label in a pair of minuscule modules, using
 only a calculation in the integral Cartan matrix. -/
-theorem realizable_of_reflected_pair (hk : 1 ≤ k) (a b c : Fin t.rank)
+theorem highest_of_reflected_pair (hk : 1 ≤ k) (a b c : Fin t.rank)
     (ha : t.comark a = 1) (ha' : t.dualMark a = 1)
     (hb : t.comark b = 1) (hb' : t.dualMark b = 1) (l : List (Fin t.rank))
     (h : ∀ j, (Pi.single a 1 : Fin t.rank → ℤ) j +
         t.reflectedLabel (Pi.single b 1) l j = (Pi.single c 1 : Fin t.rank → ℤ) j) :
-    Realizable (t.quantumDatum k) (Pi.single c 1) := by
+    ∃ (X : WeightModule (t.quantumDatum k)) (v : X.obj.V),
+      GradedHighest (Pi.single c 1) X v ∧ (∀ b j, -2 ≤ X.p.degree b j ∧ X.p.degree b j ≤ 2) := by
   let x : Weight t k := ⟨Pi.single a 1, by simpa [level, Pi.single_apply, ha] using hk⟩
   let y : Weight t k := ⟨Pi.single b 1, by simpa [level, Pi.single_apply, hb] using hk⟩
   have hx : x.IsMinuscule := by
@@ -65,20 +67,46 @@ theorem realizable_of_reflected_pair (hk : 1 ≤ k) (a b c : Fin t.rank)
     change t.cartan.transpose.det ≠ 0
     rw [Matrix.det_transpose]
     exact t.finiteCartan.det_pos.ne'
-  apply MinusculeOrbit.realizable_pair (t.quantumDatum k) (x.minusculeOrbit hx)
-    (y.minusculeOrbit hy) hd _ x.orbitTop z
-  intro j
-  rw [x.minusculeOrbit_top, hz]
-  simpa [x, Pi.single_apply] using h j
+  let o := x.minusculeOrbit hx
+  let p := y.minusculeOrbit hy
+  have hs : ∀ j, o.label x.orbitTop j + p.label z j =
+      ((Pi.single c 1 : Fin t.rank → ℕ) j : ℤ) := by
+    intro j
+    dsimp only [o,p]
+    rw [x.minusculeOrbit_top, hz]
+    simpa [x, Pi.single_apply] using h j
+  obtain ⟨d,hd',hdc⟩ := MinusculeOrbit.Pair.coefficients (t.quantumDatum k) o hd x.orbitTop
+  refine ⟨_, _, MinusculeOrbit.Pair.highest (t.quantumDatum k) o p _ d hdc
+    ⟨(x.orbitTop,z), funext hs⟩ hd', ?_⟩
+  rintro ⟨u,v⟩ j
+  change -2 ≤ o.label u j + p.label v j ∧ o.label u j + p.label v j ≤ 2
+  have := o.bound u j
+  have := p.bound v j
+  omega
+
+theorem realizable_of_reflected_pair (hk : 1 ≤ k) (a b c : Fin t.rank)
+    (ha : t.comark a = 1) (ha' : t.dualMark a = 1)
+    (hb : t.comark b = 1) (hb' : t.dualMark b = 1) (l : List (Fin t.rank))
+    (h : ∀ j, (Pi.single a 1 : Fin t.rank → ℤ) j +
+        t.reflectedLabel (Pi.single b 1) l j = (Pi.single c 1 : Fin t.rank → ℤ) j) :
+    Realizable (t.quantumDatum k) (Pi.single c 1) := by
+  obtain ⟨X,v,hv,_⟩ := t.highest_of_reflected_pair hk a b c ha ha' hb hb' l h
+  exact ⟨X,v,hv⟩
 
 theorem realizable_adjoint_E₆ (hk : 1 ≤ k) :
     Realizable (E₆.quantumDatum k) (Pi.single 1 1) :=
   E₆.realizable_of_reflected_pair hk 0 5 1 (by decide) (by decide) (by decide) (by decide)
     [5,4,3,2,0] (by decide)
 
-theorem realizable_adjoint_E₇ (hk : 1 ≤ k) :
-    Realizable (E₇.quantumDatum k) (Pi.single 0 1) :=
-  E₇.realizable_of_reflected_pair hk 6 6 0 (by decide) (by decide) (by decide) (by decide)
+theorem adjoint_E₇ (hk : 1 ≤ k) :
+    ∃ (X : WeightModule (E₇.quantumDatum k)) (x : X.obj.V),
+      GradedHighest (Pi.single 0 1) X x ∧ (∀ b j, -2 ≤ X.p.degree b j ∧ X.p.degree b j ≤ 2) :=
+  E₇.highest_of_reflected_pair hk 6 6 0 (by decide) (by decide) (by decide) (by decide)
     [6,5,4,3,1,2,3,4,5,6] (by decide)
+
+theorem realizable_adjoint_E₇ (hk : 1 ≤ k) :
+    Realizable (E₇.quantumDatum k) (Pi.single 0 1) := by
+  obtain ⟨X,x,hx,_⟩ := adjoint_E₇ hk
+  exact ⟨X,x,hx⟩
 
 end CatLib.WZW.DynkinType
