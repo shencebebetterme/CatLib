@@ -4,7 +4,7 @@ public import CatLib.Modular.WZW.TypeCSpan
 public import CatLib.Modular.WZW.TypeCTriangular
 public import CatLib.Modular.WZW.TypeCInterpolation
 public import CatLib.Modular.WZW.TypeCKernelSpan
-public import CatLib.Modular.WZW.CharacterReciprocity
+public import CatLib.Modular.WZW.ColumnCharacter
 
 /-! # The type C fundamental characters
 
@@ -37,47 +37,11 @@ theorem elementary_probe (d : ℕ) (hd : d ≤ n)
 theorem exterior_character (r : ℕ) (hr : r ≤ n) : ((E) r).HasAlcoveCharacter := by
   induction r using Nat.strong_induction_on with
   | h r ih =>
-    obtain ⟨c,he⟩ := exterior_triangular hn hk r hr
-    apply Weight.hasAlcoveCharacter_of_actualCharacter
-    intro b
-    rw [he]
-    refine add_eq_left.mpr (sum_eq_zero fun i _ => ?_)
-    have hir := i.isLt
-    have hpos : 0 < r := by omega
-    let h := (T).longestAction k
-    let top : J := ⟨r,by omega⟩
-    let inc : Fin (r-1) ↪ J := ⟨fun j => ⟨j.val, by omega⟩,
-      fun _ _ e => Fin.ext (congrArg (fun s : J => s.val) e)⟩
-    let R := insert top (univ.map inc)
-    have hn' : top ∉ univ.map inc := by
-      rintro hx
-      obtain ⟨j,_,hj⟩ := mem_map.mp hx
-      have e : j.val = r := congrArg Fin.val hj
-      omega
-    have hR : R.card ≤ r := by
-      rw [card_insert_of_notMem hn', card_map, card_univ, Fintype.card_fin]
-      omega
-    let g (s : J) := if hs : s.val < r-1 then c ⟨s.val,hs⟩ * (((E) s.val).qdim : ℂ)
-      else (((E) r).qdim : ℂ) - h.dimension ((E) r)
-    have gi (j : Fin (r-1)) : g (inc j) = c j * (((E) j.val).qdim : ℂ) := by
-      dsimp only [g,inc,Function.Embedding.coeFn_mk]
-      rw [dite_eq_left j.isLt]
-    have gt : g top = (((E) r).qdim : ℂ) - h.dimension ((E) r) := by
-      unfold g
-      rw [dite_eq_right (show ¬ top.val < r-1 by dsimp [top]; omega)]
-    have test (d : ℕ) (hd : d < r) :
-        ∑ j ∈ R, g j * elementary hn k ((E) j.val).val d = 0 := by
-      have hg := elementary_probe hn hk d (by omega) (fun s hs =>
-        ih s (by omega) (by omega))
-      rw [sum_insert hn', sum_map, gt]
-      simp_rw [gi]
-      exact character_reciprocity h ((E) r) (fun j : Fin (r-1) => (E) j.val) c he hg
-    have hi := elementary_independent hn hk r R hR g test (inc i)
-      (mem_insert_of_mem (mem_map.mpr ⟨i,mem_univ _,rfl⟩))
-    rw [gi] at hi
-    have ci := (mul_eq_zero.mp hi).resolve_right
-      (Complex.ofReal_ne_zero.mpr ((E) i.val).qdim_pos.ne')
-    rw [ci, zero_mul]
+    exact character_of_column (E) ((E) r) hr (Nat.sub_le r 1)
+      (l := r) (by omega) (exterior_triangular hn hk r hr) (fun m b => elementary hn k b m)
+      (fun m hm => elementary_probe hn hk m (by omega)
+        (fun s hs => ih s (by omega) (by omega))) (fun _ _ => rfl)
+      (elementary_independent hn hk r)
 
 include hk in
 theorem kernel_probe (z : ℂ) : (fun b => kernel hn k b z) ∈ (T).probeSpace k := by
