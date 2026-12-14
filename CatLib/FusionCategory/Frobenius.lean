@@ -114,7 +114,9 @@ public import CatLib.FusionCategory.Frobenius.CutMates
 public import CatLib.FusionCategory.Frobenius.CutMiddle
 public import CatLib.FusionCategory.Frobenius.CutNorm
 public import CatLib.FusionCategory.Frobenius.CutOperator
+public import CatLib.FusionCategory.Frobenius.CutOperators
 public import CatLib.FusionCategory.Frobenius.CutPieces
+public import CatLib.FusionCategory.Frobenius.CutPosition
 public import CatLib.FusionCategory.Frobenius.CutRefine
 public import CatLib.FusionCategory.Frobenius.CutRestore
 public import CatLib.FusionCategory.Frobenius.CutSemisimple
@@ -304,6 +306,9 @@ public import CatLib.FusionCategory.Frobenius.InverseCoordinates
 public import CatLib.FusionCategory.Frobenius.InverseTwist
 public import CatLib.FusionCategory.Frobenius.LabelTurns
 public import CatLib.FusionCategory.Frobenius.LatticeTransfer
+public import CatLib.FusionCategory.Frobenius.LayoutAction
+public import CatLib.FusionCategory.Frobenius.LayoutJoin
+public import CatLib.FusionCategory.Frobenius.LayoutTwist
 public import CatLib.FusionCategory.Frobenius.LeftColumns
 public import CatLib.FusionCategory.Frobenius.LeftProjection
 public import CatLib.FusionCategory.Frobenius.LiftClosure
@@ -320,6 +325,10 @@ public import CatLib.FusionCategory.Frobenius.LimitValues
 public import CatLib.FusionCategory.Frobenius.LineBlocks
 public import CatLib.FusionCategory.Frobenius.LineScales
 public import CatLib.FusionCategory.Frobenius.LinkPlace
+public import CatLib.FusionCategory.Frobenius.ListLayout
+public import CatLib.FusionCategory.Frobenius.ListPartition
+public import CatLib.FusionCategory.Frobenius.ListSemisimple
+public import CatLib.FusionCategory.Frobenius.ListTwist
 public import CatLib.FusionCategory.Frobenius.LocalBar
 public import CatLib.FusionCategory.Frobenius.LocalChains
 public import CatLib.FusionCategory.Frobenius.LocalComparison
@@ -373,6 +382,7 @@ public import CatLib.FusionCategory.Frobenius.OddTensor
 public import CatLib.FusionCategory.Frobenius.OpenDiagrams
 public import CatLib.FusionCategory.Frobenius.OperationBounds
 public import CatLib.FusionCategory.Frobenius.OperationEntries
+public import CatLib.FusionCategory.Frobenius.OperatorFamily
 public import CatLib.FusionCategory.Frobenius.OrbitConstant
 public import CatLib.FusionCategory.Frobenius.OrbitPolynomial
 public import CatLib.FusionCategory.Frobenius.OrderedRigidity

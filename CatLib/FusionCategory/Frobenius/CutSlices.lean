@@ -20,7 +20,7 @@ variable {I : Type*} {n : ℕ} (r : ℕ) (w : Fin n → I) (a : GroupOn n)
 
 variable {K : Type} {m l j k : ℕ} (τ : K ≃ I)
 
-theorem split_word (v : Fin (m+l) → K) :
+theorem split_word {K : Type*} (v : Fin (m+l) → K) :
     ∃ (u : Fin m → K) (z : Fin l → K), concat u z = v := by
   induction l with
   | zero => exact ⟨v,Fin.elim0,rfl⟩
