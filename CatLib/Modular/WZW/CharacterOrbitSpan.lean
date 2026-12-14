@@ -39,7 +39,7 @@ theorem sum_orbitProbe (Y : t.TypeOneModules k) [Fintype Y.obj.Index] :
   simp_rw [t.sum_onLattice k Y.obj Y.property _ (t.probePhase k b)]
   rw [sum_const, card_univ,t.probeValue_eq]
 
-private theorem mem_of_summands {J : Type} [Fintype J] (S : Submodule ℂ (V))
+theorem mem_of_summands {J : Type} [Fintype J] (S : Submodule ℂ (V))
     (f : J → V) (hf : ∑ i, f i ∈ S) (v : V) (hv : ∃ i, f i = v)
     (h : ∀ i, f i ∉ S → f i = v) : v ∈ S := by
   by_contra hn
@@ -56,14 +56,15 @@ private theorem mem_of_summands {J : Type} [Fintype J] (S : Submodule ℂ (V))
   exact (show ∑ i ∈ s, f i = ∑ _i ∈ s, v from
     sum_congr rfl fun i hi => h i (mem_filter.mp hi).2) ▸ hm
 
-/-- Inductively recover an orbit sum if all probes of lower height and
-of no larger level are already available. -/
-theorem orbitProbe_mem (S : Submodule ℂ (V)) (a : Weight t k)
-    (hp : ∀ b : Weight t k, t.level b.val ≤ t.level a.val → t.height b.degree ≤ t.height a.degree →
-      t.probeValue k b.integrableModule ∈ S) :
+/-- Recover orbit sums on any family closed under taking dominant weights
+of the simple modules in the family. -/
+theorem orbitProbe_mem_of_closed (S : Submodule ℂ (V)) (P : Weight t k → Prop)
+    (hp : ∀ b, P b → t.probeValue k b.integrableModule ∈ S)
+    (down : ∀ b, P b → ∀ c : Weight t k, ∀ i : b.alcoveModule.Index,
+      b.alcoveModule.p.degree i = c.degree → t.height c.degree < t.height b.degree → P c)
+    (a : Weight t k) (ha : P a) :
     t.orbitProbe k a.vector ∈ S := by
-  have aux (m : ℕ) (b : Weight t k) (hl : t.level b.val ≤ t.level a.val)
-      (hba : t.height b.degree ≤ t.height a.degree) (hb : t.height b.degree ≤ m) :
+  have aux (m : ℕ) (b : Weight t k) (hl : P b) (hb : t.height b.degree ≤ m) :
       t.orbitProbe k b.vector ∈ S := by
     induction m using Nat.strong_induction_on generalizing b with
     | h m ih =>
@@ -72,7 +73,7 @@ theorem orbitProbe_mem (S : Submodule ℂ (V)) (a : Weight t k)
       let μ := fun i => t.dynkinCoordinates.symm (Y.obj.p.degree i)
       apply t.mem_of_summands S (fun i => t.orbitProbe k (μ i))
       · rw [show (∑ i, t.orbitProbe k (μ i)) = _ from t.sum_orbitProbe k Y]
-        exact S.smul_mem _ (hp b hl hba)
+        exact S.smul_mem _ (hp b hl)
       · obtain ⟨i,hi⟩ := degree_of_proj Y b.alcoveVector_highest.proj b.alcoveVector_highest.ne_zero
         exact ⟨i,by dsimp [μ]; rw [hi]; rfl⟩
       · intro i hi
@@ -101,8 +102,26 @@ theorem orbitProbe_mem (S : Submodule ℂ (V)) (a : Weight t k)
           exact lt_of_not_ge ht
         have nn : 0 ≤ t.height c.degree := t.height_nonneg _ (fun i => Int.natCast_nonneg _)
         rw [show t.onLattice w (μ i) = _ from heq.symm] at hi
-        exact (hi (ih (t.height c.degree).toNat (by omega) c (hu'.trans hl) (lt.le.trans hba)
-          (by omega))).elim
-  exact aux (t.height a.degree).toNat a le_rfl le_rfl (by omega)
+        obtain ⟨j,hj⟩ := degree_of_proj Y hy hn
+        have hc := down b hl c j (hj.trans hu.symm) lt
+        exact (hi (ih (t.height c.degree).toNat (by omega) c hc (by omega))).elim
+  exact aux (t.height a.degree).toNat a ha (by omega)
+
+/-- Inductively recover an orbit sum if all probes of lower height and
+of no larger level are already available. -/
+theorem orbitProbe_mem (S : Submodule ℂ (V)) (a : Weight t k)
+    (hp : ∀ b : Weight t k, t.level b.val ≤ t.level a.val → t.height b.degree ≤ t.height a.degree →
+      t.probeValue k b.integrableModule ∈ S) :
+    t.orbitProbe k a.vector ∈ S := by
+  refine t.orbitProbe_mem_of_closed k S
+    (fun b => t.level b.val ≤ t.level a.val ∧ t.height b.degree ≤ t.height a.degree)
+    (fun b hb => hp b hb.1 hb.2) ?_ a ⟨le_rfl,le_rfl⟩
+  intro b hb c i he lt
+  refine ⟨le_trans ?_ hb.1,lt.le.trans hb.2⟩
+  have hl : t.signedLevel (b.alcoveModule.p.degree i) ≤ (t.level b.val : ℤ) := b.integrable_level i
+  rw [he] at hl
+  change t.signedLevel (fun i => (c.val i : ℤ)) ≤ (t.level b.val : ℤ) at hl
+  rw [t.signedLevel_cast] at hl
+  exact_mod_cast hl
 
 end CatLib.WZW.DynkinType
