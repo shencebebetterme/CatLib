@@ -58,11 +58,10 @@ example (a : Weight .F₄ 1) :
 #print axioms Model.quantumF4
 #print axioms Model.quantumG2
 #print axioms Model.rank
-#print axioms Model.ofTilting
+#print axioms model?_eq_some
 #print axioms DynkinType.character_of_weights
 #print axioms DynkinType.pivotalDim_eq_qdim
 #print axioms A1.verlinde_finrank
 #print axioms ALevelOne.twist_eq_weight
 #print axioms G2LevelOne.verlinde_finrank
 #print axioms F4LevelOne.verlinde_finrank
-#print axioms modularOfBalancing

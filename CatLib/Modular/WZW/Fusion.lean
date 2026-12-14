@@ -1,6 +1,5 @@
 module
 
-public import CatLib.Modular.WZW.Tilting
 public import CatLib.Modular.WZW.Verlinde
 public import CatLib.Modular.VerlindeOver
 public import CatLib.Modular.AlgebraicGaussSums
@@ -10,18 +9,16 @@ public import CatLib.Modular.AlgebraicGaussSums
 A ribbon fusion category with a vacuum-preserving labelling and the
 scaled Hopf-link formula realizes the WZW character basis. This gives
 the actual ranks of the intertwiner spaces, positivity, quantum dimensions
-and dual labels. For the tilting quotient all the inputs are expressed in
-the original category, before dividing out negligible morphisms.
+and dual labels.
 -/
 
 @[expose] public section
 noncomputable section
-namespace CatLib.WZW
-open CategoryTheory CategoryTheory.Limits MonoidalCategory FusionCenter
+namespace CatLib.WZW.DynkinType
+open CategoryTheory MonoidalCategory FusionCenter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 
-namespace DynkinType
 variable (t : DynkinType) (k : ℕ)
   {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C]
   (r : RibbonStructure C) (e : Weight t k ≃ SimpleClass C)
@@ -82,96 +79,4 @@ theorem categorical_charge (i : Weight t k) :
   rw [g, Nat.cast_zero] at h
   exact one_ne_zero h
 
-end DynkinType
-
-section Tilting
-variable (t : DynkinType) (k : ℕ)
-  {C : Type 1} [Category.{0} C] [Abelian C] [Linear ℂ C] [LocallyFinite ℂ C]
-  [MonoidalCategory C] [RigidCategory C] [BraidedCategory C] [MonoidalPreadditive C]
-  [MonoidalLinear ℂ C] {Λ : Type} {r : RibbonStructure C}
-  (d : AlcoveData r Λ) [HasFiniteBiproducts d.family.FullSubcategory] [d.family.IsMonoidal]
-  (h : d.Labels) (hd : ∀ {X : C}, d.tilting X → d.tilting (ᘁX) ∧ d.tilting Xᘁ)
-  (e : Subtype d.inside ≃ Weight t k)
-  (unit : d.T (e.symm (Weight.vacuum t k)) ≅ 𝟙_ C)
-  (s : ℂ)
-  (trace : ∀ i j : Subtype d.inside,
-    s • (r.trace (doubleBraiding (d.T i) (d.T j)).hom).asHom =
-      t.normalizedS k (e i) (e j) • 𝟙 (𝟙_ C))
-
-include h hd unit trace
-
-/-- An identification of the vacuum in the original tilting family identifies
-its image with the tensor unit of the quotient. -/
-theorem simpleEquiv_vacuum :
-    letI := modularOfAlcove t k d h hd e s trace
-    simpleEquiv t k d h e (Weight.vacuum t k) = fusionUnitClass ℂ := by
-  let := modularOfAlcove t k d h hd e s trace
-  let i := e.symm (Weight.vacuum t k)
-  let Q := (r.toBraidingTwist.toPivotal.cyclicTrace ℂ).restrict d.family
-  let iso : d.line h i ≅ 𝟙_ d.Quotient :=
-    Q.project.mapIso (d.family.isoMk (X := ⟨d.T i, h.mem i⟩)
-      (Y := 𝟙_ d.family.FullSubcategory) unit)
-  let E := d.repIso h i ≪≫ iso ≪≫ (fusionUnitClassRepIso ℂ).symm
-  change d.simpleEquiv h i = fusionUnitClass ℂ
-  simpa only [SimpleClass.of_rep] using SimpleClass.of_eq_iff.mpr ⟨E⟩
-
-/-- Duality on the tilting quotient has the predicted effect on labels. -/
-theorem simpleEquiv_charge (i : Weight t k) :
-    letI := modularOfAlcove t k d h hd e s trace
-    simpleEquiv t k d h e (t.charge k i) = fusionDualClass ℂ (simpleEquiv t k d h e i) := by
-  let := modularOfAlcove t k d h hd e s trace
-  exact t.categorical_charge k (RibbonCategory.ribbon (C := d.Quotient))
-    (simpleEquiv t k d h e) (simpleEquiv_vacuum t k d h hd e unit s trace) s
-    (fun x y => congrFun (congrFun (normalizedS_eq t k d h hd e s trace) x) y) i
-
-/-- The ribbon dimension on a projected tilting line is the Weyl
-quantum dimension. -/
-theorem line_qdim (i : Weight t k) :
-    letI := modularOfAlcove t k d h hd e s trace
-    let R := RibbonCategory.ribbon (C := d.Quotient)
-    (R.trace (𝟙 (d.line h (e.symm i)))).asHom = (i.qdim : ℂ) • 𝟙 (𝟙_ d.Quotient) := by
-  let := modularOfAlcove t k d h hd e s trace
-  let R := RibbonCategory.ribbon (C := d.Quotient)
-  let f := simpleEquiv t k d h e
-  have H := t.categorical_qdim k R f (simpleEquiv_vacuum t k d h hd e unit s trace)
-    s (fun x y => congrFun (congrFun (normalizedS_eq t k d h hd e s trace) x) y) i
-  let E := TensorCategory.unitEndEquiv (C := d.Quotient) (k := ℂ)
-  have T : E.symm (R.trace (𝟙 (f i).rep)) = (i.qdim : ℂ) :=
-    (ribbonTrace_id_eq_ribbonSimpleDimensionOver ℂ R _).trans H
-  rw [E.symm_apply_eq] at T
-  have eq : R.trace (𝟙 (d.line h (e.symm i))) = R.trace (𝟙 (f i).rep) := by
-    let u : (f i).rep ≅ d.line h (e.symm i) := d.repIso h (e.symm i)
-    simpa only [Category.id_comp, Iso.inv_hom_id] using
-      R.trace_conjugate u (𝟙 _)
-  exact congrArg End.asHom (eq.trans T)
-
-/-- The same dimension identity holds before passing to the quotient. -/
-theorem tilting_qdim (i : Weight t k) :
-    (r.trace (𝟙 (d.T (e.symm i)))).asHom = (i.qdim : ℂ) • 𝟙 (𝟙_ C) := by
-  let : Finite (Subtype d.inside) := Finite.of_equiv _ e.symm
-  exact (d.trace_line_iff h hd (e.symm i) _).mp (line_qdim t k d h hd e unit s trace i)
-
-/-- The WZW coefficient counts morphisms in the trace quotient between
-the projected tilting lines themselves. -/
-theorem verlinde_finrank (a b c : Weight t k) :
-    t.verlinde k a b c =
-      (Module.finrank ℂ (d.line h (e.symm c) ⟶
-        d.line h (e.symm a) ⊗ d.line h (e.symm b)) : ℂ) := by
-  let := modularOfAlcove t k d h hd e s trace
-  let R := RibbonCategory.ribbon (C := d.Quotient)
-  let f := simpleEquiv t k d h e
-  have S (i j : Weight t k) : s * R.sMatrix ℂ (f i) (f j) = t.normalizedS k i j :=
-    congrFun (congrFun (normalizedS_eq t k d h hd e s trace) i) j
-  refine (t.categorical_verlinde k R f (simpleEquiv_vacuum t k d h hd e unit s trace)
-    s S a b c).trans ?_
-  exact congrArg Nat.cast (Linear.homCongr ℂ (d.repIso h (e.symm c))
-    ((d.repIso h (e.symm a)) ⊗ᵢ (d.repIso h (e.symm b)))).finrank_eq
-
-/-- Under the ambient Hopf-link formula, all Verlinde coefficients
-are nonnegative integers. -/
-theorem verlinde_nat (a b c : Weight t k) : ∃ n : ℕ, t.verlinde k a b c = (n : ℂ) :=
-  ⟨_, verlinde_finrank t k d h hd e unit s trace a b c⟩
-
-end Tilting
-end CatLib.WZW
-end
+end CatLib.WZW.DynkinType

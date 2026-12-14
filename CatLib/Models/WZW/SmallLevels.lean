@@ -11,8 +11,8 @@ The rank-one Lie algebra uses the quantum Racah construction for all
 levels. For any type at level zero and for `E₈` at level one, only the
 vacuum remains. For `G₂` at level one, use the Fibonacci ribbon with
 positive conformal weight `2/5`. These are explicit models with identified
-simple labels and ribbon data. Comparison functors from quantum tiltings
-or from the affine representation category are separate constructions.
+simple labels and ribbon data. Equivalences with the general quantum-group model
+or the affine representation category are separate constructions.
 -/
 
 @[expose] public section

@@ -3,6 +3,7 @@ module
 public import CatLib.Modular.WZW.RibbonAmbient
 public import CatLib.HopfAlgebra.Quantum.WeightSmall
 public import CatLib.TensorCategory.Pivotal.Semisimplification
+public import CatLib.TensorCategory.Ribbon.Quotient
 
 /-! # WZW labels in the semisimplified ambient category
 

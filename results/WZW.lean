@@ -340,18 +340,19 @@ subcategory of the type-one modules containing every alcove line.
 #check TypeF.closed
 #check TypeF.characters
 
-/-! ## Conditional construction of the tilting quotient
+/-! ## Comparing other ribbon categories with the WZW data
 
-For a given ribbon category and tilting family, either the scaled Hopf
-link calculation or the balancing and tensor splitting data suffice.
-The S-matrix is then invertible by the all-type orthogonality proof.
+In a ribbon fusion category the normalized Hopf-link matrix determines
+quantum dimensions, duals and fusion multiplicities. Conversely, balancing
+recovers the matrix from the twists, dimensions and tensor multiplicities.
+The ambient trace calculation allows a negligible complement in each product.
 -/
 
-#check AlcoveData
-#check AlcoveData.Quotient
-#check modularOfAlcove
-#check modularOfBalancing
-#check Model.ofTilting
-#check normalizedS_ofBalancing
-#check verlinde_finrank
-#check verlinde_nat
+#check DynkinType.characterBasis_categorical
+#check DynkinType.categorical_qdim
+#check DynkinType.categorical_verlinde
+#check DynkinType.categorical_charge
+#check DynkinType.normalizedS_of_multiplicity
+#check DynkinType.isModular_of_multiplicity
+#check TensorSplit
+#check hopfLink_of_split

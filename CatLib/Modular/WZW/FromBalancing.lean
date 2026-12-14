@@ -1,7 +1,7 @@
 module
 
-public import CatLib.Modular.WZW.Tilting
 public import CatLib.Modular.WZW.Balancing
+public import CatLib.TensorCategory.Ribbon.NegligibleMorphisms
 
 /-! # Deriving the ambient WZW Hopf-link formula by balancing
 
@@ -9,8 +9,6 @@ Suppose that tensor products of alcove objects have the stated
 multiplicities up to negligible summands, and their twists and dimensions
 are known. Taking the trace of the twist on a tensor product in two ways
 gives the Hopf-link formula. All computations take place before quotienting.
-The modularity criterion can then be used without a separate hypothesis
-on double braidings.
 -/
 
 @[expose] public section
@@ -71,7 +69,6 @@ end RibbonStructure
 namespace WZW
 variable (t : DynkinType) (k : ℕ)
 
-section Ambient
 variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C]
   [MonoidalCategory C] [RigidCategory C] [BraidedCategory C] [MonoidalPreadditive C]
   [MonoidalLinear ℂ C] (r : RibbonStructure C) (V : Weight t k → C)
@@ -113,46 +110,5 @@ theorem hopfLink_of_split (a b : Weight t k) (split : TensorSplit t k r V a b) :
     trace_twist_of_split t k r V twist dim a b split, smul_smul, t.balancing, smul_smul,
     mul_right_comm]
 
-end Ambient
-
-variable {C : Type 1} [Category.{0} C] [Abelian C] [Linear ℂ C] [LocallyFinite ℂ C]
-  [MonoidalCategory C] [RigidCategory C] [BraidedCategory C] [MonoidalPreadditive C]
-  [MonoidalLinear ℂ C] {Λ : Type} {r : RibbonStructure C}
-  (d : AlcoveData r Λ) [HasFiniteBiproducts d.family.FullSubcategory] [d.family.IsMonoidal]
-  (h : d.Labels) (hd : ∀ {X : C}, d.tilting X → d.tilting (ᘁX) ∧ d.tilting Xᘁ)
-  (e : Subtype d.inside ≃ Weight t k)
-  (twist : ∀ i : Subtype d.inside, r.θ.hom.app (d.T i) = (e i).twist • 𝟙 (d.T i))
-  (dim : ∀ i : Subtype d.inside, (r.trace (𝟙 (d.T i))).asHom = ((e i).qdim : ℂ) • 𝟙 (𝟙_ C))
-  (split : ∀ a b, TensorSplit t k r (fun c => d.T (e.symm c)) a b)
-
-omit [LocallyFinite ℂ C] [HasFiniteBiproducts d.family.FullSubcategory] [d.family.IsMonoidal] in
-include twist dim split in
-/-- The ambient Hopf-link formula with normalization fixed by the vacuum entry. -/
-theorem traceOfBalancing (i j : Subtype d.inside) :
-    t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) •
-      (r.trace (doubleBraiding (d.T i) (d.T j)).hom).asHom =
-        t.normalizedS k (e i) (e j) • 𝟙 (𝟙_ C) := by
-  have H := hopfLink_of_split t k r (fun c => d.T (e.symm c))
-      (fun c => by simpa only [Equiv.apply_symm_apply] using twist (e.symm c))
-      (fun c => by simpa only [Equiv.apply_symm_apply] using dim (e.symm c))
-      (e i) (e j) (split _ _)
-  erw [e.symm_apply_apply, e.symm_apply_apply] at H
-  exact H
-
-/-- A tilting quotient is modular once the twists, dimensions, and
-tensor decompositions are proved in the ambient category. -/
-@[instance_reducible] def modularOfBalancing : ModularTensorCategory ℂ d.Quotient :=
-  modularOfAlcove t k d h hd e _ (traceOfBalancing t k d e twist dim split)
-
-/-- The normalized S-matrix of the resulting category, ordered by WZW labels. -/
-theorem normalizedS_ofBalancing :
-    letI := modularOfBalancing t k d h hd e twist dim split
-    let f := simpleEquiv t k d h e
-    t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) •
-      ((RibbonCategory.ribbon (C := d.Quotient)).sMatrix ℂ).submatrix f f =
-        t.normalizedS k :=
-  normalizedS_eq t k d h hd e _ (traceOfBalancing t k d e twist dim split)
-
 end WZW
 end CatLib
-end

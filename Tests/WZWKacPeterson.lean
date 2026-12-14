@@ -1,5 +1,4 @@
 import CatLib.Modular.WZW.Charge
-import CatLib.Modular.WZW.Tilting
 
 open CatLib.WZW
 open scoped Classical
@@ -22,5 +21,3 @@ example (t : DynkinType) (k : ℕ) (a b : Weight t k) :
 #print axioms DynkinType.normalizedS_unitary
 #print axioms DynkinType.normalizedS_square
 #print axioms DynkinType.normalizedS_isUnit
-#print axioms CatLib.WZW.modularOfAlcove
-#print axioms CatLib.WZW.normalizedS_eq

@@ -1,6 +1,5 @@
 module
 
-public import CatLib.Modular.WZW.FromBalancing
 public import CatLib.Models.WZW.A2LevelOne
 public import CatLib.Models.WZW.Fusion
 public import CatLib.Models.WZW.FibonacciMatrix
@@ -91,34 +90,6 @@ def f4 : Model .F₄ 1 where
   repIso a := SimpleClass.repOfIso (GradedVec.line ℂ (F4LevelOne.weight a))
   twist := F4LevelOne.twist_casimir
 
-section Tilting
-open CategoryTheory.Limits MonoidalCategory
-
-/-- Package the semisimplification in the same interface as the concrete
-models. The linear and ribbon structures are inherited from the quotient,
-and the twist on each representative descends from the ambient one. -/
-def ofTilting (t : DynkinType) (k : ℕ)
-    {C : Type 1} [Category.{0} C] [Abelian C] [Linear ℂ C] [LocallyFinite ℂ C]
-    [MonoidalCategory C] [RigidCategory C] [BraidedCategory C] [MonoidalPreadditive C]
-    [MonoidalLinear ℂ C] {Λ : Type} {r : RibbonStructure C}
-    (d : AlcoveData r Λ) [HasFiniteBiproducts d.family.FullSubcategory] [d.family.IsMonoidal]
-    (h : d.Labels) (hd : ∀ {X : C}, d.tilting X → d.tilting (ᘁX) ∧ d.tilting Xᘁ)
-    (e : Subtype d.inside ≃ Weight t k)
-    (twist : ∀ i : Subtype d.inside, r.θ.hom.app (d.T i) = (e i).twist • 𝟙 (d.T i))
-    (dim : ∀ i : Subtype d.inside, (r.trace (𝟙 (d.T i))).asHom = ((e i).qdim : ℂ) • 𝟙 (𝟙_ C))
-    (split : ∀ a b, TensorSplit t k r (fun c => d.T (e.symm c)) a b) : Model t k := by
-  letI := modularOfBalancing t k d h hd e twist dim split
-  exact {
-    C := d.Quotient
-    labels := simpleEquiv t k d h e
-    line a := d.line h (e.symm a)
-    repIso a := d.repIso h (e.symm a)
-    twist a := by
-      let : Finite (Subtype d.inside) := Finite.of_equiv _ e.symm
-      exact d.twist_line h hd (e.symm a) a.twist
-        (by simpa only [Equiv.apply_symm_apply] using twist (e.symm a)) }
-
-end Tilting
 end Model
 
 end CatLib.WZW

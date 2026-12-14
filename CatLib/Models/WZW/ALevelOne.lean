@@ -14,8 +14,8 @@ twist is `exp(πi n j²/N)`, or equivalently `exp(πi j(N-j)/N)`.
 An integral lift of degrees gives the crossing and the associator, including
 the carry sign for even `N`. The Hopf links use positive double braidings.
 
-This constructs the pointed models directly. Comparison with a category
-of quantum tiltings or affine modules is a separate problem.
+This constructs the pointed models directly. Comparison with the general
+quantum-group model or with affine modules is a separate problem.
 -/
 
 @[expose] public section

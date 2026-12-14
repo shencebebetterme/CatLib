@@ -3,6 +3,7 @@ module
 public import CatLib.Modular.WZW.LongestRibbon
 public import CatLib.HopfAlgebra.Quantum.WeightSmall
 public import CatLib.TensorCategory.Pivotal.Semisimplification
+public import CatLib.TensorCategory.Ribbon.Quotient
 
 /-! # Alcove lines in the ribbon trace quotient
 

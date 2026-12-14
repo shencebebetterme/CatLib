@@ -171,8 +171,10 @@ For `h := t.longestAction k`, every `h.line a` has the [conformal twist](Longest
 
 For A₁ the [fundamental tensor rule](A1FusionStep.lean) follows by splitting two distinct highest-weight summands. At the level wall the [string of weight `k+1`](A1Strings.lean) is simple of pivotal dimension zero and disappears under [projection](ProjectedSplitting.lean). The [path recurrence](../../FusionCategory/PathRule.lean) proves closure of the alcove support and computes every multiplicity. The [resulting ribbon fusion category](../../Models/WZW/A1Supported.lean) has exactly `k+1` simple classes. An independent [Verlinde computation](../../Models/WZW/A1Verlinde.lean) and [balancing](Premodular.lean) identify its S-matrix and prove modularity. See the [client](../../../Tests/WZWA1Quantum.lean).
 
-[Tilting](Tilting.lean) proves `modularOfAlcove`. It takes a ribbon ambient category, an additive tensor and dual closed tilting family with classified indecomposables and their dimension signs, integrable labels, and a scaled Hopf-link formula. It constructs the trace quotient and proves modularity. [FromBalancing](FromBalancing.lean) replaces the Hopf-link input by twists, dimensions and tensor splittings up to negligible summands. `Model.ofTilting` packages the resulting category in the same interface as the concrete models. [Fusion](Fusion.lean) identifies the coefficients with actual Hom-space ranks under the corresponding hypotheses.
-
 [Model.ofSurvivingClosed](../../Models/WZW/Alcove.lean) constructs a labelled modular category from closure alone. The [uniform theorem](AllTypes.lean) proves this hypothesis and the dimension formula in every finite simple type.
+
+### Comparing another ribbon category with WZW data
+
+[Fusion](Fusion.lean) identifies the quantum dimensions, dual labels and tensor multiplicities of a ribbon fusion category from its normalized Hopf-link matrix and vacuum label. Conversely, [Premodular](Premodular.lean) proves modularity from the twists, dimensions and tensor multiplicities. For computations before taking the quotient, [FromBalancing](FromBalancing.lean) derives the Hopf-link formula from a tensor decomposition with a negligible complement.
 
 The affine geometry uses the [vendored TauCeti modules](../../../vendor/TauCeti/README.md). The main mathematical references are Bakalov–Kirillov §3.3, Lusztig's *Introduction to Quantum Groups*, and Andersen–Paradowski's *Fusion categories arising from semisimple Lie algebras*.
