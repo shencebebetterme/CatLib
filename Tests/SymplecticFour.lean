@@ -1,5 +1,4 @@
-import CatLib.Models.WZW.SymplecticFour.Local
-import CatLib.Models.Ising.Witt
+import papers.PivotalAndSpherical.Symplectic
 
 open CategoryTheory CatLib WZW.SymplecticFour
 
@@ -17,3 +16,10 @@ example (p q : PivotalStructure E.C) : p = q := E_unique.elim p q
 #print axioms E_unique
 #print axioms Ising.model21Data
 #print axioms Ising.model7Data
+#print axioms S_charge
+#print axioms S_signature
+#print axioms LinWangZheng.exists_gamma
+#print axioms LinWangZheng.theorem_2_1_charge
+#print axioms LinWangZheng.theorem_2_1_no_pivot
+#print axioms LinWangZheng.theorem_2_1_of_embeddings
+#print axioms LinWangZheng.corollary_3_2_of_embeddings

@@ -26,8 +26,10 @@ theorem drinfeld_eq_one : quantumDimension ℂ (drinfeldIso i.rep).hom = 1 := by
     (fusionFPDim ℂ i.rep : ℂ) at h
   simpa only [ht, Functor.id_obj, Category.id_comp, hd, Complex.ofReal_one] using h
 
-/-- A dimension-one simple with trivial twist has trivial self-braiding. -/
-theorem self_braiding_eq_id : (β_ i.rep i.rep).hom = 𝟙 _ := by
+omit ht in
+/-- On a dimension-one simple the self-braiding scalar is the twist. -/
+theorem self_braiding_eq_twist :
+    (β_ i.rep i.rep).hom = twistScalar ℂ r i • 𝟙 _ := by
   have inv := tensorInvertible_of_fusionFPDim_sq ℂ i (by rw [hd, one_pow])
   let := inv.isEquivalence_tensorLeft
   let : Simple (i.rep ⊗ i.rep) := simple_obj (tensorLeft i.rep) i.rep
@@ -37,10 +39,15 @@ theorem self_braiding_eq_id : (β_ i.rep i.rep).hom = 𝟙 _ := by
   have tw := pivotalTwist_of_self_braiding ℂ r.toBraidingTwist.toPivotal i.rep dim a ha.symm
   change (r.θ.hom.app i.rep ≫ (drinfeldIso i.rep).hom) ≫ (drinfeldIso i.rep).inv =
     a • 𝟙 i.rep at tw
-  rw [Category.assoc, Iso.hom_inv_id, Category.comp_id, ht] at tw
-  have one : a = 1 := smul_left_injective ℂ (id_nonzero i.rep)
-    (tw.symm.trans (one_smul ℂ (𝟙 i.rep)).symm)
-  rw [← ha, one, one_smul]
+  rw [Category.assoc, Iso.hom_inv_id, Category.comp_id, ← twistScalar_smul_id ℂ r i] at tw
+  have eq := smul_left_injective ℂ (id_nonzero i.rep) tw
+  rw [← ha, eq]
+
+/-- A dimension-one simple with trivial twist has trivial self-braiding. -/
+theorem self_braiding_eq_id : (β_ i.rep i.rep).hom = 𝟙 _ := by
+  have eq : twistScalar ℂ r i = 1 := smul_left_injective ℂ (id_nonzero i.rep)
+    ((twistScalar_smul_id ℂ r i).trans (ht.trans (one_smul ℂ (𝟙 i.rep)).symm))
+  rw [pos.self_braiding_eq_twist i hd, eq, one_smul]
 
 end FusionCenter.PositiveRibbon
 end CatLib

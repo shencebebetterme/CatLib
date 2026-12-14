@@ -368,3 +368,7 @@ The ambient trace calculation allows a negligible complement in each product.
 #check CatLib.WZW.SymplecticFour.E_positive
 #check CatLib.WZW.SymplecticFour.E_invertible
 #check CatLib.WZW.SymplecticFour.E_unique
+#check CatLib.WZW.SymplecticFour.dim_eq
+#check CatLib.WZW.SymplecticFour.S_dimension
+#check CatLib.WZW.SymplecticFour.S_signature
+#check CatLib.WZW.SymplecticFour.S_charge

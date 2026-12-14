@@ -5,12 +5,13 @@ public import CatLib.TensorCategory.Pivotal.Hierarchy
 public import CatLib.TensorCategory.Semisimple.FusionConstructors
 public import papers.PivotalAndSpherical.Obstruction
 public import papers.PivotalAndSpherical.Quarter
-public import papers.PivotalAndSpherical.Witt
+public import papers.PivotalAndSpherical.Symplectic
 
 /-! # Pivotal and spherical structures on fusion categories
 
 Hanlin Lin, Yilong Wang and Hao Zheng, [Hexagon 2612.01691v2](https://hexagonmath.org/pdf/2612.01691v2),
-§1 and §3. The order-four construction is in `PivotalAndSpherical.Quarter`.
+§§1–3. The symplectic example is in `PivotalAndSpherical.Symplectic`
+and the order-four construction in `PivotalAndSpherical.Quarter`.
 
 The paper writes the half-braiding of `Y` as `X ⊗ Y ≅ Y ⊗ X`. This is the
 inverse of `Y.2.β X` in CatLib. Thus the paper uses the reversed braiding on
