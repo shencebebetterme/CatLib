@@ -20,9 +20,10 @@ set_option backward.isDefEq.respectTransparency false
 section Inspection
 variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
   [Abelian C] [Abelian D] [Linear k C] [Linear k D]
+  {V : Type*} [AddCommGroup V] [Module k V]
 
-/-- Pull back a scalar cyclic trace through a linear functor. -/
-def pullTrace (t : CyclicTrace k D k) (F : C ⥤ D) [F.Additive] [F.Linear k] : CyclicTrace k C k where
+/-- Pull back a cyclic trace through a linear functor. -/
+def pullTrace (t : CyclicTrace k D V) (F : C ⥤ D) [F.Additive] [F.Linear k] : CyclicTrace k C V where
   tr f := (t.tr (F.obj f)).comp (F.mapLinearMap k)
   cyclic u v := by
     change t.tr _ (F.map (u ≫ v)) = t.tr _ (F.map (v ≫ u))
@@ -32,7 +33,7 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 
 /-- Traces agreeing on the identities of simple strands agree on every
 coupon by cutting open a decomposition into simples. -/
-theorem trace_ext [IsAlgClosed k] [LocallyFinite k C] (t s : CyclicTrace k C k)
+theorem trace_ext [IsAlgClosed k] [LocallyFinite k C] (t s : CyclicTrace k C V)
     (e : ∀ (f : C) [Simple f], t.tr f (𝟙 f) = s.tr f (𝟙 f))
     {f : C} (hf : IsFiniteSemisimple f) (u : f ⟶ f) : t.tr f u = s.tr f u := by
   obtain ⟨n,V,hV,⟨a⟩⟩ := hf

@@ -18,7 +18,7 @@ open CategoryTheory Bicategory Gray
 
 section Trace
 variable {k : Type*} [Field k] {C : Type*} [Category* C] [Abelian C] [Linear k C]
-  (t : CyclicTrace k C k)
+  {V : Type*} [AddCommGroup V] [Module k V] (t : CyclicTrace k C V)
 
 /-- A nondegenerate trace pairing on a simple strand has nonzero dimension. -/
 theorem trace_id_ne_zero [IsAlgClosed k] [FiniteAbelianCategory k C]
