@@ -1,4 +1,4 @@
-import CatLib.HopfAlgebra.Quantum.DividedPowerSpecialization
+import CatLib.HopfAlgebra.Quantum.DividedPowerHopf
 
 /-! # Integral and specialized divided-power coproducts -/
 
@@ -18,8 +18,16 @@ example (x : integral D) (z : integral D ⊗[Coeff] integral D)
   (specializedCoproduct_apply D x).trans (deltaOnIntegral_eq D x z h)
 
 example (s : Half) (i : ι) (n : ℕ) :
-    specializedCoproduct D (dp D s i n) = specializeTensor D (deltaPower D s i n) :=
+    Coalgebra.comul (R := k) (dp D s i n) = specializeTensor D (deltaPower D s i n) :=
   (specializedCoproduct_apply D _).trans (deltaOnIntegral_eq D _ _ (tensorMap_deltaPower D s i n))
+
+example (x : integral D) :
+    HopfAlgebra.antipode k (specialize D x) = specialize D (integralAntipode D x) :=
+  specializedAntipode_apply D x
+
+example (s : Half) (i : ι) (n : ℕ) :
+    Coalgebra.counit (R := k) (dp D s i n) = if n = 0 then 1 else 0 :=
+  counit_dp D s i n
 
 #print axioms tensorMap_deltaPower
 #print axioms coproduct_integral

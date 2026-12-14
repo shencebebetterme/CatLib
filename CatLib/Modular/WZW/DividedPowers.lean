@@ -2,6 +2,7 @@ module
 
 public import CatLib.Modular.WZW.QuantumDatum
 public import CatLib.HopfAlgebra.Quantum.DividedPowerRelations
+public import CatLib.HopfAlgebra.Quantum.DividedPowerHopf
 
 /-! # The divided-power specialization at WZW parameters
 
@@ -19,6 +20,9 @@ variable (t : DynkinType) (k : ℕ)
 
 /-- Lusztig's specialization at `exp(πi/(D(k+h∨)))`. -/
 abbrev restricted := Specialized (t.quantumDatum k)
+
+theorem restricted_hasBijectiveAntipode : HasBijectiveAntipode ℂ (t.restricted k) :=
+  Lusztig.hasBijectiveAntipode (t.quantumDatum k)
 
 /-- The image of the ordinary Drinfeld–Jimbo generators inside the specialization. -/
 abbrev toRestricted : U (t.quantumDatum k) →ₐ[ℂ] t.restricted k :=
