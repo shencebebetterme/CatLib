@@ -185,6 +185,14 @@ theorem multiplicative_charge [Fintype (SimpleClass X.C)] :
   (pivotalCentralCharge_ribbon w.r
     (w.r.isModular_iff_isMugerNondegenerate.mpr X.nd)).symm.trans w.charge
 
+theorem globalFPDim (w : SpinData X (dimension 2) z) : fusionGlobalFPDim (C := X.C) ℂ = 4 := by
+  obtain ⟨s, hs⟩ := pseudoUnitary_iff_positiveRibbon.mpr ⟨w.r, w.positive rfl⟩
+  have h := w.total
+  rw [categoricalDimOfIso_independent ℂ _ s, hs] at h
+  apply Complex.ofReal_injective
+  rw [h]
+  norm_num
+
 end SpinData
 
 /-- Both signs of the Ising ribbon, with their computed simple dimensions and charges. -/

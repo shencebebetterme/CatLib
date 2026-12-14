@@ -21,5 +21,8 @@ example (p q : PivotalStructure E.C) : p = q := E_unique.elim p q
 #print axioms LinWangZheng.exists_gamma
 #print axioms LinWangZheng.theorem_2_1_charge
 #print axioms LinWangZheng.theorem_2_1_no_pivot
-#print axioms LinWangZheng.theorem_2_1_of_embeddings
-#print axioms LinWangZheng.corollary_3_2_of_embeddings
+#print axioms Ising.model21_class
+#print axioms Witt.fermionicFour_of_primitive
+#print axioms class_eq_ising_of_etale
+#print axioms LinWangZheng.theorem_2_1_of_adjoint_algebra
+#print axioms LinWangZheng.corollary_3_2_of_adjoint_algebra

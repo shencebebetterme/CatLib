@@ -93,3 +93,7 @@ public import CatLib.FusionCategory.BosonAlgebra
 #check CatLib.Witt.class_zero_of_charge_one_of_four
 #check CatLib.subsingleton_pivotal_of_trivial_invertibles
 #check CatLib.spherical_of_trivial_center_invertibles
+#check CatLib.Witt.FermionicFour.add
+#check CatLib.Witt.FermionicFour.class_eq
+#check CatLib.Witt.class_eq_of_charge_order_16
+#check CatLib.Witt.exists_four_of_etale

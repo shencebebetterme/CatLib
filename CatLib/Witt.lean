@@ -2,7 +2,8 @@ module
 
 public import CatLib.FusionCategory.Witt.ChargeInvariant
 public import CatLib.FusionCategory.Witt.ChargeObstruction
-public import CatLib.FusionCategory.Witt.DimensionFour
+public import CatLib.FusionCategory.Witt.SpinCharge
+public import CatLib.FusionCategory.Witt.HalfDimension
 public import CatLib.FusionCategory.SuperWitt.MinimalExtension
 public import CatLib.FusionCategory.SuperWitt.RelativeProduct
 

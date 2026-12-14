@@ -372,3 +372,8 @@ The ambient trace calculation allows a negligible complement in each product.
 #check CatLib.WZW.SymplecticFour.S_dimension
 #check CatLib.WZW.SymplecticFour.S_signature
 #check CatLib.WZW.SymplecticFour.S_charge
+#check CatLib.WZW.SymplecticFour.twist_eq_one_iff
+#check CatLib.WZW.SymplecticFour.adjointCarrier_half
+#check CatLib.WZW.SymplecticFour.adjointCarrier_etale
+#check CatLib.WZW.SymplecticFour.class_eq_ising_of_etale
+#check CatLib.Ising.model21_class

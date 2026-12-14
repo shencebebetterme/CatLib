@@ -2,16 +2,17 @@ module
 
 public import papers.PivotalAndSpherical.Witt
 public import papers.PivotalAndSpherical.Quarter
-public import CatLib.Models.WZW.SymplecticFour.Charge
-public import CatLib.Models.Ising.Witt
+public import CatLib.Models.WZW.SymplecticFour.Extension
 public import CatLib.NumberTheory.CyclotomicProjection
 
 /-! # The symplectic example in Theorem 2.1
 
 We take the local modules over the regular algebra of the order-two
 simple current of `W(sp₆,4)` and form the indicated Deligne product.
-The two comparison models are braided Ising categories, chosen so that
-the second is the scalar conjugate of the first.
+The diagonal fermion calculation proves the block-diagonal Witt identity.
+The center existence proof below needs a multiplication on the adjoint
+branching object. This is separate from the order-two regular algebra
+defining `E`. Neither the charge nor the no-pivot implication uses this input.
 -/
 
 @[expose] public section
@@ -69,13 +70,19 @@ theorem theorem_2_1_no_pivot (hs : σ Ising.ζ = Ising.ζ ^ 3)
     ¬ AdmitsPivotalStructure C :=
   corollary_1_2 ((D_charge hs).charge_ne_one (by norm_num)) e
 
-/-- Theorem 2.1 reduced to the two Witt identities for conformal extensions.
-Here `ambient` is CatLib's type `C₃` quantum-group model at level four. -/
-theorem theorem_2_1_of_embeddings (hs : σ Ising.ζ = Ising.ζ ^ 3)
-    (adjoint : classOf ambient = classOf (Ising.model21 σ))
-    (block : classOf (Ising.model21 σ) = 3 • classOf (Ising.model7 σ)) :
-    CenterObstruction (D σ) :=
-  centerObstruction_of_witt_zero (exampleModel_zero (witt_E.trans adjoint) block rfl) (D_charge hs)
+/-- Theorem 2.1 from the adjoint Witt identity alone. The block-diagonal
+identity follows by condensing pairs of fermions in the Ising models. -/
+theorem theorem_2_1_of_adjoint_class (hs : σ Ising.ζ = Ising.ζ ^ 3)
+    (adjoint : classOf ambient = classOf (Ising.model21 σ)) : CenterObstruction (D σ) :=
+  centerObstruction_of_witt_zero
+    (exampleModel_zero (witt_E.trans adjoint) (Ising.model21_class σ hs) rfl) (D_charge hs)
+
+/-- A commutative multiplication on the four specified summands with simple
+regular module suffices for all conclusions of Theorem 2.1. -/
+theorem theorem_2_1_of_adjoint_algebra (hs : σ Ising.ζ = Ising.ζ ^ 3)
+    [MonObj adjointCarrier] [IsCommMonObj adjointCarrier]
+    [Simple (RightModules.regular adjointCarrier)] : CenterObstruction (D σ) :=
+  theorem_2_1_of_adjoint_class hs (class_eq_ising_of_etale hs adjointCarrier_etale)
 
 /-- Corollary 3.2 from the center obstruction. The witness is the order-four
 cover of a category realizing the center. -/
@@ -85,12 +92,14 @@ theorem corollary_3_2_of_obstruction {X : Model ℂ} (h : CenterObstruction X) :
   obtain ⟨C,c,f,⟨e⟩⟩ := h.center
   exact nonspherical_of_nonpivotal (h.no_pivot e)
 
-/-- Apply the same construction to the two stated conformal Witt identities. -/
-theorem corollary_3_2_of_embeddings (hs : σ Ising.ζ = Ising.ζ ^ 3)
-    (adjoint : classOf ambient = classOf (Ising.model21 σ))
-    (block : classOf (Ising.model21 σ) = 3 • classOf (Ising.model7 σ)) :
+/-- Corollary 3.2 from the multiplication on the adjoint branching object.
+The field automorphism is supplied by cyclotomic theory. -/
+theorem corollary_3_2_of_adjoint_algebra
+    [MonObj adjointCarrier] [IsCommMonObj adjointCarrier]
+    [Simple (RightModules.regular adjointCarrier)] :
     ∃ (P : Type 1) (_ : Category.{0} P) (_ : PivotalFusionCategory ℂ P),
-      ¬ AdmitsSphericalStructure P :=
-  corollary_3_2_of_obstruction (theorem_2_1_of_embeddings hs adjoint block)
+      ¬ AdmitsSphericalStructure P := by
+  obtain ⟨σ,hs⟩ := exists_gamma
+  exact corollary_3_2_of_obstruction (theorem_2_1_of_adjoint_algebra hs)
 
 end CatLib.LinWangZheng
