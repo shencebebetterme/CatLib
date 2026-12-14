@@ -954,6 +954,16 @@ end
 #print axioms Disk.Table.periods
 #print axioms Sphere.ordered_of_tables
 #print axioms Palcoux.central_bounds_of_attachments
+#print axioms Disk.empty_slot
+#print axioms Disk.change4
+#print axioms Disk.cancel0
+#print axioms Disk.cancel1
+#print axioms Disk.cancel2
+#print axioms Disk.cancel3
+#print axioms Disk.cut
+#print axioms Disk.pentagon_of_positive
+#print axioms Disk.cyclic_of_positive
+#print axioms Disk.Table.coherent_of_chambers
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

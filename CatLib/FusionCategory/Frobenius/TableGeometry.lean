@@ -1,6 +1,6 @@
 module
 
-public import CatLib.FusionCategory.Frobenius.TablePeriods
+public import CatLib.FusionCategory.Frobenius.DiskChambers
 public import CatLib.FusionCategory.Frobenius.MatchedGeometry
 
 /-! # The geometric input using one slice per partition -/
@@ -25,7 +25,8 @@ local notation "N" => ribbonTwistLevel r
 open Boundary
 
 /-- One attachment per ordered decomposition, covering the four-point
-slices up to conjugation. The choices must satisfy the pentagon. -/
+slices up to conjugation. The choices must satisfy cyclic antisymmetry and the
+pentagon for nonempty slots of the specified total content. -/
 def TableGeometry : Prop :=
   ∀ {C : Type} [SmallCategory C] [FusionCategory ℂ C] [BraidedCategory C]
     (e : FusionProduct ℂ M M ≌ C) [e.functor.Linear ℂ]
@@ -38,7 +39,7 @@ def TableGeometry : Prop :=
       (pulledTwist e.inverse (reverseProductTwist ℂ M r))
       (content w ∘ (Fintype.equivFin (SimpleClass M)).symm)
       (onDiagonal M r w) D (orderedMap N w),
-      L.Coherent (pulledTwist e.inverse (reverseProductTwist ℂ M r)).toPivotal
+      L.Chambers (pulledTwist e.inverse (reverseProductTwist ℂ M r)).toPivotal
         (ribbonTwistLevel_pos r)
 
 theorem ordered_of_tables (h : TableGeometry M r) :
@@ -49,7 +50,8 @@ theorem ordered_of_tables (h : TableGeometry M r) :
   refine ⟨⟨C,cat,fus,br,e,hl,hb,hi,p,D,l,?_⟩,⟨l,fun n w hw => (data n w hw).1⟩⟩
   intro n w _ hw
   obtain ⟨ss,det,L,hL⟩ := data n w hw
-  exact ⟨det,L.periods p (ribbonTwistLevel_pos r) det ss hL⟩
+  exact ⟨det,L.periods p (ribbonTwistLevel_pos r) det ss
+    (L.coherent_of_chambers p (ribbonTwistLevel_pos r) hL)⟩
 
 end CatLib.Frobenius.Sphere
 

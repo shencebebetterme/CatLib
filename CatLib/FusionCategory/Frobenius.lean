@@ -135,8 +135,12 @@ public import CatLib.FusionCategory.Frobenius.DirectedInputs
 public import CatLib.FusionCategory.Frobenius.DirectedTangle
 public import CatLib.FusionCategory.Frobenius.DiskAssembly
 public import CatLib.FusionCategory.Frobenius.DiskAttachment
+public import CatLib.FusionCategory.Frobenius.DiskCancel
+public import CatLib.FusionCategory.Frobenius.DiskChambers
+public import CatLib.FusionCategory.Frobenius.DiskChange
 public import CatLib.FusionCategory.Frobenius.DiskChart
 public import CatLib.FusionCategory.Frobenius.DiskColumns
+public import CatLib.FusionCategory.Frobenius.DiskCut
 public import CatLib.FusionCategory.Frobenius.DiskFaces
 public import CatLib.FusionCategory.Frobenius.DiskFixed
 public import CatLib.FusionCategory.Frobenius.DiskInertia
@@ -147,6 +151,7 @@ public import CatLib.FusionCategory.Frobenius.DiskPieces
 public import CatLib.FusionCategory.Frobenius.DiskSlots
 public import CatLib.FusionCategory.Frobenius.DiskSystem
 public import CatLib.FusionCategory.Frobenius.DiskTable
+public import CatLib.FusionCategory.Frobenius.DiskUnit
 public import CatLib.FusionCategory.Frobenius.DualBlock
 public import CatLib.FusionCategory.Frobenius.DualCoordinate
 public import CatLib.FusionCategory.Frobenius.DualDisk
@@ -361,6 +366,7 @@ public import CatLib.FusionCategory.Frobenius.PolarizationBound
 public import CatLib.FusionCategory.Frobenius.PortArities
 public import CatLib.FusionCategory.Frobenius.PortModels
 public import CatLib.FusionCategory.Frobenius.PositiveBraid
+public import CatLib.FusionCategory.Frobenius.PositivePentagon
 public import CatLib.FusionCategory.Frobenius.PresentationCover
 public import CatLib.FusionCategory.Frobenius.PresentationEstimate
 public import CatLib.FusionCategory.Frobenius.PresentedCoherence

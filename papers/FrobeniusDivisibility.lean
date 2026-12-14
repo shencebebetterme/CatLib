@@ -1037,6 +1037,16 @@ representing object and central action. The scalar lifts follow from
 #check Disk.Table.periods
 #check Sphere.ordered_of_tables
 #check Palcoux.central_bounds_of_attachments
+#check Disk.empty_slot
+#check Disk.change4
+#check Disk.cancel0
+#check Disk.cancel1
+#check Disk.cancel2
+#check Disk.cancel3
+#check Disk.cut
+#check Disk.pentagon_of_positive
+#check Disk.cyclic_of_positive
+#check Disk.Table.coherent_of_chambers
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace
