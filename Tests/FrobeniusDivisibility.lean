@@ -1206,6 +1206,15 @@ end
 #print axioms Disk.relations_of_five
 #print axioms Sphere.coherent_of_five
 #print axioms Palcoux.central_bounds_of_five_cuts
+#print axioms Disk.Reads.correction
+#print axioms Disk.Reads.step
+#print axioms Disk.telescoping
+#print axioms Disk.basisTest_iff
+#print axioms Disk.Cuts.conjugate_loops
+#print axioms Disk.cutTests_iff
+#print axioms Disk.fivePeriods_iff_tests
+#print axioms Disk.readAt_unique
+#print axioms Disk.reads_iff_entry
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

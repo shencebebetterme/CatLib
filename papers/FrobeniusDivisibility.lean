@@ -1295,6 +1295,15 @@ representing object and central action. The scalar lifts follow from
 #check Disk.relations_of_five
 #check Sphere.coherent_of_five
 #check Palcoux.central_bounds_of_five_cuts
+#check Disk.Reads.correction
+#check Disk.Reads.step
+#check Disk.telescoping
+#check Disk.basisTest_iff
+#check Disk.Cuts.conjugate_loops
+#check Disk.cutTests_iff
+#check Disk.fivePeriods_iff_tests
+#check Disk.readAt_unique
+#check Disk.reads_iff_entry
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

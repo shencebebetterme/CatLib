@@ -248,6 +248,10 @@ public import CatLib.FusionCategory.Frobenius.FiniteSemisimple
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
 public import CatLib.FusionCategory.Frobenius.FirstPanels
 public import CatLib.FusionCategory.Frobenius.FischerPairing
+public import CatLib.FusionCategory.Frobenius.FiveBasis
+public import CatLib.FusionCategory.Frobenius.FiveCancellation
+public import CatLib.FusionCategory.Frobenius.FiveConjugate
+public import CatLib.FusionCategory.Frobenius.FiveFinite
 public import CatLib.FusionCategory.Frobenius.FiveGeometry
 public import CatLib.FusionCategory.Frobenius.FivePeriods
 public import CatLib.FusionCategory.Frobenius.FixedColumn
@@ -446,6 +450,9 @@ public import CatLib.FusionCategory.Frobenius.PathEntries
 public import CatLib.FusionCategory.Frobenius.PathGeometry
 public import CatLib.FusionCategory.Frobenius.PathTransport
 public import CatLib.FusionCategory.Frobenius.PeriodCoordinates
+public import CatLib.FusionCategory.Frobenius.PeriodCorrection
+public import CatLib.FusionCategory.Frobenius.PeriodDifferences
+public import CatLib.FusionCategory.Frobenius.PeriodMatch
 public import CatLib.FusionCategory.Frobenius.PeriodMatching
 public import CatLib.FusionCategory.Frobenius.PeriodSupport
 public import CatLib.FusionCategory.Frobenius.PeriodicAlgebra
