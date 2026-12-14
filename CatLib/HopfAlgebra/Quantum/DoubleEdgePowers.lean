@@ -16,7 +16,7 @@ open Finset
 set_option backward.isDefEq.respectTransparency false
 variable {k ι : Type} [Field k] (D : Datum k ι) (s : Half) (i j : ι)
 
-private theorem product_power {R : Type} [Ring R] [Algebra k R]
+theorem product_power {R : Type} [Ring R] [Algebra k R]
     (q : kˣ) (z h : R) (he : h*z = weight q 2 • (z*h)) (n : ℕ) :
     (z*h)^n = weight q ((n-1)*n : ℤ) • (z^n * h^n) := by
   have e : h*z = weight q⁻¹ (-2) • (z*h) := by rw [weight_inv, neg_neg, he]
@@ -58,7 +58,7 @@ theorem offImage_pow (hij : i ≠ j) (n : ℕ) :
       (relation D s i j hij) he n (hn _), smul_comm]
   rfl
 
-private theorem scalar (n : ℕ) :
+theorem scalar (n : ℕ) :
     (-selfScale D s i * weight q 2)^n * weight q ((n-1)*n : ℤ) =
       (-weight q ((match s with | .pos => 1 | .neg => -1) + n))^n := by
   have hw : weight q ((n-1)*n : ℤ) = weight q ((n : ℤ)-1) ^ n := by
