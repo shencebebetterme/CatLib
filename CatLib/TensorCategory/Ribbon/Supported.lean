@@ -1,6 +1,9 @@
 module
 
-public import CatLib.TensorCategory.Ribbon.AlcoveRibbon
+public import CatLib.TensorCategory.Ribbon.FullSubcategory
+public import CatLib.TensorCategory.Ribbon.Hierarchy
+public import CatLib.TensorCategory.Ribbon.MonodromyTrace
+public import CatLib.TensorCategory.Semisimple.FusionConstructors
 public import CatLib.TensorCategory.Semisimple.GradingSupport
 public import CatLib.CategoryTheory.Semisimple.SchurGenerators
 

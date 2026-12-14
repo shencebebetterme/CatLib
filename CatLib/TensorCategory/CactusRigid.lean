@@ -3,7 +3,7 @@ module
 public import CatLib.TensorCategory.Cactus
 public import CatLib.FusionCategory.Center.Rigid
 public import CatLib.CategoryTheory.Monoidal.Duality.MapPairing
-public import CatLib.TensorCategory.Ribbon.AlcoveRibbon
+public import CatLib.TensorCategory.Ribbon.FullSubcategory
 
 /-! # Dual closure of the braided subcategory of a cactus crossing
 

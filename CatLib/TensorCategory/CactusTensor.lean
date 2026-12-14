@@ -2,6 +2,7 @@ module
 
 public import CatLib.TensorCategory.CactusRigid
 public import CatLib.TensorCategory.FiniteSubcategory
+public import CatLib.CategoryTheory.Semisimple.SchurGenerators
 
 /-! # Tensor categories of good objects for a cactus crossing
 

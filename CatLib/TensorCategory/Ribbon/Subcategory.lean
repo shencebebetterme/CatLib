@@ -1,7 +1,9 @@
 module
 
 public import CatLib.TensorCategory.Ribbon.Generated
+public import CatLib.TensorCategory.Ribbon.Hierarchy
 public import CatLib.TensorCategory.FiniteSubcategory
+public import CatLib.CategoryTheory.Semisimple.SchurGenerators
 
 /-! # The abelian ribbon subcategory of a balanced tensor category
 
