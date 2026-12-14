@@ -78,6 +78,13 @@ theorem theorem11_of_marked_lifts (h : RecoupledCenter.AllMarkedInputs) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   RecoupledCenter.marked_divisibility h C s X u
 
+/-- The diagonal wires, including all the joins, are constructed from
+the graded lattice. The remaining local inputs are the half-braidings
+and duality lifts for the fixed exterior presentations. -/
+theorem theorem11_of_structural_inputs (h : RecoupledCenter.AllStructuralInputs) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  RecoupledCenter.structural_divisibility h C s X u
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -699,6 +706,21 @@ representing object and central action. The scalar lifts follow from
 #check CentralLift.good_tensor
 #check CentralLift.good_join
 #check CentralLift.steps
+#check CentralLift.good_split
+#check CentralLift.good_entrance
+#check CentralLift.good_exit
+#check CentralLift.fitted
+#check FusionTree.SumFrame.cross_hom
+#check FusionTree.SumFrame.cross_inv
+#check FusionTree.SumFrame.twist_word
+#check FusionTree.SumFrame.twist_sum
+#check FusionTree.SumFrame.mapped_drinfeld
+#check BraidCoordinates.crossings
+#check BraidCoordinates.twist_leaf
+#check BraidCoordinates.twist
+#check RecoupledCenter.pivot
+#check RecoupledCenter.marked_targets
+#check RecoupledCenter.structural_divisibility
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

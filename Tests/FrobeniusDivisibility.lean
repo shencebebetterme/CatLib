@@ -41,6 +41,10 @@ example (h : RecoupledCenter.AllInputs) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_target_presentations s X u h
 
+example (h : RecoupledCenter.AllStructuralInputs) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_structural_inputs s X u h
+
 example [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_braided s X u
@@ -70,6 +74,7 @@ end
 #print axioms Palcoux.theorem11_of_center_inputs
 #print axioms Palcoux.theorem11_of_target_presentations
 #print axioms Palcoux.theorem11_of_marked_lifts
+#print axioms Palcoux.theorem11_of_structural_inputs
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -636,6 +641,21 @@ end
 #print axioms CentralLift.good_tensor
 #print axioms CentralLift.good_join
 #print axioms CentralLift.steps
+#print axioms CentralLift.good_split
+#print axioms CentralLift.good_entrance
+#print axioms CentralLift.good_exit
+#print axioms CentralLift.fitted
+#print axioms FusionTree.SumFrame.cross_hom
+#print axioms FusionTree.SumFrame.cross_inv
+#print axioms FusionTree.SumFrame.twist_word
+#print axioms FusionTree.SumFrame.twist_sum
+#print axioms FusionTree.SumFrame.mapped_drinfeld
+#print axioms BraidCoordinates.crossings
+#print axioms BraidCoordinates.twist_leaf
+#print axioms BraidCoordinates.twist
+#print axioms RecoupledCenter.pivot
+#print axioms RecoupledCenter.marked_targets
+#print axioms RecoupledCenter.structural_divisibility
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved
