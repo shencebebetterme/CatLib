@@ -22,7 +22,8 @@ attribute [local instance] projectedTensorCategory Abelian.hasFiniteBiproducts
 variable {t : DynkinType} {k : ℕ} (h : t.LongestAction k)
   (hw : ∀ a : Weight t k, a.HasAlcoveCharacter)
 
-local instance (priority := high) : Abelian h.AmbientQuotient := h.projectedTensorCategory.abelian
+local instance (priority := high) fundamentalQuotientAbelian : Abelian h.AmbientQuotient :=
+  h.projectedTensorCategory.abelian
 
 theorem fundamental_generates : h.Generates hw (t.fundamental k) :=
   h.generates_of_additive hw _ (Weight.fundamental_generates t k) Weight.retract_sum

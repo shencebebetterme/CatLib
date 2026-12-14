@@ -22,7 +22,8 @@ attribute [local instance] projectedTensorCategory
 variable {t : DynkinType} {k : ℕ} (h : t.LongestAction k)
   (hw : ∀ a : Weight t k, a.HasAlcoveCharacter) {I : Type*} (g : I → Weight t k)
 
-local instance (priority := high) : Abelian h.AmbientQuotient := h.projectedTensorCategory.abelian
+local instance (priority := high) generatorQuotientAbelian : Abelian h.AmbientQuotient :=
+  h.projectedTensorCategory.abelian
 
 /-- Every projected simple is a summand of a tensor word in the indicated lines. -/
 def Generates : Prop := ∀ a, ∃ w : List I, Nonempty (Retract (h.projectedAlcove hw a)
