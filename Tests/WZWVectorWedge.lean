@@ -1,4 +1,4 @@
-import CatLib.Modular.WZW.VectorWedge
+import CatLib.Modular.WZW.ExceptionalWedge
 
 /-! # Simple highest modules from quantum exterior tensors -/
 
@@ -20,9 +20,16 @@ example : Realizable ((DynkinType.C 4).quantumDatum 1) (Pi.single 3 1) :=
 example : Realizable ((DynkinType.D 5).quantumDatum 2) (Pi.single 2 1) :=
   DynkinType.realizable_fundamental_D (by decide) (by decide) _
 
+example (a : Weight .E₆ k) : a.highestVector ≠ 0 := a.highestVector_ne_zero_E₆
+
+example (a : Weight .E₇ k) (h₁ : a.val 1 = 0) (h₂ : a.val 2 = 0) :
+    Realizable (DynkinType.E₇.quantumDatum k) a.val := a.realizable_E₇_of_support h₁ h₂
+
 #print axioms QuantumGroup.MinusculeOrbit.wedge_pair
 #print axioms QuantumGroup.MinusculeOrbit.VectorChain.highest
 #print axioms Weight.highestVector_ne_zero_C
 #print axioms Weight.highestVector_ne_zero_D
 #print axioms Weight.exists_simple_C
 #print axioms Weight.exists_simple_D
+#print axioms Weight.exists_simple_E₆
+#print axioms Weight.realizable_E₇_of_support

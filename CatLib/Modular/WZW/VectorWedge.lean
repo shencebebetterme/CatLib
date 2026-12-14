@@ -24,24 +24,24 @@ variable (t : DynkinType) {k : ℕ}
 
 /-- Wedge the first vector module up to a given node. Only the rows strictly
 before the endpoint have to be those of the linear chain. -/
-theorem realizable_chain (i : Fin t.rank) (hk : 1 ≤ k)
-    (hc : t.comark ⟨0,t.rank_pos⟩ = 1) (hm : t.dualMark ⟨0,t.rank_pos⟩ = 1)
-    (hA : ∀ l, l < i → ∀ j, t.cartan l j =
+theorem realizable_chain_permuted (π : Equiv.Perm (Fin t.rank)) (i : Fin t.rank) (hk : 1 ≤ k)
+    (hc : t.comark (π ⟨0,t.rank_pos⟩) = 1) (hm : t.dualMark (π ⟨0,t.rank_pos⟩) = 1)
+    (hA : ∀ l, l < i → ∀ j, t.cartan (π l) (π j) =
       if j = l then 2 else if l.val + 1 = j.val ∨ j.val + 1 = l.val then -1 else 0)
-    (hd : ∀ l, l < i → t.d l = 1) : Realizable (t.quantumDatum k) (Pi.single i 1) := by
-  let z : Fin t.rank := ⟨0,t.rank_pos⟩
+    (hd : ∀ l, l < i → t.d (π l) = 1) : Realizable (t.quantumDatum k) (Pi.single (π i) 1) := by
+  let z : Fin t.rank := π ⟨0,t.rank_pos⟩
   let b : Weight t k := ⟨Pi.single z 1, by
     simpa [level, Pi.single_apply, z, hc] using hk⟩
   have hb : b.IsMinuscule := by
     rw [b.minuscule_iff]
     simp [Weight.dualLevel, b, Pi.single_apply, z, hm]
-  have h : (b.minusculeOrbit hb).VectorChain (t.quantumDatum k) i b.orbitTop := by
+  have h : (b.minusculeOrbit hb).VectorChain (t.quantumDatum k) π i b.orbitTop := by
     refine ⟨?_,hA,?_⟩
     · intro j
       rw [b.minusculeOrbit_top]
-      simp [b, z, Pi.single_apply, Fin.ext_iff]
+      simp [b, z, Pi.single_apply, π.injective.eq_iff, Fin.ext_iff]
     · intro l hl
-      change t.q k ^ t.d l = t.q k
+      change t.q k ^ t.d (π l) = t.q k
       rw [hd l hl, pow_one]
   exact h.realizable
 
@@ -50,14 +50,14 @@ variable {n : ℕ}
 /-- The quantum exterior tensors realize all fundamental weights of C. -/
 theorem realizable_fundamental_C (hn : 2 ≤ n) (hk : 1 ≤ k) (i : Fin n) :
     Realizable ((C n hn).quantumDatum k) (Pi.single i 1) := by
-  apply (C n hn).realizable_chain i hk rfl
+  apply (C n hn).realizable_chain_permuted (Equiv.refl _) i hk rfl
   · simp [dualMark, dualNode, langlandsDual, mark, comark, corootScale, d,
       lacing, show 1 ≠ n by omega]
   · intro l hl j
-    simp only [cartan, CartanMatrix.C, Matrix.of_apply, rank] at *
+    simp only [cartan, CartanMatrix.C, Matrix.of_apply, rank, Equiv.refl_apply] at *
     grind
   · intro l hl
-    simp only [d, rank] at *
+    simp only [d, rank, Equiv.refl_apply] at *
     rw [ite_eq_right (by omega)]
 
 /-- In D the two spin nodes use their minuscule modules. The other
@@ -73,11 +73,11 @@ theorem realizable_fundamental_D (hn : 4 ≤ n) (hk : 1 ≤ k) (i : Fin n) :
     change (∑ j : Fin n, (D n hn).dualMark j * (Pi.single i 1 : Fin n → ℕ) j) ≤ 1
     simp [Pi.single_apply, dualMark, dualNode, langlandsDual, mark, comark, hi,
       corootScale, d, lacing]
-  apply (D n hn).realizable_chain i hk
+  apply (D n hn).realizable_chain_permuted (Equiv.refl _) i hk
   · simp [comark]
   · simp [dualMark, dualNode, langlandsDual, mark, comark, corootScale, d, lacing]
   · intro l hl j
-    simp only [cartan, CartanMatrix.D, Matrix.of_apply, rank] at *
+    simp only [cartan, CartanMatrix.D, Matrix.of_apply, rank, Equiv.refl_apply] at *
     grind
   · exact fun _ _ => rfl
 
