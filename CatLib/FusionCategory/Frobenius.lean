@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Frobenius.ActivePeriods
+public import CatLib.FusionCategory.Frobenius.AdaptedSection
 public import CatLib.FusionCategory.Frobenius.AdjointDual
 public import CatLib.FusionCategory.Frobenius.AdjointTrace
 public import CatLib.FusionCategory.Frobenius.AlternateInput
@@ -60,6 +61,8 @@ public import CatLib.FusionCategory.Frobenius.CentralSplit
 public import CatLib.FusionCategory.Frobenius.CentralStructural
 public import CatLib.FusionCategory.Frobenius.CentralTensor
 public import CatLib.FusionCategory.Frobenius.CentralWiring
+public import CatLib.FusionCategory.Frobenius.ChamberCancellation
+public import CatLib.FusionCategory.Frobenius.ChamberSection
 public import CatLib.FusionCategory.Frobenius.ChangeCrossing
 public import CatLib.FusionCategory.Frobenius.ChangeDuality
 public import CatLib.FusionCategory.Frobenius.ChangeEntries
@@ -68,6 +71,7 @@ public import CatLib.FusionCategory.Frobenius.CharacterPlace
 public import CatLib.FusionCategory.Frobenius.CharacterTransfer
 public import CatLib.FusionCategory.Frobenius.ClearComparison
 public import CatLib.FusionCategory.Frobenius.ClearPoint
+public import CatLib.FusionCategory.Frobenius.ClosedIntegral
 public import CatLib.FusionCategory.Frobenius.ClosedResidue
 public import CatLib.FusionCategory.Frobenius.CoefficientModule
 public import CatLib.FusionCategory.Frobenius.CoefficientSection
@@ -268,6 +272,7 @@ public import CatLib.FusionCategory.Frobenius.FrameSemisimple
 public import CatLib.FusionCategory.Frobenius.FrameSpecialization
 public import CatLib.FusionCategory.Frobenius.FrameTransport
 public import CatLib.FusionCategory.Frobenius.FramedPeriods
+public import CatLib.FusionCategory.Frobenius.FramedPullback
 public import CatLib.FusionCategory.Frobenius.FramedSlots
 public import CatLib.FusionCategory.Frobenius.FramedWords
 public import CatLib.FusionCategory.Frobenius.FrontContraction
@@ -288,6 +293,8 @@ public import CatLib.FusionCategory.Frobenius.GeneratedTwist
 public import CatLib.FusionCategory.Frobenius.GeneratorAction
 public import CatLib.FusionCategory.Frobenius.GeneratorSplitting
 public import CatLib.FusionCategory.Frobenius.GeneratorTest
+public import CatLib.FusionCategory.Frobenius.GluingTransport
+public import CatLib.FusionCategory.Frobenius.GodfardInputs
 public import CatLib.FusionCategory.Frobenius.GradedCoherence
 public import CatLib.FusionCategory.Frobenius.GradedDuality
 public import CatLib.FusionCategory.Frobenius.GradedHomology
@@ -327,6 +334,7 @@ public import CatLib.FusionCategory.Frobenius.IntervalGeneration
 public import CatLib.FusionCategory.Frobenius.IntervalInfinity
 public import CatLib.FusionCategory.Frobenius.IntervalOverlap
 public import CatLib.FusionCategory.Frobenius.IntervalProduct
+public import CatLib.FusionCategory.Frobenius.IntervalSection
 public import CatLib.FusionCategory.Frobenius.IntervalSlide
 public import CatLib.FusionCategory.Frobenius.IntervalTwists
 public import CatLib.FusionCategory.Frobenius.InvariantFiniteness
@@ -389,6 +397,7 @@ public import CatLib.FusionCategory.Frobenius.MarkedPowers
 public import CatLib.FusionCategory.Frobenius.MarkedRows
 public import CatLib.FusionCategory.Frobenius.MarkedTests
 public import CatLib.FusionCategory.Frobenius.MarkedTrace
+public import CatLib.FusionCategory.Frobenius.MarkingAverage
 public import CatLib.FusionCategory.Frobenius.MatchedGeometry
 public import CatLib.FusionCategory.Frobenius.MatrixAverage
 public import CatLib.FusionCategory.Frobenius.MatrixCrossing
@@ -412,6 +421,7 @@ public import CatLib.FusionCategory.Frobenius.MotionTransport
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.NaturalPeriod
 public import CatLib.FusionCategory.Frobenius.NormalRestriction
+public import CatLib.FusionCategory.Frobenius.NormalizedBoundary
 public import CatLib.FusionCategory.Frobenius.NormalizedVertices
 public import CatLib.FusionCategory.Frobenius.NumberedFrames
 public import CatLib.FusionCategory.Frobenius.OddTensor
@@ -452,6 +462,7 @@ public import CatLib.FusionCategory.Frobenius.PathTransport
 public import CatLib.FusionCategory.Frobenius.PeriodCoordinates
 public import CatLib.FusionCategory.Frobenius.PeriodCorrection
 public import CatLib.FusionCategory.Frobenius.PeriodDifferences
+public import CatLib.FusionCategory.Frobenius.PeriodExtension
 public import CatLib.FusionCategory.Frobenius.PeriodMatch
 public import CatLib.FusionCategory.Frobenius.PeriodMatching
 public import CatLib.FusionCategory.Frobenius.PeriodSupport
@@ -510,6 +521,7 @@ public import CatLib.FusionCategory.Frobenius.RootDistances
 public import CatLib.FusionCategory.Frobenius.RowTransport
 public import CatLib.FusionCategory.Frobenius.ScaleStabilizer
 public import CatLib.FusionCategory.Frobenius.ScaledPoints
+public import CatLib.FusionCategory.Frobenius.SectionExchange
 public import CatLib.FusionCategory.Frobenius.SelectedChains
 public import CatLib.FusionCategory.Frobenius.SemisimpleBlocks
 public import CatLib.FusionCategory.Frobenius.SeparateColumns
