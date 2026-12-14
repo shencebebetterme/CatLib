@@ -1,6 +1,7 @@
 module
 
 public import CatLib.Modular.WZW.HighestLine
+public import CatLib.HopfAlgebra.Quantum.RealizedSimple
 public import Mathlib.LinearAlgebra.Isomorphisms
 
 /-! # Simple graded modules with a prescribed WZW highest weight
@@ -116,9 +117,9 @@ theorem label_eq_of_iso [Simple Y] {b : Weight t k} (hx : GradedHighest a.val X 
 variable (ha : Realizable (t.quantumDatum k) a.val)
 
 /-- A chosen representative of the simple module of highest weight `a`. -/
-def simpleModule : t.WeightModules k := (a.exists_simple_of_realizable ha).choose
+abbrev simpleModule : t.WeightModules k := ha.simpleModule
 
-instance simple_simpleModule : Simple (a.simpleModule ha) := (a.exists_simple_of_realizable ha).choose_spec.1
+theorem simple_simpleModule : Simple (a.simpleModule ha) := ha.simple_simpleModule
 
 /-- The distinguished highest vector of the chosen representative. -/
 def simpleVector : (a.simpleModule ha).obj.V := (a.exists_simple_of_realizable ha).choose_spec.2.choose
