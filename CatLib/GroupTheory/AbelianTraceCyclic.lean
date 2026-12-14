@@ -47,32 +47,21 @@ theorem quadratic_zpow (q : quadraticForms G A) (x : G) (n : ℤ) :
     change _ = _ ^ (-(↑(n+1) : ℤ) * -(↑(n+1) : ℤ))
     rw [neg_mul_neg, ← Nat.cast_mul, zpow_natCast]
 
-private theorem zpow_eq_of_sub {a : A} {n m : ℤ} (h : a^(n-m) = 1) : a^n = a^m := by
-  rwa [zpow_sub, mul_inv_eq_one] at h
-
-/-- Trace is surjective for every cyclic grading group, including even order. -/
-theorem exists_cocycle_of_cyclic [IsCyclic G] (q : quadraticForms G A) :
-    ∃ v : cocycles G A, ∀ x, v.val.2 x x = q.val x := by
-  classical
-  obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := G)
-  choose l hl using (fun x => Subgroup.mem_zpowers_iff.mp (hg x))
-  let N : ℤ := orderOf g
-  let p := q.val g
+/-- Lift a cyclic degree to integers by `l`. For `d y z = l y + l z - l (y*z)`
+the crossing is `p^(l x * l y)` and the associator is `p^(l x * d y z)`.
+The two period conditions also allow even order and a nontrivial associator. -/
+def ofCyclicLift (N : ℤ) (l : G → ℤ) (p : A)
+    (sq : p^(N*N) = 1) (twice : p^(2*N) = 1)
+    (dvd : ∀ x y, N ∣ l x + l y - l (x*y)) : cocycles G A := by
   let d x y := l x + l y - l (x*y)
-  have eqN : g^N = 1 := by simp [N, pow_orderOf_eq_one]
-  have sq : p^(N*N) = 1 := by rw [← quadratic_zpow, eqN, quadratic_one]
-  have twice : p^(2*N) = 1 := by
-    rw [zpow_mul, zpow_ofNat, pow_two, ← bilinear_self, ← map_zpow, eqN, map_one]
-  have dvd (x y : G) : N ∣ d x y := by
-    apply orderOf_dvd_iff_zpow_eq_one.mpr
-    simp [d, zpow_sub, zpow_add, hl]
+  change ∀ x y, N ∣ d x y at dvd
   let w x y z := p^(l x * d y z)
   let c x y := p^(l x * l y)
-  refine ⟨⟨(w,c), ⟨?_, ?_, ?_⟩⟩, fun x => ?_⟩
+  refine ⟨(w,c), ⟨?_, ?_, ?_⟩⟩
   · intro x y z t
     change w (x*y) z t * w x y (z*t) = w x y z * w x (y*z) t * w y z t
     simp only [w, ← zpow_add]
-    apply zpow_eq_of_sub
+    rw [← mul_inv_eq_one, ← zpow_sub]
     have e : (l (x*y) * d z t + l x * d y (z*t)) -
         (l x * d y z + l x * d (y*z) t + l y * d z t) = -(d x y * d z t) := by
       simp only [d, mul_assoc]; ring
@@ -87,12 +76,29 @@ theorem exists_cocycle_of_cyclic [IsCyclic G] (q : quadraticForms G A) :
   · intro x y z
     change (w z x y)⁻¹ * c (x*y) z * (w x y z)⁻¹ = c x z * (w x z y)⁻¹ * c y z
     simp only [w, c, ← zpow_neg, ← zpow_add]
-    apply zpow_eq_of_sub
+    rw [← mul_inv_eq_one, ← zpow_sub]
     have e : (-(l z*d x y) + l (x*y)*l z + -(l x*d y z)) -
         (l x*l z + -(l x*d z y) + l y*l z) = -2*l z*d x y := by
       simp only [d, mul_comm z y]; ring
     obtain ⟨a, ha⟩ := dvd x y
     rw [e, ha, show -2*l z*(N*a) = (2*N)*-(l z*a) by ring, zpow_mul, twice, one_zpow]
-  · exact ((quadratic_zpow q g (l x)).symm.trans (congrArg q.val (hl x)))
+
+/-- Trace is surjective for every cyclic grading group, including even order. -/
+theorem exists_cocycle_of_cyclic [IsCyclic G] (q : quadraticForms G A) :
+    ∃ v : cocycles G A, ∀ x, v.val.2 x x = q.val x := by
+  classical
+  obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := G)
+  choose l hl using (fun x => Subgroup.mem_zpowers_iff.mp (hg x))
+  let N : ℤ := orderOf g
+  let p := q.val g
+  have eqN : g^N = 1 := by simp [N, pow_orderOf_eq_one]
+  have sq : p^(N*N) = 1 := by rw [← quadratic_zpow, eqN, quadratic_one]
+  have twice : p^(2*N) = 1 := by
+    rw [zpow_mul, zpow_ofNat, pow_two, ← bilinear_self, ← map_zpow, eqN, map_one]
+  have dvd (x y : G) : N ∣ l x + l y - l (x*y) := by
+    apply orderOf_dvd_iff_zpow_eq_one.mpr
+    simp [zpow_sub, zpow_add, hl]
+  exact ⟨ofCyclicLift N l p sq twice dvd, fun x =>
+    (quadratic_zpow q g (l x)).symm.trans (congrArg q.val (hl x))⟩
 
 end CatLib.AbelianThreeCocycle
