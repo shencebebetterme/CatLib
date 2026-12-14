@@ -178,6 +178,8 @@ public import CatLib.FusionCategory.Frobenius.FrontContraction
 public import CatLib.FusionCategory.Frobenius.FrontSection
 public import CatLib.FusionCategory.Frobenius.FrontStrand
 public import CatLib.FusionCategory.Frobenius.FullComparison
+public import CatLib.FusionCategory.Frobenius.FullPeriod
+public import CatLib.FusionCategory.Frobenius.FullTwist
 public import CatLib.FusionCategory.Frobenius.FusionTree
 public import CatLib.FusionCategory.Frobenius.GaugeAscent
 public import CatLib.FusionCategory.Frobenius.GaugeData
@@ -386,6 +388,10 @@ public import CatLib.FusionCategory.Frobenius.SourcePlace
 public import CatLib.FusionCategory.Frobenius.SourceWiring
 public import CatLib.FusionCategory.Frobenius.SpecializedMatrices
 public import CatLib.FusionCategory.Frobenius.Specializes
+public import CatLib.FusionCategory.Frobenius.SphereBlock
+public import CatLib.FusionCategory.Frobenius.SphereGeometry
+public import CatLib.FusionCategory.Frobenius.SphereGroup
+public import CatLib.FusionCategory.Frobenius.SphereTwist
 public import CatLib.FusionCategory.Frobenius.SphericalPlace
 public import CatLib.FusionCategory.Frobenius.StageWords
 public import CatLib.FusionCategory.Frobenius.StrongFrobenius
@@ -419,6 +425,7 @@ public import CatLib.FusionCategory.Frobenius.TensorPacking
 public import CatLib.FusionCategory.Frobenius.TensorPartner
 public import CatLib.FusionCategory.Frobenius.TensorPorts
 public import CatLib.FusionCategory.Frobenius.TensorStages
+public import CatLib.FusionCategory.Frobenius.ThreeMarks
 public import CatLib.FusionCategory.Frobenius.TraceInsertion
 public import CatLib.FusionCategory.Frobenius.TracedBraids
 public import CatLib.FusionCategory.Frobenius.TreeBasis
