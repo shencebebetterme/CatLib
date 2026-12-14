@@ -11,15 +11,16 @@ with evaluation can be checked after applying the faithful functor.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.RibbonStructure
+namespace CatLib
 open CategoryTheory MonoidalCategory Functor.LaxMonoidal
 set_option backward.isDefEq.respectTransparency false
 variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
-    [BraidedCategory C] [BraidedCategory D] [RigidCategory C] [RigidCategory D]
-    (r : RibbonStructure D) (F : C ⥤ D) [F.Full] [F.Faithful] [F.Braided]
+    [BraidedCategory C] [BraidedCategory D]
 
-/-- Lift `θ` along a braided embedding, so `F(θ_X) = θ_(F X)`. -/
-def pullbackTwist : BraidingTwist C where
+/-- Lift a balancing along a braided embedding, so `F(θ_X) = θ_(F X)`.
+This uses neither rigidity nor the ribbon condition. -/
+def BraidingTwist.pullback (r : BraidingTwist D) (F : C ⥤ D)
+    [F.Full] [F.Faithful] [F.Braided] : BraidingTwist C where
   θ := NatIso.ofComponents (fun X => F.preimageIso (r.θ.app (F.obj X))) (by
     intro X Y f
     apply F.map_injective
@@ -30,6 +31,17 @@ def pullbackTwist : BraidingTwist C where
     simp only [NatIso.ofComponents_hom_app,Functor.preimageIso_hom,Functor.map_preimage,
       Iso.app_hom,Functor.map_comp,μ_map_doubleBraiding_assoc,← μ_natural]
     exact (r.θ.hom.naturality (μ F X Y)).trans (by rw [r.tensor,Category.assoc]; rfl)
+
+@[simp] theorem BraidingTwist.map_pullback (r : BraidingTwist D) (F : C ⥤ D)
+    [F.Full] [F.Faithful] [F.Braided] (X : C) :
+    F.map ((r.pullback F).θ.hom.app X) = r.θ.hom.app (F.obj X) := F.map_preimage _
+
+namespace RibbonStructure
+variable [RigidCategory C] [RigidCategory D]
+    (r : RibbonStructure D) (F : C ⥤ D) [F.Full] [F.Faithful] [F.Braided]
+
+/-- The underlying balancing of the pulled back ribbon structure. -/
+def pullbackTwist : BraidingTwist C := r.toBraidingTwist.pullback F
 
 /-- Ribbon duality descends because the twist slides across the image of
 `ev_X` composed with the inverse unit constraint. -/
@@ -51,4 +63,5 @@ def pullback : RibbonStructure C where
 @[simp] theorem map_pullback (X : C) :
     F.map ((r.pullback F).θ.hom.app X) = r.θ.hom.app (F.obj X) := F.map_preimage _
 
-end CatLib.RibbonStructure
+end RibbonStructure
+end CatLib
