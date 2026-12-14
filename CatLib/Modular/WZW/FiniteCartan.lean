@@ -45,10 +45,12 @@ private theorem finite_of_vector (t : DynkinType) (v : Fin t.rank → ℤ)
 Use one-based indices for the polynomial formula of the coefficient of
 each simple root. A missing neighbor contributes zero. -/
 
-private def entry (a : ℕ) (x : ℤ) {n : ℕ} (j : Fin n) : ℤ :=
+/-- One-based coordinate vector with value `x` in position `a`, zero
+everywhere if the position is outside `1,…,n`. -/
+def entry (a : ℕ) (x : ℤ) {n : ℕ} (j : Fin n) : ℤ :=
   if j.val + 1 = a then x else 0
 
-private theorem sum_entry {n : ℕ} (a : ℕ) (x : ℤ) :
+theorem sum_entry {n : ℕ} (a : ℕ) (x : ℤ) :
     ∑ j : Fin n, entry a x j = if 0 < a ∧ a ≤ n then x else 0 := by
   split
   · rename_i h
