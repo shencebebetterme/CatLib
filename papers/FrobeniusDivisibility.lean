@@ -1184,6 +1184,14 @@ representing object and central action. The scalar lifts follow from
 #check Disk.Slots.retract
 #check Disk.Slots.of_constant
 #check Disk.Slots.repeated_splitting
+#check Boundary.SplitFamily.of_weights
+#check Disk.Slots.resolution
+#check Disk.Slots.cover
+#check Disk.Slots.Axis.split
+#check Disk.Slots.Axis.weight
+#check Disk.Slots.compare
+#check Disk.Slots.compare_dual
+#check Disk.Slots.of_plain
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

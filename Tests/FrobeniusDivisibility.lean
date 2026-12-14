@@ -1097,6 +1097,14 @@ end
 #print axioms Disk.Slots.retract
 #print axioms Disk.Slots.of_constant
 #print axioms Disk.Slots.repeated_splitting
+#print axioms Boundary.SplitFamily.of_weights
+#print axioms Disk.Slots.resolution
+#print axioms Disk.Slots.cover
+#print axioms Disk.Slots.Axis.split
+#print axioms Disk.Slots.Axis.weight
+#print axioms Disk.Slots.compare
+#print axioms Disk.Slots.compare_dual
+#print axioms Disk.Slots.of_plain
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved
