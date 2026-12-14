@@ -1,6 +1,7 @@
 module
 
 public import CatLib.TensorCategory.Ribbon.Vafa.Equations
+public import CatLib.TensorCategory.Ribbon.BalancedScalar
 
 import Mathlib.Tactic
 
@@ -80,13 +81,14 @@ set_option backward.isDefEq.respectTransparency false
 
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
     [Abelian C] [Linear k C] [MonoidalCategory C] [RigidCategory C] [MonoidalPreadditive C]
-    [IsFusionCategory k C] [BraidedCategory C] (r : RibbonStructure C)
+    [IsFusionCategory k C] [BraidedCategory C]
+
+namespace Balanced
+variable (r : BraidingTwist C)
 
 /-- A simple twist is invertible because its categorical component is an isomorphism. -/
 def twistUnit (i : SimpleClass C) : kˣ :=
-  Units.mk0 (twistScalar k r i) fun hz => by
-    have h : r.θ.hom.app i.rep = 0 := by rw [← twistScalar_smul_id k r i, hz, zero_smul]
-    exact Simple.not_isZero i.rep (IsZero.of_mono_eq_zero _ h)
+  Units.mk0 (balancedTwistScalar k r i) (balancedTwistScalar_ne_zero k r i)
 
 /-- Schur's scalar also computes the component on any representative. -/
 theorem twist_of_simple (X : C) [Simple X] :
@@ -95,18 +97,8 @@ theorem twist_of_simple (X : C) [Simple X] :
   apply (cancel_epi e.hom).1
   have h := r.θ.hom.naturality e.hom
   change e.hom ≫ r.θ.hom.app X = r.θ.hom.app (SimpleClass.of X).rep ≫ e.hom at h
-  rw [← twistScalar_smul_id k r (SimpleClass.of X)] at h
+  rw [← balancedTwistScalar_smul_id k r (SimpleClass.of X)] at h
   simpa [twistUnit] using h.symm
-
-/-- The ribbon duality axiom gives the same twist scalar on the dual label. -/
-theorem twistUnit_dual (i : SimpleClass C) : twistUnit k r (fusionDualClass k i) = twistUnit k r i := by
-  let : Simple (i.repᘁ) := simple_rightDual k i.rep
-  have h := r.ribbon i.rep
-  rw [← twistScalar_smul_id k r i] at h
-  have hs : rightAdjointMate (twistScalar k r i • 𝟙 i.rep) =
-      twistScalar k r i • rightAdjointMate (𝟙 i.rep) := by simp [rightAdjointMate]
-  rw [hs, rightAdjointMate_id, ← twist_of_simple k r (i.repᘁ)] at h
-  exact Units.ext ((smul_left_injective k (id_nonzero (i.repᘁ))) h.symm)
 
 private theorem balanced_simple (X Y : C) [Simple X] [Simple Y] :
     r.θ.hom.app (X ⊗ Y) =
@@ -144,6 +136,9 @@ theorem doubleBraiding_channel_proj {X Y Z : C} [Simple X] [Simple Y] [Simple Z]
     Category.comp_id] at h
   exact divide_smul _ _ _ _ h.symm
 
+end Balanced
+
+section Determinants
 variable [Fintype (SimpleClass C)]
 attribute [local instance] Abelian.hasFiniteBiproducts
 
@@ -173,6 +168,9 @@ theorem homDet_of_simple_channels (S W : C) (F : C ⥤ C) [F.Additive] (v : F.ob
   simp only [ite_mul, one_mul, zero_mul, pow_ite, pow_zero, Finset.prod_ite_eq',
     Finset.mem_univ, ite_true]
   rw [(Linear.homCongr k (Iso.refl W) (F.mapIso (SimpleClass.repOfIso (V j)))).finrank_eq]
+
+namespace Balanced
+variable (r : BraidingTwist C)
 
 /-- The eigenvalue of double braiding involving simple labels `a,b` and channel `c`. -/
 def channelScalar (a b c : SimpleClass C) : kˣ :=
@@ -213,5 +211,61 @@ theorem channel_determinants (i j m b : SimpleClass C) :
   have h := doubleBraiding_tensor_det k W X Y Z
   rw [lhs, mid, rhs] at h
   exact Units.ext (by simpa [X,Y,Z,W, fusionMultiplicity] using h)
+
+end Balanced
+end Determinants
+
+/-! ## Specialization to a ribbon twist -/
+
+variable (r : RibbonStructure C)
+
+/-- The unit representing the ribbon twist scalar on a simple. -/
+abbrev twistUnit (i : SimpleClass C) : kˣ := Balanced.twistUnit k r.toBraidingTwist i
+
+/-- Schur's scalar also computes the component on any representative. -/
+theorem twist_of_simple (X : C) [Simple X] :
+    ((twistUnit k r (SimpleClass.of X) : kˣ) : k) • 𝟙 X = r.θ.hom.app X :=
+  Balanced.twist_of_simple k r.toBraidingTwist X
+
+/-- The ribbon duality axiom gives the same twist scalar on the dual label. -/
+theorem twistUnit_dual (i : SimpleClass C) : twistUnit k r (fusionDualClass k i) = twistUnit k r i := by
+  let : Simple (i.repᘁ) := simple_rightDual k i.rep
+  have h := r.ribbon i.rep
+  rw [← twistScalar_smul_id k r i] at h
+  have hs : rightAdjointMate (twistScalar k r i • 𝟙 i.rep) =
+      twistScalar k r i • rightAdjointMate (𝟙 i.rep) := by simp [rightAdjointMate]
+  rw [hs, rightAdjointMate_id, ← twist_of_simple k r (i.repᘁ)] at h
+  exact Units.ext ((smul_left_injective k (id_nonzero (i.repᘁ))) h.symm)
+
+/-- The double braiding acts by the ratio of the three simple twists on a
+multiplicity space. -/
+theorem doubleBraiding_channel {X Y Z : C} [Simple X] [Simple Y] [Simple Z] (f : Z ⟶ X ⊗ Y) :
+    f ≫ (doubleBraiding X Y).hom =
+      ((twistUnit k r (SimpleClass.of Z) /
+        (twistUnit k r (SimpleClass.of X) * twistUnit k r (SimpleClass.of Y)) : kˣ) : k) • f :=
+  Balanced.doubleBraiding_channel k r.toBraidingTwist f
+
+/-- The same scalar acts on a projection to a simple quotient. -/
+theorem doubleBraiding_channel_proj {X Y Z : C} [Simple X] [Simple Y] [Simple Z]
+    (f : X ⊗ Y ⟶ Z) : (doubleBraiding X Y).hom ≫ f =
+      ((twistUnit k r (SimpleClass.of Z) /
+        (twistUnit k r (SimpleClass.of X) * twistUnit k r (SimpleClass.of Y)) : kˣ) : k) • f :=
+  Balanced.doubleBraiding_channel_proj k r.toBraidingTwist f
+
+/-- The double braiding scalar on a ribbon fusion channel. -/
+abbrev channelScalar (a b c : SimpleClass C) : kˣ :=
+  Balanced.channelScalar k r.toBraidingTwist a b c
+
+variable [Fintype (SimpleClass C)]
+
+/-- The multiplicative determinant identity in terms of the three fusion channels. -/
+theorem channel_determinants (i j m b : SimpleClass C) :
+    (∏ p : SimpleClass C, channelScalar k r p m b ^
+      (fusionMultiplicity k i.rep j.rep p.rep * fusionMultiplicity k p.rep m.rep b.rep)) =
+    (∏ p : SimpleClass C, channelScalar k r i m p ^
+      (fusionMultiplicity k i.rep m.rep p.rep * fusionMultiplicity k p.rep j.rep b.rep)) *
+    (∏ p : SimpleClass C, channelScalar k r j m p ^
+      (fusionMultiplicity k j.rep m.rep p.rep * fusionMultiplicity k i.rep p.rep b.rep)) :=
+  Balanced.channel_determinants k r.toBraidingTwist i j m b
 
 end CatLib.Vafa

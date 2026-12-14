@@ -34,7 +34,10 @@ private theorem clear_channel_denominators {ι G : Type*} [Fintype ι] [CommGrou
 
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Abelian C]
   [Linear k C] [MonoidalCategory C] [RigidCategory C] [MonoidalPreadditive C]
-  [IsFusionCategory k C] [BraidedCategory C] [Fintype (SimpleClass C)] (r : RibbonStructure C)
+  [IsFusionCategory k C] [BraidedCategory C] [Fintype (SimpleClass C)]
+
+namespace Balanced
+variable (r : BraidingTwist C)
 
 /-- The four-label Anderson–Moore–Vafa equations for the actual simple twist scalars. -/
 theorem category_equations {n : ℕ} (e : Fin n ≃ SimpleClass C) :
@@ -65,6 +68,15 @@ theorem category_equations {n : ℕ} (e : Fin n ≃ SimpleClass C) :
     apply Finset.prod_congr rfl
     intro p _
     exact congrArg (_ ^ ·) (congrArg (t j m p * ·) (comm i p o))
+
+end Balanced
+
+variable (r : RibbonStructure C)
+
+/-- The Vafa equations for the ribbon twist. -/
+theorem category_equations {n : ℕ} (e : Fin n ≃ SimpleClass C) :
+    Equations (categoryTable k e) (fun a => twistUnit k r (e a)) :=
+  Balanced.category_equations k r.toBraidingTwist e
 
 /-- Every simple twist in a ribbon fusion category over an algebraically closed
 field has finite order. -/
