@@ -76,6 +76,7 @@ public import CatLib.FusionCategory.Frobenius.ComparisonImage
 public import CatLib.FusionCategory.Frobenius.ComparisonProduct
 public import CatLib.FusionCategory.Frobenius.ComplexLimit
 public import CatLib.FusionCategory.Frobenius.ComplexTensors
+public import CatLib.FusionCategory.Frobenius.Configuration
 public import CatLib.FusionCategory.Frobenius.ContextBases
 public import CatLib.FusionCategory.Frobenius.ContextContraction
 public import CatLib.FusionCategory.Frobenius.ContextInsertion
@@ -169,6 +170,7 @@ public import CatLib.FusionCategory.Frobenius.FiniteResolution
 public import CatLib.FusionCategory.Frobenius.FiniteRestriction
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
 public import CatLib.FusionCategory.Frobenius.FischerPairing
+public import CatLib.FusionCategory.Frobenius.FixedLift
 public import CatLib.FusionCategory.Frobenius.FlattenSums
 public import CatLib.FusionCategory.Frobenius.FrameLift
 public import CatLib.FusionCategory.Frobenius.FrameSpecialization
@@ -298,6 +300,7 @@ public import CatLib.FusionCategory.Frobenius.OperationBounds
 public import CatLib.FusionCategory.Frobenius.OperationEntries
 public import CatLib.FusionCategory.Frobenius.OrbitConstant
 public import CatLib.FusionCategory.Frobenius.OrbitPolynomial
+public import CatLib.FusionCategory.Frobenius.OrderedRigidity
 public import CatLib.FusionCategory.Frobenius.OrdinaryScalars
 public import CatLib.FusionCategory.Frobenius.Orientation
 public import CatLib.FusionCategory.Frobenius.OrientedVacuum
@@ -311,6 +314,7 @@ public import CatLib.FusionCategory.Frobenius.PairSource
 public import CatLib.FusionCategory.Frobenius.PairWidth
 public import CatLib.FusionCategory.Frobenius.PairedBoundary
 public import CatLib.FusionCategory.Frobenius.PairedMates
+public import CatLib.FusionCategory.Frobenius.Parabolic
 public import CatLib.FusionCategory.Frobenius.PartialClosure
 public import CatLib.FusionCategory.Frobenius.PartialComparison
 public import CatLib.FusionCategory.Frobenius.PathBound
@@ -368,6 +372,7 @@ public import CatLib.FusionCategory.Frobenius.RowTransport
 public import CatLib.FusionCategory.Frobenius.ScaleStabilizer
 public import CatLib.FusionCategory.Frobenius.ScaledPoints
 public import CatLib.FusionCategory.Frobenius.SelectedChains
+public import CatLib.FusionCategory.Frobenius.SemisimpleBlocks
 public import CatLib.FusionCategory.Frobenius.SeparateColumns
 public import CatLib.FusionCategory.Frobenius.SeparateRows
 public import CatLib.FusionCategory.Frobenius.SignMoves
@@ -386,11 +391,13 @@ public import CatLib.FusionCategory.Frobenius.SourceBasis
 public import CatLib.FusionCategory.Frobenius.SourceMark
 public import CatLib.FusionCategory.Frobenius.SourcePlace
 public import CatLib.FusionCategory.Frobenius.SourceWiring
+public import CatLib.FusionCategory.Frobenius.SpanningLattice
 public import CatLib.FusionCategory.Frobenius.SpecializedMatrices
 public import CatLib.FusionCategory.Frobenius.Specializes
 public import CatLib.FusionCategory.Frobenius.SphereBlock
 public import CatLib.FusionCategory.Frobenius.SphereGeometry
 public import CatLib.FusionCategory.Frobenius.SphereGroup
+public import CatLib.FusionCategory.Frobenius.SphereSpectrum
 public import CatLib.FusionCategory.Frobenius.SphereTwist
 public import CatLib.FusionCategory.Frobenius.SphericalPlace
 public import CatLib.FusionCategory.Frobenius.StageWords

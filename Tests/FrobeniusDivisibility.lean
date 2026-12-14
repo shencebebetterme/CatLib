@@ -73,6 +73,10 @@ example (h : Palcoux.DiagonalCharacters) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_diagonal_characters s X u h
 
+example (eg : Sphere.ConfigurationIntegrality) (h : Palcoux.OrderedGeometry) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_geometry s X u eg h
+
 example [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_braided s X u
@@ -111,6 +115,7 @@ end
 #print axioms Palcoux.theorem11_of_highPure
 #print axioms Palcoux.theorem11_of_adjoint
 #print axioms Palcoux.theorem11_of_diagonal_characters
+#print axioms Palcoux.theorem11_of_geometry
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -840,6 +845,27 @@ end
 #print axioms Sphere.dual_action
 #print axioms Sphere.high_vanishing
 #print axioms Sphere.parabolic_of_vanishing
+#print axioms Constituent.split
+#print axioms Constituent.irreducible_of_atom
+#print axioms Constituent.eigenvalue_on_atom
+#print axioms Constituent.StableSpan.integral
+#print axioms Parabolic.retract
+#print axioms Parabolic.constituent
+#print axioms Sphere.ConfigurationIntegrality
+#print axioms Sphere.integral_of_parabolic
+#print axioms Sphere.block_rigid
+#print axioms Sphere.block_integral
+#print axioms Sphere.high_characters
+#print axioms Constituent.fixedLift_of_semisimple
+#print axioms Constituent.FixedLift.transport
+#print axioms Constituent.FixedLift.finite_cover
+#print axioms Constituent.semisimple_of_adjoint
+#print axioms Sphere.semisimple_of_ordered
+#print axioms Sphere.colored_semisimple
+#print axioms Sphere.characters_of_geometry
+#print axioms Palcoux.OrderedGeometry
+#print axioms Palcoux.proposition41_of_geometry
+#print axioms Palcoux.central_bounds_of_geometry
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

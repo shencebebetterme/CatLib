@@ -134,6 +134,13 @@ theorem theorem11_of_diagonal_characters (h : DiagonalCharacters) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   theorem11_of_proposition41 s X u (diagonalCharacters_iff.mp h)
 
+/-- Remaining geometric and arithmetic inputs to §4. The proof uses
+the ordered dual diagonal system and the configuration-space case
+of integrality for rigid local systems. -/
+theorem theorem11_of_geometry (eg : Sphere.ConfigurationIntegrality) (h : OrderedGeometry) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  theorem11_of_central_bounds s X u (central_bounds_of_geometry eg h)
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -918,6 +925,27 @@ representing object and central action. The scalar lifts follow from
 #check Sphere.dual_action
 #check Sphere.high_vanishing
 #check Sphere.parabolic_of_vanishing
+#check Constituent.split
+#check Constituent.irreducible_of_atom
+#check Constituent.eigenvalue_on_atom
+#check Constituent.StableSpan.integral
+#check Parabolic.retract
+#check Parabolic.constituent
+#check Sphere.ConfigurationIntegrality
+#check Sphere.integral_of_parabolic
+#check Sphere.block_rigid
+#check Sphere.block_integral
+#check Sphere.high_characters
+#check Constituent.fixedLift_of_semisimple
+#check Constituent.FixedLift.transport
+#check Constituent.FixedLift.finite_cover
+#check Constituent.semisimple_of_adjoint
+#check Sphere.semisimple_of_ordered
+#check Sphere.colored_semisimple
+#check Sphere.characters_of_geometry
+#check Palcoux.OrderedGeometry
+#check Palcoux.proposition41_of_geometry
+#check Palcoux.central_bounds_of_geometry
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace
