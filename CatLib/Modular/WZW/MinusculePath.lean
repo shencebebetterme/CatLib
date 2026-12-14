@@ -60,12 +60,26 @@ theorem top (a : Weight t k) (z : L) : Left a (a.degree + z) z a.alcoveVector :=
   intro _ _ _ j n hn
   rw [a.alcoveVector_highest.killed j n hn,map_zero]
 
-theorem next (h : Left a μ z x) (hm : μ i = 0) (hi : z i = -1)
+theorem next (h : Left a μ z x)
+    (hm : μ i = 0 ∨ x = a.alcoveVector ∧ μ = a.degree + z ∧ 0 < a.val i) (hi : z i = -1)
     (he : z' = z + t.cartan i) (hs : ∀ j, z' j = -1 → z j = 0) :
     ∃ y, Left a μ z' y ∧ ∀ j n, 0 < n → (A).obj.ρ (dp (D) .pos j n) y =
       if j = i ∧ n = 1 then -weight ((D).param i) (-1) • x else 0 := by
+  obtain ⟨m,dm,hp,hq⟩ : ∃ m : ℕ, (μ-z) i = (m : ℤ) ∧ 0 < m ∧
+      quantumInteger ℂ ((D).param i) m ≠ 0 := by
+    rcases hm with hm|⟨_,hm,hp⟩
+    · exact ⟨1,by simp [hm,hi],by decide,by rw [Nat.cast_one,quantumInteger_one]; exact one_ne_zero⟩
+    refine ⟨a.val i,by rw [hm,add_sub_cancel_right]; rfl,hp,?_⟩
+    have hn := a.coord_factorial_ne_zero i
+    obtain ⟨l,hl⟩ := Nat.exists_eq_succ_of_ne_zero hp.ne'
+    rw [hl] at hn ⊢
+    exact right_ne_zero_of_mul ((quantumFactorial_succ _ _).trans_ne hn)
+  have hc (j n) (hn : 0 < n) : (A).obj.ρ (dp (D) .neg i 1) ((A).obj.ρ (dp (D) .pos j n) x) = 0 := by
+    rcases hm with hm|⟨rfl,_⟩
+    · exact h.cross i hi hm j n hn
+    rw [a.alcoveVector_highest.killed _ _ hn,map_zero]
   let c := -weight ((D).param i) (-1)
-  let y := c • (A).obj.ρ (dp (D) .neg i 1) x
+  let y := (c / quantumInteger ℂ ((D).param i) m) • (A).obj.ρ (dp (D) .neg i 1) x
   have hz : z' i = 1 := by rw [he,Pi.add_apply,hi,t.cartan_diag]; decide
   have hx : (A).HighestAt i (μ-z) x :=
     ⟨a.alcoveModule_integral _ _ h.proj,h.killed i (by omega)⟩
@@ -77,11 +91,12 @@ theorem next (h : Left a μ z x) (hm : μ i = 0) (hi : z i = -1)
     · subst j
       by_cases e : n = 1
       · subst n
-        rw [(A).raise_lower h.proj i (by simp [hm,hi]) (hx.killed 1 (by decide)),
-          ite_eq_left ⟨rfl,rfl⟩]
+        rw [hx.raise dm (r := 1) (t := 1) hp le_rfl, choose_one,
+          Nat.sub_add_cancel hp,Nat.sub_self,dp_zero,map_one,Module.End.one_apply,
+          smul_smul,div_mul_cancel₀ _ hq,ite_eq_left ⟨rfl,rfl⟩]
       rw [hx.raise_past (by omega),smul_zero,ite_eq_right (by simp [e])]
     rw [← Module.End.mul_apply,← map_mul,dp_cross (D) hj,map_mul,Module.End.mul_apply,
-      h.cross i hi hm j n hn,smul_zero,ite_eq_right (fun h => hj h.1)]
+      hc j n hn,smul_zero,ite_eq_right (fun h => hj h.1)]
   refine ⟨y,⟨?_,?_,?_⟩,raise⟩
   · have hd : μ - z' = μ - z + displacement (D) .neg i 1 := by
       ext j

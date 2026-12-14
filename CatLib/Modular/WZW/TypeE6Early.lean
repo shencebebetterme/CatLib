@@ -168,4 +168,19 @@ theorem preferred_occurs (a : Weight .E₆ k) (x : Weight .E₆ (k+1))
       ⨁ fun j => (f j).closedModule hk) : ∃ j, f j = x :=
   early_occurs hk a x _ _ he (preferred_early x) f e
 
+/-- The horizontal branch through node one occurs for every positive
+initial coordinate there, including the case of equal twist phases. -/
+theorem six_occurs (a : Weight .E₆ k) (x : Weight .E₆ (k+1))
+    (he : x.degree = a.degree + step (true,6))
+    (h₀ : x.val 0 = 0) (h₂ : x.val 2 = 0) (h₃ : x.val 3 = 0)
+    {m : ℕ} (f : Fin m → Weight .E₆ (k+1))
+    (e : a.integrableModule ⊗ (vector hk true).integrableModule ≅
+      ⨁ fun j => (f j).closedModule hk) : ∃ j, f j = x := by
+  let r : (vector hk true).Orbit := ⟨_,vector_mem hk true 6⟩
+  refine MinusculePath.occurs_first hk a (vector hk true) (vector_minuscule hk true) x r
+    (step (true,6)) (Equiv.apply_symm_apply _ _) he 1 (by decide) (by decide)
+    (by decide) ?_ f e
+  rw [show step (true,6) + E₆.cartan 1 = step (true,3) by decide]
+  exact pathA₃ x h₃ h₂ h₀
+
 end CatLib.WZW.TypeE6

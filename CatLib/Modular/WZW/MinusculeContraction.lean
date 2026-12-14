@@ -52,7 +52,8 @@ theorem start (a : Weight t k) (hb : b.IsMinuscule) (r : b.Orbit) :
     a.alcoveVector_highest.killed _ _ hn,TensorProduct.zero_tmul,smul_zero,zero_add]
 
 theorem advance (h : Partial a hb μ r u x v) (i : Fin t.rank)
-    (hm : μ i = 0) (hi : (Z) i = -1) (hu : ∀ j, (Z) j = -1 → j = i)
+    (hm : μ i = 0 ∨ x = a.alcoveVector ∧ μ = a.degree + (Z) ∧ 0 < a.val i)
+    (hi : (Z) i = -1) (hu : ∀ j, (Z) j = -1 → j = i)
     (hs : ∀ j, ((Z) + t.cartan i) j = -1 → (Z) j = 0) :
     ∃ y w, Partial a hb μ r (b.orbitReflect i u) y w := by
   let p := b.orbitReflect i u
@@ -116,9 +117,9 @@ theorem finish {hk : 1 ≤ k} {c : Weight t (k+1)}
 
 end Partial
 
-theorem occurs (hk : 1 ≤ k) (a b : Weight t k) (hb : b.IsMinuscule)
-    (c : Weight t (k+1)) (r : b.Orbit) (he : c.degree = a.degree + t.dynkinCoordinates r.val)
-    (h : MinusculePath t c.degree (t.dynkinCoordinates r.val))
+theorem Partial.occurs {hk : 1 ≤ k} {c : Weight t (k+1)} {r u : b.Orbit}
+    {x : a.alcoveModule.obj.V} {v : (a.alcoveModule.tensor (b.minusculeModule hb)).obj.V}
+    (p : Partial a hb c.degree r u x v) (h : MinusculePath t c.degree (t.dynkinCoordinates u.val))
     {m : ℕ} (f : Fin m → Weight t (k+1))
     (e : a.integrableModule ⊗ b.integrableModule ≅
       ⨁ fun j => (f j).closedModule hk) : ∃ j, f j = c := by
@@ -132,11 +133,39 @@ theorem occurs (hk : 1 ≤ k) (a b : Weight t k) (hb : b.IsMinuscule)
     | up i hm hi hu he hs _ ih =>
       rintro u rfl x v p
       rw [he] at hs
-      obtain ⟨y,w,g⟩ := p.advance i hm hi hu hs
+      obtain ⟨y,w,g⟩ := p.advance i (Or.inl hm) hi hu hs
       refine ih _ ?_ y w g
       rw [he]
       ext l
       rw [b.orbit_coord,hi,neg_one_mul,sub_neg_eq_add,Pi.add_apply]
-  exact go _ h r rfl _ _ (he.symm ▸ Partial.start a hb r)
+  exact go _ h u rfl _ _ p
+
+theorem occurs (hk : 1 ≤ k) (a b : Weight t k) (hb : b.IsMinuscule)
+    (c : Weight t (k+1)) (r : b.Orbit) (he : c.degree = a.degree + t.dynkinCoordinates r.val)
+    (h : MinusculePath t c.degree (t.dynkinCoordinates r.val))
+    {m : ℕ} (f : Fin m → Weight t (k+1))
+    (e : a.integrableModule ⊗ b.integrableModule ≅
+      ⨁ fun j => (f j).closedModule hk) : ∃ j, f j = c :=
+  Partial.occurs (c := c) (r := r) (u := r) (hb := hb) (he.symm ▸ Partial.start a hb r) h f e
+
+/-- The first left lowering can begin at any positive coordinate. -/
+theorem occurs_first (hk : 1 ≤ k) (a b : Weight t k) (hb : b.IsMinuscule)
+    (c : Weight t (k+1)) (r : b.Orbit) (z : Fin t.rank → ℤ) (hr : t.dynkinCoordinates r.val = z)
+    (he : c.degree = a.degree + z) (i : Fin t.rank) (hi : z i = -1)
+    (hu : ∀ j, z j = -1 → j = i) (hs : ∀ j, (z + t.cartan i) j = -1 → z j = 0)
+    (h : MinusculePath t c.degree (z + t.cartan i))
+    {m : ℕ} (f : Fin m → Weight t (k+1))
+    (e : a.integrableModule ⊗ b.integrableModule ≅
+      ⨁ fun j => (f j).closedModule hk) : ∃ j, f j = c := by
+  subst z
+  have hc : (c.val i : ℤ) = (a.val i : ℤ) + t.dynkinCoordinates r.val i := congrFun he i
+  have p := Partial.start a hb r
+  rw [← he] at p
+  obtain ⟨_,_,q⟩ := p.advance i (Or.inr ⟨rfl,he,by omega⟩) hi hu hs
+  refine q.occurs ?_ f e
+  have eq : t.dynkinCoordinates (b.orbitReflect i r).val = t.dynkinCoordinates r.val + t.cartan i := by
+    ext j
+    rw [b.orbit_coord,hi,neg_one_mul,sub_neg_eq_add,Pi.add_apply]
+  exact eq.symm ▸ h
 
 end CatLib.WZW.MinusculePath
