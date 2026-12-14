@@ -111,6 +111,11 @@ example (eg : Sphere.ConfigurationIntegrality) (ss : Palcoux.BraidSemisimplicity
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_braid_geometry s X u eg ss det per
 
+example (eg : Sphere.ConfigurationIntegrality) (ss : Palcoux.BraidSemisimplicity)
+    (det : Palcoux.BoundaryDetection) (per : Palcoux.FiveCutPeriods) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_five_cuts s X u eg ss det per
+
 example [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_braided s X u
@@ -158,6 +163,7 @@ end
 #print axioms Palcoux.theorem11_of_cuts
 #print axioms Palcoux.theorem11_of_pure_geometry
 #print axioms Palcoux.theorem11_of_braid_geometry
+#print axioms Palcoux.theorem11_of_five_cuts
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -1183,6 +1189,23 @@ end
 #print axioms Disk.standard_input
 #print axioms Disk.standard_paths
 #print axioms Disk.standard_cyclic
+#print axioms Disk.alternate_standard
+#print axioms Disk.align_action
+#print axioms Disk.Reads
+#print axioms Disk.FiveCuts
+#print axioms Disk.FivePeriods
+#print axioms Disk.Links.after
+#print axioms Disk.Panel.reads
+#print axioms Disk.join_action
+#print axioms Disk.Spelling.panel0
+#print axioms Disk.Spelling.panel1
+#print axioms Disk.Spelling.panel2
+#print axioms Disk.Spelling.panel3
+#print axioms Disk.Spelling.panel4
+#print axioms Disk.pentagon_of_cuts
+#print axioms Disk.relations_of_five
+#print axioms Sphere.coherent_of_five
+#print axioms Palcoux.central_bounds_of_five_cuts
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

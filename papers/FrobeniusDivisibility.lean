@@ -192,6 +192,12 @@ theorem theorem11_of_braid_geometry (eg : Sphere.ConfigurationIntegrality)
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   theorem11_of_central_bounds s X u (central_bounds_of_braid_geometry eg ss det per)
 
+/-- The period test in this reduction uses five cuts of the colored word. -/
+theorem theorem11_of_five_cuts (eg : Sphere.ConfigurationIntegrality)
+    (ss : BraidSemisimplicity) (det : BoundaryDetection) (per : FiveCutPeriods) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  theorem11_of_central_bounds s X u (central_bounds_of_five_cuts eg ss det per)
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -1272,6 +1278,23 @@ representing object and central action. The scalar lifts follow from
 #check Disk.standard_input
 #check Disk.standard_paths
 #check Disk.standard_cyclic
+#check Disk.alternate_standard
+#check Disk.align_action
+#check Disk.Reads
+#check Disk.FiveCuts
+#check Disk.FivePeriods
+#check Disk.Links.after
+#check Disk.Panel.reads
+#check Disk.join_action
+#check Disk.Spelling.panel0
+#check Disk.Spelling.panel1
+#check Disk.Spelling.panel2
+#check Disk.Spelling.panel3
+#check Disk.Spelling.panel4
+#check Disk.pentagon_of_cuts
+#check Disk.relations_of_five
+#check Sphere.coherent_of_five
+#check Palcoux.central_bounds_of_five_cuts
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

@@ -3,6 +3,7 @@ module
 public import CatLib.FusionCategory.Frobenius.ActivePeriods
 public import CatLib.FusionCategory.Frobenius.AdjointDual
 public import CatLib.FusionCategory.Frobenius.AdjointTrace
+public import CatLib.FusionCategory.Frobenius.AlternateInput
 public import CatLib.FusionCategory.Frobenius.ArrowBounds
 public import CatLib.FusionCategory.Frobenius.AssociateMotion
 public import CatLib.FusionCategory.Frobenius.BalancedEquations
@@ -17,6 +18,7 @@ public import CatLib.FusionCategory.Frobenius.BasisPair
 public import CatLib.FusionCategory.Frobenius.BendComposition
 public import CatLib.FusionCategory.Frobenius.BendInverse
 public import CatLib.FusionCategory.Frobenius.BendTensor
+public import CatLib.FusionCategory.Frobenius.BlockAlignment
 public import CatLib.FusionCategory.Frobenius.BlockInduction
 public import CatLib.FusionCategory.Frobenius.BlockPass
 public import CatLib.FusionCategory.Frobenius.BoundaryInterpretation
@@ -244,7 +246,10 @@ public import CatLib.FusionCategory.Frobenius.FiniteResolution
 public import CatLib.FusionCategory.Frobenius.FiniteRestriction
 public import CatLib.FusionCategory.Frobenius.FiniteSemisimple
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
+public import CatLib.FusionCategory.Frobenius.FirstPanels
 public import CatLib.FusionCategory.Frobenius.FischerPairing
+public import CatLib.FusionCategory.Frobenius.FiveGeometry
+public import CatLib.FusionCategory.Frobenius.FivePeriods
 public import CatLib.FusionCategory.Frobenius.FixedColumn
 public import CatLib.FusionCategory.Frobenius.FixedLift
 public import CatLib.FusionCategory.Frobenius.FlattenSums
@@ -325,8 +330,10 @@ public import CatLib.FusionCategory.Frobenius.InvariantProjection
 public import CatLib.FusionCategory.Frobenius.InvariantQuotient
 public import CatLib.FusionCategory.Frobenius.InverseCoordinates
 public import CatLib.FusionCategory.Frobenius.InverseTwist
+public import CatLib.FusionCategory.Frobenius.JoinMotion
 public import CatLib.FusionCategory.Frobenius.JointPeriods
 public import CatLib.FusionCategory.Frobenius.LabelTurns
+public import CatLib.FusionCategory.Frobenius.LastPanel
 public import CatLib.FusionCategory.Frobenius.LatticeTransfer
 public import CatLib.FusionCategory.Frobenius.LayoutAction
 public import CatLib.FusionCategory.Frobenius.LayoutJoin
@@ -396,6 +403,7 @@ public import CatLib.FusionCategory.Frobenius.MixedSlide
 public import CatLib.FusionCategory.Frobenius.MixedTuple
 public import CatLib.FusionCategory.Frobenius.ModularPullback
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
+public import CatLib.FusionCategory.Frobenius.MotionLinks
 public import CatLib.FusionCategory.Frobenius.MotionTransport
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.NaturalPeriod
@@ -426,6 +434,9 @@ public import CatLib.FusionCategory.Frobenius.PairSource
 public import CatLib.FusionCategory.Frobenius.PairWidth
 public import CatLib.FusionCategory.Frobenius.PairedBoundary
 public import CatLib.FusionCategory.Frobenius.PairedMates
+public import CatLib.FusionCategory.Frobenius.Panel
+public import CatLib.FusionCategory.Frobenius.PanelPentagon
+public import CatLib.FusionCategory.Frobenius.PanelReads
 public import CatLib.FusionCategory.Frobenius.Parabolic
 public import CatLib.FusionCategory.Frobenius.PartialClosure
 public import CatLib.FusionCategory.Frobenius.PartialComparison
