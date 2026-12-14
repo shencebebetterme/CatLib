@@ -356,3 +356,15 @@ The ambient trace calculation allows a negligible complement in each product.
 #check DynkinType.isModular_of_multiplicity
 #check TensorSplit
 #check hopfLink_of_split
+
+-- The order-two current and the positive category of local modules for sp₆ at level 4.
+#check CatLib.WZW.quantumModel_positive
+#check CatLib.WZW.SymplecticFour.vector_fusion
+#check CatLib.WZW.SymplecticFour.two_lt_fpDim
+#check CatLib.WZW.SymplecticFour.J_square
+#check CatLib.WZW.SymplecticFour.J_twist
+#check CatLib.WZW.SymplecticFour.regular_etale
+#check CatLib.WZW.SymplecticFour.witt_E
+#check CatLib.WZW.SymplecticFour.E_positive
+#check CatLib.WZW.SymplecticFour.E_invertible
+#check CatLib.WZW.SymplecticFour.E_unique

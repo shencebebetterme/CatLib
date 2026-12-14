@@ -89,5 +89,7 @@ public import CatLib.FusionCategory.BosonAlgebra
 #check CatLib.Witt.Product.pivotalCentralCharge_eq_mul
 #check CatLib.Witt.SphericalChargeWithTrivialInvertibles.tensor
 #check CatLib.Witt.exists_reverse_center
+#check CatLib.Witt.pointed_of_twist_square
+#check CatLib.Witt.class_zero_of_charge_one_of_four
 #check CatLib.subsingleton_pivotal_of_trivial_invertibles
 #check CatLib.spherical_of_trivial_center_invertibles

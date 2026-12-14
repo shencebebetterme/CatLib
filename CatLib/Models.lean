@@ -4,6 +4,7 @@ public import CatLib.Models.Fibonacci.Modular
 public import CatLib.Models.Fibonacci.UnitaryModular
 public import CatLib.Models.Fibonacci.StandardDuality
 public import CatLib.Models.Ising.Modular
+public import CatLib.Models.Ising.Witt
 public import CatLib.Models.Ising.UnitaryModular
 public import CatLib.Models.Ising.StandardDuality
 public import CatLib.Models.Ising.TambaraYamagami
