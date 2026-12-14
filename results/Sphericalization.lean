@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.Sphericalization.BalancedCentralSign
 public import CatLib.FusionCategory.Sphericalization.QuarterDescent
+public import CatLib.FusionCategory.Sphericalization.QuarterFusion
 public import CatLib.FusionCategory.Sphericalization.Saturation
 public import CatLib.FusionCategory.Sphericalization.ArithmeticObstruction
 public import CatLib.FusionCategory.Sphericalization.ComputedObstruction
@@ -60,6 +61,9 @@ Whether a spherical structure descends to `C` is a separate question.
 #check CatLib.IntrinsicSphericalization.spherical_iff_saturated_tensor
 
 -- The order-four cover and spherical descent.
+#check CatLib.QuarterCover.fusion
+#check CatLib.QuarterCover.simpleEquiv
+#check CatLib.QuarterCover.rank
 #check CatLib.QuarterCover.pivotal
 #check CatLib.QuarterCover.quarterTurnSquare
 #check CatLib.QuarterCover.component_opposite
