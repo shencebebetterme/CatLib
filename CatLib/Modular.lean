@@ -41,5 +41,6 @@ public import CatLib.ModularFunctor.TorusSurgery
 public import CatLib.Modular.AlternatingFourier
 public import CatLib.Modular.LevelFourier
 public import CatLib.Modular.VerlindePresentation
+public import CatLib.Modular.WZW
 
 /-! # Modular data, categorical S-matrices and the Verlinde formula -/

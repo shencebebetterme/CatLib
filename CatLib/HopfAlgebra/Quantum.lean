@@ -3,6 +3,9 @@ module
 public import CatLib.HopfAlgebra.Quantum.Coquasitriangular
 public import CatLib.HopfAlgebra.Quantum.DrinfeldFourth
 public import CatLib.HopfAlgebra.Quantum.DrinfeldJimbo
+public import CatLib.HopfAlgebra.Quantum.DividedPowerPivot
+public import CatLib.HopfAlgebra.Quantum.HighestQuotient
+public import CatLib.HopfAlgebra.Quantum.WeightBasis
 public import CatLib.HopfAlgebra.Quantum.FiberGauge
 public import CatLib.HopfAlgebra.Quantum.QuantumGroup
 public import CatLib.HopfAlgebra.Quantum.SL2.Uniqueness

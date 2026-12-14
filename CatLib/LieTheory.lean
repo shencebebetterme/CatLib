@@ -54,6 +54,9 @@ public import CatLib.LieTheory.RootSystem.ClassicalLattices
 public import CatLib.LieTheory.RootSystem.ConnectedDiagram
 public import CatLib.LieTheory.RootSystem.DominantOrbit
 public import CatLib.LieTheory.RootSystem.InversionLength
+public import CatLib.LieTheory.RootSystem.Denominator
+public import CatLib.LieTheory.RootSystem.InvariantForm
+public import CatLib.LieTheory.RootSystem.Opposition
 public import CatLib.LieTheory.RootSystem.WeightQuotient
 public import CatLib.LieTheory.RotationRadical
 public import CatLib.LieTheory.ScalarExtension

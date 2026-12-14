@@ -1,0 +1,37 @@
+import CatLib.Models.WZW
+
+open CatLib CatLib.WZW CategoryTheory
+
+noncomputable section
+
+example : ModularTensorCategory ℂ (model (.A 2) 1).C := inferInstance
+example : ModularTensorCategory ℂ (model .G₂ 1).C := inferInstance
+example : ModularTensorCategory ℂ (model .F₄ 1).C := inferInstance
+example : ModularTensorCategory ℂ (model .E₈ 1).C := inferInstance
+example : ModularTensorCategory ℂ (model (.D 4) 0).C := inferInstance
+
+example (k : ℕ) : ModularTensorCategory ℂ (Model.rankOne k).C := inferInstance
+example (k : ℕ) : Model (.A 1) k := model (.A 1) k
+example : (model? (.A 2) 3).isSome = false := by decide
+
+example : Nat.card (SimpleClass (model (.A 2) 1).C) = 3 :=
+  (model (.A 2) 1).rank.trans (by decide)
+
+example (a : Weight .F₄ 1) :
+    let m := model .F₄ 1
+    (RibbonCategory.ribbon (C := m.C)).θ.hom.app (m.line a) = a.twist • 𝟙 (m.line a) :=
+  (model .F₄ 1).twist a
+
+#print axioms DynkinType.cartanFactor_apply
+#print axioms DynkinType.cartanPhase_simple
+#print axioms DynkinType.cartanPhase_square
+#print axioms model
+#print axioms Model.rank
+#print axioms Model.ofTilting
+#print axioms DynkinType.character_of_weights
+#print axioms DynkinType.pivotalDim_eq_qdim
+#print axioms A1.verlinde_finrank
+#print axioms ALevelOne.twist_eq_weight
+#print axioms G2LevelOne.verlinde_finrank
+#print axioms F4LevelOne.verlinde_finrank
+#print axioms modularOfBalancing

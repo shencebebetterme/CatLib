@@ -42,6 +42,9 @@ public import CatLib.TensorCategory.Pivotal.Semisimplification
 public import CatLib.TensorCategory.Unitary.PositiveStandard
 public import CatLib.TensorCategory.Unitary.Twist
 public import CatLib.TensorCategory.Ribbon.Alcove
+public import CatLib.TensorCategory.Ribbon.AlcoveRibbon
+public import CatLib.TensorCategory.Ribbon.GeneratorResolution
+public import CatLib.TensorCategory.Ribbon.Quotient
 public import CatLib.TensorCategory.Ribbon.BraidClosure
 public import CatLib.TensorCategory.Ribbon.DiagramEvaluation
 public import CatLib.TensorCategory.Ribbon.SkeinCoefficients

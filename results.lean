@@ -44,6 +44,7 @@ public import results.FusionSpaces
 public import results.ConcreteFusionCategories
 public import results.TambaraYamagami
 public import results.SlTwo
+public import results.WZW
 public import results.PointedAndGroupTheoretical
 public import results.LowRankFusionRings
 
