@@ -6,8 +6,9 @@ public import CatLib.Modular.WZW.WeightPivotal
 public import CatLib.Modular.WZW.CartanConjugation
 public import CatLib.Modular.WZW.RootFactor
 public import CatLib.Modular.WZW.Longest
-public import CatLib.Modular.WZW.RootCrossing
+public import CatLib.Modular.WZW.RootBraiding
 public import CatLib.Modular.WZW.RankOneSpherical
+public import CatLib.Modular.WZW.Spherical
 public import CatLib.Modular.WZW.G2Realizable
 public import CatLib.Modular.WZW.ClassicalHighest
 public import CatLib.Modular.WZW.ExceptionalRealizable

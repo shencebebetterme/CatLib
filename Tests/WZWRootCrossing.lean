@@ -1,4 +1,4 @@
-import CatLib.Modular.WZW.RootCrossing
+import CatLib.Modular.WZW.RootBraiding
 
 /-! # Naturality and divided powers at singular orders -/
 
@@ -18,6 +18,18 @@ example (t : DynkinType) (k : ℕ) (i : Fin t.rank) (s : Half) (X Y : t.WeightMo
       (t.rootSwap k i X Y z) :=
   t.rootSwap_dp k i X Y s _ z
 
+private abbrev AOne := DynkinType.A 1
+local instance (k : ℕ) : BraidedCategory (AOne.WeightModules k) :=
+  DynkinType.braidingA1 k
+
+example (k : ℕ) (X Y Z : AOne.WeightModules k) :
+    (α_ X Y Z).hom ≫ (β_ X (Y ⊗ Z)).hom ≫ (α_ Y Z X).hom =
+      ((β_ X Y).hom ▷ Z) ≫ (α_ Y X Z).hom ≫ (Y ◁ (β_ X Z).hom) :=
+  BraidedCategory.hexagon_forward _ _ _
+
+#print axioms DynkinType.rootSwap_forward
+#print axioms DynkinType.rootSwap_reverse
+#print axioms DynkinType.braidingA1
 #print axioms DynkinType.rootSwap_dp
 #print axioms DynkinType.rootCrossing_natural
 #print axioms DynkinType.crossingA1

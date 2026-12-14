@@ -150,6 +150,12 @@ underlying tensor spaces. The full braiding is still open.
 #check DynkinType.rootSwap_dp
 #check DynkinType.rootCrossing_natural
 #check DynkinType.crossingA1
+#check DynkinType.rootSwap_forward
+#check DynkinType.rootSwap_reverse
+#check DynkinType.braidingA1
+#check DynkinType.weightPivotal_isTraceSpherical
+#check DynkinType.weightPivotal_isSpherical
+#check DynkinType.weightSphericalCategory
 #check DynkinType.weightPivotal_isSpherical_rankOne
 
 /-! ## Conditional construction of the tilting quotient

@@ -1,6 +1,7 @@
 module
 
 public import CatLib.HopfAlgebra.Quantum.ShortWeights
+public import CatLib.HopfAlgebra.Quantum.RootFactorLowering
 public import CatLib.HopfAlgebra.Quantum.MinusculeWord
 
 /-! # Exterior tensors at an end node
@@ -73,11 +74,57 @@ variable [DecidableEq ι]
 /-- Integral degree at node `i` in a fundamental module. -/
 def fundamentalDegree (i : ι) : ι → ℤ := fun j => ((Pi.single i 1 : ι → ℕ) j : ℤ)
 
-/-- The exterior tensor is a highest vector of weight `2ωᵢ - αᵢ`.
-It is enough to know the ambient degree bound, even at a root of unity. -/
-theorem GradedHighest.endNode {X : WeightModule D} {i : ι} {x : X.obj.V}
+omit [DecidableEq ι] in
+/-- A local highest vector in a bounded weight interval satisfies the
+divided-power lowering relations as long as the quantum integers through
+half the radius of the interval are nonzero. -/
+theorem WeightModule.lower_of_bound {X : WeightModule D} {x : X.obj.V}
+    {a : ι → ℤ} {N : ℕ} (i : ι) (hx : X.p.proj a x = x) (ha : 0 ≤ a i)
+    (h : ∀ b, -(N : ℤ) ≤ X.p.degree b i)
+    (hq : ∀ m : ℕ, 0 < m → m ≤ N / 2 → quantumInteger k (D.param i) m ≠ 0)
+    (he : X.obj.ρ (dp D .pos i 1) x = 0)
+    (m : ℕ) (hm : a i < m) : X.obj.ρ (dp D .neg i m) x = 0 := by
+  have outside (n : ℕ) (hn : a i - 2 * n < -(N : ℤ)) :
+      X.obj.ρ (dp D .neg i n) x = 0 := by
+    rw [← X.proj_dp_of_proj hx .neg i n]
+    apply X.p.basis.ext_elem
+    intro b
+    have ne : X.p.degree b ≠ a + displacement D .neg i n := by
+      intro e
+      have hb := h b
+      rw [e] at hb
+      simp only [Pi.add_apply, displacement, D.diag] at hb
+      omega
+    rw [WeightBasis.proj_repr, ite_eq_right ne, map_zero, Finsupp.zero_apply]
+  suffices aux : ∀ l m : ℕ, N + 1 ≤ m + l → a i < m → X.obj.ρ (dp D .neg i m) x = 0 from
+    aux (N+1) m (by omega) hm
+  intro l
+  induction l with
+  | zero =>
+    intro n hn hna
+    exact outside n (by omega)
+  | succ l ih =>
+    intro n hn hna
+    by_cases hd : a i - 2 * n < -(N : ℤ)
+    · exact outside n hd
+    have e := congrArg (X.obj.ρ (dp D .pos i 1)) (ih (n+1) (by omega) (by omega))
+    rw [← Module.End.mul_apply, ← map_mul, dp_pos_one_mul_neg D i n, map_add,
+      LinearMap.add_apply, map_mul, Module.End.mul_apply, he, map_zero, zero_add, map_mul,
+      Module.End.mul_apply, (X.hasWeight_of_proj hx).factor D, map_smul, map_zero] at e
+    have hne := hq (n - (a i).toNat) (by omega) (by omega)
+    have neg : quantumInteger k (D.param i) (a i + -(n : ℤ)) =
+        -quantumInteger k (D.param i) (n - (a i).toNat : ℕ) := by
+      rw [show a i + -(n : ℤ) = -((n - (a i).toNat : ℕ) : ℤ) by omega]
+      simp only [quantumInteger, neg_neg]
+      ring
+    rw [neg] at e
+    exact (smul_eq_zero.mp e).resolve_left (neg_ne_zero.mpr hne)
+
+/-- The exterior tensor is a highest vector of weight `2ωᵢ - αᵢ`. -/
+theorem GradedHighest.endNode_of_bound {X : WeightModule D} {i : ι} {x : X.obj.V}
     (hx : GradedHighest (Pi.single i 1) X x)
-    (h : ∀ b j, -2 ≤ X.p.degree b j ∧ X.p.degree b j ≤ 2) (μ : ι → ℕ)
+    {N : ℕ} (h : ∀ b j, -(N : ℤ) ≤ X.p.degree b j)
+    (hq : ∀ j (m : ℕ), 0 < m → m ≤ N / 2 → quantumInteger k (D.param j) m ≠ 0) (μ : ι → ℕ)
     (hμ : fundamentalDegree i + (fundamentalDegree i + displacement D .neg i 1) =
       fun j => (μ j : ℤ)) :
     GradedHighest μ (WeightModule.tensor X X) (wedge X i x (X.obj.ρ (dp D .neg i 1) x)) := by
@@ -99,9 +146,8 @@ theorem GradedHighest.endNode {X : WeightModule D} {i : ι} {x : X.obj.V}
   have ex := hx.killed i 1 (by decide)
   have ey : X.obj.ρ (dp D .pos i 1) y = x := X.raise_lower px i ha ex
   have fy (n : ℕ) (hn : n > 0) : X.obj.ρ (dp D .neg i n) y = 0 := by
-    apply X.dp_vanish_of_degree h py
-    simp only [Pi.add_apply, displacement, D.diag, hb]
-    omega
+    rw [show y = X.obj.ρ (dp D .neg i 1) x from rfl, ← Module.End.mul_apply, ← map_mul,
+      dp_mul, map_smul, LinearMap.smul_apply, hx.lower i (n+1) (by simp; omega), smul_zero]
   have ez (j : ι) (hj : j ≠ i) (n : ℕ) (hn : n > 0) :
       X.obj.ρ (dp D .pos j n) y = 0 := by
     rw [show y = X.obj.ρ (dp D .neg i 1) x from rfl,
@@ -117,9 +163,10 @@ theorem GradedHighest.endNode {X : WeightModule D} {i : ι} {x : X.obj.V}
       · subst n; exact h1 .pos
       apply kill .pos i (hx.killed i) (r := 1) _ (by omega)
       intro m hm
-      apply X.dp_vanish_of_degree h py
-      simp only [Pi.add_apply, displacement, D.diag, hb]
-      omega
+      obtain ⟨m,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show m ≠ 0 by omega)
+      rw [← Module.End.mul_apply, ← map_mul, RootFactor.dp_pos_mul_neg_one, map_add, LinearMap.add_apply, map_mul, Module.End.mul_apply,
+        hx.killed i _ (by omega), map_zero, map_mul, Module.End.mul_apply, hx.killed i _ (by omega),
+        map_zero, zero_add]
     exact kill .pos j (hx.killed j) (ez j hj) (by omega)
   · intro j n hn
     by_cases hj : j = i
@@ -129,11 +176,34 @@ theorem GradedHighest.endNode {X : WeightModule D} {i : ι} {x : X.obj.V}
       exact kill .neg i (hx.lower i) fy (by simp; omega)
     apply kill .neg j (hx.lower j) (r := μ j) _ (by simp [hj]; omega)
     intro m hm
-    by_cases e : m = 1
-    · subst m
-      exact X.lower_zero_of_raise_zero h py j (by rw [hb' j hj]; omega) (ez j hj _ (by decide))
-    apply X.dp_vanish_of_degree h py
-    simp only [Pi.add_apply, displacement, D.diag, hb' j hj]
-    omega
+    exact WeightModule.lower_of_bound j py (by rw [hb' j hj]; omega) (fun d => h d j)
+      (hq j) (ez j hj 1 (by decide)) m (by rw [hb' j hj]; omega)
+
+/-- In radius two the only quantum integer required is one. -/
+theorem GradedHighest.endNode {X : WeightModule D} {i : ι} {x : X.obj.V}
+    (hx : GradedHighest (Pi.single i 1) X x)
+    (h : ∀ b j, -2 ≤ X.p.degree b j ∧ X.p.degree b j ≤ 2) (μ : ι → ℕ)
+    (hμ : fundamentalDegree i + (fundamentalDegree i + displacement D .neg i 1) =
+      fun j => (μ j : ℤ)) :
+    GradedHighest μ (WeightModule.tensor X X) (wedge X i x (X.obj.ρ (dp D .neg i 1) x)) := by
+  apply hx.endNode_of_bound (N := 2) (fun b j => (h b j).1) _ μ hμ
+  intro j m hm hle
+  rw [show m = 1 by omega, Nat.cast_one, quantumInteger_one]
+  exact one_ne_zero
+
+/-- Radius four covers tensor squares of short-root modules. -/
+theorem GradedHighest.endNode_four {X : WeightModule D} {i : ι} {x : X.obj.V}
+    (hx : GradedHighest (Pi.single i 1) X x)
+    (h : ∀ b j, -4 ≤ X.p.degree b j ∧ X.p.degree b j ≤ 4)
+    (hq : ∀ j, quantumInteger k (D.param j) 2 ≠ 0) (μ : ι → ℕ)
+    (hμ : fundamentalDegree i + (fundamentalDegree i + displacement D .neg i 1) =
+      fun j => (μ j : ℤ)) :
+    GradedHighest μ (WeightModule.tensor X X) (wedge X i x (X.obj.ρ (dp D .neg i 1) x)) := by
+  apply hx.endNode_of_bound (N := 4) (fun b j => (h b j).1) _ μ hμ
+  intro j m hm hle
+  rcases (show m = 1 ∨ m = 2 by omega) with rfl | rfl
+  · rw [Nat.cast_one, quantumInteger_one]
+    exact one_ne_zero
+  · simpa using hq j
 
 end CatLib.QuantumGroup.Lusztig

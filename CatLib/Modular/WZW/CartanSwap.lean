@@ -20,7 +20,7 @@ variable (t : DynkinType) (k : ℕ)
 local notation "D" => t.quantumDatum k
 local notation "L" => Fin t.rank → ℤ
 
-private theorem opposite_phase (i : Fin t.rank) (r : ℕ) (b : L) :
+theorem opposite_phase (i : Fin t.rank) (r : ℕ) (b : L) :
     t.cartanPhase k (displacement (D) .neg i r) b *
       t.cartanPhase k (displacement (D) .pos i r) b = 1 := by
   rw [← cartanPhase_add_left, show displacement (D) .neg i r + displacement (D) .pos i r = 0 by
