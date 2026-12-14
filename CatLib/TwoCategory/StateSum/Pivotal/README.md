@@ -71,6 +71,12 @@ DR Proposition 2.2.9. The proof does not assume `S.Spherical` or
 `S.FourClosures`. See the [paper reader](../../../../papers/PivotalFusionTwoCategories/README.md)
 for the precise correspondence.
 
+## Appendix B of Douglas–Reutter
+
+[`Surface.dim_comp`](Horizontal.lean) and [`Surface.dim_additive`](Additive.lean) give B.1–2. [DimensionPairing](DimensionPairing.lean) computes the sum of squared loop dimensions. [DimensionLinked](DimensionLinked.lean) moves this calculation between linked simple objects. [Dimension](Dimension.lean) then sums over the component and handles arbitrary source and target, giving B.3–4 under `Circular`.
+
+[DimensionFusion](DimensionFusion.lean) bends one input of the tensor product in B.5. Its `InvolutiveFolds` records double duality on objects and the comparison of opposite evaluations after transport. [DimensionPivotal](DimensionPivotal.lean) gives the three formulas with the denominators inside the sums. [Factorization](../TenJ/Factorization.lean) completes B.6–7 using trace-dual tensors in the hom categories.
+
 ## Concrete checks
 
 [Delooping](Delooping.lean) constructs both adjunctions from any ordinary

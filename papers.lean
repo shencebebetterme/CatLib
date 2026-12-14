@@ -1,5 +1,6 @@
 module
 
+public import papers.DouglasReutter
 public import papers.FrobeniusDivisibility
 public import papers.GrothendieckRings
 public import papers.Influential

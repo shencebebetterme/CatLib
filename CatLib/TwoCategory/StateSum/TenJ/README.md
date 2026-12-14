@@ -49,6 +49,16 @@ For `q : Tetra G`, `q.left` and `q.right` are the two three-edge composites. The
 
 `Network.state` uses the duality of finite dependent tensor products to construct the canonical state. `productCup_eq_sum` identifies it with the expansion in any product of local bases and their trace duals. `Network.reorder` sends its factors to the signed boundary occurrences. `Network.action_apply` proves that the action on decomposable vectors is exactly the product of local 10j symbols. `Network.amplitude_eq_sum` gives its scalar evaluation after gluing.
 
+## Changes of labels and pentagon maps
+
+For [Lemma 4.1.4](https://arxiv.org/pdf/1812.11933#page=72), keep the edges fixed. [TransportInvariance](TransportInvariance.lean) takes isomorphisms of the triangles with matching choices on glued faces. `Simplex.Change.form_invariance` compares the oriented multilinear forms. `Network.Change.action_comp_boundary` compares their actions on the full tensor product, and `Network.Change.frontValue` compares the contracted numbers. The [five arc comparisons](TransportLift.lean) are proved from the Gray laws.
+
+For [Lemma 4.3.7](https://arxiv.org/pdf/1812.11933#page=90), fix the external labels. [Short](Short.lean) gives a linear equivalence from the sum of the two-face channels through triangle `024` to the common boundary space. Its proof uses [reassociation](ShortGeometry.lean), the [mate of interchange](ExchangeMate.lean) and [composition through simples](ShortSquare.lean). [ShortInverse](ShortInverse.lean) computes the inverse by bending, inserting the trace copairing weighted by each simple strand dimension and undoing the bends.
+
+[PentagonMaps](PentagonMaps.lean) sums three-face composites over the edge `13` and triangles `013, 123, 134`. The unique expansion on the short path has the same sewn boundary. Theorems `reassociate_zPos` and `shortSide_zNeg` connect these maps to the original 10j symbols. The dimension-weighted inverse in bent coordinates still needs comparison with the transpose of the negative shortside map for the original face pairings.
+
+For arbitrary channels, [Sewing](Sewing.lean) proves trace adjointness of cutting and composition. [Resolution](Resolution.lean) uses the weights of the normalized sum to give a right inverse when a strand factors through two simple strands and a simple region. Identifying this operation inside the full longside diagram of Lemma 4.3.8 remains open.
+
 ## Examples and limits
 
 `partition_empty` computes one. `Double.complex` gives the two orientations of a 4-simplex with five vertices, ten edges, ten triangles and five tetrahedra. `Simplex.double_apply` computes the two traced factors with the correct placements of dual vectors. `Top.double_network` and `Double.partition_eq` connect that example to the normalized sum.
@@ -70,4 +80,12 @@ Colors, Geometry → Partition → Expansion
 Partition, Structural.Dimension.Bounds, Local.TrivialComponent → RankOne
 Expansion, Pivotal.Automatic → Closure
 Expansion, RankOne → Examples
+Transport → TransportFace → TransportNetwork
+TransportStrand → TransportLift → TransportInvariance
+Bubble → Sewing, Factor
+Sewing, Factor, Pivotal.Dimension → Resolution
+Resolution, Pivotal.DimensionPivotal → Factorization
+ShortGeometry, ExchangeMate, ShortSquare → Short
+Short, Resolution → ShortInverse
+Short, Colors → PentagonMaps
 ```

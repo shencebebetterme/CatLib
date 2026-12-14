@@ -2,6 +2,8 @@
 
 [Import](StateSum.lean) · [Proof guide for papers 109–113](../../papers/Influential/StateSum.md) · [Examples and axiom checks](../../Tests/InfluentialStateSum.lean)
 
+The [Douglas–Reutter reader](../../papers/DouglasReutter/README.md) tracks the proofs by paper section, including the shortside pentagon composite and Appendix B.
+
 The main reference is Douglas and Reutter, [*Fusion 2-categories and a state-sum invariant for 4-manifolds*](https://arxiv.org/abs/1812.11933). Use `import CatLib.TwoCategory.StateSum` and open `CatLib.TwoCategory.StateSum`.
 
 | Input | Lean expression | What is proved |
@@ -34,7 +36,9 @@ flowchart TD
 
 In the [pivotal calculus](StateSum/Pivotal/README.md), a planar structure chooses two adjunctions with coincident mates. This gives cup sliding and cyclicity. Bending an object to the unit gives a scalar trace with zero pairing radical. The four closures agree if they agree on the identity coupons of simple strands. Cutting through a simple object introduces its sphere dimension. These choices are recorded in `Surface`. The development does not yet derive the complete surface calculus from the Douglas–Reutter swallowtail and surface ribbon axioms.
 
-The [categorical 10j construction](StateSum/TenJ/README.md) works over an algebraically closed field of characteristic zero for the normalized sum. It uses a finite semisimple strict bicategory, a Gray monoid with simple unit, a compatible surface structure and linear tensoring. The five factors of a positive simplex have signs `+++--` in pentagon traversal order. Negative simplices traverse the opposite circuit. The trace pairings supply the copairings inserted at tetrahedra. `Surface.Spherical` permits front and back **source** closures independently. To change the cut to the target as well, [`Geometry.partition_four_closures`](StateSum/TenJ/Closure.lean) tests all four evaluations on identities of simple 1-cells. The [audit](Audit/README.md) distinguishes these trace tests from the full pivotal axioms.
+The [categorical 10j construction](StateSum/TenJ/README.md) works over an algebraically closed field of characteristic zero for the normalized sum. It uses a finite **presemisimple** strict bicategory, a Gray monoid with simple unit, a compatible surface structure and linear tensoring. The five factors of a positive simplex have signs `+++--` in pentagon traversal order. Negative simplices traverse the opposite circuit. The trace pairings supply the copairings inserted at tetrahedra.
+
+`Surface.Spherical` permits front and back **source** closures independently. To change the cut to the target as well, [`Geometry.partition_four_closures`](StateSum/TenJ/Closure.lean) tests all four evaluations on identities of simple 1-cells. Given `Surface.PivotalTraceData`, `Geometry.partition_pivotal` derives those equalities and permits a separate cut for every complete state and simplex. The [audit](Audit/Traces.md) distinguishes these trace laws from the full pivotal axioms.
 
 For each skeletal edge and triangle colouring, multiply the contracted network by
 
