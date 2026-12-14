@@ -1,8 +1,7 @@
 module
 
 public import CatLib.TwoCategory.StateSum.Pivotal.PointedFolds
-public import CatLib.TwoCategory.StateSum.Pivotal.MateCoherence
-public import CatLib.TwoCategory.StateSum.Pivotal.TraceEquality
+public import CatLib.TwoCategory.StateSum.Pivotal.RibbonSpherical
 
 /-! # Open ribbon and bent triangles on group degrees
 
@@ -55,9 +54,16 @@ theorem circular_of_ribbon : (S).Circular :=
   Surface.Ribbon.circular (ribbon G A) (bentTriangles G A)
     ⟨positiveStar G A, negativeStar G A⟩ (involutiveFolds G A)
 
+/-- Only the positive tensor and adjoint laws are needed on group degrees. -/
+def pivotalData : (S).PivotalData where
+  involutive := involutiveFolds G A
+  nested := (nested G A).toPositiveNested
+  adjoint := positiveStar G A
+  mates := mateCoherence G A
+  ribbon := ribbon G A
+
 /-- The pivotal trace data obtained by bending the scalar strands. -/
 def ribbonTraceData : (S).PivotalTraceData :=
-  Surface.Ribbon.traceData (ribbon G A) (bentTriangles G A)
-    ⟨positiveStar G A, negativeStar G A⟩ (involutiveFolds G A) (nested G A)
+  (pivotalData G A).traceData
 
 end CatLib.TwoCategory.StateSum.Skeleton

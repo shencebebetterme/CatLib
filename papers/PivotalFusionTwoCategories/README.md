@@ -18,7 +18,7 @@ the results and prints their axiom dependencies.
 | Lemma 4.1 | [`lemma_4_1`](Automatic.lean) | The two folds have one common nonzero loop scalar. |
 | Proposition 4.2 | [`proposition_4_2`](Automatic.lean) | The sphere ratio is a quotient of two totally positive dimensions. |
 | Lemma 4.3 | [`lemma_4_3`, `ratio_tensor`](Automatic.lean) | Proportionality on every identity-strand coupon at the product and multiplicativity on simple summands. |
-| Theorem B | [`theorem_B`, `theorem_B_trace`](Automatic.lean) | Sphericality and equality of the back and front traces of every 2-endomorphism. |
+| Theorem B | [`theorem_B`, `theorem_B_trace`](Automatic.lean) | From the open pivotal laws, deduce sphericality and equality of the back and front traces of every 2-endomorphism. |
 
 ## The pivotal hypotheses
 
@@ -30,28 +30,38 @@ objects, a linear tensor, duals and a simple unit. Theorem B works over an
 algebraically closed field of characteristic zero. It uses no splitting of
 condensation monads.
 
-CatLib's `Surface` chooses planar adjunctions, their comparisons under
-composition and tensoring, two folds and the cusps. For `S : Surface G`,
-[`S.PivotalTraceData`](../../CatLib/TwoCategory/StateSum/Pivotal/Automatic.lean)
-adds the following laws used in Chen's argument.
+For `h : Gray.IsPrefusion k G` and `p : S.PivotalData`, use
+`Chen.theorem_B p k h` or `Chen.theorem_B_trace p k h α`.
+[PivotalData](../../CatLib/TwoCategory/StateSum/Pivotal/RibbonSpherical.lean)
+contains only open diagram laws. The proof obtains both rows of Chen (1)
+before comparing the orientations.
 
-* `S.Circular` identifies source and target cuts separately for each
-  orientation. This is the input from Douglas–Reutter Proposition 2.2.9
-  and Chen (1). [Circular](../../CatLib/TwoCategory/StateSum/Pivotal/Circular.lean)
-  proves the nested forms. With coherent object mates and the opposite folds,
-  [SurfaceRibbon](../../CatLib/TwoCategory/StateSum/Pivotal/SurfaceRibbon.lean)
-  derives circularity from the open twists. The comparison with the raw
-  swallowtail and C8 pastings remains separate.
-* `S.FoldAdjoints` identifies the adjoint of each evaluation with the
-  opposite coevaluation, as in C5.
-* `S.Nested` identifies the dual of a tensor product with the reversed
-  product of duals and the evaluations with the two nested folds, as in C2–C3.
+1. [RightDuals](../../CatLib/TwoCategory/StateSum/Pivotal/InvolutiveSurface.lean)
+   starts with the planar and tensor comparisons, a right dual pair at
+   each object and object involutivity (C7). It constructs the negative
+   pair at `X` from the positive pair at `X#`. Use `d.pivotalData n a m r`
+   for this choice. For a surface with two independently chosen pairs,
+   `S.InvolutiveFolds` also compares their evaluations after transport.
+2. The positive tensor laws `n` (C2–C3) and the adjoint comparison `a`
+   (C5) suffice. [OppositeNesting](../../CatLib/TwoCategory/StateSum/Pivotal/OppositeNesting.lean)
+   applies the positive law to `Y#` and `X#` in reverse order.
+   [OppositeAdjoints](../../CatLib/TwoCategory/StateSum/Pivotal/OppositeAdjoints.lean)
+   identifies the cups by uniqueness for a fixed evaluation.
+3. With the unit and composition laws `m` for the object mate and the
+   open ribbon equation `r` (C8 in adjoint coordinates),
+   [Douglas–Reutter Proposition 2.2.9](../../CatLib/TwoCategory/StateSum/Pivotal/SurfaceRibbon.lean)
+   and its front counterpart give `S.Circular`. These identities preserve
+   orientation. The intermediate lemmas above accept `p.traceData`.
+4. [Automatic](../../CatLib/TwoCategory/StateSum/Pivotal/Automatic.lean)
+   proves equality of the orientations by positivity, multiplicativity
+   and finiteness of the simple sphere ratios. The result
+   `h.fourClosures_of_pivotal p` compares both cuts on every strand.
 
-Each circular identity preserves the orientation of the sphere.
-[`Gray.IsPrefusion.spherical`](../../CatLib/TwoCategory/StateSum/Pivotal/Automatic.lean)
-proves their equality. `Surface.PivotalTraceData.fourClosures` gives all
-four evaluations on arbitrary coupons. The [pointed example](../../CatLib/TwoCategory/StateSum/Pivotal/PointedFolds.lean)
-checks the geometric laws on a group skeleton before linear completion.
+The [pointed example](../../CatLib/TwoCategory/StateSum/Pivotal/PointedRibbon.lean)
+checks the open laws before linear completion. As in CatLib's formulation
+of Proposition 2.2.9, deriving the object mate laws from the raw swallowtail
+pastings and matching the expanded C8 drawing to the adjoint formulas
+remain open.
 
 ## Reusing the proofs
 

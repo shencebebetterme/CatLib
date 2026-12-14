@@ -73,11 +73,20 @@ uses global dimensions of loop categories and requires no such choices.
 
 ## Automatic sphericality
 
-Import [Automatic](Automatic.lean) for the result of
+Import [RibbonSpherical](RibbonSpherical.lean) for
 [Chen, Theorem B](https://hexagonmath.org/pdf/2612.01769v1).
-For `h : Gray.IsPrefusion k G` and `t : S.PivotalTraceData`, use
-`h.spherical t` over an algebraically closed field of characteristic zero.
-`Gray.IsFusion.spherical` works with the older fusion interface.
+For `h : Gray.IsPrefusion k G` and `p : S.PivotalData`, use
+`h.spherical_of_pivotal p` or `h.fourClosures_of_pivotal p` over an
+algebraically closed field of characteristic zero.
+
+* [InvolutiveSurface](InvolutiveSurface.lean) builds the opposite dual
+  pairs from a single family of right duals. [OppositeNesting](OppositeNesting.lean)
+  extends positive nesting to both orientations. [OppositeAdjoints](OppositeAdjoints.lean)
+  uses the uniqueness of coevaluation to derive the other adjoint law.
+* `p.traceData` uses Proposition 2.2.9 to supply both cut identities.
+  If the open ribbon equation is unknown, `h.fourClosures_iff_simple_back`
+  reduces all four comparisons to just `S.backCap (𝟙 f) = S.back (𝟙 f)`
+  on simple strands, given the other geometric laws.
 
 * [Circular](Circular.lean) compares source and target cuts separately
   for each orientation. [LoopRestriction](LoopRestriction.lean) uses
@@ -93,10 +102,10 @@ For `h : Gray.IsPrefusion k G` and `t : S.PivotalTraceData`, use
   Simple ratios form a finite multiplicatively closed set and total
   positivity makes them all one.
 
-The three inputs beyond `Surface` are `Circular`, `FoldAdjoints` and
-`Nested`. The construction `r.traceData m w n` derives the two cuts
-from the open ribbon law, with `n : S.Nested`. The proof does not assume `S.Spherical` or
-`S.FourClosures`. See the [paper reader](../../../../papers/PivotalFusionTwoCategories/README.md)
+If `t : S.PivotalTraceData` is already available, [Automatic](Automatic.lean)
+provides `h.spherical t` and `h.fourClosures t`. The older fusion interface
+also supports `Gray.IsFusion.spherical`. See the
+[paper reader](../../../../papers/PivotalFusionTwoCategories/README.md)
 for the precise correspondence.
 
 ## Appendix B of Douglas–Reutter

@@ -13,7 +13,7 @@ public import CatLib.TensorCategory.Ribbon.NegligibleIdeal
 public import CatLib.FusionCategory.Center.PivotalObstruction
 public import CatLib.TwoCategory.Modules.Enveloping
 public import CatLib.TwoCategory.Modules.CenterCompletion
-public import CatLib.TwoCategory.StateSum.Pivotal.Automatic
+public import CatLib.TwoCategory.StateSum.Pivotal.RibbonSpherical
 
 /-! # Pivotal, spherical and ribbon structures
 
@@ -119,8 +119,13 @@ braiding. Their compatibility controls the trace and duality of a ribbon categor
 
 /-! ## Automatic sphericality -/
 
--- Two cuts of the same sphere give the circular identities. On a simple
--- region their cancellation gives the spherical pivot on loops.
+-- One family of right duals gives both folds. The open ribbon law then
+-- identifies the two cuts of each orientation by Proposition 2.2.9.
+#check CatLib.TwoCategory.StateSum.Surface.RightDuals.pivotalData
+#check CatLib.TwoCategory.StateSum.Surface.InvolutiveFolds.foldAdjoints
+#check CatLib.TwoCategory.StateSum.Surface.PositiveNested.toNested
+#check CatLib.TwoCategory.StateSum.Surface.PivotalData.traceData
+#check CatLib.TwoCategory.StateSum.Surface.FoldAdjoints.SurfaceRibbon.circular
 #check CatLib.TwoCategory.StateSum.Surface.Circular
 #check CatLib.TwoCategory.StateSum.Surface.Circular.loop_spherical
 
@@ -128,6 +133,10 @@ braiding. Their compatibility controls the trace and duality of a ribbon categor
 -- back evaluations to agree throughout a pivotal prefusion 2-category.
 #check CatLib.TwoCategory.StateSum.Planar.right_gram_totallyPositive
 #check CatLib.TwoCategory.StateSum.Surface.Nested.product
+#check CatLib.TwoCategory.StateSum.Surface.Nested.ratio_tensor
 #check CatLib.TwoCategory.StateSum.Surface.PivotalTraceData
+#check CatLib.TwoCategory.Gray.IsPrefusion.spherical_of_pivotal
+#check CatLib.TwoCategory.Gray.IsPrefusion.fourClosures_of_pivotal
+#check CatLib.TwoCategory.Gray.IsPrefusion.fourClosures_iff_simple_back
 #check CatLib.TwoCategory.Gray.IsPrefusion.spherical
 #check CatLib.TwoCategory.Gray.IsFusion.spherical

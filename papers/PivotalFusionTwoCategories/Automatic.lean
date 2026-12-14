@@ -1,7 +1,7 @@
 module
 
-public import CatLib.TwoCategory.StateSum.Pivotal.Automatic
 public import CatLib.TwoCategory.StateSum.Pivotal.LoopRestriction
+public import CatLib.TwoCategory.StateSum.Pivotal.RibbonSpherical
 
 /-! # Automatic sphericality
 
@@ -9,8 +9,10 @@ Quan Chen, *Pivotal and spherical structures on fusion 2-categories*,
 [Hexagon 2612.01769v1](https://hexagonmath.org/pdf/2612.01769v1), §§2 and 4.
 
 The positive evaluation is `e_X` and the negative evaluation is `e_{X#}`.
-The source and target cuts of (1) are recorded in `Surface.Circular`.
-The tensor and adjoint laws are `Surface.Nested` and `Surface.FoldAdjoints`.
+The intermediate lemmas work with `Surface.PivotalTraceData`. Theorem B
+starts with the open laws in `Surface.PivotalData`. Douglas–Reutter,
+Proposition 2.2.9, gives the source and target cuts in (1), and involutivity
+gives the opposite tensor and adjoint comparisons.
 -/
 
 @[expose] public section
@@ -19,7 +21,7 @@ namespace CatLib.Chen
 open CategoryTheory TwoCategory TwoCategory.StateSum TwoCategory.Gray
 
 variable {B : Type*} [Bicategory B] [Bicategory.Strict B] {G : MonoidStructure B}
-  {S : Surface G} (t : S.PivotalTraceData)
+  {S : Surface G} (t : S.PivotalTraceData) (p : S.PivotalData)
   (k : Type*) [Field k] [IsAlgClosed k] [∀ X Y : B, Abelian (X ⟶ Y)]
   [∀ X Y : B, Linear k (X ⟶ Y)]
 
@@ -78,21 +80,21 @@ Any nonzero arrow from `Z` suffices. -/
 theorem ratio_tensor (Y Z : B) [SimpleObject Y] [SimpleObject Z]
     {j : Z ⟶ G.obj X Y} (hj : ¬ Limits.IsZero j) :
     S.ratio k lin Z = S.ratio k lin X * S.ratio k lin Y :=
-  t.circular.ratio_of_map k lin hj (lemma_4_3 t k lin X Y)
+  t.nested.ratio_tensor t.circular k lin hj
 
 end
 
 variable [CharZero k]
-include t
+include p
 
-/-- Theorem B. Every pivotal prefusion 2-category is spherical. -/
+/-- Theorem B. Every pivotal prefusion 2-category is spherical.
+The hypotheses are on open diagrams, before closing any coupon. -/
 theorem theorem_B (h : IsPrefusion k G) : S.Spherical :=
-  h.spherical t
+  h.spherical_of_pivotal p
 
 /-- Theorem B on an arbitrary strand, in the target-cap notation of (1). -/
 theorem theorem_B_trace (h : IsPrefusion k G) {X Y : B} {u : X ⟶ Y} (α : u ⟶ u) :
-    S.backCap α = S.frontCap α := by
-  rw [← t.circular.back_eq, ← t.circular.front_eq]
-  exact (S.spherical_iff.mp (theorem_B t k h) α).symm
+    S.backCap α = S.frontCap α :=
+  Surface.FourClosures.backCap_eq_frontCap (h.fourClosures_of_pivotal p) α
 
 end CatLib.Chen

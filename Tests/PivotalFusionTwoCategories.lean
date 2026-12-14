@@ -1,5 +1,5 @@
 import papers.PivotalFusionTwoCategories
-import CatLib.TwoCategory.StateSum.Pivotal.PointedFolds
+import CatLib.TwoCategory.StateSum.Pivotal.PointedRibbon
 import Mathlib.Data.ZMod.Basic
 import Mathlib.GroupTheory.Perm.Finite
 
@@ -15,21 +15,34 @@ variable {B : Type*} [Bicategory B] [Bicategory.Strict B] {G : Gray.MonoidStruct
   {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] [∀ X Y : B, Abelian (X ⟶ Y)]
   [∀ X Y : B, Linear k (X ⟶ Y)] {S : Surface G}
 
--- Input the three pieces separately. Neither orientation is assumed spherical.
-example (h : Gray.IsPrefusion k G) (c : S.Circular) (d : S.FoldAdjoints) (n : S.Nested)
+-- Choose right duals only. The negative pair, the opposite comparisons
+-- and both cut identities are constructed by the library.
+example (h : Gray.IsPrefusion k G) (d : Surface.RightDuals G)
+    (n : d.surface.PositiveNested) (a : d.AdjointFolds)
+    (m : d.surface.MateCoherence) (r : d.surface.Ribbon) :
+    d.surface.Spherical :=
+  Chen.theorem_B (d.pivotalData n a m r) k h
+
+-- Start instead with the two actual open twists of Proposition 2.2.9.
+example (h : Gray.IsPrefusion k G) (d : S.FoldAdjoints) (r : d.SurfaceRibbon)
+    (m : S.MateCoherence) (w : S.InvolutiveFolds) (n : S.PositiveNested)
     {X Y : B} {u : X ⟶ Y} (a : u ⟶ u) : S.backCap a = S.frontCap a :=
-  Chen.theorem_B_trace ⟨c,d,n⟩ k h a
+  Chen.theorem_B_trace ⟨w, n, d.positive, m, d.surfaceRibbon_iff.mp r⟩ k h a
+
+-- Only the back cuts on simple identity coupons need to be tested.
+example (h : Gray.IsPrefusion k G) (d : S.FoldAdjoints)
+    (m : S.MateCoherence) (w : S.InvolutiveFolds) (n : S.PositiveNested)
+    (test : ∀ {X Y : B} (f : X ⟶ Y) [Simple f], S.backCap (𝟙 f) = S.back (𝟙 f)) :
+    S.FourClosures :=
+  (h.fourClosures_iff_simple_back m w n d.positive).mpr test
 
 -- Existing clients of the fusion API can forget completeness.
 example (h : Gray.IsFusion k G) (t : S.PivotalTraceData) : S.Spherical :=
   h.spherical t
 
 -- All four evaluations, including the source cups, agree.
-example (h : Gray.IsPrefusion k G) (t : S.PivotalTraceData) : S.FourClosures := by
-  let := h.finite.toLocallyFiniteSemisimple
-  let := h.simple
-  intro X Y f a
-  exact t.fourClosures k h.linear h.finite.decomposition h.finite.finiteSimples a
+example (h : Gray.IsPrefusion k G) (t : S.PivotalTraceData) : S.FourClosures :=
+  h.fourClosures t
 end Surface
 
 section Bimodules
@@ -48,8 +61,8 @@ example (h : ¬ AdmitsPivotalStructure C) (P : Planar (BimCat ℂ C)) : IsEmpty 
 end Bimodules
 
 -- The noncommutative degree group checks reversal of the two tensor factors.
-example : (Skeleton.surface (Equiv.Perm (Fin 3)) (ZMod 5)ˣ).PivotalTraceData :=
-  Skeleton.pivotalTraceData _ _
+example : (Skeleton.surface (Equiv.Perm (Fin 3)) (ZMod 5)ˣ).PivotalData :=
+  Skeleton.pivotalData _ _
 
 end PivotalFusionTwoCategoriesTests
 
@@ -70,7 +83,13 @@ end PivotalFusionTwoCategoriesTests
 #print axioms Chen.ratio_tensor
 #print axioms Chen.theorem_B
 #print axioms Chen.theorem_B_trace
+#print axioms Surface.RightDuals.pivotalData
+#print axioms Surface.PositiveNested.toNested
+#print axioms Surface.InvolutiveFolds.foldAdjoints
+#print axioms Surface.PivotalData.traceData
+#print axioms Gray.IsPrefusion.fourClosures_iff_simple_back
 #print axioms Surface.PivotalTraceData.fourClosures
+#print axioms Skeleton.pivotalData
 #print axioms Skeleton.pivotalTraceData
 #print axioms ModCat.center_completion_obstruction
 #print axioms DeloopingSurface.fourClosures_iff
