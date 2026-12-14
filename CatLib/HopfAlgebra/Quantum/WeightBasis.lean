@@ -32,6 +32,11 @@ structure WeightBasis (X : C) (α : Type*) where
 namespace WeightBasis
 variable {D} {X Y : FiniteModuleRep k (Specialized D)} (p : WeightBasis D X α)
 
+/-- A module intertwiner respects integral weights if its nonzero entries
+connect basis vectors of exactly the same degree. -/
+def Preserves (q : WeightBasis D Y β) (f : X ⟶ Y) : Prop :=
+  ∀ a b, q.basis.repr (f.hom.hom (p.basis a)) b ≠ 0 → q.degree b = p.degree a
+
 /-- An upper bound on the absolute value of all coordinates at node `i`. -/
 def bound [Fintype α] (i : ι) : ℕ := Finset.univ.sup (fun a => (p.degree a i).natAbs)
 
