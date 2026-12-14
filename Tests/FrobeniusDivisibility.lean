@@ -77,6 +77,10 @@ example (eg : Sphere.ConfigurationIntegrality) (h : Palcoux.OrderedGeometry) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_geometry s X u eg h
 
+example (eg : Sphere.ConfigurationIntegrality) (h : Palcoux.PeriodMatching) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_matching s X u eg h
+
 example [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_braided s X u
@@ -116,6 +120,7 @@ end
 #print axioms Palcoux.theorem11_of_adjoint
 #print axioms Palcoux.theorem11_of_diagonal_characters
 #print axioms Palcoux.theorem11_of_geometry
+#print axioms Palcoux.theorem11_of_matching
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -884,6 +889,19 @@ end
 #print axioms Disk.System.descend_covector
 #print axioms Disk.System.descent
 #print axioms Disk.System.constant_column
+#print axioms Boundary.factor_semisimple
+#print axioms Boundary.Detects.slice_semisimple
+#print axioms Sphere.Four.Normalization.primitives
+#print axioms Sphere.Four.coordinates
+#print axioms ColoredBraid.Dilation.project_natural
+#print axioms ColoredBraid.Dilation.project_stable
+#print axioms ColoredBraid.Dilation.scale_separate
+#print axioms ColoredBraid.Dilation.LocalPeriod.extend
+#print axioms ColoredBraid.Dilation.Chart.coordinates
+#print axioms ColoredBraid.Dilation.hasPeriods_of_matching
+#print axioms Sphere.ordered_of_matching
+#print axioms Palcoux.orderedGeometry_of_matching
+#print axioms Palcoux.central_bounds_of_matching
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

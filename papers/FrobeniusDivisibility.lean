@@ -141,6 +141,12 @@ theorem theorem11_of_geometry (eg : Sphere.ConfigurationIntegrality) (h : Ordere
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   theorem11_of_central_bounds s X u (central_bounds_of_geometry eg h)
 
+/-- Only the homogeneous chains of the given content need to be tested
+in the ordered period argument. -/
+theorem theorem11_of_matching (eg : Sphere.ConfigurationIntegrality) (h : PeriodMatching) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  theorem11_of_central_bounds s X u (central_bounds_of_matching eg h)
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -964,6 +970,19 @@ representing object and central action. The scalar lifts follow from
 #check Disk.System.descend_covector
 #check Disk.System.descent
 #check Disk.System.constant_column
+#check Boundary.factor_semisimple
+#check Boundary.Detects.slice_semisimple
+#check Sphere.Four.Normalization.primitives
+#check Sphere.Four.coordinates
+#check ColoredBraid.Dilation.project_natural
+#check ColoredBraid.Dilation.project_stable
+#check ColoredBraid.Dilation.scale_separate
+#check ColoredBraid.Dilation.LocalPeriod.extend
+#check ColoredBraid.Dilation.Chart.coordinates
+#check ColoredBraid.Dilation.hasPeriods_of_matching
+#check Sphere.ordered_of_matching
+#check Palcoux.orderedGeometry_of_matching
+#check Palcoux.central_bounds_of_matching
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

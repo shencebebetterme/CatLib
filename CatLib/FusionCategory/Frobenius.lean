@@ -280,6 +280,7 @@ public import CatLib.FusionCategory.Frobenius.MarkedPowers
 public import CatLib.FusionCategory.Frobenius.MarkedRows
 public import CatLib.FusionCategory.Frobenius.MarkedTests
 public import CatLib.FusionCategory.Frobenius.MarkedTrace
+public import CatLib.FusionCategory.Frobenius.MatchedGeometry
 public import CatLib.FusionCategory.Frobenius.MatrixAverage
 public import CatLib.FusionCategory.Frobenius.MatrixCrossing
 public import CatLib.FusionCategory.Frobenius.MatrixSource
@@ -328,6 +329,9 @@ public import CatLib.FusionCategory.Frobenius.PathBound
 public import CatLib.FusionCategory.Frobenius.PathCoefficients
 public import CatLib.FusionCategory.Frobenius.PathEntries
 public import CatLib.FusionCategory.Frobenius.PathTransport
+public import CatLib.FusionCategory.Frobenius.PeriodCoordinates
+public import CatLib.FusionCategory.Frobenius.PeriodMatching
+public import CatLib.FusionCategory.Frobenius.PeriodSupport
 public import CatLib.FusionCategory.Frobenius.PeriodicAlgebra
 public import CatLib.FusionCategory.Frobenius.PermutationMinor
 public import CatLib.FusionCategory.Frobenius.PermutationStraightening
@@ -388,6 +392,7 @@ public import CatLib.FusionCategory.Frobenius.SignWitness
 public import CatLib.FusionCategory.Frobenius.SimpleColors
 public import CatLib.FusionCategory.Frobenius.SimpleExpressions
 public import CatLib.FusionCategory.Frobenius.SimpleSpectrum
+public import CatLib.FusionCategory.Frobenius.SliceSemisimple
 public import CatLib.FusionCategory.Frobenius.SlotBasis
 public import CatLib.FusionCategory.Frobenius.SlotBundles
 public import CatLib.FusionCategory.Frobenius.SlotFrames
