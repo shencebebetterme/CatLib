@@ -3,11 +3,12 @@ module
 public import CatLib.FusionCategory.Center.PivotalGaussSums
 public import CatLib.TensorCategory.Pivotal.Hierarchy
 public import CatLib.TensorCategory.Semisimple.FusionConstructors
+public import papers.PivotalAndSpherical.Obstruction
 
 /-! # Pivotal and spherical structures on fusion categories
 
 Hanlin Lin, Yilong Wang and Hao Zheng, [Hexagon 2612.01691v2](https://hexagonmath.org/pdf/2612.01691v2),
-§1, Theorem 1.1.
+§1, Theorem 1.1 and Corollary 1.2.
 
 The paper writes the half-braiding of `Y` as `X ⊗ Y ≅ Y ⊗ X`. This is the
 inverse of `Y.2.β X` in CatLib. Thus the paper uses the reversed braiding on

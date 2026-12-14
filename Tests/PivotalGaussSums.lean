@@ -54,3 +54,5 @@ example (C : Type*) [Category* C] [PivotalFusionCategory ℂ C]
 #print axioms pivotal_center_gaussSum
 #print axioms pivotal_center_gaussSum_reverse
 #print axioms CatLib.LinWangZheng.theorem_1_1
+#print axioms CatLib.LinWangZheng.charge_eq_mixed_sum
+#print axioms CatLib.LinWangZheng.corollary_1_2

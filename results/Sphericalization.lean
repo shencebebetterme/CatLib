@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Sphericalization.BalancedCentralSign
+public import CatLib.FusionCategory.Sphericalization.QuarterDescent
 public import CatLib.FusionCategory.Sphericalization.Saturation
 public import CatLib.FusionCategory.Sphericalization.ArithmeticObstruction
 public import CatLib.FusionCategory.Sphericalization.ComputedObstruction
@@ -57,6 +58,12 @@ Whether a spherical structure descends to `C` is a separate question.
 -- the actual signed tensor. Weak integrality suffices for descent.
 #check CatLib.IntrinsicSphericalization.spherical_iff_dualCompatible_signedGauge
 #check CatLib.IntrinsicSphericalization.spherical_iff_saturated_tensor
+
+-- The order-four cover and spherical descent.
+#check CatLib.QuarterCover.pivotal
+#check CatLib.QuarterCover.quarterTurnSquare
+#check CatLib.QuarterCover.component_opposite
+#check CatLib.QuarterCover.spherical_iff
 #check CatLib.BalancedCover.spherical_of_weaklyIntegral
 
 -- The intrinsic global dimension is a d-number. Its minimal polynomial,
