@@ -656,6 +656,15 @@ end
 #print axioms RecoupledCenter.pivot
 #print axioms RecoupledCenter.marked_targets
 #print axioms RecoupledCenter.structural_divisibility
+#print axioms SourceMark.test_left
+#print axioms BlockFrame.half
+#print axioms SourceMark.central_of_blocks
+#print axioms FusionTree.Presentations.unitSums
+#print axioms CentralLift.covers
+#print axioms MatrixCrossing.pure
+#print axioms ExteriorFunctor.transfer
+#print axioms CentralLift.swap_good
+#print axioms CentralLift.central
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

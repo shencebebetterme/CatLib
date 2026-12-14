@@ -41,6 +41,7 @@ public import CatLib.FusionCategory.Frobenius.CentralPoint
 public import CatLib.FusionCategory.Frobenius.CentralSplit
 public import CatLib.FusionCategory.Frobenius.CentralTensor
 public import CatLib.FusionCategory.Frobenius.CentralWiring
+public import CatLib.FusionCategory.Frobenius.ChangeCrossing
 public import CatLib.FusionCategory.Frobenius.ChangeEntries
 public import CatLib.FusionCategory.Frobenius.ChangeTensor
 public import CatLib.FusionCategory.Frobenius.CharacterPlace
@@ -115,6 +116,7 @@ public import CatLib.FusionCategory.Frobenius.ExtendedBalance
 public import CatLib.FusionCategory.Frobenius.ExtendedPair
 public import CatLib.FusionCategory.Frobenius.ExteriorAssociators
 public import CatLib.FusionCategory.Frobenius.ExteriorBounds
+public import CatLib.FusionCategory.Frobenius.ExteriorCover
 public import CatLib.FusionCategory.Frobenius.ExteriorFunctor
 public import CatLib.FusionCategory.Frobenius.ExteriorLattice
 public import CatLib.FusionCategory.Frobenius.ExteriorLift
@@ -206,7 +208,10 @@ public import CatLib.FusionCategory.Frobenius.LocalMatrices
 public import CatLib.FusionCategory.Frobenius.LocalSeparablePoint
 public import CatLib.FusionCategory.Frobenius.LocalTensor
 public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
+public import CatLib.FusionCategory.Frobenius.MarkBlocks
+public import CatLib.FusionCategory.Frobenius.MarkCentral
 public import CatLib.FusionCategory.Frobenius.MarkCoherence
+public import CatLib.FusionCategory.Frobenius.MarkCover
 public import CatLib.FusionCategory.Frobenius.MarkDual
 public import CatLib.FusionCategory.Frobenius.MarkPresentation
 public import CatLib.FusionCategory.Frobenius.MarkedEstimate
@@ -218,6 +223,7 @@ public import CatLib.FusionCategory.Frobenius.MarkedRows
 public import CatLib.FusionCategory.Frobenius.MarkedTests
 public import CatLib.FusionCategory.Frobenius.MarkedTrace
 public import CatLib.FusionCategory.Frobenius.MatrixAverage
+public import CatLib.FusionCategory.Frobenius.MatrixCrossing
 public import CatLib.FusionCategory.Frobenius.MatrixSource
 public import CatLib.FusionCategory.Frobenius.Meridian
 public import CatLib.FusionCategory.Frobenius.MeridianContraction
@@ -279,6 +285,8 @@ public import CatLib.FusionCategory.Frobenius.PullDualJoin
 public import CatLib.FusionCategory.Frobenius.PullFrames
 public import CatLib.FusionCategory.Frobenius.PullOperations
 public import CatLib.FusionCategory.Frobenius.PullRibbon
+public import CatLib.FusionCategory.Frobenius.PureCrossings
+public import CatLib.FusionCategory.Frobenius.PureTransfer
 public import CatLib.FusionCategory.Frobenius.RadialPolynomial
 public import CatLib.FusionCategory.Frobenius.RealizeLimit
 public import CatLib.FusionCategory.Frobenius.RealizeSlots

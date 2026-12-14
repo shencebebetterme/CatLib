@@ -721,6 +721,15 @@ representing object and central action. The scalar lifts follow from
 #check RecoupledCenter.pivot
 #check RecoupledCenter.marked_targets
 #check RecoupledCenter.structural_divisibility
+#check SourceMark.test_left
+#check BlockFrame.half
+#check SourceMark.central_of_blocks
+#check FusionTree.Presentations.unitSums
+#check CentralLift.covers
+#check MatrixCrossing.pure
+#check ExteriorFunctor.transfer
+#check CentralLift.swap_good
+#check CentralLift.central
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace
