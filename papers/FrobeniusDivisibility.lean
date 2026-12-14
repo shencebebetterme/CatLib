@@ -185,6 +185,13 @@ theorem theorem11_of_pure_geometry (eg : Sphere.ConfigurationIntegrality)
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   theorem11_of_central_bounds s X u (central_bounds_of_pure_geometry eg ss det per)
 
+/-- It suffices to have semisimplicity on ordinary one-color powers
+in the original modular category, before taking the diagonal product. -/
+theorem theorem11_of_braid_geometry (eg : Sphere.ConfigurationIntegrality)
+    (ss : BraidSemisimplicity) (det : BoundaryDetection) (per : CoherentPeriods) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  theorem11_of_central_bounds s X u (central_bounds_of_braid_geometry eg ss det per)
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -1212,6 +1219,17 @@ representing object and central action. The scalar lifts follow from
 #check Sphere.semisimple_of_pure
 #check Sphere.cuts_of_pure
 #check Palcoux.central_bounds_of_pure_geometry
+#check Boundary.normal_restriction
+#check Disk.Slots.braid_iff_pure
+#check Disk.Slots.reverse_splitting
+#check Boundary.tensor_semisimple
+#check DiskMap.power_square
+#check Disk.Slots.by_retract
+#check DiskMap.onPairs_action
+#check DiskMap.pair_retract
+#check DiskMap.product_splitting
+#check Palcoux.pure_of_braid
+#check Palcoux.central_bounds_of_braid_geometry
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

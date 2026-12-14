@@ -23,9 +23,12 @@ public import CatLib.FusionCategory.Frobenius.BraidAction
 public import CatLib.FusionCategory.Frobenius.BraidBound
 public import CatLib.FusionCategory.Frobenius.BraidDeterminant
 public import CatLib.FusionCategory.Frobenius.BraidEntry
+public import CatLib.FusionCategory.Frobenius.BraidGeometry
 public import CatLib.FusionCategory.Frobenius.BraidInputs
 public import CatLib.FusionCategory.Frobenius.BraidPadding
 public import CatLib.FusionCategory.Frobenius.BraidPlacement
+public import CatLib.FusionCategory.Frobenius.BraidRetract
+public import CatLib.FusionCategory.Frobenius.BraidSplitting
 public import CatLib.FusionCategory.Frobenius.BraidTransport
 public import CatLib.FusionCategory.Frobenius.BraidValues
 public import CatLib.FusionCategory.Frobenius.BraidedGrading
@@ -207,6 +210,7 @@ public import CatLib.FusionCategory.Frobenius.ExteriorCover
 public import CatLib.FusionCategory.Frobenius.ExteriorFunctor
 public import CatLib.FusionCategory.Frobenius.ExteriorLattice
 public import CatLib.FusionCategory.Frobenius.ExteriorLift
+public import CatLib.FusionCategory.Frobenius.ExteriorPower
 public import CatLib.FusionCategory.Frobenius.ExteriorSource
 public import CatLib.FusionCategory.Frobenius.ExteriorSums
 public import CatLib.FusionCategory.Frobenius.ExteriorTensor
@@ -378,6 +382,7 @@ public import CatLib.FusionCategory.Frobenius.ModularPullback
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.NaturalPeriod
+public import CatLib.FusionCategory.Frobenius.NormalRestriction
 public import CatLib.FusionCategory.Frobenius.NormalizedVertices
 public import CatLib.FusionCategory.Frobenius.NumberedFrames
 public import CatLib.FusionCategory.Frobenius.OddTensor
@@ -443,6 +448,7 @@ public import CatLib.FusionCategory.Frobenius.ProductDisk
 public import CatLib.FusionCategory.Frobenius.ProductLift
 public import CatLib.FusionCategory.Frobenius.ProductSlices
 public import CatLib.FusionCategory.Frobenius.ProductSlide
+public import CatLib.FusionCategory.Frobenius.ProductSplitting
 public import CatLib.FusionCategory.Frobenius.Proposition41
 public import CatLib.FusionCategory.Frobenius.PullCoherence
 public import CatLib.FusionCategory.Frobenius.PullDualJoin
@@ -533,6 +539,7 @@ public import CatLib.FusionCategory.Frobenius.TensorCut
 public import CatLib.FusionCategory.Frobenius.TensorPacking
 public import CatLib.FusionCategory.Frobenius.TensorPartner
 public import CatLib.FusionCategory.Frobenius.TensorPorts
+public import CatLib.FusionCategory.Frobenius.TensorSemisimple
 public import CatLib.FusionCategory.Frobenius.TensorStages
 public import CatLib.FusionCategory.Frobenius.ThreeMarks
 public import CatLib.FusionCategory.Frobenius.TraceInsertion

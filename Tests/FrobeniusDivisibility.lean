@@ -106,6 +106,11 @@ example (eg : Sphere.ConfigurationIntegrality) (ss : Palcoux.PureSemisimplicity)
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_pure_geometry s X u eg ss det per
 
+example (eg : Sphere.ConfigurationIntegrality) (ss : Palcoux.BraidSemisimplicity)
+    (det : Palcoux.BoundaryDetection) (per : Palcoux.CoherentPeriods) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_braid_geometry s X u eg ss det per
+
 example [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_braided s X u
@@ -152,6 +157,7 @@ end
 #print axioms Palcoux.theorem11_of_disks
 #print axioms Palcoux.theorem11_of_cuts
 #print axioms Palcoux.theorem11_of_pure_geometry
+#print axioms Palcoux.theorem11_of_braid_geometry
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -1124,6 +1130,17 @@ end
 #print axioms Sphere.semisimple_of_pure
 #print axioms Sphere.cuts_of_pure
 #print axioms Palcoux.central_bounds_of_pure_geometry
+#print axioms Boundary.normal_restriction
+#print axioms Disk.Slots.braid_iff_pure
+#print axioms Disk.Slots.reverse_splitting
+#print axioms Boundary.tensor_semisimple
+#print axioms DiskMap.power_square
+#print axioms Disk.Slots.by_retract
+#print axioms DiskMap.onPairs_action
+#print axioms DiskMap.pair_retract
+#print axioms DiskMap.product_splitting
+#print axioms Palcoux.pure_of_braid
+#print axioms Palcoux.central_bounds_of_braid_geometry
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved
