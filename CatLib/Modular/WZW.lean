@@ -5,7 +5,9 @@ public import CatLib.Modular.WZW.HighestQuotient
 public import CatLib.Modular.WZW.WeightPivotal
 public import CatLib.Modular.WZW.CartanConjugation
 public import CatLib.Modular.WZW.RootFactor
-public import CatLib.Modular.WZW.HighestFactors
+public import CatLib.Modular.WZW.LongestA1
+public import CatLib.Modular.WZW.LongestAction
+public import CatLib.Modular.WZW.LongestHexagon
 public import CatLib.Modular.WZW.RootBraiding
 public import CatLib.Modular.WZW.RankOneSpherical
 public import CatLib.Modular.WZW.Spherical
@@ -33,6 +35,9 @@ the spherical category of graded modules and `t.TypeOneModules k` for
 the full toral character condition. `Weight.alcoveModule`
 constructs the unique simple graded highest module for each label in
 every type. The rank-one braiding is `DynkinType.braidingA1`.
+For `h : t.LongestAction k`, `h.cactus.good.FullSubcategory` is braided
+and contains every alcove module. Use `t.longestAction_simply_laced` in
+all types A, D and E.
 
 `modularOfAlcove` and `modularOfBalancing` construct the modular tensor
 category of a tilting family given the representation-theoretic inputs.

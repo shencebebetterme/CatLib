@@ -143,6 +143,13 @@ concrete example the value two follows from the adjoint spectrum alone.
 #check QuantumGroup.Lusztig.WeightModule.Weyl.factors_eq
 #check DynkinType.longestWord_length
 #check Weight.longestFactors_highest
+#check DynkinType.longest_opposition
+#check DynkinType.longestSwap_highest
+#check DynkinType.longestCrossing_A1
+#check DynkinType.longestAction_simply_laced
+#check DynkinType.LongestAction.cactus
+#check DynkinType.LongestAction.good
+#check Weight.highest_lowest_cyclic
 #check Weight.simpleModule
 #check Weight.simpleProjection_surjective
 #check Weight.highest_line
@@ -173,7 +180,8 @@ occurrence as a simple subquotient in the graded category.
 /-! ## Operators for the R-matrix
 
 The Cartan operator and individual simple-root factors act on the
-underlying tensor spaces. The full braiding is still open in higher rank.
+underlying tensor spaces. The longest word gives a braiding on a tensor subcategory of the
+type-one modules once the action on simple generators is known.
 -/
 #check DynkinType.cartanFactor_apply
 #check DynkinType.cartanPhase_shift
