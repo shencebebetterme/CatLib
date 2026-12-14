@@ -1247,6 +1247,16 @@ representing object and central action. The scalar lifts follow from
 #check Disk.Entry.evaluate
 #check Disk.raw_samples
 #check Disk.word_relations_iff
+#check Sphere.Four.joint
+#check Sphere.Four.symmetric_joint
+#check Sphere.Four.reverse_period
+#check Sphere.Four.exchange_periods
+#check Sphere.Four.mean_cocycle
+#check Sphere.Four.FrameProjection.affine
+#check Sphere.Four.framed_periods
+#check Disk.reversible
+#check Disk.cyclic_of_paths
+#check Disk.cyclic_choices
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

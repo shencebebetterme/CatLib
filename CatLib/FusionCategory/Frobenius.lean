@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Frobenius.ActivePeriods
 public import CatLib.FusionCategory.Frobenius.AdjointDual
 public import CatLib.FusionCategory.Frobenius.AdjointTrace
 public import CatLib.FusionCategory.Frobenius.ArrowBounds
@@ -132,6 +133,7 @@ public import CatLib.FusionCategory.Frobenius.CutSubquotient
 public import CatLib.FusionCategory.Frobenius.CutTransition
 public import CatLib.FusionCategory.Frobenius.CutTranslate
 public import CatLib.FusionCategory.Frobenius.CutWeights
+public import CatLib.FusionCategory.Frobenius.CyclicPeriods
 public import CatLib.FusionCategory.Frobenius.DefectTransport
 public import CatLib.FusionCategory.Frobenius.DescendMatrices
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
@@ -205,6 +207,7 @@ public import CatLib.FusionCategory.Frobenius.EdgeResolution
 public import CatLib.FusionCategory.Frobenius.EmptyBoundary
 public import CatLib.FusionCategory.Frobenius.EndpointSigns
 public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
+public import CatLib.FusionCategory.Frobenius.ExchangePeriods
 public import CatLib.FusionCategory.Frobenius.ExtendedBalance
 public import CatLib.FusionCategory.Frobenius.ExtendedPair
 public import CatLib.FusionCategory.Frobenius.ExteriorAssociators
@@ -243,11 +246,14 @@ public import CatLib.FusionCategory.Frobenius.FlattenSums
 public import CatLib.FusionCategory.Frobenius.FourFrames
 public import CatLib.FusionCategory.Frobenius.FourMarks
 public import CatLib.FusionCategory.Frobenius.FourPeriods
+public import CatLib.FusionCategory.Frobenius.FrameAverage
 public import CatLib.FusionCategory.Frobenius.FrameLift
 public import CatLib.FusionCategory.Frobenius.FramePrimitive
+public import CatLib.FusionCategory.Frobenius.FrameProjection
 public import CatLib.FusionCategory.Frobenius.FrameSemisimple
 public import CatLib.FusionCategory.Frobenius.FrameSpecialization
 public import CatLib.FusionCategory.Frobenius.FrameTransport
+public import CatLib.FusionCategory.Frobenius.FramedPeriods
 public import CatLib.FusionCategory.Frobenius.FramedSlots
 public import CatLib.FusionCategory.Frobenius.FramedWords
 public import CatLib.FusionCategory.Frobenius.FrontContraction
@@ -314,6 +320,7 @@ public import CatLib.FusionCategory.Frobenius.InvariantProjection
 public import CatLib.FusionCategory.Frobenius.InvariantQuotient
 public import CatLib.FusionCategory.Frobenius.InverseCoordinates
 public import CatLib.FusionCategory.Frobenius.InverseTwist
+public import CatLib.FusionCategory.Frobenius.JointPeriods
 public import CatLib.FusionCategory.Frobenius.LabelTurns
 public import CatLib.FusionCategory.Frobenius.LatticeTransfer
 public import CatLib.FusionCategory.Frobenius.LayoutAction
@@ -472,6 +479,7 @@ public import CatLib.FusionCategory.Frobenius.RecoupledCenter
 public import CatLib.FusionCategory.Frobenius.RecoupledPivot
 public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
+public import CatLib.FusionCategory.Frobenius.ReversePeriods
 public import CatLib.FusionCategory.Frobenius.RibbonPairings
 public import CatLib.FusionCategory.Frobenius.RibbonRealization
 public import CatLib.FusionCategory.Frobenius.RootDistances

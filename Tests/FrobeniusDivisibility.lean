@@ -1158,6 +1158,16 @@ end
 #print axioms Disk.Entry.evaluate
 #print axioms Disk.raw_samples
 #print axioms Disk.word_relations_iff
+#print axioms Sphere.Four.joint
+#print axioms Sphere.Four.symmetric_joint
+#print axioms Sphere.Four.reverse_period
+#print axioms Sphere.Four.exchange_periods
+#print axioms Sphere.Four.mean_cocycle
+#print axioms Sphere.Four.FrameProjection.affine
+#print axioms Sphere.Four.framed_periods
+#print axioms Disk.reversible
+#print axioms Disk.cyclic_of_paths
+#print axioms Disk.cyclic_choices
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved
