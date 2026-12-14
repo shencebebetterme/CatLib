@@ -17,7 +17,9 @@ example : Nat.card (SimpleClass (model (.A 2) 1).C) = 3 :=
 example (k : ℕ) : Model (.A 1) k := model (.A 1) k
 example (k : ℕ) : Model (.A 1) k := Model.quantumRankOne k
 example (k : ℕ) : Model (.A 3) k := Model.quantumA 3 k
+example (k : ℕ) : Model (.B 2) k := Model.quantumB 2 k
 example (k : ℕ) : Model (.C 4) k := Model.quantumC 4 k
+example (k : ℕ) : Model (.D 4) k := Model.quantumD 4 k
 example : Model (.A 2) 3 := model (.A 2) 3
 example : Model (.C 3) 2 := model (.C 3) 2
 ```
@@ -28,6 +30,8 @@ A [model](../../Models/WZW/Model.lean) supplies a modular category `m.C`, the bi
 | --- | --- | --- |
 | Every type at level zero | `Model.trivial t` or `Model.quantumLevelZero t` | One simple. The normalized matrix is `[1]`. |
 | Aₙ at every level | `Model.quantumA n k` for `[NeZero n]` | Quantum-group category with normalized S-matrix, dimensions, twists and fusion ranks. |
+| Bₙ at every level | `Model.quantumB n k hn` for `hn : 2 ≤ n` | Odd orthogonal series, including the spin labels. |
+| Dₙ at every level | `Model.quantumD n k hn` for `hn : 4 ≤ n` | Even orthogonal series, including both half-spin labels. |
 | Cₙ at every level | `Model.quantumC n k hn` for `hn : 2 ≤ n` | Symplectic category with the same comparisons. The bound can be inferred at concrete ranks. |
 | A₁ at every level | `Model.rankOne k` | Racah model, with equality of the normalized Kac–Peterson matrix and the tensor multiplicities. |
 | A₁ at every level | `Model.quantumRankOne k` | [Lusztig modules in the trace quotient](../../Models/WZW/A1Quantum.lean), with the same normalized matrix, dimensions, twists and multiplicities. |
@@ -35,7 +39,7 @@ A [model](../../Models/WZW/Model.lean) supplies a modular category `m.C`, the bi
 | E₈ at level one | `Model.e8` or `Model.quantumE8` | One simple, with the normalized matrix and tensor multiplicity checked. |
 | G₂ and F₄ at level one | `Model.g2`, `Model.f4` | Fibonacci and its reverse. The matrices and tensor multiplicities match the all-type formulas. |
 
-For the [classical models](../../Models/WZW/Classical.lean) use `Model.quantumA_normalizedS` and `Model.quantumA_verlinde_finrank`, or the corresponding `quantumC` theorems. The categorical S-matrix is the raw Hopf trace. Multiplying it by the vacuum entry of `t.normalizedS k` gives the Kac–Peterson normalization.
+For the [classical models](../../Models/WZW/Classical.lean) use `Model.quantumA_normalizedS` and `Model.quantumA_verlinde_finrank`, or the corresponding `quantumB`, `quantumC` and `quantumD` theorems. The categorical S-matrix is the raw Hopf trace. Multiplying it by the vacuum entry of `t.normalizedS k` gives the Kac–Peterson normalization.
 
 The default A₁ model remains the Racah construction. The [quantum-group model](../../Models/WZW/A1QuantumModel.lean) is also available directly. An equivalence between these realizations or to integrable affine modules is a separate theorem.
 
@@ -126,6 +130,8 @@ When both inputs are minuscule, [MinusculeTensor](MinusculeTensor.lean) identifi
 A probe is an actual character evaluated at a shifted weight, including on the first affine wall. [ProbeComparison](ProbeComparison.lean) and [ProbeIsolation](ProbeIsolation.lean) compare the traces of a tensor product with the numerical Verlinde coefficients. They only require character formulas for the second factor and the probes. The [multiplicity bound](MinusculeMultiplicity.lean) and [dimension ratio](ProbeMultiplicity.lean) then propagate the dimension formula along vector steps.
 
 * In type A, the [exterior probes](TypeAProbe.lean) give a generating polynomial whose linear factors isolate the individual vector shifts. [TypeAClosure](TypeAClosure.lean) proves that each allowed interior shift occurs and every wall summand has dimension zero.
+* In type B, [spin interpolation](TypeBExterior.lean) determines the fundamental characters even at level two. The [zero weight](TypeBFusion.lean) contributes a diagonal term exactly when the spin coefficient is positive. [TypeBClosure](TypeBClosure.lean) combines the vector rule with the first-wall calculation at level one.
+* In type D, both [half-spin labels](TypeDExterior.lean) enter the proof. Rigidity along the vector strings leaves two possible endpoint shifts. The [fundamental characters](TypeDString.lean) separate them. [TypeDClosure](TypeDClosure.lean) gives the resulting category.
 * In type C, [reciprocity](CharacterReciprocity.lean) and [interpolation](TypeCExterior.lean) first determine the fundamental characters. A reciprocal pair of vector letters detects the two possible directions of a step. [Rigidity](TypeCString.lean) determines the reverse step from the preceding forward step. [TypeCClosure](TypeCClosure.lean) gives the symplectic modular category.
 
 [AlcoveOrthogonality](AlcoveOrthogonality.lean) compares the resulting categorical S-matrix with the Weyl character basis. Once the dimensions agree, orthogonality eliminates each lower coefficient of the triangular expansion. [AlcoveVerlinde](AlcoveVerlinde.lean) identifies the normalized S-matrix, the duality permutation and every tensor multiplicity. The [standalone client](../../../Tests/WZWClassicalCharacters.lean) checks the character and dimension theorems.

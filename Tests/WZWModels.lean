@@ -14,6 +14,10 @@ example (k : ℕ) : ModularTensorCategory ℂ (Model.rankOne k).C := inferInstan
 example (k : ℕ) : Model (.A 1) k := model (.A 1) k
 example : Model (.A 2) 3 := model (.A 2) 3
 example : Model (.C 3) 2 := model (.C 3) 2
+example : Model (.B 2) 1 := model (.B 2) 1
+example : Model (.D 4) 3 := model (.D 4) 3
+example (k : ℕ) : ModularTensorCategory ℂ (Model.quantumB 3 k).C := inferInstance
+example (k : ℕ) : ModularTensorCategory ℂ (Model.quantumD 4 k).C := inferInstance
 example : (model? .E₈ 2).isSome = false := by decide
 
 example : Nat.card (SimpleClass (model (.A 2) 1).C) = 3 :=
@@ -30,6 +34,12 @@ example (a : Weight .F₄ 1) :
 #print axioms model
 #print axioms Model.quantumA_normalizedS
 #print axioms Model.quantumA_verlinde_finrank
+#print axioms Model.quantumB
+#print axioms Model.quantumB_normalizedS
+#print axioms Model.quantumB_verlinde_finrank
+#print axioms Model.quantumD
+#print axioms Model.quantumD_normalizedS
+#print axioms Model.quantumD_verlinde_finrank
 #print axioms Model.quantumC
 #print axioms Model.quantumC_normalizedS
 #print axioms Model.quantumC_verlinde_finrank

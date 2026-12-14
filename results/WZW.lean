@@ -11,7 +11,7 @@ two. The normalized S-matrix has a positive exponential.
 
 The quantum-group construction supplies a braiding and conformal twists
 for every finite type. The Weyl character and tensor closure theorems
-are proved at all levels in types A and C. No equivalence to affine
+are proved at all levels in all four classical families. No equivalence to affine
 modules is assumed.
 -/
 
@@ -37,6 +37,12 @@ Use the individual namespaces for explicit tensor product maps.
 #check Model.quantumA
 #check Model.quantumA_normalizedS
 #check Model.quantumA_verlinde_finrank
+#check Model.quantumB
+#check Model.quantumB_normalizedS
+#check Model.quantumB_verlinde_finrank
+#check Model.quantumD
+#check Model.quantumD_normalizedS
+#check Model.quantumD_verlinde_finrank
 #check Model.quantumC
 #check Model.quantumC_normalizedS
 #check Model.quantumC_verlinde_finrank
@@ -278,6 +284,13 @@ subcategory of the type-one modules containing every alcove line.
 #check TypeC.vector_difference
 #check TypeC.closed
 #check TypeC.characters
+#check TypeB.vector_verlinde_all
+#check TypeB.vector_difference
+#check TypeB.closed
+#check TypeB.characters
+#check TypeD.vector_difference
+#check TypeD.closed
+#check TypeD.characters
 
 /-! ## Conditional construction of the tilting quotient
 

@@ -1,10 +1,12 @@
 module
 
 public import CatLib.Models.WZW.Classical
+public import CatLib.Models.WZW.EvenOrthogonal
+public import CatLib.Models.WZW.OddOrthogonal
 
 /-! # Selecting a concrete WZW model by type and level
 
-Types A and C are available at all levels. The existing explicit categories
+All four classical families are available at all levels. The existing explicit categories
 retain precedence at rank one, at type A level one, and at level zero.
 -/
 
@@ -26,7 +28,9 @@ def model? : (t : DynkinType) → (k : ℕ) → Option (Model t k)
   | .A n h, k =>
     letI : NeZero n := ⟨Nat.ne_of_gt h⟩
     some (Model.quantumA n k)
+  | .B n h, k => some (Model.quantumB n k h)
   | .C n h, k => some (Model.quantumC n k h)
+  | .D n h, k => some (Model.quantumD n k h)
   | _, _ => none
 
 /-- Select one of the implemented models by Dynkin type and level.
