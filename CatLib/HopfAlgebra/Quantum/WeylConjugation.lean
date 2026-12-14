@@ -99,6 +99,20 @@ private theorem lower_then_reflect (hx : X.IntegralWeight a x) (n : ℕ) :
     rw [mul_lower, show (a i-n-n+t).toNat + n = (a i-n+t).toNat by omega, map_smul]
   · rw [ite_eq_right h, ite_eq_right h]
 
+theorem translated_pos (hx : X.IntegralWeight a x) (n : ℕ) :
+    translated X i .pos (a i-n) n x = X.obj.ρ (dp D .pos i n) (operator X i x) := by
+  have e := weighted_eq (i := i) hx .neg (a i-n) n rfl 0 (Or.inl rfl)
+  rw [sub_zero, reflect_then_raise i hx] at e
+  exact ((smul_right_injective _ (pow_ne_zero _ (neg_ne_zero.mpr (Units.ne_zero _)))) e).symm
+
+theorem translated_neg (hx : X.IntegralWeight a x) (n : ℕ) :
+    translated X i .neg (a i+n) n x =
+      (-weight q (1+a i+n))^n • X.obj.ρ (dp D .neg i n) (operator X i x) := by
+  rw [← reflect_then_lower i hx, weighted_eq hx .pos _ _ rfl _ (Or.inr rfl),
+    smul_smul, ← mul_pow, neg_mul_neg, ← weight_add,
+    show 1+a i+n+(-1-(a i+n)) = 0 by omega, weight_zero, one_pow, one_smul]
+  rfl
+
 /-- Reflection conjugates each raising divided power into a lowering
 divided power with the indicated signed torus factor. -/
 theorem conjugate_pos (hx : X.IntegralWeight a x) (n : ℕ) :
@@ -107,20 +121,15 @@ theorem conjugate_pos (hx : X.IntegralWeight a x) (n : ℕ) :
   have e := weighted_eq (i := i) hx .pos (a i+n) n rfl 0 (Or.inl rfl)
   rw [sub_zero, raise_then_reflect i hx] at e
   rw [smul_right_injective _ (pow_ne_zero _ (neg_ne_zero.mpr (Units.ne_zero _))) |>.eq_iff] at e
-  rw [e, ← reflect_then_lower i hx, weighted_eq hx .pos _ _ rfl _ (Or.inr rfl),
-    smul_smul, ← mul_pow, neg_mul_neg, ← weight_add,
-    show 1+a i+n+(-1-(a i+n)) = 0 by omega, weight_zero, one_pow, one_smul]
+  rw [e, flip, translated_neg i hx]
 
 /-- Reflection conjugates each lowering divided power into a raising
 divided power, including orders beyond the first vanishing factorial. -/
 theorem conjugate_neg (hx : X.IntegralWeight a x) (n : ℕ) :
     operator X i (X.obj.ρ (dp D .neg i n) x) =
       (-weight q (-1-a i+n))^n • X.obj.ρ (dp D .pos i n) (operator X i x) := by
-  have e := weighted_eq (i := i) hx .neg (a i-n) n rfl 0 (Or.inl rfl)
-  rw [sub_zero, reflect_then_raise i hx] at e
-  rw [smul_right_injective _ (pow_ne_zero _ (neg_ne_zero.mpr (Units.ne_zero _))) |>.eq_iff] at e
-  rw [e, ← lower_then_reflect i hx, weighted_eq hx .neg _ _ rfl _ (Or.inr rfl),
-    show -1-(a i-n) = -1-a i+n by omega]
+  rw [← lower_then_reflect i hx, weighted_eq hx .neg _ _ rfl _ (Or.inr rfl),
+    show -1-(a i-n) = -1-a i+n by omega, flip, translated_pos i hx]
 
 /-- Every vector on a highest string is reflected to its complementary
 divided power. This also determines the normalization on interior vectors. -/
