@@ -153,6 +153,12 @@ theorem theorem11_of_finite_disks (eg : Sphere.ConfigurationIntegrality)
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   theorem11_of_central_bounds s X u (central_bounds_of_finite_disks eg h)
 
+/-- One four-point attachment per ordered partition suffices. -/
+theorem theorem11_of_attachments (eg : Sphere.ConfigurationIntegrality)
+    (h : AttachmentGeometry) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  theorem11_of_central_bounds s X u (central_bounds_of_attachments eg h)
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -1019,6 +1025,18 @@ representing object and central action. The scalar lifts follow from
 #check Sphere.matching_of_finite
 #check Palcoux.matching_of_finite_disks
 #check Palcoux.central_bounds_of_finite_disks
+#check Sphere.Four.quotient_zero
+#check Disk.middle_fixed
+#check Disk.first_fixed
+#check Disk.Attachment.value_eq
+#check Disk.Attachment.separate
+#check Boundary.Coordinates.changePath
+#check Disk.Table.choices
+#check Disk.Table.onDisks
+#check Disk.Table.separate
+#check Disk.Table.periods
+#check Sphere.ordered_of_tables
+#check Palcoux.central_bounds_of_attachments
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

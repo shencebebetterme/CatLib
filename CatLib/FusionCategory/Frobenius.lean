@@ -134,9 +134,11 @@ public import CatLib.FusionCategory.Frobenius.DirectedClosure
 public import CatLib.FusionCategory.Frobenius.DirectedInputs
 public import CatLib.FusionCategory.Frobenius.DirectedTangle
 public import CatLib.FusionCategory.Frobenius.DiskAssembly
+public import CatLib.FusionCategory.Frobenius.DiskAttachment
 public import CatLib.FusionCategory.Frobenius.DiskChart
 public import CatLib.FusionCategory.Frobenius.DiskColumns
 public import CatLib.FusionCategory.Frobenius.DiskFaces
+public import CatLib.FusionCategory.Frobenius.DiskFixed
 public import CatLib.FusionCategory.Frobenius.DiskInertia
 public import CatLib.FusionCategory.Frobenius.DiskMap
 public import CatLib.FusionCategory.Frobenius.DiskPentagon
@@ -144,6 +146,7 @@ public import CatLib.FusionCategory.Frobenius.DiskPeriod
 public import CatLib.FusionCategory.Frobenius.DiskPieces
 public import CatLib.FusionCategory.Frobenius.DiskSlots
 public import CatLib.FusionCategory.Frobenius.DiskSystem
+public import CatLib.FusionCategory.Frobenius.DiskTable
 public import CatLib.FusionCategory.Frobenius.DualBlock
 public import CatLib.FusionCategory.Frobenius.DualCoordinate
 public import CatLib.FusionCategory.Frobenius.DualDisk
@@ -183,6 +186,7 @@ public import CatLib.FusionCategory.Frobenius.FiniteResolution
 public import CatLib.FusionCategory.Frobenius.FiniteRestriction
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
 public import CatLib.FusionCategory.Frobenius.FischerPairing
+public import CatLib.FusionCategory.Frobenius.FixedColumn
 public import CatLib.FusionCategory.Frobenius.FixedLift
 public import CatLib.FusionCategory.Frobenius.FlattenSums
 public import CatLib.FusionCategory.Frobenius.FourMarks
@@ -404,6 +408,7 @@ public import CatLib.FusionCategory.Frobenius.SimpleColors
 public import CatLib.FusionCategory.Frobenius.SimpleExpressions
 public import CatLib.FusionCategory.Frobenius.SimpleSpectrum
 public import CatLib.FusionCategory.Frobenius.SliceSemisimple
+public import CatLib.FusionCategory.Frobenius.SliceTransport
 public import CatLib.FusionCategory.Frobenius.SlotBasis
 public import CatLib.FusionCategory.Frobenius.SlotBundles
 public import CatLib.FusionCategory.Frobenius.SlotFrames
@@ -440,6 +445,8 @@ public import CatLib.FusionCategory.Frobenius.SumTensor
 public import CatLib.FusionCategory.Frobenius.SumTest
 public import CatLib.FusionCategory.Frobenius.SumUnitors
 public import CatLib.FusionCategory.Frobenius.SwitchClosure
+public import CatLib.FusionCategory.Frobenius.TableGeometry
+public import CatLib.FusionCategory.Frobenius.TablePeriods
 public import CatLib.FusionCategory.Frobenius.Tangle
 public import CatLib.FusionCategory.Frobenius.TargetCover
 public import CatLib.FusionCategory.Frobenius.TargetLift
