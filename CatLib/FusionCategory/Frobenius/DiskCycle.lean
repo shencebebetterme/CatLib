@@ -23,15 +23,6 @@ def cycle : (n : ℕ) → GroupOn (n+1)
   | 0 => 1
   | n+1 => generator (n+2) ⟨0,by omega⟩ * addStrand (n+1) (cycle n)
 
-private theorem adjacent' (i j : Fin (n-1)) (h : i.val+1 = j.val) :
-    generator n i * generator n j * generator n i =
-    generator n j * generator n i * generator n j := by
-  have e := PresentedGroup.mk_eq_mk_of_mul_inv_mem (rels := {r | Relation n r})
-    (x := FreeGroup.of i * FreeGroup.of j * FreeGroup.of i)
-    (y := FreeGroup.of j * FreeGroup.of i * FreeGroup.of j)
-    (Relation.adjacent i j h.symm)
-  simpa only [generator,PresentedGroup.of,map_mul] using e
-
 theorem cycle_step (i : Fin (n+1-1)) (hi : i.val+1 < n) :
     cycle n * generator (n+1) i = generator (n+1) ⟨i.val+1,by omega⟩ * cycle n := by
   induction n with
@@ -51,7 +42,7 @@ theorem cycle_step (i : Fin (n+1-1)) (hi : i.val+1 < n) :
           intro k
           simp only [MonoidHom.comp_apply,addStrand_generator]
           exact separated _ _ (by simp [BraidPadding.shift])
-        have ha : x*y*x = y*x*y := adjacent' _ _ rfl
+        have ha : x*y*x = y*x*y := neighboring _ _ rfl
         rw [cycle,cycle,map_mul,addStrand_generator]
         change x*(y*z)*x = y*(x*(y*z))
         rw [← mul_assoc x y,mul_assoc (x*y),hc.symm.eq,← mul_assoc,ha]

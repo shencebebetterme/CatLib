@@ -30,7 +30,7 @@ theorem separated (i j : Fin (n-1)) (h : i.val+1 < j.val) :
     (Relation.distant i j h)
   simpa only [Commute,SemiconjBy,generator,PresentedGroup.of,map_mul] using e
 
-private theorem adjacent (i j : Fin (n-1)) (h : i.val+1 = j.val) :
+theorem neighboring (i j : Fin (n-1)) (h : i.val+1 = j.val) :
     generator n i * generator n j * generator n i =
     generator n j * generator n i * generator n j := by
   have e := PresentedGroup.mk_eq_mk_of_mul_inv_mem (rels := {r | Relation n r})
@@ -68,7 +68,7 @@ theorem around_commutes (g : GroupOn n) : Commute (around n) (addStrand n g) := 
       | zero => omega
       | succ n =>
         rw [around,around,map_mul,map_mul,addStrand_generator]
-        exact adjacent_loop _ _ _ (adjacent _ _ rfl) (far _)
+        exact adjacent_loop _ _ _ (neighboring _ _ rfl) (far _)
     | succ i =>
       let j : Fin (n-1) := ⟨i,by omega⟩
       have h := (ih (generator n j)).map (addStrand (n+1))

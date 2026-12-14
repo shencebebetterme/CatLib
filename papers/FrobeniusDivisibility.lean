@@ -1095,6 +1095,16 @@ representing object and central action. The scalar lifts follow from
 #check Disk.zero_period
 #check Disk.one_period
 #check Disk.unique_slice_iff
+#check Disk.Intervals.slide
+#check Disk.Intervals.nested
+#check Disk.Intervals.residual_slide
+#check Disk.Intervals.overlap
+#check Disk.interval_twist
+#check Disk.pair_product
+#check Disk.TwistProduct.period
+#check Disk.product_period
+#check Disk.unique_slice
+#check Disk.slice_endpoints
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

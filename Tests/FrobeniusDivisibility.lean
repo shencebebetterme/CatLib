@@ -1010,6 +1010,16 @@ end
 #print axioms Disk.zero_period
 #print axioms Disk.one_period
 #print axioms Disk.unique_slice_iff
+#print axioms Disk.Intervals.slide
+#print axioms Disk.Intervals.nested
+#print axioms Disk.Intervals.residual_slide
+#print axioms Disk.Intervals.overlap
+#print axioms Disk.interval_twist
+#print axioms Disk.pair_product
+#print axioms Disk.TwistProduct.period
+#print axioms Disk.product_period
+#print axioms Disk.unique_slice
+#print axioms Disk.slice_endpoints
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

@@ -163,6 +163,7 @@ public import CatLib.FusionCategory.Frobenius.DiskPentagon
 public import CatLib.FusionCategory.Frobenius.DiskPeriod
 public import CatLib.FusionCategory.Frobenius.DiskPieces
 public import CatLib.FusionCategory.Frobenius.DiskPlacement
+public import CatLib.FusionCategory.Frobenius.DiskProduct
 public import CatLib.FusionCategory.Frobenius.DiskRealization
 public import CatLib.FusionCategory.Frobenius.DiskSlice
 public import CatLib.FusionCategory.Frobenius.DiskSlots
@@ -264,9 +265,14 @@ public import CatLib.FusionCategory.Frobenius.IntegralMinor
 public import CatLib.FusionCategory.Frobenius.IntegralPolarization
 public import CatLib.FusionCategory.Frobenius.IntegralSums
 public import CatLib.FusionCategory.Frobenius.IntegralTensors
+public import CatLib.FusionCategory.Frobenius.IntervalArtin
 public import CatLib.FusionCategory.Frobenius.IntervalBlock
 public import CatLib.FusionCategory.Frobenius.IntervalCocycle
 public import CatLib.FusionCategory.Frobenius.IntervalFaces
+public import CatLib.FusionCategory.Frobenius.IntervalOverlap
+public import CatLib.FusionCategory.Frobenius.IntervalProduct
+public import CatLib.FusionCategory.Frobenius.IntervalSlide
+public import CatLib.FusionCategory.Frobenius.IntervalTwists
 public import CatLib.FusionCategory.Frobenius.InvariantFiniteness
 public import CatLib.FusionCategory.Frobenius.InvariantProjection
 public import CatLib.FusionCategory.Frobenius.InvariantQuotient
