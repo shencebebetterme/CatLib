@@ -41,7 +41,10 @@ theorem column_affine {ι : Type*} [Finite ι] (b : Basis ι ℝ V)
 
 end Lattice
 
-variable {R A Λ W I : Type*} [CommRing R] [Algebra ℂ R] [CommRing A] [Algebra ℂ A]
+variable {Λ W I : Type*}
+
+section Linear
+variable {R A : Type*} [AddCommGroup R] [Module ℂ R] [AddCommGroup A] [Module ℂ A]
     (V : Λ → R) (rel : W → Λ → Λ → Prop) (ε : W → ℂ)
 
 /-- The *linear* span of the book's relations. The kernel theorem
@@ -53,20 +56,20 @@ def relations : Submodule ℂ R :=
 relations and every regular weight reduces to the open alcove. Thus the
 map `π` is onto with exactly the prescribed kernel, even if the generating
 weights are infinite. Only pairs of dominant weights occur in `rel`. -/
-theorem presentation (π : R →ₐ[ℂ] A) (a : I → Λ) (basis : Basis I ℂ A)
+theorem linearPresentation (π : R →ₗ[ℂ] A) (a : I → Λ) (basis : Basis I ℂ A)
     (span : Submodule.span ℂ (Set.range V) = ⊤)
     (onAlcove : ∀ i, π (V (a i)) = basis i)
     (alternates : ∀ w x y, rel w x y → π (V x) = ε w • π (V y))
     (reduce : ∀ x, (∃ w i, rel w x (a i)) ∨ ∃ w, rel w x x ∧ ε w ≠ 1) :
-    Function.Surjective π ∧ LinearMap.ker π.toLinearMap = relations V rel ε := by
+    Function.Surjective π ∧ LinearMap.ker π = relations V rel ε := by
   let σ : A →ₗ[ℂ] R := basis.constr ℂ (fun i => V (a i))
-  have comp : π.toLinearMap.comp σ = LinearMap.id := by
+  have comp : π.comp σ = LinearMap.id := by
     apply basis.ext
     intro i
     simp [σ, onAlcove]
   refine ⟨fun x => ⟨σ x, DFunLike.congr_fun comp x⟩, le_antisymm ?_ ?_⟩
   · let K := relations V rel ε
-    let D : R →ₗ[ℂ] R := LinearMap.id - σ.comp π.toLinearMap
+    let D : R →ₗ[ℂ] R := LinearMap.id - σ.comp π
     have basic (w : W) (x y : Λ) (h : rel w x y) : V x - ε w • V y ∈ K :=
       Submodule.subset_span ⟨w,x,y,h,rfl⟩
     have all : ⊤ ≤ K.comap D := by
@@ -94,6 +97,21 @@ theorem presentation (π : R →ₐ[ℂ] A) (a : I → Λ) (basis : Basis I ℂ 
     rintro _ ⟨w,x,y,h,rfl⟩
     change π (V x - ε w • V y) = 0
     rw [map_sub, map_smul, alternates _ _ _ h, sub_self]
+
+end Linear
+
+variable {R A : Type*} [CommRing R] [Algebra ℂ R] [CommRing A] [Algebra ℂ A]
+    (V : Λ → R) (rel : W → Λ → Λ → Prop) (ε : W → ℂ)
+
+/-- Algebra version of the alternating presentation. In particular, the
+linear span of the relations is closed under multiplication by any element. -/
+theorem presentation (π : R →ₐ[ℂ] A) (a : I → Λ) (basis : Basis I ℂ A)
+    (span : Submodule.span ℂ (Set.range V) = ⊤)
+    (onAlcove : ∀ i, π (V (a i)) = basis i)
+    (alternates : ∀ w x y, rel w x y → π (V x) = ε w • π (V y))
+    (reduce : ∀ x, (∃ w i, rel w x (a i)) ∨ ∃ w, rel w x x ∧ ε w ≠ 1) :
+    Function.Surjective π ∧ LinearMap.ker π.toLinearMap = relations V rel ε :=
+  linearPresentation V rel ε π.toLinearMap a basis span onAlcove alternates reduce
 
 /-- The first isomorphism theorem packages the presentation as an algebra
 equivalence. The carrier of the ideal is exactly the linear span above. -/
