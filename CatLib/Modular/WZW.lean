@@ -13,6 +13,7 @@ public import CatLib.Modular.WZW.TypeADimension
 public import CatLib.Modular.WZW.TypeBClosure
 public import CatLib.Modular.WZW.TypeCClosure
 public import CatLib.Modular.WZW.TypeDClosure
+public import CatLib.Modular.WZW.TypeGClosure
 public import CatLib.Modular.WZW.FundamentalSeparation
 public import CatLib.Modular.WZW.LongestModular
 public import CatLib.Modular.WZW.RootBraiding
@@ -53,7 +54,8 @@ of these lines in the ribbon trace quotient gives the modular structure
 category of a tilting family given the representation-theoretic inputs.
 The constructions `TypeA.modular`, `TypeB.modular`, `TypeC.modular` and
 `TypeD.modular` require only the rank bound and the level. Their dimension
-and character identities identify
+and character identities, along with the all-level G₂ construction
+`TypeG.modular`, identify
 the actual S-matrix and fusion coefficients via `AlcoveVerlinde`.
 For concrete categories with labels and lines, import `CatLib.Models.WZW`.
 -/

@@ -11,7 +11,8 @@ Use the namespaces `CatLib.WZW.A1`, `ALevelOne`, `LevelZero`,
 categories, simple labels, and tensor product calculations.
 Use `Model.quantumA`, `Model.quantumB`, `Model.quantumC` and `Model.quantumD`
 for the quantum-group construction at every level. All have normalized S and
-Verlinde comparison theorems. `Model.quantumRankOne` also gives a direct
+Verlinde comparison theorems. `Model.quantumG2 k` gives the same results
+for G₂ at every level. `Model.quantumRankOne` also gives a direct
 construction using the rank-one tensor rule.
 `Model.ofAlcove` takes Weyl characters and tensor closure in every type.
 `Model.quantumLevelZero` and `Model.quantumE8` specialize it unconditionally.
