@@ -1,7 +1,7 @@
 module
 
 public import CatLib.TensorCategory.Module.CanonicalAlgebraCoordinates
-public import CatLib.TensorCategory.Pivotal.Trace
+public import CatLib.TensorCategory.Pivotal.Transport
 
 /-! # Pivotal structures for the reversed tensor product
 
@@ -19,61 +19,6 @@ attribute [local instance 2000] RightRigidCategory.rightDual
 
 namespace PivotalTransport
 variable {C : Type*} [Category* C] [MonoidalCategory C] {X Y : C}
-
-/-- A map and its opposite mate satisfy both cap equations. -/
-structure Compatible (P : Pairings X) (Q : Pairings Y) (f : X ⟶ Y)
-    (g : Q.dual ⟶ P.dual) : Prop where
-  forward : g ▷ X ≫ P.forward.evaluation' = Q.dual ◁ f ≫ Q.forward.evaluation'
-  backward : f ▷ Q.dual ≫ Q.backward.evaluation' = X ◁ g ≫ P.backward.evaluation'
-
-private theorem mate_cap (P : Pairings X) (Q : Pairings Y)
-    (f : X ⟶ Y) (g : Q.dual ⟶ P.dual)
-    (h : g ▷ X ≫ P.forward.evaluation' = Q.dual ◁ f ≫ Q.forward.evaluation') :
-    @rightAdjointMate C _ _ X Y P.right Q.right f = g := by
-  let E := @tensorRightHomEquiv C _ _ Q.dual X P.dual (𝟙_ C) P.forward
-  apply (cancel_mono (λ_ P.dual).inv).mp
-  exact (@tensorRightHomEquiv_whiskerLeft_comp_evaluation C _ _ X Y P.right Q.right f).symm.trans
-    ((congrArg E h.symm).trans
-      (@tensorRightHomEquiv_whiskerRight_comp_evaluation C _ _ X Q.dual P.right g))
-
-/-- The two cap equations characterize morphisms of lifts to the double dual. -/
-theorem compatible_iff [RightRigidCategory C] (P : Pairings X) (Q : Pairings Y)
-    (f : X ⟶ Y) :
-    (∃ g, Compatible P Q f g) ↔
-      f ≫ Q.liftIso.hom = P.liftIso.hom ≫ (doubleDual C).map f := by
-  constructor
-  · rintro ⟨g, h⟩
-    exact P.liftIso_natural Q f g (mate_cap P Q f g h.forward)
-      (mate_cap Q.swap P.swap g f h.backward)
-  intro h
-  let g := @rightAdjointMate C _ _ X Y P.right Q.right f
-  refine ⟨g, @rightAdjointMate_comp_evaluation C _ _ X Y P.right Q.right f, ?_⟩
-  have h₁ := rightMate_with_pairings (RightRigidCategory.rightDual X) P.right
-    (RightRigidCategory.rightDual Y) Q.right f
-  change fᘁ ≫ P.firstIso.hom = Q.firstIso.hom ≫ g at h₁
-  have h₂ := rightMate_with_pairings Q.left (RightRigidCategory.rightDual Q.dual)
-    P.left (RightRigidCategory.rightDual P.dual) g
-  let t := @rightAdjointMate C _ _ Q.dual P.dual Q.left P.left g
-  change t ≫ Q.secondIso.hom = P.secondIso.hom ≫ gᘁ at h₂
-  have hh := congrArg rightAdjointMate h₁
-  simp only [comp_rightAdjointMate] at hh
-  have ht : t = f := by
-    apply (cancel_mono Q.liftIso.hom).mp
-    rw [h]
-    change t ≫ Q.secondIso.hom ≫ Q.firstIso.homᘁ =
-      (P.secondIso.hom ≫ P.firstIso.homᘁ) ≫ (fᘁ)ᘁ
-    rw [← Category.assoc, h₂, Category.assoc, ← hh, ← Category.assoc]
-  have he := @rightAdjointMate_comp_evaluation C _ _ Q.dual P.dual Q.left P.left g
-  change t ▷ Q.dual ≫ Q.backward.evaluation' = X ◁ g ≫ P.backward.evaluation' at he
-  rwa [ht] at he
-
-theorem tensor_cap (P : Pairings X) (Q : Pairings Y) :
-    (P.tensor Q).forward.evaluation' =
-      (α_ Q.dual P.dual (X ⊗ Y)).hom ≫ Q.dual ◁ (α_ P.dual X Y).inv ≫
-      Q.dual ◁ (P.forward.evaluation' ▷ Y) ≫ Q.dual ◁ (λ_ Y).hom ≫ Q.forward.evaluation' := by
-  change 𝟙 ((Q.dual ⊗ P.dual) ⊗ X ⊗ Y) ⊗≫ Q.dual ◁ (P.forward.evaluation' ▷ Y) ⊗≫
-    Q.forward.evaluation' = _
-  monoidal
 
 /-- Interchange the two pairings when reversing the tensor. -/
 def reverse (P : Pairings X) : Pairings (mop X) where
