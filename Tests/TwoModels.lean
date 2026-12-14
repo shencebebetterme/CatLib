@@ -4,7 +4,7 @@ import CatLib.Models.Fibonacci.Fusion
 import CatLib.Models.SuperVectorSpaces
 import CatLib.Models.FiniteGroupRepresentations.Fusion
 import CatLib.Models.RepS3.Category
-import CatLib.Modular.SlTwo.SU2
+import CatLib.Models.SlTwo.SU2
 
 /-! # Benchmarks for delooping and the regular module
 

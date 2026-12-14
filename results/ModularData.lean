@@ -7,11 +7,11 @@ public import CatLib.Modular.ComplexHopfLink
 public import CatLib.Modular.EncirclingProjector
 public import CatLib.Modular.LatticeCharacter
 public import CatLib.Modular.AffineCharacters
-public import CatLib.Modular.SlTwo.WeylString
+public import CatLib.Models.SlTwo.WeylString
 public import CatLib.Modular.OrientedVerlinde
 public import CatLib.Modular.RibbonTwistLevel
 public import CatLib.Modular.Verlinde
-public import CatLib.Modular.SlTwo.EvenFusion
+public import CatLib.Models.SlTwo.EvenFusion
 
 /-! # Ribbon matrices, modular data and Verlinde formulas
 

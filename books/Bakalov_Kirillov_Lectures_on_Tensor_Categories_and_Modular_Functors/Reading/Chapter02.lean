@@ -12,7 +12,7 @@ public import CatLib.TensorCategory.Ribbon.SimpleDimension
 public import CatLib.TensorCategory.Ribbon.Hierarchy
 public import CatLib.TensorCategory.Ribbon.NegligibleMorphisms
 import CatLib.RepresentationTheory.OrientedBrauer.Evaluation
-import CatLib.Modular.SlTwo.SU2
+import CatLib.Models.SlTwo.SU2
 import CatLib.LieTheory.HighestWeight.WeylCharacter
 import CatLib.Models.FiniteVectorSpaces
 import CatLib.HopfAlgebra.Coalgebra

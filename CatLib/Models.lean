@@ -27,6 +27,7 @@ public import CatLib.Models.RankSix.Pointed
 public import CatLib.Models.RankSix.Subrings
 public import CatLib.Models.RankThree.UnitaryRealizations
 public import CatLib.Models.RankTwo.Realizations
+public import CatLib.Models.SlTwo
 public import CatLib.Models.SlTwo.Catalog
 public import CatLib.Models.VerlindeTwo.ThreePoint
 public import CatLib.Models.TambaraYamagami

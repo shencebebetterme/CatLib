@@ -1,4 +1,4 @@
-import CatLib.Modular.SlTwo.SU2
+import CatLib.Models.SlTwo.SU2
 
 /-! # Standalone use of the level-`k` modular and unitary categories
 

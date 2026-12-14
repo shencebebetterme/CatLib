@@ -1,4 +1,4 @@
-import CatLib.Modular.SlTwo.RacahPentagon
+import CatLib.Models.SlTwo.RacahPentagon
 
 /-! # The Biedenharn–Elliott identity as a standalone client
 

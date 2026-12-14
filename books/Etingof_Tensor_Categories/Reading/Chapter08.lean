@@ -9,7 +9,7 @@ public import CatLib.HopfAlgebra.YetterDrinfeld.Monoidal
 public import CatLib.GroupTheory.QuadraticBicharacter
 public import CatLib.TensorCategory.Pivotal.Semisimplification
 public import CatLib.Modular.CentralCharge
-public import CatLib.Modular.SlTwo.SU2
+public import CatLib.Models.SlTwo.SU2
 public import CatLib.ModularFunctor.HandleBlocks
 public import CatLib.ModularFunctor.TorusSurgery
 public import CatLib.TensorCategory.Crossed.GaugingCorrespondence

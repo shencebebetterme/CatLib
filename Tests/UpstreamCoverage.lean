@@ -1,4 +1,4 @@
-import CatLib.Modular.SlTwo.Fusion
+import CatLib.Models.SlTwo.Fusion
 import CatLib.Models.TambaraYamagami.Catalog
 import CatLib.Models.RankTwo.Tables
 import CatLib.Models.RankThree.Tables

@@ -1,7 +1,7 @@
-import CatLib.Modular.SlTwo.RacahFundamentalRows
-import CatLib.Modular.SlTwo.RacahRanges
-import CatLib.Modular.SlTwo.RacahSeriesFormula
-import CatLib.Modular.SlTwo.RacahSeriesSupport
+import CatLib.Models.SlTwo.RacahFundamentalRows
+import CatLib.Models.SlTwo.RacahRanges
+import CatLib.Models.SlTwo.RacahSeriesFormula
+import CatLib.Models.SlTwo.RacahSeriesSupport
 
 /-! # Fundamental labels and symmetric Racah sums
 

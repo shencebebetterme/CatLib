@@ -3,8 +3,8 @@ module
 public import CatLib.TensorCategory.Equivariantization.UnitOrbit
 import CatLib.Classification.RankTwo.MainTheorem
 import CatLib.FusionCategory.FusionMultiplicity.Associator
-import CatLib.Modular.SlTwo.EvenFusion
-import CatLib.Modular.SlTwo.Racah
+import CatLib.Models.SlTwo.EvenFusion
+import CatLib.Models.SlTwo.Racah
 import CatLib.TensorCategory.CrossedProduct
 import CatLib.HopfAlgebra.QuasiRep.Maschke
 import CatLib.TensorCategory.Equivariantization.StabilizerIrreducible
