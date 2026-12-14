@@ -85,14 +85,13 @@ def RealNonpos (w : ℂ) : Prop := ∃ z : ℝ, z ≤ 0 ∧ w = (z : ℂ)
 def OutsideArc (q : ℂ) (m i j : ℕ) (r : ℂ) : Prop :=
   ∃ p : ℕ, p < m ∧ (p < i ∨ j < p) ∧ r = q ^ p
 
-theorem tests_arc {q : ℂ} {m i j : ℕ}
+theorem tests_arc_support {q : ℂ} {m i j : ℕ}
     (hq : q = Complex.exp (2*π*Complex.I/m)) (hij : i ≤ j) (hj : j < m)
     (ho : (1 : I → ℂ) ∈ tests f) (hr : r ∈ tests f)
     (hi : (fun x => (r x)⁻¹) ∈ tests f)
     (P : I → Prop) (ends : ∀ x, P x → r x = q ^ i ∨ r x = q ^ j)
-    (inj : ∀ x y, P x → P y → r x = r y → x = y)
     (hs : ∀ x, f x ≠ 0 → P x ∨ OutsideArc q m i j (r x) ∧ RealNonpos (f x))
-    (x : I) : f x = 0 := by
+    : ∀ y, f y ≠ 0 → P y := by
   let g := fun y => arc (i*(π/m)) (j*(π/m)) (r y)
   have he : ∑ y, f y * g y = 0 := arc_mem f r ho hr hi _ _
   have sign (y : I) (hy : f y ≠ 0) (h : ¬ P y) : (f y * g y).re < 0 := by
@@ -113,20 +112,37 @@ theorem tests_arc {q : ℂ} {m i j : ℕ}
       exact (sign z hz pz).le
     rw [← Complex.re_sum,he,Complex.zero_re] at neg
     exact (lt_irrefl _) neg
+  exact support
+
+theorem tests_two (ho : (1 : I → ℂ) ∈ tests f) (hr : r ∈ tests f)
+    (P : I → Prop) (s t : ℂ) (ends : ∀ x, P x → r x = s ∨ r x = t)
+    (inj : ∀ x y, P x → P y → r x = r y → x = y)
+    (support : ∀ y, f y ≠ 0 → P y)
+    (x : I) : f x = 0 := by
   by_contra hx
   obtain ⟨c,hc,hc'⟩ : ∃ c : ℂ, r x ≠ c ∧ ∀ y, P y → r y ≠ c → r y = r x := by
-    by_cases h : q ^ i = q ^ j
+    by_cases h : s = t
     · exact ⟨r x + 1, by simp, fun y hy _ => by
         have h1 := ends x (support x hx)
         have h2 := ends y hy
         grind⟩
     rcases ends x (support x hx) with he|he
-    · exact ⟨q ^ j,he ▸ h,fun y hy ne => ((ends y hy).resolve_right ne).trans he.symm⟩
-    exact ⟨q ^ i,he ▸ Ne.symm h,fun y hy ne => ((ends y hy).resolve_left ne).trans he.symm⟩
+    · exact ⟨t,he ▸ h,fun y hy ne => ((ends y hy).resolve_right ne).trans he.symm⟩
+    exact ⟨s,he ▸ Ne.symm h,fun y hy ne => ((ends y hy).resolve_left ne).trans he.symm⟩
   have hm : (fun y => r y - c) ∈ tests f := by
     simpa only [Pi.sub_def, Pi.smul_def, smul_eq_mul, Pi.one_def,mul_one] using
       (tests f).sub_mem hr ((tests f).smul_mem c ho)
   exact sub_ne_zero.mpr hc (tests_single f hm x hx (fun y hy hn =>
     inj y x (support y hy) (support x hx) (hc' y (support y hy) (sub_ne_zero.mp hn))))
+
+theorem tests_arc {q : ℂ} {m i j : ℕ}
+    (hq : q = Complex.exp (2*π*Complex.I/m)) (hij : i ≤ j) (hj : j < m)
+    (ho : (1 : I → ℂ) ∈ tests f) (hr : r ∈ tests f)
+    (hi : (fun x => (r x)⁻¹) ∈ tests f)
+    (P : I → Prop) (ends : ∀ x, P x → r x = q ^ i ∨ r x = q ^ j)
+    (inj : ∀ x y, P x → P y → r x = r y → x = y)
+    (hs : ∀ x, f x ≠ 0 → P x ∨ OutsideArc q m i j (r x) ∧ RealNonpos (f x))
+    (x : I) : f x = 0 := by
+  exact tests_two f r ho hr P _ _ ends inj (tests_arc_support f r hq hij hj ho hr hi P ends hs) x
 
 end CatLib.WZW
