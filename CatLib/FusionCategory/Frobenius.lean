@@ -4,6 +4,7 @@ public import CatLib.FusionCategory.Frobenius.ActivePeriods
 public import CatLib.FusionCategory.Frobenius.AdjointDual
 public import CatLib.FusionCategory.Frobenius.AdjointTrace
 public import CatLib.FusionCategory.Frobenius.ArrowBounds
+public import CatLib.FusionCategory.Frobenius.AssociateMotion
 public import CatLib.FusionCategory.Frobenius.BalancedEquations
 public import CatLib.FusionCategory.Frobenius.BalancedPair
 public import CatLib.FusionCategory.Frobenius.BalancedPoint
@@ -17,6 +18,7 @@ public import CatLib.FusionCategory.Frobenius.BendComposition
 public import CatLib.FusionCategory.Frobenius.BendInverse
 public import CatLib.FusionCategory.Frobenius.BendTensor
 public import CatLib.FusionCategory.Frobenius.BlockInduction
+public import CatLib.FusionCategory.Frobenius.BlockPass
 public import CatLib.FusionCategory.Frobenius.BoundaryInterpretation
 public import CatLib.FusionCategory.Frobenius.BoundedGerms
 public import CatLib.FusionCategory.Frobenius.BoundedRigidity
@@ -79,6 +81,7 @@ public import CatLib.FusionCategory.Frobenius.ColumnStages
 public import CatLib.FusionCategory.Frobenius.CommutantProjection
 public import CatLib.FusionCategory.Frobenius.ComparisonImage
 public import CatLib.FusionCategory.Frobenius.ComparisonProduct
+public import CatLib.FusionCategory.Frobenius.ComplementTwists
 public import CatLib.FusionCategory.Frobenius.ComplexLimit
 public import CatLib.FusionCategory.Frobenius.ComplexTensors
 public import CatLib.FusionCategory.Frobenius.Configuration
@@ -99,6 +102,7 @@ public import CatLib.FusionCategory.Frobenius.ContractionSlots
 public import CatLib.FusionCategory.Frobenius.ContractionStep
 public import CatLib.FusionCategory.Frobenius.ContractionWiring
 public import CatLib.FusionCategory.Frobenius.CoordinateTrace
+public import CatLib.FusionCategory.Frobenius.CrossAction
 public import CatLib.FusionCategory.Frobenius.CrossingPeriod
 public import CatLib.FusionCategory.Frobenius.CutBasis
 public import CatLib.FusionCategory.Frobenius.CutCoherence
@@ -185,6 +189,7 @@ public import CatLib.FusionCategory.Frobenius.DiskProduct
 public import CatLib.FusionCategory.Frobenius.DiskRealization
 public import CatLib.FusionCategory.Frobenius.DiskReorder
 public import CatLib.FusionCategory.Frobenius.DiskRigidity
+public import CatLib.FusionCategory.Frobenius.DiskRotation
 public import CatLib.FusionCategory.Frobenius.DiskSlice
 public import CatLib.FusionCategory.Frobenius.DiskSlots
 public import CatLib.FusionCategory.Frobenius.DiskSpelling
@@ -391,6 +396,7 @@ public import CatLib.FusionCategory.Frobenius.MixedSlide
 public import CatLib.FusionCategory.Frobenius.MixedTuple
 public import CatLib.FusionCategory.Frobenius.ModularPullback
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
+public import CatLib.FusionCategory.Frobenius.MotionTransport
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.NaturalPeriod
 public import CatLib.FusionCategory.Frobenius.NormalRestriction
@@ -519,6 +525,9 @@ public import CatLib.FusionCategory.Frobenius.SphereSpectrum
 public import CatLib.FusionCategory.Frobenius.SphereTwist
 public import CatLib.FusionCategory.Frobenius.SphericalPlace
 public import CatLib.FusionCategory.Frobenius.StageWords
+public import CatLib.FusionCategory.Frobenius.StandardCyclic
+public import CatLib.FusionCategory.Frobenius.StandardInput
+public import CatLib.FusionCategory.Frobenius.StrandPass
 public import CatLib.FusionCategory.Frobenius.StrongFrobenius
 public import CatLib.FusionCategory.Frobenius.StructuralArrows
 public import CatLib.FusionCategory.Frobenius.StructuralEntry
@@ -573,6 +582,7 @@ public import CatLib.FusionCategory.Frobenius.TriangleAction
 public import CatLib.FusionCategory.Frobenius.TriangleMap
 public import CatLib.FusionCategory.Frobenius.TrianglePresentation
 public import CatLib.FusionCategory.Frobenius.TriangleSheets
+public import CatLib.FusionCategory.Frobenius.TurnAction
 public import CatLib.FusionCategory.Frobenius.TurnBounds
 public import CatLib.FusionCategory.Frobenius.TurnCorrection
 public import CatLib.FusionCategory.Frobenius.TurnNaturality
@@ -610,6 +620,7 @@ public import CatLib.FusionCategory.Frobenius.WordCovers
 public import CatLib.FusionCategory.Frobenius.WordDiagrams
 public import CatLib.FusionCategory.Frobenius.WordExpression
 public import CatLib.FusionCategory.Frobenius.WordLattice
+public import CatLib.FusionCategory.Frobenius.WordMotion
 public import CatLib.FusionCategory.Frobenius.WordOperations
 public import CatLib.FusionCategory.Frobenius.WordOrbits
 public import CatLib.FusionCategory.Frobenius.WordPartner
