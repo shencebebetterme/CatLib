@@ -78,7 +78,7 @@ theorem pivotPhase_A1 (k : ℕ) (μ : Fin 1 → ℤ) :
       ring
   rw [h, pivotWord_length_A1 k, Nat.cast_one, one_mul]
 
-private theorem sum_weight {K ι : Type*} [Field K] (D : Datum K ι) (i : ι) (n : ℕ) :
+theorem sum_weight {K ι : Type*} [Field K] (D : Datum K ι) (i : ι) (n : ℕ) :
     ∑ j ∈ Finset.range (n+1), weight (D.param i) (n - (j : ℤ) * 2) =
       quantumInteger K (D.param i) ((n : ℤ) + 1) := by
   induction n with
