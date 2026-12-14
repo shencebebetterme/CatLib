@@ -1,0 +1,16 @@
+import CatLib.Models.WZW.A1Matrix
+
+open CatLib.WZW
+
+example (k : ℕ) (a : Weight (.A 1) k) :
+    a.qdim = CatLib.SlTwo.qdim k (Weight.equivA1 k a) := a.qdim_A1
+
+example (k : ℕ) (a b : Weight (.A 1) k) :
+    (DynkinType.A 1).normalizedS k a b =
+      (CatLib.SlTwo.sineMatrix k (Weight.equivA1 k a) (Weight.equivA1 k b) : ℂ) :=
+  A1.normalizedS_A1 k a b
+
+#print axioms Weight.qdim_A1
+#print axioms A1.trace_line_qdim
+#print axioms A1.normalizedS_A1
+#print axioms A1.hopfLink_normalizedS
