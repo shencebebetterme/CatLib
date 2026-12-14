@@ -1,0 +1,95 @@
+module
+
+public import CatLib.Modular.WZW.MonodromyTop
+public import CatLib.Modular.WZW.PivotalPartial
+public import CatLib.Modular.WZW.LongestRibbon
+
+/-! # Hopf links for the longest-word crossing
+
+Closing the second strand on a tensor with highest first vector gives
+the weight character evaluated at the shifted first label. The partial
+trace is a graded intertwiner, so its value on this cyclic vector determines
+the whole endomorphism. Closing the remaining strand contributes the
+pivotal dimension and recovers the normalized Kac–Peterson ratio.
+-/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.WZW.DynkinType
+open CategoryTheory MonoidalCategory QuantumGroup.Lusztig FusionCenter
+open scoped TensorProduct Classical
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 600000
+
+variable {t : DynkinType} {k : ℕ} {X Y : t.WeightModules k}
+local notation "p" => t.weightPivotal k
+
+/-- The positive Hopf loop acts on a highest vector by the normalized character. -/
+theorem partial_monodromy_highest [Simple X] [Fintype Y.Index]
+    (hX : X.HasIntegralWeights) (hY : Y.HasIntegralWeights)
+    (f : X ⊗ Y ⟶ X ⊗ Y)
+    (hf : ∀ z : X.obj.V ⊗[ℂ] Y.obj.V, f.val.hom.hom z = longestMonodromy hX hY z)
+    (a b : Weight t k) {x : X.obj.V} (hx : GradedHighest a.val X x)
+    (hb : t.HasWeylCharacter k Y.p b) :
+    (pivotalPartialRight (p) f).val.hom.hom x = t.character k b.val a • x := by
+  let g := pivotalPartialRight (p) f
+  have hg : X.p.proj a.degree (g.val.hom.hom x) = g.val.hom.hom x := by
+    have e := LinearMap.congr_fun (congrArg ModuleCat.Hom.hom (WeightModule.comm g a.degree)) x
+    change X.p.proj a.degree (g.val.hom.hom x) = g.val.hom.hom (X.p.proj a.degree x) at e
+    rw [show X.p.proj a.degree x = x from hx.proj] at e
+    exact e
+  rw [← t.character_of_weights k Y.p b hb a, Finset.sum_smul]
+  refine hg.symm.trans ?_
+  unfold g
+  rw [partial_apply, map_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have hy : Y.p.proj (Y.p.degree i) (Y.p.basis i) = Y.p.basis i := by simp
+  rw [Partial.close_map, hf, a.proj_monodromy hX hY hx hy, Partial.close_smul,
+    Partial.close_tmul]
+  erw [pivotalCap_basis (Y := Y) i, smul_smul, a.phase_eq_pivot_cartan]
+
+theorem trace_monodromy [Simple X] [Fintype X.Index] [Fintype Y.Index]
+    (hX : X.HasIntegralWeights) (hY : Y.HasIntegralWeights)
+    (f : X ⊗ Y ⟶ X ⊗ Y)
+    (hf : ∀ z : X.obj.V ⊗[ℂ] Y.obj.V, f.val.hom.hom z = longestMonodromy hX hY z)
+    (a b : Weight t k) {x : X.obj.V} (hx : GradedHighest a.val X x)
+    (hcyc : ∀ u : X.obj.V, ∃ g, X.obj.ρ g x = u)
+    (ha : t.HasWeylCharacter k X.p a) (hb : t.HasWeylCharacter k Y.p b) :
+    ((p).leftTrace f).val.hom.hom (1 : ℂ) =
+      t.normalizedS k a b / t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) := by
+  have hg : pivotalPartialRight (p) f = t.character k b.val a • 𝟙 X := by
+    apply WeightModule.hom_ext_of_cyclic _ _ hcyc
+    exact partial_monodromy_highest hX hY f hf a b hx hb
+  have he : (p).leftTrace f = (p).leftTrace (pivotalPartialRight (p) f) :=
+    congrArg End.asHom (trace_partial_right (p) f)
+  rw [he, hg, t.weightPivotalTrace]
+  have hd : ∑ i, t.pivotPhase k (X.p.degree i) = (a.qdim : ℂ) :=
+    (t.weightPivotalDim k X).symm.trans (t.weightPivotalDim_eq_qdim k (X := X) a ha)
+  calc
+    _ = (∑ i, t.pivotPhase k (X.p.degree i)) * t.character k b.val a := by
+      rw [Finset.sum_mul]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      change _ * X.p.basis.repr (t.character k b.val a • X.p.basis i) i = _
+      simp
+    _ = _ := by
+      rw [hd, t.character_alcove, ← t.normalizedS_qdim, t.normalizedS_symmetric k b a,
+        t.normalizedS_symmetric k a (Weight.vacuum t k)]
+      field_simp [t.normalizedS_vacuum_ne_zero k a, t.normalizedS_vacuum_ne_zero k
+        (Weight.vacuum t k)]
+
+namespace LongestAction
+variable (h : t.LongestAction k)
+
+/-- Evaluation of the Hopf link of two labelled alcove lines. -/
+theorem hopfLink (a b : Weight t k) (ha : a.HasAlcoveCharacter) (hb : b.HasAlcoveCharacter) :
+    (h.pivotal.leftTrace (doubleBraiding (h.line a) (h.line b)).hom).hom.hom.val.hom.hom (1 : ℂ) =
+      t.normalizedS k a b / t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) := by
+  let := a.alcoveFintype
+  let := b.alcoveFintype
+  rw [h.trace]
+  exact trace_monodromy a.alcoveModule_integral b.alcoveModule_integral
+    (doubleBraiding (h.line a) (h.line b)).hom.hom.hom (fun _ => rfl)
+    a b a.alcoveVector_highest a.alcoveVector_cyclic ha hb
+
+end LongestAction
+end CatLib.WZW.DynkinType
