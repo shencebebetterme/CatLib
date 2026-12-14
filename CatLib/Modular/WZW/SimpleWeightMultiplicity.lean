@@ -42,7 +42,9 @@ theorem highest_component (f : H) (hf : f ≠ 0) :
   exact (c.closedVector_highest hk).map f.hom
     (fun h => (c.closedVector_highest hk).ne_zero (inj (h.trans (map_zero _).symm)))
 
-theorem multiplicity_of_injective_degree (hb : Function.Injective b.alcoveModule.p.degree) :
+/-- Only the weight at the given difference of highest degrees needs to be simple. -/
+theorem multiplicity_of_unique_degree (hb : ∀ i j, c.degree = a.degree + b.alcoveModule.p.degree i →
+    c.degree = a.degree + b.alcoveModule.p.degree j → i = j) :
     Module.finrank ℂ (H) ≤ 1 := by
   by_cases h : ∃ f : H, f ≠ 0
   · obtain ⟨f,hf⟩ := h
@@ -50,7 +52,7 @@ theorem multiplicity_of_injective_degree (hb : Function.Injective b.alcoveModule
     have lead (g : H) (hg : g ≠ 0) :
         ∃ z : ℂ, z ≠ 0 ∧ R ((M) g) ν = z • a.alcoveVector := by
       obtain ⟨μ,hμ,hg'⟩ := highest_component hk a b c g hg
-      exact hb (add_left_cancel (hμ.symm.trans e)) ▸ hg'
+      exact hb μ ν hμ e ▸ hg'
     refine finrank_le_one f (fun g => ?_)
     by_cases hg : g = 0
     · exact ⟨0, (zero_smul _ _).trans hg.symm⟩
@@ -69,5 +71,10 @@ theorem multiplicity_of_injective_degree (hb : Function.Injective b.alcoveModule
     exact (smul_ne_zero hz a.alcoveVector_highest.ne_zero) eq.symm
   · push Not at h
     exact finrank_le_one (0 : H) (fun g => ⟨0,(zero_smul _ _).trans (h g).symm⟩)
+
+theorem multiplicity_of_injective_degree (hb : Function.Injective b.alcoveModule.p.degree) :
+    Module.finrank ℂ (H) ≤ 1 :=
+  multiplicity_of_unique_degree hk a b c
+    (fun _ _ hi hj => hb (add_left_cancel (hi.symm.trans hj)))
 
 end CatLib.WZW.Weight
