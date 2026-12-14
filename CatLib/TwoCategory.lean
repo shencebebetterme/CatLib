@@ -9,7 +9,10 @@ public import CatLib.TwoCategory.HigherAlgebra
 public import CatLib.TwoCategory.HigherCenters
 public import CatLib.TwoCategory.HigherCondensation
 public import CatLib.TwoCategory.Modules.Embedding
+public import CatLib.TwoCategory.Modules.CenterCompletion
+public import CatLib.TwoCategory.Modules.Enveloping
 public import CatLib.TwoCategory.Pointed
+public import CatLib.TwoCategory.Prefusion
 public import CatLib.TwoCategory.Rewriting
 public import CatLib.TwoCategory.Single
 public import CatLib.TwoCategory.StateSum

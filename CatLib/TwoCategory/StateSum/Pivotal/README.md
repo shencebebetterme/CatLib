@@ -43,6 +43,34 @@ open. The scalar `Surface.dim` of a strand or sphere depends on these choices.
 The dimension of the whole 2-category in [Structural/Dimension](../../Structural/Dimension)
 uses global dimensions of loop categories and requires no such choices.
 
+## Automatic sphericality
+
+Import [Automatic](Automatic.lean) for the result of
+[Chen, Theorem B](https://hexagonmath.org/pdf/2612.01769v1).
+For `h : Gray.IsPrefusion k G` and `t : S.PivotalTraceData`, use
+`h.spherical t` over an algebraically closed field of characteristic zero.
+`Gray.IsFusion.spherical` works with the older fusion interface.
+
+* [Circular](Circular.lean) compares source and target cuts separately
+  for each orientation. [LoopRestriction](LoopRestriction.lean) uses
+  this to construct a spherical pivot on the loops of a simple object.
+* [SimpleFolds](SimpleFolds.lean) proves simplicity of the folds via
+  bending and adjunctions. [FoldScalar](FoldScalar.lean) compares the two
+  left-loop scalars using the cusp. [Gram](Gram.lean) proves total
+  positivity of a nonzero dimension of `u* ≫ u` at a simple target.
+* [TraceTransfer](TraceTransfer.lean) transports endomorphisms of identity
+  strands. [Folds](Folds.lean) proves that closing disjoint ends commutes.
+  [NestedFolds](NestedFolds.lean) computes the ratio on tensor products.
+* [Ratio](Ratio.lean) resolves each coupon through a direct sum of objects.
+  Simple ratios form a finite multiplicatively closed set and total
+  positivity makes them all one.
+
+The three inputs beyond `Surface` are `Circular`, `FoldAdjoints` and
+`Nested`. In particular, `Circular` supplies the two cut identities of
+DR Proposition 2.2.9. The proof does not assume `S.Spherical` or
+`S.FourClosures`. See the [paper reader](../../../../papers/PivotalFusionTwoCategories/README.md)
+for the precise correspondence.
+
 ## Concrete checks
 
 [Delooping](Delooping.lean) constructs both adjunctions from any ordinary

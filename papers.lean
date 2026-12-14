@@ -4,5 +4,6 @@ public import papers.FrobeniusDivisibility
 public import papers.GrothendieckRings
 public import papers.Influential
 public import papers.PivotalAndSpherical
+public import papers.PivotalFusionTwoCategories
 
 /-! # Research paper readers -/

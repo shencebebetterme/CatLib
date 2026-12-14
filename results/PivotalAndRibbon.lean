@@ -2,6 +2,7 @@ module
 
 public import CatLib.TensorCategory.Pivotal.TraceIdentities
 public import CatLib.TensorCategory.Pivotal.PivotalDimension
+public import CatLib.TensorCategory.Pivotal.Restriction
 public import CatLib.TensorCategory.Ribbon.DrinfeldComparison
 public import CatLib.TensorCategory.Ribbon.Hierarchy
 public import CatLib.TensorCategory.Ribbon.RibbonPivotal
@@ -9,6 +10,10 @@ public import CatLib.TensorCategory.Ribbon.Spherical
 public import CatLib.TensorCategory.Ribbon.RibbonStructures
 public import CatLib.TensorCategory.Ribbon.NegligibleMorphisms
 public import CatLib.TensorCategory.Ribbon.NegligibleIdeal
+public import CatLib.FusionCategory.Center.PivotalObstruction
+public import CatLib.TwoCategory.Modules.Enveloping
+public import CatLib.TwoCategory.Modules.CenterCompletion
+public import CatLib.TwoCategory.StateSum.Pivotal.Automatic
 
 /-! # Pivotal, spherical and ribbon structures
 
@@ -95,3 +100,34 @@ braiding. Their compatibility controls the trace and duality of a ribbon categor
 #check CatLib.NegligibleMorphism.rightMate
 #check CatLib.negligibleObject_biproduct_iff
 #check CatLib.isZero_project_iff_negligible
+
+/-! ## Restriction and obstructions -/
+
+-- A full tensor embedding pulls a pivot back and reflects equality of traces.
+#check CatLib.PivotalStructure.restrict
+#check CatLib.PivotalStructure.IsTraceSpherical.restrict
+
+-- Any pivot induces one of charge one on the braided center.
+#check CatLib.FusionCenter.pivotal_center_charge
+#check CatLib.FusionCenter.no_pivot_of_center_charge
+
+-- The free bimodule realizes the category as a full tensor subcategory of loops.
+#check CatLib.TwoCategory.BimCat.freeActionFullyFaithful
+#check CatLib.TwoCategory.BimCat.pivot
+#check CatLib.TwoCategory.BimCat.spherical_of_biequivalence
+#check CatLib.TwoCategory.ModCat.center_completion_obstruction
+
+/-! ## Automatic sphericality -/
+
+-- Two cuts of the same sphere give the circular identities. On a simple
+-- region their cancellation gives the spherical pivot on loops.
+#check CatLib.TwoCategory.StateSum.Surface.Circular
+#check CatLib.TwoCategory.StateSum.Surface.Circular.loop_spherical
+
+-- Positivity and multiplicativity of sphere ratios force the front and
+-- back evaluations to agree throughout a pivotal prefusion 2-category.
+#check CatLib.TwoCategory.StateSum.Planar.right_gram_totallyPositive
+#check CatLib.TwoCategory.StateSum.Surface.Nested.product
+#check CatLib.TwoCategory.StateSum.Surface.PivotalTraceData
+#check CatLib.TwoCategory.Gray.IsPrefusion.spherical
+#check CatLib.TwoCategory.Gray.IsFusion.spherical
