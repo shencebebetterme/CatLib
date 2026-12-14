@@ -2,6 +2,7 @@ module
 
 public import CatLib.TensorCategory.Ribbon.Alcove
 public import CatLib.TensorCategory.Ribbon.Quotient
+public import CatLib.TensorCategory.Ribbon.GeneratorResolution
 public import CatLib.TensorCategory.Pivotal.Semisimplification
 public import Mathlib.CategoryTheory.Monoidal.Subcategory
 public import Mathlib.Analysis.Complex.Polynomial.Basic
@@ -95,33 +96,10 @@ abbrev line (h : d.Labels) (i : Subtype d.inside) : d.Quotient :=
 /-- The projected identity resolves through the alcove labels. The second
 summand in `split` contributes zero because its identity is negligible. -/
 theorem resolve {X : C} (hx : d.tilting X) :
-    ∃ (n : ℕ) (a : Fin n → Subtype d.inside)
-      (p : ∀ j, (t).project.obj X ⟶ (t).project.obj (d.T (a j)))
-      (q : ∀ j, (t).project.obj (d.T (a j)) ⟶ (t).project.obj X),
-      ∑ j, p j ≫ q j = 𝟙 ((t).project.obj X) := by
+    Resolves (fun i : Subtype d.inside => (t).project.obj (d.T i)) ((t).project.obj X) := by
   obtain ⟨I, _, a, Z, ha, hZ, ⟨e⟩⟩ := d.split hx
-  let A (i : I) := d.T (a i)
-  let u := e.hom ≫ biprod.fst
-  let v := biprod.inl ≫ e.inv
-  have hz := (isZero_project_iff_negligible ℂ r Z).mpr hZ
-  have eq : (t).project.map (u ≫ v) = 𝟙 ((t).project.obj X) := by
-    have total : u ≫ v + (e.hom ≫ biprod.snd) ≫ (biprod.inr ≫ e.inv) = 𝟙 X := by
-      dsimp only [u,v]
-      rw [Category.assoc, Category.assoc, ← Preadditive.comp_add, ← Category.assoc,
-        ← Category.assoc biprod.snd, ← Preadditive.add_comp, biprod.total,
-        Category.id_comp, Iso.hom_inv_id]
-    rw [← (t).project.map_id, ← total, (t).project.map_add,
-      (t).project.map_comp (e.hom ≫ biprod.snd),
-      hz.eq_zero_of_src ((t).project.map (biprod.inr ≫ e.inv)), comp_zero, add_zero]
-  let p (i : I) := (t).project.map (u ≫ biproduct.π A i)
-  let q (i : I) := (t).project.map (biproduct.ι A i ≫ v)
-  let b := (Fintype.equivFin I).symm
-  refine ⟨_, fun j => ⟨a (b j), ha _⟩, fun j => p (b j), fun j => q (b j),
-    (b.sum_comp fun i => p i ≫ q i).trans ?_⟩
-  simp only [p, q, ← (t).project.map_comp, ← (t).project.map_sum, Category.assoc,
-    ← Preadditive.comp_sum]
-  simp_rw [← Category.assoc (biproduct.π A _) (biproduct.ι A _) v]
-  rw [← Preadditive.sum_comp, biproduct.total, Category.id_comp, eq]
+  exact (t).resolves_of_split (fun i : Subtype d.inside => d.T i)
+    (fun j => ⟨a j, ha j⟩) e hZ
 
 /-- In the quotient the alcove modules form orthogonal Schur generators.
 They need only be indecomposable in the ambient representation category. -/
