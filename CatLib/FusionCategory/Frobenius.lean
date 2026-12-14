@@ -63,6 +63,7 @@ public import CatLib.FusionCategory.Frobenius.CoinvariantTwist
 public import CatLib.FusionCategory.Frobenius.ColorChains
 public import CatLib.FusionCategory.Frobenius.ColorHomology
 public import CatLib.FusionCategory.Frobenius.ColorModel
+public import CatLib.FusionCategory.Frobenius.ColorPadding
 public import CatLib.FusionCategory.Frobenius.ColorPeriod
 public import CatLib.FusionCategory.Frobenius.ColorSpectrum
 public import CatLib.FusionCategory.Frobenius.ColumnSection
@@ -182,6 +183,7 @@ public import CatLib.FusionCategory.Frobenius.GradedSource
 public import CatLib.FusionCategory.Frobenius.GradedTwist
 public import CatLib.FusionCategory.Frobenius.HighComparison
 public import CatLib.FusionCategory.Frobenius.HighInterval
+public import CatLib.FusionCategory.Frobenius.HighPureCharacters
 public import CatLib.FusionCategory.Frobenius.HochschildPeriod
 public import CatLib.FusionCategory.Frobenius.ImageComplex
 public import CatLib.FusionCategory.Frobenius.Incoming
@@ -322,6 +324,7 @@ public import CatLib.FusionCategory.Frobenius.PresentedRows
 public import CatLib.FusionCategory.Frobenius.PresentedWords
 public import CatLib.FusionCategory.Frobenius.ProductAverage
 public import CatLib.FusionCategory.Frobenius.ProductSlide
+public import CatLib.FusionCategory.Frobenius.Proposition41
 public import CatLib.FusionCategory.Frobenius.PullCoherence
 public import CatLib.FusionCategory.Frobenius.PullDualJoin
 public import CatLib.FusionCategory.Frobenius.PullFrames
@@ -352,6 +355,7 @@ public import CatLib.FusionCategory.Frobenius.SignRules
 public import CatLib.FusionCategory.Frobenius.SignWitness
 public import CatLib.FusionCategory.Frobenius.SimpleColors
 public import CatLib.FusionCategory.Frobenius.SimpleExpressions
+public import CatLib.FusionCategory.Frobenius.SimpleSpectrum
 public import CatLib.FusionCategory.Frobenius.SlotBasis
 public import CatLib.FusionCategory.Frobenius.SlotBundles
 public import CatLib.FusionCategory.Frobenius.SlotFrames

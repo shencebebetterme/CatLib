@@ -61,6 +61,14 @@ example (h : RecoupledCenter.ModularSpectrum) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_modular_spectrum s X u h
 
+example (h : Palcoux.Proposition41) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_proposition41 s X u h
+
+example (h : Palcoux.HighPure) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_highPure s X u h
+
 example [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_braided s X u
@@ -95,6 +103,8 @@ end
 #print axioms Palcoux.theorem11_of_directed_inputs
 #print axioms Palcoux.theorem11_of_center_characters
 #print axioms Palcoux.theorem11_of_modular_spectrum
+#print axioms Palcoux.theorem11_of_proposition41
+#print axioms Palcoux.theorem11_of_highPure
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -769,6 +779,16 @@ end
 #print axioms RecoupledCenter.character_bounds
 #print axioms RecoupledCenter.character_divisibility
 #print axioms RecoupledCenter.characters_of_modular
+#print axioms ColoredBraid.simple_iff
+#print axioms ColoredBraid.SupportedSpectrum.extend
+#print axioms ColoredBraid.SupportedSpectrum.raise
+#print axioms ColoredBraid.SupportedSpectrum.detect
+#print axioms ColoredBraid.foldColors_split
+#print axioms ColoredBraid.supported_of_word
+#print axioms ColoredBraid.high_pure_iff
+#print axioms Palcoux.proposition41_iff
+#print axioms Palcoux.highPure_iff
+#print axioms Palcoux.central_bounds_of_highPure
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

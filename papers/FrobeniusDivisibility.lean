@@ -91,9 +91,8 @@ theorem theorem11_of_braid_inputs (h : RecoupledCenter.AllBraidInputs) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   RecoupledCenter.braid_divisibility h C s X u
 
-/-- The normalized pairings and a consistent strand orientation are
-constructed. It remains to close the directed tangle as a traced braid
-and prove the high unit characters. -/
+/-- The intermediate reduction through directed tangles. Directed
+closure is discharged in the next theorem. -/
 theorem theorem11_of_directed_inputs (h : RecoupledCenter.AllDirectedInputs) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   RecoupledCenter.directed_divisibility h C s X u
@@ -107,6 +106,17 @@ theorem theorem11_of_center_characters (h : RecoupledCenter.CenterCharacters) :
 theorem theorem11_of_modular_spectrum (h : RecoupledCenter.ModularSpectrum) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   theorem11_of_center_characters s X u (RecoupledCenter.characters_of_modular h)
+
+/-- The general implication from the simple-color assertion of §4. -/
+theorem theorem11_of_proposition41 (h : Proposition41) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  theorem11_of_modular_spectrum s X u (proposition41_iff.mp h)
+
+/-- Only pure braids on unit-source words of sufficiently large
+content in every simple color are needed. -/
+theorem theorem11_of_highPure (h : HighPure) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  theorem11_of_proposition41 s X u (highPure_iff.mp h)
 
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
@@ -837,6 +847,16 @@ representing object and central action. The scalar lifts follow from
 #check RecoupledCenter.character_bounds
 #check RecoupledCenter.character_divisibility
 #check RecoupledCenter.characters_of_modular
+#check ColoredBraid.simple_iff
+#check ColoredBraid.SupportedSpectrum.extend
+#check ColoredBraid.SupportedSpectrum.raise
+#check ColoredBraid.SupportedSpectrum.detect
+#check ColoredBraid.foldColors_split
+#check ColoredBraid.supported_of_word
+#check ColoredBraid.high_pure_iff
+#check Palcoux.proposition41_iff
+#check Palcoux.highPure_iff
+#check Palcoux.central_bounds_of_highPure
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace
