@@ -20,18 +20,18 @@ set_option maxHeartbeats 800000
 attribute [local instance] Abelian.hasFiniteBiproducts
 variable {t : DynkinType} {k : ℕ}
 
-private def evalUnit (t : DynkinType) (k : ℕ) :
+def typeOneEvalUnit (t : DynkinType) (k : ℕ) :
     (𝟙_ (t.TypeOneModules k) ⟶ 𝟙_ (t.TypeOneModules k)) →ₗ[ℂ] ℂ where
   toFun f := f.hom.val.hom.hom (1 : ℂ)
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-private abbrev tr (X : t.TypeOneModules k) : (X ⟶ X) →ₗ[ℂ] ℂ :=
-  (evalUnit t k).comp (((t.typeOnePivotal k).cyclicTrace ℂ).tr X)
+abbrev typeOneTraceScalar (X : t.TypeOneModules k) : (X ⟶ X) →ₗ[ℂ] ℂ :=
+  (typeOneEvalUnit t k).comp (((t.typeOnePivotal k).cyclicTrace ℂ).tr X)
 
-private theorem tr_cyclic {X Y : t.TypeOneModules k} (f : X ⟶ Y) (g : Y ⟶ X) :
-    tr X (f ≫ g) = tr Y (g ≫ f) :=
-  congrArg (evalUnit t k) (((t.typeOnePivotal k).cyclicTrace ℂ).cyclic f g)
+theorem typeOneTraceScalar_cyclic {X Y : t.TypeOneModules k} (f : X ⟶ Y) (g : Y ⟶ X) :
+    typeOneTraceScalar X (f ≫ g) = typeOneTraceScalar Y (g ≫ f) :=
+  congrArg (typeOneEvalUnit t k) (((t.typeOnePivotal k).cyclicTrace ℂ).cyclic f g)
 
 namespace LongestAction
 variable (h : t.LongestAction k)
@@ -39,7 +39,7 @@ variable (h : t.LongestAction k)
 private theorem tr_closed_summand (hk : 1 ≤ k) {X : h.Modules} (a : Weight t (k+1))
     (p : X.obj ⟶ a.closedModule hk) (i : a.closedModule hk ⟶ X.obj)
     (hi : i ≫ p = 𝟙 _) :
-    tr X.obj ((p ≫ i) ≫ (h.balancing.θ.hom.app X).hom) =
+    typeOneTraceScalar X.obj ((p ≫ i) ≫ (h.balancing.θ.hom.app X).hom) =
       t.probeValue k (a.closedModule hk) 0 * closedTwist k a := by
   have : Mono i := mono_of_mono_fac hi
   have ha := h.cactus.good.prop_of_mono i X.property
@@ -50,13 +50,13 @@ private theorem tr_closed_summand (hk : 1 ≤ k) {X : h.Modules} (a : Weight t (
   erw [h.closed_line_twist hk a ha, Linear.smul_comp, Category.id_comp] at n
   have w : i ≫ (h.balancing.θ.hom.app X).hom = closedTwist k a • i :=
     congrArg (fun f : Y ⟶ X => f.hom) n
-  rw [Category.assoc, w, Linear.comp_smul, map_smul, tr_cyclic, hi,
+  rw [Category.assoc, w, Linear.comp_smul, map_smul, typeOneTraceScalar_cyclic, hi,
     smul_eq_mul, mul_comm, probeValue_zero]
   rfl
 
 private theorem tr_closed_split (hk : 1 ≤ k) {X : h.Modules} {m : ℕ}
     (f : Fin m → Weight t (k+1)) (e : X.obj ≅ ⨁ fun i => (f i).closedModule hk) :
-    tr X.obj (h.balancing.θ.hom.app X).hom =
+    typeOneTraceScalar X.obj (h.balancing.θ.hom.app X).hom =
       ∑ i, t.probeValue k ((f i).closedModule hk) 0 * closedTwist k (f i) := by
   let V := fun i => (f i).closedModule hk
   have eq : ∑ j, (e.hom ≫ biproduct.π V j) ≫ (biproduct.ι V j ≫ e.inv) = 𝟙 X.obj := by
@@ -68,12 +68,12 @@ private theorem tr_closed_split (hk : 1 ≤ k) {X : h.Modules} {m : ℕ}
   rw [Category.assoc, e.inv_hom_id_assoc, biproduct.ι_π_self]
 
 set_option maxRecDepth 3000 in
-private theorem tr_closed_tensor (a b : Weight t k) :
-    tr (a.integrableModule ⊗ b.integrableModule)
+theorem typeOneTraceScalar_tensor (a b : Weight t k) :
+    typeOneTraceScalar (a.integrableModule ⊗ b.integrableModule)
       (h.balancing.θ.hom.app (h.line a ⊗ h.line b)).hom =
       t.probeValue k a.integrableModule 0 * t.probeValue k b.integrableModule a.val *
         a.twist * b.twist := by
-  have d : tr (a.integrableModule ⊗ b.integrableModule)
+  have d : typeOneTraceScalar (a.integrableModule ⊗ b.integrableModule)
       (doubleBraiding (h.line a) (h.line b)).hom.hom =
       t.probeValue k a.integrableModule 0 * t.probeValue k b.integrableModule a.val := by
     change ((t.typeOnePivotal k).leftTrace
@@ -87,7 +87,7 @@ private theorem tr_closed_tensor (a b : Weight t k) :
   rw [h.balancing.tensor, h.line_twist, h.line_twist, MonoidalCategory.tensorHom_def]
   simp only [MonoidalLinear.smul_whiskerRight, MonoidalLinear.whiskerLeft_smul,
     id_whiskerRight, whiskerLeft_id, Linear.comp_smul, Category.comp_id, smul_smul]
-  change tr (a.integrableModule ⊗ b.integrableModule)
+  change typeOneTraceScalar (a.integrableModule ⊗ b.integrableModule)
     ((b.twist * a.twist) • (doubleBraiding (h.line a) (h.line b)).hom.hom) = _
   rw [map_smul, smul_eq_mul, d]
   ring
@@ -104,6 +104,6 @@ theorem closed_balancing (hk : 1 ≤ k) (a b : Weight t k) {m : ℕ}
         a.twist * b.twist := by
   let h := t.longestAction k
   exact (h.tr_closed_split hk (X := h.line a ⊗ h.line b) f e).symm.trans
-    (h.tr_closed_tensor a b)
+    (h.typeOneTraceScalar_tensor a b)
 
 end CatLib.WZW.DynkinType
