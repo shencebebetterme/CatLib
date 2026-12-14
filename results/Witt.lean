@@ -1,6 +1,7 @@
 module
 
 public import CatLib.Witt
+public import CatLib.FusionCategory.BosonAlgebra
 
 /-! # Witt classes, Lagrangian algebras and anisotropic reduction -/
 
@@ -79,3 +80,14 @@ public import CatLib.Witt
 #check CatLib.LocalModules.positiveRibbon
 #check CatLib.Witt.Model.pseudoUnitary_rightModules
 #check CatLib.Witt.charge_local
+
+-- Order-two extensions and Galois conjugation of nondegenerate categories.
+#check CatLib.BosonAlgebra.connectedEtale
+#check CatLib.Witt.conjugate_classOf
+#check CatLib.Witt.dimRoot_conjugate_of_class_eq
+#check CatLib.Witt.pivotalCentralCharge_conjugate
+#check CatLib.Witt.Product.pivotalCentralCharge_eq_mul
+#check CatLib.Witt.SphericalChargeWithTrivialInvertibles.tensor
+#check CatLib.Witt.exists_reverse_center
+#check CatLib.subsingleton_pivotal_of_trivial_invertibles
+#check CatLib.spherical_of_trivial_center_invertibles

@@ -5,6 +5,7 @@ public import CatLib.TensorCategory.Pivotal.Hierarchy
 public import CatLib.TensorCategory.Semisimple.FusionConstructors
 public import papers.PivotalAndSpherical.Obstruction
 public import papers.PivotalAndSpherical.Quarter
+public import papers.PivotalAndSpherical.Witt
 
 /-! # Pivotal and spherical structures on fusion categories
 
