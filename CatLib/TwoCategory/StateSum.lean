@@ -3,7 +3,8 @@ module
 public import CatLib.TwoCategory.StateSum.Incidence.Sphere
 public import CatLib.TwoCategory.StateSum.Pivotal.Automatic
 public import CatLib.TwoCategory.StateSum.Pivotal.Examples
-public import CatLib.TwoCategory.StateSum.Pivotal.PointedFolds
+public import CatLib.TwoCategory.StateSum.Pivotal.PivotalEquivalence
+public import CatLib.TwoCategory.StateSum.Pivotal.PointedRibbon
 public import CatLib.TwoCategory.StateSum.Pointed.Cycles
 public import CatLib.TwoCategory.StateSum.Pointed.Defect
 public import CatLib.TwoCategory.StateSum.Pointed.Examples
@@ -15,6 +16,7 @@ public import CatLib.TwoCategory.StateSum.TenJ.Examples
 public import CatLib.TwoCategory.StateSum.TenJ.Factorization
 public import CatLib.TwoCategory.StateSum.TenJ.PentagonMaps
 public import CatLib.TwoCategory.StateSum.TenJ.Representatives
+public import CatLib.TwoCategory.StateSum.TenJ.RibbonPartition
 public import CatLib.TwoCategory.StateSum.TenJ.ShortInverse
 public import CatLib.TwoCategory.StateSum.Unitary.Braided
 public import CatLib.TwoCategory.StateSum.Unitary.Sewing

@@ -12,6 +12,42 @@ variable {B : Type*} [Bicategory B] [Strict B] {G : MonoidStructure B}
   [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)]
   (lin : TensorLinear k G)
 
+section Cuts
+variable {S : Surface G} {d : S.FoldAdjoints} (r : d.SurfaceRibbon)
+    (m : S.MateCoherence) {X Y : B} {f : X ⟶ Y}
+
+-- The two sides of 2.2.9 expanded, before imposing any linear structure.
+include r m in
+example (u : f ⟶ f) :
+    (S.planar.dual ((rightTensor G (S.dual Y)).map f ≫ (S.positive Y).ev)).right
+      ((rightTensor G (S.dual Y)).map₂ u ▷ (S.positive Y).ev) =
+    (S.planar.dual ((S.negative X).coev ≫ (rightTensor G (S.dual X)).map f)).left
+      ((S.negative X).coev ◁ (rightTensor G (S.dual X)).map₂ u) :=
+  r.trace_eq m u
+
+-- The converse uses neither a simple unit nor characteristic zero.
+include lin m in
+example [LocallyFiniteSemisimple k B]
+    (h : ∀ {U V : B} (p : U ⟶ V) [Simple p], S.back (𝟙 p) = S.backCap (𝟙 p))
+    (p : X ⟶ Y) : d.overTwist p = d.underTwist p :=
+  (d.surfaceRibbon_iff_simple k lin m).mpr (fun p _ => (h p).symm) p
+
+-- Move from the open twists to equality of all four closures.
+include lin m r in
+example [CharZero k] [FinitePresemisimple k B] [SimpleObject G.unit]
+    (w : S.InvolutiveFolds) (n : S.Nested) (u : f ⟶ f) (a b : Surface.Closure) :
+    S.evaluate u a = S.evaluate u b := by
+  have h : S.FourClosures := (d.surfaceRibbon_iff_fourClosures k lin m w n
+    (FinitePresemisimple.decomposition (k := k)) (FinitePresemisimple.finiteSimples (k := k))).mp r
+  exact (S.evaluate_eq h u a).trans (S.evaluate_eq h u b).symm
+
+-- The example computes the open cells using the scalar group law.
+example (H A : Type*) [Group H] [CommGroup A] :
+    (Skeleton.ribbonTraceData H A).folds.SurfaceRibbon :=
+  (Skeleton.ribbonTraceData H A).folds.surfaceRibbon_iff.mpr (Skeleton.ribbon H A)
+
+end Cuts
+
 section Pentagon
 variable [LocallyFiniteSemisimple k B] (s : Simplex G) [Fintype s.ShortLabel]
 
@@ -62,6 +98,20 @@ example (f : A ⟶ D) {ι : Paths → Type*} [∀ p, Fintype (ι p)]
 
 end Dimension
 
+#print axioms Surface.Ribbon.circular_wrinkle
+#print axioms Surface.FoldAdjoints.SurfaceRibbon.trace_eq
+#print axioms Surface.FoldAdjoints.SurfaceRibbon.circular
+#print axioms Surface.FoldAdjoints.surfaceRibbon_iff_trace
+#print axioms Surface.FoldAdjoints.surfaceRibbon_iff_simple
+#print axioms Surface.FoldAdjoints.surfaceRibbon_iff_fourClosures
+#print axioms Skeleton.ribbonTraceData
+#print axioms Surface.Circular.dim_equivalence_scale
+#print axioms Surface.Circular.pivotal_iff_rightDim_one
+#print axioms Surface.backLinear_radical
+#print axioms Tetra.backCopairing_eq_copairing
+#print axioms Network.mixedValue_eq_sum
+#print axioms Geometry.partition_back
+#print axioms Geometry.partition_ribbon
 #print axioms Geometry.partition_pivotal
 #print axioms Network.Change.action_comp_boundary
 #print axioms Network.Change.frontValue

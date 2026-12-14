@@ -43,13 +43,36 @@ open CategoryTheory CatLib CatLib.TwoCategory
 
 open CatLib.TwoCategory.StateSum
 
-/- §§2.2–2.3. The trace fragment of the pivotal calculus and nondegeneracy. -/
+/- §2.2. Open twists, the circular wrinkle equation, Proposition 2.2.9
+and the converse in Remark 2.2.12. -/
 #check Planar.cyclic_left
 #check Planar.cyclic_right
+#check Surface.leftSharp
+#check Surface.sharp
+#check Surface.MateCoherence
+#check Surface.FoldAdjoints.overTwist
+#check Surface.FoldAdjoints.underTwist
+#check Surface.FoldAdjoints.SurfaceRibbon
+#check Surface.Ribbon.circular_wrinkle
+#check Surface.FoldAdjoints.SurfaceRibbon.trace_eq
+#check Surface.FoldAdjoints.SurfaceRibbon.circular
+#check Surface.FoldAdjoints.SurfaceRibbon.traceData
+#check Skeleton.ribbonTraceData
+#check Surface.FoldAdjoints.backCap_defect
+#check objectMate_isEquivalence
+#check Surface.backLinear_radical
+#check Surface.FoldAdjoints.surfaceRibbon_iff_trace
+#check Surface.FoldAdjoints.surfaceRibbon_iff_simple
+
+/- §2.3. Sphericality, pivotal equivalences and perfect pairings. -/
 #check Surface.Circular
 #check Surface.PivotalTraceData
 #check Surface.spherical_iff
 #check Gray.IsPrefusion.spherical
+#check Ambi.IsPivotalEquivalence
+#check Surface.Circular.dim_eq_of_pivotal
+#check Surface.Circular.pivotal_iff_rightDim_one
+#check Surface.FoldAdjoints.surfaceRibbon_iff_fourClosures
 #check Planar.right_id_ne_zero
 #check Planar.dimension_ne_zero
 #check Planar.sphere_ne_zero
@@ -60,12 +83,18 @@ open CatLib.TwoCategory.StateSum.TenJ
 
 /- §3. Both orientations and the normalized contraction on fixed incidence data. -/
 #check Tetra.perfect
+#check Tetra.backPerfect
+#check Tetra.backCopairing_eq_copairing
+#check Network.backState_eq_frontState
+#check Network.mixedValue_eq_sum
 #check Simplex.zPos_apply
 #check Simplex.zNeg_apply
 #check Network.amplitude_eq_sum
 #check Geometry.partition
 #check Surface.isPrefusion
 #check Geometry.partition_pivotal
+#check Geometry.partition_back
+#check Geometry.partition_ribbon
 #check Incidence.evaluate
 
 /- §4.1.4. Keep edge objects fixed and change the triangle representatives. -/
@@ -74,6 +103,10 @@ open CatLib.TwoCategory.StateSum.TenJ
 #check Network.Change.frontValue
 #check Geometry.amplitude_change
 #check Geometry.partition_change
+
+/- Lemma 4.1.5. The change in dimension at an edge. -/
+#check Planar.rightDim_equivalence_mul_inv
+#check Surface.Circular.dim_equivalence_scale
 
 /- §4.3, Figures 13–14. Composition, its trace adjoint, and the two
 types of channel sum used in the pentagon calculation. -/
