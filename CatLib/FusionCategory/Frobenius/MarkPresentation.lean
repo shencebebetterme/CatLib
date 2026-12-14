@@ -14,9 +14,9 @@ open scoped NNReal Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 650000
 
-variable {D E : Type 1} [Category.{0} D] [Category.{0} E]
-    [FusionCategory ℂ D] [FusionCategory ℂ E]
-    {q : PivotalStructure D} {w : AbsoluteValue ℂ ℝ≥0}
+variable {k : Type} [Field k] {D E : Type 1} [Category.{0} D] [Category.{0} E]
+    [FusionCategory k D] [FusionCategory k E]
+    {q : PivotalStructure D} {w : AbsoluteValue k ℝ≥0}
 
 namespace SourceMark
 
@@ -27,7 +27,7 @@ def Central (F : D ⥤ E) [F.Monoidal] : Prop :=
   ∀ {X} (x : SourceMark F X), ∃ c : HalfBraiding X, ∀ {Y} (y : SourceMark F Y),
     Good n (x.tensor y) (y.tensor x) (c.β Y).hom ∧ Good n (y.tensor x) (x.tensor y) (c.β Y).inv
 
-variable (d : Dual F) (c : Coherent n) (h : Cups n d) (b : Central n F)
+variable (d : DualOver (k := k) F) (c : Coherent n) (h : Cups n d) (b : Central n F)
 
 def moves : WordMoves (tags d).Word where
   good {_ _} f := Lifts n d f
@@ -65,7 +65,7 @@ def moves : WordMoves (tags d).Word where
           (lifts_word n d _ _ _).mpr (hu y).2⟩
 
 def presentation :
-    IntegralPresentation (k := ℂ) (Word := (tags d).Word)
+    IntegralPresentation (k := k) (Word := (tags d).Word)
       ((tags d).lift F) (moves n d c h b) n.r where
   src {_} ha := (source d ha).src
   iso {_} ha := InducedCategory.isoMk (source d ha).iso

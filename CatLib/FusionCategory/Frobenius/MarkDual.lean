@@ -18,9 +18,9 @@ open scoped NNReal Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 650000
 
-variable {D E : Type 1} [Category.{0} D] [Category.{0} E]
-    [FusionCategory ℂ D] [FusionCategory ℂ E]
-    {q : PivotalStructure D} {w : AbsoluteValue ℂ ℝ≥0}
+variable {k : Type} [Field k] {D E : Type 1} [Category.{0} D] [Category.{0} E]
+    [FusionCategory k D] [FusionCategory k E]
+    {q : PivotalStructure D} {w : AbsoluteValue k ℝ≥0}
 open scoped MonoidalCategory
 
 namespace SourceMark
@@ -28,12 +28,12 @@ namespace SourceMark
 variable {F : D ⥤ E} [F.Monoidal] {X Y Z W : E}
     (n : SourceNorm q w)
 
-structure Cups (d : Dual F) : Prop where
+structure Cups (d : DualOver (k := k) F) : Prop where
   cup : ∀ {X} (x : SourceMark F X), Good n (one F) (x.tensor (d x)) (η_ X (Xᘁ))
   eval : ∀ {X} (x : SourceMark F X), Good n ((d x).tensor x) (one F) (ε_ X (Xᘁ))
 
 namespace Cups
-variable {n} {d : Dual F} (h : Cups n d) (c : Coherent n)
+variable {n} {d : DualOver (k := k) F} (h : Cups n d) (c : Coherent n)
     (x : SourceMark F X) (y : SourceMark F Y)
 
 include c in

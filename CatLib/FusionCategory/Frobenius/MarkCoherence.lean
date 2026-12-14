@@ -14,9 +14,9 @@ open scoped NNReal Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 650000
 
-variable {D E : Type 1} [Category.{0} D] [Category.{0} E]
-    [FusionCategory ℂ D] [FusionCategory ℂ E]
-    {q : PivotalStructure D} {w : AbsoluteValue ℂ ℝ≥0}
+variable {k : Type} [Field k] {D E : Type 1} [Category.{0} D] [Category.{0} E]
+    [FusionCategory k D] [FusionCategory k E]
+    {q : PivotalStructure D} {w : AbsoluteValue k ℝ≥0}
 
 namespace SourceMark
 
@@ -40,7 +40,7 @@ theorem Good.right {x : SourceMark F X} {y : SourceMark F Y} {f : X ⟶ Y}
   rw [← tensorHom_id]
   exact prod n h (identity n z)
 
-omit [FusionCategory ℂ E] [F.Monoidal] in
+omit [FusionCategory k E] [F.Monoidal] in
 theorem Good.thenGood {x : SourceMark F X} {y : SourceMark F Y} {z : SourceMark F Z}
     {f : X ⟶ Y} {g : Y ⟶ Z} (hf : Good n x y f) (hg : Good n y z g) :
     Good n x z (f ≫ g) := comp n hf hg

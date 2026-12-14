@@ -19,9 +19,9 @@ open scoped NNReal Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 650000
 
-variable {D E : Type 1} [Category.{0} D] [Category.{0} E]
-    [FusionCategory ℂ D] [FusionCategory ℂ E]
-    {q : PivotalStructure D} {w : AbsoluteValue ℂ ℝ≥0}
+variable {k : Type} [Field k] {D E : Type 1} [Category.{0} D] [Category.{0} E]
+    [FusionCategory k D] [FusionCategory k E]
+    {q : PivotalStructure D} {w : AbsoluteValue k ℝ≥0}
 
 structure SourceMark (F : D ⥤ E) (X : E) where
   src : D
@@ -41,7 +41,7 @@ def Good (x : SourceMark F X) (y : SourceMark F Y) (f : X ⟶ Y) : Prop :=
   ∃ g : x.src ⟶ y.src, n.r g ≤ 1 ∧ F.map g ≫ y.iso.hom = x.iso.hom ≫ f
 
 section
-omit [FusionCategory ℂ E] [F.Monoidal]
+omit [FusionCategory k E] [F.Monoidal]
 
 theorem good_iff (x : SourceMark F X) (y : SourceMark F Y) (f : X ⟶ Y) :
     Good n x y f ↔ ∃ g : x.src ⟶ y.src, n.r g ≤ 1 ∧
@@ -71,11 +71,15 @@ theorem prod {x : SourceMark F X} {y : SourceMark F Y}
   simp only [tensor,Iso.trans_hom,Iso.symm_hom,μIso_inv,tensorIso_hom,map_tensor,
     Category.assoc,μ_δ_assoc,tensorHom_comp_tensorHom,eu,ev]
 
-abbrev Dual (F : D ⥤ E) := ∀ ⦃X⦄, SourceMark F X → SourceMark F (Xᘁ : E)
+abbrev DualOver (F : D ⥤ E) := ∀ ⦃X⦄, SourceMark F X → SourceMark F (Xᘁ : E)
 
-variable (d : Dual F)
+/-- The complex specialization used by the center construction. -/
+abbrev Dual {A H : Type 1} [Category.{0} A] [Category.{0} H] [FusionCategory ℂ H]
+    (J : A ⥤ H) := DualOver (k := ℂ) J
 
-def tags : TargetTags ℂ E where
+variable (d : DualOver (k := k) F)
+
+def tags : TargetTags k E where
   Tag := SourceMark F
   unit := one F
   tensor := tensor

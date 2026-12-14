@@ -17,9 +17,10 @@ set_option maxHeartbeats 700000
 
 
 
-variable {D E : Type 1} [Category.{0} D] [Category.{0} E]
-    [FusionCategory ℂ D] [FusionCategory ℂ E]
-    {q : PivotalStructure D} {w : AbsoluteValue ℂ ℝ≥0}
+section
+variable {k : Type} [Field k] {D E : Type 1} [Category.{0} D] [Category.{0} E]
+    [FusionCategory k D] [FusionCategory k E]
+    {q : PivotalStructure D} {w : AbsoluteValue k ℝ≥0}
     (n : SourceNorm q w)
 
 namespace IntegralPresentation
@@ -34,7 +35,7 @@ structure Caps : Prop where
   rightInv : ∀ {X}, Word X → Liftable n a (ρ_ X).inv
   cap : ∀ {X}, Word X → Liftable n a (pivotalCap r X)
 
-variable [F.Additive] [F.Linear ℂ] [Fintype (SimpleClass D)] [Fintype (SimpleClass E)]
+variable [IsAlgClosed k] [F.Additive] [F.Linear k] [Fintype (SimpleClass D)] [Fintype (SimpleClass E)]
 
 theorem coordinates (m : Caps n a r) (hs : n.HasSums) (hc : Covers n a)
     (ha : IsNonarchimedean w) (ht : HasSphericalCompleteness w) (hr : Function.Surjective w)
@@ -48,6 +49,13 @@ theorem coordinates (m : Caps n a r) (hs : n.HasSums) (hc : Covers n a)
     ((n.frames b ha).target r ha) rfl (fun _ _ => hb) ht hr hn (D := fun _ => G) (fun _ => hg) u⟩
 
 end IntegralPresentation
+
+end
+
+variable {D E : Type 1} [Category.{0} D] [Category.{0} E]
+    [FusionCategory ℂ D] [FusionCategory ℂ E]
+    {q : PivotalStructure D} {w : AbsoluteValue ℂ ℝ≥0}
+    (n : SourceNorm q w)
 
 namespace DiagonalObject.MarkedWires
 open IntegralPresentation
