@@ -1,6 +1,6 @@
 # Evaluating closed 2-cells
 
-Import `CatLib.TwoCategory.StateSum.Pivotal.Examples` for the collection.
+Import `CatLib.TwoCategory.StateSum` for the full collection.
 The conventions are those of Douglas and Reutter,
 [*Fusion 2-categories and a state-sum invariant for 4-manifolds*](https://arxiv.org/abs/1812.11933),
 Sections 2.2–2.3 and Appendix B. In Lean, `f ≫ g` means first `f` and then `g`.
@@ -35,11 +35,39 @@ Hom dimensions. These give Appendix B.1–B.2, with the target trace
 formula in `Surface.dim_comp_right` requiring the comparison with the
 target cap.
 
-`Surface` records the compatibility needed for these evaluations. It omits
-the swallowtail and surface ribbon axioms of a full DR pivotal structure.
-The equivalence of source and target cuts in Proposition 2.2.9 is tested
-on simples here. Its general deduction from the surface ribbon axiom is
-open. The scalar `Surface.dim` of a strand or sphere depends on these choices.
+## Circularity from open twists
+
+[Proposition 2.2.9](https://arxiv.org/pdf/1812.11933#page=53) compares
+two cuts of a sphere. For `d : S.FoldAdjoints`, `m : S.MateCoherence`
+and `r : d.SurfaceRibbon`, use `r.trace_eq m u` for
+`S.backCap u = S.back u`. The coupon `u : f ⟶ f` is arbitrary.
+The equality lives in `End(𝟙 I)` and needs no field or finiteness.
+
+* [ObjectMate](ObjectMate.lean) and [LeftObjectMate](LeftObjectMate.lean)
+  construct both ways to turn a strand. [MateCoherence](MateCoherence.lean)
+  transports adjunctions across reversal of composition.
+* [SurfaceRibbon](SurfaceRibbon.lean) compares the two open twists
+  `#f ⟶ f#` in adjoint coordinates. [CircularWrinkle](CircularWrinkle.lean)
+  proves the rotation of a decorated loop. [TraceEquality](TraceEquality.lean)
+  closes the loop and also gives the front comparison with
+  `w : S.InvolutiveFolds`. [PointedRibbon](PointedRibbon.lean) verifies
+  the open equations on group degrees.
+* For [Remark 2.2.12](https://arxiv.org/pdf/1812.11933#page=54),
+  [TwistDefect](TwistDefect.lean) expresses the change of cut by a coupon.
+  [ObjectMateFull](ObjectMateFull.lean) lifts it to the original strand.
+  [BackRadical](BackRadical.lean) proves that pairing against every coupon
+  detects this lift, even for a nonsimple tensor unit. In
+  [RibbonConverse](RibbonConverse.lean), `d.surfaceRibbon_iff_simple k lin m`
+  reduces the test to the identities of the simple strands over an
+  algebraically closed field with finite semisimple homs and linear tensoring.
+
+This formulation takes the two unit laws and associativity for the concrete
+object mate as hypotheses. Deriving them from the raw swallowtail pastings
+and comparing the expanded C8 drawing with the adjoint formulas remain
+open. [PivotalEquivalence](PivotalEquivalence.lean) treats the compatibility
+of a chosen equivalence with both planar adjunctions (Remark 2.3.9).
+
+The scalar `Surface.dim` of a strand or sphere depends on these choices.
 The dimension of the whole 2-category in [Structural/Dimension](../../Structural/Dimension)
 uses global dimensions of loop categories and requires no such choices.
 
@@ -66,8 +94,8 @@ For `h : Gray.IsPrefusion k G` and `t : S.PivotalTraceData`, use
   positivity makes them all one.
 
 The three inputs beyond `Surface` are `Circular`, `FoldAdjoints` and
-`Nested`. In particular, `Circular` supplies the two cut identities of
-DR Proposition 2.2.9. The proof does not assume `S.Spherical` or
+`Nested`. The construction `r.traceData m w n` derives the two cuts
+from the open ribbon law, with `n : S.Nested`. The proof does not assume `S.Spherical` or
 `S.FourClosures`. See the [paper reader](../../../../papers/PivotalFusionTwoCategories/README.md)
 for the precise correspondence.
 

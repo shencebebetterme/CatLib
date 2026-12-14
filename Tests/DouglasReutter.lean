@@ -48,6 +48,25 @@ example (H A : Type*) [Group H] [CommGroup A] :
 
 end Cuts
 
+section Edges
+
+-- Evaluate the discrepancy on the actual ordered boundary of a 5-simplex.
+example (w : Finset (Fin 6) → kˣ) :
+    Incidence.discrepancy (simplexBoundary (Fin 6)).toPreAbstractSimplicialComplex w = 1 :=
+  Incidence.discrepancy_eq_one _ w Sphere.linkEuler
+
+-- Replace the skeletal representative in the full edge weight.
+variable [CharZero k] [FinitePresemisimple k B] [SimpleObject G.unit]
+    {S : Surface G} (c : S.Circular)
+
+include c in
+example (x : Edge B) (Y : B) [SimpleObject Y] (e : Bicategory.Equivalence Y x.obj) :
+    Edge.weightOf k S lin Y = (S.planar.rightDim k e.hom ^ 2)⁻¹ * x.weight k S lin := by
+  rw [Edge.weightOf_equivalence k lin c e, Edge.weightOf_obj]
+  rfl
+
+end Edges
+
 section Pentagon
 variable [LocallyFiniteSemisimple k B] (s : Simplex G) [Fintype s.ShortLabel]
 
@@ -112,6 +131,14 @@ end Dimension
 #print axioms Network.mixedValue_eq_sum
 #print axioms Geometry.partition_back
 #print axioms Geometry.partition_ribbon
+#print axioms Surface.Circular.dim_triangle_scale_iso
+#print axioms Edge.weightOf_equivalence
+#print axioms Tetra.Rebase.copairing_scale
+#print axioms Network.frontState_congr_scale
+#print axioms Simplex.Rebase.trace_coupon
+#print axioms Incidence.discrepancy_eq_one
+#print axioms Sphere.linkEuler
+#print axioms Edge.cancel_weights
 #print axioms Geometry.partition_pivotal
 #print axioms Network.Change.action_comp_boundary
 #print axioms Network.Change.frontValue

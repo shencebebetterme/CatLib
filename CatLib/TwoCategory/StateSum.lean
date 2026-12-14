@@ -1,6 +1,6 @@
 module
 
-public import CatLib.TwoCategory.StateSum.Incidence.Sphere
+public import CatLib.TwoCategory.StateSum.Incidence.SphereLinks
 public import CatLib.TwoCategory.StateSum.Pivotal.Automatic
 public import CatLib.TwoCategory.StateSum.Pivotal.Examples
 public import CatLib.TwoCategory.StateSum.Pivotal.PivotalEquivalence
@@ -18,6 +18,7 @@ public import CatLib.TwoCategory.StateSum.TenJ.PentagonMaps
 public import CatLib.TwoCategory.StateSum.TenJ.Representatives
 public import CatLib.TwoCategory.StateSum.TenJ.RibbonPartition
 public import CatLib.TwoCategory.StateSum.TenJ.ShortInverse
+public import CatLib.TwoCategory.StateSum.TenJ.SimplexScale
 public import CatLib.TwoCategory.StateSum.Unitary.Braided
 public import CatLib.TwoCategory.StateSum.Unitary.Sewing
 

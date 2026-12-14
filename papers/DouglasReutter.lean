@@ -104,9 +104,23 @@ open CatLib.TwoCategory.StateSum.TenJ
 #check Geometry.amplitude_change
 #check Geometry.partition_change
 
-/- Lemma 4.1.5. The change in dimension at an edge. -/
+/- Lemma 4.1.5. Transport the boundary labels and compute the scalar factors.
+The 4-simplex trace below is on the transported composite coupon. -/
 #check Planar.rightDim_equivalence_mul_inv
 #check Surface.Circular.dim_equivalence_scale
+#check Edge.weightOf_equivalence
+#check Surface.Circular.dim_triangle_scale_iso
+#check Tetra.Rebase.left
+#check Tetra.Rebase.right
+#check Tetra.Rebase.pairing
+#check Tetra.Rebase.copairing_scale
+#check Network.frontState_congr_scale
+#check Simplex.Rebase.send
+#check Simplex.Rebase.trace_coupon
+#check Incidence.LinkEuler
+#check Incidence.discrepancy_eq_one
+#check Sphere.linkEuler
+#check Edge.cancel_weights
 
 /- §4.3, Figures 13–14. Composition, its trace adjoint, and the two
 types of channel sum used in the pentagon calculation. -/

@@ -38,8 +38,10 @@ adds the following laws used in Chen's argument.
 * `S.Circular` identifies source and target cuts separately for each
   orientation. This is the input from Douglas–Reutter Proposition 2.2.9
   and Chen (1). [Circular](../../CatLib/TwoCategory/StateSum/Pivotal/Circular.lean)
-  proves the nested forms. Deriving circularity from the original surface
-  ribbon and swallowtail equations is outside this proof.
+  proves the nested forms. With coherent object mates and the opposite folds,
+  [SurfaceRibbon](../../CatLib/TwoCategory/StateSum/Pivotal/SurfaceRibbon.lean)
+  derives circularity from the open twists. The comparison with the raw
+  swallowtail and C8 pastings remains separate.
 * `S.FoldAdjoints` identifies the adjoint of each evaluation with the
   opposite coevaluation, as in C5.
 * `S.Nested` identifies the dual of a tensor product with the reversed
