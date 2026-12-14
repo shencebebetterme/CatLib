@@ -78,6 +78,16 @@ example (h : ¬ AdmitsSphericalStructure C) :
     IsEmpty (LoopPivotal (Bimodules.tensor ℂ C) (Bimodules.unit ℂ C)) :=
   Chen.theorem_A_2_obstruction C h
 
+-- Construct the required open data from the usual mate and ribbon equations.
+open Bicategory Bicategory.Prod in
+example (P : Planar (Bimodules ℂ C)) (c : Compatible P)
+    (right : ∀ D, Preserves P ((sectL _ D).toPseudofunctor.comp (Bimodules.tensor ℂ C)))
+    (left : ∀ X, Preserves P ((sectR X _).toPseudofunctor.comp (Bimodules.tensor ℂ C)))
+    (d : ∀ X, LoopDual (Bimodules.tensor ℂ C) (Bimodules.unit ℂ C) X)
+    (m : ∀ X, (d X).MateCoherence) (r : ∀ X, (d X).Ribbon P) :
+    AdmitsSphericalStructure C :=
+  Chen.theorem_A_2 C (LoopPivotal.ofCoherent P c right left d m r)
+
 -- A.2 without a simple-unit or trace hypothesis.
 example {G : Gray.MonoidStructure (BimCat ℂ C)} (lin : Gray.TensorLinear ℂ G)
     (d : Surface.RightDuals G) (n : d.surface.PositiveNested) (a : d.AdjointFolds)
@@ -99,6 +109,9 @@ example : (Skeleton.surface (Equiv.Perm (Fin 3)) (ZMod 5)ˣ).PivotalData :=
 
 end PivotalFusionTwoCategoriesTests
 
+#print axioms LoopDual.natural_right
+#print axioms LoopDual.MateCoherence.left_zigzag
+#print axioms LoopPivotal.ofCoherent
 #print axioms LoopDual.pair
 #print axioms LoopDual.loopTurn
 #print axioms LoopTurn.restrict_spherical_of_split

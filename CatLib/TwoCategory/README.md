@@ -4,7 +4,7 @@
 
 Import `CatLib.TwoCategory` and open `CategoryTheory CatLib CatLib.TwoCategory`. For a smaller import, follow the file links below. The notation `f ≫ g` applies `f` first. In particular `Hom(G,X)` is a **left** module over `End(G)` by precomposition and the action on the regular module by its endomorphisms is right multiplication.
 
-## Two main results
+## Main results
 
 * [Reconstruction](Reconstruction.lean) proves that a finite semisimple 2-category is biequivalent to modules over the multifusion endomorphism category of a generator. In the connected case any simple object works.
 * [Loops at the tensor unit](Fusion.lean) inherit a braiding from interchange. For a fusion 2-category over an algebraically closed field they form a braided fusion category. [The connected comparison](Connected.lean) combines the two results at the tensor unit in characteristic zero.
@@ -20,6 +20,18 @@ open CategoryTheory CatLib CatLib.TwoCategory
 #check Gray.IsFusion.reconstruction
 #check Gray.IsFusion.stronglyFusion_iff_omega_vec
 ```
+
+### Relative Deligne products
+
+For a fusion category `C` over an algebraically closed field `k` of characteristic zero,
+import [`CatLib.TwoCategory.Modules.Relative`](Modules/Relative.lean).
+`Bimodules.monoidal k C` bundles the relative tensor, regular unit, three
+pseudonatural equivalences, four invertible modifications and their higher
+coherence laws. The [general interface](Monoidal.lean) allows a weak tensor
+on any bicategory. The bimodule instance has strict composition.
+See the [client tests](../../Tests/RelativeBimodules.lean) for the laws and
+their evaluations on vector spaces. [Spherical descent](Modules/Relative/Pivotal.lean)
+applies this structure to the second implication of Chen's Theorem A.
 
 ### The proof of reconstruction
 
@@ -66,7 +78,8 @@ The [Eckmann–Hilton proof](Gray/EckmannHilton.lean) only uses the tensor and i
 | --- | --- | --- |
 | [2Vect](TwoVect.lean) | Strict bicategory of finite semisimple linear categories, linear functors and natural transformations. In the split setting, functor categories are matrices. Over an algebraically closed field in matching universes, rank classifies objects, sums decompose them, positive rank detects generators and [Deligne products](TwoVect/Deligne.lean) represent bilinear functors. | Splitting all nonunital condensation monads in 2Vect and assembling the Deligne construction into a coherent monoidal 2-category. |
 | [Delooping](Gray/Delooping.lean) | The one-object construction takes a braided category to a tensor pseudofunctor. Taking loops recovers the original braiding with its orientation. | Universal completion of the one-object bicategory. |
-| [Modules](Modules.lean) | Finite semisimple left modules, linear module functors and module transformations. The [regular embedding](Modules/Embedding.lean) is locally an equivalence. Over an algebraically closed field of characteristic zero in matching universes each module is a condensation of the regular one. For fusion input the module bicategory is connected. | A coherent relative tensor product, the braided comparison for loops of that product, and a monoidal upgrade of connected reconstruction. |
+| [Modules](Modules.lean) | Finite semisimple left modules, linear module functors and module transformations. The [regular embedding](Modules/Embedding.lean) is locally an equivalence. Over an algebraically closed field of characteristic zero in matching universes each module is a condensation of the regular one. For fusion input the module bicategory is connected. | The braided comparison for loops of the relative product and a monoidal upgrade of connected reconstruction. |
+| [Bimodules](Modules/Relative.lean) | The [monoidal bicategory](Monoidal.lean) of finite semisimple self-bimodules under relative Deligne tensor product, with right exact linear bimodule functors and bimodule transformations. | A Gray strictification of this tensor. |
 
 [Seven benchmarks](../../Tests/TwoModels.lean) check the crossing and the regular-module results for Vect, sVect, Rep(ℤ₂), Rep(S₃), Ising, Fibonacci and SU(2)₄. They also check the decomposition into *k* + 1 copies of Vect for every SU(2) level *k* and rank 25 of the endofunctor category at level four. These decompositions forget the monoidal structure. [Ordered examples](../../Tests/GrayMonoid.lean) exercise duals and nonexistence of duals in Gray monoids.
 

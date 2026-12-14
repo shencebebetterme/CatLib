@@ -9,8 +9,9 @@ the results and prints their axiom dependencies.
 
 | Source | Lean declaration | Scope |
 | --- | --- | --- |
-| Theorem A, first implication | [`theorem_A_planar`](Bimodules.lean) | A planar pivot on the bimodule bicategory induces a pivot on the fusion category. |
-| Theorem A, second implication | [`theorem_A_pivotal`, `theorem_A_presentation`, `theorem_A_weak`](Bimodules.lean) | The open pivotal laws give a spherical pivot for any linear Gray tensor or biequivalent strict presentation. The local version uses just two partial tensor pseudofunctors and a cap. |
+| Theorem A, first implication | [`theorem_A_1`, `theorem_A_planar`](Bimodules.lean) | A planar pivot on the bimodule bicategory induces a pivot on the fusion category. |
+| Theorem A, second implication | [`theorem_A_2`, `theorem_A_2_obstruction`](Bimodules.lean) | Pivotality for the relative Deligne tensor gives a spherical pivot on the original fusion category. The second declaration is the contrapositive. |
+| Other presentations of A.2 | [`theorem_A_pivotal`, `theorem_A_presentation`, `theorem_A_weak`](Bimodules.lean) | The enveloping model, a biequivalent strict presentation, or just the two tensor translations at a cap. |
 | Theorem A, examples | [`theorem_A_obstruction`, `theorem_A_of_charge`, `no_pivotal_of_no_spherical`](Bimodules.lean) | Conditional on a nonpivotal input, a suitable center, or a category without spherical structure. |
 | Equation (1) | [`equation_1`](Automatic.lean) | Each scalar trace equals the evaluation of the right trace at the target and of the left trace at the source. |
 | Lemma 2.1 | [`lemma_2_1`](Automatic.lean) | Nonvanishing of both spheres and trace sphericality of the pivot on loops at a simple object. |
@@ -21,7 +22,38 @@ the results and prints their axiom dependencies.
 | Lemma 4.3 | [`lemma_4_3`, `ratio_tensor`](Automatic.lean) | Proportionality on every identity-strand coupon at the product and multiplicativity on simple summands. |
 | Theorem B | [`theorem_B`, `theorem_B_trace`, `theorem_B_scalar`](Automatic.lean) | Sphericality and equality of the back and front traces of every 2-endomorphism, both in `End(𝟙 I)` and in `k`. |
 
-## The pivotal hypotheses
+## The relative tensor in A.2
+
+[`Bimodules.monoidal k C`](../../CatLib/TwoCategory/Modules/Relative.lean)
+is a [monoidal bicategory](../../CatLib/TwoCategory/Monoidal.lean) with
+strict composition. Objects carry commuting left and right actions.
+The tensor is the relative Deligne product, with the regular bimodule
+as unit. The associator and unitors are pseudonatural equivalences.
+The pentagonator and three triangles are invertible modifications.
+The two pastings at five objects and the two mixed unit equations
+are checked in the same structure. Its laws follow
+[Schommer-Pries, Appendix C.1](https://arxiv.org/pdf/1112.1000#page=299).
+
+`theorem_A_2` uses the [open pivotal laws on loops](../../CatLib/TwoCategory/StateSum/Pivotal/WeakRibbon.lean).
+The planar adjunctions are compatible with composition and preserved
+by tensoring on either side. Capping from either side of a dual pair
+is an equivalence on loops. The mate, its product comparison, and
+naturality are constructed using those equivalences.
+[`LoopPivotal.ofCoherent`](../../CatLib/TwoCategory/StateSum/Pivotal/WeakMateCoherence.lean)
+takes the two unitor equations, associativity of the mate comparison
+and the open ribbon equation. It derives the bent triangle used in
+the proof. No closed trace equation is assumed.
+
+The [free action](../../CatLib/TwoCategory/Modules/Relative/FreeEmbedding.lean)
+embeds `C` fully faithfully and monoidally into the loops at the free
+bimodule. At the [regular bimodule](../../CatLib/TwoCategory/Modules/Relative/RegularSplit.lean),
+the equivalence with the center gives a section of every nonzero
+2-cell into the identity. [Split trace descent](../../CatLib/TwoCategory/StateSum/Pivotal/SplitLoop.lean)
+then proves equality of the two traces for every endomorphism of the
+[restricted pivot](../../CatLib/TwoCategory/Modules/Relative/Pivotal.lean).
+Only the open laws at the free bimodule enter this last step.
+
+## The pivotal hypotheses for Theorem B
 
 [Prefusion](../../CatLib/TwoCategory/Prefusion.lean) follows Douglas and
 Reutter, [Definitions 1.2.7–8 and 2.1.6](https://arxiv.org/abs/1812.11933).
@@ -105,9 +137,10 @@ model whose unique pivot is spherical and has charge `-1`. It proves both
 obstructions from those data. The WZW construction and the existence of
 such an equivalence are still open here.
 
-The free bimodule argument proves connectedness and finite presemisimplicity.
-It does not construct the relative Deligne tensor as a Gray monoid on all
-bimodules, or split every nonunital condensation monad.
+The enveloping model gives connectedness and finite presemisimplicity.
+The direct model in A.2 uses weak monoidal constraints throughout.
+A Gray strictification and the splitting of arbitrary nonunital
+condensation monads are separate questions.
 [DeloopingSurface](../../CatLib/TwoCategory/StateSum/Pivotal/DeloopingSurface.lean)
 computes the four closures with the braided tensor pseudofunctor and
 unitors on the one-object bicategory. Their agreement is equivalent to
@@ -126,5 +159,6 @@ constructing the higher Morita equivalence with `2Vect` remain open.
 
 ```powershell
 lake build papers.PivotalFusionTwoCategories
+lake env lean -DautoImplicit=false Tests/RelativeBimodules.lean
 lake env lean -DautoImplicit=false Tests/PivotalFusionTwoCategories.lean
 ```

@@ -7,7 +7,7 @@ public import CatLib.TwoCategory.StateSum.Pivotal.PivotalEquivalence
 public import CatLib.TwoCategory.StateSum.Pivotal.PointedRibbon
 public import CatLib.TwoCategory.StateSum.Pivotal.RibbonSpherical
 public import CatLib.TwoCategory.StateSum.Pivotal.SplitLoop
-public import CatLib.TwoCategory.StateSum.Pivotal.WeakRibbon
+public import CatLib.TwoCategory.StateSum.Pivotal.WeakMateCoherence
 public import CatLib.TwoCategory.StateSum.Pointed.Cycles
 public import CatLib.TwoCategory.StateSum.Pointed.Defect
 public import CatLib.TwoCategory.StateSum.Pointed.Examples

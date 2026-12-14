@@ -1,7 +1,7 @@
 module
 
 public import CatLib.TwoCategory.Modules.Relative
-public import CatLib.TwoCategory.StateSum.Pivotal.WeakRibbon
+public import CatLib.TwoCategory.StateSum.Pivotal.WeakMateCoherence
 public import CatLib.TwoCategory.StateSum.Pivotal.SplitLoop
 
 /-! # Restricting a pivotal structure on the relative tensor of bimodules

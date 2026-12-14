@@ -33,7 +33,8 @@ theorem theorem_A_1 {P : Planar (Bimodules ℂ C)} (c : Compatible P) :
 /-- Theorem A.2 for the relative Deligne tensor with regular unit.
 Only the restriction of the pivotal structure to open loop diagrams
 is needed. The induced pivotal structure on C is trace-spherical. -/
-theorem theorem_A_2 (p : LoopPivotal (Bimodules.tensor ℂ C) (Bimodules.unit ℂ C)) :
+theorem theorem_A_2
+    (p : LoopPivotal (Bimodules.monoidal ℂ C).tensor (Bimodules.monoidal ℂ C).unit) :
     AdmitsSphericalStructure C :=
   Bimodules.spherical ℂ C p
 

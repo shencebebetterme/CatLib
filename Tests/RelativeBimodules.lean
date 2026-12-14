@@ -17,6 +17,17 @@ local notation "U" => free k C
 
 example : Bicategory.Strict (Bimodules k C) := inferInstance
 
+example : MonoidalBicategory (Bimodules k C) := Bimodules.monoidal k C
+
+example : (Bimodules.monoidal k C).unit = regular k C := rfl
+
+example (M N : Bimodules k C) :
+    (Bimodules.monoidal k C).obj M N = M.relativeProduct N := rfl
+
+example (M N P Q R : Bimodules k C) :
+    (Bimodules.cells k C).pasteFirst M N P Q R = (Bimodules.cells k C).pasteLast M N P Q R :=
+  (Bimodules.monoidal k C).pentagonCoherence M N P Q R
+
 example (M N : Bimodules k C) :
     (T).map (𝟙 (M,N)) ≅ 𝟙 (M.relativeProduct N) :=
   (T).mapId (M,N)
@@ -126,6 +137,7 @@ end VectorSpaces
 
 end RelativeBimoduleTests
 
+#print axioms Bimodules.monoidal
 #print axioms Bimodules.tensor
 #print axioms Bimodules.unit
 #print axioms Bimodules.associator

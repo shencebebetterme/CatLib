@@ -115,6 +115,8 @@ braiding. Their compatibility controls the trace and duality of a ribbon categor
 #check CatLib.FusionCenter.no_pivot_of_center_charge
 
 -- The relative tensor and spherical restriction in the direct bimodule model.
+#check CatLib.TwoCategory.MonoidalBicategory
+#check CatLib.TwoCategory.Bimodules.monoidal
 #check CatLib.TwoCategory.Bimodules.tensor
 #check CatLib.TwoCategory.Bimodules.unit
 #check CatLib.TwoCategory.Bimodules.associator
@@ -126,7 +128,10 @@ braiding. Their compatibility controls the trace and duality of a ribbon categor
 #check CatLib.FiniteSemisimpleBimoduleCategory.freeActionFullyFaithful
 #check CatLib.FiniteSemisimpleBimoduleCategory.split_to_regular_id
 #check CatLib.TwoCategory.StateSum.LoopDual.loopTurn
+#check CatLib.TwoCategory.StateSum.LoopDual.natural_right
+#check CatLib.TwoCategory.StateSum.LoopDual.MateCoherence.left_zigzag
 #check CatLib.TwoCategory.StateSum.LoopPivotal
+#check CatLib.TwoCategory.StateSum.LoopPivotal.ofCoherent
 #check CatLib.TwoCategory.StateSum.LoopTurn.restrict_spherical_of_split
 #check CatLib.TwoCategory.Bimodules.pivot_trace_spherical_at_free
 #check CatLib.TwoCategory.Bimodules.pivot_trace_spherical
