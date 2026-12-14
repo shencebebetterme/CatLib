@@ -377,6 +377,8 @@ public import CatLib.FusionCategory.Frobenius.LocalConstruction
 public import CatLib.FusionCategory.Frobenius.LocalCycles
 public import CatLib.FusionCategory.Frobenius.LocalLift
 public import CatLib.FusionCategory.Frobenius.LocalMatrices
+public import CatLib.FusionCategory.Frobenius.LocalMonodromy
+public import CatLib.FusionCategory.Frobenius.LocalRestriction
 public import CatLib.FusionCategory.Frobenius.LocalSeparablePoint
 public import CatLib.FusionCategory.Frobenius.LocalTensor
 public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
@@ -495,6 +497,7 @@ public import CatLib.FusionCategory.Frobenius.ProductLift
 public import CatLib.FusionCategory.Frobenius.ProductSlices
 public import CatLib.FusionCategory.Frobenius.ProductSlide
 public import CatLib.FusionCategory.Frobenius.ProductSplitting
+public import CatLib.FusionCategory.Frobenius.ProjectiveModel
 public import CatLib.FusionCategory.Frobenius.Proposition41
 public import CatLib.FusionCategory.Frobenius.PullCoherence
 public import CatLib.FusionCategory.Frobenius.PullDualJoin
@@ -512,11 +515,13 @@ public import CatLib.FusionCategory.Frobenius.RealizeLimit
 public import CatLib.FusionCategory.Frobenius.RealizeSlots
 public import CatLib.FusionCategory.Frobenius.RecoupledCenter
 public import CatLib.FusionCategory.Frobenius.RecoupledPivot
+public import CatLib.FusionCategory.Frobenius.ReferenceReduction
 public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
 public import CatLib.FusionCategory.Frobenius.ReversePeriods
 public import CatLib.FusionCategory.Frobenius.RibbonPairings
 public import CatLib.FusionCategory.Frobenius.RibbonRealization
+public import CatLib.FusionCategory.Frobenius.RigidIntegrality
 public import CatLib.FusionCategory.Frobenius.RootDistances
 public import CatLib.FusionCategory.Frobenius.RowTransport
 public import CatLib.FusionCategory.Frobenius.ScaleStabilizer
@@ -593,6 +598,7 @@ public import CatLib.FusionCategory.Frobenius.TensorPorts
 public import CatLib.FusionCategory.Frobenius.TensorSemisimple
 public import CatLib.FusionCategory.Frobenius.TensorStages
 public import CatLib.FusionCategory.Frobenius.ThreeMarks
+public import CatLib.FusionCategory.Frobenius.TraceFreeRigidity
 public import CatLib.FusionCategory.Frobenius.TraceInsertion
 public import CatLib.FusionCategory.Frobenius.TracedBraids
 public import CatLib.FusionCategory.Frobenius.TreeBasis

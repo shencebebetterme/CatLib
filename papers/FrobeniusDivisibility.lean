@@ -5,9 +5,9 @@ public import CatLib.FusionCategory.Frobenius
 /-! # Frobenius divisibility for fusion categories and their module categories
 
 Reader for [Sébastien Palcoux, Hexagon 2612.01644v1](https://hexagonmath.org/pdf/2612.01644v1).
-The general assertion is a proposition. The reductions below state their
-remaining inputs explicitly. See `papers/FrobeniusDivisibility/README.md`
-for the dependency audit.
+The conditional proof is `theorem11_full_of_references`. Its inputs
+include the geometric comparisons needed to express the references in
+group coordinates. See `papers/FrobeniusDivisibility/README.md` for the audit.
 -/
 
 public section
@@ -21,6 +21,13 @@ open CategoryTheory FusionCenter
 universes is `divisibility_of_standard`. -/
 def Theorem11 : Prop :=
   ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], Divisibility C
+
+/-- The entire quantified proposition, using [6], [12], [13] in
+the coordinates specified by the four input propositions. -/
+theorem theorem11_standard_of_references (eg : External.EsnaultGroechenig)
+    (pure : External.PureBraids) (sec : External.CanonicalSection)
+    (inj : External.NormalizedBoundary) : Theorem11 :=
+  fun C _ _ => divisibility_of_references eg pure sec inj C
 
 /-- The exact logical strength of the missing power estimates.
 The reverse implication uses central induction and tensor powers.
@@ -1322,6 +1329,30 @@ representing object and central action. The scalar lifts follow from
 #check External.boundary_injection
 #check Sphere.high_of_godfard
 #check Palcoux.proposition41_of_godfard
+#check External.Periodic.mul
+#check External.periodic_product
+#check External.Peripheral
+#check External.Peripheral.finiteOrder
+#check External.traceZero
+#check External.parabolic_traceZero
+#check External.restrictH1_apply
+#check External.localKernel
+#check External.Peripheral.rigid_traceZero
+#check External.Periodic.quasiUnipotent
+#check External.Periodic.traceZero
+#check External.Compactification
+#check External.IntegralModel
+#check External.IntegralModel.stableSpan
+#check External.RigidIntegrality
+#check External.EsnaultGroechenig
+#check External.configuration
+#check Palcoux.proposition41_of_references
+#check Palcoux.central_bounds_of_references
+#check Palcoux.divisibility_of_references
+#check Palcoux.squared_iff_positive_root
+#check Palcoux.theorem11_of_references
+#check Palcoux.theorem11_full_of_references
+#check Palcoux.theorem11_standard_of_references
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

@@ -116,6 +116,26 @@ example (eg : Sphere.ConfigurationIntegrality) (ss : Palcoux.BraidSemisimplicity
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_five_cuts s X u eg ss det per
 
+section
+variable (eg : External.EsnaultGroechenig) (pure : External.PureBraids)
+    (sec : External.CanonicalSection) (inj : External.NormalizedBoundary)
+include eg pure sec inj
+
+example : Palcoux.Theorem11 := Palcoux.theorem11_standard_of_references eg pure sec inj
+
+example : AllCentralBounds := Palcoux.central_bounds_of_references eg pure sec inj
+
+example : IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_references s X u eg pure sec inj
+
+example : IsIntegral ℤ (categoricalDimOfIso ℂ s / (Real.sqrt (squaredNormOfIso ℂ u).re : ℂ)) :=
+  (Palcoux.theorem11_full_of_references s X u eg pure sec inj).2.1
+
+include u in
+example : IsIntegral ℤ (categoricalDimOfIso ℂ s / pivotalDimension ℂ p X) :=
+  (Palcoux.theorem11_full_of_references s X u eg pure sec inj).2.2 p
+end
+
 example [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_braided s X u
@@ -1233,6 +1253,30 @@ end
 #print axioms External.boundary_injection
 #print axioms Sphere.high_of_godfard
 #print axioms Palcoux.proposition41_of_godfard
+#print axioms External.Periodic.mul
+#print axioms External.periodic_product
+#print axioms External.Peripheral
+#print axioms External.Peripheral.finiteOrder
+#print axioms External.traceZero
+#print axioms External.parabolic_traceZero
+#print axioms External.restrictH1_apply
+#print axioms External.localKernel
+#print axioms External.Peripheral.rigid_traceZero
+#print axioms External.Periodic.quasiUnipotent
+#print axioms External.Periodic.traceZero
+#print axioms External.Compactification
+#print axioms External.IntegralModel
+#print axioms External.IntegralModel.stableSpan
+#print axioms External.RigidIntegrality
+#print axioms External.EsnaultGroechenig
+#print axioms External.configuration
+#print axioms Palcoux.proposition41_of_references
+#print axioms Palcoux.central_bounds_of_references
+#print axioms Palcoux.divisibility_of_references
+#print axioms Palcoux.squared_iff_positive_root
+#print axioms Palcoux.theorem11_of_references
+#print axioms Palcoux.theorem11_full_of_references
+#print axioms Palcoux.theorem11_standard_of_references
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved
