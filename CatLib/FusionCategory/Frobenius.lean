@@ -18,6 +18,7 @@ public import CatLib.FusionCategory.Frobenius.BoundedRigidity
 public import CatLib.FusionCategory.Frobenius.BraidAction
 public import CatLib.FusionCategory.Frobenius.BraidBound
 public import CatLib.FusionCategory.Frobenius.BraidEntry
+public import CatLib.FusionCategory.Frobenius.BraidInputs
 public import CatLib.FusionCategory.Frobenius.BraidPadding
 public import CatLib.FusionCategory.Frobenius.BraidTransport
 public import CatLib.FusionCategory.Frobenius.BraidValues
@@ -32,6 +33,7 @@ public import CatLib.FusionCategory.Frobenius.CayleyOmega
 public import CatLib.FusionCategory.Frobenius.CayleyRows
 public import CatLib.FusionCategory.Frobenius.CenterInputs
 public import CatLib.FusionCategory.Frobenius.CentralComparison
+public import CatLib.FusionCategory.Frobenius.CentralDuality
 public import CatLib.FusionCategory.Frobenius.CentralEnds
 public import CatLib.FusionCategory.Frobenius.CentralFitted
 public import CatLib.FusionCategory.Frobenius.CentralJoin
@@ -39,9 +41,11 @@ public import CatLib.FusionCategory.Frobenius.CentralLift
 public import CatLib.FusionCategory.Frobenius.CentralPair
 public import CatLib.FusionCategory.Frobenius.CentralPoint
 public import CatLib.FusionCategory.Frobenius.CentralSplit
+public import CatLib.FusionCategory.Frobenius.CentralStructural
 public import CatLib.FusionCategory.Frobenius.CentralTensor
 public import CatLib.FusionCategory.Frobenius.CentralWiring
 public import CatLib.FusionCategory.Frobenius.ChangeCrossing
+public import CatLib.FusionCategory.Frobenius.ChangeDuality
 public import CatLib.FusionCategory.Frobenius.ChangeEntries
 public import CatLib.FusionCategory.Frobenius.ChangeTensor
 public import CatLib.FusionCategory.Frobenius.CharacterPlace
@@ -181,6 +185,7 @@ public import CatLib.FusionCategory.Frobenius.InvariantFiniteness
 public import CatLib.FusionCategory.Frobenius.InvariantProjection
 public import CatLib.FusionCategory.Frobenius.InvariantQuotient
 public import CatLib.FusionCategory.Frobenius.InverseCoordinates
+public import CatLib.FusionCategory.Frobenius.InverseTwist
 public import CatLib.FusionCategory.Frobenius.LatticeTransfer
 public import CatLib.FusionCategory.Frobenius.LeftColumns
 public import CatLib.FusionCategory.Frobenius.LeftProjection
@@ -213,6 +218,9 @@ public import CatLib.FusionCategory.Frobenius.MarkCentral
 public import CatLib.FusionCategory.Frobenius.MarkCoherence
 public import CatLib.FusionCategory.Frobenius.MarkCover
 public import CatLib.FusionCategory.Frobenius.MarkDual
+public import CatLib.FusionCategory.Frobenius.MarkDualSum
+public import CatLib.FusionCategory.Frobenius.MarkPairings
+public import CatLib.FusionCategory.Frobenius.MarkPivotalSum
 public import CatLib.FusionCategory.Frobenius.MarkPresentation
 public import CatLib.FusionCategory.Frobenius.MarkedEstimate
 public import CatLib.FusionCategory.Frobenius.MarkedHom
@@ -286,6 +294,8 @@ public import CatLib.FusionCategory.Frobenius.PullFrames
 public import CatLib.FusionCategory.Frobenius.PullOperations
 public import CatLib.FusionCategory.Frobenius.PullRibbon
 public import CatLib.FusionCategory.Frobenius.PureCrossings
+public import CatLib.FusionCategory.Frobenius.PureDualBounds
+public import CatLib.FusionCategory.Frobenius.PureDualLift
 public import CatLib.FusionCategory.Frobenius.PureTransfer
 public import CatLib.FusionCategory.Frobenius.RadialPolynomial
 public import CatLib.FusionCategory.Frobenius.RealizeLimit
@@ -294,6 +304,7 @@ public import CatLib.FusionCategory.Frobenius.RecoupledCenter
 public import CatLib.FusionCategory.Frobenius.RecoupledPivot
 public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
+public import CatLib.FusionCategory.Frobenius.RibbonPairings
 public import CatLib.FusionCategory.Frobenius.RibbonRealization
 public import CatLib.FusionCategory.Frobenius.RootDistances
 public import CatLib.FusionCategory.Frobenius.RowTransport
@@ -360,6 +371,8 @@ public import CatLib.FusionCategory.Frobenius.TreeLattice
 public import CatLib.FusionCategory.Frobenius.TreeTransition
 public import CatLib.FusionCategory.Frobenius.TreeTransport
 public import CatLib.FusionCategory.Frobenius.TreeVertex
+public import CatLib.FusionCategory.Frobenius.TurnBounds
+public import CatLib.FusionCategory.Frobenius.TurnProduct
 public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.TwistSlide
 public import CatLib.FusionCategory.Frobenius.UnitComparison

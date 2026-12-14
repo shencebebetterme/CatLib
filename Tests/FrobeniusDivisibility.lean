@@ -45,6 +45,10 @@ example (h : RecoupledCenter.AllStructuralInputs) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_structural_inputs s X u h
 
+example (h : RecoupledCenter.AllBraidInputs) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_braid_inputs s X u h
+
 example [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_braided s X u
@@ -75,6 +79,7 @@ end
 #print axioms Palcoux.theorem11_of_target_presentations
 #print axioms Palcoux.theorem11_of_marked_lifts
 #print axioms Palcoux.theorem11_of_structural_inputs
+#print axioms Palcoux.theorem11_of_braid_inputs
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -665,6 +670,29 @@ end
 #print axioms ExteriorFunctor.transfer
 #print axioms CentralLift.swap_good
 #print axioms CentralLift.central
+#print axioms CentralLift.structural
+#print axioms BraidCoordinates.two_sided
+#print axioms SourceMark.realize_sum
+#print axioms SourceMark.dual_maps
+#print axioms SourceMark.duality_of_blocks
+#print axioms SourceMark.dual_of_pairing
+#print axioms BraidCoordinates.twist_inv
+#print axioms PivotalTransport.turn_compatible
+#print axioms PivotalTransport.turn_product
+#print axioms FusionTree.SumFrame.two_sided
+#print axioms ExteriorFunctor.transfer_cup
+#print axioms ExteriorFunctor.transfer_cap
+#print axioms CentralLift.pure_cup_le
+#print axioms CentralLift.pure_cap_le
+#print axioms CentralLift.pure_cup
+#print axioms CentralLift.pure_cap
+#print axioms CentralLift.dual_pair
+#print axioms CentralLift.duality
+#print axioms RecoupledCenter.structural_targets
+#print axioms RecoupledCenter.braid_spherical
+#print axioms RecoupledCenter.braid_bounded
+#print axioms RecoupledCenter.all_central_bounds
+#print axioms RecoupledCenter.braid_divisibility
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

@@ -85,6 +85,12 @@ theorem theorem11_of_structural_inputs (h : RecoupledCenter.AllStructuralInputs)
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   RecoupledCenter.structural_divisibility h C s X u
 
+/-- Only the two braid statements on the graded models remain.
+All local lifts and the power bounds follow from them. -/
+theorem theorem11_of_braid_inputs (h : RecoupledCenter.AllBraidInputs) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  RecoupledCenter.braid_divisibility h C s X u
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -730,6 +736,29 @@ representing object and central action. The scalar lifts follow from
 #check ExteriorFunctor.transfer
 #check CentralLift.swap_good
 #check CentralLift.central
+#check CentralLift.structural
+#check BraidCoordinates.two_sided
+#check SourceMark.realize_sum
+#check SourceMark.dual_maps
+#check SourceMark.duality_of_blocks
+#check SourceMark.dual_of_pairing
+#check BraidCoordinates.twist_inv
+#check PivotalTransport.turn_compatible
+#check PivotalTransport.turn_product
+#check FusionTree.SumFrame.two_sided
+#check ExteriorFunctor.transfer_cup
+#check ExteriorFunctor.transfer_cap
+#check CentralLift.pure_cup_le
+#check CentralLift.pure_cap_le
+#check CentralLift.pure_cup
+#check CentralLift.pure_cap
+#check CentralLift.dual_pair
+#check CentralLift.duality
+#check RecoupledCenter.structural_targets
+#check RecoupledCenter.braid_spherical
+#check RecoupledCenter.braid_bounded
+#check RecoupledCenter.all_central_bounds
+#check RecoupledCenter.braid_divisibility
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace
