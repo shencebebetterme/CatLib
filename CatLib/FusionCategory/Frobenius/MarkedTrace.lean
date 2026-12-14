@@ -20,7 +20,9 @@ variable {C E : Type 1} [Category.{0} C] [Category.{0} E]
     (P : TargetTags ℂ E)
     [Fintype (SimpleClass C)]
 
-private theorem trace_of_rows {A : Type 1} [Category.{0} A] [FusionCategory ℂ A]
+/-- A common denominator for all the rows in a finite family of target
+actions places the partial trace in the unit ball. -/
+theorem trace_of_rows {A : Type 1} [Category.{0} A] [FusionCategory ℂ A]
     {Word : A → Prop} {s : WordMoves Word} {w : AbsoluteValue ℂ ℝ≥0} {r : PivotalStructure A}
     {X W D : A} (t : WordCoordinates s r w) (hX : Word X) (hW : Word W)
     (hl : t.norm.HasScalarLifts D) {L : X ⊗ D ⟶ D} {q : W ⟶ D} {i : D ⟶ W}
