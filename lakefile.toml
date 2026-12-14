@@ -17,6 +17,12 @@ name = "papers"
 [[lean_lib]]
 name = "results"
 
+# Affine Weyl group geometry. See vendor/TauCeti/README.md.
+[[lean_lib]]
+name = "TauCeti"
+srcDir = "vendor/TauCeti"
+globs = ["TauCeti.+"]
+
 # The dependency closure for the several-variable unit equation.
 # See vendor/SubspaceTheorems/README.md for provenance and compatibility edits.
 [[lean_lib]]
