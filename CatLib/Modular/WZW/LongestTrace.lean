@@ -24,21 +24,21 @@ set_option maxHeartbeats 600000
 variable {t : DynkinType} {k : ℕ} {X Y : t.WeightModules k}
 local notation "p" => t.weightPivotal k
 
-/-- The positive Hopf loop acts on a highest vector by the normalized character. -/
-theorem partial_monodromy_highest [Simple X] [Fintype Y.Index]
+/-- The positive Hopf loop acts on a highest vector by the weight sum. -/
+theorem partial_monodromy_sum [Simple X] [Fintype Y.Index]
     (hX : X.HasIntegralWeights) (hY : Y.HasIntegralWeights)
     (f : X ⊗ Y ⟶ X ⊗ Y)
     (hf : ∀ z : X.obj.V ⊗[ℂ] Y.obj.V, f.val.hom.hom z = longestMonodromy hX hY z)
-    (a b : Weight t k) {x : X.obj.V} (hx : GradedHighest a.val X x)
-    (hb : t.HasWeylCharacter k Y.p b) :
-    (pivotalPartialRight (p) f).val.hom.hom x = t.character k b.val a • x := by
+    (a : Weight t k) {x : X.obj.V} (hx : GradedHighest a.val X x) :
+    (pivotalPartialRight (p) f).val.hom.hom x =
+      (∑ i, t.phase k a (t.dynkinCoordinates.symm (Y.p.degree i))) • x := by
   let g := pivotalPartialRight (p) f
   have hg : X.p.proj a.degree (g.val.hom.hom x) = g.val.hom.hom x := by
     have e := LinearMap.congr_fun (congrArg ModuleCat.Hom.hom (WeightModule.comm g a.degree)) x
     change X.p.proj a.degree (g.val.hom.hom x) = g.val.hom.hom (X.p.proj a.degree x) at e
     rw [show X.p.proj a.degree x = x from hx.proj] at e
     exact e
-  rw [← t.character_of_weights k Y.p b hb a, Finset.sum_smul]
+  rw [Finset.sum_smul]
   refine hg.symm.trans ?_
   unfold g
   rw [partial_apply, map_sum]
@@ -47,6 +47,28 @@ theorem partial_monodromy_highest [Simple X] [Fintype Y.Index]
   rw [Partial.close_map, hf, a.proj_monodromy hX hY hx hy, Partial.close_smul,
     Partial.close_tmul]
   erw [pivotalCap_basis (Y := Y) i, smul_smul, a.phase_eq_pivot_cartan]
+
+/-- The positive Hopf loop acts on a highest vector by the normalized character. -/
+theorem partial_monodromy_highest [Simple X] [Fintype Y.Index]
+    (hX : X.HasIntegralWeights) (hY : Y.HasIntegralWeights)
+    (f : X ⊗ Y ⟶ X ⊗ Y)
+    (hf : ∀ z : X.obj.V ⊗[ℂ] Y.obj.V, f.val.hom.hom z = longestMonodromy hX hY z)
+    (a b : Weight t k) {x : X.obj.V} (hx : GradedHighest a.val X x)
+    (hb : t.HasWeylCharacter k Y.p b) :
+    (pivotalPartialRight (p) f).val.hom.hom x = t.character k b.val a • x := by
+  rw [← t.character_of_weights k Y.p b hb a]
+  exact partial_monodromy_sum hX hY f hf a hx
+
+theorem trace_of_partial_scalar [Fintype X.Index] (f : X ⊗ Y ⟶ X ⊗ Y) (c : ℂ)
+    (hg : pivotalPartialRight (p) f = c • 𝟙 X) :
+    ((p).leftTrace f).val.hom.hom (1 : ℂ) =
+      (∑ i, t.pivotPhase k (X.p.degree i)) * c := by
+  have he : (p).leftTrace f = (p).leftTrace (pivotalPartialRight (p) f) :=
+    congrArg End.asHom (trace_partial_right (p) f)
+  rw [he, hg, t.weightPivotalTrace, Finset.sum_mul]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  change _ * X.p.basis.repr (c • X.p.basis i) i = _
+  simp
 
 theorem trace_monodromy [Simple X] [Fintype X.Index] [Fintype Y.Index]
     (hX : X.HasIntegralWeights) (hY : Y.HasIntegralWeights)
@@ -60,22 +82,11 @@ theorem trace_monodromy [Simple X] [Fintype X.Index] [Fintype Y.Index]
   have hg : pivotalPartialRight (p) f = t.character k b.val a • 𝟙 X := by
     apply WeightModule.hom_ext_of_cyclic _ _ hcyc
     exact partial_monodromy_highest hX hY f hf a b hx hb
-  have he : (p).leftTrace f = (p).leftTrace (pivotalPartialRight (p) f) :=
-    congrArg End.asHom (trace_partial_right (p) f)
-  rw [he, hg, t.weightPivotalTrace]
-  have hd : ∑ i, t.pivotPhase k (X.p.degree i) = (a.qdim : ℂ) :=
-    (t.weightPivotalDim k X).symm.trans (t.weightPivotalDim_eq_qdim k (X := X) a ha)
-  calc
-    _ = (∑ i, t.pivotPhase k (X.p.degree i)) * t.character k b.val a := by
-      rw [Finset.sum_mul]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      change _ * X.p.basis.repr (t.character k b.val a • X.p.basis i) i = _
-      simp
-    _ = _ := by
-      rw [hd, t.character_alcove, ← t.normalizedS_qdim, t.normalizedS_symmetric k b a,
-        t.normalizedS_symmetric k a (Weight.vacuum t k)]
-      field_simp [t.normalizedS_vacuum_ne_zero k a, t.normalizedS_vacuum_ne_zero k
-        (Weight.vacuum t k)]
+  rw [trace_of_partial_scalar f _ hg, ← t.weightPivotalDim k X,
+    t.weightPivotalDim_eq_qdim k (X := X) a ha,
+    t.character_alcove, ← t.normalizedS_qdim, t.normalizedS_symmetric k b a,
+    t.normalizedS_symmetric k a (Weight.vacuum t k)]
+  field_simp [t.normalizedS_vacuum_ne_zero k a, t.normalizedS_vacuum_ne_zero k (Weight.vacuum t k)]
 
 namespace LongestAction
 variable (h : t.LongestAction k)
