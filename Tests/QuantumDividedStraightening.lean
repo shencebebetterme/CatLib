@@ -1,4 +1,4 @@
-import CatLib.HopfAlgebra.Quantum.DividedPowerStraightening
+import CatLib.HopfAlgebra.Quantum.DividedPowerStraighteningIntegral
 
 /-! # Root strings and divided-power straightening -/
 
@@ -21,6 +21,18 @@ example (hx : Highest D X μ x) {i j : ι} (h : i ≠ j) {a : ℕ} (ha : 0 < a) 
   rw [← Module.End.mul_apply, ← map_mul, dp_cross D h, map_mul, Module.End.mul_apply,
     hx.killed i _ ha, map_zero]
 
+example (hx : Highest D X μ x) (i : ι) (a : ℕ) :
+    X.ρ (dp D .pos i a) (X.ρ (dp D .neg i a) x) =
+      X.ρ (toralBinomial D i 0 a) x := by
+  simpa using hx.dp_action D i (le_refl a)
+
+example (hx : Highest D X μ x) (i : ι) (a b : ℕ) :
+    X.ρ (dp D .pos i (b+a+1)) (X.ρ (dp D .neg i b) x) = 0 :=
+  hx.dp_action_zero D i (by omega)
+
 #print axioms dp_pos_one_mul_neg
 #print axioms Highest.raise
 #print axioms Highest.raise_divided
+#print axioms genericBinomial_mem
+#print axioms dp_straightening
+#print axioms Highest.dp_action
