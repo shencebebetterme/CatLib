@@ -2,7 +2,8 @@ module
 
 public import papers.PivotalAndSpherical.Witt
 public import papers.PivotalAndSpherical.Quarter
-public import CatLib.Models.WZW.SymplecticFour.Extension
+public import CatLib.Models.WZW.SymplecticFour.Anisotropy
+public import CatLib.Models.WZW.SymplecticFour.Branching
 public import CatLib.NumberTheory.CyclotomicProjection
 
 /-! # The symplectic example in Theorem 2.1
@@ -77,12 +78,29 @@ theorem theorem_2_1_of_adjoint_class (hs : σ Ising.ζ = Ising.ζ ^ 3)
   centerObstruction_of_witt_zero
     (exampleModel_zero (witt_E.trans adjoint) (Ising.model21_class σ hs) rfl) (D_charge hs)
 
+/-- The vacuum restriction of the adjoint conformal embedding would give
+this connected étale algebra. The multiplicities are computed from the
+positive roots in `Branching.vacuum_eq`. -/
+theorem theorem_2_1_of_vacuum_branching (hs : σ Ising.ζ = Ising.ζ ^ 3)
+    (A : S) [MonObj A] (ha : IsConnectedEtaleAlgebraObject ℂ A)
+    (branch : ∀ a : Label, Module.finrank ℂ ((labels a).rep ⟶ A) =
+      Branching.vacuum.count (Branching.coordinates a)) : CenterObstruction (D σ) := by
+  obtain ⟨m,h⟩ := Branching.etale_on_carrier_iff.mpr ⟨A, _, ha, branch⟩
+  exact theorem_2_1_of_adjoint_class hs (class_eq_ising_of_etale hs h)
+
+/-- It also suffices to produce any nontrivial connected étale algebra
+in the local category. Its lift has the required multiplicities. -/
+theorem theorem_2_1_of_not_anisotropic (hs : σ Ising.ζ = Ising.ζ ^ 3)
+    (h : ¬ IsCompletelyAnisotropic ℂ E.C) : CenterObstruction (D σ) :=
+  theorem_2_1_of_adjoint_class hs
+    (witt_E.symm.trans ((class_eq_ising_iff_not_anisotropic hs).mpr h))
+
 /-- A commutative multiplication on the four specified summands with simple
 regular module suffices for all conclusions of Theorem 2.1. -/
 theorem theorem_2_1_of_adjoint_algebra (hs : σ Ising.ζ = Ising.ζ ^ 3)
     [MonObj adjointCarrier] [IsCommMonObj adjointCarrier]
     [Simple (RightModules.regular adjointCarrier)] : CenterObstruction (D σ) :=
-  theorem_2_1_of_adjoint_class hs (class_eq_ising_of_etale hs adjointCarrier_etale)
+  theorem_2_1_of_vacuum_branching hs adjointCarrier adjointCarrier_etale Branching.multiplicity
 
 /-- Corollary 3.2 from the center obstruction. The witness is the order-four
 cover of a category realizing the center. -/
@@ -101,5 +119,12 @@ theorem corollary_3_2_of_adjoint_algebra
       ¬ AdmitsSphericalStructure P := by
   obtain ⟨σ,hs⟩ := exists_gamma
   exact corollary_3_2_of_obstruction (theorem_2_1_of_adjoint_algebra hs)
+
+/-- Corollary 3.2 from any proper condensation of `E`. -/
+theorem corollary_3_2_of_not_anisotropic (h : ¬ IsCompletelyAnisotropic ℂ E.C) :
+    ∃ (P : Type 1) (_ : Category.{0} P) (_ : PivotalFusionCategory ℂ P),
+      ¬ AdmitsSphericalStructure P := by
+  obtain ⟨σ,hs⟩ := exists_gamma
+  exact corollary_3_2_of_obstruction (theorem_2_1_of_not_anisotropic hs h)
 
 end CatLib.LinWangZheng

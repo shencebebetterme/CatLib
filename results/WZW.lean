@@ -362,6 +362,7 @@ The ambient trace calculation allows a negligible complement in each product.
 #check CatLib.WZW.SymplecticFour.vector_fusion
 #check CatLib.WZW.SymplecticFour.two_lt_fpDim
 #check CatLib.WZW.SymplecticFour.J_square
+#check CatLib.WZW.SymplecticFour.J_tensor
 #check CatLib.WZW.SymplecticFour.J_twist
 #check CatLib.WZW.SymplecticFour.regular_etale
 #check CatLib.WZW.SymplecticFour.witt_E
@@ -373,7 +374,15 @@ The ambient trace calculation allows a negligible complement in each product.
 #check CatLib.WZW.SymplecticFour.S_signature
 #check CatLib.WZW.SymplecticFour.S_charge
 #check CatLib.WZW.SymplecticFour.twist_eq_one_iff
+#check CatLib.WZW.SymplecticFour.etale_support
 #check CatLib.WZW.SymplecticFour.adjointCarrier_half
 #check CatLib.WZW.SymplecticFour.adjointCarrier_etale
 #check CatLib.WZW.SymplecticFour.class_eq_ising_of_etale
+#check CatLib.WZW.SymplecticFour.adjointCarrier_finrank
+#check CatLib.WZW.SymplecticFour.Branching.vacuum_eq
+#check CatLib.WZW.SymplecticFour.Branching.multiplicity
+#check CatLib.WZW.SymplecticFour.Branching.etale_on_carrier_iff
+#check CatLib.WZW.SymplecticFour.extension_iso_adjointCarrier
+#check CatLib.WZW.SymplecticFour.adjoint_etale_of_not_anisotropic
+#check CatLib.WZW.SymplecticFour.class_eq_ising_iff_not_anisotropic
 #check CatLib.Ising.model21_class

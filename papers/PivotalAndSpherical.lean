@@ -12,6 +12,8 @@ public import papers.PivotalAndSpherical.Symplectic
 Hanlin Lin, Yilong Wang and Hao Zheng, [Hexagon 2612.01691v2](https://hexagonmath.org/pdf/2612.01691v2),
 §§1–3. The symplectic example is in `PivotalAndSpherical.Symplectic`
 and the order-four construction in `PivotalAndSpherical.Quarter`.
+The center existence clause of Theorem 2.1 and Corollary 3.2 are conditional
+on the adjoint vacuum algebra. The other assertions are proved directly.
 
 The paper writes the half-braiding of `Y` as `X ⊗ Y ≅ Y ⊗ X`. This is the
 inverse of `Y.2.β X` in CatLib. Thus the paper uses the reversed braiding on

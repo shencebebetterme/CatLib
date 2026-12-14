@@ -48,10 +48,25 @@ def adjointCarrier : S :=
 
 local notation "rS" => RibbonCategory.ribbon (C := S)
 
+/-- The Schur scalar of the ribbon twist in the Dynkin labels of this category. -/
+theorem labelled_twist_scalar (i : Label) : twistScalar ℂ rS (labels i) = i.twist :=
+  (quantumModel (.C 3) 4).twistScalar_eq i
+
+/-- The twist-free summands exhaust the possible simple constituents
+of every connected étale algebra in the ambient WZW category. -/
+theorem etale_support (A : S) [MonObj A] (ha : IsConnectedEtaleAlgebraObject ℂ A)
+    (i : Label) (h : Module.finrank ℂ ((labels i).rep ⟶ A) ≠ 0) :
+    i = empty ∨ i = rectangle ∨ i = adjointWeight ∨ i = adjointComplement := by
+  have s := twistScalar_eq_one_of_occurs ℂ rS A (S_positive.twist_eq_id ha) (labels i) h
+  rcases (twist_eq_one_iff i).mp ((labelled_twist_scalar i).symm.trans s) with x | x | x | x
+  · exact .inl x
+  · exact .inr (.inr (.inl x))
+  · exact .inr (.inr (.inr x))
+  · exact .inr (.inl x)
+
 private theorem labelled_twist (i : Label) (h : i.twist = 1) :
     (rS).θ.hom.app (labels i).rep = 𝟙 _ := by
-  have t : twistScalar ℂ rS (labels i) = i.twist := (quantumModel (.C 3) 4).twistScalar_eq i
-  rw [← twistScalar_smul_id ℂ, t, h, one_smul]
+  rw [← twistScalar_smul_id ℂ, labelled_twist_scalar, h, one_smul]
   rfl
 
 theorem adjointWeight_twist : (rS).θ.hom.app (labels adjointWeight).rep = 𝟙 _ :=

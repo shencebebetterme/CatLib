@@ -57,12 +57,6 @@ theorem vector_fusion (a b : Label) :
   refine (TypeC.vector_verlinde (n := 3) (k := 4) (by decide) (by decide) a b).trans ?_
   simp only [step_iff, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
 
-/-- The positive vector steps alone reach every diagram. -/
-theorem connected (P : Label → Prop) (unit : P empty)
-    (step : ∀ a b, Adj a b → P a → P b) (a : Label) : P a :=
-  TypeC.vector_induction (n := 3) (k := 4) (by decide) (P := P) unit
-    (fun i j l he => step i j ((step_iff i j).mp ⟨(true,l), he⟩)) a
-
 /-- FP dimension in the Dynkin coordinates of the quantum-group model. -/
 def dim (a : Label) : ℝ := fusionFPDim ℂ (labels a).rep
 
@@ -78,7 +72,7 @@ theorem dim_vector (a : Label) : ∑ b ∈ neighbors a, dim b = dim vector * dim
   simp [neighbors, Finset.sum_filter, vector_fusion]
 
 theorem dim_flip (a : Label) : dim (flip a) = dim a :=
-  eigenvector_flip dim_pos dim_vector connected a
+  eigenvector_flip dim_pos dim_vector a
 
 theorem J_fpDim : fusionFPDim ℂ J.rep = 1 := by
   change dim rectangle = 1
@@ -88,7 +82,7 @@ theorem J_fpDim : fusionFPDim ℂ J.rep = 1 := by
 theorem two_lt_fpDim (i : SimpleClass S) (h0 : i ≠ fusionUnitClass ℂ) (hJ : i ≠ J) :
     2 < fusionFPDim ℂ i.rep := by
   obtain ⟨a, rfl⟩ := labels.surjective i
-  exact two_lt_of_eigenvector dim_pos dim_vector dim_empty J_fpDim a
+  exact two_lt_of_eigenvector dim_pos dim_vector dim_empty a
     (fun e => h0 ((congrArg labels e).trans labels_empty)) (fun e => hJ (congrArg labels e))
 
 theorem J_invertible : IsTensorInvertible J.rep :=

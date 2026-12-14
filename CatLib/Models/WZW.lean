@@ -3,7 +3,8 @@ module
 public import CatLib.Modular.WZW
 public import CatLib.Models.WZW.A1QuantumModel
 public import CatLib.Models.WZW.QuantumSingleton
-public import CatLib.Models.WZW.SymplecticFour.Extension
+public import CatLib.Models.WZW.SymplecticFour.Anisotropy
+public import CatLib.Models.WZW.SymplecticFour.Branching
 
 /-! # Concrete modular categories in WZW conventions
 

@@ -7,6 +7,23 @@ example : AdmitsSphericalStructure E.C :=
 
 example (p q : PivotalStructure E.C) : p = q := E_unique.elim p q
 
+open CatLib.LinWangZheng
+
+example : ∃ σ : ℂ ≃+* ℂ, σ Ising.ζ = Ising.ζ ^ 3 ∧
+    ∃ j : PivotalStructure (D σ).C, (∀ p : PivotalStructure (D σ).C, p = j) ∧
+      j.IsSpherical ∧ FusionCenter.pivotalCentralCharge j = -1 := by
+  obtain ⟨σ,hs⟩ := exists_gamma
+  exact ⟨σ,hs,theorem_2_1_charge hs⟩
+
+example (A : S) [MonObj A] (ha : IsConnectedEtaleAlgebraObject ℂ A)
+    (h : ∀ a : Label, Module.finrank ℂ ((labels a).rep ⟶ A) =
+      Branching.vacuum.count (Branching.coordinates a)) :
+    ∃ (P : Type 1) (_ : Category.{0} P) (_ : PivotalFusionCategory ℂ P),
+      ¬ AdmitsSphericalStructure P := by
+  obtain ⟨σ,hs⟩ := exists_gamma
+  exact corollary_3_2_of_obstruction (theorem_2_1_of_vacuum_branching hs A ha h)
+
+#print axioms J_tensor
 #print axioms J_square
 #print axioms J_self
 #print axioms regular_etale
@@ -23,6 +40,13 @@ example (p q : PivotalStructure E.C) : p = q := E_unique.elim p q
 #print axioms LinWangZheng.theorem_2_1_no_pivot
 #print axioms Ising.model21_class
 #print axioms Witt.fermionicFour_of_primitive
+#print axioms Branching.vacuum_eq
+#print axioms Branching.multiplicity
+#print axioms Branching.etale_on_carrier_iff
 #print axioms class_eq_ising_of_etale
+#print axioms class_eq_ising_iff_not_anisotropic
+#print axioms theorem_2_1_of_vacuum_branching
+#print axioms theorem_2_1_of_not_anisotropic
+#print axioms corollary_3_2_of_not_anisotropic
 #print axioms LinWangZheng.theorem_2_1_of_adjoint_algebra
 #print axioms LinWangZheng.corollary_3_2_of_adjoint_algebra
