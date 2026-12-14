@@ -11,20 +11,20 @@ public import CatLib.HopfAlgebra.Quantum.HighestTensorWeight
 public import CatLib.TensorCategory.Ribbon.Hierarchy
 import CatLib.Modular.AffineCharacters
 import CatLib.Modular.WeylDimensionProduct
-import CatLib.Modular.SlTwo.WeylString
+import CatLib.Models.SlTwo.WeylString
 import CatLib.HopfAlgebra.FiniteModuleRep.Ribbon
 import CatLib.Modular.ProjectiveActionOver
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import CatLib.RepresentationTheory.DoubleCharacters
 public import CatLib.LinearAlgebra.MonomialRelations
-public import CatLib.Modular.SlTwo.LevelTwo
+public import CatLib.Models.SlTwo.LevelTwo
 public import CatLib.TensorCategory.Ribbon.NegligibleIdeal
 public import CatLib.Modular.Verlinde
 import CatLib.TensorCategory.Pivotal.SphericalQuotient
 import CatLib.Modular.ComplexHopfLink
 import CatLib.Modular.EncirclingProjector
 import CatLib.Modular.OrientedVerlinde
-import CatLib.Modular.SlTwo.SU2
+import CatLib.Models.SlTwo.SU2
 import CatLib.ModularFunctor.HandleBlocks
 import CatLib.Models.GradedVec.Twist.DoubleTMatrix
 import CatLib.Models.GradedVec.Twist.DoubleGauss

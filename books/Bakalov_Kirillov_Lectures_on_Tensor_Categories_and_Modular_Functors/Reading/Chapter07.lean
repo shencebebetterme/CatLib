@@ -5,7 +5,7 @@ public import CatLib.ConformalBlocks.Coinvariants
 public import CatLib.LinearAlgebra.TateLattices
 public import CatLib.LinearAlgebra.CliffordPairing
 public import CatLib.CommutativeAlgebra.DivisorReduction
-public import CatLib.Modular.SlTwo.LevelTwo
+public import CatLib.Models.SlTwo.LevelTwo
 public import CatLib.ModularFunctor.HandleBlocks
 public import CatLib.TensorCategory.Ribbon.Basic
 public import Mathlib.Algebra.LieRinehartAlgebra.Defs
@@ -26,7 +26,7 @@ import CatLib.LieTheory.HighestWeight.Casimir
 import CatLib.LieTheory.LocallyNilpotentGenerators
 import CatLib.Models.VerlindeTwo.QuantumQuotient
 import CatLib.Models.VerlindeTwo.ThreePoint
-import CatLib.Modular.SlTwo.SU2
+import CatLib.Models.SlTwo.SU2
 import Mathlib.LinearAlgebra.ExteriorPower.Basis
 import Mathlib.RingTheory.PowerSeries.Substitution
 

@@ -1,6 +1,6 @@
 module
 
-public import CatLib.Modular.SlTwo.EvenFusion
+public import CatLib.Models.SlTwo.EvenFusion
 public import CatLib.Models.RankThree.Tables
 public import CatLib.Models.RankFour.Catalog
 public import CatLib.Models.RankFive.Tables

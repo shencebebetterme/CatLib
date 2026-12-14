@@ -3,12 +3,12 @@ module
 public import CatLib.CategoryTheory.Monoidal.ArtinBraid
 public import CatLib.LieTheory.KZCurvature
 public import CatLib.HopfAlgebra.Quantum.HighestTensorWeight
-public import CatLib.Modular.SlTwo.GenericParameter
+public import CatLib.Models.SlTwo.GenericParameter
 public import CatLib.CategoryTheory.CoherentFamily
 public import CatLib.RepresentationTheory.DoubleCharacters
 public import CatLib.ConformalBlocks.KnizhnikZamolodchikov
 import CatLib.HopfAlgebra.ModuleRep.Braided
-import CatLib.Modular.SlTwo.WeylString
+import CatLib.Models.SlTwo.WeylString
 import CatLib.CategoryTheory.Abelian.Deligne
 import CatLib.CategoryTheory.Monoidal.BraidedStrictification
 import CatLib.LieTheory.EnvelopingAlgebra.SplitCasimir

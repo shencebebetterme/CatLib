@@ -1,6 +1,6 @@
 module
 
-public import CatLib.Modular.SlTwo
+public import CatLib.Models.SlTwo
 
 /-! # SU(2)ₖ at every natural level
 

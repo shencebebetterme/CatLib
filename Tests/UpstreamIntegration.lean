@@ -1,4 +1,4 @@
-import CatLib.Modular.SlTwo.LowLevels
+import CatLib.Models.SlTwo.LowLevels
 import CatLib.Models.SlTwo.Catalog
 import CatLib.FusionCategory.ClosedSimpleRibbon
 import CatLib.FusionCategory.FusionMultiplicity.BraidingSymbols

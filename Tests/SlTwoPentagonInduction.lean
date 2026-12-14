@@ -1,6 +1,6 @@
-import CatLib.Modular.SlTwo.GeneratorPentagon
-import CatLib.Modular.SlTwo.RacahPentagonFactors
-import CatLib.Modular.SlTwo.LevelOne
+import CatLib.Models.SlTwo.GeneratorPentagon
+import CatLib.Models.SlTwo.RacahPentagonFactors
+import CatLib.Models.SlTwo.LevelOne
 
 /-! Test pentagon induction before imposing coherence and read off the
 signed factors of a boundary example at level one. -/

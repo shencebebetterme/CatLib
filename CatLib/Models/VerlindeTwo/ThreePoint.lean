@@ -1,6 +1,6 @@
 module
 
-public import CatLib.Modular.SlTwo.SU2
+public import CatLib.Models.SlTwo.SU2
 public import CatLib.Models.VerlindeTwo.TruncatedTensor
 
 /-! # Three-point blocks and the level-two quantum channels -/

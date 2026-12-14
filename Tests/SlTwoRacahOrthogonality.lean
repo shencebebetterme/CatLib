@@ -1,4 +1,4 @@
-import CatLib.Modular.SlTwo.RacahOrthogonality
+import CatLib.Models.SlTwo.RacahOrthogonality
 
 /-! Test the capped tetrahedral symmetry, a row at the vacuum independent of
 the pentagon, and the orthogonality reduction for every level. -/

@@ -25,10 +25,9 @@ public import CatLib.Modular.NormalizedFusionChoices
 public import CatLib.Modular.NormalizedRibbonComparison
 public import CatLib.Modular.NormalizedVerlinde
 
--- Examples, Verlinde formulas and Galois actions
+-- Verlinde formulas and Galois actions
 public import CatLib.Modular.SphericalClassEquation
 public import CatLib.Modular.SignedFourierBounds
-public import CatLib.Modular.SlTwo
 public import CatLib.Modular.Verlinde
 public import CatLib.Modular.CategoricalVerlinde
 public import CatLib.Modular.Centralizer
@@ -41,7 +40,6 @@ public import CatLib.ModularFunctor.HandleBlocks
 public import CatLib.ModularFunctor.TorusSurgery
 public import CatLib.Modular.AlternatingFourier
 public import CatLib.Modular.LevelFourier
-public import CatLib.Modular.SlTwo.GenericParameter
 public import CatLib.Modular.VerlindePresentation
 
 /-! # Modular data, categorical S-matrices and the Verlinde formula -/

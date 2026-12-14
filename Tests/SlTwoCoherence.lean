@@ -1,6 +1,6 @@
-import CatLib.Modular.SlTwo.RacahCategory
-import CatLib.Modular.SlTwo.RacahBalance
-import CatLib.Modular.SlTwo.RacahOrientation
+import CatLib.Models.SlTwo.RacahCategory
+import CatLib.Models.SlTwo.RacahBalance
+import CatLib.Models.SlTwo.RacahOrientation
 
 /-! # Clients of the local sl₂ coherence identities
 

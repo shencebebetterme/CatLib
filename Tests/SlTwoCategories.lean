@@ -1,6 +1,6 @@
-import CatLib.Modular.SlTwo.LevelOne
-import CatLib.Modular.SlTwo.LevelTwoCategory
-import CatLib.Modular.SlTwo.Unitary
+import CatLib.Models.SlTwo.LevelOne
+import CatLib.Models.SlTwo.LevelTwoCategory
+import CatLib.Models.SlTwo.Unitary
 
 /-! # Client tests for the recoupling construction of `SU(2)ₖ`
 

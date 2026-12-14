@@ -1,7 +1,7 @@
 import CatLib.LinearAlgebra.LagrangianSum
 import CatLib.ModularFunctor.TorusExtension
 import CatLib.Modular.LatticeCharacter
-import CatLib.Modular.SlTwo.WeylString
+import CatLib.Models.SlTwo.WeylString
 
 open CatLib Module
 
