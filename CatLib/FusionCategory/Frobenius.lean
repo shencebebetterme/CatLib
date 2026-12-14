@@ -76,6 +76,8 @@ public import CatLib.FusionCategory.Frobenius.ClosedResidue
 public import CatLib.FusionCategory.Frobenius.CoefficientModule
 public import CatLib.FusionCategory.Frobenius.CoefficientSection
 public import CatLib.FusionCategory.Frobenius.CoinvariantTwist
+public import CatLib.FusionCategory.Frobenius.CollisionCover
+public import CatLib.FusionCategory.Frobenius.CollisionTree
 public import CatLib.FusionCategory.Frobenius.ColorChains
 public import CatLib.FusionCategory.Frobenius.ColorHomology
 public import CatLib.FusionCategory.Frobenius.ColorModel
@@ -337,6 +339,7 @@ public import CatLib.FusionCategory.Frobenius.IntervalProduct
 public import CatLib.FusionCategory.Frobenius.IntervalSection
 public import CatLib.FusionCategory.Frobenius.IntervalSlide
 public import CatLib.FusionCategory.Frobenius.IntervalTwists
+public import CatLib.FusionCategory.Frobenius.IntrinsicStatement
 public import CatLib.FusionCategory.Frobenius.InvariantFiniteness
 public import CatLib.FusionCategory.Frobenius.InvariantProjection
 public import CatLib.FusionCategory.Frobenius.InvariantQuotient

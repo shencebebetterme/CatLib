@@ -125,6 +125,17 @@ example : Palcoux.Theorem11 := Palcoux.theorem11_standard_of_references eg pure 
 
 example : AllCentralBounds := Palcoux.central_bounds_of_references eg pure sec inj
 
+-- No double-dual comparisons, pivot or braiding on C as input.
+example :
+    IsIntegral ℤ (Palcoux.globalDim C ^ 2 / Palcoux.normSq X) ∧
+    IsIntegral ℤ (Palcoux.globalDim C / (Palcoux.positiveNorm X : ℂ)) ∧
+    ∀ q : PivotalStructure C, IsIntegral ℤ (Palcoux.globalDim C / pivotalDimension ℂ q X) :=
+  Palcoux.theorem11_intrinsic X eg pure sec inj
+
+omit eg in
+example (cover : External.OnConfigurationCovers) : Palcoux.Intrinsic C :=
+  Palcoux.theorem11_of_configuration_covers cover pure sec inj C
+
 example : IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_references s X u eg pure sec inj
 
@@ -1291,6 +1302,20 @@ end
 #print axioms Palcoux.theorem11_of_references
 #print axioms Palcoux.theorem11_full_of_references
 #print axioms Palcoux.theorem11_standard_of_references
+#print axioms External.CollisionTree.commute
+#print axioms External.CollisionTree.product
+#print axioms External.disk_collision
+#print axioms External.CollisionCharts.lift
+#print axioms External.CollisionCharts.peripheral
+#print axioms External.OnConfigurationCovers
+#print axioms External.OnConfigurationCovers.colored
+#print axioms Palcoux.globalDim_eq
+#print axioms Palcoux.normSq_eq
+#print axioms Palcoux.positiveNorm_spec
+#print axioms Palcoux.Intrinsic
+#print axioms Palcoux.intrinsic_iff
+#print axioms Palcoux.theorem11_intrinsic
+#print axioms Palcoux.theorem11_of_configuration_covers
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

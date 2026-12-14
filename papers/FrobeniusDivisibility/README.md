@@ -11,11 +11,15 @@ Import `CatLib.FusionCategory.Frobenius` and open `CatLib.Frobenius`. The reader
 ```lean
 import CatLib.FusionCategory.Frobenius
 open CategoryTheory CatLib CatLib.Frobenius
+#check Palcoux.theorem11_intrinsic
+#print axioms Palcoux.theorem11_intrinsic
 #check Palcoux.theorem11_full_of_references
 #print axioms Palcoux.theorem11_full_of_references
 ```
 
 For simple `X` the conclusion gives integrality of `D² / |X|²`, of `D / |X|` with the positive real square root, and of `D / dₚ(X)` for every pivot `p`. The first two clauses have no pivotality hypothesis. The [reader](../FrobeniusDivisibility.lean) also proves the quantified proposition `Palcoux.Theorem11` as `theorem11_standard_of_references`.
+
+The closest match to the printed formula is [`Palcoux.theorem11_intrinsic`](../../CatLib/FusionCategory/Frobenius/IntrinsicStatement.lean). Give it `X` and the four hypotheses below. CatLib constructs the double-dual comparisons, proves choice independence and proves `0 < positiveNorm X` and `(positiveNorm X : ℂ)^2 = normSq X`. The theorem `intrinsic_iff` proves equivalence to `Divisibility C`.
 
 Each row names a **hypothesis** of the theorem. The [axiom audit](../../Tests/FrobeniusDivisibility.lean) checks the proof of the implication. It cannot verify the mathematical accuracy of an input or produce a proof of it.
 
@@ -27,6 +31,8 @@ Each row names a **hypothesis** of the theorem. The [axiom audit](../../Tests/Fr
 | [`EsnaultGroechenig`](../../CatLib/FusionCategory/Frobenius/RigidIntegrality.lean) | [Esnault–Groechenig [6], Thm. 1.1](https://arxiv.org/pdf/1711.06436), [Palcoux §4, proof of Prop. 4.1](https://hexagonmath.org/pdf/2612.01644v1) | Rigid integrality on colored configurations, with the [peripheral comparison](../../CatLib/FusionCategory/Frobenius/LocalMonodromy.lean) and degree-one comparison for finite local monodromy. |
 
 **Scope of the comparison.** The proof uses the Artin group of the disk with colors and its explicit sphere quotient. In the Hodge inputs, integrals of closed forms are represented by their additive values on paths in a chamber. The hypotheses include the correspondence between algebraic maps of stacks and those paths, twists and frame rotations. In the arithmetic input, the smooth variety is modeled by the configuration of points in the plane unordered within colors. In place of constructing a compactification, Lean specifies its local groups and the injection of middle-extension cohomology into ordinary cohomology with locally trivial image. The degeneration curves and the Leray comparison are part of this specification. Deriving these comparisons from the geometry is additional work even if one grants the published theorem statements verbatim.
+
+**An alternative arithmetic input.** [`theorem11_of_configuration_covers`](../../CatLib/FusionCategory/Frobenius/IntrinsicStatement.lean) accepts `OnConfigurationCovers` in place of `EsnaultGroechenig`. [CollisionTree.lean](../../CatLib/FusionCategory/Frobenius/CollisionTree.lean) proves commutation for nested or disjoint blocks from the Artin relations, and expresses every disk twist as a conjugate of the standard collision of the final `m` strands. [CollisionCover.lean](../../CatLib/FusionCategory/Frobenius/CollisionCover.lean) proves the peripheral comparison simultaneously on intermediate covers by raising a local loop to the order of its permutation. This version assumes a common family of local groups on the unordered configuration, their description by collision trees on the ordered cover, and the degree-one and integrality results on the induced covers. The construction of such geometric charts remains external.
 
 **What follows in Lean.** [OrderedReduction.lean](../../CatLib/FusionCategory/Frobenius/OrderedReduction.lean) yields the high-content vanishing (4.2), including the period identities and boundary induction. [TraceFreeRigidity.lean](../../CatLib/FusionCategory/Frobenius/TraceFreeRigidity.lean) splits the trace-free summand. [LocalMonodromy.lean](../../CatLib/FusionCategory/Frobenius/LocalMonodromy.lean) proves finite local order by commuting products and base change. [LocalRestriction.lean](../../CatLib/FusionCategory/Frobenius/LocalRestriction.lean) computes the kernel of restriction on first cohomology and proves it vanishes for this summand. [ProjectiveModel.lean](../../CatLib/FusionCategory/Frobenius/ProjectiveModel.lean) passes from scalar extension of a finite projective module over a number ring to a stable spanning abelian group. [RigidIntegrality.lean](../../CatLib/FusionCategory/Frobenius/RigidIntegrality.lean) then proves `Sphere.ConfigurationIntegrality`. The chain
 `proposition41_of_references` → `central_bounds_of_references` → `divisibility_of_references` gives the braid spectrum, power bounds and full divisibility statement. None of the four hypotheses mentions the desired quotient, power bounds, integrality of braid eigenvalues, or vanishing (4.2).
