@@ -81,10 +81,8 @@ theorem braid_spherical (h : BraidInputs P p hp) : SphericalDivisibility p :=
   marked_spherical P p hp (braid_marked P p hp h)
 
 theorem braid_bounded (h : BraidInputs P p hp) (V : C) :
-    BoundedDiagonal p V (sumSquares p) := by
-  let K := pivotalDimensionField p
-  exact ⟨K,inferInstance,boundedCoordinates_of_isIntegral K
-    (diagonal_isIntegral p (braid_spherical P p hp h) V)⟩
+    BoundedDiagonal p V (sumSquares p) :=
+  boundedDiagonal_of_sphericalDivisibility p (braid_spherical P p hp h) V
 
 def AllBraidInputs : Prop :=
   ∀ (B : Type 1) [Category.{0} B] [FusionCategory ℂ B] [Fintype (SimpleClass B)]

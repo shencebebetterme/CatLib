@@ -24,7 +24,7 @@ local notation "N" => ribbonTwistLevel r
 
 open Boundary
 
-/-- The open inputs on the ordered diagonal system. Along each
+/-- A period criterion on the ordered diagonal system. Along each
 four-point slice the period is compared only modulo its two fixed
 spaces. The comparison uses a single content throughout. -/
 def MatchedGeometry : Prop :=

@@ -12,8 +12,7 @@ The underlying object has all simples as retracts, so a single diagonal
 bound at each exceptional place controls all dimension ratios at once.
 
 This reduces the local input for Theorem 1.1 of Hexagon 2612.01644v1.
-Constructing the word norms at these exceptional places remains a
-hypothesis. The field and finite set may vary with the category and pivot.
+The field and finite set may vary with the category and pivot.
 -/
 
 @[expose] public section
@@ -135,13 +134,14 @@ theorem ratio_le_one_of_exceptional_traces (h : ExceptionalTraceEstimates p)
 
 /-- Finite-place integrality in the common field yields the spherical
 divisibility statement, including for simples outside the chosen list. -/
-theorem sphericalDivisibility_of_exceptional_traces (h : ExceptionalTraceEstimates p) :
+theorem sphericalDivisibility_of_ratio_le_one
+    (h : ∀ (v : FinitePlace (pivotalDimensionField p)) (i : SimpleClass C),
+      v (fieldSumSquares p / simpleDimension p i) ≤ 1) :
     SphericalDivisibility p := by
   intro X _
   let i := SimpleClass.of X
   have hi : IsIntegral ℤ (fieldSumSquares p / simpleDimension p i) :=
-    (isIntegral_iff_finitePlace_le_one _).mpr fun v =>
-      ratio_le_one_of_exceptional_traces p h v i
+    (isIntegral_iff_finitePlace_le_one _).mpr fun v => h v i
   have he : (simpleDimension p i : ℂ) = pivotalDimension ℂ p X :=
     congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm
       (pivotalDimension_iso p (SimpleClass.repOfIso X))
@@ -149,6 +149,11 @@ theorem sphericalDivisibility_of_exceptional_traces (h : ExceptionalTraceEstimat
   change IsIntegral ℤ ((fieldSumSquares p / simpleDimension p i : pivotalDimensionField p) : ℂ) at hz
   rw [IntermediateField.coe_div, coe_fieldSumSquares, he] at hz
   exact hz
+
+/-- Testing the central generator at exceptional places suffices. -/
+theorem sphericalDivisibility_of_exceptional_traces (h : ExceptionalTraceEstimates p) :
+    SphericalDivisibility p :=
+  sphericalDivisibility_of_ratio_le_one p (ratio_le_one_of_exceptional_traces p h)
 
 /-- Recover power bounds for every central object. -/
 theorem centralBounds_of_exceptional_traces (h : ExceptionalTraceEstimates p) :

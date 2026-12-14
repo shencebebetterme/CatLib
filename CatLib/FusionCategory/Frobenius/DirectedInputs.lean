@@ -35,10 +35,8 @@ theorem directed_spherical (h : DirectedInputs P p hp) : SphericalDivisibility p
     (marked_targets P p hp q hr (structural_targets P p hp q hr))
 
 theorem directed_bounded (h : DirectedInputs P p hp) (V : C) :
-    BoundedDiagonal p V (sumSquares p) := by
-  let K := pivotalDimensionField p
-  exact ⟨K,inferInstance,boundedCoordinates_of_isIntegral K
-    (diagonal_isIntegral p (directed_spherical P p hp h) V)⟩
+    BoundedDiagonal p V (sumSquares p) :=
+  boundedDiagonal_of_sphericalDivisibility p (directed_spherical P p hp h) V
 
 def AllDirectedInputs : Prop :=
   ∀ (B : Type 1) [Category.{0} B] [FusionCategory ℂ B] [Fintype (SimpleClass B)]

@@ -41,7 +41,7 @@ theorem sphericalDivisibility_of_central_bounds (h : CentralBounds p) :
     rw [← hiq, ← Category.id_comp q, hz, Limits.zero_comp, Limits.comp_zero]
   exact isIntegral_of_bounded_diagonal p i q hiq (sumSquares p) (h Z nz)
 
-/-- The uniform statement still needed for the proof of Theorem 1.1.
+/-- The uniform diagonal estimate equivalent to Theorem 1.1.
 The spherical category ranges over the standard universes of the Deligne
 product. The number field for each estimate is existentially quantified. -/
 def AllCentralBounds : Prop :=

@@ -92,9 +92,8 @@ variable [T.tensor.obj.Monoidal]
     (gen : Allowed (centralGenerator C))
 
 include hw hp h d simple gen in
-/-- The only geometric comparison left here is the two-filtration
-construction. In particular the regular module, product pivot, scalar
-lifting, expansion of powers and diagonal estimate are all derived. -/
+/-- Given filtration paths, the regular module, product pivot, scalar
+lifting and expansion of powers yield the diagonal estimate. -/
 theorem contractive_of_filtrations (m : StructuralMoves s (delignePivotal ℂ T p))
     (paths : ∀ u : ∀ j : SimpleClass E, generatorPair T ⟶ j.rep, (∀ j, Epi (u j)) →
       ∀ t : WordCoordinates s (delignePivotal ℂ T p) w,

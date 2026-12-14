@@ -8,7 +8,7 @@ public import CatLib.FusionCategory.Frobenius.CenterCharacters
 The spectral assertion in §4 is equivalent to a trace condition on
 pure braids, with unit source and one label per simple class. The
 implications below supply all finite-place power estimates from this
-condition. Establishing the high-content trace condition remains open.
+condition. See `proposition41_of_references` for the geometric hypotheses.
 -/
 
 @[expose] public section

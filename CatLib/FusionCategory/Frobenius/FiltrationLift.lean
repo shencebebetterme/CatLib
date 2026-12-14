@@ -7,9 +7,9 @@ public import CatLib.FusionCategory.Frobenius.SourceFrames
 /-! # Scalar lifts from a comparison of two filtrations
 
 This is the final contradiction of Lemma 7.1 in Hexagon 2612.01644v1.
-The remaining filtration input is independent of a hypothetical gap
-in scalar lifting. It specifies refinement data and the two endpoint
-norms on the same multiplicity spaces.
+The filtration criterion specifies refinement data and two endpoint
+norms on the same multiplicity spaces. The alternative proof in
+`FrameLift` starts directly from a word frame.
 -/
 
 public section
@@ -25,7 +25,7 @@ variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Fusion
 namespace WordCoordinates
 variable (t : WordCoordinates s p v)
 
-/-- The unproved geometric input to the scalar lift. The outer
+/-- A sufficient condition for scalar lifting. The outer
 subquotients at each node must realize the endpoint determinant
 difference. The width of the comparison may depend on the quotient
 and on the number of contractions, but not on the path length. -/

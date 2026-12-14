@@ -2,7 +2,6 @@ module
 
 public import CatLib.FusionCategory.Frobenius.CentralWiring
 public import CatLib.FusionCategory.Frobenius.TargetPlaces
-import all CatLib.FusionCategory.Frobenius.LocalTrace
 
 /-! # Exceptional places with independent marks in the two matrix products -/
 
@@ -125,19 +124,8 @@ def MarkedInputs : Prop :=
 theorem marked_spherical_of_links {cup cap : P.I → ℂˣ}
     (hr : BraidCoordinates.Pairings.Realizes P.form q cup cap)
     (hl : IntegralLinks ℂ (ribbon P p hp).toBraidingTwist.toPivotal (VacuumArrows P.form cup cap))
-    (ht : MarkedTargets P p hp q cup cap) : SphericalDivisibility p := by
-  intro X _
-  let i := SimpleClass.of X
-  have hi : IsIntegral ℤ (fieldSumSquares p / simpleDimension p i) :=
-    (isIntegral_iff_finitePlace_le_one _).mpr fun v =>
-      marked_ratio_of_links P p hp q hr hl ht v i
-  have he : (simpleDimension p i : ℂ) = pivotalDimension ℂ p X :=
-    congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm
-      (pivotalDimension_iso p (SimpleClass.repOfIso X))
-  have hz := (isIntegral_algebraMap_iff (B := ℂ)).mpr hi
-  change IsIntegral ℤ ((fieldSumSquares p / simpleDimension p i : pivotalDimensionField p) : ℂ) at hz
-  rw [IntermediateField.coe_div, coe_fieldSumSquares, he] at hz
-  exact hz
+    (ht : MarkedTargets P p hp q cup cap) : SphericalDivisibility p :=
+  sphericalDivisibility_of_ratio_le_one p (marked_ratio_of_links P p hp q hr hl ht)
 
 theorem marked_spherical (h : MarkedInputs P p hp) : SphericalDivisibility p := by
   obtain ⟨hc,q,u,v,hr,ha,ht⟩ := h

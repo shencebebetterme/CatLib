@@ -5,7 +5,7 @@ public import CatLib.FusionCategory.Frobenius.LocalLift
 
 /-! # Clearing denominators for the actual comparison in degree three
 
-The remaining local condition can be stated directly on Hochschild chains.
+The local lifting condition can be stated directly on Hochschild chains.
 It is equivalent to local containment of classes in the ordinary image.
 -/
 

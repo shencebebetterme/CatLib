@@ -110,15 +110,19 @@ theorem diagonal_isIntegral (h : SphericalDivisibility p) (V : C) :
   · rw [diagonal_action_ne p i j he]
     exact isIntegral_zero
 
-/-- The universal central estimate for a fixed pivot is equivalent to
-divisibility. The reverse implication even gives bounds on every object. -/
-theorem centralBounds_iff : CentralBounds p ↔ SphericalDivisibility p := by
-  refine ⟨sphericalDivisibility_of_central_bounds p, fun h Z _ ↦ ?_⟩
+/-- Integral simple ratios bound the powers of the diagonal on every object. -/
+theorem boundedDiagonal_of_sphericalDivisibility (h : SphericalDivisibility p) (V : C) :
+    BoundedDiagonal p V (sumSquares p) := by
   let K : IntermediateField ℚ ℂ := ⊥
   let : FiniteDimensional ℚ K :=
     FiniteDimensional.of_injective (IntermediateField.botEquiv ℚ ℂ).toLinearMap
       (IntermediateField.botEquiv ℚ ℂ).injective
   let : NumberField K := {}
-  exact ⟨K, inferInstance, boundedCoordinates_of_isIntegral K (diagonal_isIntegral p h Z.1)⟩
+  exact ⟨K, inferInstance, boundedCoordinates_of_isIntegral K (diagonal_isIntegral p h V)⟩
+
+/-- The universal central estimate for a fixed pivot is equivalent to divisibility. -/
+theorem centralBounds_iff : CentralBounds p ↔ SphericalDivisibility p :=
+  ⟨sphericalDivisibility_of_central_bounds p,
+    fun h Z _ ↦ boundedDiagonal_of_sphericalDivisibility p h Z.1⟩
 
 end CatLib.Frobenius

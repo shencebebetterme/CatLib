@@ -7,9 +7,9 @@ public import CatLib.FusionCategory.Frobenius.ColorPeriod
 /-! # High-content comparison and the period in degree three
 
 For the braid algebra there are no separate finiteness, grading or
-support hypotheses. Local lifting is the remaining input to the
-surjectivity statement. The bound is uniform in the multidegree and
-independent of the period.
+support hypotheses. Local lifting gives surjectivity with a bound
+uniform in the multidegree and independent of the period.
+`FullComparison` supplies local lifting under the color, dimension and twist conditions.
 -/
 
 @[expose] public section

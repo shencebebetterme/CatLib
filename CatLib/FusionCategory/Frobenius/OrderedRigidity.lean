@@ -53,7 +53,7 @@ end CatLib.Frobenius.Sphere
 namespace CatLib.Frobenius.Palcoux
 open CategoryTheory Sphere
 
-/-- The geometric assertions still required on the ordered diagonal systems. -/
+/-- The ordered diagonal criterion for rigidity. -/
 def OrderedGeometry : Prop :=
   ∀ (M : Type 1) [Category.{0} M] [BraidedFusionCategory ℂ M]
     [Fintype (SimpleClass M)] (r : RibbonStructure M), r.IsModular ℂ →

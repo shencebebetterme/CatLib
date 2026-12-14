@@ -7,9 +7,9 @@ public import CatLib.Modular.MugerNondegeneracy
 /-! # Rigidity on the colored twist quotient
 
 The ordered groups, the colored groups, the map between them and the
-coefficient action are explicit. It remains to construct the clutching
-maps, establish boundary detection and semisimplicity, and produce the
-compatible periods in a small braided model.
+coefficient action are explicit. This criterion uses clutching maps,
+boundary detection, semisimplicity and compatible periods in a small
+braided model.
 -/
 
 @[expose] public section

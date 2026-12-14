@@ -49,7 +49,7 @@ namespace Table
 variable {F t c σ} {D : Clutching (Ordered r)} {n : ℕ} {base : Ordered r n →* G}
     (L : Table F t c σ D base)
 
-/-- The remaining simultaneous choice condition. Each individual choice
+/-- Simultaneous choices for the table of periods. Each individual choice
 exists by semisimplicity, but the pentagon couples different slices. -/
 def Coherent : Prop :=
   ∀ b : cocycles₁ (Rep.of σ.dual), ∃ N : L.Choices, Pentagon F p (L.values hr N b)

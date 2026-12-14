@@ -31,7 +31,7 @@ theorem theorem11_standard_of_references (eg : External.EsnaultGroechenig)
     (inj : External.OrderedBoundary) : Theorem11 :=
   fun C _ _ => divisibility_of_references eg pure sec inj C
 
-/-- The exact logical strength of the missing power estimates.
+/-- Theorem 1.1 is equivalent to the central power estimates.
 The reverse implication uses central induction and tensor powers.
 The forward implication uses joint faithfulness and a monic annihilator. -/
 theorem theorem11_iff_central_bounds : Theorem11 ↔ AllCentralBounds := by
@@ -58,24 +58,23 @@ theorem theorem11_of_exceptional_traces
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   divisibility_of_exceptional_traces h C s X u
 
-/-- For the general conclusion the remaining local input is a simultaneous
-choice of source norms and compatible word presentations at suitable
-extensions of the exceptional places. The scalar lifting theorem,
-partial trace estimate and power bounds are derived. -/
+/-- Source norms and compatible word presentations over extensions of the
+exceptional places suffice for scalar lifting, the partial trace estimate
+and the power bounds. -/
 theorem theorem11_of_local_constructions (h : LocalConstructions) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   divisibility_of_local_constructions h C s X u
 
 /-- The recoupling presentation, braided ribbon, modularity and dimension
-comparison are constructed from the spherical center. The remaining inputs
-on this one model are the high characters, braid expansion and compatible lifts. -/
+comparison are constructed from the spherical center. This criterion assumes
+high characters, braid expansion and compatible lifts on that model. -/
 theorem theorem11_of_center_inputs (h : AllCenterInputs) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   divisibility_of_center_inputs h C s X u
 
 /-- The source, word norm, mate bounds and simultaneous lifts in the
-matrix product are constructed. The remaining compatibility condition
-concerns the target presentations for this source. -/
+matrix product are constructed. This criterion fixes compatible target
+presentations for that source. -/
 theorem theorem11_of_target_presentations (h : RecoupledCenter.AllInputs) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   RecoupledCenter.divisibility h C s X u
@@ -88,14 +87,14 @@ theorem theorem11_of_marked_lifts (h : RecoupledCenter.AllMarkedInputs) :
   RecoupledCenter.marked_divisibility h C s X u
 
 /-- The diagonal wires, including all the joins, are constructed from
-the graded lattice. The remaining local inputs are the half-braidings
-and duality lifts for the fixed exterior presentations. -/
+the graded lattice. This criterion assumes half-braidings and duality
+lifts for the fixed exterior presentations. -/
 theorem theorem11_of_structural_inputs (h : RecoupledCenter.AllStructuralInputs) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   RecoupledCenter.structural_divisibility h C s X u
 
-/-- Only the two braid statements on the graded models remain.
-All local lifts and the power bounds follow from them. -/
+/-- The two braid statements on the graded models imply all local lifts
+and the power bounds. -/
 theorem theorem11_of_braid_inputs (h : RecoupledCenter.AllBraidInputs) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   RecoupledCenter.braid_divisibility h C s X u
@@ -143,7 +142,7 @@ theorem theorem11_of_diagonal_characters (h : DiagonalCharacters) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   theorem11_of_proposition41 s X u (diagonalCharacters_iff.mp h)
 
-/-- Remaining geometric and arithmetic inputs to §4. The proof uses
+/-- A geometric and arithmetic criterion for §4 using
 the ordered dual diagonal system and the configuration-space case
 of integrality for rigid local systems. -/
 theorem theorem11_of_geometry (eg : Sphere.ConfigurationIntegrality) (h : OrderedGeometry) :
@@ -156,7 +155,7 @@ theorem theorem11_of_matching (eg : Sphere.ConfigurationIntegrality) (h : Period
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   theorem11_of_central_bounds s X u (central_bounds_of_matching eg h)
 
-/-- All remaining period identities can be imposed in the finite category. -/
+/-- The period identities can be imposed in the finite category. -/
 theorem theorem11_of_finite_disks (eg : Sphere.ConfigurationIntegrality)
     (h : FiniteDiskGeometry) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=

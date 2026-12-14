@@ -3,7 +3,7 @@ module
 public import CatLib.FusionCategory.Frobenius.PresentationEstimate
 public import CatLib.FusionCategory.Frobenius.SphericalPlace
 
-/-! # The remaining local constructions for Theorem 1.1
+/-! # A local criterion for Theorem 1.1
 
 The extension of a place can be chosen separately for each test.
 Once the source norms and word presentations are given, the scalar

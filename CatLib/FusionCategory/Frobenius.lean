@@ -747,9 +747,9 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   establish special cases.
 * `Frobenius.divisibility_of_exceptional_traces` reduces the general case
   to a single central generator at finitely many places per spherical
-  category and pivot. The estimates at those places are open.
-* `Frobenius.divisibility_of_local_constructions` derives these estimates
-  from source norms, integral presentations and the §7 filtrations.
+  category and pivot.
+* `Frobenius.Palcoux.central_bounds_of_references` derives the power bounds
+  from four external hypotheses via Proposition 4.1 and the marked trace estimates.
 * `Frobenius.graded_divisibility` and `Frobenius.ModuleLink.module_divisibility`
   expose the dependencies in §9.
 
