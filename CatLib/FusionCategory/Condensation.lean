@@ -13,6 +13,7 @@ public import CatLib.FusionCategory.UnitaryCondensation
 public import CatLib.FusionCategory.LocalModuleRibbon
 public import CatLib.FusionCategory.EtaleExtensions
 public import CatLib.FusionCategory.BosonAlgebra
+public import CatLib.FusionCategory.InvertibleSummand
 public import CatLib.FusionCategory.SequentialCondensation
 public import CatLib.TensorCategory.Condensation.ReverseTensor
 public import CatLib.TensorCategory.Condensation.InductionCentralizer

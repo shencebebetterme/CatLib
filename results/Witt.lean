@@ -97,3 +97,9 @@ public import CatLib.FusionCategory.BosonAlgebra
 #check CatLib.Witt.FermionicFour.class_eq
 #check CatLib.Witt.class_eq_of_charge_order_16
 #check CatLib.Witt.exists_four_of_etale
+
+-- Nontrivial charge bounds the dimension of any further condensation.
+#check CatLib.LocalModules.exists_nontrivial_extension
+#check CatLib.Witt.two_le_local_globalFPDim_of_charge_ne_one
+#check CatLib.Witt.FermionicFour.anisotropic
+#check CatLib.Witt.FermionicFour.not_anisotropic_of_class_eq
