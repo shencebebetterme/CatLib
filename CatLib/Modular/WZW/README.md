@@ -20,6 +20,8 @@ example (k : ℕ) : Model (.A 3) k := Model.quantumA 3 k
 example (k : ℕ) : Model (.B 2) k := Model.quantumB 2 k
 example (k : ℕ) : Model (.C 4) k := Model.quantumC 4 k
 example (k : ℕ) : Model (.D 4) k := Model.quantumD 4 k
+example (k : ℕ) : Model .E₆ k := Model.quantumE6 k
+example (k : ℕ) : Model .E₇ k := Model.quantumE7 k
 example (k : ℕ) : Model .F₄ k := Model.quantumF4 k
 example (k : ℕ) : Model .G₂ k := Model.quantumG2 k
 example : Model (.A 2) 3 := model (.A 2) 3
@@ -38,6 +40,8 @@ A [model](../../Models/WZW/Model.lean) supplies a modular category `m.C`, the bi
 | A₁ at every level | `Model.rankOne k` | Racah model, with equality of the normalized Kac–Peterson matrix and the tensor multiplicities. |
 | A₁ at every level | `Model.quantumRankOne k` | [Lusztig modules in the trace quotient](../../Models/WZW/A1Quantum.lean), with the same normalized matrix, dimensions, twists and multiplicities. |
 | Aₙ at level one | `Model.typeA n` for `[NeZero n]` | Pointed category on `ZMod (n+1)` with the carry cocycle, Casimir twist, and explicit Fourier matrix. The general Kac–Peterson comparison in this row is open beyond A₁. |
+| E₆ at every level | `Model.quantumE6 k` | [Two dual 27-dimensional generators](TypeE6Closure.lean) with normalized S-matrix, dimensions, twists and fusion ranks. |
+| E₇ at every level | `Model.quantumE7 k` | [56-dimensional generator](TypeE7Closure.lean) with the same comparisons. |
 | F₄ at every level | `Model.quantumF4 k` | [26-dimensional generator](TypeFClosure.lean) with normalized S-matrix, dimensions, twists and fusion ranks. |
 | G₂ at every level | `Model.quantumG2 k` | [Seven-dimensional generator](TypeGClosure.lean) with normalized S-matrix, dimensions, twists and fusion ranks. |
 | E₈ at level one | `Model.e8` or `Model.quantumE8` | One simple, with the normalized matrix and tensor multiplicity checked. |
@@ -137,6 +141,8 @@ A probe is an actual character evaluated at a shifted weight, including on the f
 * In type B, [spin interpolation](TypeBExterior.lean) determines the fundamental characters even at level two. The [zero weight](TypeBFusion.lean) contributes a diagonal term exactly when the spin coefficient is positive. [TypeBClosure](TypeBClosure.lean) combines the vector rule with the first-wall calculation at level one.
 * In type D, both [half-spin labels](TypeDExterior.lean) enter the proof. Rigidity along the vector strings leaves two possible endpoint shifts. The [fundamental characters](TypeDString.lean) separate them. [TypeDClosure](TypeDClosure.lean) gives the resulting category.
 * In type C, [reciprocity](CharacterReciprocity.lean) and [interpolation](TypeCExterior.lean) first determine the fundamental characters. A reciprocal pair of vector letters detects the two possible directions of a step. [Rigidity](TypeCString.lean) determines the reverse step from the preceding forward step. [TypeCClosure](TypeCClosure.lean) gives the symplectic modular category.
+* In E₆ the [two minuscule representations](TypeE6Fusion.lean) give directed tensor steps. [Reversing a step](TypeE6Edge.lean) uses the other representation. [TypeE6Solve](TypeE6Solve.lean) resolves the rows in order of level and a secondary grading.
+* In E₇ several simple summands can share a twist. The [minuscule character](TypeE7Collision.lean) distinguishes these pairs. [TypeE7Special](TypeE7Special.lean) uses neighboring products and four independent tests for the remaining two families. See the [client for E₆ and E₇](../../../Tests/WZWExceptional.lean).
 * For F₄, the [vector rule](TypeFFusion.lean) includes two possible diagonal contributions. A [bound on their multiplicity](TypeFDiagonal.lean) controls the signs of the trace comparison. An [arc on the unit circle](PhaseTests.lean) separates the remaining shifts. [TypeFSolve](TypeFSolve.lean) proves tensor closure by induction on level and height. See the [client](../../../Tests/WZWTypeF.lean).
 * For G₂, [balancing on the first wall](ClosedBalancing.lean) supplies the twist and its inverse as additional tests. The [vector character](TypeGTest.lean) separates the highest short root. The [remaining three summands](TypeGResidual.lean) are distinguished by their twists. [TypeGClosure](TypeGClosure.lean) constructs the category at every level. The [client](../../../Tests/WZWTypeG.lean) checks both comparison theorems.
 

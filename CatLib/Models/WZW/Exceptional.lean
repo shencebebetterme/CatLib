@@ -2,6 +2,8 @@ module
 
 public import CatLib.Models.WZW.Alcove
 public import CatLib.Modular.WZW.AlcoveVerlinde
+public import CatLib.Modular.WZW.TypeE6Closure
+public import CatLib.Modular.WZW.TypeE7Closure
 public import CatLib.Modular.WZW.TypeFClosure
 public import CatLib.Modular.WZW.TypeGClosure
 
@@ -56,5 +58,43 @@ theorem quantumF4_verlinde_finrank (k : ℕ)
     (DynkinType.F₄).verlinde k a b c =
       (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
   (TypeF.closed k).alcove_verlinde_finrank (TypeF.dimension _) a b c
+
+/-- The E₆ quantum-group construction at all levels. -/
+def quantumE6 (k : ℕ) : Model (.E₆) k :=
+  ofSurvivingClosed (TypeE6.closed k)
+
+theorem quantumE6_normalizedS (k : ℕ) :
+    let t := DynkinType.E₆
+    let m := quantumE6 k
+    t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) •
+      ((RibbonCategory.ribbon (C := m.C)).sMatrix ℂ).submatrix m.labels m.labels =
+      t.normalizedS k :=
+  (TypeE6.closed k).alcove_normalizedS (TypeE6.dimension _)
+
+theorem quantumE6_verlinde_finrank (k : ℕ)
+    (a b c : Weight (DynkinType.E₆) k) :
+    let m := quantumE6 k
+    (DynkinType.E₆).verlinde k a b c =
+      (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
+  (TypeE6.closed k).alcove_verlinde_finrank (TypeE6.dimension _) a b c
+
+/-- The E₇ quantum-group construction at all levels. -/
+def quantumE7 (k : ℕ) : Model (.E₇) k :=
+  ofSurvivingClosed (TypeE7.closed k)
+
+theorem quantumE7_normalizedS (k : ℕ) :
+    let t := DynkinType.E₇
+    let m := quantumE7 k
+    t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) •
+      ((RibbonCategory.ribbon (C := m.C)).sMatrix ℂ).submatrix m.labels m.labels =
+      t.normalizedS k :=
+  (TypeE7.closed k).alcove_normalizedS (TypeE7.dimension _)
+
+theorem quantumE7_verlinde_finrank (k : ℕ)
+    (a b c : Weight (DynkinType.E₇) k) :
+    let m := quantumE7 k
+    (DynkinType.E₇).verlinde k a b c =
+      (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
+  (TypeE7.closed k).alcove_verlinde_finrank (TypeE7.dimension _) a b c
 
 end CatLib.WZW.Model
