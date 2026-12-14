@@ -158,6 +158,7 @@ public import CatLib.FusionCategory.Frobenius.DiskColumns
 public import CatLib.FusionCategory.Frobenius.DiskCommute
 public import CatLib.FusionCategory.Frobenius.DiskConjugate
 public import CatLib.FusionCategory.Frobenius.DiskConjugation
+public import CatLib.FusionCategory.Frobenius.DiskCrossing
 public import CatLib.FusionCategory.Frobenius.DiskCut
 public import CatLib.FusionCategory.Frobenius.DiskCycle
 public import CatLib.FusionCategory.Frobenius.DiskEndpoints
@@ -184,6 +185,7 @@ public import CatLib.FusionCategory.Frobenius.DiskReorder
 public import CatLib.FusionCategory.Frobenius.DiskRigidity
 public import CatLib.FusionCategory.Frobenius.DiskSlice
 public import CatLib.FusionCategory.Frobenius.DiskSlots
+public import CatLib.FusionCategory.Frobenius.DiskSpelling
 public import CatLib.FusionCategory.Frobenius.DiskStandard
 public import CatLib.FusionCategory.Frobenius.DiskSystem
 public import CatLib.FusionCategory.Frobenius.DiskTable
@@ -191,6 +193,8 @@ public import CatLib.FusionCategory.Frobenius.DiskTests
 public import CatLib.FusionCategory.Frobenius.DiskTrees
 public import CatLib.FusionCategory.Frobenius.DiskTurns
 public import CatLib.FusionCategory.Frobenius.DiskUnit
+public import CatLib.FusionCategory.Frobenius.DiskWordFaces
+public import CatLib.FusionCategory.Frobenius.DiskWordRelations
 public import CatLib.FusionCategory.Frobenius.DualBlock
 public import CatLib.FusionCategory.Frobenius.DualCoordinate
 public import CatLib.FusionCategory.Frobenius.DualDisk
@@ -591,6 +595,7 @@ public import CatLib.FusionCategory.Frobenius.ValuedOrbit
 public import CatLib.FusionCategory.Frobenius.ValuedRational
 public import CatLib.FusionCategory.Frobenius.ValuedSpecialization
 public import CatLib.FusionCategory.Frobenius.ValuedUltrapower
+public import CatLib.FusionCategory.Frobenius.WordAttachment
 public import CatLib.FusionCategory.Frobenius.WordBall
 public import CatLib.FusionCategory.Frobenius.WordContext
 public import CatLib.FusionCategory.Frobenius.WordCovers
@@ -601,6 +606,7 @@ public import CatLib.FusionCategory.Frobenius.WordOperations
 public import CatLib.FusionCategory.Frobenius.WordOrbits
 public import CatLib.FusionCategory.Frobenius.WordPartner
 public import CatLib.FusionCategory.Frobenius.WordPlace
+public import CatLib.FusionCategory.Frobenius.WordSamples
 public import CatLib.FusionCategory.Frobenius.WordSlots
 public import CatLib.FusionCategory.Frobenius.WordSums
 public import CatLib.NumberTheory.UltrametricDeterminant
