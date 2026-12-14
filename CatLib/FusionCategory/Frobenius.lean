@@ -166,6 +166,7 @@ public import CatLib.FusionCategory.Frobenius.FiniteDiagrams
 public import CatLib.FusionCategory.Frobenius.FiniteFiberAlgebraic
 public import CatLib.FusionCategory.Frobenius.FiniteHomology
 public import CatLib.FusionCategory.Frobenius.FiniteResolution
+public import CatLib.FusionCategory.Frobenius.FiniteRestriction
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
 public import CatLib.FusionCategory.Frobenius.FischerPairing
 public import CatLib.FusionCategory.Frobenius.FlattenSums
@@ -197,6 +198,7 @@ public import CatLib.FusionCategory.Frobenius.HighAdjoint
 public import CatLib.FusionCategory.Frobenius.HighComparison
 public import CatLib.FusionCategory.Frobenius.HighInterval
 public import CatLib.FusionCategory.Frobenius.HighPureCharacters
+public import CatLib.FusionCategory.Frobenius.HighRigidity
 public import CatLib.FusionCategory.Frobenius.HochschildPeriod
 public import CatLib.FusionCategory.Frobenius.ImageComplex
 public import CatLib.FusionCategory.Frobenius.Incoming
@@ -337,6 +339,7 @@ public import CatLib.FusionCategory.Frobenius.PresentedRows
 public import CatLib.FusionCategory.Frobenius.PresentedWords
 public import CatLib.FusionCategory.Frobenius.ProductAverage
 public import CatLib.FusionCategory.Frobenius.ProductDisk
+public import CatLib.FusionCategory.Frobenius.ProductSlices
 public import CatLib.FusionCategory.Frobenius.ProductSlide
 public import CatLib.FusionCategory.Frobenius.Proposition41
 public import CatLib.FusionCategory.Frobenius.PullCoherence
@@ -426,6 +429,8 @@ public import CatLib.FusionCategory.Frobenius.TreeFrame
 public import CatLib.FusionCategory.Frobenius.TreeGrowth
 public import CatLib.FusionCategory.Frobenius.TreeJoin
 public import CatLib.FusionCategory.Frobenius.TreeLattice
+public import CatLib.FusionCategory.Frobenius.TreePeriods
+public import CatLib.FusionCategory.Frobenius.TreeSlices
 public import CatLib.FusionCategory.Frobenius.TreeTransition
 public import CatLib.FusionCategory.Frobenius.TreeTransport
 public import CatLib.FusionCategory.Frobenius.TreeVertex

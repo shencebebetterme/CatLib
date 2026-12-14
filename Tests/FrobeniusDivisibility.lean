@@ -819,6 +819,14 @@ end
 #print axioms FullFiber.diagonal_spectrum_iff
 #print axioms Palcoux.diagonalCharacters_iff
 #print axioms Palcoux.central_bounds_of_diagonalCharacters
+#print axioms Boundary.finite_restriction
+#print axioms Boundary.product_slices
+#print axioms Boundary.ordered
+#print axioms Boundary.colored
+#print axioms Boundary.along_of_interval
+#print axioms Boundary.class_zero
+#print axioms ColoredBraid.Dilation.rigidity_of_intervals
+#print axioms FullFiber.diagonal_rigidity
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

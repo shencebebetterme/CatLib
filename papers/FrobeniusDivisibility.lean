@@ -897,6 +897,14 @@ representing object and central action. The scalar lifts follow from
 #check FullFiber.diagonal_spectrum_iff
 #check Palcoux.diagonalCharacters_iff
 #check Palcoux.central_bounds_of_diagonalCharacters
+#check Boundary.finite_restriction
+#check Boundary.product_slices
+#check Boundary.ordered
+#check Boundary.colored
+#check Boundary.along_of_interval
+#check Boundary.class_zero
+#check ColoredBraid.Dilation.rigidity_of_intervals
+#check FullFiber.diagonal_rigidity
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace
