@@ -73,7 +73,7 @@ theorem Top.double_network {E : Type*} {T : E × E × E → Type*} (s : Top T)
   · rfl
 
 variable (k : Type t) [Field k] [IsAlgClosed k] [CharZero k]
-    [∀ X Y : B, Linear k (X ⟶ Y)] [FiniteSemisimple k B] [SimpleObject G.unit]
+    [∀ X Y : B, Linear k (X ⟶ Y)] [FinitePresemisimple k B] [SimpleObject G.unit]
     (S : Surface G) (h : TensorLinear k G)
 
 omit [CharZero k] in

@@ -48,7 +48,7 @@ def Network.completeAction {κ : ι → Type*}
 
 end
 
-variable [CharZero k] [FiniteSemisimple k B] {E : Type*} {T : E × E × E → Type*}
+variable [CharZero k] [FinitePresemisimple k B] {E : Type*} {T : E × E × E → Type*}
     [Fintype E] [∀ a, Fintype (T a)] (K : Geometry T ι σ)
 
 /-- State sum in arbitrary dependent bases and with arbitrary choices of

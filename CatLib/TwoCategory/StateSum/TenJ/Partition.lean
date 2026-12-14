@@ -44,7 +44,7 @@ def Geometry.network (K : Geometry T ι σ) (f : Extension G x T) : Network G ι
 end Labels
 
 variable (k : Type t) [Field k] [∀ X Y : B, Linear k (X ⟶ Y)]
-    [FiniteSemisimple k B] {G : MonoidStructure B}
+    [FinitePresemisimple k B] {G : MonoidStructure B}
 
 section Enumeration
 variable (G : MonoidStructure B) (x : E → Edge B)
@@ -132,3 +132,17 @@ theorem partition_factor :
 
 end Geometry
 end CatLib.TwoCategory.StateSum.TenJ
+
+namespace CatLib.TwoCategory.StateSum
+open CategoryTheory Bicategory Gray
+
+/-- The surface supplies the object duals in the prefusion hypothesis
+of Douglas–Reutter, Definition 3.3.12. -/
+theorem Surface.isPrefusion {B : Type*} [Bicategory B] [Strict B]
+    {G : MonoidStructure B} (S : Surface G) {k : Type*} [Field k]
+    [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)]
+    [FinitePresemisimple k B] [SimpleObject G.unit] (lin : TensorLinear k G) :
+    IsPrefusion k G :=
+  ⟨inferInstance, lin, S.hasDuals, inferInstance⟩
+
+end CatLib.TwoCategory.StateSum

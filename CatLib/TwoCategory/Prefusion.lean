@@ -16,7 +16,7 @@ open CategoryTheory
 
 /-- Finite local semisimplicity, adjoints, decomposition of each object
 and a finite family meeting all equivalence classes of simple objects. -/
-structure FinitePresemisimple (k : Type*) [Field k] (B : Type*) [Bicategory B]
+class FinitePresemisimple (k : Type*) [Field k] (B : Type*) [Bicategory B]
     [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)] : Prop
     extends LocallyFiniteSemisimple k B, HasAdjoints B where
   decomposition : HasSimpleDecompositions B
@@ -28,7 +28,7 @@ variable {k : Type*} [Field k] {B : Type*} [Bicategory B]
 /-- Isolate Cauchy completeness from the local and finiteness properties. -/
 theorem finiteSemisimple_iff :
     FiniteSemisimple k B ↔ FinitePresemisimple k B ∧ CauchyComplete B :=
-  ⟨fun h => ⟨⟨h.toLocallyFiniteSemisimple, h.toHasAdjoints, h.decomposition, h.finiteSimples⟩,
+  ⟨fun h => ⟨{ h with decomposition := h.decomposition, finiteSimples := h.finiteSimples },
     h.complete⟩, fun ⟨h,c⟩ => { h with complete := c }⟩
 
 namespace Gray
@@ -55,4 +55,11 @@ theorem IsPrefusion.fusion (h : IsPrefusion k G) (c : CauchyComplete B) : IsFusi
   ⟨⟨finiteSemisimple_iff.mpr ⟨h.finite,c⟩, h.linear, h.rigid⟩, h.simple⟩
 
 end Gray
+
+/-- Finite semisimplicity supplies every presemisimple hypothesis,
+without using the splitting or direct sum existence fields. -/
+instance (priority := low) FiniteSemisimple.toFinitePresemisimple
+    [h : FiniteSemisimple k B] : FinitePresemisimple k B :=
+  (finiteSemisimple_iff.mp h).1
+
 end CatLib.TwoCategory

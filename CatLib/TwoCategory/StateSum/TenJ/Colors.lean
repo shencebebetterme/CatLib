@@ -1,7 +1,7 @@
 module
 
 public import CatLib.TwoCategory.StateSum.TenJ.Spherical
-public import CatLib.TwoCategory.Structural.Dimension.Basic
+public import CatLib.TwoCategory.Structural.Dimension.Presemisimple
 
 /-! # The skeletal colours and local normalization factors
 
@@ -27,7 +27,7 @@ def edgeSetoid (B : Type u) [Bicategory.{w,v} B] [∀ X Y : B, Abelian (X ⟶ Y)
   iseqv := ⟨fun X => ⟨Bicategory.Equivalence.id X.val⟩,
     fun h => h.map reverse, fun h g => ⟨chain h.some g.some⟩⟩
 
-/-- The skeletal edge colours of a finite semisimple 2-category. -/
+/-- The skeletal edge colours of a finite presemisimple 2-category. -/
 def Edge (B : Type u) [Bicategory.{w,v} B] [∀ X Y : B, Abelian (X ⟶ Y)] :=
   Quotient (edgeSetoid B)
 
@@ -56,10 +56,10 @@ theorem finite (fin : FiniteSimpleObjects B) : Finite (Edge B) := by
   obtain ⟨i,e⟩ := s x.obj inferInstance
   exact ⟨i, ((of_eq_iff _ _).2 e).trans (of_obj x)⟩
 
-variable (k : Type t) [Field k] [∀ X Y : B, Linear k (X ⟶ Y)] [FiniteSemisimple k B]
+variable (k : Type t) [Field k] [∀ X Y : B, Linear k (X ⟶ Y)] [FinitePresemisimple k B]
 
 @[instance_reducible] def fintype : Fintype (Edge B) :=
-  @Fintype.ofFinite (Edge B) (finite (FiniteSemisimple.finiteSimples (k := k)))
+  @Fintype.ofFinite (Edge B) (finite (FinitePresemisimple.finiteSimples (k := k)))
 
 /-- Connected component of the chosen representative. -/
 def component (x : Edge B) := componentOf k x.obj

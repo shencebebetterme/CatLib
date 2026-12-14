@@ -108,7 +108,7 @@ open CategoryTheory Bicategory Gray
 universe w v u t
 variable (k : Type t) [Field k] [IsAlgClosed k] [CharZero k]
     {B : Type u} [Bicategory.{w,v} B] [Strict B] [∀ X Y : B, Abelian (X ⟶ Y)]
-    [∀ X Y : B, Linear k (X ⟶ Y)] [FiniteSemisimple k B]
+    [∀ X Y : B, Linear k (X ⟶ Y)] [FinitePresemisimple k B]
     {G : MonoidStructure B} [SimpleObject G.unit] (S : Surface G) (lin : TensorLinear k G)
 
 /-- Compute a normalized categorical sum from a presentation alone.

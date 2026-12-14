@@ -1,7 +1,7 @@
 module
 
 public import CatLib.TwoCategory.StateSum.TenJ.Expansion
-public import CatLib.TwoCategory.StateSum.Pivotal.Caps
+public import CatLib.TwoCategory.StateSum.Pivotal.Automatic
 
 /-! # Distinguishing the two trace comparisons in Douglas–Reutter
 
@@ -64,8 +64,8 @@ variable {k : Type t} [Field k] [∀ X Y : B, Abelian (X ⟶ Y)]
     [∀ X Y : B, Linear k (X ⟶ Y)] [FiniteSemisimple k B] [SimpleObject G.unit]
 
 include S in
-/-- The ambient assumptions of the normalized sum imply the existing
-Gray fusion predicate. No spherical trace comparison is used here. -/
+/-- With finite semisimplicity the surface and tensor data imply fusion.
+No spherical trace comparison is used here. -/
 theorem isFusion (lin : TensorLinear k G) : IsFusion k G :=
   ⟨⟨inferInstance,lin,S.hasDuals⟩,inferInstance⟩
 
@@ -95,7 +95,7 @@ theorem Network.actionAt_eq (h : S.FourClosures)
   simp only [actionAt, completeAction, S.evaluate_eq h, Bool.false_eq_true, ↓reduceIte]
 end
 
-variable [CharZero k] [FiniteSemisimple k B] {E : Type*} {T : E × E × E → Type*}
+variable [CharZero k] [FinitePresemisimple k B] {E : Type*} {T : E × E × E → Type*}
     [Fintype E] [∀ a, Fintype (T a)] (K : Geometry T ι σ)
 
 /-- Simple identity tests suffice for an expansion with an arbitrary
@@ -113,6 +113,23 @@ theorem Geometry.partition_four_closures
   let := colorFintype k G T
   have all : S.FourClosures := (S.fourClosures_iff k lin).mpr test
   have hs : S.Spherical := (S.fourClosures_iff_spherical_and_cut.mp all).1
+  rw [K.partition_expansion k S lin hs b (fun _ _ => false)]
+  simp only [Network.actionAt_eq S k lin _ all]
+
+/-- A pivotal prefusion input computes the normalized sum with arbitrary
+local cuts. Even the basis indices of the complete state may enter the
+choice of cut. The circular, adjoint and nesting laws imply sphericality. -/
+theorem Geometry.partition_pivotal (t : S.PivotalTraceData)
+    {κ : Coloring G T → ι → Type*} [∀ c i, Fintype (κ c i)]
+    (b : ∀ c i, Module.Basis (κ c i) k ((K.network G c.1 c.2).tetra i).Pos)
+    (cut : ∀ c : Coloring G T, (∀ i, κ c i) → σ → Surface.Closure) :
+    letI := colorFintype k G T
+    K.partition k S lin = ∑ c : Coloring G T, ∑ a : ∀ i, κ c i,
+      K.weight k S lin c.1 c.2 * (K.network G c.1 c.2).actionAt S k lin (b c) (cut c a) a := by
+  let := colorFintype k G T
+  have all : S.FourClosures := t.fourClosures k lin
+    (FinitePresemisimple.decomposition (k := k)) (FinitePresemisimple.finiteSimples (k := k))
+  have hs := (S.fourClosures_iff_spherical_and_cut.mp all).1
   rw [K.partition_expansion k S lin hs b (fun _ _ => false)]
   simp only [Network.actionAt_eq S k lin _ all]
 

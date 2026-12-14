@@ -6,7 +6,9 @@ The reference is Douglas–Reutter, [*Fusion 2-categories and a state-sum invari
 
 ## Evaluating a finite diagram
 
-For `K : Geometry T ι σ`, use `K.partition k S h`. Here `G` is a Gray monoid on a strict bicategory `B`, `S : Surface G` specifies planar adjunctions and compatible duality data, and `h : Gray.TensorLinear k G`. The normalized sum uses finite semisimplicity of `B`, simplicity of the tensor unit, and an algebraically closed field `k` of characteristic zero. The front-closure expression is defined before imposing `S.Spherical`. The theorem `Geometry.partition_expansion` uses that extra condition to allow a different choice of front or back **source** closure at every 4-simplex for each colouring. To change both the cut and the side, use [`Geometry.partition_four_closures`](Closure.lean). It assumes all four traces agree on the identity 2-cells of simple 1-morphisms. The dual bases still come from the front pairing. `Surface.fourClosures_iff_spherical_and_cut` separates the two comparisons.
+For `K : Geometry T ι σ`, use `K.partition k S h`. Here `G` is a Gray monoid on a strict bicategory `B`, `S : Surface G` specifies planar adjunctions and compatible duality data, and `h : Gray.TensorLinear k G`. The normalized sum uses [finite presemisimplicity](../../Prefusion.lean) of `B`, simplicity of the tensor unit, and an algebraically closed field `k` of characteristic zero. Each object has a simple decomposition. The sum requires neither arbitrary finite sums of objects nor splittings of condensation monads. Given `p : Gray.IsPrefusion k G`, install `letI := p.finite` and `letI := p.simple` and use `K.partition k S p.linear`. The converse [`S.isPrefusion h`](Partition.lean) obtains the object duals from `S`.
+
+The front-closure expression is defined before imposing `S.Spherical`. The theorem `Geometry.partition_expansion` uses that extra condition to allow a different choice of front or back **source** closure at every 4-simplex for each colouring. To change both the cut and the side, use [`Geometry.partition_four_closures`](Closure.lean). It assumes all four traces agree on the identity 2-cells of simple 1-morphisms. The dual bases still come from the front pairing. `Surface.fourClosures_iff_spherical_and_cut` separates the two comparisons. Given [`S.PivotalTraceData`](../Pivotal/Automatic.lean), `Geometry.partition_pivotal` derives the trace tests and permits the cut to depend on the complete state, including its basis indices.
 
 A finite incidence array supplies the following data.
 
@@ -63,9 +65,9 @@ Face, Product → Global → Double → Geometry
 Symbol → Module
 Global, Pivotal.Front → Front
 Front, Module, Pivotal.Surface → Spherical
-Spherical, Structural.Dimension.Basic → Colors
+Spherical, Structural.Dimension.Presemisimple → Colors
 Colors, Geometry → Partition → Expansion
 Partition, Structural.Dimension.Bounds, Local.TrivialComponent → RankOne
-Expansion, Pivotal.Caps → Closure
+Expansion, Pivotal.Automatic → Closure
 Expansion, RankOne → Examples
 ```

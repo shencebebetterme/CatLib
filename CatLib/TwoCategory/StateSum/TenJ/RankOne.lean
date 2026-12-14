@@ -21,7 +21,7 @@ set_option backward.isDefEq.respectTransparency false
 universe w v u t
 variable {B : Type u} [Bicategory.{w,v} B] [∀ X Y : B, Abelian (X ⟶ Y)]
     (k : Type t) [Field k] [IsAlgClosed k] [∀ X Y : B, Linear k (X ⟶ Y)]
-    [FiniteSemisimple k B] (one : ∀ X : B, SimpleObject X → Subsingleton (SimpleClass (X ⟶ X)))
+    [FinitePresemisimple k B] (one : ∀ X : B, SimpleObject X → Subsingleton (SimpleClass (X ⟶ X)))
 
 include one
 
