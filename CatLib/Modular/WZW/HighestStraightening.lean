@@ -29,6 +29,18 @@ theorem highestVector_binomial (i : Fin t.rank) (n : ℕ) :
       quantumChoose ((t.quantumDatum k).param i) (a.val i) n • a.highestVector :=
   Lusztig.highestVector_binomial _ _ i (a.coord_factorial_ne_zero i) n
 
+theorem highestVector_string (i : Fin t.rank) (n r : ℕ) (hr : n+r ≤ a.val i) :
+    a.highestQuotient.ρ (dp (t.quantumDatum k) .pos i r)
+      (a.highestQuotient.ρ (dp (t.quantumDatum k) .neg i (n+r)) a.highestVector) =
+      quantumChoose ((t.quantumDatum k).param i) (a.val i - n) r •
+        a.highestQuotient.ρ (dp (t.quantumDatum k) .neg i n) a.highestVector :=
+  Lusztig.highestVector_string _ _ i (a.coord_factorial_ne_zero i) n r hr
+
+theorem highestVector_string_independent (hv : a.highestVector ≠ 0) (i : Fin t.rank) :
+    LinearIndependent ℂ (fun r : Fin (a.val i+1) =>
+      a.highestQuotient.ρ (dp (t.quantumDatum k) .neg i r) a.highestVector) :=
+  Lusztig.highestVector_string_independent _ _ hv i (a.coord_factorial_ne_zero i)
+
 /-- The negative half generates the universal quotient. -/
 theorem highestVector_cyclic_negative (y : a.highestQuotient.V) :
     ∃ f ∈ rootPart (t.quantumDatum k) .neg, a.highestQuotient.ρ f a.highestVector = y :=
@@ -40,6 +52,22 @@ theorem highest_binomial (hx : a.IsHighest X x) (i : Fin t.rank) (n : ℕ) :
     X.ρ (toralBinomial (t.quantumDatum k) i 0 n) x =
       quantumChoose ((t.quantumDatum k).param i) (a.val i) n • x :=
   hx.binomial _ _ i (a.coord_factorial_ne_zero i) n
+
+theorem highest_string (hx : a.IsHighest X x) (i : Fin t.rank) (n r : ℕ)
+    (hr : n+r ≤ a.val i) :
+    X.ρ (dp (t.quantumDatum k) .pos i r) (X.ρ (dp (t.quantumDatum k) .neg i (n+r)) x) =
+      quantumChoose ((t.quantumDatum k).param i) (a.val i - n) r •
+        X.ρ (dp (t.quantumDatum k) .neg i n) x :=
+  hx.raise_string _ _ i (a.coord_factorial_ne_zero i) n r hr
+
+theorem highest_string_independent (hx : a.IsHighest X x) (hne : x ≠ 0) (i : Fin t.rank) :
+    LinearIndependent ℂ (fun r : Fin (a.val i+1) => X.ρ (dp (t.quantumDatum k) .neg i r) x) :=
+  hx.string_independent _ _ hne i (a.coord_factorial_ne_zero i)
+
+/-- Exact string length for every nonzero highest vector at a WZW level. -/
+theorem lowering_eq_zero_iff (hx : a.IsHighest X x) (hne : x ≠ 0) (i : Fin t.rank) (r : ℕ) :
+    X.ρ (dp (t.quantumDatum k) .neg i r) x = 0 ↔ a.val i < r :=
+  hx.lowering_eq_zero_iff _ _ hne i (a.coord_factorial_ne_zero i) r
 
 /-- The full orbit of a bounded highest vector equals its orbit under divided
 lowering operators and their linear combinations. -/

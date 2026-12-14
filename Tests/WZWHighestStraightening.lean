@@ -18,6 +18,14 @@ example (X : FiniteModuleRep ℂ (t.restricted k)) (x : X.V) (hx : a.IsHighest X
   obtain ⟨r,rfl⟩ := cyclic y
   exact a.negative_action hx r
 
+example (X : FiniteModuleRep ℂ (t.restricted k)) (x : X.V) (hx : a.IsHighest X x)
+    (hne : x ≠ 0) (i : Fin t.rank) :
+    X.ρ (dp (t.quantumDatum k) .neg i (a.val i)) x ≠ 0 :=
+  mt (a.lowering_eq_zero_iff hx hne i _).mp (lt_irrefl _)
+
 #print axioms Weight.highestVector_binomial
 #print axioms Weight.highestVector_cyclic_negative
 #print axioms Weight.negative_action
+#print axioms Weight.highest_string
+#print axioms Weight.highest_string_independent
+#print axioms Weight.lowering_eq_zero_iff

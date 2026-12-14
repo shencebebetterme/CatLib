@@ -57,34 +57,56 @@ private theorem diagonal (i : ι) (t : ℕ) :
     rw [mem_range] at hj
     rw [map_mul, Module.End.mul_apply, highestVector_pos D a i _ (by omega), map_zero]
 
-private theorem diagonal_pow (i : ι) (t : ℕ) (ht : t ≤ a i) :
-    quantumFactorial (D.param i) (a i - t) •
-      ρ (dp D .pos i 1 ^ t) (ρ (dp D .neg i t) v₀) =
-      quantumFactorial (D.param i) (a i) • v₀ := by
+private theorem string_pow (i : ι) (n t : ℕ) (ht : n+t ≤ a i) :
+    quantumFactorial (D.param i) (a i - (n+t)) •
+      ρ (dp D .pos i 1 ^ t) (ρ (dp D .neg i (n+t)) v₀) =
+      quantumFactorial (D.param i) (a i - n) • ρ (dp D .neg i n) v₀ := by
   induction t with
   | zero => simp
   | succ t ih =>
-    rw [pow_succ, map_mul, Module.End.mul_apply, highestVector_raise, map_smul, smul_smul,
-      ← Nat.cast_sub (show t ≤ a i by omega),
-      show a i - t = a i - (t+1) + 1 by omega, ← quantumFactorial_succ,
-      ← show a i - t = a i - (t+1) + 1 by omega]
+    rw [← add_assoc, pow_succ, map_mul, Module.End.mul_apply, highestVector_raise, map_smul,
+      smul_smul, ← Nat.cast_sub (show n+t ≤ a i by omega),
+      show a i - (n+t) = a i - (n+t+1) + 1 by omega, ← quantumFactorial_succ,
+      ← show a i - (n+t) = a i - (n+t+1) + 1 by omega]
     exact ih (by omega)
+
+private theorem factorial_sub_ne_zero (q : kˣ) {m n : ℕ}
+    (h : quantumFactorial q m ≠ 0) (hn : n ≤ m) : quantumFactorial q (m-n) ≠ 0 := by
+  rw [← quantumChoose_mul_factorials q m n hn, mul_ne_zero_iff, mul_ne_zero_iff] at h
+  exact h.2.2
+
+/-- Gaussian action on the entire simple-root string, including the two endpoints. -/
+theorem highestVector_string (i : ι) (hi : quantumFactorial (D.param i) (a i) ≠ 0)
+    (n t : ℕ) (ht : n+t ≤ a i) :
+    ρ (dp D .pos i t) (ρ (dp D .neg i (n+t)) v₀) =
+      quantumChoose (D.param i) (a i - n) t • ρ (dp D .neg i n) v₀ := by
+  have e := string_pow D a i n t ht
+  rw [ordinary_pow, map_smul, LinearMap.smul_apply, smul_smul, mul_comm, ← Nat.sub_sub] at e
+  have hc := quantumChoose_mul_factorials (D.param i) (a i - n) t (by omega)
+  have hn := factorial_sub_ne_zero _ hi (show n ≤ a i by omega)
+  rw [← hc, mul_ne_zero_iff] at hn
+  apply smul_right_injective _ hn.2
+  dsimp only
+  rw [e, smul_smul, mul_comm, hc]
 
 /-- All unshifted toral binomials act by the specialized Gaussian coefficients. -/
 theorem highestVector_binomial (i : ι) (hi : quantumFactorial (D.param i) (a i) ≠ 0) (t : ℕ) :
     ρ (toralBinomial D i 0 t) v₀ = quantumChoose (D.param i) (a i) t • v₀ := by
   rw [← diagonal]
   by_cases h : t ≤ a i
-  · have e := diagonal_pow D a i t h
-    rw [ordinary_pow, map_smul, LinearMap.smul_apply, smul_smul, mul_comm] at e
-    have hc := quantumChoose_mul_factorials (D.param i) (a i) t h
-    have hn := (mul_ne_zero_iff.mp (hc.symm ▸ hi : quantumChoose (D.param i) (a i) t *
-      (quantumFactorial (D.param i) t * quantumFactorial (D.param i) (a i - t)) ≠ 0)).2
-    apply smul_right_injective _ hn
-    dsimp only
-    rw [e, smul_smul, mul_comm, hc]
+  · simpa using highestVector_string D a i hi 0 t (by omega)
   · rw [highestVector_neg D a i _ (lt_of_not_ge h), map_zero,
       quantumChoose_eq_zero _ (lt_of_not_ge h), zero_smul]
+
+theorem BoundedHighest.raise_string {X : FiniteModuleRep k S} {x : X.V}
+    (hx : BoundedHighest D a X x) (i : ι) (hi : quantumFactorial (D.param i) (a i) ≠ 0)
+    (n t : ℕ) (ht : n+t ≤ a i) :
+    X.ρ (dp D .pos i t) (X.ρ (dp D .neg i (n+t)) x) =
+      quantumChoose (D.param i) (a i - n) t • X.ρ (dp D .neg i n) x := by
+  have h := congrArg (ModuleRep.linear (highestLift D a hx)).hom
+    (highestVector_string D a i hi n t ht)
+  rw [ModuleRep.comm, ModuleRep.comm, map_smul, ModuleRep.comm, highestLift_vector] at h
+  exact h
 
 theorem BoundedHighest.binomial {X : FiniteModuleRep k S} {x : X.V} (hx : BoundedHighest D a X x)
     (i : ι) (hi : quantumFactorial (D.param i) (a i) ≠ 0) (t : ℕ) :
@@ -93,6 +115,68 @@ theorem BoundedHighest.binomial {X : FiniteModuleRep k S} {x : X.V} (hx : Bounde
     (highestVector_binomial D a i hi t)
   rw [ModuleRep.comm, map_smul, highestLift_vector] at h
   exact h
+
+private theorem string_independent {M : Type*} [AddCommGroup M] [Module k M] {m : ℕ}
+    (q : kˣ) (hq : quantumFactorial q m ≠ 0) {x : M} (hx : x ≠ 0)
+    (v : ℕ → M) (e : ℕ → Module.End k M)
+    (diag : ∀ t, t ≤ m → e t (v t) = quantumChoose q m t • x)
+    (vanish : ∀ t j, j < t → e t (v j) = 0) :
+    LinearIndependent k (fun t : Fin (m+1) => v t) := by
+  classical
+  refine Fintype.linearIndependent_iff.mpr fun c hc j => ?_
+  by_contra hj
+  let s := univ.filter fun t => c t ≠ 0
+  have hs : s.Nonempty := ⟨j, mem_filter.mpr ⟨mem_univ _,hj⟩⟩
+  let r := s.max' hs
+  have hr : c r ≠ 0 := (mem_filter.mp (max'_mem s hs)).2
+  have hm : r.val ≤ m := Nat.le_of_lt_succ r.isLt
+  have h := congrArg (e r) hc
+  simp only [map_sum, map_smul, map_zero] at h
+  rw [sum_eq_single_of_mem r (mem_univ _)] at h
+  · rw [diag r hm] at h
+    rw [← quantumChoose_mul_factorials q m r hm, mul_ne_zero_iff] at hq
+    exact (smul_ne_zero hr (smul_ne_zero hq.1 hx)) h
+  · intro t _ ht
+    by_cases ht' : c t = 0
+    · rw [ht', zero_smul]
+    have htr : t ≤ r := le_max' s t (mem_filter.mpr ⟨mem_univ _,ht'⟩)
+    rw [vanish _ _ (Fin.lt_def.mp (lt_of_le_of_ne htr ht)), smul_zero]
+
+/-- The lowering string is independent whenever the universal highest vector is nonzero. -/
+theorem highestVector_string_independent (hv : v₀ ≠ 0) (i : ι)
+    (hi : quantumFactorial (D.param i) (a i) ≠ 0) :
+    LinearIndependent k (fun t : Fin (a i+1) => ρ (dp D .neg i t) v₀) := by
+  refine string_independent (D.param i) hi hv (fun t => ρ (dp D .neg i t) v₀)
+    (fun t => ρ (dp D .pos i t)) ?_ ?_
+  · intro t _
+    exact (diagonal D a i t).trans (highestVector_binomial D a i hi t)
+  · intro t j hj
+    rw [← Module.End.mul_apply, ← map_mul, dp_straightening, min_eq_right hj.le,
+      map_sum, LinearMap.sum_apply]
+    refine sum_eq_zero fun l hl => ?_
+    rw [mem_range] at hl
+    rw [map_mul, Module.End.mul_apply, highestVector_pos D a i _ (by omega), map_zero]
+
+/-- Divided lowering gives an independent string of exactly the prescribed length. -/
+theorem BoundedHighest.string_independent {X : FiniteModuleRep k S} {x : X.V}
+    (hx : BoundedHighest D a X x) (hne : x ≠ 0) (i : ι)
+    (hi : quantumFactorial (D.param i) (a i) ≠ 0) :
+    LinearIndependent k (fun t : Fin (a i+1) => X.ρ (dp D .neg i t) x) := by
+  refine Lusztig.string_independent (D.param i) hi hne (fun t => X.ρ (dp D .neg i t) x)
+    (fun t => X.ρ (dp D .pos i t)) ?_ ?_
+  · intro t ht
+    simpa using hx.raise_string D a i hi 0 t (by omega)
+  · exact fun _ _ h => hx.toHighest.dp_action_zero D i h
+
+theorem BoundedHighest.lowering_eq_zero_iff {X : FiniteModuleRep k S} {x : X.V}
+    (hx : BoundedHighest D a X x) (hne : x ≠ 0) (i : ι)
+    (hi : quantumFactorial (D.param i) (a i) ≠ 0) (r : ℕ) :
+    X.ρ (dp D .neg i r) x = 0 ↔ a i < r := by
+  refine ⟨fun h => lt_of_not_ge fun hr => ?_, hx.lower i r⟩
+  have he := hx.raise_string D a i hi 0 r (by omega)
+  rw [zero_add, h, map_zero, Nat.sub_zero, dp_zero, map_one, Module.End.one_apply] at he
+  rw [← quantumChoose_mul_factorials (D.param i) (a i) r hr, mul_ne_zero_iff] at hi
+  exact (smul_ne_zero hi.1 hne) he.symm
 
 /-- Pascal recurrence after specialization, valid at singular orders. -/
 theorem toralBinomial_step (i : ι) (c : ℤ) (t : ℕ) :
