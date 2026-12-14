@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Frobenius.AdjointTrace
 public import CatLib.FusionCategory.Frobenius.ArrowBounds
 public import CatLib.FusionCategory.Frobenius.BalancedEquations
 public import CatLib.FusionCategory.Frobenius.BalancedPair
@@ -18,6 +19,7 @@ public import CatLib.FusionCategory.Frobenius.BoundedGerms
 public import CatLib.FusionCategory.Frobenius.BoundedRigidity
 public import CatLib.FusionCategory.Frobenius.BraidAction
 public import CatLib.FusionCategory.Frobenius.BraidBound
+public import CatLib.FusionCategory.Frobenius.BraidDeterminant
 public import CatLib.FusionCategory.Frobenius.BraidEntry
 public import CatLib.FusionCategory.Frobenius.BraidInputs
 public import CatLib.FusionCategory.Frobenius.BraidPadding
@@ -89,6 +91,7 @@ public import CatLib.FusionCategory.Frobenius.ContractionSlots
 public import CatLib.FusionCategory.Frobenius.ContractionStep
 public import CatLib.FusionCategory.Frobenius.ContractionWiring
 public import CatLib.FusionCategory.Frobenius.CoordinateTrace
+public import CatLib.FusionCategory.Frobenius.CrossingPeriod
 public import CatLib.FusionCategory.Frobenius.CutBasis
 public import CatLib.FusionCategory.Frobenius.CutCoherence
 public import CatLib.FusionCategory.Frobenius.CutComparison
@@ -181,6 +184,7 @@ public import CatLib.FusionCategory.Frobenius.GradedDuality
 public import CatLib.FusionCategory.Frobenius.GradedHomology
 public import CatLib.FusionCategory.Frobenius.GradedSource
 public import CatLib.FusionCategory.Frobenius.GradedTwist
+public import CatLib.FusionCategory.Frobenius.HighAdjoint
 public import CatLib.FusionCategory.Frobenius.HighComparison
 public import CatLib.FusionCategory.Frobenius.HighInterval
 public import CatLib.FusionCategory.Frobenius.HighPureCharacters
@@ -330,6 +334,7 @@ public import CatLib.FusionCategory.Frobenius.PullDualJoin
 public import CatLib.FusionCategory.Frobenius.PullFrames
 public import CatLib.FusionCategory.Frobenius.PullOperations
 public import CatLib.FusionCategory.Frobenius.PullRibbon
+public import CatLib.FusionCategory.Frobenius.PureBraid
 public import CatLib.FusionCategory.Frobenius.PureCrossings
 public import CatLib.FusionCategory.Frobenius.PureDualBounds
 public import CatLib.FusionCategory.Frobenius.PureDualLift

@@ -105,6 +105,7 @@ end
 #print axioms Palcoux.theorem11_of_modular_spectrum
 #print axioms Palcoux.theorem11_of_proposition41
 #print axioms Palcoux.theorem11_of_highPure
+#print axioms Palcoux.theorem11_of_adjoint
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -789,6 +790,17 @@ end
 #print axioms Palcoux.proposition41_iff
 #print axioms Palcoux.highPure_iff
 #print axioms Palcoux.central_bounds_of_highPure
+#print axioms ArtinBraid.pure_eq
+#print axioms ArtinBraid.scalar_exponent
+#print axioms Alexander.twist_level
+#print axioms ColoredBraid.double_period
+#print axioms ColoredBraid.colored_period
+#print axioms ColoredBraid.determinant_period
+#print axioms ColoredBraid.finite_determinant
+#print axioms ColoredBraid.finite_determinant_subspace
+#print axioms integral_of_paired_traces
+#print axioms integral_of_conjugation
+#print axioms ColoredBraid.adjoint_iff
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

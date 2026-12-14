@@ -118,6 +118,16 @@ theorem theorem11_of_highPure (h : HighPure) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   theorem11_of_proposition41 s X u (highPure_iff.mp h)
 
+/-- It also suffices to have integrality on the endomorphism blocks
+of (4.1). Finite determinant image follows from the balancing law. -/
+theorem theorem11_of_adjoint
+    (h : ∀ (D : Type 1) [Category.{0} D] [FusionCategory ℂ D] [BraidedCategory D]
+      [Fintype (SimpleClass D)] (r : RibbonStructure D), r.IsModular ℂ →
+        ColoredBraid.HighAdjoint (SimpleClass.rep (C := D))) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  theorem11_of_highPure s X u fun D _ _ _ _ r hr =>
+    ColoredBraid.pure_of_adjoint _ r (h D r hr)
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -857,6 +867,17 @@ representing object and central action. The scalar lifts follow from
 #check Palcoux.proposition41_iff
 #check Palcoux.highPure_iff
 #check Palcoux.central_bounds_of_highPure
+#check ArtinBraid.pure_eq
+#check ArtinBraid.scalar_exponent
+#check Alexander.twist_level
+#check ColoredBraid.double_period
+#check ColoredBraid.colored_period
+#check ColoredBraid.determinant_period
+#check ColoredBraid.finite_determinant
+#check ColoredBraid.finite_determinant_subspace
+#check integral_of_paired_traces
+#check integral_of_conjugation
+#check ColoredBraid.adjoint_iff
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

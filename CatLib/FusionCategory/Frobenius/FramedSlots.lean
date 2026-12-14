@@ -20,9 +20,8 @@ variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C]
 
 def twist (X : C) : Aut X := ⟨r.θ.app X⟩
 
-theorem twist_torsion (X : C) : IsOfFinOrder (twist r X) := by
-  let := SimpleClass.fintype ℂ C
-  refine isOfFinOrder_iff_pow_eq_one.mpr ⟨ribbonTwistLevel r,ribbonTwistLevel_pos r,?_⟩
+theorem twist_level [Fintype (SimpleClass C)] (X : C) :
+    twist r X ^ ribbonTwistLevel r = 1 := by
   apply Aut.ext
   apply Iso.ext
   apply hom_ext_from_simple ℂ
@@ -39,6 +38,11 @@ theorem twist_torsion (X : C) : IsOfFinOrder (twist r X) := by
         Linear.smul_comp,e,smul_smul,pow_succ]
   rw [step,(ribbonTwistLevel_dvd_iff r _).mp (dvd_refl _),one_smul]
   exact (Category.comp_id f).symm
+
+theorem twist_torsion (X : C) : IsOfFinOrder (twist r X) := by
+  let := SimpleClass.fintype ℂ C
+  exact isOfFinOrder_iff_pow_eq_one.mpr
+    ⟨ribbonTwistLevel r,ribbonTwistLevel_pos r,twist_level r X⟩
 
 def frames (T : C) : Slots T := fun X =>
   if h : Nonempty (Retract X T) then
