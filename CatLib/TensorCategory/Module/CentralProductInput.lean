@@ -40,18 +40,6 @@ local notation "Fm" m:max => J.toFunctor.obj m
 local notation "Gn" n:max => L.toFunctor.obj n
 local notation "B'" => B.precompose J.asRight.toFunctor L.toFunctor
 
-/-- Compute the left lineator on the changed pairing. -/
-theorem precompose_left (X : C) (m : M') (n : N') :
-    ((A.precompose J L).leftIso X m n).hom =
-      (A.leftIso X (Fm m) (Gn n)).hom ≫ (B.first (Gn n)).map (μₗ T X m) :=
-  (A.pull_left J L n).choose_spec X m
-
-/-- Compute the right lineator on the changed pairing. -/
-theorem precompose_right (m : M') (n : N') (Y : E) :
-    ((A.precompose J L).rightIso m n Y).hom =
-      (A.rightIso (Fm m) (Gn n) Y).hom ≫ (B.second (Fm m)).map (μₗ U (mop Y) n) :=
-  (A.pull_right J L m).choose_spec n Y
-
 variable {F : Center C ⥤ Center D} {G : Center D ⥤ Center E} [F.Monoidal] [G.Monoidal]
     {e : CentralTranslationComparison M (F ⋙ CenterOpposite.functor D)}
     {d : CentralTranslationComparison N (G ⋙ CenterOpposite.functor E)}
