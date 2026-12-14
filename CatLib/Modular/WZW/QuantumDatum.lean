@@ -1,8 +1,9 @@
 module
 
 public import CatLib.Modular.WZW.Dynkin
-public import CatLib.Models.SlTwo.WeylString
+public import CatLib.HopfAlgebra.Coalgebra
 public import CatLib.HopfAlgebra.Quantum.DrinfeldJimbo
+public import Mathlib.RingTheory.RootsOfUnity.Complex
 
 /-! # Drinfeld–Jimbo parameters at integral WZW levels
 
@@ -90,8 +91,11 @@ def q (t : DynkinType) (k : ℕ) : ℂˣ :=
 
 theorem orderOf_q_sq (t : DynkinType) (k : ℕ) :
     orderOf ((t.q k : ℂ) ^ 2) = t.lacing * (k + t.dualCoxeter) := by
-  exact SlTwo.orderOf_weylParameter_sq _ (Nat.mul_pos t.lacing_pos
-    (Nat.add_pos_right k t.dualCoxeter_pos)).ne'
+  let m := t.lacing * (k + t.dualCoxeter)
+  have hm : 0 < m := Nat.mul_pos t.lacing_pos (Nat.add_pos_right k t.dualCoxeter_pos)
+  change orderOf (Complex.exp (Real.pi * Complex.I / m) ^ 2) = m
+  rw [sq, ← Complex.exp_add, ← two_mul, ← mul_div_assoc, ← mul_assoc]
+  exact (Complex.isPrimitiveRoot_exp m hm.ne').eq_orderOf.symm
 
 /-- Order of the squared parameter at a simple root. -/
 theorem orderOf_param_sq (t : DynkinType) (k : ℕ) (i : Fin t.rank) :
@@ -135,8 +139,13 @@ The denominator of the first vanishing divided power depends on root length. -/
 theorem quantumInteger_eq_zero_iff (t : DynkinType) (k : ℕ) (i : Fin t.rank) (n : ℕ) :
     quantumInteger ℂ ((t.quantumDatum k).param i) n = 0 ↔
       t.lacing / t.d i * (k + t.dualCoxeter) ∣ n := by
+  let x := ((t.quantumDatum k).param i : ℂ)
+  have hx : x ≠ x⁻¹ := t.admissible k i
+  have hn : x ^ n ≠ 0 := pow_ne_zero _ ((t.quantumDatum k).param i).ne_zero
   rw [← t.orderOf_param_sq k i]
-  exact CatLib.quantumInteger_eq_zero_iff _ (t.admissible k i) n
+  change (x ^ (n : ℤ) - x ^ (-(n : ℤ))) / (x - x⁻¹) = 0 ↔ orderOf (x ^ 2) ∣ n
+  rw [div_eq_zero_iff, or_iff_left (sub_ne_zero.mpr hx), sub_eq_zero, zpow_neg,
+    zpow_natCast, orderOf_dvd_iff_pow_eq_one, pow_right_comm, pow_two, ← one_div, eq_div_iff hn]
 
 end
 end CatLib.WZW.DynkinType
