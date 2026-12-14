@@ -193,6 +193,7 @@ public import CatLib.FusionCategory.Frobenius.DualCoordinate
 public import CatLib.FusionCategory.Frobenius.DualDisk
 public import CatLib.FusionCategory.Frobenius.DualDiskAction
 public import CatLib.FusionCategory.Frobenius.DualFrames
+public import CatLib.FusionCategory.Frobenius.DualSemisimple
 public import CatLib.FusionCategory.Frobenius.EdgeResolution
 public import CatLib.FusionCategory.Frobenius.EmptyBoundary
 public import CatLib.FusionCategory.Frobenius.EndpointSigns
@@ -257,6 +258,7 @@ public import CatLib.FusionCategory.Frobenius.GeneratedCrossings
 public import CatLib.FusionCategory.Frobenius.GeneratedDuals
 public import CatLib.FusionCategory.Frobenius.GeneratedTwist
 public import CatLib.FusionCategory.Frobenius.GeneratorAction
+public import CatLib.FusionCategory.Frobenius.GeneratorSplitting
 public import CatLib.FusionCategory.Frobenius.GeneratorTest
 public import CatLib.FusionCategory.Frobenius.GradedCoherence
 public import CatLib.FusionCategory.Frobenius.GradedDuality
@@ -451,6 +453,7 @@ public import CatLib.FusionCategory.Frobenius.PureBraid
 public import CatLib.FusionCategory.Frobenius.PureCrossings
 public import CatLib.FusionCategory.Frobenius.PureDualBounds
 public import CatLib.FusionCategory.Frobenius.PureDualLift
+public import CatLib.FusionCategory.Frobenius.PureGeometry
 public import CatLib.FusionCategory.Frobenius.PureTransfer
 public import CatLib.FusionCategory.Frobenius.RadialPolynomial
 public import CatLib.FusionCategory.Frobenius.RealizeLimit
@@ -475,6 +478,7 @@ public import CatLib.FusionCategory.Frobenius.SignWitness
 public import CatLib.FusionCategory.Frobenius.SimpleColors
 public import CatLib.FusionCategory.Frobenius.SimpleExpressions
 public import CatLib.FusionCategory.Frobenius.SimpleSpectrum
+public import CatLib.FusionCategory.Frobenius.SimpleSplitting
 public import CatLib.FusionCategory.Frobenius.SliceSemisimple
 public import CatLib.FusionCategory.Frobenius.SliceTransport
 public import CatLib.FusionCategory.Frobenius.SlotBasis
@@ -560,6 +564,8 @@ public import CatLib.FusionCategory.Frobenius.TurnedCap
 public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.TwistSlide
 public import CatLib.FusionCategory.Frobenius.UnframedSplitting
+public import CatLib.FusionCategory.Frobenius.UniformAction
+public import CatLib.FusionCategory.Frobenius.UniformLayout
 public import CatLib.FusionCategory.Frobenius.UnitComparison
 public import CatLib.FusionCategory.Frobenius.UnitExpressions
 public import CatLib.FusionCategory.Frobenius.VacuumArrows

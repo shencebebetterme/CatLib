@@ -178,6 +178,13 @@ theorem theorem11_of_cuts (eg : Sphere.ConfigurationIntegrality)
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   theorem11_of_central_bounds s X u (central_bounds_of_cuts eg h)
 
+/-- The two cohomological inputs are separate from semisimplicity of
+ordinary pure braid actions on simple multiplicity spaces. -/
+theorem theorem11_of_pure_geometry (eg : Sphere.ConfigurationIntegrality)
+    (ss : PureSemisimplicity) (det : BoundaryDetection) (per : CoherentPeriods) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  theorem11_of_central_bounds s X u (central_bounds_of_pure_geometry eg ss det per)
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -1192,6 +1199,19 @@ representing object and central action. The scalar lifts follow from
 #check Disk.Slots.compare
 #check Disk.Slots.compare_dual
 #check Disk.Slots.of_plain
+#check Boundary.of_split_on_generators
+#check Disk.Slots.flat_action
+#check Disk.Slots.uniform_full
+#check Disk.Slots.plain_acts
+#check Disk.Slots.transfer_dual
+#check Disk.Slots.plain_split
+#check Boundary.dual_semisimple
+#check Disk.Slots.all_outputs
+#check Disk.Slots.repeated_of_pure
+#check Disk.Slots.cuts_of_pure
+#check Sphere.semisimple_of_pure
+#check Sphere.cuts_of_pure
+#check Palcoux.central_bounds_of_pure_geometry
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace
