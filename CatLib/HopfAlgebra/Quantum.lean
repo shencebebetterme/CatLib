@@ -11,7 +11,8 @@ public import CatLib.HopfAlgebra.Quantum.WeightRigid
 public import CatLib.HopfAlgebra.Quantum.WeightCyclic
 public import CatLib.HopfAlgebra.Quantum.WeightHighest
 public import CatLib.HopfAlgebra.Quantum.HighestString
-public import CatLib.HopfAlgebra.Quantum.WeylConjugation
+public import CatLib.HopfAlgebra.Quantum.WeylProduct
+public import CatLib.HopfAlgebra.Quantum.RankOneClebschGordan
 public import CatLib.HopfAlgebra.Quantum.TypeOne
 public import CatLib.HopfAlgebra.Quantum.IntegralSimple
 public import CatLib.HopfAlgebra.Quantum.CasimirTrace

@@ -15,6 +15,7 @@ example : Nat.card (SimpleClass (model (.A 2) 1).C) = 3 :=
   (model (.A 2) 1).rank.trans (by decide)
 
 example (k : ℕ) : Model (.A 1) k := model (.A 1) k
+example (k : ℕ) : Model (.A 1) k := Model.quantumRankOne k
 ```
 
 A [model](../../Models/WZW/Model.lean) supplies a modular category `m.C`, the bijection `m.labels` with its simple classes, representative lines `m.line a`, and the conformal twist on each line. Use `model? t k` to inspect availability. For variable ranks or levels the direct constructors avoid case analysis.
@@ -23,11 +24,12 @@ A [model](../../Models/WZW/Model.lean) supplies a modular category `m.C`, the bi
 | --- | --- | --- |
 | Every type at level zero | `Model.trivial t` | One simple. The normalized matrix is `[1]`. |
 | A₁ at every level | `Model.rankOne k` | Racah model, with equality of the normalized Kac–Peterson matrix and the tensor multiplicities. |
+| A₁ at every level | `Model.quantumRankOne k` | [Lusztig modules in the trace quotient](../../Models/WZW/A1Quantum.lean), with the same normalized matrix, dimensions, twists and multiplicities. |
 | Aₙ at level one | `Model.typeA n` for `[NeZero n]` | Pointed category on `ZMod (n+1)` with the carry cocycle, Casimir twist, and explicit Fourier matrix. The general Kac–Peterson comparison in this row is open beyond A₁. |
 | E₈ at level one | `Model.e8` | One simple, with the normalized matrix and tensor multiplicity checked. |
 | G₂ and F₄ at level one | `Model.g2`, `Model.f4` | Fibonacci and its reverse. The matrices and tensor multiplicities match the all-type formulas. |
 
-These models are constructed independently. An equivalence to the semisimplification of the specialized quantum group or to integrable affine modules is a separate theorem.
+The default A₁ model remains the Racah construction. The [quantum-group model](../../Models/WZW/A1QuantumModel.lean) is also available directly. An equivalence between these realizations or to integrable affine modules is a separate theorem.
 
 ## Data for every type and level
 
@@ -98,9 +100,11 @@ When both inputs are minuscule, [MinusculeTensor](MinusculeTensor.lean) identifi
 
 ### Braiding and the quotient
 
-The [Cartan factor](CartanFactor.lean) is natural for grading-preserving intertwiners. Its scalar is a bicharacter whose square is the level pairing. For each simple root, [RootFactor](RootFactor.lean) truncates the unipotent series at the first vanishing quantum factorial. The [coefficientwise identity](../../HopfAlgebra/Quantum/RootFactorIntegral.lean) is specialized before summation. The resulting [root crossing](RootCrossing.lean) intertwines all divided powers at that node, including orders where the quantum factorial vanishes. The two [coproduct identities](../../HopfAlgebra/Quantum/RootFactorCoproduct.lean) give [both hexagons](RootBraiding.lean) on the underlying vector spaces. In rank one `DynkinType.braidingA1 k` gives a braiding on all graded modules. Higher rank still needs the other positive-root factors and coherence for their product.
+The [Cartan factor](CartanFactor.lean) is natural for grading-preserving intertwiners. Its scalar is a bicharacter whose square is the level pairing. For each simple root, [RootFactor](RootFactor.lean) truncates the unipotent series at the first vanishing quantum factorial. The [coefficientwise identity](../../HopfAlgebra/Quantum/RootFactorIntegral.lean) is specialized before summation. The resulting [root crossing](RootCrossing.lean) intertwines all divided powers at that node, including orders where the quantum factorial vanishes. The two [coproduct identities](../../HopfAlgebra/Quantum/RootFactorCoproduct.lean) give [both hexagons](RootBraiding.lean) on the underlying vector spaces. In rank one `DynkinType.braidingA1 k` gives a braiding on all graded modules. The [quantum Weyl operators](../../HopfAlgebra/Quantum/WeylOffDiagonal.lean) conjugate every divided-power generator. The [tensor identity](../../HopfAlgebra/Quantum/WeylCoboundary.lean) identifies each simple-root factor with a coboundary. The identity [telescopes](../../HopfAlgebra/Quantum/WeylProduct.lean) for ordered products along arbitrary words. Higher rank still needs the intertwining and hexagon proofs for the complete product.
 
 [HighestTwist](HighestTwist.lean) computes the Drinfeld isomorphism on highest vectors when the braiding there agrees with the Cartan swap. This recovers the conformal twist on each simple highest module. For A₁ the normalization holds unconditionally. In the [ribbon ambient category](RibbonAmbient.lean), `a.alcoveRibbonA1` has the WZW [twist](RibbonTwist.lean) and quantum dimension for every level. Its [image](RibbonProjection.lean) in the semisimple trace quotient retains [both scalars](ProjectedTwist.lean). These objects give an injection into the simple classes of that quotient. The full ambient quotient need not have finite rank.
+
+For A₁ the [fundamental tensor rule](A1FusionStep.lean) follows by splitting two distinct highest-weight summands. At the level wall the [string of weight `k+1`](A1Strings.lean) is simple of pivotal dimension zero and disappears under [projection](ProjectedSplitting.lean). The [path recurrence](../../FusionCategory/PathRule.lean) proves closure of the alcove support and computes every multiplicity. The [resulting ribbon fusion category](../../Models/WZW/A1Supported.lean) has exactly `k+1` simple classes. An independent [Verlinde computation](../../Models/WZW/A1Verlinde.lean) and [balancing](Premodular.lean) identify its S-matrix and prove modularity. See the [client](../../../Tests/WZWA1Quantum.lean).
 
 [Tilting](Tilting.lean) proves `modularOfAlcove`. It takes a ribbon ambient category, an additive tensor and dual closed tilting family with classified indecomposables and their dimension signs, integrable labels, and a scaled Hopf-link formula. It constructs the trace quotient and proves modularity. [FromBalancing](FromBalancing.lean) replaces the Hopf-link input by twists, dimensions and tensor splittings up to negligible summands. `Model.ofTilting` packages the resulting category in the same interface as the concrete models. [Fusion](Fusion.lean) identifies the coefficients with actual Hom-space ranks under the corresponding hypotheses.
 

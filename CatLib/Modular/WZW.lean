@@ -5,13 +5,15 @@ public import CatLib.Modular.WZW.HighestQuotient
 public import CatLib.Modular.WZW.WeightPivotal
 public import CatLib.Modular.WZW.CartanConjugation
 public import CatLib.Modular.WZW.RootFactor
-public import CatLib.Modular.WZW.Longest
+public import CatLib.Modular.WZW.HighestFactors
 public import CatLib.Modular.WZW.RootBraiding
 public import CatLib.Modular.WZW.RankOneSpherical
 public import CatLib.Modular.WZW.Spherical
 public import CatLib.Modular.WZW.ProjectedTwist
 public import CatLib.Modular.WZW.TypeOne
-public import CatLib.Modular.WZW.HighestRankOneTrace
+public import CatLib.Modular.WZW.A1Dual
+public import CatLib.Modular.WZW.A1FusionStep
+public import CatLib.Modular.WZW.Premodular
 public import CatLib.Modular.WZW.MinusculeTensor
 public import CatLib.Modular.WZW.GlobalDimension
 public import CatLib.Modular.WZW.TwistOrder
@@ -34,5 +36,6 @@ every type. The rank-one braiding is `DynkinType.braidingA1`.
 
 `modularOfAlcove` and `modularOfBalancing` construct the modular tensor
 category of a tilting family given the representation-theoretic inputs.
-For concrete categories, import `CatLib.Models.WZW`.
+For concrete categories, import `CatLib.Models.WZW`. In type A₁,
+`Model.quantumRankOne k` is built from the graded trace quotient.
 -/

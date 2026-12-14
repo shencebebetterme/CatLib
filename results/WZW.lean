@@ -30,6 +30,15 @@ Use the individual namespaces for explicit tensor product maps.
 #check Model.repIso
 #check Model.twist
 #check Model.rankOne
+#check Model.quantumRankOne
+#check A1Step.rule
+#check A1Step.wall_dimension
+#check A1Step.rank
+#check A1Step.multiplicity
+#check A1Step.finrank_verlinde
+#check A1Step.normalizedS
+#check A1Step.modular
+#check DynkinType.modularOfMultiplicity
 #check Model.typeA
 #check Model.trivial
 #check A1.hopfLink_normalizedS
@@ -128,6 +137,12 @@ concrete example the value two follows from the adjoint spectrum alone.
 #check QuantumGroup.Lusztig.WeightModule.Weyl.equiv
 #check QuantumGroup.Lusztig.WeightModule.Weyl.conj_pos
 #check QuantumGroup.Lusztig.WeightModule.Weyl.conj_neg
+#check QuantumGroup.Lusztig.WeightModule.Weyl.conj_dp
+#check QuantumGroup.Lusztig.WeightModule.Weyl.conj_uniform
+#check QuantumGroup.Lusztig.WeightModule.Weyl.coboundary
+#check QuantumGroup.Lusztig.WeightModule.Weyl.factors_eq
+#check DynkinType.longestWord_length
+#check Weight.longestFactors_highest
 #check Weight.simpleModule
 #check Weight.simpleProjection_surjective
 #check Weight.highest_line
@@ -158,7 +173,7 @@ occurrence as a simple subquotient in the graded category.
 /-! ## Operators for the R-matrix
 
 The Cartan operator and individual simple-root factors act on the
-underlying tensor spaces. The full braiding is still open.
+underlying tensor spaces. The full braiding is still open in higher rank.
 -/
 #check DynkinType.cartanFactor_apply
 #check DynkinType.cartanPhase_shift
