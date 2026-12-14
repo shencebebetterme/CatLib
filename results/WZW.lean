@@ -86,19 +86,71 @@ concrete example the value two follows from the adjoint spectrum alone.
 #check DynkinType.representationCategory
 #check DynkinType.GradedRep
 #check DynkinType.dividedPowers_eventually_zero
+#check DynkinType.WeightModules
+#check DynkinType.weightTensorCategory
+#check DynkinType.weightPivotal
+#check DynkinType.weightPivotalTrace
+#check DynkinType.weightPivotalDim_eq_qdim
+#check QuantumGroup.Lusztig.dp_straightening
+#check QuantumGroup.Lusztig.triangularSpan_eq_top
 #check Weight.highestQuotient
 #check Weight.highestHomEquiv
 #check Weight.highestQuotientVacuumIso
+#check Weight.highestVector_cyclic_negative
+#check Weight.highestVector_binomial
+#check Weight.lowering_eq_zero_iff
+#check Weight.highest_string_independent
+#check Weight.realizable_classical
+#check Weight.realizable_E₆
+#check Weight.realizable_E₇
+#check Weight.realizable_G₂
+#check Weight.simpleModule
+#check Weight.simpleProjection_surjective
+#check Weight.highest_line
+#check Weight.existsUnique_topIso
+#check Weight.simpleModule_iso_iff
+#check Weight.classicalSimpleClasses
+#check Weight.isIso_simpleProjection_A1
+#check Weight.simpleModule_A1_pivotalDim
 #check DynkinType.pivotal
 #check DynkinType.pivotalTrace_weightBasis
 #check DynkinType.HasWeylCharacter
 #check DynkinType.pivotalDim_eq_qdim
 
--- This is the diagonal operator on homogeneous tensor bases.
--- The root-vector part of the braiding still needs to be constructed.
+/-! ## Minuscule modules and the Pieri rule
+
+With one minuscule input the Verlinde coefficient is zero or one.
+For two minuscule inputs, a coefficient of one is equivalent to
+occurrence as a simple subquotient in the graded category.
+-/
+
+#check Weight.minuscule_iff
+#check Weight.minusculeModule
+#check Weight.minuscule_hasWeylCharacter
+#check Weight.minuscule_pivotalDim
+#check Weight.verlinde_minuscule
+#check Weight.verlinde_minuscule_pair_iff
+
+/-! ## Operators for the R-matrix
+
+The Cartan operator and individual simple-root factors act on the
+underlying tensor spaces. The full braiding is still open.
+-/
 #check DynkinType.cartanFactor_apply
 #check DynkinType.cartanPhase_shift
 #check DynkinType.cartanPhase_square
+#check DynkinType.cartanFactor_natural
+#check DynkinType.cartanFactor_conj_left
+#check DynkinType.cartanFactor_conj_right
+#check QuantumGroup.Lusztig.WeightModule.simpleRootFactor
+#check QuantumGroup.Lusztig.WeightModule.simpleRootFactor_highest
+#check QuantumGroup.Lusztig.WeightModule.simpleRootFactor_naturality
+#check DynkinType.rootFactor_action
+#check DynkinType.simpleRootFactor_intertwines
+#check DynkinType.rootSwap_dp
+#check DynkinType.rootCrossing_natural
+#check DynkinType.crossingA1
+#check DynkinType.weightPivotal_isSpherical_rankOne
 
 /-! ## Conditional construction of the tilting quotient
 

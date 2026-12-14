@@ -47,13 +47,56 @@ example : (DynkinType.A 2).verlinde 3 A2Adjoint.adjoint A2Adjoint.adjoint
 
 ## Quantum-group construction
 
-1. [Divided powers](DividedPowers.lean) specialize the Laurent integral form by base change. The resulting Hopf algebra `t.restricted k` has bijective antipode. The bialgebra comparison forgets the extra divided-power generators on representations.
-2. [Representations](Representations.lean) gives the ambient rigid tensor category of finite-dimensional modules and a monoidal subcategory of objects admitting integral weight bases. A grading distinguishes weights even when the toral eigenvalues coincide. Finite support forces sufficiently high divided powers to vanish.
-3. [HighestQuotient](HighestQuotient.lean) constructs a cyclic module with the prescribed highest-vector relations. The vacuum gives the trivial representation. Nonvanishing, finite dimensionality and the Weyl character theorem for all labels remain open. [WeightCharacter](WeightCharacter.lean) proves that the cleared formal character identity implies the correct pivotal dimension, using the [trace of the quantum pivot](PivotTrace.lean).
-4. [Tilting](Tilting.lean) proves `modularOfAlcove`. It takes a ribbon ambient category, an additive tensor and dual closed tilting family with classified indecomposables and their dimension signs, integrable labels, and a scaled Hopf-link formula. It constructs the trace quotient and proves modularity. [FromBalancing](FromBalancing.lean) replaces the Hopf-link input by twists, dimensions and tensor splittings up to negligible summands. `Model.ofTilting` packages the resulting category in the same interface as the concrete models. [Fusion](Fusion.lean) identifies the coefficients with actual Hom-space ranks under the corresponding hypotheses.
+The [divided-power specialization](DividedPowers.lean) `t.restricted k` is a Hopf algebra with bijective antipode. There are three categories of modules in the library.
 
-The [Cartan factor](CartanFactor.lean) is a linear automorphism on tensor spaces with chosen homogeneous bases. Its scalar is a bicharacter whose square is the level pairing. Shifting a weight by a simple root multiplies the scalar by the expected toral eigenvalue. The root-vector part of the R-matrix is still missing.
+* `t.Representations k` contains all finite-dimensional representations of the specialized algebra.
+* `t.GradedRep k` is the full subcategory of modules admitting a homogeneous basis. Its morphisms are all intertwiners.
+* `t.WeightModules k` retains an integral grading and requires morphisms to preserve it. This distinction matters because different weights can have identical torus eigenvalues. [WeightProjector](../../HopfAlgebra/Quantum/WeightProjector.lean) recovers homogeneous bases from weight spaces. The graded category is [abelian](../../HopfAlgebra/Quantum/WeightAbelian.lean), [rigid](../../HopfAlgebra/Quantum/WeightRigid.lean) and [pivotal](WeightPivotal.lean), with an exact fiber functor. Large divided powers vanish by finite support. These definitions do not require the toral binomials to have the prescribed eigenvalues on every weight of an arbitrary module.
 
-The remaining step for a uniform category is to supply these inputs for the quantum modules. In particular the integral weight category needs a compatible braiding and ribbon structure, and the tilting family needs a classification, closure and character calculations. Neither quotient theorem assumes an already modular ambient category.
+### Highest weights
+
+[HighestQuotient](HighestQuotient.lean) forms the cyclic module with the torus, raising and lowering relations of the label. [HighestStraightening](HighestStraightening.lean) gives its toral binomial eigenvalues, generation by the negative half and the exact lengths of the simple-root strings on any nonzero highest vector. [HighestLine](HighestLine.lean) proves that the highest weight space in a simple graded target is a line. [SimpleHighest](SimpleHighest.lean) proves existence and uniqueness of the isomorphism between two such targets that matches the chosen highest vectors.
+
+`a.simpleModule ha` selects a finite-dimensional simple graded target when `ha` proves that the label is realizable. The map from the universal module is surjective. The following constructions apply at all levels.
+
+| Type | Proof for a label `a` | Source of the fundamental weights |
+| --- | --- | --- |
+| A | `a.realizable_A` | [Minuscule modules](Minuscule.lean) |
+| B | `a.realizable_B` | [Spin and its tensor square](Spin.lean) |
+| C, D | `a.realizable_C`, `a.realizable_D` | [Quantum exterior tensors](VectorWedge.lean) and minuscule modules |
+| E₆, E₇ | `a.realizable_E₆`, `a.realizable_E₇` | [Exterior tensors, adjoint modules and contraction](ExceptionalRealizable.lean) |
+| G₂ | `a.realizable_G₂` | [The seven-dimensional module and its square](G2Realizable.lean) |
+
+[ClassicalHighest](ClassicalHighest.lean) combines A, B, C and D. The map below is injective. It does not assert that every simple in the ambient category is an alcove module.
+
+```lean
+import CatLib.Modular.WZW
+
+open CatLib CatLib.WZW CategoryTheory
+noncomputable section
+
+example (t : DynkinType) (k : ℕ) (h : t.IsClassical) :
+    Weight t k ↪ SimpleClass (t.WeightModules k) :=
+  Weight.classicalSimpleClasses t k h
+
+example (k : ℕ) (a : Weight .E₇ k) : Simple (a.simpleModule a.realizable_E₇) :=
+  a.simple_simpleModule _
+```
+
+For A₁ the [universal module](HighestRankOne.lean) itself is finite and simple. Its [canonical projection is an isomorphism](HighestRankOneTrace.lean), and its pivotal dimension is the WZW quantum dimension. For general rank, finite dimensionality and the Weyl character formula for the universal module remain open.
+
+### Characters and tensor products
+
+[MinusculeCriterion](MinusculeCriterion.lean) decides the minuscule condition by the highest root of the dual system. [MinusculeCharacter](MinusculeCharacter.lean) proves the Weyl character formula and the pivotal dimension of the orbit module. For any minuscule `a`, [MinusculeFusion](MinusculeFusion.lean) proves that `t.verlinde k a b c` equals one if `c.shifted - b.shifted` belongs to the Weyl orbit of `a.vector`, and zero otherwise.
+
+When both inputs are minuscule, [MinusculeTensor](MinusculeTensor.lean) identifies coefficient one with occurrence of the simple highest module as a subquotient of the actual tensor product. This result concerns occurrence before the trace quotient. The [A₂ test](../../../Tests/WZWMinusculeFusion.lean) exhibits the adjoint as a subquotient of the two fundamental modules at level three.
+
+### Braiding and the quotient
+
+The [Cartan factor](CartanFactor.lean) is natural for grading-preserving intertwiners. Its scalar is a bicharacter whose square is the level pairing. For each simple root, [RootFactor](RootFactor.lean) truncates the unipotent series at the first vanishing quantum factorial. The [coefficientwise identity](../../HopfAlgebra/Quantum/RootFactorIntegral.lean) is specialized before summation. The resulting [root crossing](RootCrossing.lean) intertwines all divided powers at that node, including orders where the quantum factorial vanishes. In rank one this gives a natural isomorphism of graded modules. Higher rank still needs the other positive roots and the full braiding identities.
+
+[Tilting](Tilting.lean) proves `modularOfAlcove`. It takes a ribbon ambient category, an additive tensor and dual closed tilting family with classified indecomposables and their dimension signs, integrable labels, and a scaled Hopf-link formula. It constructs the trace quotient and proves modularity. [FromBalancing](FromBalancing.lean) replaces the Hopf-link input by twists, dimensions and tensor splittings up to negligible summands. `Model.ofTilting` packages the resulting category in the same interface as the concrete models. [Fusion](Fusion.lean) identifies the coefficients with actual Hom-space ranks under the corresponding hypotheses.
+
+The general quantum-group construction still needs a compatible ribbon structure and a tilting family with the required closure, classification, character and trace theorems. The finite simple highest modules above do not by themselves supply these inputs.
 
 The affine geometry uses the [vendored TauCeti modules](../../../vendor/TauCeti/README.md). The main mathematical references are Bakalov–Kirillov §3.3, Lusztig's *Introduction to Quantum Groups*, and Andersen–Paradowski's *Fusion categories arising from semisimple Lie algebras*.
