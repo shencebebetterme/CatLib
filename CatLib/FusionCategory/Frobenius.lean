@@ -72,6 +72,7 @@ public import CatLib.FusionCategory.Frobenius.ColorPeriod
 public import CatLib.FusionCategory.Frobenius.ColorSpectrum
 public import CatLib.FusionCategory.Frobenius.ColumnSection
 public import CatLib.FusionCategory.Frobenius.ColumnStages
+public import CatLib.FusionCategory.Frobenius.CommutantProjection
 public import CatLib.FusionCategory.Frobenius.ComparisonImage
 public import CatLib.FusionCategory.Frobenius.ComparisonProduct
 public import CatLib.FusionCategory.Frobenius.ComplexLimit
@@ -133,6 +134,8 @@ public import CatLib.FusionCategory.Frobenius.DirectedClosure
 public import CatLib.FusionCategory.Frobenius.DirectedInputs
 public import CatLib.FusionCategory.Frobenius.DirectedTangle
 public import CatLib.FusionCategory.Frobenius.DiskMap
+public import CatLib.FusionCategory.Frobenius.DiskPeriod
+public import CatLib.FusionCategory.Frobenius.DiskSystem
 public import CatLib.FusionCategory.Frobenius.DualBlock
 public import CatLib.FusionCategory.Frobenius.DualCoordinate
 public import CatLib.FusionCategory.Frobenius.DualDisk
@@ -172,6 +175,8 @@ public import CatLib.FusionCategory.Frobenius.FiniteTrace
 public import CatLib.FusionCategory.Frobenius.FischerPairing
 public import CatLib.FusionCategory.Frobenius.FixedLift
 public import CatLib.FusionCategory.Frobenius.FlattenSums
+public import CatLib.FusionCategory.Frobenius.FourMarks
+public import CatLib.FusionCategory.Frobenius.FourPeriods
 public import CatLib.FusionCategory.Frobenius.FrameLift
 public import CatLib.FusionCategory.Frobenius.FrameSpecialization
 public import CatLib.FusionCategory.Frobenius.FramedSlots
@@ -217,6 +222,7 @@ public import CatLib.FusionCategory.Frobenius.IndPair
 public import CatLib.FusionCategory.Frobenius.IndTrace
 public import CatLib.FusionCategory.Frobenius.IndTwist
 public import CatLib.FusionCategory.Frobenius.IndUnitPart
+public import CatLib.FusionCategory.Frobenius.InertiaPrimitive
 public import CatLib.FusionCategory.Frobenius.IntegralMinor
 public import CatLib.FusionCategory.Frobenius.IntegralPolarization
 public import CatLib.FusionCategory.Frobenius.IntegralSums
@@ -292,6 +298,7 @@ public import CatLib.FusionCategory.Frobenius.MixedTuple
 public import CatLib.FusionCategory.Frobenius.ModularPullback
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
+public import CatLib.FusionCategory.Frobenius.NaturalPeriod
 public import CatLib.FusionCategory.Frobenius.NormalizedVertices
 public import CatLib.FusionCategory.Frobenius.NumberedFrames
 public import CatLib.FusionCategory.Frobenius.OddTensor
