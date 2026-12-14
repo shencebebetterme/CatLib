@@ -1047,6 +1047,16 @@ representing object and central action. The scalar lifts follow from
 #check Disk.pentagon_of_positive
 #check Disk.cyclic_of_positive
 #check Disk.Table.coherent_of_chambers
+#check Disk.disk_order
+#check Disk.coordinates
+#check Disk.model_action
+#check Disk.match_front
+#check Disk.match_back
+#check Disk.front_action
+#check Disk.back_action
+#check Disk.coordinates_action
+#check Disk.realizes_four
+#check Disk.internal_of_disjoint
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

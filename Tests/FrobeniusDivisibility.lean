@@ -964,6 +964,16 @@ end
 #print axioms Disk.pentagon_of_positive
 #print axioms Disk.cyclic_of_positive
 #print axioms Disk.Table.coherent_of_chambers
+#print axioms Disk.disk_order
+#print axioms Disk.coordinates
+#print axioms Disk.model_action
+#print axioms Disk.match_front
+#print axioms Disk.match_back
+#print axioms Disk.front_action
+#print axioms Disk.back_action
+#print axioms Disk.coordinates_action
+#print axioms Disk.realizes_four
+#print axioms Disk.internal_of_disjoint
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved
