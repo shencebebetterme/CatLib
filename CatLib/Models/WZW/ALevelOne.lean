@@ -1,6 +1,6 @@
 module
 
-public import CatLib.Modular.WZW.Dynkin
+public import CatLib.Modular.WZW.Twist
 public import CatLib.Models.GradedVec.Twist.PointedRibbon
 public import CatLib.GroupTheory.AbelianTraceCyclic
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
@@ -99,6 +99,106 @@ def degree : Label n ≃ ZMod (n+1) where
 
 @[simp] theorem degree_fundamental (i : Fin n) :
     degree n (fundamental n i) = ((i.val + 1 : ℕ) : ZMod (n+1)) := residue_fundamental n i
+
+/-! ### Computing the Casimir directly from the basic form -/
+
+private theorem cartan_action (v : ℕ → ℝ) (h₀ : v 0 = 0) (hₙ : v (n+1) = 0) (i : Fin n) :
+    ∑ j : Fin n, (CartanMatrix.A n i j : ℝ) * v (j.val + 1) =
+      2 * v (i.val + 1) - v i.val - v (i.val + 2) := by
+  have entry (j : Fin n) :
+      (CartanMatrix.A n i j : ℝ) * v (j.val + 1) =
+      (if i = j then 2 * v (j.val + 1) else 0) -
+      (if j.val + 1 = i.val then v (j.val + 1) else 0) -
+      (if i.val + 1 = j.val then v (j.val + 1) else 0) := by
+    simp only [CartanMatrix.A, Matrix.of_apply]
+    split_ifs <;> first | omega | norm_num
+  simp only [entry, Finset.sum_sub_distrib, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
+  congr 1
+  · congr 1
+    by_cases h : i.val = 0
+    · simp [h, h₀]
+    let k : Fin n := ⟨i.val - 1, by omega⟩
+    have hk : k.val + 1 = i.val := by dsimp [k]; omega
+    rw [Finset.sum_eq_single k, ite_eq_left hk, hk]
+    · intro j _ hj; rw [ite_eq_right (by omega)]
+    · simp
+  · by_cases h : i.val + 1 < n
+    · let k : Fin n := ⟨i.val + 1, h⟩
+      rw [Finset.sum_eq_single k, ite_eq_left (show i.val + 1 = k.val from rfl)]
+      · intro j _ hj; rw [ite_eq_right (by exact fun e => hj (Fin.ext e.symm))]
+      · simp
+    · rw [show i.val + 2 = n + 1 by omega, hₙ]
+      exact Finset.sum_eq_zero fun j _ => ite_eq_right (by omega)
+
+/-- A test vector for the discrete Dirichlet Laplacian. Its image under
+the Cartan matrix is `N(2ρ + ωⱼ)`, with `N = n+1` and one-based indices. -/
+private def testVector (N j x : ℕ) : ℝ :=
+  (N : ℝ) * x * (N - (x : ℝ)) +
+    if x ≤ j then (x : ℝ) * (N - (j : ℝ)) else (j : ℝ) * (N - (x : ℝ))
+
+private theorem testVector_diff (N j i : ℕ) :
+    2 * testVector N (j+1) (i+1) - testVector N (j+1) i - testVector N (j+1) (i+2) =
+    (N : ℝ) * ((if i = j then 1 else 0) + 2) := by
+  unfold testVector
+  rcases Nat.lt_trichotomy i j with h | rfl | h
+  · rw [ite_eq_left (by omega), ite_eq_left (by omega), ite_eq_left (by omega), ite_eq_right h.ne]
+    push_cast
+    ring
+  · rw [ite_eq_left (by omega), ite_eq_left (by omega), ite_eq_right (by omega), ite_eq_left rfl]
+    push_cast
+    ring
+  · rw [ite_eq_right (by omega), ite_eq_right (show ¬ i + 2 ≤ j + 1 by omega), ite_eq_right h.ne']
+    by_cases e : i = j+1
+    · subst i
+      rw [ite_eq_left (le_refl _)]
+      push_cast
+      ring
+    · rw [ite_eq_right (by omega)]
+      push_cast
+      ring
+
+/-- Pairing the Cartan system with the test vector evaluates
+`(n+1)(ωⱼ, ωⱼ + 2ρ)` without explicitly inverting the Cartan matrix. -/
+theorem casimir_fundamental (j : Fin n) :
+    ((n : ℝ) + 1) * (fundamental n j).casimir =
+      ((n : ℝ) + 2) * (j.val + 1 : ℝ) * (n - (j.val : ℝ)) := by
+  let a := fundamental n j
+  let v := testVector (n+1) (j.val+1)
+  have hv₀ : v 0 = 0 := by simp [v, testVector]
+  have hvₙ : v (n+1) = 0 := by simp [v, testVector, show ¬ n+1 ≤ j.val+1 by omega]
+  have act (i : Fin n) :
+      ∑ l : Fin n, (CartanMatrix.A n i l : ℝ) * v (l.val + 1) =
+        ((n : ℝ) + 1) * ((a.val i : ℝ) + 2) := by
+    rw [cartan_action n v hv₀ hvₙ]
+    simpa [a, fundamental, v, Fin.ext_iff] using testVector_diff (n+1) j.val i.val
+  have sys (l : Fin n) : ∑ i : Fin n, a.vector.val i * (CartanMatrix.A n i l : ℝ) =
+      (a.val l : ℝ) := by
+    simpa [DynkinType.rank, DynkinType.corootScale, DynkinType.d, DynkinType.lacing,
+      DynkinType.cartan] using a.vector_system l
+  rw [Weight.casimir_eq_sum, Finset.mul_sum]
+  calc
+    _ = ∑ i : Fin n, ∑ l : Fin n,
+          a.vector.val i * (CartanMatrix.A n i l : ℝ) * v (l.val+1) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [mul_left_comm, ← act i, Finset.mul_sum]
+      simp only [mul_assoc, a]
+    _ = ∑ l : Fin n, (a.val l : ℝ) * v (l.val+1) := by
+      rw [Finset.sum_comm]
+      simp only [← Finset.sum_mul, sys]
+    _ = v (j.val+1) := by simp [a, fundamental]
+    _ = _ := by simp [v, testVector]; ring
+
+/-- Casimir in terms of the least residue of the weight. -/
+theorem casimir_eq (a : Label n) :
+    let j : ℝ := (degree n a).val
+    let N : ℝ := (n+1 : ℕ)
+    N * a.casimir = (1+N) * j * (N-j) := by
+  rcases cases_label n a with rfl | ⟨j,rfl⟩
+  · simp
+  · simp only [degree_fundamental, ZMod.val_natCast_of_lt (Nat.succ_lt_succ j.isLt)]
+    simp only [Nat.cast_succ, casimir_fundamental]
+    ring
 
 end Labels
 
@@ -261,6 +361,22 @@ theorem twist_casimir (a : Label n) :
       field_simp
       ring
     _ = _ := by rw [he]; ring
+
+/-- The twist of the pointed model agrees with the WZW basic form in every rank. -/
+theorem twist_eq_weight (a : Label n) :
+    (RibbonCategory.ribbon (C := Category n)).θ.hom.app (line n a) =
+      a.twist • 𝟙 (line n a) := by
+  rw [twist_casimir, Weight.twist, DynkinType.dualCoxeter_A, Nat.cast_one]
+  apply congrArg (fun z : ℂ => Complex.exp z • 𝟙 (line n a))
+  have e := congrArg Complex.ofReal (casimir_eq n a)
+  simp only [Complex.ofReal_mul, Complex.ofReal_add, Complex.ofReal_sub,
+    Complex.ofReal_natCast, Complex.ofReal_one] at e
+  have hn : ((n+1 : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.succ_ne_zero _)
+  have hn' : 1 + ((n+1 : ℕ) : ℂ) ≠ 0 := by
+    rw [← Nat.cast_one (R := ℂ), ← Nat.cast_add]
+    exact Nat.cast_ne_zero.mpr (by omega)
+  rw [div_eq_div_iff hn hn']
+  linear_combination -(Real.pi * Complex.I) * e
 
 /-- In degree order the categorical S-matrix is the unnormalized Fourier matrix. -/
 theorem sMatrix_eq (a b : Label n) :

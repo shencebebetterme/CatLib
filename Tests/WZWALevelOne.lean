@@ -13,6 +13,11 @@ example (n : ℕ) [NeZero n] :
 example : ALevelOne.line 1 (Weight.vacuum _ _) ≅ 𝟙_ (ALevelOne.Category 1) :=
   ALevelOne.vacuumIso 1
 
+example (n : ℕ) [NeZero n] (a : ALevelOne.Label n) :
+    (RibbonCategory.ribbon (C := ALevelOne.Category n)).θ.hom.app (ALevelOne.line n a) =
+      a.twist • 𝟙 (ALevelOne.line n a) :=
+  ALevelOne.twist_eq_weight n a
+
 -- The semion's nontrivial associator is essential for the odd-rank case.
 example :
     let x := Multiplicative.ofAdd (1 : ZMod 2)
@@ -40,6 +45,7 @@ example : Module.finrank ℂ (A2LevelOne.line A2LevelOne.ω₂ ⟶
 #print axioms ALevelOne.degree
 #print axioms ALevelOne.trace_line
 #print axioms ALevelOne.twist_casimir
+#print axioms ALevelOne.twist_eq_weight
 #print axioms ALevelOne.sMatrix_eq
 #print axioms ALevelOne.multiplicity
 #print axioms A2LevelOne.vectorSquare
