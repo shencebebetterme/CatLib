@@ -1,4 +1,4 @@
-import CatLib.HopfAlgebra.Quantum.TripleEdgeTransfer
+import CatLib.HopfAlgebra.Quantum.TripleEdgeGeneric
 
 /-! # Triple-edge reduction over the generic coefficient field -/
 
@@ -15,5 +15,13 @@ example (s : Half) (hij : i ≠ j) (hm : D.A i j * D.A j i = 3)
     (n : ℕ) : tripleEdgeIdentity D s i j n :=
   Edge.triple_of_comm D s hij hm hc n
 
-#print axioms Edge.triple_of_comm
+example (hij : i ≠ j) (hi : D.A i j = -3) (hj : D.A j i = -1) (n : ℕ) :
+    tripleEdgeIdentity D .pos i j n :=
+  tripleEdgeTransfer D .pos hij (by norm_num [hi,hj]) n
+
+example (hij : i ≠ j) (hi : D.A i j = -3) (hj : D.A j i = -1) (n : ℕ) :
+    tripleEdgeIdentity D .neg j i n :=
+  tripleEdgeTransfer D .neg hij.symm (by norm_num [hi,hj]) n
+
+#print axioms tripleEdgeTransfer
 #print axioms Edge.Middle.reflection
