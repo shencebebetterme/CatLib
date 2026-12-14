@@ -1,4 +1,4 @@
-import CatLib.HopfAlgebra.Quantum.DividedPowerStraighteningIntegral
+import CatLib.HopfAlgebra.Quantum.DividedPowerStraighteningSpanning
 
 /-! # Root strings and divided-power straightening -/
 
@@ -30,9 +30,15 @@ example (hx : Highest D X μ x) (i : ι) (a b : ℕ) :
     X.ρ (dp D .pos i (b+a+1)) (X.ρ (dp D .neg i b) x) = 0 :=
   hx.dp_action_zero D i (by omega)
 
+example (x : Specialized D) : x ∈ triangularSpan D := by
+  rw [triangularSpan_eq_top]
+  exact Submodule.mem_top
+
 #print axioms dp_pos_one_mul_neg
 #print axioms Highest.raise
 #print axioms Highest.raise_divided
 #print axioms genericBinomial_mem
 #print axioms dp_straightening
 #print axioms Highest.dp_action
+#print axioms toralBinomial_mul_dp
+#print axioms triangularSpan_eq_top
