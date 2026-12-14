@@ -1,6 +1,8 @@
 # WZW in CatLib
 
-For a quick reference, see the [Lean declarations](../../../results/WZW.lean) and the [standalone model client](../../../Tests/WZWModels.lean).
+For a simple Lie algebra of Dynkin type `g` and a nonnegative integral level `k`, `W g k` is the modular tensor category over ℂ obtained from the quantum group at a root of unity. All four classical series and all five exceptional types are covered. The construction uses the full weight lattice.
+
+See the [Lean declarations](../../../results/WZW.lean), the [all-type client](../../../Tests/WZWAllTypes.lean) and the [explicit models](../../../Tests/WZWModels.lean).
 
 ## Choosing a category
 
@@ -9,6 +11,13 @@ import CatLib.Models.WZW
 
 open CatLib CatLib.WZW CategoryTheory
 noncomputable section
+
+example (g : DynkinType) (k : ℕ) : ModularTensorCategory ℂ (W g k) := inferInstance
+example (g : DynkinType) (k : ℕ) : Weight g k ≃ SimpleClass (W g k) :=
+  (quantumModel g k).labels
+example (g : DynkinType) (k : ℕ) (a : Weight g k) : W g k :=
+  (quantumModel g k).line a
+example : ModularTensorCategory ℂ (W .E₈ 2) := inferInstance
 
 example : ModularTensorCategory ℂ (model (.A 2) 1).C := inferInstance
 example : Nat.card (SimpleClass (model (.A 2) 1).C) = 3 :=
@@ -22,13 +31,14 @@ example (k : ℕ) : Model (.C 4) k := Model.quantumC 4 k
 example (k : ℕ) : Model (.D 4) k := Model.quantumD 4 k
 example (k : ℕ) : Model .E₆ k := Model.quantumE6 k
 example (k : ℕ) : Model .E₇ k := Model.quantumE7 k
+example (k : ℕ) : Model .E₈ k := Model.quantumE8At k
 example (k : ℕ) : Model .F₄ k := Model.quantumF4 k
 example (k : ℕ) : Model .G₂ k := Model.quantumG2 k
 example : Model (.A 2) 3 := model (.A 2) 3
 example : Model (.C 3) 2 := model (.C 3) 2
 ```
 
-A [model](../../Models/WZW/Model.lean) supplies a modular category `m.C`, the bijection `m.labels` with its simple classes, representative lines `m.line a`, and the conformal twist on each line. Use `model? t k` to inspect availability. For variable ranks or levels the direct constructors avoid case analysis.
+The [quantum-group model](../../Models/WZW/AllTypes.lean) `m := quantumModel g k` supplies the category `m.C`, the bijection `m.labels` with simple classes, representatives `m.line a`, and their conformal twists `m.twist a`. The [selector](../../Models/WZW/Model.lean) `model g k` picks explicit presentations for A₁, level zero and certain level-one cases. The compatibility function `model? g k` always returns `some (model g k)`.
 
 | Type and level | Constructor | Construction and comparison |
 | --- | --- | --- |
@@ -42,23 +52,25 @@ A [model](../../Models/WZW/Model.lean) supplies a modular category `m.C`, the bi
 | Aₙ at level one | `Model.typeA n` for `[NeZero n]` | Pointed category on `ZMod (n+1)` with the carry cocycle, Casimir twist, and explicit Fourier matrix. The general Kac–Peterson comparison in this row is open beyond A₁. |
 | E₆ at every level | `Model.quantumE6 k` | [Two dual 27-dimensional generators](TypeE6Closure.lean) with normalized S-matrix, dimensions, twists and fusion ranks. |
 | E₇ at every level | `Model.quantumE7 k` | [56-dimensional generator](TypeE7Closure.lean) with the same comparisons. |
+| E₈ at every level | `Model.quantumE8At k` | [248-dimensional adjoint generator](TypeE8Final.lean) with the same comparisons. |
 | F₄ at every level | `Model.quantumF4 k` | [26-dimensional generator](TypeFClosure.lean) with normalized S-matrix, dimensions, twists and fusion ranks. |
 | G₂ at every level | `Model.quantumG2 k` | [Seven-dimensional generator](TypeGClosure.lean) with normalized S-matrix, dimensions, twists and fusion ranks. |
 | E₈ at level one | `Model.e8` or `Model.quantumE8` | One simple, with the normalized matrix and tensor multiplicity checked. |
 | G₂ and F₄ at level one | `Model.g2`, `Model.f4` | Fibonacci and its reverse. The matrices and tensor multiplicities match the all-type formulas. |
 
-For the [classical models](../../Models/WZW/Classical.lean) use `Model.quantumA_normalizedS` and `Model.quantumA_verlinde_finrank`, or the corresponding `quantumB`, `quantumC` and `quantumD` theorems. The categorical S-matrix is the raw Hopf trace. Multiplying it by the vacuum entry of `t.normalizedS k` gives the Kac–Peterson normalization.
+The following theorems apply to `quantumModel g k` uniformly.
+
+| Theorem | Identification |
+| --- | --- |
+| `quantumModel_labels_vacuum` | The zero label is the tensor unit. |
+| `quantumModel_labels_charge` | Charge conjugation gives categorical duality. |
+| `quantumModel_qdim` | The categorical dimension is the positive Weyl sine product. |
+| `quantumModel_normalizedS` | The normalized categorical S-matrix is the Kac–Peterson matrix. |
+| `quantumModel_verlinde_finrank` | Each Verlinde coefficient is the dimension of the corresponding space of intertwiners. |
+
+The categorical S-matrix is the raw Hopf trace. Multiplying it by the vacuum entry of `t.normalizedS k` gives the Kac–Peterson normalization.
 
 The default A₁ model remains the Racah construction. The [quantum-group model](../../Models/WZW/A1QuantumModel.lean) is also available directly. An equivalence between these realizations or to integrable affine modules is a separate theorem.
-
-For arbitrary type and level, the [quantum-group constructor](../../Models/WZW/QuantumSingleton.lean) takes two representation-theoretic proofs. The first identifies the formal characters of the alcove simples. The second says their tensor products have no additional simple summands after the trace quotient.
-
-```lean
-example (t : DynkinType) (k : ℕ)
-    (hw : ∀ a : Weight t k, a.HasAlcoveCharacter)
-    (hc : (t.longestAction k).TensorClosed hw) : Model t k :=
-  Model.ofAlcove t k hw hc
-```
 
 ## Data for every type and level
 
@@ -67,9 +79,9 @@ Import `CatLib.Modular.WZW`. Choose `t : DynkinType` from `.A n`, `.B n`, `.C n`
 * `Weight t k` uses all nonnegative Dynkin coordinates of comark sum at most `k`. Its finite enumeration is executable. The [highest-root calculation](HighestRoot.lean) and [shifted alcove equivalence](Alcove.lean) justify this test.
 * The basic form gives long roots squared length two. Put `κ = k + h∨` and let `D` be the lacing number. The deformation parameter is `exp(πi/(Dκ))`. The Gaussian and normalized S use the coroot translation lattice `κQ∨`.
 * The positive Fourier convention gives `S² = C` and `(S T⁻¹)³ = γ C`, where `C` is charge conjugation and `‖γ‖ = 1`. See [Charge](Charge.lean), [ModularRelation](ModularRelation.lean), and [TwistOrder](TwistOrder.lean). The [Weyl denominator](../../LieTheory/RootSystem/Denominator.lean) fixes the vacuum normalization. The [sine product](GlobalDimension.lean) is strictly positive.
-* `t.verlinde k a b c` is the coefficient of character `c` in the product of `a` and `b` in the normalized character basis. [Reduction](Reduction.lean) proves the affine signs and wall cancellation. [Verlinde](Verlinde.lean) proves the formula, associativity, duality and the Kac–Walton sum given a classical character decomposition. General nonnegative integrality still requires further proof. The all-type Fourier matrices and complex coefficients are noncomputable definitions in Lean.
+* `t.verlinde k a b c` is the coefficient of character `c` in the product of `a` and `b` in the normalized character basis. [Reduction](Reduction.lean) proves the affine signs and wall cancellation. [Verlinde](Verlinde.lean) proves the formula, associativity, duality and the Kac–Walton sum given a classical character decomposition. [DynkinType.verlinde_nat](AllTypes.lean) proves nonnegative integrality for every type and level. The all-type Fourier matrices and complex coefficients are noncomputable definitions in Lean.
 
-For example, at A₂ level three the coefficient of the adjoint in its square is two. The proof uses its three character values and orthogonality. There is no concrete category for this pair in the selector yet.
+For example, at A₂ level three the coefficient of the adjoint in its square is two. The proof uses its three character values and orthogonality. The [all-type test](../../../Tests/WZWAllTypes.lean) also verifies that the corresponding Hom space in `W (.A 2) 3` has dimension two.
 
 ```lean
 example : (DynkinType.A 2).verlinde 3 A2Adjoint.adjoint A2Adjoint.adjoint
@@ -142,7 +154,8 @@ A probe is an actual character evaluated at a shifted weight, including on the f
 * In type D, both [half-spin labels](TypeDExterior.lean) enter the proof. Rigidity along the vector strings leaves two possible endpoint shifts. The [fundamental characters](TypeDString.lean) separate them. [TypeDClosure](TypeDClosure.lean) gives the resulting category.
 * In type C, [reciprocity](CharacterReciprocity.lean) and [interpolation](TypeCExterior.lean) first determine the fundamental characters. A reciprocal pair of vector letters detects the two possible directions of a step. [Rigidity](TypeCString.lean) determines the reverse step from the preceding forward step. [TypeCClosure](TypeCClosure.lean) gives the symplectic modular category.
 * In E₆ the [two minuscule representations](TypeE6Fusion.lean) give directed tensor steps. [Reversing a step](TypeE6Edge.lean) uses the other representation. [TypeE6Solve](TypeE6Solve.lean) resolves the rows in order of level and a secondary grading.
-* In E₇ several simple summands can share a twist. The [minuscule character](TypeE7Collision.lean) distinguishes these pairs. [TypeE7Special](TypeE7Special.lean) uses neighboring products and four independent tests for the remaining two families. See the [client for E₆ and E₇](../../../Tests/WZWExceptional.lean).
+* In E₇ several simple summands can share a twist. The [minuscule character](TypeE7Collision.lean) distinguishes these pairs. [TypeE7Special](TypeE7Special.lean) uses neighboring products and four independent tests for the remaining two families. See the [exceptional models client](../../../Tests/WZWExceptional.lean).
+* In E₈ the adjoint reaches level `k+2`. The [indecomposable trace](IndecomposableTrace.lean) allows the [outer summand](TypeE8Row.lean) to be counted at its affine reflection. [Highest-weight translation](HighestTranslation.lean) and the [diagonal bound](TypeE8Diagonal.lean) control multiplicities. [Two five-candidate rows](TypeE8Residual.lean) require [polynomial identities at primitive roots](TypeE8FiveTests.lean). [TypeE8Solve](TypeE8Solve.lean) finishes the induction. [TypeE8Final](TypeE8Final.lean) also handles levels zero and one, where only the vacuum is present.
 * For F₄, the [vector rule](TypeFFusion.lean) includes two possible diagonal contributions. A [bound on their multiplicity](TypeFDiagonal.lean) controls the signs of the trace comparison. An [arc on the unit circle](PhaseTests.lean) separates the remaining shifts. [TypeFSolve](TypeFSolve.lean) proves tensor closure by induction on level and height. See the [client](../../../Tests/WZWTypeF.lean).
 * For G₂, [balancing on the first wall](ClosedBalancing.lean) supplies the twist and its inverse as additional tests. The [vector character](TypeGTest.lean) separates the highest short root. The [remaining three summands](TypeGResidual.lean) are distinguished by their twists. [TypeGClosure](TypeGClosure.lean) constructs the category at every level. The [client](../../../Tests/WZWTypeG.lean) checks both comparison theorems.
 
@@ -160,6 +173,6 @@ For A₁ the [fundamental tensor rule](A1FusionStep.lean) follows by splitting t
 
 [Tilting](Tilting.lean) proves `modularOfAlcove`. It takes a ribbon ambient category, an additive tensor and dual closed tilting family with classified indecomposables and their dimension signs, integrable labels, and a scaled Hopf-link formula. It constructs the trace quotient and proves modularity. [FromBalancing](FromBalancing.lean) replaces the Hopf-link input by twists, dimensions and tensor splittings up to negligible summands. `Model.ofTilting` packages the resulting category in the same interface as the concrete models. [Fusion](Fusion.lean) identifies the coefficients with actual Hom-space ranks under the corresponding hypotheses.
 
-For types and levels outside the table, `Model.ofAlcove` still needs Weyl characters and tensor closure. [Model.ofSurvivingClosed](../../Models/WZW/Alcove.lean) constructs a labelled modular category from closure alone. For the normalized S and fusion comparisons one can then use the dimension formula.
+[Model.ofSurvivingClosed](../../Models/WZW/Alcove.lean) constructs a labelled modular category from closure alone. The [uniform theorem](AllTypes.lean) proves this hypothesis and the dimension formula in every finite simple type.
 
 The affine geometry uses the [vendored TauCeti modules](../../../vendor/TauCeti/README.md). The main mathematical references are Bakalov–Kirillov §3.3, Lusztig's *Introduction to Quantum Groups*, and Andersen–Paradowski's *Fusion categories arising from semisimple Lie algebras*.

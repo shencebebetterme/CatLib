@@ -11,7 +11,6 @@ example (k : ℕ) (a b c : Weight .E₆ k) :
       (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
   Model.quantumE6_verlinde_finrank k a b c
 
-
 example (k : ℕ) : ModularTensorCategory ℂ (Model.quantumE7 k).C := inferInstance
 example (k : ℕ) (a : Weight .E₇ k) : a.HasAlcoveCharacter := TypeE7.characters a
 example (k : ℕ) (a b c : Weight .E₇ k) :
@@ -19,6 +18,14 @@ example (k : ℕ) (a b c : Weight .E₇ k) :
     DynkinType.E₇.verlinde k a b c =
       (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
   Model.quantumE7_verlinde_finrank k a b c
+
+example (k : ℕ) : ModularTensorCategory ℂ (Model.quantumE8At k).C := inferInstance
+example (k : ℕ) (a : Weight .E₈ k) : a.HasAlcoveCharacter := TypeE8.characters a
+example (k : ℕ) (a b c : Weight .E₈ k) :
+    let m := Model.quantumE8At k
+    DynkinType.E₈.verlinde k a b c =
+      (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
+  Model.quantumE8At_verlinde_finrank k a b c
 
 #print axioms tests_arc_support
 #print axioms tests_groups
@@ -42,3 +49,14 @@ example (k : ℕ) (a b c : Weight .E₇ k) :
 #print axioms Model.quantumE7
 #print axioms Model.quantumE7_normalizedS
 #print axioms Model.quantumE7_verlinde_finrank
+
+#print axioms TypeE8.solve_critical
+#print axioms TypeE8.solve_fork
+#print axioms TypeE8.all_rows
+#print axioms TypeE8.closed
+#print axioms TypeE8.dimension
+#print axioms TypeE8.characters
+#print axioms TypeE8.modular
+#print axioms Model.quantumE8At
+#print axioms Model.quantumE8At_normalizedS
+#print axioms Model.quantumE8At_verlinde_finrank

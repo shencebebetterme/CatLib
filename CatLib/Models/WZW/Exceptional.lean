@@ -4,6 +4,7 @@ public import CatLib.Models.WZW.Alcove
 public import CatLib.Modular.WZW.AlcoveVerlinde
 public import CatLib.Modular.WZW.TypeE6Closure
 public import CatLib.Modular.WZW.TypeE7Closure
+public import CatLib.Modular.WZW.TypeE8Final
 public import CatLib.Modular.WZW.TypeFClosure
 public import CatLib.Modular.WZW.TypeGClosure
 
@@ -96,5 +97,25 @@ theorem quantumE7_verlinde_finrank (k : ℕ)
     (DynkinType.E₇).verlinde k a b c =
       (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
   (TypeE7.closed k).alcove_verlinde_finrank (TypeE7.dimension _) a b c
+
+/-- The E₈ quantum-group construction at all levels.
+The singleton constructor `quantumE8` continues to denote the level-one model. -/
+def quantumE8At (k : ℕ) : Model (.E₈) k :=
+  ofSurvivingClosed (TypeE8.closed k)
+
+theorem quantumE8At_normalizedS (k : ℕ) :
+    let t := DynkinType.E₈
+    let m := quantumE8At k
+    t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) •
+      ((RibbonCategory.ribbon (C := m.C)).sMatrix ℂ).submatrix m.labels m.labels =
+      t.normalizedS k :=
+  (TypeE8.closed k).alcove_normalizedS (TypeE8.dimension _)
+
+theorem quantumE8At_verlinde_finrank (k : ℕ)
+    (a b c : Weight (DynkinType.E₈) k) :
+    let m := quantumE8At k
+    (DynkinType.E₈).verlinde k a b c =
+      (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
+  (TypeE8.closed k).alcove_verlinde_finrank (TypeE8.dimension _) a b c
 
 end CatLib.WZW.Model

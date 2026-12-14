@@ -9,22 +9,35 @@ for concrete categories. We take a simple Dynkin type, the full weight
 lattice and a nonnegative integral level. The long roots have norm squared
 two. The normalized S-matrix has a positive exponential.
 
-The quantum-group construction supplies a braiding and conformal twists
-for every finite type. The Weyl character and tensor closure theorems
-are proved at all levels in the four classical families and E₆, E₇, F₄ and G₂.
-No equivalence to affine modules is assumed.
+The quantum-group construction gives a modular tensor category in all
+four classical series and all five exceptional types at every level.
+Its simple labels, dimensions, conformal twists, normalized S-matrix,
+duals and fusion multiplicities agree with the WZW formulas. The
+comparison with affine modules is a separate question.
 -/
 
 open CatLib CatLib.WZW
 
 /-! ## Concrete categories
 
-`model? t k` returns an optional model. For supported concrete pairs
-`model t k` supplies the category `.C`, modular structure, labels and lines.
-Use the individual namespaces for explicit tensor product maps.
+`W t k` is the category of `quantumModel t k`, including when both
+parameters are variables. `model t k` chooses an explicit presentation
+in small cases. Both models have `.C`, `.labels`, `.line` and `.twist`.
 -/
 
-#check model?
+#check W
+#check W .E₈ 2
+#check quantumModel
+#check quantumModel_labels_vacuum
+#check quantumModel_labels_charge
+#check quantumModel_qdim
+#check quantumModel_normalizedS
+#check quantumModel_verlinde_finrank
+#check DynkinType.survivingClosed
+#check DynkinType.quantum_dimension
+#check DynkinType.characters
+#check DynkinType.modular
+#check model?_eq_some
 #check model (.A 2) 1
 #check model (.A 2) 3
 #check model (.C 3) 2
@@ -40,6 +53,9 @@ Use the individual namespaces for explicit tensor product maps.
 #check Model.quantumE7
 #check Model.quantumE7_normalizedS
 #check Model.quantumE7_verlinde_finrank
+#check Model.quantumE8At
+#check Model.quantumE8At_normalizedS
+#check Model.quantumE8At_verlinde_finrank
 #check Model.quantumF4
 #check Model.quantumF4_normalizedS
 #check Model.quantumF4_verlinde_finrank
@@ -113,6 +129,7 @@ concrete example the value two follows from the adjoint spectrum alone.
 #check DynkinType.verlinde_eq
 #check DynkinType.verlinde_unit
 #check DynkinType.verlinde_assoc
+#check DynkinType.verlinde_nat
 #check DynkinType.kacWalton
 #check DynkinType.balancing
 #check A2Adjoint.multiplicity
@@ -280,7 +297,7 @@ subcategory of the type-one modules containing every alcove line.
 #check DynkinType.LongestAction.TensorClosed.labels_charge
 #check DynkinType.LongestAction.TensorClosed.verlinde_finrank
 
-/-! ## Closed alcove and the classical vector representations -/
+/-! ## Closed alcove and tensor generators -/
 
 #check Weight.tensor_decomposition_closed
 #check DynkinType.LongestAction.dimension_nonzero
@@ -314,6 +331,10 @@ subcategory of the type-one modules containing every alcove line.
 #check TypeE7.all_rows
 #check TypeE7.closed
 #check TypeE7.characters
+#check TypeE8.adjoint_verlinde_all
+#check TypeE8.all_rows
+#check TypeE8.closed
+#check TypeE8.characters
 #check TypeF.vector_verlinde_all
 #check TypeF.all_rows
 #check TypeF.closed

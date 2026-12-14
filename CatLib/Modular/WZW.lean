@@ -8,15 +8,7 @@ public import CatLib.Modular.WZW.RootFactor
 public import CatLib.Modular.WZW.LongestA1
 public import CatLib.Modular.WZW.TripleEdgeAction
 public import CatLib.Modular.WZW.AlcoveSemisimple
-public import CatLib.Modular.WZW.AlcoveVerlinde
-public import CatLib.Modular.WZW.TypeADimension
-public import CatLib.Modular.WZW.TypeBClosure
-public import CatLib.Modular.WZW.TypeCClosure
-public import CatLib.Modular.WZW.TypeDClosure
-public import CatLib.Modular.WZW.TypeE6Closure
-public import CatLib.Modular.WZW.TypeE7Closure
-public import CatLib.Modular.WZW.TypeFClosure
-public import CatLib.Modular.WZW.TypeGClosure
+public import CatLib.Modular.WZW.AllTypes
 public import CatLib.Modular.WZW.FundamentalSeparation
 public import CatLib.Modular.WZW.LongestModular
 public import CatLib.Modular.WZW.RootBraiding
@@ -53,11 +45,11 @@ character, `h.hopfLink` computes the Kac–Peterson pairing. Tensor closure
 of these lines in the ribbon trace quotient gives the modular structure
 `DynkinType.LongestAction.TensorClosed.modular`.
 
-`modularOfAlcove` and `modularOfBalancing` construct the modular tensor
-category of a tilting family given the representation-theoretic inputs.
-The four classical series (`TypeA.modular` through `TypeD.modular`) need
-only the rank bound and the level. `TypeE6.modular`, `TypeE7.modular`,
-`TypeF.modular` and `TypeG.modular` cover the indicated types at every level. The character and dimension proofs identify
-the actual S-matrix and fusion coefficients via `AlcoveVerlinde`.
-For concrete categories with labels and lines, import `CatLib.Models.WZW`.
+For every simple type and level, `t.modular k` is the modular tensor
+category on `(t.survivingClosed k).Supported`. The character theorem
+`t.characters a` and dimension theorem `t.quantum_dimension h a` identify
+the Kac–Peterson matrix and the fusion coefficients. In particular,
+`t.verlinde_nat k a b c` gives nonnegative integrality.
+For labelled categories and the comparison theorems, import
+`CatLib.Models.WZW` and use `CatLib.WZW.quantumModel t k`.
 -/

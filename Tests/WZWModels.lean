@@ -22,7 +22,13 @@ example : Model .G₂ 2 := model .G₂ 2
 example : Model .F₄ 3 := model .F₄ 3
 example (k : ℕ) : ModularTensorCategory ℂ (Model.quantumB 3 k).C := inferInstance
 example (k : ℕ) : ModularTensorCategory ℂ (Model.quantumD 4 k).C := inferInstance
-example : (model? .E₈ 2).isSome = false := by decide
+example : Model .E₈ 2 := model .E₈ 2
+example : Nat.card (SimpleClass (model .E₈ 2).C) = 3 :=
+  (model .E₈ 2).rank.trans (by decide)
+
+example (t : DynkinType) (k : ℕ) : (model? t k).isSome = true := rfl
+example (t : DynkinType) (k : ℕ) : ModularTensorCategory ℂ (model t k).C := inferInstance
+example (t : DynkinType) (k : ℕ) (h : (model? t k).isSome) : model t k h = model t k := rfl
 
 example : Nat.card (SimpleClass (model (.A 2) 1).C) = 3 :=
   (model (.A 2) 1).rank.trans (by decide)

@@ -26,7 +26,7 @@ The [Lean index](results.lean) groups the readers below. To find the assumptions
 | Categorical symmetry and Witt theory | [Group actions, reconstruction and gauging](results/CategoricalSymmetry.lean) · [Fusion extensions and obstructions](results/FusionExtensions.lean) · [Witt classes, condensation and central charge](results/Witt.lean) · [Super-Witt group](results/SuperWitt.lean) · [Phase 6 dependencies](Phase6.md) · [Phase 7 dependencies](Phase7.md) |
 | Deformations and finiteness | [Davydov–Yetter cochains and rigidity](results/DavydovYetter.lean) · [Ocneanu finiteness](results/OcneanuFiniteness.lean) · [Modular rank-finiteness](results/ModularRankFiniteness.lean) |
 | Divisibility and obstructions | [Davydov–Yetter cohomology, divisibility and finiteness](results/RigidityAndFiniteness.lean) · [Schur tests and good reduction](results/CategorificationObstructions.lean) · [Phase 8 dependencies and scope](Phase8.md) |
-| Models and classification | [Fusion spaces and recoupling](results/FusionSpaces.lean) · [Concrete fusion categories](results/ConcreteFusionCategories.lean) · [Tambara–Yamagami](results/TambaraYamagami.lean) · [SU(2)ₖ](results/SlTwo.lean) · [Pointed and group-theoretical categories](results/PointedAndGroupTheoretical.lean) · [Low-rank fusion rings](results/LowRankFusionRings.lean) |
+| Models and classification | [Fusion spaces and recoupling](results/FusionSpaces.lean) · [Concrete fusion categories](results/ConcreteFusionCategories.lean) · [Tambara–Yamagami](results/TambaraYamagami.lean) · [SU(2)ₖ](results/SlTwo.lean) · [WZW categories](results/WZW.lean) · [Pointed and group-theoretical categories](results/PointedAndGroupTheoretical.lean) · [Low-rank fusion rings](results/LowRankFusionRings.lean) |
 | Representations and surfaces | [Hopf algebras and quantum groups](results/HopfAndQuantumGroups.lean) · [Lie theory and representations](results/LieAndRepresentationTheory.lean) · [Conformal blocks and modular functors](results/ConformalBlocksAndModularFunctors.lean) |
 
 ## Follow a source
@@ -65,6 +65,7 @@ The book indexes import chapters in printed order. Open a chapter at its numbere
 | Multiplicity-free recoupling | [The pentagon under vertex rescaling](CatLib/TensorCategory/Recoupling/Pentagon.lean), [application to CatLib recoupling models](CatLib/FusionCategory/FusionChannels/Gauge.lean) |
 | Fusion spaces with multiplicities | [Admissible F-matrices](CatLib/FusionCategory/FusionMultiplicity/Symbols.lean), [R-symbol equations](CatLib/FusionCategory/FusionMultiplicity/BraidingSymbols.lean), [coordinates of categorical braidings](CatLib/TensorCategory/Recoupling/HomCoordinates.lean) |
 | Ribbon fusion subcategories | [Inherited twists and traces, principal S-block and modularity criterion](CatLib/FusionCategory/ClosedSimpleRibbon.lean) |
+| WZW at all levels | [Quantum-group construction](CatLib/Modular/WZW/AllTypes.lean), [labelled category, quantum dimensions, S-matrix and fusion multiplicities](CatLib/Models/WZW/AllTypes.lean), [guide](CatLib/Modular/WZW/README.md) |
 | Affine sl₂ at level k | [Modular and unitary categories](CatLib/Models/SlTwo/SU2.lean), [Racah pentagon and hexagon](CatLib/Models/SlTwo/RacahPentagon.lean), [tensor decomposition](CatLib/Models/SlTwo/Realization.lean), [fusion table and spectral dimensions](CatLib/Models/SlTwo/Table.lean), [Verlinde and balancing](CatLib/Models/SlTwo/Verlinde.lean), [even sector](CatLib/Models/SlTwo/EvenFusion.lean), [Fibonacci and Ising phases](CatLib/Models/SlTwo/LowLevels.lean), [low-rank tables](CatLib/Models/SlTwo/Catalog.lean) |
 | Tambara–Yamagami categories | [Construction](CatLib/Models/TambaraYamagami/Realization.lean), [classification](CatLib/Models/TambaraYamagami/ClassificationTheorem.lean), [equivalence criterion](CatLib/Models/TambaraYamagami/EquivalenceCriterion.lean), [Frobenius–Perron dimensions](CatLib/Models/TambaraYamagami/CategoricalDimension.lean), [pentagon criterion](CatLib/Models/TambaraYamagami/Pentagon.lean), [cyclic formulas](CatLib/Models/TambaraYamagami/Cyclic.lean), [Ising associator comparison](CatLib/Models/Ising/TambaraYamagami.lean), [rank-three through rank-six catalog identifications](CatLib/Models/TambaraYamagami/Catalog.lean) |
 | Lie groups, weights and representations | [Lie groups](CatLib/LieTheory/LieGroups.lean), [Weyl chambers](CatLib/LieTheory/RootSystem/Chambers.lean), [Verma modules](CatLib/LieTheory/HighestWeight/VermaModule.lean), [unitary representations](CatLib/RepresentationTheory/Unitary.lean) |
@@ -73,6 +74,10 @@ The book indexes import chapters in printed order. Open a chapter at its numbere
 
 Use `import CatLib` for the full library. [CatLib.lean](CatLib.lean) lists the subject imports.
 Each can be used independently. For a single construction, follow the imports in the subject file to its defining module.
+
+For WZW categories, use [`import CatLib.Models.WZW`](CatLib/Models/WZW.lean).
+`CatLib.WZW.W g k` is modular over ℂ for every simple Dynkin type `g` and
+every nonnegative integral level `k`. See the [examples](Tests/WZWAllTypes.lean).
 
 For SU(2)ₖ, use [`import CatLib.Models.SlTwo`](CatLib/Models/SlTwo.lean) or the broader
 [`import CatLib.Models`](CatLib/Models.lean). Both expose `CatLib.SlTwo.SU2 k` and
