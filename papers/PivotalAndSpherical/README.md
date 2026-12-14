@@ -7,10 +7,9 @@ Import `papers.PivotalAndSpherical` and open `CatLib.LinWangZheng`.
 | --- | --- | --- |
 | Theorem 1.1 | [`theorem_1_1`](../PivotalAndSpherical.lean) | Proved for both signs and all four dimension products |
 | Corollary 1.2 | [`corollary_1_2`](Obstruction.lean) | Proved |
-| Theorem 2.1 | [`theorem_2_1_charge` and `theorem_2_1_no_pivot`](Symplectic.lean) | Proved for the paper's $D$ and every allowed field automorphism |
-| Theorem 2.1, existence of a center realization | [`theorem_2_1_of_vacuum_branching`](Symplectic.lean) | Requires the adjoint vacuum algebra described below |
+| Theorem 2.1 | [`theorem_2_1` and `theorem_2_1_exists`](Symplectic.lean) | Proved, including the center realization for every allowed automorphism |
 | Theorem 3.1 | [`theorem_3_1`](Quarter.lean) | Proved |
-| Corollary 3.2 | [`corollary_3_2_of_adjoint_algebra`](Symplectic.lean) | Requires the same algebra |
+| Corollary 3.2 | [`corollary_3_2`](Symplectic.lean) | Proved |
 
 ## The center obstruction
 
@@ -52,30 +51,58 @@ $\xi(E^\gamma)=\zeta^{15}$ when $\gamma(\zeta)=\zeta^3$. The product
 spherical structure has charge $\zeta^{45-5}=-1$. By Corollary 1.2 any
 category with braided center equivalent to $D$ has no pivotal structure.
 
-### The external input for existence
+### Constructing the adjoint algebra
 
-The adjoint representation gives $\mathfrak{sp}_6\hookrightarrow\mathfrak{so}_{21}$.
-The normalized form on the orthogonal side is half the trace in the vector
-representation. Its pullback is half the Killing form, hence four times
-the normalized form of $\mathfrak{sp}_6$. The induced level is four, and
-the two Sugawara charges are $4\cdot21/(4+4)=210/(1+19)=21/2$.
-This is the adjoint conformal embedding.
+[§2 in Lean](Symplectic.lean) uses the connected étale algebra
+[`adjointAlgebra`](../../CatLib/Models/WZW/SymplecticFour/SpinExtension.lean)
+on $000\oplus004\oplus210\oplus121$, in Dynkin labels. Its construction
+takes place inside $S$. Here is how the multiplication is obtained.
 
-Restriction of the level-one vacuum along this embedding gives a connected
-étale algebra. See [Bergquist, Definition 20 and preceding discussion](https://arxiv.org/pdf/2611.07221#page=23)
-and [Davydov, Müger, Nikshych and Ostrik, §§6.1–6.2](https://arxiv.org/pdf/1009.2117#page=30).
-The [ribbon equivalence for type C](https://arxiv.org/pdf/2502.06229#page=2)
-transports the affine construction to the quantum group category.
-**This construction of the algebra is the step still outside Lean.**
+Write $V=100$, $Y=111$ and $q=\exp(\pi i/16)$. The three summands of
+$V\otimes V$ are $000,010,200$. Balancing determines the squares of the
+braiding eigenvalues. [Closing the crossing](../../CatLib/Models/WZW/SymplecticFour/VectorSpectrum.lean)
+determines the signs, giving $-q^{-7},-q^{-1},q$ in that order. If $e$
+is the projection to the vacuum, the braiding $c$ therefore satisfies
 
-By [Bergquist, Definition 21 and Proposition 16](https://arxiv.org/pdf/2611.07221#page=25),
-its summands are indexed by even subsets $I$ of the positive roots such that
-$(I+\Phi^+)\cap\Phi^+\subseteq I$ and $(I+I)\cap\Phi^+=\varnothing$.
-The weight is $\sum_{\alpha\in I}\alpha$. For the nine positive roots
-$2e_i$ and $e_i\pm e_j$ with $i<j$, the [kernel-checked enumeration](../../CatLib/Models/WZW/SymplecticFour/Branching.lean)
-gives exactly the Dynkin labels $000,210,121,004$, once each. Thus the
-restriction has the underlying object `adjointCarrier`. Its multiplication
-is distinct from the one on $T$.
+$$
+c-c^{-1}=(q-q^{-1})(1+\dim(V)e).
+$$
+
+The six summands of $V\otimes Y$ have labels $011,021,102,120,201,211$.
+Put $N=Y^{\oplus 4}$. On the four copies of each summand in $V\otimes N$,
+let $s$ act by the corresponding [spin matrix](../../CatLib/Models/WZW/SymplecticFour/Spin.lean).
+Lean checks the matrix identities in integer coordinates in the real
+subfield of $\mathbb Q(\zeta)$. They give $s^2=1$. On $V\otimes V\otimes N$,
+$1\otimes s$ anticommutes with its conjugate by $c\otimes 1$.
+
+To [check the anticommutator](../../CatLib/Models/WZW/SymplecticFour/PathRelation.lean),
+fix the final simple label of a length-two path from $Y$ in the vector
+fusion graph. Away from $Y$ the paths come in pairs and the vacuum
+projection vanishes. For the [six paths returning to $Y$](../../CatLib/Models/WZW/SymplecticFour/ReturningPaths.lean),
+the partial trace fixes the weight of the $i$-th intermediate summand
+as $\dim(i)/\dim(Y)$. The crossing relation and balancing then determine
+the full six-by-six matrix.
+
+The [Clifford operator construction](../../CatLib/FusionCategory/BraidedOperator/Quotient.lean)
+takes the coefficients of $(1\otimes s)(c\otimes 1)(1\otimes s)$ in
+the internal endomorphism algebra of $N$. They lie in a commutative
+subalgebra. Passing to a connected étale quotient $Q$ preserves an extra
+copy of $010$ in $V\otimes V\otimes Q$, because $-q^{-2}$ is absent
+from the spectrum of $c^2$.
+
+Finally, $J$ centralizes $Q$ since the twist-free labels are closed
+under tensoring with $J$. A connected étale quotient of $T\otimes Q$
+contains both algebras. It properly extends $T$, since
+$V\otimes V\otimes T$ contains only one copy of $010$.
+[Twist and dimension bounds](../../CatLib/Models/WZW/SymplecticFour/Anisotropy.lean)
+determine the four summands with multiplicity one. Transport along the
+resulting isomorphism defines the multiplication on `adjointCarrier`.
+
+The same labels arise from the adjoint conformal embedding
+$(\mathfrak{sp}_6)_4\subset(\mathfrak{so}_{21})_1$.
+The [positive-root enumeration](../../CatLib/Models/WZW/SymplecticFour/Branching.lean)
+checks the branching multiplicities independently. The proof of existence
+above uses only the braided category and its fusion and ribbon data.
 
 ### From the algebra to a center
 

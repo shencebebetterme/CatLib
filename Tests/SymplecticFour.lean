@@ -36,6 +36,29 @@ example {B Y : S} [MonObj B] [IsCommMonObj B]
   obtain ⟨m,h⟩ := adjoint_etale_of_product hc j f g v hv
   exact theorem_2_1_of_vacuum_branching hs adjointCarrier h Branching.multiplicity
 
+-- No multiplication, branching or Witt hypothesis is supplied by the client.
+example : ∃ (_ : MonObj adjointCarrier), IsConnectedEtaleAlgebraObject ℂ adjointCarrier :=
+  ⟨adjointAlgebra, adjointAlgebra_etale⟩
+
+example : ∃ (C : Type 1) (_ : Category.{0} C) (_ : FusionCategory ℂ C),
+    ¬ AdmitsPivotalStructure C := by
+  obtain ⟨_,_,h⟩ := theorem_2_1_exists
+  obtain ⟨C,c,t,⟨e⟩⟩ := h.center
+  exact ⟨C,c,t,h.no_pivot e⟩
+
+example : ∃ (P : Type 1) (_ : Category.{0} P) (_ : PivotalFusionCategory ℂ P),
+    ¬ AdmitsSphericalStructure P := corollary_3_2
+
+#print axioms Spin.spin_cross
+#print axioms Spin.spectrum
+#print axioms Spin.anti
+#print axioms Spin.spin_quotient
+#print axioms adjointAlgebra
+#print axioms adjointAlgebra_etale
+#print axioms class_eq_ising
+#print axioms LinWangZheng.theorem_2_1
+#print axioms LinWangZheng.theorem_2_1_exists
+#print axioms LinWangZheng.corollary_3_2
 #print axioms adjoint_etale_of_product
 #print axioms J_tensor
 #print axioms J_square

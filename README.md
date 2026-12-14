@@ -36,7 +36,7 @@ The book indexes import chapters in printed order. Open a chapter at its numbere
 | Source | Lean entry point |
 | --- | --- |
 | 113 papers on fusion categories, modularity and categorical constructions | [Reading guide and proof coverage](papers/Influential/README.md) · [Lean readers](papers/Influential.lean) |
-| Lin, Wang and Zheng, *Pivotal and spherical structures on fusion categories* | [Proofs and remaining conformal embedding input](papers/PivotalAndSpherical/README.md) · [Gauss sums](papers/PivotalAndSpherical.lean) · [Symplectic example](papers/PivotalAndSpherical/Symplectic.lean) · [Order-four cover](papers/PivotalAndSpherical/Quarter.lean) |
+| Lin, Wang and Zheng, *Pivotal and spherical structures on fusion categories* | [Proofs and construction of the adjoint algebra](papers/PivotalAndSpherical/README.md) · [Gauss sums](papers/PivotalAndSpherical.lean) · [Symplectic example](papers/PivotalAndSpherical/Symplectic.lean) · [Order-four cover](papers/PivotalAndSpherical/Quarter.lean) |
 | Burciu, Palcoux and Shen, *Frobenius divisibility for fusion categories and their module categories* (v3) | [Revised results](papers/FrobeniusDivisibility/V3.md) · [Hypotheses](papers/FrobeniusDivisibility/README.md) · [Lean reader](papers/FrobeniusDivisibility.lean) · [Tests](Tests/FrobeniusV3.lean) |
 | Etingof, Gelaki, Nikshych and Ostrik, *Tensor Categories* | [Chapter index](books/Etingof_Tensor_Categories/Etingof_Tensor_Categories.lean) |
 | Bakalov and Kirillov, *Lectures on Tensor Categories and Modular Functors* | [Chapter index](books/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors.lean) |

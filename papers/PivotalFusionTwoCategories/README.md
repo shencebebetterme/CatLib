@@ -134,8 +134,10 @@ supplies the paper's example. [PivotalObstruction](../../CatLib/FusionCategory/C
 proves their charge-one criterion in both braiding conventions.
 `obstructions_of_unique_charge` takes a braided equivalence with a center
 model whose unique pivot is spherical and has charge `-1`. It proves both
-obstructions from those data. The WZW construction and the existence of
-such an equivalence are still open here.
+obstructions from those data. The [proof of Theorem 2.1](../PivotalAndSpherical/Symplectic.lean)
+now constructs the WZW example and proves that such a center equivalence
+exists. See [the adjoint algebra construction](../PivotalAndSpherical/README.md#constructing-the-adjoint-algebra)
+for the existence argument.
 
 The enveloping model gives connectedness and finite presemisimplicity.
 The direct model in A.2 uses weak monoidal constraints throughout.

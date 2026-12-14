@@ -2,7 +2,7 @@ module
 
 public import papers.PivotalAndSpherical.Witt
 public import papers.PivotalAndSpherical.Quarter
-public import CatLib.Models.WZW.SymplecticFour.Anisotropy
+public import CatLib.Models.WZW.SymplecticFour.SpinExtension
 public import CatLib.Models.WZW.SymplecticFour.Branching
 public import CatLib.NumberTheory.CyclotomicProjection
 
@@ -11,9 +11,9 @@ public import CatLib.NumberTheory.CyclotomicProjection
 We take the local modules over the regular algebra of the order-two
 simple current of `W(sp₆,4)` and form the indicated Deligne product.
 The diagonal fermion calculation proves the block-diagonal Witt identity.
-The center existence proof below needs a multiplication on the adjoint
-branching object. This is separate from the order-two regular algebra
-defining `E`. Neither the charge nor the no-pivot implication uses this input.
+The spin operator gives a connected étale algebra on the adjoint branching
+object. Its local category supplies the other Witt identity, yielding a
+center realization of the product for every allowed field automorphism.
 -/
 
 @[expose] public section
@@ -78,8 +78,8 @@ theorem theorem_2_1_of_adjoint_class (hs : σ Ising.ζ = Ising.ζ ^ 3)
   centerObstruction_of_witt_zero
     (exampleModel_zero (witt_E.trans adjoint) (Ising.model21_class σ hs) rfl) (D_charge hs)
 
-/-- The vacuum restriction of the adjoint conformal embedding would give
-this connected étale algebra. The multiplicities are computed from the
+/-- Any connected étale algebra with the vacuum branching multiplicities
+gives the same conclusion. The multiplicities are computed from the
 positive roots in `Branching.vacuum_eq`. -/
 theorem theorem_2_1_of_vacuum_branching (hs : σ Ising.ζ = Ising.ζ ^ 3)
     (A : S) [MonObj A] (ha : IsConnectedEtaleAlgebraObject ℂ A)
@@ -126,5 +126,25 @@ theorem corollary_3_2_of_not_anisotropic (h : ¬ IsCompletelyAnisotropic ℂ E.C
       ¬ AdmitsSphericalStructure P := by
   obtain ⟨σ,hs⟩ := exists_gamma
   exact corollary_3_2_of_obstruction (theorem_2_1_of_not_anisotropic hs h)
+
+/-- Theorem 2.1. The specified product is a braided center. Its unique pivot
+is spherical with charge −1, and no fusion category realizing this center
+admits a pivotal structure. -/
+theorem theorem_2_1 (hs : σ Ising.ζ = Ising.ζ ^ 3) : CenterObstruction (D σ) :=
+  theorem_2_1_of_adjoint_class hs (WZW.SymplecticFour.class_eq_ising hs)
+
+/-- Theorem 2.1 with the automorphism supplied by cyclotomic theory. -/
+theorem theorem_2_1_exists :
+    ∃ σ : ℂ ≃+* ℂ, σ Ising.ζ = Ising.ζ ^ 3 ∧ CenterObstruction (D σ) := by
+  obtain ⟨σ,hs⟩ := exists_gamma
+  exact ⟨σ,hs,theorem_2_1 hs⟩
+
+/-- Corollary 3.2. The order-four cover of a realization of the center in
+Theorem 2.1 is pivotal and admits no spherical structure. -/
+theorem corollary_3_2 :
+    ∃ (P : Type 1) (_ : Category.{0} P) (_ : PivotalFusionCategory ℂ P),
+      ¬ AdmitsSphericalStructure P := by
+  obtain ⟨σ,_,h⟩ := theorem_2_1_exists
+  exact corollary_3_2_of_obstruction h
 
 end CatLib.LinWangZheng
