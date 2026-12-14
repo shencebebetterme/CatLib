@@ -11,7 +11,9 @@ public import CatLib.HopfAlgebra.Quantum.WeightRigid
 public import CatLib.HopfAlgebra.Quantum.WeightCyclic
 public import CatLib.HopfAlgebra.Quantum.WeightHighest
 public import CatLib.HopfAlgebra.Quantum.HighestString
-public import CatLib.HopfAlgebra.Quantum.WeylOperator
+public import CatLib.HopfAlgebra.Quantum.WeylConjugation
+public import CatLib.HopfAlgebra.Quantum.TypeOne
+public import CatLib.HopfAlgebra.Quantum.IntegralSimple
 public import CatLib.HopfAlgebra.Quantum.CasimirTrace
 public import CatLib.HopfAlgebra.Quantum.MinusculeSimple
 public import CatLib.HopfAlgebra.Quantum.MinusculePair

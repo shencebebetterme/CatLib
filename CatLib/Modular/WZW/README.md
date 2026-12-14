@@ -47,11 +47,13 @@ example : (DynkinType.A 2).verlinde 3 A2Adjoint.adjoint A2Adjoint.adjoint
 
 ## Quantum-group construction
 
-The [divided-power specialization](DividedPowers.lean) `t.restricted k` is a Hopf algebra with bijective antipode. There are three categories of modules in the library.
+The [divided-power specialization](DividedPowers.lean) `t.restricted k` is a Hopf algebra with bijective antipode. The construction uses the following categories of modules.
 
 * `t.Representations k` contains all finite-dimensional representations of the specialized algebra.
 * `t.GradedRep k` is the full subcategory of modules admitting a homogeneous basis. Its morphisms are all intertwiners.
 * `t.WeightModules k` retains an integral grading and requires morphisms to preserve it. This distinction matters because different weights can have identical torus eigenvalues. [WeightProjector](../../HopfAlgebra/Quantum/WeightProjector.lean) recovers homogeneous bases from weight spaces. The graded category is [abelian](../../HopfAlgebra/Quantum/WeightAbelian.lean), [rigid](../../HopfAlgebra/Quantum/WeightRigid.lean) and [pivotal](WeightPivotal.lean), with an exact fiber functor. The pivot is [spherical](Spherical.lean) for all types and levels. The two traces agree even on intertwiners that ignore the integral grading. Large divided powers vanish by finite support. These definitions do not require the toral binomials to have the prescribed eigenvalues on every weight of an arbitrary module.
+
+* `t.TypeOneModules k` is the [full tensor subcategory](TypeOne.lean) where the toral binomials have the prescribed integral eigenvalues. The [coproduct](../../HopfAlgebra/Quantum/ToralCoproduct.lean) and [antipode](../../HopfAlgebra/Quantum/IntegralDual.lean) formulas give tensor and dual closure. It is abelian, rigid and spherical. The exact functor to ordinary finite representations is [fully faithful](../../HopfAlgebra/Quantum/TypeOne.lean). Each simple reflection has an invertible [quantum Weyl operator](../../HopfAlgebra/Quantum/WeylOperator.lean).
 
 ### Highest weights
 
@@ -69,7 +71,7 @@ The [divided-power specialization](DividedPowers.lean) `t.restricted k` is a Hop
 | F₄ | `a.realizable_F₄` | [The 26-dimensional module](F4Short.lean) and [matched pairs](F4Realizable.lean) |
 | G₂ | `a.realizable_G₂` | [The seven-dimensional module and its square](G2Realizable.lean) |
 
-The [standalone client](../../../Tests/WZWAlcoveModule.lean) uses the following embedding of all alcove labels. The ambient category can have additional simple objects.
+Use `a.integrableModule` in the type-one category. The underlying [ungraded representation](AlcoveRepresentation.lean) is also simple, since the specialized algebra realizes its individual weight projectors. The [standalone client](../../../Tests/WZWAlcoveModule.lean) uses the following embedding of all alcove labels. The ambient category can have additional simple objects.
 
 ```lean
 import CatLib.Modular.WZW
@@ -98,7 +100,7 @@ When both inputs are minuscule, [MinusculeTensor](MinusculeTensor.lean) identifi
 
 The [Cartan factor](CartanFactor.lean) is natural for grading-preserving intertwiners. Its scalar is a bicharacter whose square is the level pairing. For each simple root, [RootFactor](RootFactor.lean) truncates the unipotent series at the first vanishing quantum factorial. The [coefficientwise identity](../../HopfAlgebra/Quantum/RootFactorIntegral.lean) is specialized before summation. The resulting [root crossing](RootCrossing.lean) intertwines all divided powers at that node, including orders where the quantum factorial vanishes. The two [coproduct identities](../../HopfAlgebra/Quantum/RootFactorCoproduct.lean) give [both hexagons](RootBraiding.lean) on the underlying vector spaces. In rank one `DynkinType.braidingA1 k` gives a braiding on all graded modules. Higher rank still needs the other positive-root factors and coherence for their product.
 
-[HighestTwist](HighestTwist.lean) computes the Drinfeld isomorphism on highest vectors when the braiding there agrees with the Cartan swap. This recovers the conformal twist on each simple highest module. For A₁ the normalization holds unconditionally. In the [ribbon ambient category](RibbonAmbient.lean), `a.alcoveRibbonA1` has the WZW [twist](RibbonTwist.lean) and quantum dimension for every level.
+[HighestTwist](HighestTwist.lean) computes the Drinfeld isomorphism on highest vectors when the braiding there agrees with the Cartan swap. This recovers the conformal twist on each simple highest module. For A₁ the normalization holds unconditionally. In the [ribbon ambient category](RibbonAmbient.lean), `a.alcoveRibbonA1` has the WZW [twist](RibbonTwist.lean) and quantum dimension for every level. Its [image](RibbonProjection.lean) in the semisimple trace quotient retains [both scalars](ProjectedTwist.lean). These objects give an injection into the simple classes of that quotient. The full ambient quotient need not have finite rank.
 
 [Tilting](Tilting.lean) proves `modularOfAlcove`. It takes a ribbon ambient category, an additive tensor and dual closed tilting family with classified indecomposables and their dimension signs, integrable labels, and a scaled Hopf-link formula. It constructs the trace quotient and proves modularity. [FromBalancing](FromBalancing.lean) replaces the Hopf-link input by twists, dimensions and tensor splittings up to negligible summands. `Model.ofTilting` packages the resulting category in the same interface as the concrete models. [Fusion](Fusion.lean) identifies the coefficients with actual Hom-space ranks under the corresponding hypotheses.
 
