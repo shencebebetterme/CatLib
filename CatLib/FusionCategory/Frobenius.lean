@@ -150,6 +150,7 @@ public import CatLib.FusionCategory.Frobenius.DiskCycle
 public import CatLib.FusionCategory.Frobenius.DiskEndpoints
 public import CatLib.FusionCategory.Frobenius.DiskFaces
 public import CatLib.FusionCategory.Frobenius.DiskFixed
+public import CatLib.FusionCategory.Frobenius.DiskFrames
 public import CatLib.FusionCategory.Frobenius.DiskInertia
 public import CatLib.FusionCategory.Frobenius.DiskInternal
 public import CatLib.FusionCategory.Frobenius.DiskLayout
@@ -174,6 +175,8 @@ public import CatLib.FusionCategory.Frobenius.DiskStandard
 public import CatLib.FusionCategory.Frobenius.DiskSystem
 public import CatLib.FusionCategory.Frobenius.DiskTable
 public import CatLib.FusionCategory.Frobenius.DiskTests
+public import CatLib.FusionCategory.Frobenius.DiskTrees
+public import CatLib.FusionCategory.Frobenius.DiskTurns
 public import CatLib.FusionCategory.Frobenius.DiskUnit
 public import CatLib.FusionCategory.Frobenius.DualBlock
 public import CatLib.FusionCategory.Frobenius.DualCoordinate
@@ -212,15 +215,20 @@ public import CatLib.FusionCategory.Frobenius.FiniteHomology
 public import CatLib.FusionCategory.Frobenius.FinitePeriods
 public import CatLib.FusionCategory.Frobenius.FiniteResolution
 public import CatLib.FusionCategory.Frobenius.FiniteRestriction
+public import CatLib.FusionCategory.Frobenius.FiniteSemisimple
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
 public import CatLib.FusionCategory.Frobenius.FischerPairing
 public import CatLib.FusionCategory.Frobenius.FixedColumn
 public import CatLib.FusionCategory.Frobenius.FixedLift
 public import CatLib.FusionCategory.Frobenius.FlattenSums
+public import CatLib.FusionCategory.Frobenius.FourFrames
 public import CatLib.FusionCategory.Frobenius.FourMarks
 public import CatLib.FusionCategory.Frobenius.FourPeriods
 public import CatLib.FusionCategory.Frobenius.FrameLift
+public import CatLib.FusionCategory.Frobenius.FramePrimitive
+public import CatLib.FusionCategory.Frobenius.FrameSemisimple
 public import CatLib.FusionCategory.Frobenius.FrameSpecialization
+public import CatLib.FusionCategory.Frobenius.FrameTransport
 public import CatLib.FusionCategory.Frobenius.FramedSlots
 public import CatLib.FusionCategory.Frobenius.FramedWords
 public import CatLib.FusionCategory.Frobenius.FrontContraction

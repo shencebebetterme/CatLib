@@ -131,6 +131,28 @@ def changes {ρ : Representation ℂ G V} (U : Subrepresentation ρ) :
     change ρ g (z (ρ g⁻¹ u)) = 0
     rw [ha _ (U.apply_mem_toSubmodule _ hu),map_zero]
 
+/-- An equivariant retraction supplies a complementary subrepresentation. -/
+theorem complement_of_retraction {ρ : Representation ℂ G V} (U : Subrepresentation ρ)
+    (y : Module.End ℂ V) (mem : ∀ v, y v ∈ U)
+    (ret : ∀ u : U.toSubmodule, y u = u.val)
+    (fixed : ∀ g, ρ.linHom ρ g y = y) :
+    ∃ K : Subrepresentation ρ, IsCompl U K := by
+  let q := y.codRestrict U.toSubmodule mem
+  have split : ∀ u : U.toSubmodule, q u = u := fun u => Subtype.ext (ret u)
+  let K : Subrepresentation ρ := {
+    toSubmodule := LinearMap.ker q
+    apply_mem_toSubmodule := by
+      intro g v hv
+      have hz : y v = 0 := congrArg Subtype.val (show q v = 0 from hv)
+      change q (ρ g v) = 0
+      apply Subtype.ext
+      change y (ρ g v) = 0
+      have e : ρ g (y (ρ g⁻¹ (ρ g v))) = y (ρ g v) := DFunLike.congr_fun (fixed g) (ρ g v)
+      rw [← e,← End.mul_apply (ρ g⁻¹) (ρ g),← map_mul,inv_mul_cancel,map_one,End.one_apply,hz,map_zero] }
+  have hc := LinearMap.isCompl_of_proj (f := q) split
+  exact ⟨K,disjoint_iff.mpr (Subrepresentation.toSubmodule_injective hc.inf_eq_bot),
+    codisjoint_iff.mpr (Subrepresentation.toSubmodule_injective hc.sup_eq_top)⟩
+
 /-- Lifting a fixed class in the conjugation representation turns any
 linear retraction onto an invariant subspace into an equivariant one. -/
 theorem semisimple_of_adjoint {ρ : Representation ℂ G V}
@@ -157,20 +179,6 @@ theorem semisimple_of_adjoint {ρ : Representation ℂ G V}
     rwa [sub_add_cancel] at this
   have ret (u : U.toSubmodule) : y u = u.val :=
     (sub_eq_zero.mp (show y u - x u = 0 from hy' u u.property)).trans (h₂ _ u.property)
-  let q := y.codRestrict U.toSubmodule mem
-  have split : ∀ u : U.toSubmodule, q u = u := fun u => Subtype.ext (ret u)
-  let K : Subrepresentation ρ := {
-    toSubmodule := LinearMap.ker q
-    apply_mem_toSubmodule := by
-      intro g v hv
-      have hz : y v = 0 := congrArg Subtype.val (show q v = 0 from hv)
-      change q (ρ g v) = 0
-      apply Subtype.ext
-      change y (ρ g v) = 0
-      have e : ρ g (y (ρ g⁻¹ (ρ g v))) = y (ρ g v) := DFunLike.congr_fun (fixed g) (ρ g v)
-      rw [← e,← End.mul_apply (ρ g⁻¹) (ρ g),← map_mul,inv_mul_cancel,map_one,End.one_apply,hz,map_zero] }
-  have hc := LinearMap.isCompl_of_proj (f := q) split
-  exact ⟨K,disjoint_iff.mpr (Subrepresentation.toSubmodule_injective hc.inf_eq_bot),
-    codisjoint_iff.mpr (Subrepresentation.toSubmodule_injective hc.sup_eq_top)⟩
+  exact complement_of_retraction U y mem ret fixed
 
 end CatLib.Frobenius.Constituent
