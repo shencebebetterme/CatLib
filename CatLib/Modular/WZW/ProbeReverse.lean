@@ -2,7 +2,7 @@ module
 
 public import CatLib.Modular.WZW.ProbeMultiplicity
 
-/-! # Reversing a minuscule edge by rigidity -/
+/-! # Reversing a multiplicity-one edge by rigidity -/
 
 @[expose] public section
 noncomputable section
@@ -17,7 +17,7 @@ namespace DynkinType
 variable {t : DynkinType} {k : ℕ}
 
 /-- Reversing a multiplicity-one edge preserves the comparison. -/
-theorem reverse_difference (hk : 1 ≤ k) (a b c : Weight t k) (hb : b.IsMinuscule)
+theorem reverse_difference (hk : 1 ≤ k) (a b c : Weight t k) (hb : MultiplicityFree hk b)
     (v : t.verlinde k b a c = 1) (w : t.verlinde k b c a = 1)
     (hr : Nonempty (Retract c.integrableModule (a.integrableModule ⊗ b.integrableModule)) →
       ∃ u : a.integrableModule ⟶ c.integrableModule ⊗ b.integrableModule, u ≠ 0)

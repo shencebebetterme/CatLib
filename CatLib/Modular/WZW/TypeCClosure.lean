@@ -61,7 +61,7 @@ theorem dimension (h : (T).LongestAction k) (x : Weight (T) k) : h.dimension x =
     omega
   obtain ⟨_,f,⟨d⟩⟩ := Weight.tensor_decomposition_closed hk a (exterior hn hk 1)
     (Nat.add_le_add a.property (exterior_level hn 1))
-  refine ratio_of_probeDifference hk a _ f d (vector_minuscule hn hk) b ?_
+  refine ratio_of_probeDifference hk a _ f d (multiplicityFree_minuscule hk _ (vector_minuscule hn hk)) b ?_
     (vector_difference hn hk a f d _)
   rw [vector_verlinde hn hk]
   exact ite_eq_left ⟨(true,j),hj⟩

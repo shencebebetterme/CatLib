@@ -41,7 +41,7 @@ theorem exterior_character (r : ℕ) (hr : r ≤ n) : ((E) r).HasAlcoveCharacter
       (l := r) (by omega) (exterior_triangular hn hk r hr) (fun m b => elementary hn k b m)
       (fun m hm => elementary_probe hn hk m (by omega)
         (fun s hs => ih s (by omega) (by omega))) (fun _ _ => rfl)
-      (elementary_independent hn hk r)
+      (fun R hR _ => elementary_independent hn hk r R hR)
 
 include hk in
 theorem kernel_probe (z : ℂ) : (fun b => kernel hn k b z) ∈ (T).probeSpace k := by

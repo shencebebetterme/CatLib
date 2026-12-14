@@ -75,7 +75,7 @@ theorem negative_step (a : L) (j : Fin n)
   obtain ⟨c,rfl,lt,hc⟩ := negative_interior hn a y j he
   obtain ⟨_,g,⟨d⟩⟩ := Weight.tensor_decomposition_closed hk c (V)
     (Nat.add_le_add c.property (exterior_level hn 1))
-  exact reverse_difference hk c (V) a (vector_minuscule hn hk)
+  exact reverse_difference hk c (V) a (multiplicityFree_minuscule hk _ (vector_minuscule hn hk))
     ((vector_verlinde hn hk c a).trans (ite_eq_left ⟨(true,j),hc⟩))
     ((vector_verlinde hn hk a c).trans (ite_eq_left ⟨(false,j),he⟩))
     (reverse_vector hn hk c a) g d (ih c lt g d (closedLabel a) hc) f e

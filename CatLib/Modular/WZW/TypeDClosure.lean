@@ -72,7 +72,7 @@ theorem dimension (h : (T).LongestAction k) (x : Weight (T) k) : h.dimension x =
   intro a b j hj ha
   obtain ⟨_,f,⟨e⟩⟩ := Weight.tensor_decomposition_closed hk a (vector hn hk)
     (Nat.add_le_add a.property (vector_level hn hk).le)
-  have eq := ratio_of_probeDifference hk a _ f e (vector_minuscule hn hk) b
+  have eq := ratio_of_probeDifference hk a _ f e (multiplicityFree_minuscule hk _ (vector_minuscule hn hk)) b
     ((vector_verlinde hn hk a b).trans (ite_eq_left ⟨j,hj⟩))
     (vector_difference hn hk hk₂ a f e _)
   rw [probeValue_dimension h, probeValue_dimension h, ha] at eq

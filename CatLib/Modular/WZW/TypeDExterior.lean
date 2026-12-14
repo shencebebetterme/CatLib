@@ -40,7 +40,7 @@ theorem column_character (r : ℕ) (hr : r ≤ n) (s : Bool) : ((K) r s).HasAlco
     refine character_of_column (E) ((K) r s) hr (Nat.sub_le r 1)
       (l := r) (by omega) (column_triangular hn hk r hr s) (fun m b => elementary hn k b m)
       (fun m hm => elementary_probe hn hk m (by omega)
-        (fun i hi u => ih i (by omega) (by omega) u)) ?_ (elementary_independent hn hk r)
+        (fun i hi u => ih i (by omega) (by omega) u)) ?_ (fun R hR _ => elementary_independent hn hk r R hR)
     intro m _
     by_cases he : r = n ∧ s = false
     · obtain ⟨rfl,rfl⟩ := he

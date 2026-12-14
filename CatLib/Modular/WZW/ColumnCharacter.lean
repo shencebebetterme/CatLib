@@ -28,7 +28,7 @@ theorem character_of_column (E : ℕ → Weight t k) (a : Weight t k) (hr : r �
     (p : ℕ → (Fin t.rank → ℕ) → ℂ)
     (known : ∀ m < l, p m ∈ t.probeSpace k)
     (same : ∀ m < l, p m (E r).val = p m a.val)
-    (indep : ∀ (R : Finset J), R.card ≤ l → ∀ g : J → ℂ,
+    (indep : ∀ (R : Finset J), R.card ≤ l → 0 ∈ R → ∀ g : J → ℂ,
       (∀ m < l, ∑ j ∈ R, g j * p m (E j.val).val = 0) → ∀ j ∈ R, g j = 0) :
     a.HasAlcoveCharacter := by
   obtain ⟨c,he⟩ := lower
@@ -61,7 +61,9 @@ theorem character_of_column (E : ℕ → Weight t k) (a : Weight t k) (hr : r �
     rw [sum_insert hn', sum_map, gt, show top.val = r from rfl, same m hm]
     simp_rw [gi]
     exact character_reciprocity h a (fun j : Fin d => E j.val) c he (known m hm)
-  have hi := indep R hR g test (inc i) (mem_insert_of_mem (mem_map.mpr ⟨i,mem_univ _,rfl⟩))
+  have h0 : 0 ∈ R := mem_insert_of_mem (mem_map.mpr
+    ⟨⟨0, Nat.zero_lt_of_lt i.isLt⟩, mem_univ _, Fin.ext rfl⟩)
+  have hi := indep R hR h0 g test (inc i) (mem_insert_of_mem (mem_map.mpr ⟨i,mem_univ _,rfl⟩))
   rw [gi] at hi
   have ci := (mul_eq_zero.mp hi).resolve_right (Complex.ofReal_ne_zero.mpr (E i.val).qdim_pos.ne')
   rw [ci, zero_mul]

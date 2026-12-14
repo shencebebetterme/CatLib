@@ -3,7 +3,7 @@ module
 public import CatLib.Modular.WZW.ProbeIsolation
 public import CatLib.Modular.WZW.MinusculeMultiplicity
 
-/-! # Ratios of dimensions along minuscule edges
+/-! # Ratios of dimensions along multiplicity-one edges
 
 The leading coefficient bound makes the decomposition multiplicity-free.
 A vanishing difference on an interior edge then gives an actual inclusion
@@ -44,6 +44,14 @@ theorem closed_label_eq (x y : Weight t (k+1)) (g : x.closedModule hk ⟶ y.clos
 variable (a b : Weight t k) {m : ℕ} (f : Fin m → Weight t (k+1))
   (e : a.integrableModule ⊗ b.integrableModule ≅ ⨁ fun i => (f i).closedModule hk)
 
+/-- A uniform bound on each possible highest line in a tensor product. -/
+def MultiplicityFree (hk : 1 ≤ k) (b : Weight t k) : Prop :=
+  ∀ (a : Weight t k) (c : Weight t (k+1)),
+    Module.finrank ℂ (c.closedModule hk ⟶ a.integrableModule ⊗ b.integrableModule) ≤ 1
+
+theorem multiplicityFree_minuscule (hb : b.IsMinuscule) : MultiplicityFree hk b :=
+  fun a => Weight.minuscule_multiplicity hk a b hb
+
 include e
 
 theorem occurs_of_nonzero (c : Weight t k)
@@ -58,14 +66,14 @@ theorem occurs_of_nonzero (c : Weight t k)
   by_contra hi
   exact h i (closed_label_eq hk (closedLabel c) (f i) _ hi).symm
 
-theorem minuscule_injective (hb : b.IsMinuscule) : Function.Injective f := by
+theorem injective_of_multiplicity (hb : MultiplicityFree hk b) : Function.Injective f := by
   intro i j hij
   by_contra ne
   let V := fun i => (f i).closedModule hk
   let d : V i ≅ V j := eqToIso (congrArg (fun x : Weight t (k+1) => x.closedModule hk) hij)
   have nz := closed_inclusion_ne_zero hk a b f e i
   have he : Module.finrank ℂ (V i ⟶ a.integrableModule ⊗ b.integrableModule) = 1 :=
-    le_antisymm (Weight.minuscule_multiplicity hk a b hb (f i))
+    le_antisymm (hb a (f i))
       (Module.finrank_pos_iff_exists_ne_zero.mpr ⟨_,nz⟩)
   obtain ⟨r,hr⟩ := exists_smul_eq_of_finrank_eq_one he nz (d.hom ≫ biproduct.ι V j ≫ e.inv)
   have hy := hr =≫ e.hom ≫ biproduct.π V j
@@ -74,7 +82,10 @@ theorem minuscule_injective (hb : b.IsMinuscule) : Function.Injective f := by
     smul_zero, biproduct.ι_π_self, Category.comp_id] at hy
   exact id_nonzero (V i) (by rw [← d.hom_inv_id, ← hy, Limits.zero_comp])
 
-theorem probeDifference_ratio (hb : b.IsMinuscule) (c : Weight t k)
+theorem minuscule_injective (hb : b.IsMinuscule) : Function.Injective f :=
+  injective_of_multiplicity hk a b f e (multiplicityFree_minuscule hk b hb)
+
+theorem probeDifference_ratio (hb : MultiplicityFree hk b) (c : Weight t k)
     (hv : t.verlinde k b a c = 1) (hi : ∃ i, f i = closedLabel c) :
     probeDifference hk a b f (closedLabel c) = 0 ↔
       (a.qdim : ℂ) * t.probeValue k c.integrableModule 0 =
@@ -82,11 +93,11 @@ theorem probeDifference_ratio (hb : b.IsMinuscule) (c : Weight t k)
   obtain ⟨i,hi⟩ := hi
   rw [probeDifference_interior, hv, one_mul, sub_eq_zero,
     sum_eq_single_of_mem i (mem_univ _) (fun j _ hj =>
-      ite_eq_right (fun h => hj (minuscule_injective hk a b f e hb (h.trans hi.symm)))),
+      ite_eq_right (fun h => hj (injective_of_multiplicity hk a b f e hb (h.trans hi.symm)))),
     ite_eq_left hi, hi]
   rfl
 
-theorem ratio_of_probeDifference (hb : b.IsMinuscule) (c : Weight t k)
+theorem ratio_of_probeDifference (hb : MultiplicityFree hk b) (c : Weight t k)
     (hv : t.verlinde k b a c = 1) (hz : probeDifference hk a b f (closedLabel c) = 0) :
     (a.qdim : ℂ) * t.probeValue k c.integrableModule 0 =
       t.probeValue k a.integrableModule 0 * (c.qdim : ℂ) :=
