@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Frobenius.AdjointDual
 public import CatLib.FusionCategory.Frobenius.AdjointTrace
 public import CatLib.FusionCategory.Frobenius.ArrowBounds
 public import CatLib.FusionCategory.Frobenius.BalancedEquations
@@ -14,6 +15,7 @@ public import CatLib.FusionCategory.Frobenius.BasisPair
 public import CatLib.FusionCategory.Frobenius.BendComposition
 public import CatLib.FusionCategory.Frobenius.BendInverse
 public import CatLib.FusionCategory.Frobenius.BendTensor
+public import CatLib.FusionCategory.Frobenius.BlockInduction
 public import CatLib.FusionCategory.Frobenius.BoundaryInterpretation
 public import CatLib.FusionCategory.Frobenius.BoundedGerms
 public import CatLib.FusionCategory.Frobenius.BoundedRigidity
@@ -118,7 +120,9 @@ public import CatLib.FusionCategory.Frobenius.CutWeights
 public import CatLib.FusionCategory.Frobenius.DefectTransport
 public import CatLib.FusionCategory.Frobenius.DescendMatrices
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
+public import CatLib.FusionCategory.Frobenius.DiagonalCharacters
 public import CatLib.FusionCategory.Frobenius.DiagonalComparison
+public import CatLib.FusionCategory.Frobenius.DiagonalDisk
 public import CatLib.FusionCategory.Frobenius.DiagonalInterval
 public import CatLib.FusionCategory.Frobenius.DiagonalWords
 public import CatLib.FusionCategory.Frobenius.DiagramCriterion
@@ -127,7 +131,11 @@ public import CatLib.FusionCategory.Frobenius.DirectedBraids
 public import CatLib.FusionCategory.Frobenius.DirectedClosure
 public import CatLib.FusionCategory.Frobenius.DirectedInputs
 public import CatLib.FusionCategory.Frobenius.DirectedTangle
+public import CatLib.FusionCategory.Frobenius.DiskMap
+public import CatLib.FusionCategory.Frobenius.DualBlock
 public import CatLib.FusionCategory.Frobenius.DualCoordinate
+public import CatLib.FusionCategory.Frobenius.DualDisk
+public import CatLib.FusionCategory.Frobenius.DualDiskAction
 public import CatLib.FusionCategory.Frobenius.DualFrames
 public import CatLib.FusionCategory.Frobenius.EdgeResolution
 public import CatLib.FusionCategory.Frobenius.EmptyBoundary
@@ -136,6 +144,7 @@ public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
 public import CatLib.FusionCategory.Frobenius.ExtendedBalance
 public import CatLib.FusionCategory.Frobenius.ExtendedPair
 public import CatLib.FusionCategory.Frobenius.ExteriorAssociators
+public import CatLib.FusionCategory.Frobenius.ExteriorBlock
 public import CatLib.FusionCategory.Frobenius.ExteriorBounds
 public import CatLib.FusionCategory.Frobenius.ExteriorCover
 public import CatLib.FusionCategory.Frobenius.ExteriorFunctor
@@ -327,6 +336,7 @@ public import CatLib.FusionCategory.Frobenius.PresentedNorm
 public import CatLib.FusionCategory.Frobenius.PresentedRows
 public import CatLib.FusionCategory.Frobenius.PresentedWords
 public import CatLib.FusionCategory.Frobenius.ProductAverage
+public import CatLib.FusionCategory.Frobenius.ProductDisk
 public import CatLib.FusionCategory.Frobenius.ProductSlide
 public import CatLib.FusionCategory.Frobenius.Proposition41
 public import CatLib.FusionCategory.Frobenius.PullCoherence

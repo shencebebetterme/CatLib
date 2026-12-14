@@ -69,6 +69,10 @@ example (h : Palcoux.HighPure) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_highPure s X u h
 
+example (h : Palcoux.DiagonalCharacters) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_diagonal_characters s X u h
+
 example [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_braided s X u
@@ -106,6 +110,7 @@ end
 #print axioms Palcoux.theorem11_of_proposition41
 #print axioms Palcoux.theorem11_of_highPure
 #print axioms Palcoux.theorem11_of_adjoint
+#print axioms Palcoux.theorem11_of_diagonal_characters
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -801,6 +806,19 @@ end
 #print axioms integral_of_paired_traces
 #print axioms integral_of_conjugation
 #print axioms ColoredBraid.adjoint_iff
+#print axioms ColoredBraid.block_induction
+#print axioms DualBlock.assoc
+#print axioms DualBlock.compatible
+#print axioms DualBlock.endEquiv_action
+#print axioms DiskMap.disk_square
+#print axioms DiskMap.columns_action
+#print axioms FullFiber.diskEnd_action
+#print axioms FullFiber.diskEnd_trace
+#print axioms adjointDual_action
+#print axioms FullFiber.dualDisk_action
+#print axioms FullFiber.diagonal_spectrum_iff
+#print axioms Palcoux.diagonalCharacters_iff
+#print axioms Palcoux.central_bounds_of_diagonalCharacters
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved

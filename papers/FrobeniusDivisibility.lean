@@ -128,6 +128,12 @@ theorem theorem11_of_adjoint
   theorem11_of_highPure s X u fun D _ _ _ _ r hr =>
     ColoredBraid.pure_of_adjoint _ r (h D r hr)
 
+/-- The trace condition may be tested on precisely the diagonal
+labels of the disk algebra of §§2–4. -/
+theorem theorem11_of_diagonal_characters (h : DiagonalCharacters) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  theorem11_of_proposition41 s X u (diagonalCharacters_iff.mp h)
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -878,6 +884,19 @@ representing object and central action. The scalar lifts follow from
 #check integral_of_paired_traces
 #check integral_of_conjugation
 #check ColoredBraid.adjoint_iff
+#check ColoredBraid.block_induction
+#check DualBlock.assoc
+#check DualBlock.compatible
+#check DualBlock.endEquiv_action
+#check DiskMap.disk_square
+#check DiskMap.columns_action
+#check FullFiber.diskEnd_action
+#check FullFiber.diskEnd_trace
+#check adjointDual_action
+#check FullFiber.dualDisk_action
+#check FullFiber.diagonal_spectrum_iff
+#check Palcoux.diagonalCharacters_iff
+#check Palcoux.central_bounds_of_diagonalCharacters
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace
