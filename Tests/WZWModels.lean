@@ -17,6 +17,7 @@ example : Model (.C 3) 2 := model (.C 3) 2
 example : Model (.B 2) 1 := model (.B 2) 1
 example : Model (.D 4) 3 := model (.D 4) 3
 example : Model .G₂ 2 := model .G₂ 2
+example : Model .F₄ 3 := model .F₄ 3
 example (k : ℕ) : ModularTensorCategory ℂ (Model.quantumB 3 k).C := inferInstance
 example (k : ℕ) : ModularTensorCategory ℂ (Model.quantumD 4 k).C := inferInstance
 example : (model? .E₈ 2).isSome = false := by decide
@@ -44,6 +45,7 @@ example (a : Weight .F₄ 1) :
 #print axioms Model.quantumC
 #print axioms Model.quantumC_normalizedS
 #print axioms Model.quantumC_verlinde_finrank
+#print axioms Model.quantumF4
 #print axioms Model.quantumG2
 #print axioms Model.rank
 #print axioms Model.ofTilting
