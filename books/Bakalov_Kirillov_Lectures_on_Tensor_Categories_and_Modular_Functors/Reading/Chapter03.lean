@@ -6,7 +6,7 @@ public import CatLib.Modular.VerlindePresentation
 public import CatLib.ModularFunctor.HandleMeridian
 public import CatLib.ModularFunctor.VacuumTorus
 public import CatLib.Models.GradedVec.Twist.DoubleTransport
-public import CatLib.TensorCategory.Ribbon.Alcove
+public import CatLib.CategoryTheory.Abelian.IndecomposableDecomposition
 public import CatLib.HopfAlgebra.Quantum.HighestTensorWeight
 public import CatLib.TensorCategory.Ribbon.Hierarchy
 import CatLib.Modular.AffineCharacters
@@ -345,10 +345,10 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 -- splits as a sum of open-alcove Vν with fusion multiplicities, plus Z of quantum
 -- dimension zero. Objects of zero quantum dimension in the whole category do not form
 -- the ideal used below.
--- Given tensor closure and the classification in 3.3.13, separate the
--- summands before projection. The complementary object is negligible.
-#check AlcoveData.split
--- At level two the quantum tensor product descends to the trace quotient.
+-- WZW.Weight.tensor_decomposition splits products of simple modules when
+-- the sum of the levels is at most k. For arbitrary alcove labels, see
+-- WZW.quantumModel_verlinde_finrank in results/WZW.lean for the multiplicities
+-- after projection. At level two one can also check the sl₂ product directly.
 #check VerlindeTwo.Summand.tensorPair
 #check VerlindeTwo.Summand.lineDecomposition
 
@@ -363,11 +363,11 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 -- under duals, sums, tensors and summands. Each dominant λ labels a unique indecomposable
 -- Tλ with highest weight λ of multiplicity one and other weights lower. In the alcove Tλ=Vλ,
 -- outside it dim_q Tλ=0; every tilting module has nonnegative quantum dimension.
--- Once the indecomposables and their dimensions are known, Krull–Schmidt
--- in the ambient abelian category gives the decomposition and positivity.
-#check AlcoveData
-#check AlcoveData.decompose
-#check AlcoveData.dimension
+-- In the ambient locally finite abelian category every object decomposes
+-- into indecomposables. Identifying the tilting summands and proving the
+-- stated signs of their quantum dimensions require further arguments.
+#check LocallyFinite.finite_length
+#check HasFiniteLength.exists_indecomposable_decomposition
 -- In rank one irreducibility on the open alcove follows directly from the Weyl
 -- generators. The level-two trace quotient has a verified fusion structure.
 #check SlTwo.weylString_invariantSubspaces
@@ -379,16 +379,16 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 -- Definition 3.3.15 · p. 67. T is negligible when every endomorphism has zero ribbon trace.
 #check NegligibleObject
 
--- Lemma 3.3.16 · p. 67. Statement only for the input from 3.3.13.
+-- Lemma 3.3.16 · p. 67. Statement only.
 -- The negligible tiltings are precisely finite
 -- sums of Tλ with λ outside the alcove, allowing multiplicities and the empty sum.
--- The dimension criterion is proved for a finite sum of indecomposables
--- in a locally finite abelian ribbon category over an algebraically closed field.
+-- In a locally finite abelian ribbon category over an algebraically closed
+-- field the identity trace detects negligibility for each indecomposable.
+#check negligibleObject_iff_trace_id
+-- For a finite sum the test must hold on every summand.
 #check negligibleObject_biproduct_iff
--- Apply the indecomposable criterion in the ambient category. The tilting
--- family need only be closed under retracts. Both directions allow the empty sum.
-#check AlcoveData.vanishes
-#check AlcoveData.negligible_iff
+-- Applying this test to the book's modules requires the classification
+-- of indecomposable tiltings and the dimension results in 3.3.13.
 
 -- Definition 3.3.17 · p. 67. An arrow f is negligible when tr(fg)=0 for every return
 -- map g. This includes every arrow to or from a negligible object.
@@ -414,9 +414,9 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 -- arrows modulo negligible morphisms. The congruence below constructs this quotient on
 -- a linear ribbon category. Negligible objects become zero. CatLib constructs
 -- a spherical quotient with nondegenerate trace. Statement only for the general
--- tilting specialization and its abelian ribbon structure. In the setting
--- of 3.3.13 an object survives exactly when its dimension is positive.
-#check AlcoveData.dimension
+-- tilting specialization and its abelian ribbon structure. The all-type
+-- WZW model takes the full subcategory supported on the alcove inside
+-- a trace quotient of quantum group modules (see results/WZW.lean).
 #check quotient_eq_iff_negligible
 #check isZero_project_iff_negligible
 #check PivotalStructure.sphericalQuotient
@@ -434,8 +434,8 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 -- ζ=exp(2πic/24) with c=(κ−h∨)dim(g)/κ.
 -- The exponential pairing on the actual period quotient gives the
 -- normalized Weyl matrix square and invertibility from the orbit data.
--- Singular rows vanish when a stabilizer reverses sign. Identifying the
--- regular orbits with the shifted alcove and the tilting matrix remains.
+-- Singular rows vanish when a stabilizer reverses sign. WZW.DynkinType.shiftedEquiv
+-- identifies the shifted alcove labels. WZW.quantumModel_normalizedS gives the matrix.
 #check AlternatingFourier.kernel_eq_zero_of_stabilizer
 #check AlternatingFourier.kernel_orthogonality
 #check AlternatingFourier.normalizedMatrix_square

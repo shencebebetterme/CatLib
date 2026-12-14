@@ -48,9 +48,9 @@ special cases. See 5.3.9 and 7.2.2 for corrections to the printed arguments.
   identities before imposing invertibility. `EncirclingProjector` and `HopfLinkEquiv`
   give the two-strand projector and the scalar-extended fusion algebra.
   `CatLib.Models.GradedVec.Twist.DoubleTransport` proves the transporter formula
-  and the dual-label theorem in the center model of the finite group double. The general
-  tilting quotient is open, with separate results for the negligible ideal,
-  the level-two quantum trace quotient and the SU(2) categories at every level.
+  and the dual-label theorem in the center model of the finite group double.
+  `CatLib.Models.WZW.AllTypes` constructs the modular category supported on the alcove
+  in a trace quotient. Its identification with the book's tilting quotient remains open.
 * Chapters 4–5 use the modular-group presentation, the handle vacuum, sewing
   calculations and corepresentability of finite-support functors. Kirby invariance,
   Turaev's field theory and the Moore–Seiberg reconstruction remain open.

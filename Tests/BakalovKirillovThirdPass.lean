@@ -5,7 +5,7 @@ import CatLib.ModularFunctor.PuncturedTorus
 import CatLib.Modular.LevelFourier
 import CatLib.Modular.VerlindePresentation
 import CatLib.Models.GradedVec.Twist.DoubleTransport
-import CatLib.TensorCategory.Ribbon.Alcove
+import CatLib.TensorCategory.Ribbon.NegligibleIdeal
 import CatLib.CategoryTheory.Monoidal.Duality.WeakContraction
 import CatLib.CategoryTheory.Monoidal.Duality.UnitChannel
 import CatLib.ModularFunctor.SewingMatrices
@@ -44,7 +44,8 @@ example (x : Fin 3 → ℂ) (n : Fin 3 → ℤ) :
 #print axioms TwistedDouble.orientedS_transport
 #print axioms TwistedDouble.dual_fluxClass
 #print axioms ModularFunctor.punctured_torus
-#print axioms AlcoveData.negligible_iff
+#print axioms negligibleObject_iff_trace_id
+#print axioms negligibleObject_biproduct_iff
 #print axioms AlternatingFourier.levelNormalizedMatrix
 #print axioms VerlindePresentation.quotient
 #print axioms ModularFunctor.twoPointSupport_counterexample
