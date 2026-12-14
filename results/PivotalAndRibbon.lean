@@ -12,6 +12,8 @@ public import CatLib.TensorCategory.Ribbon.NegligibleMorphisms
 public import CatLib.TensorCategory.Ribbon.NegligibleIdeal
 public import CatLib.FusionCategory.Center.PivotalObstruction
 public import CatLib.TwoCategory.Modules.Enveloping
+public import CatLib.TwoCategory.Modules.BimoduleUnit
+public import CatLib.TwoCategory.Modules.WeakRestriction
 public import CatLib.TwoCategory.Modules.CenterCompletion
 public import CatLib.TwoCategory.StateSum.Pivotal.RibbonSpherical
 
@@ -115,6 +117,12 @@ braiding. Their compatibility controls the trace and duality of a ribbon categor
 #check CatLib.TwoCategory.BimCat.freeActionFullyFaithful
 #check CatLib.TwoCategory.BimCat.pivot
 #check CatLib.TwoCategory.BimCat.spherical_of_biequivalence
+#check CatLib.TwoCategory.BimCat.regularEnd
+#check CatLib.TwoCategory.BimCat.simple_regular
+#check CatLib.TwoCategory.StateSum.LoopTurn.loop_trace
+#check CatLib.TwoCategory.BimCat.spherical_of_loopTurn
+#check CatLib.TwoCategory.BimCat.spherical_of_twistCancellation
+#check CatLib.TwoCategory.BimCat.spherical_of_twistCancellation_of_biequivalence
 #check CatLib.TwoCategory.ModCat.center_completion_obstruction
 
 /-! ## Automatic sphericality -/

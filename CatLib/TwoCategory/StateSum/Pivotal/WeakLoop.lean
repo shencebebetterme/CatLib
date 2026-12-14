@@ -204,5 +204,17 @@ theorem restrict_spherical [SimpleObject X]
   (t.loopTurn X).restrict_spherical S.compatible (S.right _) (S.left _) k
     (rightCap_isEquivalence k lin (S.positive X) X) F
 
+include t k lin in
+/-- The object carrying the loops may be specified in any biequivalent
+bicategory. Only simplicity of this object is used. -/
+theorem spherical_of_biequivalence {A : Type*} [Bicategory A]
+    [∀ X Y : A, Abelian (X ⟶ Y)] {Y : A} [SimpleObject Y]
+    {C : Type*} [Category* C] [MonoidalCategory C] [RightRigidCategory C]
+    (e : Biequivalence A B) (F : C ⥤ EndMonoidal Y)
+    [F.Monoidal] [F.Full] [F.Faithful] : AdmitsSphericalStructure C := by
+  let : (onEnd e.functor Y).IsEquivalence := e.isBiequivalence.onHom Y Y
+  let : SimpleObject (e.functor.obj Y) := (e.simpleObject_iff Y).mp inferInstance
+  exact ⟨_, (t.restrict_spherical k lin (F ⋙ onEnd e.functor Y)).isSpherical⟩
+
 end Surface.TwistCancellation
 end CatLib.TwoCategory.StateSum

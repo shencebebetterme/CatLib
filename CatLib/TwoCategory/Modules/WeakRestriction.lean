@@ -46,4 +46,15 @@ theorem spherical_of_twistCancellation {G : Gray.MonoidStructure (B)}
   let := (freeActionFullyFaithful k C).faithful
   exact ⟨_, (t.restrict_spherical k lin (freeAction k C)).isSpherical⟩
 
+/-- Restrict at the image of the free bimodule in a Gray presentation. -/
+theorem spherical_of_twistCancellation_of_biequivalence {A : Type*} [Bicategory A]
+    [Bicategory.Strict A] [∀ U V : A, Abelian (U ⟶ V)] [∀ U V : A, Linear k (U ⟶ V)]
+    [LocallyFiniteSemisimple k A] (e : Biequivalence (B) A)
+    {G : Gray.MonoidStructure A} {S : Surface G} (lin : Gray.TensorLinear k G)
+    (t : S.TwistCancellation) : AdmitsSphericalStructure C := by
+  let := simple_free k C
+  let := (freeActionFullyFaithful k C).full
+  let := (freeActionFullyFaithful k C).faithful
+  exact t.spherical_of_biequivalence k lin e (freeAction k C)
+
 end CatLib.TwoCategory.BimCat

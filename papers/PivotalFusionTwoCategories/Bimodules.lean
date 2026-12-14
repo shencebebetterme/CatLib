@@ -1,6 +1,7 @@
 module
 
-public import CatLib.TwoCategory.Modules.Enveloping
+public import CatLib.TwoCategory.Modules.WeakRestriction
+public import CatLib.TwoCategory.StateSum.Pivotal.RibbonSpherical
 public import CatLib.TwoCategory.StateSum.Pivotal.Automatic
 public import CatLib.FusionCategory.Center.PivotalObstruction
 
@@ -15,7 +16,7 @@ identifies the first factor with a full tensor subcategory of its loops.
 @[expose] public section
 noncomputable section
 namespace CatLib.Chen
-open CategoryTheory TwoCategory TwoCategory.StateSum TwoCategory.Gray FusionCenter
+open CategoryTheory Bicategory TwoCategory TwoCategory.StateSum TwoCategory.Gray FusionCenter
 
 variable (C : Type 1) [Category.{0} C] [FusionCategory ℂ C]
 
@@ -25,21 +26,31 @@ theorem theorem_A_planar {P : Planar (BimCat ℂ C)} (c : Compatible P) :
     AdmitsPivotalStructure C :=
   ⟨BimCat.pivot ℂ C c⟩
 
-/-- Theorem A, second implication. This applies to any linear Gray tensor
-on the bimodule bicategory with simple unit and pivotal trace data. -/
-theorem theorem_A_pivotal {G : MonoidStructure (BimCat ℂ C)} [SimpleObject G.unit]
-    (lin : TensorLinear ℂ G) {S : Surface G} (t : S.PivotalTraceData) :
+/-- Theorem A.2 at the free bimodule. It suffices to turn loops through
+one cap, even when the partial tensor pseudofunctors are weak. -/
+theorem theorem_A_weak {P : Planar (BimCat ℂ C)} {R L : BimCat ℂ C ⥤ᵖ BimCat ℂ C}
+    {D I : BimCat ℂ C} {p : L.obj D = R.obj (BimCat.free ℂ C)}
+    {e : R.obj (BimCat.free ℂ C) ⟶ I} (c : Compatible P)
+    (t : LoopTurn P R L (BimCat.free ℂ C) D p e) (sR : Preserves P R)
+    (sL : Preserves P L) (b : (LoopTurn.cap R (BimCat.free ℂ C) rfl e).IsEquivalence) :
     AdmitsSphericalStructure C :=
-  BimCat.spherical ℂ C lin t.circular
+  BimCat.spherical_of_loopTurn ℂ C c t sR sL b
 
-/-- The same implication in a biequivalent strict presentation. Only
-circularity, not the tensor laws on folds, is needed for the restriction. -/
+/-- Theorem A.2. The open pivotal laws force a spherical pivot on C.
+Simplicity is used at the free bimodule alone. -/
+theorem theorem_A_pivotal {G : MonoidStructure (BimCat ℂ C)}
+    (lin : TensorLinear ℂ G) {S : Surface G} (p : S.PivotalData) :
+    AdmitsSphericalStructure C :=
+  BimCat.spherical_of_twistCancellation ℂ C lin (p.mates.ribbon_iff.mp p.ribbon)
+
+/-- The same implication in a biequivalent strict presentation. -/
 theorem theorem_A_presentation {B : Type*} [Bicategory B] [Bicategory.Strict B]
     [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear ℂ (X ⟶ Y)]
     [LocallyFiniteSemisimple ℂ B] (e : Biequivalence (BimCat ℂ C) B)
-    {G : MonoidStructure B} [SimpleObject G.unit] (lin : TensorLinear ℂ G)
-    {S : Surface G} (c : S.Circular) : AdmitsSphericalStructure C :=
-  BimCat.spherical_of_biequivalence ℂ C e lin c
+    {G : MonoidStructure B} (lin : TensorLinear ℂ G)
+    {S : Surface G} (p : S.PivotalData) : AdmitsSphericalStructure C :=
+  BimCat.spherical_of_twistCancellation_of_biequivalence ℂ C e lin
+    (p.mates.ribbon_iff.mp p.ribbon)
 
 /-- The obstruction in Theorem A given the nonpivotal input of LWZ
 Theorem 2.1. This records connectedness and the finiteness properties
@@ -53,8 +64,8 @@ theorem theorem_A_obstruction (h : ¬ AdmitsPivotalStructure C) :
 
 /-- The second obstruction at the end of the proof of Theorem A. -/
 theorem no_pivotal_of_no_spherical (h : ¬ AdmitsSphericalStructure C)
-    {G : MonoidStructure (BimCat ℂ C)} [SimpleObject G.unit] (lin : TensorLinear ℂ G)
-    (S : Surface G) : IsEmpty S.PivotalTraceData :=
+    {G : MonoidStructure (BimCat ℂ C)} (lin : TensorLinear ℂ G)
+    (S : Surface G) : IsEmpty S.PivotalData :=
   ⟨fun t => h (theorem_A_pivotal C lin t)⟩
 
 variable {C} {D : Type*} [Category* D] [FusionCategory ℂ D] [BraidedCategory D]

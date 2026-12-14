@@ -6,6 +6,7 @@ public import CatLib.TwoCategory.StateSum.Pivotal.Examples
 public import CatLib.TwoCategory.StateSum.Pivotal.PivotalEquivalence
 public import CatLib.TwoCategory.StateSum.Pivotal.PointedRibbon
 public import CatLib.TwoCategory.StateSum.Pivotal.RibbonSpherical
+public import CatLib.TwoCategory.StateSum.Pivotal.WeakLoop
 public import CatLib.TwoCategory.StateSum.Pointed.Cycles
 public import CatLib.TwoCategory.StateSum.Pointed.Defect
 public import CatLib.TwoCategory.StateSum.Pointed.Examples

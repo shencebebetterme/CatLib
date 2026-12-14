@@ -62,6 +62,12 @@ variable (C : Type 1) [Category.{0} C] [FusionCategory ℂ C]
 example {P : Planar (BimCat ℂ C)} (c : Compatible P) : PivotalStructure C :=
   BimCat.pivot ℂ C c
 
+-- A.2 without a simple-unit or trace hypothesis.
+example {G : Gray.MonoidStructure (BimCat ℂ C)} (lin : Gray.TensorLinear ℂ G)
+    (d : Surface.RightDuals G) (n : d.surface.PositiveNested) (a : d.AdjointFolds)
+    (m : d.surface.MateCoherence) (r : d.surface.Ribbon) : AdmitsSphericalStructure C :=
+  Chen.theorem_A_pivotal C lin (d.pivotalData n a m r)
+
 example {G : Gray.MonoidStructure (BimCat ℂ C)} [SimpleObject G.unit]
     (lin : Gray.TensorLinear ℂ G) {S : Surface G} (c : S.Circular) :
     (BimCat.pivot ℂ C S.compatible).IsTraceSpherical :=
@@ -78,6 +84,7 @@ example : (Skeleton.surface (Equiv.Perm (Fin 3)) (ZMod 5)ˣ).PivotalData :=
 end PivotalFusionTwoCategoriesTests
 
 #print axioms Chen.theorem_A_planar
+#print axioms Chen.theorem_A_weak
 #print axioms Chen.theorem_A_pivotal
 #print axioms Chen.theorem_A_presentation
 #print axioms Chen.theorem_A_obstruction

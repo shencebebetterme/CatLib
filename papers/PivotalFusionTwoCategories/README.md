@@ -10,7 +10,7 @@ the results and prints their axiom dependencies.
 | Source | Lean declaration | Scope |
 | --- | --- | --- |
 | Theorem A, first implication | [`theorem_A_planar`](Bimodules.lean) | A planar pivot on the bimodule bicategory induces a pivot on the fusion category. |
-| Theorem A, second implication | [`theorem_A_pivotal`, `theorem_A_presentation`](Bimodules.lean) | A pivotal Gray tensor induces a spherical pivot. The second version works on any biequivalent strict presentation. |
+| Theorem A, second implication | [`theorem_A_pivotal`, `theorem_A_presentation`, `theorem_A_weak`](Bimodules.lean) | The open pivotal laws give a spherical pivot for any linear Gray tensor or biequivalent strict presentation. The local version uses just two partial tensor pseudofunctors and a cap. |
 | Theorem A, examples | [`theorem_A_obstruction`, `theorem_A_of_charge`, `no_pivotal_of_no_spherical`](Bimodules.lean) | Conditional on a nonpivotal input, a suitable center, or a category without spherical structure. |
 | Equation (1) | [`equation_1`](Automatic.lean) | Each scalar trace equals the evaluation of the right trace at the target and of the left trace at the source. |
 | Lemma 2.1 | [`lemma_2_1`](Automatic.lean) | Nonvanishing of both spheres and trace sphericality of the pivot on loops at a simple object. |
@@ -75,6 +75,14 @@ remain open.
   the embedding into endofunctors of the regular module acts by right tensoring
   with `X ⊠ 𝟙`. The reader specializes to complex categories with objects in
   `Type 1` and morphisms in `Type`. The library results allow larger universes.
+* [WeakLoop](../../CatLib/TwoCategory/StateSum/Pivotal/WeakLoop.lean) proves
+  equality of the two planar traces at the free bimodule. The ribbon law
+  cancels the twists after bending the loop through evaluation. Bending is
+  an equivalence, so the identity of the simple free bimodule goes to a
+  simple cap. Its right trace detects equality. This argument uses neither
+  simplicity of the tensor unit nor a closed trace hypothesis.
+  [WeakRestriction](../../CatLib/TwoCategory/Modules/WeakRestriction.lean)
+  then restricts the spherical pivot to the embedded copy of `C`.
 * [Cusp](../../CatLib/TwoCategory/StateSum/Pivotal/Cusp.lean) uses a factorization
   through the one-dimensional space of cusp coupons. Cyclicity compares the
   scalars directly, without choosing their common simple summand.
