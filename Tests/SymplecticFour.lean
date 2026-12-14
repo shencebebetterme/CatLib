@@ -23,6 +23,20 @@ example (A : S) [MonObj A] (ha : IsConnectedEtaleAlgebraObject ℂ A)
   obtain ⟨σ,hs⟩ := exists_gamma
   exact corollary_3_2_of_obstruction (theorem_2_1_of_vacuum_branching hs A ha h)
 
+-- An arbitrary connected extension of T may be tested on just one product.
+open MonoidalCategory MonObj in
+attribute [local instance] regular in
+example {B Y : S} [MonObj B] [IsCommMonObj B]
+    (hc : Module.finrank ℂ (𝟙_ S ⟶ B) = 1) (j : T ⟶ B) [IsMonHom j]
+    (f : (labels adjointWeight).rep ⟶ B) (g : Y ⟶ B)
+    (v : 𝟙_ S ⟶ (labels adjointWeight).rep ⊗ Y)
+    (hv : v ≫ (f ⊗ₘ g) ≫ μ[B] ≠ 0)
+    {σ : ℂ ≃+* ℂ} (hs : σ Ising.ζ = Ising.ζ ^ 3) :
+    CenterObstruction (D σ) := by
+  obtain ⟨m,h⟩ := adjoint_etale_of_product hc j f g v hv
+  exact theorem_2_1_of_vacuum_branching hs adjointCarrier h Branching.multiplicity
+
+#print axioms adjoint_etale_of_product
 #print axioms J_tensor
 #print axioms J_square
 #print axioms J_self

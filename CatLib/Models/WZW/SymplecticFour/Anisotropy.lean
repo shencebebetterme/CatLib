@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Frobenius.FiberRigidity
 public import CatLib.FusionCategory.InvertibleSummand
 public import CatLib.FusionCategory.LagrangianTransport
 public import CatLib.FusionCategory.Witt.ChargeRank
@@ -126,6 +127,32 @@ theorem extension_iso_adjointCarrier (low : 4 ≤ fusionFPDim ℂ A) :
   · rename_i h
     by_contra ne
     exact h (supported ha i ne)
+
+open MonObj in
+/-- To realize the adjoint algebra it is enough to give a connected
+commutative extension of `T` in which the weight `210` participates in
+one nonzero product into the vacuum. No separability or simplicity of
+the proposed extension is required. -/
+theorem adjoint_etale_of_product {B Y : S} [MonObj B] [IsCommMonObj B]
+    (hc : Module.finrank ℂ (𝟙_ S ⟶ B) = 1) (j : T ⟶ B) [IsMonHom j]
+    (f : (labels adjointWeight).rep ⟶ B) (g : Y ⟶ B)
+    (v : 𝟙_ S ⟶ (labels adjointWeight).rep ⊗ Y)
+    (hv : v ≫ (f ⊗ₘ g) ≫ μ[B] ≠ 0) :
+    ∃ (_ : MonObj adjointCarrier), IsConnectedEtaleAlgebraObject ℂ adjointCarrier := by
+  have nz : 𝟙 B ≠ 0 := by
+    intro z
+    exact hv (by rw [← Category.comp_id μ[B], z, comp_zero, comp_zero, comp_zero])
+  obtain ⟨Q, q, ep, mq, hq⟩ := Frobenius.exists_etale_quotient ℂ B nz
+  have surv := Frobenius.FullFiber.survives_of_product hc f g v hv q hq.2
+  have pos : 0 < mult Q.X adjointWeight :=
+    Module.finrank_pos_iff_exists_ne_zero.mpr ⟨_,surv⟩
+  have bound : 4 ≤ fusionFPDim ℂ Q.X := by
+    rw [fpDim_extension hq (j ≫ q)]
+    have h : 1 ≤ (mult Q.X adjointWeight : ℝ) := by exact_mod_cast pos
+    nlinarith [large]
+  obtain ⟨e⟩ := extension_iso_adjointCarrier hq (j ≫ q) bound
+  let := MonObj.ofIso e
+  exact ⟨_, hq.of_iso e⟩
 
 /-- A single proper condensation of `E` supplies a connected étale
 algebra in `S` on the specified adjoint branching object up to isomorphism. -/

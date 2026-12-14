@@ -383,6 +383,7 @@ The ambient trace calculation allows a negligible complement in each product.
 #check CatLib.WZW.SymplecticFour.Branching.multiplicity
 #check CatLib.WZW.SymplecticFour.Branching.etale_on_carrier_iff
 #check CatLib.WZW.SymplecticFour.extension_iso_adjointCarrier
+#check CatLib.WZW.SymplecticFour.adjoint_etale_of_product
 #check CatLib.WZW.SymplecticFour.adjoint_etale_of_not_anisotropic
 #check CatLib.WZW.SymplecticFour.class_eq_ising_iff_not_anisotropic
 #check CatLib.Ising.model21_class
