@@ -7,7 +7,7 @@ public import CatLib.TensorCategory.Module.BalanceOnGenerators
 /-!
 # Descending one bracketing through the other
 
-Given `U : M ⊠_D N ≃ L` and `V : L ⊠_E P ≃ X`, factor the other
+Given `U : M ⊠_D N ≃ L` and `V : L ⊠_E P ≃ Y`, factor the other
 bracketing `S(m,W(n,p))` through `V(U(m,n),p)`. Only `U` and `V` need
 to be universal. The factorization respects both inner balancings.
 
@@ -68,10 +68,11 @@ def triplePairing : RightExactBalancedFunctor E L P X k := by
     let : (S.obj.second m).Linear k := (S.property.2 m).2
     exact ((W.obj.second n) ⋙ S.obj.second m).map_smul r f
 
-variable (V : RelativeDeligneTensorProduct.{v,u} (C := E) (M := L) (N := P) (P := X) k)
+variable {Y : Type u} [Category.{v} Y] [Abelian Y] [Linear k Y]
+    (V : RelativeDeligneTensorProduct.{v,u} (C := E) (M := L) (N := P) (P := Y) k)
 
 /-- The right-associated functor descends along the left-associated one. -/
-def tripleLift : RightExactLinearFunctor k X X := V.lift (U.triplePairing W w S)
+def tripleLift : RightExactLinearFunctor k Y X := V.lift (U.triplePairing W w S)
 
 local notation "J" => U.tripleLift W w S V
 local notation "j" l:max p:max =>

@@ -25,9 +25,9 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 
 universe u v
-variable {k : Type*} [Field k] {C D E K N P : Type*} {M L R X : Type u}
+variable {k : Type*} [Field k] {C D E K N P : Type*} {M L R X Y : Type u}
     [Category* C] [Category* D] [Category* E] [Category* K]
-    [Category.{v} M] [Category* N] [Category* P] [Category.{v} L] [Category.{v} R] [Category.{v} X]
+    [Category.{v} M] [Category* N] [Category* P] [Category.{v} L] [Category.{v} R] [Category.{v} X] [Category.{v} Y]
     [MonoidalCategory C] [MonoidalCategory D] [MonoidalCategory E] [MonoidalCategory K]
     [MonoidalLeftAction C M] [MonoidalRightAction D M]
     [MonoidalLeftAction D N] [MonoidalRightAction E N]
@@ -35,18 +35,20 @@ variable {k : Type*} [Field k] {C D E K N P : Type*} {M L R X : Type u}
     [MonoidalLeftAction C L] [MonoidalRightAction E L]
     [MonoidalLeftAction D R] [MonoidalRightAction K R]
     [MonoidalLeftAction C X] [MonoidalRightAction K X]
+    [MonoidalLeftAction C Y] [MonoidalRightAction K Y]
     [BimoduleCategory C D M] [BimoduleCategory D E N] [BimoduleCategory E K P]
-    [BimoduleCategory C E L] [BimoduleCategory D K R] [BimoduleCategory C K X]
-    [Abelian M] [Abelian N] [Abelian P] [Abelian L] [Abelian R] [Abelian X]
-    [Linear k M] [Linear k N] [Linear k P] [Linear k L] [Linear k R] [Linear k X]
+    [BimoduleCategory C E L] [BimoduleCategory D K R] [BimoduleCategory C K X] [BimoduleCategory C K Y]
+    [Abelian M] [Abelian N] [Abelian P] [Abelian L] [Abelian R] [Abelian X] [Abelian Y]
+    [Linear k M] [Linear k N] [Linear k P] [Linear k L] [Linear k R] [Linear k X] [Linear k Y]
     (U : BimoduleTensorProduct.{v,u} k C D E M N L)
     (V : BimoduleTensorProduct.{v,u} k C E K L P X)
     (W : BimoduleTensorProduct.{v,u} k D E K N P R)
-    (S : BimoduleTensorProduct.{v,u} k C D K M R X)
+    (S : BimoduleTensorProduct.{v,u} k C D K M R Y)
     (rightM : ∀ d : D, rightExactLinear k M M (actionRight M d))
     (rightL : ∀ x : E, rightExactLinear k L L (actionRight L x))
     (rightX : ∀ A : K, rightExactLinear k X X (actionRight X A))
-    (J : X ⥤ X) (hJ : rightExactLinear k X X J)
+    (rightY : ∀ A : K, rightExactLinear k Y Y (actionRight Y A))
+    (J : X ⥤ Y) (hJ : rightExactLinear k X Y J)
     (α : U.tensor.obj.tripleLeft V.tensor.obj ⋙ J ≅ W.tensor.obj.tripleRight S.tensor.obj)
 local notation "mn" m:max n:max => U.tensor.obj.toFunctor.obj (m,n)
 local notation "np" n:max p:max => W.tensor.obj.toFunctor.obj (n,p)
@@ -69,14 +71,14 @@ include rightM rightL in
 theorem triple_dense : (gen).IsDense k :=
   ((BalancedGenerators.single_isDense (C := C) (D := D) (M := M) k).mul U rightM).mul V rightL
 
-include rightM rightL rightX hJ bal₁ bal₂ in
+include rightM rightL rightX rightY hJ bal₁ bal₂ in
 /-- Descend the transported lineator at one fixed acting object `A`. -/
 theorem triple_right_iso (A : K) :
-    ∃ i : J ⋙ actionRight X A ≅ actionRight X A ⋙ J,
+    ∃ i : J ⋙ actionRight Y A ≅ actionRight X A ⋙ J,
       ∀ m n p, i.hom.app (lhs m n p) = (μ A (m,n,p)).hom := by
   let h := U.triple_dense V rightM rightL
-  have t := h.liftIso (rightExactLinear_comp k X hJ (rightX A))
-    (rightExactLinear_comp k X (rightX A) hJ)
+  have t := h.liftIso (rightExactLinear_comp k Y hJ (rightY A))
+    (rightExactLinear_comp k Y (rightX A) hJ)
     (fun i => μ A (i.1.1,i.1.2,i.2))
   suffices ∀ (i j : (M × N) × P) f, (gen).arrow i j f →
       J.map f ⊵ᵣ A ≫ (μ A (j.1.1,j.1.2,j.2)).hom =
@@ -109,7 +111,7 @@ theorem triple_right_iso (A : K) :
     exact second_balance U.outer V.outer W.outer S.outer J α A bal₂ x i.1 i.2 p
 
 /-- The lineator on the last-variable slice of the right-associated product. -/
-def rightSlice (m : M) (n : N) : ModuleFunctor Kᴹᵒᵖ P X :=
+def rightSlice (m : M) (n : N) : ModuleFunctor Kᴹᵒᵖ P Y :=
   letI := W.outer.rightLinear n
   letI := S.outer.rightLinear m
   (ModuleFunctor.ofRightLinear K (W.tensor.obj.second n)).comp
@@ -130,7 +132,7 @@ def sliceComparison (m : M) (n : N) :
     rw [U.tensor.obj.toFunctor.map_id] at eq
     exact eq)
 
-include rightM rightL rightX hJ bal₁ bal₂ in
+include rightM rightL rightX rightY hJ bal₁ bal₂ in
 /-- The comparison carries a right module structure making the right
 outer action square commute on all pure triples. -/
 theorem exists_triple_right :
@@ -138,8 +140,8 @@ theorem exists_triple_right :
           α.hom.app (m,n,p ⊙ᵣ A) =
         α.hom.app (m,n,p) ⊵ᵣ A ≫ (S.outer.rightIso m (np n p) A).hom ≫
           (S.tensor.obj.second m).map (W.outer.rightIso n p A).hom := by
-  choose i hi using U.triple_right_iso V W S rightM rightL rightX J hJ α bal₁ bal₂
-  let a : ∀ A : Kᴹᵒᵖ, J ⋙ act A ≅ act A ⋙ J := fun A => i A.unmop
+  choose i hi using U.triple_right_iso V W S rightM rightL rightX rightY J hJ α bal₁ bal₂
+  let a : ∀ A : Kᴹᵒᵖ, J ⋙ MonoidalLeftAction.actionLeft Y A ≅ act A ⋙ J := fun A => i A.unmop
   have r (m : M) (n : N) (A : Kᴹᵒᵖ) (p : P) :
       (a A).hom.app (lhs m n p) ≫ J.map (V.outer.rightIso (mn m n) p A.unmop).hom ≫
         α.hom.app (m,n,p ⊙ᵣ A.unmop) =
@@ -150,7 +152,7 @@ theorem exists_triple_right :
     exact lineator_eq V.outer W.outer S.outer J α A.unmop (m,n,p)
   have h := U.triple_dense V rightM rightL
   refine ⟨leftLinearOfGenerators (gen).obj h.ext J hJ
-    (fun A : Kᴹᵒᵖ => rightX A.unmop) a ?_ ?_ ?_, ?_⟩
+    (fun A : Kᴹᵒᵖ => rightX A.unmop) (fun A : Kᴹᵒᵖ => rightY A.unmop) a ?_ ?_ ?_, ?_⟩
   · rintro A B f ⟨⟨m,n⟩,p⟩
     exact SliceLineator.naturality _ _ J (U.sliceComparison V W S J α m n) a (r m n) f p
   · rintro A B ⟨⟨m,n⟩,p⟩

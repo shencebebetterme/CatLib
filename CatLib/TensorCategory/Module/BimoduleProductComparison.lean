@@ -54,6 +54,77 @@ theorem isLinearIso_of_trivialization :
 end BalancedBifunctor
 
 namespace BimoduleTensorProduct
+variable {k : Type*} [Field k] {C D E M N : Type*} {X Z : Type u}
+    [Category* C] [Category* D] [Category* E]
+    [Category* M] [Category* N] [Category.{v} X] [Category.{v} Z]
+    [MonoidalCategory C] [MonoidalCategory D] [MonoidalCategory E]
+    [MonoidalLeftAction C M] [MonoidalRightAction D M]
+    [MonoidalLeftAction D N] [MonoidalRightAction E N]
+    [MonoidalLeftAction C X] [MonoidalRightAction E X]
+    [MonoidalLeftAction C Z] [MonoidalRightAction E Z]
+    [BimoduleCategory C D M] [BimoduleCategory D E N] [BimoduleCategory C E X] [BimoduleCategory C E Z]
+    [Abelian M] [Abelian N] [Abelian X] [Abelian Z] [Linear k M] [Linear k N] [Linear k X] [Linear k Z]
+    (T : BimoduleTensorProduct.{v,u} k C D E M N X)
+    {V : BalancedBifunctor D M N Z} (U : V.OuterActions C E)
+
+    (J : X ⥤ Z) (i : T.tensor.obj.postcompose J ≅ V)
+
+local notation "x" m:max n:max => T.tensor.obj.toFunctor.obj (m,n)
+local notation "A₀" => T.toRelativeDeligneTensorProduct
+
+/-- Compatible outer lineators on the specified underlying functor.
+The two equations compute these lineators on pure pairs. -/
+structure LiftLineators where
+  [leftLinear : J.LeftLinear C]
+  [rightLinear : J.LeftLinear Eᴹᵒᵖ]
+  interchange : ∀ (A : C) (z : X) (Y : E), InterchangeAt J A z Y
+  left : ∀ A m n,
+    μₗ J A (x m n) ≫ J.map (T.outer.leftIso A m n).hom ≫ i.hom.hom.app (A ⊙ₗ m,n) =
+      A ⊴ₗ i.hom.hom.app (m,n) ≫ (U.leftIso A m n).hom
+  right : ∀ Y m n,
+    μₗ J (mop Y) (x m n) ≫ J.map (T.outer.rightIso m n Y).hom ≫ i.hom.hom.app (m,n ⊙ᵣ Y) =
+      i.hom.hom.app (m,n) ⊵ᵣ Y ≫ (U.rightIso m n Y).hom
+
+variable {T U J i} in
+/-- The lift as a bimodule functor with underlying functor definitionally equal to J. -/
+def LiftLineators.functor (a : T.LiftLineators U J i) : BimoduleFunctor C E X Z := by
+  let := a.leftLinear
+  exact { toModuleFunctor := ⟨J⟩, rightLinear := a.rightLinear, interchange := a.interchange }
+
+/-- Transport the two outer actions across a balanced comparison. The
+second pairing can take values in any bimodule with exact translations. -/
+def liftLineators (hJ : rightExactLinear k X Z J)
+    (left : ∀ A : C, rightExactLinear k X X (MonoidalLeftAction.actionLeft X A))
+    (right : ∀ Y : E, rightExactLinear k X X (MonoidalRightAction.actionRight X Y))
+    (left' : ∀ A : C, rightExactLinear k Z Z (MonoidalLeftAction.actionLeft Z A))
+    (right' : ∀ Y : E, rightExactLinear k Z Z (MonoidalRightAction.actionRight Z Y)) :
+    T.LiftLineators U J i := by
+  let l := Classical.choose (T.exists_pair_left U J hJ i left left')
+  have hl := Classical.choose_spec (T.exists_pair_left U J hJ i left left')
+  let r := Classical.choose (T.exists_pair_right U J hJ i right right')
+  have hr := Classical.choose_spec (T.exists_pair_right U J hJ i right right')
+  let := l
+  let := r
+  let e := BalancedBifunctor.forget.mapIso i
+  have h (A : C) (Y : E) (m : M) (n : N) : InterchangeAt J A (x m n) Y :=
+    interchangeAt_of_square J A Y (T.outer.leftIso A m n) (T.outer.rightIso m n Y)
+      (T.outer.leftIso A m (n ⊙ᵣ Y)) (T.outer.rightIso (A ⊙ₗ m) n Y)
+      (U.leftIso A m n) (U.rightIso m n Y)
+      (U.leftIso A m (n ⊙ᵣ Y)) (U.rightIso (A ⊙ₗ m) n Y)
+      (e.app (m,n)) (e.app (A ⊙ₗ m,n)) (e.app (m,n ⊙ᵣ Y)) (e.app (A ⊙ₗ m,n ⊙ᵣ Y))
+      (T.outer.interchange A m n Y) (U.interchange A m n Y)
+      (hl A m n) (hr Y m n) (hl A m (n ⊙ᵣ Y)) (hr Y (A ⊙ₗ m) n)
+  exact {
+    leftLinear := l
+    rightLinear := r
+    left := hl
+    right := hr
+    interchange := fun A z Y => interchange_of_generators J T.tensor.obj.toFunctor.obj
+      (A₀).ext_on_pairs hJ A Y (left A) (right Y) (left' A) (right' Y) (fun j => h A Y j.1 j.2) z }
+
+end BimoduleTensorProduct
+
+namespace BimoduleTensorProduct
 variable {k : Type*} [Field k] {C D E M N : Type*} {X : Type u}
     [Category* C] [Category* D] [Category* E]
     [Category* M] [Category* N] [Category.{v} X]
@@ -80,27 +151,11 @@ theorem exists_pair_equivalence
   let J := ((A₀).comparison (A₁)).functor
   have hJ : rightExactLinear k X X J := ((A₀).lift U.tensor).property
   let i := (A₀).comparisonTensorIso (A₁)
-  obtain ⟨l,hl⟩ := T.exists_pair_left U J hJ i left
-  obtain ⟨r,hr⟩ := T.exists_pair_right U J hJ i right
-  let := l
-  let := r
-  let e := BalancedBifunctor.forget.mapIso i
-  have h (A : C) (Y : E) (m : M) (n : N) : InterchangeAt J A (x m n) Y :=
-    interchangeAt_of_square J A Y (T.outer.leftIso A m n) (T.outer.rightIso m n Y)
-      (T.outer.leftIso A m (n ⊙ᵣ Y)) (T.outer.rightIso (A ⊙ₗ m) n Y)
-      (U.outer.leftIso A m n) (U.outer.rightIso m n Y)
-      (U.outer.leftIso A m (n ⊙ᵣ Y)) (U.outer.rightIso (A ⊙ₗ m) n Y)
-      (e.app (m,n)) (e.app (A ⊙ₗ m,n)) (e.app (m,n ⊙ᵣ Y)) (e.app (A ⊙ₗ m,n ⊙ᵣ Y))
-      (T.outer.interchange A m n Y) (U.outer.interchange A m n Y)
-      (hl A m n) (hr Y m n) (hl A m (n ⊙ᵣ Y)) (hr Y (A ⊙ₗ m) n)
-  let Q : BimoduleFunctor C E X X := {
-    toModuleFunctor := ⟨J⟩
-    rightLinear := r
-    interchange := fun A z Y => interchange_of_generators J T.tensor.obj.toFunctor.obj
-      (A₀).ext_on_pairs hJ A Y (left A) (right Y) (fun j => h A Y j.1 j.2) z }
+  let a := T.liftLineators U.outer J i hJ left right left right
+  let Q := a.functor
   let : Q.toFunctor.IsEquivalence := ((A₀).comparison (A₁)).isEquivalence_functor
-  exact ⟨Q.asEquivalence,i,fun A m n => (Category.assoc _ _ _).trans (hl A m n),
-    fun Y m n => (Category.assoc _ _ _).trans (hr Y m n)⟩
+  exact ⟨Q.asEquivalence,i,fun A m n => (Category.assoc _ _ _).trans (a.left A m n),
+    fun Y m n => (Category.assoc _ _ _).trans (a.right Y m n)⟩
 
 end BimoduleTensorProduct
 end CatLib

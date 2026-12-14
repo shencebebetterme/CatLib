@@ -4,6 +4,7 @@ public import CatLib.TensorCategory.Module.PullbackLineators
 public import CatLib.TensorCategory.Module.RelativeDeligneSource
 public import CatLib.TensorCategory.Module.BimoduleCategoryEquivalence
 public import CatLib.TensorCategory.Module.CentralProductSquares
+public import CatLib.TensorCategory.Module.RelativeDeligneFunctor
 
 /-! # Changing both source bimodule categories of a relative product
 
@@ -110,11 +111,66 @@ def precompose : (B').OuterActions C E := by
       A.right_contract_assoc, B.contract_second, Category.assoc, G.interchange]
     rfl
 
+@[reassoc] theorem precompose_left (X : C) (m : M') (n : N') :
+    ((A.precompose F G).leftIso X m n).hom =
+      (A.leftIso X (Fm m) (Gn n)).hom ≫ (B.first (Gn n)).map (μₗ T X m) :=
+  (A.pull_left F G n).choose_spec X m
+
+@[reassoc] theorem precompose_right (m : M') (n : N') (Y : E) :
+    ((A.precompose F G).rightIso m n Y).hom =
+      (A.rightIso (Fm m) (Gn n) Y).hom ≫ (B.second (Fm m)).map (μₗ U (mop Y) n) :=
+  (A.pull_right F G m).choose_spec n Y
+
 end BalancedBifunctor.OuterActions
 
 universe v u
 variable {k : Type*} [Field k] [Abelian M] [Abelian N] [Abelian P] [Abelian M'] [Abelian N']
     [Linear k M] [Linear k N] [Linear k P] [Linear k M'] [Linear k N']
+
+namespace BalancedBifunctor.OuterActions
+section
+variable (S : RelativeDeligneTensorProduct.{v,u} (C := D) (M := M) (N := N) (P := P) k)
+    (A₀ : S.tensor.obj.OuterActions C E)
+    (F₀ : BimoduleFunctor C D M' M) (G₀ : BimoduleFunctor D E N' N)
+    (hF : rightExactLinear k M' M F₀.toFunctor) (hG : rightExactLinear k N' N G₀.toFunctor)
+local notation "W" => S.tensor.obj.precompose F₀.asRight.toFunctor G₀.toFunctor
+
+omit [MonoidalLeftAction C P] [MonoidalRightAction E P] [BimoduleCategory C E P] in
+theorem mapExterior_balance (m : M') (d : D) (n : N') :
+    ((S.mapExterior ⟨F₀.asRight, hF⟩ ⟨G₀.toModuleFunctor, hG⟩).obj.balance m d n).hom =
+      ((W).balance m d n).hom :=
+  S.mapExterior_balance ⟨F₀.asRight, hF⟩ ⟨G₀.toModuleFunctor, hG⟩ m d n
+
+/-- The exterior product of two bimodule functors preserves both outer
+actions. Its balancing agrees with simultaneous precomposition. -/
+def mapExterior : (S.mapExterior ⟨F₀.asRight, hF⟩ ⟨G₀.toModuleFunctor, hG⟩).obj.OuterActions C E := by
+  let H := A₀.precompose F₀ G₀
+  exact {
+    leftLinear := H.leftLinear
+    rightLinear := H.rightLinear
+    left_naturality := H.left_naturality
+    right_naturality := H.right_naturality
+    interchange := H.interchange
+    balance_left X m d n := by
+      rw [mapExterior_balance, mapExterior_balance]
+      exact H.balance_left X m d n
+    balance_right m d n Y := by
+      rw [mapExterior_balance, mapExterior_balance]
+      exact H.balance_right m d n Y }
+
+@[reassoc] theorem mapExterior_left (X : C) (m : M') (n : N') :
+    ((A₀.mapExterior S F₀ G₀ hF hG).leftIso X m n).hom =
+      (A₀.leftIso X (F₀.toFunctor.obj m) (G₀.toFunctor.obj n)).hom ≫
+        (S.tensor.obj.first (G₀.toFunctor.obj n)).map (μₗ F₀.toFunctor X m) :=
+  A₀.precompose_left F₀ G₀ X m n
+
+@[reassoc] theorem mapExterior_right (m : M') (n : N') (Y : E) :
+    ((A₀.mapExterior S F₀ G₀ hF hG).rightIso m n Y).hom =
+      (A₀.rightIso (F₀.toFunctor.obj m) (G₀.toFunctor.obj n) Y).hom ≫
+        (S.tensor.obj.second (F₀.toFunctor.obj m)).map (μₗ G₀.toFunctor (mop Y) n) :=
+  A₀.precompose_right F₀ G₀ m n Y
+end
+end BalancedBifunctor.OuterActions
 
 /-- Pull a universal bimodule pairing back along linear bimodule equivalences
 in both variables. The target and its outer actions stay fixed. -/

@@ -21,9 +21,9 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1050000
 universe u v
 
-variable {k : Type*} [Field k] {C D E K : Type*} {M N P L R X : Type u}
+variable {k : Type*} [Field k] {C D E K : Type*} {M N P L R X Y : Type u}
     [Category* C] [Category* D] [Category* E] [Category* K]
-    [Category.{v} M] [Category.{v} N] [Category.{v} P] [Category.{v} L] [Category.{v} R] [Category.{v} X]
+    [Category.{v} M] [Category.{v} N] [Category.{v} P] [Category.{v} L] [Category.{v} R] [Category.{v} X] [Category.{v} Y]
     [MonoidalCategory C] [MonoidalCategory D] [MonoidalCategory E] [MonoidalCategory K]
     [MonoidalLeftAction C M] [MonoidalRightAction D M]
     [MonoidalLeftAction D N] [MonoidalRightAction E N]
@@ -31,18 +31,20 @@ variable {k : Type*} [Field k] {C D E K : Type*} {M N P L R X : Type u}
     [MonoidalLeftAction C L] [MonoidalRightAction E L]
     [MonoidalLeftAction D R] [MonoidalRightAction K R]
     [MonoidalLeftAction C X] [MonoidalRightAction K X]
+    [MonoidalLeftAction C Y] [MonoidalRightAction K Y]
     [BimoduleCategory C D M] [BimoduleCategory D E N] [BimoduleCategory E K P]
-    [BimoduleCategory C E L] [BimoduleCategory D K R] [BimoduleCategory C K X]
-    [Abelian M] [Abelian N] [Abelian P] [Abelian L] [Abelian R] [Abelian X]
-    [Linear k M] [Linear k N] [Linear k P] [Linear k L] [Linear k R] [Linear k X]
+    [BimoduleCategory C E L] [BimoduleCategory D K R] [BimoduleCategory C K X] [BimoduleCategory C K Y]
+    [Abelian M] [Abelian N] [Abelian P] [Abelian L] [Abelian R] [Abelian X] [Abelian Y]
+    [Linear k M] [Linear k N] [Linear k P] [Linear k L] [Linear k R] [Linear k X] [Linear k Y]
     (U : BimoduleTensorProduct.{v,u} k C D E M N L)
     (V : BimoduleTensorProduct.{v,u} k C E K L P X)
     (W : BimoduleTensorProduct.{v,u} k D E K N P R)
-    (S : BimoduleTensorProduct.{v,u} k C D K M R X)
+    (S : BimoduleTensorProduct.{v,u} k C D K M R Y)
     (rightM : ∀ d : D, rightExactLinear k M M (MonoidalRightAction.actionRight M d))
     (rightL : ∀ e : E, rightExactLinear k L L (MonoidalRightAction.actionRight L e))
     (leftX : ∀ A : C, rightExactLinear k X X (actionLeft X A))
-    (J : X ⥤ X) (hJ : rightExactLinear k X X J)
+    (leftY : ∀ A : C, rightExactLinear k Y Y (actionLeft Y A))
+    (J : X ⥤ Y) (hJ : rightExactLinear k X Y J)
     (i : U.tensor.obj.tripleLeft V.tensor.obj ⋙ J ≅ W.tensor.obj.tripleRight S.tensor.obj)
     (bal₁ : ∀ d m n p,
       J.map ((V.tensor.obj.first p).map (U.tensor.obj.balance m d n).hom) ≫ i.hom.app (m,d ⊙ₗ n,p) =
@@ -59,11 +61,11 @@ local notation "lhs" m:max n:max p:max => V.tensor.obj.toFunctor.obj (mn m n,p)
 local notation "line" => tripleLineator U.outer V.outer S.outer J i
 local notation "Z" => BalancedGenerators.mul (BalancedGenerators.mul (single C D M) U.outer) V.outer
 
-include rightM rightL leftX hJ bal₁ bal₂
+include rightM rightL leftX leftY hJ bal₁ bal₂
 
 /-- Extend the proposed left lineator across the two relative products. -/
 theorem exists_triple_left_iso (A : C) :
-    ∃ t : J ⋙ actionLeft X A ≅ actionLeft X A ⋙ J, ∀ m n p,
+    ∃ t : J ⋙ actionLeft Y A ≅ actionLeft X A ⋙ J, ∀ m n p,
       t.hom.app (lhs m n p) = ((line) A m n p).hom := by
   have h := ((single_isDense (C := C) (D := D) (M := M) k).mul U rightM).mul V rightL
   let a (y : (M × N) × P) := (line) A y.1.1 y.1.2 y.2
@@ -85,8 +87,8 @@ theorem exists_triple_left_iso (A : C) :
         exact tripleLineator_balance₁ U.outer V.outer W.outer S.outer J i bal₁ A m d n p
     | second x g => exact tripleLineator_last U.outer V.outer S.outer J i A x.1 x.2 g
     | balance x e p => exact tripleLineator_balance₂ U.outer V.outer S.outer J i bal₂ A x.1 x.2 e p
-  obtain ⟨t,ht⟩ := h.liftIso (rightExactLinear_comp k X hJ (leftX A))
-    (rightExactLinear_comp k X (leftX A) hJ) a nat
+  obtain ⟨t,ht⟩ := h.liftIso (rightExactLinear_comp k Y hJ (leftY A))
+    (rightExactLinear_comp k Y (leftX A) hJ) a nat
   exact ⟨t,fun m n p => ht ((m,n),p)⟩
 
 /-- The comparison functor is left linear and the original comparison
@@ -96,7 +98,7 @@ theorem exists_triple_left :
         J.map ((V.tensor.obj.first p).map (U.outer.leftIso A m n).hom) ≫ i.hom.app (A ⊙ₗ m,n,p) =
           A ⊴ₗ i.hom.app (m,n,p) ≫ (S.outer.leftIso A m (np n p)).hom := by
   have h := ((single_isDense (C := C) (D := D) (M := M) k).mul U rightM).mul V rightL
-  choose t ht using U.exists_triple_left_iso V W S rightM rightL leftX J hJ i bal₁ bal₂
+  choose t ht using U.exists_triple_left_iso V W S rightM rightL leftX leftY J hJ i bal₁ bal₂
   let F (n : N) (p : P) := (U.outer.leftSlice n).comp (V.outer.leftSlice p)
   let H (n : N) (p : P) := S.outer.leftSlice (np n p)
   let e (n : N) (p : P) : (F n p).toFunctor ⋙ J ≅ (H n p).toFunctor :=
@@ -107,7 +109,7 @@ theorem exists_triple_left :
       A ⊴ₗ (e n p).hom.app m ≫ μₗ (H n p).toFunctor A m := by
     erw [ht A m n p]
     exact tripleLineator_app U.outer V.outer S.outer J i A m n p
-  let l := leftLinearOfGenerators (Z).obj h.ext J hJ leftX t
+  let l := leftLinearOfGenerators (Z).obj h.ext J hJ leftX leftY t
     (fun {_ _} f x => SliceLineator.naturality _ _ J (e x.1.2 x.2) t (r x.1.2 x.2) f x.1.1)
     (fun A B x => SliceLineator.associativity _ _ J (e x.1.2 x.2) t (r x.1.2 x.2) A B x.1.1)
     (fun x => SliceLineator.unit _ _ J (e x.1.2 x.2) t (r x.1.2 x.2) x.1.1)

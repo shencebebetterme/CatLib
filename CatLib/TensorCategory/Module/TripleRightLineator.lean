@@ -18,8 +18,8 @@ open scoped MonoidalLeftAction MonoidalRightAction CategoryTheory.Prod
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 
-variable {C D E K M N P L R X : Type*} [Category* C] [Category* D] [Category* E] [Category* K]
-    [Category* M] [Category* N] [Category* P] [Category* L] [Category* R] [Category* X]
+variable {C D E K M N P L R X Y : Type*} [Category* C] [Category* D] [Category* E] [Category* K]
+    [Category* M] [Category* N] [Category* P] [Category* L] [Category* R] [Category* X] [Category* Y]
     [MonoidalCategory C] [MonoidalCategory D] [MonoidalCategory E] [MonoidalCategory K]
     [MonoidalLeftAction C M] [MonoidalRightAction D M]
     [MonoidalLeftAction D N] [MonoidalRightAction E N]
@@ -27,10 +27,11 @@ variable {C D E K M N P L R X : Type*} [Category* C] [Category* D] [Category* E]
     [MonoidalLeftAction C L] [MonoidalRightAction E L]
     [MonoidalLeftAction D R] [MonoidalRightAction K R]
     [MonoidalLeftAction C X] [MonoidalRightAction K X]
+    [MonoidalLeftAction C Y] [MonoidalRightAction K Y]
     [BimoduleCategory C D M] [BimoduleCategory D E N] [BimoduleCategory E K P]
-    [BimoduleCategory C E L] [BimoduleCategory D K R] [BimoduleCategory C K X]
+    [BimoduleCategory C E L] [BimoduleCategory D K R] [BimoduleCategory C K X] [BimoduleCategory C K Y]
     {U : BalancedBifunctor D M N L} {V : BalancedBifunctor E L P X}
-    {W : BalancedBifunctor E N P R} {S : BalancedBifunctor D M R X}
+    {W : BalancedBifunctor E N P R} {S : BalancedBifunctor D M R Y}
 open MonoidalOpposite MonoidalRightAction Functor.LaxLeftLinear Functor.LaxRightLinear
 attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
 local notation "mn" m:max n:max => U.toFunctor.obj (m,n)
@@ -41,7 +42,7 @@ local notation "leftObj" i:max => CategoryTheory.Functor.obj (U.tripleLeft V) i
 local notation "rightObj" i:max => CategoryTheory.Functor.obj (W.tripleRight S) i
 variable (u : U.OuterActions C E) (v : V.OuterActions C K)
     (w : W.OuterActions D K) (s : S.OuterActions C K)
-    (J : X ⥤ X) (α : U.tripleLeft V ⋙ J ≅ W.tripleRight S) (A : K)
+    (J : X ⥤ Y) (α : U.tripleLeft V ⋙ J ≅ W.tripleRight S) (A : K)
 
 local notation "sh" i:max => (_root_.Prod.fst i, _root_.Prod.fst (_root_.Prod.snd i),
   _root_.Prod.snd (_root_.Prod.snd i) ⊙ᵣ A)
@@ -55,7 +56,7 @@ local notation "pairW" i:max => CategoryTheory.Functor.mapIso (S.second (_root_.
 /-- Transport the outer right action through the comparison of triple products. -/
 def lineator (i : M × N × P) :
     J.obj (leftObj i) ⊙ᵣ A ≅ J.obj ((leftObj i) ⊙ᵣ A) :=
-  (actionRight X A).mapIso (α.app i) ≪≫ pairR i ≪≫ pairW i ≪≫ (α.app (sh i)).symm ≪≫
+  (actionRight Y A).mapIso (α.app i) ≪≫ pairR i ≪≫ pairW i ≪≫ (α.app (sh i)).symm ≪≫
     (J.mapIso (jet i)).symm
 
 local notation "μ" i:max => lineator v w s J α A i

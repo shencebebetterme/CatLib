@@ -45,18 +45,20 @@ theorem BalancedGenerators.IsDense.liftIso {J : BalancedGenerators C D I M} (hJ 
 
 end
 
-variable {k C X I : Type*} [Field k] [Category* C] [MonoidalCategory C]
-    [Category* X] [MonoidalLeftAction C X] [Abelian X] [Linear k X]
+variable {k C X Y I : Type*} [Field k] [Category* C] [MonoidalCategory C]
+    [Category* X] [Category* Y] [MonoidalLeftAction C X] [MonoidalLeftAction C Y] [Abelian X] [Abelian Y] [Linear k X] [Linear k Y]
 
 local notation "L" A:max => actionLeft X A
+local notation "L'" A:max => actionLeft Y A
 
 /-- Check the module functor axioms of `J` on any detecting family `G`. -/
 @[instance_reducible] def leftLinearOfGenerators (G : I → X)
-    (ext : ∀ {F H : X ⥤ X}, rightExactLinear k X X F → rightExactLinear k X X H →
+    (ext : ∀ {F H : X ⥤ Y}, rightExactLinear k X Y F → rightExactLinear k X Y H →
       ∀ {s t : F ⟶ H}, (∀ i, s.app (G i) = t.app (G i)) → s = t)
-    (J : X ⥤ X) (hJ : rightExactLinear k X X J)
+    (J : X ⥤ Y) (hJ : rightExactLinear k X Y J)
     (act : ∀ A : C, rightExactLinear k X X (L A))
-    (μ : ∀ A : C, J ⋙ L A ≅ L A ⋙ J)
+    (act' : ∀ A : C, rightExactLinear k Y Y (L' A))
+    (μ : ∀ A : C, J ⋙ L' A ≅ L A ⋙ J)
     (nat : ∀ {A B : C} (f : A ⟶ B) i, f ⊵ₗ J.obj (G i) ≫ (μ B).hom.app (G i) =
       (μ A).hom.app (G i) ≫ J.map (f ⊵ₗ G i))
     (assoc : ∀ A B i, (μ (A ⊗ B)).hom.app (G i) ≫ J.map (αₗ A B (G i)).hom =
@@ -69,8 +71,9 @@ local notation "L" A:max => actionLeft X A
     μₗ_naturality_left := by
       intro A B f x
       let z : L A ⟶ L B := (curriedAction C X).map f
-      have e := ext (rightExactLinear_comp k X hJ (act A)) (rightExactLinear_comp k X (act B) hJ)
-        (s := Functor.whiskerLeft J z ≫ (μ B).hom)
+      let z' : L' A ⟶ L' B := (curriedAction C Y).map f
+      have e := ext (rightExactLinear_comp k Y hJ (act' A)) (rightExactLinear_comp k Y (act B) hJ)
+        (s := Functor.whiskerLeft J z' ≫ (μ B).hom)
         (t := (μ A).hom ≫ Functor.whiskerRight z J) (nat f)
       exact NatTrans.congr_app e x
     μₗ_associativity := by
@@ -78,13 +81,16 @@ local notation "L" A:max => actionLeft X A
       let z : L (A ⊗ B) ⟶ L B ⋙ L A := {
         app y := (αₗ A B y).hom
         naturality := by intro i j g; simp }
-      let l : J ⋙ L (A ⊗ B) ⟶ (L B ⋙ L A) ⋙ J := (μ _).hom ≫ Functor.whiskerRight z J
-      let r : J ⋙ L (A ⊗ B) ⟶ (L B ⋙ L A) ⋙ J :=
-        Functor.whiskerLeft J z ≫ (Functor.associator J (L B) (L A)).inv ≫
-        Functor.whiskerRight (μ B).hom (L A) ≫ (Functor.associator (L B) J (L A)).hom ≫
+      let z' : L' (A ⊗ B) ⟶ L' B ⋙ L' A := {
+        app y := (αₗ A B y).hom
+        naturality := by intro i j g; simp }
+      let l : J ⋙ L' (A ⊗ B) ⟶ (L B ⋙ L A) ⋙ J := (μ _).hom ≫ Functor.whiskerRight z J
+      let r : J ⋙ L' (A ⊗ B) ⟶ (L B ⋙ L A) ⋙ J :=
+        Functor.whiskerLeft J z' ≫ (Functor.associator J (L' B) (L' A)).inv ≫
+        Functor.whiskerRight (μ B).hom (L' A) ≫ (Functor.associator (L B) J (L' A)).hom ≫
         Functor.whiskerLeft (L B) (μ A).hom ≫ (Functor.associator (L B) (L A) J).inv
-      have e := ext (rightExactLinear_comp k X hJ (act (A ⊗ B)))
-        (rightExactLinear_comp k X (rightExactLinear_comp k X (act B) (act A)) hJ)
+      have e := ext (rightExactLinear_comp k Y hJ (act' (A ⊗ B)))
+        (rightExactLinear_comp k Y (rightExactLinear_comp k X (act B) (act A)) hJ)
         (s := l) (t := r) (fun i => by
           simp only [l, r, NatTrans.comp_app, Functor.associator_hom_app, Functor.associator_inv_app,
             Category.id_comp, Category.comp_id]
@@ -98,8 +104,11 @@ local notation "L" A:max => actionLeft X A
       let z : L (𝟙_ C) ⟶ 𝟭 X := {
         app y := (λₗ[C] y).hom
         naturality := by intro i j g; exact (actionUnitIso_hom_naturality (C := C) g).symm }
-      have e := ext (rightExactLinear_comp k X hJ (act (𝟙_ C))) hJ
-        (s := Functor.whiskerLeft J z ≫ J.rightUnitor.hom)
+      let z' : L' (𝟙_ C) ⟶ 𝟭 Y := {
+        app y := (λₗ[C] y).hom
+        naturality := by intro i j g; exact (actionUnitIso_hom_naturality (C := C) g).symm }
+      have e := ext (rightExactLinear_comp k Y hJ (act' (𝟙_ C))) hJ
+        (s := Functor.whiskerLeft J z' ≫ J.rightUnitor.hom)
         (t := (μ _).hom ≫ Functor.whiskerRight z J ≫ J.leftUnitor.hom) (fun i => by
           change (λₗ[C] (J.obj (G i))).hom ≫ 𝟙 _ =
             (μ (𝟙_ C)).hom.app (G i) ≫ J.map (λₗ[C] (G i)).hom ≫ 𝟙 _

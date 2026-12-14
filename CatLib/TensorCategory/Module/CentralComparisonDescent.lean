@@ -29,7 +29,8 @@ variable {k : Type*} [Field k] {D M N : Type*} [Category* D] [MonoidalCategory D
 local notation "b" m:max n:max => T.tensor.obj.toFunctor.obj (m,n)
 
 /-- Lift a balanced isomorphism on the pure tensors to the product category. -/
-theorem exists_iso_of_restriction {F G : P ⥤ P} [PreservesFiniteColimits F]
+theorem exists_iso_of_restriction {Q : Type u} [Category.{v} Q] [Abelian Q] [Linear k Q]
+    {F G : P ⥤ Q} [PreservesFiniteColimits F]
     [PreservesFiniteColimits G] [F.Linear k] [G.Linear k]
     (a : T.tensor.obj.postcompose F ≅ T.tensor.obj.postcompose G) :
     ∃ i : F ≅ G, ∀ m n, i.hom.app (b m n) = a.hom.hom.app (m,n) := by

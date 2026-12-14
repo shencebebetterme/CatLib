@@ -22,8 +22,8 @@ set_option backward.isDefEq.respectTransparency false
 universe u v
 
 namespace TripleComparison
-variable {I X A : Type*} [Category* I] [Category* X] [Category* A]
-    {H H' : I ⥤ X} {J : X ⥤ X} {F G : X ⥤ A} (e : H ⋙ J ≅ H') (a : J ⋙ F ⟶ J ⋙ G)
+variable {I X Y A : Type*} [Category* I] [Category* X] [Category* Y] [Category* A]
+    {H : I ⥤ X} {H' : I ⥤ Y} {J : X ⥤ Y} {F G : Y ⥤ A} (e : H ⋙ J ≅ H') (a : J ⋙ F ⟶ J ⋙ G)
 
 /-- Conjugate a transformation by the comparison `H ⋙ J ≅ H'`. -/
 def transport : H' ⋙ F ⟶ H' ⋙ G :=
@@ -56,9 +56,9 @@ theorem eq_of_transport (t : F ⟶ G) (i : I)
 end TripleComparison
 
 namespace BimoduleTensorProduct
-variable {k : Type*} [Field k] {C D E K M N P : Type*} {L R X A : Type u}
+variable {k : Type*} [Field k] {C D E K M N P : Type*} {L R X Y A : Type u}
     [Category* C] [Category* D] [Category* E] [Category* K]
-    [Category* M] [Category* N] [Category* P] [Category.{v} L] [Category.{v} R] [Category.{v} X] [Category.{v} A]
+    [Category* M] [Category* N] [Category* P] [Category.{v} L] [Category.{v} R] [Category.{v} X] [Category.{v} Y] [Category.{v} A]
     [MonoidalCategory C] [MonoidalCategory D] [MonoidalCategory E] [MonoidalCategory K]
     [MonoidalLeftAction C M] [MonoidalRightAction D M]
     [MonoidalLeftAction D N] [MonoidalRightAction E N]
@@ -66,16 +66,17 @@ variable {k : Type*} [Field k] {C D E K M N P : Type*} {L R X A : Type u}
     [MonoidalLeftAction C L] [MonoidalRightAction E L]
     [MonoidalLeftAction D R] [MonoidalRightAction K R]
     [MonoidalLeftAction C X] [MonoidalRightAction K X]
+    [MonoidalLeftAction C Y] [MonoidalRightAction K Y]
     [BimoduleCategory C D M] [BimoduleCategory D E N] [BimoduleCategory E K P]
-    [BimoduleCategory C E L] [BimoduleCategory D K R] [BimoduleCategory C K X]
-    [Abelian M] [Abelian N] [Abelian P] [Abelian L] [Abelian R] [Abelian X] [Abelian A]
-    [Linear k M] [Linear k N] [Linear k P] [Linear k L] [Linear k R] [Linear k X] [Linear k A]
+    [BimoduleCategory C E L] [BimoduleCategory D K R] [BimoduleCategory C K X] [BimoduleCategory C K Y]
+    [Abelian M] [Abelian N] [Abelian P] [Abelian L] [Abelian R] [Abelian X] [Abelian Y] [Abelian A]
+    [Linear k M] [Linear k N] [Linear k P] [Linear k L] [Linear k R] [Linear k X] [Linear k Y] [Linear k A]
     (U : BimoduleTensorProduct.{v,u} k C D E M N L)
     (V : BimoduleTensorProduct.{v,u} k C E K L P X)
     (W : BimoduleTensorProduct.{v,u} k D E K N P R)
-    (S : BimoduleTensorProduct.{v,u} k C D K M R X)
+    (S : BimoduleTensorProduct.{v,u} k C D K M R Y)
     (left : ∀ d : D, rightExactLinear k R R (MonoidalLeftAction.actionLeft R d))
-    {F G : X ⥤ A} (hF : rightExactLinear k X A F) (hG : rightExactLinear k X A G)
+    {F G : Y ⥤ A} (hF : rightExactLinear k Y A F) (hG : rightExactLinear k Y A G)
 
 local notation "pairU" => U.tensor.obj
 local notation "pairV" => V.tensor.obj
@@ -105,7 +106,7 @@ include left in
 balancings, then restriction along `J` is fully faithful on right-exact
 linear functors. The outer actions play no role in this step. -/
 theorem existsUnique_of_triple
-    (J : X ⥤ X) (hJ : rightExactLinear k X X J)
+    (J : X ⥤ Y) (hJ : rightExactLinear k X Y J)
     (e : (pairU).tripleLeft (pairV) ⋙ J ≅ (w).tripleRight (pairS))
     (bal₁ : ∀ d m n p,
       J.map (((pairV).first p).map ((pairU).balance m d n).hom) ≫ e.hom.app (m,d ⊙ₗ n,p) =
@@ -115,7 +116,7 @@ theorem existsUnique_of_triple
       J.map (((pairV).first p).map (U.outer.rightIso m n x).inv ≫
         ((pairV).balance (mn m n) x p).hom) ≫ e.hom.app (m,n,x ⊙ₗ p) =
       e.hom.app (m,n ⊙ᵣ x,p) ≫ ((pairS).second m).map ((w).balance n x p).hom)
-    {F G : X ⥤ A} (hF : rightExactLinear k X A F) (hG : rightExactLinear k X A G)
+    {F G : Y ⥤ A} (hF : rightExactLinear k Y A F) (hG : rightExactLinear k Y A G)
     (a : J ⋙ F ⟶ J ⋙ G) : ∃! t : F ⟶ G, Functor.whiskerLeft J t = a := by
   obtain ⟨t,ht⟩ := W.lift_tripleRight S left hF hG (TripleComparison.transport e a)
     (fun d m n p => TripleComparison.transport_comm e a

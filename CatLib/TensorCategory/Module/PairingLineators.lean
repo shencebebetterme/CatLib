@@ -21,15 +21,17 @@ attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 
-variable {C D E M N X : Type*} [Category* C] [Category* D] [Category* E]
-    [Category* M] [Category* N] [Category* X]
+variable {C D E M N X Z : Type*} [Category* C] [Category* D] [Category* E]
+    [Category* M] [Category* N] [Category* X] [Category* Z]
     [MonoidalCategory C] [MonoidalCategory D] [MonoidalCategory E]
     [MonoidalLeftAction C M] [MonoidalRightAction D M]
     [MonoidalLeftAction D N] [MonoidalRightAction E N]
     [MonoidalLeftAction C X] [MonoidalRightAction E X]
-    [BimoduleCategory C D M] [BimoduleCategory D E N] [BimoduleCategory C E X]
-    {B B' : BalancedBifunctor D M N X} (b : B.OuterActions C E) (b' : B'.OuterActions C E)
-    (J : X ⥤ X) (i : B.postcompose J ≅ B')
+    [MonoidalLeftAction C Z] [MonoidalRightAction E Z]
+    [BimoduleCategory C D M] [BimoduleCategory D E N] [BimoduleCategory C E X] [BimoduleCategory C E Z]
+    {B : BalancedBifunctor D M N X} {B' : BalancedBifunctor D M N Z}
+    (b : B.OuterActions C E) (b' : B'.OuterActions C E)
+    (J : X ⥤ Z) (i : B.postcompose J ≅ B')
 
 /-- The second-variable slice `B(m,−)` as a module functor over `Eᴹᵒᵖ`. -/
 def OuterActions.rightSlice (m : M) : ModuleFunctor Eᴹᵒᵖ N X :=
@@ -42,7 +44,7 @@ local notation "x" m:max n:max => B.toFunctor.obj (m,n)
 local notation "L" => MonoidalLeftAction.actionLeft X
 local notation "R" => MonoidalRightAction.actionRight X
 
-omit [BimoduleCategory C D M] [BimoduleCategory D E N] [BimoduleCategory C E X] in
+omit [BimoduleCategory C D M] [BimoduleCategory D E N] [BimoduleCategory C E X] [BimoduleCategory C E Z] in
 /-- A balanced comparison is natural for an arbitrary contraction through `d`. -/
 theorem comparison_contract {m p : M} {n q : N} (d : D) (f : m ⟶ p ⊙ᵣ d) (g : d ⊙ₗ n ⟶ q) :
     J.map (B.contract d f g) ≫ i.hom.hom.app (p,q) = i.hom.hom.app (m,n) ≫ B'.contract d f g := by
@@ -58,7 +60,7 @@ def pairRight (A : E) (m : M) (n : N) : J.obj (x m n) ⊙ᵣ A ≅ J.obj ((x m n
   ModuleFunctor.inducedLineator J (b.rightSlice m) (b'.rightSlice m) (r m) (mop A) n
 
 /-- The left lineators are natural in both variables and respect the balancing. -/
-def pairLeftIso (A : C) : B.postcompose (J ⋙ (L) A) ≅ B.postcompose ((L) A ⋙ J) :=
+def pairLeftIso (A : C) : B.postcompose (J ⋙ MonoidalLeftAction.actionLeft Z A) ≅ B.postcompose ((L) A ⋙ J) :=
   isoMk (NatIso.ofComponents (fun y => pairLeft b b' J i A y.1 y.2) (by
     rintro ⟨m,n⟩ ⟨p,q⟩ f
     exact ModuleFunctor.inducedLineator_naturality J (b.leftSlice n) (b'.leftSlice n) (l n)
@@ -73,7 +75,7 @@ def pairLeftIso (A : C) : B.postcompose (J ⋙ (L) A) ≅ B.postcompose ((L) A �
       (b.left_balance m d n A) (b'.left_balance m d n A))
 
 /-- The right lineators are natural in both variables and respect the balancing. -/
-def pairRightIso (A : E) : B.postcompose (J ⋙ (R) A) ≅ B.postcompose ((R) A ⋙ J) :=
+def pairRightIso (A : E) : B.postcompose (J ⋙ MonoidalRightAction.actionRight Z A) ≅ B.postcompose ((R) A ⋙ J) :=
   isoMk (NatIso.ofComponents (fun y => pairRight b b' J i A y.1 y.2) (by
     rintro ⟨m,n⟩ ⟨p,q⟩ f
     exact ModuleFunctor.inducedLineator_naturality J (b.rightSlice m) (b'.rightSlice m) (r m)

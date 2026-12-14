@@ -19,6 +19,8 @@ public import CatLib.FusionCategory.Morita.InvertibleClasses
 public import CatLib.FusionCategory.RelativeDeligne
 public import CatLib.FusionCategory.SemisimpleRelativeDeligne
 public import CatLib.TensorCategory.Module.RelativeDeligneFunctor
+public import CatLib.TensorCategory.Module.RelativeDeligneComposition
+public import CatLib.TensorCategory.Module.RelativeDeligneLeftUnit
 public import CatLib.TensorCategory.BraidedAutoequivalence
 public import CatLib.TensorCategory.Module.DualRigidity
 public import CatLib.FusionCategory.RegularDual

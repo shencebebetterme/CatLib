@@ -5,7 +5,7 @@ public import CatLib.TensorCategory.Module.ModuleEquivalence
 /-!
 # Lineators specified by a comparison on generating functors
 
-Suppose `F,G : M ⥤ X` are module functors and `J(F(m)) ≅ G(m)`.
+Suppose `F : M ⥤ X` and `G : M ⥤ Y` are module functors and `J(F(m)) ≅ G(m)`.
 The comparison determines the lineator of `J` on `F(m)`. Generating
 arrows between such objects are handled by a single naturality square.
 -/
@@ -19,15 +19,15 @@ open scoped MonoidalLeftAction
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 700000
 
-variable {C M X : Type*} [Category* C] [Category* M] [Category* X] [MonoidalCategory C]
-    [MonoidalLeftAction C M] [MonoidalLeftAction C X]
-    (J : X ⥤ X) (F G : ModuleFunctor C M X)
+variable {C M X Y : Type*} [Category* C] [Category* M] [Category* X] [Category* Y] [MonoidalCategory C]
+    [MonoidalLeftAction C M] [MonoidalLeftAction C X] [MonoidalLeftAction C Y]
+    (J : X ⥤ Y) (F : ModuleFunctor C M X) (G : ModuleFunctor C M Y)
     (i : ∀ m, J.obj (F.toFunctor.obj m) ≅ G.toFunctor.obj m)
 
 
 /-- The unique component at `F(m)` that makes `i` compatible with the action. -/
 def inducedLineator (A : C) (m : M) : A ⊙ₗ J.obj (F.toFunctor.obj m) ≅ J.obj (A ⊙ₗ F.toFunctor.obj m) :=
-  (actionLeft X A).mapIso (i m) ≪≫ μₗIso G.toFunctor A m ≪≫ (i (A ⊙ₗ m)).symm ≪≫
+  (actionLeft Y A).mapIso (i m) ≪≫ μₗIso G.toFunctor A m ≪≫ (i (A ⊙ₗ m)).symm ≪≫
     (J.mapIso (μₗIso F.toFunctor A m)).symm
 
 /-- The comparison square on a generating object. -/
@@ -41,7 +41,7 @@ def inducedLineator (A : C) (m : M) : A ⊙ₗ J.obj (F.toFunctor.obj m) ≅ J.o
 
 /-- To check naturality on a generator, it suffices to commute that
 generator with the module actions before and after applying `J`. -/
-theorem inducedLineator_naturality {F' G' : ModuleFunctor C M X}
+theorem inducedLineator_naturality {F' : ModuleFunctor C M X} {G' : ModuleFunctor C M Y}
     (j : ∀ m, J.obj (F'.toFunctor.obj m) ≅ G'.toFunctor.obj m)
     {m n : M} (A : C) (u : F.toFunctor.obj m ⟶ F'.toFunctor.obj n)
     (v : G.toFunctor.obj m ⟶ G'.toFunctor.obj n)
