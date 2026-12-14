@@ -143,6 +143,7 @@ public import CatLib.FusionCategory.Frobenius.DiskChange
 public import CatLib.FusionCategory.Frobenius.DiskChart
 public import CatLib.FusionCategory.Frobenius.DiskColumns
 public import CatLib.FusionCategory.Frobenius.DiskCommute
+public import CatLib.FusionCategory.Frobenius.DiskConjugate
 public import CatLib.FusionCategory.Frobenius.DiskConjugation
 public import CatLib.FusionCategory.Frobenius.DiskCut
 public import CatLib.FusionCategory.Frobenius.DiskCycle
@@ -165,10 +166,14 @@ public import CatLib.FusionCategory.Frobenius.DiskPieces
 public import CatLib.FusionCategory.Frobenius.DiskPlacement
 public import CatLib.FusionCategory.Frobenius.DiskProduct
 public import CatLib.FusionCategory.Frobenius.DiskRealization
+public import CatLib.FusionCategory.Frobenius.DiskReorder
+public import CatLib.FusionCategory.Frobenius.DiskRigidity
 public import CatLib.FusionCategory.Frobenius.DiskSlice
 public import CatLib.FusionCategory.Frobenius.DiskSlots
+public import CatLib.FusionCategory.Frobenius.DiskStandard
 public import CatLib.FusionCategory.Frobenius.DiskSystem
 public import CatLib.FusionCategory.Frobenius.DiskTable
+public import CatLib.FusionCategory.Frobenius.DiskTests
 public import CatLib.FusionCategory.Frobenius.DiskUnit
 public import CatLib.FusionCategory.Frobenius.DualBlock
 public import CatLib.FusionCategory.Frobenius.DualCoordinate

@@ -166,6 +166,12 @@ theorem theorem11_of_paths (eg : Sphere.ConfigurationIntegrality)
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   theorem11_of_central_bounds s X u (central_bounds_of_paths eg h)
 
+/-- Test the explicit disk homomorphisms, with no auxiliary clutching data. -/
+theorem theorem11_of_disks (eg : Sphere.ConfigurationIntegrality)
+    (h : DiskRigidity) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  theorem11_of_central_bounds s X u (central_bounds_of_disks eg h)
+
 /-- The braided case does not require a pivotal structure or a local estimate. -/
 theorem theorem11_braided [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
@@ -1105,6 +1111,17 @@ representing object and central action. The scalar lifts follow from
 #check Disk.product_period
 #check Disk.unique_slice
 #check Disk.slice_endpoints
+#check Disk.Order.compare
+#check Disk.reorder
+#check Disk.slice_conjugate
+#check Disk.standard_conjugate
+#check Disk.allSlices_iff
+#check Disk.standardDisks
+#check Disk.normalizations
+#check Disk.restrict_trivial
+#check Sphere.high_of_disks
+#check Palcoux.proposition41_of_disks
+#check Palcoux.central_bounds_of_disks
 #check integral_basis_at_place
 #check Reynolds.integral_basis
 #check CyclicContraction.product_le_one_of_finitePlace

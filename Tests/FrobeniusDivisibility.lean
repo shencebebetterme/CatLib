@@ -93,6 +93,10 @@ example (eg : Sphere.ConfigurationIntegrality) (h : Palcoux.DiskPaths) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_of_paths s X u eg h
 
+example (eg : Sphere.ConfigurationIntegrality) (h : Palcoux.DiskRigidity) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
+  Palcoux.theorem11_of_disks s X u eg h
+
 example [BraidedCategory C] :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
   Palcoux.theorem11_braided s X u
@@ -136,6 +140,7 @@ end
 #print axioms Palcoux.theorem11_of_finite_disks
 #print axioms Palcoux.theorem11_of_attachments
 #print axioms Palcoux.theorem11_of_paths
+#print axioms Palcoux.theorem11_of_disks
 section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C] (X U : C)
 open BraidCoinvariants CategoryTheory.MonoidalCategory
@@ -1020,6 +1025,17 @@ end
 #print axioms Disk.product_period
 #print axioms Disk.unique_slice
 #print axioms Disk.slice_endpoints
+#print axioms Disk.Order.compare
+#print axioms Disk.reorder
+#print axioms Disk.slice_conjugate
+#print axioms Disk.standard_conjugate
+#print axioms Disk.allSlices_iff
+#print axioms Disk.standardDisks
+#print axioms Disk.normalizations
+#print axioms Disk.restrict_trivial
+#print axioms Sphere.high_of_disks
+#print axioms Palcoux.proposition41_of_disks
+#print axioms Palcoux.central_bounds_of_disks
 #print axioms integral_basis_at_place
 #print axioms Reynolds.integral_basis
 #print axioms MeridianExpansion.resolved
