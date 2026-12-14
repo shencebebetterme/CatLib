@@ -145,12 +145,14 @@ public import CatLib.FusionCategory.Frobenius.DiskColumns
 public import CatLib.FusionCategory.Frobenius.DiskCommute
 public import CatLib.FusionCategory.Frobenius.DiskConjugation
 public import CatLib.FusionCategory.Frobenius.DiskCut
+public import CatLib.FusionCategory.Frobenius.DiskCycle
 public import CatLib.FusionCategory.Frobenius.DiskEndpoints
 public import CatLib.FusionCategory.Frobenius.DiskFaces
 public import CatLib.FusionCategory.Frobenius.DiskFixed
 public import CatLib.FusionCategory.Frobenius.DiskInertia
 public import CatLib.FusionCategory.Frobenius.DiskInternal
 public import CatLib.FusionCategory.Frobenius.DiskLayout
+public import CatLib.FusionCategory.Frobenius.DiskLoopTwist
 public import CatLib.FusionCategory.Frobenius.DiskLoops
 public import CatLib.FusionCategory.Frobenius.DiskMap
 public import CatLib.FusionCategory.Frobenius.DiskModel
@@ -162,6 +164,7 @@ public import CatLib.FusionCategory.Frobenius.DiskPeriod
 public import CatLib.FusionCategory.Frobenius.DiskPieces
 public import CatLib.FusionCategory.Frobenius.DiskPlacement
 public import CatLib.FusionCategory.Frobenius.DiskRealization
+public import CatLib.FusionCategory.Frobenius.DiskSlice
 public import CatLib.FusionCategory.Frobenius.DiskSlots
 public import CatLib.FusionCategory.Frobenius.DiskSystem
 public import CatLib.FusionCategory.Frobenius.DiskTable
@@ -499,6 +502,10 @@ public import CatLib.FusionCategory.Frobenius.TreeSlices
 public import CatLib.FusionCategory.Frobenius.TreeTransition
 public import CatLib.FusionCategory.Frobenius.TreeTransport
 public import CatLib.FusionCategory.Frobenius.TreeVertex
+public import CatLib.FusionCategory.Frobenius.TriangleAction
+public import CatLib.FusionCategory.Frobenius.TriangleMap
+public import CatLib.FusionCategory.Frobenius.TrianglePresentation
+public import CatLib.FusionCategory.Frobenius.TriangleSheets
 public import CatLib.FusionCategory.Frobenius.TurnBounds
 public import CatLib.FusionCategory.Frobenius.TurnProduct
 public import CatLib.FusionCategory.Frobenius.TurnedCap
