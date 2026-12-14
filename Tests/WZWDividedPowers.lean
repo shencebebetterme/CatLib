@@ -14,6 +14,13 @@ example (t : DynkinType) (k : ℕ) :
     Function.Bijective (HopfAlgebra.antipode ℂ (A := t.restricted k)) :=
   t.restricted_hasBijectiveAntipode k
 
+example (t : DynkinType) (k : ℕ) (x : U (t.quantumDatum k)) :
+    t.toRestrictedBialgHom k x = t.toRestricted k x := rfl
+
+example (t : DynkinType) (k : ℕ) (x : U (t.quantumDatum k)) :
+    HopfAlgebra.antipode ℂ (t.toRestricted k x) = t.toRestricted k (HopfAlgebra.antipode ℂ x) :=
+  antipode_fromOrdinary _ _
+
 example (t : DynkinType) (k : ℕ) (i : Fin t.rank) (s : Half) (m n : ℕ) :
     let D := t.quantumDatum k
     dp D s i m * dp D s i n = quantumChoose (D.param i) (m+n) m • dp D s i (m+n) :=
@@ -38,6 +45,8 @@ example : G₂.toRestricted 1 (F (G₂.quantumDatum 1) 1 ^ 15) = 0 :=
 #print axioms Lusztig.dp_mul
 #print axioms Lusztig.dp_serre
 #print axioms Lusztig.fromOrdinary
+#print axioms Lusztig.fromOrdinaryBialgHom
+#print axioms Lusztig.antipode_fromOrdinary
 #print axioms Lusztig.specializedAugmentation
 #print axioms Lusztig.coassociativity
 #print axioms Lusztig.integralAntipode_bijective

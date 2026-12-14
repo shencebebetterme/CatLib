@@ -1,8 +1,7 @@
 module
 
 public import CatLib.Modular.WZW.QuantumDatum
-public import CatLib.HopfAlgebra.Quantum.DividedPowerRelations
-public import CatLib.HopfAlgebra.Quantum.DividedPowerHopf
+public import CatLib.HopfAlgebra.Quantum.DividedPowerComparison
 
 /-! # The divided-power specialization at WZW parameters
 
@@ -27,6 +26,10 @@ theorem restricted_hasBijectiveAntipode : HasBijectiveAntipode ℂ (t.restricted
 /-- The image of the ordinary Drinfeld–Jimbo generators inside the specialization. -/
 abbrev toRestricted : U (t.quantumDatum k) →ₐ[ℂ] t.restricted k :=
   fromOrdinary (t.quantumDatum k)
+
+/-- The same map bundled with preservation of comultiplication and counit. -/
+abbrev toRestrictedBialgHom : U (t.quantumDatum k) →ₐc[ℂ] t.restricted k :=
+  fromOrdinaryBialgHom (t.quantumDatum k)
 
 /-- Order of the squared local parameter, in the chosen root normalization. -/
 def rootOrder (i : Fin t.rank) : ℕ := t.lacing / t.d i * (k + t.dualCoxeter)
