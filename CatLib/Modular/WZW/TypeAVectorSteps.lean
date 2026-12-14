@@ -1,14 +1,13 @@
 module
 
 public import CatLib.Modular.WZW.TypeASubsets
-public import CatLib.Modular.WZW.VacuumExtensions
+public import CatLib.Modular.WZW.ColumnGeneration
 public import CatLib.Modular.WZW.SurvivingSteps
 
 /-! # Tensor generation by the vector representation of type A
 
-The successive exterior weights are joined by the vector letters. Once
-these elementary summands split off, each fundamental line is a summand
-of a vector word. Additive generation then gives every alcove label.
+The first `n` vector letters add boxes to columns. When these interior
+steps split, induction through partial columns gives every alcove label.
 -/
 
 @[expose] public section
@@ -78,47 +77,21 @@ local notation "G" => fun _ : Unit => h.survivingLine (vector hn hk h)
 variable (r : VectorRetracts hn hk)
 include r
 
-/-- In particular each fundamental object occurs in a tensor power of the vector. -/
-theorem exterior_word (m : ℕ) (hm : m ≤ n) :
-    ∃ w, Nonempty (Retract (exteriorLine hn hk h m) (generatorWord (G) w)) := by
-  induction m with
-  | zero =>
-    have e : exterior hn hk 0 = Weight.vacuum _ _ := by
-      apply Subtype.ext
-      funext i
-      simp [exterior, exteriorLabel, Weight.vacuum]
-    have d : (⟨exterior hn hk 0, h.dimension_nonzero _⟩ : h.Survivor) = h.survivingVacuum :=
-      Subtype.ext e
-    unfold exteriorLine
-    rw [d]
-    exact ⟨[], ⟨Retract.ofIso h.survivingVacuumIso⟩⟩
-  | succ m ih =>
-    obtain ⟨w,⟨x⟩⟩ := ih (by omega)
-    obtain ⟨p⟩ := r _ _ _ (exterior_succ_degree hn hk (r := m) (by omega))
-    let d := h.survivorRetract (a := ⟨exterior hn hk m, h.dimension_nonzero _⟩)
-      (b := vector hn hk h) (c := ⟨exterior hn hk (m+1), h.dimension_nonzero _⟩) p
-    refine ⟨w ++ [()], ?_⟩
-    rw [generatorWord_append_singleton]
-    exact ⟨d.trans (x.map (tensorRight ((G) ())))⟩
+omit r in
+theorem eps_castSucc (i : Fin n) : eps i.castSucc = columnStep i := by
+  funext j
+  simp [eps, columnStep, Fin.ext_iff]
 
 theorem vector_generates (a : h.Survivor) :
     ∃ w, Nonempty (Retract (h.survivingLine a) (generatorWord (G) w)) := by
-  let P := fun x : L => ∃ w, Nonempty (Retract
-    (h.survivingLine ⟨x,h.dimension_nonzero _⟩) (generatorWord (G) w))
-  refine (Weight.fundamental_generates (T) k).induction (P := P) ?_ ?_ a.val
-  · exact ⟨[], ⟨Retract.ofIso h.survivingVacuumIso⟩⟩
-  · rintro i x y eq ⟨u,⟨rx⟩⟩
-    have ei : (T).fundamental k i = exterior hn hk (i.val.val+1) := by
-      apply Subtype.ext
-      funext j
-      simp [fundamental, exterior, exteriorLabel, Pi.single_apply, Fin.ext_iff]
-    rw [ei] at eq
-    obtain ⟨v,⟨ri⟩⟩ := exterior_word hn hk h r (i.val.val+1) i.val.isLt
-    obtain ⟨p⟩ := Weight.retract_sum (exterior hn hk (i.val.val+1)) x y eq
-    let d := h.survivorRetract (a := ⟨exterior hn hk (i.val.val+1), h.dimension_nonzero _⟩)
-      (b := ⟨x,h.dimension_nonzero _⟩) (c := ⟨y,h.dimension_nonzero _⟩) p
-    obtain ⟨q⟩ := retract_word_tensor (G) ri rx
-    exact ⟨v ++ u,⟨d.trans q⟩⟩
+  refine h.column_generates (vector hn hk h) (fun _ => rfl) ?_ a
+  intro x y i e
+  exact r x y i.castSucc (by rw [eps_castSucc]; exact e)
+
+/-- In particular each fundamental object occurs in a tensor power of the vector. -/
+theorem exterior_word (m : ℕ) (_hm : m ≤ n) :
+    ∃ w, Nonempty (Retract (exteriorLine hn hk h m) (generatorWord (G) w)) :=
+  vector_generates hn hk h r ⟨exterior hn hk m,h.dimension_nonzero _⟩
 
 /-- All tensor products are controlled by products with the vector line. -/
 theorem survivingClosed_of_vector
