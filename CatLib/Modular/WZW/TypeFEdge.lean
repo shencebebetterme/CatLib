@@ -72,7 +72,7 @@ def Accurate (a : L) : Prop :=
 
 /-- The row agrees with the formal rule for every choice of direct-sum splitting. -/
 def Solved (a : L) : Prop :=
-  ∀ {m : ℕ} (f : Fin m → W)
+  ∀ ⦃m : ℕ⦄ (f : Fin m → W)
     (_ : a.integrableModule ⊗ (V).integrableModule ≅ ⨁ fun i => (f i).closedModule hk)
     (x : W), probeDifference hk a (V) f x = 0
 

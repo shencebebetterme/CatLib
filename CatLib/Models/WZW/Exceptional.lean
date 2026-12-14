@@ -2,6 +2,7 @@ module
 
 public import CatLib.Models.WZW.Alcove
 public import CatLib.Modular.WZW.AlcoveVerlinde
+public import CatLib.Modular.WZW.TypeFClosure
 public import CatLib.Modular.WZW.TypeGClosure
 
 /-! # Exceptional WZW models with their normalized S-matrices and fusion coefficients
@@ -36,5 +37,24 @@ theorem quantumG2_verlinde_finrank (k : ℕ)
     (DynkinType.G₂).verlinde k a b c =
       (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
   (TypeG.closed k).alcove_verlinde_finrank (TypeG.dimension _) a b c
+
+/-- The F₄ quantum-group construction at all levels. -/
+def quantumF4 (k : ℕ) : Model (.F₄) k :=
+  ofSurvivingClosed (TypeF.closed k)
+
+theorem quantumF4_normalizedS (k : ℕ) :
+    let t := DynkinType.F₄
+    let m := quantumF4 k
+    t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) •
+      ((RibbonCategory.ribbon (C := m.C)).sMatrix ℂ).submatrix m.labels m.labels =
+      t.normalizedS k :=
+  (TypeF.closed k).alcove_normalizedS (TypeF.dimension _)
+
+theorem quantumF4_verlinde_finrank (k : ℕ)
+    (a b c : Weight (DynkinType.F₄) k) :
+    let m := quantumF4 k
+    (DynkinType.F₄).verlinde k a b c =
+      (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
+  (TypeF.closed k).alcove_verlinde_finrank (TypeF.dimension _) a b c
 
 end CatLib.WZW.Model
