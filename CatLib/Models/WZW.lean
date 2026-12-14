@@ -2,6 +2,7 @@ module
 
 public import CatLib.Modular.WZW
 public import CatLib.Models.WZW.A1QuantumModel
+public import CatLib.Models.WZW.QuantumSingleton
 
 /-! # Concrete modular categories in WZW conventions
 
@@ -9,4 +10,6 @@ Use the namespaces `CatLib.WZW.A1`, `ALevelOne`, `LevelZero`,
 `E8LevelOne`, `F4LevelOne` and `G2LevelOne` for their respective
 categories, simple labels, and tensor product calculations.
 `Model.quantumRankOne` gives the quantum-group construction in type A₁.
+`Model.ofAlcove` takes Weyl characters and tensor closure in every type.
+`Model.quantumLevelZero` and `Model.quantumE8` specialize it unconditionally.
 -/

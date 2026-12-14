@@ -9,9 +9,9 @@ for concrete categories. We take a simple Dynkin type, the full weight
 lattice and a nonnegative integral level. The long roots have norm squared
 two. The normalized S-matrix has a positive exponential.
 
-The quantum-group construction is incomplete in general. The two quotient
-constructors below require tilting and ribbon input. The concrete models
-are independent constructions, with no equivalence to affine modules assumed.
+The quantum-group construction supplies a braiding and conformal twists
+for every finite type. The general model still requires the Weyl character
+and tensor closure theorems. No equivalence to affine modules is assumed.
 -/
 
 open CatLib CatLib.WZW
@@ -31,6 +31,10 @@ Use the individual namespaces for explicit tensor product maps.
 #check Model.twist
 #check Model.rankOne
 #check Model.quantumRankOne
+#check Model.ofAlcove
+#check Model.quantumSingleton
+#check Model.quantumLevelZero
+#check Model.quantumE8
 #check A1Step.rule
 #check A1Step.wall_dimension
 #check A1Step.rank
@@ -146,6 +150,10 @@ concrete example the value two follows from the adjoint spectrum alone.
 #check DynkinType.longest_opposition
 #check DynkinType.longestSwap_highest
 #check DynkinType.longestCrossing_A1
+#check QuantumGroup.Lusztig.Edge.offImage_comm
+#check DynkinType.edgeTransfers
+#check DynkinType.word_eq
+#check DynkinType.longestAction
 #check DynkinType.longestAction_simply_laced
 #check DynkinType.LongestAction.cactus
 #check DynkinType.LongestAction.good
@@ -180,8 +188,8 @@ occurrence as a simple subquotient in the graded category.
 /-! ## Operators for the R-matrix
 
 The Cartan operator and individual simple-root factors act on the
-underlying tensor spaces. The longest word gives a braiding on a tensor subcategory of the
-type-one modules once the action on simple generators is known.
+underlying tensor spaces. The longest word gives a braiding on a tensor
+subcategory of the type-one modules containing every alcove line.
 -/
 #check DynkinType.cartanFactor_apply
 #check DynkinType.cartanPhase_shift
@@ -217,6 +225,33 @@ type-one modules once the action on simple generators is known.
 #check DynkinType.weightPivotal_isSpherical
 #check DynkinType.weightSphericalCategory
 #check DynkinType.weightPivotal_isSpherical_rankOne
+
+/-! ## The longest crossing, ribbon quotient and modular category -/
+
+#check DynkinType.actualCharacterMatrix_isUnit
+#check Weight.actualCharacter_separates
+#check Weight.extension_split
+#check DynkinType.LevelBound.simple
+#check DynkinType.LevelBound.decomposition
+#check Weight.tensor_decomposition
+#check Weight.proj_monodromy
+#check DynkinType.partial_apply
+#check Weight.HasAlcoveCharacter
+#check Weight.hasAlcoveCharacter_of_minuscule
+#check DynkinType.LongestAction.line_twist
+#check DynkinType.LongestAction.loop_integrable
+#check DynkinType.LongestAction.hopfLink_actual
+#check DynkinType.LongestAction.hopfLink_symm
+#check DynkinType.LongestAction.hopfLink
+#check DynkinType.LongestAction.projected_semisimple
+#check DynkinType.LongestAction.projectedAlcoveClasses
+#check DynkinType.LongestAction.projectedAlcove_twist
+#check DynkinType.LongestAction.TensorClosed
+#check DynkinType.LongestAction.TensorClosed.of_split
+#check DynkinType.LongestAction.TensorClosed.modular
+#check DynkinType.LongestAction.TensorClosed.normalizedS
+#check DynkinType.LongestAction.TensorClosed.labels_charge
+#check DynkinType.LongestAction.TensorClosed.verlinde_finrank
 
 /-! ## Conditional construction of the tilting quotient
 

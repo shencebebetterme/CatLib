@@ -22,14 +22,23 @@ A [model](../../Models/WZW/Model.lean) supplies a modular category `m.C`, the bi
 
 | Type and level | Constructor | Construction and comparison |
 | --- | --- | --- |
-| Every type at level zero | `Model.trivial t` | One simple. The normalized matrix is `[1]`. |
+| Every type at level zero | `Model.trivial t` or `Model.quantumLevelZero t` | One simple. The normalized matrix is `[1]`. |
 | A₁ at every level | `Model.rankOne k` | Racah model, with equality of the normalized Kac–Peterson matrix and the tensor multiplicities. |
 | A₁ at every level | `Model.quantumRankOne k` | [Lusztig modules in the trace quotient](../../Models/WZW/A1Quantum.lean), with the same normalized matrix, dimensions, twists and multiplicities. |
 | Aₙ at level one | `Model.typeA n` for `[NeZero n]` | Pointed category on `ZMod (n+1)` with the carry cocycle, Casimir twist, and explicit Fourier matrix. The general Kac–Peterson comparison in this row is open beyond A₁. |
-| E₈ at level one | `Model.e8` | One simple, with the normalized matrix and tensor multiplicity checked. |
+| E₈ at level one | `Model.e8` or `Model.quantumE8` | One simple, with the normalized matrix and tensor multiplicity checked. |
 | G₂ and F₄ at level one | `Model.g2`, `Model.f4` | Fibonacci and its reverse. The matrices and tensor multiplicities match the all-type formulas. |
 
 The default A₁ model remains the Racah construction. The [quantum-group model](../../Models/WZW/A1QuantumModel.lean) is also available directly. An equivalence between these realizations or to integrable affine modules is a separate theorem.
+
+For arbitrary type and level, the [quantum-group constructor](../../Models/WZW/QuantumSingleton.lean) takes two representation-theoretic proofs. The first identifies the formal characters of the alcove simples. The second says their tensor products have no additional simple summands after the trace quotient.
+
+```lean
+example (t : DynkinType) (k : ℕ)
+    (hw : ∀ a : Weight t k, a.HasAlcoveCharacter)
+    (hc : (t.longestAction k).TensorClosed hw) : Model t k :=
+  Model.ofAlcove t k hw hc
+```
 
 ## Data for every type and level
 
@@ -98,9 +107,15 @@ For A₁ the [universal module](HighestRankOne.lean) itself is finite and simple
 
 When both inputs are minuscule, [MinusculeTensor](MinusculeTensor.lean) identifies coefficient one with occurrence of the simple highest module as a subquotient of the actual tensor product. This result concerns occurrence before the trace quotient. The [A₂ test](../../../Tests/WZWMinusculeFusion.lean) exhibits the adjoint as a subquotient of the two fundamental modules at level three.
 
+[CharacterTriangular](CharacterTriangular.lean) expands the actual weight sums in the Weyl basis with a unitriangular change of basis. Consequently [CharacterSeparation](CharacterSeparation.lean) proves that the actual character matrix is invertible, without assuming the Weyl character formula for the chosen simples. The [central loop](LongestLoop.lean) with a suitable probe splits extensions of different simples. A lift of the highest line [splits each self-extension](AlcoveSelfExtension.lean).
+
+[AlcoveSemisimple](AlcoveSemisimple.lean) gives an unconditional decomposition of every type-one module whose weights have level at most `k`. In particular, `a.tensor_decomposition b h` exhibits a direct sum of alcove simples whenever `h : t.level a.val + t.level b.val ≤ k`. This splitting takes place before quotienting. See the [standalone test](../../../Tests/WZWAlcoveSemisimple.lean).
+
 ### Braiding and the quotient
 
-The [Cartan factor](CartanFactor.lean) is natural for grading-preserving intertwiners. Its scalar is a bicharacter whose square is the level pairing. For each simple root, [RootFactor](RootFactor.lean) truncates the unipotent series at the first vanishing quantum factorial. The [coefficientwise identity](../../HopfAlgebra/Quantum/RootFactorIntegral.lean) is specialized before summation. The resulting [root crossing](RootCrossing.lean) intertwines all divided powers at that node, including orders where the quantum factorial vanishes. The two [coproduct identities](../../HopfAlgebra/Quantum/RootFactorCoproduct.lean) give [both hexagons](RootBraiding.lean) on the underlying vector spaces. In rank one `DynkinType.braidingA1 k` gives a braiding on all graded modules. The [quantum Weyl operators](../../HopfAlgebra/Quantum/WeylOffDiagonal.lean) conjugate every divided-power generator. The [tensor identity](../../HopfAlgebra/Quantum/WeylCoboundary.lean) identifies each simple-root factor with a coboundary. The identity [telescopes](../../HopfAlgebra/Quantum/WeylProduct.lean) for ordered products along arbitrary words. The [longest-word crossing](LongestCrossing.lean) is a natural isomorphism of type-one modules once the word acts by opposition on all simple generators. [Reversal of triples](LongestCactus.lean) and the [highest-vector hexagon](HighestHexagon.lean) put every alcove module in a [braided tensor subcategory](LongestHexagon.lean). The [simply laced proof](LongestAction.lean) supplies the action for all A, D and E types at every level.
+The [Cartan factor](CartanFactor.lean) is natural for grading-preserving intertwiners. Its scalar is a bicharacter whose square is the level pairing. For each simple root, [RootFactor](RootFactor.lean) truncates the unipotent series at the first vanishing quantum factorial. The [coefficientwise identity](../../HopfAlgebra/Quantum/RootFactorIntegral.lean) is specialized before summation. The resulting [root crossing](RootCrossing.lean) intertwines all divided powers at that node, including orders where the quantum factorial vanishes. The two [coproduct identities](../../HopfAlgebra/Quantum/RootFactorCoproduct.lean) give [both hexagons](RootBraiding.lean) on the underlying vector spaces. In rank one `DynkinType.braidingA1 k` gives a braiding on all graded modules. The [quantum Weyl operators](../../HopfAlgebra/Quantum/WeylOffDiagonal.lean) conjugate every divided-power generator. The [tensor identity](../../HopfAlgebra/Quantum/WeylCoboundary.lean) identifies each simple-root factor with a coboundary. The identity [telescopes](../../HopfAlgebra/Quantum/WeylProduct.lean) for ordered products along arbitrary words. The [longest-word crossing](LongestCrossing.lean) is a natural isomorphism of type-one modules once the word acts by opposition on all simple generators. [Reversal of triples](LongestCactus.lean) and the [highest-vector hexagon](HighestHexagon.lean) put every alcove module in a [braided tensor subcategory](LongestHexagon.lean). The proofs for [single](LongestAction.lean), [double](DoubleEdgeAction.lean) and [triple](TripleEdgeAction.lean) bonds provide `t.longestAction k` in all finite types. The [reflected commutator](../../HopfAlgebra/Quantum/TripleEdgeComm.lean) is uniform in the root-string length. The generic identities are specialized only after clearing the quantum factorials.
+
+For `h := t.longestAction k`, every `h.line a` has the [conformal twist](LongestTwist.lean). [Projection to the highest line](MonodromyTop.lean) and [pivotal contraction](PivotalPartial.lean) compute the [Hopf link](LongestTrace.lean). Its scalar is the dimension of the first module times the actual character of the second evaluated at the shifted first weight. When both have Weyl characters, this is the Kac–Peterson entry divided by the vacuum entry. [Ribbon restriction](LongestRibbon.lean) and [the trace quotient](LongestProjection.lean) preserve these traces. With the two inputs above, [LongestSupported](LongestSupported.lean) constructs the ribbon fusion category, and [LongestModular](LongestModular.lean) proves modularity, the normalized S-matrix, dual labels and Verlinde multiplicities.
 
 [HighestTwist](HighestTwist.lean) computes the Drinfeld isomorphism on highest vectors when the braiding there agrees with the Cartan swap. This recovers the conformal twist on each simple highest module. For A₁ the normalization holds unconditionally. In the [ribbon ambient category](RibbonAmbient.lean), `a.alcoveRibbonA1` has the WZW [twist](RibbonTwist.lean) and quantum dimension for every level. Its [image](RibbonProjection.lean) in the semisimple trace quotient retains [both scalars](ProjectedTwist.lean). These objects give an injection into the simple classes of that quotient. The full ambient quotient need not have finite rank.
 
@@ -108,6 +123,6 @@ For A₁ the [fundamental tensor rule](A1FusionStep.lean) follows by splitting t
 
 [Tilting](Tilting.lean) proves `modularOfAlcove`. It takes a ribbon ambient category, an additive tensor and dual closed tilting family with classified indecomposables and their dimension signs, integrable labels, and a scaled Hopf-link formula. It constructs the trace quotient and proves modularity. [FromBalancing](FromBalancing.lean) replaces the Hopf-link input by twists, dimensions and tensor splittings up to negligible summands. `Model.ofTilting` packages the resulting category in the same interface as the concrete models. [Fusion](Fusion.lean) identifies the coefficients with actual Hom-space ranks under the corresponding hypotheses.
 
-The general quantum-group construction still needs a compatible ribbon structure and a tilting family with the required closure, classification, character and trace theorems. The finite simple highest modules above do not by themselves supply these inputs.
+For arbitrary type and level, the remaining steps for `Model.ofAlcove` are the Weyl character formula and tensor closure in the trace quotient, in particular for products across the level wall. The construction needs no separate tilting classification or modularity hypothesis.
 
 The affine geometry uses the [vendored TauCeti modules](../../../vendor/TauCeti/README.md). The main mathematical references are Bakalov–Kirillov §3.3, Lusztig's *Introduction to Quantum Groups*, and Andersen–Paradowski's *Fusion categories arising from semisimple Lie algebras*.

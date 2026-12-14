@@ -13,6 +13,8 @@ public import CatLib.HopfAlgebra.Quantum.WeightHighest
 public import CatLib.HopfAlgebra.Quantum.HighestString
 public import CatLib.HopfAlgebra.Quantum.WeylOppositionTensor
 public import CatLib.HopfAlgebra.Quantum.WeylSingleEdge
+public import CatLib.HopfAlgebra.Quantum.WeylTripleEdge
+public import CatLib.HopfAlgebra.Quantum.TripleEdgeGeneric
 public import CatLib.HopfAlgebra.Quantum.GradedIso
 public import CatLib.HopfAlgebra.Quantum.TensorCyclic
 public import CatLib.HopfAlgebra.Quantum.RankOneClebschGordan
