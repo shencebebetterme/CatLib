@@ -9,7 +9,10 @@ public import CatLib.Models.WZW.QuantumSingleton
 Use the namespaces `CatLib.WZW.A1`, `ALevelOne`, `LevelZero`,
 `E8LevelOne`, `F4LevelOne` and `G2LevelOne` for their respective
 categories, simple labels, and tensor product calculations.
-`Model.quantumRankOne` gives the quantum-group construction in type A₁.
+Use `Model.quantumA n k` or `Model.quantumC n k` for the quantum-group
+construction at any level in types A and C. Both have normalized S and
+Verlinde comparison theorems. `Model.quantumRankOne` also gives a direct
+construction using the rank-one tensor rule.
 `Model.ofAlcove` takes Weyl characters and tensor closure in every type.
 `Model.quantumLevelZero` and `Model.quantumE8` specialize it unconditionally.
 -/

@@ -16,6 +16,10 @@ example : Nat.card (SimpleClass (model (.A 2) 1).C) = 3 :=
 
 example (k : ℕ) : Model (.A 1) k := model (.A 1) k
 example (k : ℕ) : Model (.A 1) k := Model.quantumRankOne k
+example (k : ℕ) : Model (.A 3) k := Model.quantumA 3 k
+example (k : ℕ) : Model (.C 4) k := Model.quantumC 4 k
+example : Model (.A 2) 3 := model (.A 2) 3
+example : Model (.C 3) 2 := model (.C 3) 2
 ```
 
 A [model](../../Models/WZW/Model.lean) supplies a modular category `m.C`, the bijection `m.labels` with its simple classes, representative lines `m.line a`, and the conformal twist on each line. Use `model? t k` to inspect availability. For variable ranks or levels the direct constructors avoid case analysis.
@@ -23,11 +27,15 @@ A [model](../../Models/WZW/Model.lean) supplies a modular category `m.C`, the bi
 | Type and level | Constructor | Construction and comparison |
 | --- | --- | --- |
 | Every type at level zero | `Model.trivial t` or `Model.quantumLevelZero t` | One simple. The normalized matrix is `[1]`. |
+| Aₙ at every level | `Model.quantumA n k` for `[NeZero n]` | Quantum-group category with normalized S-matrix, dimensions, twists and fusion ranks. |
+| Cₙ at every level | `Model.quantumC n k hn` for `hn : 2 ≤ n` | Symplectic category with the same comparisons. The bound can be inferred at concrete ranks. |
 | A₁ at every level | `Model.rankOne k` | Racah model, with equality of the normalized Kac–Peterson matrix and the tensor multiplicities. |
 | A₁ at every level | `Model.quantumRankOne k` | [Lusztig modules in the trace quotient](../../Models/WZW/A1Quantum.lean), with the same normalized matrix, dimensions, twists and multiplicities. |
 | Aₙ at level one | `Model.typeA n` for `[NeZero n]` | Pointed category on `ZMod (n+1)` with the carry cocycle, Casimir twist, and explicit Fourier matrix. The general Kac–Peterson comparison in this row is open beyond A₁. |
 | E₈ at level one | `Model.e8` or `Model.quantumE8` | One simple, with the normalized matrix and tensor multiplicity checked. |
 | G₂ and F₄ at level one | `Model.g2`, `Model.f4` | Fibonacci and its reverse. The matrices and tensor multiplicities match the all-type formulas. |
+
+For the [classical models](../../Models/WZW/Classical.lean) use `Model.quantumA_normalizedS` and `Model.quantumA_verlinde_finrank`, or the corresponding `quantumC` theorems. The categorical S-matrix is the raw Hopf trace. Multiplying it by the vacuum entry of `t.normalizedS k` gives the Kac–Peterson normalization.
 
 The default A₁ model remains the Racah construction. The [quantum-group model](../../Models/WZW/A1QuantumModel.lean) is also available directly. An equivalence between these realizations or to integrable affine modules is a separate theorem.
 
@@ -111,6 +119,17 @@ When both inputs are minuscule, [MinusculeTensor](MinusculeTensor.lean) identifi
 
 [AlcoveSemisimple](AlcoveSemisimple.lean) gives an unconditional decomposition of every type-one module whose weights have level at most `k`. In particular, `a.tensor_decomposition b h` exhibits a direct sum of alcove simples whenever `h : t.level a.val + t.level b.val ≤ k`. This splitting takes place before quotienting. See the [standalone test](../../../Tests/WZWAlcoveSemisimple.lean).
 
+### From character probes to a modular category
+
+[ClosedSemisimple](ClosedSemisimple.lean) extends complete reducibility to level bound `k+1` at the same root of unity. [VacuumExtensions](VacuumExtensions.lean) proves that every interior simple has nonzero pivotal dimension. As a result, [AlcoveModular](AlcoveModular.lean) requires only tensor closure in the trace quotient.
+
+A probe is an actual character evaluated at a shifted weight, including on the first affine wall. [ProbeComparison](ProbeComparison.lean) and [ProbeIsolation](ProbeIsolation.lean) compare the traces of a tensor product with the numerical Verlinde coefficients. They only require character formulas for the second factor and the probes. The [multiplicity bound](MinusculeMultiplicity.lean) and [dimension ratio](ProbeMultiplicity.lean) then propagate the dimension formula along vector steps.
+
+* In type A, the [exterior probes](TypeAProbe.lean) give a generating polynomial whose linear factors isolate the individual vector shifts. [TypeAClosure](TypeAClosure.lean) proves that each allowed interior shift occurs and every wall summand has dimension zero.
+* In type C, [reciprocity](CharacterReciprocity.lean) and [interpolation](TypeCExterior.lean) first determine the fundamental characters. A reciprocal pair of vector letters detects the two possible directions of a step. [Rigidity](TypeCString.lean) determines the reverse step from the preceding forward step. [TypeCClosure](TypeCClosure.lean) gives the symplectic modular category.
+
+[AlcoveOrthogonality](AlcoveOrthogonality.lean) compares the resulting categorical S-matrix with the Weyl character basis. Once the dimensions agree, orthogonality eliminates each lower coefficient of the triangular expansion. [AlcoveVerlinde](AlcoveVerlinde.lean) identifies the normalized S-matrix, the duality permutation and every tensor multiplicity. The [standalone client](../../../Tests/WZWClassicalCharacters.lean) checks the character and dimension theorems.
+
 ### Braiding and the quotient
 
 The [Cartan factor](CartanFactor.lean) is natural for grading-preserving intertwiners. Its scalar is a bicharacter whose square is the level pairing. For each simple root, [RootFactor](RootFactor.lean) truncates the unipotent series at the first vanishing quantum factorial. The [coefficientwise identity](../../HopfAlgebra/Quantum/RootFactorIntegral.lean) is specialized before summation. The resulting [root crossing](RootCrossing.lean) intertwines all divided powers at that node, including orders where the quantum factorial vanishes. The two [coproduct identities](../../HopfAlgebra/Quantum/RootFactorCoproduct.lean) give [both hexagons](RootBraiding.lean) on the underlying vector spaces. In rank one `DynkinType.braidingA1 k` gives a braiding on all graded modules. The [quantum Weyl operators](../../HopfAlgebra/Quantum/WeylOffDiagonal.lean) conjugate every divided-power generator. The [tensor identity](../../HopfAlgebra/Quantum/WeylCoboundary.lean) identifies each simple-root factor with a coboundary. The identity [telescopes](../../HopfAlgebra/Quantum/WeylProduct.lean) for ordered products along arbitrary words. The [longest-word crossing](LongestCrossing.lean) is a natural isomorphism of type-one modules once the word acts by opposition on all simple generators. [Reversal of triples](LongestCactus.lean) and the [highest-vector hexagon](HighestHexagon.lean) put every alcove module in a [braided tensor subcategory](LongestHexagon.lean). The proofs for [single](LongestAction.lean), [double](DoubleEdgeAction.lean) and [triple](TripleEdgeAction.lean) bonds provide `t.longestAction k` in all finite types. The [reflected commutator](../../HopfAlgebra/Quantum/TripleEdgeComm.lean) is uniform in the root-string length. The generic identities are specialized only after clearing the quantum factorials.
@@ -123,6 +142,6 @@ For A₁ the [fundamental tensor rule](A1FusionStep.lean) follows by splitting t
 
 [Tilting](Tilting.lean) proves `modularOfAlcove`. It takes a ribbon ambient category, an additive tensor and dual closed tilting family with classified indecomposables and their dimension signs, integrable labels, and a scaled Hopf-link formula. It constructs the trace quotient and proves modularity. [FromBalancing](FromBalancing.lean) replaces the Hopf-link input by twists, dimensions and tensor splittings up to negligible summands. `Model.ofTilting` packages the resulting category in the same interface as the concrete models. [Fusion](Fusion.lean) identifies the coefficients with actual Hom-space ranks under the corresponding hypotheses.
 
-For arbitrary type and level, the remaining steps for `Model.ofAlcove` are the Weyl character formula and tensor closure in the trace quotient, in particular for products across the level wall. The construction needs no separate tilting classification or modularity hypothesis.
+For types and levels outside the table, `Model.ofAlcove` still needs Weyl characters and tensor closure. [Model.ofSurvivingClosed](../../Models/WZW/Alcove.lean) constructs a labelled modular category from closure alone. For the normalized S and fusion comparisons one can then use the dimension formula.
 
 The affine geometry uses the [vendored TauCeti modules](../../../vendor/TauCeti/README.md). The main mathematical references are Bakalov–Kirillov §3.3, Lusztig's *Introduction to Quantum Groups*, and Andersen–Paradowski's *Fusion categories arising from semisimple Lie algebras*.

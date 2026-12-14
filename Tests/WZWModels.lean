@@ -12,7 +12,9 @@ example : ModularTensorCategory ℂ (model (.D 4) 0).C := inferInstance
 
 example (k : ℕ) : ModularTensorCategory ℂ (Model.rankOne k).C := inferInstance
 example (k : ℕ) : Model (.A 1) k := model (.A 1) k
-example : (model? (.A 2) 3).isSome = false := by decide
+example : Model (.A 2) 3 := model (.A 2) 3
+example : Model (.C 3) 2 := model (.C 3) 2
+example : (model? .E₈ 2).isSome = false := by decide
 
 example : Nat.card (SimpleClass (model (.A 2) 1).C) = 3 :=
   (model (.A 2) 1).rank.trans (by decide)
@@ -26,6 +28,11 @@ example (a : Weight .F₄ 1) :
 #print axioms DynkinType.cartanPhase_simple
 #print axioms DynkinType.cartanPhase_square
 #print axioms model
+#print axioms Model.quantumA_normalizedS
+#print axioms Model.quantumA_verlinde_finrank
+#print axioms Model.quantumC
+#print axioms Model.quantumC_normalizedS
+#print axioms Model.quantumC_verlinde_finrank
 #print axioms Model.rank
 #print axioms Model.ofTilting
 #print axioms DynkinType.character_of_weights

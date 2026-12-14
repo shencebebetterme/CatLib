@@ -10,8 +10,9 @@ lattice and a nonnegative integral level. The long roots have norm squared
 two. The normalized S-matrix has a positive exponential.
 
 The quantum-group construction supplies a braiding and conformal twists
-for every finite type. The general model still requires the Weyl character
-and tensor closure theorems. No equivalence to affine modules is assumed.
+for every finite type. The Weyl character and tensor closure theorems
+are proved at all levels in types A and C. No equivalence to affine
+modules is assumed.
 -/
 
 open CatLib CatLib.WZW
@@ -25,12 +26,20 @@ Use the individual namespaces for explicit tensor product maps.
 
 #check model?
 #check model (.A 2) 1
+#check model (.A 2) 3
+#check model (.C 3) 2
 #check model .G₂ 1
 #check Model.rank
 #check Model.repIso
 #check Model.twist
 #check Model.rankOne
 #check Model.quantumRankOne
+#check Model.quantumA
+#check Model.quantumA_normalizedS
+#check Model.quantumA_verlinde_finrank
+#check Model.quantumC
+#check Model.quantumC_normalizedS
+#check Model.quantumC_verlinde_finrank
 #check Model.ofAlcove
 #check Model.quantumSingleton
 #check Model.quantumLevelZero
@@ -252,6 +261,23 @@ subcategory of the type-one modules containing every alcove line.
 #check DynkinType.LongestAction.TensorClosed.normalizedS
 #check DynkinType.LongestAction.TensorClosed.labels_charge
 #check DynkinType.LongestAction.TensorClosed.verlinde_finrank
+
+/-! ## Closed alcove and the classical vector representations -/
+
+#check Weight.tensor_decomposition_closed
+#check DynkinType.LongestAction.dimension_nonzero
+#check DynkinType.LongestAction.SurvivingClosed.modular
+#check DynkinType.LongestAction.SurvivingClosed.characters
+#check DynkinType.LongestAction.SurvivingClosed.alcove_labels_charge
+#check DynkinType.compare_probes
+#check DynkinType.probeSpace_separates
+#check TypeA.vector_difference
+#check TypeA.closed
+#check TypeA.characters
+#check TypeC.exterior_character
+#check TypeC.vector_difference
+#check TypeC.closed
+#check TypeC.characters
 
 /-! ## Conditional construction of the tilting quotient
 

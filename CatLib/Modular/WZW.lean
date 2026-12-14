@@ -8,6 +8,10 @@ public import CatLib.Modular.WZW.RootFactor
 public import CatLib.Modular.WZW.LongestA1
 public import CatLib.Modular.WZW.TripleEdgeAction
 public import CatLib.Modular.WZW.AlcoveSemisimple
+public import CatLib.Modular.WZW.AlcoveVerlinde
+public import CatLib.Modular.WZW.TypeADimension
+public import CatLib.Modular.WZW.TypeCClosure
+public import CatLib.Modular.WZW.FundamentalSeparation
 public import CatLib.Modular.WZW.LongestModular
 public import CatLib.Modular.WZW.RootBraiding
 public import CatLib.Modular.WZW.RankOneSpherical
@@ -45,6 +49,8 @@ of these lines in the ribbon trace quotient gives the modular structure
 
 `modularOfAlcove` and `modularOfBalancing` construct the modular tensor
 category of a tilting family given the representation-theoretic inputs.
-For concrete categories, import `CatLib.Models.WZW`. In type A₁,
-`Model.quantumRankOne k` is built from the graded trace quotient.
+The constructions `TypeA.modular` and `TypeC.modular` require only the rank
+bound and the level. Their dimension and character identities identify
+the actual S-matrix and fusion coefficients via `AlcoveVerlinde`.
+For concrete categories with labels and lines, import `CatLib.Models.WZW`.
 -/

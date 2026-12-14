@@ -1,6 +1,6 @@
 module
 
-public import CatLib.Models.WZW.Model
+public import CatLib.Models.WZW.Core
 public import CatLib.Modular.WZW.TypeAClosure
 
 /-! # Quantum-group models indexed by the full alcove
