@@ -8,7 +8,7 @@ public import CatLib.FusionCategory.Frobenius.PacketRank
 public import CatLib.FusionCategory.Frobenius.PacketCodimension
 public import CatLib.FusionCategory.Frobenius.SimpleChamber
 public import CatLib.FusionCategory.Frobenius.SmallComparisons
-public import CatLib.FusionCategory.Frobenius.ShortEndpoints
+public import CatLib.FusionCategory.Frobenius.TripleBound
 
 /-! # Joint reduction of the two ordered inputs -/
 
@@ -45,7 +45,7 @@ with equality at the upper end possible only for six or seven marks. -/
 def RemainingBoundary (n r : ℕ) : Prop :=
   ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
     ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
-      B.ρ.IsIrreducible → S.card ≤ finrank ℂ B + 1 →
+      B.ρ.IsIrreducible → S.card + (S.card - 7) / 3 ≤ finrank ℂ B + 1 →
       (8 ≤ S.card → S.card ≤ finrank ℂ B) → Chord.Neighbors B.ρ.toHomUnits →
       (∀ T ⊆ S, S.card ≤ T.card + finrank ℂ (fixedOnMarks B T) + 1) →
       Chord.LargeWindow B.ρ →
@@ -76,7 +76,10 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
     have strict (big : 8 ≤ S.card) : S.card ≤ Module.finrank ℂ B := by
       by_contra! small
       exact bad (boundary_endpoints (by omega) ok big small B rfl inferInstance b hb)
-    exact bad (d n r (by omega) hr S ok lt B irr le strict near
+    have count : S.card + (S.card - 7) / 3 ≤ Module.finrank ℂ B + 1 := by
+      by_contra! small
+      exact bad (boundary_triples (by omega) ok (by omega) small B rfl inferInstance b hb)
+    exact bad (d n r (by omega) hr S ok lt B irr count strict near
       (Chord.fixed_bound B (by omega) ok lt irr b hb bad)
       (Chord.largeWindow_of_failure (by omega) ok (by omega) irr hb bad) b hb)
   exact Chord.packet_chain B (by omega) ok lt (by omega) irr

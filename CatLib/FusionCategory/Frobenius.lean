@@ -566,6 +566,7 @@ public import CatLib.FusionCategory.Frobenius.LocalChainGrowth
 public import CatLib.FusionCategory.Frobenius.LocalChainPowers
 public import CatLib.FusionCategory.Frobenius.LocalChainTransport
 public import CatLib.FusionCategory.Frobenius.LocalChains
+public import CatLib.FusionCategory.Frobenius.LocalCodimension
 public import CatLib.FusionCategory.Frobenius.LocalComparison
 public import CatLib.FusionCategory.Frobenius.LocalComponentDimension
 public import CatLib.FusionCategory.Frobenius.LocalConstruction
@@ -608,6 +609,7 @@ public import CatLib.FusionCategory.Frobenius.MarkCoherence
 public import CatLib.FusionCategory.Frobenius.MarkCover
 public import CatLib.FusionCategory.Frobenius.MarkDual
 public import CatLib.FusionCategory.Frobenius.MarkDualSum
+public import CatLib.FusionCategory.Frobenius.MarkKernel
 public import CatLib.FusionCategory.Frobenius.MarkPairings
 public import CatLib.FusionCategory.Frobenius.MarkPivotalSum
 public import CatLib.FusionCategory.Frobenius.MarkPresentation
@@ -1014,7 +1016,9 @@ public import CatLib.FusionCategory.Frobenius.TriangleMap
 public import CatLib.FusionCategory.Frobenius.TrianglePresentation
 public import CatLib.FusionCategory.Frobenius.TriangleSheets
 public import CatLib.FusionCategory.Frobenius.TriangleTrace
+public import CatLib.FusionCategory.Frobenius.TripleBound
 public import CatLib.FusionCategory.Frobenius.TripleBoundary
+public import CatLib.FusionCategory.Frobenius.TripleGrowth
 public import CatLib.FusionCategory.Frobenius.TurnAction
 public import CatLib.FusionCategory.Frobenius.TurnBounds
 public import CatLib.FusionCategory.Frobenius.TurnCorrection

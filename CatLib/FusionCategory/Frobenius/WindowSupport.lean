@@ -23,6 +23,33 @@ namespace WindowWitness
 variable (w : WindowWitness B β x)
 include w
 
+theorem fixed_zero
+    {a b c d e f : S} (ab : Gap a b) (bc : Gap b c) (cd : Gap c d) (de : Gap d e) (ef : Gap e f)
+    {P : S → Prop} (ha : P a) (hb : P b) (hc : P c) (hd : P d) (he : P e) (hf : P f)
+    {u : B × ℂ} (fix : ∀ i j, P i → P j → F i j u = 0)
+    {t : S → ℂ} (eq : (∑ k, t k • v k) = u) (h : t c = 0 ∨ t d = 0) :
+    ∀ i, P i → t i = 0 := by
+  have a₁ := ab.lt
+  have b₁ := bc.lt
+  have d₁ := de.lt
+  have e₁ := ef.lt
+  have rev (i j : S) (hit : F i j (v j) ≠ 0) : F j i (v j) ≠ 0 := by
+    rwa [w.rules.symm j i]
+  have both : t c = 0 ∧ t d = 0 := by
+    rcases h with z|z
+    · have za := w.propagate eq (fix _ _ ha hc) (w.short ab bc).1 z
+      exact ⟨z,w.bridge eq (extension_left w.ok a₁ bc cd d₁ ef) (rev _ _ (w.short bc cd).2)
+        (fix _ _ hd hb) (fix _ _ hd ha) za⟩
+    have zf := w.propagate eq (fix _ _ hf hd) (rev _ _ (w.short de ef).2) z
+    exact ⟨w.bridge eq (extension_right w.ok ab b₁ cd de e₁) (w.short cd de).1
+      (fix _ _ hc he) (fix _ _ hc hf) zf,z⟩
+  intro i hi
+  by_cases z : i = c ∨ i = d
+  · grind
+  obtain ⟨j,rfl|rfl,hit⟩ := w.reaches i cd (by grind) (by grind)
+  · exact w.propagate eq (fix _ _ hi hc) hit both.1
+  exact w.propagate eq (fix _ _ hi hd) hit both.2
+
 /-- At the dimension threshold the common fixed vectors supported off
 a window are precisely combinations of the primitives outside the set. -/
 theorem fixed_expansion (size : 6 ≤ S.card) (dim : finrank ℂ B + 1 ≤ S.card)
@@ -49,22 +76,7 @@ theorem fixed_expansion (size : 6 ≤ S.card) (dim : finrank ℂ B + 1 ≤ S.car
     obtain ⟨t,eq,_,z⟩ := w.expand_kernel size dim (by grind) h (fix _ _ ha hd)
     exact ⟨t,eq,.inr z⟩
   obtain ⟨t,eq,h⟩ := start
-  have rev (i j : S) (hit : F i j (v j) ≠ 0) : F j i (v j) ≠ 0 := by
-    rwa [w.rules.symm j i]
-  have both : t c = 0 ∧ t d = 0 := by
-    rcases h with z|z
-    · have za := w.propagate eq (fix _ _ ha hc) (w.short ab bc).1 z
-      exact ⟨z,w.bridge eq (extension_left w.ok a₁ bc cd d₁ ef) (rev _ _ (w.short bc cd).2)
-        (fix _ _ hd hb) (fix _ _ hd ha) za⟩
-    have zf := w.propagate eq (fix _ _ hf hd) (rev _ _ (w.short de ef).2) z
-    exact ⟨w.bridge eq (extension_right w.ok ab b₁ cd de e₁) (w.short cd de).1
-      (fix _ _ hc he) (fix _ _ hc hf) zf,z⟩
-  refine ⟨t,eq,fun i hi => ?_⟩
-  by_cases z : i = c ∨ i = d
-  · grind
-  obtain ⟨j,rfl|rfl,hit⟩ := w.reaches i cd (by grind) (by grind)
-  · exact w.propagate eq (fix _ _ hi hc) hit both.1
-  exact w.propagate eq (fix _ _ hi hd) hit both.2
+  exact ⟨t,eq,w.fixed_zero ab bc cd de ef ha hb hc hd he hf fix eq h⟩
 
 theorem endpoint_line (size : 6 ≤ S.card) (dim : finrank ℂ B + 1 ≤ S.card)
     {a b c d e f : S} (ab : Gap a b) (bc : Gap b c) (cd : Gap c d) (de : Gap d e) (ef : Gap e f)

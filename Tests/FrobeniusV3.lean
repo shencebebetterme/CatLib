@@ -51,6 +51,11 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms External.Chord.WindowWitness.fixed_expansion
 #print axioms External.Chord.WindowWitness.strict
 #print axioms External.boundary_endpoints
+#print axioms External.Chord.WindowWitness.kernel_codimension
+#print axioms External.Chord.WindowWitness.kernel_sum
+#print axioms External.Chord.WindowWitness.triple_step
+#print axioms External.Chord.WindowWitness.triple_bound
+#print axioms External.boundary_triples
 #print axioms External.Chord.joint_of_thin_twists
 #print axioms External.OrderedFormsAt.rank_four
 #print axioms External.AffineImage.full_support
