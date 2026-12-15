@@ -211,6 +211,16 @@ example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S
 #print axioms External.Hexagon.interval_flip
 #print axioms External.Hexagon.interval_triples
 #print axioms External.trace_three_letters
+#print axioms Constituent.integral_of_normal
+#print axioms Constituent.stableSpan_of_normal_product
+#print axioms External.normal_of_planes
+#print axioms External.integralModel_of_motion_tests
+#print axioms External.Motion.moving_character
+#print axioms External.integralModel_of_fans
+#print axioms External.integralModel_of_motions
+#print axioms External.integralModel_reflections
+#print axioms External.trace_of_fan_reflections
+#print axioms External.integralModel_of_fan_tests
 #print axioms External.testWords_finite
 #print axioms External.integralModel_iff_short
 #print axioms External.integralModel_iff_local

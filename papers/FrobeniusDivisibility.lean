@@ -38,9 +38,10 @@ open External in
 /-- The arithmetic input bounds traces of powers at finitely many primes,
 with a multiplier for each prime and word. It tests positive interval words with
 connected support of lengths 3 through d² in rank d ≥ 4 on at least four active strands,
-excluding pairs covered by the rank-one perturbation argument. For words
-entirely of rank-one perturbations, only simple cycles of length 4 through d
-remain, excluding those on a pentagon of such twists. Only representations
+excluding pairs covered by the rank-one perturbation argument. All intervals
+in one word touch one of two adjacent cuts. At least one twist in the word
+must fail to be a rank-one perturbation of a scalar root of unity. When
+the first motion acts irreducibly only cuts 0 and 1 are needed. Only representations
 with no finite orbit of lines require testing. Rank three is proved for every
 coloring and strand count, even with quasi-unipotent twists.
 In prime rank or rank at most five, only irreducible pure restrictions remain.
@@ -1605,6 +1606,16 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Hexagon.interval_flip
 #check External.Hexagon.interval_triples
 #check External.trace_three_letters
+#check Constituent.integral_of_normal
+#check Constituent.stableSpan_of_normal_product
+#check External.normal_of_planes
+#check External.integralModel_of_motion_tests
+#check External.Motion.moving_character
+#check External.integralModel_of_fans
+#check External.integralModel_of_motions
+#check External.integralModel_reflections
+#check External.trace_of_fan_reflections
+#check External.integralModel_of_fan_tests
 #check External.testWords_finite
 #check External.integralModel_iff_short
 #check External.integralModel_iff_local

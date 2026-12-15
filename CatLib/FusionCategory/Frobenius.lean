@@ -6,6 +6,7 @@ public import CatLib.FusionCategory.Frobenius.ActiveIntervals
 public import CatLib.FusionCategory.Frobenius.ActivePeriods
 public import CatLib.FusionCategory.Frobenius.ActiveReduction
 public import CatLib.FusionCategory.Frobenius.AdaptedSection
+public import CatLib.FusionCategory.Frobenius.AdjacentFans
 public import CatLib.FusionCategory.Frobenius.AdjacentMotion
 public import CatLib.FusionCategory.Frobenius.AdjointDual
 public import CatLib.FusionCategory.Frobenius.AdjointTrace
@@ -328,6 +329,12 @@ public import CatLib.FusionCategory.Frobenius.ExteriorTensor
 public import CatLib.FusionCategory.Frobenius.ExteriorTest
 public import CatLib.FusionCategory.Frobenius.ExteriorUnitors
 public import CatLib.FusionCategory.Frobenius.ExteriorWords
+public import CatLib.FusionCategory.Frobenius.FanExchange
+public import CatLib.FusionCategory.Frobenius.FanModel
+public import CatLib.FusionCategory.Frobenius.FanPosition
+public import CatLib.FusionCategory.Frobenius.FanStep
+public import CatLib.FusionCategory.Frobenius.FanSupport
+public import CatLib.FusionCategory.Frobenius.FanWords
 public import CatLib.FusionCategory.Frobenius.FiltrationLift
 public import CatLib.FusionCategory.Frobenius.FiniteAlgebraCrossing
 public import CatLib.FusionCategory.Frobenius.FiniteBasis
@@ -636,6 +643,7 @@ public import CatLib.FusionCategory.Frobenius.ModularPullback
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
 public import CatLib.FusionCategory.Frobenius.MotionLinks
 public import CatLib.FusionCategory.Frobenius.MotionNormal
+public import CatLib.FusionCategory.Frobenius.MotionProduct
 public import CatLib.FusionCategory.Frobenius.MotionRank
 public import CatLib.FusionCategory.Frobenius.MotionTransport
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
@@ -643,7 +651,10 @@ public import CatLib.FusionCategory.Frobenius.NaturalPeriod
 public import CatLib.FusionCategory.Frobenius.NeighborTwists
 public import CatLib.FusionCategory.Frobenius.NilpotentConnection
 public import CatLib.FusionCategory.Frobenius.NonscalarIntervals
+public import CatLib.FusionCategory.Frobenius.NormalCharacter
 public import CatLib.FusionCategory.Frobenius.NormalCocycle
+public import CatLib.FusionCategory.Frobenius.NormalProduct
+public import CatLib.FusionCategory.Frobenius.NormalReflection
 public import CatLib.FusionCategory.Frobenius.NormalRestriction
 public import CatLib.FusionCategory.Frobenius.NormalizedBoundary
 public import CatLib.FusionCategory.Frobenius.NormalizedVertices
@@ -825,8 +836,10 @@ public import CatLib.FusionCategory.Frobenius.ReflectionDrop
 public import CatLib.FusionCategory.Frobenius.ReflectionFrame
 public import CatLib.FusionCategory.Frobenius.ReflectionIndex
 public import CatLib.FusionCategory.Frobenius.ReflectionMiddle
+public import CatLib.FusionCategory.Frobenius.ReflectionModel
 public import CatLib.FusionCategory.Frobenius.ReflectionPair
 public import CatLib.FusionCategory.Frobenius.ReflectionSimple
+public import CatLib.FusionCategory.Frobenius.ReflectionSummand
 public import CatLib.FusionCategory.Frobenius.ReflectionTraces
 public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularChord
