@@ -27,25 +27,46 @@ local notation "v" => (fun i => (x i,(1 : ℂ)))
 
 local notation "K" => markKernel β
 
-theorem extension_around {a p q y m j : S} (ok : S ⊆ Finset.Icc 1 n)
-    (ap : a < p) (pq : Gap p q) (qy : q < y) (ym : CyclicGap y m) (mj : CyclicGap m j)
-    (ord : (y < m ∧ m < j) ∨ (y < m ∧ j < a) ∨ (m < j ∧ j < a)) :
+theorem extension_cycle {a p q y m j : S} (ok : S ⊆ Finset.Icc 1 n)
+    (pq : CyclicGap p q) (ym : CyclicGap y m) (mj : CyclicGap m j)
+    (ord : ∀ k, k = p ∨ k = q →
+      (y < m ∧ m < j ∧ j < a ∧ a < k) ∨ (m < j ∧ j < a ∧ a < k ∧ k < y) ∨
+      (j < a ∧ a < k ∧ k < y ∧ y < m) ∨ (a < k ∧ k < y ∧ y < m ∧ m < j) ∨
+      (k < y ∧ y < m ∧ m < j ∧ j < a)) :
     Extension n r y j a m p q := by
-  have h := pq.lt
+  have facts (k) (hk : k = p ∨ k = q) :
+      j ≠ y ∧ j ≠ a ∧ a ≠ m ∧ a ≠ y ∧ k ≠ y ∧ k ≠ j ∧ k ≠ a ∧ k ≠ m := by
+    have := ord k hk
+    refine ⟨?_,?_,?_,?_,?_,?_,?_,?_⟩ <;> grind
+  have := ym.ne
+  have := facts p (.inl rfl)
+  have := facts q (.inr rfl)
   have sep (i : S) (hi : i = p ∨ i = q) (k : S) (hk : k ≠ m) : Separated k i y j :=
     ym.sep mj hk (by grind)
   refine ⟨pq,ym.ne.symm,by grind,by grind,by grind,sep,fun i hi => sep i hi a (by grind),?_⟩
   intro H fix ha
   have push (k : S) (hk : k = p ∨ k = q) : T y j * (T m a * (T m k)⁻¹) * (T y j)⁻¹ ∈ H := by
     have t : CyclicFive (T y j) (T m a) (T j k) (T y a) (T m k) := by
-      apply circle_five ok
-      grind
+      rcases ord k hk with h|h|h|h|h
+      · exact circle_five ok (.inl h)
+      · exact circle_five ok (.inr (.inl h))
+      · exact circle_five ok (.inr (.inr (.inl h)))
+      · exact circle_five ok (.inr (.inr (.inr h)))
+      rw [both_swap n r j k,both_swap n r m k]
+      exact (sorted_five ok h.1 h.2.1 h.2.2.1 h.2.2.2).rot
     exact t.conjugate H (fix _ _ (by grind) (by grind)) (fix _ _ (by grind) (by grind)) ha
       (fix _ _ (by grind) (by grind))
   have h' := H.mul_mem (H.inv_mem (push p (.inl rfl))) (push q (.inr rfl))
   exact (show (T y j * (T m a * (T m p)⁻¹) * (T y j)⁻¹)⁻¹ *
     (T y j * (T m a * (T m q)⁻¹) * (T y j)⁻¹) =
     T y j * packetStep n r p q m * (T y j)⁻¹ by unfold packetStep; group) ▸ h'
+
+theorem extension_around {a p q y m j : S} (ok : S ⊆ Finset.Icc 1 n)
+    (ap : a < p) (pq : Gap p q) (qy : q < y) (ym : CyclicGap y m) (mj : CyclicGap m j)
+    (ord : (y < m ∧ m < j) ∨ (y < m ∧ j < a) ∨ (m < j ∧ j < a)) :
+    Extension n r y j a m p q := by
+  have h := pq.lt
+  exact extension_cycle ok (.inl pq) ym mj (by grind)
 
 namespace WindowWitness
 variable (w : WindowWitness B β x)

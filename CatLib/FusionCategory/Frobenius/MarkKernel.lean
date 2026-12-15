@@ -38,20 +38,24 @@ namespace WindowWitness
 variable (w : WindowWitness B β x)
 include w
 
-theorem packet_zero {p q : S} (g : Gap p q) {u : B × ℂ}
+theorem packet_zero_next {p q : S} (g : CyclicGap p q) {u : B × ℂ}
     (fix : ∀ i j, j = p ∨ j = q → F i j u = 0) : u = 0 := by
   have fixed (i) : packetStep n r p q i ∈ stabilizes (homogeneous β) u :=
     (stabilizes (homogeneous β) u).mul_mem (sub_eq_zero.mp (fix i p (.inl rfl)))
       ((stabilizes (homogeneous β) u).inv_mem (sub_eq_zero.mp (fix i q (.inr rfl))))
-  apply packet_fixed B w.level w.ok w.size w.irr β w.localize w.fail g u _ fixed
+  apply packet_fixed_next B w.level w.ok w.size w.irr β w.localize w.fail g u _ fixed
   by_contra nz
   apply w.fail
-  apply packet_detect B β w.ok w.size w.localize w.level w.irr g (u.2⁻¹ • u.1)
+  apply packet_detect_next B β w.ok w.size w.localize w.level w.irr g (u.2⁻¹ • u.1)
   intro i
   apply (zero_iff β _ _).mp
   rw [show (u.2⁻¹ • u.1,(1 : ℂ)) = u.2⁻¹ • u by
     ext <;> simp [nz],map_smul,LinearMap.sub_apply,End.one_apply,
     show homogeneous β _ u = u from fixed i,sub_self,smul_zero]
+
+theorem packet_zero {p q : S} (g : Gap p q) {u : B × ℂ}
+    (fix : ∀ i j, j = p ∨ j = q → F i j u = 0) : u = 0 :=
+  w.packet_zero_next (.inl g) fix
 
 theorem kernel_sum {P Q R : Set S} (cover : ∀ i, i ∈ P ∨ i ∈ Q)
     (sub : ∀ i ∈ R, i ∈ P ∧ i ∈ Q) {p q : S} (g : Gap p q) (hp : p ∈ R) (hq : q ∈ R) :

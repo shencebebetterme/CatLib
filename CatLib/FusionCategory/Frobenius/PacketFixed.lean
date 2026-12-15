@@ -49,13 +49,13 @@ theorem normal_invariants {ρ : Representation ℂ G V} (irr : ρ.IsIrreducible)
 variable {n r : ℕ} {S : Finset ℕ} {p q : S}
 local notation "T" => bothEnds (S := S) n r
 
-theorem packet_fixed (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B]
+theorem packet_fixed_next (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B]
     (hr : 0 < r) (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card)
     (irr : B.ρ.IsIrreducible) (b : cocycles₁ B)
     (hb : ∀ f : OrderedFace n S, TrivialAlong b (f.cut r).subtype)
-    (bad : H1π B b ≠ 0) (gap : Gap p q) (w : B × ℂ) (last : w.2 = 0)
+    (bad : H1π B b ≠ 0) (gap : CyclicGap p q) (w : B × ℂ) (last : w.2 = 0)
     (fixed : ∀ i, packetStep n r p q i ∈ stabilizes (homogeneous b) w) : w = 0 := by
-  have := packet_normal ok gap hr
+  have := packet_normal_next ok gap hr
   have le : packet n r p q ≤ stabilizes B.ρ w.1 := by
     rw [packet,Subgroup.closure_le]
     rintro _ ⟨i,rfl⟩
@@ -65,7 +65,7 @@ theorem packet_fixed (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDim
   refine Prod.ext ?_ last
   by_contra nz
   apply bad
-  apply packet_detect B b ok size hb hr irr gap 0
+  apply packet_detect_next B b ok size hb hr irr gap 0
   intro i
   obtain ⟨x,hx⟩ := local_edges B b ok size hb {i.val,p.val,q.val}
     (lt_of_le_of_lt Finset.card_le_three (by omega))
@@ -80,5 +80,13 @@ theorem packet_fixed (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDim
   have t : B.ρ g x = x := normal_invariants irr _ _ nz le x (motion_mem i)
   change B.ρ g 0 - 0 = b g
   rw [← e,t,sub_self,map_zero,sub_zero]
+
+theorem packet_fixed (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B]
+    (hr : 0 < r) (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card)
+    (irr : B.ρ.IsIrreducible) (b : cocycles₁ B)
+    (hb : ∀ f : OrderedFace n S, TrivialAlong b (f.cut r).subtype)
+    (bad : H1π B b ≠ 0) (gap : Gap p q) (w : B × ℂ) (last : w.2 = 0)
+    (fixed : ∀ i, packetStep n r p q i ∈ stabilizes (homogeneous b) w) : w = 0 :=
+  packet_fixed_next B hr ok size irr b hb bad (.inl gap) w last fixed
 
 end CatLib.Frobenius.External.Chord

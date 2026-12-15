@@ -76,17 +76,17 @@ theorem packet_chain (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDim
     exact (data.short lu uw).2
   obtain ⟨j,k,m,p,q,ext,left⟩ := exists_ext
   have pq := ext.packet
-  have qp := pq.lt
+  have qp := pq.ne
   have right := ext.long hr ok (by omega) irr b hb bad v support c rel ny left
   let pair (i : Bool) : S := if i then p else q
   have inj : Function.Injective pair := by
     intro i j
-    cases i <;> cases j <;> simp [pair,qp.ne,qp.ne.symm]
+    cases i <;> cases j <;> simp [pair,qp,qp.symm]
   let I := ↥((Set.range pair)ᶜ)
   let t : I → S := Subtype.val
   have dis (i : I) : p ≠ t i ∧ q ≠ t i :=
     ⟨fun h => i.property ⟨true,h⟩,fun h => i.property ⟨false,h⟩⟩
-  choose A ha hit using fun i : I => data.reaches (t i) pq (dis i).1 (dis i).2
+  choose A ha hit using fun i : I => data.reaches_next (t i) pq (dis i).1 (dis i).2
   have off (i) : A i ∉ Set.range t := by
     rintro ⟨m,h⟩
     exact (ha i).elim (fun e => (dis m).1 (h.trans e).symm) (fun e => (dis m).2 (h.trans e).symm)

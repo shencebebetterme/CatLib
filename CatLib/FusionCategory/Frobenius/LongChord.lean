@@ -66,7 +66,7 @@ theorem Extension.long_of_kill (e : Extension n r y x z m p q)
         ((stabilizes ρ u).inv_mem (mem m q my (e.out q (.inr rfl)).1))
     exact (stabilizes ρ w).mul_mem (away _ _ im (.inl rfl))
       ((stabilizes ρ w).inv_mem (away _ _ im (.inr rfl)))
-  have z := packet_fixed B hr ok size irr b hb bad e.packet w
+  have z := packet_fixed_next B hr ok size irr b hb bad e.packet w
     (show u.2 - u.2 = 0 from sub_self _) fixed
   have f : A ∈ stabilizes ρ u := by
     simpa only [inv_inv] using (stabilizes ρ u).inv_mem (show A⁻¹ ∈ stabilizes ρ u from

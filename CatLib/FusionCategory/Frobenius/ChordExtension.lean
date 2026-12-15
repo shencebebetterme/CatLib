@@ -23,7 +23,7 @@ theorem CyclicFive.conjugate {G : Type} [Group G] {a b c d e : G}
     (H.inv_mem hd)) (H.inv_mem hc)
 
 structure Extension (n r : ℕ) (y x z m p q : S) : Prop where
-  packet : Gap p q
+  packet : CyclicGap p q
   middle_ne : m ≠ y
   distinct : x ≠ y
   apart : x ≠ z
@@ -43,7 +43,7 @@ theorem extension_forward (a : Gap p q) (c : Gap y m) (d : Gap m x)
   have l := a.lt
   have u := c.lt
   have w := d.lt
-  refine ⟨a,u.ne.symm,(u.trans w).ne.symm,by grind,by grind,?_,?_,?_⟩
+  refine ⟨.inl a,u.ne.symm,(u.trans w).ne.symm,by grind,by grind,?_,?_,?_⟩
   · intro i hi j hj
     have := c.out j
     have := d.out j
@@ -75,7 +75,7 @@ theorem extension_backward (a : z < x) (b : Gap x m) (c : Gap m y)
   have l := b.lt
   have u := c.lt
   have w := e.lt
-  refine ⟨e,u.ne,(l.trans u).ne,(ne_of_lt a).symm,by grind,?_,?_,?_⟩
+  refine ⟨.inl e,u.ne,(l.trans u).ne,(ne_of_lt a).symm,by grind,?_,?_,?_⟩
   · intro i hi j hj
     have := b.out j
     have := c.out j
