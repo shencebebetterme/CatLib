@@ -2,6 +2,7 @@ module
 
 public import papers.MoritaClassification.Cardinalities
 public import papers.MoritaClassification.Adjacent.Exchange
+public import papers.MoritaClassification.Adjacent.TwistedFixed
 public import papers.MoritaClassification.Restriction.Profiles
 public import papers.MoritaClassification.Restriction.Invertibles
 public import papers.MoritaClassification.Restriction.Blocks
@@ -9,7 +10,7 @@ public import papers.MoritaClassification.Restriction.Blocks
 /-! # The two class counts and the exceptional tensor class
 
 The inputs for the counts are the marked rules and modular data,
-the endpoint extension, one rank-two action, and the transported
+endpoint reversal, one rank-two action, and the transported
 coordinates of §§8 and 9. No count, completeness of a table of
 representatives or equivalence of duals is an input.
 -/
@@ -50,24 +51,23 @@ structure Classification (C : Type) [Category.{0} C] [FusionCategory ℂ C] : Pr
     M.partner.tensorClass = N.partner.tensorClass
 
 namespace HeckeCenter
-variable {C E : Type} [Category.{0} C] [Category.{0} E] [FusionCategory ℂ C] [FusionCategory ℂ E]
+variable {C : Type} [Category.{0} C] [FusionCategory ℂ C]
     (H : HeckeRules C) (h : HeckeCenter C) {F : C ⥤ C} [F.Monoidal] [F.IsEquivalence]
-    [F.Linear ℂ] [F.Additive] {s : Diagram.Involution F} (swap : H.Reverses F)
-    (ext : Diagram.Crossed s E) (center : Diagram.ExtensionCenter E)
+    [F.Linear ℂ] [F.Additive] (swap : H.Reverses F)
     {M : SemisimpleModuleModel.{0} ℂ C} (hm : H.Lifts M .r2)
 attribute [local instance] HeckeRules.mixedFusion
 open MonoidalOpposite
 local instance comparisonRigid : RigidCategory (DualModuleCategory C M.carrier ℂ)ᴹᵒᵖ :=
   (HeckeRules.mixedFusion M).rigid
 
-include h swap ext center hm
+include h swap hm
 
 theorem theorem8_3 (cells : X5Presentations M) :
     Nat.card (H.Fiber .r4) = 2 ∧
       ∀ N : SemisimpleModuleModel.{0} ℂ C, H.Lifts N .r4 →
         moduleClass N ≠ moduleClass (N.restrict F) := by
   have ne : moduleClass M ≠ moduleClass (M.restrict F) :=
-    Ne.symm (ext.restrict_ne H h swap center _ ((H.actionRow_iff M _).mpr hm))
+    h.restrict_ne_joint H F swap hm
   obtain ⟨e,R,tb,_⟩ := h.mixed_exceptional H hm
   obtain ⟨N,hn⟩ := h.proposition8_2 H hm R (cells e R.dim) (Exceptional.right_five tb)
   exact ⟨h.count_four_of_lift H F swap hm ne cells hn,
@@ -78,7 +78,7 @@ theorem classification_of_cells (cells : X5Presentations M)
     {V : RankTen.Vertices (H.e 18).rep (H.e 21).rep} (paths : V.Cells) :
     Classification C := by
   have ne : moduleClass M ≠ moduleClass (M.restrict F) :=
-    Ne.symm (ext.restrict_ne H h swap center _ ((H.actionRow_iff M _).mpr hm))
+    h.restrict_ne_joint H F swap hm
   obtain ⟨e,R,tb,_⟩ := h.mixed_exceptional H hm
   obtain ⟨N,hn⟩ := h.proposition8_2 H hm R (cells e R.dim) (Exceptional.right_five tb)
   have ten := RankTen.theorem9_1_exists H.e H.unit H.fusion paths
@@ -108,7 +108,7 @@ theorem even_parts (P Q : FusionModel.{0,0,0} ℂ)
     (nc : ∃ a b : GrothendieckRing Q.carrier, a * b ≠ b * a) :
     ∃ e : P.carrier ≌ Q.carrier, e.functor.Linear ℂ ∧ Nonempty e.functor.Monoidal := by
   have ne : moduleClass M ≠ moduleClass (M.restrict F) :=
-    Ne.symm (ext.restrict_ne H h swap center _ ((H.actionRow_iff M _).mpr hm))
+    h.restrict_ne_joint H F swap hm
   have b : AreCategoricallyMoritaEquivalent.{0,0} ℂ C P.carrier :=
     ⟨M.carrier,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
       exactAction M,⟨t⟩⟩

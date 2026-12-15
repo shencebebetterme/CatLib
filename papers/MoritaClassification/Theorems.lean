@@ -1,7 +1,7 @@
 module
 
 public import papers.MoritaClassification.Recognition
-public import papers.MoritaClassification.Adjacent.Universal
+public import papers.MoritaClassification.Adjacent.DiagramSymmetry
 public import papers.MoritaClassification.Classification
 public import papers.MoritaClassification.Ten.PathCells
 public import papers.MoritaClassification.AlgebraX5.Transport
@@ -11,8 +11,7 @@ public import CatLib.TensorCategory.Module.MoritaLinearEquivalence
 /-! # From the exceptional and Hecke data to the two classifications
 
 The source data are the exceptional center and connection coordinates,
-the marked Hecke rules and generator universal property, and the diagram
-extension. Theorem 1.2 uses the odd Morita bimodule and neither the X₅
+the marked Hecke rules and the generator universal property. Theorem 1.2 uses the odd Morita bimodule and neither the X₅
 coordinates nor the rank-ten path calculation.
 -/
 
@@ -25,8 +24,8 @@ set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1500000
 
-variable {C P E : Type} [Category.{0} C] [Category.{0} P] [Category.{0} E]
-    [FusionCategory ℂ C] [FusionCategory ℂ P] [FusionCategory ℂ E]
+variable {C P : Type} [Category.{0} C] [Category.{0} P]
+    [FusionCategory ℂ C] [FusionCategory ℂ P]
     (p : HeckeCenter P) (seven : NoncommutativeSeven P)
     (H : HeckeRules C) (universal : H.Universal)
 
@@ -57,12 +56,6 @@ theorem morita_of_cells : AreCategoricallyMoritaEquivalent.{0,0} ℂ P C :=
   p.morita_of_two seven H universal (p.exceptional_two (p.exceptional_iff.mp seven)
     fun i d => (six i d).map AlgebraX6.Transport.cells)
 
-variable {F : C ⥤ C} [F.Monoidal] [F.IsEquivalence] [F.Linear ℂ] [F.Additive]
-    {s : Diagram.Involution F} (swap : H.Reverses F)
-    (ext : Diagram.Crossed s E) (center : Diagram.ExtensionCenter E)
-
-include swap ext center
-
 /-- The two Morita classes and the counts of Theorem 1.1, including
 the seven simple dimension lists and invertible counts of Table 1. -/
 theorem theorem1_1_of_data
@@ -72,18 +65,19 @@ theorem theorem1_1_of_data
     Classification C ∧ moritaClass ℂ P = moritaClass ℂ C ∧ Nat.card (moritaClass ℂ P) = 7 := by
   have b := p.morita_of_cells seven H universal six
   obtain ⟨h,M,_,hm,⟨t⟩⟩ := p.comparison_at_two H b seven
+  obtain ⟨F,⟨mon⟩,add,lin,eq,swap⟩ := H.reversing universal h.pseudoUnitary
   have a : X5Presentations M := by
     let := finite_model M
     let := mixedFusion M
     let := (mixedFusion M).rigid
     exact AlgebraX5.transport t.reverseEquivalence fun i d => (five i d).map AlgebraX5.Transport.cells
-  have result := h.classification_of_cells H swap ext center hm a
+  have result := h.classification_of_cells H swap hm a
     (RankTen.Path.cells H.e H.unit H.fusion paths)
   exact ⟨result,b.moritaClass_eq,by rw [b.moritaClass_eq,result.seven]⟩
 
 omit p seven six in
 /-- The three conclusions of Theorem 1.2 from the exceptional and
-diagram data. The odd bimodule is only used for the last conclusion. -/
+Hecke data. The odd bimodule is only used for the last conclusion. -/
 theorem theorem1_2_of_data (A B : FusionModel.{0,0,0} ℂ)
     (a : HeckeCenter A.carrier) (r : NoncommutativeSeven A.carrier)
     (conn : ∀ i : SimpleClass A.carrier, fusionFPDim ℂ i.rep = 8 + 12*φ →
@@ -94,6 +88,7 @@ theorem theorem1_2_of_data (A B : FusionModel.{0,0,0} ℂ)
     ∃ e : A.carrier ≌ B.carrier, e.functor.Linear ℂ ∧ Nonempty e.functor.Monoidal := by
   have b := a.morita_of_cells r H universal conn
   obtain ⟨h,M,_,hm,⟨t⟩⟩ := a.comparison_at_two H b r
-  exact ⟨b,b.equivalentCenters,h.even_parts H swap ext center hm A B t odd q.1 q.2⟩
+  obtain ⟨F,⟨mon⟩,add,lin,eq,swap⟩ := H.reversing universal h.pseudoUnitary
+  exact ⟨b,b.equivalentCenters,h.even_parts H swap hm A B t odd q.1 q.2⟩
 
 end CatLib.MoritaClassification.HeckeCenter

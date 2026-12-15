@@ -23,6 +23,15 @@ public import papers.MoritaClassification.Restriction.RegularColumns
 public import papers.MoritaClassification.Theorems
 public import papers.MoritaClassification.DiagramInduction
 public import papers.MoritaClassification.Adjacent.DiagramSymmetry
+public import papers.MoritaClassification.Adjacent.HomSwap
+public import papers.MoritaClassification.Adjacent.JointExceptional
+public import papers.MoritaClassification.Adjacent.JointTrace
+public import papers.MoritaClassification.Adjacent.MixedTrace
+public import papers.MoritaClassification.Adjacent.TwistedBlock
+public import papers.MoritaClassification.Adjacent.TwistedFixed
+public import papers.MoritaClassification.Adjacent.TwistedGram
+public import papers.MoritaClassification.Adjacent.TwistedGramObstruction
+public import papers.MoritaClassification.Adjacent.TwistedTrace
 public import papers.MoritaClassification.MinimumAlgebra
 public import papers.MoritaClassification.ModuleRanks
 public import papers.MoritaClassification.Obstructions
@@ -199,6 +208,28 @@ namespace CatLib.MoritaClassification
 #check HeckeCenter.dual_bijection
 #check HeckeCenter.classification_of_cells
 #check HeckeCenter.even_parts
+#check ModuleCoinduction.coind
+#check ModuleCoinduction.homEquiv
+#check ModuleCoinduction.biCoind
+#check ModuleCoinduction.biHomEquiv
+#check ModuleCoinduction.gramEquiv
+#check ModuleCoinduction.gram
+#check TwistedHalfBraiding.equivariant_inner
+#check SemisimpleModuleModel.Twisted.gram
+#check ModuleCoinduction.mixed_gram
+#check ModuleCoinduction.left_gram
+#check ModuleCoinduction.right_gram
+#check HeckeRules.hom_swap_left
+#check HeckeRules.hom_swap_right
+#check HeckeCenter.joint_exceptional
+#check HeckeRules.joint_C_trace
+#check HeckeRules.joint_D_trace
+#check HeckeRules.joint_mixed_trace
+#check TwistedGram.certificate
+#check TwistedGram.impossible
+#check TwistedGram.obstruction
+#check HeckeRules.no_twisted_equivalence
+#check HeckeCenter.restrict_ne_joint
 #check DualModuleCategory.evaluation_gram
 #check DualModuleCategory.paired_ends
 #check ModuleInternalHom.regular_of_unit_end
