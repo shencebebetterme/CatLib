@@ -1,6 +1,9 @@
 module
 
 public import CatLib.FusionCategory.Morita
+public import CatLib.FusionCategory.AlgebraBlocks
+public import CatLib.FusionCategory.Center.RestrictionSpectrum
+public import CatLib.FusionCategory.Finiteness.MoritaClasses
 public import CatLib.FusionCategory.Dimension.GoldenModule
 public import CatLib.FusionCategory.FibonacciAction
 public import CatLib.FusionCategory.TwoSummandAlgebra
@@ -18,6 +21,30 @@ open CatLib
 #check RightExactModuleFunctor
 #check DualModuleCategory
 #check AreCategoricallyMoritaEquivalent
+
+/-! Duality maps semisimple module classes onto the tensor equivalence
+classes in the Morita class. Precomposing an action with a tensor
+autoequivalence leaves its image unchanged. -/
+#check SemisimpleModuleModel.restrictPerm
+#check SemisimpleModuleModel.dualClass_restrict
+#check SemisimpleModuleModel.range_dualClass
+#check SemisimpleModuleModel.finite_moritaClass
+#check SemisimpleModuleModel.card_moritaClass_le
+#check AreCategoricallyMoritaEquivalent.moritaClass_eq
+
+/-! The multiplicities of the unit in restrictions from the Drinfeld
+center form a fixed vector of the normalized modular operators. -/
+#check FusionCenter.Restriction.vacuum_norm
+#check FusionCenter.Restriction.s_fixed
+#check FusionCenter.Restriction.twist_fixed
+#check FusionCenter.Restriction.spectrum
+#check FusionCenter.Restriction.indicator
+
+/-! Assemble a unital multiplication from its binary channels and
+test associativity on the nonunit summands. -/
+#check AlgebraBlocks.Frame.algebra
+#check AlgebraBlocks.Frame.associative_iff
+#check AlgebraBlocks.Frame.simple_regular
 
 /-! A self-dual simple of dimension `φ` gives a Fibonacci fusion rule when the unit
 is the only invertible. Its action pairs simple objects in every semisimple module. -/

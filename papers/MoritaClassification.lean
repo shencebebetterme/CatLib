@@ -10,6 +10,8 @@ public import papers.MoritaClassification.DiagramExtension
 public import papers.MoritaClassification.DualRings
 public import papers.MoritaClassification.Endpoint
 public import papers.MoritaClassification.Exceptional
+public import papers.MoritaClassification.LargeRanks
+public import papers.MoritaClassification.Restriction
 public import papers.MoritaClassification.MinimumAlgebra
 public import papers.MoritaClassification.ModuleRanks
 public import papers.MoritaClassification.Obstructions
@@ -106,6 +108,28 @@ namespace CatLib.MoritaClassification
 #check HeckeRules.count_of_algebra
 #check HeckeRules.count_regular
 #check HeckeRules.count_modules
+#check SemisimpleModuleModel.restrictPerm
+#check SemisimpleModuleModel.dualClass_restrict
+#check SemisimpleModuleModel.range_dualClass
+#check SemisimpleModuleModel.finite_moritaClass
+#check AreCategoricallyMoritaEquivalent.moritaClass_eq
+#check HeckeRules.exchangeFiber
+#check HeckeRules.restrict_ne
+#check Actions.Model.all_lifts_of_two_four_ten
+#check Actions.Model.eight_iff
+#check Actions.Model.sixteen_iff
+#check HeckeRules.count_large
+#check HeckeRules.count_small_of_exchange
+#check HeckeRules.dual_sixteen
+#check RankTen.Vertices.Cells.equations_iff
+#check RankTen.theorem9_1_algebra
+#check RankTen.theorem9_1_action
+#check RankTen.theorem9_1_exists
+#check HeckeCenter.fixed
+#check HeckeCenter.rank
+#check HeckeCenter.residual
+#check HeckeCenter.indicator
+#check HeckeCenter.heckeRank_ne_six
 #check Actions.based_automorphism_iff
 #check Actions.tensor_symmetry
 

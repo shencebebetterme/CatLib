@@ -12,7 +12,8 @@ The angle in each summand is taken modulo 60 as in `phase`.
 @[expose] public section
 namespace CatLib.MoritaClassification.Traces
 
-private noncomputable def eval (z : ℂ) (x : Fin 16 → ℤ) : ℂ :=
+/-- Evaluate the sixteen power-basis coefficients at the selected root. -/
+noncomputable def eval (z : ℂ) (x : Fin 16 → ℤ) : ℂ :=
   ∑ i, (x i : ℂ) * z ^ i.val
 
 open scoped goldenRatio
@@ -48,7 +49,8 @@ private theorem eval_shift {z : ℂ} (prim : IsPrimitiveRoot z 60) (x : Fin 16 �
   norm_num [Fin.sum_univ_succ]
   linear_combination -(x 15 : ℂ) * h
 
-private theorem eval_pow {z : ℂ} (prim : IsPrimitiveRoot z 60) (w : Fin 60) :
+/-- Evaluating a row of the powers table recovers the indicated power. -/
+theorem eval_pow {z : ℂ} (prim : IsPrimitiveRoot z 60) (w : Fin 60) :
     eval z (powers w) = z ^ w.val := by
   induction w using Fin.induction with
   | zero => simp [eval, powers_correct.1]
@@ -59,7 +61,8 @@ private theorem eval_pow {z : ℂ} (prim : IsPrimitiveRoot z 60) (w : Fin 60) :
       rw [eq, powers_correct.2]
     rw [key, eval_shift prim, ih, Fin.val_succ, Fin.val_castSucc, pow_succ, mul_comm]
 
-private theorem eval_add {z : ℂ} (prim : IsPrimitiveRoot z 60) (w t : Fin 60) :
+/-- Addition of exponents modulo sixty computes multiplication of powers. -/
+theorem eval_add {z : ℂ} (prim : IsPrimitiveRoot z 60) (w t : Fin 60) :
     eval z (powers (w + t)) = z ^ w.val * z ^ t.val := by
   rw [eval_pow prim, Fin.val_add, ← pow_eq_pow_mod _ prim.pow_eq_one, pow_add]
 

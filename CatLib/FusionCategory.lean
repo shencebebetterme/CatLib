@@ -1,6 +1,7 @@
 module
 
 -- Module categories, Morita theory and condensation
+public import CatLib.FusionCategory.AlgebraBlocks
 public import CatLib.FusionCategory.AlgebraModules
 public import CatLib.FusionCategory.Morita
 public import CatLib.FusionCategory.Condensation
@@ -21,6 +22,7 @@ public import CatLib.FusionCategory.Dimension.Casimir
 
 -- Centers, modular data and centralizers
 public import CatLib.FusionCategory.Center.RestrictionGram
+public import CatLib.FusionCategory.Center.RestrictionSpectrum
 public import CatLib.FusionCategory.Center.InductionMonodromyTrace
 public import CatLib.FusionCategory.Center.DoubleIndicatorKernel
 public import CatLib.FusionCategory.Center.ModularLevel
