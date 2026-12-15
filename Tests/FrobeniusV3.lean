@@ -112,6 +112,9 @@ example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S
 #print axioms External.integralModel_iff_interval_traces
 #print axioms Sphere.configuration_iff_interval_traces
 #print axioms RankOneUpdate.integral
+#print axioms RankOneUpdate.integral_update
+#print axioms RankOneUpdate.trace_pair_quasi
+#print axioms External.integralModel_three_of_reflection_quasi
 #print axioms RankOneUpdate.trace_pair
 #print axioms External.integralModel_three_of_reflection
 #print axioms Sphere.configuration_iff_reduced

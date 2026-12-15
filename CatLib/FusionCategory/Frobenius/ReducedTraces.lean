@@ -6,7 +6,7 @@ public import CatLib.FusionCategory.Frobenius.ReflectionPair
 
 Only words whose every letter has a noncommuting partner can require
 a trace test. For a word supported on two twists it suffices that one
-is periodic and the other is a rank-one perturbation of a root of unity.
+is a rank-one perturbation of a root of unity.
 -/
 
 @[expose] public section
@@ -27,7 +27,7 @@ variable (ρ : Representation ℂ (stabilizer w) V)
 def NeedsTrace (l : List (stabilizer w)) : Prop :=
   (∀ x ∈ l, ∃ y ∈ l, ¬ Commute x y) ∧
   ¬ ∃ x ∈ intervalGenerators w, ∃ y ∈ intervalGenerators w,
-    (∀ g ∈ l, g = x ∨ g = y) ∧ Periodic ρ x ∧ ScalarPlusRankOne (ρ y)
+    (∀ g ∈ l, g = x ∨ g = y) ∧ ScalarPlusRankOne (ρ y)
 
 theorem constant_word {G : Type} [Group G] {l : List G} (con : ConnectedSupport l)
     {x} (hx : x ∈ l) (comm : ∀ y ∈ l, Commute x y) : l.prod = x^l.length := by
@@ -62,9 +62,10 @@ theorem interval_traces_iff_reduced (q : ∀ g ∈ twists (stabilizer w), QuasiU
   · apply Classical.byContradiction
     intro bad
     have witness := not_not.mp (fun ne => bad (h l hl c gen ⟨active,ne⟩))
-    obtain ⟨x,hx,y,hy,cover,px,ry⟩ := witness
+    obtain ⟨x,hx,y,hy,cover,ry⟩ := witness
     have prod : QuasiUnipotent ρ (x*y) := quasi_product q (intervalGenerators_pair w hx hy)
-    exact bad (trace_pair ρ px ry prod l cover)
+    exact bad (trace_pair_quasi ρ (q x (intervalGenerators_twist w hx))
+      (q y (intervalGenerators_twist w hy)) ry prod l cover)
   push Not at active
   obtain ⟨x,hx,comm⟩ := active
   rw [constant_word c hx comm,map_pow]

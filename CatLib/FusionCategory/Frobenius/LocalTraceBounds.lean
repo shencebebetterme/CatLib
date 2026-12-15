@@ -68,14 +68,15 @@ theorem integralModel_iff_short (irr : ρ.IsIrreducible)
     by_cases long : 3 ≤ l.length
     · by_cases active : ∀ x ∈ l, ∃ y ∈ l, ¬ Commute x y
       · by_cases pair : ∃ x ∈ intervalGenerators w, ∃ y ∈ intervalGenerators w,
-            (∀ g ∈ l, g = x ∨ g = y) ∧ Periodic ρ x ∧ RankOneUpdate.ScalarPlusRankOne (ρ y)
-        · obtain ⟨x,hx,y,hy,cover,p,r⟩ := pair
+            (∀ g ∈ l, g = x ∨ g = y) ∧ RankOneUpdate.ScalarPlusRankOne (ρ y)
+        · obtain ⟨x,hx,y,hy,cover,r⟩ := pair
           have prod := quasi_product q (intervalGenerators_pair w hx hy)
           apply isIntegral_eigenvalue_of_integral_traces _ _ he
           intro m _
           obtain ⟨u,hu,e⟩ := WordBound.repeat_word l m
           rw [← map_pow,← e]
-          exact RankOneUpdate.trace_pair ρ p r prod u (fun g hg => cover g (hu g hg))
+          exact RankOneUpdate.trace_pair_quasi ρ (q x (intervalGenerators_twist w hx))
+            (q y (intervalGenerators_twist w hy)) r prod u (fun g hg => cover g (hu g hg))
         by_cases all : ∀ g ∈ l, RankOneUpdate.ScalarPlusRankOne (ρ g)
         · apply isIntegral_eigenvalue_of_integral_traces _ _ he
           intro m _

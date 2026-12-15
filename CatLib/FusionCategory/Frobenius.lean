@@ -908,6 +908,7 @@ public import CatLib.FusionCategory.Frobenius.SourceWiring
 public import CatLib.FusionCategory.Frobenius.SpanningLattice
 public import CatLib.FusionCategory.Frobenius.SpecializedMatrices
 public import CatLib.FusionCategory.Frobenius.Specializes
+public import CatLib.FusionCategory.Frobenius.SpectralUpdate
 public import CatLib.FusionCategory.Frobenius.SphereBlock
 public import CatLib.FusionCategory.Frobenius.SphereGeometry
 public import CatLib.FusionCategory.Frobenius.SphereGroup

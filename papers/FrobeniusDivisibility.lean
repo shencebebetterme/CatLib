@@ -1510,6 +1510,9 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.integralModel_iff_interval_traces
 #check Sphere.configuration_iff_interval_traces
 #check RankOneUpdate.integral
+#check RankOneUpdate.integral_update
+#check RankOneUpdate.trace_pair_quasi
+#check External.integralModel_three_of_reflection_quasi
 #check RankOneUpdate.trace_pair
 #check External.integralModel_three_of_reflection
 #check Sphere.configuration_iff_reduced

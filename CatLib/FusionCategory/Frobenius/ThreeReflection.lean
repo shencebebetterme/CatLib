@@ -54,10 +54,10 @@ theorem adjacent_of_noncommuting {x y : stabilizer w}
   · exact .inr (Subtype.ext eq.symm)
 
 variable {w}
-theorem integralModel_three_of_reflection (ρ : Representation ℂ (stabilizer w) V)
+theorem integralModel_three_of_reflection_quasi (ρ : Representation ℂ (stabilizer w) V)
     (irr : ρ.IsIrreducible) (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
-    (pair : (Periodic ρ (adjacentTwist w 0) ∧ ScalarPlusRankOne (ρ (adjacentTwist w 1))) ∨
-      (Periodic ρ (adjacentTwist w 1) ∧ ScalarPlusRankOne (ρ (adjacentTwist w 0)))) :
+    (pair : ScalarPlusRankOne (ρ (adjacentTwist w 1)) ∨
+      ScalarPlusRankOne (ρ (adjacentTwist w 0))) :
     IntegralModel ρ := by
   apply (integralModel_iff_interval_traces ρ irr q).mpr
   apply (interval_traces_iff_reduced ρ q).mpr
@@ -69,5 +69,12 @@ theorem integralModel_three_of_reflection (ρ : Representation ℂ (stabilizer w
   rcases pair with p|p
   · exact ⟨_,adjacentTwist_mem w 0,_,adjacentTwist_mem w 1,cover,p⟩
   · exact ⟨_,adjacentTwist_mem w 1,_,adjacentTwist_mem w 0,fun x hx => (cover x hx).symm,p⟩
+
+theorem integralModel_three_of_reflection (ρ : Representation ℂ (stabilizer w) V)
+    (irr : ρ.IsIrreducible) (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
+    (pair : (Periodic ρ (adjacentTwist w 0) ∧ ScalarPlusRankOne (ρ (adjacentTwist w 1))) ∨
+      (Periodic ρ (adjacentTwist w 1) ∧ ScalarPlusRankOne (ρ (adjacentTwist w 0)))) :
+    IntegralModel ρ :=
+  integralModel_three_of_reflection_quasi ρ irr q (pair.imp And.right And.right)
 
 end CatLib.Frobenius.External
