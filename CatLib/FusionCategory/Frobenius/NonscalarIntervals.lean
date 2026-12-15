@@ -28,9 +28,10 @@ two marked points on the sphere as soon as there are six strands. -/
 def ScalarObstruction : Prop :=
   ∃ i j, Chords.Proper n i j ∧ (n ≤ 5 ∨ j = i+2 ∨ j-i = n-1) ∧ Scalar (T i j)
 
-theorem interval_diagram [Nontrivial V] (irr : (ordered ρ).IsIrreducible)
-    (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g) (ns : ¬ ScalarObstruction ρ) :
-    Chords.Diagram n T where
+theorem diagram_of_required {diameters : Prop} [Nontrivial V] (irr : (ordered ρ).IsIrreducible)
+    (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
+    (ns : ∀ i j, Chords.Required n i j diameters → ¬ Scalar (T i j)) :
+    Chords.Diagram n T diameters where
   cross i j a b ij jn ab bn nc := by
     by_contra no
     unfold Chords.Cross at no
@@ -40,8 +41,8 @@ theorem interval_diagram [Nontrivial V] (irr : (ordered ρ).IsIrreducible)
     exact congrArg Units.val (apart ρ.toHomUnits ab bn ij jn (by omega)).symm.eq
   moves i j h := by
     by_contra! none
-    apply ns
-    refine ⟨i,j,h.1,h.2.imp_left (fun e => le_of_eq e),scalar_of_interval_central ρ irr q _ ?_⟩
+    apply ns i j h
+    apply scalar_of_interval_central ρ irr q
     rintro g ⟨a,b,bn,eq⟩
     have same : g = Hexagon.loop w a (a+b) := by
       apply Subtype.ext
@@ -49,15 +50,15 @@ theorem interval_diagram [Nontrivial V] (irr : (ordered ρ).IsIrreducible)
     rw [same]
     exact (none a _ (by omega) bn).symm
 
-theorem reflections_of_nonscalar (irr : (ordered ρ).IsIrreducible)
-    (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
-    (dim : finrank ℂ V = 3) (big : 4 ≤ n) (ns : ¬ ScalarObstruction ρ) :
-    IntervalReflections ρ := by
-  rcases big.eq_or_lt with e|hn
-  · subst n
-    apply FourStrands.reflections ρ irr q dim
-    rintro ⟨i,j,h,k,l,s⟩
-    exact ns ⟨i,j,⟨h,k,l⟩,.inl (by decide),s⟩
+theorem interval_diagram [Nontrivial V] (irr : (ordered ρ).IsIrreducible)
+    (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g) (ns : ¬ ScalarObstruction ρ) :
+    Chords.Diagram n T :=
+  diagram_of_required ρ irr q fun i j h e =>
+    ns ⟨i,j,h.1,h.2.imp_left (fun t => t.1.le),e⟩
+
+theorem reflections_of_no_regular (irr : (ordered ρ).IsIrreducible)
+    (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g) (dim : finrank ℂ V = 3)
+    (avoid : ∀ i j, Chords.Proper n i j → ¬ Regular (T i j)) : IntervalReflections ρ := by
   let := Module.nontrivial_of_finrank_pos (show 0 < finrank ℂ V by omega)
   intro g hg
   have cycl := Reflection.quasi_cyclotomic ρ (q g (intervalGenerators_twist w hg))
@@ -90,10 +91,24 @@ theorem reflections_of_nonscalar (irr : (ordered ρ).IsIrreducible)
     apply Subtype.ext
     rw [loop_val (by omega) h,Nat.add_sub_cancel_left,e]
   by_contra bad
-  apply (interval_diagram ρ irr q ns).not_regular hn proper
+  apply avoid _ _ proper
+  dsimp only
   rw [← same]
   exact ⟨small_centralizer dim.le cycl bad,fun _ _ u v =>
     regular_commute dim.le cycl s bad u.symm v.symm⟩
+
+theorem reflections_of_nonscalar (irr : (ordered ρ).IsIrreducible)
+    (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
+    (dim : finrank ℂ V = 3) (big : 4 ≤ n) (ns : ¬ ScalarObstruction ρ) :
+    IntervalReflections ρ := by
+  rcases big.eq_or_lt with e|hn
+  · subst n
+    apply FourStrands.reflections ρ irr q dim
+    rintro ⟨i,j,h,k,l,s⟩
+    exact ns ⟨i,j,⟨h,k,l⟩,.inl (by decide),s⟩
+  let := Module.nontrivial_of_finrank_pos (show 0 < finrank ℂ V by omega)
+  exact reflections_of_no_regular ρ irr q dim fun _ _ h =>
+    (interval_diagram ρ irr q ns).not_regular hn h
 
 /-- For any coloring and any number of strands at least four, rank
 three needs no arithmetic test if every proper interval is nonscalar.

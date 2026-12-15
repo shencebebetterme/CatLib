@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Frobenius.ActiveIntervals
 public import CatLib.FusionCategory.Frobenius.AlgebraicCharacter
 public import CatLib.FusionCategory.Frobenius.FiniteCharacterTest
 public import CatLib.FusionCategory.Frobenius.NonscalarIntervals
@@ -42,7 +43,7 @@ def testWords : Set (List (stabilizer w)) :=
     (finrank ℂ V ≤ 3 → ¬ IntervalReflections ρ) ∧
     (finrank ℂ V ≤ 5 ∨ (finrank ℂ V).Prime → (OrderedCover.ordered ρ).IsIrreducible) ∧
     (n = 4 → finrank ℂ V ≠ 3) ∧ (5 ≤ n → finrank ℂ V = 3 → ScalarObstruction ρ) ∧
-    ¬ FiniteLineOrbit ρ}
+    (5 ≤ n → finrank ℂ V = 3 → Motion.Inactive ρ) ∧ ¬ FiniteLineOrbit ρ}
 
 omit [FiniteDimensional ℂ V] in
 theorem testWords_finite : (testWords ρ).Finite := by
@@ -80,6 +81,9 @@ theorem integralModel_iff_short (irr : ρ.IsIrreducible)
   have obstruction (hn : 5 ≤ n) (hd : finrank ℂ V = 3) : ScalarObstruction ρ := by
     by_contra ns
     exact residual hd.le (reflections_of_nonscalar ρ (pure (.inl (by omega))) q hd (by omega) ns)
+  have inactive (hn : 5 ≤ n) (hd : finrank ℂ V = 3) : Motion.Inactive ρ := by
+    by_contra active
+    exact residual hd.le (reflections_of_active ρ (pure (.inl (by omega))) q hd (by omega) line active)
   obtain ⟨F⟩ := configuration_trace_field ρ irr q rig
   rw [integralModel_iff_interval_traces ρ irr q]
   intro w' _ _ hw'
@@ -96,7 +100,7 @@ theorem integralModel_iff_short (irr : ρ.IsIrreducible)
         obtain ⟨u,hu,e⟩ := WordBound.repeat_word l m
         rw [← map_pow,← e]
         exact RankOneUpdate.trace_pair ρ p r prod u (fun g hg => cover g (hu g hg))
-      exact h l ⟨long,len,con,gen,⟨active,pair⟩,residual,pure,four,obstruction,line⟩ _ he
+      exact h l ⟨long,len,con,gen,⟨active,pair⟩,residual,pure,four,obstruction,inactive,line⟩ _ he
     push Not at active
     obtain ⟨x,hx,hc⟩ := active
     rw [constant_word con hx hc,map_pow] at he

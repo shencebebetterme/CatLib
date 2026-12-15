@@ -169,6 +169,13 @@ example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S
 #print axioms External.finite_image_of_finite_line
 #print axioms External.integralModel_of_finite_line
 #print axioms External.normal_prime
+#print axioms External.Motion.normal
+#print axioms External.Motion.adjacent
+#print axioms External.Motion.inactive_of_short
+#print axioms External.HexagonAction.not_regular
+#print axioms External.Motion.diameter
+#print axioms External.reflections_of_active
+#print axioms External.integralModel_rank_three_active
 #print axioms External.testWords_finite
 #print axioms External.integralModel_iff_short
 #print axioms External.integralModel_iff_local

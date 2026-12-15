@@ -54,7 +54,7 @@ theorem Diagram.not_regular (d : Diagram n D) (big : 5 ≤ n) (a : Proper n i j)
     by_contra move
     exact d.hits big a reg hk hu ku ne₁ move (miss _ _ _ hu le st.2.1 us ut)
       (same _ (miss _ _ _ hl le st.2.1 ls lt))
-  obtain ⟨b,c,bc,cn,move⟩ := d.moves s t ⟨st,.inl hn⟩
+  obtain ⟨b,c,bc,cn,move⟩ := d.moves s t ⟨st,.inl ⟨hn,trivial⟩⟩
   have active : ¬ Commute (D b c) (D i j) := fun h => move (reg.abelian _ _ fixed h)
   have crosses := d.cross _ _ _ _ le st.2.1 bc cn move
   unfold Cross at crosses

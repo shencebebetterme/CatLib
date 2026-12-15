@@ -72,18 +72,19 @@ def Proper (n i j : ℕ) := i+2 ≤ j ∧ j ≤ n ∧ j-i < n
 
 /-- In a polygon with more than six vertices only short diagonals
 are required to be nonscalar. -/
-def Required (n i j : ℕ) := Proper n i j ∧ (n = 5 ∨ j = i+2 ∨ j-i = n-1)
+def Required (n i j : ℕ) (diameters : Prop := True) :=
+  Proper n i j ∧ ((n = 5 ∧ diameters) ∨ j = i+2 ∨ j-i = n-1)
 
-structure Diagram (n : ℕ) (D : ℕ → ℕ → End ℂ V) : Prop where
+structure Diagram (n : ℕ) (D : ℕ → ℕ → End ℂ V) (diameters : Prop := True) : Prop where
   cross : ∀ i j a b, i ≤ j → j ≤ n → a ≤ b → b ≤ n →
     ¬ Commute (D i j) (D a b) → Cross i j a b
-  moves : ∀ i j, Required n i j → ∃ a b, a ≤ b ∧ b ≤ n ∧ ¬ Commute (D i j) (D a b)
+  moves : ∀ i j, Required n i j diameters → ∃ a b, a ≤ b ∧ b ≤ n ∧ ¬ Commute (D i j) (D a b)
 
 def left (n k : ℕ) := if k = 0 then 1 else if k = n then 0 else k-1
 def right (n k : ℕ) := if k = 0 then n else if k = n then n-1 else k+1
 
 variable {n i j : ℕ} {D : ℕ → ℕ → End ℂ V}
-    (d : Diagram n D) (big : 5 ≤ n) (a : Proper n i j)
+    {diameters : Prop} (d : Diagram n D diameters) (big : 5 ≤ n) (a : Proper n i j)
 local notation "S" => (fun k => D (left n k) (right n k))
 
 theorem short_proper (hn : 5 ≤ n) {k : ℕ} (hk : k ≤ n) : Proper n (left n k) (right n k) := by
@@ -91,13 +92,13 @@ theorem short_proper (hn : 5 ≤ n) {k : ℕ} (hk : k ≤ n) : Proper n (left n 
   split_ifs <;> omega
 
 theorem short_required (hn : 5 ≤ n) {k : ℕ} (hk : k ≤ n) :
-    Required n (left n k) (right n k) := by
+    Required n (left n k) (right n k) diameters := by
   refine ⟨short_proper hn hk,?_⟩
   unfold left right
   split_ifs <;> omega
 
 include d in
-theorem Diagram.nonscalar {s t : ℕ} (h : Required n s t) : ¬ Scalar (D s t) := by
+theorem Diagram.nonscalar {s t : ℕ} (h : Required n s t diameters) : ¬ Scalar (D s t) := by
   obtain ⟨u,v,_,_,ne⟩ := d.moves s t h
   rintro ⟨z,e⟩
   exact ne (e.symm ▸ (Commute.one_left (D u v)).smul_left z)

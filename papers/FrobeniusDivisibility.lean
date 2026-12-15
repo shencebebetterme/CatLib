@@ -41,8 +41,8 @@ connected support of lengths 3 through d² in rank d ≥ 3 on at least four stra
 excluding pairs covered by the rank-one perturbation argument. Only representations
 with no finite orbit of lines require testing. In rank three
 at least one interval twist must fail the scalar plus rank-one condition.
-A proper interval must also act by scalars. From six strands on this
-interval can be taken to cut off two marked points on the sphere.
+Some marked point has scalar motions, so a twist enclosing two
+neighboring marks acts by scalars.
 On four strands only ranks at least four remain.
 In prime rank or rank at most five, only irreducible pure restrictions remain.
 The chamber input tests the primitive equations on simple summands.
@@ -1562,6 +1562,13 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.finite_image_of_finite_line
 #check External.integralModel_of_finite_line
 #check External.normal_prime
+#check External.Motion.normal
+#check External.Motion.adjacent
+#check External.Motion.inactive_of_short
+#check External.HexagonAction.not_regular
+#check External.Motion.diameter
+#check External.reflections_of_active
+#check External.integralModel_rank_three_active
 #check External.testWords_finite
 #check External.integralModel_iff_short
 #check External.integralModel_iff_local

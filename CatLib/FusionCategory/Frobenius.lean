@@ -1,7 +1,9 @@
 module
 
+public import CatLib.FusionCategory.Frobenius.ActiveIntervals
 public import CatLib.FusionCategory.Frobenius.ActivePeriods
 public import CatLib.FusionCategory.Frobenius.AdaptedSection
+public import CatLib.FusionCategory.Frobenius.AdjacentMotion
 public import CatLib.FusionCategory.Frobenius.AdjointDual
 public import CatLib.FusionCategory.Frobenius.AdjointTrace
 public import CatLib.FusionCategory.Frobenius.AffineImage
@@ -396,6 +398,8 @@ public import CatLib.FusionCategory.Frobenius.GradedHomology
 public import CatLib.FusionCategory.Frobenius.GradedSource
 public import CatLib.FusionCategory.Frobenius.GradedTwist
 public import CatLib.FusionCategory.Frobenius.GroupTheoreticalBraids
+public import CatLib.FusionCategory.Frobenius.HexagonGenerators
+public import CatLib.FusionCategory.Frobenius.HexagonPrime
 public import CatLib.FusionCategory.Frobenius.HexagonRelations
 public import CatLib.FusionCategory.Frobenius.HexagonTriangle
 public import CatLib.FusionCategory.Frobenius.HighAdjoint
@@ -610,6 +614,7 @@ public import CatLib.FusionCategory.Frobenius.MixedTuple
 public import CatLib.FusionCategory.Frobenius.ModularPullback
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
 public import CatLib.FusionCategory.Frobenius.MotionLinks
+public import CatLib.FusionCategory.Frobenius.MotionNormal
 public import CatLib.FusionCategory.Frobenius.MotionTransport
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.NaturalPeriod
@@ -739,6 +744,7 @@ public import CatLib.FusionCategory.Frobenius.PresentedMoves
 public import CatLib.FusionCategory.Frobenius.PresentedNorm
 public import CatLib.FusionCategory.Frobenius.PresentedRows
 public import CatLib.FusionCategory.Frobenius.PresentedWords
+public import CatLib.FusionCategory.Frobenius.PrimeMotion
 public import CatLib.FusionCategory.Frobenius.PrimeOrbit
 public import CatLib.FusionCategory.Frobenius.ProductAverage
 public import CatLib.FusionCategory.Frobenius.ProductDisk
@@ -761,6 +767,7 @@ public import CatLib.FusionCategory.Frobenius.PureCrossings
 public import CatLib.FusionCategory.Frobenius.PureDualBounds
 public import CatLib.FusionCategory.Frobenius.PureDualLift
 public import CatLib.FusionCategory.Frobenius.PureGeometry
+public import CatLib.FusionCategory.Frobenius.PureMotion
 public import CatLib.FusionCategory.Frobenius.PurePeripheral
 public import CatLib.FusionCategory.Frobenius.PureStep
 public import CatLib.FusionCategory.Frobenius.PureTransfer
