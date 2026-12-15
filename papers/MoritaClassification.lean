@@ -5,6 +5,7 @@ public import CatLib.FusionRing.FibonacciAction.Braid
 public import papers.MoritaClassification.AlgebraX5
 public import papers.MoritaClassification.AlgebraX6
 public import papers.MoritaClassification.Braiding
+public import papers.MoritaClassification.Counting
 public import papers.MoritaClassification.DiagramExtension
 public import papers.MoritaClassification.DualRings
 public import papers.MoritaClassification.Endpoint
@@ -92,6 +93,19 @@ namespace CatLib.MoritaClassification
 #check Actions.hasLift_twenty_four
 #check Actions.equivalent_of_rank_twelve
 #check Actions.rank_twenty_four_iff_regular
+#check HeckeRules.actionRow_iff
+#check HeckeRules.actionRow_rank
+#check HeckeRules.fiber_algebra_iff
+#check Actions.Model.algebra_iso_sixteen
+#check Actions.Model.equivalent_iff_sixteen
+#check Actions.RankTen.root_column
+#check HeckeRules.algebra_iso_ten
+#check HeckeRules.unique_ten
+#check HeckeRules.unique_twelve
+#check HeckeRules.unique_sixteen
+#check HeckeRules.count_of_algebra
+#check HeckeRules.count_regular
+#check HeckeRules.count_modules
 #check Actions.based_automorphism_iff
 #check Actions.tensor_symmetry
 
