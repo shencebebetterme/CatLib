@@ -15,5 +15,6 @@ public import CatLib.NumberTheory.ShortFejerBounds
 public import CatLib.NumberTheory.TotalPositivity
 public import CatLib.NumberTheory.TraceLattice
 public import CatLib.NumberTheory.UltrametricDeterminant
+public import CatLib.NumberTheory.WittTrace
 
 /-! # Algebraic integers, cyclotomic fields and moment bounds -/

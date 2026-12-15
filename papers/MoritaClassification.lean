@@ -41,6 +41,11 @@ public import papers.MoritaClassification.Modular.Sign
 public import papers.MoritaClassification.Flat.Matrix
 public import papers.MoritaClassification.PrincipalBased
 public import papers.MoritaClassification.Flat.Project
+public import papers.MoritaClassification.Flat.Trees
+public import papers.MoritaClassification.Palcoux.Support
+public import papers.MoritaClassification.Palcoux.Descent
+public import papers.MoritaClassification.Flat.Frame
+public import papers.MoritaClassification.Flat.Coordinates
 public import papers.MoritaClassification.MinimumAlgebra
 public import papers.MoritaClassification.ModuleRanks
 public import papers.MoritaClassification.Obstructions
@@ -311,6 +316,17 @@ namespace CatLib.MoritaClassification
 #check Flat.Network.tri_checked
 #check Flat.Network.cap_checked
 #check Flat.Network.projected
+#check Connection.Regular.atRoot
+#check Connection.Regular.evRoot
+#check Flat.Layout.frame
+#check Flat.Layout.root_vector
+#check Flat.Layout.right_pair
+#check Palcoux.gram_based
+#check Palcoux.Data.column
+#check Palcoux.second
+#check Palcoux.third
+#check Palcoux.center_descent
+#check Palcoux.Modal.gamma_support
 #check Radix.zero
 #check Radix.grid
 #check AlgebraX5.Quad.pack_inj

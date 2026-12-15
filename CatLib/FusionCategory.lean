@@ -34,7 +34,8 @@ public import CatLib.FusionCategory.Center.MixedCharacter
 public import CatLib.FusionCategory.Center.TransferBlocks
 public import CatLib.FusionCategory.Center.RestrictionEigen
 public import CatLib.FusionCategory.Center.RestrictionExtension
-public import CatLib.FusionCategory.Connection.Entries
+public import CatLib.FusionCategory.Connection.Coordinates
+public import CatLib.FusionCategory.Connection.RightAction
 public import CatLib.FusionCategory.Connection.Transport
 public import CatLib.FusionCategory.Connection.Restriction
 public import CatLib.FusionCategory.Finiteness.InnerGram
@@ -79,6 +80,8 @@ public import CatLib.FusionCategory.Grading.NilpotentTower
 public import CatLib.FusionCategory.Grading.TwoPrimeNonintegral
 public import CatLib.FusionCategory.IndecomposablePresentation
 public import CatLib.FusionCategory.Indicators.Exponent
+public import CatLib.FusionCategory.Indicators.GroupedSpectrum
+public import CatLib.FusionCategory.Indicators.OddMultiplicity
 public import CatLib.FusionCategory.Indicators.ModularFormula
 public import CatLib.FusionCategory.Indicators.WindingArithmetic
 public import CatLib.FusionCategory.LocalModuleModularity

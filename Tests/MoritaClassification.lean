@@ -282,6 +282,17 @@ end
 #print axioms Flat.Network.tri_checked
 #print axioms Flat.Network.cap_checked
 #print axioms Flat.Network.projected
+#print axioms Connection.Regular.atRoot
+#print axioms Connection.Regular.evRoot
+#print axioms Flat.Layout.frame
+#print axioms Flat.Layout.root_vector
+#print axioms Flat.Layout.right_pair
+#print axioms Palcoux.gram_based
+#print axioms Palcoux.Data.column
+#print axioms Palcoux.second
+#print axioms Palcoux.third
+#print axioms Palcoux.center_descent
+#print axioms Palcoux.Modal.gamma_support
 #print axioms Radix.zero
 #print axioms Radix.grid
 #print axioms AlgebraX5.Quad.pack_inj
