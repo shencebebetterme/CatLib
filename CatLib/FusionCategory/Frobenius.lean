@@ -340,6 +340,7 @@ public import CatLib.FusionCategory.Frobenius.FacePrimitive
 public import CatLib.FusionCategory.Frobenius.FanExchange
 public import CatLib.FusionCategory.Frobenius.FanLeaf
 public import CatLib.FusionCategory.Frobenius.FanModel
+public import CatLib.FusionCategory.Frobenius.FanObstruction
 public import CatLib.FusionCategory.Frobenius.FanPosition
 public import CatLib.FusionCategory.Frobenius.FanProduct
 public import CatLib.FusionCategory.Frobenius.FanStep
@@ -902,6 +903,7 @@ public import CatLib.FusionCategory.Frobenius.SemisimpleBlocks
 public import CatLib.FusionCategory.Frobenius.SemisimpleDescent
 public import CatLib.FusionCategory.Frobenius.SeparateColumns
 public import CatLib.FusionCategory.Frobenius.SeparateRows
+public import CatLib.FusionCategory.Frobenius.SharpBoundary
 public import CatLib.FusionCategory.Frobenius.ShiftedCycles
 public import CatLib.FusionCategory.Frobenius.ShiftedTraces
 public import CatLib.FusionCategory.Frobenius.ShortEndpoints

@@ -27,7 +27,8 @@ local notation "v" => (fun i => (x i,(1 : ℂ)))
 section
 variable {G V : Type} [Group G] [AddCommGroup V] [Module ℂ V]
 
-def preservesKernel (ρ : Representation ℂ G V) (A : End ℂ V) : Subgroup G where
+def preservesKernel {W : Type} [AddCommGroup W] [Module ℂ W]
+    (ρ : Representation ℂ G V) (A : V →ₗ[ℂ] W) : Subgroup G where
   carrier := {g | ∀ z, A (ρ g z) = 0 ↔ A z = 0}
   one_mem' := by simp
   mul_mem' {g h} hg hh z := by
@@ -55,9 +56,11 @@ namespace WindowWitness
 variable (w : WindowWitness B β x)
 include w
 
-theorem kernel_packet {p q : S} (gap : CyclicGap p q) (A : End ℂ (B × ℂ)) (t u : S)
-    (zero : A (v t) = 0) (hit : A (v u) ≠ 0)
-    (keep : ∀ i, packetStep n r p q i ∈ preservesKernel (homogeneous β) A) : False := by
+theorem packet_span {W : Type} [AddCommGroup W] [Module ℂ W]
+    {p q : S} (gap : CyclicGap p q) (A : (B × ℂ) →ₗ[ℂ] W) (t : S)
+    (zero : A (v t) = 0)
+    (keep : ∀ i, packetStep n r p q i ∈ preservesKernel (homogeneous β) A) :
+    ∀ u, A u = 0 := by
   let N := packet n r p q
   have : N.Normal := packet_normal_next w.ok gap w.level
   have le : N ≤ preservesKernel (homogeneous β) A := by
@@ -85,11 +88,15 @@ theorem kernel_packet {p q : S} (gap : CyclicGap p q) (A : End ℂ (B × ℂ)) (
     change A (_, (1 : ℂ)) - A (x t,(1 : ℂ)) = 0 at e
     rw [← map_sub,Prod.mk_sub_mk,sub_self] at e
     exact e
-  have e : A (x u-x t,0) = 0 := show x u-x t ∈ L.toSubmodule by rw [top]; trivial
-  apply hit
-  exact (sub_eq_zero.mp (show A (v u) - A (v t) = 0 by
-    change A (x u,1) - A (x t,1) = 0
-    rw [← map_sub,Prod.mk_sub_mk,sub_self,e])).trans zero
+  rintro ⟨y,c⟩
+  have e : A (y-c • x t,0) = 0 := show y-c • x t ∈ L.toSubmodule by rw [top]; trivial
+  rw [show (y,c) = (y-c • x t,(0 : ℂ)) + c • v t by ext <;> simp,map_add,map_smul,e,zero,
+    smul_zero,add_zero]
+
+theorem kernel_packet {p q : S} (gap : CyclicGap p q) (A : End ℂ (B × ℂ)) (t u : S)
+    (zero : A (v t) = 0) (hit : A (v u) ≠ 0)
+    (keep : ∀ i, packetStep n r p q i ∈ preservesKernel (homogeneous β) A) : False :=
+  hit (w.packet_span gap A t zero keep _)
 
 theorem moves_homogeneous {a b c d : S} (ab : Gap a b) (bc : Gap b c) (cd : Gap c d) :
     T b d ∉ preservesKernel (homogeneous β) (F a c) ∧

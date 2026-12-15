@@ -54,7 +54,7 @@ no proper interval twist is scalar.
 The chamber input tests the primitive equations on simple summands.
 Independent boundary tests in rank d require 6 ≤ s ≤ d active marks.
 Consequently ordered forms suffice through coefficient rank five.
-Nested cuts give the stronger bound 2s ≤ d+6.
+Nested cuts give 2s ≤ d+6, improved to 2s ≤ d+5 when s ≥ 7.
 On any four consecutive marks, at least one of the two
 crossing short twists must have fixed-space
 codimension at least two. Each of the two twists must move the fixed space of the other.
@@ -1483,6 +1483,9 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Chord.WindowWitness.shrink_right
 #check External.Chord.WindowWitness.interval_count
 #check External.boundary_intervals
+#check External.Chord.WindowWitness.opposite_packet
+#check External.Chord.WindowWitness.strict_interval_count
+#check External.boundary_strict_intervals
 #check External.Chord.WindowWitness.arc_bound
 #check External.Chord.WindowWitness.two_arcs
 #check External.Chord.WindowWitness.diagonal_rank
