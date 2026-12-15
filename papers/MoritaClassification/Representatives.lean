@@ -2,6 +2,7 @@ module
 
 public import papers.MoritaClassification.Representatives.Endpoints
 public import papers.MoritaClassification.Representatives.Odd
+public import papers.MoritaClassification.TableExchange
 
 /-! # Categorical representatives in Table 1
 
@@ -27,7 +28,8 @@ variable {C : Type} [Category.{0} C] [FusionCategory ℂ C]
 
 /-- The labeling by module rank together with witnesses for all the
 bimodule representatives. At ranks eight and sixteen the two choices
-of adjacent parabolic yield the same tensor class. -/
+of adjacent parabolic yield the same tensor class. The last clause
+specifies the permutation of module classes in the caption. -/
 def TableRepresentatives (H : HeckeRules C) (P : Type) [Category.{0} P]
     [FusionCategory ℂ P] : Prop :=
   ∃ e : Row ≃ ↥(moritaClass ℂ C),
@@ -45,7 +47,8 @@ def TableRepresentatives (H : HeckeRules C) (P : Type) [Category.{0} P]
     EndpointRepresentative H (e .r12).val ∧
     OddRepresentative H .first (e .r16).val ∧
     OddRepresentative H .last (e .r16).val ∧
-    (e .r24).val = (⟨C⟩ : FusionModel.{0,0,0} ℂ).tensorClass
+    (e .r24).val = (⟨C⟩ : FusionModel.{0,0,0} ℂ).tensorClass ∧
+    EndpointExchange H
 
 variable (H : HeckeRules C)
 
@@ -98,7 +101,7 @@ theorem table_representatives (p : HeckeCenter P) (seven : NoncommutativeSeven P
       (by decide +kernel) rfl (by decide +kernel),
     (induced H rows hn .last 4 .r16' .r16 rfl g (by decide +kernel)).odd H 13 (by decide)
       (by decide +kernel) rfl (by decide +kernel),
-    Representatives.regular H rows⟩
+    Representatives.regular H rows,h.table_exchange H hm classification⟩
   rw [(rows .r4 (moduleClass N)).mpr hn.natCard.symm]
   exact rep
 

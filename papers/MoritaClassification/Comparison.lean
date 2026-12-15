@@ -75,4 +75,36 @@ theorem theorem1_2 :
   exact HeckeCenter.theorem1_2_of_cells H pu A P.odd.partner a P.seven
     (P.cells6 J) P.odd.partner_morita (P.dual_seven a P.seven)
 
+include J positive H pu in
+/-- Among the noncommutative rank-seven categories, membership in
+the Hecke Morita class characterizes the principal tensor class.
+In particular, two positive realizations of the principal presentation
+give linearly tensor equivalent categories. -/
+theorem Principal.recognize_even (D : FusionModel.{0,0,0} ℂ)
+    (d : NoncommutativeSeven D.carrier) :
+    AreCategoricallyMoritaEquivalent.{0,0} ℂ C D.carrier ↔
+      ∃ e : A.carrier ≌ D.carrier, e.functor.Linear ℂ ∧ Nonempty e.functor.Monoidal := by
+  have b := (theorem1_2 P J positive H pu).1
+  constructor
+  · intro q
+    obtain ⟨a⟩ := P.exceptional_center positive
+    obtain ⟨h,M,_,hm,⟨t⟩⟩ := a.comparison_at_two H b P.seven
+    obtain ⟨F,⟨mon⟩,add,lin,eq,swap⟩ := H.reversing_of_positive pu
+    exact h.even_parts H swap hm A D t (b.trans q) d.1 d.2
+  · rintro ⟨e,lin,⟨mon⟩⟩
+    exact b.symm.trans (areCategoricallyMoritaEquivalent_of_tensorEquivalence e)
+
+include J positive in
+/-- Independence of the choice of either realization and of the
+ambient categories in which the two connections are given. -/
+theorem Principal.equivalent {D : FusionModel.{0,0,0} ℂ} (Q : Principal D)
+    {E : Type*} [Category* E] [Preadditive E] [Linear ℂ E] [IsIdempotentComplete E]
+    {W : Horizontal.Vertex → E} {F : E ⥤ E} [F.Additive] [F.Linear ℂ]
+    {f : Connection.Vertical W F Horizontal.edge}
+    {R : D.carrier ⥤ E ⥤ E} [R.LaxMonoidal]
+    (K : Horizontal.Corner f (fun i => (Q.e i).rep) R) (p : IsPseudoUnitary D.carrier) :
+    ∃ e : A.carrier ≌ D.carrier, e.functor.Linear ℂ ∧ Nonempty e.functor.Monoidal := by
+  obtain ⟨M,_,⟨H⟩,pu⟩ := P.hecke_dual J positive
+  exact (P.recognize_even J positive H pu D Q.seven).mp (theorem1_2 Q K p H pu).1.symm
+
 end CatLib.MoritaClassification
