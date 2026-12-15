@@ -1432,6 +1432,13 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.RankTwo.span_of_periodic_pairs
 #check Constituent.stableSpan_of_periodic_pairs
 #check External.stableSpan_rank_two
+#check External.stableSpan_rank_two_quasi
+#check Constituent.integral_sandwich
+#check Constituent.StableSpan.integral_coordinates
+#check External.integralModel_iff_stableSpan
+#check External.integralModel_rank_two
+#check External.rigid_iff_rank_three
+#check External.esnaultGroechenig_iff_rank_three
 #check Sphere.configuration_iff_rank_three
 -- Esnault–Groechenig [7, Theorem 1.1 and Remark 2.4], as used in §4.4.
 #check External.EsnaultGroechenig

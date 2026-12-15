@@ -1,10 +1,10 @@
 module
 
-public import CatLib.FusionCategory.Frobenius.RankTwoSpan
+public import CatLib.FusionCategory.Frobenius.QuasiTwists
 
 /-! # Spanning groups for finite extensions
 
-A module stable under periodic generators is also stable under their
+A module stable under quasi-unipotent generators is also stable under their
 inverses. The sum of its translates over the finite coset space then
 works for the whole group.
 -/
@@ -50,32 +50,47 @@ theorem stableSpan_of_kernel (q : G →* H) (L : Submodule ℤ V) (fg : L.FG)
   rw [← End.mul_apply,← map_mul]
   exact move _ _ hx
 
-private theorem stable_inverse {g : G} {L : Submodule ℤ V} (p : Periodic ρ g)
+private theorem stable_inverse {g : G} {L : Submodule ℤ V} (p : QuasiUnipotent ρ g)
     (h : ∀ v ∈ L, ρ g v ∈ L) : ∀ v ∈ L, ρ g⁻¹ v ∈ L := by
-  obtain ⟨k,hk,e⟩ := p
-  have eq : ρ g⁻¹ = ρ (g^(k-1)) := by
-    calc
-      _ = ρ (g^k) * ρ g⁻¹ := by rw [e,one_mul]
-      _ = _ := by
-        rw [← map_mul,show g^k = g^(k-1)*g from by rw [← pow_succ,Nat.sub_add_cancel hk],
-          mul_inv_cancel_right]
-  rw [eq]
+  obtain ⟨k,hk,⟨n,e⟩⟩ := p
+  have pow (v) (hv : v ∈ L) (m : ℕ) : ρ (g^m) v ∈ L := by
+    induction m with
+    | zero => simpa only [pow_zero,map_one,End.one_apply]
+    | succ m ih => rw [pow_succ',map_mul,End.mul_apply]; exact h _ ih
+  let A := ρ (g^k)
+  have step (m : ℕ) (x : V) (hx : A x ∈ L) (nil : ((A-1)^m) x = 0) : x ∈ L := by
+    induction m generalizing x with
+    | zero =>
+      rw [pow_zero,End.one_apply] at nil
+      rw [nil]; exact L.zero_mem
+    | succ m ih =>
+      rw [pow_succ,End.mul_apply] at nil
+      have mem : A ((A-1) x) ∈ L := by
+        rw [LinearMap.sub_apply,End.one_apply,map_sub]
+        exact L.sub_mem (pow _ hx k) hx
+      have sub := ih _ mem nil
+      rw [LinearMap.sub_apply,End.one_apply] at sub
+      simpa only [sub_sub_cancel] using L.sub_mem hx sub
   intro v hv
-  suffices ∀ m : ℕ, ρ (g^m) v ∈ L from this _
-  intro m
-  induction m with
-  | zero => simpa only [pow_zero,map_one,End.one_apply]
-  | succ m ih => rw [pow_succ',map_mul,End.mul_apply]; exact h _ ih
+  apply step n
+  · change ρ (g^k) (ρ g⁻¹ v) ∈ L
+    rw [← End.mul_apply,← map_mul,show g^k = g^(k-1)*g from by rw [← pow_succ,Nat.sub_add_cancel hk],
+      mul_inv_cancel_right]
+    exact pow v hv _
+  · unfold A
+    rw [e]; rfl
 
-theorem stableSpan_of_periodic_pairs [FiniteDimensional ℂ V] (d : finrank ℂ V = 2)
+theorem stableSpan_of_quasi_pairs [FiniteDimensional ℂ V] (d : finrank ℂ V = 2)
     (q : G →* H) {s : Set G} (fin : s.Finite) (gen : q.ker ≤ Subgroup.closure s)
-    (p : ∀ g ∈ s, Periodic ρ g) (pairs : ∀ g ∈ s, ∀ k ∈ s, Periodic ρ (g*k)) :
+    (p : ∀ g ∈ s, QuasiUnipotent ρ g) (pairs : ∀ g ∈ s, ∀ k ∈ s, QuasiUnipotent ρ (g*k)) :
     StableSpan ρ := by
-  obtain ⟨L,fg,full,h⟩ := RankTwo.span_of_periodic_pairs d (ρ '' s) (fin.image ρ)
-    (by rintro _ ⟨g,hg,rfl⟩; simpa only [Periodic,map_pow] using p g hg)
+  obtain ⟨L,fg,full,h⟩ := RankTwo.span_of_integral_pairs d (ρ '' s) (fin.image ρ)
+    (by rintro _ ⟨g,hg,rfl⟩; exact (p g hg).trace)
+    (by rintro _ ⟨g,hg,rfl⟩; exact (p g hg).det_two d)
     (by
       rintro _ ⟨g,hg,rfl⟩ _ ⟨k,hk,rfl⟩
-      simpa only [Periodic,map_pow,map_mul] using pairs g hg k hk)
+      rw [← map_mul]
+      exact (pairs g hg k hk).trace)
   apply stableSpan_of_kernel ρ q L fg full
   let P (g : G) := ∀ v ∈ L, ρ g v ∈ L
   have mul (g k) (hg : P g) (hk : P k) : P (g * k) := by
@@ -92,5 +107,12 @@ theorem stableSpan_of_periodic_pairs [FiniteDimensional ℂ V] (d : finrank ℂ 
   | one => simp [P]
   | mul x y _ _ a b => rw [mul_inv_rev]; exact ⟨mul _ _ a.1 b.1,mul _ _ b.2 a.2⟩
   | inv x _ a => rw [inv_inv]; exact a.symm
+
+theorem stableSpan_of_periodic_pairs [FiniteDimensional ℂ V] (d : finrank ℂ V = 2)
+    (q : G →* H) {s : Set G} (fin : s.Finite) (gen : q.ker ≤ Subgroup.closure s)
+    (p : ∀ g ∈ s, Periodic ρ g) (pairs : ∀ g ∈ s, ∀ k ∈ s, Periodic ρ (g*k)) :
+    StableSpan ρ :=
+  stableSpan_of_quasi_pairs ρ d q fin gen (fun g h => (p g h).quasiUnipotent)
+    (fun g h k l => (pairs g h k l).quasiUnipotent)
 
 end CatLib.Frobenius.Constituent

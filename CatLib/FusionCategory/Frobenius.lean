@@ -388,8 +388,11 @@ public import CatLib.FusionCategory.Frobenius.InductionComponent
 public import CatLib.FusionCategory.Frobenius.InductionLink
 public import CatLib.FusionCategory.Frobenius.InductionRestriction
 public import CatLib.FusionCategory.Frobenius.InertiaPrimitive
+public import CatLib.FusionCategory.Frobenius.IntegralCoordinates
+public import CatLib.FusionCategory.Frobenius.IntegralDescent
 public import CatLib.FusionCategory.Frobenius.IntegralMinor
 public import CatLib.FusionCategory.Frobenius.IntegralPolarization
+public import CatLib.FusionCategory.Frobenius.IntegralSandwich
 public import CatLib.FusionCategory.Frobenius.IntegralSums
 public import CatLib.FusionCategory.Frobenius.IntegralTensors
 public import CatLib.FusionCategory.Frobenius.IntervalArtin
@@ -674,6 +677,7 @@ public import CatLib.FusionCategory.Frobenius.PureGeometry
 public import CatLib.FusionCategory.Frobenius.PureStep
 public import CatLib.FusionCategory.Frobenius.PureTransfer
 public import CatLib.FusionCategory.Frobenius.RadialPolynomial
+public import CatLib.FusionCategory.Frobenius.QuasiTwists
 public import CatLib.FusionCategory.Frobenius.RankOneModel
 public import CatLib.FusionCategory.Frobenius.RankTwoConfiguration
 public import CatLib.FusionCategory.Frobenius.RankTwoSpan

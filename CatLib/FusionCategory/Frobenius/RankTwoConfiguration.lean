@@ -2,12 +2,13 @@ module
 
 public import CatLib.FusionCategory.Frobenius.FiniteExtensionSpan
 public import CatLib.FusionCategory.Frobenius.IntervalGeneration
+public import CatLib.FusionCategory.Frobenius.IntegralDescent
 public import CatLib.FusionCategory.Frobenius.CyclicPeripheral
 
 /-! # Rank-two integrality on colored configurations
 
 Two interval twists either commute or have a product conjugate to
-one covered by the overlap identity. Thus finite order on disk twists
+one covered by the overlap identity. Thus quasi-unipotence on disk twists
 suffices for a stable spanning group in rank two, in every degree.
 No rigidity, irreducibility or determinant assumption is needed.
 -/
@@ -72,17 +73,58 @@ private theorem generates :
   obtain ⟨x,hx,e⟩ := le (show g.val ∈ (endpointPerm n).ker from hg)
   exact (Subtype.ext e : x = g) ▸ hx
 
-theorem stableSpan_rank_two {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+theorem stableSpan_rank_two_quasi {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     (ρ : Representation ℂ (stabilizer w) V) (d : Module.finrank ℂ V = 2)
-    (period : ∀ b ∈ twists (stabilizer w), Periodic ρ b) : StableSpan ρ := by
-  apply stableSpan_of_periodic_pairs ρ d _ (generators_finite w) (generates w)
+    (period : ∀ b ∈ twists (stabilizer w), QuasiUnipotent ρ b) : StableSpan ρ := by
+  apply stableSpan_of_quasi_pairs ρ d _ (generators_finite w) (generates w)
   · rintro g ⟨i,l,h,e⟩
     exact period g (show DiskTwist g.val by rw [← e]; exact interval_twist n i l h)
   rintro g ⟨i,l,h,e⟩ k ⟨j,m,b,f⟩
   have prod : TwistProduct (g*k).val := by
     rw [Subgroup.coe_mul,← e,← f]
     exact interval_pair h b
-  exact periodic_product period prod
+  exact quasi_product period prod
+
+theorem stableSpan_rank_two {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    (ρ : Representation ℂ (stabilizer w) V) (d : Module.finrank ℂ V = 2)
+    (p : ∀ b ∈ twists (stabilizer w), Periodic ρ b) : StableSpan ρ :=
+  stableSpan_rank_two_quasi w ρ d (fun b hb => (p b hb).quasiUnipotent)
+
+theorem integralModel_rank_two {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    (ρ : Representation ℂ (stabilizer w) V) (d : Module.finrank ℂ V = 2)
+    (irr : ρ.IsIrreducible) (p : ∀ b ∈ twists (stabilizer w), QuasiUnipotent ρ b) :
+    IntegralModel ρ :=
+  integralModel_of_stableSpan irr (stableSpan_rank_two_quasi w ρ d p)
+
+/-- The original arithmetic statement restricted to ranks at least three. -/
+def RigidFromRankThree {G : Type} [Group G] (X : Compactification G) : Prop :=
+  ∀ {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    (ρ : Representation ℂ G V), 3 ≤ Module.finrank ℂ V → ρ.IsIrreducible →
+    (Set.range fun g => LinearMap.det (ρ g)).Finite →
+    (∀ L ∈ X.neighborhoods, ∀ g ∈ L, QuasiUnipotent ρ g) →
+    X.middle (Rep.of (traceZero ρ).toRepresentation) = ⊥ → IntegralModel ρ
+
+theorem rigid_iff_rank_three (X : Compactification (stabilizer w))
+    (per : Peripheral w X.neighborhoods) : RigidIntegrality X ↔ RigidFromRankThree X := by
+  rw [rigidIntegrality_iff]
+  constructor
+  · intro h V _ _ _ ρ d
+    exact h ρ (by omega)
+  intro h V _ _ _ ρ d irr det q z
+  rcases le_or_gt 3 (Module.finrank ℂ V) with hi|lo
+  · exact h ρ hi irr det q z
+  apply integralModel_rank_two w ρ (by omega) irr
+  intro b hb
+  obtain ⟨L,hL,mem⟩ := per.transverse b hb
+  exact q L hL b mem
+
+theorem esnaultGroechenig_iff_rank_three : EsnaultGroechenig ↔
+    ∀ {J : Type 1} {m : ℕ}, 3 ≤ m → ∀ u : Fin m → J,
+      ∃ X : Compactification (stabilizer u), Peripheral u X.neighborhoods ∧ RigidFromRankThree X := by
+  rw [esnaultGroechenig_iff]
+  refine forall_congr' fun J => forall_congr' fun m => forall_congr' fun _ =>
+    forall_congr' fun u => exists_congr fun X => and_congr_right fun per => ?_
+  exact (rigidIntegrality_iff X).symm.trans (rigid_iff_rank_three u X per)
 
 end External
 
