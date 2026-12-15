@@ -20,7 +20,7 @@ set_option maxHeartbeats 500000
 
 variable {G V : Type} [Group G] [AddCommGroup V] [Module ℂ V] {ρ : Representation ℂ G V}
 
-private theorem orbit_span (irr : ρ.IsIrreducible) {x : V} (ne : x ≠ 0) :
+theorem irreducible_orbit_span (irr : ρ.IsIrreducible) {x : V} (ne : x ≠ 0) :
     Submodule.span ℂ (Set.range fun g => ρ g x) = ⊤ := by
   let P : Subrepresentation ρ := {
     toSubmodule := Submodule.span ℂ (Set.range fun g => ρ g x)
@@ -52,7 +52,7 @@ private theorem dual_coordinates (irr : ρ.IsIrreducible) (f : Module.Dual ℂ V
       apply Submodule.span_le.mpr
       rintro _ ⟨g,rfl⟩
       exact h (F g) (Set.mem_range_self g)
-    rw [orbit_span irr hx] at le
+    rw [irreducible_orbit_span irr hx] at le
     exact ne (LinearMap.ker_eq_top.mp (top_unique le))
   obtain ⟨ι,a,_,eq,li⟩ := exists_linearIndependent' ℂ F
   let b := Basis.mk li (eq.trans full).ge
@@ -83,7 +83,7 @@ theorem StableSpan.integral_coordinates (h : StableSpan ρ) (irr : ρ.IsIrreduci
     apply Submodule.span_le.mpr
     rintro _ ⟨g,rfl⟩
     exact stable g _ (t v hv)
-  refine ⟨ι,fi,e,L,fg.of_le le,top_unique ((orbit_span irr nz).ge.trans
+  refine ⟨ι,fi,e,L,fg.of_le le,top_unique ((irreducible_orbit_span irr nz).ge.trans
     (Submodule.span_mono (Submodule.subset_span (R := ℤ)))),?_,?_⟩
   · intro g
     change L ≤ L.comap ((ρ g).restrictScalars ℤ)

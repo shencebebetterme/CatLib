@@ -3,6 +3,7 @@ module
 public import CatLib.FusionCategory.Frobenius.AlgebraicCharacter
 public import CatLib.FusionCategory.Frobenius.FiniteCharacterTest
 public import CatLib.FusionCategory.Frobenius.NonscalarIntervals
+public import CatLib.FusionCategory.Frobenius.PrimeOrbit
 public import CatLib.FusionCategory.Frobenius.RigidFour
 public import CatLib.FusionCategory.Frobenius.RigidTriple
 public import CatLib.FusionCategory.Frobenius.TraceDenominators
@@ -40,7 +41,8 @@ def testWords : Set (List (stabilizer w)) :=
     (∀ g ∈ l, g ∈ intervalGenerators w) ∧ NeedsTrace ρ l ∧
     (finrank ℂ V ≤ 3 → ¬ IntervalReflections ρ) ∧
     (finrank ℂ V ≤ 5 ∨ (finrank ℂ V).Prime → (OrderedCover.ordered ρ).IsIrreducible) ∧
-    (n = 4 → finrank ℂ V ≠ 3) ∧ (5 ≤ n → finrank ℂ V = 3 → ScalarObstruction ρ)}
+    (n = 4 → finrank ℂ V ≠ 3) ∧ (5 ≤ n → finrank ℂ V = 3 → ScalarObstruction ρ) ∧
+    ¬ FiniteLineOrbit ρ}
 
 omit [FiniteDimensional ℂ V] in
 theorem testWords_finite : (testWords ρ).Finite := by
@@ -59,6 +61,9 @@ theorem integralModel_iff_short (irr : ρ.IsIrreducible)
   refine ⟨fun h l _ μ he => isIntegral_eigenvalue_of_integral_traces (ρ l.prod)
     (fun m _ => by rw [← map_pow]; exact h.stableSpan.character _) he,?_⟩
   intro h
+  by_cases line : FiniteLineOrbit ρ
+  · let := stabilizer_fg w
+    exact integralModel_of_finite_line ρ irr q rig line
   by_cases residual : finrank ℂ V ≤ 3 → ¬ IntervalReflections ρ
   case neg =>
     push Not at residual
@@ -91,7 +96,7 @@ theorem integralModel_iff_short (irr : ρ.IsIrreducible)
         obtain ⟨u,hu,e⟩ := WordBound.repeat_word l m
         rw [← map_pow,← e]
         exact RankOneUpdate.trace_pair ρ p r prod u (fun g hg => cover g (hu g hg))
-      exact h l ⟨long,len,con,gen,⟨active,pair⟩,residual,pure,four,obstruction⟩ _ he
+      exact h l ⟨long,len,con,gen,⟨active,pair⟩,residual,pure,four,obstruction,line⟩ _ he
     push Not at active
     obtain ⟨x,hx,hc⟩ := active
     rw [constant_word con hx hc,map_pow] at he

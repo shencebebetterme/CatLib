@@ -38,7 +38,8 @@ open External in
 /-- The arithmetic input bounds traces of powers at finitely many primes,
 with a multiplier for each prime and word. It tests positive interval words with
 connected support of lengths 3 through d² in rank d ≥ 3 on at least four strands,
-excluding pairs covered by the rank-one perturbation argument. In rank three
+excluding pairs covered by the rank-one perturbation argument. Only representations
+with no finite orbit of lines require testing. In rank three
 at least one interval twist must fail the scalar plus rank-one condition.
 A proper interval must also act by scalars. From six strands on this
 interval can be taken to cut off two marked points on the sphere.
@@ -1558,6 +1559,9 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check RankOneUpdate.Chords.Diagram.not_regular
 #check External.reflections_of_nonscalar
 #check External.integralModel_rank_three_nonscalar
+#check External.finite_image_of_finite_line
+#check External.integralModel_of_finite_line
+#check External.normal_prime
 #check External.testWords_finite
 #check External.integralModel_iff_short
 #check External.integralModel_iff_local

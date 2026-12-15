@@ -228,6 +228,7 @@ public import CatLib.FusionCategory.Frobenius.DiagonalCharacters
 public import CatLib.FusionCategory.Frobenius.DiagonalComparison
 public import CatLib.FusionCategory.Frobenius.DiagonalDisk
 public import CatLib.FusionCategory.Frobenius.DiagonalInterval
+public import CatLib.FusionCategory.Frobenius.DiagonalLog
 public import CatLib.FusionCategory.Frobenius.DiagonalMonomials
 public import CatLib.FusionCategory.Frobenius.DiagonalWords
 public import CatLib.FusionCategory.Frobenius.DiagramCriterion
@@ -569,6 +570,7 @@ public import CatLib.FusionCategory.Frobenius.LocalTracePseudoUnitary
 public import CatLib.FusionCategory.Frobenius.LocalTraceRegular
 public import CatLib.FusionCategory.Frobenius.LocalTraceRestriction
 public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
+public import CatLib.FusionCategory.Frobenius.LogCharacter
 public import CatLib.FusionCategory.Frobenius.LongChord
 public import CatLib.FusionCategory.Frobenius.MarkBlocks
 public import CatLib.FusionCategory.Frobenius.MarkCentral
@@ -614,6 +616,7 @@ public import CatLib.FusionCategory.Frobenius.NaturalPeriod
 public import CatLib.FusionCategory.Frobenius.NeighborTwists
 public import CatLib.FusionCategory.Frobenius.NilpotentConnection
 public import CatLib.FusionCategory.Frobenius.NonscalarIntervals
+public import CatLib.FusionCategory.Frobenius.NormalCocycle
 public import CatLib.FusionCategory.Frobenius.NormalRestriction
 public import CatLib.FusionCategory.Frobenius.NormalizedBoundary
 public import CatLib.FusionCategory.Frobenius.NormalizedVertices
@@ -736,6 +739,7 @@ public import CatLib.FusionCategory.Frobenius.PresentedMoves
 public import CatLib.FusionCategory.Frobenius.PresentedNorm
 public import CatLib.FusionCategory.Frobenius.PresentedRows
 public import CatLib.FusionCategory.Frobenius.PresentedWords
+public import CatLib.FusionCategory.Frobenius.PrimeOrbit
 public import CatLib.FusionCategory.Frobenius.ProductAverage
 public import CatLib.FusionCategory.Frobenius.ProductDisk
 public import CatLib.FusionCategory.Frobenius.ProductLift
@@ -956,6 +960,7 @@ public import CatLib.FusionCategory.Frobenius.ValuedRational
 public import CatLib.FusionCategory.Frobenius.ValuedSpecialization
 public import CatLib.FusionCategory.Frobenius.ValuedUltrapower
 public import CatLib.FusionCategory.Frobenius.ValuedWindows
+public import CatLib.FusionCategory.Frobenius.VirtualDiagonal
 public import CatLib.FusionCategory.Frobenius.WordAttachment
 public import CatLib.FusionCategory.Frobenius.WordBall
 public import CatLib.FusionCategory.Frobenius.WordContext
