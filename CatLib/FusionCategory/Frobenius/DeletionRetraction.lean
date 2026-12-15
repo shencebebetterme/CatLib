@@ -40,7 +40,10 @@ structure Retraction (w : Fin 4 → I) (j : Sheet) where
   send_disk : ∀ g : stabilizer w, DiskTwist g.val →
     ∃ h : stabilizer u, DiskTwist h.val ∧ ∃ m : ℕ, p g = h^m
   square : ∀ g, p g = 1 → endpointPerm 4 g.val ^ 2 = 1
-  kernel : ∀ g, p g = 1 → endpointPerm 4 g.val = 1 → cut g.val j = 1
+  cut_kernel : ∀ g, p g = 1 → cut g.val j = 1
+
+theorem Retraction.kernel {j : Sheet} (r : Retraction w j) (g : stabilizer w)
+    (hg : r.p g = 1) (_ : endpointPerm 4 g.val = 1) : cut g.val j = 1 := r.cut_kernel g hg
 
 theorem retract {j : Sheet} (h : ∀ g : stabilizer w, act g.val j = j) :
     Nonempty (Retraction w j) := by
@@ -77,9 +80,9 @@ theorem retract {j : Sheet} (h : ∀ g : stabilizer w, act g.val j = j) :
     have b : endpointPerm 4 t⁻¹ * endpointPerm 4 g.val ^ 2 * (endpointPerm 4 t⁻¹)⁻¹ = 1 := by
       rw [← conj_pow,map_inv,inv_inv]; exact sq
     exact (MulAut.conj (endpointPerm 4 t⁻¹)).injective (b.trans (map_one _).symm)
-  intro g hg pg
+  intro g hg
   have b : cut (t⁻¹*g.val*t) k = 1 := congrArg Subtype.val hg
-  rw [cut_mul,cut_mul,act_pure pg,cut_inv,← act_mul,inv_mul_cancel,act_pure (map_one _),a] at b
+  rw [cut_mul,cut_mul,a,h g,cut_inv,← a,← act_mul,inv_mul_cancel,act_pure (map_one _),a] at b
   exact (MulAut.conj (cut t k)⁻¹).injective (by
     rw [map_one,MulAut.conj_apply,inv_inv]
     exact b)

@@ -3,7 +3,7 @@ module
 public import CatLib.FusionCategory.Frobenius.DeletionFixed
 public import CatLib.FusionCategory.Frobenius.DeletionRetraction
 
-/-! # Scalar action of the kernel in rank three -/
+/-! # Scalar action of the kernel in odd rank -/
 
 @[expose] public section
 noncomputable section
@@ -27,13 +27,13 @@ theorem scalar_of_trivial (irr : (ordered ρ).IsIrreducible)
   intro x _
   exact ((fix_iff ρ g (ρ x)).mp (by rw [e]; rfl)).symm
 
-theorem commute_three (dim : finrank ℂ V = 3) (g h : stabilizer w)
+theorem commute_odd (dim : Odd (finrank ℂ V)) (g h : stabilizer w)
     (sq : adjoint ρ (g^2) = 1) (c : Scalar (ρ (g*h*g⁻¹*h⁻¹))) :
     Commute (ρ g) (ρ h) := by
   obtain ⟨t,e⟩ := c
-  have cube : t^3 = 1 := by
+  have power : t^(finrank ℂ V) = 1 := by
     have d := congrArg LinearMap.det e
-    rw [LinearMap.det_smul,dim,map_one,mul_one] at d
+    rw [LinearMap.det_smul,map_one,mul_one] at d
     rw [← d]
     let χ := LinearMap.det.comp ρ
     change χ (g*h*g⁻¹*h⁻¹) = 1
@@ -54,12 +54,18 @@ theorem commute_three (dim : finrank ℂ V = 3) (g h : stabilizer w)
     have u := congrArg (fun X : M => X * ρ h⁻¹) v
     rw [smul_mul_assoc,← map_mul,mul_inv_cancel,map_one] at u
     exact (smul_left_injective ℂ (one_ne_zero : (1 : M) ≠ 0)) (u.trans (one_smul ℂ _).symm)
-  rw [show (3 : ℕ) = 2+1 from rfl,pow_succ,square,one_mul] at cube
-  exact (fix_iff ρ g _).mp (act.trans (by rw [cube,one_smul]))
+  obtain ⟨k,hk⟩ := dim
+  rw [hk,pow_succ,pow_mul,square,one_pow,one_mul] at power
+  exact (fix_iff ρ g _).mp (act.trans (by rw [power,one_smul]))
 
-theorem kernel_scalar (irr : (ordered ρ).IsIrreducible)
+theorem commute_three (dim : finrank ℂ V = 3) (g h : stabilizer w)
+    (sq : adjoint ρ (g^2) = 1) (c : Scalar (ρ (g*h*g⁻¹*h⁻¹))) :
+    Commute (ρ g) (ρ h) :=
+  commute_odd ρ (by rw [dim]; exact ⟨1,rfl⟩) g h sq c
+
+theorem kernel_scalar_odd (irr : (ordered ρ).IsIrreducible)
     (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
-    (dim : finrank ℂ V = 3) {j : Sheet} {f : P →* (End ℂ M)ˣ}
+    (dim : Odd (finrank ℂ V)) {j : Sheet} {f : P →* (End ℂ M)ˣ}
     (fac : ∀ t : Pure w, adjoint ρ t.val = f (restrictPure w j t)) (r : Retraction w j)
     (g : stabilizer w) (hg : r.p g = 1) : Scalar (ρ g) := by
   have kill (x : stabilizer w) (hx : r.p x = 1) (p : perm w x = 1) : adjoint ρ x = 1 := by
@@ -70,10 +76,17 @@ theorem kernel_scalar (irr : (ordered ρ).IsIrreducible)
   intro h hh
   have ph : perm w h = 1 := (show DiskTwist h.val from intervalGenerators_twist w hh).pure
   apply Commute.symm
-  apply commute_three ρ dim g h sq
+  apply commute_odd ρ dim g h sq
   apply scalar_of_trivial ρ irr q
   apply kill
   · simp [hg]
   rw [map_mul,map_mul,map_mul,map_inv,map_inv,ph,inv_one,mul_one,mul_one,mul_inv_cancel]
+
+theorem kernel_scalar (irr : (ordered ρ).IsIrreducible)
+    (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
+    (dim : finrank ℂ V = 3) {j : Sheet} {f : P →* (End ℂ M)ˣ}
+    (fac : ∀ t : Pure w, adjoint ρ t.val = f (restrictPure w j t)) (r : Retraction w j)
+    (g : stabilizer w) (hg : r.p g = 1) : Scalar (ρ g) :=
+  kernel_scalar_odd ρ irr q (by rw [dim]; exact ⟨1,rfl⟩) fac r g hg
 
 end CatLib.Frobenius.External.Forget
