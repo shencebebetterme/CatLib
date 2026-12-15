@@ -645,6 +645,7 @@ public import CatLib.FusionCategory.Frobenius.PeriodSupport
 public import CatLib.FusionCategory.Frobenius.PeriodicAlgebra
 public import CatLib.FusionCategory.Frobenius.PermutationMinor
 public import CatLib.FusionCategory.Frobenius.PermutationStraightening
+public import CatLib.FusionCategory.Frobenius.PerturbationMoments
 public import CatLib.FusionCategory.Frobenius.PlaceCoherence
 public import CatLib.FusionCategory.Frobenius.PlaceCrossing
 public import CatLib.FusionCategory.Frobenius.PlacementCycle
@@ -697,7 +698,9 @@ public import CatLib.FusionCategory.Frobenius.RealizeLimit
 public import CatLib.FusionCategory.Frobenius.RealizeSlots
 public import CatLib.FusionCategory.Frobenius.RecoupledCenter
 public import CatLib.FusionCategory.Frobenius.RecoupledPivot
+public import CatLib.FusionCategory.Frobenius.ReducedTraces
 public import CatLib.FusionCategory.Frobenius.ReferenceReduction
+public import CatLib.FusionCategory.Frobenius.ReflectionPair
 public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
 public import CatLib.FusionCategory.Frobenius.RegularInduction
@@ -793,6 +796,7 @@ public import CatLib.FusionCategory.Frobenius.TensorPorts
 public import CatLib.FusionCategory.Frobenius.TensorSemisimple
 public import CatLib.FusionCategory.Frobenius.TensorStages
 public import CatLib.FusionCategory.Frobenius.ThreeMarks
+public import CatLib.FusionCategory.Frobenius.ThreeReflection
 public import CatLib.FusionCategory.Frobenius.TotalDegreeObstruction
 public import CatLib.FusionCategory.Frobenius.TraceCriteria
 public import CatLib.FusionCategory.Frobenius.TraceFreeRigidity

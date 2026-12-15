@@ -36,18 +36,19 @@ theorem theorem11_standard_of_references (eg : External.EsnaultGroechenig)
 
 open External in
 /-- The arithmetic input tests traces of positive interval words with
-connected support in rank at least three on at least three strands.
+connected support in rank at least three on at least three strands,
+excluding pairs covered by the rank-one perturbation argument.
 The chamber input tests the primitive equations on simple summands.
 Independent boundary tests begin with six ambient marks. Both inputs
 start at level three. Boundary detection reduces the splitting input
 to exactly three strands in modular categories of twist level at least three. -/
 theorem theorem11_standard_of_remaining
-    (eg : Sphere.RigidIntervalTraces)
+    (eg : Sphere.RigidReducedTraces)
     (three : HigherLevelThreeBraids) (sec : ∀ r, 3 ≤ r → SimpleChambers r)
     (inj : ∀ n r, 6 ≤ n → 3 ≤ r → FixedSpaceTests n r) : Theorem11 :=
   let ordered := ordered_inputs_iff.mpr ⟨sec,inj⟩
   fun C _ _ => divisibility_of_central_bounds (central_bounds_of_proposition41
-    (proposition41_of_modular_configuration (Sphere.configuration_iff_interval_traces.mpr eg)
+    (proposition41_of_modular_configuration (Sphere.configuration_iff_reduced.mpr eg)
       ((modularPureBraids_iff_three ordered.2).mpr
         (modularThreeBraids_iff.mpr three))
       ordered.1 ordered.2)) C
@@ -1453,6 +1454,10 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check Constituent.trace_of_connected
 #check External.integralModel_iff_interval_traces
 #check Sphere.configuration_iff_interval_traces
+#check RankOneUpdate.integral
+#check RankOneUpdate.trace_pair
+#check External.integralModel_three_of_reflection
+#check Sphere.configuration_iff_reduced
 -- Esnault–Groechenig [7, Theorem 1.1 and Remark 2.4], as used in §4.4.
 #check External.EsnaultGroechenig
 #check External.configuration

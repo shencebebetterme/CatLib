@@ -63,6 +63,10 @@ example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S
 #print axioms Constituent.trace_of_connected
 #print axioms External.integralModel_iff_interval_traces
 #print axioms Sphere.configuration_iff_interval_traces
+#print axioms RankOneUpdate.integral
+#print axioms RankOneUpdate.trace_pair
+#print axioms External.integralModel_three_of_reflection
+#print axioms Sphere.configuration_iff_reduced
 
 example {G V : Type} [Group G] [Group.FG G] [AddCommGroup V] [Module ℂ V]
     [FiniteDimensional ℂ V] (ρ : Representation ℂ G V) (irr : ρ.IsIrreducible)
