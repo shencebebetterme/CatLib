@@ -31,6 +31,14 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms External.Chord.packet_detect
 #print axioms External.boundary_above_rank
 #print axioms External.OrderedFormsAt.rank_three
+#print axioms External.AffineImage.full_support
+#print axioms External.AffineImage.centralizer_trivial
+#print axioms External.Chord.detects_packets
+#print axioms External.Chord.DetectsPackets.side
+#print axioms External.Chord.DetectsPackets.neighbors
+#print axioms External.Chord.DetectsPackets.inside
+#print axioms External.Chord.neighbors_of_nontrivial
+#print axioms External.Chord.boundary_neighbors
 #print axioms External.ordered_inputs_iff
 
 example {r : ℕ} (forms : External.OrderedFormsAt r) : External.OrderedBoundaryAt 5 r :=

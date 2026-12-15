@@ -5,6 +5,7 @@ public import CatLib.FusionCategory.Frobenius.AdaptedSection
 public import CatLib.FusionCategory.Frobenius.AdjointDual
 public import CatLib.FusionCategory.Frobenius.AdjointTrace
 public import CatLib.FusionCategory.Frobenius.AffineImage
+public import CatLib.FusionCategory.Frobenius.AffineIrreducible
 public import CatLib.FusionCategory.Frobenius.AffineTriangle
 public import CatLib.FusionCategory.Frobenius.AlgebraicCharacter
 public import CatLib.FusionCategory.Frobenius.AlgebraicDerivations
@@ -40,6 +41,7 @@ public import CatLib.FusionCategory.Frobenius.BlockAlignment
 public import CatLib.FusionCategory.Frobenius.BlockInduction
 public import CatLib.FusionCategory.Frobenius.BlockPass
 public import CatLib.FusionCategory.Frobenius.BoundaryInterpretation
+public import CatLib.FusionCategory.Frobenius.BoundaryNeighbors
 public import CatLib.FusionCategory.Frobenius.BoundaryRank
 public import CatLib.FusionCategory.Frobenius.BoundedGerms
 public import CatLib.FusionCategory.Frobenius.BoundedRigidity
@@ -602,6 +604,7 @@ public import CatLib.FusionCategory.Frobenius.MotionLinks
 public import CatLib.FusionCategory.Frobenius.MotionTransport
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.NaturalPeriod
+public import CatLib.FusionCategory.Frobenius.NeighborTwists
 public import CatLib.FusionCategory.Frobenius.NilpotentConnection
 public import CatLib.FusionCategory.Frobenius.NormalRestriction
 public import CatLib.FusionCategory.Frobenius.NormalizedBoundary

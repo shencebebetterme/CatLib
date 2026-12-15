@@ -44,7 +44,9 @@ On four strands only ranks at least four remain.
 In prime rank or rank at most five, only irreducible pure restrictions remain.
 The chamber input tests the primitive equations on simple summands.
 Independent boundary tests in rank d require 6 ≤ s ≤ d+2 active marks and
-a set of at most three marks with fixed-space codimension at least two. Both inputs
+a set of at most three marks with fixed-space codimension at least two.
+The two diagonals on every four consecutive active marks must act by
+noncommuting operators. Both inputs
 start at level three. Boundary detection reduces the splitting input
 to exactly three strands in modular categories of twist level at least three. -/
 theorem theorem11_standard_of_remaining
@@ -1417,6 +1419,14 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Chord.packet_detect
 #check External.boundary_above_rank
 #check External.OrderedFormsAt.rank_three
+#check External.AffineImage.full_support
+#check External.AffineImage.centralizer_trivial
+#check External.Chord.detects_packets
+#check External.Chord.DetectsPackets.side
+#check External.Chord.DetectsPackets.neighbors
+#check External.Chord.DetectsPackets.inside
+#check External.Chord.neighbors_of_nontrivial
+#check External.Chord.boundary_neighbors
 #check External.Chord.small_joint
 #check External.orderedBoundaryAt_iff_triples
 #check External.orderedBoundaryAt_iff_simple

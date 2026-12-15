@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Frobenius.BoundaryNeighbors
 public import CatLib.FusionCategory.Frobenius.TripleBoundary
 public import CatLib.FusionCategory.Frobenius.FiveActive
 public import CatLib.FusionCategory.Frobenius.OddBoundary
@@ -28,8 +29,15 @@ theorem OrderedFormsAt.rank_three {n r : ℕ} {S : Finset ℕ} (forms : OrderedF
       (fun j => (Boundary.trivialAlong_iff _ _).mp (hb j))
   exact boundary_above_rank hr ok lt lt
 
+open Boundary Disk.Cuts Module in
 /-- With ordered forms, independent boundary tests have 6 ≤ s ≤ d+2. -/
-abbrev RemainingBoundary (n r : ℕ) := TripleTestsIn 6 n r (fun d => d+2)
+def RemainingBoundary (n r : ℕ) : Prop :=
+  ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
+    ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
+      B.ρ.IsIrreducible → S.card ≤ finrank ℂ B + 2 → Chord.Neighbors B.ρ.toHomUnits →
+      (∀ T ⊆ S, S.card ≤ T.card + 2 * finrank ℂ (fixedOnMarks B T) + 2) →
+      (∃ T ⊆ S, T.card ≤ 3 ∧ finrank ℂ (fixedOnMarks B T) + 2 ≤ finrank ℂ B) →
+        JointOn (fun f : OrderedFace n S => (f.cut r).subtype) B
 
 theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
     (∀ r, 3 ≤ r → SimpleChambers r) ∧
@@ -38,7 +46,7 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
   constructor
   · rintro ⟨h,d⟩
     exact ⟨fun r hr => (orderedFormsAt_iff_simple (by omega)).mp (h r hr),
-      fun n r _ hr S ok size B _ irr rank =>
+      fun n r _ hr S ok size B _ irr rank _ =>
         orderedBoundaryAt_iff_triples.mp (d n r hr) S ok (by omega) B irr
           (by dsimp only at rank ⊢; omega)⟩
   rintro ⟨h,d⟩
@@ -52,7 +60,10 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
   have := Finset.card_le_card ok
   rw [Nat.card_Icc] at this
   by_cases le : S.card ≤ Module.finrank ℂ B + 2
-  · exact d n r (by omega) hr S ok lt B irr le bound triple
+  · intro b hb
+    by_contra bad
+    have near := Chord.boundary_neighbors B (by omega) ok (by omega) irr b hb bad
+    exact bad (d n r (by omega) hr S ok lt B irr le near bound triple b hb)
   exact Chord.packet_joint B (by omega) ok lt (by omega) irr
 
 end CatLib.Frobenius.External
