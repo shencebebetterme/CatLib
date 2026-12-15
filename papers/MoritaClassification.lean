@@ -50,6 +50,7 @@ public import papers.MoritaClassification.Palcoux.Center
 public import papers.MoritaClassification.Flat.X5.Cells
 public import papers.MoritaClassification.Horizontal.Corner
 public import papers.MoritaClassification.Horizontal.X6Lift
+public import papers.MoritaClassification.Comparison
 public import papers.MoritaClassification.MinimumAlgebra
 public import papers.MoritaClassification.ModuleRanks
 public import papers.MoritaClassification.Obstructions
@@ -61,14 +62,11 @@ public import papers.MoritaClassification.TraceValues
 
 /-! # The Morita class of the Fibonacci Hecke category of type A₃
 
-Reader for He, Liu and Palcoux. See `papers/MoritaClassification/README.md`
-for the hypotheses of each result and the open steps. The paper's two
-main classification theorems are not yet formalized in full.
-
-The category with Hecke rules is an arbitrary fusion category equipped
-with a numbering, the three self-dual generators and their multiplication
-rules. The proofs of the scalar systems in §§5, 8 and 9 start at the
-transported coordinates.
+Reader for He, Liu and Palcoux. The principal input consists of the
+incidence graph, its elementary connection on a linear category, and
+pseudo-unitarity. The Hecke input is a positive realization of the
+three generator columns. See `papers/MoritaClassification/README.md`
+for the statements and the source conventions.
 -/
 
 public section
@@ -344,6 +342,11 @@ namespace CatLib.MoritaClassification
 #check Flat.X5.transport
 #check HeckeCenter.theorem1_1_of_cells
 #check HeckeCenter.theorem1_2_of_cells
+#check Flat.X6.cells
+#check Principal.cells6
+#check Principal.hecke_dual
+#check Principal.unique_hecke
+#check theorem1_2
 #check Radix.zero
 #check Radix.grid
 #check AlgebraX5.Quad.pack_inj

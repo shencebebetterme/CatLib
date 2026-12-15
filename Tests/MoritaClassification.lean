@@ -306,6 +306,11 @@ end
 #print axioms Flat.X5.transport
 #print axioms HeckeCenter.theorem1_1_of_cells
 #print axioms HeckeCenter.theorem1_2_of_cells
+#print axioms Flat.X6.cells
+#print axioms Principal.cells6
+#print axioms Principal.hecke_dual
+#print axioms Principal.unique_hecke
+#print axioms theorem1_2
 #print axioms Radix.zero
 #print axioms Radix.grid
 #print axioms AlgebraX5.Quad.pack_inj
