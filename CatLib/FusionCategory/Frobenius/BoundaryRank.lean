@@ -95,7 +95,7 @@ def cutInterval (n r : ℕ) (S : Finset ℕ) (a : CutPair S) :
   ⟨reorder r 1 (projection r _ (between n a.val.1 a.val.2)),
     Subgroup.subset_closure ⟨_,a.property.1,_,a.property.2.1,a.property.2.2,rfl⟩⟩
 
-private theorem exists_face (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card)
+theorem exists_face (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card)
     (E : Finset ℕ) (lt : E.card < S.card) :
     ∃ f : OrderedFace n S, ∀ a : CutPair S, a.val.1 ∈ E → a.val.2 ∈ E →
       cutInterval n r S a ∈ f.cut r := by

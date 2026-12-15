@@ -320,6 +320,7 @@ public import CatLib.FusionCategory.Frobenius.FiveBasis
 public import CatLib.FusionCategory.Frobenius.FiveBoundary
 public import CatLib.FusionCategory.Frobenius.FiveCancellation
 public import CatLib.FusionCategory.Frobenius.FiveConjugate
+public import CatLib.FusionCategory.Frobenius.FiveEndpoints
 public import CatLib.FusionCategory.Frobenius.FiveFinite
 public import CatLib.FusionCategory.Frobenius.FiveGeometry
 public import CatLib.FusionCategory.Frobenius.FivePeriods
@@ -376,6 +377,7 @@ public import CatLib.FusionCategory.Frobenius.HighPureCharacters
 public import CatLib.FusionCategory.Frobenius.HighRigidity
 public import CatLib.FusionCategory.Frobenius.HochschildPeriod
 public import CatLib.FusionCategory.Frobenius.ImageComplex
+public import CatLib.FusionCategory.Frobenius.IncidentPrimitive
 public import CatLib.FusionCategory.Frobenius.Incoming
 public import CatLib.FusionCategory.Frobenius.IncomingCap
 public import CatLib.FusionCategory.Frobenius.IncomingCup
@@ -556,6 +558,7 @@ public import CatLib.FusionCategory.Frobenius.MarkedTests
 public import CatLib.FusionCategory.Frobenius.MarkedTrace
 public import CatLib.FusionCategory.Frobenius.MarkingAverage
 public import CatLib.FusionCategory.Frobenius.MatchedGeometry
+public import CatLib.FusionCategory.Frobenius.MatchingChords
 public import CatLib.FusionCategory.Frobenius.MatrixAverage
 public import CatLib.FusionCategory.Frobenius.MatrixCrossing
 public import CatLib.FusionCategory.Frobenius.MatrixSource
@@ -724,6 +727,8 @@ public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
 public import CatLib.FusionCategory.Frobenius.RegularInduction
 public import CatLib.FusionCategory.Frobenius.RepeatedColor
+public import CatLib.FusionCategory.Frobenius.ResidualBlock
+public import CatLib.FusionCategory.Frobenius.ResidualCommute
 public import CatLib.FusionCategory.Frobenius.RestrictionIndex
 public import CatLib.FusionCategory.Frobenius.ReversePeriods
 public import CatLib.FusionCategory.Frobenius.RibbonPairings
@@ -845,6 +850,7 @@ public import CatLib.FusionCategory.Frobenius.TriangleDimension
 public import CatLib.FusionCategory.Frobenius.TriangleMap
 public import CatLib.FusionCategory.Frobenius.TrianglePresentation
 public import CatLib.FusionCategory.Frobenius.TriangleSheets
+public import CatLib.FusionCategory.Frobenius.TripleBoundary
 public import CatLib.FusionCategory.Frobenius.TurnAction
 public import CatLib.FusionCategory.Frobenius.TurnBounds
 public import CatLib.FusionCategory.Frobenius.TurnCorrection

@@ -33,9 +33,10 @@ private theorem push_local {B C : Rep.{0} ℂ G} (p : B →ₗ[ℂ] C)
   rw [← hp,← map_sub,hx]
   rfl
 
-theorem joint_of_irreducible
-    (test : ∀ (C : Rep.{0} ℂ G) [FiniteDimensional ℂ C], C.ρ.IsIrreducible → JointOn f C)
-    (B : Rep.{0} ℂ G) [FiniteDimensional ℂ B] (ss : B.ρ.IsSemisimpleRepresentation) :
+theorem joint_of_irreducible_bounded
+    (B : Rep.{0} ℂ G) [FiniteDimensional ℂ B] (ss : B.ρ.IsSemisimpleRepresentation)
+    (test : ∀ (C : Rep.{0} ℂ G) [FiniteDimensional ℂ C], C.ρ.IsIrreducible →
+      finrank ℂ C ≤ finrank ℂ B → JointOn f C) :
     JointOn f B := by
   suffices ∀ U : Subrepresentation B.ρ, ∀ b : cocycles₁ B,
       (∀ j, TrivialAlong b (f j)) → (∀ g, b g ∈ U) → H1π B b = 0 from
@@ -55,7 +56,7 @@ theorem joint_of_irreducible
     · obtain ⟨p,i,hp⟩ := split ss U
       let C := Rep.of U.toRepresentation
       let : FiniteDimensional ℂ C := inferInstanceAs (FiniteDimensional ℂ U.toSubmodule)
-      have a := test C (irreducible_of_atom atom) (pushClass (C := C) p hp b)
+      have a := test C (irreducible_of_atom atom) U.toSubmodule.finrank_le (pushClass (C := C) p hp b)
         (push_local f (C := C) p hp b hb)
       obtain ⟨x,hx⟩ := (H1π_eq_zero_iff _).mp a
       refine (H1π_eq_zero_iff b).mpr ⟨x.val,funext fun g => ?_⟩
@@ -99,5 +100,11 @@ theorem joint_of_irreducible
     change B.ρ g (x+y) - (x+y) = b g
     rw [map_add,add_sub_add_comm,show B.ρ g x - x = P (b g) from congrFun hx g,
       show B.ρ g y - y = b g - P (b g) from congrFun hy g,add_sub_cancel]
+
+theorem joint_of_irreducible
+    (test : ∀ (C : Rep.{0} ℂ G) [FiniteDimensional ℂ C], C.ρ.IsIrreducible → JointOn f C)
+    (B : Rep.{0} ℂ G) [FiniteDimensional ℂ B] (ss : B.ρ.IsSemisimpleRepresentation) :
+    JointOn f B :=
+  joint_of_irreducible_bounded f B ss fun C _ irr _ => test C irr
 
 end CatLib.Frobenius.Boundary

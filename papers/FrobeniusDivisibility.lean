@@ -39,13 +39,14 @@ open External in
 connected support in rank at least three on at least four strands,
 excluding pairs covered by the rank-one perturbation argument.
 The chamber input tests the primitive equations on simple summands.
-Independent boundary tests begin with six ambient marks. Both inputs
+Independent boundary tests begin with six ambient marks and require
+a set of at most three marks with fixed-space codimension at least two. Both inputs
 start at level three. Boundary detection reduces the splitting input
 to exactly three strands in modular categories of twist level at least three. -/
 theorem theorem11_standard_of_remaining
     (eg : Sphere.RigidTracesBeyondTriple)
     (three : HigherLevelThreeBraids) (sec : ∀ r, 3 ≤ r → SimpleChambers r)
-    (inj : ∀ n r, 6 ≤ n → 3 ≤ r → FixedSpaceTests n r) : Theorem11 :=
+    (inj : ∀ n r, 6 ≤ n → 3 ≤ r → TripleTests n r) : Theorem11 :=
   let ordered := ordered_inputs_iff.mpr ⟨sec,inj⟩
   fun C _ _ => divisibility_of_central_bounds (central_bounds_of_proposition41
     (proposition41_of_modular_configuration (Sphere.configuration_iff_beyond_triple.mpr eg)
@@ -1401,6 +1402,9 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check Boundary.solve_of_small_tests
 #check Boundary.joint_of_irreducible
 #check External.boundary_small_rank
+#check External.boundary_rank_le
+#check External.Chord.small_joint
+#check External.orderedBoundaryAt_iff_triples
 #check External.orderedBoundaryAt_iff_simple
 #check Disk.Cuts.fixedLift_root
 #check Disk.Slots.proper_cuts
