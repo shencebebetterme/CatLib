@@ -72,6 +72,43 @@ theorem theorem9_1_channels (x : Channels ℂ) :
   rw [associative_iff hp]
   simp_rw [← sq_eq_sq_iff_eq_or_eq_neg, one_pow, hd]
 
+/-- Change the signs of the comparison maps on P and Q. The PP → P,
+PQ → Q, QP → Q and QQ → P coefficients change by the first sign.
+The other six coefficients change by the second. Both caps stay fixed. -/
+def changeSigns (x : Channels K) (s t : K) : Channels K :=
+  ⟨s*x.c, t*x.d, t*x.e, s*x.f, t*x.g, s*x.h, t*x.j, t*x.k, s*x.l, t*x.m⟩
+
+/-- Each normalized solution is obtained from the displayed table by
+a unique pair of sign changes. This is transitivity on coordinates. -/
+theorem normalized_orbit (x : Channels ℂ) :
+    Associative (φ : ℂ) x ↔ ∃! z : ℂ × ℂ, z.1^2 = 1 ∧ z.2^2 = 1 ∧
+      x = changeSigns (solution (φ : ℂ) 1 (Real.sqrt φ)) z.1 z.2 := by
+  have scale (s t : ℂ) :
+      changeSigns (solution (φ : ℂ) 1 (Real.sqrt φ)) s t =
+        solution (φ : ℂ) s (t * Real.sqrt φ) := by
+    ext <;> simp only [changeSigns, solution] <;> ring
+  have root : (Real.sqrt φ : ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.mpr Real.goldenRatio_pos).ne'
+  rw [theorem9_1_channels]
+  constructor
+  · rintro ⟨c, d, hc, hd, rfl⟩
+    have sign : ∃ t : ℂ, t^2 = 1 ∧ d = t * Real.sqrt φ := by
+      rcases hd with rfl | rfl
+      · exact ⟨1, one_pow _, (_root_.one_mul _).symm⟩
+      · exact ⟨-1, by norm_num, by simp⟩
+    obtain ⟨t, ht, rfl⟩ := sign
+    refine ⟨(c,t), ⟨by rcases hc with rfl | rfl <;> norm_num, ht, (scale c t).symm⟩, ?_⟩
+    rintro ⟨s,u⟩ ⟨_, _, eq⟩
+    rw [scale] at eq
+    exact Prod.ext (congrArg Channels.c eq.symm)
+      (mul_right_cancel₀ root (congrArg Channels.d eq.symm))
+  · rintro ⟨⟨s,t⟩, ⟨hs,ht,rfl⟩, _⟩
+    rw [scale]
+    refine ⟨s, t * Real.sqrt φ, ?_, ?_, rfl⟩
+    · exact sq_eq_sq_iff_eq_or_eq_neg.mp (hs.trans (one_pow 2).symm)
+    · rcases sq_eq_sq_iff_eq_or_eq_neg.mp (ht.trans (one_pow 2).symm) with h | h <;>
+        simp [show t = _ from h]
+
 theorem signed_dimension_ne_zero (s t : ℝ) (hs : s = 1 ∨ s = -1) (ht : t = 1 ∨ t = -1) :
     1 + s * φ^4 + t * φ^5 ≠ 0 := by
   have gap : 1 + φ^4 < φ^5 := by
