@@ -324,6 +324,7 @@ public import CatLib.FusionCategory.Frobenius.FiniteDiagrams
 public import CatLib.FusionCategory.Frobenius.FiniteFiberAlgebraic
 public import CatLib.FusionCategory.Frobenius.FiniteGeometry
 public import CatLib.FusionCategory.Frobenius.FiniteHomology
+public import CatLib.FusionCategory.Frobenius.FiniteLines
 public import CatLib.FusionCategory.Frobenius.FinitePeriods
 public import CatLib.FusionCategory.Frobenius.FiniteResolution
 public import CatLib.FusionCategory.Frobenius.FiniteRestriction
@@ -390,6 +391,7 @@ public import CatLib.FusionCategory.Frobenius.GradedDuality
 public import CatLib.FusionCategory.Frobenius.GradedHomology
 public import CatLib.FusionCategory.Frobenius.GradedSource
 public import CatLib.FusionCategory.Frobenius.GradedTwist
+public import CatLib.FusionCategory.Frobenius.GroupTheoreticalBraids
 public import CatLib.FusionCategory.Frobenius.HexagonRelations
 public import CatLib.FusionCategory.Frobenius.HexagonTriangle
 public import CatLib.FusionCategory.Frobenius.HighAdjoint
@@ -464,6 +466,7 @@ public import CatLib.FusionCategory.Frobenius.LayoutJoin
 public import CatLib.FusionCategory.Frobenius.LayoutTwist
 public import CatLib.FusionCategory.Frobenius.LeftColumns
 public import CatLib.FusionCategory.Frobenius.LeftProjection
+public import CatLib.FusionCategory.Frobenius.LevelIntegrality
 public import CatLib.FusionCategory.Frobenius.LiftClosure
 public import CatLib.FusionCategory.Frobenius.LiftedRows
 public import CatLib.FusionCategory.Frobenius.LimitAbsolute
@@ -709,6 +712,8 @@ public import CatLib.FusionCategory.Frobenius.PlacementCycle
 public import CatLib.FusionCategory.Frobenius.PointCokernel
 public import CatLib.FusionCategory.Frobenius.PointComparison
 public import CatLib.FusionCategory.Frobenius.PointExact
+public import CatLib.FusionCategory.Frobenius.PointedFrame
+public import CatLib.FusionCategory.Frobenius.PointedTransport
 public import CatLib.FusionCategory.Frobenius.Polarization
 public import CatLib.FusionCategory.Frobenius.PolarizationBound
 public import CatLib.FusionCategory.Frobenius.PortArities
@@ -774,6 +779,7 @@ public import CatLib.FusionCategory.Frobenius.ReflectionTraces
 public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
 public import CatLib.FusionCategory.Frobenius.RegularInduction
+public import CatLib.FusionCategory.Frobenius.RemainingBraids
 public import CatLib.FusionCategory.Frobenius.RepeatedColor
 public import CatLib.FusionCategory.Frobenius.RepeatedWindows
 public import CatLib.FusionCategory.Frobenius.ResidualBlock

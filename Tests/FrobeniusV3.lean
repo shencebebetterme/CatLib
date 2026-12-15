@@ -228,6 +228,21 @@ example {I : Type 1} {n : ℕ} (w : Fin n → I)
 #print axioms Disk.Slots.braid_small
 #print axioms Disk.Slots.pure_small_level
 #print axioms External.modularThreeBraids_iff
+#print axioms Boundary.finite_permutation
+#print axioms Boundary.eigen_span
+#print axioms Disk.Frame.split
+#print axioms Disk.Frame.closed_frame
+#print axioms Disk.Slots.splitting_of_pointed_center
+#print axioms Disk.Slots.group_theoretical_braid_splitting
+#print axioms Disk.Slots.group_theoretical_pure_splitting
+#print axioms fpDim_mem_levelField
+#print axioms integral_of_quadratic_level
+#print axioms global_dvd_level_pow
+#print axioms group_theoretical_of_prime_power_level
+#print axioms Disk.Slots.pure_integral_prime_power
+#print axioms Disk.Slots.pure_weak_odd_prime_power
+#print axioms Disk.Slots.pure_through_four
+#print axioms External.modularThreeBraids_iff_remaining
 #print axioms External.ModularPureBraids.splitting
 #print axioms Palcoux.proposition41_of_modular_pure
 

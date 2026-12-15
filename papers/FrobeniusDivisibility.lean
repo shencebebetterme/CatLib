@@ -48,16 +48,17 @@ a set of at most three marks with fixed-space codimension at least two.
 The two diagonals on every four consecutive active marks must act by
 noncommuting operators. Both inputs
 start at level three. Boundary detection reduces the splitting input
-to exactly three strands in modular categories of twist level at least three. -/
+to three strands in modular categories of twist level at least five
+outside the group-theoretical class. -/
 theorem theorem11_standard_of_remaining
     (eg : Sphere.PeriodicLocalBounds)
-    (three : HigherLevelThreeBraids) (sec : ∀ r, 3 ≤ r → SimpleChambers r)
+    (three : RemainingThreeBraids) (sec : ∀ r, 3 ≤ r → SimpleChambers r)
     (inj : ∀ n r, 6 ≤ n → 3 ≤ r → RemainingBoundary n r) : Theorem11 :=
   let ordered := ordered_inputs_iff.mpr ⟨sec,inj⟩
   fun C _ _ => divisibility_of_central_bounds (central_bounds_of_proposition41
     (proposition41_of_modular_configuration (Sphere.configuration_iff_local.mpr eg)
       ((modularPureBraids_iff_three ordered.2).mpr
-        (modularThreeBraids_iff.mpr three))
+        (modularThreeBraids_iff_remaining.mpr three))
       ordered.1 ordered.2)) C
 
 #print axioms theorem11_standard_of_remaining
@@ -1440,6 +1441,21 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check Disk.Slots.pure_of_finite_ordered
 #check Disk.Slots.pure_small_level
 #check External.modularThreeBraids_iff
+#check Boundary.finite_permutation
+#check Boundary.eigen_span
+#check Disk.Frame.split
+#check Disk.Frame.closed_frame
+#check Disk.Slots.splitting_of_pointed_center
+#check Disk.Slots.group_theoretical_braid_splitting
+#check Disk.Slots.group_theoretical_pure_splitting
+#check fpDim_mem_levelField
+#check integral_of_quadratic_level
+#check global_dvd_level_pow
+#check group_theoretical_of_prime_power_level
+#check Disk.Slots.pure_integral_prime_power
+#check Disk.Slots.pure_weak_odd_prime_power
+#check Disk.Slots.pure_through_four
+#check External.modularThreeBraids_iff_remaining
 #check Palcoux.proposition41_of_modular_pure
 #check Palcoux.proposition41_unitary
 #check Palcoux.corollary45_unitary
