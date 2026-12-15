@@ -20,6 +20,9 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms External.integralModel_rank_one
 #print axioms External.twistData_iff
 #print axioms External.esnaultGroechenig_iff
+#print axioms Disk.Slots.braid_small
+#print axioms External.ModularPureBraids.splitting
+#print axioms Palcoux.proposition41_of_modular_pure
 
 section
 open ColoredBraid.Dilation Hochschild FullFiber BraidCoinvariants BraidCoinvariants.IndAlgebra

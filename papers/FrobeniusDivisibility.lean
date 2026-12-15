@@ -35,15 +35,17 @@ theorem theorem11_standard_of_references (eg : External.EsnaultGroechenig)
 #print axioms theorem11_standard_of_references
 
 open External ColoredBraid in
-/-- The same statement after discharging rank one, at most two strands
-in the integrality input, and levels one and two in both ordered inputs. -/
+/-- The same statement after discharging rank one for integrality,
+at most two strands for integrality and splitting, and levels one and
+two in both ordered inputs. Splitting is only used in modular categories. -/
 theorem theorem11_standard_of_remaining
     (eg : ∀ {I : Type 1} {n : ℕ}, 3 ≤ n → ∀ w : Fin n → I,
       ∃ X : Compactification (stabilizer w), Peripheral w X.neighborhoods ∧ HigherRankIntegrality X)
-    (pure : PureBraids) (sec : ∀ r, 3 ≤ r → OrderedFormsAt r)
+    (pure : ModularPureBraids) (sec : ∀ r, 3 ≤ r → OrderedFormsAt r)
     (inj : ∀ n r, 3 ≤ r → OrderedBoundaryAt n r) : Theorem11 :=
-  theorem11_standard_of_references (esnaultGroechenig_iff.mpr eg) pure
-    (orderedForms_iff.mpr sec) (orderedBoundary_iff.mpr inj)
+  fun C _ _ => divisibility_of_central_bounds (central_bounds_of_proposition41
+    (proposition41_of_modular_pure (esnaultGroechenig_iff.mpr eg) pure
+      (orderedForms_iff.mpr sec) (orderedBoundary_iff.mpr inj))) C
 
 #print axioms theorem11_standard_of_remaining
 
@@ -1386,6 +1388,10 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.OrderedBoundary.colored
 #check Sphere.high_of_ordered
 #check Palcoux.proposition41_of_ordered
+#check Disk.Slots.finite_action_small
+#check Disk.Slots.braid_small
+#check External.ModularPureBraids
+#check Palcoux.proposition41_of_modular_pure
 #check Palcoux.proposition41_unitary
 #check Palcoux.corollary45_unitary
 #check External.Periodic.mul

@@ -706,6 +706,7 @@ public import CatLib.FusionCategory.Frobenius.SlotBundles
 public import CatLib.FusionCategory.Frobenius.SlotFrames
 public import CatLib.FusionCategory.Frobenius.SlotGauge
 public import CatLib.FusionCategory.Frobenius.SlotPaths
+public import CatLib.FusionCategory.Frobenius.SmallBraids
 public import CatLib.FusionCategory.Frobenius.SmallComparisons
 public import CatLib.FusionCategory.Frobenius.SmallOrdered
 public import CatLib.FusionCategory.Frobenius.SmallSubcategoryIndex
