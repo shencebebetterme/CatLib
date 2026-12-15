@@ -69,12 +69,13 @@ private theorem exact_at (hr : 0 < r) (b : cocycles₁ A) (g : G) (zero : b (g^r
   rw [map_smul,map_neg,eq_sub_of_add_eq h,neg_sub,← smul_sub,sub_neg_eq_add,sub_add_cancel,
     inv_smul_smul₀ (Nat.cast_ne_zero.mpr hr.ne')]
 
-theorem constraint {S : Set G} (rig : Parabolic S A)
+theorem of_presentation {S : Set G} (rig : Parabolic S A)
     {x y z : G} (gen : ∀ K : Subgroup G, x ∈ K → y ∈ K → z ∈ K → ⊤ ≤ K)
-    (hr : 0 < r) (px : A.ρ (x^r) = 1) (py : A.ρ (y^r) = 1) (p : A.ρ ((x*y)^r) = 1)
-    (pz : A.ρ z = 1) (q : G →* Ordered r 4)
-    (qx : q x = Four.zero r) (qy : q y = Four.one r) (qz : q z = 1)
-    (localOrder : ∀ g ∈ S, q g ^ r = 1) :
+    {i j k : ℕ} (px : A.ρ (x^i) = 1) (py : A.ρ (y^j) = 1) (p : A.ρ ((x*y)^k) = 1)
+    (pz : A.ρ z = 1)
+    (realize : ∀ X Y : Equiv.Perm A, X^i = 1 → Y^j = 1 → (X*Y)^k = 1 →
+      ∃ f : G →* Equiv.Perm A, f x = X ∧ f y = Y ∧ f z = 1 ∧
+        ∀ g ∈ S, IsOfFinOrder (f g)) :
     LinearMap.range (A.ρ x - 1) ⊓ LinearMap.range (A.ρ (x*y) - 1) ≤
       (LinearMap.ker (A.ρ y - 1)).map (A.ρ x - 1) := by
   rintro u ⟨⟨v,hv⟩,⟨w,hw⟩⟩
@@ -82,17 +83,13 @@ theorem constraint {S : Set G} (rig : Parabolic S A)
   change A.ρ (x*y) w - w = u at hw
   let X := shift A x u
   let Y := shift A y 0
-  have a : X^r = 1 := period A px v X fun t => by rw [hv]; rfl
-  have b : Y^r = 1 := period A py 0 Y fun t => by rw [map_zero,sub_zero]; rfl
-  have c : (X*Y)^r = 1 := period A p w (X*Y) fun t => by
+  have a : X^i = 1 := period A px v X fun t => by rw [hv]; rfl
+  have b : Y^j = 1 := period A py 0 Y fun t => by rw [map_zero,sub_zero]; rfl
+  have c : (X*Y)^k = 1 := period A p w (X*Y) fun t => by
     rw [hw,map_mul,Module.End.mul_apply]
     change A.ρ x (A.ρ y t + 0) + u = _
     rw [add_zero]
-  obtain ⟨F,hF,kF⟩ := (Four.triangle_iff r X Y).mpr ⟨a,b,c⟩
-  let f := F.comp q
-  have hx : f x = X := by rw [show f = F.comp q from rfl,MonoidHom.comp_apply,qx,hF]
-  have hy : f y = Y := by rw [show f = F.comp q from rfl,MonoidHom.comp_apply,qy,kF]
-  have hz : f z = 1 := by rw [show f = F.comp q from rfl,MonoidHom.comp_apply,qz,map_one]
+  obtain ⟨f,hx,hy,hz,localOrder⟩ := realize X Y a b c
   have le : ⊤ ≤ compatible A f := by
     apply gen
     · intro t
@@ -108,9 +105,11 @@ theorem constraint {S : Set G} (rig : Parabolic S A)
   let δ : cocycles₁ A := ⟨fun g => f g 0,(mem_cocycles₁_iff _).mpr fun g h => by
     rw [map_mul,Equiv.Perm.mul_apply]
     exact le (Subgroup.mem_top g) (f h 0)⟩
-  have van := rig δ (fun g hg => exact_at A hr δ g (by
-    change F (q (g^r)) 0 = 0
-    rw [map_pow,localOrder g hg,map_one]; rfl))
+  have van := rig δ (fun g hg => by
+    obtain ⟨n,hn,e⟩ := (localOrder g hg).exists_pow_eq_one
+    apply exact_at A hn δ g
+    change f (g^n) 0 = 0
+    rw [map_pow,e]; rfl)
   obtain ⟨t,ht⟩ := (H1π_eq_zero_iff δ).mp van
   have eq (g) : A.ρ g t - t = f g 0 := congrFun ht g
   refine ⟨t,?_,?_⟩
@@ -122,6 +121,23 @@ theorem constraint {S : Set G} (rig : Parabolic S A)
     rw [eq,hx]
     change A.ρ x 0 + u = u
     rw [map_zero,zero_add]
+
+theorem constraint {S : Set G} (rig : Parabolic S A)
+    {x y z : G} (gen : ∀ K : Subgroup G, x ∈ K → y ∈ K → z ∈ K → ⊤ ≤ K)
+    (hr : 0 < r) (px : A.ρ (x^r) = 1) (py : A.ρ (y^r) = 1) (p : A.ρ ((x*y)^r) = 1)
+    (pz : A.ρ z = 1) (q : G →* Ordered r 4)
+    (qx : q x = Four.zero r) (qy : q y = Four.one r) (qz : q z = 1)
+    (localOrder : ∀ g ∈ S, q g ^ r = 1) :
+    LinearMap.range (A.ρ x - 1) ⊓ LinearMap.range (A.ρ (x*y) - 1) ≤
+      (LinearMap.ker (A.ρ y - 1)).map (A.ρ x - 1) := by
+  apply of_presentation A rig gen px py p pz
+  intro X Y a b c
+  obtain ⟨F,hF,kF⟩ := (Four.triangle_iff r X Y).mpr ⟨a,b,c⟩
+  refine ⟨F.comp q,by rw [MonoidHom.comp_apply,qx,hF],by rw [MonoidHom.comp_apply,qy,kF],
+    by rw [MonoidHom.comp_apply,qz,map_one],?_⟩
+  intro g hg
+  exact isOfFinOrder_iff_pow_eq_one.mpr ⟨r,hr,by
+    rw [MonoidHom.comp_apply,← map_pow,localOrder g hg,map_one]⟩
 
 end AffineTriangle
 end CatLib.Frobenius

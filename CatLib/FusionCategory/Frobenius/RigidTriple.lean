@@ -1,7 +1,6 @@
 module
 
-public import CatLib.FusionCategory.Frobenius.ThreeComparison
-public import CatLib.FusionCategory.Frobenius.IntegralTriangle
+public import CatLib.FusionCategory.Frobenius.ThreeEqual
 
 /-! # Rigid integrality on three strands
 
@@ -19,37 +18,6 @@ set_option maxHeartbeats 900000
 
 variable {I : Type*} {w : Fin 3 → I} {V : Type} [AddCommGroup V] [Module ℂ V]
     [FiniteDimensional ℂ V]
-
-omit [FiniteDimensional ℂ V] in
-private theorem adjoint_period {G : Type} [Group G] {ρ : Representation ℂ G V}
-    {g : G} {r : ℕ} (h : ρ (g^r) = 1) (m : ℕ) : ρ.linHom ρ (g^(r*m)) = 1 := by
-  have e : ρ (g^(r*m)) = 1 := by rw [pow_mul,map_pow,h,one_pow]
-  have inv : ρ (g^(r*m))⁻¹ = 1 := by
-    rw [← mul_one (ρ _),← e,← map_mul,inv_mul_cancel,map_one,e]
-  apply LinearMap.ext
-  intro T
-  change ρ (g^(r*m)) * (T * ρ (g^(r*m))⁻¹) = T
-  rw [e,inv,one_mul,mul_one]
-
-theorem Three.scalar_center (ρ : Representation ℂ (stabilizer w) V) (irr : ρ.IsIrreducible) :
-    ∃ a : ℂ, ρ (Three.total w) = a • 1 := by
-  let z := Three.total w
-  have comm (g : stabilizer w) : Commute z g := Subtype.ext (full_central g.val).eq
-  let T : Representation.IntertwiningMap ρ ρ := ⟨ρ z,fun g => ((comm g).map ρ).eq⟩
-  obtain ⟨a,ha⟩ := (Representation.IsIrreducible.algebraMap_intertwiningMap_bijective_of_isAlgClosed
-    (ρ := ρ)).surjective T
-  exact ⟨a,(congrArg Representation.IntertwiningMap.toLinearMap ha).symm⟩
-
-private theorem adjoint_center (ρ : Representation ℂ (stabilizer w) V) (irr : ρ.IsIrreducible) :
-    ρ.linHom ρ (Three.total w) = 1 := by
-  let z := Three.total w
-  obtain ⟨a,eq⟩ := Three.scalar_center ρ irr
-  change ρ z = a • 1 at eq
-  apply LinearMap.ext
-  intro U
-  change ρ z * (U * ρ z⁻¹) = U
-  have e : ρ z * U = U * ρ z := by rw [eq,smul_mul_assoc,one_mul,mul_smul_comm,mul_one]
-  rw [← mul_assoc,e,mul_assoc,← map_mul,mul_inv_cancel,map_one,mul_one]
 
 theorem integralModel_three_distinct (ρ : Representation ℂ (stabilizer w) V)
     (inj : Function.Injective w) (irr : ρ.IsIrreducible)
@@ -73,12 +41,12 @@ theorem integralModel_three_distinct (ρ : Representation ℂ (stabilizer w) V)
   obtain ⟨q,qx,qy,qz,localOrder⟩ := Three.comparison w inj r
   have b : ρ.linHom ρ (y^r) = 1 := by
     rw [show r = j*(i*k) by unfold r; ac_rfl]
-    exact adjoint_period f _
+    exact Three.adjoint_period f _
   have c : ρ.linHom ρ ((x*y)^r) = 1 := by
     rw [show r = k*(i*j) by unfold r; ac_rfl]
-    exact adjoint_period g _
+    exact Three.adjoint_period g _
   exact AffineTriangle.constraint _ rig (Three.generate w inj) hr
-    (adjoint_period e _) b c (adjoint_center ρ irr) q qx qy qz localOrder
+    (Three.adjoint_period e _) b c (Three.adjoint_center ρ irr) q qx qy qz localOrder
 
 theorem integralModel_rank_three_on_three (ρ : Representation ℂ (stabilizer w) V)
     (d : finrank ℂ V = 3) (irr : ρ.IsIrreducible)
