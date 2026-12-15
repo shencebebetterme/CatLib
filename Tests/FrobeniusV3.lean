@@ -73,6 +73,20 @@ end
 
 /-! ## Official v3, §§10 and 12 -/
 
+example : VerlindeFundamentals := verlindeFundamentals
+
+example (n : ℕ) (hn : 3 ≤ n) :
+    ∃ (C : Type 1) (_ : Category.{0} C) (_ : FusionCategory ℂ C),
+      RealizedOverUnit C (4 * Real.cos (Real.pi / n) ^ 2) :=
+  theorem12_1_realization n hn
+
+example (n : ℕ) (hn : 3 ≤ n) :
+    ∃ (C : Type 1) (_ : Category.{0} C) (_ : FusionCategory ℂ C)
+      (_ : Fintype (SimpleClass C)) (X : C), Simple X ∧
+        let V := ClosedSimpleClasses.trivial (C := C) ℂ
+        Local.fpMass (Local.doubleCoset V V X) / V.fpDim = 4 * Real.cos (Real.pi / n) ^ 2 :=
+  Local.corollary10_6_realization n hn
+
 section
 variable {C : Type*} [Category.{0} C] [FusionCategory ℂ C]
 
@@ -102,6 +116,7 @@ end
 #print axioms Local.component_count_bound
 #print axioms Local.fpIndex_eq_count_iff
 #print axioms Local.corollary10_6_fp
+#print axioms verlindeFundamentals
 #print axioms Local.corollary10_6_realization
 #print axioms Local.corollary10_9_fp
 #print axioms Local.corollary10_9_fp_iff

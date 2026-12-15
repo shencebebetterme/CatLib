@@ -1719,6 +1719,7 @@ norms are independent of them.
 #check Local.fpIndex_eq_count_iff
 #check Local.doubleCoset_indices
 #check Local.corollary10_6_fp
+#check verlindeFundamentals
 #check Local.corollary10_6_realization
 #check Local.fpIndex_sub_one_mem
 #check IndexDivisors.exceptional

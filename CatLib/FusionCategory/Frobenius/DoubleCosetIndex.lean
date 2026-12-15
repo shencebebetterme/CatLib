@@ -208,12 +208,12 @@ theorem trivial_doubleCoset (X : C) [Simple X] :
     exact ⟨Finset.mem_singleton.mp (sub hi) ▸ hi, fun j hj => Finset.mem_singleton.mp (sub hj)⟩)
 
 /-- Sharpness of Corollary 10.6 over the trivial subcategories. -/
-theorem corollary10_6_realization (verlinde : VerlindeFundamentals) (n : ℕ) (hn : 3 ≤ n) :
+theorem corollary10_6_realization (n : ℕ) (hn : 3 ≤ n) :
     ∃ (A : Type 1) (_ : Category.{0} A) (_ : FusionCategory ℂ A)
       (_ : Fintype (SimpleClass A)) (X : A), Simple X ∧
         let V := ClosedSimpleClasses.trivial (C := A) ℂ
         fpMass (doubleCoset V V X) / V.fpDim = 4 * Real.cos (Real.pi / n) ^ 2 := by
-  obtain ⟨A, cat, fus, X, simple, h⟩ := verlinde n hn
+  obtain ⟨A, cat, fus, X, simple, h⟩ := verlindeFundamentals n hn
   let := SimpleClass.fintype ℂ A
   refine ⟨A, cat, fus, inferInstance, X, simple, ?_⟩
   dsimp only

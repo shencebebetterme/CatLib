@@ -5,6 +5,7 @@ public import CatLib.FusionCategory.Frobenius.LocalIndex
 public import CatLib.FusionCategory.Frobenius.LocalDivisibility
 public import CatLib.FusionCategory.LocalModuleRibbon
 public import CatLib.TensorCategory.Module.FrobeniusCoalgebra
+import CatLib.Models.SlTwo.SU2
 
 /-! # Realization by matrix algebras (Theorem 12.1)
 
@@ -85,17 +86,32 @@ theorem realizedOverUnit_of_simple (X : C) [Simple X] :
   · rw [fusionFPDim_unit, div_one]
     exact regularEnd_dimension X
 
-/-- The external Verlinde-category input used in Corollary 10.6. -/
+/-- The fundamental dimensions used for sharpness in §§10 and 12. -/
 def VerlindeFundamentals : Prop :=
   ∀ n : ℕ, 3 ≤ n → ∃ (C : Type 1) (_ : Category.{0} C) (_ : FusionCategory ℂ C) (X : C),
     Simple X ∧ fusionFPDim ℂ X = 2 * Real.cos (Real.pi / n)
 
-/-- The sharpness assertion of Theorem 12.1, relative only to existence
-of the fundamental simples of the type A Verlinde categories. -/
-theorem theorem12_1_realization (verlinde : VerlindeFundamentals) (n : ℕ) (hn : 3 ≤ n) :
+/-- Use the weight-one line of `SU(2)ₖ` at level `k = n - 2`.
+The sine ratio for that line reduces by the double-angle identity. -/
+theorem verlindeFundamentals : VerlindeFundamentals := by
+  intro n hn
+  obtain ⟨k, rfl⟩ : ∃ k : ℕ, n = k + 2 := ⟨n - 2, by omega⟩
+  let a : SlTwo.Weight k := ⟨1, by omega⟩
+  refine ⟨SlTwo.SU2 k, inferInstance, inferInstance, SlTwo.SU2.line k a,
+    (SlTwo.SU2.data k).simple_line a, ?_⟩
+  have hs : 0 < Real.sin (Real.pi / ((k : ℝ) + 2)) :=
+    Real.sin_pos_of_pos_of_lt_pi (by positivity)
+      (div_lt_self Real.pi_pos (by linarith [Nat.cast_nonneg (α := ℝ) k]))
+  rw [SlTwo.SU2.line_fpDim, SlTwo.qdim_eq_div_sin]
+  simp only [a, Nat.cast_one, Nat.cast_add, Nat.cast_ofNat, one_add_one_eq_two]
+  rw [mul_comm Real.pi, mul_div_assoc, Real.sin_two_mul, div_eq_iff hs.ne']
+  ring
+
+/-- Sharpness of Theorem 12.1 for every discrete index. -/
+theorem theorem12_1_realization (n : ℕ) (hn : 3 ≤ n) :
     ∃ (C : Type 1) (_ : Category.{0} C) (_ : FusionCategory ℂ C),
       RealizedOverUnit C (4 * Real.cos (Real.pi / n) ^ 2) := by
-  obtain ⟨C, cat, fus, X, simpX, e⟩ := verlinde n hn
+  obtain ⟨C, cat, fus, X, simpX, e⟩ := verlindeFundamentals n hn
   refine ⟨C, cat, fus, ?_⟩
   rw [show 4 * Real.cos (Real.pi / n) ^ 2 = fusionFPDim ℂ X ^ 2 by rw [e]; ring]
   exact realizedOverUnit_of_simple X
