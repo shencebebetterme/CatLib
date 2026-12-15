@@ -55,7 +55,7 @@ private def compatible (f : G →* Equiv.Perm A) : Subgroup G where
     rw [map_inv,cancel,a,map_add,Representation.self_inv_apply,add_assoc,
       ← a,cancel,add_zero]
 
-private theorem exact_at (hr : 0 < r) (b : cocycles₁ A) (g : G) (zero : b (g^r) = 0) :
+theorem exact_at (hr : 0 < r) (b : cocycles₁ A) (g : G) (zero : b (g^r) = 0) :
     ∃ v, b g = A.ρ g v - v := by
   let t := ∑ i ∈ Finset.range r, b (g^i)
   have h : A.ρ g t + (r : ℂ) • b g = t := by

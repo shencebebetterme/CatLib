@@ -1,0 +1,103 @@
+module
+
+public import Mathlib.RingTheory.Smooth.Field
+public import Mathlib.RingTheory.Adjoin.Polynomial.Transcendental
+public import Mathlib.RingTheory.Derivation.Basic
+public import Mathlib.Algebra.TrivSqZeroExt.Basic
+public import Mathlib.Basic.Complex.Basic
+
+/-! # Detecting algebraicity of a complex number by derivations
+
+For a transcendental element x, send x to x + ε in the dual numbers.
+Formal smoothness over the polynomial subalgebra extends this map to
+the whole field with prescribed reduction modulo ε.
+-/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.Frobenius.External
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 900000
+
+open Polynomial IntermediateField TrivSqZeroExt
+open scoped IntermediateField.algebraAdjoinAdjoin
+
+private theorem smooth_field (K : Type) [Field K] [CharZero K] [Algebra K ℂ] :
+    Algebra.FormallySmooth K ℂ := by
+  obtain ⟨s,h⟩ := exists_isTranscendenceBasis K ℂ
+  have := h.isAlgebraic_field
+  exact .of_algebraicIndependent_of_isSeparable h.1
+
+private theorem smooth_adjoin (x : ℂ) : Algebra.FormallySmooth (Algebra.adjoin ℚ {x}) ℂ := by
+  have : Algebra.FormallySmooth (Algebra.adjoin ℚ {x}) ℚ⟮x⟯ :=
+    .of_isLocalization (nonZeroDivisors _)
+  have := smooth_field ℚ⟮x⟯
+  exact .comp _ ℚ⟮x⟯ _
+
+private abbrev Dual := TrivSqZeroExt ℂ ℂ
+
+theorem transcendental_derivation {x : ℂ} (h : Transcendental ℚ x) :
+    ∃ D : Derivation ℤ ℂ ℂ, D x = 1 := by
+  let A := Algebra.adjoin ℚ ({x} : Set ℂ)
+  let e := Polynomial.algEquivOfTranscendental ℚ x h
+  let a : Dual := inl x + inr 1
+  let f : A →ₐ[ℚ] Dual := (aeval a).comp e.symm.toAlgHom
+  have ef (q : ℚ[X]) : f (e q) = aeval a q := by
+    change aeval a (e.symm (e q)) = _
+    rw [e.symm_apply_apply]
+  have red (p : A) : (f p).fst = p.val := by
+    obtain ⟨q,rfl⟩ := e.surjective p
+    have t : (fstHom ℚ ℂ ℂ).comp (aeval a) = aeval x := by
+      ext
+      simp [a]
+    rw [ef]
+    change ((fstHom ℚ ℂ ℂ).comp (aeval a)) q = _
+    rw [t]
+    have eq : A.val.comp e.toAlgHom = aeval x := by ext; simp [e,A]
+    exact (DFunLike.congr_fun eq q).symm
+  let _ : Algebra A Dual := f.toRingHom.toAlgebra
+  let g : Dual →ₐ[A] ℂ := {
+    __ := (fstHom ℚ ℂ ℂ).toRingHom
+    commutes' := red }
+  have nil : IsNilpotent (RingHom.ker g) := by
+    refine ⟨2,?_⟩
+    refine (pow_two (RingHom.ker g)).trans ?_
+    apply bot_unique
+    apply Ideal.mul_le.mpr
+    intro y hy z hz
+    change y.fst = 0 at hy
+    change z.fst = 0 at hz
+    change y*z = 0
+    apply TrivSqZeroExt.ext <;> simp [hy,hz]
+  have surj : Function.Surjective g := fst_surjective
+  have : Algebra.FormallySmooth A ℂ := smooth_adjoin x
+  let l := Algebra.FormallySmooth.liftOfSurjective (AlgHom.id A ℂ) g surj nil
+  have hl (y : ℂ) : (l y).fst = y :=
+    Algebra.FormallySmooth.liftOfSurjective_apply (AlgHom.id A ℂ) g surj nil y
+  let d : ℂ →+ ℂ := {
+    toFun y := (l y).snd
+    map_add' y z := by rw [map_add,snd_add]
+    map_zero' := by rw [map_zero,snd_zero] }
+  have prod (y z : ℂ) : d.toIntLinearMap (y*z) =
+      y • d.toIntLinearMap z + z • d.toIntLinearMap y := by
+    change (l (y*z)).snd = y • (l z).snd + z • (l y).snd
+    rw [map_mul,snd_mul,hl,hl]
+    change y * (l z).snd + (l y).snd * z = y * (l z).snd + z * (l y).snd
+    rw [mul_comm _ z]
+  refine ⟨Derivation.mk' d.toIntLinearMap prod,?_⟩
+  change (l x).snd = 1
+  have hx : l x = a := by
+    have u : algebraMap A ℂ (e X) = x := by
+      change (e X).val = x
+      rw [algEquivOfTranscendental_apply_X]
+    exact (congrArg l u.symm).trans ((l.commutes (e X)).trans ((ef X).trans (aeval_X a)))
+  rw [hx]
+  simp [a]
+
+theorem algebraic_of_derivations (x : ℂ) (h : ∀ D : Derivation ℤ ℂ ℂ, D x = 0) :
+    IsAlgebraic ℚ x := by
+  by_contra ne
+  obtain ⟨D,e⟩ := transcendental_derivation ne
+  exact zero_ne_one ((h D).symm.trans e)
+
+end CatLib.Frobenius.External
