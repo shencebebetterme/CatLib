@@ -6,6 +6,7 @@ public import CatLib.FusionCategory.Morita
 public import CatLib.FusionCategory.Condensation
 public import CatLib.FusionCategory.Pointed
 public import CatLib.FusionCategory.FibonacciAction
+public import CatLib.FusionCategory.TwoSummandAlgebra
 
 -- Dimensions, indicators and sphericalization
 public import CatLib.FusionCategory.Indicators

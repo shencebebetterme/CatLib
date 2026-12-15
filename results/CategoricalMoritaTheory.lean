@@ -3,6 +3,7 @@ module
 public import CatLib.FusionCategory.Morita
 public import CatLib.FusionCategory.Dimension.GoldenModule
 public import CatLib.FusionCategory.FibonacciAction
+public import CatLib.FusionCategory.TwoSummandAlgebra
 
 /-! # Dual categories and categorical Morita theory
 
@@ -30,6 +31,11 @@ The dimension sums and a divisibility test give a converse. -/
 #check GoldenRatio.algebra_of_rank_two
 #check GoldenRatio.rank_of_algebra
 #check GoldenRatio.rank_two_iff
+
+/-! A separable algebra on `𝟙 ⊞ X` is unique up to isomorphism for a noninvertible
+simple `X` whose square contains `𝟙` and `X` each with multiplicity one. -/
+#check TwoSummandAlgebra.adjacent_ne
+#check TwoSummandAlgebra.Splitting.nonempty_iso_of_separable
 
 /-! The action `L(X)(m) = X ⊙ m` on a split finite semisimple module category
 admits a left adjoint with `Hom(G(P),X) ≃ Nat(P,L(X))` for finite semisimple `C`. -/
