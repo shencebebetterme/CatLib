@@ -53,6 +53,7 @@ In prime rank the number of strands is at most 2d, and on four strands
 no proper interval twist is scalar.
 The chamber input tests the primitive equations on simple summands.
 Independent boundary tests in rank d require 6 ≤ s ≤ d+1 active marks.
+If s ≥ 8, the endpoint argument further gives s ≤ d.
 On every six consecutive marks numbered locally from 0 to 5,
 at least one of the twists 03, 13, 24, 25 must have fixed-space
 codimension at least two.
@@ -1453,6 +1454,10 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Chord.WindowWitness.obstruction
 #check External.Chord.largeWindow_of_failure
 #check External.Chord.joint_of_thin_window
+#check External.Chord.WindowWitness.expand_kernel
+#check External.Chord.WindowWitness.fixed_expansion
+#check External.Chord.WindowWitness.strict
+#check External.boundary_endpoints
 #check External.Chord.joint_of_thin_twists
 #check External.OrderedFormsAt.rank_four
 #check External.AffineImage.full_support

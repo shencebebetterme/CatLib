@@ -890,6 +890,7 @@ public import CatLib.FusionCategory.Frobenius.SeparateColumns
 public import CatLib.FusionCategory.Frobenius.SeparateRows
 public import CatLib.FusionCategory.Frobenius.ShiftedCycles
 public import CatLib.FusionCategory.Frobenius.ShiftedTraces
+public import CatLib.FusionCategory.Frobenius.ShortEndpoints
 public import CatLib.FusionCategory.Frobenius.ShortExceptions
 public import CatLib.FusionCategory.Frobenius.ShortSpan
 public import CatLib.FusionCategory.Frobenius.SignMoves
@@ -1049,6 +1050,8 @@ public import CatLib.FusionCategory.Frobenius.ValuedSpecialization
 public import CatLib.FusionCategory.Frobenius.ValuedUltrapower
 public import CatLib.FusionCategory.Frobenius.ValuedWindows
 public import CatLib.FusionCategory.Frobenius.VirtualDiagonal
+public import CatLib.FusionCategory.Frobenius.WindowKernel
+public import CatLib.FusionCategory.Frobenius.WindowSupport
 public import CatLib.FusionCategory.Frobenius.WindowWitness
 public import CatLib.FusionCategory.Frobenius.WordAttachment
 public import CatLib.FusionCategory.Frobenius.WordBall

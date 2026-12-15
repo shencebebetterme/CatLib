@@ -8,7 +8,7 @@ public import CatLib.FusionCategory.Frobenius.PacketRank
 public import CatLib.FusionCategory.Frobenius.PacketCodimension
 public import CatLib.FusionCategory.Frobenius.SimpleChamber
 public import CatLib.FusionCategory.Frobenius.SmallComparisons
-public import CatLib.FusionCategory.Frobenius.ThinWindow
+public import CatLib.FusionCategory.Frobenius.ShortEndpoints
 
 /-! # Joint reduction of the two ordered inputs -/
 
@@ -40,11 +40,13 @@ theorem OrderedFormsAt.rank_four {n r : ℕ} {S : Finset ℕ} (forms : OrderedFo
   exact boundary_chain hr ok lt lt
 
 open Boundary Disk.Cuts Module in
-/-- With ordered forms, independent boundary tests have 6 ≤ s ≤ d+1. -/
+/-- With ordered forms, independent boundary tests have 6 ≤ s ≤ d+1,
+with equality at the upper end possible only for six or seven marks. -/
 def RemainingBoundary (n r : ℕ) : Prop :=
   ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
     ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
-      B.ρ.IsIrreducible → S.card ≤ finrank ℂ B + 1 → Chord.Neighbors B.ρ.toHomUnits →
+      B.ρ.IsIrreducible → S.card ≤ finrank ℂ B + 1 →
+      (8 ≤ S.card → S.card ≤ finrank ℂ B) → Chord.Neighbors B.ρ.toHomUnits →
       (∀ T ⊆ S, S.card ≤ T.card + finrank ℂ (fixedOnMarks B T) + 1) →
       Chord.LargeWindow B.ρ →
         JointOn (fun f : OrderedFace n S => (f.cut r).subtype) B
@@ -56,7 +58,7 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
   constructor
   · rintro ⟨h,d⟩
     exact ⟨fun r hr => (orderedFormsAt_iff_simple (by omega)).mp (h r hr),
-      fun n r _ hr S ok size B _ irr _ _ _ _ =>
+      fun n r _ hr S ok size B _ irr _ _ _ _ _ =>
         (d n r hr).faces ok (by omega) _ B rfl inferInstance⟩
   rintro ⟨h,d⟩
   have forms (r) (hr : 3 ≤ r) : OrderedFormsAt r :=
@@ -71,7 +73,10 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
   · intro b hb
     by_contra bad
     have near := Chord.boundary_neighbors B (by omega) ok (by omega) irr b hb bad
-    exact bad (d n r (by omega) hr S ok lt B irr le near
+    have strict (big : 8 ≤ S.card) : S.card ≤ Module.finrank ℂ B := by
+      by_contra! small
+      exact bad (boundary_endpoints (by omega) ok big small B rfl inferInstance b hb)
+    exact bad (d n r (by omega) hr S ok lt B irr le strict near
       (Chord.fixed_bound B (by omega) ok lt irr b hb bad)
       (Chord.largeWindow_of_failure (by omega) ok (by omega) irr hb bad) b hb)
   exact Chord.packet_chain B (by omega) ok lt (by omega) irr
