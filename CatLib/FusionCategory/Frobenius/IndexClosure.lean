@@ -3,13 +3,13 @@ module
 public import CatLib.FusionCategory.Frobenius.FrobeniusIndex
 public import CatLib.FusionCategory.Frobenius.LocalIndex
 public import CatLib.FusionCategory.Sphericalization.CyclotomicTransfer
-public import CatLib.NumberTheory.CyclotomicIntegerCriterion
+public import CatLib.NumberTheory.CyclotomicHouse
 public import Mathlib.Topology.GDelta.Basic
 
 /-! # Well-ordering and closure of the index set (Corollary 12.2)
 
-The sole external input here is well-ordering of the squares of houses of
-cyclotomic integers. The closure argument works for any well-ordered subset
+The squares of houses of cyclotomic integers are well ordered by
+`CyclotomicMean.squares_isWF`. The closure argument works for any well-ordered subset
 of the real line, including unbounded sets and sets with limit points.
 -/
 
@@ -22,20 +22,23 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 set_option synthInstance.maxSize 4096
 
-/-- The number-theoretic input [3, Theorem 1.3] in v3, with the house
+/-- The statement of [3, Theorem 1.3] in v3, with the house
 expressed as the largest absolute value in the Galois orbit. -/
 def CyclotomicHouseWellOrdering : Prop :=
   IsWF {r : ℝ | ∃ z : ℂ, IsCyclotomicInteger z ∧ ∃ h : ℝ,
     IsGreatest (Set.range fun σ : ℂ ≃ₐ[ℚ] ℂ => ‖σ z‖) h ∧ r = h ^ 2}
 
+theorem cyclotomicHouseWellOrdering : CyclotomicHouseWellOrdering :=
+  CyclotomicMean.squares_isWF
+
 /-- A common ambient set, independent of the categories and of their ranks. -/
 def indexValues : Set ℝ := {q | IndexSpectrum q ∧ IsCyclotomicInteger (q : ℂ)}
 
-theorem indexValues_isWF (houses : CyclotomicHouseWellOrdering) : indexValues.IsWF := by
+theorem indexValues_isWF : indexValues.IsWF := by
   rw [isWF_iff_no_descending_seq]
   intro f dec hf
   have mem (n : ℕ) : IndexSpectrum (f n) ∧ IsCyclotomicInteger (f n : ℂ) := hf n
-  apply isWF_iff_no_descending_seq.mp houses (fun n => f n ^ 2)
+  apply isWF_iff_no_descending_seq.mp cyclotomicHouseWellOrdering (fun n => f n ^ 2)
   · intro i j ij
     exact pow_lt_pow_left₀ (dec ij) (mem j).1.pos.le (by decide)
   intro n
@@ -75,9 +78,9 @@ theorem closure_of_wellOrdered {s : Set ℝ} (hs : s.IsWF) :
 
 /-- Corollary 12.2 for any collection of indices and normalized mass sums
 from any categories, via the two membership theorems below. -/
-theorem corollary12_2 (houses : CyclotomicHouseWellOrdering) {s : Set ℝ} (sub : s ⊆ indexValues) :
+theorem corollary12_2 {s : Set ℝ} (sub : s ⊆ indexValues) :
     s.IsWF ∧ (closure s).Countable ∧ IsNowhereDense (closure s) := by
-  have h := (indexValues_isWF houses).mono sub
+  have h := indexValues_isWF.mono sub
   exact ⟨h, closure_of_wellOrdered h⟩
 
 variable {C : Type*} [Category.{0} C] [FusionCategory ℂ C]

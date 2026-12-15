@@ -1,6 +1,7 @@
 module
 
 public import CatLib.NumberTheory.BoundedPowers
+public import CatLib.NumberTheory.CyclotomicHouse
 public import CatLib.NumberTheory.DNumberQuotientNorm
 public import CatLib.NumberTheory.FinitePlaceExtension
 public import CatLib.NumberTheory.IntegralPowerSums

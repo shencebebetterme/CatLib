@@ -1733,6 +1733,9 @@ norms are independent of them.
 #check theorem12_1_realization
 #check normalizedMass_sum_mem
 #check frobenius_index_mem
+#check CyclotomicMean.bounded_length
+#check cyclotomicHouseWellOrdering
+#check indexValues_isWF
 #check corollary12_2
 
 end CatLib.Frobenius.Palcoux

@@ -75,6 +75,12 @@ end
 
 example : VerlindeFundamentals := verlindeFundamentals
 
+example : CyclotomicHouseWellOrdering := cyclotomicHouseWellOrdering
+
+example {s : Set ℝ} (sub : s ⊆ indexValues) :
+    s.IsWF ∧ (closure s).Countable ∧ IsNowhereDense (closure s) :=
+  corollary12_2 sub
+
 example (n : ℕ) (hn : 3 ≤ n) :
     ∃ (C : Type 1) (_ : Category.{0} C) (_ : FusionCategory ℂ C),
       RealizedOverUnit C (4 * Real.cos (Real.pi / n) ^ 2) :=
@@ -126,4 +132,7 @@ end
 #print axioms theorem12_1_realization
 #print axioms frobenius_index_mem
 #print axioms normalizedMass_sum_mem
+#print axioms CyclotomicMean.bounded_length
+#print axioms cyclotomicHouseWellOrdering
+#print axioms indexValues_isWF
 #print axioms corollary12_2
