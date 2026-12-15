@@ -31,9 +31,8 @@ theorem run_tail (i n q : ℕ) (h : q ≤ N) (hq : i+n < q) :
     MulAut.conj (run s i n) (tailRatio s i n q) =
       tailRatio s (i+1) n q * (wind s i n)⁻¹ := by
   obtain ⟨t,rfl⟩ : ∃ t, q = i+n+1+t := ⟨q-(i+n+1),by omega⟩
-  have c : Commute (twist s (i+n+1) t) (run s i n) := by
-    refine run_commute _ _ fun k l r => Commute.symm ?_
-    exact restrict_twist H _ _ (by omega) _ fun a b d => H.far k a (by omega) (by omega)
+  have c : Commute (twist s (i+n+1) t) (run s i n) :=
+    (run_comm H i n t h).symm
   have d : Commute (twist s i (n+t+1)) (wind s i n) := by
     have e := nested H i (n+t+1) i (n+1) (by omega) le_rfl (by omega)
     have f := nested H i (n+t+1) (i+1) n (by omega) (by omega) (by omega)
