@@ -12,6 +12,9 @@ public import papers.MoritaClassification.Endpoint
 public import papers.MoritaClassification.Exceptional
 public import papers.MoritaClassification.LargeRanks
 public import papers.MoritaClassification.Restriction
+public import papers.MoritaClassification.Table
+public import papers.MoritaClassification.MixedFour
+public import papers.MoritaClassification.MixedTwo
 public import papers.MoritaClassification.MinimumAlgebra
 public import papers.MoritaClassification.ModuleRanks
 public import papers.MoritaClassification.Obstructions
@@ -130,6 +133,25 @@ namespace CatLib.MoritaClassification
 #check HeckeCenter.residual
 #check HeckeCenter.indicator
 #check HeckeCenter.heckeRank_ne_six
+#check FusionCenter.PositiveRibbon.sMatrix_map
+#check FusionCenter.PositiveRibbon.twist_map
+#check MoritaDualEquivalence.overlap
+#check FusionCenter.ModuleProjection.mixed_overlap
+#check HeckeCenter.exists_transport
+#check HeckeCenter.along_rank
+#check HeckeCenter.mixed
+#check HeckeCenter.no_algebra_six
+#check HeckeCenter.ranks
+#check HeckeCenter.eq_of_based_iso
+#check HeckeCenter.rank_of_based_iso
+#check HeckeCenter.rank_of_same_dual
+#check HeckeCenter.unique_eight
+#check HeckeCenter.count_eight
+#check HeckeCenter.count_outside_two_four
+#check MixedTwo.Action.dichotomy
+#check MixedTwo.Mixed.at_most_two
+#check MixedFour.Columns.minimum_iff
+#check MixedFour.Columns.opposite
 #check Actions.based_automorphism_iff
 #check Actions.tensor_symmetry
 

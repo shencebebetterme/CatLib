@@ -3,6 +3,9 @@ module
 public import CatLib.FusionCategory.Morita
 public import CatLib.FusionCategory.AlgebraBlocks
 public import CatLib.FusionCategory.Center.RestrictionSpectrum
+public import CatLib.FusionCategory.Center.PositiveTransport
+public import CatLib.FusionCategory.Center.MoritaOverlap
+public import CatLib.FusionCategory.Center.MixedOverlap
 public import CatLib.FusionCategory.Finiteness.MoritaClasses
 public import CatLib.FusionCategory.Dimension.GoldenModule
 public import CatLib.FusionCategory.FibonacciAction
@@ -39,6 +42,10 @@ center form a fixed vector of the normalized modular operators. -/
 #check FusionCenter.Restriction.twist_fixed
 #check FusionCenter.Restriction.spectrum
 #check FusionCenter.Restriction.indicator
+#check FusionCenter.PositiveRibbon.sMatrix_map
+#check FusionCenter.PositiveRibbon.twist_map
+#check MoritaDualEquivalence.overlap
+#check FusionCenter.ModuleProjection.mixed_overlap
 
 /-! Assemble a unital multiplication from its binary channels and
 test associativity on the nonunit summands. -/
