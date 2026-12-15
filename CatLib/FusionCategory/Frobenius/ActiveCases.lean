@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Frobenius.ExceptionalChords
 public import CatLib.FusionCategory.Frobenius.FoldModel
 public import CatLib.FusionCategory.Frobenius.MotionRank
 
@@ -20,6 +21,7 @@ conditions are automatic in prime rank. -/
 structure TraceCase : Prop where
   active : Active ρ n
   infinite : ¬ FiniteLineOrbit ρ
+  exceptional : 4 ≤ n → ExceptionalSupport ρ
   simple : finrank ℂ V ≤ 5 ∨ (finrank ℂ V).Prime → (ordered ρ).IsIrreducible
   motion : (finrank ℂ V).Prime → Motion.SimpleMotions ρ
   length : Motion.SimpleMotions ρ → n ≤ (finrank ℂ V)^2 + 1
@@ -43,7 +45,7 @@ theorem traceCase_of_failure (active : Active ρ n) (irr : ρ.IsIrreducible)
   have simple (h : finrank ℂ V ≤ 5 ∨ (finrank ℂ V).Prime) : (ordered ρ).IsIrreducible := by
     by_contra red
     exact bad (integralModel_of_reducible ρ irr q red h)
-  refine ⟨active,infinite,simple,
+  refine ⟨active,infinite,fun hn => exceptionalSupport_of_failure ρ irr q hn bad,simple,
     fun prime => Motion.simpleMotions_of_prime ρ active (simple (.inr prime)) prime infinite,
     Motion.strand_bound active,Motion.strand_bound_periodic active,?_,?_⟩
   · rintro rfl prime sc

@@ -20,67 +20,97 @@ local notation "T" => chord w
 local notation "σ" => ordered ρ
 local notation "tr" => LinearMap.trace ℂ V
 
+/-- The exceptional letters are leaves with distinct reflection neighbors. -/
+theorem moving_character_of_leaves (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
+    {p r : F} (gap : Gap p r)
+    (leaves : ∀ h ∈ fanSet w p r, ¬ ScalarPlusRankOne (ρ h) →
+      ∃ k, (∀ g ∈ fanSet w p r, ¬ Commute h g → g = k) ∧
+        ∀ a ∈ fanSet w p r, ¬ ScalarPlusRankOne (ρ a) → a ≠ h → Commute h a ∧ Commute k a) :
+    IntegralCharacter ((σ).comp (moving w p r).subtype) := by
+  apply moving_character_of_fan ρ q
+  apply trace_of_connected
+  intro l hl con
+  let : DecidableEq (stabilizer w) := Classical.typeDecidableEq _
+  induction hs : l.toFinset using Finset.strongInductionOn generalizing l with
+  | _ S ih =>
+    subst S
+    by_cases all : ∀ g ∈ l, ScalarPlusRankOne (ρ g)
+    · exact trace_of_fan_reflections ρ q gap l hl all
+    push Not at all
+    obtain ⟨h,mem,nr⟩ := all
+    obtain ⟨k,edge,other⟩ := leaves h (hl h mem) nr
+    have ihh := fanSet_sub p r (hl h mem)
+    have qh := q h (intervalGenerators_twist w ihh)
+    by_cases cent : ∀ g ∈ l, Commute h g
+    · rw [constant_word con mem cent,map_pow]
+      exact trace_pow_isIntegral_of_integral_eigenvalues _ (fun _ => qh.integral) _
+    push Not at cent
+    obtain ⟨b,hb,bad⟩ := cent
+    have eb := edge b (hl b hb) bad
+    subst b
+    have ne : k ≠ h := fun e => bad (e ▸ Commute.refl _)
+    have ik := fanSet_sub p r (hl k hb)
+    have rk : ScalarPlusRankOne (ρ k) := by
+      by_contra notrank
+      exact bad (other k (hl k hb) notrank ne).1
+    let A := (l.toFinset.erase h).erase k
+    have info (a) (ha : a ∈ A) : a ≠ k ∧ a ≠ h ∧ a ∈ l := by simpa [A] using ha
+    apply trace_of_local_cut ρ (A := A) (B := {h}) _ rk _ _ _ _ l
+    · intro a ha
+      by_cases e : a = k
+      · exact Finset.mem_insert.mpr (.inl e)
+      by_cases d : a = h
+      · simp [d]
+      exact Finset.mem_insert_of_mem (Finset.mem_union_left _
+        (Finset.mem_erase.mpr ⟨e,Finset.mem_erase.mpr ⟨d,ha⟩⟩))
+    · intro a ha b hb'
+      obtain rfl := Finset.mem_singleton.mp hb'
+      exact (not_not.mp (mt (edge a (hl a (info a ha).2.2)) (info a ha).1)).symm
+    · intro a ha
+      by_cases good : ScalarPlusRankOne (ρ a)
+      · exact .inl good
+      have ma := hl a (info a ha).2.2
+      exact .inr ⟨(other a ma good (info a ha).2.1).2,
+        q a (intervalGenerators_twist w (fanSet_sub p r ma))⟩
+    · intro b hb'
+      rwa [Finset.mem_singleton.mp hb']
+    · intro x hx
+      have sub (g) (hg : g ∈ x) : g ∈ l ∧ g ≠ h := by
+        rcases Finset.mem_insert.mp (hx (List.mem_toFinset.mpr hg)) with rfl|t
+        · exact ⟨hb,ne⟩
+        exact ⟨(info g t).2.2,(info g t).2.1⟩
+      have lt : x.toFinset ⊂ l.toFinset :=
+        ⟨fun g hg => List.mem_toFinset.mpr (sub g (List.mem_toFinset.mp hg)).1,
+          fun le => (sub h (List.mem_toFinset.mp (le (List.mem_toFinset.mpr mem)))).2 rfl⟩
+      apply trace_of_connected ρ (↑x.toFinset) _ x (fun _ => List.mem_toFinset.mpr)
+      intro z hz cz
+      have le : z.toFinset ⊆ x.toFinset := fun a ha => hz a (List.mem_toFinset.mp ha)
+      exact ih _ (Finset.ssubset_of_subset_of_ssubset le lt) z
+        (fun a ha => hl a (sub a (List.mem_toFinset.mp (hz a ha))).1) cz rfl
+    intro x hx
+    exact trace_pair_quasi ρ qh (q k (intervalGenerators_twist w ik)) rk
+      (quasi_product q (intervalGenerators_pair w ihh ik)) x (fun g hg =>
+        (Finset.mem_insert.mp (hx (List.mem_toFinset.mpr hg))).symm.imp_left Finset.mem_singleton.mp)
+
 theorem moving_character_of_leaf (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
     {p r : F} (gap : Gap p r) (h k : stabilizer w)
     (rank : ∀ g ∈ fanSet w p r, g ≠ h → ScalarPlusRankOne (ρ g))
     (edge : ∀ g ∈ fanSet w p r, ¬ Commute h g → g = k) :
     IntegralCharacter ((σ).comp (moving w p r).subtype) := by
-  apply moving_character_of_fan ρ q
-  apply trace_of_connected
-  intro l hl con
-  by_cases mem : h ∈ l
-  case neg =>
-    exact trace_of_fan_reflections ρ q gap l hl
-      (fun g hg => rank g (hl g hg) (by rintro rfl; contradiction))
-  have ih := fanSet_sub p r (hl h mem)
-  have qh := q h (intervalGenerators_twist w ih)
-  by_cases cent : ∀ g ∈ l, Commute h g
-  · rw [constant_word con mem cent,map_pow]
-    exact trace_pow_isIntegral_of_integral_eigenvalues _ (fun _ => qh.integral) _
-  push Not at cent
-  obtain ⟨b,hb,bad⟩ := cent
-  have eb := edge b (hl b hb) bad
-  subst b
-  have ne : k ≠ h := fun e => bad (e ▸ Commute.refl _)
-  have ik := fanSet_sub p r (hl k hb)
-  have rk := rank k (hl k hb) ne
-  let : DecidableEq (stabilizer w) := Classical.typeDecidableEq _
-  let A := (l.toFinset.erase h).erase k
-  have info (a) (ha : a ∈ A) : a ≠ k ∧ a ≠ h ∧ a ∈ l := by simpa [A] using ha
-  apply trace_of_cut ρ (A := A) (B := {h}) _ rk _ _ _ _ l
-  · intro a ha
-    by_cases e : a = k
-    · exact Finset.mem_insert.mpr (.inl e)
-    by_cases d : a = h
-    · simp [d]
-    exact Finset.mem_insert_of_mem (Finset.mem_union_left _
-      (Finset.mem_erase.mpr ⟨e,Finset.mem_erase.mpr ⟨d,ha⟩⟩))
-  · intro a ha b hb'
-    obtain rfl := Finset.mem_singleton.mp hb'
-    exact (not_not.mp (mt (edge a (hl a (info a ha).2.2)) (info a ha).1)).symm
-  · exact fun a ha => rank a (hl a (info a ha).2.2) (info a ha).2.1
-  · intro b hb'
-    rwa [Finset.mem_singleton.mp hb']
-  · intro x hx
-    have sub (g) (hg : g ∈ x) : g ∈ l ∧ g ≠ h := by
-      rcases Finset.mem_insert.mp (hx (List.mem_toFinset.mpr hg)) with rfl|t
-      · exact ⟨hb,ne⟩
-      exact ⟨(info g t).2.2,(info g t).2.1⟩
-    exact trace_of_fan_reflections ρ q gap x (fun g hg => hl g (sub g hg).1)
-      (fun g hg => rank g (hl g (sub g hg).1) (sub g hg).2)
-  intro x hx
-  exact trace_pair_quasi ρ qh (q k (intervalGenerators_twist w ik)) rk
-    (quasi_product q (intervalGenerators_pair w ih ik)) x (fun g hg =>
-      (Finset.mem_insert.mp (hx (List.mem_toFinset.mpr hg))).symm.imp_left Finset.mem_singleton.mp)
+  apply moving_character_of_leaves ρ q gap
+  intro a ha nr
+  have e : a = h := Classical.byContradiction fun ne => nr (rank a ha ne)
+  subst a
+  exact ⟨k,edge,fun b hb nb ne => (nb (rank b hb ne)).elim⟩
 
 omit [FiniteDimensional ℂ V] in
-private theorem fan_chord {p r : F} {g : stabilizer w} (hg : g ∈ fanSet w p r) :
+theorem fan_chord {p r : F} {g : stabilizer w} (hg : g ∈ fanSet w p r) :
     ∃ i j, (i = p ∨ i = r) ∧ g = (T i j).val := by
   obtain ⟨⟨_|_,t⟩,rfl⟩ := hg
   · exact ⟨_,_,.inl rfl,rfl⟩
   exact ⟨_,_,.inr rfl,rfl⟩
 
-private theorem cross_short {i j k z t : F} (a : Gap i j) (b : Gap j k)
+theorem cross_short {i j k z t : F} (a : Gap i j) (b : Gap j k)
     (nz : z ≠ j) (h : ¬ Apart i k z t) : t = j := by
   have m := (gap_cut a).1
   have l := (gap_cut b).1

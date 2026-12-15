@@ -41,7 +41,11 @@ connected support of lengths 3 through d² in rank d ≥ 4 on at least four acti
 excluding pairs covered by the rank-one perturbation argument. All intervals
 in one word touch one of two adjacent cuts. At least one twist in the word
 must fail to be a rank-one perturbation of a scalar root of unity. When
-the first motion acts irreducibly only cuts 0 and 1 are needed. Only representations
+the first motion acts irreducibly only cuts 0 and 1 are needed. Otherwise
+the first two pairs of cuts can be omitted. Reflection cuts with only
+reflection neighbors on one side are excluded. At least two proper
+chords must be exceptional, and at least three if all exceptional
+chords are short. This includes the four-strand case. Only representations
 with no finite orbit of lines require testing. Rank three is proved for every
 coloring and strand count, even with quasi-unipotent twists.
 In prime rank or rank at most five, only irreducible pure restrictions remain.
@@ -1647,6 +1651,20 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.integralModel_reflections
 #check External.trace_of_fan_reflections
 #check External.integralModel_of_fan_tests
+#check Constituent.fg_operators
+#check Constituent.stableSpan_iff_integralCharacter
+#check Constituent.stableSpan_of_product
+#check RankOneUpdate.trace_insert
+#check RankOneUpdate.trace_of_local_cut
+#check RankOneUpdate.trace_of_short_uncut
+#check External.Motion.cover_pair
+#check External.integralModel_of_remote
+#check External.integralModel_one_exception
+#check External.moving_character_of_leaves
+#check External.integralModel_adjacent_exceptions
+#check External.integralModel_two_short
+#check External.exceptionalSupport_of_failure
+#check External.exceptional_four
 #check External.testWords_finite
 #check External.integralModel_iff_short
 #check External.integralModel_iff_local

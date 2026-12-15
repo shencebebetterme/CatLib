@@ -313,6 +313,7 @@ public import CatLib.FusionCategory.Frobenius.EdgeResolution
 public import CatLib.FusionCategory.Frobenius.EmptyBoundary
 public import CatLib.FusionCategory.Frobenius.EndpointPaths
 public import CatLib.FusionCategory.Frobenius.EndpointSigns
+public import CatLib.FusionCategory.Frobenius.ExceptionalChords
 public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
 public import CatLib.FusionCategory.Frobenius.ExchangePeriods
 public import CatLib.FusionCategory.Frobenius.ExtendedBalance
@@ -332,6 +333,7 @@ public import CatLib.FusionCategory.Frobenius.ExteriorTest
 public import CatLib.FusionCategory.Frobenius.ExteriorUnitors
 public import CatLib.FusionCategory.Frobenius.ExteriorWords
 public import CatLib.FusionCategory.Frobenius.FanExchange
+public import CatLib.FusionCategory.Frobenius.FanLeaf
 public import CatLib.FusionCategory.Frobenius.FanModel
 public import CatLib.FusionCategory.Frobenius.FanPosition
 public import CatLib.FusionCategory.Frobenius.FanStep
@@ -643,6 +645,7 @@ public import CatLib.FusionCategory.Frobenius.MixedSlide
 public import CatLib.FusionCategory.Frobenius.MixedTuple
 public import CatLib.FusionCategory.Frobenius.ModularPullback
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
+public import CatLib.FusionCategory.Frobenius.MotionCover
 public import CatLib.FusionCategory.Frobenius.MotionLinks
 public import CatLib.FusionCategory.Frobenius.MotionNormal
 public import CatLib.FusionCategory.Frobenius.MotionProduct
@@ -668,6 +671,7 @@ public import CatLib.FusionCategory.Frobenius.OddTensor
 public import CatLib.FusionCategory.Frobenius.OpenDiagrams
 public import CatLib.FusionCategory.Frobenius.OperationBounds
 public import CatLib.FusionCategory.Frobenius.OperationEntries
+public import CatLib.FusionCategory.Frobenius.OperatorExtension
 public import CatLib.FusionCategory.Frobenius.OperatorFamily
 public import CatLib.FusionCategory.Frobenius.OperatorSubspace
 public import CatLib.FusionCategory.Frobenius.OperatorWeights
@@ -837,6 +841,7 @@ public import CatLib.FusionCategory.Frobenius.ReducedTraces
 public import CatLib.FusionCategory.Frobenius.ReferenceReduction
 public import CatLib.FusionCategory.Frobenius.ReflectionArm
 public import CatLib.FusionCategory.Frobenius.ReflectionBlocks
+public import CatLib.FusionCategory.Frobenius.ReflectionCut
 public import CatLib.FusionCategory.Frobenius.ReflectionDrop
 public import CatLib.FusionCategory.Frobenius.ReflectionFrame
 public import CatLib.FusionCategory.Frobenius.ReflectionIndex
@@ -852,6 +857,7 @@ public import CatLib.FusionCategory.Frobenius.RegularCoordinates
 public import CatLib.FusionCategory.Frobenius.RegularInduction
 public import CatLib.FusionCategory.Frobenius.RemainingBraids
 public import CatLib.FusionCategory.Frobenius.RemainingCenters
+public import CatLib.FusionCategory.Frobenius.RemoteMotions
 public import CatLib.FusionCategory.Frobenius.RepeatedColor
 public import CatLib.FusionCategory.Frobenius.RepeatedWindows
 public import CatLib.FusionCategory.Frobenius.ResidualBlock
@@ -881,6 +887,7 @@ public import CatLib.FusionCategory.Frobenius.SeparateColumns
 public import CatLib.FusionCategory.Frobenius.SeparateRows
 public import CatLib.FusionCategory.Frobenius.ShiftedCycles
 public import CatLib.FusionCategory.Frobenius.ShiftedTraces
+public import CatLib.FusionCategory.Frobenius.ShortExceptions
 public import CatLib.FusionCategory.Frobenius.ShortSpan
 public import CatLib.FusionCategory.Frobenius.SignMoves
 public import CatLib.FusionCategory.Frobenius.SignRules
