@@ -34,6 +34,9 @@ public import CatLib.FusionCategory.Center.MixedCharacter
 public import CatLib.FusionCategory.Center.TransferBlocks
 public import CatLib.FusionCategory.Center.RestrictionEigen
 public import CatLib.FusionCategory.Center.RestrictionExtension
+public import CatLib.FusionCategory.Connection.Entries
+public import CatLib.FusionCategory.Connection.Transport
+public import CatLib.FusionCategory.Connection.Restriction
 public import CatLib.FusionCategory.Finiteness.InnerGram
 public import CatLib.FusionCategory.ModuleCoinduction.Joint
 public import CatLib.FusionCategory.Morita.BimoduleGram

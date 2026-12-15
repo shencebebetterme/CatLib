@@ -275,6 +275,13 @@ end
 #print axioms Modular.Datum.difference
 #print axioms Principal.classification_of_pairs
 #print axioms Principal.comparison_of_pairs
+#print axioms Connection.Crossing.transport_cap
+#print axioms Connection.Crossing.transport_tri
+#print axioms Principal.labels_table
+#print axioms Principal.based
+#print axioms Flat.Network.tri_checked
+#print axioms Flat.Network.cap_checked
+#print axioms Flat.Network.projected
 #print axioms Radix.zero
 #print axioms Radix.grid
 #print axioms AlgebraX5.Quad.pack_inj

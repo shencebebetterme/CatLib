@@ -39,6 +39,8 @@ public import papers.MoritaClassification.PrincipalComparison
 public import papers.MoritaClassification.PrincipalSpectrum
 public import papers.MoritaClassification.Modular.Sign
 public import papers.MoritaClassification.Flat.Matrix
+public import papers.MoritaClassification.PrincipalBased
+public import papers.MoritaClassification.Flat.Project
 public import papers.MoritaClassification.MinimumAlgebra
 public import papers.MoritaClassification.ModuleRanks
 public import papers.MoritaClassification.Obstructions
@@ -302,6 +304,13 @@ namespace CatLib.MoritaClassification
 #check Modular.Datum.difference
 #check Principal.classification_of_pairs
 #check Principal.comparison_of_pairs
+#check Connection.Crossing.transport_cap
+#check Connection.Crossing.transport_tri
+#check Principal.labels_table
+#check Principal.based
+#check Flat.Network.tri_checked
+#check Flat.Network.cap_checked
+#check Flat.Network.projected
 #check Radix.zero
 #check Radix.grid
 #check AlgebraX5.Quad.pack_inj
