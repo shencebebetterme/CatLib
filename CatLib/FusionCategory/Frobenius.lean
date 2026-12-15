@@ -375,6 +375,7 @@ public import CatLib.FusionCategory.Frobenius.IndexDivisors
 public import CatLib.FusionCategory.Frobenius.IndexExamples
 public import CatLib.FusionCategory.Frobenius.IndexRealization
 public import CatLib.FusionCategory.Frobenius.IndexSpectrum
+public import CatLib.FusionCategory.Frobenius.InducedGenerator
 public import CatLib.FusionCategory.Frobenius.InertiaPrimitive
 public import CatLib.FusionCategory.Frobenius.IntegralMinor
 public import CatLib.FusionCategory.Frobenius.IntegralPolarization
@@ -644,6 +645,7 @@ public import CatLib.FusionCategory.Frobenius.ProductLift
 public import CatLib.FusionCategory.Frobenius.ProductSlices
 public import CatLib.FusionCategory.Frobenius.ProductSlide
 public import CatLib.FusionCategory.Frobenius.ProductSplitting
+public import CatLib.FusionCategory.Frobenius.ProjectedTransport
 public import CatLib.FusionCategory.Frobenius.ProjectiveModel
 public import CatLib.FusionCategory.Frobenius.Proposition41
 public import CatLib.FusionCategory.Frobenius.PullCoherence
@@ -665,6 +667,7 @@ public import CatLib.FusionCategory.Frobenius.RecoupledPivot
 public import CatLib.FusionCategory.Frobenius.ReferenceReduction
 public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
+public import CatLib.FusionCategory.Frobenius.RegularInduction
 public import CatLib.FusionCategory.Frobenius.RestrictionIndex
 public import CatLib.FusionCategory.Frobenius.ReversePeriods
 public import CatLib.FusionCategory.Frobenius.RibbonPairings
