@@ -42,6 +42,8 @@ excluding pairs covered by the rank-one perturbation argument. Only representati
 with no finite orbit of lines require testing. Rank three is proved for every
 coloring and strand count, even with quasi-unipotent twists.
 In prime rank or rank at most five, only irreducible pure restrictions remain.
+In prime rank the number of strands is at most 2d, and on four strands
+no proper interval twist is scalar.
 The chamber input tests the primitive equations on simple summands.
 Independent boundary tests in rank d require 6 ≤ s ≤ d+1 active marks and
 a set of at most three marks with fixed-space codimension at least two.
@@ -1584,6 +1586,14 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Profile.rigid_atom
 #check External.Profile.integralModel_of_active
 #check External.integralModel_three_active
+#check External.integralModel_four_inactive
+#check External.integralModel_four_prime_scalar
+#check External.Motion.simpleMotions_of_prime
+#check External.Motion.short_chain
+#check External.Motion.strand_bound
+#check External.Motion.strand_bound_periodic
+#check External.Profile.traceCase_of_failure
+#check External.Profile.integralModel_of_traceCase
 #check External.testWords_finite
 #check External.integralModel_iff_short
 #check External.integralModel_iff_local

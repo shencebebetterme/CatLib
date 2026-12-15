@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Frobenius.ActiveCases
 public import CatLib.FusionCategory.Frobenius.ActiveCount
 public import CatLib.FusionCategory.Frobenius.ActiveIntervals
 public import CatLib.FusionCategory.Frobenius.ActivePeriods
@@ -233,6 +234,7 @@ public import CatLib.FusionCategory.Frobenius.DeletionValues
 public import CatLib.FusionCategory.Frobenius.DescendMatrices
 public import CatLib.FusionCategory.Frobenius.DetectedLifting
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
+public import CatLib.FusionCategory.Frobenius.DiagonalBound
 public import CatLib.FusionCategory.Frobenius.DiagonalCharacters
 public import CatLib.FusionCategory.Frobenius.DiagonalComparison
 public import CatLib.FusionCategory.Frobenius.DiagonalDisk
@@ -358,6 +360,8 @@ public import CatLib.FusionCategory.Frobenius.FivePeriods
 public import CatLib.FusionCategory.Frobenius.FixedColumn
 public import CatLib.FusionCategory.Frobenius.FixedLift
 public import CatLib.FusionCategory.Frobenius.FlattenSums
+public import CatLib.FusionCategory.Frobenius.FoldKernel
+public import CatLib.FusionCategory.Frobenius.FoldModel
 public import CatLib.FusionCategory.Frobenius.FourAverage
 public import CatLib.FusionCategory.Frobenius.FourDeletion
 public import CatLib.FusionCategory.Frobenius.FourFrames
@@ -628,6 +632,7 @@ public import CatLib.FusionCategory.Frobenius.ModularPullback
 public import CatLib.FusionCategory.Frobenius.ModuleCategory
 public import CatLib.FusionCategory.Frobenius.MotionLinks
 public import CatLib.FusionCategory.Frobenius.MotionNormal
+public import CatLib.FusionCategory.Frobenius.MotionRank
 public import CatLib.FusionCategory.Frobenius.MotionTransport
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.NaturalPeriod
@@ -759,6 +764,7 @@ public import CatLib.FusionCategory.Frobenius.PresentedNorm
 public import CatLib.FusionCategory.Frobenius.PresentedRows
 public import CatLib.FusionCategory.Frobenius.PresentedWords
 public import CatLib.FusionCategory.Frobenius.PrimeMotion
+public import CatLib.FusionCategory.Frobenius.PrimeNeighbors
 public import CatLib.FusionCategory.Frobenius.PrimeOrbit
 public import CatLib.FusionCategory.Frobenius.ProductAverage
 public import CatLib.FusionCategory.Frobenius.ProductDisk
