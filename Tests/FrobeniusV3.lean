@@ -59,6 +59,22 @@ end
 #print axioms TotalDegree.invariant_basis
 #print axioms Palcoux.proposition42
 #print axioms Palcoux.corollary45_of_references
+
+section
+variable {M : Type 1} [Category.{0} M] [UnitaryBraidedFusionCategory M]
+
+example : Disk.Slots.PureSplitting M := Disk.Slots.unitary_pure_splitting M
+
+open External in
+example (r : RibbonStructure M) (hr : r.IsModular ℂ)
+    (eg : EsnaultGroechenig) (sec : OrderedForms) (inj : OrderedBoundary) :
+    Palcoux.UniformBraidLattices.{0} M :=
+  Palcoux.corollary45_unitary r hr eg sec inj
+end
+
+#print axioms Disk.Slots.unitary_pure_splitting
+#print axioms Palcoux.proposition41_unitary
+#print axioms Palcoux.corollary45_unitary
 #print axioms CentralNorm.proposition61
 #print axioms CentralNorm.proposition61_of_braided
 #print axioms CentralNorm.Estimates.dual_bounds

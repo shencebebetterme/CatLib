@@ -3,6 +3,7 @@ module
 public import CatLib.FusionCategory.Frobenius.ColoredLattice
 public import CatLib.FusionCategory.Frobenius.BraidedField
 public import CatLib.FusionCategory.Frobenius.ReferenceReduction
+public import CatLib.FusionCategory.Frobenius.UnitarySplitting
 
 /-! # Integral braid representations over one number field
 
@@ -28,15 +29,29 @@ def UniformBraidLattices : Prop :=
       [HasBiproduct A] (S : C),
       Nonempty (FieldForm K w A S) ∧ ∀ N : FieldForm K w A S, FullLattice N.ρ
 
+/-- It suffices to verify the spectrum and splitting in the given category. -/
+theorem uniform_of_splitting (h : MonochromaticBraidSpectrum ℂ C)
+    (ss : Disk.Slots.PureSplitting C) :
+    UniformBraidLattices.{u} C := by
+  obtain ⟨K,hK,⟨M⟩⟩ := exists_split_braided_form C
+  refine ⟨K,hK,M,M.integralBraids ss h,?_⟩
+  intro I fin n w A sum S
+  exact ⟨M.fieldForm w A S,fun N => N.hasLattice ss h⟩
+
 /-- The only representation-theoretic inputs needed here are the modular
 spectral assertion and semisimplicity for pure braids on repeated objects. -/
 theorem corollary45 (spec : Proposition41) (pure : PureBraids) :
-    UniformBraidLattices.{u} C := by
-  obtain ⟨K,hK,⟨M⟩⟩ := exists_split_braided_form C
-  have h := braided_spectrum_of_proposition41 spec C
-  refine ⟨K,hK,M,M.integralBraids (pure C) h,?_⟩
-  intro I fin n w A sum S
-  exact ⟨M.fieldForm w A S,fun N => N.hasLattice (pure C) h⟩
+    UniformBraidLattices.{u} C :=
+  uniform_of_splitting C (braided_spectrum_of_proposition41 spec C) (pure C)
+
+/-- For unitary modular categories the dagger supplies both splitting
+steps, in the spectral estimate and in passage to a lattice. -/
+theorem corollary45_unitary {M : Type 1} [Category.{0} M] [UnitaryBraidedFusionCategory M]
+    (r : RibbonStructure M) (hr : r.IsModular ℂ)
+    (eg : EsnaultGroechenig) (sec : OrderedForms) (inj : OrderedBoundary) :
+    UniformBraidLattices.{u} M :=
+  uniform_of_splitting M (simple_iff.mp (proposition41_unitary r hr eg sec inj))
+    (Disk.Slots.unitary_pure_splitting M)
 
 /-- Corollary 4.5 with precisely the external inputs of Theorem 1.1. -/
 theorem corollary45_of_references (eg : EsnaultGroechenig) (pure : PureBraids)

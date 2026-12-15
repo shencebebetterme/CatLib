@@ -20,9 +20,12 @@ set_option synthInstance.maxSize 4096
 variable (M : Type 1) [Category.{0} M] [BraidedFusionCategory ℂ M] [Fintype (SimpleClass M)]
     (r : RibbonStructure M)
 
-theorem high_of_ordered (modular : r.IsModular ℂ) (pure : PureBraids)
+theorem high_of_splitting (modular : r.IsModular ℂ) (split : Disk.Slots.BraidSplitting M)
     (sec : OrderedForms) (inj : OrderedBoundary) : HighVanishing M r ∧ HighSemisimple M := by
-  have ss := Palcoux.pure_of_braid (braid_semisimplicity pure) M r modular
+  have rev := Disk.Slots.reverse_splitting split
+  have ss : Disk.Slots.PureSplitting (FusionProduct ℂ M M) :=
+    Disk.Slots.braid_iff_pure.mp (@DiskMap.product_splitting M M _ _ _
+      (@BraidedFusionCategory.ofExisting ℂ _ M _ _ (reverseBraiding M)) split rev)
   have det : BoundaryDetection M r := by
     refine ⟨0,fun n w _ _ => ?_⟩
     let : FiniteDimensional ℂ (coefficients M r w) := inferInstanceAs
@@ -34,6 +37,10 @@ theorem high_of_ordered (modular : r.IsModular ℂ) (pure : PureBraids)
       sec (semisimple_of_pure M r w ss) _
   obtain ⟨geo,h⟩ := disks_of_cuts M r (cuts_of_pure M r ss det (coherent_of_five M r per))
   exact ⟨high_of_disks M r modular geo,h⟩
+
+theorem high_of_ordered (modular : r.IsModular ℂ) (pure : PureBraids)
+    (sec : OrderedForms) (inj : OrderedBoundary) : HighVanishing M r ∧ HighSemisimple M :=
+  high_of_splitting M r modular (Disk.Slots.braid_iff_pure.mpr (pure M)) sec inj
 
 end CatLib.Frobenius.Sphere
 

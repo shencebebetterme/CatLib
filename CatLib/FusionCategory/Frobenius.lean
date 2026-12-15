@@ -786,6 +786,7 @@ public import CatLib.FusionCategory.Frobenius.TwistSlide
 public import CatLib.FusionCategory.Frobenius.UnframedSplitting
 public import CatLib.FusionCategory.Frobenius.UniformAction
 public import CatLib.FusionCategory.Frobenius.UniformBraidLattice
+public import CatLib.FusionCategory.Frobenius.UnitarySplitting
 public import CatLib.FusionCategory.Frobenius.UniformLayout
 public import CatLib.FusionCategory.Frobenius.UnitComparison
 public import CatLib.FusionCategory.Frobenius.UnitExpressions

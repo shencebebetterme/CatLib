@@ -1252,6 +1252,8 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check Palcoux.central_bounds_of_pure_geometry
 #check Boundary.normal_restriction
 #check Disk.Slots.braid_iff_pure
+#check Disk.Slots.unitary_braid_splitting
+#check Disk.Slots.unitary_pure_splitting
 #check Disk.Slots.reverse_splitting
 #check Boundary.tensor_semisimple
 #check DiskMap.power_square
@@ -1363,6 +1365,8 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.OrderedBoundary.colored
 #check Sphere.high_of_ordered
 #check Palcoux.proposition41_of_ordered
+#check Palcoux.proposition41_unitary
+#check Palcoux.corollary45_unitary
 #check External.Periodic.mul
 #check External.periodic_product
 #check External.Peripheral
