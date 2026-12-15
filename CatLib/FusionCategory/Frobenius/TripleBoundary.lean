@@ -85,6 +85,30 @@ theorem small_joint (small : SmallTriple B) :
   by_contra bad
   exact bad (matching_joint B ok size irr (matching_of_failure B b ok size hb small bad) b hb)
 
+theorem even_joint (rank : 2 * finrank ℂ B + 2 ≤ S.card) :
+    JointOn (fun f : OrderedFace n S => (f.cut r).subtype) B := by
+  by_cases small : SmallTriple B
+  · exact small_joint B ok size irr small
+  unfold SmallTriple at small
+  push Not at small
+  obtain ⟨T,_,card,lt⟩ := small
+  exact boundary_fixed_space r ok size B T (by omega)
+
+omit irr [FiniteDimensional ℂ B] in
+theorem nontrivial_of_failure (b : cocycles₁ B)
+    (hb : ∀ f : OrderedFace n S, TrivialAlong b (f.cut r).subtype)
+    (bad : H1π B b ≠ 0) : ¬ ∀ g v, B.ρ g v = v := by
+  intro h
+  apply bad
+  apply global_of_edges B b 0
+  intro i j ij
+  obtain ⟨v,hv⟩ := local_edges B b ok size hb {i.val,j.val}
+    (lt_of_le_of_lt Finset.card_le_two (by omega))
+  have e := hv i j ij (by simp) (by simp)
+  unfold Solves at e ⊢
+  rw [h,sub_self] at e ⊢
+  exact e
+
 end Chord
 
 /-- In the equality case, use simple summands and the five-endpoint identity. -/
@@ -93,35 +117,31 @@ theorem boundary_rank_le {d : ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.c
   intro B _ dim ss
   apply joint_of_irreducible_bounded (fun f : OrderedFace n S => (f.cut r).subtype) B ss
   intro C _ irr sub
-  by_cases small : Chord.SmallTriple C
-  · exact Chord.small_joint C ok size irr small
-  unfold Chord.SmallTriple at small
-  push Not at small
-  obtain ⟨T,_,card,lt⟩ := small
-  exact boundary_fixed_space r ok size C T (by omega)
+  exact Chord.even_joint C ok size irr (by omega)
 
 /-- A residual test needs a triple on which the simultaneous fixed
 space has codimension at least two. Together with the fixed-space
 inequalities this forces at most 2d+1 active marks in rank d. -/
-def TripleTestsFrom (m n r : ℕ) : Prop :=
+def TripleTestsIn (m n r : ℕ) (upper : ℕ → ℕ) : Prop :=
   ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → m ≤ S.card →
     ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
-      B.ρ.IsIrreducible →
+      B.ρ.IsIrreducible → S.card ≤ upper (finrank ℂ B) →
       (∀ T ⊆ S, S.card ≤ T.card + 2 * finrank ℂ (fixedOnMarks B T) + 2) →
       (∃ T ⊆ S, T.card ≤ 3 ∧ finrank ℂ (fixedOnMarks B T) + 2 ≤ finrank ℂ B) →
         JointOn (fun f : OrderedFace n S => (f.cut r).subtype) B
 
+abbrev TripleTestsFrom (m n r : ℕ) := TripleTestsIn m n r (fun d => 2*d+1)
 abbrev TripleTests := TripleTestsFrom 5
 
 theorem orderedBoundaryAt_iff_triples : OrderedBoundaryAt n r ↔ TripleTests n r := by
   rw [orderedBoundaryAt_iff_fixed]
-  refine ⟨fun h T ok size B _ irr bound _ => h T ok size B irr bound,?_⟩
+  refine ⟨fun h T ok size B _ irr _ bound _ => h T ok size B irr bound,?_⟩
   intro h T ok size B _ irr bound
   by_cases small : Chord.SmallTriple B
   · exact Chord.small_joint B ok size irr small
   unfold Chord.SmallTriple at small
   push Not at small
   obtain ⟨U,sub,card,lt⟩ := small
-  exact h T ok size B irr bound ⟨U,sub,card,by omega⟩
+  exact h T ok size B irr (by dsimp only; have := bound U sub; omega) bound ⟨U,sub,card,by omega⟩
 
 end CatLib.Frobenius.External

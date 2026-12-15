@@ -378,6 +378,7 @@ public import CatLib.FusionCategory.Frobenius.HighInterval
 public import CatLib.FusionCategory.Frobenius.HighPureCharacters
 public import CatLib.FusionCategory.Frobenius.HighRigidity
 public import CatLib.FusionCategory.Frobenius.HochschildPeriod
+public import CatLib.FusionCategory.Frobenius.HomogeneousAction
 public import CatLib.FusionCategory.Frobenius.ImageComplex
 public import CatLib.FusionCategory.Frobenius.IncidentPrimitive
 public import CatLib.FusionCategory.Frobenius.Incoming
@@ -586,6 +587,7 @@ public import CatLib.FusionCategory.Frobenius.NormalRestriction
 public import CatLib.FusionCategory.Frobenius.NormalizedBoundary
 public import CatLib.FusionCategory.Frobenius.NormalizedVertices
 public import CatLib.FusionCategory.Frobenius.NumberedFrames
+public import CatLib.FusionCategory.Frobenius.OddBoundary
 public import CatLib.FusionCategory.Frobenius.OddTensor
 public import CatLib.FusionCategory.Frobenius.OpenDiagrams
 public import CatLib.FusionCategory.Frobenius.OperationBounds
@@ -613,11 +615,15 @@ public import CatLib.FusionCategory.Frobenius.PackedBlock
 public import CatLib.FusionCategory.Frobenius.PacketDetection
 public import CatLib.FusionCategory.Frobenius.PadTensors
 public import CatLib.FusionCategory.Frobenius.PadWords
+public import CatLib.FusionCategory.Frobenius.PairCentral
 public import CatLib.FusionCategory.Frobenius.PairFactor
+public import CatLib.FusionCategory.Frobenius.PairFrame
 public import CatLib.FusionCategory.Frobenius.PairGeneration
+public import CatLib.FusionCategory.Frobenius.PairLaws
 public import CatLib.FusionCategory.Frobenius.PairRestriction
 public import CatLib.FusionCategory.Frobenius.PairSheets
 public import CatLib.FusionCategory.Frobenius.PairSource
+public import CatLib.FusionCategory.Frobenius.PairSupport
 public import CatLib.FusionCategory.Frobenius.PairWidth
 public import CatLib.FusionCategory.Frobenius.PairedBoundary
 public import CatLib.FusionCategory.Frobenius.PairedMates

@@ -27,20 +27,16 @@ def Matching (T : α → α → G) : Prop :=
   ∀ i j k l, i < j → k < l → T i j ≠ 1 → T k l ≠ 1 →
     i = k ∧ j = l ∨ (i ≠ k ∧ i ≠ l ∧ j ≠ k ∧ j ≠ l)
 
-private theorem crossing (hT : Matching T)
+theorem sparse_crossing
     (f : ∀ {i j k l m}, i < j → j < k → k < l → l < m →
       Commute ((T i k)⁻¹ * T i l * (T j l)⁻¹ * T j k)
         (T j l * (T j m)⁻¹ * T k m * (T k l)⁻¹))
     {i j k l m : α} (a : i < j) (b : j < k) (c : k < l)
     (mi : m ≠ i) (mj : m ≠ j) (mk : m ≠ k) (ml : m ≠ l)
-    (x : T i k ≠ 1) (y : T j l ≠ 1) : Commute (T i k) (T j l) := by
-  have van (p q : α) (hit : p < q ∧ (p ≠ i ∨ q ≠ k) ∧ (p ≠ j ∨ q ≠ l) ∧
-      (p = i ∨ p = j ∨ p = k ∨ p = l ∨ q = i ∨ q = j ∨ q = k ∨ q = l)) :
-      T p q = 1 := by
-    by_contra z
-    have u := hT p q i k hit.1 (a.trans b) z x
-    have v := hT p q j l hit.1 (b.trans c) z y
-    grind
+    (van : ∀ p q : α, p < q ∧ (p ≠ i ∨ q ≠ k) ∧ (p ≠ j ∨ q ≠ l) ∧
+      (p = i ∨ p = j ∨ p = k ∨ p = l ∨ p = m) ∧
+      (q = i ∨ q = j ∨ q = k ∨ q = l ∨ q = m) → T p q = 1) :
+    Commute (T i k) (T j l) := by
   rcases (show m < i ∨ (i < m ∧ m < j) ∨ (j < m ∧ m < k) ∨ (k < m ∧ m < l) ∨ l < m
     by grind) with h|h|h|h|h
   · have t := f h a b c
@@ -89,9 +85,14 @@ theorem commute (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card) (f : P →* G)
       exact lt_of_le_of_lt (by exact Finset.card_le_four) size
     obtain ⟨m,_,hm⟩ := Finset.exists_mem_notMem_of_card_lt_card small
     simp only [Finset.mem_insert,Finset.mem_singleton,not_or] at hm
-    apply crossing h _ ac' cb bd hm.1 hm.2.2.1 hm.2.1 hm.2.2.2 x y
-    intro u v w z q uv vw wz zq
-    simpa only [map_mul,map_inv] using (five ok uv vw wz zq).map f
+    refine sparse_crossing (T := fun i j : S => f (edge n r i j)) ?_ ac' cb bd hm.1 hm.2.2.1 hm.2.1 hm.2.2.2 ?_
+    · intro u v w z q uv vw wz zq
+      simpa only [map_mul,map_inv] using (five ok uv vw wz zq).map f
+    intro p q hit
+    by_contra z
+    have u := h p q a b hit.1 ab z x
+    have v := h p q c d hit.1 cd z y
+    grind
   by_cases x : f (edge n r i j) = 1
   · rw [x]; exact Commute.one_left _
   by_cases y : f (edge n r k l) = 1

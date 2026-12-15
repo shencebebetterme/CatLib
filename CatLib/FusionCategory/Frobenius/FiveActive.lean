@@ -49,17 +49,7 @@ theorem joint_five [FiniteDimensional ℂ B] (irr : B.ρ.IsIrreducible)
     JointOn (fun f : OrderedFace n S => (f.cut r).subtype) B := by
   intro b hb
   by_contra bad
-  have nt : ¬ ∀ g v, B.ρ g v = v := by
-    intro h
-    apply bad
-    apply global_of_edges B b 0
-    intro i j ij
-    obtain ⟨v,hv⟩ := local_edges B b ok size.ge hb {i.val,j.val}
-      (lt_of_le_of_lt Finset.card_le_two (by omega))
-    have e := hv i j ij (by simp) (by simp)
-    unfold Solves at e ⊢
-    rw [h,sub_self] at e ⊢
-    exact e
+  have nt := nontrivial_of_failure B ok size.ge b hb bad
   let u := S.orderIsoOfFin size
   obtain ⟨q,surj,eq⟩ := contract u (send b) ok (onto b) (central b irr nt bad)
   apply bad

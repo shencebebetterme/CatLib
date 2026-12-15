@@ -54,7 +54,12 @@ example {n r : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
 #print axioms External.Chord.commute
 #print axioms External.Chord.small_joint
 #print axioms External.boundary_rank_le
+#print axioms External.boundary_beyond_double
 #print axioms External.orderedBoundaryAt_iff_triples
+
+example {n r : ℕ} {S : Finset ℕ} (hr : 0 < r) (ok : S ⊆ Finset.Icc 1 n)
+    (size : 7 ≤ S.card) : External.FaceDetection n r S 3 :=
+  External.boundary_beyond_double hr ok (by omega) size
 
 example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 6 ≤ S.card) :
     External.FaceDetection n r S 2 :=
