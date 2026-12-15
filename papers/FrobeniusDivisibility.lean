@@ -37,13 +37,10 @@ theorem theorem11_standard_of_references (eg : External.EsnaultGroechenig)
 open External in
 /-- The arithmetic input bounds traces of powers at finitely many primes,
 with a multiplier for each prime and word. It tests positive interval words with
-connected support of lengths 3 through d² in rank d ≥ 3 on at least four strands,
+connected support of lengths 3 through d² in rank d ≥ 4 on at least four strands,
 excluding pairs covered by the rank-one perturbation argument. Only representations
-with no finite orbit of lines require testing. In rank three
-at least one interval twist must fail the scalar plus rank-one condition.
-Some marked point has scalar motions, so a twist enclosing two
-neighboring marks acts by scalars.
-On four strands only ranks at least four remain.
+with no finite orbit of lines require testing. Rank three is proved for every
+coloring and strand count, even with quasi-unipotent twists.
 In prime rank or rank at most five, only irreducible pure restrictions remain.
 The chamber input tests the primitive equations on simple summands.
 Independent boundary tests in rank d require 6 ≤ s ≤ d+1 active marks and
@@ -1569,6 +1566,18 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Motion.diameter
 #check External.reflections_of_active
 #check External.integralModel_rank_three_active
+#check Disk.Mask.cut_disk
+#check Disk.Mask.cut_index
+#check Disk.Mask.retract
+#check External.scalar_projective_center
+#check External.Profile.shift
+#check External.Profile.factor
+#check External.Profile.preserved
+#check External.Profile.kernel
+#check External.integralModel_active_strands
+#check External.integralModel_rank_three
+#check External.integralModel_through_three
+#check External.rigidIntegrality_through_three
 #check External.testWords_finite
 #check External.integralModel_iff_short
 #check External.integralModel_iff_local
