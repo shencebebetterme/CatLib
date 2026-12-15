@@ -17,6 +17,9 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms Sphere.finite_ordered
 #print axioms External.orderedForms_iff
 #print axioms External.orderedBoundary_iff
+#print axioms External.integralModel_rank_one
+#print axioms External.twistData_iff
+#print axioms External.esnaultGroechenig_iff
 
 section
 open ColoredBraid.Dilation Hochschild FullFiber BraidCoinvariants BraidCoinvariants.IndAlgebra

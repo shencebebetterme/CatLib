@@ -189,6 +189,7 @@ public import CatLib.FusionCategory.Frobenius.CyclicExamplePowers
 public import CatLib.FusionCategory.Frobenius.CyclicExampleQuotients
 public import CatLib.FusionCategory.Frobenius.CyclicExampleRules
 public import CatLib.FusionCategory.Frobenius.CyclicExampleStabilization
+public import CatLib.FusionCategory.Frobenius.CyclicPeripheral
 public import CatLib.FusionCategory.Frobenius.CyclicPeriods
 public import CatLib.FusionCategory.Frobenius.DefectTransport
 public import CatLib.FusionCategory.Frobenius.DescendMatrices
@@ -667,6 +668,7 @@ public import CatLib.FusionCategory.Frobenius.PureDualLift
 public import CatLib.FusionCategory.Frobenius.PureGeometry
 public import CatLib.FusionCategory.Frobenius.PureTransfer
 public import CatLib.FusionCategory.Frobenius.RadialPolynomial
+public import CatLib.FusionCategory.Frobenius.RankOneModel
 public import CatLib.FusionCategory.Frobenius.RealizeLimit
 public import CatLib.FusionCategory.Frobenius.RealizeSlots
 public import CatLib.FusionCategory.Frobenius.RecoupledCenter

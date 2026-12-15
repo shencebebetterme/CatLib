@@ -34,6 +34,19 @@ theorem theorem11_standard_of_references (eg : External.EsnaultGroechenig)
 
 #print axioms theorem11_standard_of_references
 
+open External ColoredBraid in
+/-- The same statement after discharging rank one, at most two strands
+in the integrality input, and levels one and two in both ordered inputs. -/
+theorem theorem11_standard_of_remaining
+    (eg : ∀ {I : Type 1} {n : ℕ}, 3 ≤ n → ∀ w : Fin n → I,
+      ∃ X : Compactification (stabilizer w), Peripheral w X.neighborhoods ∧ HigherRankIntegrality X)
+    (pure : PureBraids) (sec : ∀ r, 3 ≤ r → OrderedFormsAt r)
+    (inj : ∀ n r, 3 ≤ r → OrderedBoundaryAt n r) : Theorem11 :=
+  theorem11_standard_of_references (esnaultGroechenig_iff.mpr eg) pure
+    (orderedForms_iff.mpr sec) (orderedBoundary_iff.mpr inj)
+
+#print axioms theorem11_standard_of_remaining
+
 /-- Theorem 1.1 is equivalent to the central power estimates.
 The reverse implication uses central induction and tensor powers.
 The forward implication uses joint faithfulness and a monic annihilator. -/
@@ -1390,6 +1403,12 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.IntegralModel
 #check External.IntegralModel.stableSpan
 #check External.RigidIntegrality
+#check External.integralModel_rank_one
+#check External.rigidIntegrality_commutative
+#check External.cyclicTwists_peripheral
+#check External.twistData_iff
+#check External.esnaultGroechenig_small
+#check External.esnaultGroechenig_iff
 -- Esnault–Groechenig [7, Theorem 1.1 and Remark 2.4], as used in §4.4.
 #check External.EsnaultGroechenig
 #check External.configuration
