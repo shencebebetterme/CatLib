@@ -25,11 +25,11 @@ def StableSpan (ρ : Representation ℂ G V) : Prop :=
 
 /-- Project the subgroup to the nonzero quotient by the image of
 `ρ g - x I`. The induced action of `g` is scalar multiplication by `x`. -/
-theorem StableSpan.integral [FiniteDimensional ℂ V] {ρ : Representation ℂ G V}
-    (h : StableSpan ρ) (g : G) {x : ℂ} (hx : End.HasEigenvalue (ρ g) x) :
+theorem integral_of_stable_span [FiniteDimensional ℂ V] {T : End ℂ V}
+    (L : Submodule ℤ V) (fg : L.FG) (span : Submodule.span ℂ (L : Set V) = ⊤)
+    (stable : ∀ v ∈ L, T v ∈ L) {x : ℂ} (hx : End.HasEigenvalue T x) :
     IsIntegral ℤ x := by
-  obtain ⟨L,fg,span,stable⟩ := h
-  let D := LinearMap.range (ρ g - x • 1)
+  let D := LinearMap.range (T - x • 1)
   let q := D.mkQ.restrictScalars ℤ
   have ne : L.map q ≠ ⊥ := by
     intro hz
@@ -45,9 +45,15 @@ theorem StableSpan.integral [FiniteDimensional ℂ V] {ρ : Representation ℂ G
     exact (Submodule.Quotient.mk_eq_zero D).mp ((Submodule.mem_bot ℤ).mp he)
   refine isIntegral_of_smul_mem_submodule (L.map q) ne (fg.map q) x ?_
   rintro _ ⟨v,hv,rfl⟩
-  refine ⟨ρ g v,stable g v hv,?_⟩
-  change D.mkQ (ρ g v) = x • D.mkQ v
+  refine ⟨T v,stable v hv,?_⟩
+  change D.mkQ (T v) = x • D.mkQ v
   rw [← map_smul,← sub_eq_zero,← map_sub]
   exact (Submodule.Quotient.mk_eq_zero D).mpr ⟨v,rfl⟩
+
+theorem StableSpan.integral [FiniteDimensional ℂ V] {ρ : Representation ℂ G V}
+    (h : StableSpan ρ) (g : G) {x : ℂ} (hx : End.HasEigenvalue (ρ g) x) :
+    IsIntegral ℤ x := by
+  obtain ⟨L,fg,span,stable⟩ := h
+  exact integral_of_stable_span L fg span (stable g) hx
 
 end CatLib.Frobenius.Constituent
