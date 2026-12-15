@@ -25,7 +25,7 @@ def adjacentTwist (i : Fin 2) : stabilizer w :=
 theorem adjacentTwist_mem (i : Fin 2) : adjacentTwist w i ∈ intervalGenerators w :=
   ⟨_,_,by show i.val + 2 ≤ 3; omega,rfl⟩
 
-private theorem adjacent_of_noncommuting {x y : stabilizer w}
+theorem adjacent_of_noncommuting {x y : stabilizer w}
     (hx : x ∈ intervalGenerators w) (hy : y ∈ intervalGenerators w) (c : ¬ Commute x y) :
     x = adjacentTwist w 0 ∨ x = adjacentTwist w 1 := by
   obtain ⟨i,l,hi,eq⟩ := hx

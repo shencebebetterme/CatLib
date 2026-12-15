@@ -67,6 +67,20 @@ example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S
 #print axioms RankOneUpdate.trace_pair
 #print axioms External.integralModel_three_of_reflection
 #print axioms Sphere.configuration_iff_reduced
+#print axioms External.integralModel_rank_three_repeated
+#print axioms RankOneUpdate.rigid_triple
+#print axioms AffineTriangle.constraint
+#print axioms External.integralModel_rank_three_on_three
+#print axioms Sphere.configuration_iff_beyond_triple
+
+open ColoredBraid External Sphere in
+example {I : Type} (w : Fin 3 → I) {V : Type} [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] (ρ : Representation ℂ (stabilizer w) V)
+    (d : Module.finrank ℂ V = 3) (irr : ρ.IsIrreducible)
+    (p : ∀ g ∈ twists (stabilizer w), Periodic ρ g)
+    (rig : Parabolic (twists (stabilizer w)) (Rep.of (ρ.linHom ρ))) :
+    IntegralModel ρ :=
+  integralModel_rank_three_on_three ρ d irr p rig
 
 example {G V : Type} [Group G] [Group.FG G] [AddCommGroup V] [Module ℂ V]
     [FiniteDimensional ℂ V] (ρ : Representation ℂ G V) (irr : ρ.IsIrreducible)

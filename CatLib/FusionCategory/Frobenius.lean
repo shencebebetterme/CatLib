@@ -4,6 +4,7 @@ public import CatLib.FusionCategory.Frobenius.ActivePeriods
 public import CatLib.FusionCategory.Frobenius.AdaptedSection
 public import CatLib.FusionCategory.Frobenius.AdjointDual
 public import CatLib.FusionCategory.Frobenius.AdjointTrace
+public import CatLib.FusionCategory.Frobenius.AffineTriangle
 public import CatLib.FusionCategory.Frobenius.AllDegreeChains
 public import CatLib.FusionCategory.Frobenius.AllDegreeComparison
 public import CatLib.FusionCategory.Frobenius.AllDegreeDifferential
@@ -92,6 +93,7 @@ public import CatLib.FusionCategory.Frobenius.CentralNormTrace
 public import CatLib.FusionCategory.Frobenius.CentralPair
 public import CatLib.FusionCategory.Frobenius.CentralPoint
 public import CatLib.FusionCategory.Frobenius.CentralSplit
+public import CatLib.FusionCategory.Frobenius.CentralSquare
 public import CatLib.FusionCategory.Frobenius.CentralStructural
 public import CatLib.FusionCategory.Frobenius.CentralTensor
 public import CatLib.FusionCategory.Frobenius.CentralWiring
@@ -704,11 +706,13 @@ public import CatLib.FusionCategory.Frobenius.ReflectionPair
 public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
 public import CatLib.FusionCategory.Frobenius.RegularInduction
+public import CatLib.FusionCategory.Frobenius.RepeatedColor
 public import CatLib.FusionCategory.Frobenius.RestrictionIndex
 public import CatLib.FusionCategory.Frobenius.ReversePeriods
 public import CatLib.FusionCategory.Frobenius.RibbonPairings
 public import CatLib.FusionCategory.Frobenius.RibbonRealization
 public import CatLib.FusionCategory.Frobenius.RigidIntegrality
+public import CatLib.FusionCategory.Frobenius.RigidTriple
 public import CatLib.FusionCategory.Frobenius.RootDistances
 public import CatLib.FusionCategory.Frobenius.RootLifting
 public import CatLib.FusionCategory.Frobenius.RowTransport
@@ -795,6 +799,7 @@ public import CatLib.FusionCategory.Frobenius.TensorPartner
 public import CatLib.FusionCategory.Frobenius.TensorPorts
 public import CatLib.FusionCategory.Frobenius.TensorSemisimple
 public import CatLib.FusionCategory.Frobenius.TensorStages
+public import CatLib.FusionCategory.Frobenius.ThreeComparison
 public import CatLib.FusionCategory.Frobenius.ThreeMarks
 public import CatLib.FusionCategory.Frobenius.ThreeReflection
 public import CatLib.FusionCategory.Frobenius.TotalDegreeObstruction
@@ -816,6 +821,7 @@ public import CatLib.FusionCategory.Frobenius.TreeTransition
 public import CatLib.FusionCategory.Frobenius.TreeTransport
 public import CatLib.FusionCategory.Frobenius.TreeVertex
 public import CatLib.FusionCategory.Frobenius.TriangleAction
+public import CatLib.FusionCategory.Frobenius.TriangleDimension
 public import CatLib.FusionCategory.Frobenius.TriangleMap
 public import CatLib.FusionCategory.Frobenius.TrianglePresentation
 public import CatLib.FusionCategory.Frobenius.TriangleSheets
