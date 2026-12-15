@@ -1,0 +1,70 @@
+# The Morita class of the Fibonacci Hecke category of type A₃
+
+[Lean reader](../MoritaClassification.lean) · [Regression tests and axiom audit](../../Tests/MoritaClassification.lean) · [He, Liu and Palcoux](https://hexagonmath.org/2612.01445v2) · [Pinned calculation files](https://github.com/sebastienpalcoux/morita-fib-hecke-a3/tree/06791ddc0b73d60a93c07a86489a0de0fbd4b919)
+
+**Partial formalization.** Theorem 6.1 is proved for every fusion category with the specified Hecke generator rules. Theorems 1.1 and 1.2 remain open for the two concrete categories. The ten possible actions on simple classes do not by themselves count the eleven module categories.
+
+The numbering follows the supplied December 2026 draft of `Morita_Classification.pdf` (SHA-256 `cbb19e1fac909839d3eceaf8eb34a06fc34e80c5791518acb527db347c514967`). The authors’ public copy includes later textual revisions. Their repository supplies the numerical inputs. The main namespace is `CatLib.MoritaClassification`.
+
+## The action classification
+
+Start with [`Actions.theorem6_1`](ActionClassification.lean). Its inputs are a fusion category over an algebraically closed field, 24 numbered simples, the unit label, self-duality of the three generators and their right multiplication coefficients. The action is a nonempty indecomposable finite semisimple linear module category. The conclusion gives a unique row of the catalog and a simultaneous numbering of the module simples for all three matrices.
+
+1. [Reduced words](Actions/Words.lean) label the 24 permutations. [`hecke_dimensions`](Symmetry.lean) derives the simple dimensions from the multiplication rules.
+2. At a simple of least positive module dimension the three generator matrices have zero diagonal. The free modules on this simple have a Gram matrix linear in the internal-end multiplicities.
+3. [`Exhaustive.profile`](Actions/Exhaustive.lean) proves exhaustiveness using integer inequalities. After inversion and the loop constraints, thirteen nonnegative integers remain. Each rejected branch exhibits an integral combination with negative squared norm. The proof covers the unbounded tails. The [extra profile](Actions/Nonminimum.lean) would give a vector of squared norm one whose dimension is strictly between zero and the minimum.
+4. [`equiv_of_gram`](Actions/Rigidity.lean) uses an integral left inverse to recover the incidence matrix up to column permutation. [`classify_minimum`](ActionClassification.lean) recovers the three matrices and the internal-end profile at any minimum. [`Model.hasLift_iff`](MinimumAlgebra.lean) identifies existence of a categorical lift with a connected separable algebra on the corresponding object.
+
+| Module rank | Labeled triples | Four-vertex endpoint components | Dual rank from the fixed vector |
+|---:|---:|---:|---:|
+| 2 | 1 | 0 | 7 |
+| 4 | 1 | 0 | 8 |
+| 6 | 1 | 0 | 15 |
+| 8 | 2 | 2 | 8 |
+| 10 | 1 | 2 | 7 |
+| 12 | 1 | 2 | 12 |
+| 16 | 2 | 4 | 12 |
+| 18 | 0 | — | 15 |
+| 24 | 1 | 6 | 24 |
+
+See [the triples](Actions/Catalog.lean), [their profiles](Actions/Profiles.lean), [endpoint exchange](Actions.lean) and [the ranks](FixedVectors.lean). The rank-six triple solves the matrix relations. The pivotal restriction obstruction rules out its categorical lift given the center data below.
+
+## Coverage and assumptions
+
+| Paper | Results in Lean | Inputs and limits |
+| --- | --- | --- |
+| 1.1 and 10.1 | [`ranks_of_restriction`](ModuleRanks.lean) bounds the pair of ranks by the seven rows. [`Row.eq_of_based_iso`](Profiles.lean) and [`Row.eq_of_tensor_equivalence`](RankBounds.lean) separate them by the sum of simple dimensions. [`Row.card_invertibles`](DualRings.lean) counts their invertible simples. | The rank bound uses the induced-unit fixed vector and overlap identities, dominant restrictions with the residual Gram identity, self-duality of label 15 and the rank-six indicator formula. Separation assumes the respective dimension lists. Deriving all seven lists and counting the lifts remain open. |
+| 1.2 | CatLib’s [`AreCategoricallyMoritaEquivalent.equivalentCenters`](../../CatLib/FusionCategory/Center/Morita.lean) gives braided equivalent centers from categorical Morita equivalence. | The Morita equivalence of the specified categories and the tensor equivalence of the two even parts remain open. |
+| 2.1 and 2.2 | [Nine normalized integral fixed vectors](FixedVectors.lean), [rank and commutativity from matrix blocks](DualRings.lean), [rank-two algebra criterion](RankTwo.lean) and [inequivalence from the odd generator](Exceptional.lean). | The block decomposition is an input. Identifying the exceptional based ring and constructing the odd-sector functors are separate steps. The rank-two algebra criterion follows from the generator rules alone. |
+| 3.1 | [Two obstructions on simple dimensions](Obstructions.lean), the [Fibonacci tensor square](../../CatLib/FusionCategory/FibonacciAction.lean) and [two-color component sizes and weights](../../CatLib/FusionRing/FibonacciAction/Braid.lean). | The identification of the category with the positive Hecke category needs further categorical arguments. |
+| 4.1–4.3 | [Rank-two criterion from the exceptional dimensions](RankTwo.lean). For a separable algebra on 𝟙 ⊞ X₆, [`RankSixX6.rank_and_span`](RankSixX6.lean) proves rank six and the spanning statement after multiplication by three. | The latter uses the exceptional fusion and dimension data. The rank-eight transport conclusion needs the overlap and a projection to the label-3 multiplicity space. The full Morita criterion is open. |
+| 5 | [`AlgebraX6`](AlgebraX6.lean) checks the nonzero cap and all 19 unit and 525 trivalent coordinates. | Transport and the four individual contractions are computed externally. Realization as a separable algebra in the principal even category is open. |
+| 6.2–6.3 | [Rank 24 is precisely the regular module. Any two rank-12 modules are equivalent.](MinimumAlgebra.lean) [Rank-12 existence](Endpoint.lean) follows from a tensor functor realizing the endpoint parabolic. [The based-ring automorphisms](Symmetry.lean) are exactly the identity and endpoint reversal. | The rank-8 and rank-16 lift classifications and the passage from based symmetries to the Brauer–Picard group remain open. |
+| 7.1 | [`theorem7_1_of_diagonals`](RankTwoUniqueness.lean) reconstructs a module equivalence in profile II. The [two-summand uniqueness theorem](../../CatLib/FusionCategory/TwoSummandAlgebra.lean) derives the nonzero unit channel from separability. | The mixed rank-two enumeration remains open in Lean. |
+| 7.2 | [`Diagram.rank_bound`](DiagramExtension.lean) proves the four-row identity and overlap bound of four for both extensions. The same file classifies the normalized scalar cocycles. | This uses the CHEVIE entries and twists. Constructing an extension of a fixed module and deducing the equivalence of the two even parts remain open. |
+| 8.1–8.3 | [`AlgebraX5`](AlgebraX5.lean) proves rank three of the 25 × 4 matrix and parametrizes every solution. [`RankSix.rank_of_algebra`](RankSix.lean) proves rank six for every separable multiplication with the prescribed carrier and fusion rules. | The matrix comes from external transport. The rank-four conclusion uses overlap and a parabolic dimension bound. The two lifts are not constructed here. |
+| 9.1 | [`RankTen.normalized_orbit`](RankTen.lean) gives a unique pair of sign changes for each solution of the 126 equations. The same file proves separability from a perfect pairing with the prescribed contraction. [The rank is ten](Actions/Algebra.lean) for any such separable algebra. [The dual is commutative of rank seven](DualRings.lean) given the block decomposition and overlaps. | The path program supplies the equations. Deriving them from categorical morphisms and turning the coordinate solution into an algebra isomorphism class remain open. |
+| 10.1 | [Both pivot Gram matrices](PivotGrams.lean) are evaluated from the scaled modular entries. [Dominance forces pivot support](SixSupport.lean). The cases [(0,3)](RankFifteen.lean) and [(0,1)](RankFifteenSecond.lean) exclude rank 15 by different arguments. | [`rank_pairs`](RankBounds.lean) spells out the required pivot data. The proof via Theorem 6.1 eliminates module rank 18 without the five-row calculation. |
+| Appendix A | [The three trace sums](Traces.lean) evaluate to 3600, 7200 and 7200 after scaling by 60². [Complex evaluation](TraceValues.lean) connects the sums to [the braiding, rotation and equation (2)](Braiding.lean). Under the channel hypotheses a solution with prescribed nonzero cap exists exactly when the carrier admits a connected étale algebra. | The fusion coefficients from Verlinde’s formula, categorical trace formulas, identification of the central object and final Morita criterion are inputs or open steps. |
+| Appendix B | The connection calculations are included in the external checks. | No Lean proof of the connection isomorphism is provided. |
+
+## Reproduction
+
+Run these commands at the CatLib root with the repository toolchain.
+
+```sh
+lake build papers.MoritaClassification
+lake env lean Tests/MoritaClassification.lean
+```
+
+The second command checks examples and prints the axiom dependencies of the principal results. No external checkout or Python interpreter is needed to check the Lean proofs. The generated constants are inputs, and the Lean kernel checks the deductions about them.
+
+To regenerate the coordinate files, obtain the [authors’ repository at the pinned revision](https://github.com/sebastienpalcoux/morita-fib-hecke-a3/tree/06791ddc0b73d60a93c07a86489a0de0fbd4b919). With Python, NumPy and SymPy installed, replace `PATH_TO_SOURCE` with that checkout.
+
+```sh
+python -B papers/MoritaClassification/AlgebraX5/generate.py PATH_TO_SOURCE
+python -B papers/MoritaClassification/AlgebraX6/generate.py PATH_TO_SOURCE
+python -B papers/MoritaClassification/RankTen/generate.py PATH_TO_SOURCE
+```
+
+All 14 programs in the [authors’ replay instructions](https://github.com/sebastienpalcoux/morita-fib-hecke-a3/blob/06791ddc0b73d60a93c07a86489a0de0fbd4b919/README.md#reproducing-the-calculations) also ran successfully as independent checks. Their success does not discharge any hypothesis in Lean.

@@ -1,0 +1,140 @@
+module
+
+public import CatLib.FusionCategory.Center.Morita
+public import CatLib.FusionRing.FibonacciAction.Braid
+public import papers.MoritaClassification.AlgebraX5
+public import papers.MoritaClassification.AlgebraX6
+public import papers.MoritaClassification.Braiding
+public import papers.MoritaClassification.DiagramExtension
+public import papers.MoritaClassification.DualRings
+public import papers.MoritaClassification.Endpoint
+public import papers.MoritaClassification.Exceptional
+public import papers.MoritaClassification.MinimumAlgebra
+public import papers.MoritaClassification.ModuleRanks
+public import papers.MoritaClassification.Obstructions
+public import papers.MoritaClassification.Parabolic
+public import papers.MoritaClassification.RankSix
+public import papers.MoritaClassification.RankSixX6
+public import papers.MoritaClassification.RankTen
+public import papers.MoritaClassification.TraceValues
+
+/-! # The Morita class of the Fibonacci Hecke category of type A₃
+
+Reader for He, Liu and Palcoux. See `papers/MoritaClassification/README.md`
+for the hypotheses of each result and the open steps. The paper's two
+main classification theorems are not yet formalized in full.
+
+The category with Hecke rules is an arbitrary fusion category equipped
+with a numbering, the three self-dual generators and their multiplication
+rules. The proofs of the scalar systems in §§5, 8 and 9 start at the
+transported coordinates.
+-/
+
+public section
+namespace CatLib.MoritaClassification
+
+/-! ## §§1–2. Ranks, dimensions, and the rank-two algebra -/
+
+#check ranks_of_restriction
+#check Row.eq_of_based_iso
+#check Row.eq_of_tensor_equivalence
+#check AreCategoricallyMoritaEquivalent.equivalentCenters
+
+#check isFixed_of_ST
+#check isFixed_iff
+#check card_isFixed
+#check rank_table
+#check dualRank_of_blocks
+#check IsFixed.rank_two_iff_noncommutative_seven
+#check GoldenRatio.algebra_of_rank_two
+#check hecke_rank_two_iff
+#check proposition2_1_rank
+#check inequivalent_of_odd_generator
+
+/-! ## §§3–5. The exceptional ring and the algebra on 𝟙 ⊞ X₆ -/
+
+#check IsFixed.exceptionalRank_two_iff
+#check no_twice_golden_of_profile
+#check exists_golden_constituent
+#check fibonacci_tensor_square
+#check IsFibonacciAction.weights_of_commute
+#check IsFibonacciAction.weights_of_braid
+#check proposition4_1_algebra
+#check proposition4_1_rank
+#check RankSixX6.rank_and_span
+#check RankSixX6.hecke_rank_eight
+#check AlgebraX6.cap_ne_zero
+#check AlgebraX6.unit_output
+#check AlgebraX6.trivalent_output
+
+/-! ## §6. The ten triples and their symmetries -/
+
+#check Actions.labels_bijective
+#check Actions.reduced
+#check Actions.hecke_dimensions
+#check Actions.Model.quadratic
+#check Actions.Model.braids
+#check Actions.Model.connected
+#check Actions.Model.square_count
+#check Actions.Model.minimum_diagonal
+#check Actions.Exhaustive.profile
+#check Actions.classify_minimum
+#check Actions.theorem6_1
+#check Actions.Model.diagonal_iff_action
+#check Actions.Model.action_of_algebra
+#check Actions.Model.eq_of_module_equivalence
+#check Actions.Model.same_rank_iff
+#check Actions.Model.exchange_iff
+#check module_rank_ne_eighteen
+#check Actions.Model.hasLift_iff
+#check Actions.hasLift_twelve_iff
+#check Actions.hasLift_twelve
+#check Actions.hasLift_twenty_four
+#check Actions.equivalent_of_rank_twelve
+#check Actions.rank_twenty_four_iff_regular
+#check Actions.based_automorphism_iff
+#check Actions.tensor_symmetry
+
+/-! ## §§7–9. Uniqueness, the algebra on 𝟙 ⊞ X₅, and rank ten -/
+
+#check TwoSummandAlgebra.Splitting.nonempty_iso_of_separable
+#check theorem7_1_of_diagonals
+#check Diagram.two_cocycles
+#check Diagram.four_rows
+#check Diagram.rank_bound
+#check AlgebraX5.matrix_rank
+#check AlgebraX5.solution_iff
+#check AlgebraX5.nonzero_solution
+#check RankSix.rank_of_algebra
+#check RankSix.hecke_rank_four
+#check RankTen.theorem9_1_channels
+#check RankTen.normalized_orbit
+#check RankTen.separable_of_contraction
+#check Actions.RankTen.rank_of_algebra
+#check IsFixed.commutative_seven_of_ten
+
+/-! ## §10. The two rank-fifteen exclusions and the seven profiles -/
+
+#check six_pivot_gram
+#check eighteen_pivot_gram
+#check six_support
+#check rankFifteen_excluded_of_pivots
+#check EighteenPivots.exists_golden
+#check EighteenPivots.even_rank
+#check rank_pairs
+#check Row.global_dimension
+#check Row.sum_injective
+#check Row.card_invertibles
+
+/-! ## Appendix A. The two-summand algebra in the center -/
+
+#check Traces.trace_values
+#check Traces.rotation
+#check propositionA1_commutative
+#check propositionA1_rotation
+#check propositionA2_equation
+#check propositionA2_etale
+#check propositionA2_iff
+#check Traces.etale_iff
+
+end CatLib.MoritaClassification

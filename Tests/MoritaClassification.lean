@@ -1,0 +1,126 @@
+import papers.MoritaClassification
+
+/-! Regression checks for the He, Liu and Palcoux reader. -/
+
+open CategoryTheory MonoidalCategory CatLib CatLib.MoritaClassification
+open scoped goldenRatio TensorProduct
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1000000
+
+-- The two rank-seven candidates have different representation degrees.
+example {v : Fin 29 → ℕ} (h : IsFixed v) (seven : dualRank v = 7) :
+    (heckeRank v = 2 ∧ v 2 = 2) ∨ (heckeRank v = 10 ∧ v 2 = 1) := by
+  rcases h.dualRank_seven_iff.mp seven with rfl | rfl
+  · exact .inr ⟨(rank_table 4).1, rfl⟩
+  · exact .inl ⟨(rank_table 0).1, rfl⟩
+
+-- Check both the rank and commutativity of the actual integral ring.
+example {D : Type*} [Category* D] [FusionCategory ℂ D]
+    {v : Fin 29 → ℕ} (h : IsFixed v) (ten : heckeRank v = 10)
+    (blocks : ℂ ⊗[ℤ] GrothendieckRing D ≃ₐ[ℂ] Blocks v) :
+    Nat.card (SimpleClass D) = 7 ∧ ∀ a b : GrothendieckRing D, a * b = b * a :=
+  h.commutative_seven_of_ten blocks ten
+
+-- Endpoint reversal exchanges, but does not identify, the two rank-eight actions.
+example : ¬ Actions.rank8.Isomorphic Actions.rank8.exchange ∧
+    Actions.rank8.exchange.Isomorphic Actions.Model.r8'.triple := by
+  constructor
+  · exact fun h => (by decide : Actions.Model.r8 ≠ .r8')
+      ((Actions.Model.r8.isomorphic_iff .r8').mp h)
+  · exact Actions.Model.r8.exchange_iso
+
+-- The matrix constraints force the exceptional cap to vanish in the degenerate case.
+example {l u : ℂ} : AlgebraX5.Solution l u 0 ↔ l = 0 ∧ u = 0 := by
+  simp [AlgebraX5.solution_iff]
+
+-- The table of §9 solves every coordinate of the normalized system.
+example : RankTen.Associative (φ : ℂ) (RankTen.solution (φ : ℂ) 1 (Real.sqrt φ)) :=
+  (RankTen.theorem9_1_channels _).mpr ⟨_, _, .inl rfl, .inl rfl, rfl⟩
+
+section
+open Actions
+variable {C : Type*} [Category* C] [FusionCategory ℂ C]
+    (e : Fin 24 ≃ SimpleClass C) (unit : e 0 = fusionUnitClass ℂ)
+    (sd : ∀ c, ((e (generator c)).rep)ᘁ ≅ (e (generator c)).rep)
+    (fusion : ∀ v c j, categoryTable ℂ e v (generator c) j = rank24.N c v j)
+
+include unit sd fusion in
+-- The spectral criterion and the Gram classification give the same lift condition.
+example : GoldenRatio.HasRankTwoModule C ↔ Model.r2.HasLift e := by
+  rw [hecke_rank_two_iff e unit fusion, Model.hasLift_iff e unit sd fusion]
+
+include unit sd fusion in
+example (A : Mon C) (sep : IsSeparableAlgebraObject A.X)
+    (mult : ∀ i, Module.finrank ℂ ((e i).rep ⟶ A.X) = Model.r10.profile i) :
+    Nat.card (SimpleClass (RightModules A.X)) = 10 := by
+  have u := eqToIso (congrArg SimpleClass.rep unit) ≪≫ fusionUnitClassRepIso ℂ
+  exact Model.rank_of_algebra ℂ e u sd fusion .r10 A sep mult
+
+end
+
+#print axioms GoldenRatio.algebra_of_rank_two
+#print axioms GoldenRatio.rank_two_iff
+#print axioms hecke_rank_two_iff
+#print axioms proposition4_1_algebra
+#print axioms inequivalent_of_odd_generator
+#print axioms isFixed_of_ST
+#print axioms isFixed_iff
+#print axioms card_isFixed
+#print axioms rank_table
+#print axioms dualRank_of_blocks
+#print axioms IsFixed.rank_two_iff_noncommutative_seven
+#print axioms IsFixed.commutative_seven_of_ten
+#print axioms fibonacci_tensor_square
+#print axioms IsFibonacciAction.weights_of_braid
+#print axioms IsFibonacciAction.weights_of_commute
+#print axioms no_twice_golden_of_profile
+#print axioms exists_golden_constituent
+#print axioms AlgebraX6.unit_output
+#print axioms AlgebraX6.trivalent_output
+#print axioms AlgebraX6.cap_ne_zero
+#print axioms RankSixX6.rank_and_span
+#print axioms RankSixX6.hecke_rank_eight
+#print axioms Actions.hecke_dimensions
+#print axioms Actions.based_automorphism_iff
+#print axioms Actions.tensor_symmetry
+#print axioms Actions.Exhaustive.profile
+#print axioms Actions.theorem6_1
+#print axioms Actions.Model.diagonal_iff_action
+#print axioms Actions.Model.eq_of_module_equivalence
+#print axioms Actions.Model.action_of_algebra
+#print axioms Actions.Model.hasLift_iff
+#print axioms Actions.hasLift_twelve_iff
+#print axioms Actions.hasLift_twelve
+#print axioms Actions.hasLift_twenty_four
+#print axioms Actions.Model.same_rank_iff
+#print axioms Actions.equivalent_of_rank_twelve
+#print axioms Actions.rank_twenty_four_iff_regular
+#print axioms TwoSummandAlgebra.Splitting.nonempty_iso_of_separable
+#print axioms theorem7_1_of_diagonals
+#print axioms Diagram.two_cocycles
+#print axioms Diagram.rank_bound
+#print axioms AlgebraX5.matrix_rank
+#print axioms AlgebraX5.solution_iff
+#print axioms RankSix.rank_of_algebra
+#print axioms RankSix.hecke_rank_four
+#print axioms RankTen.theorem9_1_channels
+#print axioms RankTen.normalized_orbit
+#print axioms RankTen.separable_of_contraction
+#print axioms Actions.RankTen.rank_of_algebra
+#print axioms six_pivot_gram
+#print axioms eighteen_pivot_gram
+#print axioms six_support
+#print axioms rankFifteen_excluded_of_pivots
+#print axioms EighteenPivots.even_rank
+#print axioms rank_pairs
+#print axioms ranks_of_restriction
+#print axioms Row.eq_of_based_iso
+#print axioms Row.eq_of_tensor_equivalence
+#print axioms Row.card_invertibles
+#print axioms propositionA1_commutative
+#print axioms propositionA1_rotation
+#print axioms propositionA2_iff
+#print axioms Traces.trace_coeffs
+#print axioms Traces.trace_values
+#print axioms Traces.rotation
+#print axioms Traces.etale_iff
