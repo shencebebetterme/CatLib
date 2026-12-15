@@ -12,7 +12,8 @@ and are connected. We compute the diagonal entries for every simple label at
 every minimum, including the cases with several minima. Theorem
 `Model.diagonal_iff_action` identifies a prescribed profile with its rooted
 categorical action on simples. Distinct profiles give inequivalent actions.
-Constructing categorical lifts and proving completeness are separate questions.
+The exhaustiveness proof for arbitrary module categories is in
+`papers.MoritaClassification.ActionClassification`.
 -/
 
 @[expose] public section

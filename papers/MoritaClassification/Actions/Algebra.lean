@@ -51,7 +51,7 @@ variable {M : Type*} [Category* M] [Abelian M] [Linear k M] [MonoidalLeftAction 
     [LinearModuleCategory C M k] [Fintype (SimpleClass M)] (ss : ∀ X : M, IsFiniteSemisimple X)
 
 include ss fusion in
-private theorem generator_rule (v : Fin 24) (c : Color) :
+theorem generator_rule (v : Fin 24) (c : Color) :
     let R := fun i => moduleActionMatrix (M := M) k (e i).rep
     R v * R (generator c) = R (rank24.mate c v) +
       if rank24.height (rank24.mate c v) < rank24.height v then R v else 0 := by
