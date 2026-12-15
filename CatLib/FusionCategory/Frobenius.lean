@@ -608,6 +608,9 @@ public import CatLib.FusionCategory.Frobenius.PacketDetection
 public import CatLib.FusionCategory.Frobenius.PadTensors
 public import CatLib.FusionCategory.Frobenius.PadWords
 public import CatLib.FusionCategory.Frobenius.PairFactor
+public import CatLib.FusionCategory.Frobenius.PairGeneration
+public import CatLib.FusionCategory.Frobenius.PairRestriction
+public import CatLib.FusionCategory.Frobenius.PairSheets
 public import CatLib.FusionCategory.Frobenius.PairSource
 public import CatLib.FusionCategory.Frobenius.PairWidth
 public import CatLib.FusionCategory.Frobenius.PairedBoundary
@@ -811,7 +814,9 @@ public import CatLib.FusionCategory.Frobenius.TensorPartner
 public import CatLib.FusionCategory.Frobenius.TensorPorts
 public import CatLib.FusionCategory.Frobenius.TensorSemisimple
 public import CatLib.FusionCategory.Frobenius.TensorStages
+public import CatLib.FusionCategory.Frobenius.ThreeActions
 public import CatLib.FusionCategory.Frobenius.ThreeComparison
+public import CatLib.FusionCategory.Frobenius.ThreeEqual
 public import CatLib.FusionCategory.Frobenius.ThreeMarks
 public import CatLib.FusionCategory.Frobenius.ThreeReflection
 public import CatLib.FusionCategory.Frobenius.TotalDegreeObstruction

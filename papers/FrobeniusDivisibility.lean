@@ -36,9 +36,8 @@ theorem theorem11_standard_of_references (eg : External.EsnaultGroechenig)
 
 open External in
 /-- The arithmetic input tests traces of positive interval words with
-connected support in rank at least three on at least three strands,
+connected support in rank at least three on at least four strands,
 excluding pairs covered by the rank-one perturbation argument.
-On three strands only repeated colors in rank at least four remain.
 The chamber input tests the primitive equations on simple summands.
 Independent boundary tests begin with six ambient marks. Both inputs
 start at level three. Boundary detection reduces the splitting input
@@ -1462,6 +1461,9 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.integralModel_rank_three_repeated
 #check CatLib.Frobenius.Reflection.integral_traces
 #check External.integralModel_three_distinct
+#check External.integralModel_three_equal
+#check External.integralModel_three_pair
+#check External.integralModel_three
 #check External.integralModel_rank_three_on_three
 #check Sphere.configuration_iff_beyond_triple
 -- Esnault–Groechenig [7, Theorem 1.1 and Remark 2.4], as used in §4.4.
