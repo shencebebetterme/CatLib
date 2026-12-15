@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Frobenius.IntervalTriples
 public import CatLib.FusionCategory.Frobenius.PentagonSupport
 public import CatLib.FusionCategory.Frobenius.ShiftedCycles
 
@@ -49,12 +50,12 @@ variable {I : Type*} {n : ℕ} {w : Fin n → I} [FiniteDimensional ℂ V]
     (ρ : Representation ℂ (stabilizer w) V)
 
 def CycleTest (l : List (stabilizer w)) : Prop :=
-  (∀ g ∈ l, ScalarPlusRankOne (ρ g)) → l.length ≤ finrank ℂ V ∧ ReflectionCycle ρ l
+  (∀ g ∈ l, ScalarPlusRankOne (ρ g)) → 4 ≤ l.length ∧ l.length ≤ finrank ℂ V ∧ ReflectionCycle ρ l
 
 theorem trace_of_reflection_cycles (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
     {s : Set (stabilizer w)} (sub : s ⊆ intervalGenerators w)
     (rank : ∀ g ∈ s, ScalarPlusRankOne (ρ g))
-    (test : ∀ t : List (stabilizer w), (∀ g ∈ t, g ∈ s) → 3 ≤ t.length →
+    (test : ∀ t : List (stabilizer w), (∀ g ∈ t, g ∈ s) → 4 ≤ t.length →
       t.length ≤ finrank ℂ V → ReflectionCycle ρ t →
       IsIntegral ℤ (LinearMap.trace ℂ V (ρ t.prod)))
     (l : List (stabilizer w)) (hl : ∀ g ∈ l, g ∈ s) :
@@ -68,7 +69,7 @@ theorem trace_of_reflection_cycles (q : ∀ g ∈ twists (stabilizer w), QuasiUn
     exact ⟨_,sub i.property,rfl⟩
   rw [map_list_prod]
   refine shifted_cycles X (fun i => rank i.val i.property) two ?_ _ _ ?_ le_rfl
-  · intro a t lo hi nodup chain
+  · intro a t _ hi nodup chain
     let u := (a::t).map (Subtype.val : s → stabilizer w)
     have h : ReflectionCycle ρ u := by
       refine ⟨nodup.map Subtype.val_injective,a.val,t.map Subtype.val,rfl,?_⟩
@@ -80,11 +81,32 @@ theorem trace_of_reflection_cycles (q : ∀ g ∈ twists (stabilizer w), QuasiUn
       intro g hg
       obtain ⟨i,_,rfl⟩ := List.mem_map.mp hg
       exact i.property
-    have e := test u ht (by simpa [u] using lo) (by simpa [u] using hi) h
+    have e : IsIntegral ℤ (LinearMap.trace ℂ V (ρ u.prod)) := by
+      by_cases long : 4 ≤ u.length
+      · exact test u ht long (by simpa [u] using hi) h
+      rw [map_list_prod]
+      apply Hexagon.interval_triples ρ q sub rank
+      · intro Y hy
+        obtain ⟨g,hg,rfl⟩ := List.mem_map.mp hy
+        exact ⟨_,ht g hg,rfl⟩
+      rw [List.length_map]
+      omega
     rw [map_list_prod] at e
     simpa only [u,List.map_map,X,Function.comp_def] using e
   intro Y h
   obtain ⟨g,hg,rfl⟩ := List.mem_map.mp h
   exact ⟨⟨g,hl g hg⟩,rfl⟩
+
+theorem trace_three_letters (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
+    (s : Finset (stabilizer w)) (sub : ↑s ⊆ intervalGenerators w)
+    (rank : ∀ g ∈ s, ScalarPlusRankOne (ρ g)) (size : s.card ≤ 3)
+    (l : List (stabilizer w)) (hl : ∀ g ∈ l, g ∈ s) :
+    IsIntegral ℤ (LinearMap.trace ℂ V (ρ l.prod)) := by
+  refine trace_of_reflection_cycles ρ q sub rank ?_ l hl
+  intro t ht lo _ cyc
+  have le := Finset.card_le_card (show t.toFinset ⊆ s from
+    fun g hg => ht g (List.mem_toFinset.mp hg))
+  rw [List.toFinset_card_of_nodup cyc.1] at le
+  omega
 
 end CatLib.Frobenius.External

@@ -113,11 +113,11 @@ theorem integralModel_iff_short (irr : ρ.IsIrreducible)
   rw [← map_pow,← e]
   refine trace_of_reflection_cycles ρ q (s := {g | g ∈ l}) (fun g hg => gen g hg)
     rank ?_ u hu
-  intro t ht _ le cycle
+  intro t ht lo le cycle
   have size := le.trans (Nat.le_self_pow (by decide : 2 ≠ 0) (finrank ℂ V))
   have tgen := fun g h => gen g (ht g h)
   simpa only [pow_one] using trace_pow_isIntegral_of_integral_eigenvalues _
-    (check t tgen cycle.connected size (fun _ => ⟨le,cycle⟩)) 1
+    (check t tgen cycle.connected size (fun _ => ⟨lo,le,cycle⟩)) 1
 
 /-- For each remaining word and prime, one multiplier clears the
 denominators of the traces of every power of that word. -/

@@ -468,6 +468,7 @@ public import CatLib.FusionCategory.Frobenius.IntervalOverlap
 public import CatLib.FusionCategory.Frobenius.IntervalProduct
 public import CatLib.FusionCategory.Frobenius.IntervalSection
 public import CatLib.FusionCategory.Frobenius.IntervalSlide
+public import CatLib.FusionCategory.Frobenius.IntervalTriples
 public import CatLib.FusionCategory.Frobenius.IntervalTwists
 public import CatLib.FusionCategory.Frobenius.IntrinsicStatement
 public import CatLib.FusionCategory.Frobenius.InvariantFiniteness
@@ -974,6 +975,7 @@ public import CatLib.FusionCategory.Frobenius.TriangleDimension
 public import CatLib.FusionCategory.Frobenius.TriangleMap
 public import CatLib.FusionCategory.Frobenius.TrianglePresentation
 public import CatLib.FusionCategory.Frobenius.TriangleSheets
+public import CatLib.FusionCategory.Frobenius.TriangleTrace
 public import CatLib.FusionCategory.Frobenius.TripleBoundary
 public import CatLib.FusionCategory.Frobenius.TurnAction
 public import CatLib.FusionCategory.Frobenius.TurnBounds
