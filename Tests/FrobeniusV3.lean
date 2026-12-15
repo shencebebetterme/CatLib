@@ -39,6 +39,9 @@ example {n r : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
 #print axioms Boundary.joint_of_irreducible
 #print axioms External.boundary_small_rank
 #print axioms External.orderedBoundaryAt_iff_simple
+#print axioms External.boundary_fixed_space
+#print axioms External.boundary_of_single_twist
+#print axioms External.orderedBoundaryAt_iff_fixed
 
 example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card) :
     External.FaceDetection n r S 1 := by

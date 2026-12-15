@@ -11,7 +11,9 @@ of proper cuts. These tests are equivalent to the existential cover
 formulation. In rank d any d+1 interval generators use at most 2d+2
 marks. When one more mark is available a proper branch contains all
 these generators, so consistency of the primitive equations on cuts
-implies global consistency.
+implies global consistency. Solving first on a chosen set of marks
+replaces d by the dimension of their joint fixed space and counts
+only the marks outside the chosen set.
 -/
 
 @[expose] public section
@@ -86,30 +88,22 @@ theorem orderedBoundaryAt_iff_faces : OrderedBoundaryAt n r ↔
     rintro _ ⟨x,rfl⟩
     exact x.property⟩
 
-private abbrev Pair (S : Finset ℕ) := {a : ℕ × ℕ // a.1 ∈ S ∧ a.2 ∈ S ∧ a.1 < a.2}
+abbrev CutPair (S : Finset ℕ) := {a : ℕ × ℕ // a.1 ∈ S ∧ a.2 ∈ S ∧ a.1 < a.2}
 
-private def interval (n r : ℕ) (S : Finset ℕ) (a : Pair S) :
+def cutInterval (n r : ℕ) (S : Finset ℕ) (a : CutPair S) :
     orderedMoving (n := n) r 1 S :=
   ⟨reorder r 1 (projection r _ (between n a.val.1 a.val.2)),
     Subgroup.subset_closure ⟨_,a.property.1,_,a.property.2.1,a.property.2.2,rfl⟩⟩
 
 private theorem exists_face (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card)
-    (u : Finset (Pair S)) (lt : 2 * u.card < S.card) :
-    ∃ f : OrderedFace n S, ∀ a ∈ u, interval n r S a ∈ f.cut r := by
-  let A := u.image fun a => a.val.1
-  let B := u.image fun a => a.val.2
-  have card : (A ∪ B).card < S.card := by
-    have := Finset.card_union_le A B
-    have ha : A.card ≤ u.card := Finset.card_image_le
-    have hb : B.card ≤ u.card := Finset.card_image_le
-    omega
-  obtain ⟨i,hi,j,hj,ij,x,y,h⟩ := common_branch size (A ∪ B) card
+    (E : Finset ℕ) (lt : E.card < S.card) :
+    ∃ f : OrderedFace n S, ∀ a : CutPair S, a.val.1 ∈ E → a.val.2 ∈ E →
+      cutInterval n r S a ∈ f.cut r := by
+  obtain ⟨i,hi,j,hj,ij,x,y,h⟩ := common_branch size E lt
   refine ⟨⟨1,S,i,j,ok,rfl,hi,hj,ij,x,y⟩,?_⟩
-  intro a ha
+  intro a p q
   obtain ⟨m,k,l⟩ := a.property
-  have p : a.val.1 ∈ A ∪ B := Finset.mem_union_left _ (Finset.mem_image_of_mem _ ha)
-  have q : a.val.2 ∈ A ∪ B := Finset.mem_union_right _ (Finset.mem_image_of_mem _ ha)
-  change (interval n r S a).val ∈ orderedMoving r 1 (inner S i j) ⊔ orderedMoving r 1 (outer S i j)
+  change (cutInterval n r S a).val ∈ orderedMoving r 1 (inner S i j) ⊔ orderedMoving r 1 (outer S i j)
   rcases h with h|h
   · apply (le_sup_left : orderedMoving (n := n) r 1 (inner S i j) ≤ _)
     exact Subgroup.subset_closure ⟨_,Finset.mem_filter.mpr ⟨m,h _ m p⟩,
@@ -118,28 +112,77 @@ private theorem exists_face (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card)
     exact Subgroup.subset_closure ⟨_,Finset.mem_filter.mpr ⟨m,h _ m p⟩,
       _,Finset.mem_filter.mpr ⟨k,h _ k q⟩,l,rfl⟩
 
-theorem boundary_small_rank (r : ℕ) (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card)
+/-- Vectors fixed by every interval twist whose two ends are in T. -/
+def fixedOnMarks (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) (T : Finset ℕ) :
+    Submodule ℂ B where
+  carrier := {x | ∀ a : CutPair S, a.val.1 ∈ T → a.val.2 ∈ T → B.ρ (cutInterval n r S a) x = x}
+  zero_mem' := fun _ _ _ => map_zero _
+  add_mem' := fun {x y} hx hy a p q => by rw [map_add,hx a p q,hy a p q]
+  smul_mem' := fun t x hx a p q => by rw [map_smul,hx a p q]
+
+/-- First solve all primitive equations with ends in T. Only the joint
+fixed space remains available for corrections. -/
+theorem boundary_fixed_space (r : ℕ) (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card)
     (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B]
-    (lt : 2 * Module.finrank ℂ B + 2 < S.card)
+    (T : Finset ℕ) (lt : T.card + 2 * Module.finrank ℂ (fixedOnMarks B T) + 2 < S.card)
     (b : cocycles₁ B) (hb : ∀ f : OrderedFace n S, TrivialAlong b (f.cut r).subtype) :
     H1π B b = 0 := by
-  let A (a : Pair S) : Module.End ℂ B := B.ρ (interval n r S a) - 1
-  obtain ⟨x,hx⟩ := solve_of_small_tests A (fun a => b (interval n r S a)) (by
-    intro u hu
-    obtain ⟨f,hf⟩ := exists_face (r := r) ok size u (by omega)
+  let A (a : CutPair S) : Module.End ℂ B := B.ρ (cutInterval n r S a) - 1
+  let K := fixedOnMarks B T
+  have localSol (E : Finset ℕ) (h : E.card < S.card) :
+      ∃ v : B, ∀ a : CutPair S, a.val.1 ∈ E → a.val.2 ∈ E → A a v = b (cutInterval n r S a) := by
+    obtain ⟨f,hf⟩ := exists_face (r := r) ok size E h
     obtain ⟨v,hv⟩ := hb f
-    exact ⟨v,fun a ha => hv ⟨_,hf a ha⟩⟩)
+    exact ⟨v,fun a p q => hv ⟨_,hf a p q⟩⟩
+  obtain ⟨v,hv⟩ := localSol T (by omega)
+  obtain ⟨z,hz⟩ := solve_of_small_tests (fun a => (A a).comp K.subtype)
+    (fun a => b (cutInterval n r S a) - A a v) (by
+      intro u hu
+      let L := u.image fun a => a.val.1
+      let R := u.image fun a => a.val.2
+      have card : (T ∪ (L ∪ R)).card < S.card := by
+        have := Finset.card_union_le L R
+        have hl : L.card ≤ u.card := Finset.card_image_le
+        have hr : R.card ≤ u.card := Finset.card_image_le
+        have ht := Finset.card_union_le T (L ∪ R)
+        change T.card + 2 * Module.finrank ℂ K + 2 < S.card at lt
+        omega
+      obtain ⟨w,hw⟩ := localSol _ card
+      have mem : w-v ∈ K := by
+        intro a p q
+        have eq : A a (w-v) = 0 := by
+          rw [map_sub,hw a (Finset.mem_union_left _ p) (Finset.mem_union_left _ q),hv a p q,sub_self]
+        exact sub_eq_zero.mp eq
+      refine ⟨⟨_,mem⟩,fun a ha => ?_⟩
+      change A a (w-v) = _
+      have p : a.val.1 ∈ L := Finset.mem_image_of_mem _ ha
+      have q : a.val.2 ∈ R := Finset.mem_image_of_mem _ ha
+      rw [map_sub,hw a (Finset.mem_union_right _ (Finset.mem_union_left _ p))
+        (Finset.mem_union_right _ (Finset.mem_union_right _ q))])
+  let x := z.val + v
+  have hx (a) : A a x = b (cutInterval n r S a) := by
+    rw [show x = z.val + v from rfl,map_add,show A a z.val = _ from hz a,sub_add_cancel]
   let G := orderedMoving (n := n) r 1 S
   have le : G ≤ (fixesNegative b x).map G.subtype := by
     apply (Subgroup.closure_le _).mpr
     rintro _ ⟨i,hi,j,hj,ij,rfl⟩
-    let a : Pair S := ⟨(i,j),hi,hj,ij⟩
-    exact ⟨interval n r S a,hx a,rfl⟩
+    let a : CutPair S := ⟨(i,j),hi,hj,ij⟩
+    exact ⟨cutInterval n r S a,hx a,rfl⟩
   apply (H1π_eq_zero_iff b).mpr
   refine ⟨x,funext fun g => ?_⟩
   obtain ⟨y,hy,e⟩ := le g.property
   obtain rfl : y = g := Subtype.ext e
   exact hy
+
+theorem boundary_small_rank (r : ℕ) (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card)
+    (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B]
+    (lt : 2 * Module.finrank ℂ B + 2 < S.card)
+    (b : cocycles₁ B) (hb : ∀ f : OrderedFace n S, TrivialAlong b (f.cut r).subtype) :
+    H1π B b = 0 := by
+  apply boundary_fixed_space r ok size B ∅ _ b hb
+  have := (fixedOnMarks B ∅).finrank_le
+  rw [Finset.card_empty]
+  omega
 
 theorem orderedBoundaryAt_iff_large : OrderedBoundaryAt n r ↔
     ∀ S : Finset ℕ, S ⊆ Finset.Icc 1 n → 5 ≤ S.card →
@@ -169,5 +212,41 @@ theorem orderedBoundaryAt_iff_simple : OrderedBoundaryAt n r ↔ LargeSimpleFace
   rcases le_or_gt T.card (2 * Module.finrank ℂ C + 2) with le|lt
   · exact h T ok size C irr le
   · exact boundary_small_rank r ok size C lt
+
+/-- Every set of marks must have sufficiently many joint fixed vectors
+for a simple coefficient system to require a separate test. -/
+def FixedSpaceTests (n r : ℕ) : Prop :=
+  ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 5 ≤ S.card →
+    ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
+      B.ρ.IsIrreducible →
+      (∀ T ⊆ S, S.card ≤ T.card + 2 * Module.finrank ℂ (fixedOnMarks B T) + 2) →
+        JointOn (fun f : OrderedFace n S => (f.cut r).subtype) B
+
+theorem orderedBoundaryAt_iff_fixed : OrderedBoundaryAt n r ↔ FixedSpaceTests n r := by
+  refine ⟨fun h T ok size B _ irr _ => h.faces ok size _ B rfl inferInstance,?_⟩
+  intro h
+  apply orderedBoundaryAt_iff_simple.mpr
+  intro T ok size B _ irr _
+  by_cases bound : ∀ U ⊆ T, T.card ≤ U.card + 2 * Module.finrank ℂ (fixedOnMarks B U) + 2
+  · exact h T ok size B irr bound
+  push Not at bound
+  obtain ⟨U,_,lt⟩ := bound
+  exact boundary_fixed_space r ok size B U lt
+
+theorem boundary_of_single_twist (r : ℕ) (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card)
+    (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B]
+    (a : CutPair S) (fixed : ∀ v : B, B.ρ (cutInterval n r S a) v = v → v = 0)
+    (b : cocycles₁ B) (hb : ∀ f : OrderedFace n S, TrivialAlong b (f.cut r).subtype) :
+    H1π B b = 0 := by
+  let T := ({a.val.1,a.val.2} : Finset ℕ)
+  have eq : fixedOnMarks B T = ⊥ := by
+    apply bot_unique
+    intro v hv
+    exact (Submodule.mem_bot ℂ).mpr (fixed v (hv a (by simp [T]) (by simp [T])))
+  refine boundary_fixed_space r ok size B T ?_ b hb
+  have le : T.card ≤ 2 := by
+    simpa only [Finset.card_singleton] using Finset.card_insert_le a.val.1 ({a.val.2} : Finset ℕ)
+  rw [eq,finrank_bot]
+  omega
 
 end CatLib.Frobenius.External

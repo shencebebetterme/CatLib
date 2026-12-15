@@ -44,7 +44,7 @@ to exactly three strands in modular categories of twist level at least three. -/
 theorem theorem11_standard_of_remaining
     (eg : Sphere.RigidIntervalTraces)
     (three : HigherLevelThreeBraids) (sec : ∀ r, 3 ≤ r → SimpleChambers r)
-    (inj : ∀ n r, 6 ≤ n → 3 ≤ r → LargeSimpleFaces n r) : Theorem11 :=
+    (inj : ∀ n r, 6 ≤ n → 3 ≤ r → FixedSpaceTests n r) : Theorem11 :=
   let ordered := ordered_inputs_iff.mpr ⟨sec,inj⟩
   fun C _ _ => divisibility_of_central_bounds (central_bounds_of_proposition41
     (proposition41_of_modular_configuration (Sphere.configuration_iff_interval_traces.mpr eg)
