@@ -36,6 +36,9 @@ public import papers.MoritaClassification.Ten.Existence
 public import papers.MoritaClassification.Principal
 public import papers.MoritaClassification.Adjacent.Recognition
 public import papers.MoritaClassification.PrincipalComparison
+public import papers.MoritaClassification.PrincipalSpectrum
+public import papers.MoritaClassification.Modular.Sign
+public import papers.MoritaClassification.Flat.Matrix
 public import papers.MoritaClassification.MinimumAlgebra
 public import papers.MoritaClassification.ModuleRanks
 public import papers.MoritaClassification.Obstructions
@@ -288,6 +291,26 @@ namespace CatLib.MoritaClassification
 #check Principal.fifth
 #check Principal.classification
 #check Principal.comparison
+#check HeckeSpectrum.of_dimensions
+#check HeckeSpectrum.entries
+#check HeckeSpectrum.toCenter
+#check HeckeSpectrum.center_of_pairs
+#check Modular.Datum.column1
+#check Modular.Datum.column2
+#check Modular.Datum.column4
+#check HeckeSpectrum.middle
+#check Modular.Datum.difference
+#check Principal.classification_of_pairs
+#check Principal.comparison_of_pairs
+#check Radix.zero
+#check Radix.grid
+#check AlgebraX5.Quad.pack_inj
+#check Flat.Legs.val_eval
+#check Flat.Check.sound
+#check Flat.Mat.pair.sound
+#check Flat.Mat.equals.sound
+#check Flat.Mat.inverse.sound
+#check Flat.Mat.triple.sound
 #check HeckeRules.reversing
 #check GeneratorInterchange.monoidal
 #check HeckeRules.equivalence_of_presentations
