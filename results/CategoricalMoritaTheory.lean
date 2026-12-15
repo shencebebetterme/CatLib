@@ -1,6 +1,8 @@
 module
 
 public import CatLib.FusionCategory.Morita
+public import CatLib.FusionCategory.Dimension.GoldenModule
+public import CatLib.FusionCategory.FibonacciAction
 
 /-! # Dual categories and categorical Morita theory
 
@@ -15,6 +17,19 @@ open CatLib
 #check RightExactModuleFunctor
 #check DualModuleCategory
 #check AreCategoricallyMoritaEquivalent
+
+/-! A self-dual simple of dimension `φ` gives a Fibonacci fusion rule when the unit
+is the only invertible. Its action pairs simple objects in every semisimple module. -/
+#check fibonacci_tensor_square
+#check even_module_rank_of_fibonacci
+#check IsModuleFPDimension.fibonacci_partner
+
+/-! For simple dimensions `aᵢ + bᵢ φ`, a rank-two action yields a connected
+separable algebra with multiplicities `aᵢ` under a spectral hypothesis.
+The dimension sums and a divisibility test give a converse. -/
+#check GoldenRatio.algebra_of_rank_two
+#check GoldenRatio.rank_of_algebra
+#check GoldenRatio.rank_two_iff
 
 /-! The action `L(X)(m) = X ⊙ m` on a split finite semisimple module category
 admits a left adjoint with `Hom(G(P),X) ≃ Nat(P,L(X))` for finite semisimple `C`. -/

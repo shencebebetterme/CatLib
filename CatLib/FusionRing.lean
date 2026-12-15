@@ -15,6 +15,7 @@ public import CatLib.FusionRing.Dimension.SmallDimensions
 public import CatLib.FusionRing.Grading.AdjointComponents
 public import CatLib.FusionRing.Grading.IndexTwoGrading
 public import CatLib.FusionRing.PositiveBasisModules
+public import CatLib.FusionRing.FibonacciAction.Braid
 public import CatLib.FusionRing.FinitePositiveModules
 public import CatLib.FusionRing.Table.Laws
 public import CatLib.FusionRing.Table.Restriction

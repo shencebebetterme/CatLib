@@ -4,12 +4,21 @@ public import CatLib.FusionRing.CharacterOrthogonality
 public import CatLib.FusionRing.Dimension.FPDimFunctoriality
 public import CatLib.FusionRing.Dimension.PositiveModulePerron
 public import CatLib.FusionRing.Dimension.SmallDimensions
+public import CatLib.FusionRing.FibonacciAction.Braid
 public import CatLib.FusionRing.Grading.AdjointComponents
 public import CatLib.FusionRing.Grading.WeakIntegralGrading
 public import CatLib.FusionRing.Table.CasimirSpectrum
 public import CatLib.FusionRing.Table.MultiplicityBounds
 
 /-! # Based rings, fusion tables and Frobenius–Perron dimension -/
+
+/-! A symmetric nonnegative integral matrix with `A² = I + A` is a matching
+with a loop on one end of each edge. Two such matrices have small components
+under a braid relation of length two or three. -/
+#check CatLib.IsFibonacciAction.partner
+#check CatLib.IsFibonacciAction.one_loop
+#check CatLib.IsFibonacciAction.weights_of_commute
+#check CatLib.IsFibonacciAction.weights_of_braid
 
 /-! ## The distinguished basis -/
 

@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Dimension.CategoricalJoin
 public import CatLib.FusionCategory.Dimension.CentralizerFormula
 public import CatLib.FusionCategory.Dimension.Commuting
 public import CatLib.FusionCategory.Dimension.CoprimeLink
+public import CatLib.FusionCategory.Dimension.GoldenModule
 public import CatLib.FusionCategory.Dimension.IntegralSubcategory
 public import CatLib.FusionCategory.Dimension.Join
 public import CatLib.FusionCategory.Dimension.MoritaCategorical
