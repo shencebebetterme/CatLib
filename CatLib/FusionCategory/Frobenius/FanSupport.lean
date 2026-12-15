@@ -1,6 +1,6 @@
 module
 
-public import CatLib.FusionCategory.Frobenius.MotionProduct
+public import CatLib.FusionCategory.Frobenius.RemoteMotions
 
 /-! # Testing integral traces on two adjacent fans at a time -/
 
@@ -26,37 +26,55 @@ def FirstSimple : Prop :=
   ∃ p q : F, p.val = 0 ∧ q.val = p.val+1 ∧
     Representation.IsIrreducible ((ordered ρ).comp (moving w p q).subtype)
 
+theorem moving_character_of_fan (quasi : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
+    {p q : F} (test : ∀ l : List (stabilizer w), (∀ g ∈ l, g ∈ fanSet w p q) →
+      IsIntegral ℤ (LinearMap.trace ℂ V (ρ l.prod))) :
+    IntegralCharacter ((ordered ρ).comp (moving w p q).subtype) := by
+  have a : IntegralCharacter ((ordered ρ).comp
+      (Subgroup.closure (Set.range (fans w p q))).subtype) := by
+    apply integral_on_closure
+    · rintro _ ⟨i,rfl⟩
+      obtain ⟨m,hm,un⟩ := quasi (fans w p q i).val
+        (intervalGenerators_twist w (fanSet_sub p q ⟨i,rfl⟩))
+      exact ⟨m,hm,un⟩
+    intro l hl
+    have t := test (l.map (Pure w).subtype) (by
+      intro g hg
+      obtain ⟨x,hx,rfl⟩ := List.mem_map.mp hg
+      obtain ⟨i,rfl⟩ := hl x hx
+      exact ⟨i,rfl⟩)
+    rw [← map_list_prod] at t
+    exact t
+  exact fun g => a ⟨g.val,moving_le_fans g.property⟩
+
+def ChosenFan (p : F) : Prop :=
+  (p.val = 0 ∧ FirstSimple ρ) ∨ (2 ≤ p.val ∧ ¬ FirstSimple ρ)
+
 def FanSupport (l : List (stabilizer w)) : Prop :=
-  ∃ p q : F, q.val = p.val+1 ∧ (p.val = 0 ↔ FirstSimple ρ) ∧ ∀ g ∈ l, g ∈ fanSet w p q
+  ∃ p q : F, q.val = p.val+1 ∧ ChosenFan ρ p ∧ ∀ g ∈ l, g ∈ fanSet w p q
 
 theorem integralModel_of_fan_tests (irr : ρ.IsIrreducible)
     (quasi : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
-    (test : ∀ p q : F, q.val = p.val+1 → (p.val = 0 ↔ FirstSimple ρ) →
+    (test : ∀ p q : F, q.val = p.val+1 → ChosenFan ρ p →
       ∀ l : List (stabilizer w), (∀ g ∈ l, g ∈ fanSet w p q) →
         IsIntegral ℤ (LinearMap.trace ℂ V (ρ l.prod))) : IntegralModel ρ := by
-  have ic (p q : F) (e : q.val = p.val+1) (h : p.val = 0 ↔ FirstSimple ρ) :
+  have ic (p q : F) (e : q.val = p.val+1) (h : ChosenFan ρ p) :
       IntegralCharacter ((ordered ρ).comp (moving w p q).subtype) := by
-    have a : IntegralCharacter ((ordered ρ).comp
-        (Subgroup.closure (Set.range (fans w p q))).subtype) := by
-      apply integral_on_closure
-      · rintro _ ⟨i,rfl⟩
-        obtain ⟨m,hm,un⟩ := quasi (fans w p q i).val
-          (intervalGenerators_twist w (fanSet_sub p q ⟨i,rfl⟩))
-        exact ⟨m,hm,un⟩
-      intro l hl
-      have t := test p q e h (l.map (Pure w).subtype) (by
-        intro g hg
-        obtain ⟨x,hx,rfl⟩ := List.mem_map.mp hg
-        obtain ⟨i,rfl⟩ := hl x hx
-        exact ⟨i,rfl⟩)
-      rw [← map_list_prod] at t
-      exact t
-    exact fun g => a ⟨g.val,moving_le_fans g.property⟩
+    exact moving_character_of_fan ρ quasi (test p q e h)
   by_cases first : FirstSimple ρ
   · obtain ⟨p,q,z,e,s⟩ := first
     exact integralModel_of_moving_character ρ irr quasi (gap_next e) s
-      (ic p q e ⟨fun _ => ⟨p,q,z,e,s⟩,fun _ => z⟩)
-  exact integralModel_of_motions ρ irr 0 fun p q e ne => ic p q e (iff_of_false ne first)
+      (ic p q e (.inl ⟨z,p,q,z,e,s⟩))
+  by_cases pos : 0 < n
+  case neg => exact integralModel_of_motions ρ irr 0 fun p q e _ => by omega
+  let y : F := ⟨1,by omega⟩
+  have y1 : y.val = 1 := rfl
+  have z : (0 : F).val = 0 := rfl
+  apply integralModel_of_remote_gap ρ irr quasi (gap_next (x := 0) y1)
+  intro p q gap a b
+  unfold Away at a b
+  have e := (gap_cut gap).1
+  exact ic p q (by omega) (.inr ⟨by omega,first⟩)
 
 theorem trace_of_fan_reflections (quasi : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
     {p q : F} (gap : Gap p q) (l : List (stabilizer w))

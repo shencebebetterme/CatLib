@@ -78,8 +78,9 @@ theorem trace_insert {g : G} {S : Finset G} (r : ScalarPlusRankOne (ρ g))
 
 omit [FiniteDimensional ℂ V] in
 private theorem mixed {A B : Finset G} (c : ∀ a ∈ A, ∀ b ∈ B, Commute a b)
-    (r : ∀ a ∈ A, ScalarPlusRankOne (ρ a)) (q : ∀ b ∈ B, QuasiUnipotent ρ b)
-    (P : M) (left : ∀ l : List G, l.toFinset ⊆ A → IsIntegral ℤ (tr (P * ρ l.prod)))
+    (q : ∀ b ∈ B, QuasiUnipotent ρ b) (P : M)
+    (r : ∀ a ∈ A, ScalarPlusRankOne (ρ a) ∨ ∃ t : ℂ, IsIntegral ℤ t ∧ P * ρ a = t • P)
+    (left : ∀ l : List G, l.toFinset ⊆ A → IsIntegral ℤ (tr (P * ρ l.prod)))
     (right : ∀ l : List G, l.toFinset ⊆ B → IsIntegral ℤ (tr (P * ρ l.prod)))
     (l : List G) (hl : l.toFinset ⊆ A ∪ B) : IsIntegral ℤ (tr (P * ρ l.prod)) := by
   obtain ⟨x,y,hx,hy,e⟩ := factor_word c l hl
@@ -89,7 +90,12 @@ private theorem mixed {A B : Finset G} (c : ∀ a ∈ A, ∀ b ∈ B, Commute a 
   | nil => simpa using right y hy
   | cons a x ih =>
     rw [List.toFinset_cons,Finset.insert_subset_iff] at hx
-    obtain ⟨z,m,u,φ,hm,pz,h⟩ := r a hx.1
+    rcases r a hx.1 with rank|⟨s,hs,es⟩
+    case inr =>
+      rw [List.prod_cons,map_mul ρ,mul_assoc (ρ a),← mul_assoc P,es,smul_mul_assoc,map_smul,
+        smul_eq_mul]
+      exact hs.mul (ih hx.2)
+    obtain ⟨z,m,u,φ,hm,pz,h⟩ := rank
     have hz : IsIntegral ℤ z := IsIntegral.of_pow hm (by rw [pz]; exact isIntegral_one)
     let D := φ.smulRight u
     have scale (b : G) (hb : b ∈ B) : ∃ t : ℂ, IsIntegral ℤ t ∧ D * ρ b = t • D := by
@@ -121,6 +127,59 @@ private theorem mixed {A B : Finset G} (c : ∀ a ∈ A, ∀ b ∈ B, Commute a 
     rw [← (com.map ρ).eq]
     exact (hz.mul (ih hx.2)).add (ht.mul pure)
 
+private theorem trace_base {A B : Finset G} (c : ∀ a ∈ A, ∀ b ∈ B, Commute a b)
+    (left : ∀ l : List G, l.toFinset ⊆ A → IsIntegral ℤ (tr (ρ l.prod)))
+    (right : ∀ l : List G, l.toFinset ⊆ B → IsIntegral ℤ (tr (ρ l.prod)))
+    (l : List G) (hl : l.toFinset ⊆ A ∪ B) : IsIntegral ℤ (tr (ρ l.prod)) := by
+  obtain ⟨x,y,hx,hy,e⟩ := factor_word c l hl
+  have com : Commute x.prod y.prod := Commute.list_prod_left _ _ fun a ha =>
+    Commute.list_prod_right _ _ fun b hb => c a (hx (List.mem_toFinset.mpr ha))
+      b (hy (List.mem_toFinset.mpr hb))
+  rw [e,map_mul ρ]
+  apply integral_commuting_product _ _ (com.map ρ)
+  · intro m _
+    obtain ⟨z,hz,ez⟩ := WordBound.repeat_word x m
+    rw [← map_pow,← ez]
+    exact left z fun g h => hx (List.mem_toFinset.mpr (hz g (List.mem_toFinset.mp h)))
+  intro m _
+  obtain ⟨z,hz,ez⟩ := WordBound.repeat_word y m
+  rw [← map_pow,← ez]
+  exact right z fun g h => hy (List.mem_toFinset.mpr (hz g (List.mem_toFinset.mp h)))
+
+/-- Only the immediate neighbors of the separating reflection on one
+branch need to be reflections. -/
+theorem trace_of_local_cut {g : G} {A B : Finset G} (c : ∀ a ∈ A, ∀ b ∈ B, Commute a b)
+    (rg : ScalarPlusRankOne (ρ g))
+    (r : ∀ a ∈ A, ScalarPlusRankOne (ρ a) ∨ Commute g a ∧ QuasiUnipotent ρ a)
+    (q : ∀ b ∈ B, QuasiUnipotent ρ b)
+    (left : ∀ l : List G, l.toFinset ⊆ insert g A → IsIntegral ℤ (tr (ρ l.prod)))
+    (right : ∀ l : List G, l.toFinset ⊆ insert g B → IsIntegral ℤ (tr (ρ l.prod)))
+    (l : List G) (hl : l.toFinset ⊆ insert g (A ∪ B)) : IsIntegral ℤ (tr (ρ l.prod)) := by
+  have base := trace_base ρ c
+    (fun x h => left x (h.trans (Finset.subset_insert _ _)))
+    (fun x h => right x (h.trans (Finset.subset_insert _ _)))
+  apply trace_insert ρ rg base _ l hl
+  obtain ⟨z,m,u,φ,hm,pz,e⟩ := rg
+  have hz : IsIntegral ℤ z := IsIntegral.of_pow hm (by rw [pz]; exact isIntegral_one)
+  let D := φ.smulRight u
+  have part (S : Finset G) (test : ∀ l : List G, l.toFinset ⊆ insert g S →
+      IsIntegral ℤ (tr (ρ l.prod))) (x : List G) (hx : x.toFinset ⊆ S) :
+      IsIntegral ℤ (tr (D * ρ x.prod)) := by
+    have a := test (g::x) (by rw [List.toFinset_cons]; exact Finset.insert_subset_insert g hx)
+    rw [List.prod_cons,map_mul ρ,e,add_mul,smul_mul_assoc,one_mul,map_add,map_smul,smul_eq_mul] at a
+    simpa [D] using a.sub (hz.mul (test x (hx.trans (Finset.subset_insert _ _))))
+  intro x hx
+  rw [e,add_mul,smul_mul_assoc,one_mul,map_add,map_smul,smul_eq_mul]
+  refine (hz.mul (base x hx)).add (mixed ρ c q D ?_ (part A left) (part B right) x hx)
+  intro a ha
+  rcases r a ha with h|⟨comm,qa⟩
+  · exact .inl h
+  right
+  apply Fan.scale qa ⟨u,φ,rfl⟩
+  have h := comm.map ρ
+  rw [e] at h
+  simpa using h.sub_left ((Commute.one_left _).smul_left z)
+
 /-- Integral characters glue along a common reflection when one branch consists
 of reflections and the two branches commute away from the common generator. -/
 theorem trace_of_cut {g : G} {A B : Finset G} (c : ∀ a ∈ A, ∀ b ∈ B, Commute a b)
@@ -129,29 +188,13 @@ theorem trace_of_cut {g : G} {A B : Finset G} (c : ∀ a ∈ A, ∀ b ∈ B, Com
     (left : ∀ l : List G, l.toFinset ⊆ insert g A → IsIntegral ℤ (tr (ρ l.prod)))
     (right : ∀ l : List G, l.toFinset ⊆ insert g B → IsIntegral ℤ (tr (ρ l.prod)))
     (l : List G) (hl : l.toFinset ⊆ insert g (A ∪ B)) : IsIntegral ℤ (tr (ρ l.prod)) := by
-  apply trace_insert ρ rg _ _ l hl
-  · intro x hx
-    rw [← one_mul (ρ x.prod)]
-    apply mixed ρ c r q _ _ _ x hx
-    · intro y hy
-      rw [one_mul]
-      exact left y (hy.trans (Finset.subset_insert _ _))
-    intro y hy
-    rw [one_mul]
-    exact right y (hy.trans (Finset.subset_insert _ _))
-  apply mixed ρ c r q
-  · intro x hx
-    rw [← map_mul ρ,← List.prod_cons]
-    exact left _ (by rw [List.toFinset_cons]; exact Finset.insert_subset_insert g hx)
-  intro x hx
-  rw [← map_mul ρ,← List.prod_cons]
-  exact right _ (by rw [List.toFinset_cons]; exact Finset.insert_subset_insert g hx)
+  exact trace_of_local_cut ρ c rg (fun a h => .inl (r a h)) q left right l hl
 
-/-- A reflection cannot separate a branch of reflections from the other letters. -/
+/-- A reflection cannot separate a branch with only reflection neighbors. -/
 def NoReflectionCut (l : List G) : Prop :=
   ∀ g : G, ∀ A B : Finset G, insert g A ⊂ l.toFinset → insert g B ⊂ l.toFinset →
     l.toFinset ⊆ insert g (A ∪ B) → ScalarPlusRankOne (ρ g) →
-    (∀ a ∈ A, ScalarPlusRankOne (ρ a)) → ∃ a ∈ A, ∃ b ∈ B, ¬ Commute a b
+    (∀ a ∈ A, ScalarPlusRankOne (ρ a) ∨ Commute g a) → ∃ a ∈ A, ∃ b ∈ B, ¬ Commute a b
 
 theorem trace_of_short_uncut (F : TraceField ρ) (s : Set G)
     (q : ∀ g ∈ s, QuasiUnipotent ρ g)
@@ -179,7 +222,9 @@ theorem trace_of_short_uncut (F : TraceField ρ) (s : Set G)
     intro m _
     obtain ⟨y,hy,e⟩ := WordBound.repeat_word x m
     rw [← map_pow,← e]
-    exact trace_of_cut ρ c rg r (fun b h => q b (mem b (hb.1 (Finset.mem_insert_of_mem h))))
+    exact trace_of_local_cut ρ c rg (fun a h => (r a h).imp_right fun e =>
+        ⟨e,q a (mem a (ha.1 (Finset.mem_insert_of_mem h)))⟩)
+      (fun b h => q b (mem b (hb.1 (Finset.mem_insert_of_mem h))))
       (small _ ha) (small _ hb) y (fun a h => u (List.mem_toFinset.mpr (hy a (List.mem_toFinset.mp h))))
 
 end CatLib.Frobenius.RankOneUpdate
