@@ -70,8 +70,20 @@ example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S
 #print axioms External.integralModel_rank_three_repeated
 #print axioms RankOneUpdate.rigid_triple
 #print axioms AffineTriangle.constraint
+#print axioms CatLib.Frobenius.Reflection.integral_traces
+#print axioms CatLib.Frobenius.Reflection.integral_triangle
+#print axioms External.integralModel_three_distinct
 #print axioms External.integralModel_rank_three_on_three
 #print axioms Sphere.configuration_iff_beyond_triple
+
+open ColoredBraid External Sphere in
+example {I : Type 1} (w : Fin 3 → I) (inj : Function.Injective w)
+    {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    (ρ : Representation ℂ (stabilizer w) V) (irr : ρ.IsIrreducible)
+    (p : ∀ g ∈ twists (stabilizer w), Periodic ρ g)
+    (rig : Parabolic (twists (stabilizer w)) (Rep.of (ρ.linHom ρ))) :
+    IntegralModel ρ :=
+  integralModel_three_distinct ρ inj irr p rig
 
 open ColoredBraid External Sphere in
 example {I : Type} (w : Fin 3 → I) {V : Type} [AddCommGroup V] [Module ℂ V]

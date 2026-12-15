@@ -97,6 +97,7 @@ public import CatLib.FusionCategory.Frobenius.CentralSquare
 public import CatLib.FusionCategory.Frobenius.CentralStructural
 public import CatLib.FusionCategory.Frobenius.CentralTensor
 public import CatLib.FusionCategory.Frobenius.CentralWiring
+public import CatLib.FusionCategory.Frobenius.CentralizerSwap
 public import CatLib.FusionCategory.Frobenius.ChamberCancellation
 public import CatLib.FusionCategory.Frobenius.ChamberPrimitives
 public import CatLib.FusionCategory.Frobenius.ChamberSection
@@ -406,6 +407,7 @@ public import CatLib.FusionCategory.Frobenius.IntegralPolarization
 public import CatLib.FusionCategory.Frobenius.IntegralSandwich
 public import CatLib.FusionCategory.Frobenius.IntegralSums
 public import CatLib.FusionCategory.Frobenius.IntegralTensors
+public import CatLib.FusionCategory.Frobenius.IntegralTriangle
 public import CatLib.FusionCategory.Frobenius.IntervalArtin
 public import CatLib.FusionCategory.Frobenius.IntervalBlock
 public import CatLib.FusionCategory.Frobenius.IntervalCocycle
@@ -428,6 +430,7 @@ public import CatLib.FusionCategory.Frobenius.Isaacs
 public import CatLib.FusionCategory.Frobenius.JoinMotion
 public import CatLib.FusionCategory.Frobenius.JointPeriods
 public import CatLib.FusionCategory.Frobenius.LabelTurns
+public import CatLib.FusionCategory.Frobenius.LargeEigenspace
 public import CatLib.FusionCategory.Frobenius.LastPanel
 public import CatLib.FusionCategory.Frobenius.LatticeTransfer
 public import CatLib.FusionCategory.Frobenius.LayoutAction
@@ -702,7 +705,15 @@ public import CatLib.FusionCategory.Frobenius.RecoupledCenter
 public import CatLib.FusionCategory.Frobenius.RecoupledPivot
 public import CatLib.FusionCategory.Frobenius.ReducedTraces
 public import CatLib.FusionCategory.Frobenius.ReferenceReduction
+public import CatLib.FusionCategory.Frobenius.ReflectionArm
+public import CatLib.FusionCategory.Frobenius.ReflectionBlocks
+public import CatLib.FusionCategory.Frobenius.ReflectionDrop
+public import CatLib.FusionCategory.Frobenius.ReflectionFrame
+public import CatLib.FusionCategory.Frobenius.ReflectionIndex
+public import CatLib.FusionCategory.Frobenius.ReflectionMiddle
 public import CatLib.FusionCategory.Frobenius.ReflectionPair
+public import CatLib.FusionCategory.Frobenius.ReflectionSimple
+public import CatLib.FusionCategory.Frobenius.ReflectionTraces
 public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
 public import CatLib.FusionCategory.Frobenius.RegularInduction
@@ -712,6 +723,7 @@ public import CatLib.FusionCategory.Frobenius.ReversePeriods
 public import CatLib.FusionCategory.Frobenius.RibbonPairings
 public import CatLib.FusionCategory.Frobenius.RibbonRealization
 public import CatLib.FusionCategory.Frobenius.RigidIntegrality
+public import CatLib.FusionCategory.Frobenius.RigidReflection
 public import CatLib.FusionCategory.Frobenius.RigidTriple
 public import CatLib.FusionCategory.Frobenius.RootDistances
 public import CatLib.FusionCategory.Frobenius.RootLifting
