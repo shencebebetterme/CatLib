@@ -25,6 +25,7 @@ namespace Palcoux
 
 variable {L : Type*} [Fintype L]
 
+omit [Fintype L] in
 theorem weighted (s : Finset L) (w : L → ℤ) (t : L → ℂ)
     (nonneg : ∀ i ∈ s, 0 ≤ w i) (norm : ∀ i, ‖t i‖ = 1)
     (h : ∑ i ∈ s, (w i : ℂ) * (1 - t i) = 0) (i : L) (hi : i ∈ s) (hw : w i ≠ 0) :

@@ -1,6 +1,7 @@
 module
 
 public import papers.MoritaClassification.Representatives.Endpoints
+public import papers.MoritaClassification.Representatives.Odd
 
 /-! # Categorical representatives in Table 1
 
@@ -42,8 +43,8 @@ def TableRepresentatives (H : HeckeRules C) (P : Type) [Category.{0} P]
       Nonempty (D.algebra.X ≅ RankTen.carrier (H.e 18).rep (H.e 21).rep) ∧
       BimoduleRepresentative D.algebra (e .r10).val) ∧
     EndpointRepresentative H (e .r12).val ∧
-    InducedRepresentative H .first 4 .r16 (e .r16).val ∧
-    InducedRepresentative H .last 4 .r16' (e .r16).val ∧
+    OddRepresentative H .first (e .r16).val ∧
+    OddRepresentative H .last (e .r16).val ∧
     (e .r24).val = (⟨C⟩ : FusionModel.{0,0,0} ℂ).tensorClass
 
 variable (H : HeckeRules C)
@@ -93,8 +94,10 @@ theorem table_representatives (p : HeckeCenter P) (seven : NoncommutativeSeven P
     induced H rows hm .last 2 .r8' .r8 rfl b (by decide +kernel),
     ⟨_,D,⟨Iso.refl _⟩,of_algebra H rows .r10 .r10 rfl _ sep mult⟩,
     (induced H rows hm .ends 2 .r12 .r12 rfl c (by decide +kernel)).endpoints H,
-    induced H rows hn .first 4 .r16 .r16 rfl d (by decide +kernel),
-    induced H rows hn .last 4 .r16' .r16 rfl g (by decide +kernel),
+    (induced H rows hn .first 4 .r16 .r16 rfl d (by decide +kernel)).odd H 9 (by decide)
+      (by decide +kernel) rfl (by decide +kernel),
+    (induced H rows hn .last 4 .r16' .r16 rfl g (by decide +kernel)).odd H 13 (by decide)
+      (by decide +kernel) rfl (by decide +kernel),
     Representatives.regular H rows⟩
   rw [(rows .r4 (moduleClass N)).mpr hn.natCard.symm]
   exact rep
