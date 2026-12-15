@@ -53,17 +53,18 @@ a set of at most three marks with fixed-space codimension at least two.
 The two diagonals on every four consecutive active marks must act by
 noncommuting operators. Both inputs
 start at level three. Boundary detection reduces the splitting input
-to three strands in modular categories of twist level at least five
-outside the group-theoretical and nilpotent classes. -/
+to three strands in modular centers of twist level at least five.
+Both the braided base and its center lie outside the group-theoretical
+and nilpotent classes. In the weakly integral case only integral
+categories are needed. -/
 theorem theorem11_standard_of_remaining
     (eg : Sphere.PeriodicLocalBounds)
-    (three : RemainingThreeBraids) (sec : ∀ r, 3 ≤ r → SimpleChambers r)
+    (three : RemainingCenterBraids) (sec : ∀ r, 3 ≤ r → SimpleChambers r)
     (inj : ∀ n r, 6 ≤ n → 3 ≤ r → RemainingBoundary n r) : Theorem11 :=
   let ordered := ordered_inputs_iff.mpr ⟨sec,inj⟩
   fun C _ _ => divisibility_of_central_bounds (central_bounds_of_proposition41
     (proposition41_of_modular_configuration (Sphere.configuration_iff_local.mpr eg)
-      ((modularPureBraids_iff_three ordered.2).mpr
-        (modularThreeBraids_iff_remaining.mpr three))
+      ((pureBraids_iff_remaining_centers ordered.2).mpr three).modular
       ordered.1 ordered.2)) C
 
 #print axioms theorem11_standard_of_remaining
@@ -1475,6 +1476,14 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check Disk.Slots.pure_weak_odd_prime_power
 #check Disk.Slots.pure_through_four
 #check External.modularThreeBraids_iff_remaining
+#check Disk.Slots.splitting_on_image_arbitrary
+#check Disk.Slots.pure_of_center
+#check External.pureBraids_iff_modular
+#check External.pureBraids_iff_centers
+#check Disk.Slots.pure_of_integral_part
+#check External.RemainingCenterBraids.integral
+#check External.RemainingCenterBraids.weak
+#check External.pureBraids_iff_remaining_centers
 #check Palcoux.proposition41_of_modular_pure
 #check Palcoux.proposition41_unitary
 #check Palcoux.corollary45_unitary

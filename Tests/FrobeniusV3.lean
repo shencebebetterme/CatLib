@@ -318,6 +318,14 @@ example {I : Type 1} {n : ℕ} (w : Fin n → I)
 #print axioms Disk.Slots.pure_weak_odd_prime_power
 #print axioms Disk.Slots.pure_through_four
 #print axioms External.modularThreeBraids_iff_remaining
+#print axioms Disk.Slots.splitting_on_image_arbitrary
+#print axioms Disk.Slots.pure_of_center
+#print axioms External.pureBraids_iff_modular
+#print axioms External.pureBraids_iff_centers
+#print axioms Disk.Slots.pure_of_integral_part
+#print axioms External.RemainingCenterBraids.integral
+#print axioms External.RemainingCenterBraids.weak
+#print axioms External.pureBraids_iff_remaining_centers
 #print axioms External.ModularPureBraids.splitting
 #print axioms Palcoux.proposition41_of_modular_pure
 

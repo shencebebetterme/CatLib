@@ -87,6 +87,7 @@ public import CatLib.FusionCategory.Frobenius.CayleyOmega
 public import CatLib.FusionCategory.Frobenius.CayleyRows
 public import CatLib.FusionCategory.Frobenius.CenterCharacters
 public import CatLib.FusionCategory.Frobenius.CenterInputs
+public import CatLib.FusionCategory.Frobenius.CenterSplitting
 public import CatLib.FusionCategory.Frobenius.CentralComparison
 public import CatLib.FusionCategory.Frobenius.CentralDuality
 public import CatLib.FusionCategory.Frobenius.CentralEnds
@@ -848,6 +849,7 @@ public import CatLib.FusionCategory.Frobenius.RegularChord
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
 public import CatLib.FusionCategory.Frobenius.RegularInduction
 public import CatLib.FusionCategory.Frobenius.RemainingBraids
+public import CatLib.FusionCategory.Frobenius.RemainingCenters
 public import CatLib.FusionCategory.Frobenius.RepeatedColor
 public import CatLib.FusionCategory.Frobenius.RepeatedWindows
 public import CatLib.FusionCategory.Frobenius.ResidualBlock

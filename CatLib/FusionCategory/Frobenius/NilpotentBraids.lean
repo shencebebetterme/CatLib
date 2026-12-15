@@ -29,31 +29,51 @@ set_option synthInstance.maxSize 4096
 
 variable {C : Type 1} [Category.{0} C] [BraidedFusionCategory ℂ C] {n : ℕ}
 
-theorem integral_colored_step [Fintype (SimpleClass C)] (nil : IsNilpotentFusion C)
+def IntegralPartSplits (M : Type 1) [Category.{0} M] [FusionCategory ℂ M] [BraidedCategory M]
+    [Fintype (SimpleClass M)] : Prop :=
+  let S := integralClasses ℂ M
+  letI := S.fusionCategory
+  BraidSplitting S.Category
+
+theorem integral_part_integral [Fintype (SimpleClass C)] :
+    let S := integralClasses ℂ C
+    letI := S.fusionCategory
+    IsIntegralFusion (C := S.Category) ℂ := by
+  let S := integralClasses ℂ C
+  let := S.fusionCategory
+  change IsIntegralFusion (C := S.Category) ℂ
+  intro X
+  rw [S.fpDim_obj X]
+  exact (integralClasses_iff ℂ X.obj).mp X.property
+
+theorem integral_part_nilpotent [Fintype (SimpleClass C)] (nil : IsNilpotentFusion C) :
+    IntegralPartSplits C := by
+  let S := integralClasses ℂ C
+  let := S.fusionCategory
+  let : BraidedFusionCategory ℂ S.Category := BraidedFusionCategory.ofExisting ℂ _
+  exact group_theoretical_braid_splitting (groupTheoretical_of_integral_nilpotent_braided
+    (integral_part_integral (C := C)) (S.nilpotent_of_ambient nil))
+
+theorem integral_colored_step_of [Fintype (SimpleClass C)] (ss : IntegralPartSplits C)
     {I : Type 1} [Fintype I] (F : I → C) (int : ∃ z : ℤ, fusionFPDim ℂ (⨁ F) = z)
     (w : Fin (n+1) → I) :
     Representation.IsSemisimpleRepresentation ((firstAction F w).comp (pureStep w)) := by
   let S := integralClasses ℂ C
   let := S.fusionCategory
   let : BraidedFusionCategory ℂ S.Category := BraidedFusionCategory.ofExisting ℂ _
-  have h : IsIntegralFusion (C := S.Category) ℂ := by
-    intro X
-    rw [S.fpDim_obj X]
-    exact (integralClasses_iff ℂ X.obj).mp X.property
-  have gt := groupTheoretical_of_integral_nilpotent_braided h (S.nilpotent_of_ambient nil)
   have mem : S.property (⨁ F) := (integralClasses_iff ℂ _).mpr int
-  exact splitting_colored_step F S.property.ι (group_theoretical_braid_splitting gt)
+  exact splitting_colored_step F S.property.ι ss
     ⟨_,mem⟩ ⟨_,S.isTensor.tensor S.isTensor.unit (S.isTensor.dual mem).1⟩ rfl rfl w
 
 local notation "F" => SimpleClass.rep (C := C)
 local notation "P" => FusionProduct ℂ C C
 
-theorem nilpotent_colored_step [Fintype (SimpleClass C)] (nil : IsNilpotentFusion C)
+theorem diagonal_colored_step [Fintype (SimpleClass C)] (weak : IsWeaklyIntegralFusion (C := C) ℂ)
+    (split : ∀ [Fintype (SimpleClass P)], IntegralPartSplits P)
     (w : Fin (n+1) → SimpleClass C) :
     Representation.IsSemisimpleRepresentation ((firstAction F w).comp (pureStep w)) := by
   let : BraidedFusionCategory ℂ P := BraidedFusionCategory.ofExisting ℂ _
   let := SimpleClass.fintype ℂ P
-  have weak : IsWeaklyIntegralFusion (C := C) ℂ := nil.weaklyIntegral
   have sq (i : SimpleClass C) : ∃ z : ℤ, fusionFPDim ℂ (exteriorLabels F F i) = z := by
     obtain ⟨a,_,ha⟩ := weak.simple_fpDim_sqrt ℂ i.rep
     refine ⟨a,?_⟩
@@ -64,10 +84,29 @@ theorem nilpotent_colored_step [Fintype (SimpleClass C)] (nil : IsNilpotentFusio
     refine ⟨∑ i, z i,?_⟩
     rw [fusionFPDim_biproduct,Int.cast_sum]
     exact Finset.sum_congr rfl fun i _ => hz i
-  have ss := integral_colored_step (nil.deligne ℂ nil) (exteriorLabels F F) int w
+  have ss := integral_colored_step_of split (exteriorLabels F F) int w
   apply of_tensor_square
   refine by_embedding _ _ (columns F F w).toLinearMap (columns F F w).injective ?_ ss
   exact fun g => columns_action F F w (pureStep w g)
+
+theorem pure_of_integral_part (weak : IsWeaklyIntegralFusion (C := C) ℂ)
+    (split : ∀ [Fintype (SimpleClass P)], IntegralPartSplits P) : PureSplitting C := by
+  let := SimpleClass.fintype ℂ C
+  exact fun X S _ _ => pure_of_step (diagonal_colored_step weak split) X S
+
+theorem integral_colored_step [Fintype (SimpleClass C)] (nil : IsNilpotentFusion C)
+    {I : Type 1} [Fintype I] (A : I → C) (int : ∃ z : ℤ, fusionFPDim ℂ (⨁ A) = z)
+    (w : Fin (n+1) → I) :
+    Representation.IsSemisimpleRepresentation ((firstAction A w).comp (pureStep w)) :=
+  integral_colored_step_of (integral_part_nilpotent nil) A int w
+
+theorem nilpotent_colored_step [Fintype (SimpleClass C)] (nil : IsNilpotentFusion C)
+    (w : Fin (n+1) → SimpleClass C) :
+    Representation.IsSemisimpleRepresentation ((firstAction F w).comp (pureStep w)) := by
+  apply diagonal_colored_step nil.weaklyIntegral _ w
+  let : BraidedFusionCategory ℂ P := BraidedFusionCategory.ofExisting ℂ _
+  intro
+  exact integral_part_nilpotent (nil.deligne ℂ nil)
 
 /-- Pure braid actions split in every degree, including for nonintegral
 nilpotent categories. -/
