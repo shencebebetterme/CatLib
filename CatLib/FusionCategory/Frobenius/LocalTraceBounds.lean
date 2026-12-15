@@ -2,7 +2,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.AlgebraicCharacter
 public import CatLib.FusionCategory.Frobenius.FiniteCharacterTest
-public import CatLib.FusionCategory.Frobenius.FourNonscalar
+public import CatLib.FusionCategory.Frobenius.RigidFour
 public import CatLib.FusionCategory.Frobenius.RigidTriple
 public import CatLib.FusionCategory.Frobenius.TraceDenominators
 public import Mathlib.GroupTheory.Schreier
@@ -39,7 +39,7 @@ def testWords : Set (List (stabilizer w)) :=
     (∀ g ∈ l, g ∈ intervalGenerators w) ∧ NeedsTrace ρ l ∧
     (finrank ℂ V ≤ 3 → ¬ IntervalReflections ρ) ∧
     (finrank ℂ V ≤ 5 ∨ (finrank ℂ V).Prime → (OrderedCover.ordered ρ).IsIrreducible) ∧
-    (finrank ℂ V = 3 → n = 4 → ProperScalar ρ)}
+    (n = 4 → finrank ℂ V ≠ 3)}
 
 omit [FiniteDimensional ℂ V] in
 theorem testWords_finite : (testWords ρ).Finite := by
@@ -66,10 +66,11 @@ theorem integralModel_iff_short (irr : ρ.IsIrreducible)
   case neg =>
     push Not at pure
     exact integralModel_of_reducible ρ irr q pure.2 pure.1
-  by_cases four : finrank ℂ V = 3 → n = 4 → ProperScalar ρ
+  by_cases four : n = 4 → finrank ℂ V ≠ 3
   case neg =>
     push Not at four
-    exact integralModel_four_nonscalar ρ irr q four.1 four.2.1 four.2.2
+    obtain ⟨rfl,dim⟩ := four
+    exact integralModel_four_rank_three ρ irr q rig dim
   obtain ⟨F⟩ := configuration_trace_field ρ irr q rig
   rw [integralModel_iff_interval_traces ρ irr q]
   intro w' _ _ hw'
@@ -133,7 +134,7 @@ theorem integralModel_iff_local (irr : ρ.IsIrreducible)
 def QuasiLocalBounds : Prop :=
   ∀ {J : Type 1} {m : ℕ}, 4 ≤ m → ∀ u : Fin m → J,
     ∀ {W : Type} [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
-    (σ : Representation ℂ (stabilizer u) W), 3 ≤ finrank ℂ W → σ.IsIrreducible →
+    (σ : Representation ℂ (stabilizer u) W), 3 ≤ finrank ℂ W → (m = 4 → 4 ≤ finrank ℂ W) → σ.IsIrreducible →
     (Set.range fun g => LinearMap.det (σ g)).Finite →
     (∀ g ∈ twists (stabilizer u), QuasiUnipotent σ g) →
     Parabolic (twists (stabilizer u)) (Rep.of (σ.linHom σ)) → LocalTraceBounds σ
@@ -148,7 +149,10 @@ theorem esnaultGroechenig_of_local (h : QuasiLocalBounds) : EsnaultGroechenig :=
     obtain ⟨L,hL,a⟩ := (cyclicTwists_peripheral u).transverse g hg
     exact localQuasi L hL g a
   have rig := (parabolic_iff_traceZero σ).mpr ((twistData_iff u _).mp van)
-  exact (integralModel_iff_local σ irr q rig).mpr (h hm u σ d irr det q rig)
+  by_cases four : m = 4 → 4 ≤ finrank ℂ W
+  · exact (integralModel_iff_local σ irr q rig).mpr (h hm u σ d four irr det q rig)
+  obtain rfl : m = 4 := by omega
+  exact integralModel_four_rank_three σ irr q rig (by omega)
 
 end CatLib.Frobenius.External
 
@@ -159,7 +163,7 @@ open External ColoredBraid Module
 def PeriodicLocalBounds : Prop :=
   ∀ {I : Type 1} {n : ℕ}, 4 ≤ n → ∀ w : Fin n → I,
     ∀ {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
-    (ρ : Representation ℂ (stabilizer w) V), 3 ≤ finrank ℂ V → ρ.IsIrreducible →
+    (ρ : Representation ℂ (stabilizer w) V), 3 ≤ finrank ℂ V → (n = 4 → 4 ≤ finrank ℂ V) → ρ.IsIrreducible →
     (Set.range fun g => LinearMap.det (ρ g)).Finite →
     (∀ g ∈ twists (stabilizer w), Periodic ρ g) →
     Parabolic (twists (stabilizer w)) (Rep.of (ρ.linHom ρ)) → LocalTraceBounds ρ
@@ -167,7 +171,7 @@ def PeriodicLocalBounds : Prop :=
 theorem configuration_iff_local :
     ConfigurationIntegrality ↔ PeriodicLocalBounds := by
   constructor
-  · intro h I n _ w V _ _ _ ρ _ irr det p rig
+  · intro h I n _ w V _ _ _ ρ _ _ irr det p rig
     exact (integralModel_iff_local ρ irr (fun g hg => (p g hg).quasiUnipotent) rig).mp
       (integralModel_of_stableSpan irr (h w ρ irr det p rig))
   intro h
@@ -175,7 +179,11 @@ theorem configuration_iff_local :
   intro I n hn w V _ _ _ ρ d irr det p rig
   have q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g :=
     fun g hg => (p g hg).quasiUnipotent
-  exact (interval_traces_iff_reduced ρ q).mp ((integralModel_iff_interval_traces ρ irr q).mp
-    ((integralModel_iff_local ρ irr q rig).mpr (h hn w ρ d irr det p rig)))
+  apply (interval_traces_iff_reduced ρ q).mp
+  apply (integralModel_iff_interval_traces ρ irr q).mp
+  by_cases four : n = 4 → 4 ≤ finrank ℂ V
+  · exact (integralModel_iff_local ρ irr q rig).mpr (h hn w ρ d four irr det p rig)
+  obtain rfl : n = 4 := by omega
+  exact integralModel_four_rank_three ρ irr q rig (by omega)
 
 end CatLib.Frobenius.Sphere

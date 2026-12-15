@@ -208,6 +208,14 @@ public import CatLib.FusionCategory.Frobenius.CyclicExampleStabilization
 public import CatLib.FusionCategory.Frobenius.CyclicPeripheral
 public import CatLib.FusionCategory.Frobenius.CyclicPeriods
 public import CatLib.FusionCategory.Frobenius.DefectTransport
+public import CatLib.FusionCategory.Frobenius.DeletionColors
+public import CatLib.FusionCategory.Frobenius.DeletionComparison
+public import CatLib.FusionCategory.Frobenius.DeletionDescent
+public import CatLib.FusionCategory.Frobenius.DeletionFixed
+public import CatLib.FusionCategory.Frobenius.DeletionKernel
+public import CatLib.FusionCategory.Frobenius.DeletionRetraction
+public import CatLib.FusionCategory.Frobenius.DeletionSection
+public import CatLib.FusionCategory.Frobenius.DeletionValues
 public import CatLib.FusionCategory.Frobenius.DescendMatrices
 public import CatLib.FusionCategory.Frobenius.DetectedLifting
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
@@ -335,6 +343,7 @@ public import CatLib.FusionCategory.Frobenius.FixedColumn
 public import CatLib.FusionCategory.Frobenius.FixedLift
 public import CatLib.FusionCategory.Frobenius.FlattenSums
 public import CatLib.FusionCategory.Frobenius.FourAverage
+public import CatLib.FusionCategory.Frobenius.FourDeletion
 public import CatLib.FusionCategory.Frobenius.FourFrames
 public import CatLib.FusionCategory.Frobenius.FourMarks
 public import CatLib.FusionCategory.Frobenius.FourNonscalar
@@ -716,6 +725,7 @@ public import CatLib.FusionCategory.Frobenius.ProductSlide
 public import CatLib.FusionCategory.Frobenius.ProductSplitting
 public import CatLib.FusionCategory.Frobenius.ProjectedTransport
 public import CatLib.FusionCategory.Frobenius.ProjectiveModel
+public import CatLib.FusionCategory.Frobenius.ProjectivePentagon
 public import CatLib.FusionCategory.Frobenius.ProperCuts
 public import CatLib.FusionCategory.Frobenius.Proposition41
 public import CatLib.FusionCategory.Frobenius.PullCoherence
@@ -765,12 +775,14 @@ public import CatLib.FusionCategory.Frobenius.RestrictionIndex
 public import CatLib.FusionCategory.Frobenius.ReversePeriods
 public import CatLib.FusionCategory.Frobenius.RibbonPairings
 public import CatLib.FusionCategory.Frobenius.RibbonRealization
+public import CatLib.FusionCategory.Frobenius.RigidFour
 public import CatLib.FusionCategory.Frobenius.RigidIntegrality
 public import CatLib.FusionCategory.Frobenius.RigidReflection
 public import CatLib.FusionCategory.Frobenius.RigidTriple
 public import CatLib.FusionCategory.Frobenius.RootDistances
 public import CatLib.FusionCategory.Frobenius.RootLifting
 public import CatLib.FusionCategory.Frobenius.RowTransport
+public import CatLib.FusionCategory.Frobenius.ScalarPentagon
 public import CatLib.FusionCategory.Frobenius.ScaleStabilizer
 public import CatLib.FusionCategory.Frobenius.ScaledPoints
 public import CatLib.FusionCategory.Frobenius.SeamPrimitive

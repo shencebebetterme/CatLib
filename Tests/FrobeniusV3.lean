@@ -128,6 +128,15 @@ example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S
 #print axioms RankOneUpdate.regular_commute
 #print axioms RankOneUpdate.SimpleFive.first
 #print axioms External.integralModel_four_nonscalar
+#print axioms External.FourStrands.shapes
+#print axioms External.Forget.cut_disk
+#print axioms External.Forget.factor
+#print axioms External.Forget.fixed
+#print axioms External.Forget.retract
+#print axioms External.Forget.kernel_scalar
+#print axioms External.Forget.descend_rigid
+#print axioms External.Forget.ascend
+#print axioms External.integralModel_four_rank_three
 #print axioms External.testWords_finite
 #print axioms External.integralModel_iff_short
 #print axioms External.integralModel_iff_local
@@ -150,6 +159,15 @@ example {I : Type 1} {n : ℕ} (w : Fin n → I)
     (p : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
     (r : IntervalReflections ρ) (d : Module.finrank ℂ V = 3) : IntegralModel ρ :=
   integralModel_rank_three_reflections ρ irr p r d.le
+
+open ColoredBraid External Sphere in
+example {I : Type 1} (w : Fin 4 → I)
+    {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    (ρ : Representation ℂ (stabilizer w) V) (irr : ρ.IsIrreducible)
+    (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
+    (rig : Parabolic (twists (stabilizer w)) (Rep.of (ρ.linHom ρ)))
+    (d : Module.finrank ℂ V = 3) : IntegralModel ρ :=
+  integralModel_four_rank_three ρ irr q rig d
 
 open ColoredBraid External in
 example {I : Type 1} (w : Fin 3 → I) :
