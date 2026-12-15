@@ -341,6 +341,7 @@ public import CatLib.FusionCategory.Frobenius.FanExchange
 public import CatLib.FusionCategory.Frobenius.FanLeaf
 public import CatLib.FusionCategory.Frobenius.FanModel
 public import CatLib.FusionCategory.Frobenius.FanPosition
+public import CatLib.FusionCategory.Frobenius.FanProduct
 public import CatLib.FusionCategory.Frobenius.FanStep
 public import CatLib.FusionCategory.Frobenius.FanSupport
 public import CatLib.FusionCategory.Frobenius.FanWords
@@ -939,6 +940,7 @@ public import CatLib.FusionCategory.Frobenius.SourceMark
 public import CatLib.FusionCategory.Frobenius.SourcePlace
 public import CatLib.FusionCategory.Frobenius.SourceWiring
 public import CatLib.FusionCategory.Frobenius.SpanningLattice
+public import CatLib.FusionCategory.Frobenius.SparseFan
 public import CatLib.FusionCategory.Frobenius.SpecializedMatrices
 public import CatLib.FusionCategory.Frobenius.Specializes
 public import CatLib.FusionCategory.Frobenius.SpectralUpdate

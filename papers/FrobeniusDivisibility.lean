@@ -57,10 +57,11 @@ Consequently ordered forms suffice through coefficient rank five.
 Nested cuts give the stronger bound 2s ≤ d+6.
 On any four consecutive marks, at least one of the two
 crossing short twists must have fixed-space
-codimension at least two.
+codimension at least two. Each of the two twists must move the fixed space of the other.
 For any subset T, the joint fixed space has dimension at least
 s − |T| − 1. Every diagonal twist fixes at least 2s − 8 dimensions.
-Each of these twists must move the fixed space of the other.
+All products of two distinct twist differences at the same mark
+must have a common kernel of dimension at least 2s − 7.
 Both inputs
 start at level three. Boundary detection reduces the splitting input
 to three strands in modular centers of twist level at least five.
@@ -1490,6 +1491,11 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Chord.WindowWitness.products
 #check External.Chord.CyclicFive.projected_product
 #check External.Chord.joint_of_thin_neighbors
+#check External.Chord.WindowWitness.sparse_fans
+#check External.Chord.SparseFans.mixed
+#check External.Chord.SparseFans.product_rank
+#check External.Chord.SparseFans.shared_kernel
+#check External.Chord.joint_of_mixed
 #check External.OrderedFormsAt.rank_five
 #check External.AffineImage.full_support
 #check External.AffineImage.centralizer_trivial

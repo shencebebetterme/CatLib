@@ -77,32 +77,42 @@ theorem fan_obstruction {l y : S} (g : Gap l y) {u : B × ℂ} (nz : u ≠ 0)
     (at_l : ∀ j, F j l u = 0) (at_y : ∀ j, F j y u = 0) : False :=
   nz (w.packet_zero g (by rintro i j (rfl|rfl) <;> [exact at_l i; exact at_y i]))
 
+theorem grow_in {P Q : Set S} (sub : Q ⊆ P) {y j z m p q : S}
+    (e : Extension n r y j z m p q) (out : y ∉ Q) (hy : y ∈ P)
+    (hz : z ∈ P) (hp : p ∈ P) (hq : q ∈ P) (hit : F y j (v y) ≠ 0)
+    {u : B × ℂ} (mem : u ∈ K Q) (no : u ∉ K P)
+    (short : F y j u = 0) (long : F y z u = 0)
+    (L : Submodule ℂ (B × ℂ)) (lu : u ∈ L) (ly : v y ∈ L) :
+    finrank ℂ (K P ⊓ L : Submodule ℂ (B × ℂ)) + 2 ≤ finrank ℂ (K Q ⊓ L : Submodule ℂ (B × ℂ)) := by
+  let A := (K P ⊓ L) ⊔ Submodule.span ℂ {u}
+  have t : K P ⊓ L < A := lt_iff_le_not_ge.mpr ⟨le_sup_left,fun h =>
+    no (show u ∈ K P ⊓ L from (sup_le_iff.mp h).2 (Submodule.subset_span (Set.mem_singleton u))).1⟩
+  have s : A < K Q ⊓ L := by
+    apply lt_iff_le_not_ge.mpr
+    refine ⟨sup_le (fun _ h => ⟨fun i k a b => h.1 i k (sub a) (sub b),h.2⟩)
+      (Submodule.span_le.mpr (Set.singleton_subset_iff.mpr ⟨mem,lu⟩)),fun h => ?_⟩
+    have mv : v y ∈ K Q := fun i k a b => w.support _ _ _
+      (fun f => out (f.symm ▸ a)) (fun f => out (f.symm ▸ b))
+    obtain ⟨r,hr,t,ht,eq⟩ := Submodule.mem_sup.mp (h ⟨mv,ly⟩)
+    obtain ⟨c,rfl⟩ := Submodule.mem_span_singleton.mp ht
+    have kill (k : S) (hk : k = p ∨ k = q) : F y k (F y j (v y)) = 0 := by
+      rw [← eq,map_add,map_smul,short,smul_zero,add_zero,← End.mul_apply,
+        (w.rules.touch _ _ _).eq,End.mul_apply,hr.1 y k hy (by grind),map_zero]
+    apply e.long_of_kill w.level w.ok w.size w.irr β w.localize w.fail v w.support kill hit
+    change F y z (v y) = 0
+    rw [← eq,map_add,map_smul,long,hr.1 y z hy hz,smul_zero,add_zero]
+  have := Submodule.finrank_lt_finrank_of_lt t
+  have := Submodule.finrank_lt_finrank_of_lt s
+  omega
+
 theorem grow_by_two {P Q : Set S} (sub : Q ⊆ P) {y j z m p q : S}
     (e : Extension n r y j z m p q) (out : y ∉ Q) (hy : y ∈ P)
     (hz : z ∈ P) (hp : p ∈ P) (hq : q ∈ P) (hit : F y j (v y) ≠ 0)
     {u : B × ℂ} (mem : u ∈ K Q) (no : u ∉ K P)
     (short : F y j u = 0) (long : F y z u = 0) :
     finrank ℂ (K P) + 2 ≤ finrank ℂ (K Q) := by
-  let A := K P ⊔ Submodule.span ℂ {u}
-  have t : K P < A := lt_iff_le_not_ge.mpr ⟨le_sup_left,fun h =>
-    no ((sup_le_iff.mp h).2 (Submodule.subset_span (Set.mem_singleton u)))⟩
-  have s : A < K Q := by
-    apply lt_iff_le_not_ge.mpr
-    refine ⟨sup_le (fun _ h i k a b => h i k (sub a) (sub b))
-      (Submodule.span_le.mpr (Set.singleton_subset_iff.mpr mem)),fun h => ?_⟩
-    have mv : v y ∈ K Q := fun i k a b => w.support _ _ _
-      (fun f => out (f.symm ▸ a)) (fun f => out (f.symm ▸ b))
-    obtain ⟨r,hr,t,ht,eq⟩ := Submodule.mem_sup.mp (h mv)
-    obtain ⟨c,rfl⟩ := Submodule.mem_span_singleton.mp ht
-    have kill (k : S) (hk : k = p ∨ k = q) : F y k (F y j (v y)) = 0 := by
-      rw [← eq,map_add,map_smul,short,smul_zero,add_zero,← End.mul_apply,
-        (w.rules.touch _ _ _).eq,End.mul_apply,hr y k hy (by grind),map_zero]
-    apply e.long_of_kill w.level w.ok w.size w.irr β w.localize w.fail v w.support kill hit
-    change F y z (v y) = 0
-    rw [← eq,map_add,map_smul,long,hr y z hy hz,smul_zero,add_zero]
-  have := Submodule.finrank_lt_finrank_of_lt t
-  have := Submodule.finrank_lt_finrank_of_lt s
-  omega
+  have h := w.grow_in sub e out hy hz hp hq hit mem no short long ⊤ trivial trivial
+  rwa [inf_top_eq,inf_top_eq] at h
 
 theorem shrink_right (size : 6 ≤ S.card) {a p q l y m j : S} (ap : a < p) (pq : Gap p q)
     (ql : q ≤ l) (ly : Gap l y) (ym : CyclicGap y m) (mj : CyclicGap m j)
