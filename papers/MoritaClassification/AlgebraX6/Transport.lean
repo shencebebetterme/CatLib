@@ -32,10 +32,7 @@ structure Transport (U : C) extends PathFrame U slot where
   B : toPathFrame.Remote (toPathFrame.tri b) fun j => (Columns.column j).B.coeff
   H : toPathFrame.Remote (toPathFrame.tri a) fun j => (Columns.column j).H.coeff
 
-namespace Transport
-variable (d : Transport U)
-
-theorem block (t s : Fin 19 → ℂ) (j : Fin 525) :
+theorem path_block (d : PathFrame U slot) (t s : Fin 19 → ℂ) (j : Fin 525) :
     d.out (d.tri t ▷ U ≫ d.tri s) j =
     if 0 < j.val ∧ j.val < 362 then t (first j) * s (second j) else 0 := by
   rw [d.left]
@@ -53,6 +50,14 @@ theorem block (t s : Fin 19 → ℂ) (j : Fin 525) :
       change ¬ 1 + 19*i.val + k.val = j.val
       omega
     simp [none]
+
+namespace Transport
+variable (d : Transport U)
+
+theorem block (t s : Fin 19 → ℂ) (j : Fin 525) :
+    d.out (d.tri t ▷ U ≫ d.tri s) j =
+    if 0 < j.val ∧ j.val < 362 then t (first j) * s (second j) else 0 :=
+  path_block d.toPathFrame t s j
 
 /-- The right-associated products are consequences of matrix multiplication. -/
 def cells : Cells U where

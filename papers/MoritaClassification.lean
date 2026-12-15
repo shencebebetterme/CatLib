@@ -46,6 +46,10 @@ public import papers.MoritaClassification.Palcoux.Support
 public import papers.MoritaClassification.Palcoux.Descent
 public import papers.MoritaClassification.Flat.Frame
 public import papers.MoritaClassification.Flat.Coordinates
+public import papers.MoritaClassification.Palcoux.Center
+public import papers.MoritaClassification.Flat.X5.Cells
+public import papers.MoritaClassification.Horizontal.Corner
+public import papers.MoritaClassification.Horizontal.X6Lift
 public import papers.MoritaClassification.MinimumAlgebra
 public import papers.MoritaClassification.ModuleRanks
 public import papers.MoritaClassification.Obstructions
@@ -327,6 +331,19 @@ namespace CatLib.MoritaClassification
 #check Palcoux.third
 #check Palcoux.center_descent
 #check Palcoux.Modal.gamma_support
+#check Palcoux.Modal.bottom
+#check Palcoux.Modal.paired
+#check Palcoux.Modal.assemble
+#check Palcoux.Modal.labels
+#check Palcoux.data
+#check Palcoux.modal
+#check Palcoux.spectrum
+#check Principal.exceptional_center
+#check Horizontal.Corner.system
+#check Horizontal.System.x6
+#check Flat.X5.transport
+#check HeckeCenter.theorem1_1_of_cells
+#check HeckeCenter.theorem1_2_of_cells
 #check Radix.zero
 #check Radix.grid
 #check AlgebraX5.Quad.pack_inj

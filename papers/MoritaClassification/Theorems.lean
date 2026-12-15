@@ -49,28 +49,28 @@ theorem morita_of_two (two : GoldenRatio.HasRankTwoModule P) :
     exactAction M,(p.theorem3_1 seven H pu M).mpr rank⟩
 
 variable (six : ∀ i : SimpleClass P, fusionFPDim ℂ i.rep = 8 + 12*φ →
-      Nonempty (AlgebraX6.Transport i.rep))
+      Nonempty (AlgebraX6.Cells i.rep))
 
 include six
 
-theorem morita_of_cells : AreCategoricallyMoritaEquivalent.{0,0} ℂ P C :=
+theorem morita_from_cells : AreCategoricallyMoritaEquivalent.{0,0} ℂ P C :=
   p.morita_of_two seven H pu (p.exceptional_two (p.exceptional_iff.mp seven)
-    fun i d => (six i d).map AlgebraX6.Transport.cells)
+    six)
 
 /-- The two Morita classes and the counts of Theorem 1.1, including
 the seven simple dimension lists and invertible counts of Table 1. -/
-theorem theorem1_1_of_data
+theorem theorem1_1_of_cells
     (five : ∀ i : SimpleClass P, fusionFPDim ℂ i.rep = 3 + 6*φ →
-      Nonempty (AlgebraX5.Transport i.rep)) :
+      Nonempty (AlgebraX5.Cells i.rep)) :
     Classification C ∧ moritaClass ℂ P = moritaClass ℂ C ∧ Nat.card (moritaClass ℂ P) = 7 := by
-  have b := p.morita_of_cells seven H pu six
+  have b := p.morita_from_cells seven H pu six
   obtain ⟨h,M,_,hm,⟨t⟩⟩ := p.comparison_at_two H b seven
   obtain ⟨F,⟨mon⟩,add,lin,eq,swap⟩ := H.reversing_of_positive pu
   have a : X5Presentations M := by
     let := finite_model M
     let := mixedFusion M
     let := (mixedFusion M).rigid
-    exact AlgebraX5.transport t.reverseEquivalence fun i d => (five i d).map AlgebraX5.Transport.cells
+    exact AlgebraX5.transport t.reverseEquivalence five
   have result := h.classification_of_cells H swap hm a
     (RankTen.Path.cells H.e H.unit H.fusion (H.presentation h.pseudoUnitary).some)
   exact ⟨result,b.moritaClass_eq,by rw [b.moritaClass_eq,result.seven]⟩
@@ -78,6 +78,36 @@ theorem theorem1_1_of_data
 omit p seven six in
 /-- The three conclusions of Theorem 1.2 from the exceptional and
 Hecke data. The odd bimodule is only used for the last conclusion. -/
+theorem theorem1_2_of_cells (A B : FusionModel.{0,0,0} ℂ)
+    (a : HeckeCenter A.carrier) (r : NoncommutativeSeven A.carrier)
+    (conn : ∀ i : SimpleClass A.carrier, fusionFPDim ℂ i.rep = 8 + 12*φ →
+      Nonempty (AlgebraX6.Cells i.rep))
+    (odd : AreCategoricallyMoritaEquivalent.{0,0} ℂ A.carrier B.carrier)
+    (q : NoncommutativeSeven B.carrier) :
+    AreCategoricallyMoritaEquivalent.{0,0} ℂ A.carrier C ∧ HaveEquivalentCenters ℂ A.carrier C ∧
+    ∃ e : A.carrier ≌ B.carrier, e.functor.Linear ℂ ∧ Nonempty e.functor.Monoidal := by
+  have b := a.morita_from_cells r H pu conn
+  obtain ⟨h,M,_,hm,⟨t⟩⟩ := a.comparison_at_two H b r
+  obtain ⟨F,⟨mon⟩,add,lin,eq,swap⟩ := H.reversing_of_positive pu
+  exact ⟨b,b.equivalentCenters,h.even_parts H swap hm A B t odd q.1 q.2⟩
+
+omit six
+variable (raw : ∀ i : SimpleClass P, fusionFPDim ℂ i.rep = 8 + 12*φ →
+      Nonempty (AlgebraX6.Transport i.rep))
+
+include raw
+
+theorem morita_of_cells : AreCategoricallyMoritaEquivalent.{0,0} ℂ P C :=
+  p.morita_from_cells seven H pu fun i d => (raw i d).map AlgebraX6.Transport.cells
+
+theorem theorem1_1_of_data
+    (five : ∀ i : SimpleClass P, fusionFPDim ℂ i.rep = 3 + 6*φ →
+      Nonempty (AlgebraX5.Transport i.rep)) :
+    Classification C ∧ moritaClass ℂ P = moritaClass ℂ C ∧ Nat.card (moritaClass ℂ P) = 7 :=
+  p.theorem1_1_of_cells seven H pu (fun i d => (raw i d).map AlgebraX6.Transport.cells)
+    (fun i d => (five i d).map AlgebraX5.Transport.cells)
+
+omit p seven raw in
 theorem theorem1_2_of_data (A B : FusionModel.{0,0,0} ℂ)
     (a : HeckeCenter A.carrier) (r : NoncommutativeSeven A.carrier)
     (conn : ∀ i : SimpleClass A.carrier, fusionFPDim ℂ i.rep = 8 + 12*φ →
@@ -85,10 +115,7 @@ theorem theorem1_2_of_data (A B : FusionModel.{0,0,0} ℂ)
     (odd : AreCategoricallyMoritaEquivalent.{0,0} ℂ A.carrier B.carrier)
     (q : NoncommutativeSeven B.carrier) :
     AreCategoricallyMoritaEquivalent.{0,0} ℂ A.carrier C ∧ HaveEquivalentCenters ℂ A.carrier C ∧
-    ∃ e : A.carrier ≌ B.carrier, e.functor.Linear ℂ ∧ Nonempty e.functor.Monoidal := by
-  have b := a.morita_of_cells r H pu conn
-  obtain ⟨h,M,_,hm,⟨t⟩⟩ := a.comparison_at_two H b r
-  obtain ⟨F,⟨mon⟩,add,lin,eq,swap⟩ := H.reversing_of_positive pu
-  exact ⟨b,b.equivalentCenters,h.even_parts H swap hm A B t odd q.1 q.2⟩
+    ∃ e : A.carrier ≌ B.carrier, e.functor.Linear ℂ ∧ Nonempty e.functor.Monoidal :=
+  theorem1_2_of_cells H pu A B a r (fun i d => (conn i d).map AlgebraX6.Transport.cells) odd q
 
 end CatLib.MoritaClassification.HeckeCenter

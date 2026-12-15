@@ -36,6 +36,7 @@ public import CatLib.FusionCategory.Center.RestrictionEigen
 public import CatLib.FusionCategory.Center.RestrictionExtension
 public import CatLib.FusionCategory.Connection.Coordinates
 public import CatLib.FusionCategory.Connection.RightAction
+public import CatLib.FusionCategory.Connection.Split
 public import CatLib.FusionCategory.Connection.Transport
 public import CatLib.FusionCategory.Connection.Restriction
 public import CatLib.FusionCategory.Finiteness.InnerGram
