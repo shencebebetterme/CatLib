@@ -104,6 +104,14 @@ example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S
 #print axioms External.esnaultGroechenig_iff_four
 #print axioms External.integralModel_rank_three_on_three
 #print axioms Sphere.configuration_iff_beyond_triple
+#print axioms External.algebraic_character
+#print axioms External.configuration_trace_field
+#print axioms External.TraceField.finite
+#print axioms External.TraceField.outside
+#print axioms External.TraceField.integral_of_bounded
+#print axioms External.integralModel_iff_local
+#print axioms External.esnaultGroechenig_of_local
+#print axioms Sphere.configuration_iff_local
 
 open ColoredBraid External Sphere in
 example {I : Type 1} (w : Fin 3 → I)

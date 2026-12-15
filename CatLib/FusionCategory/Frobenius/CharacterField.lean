@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.SpanningLattice
 public import CatLib.NumberTheory.TraceLattice
+public import CatLib.NumberTheory.IntegralAway
 public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
@@ -76,10 +77,24 @@ private theorem solve (K : IntermediateField ℚ ℂ)
   rw [mul_sub,map_sub,← ev,hc]
   exact sub_self _
 
-theorem translated_character_field [Group.FG G]
+private theorem common_denominator (K : IntermediateField ℚ ℂ) [NumberField K]
+    (t : Set K) (ft : t.Finite) :
+    ∃ d : ℕ, 0 < d ∧ ∀ x ∈ t, (x : ℂ) ∈ integralAway d := by
+  have : Algebra.IsAlgebraic ℤ K := ⟨fun z =>
+    (IsFractionRing.isAlgebraic_iff ℤ ℚ K).mpr (Algebra.IsAlgebraic.isAlgebraic z)⟩
+  obtain ⟨m,hm,int⟩ := Algebra.IsAlgebraic.exists_integral_multiples ℤ ft.toFinset
+  refine ⟨m.natAbs,Int.natAbs_pos.mpr hm,fun x hx => ⟨1,?_⟩⟩
+  have hi := (isIntegral_algebraMap_iff («B» := ℂ)).mpr (int x (ft.mem_toFinset.mpr hx))
+  rw [zsmul_eq_mul,map_mul,map_intCast] at hi
+  rcases Int.eq_nat_or_neg m with ⟨a,rfl|rfl⟩
+  · simpa using hi
+  · simpa using hi.neg
+
+theorem translated_denominators [Group.FG G]
     (span : Submodule.span ℂ (Set.range B) = Submodule.span ℂ (Set.range ρ))
-    (li : LinearIndependent ℂ B) (int : ∀ g, IsIntegral ℤ (tr (ρ g))) :
-    ∃ K : IntermediateField ℚ ℂ, NumberField K ∧ ∀ i g, tr (B i * ρ g) ∈ K := by
+    (li : LinearIndependent ℂ B) (alg : ∀ g, IsAlgebraic ℚ (tr (ρ g))) :
+    ∃ K : IntermediateField ℚ ℂ, NumberField K ∧ ∃ d : ℕ, 0 < d ∧
+      ∀ i g, tr (B i * ρ g) ∈ K ∧ tr (B i * ρ g) ∈ integralAway d := by
   obtain ⟨S,gen,fin⟩ := Monoid.fg_iff.mp (Group.fg_iff_monoid_fg.mp (inferInstance : Group.FG G))
   let := fin.to_subtype
   let t := Set.range s ∪ Set.range (fun p : ι × ι => s p.1 * s p.2) ∪
@@ -90,28 +105,64 @@ theorem translated_character_field [Group.FG G]
   let K := IntermediateField.adjoin ℚ R
   let fd : FiniteDimensional ℚ K := IntermediateField.finiteDimensional_adjoin (by
     rintro _ ⟨g,_,rfl⟩
-    exact (int g).tower_top)
+    exact (alg g).isIntegral)
   have mem (g) (h : g ∈ t) : tr (ρ g) ∈ K :=
     IntermediateField.subset_adjoin _ _ ⟨g,h,rfl⟩
   have entry (i j) : tr (B i * B j) ∈ K := by
     simpa only [Function.comp_apply,map_mul] using mem (s i * s j) (.inl (.inr ⟨(i,j),rfl⟩))
-  refine ⟨K,{ to_finiteDimensional := fd },?_⟩
+  let nf : NumberField K := { to_finiteDimensional := fd }
+  have coords (i : ι) (x : S) : ∃ c : ι → K, ρ (s i * x.val) = ∑ j, (c j : ℂ) • B j := by
+    apply solve ρ s K span li entry _ (Submodule.subset_span (Set.mem_range_self _))
+    intro j
+    rw [Function.comp_apply,← map_mul]
+    exact mem _ (.inr ⟨(j,i,x),rfl⟩)
+  choose c hc using coords
+  let b (i : ι) : K := ⟨_,mem (s i) (.inl (.inl ⟨i,rfl⟩))⟩
+  let u (p : ι × S × ι) := c p.1 p.2.1 p.2.2
+  obtain ⟨d,hd,hu⟩ := common_denominator K (Set.range b ∪ Set.range u)
+    ((Set.finite_range _).union (Set.finite_range _))
+  let A := K.toSubalgebra.restrictScalars ℤ ⊓ integralAway d
+  refine ⟨K,nf,d,hd,?_⟩
   intro i g
+  change tr (B i * ρ g) ∈ A
   have hg : g ∈ Submonoid.closure S := gen.symm ▸ Submonoid.mem_top g
   induction hg using Submonoid.closure_induction_left generalizing i with
   | one =>
     rw [map_one,mul_one]
-    exact mem (s i) (.inl (.inl ⟨i,rfl⟩))
+    exact ⟨(b i).property,hu (b i) (.inl ⟨i,rfl⟩)⟩
   | mul_left x hx y _ ih =>
-    have test (j) : tr (B j * ρ (s i * x)) ∈ K := by
-      rw [Function.comp_apply,← map_mul]
-      exact mem _ (.inr ⟨(j,i,⟨x,hx⟩),rfl⟩)
-    obtain ⟨c,e⟩ := solve ρ s K span li entry _ (Submodule.subset_span
-      (Set.mem_range_self (s i * x))) test
-    rw [map_mul ρ,← mul_assoc,Function.comp_apply,← map_mul,e,Finset.sum_mul,map_sum]
-    apply K.sum_mem
+    rw [map_mul ρ,← mul_assoc,Function.comp_apply,← map_mul,hc i ⟨x,hx⟩,Finset.sum_mul,map_sum]
+    apply A.sum_mem
     intro j _
     rw [Algebra.smul_mul_assoc,map_smul,smul_eq_mul]
-    exact K.mul_mem (c j).property (ih j)
+    let t := (i, (⟨x,hx⟩ : S), j)
+    exact A.mul_mem ⟨(u t).property,hu (u t) (.inr ⟨t,rfl⟩)⟩ (ih j)
+
+theorem translated_character_field [Group.FG G]
+    (span : Submodule.span ℂ (Set.range B) = Submodule.span ℂ (Set.range ρ))
+    (li : LinearIndependent ℂ B) (int : ∀ g, IsIntegral ℤ (tr (ρ g))) :
+    ∃ K : IntermediateField ℚ ℂ, NumberField K ∧ ∀ i g, tr (B i * ρ g) ∈ K := by
+  obtain ⟨K,nf,_,_,h⟩ := translated_denominators ρ s span li
+    (fun g => ((int g).tower_top (A := ℚ)).isAlgebraic)
+  exact ⟨K,nf,fun i g => (h i g).1⟩
+
+/-- The entire character is integral away from a single integer in a single field. -/
+theorem character_denominators [Group.FG G] (alg : ∀ g, IsAlgebraic ℚ (tr (ρ g))) :
+    ∃ K : IntermediateField ℚ ℂ, NumberField K ∧ ∃ d : ℕ, 0 < d ∧
+      ∀ g, tr (ρ g) ∈ K ∧ tr (ρ g) ∈ integralAway d := by
+  obtain ⟨J,a,_,span,li⟩ := exists_linearIndependent' ℂ ρ
+  let := li.finite
+  let := Fintype.ofFinite J
+  obtain ⟨K,nf,d,hd,h⟩ := translated_denominators ρ a span li alg
+  refine ⟨K,nf,d,hd,fun g => ?_⟩
+  cases isEmpty_or_nonempty J with
+  | inr ne =>
+    obtain ⟨i⟩ := ne
+    simpa only [Function.comp_apply,← map_mul,mul_inv_cancel_left] using h i ((a i)⁻¹*g)
+  | inl empty =>
+    have e := trace_basis_separates ρ a span (X := ρ g) (Submodule.subset_span
+      (Set.mem_range_self g)) (fun i => isEmptyElim i)
+    rw [e,map_zero]
+    exact ⟨K.zero_mem,(integralAway d).zero_mem⟩
 
 end CatLib.Frobenius.Constituent

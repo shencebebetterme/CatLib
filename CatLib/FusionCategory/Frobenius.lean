@@ -6,6 +6,8 @@ public import CatLib.FusionCategory.Frobenius.AdjointDual
 public import CatLib.FusionCategory.Frobenius.AdjointTrace
 public import CatLib.FusionCategory.Frobenius.AffineImage
 public import CatLib.FusionCategory.Frobenius.AffineTriangle
+public import CatLib.FusionCategory.Frobenius.AlgebraicCharacter
+public import CatLib.FusionCategory.Frobenius.AlgebraicDerivations
 public import CatLib.FusionCategory.Frobenius.AllDegreeChains
 public import CatLib.FusionCategory.Frobenius.AllDegreeComparison
 public import CatLib.FusionCategory.Frobenius.AllDegreeDifferential
@@ -533,6 +535,7 @@ public import CatLib.FusionCategory.Frobenius.LocalTensor
 public import CatLib.FusionCategory.Frobenius.LocalTheorem
 public import CatLib.FusionCategory.Frobenius.LocalTraceAction
 public import CatLib.FusionCategory.Frobenius.LocalTraceAdjunction
+public import CatLib.FusionCategory.Frobenius.LocalTraceBounds
 public import CatLib.FusionCategory.Frobenius.LocalTraceDivisibility
 public import CatLib.FusionCategory.Frobenius.LocalTraceLink
 public import CatLib.FusionCategory.Frobenius.LocalTraceOrbit
@@ -583,6 +586,7 @@ public import CatLib.FusionCategory.Frobenius.MotionLinks
 public import CatLib.FusionCategory.Frobenius.MotionTransport
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.NaturalPeriod
+public import CatLib.FusionCategory.Frobenius.NilpotentConnection
 public import CatLib.FusionCategory.Frobenius.NormalRestriction
 public import CatLib.FusionCategory.Frobenius.NormalizedBoundary
 public import CatLib.FusionCategory.Frobenius.NormalizedVertices
@@ -845,6 +849,7 @@ public import CatLib.FusionCategory.Frobenius.ThreeMarks
 public import CatLib.FusionCategory.Frobenius.ThreeReflection
 public import CatLib.FusionCategory.Frobenius.TotalDegreeObstruction
 public import CatLib.FusionCategory.Frobenius.TraceCriteria
+public import CatLib.FusionCategory.Frobenius.TraceDenominators
 public import CatLib.FusionCategory.Frobenius.TraceFreeRigidity
 public import CatLib.FusionCategory.Frobenius.TraceInsertion
 public import CatLib.FusionCategory.Frobenius.TracedBraids
