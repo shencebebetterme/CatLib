@@ -70,7 +70,9 @@ theorem AreCategoricallyMoritaEquivalent.moritaClass_eq
   exact ⟨fun ⟨B,e,b⟩ => ⟨B,e,h.symm.trans b⟩, fun ⟨B,e,b⟩ => ⟨B,e,h.trans b⟩⟩
 
 namespace SemisimpleModuleModel
-variable (M : SemisimpleModuleModel.{u} k C)
+section Partner
+universe v
+variable (M : SemisimpleModuleModel.{v} k C)
 
 /-- Reconstruct a model for the dual with the same universe bounds as the
 acting category. -/
@@ -95,6 +97,10 @@ def partner : FusionModel.{u,0,0} k := M.exists_partner.choose
 
 def comparison : MoritaDualEquivalence (C := C) (D := M.partner.carrier) k M.carrier :=
   M.exists_partner.choose_spec.some
+
+end Partner
+
+variable (M : SemisimpleModuleModel.{u} k C)
 
 theorem partner_morita : AreCategoricallyMoritaEquivalent.{u,0} k C M.partner.carrier :=
   ⟨M.carrier, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,

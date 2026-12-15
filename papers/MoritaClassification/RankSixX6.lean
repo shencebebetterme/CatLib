@@ -156,7 +156,7 @@ private theorem connected : Module.finrank ℂ (𝟙_ C ⟶ A.X) = 1 :=
   (Linear.homCongr ℂ unit.symm (Iso.refl A.X)).finrank_eq.trans (obj 0)
 
 include unit fusion obj in
-private theorem free_gram (i j : Fin 7) :
+theorem free_gram (i j : Fin 7) :
     (Module.finrank ℂ ((e i).rep ⟶ (e j).rep ⊗ A.X) : ℤ) = gram i j := by
   let := SimpleClass.fintype ℂ C
   have hu : Module.finrank ℂ ((e i).rep ⟶ (e j).rep ⊗ (e 0).rep) = if i = j then 1 else 0 := by

@@ -17,6 +17,9 @@ public import papers.MoritaClassification.MixedFour
 public import papers.MoritaClassification.MixedTwo
 public import papers.MoritaClassification.FourExistence
 public import papers.MoritaClassification.Adjacent.Two
+public import papers.MoritaClassification.Classification
+public import papers.MoritaClassification.Restriction.EightIdentification
+public import papers.MoritaClassification.Restriction.RegularColumns
 public import papers.MoritaClassification.MinimumAlgebra
 public import papers.MoritaClassification.ModuleRanks
 public import papers.MoritaClassification.Obstructions
@@ -174,6 +177,25 @@ namespace CatLib.MoritaClassification
 #check MixedFour.typeI_unique
 #check HeckeRules.target_rank_le_six
 #check HeckeCenter.proposition8_2
+#check InducedUnit.transferBlocks
+#check HeckeCenter.commutes_iff_ten
+#check HeckeCenter.rank_two_iff_noncommutative_seven
+#check HeckeCenter.eight_based
+#check HeckeCenter.regular_dims
+#check Diagram.ExtensionCenter.no_two
+#check Diagram.Involution.coherent
+#check Diagram.Crossed.restrict_ne
+#check Diagram.Crossed.dual
+#check MixedFour.minimum_restrict_iff
+#check HeckeCenter.opposite
+#check HeckeCenter.theorem8_3
+#check HeckeCenter.dual_iff_rank
+#check HeckeCenter.eleven
+#check HeckeCenter.seven
+#check HeckeCenter.table_counts
+#check HeckeCenter.dual_bijection
+#check HeckeCenter.classification_of_cells
+#check HeckeCenter.even_parts
 #check Actions.based_automorphism_iff
 #check Actions.tensor_symmetry
 

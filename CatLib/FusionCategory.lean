@@ -27,6 +27,7 @@ public import CatLib.FusionCategory.Center.PositiveTransport
 public import CatLib.FusionCategory.Center.MoritaOverlap
 public import CatLib.FusionCategory.Center.MixedOverlap
 public import CatLib.FusionCategory.Center.MixedCharacter
+public import CatLib.FusionCategory.Center.TransferBlocks
 public import CatLib.FusionCategory.Dimension.MixedNormalized
 public import CatLib.FusionCategory.Dimension.RegularModule
 public import CatLib.FusionCategory.Finiteness.MoritaPreimage
