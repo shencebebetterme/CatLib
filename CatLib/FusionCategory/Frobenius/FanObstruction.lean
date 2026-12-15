@@ -55,13 +55,14 @@ namespace WindowWitness
 variable (w : WindowWitness B β x)
 include w
 
-theorem opposite_packet (size : 6 ≤ S.card)
-    {a b c d e p q : S} (ab : Gap a b) (bc : Gap b c) (cd : Gap c d) (de : Gap d e)
-    (gap : CyclicGap p q)
-    (out : ∀ k, k = p ∨ k = q → k ≠ a ∧ k ≠ b ∧ k ≠ d ∧ k ≠ e)
+theorem enlargements (size : 6 ≤ S.card) {a c e : S}
     (left : finrank ℂ (LinearMap.ker (F c a)) + 7 ≤ 2*S.card)
     (right : finrank ℂ (LinearMap.ker (F c e)) + 7 ≤ 2*S.card)
-    (dim : 2*S.card ≤ finrank ℂ B + 6) : False := by
+    (hit : F c a (v a) ≠ 0) (hit' : F c e (v e) ≠ 0) :
+    ∃ L : Submodule ℂ (B × ℂ),
+      L = LinearMap.ker (F c a) ⊔ Submodule.span ℂ {v a} ∧
+      L = LinearMap.ker (F c e) ⊔ Submodule.span ℂ {v e} ∧
+      finrank ℂ L + 6 = 2*S.card := by
   let U (i : S) := LinearMap.ker (F c i) ⊔ Submodule.span ℂ {v i}
   let L := U a ⊓ U e
   have mem (j i : S) (ne : i ≠ c) : v i ∈ U j := by
@@ -77,10 +78,22 @@ theorem opposite_packet (size : 6 ≤ S.card)
     unfold U
     rw [Submodule.finrank_sup_span_singleton (show v i ∉ LinearMap.ker (F c i) from hit)]
     omega
-  have ha := bound a left (by rw [w.rules.symm]; exact (w.short ab bc).1)
-  have he := bound e right (w.short cd de).2
+  have ha := bound a left hit
+  have he := bound e right hit'
   have la : L = U a := Submodule.eq_of_le_of_finrank_le inf_le_left (by omega)
   have le : L = U e := Submodule.eq_of_le_of_finrank_le inf_le_right (by omega)
+  rw [← la] at ha
+  exact ⟨L,la,le,by omega⟩
+
+theorem opposite_packet (size : 6 ≤ S.card)
+    {a b c d e p q : S} (ab : Gap a b) (bc : Gap b c) (cd : Gap c d) (de : Gap d e)
+    (gap : CyclicGap p q)
+    (out : ∀ k, k = p ∨ k = q → k ≠ a ∧ k ≠ b ∧ k ≠ d ∧ k ≠ e)
+    (left : finrank ℂ (LinearMap.ker (F c a)) + 7 ≤ 2*S.card)
+    (right : finrank ℂ (LinearMap.ker (F c e)) + 7 ≤ 2*S.card)
+    (dim : 2*S.card ≤ finrank ℂ B + 6) : False := by
+  obtain ⟨L,la,le,ha⟩ := w.enlargements size left right
+    (by rw [w.rules.symm]; exact (w.short ab bc).1) (w.short cd de).2
   have keep (i k : S) (hk : k = p ∨ k = q) :
       T i k ∈ preservesKernel (homogeneous β) L.mkQ := by
     have t := out k hk
@@ -100,10 +113,10 @@ theorem opposite_packet (size : 6 ≤ S.card)
     apply top_unique
     intro u _
     exact (Submodule.Quotient.mk_eq_zero _).mp (w.packet_span gap L.mkQ b
-      ((Submodule.Quotient.mk_eq_zero _).mpr (single b bc.lt.ne))
+      ((Submodule.Quotient.mk_eq_zero _).mpr (by rw [la]; exact Submodule.mem_sup_left (w.support c a b bc.lt.ne ab.lt.ne.symm)))
       (fun i => (preservesKernel _ _).mul_mem (keep i p (.inl rfl))
         ((preservesKernel _ _).inv_mem (keep i q (.inr rfl)))) u)
-  rw [← la,top,finrank_top,finrank_prod,finrank_self] at ha
+  rw [top,finrank_top,finrank_prod,finrank_self] at ha
   omega
 
 end WindowWitness

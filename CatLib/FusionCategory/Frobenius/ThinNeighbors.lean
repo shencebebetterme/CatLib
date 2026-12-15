@@ -71,6 +71,33 @@ local notation "T" => bothEnds (S := S) n r
 local notation "F" => delta (homogeneous β)
 local notation "v" => (fun i => (x i,(1 : ℂ)))
 
+theorem WindowWitness.thin_turn (w : WindowWitness B β x)
+    {a b c d e : S} (bc : CyclicGap b c) (cd : CyclicGap c d) (de : CyclicGap d e)
+    (ha : a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ a ≠ e)
+    (p : CyclicFive (T a c) (T b d) (T c e) (T a d) (T b e))
+    (ub : F b d (v b) ≠ 0) (ud : F b d (v d) ≠ 0)
+    (zc : F c e (v c) ≠ 0) (ze : F c e (v e) ≠ 0)
+    (u : Thin (F b d)) (z : Thin (F c e)) : False := by
+  have h := bc.ne
+  have j := cd.ne
+  have k := de.ne
+  have be' := CyclicGap.three w.size bc cd de
+  have ce' := CyclicGap.two w.size cd de
+  have bd' := CyclicGap.two w.size bc cd
+  have rev (i j k l : S) (s : Separated i j k l) : Separated k l i j := by
+    unfold Separated at *
+    grind
+  have ca := w.kills z ze ha.2.2.2.symm ce'.symm (rev a c c e (cd.sep de ha.2.2.1 j))
+  have be := w.kills u ud bd'.symm k (rev b e b d (bc.sep cd h ce'.symm))
+  have ce := w.kills z zc h.symm ce' (rev b e c e (cd.sep de bd' k.symm))
+  have bd := w.kills u ub ha.1.symm bd' (rev a d b d (bc.sep cd ha.2.1 j.symm))
+  have h := CyclicFive.projected_product (homogeneous β) p w.level (both_period w.ok _ _)
+    ca.2 bd.1 be.1 ce.1 (w.support a c b (by grind) (by grind))
+      (w.support c e b (by grind) (by grind)) (w.support a d b (by grind) (by grind))
+  have pair := w.moves_next bc cd de ub ze
+  exact pair.1 (kernel_kill _ (z.kill (show F c e (F b d (v b)) ≠ 0 from
+    fun t => pair.2 (kernel_kill _ (u.kill ub t))) h))
+
 theorem WindowWitness.thin_neighbors (w : WindowWitness B β x)
     {b c d e : S} (bc : Gap b c) (cd : Gap c d) (de : Gap d e)
     (u : Thin (F b d)) (z : Thin (F c e)) : False := by
@@ -96,15 +123,7 @@ theorem WindowWitness.thin_neighbors (w : WindowWitness B β x)
       have := de.out a
       apply circle_five w.ok
       grind
-  have ca := w.kills (k := a) (l := c) z ze (by grind) (by grind) (by unfold Separated; grind)
-  have be := w.kills (k := b) (l := e) u ud (by grind) (by grind) (by unfold Separated; grind)
-  have ce := w.kills (k := b) (l := e) z zc (by grind) (by grind) (by unfold Separated; grind)
-  have bd := w.kills (k := a) (l := d) u ub (by grind) (by grind) (by unfold Separated; grind)
-  have h := CyclicFive.projected_product (homogeneous β) p w.level (both_period w.ok _ _)
-    ca.2 bd.1 be.1 ce.1 (w.support a c b (by grind) (by grind))
-      (w.support c e b (by grind) (by grind)) (w.support a d b (by grind) (by grind))
-  have pair := w.products bc cd de
-  exact pair.1 (z.kill (show F c e (F b d (v b)) ≠ 0 from fun t => pair.2 (u.kill ub t)) h)
+  exact w.thin_turn (.inl bc) (.inl cd) (.inl de) ha p ub ud zc ze u z
 
 def LargeNeighbors {V : Type} [AddCommGroup V] [Module ℂ V]
     (τ : Representation ℂ (orderedMoving (n := n) r 1 S) V) : Prop :=

@@ -98,31 +98,37 @@ theorem kernel_packet {p q : S} (gap : CyclicGap p q) (A : End ℂ (B × ℂ)) (
     (keep : ∀ i, packetStep n r p q i ∈ preservesKernel (homogeneous β) A) : False :=
   hit (w.packet_span gap A t zero keep _)
 
-theorem moves_homogeneous {a b c d : S} (ab : Gap a b) (bc : Gap b c) (cd : Gap c d) :
+theorem moves_next {a b c d : S} (ab : CyclicGap a b) (bc : CyclicGap b c) (cd : CyclicGap c d)
+    (hit : F a c (v a) ≠ 0) (hit' : F b d (v d) ≠ 0) :
     T b d ∉ preservesKernel (homogeneous β) (F a c) ∧
     T a c ∉ preservesKernel (homogeneous β) (F b d) := by
-  have h := ab.lt
-  have j := bc.lt
-  have k := cd.lt
+  have h := ab.ne
+  have j := bc.ne
+  have k := cd.ne
   constructor
   · intro z
-    apply w.kernel_packet (.inl cd) (F a c) b a (w.support _ _ _ h.ne.symm j.ne) (w.short ab bc).1
+    apply w.kernel_packet cd (F a c) b a (w.support _ _ _ h.symm j) hit
     intro i
     refine (preservesKernel _ _).mul_mem (kernel_commute _ ?_) ((preservesKernel _ _).inv_mem ?_)
     · exact commute_of_separated w.ok (by unfold Separated; grind)
     by_cases e : i = b
     · subst i; exact z
     exact kernel_commute _ (commute_of_separated w.ok
-      (CyclicGap.sep (.inl ab) (.inl bc) e (j.trans k).ne.symm))
+      (CyclicGap.sep ab bc e (CyclicGap.two w.size bc cd).symm))
   intro z
-  apply w.kernel_packet (.inl ab) (F b d) c d (w.support _ _ _ j.ne.symm k.ne) (w.short bc cd).2
+  apply w.kernel_packet ab (F b d) c d (w.support _ _ _ j.symm k) hit'
   intro i
   refine (preservesKernel _ _).mul_mem ?_ ((preservesKernel _ _).inv_mem (kernel_commute _ ?_))
   · by_cases e : i = c
     · subst i; rw [both_swap n r c a]; exact z
     exact kernel_commute _ (commute_of_separated w.ok
-      (CyclicGap.sep (.inl bc) (.inl cd) e (h.trans j).ne))
+      (CyclicGap.sep bc cd e (CyclicGap.two w.size ab bc)))
   exact commute_of_separated w.ok (by unfold Separated; grind)
+
+theorem moves_homogeneous {a b c d : S} (ab : Gap a b) (bc : Gap b c) (cd : Gap c d) :
+    T b d ∉ preservesKernel (homogeneous β) (F a c) ∧
+    T a c ∉ preservesKernel (homogeneous β) (F b d) :=
+  w.moves_next (.inl ab) (.inl bc) (.inl cd) (w.short ab bc).1 (w.short bc cd).2
 
 theorem products {a b c d : S} (ab : Gap a b) (bc : Gap b c) (cd : Gap c d) :
     F a c * F b d ≠ 0 ∧ F b d * F a c ≠ 0 :=
