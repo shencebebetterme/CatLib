@@ -43,7 +43,7 @@ theorem proper_eigen {Y : M} (h : ¬ Scalar Y) (a : ℂ) : Y.eigenspace a ≠ �
 
 variable [FiniteDimensional ℂ V]
 
-private theorem stable_line {L : Submodule ℂ V} (line : finrank ℂ L = 1)
+theorem stable_line {L : Submodule ℂ V} (line : finrank ℂ L = 1)
     {Y : M} (h : Keeps Y L) : ∃ a : ℂ, L ≤ Y.eigenspace a := by
   have := finrank_pos_iff.mp (show 0 < finrank ℂ L by omega)
   obtain ⟨v,nv⟩ := exists_ne (0 : L)
@@ -54,42 +54,32 @@ private theorem stable_line {L : Submodule ℂ V} (line : finrank ℂ L = 1)
   rw [End.mem_eigenspace_iff,← show b • v.val = x from congrArg Subtype.val f,map_smul,← t,
     smul_comm]
 
-private theorem shift_line {X : M} (ns : ¬ Scalar X) (r : ScalarPlusRankOne X) :
+/-- In dimension three a nonscalar operator has either an eigenline
+or a one-dimensional image after subtracting a scalar. -/
+theorem common_line {X : M} (dim : finrank ℂ V = 3) (ns : ¬ Scalar X) :
     ∃ L : Submodule ℂ V, finrank ℂ L = 1 ∧ ∀ Y, Commute Y X → Keeps Y L := by
-  obtain ⟨a,m,u,f,_,_,e⟩ := r
+  let := Module.nontrivial_of_finrank_pos (show 0 < finrank ℂ V by omega)
+  obtain ⟨a,ha⟩ := End.exists_eigenvalue X
   let T := X - a • 1
-  have eq : T = f.smulRight u := by unfold T; rw [e,add_sub_cancel_left]
+  have e : LinearMap.ker T = X.eigenspace a := by
+    ext v
+    exact mem_shift.trans End.mem_eigenspace_iff.symm
   have ne : LinearMap.range T ≠ ⊥ := fun h => ns ⟨_,sub_eq_zero.mp (LinearMap.range_eq_bot.mp h)⟩
   have nz := mt Submodule.finrank_eq_zero.mp ne
-  have le : LinearMap.range T ≤ Submodule.span ℂ {u} := by
-    rintro _ ⟨v,rfl⟩
-    rw [eq]
-    exact Submodule.mem_span_singleton.mpr ⟨f v,rfl⟩
-  have nu : u ≠ 0 := by
-    intro z
-    apply ne
-    rw [eq,z]
-    simp
-  have one := (Submodule.finrank_mono le).trans_eq (finrank_span_singleton nu)
-  refine ⟨LinearMap.range T,le_antisymm one (Nat.one_le_iff_ne_zero.mpr nz),?_⟩
+  have pos := mt Submodule.finrank_eq_zero.mp (show X.eigenspace a ≠ ⊥ from ha)
+  have eq := LinearMap.finrank_range_add_finrank_ker T
+  rw [e] at eq
+  by_cases line : finrank ℂ (X.eigenspace a) = 1
+  · exact ⟨_,line,fun _ c => keeps_eigen c a⟩
+  refine ⟨LinearMap.range T,by omega,?_⟩
   rintro Y comm _ ⟨v,rfl⟩
   have c : Commute Y T := comm.sub_right ((Commute.one_right _).smul_right _)
   exact ⟨Y v,LinearMap.congr_fun c.symm.eq v⟩
 
-theorem SimpleFive.first (h : SimpleFive A B C D E) (dim : finrank ℂ V = 3)
-    (a : cyclotomic A) (c : cyclotomic C) (na : ¬ Scalar A) (nc : ¬ Scalar C)
-    (nd : ¬ Scalar D) (ne : ¬ Scalar E) : ScalarPlusRankOne A := by
-  by_contra bad
-  have cd := regular_commute dim.le a na bad h.ac h.da.symm
-  have rank : ScalarPlusRankOne C := by
-    by_contra fail
-    have ae := regular_commute dim.le c nc fail h.ac.symm h.ce
-    have de := regular_commute dim.le c nc fail cd h.ce
-    let := Module.nontrivial_of_finrank_pos (show 0 < finrank ℂ V by omega)
-    obtain ⟨z,hz⟩ := End.exists_eigenvalue E
-    exact (h.simple _ (keeps_eigen ae z) (keeps_eigen h.eb.symm z) (keeps_eigen h.ce z)
-      (keeps_eigen de z) (keeps_eigen (Commute.refl E) z)).elim hz (proper_eigen ne z)
-  obtain ⟨L,line,keep⟩ := shift_line nc rank
+theorem SimpleFive.crossing (h : SimpleFive A B C D E) (dim : finrank ℂ V = 3)
+    (nc : ¬ Scalar C) (nd : ¬ Scalar D) : ¬ Commute C D := by
+  intro cd
+  obtain ⟨L,line,keep⟩ := common_line dim nc
   have nz : L ≠ ⊥ := fun e => by rw [e,finrank_bot] at line; omega
   have lt : L ≠ ⊤ := fun e => by rw [e,finrank_top] at line; omega
   have notB : ¬ Keeps B L := fun b =>
@@ -117,5 +107,11 @@ theorem SimpleFive.first (h : SimpleFive A B C D E) (dim : finrank ℂ V = 3)
     exact P.smul_mem _ hv
   exact (h.simple P (keeps_eigen h.da.symm x) (keeps_eigen h.bd x) (keeps_eigen cd x)
     (keeps_eigen (Commute.refl _) x) ep).elim (fun e => nz (bot_unique (dx.trans e.le))) small.ne
+
+theorem SimpleFive.first (h : SimpleFive A B C D E) (dim : finrank ℂ V = 3)
+    (a : cyclotomic A) (na : ¬ Scalar A) (nc : ¬ Scalar C) (nd : ¬ Scalar D) :
+    ScalarPlusRankOne A := by
+  by_contra bad
+  exact h.crossing dim nc nd (regular_commute dim.le a na bad h.ac h.da.symm)
 
 end CatLib.Frobenius.RankOneUpdate
