@@ -52,8 +52,10 @@ In prime rank or rank at most five, only irreducible pure restrictions remain.
 In prime rank the number of strands is at most 2d, and on four strands
 no proper interval twist is scalar.
 The chamber input tests the primitive equations on simple summands.
-Independent boundary tests in rank d require 6 ≤ s ≤ d+1 active marks and
-a set of at most three marks with fixed-space codimension at least two.
+Independent boundary tests in rank d require 6 ≤ s ≤ d+1 active marks.
+On every six consecutive marks numbered locally from 0 to 5,
+at least one of the twists 03, 13, 24, 25 must have fixed-space
+codimension at least two.
 For any subset T, the joint fixed space has dimension at least
 s − |T| − 1. In particular, every twist fixes at least s − 3 dimensions.
 The two diagonals on every four consecutive active marks must act by
@@ -1445,6 +1447,13 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Chord.independent_omissions
 #check External.Chord.fixed_bound
 #check External.boundary_packet_fixed_space
+#check External.Chord.packet_covector
+#check External.Chord.CyclicFive.transfer
+#check External.Chord.CyclicFive.one_way
+#check External.Chord.WindowWitness.obstruction
+#check External.Chord.largeWindow_of_failure
+#check External.Chord.joint_of_thin_window
+#check External.Chord.joint_of_thin_twists
 #check External.OrderedFormsAt.rank_four
 #check External.AffineImage.full_support
 #check External.AffineImage.centralizer_trivial

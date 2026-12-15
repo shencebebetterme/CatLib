@@ -41,6 +41,13 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms External.Chord.independent_omissions
 #print axioms External.Chord.fixed_bound
 #print axioms External.boundary_packet_fixed_space
+#print axioms External.Chord.packet_covector
+#print axioms External.Chord.CyclicFive.transfer
+#print axioms External.Chord.CyclicFive.one_way
+#print axioms External.Chord.WindowWitness.obstruction
+#print axioms External.Chord.largeWindow_of_failure
+#print axioms External.Chord.joint_of_thin_window
+#print axioms External.Chord.joint_of_thin_twists
 #print axioms External.OrderedFormsAt.rank_four
 #print axioms External.AffineImage.full_support
 #print axioms External.AffineImage.centralizer_trivial

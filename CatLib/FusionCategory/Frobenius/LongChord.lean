@@ -18,14 +18,15 @@ variable {n r : ℕ} {S : Finset ℕ} {p q y m x z : S}
 local notation "T" => bothEnds (S := S) n r
 local notation "P" => orderedMoving (n := n) r 1 S
 
-theorem Extension.long (e : Extension n r y x z m p q)
+theorem Extension.long_of_kill (e : Extension n r y x z m p q)
     {B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)} [FiniteDimensional ℂ B]
     (hr : 0 < r) (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card)
     (irr : B.ρ.IsIrreducible) (b : cocycles₁ B)
     (hb : ∀ f : OrderedFace n S, TrivialAlong b (f.cut r).subtype)
     (bad : H1π B b ≠ 0) (v : S → B × ℂ)
     (h : ∀ i j k, k ≠ i → k ≠ j → delta (homogeneous b) i j (v k) = 0)
-    (c : S → ℂ) (rel : ∑ i, c i • v i = 0) (cy : c y ≠ 0)
+    (kill : ∀ k, k = p ∨ k = q →
+      delta (homogeneous b) y k (delta (homogeneous b) y x (v y)) = 0)
     (short : delta (homogeneous b) y x (v y) ≠ 0) :
     delta (homogeneous b) y z (v y) ≠ 0 := by
   intro zero
@@ -46,7 +47,7 @@ theorem Extension.long (e : Extension n r y x z m p q)
     by_cases iy : i = y
     · subst i
       have two : (ρ (T y k) - 1) ((ρ A - 1) u) = 0 :=
-        kill_two h (laws ok ρ hr) rel cy (e.out k hk).2.1
+        kill k hk
       have move : ρ (T y k) ((ρ A - 1) u) = (ρ A - 1) u := sub_eq_zero.mp two
       have eq : w = -ρ A⁻¹ ((ρ A - 1) u) := by
         rw [LinearMap.sub_apply,End.one_apply,map_sub,← End.mul_apply,← map_mul,inv_mul_cancel,
@@ -71,5 +72,18 @@ theorem Extension.long (e : Extension n r y x z m p q)
     simpa only [inv_inv] using (stabilizes ρ u).inv_mem (show A⁻¹ ∈ stabilizes ρ u from
       sub_eq_zero.mp z)
   exact short (sub_eq_zero.mpr (show ρ A u = u from f))
+
+theorem Extension.long (e : Extension n r y x z m p q)
+    {B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)} [FiniteDimensional ℂ B]
+    (hr : 0 < r) (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card)
+    (irr : B.ρ.IsIrreducible) (b : cocycles₁ B)
+    (hb : ∀ f : OrderedFace n S, TrivialAlong b (f.cut r).subtype)
+    (bad : H1π B b ≠ 0) (v : S → B × ℂ)
+    (h : ∀ i j k, k ≠ i → k ≠ j → delta (homogeneous b) i j (v k) = 0)
+    (c : S → ℂ) (rel : ∑ i, c i • v i = 0) (cy : c y ≠ 0)
+    (short : delta (homogeneous b) y x (v y) ≠ 0) :
+    delta (homogeneous b) y z (v y) ≠ 0 := by
+  exact e.long_of_kill hr ok size irr b hb bad v h (fun k hk =>
+    kill_two h (laws ok (homogeneous b) hr) rel cy (e.out k hk).2.1) short
 
 end CatLib.Frobenius.External.Chord

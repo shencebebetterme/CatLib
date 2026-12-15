@@ -696,6 +696,7 @@ public import CatLib.FusionCategory.Frobenius.OutsideMark
 public import CatLib.FusionCategory.Frobenius.PackedBlock
 public import CatLib.FusionCategory.Frobenius.PacketChain
 public import CatLib.FusionCategory.Frobenius.PacketCodimension
+public import CatLib.FusionCategory.Frobenius.PacketCovector
 public import CatLib.FusionCategory.Frobenius.PacketDetection
 public import CatLib.FusionCategory.Frobenius.PacketDetectionNormal
 public import CatLib.FusionCategory.Frobenius.PacketFixed
@@ -978,6 +979,8 @@ public import CatLib.FusionCategory.Frobenius.TensorPartner
 public import CatLib.FusionCategory.Frobenius.TensorPorts
 public import CatLib.FusionCategory.Frobenius.TensorSemisimple
 public import CatLib.FusionCategory.Frobenius.TensorStages
+public import CatLib.FusionCategory.Frobenius.ThinPentagon
+public import CatLib.FusionCategory.Frobenius.ThinWindow
 public import CatLib.FusionCategory.Frobenius.ThreeActions
 public import CatLib.FusionCategory.Frobenius.ThreeComparison
 public import CatLib.FusionCategory.Frobenius.ThreeEqual
@@ -1046,6 +1049,7 @@ public import CatLib.FusionCategory.Frobenius.ValuedSpecialization
 public import CatLib.FusionCategory.Frobenius.ValuedUltrapower
 public import CatLib.FusionCategory.Frobenius.ValuedWindows
 public import CatLib.FusionCategory.Frobenius.VirtualDiagonal
+public import CatLib.FusionCategory.Frobenius.WindowWitness
 public import CatLib.FusionCategory.Frobenius.WordAttachment
 public import CatLib.FusionCategory.Frobenius.WordBall
 public import CatLib.FusionCategory.Frobenius.WordContext
