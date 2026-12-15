@@ -3,6 +3,7 @@ module
 public import CatLib.FusionCategory.Frobenius.ActiveCases
 public import CatLib.FusionCategory.Frobenius.AlgebraicCharacter
 public import CatLib.FusionCategory.Frobenius.FiniteCharacterTest
+public import CatLib.FusionCategory.Frobenius.IntervalCycles
 public import CatLib.FusionCategory.Frobenius.TraceDenominators
 
 /-! # Local bounds at the finitely many possible denominator primes -/
@@ -31,7 +32,7 @@ def testWords : Set (List (stabilizer w)) :=
     (∀ g ∈ l, g ∈ intervalGenerators w) ∧ NeedsTrace ρ l ∧
     4 ≤ finrank ℂ V ∧
     (finrank ℂ V ≤ 5 ∨ (finrank ℂ V).Prime → (OrderedCover.ordered ρ).IsIrreducible) ∧
-    ¬ FiniteLineOrbit ρ}
+    ¬ FiniteLineOrbit ρ ∧ ¬ PentagonSupport ρ l ∧ CycleTest ρ l}
 
 omit [FiniteDimensional ℂ V] in
 theorem testWords_finite : (testWords ρ).Finite := by
@@ -59,41 +60,64 @@ theorem integralModel_iff_short (irr : ρ.IsIrreducible)
   case neg =>
     push Not at pure
     exact integralModel_of_reducible ρ irr q pure.2 pure.1
+  have check (l : List (stabilizer w)) (gen : ∀ g ∈ l, g ∈ intervalGenerators w)
+      (con : ConnectedSupport l) (len : l.length ≤ (finrank ℂ V)^2)
+      (cyc : CycleTest ρ l) (μ : ℂ) (he : End.HasEigenvalue (ρ l.prod) μ) :
+      IsIntegral ℤ μ := by
+    by_cases long : 3 ≤ l.length
+    · by_cases active : ∀ x ∈ l, ∃ y ∈ l, ¬ Commute x y
+      · by_cases pair : ∃ x ∈ intervalGenerators w, ∃ y ∈ intervalGenerators w,
+            (∀ g ∈ l, g = x ∨ g = y) ∧ Periodic ρ x ∧ RankOneUpdate.ScalarPlusRankOne (ρ y)
+        · obtain ⟨x,hx,y,hy,cover,p,r⟩ := pair
+          have prod := quasi_product q (intervalGenerators_pair w hx hy)
+          apply isIntegral_eigenvalue_of_integral_traces _ _ he
+          intro m _
+          obtain ⟨u,hu,e⟩ := WordBound.repeat_word l m
+          rw [← map_pow,← e]
+          exact RankOneUpdate.trace_pair ρ p r prod u (fun g hg => cover g (hu g hg))
+        by_cases pent : PentagonSupport ρ l
+        · apply isIntegral_eigenvalue_of_integral_traces _ _ he
+          intro m _
+          obtain ⟨u,hu,e⟩ := WordBound.repeat_word l m
+          rw [← map_pow,← e]
+          exact trace_of_pentagon ρ q pent u hu
+        exact h l ⟨long,len,con,gen,⟨active,pair⟩,large,pure,line,pent,cyc⟩ _ he
+      push Not at active
+      obtain ⟨x,hx,hc⟩ := active
+      rw [constant_word con hx hc,map_pow] at he
+      apply isIntegral_eigenvalue_of_integral_traces _ _ he
+      intro m _
+      rw [← pow_mul]
+      exact trace_pow_isIntegral_of_integral_eigenvalues _
+        (fun _ => (q x (intervalGenerators_twist w (gen x hx))).integral) _
+    rcases l with _|⟨x,_|⟨y,_|⟨z,l⟩⟩⟩
+    · apply isIntegral_eigenvalue_of_integral_traces _ _ he
+      intro m _
+      simp only [List.prod_nil,map_one,one_pow,LinearMap.trace_one]
+      exact isIntegral_natCast _
+    · rw [List.prod_singleton] at he
+      exact (q x (intervalGenerators_twist w (gen x (by simp)))).integral he
+    · rw [List.prod_cons,List.prod_singleton] at he
+      exact (quasi_product q (intervalGenerators_pair w (gen x (by simp)) (gen y (by simp)))).integral he
+    exact False.elim (long (by simp))
   obtain ⟨F⟩ := configuration_trace_field ρ irr q rig
   rw [integralModel_iff_interval_traces ρ irr q]
   intro w' _ _ hw'
   refine WordBound.trace_of_short_connected ρ F _ ?_ w' hw'
   intro l gen con len μ he
-  by_cases long : 3 ≤ l.length
-  · by_cases active : ∀ x ∈ l, ∃ y ∈ l, ¬ Commute x y
-    · by_cases pair : ∃ x ∈ intervalGenerators w, ∃ y ∈ intervalGenerators w,
-          (∀ g ∈ l, g = x ∨ g = y) ∧ Periodic ρ x ∧ RankOneUpdate.ScalarPlusRankOne (ρ y)
-      · obtain ⟨x,hx,y,hy,cover,p,r⟩ := pair
-        have prod := quasi_product q (intervalGenerators_pair w hx hy)
-        apply isIntegral_eigenvalue_of_integral_traces _ _ he
-        intro m _
-        obtain ⟨u,hu,e⟩ := WordBound.repeat_word l m
-        rw [← map_pow,← e]
-        exact RankOneUpdate.trace_pair ρ p r prod u (fun g hg => cover g (hu g hg))
-      exact h l ⟨long,len,con,gen,⟨active,pair⟩,large,pure,line⟩ _ he
-    push Not at active
-    obtain ⟨x,hx,hc⟩ := active
-    rw [constant_word con hx hc,map_pow] at he
-    apply isIntegral_eigenvalue_of_integral_traces _ _ he
-    intro m _
-    rw [← pow_mul]
-    exact trace_pow_isIntegral_of_integral_eigenvalues _
-      (fun _ => (q x (intervalGenerators_twist w (gen x hx))).integral) _
-  rcases l with _|⟨x,_|⟨y,_|⟨z,l⟩⟩⟩
-  · apply isIntegral_eigenvalue_of_integral_traces _ _ he
-    intro m _
-    simp only [List.prod_nil,map_one,one_pow,LinearMap.trace_one]
-    exact isIntegral_natCast _
-  · rw [List.prod_singleton] at he
-    exact (q x (intervalGenerators_twist w (gen x (by simp)))).integral he
-  · rw [List.prod_cons,List.prod_singleton] at he
-    exact (quasi_product q (intervalGenerators_pair w (gen x (by simp)) (gen y (by simp)))).integral he
-  exact False.elim (long (by simp))
+  by_cases rank : ∀ g ∈ l, RankOneUpdate.ScalarPlusRankOne (ρ g)
+  case neg => exact check l gen con len (fun p => (rank p).elim) μ he
+  apply isIntegral_eigenvalue_of_integral_traces _ _ he
+  intro m _
+  obtain ⟨u,hu,e⟩ := WordBound.repeat_word l m
+  rw [← map_pow,← e]
+  refine trace_of_reflection_cycles ρ q (s := {g | g ∈ l}) (fun g hg => gen g hg)
+    rank ?_ u hu
+  intro t ht _ le cycle
+  have size := le.trans (Nat.le_self_pow (by decide : 2 ≠ 0) (finrank ℂ V))
+  have tgen := fun g h => gen g (ht g h)
+  simpa only [pow_one] using trace_pow_isIntegral_of_integral_eigenvalues _
+    (check t tgen cycle.connected size (fun _ => ⟨le,cycle⟩)) 1
 
 /-- For each remaining word and prime, one multiplier clears the
 denominators of the traces of every power of that word. -/

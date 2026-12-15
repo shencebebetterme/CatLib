@@ -357,6 +357,7 @@ public import CatLib.FusionCategory.Frobenius.FiveEndpoints
 public import CatLib.FusionCategory.Frobenius.FiveFinite
 public import CatLib.FusionCategory.Frobenius.FiveGeometry
 public import CatLib.FusionCategory.Frobenius.FivePeriods
+public import CatLib.FusionCategory.Frobenius.FiveReflections
 public import CatLib.FusionCategory.Frobenius.FixedColumn
 public import CatLib.FusionCategory.Frobenius.FixedLift
 public import CatLib.FusionCategory.Frobenius.FlattenSums
@@ -458,6 +459,7 @@ public import CatLib.FusionCategory.Frobenius.IntegralTriangle
 public import CatLib.FusionCategory.Frobenius.IntervalArtin
 public import CatLib.FusionCategory.Frobenius.IntervalBlock
 public import CatLib.FusionCategory.Frobenius.IntervalCocycle
+public import CatLib.FusionCategory.Frobenius.IntervalCycles
 public import CatLib.FusionCategory.Frobenius.IntervalExchange
 public import CatLib.FusionCategory.Frobenius.IntervalFaces
 public import CatLib.FusionCategory.Frobenius.IntervalGeneration
@@ -472,6 +474,7 @@ public import CatLib.FusionCategory.Frobenius.InvariantFiniteness
 public import CatLib.FusionCategory.Frobenius.InvariantProjection
 public import CatLib.FusionCategory.Frobenius.InvariantQuotient
 public import CatLib.FusionCategory.Frobenius.InverseCoordinates
+public import CatLib.FusionCategory.Frobenius.InverseShift
 public import CatLib.FusionCategory.Frobenius.InverseTwist
 public import CatLib.FusionCategory.Frobenius.Isaacs
 public import CatLib.FusionCategory.Frobenius.JoinMotion
@@ -723,11 +726,15 @@ public import CatLib.FusionCategory.Frobenius.PathTransport
 public import CatLib.FusionCategory.Frobenius.PentagonAction
 public import CatLib.FusionCategory.Frobenius.PentagonChords
 public import CatLib.FusionCategory.Frobenius.PentagonDiagram
+public import CatLib.FusionCategory.Frobenius.PentagonExpansion
 public import CatLib.FusionCategory.Frobenius.PentagonLift
 public import CatLib.FusionCategory.Frobenius.PentagonPeriod
+public import CatLib.FusionCategory.Frobenius.PentagonProducts
 public import CatLib.FusionCategory.Frobenius.PentagonRotation
 public import CatLib.FusionCategory.Frobenius.PentagonSphere
+public import CatLib.FusionCategory.Frobenius.PentagonSupport
 public import CatLib.FusionCategory.Frobenius.PentagonTwists
+public import CatLib.FusionCategory.Frobenius.PentagonWalk
 public import CatLib.FusionCategory.Frobenius.PeriodCoordinates
 public import CatLib.FusionCategory.Frobenius.PeriodCorrection
 public import CatLib.FusionCategory.Frobenius.PeriodDifferences
@@ -852,12 +859,14 @@ public import CatLib.FusionCategory.Frobenius.SemisimpleBlocks
 public import CatLib.FusionCategory.Frobenius.SemisimpleDescent
 public import CatLib.FusionCategory.Frobenius.SeparateColumns
 public import CatLib.FusionCategory.Frobenius.SeparateRows
+public import CatLib.FusionCategory.Frobenius.ShiftedCycles
 public import CatLib.FusionCategory.Frobenius.ShiftedTraces
 public import CatLib.FusionCategory.Frobenius.SignMoves
 public import CatLib.FusionCategory.Frobenius.SignRules
 public import CatLib.FusionCategory.Frobenius.SignWitness
 public import CatLib.FusionCategory.Frobenius.SimpleChamber
 public import CatLib.FusionCategory.Frobenius.SimpleColors
+public import CatLib.FusionCategory.Frobenius.SimpleCycleTest
 public import CatLib.FusionCategory.Frobenius.SimpleExpressions
 public import CatLib.FusionCategory.Frobenius.SimplePentagon
 public import CatLib.FusionCategory.Frobenius.SimpleRestriction

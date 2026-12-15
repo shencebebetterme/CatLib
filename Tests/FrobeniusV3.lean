@@ -202,6 +202,12 @@ example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S
 #print axioms External.Motion.strand_bound_periodic
 #print axioms External.Profile.traceCase_of_failure
 #print axioms External.Profile.integralModel_of_traceCase
+#print axioms RankOneUpdate.cycle_tests
+#print axioms RankOneUpdate.PentagonWalk.both
+#print axioms External.Hexagon.pentagon_traces
+#print axioms External.integralModel_four_diagonals
+#print axioms External.integralModel_four_reflections_all
+#print axioms External.trace_of_reflection_cycles
 #print axioms External.testWords_finite
 #print axioms External.integralModel_iff_short
 #print axioms External.integralModel_iff_local
