@@ -8,6 +8,9 @@ public import CatLib.FusionCategory.Center.MoritaOverlap
 public import CatLib.FusionCategory.Center.MixedOverlap
 public import CatLib.FusionCategory.Center.MixedCharacter
 public import CatLib.FusionCategory.Center.TransferBlocks
+public import CatLib.FusionCategory.Center.RestrictionEigen
+public import CatLib.FusionCategory.Center.RestrictionExtension
+public import CatLib.FusionCategory.Finiteness.InnerGram
 public import CatLib.FusionCategory.Dimension.MixedNormalized
 public import CatLib.FusionCategory.Dimension.EvaluationGram
 public import CatLib.FusionCategory.Dimension.PairedEnds
@@ -51,6 +54,9 @@ center form a fixed vector of the normalized modular operators. -/
 #check FusionCenter.Restriction.twist_fixed
 #check FusionCenter.Restriction.spectrum
 #check FusionCenter.Restriction.indicator
+#check FusionCenter.Restriction.quotient_transport
+#check FusionCenter.Restriction.averageUnit_scale
+#check hom_gram_of_inner
 #check FusionCenter.PositiveRibbon.sMatrix_map
 #check FusionCenter.PositiveRibbon.twist_map
 #check MoritaDualEquivalence.overlap

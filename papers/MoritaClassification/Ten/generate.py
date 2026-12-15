@@ -232,4 +232,5 @@ for key, block in sorted(rows.items()):
     for _, _, n in block:
         out.append("      · " + ("rfl" if n is None else f"exact h.row{n}"))
 out.append("\nend Vertices\nend CatLib.MoritaClassification.RankTen\n")
-Path(__file__).with_name("Cells.lean").write_text("\n".join(out), encoding="utf-8")
+if __name__ == "__main__":
+    Path(__file__).with_name("Cells.lean").write_text("\n".join(out), encoding="utf-8")

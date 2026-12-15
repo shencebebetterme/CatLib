@@ -3,6 +3,9 @@ module
 public import papers.MoritaClassification.Recognition
 public import papers.MoritaClassification.Adjacent.Universal
 public import papers.MoritaClassification.Classification
+public import papers.MoritaClassification.Ten.PathCells
+public import papers.MoritaClassification.AlgebraX5.Transport
+public import papers.MoritaClassification.AlgebraX6.Transport
 public import CatLib.TensorCategory.Module.MoritaLinearEquivalence
 
 /-! # From the exceptional and Hecke data to the two classifications
@@ -46,12 +49,13 @@ theorem morita_of_two (two : GoldenRatio.HasRankTwoModule P) :
     exactAction M,(p.theorem3_1 seven H universal M).mpr rank⟩
 
 variable (six : ∀ i : SimpleClass P, fusionFPDim ℂ i.rep = 8 + 12*φ →
-      Nonempty (AlgebraX6.Cells i.rep))
+      Nonempty (AlgebraX6.Transport i.rep))
 
 include six
 
 theorem morita_of_cells : AreCategoricallyMoritaEquivalent.{0,0} ℂ P C :=
-  p.morita_of_two seven H universal (p.exceptional_two (p.exceptional_iff.mp seven) six)
+  p.morita_of_two seven H universal (p.exceptional_two (p.exceptional_iff.mp seven)
+    fun i d => (six i d).map AlgebraX6.Transport.cells)
 
 variable {F : C ⥤ C} [F.Monoidal] [F.IsEquivalence] [F.Linear ℂ] [F.Additive]
     {s : Diagram.Involution F} (swap : H.Reverses F)
@@ -63,8 +67,8 @@ include swap ext center
 the seven simple dimension lists and invertible counts of Table 1. -/
 theorem theorem1_1_of_data
     (five : ∀ i : SimpleClass P, fusionFPDim ℂ i.rep = 3 + 6*φ →
-      Nonempty (AlgebraX5.Cells i.rep))
-    {V : RankTen.Vertices (H.e 18).rep (H.e 21).rep} (paths : V.Cells) :
+      Nonempty (AlgebraX5.Transport i.rep))
+    (paths : RankTen.Path.Presentation H.e H.unit) :
     Classification C ∧ moritaClass ℂ P = moritaClass ℂ C ∧ Nat.card (moritaClass ℂ P) = 7 := by
   have b := p.morita_of_cells seven H universal six
   obtain ⟨h,M,_,hm,⟨t⟩⟩ := p.comparison_at_two H b seven
@@ -72,8 +76,9 @@ theorem theorem1_1_of_data
     let := finite_model M
     let := mixedFusion M
     let := (mixedFusion M).rigid
-    exact AlgebraX5.transport t.reverseEquivalence five
-  have result := h.classification_of_cells H swap ext center hm a paths
+    exact AlgebraX5.transport t.reverseEquivalence fun i d => (five i d).map AlgebraX5.Transport.cells
+  have result := h.classification_of_cells H swap ext center hm a
+    (RankTen.Path.cells H.e H.unit H.fusion paths)
   exact ⟨result,b.moritaClass_eq,by rw [b.moritaClass_eq,result.seven]⟩
 
 omit p seven six in
@@ -82,7 +87,7 @@ diagram data. The odd bimodule is only used for the last conclusion. -/
 theorem theorem1_2_of_data (A B : FusionModel.{0,0,0} ℂ)
     (a : HeckeCenter A.carrier) (r : NoncommutativeSeven A.carrier)
     (conn : ∀ i : SimpleClass A.carrier, fusionFPDim ℂ i.rep = 8 + 12*φ →
-      Nonempty (AlgebraX6.Cells i.rep))
+      Nonempty (AlgebraX6.Transport i.rep))
     (odd : AreCategoricallyMoritaEquivalent.{0,0} ℂ A.carrier B.carrier)
     (q : NoncommutativeSeven B.carrier) :
     AreCategoricallyMoritaEquivalent.{0,0} ℂ A.carrier C ∧ HaveEquivalentCenters ℂ A.carrier C ∧

@@ -21,6 +21,8 @@ public import papers.MoritaClassification.Classification
 public import papers.MoritaClassification.Restriction.EightIdentification
 public import papers.MoritaClassification.Restriction.RegularColumns
 public import papers.MoritaClassification.Theorems
+public import papers.MoritaClassification.DiagramInduction
+public import papers.MoritaClassification.Adjacent.DiagramSymmetry
 public import papers.MoritaClassification.MinimumAlgebra
 public import papers.MoritaClassification.ModuleRanks
 public import papers.MoritaClassification.Obstructions
@@ -214,6 +216,18 @@ namespace CatLib.MoritaClassification
 #check HeckeCenter.morita_of_cells
 #check HeckeCenter.theorem1_1_of_data
 #check HeckeCenter.theorem1_2_of_data
+#check AlgebraX5.Columns.contractions
+#check AlgebraX5.Transport.cells
+#check AlgebraX6.Columns.contractions
+#check AlgebraX6.Transport.cells
+#check RankTen.Path.cells
+#check RankTen.Path.lift
+#check HeckeRules.reversing
+#check HeckeRules.trivial_identity
+#check HeckeRules.reversing_involution
+#check Diagram.ExtensionData.toCenter
+#check FusionCenter.Restriction.quotient_transport
+#check FusionCenter.Restriction.averageUnit_scale
 #check Actions.based_automorphism_iff
 #check Actions.tensor_symmetry
 
