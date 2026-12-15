@@ -5,6 +5,7 @@ public import CatLib.FusionCategory.Frobenius.TripleBoundary
 public import CatLib.FusionCategory.Frobenius.FiveActive
 public import CatLib.FusionCategory.Frobenius.OddBoundary
 public import CatLib.FusionCategory.Frobenius.PacketRank
+public import CatLib.FusionCategory.Frobenius.PacketChain
 public import CatLib.FusionCategory.Frobenius.SimpleChamber
 public import CatLib.FusionCategory.Frobenius.SmallComparisons
 
@@ -29,12 +30,20 @@ theorem OrderedFormsAt.rank_three {n r : ℕ} {S : Finset ℕ} (forms : OrderedF
       (fun j => (Boundary.trivialAlong_iff _ _).mp (hb j))
   exact boundary_above_rank hr ok lt lt
 
+theorem OrderedFormsAt.rank_four {n r : ℕ} {S : Finset ℕ} (forms : OrderedFormsAt r)
+    (hr : 0 < r) (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card) : FaceDetection n r S 4 := by
+  rcases size.eq_or_lt with e|lt
+  · intro B _ _ ss b hb
+    exact forms.five_active ok e.symm B ss b
+      (fun j => (Boundary.trivialAlong_iff _ _).mp (hb j))
+  exact boundary_chain hr ok lt lt
+
 open Boundary Disk.Cuts Module in
-/-- With ordered forms, independent boundary tests have 6 ≤ s ≤ d+2. -/
+/-- With ordered forms, independent boundary tests have 6 ≤ s ≤ d+1. -/
 def RemainingBoundary (n r : ℕ) : Prop :=
   ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
     ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
-      B.ρ.IsIrreducible → S.card ≤ finrank ℂ B + 2 → Chord.Neighbors B.ρ.toHomUnits →
+      B.ρ.IsIrreducible → S.card ≤ finrank ℂ B + 1 → Chord.Neighbors B.ρ.toHomUnits →
       (∀ T ⊆ S, S.card ≤ T.card + 2 * finrank ℂ (fixedOnMarks B T) + 2) →
       (∃ T ⊆ S, T.card ≤ 3 ∧ finrank ℂ (fixedOnMarks B T) + 2 ≤ finrank ℂ B) →
         JointOn (fun f : OrderedFace n S => (f.cut r).subtype) B
@@ -59,11 +68,11 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
   · exact Chord.joint_five ok e.symm B irr (forms r hr)
   have := Finset.card_le_card ok
   rw [Nat.card_Icc] at this
-  by_cases le : S.card ≤ Module.finrank ℂ B + 2
+  by_cases le : S.card ≤ Module.finrank ℂ B + 1
   · intro b hb
     by_contra bad
     have near := Chord.boundary_neighbors B (by omega) ok (by omega) irr b hb bad
     exact bad (d n r (by omega) hr S ok lt B irr le near bound triple b hb)
-  exact Chord.packet_joint B (by omega) ok lt (by omega) irr
+  exact Chord.packet_chain B (by omega) ok lt (by omega) irr
 
 end CatLib.Frobenius.External

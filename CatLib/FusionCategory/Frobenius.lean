@@ -104,6 +104,7 @@ public import CatLib.FusionCategory.Frobenius.CentralStructural
 public import CatLib.FusionCategory.Frobenius.CentralTensor
 public import CatLib.FusionCategory.Frobenius.CentralWiring
 public import CatLib.FusionCategory.Frobenius.CentralizerSwap
+public import CatLib.FusionCategory.Frobenius.ChainRank
 public import CatLib.FusionCategory.Frobenius.ChamberCancellation
 public import CatLib.FusionCategory.Frobenius.ChamberPrimitives
 public import CatLib.FusionCategory.Frobenius.ChamberSection
@@ -114,6 +115,7 @@ public import CatLib.FusionCategory.Frobenius.ChangeTensor
 public import CatLib.FusionCategory.Frobenius.CharacterField
 public import CatLib.FusionCategory.Frobenius.CharacterPlace
 public import CatLib.FusionCategory.Frobenius.CharacterTransfer
+public import CatLib.FusionCategory.Frobenius.ChordExtension
 public import CatLib.FusionCategory.Frobenius.ClearComparison
 public import CatLib.FusionCategory.Frobenius.ClearPoint
 public import CatLib.FusionCategory.Frobenius.CliffordDegree
@@ -566,6 +568,7 @@ public import CatLib.FusionCategory.Frobenius.LocalTracePseudoUnitary
 public import CatLib.FusionCategory.Frobenius.LocalTraceRegular
 public import CatLib.FusionCategory.Frobenius.LocalTraceRestriction
 public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
+public import CatLib.FusionCategory.Frobenius.LongChord
 public import CatLib.FusionCategory.Frobenius.MarkBlocks
 public import CatLib.FusionCategory.Frobenius.MarkCentral
 public import CatLib.FusionCategory.Frobenius.MarkCoherence
@@ -639,8 +642,10 @@ public import CatLib.FusionCategory.Frobenius.OuterDecomposition
 public import CatLib.FusionCategory.Frobenius.OuterEndpoints
 public import CatLib.FusionCategory.Frobenius.Outgoing
 public import CatLib.FusionCategory.Frobenius.PackedBlock
+public import CatLib.FusionCategory.Frobenius.PacketChain
 public import CatLib.FusionCategory.Frobenius.PacketDetection
 public import CatLib.FusionCategory.Frobenius.PacketDetectionNormal
+public import CatLib.FusionCategory.Frobenius.PacketFixed
 public import CatLib.FusionCategory.Frobenius.PacketMotion
 public import CatLib.FusionCategory.Frobenius.PacketNormal
 public import CatLib.FusionCategory.Frobenius.PacketRank

@@ -43,7 +43,7 @@ at least one interval twist must fail the scalar plus rank-one condition.
 On four strands only ranks at least four remain.
 In prime rank or rank at most five, only irreducible pure restrictions remain.
 The chamber input tests the primitive equations on simple summands.
-Independent boundary tests in rank d require 6 ≤ s ≤ d+2 active marks and
+Independent boundary tests in rank d require 6 ≤ s ≤ d+1 active marks and
 a set of at most three marks with fixed-space codimension at least two.
 The two diagonals on every four consecutive active marks must act by
 noncommuting operators. Both inputs
@@ -1420,6 +1420,12 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Chord.packet_detect
 #check External.boundary_above_rank
 #check External.OrderedFormsAt.rank_three
+#check Boundary.chain_rank
+#check External.Chord.packet_fixed
+#check External.Chord.Extension.long
+#check External.Chord.packet_chain
+#check External.boundary_chain
+#check External.OrderedFormsAt.rank_four
 #check External.AffineImage.full_support
 #check External.AffineImage.centralizer_trivial
 #check External.Chord.detects_packets
