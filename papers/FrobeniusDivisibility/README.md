@@ -42,7 +42,7 @@ Each row names a **hypothesis** of the theorem. The [axiom audit](../../Tests/Fr
 
 | Input | Proved in Lean | Still needed for this reduction |
 | --- | --- | --- |
-| Pure braid splitting | [All unitary cases](../../CatLib/FusionCategory/Frobenius/UnitarySplitting.lean), [at most two strands with a ribbon structure](../../CatLib/FusionCategory/Frobenius/SmallBraids.lean), and [induction using ordered boundary detection](../../CatLib/FusionCategory/Frobenius/BraidInduction.lean) | Three strands in arbitrary modular categories |
+| Pure braid splitting | [All unitary cases](../../CatLib/FusionCategory/Frobenius/UnitarySplitting.lean), [twist levels 1 and 2](../../CatLib/FusionCategory/Frobenius/SmallLevelSplitting.lean), [at most two strands](../../CatLib/FusionCategory/Frobenius/SmallBraids.lean), and [induction using ordered boundary detection](../../CatLib/FusionCategory/Frobenius/BraidInduction.lean) | Three strands in modular categories of twist level at least 3 |
 | Ordered forms | [Simultaneous four-point forms](../../CatLib/FusionCategory/Frobenius/FourSection.lean) for every positive level and [full chamber compatibility](../../CatLib/FusionCategory/Frobenius/SmallComparisons.lean) at levels 1 and 2 | Existence of a system with higher-point compatibility at levels 3 and above |
 | Ordered boundary | [Joint detection](../../CatLib/FusionCategory/Frobenius/SmallComparisons.lean) at levels 1 and 2 | Joint detection at levels 3 and above |
 | Rigid integrality | [Rank one](../../CatLib/FusionCategory/Frobenius/RankOneModel.lean) and [at most two strands](../../CatLib/FusionCategory/Frobenius/CyclicPeripheral.lean) | Compatible compactification data and integrality in rank at least two on three or more strands |

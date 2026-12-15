@@ -21,6 +21,8 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms External.twistData_iff
 #print axioms External.esnaultGroechenig_iff
 #print axioms Disk.Slots.braid_small
+#print axioms Disk.Slots.pure_small_level
+#print axioms External.modularThreeBraids_iff
 #print axioms External.ModularPureBraids.splitting
 #print axioms Palcoux.proposition41_of_modular_pure
 
