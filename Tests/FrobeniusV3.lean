@@ -163,6 +163,9 @@ example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S
 #print axioms External.Forget.descend_rigid
 #print axioms External.Forget.ascend
 #print axioms External.integralModel_four_rank_three
+#print axioms RankOneUpdate.Chords.Diagram.not_regular
+#print axioms External.reflections_of_nonscalar
+#print axioms External.integralModel_rank_three_nonscalar
 #print axioms External.testWords_finite
 #print axioms External.integralModel_iff_short
 #print axioms External.integralModel_iff_local

@@ -24,6 +24,7 @@ public import CatLib.FusionCategory.Frobenius.AlternateInput
 public import CatLib.FusionCategory.Frobenius.ArrowBounds
 public import CatLib.FusionCategory.Frobenius.AssociateMotion
 public import CatLib.FusionCategory.Frobenius.BadCycle
+public import CatLib.FusionCategory.Frobenius.BalancedChord
 public import CatLib.FusionCategory.Frobenius.BalancedEquations
 public import CatLib.FusionCategory.Frobenius.BalancedPair
 public import CatLib.FusionCategory.Frobenius.BalancedPoint
@@ -612,6 +613,7 @@ public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.NaturalPeriod
 public import CatLib.FusionCategory.Frobenius.NeighborTwists
 public import CatLib.FusionCategory.Frobenius.NilpotentConnection
+public import CatLib.FusionCategory.Frobenius.NonscalarIntervals
 public import CatLib.FusionCategory.Frobenius.NormalRestriction
 public import CatLib.FusionCategory.Frobenius.NormalizedBoundary
 public import CatLib.FusionCategory.Frobenius.NormalizedVertices
@@ -782,6 +784,7 @@ public import CatLib.FusionCategory.Frobenius.ReflectionPair
 public import CatLib.FusionCategory.Frobenius.ReflectionSimple
 public import CatLib.FusionCategory.Frobenius.ReflectionTraces
 public import CatLib.FusionCategory.Frobenius.RegularArithmetic
+public import CatLib.FusionCategory.Frobenius.RegularChord
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
 public import CatLib.FusionCategory.Frobenius.RegularInduction
 public import CatLib.FusionCategory.Frobenius.RemainingBraids

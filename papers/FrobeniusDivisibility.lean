@@ -40,6 +40,8 @@ with a multiplier for each prime and word. It tests positive interval words with
 connected support of lengths 3 through d² in rank d ≥ 3 on at least four strands,
 excluding pairs covered by the rank-one perturbation argument. In rank three
 at least one interval twist must fail the scalar plus rank-one condition.
+A proper interval must also act by scalars. From six strands on this
+interval can be taken to cut off two marked points on the sphere.
 On four strands only ranks at least four remain.
 In prime rank or rank at most five, only irreducible pure restrictions remain.
 The chamber input tests the primitive equations on simple summands.
@@ -1553,6 +1555,9 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Forget.descend_rigid
 #check External.Forget.ascend
 #check External.integralModel_four_rank_three
+#check RankOneUpdate.Chords.Diagram.not_regular
+#check External.reflections_of_nonscalar
+#check External.integralModel_rank_three_nonscalar
 #check External.testWords_finite
 #check External.integralModel_iff_short
 #check External.integralModel_iff_local
