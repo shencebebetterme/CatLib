@@ -62,6 +62,10 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms External.boundary_triples
 #print axioms External.Chord.joint_of_thin_twists
 #print axioms External.OrderedFormsAt.rank_four
+#print axioms External.Chord.WindowWitness.forced_rank
+#print axioms External.Chord.WindowWitness.six_rank
+#print axioms External.boundary_below_marks
+#print axioms External.OrderedFormsAt.rank_five
 #print axioms External.AffineImage.full_support
 #print axioms External.AffineImage.centralizer_trivial
 #print axioms External.Chord.detects_packets

@@ -909,6 +909,8 @@ public import CatLib.FusionCategory.Frobenius.SimpleRestriction
 public import CatLib.FusionCategory.Frobenius.SimpleSpectrum
 public import CatLib.FusionCategory.Frobenius.SimpleSplitting
 public import CatLib.FusionCategory.Frobenius.SingleEquation
+public import CatLib.FusionCategory.Frobenius.SixBoundary
+public import CatLib.FusionCategory.Frobenius.SixKernel
 public import CatLib.FusionCategory.Frobenius.SliceSemisimple
 public import CatLib.FusionCategory.Frobenius.SliceTransport
 public import CatLib.FusionCategory.Frobenius.SlotBasis

@@ -23,27 +23,8 @@ local notation "K" => markKernel β
 
 
 theorem extension_beyond {p q y m x z : S} (ok : S ⊆ Finset.Icc 1 n) (a : Gap p q) (b : z < p) (c : Gap y m) (d : Gap m x) (e : x < z) :
-    Extension n r y x z m p q := by
-  have l := a.lt
-  have u := c.lt
-  have w := d.lt
-  refine ⟨a,.inl d,.inl c,(u.trans w).ne.symm,ne_of_lt e,by grind,?_,?_,?_⟩
-  · intro i hi j hj
-    have := c.out j
-    have := d.out j
-    unfold Separated
-    grind
-  · unfold Separated; grind
-  intro H h hz
-  have f (k : S) (hk : z < k) : T y x * (T m z * (T m k)⁻¹) * (T y x)⁻¹ ∈ H := by
-    have t : CyclicFive (T y x) (T m z) (T x k) (T y z) (T m k) := by
-      exact sorted_five ok u w e hk
-    exact t.conjugate H (h _ _ (by grind) (by grind)) (h _ _ (by grind) (by grind)) hz
-      (h _ _ (by grind) (by grind))
-  have h' := H.mul_mem (H.inv_mem (f p b)) (f q (b.trans l))
-  exact (show (T y x * (T m z * (T m p)⁻¹) * (T y x)⁻¹)⁻¹ *
-    (T y x * (T m z * (T m q)⁻¹) * (T y x)⁻¹) =
-    T y x * packetStep n r p q m * (T y x)⁻¹ by unfold packetStep; group) ▸ h'
+    Extension n r y x z m p q :=
+  extension_forward ok a c d (.inr (.inl ⟨e,b⟩))
 
 namespace WindowWitness
 variable (w : WindowWitness B β x)
