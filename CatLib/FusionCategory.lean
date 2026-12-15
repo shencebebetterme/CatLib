@@ -31,6 +31,8 @@ public import CatLib.FusionCategory.Center.TransferBlocks
 public import CatLib.FusionCategory.Center.RestrictionEigen
 public import CatLib.FusionCategory.Center.RestrictionExtension
 public import CatLib.FusionCategory.Finiteness.InnerGram
+public import CatLib.FusionCategory.ModuleCoinduction.Joint
+public import CatLib.FusionCategory.Morita.BimoduleGram
 public import CatLib.FusionCategory.Dimension.MixedNormalized
 public import CatLib.FusionCategory.Dimension.EvaluationGram
 public import CatLib.FusionCategory.Dimension.PairedEnds

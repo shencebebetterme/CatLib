@@ -11,6 +11,8 @@ public import CatLib.FusionCategory.Center.TransferBlocks
 public import CatLib.FusionCategory.Center.RestrictionEigen
 public import CatLib.FusionCategory.Center.RestrictionExtension
 public import CatLib.FusionCategory.Finiteness.InnerGram
+public import CatLib.FusionCategory.ModuleCoinduction.Joint
+public import CatLib.FusionCategory.Morita.BimoduleGram
 public import CatLib.FusionCategory.Dimension.MixedNormalized
 public import CatLib.FusionCategory.Dimension.EvaluationGram
 public import CatLib.FusionCategory.Dimension.PairedEnds
@@ -60,6 +62,20 @@ center form a fixed vector of the normalized modular operators. -/
 #check FusionCenter.PositiveRibbon.sMatrix_map
 #check FusionCenter.PositiveRibbon.twist_map
 #check MoritaDualEquivalence.overlap
+
+/-! Bimodule functor coinduction, evaluation on simple objects, and the
+integral Gram factorization for twisted module endofunctors. -/
+#check ModuleCoinduction.coind
+#check ModuleCoinduction.homEquiv
+#check ModuleCoinduction.biCoind
+#check ModuleCoinduction.biHomEquiv
+#check ModuleCoinduction.mixed_gram
+#check ModuleCoinduction.left_gram
+#check ModuleCoinduction.right_gram
+#check ModuleCoinduction.gramEquiv
+#check ModuleCoinduction.gram
+#check TwistedHalfBraiding.equivariant_inner
+#check SemisimpleModuleModel.Twisted.gram
 #check FusionCenter.ModuleProjection.mixed_overlap
 
 /-! Assemble a unital multiplication from its binary channels and
