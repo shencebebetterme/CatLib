@@ -51,6 +51,7 @@ public import papers.MoritaClassification.Flat.X5.Cells
 public import papers.MoritaClassification.Horizontal.Corner
 public import papers.MoritaClassification.Horizontal.X6Lift
 public import papers.MoritaClassification.Comparison
+public import papers.MoritaClassification.MoritaClass
 public import papers.MoritaClassification.MinimumAlgebra
 public import papers.MoritaClassification.ModuleRanks
 public import papers.MoritaClassification.Obstructions
@@ -71,6 +72,24 @@ for the statements and the source conventions.
 
 public section
 namespace CatLib.MoritaClassification
+
+/-! ## Main theorems -/
+
+#check Classification
+#check TableRepresentatives
+#check theorem1_1
+#check theorem1_2
+#check Principal.equivalent
+#check Principal.recognize_even
+#check Principal.seven_classes
+#check Principal.cells5
+#check Horizontal.System.x5
+#check InducedRepresentative.odd
+#check InducedRepresentative.endpoints
+#check HeckeCenter.exchangesRows
+#check HeckeCenter.table_exchange
+#check HeckeCenter.table_representatives
+#check Classification.based_iff
 
 /-! ## §§1–2. Ranks, dimensions, and the rank-two algebra -/
 
@@ -346,7 +365,6 @@ namespace CatLib.MoritaClassification
 #check Principal.cells6
 #check Principal.hecke_dual
 #check Principal.unique_hecke
-#check theorem1_2
 #check Radix.zero
 #check Radix.grid
 #check AlgebraX5.Quad.pack_inj

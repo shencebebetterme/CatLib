@@ -58,6 +58,46 @@ example (A : Mon C) (sep : IsSeparableAlgebraObject A.X)
 
 end
 
+-- The small classes, the two totals and all seven module counts use
+-- only the presentations of the source categories.
+section
+attribute [local instance] endofunctorMonoidalCategory
+set_option synthInstance.maxSize 4096
+set_option maxRecDepth 8000
+
+example {A : FusionModel.{0,0,0} ℂ} (P : Principal A)
+    {B : Type*} [Category* B] [Preadditive B] [Linear ℂ B] [IsIdempotentComplete B]
+    {V : Horizontal.Vertex → B} {G : B ⥤ B} [G.Additive] [G.Linear ℂ]
+    {g : Connection.Vertical V G Horizontal.edge} {L : A.carrier ⥤ B ⥤ B} [L.LaxMonoidal]
+    (J : Horizontal.Corner g (fun i => (P.e i).rep) L)
+    (positive : IsPseudoUnitary A.carrier)
+    {C : Type} [Category.{0} C] [FusionCategory ℂ C] (H : HeckeRules C) (pu : IsPseudoUnitary C) :
+    Nat.card (moritaClass ℂ A.carrier) = 7 ∧
+    Nat.card (ModuleClass C) = 11 ∧
+    Nat.card (RankFiber C 2) = 2 ∧ Nat.card (RankFiber C 4) = 2 ∧
+    Nat.card (RankFiber C 8) = 2 ∧ Nat.card (RankFiber C 10) = 1 ∧
+    Nat.card (RankFiber C 12) = 1 ∧ Nat.card (RankFiber C 16) = 2 ∧
+    Nat.card (RankFiber C 24) = 1 ∧ HaveEquivalentCenters ℂ A.carrier C := by
+  obtain ⟨c,_,seven,_⟩ := theorem1_1 P J positive H pu
+  exact ⟨seven,c.eleven,c.counts .r2,c.counts .r4,c.counts .r8,c.counts .r10,c.counts .r12,
+    c.counts .r16,c.counts .r24,(theorem1_2 P J positive H pu).2.1⟩
+
+end
+
+#print axioms theorem1_1
+#print axioms theorem1_2
+#print axioms Principal.equivalent
+#print axioms Principal.recognize_even
+#print axioms Principal.seven_classes
+#print axioms Principal.cells5
+#print axioms Horizontal.System.x5
+#print axioms InducedRepresentative.odd
+#print axioms InducedRepresentative.endpoints
+#print axioms HeckeCenter.exchangesRows
+#print axioms HeckeCenter.table_exchange
+#print axioms HeckeCenter.table_representatives
+#print axioms Classification.based_iff
+
 #print axioms GoldenRatio.algebra_of_rank_two
 #print axioms GoldenRatio.rank_two_iff
 #print axioms hecke_rank_two_iff
@@ -310,7 +350,6 @@ end
 #print axioms Principal.cells6
 #print axioms Principal.hecke_dual
 #print axioms Principal.unique_hecke
-#print axioms theorem1_2
 #print axioms Radix.zero
 #print axioms Radix.grid
 #print axioms AlgebraX5.Quad.pack_inj

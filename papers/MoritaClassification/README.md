@@ -2,9 +2,39 @@
 
 [Lean reader](../MoritaClassification.lean) · [Regression tests and axiom audit](../../Tests/MoritaClassification.lean) · [He, Liu and Palcoux](https://hexagonmath.org/2612.01445v2) · [Pinned calculation files](https://github.com/sebastienpalcoux/morita-fib-hecke-a3/tree/06791ddc0b73d60a93c07a86489a0de0fbd4b919)
 
-**Partial formalization.** Theorem 6.1 is proved for every fusion category with the specified Hecke generator rules. Theorems 1.1 and 1.2 remain open for the two concrete categories. The [two conditional theorems](Theorems.lean) give the classification on genuine module and tensor equivalence classes, the Morita comparison, braided equivalent centers and the equivalence of the even parts.
+**Main theorems.** [Theorem 1.1](MoritaClass.lean) counts eleven indecomposable module classes and seven tensor classes, identifies the two Morita classes and separates their representatives by their based Grothendieck rings. [Theorem 1.2](Comparison.lean) proves categorical Morita equivalence, braided tensor equivalence of the centers and tensor equivalence of the two even parts.
 
-The numbering follows the supplied December 2026 draft of `Morita_Classification.pdf` (SHA-256 `cbb19e1fac909839d3eceaf8eb34a06fc34e80c5791518acb527db347c514967`). The authors’ public copy includes later textual revisions. Their repository supplies the numerical inputs. The main namespace is `CatLib.MoritaClassification`.
+## How the categories are specified
+
+The theorems quantify over positive realizations of the two presentations in the paper. The ambient scalar field is ℂ. The fusion categories and the module and tensor equivalence classes are small, with objects and morphisms in universe zero. The auxiliary linear category of the connection can live in larger universes.
+
+* [`Principal A`](Principal.lean) gives the principal even category, its odd module and the incidences of the basic odd generator. The dual even part is the Morita partner of that module. [`Principal.index`](PrincipalIndex.lean) derives the index φ⁴. The [based ring proof](PrincipalBased.lean) recovers all 343 structure constants.
+* [`Horizontal.Corner`](Horizontal/Corner.lean) specifies the elementary connection of [12] in the gauge of `connection57.json`. It consists of the four-graph action on the 28 vertices, its elementary adjunction, the two elementary crossings and the regular right action of the principal category. Its only required vertex identifications are 1, 2 and 4. These self-dual objects have the same labels on the horizontal and vertical graphs. The odd incidence in `Principal` uses the vertical order, which exchanges the two mutually dual labels 5 and 6 relative to horizontal order.
+* [`HeckeRules C`](ModuleClasses.lean) gives 24 simples, the unit and three self-dual generators with the specified right multiplication rules. [Positive recognition](Adjacent/Recognition.lean) proves uniqueness up to marked linear tensor equivalence. [`Principal.hecke_dual`](Comparison.lean) constructs such a realization inside the Morita class of the given principal category. [`Principal.seven_classes`](MoritaClass.lean) therefore needs no independently supplied Hecke category.
+
+[`Principal.equivalent`](Comparison.lean) shows that any two positive realizations of the principal presentation are linearly tensor equivalent. Their connections may live in different ambient categories. The proof constructs a Hecke dual for one realization and uses [`Principal.recognize_even`](Comparison.lean) to identify the other as the unique noncommutative rank-seven tensor class in its Morita class.
+
+The corner includes a coherent categorical action and a compatible adjunction. The numerical array alone does not specify such an action. No center spectrum, S column, module count, Morita equivalence or algebra solution is assumed. The formalization starts at the categorical presentation of the subfactor in [12]. Construction of a von Neumann algebra inclusion realizing that connection, and the existence proof for the principal presentation itself, lie outside these theorems.
+
+The numbering follows the supplied December 2026 draft of `Morita_Classification.pdf` (SHA-256 `cbb19e1fac909839d3eceaf8eb34a06fc34e80c5791518acb527db347c514967`). The authors’ public copy includes later textual revisions. Their repository supplies the elementary cells and numerical witnesses. Reference [12] is the [rank-seven paper by Palcoux](https://hexagonmath.org/pdf/2612.01122v1). The main namespace is `CatLib.MoritaClassification`.
+
+## Reading Table 1
+
+[`Classification`](Classification.lean) gives the rank fibers on the module quotient and a bijection between rows and tensor classes. [`Classification.based_iff`](Separation.lean) compares any two representatives in the class. Two representatives are linearly tensor equivalent exactly when there is a bijection on simple classes preserving all fusion multiplicities.
+
+| Module rank | Number of module classes | Dual rank | Invertible simples in the dual | Representative |
+|---:|---:|---:|---:|---|
+| 2 | 2 | 7 | 1 | Principal even category |
+| 4 | 2 | 8 | 2 | Bimodules over 𝟙 ⊞ X₅ |
+| 8 | 2 | 8 | 1 | Induction from a rank-two adjacent module |
+| 10 | 1 | 7 | 1 | Bimodules over 𝟙 ⊞ [2132] ⊞ [12321] |
+| 12 | 1 | 12 | 1 | Induction from the regular Fibonacci bimodule |
+| 16 | 2 | 12 | 2 | Induction from the rank-four adjacent module |
+| 24 | 1 | 24 | 1 | Hecke category |
+
+[Diagram reversal](TableExchange.lean) fixes the unique module in each row of size one. In every row of size two it exchanges the two classes and preserves the dual tensor class. The result holds for any linear tensor autoequivalence reversing the three generators.
+
+[`TableRepresentatives`](Representatives.lean) identifies the classes by actual algebras and bimodule categories. [Both endpoint restrictions](Representatives/Endpoints.lean) are regular. The [rank-four inducing algebra](Representatives/Odd.lean) is unique up to algebra isomorphism in each adjacent parabolic. Its carrier is the unit plus the unique simple of dimension 2 + √5. This specifies the odd module on the six-simple side of 2D2 by its dual canonical algebra, following [Grossman, §4](https://arxiv.org/abs/1612.07185). The identification is categorical and does not construct a separate operator algebra model of 2D2.
 
 ## The action classification
 
@@ -27,7 +57,7 @@ Start with [`Actions.theorem6_1`](ActionClassification.lean). Its inputs are a f
 | 18 | 0 | — | 15 |
 | 24 | 1 | 6 | 24 |
 
-See [the triples](Actions/Catalog.lean), [their profiles](Actions/Profiles.lean), [endpoint exchange](Actions.lean) and [the ranks](FixedVectors.lean). The rank-six triple solves the matrix relations. The pivotal restriction obstruction rules out its categorical lift given the center data below.
+See [the triples](Actions/Catalog.lean), [their profiles](Actions/Profiles.lean), [endpoint exchange](Actions.lean) and [the ranks](FixedVectors.lean). The rank-six triple solves the matrix relations. The pivotal restriction obstruction rules out its categorical lift.
 
 ## Counting genuine module equivalences
 
@@ -58,14 +88,15 @@ The small ranks use the actual category of right exact linear module functors. [
 
 [Recognition](Recognition.lean) identifies the multiplication rules of the dual of any such rank-two module by [restriction from the center](Restriction/Generators.lean). [Positive recognition](Adjacent/Recognition.lean) lifts the label-preserving linear equivalence to a tensor equivalence. The [generator interchange proof](../../CatLib/FusionCategory/GeneratorInterchange/Extension.lean) extends the mixed squares from generators to all objects. [Theorem 3.1](Theorems.lean) combines these results.
 
-* [`Principal.comparison_of_pairs` and `Principal.classification_of_pairs`](PrincipalSpectrum.lean) avoid prescribing any S entries. The center input is now the simultaneous list of dimensions and twists, including the numbering and a spherical pivot. The [radix check](Flat/Verify.lean) proves a matrix transport step from a packed equality over four integer channels. The concrete transport checks are in progress.
+* [`Principal.exceptional_center`](Palcoux/Center.lean) starts from the graph and pseudo-unitarity. The [induction Gram matrix](Palcoux/Gram.lean) and its [four eigenspaces](Palcoux/Columns.lean) give the primary central labels. [Rotation traces](Palcoux/Grouped.lean) and [Witt vectors](../../CatLib/NumberTheory/WittTrace.lean) give the [descent argument](Palcoux/Descent.lean) for five-power twist support. The [census](Palcoux/Census.lean), [Fourier calculation](Palcoux/Fourier.lean) and [last ten twists](Palcoux/Bottom.lean) determine [all 29 labels](Palcoux/Labels.lean). [`Palcoux.modal`](Palcoux/Actual.lean) verifies the modular identities on the actual center.
 * `HeckeCenter.theorem1_2_of_data` uses the rank and noncommutativity of the two even parts, the odd Morita bimodule, the principal center and X₆ coordinates, and the marked Hecke rules with pseudo-unitarity. [The graph version](PrincipalComparison.lean) uses just the principal and odd vertices, principal center, the path to vertex 1 and a positive realization of the Hecke rules. The [noncommuting pair](PrincipalSeven.lean) and [all seven vertex dimensions and the index](PrincipalIndex.lean) follow from incidence.
 * `HeckeCenter.theorem1_1_of_data` needs only the principal side of that comparison. It uses the X₅ coordinates in addition. [Transport of the X₅ multiplication](X5Transport.lean) carries uniqueness as well as existence to the reverse dual.
 * [Proposition 10.1](Restriction/Profiles.lean) determines the simple dimensions for every row from the Hecke rules and center alone. [Evaluation of endofunctors](../../CatLib/FusionCategory/Dimension/EvaluationGram.lean) supplies the Gram matrices for the larger ranks. The [invertible counts](Restriction/Invertibles.lean) are proved on the same partners.
 
-## Path and matrix inputs
+## Computing the algebra coordinates
 
-* The [path frame](Connection.lean) specifies the left tree bases. For X₆ the two individual 19 by 525 trivalent matrices are stored with integer coefficients. The kernel [decodes their columns and computes all four contractions](AlgebraX6/Contractions.lean), then [constructs the algebra coordinates](AlgebraX6/Transport.lean). For X₅ the [25 rows of the polar form](AlgebraX5/Contractions.lean) follow from the two individual matrices and cap. [The categorical construction](AlgebraX5/Transport.lean) uses the four paths through vertex 4 starting at column 19. Identifying these uncontracted matrices with the given connection is still an input.
+* [Horizontal compression](Horizontal/Corner.lean) uses the right action, mates of the elementary adjunction and splitting of idempotents to construct the intermediate translations. [X₆](Horizontal/X6Lift.lean) and [X₅](Horizontal/X5Lift.lean) follow by checking both crossing directions at each step. [Regular translation](../../CatLib/FusionCategory/Connection/Regular.lean) identifies tensor morphisms with the path spaces. The [vertical transport proof](../../CatLib/FusionCategory/Connection/Transport.lean) derives the recurrences for caps and trivalent vertices.
+* The [path frame](Flat/Frame.lean) and [tree formulas](Flat/Trees.lean) use the same order as the packed columns. The kernel checks the vertical paths `0 → 21 → 2 → 22 → 1` and `0 → 21 → 2 → 22 → 1 → 25 → 4`. [X₆](Flat/X6/Cells.lean) uses all 19 scalar and 525 trivalent coordinates. On the last edge the proof [contracts the output first](Flat/Project.lean) and checks exactly the four pairings needed for associativity. The [X₅ transport](Flat/X5/Cells.lean) checks both complete matrices and the cap. The [25 rows of the polar form](AlgebraX5/Contractions.lean) then control both existence and uniqueness. All packed integer comparisons use a [proved radix bound](Flat/Verify.lean).
 * For rank ten the [pentagon and the categorical squared norm](../../CatLib/FusionCategory/Fibonacci/Normalize.lean) determine the positive Fibonacci recoupling matrices. The [square](../../CatLib/FusionCategory/Fibonacci/Square.lean) and [digon](../../CatLib/FusionCategory/Fibonacci/Digon.lean) identities propagate the generator interchanges. Fourteen [path comparisons](Ten/GaugeData.lean) normalize the remaining scalars and give a [presentation by left and right generator edges](Ten/GaugePresentation.lean). The [recursive path evaluation](Ten/Evaluation.lean) and [all 130 paths](Ten/PathCells.lean) give the binary vertices and the coefficients of their composites.
 * [Endpoint reversal](Adjacent/Recognition.lean) follows by applying positive recognition to the reversed labeling. [The joint Gram obstruction](Adjacent/TwistedFixed.lean) applies directly to a reversing tensor autoequivalence. The separate [induction argument for the extension](DiagramInduction.lean) uses a two-coset description and four rows of the extension data.
 
@@ -82,12 +113,12 @@ The small ranks use the actual category of right exact linear module functors. [
 
 | Paper | Results in Lean | Inputs and limits |
 | --- | --- | --- |
-| 1.1 and 10.1 | [`ranks_of_restriction`](ModuleRanks.lean) bounds the pair of ranks by the seven rows. [`Row.eq_of_based_iso`](Profiles.lean) and [`Row.eq_of_tensor_equivalence`](RankBounds.lean) separate them by the sum of simple dimensions. [`Row.card_invertibles`](DualRings.lean) counts their invertible simples. | [The spherical center calculation](Restriction.lean) now derives the fixed vector, dual rank, dominance, Gram, self-duality and indicator from the seven normalized S columns and all twists. The mixed overlap and based-ring separation are now proved. The small fibers are now counted under the inputs above. [Rank eight at (2,0)](Restriction/EightIdentification.lean) and the [regular profile](Restriction/RegularColumns.lean) follow from the center data. All seven profiles are proved for the actual partners. |
-| 1.2 | CatLib’s [`AreCategoricallyMoritaEquivalent.equivalentCenters`](../../CatLib/FusionCategory/Center/Morita.lean) gives braided equivalent centers from categorical Morita equivalence. | The rank-two comparison is derived from the principal center, X₆ coordinates and the positive Hecke rules. The concrete source data remain to be constructed. |
-| 2.1 and 2.2 | [Nine normalized integral fixed vectors](FixedVectors.lean), [rank and commutativity from matrix blocks](DualRings.lean), [rank-two algebra criterion](RankTwo.lean) and [inequivalence from the odd generator](Exceptional.lean). | The [block decomposition](Restriction/Blocks.lean) is now proved. The exceptional based ring now follows from the center data. The identification with the subfactor is still needed. The rank-two algebra criterion follows from the generator rules alone. |
+| 1.1 and 10.1 | [`ranks_of_restriction`](ModuleRanks.lean) bounds the pair of ranks by the seven rows. [`Row.eq_of_based_iso`](Profiles.lean) and [`Row.eq_of_tensor_equivalence`](RankBounds.lean) separate them by the sum of simple dimensions. [`Row.card_invertibles`](DualRings.lean) counts their invertible simples. | [The spherical center calculation](Restriction.lean) now derives the fixed vector, dual rank, dominance, Gram, self-duality and indicator from the seven normalized S columns and all twists. The mixed overlap and based-ring separation are now proved. The small fibers are counted by [Theorem 1.1](MoritaClass.lean). [Rank eight at (2,0)](Restriction/EightIdentification.lean) and the [regular profile](Restriction/RegularColumns.lean) follow from the center data. All seven profiles are proved for the actual partners. |
+| 1.2 | CatLib’s [`AreCategoricallyMoritaEquivalent.equivalentCenters`](../../CatLib/FusionCategory/Center/Morita.lean) gives braided equivalent centers from categorical Morita equivalence. | [Theorem 1.2](Comparison.lean) derives the center and X₆ coordinates from the principal presentation. The resulting rank-two comparison gives the equivalence with the dual even part. |
+| 2.1 and 2.2 | [Nine normalized integral fixed vectors](FixedVectors.lean), [rank and commutativity from matrix blocks](DualRings.lean), [rank-two algebra criterion](RankTwo.lean) and [inequivalence from the odd generator](Exceptional.lean). | The [block decomposition](Restriction/Blocks.lean) is now proved. The exceptional based ring now follows from the center data. The [principal graph](PrincipalBased.lean) also identifies the based ring directly. The rank-two algebra criterion follows from the generator rules alone. |
 | 3.1 | [Two obstructions on simple dimensions](Obstructions.lean), the [Fibonacci tensor square](../../CatLib/FusionCategory/FibonacciAction.lean) and [two-color component sizes and weights](../../CatLib/FusionRing/FibonacciAction/Braid.lean). | The [marked identification](Theorems.lean) uses the source data described above. |
 | 4.1–4.3 | [Rank-two criterion from the exceptional dimensions](RankTwo.lean). For a separable algebra on 𝟙 ⊞ X₆, [`RankSixX6.rank_and_span`](RankSixX6.lean) proves rank six and the spanning statement after multiplication by three. | The latter uses the exceptional fusion and dimension data. The rank-eight transport and the implication from the separable algebra to Morita equivalence now follow from [the trace and restriction argument](Initial.lean) and the generator interchange proof. The converse is open. |
-| 5 | [`AlgebraX6`](AlgebraX6.lean) checks the nonzero cap and all 19 unit and 525 trivalent coordinates. | The [separable algebra](ExceptionalAlgebras.lean) follows from the coordinate hypotheses. The individual contractions are checked in Lean. The vertical edge transports to vertex 1 still need verification. |
+| 5 | [`AlgebraX6`](AlgebraX6.lean) checks the nonzero cap and all 19 unit and 525 trivalent coordinates. | The [separable algebra](ExceptionalAlgebras.lean) follows from the coordinate hypotheses. The individual contractions are checked in Lean. [The vertical path to vertex 1](Flat/X6/Cells.lean) verifies the necessary pairings. |
 | 6.2–6.3 | [Rank 24 is precisely the regular module. Any two rank-12 modules are equivalent.](MinimumAlgebra.lean) [Rank-12 existence](Endpoint.lean) follows from a tensor functor realizing the endpoint parabolic. [The based-ring automorphisms](Symmetry.lean) are exactly the identity and endpoint reversal. | The passage from based symmetries to the Brauer–Picard group remains open. |
 | 7.1 | [`theorem7_1_of_diagonals`](RankTwoUniqueness.lean) reconstructs a module equivalence in profile II. The [two-summand uniqueness theorem](../../CatLib/FusionCategory/TwoSummandAlgebra.lean) derives the nonzero unit channel from separability. | [The mixed rank-two calculation](MixedTwo.lean) uses a residue bound in place of the matrix search. The [categorical bound](Adjacent/Two.lean) discharges the fusion, dimension and trace hypotheses. |
 | 7.2 | [`Diagram.rank_bound`](DiagramExtension.lean) proves the four-row identity and overlap bound of four for both extensions. The same file classifies the normalized scalar cocycles. | This uses the CHEVIE entries and twists. [The direct proof of exchange](Adjacent/TwistedFixed.lean) requires neither a crossed product nor its center data. |
@@ -108,9 +139,21 @@ lake env lean Tests/MoritaClassification.lean
 
 The second command checks examples and prints the axiom dependencies of the principal results. No external checkout or Python interpreter is needed to check the Lean proofs. The generated constants are inputs, and the Lean kernel checks the deductions about them.
 
+A cold build is expensive. In one local run the final X₆ edge took about 26 minutes and the horizontal R18 check took about 55 minutes. The largest horizontal checks used more than 12 GB apiece. On a memory-constrained machine build these targets in sequence before the two commands above.
+
+```sh
+lake build papers.MoritaClassification.Horizontal.X6Lift
+lake build papers.MoritaClassification.Horizontal.R18Check
+lake build papers.MoritaClassification.Horizontal.X5Lift
+lake build papers.MoritaClassification.Flat.X6.Cells
+lake build papers.MoritaClassification.Flat.X5.Cells
+```
+
 To regenerate the coordinate files, obtain the [authors’ repository at the pinned revision](https://github.com/sebastienpalcoux/morita-fib-hecke-a3/tree/06791ddc0b73d60a93c07a86489a0de0fbd4b919). With Python, NumPy and SymPy installed, replace `PATH_TO_SOURCE` with that checkout.
 
 ```sh
+python -B papers/MoritaClassification/Horizontal/generate.py PATH_TO_SOURCE/certificates
+python -B papers/MoritaClassification/Flat/generate.py PATH_TO_SOURCE
 python -B papers/MoritaClassification/AlgebraX5/generate.py PATH_TO_SOURCE
 python -B papers/MoritaClassification/AlgebraX6/generate.py PATH_TO_SOURCE
 python -B papers/MoritaClassification/RankTen/generate.py PATH_TO_SOURCE
