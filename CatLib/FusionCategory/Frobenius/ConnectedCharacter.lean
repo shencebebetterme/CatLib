@@ -58,7 +58,7 @@ def ConnectedSupport (l : List G) : Prop :=
   ∀ A B : Finset G, A ⊂ l.toFinset → B ⊂ l.toFinset → l.toFinset ⊆ A ∪ B →
     ∃ a ∈ A, ∃ b ∈ B, ¬ Commute a b
 
-private theorem factor_word {A B : Finset G} (c : ∀ a ∈ A, ∀ b ∈ B, Commute a b)
+theorem factor_word {A B : Finset G} (c : ∀ a ∈ A, ∀ b ∈ B, Commute a b)
     (l : List G) (h : l.toFinset ⊆ A ∪ B) :
     ∃ x y : List G, x.toFinset ⊆ A ∧ y.toFinset ⊆ B ∧ l.prod = x.prod * y.prod := by
   induction l with

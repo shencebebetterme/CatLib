@@ -4,6 +4,7 @@ public import CatLib.FusionCategory.Frobenius.ActiveCases
 public import CatLib.FusionCategory.Frobenius.AlgebraicCharacter
 public import CatLib.FusionCategory.Frobenius.FiniteCharacterTest
 public import CatLib.FusionCategory.Frobenius.FanSupport
+public import CatLib.FusionCategory.Frobenius.ReflectionCut
 public import CatLib.FusionCategory.Frobenius.TraceDenominators
 
 /-! # Local bounds at the finitely many possible denominator primes -/
@@ -32,7 +33,7 @@ def testWords : Set (List (stabilizer w)) :=
     (∀ g ∈ l, g ∈ intervalGenerators w) ∧ NeedsTrace ρ l ∧
     4 ≤ finrank ℂ V ∧
     (finrank ℂ V ≤ 5 ∨ (finrank ℂ V).Prime → (OrderedCover.ordered ρ).IsIrreducible) ∧
-    ¬ FiniteLineOrbit ρ ∧ FanSupport ρ l ∧
+    ¬ FiniteLineOrbit ρ ∧ FanSupport ρ l ∧ RankOneUpdate.NoReflectionCut ρ l ∧
     ∃ g ∈ l, ¬ RankOneUpdate.ScalarPlusRankOne (ρ g)}
 
 omit [FiniteDimensional ℂ V] in
@@ -62,7 +63,8 @@ theorem integralModel_iff_short (irr : ρ.IsIrreducible)
     push Not at pure
     exact integralModel_of_reducible ρ irr q pure.2 pure.1
   have check (l : List (stabilizer w)) (gen : ∀ g ∈ l, g ∈ intervalGenerators w)
-      (con : ConnectedSupport l) (len : l.length ≤ (finrank ℂ V)^2)
+      (con : ConnectedSupport l) (uncut : RankOneUpdate.NoReflectionCut ρ l)
+      (len : l.length ≤ (finrank ℂ V)^2)
       (fan : FanSupport ρ l) (μ : ℂ) (he : End.HasEigenvalue (ρ l.prod) μ) :
       IsIntegral ℤ μ := by
     by_cases long : 3 ≤ l.length
@@ -86,7 +88,7 @@ theorem integralModel_iff_short (irr : ρ.IsIrreducible)
           exact trace_of_fan_reflections ρ q (Motion.gap_next ij) u
             (fun g hg => mem _ (hu g hg)) (fun g hg => all _ (hu g hg))
         push Not at all
-        exact h l ⟨long,len,con,gen,⟨active,pair⟩,large,pure,line,fan,all⟩ _ he
+        exact h l ⟨long,len,con,gen,⟨active,pair⟩,large,pure,line,fan,uncut,all⟩ _ he
       push Not at active
       obtain ⟨x,hx,hc⟩ := active
       rw [constant_word con hx hc,map_pow] at he
@@ -108,9 +110,10 @@ theorem integralModel_iff_short (irr : ρ.IsIrreducible)
   obtain ⟨F⟩ := configuration_trace_field ρ irr q rig
   apply integralModel_of_fan_tests ρ irr q
   intro i j ij first
-  apply WordBound.trace_of_short_connected ρ F
-  intro l gen con len
-  exact check l (fun g hg => fanSet_sub i j (gen g hg)) con len ⟨i,j,ij,first,gen⟩
+  apply RankOneUpdate.trace_of_short_uncut ρ F _ (fun g hg =>
+    q g (intervalGenerators_twist w (fanSet_sub i j hg)))
+  intro l gen con uncut len
+  exact check l (fun g hg => fanSet_sub i j (gen g hg)) con uncut len ⟨i,j,ij,first,gen⟩
 
 /-- For each remaining word and prime, one multiplier clears the
 denominators of the traces of every power of that word. -/
