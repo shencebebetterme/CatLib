@@ -55,7 +55,7 @@ theorem exceptional_class (B : FusionModel.{u,0,0} ℂ)
   exact (h.along_rank H t ex).symm.trans
     ((h.along t ex).rank_two_iff_noncommutative_seven.mpr ⟨seven,nc⟩)
 
-variable (cells : X5Coordinates M)
+variable (cells : X5Presentations M)
 include cells
 
 theorem dual_of_same_row (r : Model) (x y : H.Fiber r) :

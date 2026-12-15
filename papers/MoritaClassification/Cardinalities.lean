@@ -75,7 +75,7 @@ namespace HeckeCenter
 variable {M N : SemisimpleModuleModel.{u} ℂ C}
     (F : C ⥤ C) [F.Monoidal] [F.IsEquivalence] [F.Linear ℂ] [F.Additive]
     (swap : H.Reverses F) (hm : H.Lifts M .r2)
-    (ne : moduleClass M ≠ moduleClass (M.restrict F)) (cells : X5Coordinates M)
+    (ne : moduleClass M ≠ moduleClass (M.restrict F)) (cells : X5Presentations M)
     (hn : H.Lifts N .r4) (ten : Model.r10.HasLift H.e)
 include h swap hm ne cells hn ten
 

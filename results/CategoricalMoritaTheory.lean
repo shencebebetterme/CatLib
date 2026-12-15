@@ -9,6 +9,10 @@ public import CatLib.FusionCategory.Center.MixedOverlap
 public import CatLib.FusionCategory.Center.MixedCharacter
 public import CatLib.FusionCategory.Center.TransferBlocks
 public import CatLib.FusionCategory.Dimension.MixedNormalized
+public import CatLib.FusionCategory.Dimension.EvaluationGram
+public import CatLib.FusionCategory.Dimension.PairedEnds
+public import CatLib.FusionCategory.Morita.RegularOrbit
+public import CatLib.FusionCategory.Morita.RegularRestriction
 public import CatLib.FusionCategory.Dimension.RegularModule
 public import CatLib.FusionCategory.Finiteness.MoritaPreimage
 public import CatLib.FusionCategory.Finiteness.MoritaClasses
@@ -154,6 +158,10 @@ separability in both directions. -/
 `FPdim(Fun_C(C_A,C_A)) = FPdim(C)`. -/
 
 #check DualModuleCategory.fpDim_evaluation
+#check DualModuleCategory.evaluation_gram
+#check DualModuleCategory.paired_ends
+#check ModuleInternalHom.regular_of_unit_end
+#check DualModuleCategory.of_regular_restriction
 #check DualModuleCategory.reflectModuleEquivalence
 #check SemisimpleModuleModel.moritaPreimage
 #check Frobenius.Local.regular_square

@@ -2,6 +2,9 @@ module
 
 public import papers.MoritaClassification.Cardinalities
 public import papers.MoritaClassification.Adjacent.Exchange
+public import papers.MoritaClassification.Restriction.Profiles
+public import papers.MoritaClassification.Restriction.Invertibles
+public import papers.MoritaClassification.Restriction.Blocks
 
 /-! # The two class counts and the exceptional tensor class
 
@@ -32,6 +35,14 @@ structure Classification (C : Type) [Category.{0} C] [FusionCategory ℂ C] : Pr
   ranks : ∀ M : SemisimpleModuleModel.{0} ℂ C, ∃! r : Row,
     r.moduleRank = Nat.card (SimpleClass M.carrier) ∧
     r.rank = Nat.card (SimpleClass M.partner.carrier)
+  profiles : ∀ (M : SemisimpleModuleModel.{0} ℂ C) (r : Row),
+    Nat.card (SimpleClass M.carrier) = r.moduleRank → ∃ e, r.Realizes (C := M.partner.carrier) e
+  invertibles : ∀ M : SemisimpleModuleModel.{0} ℂ C,
+    Nat.card {j : SimpleClass M.partner.carrier // IsTensorInvertible j.rep} =
+      if Nat.card (SimpleClass M.carrier) = 4 ∨ Nat.card (SimpleClass M.carrier) = 16
+      then 2 else 1
+  commutes : ∀ M : SemisimpleModuleModel.{0} ℂ C,
+    (∀ a b : GrothendieckRing M.partner.carrier, a * b = b * a) ↔ Nat.card (SimpleClass M.carrier) = 10
   separated : ∀ M N : SemisimpleModuleModel.{0} ℂ C,
     ∀ e : SimpleClass M.partner.carrier ≃ SimpleClass N.partner.carrier,
     (∀ i j k, fusionMultiplicity ℂ i.rep j.rep k.rep =
@@ -51,35 +62,38 @@ local instance comparisonRigid : RigidCategory (DualModuleCategory C M.carrier �
 
 include h swap ext center hm
 
-theorem theorem8_3 (cells : X5Coordinates M) :
+theorem theorem8_3 (cells : X5Presentations M) :
     Nat.card (H.Fiber .r4) = 2 ∧
       ∀ N : SemisimpleModuleModel.{0} ℂ C, H.Lifts N .r4 →
         moduleClass N ≠ moduleClass (N.restrict F) := by
   have ne : moduleClass M ≠ moduleClass (M.restrict F) :=
     Ne.symm (ext.restrict_ne H h swap center _ ((H.actionRow_iff M _).mpr hm))
   obtain ⟨e,R,tb,_⟩ := h.mixed_exceptional H hm
-  obtain ⟨N,hn⟩ := h.proposition8_2 H hm R (cells e R.dim).some (Exceptional.right_five tb)
+  obtain ⟨N,hn⟩ := h.proposition8_2 H hm R (cells e R.dim) (Exceptional.right_five tb)
   exact ⟨h.count_four_of_lift H F swap hm ne cells hn,
     fun _ a => h.exchange_four_ne H F swap hm ne a⟩
 
 /-- The categorical counts of Theorem 1.1 from the indicated inputs. -/
-theorem classification_of_cells (cells : X5Coordinates M)
+theorem classification_of_cells (cells : X5Presentations M)
     {V : RankTen.Vertices (H.e 18).rep (H.e 21).rep} (paths : V.Cells) :
     Classification C := by
   have ne : moduleClass M ≠ moduleClass (M.restrict F) :=
     Ne.symm (ext.restrict_ne H h swap center _ ((H.actionRow_iff M _).mpr hm))
   obtain ⟨e,R,tb,_⟩ := h.mixed_exceptional H hm
-  obtain ⟨N,hn⟩ := h.proposition8_2 H hm R (cells e R.dim).some (Exceptional.right_five tb)
+  obtain ⟨N,hn⟩ := h.proposition8_2 H hm R (cells e R.dim) (Exceptional.right_five tb)
   have ten := RankTen.theorem9_1_exists H.e H.unit H.fusion paths
   have counts := h.table_counts H F swap hm ne cells hn ten
   have duals := h.dual_iff_rank H F swap hm ne cells
   refine ⟨h.eleven H F swap hm ne cells hn ten, h.seven H F swap hm ne cells hn ten,
     counts, duals, h.dual_bijection H F swap hm ne cells ?_,
-    fun P => h.ranks H P.comparison (exactAction P), ?_⟩
+    fun P => h.ranks H P.comparison (exactAction P), h.partner_profile H,
+    h.partner_invertibles H, ?_, ?_⟩
   · intro r
     apply (Nat.card_pos_iff.mp _).1
     rw [counts]
     cases r <;> decide
+  · intro P
+    rw [(h.partner P).commutes_iff_ten, h.heckeRank_partner H P]
   · intro P Q g eq
     exact (duals (moduleClass P) (moduleClass Q)).mpr
       (h.rank_of_based_iso H P Q P.comparison Q.comparison g eq)

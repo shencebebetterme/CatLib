@@ -26,11 +26,11 @@ variable {C : Type u} [Category.{0} C] [FusionCategory ℂ C]
 local notation "D" => (DualModuleCategory C M.carrier ℂ)ᴹᵒᵖ
 local instance shadingRigid : RigidCategory D := (mixedFusion M).rigid
 
-/-- The coordinate input concerns only the unique simple of dimension
+/-- The algebra input concerns only the unique simple of dimension
 `3 + 6φ` in the reverse dual at one rank-two module. -/
-def X5Coordinates (M : SemisimpleModuleModel.{u} ℂ C) : Prop :=
+def X5Presentations (M : SemisimpleModuleModel.{u} ℂ C) : Prop :=
   ∀ e : Fin 7 ≃ SimpleClass (DualModuleCategory C M.carrier ℂ)ᴹᵒᵖ, Row.r2.Realizes e →
-    Nonempty (AlgebraX5.Cells (e 5).rep)
+    AlgebraX5.Presentation (e 5).rep
 
 include h in
 theorem opposite (hm : H.Lifts M .r2) (hp : H.Lifts P .r2)
@@ -47,7 +47,7 @@ theorem opposite (hm : H.Lifts M .r2) (hp : H.Lifts P .r2)
   exact Columns.opposite _ _ (related R A _ eval S T _ ev G.rep hg)
 
 include h in
-theorem minimum_unique (hm : H.Lifts M .r2) (cells : X5Coordinates M)
+theorem minimum_unique (hm : H.Lifts M .r2) (cells : X5Presentations M)
     (hn : H.Lifts N .r4) (hp : H.Lifts P .r4) (n : Minimum M N) (p : Minimum M P) :
     moduleClass N = moduleClass P := by
   let := SimpleClass.fintype ℂ (RightExactModuleFunctor C M.carrier N.carrier ℂ)
@@ -59,7 +59,7 @@ theorem minimum_unique (hm : H.Lifts M .r2) (cells : X5Coordinates M)
   let := simple_rightDual ℂ (e 3).rep
   let d : ((e 3).rep)ᘁ ≅ (e 4).rep :=
     (SimpleClass.repOfIso ((e 3).repᘁ)).symm ≪≫ eqToIso (congrArg SimpleClass.rep eq)
-  obtain ⟨E⟩ := typeI_unique R A (six h hm hn) d T (six h hm hp) (cells e R.dim).some
+  obtain ⟨E⟩ := typeI_unique R A (six h hm hn) d T (six h hm hp) (cells e R.dim)
     ((minimum_iff R A _ eval).mp n) ((minimum_iff R T _ ev).mp p)
   exact moduleClass_eq.mpr ⟨reflect_mixed M N P E⟩
 
@@ -82,7 +82,7 @@ theorem exchange_four_ne (hn : H.Lifts N .r4) : moduleClass N ≠ moduleClass (N
     ⟨fun n => n.transport eq,fun n => n.transport eq.symm⟩
   tauto
 
-theorem same_shading (cells : X5Coordinates M) (hn : H.Lifts N .r4) (hp : H.Lifts P .r4)
+theorem same_shading (cells : X5Presentations M) (hn : H.Lifts N .r4) (hp : H.Lifts P .r4)
     (eq : Minimum M N ↔ Minimum M P) : moduleClass N = moduleClass P := by
   by_cases n : Minimum M N
   · exact h.minimum_unique H hm cells hn hp n (eq.mp n)
@@ -93,7 +93,7 @@ theorem same_shading (cells : X5Coordinates M) (hn : H.Lifts N .r4) (hp : H.Lift
     ((h.exchange_minimum H F swap hm ne hn).mpr n)
     ((h.exchange_minimum H F swap hm ne hp).mpr (mt eq.mpr n))
 
-theorem four_orbit (cells : X5Coordinates M) (hn : H.Lifts N .r4) (hp : H.Lifts P .r4) :
+theorem four_orbit (cells : X5Presentations M) (hn : H.Lifts N .r4) (hp : H.Lifts P .r4) :
     moduleClass P = moduleClass N ∨ moduleClass P = moduleClass (N.restrict F) := by
   by_cases eq : Minimum M P ↔ Minimum M N
   · exact .inl (h.same_shading H F swap hm ne cells hp hn eq)
@@ -127,7 +127,7 @@ theorem two_orbit (x : ModuleClass C) (hx : H.actionRow x = .r2) :
     (show c ≠ a from fun e => q (congrArg Subtype.val e))
     (show b ≠ a from fun e => ne (congrArg Subtype.val e.symm))))
 
-theorem count_four_of_lift (cells : X5Coordinates M) (hn : H.Lifts N .r4) :
+theorem count_four_of_lift (cells : X5Presentations M) (hn : H.Lifts N .r4) :
     Nat.card (H.Fiber .r4) = 2 := by
   let x : H.Fiber .r4 := ⟨moduleClass N, (H.actionRow_iff N _).mpr hn⟩
   let y : H.Fiber .r4 := ⟨moduleClass (N.restrict F),

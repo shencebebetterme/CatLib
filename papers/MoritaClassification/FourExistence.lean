@@ -79,10 +79,10 @@ include h in
 /-- Proposition 8.2, including the action row of the transported module. -/
 theorem HeckeCenter.proposition8_2 (hm : H.Lifts M .r2)
     {e : Fin 7 ≃ SimpleClass D} (R : MixedTwo.Rules e)
-    (cells : AlgebraX5.Cells (e 5).rep)
+    (cells : AlgebraX5.Presentation (e 5).rep)
     (fusion : ∀ i j, fusionMultiplicity ℂ (e i).rep (e 5).rep (e j).rep = RankSix.rightX5 i j) :
     ∃ N : SemisimpleModuleModel.{0} ℂ C, H.Lifts N .r4 := by
-  obtain ⟨B,obj,conn,sep,six⟩ := AlgebraX5.rank_six e R.unitIso cells fusion
+  obtain ⟨B,obj,conn,sep,six⟩ := AlgebraX5.Presentation.rank_six e R.unitIso cells fusion
   have dim : fusionFPDim ℂ B.X = 4 + 6*φ := by
     let := SimpleClass.fintype ℂ D
     rw [fusionFPDim_sum_simples, ← e.sum_comp]

@@ -89,6 +89,37 @@ private theorem admissible :
     exact (not_lt_of_ge excess (small_trace h.wt (h.fib hm i a) (h.fib hm j b)
       (h.matchingPartner hm i a) (h.matchingPartner hm j b) tr n)).elim
 
+include hm in
+/-- At most one self-dual label has dimension `φ²`. -/
+theorem unique_square {i j : SimpleClass C}
+    (di : fusionFPDim ℂ i.rep = φ^2) (dj : fusionFPDim ℂ j.rep = φ^2)
+    (si : fusionDualClass ℂ i = i) (sj : fusionDualClass ℂ j = j) : i = j := by
+  let P := {k ∈ I | h.column .regular k = special}
+  have num : #P = 1 := by
+    have n : tally hecke (· == special) = 1 := by decide +kernel
+    rw [tally,h.admissible hm] at n
+    simpa [P] using n
+  have mem (x : SimpleClass C) (d : fusionFPDim ℂ x.rep = φ^2)
+      (s : fusionDualClass ℂ x = x) : x ∈ P := by
+    have ne : x ≠ u₀ := by
+      intro z
+      rw [z,fusionFPDim_iso ℂ (fusionUnitClassRepIso ℂ),fusionFPDim_unit,Real.goldenRatio_sq] at d
+      linarith [Real.goldenRatio_pos]
+    have q : ((h.wt x).1 : ℝ) + (h.wt x).2 * φ = ((1 : ℕ) : ℝ) + ((1 : ℕ) : ℝ) * φ := by
+      rw [← h.wt_dim hm,d,Real.goldenRatio_sq]
+      norm_num
+      ring
+    have v := GoldenRatio.coeff_nat q
+    rw [wt,ite_eq_right ne,Column.dim] at v
+    have u : (h.column .regular x).sign .regular ≠ 0 :=
+      fun hz => (h.column_dual .regular hm x ne hz).2.1 s
+    refine mem_filter.mpr ⟨mem_erase.mpr ⟨ne,mem_univ _⟩,?_⟩
+    generalize h.column .regular x = c at v u ⊢
+    cases c
+    simp only [Column.sign,special,Column.mk.injEq] at v u ⊢
+    omega
+  exact card_le_one.mp num.le i (mem i di si) j (mem j dj sj)
+
 end
 
 private def tab (i : Fin 24) : Weight := (Row.r24.a i,Row.r24.b i)

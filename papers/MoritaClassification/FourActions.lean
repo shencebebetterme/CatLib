@@ -2,7 +2,7 @@ module
 
 public import papers.MoritaClassification.MixedFour
 public import papers.MoritaClassification.MixedTwo
-public import papers.MoritaClassification.ExceptionalAlgebras
+public import papers.MoritaClassification.X5Transport
 
 /-! # The type I module in Theorem 8.3
 
@@ -91,7 +91,7 @@ include dual in
 /-- Any two modules with a minimum on this shading give isomorphic
 internal-end algebras, hence equivalent module categories. -/
 theorem typeI_unique (E : Scaled e N 2) (count' : Fintype.card (SimpleClass N) = 6)
-    (cells : AlgebraX5.Cells (e 5).rep)
+    (cells : AlgebraX5.Presentation (e 5).rep)
     (hm : (columns R D count).HasMinimum) (hn : (columns R E count').HasMinimum) :
     Nonempty (ModuleEquivalence C M N) := by
   obtain ⟨i,x,y⟩ := hm
@@ -102,7 +102,7 @@ theorem typeI_unique (E : Scaled e N 2) (count' : Fintype.card (SimpleClass N) =
   let hn (n : N) := fusionWitness (C := C) ℂ j.rep n
   obtain ⟨a⟩ := carrierOfDiagonal D.ss i hm dm
   obtain ⟨b⟩ := carrierOfDiagonal E.ss j hn dn
-  obtain ⟨B,_,_,_,uniq⟩ := cells.proposition8_1
+  obtain ⟨B,_,_,_,uniq⟩ := cells
   obtain ⟨s⟩ := uniq (endAlgebra (hm i.rep)) a (separable_endAlgebra ℂ hm D.ss)
   obtain ⟨t⟩ := uniq (endAlgebra (hn j.rep)) b (separable_endAlgebra ℂ hn E.ss)
   let F := reconstructionFromSimple D.ss D.irr i hm

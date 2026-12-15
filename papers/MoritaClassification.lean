@@ -20,6 +20,7 @@ public import papers.MoritaClassification.Adjacent.Two
 public import papers.MoritaClassification.Classification
 public import papers.MoritaClassification.Restriction.EightIdentification
 public import papers.MoritaClassification.Restriction.RegularColumns
+public import papers.MoritaClassification.Theorems
 public import papers.MoritaClassification.MinimumAlgebra
 public import papers.MoritaClassification.ModuleRanks
 public import papers.MoritaClassification.Obstructions
@@ -196,6 +197,23 @@ namespace CatLib.MoritaClassification
 #check HeckeCenter.dual_bijection
 #check HeckeCenter.classification_of_cells
 #check HeckeCenter.even_parts
+#check DualModuleCategory.evaluation_gram
+#check DualModuleCategory.paired_ends
+#check ModuleInternalHom.regular_of_unit_end
+#check DualModuleCategory.of_regular_restriction
+#check HeckeCenter.partner_profile
+#check HeckeCenter.partner_invertibles
+#check HeckeCenter.hecke_rules
+#check HeckeRules.equivalence
+#check AlgebraX5.transport
+#check HeckeCenter.exceptional_two
+#check HeckeCenter.theorem3_1_rules
+#check HeckeCenter.positive_hecke_of_cells
+#check HeckeCenter.comparison_at_two
+#check HeckeCenter.theorem3_1
+#check HeckeCenter.morita_of_cells
+#check HeckeCenter.theorem1_1_of_data
+#check HeckeCenter.theorem1_2_of_data
 #check Actions.based_automorphism_iff
 #check Actions.tensor_symmetry
 
