@@ -76,6 +76,10 @@ example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S
 #print axioms External.integralModel_three_equal
 #print axioms External.integralModel_three_pair
 #print axioms External.integralModel_three
+#print axioms External.parabolic_iff_traceZero
+#print axioms External.integralModel_three_quasi
+#print axioms External.rigidIntegrality_three
+#print axioms External.esnaultGroechenig_iff_four
 #print axioms External.integralModel_rank_three_on_three
 #print axioms Sphere.configuration_iff_beyond_triple
 
@@ -83,10 +87,15 @@ open ColoredBraid External Sphere in
 example {I : Type 1} (w : Fin 3 → I)
     {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     (ρ : Representation ℂ (stabilizer w) V) (irr : ρ.IsIrreducible)
-    (p : ∀ g ∈ twists (stabilizer w), Periodic ρ g)
+    (p : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
     (rig : Parabolic (twists (stabilizer w)) (Rep.of (ρ.linHom ρ))) :
     IntegralModel ρ :=
-  integralModel_three ρ irr p rig
+  integralModel_three_quasi ρ irr p rig
+
+open ColoredBraid External in
+example {I : Type 1} (w : Fin 3 → I) :
+    ∃ X : Compactification (stabilizer w), Peripheral w X.neighborhoods ∧ RigidIntegrality X :=
+  ⟨twistData w,cyclicTwists_peripheral w,rigidIntegrality_three w⟩
 
 open ColoredBraid External Sphere in
 example {I : Type} (w : Fin 3 → I) {V : Type} [AddCommGroup V] [Module ℂ V]

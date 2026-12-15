@@ -53,9 +53,9 @@ theorem Three.adjoint_center (ρ : Representation ℂ (stabilizer w) V) (irr : �
   rw [← mul_assoc,e,mul_assoc,← map_mul,mul_inv_cancel,map_one,mul_one]
 
 open Three in
-theorem integralModel_three_equal (ρ : Representation ℂ (stabilizer w) V)
+theorem integralModel_three_equal_quasi (ρ : Representation ℂ (stabilizer w) V)
     (same : ∀ i j, w i = w j) (irr : ρ.IsIrreducible)
-    (p : ∀ g ∈ twists (stabilizer w), Periodic ρ g)
+    (p : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
     (rig : Parabolic (twists (stabilizer w)) (Rep.of (ρ.linHom ρ))) :
     IntegralModel ρ := by
   have mem (g : GroupOn 3) : g ∈ stabilizer w := funext fun i => same _ _
@@ -66,14 +66,14 @@ theorem integralModel_three_equal (ρ : Representation ℂ (stabilizer w) V)
   have xy : x*y = A := inv_mul_cancel_left _ _
   have cube : (x⁻¹)^3 = total w := by rw [show x⁻¹ = A*B from inv_inv _]; exact Subtype.ext cube_full
   have sq : y^2 = total w := Subtype.ext half_full
-  have center : Periodic ρ (total w) := p _ (show DiskTwist (total w).val from .full 3)
-  have px : Periodic ρ x := by
-    simpa only [inv_inv] using (Periodic.root (by decide : 0 < 3)
-      (show Periodic ρ ((x⁻¹)^3) by rwa [cube])).inv
-  have py : Periodic ρ y := Periodic.root (by decide : 0 < 2) (by rwa [sq])
-  have pt : Periodic ρ (x*y) := by
+  have center : QuasiUnipotent ρ (total w) := p _ (show DiskTwist (total w).val from .full 3)
+  have px : QuasiUnipotent ρ x := by
+    simpa only [inv_inv] using (QuasiUnipotent.root (by decide : 0 < 3)
+      (show QuasiUnipotent ρ ((x⁻¹)^3) by rwa [cube])).inv
+  have py : QuasiUnipotent ρ y := QuasiUnipotent.root (by decide : 0 < 2) (by rwa [sq])
+  have pt : QuasiUnipotent ρ (x*y) := by
     rw [xy]
-    exact Periodic.root (by decide : 0 < 2)
+    exact QuasiUnipotent.root (by decide : 0 < 2)
       (p _ (show DiskTwist (A^2).val from (three_outer ⟨1,by decide⟩).disk))
   have gen (K : Subgroup (stabilizer w)) (hx : x ∈ K) (hy : y ∈ K) (_ : total w ∈ K) :
       ⊤ ≤ K := by
@@ -84,8 +84,7 @@ theorem integralModel_three_equal (ρ : Representation ℂ (stabilizer w) V)
     intro g _
     obtain ⟨k,hk,e⟩ := le (Subgroup.mem_top g.val)
     exact (show k = g from Subtype.ext e) ▸ hk
-  apply Reflection.integral_triangle ρ irr gen px py pt center (scalar_center ρ irr)
-  obtain ⟨k,hk,e⟩ := pt
+  apply Reflection.integral_triangle_quasi ρ irr gen px py pt center (scalar_center ρ irr)
   have cz := adjoint_center ρ irr
   have cx : ρ.linHom ρ (x^3) = 1 := by
     have g : (x^3)⁻¹ = total w := by rwa [← inv_pow]
@@ -93,13 +92,30 @@ theorem integralModel_three_equal (ρ : Representation ℂ (stabilizer w) V)
     exact (show ρ.linHom ρ (total w)⁻¹ = 1 by
       rw [← mul_one (ρ.linHom ρ _),← cz,← map_mul,inv_mul_cancel,map_one,cz])
   have cy : ρ.linHom ρ (y^2) = 1 := by rwa [sq]
-  have ct : ρ.linHom ρ ((x*y)^k) = 1 := by simpa using adjoint_period e 1
-  apply AffineTriangle.of_presentation _ rig gen cx cy ct cz
-  intro X Y u v d
+  have ct : ρ.linHom ρ ((x*y)^0) = 1 := by rw [pow_zero,map_one]
+  apply AffineTriangle.of_local_actions _ rig gen cx cy ct cz
+  intro X Y u v _ _ _ point
   obtain ⟨f,hx,hy,ha,hz⟩ := full_action X Y u v
   refine ⟨f.comp (stabilizer w).subtype,hx,hy,hz,?_⟩
   intro g hg
-  refine isOfFinOrder_iff_pow_eq_one.mpr ⟨k,hk,?_⟩
-  exact Three.disk_order f hz (by rw [ha,mul_comm,pow_mul,d,one_pow]) (show DiskTwist g.val from hg)
+  rw [MonoidHom.comp_apply]
+  change IsOfFinOrder (f g.val) ∨ AffineTriangle.Fixed (f g.val)
+  rcases disk_cases hg with e|e|⟨t,e⟩
+  · left; rw [e,map_one]; exact IsOfFinOrder.one
+  · left; rw [e,hz]; exact IsOfFinOrder.one
+  right
+  rw [e,map_mul,map_mul,map_inv,map_pow,ha]
+  obtain ⟨s,hs⟩ := point
+  refine ⟨f t s,?_⟩
+  rw [Equiv.Perm.mul_apply,show (f t)⁻¹ (f t s) = s from (f t).symm_apply_apply _,
+    Equiv.Perm.mul_apply,pow_two,Equiv.Perm.mul_apply,hs,hs]
+
+open Three in
+theorem integralModel_three_equal (ρ : Representation ℂ (stabilizer w) V)
+    (same : ∀ i j, w i = w j) (irr : ρ.IsIrreducible)
+    (p : ∀ g ∈ twists (stabilizer w), Periodic ρ g)
+    (rig : Parabolic (twists (stabilizer w)) (Rep.of (ρ.linHom ρ))) :
+    IntegralModel ρ := by
+  exact integralModel_three_equal_quasi ρ same irr (fun g hg => (p g hg).quasiUnipotent) rig
 
 end CatLib.Frobenius.External

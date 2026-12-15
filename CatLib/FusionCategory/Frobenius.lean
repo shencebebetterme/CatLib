@@ -347,6 +347,7 @@ public import CatLib.FusionCategory.Frobenius.FrontContraction
 public import CatLib.FusionCategory.Frobenius.FrontSection
 public import CatLib.FusionCategory.Frobenius.FrontStrand
 public import CatLib.FusionCategory.Frobenius.FullComparison
+public import CatLib.FusionCategory.Frobenius.FullParabolic
 public import CatLib.FusionCategory.Frobenius.FullPeriod
 public import CatLib.FusionCategory.Frobenius.FullTwist
 public import CatLib.FusionCategory.Frobenius.FusionTree
@@ -651,6 +652,7 @@ public import CatLib.FusionCategory.Frobenius.PeriodMatch
 public import CatLib.FusionCategory.Frobenius.PeriodMatching
 public import CatLib.FusionCategory.Frobenius.PeriodSupport
 public import CatLib.FusionCategory.Frobenius.PeriodicAlgebra
+public import CatLib.FusionCategory.Frobenius.PeripheralFixed
 public import CatLib.FusionCategory.Frobenius.PermutationMinor
 public import CatLib.FusionCategory.Frobenius.PermutationStraightening
 public import CatLib.FusionCategory.Frobenius.PerturbationMoments
@@ -695,6 +697,7 @@ public import CatLib.FusionCategory.Frobenius.PureCrossings
 public import CatLib.FusionCategory.Frobenius.PureDualBounds
 public import CatLib.FusionCategory.Frobenius.PureDualLift
 public import CatLib.FusionCategory.Frobenius.PureGeometry
+public import CatLib.FusionCategory.Frobenius.PurePeripheral
 public import CatLib.FusionCategory.Frobenius.PureStep
 public import CatLib.FusionCategory.Frobenius.PureTransfer
 public import CatLib.FusionCategory.Frobenius.RadialPolynomial

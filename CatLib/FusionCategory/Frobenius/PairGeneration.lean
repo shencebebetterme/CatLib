@@ -18,7 +18,7 @@ set_option maxHeartbeats 850000
 
 variable {I : Type*} {w : Fin 3 → I}
 
-private theorem perm_two (p : Equiv.Perm (Fin 3)) (h : p 2 = 2) :
+theorem perm_two (p : Equiv.Perm (Fin 3)) (h : p 2 = 2) :
     p = 1 ∨ p = Equiv.swap 0 1 := by
   have d := p.injective.ne (by decide : (0 : Fin 3) ≠ 1)
   have e := p.injective.ne (by decide : (0 : Fin 3) ≠ 2)

@@ -1464,6 +1464,10 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.integralModel_three_equal
 #check External.integralModel_three_pair
 #check External.integralModel_three
+#check External.parabolic_iff_traceZero
+#check External.integralModel_three_quasi
+#check External.rigidIntegrality_three
+#check External.esnaultGroechenig_iff_four
 #check External.integralModel_rank_three_on_three
 #check Sphere.configuration_iff_beyond_triple
 -- Esnault–Groechenig [7, Theorem 1.1 and Remark 2.4], as used in §4.4.

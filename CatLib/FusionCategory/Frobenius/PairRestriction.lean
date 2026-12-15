@@ -48,12 +48,12 @@ private theorem restrict_action (f : G →* Equiv.Perm L) (j : D → L) (inj : F
     map_mul' := fun a b => unique _ _ fun t => by rw [map_mul,Equiv.Perm.mul_apply,h,h]; rfl }
   exact ⟨F,unique _ _ u,unique _ _ v,fun g k => unique _ _ fun t => by rw [k]; rfl⟩
 
-theorem pair_action {I : Type*} {w : Fin 3 → I} (diff : ¬ ∀ i j, w i = w j) (t : GroupOn 3)
+theorem pair_lift {I : Type*} {w : Fin 3 → I} (diff : ¬ ∀ i j, w i = w j) (t : GroupOn 3)
     {x y : stabilizer w} (hx : x.val = MulAut.conj t (a^2)) (hy : y.val = MulAut.conj t b)
-    {r : ℕ} (hr : 0 < r) (X Y : Equiv.Perm D) (u : X^r = 1) (v : Y^r = 1)
+    {r : ℕ} (X Y : Equiv.Perm D) (u : X^r = 1) (v : Y^r = 1)
     (p : (X*Y)^2 = 1) :
     ∃ F : stabilizer w →* Equiv.Perm D, F x = X ∧ F y = Y ∧ F (total w) = 1 ∧
-      ∀ g ∈ twists (stabilizer w), IsOfFinOrder (F g) := by
+      ∀ g ∈ twists (stabilizer w), F g ^ r = 1 := by
   obtain ⟨f,fx,fy,fc,fp⟩ := realize X Y u v p
   let σ := (MulAut.conj t).symm.toMonoidHom.comp (stabilizer w).subtype
   have a' : σ x = a^2 := by
@@ -74,11 +74,19 @@ theorem pair_action {I : Type*} {w : Fin 3 → I} (diff : ¬ ∀ i j, w i = w j)
     have e := (show DiskTwist g.val from hg).conjugate t⁻¹
     rw [inv_inv] at e
     exact e
-  refine isOfFinOrder_iff_pow_eq_one.mpr ⟨r,hr,?_⟩
   rw [← map_pow]
   apply l
   rw [map_pow,MonoidHom.comp_apply]
   exact Three.disk_order f fc fp d
+
+theorem pair_action {I : Type*} {w : Fin 3 → I} (diff : ¬ ∀ i j, w i = w j) (t : GroupOn 3)
+    {x y : stabilizer w} (hx : x.val = MulAut.conj t (a^2)) (hy : y.val = MulAut.conj t b)
+    {r : ℕ} (hr : 0 < r) (X Y : Equiv.Perm D) (u : X^r = 1) (v : Y^r = 1)
+    (p : (X*Y)^2 = 1) :
+    ∃ F : stabilizer w →* Equiv.Perm D, F x = X ∧ F y = Y ∧ F (total w) = 1 ∧
+      ∀ g ∈ twists (stabilizer w), IsOfFinOrder (F g) := by
+  obtain ⟨F,a,b,c,d⟩ := pair_lift diff t hx hy X Y u v p
+  exact ⟨F,a,b,c,fun g hg => isOfFinOrder_iff_pow_eq_one.mpr ⟨r,hr,d g hg⟩⟩
 
 end Sheets
 

@@ -47,6 +47,18 @@ theorem half_full : (a*b*a)^2 = fullTwist 3 := by
     _ = (a*b*a)*(b*a*b) := by rw [braid]
     _ = _ := by simp only [pow_succ,pow_zero,one_mul,mul_assoc]
 
+theorem disk_cases {g : GroupOn 3} (hg : DiskTwist g) :
+    g = 1 ∨ g = fullTwist 3 ∨ ∃ t, g = t * a^2 * t⁻¹ := by
+  obtain ⟨m,t,hm,rfl⟩ := disk_collision hg
+  rcases (show m = 0 ∨ m = 1 ∨ m = 2 ∨ m = 3 by omega) with rfl|rfl|rfl|rfl
+  · left
+    change t * 1 * t⁻¹ = _
+    rw [mul_one,mul_inv_cancel]
+  · left; rw [twist_one,mul_one,mul_inv_cancel]
+  · right; right; rw [twist_two]; exact ⟨t,rfl⟩
+  · right; left
+    rw [Nat.sub_self,full_interval,← (full_central t).eq,mul_inv_cancel_right]
+
 variable {H : Type*} [Group H]
 
 theorem action (U V : H) (h : U*V*U = V*U*V) :
