@@ -23,20 +23,26 @@ def points : ℕ → List ℕ → Finset ℕ
 theorem base_mem (k : ℕ) (ds : List ℕ) : k ∈ points k ds := by
   cases ds <;> simp [points]
 
-theorem widths (S : Finset ℕ) (last : n ∈ S) (le : ∀ i ∈ S, i ≤ n) :
-    ∃ (k : ℕ) (ds : List ℕ), ds.sum + k = n ∧ points k ds = S := by
+theorem widths_card (S : Finset ℕ) (last : n ∈ S) (le : ∀ i ∈ S, i ≤ n) :
+    ∃ (k : ℕ) (ds : List ℕ), ds.sum + k = n ∧ points k ds = S ∧ ds.length + 1 = S.card := by
   induction S using Finset.induction_on_min with
   | empty => simp at last
   | insert a S lt ih =>
     rcases S.eq_empty_or_nonempty with rfl|⟨u,hu⟩
     · simp only [Finset.mem_insert,Finset.notMem_empty,or_false] at last
-      exact ⟨a,[],by simp [last],rfl⟩
+      exact ⟨a,[],by simp [last],rfl,by simp⟩
     have hn : n ∈ S := (Finset.mem_insert.mp last).resolve_left
       (by have := lt u hu; have := le _ (Finset.mem_insert_of_mem hu); omega)
-    obtain ⟨k,ds,eq,rfl⟩ := ih hn (fun i hi => le i (Finset.mem_insert_of_mem hi))
+    obtain ⟨k,ds,eq,rfl,hcard⟩ := ih hn (fun i hi => le i (Finset.mem_insert_of_mem hi))
     have ha := lt k (base_mem k ds)
-    refine ⟨a,(k-a)::ds,by rw [List.sum_cons]; omega,?_⟩
-    rw [points,Nat.add_sub_of_le ha.le]
+    refine ⟨a,(k-a)::ds,by rw [List.sum_cons]; omega,?_,?_⟩
+    · rw [points,Nat.add_sub_of_le ha.le]
+    · rw [List.length_cons,Finset.card_insert_of_notMem (fun h => (lt a h).false),hcard]
+
+theorem widths (S : Finset ℕ) (last : n ∈ S) (le : ∀ i ∈ S, i ≤ n) :
+    ∃ (k : ℕ) (ds : List ℕ), ds.sum + k = n ∧ points k ds = S := by
+  obtain ⟨k,ds,e,h,_⟩ := widths_card S last le
+  exact ⟨k,ds,e,h⟩
 
 abbrev Packet (I : Type*) := Σ n, Fin n → I
 
@@ -81,15 +87,23 @@ theorem pack_size (l : List (Packet I)) :
     change (pack F l).size + u.1 = _
     rw [List.map_cons,List.sum_cons,ih,Nat.add_comm]
 
+theorem partition_card (w : Fin n → I) (S : Finset ℕ) (last : n ∈ S) (le : ∀ i ∈ S, i ≤ n) :
+    ∃ (k : ℕ) (e : Fin k → I) (l : List (Packet I)),
+      points k (l.map Sigma.fst) = S ∧ l.length + 1 = S.card ∧
+      (⟨(pack F l).size+k,concat (pack F l).colors e⟩ : Packet I) = ⟨_,w⟩ := by
+  obtain ⟨k,ds,rfl,rfl,hcard⟩ := widths_card S last le
+  obtain ⟨u,e,rfl⟩ := Cuts.split_word w
+  obtain ⟨l,h,hf⟩ := flatten_exists ds u
+  exact ⟨k,e,l,by rw [h],by rw [← List.length_map (f := Sigma.fst),h,hcard],congrArg
+    (fun v : Packet I => (⟨v.1+k,concat v.2 e⟩ : Packet I)) ((pack_flat F l).trans hf)⟩
+
 theorem partition (w : Fin n → I) (S : Finset ℕ) (last : n ∈ S) (le : ∀ i ∈ S, i ≤ n) :
     ∃ (k : ℕ) (e : Fin k → I) (l : List (Packet I)),
       points k (l.map Sigma.fst) = S ∧
       (⟨(pack F l).size+k,concat (pack F l).colors e⟩ : Packet I) = ⟨_,w⟩ := by
-  obtain ⟨k,ds,rfl,rfl⟩ := widths S last le
-  obtain ⟨u,e,rfl⟩ := Cuts.split_word w
-  obtain ⟨l,h,hf⟩ := flatten_exists ds u
-  exact ⟨k,e,l,by rw [h],congrArg
-    (fun v : Packet I => (⟨v.1+k,concat v.2 e⟩ : Packet I)) ((pack_flat F l).trans hf)⟩
+  obtain ⟨k,e,l,h,_,eq⟩ := partition_card F w S last le
+  exact ⟨k,e,l,h,eq⟩
+
 theorem mem_points (l : List (Packet I)) (k i : ℕ) :
     i ∈ points k (l.map Sigma.fst) ↔
       ∃ u v, l = u ++ v ∧ k + (pack F u).size = i := by

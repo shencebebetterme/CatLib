@@ -30,18 +30,24 @@ theorem translate (S : Finset ℕ) (t : ℕ) (h : ∀ i ∈ S, i+t ≤ n) :
     exact (moving_le r w _ _ _).mp le_rfl _ (Finset.mem_image_of_mem _ hi)
       _ (Finset.mem_image_of_mem _ hj) (by omega)
 
-theorem last_cut (S : Finset ℕ) (ok : S ⊆ Finset.Icc 1 n) (ne : S.Nonempty) :
+theorem last_cut_card (S : Finset ℕ) (ok : S ⊆ Finset.Icc 1 n) (ne : S.Nonempty) :
     ∃ (a' : GroupOn n) (T : Finset ℕ), n ∈ T ∧ T ⊆ Finset.Icc 1 n ∧
-      moving r w a S = moving r w a' T := by
+      T.card ≤ S.card ∧ moving r w a S = moving r w a' T := by
   let t := n - S.max' ne
   have h : S.max' ne ≤ n := (Finset.mem_Icc.mp (ok (S.max'_mem ne))).2
   have le (i) (hi : i ∈ S) : i + t ≤ n := by
     have := S.le_max' i hi
     omega
   refine ⟨_,_,Finset.mem_image.mpr ⟨_,S.max'_mem ne,Nat.add_sub_of_le h⟩,?_,
-    (translate r w a S t le).symm⟩
+    Finset.card_image_le,(translate r w a S t le).symm⟩
   intro x hx
   obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hx
   exact Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp (ok hi)).1.trans (Nat.le_add_right _ _),le i hi⟩
+
+theorem last_cut (S : Finset ℕ) (ok : S ⊆ Finset.Icc 1 n) (ne : S.Nonempty) :
+    ∃ (a' : GroupOn n) (T : Finset ℕ), n ∈ T ∧ T ⊆ Finset.Icc 1 n ∧
+      moving r w a S = moving r w a' T := by
+  obtain ⟨b,T,h,k,_,e⟩ := last_cut_card r w a S ok ne
+  exact ⟨b,T,h,k,e⟩
 
 end CatLib.Frobenius.Disk.Cuts

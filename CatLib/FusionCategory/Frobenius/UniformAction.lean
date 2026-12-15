@@ -95,11 +95,12 @@ theorem to_plain (l : List J) (h : i+d ≤ (M l).size) :
 
 /-- Semisimplicity on ordinary tensor powers suffices, with no condition on
 which packets occur in the original colored word. -/
-theorem plain_split (l : List J)
-    (ss : ∀ (S : C) (n : ℕ), IsSemisimpleRepresentation
-      ((multiplicities X S n).dual.comp (endpointPerm n).ker.subtype)) :
+theorem plain_split_at (l : List J)
+    (ss : ∀ (S : C), IsSemisimpleRepresentation
+      ((multiplicities X S l.length).dual.comp (endpointPerm l.length).ker.subtype)) :
     SplitFamily (plainFamily t (D₀) l Y) := by
-  have h := ss (𝟙_ C ⊗ (ᘁY : C)) (M l).size
+  have h := ss (𝟙_ C ⊗ (ᘁY : C))
+  rw [← uniform_size X l] at h
   rw [pure_intervals] at h
   refine of_split_on_generators _ _ _ (unbend Y X l).dualMap h ?_ ?_
   · rintro _ ⟨g,hg,rfl⟩
@@ -109,6 +110,12 @@ theorem plain_split (l : List J)
     · exact h'.elim
     obtain ⟨g,hg,ha⟩ := to_plain t X l hi
     exact ⟨_,⟨g,hg,rfl⟩,transfer_dual Y X l ha⟩
+
+theorem plain_split (l : List J)
+    (ss : ∀ (S : C) (n : ℕ), IsSemisimpleRepresentation
+      ((multiplicities X S n).dual.comp (endpointPerm n).ker.subtype)) :
+    SplitFamily (plainFamily t (D₀) l Y) :=
+  plain_split_at t Y X l (fun S => ss S _)
 
 end Slots
 end CatLib.Frobenius.Disk
