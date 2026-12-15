@@ -121,6 +121,13 @@ example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S
 #print axioms RankOneUpdate.BadCycle.transverse
 #print axioms External.reflection_traces
 #print axioms External.integralModel_rank_three_reflections
+#print axioms Constituent.normal_degree
+#print axioms External.OrderedCover.integral_of_components
+#print axioms External.integralModel_of_small_components
+#print axioms External.integralModel_of_reducible
+#print axioms RankOneUpdate.regular_commute
+#print axioms RankOneUpdate.SimpleFive.first
+#print axioms External.integralModel_four_nonscalar
 #print axioms External.testWords_finite
 #print axioms External.integralModel_iff_short
 #print axioms External.integralModel_iff_local

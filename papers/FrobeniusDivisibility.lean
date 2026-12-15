@@ -40,6 +40,8 @@ with a multiplier for each prime and word. It tests positive interval words with
 connected support of lengths 3 through d² in rank d ≥ 3 on at least four strands,
 excluding pairs covered by the rank-one perturbation argument. In rank three
 at least one interval twist must fail the scalar plus rank-one condition.
+On four strands in rank three, some proper interval twist must also be scalar.
+In prime rank or rank at most five, only irreducible pure restrictions remain.
 The chamber input tests the primitive equations on simple summands.
 Independent boundary tests in rank d require 6 ≤ s ≤ 2d active marks and
 a set of at most three marks with fixed-space codimension at least two. Both inputs
@@ -1496,6 +1498,13 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check RankOneUpdate.BadCycle.transverse
 #check External.reflection_traces
 #check External.integralModel_rank_three_reflections
+#check Constituent.normal_degree
+#check External.OrderedCover.integral_of_components
+#check External.integralModel_of_small_components
+#check External.integralModel_of_reducible
+#check RankOneUpdate.regular_commute
+#check RankOneUpdate.SimpleFive.first
+#check External.integralModel_four_nonscalar
 #check External.testWords_finite
 #check External.integralModel_iff_short
 #check External.integralModel_iff_local

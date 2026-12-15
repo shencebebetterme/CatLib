@@ -2,7 +2,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.AlgebraicCharacter
 public import CatLib.FusionCategory.Frobenius.FiniteCharacterTest
-public import CatLib.FusionCategory.Frobenius.RankThreeReflections
+public import CatLib.FusionCategory.Frobenius.FourNonscalar
 public import CatLib.FusionCategory.Frobenius.RigidTriple
 public import CatLib.FusionCategory.Frobenius.TraceDenominators
 public import Mathlib.GroupTheory.Schreier
@@ -37,7 +37,9 @@ theorem configuration_trace_field (irr : ρ.IsIrreducible)
 def testWords : Set (List (stabilizer w)) :=
   {l | 3 ≤ l.length ∧ l.length ≤ (finrank ℂ V)^2 ∧ ConnectedSupport l ∧
     (∀ g ∈ l, g ∈ intervalGenerators w) ∧ NeedsTrace ρ l ∧
-    (finrank ℂ V ≤ 3 → ¬ IntervalReflections ρ)}
+    (finrank ℂ V ≤ 3 → ¬ IntervalReflections ρ) ∧
+    (finrank ℂ V ≤ 5 ∨ (finrank ℂ V).Prime → (OrderedCover.ordered ρ).IsIrreducible) ∧
+    (finrank ℂ V = 3 → n = 4 → ProperScalar ρ)}
 
 omit [FiniteDimensional ℂ V] in
 theorem testWords_finite : (testWords ρ).Finite := by
@@ -60,6 +62,14 @@ theorem integralModel_iff_short (irr : ρ.IsIrreducible)
   case neg =>
     push Not at residual
     exact integralModel_rank_three_reflections ρ irr q residual.2 residual.1
+  by_cases pure : finrank ℂ V ≤ 5 ∨ (finrank ℂ V).Prime → (OrderedCover.ordered ρ).IsIrreducible
+  case neg =>
+    push Not at pure
+    exact integralModel_of_reducible ρ irr q pure.2 pure.1
+  by_cases four : finrank ℂ V = 3 → n = 4 → ProperScalar ρ
+  case neg =>
+    push Not at four
+    exact integralModel_four_nonscalar ρ irr q four.1 four.2.1 four.2.2
   obtain ⟨F⟩ := configuration_trace_field ρ irr q rig
   rw [integralModel_iff_interval_traces ρ irr q]
   intro w' _ _ hw'
@@ -76,7 +86,7 @@ theorem integralModel_iff_short (irr : ρ.IsIrreducible)
         obtain ⟨u,hu,e⟩ := WordBound.repeat_word l m
         rw [← map_pow,← e]
         exact RankOneUpdate.trace_pair ρ p r prod u (fun g hg => cover g (hu g hg))
-      exact h l ⟨long,len,con,gen,⟨active,pair⟩,residual⟩ _ he
+      exact h l ⟨long,len,con,gen,⟨active,pair⟩,residual,pure,four⟩ _ he
     push Not at active
     obtain ⟨x,hx,hc⟩ := active
     rw [constant_word con hx hc,map_pow] at he

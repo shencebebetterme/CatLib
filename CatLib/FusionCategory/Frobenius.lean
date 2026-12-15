@@ -114,6 +114,7 @@ public import CatLib.FusionCategory.Frobenius.CharacterPlace
 public import CatLib.FusionCategory.Frobenius.CharacterTransfer
 public import CatLib.FusionCategory.Frobenius.ClearComparison
 public import CatLib.FusionCategory.Frobenius.ClearPoint
+public import CatLib.FusionCategory.Frobenius.CliffordDegree
 public import CatLib.FusionCategory.Frobenius.ClosedIntegral
 public import CatLib.FusionCategory.Frobenius.ClosedResidue
 public import CatLib.FusionCategory.Frobenius.CoefficientModule
@@ -336,6 +337,7 @@ public import CatLib.FusionCategory.Frobenius.FlattenSums
 public import CatLib.FusionCategory.Frobenius.FourAverage
 public import CatLib.FusionCategory.Frobenius.FourFrames
 public import CatLib.FusionCategory.Frobenius.FourMarks
+public import CatLib.FusionCategory.Frobenius.FourNonscalar
 public import CatLib.FusionCategory.Frobenius.FourPeriods
 public import CatLib.FusionCategory.Frobenius.FourReflections
 public import CatLib.FusionCategory.Frobenius.FourSection
@@ -608,6 +610,7 @@ public import CatLib.FusionCategory.Frobenius.OrbitConstant
 public import CatLib.FusionCategory.Frobenius.OrbitPolynomial
 public import CatLib.FusionCategory.Frobenius.OrderedBoundary
 public import CatLib.FusionCategory.Frobenius.OrderedChart
+public import CatLib.FusionCategory.Frobenius.OrderedConstituents
 public import CatLib.FusionCategory.Frobenius.OrderedEdge
 public import CatLib.FusionCategory.Frobenius.OrderedForms
 public import CatLib.FusionCategory.Frobenius.OrderedPeriods
@@ -732,6 +735,7 @@ public import CatLib.FusionCategory.Frobenius.RadialPolynomial
 public import CatLib.FusionCategory.Frobenius.QuasiTwists
 public import CatLib.FusionCategory.Frobenius.RankOneCycles
 public import CatLib.FusionCategory.Frobenius.RankOneModel
+public import CatLib.FusionCategory.Frobenius.RankThreeCentralizer
 public import CatLib.FusionCategory.Frobenius.RankThreeReflections
 public import CatLib.FusionCategory.Frobenius.RankTwoConfiguration
 public import CatLib.FusionCategory.Frobenius.RankTwoSpan
@@ -783,6 +787,7 @@ public import CatLib.FusionCategory.Frobenius.SignWitness
 public import CatLib.FusionCategory.Frobenius.SimpleChamber
 public import CatLib.FusionCategory.Frobenius.SimpleColors
 public import CatLib.FusionCategory.Frobenius.SimpleExpressions
+public import CatLib.FusionCategory.Frobenius.SimplePentagon
 public import CatLib.FusionCategory.Frobenius.SimpleRestriction
 public import CatLib.FusionCategory.Frobenius.SimpleSpectrum
 public import CatLib.FusionCategory.Frobenius.SimpleSplitting
