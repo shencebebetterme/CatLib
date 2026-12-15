@@ -31,11 +31,14 @@ variable {C M : Type*} [Category* C] [FusionCategory ℂ C]
     (norm : (∑ i : SimpleClass M, d i.rep ^ 2) = fusionGlobalFPDim (C := C) ℂ)
 
 omit [FiniteAbelianCategory ℂ M] [Nonempty (SimpleClass M)] in
-include hd ss in
-theorem dim_sum (Y : M) :
+include ss in
+/-- Evaluate an additive function by the multiplicities of simple quotients.
+This applies in particular to Hom dimensions after restriction of scalars. -/
+theorem sum_of_additive [LocallyFinite ℂ M]
+    (add : ∀ {X : M} {n : ℕ} {V : Fin n → M}, (X ≅ ⨁ V) → d X = ∑ j, d (V j)) (Y : M) :
     (∑ i : SimpleClass M, (Module.finrank ℂ (Y ⟶ i.rep) : ℝ) * d i.rep) = d Y := by
   obtain ⟨n,v,⟨e⟩⟩ := (ss Y).exists_rep_decomposition
-  rw [hd.sum e]
+  rw [add e]
   have h (i : SimpleClass M) : Module.finrank ℂ (Y ⟶ i.rep) =
       ∑ j, if v j = i then 1 else 0 := by
     rw [((Linear.homCongr ℂ e (Iso.refl _)).trans (homFromBiproductLinearEquiv ℂ _ _)).finrank_eq,
@@ -49,6 +52,12 @@ theorem dim_sum (Y : M) :
   simp_rw [h,Nat.cast_sum,Finset.sum_mul]
   rw [Finset.sum_comm]
   simp
+
+omit [FiniteAbelianCategory ℂ M] [Nonempty (SimpleClass M)] in
+include hd ss in
+theorem dim_sum (Y : M) :
+    (∑ i : SimpleClass M, (Module.finrank ℂ (Y ⟶ i.rep) : ℝ) * d i.rep) = d Y :=
+  sum_of_additive ss hd.sum Y
 
 variable {J : M} {H : M → C} (a : ∀ Y, ModuleInternalHom C J Y (H Y))
 
