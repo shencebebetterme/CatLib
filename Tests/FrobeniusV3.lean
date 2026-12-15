@@ -70,3 +70,42 @@ end
 #print axioms Palcoux.proposition83_generator
 #print axioms LocalBlock.restricted_transport_of_column
 #print axioms Palcoux.one_isaacs_of_references
+
+/-! ## Official v3, §§10 and 12 -/
+
+section
+variable {C : Type*} [Category.{0} C] [FusionCategory ℂ C]
+
+-- No pivotal, spherical, unitary or geometric hypotheses.
+example {A B : C} [MonObj A] [MonObj B] [ComonObj A] [ComonObj B]
+    (f : B ⟶ A) [IsMonHom f] [Mono f]
+    (a : Module.finrank ℂ (𝟙_ C ⟶ A) = 1) (b : Module.finrank ℂ (𝟙_ C ⟶ B) = 1)
+    (ha : IsFrobeniusAlgebraObject A) (hb : IsFrobeniusAlgebraObject B)
+    (small : fusionFPDim ℂ A / fusionFPDim ℂ B < 4) :
+    ∃ n : ℕ, 3 ≤ n ∧ fusionFPDim ℂ A / fusionFPDim ℂ B = 4 * Real.cos (Real.pi / n) ^ 2 :=
+  (theorem12_1 f a b ha hb).resolve_right small.not_ge
+
+variable [Fintype (SimpleClass C)]
+
+example (D E : ClosedSimpleClasses ℂ C) (X : C) [Simple X] :
+    IsIntegral ℤ (Local.fpMass (Local.doubleCoset D E X) / E.fpDim) :=
+  (Local.corollary10_6_fp D E X E (.inr rfl)).1
+
+example (E : ClosedSimpleClasses ℂ C) (h : 4 < E.fpIndex) (k : E.fpIndex < 5) :
+    E.fpIndex = 3 + Real.sqrt 3 := by
+  have ne : E ≠ ⊤ := fun e => by linarith [E.fpIndex_eq_one_iff.mpr e]
+  exact IndexDivisors.exceptional (Local.fpIndex_sub_one_mem E ne).1 h k (Local.fpIndex_isDNumber E)
+end
+
+#print axioms Local.corollary10_4
+#print axioms Local.corollary10_4_sum
+#print axioms Local.corollary10_6_fp
+#print axioms Local.corollary10_6_realization
+#print axioms Local.corollary10_9_fp
+#print axioms RestrictionIndex.spectrum
+#print axioms theorem12_1
+#print axioms realizedOverUnit_of_simple
+#print axioms theorem12_1_realization
+#print axioms frobenius_index_mem
+#print axioms normalizedMass_sum_mem
+#print axioms corollary12_2

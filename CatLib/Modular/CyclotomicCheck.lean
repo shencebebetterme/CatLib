@@ -128,7 +128,8 @@ private theorem excludes {q : ℂ} (hq : IsIntegral ℤ q) {p f : Coeff} (s t : 
   rw [mul_neg,div_coeff q m z h]
   simp [z,ev_plus,ev_times,hp,hf,ev]
 
-private theorem alternative {n : ℕ} {z : ℂ} (hn : 0 < n) (h : IsPrimitiveRoot z n) :
+/-- One of these three substitutions preserves the exact order of a root of unity. -/
+theorem primitive_alternative {n : ℕ} {z : ℂ} (hn : 0 < n) (h : IsPrimitiveRoot z n) :
     IsPrimitiveRoot (z^2) n ∨ IsPrimitiveRoot (-z) n ∨ IsPrimitiveRoot (-(z^2)) n := by
   rcases Nat.even_or_odd n with h₀|h₀
   · obtain ⟨m,hm⟩ := h₀
@@ -167,7 +168,7 @@ theorem nonvanishing {n : ℕ} {z : ℂ} (hn : 0 < n) (h : IsPrimitiveRoot z n) 
   have no (f : Coeff) (hc : CoprimeCheck p f) (he : ev z f = 0) : False := by
     obtain ⟨s,t,m,hm,hc⟩ := hc
     exact excludes hz s t m hm hc hp he
-  rcases alternative hn h with he|he|he
+  rcases primitive_alternative hn h with he|he|he
   · exact no _ hs ((ev_square z p).trans (conj _ he))
   · exact no _ hf ((ev_flip z p).trans (conj _ he))
   exact no _ hb ((ev_square z (flip p)).trans ((ev_flip _ p).trans (conj _ he)))

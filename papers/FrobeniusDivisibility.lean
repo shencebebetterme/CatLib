@@ -6,7 +6,7 @@ public import CatLib.FusionCategory.Frobenius
 
 The final section covers the revised Burciu–Palcoux–Shen manuscript (v3).
 The preceding sections follow [Burciu and Palcoux, Hexagon 2612.01644v2](https://hexagonmath.org/pdf/2612.01644v2).
-The geometric references [7], [15] and [16] in v2 correspond to [7], [14] and [15] in v3.
+The geometric references [7], [15] and [16] in v2 correspond to [12], [22] and [23] in the published v3.
 The namespace `Palcoux` is retained for compatibility.
 The conditional proof is `theorem11_full_of_references`. Its inputs
 include the geometric comparisons needed to express the references in
@@ -1705,5 +1705,28 @@ norms are independent of them.
 #check proposition83
 #check proposition83_generator
 #check LocalBlock.restricted_transport_of_column
+
+/-! ## Normalized masses and indices in the 44-page v3 -/
+
+#check IndexSpectrum.of_gram
+#check IndexSpectrum.jones
+#check Local.projected_isMonHom
+#check Local.corollary10_4
+#check Local.corollary10_4_sum
+#check Local.doubleCoset_indices
+#check Local.corollary10_6_fp
+#check Local.corollary10_6_realization
+#check Local.fpIndex_sub_one_mem
+#check IndexDivisors.exceptional
+#check Local.corollary10_9_fp
+#check simple_regular_of_connected_frobenius
+#check frobenius_of_simple_regular
+#check RestrictionIndex.spectrum
+#check theorem12_1
+#check realizedOverUnit_of_simple
+#check theorem12_1_realization
+#check normalizedMass_sum_mem
+#check frobenius_index_mem
+#check corollary12_2
 
 end CatLib.Frobenius.Palcoux

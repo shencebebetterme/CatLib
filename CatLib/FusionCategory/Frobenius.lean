@@ -253,6 +253,7 @@ public import CatLib.FusionCategory.Frobenius.DiskTurns
 public import CatLib.FusionCategory.Frobenius.DiskUnit
 public import CatLib.FusionCategory.Frobenius.DiskWordFaces
 public import CatLib.FusionCategory.Frobenius.DiskWordRelations
+public import CatLib.FusionCategory.Frobenius.DoubleCosetIndex
 public import CatLib.FusionCategory.Frobenius.DualBlock
 public import CatLib.FusionCategory.Frobenius.DualCoordinate
 public import CatLib.FusionCategory.Frobenius.DualDisk
@@ -320,6 +321,7 @@ public import CatLib.FusionCategory.Frobenius.FramedPeriods
 public import CatLib.FusionCategory.Frobenius.FramedPullback
 public import CatLib.FusionCategory.Frobenius.FramedSlots
 public import CatLib.FusionCategory.Frobenius.FramedWords
+public import CatLib.FusionCategory.Frobenius.FrobeniusIndex
 public import CatLib.FusionCategory.Frobenius.FrontContraction
 public import CatLib.FusionCategory.Frobenius.FrontSection
 public import CatLib.FusionCategory.Frobenius.FrontStrand
@@ -365,6 +367,11 @@ public import CatLib.FusionCategory.Frobenius.IndPair
 public import CatLib.FusionCategory.Frobenius.IndTrace
 public import CatLib.FusionCategory.Frobenius.IndTwist
 public import CatLib.FusionCategory.Frobenius.IndUnitPart
+public import CatLib.FusionCategory.Frobenius.IndexArithmetic
+public import CatLib.FusionCategory.Frobenius.IndexClosure
+public import CatLib.FusionCategory.Frobenius.IndexDivisors
+public import CatLib.FusionCategory.Frobenius.IndexRealization
+public import CatLib.FusionCategory.Frobenius.IndexSpectrum
 public import CatLib.FusionCategory.Frobenius.InertiaPrimitive
 public import CatLib.FusionCategory.Frobenius.IntegralMinor
 public import CatLib.FusionCategory.Frobenius.IntegralPolarization
@@ -465,6 +472,7 @@ public import CatLib.FusionCategory.Frobenius.LocalConstruction
 public import CatLib.FusionCategory.Frobenius.LocalCoset
 public import CatLib.FusionCategory.Frobenius.LocalCycles
 public import CatLib.FusionCategory.Frobenius.LocalDivisibility
+public import CatLib.FusionCategory.Frobenius.LocalIndex
 public import CatLib.FusionCategory.Frobenius.LocalInternalEnd
 public import CatLib.FusionCategory.Frobenius.LocalLift
 public import CatLib.FusionCategory.Frobenius.LocalMatrices
@@ -650,6 +658,7 @@ public import CatLib.FusionCategory.Frobenius.RecoupledPivot
 public import CatLib.FusionCategory.Frobenius.ReferenceReduction
 public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
+public import CatLib.FusionCategory.Frobenius.RestrictionIndex
 public import CatLib.FusionCategory.Frobenius.ReversePeriods
 public import CatLib.FusionCategory.Frobenius.RibbonPairings
 public import CatLib.FusionCategory.Frobenius.RibbonRealization
@@ -678,6 +687,7 @@ public import CatLib.FusionCategory.Frobenius.SlotBundles
 public import CatLib.FusionCategory.Frobenius.SlotFrames
 public import CatLib.FusionCategory.Frobenius.SlotGauge
 public import CatLib.FusionCategory.Frobenius.SlotPaths
+public import CatLib.FusionCategory.Frobenius.SmallSubcategoryIndex
 public import CatLib.FusionCategory.Frobenius.SmallTwist
 public import CatLib.FusionCategory.Frobenius.SourceBasis
 public import CatLib.FusionCategory.Frobenius.SourceMark
@@ -818,6 +828,9 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   `Frobenius.Palcoux.corollary92` proves the equivalence in §9.3.
 * `Frobenius.Local.theorem1_4_of_references` and
   `Frobenius.Palcoux.corollary102_of_references` give the local results in §10.2.
+* `Frobenius.Local.corollary10_4_sum` and `Frobenius.Local.corollary10_6_fp`
+  give the small-index restriction for components and double cosets in v3.
+  `Frobenius.theorem12_1` proves it for connected Frobenius algebras.
 
 The source reader is `papers.FrobeniusDivisibility`.
 -/
