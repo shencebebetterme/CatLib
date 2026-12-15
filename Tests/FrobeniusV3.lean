@@ -78,6 +78,10 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms External.Chord.WindowWitness.two_arcs
 #print axioms External.Chord.WindowWitness.diagonal_rank
 #print axioms External.Chord.joint_of_diagonal
+#print axioms External.Chord.WindowWitness.moves_neighbors
+#print axioms External.Chord.WindowWitness.products
+#print axioms External.Chord.CyclicFive.projected_product
+#print axioms External.Chord.joint_of_thin_neighbors
 #print axioms External.OrderedFormsAt.rank_five
 #print axioms External.AffineImage.full_support
 #print axioms External.AffineImage.centralizer_trivial

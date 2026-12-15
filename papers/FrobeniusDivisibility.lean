@@ -55,13 +55,13 @@ The chamber input tests the primitive equations on simple summands.
 Independent boundary tests in rank d require 6 ≤ s ≤ d active marks.
 Consequently ordered forms suffice through coefficient rank five.
 Nested cuts give the stronger bound 2s ≤ d+6.
-On every six consecutive marks numbered locally from 0 to 5,
-at least one of the twists 03, 13, 24, 25 must have fixed-space
+On any four consecutive marks, at least one of the two
+crossing short twists must have fixed-space
 codimension at least two.
 For any subset T, the joint fixed space has dimension at least
 s − |T| − 1. Every diagonal twist fixes at least 2s − 8 dimensions.
-The two diagonals on every four consecutive active marks must act by
-noncommuting operators. Both inputs
+Each of these twists must move the fixed space of the other.
+Both inputs
 start at level three. Boundary detection reduces the splitting input
 to three strands in modular centers of twist level at least five.
 Both the braided base and its center lie outside the group-theoretical
@@ -1486,6 +1486,10 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Chord.WindowWitness.two_arcs
 #check External.Chord.WindowWitness.diagonal_rank
 #check External.Chord.joint_of_diagonal
+#check External.Chord.WindowWitness.moves_neighbors
+#check External.Chord.WindowWitness.products
+#check External.Chord.CyclicFive.projected_product
+#check External.Chord.joint_of_thin_neighbors
 #check External.OrderedFormsAt.rank_five
 #check External.AffineImage.full_support
 #check External.AffineImage.centralizer_trivial

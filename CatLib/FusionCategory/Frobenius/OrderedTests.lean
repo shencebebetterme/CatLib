@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Frobenius.PacketCodimension
 public import CatLib.FusionCategory.Frobenius.SimpleChamber
 public import CatLib.FusionCategory.Frobenius.SmallComparisons
 public import CatLib.FusionCategory.Frobenius.DiagonalRank
+public import CatLib.FusionCategory.Frobenius.ThinNeighbors
 
 /-! # Joint reduction of the two ordered inputs -/
 
@@ -53,11 +54,11 @@ def RemainingBoundary (n r : ℕ) : Prop :=
   ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
     ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
       B.ρ.IsIrreducible → 2 * S.card ≤ finrank ℂ B + 6 →
-      Chord.Neighbors B.ρ.toHomUnits →
+      Chord.MovesNeighbors B.ρ →
       (∀ T ⊆ S, S.card ≤ T.card + finrank ℂ (fixedOnMarks B T) + 1) →
       (∀ a b : S, 2*S.card + finrank ℂ (LinearMap.range (B.ρ (Chord.bothEnds n r a b) - 1))
         ≤ finrank ℂ B + 8) →
-      Chord.LargeWindow B.ρ →
+      Chord.LargeNeighbors B.ρ →
         JointOn (fun f : OrderedFace n S => (f.cut r).subtype) B
 
 theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
@@ -81,13 +82,12 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
   by_cases le : 2 * S.card ≤ Module.finrank ℂ B + 6
   · intro b hb
     by_contra bad
-    have near := Chord.boundary_neighbors B (by omega) ok (by omega) irr b hb bad
     choose x hx using Chord.omitted B b ok (by omega) hb
     have w : Chord.WindowWitness B b x := ⟨by omega,ok,by omega,irr,hb,bad,hx⟩
-    exact bad (d n r (by omega) hr S ok lt B irr le near
+    exact bad (d n r (by omega) hr S ok lt B irr le w.moves_neighbors
       (Chord.fixed_bound B (by omega) ok lt irr b hb bad)
       (w.diagonal_rank lt le)
-      (Chord.largeWindow_of_failure (by omega) ok (by omega) irr hb bad) b hb)
+      w.large_neighbors b hb)
   exact boundary_intervals (by omega) ok lt (not_le.mp le) B rfl inferInstance
 
 end CatLib.Frobenius.External

@@ -663,6 +663,7 @@ public import CatLib.FusionCategory.Frobenius.MotionRank
 public import CatLib.FusionCategory.Frobenius.MotionTransport
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.NaturalPeriod
+public import CatLib.FusionCategory.Frobenius.NeighborProducts
 public import CatLib.FusionCategory.Frobenius.NeighborTwists
 public import CatLib.FusionCategory.Frobenius.NilpotentBraids
 public import CatLib.FusionCategory.Frobenius.NilpotentConnection
@@ -994,6 +995,7 @@ public import CatLib.FusionCategory.Frobenius.TensorPartner
 public import CatLib.FusionCategory.Frobenius.TensorPorts
 public import CatLib.FusionCategory.Frobenius.TensorSemisimple
 public import CatLib.FusionCategory.Frobenius.TensorStages
+public import CatLib.FusionCategory.Frobenius.ThinNeighbors
 public import CatLib.FusionCategory.Frobenius.ThinPentagon
 public import CatLib.FusionCategory.Frobenius.ThinWindow
 public import CatLib.FusionCategory.Frobenius.ThreeActions
