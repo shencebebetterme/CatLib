@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Frobenius.CenterSplitting
+public import CatLib.FusionCategory.Frobenius.ProjectiveTriangle
 public import CatLib.FusionCategory.Frobenius.RemainingBraids
 public import CatLib.FusionCategory.Sphericalization.PositivePivot
 
@@ -37,7 +38,7 @@ def RemainingCenterBraids : Prop :=
     ¬ IsGroupTheoreticalFusion ℂ C → ¬ IsNilpotentFusion C →
     5 ≤ ribbonTwistLevel (ribbonCenterOfSpherical ℂ p hs) →
     ¬ IsGroupTheoreticalFusion ℂ (Center C) → ¬ IsNilpotentFusion (Center C) →
-    ThreeSplitting (Center C)
+    RemainingBlockTraces (Center C)
 
 variable (inj : OrderedBoundary) (h : RemainingCenterBraids)
     {C : Type 1} [Category.{0} C] [BraidedFusionCategory ℂ C]
@@ -59,7 +60,8 @@ private theorem descend_center [Fintype (SimpleClass C)] (p : PivotalStructure C
   by_cases t : IsNilpotentFusion (Center C)
   · exact nilpotent_pure_splitting t
   rcases le_or_gt 5 (ribbonTwistLevel r) with hi|lo
-  · exact (pure_iff_three _ r inj.colored).mpr (h C p hs base cen gt nil hi g t)
+  · exact (pure_iff_three _ r inj.colored).mpr
+      ((three_iff_remaining_traces r).mpr (h C p hs base cen gt nil hi g t))
   exact pure_through_four r (centerRibbon_isModular p hs) (by omega)
 
 include inj h in
@@ -95,7 +97,9 @@ include inj in
 theorem pureBraids_iff_remaining_centers : PureBraids ↔ RemainingCenterBraids := by
   constructor
   · intro b C _ _ _ p hs
-    exact fun _ _ _ _ _ _ _ X S _ => b (Center C) X S 3
+    let := SimpleClass.fintype ℂ (Center C)
+    exact fun _ _ _ _ _ _ _ => (three_iff_remaining_traces (ribbonCenterOfSpherical ℂ p hs)).mp
+      (fun X S _ => b (Center C) X S 3)
   intro t
   apply pureBraids_iff_modular.mpr
   intro M _ _ r _ X S _ n _

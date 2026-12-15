@@ -47,6 +47,7 @@ public import CatLib.FusionCategory.Frobenius.BendTensor
 public import CatLib.FusionCategory.Frobenius.BlockAlignment
 public import CatLib.FusionCategory.Frobenius.BlockInduction
 public import CatLib.FusionCategory.Frobenius.BlockPass
+public import CatLib.FusionCategory.Frobenius.BlockTraces
 public import CatLib.FusionCategory.Frobenius.BoundaryInterpretation
 public import CatLib.FusionCategory.Frobenius.BoundaryNeighbors
 public import CatLib.FusionCategory.Frobenius.BoundaryRank
@@ -802,6 +803,7 @@ public import CatLib.FusionCategory.Frobenius.ProjectiveCover
 public import CatLib.FusionCategory.Frobenius.ProjectiveModel
 public import CatLib.FusionCategory.Frobenius.ProjectivePentagon
 public import CatLib.FusionCategory.Frobenius.ProjectiveScalar
+public import CatLib.FusionCategory.Frobenius.ProjectiveTriangle
 public import CatLib.FusionCategory.Frobenius.ProperCuts
 public import CatLib.FusionCategory.Frobenius.Proposition41
 public import CatLib.FusionCategory.Frobenius.PullCoherence
@@ -879,6 +881,7 @@ public import CatLib.FusionCategory.Frobenius.SeparateColumns
 public import CatLib.FusionCategory.Frobenius.SeparateRows
 public import CatLib.FusionCategory.Frobenius.ShiftedCycles
 public import CatLib.FusionCategory.Frobenius.ShiftedTraces
+public import CatLib.FusionCategory.Frobenius.ShortSpan
 public import CatLib.FusionCategory.Frobenius.SignMoves
 public import CatLib.FusionCategory.Frobenius.SignRules
 public import CatLib.FusionCategory.Frobenius.SignWitness
@@ -919,6 +922,7 @@ public import CatLib.FusionCategory.Frobenius.SphereGroup
 public import CatLib.FusionCategory.Frobenius.SphereSpectrum
 public import CatLib.FusionCategory.Frobenius.SphereTwist
 public import CatLib.FusionCategory.Frobenius.SphericalPlace
+public import CatLib.FusionCategory.Frobenius.SphericalTriangle
 public import CatLib.FusionCategory.Frobenius.StageWords
 public import CatLib.FusionCategory.Frobenius.StandardCyclic
 public import CatLib.FusionCategory.Frobenius.StandardInput
@@ -975,6 +979,7 @@ public import CatLib.FusionCategory.Frobenius.TraceCriteria
 public import CatLib.FusionCategory.Frobenius.TraceDenominators
 public import CatLib.FusionCategory.Frobenius.TraceFreeRigidity
 public import CatLib.FusionCategory.Frobenius.TraceInsertion
+public import CatLib.FusionCategory.Frobenius.TraceSplitting
 public import CatLib.FusionCategory.Frobenius.TracedBraids
 public import CatLib.FusionCategory.Frobenius.TransverseTriangle
 public import CatLib.FusionCategory.Frobenius.TreeBasis

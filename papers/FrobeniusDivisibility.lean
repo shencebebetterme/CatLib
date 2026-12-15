@@ -56,7 +56,10 @@ start at level three. Boundary detection reduces the splitting input
 to three strands in modular centers of twist level at least five.
 Both the braided base and its center lie outside the group-theoretical
 and nilpotent classes. In the weakly integral case only integral
-categories are needed. -/
+categories are needed. On each reducible four-label block of dimension d,
+test the trace pairing on positive words shorter than d² in the two
+adjacent pair twists. Projectively commuting pairs and spherical
+triangle groups are already handled. -/
 theorem theorem11_standard_of_remaining
     (eg : Sphere.PeriodicLocalBounds)
     (three : RemainingCenterBraids) (sec : ∀ r, 3 ≤ r → SimpleChambers r)
@@ -1483,6 +1486,14 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check Disk.Slots.pure_of_integral_part
 #check External.RemainingCenterBraids.integral
 #check External.RemainingCenterBraids.weak
+#check semisimple_iff_trace_separates
+#check ShortSpan.full
+#check ShortSpan.semisimple_iff
+#check Disk.Slots.triple_words_finite
+#check Disk.Slots.three_iff_traces
+#check SphericalTriangle.finite_small
+#check Disk.Slots.split_small_block
+#check Disk.Slots.three_iff_remaining_traces
 #check External.pureBraids_iff_remaining_centers
 #check Palcoux.proposition41_of_modular_pure
 #check Palcoux.proposition41_unitary

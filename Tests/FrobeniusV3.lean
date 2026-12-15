@@ -325,6 +325,14 @@ example {I : Type 1} {n : ℕ} (w : Fin n → I)
 #print axioms Disk.Slots.pure_of_integral_part
 #print axioms External.RemainingCenterBraids.integral
 #print axioms External.RemainingCenterBraids.weak
+#print axioms semisimple_iff_trace_separates
+#print axioms ShortSpan.full
+#print axioms ShortSpan.semisimple_iff
+#print axioms Disk.Slots.triple_words_finite
+#print axioms Disk.Slots.three_iff_traces
+#print axioms SphericalTriangle.finite_small
+#print axioms Disk.Slots.split_small_block
+#print axioms Disk.Slots.three_iff_remaining_traces
 #print axioms External.pureBraids_iff_remaining_centers
 #print axioms External.ModularPureBraids.splitting
 #print axioms Palcoux.proposition41_of_modular_pure
