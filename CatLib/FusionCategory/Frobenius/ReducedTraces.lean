@@ -29,7 +29,7 @@ def NeedsTrace (l : List (stabilizer w)) : Prop :=
   ¬ ∃ x ∈ intervalGenerators w, ∃ y ∈ intervalGenerators w,
     (∀ g ∈ l, g = x ∨ g = y) ∧ Periodic ρ x ∧ ScalarPlusRankOne (ρ y)
 
-private theorem constant_word {G : Type} [Group G] {l : List G} (con : ConnectedSupport l)
+theorem constant_word {G : Type} [Group G] {l : List G} (con : ConnectedSupport l)
     {x} (hx : x ∈ l) (comm : ∀ y ∈ l, Commute x y) : l.prod = x^l.length := by
   have eq (g) (hg : g ∈ l) : g = x := by
     by_contra ne

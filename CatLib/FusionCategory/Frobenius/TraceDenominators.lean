@@ -37,7 +37,7 @@ theorem traceField_nonempty [Group.FG G] [ρ.IsSemisimpleRepresentation]
   obtain ⟨K,nf,d,hd,h⟩ := Constituent.character_denominators ρ alg
   exact ⟨⟨K,nf,d,hd,fun g => (h g).1,fun g => (h g).2⟩⟩
 
-private theorem trace_of_multiple (T : End ℂ V) (c : ℂ) (ne : c ≠ 0)
+theorem trace_of_multiple (T : End ℂ V) (c : ℂ) (ne : c ≠ 0)
     (int : ∀ m : ℕ, IsIntegral ℤ (c * LinearMap.trace ℂ V (T^m))) :
     IsIntegral ℤ (LinearMap.trace ℂ V T) := by
   suffices ∀ x, T.HasEigenvalue x → IsIntegral ℤ x by

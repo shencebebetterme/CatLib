@@ -37,7 +37,7 @@ theorem theorem11_standard_of_references (eg : External.EsnaultGroechenig)
 open External in
 /-- The arithmetic input bounds traces of powers at finitely many primes,
 with a multiplier for each prime and word. It tests positive interval words with
-connected support in rank at least three on at least four strands,
+connected support of lengths 3 through d² in rank d ≥ 3 on at least four strands,
 excluding pairs covered by the rank-one perturbation argument.
 The chamber input tests the primitive equations on simple summands.
 Independent boundary tests in rank d require 6 ≤ s ≤ 2d active marks and
@@ -1483,6 +1483,13 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.TraceField.finite
 #check External.TraceField.outside
 #check External.TraceField.integral_of_bounded
+#check WordBound.independent
+#check WordBound.power_bound
+#check WordBound.uniform
+#check WordBound.trace_of_short
+#check WordBound.trace_of_short_connected
+#check External.testWords_finite
+#check External.integralModel_iff_short
 #check External.integralModel_iff_local
 #check External.esnaultGroechenig_of_local
 #check Sphere.configuration_iff_local

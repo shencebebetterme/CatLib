@@ -109,6 +109,13 @@ example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S
 #print axioms External.TraceField.finite
 #print axioms External.TraceField.outside
 #print axioms External.TraceField.integral_of_bounded
+#print axioms WordBound.independent
+#print axioms WordBound.power_bound
+#print axioms WordBound.uniform
+#print axioms WordBound.trace_of_short
+#print axioms WordBound.trace_of_short_connected
+#print axioms External.testWords_finite
+#print axioms External.integralModel_iff_short
 #print axioms External.integralModel_iff_local
 #print axioms External.esnaultGroechenig_of_local
 #print axioms Sphere.configuration_iff_local

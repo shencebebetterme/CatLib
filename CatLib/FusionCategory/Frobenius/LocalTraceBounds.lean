@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Frobenius.AlgebraicCharacter
+public import CatLib.FusionCategory.Frobenius.FiniteCharacterTest
 public import CatLib.FusionCategory.Frobenius.RigidTriple
 public import CatLib.FusionCategory.Frobenius.TraceDenominators
 public import Mathlib.GroupTheory.Schreier
@@ -31,23 +32,86 @@ theorem configuration_trace_field (irr : ρ.IsIrreducible)
   have := stabilizer_fg w
   exact traceField_nonempty ρ (algebraic_character ρ q rig)
 
+/-- Only the indicated finite set of interval words needs a spectral test. -/
+def testWords : Set (List (stabilizer w)) :=
+  {l | 3 ≤ l.length ∧ l.length ≤ (finrank ℂ V)^2 ∧ ConnectedSupport l ∧
+    (∀ g ∈ l, g ∈ intervalGenerators w) ∧ NeedsTrace ρ l}
+
+omit [FiniteDimensional ℂ V] in
+theorem testWords_finite : (testWords ρ).Finite := by
+  have h := intervalGenerators_finite w
+  apply (WordBound.bounded_words h.toFinset ((finrank ℂ V)^2+1)).subset
+  exact fun l hl => ⟨fun g hg => h.mem_toFinset.mpr (hl.2.2.2.1 g hg),
+    Nat.lt_succ_of_le hl.2.1⟩
+
+def ShortIntervalSpectrum : Prop :=
+  ∀ l ∈ testWords ρ, ∀ μ, End.HasEigenvalue (ρ l.prod) μ → IsIntegral ℤ μ
+
+theorem integralModel_iff_short (irr : ρ.IsIrreducible)
+    (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
+    (rig : Parabolic (twists (stabilizer w)) (Rep.of (ρ.linHom ρ))) :
+    IntegralModel ρ ↔ ShortIntervalSpectrum ρ := by
+  refine ⟨fun h l _ μ he => isIntegral_eigenvalue_of_integral_traces (ρ l.prod)
+    (fun m _ => by rw [← map_pow]; exact h.stableSpan.character _) he,?_⟩
+  intro h
+  obtain ⟨F⟩ := configuration_trace_field ρ irr q rig
+  rw [integralModel_iff_interval_traces ρ irr q]
+  intro w' _ _ hw'
+  refine WordBound.trace_of_short_connected ρ F _ ?_ w' hw'
+  intro l gen con len μ he
+  by_cases long : 3 ≤ l.length
+  · by_cases active : ∀ x ∈ l, ∃ y ∈ l, ¬ Commute x y
+    · by_cases pair : ∃ x ∈ intervalGenerators w, ∃ y ∈ intervalGenerators w,
+          (∀ g ∈ l, g = x ∨ g = y) ∧ Periodic ρ x ∧ RankOneUpdate.ScalarPlusRankOne (ρ y)
+      · obtain ⟨x,hx,y,hy,cover,p,r⟩ := pair
+        have prod := quasi_product q (intervalGenerators_pair w hx hy)
+        apply isIntegral_eigenvalue_of_integral_traces _ _ he
+        intro m _
+        obtain ⟨u,hu,e⟩ := WordBound.repeat_word l m
+        rw [← map_pow,← e]
+        exact RankOneUpdate.trace_pair ρ p r prod u (fun g hg => cover g (hu g hg))
+      exact h l ⟨long,len,con,gen,active,pair⟩ _ he
+    push Not at active
+    obtain ⟨x,hx,hc⟩ := active
+    rw [constant_word con hx hc,map_pow] at he
+    apply isIntegral_eigenvalue_of_integral_traces _ _ he
+    intro m _
+    rw [← pow_mul]
+    exact trace_pow_isIntegral_of_integral_eigenvalues _
+      (fun _ => (q x (intervalGenerators_twist w (gen x hx))).integral) _
+  rcases l with _|⟨x,_|⟨y,_|⟨z,l⟩⟩⟩
+  · apply isIntegral_eigenvalue_of_integral_traces _ _ he
+    intro m _
+    simp only [List.prod_nil,map_one,one_pow,LinearMap.trace_one]
+    exact isIntegral_natCast _
+  · rw [List.prod_singleton] at he
+    exact (q x (intervalGenerators_twist w (gen x (by simp)))).integral he
+  · rw [List.prod_cons,List.prod_singleton] at he
+    exact (quasi_product q (intervalGenerators_pair w (gen x (by simp)) (gen y (by simp)))).integral he
+  exact False.elim (long (by simp))
+
 /-- For each remaining word and prime, one multiplier clears the
 denominators of the traces of every power of that word. -/
 def LocalTraceBounds : Prop :=
-  ∀ F : TraceField ρ, ∀ l : List (stabilizer w), 3 ≤ l.length → ConnectedSupport l →
-    (∀ g ∈ l, g ∈ intervalGenerators w) → NeedsTrace ρ l →
-      ∀ v ∈ F.primes, F.BoundedAt l.prod v
+  ∀ F : TraceField ρ, ∀ l ∈ testWords ρ, ∀ v ∈ F.primes, F.BoundedAt l.prod v
 
 theorem integralModel_iff_local (irr : ρ.IsIrreducible)
     (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
     (rig : Parabolic (twists (stabilizer w)) (Rep.of (ρ.linHom ρ))) :
     IntegralModel ρ ↔ LocalTraceBounds ρ := by
-  refine ⟨fun h F l _ _ _ _ v _ => F.bounded_of_integral
+  refine ⟨fun h F l _ v _ => F.bounded_of_integral
     (fun _ => StableSpan.character h.stableSpan _) v,?_⟩
   intro h
   obtain ⟨F⟩ := configuration_trace_field ρ irr q rig
-  rw [integralModel_iff_interval_traces ρ irr q,interval_traces_iff_reduced ρ q]
-  exact fun l le c gen need => F.integral_of_bounded _ (h F l le c gen need)
+  rw [integralModel_iff_short ρ irr q rig]
+  intro l hl μ he
+  apply isIntegral_eigenvalue_of_integral_traces _ _ he
+  intro m _
+  rw [← map_pow]
+  apply F.integral_of_bounded
+  intro v hv
+  obtain ⟨a,ha,bound⟩ := h F l hl v hv
+  exact ⟨a,ha,fun t => by rw [← pow_mul]; exact bound _⟩
 
 /-- The quasi-unipotent version suffices for the original external input. -/
 def QuasiLocalBounds : Prop :=

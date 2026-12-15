@@ -306,6 +306,7 @@ public import CatLib.FusionCategory.Frobenius.FiniteAlgebraCrossing
 public import CatLib.FusionCategory.Frobenius.FiniteBasis
 public import CatLib.FusionCategory.Frobenius.FiniteBicommutant
 public import CatLib.FusionCategory.Frobenius.FiniteBimodule
+public import CatLib.FusionCategory.Frobenius.FiniteCharacterTest
 public import CatLib.FusionCategory.Frobenius.FiniteDerived
 public import CatLib.FusionCategory.Frobenius.FiniteDiagrams
 public import CatLib.FusionCategory.Frobenius.FiniteFiberAlgebraic
@@ -747,6 +748,7 @@ public import CatLib.FusionCategory.Frobenius.RegularArithmetic
 public import CatLib.FusionCategory.Frobenius.RegularCoordinates
 public import CatLib.FusionCategory.Frobenius.RegularInduction
 public import CatLib.FusionCategory.Frobenius.RepeatedColor
+public import CatLib.FusionCategory.Frobenius.RepeatedWindows
 public import CatLib.FusionCategory.Frobenius.ResidualBlock
 public import CatLib.FusionCategory.Frobenius.ResidualCommute
 public import CatLib.FusionCategory.Frobenius.RestrictionIndex
@@ -905,6 +907,7 @@ public import CatLib.FusionCategory.Frobenius.ValuedOrbit
 public import CatLib.FusionCategory.Frobenius.ValuedRational
 public import CatLib.FusionCategory.Frobenius.ValuedSpecialization
 public import CatLib.FusionCategory.Frobenius.ValuedUltrapower
+public import CatLib.FusionCategory.Frobenius.ValuedWindows
 public import CatLib.FusionCategory.Frobenius.WordAttachment
 public import CatLib.FusionCategory.Frobenius.WordBall
 public import CatLib.FusionCategory.Frobenius.WordContext
@@ -919,6 +922,7 @@ public import CatLib.FusionCategory.Frobenius.WordPartner
 public import CatLib.FusionCategory.Frobenius.WordPlace
 public import CatLib.FusionCategory.Frobenius.WordSamples
 public import CatLib.FusionCategory.Frobenius.WordSlots
+public import CatLib.FusionCategory.Frobenius.WordSpectrum
 public import CatLib.FusionCategory.Frobenius.WordSums
 public import CatLib.NumberTheory.UltrametricDeterminant
 
