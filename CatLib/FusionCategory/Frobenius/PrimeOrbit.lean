@@ -102,6 +102,31 @@ theorem coordinate_spaces {ι : Type} (e : Basis ι ℂ V) (a : ℂ) :
   exact by_contra fun nz => ne (mul_right_cancel₀ nz u.symm)
 
 include irr prime in
+theorem orbit_of_subspace (P : Submodule ℂ V) (nz : P ≠ ⊥) (pr : P ≠ ⊤)
+    (finite : (Set.range fun k => P.map (ρ k)).Finite) : FiniteLineOrbit ρ := by
+  let L := Set.range fun k => P.map (ρ k)
+  change L.Finite at finite
+  have stable (k : G) (_ : k ∈ (Set.univ : Set G)) : ∀ U ∈ L, U.map (ρ k) ∈ L := by
+    rintro _ ⟨x,rfl⟩
+    exact ⟨k*x,by dsimp only; rw [← Submodule.map_comp,map_mul]; rfl⟩
+  let := finite.to_subtype
+  obtain ⟨q,hq⟩ := finite_permutation ρ _ Subgroup.closure_univ L finite stable
+  have mem : P ∈ L := ⟨1,by dsimp only; rw [map_one]; exact Submodule.map_id _⟩
+  let U : Subrepresentation (ρ.comp q.ker.subtype) := {
+    toSubmodule := P
+    apply_mem_toSubmodule := by
+      intro h w hw
+      change ρ h.val w ∈ P
+      exact hq _ h.property P mem ▸ (show ρ h.val w ∈ P.map (ρ h.val) from ⟨w,hw,rfl⟩) }
+  have reducible : ¬ Representation.IsIrreducible (ρ.comp q.ker.subtype) := by
+    intro _
+    rcases eq_bot_or_eq_top U with h|h
+    · exact nz (congrArg Subrepresentation.toSubmodule h)
+    exact pr (congrArg Subrepresentation.toSubmodule h)
+  obtain ⟨x,nx,hx⟩ := normal_line ρ irr prime q.ker reducible
+  exact line_orbit ρ q x nx hx
+
+include irr prime in
 theorem orbit_of_normal (red : ¬ Representation.IsIrreducible (ρ.comp N.subtype))
     {g : G} (hg : g ∈ N) (ns : ¬ Scalar (ρ g)) : FiniteLineOrbit ρ := by
   let := Module.nontrivial_of_finrank_pos prime.pos
@@ -126,25 +151,7 @@ theorem orbit_of_normal (red : ¬ Representation.IsIrreducible (ρ.comp N.subtyp
     · rw [← End.mul_apply,← map_mul,show g*k⁻¹ = k⁻¹*(k*g*k⁻¹) by group,
         map_mul,End.mul_apply,End.mem_eigenspace_iff.mp hx,map_smul]
     rw [← End.mul_apply,← map_mul,mul_inv_cancel,map_one,End.one_apply]
-  have stable (k : G) (_ : k ∈ (Set.univ : Set G)) : ∀ U ∈ L, U.map (ρ k) ∈ L := by
-    rintro _ ⟨x,rfl⟩
-    exact ⟨k*x,by dsimp only; rw [← Submodule.map_comp,map_mul]; rfl⟩
-  let := finite.to_subtype
-  obtain ⟨q,hq⟩ := finite_permutation ρ _ Subgroup.closure_univ L finite stable
-  have mem : P ∈ L := ⟨1,by dsimp only; rw [map_one]; exact Submodule.map_id _⟩
-  let U : Subrepresentation (ρ.comp q.ker.subtype) := {
-    toSubmodule := P
-    apply_mem_toSubmodule := by
-      intro h w hw
-      change ρ h.val w ∈ P
-      exact hq _ h.property P mem ▸ (show ρ h.val w ∈ P.map (ρ h.val) from ⟨w,hw,rfl⟩) }
-  have reducible : ¬ Representation.IsIrreducible (ρ.comp q.ker.subtype) := by
-    intro _
-    rcases eq_bot_or_eq_top U with h|h
-    · exact ha (congrArg Subrepresentation.toSubmodule h)
-    exact proper_eigen ns a (congrArg Subrepresentation.toSubmodule h)
-  obtain ⟨x,nx,hx⟩ := normal_line ρ irr prime q.ker reducible
-  exact line_orbit ρ q x nx hx
+  exact orbit_of_subspace ρ irr prime P ha (proper_eigen ns a) finite
 
 end Diagonal
 
