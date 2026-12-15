@@ -7,6 +7,7 @@ public import CatLib.FusionCategory.Morita
 public import CatLib.FusionCategory.Condensation
 public import CatLib.FusionCategory.Pointed
 public import CatLib.FusionCategory.FibonacciAction
+public import CatLib.FusionCategory.GeneratorInterchange.Extension
 public import CatLib.FusionCategory.Fibonacci.Normalize
 public import CatLib.FusionCategory.Fibonacci.Digon
 public import CatLib.FusionCategory.Fibonacci.Square

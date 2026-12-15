@@ -34,6 +34,8 @@ public import papers.MoritaClassification.Adjacent.TwistedGramObstruction
 public import papers.MoritaClassification.Adjacent.TwistedTrace
 public import papers.MoritaClassification.Ten.Existence
 public import papers.MoritaClassification.Principal
+public import papers.MoritaClassification.Adjacent.Recognition
+public import papers.MoritaClassification.PrincipalComparison
 public import papers.MoritaClassification.MinimumAlgebra
 public import papers.MoritaClassification.ModuleRanks
 public import papers.MoritaClassification.Obstructions
@@ -277,7 +279,20 @@ namespace CatLib.MoritaClassification
 #check Principal.rank
 #check Principal.odd_rank
 #check Principal.dual_seven
+#check Principal.column
+#check Principal.noncommuting
+#check Principal.seven
+#check Principal.dim
+#check Principal.index
+#check Principal.largest
+#check Principal.fifth
+#check Principal.classification
+#check Principal.comparison
 #check HeckeRules.reversing
+#check GeneratorInterchange.monoidal
+#check HeckeRules.equivalence_of_presentations
+#check HeckeRules.equivalence_of_positive
+#check HeckeRules.reversing_of_positive
 #check HeckeRules.trivial_identity
 #check HeckeRules.reversing_involution
 #check Diagram.ExtensionData.toCenter
