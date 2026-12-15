@@ -14,6 +14,24 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
     External.orderedBoundary_small n (by decide) le_rfl⟩
 
 #print axioms Hodge.fourForms_nonempty
+#print axioms Hodge.onEdge_iff
+#print axioms Hodge.compatible_iff
+#print axioms Hodge.FourForms.edge_pair
+#print axioms Hodge.compatible_of_no_fixed_corner
+#print axioms Hodge.compatible_iff_simple
+#print axioms External.Five.joint
+#print axioms External.ordered_inputs_iff
+
+example {r : ℕ} (forms : External.OrderedFormsAt r) : External.OrderedBoundaryAt 5 r :=
+  forms.boundary_five
+
+example {n r : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
+    (hr : 0 < r) (S : Hodge.FourForms V r)
+    (ρ : Representation ℂ (Sphere.Ordered r n) V) (p : Hodge.Packets n)
+    (ss : Hodge.EdgeSemisimple ρ p) (none : ¬ Hodge.FixedCorner ρ p) :
+    Hodge.Compatible S ρ p :=
+  Hodge.compatible_of_no_fixed_corner S ρ p hr ss none
+
 #print axioms Sphere.finite_ordered
 #print axioms External.orderedForms_iff
 #print axioms External.orderedBoundary_iff

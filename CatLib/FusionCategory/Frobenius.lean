@@ -96,6 +96,7 @@ public import CatLib.FusionCategory.Frobenius.CentralStructural
 public import CatLib.FusionCategory.Frobenius.CentralTensor
 public import CatLib.FusionCategory.Frobenius.CentralWiring
 public import CatLib.FusionCategory.Frobenius.ChamberCancellation
+public import CatLib.FusionCategory.Frobenius.ChamberPrimitives
 public import CatLib.FusionCategory.Frobenius.ChamberSection
 public import CatLib.FusionCategory.Frobenius.ChangeCrossing
 public import CatLib.FusionCategory.Frobenius.ChangeDuality
@@ -150,6 +151,7 @@ public import CatLib.FusionCategory.Frobenius.ContractionSlots
 public import CatLib.FusionCategory.Frobenius.ContractionStep
 public import CatLib.FusionCategory.Frobenius.ContractionWiring
 public import CatLib.FusionCategory.Frobenius.CoordinateTrace
+public import CatLib.FusionCategory.Frobenius.CornerCompatibility
 public import CatLib.FusionCategory.Frobenius.Corollary13
 public import CatLib.FusionCategory.Frobenius.CrossAction
 public import CatLib.FusionCategory.Frobenius.CrossingPeriod
@@ -273,6 +275,7 @@ public import CatLib.FusionCategory.Frobenius.DualFrames
 public import CatLib.FusionCategory.Frobenius.DualSemisimple
 public import CatLib.FusionCategory.Frobenius.EdgeResolution
 public import CatLib.FusionCategory.Frobenius.EmptyBoundary
+public import CatLib.FusionCategory.Frobenius.EndpointPaths
 public import CatLib.FusionCategory.Frobenius.EndpointSigns
 public import CatLib.FusionCategory.Frobenius.ExceptionalPlaces
 public import CatLib.FusionCategory.Frobenius.ExchangePeriods
@@ -311,6 +314,7 @@ public import CatLib.FusionCategory.Frobenius.FiniteTrace
 public import CatLib.FusionCategory.Frobenius.FirstPanels
 public import CatLib.FusionCategory.Frobenius.FischerPairing
 public import CatLib.FusionCategory.Frobenius.FiveBasis
+public import CatLib.FusionCategory.Frobenius.FiveBoundary
 public import CatLib.FusionCategory.Frobenius.FiveCancellation
 public import CatLib.FusionCategory.Frobenius.FiveConjugate
 public import CatLib.FusionCategory.Frobenius.FiveFinite
@@ -587,6 +591,7 @@ public import CatLib.FusionCategory.Frobenius.OrderedForms
 public import CatLib.FusionCategory.Frobenius.OrderedPeriods
 public import CatLib.FusionCategory.Frobenius.OrderedReduction
 public import CatLib.FusionCategory.Frobenius.OrderedRigidity
+public import CatLib.FusionCategory.Frobenius.OrderedTests
 public import CatLib.FusionCategory.Frobenius.OrdinaryScalars
 public import CatLib.FusionCategory.Frobenius.Orientation
 public import CatLib.FusionCategory.Frobenius.OrientedVacuum
@@ -594,6 +599,7 @@ public import CatLib.FusionCategory.Frobenius.OuterDecomposition
 public import CatLib.FusionCategory.Frobenius.OuterEndpoints
 public import CatLib.FusionCategory.Frobenius.Outgoing
 public import CatLib.FusionCategory.Frobenius.PackedBlock
+public import CatLib.FusionCategory.Frobenius.PacketDetection
 public import CatLib.FusionCategory.Frobenius.PadTensors
 public import CatLib.FusionCategory.Frobenius.PadWords
 public import CatLib.FusionCategory.Frobenius.PairFactor
@@ -705,6 +711,7 @@ public import CatLib.FusionCategory.Frobenius.RootLifting
 public import CatLib.FusionCategory.Frobenius.RowTransport
 public import CatLib.FusionCategory.Frobenius.ScaleStabilizer
 public import CatLib.FusionCategory.Frobenius.ScaledPoints
+public import CatLib.FusionCategory.Frobenius.SeamPrimitive
 public import CatLib.FusionCategory.Frobenius.SectionExchange
 public import CatLib.FusionCategory.Frobenius.SelectedChains
 public import CatLib.FusionCategory.Frobenius.SemisimpleBlocks
@@ -714,6 +721,7 @@ public import CatLib.FusionCategory.Frobenius.SeparateRows
 public import CatLib.FusionCategory.Frobenius.SignMoves
 public import CatLib.FusionCategory.Frobenius.SignRules
 public import CatLib.FusionCategory.Frobenius.SignWitness
+public import CatLib.FusionCategory.Frobenius.SimpleChamber
 public import CatLib.FusionCategory.Frobenius.SimpleColors
 public import CatLib.FusionCategory.Frobenius.SimpleExpressions
 public import CatLib.FusionCategory.Frobenius.SimpleRestriction

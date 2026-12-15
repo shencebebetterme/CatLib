@@ -37,19 +37,20 @@ theorem theorem11_standard_of_references (eg : External.EsnaultGroechenig)
 open External in
 /-- The arithmetic input tests traces of positive interval words with
 connected support in rank at least three on at least three strands.
-Both ordered inputs start at level three. Boundary detection reduces
-the splitting input to exactly three strands in modular categories
-of twist level at least three. -/
+The chamber input tests the primitive equations on simple summands.
+Independent boundary tests begin with six ambient marks. Both inputs
+start at level three. Boundary detection reduces the splitting input
+to exactly three strands in modular categories of twist level at least three. -/
 theorem theorem11_standard_of_remaining
     (eg : Sphere.RigidIntervalTraces)
-    (three : HigherLevelThreeBraids) (sec : ∀ r, 3 ≤ r → OrderedFormsAt r)
-    (inj : ∀ n r, 3 ≤ r → LargeSimpleFaces n r) : Theorem11 :=
-  let boundary := orderedBoundary_iff.mpr fun n r hr => orderedBoundaryAt_iff_simple.mpr (inj n r hr)
+    (three : HigherLevelThreeBraids) (sec : ∀ r, 3 ≤ r → SimpleChambers r)
+    (inj : ∀ n r, 6 ≤ n → 3 ≤ r → LargeSimpleFaces n r) : Theorem11 :=
+  let ordered := ordered_inputs_iff.mpr ⟨sec,inj⟩
   fun C _ _ => divisibility_of_central_bounds (central_bounds_of_proposition41
     (proposition41_of_modular_configuration (Sphere.configuration_iff_interval_traces.mpr eg)
-      ((modularPureBraids_iff_three boundary).mpr
+      ((modularPureBraids_iff_three ordered.2).mpr
         (modularThreeBraids_iff.mpr three))
-      (orderedForms_iff.mpr sec) boundary)) C
+      ordered.1 ordered.2)) C
 
 #print axioms theorem11_standard_of_remaining
 
