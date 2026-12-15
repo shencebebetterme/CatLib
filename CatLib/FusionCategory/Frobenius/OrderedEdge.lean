@@ -56,16 +56,8 @@ theorem periodic (x : Diagonal) (hx : diagonal x) : p.loopAt r x ^ r = 1 := by
   rw [between_val h (p.le _)]
   exact interval_twist _ _ _ (by have := p.le x.2; omega)
 
-theorem overlap_period (x y : Diagonal) (h : x.1 < y.1 ∧ y.1 < x.2 ∧ x.2 < y.2) :
-    (p.loopAt r x * p.loopAt r y)^r = 1 := by
-  let i := p.cut x.1
-  let j := p.cut y.1
-  let k := p.cut x.2
-  let l := p.cut y.2
-  have ij : i < j := p.ordered h.1
-  have jk : j < k := p.ordered h.2.1
-  have kl : k < l := p.ordered h.2.2
-  have hn : l ≤ n := p.le _
+theorem between_overlap {i j k l : ℕ} (ij : i < j) (jk : j < k) (kl : k < l) (hn : l ≤ n) :
+    (projection r _ (between n i k) * projection r _ (between n j l))^r = 1 := by
   have t : TwistProduct (between n i k * between n j l).val := by
     rw [Subgroup.coe_mul,between_val (show i < k by omega) (by omega),
       between_val (show j < l by omega) hn]
@@ -74,9 +66,12 @@ theorem overlap_period (x y : Diagonal) (h : x.1 < y.1 ∧ y.1 < x.2 ∧ x.2 < y
       i (j-i) (k-j) (l-k) (by omega)
     rwa [show j-i+(k-j) = k-i by omega, show i+(j-i) = j by omega,
       show k-j+(l-k) = l-j by omega] at e
-  unfold loopAt
   rw [← map_mul]
   exact ordered_period r t
+
+theorem overlap_period (x y : Diagonal) (h : x.1 < y.1 ∧ y.1 < x.2 ∧ x.2 < y.2) :
+    (p.loopAt r x * p.loopAt r y)^r = 1 :=
+  between_overlap r (p.ordered h.1) (p.ordered h.2.1) (p.ordered h.2.2) (p.le _)
 
 variable {s x y : Diagonal}
 

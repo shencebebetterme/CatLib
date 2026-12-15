@@ -310,9 +310,11 @@ public import CatLib.FusionCategory.Frobenius.FivePeriods
 public import CatLib.FusionCategory.Frobenius.FixedColumn
 public import CatLib.FusionCategory.Frobenius.FixedLift
 public import CatLib.FusionCategory.Frobenius.FlattenSums
+public import CatLib.FusionCategory.Frobenius.FourAverage
 public import CatLib.FusionCategory.Frobenius.FourFrames
 public import CatLib.FusionCategory.Frobenius.FourMarks
 public import CatLib.FusionCategory.Frobenius.FourPeriods
+public import CatLib.FusionCategory.Frobenius.FourSection
 public import CatLib.FusionCategory.Frobenius.FrameAverage
 public import CatLib.FusionCategory.Frobenius.FrameLift
 public import CatLib.FusionCategory.Frobenius.FramePrimitive
@@ -702,6 +704,8 @@ public import CatLib.FusionCategory.Frobenius.SlotBundles
 public import CatLib.FusionCategory.Frobenius.SlotFrames
 public import CatLib.FusionCategory.Frobenius.SlotGauge
 public import CatLib.FusionCategory.Frobenius.SlotPaths
+public import CatLib.FusionCategory.Frobenius.SmallComparisons
+public import CatLib.FusionCategory.Frobenius.SmallOrdered
 public import CatLib.FusionCategory.Frobenius.SmallSubcategoryIndex
 public import CatLib.FusionCategory.Frobenius.SmallTwist
 public import CatLib.FusionCategory.Frobenius.SourceBasis

@@ -57,14 +57,16 @@ set_option maxHeartbeats 600000
 /-- [16, Cor. 5.5(3)] in the ordered coordinates of [15, §2].
 The central packets are in standard position. Each component of the
 normalized boundary splits them into two branches after reordering. -/
-def OrderedBoundary : Prop :=
-  ∀ (n r : ℕ), 0 < r → ∀ S : Finset ℕ, S ⊆ Finset.Icc 1 n → 5 ≤ S.card →
+def OrderedBoundaryAt (n r : ℕ) : Prop :=
+  ∀ S : Finset ℕ, S ⊆ Finset.Icc 1 n → 5 ≤ S.card →
     ∃ (G : Type) (_ : Group G) (q : G →* Ordered r n)
       (J : Type) (H : J → Type) (_ : ∀ j, Group (H j)) (d : ∀ j, H j →* G),
     q.range = orderedMoving r 1 S ∧ JointRestriction d ∧
     ∀ j, ∃ (b : GroupOn n) (T : Finset ℕ) (i k : ℕ), T ⊆ Finset.Icc 1 n ∧
       T.card = S.card ∧ Proper T i k ∧
       (q.comp (d j)).range ≤ orderedMoving r b (inner T i k) ⊔ orderedMoving r b (outer T i k)
+
+def OrderedBoundary : Prop := ∀ (n r : ℕ), 0 < r → OrderedBoundaryAt n r
 
 theorem OrderedBoundary.colored (ref : OrderedBoundary) : NormalizedBoundary := by
   intro I n w r hr a S ok size

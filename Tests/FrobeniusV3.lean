@@ -5,6 +5,19 @@ import CatLib.FusionCategory.Frobenius
 open CategoryTheory MonoidalCategory Limits CatLib CatLib.Frobenius
 open scoped IndTensor NNReal
 
+example (r : ℕ) (hr : 0 < r) (V : Type) [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] : Nonempty (Hodge.FourForms V r) :=
+  Hodge.fourForms_nonempty hr V
+
+example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2 :=
+  ⟨External.orderedForms_small (by decide) le_rfl,
+    External.orderedBoundary_small n (by decide) le_rfl⟩
+
+#print axioms Hodge.fourForms_nonempty
+#print axioms Sphere.finite_ordered
+#print axioms External.orderedForms_iff
+#print axioms External.orderedBoundary_iff
+
 section
 open ColoredBraid.Dilation Hochschild FullFiber BraidCoinvariants BraidCoinvariants.IndAlgebra
 attribute [local instance] Abelian.hasFiniteBiproducts tensorLeft_isLeftAdjoint_ind

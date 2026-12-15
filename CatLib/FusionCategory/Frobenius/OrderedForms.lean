@@ -76,8 +76,10 @@ open Hodge
 /-- Ordered, color-independent instance of [15, §2] and [16, Thm. 4.27,
 Rem. 5.4], with algebraic attachment and frame-forgetting in path
 coordinates. -/
-def OrderedForms : Prop :=
-  ∀ (r : ℕ), 0 < r → ∀ (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V],
+def OrderedFormsAt (r : ℕ) : Prop :=
+  ∀ (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V],
     ∃ S : FourForms V r, StandardChamber S
+
+def OrderedForms : Prop := ∀ (r : ℕ), 0 < r → OrderedFormsAt r
 
 end CatLib.Frobenius.External
