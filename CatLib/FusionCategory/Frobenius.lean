@@ -649,7 +649,9 @@ public import CatLib.FusionCategory.Frobenius.MotionTransport
 public import CatLib.FusionCategory.Frobenius.MultidegreeAlgebra
 public import CatLib.FusionCategory.Frobenius.NaturalPeriod
 public import CatLib.FusionCategory.Frobenius.NeighborTwists
+public import CatLib.FusionCategory.Frobenius.NilpotentBraids
 public import CatLib.FusionCategory.Frobenius.NilpotentConnection
+public import CatLib.FusionCategory.Frobenius.NilpotentSubcategory
 public import CatLib.FusionCategory.Frobenius.NonscalarIntervals
 public import CatLib.FusionCategory.Frobenius.NormalCharacter
 public import CatLib.FusionCategory.Frobenius.NormalCocycle
@@ -918,6 +920,7 @@ public import CatLib.FusionCategory.Frobenius.SphericalPlace
 public import CatLib.FusionCategory.Frobenius.StageWords
 public import CatLib.FusionCategory.Frobenius.StandardCyclic
 public import CatLib.FusionCategory.Frobenius.StandardInput
+public import CatLib.FusionCategory.Frobenius.StationarySplitting
 public import CatLib.FusionCategory.Frobenius.StrandDescent
 public import CatLib.FusionCategory.Frobenius.StrandPass
 public import CatLib.FusionCategory.Frobenius.StrandProfile
@@ -954,6 +957,7 @@ public import CatLib.FusionCategory.Frobenius.TensorAxes
 public import CatLib.FusionCategory.Frobenius.TensorBalance
 public import CatLib.FusionCategory.Frobenius.TensorCommutant
 public import CatLib.FusionCategory.Frobenius.TensorCut
+public import CatLib.FusionCategory.Frobenius.TensorDescent
 public import CatLib.FusionCategory.Frobenius.TensorPacking
 public import CatLib.FusionCategory.Frobenius.TensorPartner
 public import CatLib.FusionCategory.Frobenius.TensorPorts

@@ -1,10 +1,10 @@
 module
 
-public import CatLib.FusionCategory.Frobenius.GroupTheoreticalBraids
+public import CatLib.FusionCategory.Frobenius.NilpotentBraids
 public import CatLib.FusionCategory.Frobenius.LevelIntegrality
 public import CatLib.FusionCategory.Frobenius.SmallLevelSplitting
 
-/-! # The remaining three-strand test beyond pointed centers and level four -/
+/-! # The remaining three-strand test outside the group-theoretical and nilpotent cases -/
 
 @[expose] public section
 noncomputable section
@@ -21,6 +21,19 @@ include hm
 theorem pure_integral_prime_power (integral : IsIntegralFusion (C := M) ℂ)
     {p a : ℕ} (hp : p.Prime) (level : ribbonTwistLevel r ∣ p ^ a) : PureSplitting M :=
   group_theoretical_pure_splitting (group_theoretical_of_prime_power_level r hm integral hp level)
+
+theorem nilpotent_of_weak_prime_power_level (w : IsWeaklyIntegralFusion (C := M) ℂ)
+    {p a : ℕ} (hp : p.Prime) (level : ribbonTwistLevel r ∣ p ^ a) :
+    IsNilpotentFusion M := by
+  obtain ⟨d,m,hd,dvd⟩ := global_dvd_level_pow r hm w
+  have h : d ∣ p ^ (a * m) := by rw [pow_mul]; exact dvd.trans (pow_dvd_pow_of_dvd level m)
+  obtain ⟨k,_,rfl⟩ := (Nat.dvd_prime_pow hp).mp h
+  exact nilpotent_of_primePower hp hd
+
+theorem pure_weak_prime_power (w : IsWeaklyIntegralFusion (C := M) ℂ)
+    {p a : ℕ} (hp : p.Prime) (level : ribbonTwistLevel r ∣ p ^ a) :
+    PureSplitting M :=
+  nilpotent_pure_splitting (nilpotent_of_weak_prime_power_level r hm w hp level)
 
 theorem pure_weak_odd_prime_power (w : IsWeaklyIntegralFusion (C := M) ℂ)
     {p a : ℕ} (hp : p.Prime) (odd : Odd p) (level : ribbonTwistLevel r ∣ p ^ a) :
@@ -51,16 +64,18 @@ namespace External
 def RemainingThreeBraids : Prop :=
   ∀ (M : Type 1) [Category.{0} M] [BraidedFusionCategory ℂ M] [Fintype (SimpleClass M)]
     (r : RibbonStructure M), r.IsModular ℂ → 5 ≤ ribbonTwistLevel r →
-      ¬ IsGroupTheoreticalFusion ℂ M → ThreeSplitting M
+      ¬ IsGroupTheoreticalFusion ℂ M → ¬ IsNilpotentFusion M → ThreeSplitting M
 
 theorem modularThreeBraids_iff_remaining : ModularThreeBraids ↔ RemainingThreeBraids := by
   rw [modularThreeBraids_iff]
-  refine ⟨fun h M _ _ _ r hr hi _ => h M r hr (by omega),?_⟩
+  refine ⟨fun h M _ _ _ r hr hi _ _ => h M r hr (by omega),?_⟩
   intro h M _ _ _ r hr _
   by_cases gt : IsGroupTheoreticalFusion ℂ M
   · exact fun X S _ => group_theoretical_pure_splitting gt X S 3
+  by_cases nil : IsNilpotentFusion M
+  · exact fun X S _ => nilpotent_pure_splitting nil X S 3
   rcases le_or_gt 5 (ribbonTwistLevel r) with hi|lo
-  · exact h M r hr hi gt
+  · exact h M r hr hi gt nil
   · exact fun X S _ => pure_through_four r hr (by omega) X S 3
 
 end External

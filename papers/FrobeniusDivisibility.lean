@@ -54,7 +54,7 @@ The two diagonals on every four consecutive active marks must act by
 noncommuting operators. Both inputs
 start at level three. Boundary detection reduces the splitting input
 to three strands in modular categories of twist level at least five
-outside the group-theoretical class. -/
+outside the group-theoretical and nilpotent classes. -/
 theorem theorem11_standard_of_remaining
     (eg : Sphere.PeriodicLocalBounds)
     (three : RemainingThreeBraids) (sec : ∀ r, 3 ≤ r → SimpleChambers r)
@@ -1464,6 +1464,14 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check global_dvd_level_pow
 #check group_theoretical_of_prime_power_level
 #check Disk.Slots.pure_integral_prime_power
+#check Boundary.of_tensor_square
+#check CatLib.ClosedSimpleClasses.nilpotent_of_ambient
+#check Disk.Slots.splitting_on_image
+#check Disk.Slots.nilpotent_colored_step
+#check Disk.Slots.nilpotent_pure_splitting
+#check Disk.Slots.nilpotent_braid_splitting
+#check Disk.Slots.nilpotent_of_weak_prime_power_level
+#check Disk.Slots.pure_weak_prime_power
 #check Disk.Slots.pure_weak_odd_prime_power
 #check Disk.Slots.pure_through_four
 #check External.modularThreeBraids_iff_remaining

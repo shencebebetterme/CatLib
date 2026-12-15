@@ -307,6 +307,14 @@ example {I : Type 1} {n : ℕ} (w : Fin n → I)
 #print axioms global_dvd_level_pow
 #print axioms group_theoretical_of_prime_power_level
 #print axioms Disk.Slots.pure_integral_prime_power
+#print axioms Boundary.of_tensor_square
+#print axioms CatLib.ClosedSimpleClasses.nilpotent_of_ambient
+#print axioms Disk.Slots.splitting_on_image
+#print axioms Disk.Slots.nilpotent_colored_step
+#print axioms Disk.Slots.nilpotent_pure_splitting
+#print axioms Disk.Slots.nilpotent_braid_splitting
+#print axioms Disk.Slots.nilpotent_of_weak_prime_power_level
+#print axioms Disk.Slots.pure_weak_prime_power
 #print axioms Disk.Slots.pure_weak_odd_prime_power
 #print axioms Disk.Slots.pure_through_four
 #print axioms External.modularThreeBraids_iff_remaining
