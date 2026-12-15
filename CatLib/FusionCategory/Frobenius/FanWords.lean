@@ -25,13 +25,15 @@ structure Laws (ρ : Representation ℂ G V) (n : ℕ) (f : Label → G) : Prop 
 
 variable {ρ : Representation ℂ G V} {n : ℕ} {f : Label → G}
     (F : Label → End ℂ V) (rank : ∀ t, RankOneOrZero (F t))
-    (c : Label → ℂ) (ic : ∀ t, IsIntegral ℤ (c t)) (eq : ∀ t, ρ (f t) = F t + c t • 1)
+    (c : Label → ℂ) (ic : ∀ t, IsIntegral ℤ (c t)) (eq : ∀ t, ρ (f t) = F t + c t • 1 ∨ F t = 0)
     (laws : Laws ρ n f)
 
 include eq in
 theorem commute {x : Label} {y : G} (h : Commute (f x) y) : Commute (F x) (ρ y) := by
   have a := h.map ρ
-  rw [eq] at a
+  rcases eq x with e|e
+  case inr => rw [e]; exact Commute.zero_left _
+  rw [e] at a
   simpa only [add_sub_cancel_right] using a.sub_left ((Commute.one_left _).smul_left (c x))
 
 include rank eq in
@@ -62,34 +64,58 @@ theorem path {j i k : ℕ} {p : List Label} (o : Outer n j p)
     exact Set.mem_range_self _
   have r : ∀ A ∈ Set.range F, RankOneOrZero A := by rintro _ ⟨t,rfl⟩; exact rank t
   have ne : p.map F ≠ [] := by obtain ⟨_,_,_,_,_,_,_,_,u,_⟩ := o; simp [u]
+  rcases eq (U i) with ei|ei
+  case inr => simp [ei,isIntegral_zero]
+  rcases eq (W j) with ej|ej
+  case inr => simp [ej,isIntegral_zero]
+  rcases eq (U k) with ek|ek
+  case inr => simp [ek,isIntegral_zero]
   have b := step m (by rwa [List.length_map]) ρ d r ne
     (Set.mem_range_self (U i)) (Set.mem_range_self (W j)) (Set.mem_range_self (U k))
-    (ic _) (ic _) (ic _) (by rw [x,eq]) (by rw [y,eq]) (by rw [z,eq]) a.1 e.1 a.2 e.2
+    (ic (U i)) (ic (W j)) (ic (U k)) (by rw [x,ei]) (by rw [y,ej]) (by rw [z,ek]) a.1 e.1 a.2 e.2
   simpa only [List.map_append,List.prod_append,List.map_cons,List.map_nil,List.prod_cons,
     List.prod_nil,mul_one,mul_assoc] using b
 
 include laws in
-theorem words (r : ∀ t, ScalarPlusRankOne (ρ (f t))) (two : Tests (Set.range (ρ ∘ f)) 2)
-    (m : ℕ) : Tests (Set.range (ρ ∘ f)) m := by
+theorem selected_words (s : Set (End ℂ V)) (r : ∀ A ∈ s, ScalarPlusRankOne A) (two : Tests (Set.range (ρ ∘ f)) 2)
+    (sub : s ⊆ Set.range (ρ ∘ f)) (m : ℕ) : Tests s m := by
   have data (i : Label) : ∃ (Y : M) (z : ℂ), RankOneOrZero Y ∧ IsIntegral ℤ z ∧
-      ρ (f i) = Y + z • 1 := by
-    obtain ⟨u,b,v,g,h,e,t⟩ := r i
-    exact ⟨_,u,⟨v,g,rfl⟩,IsIntegral.of_pow h (by rw [e]; exact isIntegral_one),t.trans (add_comm _ _)⟩
-  choose Y z ry iz h using data
-  have a : Shift (Set.range (ρ ∘ f)) (Set.range Y) := by
-    rintro _ ⟨i,rfl⟩
-    exact ⟨_,⟨i,rfl⟩,_,iz i,h i⟩
-  have b : Shift (Set.range Y) (Set.range (ρ ∘ f)) := by
-    rintro _ ⟨i,rfl⟩
-    exact ⟨_,⟨i,rfl⟩,-z i,(iz i).neg,by simp only [Function.comp_apply,h,neg_smul,add_neg_cancel_right]⟩
+      (ρ (f i) = Y + z • 1 ∨ Y = 0) ∧ (ρ (f i) ∈ s → ρ (f i) = Y + z • 1) := by
+    by_cases ok : ρ (f i) ∈ s
+    · obtain ⟨u,b,v,g,h,e,t⟩ := r _ ok
+      exact ⟨_,u,⟨v,g,rfl⟩,IsIntegral.of_pow h (by rw [e]; exact isIntegral_one),
+        .inl (t.trans (add_comm _ _)),fun _ => t.trans (add_comm _ _)⟩
+    exact ⟨0,0,⟨0,0,by ext; simp⟩,isIntegral_zero,.inr rfl,fun h => (ok h).elim⟩
+  choose Y z ry iz h hmem using data
+  have a : Shift s (Set.range Y) := by
+    intro A ha
+    obtain ⟨i,rfl⟩ := sub ha
+    exact ⟨_,⟨i,rfl⟩,_,iz i,hmem i ha⟩
+  have b : Tests (Set.range Y) 2 := by
+    intro l hl le
+    apply two.extend l _ le
+    intro A ha
+    obtain ⟨i,rfl⟩ := hl A ha
+    rcases h i with e|e
+    · have t : Y i = (ρ ∘ f) i + (-z i) • 1 := by
+        rw [Function.comp_apply,e,neg_smul,add_neg_cancel_right]
+      rw [t]
+      exact Combination.add (.mem (Set.mem_range_self _)) (.smul (iz i).neg .one)
+    rw [e]
+    have t : Combination (Set.range (ρ ∘ f)) ((0 : ℂ) • (1 : M)) := .smul isIntegral_zero .one
+    rwa [zero_smul] at t
   apply a.tests
-  apply cycle_tests Y ry (b.tests two)
+  apply cycle_tests Y ry b
   intro x l lo _ nd chain prior
   have edge (u v : Label) (bad : ¬ Commute (Y u) (Y v)) : Edge n u v := by
     apply laws.edge
     intro t
     have comm := t.map ρ
-    rw [h,h] at comm
+    rcases h u with a|a
+    case inr => exact bad (by rw [a]; exact Commute.zero_left _)
+    rcases h v with b|b
+    case inr => exact bad (by rw [b]; exact Commute.zero_right _)
+    rw [a,b] at comm
     exact bad (commute_deviations comm)
   obtain ⟨i,k,j,p,hi,hk,ne,ij,kj,jn,o,len,e⟩ := position Y lo nd (chain.imp edge)
   rw [len] at prior
@@ -97,5 +123,10 @@ theorem words (r : ∀ t, ScalarPlusRankOne (ρ (f t))) (two : Tests (Set.range 
     rcases ne.lt_or_gt with ik|ki
     · exact (path Y ry z iz h laws o prior hi ik kj jn).1
     exact (path Y ry z iz h laws o prior hk ki ij jn).2)
+
+include laws in
+theorem words (r : ∀ t, ScalarPlusRankOne (ρ (f t))) (two : Tests (Set.range (ρ ∘ f)) 2)
+    (m : ℕ) : Tests (Set.range (ρ ∘ f)) m :=
+  selected_words laws _ (by rintro _ ⟨t,rfl⟩; exact r t) two le_rfl m
 
 end CatLib.Frobenius.RankOneUpdate.Fan
