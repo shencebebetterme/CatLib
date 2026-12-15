@@ -83,5 +83,25 @@ theorem indicator_row (k : Fin 7) (hk : candidate 0 3 (twistOne k) ≠ 0) :
   simp only [Int.cast_mul, Int.cast_ofNat, Int.cast_sub, sub_mul, mul_assoc,
     Finset.sum_sub_distrib, ← Finset.mul_sum]
 
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 4096 in
+omit prim emb in
+private theorem exceptional_check : ∀ k : Fin 7, candidate 2 1 (twistOne k) ≠ 0 → ∀ i,
+    (∑ j, product j k i) = 60 * (entry 1 k i - entry 5 k i) := by
+  intro k
+  fin_cases k <;> decide +kernel
+
+/-- For the exceptional row the same functional is the difference
+between the rows at central labels one and five. -/
+theorem exceptional_indicator_row (k : Fin 7) (hk : candidate 2 1 (twistOne k) ≠ 0) :
+    ∑ j, (z ^ twistExponent j)^2 * scaledS j 0 * scaledS j k =
+      60 * ((scaledS 1 k : ℂ) - scaledS 5 k) := by
+  simp_rw [← product_eval prim emb, ← entry_eval prim emb]
+  unfold eval
+  rw [Finset.sum_comm]
+  simp_rw [← Finset.sum_mul, ← Int.cast_sum, exceptional_check k hk]
+  simp only [Int.cast_mul, Int.cast_ofNat, Int.cast_sub, sub_mul, mul_assoc,
+    Finset.sum_sub_distrib, ← Finset.mul_sum]
+
 end Restriction
 end CatLib.MoritaClassification

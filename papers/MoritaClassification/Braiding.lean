@@ -237,17 +237,16 @@ private theorem assoc_ext
     simpa only [tensorHom_def', comp_whiskerRight, Category.assoc] using! z
   · simpa only [tensorHom_def', comp_whiskerRight, Category.assoc] using! d
 
-/-- For a unital product with scalar and trivalent components `p,t`,
-equation (2) suffices for associativity once the braiding fixes the two
-channels. The scalar-output equation is derived from the hexagon. -/
-theorem propositionA2_associative [BraidedCategory C] [Simple U]
-    (fixed₀ : ∀ f : U ⊗ U ⟶ 𝟙_ C, (β_ U U).hom ≫ f = f)
-    (fixed₁ : ∀ f : U ⊗ U ⟶ U, (β_ U U).hom ≫ f = f)
+/-- The two output equations suffice to check associativity also in a
+nonbraided category. -/
+theorem associative_of_two_equations
     {u : 𝟙_ C ⟶ A} {i : U ⟶ A} {e : A ⟶ 𝟙_ C} {π : A ⟶ U}
     (total : e ≫ u + π ≫ i = 𝟙 A)
     (m : A ⊗ A ⟶ A) (l : u ▷ A ≫ m = (λ_ A).hom) (r : A ◁ u ≫ m = (ρ_ A).hom)
     (p : U ⊗ U ⟶ 𝟙_ C) (t : U ⊗ U ⟶ U)
-    (product : (i ⊗ₘ i) ≫ m = p ≫ u + t ≫ i) (eq : Q t = K p) :
+    (product : (i ⊗ₘ i) ≫ m = p ≫ u + t ≫ i)
+    (unitEq : t ▷ U ≫ p = (α_ U U U).hom ≫ U ◁ t ≫ p)
+    (eq : Q t = K p) :
     m ▷ A ≫ m = (α_ A A A).hom ≫ A ◁ m ≫ m := by
   apply assoc_ext total m l r
   have left : (((i ⊗ₘ i) ≫ m) ⊗ₘ i) ≫ m =
@@ -274,18 +273,16 @@ theorem propositionA2_associative [BraidedCategory C] [Simple U]
       (α_ U U U).hom ≫ (U ◁ p ≫ (ρ_ U).hom + U ◁ t ≫ t) := by
     rw [Preadditive.comp_add, add_comm]
     exact sub_eq_sub_iff_add_eq_add.mp eq
-  rw [left, right, scalar_associativity fixed₀ fixed₁, qq]
+  rw [left, right, unitEq, qq]
   simp only [Category.assoc, Preadditive.comp_add, Preadditive.add_comp]
 
-/-- A solution of (2) produces an actual commutative algebra on the
-biproduct with the prescribed multiplication on the nonunit summand. -/
-theorem propositionA2_algebra [BraidedCategory C] [Simple U]
-    (fixed₀ : ∀ f : U ⊗ U ⟶ 𝟙_ C, (β_ U U).hom ≫ f = f)
-    (fixed₁ : ∀ f : U ⊗ U ⟶ U, (β_ U U).hom ≫ f = f)
-    (p : U ⊗ U ⟶ 𝟙_ C) (t : U ⊗ U ⟶ U) (eq : Q t = K p) :
+/-- A unital associative product from its scalar and trivalent components. -/
+theorem algebra_of_two_equations
+    (p : U ⊗ U ⟶ 𝟙_ C) (t : U ⊗ U ⟶ U)
+    (unitEq : t ▷ U ≫ p = (α_ U U U).hom ≫ U ◁ t ≫ p)
+    (eq : Q t = K p) :
     ∃ M : MonObj ((𝟙_ C) ⊞ U), M.one = biprod.inl ∧
-      (biprod.inr ⊗ₘ biprod.inr) ≫ M.mul = p ≫ biprod.inl + t ≫ biprod.inr ∧
-      (β_ _ _).hom ≫ M.mul = M.mul := by
+      (biprod.inr ⊗ₘ biprod.inr) ≫ M.mul = p ≫ biprod.inl + t ≫ biprod.inr := by
   let B := (𝟙_ C) ⊞ U
   let u : 𝟙_ C ⟶ B := biprod.inl
   let i : U ⟶ B := biprod.inr
@@ -318,8 +315,37 @@ theorem propositionA2_algebra [BraidedCategory C] [Simple U]
     mul := m
     one_mul := l
     mul_one := r
-    mul_assoc := propositionA2_associative fixed₀ fixed₁ total m l r p t product eq }
-  exact ⟨M, rfl, product, commutes_of_channels fixed₀ fixed₁ total m l r⟩
+    mul_assoc := associative_of_two_equations total m l r p t product unitEq eq }
+  exact ⟨M, rfl, product⟩
+
+/-- For a unital product with scalar and trivalent components `p,t`,
+equation (2) suffices for associativity once the braiding fixes the two
+channels. The scalar-output equation is derived from the hexagon. -/
+theorem propositionA2_associative [BraidedCategory C] [Simple U]
+    (fixed₀ : ∀ f : U ⊗ U ⟶ 𝟙_ C, (β_ U U).hom ≫ f = f)
+    (fixed₁ : ∀ f : U ⊗ U ⟶ U, (β_ U U).hom ≫ f = f)
+    {u : 𝟙_ C ⟶ A} {i : U ⟶ A} {e : A ⟶ 𝟙_ C} {π : A ⟶ U}
+    (total : e ≫ u + π ≫ i = 𝟙 A)
+    (m : A ⊗ A ⟶ A) (l : u ▷ A ≫ m = (λ_ A).hom) (r : A ◁ u ≫ m = (ρ_ A).hom)
+    (p : U ⊗ U ⟶ 𝟙_ C) (t : U ⊗ U ⟶ U)
+    (product : (i ⊗ₘ i) ≫ m = p ≫ u + t ≫ i) (eq : Q t = K p) :
+    m ▷ A ≫ m = (α_ A A A).hom ≫ A ◁ m ≫ m :=
+  associative_of_two_equations total m l r p t product (scalar_associativity fixed₀ fixed₁ p t) eq
+
+/-- A solution of (2) produces an actual commutative algebra on the
+biproduct with the prescribed multiplication on the nonunit summand. -/
+theorem propositionA2_algebra [BraidedCategory C] [Simple U]
+    (fixed₀ : ∀ f : U ⊗ U ⟶ 𝟙_ C, (β_ U U).hom ≫ f = f)
+    (fixed₁ : ∀ f : U ⊗ U ⟶ U, (β_ U U).hom ≫ f = f)
+    (p : U ⊗ U ⟶ 𝟙_ C) (t : U ⊗ U ⟶ U) (eq : Q t = K p) :
+    ∃ M : MonObj ((𝟙_ C) ⊞ U), M.one = biprod.inl ∧
+      (biprod.inr ⊗ₘ biprod.inr) ≫ M.mul = p ≫ biprod.inl + t ≫ biprod.inr ∧
+      (β_ _ _).hom ≫ M.mul = M.mul := by
+  obtain ⟨M, u, h⟩ :=
+    algebra_of_two_equations p t (scalar_associativity fixed₀ fixed₁ p t) eq
+  exact ⟨M, u, h, commutes_of_channels fixed₀ fixed₁
+    (biprod.total (X := 𝟙_ C) (Y := U)) M.mul
+    (by rw [← u]; exact M.one_mul) (by rw [← u]; exact M.mul_one)⟩
 
 open MonObj
 
@@ -370,6 +396,29 @@ theorem simple_regular_of_cap [Simple U] {B : Mon C} (S : TwoSummandAlgebra.Spli
       Category.assoc g j S.proj, z, h, zero_comp, add_zero, Category.id_comp]
   apply epi_of_epi_fac (g := j) (f := g ▷ B.X ≫ a) (h := (λ_ B.X).hom)
   rw [Category.assoc, ha, ← comp_whiskerRight_assoc, hg, MonObj.one_mul]
+
+/-- A nonzero cap produces an algebra with simple regular module. We
+return the splitting so that its normalization can also be used in
+the uniqueness argument. -/
+theorem regular_of_two_equations [Simple U]
+    (dim : 1 < fusionFPDim ℂ U)
+    (p : U ⊗ U ⟶ 𝟙_ C) (nz : p ≠ 0) (t : U ⊗ U ⟶ U)
+    (unitEq : t ▷ U ≫ p = (α_ U U U).hom ≫ U ◁ t ≫ p)
+    (eq : Q t = K p) :
+    ∃ B : Mon C, ∃ S : TwoSummandAlgebra.Splitting B U,
+      S.cap = p ∧ S.trivalent = t ∧ Simple (RightModules.regular B.X) := by
+  obtain ⟨M, u, h⟩ := algebra_of_two_equations p t unitEq eq
+  let B := Mon.mk ((𝟙_ C) ⊞ U)
+  let S : TwoSummandAlgebra.Splitting B U := ⟨Iso.refl _, (Category.comp_id _).trans u⟩
+  have hp : S.cap = p := by
+    change ((biprod.inr ≫ 𝟙 _) ⊗ₘ (biprod.inr ≫ 𝟙 _)) ≫ M.mul ≫ (𝟙 _ ≫ biprod.fst) = _
+    rw [Category.comp_id, Category.id_comp, ← Category.assoc, h]
+    simp
+  have ht : S.trivalent = t := by
+    change ((biprod.inr ≫ 𝟙 _) ⊗ₘ (biprod.inr ≫ 𝟙 _)) ≫ M.mul ≫ (𝟙 _ ≫ biprod.snd) = _
+    rw [Category.comp_id, Category.id_comp, ← Category.assoc, h]
+    simp
+  exact ⟨B, S, hp, ht, simple_regular_of_cap S dim (hp ▸ nz)⟩
 
 /-- Every solution with nonzero cap gives a connected étale algebra. -/
 theorem propositionA2_etale [BraidedCategory C] [Simple U]

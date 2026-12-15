@@ -135,11 +135,39 @@ theorem square6 (i : SimpleClass M) :
   simp only [sq, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
   norm_num [Fin.sum_univ_succ, add_assoc]
 
+end Mixed
+
+/-- The same coefficient calculation works for the off-diagonal block
+from a two-simple module to a module of rank `2t`. -/
+structure Scaled (e : Fin 7 ≃ SimpleClass C) (M : Type*) [Category.{v} M] [Abelian M]
+    [Linear ℂ M] [MonoidalLeftAction C M] [LinearModuleCategory C M ℂ]
+    [Fintype (SimpleClass M)] (t : ℕ) where
+  pos : 0 < t
+  ss : ∀ i : M, IsFiniteSemisimple i
+  irr : IsIndecomposableSemisimpleAction (C := C) (M := M)
+  d : M → ℝ
+  hd : IsModuleFPDimension (C := C) ℂ d
+  norm : ∑ i : SimpleClass M, d i.rep ^ 2 = fusionGlobalFPDim (C := C) ℂ
+  p : SimpleClass M → Point
+  value : ∀ i, d i.rep = Real.sqrt (t : ℝ) * ((p i).1 + (p i).2 * φ)
+
+namespace Scaled
+variable {t : ℕ} (D : Scaled e M t)
+local notation "N" => matrices (M := M) e
+
+include R D in
+theorem symmetric (s : Fin 7) (hs : s = 1 ∨ s = 2 ∨ s = 6) : (N s)ᵀ = N s := by
+  unfold matrices
+  rw [← moduleActionMatrix_rightDual ℂ D.ss]
+  ext i j
+  exact congrArg Nat.cast (Linear.homCongr ℂ (Iso.refl i.rep)
+    ((actionRight C j.rep).mapIso (R.selfDual s hs))).finrank_eq
+
 include R in
 theorem pair (i j : SimpleClass M) :
-    a D.p i * a D.p j + b D.p i * b D.p j = N 0 i j + N 1 i j + N 2 i j +
+    t * (a D.p i * a D.p j + b D.p i * b D.p j) = N 0 i j + N 1 i j + N 2 i j +
       2*N 3 i j + 2*N 4 i j + 3*N 5 i j + 8*N 6 i j ∧
-    a D.p i * b D.p j + b D.p i * a D.p j + b D.p i * b D.p j =
+    t * (a D.p i * b D.p j + b D.p i * a D.p j + b D.p i * b D.p j) =
       3*N 1 i j + 3*N 2 i j + 3*N 3 i j + 3*N 4 i j + 6*N 5 i j + 12*N 6 i j := by
   let := SimpleClass.fintype ℂ C
   let : Nonempty (SimpleClass M) := ⟨i⟩
@@ -155,18 +183,19 @@ theorem pair (i j : SimpleClass M) :
       ← (D.ss _).finrank_simple_swap ℂ i]
   let x := D.p i
   let y := D.p j
-  have nat : (((x.1*y.1+x.2*y.2 : ℕ) : ℝ) +
-      ((x.1*y.2+x.2*y.1+x.2*y.2 : ℕ) : ℝ)*φ) =
+  have nat : (((t*(x.1*y.1+x.2*y.2) : ℕ) : ℝ) +
+      ((t*(x.1*y.2+x.2*y.1+x.2*y.2) : ℕ) : ℝ)*φ) =
       ((r 0+r 1+r 2+2*r 3+2*r 4+3*r 5+8*r 6 : ℕ) : ℝ) +
       ((3*r 1+3*r 2+3*r 3+3*r 4+6*r 5+12*r 6 : ℕ) : ℝ)*φ := by
     rw [D.value, D.value] at z
     norm_num [Fin.sum_univ_succ, Row.dim, Row.a, Row.b] at z
     dsimp only [x, y]
     push_cast
-    linear_combination z - ((D.p i).2 : ℝ) * ((D.p j).2 : ℝ) * Real.goldenRatio_sq
+    rw [mul_mul_mul_comm, ← pow_two, Real.sq_sqrt (Nat.cast_nonneg _)] at z
+    linear_combination z - (t : ℝ) * ((D.p i).2 : ℝ) * ((D.p j).2 : ℝ) * Real.goldenRatio_sq
   have nat' := GoldenRatio.coeff_nat nat
-  change (((x.1 : ℤ)*y.1 + (x.2 : ℤ)*y.2 = (r 0 : ℤ)+r 1+r 2+2*r 3+2*r 4+3*r 5+8*r 6) ∧
-    (x.1 : ℤ)*y.2 + (x.2 : ℤ)*y.1 + (x.2 : ℤ)*y.2 = 3*(r 1 : ℤ)+3*r 2+3*r 3+3*r 4+6*r 5+12*r 6)
+  change (((t : ℤ) * ((x.1 : ℤ)*y.1 + (x.2 : ℤ)*y.2) = (r 0 : ℤ)+r 1+r 2+2*r 3+2*r 4+3*r 5+8*r 6) ∧
+    (t : ℤ) * ((x.1 : ℤ)*y.2 + (x.2 : ℤ)*y.1 + (x.2 : ℤ)*y.2) = 3*(r 1 : ℤ)+3*r 2+3*r 3+3*r 4+6*r 5+12*r 6)
   exact_mod_cast nat'
 
 include R in
@@ -185,7 +214,10 @@ theorem eigen (s : Fin 7) (hs : s = 1 ∨ s = 2) :
     have val : ((∑ j, v j * (D.p j).1 : ℕ) : ℝ) +
         ((∑ j, v j * (D.p j).2 : ℕ) : ℝ) * φ =
         (((D.p i).1 + 3*(D.p i).2 : ℕ) : ℝ) + ((3*(D.p i).1 + 4*(D.p i).2 : ℕ) : ℝ) * φ := by
-      simp_rw [D.value, mul_add, ← mul_assoc, sum_add_distrib, ← sum_mul] at z
+      simp_rw [D.value, mul_left_comm _ (Real.sqrt (t : ℝ)), ← mul_sum] at z
+      have ht : Real.sqrt (t : ℝ) ≠ 0 := (Real.sqrt_pos.mpr (by exact_mod_cast D.pos)).ne'
+      replace z := mul_left_cancel₀ ht z
+      simp_rw [mul_add, ← mul_assoc, sum_add_distrib, ← sum_mul] at z
       push_cast
       linear_combination z + 3*((D.p i).2 : ℝ) * Real.goldenRatio_sq
     have h := GoldenRatio.coeff_nat val
@@ -199,21 +231,23 @@ include R in
 /-- The mixed Gram matrix is forced by the specified normalization and
 the symmetry of the first generator. -/
 theorem gram :
-    ∑ i, (D.p i).1^2 = 84 ∧ ∑ i, (D.p i).1*(D.p i).2 = 132 ∧ ∑ i, (D.p i).2^2 = 216 := by
+    t * ∑ i, (D.p i).1^2 = 84 ∧ t * ∑ i, (D.p i).1*(D.p i).2 = 132 ∧ t * ∑ i, (D.p i).2^2 = 216 := by
   let x := ∑ i, (D.p i).1^2
   let y := ∑ i, (D.p i).1*(D.p i).2
   let z := ∑ i, (D.p i).2^2
-  have global : ((x + z : ℕ) : ℝ) + ((2*y + z : ℕ) : ℝ) * φ = (300 : ℕ) + (480 : ℕ)*φ := by
-    have step (i) : D.d i.rep ^ 2 = (((D.p i).1 : ℝ)^2 + (D.p i).2^2) +
-        (2 * (D.p i).1 * (D.p i).2 + (D.p i).2^2)*φ := by
-      rw [D.value]
+  have global : ((t*x + t*z : ℕ) : ℝ) + ((2*(t*y) + t*z : ℕ) : ℝ) * φ = (300 : ℕ) + (480 : ℕ)*φ := by
+    have step (i) : D.d i.rep ^ 2 = (t : ℝ) * ((((D.p i).1 : ℝ)^2 + (D.p i).2^2) +
+        (2 * (D.p i).1 * (D.p i).2 + (D.p i).2^2)*φ) := by
+      rw [D.value, mul_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
+      congr 1
       linear_combination ((D.p i).2 : ℝ)^2 * Real.goldenRatio_sq
     have z1 := D.norm
     let := SimpleClass.fintype ℂ C
     rw [fusionGlobalFPDim_numbering ℂ e] at z1
     simp_rw [show ∀ s : Fin 7, fusionFPDim ℂ (e s).rep = Row.r2.dim s from R.dim] at z1
     erw [Row.r2.sum_squares] at z1
-    simp only [step, sum_add_distrib, ← sum_mul, mul_assoc, ← mul_sum] at z1
+    simp_rw [step, ← mul_sum] at z1
+    simp only [sum_add_distrib, ← sum_mul, mul_assoc, ← mul_sum] at z1
     dsimp only [x, y, z]
     push_cast
     linear_combination z1 + (216 + 132*φ)*Real.goldenRatio_sq
@@ -228,8 +262,38 @@ theorem gram :
   have yy : b D.p ⬝ᵥ b D.p = z := by simp [dotProduct, b, z, pow_two]
   simp only [dotProduct_add, add_dotProduct, dotProduct_smul, smul_dotProduct,
     smul_eq_mul, xx, xy, yy] at ab
-  change x = 84 ∧ y = 132 ∧ z = 216
+  change t*x = 84 ∧ t*y = 132 ∧ t*z = 216
+  have eq : x + y = z := by omega
+  have txy : t*x + t*y = t*z := by rw [← mul_add, eq]
   omega
+
+end Scaled
+
+namespace Mixed
+variable (D : Mixed e M)
+local notation "N" => matrices (M := M) e
+
+def scaled : Scaled e M 1 :=
+  ⟨by decide, D.ss, D.irr, D.d, D.hd, D.norm, D.p, fun i => by simpa using D.value i⟩
+
+include R in
+theorem pair (i j : SimpleClass M) :
+    a D.p i * a D.p j + b D.p i * b D.p j = N 0 i j + N 1 i j + N 2 i j +
+      2*N 3 i j + 2*N 4 i j + 3*N 5 i j + 8*N 6 i j ∧
+    a D.p i * b D.p j + b D.p i * a D.p j + b D.p i * b D.p j =
+      3*N 1 i j + 3*N 2 i j + 3*N 3 i j + 3*N 4 i j + 6*N 5 i j + 12*N 6 i j := by
+  simpa only [scaled, Nat.cast_one, one_mul] using Scaled.pair R D.scaled i j
+
+include R in
+theorem eigen (s : Fin 7) (hs : s = 1 ∨ s = 2) :
+    N s *ᵥ a D.p = a D.p + (3 : ℤ) • b D.p ∧
+    N s *ᵥ b D.p = (3 : ℤ) • a D.p + (4 : ℤ) • b D.p := by
+  simpa only [scaled, Nat.cast_one, one_mul] using Scaled.eigen R D.scaled s hs
+
+include R in
+theorem gram :
+    ∑ i, (D.p i).1^2 = 84 ∧ ∑ i, (D.p i).1*(D.p i).2 = 132 ∧ ∑ i, (D.p i).2^2 = 216 := by
+  simpa only [scaled, Nat.cast_one, one_mul] using Scaled.gram R D.scaled
 
 include R in
 theorem numerical : Action D.p N where

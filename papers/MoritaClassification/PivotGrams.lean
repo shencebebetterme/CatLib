@@ -79,6 +79,16 @@ private theorem residualGram_eq (m : Fin 29 → ℕ) (i j : Fin 29) (g : ℕ)
   push_cast
   ring
 
+/-- The three pivot rows for the exceptional rank-seven case have
+the same labels as the rank-six module candidate. -/
+def exceptionalGram : Fin 3 → Fin 3 → ℕ := ![![1,1,3], ![1,4,7], ![3,7,17]]
+
+theorem exceptional_pivot_gram (i j : Fin 3) :
+    residualGram (candidate 2 1) (sixLabel i) (sixLabel j) = exceptionalGram i j := by
+  apply residualGram_eq
+  revert i j
+  decide +kernel
+
 /-- The rank-six candidate gives the three-by-three block used by
 `rankFifteen_excluded_of_pivots`. -/
 theorem six_pivot_gram (i j : Fin 3) :
@@ -95,4 +105,29 @@ theorem eighteen_pivot_gram (i j : Fin 5) :
   revert i j
   decide +kernel
 
+/-- The two four-pivot restriction calculations of `3 and 4. -/
+inductive FourPivot
+  | eight | regular
+deriving DecidableEq
+
+namespace FourPivot
+
+def m : FourPivot → Fin 29 → ℕ
+  | .eight => candidate 2 0
+  | .regular => candidate 0 0
+
+def label : FourPivot → Fin 4 → Fin 29
+  | .eight => ![11,9,15,19]
+  | .regular => ![11,9,19,15]
+
+def gram : FourPivot → Fin 4 → Fin 4 → ℕ
+  | .eight => ![![1,0,3,4], ![0,4,6,3], ![3,6,21,18], ![4,3,18,25]]
+  | .regular => ![![3,0,4,1], ![0,6,1,10], ![4,1,27,14], ![1,10,14,31]]
+
+theorem pivot_gram (d : FourPivot) (i j : Fin 4) :
+    residualGram d.m (d.label i) (d.label j) = d.gram i j := by
+  apply residualGram_eq
+  cases d <;> revert i j <;> decide +kernel
+
+end FourPivot
 end CatLib.MoritaClassification

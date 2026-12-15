@@ -76,7 +76,7 @@ def ProfileIIDiagonal (X : C) [Simple X] (m : SimpleClass M) : Prop :=
     (if i = SimpleClass.of (𝟙_ C) then 1 else 0) + (if i = SimpleClass.of X then 1 else 0)
 
 include sm in
-private theorem carrierOfDiagonal (m : SimpleClass M)
+theorem carrierOfDiagonal (m : SimpleClass M)
     (hm : ∀ x, ModuleInternalHom C m.rep x (H x)) (diag : ProfileIIDiagonal X m) :
     Nonempty (H m.rep ≅ (𝟙_ C) ⊞ X) := by
   let I := (𝟙_ C) ⊞ X

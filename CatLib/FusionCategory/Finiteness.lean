@@ -7,6 +7,7 @@ public import CatLib.FusionCategory.Finiteness.FixedRankModules
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.IndecomposableCategorifications
 public import CatLib.FusionCategory.Finiteness.MoritaClasses
+public import CatLib.FusionCategory.Finiteness.MoritaPreimage
 public import CatLib.FusionCategory.Finiteness.MultifusionRealizations
 public import CatLib.FusionCategory.Finiteness.MultifusionTargets
 public import CatLib.FusionCategory.Finiteness.NumberFieldTensorFunctor

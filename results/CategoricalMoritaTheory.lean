@@ -6,6 +6,10 @@ public import CatLib.FusionCategory.Center.RestrictionSpectrum
 public import CatLib.FusionCategory.Center.PositiveTransport
 public import CatLib.FusionCategory.Center.MoritaOverlap
 public import CatLib.FusionCategory.Center.MixedOverlap
+public import CatLib.FusionCategory.Center.MixedCharacter
+public import CatLib.FusionCategory.Dimension.MixedNormalized
+public import CatLib.FusionCategory.Dimension.RegularModule
+public import CatLib.FusionCategory.Finiteness.MoritaPreimage
 public import CatLib.FusionCategory.Finiteness.MoritaClasses
 public import CatLib.FusionCategory.Dimension.GoldenModule
 public import CatLib.FusionCategory.FibonacciAction
@@ -149,6 +153,13 @@ separability in both directions. -/
 `FPdim(Fun_C(C_A,C_A)) = FPdim(C)`. -/
 
 #check DualModuleCategory.fpDim_evaluation
+#check DualModuleCategory.reflectModuleEquivalence
+#check SemisimpleModuleModel.moritaPreimage
+#check Frobenius.Local.regular_square
+#check FusionCenter.ActionProjection.action_character
+#check FusionCenter.ActionProjection.mixed_character
+#check DualModuleCategory.mixed_semisimple
+#check DualModuleCategory.mixed_dimension
 #check DualModuleCategory.globalFPDim_algebraModuleDual
 /-! Categorically Morita equivalent fusion categories have
 `FPdim(C) = FPdim(D)` over an algebraically closed field of any characteristic. -/

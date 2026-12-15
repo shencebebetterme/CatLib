@@ -15,6 +15,8 @@ public import papers.MoritaClassification.Restriction
 public import papers.MoritaClassification.Table
 public import papers.MoritaClassification.MixedFour
 public import papers.MoritaClassification.MixedTwo
+public import papers.MoritaClassification.FourExistence
+public import papers.MoritaClassification.Adjacent.Two
 public import papers.MoritaClassification.MinimumAlgebra
 public import papers.MoritaClassification.ModuleRanks
 public import papers.MoritaClassification.Obstructions
@@ -152,6 +154,26 @@ namespace CatLib.MoritaClassification
 #check MixedTwo.Mixed.at_most_two
 #check MixedFour.Columns.minimum_iff
 #check MixedFour.Columns.opposite
+#check DualModuleCategory.reflectModuleEquivalence
+#check SemisimpleModuleModel.moritaPreimage
+#check Frobenius.Local.regular_square
+#check FusionCenter.ActionProjection.action_character
+#check FusionCenter.ActionProjection.mixed_character
+#check DualModuleCategory.mixed_semisimple
+#check DualModuleCategory.mixed_dimension
+#check AlgebraX5.Cells.proposition8_1
+#check AlgebraX6.Cells.section5_algebra
+#check AlgebraX5.rank_six
+#check AlgebraX6.rank_six
+#check HeckeCenter.exceptional_based
+#check HeckeCenter.exceptional_rules
+#check HeckeCenter.mixed_exceptional
+#check HeckeCenter.mixed_minimum
+#check HeckeCenter.two_bound
+#check HeckeRules.mixed_four
+#check MixedFour.typeI_unique
+#check HeckeRules.target_rank_le_six
+#check HeckeCenter.proposition8_2
 #check Actions.based_automorphism_iff
 #check Actions.tensor_symmetry
 
