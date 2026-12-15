@@ -34,18 +34,17 @@ theorem theorem11_standard_of_references (eg : External.EsnaultGroechenig)
 
 #print axioms theorem11_standard_of_references
 
-open External ColoredBraid in
-/-- The arithmetic input starts at rank two and three strands, and
+open External in
+/-- The arithmetic input starts at rank three and three strands, and
 both ordered inputs start at level three. Boundary detection reduces
 the splitting input to exactly three strands in modular categories
 of twist level at least three. -/
 theorem theorem11_standard_of_remaining
-    (eg : ∀ {I : Type 1} {n : ℕ}, 3 ≤ n → ∀ w : Fin n → I,
-      ∃ X : Compactification (stabilizer w), Peripheral w X.neighborhoods ∧ HigherRankIntegrality X)
+    (eg : Sphere.ConfigurationFromRankThree)
     (three : HigherLevelThreeBraids) (sec : ∀ r, 3 ≤ r → OrderedFormsAt r)
     (inj : ∀ n r, 3 ≤ r → OrderedBoundaryAt n r) : Theorem11 :=
   fun C _ _ => divisibility_of_central_bounds (central_bounds_of_proposition41
-    (proposition41_of_modular_pure (esnaultGroechenig_iff.mpr eg)
+    (proposition41_of_modular_configuration (Sphere.configuration_iff_rank_three.mpr eg)
       ((modularPureBraids_iff_three (orderedBoundary_iff.mpr inj)).mpr
         (modularThreeBraids_iff.mpr three))
       (orderedForms_iff.mpr sec) (orderedBoundary_iff.mpr inj))) C
@@ -1429,6 +1428,11 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.twistData_iff
 #check External.esnaultGroechenig_small
 #check External.esnaultGroechenig_iff
+#check Disk.interval_pair
+#check External.RankTwo.span_of_periodic_pairs
+#check Constituent.stableSpan_of_periodic_pairs
+#check External.stableSpan_rank_two
+#check Sphere.configuration_iff_rank_three
 -- Esnault–Groechenig [7, Theorem 1.1 and Remark 2.4], as used in §4.4.
 #check External.EsnaultGroechenig
 #check External.configuration

@@ -99,14 +99,18 @@ end External
 namespace Palcoux
 open Sphere External
 
-theorem proposition41_of_modular_pure (eg : EsnaultGroechenig) (h : ModularPureBraids)
+theorem proposition41_of_modular_configuration (eg : ConfigurationIntegrality) (h : ModularPureBraids)
     (sec : OrderedForms) (inj : OrderedBoundary) : Proposition41 := by
   apply highPure_iff.mp
   intro M _ _ _ _ r hr
   let : BraidedFusionCategory ℂ M := @BraidedFusionCategory.ofExisting ℂ _ M _ _ _
   obtain ⟨van,ss⟩ := high_of_splitting M r hr
     (Disk.Slots.braid_iff_pure.mpr (h.splitting M r hr)) sec inj
-  exact high_characters M r (configuration eg) van ss
+  exact high_characters M r eg van ss
+
+theorem proposition41_of_modular_pure (eg : EsnaultGroechenig) (h : ModularPureBraids)
+    (sec : OrderedForms) (inj : OrderedBoundary) : Proposition41 :=
+  proposition41_of_modular_configuration (configuration eg) h sec inj
 
 end Palcoux
 end CatLib.Frobenius

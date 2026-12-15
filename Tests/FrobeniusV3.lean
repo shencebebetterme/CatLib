@@ -20,6 +20,17 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms External.integralModel_rank_one
 #print axioms External.twistData_iff
 #print axioms External.esnaultGroechenig_iff
+#print axioms External.stableSpan_rank_two
+#print axioms Sphere.configuration_iff_rank_three
+
+example {I : Type 1} {n : ℕ} (w : Fin n → I)
+    {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    (ρ : Representation ℂ (ColoredBraid.stabilizer w) V) (d : Module.finrank ℂ V = 2)
+    (p : ∀ g ∈ Sphere.twists (ColoredBraid.stabilizer w), External.Periodic ρ g)
+    (g : ColoredBraid.stabilizer w) {x : ℂ} (hx : Module.End.HasEigenvalue (ρ g) x) :
+    IsIntegral ℤ x :=
+  (External.stableSpan_rank_two w ρ d p).integral g hx
+
 #print axioms Disk.Slots.braid_small
 #print axioms Disk.Slots.pure_small_level
 #print axioms External.modularThreeBraids_iff

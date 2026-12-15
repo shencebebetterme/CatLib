@@ -68,15 +68,18 @@ theorem twistData_iff (A : Rep.{0} ℂ (stabilizer w)) [FiniteDimensional ℂ A]
   rw [h] at mem
   exact (Submodule.mem_bot ℂ).mp mem
 
-theorem esnaultGroechenig_small (hn : n ≤ 2) :
-    ∃ X : Compactification (stabilizer w), Peripheral w X.neighborhoods ∧ RigidIntegrality X := by
+theorem stabilizer_commutative (hn : n ≤ 2) : IsMulCommutative (stabilizer w) := by
   have pair : (Set.range (generator n)).Pairwise Commute := by
     rintro _ ⟨i,rfl⟩ _ ⟨j,rfl⟩ _
     rw [show i = j by omega]
   have com := Subgroup.isMulCommutative_closure pair
   rw [generator,PresentedGroup.closure_range_of] at com
-  let : IsMulCommutative (stabilizer w) :=
-    ⟨⟨fun x y => Subtype.ext (setLike_mul_comm (Subgroup.mem_top x.val) (Subgroup.mem_top y.val))⟩⟩
+  exact ⟨⟨fun x y => Subtype.ext (setLike_mul_comm (Subgroup.mem_top x.val)
+    (Subgroup.mem_top y.val))⟩⟩
+
+theorem esnaultGroechenig_small (hn : n ≤ 2) :
+    ∃ X : Compactification (stabilizer w), Peripheral w X.neighborhoods ∧ RigidIntegrality X := by
+  let := stabilizer_commutative w hn
   exact ⟨twistData w,cyclicTwists_peripheral w,rigidIntegrality_commutative _⟩
 
 /-- Restrict the arithmetic test to irreducible systems of rank at least two. -/

@@ -301,6 +301,7 @@ public import CatLib.FusionCategory.Frobenius.FiniteHomology
 public import CatLib.FusionCategory.Frobenius.FinitePeriods
 public import CatLib.FusionCategory.Frobenius.FiniteResolution
 public import CatLib.FusionCategory.Frobenius.FiniteRestriction
+public import CatLib.FusionCategory.Frobenius.FiniteExtensionSpan
 public import CatLib.FusionCategory.Frobenius.FiniteSemisimple
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
 public import CatLib.FusionCategory.Frobenius.FirstPanels
@@ -674,6 +675,8 @@ public import CatLib.FusionCategory.Frobenius.PureStep
 public import CatLib.FusionCategory.Frobenius.PureTransfer
 public import CatLib.FusionCategory.Frobenius.RadialPolynomial
 public import CatLib.FusionCategory.Frobenius.RankOneModel
+public import CatLib.FusionCategory.Frobenius.RankTwoConfiguration
+public import CatLib.FusionCategory.Frobenius.RankTwoSpan
 public import CatLib.FusionCategory.Frobenius.RealizeLimit
 public import CatLib.FusionCategory.Frobenius.RealizeSlots
 public import CatLib.FusionCategory.Frobenius.RecoupledCenter
