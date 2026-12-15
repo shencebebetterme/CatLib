@@ -103,13 +103,15 @@ theorem boundary_rank_le {d : ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.c
 /-- A residual test needs a triple on which the simultaneous fixed
 space has codimension at least two. Together with the fixed-space
 inequalities this forces at most 2d+1 active marks in rank d. -/
-def TripleTests (n r : ℕ) : Prop :=
-  ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 5 ≤ S.card →
+def TripleTestsFrom (m n r : ℕ) : Prop :=
+  ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → m ≤ S.card →
     ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
       B.ρ.IsIrreducible →
       (∀ T ⊆ S, S.card ≤ T.card + 2 * finrank ℂ (fixedOnMarks B T) + 2) →
       (∃ T ⊆ S, T.card ≤ 3 ∧ finrank ℂ (fixedOnMarks B T) + 2 ≤ finrank ℂ B) →
         JointOn (fun f : OrderedFace n S => (f.cut r).subtype) B
+
+abbrev TripleTests := TripleTestsFrom 5
 
 theorem orderedBoundaryAt_iff_triples : OrderedBoundaryAt n r ↔ TripleTests n r := by
   rw [orderedBoundaryAt_iff_fixed]

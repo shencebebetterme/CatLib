@@ -20,10 +20,18 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms Hodge.compatible_of_no_fixed_corner
 #print axioms Hodge.compatible_iff_simple
 #print axioms External.Five.joint
+#print axioms Pentagon.realize_between
+#print axioms External.Chord.contract
+#print axioms External.OrderedFormsAt.five_active
+#print axioms External.OrderedFormsAt.rank_two
 #print axioms External.ordered_inputs_iff
 
 example {r : ℕ} (forms : External.OrderedFormsAt r) : External.OrderedBoundaryAt 5 r :=
   forms.boundary_five
+
+example {n r : ℕ} {S : Finset ℕ} (forms : External.OrderedFormsAt r)
+    (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card) : External.FaceDetection n r S 2 :=
+  forms.rank_two ok size
 
 example {n r : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
     (hr : 0 < r) (S : Hodge.FourForms V r)

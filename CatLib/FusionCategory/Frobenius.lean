@@ -4,6 +4,7 @@ public import CatLib.FusionCategory.Frobenius.ActivePeriods
 public import CatLib.FusionCategory.Frobenius.AdaptedSection
 public import CatLib.FusionCategory.Frobenius.AdjointDual
 public import CatLib.FusionCategory.Frobenius.AdjointTrace
+public import CatLib.FusionCategory.Frobenius.AffineImage
 public import CatLib.FusionCategory.Frobenius.AffineTriangle
 public import CatLib.FusionCategory.Frobenius.AllDegreeChains
 public import CatLib.FusionCategory.Frobenius.AllDegreeComparison
@@ -316,6 +317,7 @@ public import CatLib.FusionCategory.Frobenius.FiniteSemisimple
 public import CatLib.FusionCategory.Frobenius.FiniteTrace
 public import CatLib.FusionCategory.Frobenius.FirstPanels
 public import CatLib.FusionCategory.Frobenius.FischerPairing
+public import CatLib.FusionCategory.Frobenius.FiveActive
 public import CatLib.FusionCategory.Frobenius.FiveBasis
 public import CatLib.FusionCategory.Frobenius.FiveBoundary
 public import CatLib.FusionCategory.Frobenius.FiveCancellation
@@ -647,6 +649,14 @@ public import CatLib.FusionCategory.Frobenius.PathCoefficients
 public import CatLib.FusionCategory.Frobenius.PathEntries
 public import CatLib.FusionCategory.Frobenius.PathGeometry
 public import CatLib.FusionCategory.Frobenius.PathTransport
+public import CatLib.FusionCategory.Frobenius.PentagonAction
+public import CatLib.FusionCategory.Frobenius.PentagonChords
+public import CatLib.FusionCategory.Frobenius.PentagonDiagram
+public import CatLib.FusionCategory.Frobenius.PentagonLift
+public import CatLib.FusionCategory.Frobenius.PentagonPeriod
+public import CatLib.FusionCategory.Frobenius.PentagonRotation
+public import CatLib.FusionCategory.Frobenius.PentagonSphere
+public import CatLib.FusionCategory.Frobenius.PentagonTwists
 public import CatLib.FusionCategory.Frobenius.PeriodCoordinates
 public import CatLib.FusionCategory.Frobenius.PeriodCorrection
 public import CatLib.FusionCategory.Frobenius.PeriodDifferences
