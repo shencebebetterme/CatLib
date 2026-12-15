@@ -31,12 +31,12 @@ private theorem move {X Y R W : C} (i : Y ⟶ A ⊗ W) (p : B ⊗ W ⟶ Y)
       rw [MonoidalCategory.whiskerLeft_comp,Category.assoc (A ◁ _),whisker_exchange_assoc f e]
       monoidal
 
-private theorem expand (r : Color) (x x' y' : Label) (p q : Trail)
+theorem expand {w : Rule} (s : Rows M a A w) (t : Rows M b B w) (f : A ⟶ B) (r : Color) (x x' y' : Label) (p q : Trail)
     (hr : rgt r x x') (hp : ok a x' y' p) (hq : ok b x' y' q) :
     s.inc x' y' p ≫ f ▷ M.V x' ≫ t.proj x' y' q =
     pool (slide false r a x x' y' p) (fun u =>
       pool (slide true r b x x' y' q) (fun v =>
-       (val u.w * val v.w) • (M.rin r u.y y' ≫
+       (w.value false r a x x' y' p u * w.value true r b x x' y' q v) • (M.rin r u.y y' ≫
         (s.inc x u.y u.p ≫ f ▷ M.V x ≫ t.proj x v.y v.p) ▷ M.gen r ≫ M.rout r v.y y'))) := by
   rw [move f _ _ _ _ (M.split r x x' hr),s.front _ _ _ _ _ hr hp,t.back _ _ _ _ _ hr hq,
     pool_comp]
@@ -83,6 +83,7 @@ theorem transport (l : Route) (hl : valid l) (y : Label) (p q : Trail)
     rw [scalar_pool]
     apply pool_eq
     intro v hv
+    simp only [standard]
     have fu := slide_ok _ _ _ _ _ _ _ _ hu
     have fv := slide_ok _ _ _ _ _ _ _ _ hv
     by_cases eq : u.y = v.y

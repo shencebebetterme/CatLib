@@ -126,7 +126,7 @@ def empty (M : Model C) : Rows M (.leaf none) (M.V 0) where
       have eq : y = x' := by simpa [ok,fwd] using hp
       subst y
       rw [single r _ _ h]
-      simp [pool,val,Z.one,lam]
+      simp [pool,standard,val,Z.one,lam]
       rw [← whisker_exchange_assoc M.unit.inv (M.rin _ _ _)]
       monoidal
   back := by
@@ -137,7 +137,7 @@ def empty (M : Model C) : Rows M (.leaf none) (M.V 0) where
       have eq : y = x' := by simpa [ok,fwd] using hp
       subst y
       rw [single r _ _ h]
-      simp [pool,val,Z.one,lam]
+      simp [pool,standard,val,Z.one,lam]
       rw [whisker_exchange_assoc M.unit.hom (M.rout _ _ _)]
       monoidal
 

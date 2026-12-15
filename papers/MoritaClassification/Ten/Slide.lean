@@ -85,9 +85,23 @@ structure Model (C : Type*) [Category* C] [FusionCategory ℂ C] where
 
 attribute [local instance] Model.simple
 
+/-- A coefficient rule that multiplies when a right edge moves through
+two successive left words. -/
+structure Rule where
+  value : Bool → Color → Shape → Label → Label → Label → Trail → Term → ℂ
+  mul : ∀ (inv : Bool) (r : Color) (a b : Shape) (x x' y' m : Label)
+      (p q : Trail) (u v : Term),
+    value inv r (.pair a b) x x' y' (.node m p q)
+      ⟨v.y,.node u.y v.p u.p, Z.mul u.w v.w⟩ =
+      value inv r b x x' m q u * value inv r a u.y m y' p v
+
+def standard : Rule where
+  value _ _ _ _ _ _ _ u := val u.w
+  mul _ _ _ _ _ _ _ _ _ _ u v := val_mul u.w v.w
+
 /-- Inclusions and projections for a parenthesized word. Only the
 single-generator instances will be input. -/
-structure Rows (M : Model C) (s : Shape) (A : C) where
+structure Rows (M : Model C) (s : Shape) (A : C) (w : Rule := standard) where
   inc : ∀ x y, Trail → (M.V y ⟶ A ⊗ M.V x)
   proj : ∀ x y, Trail → (A ⊗ M.V x ⟶ M.V y)
   dual : ∀ x y p q, ok s x y p → ok s x y q →
@@ -95,14 +109,14 @@ structure Rows (M : Model C) (s : Shape) (A : C) where
   front : ∀ r x x' y' p, rgt r x x' → ok s x' y' p →
     inc x' y' p ≫ A ◁ M.rin r x x' ≫ (α_ A (M.V x) (M.gen r)).inv =
     pool (slide false r s x x' y' p) (fun u =>
-      val u.w • (M.rin r u.y y' ≫ inc x u.y u.p ▷ M.gen r))
+      w.value false r s x x' y' p u • (M.rin r u.y y' ≫ inc x u.y u.p ▷ M.gen r))
   back : ∀ r x x' y' p, rgt r x x' → ok s x' y' p →
     (α_ A (M.V x) (M.gen r)).hom ≫ A ◁ M.rout r x x' ≫ proj x' y' p =
     pool (slide true r s x x' y' p) (fun u =>
-      val u.w • (proj x u.y u.p ▷ M.gen r ≫ M.rout r u.y y'))
+      w.value true r s x x' y' p u • (proj x u.y u.p ▷ M.gen r ≫ M.rout r u.y y'))
 
 namespace Rows
-variable {M : Model C} {a b : Shape} {A B : C} (s : Rows M a A) (t : Rows M b B)
+variable {M : Model C} {a b : Shape} {A B : C} {w : Rule} (s : Rows M a A w) (t : Rows M b B w)
 
 def pairIn (x y : Label) : Trail → (M.V y ⟶ (A ⊗ B) ⊗ M.V x)
   | .node m p q => s.inc m y p ≫ A ◁ t.inc x m q ≫ (α_ A B (M.V x)).inv
@@ -177,7 +191,7 @@ end
 
 /-- Tensor two path presentations. The coefficients on a composite
 path are products summed over all possible intermediate vertices. -/
-def join : Rows M (.pair a b) (A ⊗ B) where
+def join : Rows M (.pair a b) (A ⊗ B) w where
   inc := pairIn s t
   proj := pairOut s t
   dual := pair_dual s t
@@ -195,7 +209,7 @@ def join : Rows M (.pair a b) (A ⊗ B) where
         s.front _ _ _ _ _ e hz.2,pool_comp,smul_pool]
       apply pool_eq
       intro v _
-      rw [pairIn,val_mul,mul_smul,Linear.smul_comp,comp_whiskerRight,Category.assoc]
+      rw [pairIn,w.mul,mul_smul,Linear.smul_comp,comp_whiskerRight,Category.assoc]
       simp only [comp_whiskerRight]
   back := by
     intro r x x' y' z h hz
@@ -212,7 +226,7 @@ def join : Rows M (.pair a b) (A ⊗ B) where
         back₂,s.back _ _ _ _ _ e hz.2,comp_pool,smul_pool]
       apply pool_eq
       intro v _
-      rw [pairOut,val_mul,mul_smul,Linear.comp_smul,comp_whiskerRight]
+      rw [pairOut,w.mul,mul_smul,Linear.comp_smul,comp_whiskerRight]
       simp only [comp_whiskerRight,Category.assoc]
 
 end Rows
