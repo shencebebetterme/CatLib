@@ -124,6 +124,7 @@ public import CatLib.FusionCategory.Frobenius.ComparisonProduct
 public import CatLib.FusionCategory.Frobenius.ComplementTwists
 public import CatLib.FusionCategory.Frobenius.ComplexLimit
 public import CatLib.FusionCategory.Frobenius.ComplexTensors
+public import CatLib.FusionCategory.Frobenius.ComponentCount
 public import CatLib.FusionCategory.Frobenius.Configuration
 public import CatLib.FusionCategory.Frobenius.ContextBases
 public import CatLib.FusionCategory.Frobenius.ContextContraction
@@ -370,6 +371,7 @@ public import CatLib.FusionCategory.Frobenius.IndUnitPart
 public import CatLib.FusionCategory.Frobenius.IndexArithmetic
 public import CatLib.FusionCategory.Frobenius.IndexClosure
 public import CatLib.FusionCategory.Frobenius.IndexDivisors
+public import CatLib.FusionCategory.Frobenius.IndexExamples
 public import CatLib.FusionCategory.Frobenius.IndexRealization
 public import CatLib.FusionCategory.Frobenius.IndexSpectrum
 public import CatLib.FusionCategory.Frobenius.InertiaPrimitive

@@ -1713,12 +1713,17 @@ norms are independent of them.
 #check Local.projected_isMonHom
 #check Local.corollary10_4
 #check Local.corollary10_4_sum
+#check Local.componentMass_eq_one
+#check Local.component_count_bound
+#check Local.fpIndex_lt_count_succ_iff
+#check Local.fpIndex_eq_count_iff
 #check Local.doubleCoset_indices
 #check Local.corollary10_6_fp
 #check Local.corollary10_6_realization
 #check Local.fpIndex_sub_one_mem
 #check IndexDivisors.exceptional
 #check Local.corollary10_9_fp
+#check Local.corollary10_9_fp_iff
 #check simple_regular_of_connected_frobenius
 #check frobenius_of_simple_regular
 #check RestrictionIndex.spectrum

@@ -99,9 +99,12 @@ end
 
 #print axioms Local.corollary10_4
 #print axioms Local.corollary10_4_sum
+#print axioms Local.component_count_bound
+#print axioms Local.fpIndex_eq_count_iff
 #print axioms Local.corollary10_6_fp
 #print axioms Local.corollary10_6_realization
 #print axioms Local.corollary10_9_fp
+#print axioms Local.corollary10_9_fp_iff
 #print axioms RestrictionIndex.spectrum
 #print axioms theorem12_1
 #print axioms realizedOverUnit_of_simple
