@@ -695,6 +695,7 @@ public import CatLib.FusionCategory.Frobenius.Outgoing
 public import CatLib.FusionCategory.Frobenius.OutsideMark
 public import CatLib.FusionCategory.Frobenius.PackedBlock
 public import CatLib.FusionCategory.Frobenius.PacketChain
+public import CatLib.FusionCategory.Frobenius.PacketCodimension
 public import CatLib.FusionCategory.Frobenius.PacketDetection
 public import CatLib.FusionCategory.Frobenius.PacketDetectionNormal
 public import CatLib.FusionCategory.Frobenius.PacketFixed
@@ -793,6 +794,7 @@ public import CatLib.FusionCategory.Frobenius.PresentedWords
 public import CatLib.FusionCategory.Frobenius.PrimeMotion
 public import CatLib.FusionCategory.Frobenius.PrimeNeighbors
 public import CatLib.FusionCategory.Frobenius.PrimeOrbit
+public import CatLib.FusionCategory.Frobenius.PrimitiveSupport
 public import CatLib.FusionCategory.Frobenius.ProductAverage
 public import CatLib.FusionCategory.Frobenius.ProductDisk
 public import CatLib.FusionCategory.Frobenius.ProductLift

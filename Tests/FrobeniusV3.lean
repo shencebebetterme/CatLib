@@ -36,6 +36,11 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms External.Chord.Extension.long
 #print axioms External.Chord.packet_chain
 #print axioms External.boundary_chain
+#print axioms Boundary.joint_of_simple_subrepresentations
+#print axioms External.Chord.relation_support
+#print axioms External.Chord.independent_omissions
+#print axioms External.Chord.fixed_bound
+#print axioms External.boundary_packet_fixed_space
 #print axioms External.OrderedFormsAt.rank_four
 #print axioms External.AffineImage.full_support
 #print axioms External.AffineImage.centralizer_trivial

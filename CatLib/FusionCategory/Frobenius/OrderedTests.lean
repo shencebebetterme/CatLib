@@ -5,7 +5,7 @@ public import CatLib.FusionCategory.Frobenius.TripleBoundary
 public import CatLib.FusionCategory.Frobenius.FiveActive
 public import CatLib.FusionCategory.Frobenius.OddBoundary
 public import CatLib.FusionCategory.Frobenius.PacketRank
-public import CatLib.FusionCategory.Frobenius.PacketChain
+public import CatLib.FusionCategory.Frobenius.PacketCodimension
 public import CatLib.FusionCategory.Frobenius.SimpleChamber
 public import CatLib.FusionCategory.Frobenius.SmallComparisons
 
@@ -44,7 +44,7 @@ def RemainingBoundary (n r : ℕ) : Prop :=
   ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
     ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
       B.ρ.IsIrreducible → S.card ≤ finrank ℂ B + 1 → Chord.Neighbors B.ρ.toHomUnits →
-      (∀ T ⊆ S, S.card ≤ T.card + 2 * finrank ℂ (fixedOnMarks B T) + 2) →
+      (∀ T ⊆ S, S.card ≤ T.card + finrank ℂ (fixedOnMarks B T) + 1) →
       (∃ T ⊆ S, T.card ≤ 3 ∧ finrank ℂ (fixedOnMarks B T) + 2 ≤ finrank ℂ B) →
         JointOn (fun f : OrderedFace n S => (f.cut r).subtype) B
 
@@ -55,14 +55,13 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
   constructor
   · rintro ⟨h,d⟩
     exact ⟨fun r hr => (orderedFormsAt_iff_simple (by omega)).mp (h r hr),
-      fun n r _ hr S ok size B _ irr rank _ =>
-        orderedBoundaryAt_iff_triples.mp (d n r hr) S ok (by omega) B irr
-          (by dsimp only at rank ⊢; omega)⟩
+      fun n r _ hr S ok size B _ irr _ _ _ _ =>
+        (d n r hr).faces ok (by omega) _ B rfl inferInstance⟩
   rintro ⟨h,d⟩
   have forms (r) (hr : 3 ≤ r) : OrderedFormsAt r :=
     (orderedFormsAt_iff_simple (by omega)).mpr (h r hr)
   refine ⟨forms,fun n r hr => orderedBoundaryAt_iff_triples.mpr ?_⟩
-  intro S ok size B _ irr rank bound triple
+  intro S ok size B _ irr rank _bound triple
   dsimp only at rank
   rcases size.eq_or_lt with e|lt
   · exact Chord.joint_five ok e.symm B irr (forms r hr)
@@ -72,7 +71,8 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
   · intro b hb
     by_contra bad
     have near := Chord.boundary_neighbors B (by omega) ok (by omega) irr b hb bad
-    exact bad (d n r (by omega) hr S ok lt B irr le near bound triple b hb)
+    exact bad (d n r (by omega) hr S ok lt B irr le near
+      (Chord.fixed_bound B (by omega) ok lt irr b hb bad) triple b hb)
   exact Chord.packet_chain B (by omega) ok lt (by omega) irr
 
 end CatLib.Frobenius.External
