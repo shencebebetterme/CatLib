@@ -1,0 +1,39 @@
+module
+
+public import papers.MoritaClassification.Ten.GaugePresentation
+public import papers.MoritaClassification.Ten.PathCells
+public import papers.MoritaClassification.Ten.Positive
+public import papers.MoritaClassification.LargeRanks
+
+/-! # Existence and uniqueness for the five large Hecke actions
+
+The three self-dual generators, their multiplication columns and
+pseudo-unitarity suffice. The elementary interchanges, the 130 path
+coefficients and the separable multiplication are all derived.
+-/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.MoritaClassification.HeckeRules
+open CategoryTheory Actions RankTen
+set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxSize 4096
+set_option maxHeartbeats 1100000
+
+universe u
+variable {C : Type u} [Category.{0} C] [FusionCategory ℂ C] (H : HeckeRules C)
+
+theorem presentation (pu : IsPseudoUnitary C) : Nonempty (Path.Presentation H.e H.unit) :=
+  Path.Gauge.presentation H (H.local_of_positive pu)
+
+theorem rank_ten_lift (pu : IsPseudoUnitary C) : Model.r10.HasLift H.e :=
+  Path.lift H.e H.unit (H.presentation pu).some H.fusion
+
+theorem count_large_positive (pu : IsPseudoUnitary C) (r : Model) (hr : 10 ≤ r.rank) :
+    Nat.card (H.Fiber r) = 1 :=
+  H.count_large_of_ten (H.rank_ten_lift pu) r hr
+
+theorem rank_ten_unique (pu : IsPseudoUnitary C) : Subsingleton (H.Fiber .r10) ∧ Nonempty (H.Fiber .r10) :=
+  Nat.card_eq_one_iff_unique.mp (H.count_large_positive pu .r10 (by decide))
+
+end CatLib.MoritaClassification.HeckeRules

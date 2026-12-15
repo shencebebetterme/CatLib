@@ -3,7 +3,7 @@ module
 public import papers.MoritaClassification.Recognition
 public import papers.MoritaClassification.Adjacent.DiagramSymmetry
 public import papers.MoritaClassification.Classification
-public import papers.MoritaClassification.Ten.PathCells
+public import papers.MoritaClassification.Ten.Existence
 public import papers.MoritaClassification.AlgebraX5.Transport
 public import papers.MoritaClassification.AlgebraX6.Transport
 public import CatLib.TensorCategory.Module.MoritaLinearEquivalence
@@ -60,8 +60,7 @@ theorem morita_of_cells : AreCategoricallyMoritaEquivalent.{0,0} ℂ P C :=
 the seven simple dimension lists and invertible counts of Table 1. -/
 theorem theorem1_1_of_data
     (five : ∀ i : SimpleClass P, fusionFPDim ℂ i.rep = 3 + 6*φ →
-      Nonempty (AlgebraX5.Transport i.rep))
-    (paths : RankTen.Path.Presentation H.e H.unit) :
+      Nonempty (AlgebraX5.Transport i.rep)) :
     Classification C ∧ moritaClass ℂ P = moritaClass ℂ C ∧ Nat.card (moritaClass ℂ P) = 7 := by
   have b := p.morita_of_cells seven H universal six
   obtain ⟨h,M,_,hm,⟨t⟩⟩ := p.comparison_at_two H b seven
@@ -72,7 +71,7 @@ theorem theorem1_1_of_data
     let := (mixedFusion M).rigid
     exact AlgebraX5.transport t.reverseEquivalence fun i d => (five i d).map AlgebraX5.Transport.cells
   have result := h.classification_of_cells H swap hm a
-    (RankTen.Path.cells H.e H.unit H.fusion paths)
+    (RankTen.Path.cells H.e H.unit H.fusion (H.presentation h.pseudoUnitary).some)
   exact ⟨result,b.moritaClass_eq,by rw [b.moritaClass_eq,result.seven]⟩
 
 omit p seven six in

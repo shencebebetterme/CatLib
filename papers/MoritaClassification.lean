@@ -32,6 +32,8 @@ public import papers.MoritaClassification.Adjacent.TwistedFixed
 public import papers.MoritaClassification.Adjacent.TwistedGram
 public import papers.MoritaClassification.Adjacent.TwistedGramObstruction
 public import papers.MoritaClassification.Adjacent.TwistedTrace
+public import papers.MoritaClassification.Ten.Existence
+public import papers.MoritaClassification.Principal
 public import papers.MoritaClassification.MinimumAlgebra
 public import papers.MoritaClassification.ModuleRanks
 public import papers.MoritaClassification.Obstructions
@@ -253,6 +255,28 @@ namespace CatLib.MoritaClassification
 #check AlgebraX6.Transport.cells
 #check RankTen.Path.cells
 #check RankTen.Path.lift
+#check Fibonacci.Chart.pentagon
+#check Fibonacci.Split.MatrixData.solve
+#check Fibonacci.Split.MatrixData.positive
+#check Fibonacci.local_of_square
+#check Fibonacci.square
+#check Fibonacci.Digon.scalar
+#check Fibonacci.digon
+#check HeckeRules.only_unit
+#check HeckeRules.local_of_positive
+#check RankTen.Path.Gauge.left_iso
+#check RankTen.Path.Gauge.right_iso
+#check RankTen.Path.Gauge.mon_compare
+#check RankTen.Path.Gauge.normalize
+#check RankTen.Path.Gauge.of_local
+#check RankTen.Path.Gauge.presentation
+#check HeckeRules.presentation
+#check HeckeRules.rank_ten_lift
+#check HeckeRules.count_large_positive
+#check HeckeRules.rank_ten_unique
+#check Principal.rank
+#check Principal.odd_rank
+#check Principal.dual_seven
 #check HeckeRules.reversing
 #check HeckeRules.trivial_identity
 #check HeckeRules.reversing_involution
