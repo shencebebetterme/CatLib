@@ -122,7 +122,7 @@ theorem integralModel_iff_local (irr : ρ.IsIrreducible)
 def QuasiLocalBounds : Prop :=
   ∀ {J : Type 1} {m : ℕ}, 4 ≤ m → ∀ u : Fin m → J,
     ∀ {W : Type} [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
-    (σ : Representation ℂ (stabilizer u) W), 4 ≤ finrank ℂ W → σ.IsIrreducible →
+    (σ : Representation ℂ (stabilizer u) W), 4 ≤ finrank ℂ W → Profile.Active σ m → σ.IsIrreducible →
     (Set.range fun g => LinearMap.det (σ g)).Finite →
     (∀ g ∈ twists (stabilizer u), QuasiUnipotent σ g) →
     Parabolic (twists (stabilizer u)) (Rep.of (σ.linHom σ)) → LocalTraceBounds σ
@@ -137,9 +137,12 @@ theorem esnaultGroechenig_of_local (h : QuasiLocalBounds) : EsnaultGroechenig :=
     obtain ⟨L,hL,a⟩ := (cyclicTwists_peripheral u).transverse g hg
     exact localQuasi L hL g a
   have rig := (parabolic_iff_traceZero σ).mpr ((twistData_iff u _).mp van)
-  by_cases large : 4 ≤ finrank ℂ W
-  · exact (integralModel_iff_local σ irr q rig).mpr (h hm u σ large irr det q rig)
-  exact integralModel_rank_three σ irr q rig (by omega)
+  apply Profile.integralModel_of_active (P := False) _ (Profile.support_le σ) le_rfl irr q (fun f => f.elim) rig
+  intro n hn _ w V _ _ _ ρ lo _ active simple finite quasi _ rigid _
+  by_cases large : 4 ≤ finrank ℂ V
+  · exact (integralModel_iff_local ρ simple quasi rigid).mpr
+      (h hn w ρ large active simple finite quasi rigid)
+  exact integralModel_rank_three ρ simple quasi rigid (by omega)
 
 end CatLib.Frobenius.External
 
@@ -150,7 +153,7 @@ open External ColoredBraid Module
 def PeriodicLocalBounds : Prop :=
   ∀ {I : Type 1} {n : ℕ}, 4 ≤ n → ∀ w : Fin n → I,
     ∀ {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
-    (ρ : Representation ℂ (stabilizer w) V), 4 ≤ finrank ℂ V → ρ.IsIrreducible →
+    (ρ : Representation ℂ (stabilizer w) V), 4 ≤ finrank ℂ V → Profile.Active ρ n → ρ.IsIrreducible →
     (Set.range fun g => LinearMap.det (ρ g)).Finite →
     (∀ g ∈ twists (stabilizer w), Periodic ρ g) →
     Parabolic (twists (stabilizer w)) (Rep.of (ρ.linHom ρ)) → LocalTraceBounds ρ
@@ -158,7 +161,7 @@ def PeriodicLocalBounds : Prop :=
 theorem configuration_iff_local :
     ConfigurationIntegrality ↔ PeriodicLocalBounds := by
   constructor
-  · intro h I n _ w V _ _ _ ρ _ irr det p rig
+  · intro h I n _ w V _ _ _ ρ _ _ irr det p rig
     exact (integralModel_iff_local ρ irr (fun g hg => (p g hg).quasiUnipotent) rig).mp
       (integralModel_of_stableSpan irr (h w ρ irr det p rig))
   intro h
@@ -168,8 +171,11 @@ theorem configuration_iff_local :
     fun g hg => (p g hg).quasiUnipotent
   apply (interval_traces_iff_reduced ρ q).mp
   apply (integralModel_iff_interval_traces ρ irr q).mp
-  by_cases large : 4 ≤ finrank ℂ V
-  · exact (integralModel_iff_local ρ irr q rig).mpr (h hn w ρ large irr det p rig)
-  exact integralModel_rank_three ρ irr q rig (by omega)
+  apply Profile.integralModel_of_active (P := True) _ (Profile.support_le ρ) le_rfl irr q (fun _ => p) rig
+  intro m hm _ u W _ _ _ σ lo _ active simple finite quasi periodic rigid _
+  by_cases large : 4 ≤ finrank ℂ W
+  · exact (integralModel_iff_local σ simple quasi rigid).mpr
+      (h hm u σ large active simple finite (periodic trivial) rigid)
+  exact integralModel_rank_three σ simple quasi rigid (by omega)
 
 end CatLib.Frobenius.Sphere

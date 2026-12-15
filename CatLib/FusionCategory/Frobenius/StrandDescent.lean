@@ -93,10 +93,10 @@ theorem descend_rigid (rig : Parabolic (twists (stabilizer w)) (Rep.of (ρ.linHo
 variable [FiniteDimensional ℂ V]
 
 omit sc in
-theorem model_of_cover (s : stabilizer u →* stabilizer w)
+theorem model_of_stable_cover (s : stabilizer u →* stabilizer w)
     (cover : ∀ g : stabilizer w, endpointPerm n g.val = 1 → ∃ y, Scalar (ρ (g*(s y)⁻¹)))
     (irr : ρ.IsIrreducible) (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
-    (model : IntegralModel (ρ.comp s)) (dim : 0 < finrank ℂ V) : IntegralModel ρ := by
+    (model : StableSpan (ρ.comp s)) (dim : 0 < finrank ℂ V) : IntegralModel ρ := by
   apply (integralModel_iff_interval_traces ρ irr q).mpr
   intro l _ _ hl
   have det : IsIntegral ℤ (LinearMap.det (ρ l.prod)) := by
@@ -116,7 +116,7 @@ theorem model_of_cover (s : stabilizer u →* stabilizer w)
   obtain ⟨h,a,e⟩ := cover g pg
   have ia : IsIntegral ℤ a := by
     have d := det.mul (integral_det_of_integral_spectrum ((ρ.comp s) h⁻¹)
-      (fun _ => model.stableSpan.integral _))
+      (fun _ => model.integral _))
     change IsIntegral ℤ (LinearMap.det (ρ g) * LinearMap.det (ρ (s h⁻¹))) at d
     rw [map_inv,← map_mul,← map_mul,e,LinearMap.det_smul,map_one,mul_one] at d
     exact IsIntegral.of_pow dim d
@@ -125,7 +125,14 @@ theorem model_of_cover (s : stabilizer u →* stabilizer w)
     rfl
   change IsIntegral ℤ (LinearMap.trace ℂ V (ρ g))
   rw [a',map_smul,smul_eq_mul]
-  exact ia.mul (model.stableSpan.character _)
+  exact ia.mul (model.character _)
+
+omit sc in
+theorem model_of_cover (s : stabilizer u →* stabilizer w)
+    (cover : ∀ g : stabilizer w, endpointPerm n g.val = 1 → ∃ y, Scalar (ρ (g*(s y)⁻¹)))
+    (irr : ρ.IsIrreducible) (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
+    (model : IntegralModel (ρ.comp s)) (dim : 0 < finrank ℂ V) : IntegralModel ρ := by
+  exact model_of_stable_cover ρ s cover irr q model.stableSpan dim
 
 theorem ascend (irr : ρ.IsIrreducible) (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
     (model : IntegralModel (σ)) (dim : 0 < finrank ℂ V) : IntegralModel ρ := by

@@ -188,6 +188,12 @@ example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S
 #print axioms External.integralModel_rank_three
 #print axioms External.integralModel_through_three
 #print axioms External.rigidIntegrality_through_three
+#print axioms External.quasi_finite_determinant
+#print axioms External.StrandDescent.Summand.rigid
+#print axioms External.Profile.model_of_atoms
+#print axioms External.Profile.rigid_atom
+#print axioms External.Profile.integralModel_of_active
+#print axioms External.integralModel_three_active
 #print axioms External.testWords_finite
 #print axioms External.integralModel_iff_short
 #print axioms External.integralModel_iff_local

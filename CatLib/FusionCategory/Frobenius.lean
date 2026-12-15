@@ -1,7 +1,9 @@
 module
 
+public import CatLib.FusionCategory.Frobenius.ActiveCount
 public import CatLib.FusionCategory.Frobenius.ActiveIntervals
 public import CatLib.FusionCategory.Frobenius.ActivePeriods
+public import CatLib.FusionCategory.Frobenius.ActiveReduction
 public import CatLib.FusionCategory.Frobenius.AdaptedSection
 public import CatLib.FusionCategory.Frobenius.AdjacentMotion
 public import CatLib.FusionCategory.Frobenius.AdjointDual
@@ -142,6 +144,9 @@ public import CatLib.FusionCategory.Frobenius.ColumnSection
 public import CatLib.FusionCategory.Frobenius.ColumnStages
 public import CatLib.FusionCategory.Frobenius.CommonBranch
 public import CatLib.FusionCategory.Frobenius.CommutantProjection
+public import CatLib.FusionCategory.Frobenius.CommutingEnd
+public import CatLib.FusionCategory.Frobenius.CommutingRigidity
+public import CatLib.FusionCategory.Frobenius.CommutingSection
 public import CatLib.FusionCategory.Frobenius.ComparisonImage
 public import CatLib.FusionCategory.Frobenius.ComparisonProduct
 public import CatLib.FusionCategory.Frobenius.ComplementTwists
@@ -785,6 +790,7 @@ public import CatLib.FusionCategory.Frobenius.PureMotion
 public import CatLib.FusionCategory.Frobenius.PurePeripheral
 public import CatLib.FusionCategory.Frobenius.PureStep
 public import CatLib.FusionCategory.Frobenius.PureTransfer
+public import CatLib.FusionCategory.Frobenius.QuasiDeterminant
 public import CatLib.FusionCategory.Frobenius.RadialPolynomial
 public import CatLib.FusionCategory.Frobenius.QuasiTwists
 public import CatLib.FusionCategory.Frobenius.RankOneCycles
@@ -901,9 +907,12 @@ public import CatLib.FusionCategory.Frobenius.SumNorm
 public import CatLib.FusionCategory.Frobenius.SumTensor
 public import CatLib.FusionCategory.Frobenius.SumTest
 public import CatLib.FusionCategory.Frobenius.SumUnitors
+public import CatLib.FusionCategory.Frobenius.SummandModel
 public import CatLib.FusionCategory.Frobenius.SwitchClosure
 public import CatLib.FusionCategory.Frobenius.TableGeometry
 public import CatLib.FusionCategory.Frobenius.TablePeriods
+public import CatLib.FusionCategory.Frobenius.TailMotion
+public import CatLib.FusionCategory.Frobenius.TailSection
 public import CatLib.FusionCategory.Frobenius.Tangle
 public import CatLib.FusionCategory.Frobenius.TargetCover
 public import CatLib.FusionCategory.Frobenius.TargetLift

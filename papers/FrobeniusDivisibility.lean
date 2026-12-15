@@ -37,7 +37,7 @@ theorem theorem11_standard_of_references (eg : External.EsnaultGroechenig)
 open External in
 /-- The arithmetic input bounds traces of powers at finitely many primes,
 with a multiplier for each prime and word. It tests positive interval words with
-connected support of lengths 3 through d² in rank d ≥ 4 on at least four strands,
+connected support of lengths 3 through d² in rank d ≥ 4 on at least four active strands,
 excluding pairs covered by the rank-one perturbation argument. Only representations
 with no finite orbit of lines require testing. Rank three is proved for every
 coloring and strand count, even with quasi-unipotent twists.
@@ -1578,6 +1578,12 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.integralModel_rank_three
 #check External.integralModel_through_three
 #check External.rigidIntegrality_through_three
+#check External.quasi_finite_determinant
+#check External.StrandDescent.Summand.rigid
+#check External.Profile.model_of_atoms
+#check External.Profile.rigid_atom
+#check External.Profile.integralModel_of_active
+#check External.integralModel_three_active
 #check External.testWords_finite
 #check External.integralModel_iff_short
 #check External.integralModel_iff_local
