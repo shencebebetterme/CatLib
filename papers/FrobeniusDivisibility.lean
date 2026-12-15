@@ -38,7 +38,8 @@ open External in
 /-- The arithmetic input bounds traces of powers at finitely many primes,
 with a multiplier for each prime and word. It tests positive interval words with
 connected support of lengths 3 through d² in rank d ≥ 3 on at least four strands,
-excluding pairs covered by the rank-one perturbation argument.
+excluding pairs covered by the rank-one perturbation argument. In rank three
+at least one interval twist must fail the scalar plus rank-one condition.
 The chamber input tests the primitive equations on simple summands.
 Independent boundary tests in rank d require 6 ≤ s ≤ 2d active marks and
 a set of at most three marks with fixed-space codimension at least two. Both inputs
@@ -1488,6 +1489,13 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check WordBound.uniform
 #check WordBound.trace_of_short
 #check WordBound.trace_of_short_connected
+#check RankOneUpdate.rank_one_span
+#check RankOneUpdate.trace_cutoff
+#check External.integralModel_four_reflections
+#check External.Hexagon.auxiliary
+#check RankOneUpdate.BadCycle.transverse
+#check External.reflection_traces
+#check External.integralModel_rank_three_reflections
 #check External.testWords_finite
 #check External.integralModel_iff_short
 #check External.integralModel_iff_local

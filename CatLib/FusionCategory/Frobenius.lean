@@ -22,6 +22,7 @@ public import CatLib.FusionCategory.Frobenius.AllDegreeSurjection
 public import CatLib.FusionCategory.Frobenius.AlternateInput
 public import CatLib.FusionCategory.Frobenius.ArrowBounds
 public import CatLib.FusionCategory.Frobenius.AssociateMotion
+public import CatLib.FusionCategory.Frobenius.BadCycle
 public import CatLib.FusionCategory.Frobenius.BalancedEquations
 public import CatLib.FusionCategory.Frobenius.BalancedPair
 public import CatLib.FusionCategory.Frobenius.BalancedPoint
@@ -336,6 +337,7 @@ public import CatLib.FusionCategory.Frobenius.FourAverage
 public import CatLib.FusionCategory.Frobenius.FourFrames
 public import CatLib.FusionCategory.Frobenius.FourMarks
 public import CatLib.FusionCategory.Frobenius.FourPeriods
+public import CatLib.FusionCategory.Frobenius.FourReflections
 public import CatLib.FusionCategory.Frobenius.FourSection
 public import CatLib.FusionCategory.Frobenius.FrameAverage
 public import CatLib.FusionCategory.Frobenius.FrameLift
@@ -375,6 +377,8 @@ public import CatLib.FusionCategory.Frobenius.GradedDuality
 public import CatLib.FusionCategory.Frobenius.GradedHomology
 public import CatLib.FusionCategory.Frobenius.GradedSource
 public import CatLib.FusionCategory.Frobenius.GradedTwist
+public import CatLib.FusionCategory.Frobenius.HexagonRelations
+public import CatLib.FusionCategory.Frobenius.HexagonTriangle
 public import CatLib.FusionCategory.Frobenius.HighAdjoint
 public import CatLib.FusionCategory.Frobenius.HighComparison
 public import CatLib.FusionCategory.Frobenius.HighInterval
@@ -726,7 +730,9 @@ public import CatLib.FusionCategory.Frobenius.PureStep
 public import CatLib.FusionCategory.Frobenius.PureTransfer
 public import CatLib.FusionCategory.Frobenius.RadialPolynomial
 public import CatLib.FusionCategory.Frobenius.QuasiTwists
+public import CatLib.FusionCategory.Frobenius.RankOneCycles
 public import CatLib.FusionCategory.Frobenius.RankOneModel
+public import CatLib.FusionCategory.Frobenius.RankThreeReflections
 public import CatLib.FusionCategory.Frobenius.RankTwoConfiguration
 public import CatLib.FusionCategory.Frobenius.RankTwoSpan
 public import CatLib.FusionCategory.Frobenius.RealizeLimit
@@ -770,6 +776,7 @@ public import CatLib.FusionCategory.Frobenius.SemisimpleBlocks
 public import CatLib.FusionCategory.Frobenius.SemisimpleDescent
 public import CatLib.FusionCategory.Frobenius.SeparateColumns
 public import CatLib.FusionCategory.Frobenius.SeparateRows
+public import CatLib.FusionCategory.Frobenius.ShiftedTraces
 public import CatLib.FusionCategory.Frobenius.SignMoves
 public import CatLib.FusionCategory.Frobenius.SignRules
 public import CatLib.FusionCategory.Frobenius.SignWitness
@@ -855,6 +862,7 @@ public import CatLib.FusionCategory.Frobenius.TraceDenominators
 public import CatLib.FusionCategory.Frobenius.TraceFreeRigidity
 public import CatLib.FusionCategory.Frobenius.TraceInsertion
 public import CatLib.FusionCategory.Frobenius.TracedBraids
+public import CatLib.FusionCategory.Frobenius.TransverseTriangle
 public import CatLib.FusionCategory.Frobenius.TreeBasis
 public import CatLib.FusionCategory.Frobenius.TreeCoefficient
 public import CatLib.FusionCategory.Frobenius.TreeComparison

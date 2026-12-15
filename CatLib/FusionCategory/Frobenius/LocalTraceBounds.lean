@@ -2,6 +2,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.AlgebraicCharacter
 public import CatLib.FusionCategory.Frobenius.FiniteCharacterTest
+public import CatLib.FusionCategory.Frobenius.RankThreeReflections
 public import CatLib.FusionCategory.Frobenius.RigidTriple
 public import CatLib.FusionCategory.Frobenius.TraceDenominators
 public import Mathlib.GroupTheory.Schreier
@@ -35,7 +36,8 @@ theorem configuration_trace_field (irr : ρ.IsIrreducible)
 /-- Only the indicated finite set of interval words needs a spectral test. -/
 def testWords : Set (List (stabilizer w)) :=
   {l | 3 ≤ l.length ∧ l.length ≤ (finrank ℂ V)^2 ∧ ConnectedSupport l ∧
-    (∀ g ∈ l, g ∈ intervalGenerators w) ∧ NeedsTrace ρ l}
+    (∀ g ∈ l, g ∈ intervalGenerators w) ∧ NeedsTrace ρ l ∧
+    (finrank ℂ V ≤ 3 → ¬ IntervalReflections ρ)}
 
 omit [FiniteDimensional ℂ V] in
 theorem testWords_finite : (testWords ρ).Finite := by
@@ -54,6 +56,10 @@ theorem integralModel_iff_short (irr : ρ.IsIrreducible)
   refine ⟨fun h l _ μ he => isIntegral_eigenvalue_of_integral_traces (ρ l.prod)
     (fun m _ => by rw [← map_pow]; exact h.stableSpan.character _) he,?_⟩
   intro h
+  by_cases residual : finrank ℂ V ≤ 3 → ¬ IntervalReflections ρ
+  case neg =>
+    push Not at residual
+    exact integralModel_rank_three_reflections ρ irr q residual.2 residual.1
   obtain ⟨F⟩ := configuration_trace_field ρ irr q rig
   rw [integralModel_iff_interval_traces ρ irr q]
   intro w' _ _ hw'
@@ -70,7 +76,7 @@ theorem integralModel_iff_short (irr : ρ.IsIrreducible)
         obtain ⟨u,hu,e⟩ := WordBound.repeat_word l m
         rw [← map_pow,← e]
         exact RankOneUpdate.trace_pair ρ p r prod u (fun g hg => cover g (hu g hg))
-      exact h l ⟨long,len,con,gen,active,pair⟩ _ he
+      exact h l ⟨long,len,con,gen,⟨active,pair⟩,residual⟩ _ he
     push Not at active
     obtain ⟨x,hx,hc⟩ := active
     rw [constant_word con hx hc,map_pow] at he

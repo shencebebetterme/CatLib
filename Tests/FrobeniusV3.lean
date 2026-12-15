@@ -114,6 +114,13 @@ example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S
 #print axioms WordBound.uniform
 #print axioms WordBound.trace_of_short
 #print axioms WordBound.trace_of_short_connected
+#print axioms RankOneUpdate.rank_one_span
+#print axioms RankOneUpdate.trace_cutoff
+#print axioms External.integralModel_four_reflections
+#print axioms External.Hexagon.auxiliary
+#print axioms RankOneUpdate.BadCycle.transverse
+#print axioms External.reflection_traces
+#print axioms External.integralModel_rank_three_reflections
 #print axioms External.testWords_finite
 #print axioms External.integralModel_iff_short
 #print axioms External.integralModel_iff_local
@@ -128,6 +135,14 @@ example {I : Type 1} (w : Fin 3 → I)
     (rig : Parabolic (twists (stabilizer w)) (Rep.of (ρ.linHom ρ))) :
     IntegralModel ρ :=
   integralModel_three_quasi ρ irr p rig
+
+open ColoredBraid External Sphere in
+example {I : Type 1} {n : ℕ} (w : Fin n → I)
+    {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    (ρ : Representation ℂ (stabilizer w) V) (irr : ρ.IsIrreducible)
+    (p : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
+    (r : IntervalReflections ρ) (d : Module.finrank ℂ V = 3) : IntegralModel ρ :=
+  integralModel_rank_three_reflections ρ irr p r d.le
 
 open ColoredBraid External in
 example {I : Type 1} (w : Fin 3 → I) :
