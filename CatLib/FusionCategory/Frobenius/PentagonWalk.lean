@@ -80,7 +80,7 @@ include rank two
 
 theorem four : Tests (Set.range F) 4 := by
   apply cycle_tests F rank two
-  intro a l lo hi nodup chain
+  intro a l lo hi nodup chain _
   obtain ⟨t,h⟩ := classify F far lo nodup chain
   have e := congrArg List.length h
   simp [tour] at e
@@ -97,7 +97,7 @@ theorem all (cycles : ∀ t, (tour t 0 ++ [0]).IsChain N →
       IsIntegral ℤ (LinearMap.trace ℂ V ((tour t 0).map F).prod)) (n : ℕ) :
     Tests (Set.range F) n := by
   apply cycle_tests F rank two
-  intro a l lo _ nodup chain
+  intro a l lo _ nodup chain _
   obtain ⟨t,h⟩ := classify F far lo nodup chain
   rw [h] at chain ⊢
   have go (a) (c : (tour t a ++ [a]).IsChain N) :

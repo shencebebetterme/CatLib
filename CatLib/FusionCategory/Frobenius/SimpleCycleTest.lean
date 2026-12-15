@@ -94,7 +94,7 @@ private theorem no_pair {l : List ι} (prior : Tests (Set.range F) (l.length-1))
 theorem cycle_tests {n : ℕ} (two : Tests (Set.range F) 2)
     (test : ∀ (a : ι) (l : List ι), 3 ≤ l.length+1 → l.length+1 ≤ n →
       (a::l).Nodup → (a::l ++ [a]).IsChain (fun i j => ¬ Commute (F i) (F j)) →
-      IsIntegral ℤ (tr (W (a::l)))) : Tests (Set.range F) n := by
+      Tests (Set.range F) l.length → IsIntegral ℤ (tr (W (a::l)))) : Tests (Set.range F) n := by
   intro x hx len
   induction d : x.length using Nat.strong_induction_on generalizing x with
   | h d ih =>
@@ -107,13 +107,16 @@ theorem cycle_tests {n : ℕ} (two : Tests (Set.range F) 2)
       fun t ht u => ih _ (by omega) t ht (by omega) rfl
     by_contra bad
     apply bad
-    apply test a l (by omega) len (distinct_labels F rank prior bad)
+    apply test a l (by omega) len (distinct_labels F rank prior bad) _ prior
     apply List.isChain_iff_forall_rel_of_append_cons_cons.mpr
     intro i j p q e
     cases q using List.reverseRecOn with
     | nil =>
       rw [show p ++ [i,j] = (p ++ [i]) ++ [j] by simp] at e
-      obtain ⟨u,v⟩ := List.append_inj e (by have l := congrArg List.length e; simp only [List.length_append,List.length_cons,List.length_nil] at l ⊢; omega)
+      obtain ⟨u,v⟩ := List.append_inj e (by
+        have t := congrArg List.length e
+        simp only [List.length_append,List.length_cons,List.length_nil] at t ⊢
+        omega)
       have h : j = a := (List.singleton_inj.mp v).symm
       subst j
       have r : (a::l) = p ++ [i] := u
@@ -128,7 +131,10 @@ theorem cycle_tests {n : ℕ} (two : Tests (Set.range F) 2)
         simpa only [List.map_append,List.map_singleton,List.prod_append,List.prod_singleton] using bad
     | append_singleton q b =>
       rw [show p ++ (i::j::(q ++ [b])) = (p ++ (i::j::q)) ++ [b] by simp] at e
-      have h := (List.append_inj e (by have l := congrArg List.length e; simp only [List.length_append,List.length_cons,List.length_nil] at l ⊢; omega)).1
+      have h := (List.append_inj e (by
+        have t := congrArg List.length e
+        simp only [List.length_append,List.length_cons,List.length_nil] at t ⊢
+        omega)).1
       exact no_pair F rank (l := a::l) (by simpa using prior) bad p q i j h
 
 end CatLib.Frobenius.RankOneUpdate
