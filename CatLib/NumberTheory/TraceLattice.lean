@@ -142,15 +142,17 @@ theorem fg_operator_span [ρ.IsSemisimpleRepresentation]
   | add a b _ _ ha hb => rw [add_mul, map_add, ha, hb, zero_add]
   | smul r a _ ha => rw [Algebra.smul_mul_assoc, map_smul, ha, smul_zero]
 
-omit [FiniteDimensional K V] [NumberField K] in
-/-- Apply the integral operator span to every vector of a fixed basis. -/
-theorem exists_invariant_lattice_of_fg_operator_span {ι : Type*} [Finite ι] (b : Basis ι K V)
-    (h : (Submodule.span (𝓞 K) (Set.range ρ)).FG) :
-    ∃ L : Submodule (𝓞 K) V, L.FG ∧ Submodule.span K (L : Set V) = ⊤ ∧
+omit [FiniteDimensional K V] [NumberField K] [Module (𝓞 K) V] [IsScalarTower (𝓞 K) K V] in
+/-- Apply a finitely generated operator span over the coefficient ring
+to every vector of a fixed basis. -/
+theorem exists_invariant_span_of_fg_operator_span {R : Type*} [CommRing R] [Algebra R K]
+    [Module R V] [IsScalarTower R K V] {ι : Type*} [Finite ι] (b : Basis ι K V)
+    (h : (Submodule.span R (Set.range ρ)).FG) :
+    ∃ L : Submodule R V, L.FG ∧ Submodule.span K (L : Set V) = ⊤ ∧
       ∀ g x, x ∈ L → ρ g x ∈ L := by
-  let N := Submodule.span (𝓞 K) (Set.range ρ)
-  let ev (i : ι) : Module.End K V →ₗ[𝓞 K] V :=
-    (LinearMap.applyₗ (R := K) (M₂ := V) (b i)).restrictScalars (𝓞 K)
+  let N := Submodule.span R (Set.range ρ)
+  let ev (i : ι) : Module.End K V →ₗ[R] V :=
+    (LinearMap.applyₗ (R := K) (M₂ := V) (b i)).restrictScalars R
   let L := ⨆ i, N.map (ev i)
   have mem (i : ι) (x : Module.End K V) (hx : x ∈ N) : x (b i) ∈ L :=
     Submodule.mem_iSup_of_mem i (Submodule.mem_map.mpr ⟨x, hx, rfl⟩)
@@ -170,11 +172,19 @@ theorem exists_invariant_lattice_of_fg_operator_span {ι : Type*} [Finite ι] (b
       | zero => rw [mul_zero]; exact N.zero_mem
       | add a b _ _ ha hb => rw [mul_add]; exact N.add_mem ha hb
       | smul r a _ ha => rw [mul_smul_comm]; exact N.smul_mem _ ha
-    suffices L ≤ L.comap ((ρ g).restrictScalars (𝓞 K)) from fun x hx => this hx
+    suffices L ≤ L.comap ((ρ g).restrictScalars R) from fun x hx => this hx
     apply iSup_le
     intro i y hy
     obtain ⟨a, ha, rfl⟩ := Submodule.mem_map.mp hy
     exact mem i _ (stable a ha)
+
+omit [FiniteDimensional K V] [NumberField K] in
+/-- Apply the integral operator span to every vector of a fixed basis. -/
+theorem exists_invariant_lattice_of_fg_operator_span {ι : Type*} [Finite ι] (b : Basis ι K V)
+    (h : (Submodule.span (𝓞 K) (Set.range ρ)).FG) :
+    ∃ L : Submodule (𝓞 K) V, L.FG ∧ Submodule.span K (L : Set V) = ⊤ ∧
+      ∀ g x, x ∈ L → ρ g x ∈ L :=
+  exists_invariant_span_of_fg_operator_span ρ b h
 
 /-- A finite-dimensional semisimple action with integral character preserves
 a full lattice over the given ring of integers. -/
