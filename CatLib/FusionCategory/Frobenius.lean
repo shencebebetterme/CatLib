@@ -225,6 +225,7 @@ public import CatLib.FusionCategory.Frobenius.CyclicExampleRules
 public import CatLib.FusionCategory.Frobenius.CyclicExampleStabilization
 public import CatLib.FusionCategory.Frobenius.CyclicPeripheral
 public import CatLib.FusionCategory.Frobenius.CyclicPeriods
+public import CatLib.FusionCategory.Frobenius.CyclicShort
 public import CatLib.FusionCategory.Frobenius.DefectTransport
 public import CatLib.FusionCategory.Frobenius.DeletionColors
 public import CatLib.FusionCategory.Frobenius.DeletionComparison
@@ -377,6 +378,7 @@ public import CatLib.FusionCategory.Frobenius.FoldModel
 public import CatLib.FusionCategory.Frobenius.FourAverage
 public import CatLib.FusionCategory.Frobenius.FourDeletion
 public import CatLib.FusionCategory.Frobenius.FourFrames
+public import CatLib.FusionCategory.Frobenius.FourKernel
 public import CatLib.FusionCategory.Frobenius.FourMarks
 public import CatLib.FusionCategory.Frobenius.FourNonscalar
 public import CatLib.FusionCategory.Frobenius.FourPeriods

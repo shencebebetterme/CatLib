@@ -39,11 +39,11 @@ theorem support (i j k : S) (a : k ≠ i) (c : k ≠ j) : F i j (v k) = 0 :=
   (zero_iff b _ _).mpr (w.omitMark k i j a.symm c.symm)
 
 omit [FiniteDimensional ℂ B] in
-theorem reaches (i : S) {p q : S} (g : Gap p q) (a : p ≠ i) (c : q ≠ i) :
+theorem reaches_next (i : S) {p q : S} (g : CyclicGap p q) (a : p ≠ i) (c : q ≠ i) :
     ∃ j, (j = p ∨ j = q) ∧ F i j (v i) ≠ 0 := by
   by_contra! t
   apply w.fail
-  apply packet_detect B b w.ok w.size w.localize w.level w.irr g (x i)
+  apply packet_detect_next B b w.ok w.size w.localize w.level w.irr g (x i)
   intro j
   by_cases e : j = i
   · subst j
@@ -51,6 +51,11 @@ theorem reaches (i : S) {p q : S} (g : Gap p q) (a : p ≠ i) (c : q ≠ i) :
       ((fixesNegative b _).inv_mem ((zero_iff b _ _).mp (t q (.inr rfl))))
   exact (fixesNegative b _).mul_mem (w.omitMark i j p e a)
     ((fixesNegative b _).inv_mem (w.omitMark i j q e c))
+
+omit [FiniteDimensional ℂ B] in
+theorem reaches (i : S) {p q : S} (g : Gap p q) (a : p ≠ i) (c : q ≠ i) :
+    ∃ j, (j = p ∨ j = q) ∧ F i j (v i) ≠ 0 :=
+  w.reaches_next i (.inl g) a c
 
 theorem edge_zero {i j : S} (h : Gap i j) : F i j = 0 := by
   have detect : DetectsPackets (send b) :=

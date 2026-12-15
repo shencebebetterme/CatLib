@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Frobenius.ShortEndpoints
+public import CatLib.FusionCategory.Frobenius.CyclicShort
 
 /-! # Common kernels on sets of marks
 
@@ -80,15 +81,16 @@ theorem kernel_step {P Q : Set S} (sub : Q ⊆ P)
   exact hit (le mem i j hi (sub (by grind)))
 
 omit [FiniteDimensional ℂ B] in
-theorem short_mem {i m j : S} (adj : (Gap i m ∧ Gap m j) ∨ (Gap j m ∧ Gap m i)) :
+theorem short_mem {i m j : S} (adj : (CyclicGap i m ∧ CyclicGap m j) ∨ (CyclicGap j m ∧ CyclicGap m i)) :
     F i j (v i) ∈ K ({i,m} : Set S)ᶜ := by
   intro k l hk hl
   simp only [Set.mem_compl_iff,Set.mem_insert_iff,Set.mem_singleton_iff,not_or] at hk hl
   have sep : Separated k l i j := by
-    unfold Separated
-    rcases adj with ⟨a,b⟩|⟨a,b⟩ <;>
-      have := a.lt <;> have := b.lt <;> have := a.out k <;> have := a.out l <;>
-      have := b.out k <;> have := b.out l <;> grind
+    rcases adj with ⟨a,b⟩|⟨a,b⟩
+    · exact a.sep b hk.2 hl.2
+    have t := CyclicGap.sep (k := k) (l := l) a b hk.2 hl.2
+    unfold Separated at t ⊢
+    rwa [min_comm j i,max_comm j i] at t
   have comm : Commute (F k l) (F i j) :=
     (((commute_of_separated w.ok sep).map (homogeneous β)).sub_left
       (Commute.one_left _)).sub_right (Commute.one_right _)

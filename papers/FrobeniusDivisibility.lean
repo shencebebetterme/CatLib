@@ -54,7 +54,7 @@ no proper interval twist is scalar.
 The chamber input tests the primitive equations on simple summands.
 Independent boundary tests in rank d require 6 ≤ s ≤ d+1 active marks.
 If s ≥ 8, the endpoint argument further gives s ≤ d.
-From seven marks on, disjoint triples give s + ⌊(s−7)/3⌋ ≤ d+1.
+From seven marks on, disjoint triples give s + ⌊(s−4)/3⌋ ≤ d+1.
 On every six consecutive marks numbered locally from 0 to 5,
 at least one of the twists 03, 13, 24, 25 must have fixed-space
 codimension at least two.
@@ -1461,6 +1461,10 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.boundary_endpoints
 #check External.Chord.WindowWitness.kernel_codimension
 #check External.Chord.WindowWitness.kernel_sum
+#check External.Chord.packet_normal_next
+#check External.Chord.packet_detect_next
+#check External.Chord.WindowWitness.hit_next
+#check External.Chord.WindowWitness.some_four
 #check External.Chord.WindowWitness.triple_step
 #check External.Chord.WindowWitness.triple_bound
 #check External.boundary_triples

@@ -25,13 +25,13 @@ namespace WindowWitness
 variable (w : WindowWitness B β x)
 include w
 
-theorem small_pair {i m j : S} (adj : (Gap i m ∧ Gap m j) ∨ (Gap j m ∧ Gap m i))
+theorem small_pair {i m j : S} (adj : (CyclicGap i m ∧ CyclicGap m j) ∨ (CyclicGap j m ∧ CyclicGap m i))
     (hit : F i j (v i) ≠ 0)
     (small : finrank ℂ (K ({i,m} : Set S)ᶜ) ≤ 2) :
     ∃ t : ℂ, F i j (v i) = t • (v i - v m) := by
   let A := Submodule.span ℂ {v i, v m}
-  have im : i ≠ m := adj.elim (fun h => h.1.lt.ne) (fun h => h.2.lt.ne.symm)
-  have mj : m ≠ j := adj.elim (fun h => h.2.lt.ne) (fun h => h.1.lt.ne.symm)
+  have im : i ≠ m := adj.elim (fun h => h.1.ne) (fun h => h.2.ne.symm)
+  have mj : m ≠ j := adj.elim (fun h => h.2.ne) (fun h => h.1.ne.symm)
   have le : A ≤ K ({i,m} : Set S)ᶜ := by
     unfold A
     rw [Submodule.span_le]
@@ -56,26 +56,24 @@ theorem small_pair {i m j : S} (adj : (Gap i m ∧ Gap m j) ∨ (Gap j m ∧ Gap
   refine ⟨t,?_⟩
   rw [← h,eq_neg_of_add_eq_zero_right last,neg_smul,smul_sub,sub_eq_add_neg]
 
-theorem big_pair {p q : S} (g : Gap p q) {a l i m b : S} (al : Gap a l) (li : Gap l i) (im : Gap i m) (mb : Gap m b)
+theorem big_pair (size : 6 ≤ S.card) {p q : S} (g : Gap p q) {a l i m b : S} (al : CyclicGap a l) (li : CyclicGap l i) (im : CyclicGap i m) (mb : CyclicGap m b)
     (lp : l ≠ p) (lq : l ≠ q) (mp : m ≠ p) (mq : m ≠ q) :
     3 ≤ finrank ℂ (K ({i,l} : Set S)ᶜ) ∨ 3 ≤ finrank ℂ (K ({i,m} : Set S)ᶜ) := by
   by_contra! small
-  have h₁ := al.lt
-  have h₂ := li.lt
-  have h₃ := im.lt
-  have h₄ := mb.lt
-  have u : F i a (v i) ≠ 0 := by rw [w.rules.symm]; exact (w.short al li).2
-  have z := (w.short im mb).1
-  apply w.incompatible h₂.ne (by grind) h₃.ne.symm (by grind) u z
+  have lm := CyclicGap.two w.size li im
+  have u : F i a (v i) ≠ 0 := by rw [w.rules.symm]; exact (w.hit_next size al li).2
+  have z := (w.hit_next size im mb).1
+  apply w.incompatible li.ne (CyclicGap.three w.size li im mb) im.ne.symm
+    (CyclicGap.three w.size al li im).symm u z
     (w.small_pair (.inr ⟨al,li⟩) u (by omega))
     (w.small_pair (.inl ⟨im,mb⟩) z (by omega))
   intro eq
   obtain ⟨j,hj,hit⟩ := w.reaches l g lp.symm lq.symm
   exact hit ((congrArg (F l j) eq).trans (w.support _ _ _ (by grind) (by grind)))
 
-theorem triple_step {P Q : Set S} (sub : Q ⊆ P)
+theorem triple_step (size : 6 ≤ S.card) {P Q : Set S} (sub : Q ⊆ P)
     {p q a l i m b : S} (g : Gap p q) (hp : p ∈ Q) (hq : q ∈ Q)
-    (al : Gap a l) (li : Gap l i) (im : Gap i m) (mb : Gap m b)
+    (al : CyclicGap a l) (li : CyclicGap l i) (im : CyclicGap i m) (mb : CyclicGap m b)
     (hl : l ∈ P) (hi : i ∈ P) (hm : m ∈ P)
     (zl : l ∉ Q) (zi : i ∉ Q) (zm : m ∉ Q) :
     finrank ℂ (K P) + 4 ≤ finrank ℂ (K Q) := by
@@ -88,9 +86,9 @@ theorem triple_step {P Q : Set S} (sub : Q ⊆ P)
     have t := w.kernel_step (P := R) (Q := Q) (Set.subset_insert _ _) g hp hq
       (Set.mem_insert k Q) zk
     omega
-  rcases w.big_pair g al li im mb (by grind) (by grind) (by grind) (by grind) with h|h
-  · exact step l m hl hm zl zm im.lt.ne.symm (li.lt.trans im.lt).ne.symm h
-  exact step m l hm hl zm zl li.lt.ne (li.lt.trans im.lt).ne h
+  rcases w.big_pair size g al li im mb (by grind) (by grind) (by grind) (by grind) with h|h
+  · exact step l m hl hm zl zm im.ne.symm (CyclicGap.two w.size li im).symm h
+  exact step m l hm hl zm zl li.ne (CyclicGap.two w.size li im) h
 
 end WindowWitness
 end CatLib.Frobenius.External.Chord

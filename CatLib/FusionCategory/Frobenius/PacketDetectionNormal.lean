@@ -74,10 +74,10 @@ theorem omitted (m : S) :
   rw [both_swap,both_lt ji]
   exact h j i ji (mem j c) (mem i a)
 
-theorem packet_detect (hr : 0 < r) (irr : B.ρ.IsIrreducible) (gap : Gap p q)
+theorem packet_detect_next (hr : 0 < r) (irr : B.ρ.IsIrreducible) (gap : CyclicGap p q)
     (v : B) (h : ∀ i : S, packetStep n r p q i ∈ fixesNegative b v) : H1π B b = 0 := by
   by_contra bad
-  have := packet_normal ok gap hr
+  have := packet_normal_next ok gap hr
   have le : packet n r p q ≤ fixesNegative b v := by
     rw [packet,Subgroup.closure_le]
     rintro _ ⟨i,rfl⟩
@@ -85,7 +85,7 @@ theorem packet_detect (hr : 0 < r) (irr : B.ρ.IsIrreducible) (gap : Gap p q)
   obtain ⟨w,hw⟩ := omitted B b ok size hb p
   have all := normal_fixed irr b bad _ v le w
   have step (i : S) (a : i ≠ p) : T i p ∈ fixesNegative b w := by
-    have m := (fixesNegative b w).mul_mem (all (motion_mem i)) (hw i q a gap.lt.ne.symm)
+    have m := (fixesNegative b w).mul_mem (all (motion_mem i)) (hw i q a gap.ne.symm)
     rwa [packetStep,inv_mul_cancel_right] at m
   apply bad
   apply global_of_edges B b w
@@ -97,5 +97,9 @@ theorem packet_detect (hr : 0 < r) (irr : B.ρ.IsIrreducible) (gap : Gap p q)
   by_cases c : j = p
   · subst j; exact step i a
   exact hw _ _ a c
+
+theorem packet_detect (hr : 0 < r) (irr : B.ρ.IsIrreducible) (gap : Gap p q)
+    (v : B) (h : ∀ i : S, packetStep n r p q i ∈ fixesNegative b v) : H1π B b = 0 :=
+  packet_detect_next B b ok size hb hr irr (.inl gap) v h
 
 end CatLib.Frobenius.External.Chord
