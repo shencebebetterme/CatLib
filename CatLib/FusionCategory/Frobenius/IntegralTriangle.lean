@@ -38,6 +38,20 @@ theorem periodic_cyclotomic {g : G} (p : Periodic ρ g) : cyclotomic (ρ g) := b
   rw [map_pow] at e
   exact cyclotomic.of_power hn e
 
+theorem quasi_cyclotomic {g : G} (p : QuasiUnipotent ρ g) : cyclotomic (ρ g) := by
+  intro x v nv ev
+  have e : End.HasEigenvalue (ρ g) x := End.hasEigenvalue_of_hasEigenvector
+    (x := v) ⟨End.mem_eigenspace_iff.mpr ev,nv⟩
+  obtain ⟨m,hm,h⟩ := p
+  rw [map_pow] at h
+  obtain ⟨w,hw⟩ := (e.pow m).exists_hasEigenvector
+  have he : End.HasEigenvalue ((ρ g)^m - 1) (x^m - 1) := by
+    apply End.hasEigenvalue_of_hasEigenvector (x := w)
+    refine ⟨End.mem_eigenspace_iff.mpr ?_,hw.2⟩
+    rw [LinearMap.sub_apply,hw.apply_eq_smul,End.one_apply,sub_smul,one_smul]
+  exact isOfFinOrder_iff_pow_eq_one.mpr
+    ⟨m,hm,sub_eq_zero.mp (isNilpotent_iff_eq_zero.mp (he.isNilpotent_of_isNilpotent h))⟩
+
 variable [FiniteDimensional ℂ V]
 
 theorem dimension [Nontrivial V] {x y : G}
@@ -73,10 +87,10 @@ theorem dimension [Nontrivial V] {x y : G}
   rw [pow_two]
   omega
 
-theorem integral_triangle (irr : ρ.IsIrreducible) {x y z : G}
+theorem integral_triangle_quasi (irr : ρ.IsIrreducible) {x y z : G}
     (gen : ∀ K : Subgroup G, x ∈ K → y ∈ K → z ∈ K → ⊤ ≤ K)
-    (px : Periodic ρ x) (py : Periodic ρ y) (pt : Periodic ρ (x*y))
-    (pz : Periodic ρ z) (scalar : ∃ u : ℂ, ρ z = u • 1)
+    (px : QuasiUnipotent ρ x) (py : QuasiUnipotent ρ y) (pt : QuasiUnipotent ρ (x*y))
+    (pz : QuasiUnipotent ρ z) (scalar : ∃ u : ℂ, ρ z = u • 1)
     (rig : LinearMap.range (changeBy ρ x) ⊓ LinearMap.range (changeBy ρ (x*y)) ≤
       (LinearMap.ker (changeBy ρ y)).map (changeBy ρ x)) : IntegralModel ρ := by
   have : Nontrivial V := IsSimpleModule.nontrivial (MonoidAlgebra ℂ G) ρ.asModule
@@ -90,9 +104,9 @@ theorem integral_triangle (irr : ρ.IsIrreducible) {x y z : G}
   have fg : Group.FG G := Group.fg_iff.mpr ⟨S,eq_top_iff.mpr all,by simp [S]⟩
   have unip : ∀ g ∈ S, QuasiUnipotent ρ g := by
     rintro _ (rfl|rfl|rfl)
-    · exact px.quasiUnipotent
-    · exact pt.quasiUnipotent
-    · exact pz.quasiUnipotent
+    · exact px
+    · exact pt
+    · exact pz
   have simple : simplePair (ρ x) (ρ (x*y)) := by
     intro M a t
     have st : ∀ g ∈ S, ∀ v ∈ M, ρ g v ∈ M := by
@@ -111,9 +125,9 @@ theorem integral_triangle (irr : ρ.IsIrreducible) {x y z : G}
     · left; rw [h]; rfl
     · right; rw [h]; rfl
   have d := dimension ρ rig
-  have c := periodic_cyclotomic ρ pt
+  have c := quasi_cyclotomic ρ pt
   rw [map_mul] at d simple c
-  have h := integral_traces (periodic_cyclotomic ρ px) (periodic_cyclotomic ρ py) c simple d
+  have h := integral_traces (quasi_cyclotomic ρ px) (quasi_cyclotomic ρ py) c simple d
   rw [← map_mul] at h
   have tr : Traces (fun g : S => ρ g.val) := by
     apply h.change
@@ -124,7 +138,7 @@ theorem integral_triangle (irr : ρ.IsIrreducible) {x y z : G}
     · exact a false
     rw [hu,map_smul,smul_eq_mul]
     obtain ⟨v,hv⟩ := exists_ne (0 : V)
-    exact (root_integral (periodic_cyclotomic ρ pz u v hv (by rw [hu]; rfl))).mul one
+    exact (root_integral (quasi_cyclotomic ρ pz u v hv (by rw [hu]; rfl))).mul one
   have int : IntegralCharacter (ρ.comp (Subgroup.closure S).subtype) := by
     apply integral_on_closure ρ unip
     intro l hl
@@ -137,5 +151,14 @@ theorem integral_triangle (irr : ρ.IsIrreducible) {x y z : G}
     rw [← e]
     exact tr r
   exact (integralModel_iff_character ρ irr).mpr fun g => int ⟨g,all (Subgroup.mem_top _)⟩
+
+theorem integral_triangle (irr : ρ.IsIrreducible) {x y z : G}
+    (gen : ∀ K : Subgroup G, x ∈ K → y ∈ K → z ∈ K → ⊤ ≤ K)
+    (px : Periodic ρ x) (py : Periodic ρ y) (pt : Periodic ρ (x*y))
+    (pz : Periodic ρ z) (scalar : ∃ u : ℂ, ρ z = u • 1)
+    (rig : LinearMap.range (changeBy ρ x) ⊓ LinearMap.range (changeBy ρ (x*y)) ≤
+      (LinearMap.ker (changeBy ρ y)).map (changeBy ρ x)) : IntegralModel ρ := by
+  exact integral_triangle_quasi ρ irr gen px.quasiUnipotent py.quasiUnipotent
+    pt.quasiUnipotent pz.quasiUnipotent scalar rig
 
 end CatLib.Frobenius.Reflection

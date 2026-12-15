@@ -69,13 +69,18 @@ private theorem exact_at (hr : 0 < r) (b : cocycles₁ A) (g : G) (zero : b (g^r
   rw [map_smul,map_neg,eq_sub_of_add_eq h,neg_sub,← smul_sub,sub_neg_eq_add,sub_add_cancel,
     inv_smul_smul₀ (Nat.cast_ne_zero.mpr hr.ne')]
 
-theorem of_presentation {S : Set G} (rig : Parabolic S A)
+/-- An affine permutation has a fixed point exactly when its translation
+is a coboundary for the linear part. -/
+def Fixed {D : Type} (f : Equiv.Perm D) : Prop := ∃ t, f t = t
+
+theorem of_local_actions {S : Set G} (rig : Parabolic S A)
     {x y z : G} (gen : ∀ K : Subgroup G, x ∈ K → y ∈ K → z ∈ K → ⊤ ≤ K)
     {i j k : ℕ} (px : A.ρ (x^i) = 1) (py : A.ρ (y^j) = 1) (p : A.ρ ((x*y)^k) = 1)
     (pz : A.ρ z = 1)
     (realize : ∀ X Y : Equiv.Perm A, X^i = 1 → Y^j = 1 → (X*Y)^k = 1 →
+      Fixed X → Fixed Y → Fixed (X*Y) →
       ∃ f : G →* Equiv.Perm A, f x = X ∧ f y = Y ∧ f z = 1 ∧
-        ∀ g ∈ S, IsOfFinOrder (f g)) :
+        ∀ g ∈ S, IsOfFinOrder (f g) ∨ Fixed (f g)) :
     LinearMap.range (A.ρ x - 1) ⊓ LinearMap.range (A.ρ (x*y) - 1) ≤
       (LinearMap.ker (A.ρ y - 1)).map (A.ρ x - 1) := by
   rintro u ⟨⟨v,hv⟩,⟨w,hw⟩⟩
@@ -89,7 +94,16 @@ theorem of_presentation {S : Set G} (rig : Parabolic S A)
     rw [hw,map_mul,Module.End.mul_apply]
     change A.ρ x (A.ρ y t + 0) + u = _
     rw [add_zero]
-  obtain ⟨f,hx,hy,hz,localOrder⟩ := realize X Y a b c
+  have fx : Fixed X := by
+    refine ⟨-v,?_⟩
+    change A.ρ x (-v) + u = _
+    rw [← hv,map_neg]; abel
+  have fy : Fixed Y := ⟨0,by change A.ρ y 0 + 0 = _; rw [map_zero,zero_add]⟩
+  have ft : Fixed (X*Y) := by
+    refine ⟨-w,?_⟩
+    change A.ρ x (A.ρ y (-w) + 0) + u = _
+    rw [← hw,map_mul,Module.End.mul_apply,add_zero,map_neg,map_neg]; abel
+  obtain ⟨f,hx,hy,hz,loc⟩ := realize X Y a b c fx fy ft
   have le : ⊤ ≤ compatible A f := by
     apply gen
     · intro t
@@ -106,10 +120,17 @@ theorem of_presentation {S : Set G} (rig : Parabolic S A)
     rw [map_mul,Equiv.Perm.mul_apply]
     exact le (Subgroup.mem_top g) (f h 0)⟩
   have van := rig δ (fun g hg => by
-    obtain ⟨n,hn,e⟩ := (localOrder g hg).exists_pow_eq_one
-    apply exact_at A hn δ g
-    change f (g^n) 0 = 0
-    rw [map_pow,e]; rfl)
+    rcases loc g hg with per|⟨t,ht⟩
+    · obtain ⟨n,hn,e⟩ := per.exists_pow_eq_one
+      apply exact_at A hn δ g
+      change f (g^n) 0 = 0
+      rw [map_pow,e]; rfl
+    refine ⟨-t,?_⟩
+    have e : f g t = A.ρ g t + f g 0 := le (Subgroup.mem_top g) t
+    change f g 0 = _
+    rw [ht] at e
+    rw [map_neg,sub_neg_eq_add,add_comm,← sub_eq_add_neg]
+    exact (sub_eq_of_eq_add' e).symm)
   obtain ⟨t,ht⟩ := (H1π_eq_zero_iff δ).mp van
   have eq (g) : A.ρ g t - t = f g 0 := congrFun ht g
   refine ⟨t,?_,?_⟩
@@ -121,6 +142,20 @@ theorem of_presentation {S : Set G} (rig : Parabolic S A)
     rw [eq,hx]
     change A.ρ x 0 + u = u
     rw [map_zero,zero_add]
+
+theorem of_presentation {S : Set G} (rig : Parabolic S A)
+    {x y z : G} (gen : ∀ K : Subgroup G, x ∈ K → y ∈ K → z ∈ K → ⊤ ≤ K)
+    {i j k : ℕ} (px : A.ρ (x^i) = 1) (py : A.ρ (y^j) = 1) (p : A.ρ ((x*y)^k) = 1)
+    (pz : A.ρ z = 1)
+    (realize : ∀ X Y : Equiv.Perm A, X^i = 1 → Y^j = 1 → (X*Y)^k = 1 →
+      ∃ f : G →* Equiv.Perm A, f x = X ∧ f y = Y ∧ f z = 1 ∧
+        ∀ g ∈ S, IsOfFinOrder (f g)) :
+    LinearMap.range (A.ρ x - 1) ⊓ LinearMap.range (A.ρ (x*y) - 1) ≤
+      (LinearMap.ker (A.ρ y - 1)).map (A.ρ x - 1) := by
+  apply of_local_actions A rig gen px py p pz
+  intro X Y a b c _ _ _
+  obtain ⟨f,hx,hy,hz,h⟩ := realize X Y a b c
+  exact ⟨f,hx,hy,hz,fun g hg => Or.inl (h g hg)⟩
 
 theorem constraint {S : Set G} (rig : Parabolic S A)
     {x y z : G} (gen : ∀ K : Subgroup G, x ∈ K → y ∈ K → z ∈ K → ⊤ ≤ K)
