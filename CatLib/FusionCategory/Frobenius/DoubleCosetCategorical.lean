@@ -135,11 +135,11 @@ theorem component_diagonal (J : C) [Simple J] (i : I) :
   simp
 
 include ht in
-theorem component_integral_of_generator (J : C) [Simple J]
+theorem component_factor_of_generator (J : C) [Simple J]
     (X : Block u v) [Simple X] (F : Block v u)
     (e : (B.functor.obj J).obj ≅ X.obj ⊗ F.obj)
     (a : homObj X X ≅ (T.supportedPart (homObj (B.functor.obj J) (B.functor.obj J))).obj) :
-    IsIntegral ℤ (categoricalMass (component D J) / D.categoricalDim) := by
+    Simple F ∧ categoricalMass (component D J) / D.categoricalDim = LocalBlock.squared v u F.obj := by
   let := simple_obj B.functor J
   have hd : D.categoricalDim = T.categoricalDim := by
     rw [← categoricalMass_subcategory D, ← restricted_diagonal u T]
@@ -150,8 +150,8 @@ theorem component_integral_of_generator (J : C) [Simple J]
   have hp : LocalTrace.underlying T ≤ block u u := fun _ h => h.choose
   rw [hd, categoricalMass_diagonal B _ (LocalTrace.orbit_supported hp (B.functor.obj J).property)
     _ (component_diagonal D B T ht J)]
-  obtain ⟨_,eq,_,integral,_⟩ := proposition10_3_linking T X F (B.functor.obj J) e a
-  rwa [eq]
+  obtain ⟨s,eq,_⟩ := proposition10_3_linking T X F (B.functor.obj J) e a
+  exact ⟨s,eq⟩
 
 end Transport
 
@@ -173,7 +173,10 @@ def HasRegularGenerator (J : C) : Prop :=
 theorem component_integral (i : I) (h : HasRegularGenerator D i.rep) :
     IsIntegral ℤ (categoricalMass (component D i.rep) / D.categoricalDim) := by
   obtain ⟨A,c,m,U,V,s,t,u,v,B,b,l,fin,T,ht,X,F,sx,⟨e⟩,⟨a⟩⟩ := h
-  exact component_integral_of_generator D B T ht i.rep X F e a
+  obtain ⟨sf,eq⟩ := component_factor_of_generator D B T ht i.rep X F e a
+  let := simple_underlying v u F
+  rw [eq]
+  exact squared_integral v u F.property
 
 /-- Categorical part of Corollary 10.6, using induction only for
 the chosen denominator. Dualization handles the right action. -/

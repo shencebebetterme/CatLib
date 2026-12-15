@@ -125,6 +125,7 @@ public import CatLib.FusionCategory.Frobenius.ComplementTwists
 public import CatLib.FusionCategory.Frobenius.ComplexLimit
 public import CatLib.FusionCategory.Frobenius.ComplexTensors
 public import CatLib.FusionCategory.Frobenius.ComponentCount
+public import CatLib.FusionCategory.Frobenius.ComponentNorm
 public import CatLib.FusionCategory.Frobenius.Configuration
 public import CatLib.FusionCategory.Frobenius.ContextBases
 public import CatLib.FusionCategory.Frobenius.ContextContraction
@@ -376,6 +377,9 @@ public import CatLib.FusionCategory.Frobenius.IndexExamples
 public import CatLib.FusionCategory.Frobenius.IndexRealization
 public import CatLib.FusionCategory.Frobenius.IndexSpectrum
 public import CatLib.FusionCategory.Frobenius.InducedGenerator
+public import CatLib.FusionCategory.Frobenius.InductionComponent
+public import CatLib.FusionCategory.Frobenius.InductionLink
+public import CatLib.FusionCategory.Frobenius.InductionRestriction
 public import CatLib.FusionCategory.Frobenius.InertiaPrimitive
 public import CatLib.FusionCategory.Frobenius.IntegralMinor
 public import CatLib.FusionCategory.Frobenius.IntegralPolarization
@@ -436,6 +440,7 @@ public import CatLib.FusionCategory.Frobenius.LinkingPresentation
 public import CatLib.FusionCategory.Frobenius.LinkingReal
 public import CatLib.FusionCategory.Frobenius.LinkingResize
 public import CatLib.FusionCategory.Frobenius.LinkingTensor
+public import CatLib.FusionCategory.Frobenius.LinkingTriple
 public import CatLib.FusionCategory.Frobenius.ListLayout
 public import CatLib.FusionCategory.Frobenius.ListPartition
 public import CatLib.FusionCategory.Frobenius.ListSemisimple

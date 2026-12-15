@@ -1715,6 +1715,15 @@ norms are independent of them.
 #check IndexSpectrum.of_gram
 #check IndexSpectrum.jones
 #check Local.projected_isMonHom
+#check Local.induction_on_free
+#check Local.induced_generator
+#check Linking.Induction.carrier_iff
+#check Linking.Induction.restriction_equivalence
+#check Linking.Induction.proposition10_3
+#check Linking.Induction.equation10_6
+#check Linking.Induction.equation10_6_integral
+#check Local.proposition10_3
+#check Linking.Induction.corollary10_4
 #check Local.corollary10_4
 #check Local.corollary10_4_sum
 #check Local.componentMass_eq_one
@@ -1722,6 +1731,9 @@ norms are independent of them.
 #check Local.fpIndex_lt_count_succ_iff
 #check Local.fpIndex_eq_count_iff
 #check Local.doubleCoset_indices
+#check Local.corollary10_6
+#check Local.categoricalContribution_factor
+#check Local.categoricalIndex_eq_component_sum
 #check Local.corollary10_6_fp
 #check verlindeFundamentals
 #check Local.corollary10_6_realization

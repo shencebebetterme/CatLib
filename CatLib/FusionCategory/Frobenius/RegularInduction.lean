@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Frobenius.ComponentCount
 public import CatLib.FusionCategory.Frobenius.InducedGenerator
 public import CatLib.FusionCategory.Frobenius.LinkingPresentation
 public import CatLib.FusionCategory.Frobenius.ProjectedTransport
@@ -91,5 +92,58 @@ theorem corollary10_6 (X : C) [Simple X] (H : ClosedSimpleClasses ℂ C)
   ⟨corollary10_6_categorical D E X H h (fun i => regular_generator H i.rep),
     corollary10_6_fp D E X H h⟩
 
+section
+attribute [local instance] ClosedSimpleClasses.fusionCategory regularLinearModuleCategory
+local notation "ss" => (IsMultifusionCategory.semisimple (C := C) (k := ℂ))
+local notation "I" => SimpleClass C
+
+/-- The categorical contribution of a component, indexed without
+choosing a representative. -/
+def categoricalContribution (o : Component E ss) : ℂ :=
+  categoricalMass (Finset.univ.filter fun i : I => Quotient.mk (restrictionSetoid E ss) i = o) /
+    E.categoricalDim
+
+/-- Each contribution is the squared norm of a simple object of
+a rectangular block, in particular a nonzero algebraic integer. -/
+theorem categoricalContribution_factor (o : Component E ss) :
+    categoricalContribution E o ≠ 0 ∧ IsIntegral ℤ (categoricalContribution E o) ∧
+    ∃ (A : Type 1) (_ : Category.{0} A) (_ : MultifusionCategory ℂ A)
+      (U V : A) (_ : Simple U) (_ : Simple V) (u : Retract U (𝟙_ A)) (v : Retract V (𝟙_ A))
+      (F : Block v u), Simple F ∧ categoricalContribution E o = squared v u F.obj := by
+  obtain ⟨i,rfl⟩ := Quotient.exists_rep o
+  let := regularLinearModuleCategory (C := C) ℂ
+  let := RestrictAction.action E.property.ι C
+  let := restriction_linear (M := C) E
+  have eq : Finset.univ.filter (fun j : I => Quotient.mk (restrictionSetoid E ss) j =
+      Quotient.mk _ i) = component E i.rep := by
+    ext j
+    simp only [component, Finset.mem_filter, Finset.mem_univ, true_and]
+    rw [eq_comm, Quotient.eq]
+    unfold orbit
+    rw [SimpleClass.of_rep]
+    exact (simpleSupportIn_rep_iff {j | ActionReachable E.Category i j} j).symm
+  obtain ⟨A,c,m,U,V,s,t,u,v,B,b,l,fin,T,ht,X,F,sx,⟨e⟩,⟨a⟩⟩ := regular_generator E i.rep
+  obtain ⟨sf,h⟩ := component_factor_of_generator E B T ht i.rep X F e a
+  let := simple_underlying v u F
+  unfold categoricalContribution
+  rw [eq,h]
+  exact ⟨squared_ne_zero v u F.property,squared_integral v u F.property,
+    A,c,m,U,V,s,t,u,v,F,sf,rfl⟩
+
+/-- The decomposition immediately following Corollary 10.6. -/
+theorem categoricalIndex_eq_component_sum [Fintype (Component E ss)] :
+    (⊤ : ClosedSimpleClasses ℂ C).categoricalDim / E.categoricalDim =
+      ∑ o : Component E ss, categoricalContribution E o := by
+  rw [← categoricalMass_subcategory]
+  have all : Finset.univ.filter (⊤ : ClosedSimpleClasses ℂ C).mem = Finset.univ := by
+    ext i
+    simp
+    trivial
+  rw [all]
+  simp only [categoricalContribution, categoricalMass, Finset.sum_filter, ← Finset.sum_div]
+  rw [Finset.sum_comm]
+  simp
+
+end
 end Local
 end CatLib.Frobenius

@@ -133,6 +133,36 @@ example (E : ClosedSimpleClasses ℂ C) (h : 4 < E.fpIndex) (k : E.fpIndex < 5) 
   exact IndexDivisors.exceptional (Local.fpIndex_sub_one_mem E ne).1 h k (Local.fpIndex_isDNumber E)
 end
 
+-- The categorical statement must work for either denominator, without an induction input.
+example {C : Type 1} [Category.{0} C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
+    (D E H : ClosedSimpleClasses ℂ C) (h : H = D ∨ H = E) (X : C) [Simple X] :
+    IsIntegral ℤ (Local.categoricalMass (Local.doubleCoset D E X) / H.categoricalDim) :=
+  (Local.corollary10_6 D E X H h).1
+
+-- Construct the functor from an arbitrary module action and generator.
+set_option backward.isDefEq.respectTransparency false in
+set_option synthInstance.maxSize 4096 in
+example {C M : Type 1} [Category.{0} C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
+    [Category.{0} M] [Abelian M] [Linear ℂ M] [FiniteAbelianCategory ℂ M]
+    [MonoidalLeftAction C M] [LinearModuleCategory C M ℂ] [Fintype (SimpleClass M)]
+    (E : ClosedSimpleClasses ℂ C)
+    (irr : IsIndecomposableSemisimpleAction (C := C) (M := M))
+    (ss : ∀ m : M, IsFiniteSemisimple m) (J : M) [Simple J] :
+    ∃ R : Linking.Induction E (TwoCategory.ModCat.of ℂ C M ss) J
+        (ModuleInternalHom.fusionObject (C := C) ℂ J J),
+      Simple R.G ∧ R.link.tgt.componentMass E J / E.categoricalDim = R.factor ∧
+      R.factor ≠ 0 ∧ IsIntegral ℤ R.factor := by
+  obtain ⟨R,s,h,nz,int,_⟩ := Local.proposition10_3 E irr ss J
+  exact ⟨R,s,h,nz,int⟩
+
+#print axioms Local.proposition10_3
+#print axioms Linking.Induction.equation10_6
+#print axioms Linking.Induction.equation10_6_integral
+#print axioms Linking.Induction.restriction_equivalence
+#print axioms Linking.Induction.corollary10_4
+#print axioms Local.corollary10_6
+#print axioms Local.categoricalContribution_factor
+#print axioms Local.categoricalIndex_eq_component_sum
 #print axioms Local.corollary10_4
 #print axioms Local.corollary10_4_sum
 #print axioms Local.component_count_bound
