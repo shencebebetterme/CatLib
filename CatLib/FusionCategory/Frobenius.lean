@@ -254,6 +254,7 @@ public import CatLib.FusionCategory.Frobenius.DiskTurns
 public import CatLib.FusionCategory.Frobenius.DiskUnit
 public import CatLib.FusionCategory.Frobenius.DiskWordFaces
 public import CatLib.FusionCategory.Frobenius.DiskWordRelations
+public import CatLib.FusionCategory.Frobenius.DoubleCosetCategorical
 public import CatLib.FusionCategory.Frobenius.DoubleCosetIndex
 public import CatLib.FusionCategory.Frobenius.DualBlock
 public import CatLib.FusionCategory.Frobenius.DualCoordinate

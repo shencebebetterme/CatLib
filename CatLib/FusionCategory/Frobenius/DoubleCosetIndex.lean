@@ -89,16 +89,19 @@ theorem doubleCoset_dual_mass (X : C) :
       change _ = fusionFPDim ℂ (fusionDualClass ℂ i).rep ^ 2
       exact congrArg (· ^ 2) (fpDim_dualClass ℂ i).symm
 
+/-- The simple objects of the component of the restricted regular action. -/
+def component (X : C) [Simple X] : Finset I := by
+  let := RestrictAction.action D.property.ι C
+  exact Finset.univ.filter fun i : I => orbit D.Category X i.rep
+
 /-- Partition any stable set by the distinct orbits it meets. -/
-theorem stable_mass {s : Finset I} (hs : s.Nonempty)
+theorem stable_partition {R : Type*} [AddCommMonoid R] (f : I → R) {s : Finset I} (hs : s.Nonempty)
     (stableSet : let := RestrictAction.action D.property.ι C
                  IsActionStableSet D.Category (s : Set I)) :
-    let := regularLinearModuleCategory (C := C) ℂ
     ∃ (t : Finset (Finset I)) (J : Finset I → I), t.Nonempty ∧
-      fpMass s / D.fpDim =
-        ∑ a ∈ t, normalizedMass D ss (fusionFPDim ℂ) (J a).rep := by
-  intro reg
+      (∑ i ∈ s, f i) = ∑ a ∈ t, ∑ i ∈ component D (J a).rep, f i := by
   let := RestrictAction.action D.property.ι C
+  let := regularLinearModuleCategory (C := C) ℂ
   let := restriction_linear (M := C) D
   let R := ActionReachable (M := C) D.Category
   let o (i : I) := Finset.univ.filter (R i)
@@ -123,11 +126,9 @@ theorem stable_mass {s : Finset I} (hs : s.Nonempty)
   choose J mem hit using pick
   refine ⟨t, J, hs.image o, ?_⟩
   have maps (i : I) (hi : i ∈ s) : o i ∈ t := Finset.mem_image_of_mem o hi
-  rw [fpMass, ← Finset.sum_fiberwise_of_maps_to maps, Finset.sum_div]
+  rw [← Finset.sum_fiberwise_of_maps_to maps]
   refine Finset.sum_congr rfl fun a ha => ?_
   let P := orbit D.Category (J a).rep
-  obtain ⟨fin, _, underlying⟩ := orbitStructure D.Category ss (J a).rep
-  let := SimpleClass.fintype ℂ P.FullSubcategory
   have fiber : s.filter (fun i => o i = a) = Finset.univ.filter (fun i : I => P i.rep) := by
     ext i
     have iff : P i.rep ↔ R (J a) i := by
@@ -137,7 +138,27 @@ theorem stable_mass {s : Finset I} (hs : s.Nonempty)
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, iff]
     rw [show o i = a ↔ R (J a) i from (congrArg (o i = ·) (hit a ha).symm).to_iff.trans (eq i _)]
     exact and_iff_right_of_imp (fun r => stableSet (mem a) r)
-  rw [fiber]
+  exact congrArg (fun u => ∑ i ∈ u, f i) fiber
+
+/-- Specialize the partition to the squared FP dimensions. -/
+theorem stable_mass {s : Finset I} (hs : s.Nonempty)
+    (stableSet : let := RestrictAction.action D.property.ι C
+                 IsActionStableSet D.Category (s : Set I)) :
+    let := regularLinearModuleCategory (C := C) ℂ
+    ∃ (t : Finset (Finset I)) (J : Finset I → I), t.Nonempty ∧
+      fpMass s / D.fpDim =
+        ∑ a ∈ t, normalizedMass D ss (fusionFPDim ℂ) (J a).rep := by
+  intro reg
+  let := RestrictAction.action D.property.ι C
+  let := restriction_linear (M := C) D
+  obtain ⟨t,J,ht,eq⟩ := stable_partition D (fun i => fusionFPDim ℂ i.rep ^ 2) hs stableSet
+  refine ⟨t,J,ht,?_⟩
+  rw [fpMass,eq,Finset.sum_div]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  let P := orbit D.Category (J a).rep
+  obtain ⟨fin, _, underlying⟩ := orbitStructure D.Category ss (J a).rep
+  let := SimpleClass.fintype ℂ P.FullSubcategory
+  unfold component
   change _ = mass (fun K : P.FullSubcategory => fusionFPDim ℂ K.obj) / D.fpDim
   rw [sum_supported P underlying (fun e => fusionFPDim_iso ℂ e), Finset.sum_filter]
 
