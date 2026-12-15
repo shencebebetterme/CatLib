@@ -634,6 +634,10 @@ public import CatLib.FusionCategory.Frobenius.OuterEndpoints
 public import CatLib.FusionCategory.Frobenius.Outgoing
 public import CatLib.FusionCategory.Frobenius.PackedBlock
 public import CatLib.FusionCategory.Frobenius.PacketDetection
+public import CatLib.FusionCategory.Frobenius.PacketDetectionNormal
+public import CatLib.FusionCategory.Frobenius.PacketMotion
+public import CatLib.FusionCategory.Frobenius.PacketNormal
+public import CatLib.FusionCategory.Frobenius.PacketRank
 public import CatLib.FusionCategory.Frobenius.PadTensors
 public import CatLib.FusionCategory.Frobenius.PadWords
 public import CatLib.FusionCategory.Frobenius.PairCentral
@@ -803,6 +807,7 @@ public import CatLib.FusionCategory.Frobenius.SimplePentagon
 public import CatLib.FusionCategory.Frobenius.SimpleRestriction
 public import CatLib.FusionCategory.Frobenius.SimpleSpectrum
 public import CatLib.FusionCategory.Frobenius.SimpleSplitting
+public import CatLib.FusionCategory.Frobenius.SingleEquation
 public import CatLib.FusionCategory.Frobenius.SliceSemisimple
 public import CatLib.FusionCategory.Frobenius.SliceTransport
 public import CatLib.FusionCategory.Frobenius.SlotBasis
@@ -834,6 +839,7 @@ public import CatLib.FusionCategory.Frobenius.StageWords
 public import CatLib.FusionCategory.Frobenius.StandardCyclic
 public import CatLib.FusionCategory.Frobenius.StandardInput
 public import CatLib.FusionCategory.Frobenius.StrandPass
+public import CatLib.FusionCategory.Frobenius.StrictFamily
 public import CatLib.FusionCategory.Frobenius.StrongFrobenius
 public import CatLib.FusionCategory.Frobenius.StructuralArrows
 public import CatLib.FusionCategory.Frobenius.StructuralEntry

@@ -24,6 +24,13 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms External.Chord.contract
 #print axioms External.OrderedFormsAt.five_active
 #print axioms External.OrderedFormsAt.rank_two
+#print axioms Boundary.single_equation
+#print axioms Boundary.strict_family
+#print axioms External.Chord.crossing_motion
+#print axioms External.Chord.packet_normal
+#print axioms External.Chord.packet_detect
+#print axioms External.boundary_above_rank
+#print axioms External.OrderedFormsAt.rank_three
 #print axioms External.ordered_inputs_iff
 
 example {r : ℕ} (forms : External.OrderedFormsAt r) : External.OrderedBoundaryAt 5 r :=
@@ -32,6 +39,11 @@ example {r : ℕ} (forms : External.OrderedFormsAt r) : External.OrderedBoundary
 example {n r : ℕ} {S : Finset ℕ} (forms : External.OrderedFormsAt r)
     (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card) : External.FaceDetection n r S 2 :=
   forms.rank_two ok size
+
+example {n r : ℕ} {S : Finset ℕ} (forms : External.OrderedFormsAt r)
+    (hr : 0 < r) (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card) :
+    External.FaceDetection n r S 3 :=
+  forms.rank_three hr ok size
 
 example {n r : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
     (hr : 0 < r) (S : Hodge.FourForms V r)
