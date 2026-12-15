@@ -35,16 +35,17 @@ theorem theorem11_standard_of_references (eg : External.EsnaultGroechenig)
 #print axioms theorem11_standard_of_references
 
 open External ColoredBraid in
-/-- The same statement after discharging rank one for integrality,
-at most two strands for integrality and splitting, and levels one and
-two in both ordered inputs. Splitting is only used in modular categories. -/
+/-- The arithmetic input starts at rank two and three strands, and
+both ordered inputs start at level three. Boundary detection reduces
+the splitting input to exactly three strands in modular categories. -/
 theorem theorem11_standard_of_remaining
     (eg : ∀ {I : Type 1} {n : ℕ}, 3 ≤ n → ∀ w : Fin n → I,
       ∃ X : Compactification (stabilizer w), Peripheral w X.neighborhoods ∧ HigherRankIntegrality X)
-    (pure : ModularPureBraids) (sec : ∀ r, 3 ≤ r → OrderedFormsAt r)
+    (three : ModularThreeBraids) (sec : ∀ r, 3 ≤ r → OrderedFormsAt r)
     (inj : ∀ n r, 3 ≤ r → OrderedBoundaryAt n r) : Theorem11 :=
   fun C _ _ => divisibility_of_central_bounds (central_bounds_of_proposition41
-    (proposition41_of_modular_pure (esnaultGroechenig_iff.mpr eg) pure
+    (proposition41_of_modular_pure (esnaultGroechenig_iff.mpr eg)
+      ((modularPureBraids_iff_three (orderedBoundary_iff.mpr inj)).mpr three)
       (orderedForms_iff.mpr sec) (orderedBoundary_iff.mpr inj))) C
 
 #print axioms theorem11_standard_of_remaining
@@ -1391,6 +1392,14 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check Disk.Slots.finite_action_small
 #check Disk.Slots.braid_small
 #check External.ModularPureBraids
+#check Constituent.Detects.fixedLift
+#check Disk.Cuts.fixedLift_root
+#check Disk.Slots.proper_cuts
+#check Sphere.pureStep_range
+#check Disk.Slots.pure_of_step
+#check Disk.Slots.step_of_smaller
+#check Disk.Slots.pure_iff_three
+#check External.modularPureBraids_iff_three
 #check Palcoux.proposition41_of_modular_pure
 #check Palcoux.proposition41_unitary
 #check Palcoux.corollary45_unitary

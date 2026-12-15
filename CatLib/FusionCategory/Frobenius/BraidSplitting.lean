@@ -85,16 +85,19 @@ theorem action_reverse (n : ℕ) :
     exact Aut.ext (Iso.ext (crossing_reverse X n i (by omega)))
   exact le_antisymm (range_le eq) (range_le (fun i => by rw [eq,inv_inv]))
 
-theorem reverse_splitting (ss : BraidSplitting C) :
-    @BraidSplitting C _ _ (reverseBraiding C) := by
-  intro X S hS n
+theorem reverse_splitting_at (n : ℕ) (ss : (multiplicities X S n).IsSemisimpleRepresentation) :
+    (@multiplicities C _ _ (reverseBraiding C) X S n).IsSemisimpleRepresentation := by
   refine (RepresentationTheory.semisimple_iff_of_span_eq (multiplicities X S n) _
-    (congrArg (Submodule.span ℂ) ?_)).mp (ss X S n)
+    (congrArg (Submodule.span ℂ) ?_)).mp ss
   have e := congrArg (fun P : Subgroup (Aut (BraidPadding.word X n)) =>
     (fun u : Aut (BraidPadding.word X n) => Linear.rightComp ℂ S u.asIso.hom) ''
       (P : Set (Aut (BraidPadding.word X n)))) (action_reverse X n)
   simp only [MonoidHom.coe_range,← Set.range_comp] at e
   exact e.symm
+
+theorem reverse_splitting (ss : BraidSplitting C) :
+    @BraidSplitting C _ _ (reverseBraiding C) :=
+  fun X S _ n => reverse_splitting_at X S n (ss X S n)
 
 end Slots
 end CatLib.Frobenius.Disk

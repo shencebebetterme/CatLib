@@ -24,6 +24,17 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms External.ModularPureBraids.splitting
 #print axioms Palcoux.proposition41_of_modular_pure
 
+-- Only the three-strand case is required. The induction does not use
+-- the ordered forms, arithmetic input or modularity.
+example (M : Type 1) [Category.{0} M] [BraidedFusionCategory ℂ M]
+    [Fintype (SimpleClass M)] (r : RibbonStructure M) (inj : External.NormalizedBoundary)
+    (three : Disk.Slots.ThreeSplitting M) : Disk.Slots.PureSplitting M :=
+  (Disk.Slots.pure_iff_three M r inj).mpr three
+
+#print axioms Constituent.Detects.fixedLift
+#print axioms Disk.Slots.pure_iff_three
+#print axioms External.modularPureBraids_iff_three
+
 section
 open ColoredBraid.Dilation Hochschild FullFiber BraidCoinvariants BraidCoinvariants.IndAlgebra
 attribute [local instance] Abelian.hasFiniteBiproducts tensorLeft_isLeftAdjoint_ind

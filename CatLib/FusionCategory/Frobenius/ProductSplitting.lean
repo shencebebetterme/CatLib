@@ -56,17 +56,22 @@ theorem onPairs_action (b : GroupOn n) (z : (A ⟶ word X n) ⊗[ℂ] (B ⟶ wor
     rw [Functor.map_comp,Category.assoc,Iso.inv_hom_id,Category.comp_id,
       Category.assoc,Category.assoc,← h,Iso.inv_hom_id_assoc]
 
-theorem pair_splitting (c : BraidSplitting C) (d : BraidSplitting D) :
+theorem pair_splitting_at (c : (multiplicities X A n).IsSemisimpleRepresentation)
+    (d : (multiplicities Y B n).IsSemisimpleRepresentation) :
     (multiplicities ((T).obj (X,Y)) ((T).obj (A,B)) n).IsSemisimpleRepresentation := by
   let e := onPairs X A Y B n
   refine by_embedding _ _ e.symm.toLinearMap e.symm.injective ?_
-    (tensor_semisimple (all_braids X A c n) (all_braids Y B d n))
+    (tensor_semisimple c d)
   intro b z
   apply e.injective
   change e (e.symm _) = e _
   rw [LinearEquiv.apply_symm_apply]
   exact ((onPairs_action X A Y B n b (e.symm z)).trans
     (congrArg (multiplicities _ _ n b) (e.apply_symm_apply z))).symm
+
+theorem pair_splitting (c : BraidSplitting C) (d : BraidSplitting D) :
+    (multiplicities ((T).obj (X,Y)) ((T).obj (A,B)) n).IsSemisimpleRepresentation :=
+  pair_splitting_at X A Y B n (all_braids X A c n) (all_braids Y B d n)
 
 theorem pair_retract (Z : P) : ∃ (X : C) (Y : D), Nonempty (Retract Z ((T).obj (X,Y))) := by
   obtain ⟨⟨X,Y⟩,f,hf⟩ := (ofFusion ℂ C D).exists_epi_from_exterior
@@ -76,10 +81,16 @@ theorem pair_retract (Z : P) : ∃ (X : C) (Y : D), Nonempty (Retract Z ((T).obj
   refine ⟨X,Y,⟨⟨Projective.factorThru (𝟙 Z) f ≫ e.hom,e.inv ≫ f,?_⟩⟩⟩
   rw [Category.assoc,Iso.hom_inv_id_assoc,Projective.factorThru_comp]
 
-theorem product_splitting (c : BraidSplitting C) (d : BraidSplitting D) : BraidSplitting P := by
-  intro U S _ n
+theorem product_splitting_at
+    (c : ∀ X A : C, (multiplicities X A n).IsSemisimpleRepresentation)
+    (d : ∀ Y B : D, (multiplicities Y B n).IsSemisimpleRepresentation) (U S : P) :
+    (multiplicities U S n).IsSemisimpleRepresentation := by
   obtain ⟨X,Y,⟨e⟩⟩ := pair_retract U
   obtain ⟨A,B,⟨f⟩⟩ := pair_retract S
-  exact by_retract U S e f (pair_splitting X A Y B n c d)
+  exact by_retract U S e f (pair_splitting_at X A Y B n (c X A) (d Y B))
+
+theorem product_splitting (c : BraidSplitting C) (d : BraidSplitting D) : BraidSplitting P :=
+  fun U S _ n => product_splitting_at n (fun X A => all_braids X A c n)
+    (fun Y B => all_braids Y B d n) U S
 
 end CatLib.Frobenius.DiskMap

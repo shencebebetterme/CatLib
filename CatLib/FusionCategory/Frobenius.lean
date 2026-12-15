@@ -29,6 +29,7 @@ public import CatLib.FusionCategory.Frobenius.BarScalars
 public import CatLib.FusionCategory.Frobenius.BasisPair
 public import CatLib.FusionCategory.Frobenius.BendComposition
 public import CatLib.FusionCategory.Frobenius.BendInverse
+public import CatLib.FusionCategory.Frobenius.BendSplitting
 public import CatLib.FusionCategory.Frobenius.BendTensor
 public import CatLib.FusionCategory.Frobenius.BlockAlignment
 public import CatLib.FusionCategory.Frobenius.BlockInduction
@@ -42,6 +43,7 @@ public import CatLib.FusionCategory.Frobenius.BraidDeterminant
 public import CatLib.FusionCategory.Frobenius.BraidEntry
 public import CatLib.FusionCategory.Frobenius.BraidFunctor
 public import CatLib.FusionCategory.Frobenius.BraidGeometry
+public import CatLib.FusionCategory.Frobenius.BraidInduction
 public import CatLib.FusionCategory.Frobenius.BraidInputs
 public import CatLib.FusionCategory.Frobenius.BraidPadding
 public import CatLib.FusionCategory.Frobenius.BraidPlacement
@@ -193,6 +195,7 @@ public import CatLib.FusionCategory.Frobenius.CyclicPeripheral
 public import CatLib.FusionCategory.Frobenius.CyclicPeriods
 public import CatLib.FusionCategory.Frobenius.DefectTransport
 public import CatLib.FusionCategory.Frobenius.DescendMatrices
+public import CatLib.FusionCategory.Frobenius.DetectedLifting
 public import CatLib.FusionCategory.Frobenius.DeterminantComparison
 public import CatLib.FusionCategory.Frobenius.DiagonalCharacters
 public import CatLib.FusionCategory.Frobenius.DiagonalComparison
@@ -655,6 +658,7 @@ public import CatLib.FusionCategory.Frobenius.ProductSlide
 public import CatLib.FusionCategory.Frobenius.ProductSplitting
 public import CatLib.FusionCategory.Frobenius.ProjectedTransport
 public import CatLib.FusionCategory.Frobenius.ProjectiveModel
+public import CatLib.FusionCategory.Frobenius.ProperCuts
 public import CatLib.FusionCategory.Frobenius.Proposition41
 public import CatLib.FusionCategory.Frobenius.PullCoherence
 public import CatLib.FusionCategory.Frobenius.PullDualJoin
@@ -666,6 +670,7 @@ public import CatLib.FusionCategory.Frobenius.PureCrossings
 public import CatLib.FusionCategory.Frobenius.PureDualBounds
 public import CatLib.FusionCategory.Frobenius.PureDualLift
 public import CatLib.FusionCategory.Frobenius.PureGeometry
+public import CatLib.FusionCategory.Frobenius.PureStep
 public import CatLib.FusionCategory.Frobenius.PureTransfer
 public import CatLib.FusionCategory.Frobenius.RadialPolynomial
 public import CatLib.FusionCategory.Frobenius.RankOneModel
@@ -683,6 +688,7 @@ public import CatLib.FusionCategory.Frobenius.RibbonPairings
 public import CatLib.FusionCategory.Frobenius.RibbonRealization
 public import CatLib.FusionCategory.Frobenius.RigidIntegrality
 public import CatLib.FusionCategory.Frobenius.RootDistances
+public import CatLib.FusionCategory.Frobenius.RootLifting
 public import CatLib.FusionCategory.Frobenius.RowTransport
 public import CatLib.FusionCategory.Frobenius.ScaleStabilizer
 public import CatLib.FusionCategory.Frobenius.ScaledPoints
