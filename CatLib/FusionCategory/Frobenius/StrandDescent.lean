@@ -92,8 +92,11 @@ theorem descend_rigid (rig : Parabolic (twists (stabilizer w)) (Rep.of (ρ.linHo
 
 variable [FiniteDimensional ℂ V]
 
-theorem ascend (irr : ρ.IsIrreducible) (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
-    (model : IntegralModel (σ)) (dim : 0 < finrank ℂ V) : IntegralModel ρ := by
+omit sc in
+theorem model_of_cover (s : stabilizer u →* stabilizer w)
+    (cover : ∀ g : stabilizer w, endpointPerm n g.val = 1 → ∃ y, Scalar (ρ (g*(s y)⁻¹)))
+    (irr : ρ.IsIrreducible) (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
+    (model : IntegralModel (ρ.comp s)) (dim : 0 < finrank ℂ V) : IntegralModel ρ := by
   apply (integralModel_iff_interval_traces ρ irr q).mpr
   intro l _ _ hl
   have det : IsIntegral ℤ (LinearMap.det (ρ l.prod)) := by
@@ -106,19 +109,27 @@ theorem ascend (irr : ρ.IsIrreducible) (q : ∀ g ∈ twists (stabilizer w), Qu
       exact (integral_det_of_integral_spectrum _ (fun _ => h.integral)).mul
         (ih (fun x hx => hl x (List.mem_cons_of_mem _ hx)))
   let g := l.prod
-  let h := r.p g
-  obtain ⟨a,e⟩ := sc (g*(r.s h)⁻¹) (by rw [map_mul,map_inv,r.section_eq]; exact mul_inv_cancel _)
+  have pg : endpointPerm n g.val = 1 := by
+    have gen : l.prod ∈ Subgroup.closure (intervalGenerators w) :=
+      Subgroup.list_prod_mem _ fun x hx => Subgroup.subset_closure (hl x hx)
+    exact (intervalGenerators_kernel w).ge gen
+  obtain ⟨h,a,e⟩ := cover g pg
   have ia : IsIntegral ℤ a := by
-    have d := det.mul (integral_det_of_integral_spectrum ((σ) h⁻¹)
+    have d := det.mul (integral_det_of_integral_spectrum ((ρ.comp s) h⁻¹)
       (fun _ => model.stableSpan.integral _))
-    change IsIntegral ℤ (LinearMap.det (ρ g) * LinearMap.det (ρ (r.s h⁻¹))) at d
+    change IsIntegral ℤ (LinearMap.det (ρ g) * LinearMap.det (ρ (s h⁻¹))) at d
     rw [map_inv,← map_mul,← map_mul,e,LinearMap.det_smul,map_one,mul_one] at d
     exact IsIntegral.of_pow dim d
-  have a' : ρ g = a • (σ) h := by
-    rw [← inv_mul_cancel_right g (r.s h),map_mul,e,smul_mul_assoc,one_mul]
+  have a' : ρ g = a • (ρ.comp s) h := by
+    rw [← inv_mul_cancel_right g (s h),map_mul,e,smul_mul_assoc,one_mul]
     rfl
   change IsIntegral ℤ (LinearMap.trace ℂ V (ρ g))
   rw [a',map_smul,smul_eq_mul]
   exact ia.mul (model.stableSpan.character _)
+
+theorem ascend (irr : ρ.IsIrreducible) (q : ∀ g ∈ twists (stabilizer w), QuasiUnipotent ρ g)
+    (model : IntegralModel (σ)) (dim : 0 < finrank ℂ V) : IntegralModel ρ := by
+  apply model_of_cover ρ r.s _ irr q model dim
+  exact fun g _ => ⟨r.p g,sc _ (by rw [map_mul,map_inv,r.section_eq,mul_inv_cancel])⟩
 
 end CatLib.Frobenius.External.StrandDescent

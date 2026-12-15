@@ -1,5 +1,6 @@
 module
 
+public import CatLib.FusionCategory.Frobenius.BraidReorder
 public import CatLib.FusionCategory.Frobenius.DeletionColors
 
 /-! # Retractions onto colored three-strand groups -/
@@ -13,28 +14,6 @@ set_option maxHeartbeats 800000
 
 variable {G V : Type} [Group G] [AddCommGroup V] [Module ℂ V]
 variable {I : Type*} {w : Fin 4 → I}
-
-
-
-
-abbrev order (w : Fin 4 → I) (t : GroupOn 4) := w ∘ endpointPerm 4 t
-
-theorem down {g : GroupOn 4} (t : GroupOn 4) (h : g ∈ stabilizer w) :
-    t⁻¹*g*t ∈ stabilizer (order w t) := by
-  change order w t ∘ endpointPerm 4 (t⁻¹*g*t) = order w t
-  funext i
-  simp only [order,Function.comp_apply,map_mul,map_inv,Equiv.Perm.mul_apply,
-    Equiv.Perm.inv_def,Equiv.apply_symm_apply]
-  exact congrFun h _
-
-theorem up {g : GroupOn 4} (t : GroupOn 4) (h : g ∈ stabilizer (order w t)) :
-    t*g*t⁻¹ ∈ stabilizer w := by
-  change w ∘ endpointPerm 4 (t*g*t⁻¹) = w
-  funext i
-  have e := congrFun h ((endpointPerm 4 t)⁻¹ i)
-  simp only [order,Function.comp_apply,map_mul,map_inv,Equiv.Perm.mul_apply,
-    Equiv.Perm.inv_def,Equiv.apply_symm_apply] at e ⊢
-  exact e
 
 theorem orient {j : Sheet} (h : ∀ g : stabilizer w, act g.val j = j) :
     ∃ (t : GroupOn 4) (k : Sheet), act t k = j ∧ Ready (order w t) k := by
