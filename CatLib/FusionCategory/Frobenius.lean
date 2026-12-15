@@ -333,6 +333,7 @@ public import CatLib.FusionCategory.Frobenius.ExteriorTensor
 public import CatLib.FusionCategory.Frobenius.ExteriorTest
 public import CatLib.FusionCategory.Frobenius.ExteriorUnitors
 public import CatLib.FusionCategory.Frobenius.ExteriorWords
+public import CatLib.FusionCategory.Frobenius.FacePrimitive
 public import CatLib.FusionCategory.Frobenius.FanExchange
 public import CatLib.FusionCategory.Frobenius.FanLeaf
 public import CatLib.FusionCategory.Frobenius.FanModel
@@ -709,10 +710,12 @@ public import CatLib.FusionCategory.Frobenius.PacketNormal
 public import CatLib.FusionCategory.Frobenius.PacketRank
 public import CatLib.FusionCategory.Frobenius.PadTensors
 public import CatLib.FusionCategory.Frobenius.PadWords
+public import CatLib.FusionCategory.Frobenius.PairBound
 public import CatLib.FusionCategory.Frobenius.PairCentral
 public import CatLib.FusionCategory.Frobenius.PairFactor
 public import CatLib.FusionCategory.Frobenius.PairFrame
 public import CatLib.FusionCategory.Frobenius.PairGeneration
+public import CatLib.FusionCategory.Frobenius.PairGrowth
 public import CatLib.FusionCategory.Frobenius.PairLaws
 public import CatLib.FusionCategory.Frobenius.PairRestriction
 public import CatLib.FusionCategory.Frobenius.PairSheets

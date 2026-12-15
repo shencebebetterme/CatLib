@@ -52,7 +52,7 @@ open Boundary Disk.Cuts Module in
 def RemainingBoundary (n r : ℕ) : Prop :=
   ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
     ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
-      B.ρ.IsIrreducible → S.card ≤ finrank ℂ B → S.card + (S.card - 4) / 3 ≤ finrank ℂ B + 1 →
+      B.ρ.IsIrreducible → S.card + (S.card - 4) / 2 ≤ finrank ℂ B + 1 →
       Chord.Neighbors B.ρ.toHomUnits →
       (∀ T ⊆ S, S.card ≤ T.card + finrank ℂ (fixedOnMarks B T) + 1) →
       Chord.LargeWindow B.ρ →
@@ -65,7 +65,7 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
   constructor
   · rintro ⟨h,d⟩
     exact ⟨fun r hr => (orderedFormsAt_iff_simple (by omega)).mp (h r hr),
-      fun n r _ hr S ok size B _ irr _ _ _ _ _ =>
+      fun n r _ hr S ok size B _ irr _ _ _ _ =>
         (d n r hr).faces ok (by omega) _ B rfl inferInstance⟩
   rintro ⟨h,d⟩
   have forms (r) (hr : 3 ≤ r) : OrderedFormsAt r :=
@@ -76,16 +76,13 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
   · exact Chord.joint_five ok e.symm B irr (forms r hr)
   have := Finset.card_le_card ok
   rw [Nat.card_Icc] at this
-  by_cases le : S.card ≤ Module.finrank ℂ B
+  by_cases le : S.card + (S.card - 4) / 2 ≤ Module.finrank ℂ B + 1
   · intro b hb
     by_contra bad
     have near := Chord.boundary_neighbors B (by omega) ok (by omega) irr b hb bad
-    have count : S.card + (S.card - 4) / 3 ≤ Module.finrank ℂ B + 1 := by
-      by_contra! small
-      exact bad (boundary_triples (by omega) ok (by omega) small B rfl inferInstance b hb)
-    exact bad (d n r (by omega) hr S ok lt B irr le count near
+    exact bad (d n r (by omega) hr S ok lt B irr le near
       (Chord.fixed_bound B (by omega) ok lt irr b hb bad)
       (Chord.largeWindow_of_failure (by omega) ok (by omega) irr hb bad) b hb)
-  exact boundary_below_marks (by omega) ok lt (not_le.mp le) B rfl inferInstance
+  exact boundary_pair_count (by omega) ok lt (not_le.mp le) B rfl inferInstance
 
 end CatLib.Frobenius.External

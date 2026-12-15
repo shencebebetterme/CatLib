@@ -125,6 +125,13 @@ theorem boundary_below_marks {n r d : ℕ} {S : Finset ℕ}
     have w : Chord.WindowWitness C b x := ⟨hr,ok,by omega,irr,hb,bad,hx⟩
     have := w.six_rank eq.symm
     omega
-  exact boundary_triples hr ok big (by omega)
+  exact boundary_pairs hr ok big (by omega)
+
+theorem boundary_pair_count {n r d : ℕ} {S : Finset ℕ}
+    (hr : 0 < r) (ok : S ⊆ Finset.Icc 1 n)
+    (size : 6 ≤ S.card) (rank : d + 1 < S.card + (S.card-4)/2) : FaceDetection n r S d := by
+  rcases size.eq_or_lt with eq|big
+  · exact boundary_below_marks hr ok size (by omega)
+  exact boundary_pairs hr ok big rank
 
 end CatLib.Frobenius.External
