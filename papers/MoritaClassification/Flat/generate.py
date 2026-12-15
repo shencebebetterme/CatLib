@@ -50,7 +50,7 @@ set_option maxRecDepth 12000
 
 
 def data(h,cache):
-    d,D,E,F,K = cache
+    d,F,K = cache
     den, capden = denominator(F.values()),denominator(K.values())
     text = [header(h,f"""public import papers.MoritaClassification.Flat.Network
 public import papers.MoritaClassification.Horizontal.X{h}""",f"Path coefficients for vertex {paths[h][-1]}"),
@@ -93,7 +93,7 @@ def decode {{a b c : ℕ}} (data : Data) : Block a b c :=
 
 
 def checks(h,cache):
-    d,D,E,F,K = cache
+    _,F,K = cache
     path = paths[h]
     radix = 4480 if h == 5 else 704
     prev = 'Data'

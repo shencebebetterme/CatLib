@@ -1,6 +1,6 @@
 module
 
-public import papers.MoritaClassification.Actions.RankTen
+public import papers.MoritaClassification.Actions.Incidence
 public import CatLib.FusionCategory.Finiteness.ModuleTables
 public import CatLib.FusionCategory.ModuleIndecomposable
 public import CatLib.FusionCategory.AlgebraModuleAction
@@ -23,12 +23,12 @@ Then the category has exactly ten simple classes. -/
 theorem categorical_rank (k : Type*) [Field k] [IsAlgClosed k] {M : Type*} [Category* M]
     [Abelian M] [Linear k M] [LocallyFinite k M] [Fintype (SimpleClass M)]
     (L : Fin 24 → M) (ss : ∀ i, IsFiniteSemisimple (L i))
-    (hom : ∀ v w, (Module.finrank k (L v ⟶ L w) : ℤ) = gram v w)
+    (hom : ∀ v w, (Module.finrank k (L v ⟶ L w) : ℤ) = Model.r10.gram v w)
     (dom : ∀ i : SimpleClass M, ∃ v, Module.finrank k (i.rep ⟶ L v) ≠ 0) :
     Fintype.card (SimpleClass M) = 10 := by
   let F : Matrix (Fin 24) (SimpleClass M) ℤ := Matrix.of fun v i =>
     (Module.finrank k (i.rep ⟶ L v) : ℤ)
-  apply card_eq_ten F
+  apply Model.card_of_gram .r10 F
   · ext v w
     rw [← hom, Matrix.mul_apply]
     have e := (ss w).finrank_map_sum k (𝟭 M) (L v)
@@ -111,17 +111,6 @@ theorem gram_of_algebra_carrier (A : Mon C) (sep : IsSeparableAlgebraObject A.X)
   intro a _
   simp only [F, Matrix.of_apply, transpose_apply, Nat.cast_mul,
     (sem (L i)).finrank_simple_swap k a, mul_comm]
-
-/-- The Gram matrix admits a dominant integral factorization. -/
-theorem gram_of_algebra (A : Mon C) (sep : IsSeparableAlgebraObject A.X)
-    (conn : Module.finrank k (𝟙_ C ⟶ A.X) = 1) :
-    let _ := RightModules.finiteAbelian k A
-    let _ := SimpleClass.fintype k (RightModules A.X)
-    ∃ F : Matrix I (SimpleClass (RightModules A.X)) ℤ,
-      (∀ i j, (F * Fᵀ) i j = (Module.finrank k ((e i).rep ⟶ (e j).rep ⊗ A.X) : ℤ)) ∧
-      ∀ j, ∃ i, F i j ≠ 0 := by
-  obtain ⟨F, gram, dom, _⟩ := gram_of_algebra_carrier k e A sep conn
-  exact ⟨F, gram, dom⟩
 
 end Dominance
 

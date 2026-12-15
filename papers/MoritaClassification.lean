@@ -1,65 +1,12 @@
 module
 
 public import CatLib.FusionCategory.Center.Morita
-public import CatLib.FusionRing.FibonacciAction.Braid
-public import papers.MoritaClassification.AlgebraX5
-public import papers.MoritaClassification.AlgebraX6
-public import papers.MoritaClassification.Braiding
-public import papers.MoritaClassification.Counting
-public import papers.MoritaClassification.DiagramExtension
-public import papers.MoritaClassification.DualRings
+public import papers.MoritaClassification.DiagramInduction
 public import papers.MoritaClassification.Endpoint
 public import papers.MoritaClassification.Exceptional
-public import papers.MoritaClassification.LargeRanks
-public import papers.MoritaClassification.Restriction
-public import papers.MoritaClassification.Table
-public import papers.MoritaClassification.MixedFour
-public import papers.MoritaClassification.MixedTwo
-public import papers.MoritaClassification.FourExistence
-public import papers.MoritaClassification.Adjacent.Two
-public import papers.MoritaClassification.Classification
-public import papers.MoritaClassification.Restriction.EightIdentification
-public import papers.MoritaClassification.Restriction.RegularColumns
-public import papers.MoritaClassification.Theorems
-public import papers.MoritaClassification.DiagramInduction
-public import papers.MoritaClassification.Adjacent.DiagramSymmetry
-public import papers.MoritaClassification.Adjacent.HomSwap
-public import papers.MoritaClassification.Adjacent.JointExceptional
-public import papers.MoritaClassification.Adjacent.JointTrace
-public import papers.MoritaClassification.Adjacent.MixedTrace
-public import papers.MoritaClassification.Adjacent.TwistedBlock
-public import papers.MoritaClassification.Adjacent.TwistedFixed
-public import papers.MoritaClassification.Adjacent.TwistedGram
-public import papers.MoritaClassification.Adjacent.TwistedGramObstruction
-public import papers.MoritaClassification.Adjacent.TwistedTrace
-public import papers.MoritaClassification.Ten.Existence
-public import papers.MoritaClassification.Principal
-public import papers.MoritaClassification.Adjacent.Recognition
-public import papers.MoritaClassification.PrincipalComparison
-public import papers.MoritaClassification.PrincipalSpectrum
+public import papers.MoritaClassification.Modular.Dimensions
 public import papers.MoritaClassification.Modular.Sign
-public import papers.MoritaClassification.Flat.Matrix
-public import papers.MoritaClassification.PrincipalBased
-public import papers.MoritaClassification.Flat.Project
-public import papers.MoritaClassification.Flat.Trees
-public import papers.MoritaClassification.Palcoux.Support
-public import papers.MoritaClassification.Palcoux.Descent
-public import papers.MoritaClassification.Flat.Frame
-public import papers.MoritaClassification.Flat.Coordinates
-public import papers.MoritaClassification.Palcoux.Center
-public import papers.MoritaClassification.Flat.X5.Cells
-public import papers.MoritaClassification.Horizontal.Corner
-public import papers.MoritaClassification.Horizontal.X6Lift
-public import papers.MoritaClassification.Comparison
 public import papers.MoritaClassification.MoritaClass
-public import papers.MoritaClassification.MinimumAlgebra
-public import papers.MoritaClassification.ModuleRanks
-public import papers.MoritaClassification.Obstructions
-public import papers.MoritaClassification.Parabolic
-public import papers.MoritaClassification.RankSix
-public import papers.MoritaClassification.RankSixX6
-public import papers.MoritaClassification.RankTen
-public import papers.MoritaClassification.TraceValues
 
 /-! # The Morita class of the Fibonacci Hecke category of type A₃
 
@@ -137,6 +84,11 @@ namespace CatLib.MoritaClassification
 #check Actions.Model.minimum_diagonal
 #check Actions.Exhaustive.profile
 #check Actions.classify_minimum
+#check IntegralGram.card
+#check IntegralGram.equiv
+#check Actions.Model.gram_factor
+#check Actions.Model.extraction_left
+#check Actions.RankTen.categorical_rank
 #check Actions.theorem6_1
 #check Actions.Model.diagonal_iff_action
 #check Actions.Model.action_of_algebra
@@ -272,16 +224,12 @@ namespace CatLib.MoritaClassification
 #check HeckeCenter.partner_profile
 #check HeckeCenter.partner_invertibles
 #check HeckeCenter.hecke_rules
-#check HeckeRules.equivalence
 #check AlgebraX5.transport
 #check HeckeCenter.exceptional_two
 #check HeckeCenter.theorem3_1_rules
 #check HeckeCenter.positive_hecke_of_cells
 #check HeckeCenter.comparison_at_two
 #check HeckeCenter.theorem3_1
-#check HeckeCenter.morita_of_cells
-#check HeckeCenter.theorem1_1_of_data
-#check HeckeCenter.theorem1_2_of_data
 #check AlgebraX5.Columns.contractions
 #check AlgebraX5.Transport.cells
 #check AlgebraX6.Columns.contractions
@@ -317,8 +265,6 @@ namespace CatLib.MoritaClassification
 #check Principal.index
 #check Principal.largest
 #check Principal.fifth
-#check Principal.classification
-#check Principal.comparison
 #check HeckeSpectrum.of_dimensions
 #check HeckeSpectrum.entries
 #check HeckeSpectrum.toCenter
@@ -328,8 +274,6 @@ namespace CatLib.MoritaClassification
 #check Modular.Datum.column4
 #check HeckeSpectrum.middle
 #check Modular.Datum.difference
-#check Principal.classification_of_pairs
-#check Principal.comparison_of_pairs
 #check Connection.Crossing.transport_cap
 #check Connection.Crossing.transport_tri
 #check Principal.labels_table
@@ -374,8 +318,8 @@ namespace CatLib.MoritaClassification
 #check Flat.Mat.equals.sound
 #check Flat.Mat.inverse.sound
 #check Flat.Mat.triple.sound
-#check HeckeRules.reversing
 #check GeneratorInterchange.monoidal
+#check HeckeRules.equivalence_of_images
 #check HeckeRules.equivalence_of_presentations
 #check HeckeRules.equivalence_of_positive
 #check HeckeRules.reversing_of_positive

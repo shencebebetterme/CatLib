@@ -125,7 +125,7 @@ theorem card_and_span {ι : Type*} [Fintype ι] (F : Matrix (Fin 7) ι ℤ)
     apply hi
     rw [← reconstruct, Matrix.mul_apply]
     simp [hz]
-  have count := Actions.RankTen.card_of_gram E 1 1
+  have count := IntegralGram.card E 1 1
     (by rw [orth, transpose_one, Matrix.mul_one]) (Matrix.mul_one _) col
   refine ⟨count.trans (Fintype.card_fin _), fun j => ⟨(Eᵀ * extraction) j, fun l => ?_⟩⟩
   let eqv : Fin 6 ≃ ι := Fintype.equivOfCardEq count.symm

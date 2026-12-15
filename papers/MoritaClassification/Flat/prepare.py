@@ -47,14 +47,7 @@ def inputs(which):
                     F[i,x,y,j] = row[:,cols]
         for j,cols in dbl.slices(x,x):
             K[x,j] = cap[:,cols]
-    D,E = {}, {}
-    for x,z in sorted(simple.direct):
-        out, inc = dbl.parts[x,z]
-        for j,o in out.items():
-            for v,t in inc.items():
-                D[x,j,v,z] = simple.direct[x,z][o,t]
-                E[x,j,v,z] = simple.inverse[x,z][t,o]
-    return simple.dim,D,E,F,K
+    return simple.dim,F,K
 
 
 def denominator(values):

@@ -39,7 +39,8 @@ theorem sigma_generator : ∀ c, sigma (generator c) = generator (rev c) := by d
 theorem sigma_step : ∀ c i j, rank24.N c i j = rank24.N (rev c) (sigma i) (sigma j) := by
   decide +kernel
 
-private theorem predecessor : ∀ i : Fin 24, i ≠ 0 → ∃ u < i, ∃ c : Color,
+/-- Removing a final generator gives a lower label and a simple product. -/
+theorem predecessor : ∀ i : Fin 24, i ≠ 0 → ∃ u < i, ∃ c : Color,
     (word i).length = (word u).length + 1 ∧ ∀ j, rank24.N c u j = if j = i then 1 else 0 := by decide +kernel
 
 variable {T : FusionTable 24} (rule : ∀ v c j, T v (generator c) j = rank24.N c v j)

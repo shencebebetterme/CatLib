@@ -4,6 +4,7 @@ public import papers.MoritaClassification.Flat.X6.Cells
 public import papers.MoritaClassification.Horizontal.X6Lift
 public import papers.MoritaClassification.Horizontal.Corner
 public import papers.MoritaClassification.Palcoux.Center
+public import papers.MoritaClassification.Theorems
 
 /-! # Theorem 1.2 of He, Liu and Palcoux
 

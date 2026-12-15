@@ -1,5 +1,6 @@
 module
 
+public import CatLib.LinearAlgebra.IntegralGram
 public import papers.MoritaClassification.Actions.Profiles
 
 /-! # Free-module Gram factorizations for the full action table
@@ -104,7 +105,7 @@ theorem extraction_left : r.extraction * r.incidence = 1 := by
 
 theorem card_of_gram {ι : Type*} [Fintype ι] (F : Matrix (Fin 24) ι ℤ)
     (h : F * Fᵀ = r.gram) (dom : ∀ j, ∃ i, F i j ≠ 0) : Fintype.card ι = r.rank :=
-  (RankTen.card_of_gram F r.incidence r.extraction (h.trans r.gram_factor)
+  (IntegralGram.card F r.incidence r.extraction (h.trans r.gram_factor)
     r.extraction_left dom).trans (Fintype.card_fin _)
 
 end Model

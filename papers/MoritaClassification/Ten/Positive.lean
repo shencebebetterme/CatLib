@@ -1,7 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Fibonacci.Normalize
-public import papers.MoritaClassification.Adjacent.Universal
+public import papers.MoritaClassification.Adjacent.Generators
 
 /-! # The normalized Fibonacci generators of a positive Hecke category -/
 

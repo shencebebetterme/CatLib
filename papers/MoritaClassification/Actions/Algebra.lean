@@ -113,7 +113,7 @@ theorem Model.action_of_diagonal (r : Model) (irr : IsIndecomposableSemisimpleAc
     have d : ∀ i, R i m m = (r.profile i : ℤ) :=
       fun i => congrArg Nat.cast (diag i)
     exact r.gram_action R h₀ (generator_rule k e fusion ss) sym m d v w
-  obtain ⟨f, hf⟩ := equiv_of_gram F r.incidence r.extraction (gram.trans r.gram_factor)
+  obtain ⟨f, hf⟩ := IntegralGram.equiv F r.incidence r.extraction (gram.trans r.gram_factor)
     r.extraction_left (RankTen.dominates k e ss irr m)
     (fun i j => Int.natCast_nonneg _) (fun i j => Int.natCast_nonneg _)
   refine ⟨f, ?_, r.recover R h₀ (generator_rule k e fusion ss) m f hf⟩
@@ -134,15 +134,6 @@ theorem Model.rank_of_diagonal (r : Model) (irr : IsIndecomposableSemisimpleActi
     Fintype.card (SimpleClass M) = r.rank := by
   obtain ⟨f, _⟩ := Model.action_of_diagonal k e unit sd fusion ss r irr m diag
   exact (Fintype.card_congr f.symm).trans (Fintype.card_fin _)
-
-include ss unit sd fusion in
-/-- The rank-ten case of the internal end criterion in Theorem 9.1. -/
-theorem RankTen.rank_of_diagonal (irr : IsIndecomposableSemisimpleAction (C := C) (M := M))
-    (m : SimpleClass M)
-    (diag : ∀ i, Module.finrank k (m.rep ⟶ (e i).rep ⊙ₗ m.rep) = Regular.support i) :
-    Fintype.card (SimpleClass M) = 10 := by
-  rw [Model.support_eq_profile] at diag
-  exact Model.rank_of_diagonal k e unit sd fusion ss .r10 irr m diag
 
 end Action
 

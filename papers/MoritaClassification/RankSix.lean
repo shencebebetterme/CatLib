@@ -192,7 +192,7 @@ category of right modules has exactly six simple classes. -/
 theorem rank_of_algebra : Nat.card (SimpleClass (RightModules B.X)) = 6 := by
   let := RightModules.finiteAbelian k B
   let := SimpleClass.fintype k (RightModules B.X)
-  obtain ⟨F,hF,dom⟩ := Actions.RankTen.gram_of_algebra k e B sep (connected k e unit B obj)
+  obtain ⟨F,hF,dom,_⟩ := Actions.RankTen.gram_of_algebra_carrier k e B sep (connected k e unit B obj)
   rw [Nat.card_eq_fintype_card]
   exact card_eq_six F (Matrix.ext fun i j =>
     (hF i j).trans (free_gram k e unit fusion B obj i j)) dom

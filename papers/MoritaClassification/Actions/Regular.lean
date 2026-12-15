@@ -1,6 +1,7 @@
 module
 
-public import papers.MoritaClassification.Actions.RankTen
+public import papers.MoritaClassification.Actions.Catalog
+public import papers.MoritaClassification.Actions.Words
 
 /-! # Reading simple products from the regular right action
 
@@ -73,15 +74,6 @@ theorem gram_word (sym : ∀ c, (R (generator c))ᵀ = R (generator c)) (v w : F
 /-- The support of the rank-ten internal end `1 ⊕ [2132] ⊕ [12321]`. -/
 def support (j : Fin 24) : ℕ :=
   (if j = 0 then 1 else 0) + (if j = 18 then 1 else 0) + (if j = 21 then 1 else 0)
-
-include rule unit in
-theorem gram_eq (sym : ∀ c, (R (generator c))ᵀ = R (generator c))
-    (m : ι) (diag : ∀ j, R j m m = (support j : ℤ)) (v w : Fin 24) :
-    ((R v)ᵀ * R w) m m = RankTen.gram v w := by
-  rw [gram_word R unit rule sym]
-  simp only [Matrix.sum_apply, Matrix.smul_apply, diag]
-  simp [support, mul_add, mul_ite,
-    Finset.sum_add_distrib, RankTen.gram]
 
 end Regular
 

@@ -1,13 +1,13 @@
 module
 
-public import papers.MoritaClassification.Adjacent.Universal
+public import papers.MoritaClassification.Adjacent.Generators
 public import papers.MoritaClassification.Adjacent.Involution
 public import CatLib.TensorCategory.Semisimple.GradingCharacter
 public import CatLib.TensorCategory.Extension.TensorAut
 
 /-! # Realization and coherence of the A₃ diagram reflection
 
-The universal property supplies the autoequivalence. Every tensor
+Positive recognition constructs the autoequivalence in the next file. Every tensor
 automorphism of the identity is trivial by the three Fibonacci splittings.
 Consequently any tensor identification of the square with the identity
 already satisfies the triple-product equation.
@@ -36,17 +36,6 @@ def reversed : HeckeRules C where
   fusion v c j := by
     change categoryTable ℂ H.e (sigma v) (sigma (generator c)) (sigma j) = _
     rw [sigma_generator, H.fusion, ← sigma_step]
-
-/-- Realization of the reflection does not need an order-two condition. -/
-theorem reversing (universal : H.Universal) (pu : IsPseudoUnitary C) :
-    ∃ F : C ⥤ C, Nonempty F.Monoidal ∧ F.Additive ∧ F.Linear ℂ ∧ F.IsEquivalence ∧
-      H.Reverses F := by
-  obtain ⟨e, mo, add, lin, images⟩ := H.equivalence universal H.reversed pu
-  refine ⟨e.functor, mo, add, lin, inferInstance, fun c => ?_⟩
-  have a := images (generator c)
-  change Nonempty (e.functor.obj (H.e (generator c)).rep ≅ (H.e (sigma (generator c))).rep) at a
-  rw [sigma_generator] at a
-  exact a
 
 private theorem simple_scalar (s : TensorIdentityAut C) (v : Fin 24) :
     s.simpleScalar ℂ (H.e v) = 1 := by
@@ -143,13 +132,5 @@ theorem involution (kernel : TrivialKernel C) {F : C ⥤ C}
     exact H.preserves_labels H (F ⋙ F) fixed v
   obtain ⟨q,hq⟩ := kernel (F ⋙ F) all
   exact ⟨H.coherent F q⟩
-
-/-- A coherent order-two diagram symmetry of the positive realization. -/
-theorem reversing_involution (universal : H.Universal) (pu : IsPseudoUnitary C)
-    (kernel : TrivialKernel C) :
-    ∃ (F : C ⥤ C) (_ : F.Monoidal), F.Additive ∧ F.Linear ℂ ∧ F.IsEquivalence ∧
-      H.Reverses F ∧ Nonempty (Diagram.Involution F) := by
-  obtain ⟨F,⟨mo⟩,add,lin,eq,swap⟩ := H.reversing universal pu
-  exact ⟨F,mo,add,lin,eq,swap,H.involution kernel swap⟩
 
 end CatLib.MoritaClassification.HeckeRules

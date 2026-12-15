@@ -2,8 +2,8 @@ module
 
 public import CatLib.FusionCategory.GeneratorInterchange.Extension
 public import CatLib.CategoryTheory.Semisimple.GradedEquivalence
-public import papers.MoritaClassification.Ten.Presentation
-public import papers.MoritaClassification.Adjacent.Universal
+public import papers.MoritaClassification.Ten.GaugeRows
+public import papers.MoritaClassification.Adjacent.Generators
 
 /-! # Comparing the generator translations in two Hecke presentations
 
@@ -124,12 +124,6 @@ def compare : Y ≅ F.obj X where
 end Split
 variable (H) (P : Presentation H.e H.unit)
 
-private theorem left_count : ∀ c x j, rank24.paths (word x) (generator c) j =
-    if j ∈ fwd (some c) x then 1 else 0 := by decide +kernel
-
-private theorem right_count : ∀ r x j, rank24.N r x j =
-    if rgt r x j then 1 else 0 := by decide +kernel
-
 def left (c : Color) (x : Label) : Split H (fun j => j ∈ fwd (some c) x)
     ((H.gen c).rep ⊗ atLabel H.e x) where
   into j := (P.E c).inc x j .tip
@@ -138,12 +132,7 @@ def left (c : Color) (x : Label) : Split H (fun j => j ∈ fwd (some c) x)
     have h : ok (.leaf (some c)) x j .tip := by simpa [ok] using hj
     exact ((P.E c).dual _ _ _ _ h h).trans (ite_eq_left rfl)
   dim j := by
-    let := SimpleClass.fintype ℂ C
-    have laws := categoryTable_laws ℂ H.e
-    rw [← H.unit,H.e.symm_apply_apply] at laws
-    refine (Linear.homCongr ℂ (atIso H.e H.unit _) ((H.gen c).rep ◁ᵢ
-      atIso H.e H.unit _)).finrank_eq.trans ?_
-    refine (table_eq_paths laws H.fusion _ _ _).trans ((left_count c x j).trans ?_)
+    refine (Gauge.left_dim H c x j).trans ?_
     split <;> simp_all
 
 def right (r : Color) (x : Label) : Split H (rgt r x)
@@ -152,9 +141,7 @@ def right (r : Color) (x : Label) : Split H (rgt r x)
   out := P.R.out r x
   section_map := P.R.split r x
   dim j := by
-    refine (Linear.homCongr ℂ (atIso H.e H.unit _) ((atIso H.e H.unit _) ▷ᵢ
-      (H.gen r).rep)).finrank_eq.trans ?_
-    refine (H.fusion x r j).trans ((right_count r x j).trans ?_)
+    refine (Gauge.right_dim H r x j).trans ?_
     split <;> simp_all
 
 section

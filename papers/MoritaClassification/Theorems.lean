@@ -4,8 +4,6 @@ public import papers.MoritaClassification.Recognition
 public import papers.MoritaClassification.Adjacent.Recognition
 public import papers.MoritaClassification.Classification
 public import papers.MoritaClassification.Ten.Existence
-public import papers.MoritaClassification.AlgebraX5.Transport
-public import papers.MoritaClassification.AlgebraX6.Transport
 public import CatLib.TensorCategory.Module.MoritaLinearEquivalence
 
 /-! # From the exceptional and Hecke data to the two classifications
@@ -90,32 +88,5 @@ theorem theorem1_2_of_cells (A B : FusionModel.{0,0,0} ℂ)
   obtain ⟨h,M,_,hm,⟨t⟩⟩ := a.comparison_at_two H b r
   obtain ⟨F,⟨mon⟩,add,lin,eq,swap⟩ := H.reversing_of_positive pu
   exact ⟨b,b.equivalentCenters,h.even_parts H swap hm A B t odd q.1 q.2⟩
-
-omit six
-variable (raw : ∀ i : SimpleClass P, fusionFPDim ℂ i.rep = 8 + 12*φ →
-      Nonempty (AlgebraX6.Transport i.rep))
-
-include raw
-
-theorem morita_of_cells : AreCategoricallyMoritaEquivalent.{0,0} ℂ P C :=
-  p.morita_from_cells seven H pu fun i d => (raw i d).map AlgebraX6.Transport.cells
-
-theorem theorem1_1_of_data
-    (five : ∀ i : SimpleClass P, fusionFPDim ℂ i.rep = 3 + 6*φ →
-      Nonempty (AlgebraX5.Transport i.rep)) :
-    Classification C ∧ moritaClass ℂ P = moritaClass ℂ C ∧ Nat.card (moritaClass ℂ P) = 7 :=
-  p.theorem1_1_of_cells seven H pu (fun i d => (raw i d).map AlgebraX6.Transport.cells)
-    (fun i d => (five i d).map AlgebraX5.Transport.cells)
-
-omit p seven raw in
-theorem theorem1_2_of_data (A B : FusionModel.{0,0,0} ℂ)
-    (a : HeckeCenter A.carrier) (r : NoncommutativeSeven A.carrier)
-    (conn : ∀ i : SimpleClass A.carrier, fusionFPDim ℂ i.rep = 8 + 12*φ →
-      Nonempty (AlgebraX6.Transport i.rep))
-    (odd : AreCategoricallyMoritaEquivalent.{0,0} ℂ A.carrier B.carrier)
-    (q : NoncommutativeSeven B.carrier) :
-    AreCategoricallyMoritaEquivalent.{0,0} ℂ A.carrier C ∧ HaveEquivalentCenters ℂ A.carrier C ∧
-    ∃ e : A.carrier ≌ B.carrier, e.functor.Linear ℂ ∧ Nonempty e.functor.Monoidal :=
-  theorem1_2_of_cells H pu A B a r (fun i d => (conn i d).map AlgebraX6.Transport.cells) odd q
 
 end CatLib.MoritaClassification.HeckeCenter

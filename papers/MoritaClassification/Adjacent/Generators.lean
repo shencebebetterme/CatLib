@@ -8,12 +8,9 @@ public import CatLib.TensorCategory.Pivotal.Basic
 
 /-! # Recognition via the positive A₃ generators
 
-The existence input is the generator-preserving functor part of the
-positive classification of He and Liu, *Coxeter rigidity and ADE
-classification of Fibonacci-generated tensor categories*, Theorem 1.5 and
-Corollary 1.7. It is stated here as a property of the proposed source.
-Fullness, essential surjectivity and the identification of all twenty-four
-simples are consequences of the generator rules.
+The generator columns determine all simple labels. A tensor functor
+matching the three generators preserves those labels, and a linear
+additive one is an equivalence.
 -/
 
 @[expose] public section
@@ -54,7 +51,8 @@ variable (H : HeckeRules C)
 
 abbrev gen (c : Color) := H.e (generator c)
 
-private theorem step (i : Fin 24) (c : Color) (v : Fin 24)
+/-- A row with a single entry of one gives a simple tensor product. -/
+theorem step (i : Fin 24) (c : Color) (v : Fin 24)
     (rule : ∀ j, rank24.N c i j = if j = v then 1 else 0) :
     Nonempty ((H.e i).rep ⊗ (H.gen c).rep ≅ (H.e v).rep) := by
   let := SimpleClass.fintype ℂ C
@@ -65,9 +63,6 @@ private theorem step (i : Fin 24) (c : Color) (v : Fin 24)
   refine (H.fusion i c l).trans ?_
   by_cases eq : l = v <;> simp [rule,eq]
 
-private theorem parent_step : ∀ v : Fin 24, v ≠ 0 → ∃ i < v, ∃ c : Color,
-    ∀ j, rank24.N c i j = if j = v then 1 else 0 := by decide +kernel
-
 private theorem generates (v : Fin 24) :
     ∃ w, Nonempty (generatorWord H.gen w ≅ (H.e v).rep) := by
   induction v using WellFoundedLT.induction with
@@ -76,7 +71,7 @@ private theorem generates (v : Fin 24) :
     · subst v
       rw [H.unit]
       exact ⟨[], ⟨(fusionUnitClassRepIso ℂ).symm⟩⟩
-    obtain ⟨i,lt,c,r⟩ := parent_step v eq
+    obtain ⟨i,lt,c,_,r⟩ := Actions.predecessor v eq
     obtain ⟨w, ⟨a⟩⟩ := ih i lt
     refine ⟨w ++ [c], ?_⟩
     unfold generatorWord
@@ -137,14 +132,6 @@ def positiveA3 (pu : IsPseudoUnitary C) : PositiveA3 C where
     obtain ⟨v,rfl⟩ := H.e.surjective i
     exact H.generates v
 
-/-- Existence part of the positive A₃ universal property. The image of
-each generating object is specified, with no choice of tensorator on the
-one-color subcategory and no hypothesis on the remaining simple objects. -/
-def Universal : Prop :=
-  ∀ {D : Type u} [Category.{0} D] [FusionCategory ℂ D] (P : PositiveA3 D),
-    ∃ F : C ⥤ D, Nonempty F.Monoidal ∧ F.Additive ∧ F.Linear ℂ ∧
-      ∀ c, Nonempty (F.obj (H.gen c).rep ≅ (P.x c).rep)
-
 /-- Every strong monoidal functor on the marked generators must preserve
 all simple labels. This step requires no assumption on the pivotal data. -/
 theorem preserves_labels (K : HeckeRules D) (F : C ⥤ D) [F.Monoidal]
@@ -157,7 +144,7 @@ theorem preserves_labels (K : HeckeRules D) (F : C ⥤ D) [F.Monoidal]
       rw [H.unit, K.unit]
       exact ⟨F.mapIso (fusionUnitClassRepIso ℂ) ≪≫ (Functor.Monoidal.εIso F).symm ≪≫
         (fusionUnitClassRepIso ℂ).symm⟩
-    obtain ⟨i,lt,c,r⟩ := parent_step v eq
+    obtain ⟨i,lt,c,_,r⟩ := Actions.predecessor v eq
     exact ⟨F.mapIso (H.step i c v r).some.symm ≪≫ (Functor.Monoidal.μIso F (H.e i).rep (H.gen c).rep).symm ≪≫
       ((ih i lt).some ⊗ᵢ (images c).some) ≪≫ (K.step i c v r).some⟩
 
@@ -174,15 +161,6 @@ theorem equivalence_of_images (K : HeckeRules D) (F : C ⥤ D) [F.Monoidal]
   exact SimpleClass.isEquivalence_of_simpleEquiv F p (fun i => (obj i).some)
     (split_of_isAlgClosed D ℂ) (IsMultifusionCategory.semisimple (k := ℂ))
     (IsMultifusionCategory.semisimple (k := ℂ))
-
-/-- Identifying any pseudo-unitary realization of the marked rules with
-a source satisfying the positive universal property. -/
-theorem equivalence (universal : H.Universal) (K : HeckeRules D) (pu : IsPseudoUnitary D) :
-    ∃ e : C ≌ D, Nonempty e.functor.Monoidal ∧ e.functor.Additive ∧ e.functor.Linear ℂ ∧
-      ∀ i, Nonempty (e.functor.obj (H.e i).rep ≅ (K.e i).rep) := by
-  obtain ⟨F,⟨mo⟩,add,lin,images⟩ := universal (K.positiveA3 pu)
-  let := H.equivalence_of_images K F images
-  exact ⟨F.asEquivalence, ⟨mo⟩, add, lin, H.preserves_labels K F images⟩
 
 end HeckeRules
 end CatLib.MoritaClassification

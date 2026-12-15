@@ -32,7 +32,7 @@ private theorem left_count : ∀ c x j, rank24.paths (word x) (generator c) j =
 private theorem right_count : ∀ r x j, rank24.N r x j =
     if rgt r x j then 1 else 0 := by decide +kernel
 
-private theorem left_dim (c : Color) (x j : Label) :
+theorem left_dim (c : Color) (x j : Label) :
     Module.finrank ℂ (V j ⟶ (H.e (generator c)).rep ⊗ V x) =
       if j ∈ fwd (some c) x then 1 else 0 := by
   let := SimpleClass.fintype ℂ C
@@ -42,7 +42,7 @@ private theorem left_dim (c : Color) (x j : Label) :
     atIso H.e H.unit _)).finrank_eq.trans ?_
   exact (table_eq_paths laws H.fusion _ _ _).trans (left_count c x j)
 
-private theorem right_dim (r : Color) (x j : Label) :
+theorem right_dim (r : Color) (x j : Label) :
     Module.finrank ℂ (V j ⟶ V x ⊗ (H.e (generator r)).rep) =
       if rgt r x j then 1 else 0 := by
   refine (Linear.homCongr ℂ (atIso H.e H.unit _) ((atIso H.e H.unit _) ▷ᵢ

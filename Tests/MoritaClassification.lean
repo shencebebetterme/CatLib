@@ -97,6 +97,12 @@ end
 #print axioms HeckeCenter.table_exchange
 #print axioms HeckeCenter.table_representatives
 #print axioms Classification.based_iff
+#print axioms HeckeRules.equivalence_of_images
+#print axioms Actions.RankTen.categorical_rank
+#print axioms Actions.Model.extraction_left
+#print axioms Actions.Model.gram_factor
+#print axioms IntegralGram.equiv
+#print axioms IntegralGram.card
 
 #print axioms GoldenRatio.algebra_of_rank_two
 #print axioms GoldenRatio.rank_two_iff
@@ -257,16 +263,12 @@ end
 #print axioms HeckeCenter.partner_profile
 #print axioms HeckeCenter.partner_invertibles
 #print axioms HeckeCenter.hecke_rules
-#print axioms HeckeRules.equivalence
 #print axioms AlgebraX5.transport
 #print axioms HeckeCenter.exceptional_two
 #print axioms HeckeCenter.theorem3_1_rules
 #print axioms HeckeCenter.positive_hecke_of_cells
 #print axioms HeckeCenter.comparison_at_two
 #print axioms HeckeCenter.theorem3_1
-#print axioms HeckeCenter.morita_of_cells
-#print axioms HeckeCenter.theorem1_1_of_data
-#print axioms HeckeCenter.theorem1_2_of_data
 #print axioms AlgebraX5.Columns.contractions
 #print axioms AlgebraX5.Transport.cells
 #print axioms AlgebraX6.Columns.contractions
@@ -302,8 +304,6 @@ end
 #print axioms Principal.index
 #print axioms Principal.largest
 #print axioms Principal.fifth
-#print axioms Principal.classification
-#print axioms Principal.comparison
 #print axioms HeckeSpectrum.of_dimensions
 #print axioms HeckeSpectrum.entries
 #print axioms HeckeSpectrum.toCenter
@@ -313,8 +313,6 @@ end
 #print axioms Modular.Datum.column4
 #print axioms HeckeSpectrum.middle
 #print axioms Modular.Datum.difference
-#print axioms Principal.classification_of_pairs
-#print axioms Principal.comparison_of_pairs
 #print axioms Connection.Crossing.transport_cap
 #print axioms Connection.Crossing.transport_tri
 #print axioms Principal.labels_table
@@ -359,7 +357,6 @@ end
 #print axioms Flat.Mat.equals.sound
 #print axioms Flat.Mat.inverse.sound
 #print axioms Flat.Mat.triple.sound
-#print axioms HeckeRules.reversing
 #print axioms GeneratorInterchange.monoidal
 #print axioms HeckeRules.equivalence_of_presentations
 #print axioms HeckeRules.equivalence_of_positive

@@ -43,7 +43,7 @@ Start with [`Actions.theorem6_1`](ActionClassification.lean). Its inputs are a f
 1. [Reduced words](Actions/Words.lean) label the 24 permutations. [`hecke_dimensions`](Symmetry.lean) derives the simple dimensions from the multiplication rules.
 2. At a simple of least positive module dimension the three generator matrices have zero diagonal. The free modules on this simple have a Gram matrix linear in the internal-end multiplicities.
 3. [`Exhaustive.profile`](Actions/Exhaustive.lean) proves exhaustiveness using integer inequalities. After inversion and the loop constraints, thirteen nonnegative integers remain. Each rejected branch exhibits an integral combination with negative squared norm. The proof covers the unbounded tails. The [extra profile](Actions/Nonminimum.lean) would give a vector of squared norm one whose dimension is strictly between zero and the minimum.
-4. [`equiv_of_gram`](Actions/Rigidity.lean) uses an integral left inverse to recover the incidence matrix up to column permutation. [`classify_minimum`](ActionClassification.lean) recovers the three matrices and the internal-end profile at any minimum. [`Model.hasLift_iff`](MinimumAlgebra.lean) identifies existence of a categorical lift with a connected separable algebra on the corresponding object.
+4. [`IntegralGram.equiv`](../../CatLib/LinearAlgebra/IntegralGram.lean) uses an integral left inverse to recover the incidence matrix up to column permutation. [`classify_minimum`](ActionClassification.lean) recovers the three matrices and the internal-end profile at any minimum. [`Model.hasLift_iff`](MinimumAlgebra.lean) identifies existence of a categorical lift with a connected separable algebra on the corresponding object.
 
 | Module rank | Labeled triples | Four-vertex endpoint components | Dual rank from the fixed vector |
 |---:|---:|---:|---:|
@@ -89,8 +89,8 @@ The small ranks use the actual category of right exact linear module functors. [
 [Recognition](Recognition.lean) identifies the multiplication rules of the dual of any such rank-two module by [restriction from the center](Restriction/Generators.lean). [Positive recognition](Adjacent/Recognition.lean) lifts the label-preserving linear equivalence to a tensor equivalence. The [generator interchange proof](../../CatLib/FusionCategory/GeneratorInterchange/Extension.lean) extends the mixed squares from generators to all objects. [Theorem 3.1](Theorems.lean) combines these results.
 
 * [`Principal.exceptional_center`](Palcoux/Center.lean) starts from the graph and pseudo-unitarity. The [induction Gram matrix](Palcoux/Gram.lean) and its [four eigenspaces](Palcoux/Columns.lean) give the primary central labels. [Rotation traces](Palcoux/Grouped.lean) and [Witt vectors](../../CatLib/NumberTheory/WittTrace.lean) give the [descent argument](Palcoux/Descent.lean) for five-power twist support. The [census](Palcoux/Census.lean), [Fourier calculation](Palcoux/Fourier.lean) and [last ten twists](Palcoux/Bottom.lean) determine [all 29 labels](Palcoux/Labels.lean). [`Palcoux.modal`](Palcoux/Actual.lean) verifies the modular identities on the actual center.
-* `HeckeCenter.theorem1_2_of_data` uses the rank and noncommutativity of the two even parts, the odd Morita bimodule, the principal center and X₆ coordinates, and the marked Hecke rules with pseudo-unitarity. [The graph version](PrincipalComparison.lean) uses just the principal and odd vertices, principal center, the path to vertex 1 and a positive realization of the Hecke rules. The [noncommuting pair](PrincipalSeven.lean) and [all seven vertex dimensions and the index](PrincipalIndex.lean) follow from incidence.
-* `HeckeCenter.theorem1_1_of_data` needs only the principal side of that comparison. It uses the X₅ coordinates in addition. [Transport of the X₅ multiplication](X5Transport.lean) carries uniqueness as well as existence to the reverse dual.
+* `HeckeCenter.theorem1_2_of_cells` compares both even parts to a positive Hecke realization. [Theorem 1.2](Comparison.lean) supplies the center, the algebra on the largest simple plus the unit, and the hypotheses on both even parts from the principal presentation.
+* `HeckeCenter.theorem1_1_of_cells` needs only the principal side of that comparison. It uses the X₅ coordinates in addition. [Transport of the X₅ multiplication](X5Transport.lean) carries uniqueness as well as existence to the reverse dual.
 * [Proposition 10.1](Restriction/Profiles.lean) determines the simple dimensions for every row from the Hecke rules and center alone. [Evaluation of endofunctors](../../CatLib/FusionCategory/Dimension/EvaluationGram.lean) supplies the Gram matrices for the larger ranks. The [invertible counts](Restriction/Invertibles.lean) are proved on the same partners.
 
 ## Computing the algebra coordinates
@@ -158,6 +158,7 @@ python -B papers/MoritaClassification/AlgebraX5/generate.py PATH_TO_SOURCE
 python -B papers/MoritaClassification/AlgebraX6/generate.py PATH_TO_SOURCE
 python -B papers/MoritaClassification/RankTen/generate.py PATH_TO_SOURCE
 python -B papers/MoritaClassification/Ten/generate.py PATH_TO_SOURCE
+python -B papers/MoritaClassification/Ten/generate_gauge.py PATH_TO_SOURCE
 python -B papers/MoritaClassification/Ten/generate_paths.py PATH_TO_SOURCE
 ```
 

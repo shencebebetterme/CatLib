@@ -3,7 +3,8 @@ module
 public import papers.MoritaClassification.Palcoux.Actual
 public import papers.MoritaClassification.Palcoux.Root
 public import papers.MoritaClassification.Palcoux.Labels
-public import papers.MoritaClassification.PrincipalSpectrum
+public import papers.MoritaClassification.Modular.Recognition
+public import papers.MoritaClassification.PrincipalBased
 
 /-! # The center of the principal even category
 

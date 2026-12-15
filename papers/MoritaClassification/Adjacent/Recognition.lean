@@ -38,11 +38,8 @@ private theorem generates_all : Generates ℂ (fun c => (H.gen c).rep) := by
     · subst v
       rw [H.unit]
       exact t _ _ h (fusionUnitClassRepIso ℂ).symm
-    have steps : ∀ v : Fin 24, v ≠ 0 → ∃ i < v, ∃ c : Color,
-        ∀ j, rank24.N c i j = if j = v then 1 else 0 := by decide +kernel
-    obtain ⟨x,lt,c,r⟩ := steps v eq
-    exact t _ _ (m _ _ (ih x lt) (g c)) (Gauge.product_iso H x (generator c) v
-      (fun j => (H.fusion x c j).trans (r j))).some
+    obtain ⟨x,lt,c,_,r⟩ := Actions.predecessor v eq
+    exact t _ _ (m _ _ (ih x lt) (g c)) (H.step x c v r).some
 
 private theorem linear_equivalence :
     ∃ E : C ≌ D, E.functor.Additive ∧ E.functor.Linear ℂ ∧
@@ -92,5 +89,13 @@ theorem reversing_of_positive (pu : IsPseudoUnitary C) :
   change Nonempty (E.functor.obj (H.gen c).rep ≅ (H.e (sigma (generator c))).rep) at m
   rw [sigma_generator] at m
   exact m
+
+/-- A coherent order-two diagram symmetry of the positive realization. -/
+theorem reversing_involution (pu : IsPseudoUnitary C)
+    (kernel : TrivialKernel C) :
+    ∃ (F : C ⥤ C) (_ : F.Monoidal), F.Additive ∧ F.Linear ℂ ∧ F.IsEquivalence ∧
+      H.Reverses F ∧ Nonempty (Diagram.Involution F) := by
+  obtain ⟨F,⟨mo⟩,add,lin,eq,swap⟩ := H.reversing_of_positive pu
+  exact ⟨F,mo,add,lin,eq,swap,H.involution kernel swap⟩
 
 end CatLib.MoritaClassification.HeckeRules
