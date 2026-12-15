@@ -19,7 +19,7 @@ set_option maxHeartbeats 700000
 
 variable {G V : Type} [Group G] [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
 
-private theorem finite_character (χ : G →* ℂ) (h : (Set.range χ).Finite) (g : G) :
+theorem finite_character (χ : G →* ℂ) (h : (Set.range χ).Finite) (g : G) :
     IsIntegral ℤ (χ g) := by
   obtain ⟨i,j,ij,e⟩ := Set.Finite.exists_lt_map_eq_of_forall_mem
     (f := fun n : ℕ => χ (g^n)) (fun n => Set.mem_range_self _) h
