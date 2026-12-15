@@ -27,6 +27,8 @@ public import CatLib.FusionCategory.Frobenius.AllDegreeRange
 public import CatLib.FusionCategory.Frobenius.AllDegreeSupport
 public import CatLib.FusionCategory.Frobenius.AllDegreeSurjection
 public import CatLib.FusionCategory.Frobenius.AlternateInput
+public import CatLib.FusionCategory.Frobenius.ArcIndex
+public import CatLib.FusionCategory.Frobenius.ArcKernel
 public import CatLib.FusionCategory.Frobenius.ArrowBounds
 public import CatLib.FusionCategory.Frobenius.AssociateMotion
 public import CatLib.FusionCategory.Frobenius.BadCycle
@@ -245,6 +247,7 @@ public import CatLib.FusionCategory.Frobenius.DiagonalDisk
 public import CatLib.FusionCategory.Frobenius.DiagonalInterval
 public import CatLib.FusionCategory.Frobenius.DiagonalLog
 public import CatLib.FusionCategory.Frobenius.DiagonalMonomials
+public import CatLib.FusionCategory.Frobenius.DiagonalRank
 public import CatLib.FusionCategory.Frobenius.DiagonalWords
 public import CatLib.FusionCategory.Frobenius.DiagramCriterion
 public import CatLib.FusionCategory.Frobenius.DiagramPlace

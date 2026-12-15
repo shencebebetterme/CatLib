@@ -59,7 +59,7 @@ On every six consecutive marks numbered locally from 0 to 5,
 at least one of the twists 03, 13, 24, 25 must have fixed-space
 codimension at least two.
 For any subset T, the joint fixed space has dimension at least
-s − |T| − 1. In particular, every twist fixes at least s − 3 dimensions.
+s − |T| − 1. Every diagonal twist fixes at least 2s − 8 dimensions.
 The two diagonals on every four consecutive active marks must act by
 noncommuting operators. Both inputs
 start at level three. Boundary detection reduces the splitting input
@@ -1482,6 +1482,10 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Chord.WindowWitness.shrink_right
 #check External.Chord.WindowWitness.interval_count
 #check External.boundary_intervals
+#check External.Chord.WindowWitness.arc_bound
+#check External.Chord.WindowWitness.two_arcs
+#check External.Chord.WindowWitness.diagonal_rank
+#check External.Chord.joint_of_diagonal
 #check External.OrderedFormsAt.rank_five
 #check External.AffineImage.full_support
 #check External.AffineImage.centralizer_trivial
