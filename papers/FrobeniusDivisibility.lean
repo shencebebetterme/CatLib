@@ -35,19 +35,21 @@ theorem theorem11_standard_of_references (eg : External.EsnaultGroechenig)
 #print axioms theorem11_standard_of_references
 
 open External in
-/-- The arithmetic input starts at rank three and three strands, and
-both ordered inputs start at level three. Boundary detection reduces
+/-- The arithmetic input tests traces of positive interval words with
+connected support in rank at least three on at least three strands.
+Both ordered inputs start at level three. Boundary detection reduces
 the splitting input to exactly three strands in modular categories
 of twist level at least three. -/
 theorem theorem11_standard_of_remaining
-    (eg : Sphere.ConfigurationFromRankThree)
+    (eg : Sphere.RigidIntervalTraces)
     (three : HigherLevelThreeBraids) (sec : ∀ r, 3 ≤ r → OrderedFormsAt r)
-    (inj : ∀ n r, 3 ≤ r → OrderedBoundaryAt n r) : Theorem11 :=
+    (inj : ∀ n r, 3 ≤ r → LargeSimpleFaces n r) : Theorem11 :=
+  let boundary := orderedBoundary_iff.mpr fun n r hr => orderedBoundaryAt_iff_simple.mpr (inj n r hr)
   fun C _ _ => divisibility_of_central_bounds (central_bounds_of_proposition41
-    (proposition41_of_modular_configuration (Sphere.configuration_iff_rank_three.mpr eg)
-      ((modularPureBraids_iff_three (orderedBoundary_iff.mpr inj)).mpr
+    (proposition41_of_modular_configuration (Sphere.configuration_iff_interval_traces.mpr eg)
+      ((modularPureBraids_iff_three boundary).mpr
         (modularThreeBraids_iff.mpr three))
-      (orderedForms_iff.mpr sec) (orderedBoundary_iff.mpr inj))) C
+      (orderedForms_iff.mpr sec) boundary)) C
 
 #print axioms theorem11_standard_of_remaining
 
@@ -1394,6 +1396,10 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check Disk.Slots.braid_small
 #check External.ModularPureBraids
 #check Constituent.Detects.fixedLift
+#check Boundary.solve_of_small_tests
+#check Boundary.joint_of_irreducible
+#check External.boundary_small_rank
+#check External.orderedBoundaryAt_iff_simple
 #check Disk.Cuts.fixedLift_root
 #check Disk.Slots.proper_cuts
 #check Sphere.pureStep_range
@@ -1440,6 +1446,12 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.rigid_iff_rank_three
 #check External.esnaultGroechenig_iff_rank_three
 #check Sphere.configuration_iff_rank_three
+#check Constituent.translated_character_field
+#check Constituent.stableSpan_iff_character
+#check Constituent.integralModel_iff_character
+#check Constituent.trace_of_connected
+#check External.integralModel_iff_interval_traces
+#check Sphere.configuration_iff_interval_traces
 -- Esnault–Groechenig [7, Theorem 1.1 and Remark 2.4], as used in §4.4.
 #check External.EsnaultGroechenig
 #check External.configuration

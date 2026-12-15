@@ -80,6 +80,25 @@ private theorem stable_inverse {g : G} {L : Submodule ℤ V} (p : QuasiUnipotent
   · unfold A
     rw [e]; rfl
 
+theorem stable_closure (L : Submodule ℤ V) {s : Set G} (h : ∀ g ∈ s, ∀ v ∈ L, ρ g v ∈ L)
+    (p : ∀ g ∈ s, QuasiUnipotent ρ g) :
+    ∀ g ∈ Subgroup.closure s, ∀ v ∈ L, ρ g v ∈ L := by
+  let P (g : G) := ∀ v ∈ L, ρ g v ∈ L
+  have mul (g k) (hg : P g) (hk : P k) : P (g * k) := by
+    intro x hx
+    rw [map_mul,End.mul_apply]
+    exact hg _ (hk _ hx)
+  intro g hg
+  suffices ∀ k ∈ Subgroup.closure s, P k ∧ P k⁻¹ from (this g hg).1
+  intro k hk
+  induction hk using Subgroup.closure_induction with
+  | mem k hk =>
+    have a := h k hk
+    exact ⟨a,stable_inverse ρ (p k hk) a⟩
+  | one => simp [P]
+  | mul x y _ _ a b => rw [mul_inv_rev]; exact ⟨mul _ _ a.1 b.1,mul _ _ b.2 a.2⟩
+  | inv x _ a => rw [inv_inv]; exact a.symm
+
 theorem stableSpan_of_quasi_pairs [FiniteDimensional ℂ V] (d : finrank ℂ V = 2)
     (q : G →* H) {s : Set G} (fin : s.Finite) (gen : q.ker ≤ Subgroup.closure s)
     (p : ∀ g ∈ s, QuasiUnipotent ρ g) (pairs : ∀ g ∈ s, ∀ k ∈ s, QuasiUnipotent ρ (g*k)) :
@@ -92,21 +111,7 @@ theorem stableSpan_of_quasi_pairs [FiniteDimensional ℂ V] (d : finrank ℂ V =
       rw [← map_mul]
       exact (pairs g hg k hk).trace)
   apply stableSpan_of_kernel ρ q L fg full
-  let P (g : G) := ∀ v ∈ L, ρ g v ∈ L
-  have mul (g k) (hg : P g) (hk : P k) : P (g * k) := by
-    intro x hx
-    rw [map_mul,End.mul_apply]
-    exact hg _ (hk _ hx)
-  intro g hg
-  suffices ∀ k ∈ Subgroup.closure s, P k ∧ P k⁻¹ from (this g (gen hg)).1
-  intro k hk
-  induction hk using Subgroup.closure_induction with
-  | mem k hk =>
-    have a := h _ ⟨k,hk,rfl⟩
-    exact ⟨a,stable_inverse ρ (p k hk) a⟩
-  | one => simp [P]
-  | mul x y _ _ a b => rw [mul_inv_rev]; exact ⟨mul _ _ a.1 b.1,mul _ _ b.2 a.2⟩
-  | inv x _ a => rw [inv_inv]; exact a.symm
+  exact fun g hg => stable_closure ρ L (fun k hk => h _ ⟨k,hk,rfl⟩) p g (gen hg)
 
 theorem stableSpan_of_periodic_pairs [FiniteDimensional ℂ V] (d : finrank ℂ V = 2)
     (q : G →* H) {s : Set G} (fin : s.Finite) (gen : q.ker ≤ Subgroup.closure s)

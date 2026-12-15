@@ -35,6 +35,7 @@ public import CatLib.FusionCategory.Frobenius.BlockAlignment
 public import CatLib.FusionCategory.Frobenius.BlockInduction
 public import CatLib.FusionCategory.Frobenius.BlockPass
 public import CatLib.FusionCategory.Frobenius.BoundaryInterpretation
+public import CatLib.FusionCategory.Frobenius.BoundaryRank
 public import CatLib.FusionCategory.Frobenius.BoundedGerms
 public import CatLib.FusionCategory.Frobenius.BoundedRigidity
 public import CatLib.FusionCategory.Frobenius.BraidAction
@@ -100,6 +101,7 @@ public import CatLib.FusionCategory.Frobenius.ChangeCrossing
 public import CatLib.FusionCategory.Frobenius.ChangeDuality
 public import CatLib.FusionCategory.Frobenius.ChangeEntries
 public import CatLib.FusionCategory.Frobenius.ChangeTensor
+public import CatLib.FusionCategory.Frobenius.CharacterField
 public import CatLib.FusionCategory.Frobenius.CharacterPlace
 public import CatLib.FusionCategory.Frobenius.CharacterTransfer
 public import CatLib.FusionCategory.Frobenius.ClearComparison
@@ -120,6 +122,7 @@ public import CatLib.FusionCategory.Frobenius.ColorSpectrum
 public import CatLib.FusionCategory.Frobenius.ColoredLattice
 public import CatLib.FusionCategory.Frobenius.ColumnSection
 public import CatLib.FusionCategory.Frobenius.ColumnStages
+public import CatLib.FusionCategory.Frobenius.CommonBranch
 public import CatLib.FusionCategory.Frobenius.CommutantProjection
 public import CatLib.FusionCategory.Frobenius.ComparisonImage
 public import CatLib.FusionCategory.Frobenius.ComparisonProduct
@@ -129,6 +132,7 @@ public import CatLib.FusionCategory.Frobenius.ComplexTensors
 public import CatLib.FusionCategory.Frobenius.ComponentCount
 public import CatLib.FusionCategory.Frobenius.ComponentNorm
 public import CatLib.FusionCategory.Frobenius.Configuration
+public import CatLib.FusionCategory.Frobenius.ConnectedCharacter
 public import CatLib.FusionCategory.Frobenius.ContextBases
 public import CatLib.FusionCategory.Frobenius.ContextContraction
 public import CatLib.FusionCategory.Frobenius.ContextInsertion
@@ -388,6 +392,7 @@ public import CatLib.FusionCategory.Frobenius.InductionComponent
 public import CatLib.FusionCategory.Frobenius.InductionLink
 public import CatLib.FusionCategory.Frobenius.InductionRestriction
 public import CatLib.FusionCategory.Frobenius.InertiaPrimitive
+public import CatLib.FusionCategory.Frobenius.IntegralCharacter
 public import CatLib.FusionCategory.Frobenius.IntegralCoordinates
 public import CatLib.FusionCategory.Frobenius.IntegralDescent
 public import CatLib.FusionCategory.Frobenius.IntegralMinor
@@ -645,6 +650,7 @@ public import CatLib.FusionCategory.Frobenius.PolarizationBound
 public import CatLib.FusionCategory.Frobenius.PortArities
 public import CatLib.FusionCategory.Frobenius.PortModels
 public import CatLib.FusionCategory.Frobenius.PositiveBraid
+public import CatLib.FusionCategory.Frobenius.PositiveCharacter
 public import CatLib.FusionCategory.Frobenius.PositivePentagon
 public import CatLib.FusionCategory.Frobenius.PresentationCover
 public import CatLib.FusionCategory.Frobenius.PresentationEstimate
@@ -710,6 +716,7 @@ public import CatLib.FusionCategory.Frobenius.SignRules
 public import CatLib.FusionCategory.Frobenius.SignWitness
 public import CatLib.FusionCategory.Frobenius.SimpleColors
 public import CatLib.FusionCategory.Frobenius.SimpleExpressions
+public import CatLib.FusionCategory.Frobenius.SimpleRestriction
 public import CatLib.FusionCategory.Frobenius.SimpleSpectrum
 public import CatLib.FusionCategory.Frobenius.SimpleSplitting
 public import CatLib.FusionCategory.Frobenius.SliceSemisimple
@@ -721,6 +728,7 @@ public import CatLib.FusionCategory.Frobenius.SlotGauge
 public import CatLib.FusionCategory.Frobenius.SlotPaths
 public import CatLib.FusionCategory.Frobenius.SmallBraids
 public import CatLib.FusionCategory.Frobenius.SmallLevelSplitting
+public import CatLib.FusionCategory.Frobenius.SmallLinearTests
 public import CatLib.FusionCategory.Frobenius.SmallComparisons
 public import CatLib.FusionCategory.Frobenius.SmallOrdered
 public import CatLib.FusionCategory.Frobenius.SmallSubcategoryIndex

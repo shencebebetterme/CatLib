@@ -49,10 +49,10 @@ namespace External
 open Disk Disk.Intervals
 variable {I : Type*} {n : ℕ} (w : Fin n → I)
 
-private def generators : Set (stabilizer w) :=
+def intervalGenerators : Set (stabilizer w) :=
   {g | ∃ i l : ℕ, i+l ≤ n ∧ twist (strand n) i l = g.val}
 
-private theorem generators_finite : (generators w).Finite := by
+theorem intervalGenerators_finite : (intervalGenerators w).Finite := by
   let f (a : Fin (n+1) × Fin (n+1)) := twist (strand n) a.1 a.2
   have fin : ((stabilizer w).subtype ⁻¹' Set.range f).Finite :=
     (Set.finite_range f).preimage (Subgroup.subtype_injective _).injOn
@@ -60,9 +60,25 @@ private theorem generators_finite : (generators w).Finite := by
   rintro g ⟨i,l,h,e⟩
   exact ⟨(⟨i,by omega⟩,⟨l,by omega⟩),e⟩
 
-private theorem generates :
-    ((endpointPerm n).comp (stabilizer w).subtype).ker ≤ Subgroup.closure (generators w) := by
-  have le : (endpointPerm n).ker ≤ (Subgroup.closure (generators w)).map (stabilizer w).subtype := by
+theorem intervalGenerators_twist {g : stabilizer w} (h : g ∈ intervalGenerators w) :
+    g ∈ twists (stabilizer w) := by
+  obtain ⟨i,l,hl,e⟩ := h
+  change DiskTwist g.val
+  rw [← e]
+  exact interval_twist n i l hl
+
+theorem intervalGenerators_pair {g k : stabilizer w} (hg : g ∈ intervalGenerators w)
+    (hk : k ∈ intervalGenerators w) : TwistProduct (g*k).val := by
+  obtain ⟨i,l,h,e⟩ := hg
+  obtain ⟨j,m,b,f⟩ := hk
+  rw [Subgroup.coe_mul,← e,← f]
+  exact interval_pair h b
+
+theorem intervalGenerators_kernel :
+    ((endpointPerm n).comp (stabilizer w).subtype).ker = Subgroup.closure (intervalGenerators w) := by
+  refine le_antisymm ?_ ((Subgroup.closure_le _).mpr fun g hg =>
+    (show DiskTwist g.val from intervalGenerators_twist w hg).pure)
+  have le : (endpointPerm n).ker ≤ (Subgroup.closure (intervalGenerators w)).map (stabilizer w).subtype := by
     rw [pure_intervals]
     apply (Subgroup.closure_le _).mpr
     rintro _ (h|⟨i,l,_,hl,rfl⟩)
@@ -76,14 +92,9 @@ private theorem generates :
 theorem stableSpan_rank_two_quasi {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     (ρ : Representation ℂ (stabilizer w) V) (d : Module.finrank ℂ V = 2)
     (period : ∀ b ∈ twists (stabilizer w), QuasiUnipotent ρ b) : StableSpan ρ := by
-  apply stableSpan_of_quasi_pairs ρ d _ (generators_finite w) (generates w)
-  · rintro g ⟨i,l,h,e⟩
-    exact period g (show DiskTwist g.val by rw [← e]; exact interval_twist n i l h)
-  rintro g ⟨i,l,h,e⟩ k ⟨j,m,b,f⟩
-  have prod : TwistProduct (g*k).val := by
-    rw [Subgroup.coe_mul,← e,← f]
-    exact interval_pair h b
-  exact quasi_product period prod
+  refine stableSpan_of_quasi_pairs ρ d _ (intervalGenerators_finite w)
+    (intervalGenerators_kernel w).le (fun g h => period g (intervalGenerators_twist w h)) ?_
+  exact fun _ hg _ hk => quasi_product period (intervalGenerators_pair w hg hk)
 
 theorem stableSpan_rank_two {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     (ρ : Representation ℂ (stabilizer w) V) (d : Module.finrank ℂ V = 2)

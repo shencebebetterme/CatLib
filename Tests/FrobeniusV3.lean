@@ -17,6 +17,16 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms Sphere.finite_ordered
 #print axioms External.orderedForms_iff
 #print axioms External.orderedBoundary_iff
+#print axioms Boundary.solve_of_small_tests
+#print axioms Boundary.joint_of_irreducible
+#print axioms External.boundary_small_rank
+#print axioms External.orderedBoundaryAt_iff_simple
+
+example {n r : ℕ} {S : Finset ℕ} (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card) :
+    External.FaceDetection n r S 1 := by
+  intro B _ d _ b hb
+  exact External.boundary_small_rank r ok size B (by omega) b hb
+
 #print axioms External.integralModel_rank_one
 #print axioms External.twistData_iff
 #print axioms External.esnaultGroechenig_iff
@@ -27,6 +37,16 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms External.integralModel_rank_two
 #print axioms External.esnaultGroechenig_iff_rank_three
 #print axioms Sphere.configuration_iff_rank_three
+#print axioms Constituent.translated_character_field
+#print axioms Constituent.integralModel_iff_character
+#print axioms Constituent.trace_of_connected
+#print axioms External.integralModel_iff_interval_traces
+#print axioms Sphere.configuration_iff_interval_traces
+
+example {G V : Type} [Group G] [Group.FG G] [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] (ρ : Representation ℂ G V) (irr : ρ.IsIrreducible)
+    (h : ∀ g, IsIntegral ℤ (LinearMap.trace ℂ V (ρ g))) : External.IntegralModel ρ :=
+  (Constituent.integralModel_iff_character ρ irr).mpr h
 
 -- The projective model requires neither rigidity nor a determinant bound here.
 example {I : Type 1} {n : ℕ} (w : Fin n → I)
