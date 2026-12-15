@@ -426,7 +426,9 @@ public import CatLib.FusionCategory.Frobenius.LinkingAction
 public import CatLib.FusionCategory.Frobenius.LinkingCorner
 public import CatLib.FusionCategory.Frobenius.LinkingEquivalence
 public import CatLib.FusionCategory.Frobenius.LinkingIndex
+public import CatLib.FusionCategory.Frobenius.LinkingMass
 public import CatLib.FusionCategory.Frobenius.LinkingNormProduct
+public import CatLib.FusionCategory.Frobenius.LinkingOrbit
 public import CatLib.FusionCategory.Frobenius.LinkingPoint
 public import CatLib.FusionCategory.Frobenius.LinkingPresentation
 public import CatLib.FusionCategory.Frobenius.LinkingReal
