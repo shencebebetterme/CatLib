@@ -1,6 +1,6 @@
 module
 
-public import CatLib.FusionCategory.Frobenius.LongChord
+public import CatLib.FusionCategory.Frobenius.WindowWitness
 
 /-! # Boundary detection for at least two more active marks than the rank
 
@@ -41,22 +41,9 @@ theorem packet_chain (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDim
   choose x hx using omitted B b ok (by omega) hb
   let v (i : S) : B × ℂ := (x i,1)
   let F := delta (homogeneous b)
-  have zero (i j k : S) : F i j (v k) = 0 ↔ bothEnds n r i j ∈ fixesNegative b (x k) :=
-    zero_iff b _ _
+  have data : WindowWitness B b x := ⟨hr,ok,by omega,irr,hb,bad,hx⟩
   have support (i j k : S) (a : k ≠ i) (c : k ≠ j) : F i j (v k) = 0 :=
-    (zero _ _ _).mpr (hx k i j a.symm c.symm)
-  have sees (i : S) {p q : S} (h : Gap p q) (a : p ≠ i) (c : q ≠ i) :
-      ∃ j, (j = p ∨ j = q) ∧ F i j (v i) ≠ 0 := by
-    by_contra! t
-    apply bad
-    apply packet_detect B b ok (by omega) hb hr irr h (x i)
-    intro j
-    by_cases e : j = i
-    · subst j
-      exact (fixesNegative b _).mul_mem ((zero _ _ _).mp (t p (.inl rfl)))
-        ((fixesNegative b _).inv_mem ((zero _ _ _).mp (t q (.inr rfl))))
-    exact (fixesNegative b _).mul_mem (hx i j p e a)
-      ((fixesNegative b _).inv_mem (hx i j q e c))
+    data.support _ _ _ a c
   have dep : ¬ LinearIndependent ℂ v := by
     intro h
     have le := h.fintype_card_le_finrank
@@ -69,7 +56,7 @@ theorem packet_chain (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDim
   have mid : ∃ y, (y = u ∨ y = w) ∧ c y ≠ 0 := by
     by_cases k : i = u ∨ i = w
     · exact ⟨i,k,hi⟩
-    obtain ⟨j,hj,hit⟩ := sees i uw (by grind) (by grind)
+    obtain ⟨j,hj,hit⟩ := data.reaches i uw (by grind) (by grind)
     refine ⟨j,hj,fun h => ?_⟩
     have z := congrArg (F i j) rel
     rw [map_sum,map_zero,Finset.sum_eq_single i,map_smul] at z
@@ -80,32 +67,16 @@ theorem packet_chain (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDim
       rw [map_smul,support _ _ _ hm g,smul_zero]
     simp
   obtain ⟨y,hy,ny⟩ := mid
-  have exists_ext : ∃ j k m p q : S, Extension n r y j k m p q := by
+  have exists_ext : ∃ j k m p q : S, Extension n r y j k m p q ∧ F y j (v y) ≠ 0 := by
     rcases hy with rfl|rfl
-    · exact ⟨_,_,_,_,_,extension_right ok al lu.lt uw wd de.lt⟩
-    · exact ⟨_,_,_,_,_,extension_left ok al.lt lu uw wd.lt de⟩
-  obtain ⟨j,k,m,p,q,ext⟩ := exists_ext
+    · exact ⟨_,_,_,_,_,extension_right ok al lu.lt uw wd de.lt,(data.short uw wd).1⟩
+    refine ⟨_,_,_,_,_,extension_left ok al.lt lu uw wd.lt de,?_⟩
+    unfold F
+    rw [data.rules.symm]
+    exact (data.short lu uw).2
+  obtain ⟨j,k,m,p,q,ext,left⟩ := exists_ext
   have pq := ext.packet
   have qp := pq.lt
-  have my : m ≠ y := ext.middle.elim (fun h => h.lt.ne.symm) (fun h => h.lt.ne)
-  have side : F y m (v y) = 0 := by
-    have detect : DetectsPackets (send b) := detects_packets B hr ok (by omega) irr b hb bad
-    have s : send b (bothEnds n r y m) = 1 := by
-      rcases ext.middle with h|h
-      · exact detect.side ok h
-      rw [both_swap]; exact detect.side ok h
-    have eq : homogeneous b (bothEnds n r y m) = homogeneous b 1 :=
-      (same b).mpr (s.trans (map_one _).symm)
-    simp only [F,delta,eq,map_one,sub_self,LinearMap.zero_apply]
-  have jy : j ≠ y := ext.distinct
-  have left : F y j (v y) ≠ 0 := by
-    rcases ext.inner with h|h
-    · obtain ⟨g,rfl|rfl,hg⟩ := sees y h my jy
-      · exact (hg side).elim
-      exact hg
-    obtain ⟨g,rfl|rfl,hg⟩ := sees y h jy my
-    · exact hg
-    exact (hg side).elim
   have right := ext.long hr ok (by omega) irr b hb bad v support c rel ny left
   let pair (i : Bool) : S := if i then p else q
   have inj : Function.Injective pair := by
@@ -115,7 +86,7 @@ theorem packet_chain (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDim
   let t : I → S := Subtype.val
   have dis (i : I) : p ≠ t i ∧ q ≠ t i :=
     ⟨fun h => i.property ⟨true,h⟩,fun h => i.property ⟨false,h⟩⟩
-  choose A ha hit using fun i : I => sees (t i) pq (dis i).1 (dis i).2
+  choose A ha hit using fun i : I => data.reaches (t i) pq (dis i).1 (dis i).2
   have off (i) : A i ∉ Set.range t := by
     rintro ⟨m,h⟩
     exact (ha i).elim (fun e => (dis m).1 (h.trans e).symm) (fun e => (dis m).2 (h.trans e).symm)

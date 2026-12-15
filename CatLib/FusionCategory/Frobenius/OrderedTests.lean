@@ -8,7 +8,7 @@ public import CatLib.FusionCategory.Frobenius.PacketRank
 public import CatLib.FusionCategory.Frobenius.PacketCodimension
 public import CatLib.FusionCategory.Frobenius.SimpleChamber
 public import CatLib.FusionCategory.Frobenius.SmallComparisons
-public import CatLib.FusionCategory.Frobenius.SixBoundary
+public import CatLib.FusionCategory.Frobenius.IntervalCount
 
 /-! # Joint reduction of the two ordered inputs -/
 
@@ -48,11 +48,11 @@ theorem OrderedFormsAt.rank_five {n r : ℕ} {S : Finset ℕ} (forms : OrderedFo
   exact boundary_below_marks hr ok lt lt
 
 open Boundary Disk.Cuts Module in
-/-- With ordered forms, independent boundary tests have 6 ≤ s ≤ d. -/
+/-- With ordered forms, independent boundary tests have 6 ≤ s and 2s ≤ d+6. -/
 def RemainingBoundary (n r : ℕ) : Prop :=
   ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
     ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
-      B.ρ.IsIrreducible → S.card + (S.card - 4) / 2 ≤ finrank ℂ B + 1 →
+      B.ρ.IsIrreducible → 2 * S.card ≤ finrank ℂ B + 6 →
       Chord.Neighbors B.ρ.toHomUnits →
       (∀ T ⊆ S, S.card ≤ T.card + finrank ℂ (fixedOnMarks B T) + 1) →
       Chord.LargeWindow B.ρ →
@@ -76,13 +76,13 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
   · exact Chord.joint_five ok e.symm B irr (forms r hr)
   have := Finset.card_le_card ok
   rw [Nat.card_Icc] at this
-  by_cases le : S.card + (S.card - 4) / 2 ≤ Module.finrank ℂ B + 1
+  by_cases le : 2 * S.card ≤ Module.finrank ℂ B + 6
   · intro b hb
     by_contra bad
     have near := Chord.boundary_neighbors B (by omega) ok (by omega) irr b hb bad
     exact bad (d n r (by omega) hr S ok lt B irr le near
       (Chord.fixed_bound B (by omega) ok lt irr b hb bad)
       (Chord.largeWindow_of_failure (by omega) ok (by omega) irr hb bad) b hb)
-  exact boundary_pair_count (by omega) ok lt (not_le.mp le) B rfl inferInstance
+  exact boundary_intervals (by omega) ok lt (not_le.mp le) B rfl inferInstance
 
 end CatLib.Frobenius.External

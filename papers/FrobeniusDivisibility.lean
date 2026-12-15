@@ -54,7 +54,7 @@ no proper interval twist is scalar.
 The chamber input tests the primitive equations on simple summands.
 Independent boundary tests in rank d require 6 ≤ s ≤ d active marks.
 Consequently ordered forms suffice through coefficient rank five.
-Counting disjoint pairs gives s + ⌊(s−4)/2⌋ ≤ d+1.
+Nested cuts give the stronger bound 2s ≤ d+6.
 On every six consecutive marks numbered locally from 0 to 5,
 at least one of the twists 03, 13, 24, 25 must have fixed-space
 codimension at least two.
@@ -1478,6 +1478,10 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Chord.WindowWitness.pair_growth
 #check External.Chord.WindowWitness.pair_bound
 #check External.boundary_pair_count
+#check External.Chord.WindowWitness.grow_by_two
+#check External.Chord.WindowWitness.shrink_right
+#check External.Chord.WindowWitness.interval_count
+#check External.boundary_intervals
 #check External.OrderedFormsAt.rank_five
 #check External.AffineImage.full_support
 #check External.AffineImage.centralizer_trivial

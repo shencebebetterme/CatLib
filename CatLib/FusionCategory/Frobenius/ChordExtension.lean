@@ -24,8 +24,7 @@ theorem CyclicFive.conjugate {G : Type} [Group G] {a b c d e : G}
 
 structure Extension (n r : ℕ) (y x z m p q : S) : Prop where
   packet : Gap p q
-  inner : Gap m x ∨ Gap x m
-  middle : Gap y m ∨ Gap m y
+  middle_ne : m ≠ y
   distinct : x ≠ y
   apart : x ≠ z
   out : ∀ i, i = p ∨ i = q → i ≠ y ∧ i ≠ x ∧ i ≠ z
@@ -44,7 +43,7 @@ theorem extension_forward (a : Gap p q) (c : Gap y m) (d : Gap m x)
   have l := a.lt
   have u := c.lt
   have w := d.lt
-  refine ⟨a,.inl d,.inl c,(u.trans w).ne.symm,by grind,by grind,?_,?_,?_⟩
+  refine ⟨a,u.ne.symm,(u.trans w).ne.symm,by grind,by grind,?_,?_,?_⟩
   · intro i hi j hj
     have := c.out j
     have := d.out j
@@ -76,7 +75,7 @@ theorem extension_backward (a : z < x) (b : Gap x m) (c : Gap m y)
   have l := b.lt
   have u := c.lt
   have w := e.lt
-  refine ⟨e,.inr b,.inr c,(l.trans u).ne,(ne_of_lt a).symm,by grind,?_,?_,?_⟩
+  refine ⟨e,u.ne,(l.trans u).ne,(ne_of_lt a).symm,by grind,?_,?_,?_⟩
   · intro i hi j hj
     have := b.out j
     have := c.out j

@@ -61,7 +61,7 @@ theorem Extension.long_of_kill (e : Extension n r y x z m p q)
     by_cases im : i = m
     · subst i
       apply conj _ (e.push _ mem (sub_eq_zero.mp zero))
-      have my : m ≠ y := e.middle.elim (fun a => a.lt.ne.symm) (fun a => a.lt.ne)
+      have my : m ≠ y := e.middle_ne
       exact (stabilizes ρ u).mul_mem (mem m p my (e.out p (.inl rfl)).1)
         ((stabilizes ρ u).inv_mem (mem m q my (e.out q (.inr rfl)).1))
     exact (stabilizes ρ w).mul_mem (away _ _ im (.inl rfl))

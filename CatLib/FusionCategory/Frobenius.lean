@@ -473,10 +473,12 @@ public import CatLib.FusionCategory.Frobenius.IntegralTriangle
 public import CatLib.FusionCategory.Frobenius.IntervalArtin
 public import CatLib.FusionCategory.Frobenius.IntervalBlock
 public import CatLib.FusionCategory.Frobenius.IntervalCocycle
+public import CatLib.FusionCategory.Frobenius.IntervalCount
 public import CatLib.FusionCategory.Frobenius.IntervalCycles
 public import CatLib.FusionCategory.Frobenius.IntervalExchange
 public import CatLib.FusionCategory.Frobenius.IntervalFaces
 public import CatLib.FusionCategory.Frobenius.IntervalGeneration
+public import CatLib.FusionCategory.Frobenius.IntervalGrowth
 public import CatLib.FusionCategory.Frobenius.IntervalInfinity
 public import CatLib.FusionCategory.Frobenius.IntervalOverlap
 public import CatLib.FusionCategory.Frobenius.IntervalProduct
