@@ -16,7 +16,6 @@ public import CatLib.TensorCategory.Crossed.GaugingCorrespondence
 public import CatLib.HopfAlgebra.AssociatedGraded.Bosonization
 public import CatLib.TensorCategory.Crossed.TannakianEmbedding
 public import CatLib.TensorCategory.Crossed.RecoverGauging
-public import CatLib.Models.GradedVec.NonfactorizableCenter
 public import CatLib.TensorCategory.Center.FactorizableCenter
 public import CatLib.Modular.PremodularTwistBound
 public import CatLib.FusionCategory.Grading.MonodromyDirect
@@ -524,16 +523,10 @@ open CategoryTheory MonoidalCategory
 #check FusionCenter.IsFactorizable
 #check FusionCenter.isFactorizable_iff
 
--- Proposition 8.6.3 · p. 209. The center of every finite tensor category
--- is factorizable. Morita duality identifies the two exterior factors
--- with the positive and negative sections. This holds in any characteristic.
--- Partial proof. The printed claim omits finiteness, which is needed in
--- 7.13.8 and 8.5.3. It fails for finite-dimensional vector spaces graded
--- by the infinite dihedral group. Central objects have conjugation-stable
--- finite support, so no reflection occurs. The nontrivial sign character
--- is invisible on all such objects. Its half-braiding on the unit thus
--- gives a transparent object that obstructs fullness. The monoidal
--- Deligne product exists in this example.
+-- Proposition 8.6.3 · p. 209. The center of a finite tensor category is
+-- factorizable in any characteristic. We retain the finiteness assumption
+-- on p. 207 used in 7.13.8 and 8.5.3. Morita duality identifies the two
+-- exterior factors with the positive and negative sections of the center.
 #check FusionCenter.braidedDeligneFactorization
 #check FusionCenter.isFactorizable_of_sections
 #check DeligneTensorProduct.centerComparison_isEquivalence
@@ -542,15 +535,6 @@ open CategoryTheory MonoidalCategory
 #check InternalHochschild.RegularEnvelopingAction.positiveSection
 #check FusionCenter.isFactorizable_center
 #check FusionCenter.exists_factorizable_center
-#check FusionCenter.centerLift_not_full
-#check TensorIdentityAut.not_factorizable_center
-#check GradedVec.characterAut
-#check GradedVec.finite_conjugates
-#check GradedVec.InfiniteDihedral.not_finite
-#check GradedVec.InfiniteDihedral.infinite_reflection_class
-#check GradedVec.InfiniteDihedral.sign_fixes_center
-#check GradedVec.InfiniteDihedral.not_factorizable
-#check GradedVec.InfiniteDihedral.exists_nonfactorizable_center
 
 -- Exercise 8.6.4 · p. 209. For finite-dimensional H compare factorizability of Rep(H) with
 -- nondegeneracy of R₂₁R. In (ii)–(iii) use minimality instead. Both legs of R generate the unique
@@ -777,12 +761,13 @@ open CategoryTheory MonoidalCategory
 -- (v⊗v)(R₂₁R)⁻¹.
 #check QuasitriangularStructure.RibbonElement
 
--- Proposition 8.11.2 · p. 221. Partial proof. On finite-dimensional modules a ribbon element
--- acts by its inverse to give the twist (authors’ correction). For finite-dimensional H
--- the bijection descends to classes if the equivalence preserves the forgetful tensor
--- functor up to monoidal isomorphism. Omitting this condition fails already for functions
--- on (ℤ/2)³ in characteristic different from two. For infinite-dimensional H even the
--- same twist can come from two nonisomorphic ribbon elements.
+-- Proposition 8.11.2 · p. 221. Partial proof. The twist on finite-dimensional
+-- H-modules is the action of v⁻¹ (authors’ correction). For finite-dimensional H
+-- this gives a bijection on ribbon structures. On classes it gives a bijection
+-- for equivalences preserving the forgetful functor up to monoidal isomorphism.
+-- Without this condition, functions on (ℤ/2)³ give two distinct classes with
+-- equivalent ribbon categories. For infinite-dimensional H, distinct classes
+-- can even induce the same twist on every finite-dimensional representation.
 #check QuasitriangularStructure.RibbonElement.toRibbonStructure
 #check QuasitriangularStructure.RibbonElement.toRibbonStructure_hom_app
 #check QuasitriangularStructure.ribbonElementEquiv
@@ -1319,10 +1304,11 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §8.22. Projective centralizers -/
 
--- Lemma 8.22.1 · p. 247. With X fixed, sectors of scalar double braiding multiply
--- in degrees λμ and dualize in degree λ⁻¹. Their additive closure is a fusion
--- subcategory. Partial proof. The sum in (8.93) is direct for nonzero X. As printed,
--- X may be zero, in which case every scalar sector contains every object.
+-- Lemma 8.22.1 · p. 247. Partial proof. For every X, the scalar monodromy
+-- sectors multiply in degrees λμ and dualize in degree λ⁻¹, proving (i) and (ii).
+-- Their additive closure is a fusion subcategory. The direct sum in (iii)
+-- gives the stated grading exactly when X ≠ 0. If X = 0, every sector contains
+-- the unit since all scalars act equally on the zero object.
 #check ScalarMonodromy.tensor_right
 #check ScalarMonodromy.dual_right
 #check ScalarMonodromy.of_isZero_left

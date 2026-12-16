@@ -4,7 +4,6 @@ public import CatLib.HopfAlgebra.QuasiRep.PrimeBlocks
 public import CatLib.HopfAlgebra.QuasiRep.Commutative
 public import CatLib.HopfAlgebra.QuasiRep.CharacterTransport
 public import CatLib.HopfAlgebra.PrimeDimensionClassification
-public import CatLib.HopfAlgebra.PrimeDimensionField
 
 /-! # Prime-dimensional semisimple quasi-Hopf algebras (EGNO 9.14.6)
 
@@ -63,21 +62,3 @@ theorem IsQuasiHopf.cyclic_of_prime {Q : QuasiBialgebra k H} (h : Q.IsQuasiHopf)
     exact Character.scalar_unit R he _ _
 
 end CatLib.QuasiBialgebra
-
-namespace CatLib.PrimeDimension
-open scoped CatLib.FiniteFunctions
-
-/-- Over the rationals the split conclusion of 9.14.6 fails even
-if one allows an arbitrary associator and gauge tensor. -/
-theorem rationalCyclicFunctions_no_gauge :
-    IsSemisimpleRing RationalCyclicFunctions ∧
-    (Module.finrank ℚ RationalCyclicFunctions).Prime ∧
-    (QuasiBialgebra.ofBialgebra ℚ RationalCyclicFunctions).IsQuasiHopf ∧
-    ∀ (G : Type*) [Group G] (R : QuasiBialgebra ℚ (MonoidAlgebra ℚ G)),
-      ¬ Nonempty (R.GaugeEquiv (QuasiBialgebra.ofBialgebra ℚ RationalCyclicFunctions)) := by
-  refine ⟨inferInstance, finrank_rationalCyclicFunctions.symm ▸ Nat.prime_three,
-    QuasiBialgebra.ofBialgebra_isQuasiHopf _ _, ?_⟩
-  rintro G _ R ⟨e⟩
-  exact rationalCyclicFunctions_not_groupAlgebra G ⟨e.e⟩
-
-end CatLib.PrimeDimension

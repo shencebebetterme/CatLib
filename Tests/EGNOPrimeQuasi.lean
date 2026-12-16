@@ -22,4 +22,3 @@ example (h : Q.IsQuasiHopf) (hp : (finrank k H).Prime) :
 #print axioms QuasiBialgebra.Character.withAssociator
 #print axioms QuasiBialgebra.Character.transport
 #print axioms QuasiBialgebra.IsQuasiHopf.cyclic_of_prime
-#print axioms PrimeDimension.rationalCyclicFunctions_no_gauge

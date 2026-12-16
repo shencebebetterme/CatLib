@@ -23,7 +23,6 @@ public import CatLib.HopfAlgebra.PassmanQuinn
 public import CatLib.HopfAlgebra.Pointed
 public import CatLib.HopfAlgebra.PrimeDimension
 public import CatLib.HopfAlgebra.PrimeDimensionClassification
-public import CatLib.HopfAlgebra.PrimeDimensionField
 public import CatLib.HopfAlgebra.PrimeSquareDimension
 public import CatLib.HopfAlgebra.Primitive.Enveloping
 public import CatLib.HopfAlgebra.Primitive.Operations

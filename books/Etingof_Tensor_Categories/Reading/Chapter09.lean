@@ -148,7 +148,6 @@ public import CatLib.GroupTheory.PreMetricComplement
 
 public import CatLib.FusionCategory.Symmetric.Dominant
 public import CatLib.HopfAlgebra.PrimeDimension
-public import CatLib.HopfAlgebra.PrimeDimensionField
 
 public import CatLib.FusionCategory.Center.InductionBidualBlocks
 
@@ -200,7 +199,11 @@ open CatLib
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
-/-! ## Chapter 9. Fusion categories -/
+/-! ## Chapter 9. Fusion categories
+
+Unless specified otherwise, the ground field is algebraically closed of
+characteristic zero (pp. 1 and 275). Section 9.16 treats positive characteristic.
+-/
 
 section Chapter09
 
@@ -1628,12 +1631,11 @@ open CategoryTheory MonoidalCategory
 #check FusionGrading.exists_twistedEquivalence
 #check PointedFusionCategory.primePresentation_of_charZero
 
--- Corollary 9.14.6 · p. 314. Partial proof. Over an algebraically closed
--- field of characteristic zero, 9.14.5 makes every simple representation
--- one-dimensional. Commutativity gives an ordinary coproduct. Transport it
--- to k[C_p] and evaluate the associator on triples of characters. This gives
--- the 3-cocycle and a gauge equivalence with identity twist. As printed over
--- an arbitrary field the conclusion fails for the rational functions on C₃.
+-- Corollary 9.14.6 · p. 314. Work over an algebraically closed field of
+-- characteristic zero as on p. 275. For a semisimple quasi-Hopf algebra of
+-- prime dimension p, 9.14.5 makes the simples one-dimensional. Transport the
+-- resulting ordinary coproduct to k[C_p]. Evaluating the associator on triples
+-- of characters gives the 3-cocycle and the gauge equivalence has trivial twist.
 #check QuasiBialgebra.IsQuasiHopf.commute_of_prime
 #check QuasiAntipode.ordinaryHopf
 #check PrimeDimension.kacZhu
@@ -1641,21 +1643,16 @@ open CategoryTheory MonoidalCategory
 #check QuasiBialgebra.Character.ext₃
 #check QuasiBialgebra.Character.transport
 #check QuasiBialgebra.IsQuasiHopf.cyclic_of_prime
-#check PrimeDimension.rationalCyclicFunctions_not_groupAlgebra
-#check PrimeDimension.rationalCyclicFunctions_no_gauge
 
--- Corollary 9.14.7 · p. 314. Partial proof. Over an algebraically
--- closed field of characteristic zero a Hopf algebra of prime dimension p is
--- isomorphic to k[C_p]. Over an arbitrary characteristic-zero field it is
--- semisimple, commutative and cocommutative. The isomorphism holds after
--- extension to an algebraically closed field. The ℚ-valued functions on C₃
--- disprove the group-algebra assertion over the original field.
+-- Corollary 9.14.7 · p. 314. Over an algebraically closed field of
+-- characteristic zero a Hopf algebra of prime dimension p is isomorphic to
+-- k[C_p]. Over any field of characteristic zero it is semisimple, commutative
+-- and cocommutative, and the classification holds after algebraic closure.
 #check PrimeDimension.isSemisimpleRing
 #check PrimeDimension.commute
 #check PrimeDimension.isCocomm
 #check PrimeDimension.kacZhu
 #check PrimeDimension.kacZhu_baseChange
-#check PrimeDimension.rationalCyclicFunctions_not_groupAlgebra
 
 -- Conjecture 9.14.8 · p. 315. The book conjectures the same classification for arbitrary finite
 -- tensor categories of prime FP dimension. By 9.14.5 the remaining assertion is semisimplicity. The
@@ -1743,15 +1740,13 @@ open CategoryTheory MonoidalCategory
 #check VerlindeTwo.Summand.rank
 #check VerlindeTwo.prime_square_quotient
 
--- Corollary 9.14.10 · p. 315. Partial proof. Over an algebraically
--- closed field of characteristic zero a semisimple Hopf algebra of dimension p²
--- is the group algebra of C_(p²) or C_p × C_p. The classification also holds
--- after scalar extension from any characteristic-zero field. Over ℚ the function
--- Hopf algebra of C₉ is a counterexample to the unqualified statement.
+-- Corollary 9.14.10 · p. 315. Over an algebraically closed field of
+-- characteristic zero a semisimple Hopf algebra of dimension p² is the group
+-- algebra of C_(p²) or C_p × C_p. The classification also holds after
+-- extension of scalars from any characteristic-zero field to its algebraic closure.
 #check group_prime_square_cases
 #check PrimeSquareDimension.classification
 #check PrimeSquareDimension.classification_baseChange
-#check PrimeDimension.rationalCyclicFunctionsNine_not_groupAlgebra
 
 -- Remark 9.14.11 · p. 315. Taft algebras give nonsemisimple examples of dimension p².
 

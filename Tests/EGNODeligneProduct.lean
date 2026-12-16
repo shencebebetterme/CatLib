@@ -1,4 +1,4 @@
-import CatLib.HopfAlgebra.ComoduleTensor.Deligne
+import CatLib.TensorCategory.DeligneExistence
 import CatLib.CategoryTheory.Abelian.DeligneBiexact
 
 open CategoryTheory Limits CatLib
@@ -33,3 +33,4 @@ example [IsAlgClosed k] (C D : Type*) [Category* C] [Category* D] [Abelian C] [A
 #print axioms FiniteRightComodule.deligne
 #print axioms exists_deligneTensorProduct_of_split
 #print axioms exists_deligneTensorProduct
+#print axioms exists_tensorDeligne

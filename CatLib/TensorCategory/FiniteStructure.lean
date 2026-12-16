@@ -1,6 +1,7 @@
 module
 
 public import CatLib.TensorCategory.CanonicalImageDimension
+public import CatLib.TensorCategory.DeligneExistence
 public import CatLib.TensorCategory.DeligneFusion
 public import CatLib.TensorCategory.DeligneTensorLift
 public import CatLib.TensorCategory.GroupRingClassification
