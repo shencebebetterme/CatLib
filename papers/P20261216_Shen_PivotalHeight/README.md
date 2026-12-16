@@ -1,7 +1,9 @@
 # A Hierarchy of Fusion Categories by Pivotal Height
 
-Ce Shen, December 16, 2026. This reader verifies the four main theorems A–D of
-`Pivotal_Height.pdf`. Import `papers.P20261216_Shen_PivotalHeight.Main` and open `CatLib.PivotalHeight`
+Ce Shen · December 16, 2026 · [Hexagon 2612.02792v1](https://hexagonmath.org/2612.02792v1)
+
+This reader verifies the four main theorems A–D.
+Import `papers.P20261216_Shen_PivotalHeight.Main` and open `CatLib.PivotalHeight`
 for the statements below. The reusable definitions and proofs live in CatLib.
 
 ## Statement index

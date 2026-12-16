@@ -24,7 +24,7 @@ and one withdrawn. All 207 numbered definitions have direct Lean checks.
 [modular rank-finiteness](results/ModularRankFiniteness.lean), [categorical Morita theory](results/CategoricalMoritaTheory.lean),
 [Witt groups](results/Witt.lean), [anyon condensation](results/AnyonCondensation.lean)
 and the [congruence subgroup property](results/IndicatorsAndCongruence.lean).
-Recent additions cover [pivotal height](papers/P20261216_Shen_PivotalHeight/README.md)
+Recent additions cover [pivotal height](https://hexagonmath.org/2612.02792v1) ([Lean proofs](papers/P20261216_Shen_PivotalHeight/README.md))
 and [Frobenius divisibility for fusion categories and their module categories](papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/README.md).
 
 **Uniform constructions of modular tensor categories.** CatLib constructs
@@ -123,7 +123,7 @@ Some readers prove a special case or one direction of a theorem.
 | Paper | Proof guides and Lean files |
 | --- | --- |
 | He, Liu and Palcoux, *The Morita class of the Fibonacci Hecke category of type A₃* | [Proof coverage and open steps](papers/P20261212_He_Liu_Palcoux_FibonacciHeckeA3/README.md) · [Lean reader](papers/P20261212_He_Liu_Palcoux_FibonacciHeckeA3/Main.lean) · [Tests](Tests/MoritaClassification.lean) |
-| Shen, *A Hierarchy of Fusion Categories by Pivotal Height* | [Theorems A–D and proof choices](papers/P20261216_Shen_PivotalHeight/README.md) · [Lean reader](papers/P20261216_Shen_PivotalHeight/Main.lean) · [Tests](Tests/PivotalHeight.lean) |
+| Shen, [*A Hierarchy of Fusion Categories by Pivotal Height*](https://hexagonmath.org/2612.02792v1) | [Theorems A–D and proof choices](papers/P20261216_Shen_PivotalHeight/README.md) · [Lean reader](papers/P20261216_Shen_PivotalHeight/Main.lean) · [Tests](Tests/PivotalHeight.lean) |
 | Lin, Wang and Zheng, *Pivotal and spherical structures on fusion categories* | [Proofs and construction of the adjoint algebra](papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/README.md) · [Gauss sums](papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/Main.lean) · [Symplectic example](papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/Impl/Symplectic.lean) · [Order-four cover](papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/Impl/Quarter.lean) |
 | Burciu, Palcoux and Shen, *Frobenius divisibility for fusion categories and their module categories* (v3) | [Revised results](papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/V3.md) · [Hypotheses](papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/README.md) · [Lean reader](papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Main.lean) · [Tests](Tests/FrobeniusV3.lean) |
 | Chen, *Pivotal and spherical structures on fusion 2-categories* | [Proof coverage](papers/P20261213_Chen_PivotalFusion2Categories/README.md) · [Lean reader](papers/P20261213_Chen_PivotalFusion2Categories/Main.lean) · [Tests](Tests/PivotalFusionTwoCategories.lean) |
