@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite CatLib and the Git revision used in your work."
+type: software
+title: "CatLib: A Lean 4 Library for Tensor Categories, Higher Categories and Topological Quantum Theory"
+authors:
+  - family-names: Shen
+    given-names: Ce
+repository-code: "https://github.com/shencebebetterme/CatLib"
+keywords:
+  - Lean 4
+  - formal mathematics
+  - tensor categories
+  - fusion categories
+  - modular tensor categories
+  - higher categories
+  - topological quantum theory
