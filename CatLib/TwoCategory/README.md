@@ -1,6 +1,6 @@
 # Bicategories and fusion 2-categories
 
-[Definitions and theorem audit](Audit/README.md) · [Lean imports](../TwoCategory.lean) · [Papers 81–90](../../papers/Influential/Higher.md) · [Papers 91–93](../../papers/Influential/HigherAlgebra.md) · [Algebras and higher Morita theory](HigherAlgebra.md) · [Papers 94–98](../../papers/Influential/HigherCenters.md) · [Papers 99–100](../../papers/Influential/HigherCondensation.md) · [Papers 101–104](../../papers/Influential/PointedHigher.md) · [Papers 105–108](../../papers/Influential/Structural.md) · [Papers 109–113](../../papers/Influential/StateSum.md) · [Reconstruction examples](../../Tests/TwoReconstruction.lean)
+[Definitions and theorem audit](Audit/README.md) · [Lean imports](../TwoCategory.lean) · [Papers 81–90](../../docs/papers/Higher.md) · [Papers 91–93](../../docs/papers/HigherAlgebra.md) · [Algebras and higher Morita theory](HigherAlgebra.md) · [Papers 94–98](../../docs/papers/HigherCenters.md) · [Papers 99–100](../../docs/papers/HigherCondensation.md) · [Papers 101–104](../../docs/papers/PointedHigher.md) · [Papers 105–108](../../docs/papers/Structural.md) · [Papers 109–113](../../docs/papers/StateSum.md) · [Reconstruction examples](../../Tests/TwoReconstruction.lean)
 
 Import `CatLib.TwoCategory` and open `CategoryTheory CatLib CatLib.TwoCategory`. For a smaller import, follow the file links below. The notation `f ≫ g` applies `f` first. In particular `Hom(G,X)` is a **left** module over `End(G)` by precomposition and the action on the regular module by its endomorphisms is right multiplication.
 
@@ -89,21 +89,21 @@ The [higher algebra guide](HigherAlgebra.md) covers Gray pseudomonoids, algebra 
 
 ## Phase 6 · Higher centers and braidings
 
-The [center guide](HigherCenters.md) covers Gray braiding coherence, the scalar center comparison, braided Morita invariance for bitorsors and ordered corners, and pointed surface–particle pairings. The [coherent transparency example](../../Tests/TwoTransparency.lean) separates pointwise double-crossing tests from a natural family compatible with products. For the hypotheses and the remaining general fusion 2-category results, see [the five-paper reader](../../papers/Influential/HigherCenters.md).
+The [center guide](HigherCenters.md) covers Gray braiding coherence, the scalar center comparison, braided Morita invariance for bitorsors and ordered corners, and pointed surface–particle pairings. The [coherent transparency example](../../Tests/TwoTransparency.lean) separates pointwise double-crossing tests from a natural family compatible with products. For the hypotheses and the remaining general fusion 2-category results, see [the five-paper reader](../../docs/papers/HigherCenters.md).
 
 ## Phase 7 · Higher anyon condensation
 
-The [condensation guide](HigherCondensation.md) describes the strict Gray 2-category of local modules, the Deligne comparison in 2Vect, simple decompositions, and the obstruction to a Lagrangian algebra. The [ordered examples](Local/Ordered/README.md) calculate relative tensor products, successive condensations and subgroup interfaces. [Papers 99–100](../../papers/Influential/HigherCondensation.md) locate the results in the literature and state the remaining hypotheses.
+The [condensation guide](HigherCondensation.md) describes the strict Gray 2-category of local modules, the Deligne comparison in 2Vect, simple decompositions, and the obstruction to a Lagrangian algebra. The [ordered examples](Local/Ordered/README.md) calculate relative tensor products, successive condensations and subgroup interfaces. [Papers 99–100](../../docs/papers/HigherCondensation.md) locate the results in the literature and state the remaining hypotheses.
 
 ## Phase 8 · Pointed and group-theoretical models
 
-The [computation guide](Pointed.md) works through C₂, C₂ × C₂ and S₃. It separates the [graded linear bicategory](Pointed/Graded/README.md), [scalar pentagonators](Pointed/Pentagon/README.md), [2-representations](Pointed/Rep/README.md) and [flux presentation](Pointed/Double.lean). The Klein example proves nonvanishing of a circle-valued four-cocycle, decides all stabilizers and classifies the subgroups on which the twist admits a trivialization. [Papers 101–104](../../papers/Influential/PointedHigher.md) state the comparison problems still open for the completed higher center.
+The [computation guide](Pointed.md) works through C₂, C₂ × C₂ and S₃. It separates the [graded linear bicategory](Pointed/Graded/README.md), [scalar pentagonators](Pointed/Pentagon/README.md), [2-representations](Pointed/Rep/README.md) and [flux presentation](Pointed/Double.lean). The Klein example proves nonvanishing of a circle-valued four-cocycle, decides all stabilizers and classifies the subgroups on which the twist admits a trivialization. [Papers 101–104](../../docs/papers/PointedHigher.md) state the comparison problems still open for the completed higher center.
 
 ## Phase 9 · Structure and classification
 
 [Structural theory](Structural.md) gives a test for when the comparison at the tensor unit is a biequivalence. For disconnected input the comparison recovers the [unit component](Structural/Connected/README.md). Each component contributes one reciprocal loop dimension to the [Douglas–Reutter invariant](Structural/Dimension/README.md).
 
-The [pointed classification](Structural/Rigidity/README.md) proves finiteness up to bounded rank, formal rigidity, and an obstruction to extending a twist. The [paper guide](../../papers/Influential/Structural.md) identifies the scope of these results and the missing comparison for a general connected Morita representative.
+The [pointed classification](Structural/Rigidity/README.md) proves finiteness up to bounded rank, formal rigidity, and an obstruction to extending a twist. The [paper guide](../../docs/papers/Structural.md) identifies the scope of these results and the missing comparison for a general connected Morita representative.
 
 ## Phase 10 · Higher traces and four-dimensional state sums
 
@@ -114,7 +114,7 @@ The [pointed invariant](StateSum/Pointed/Invariant.lean) takes a fourth cohomolo
 ## Checking the development
 
 ```powershell
-lake build CatLib.TwoCategory papers.Influential.Higher papers.Influential.PointedHigher papers.Influential.Structural papers.Influential.StateSum
+lake build CatLib.TwoCategory papers
 foreach ($name in 'TwoAudit','TwoCategory','TwoYoneda','TwoCondensation','TwoResolution',
     'TwoVect','TwoVectSums','TwoModules','TwoEmbedding','TwoComparison','TwoReconstruction',
     'Gray','GrayMonoid','TwoOmega','TwoStrong','TwoModels','InfluentialHigher',
@@ -126,4 +126,4 @@ foreach ($name in 'TwoAudit','TwoCategory','TwoYoneda','TwoCondensation','TwoRes
 }
 ```
 
-The standalone clients include `#print axioms` checks for the structural results, constructions and concrete examples. The [paper inventory](../../papers/Influential/Proofs.md#bicategories-and-fusion-2-categories) links each reader declaration to its defining line.
+The standalone clients include `#print axioms` checks for the structural results, constructions and concrete examples. The [paper inventory](../../docs/papers/Proofs.md#bicategories-and-fusion-2-categories) links each reader declaration to its defining line.

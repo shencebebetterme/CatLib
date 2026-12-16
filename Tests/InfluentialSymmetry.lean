@@ -1,4 +1,10 @@
-import papers.Influential.Symmetry
+import papers.P2006_Ostrik_DrinfeldDoubleModules.Main
+import papers.P2005_Willerton_TwistedDrinfeldDouble.Main
+import papers.P2000_Coste_Gannon_Ruelle_FiniteGroupModularData.Main
+import papers.P2019_Burciu_Natale_FusionRulesOfEquivariantizations.Main
+import papers.P2004_Muger_GaloisExtensions.Main
+import papers.P2004_Kirillov_EquivariantModularCategories.Main
+import papers.P2016_CuiEtAl_GaugingSymmetry.Main
 
 /-! # Applications and axiom audits for the finite symmetry papers -/
 

@@ -1161,5 +1161,5 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   and `Local.corollary10_9_categorical`. The per-simple divisibility in Corollary 10.7
   uses the global divisibility theorem.
 
-The source reader is `papers.FrobeniusDivisibility`.
+The source reader is `papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main`.
 -/

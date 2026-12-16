@@ -1,4 +1,15 @@
-import papers.Influential.Foundations
+import papers.P1963_MacLane_NaturalAssociativity.Main
+import papers.P2006_Kock_UnitsInMonoidalCategories.Main
+import papers.P1993_Joyal_Street_BraidedTensorCategories.Main
+import papers.P2004_Baez_Lauda_TwoGroups.Main
+import papers.P1960_Watts_AdditiveFunctors.Main
+import papers.P1990_Deligne_CategoriesTannakiennes.Main
+import papers.P2003_Etingof_Ostrik_FiniteTensorCategories.Main
+import papers.P2004_Etingof_Nikshych_Ostrik_RadfordFormula.Main
+import papers.P1985_Radford_HopfAlgebrasWithProjection.Main
+import papers.P1998_Barrett_Westbury_SphericalCategories.Main
+import papers.P2019_Etingof_Ostrik_Semisimplification.Main
+import papers.P20241206_Galindo_UnitaryFusionCategories.Main
 
 /-! # Client checks for papers 39–50 -/
 

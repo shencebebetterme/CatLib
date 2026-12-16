@@ -1,4 +1,9 @@
-import papers.Influential.Topology
+import papers.P1989_Moore_Seiberg_ClassicalAndQuantumCFT.Main
+import papers.P1994_Beauville_ConformalBlocks.Main
+import papers.P1994_Lyubashenko_MappingClassGroups.Main
+import papers.P2000_Bantay_VerlindeGeneralizations.Main
+import papers.P2018_Ng_Schopieray_Wang_HigherGaussSums.Main
+import papers.P1991_Reshetikhin_Turaev_ThreeManifoldInvariants.Main
 
 /-! # Applications of the surface formulas and audits of the reader -/
 

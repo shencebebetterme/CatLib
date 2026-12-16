@@ -1,4 +1,15 @@
-import papers.Influential.Fusion
+import papers.P2002_Etingof_Nikshych_Ostrik_OnFusionCategories.Main
+import papers.P2006_Gelaki_Nikshych_NilpotentFusionCategories.Main
+import papers.P2008_Etingof_Nikshych_Ostrik_WeaklyGroupTheoretical.Main
+import papers.P2009_Etingof_Nikshych_Ostrik_FusionCategoriesAndHomotopy.Main
+import papers.P1998_Tambara_Yamagami_SelfDualFusionRules.Main
+import papers.P2008_Ostrik_FormalCodegrees.Main
+import papers.P2011_Etingof_Gelaki_ReductionModuloPrimes.Main
+import papers.P2019_Gainutdinov_Haferkamp_Schweigert_DavydovYetterCohomology.Main
+import papers.P20220224_Faitg_Gainutdinov_Schweigert_RelativeHomologicalAlgebra.Main
+import papers.P2019_Liu_Palcoux_Wu_FusionBialgebras.Main
+import papers.P20210226_Etingof_Nikshych_Ostrik_UnitaryCategorification.Main
+import papers.P1997_Davydov_TwistingMonoidalStructures.Main
 
 /-! # Client checks for papers 27–38 -/
 

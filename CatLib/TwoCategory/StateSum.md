@@ -1,8 +1,8 @@
 # Phase 10 · Four-dimensional state sums
 
-[Import](StateSum.lean) · [Proof guide for papers 109–113](../../papers/Influential/StateSum.md) · [Examples and axiom checks](../../Tests/InfluentialStateSum.lean)
+[Import](StateSum.lean) · [Proof guide for papers 109–113](../../docs/papers/StateSum.md) · [Examples and axiom checks](../../Tests/InfluentialStateSum.lean)
 
-The [Douglas–Reutter reader](../../papers/DouglasReutter/README.md) tracks the proofs by paper section, including the shortside pentagon composite and Appendix B.
+The [Douglas–Reutter reader](../../papers/P2018_Douglas_Reutter_Fusion2CategoriesAndStateSums/README.md) tracks the proofs by paper section, including the shortside pentagon composite and Appendix B.
 
 The main reference is Douglas and Reutter, [*Fusion 2-categories and a state-sum invariant for 4-manifolds*](https://arxiv.org/abs/1812.11933). Use `import CatLib.TwoCategory.StateSum` and open `CatLib.TwoCategory.StateSum`.
 

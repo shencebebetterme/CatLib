@@ -1,4 +1,13 @@
-import papers.Influential.Higher
+import papers.P1967_Benabou_IntroductionToBicategories.Main
+import papers.P1974_Kelly_Street_ElementsOf2Categories.Main
+import papers.P1998_Leinster_BasicBicategories.Main
+import papers.P2004_Elgueta_Coordinatized2Vect.Main
+import papers.P2014_Chen_SeparableFunctorsAndMonads.Main
+import papers.P2019_Gaiotto_JohnsonFreyd_Condensations.Main
+import papers.P2018_Douglas_Reutter_Fusion2CategoriesAndStateSums.Main
+import papers.P20201231_Decoppet_MultifusionCategories.Main
+import papers.P2006_Joyal_Kock_WeakUnits.Main
+import papers.P2007_Cheng_Gurski_DegenerateTricategories.Main
 
 /-! # Clients of the higher category reader -/
 

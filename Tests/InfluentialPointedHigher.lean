@@ -1,4 +1,7 @@
-import papers.Influential.PointedHigher
+import papers.P20201015_JohnsonFreyd_Yu_GrouplikeFusion2Categories.Main
+import papers.P2004_Elgueta_RepresentationsOf2Groups.Main
+import papers.P2019_Kong_Tian_Zhou_DijkgraafWittenCenter.Main
+import papers.P20230613_Decoppet_Yu_Fiber2Functors.Main
 
 /-! # Applying the pointed higher models
 

@@ -1,4 +1,4 @@
-import papers.PivotalAndSpherical.Quarter
+import papers.P20261213_Lin_Wang_Zheng_PivotalAndSpherical.Impl.Quarter
 
 noncomputable section
 open CategoryTheory MonoidalCategory CatLib QuarterCover

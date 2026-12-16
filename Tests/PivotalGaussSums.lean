@@ -1,4 +1,4 @@
-import papers.PivotalAndSpherical
+import papers.P20261213_Lin_Wang_Zheng_PivotalAndSpherical.Main
 
 /-! Standalone clients for both conventions on the Drinfeld center.
 No sphericality, ribbon structure or extra center hypotheses are supplied. -/

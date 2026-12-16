@@ -1,10 +1,10 @@
 # Definitions and theorem statements in CatLib
 
-[Paper index](../../../papers/Influential/README.md) · [Lean checks](../../../Tests/AcademicStatements.lean) · [Higher category guide](../README.md)
+[Paper index](../../../docs/papers/README.md) · [Lean checks](../../../Tests/AcademicStatements.lean) · [Higher category guide](../README.md)
 
 The ordinary fusion and ribbon definitions agree with the conventions below. The main risk in the higher theory is **which comparison has been proved**. For example, a bijection on modifications is one part of the higher Morita theorem. It leaves open whether every bimodule functor occurs and whether the comparisons compose coherently.
 
-This is a targeted comparison of the ordinary foundations, selected results from papers 01–80 and the principal definitions and endpoints of phases 0–10. The [inventory](../../../papers/Influential/Proofs.md) links 1,165 declarations. Lean checks each against its declared type. This review does not certify a separate match with the literature for every declaration.
+This is a targeted comparison of the ordinary foundations, selected results from papers 01–80 and the principal definitions and endpoints of phases 0–10. The [inventory](../../../docs/papers/Proofs.md) links 1,165 declarations. Lean checks each against its declared type. This review does not certify a separate match with the literature for every declaration.
 
 ## Scope of the higher results
 
@@ -42,10 +42,10 @@ The [modular datum](../../Modular/DatumOfRibbon.lean) has $T_i=\theta_i^{-1}$ fo
 
 ## Corrections to the ordinary paper guides
 
-* [54 · Near-group categories](../../../papers/Influential/Classification.md#p54) now requires **abelian** $G$ for the bound $|G|\leq m+1$ at $m>0$. The [dihedral example](https://arxiv.org/pdf/1309.4822#page=22) has order eight and $m=2$. [Theorem A.14(i)](https://arxiv.org/pdf/1309.4822#page=25) gives the abelian bound. The existing Lean proof concerns a specified complex $C_3$ table.
-* [21 and 26](../../../papers/Influential/Morita.md#p21) specify the presentation of the super-Witt group and the chosen Deligne product. [37 and 38](../../../papers/Influential/Fusion.md#p37) identify the coefficient field and the level of equivalence on deformation classes.
-* [39, 45 and 49](../../../papers/Influential/Foundations.md#p39) distinguish formal words in coherence, specify the quasi-tensor assumptions and state the local finiteness and field hypotheses for the trace radical.
-* [59–63](../../../papers/Influential/Symmetry.md#p59) clarify cocycle normalization, splitting, tensor actions and gauging. [65](../../../papers/Influential/Topology.md#p65) requires the pentagon before extracting scalar symbols. [74 and 75](../../../papers/Influential/Reconstruction.md#p74) specify rigidity, Frobenius normalization and the exactness and scalar hypotheses for reconstruction.
+* [54 · Near-group categories](../../../docs/papers/Classification.md#p54) now requires **abelian** $G$ for the bound $|G|\leq m+1$ at $m>0$. The [dihedral example](https://arxiv.org/pdf/1309.4822#page=22) has order eight and $m=2$. [Theorem A.14(i)](https://arxiv.org/pdf/1309.4822#page=25) gives the abelian bound. The existing Lean proof concerns a specified complex $C_3$ table.
+* [21 and 26](../../../docs/papers/Morita.md#p21) specify the presentation of the super-Witt group and the chosen Deligne product. [37 and 38](../../../docs/papers/Fusion.md#p37) identify the coefficient field and the level of equivalence on deformation classes.
+* [39, 45 and 49](../../../docs/papers/Foundations.md#p39) distinguish formal words in coherence, specify the quasi-tensor assumptions and state the local finiteness and field hypotheses for the trace radical.
+* [59–63](../../../docs/papers/Symmetry.md#p59) clarify cocycle normalization, splitting, tensor actions and gauging. [65](../../../docs/papers/Topology.md#p65) requires the pentagon before extracting scalar symbols. [74 and 75](../../../docs/papers/Reconstruction.md#p74) specify rigidity, Frobenius normalization and the exactness and scalar hypotheses for reconstruction.
 
 ## Reproduce the checks
 
@@ -56,4 +56,4 @@ lake build CatLib papers
 lake env lean -DautoImplicit=false Tests/AcademicStatements.lean
 ```
 
-The standalone file checks the explicit formulas, the boundary counterexample and the axiom dependencies of 17 declarations. The [paper checks](../../../papers/Influential/README.md#checking-the-proofs) cover the readers separately.
+The standalone file checks the explicit formulas, the boundary counterexample and the axiom dependencies of 17 declarations. The [paper checks](../../../docs/papers/README.md#checking-the-proofs) cover the readers separately.

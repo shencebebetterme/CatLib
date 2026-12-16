@@ -1,4 +1,7 @@
-import papers.Influential.Structural
+import papers.P20231128_Decoppet_DualizabilityOfFusion2Categories.Main
+import papers.P20241219_Decoppet_Sanford_MoritaConnectedness.Main
+import papers.P20240305_Decoppet_FermionicExtensions.Main
+import papers.P20241108_DecoppetEtAl_ClassificationOfFusion2Categories.Main
 
 /-! # Clients of the structural comparison theorems
 

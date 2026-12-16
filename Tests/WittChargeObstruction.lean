@@ -1,4 +1,4 @@
-import papers.PivotalAndSpherical.Witt
+import papers.P20261213_Lin_Wang_Zheng_PivotalAndSpherical.Impl.Witt
 import CatLib.FusionCategory.BosonAlgebra
 
 open CategoryTheory CatLib Witt LinWangZheng

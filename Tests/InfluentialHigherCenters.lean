@@ -1,4 +1,8 @@
-import papers.Influential.HigherCenters
+import papers.P1995_Baez_Neuchl_BraidedMonoidal2Categories.Main
+import papers.P2011_Gurski_LoopSpacesAndCoherence.Main
+import papers.P2011_Schappi_FormalTannakaDuality.Main
+import papers.P20221109_Decoppet_DrinfeldCenters.Main
+import papers.P20210531_JohnsonFreyd_Reutter_MinimalNondegenerateExtensions.Main
 
 open CategoryTheory CatLib CatLib.TwoCategory
 

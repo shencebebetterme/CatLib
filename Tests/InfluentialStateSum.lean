@@ -1,4 +1,8 @@
-import papers.Influential.StateSum
+import papers.P2012_Barrett_Meusburger_Schaumann_GrayCategoriesWithDuals.Main
+import papers.P20210525_ChenEtAl_QSystemCompletion.Main
+import papers.P1998_Mackaay_Spherical2Categories.Main
+import papers.P2014_Wan_Wang_He_TwistedGaugeTheory.Main
+import papers.P2018_WangEtAl_GappedBoundaryTheory.Main
 import CatLib.TwoCategory.Pointed.Binary
 import Mathlib.GroupTheory.Perm.Finite
 

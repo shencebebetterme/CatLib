@@ -107,7 +107,7 @@ algebraically closed field of characteristic zero.
 If `t : S.PivotalTraceData` is already available, [Automatic](Automatic.lean)
 provides `h.spherical t` and `h.fourClosures t`. The older fusion interface
 also supports `Gray.IsFusion.spherical`. See the
-[paper reader](../../../../papers/PivotalFusionTwoCategories/README.md)
+[paper reader](../../../../papers/P20261213_Chen_PivotalFusion2Categories/README.md)
 for the precise correspondence.
 
 ## Appendix B of Douglas–Reutter

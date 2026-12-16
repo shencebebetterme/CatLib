@@ -1,4 +1,4 @@
-import papers.PivotalHeight
+import papers.P20261216_Shen_PivotalHeight.Main
 import Lean.Util.CollectAxioms
 
 /-! # Client checks for the pivotal-height reader -/
@@ -51,7 +51,7 @@ example : ∃ d : ℕ, 0 < d ∧ UniversalRank d := universality
 open Lean in
 run_cmd do
   let env ← getEnv
-  let roots := [`papers.PivotalHeight, `CatLib.FusionCategory.Sphericalization,
+  let roots := [`papers.P20261216_Shen_PivotalHeight, `CatLib.FusionCategory.Sphericalization,
     `CatLib.FusionCategory.ModularHeight, `CatLib.FusionCategory.Dimension.SlopeOrder,
     `CatLib.FusionCategory.Grading.SmallRank, `CatLib.FusionCategory.Grading.TrivialOfCenter,
     `CatLib.FusionCategory.Grading.UniversalIndex, `CatLib.GroupTheory.TwoHeight,

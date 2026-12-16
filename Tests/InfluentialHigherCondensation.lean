@@ -1,4 +1,5 @@
-import papers.Influential.HigherCondensation
+import papers.P20200614_Davydov_Nikshych_BraidedPicardGroups.Main
+import papers.P20230706_Decoppet_Xu_LocalModules.Main
 
 /-! # Applications of the higher condensation reader -/
 

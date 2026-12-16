@@ -1,0 +1,42 @@
+module
+
+public import CatLib.TwoCategory.Structural.Rigidity.Choices
+public import CatLib.TwoCategory.Structural.Rigidity.Formal
+public import CatLib.TwoCategory.Structural.Rigidity.Lifting
+public import CatLib.TwoCategory.Structural.Rigidity.Rank
+public import CatLib.TwoCategory.Structural.Rigidity.Torsion
+public import CatLib.TwoCategory.Structural.Symmetry
+
+/-! # The Classification of Fusion 2-Categories
+
+Thibault D. Décoppet, Peter Huston, Theo Johnson-Freyd, Dmitri Nikshych, David Penneys, Julia Plavnik, David Reutter and Matthew Yu (2024). [Source](https://arxiv.org/abs/2411.05907)
+
+Prove bounded-rank finiteness and formal rigidity of scalar pointed models and specialize their symmetry groups.
+
+[Paper 108 · scope and proofs](../../docs/papers/Structural.md#p108)
+-/
+
+open CategoryTheory CatLib CatLib.TwoCategory
+
+#check IsFourCocycle.pow_card
+#check Structural.Rigidity.Presentation.rank_eq
+#check Structural.Rigidity.Presentation.rank_invariant
+#check Structural.Rigidity.exists_root_representative
+#check Structural.Rigidity.exists_code
+#check Structural.Rigidity.classify_surjective
+#check Structural.Rigidity.finite_bounded_rank
+#check Structural.Rigidity.lift_model
+#check Structural.Rigidity.gauge_same_reduction
+#check Structural.Rigidity.lift_gauge
+#check Structural.Rigidity.lift_change
+#check Structural.Rigidity.reductionEquiv
+#check Structural.Rigidity.fourthEquiv
+#check Structural.Rigidity.finite_maps
+#check Structural.Rigidity.henselianFourth
+#check Structural.Rigidity.formal_rigidity
+#check Structural.Rigidity.formal_map_rigidity
+#check Structural.Rigidity.seriesFourth
+#check CatLib.finite_four_cohomology
+#check Structural.Symmetry.reduction
+#check Structural.Symmetry.formal
+#check Structural.Symmetry.formal_degree

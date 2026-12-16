@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.Frobenius.Pivotal
 All four inputs are propositions, not new Lean axioms. The geometric
 ones include the comparisons to the disk presentations, path integrals
 and local restriction maps used here. See the dependency audit in
-`papers/FrobeniusDivisibility/README.md`.
+`papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/README.md`.
 -/
 
 @[expose] public section

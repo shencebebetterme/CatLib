@@ -1,6 +1,6 @@
 # Pointed fusion 2-categories and finite gauge theories
 
-[Public imports](../TwoCategory/Pointed.lean) · [Papers 101–104](../../papers/Influential/PointedHigher.md) · [Client tests](../../Tests/InfluentialPointedHigher.lean)
+[Public imports](../TwoCategory/Pointed.lean) · [Papers 101–104](../../docs/papers/PointedHigher.md) · [Client tests](../../Tests/InfluentialPointedHigher.lean)
 
 Start with [the examples](Pointed/Examples.lean). The three types `cyclicDouble`, `kleinDouble` and `permutationDouble` have objects, module functors and module natural transformations. Each is a product of 2-representation bicategories indexed by flux. The transgressed associator determines the action in each block.
 
@@ -70,7 +70,7 @@ Kong, Tian and Zhou's [Theorem 3.3](https://arxiv.org/pdf/1905.04644#page=16) mo
 ## Reproduce the checks
 
 ```powershell
-lake build CatLib.TwoCategory.Pointed papers.Influential.PointedHigher
+lake build CatLib.TwoCategory.Pointed papers
 foreach ($name in 'GradedTwoVect','PointedPentagon','HigherRep','PointedLinearAlgebra','PointedComputation','InfluentialPointedHigher') {
     lake env lean -DautoImplicit=false "Tests/$name.lean"
     if ($LASTEXITCODE) { throw "$name failed" }

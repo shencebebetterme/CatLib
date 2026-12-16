@@ -13,13 +13,13 @@ The [Lean index](results.lean) groups the readers below. To find the assumptions
 | Area | Lean readers |
 | --- | --- |
 | Category foundations | [Finite abelian categories](results/FiniteAbelianCategories.lean) · [Tensor and fusion categories](results/TensorCategories.lean) · [Deligne tensor products](results/DeligneTensorProduct.lean) · [Pivotal and ribbon structures](results/PivotalAndRibbon.lean) · [Unitary categories](results/UnitaryCategories.lean) |
-| Higher categories | [Bicategories and fusion 2-categories](CatLib/TwoCategory/README.md) · [Lean overview](papers/Influential/Higher.lean) · [Seven models](Tests/TwoModels.lean) |
-| Higher algebra | [Algebras, modules and Morita theory](CatLib/TwoCategory/HigherAlgebra.md) · [Lean reader](papers/Influential/HigherAlgebra.lean) · [Separable multiplications](Tests/TwoEnveloping.lean) |
-| Higher centers | [Braided 2-categories and framed pairings](CatLib/TwoCategory/HigherCenters.md) · [Lean reader](papers/Influential/HigherCenters.lean) · [Coherent transparency](Tests/TwoTransparency.lean) |
-| Higher anyon condensation | [Local modules and the Lagrangian test](CatLib/TwoCategory/HigherCondensation.md) · [Papers 99–100](papers/Influential/HigherCondensation.md) · [Applications](Tests/InfluentialHigherCondensation.lean) |
-| Pointed fusion 2-categories | [Finite gauge theories](CatLib/TwoCategory/Pointed.md) · [Papers 101–104](papers/Influential/PointedHigher.md) · [Cyclic, Klein and permutation examples](CatLib/TwoCategory/Pointed/Examples.lean) |
-| Structure of fusion 2-categories | [Dimensions and connectedness](CatLib/TwoCategory/Structural.md) · [Papers 105–108](papers/Influential/Structural.md) · [Pointed classification and rigidity](CatLib/TwoCategory/Structural/Rigidity/README.md) |
-| Four-dimensional state sums | [10j symbols and partition functions](CatLib/TwoCategory/StateSum.md) · [Papers 109–113](papers/Influential/StateSum.md) · [Pointed Pachner moves and sphere calculations](Tests/InfluentialStateSum.lean) |
+| Higher categories | [Bicategories and fusion 2-categories](CatLib/TwoCategory/README.md) · [Paper guide](docs/papers/Higher.md) · [Seven models](Tests/TwoModels.lean) |
+| Higher algebra | [Algebras, modules and Morita theory](CatLib/TwoCategory/HigherAlgebra.md) · [Paper guide](docs/papers/HigherAlgebra.md) · [Separable multiplications](Tests/TwoEnveloping.lean) |
+| Higher centers | [Braided 2-categories and framed pairings](CatLib/TwoCategory/HigherCenters.md) · [Paper guide](docs/papers/HigherCenters.md) · [Coherent transparency](Tests/TwoTransparency.lean) |
+| Higher anyon condensation | [Local modules and the Lagrangian test](CatLib/TwoCategory/HigherCondensation.md) · [Papers 99–100](docs/papers/HigherCondensation.md) · [Applications](Tests/InfluentialHigherCondensation.lean) |
+| Pointed fusion 2-categories | [Finite gauge theories](CatLib/TwoCategory/Pointed.md) · [Papers 101–104](docs/papers/PointedHigher.md) · [Cyclic, Klein and permutation examples](CatLib/TwoCategory/Pointed/Examples.lean) |
+| Structure of fusion 2-categories | [Dimensions and connectedness](CatLib/TwoCategory/Structural.md) · [Papers 105–108](docs/papers/Structural.md) · [Pointed classification and rigidity](CatLib/TwoCategory/Structural/Rigidity/README.md) |
+| Four-dimensional state sums | [10j symbols and partition functions](CatLib/TwoCategory/StateSum.md) · [Papers 109–113](docs/papers/StateSum.md) · [Pointed Pachner moves and sphere calculations](Tests/InfluentialStateSum.lean) |
 | Fusion rules and dimensions | [Fusion rings](results/FusionRings.lean) · [Grothendieck rings and FP dimensions](results/GrothendieckRingsAndDimensions.lean) · [Subcategories and gradings](results/FusionSubcategoriesAndGradings.lean) · [Eigenvalues, traces and moments](results/SpectralMethods.lean) · [Arithmetic of dimensions](results/ArithmeticOfDimensions.lean) |
 | Centers and modularity | [Central induction](results/CenterInduction.lean) · [Modular categories](results/ModularCategories.lean) · [Modular data](results/ModularData.lean) · [Indicators and congruence](results/IndicatorsAndCongruence.lean) · [Sphericalization](results/Sphericalization.lean) |
 | Algebras and modules | [Algebra objects and modules](results/AlgebraObjectsAndModules.lean) · [Anyon condensation](results/AnyonCondensation.lean) · [Categorical Morita theory](results/CategoricalMoritaTheory.lean) |
@@ -31,19 +31,21 @@ The [Lean index](results.lean) groups the readers below. To find the assumptions
 
 ## Follow a source
 
+Browse the [paper catalog by date, author and title](papers/README.md).
+
 The book indexes import chapters in printed order. Open a chapter at its numbered entry, then follow the Lean identifier to Mathlib or to the proof in CatLib. A reader may also record a conjecture or a statement awaiting proof.
 
 | Source | Lean entry point |
 | --- | --- |
-| 113 papers on fusion categories, modularity and categorical constructions | [Reading guide and proof coverage](papers/Influential/README.md) · [Lean readers](papers/Influential.lean) |
-| He, Liu and Palcoux, *The Morita class of the Fibonacci Hecke category of type A₃* | [Proof coverage and open steps](papers/MoritaClassification/README.md) · [Lean reader](papers/MoritaClassification.lean) · [Tests](Tests/MoritaClassification.lean) |
-| Shen, *A Hierarchy of Fusion Categories by Pivotal Height* | [Theorems A–D and proof choices](papers/PivotalHeight/README.md) · [Lean reader](papers/PivotalHeight.lean) · [Tests](Tests/PivotalHeight.lean) |
-| Lin, Wang and Zheng, *Pivotal and spherical structures on fusion categories* | [Proofs and construction of the adjoint algebra](papers/PivotalAndSpherical/README.md) · [Gauss sums](papers/PivotalAndSpherical.lean) · [Symplectic example](papers/PivotalAndSpherical/Symplectic.lean) · [Order-four cover](papers/PivotalAndSpherical/Quarter.lean) |
-| Burciu, Palcoux and Shen, *Frobenius divisibility for fusion categories and their module categories* (v3) | [Revised results](papers/FrobeniusDivisibility/V3.md) · [Hypotheses](papers/FrobeniusDivisibility/README.md) · [Lean reader](papers/FrobeniusDivisibility.lean) · [Tests](Tests/FrobeniusV3.lean) |
+| 113 papers on fusion categories, modularity and categorical constructions | [Reading guide and proof coverage](docs/papers/README.md) · [All paper imports](papers.lean) |
+| He, Liu and Palcoux, *The Morita class of the Fibonacci Hecke category of type A₃* | [Proof coverage and open steps](papers/P20261212_He_Liu_Palcoux_FibonacciHeckeA3/README.md) · [Lean reader](papers/P20261212_He_Liu_Palcoux_FibonacciHeckeA3/Main.lean) · [Tests](Tests/MoritaClassification.lean) |
+| Shen, *A Hierarchy of Fusion Categories by Pivotal Height* | [Theorems A–D and proof choices](papers/P20261216_Shen_PivotalHeight/README.md) · [Lean reader](papers/P20261216_Shen_PivotalHeight/Main.lean) · [Tests](Tests/PivotalHeight.lean) |
+| Lin, Wang and Zheng, *Pivotal and spherical structures on fusion categories* | [Proofs and construction of the adjoint algebra](papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/README.md) · [Gauss sums](papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/Main.lean) · [Symplectic example](papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/Impl/Symplectic.lean) · [Order-four cover](papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/Impl/Quarter.lean) |
+| Burciu, Palcoux and Shen, *Frobenius divisibility for fusion categories and their module categories* (v3) | [Revised results](papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/V3.md) · [Hypotheses](papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/README.md) · [Lean reader](papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Main.lean) · [Tests](Tests/FrobeniusV3.lean) |
 | Etingof, Gelaki, Nikshych and Ostrik, *Tensor Categories* | [Chapter index](books/Etingof_Tensor_Categories/Etingof_Tensor_Categories.lean) |
 | Bakalov and Kirillov, *Lectures on Tensor Categories and Modular Functors* | [Chapter index](books/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors/Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors.lean) |
 | Kirillov, *An Introduction to Lie Groups and Lie Algebras* | [Chapter index](books/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras/Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras.lean) |
-| Palcoux, *Grothendieck rings of complex fusion categories* | [Rank 2](papers/GrothendieckRings/RankTwo.lean), [rank 3](papers/GrothendieckRings/RankThree.lean), [rank 4](papers/GrothendieckRings/RankFour.lean) ([full census](papers/GrothendieckRings/Rank4/Full.lean)), [rank 5](papers/GrothendieckRings/RankFive.lean), [rank 6](papers/GrothendieckRings/RankSix.lean). [Proof coverage and source data](papers/GrothendieckRings/README.md) |
+| Palcoux, with Dong and Plessis for rank four, *Grothendieck rings of complex fusion categories* | [Rank 2](papers/P20261119_Palcoux_GrothendieckRingsRank2/Main.lean), [rank 3](papers/P20261119_Palcoux_GrothendieckRingsRank3/Main.lean), [rank 4](papers/P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4/Main.lean) ([full census](papers/P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4/Impl/Full.lean)). [Proof coverage and source data](docs/papers/GrothendieckRings.md) |
 
 ## Use a mathematical result
 

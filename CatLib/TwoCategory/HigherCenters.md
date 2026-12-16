@@ -1,6 +1,6 @@
 # Braided Gray monoids, centers and framed pairings
 
-[Import](HigherCenters.lean) · [Paper guide 94–98](../../papers/Influential/HigherCenters.md) · [Higher algebra](HigherAlgebra.md) · [All 2-category modules](README.md)
+[Import](HigherCenters.lean) · [Paper guide 94–98](../../docs/papers/HigherCenters.md) · [Higher algebra](HigherAlgebra.md) · [All 2-category modules](README.md)
 
 ```lean
 import CatLib.TwoCategory.HigherCenters
@@ -80,7 +80,7 @@ The comparison and transport examples do not prove the corresponding theorems fo
 ## Verification
 
 ```powershell
-lake build CatLib.TwoCategory.HigherCenters papers.Influential.HigherCenters
+lake build CatLib.TwoCategory.HigherCenters papers
 foreach ($name in 'GrayBraided','GrayHalf','TwoCenter','TwoAmbient','TwoRealization',
     'TwoBraided','TwoBitorsor','OrderedCenter','TwoInvariance','TwoTransparency',
     'TwoPairing','TwoFactorization','GraySymmetricLoops','GrayLoopUnit',
@@ -90,4 +90,4 @@ foreach ($name in 'GrayBraided','GrayHalf','TwoCenter','TwoAmbient','TwoRealizat
 }
 ```
 
-The fifteen subject clients contain 253 axiom checks. The [paper client](../../Tests/InfluentialHigherCenters.lean) checks all 95 declarations in the [reader](../../papers/Influential/HigherCenters.lean).
+The fifteen subject clients contain 253 axiom checks. The [paper client](../../Tests/InfluentialHigherCenters.lean) checks all 95 declarations in the [reader](../../docs/papers/HigherCenters.md).

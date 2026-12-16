@@ -1,6 +1,6 @@
 # Higher anyon condensation
 
-[Lean imports](HigherCondensation.lean) · [Paper guide](../../papers/Influential/HigherCondensation.md) · [Gray conventions](Local/Gray/README.md) · [Ordered examples](Local/Ordered/README.md) · [Applications](../../Tests/InfluentialHigherCondensation.lean)
+[Lean imports](HigherCondensation.lean) · [Paper guide](../../docs/papers/HigherCondensation.md) · [Gray conventions](Local/Gray/README.md) · [Ordered examples](Local/Ordered/README.md) · [Applications](../../Tests/InfluentialHigherCondensation.lean)
 
 The principal reference is Décoppet and Xu, [Local Modules in Braided Monoidal 2-Categories](https://arxiv.org/abs/2307.02843). The full target is their Theorem 2.3.4. CatLib now constructs the local 2-category and proves several steps of the theorem. The general relative tensor product, its induced braiding and the object duality theorem remain open.
 
@@ -128,4 +128,4 @@ foreach ($name in 'GrayLocal','GrayLocalBicategory','GrayLocalAdjoints','GrayBim
 }
 ```
 
-The [proof inventory](../../papers/Influential/Proofs.md#higher-anyon-condensation) links each reader declaration to its Lean source. The [standalone client](../../Tests/InfluentialHigherCondensation.lean) checks the orbit equivalence and the singular S-matrix obstruction, and prints axiom dependencies.
+The [proof inventory](../../docs/papers/Proofs.md#higher-anyon-condensation) links each reader declaration to its Lean source. The [standalone client](../../Tests/InfluentialHigherCondensation.lean) checks the orbit equivalence and the singular S-matrix obstruction, and prints axiom dependencies.

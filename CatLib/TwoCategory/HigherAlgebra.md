@@ -1,6 +1,6 @@
 # Higher algebra in CatLib
 
-[2-category overview](README.md) · [Lean imports](HigherAlgebra.lean) · [Paper guide](../../papers/Influential/HigherAlgebra.md) · [Proof locations](../../papers/Influential/Proofs.md#algebras-and-higher-morita-theory)
+[2-category overview](README.md) · [Lean imports](HigherAlgebra.lean) · [Paper guide](../../docs/papers/HigherAlgebra.md) · [Proof locations](../../docs/papers/Proofs.md#algebras-and-higher-morita-theory)
 
 The main target is Décoppet’s [Theorem 5.1.2](https://arxiv.org/pdf/2208.08722#page=42). The formalization currently has three settings. Each has different hypotheses and a different comparison theorem.
 
@@ -86,7 +86,7 @@ The ordered theorem has a distinct base and hypotheses from fusion 2-category Mo
 ## Reproduce the checks
 
 ```powershell
-lake build CatLib.TwoCategory.HigherAlgebra papers.Influential.HigherAlgebra
+lake build CatLib.TwoCategory.HigherAlgebra papers
 foreach ($name in 'GrayAlgebra','GrayExternal','TwoAlgebra','TwoBraidedAlgebra',
     'TwoConnectedAlgebra','TwoInternalModules','TwoFree','TwoBimodule','TwoSeparable','OrbitSplit',
     'TwoEnveloping','TwoMorita','TwoActions','TwoIntertwiner','OrderedMorita',

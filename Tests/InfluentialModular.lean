@@ -1,4 +1,16 @@
-import papers.Influential.Modular
+import papers.P1988_Verlinde_FusionRulesAndModularTransformations.Main
+import papers.P1988_Vafa_ClassificationOfConformalTheories.Main
+import papers.P2002_Muger_StructureOfModularCategories.Main
+import papers.P2016_Shimizu_NondegeneracyConditions.Main
+import papers.P2002_Etingof_VafaTheorem.Main
+import papers.P1994_Coste_Gannon_GaloisSymmetry.Main
+import papers.P1996_Bantay_FrobeniusSchurIndicator.Main
+import papers.P2005_Ng_Schauenburg_HigherIndicators.Main
+import papers.P2006_Ng_Schauenburg_IndicatorsAndExponents.Main
+import papers.P2008_Ng_Schauenburg_CongruenceSubgroups.Main
+import papers.P2001_Bantay_KernelOfModularRepresentation.Main
+import papers.P2012_Dong_Lin_Ng_CongruenceProperty.Main
+import papers.P2013_BruillardEtAl_RankFiniteness.Main
 
 /-! # Clients for the modular papers
 

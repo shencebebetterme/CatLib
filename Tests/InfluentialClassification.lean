@@ -1,4 +1,10 @@
-import papers.Influential.Classification
+import papers.P2002_Ostrik_FusionCategoriesRank2.Main
+import papers.P2013_Ostrik_PivotalFusionCategoriesRank3.Main
+import papers.P2014_Larson_NonSelfDualRank4.Main
+import papers.P2002_Siehler_NearGroupCategories.Main
+import papers.P2003_Etingof_Gelaki_Ostrik_DimensionPQ.Main
+import papers.P2018_Ostrik_GlobalDimensions.Main
+import papers.P2007_Rowell_Stong_Wang_ClassificationOfModularCategories.Main
 
 /-! # Client applications for papers 51–57 -/
 

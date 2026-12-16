@@ -1,4 +1,6 @@
-import papers.Influential.HigherAlgebra
+import papers.P20210723_Decoppet_SemisimpleModule2Categories.Main
+import papers.P20220513_Decoppet_RigidAndSeparableAlgebras.Main
+import papers.P20220818_Decoppet_MoritaTheoryOfFusion2Categories.Main
 
 /-! # Applications from papers 91–93 -/
 open CategoryTheory CatLib CatLib.TwoCategory

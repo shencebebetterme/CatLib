@@ -1,4 +1,4 @@
-import papers.PivotalFusionTwoCategories
+import papers.P20261213_Chen_PivotalFusion2Categories.Main
 import CatLib.TwoCategory.StateSum.Pivotal.PointedRibbon
 import Mathlib.Data.ZMod.Basic
 import Mathlib.GroupTheory.Perm.Finite

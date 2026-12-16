@@ -1,4 +1,13 @@
-import papers.Influential.Reconstruction
+import papers.P1977_Takeuchi_ComoduleMoritaTheorems.Main
+import papers.P2012_LopezFranco_TensorProducts.Main
+import papers.P2008_Day_Pastro_FrobeniusMonoidalFunctors.Main
+import papers.P2011_McCurdy_GraphicalTannakaDuality.Main
+import papers.P1992_Majid_QuasiHopfTannakaKrein.Main
+import papers.P1987_Drinfeld_QuantumGroups.Main
+import papers.P1989_Drinfeld_QuasiHopfAlgebras.Main
+import papers.P2002_Schauenburg_FiniteQuasiHopfAlgebras.Main
+import papers.P1989_Nichols_Zoeller_HopfAlgebraFreeness.Main
+import papers.P1988_Larson_Radford_CosemisimpleHopfAlgebras.Main
 
 /-! # Applications of the reconstruction reader -/
 

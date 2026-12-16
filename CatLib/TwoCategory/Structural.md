@@ -1,6 +1,6 @@
 # Phase 9 · Structure of fusion 2-categories
 
-[Import](Structural.lean) · [Paper guide](../../papers/Influential/Structural.md) · [Examples and axiom checks](../../Tests/InfluentialStructural.lean)
+[Import](Structural.lean) · [Paper guide](../../docs/papers/Structural.md) · [Examples and axiom checks](../../Tests/InfluentialStructural.lean)
 
 Start with the comparison at the tensor unit. For a Gray fusion 2-category `G` over an algebraically closed field of characteristic zero, it sends an object `X` to the module category `G.unit ⟶ X` over the braided fusion category `EndMonoidal G.unit`. The comparison is a biequivalence of underlying bicategories **exactly when the input is connected**. Without connectedness it still reconstructs the entire unit component.
 
@@ -87,7 +87,7 @@ flowchart TD
 ## Checking the proofs
 
 ```powershell
-lake build CatLib.TwoCategory.Structural papers.Influential.Structural
+lake build CatLib.TwoCategory.Structural papers
 foreach ($name in 'HigherConnected','HigherDimension','HigherRigidity','InfluentialStructural') {
     lake env lean -DautoImplicit=false "Tests/$name.lean"
     if ($LASTEXITCODE) { throw "$name failed" }

@@ -1,4 +1,4 @@
-import papers.FrobeniusDivisibility
+import papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main
 import Lean.Util.CollectAxioms
 
 /-! Client checks for Hexagon 2612.01644v2. -/
@@ -1507,7 +1507,7 @@ end
 open Lean in
 run_cmd do
   let env ← getEnv
-  let roots := [`CatLib.FusionCategory.Frobenius, `papers.FrobeniusDivisibility,
+  let roots := [`CatLib.FusionCategory.Frobenius, `papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility,
     `CatLib.CategoryTheory.Ind, `CatLib.CategoryTheory.Linear.ScalarExtension,
     `CatLib.CategoryTheory.Linear.MonoidalScalarExtension,
     `CatLib.NumberTheory.BoundedCoordinates, `CatLib.NumberTheory.BoundedPowers,

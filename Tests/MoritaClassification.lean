@@ -1,4 +1,4 @@
-import papers.MoritaClassification
+import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Main
 
 /-! Regression checks for the He, Liu and Palcoux reader. -/
 
