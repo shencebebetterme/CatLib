@@ -18,69 +18,35 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 
-variable {n r : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
-    (S : FourForms V r) (ρ : Representation ℂ (Ordered r n) V) (p : Packets n)
-    (ss : EdgeSemisimple ρ p)
-
-local notation "B" => Rep.of ρ
+section
+variable {G V : Type} [Group G] [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ G V)
 
 private def projectCocycle (L : End ℂ V) (e : ∀ g v, L (ρ g v) = ρ g (L v))
     (b : cocycles₁ (Rep.of ρ)) : cocycles₁ (Rep.of ρ) :=
   ⟨fun g => L (b g),(mem_cocycles₁_iff _).mpr fun g h => by
     rw [(mem_cocycles₁_iff b).mp b.2,map_add,e]⟩
 
-private theorem combine {b c : cocycles₁ (Rep.of ρ)} {u v : Flag → V}
-    (hu : Primitives S ρ p ss b u) (hv : Primitives S ρ p ss c v) :
-    Primitives S ρ p ss (b+c) (u+v) := by
-  intro s x y e
-  obtain ⟨a,d,f⟩ := hu e
-  obtain ⟨a',d',f'⟩ := hv e
-  have add : restrict (b+c) (p.edge r e) = restrict b (p.edge r e) + restrict c (p.edge r e) := rfl
-  simp only [Pi.add_apply,add,map_add,add_sub_add_comm,a,d,f,a',d',f']
-  exact ⟨rfl,rfl,trivial⟩
-
-def SimpleTests : Prop :=
-  ∀ U : Subrepresentation ρ, IsAtom U → FixedCorner U.toRepresentation p →
-    ∀ b : cocycles₁ (Rep.of ρ), (∀ g, b g ∈ U) →
-      (¬ ∃ v : V, ∀ x, diagonal x → ρ (p.loopAt r x) v - v = b (p.loopAt r x)) →
-      ∃ u, Primitives S ρ p ss b u
-
-theorem compatible_iff_simple [FiniteDimensional ℂ V] (hr : 0 < r)
-    (semi : ρ.IsSemisimpleRepresentation) :
-    Compatible S ρ p ↔ ∃ h : EdgeSemisimple ρ p, SimpleTests S ρ p h := by
-  rw [compatible_iff]
-  refine ⟨fun ⟨h,solve⟩ => ⟨h,fun _ _ _ b _ _ => solve b⟩,?_⟩
-  rintro ⟨h,test⟩
-  refine ⟨h,?_⟩
-  suffices ∀ U : Subrepresentation ρ, ∀ b : cocycles₁ B, (∀ g, b g ∈ U) →
-      ∃ u, Primitives S ρ p h b u from fun b => this ⊤ b (fun _ => Submodule.mem_top)
+theorem cocycle_by_atoms [FiniteDimensional ℂ V] (semi : ρ.IsSemisimpleRepresentation)
+    (A : cocycles₁ (Rep.of ρ) → Prop) (zero : A 0)
+    (add : ∀ b c, A b → A c → A (b+c))
+    (simple : ∀ U : Subrepresentation ρ, IsAtom U → ∀ b : cocycles₁ (Rep.of ρ),
+      (∀ g, b g ∈ U) → A b) (b : cocycles₁ (Rep.of ρ)) : A b := by
+  suffices ∀ U : Subrepresentation ρ, ∀ c : cocycles₁ (Rep.of ρ), (∀ g, c g ∈ U) →
+      A c from this ⊤ b (fun _ => Submodule.mem_top)
   intro U
   induction d : finrank ℂ U.toSubmodule using Nat.strong_induction_on generalizing U with
   | h d ih =>
     intro b mem
-    by_cases c : ∃ v : V, ∀ x, diagonal x → ρ (p.loopAt r x) v - v = b (p.loopAt r x)
-    · obtain ⟨v,hv⟩ := c
-      exact primitives_of_common S ρ p h b v hv
     by_cases bot : U = ⊥
-    · apply False.elim
-      apply c
-      refine ⟨0,fun x _ => ?_⟩
-      rw [map_zero,sub_zero]
-      have hx := mem (p.loopAt r x)
-      rw [bot] at hx
-      exact ((Submodule.mem_bot ℂ).mp hx).symm
+    · have eq : b = 0 := by
+        apply Subtype.ext
+        funext g
+        have e := mem g
+        rw [bot] at e
+        exact e
+      rwa [eq]
     by_cases atom : IsAtom U
-    · by_cases fixed : FixedCorner U.toRepresentation p
-      · exact test U atom fixed b mem c
-      obtain ⟨L,i,e⟩ := split semi U
-      refine primitives_of_projection S ρ p hr h b (U.toSubmodule.subtype.comp L)
-        (fun g v => congrArg Subtype.val (e g v)) (fun g => congrArg Subtype.val (i ⟨_,mem g⟩)) ?_
-      intro s x hs hx nc v a t
-      have eq : L v = 0 := by
-        by_contra ne
-        exact fixed ⟨s,x,hs,hx,nc,L v,ne,(e _ _).symm.trans (congrArg L a),
-          (e _ _).symm.trans (congrArg L t)⟩
-      exact congrArg Subtype.val eq
+    · exact simple U atom b mem
     obtain ⟨W,lt,nz⟩ : ∃ W < U, W ≠ ⊥ := by
       by_contra! no
       exact atom ⟨bot,no⟩
@@ -107,8 +73,8 @@ theorem compatible_iff_simple [FiniteDimensional ℂ V] (hr : 0 < r)
     have descend (T : Subrepresentation ρ) (l : T < U) :=
       ih _ ((Submodule.finrank_lt_finrank_of_lt
         (show T.toSubmodule < U.toSubmodule from l)).trans_eq d) T rfl
-    obtain ⟨u,hu⟩ := descend W lt (projectCocycle ρ P e b) (fun g => (q (b g)).property)
-    obtain ⟨v,hv⟩ := descend (U ⊓ K) lt' (projectCocycle ρ Q f b) (by
+    have hu := descend W lt (projectCocycle ρ P e b) (fun g => (q (b g)).property)
+    have hv := descend (U ⊓ K) lt' (projectCocycle ρ Q f b) (by
       intro g
       refine ⟨U.toSubmodule.sub_mem (mem g) (lt.le (q (b g)).property),?_⟩
       change q (b g - (q (b g) : V)) = 0
@@ -118,7 +84,58 @@ theorem compatible_iff_simple [FiniteDimensional ℂ V] (hr : 0 < r)
       funext g
       exact add_sub_cancel (P (b g)) (b g)
     rw [← eq]
+    exact add _ _ hu hv
+
+end
+
+variable {n r : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
+    (S : FourForms V r) (ρ : Representation ℂ (Ordered r n) V) (p : Packets n)
+    (ss : EdgeSemisimple ρ p)
+
+local notation "B" => Rep.of ρ
+
+private theorem combine {b c : cocycles₁ (Rep.of ρ)} {u v : Flag → V}
+    (hu : Primitives S ρ p ss b u) (hv : Primitives S ρ p ss c v) :
+    Primitives S ρ p ss (b+c) (u+v) := by
+  intro s x y e
+  obtain ⟨a,d,f⟩ := hu e
+  obtain ⟨a',d',f'⟩ := hv e
+  have add : restrict (b+c) (p.edge r e) = restrict b (p.edge r e) + restrict c (p.edge r e) := rfl
+  simp only [Pi.add_apply,add,map_add,add_sub_add_comm,a,d,f,a',d',f']
+  exact ⟨rfl,rfl,trivial⟩
+
+def SimpleTests : Prop :=
+  ∀ U : Subrepresentation ρ, IsAtom U → FixedCorner U.toRepresentation p →
+    ∀ b : cocycles₁ (Rep.of ρ), (∀ g, b g ∈ U) →
+      (¬ ∃ v : V, ∀ x, diagonal x → ρ (p.loopAt r x) v - v = b (p.loopAt r x)) →
+      ∃ u, Primitives S ρ p ss b u
+
+theorem compatible_iff_simple [FiniteDimensional ℂ V] (hr : 0 < r)
+    (semi : ρ.IsSemisimpleRepresentation) :
+    Compatible S ρ p ↔ ∃ h : EdgeSemisimple ρ p, SimpleTests S ρ p h := by
+  rw [compatible_iff]
+  refine ⟨fun ⟨h,solve⟩ => ⟨h,fun _ _ _ b _ _ => solve b⟩,?_⟩
+  rintro ⟨h,test⟩
+  refine ⟨h,?_⟩
+  refine cocycle_by_atoms ρ semi (fun b => ∃ u, Primitives S ρ p h b u) ?_ ?_ ?_
+  · exact primitives_of_common S ρ p h 0 0 (fun x _ => by rw [map_zero,sub_zero]; rfl)
+  · rintro b c ⟨u,hu⟩ ⟨v,hv⟩
     exact ⟨_,combine S ρ p h hu hv⟩
+  intro U atom b mem
+  by_cases c : ∃ v : V, ∀ x, diagonal x → ρ (p.loopAt r x) v - v = b (p.loopAt r x)
+  · obtain ⟨v,hv⟩ := c
+    exact primitives_of_common S ρ p h b v hv
+  by_cases fixed : FixedCorner U.toRepresentation p
+  · exact test U atom fixed b mem c
+  obtain ⟨L,i,e⟩ := split semi U
+  refine primitives_of_projection S ρ p hr h b (U.toSubmodule.subtype.comp L)
+    (fun g v => congrArg Subtype.val (e g v)) (fun g => congrArg Subtype.val (i ⟨_,mem g⟩)) ?_
+  intro s x hs hx nc v a t
+  have eq : L v = 0 := by
+    by_contra ne
+    exact fixed ⟨s,x,hs,hx,nc,L v,ne,(e _ _).symm.trans (congrArg L a),
+      (e _ _).symm.trans (congrArg L t)⟩
+  exact congrArg Subtype.val eq
 
 end CatLib.Frobenius.Hodge
 
