@@ -52,9 +52,9 @@ In prime rank or rank at most five, only irreducible pure restrictions remain.
 In prime rank the number of strands is at most 2d, and on four strands
 no proper interval twist is scalar.
 The chamber input tests the primitive equations on simple summands.
-Independent boundary tests in rank d require 6 ≤ s ≤ d active marks.
-Consequently ordered forms suffice through coefficient rank five.
-Nested cuts give 2s ≤ d+6, improved to 2s ≤ d+5 when s ≥ 7.
+Independent boundary tests in rank d require s ≥ 6 active marks and 2s ≤ d+5.
+Consequently ordered forms suffice through coefficient rank six.
+On six marks a pair of packet rotations excludes equality in the nested cut bound.
 On any four consecutive marks, at least one of the two
 crossing short twists must have fixed-space
 codimension at least two. Each of the two twists must move the fixed space of the other.
@@ -1486,6 +1486,10 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Chord.WindowWitness.opposite_packet
 #check External.Chord.WindowWitness.strict_interval_count
 #check External.boundary_strict_intervals
+#check External.rotate_moving
+#check External.Chord.WindowWitness.pull_pattern
+#check External.Chord.WindowWitness.six_strict
+#check External.boundary_rank_six
 #check External.Chord.WindowWitness.arc_bound
 #check External.Chord.WindowWitness.two_arcs
 #check External.Chord.WindowWitness.diagonal_rank
@@ -1500,6 +1504,7 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Chord.SparseFans.shared_kernel
 #check External.Chord.joint_of_mixed
 #check External.OrderedFormsAt.rank_five
+#check External.OrderedFormsAt.rank_six
 #check External.AffineImage.full_support
 #check External.AffineImage.centralizer_trivial
 #check External.Chord.detects_packets

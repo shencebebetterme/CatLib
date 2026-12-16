@@ -77,6 +77,10 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms External.Chord.WindowWitness.opposite_packet
 #print axioms External.Chord.WindowWitness.strict_interval_count
 #print axioms External.boundary_strict_intervals
+#print axioms External.rotate_moving
+#print axioms External.Chord.WindowWitness.pull_pattern
+#print axioms External.Chord.WindowWitness.six_strict
+#print axioms External.boundary_rank_six
 #print axioms External.Chord.WindowWitness.arc_bound
 #print axioms External.Chord.WindowWitness.two_arcs
 #print axioms External.Chord.WindowWitness.diagonal_rank
@@ -91,6 +95,7 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms External.Chord.SparseFans.shared_kernel
 #print axioms External.Chord.joint_of_mixed
 #print axioms External.OrderedFormsAt.rank_five
+#print axioms External.OrderedFormsAt.rank_six
 #print axioms External.AffineImage.full_support
 #print axioms External.AffineImage.centralizer_trivial
 #print axioms External.Chord.detects_packets

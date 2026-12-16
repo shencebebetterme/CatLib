@@ -11,7 +11,7 @@ public import CatLib.FusionCategory.Frobenius.SmallComparisons
 public import CatLib.FusionCategory.Frobenius.DiagonalRank
 public import CatLib.FusionCategory.Frobenius.ThinNeighbors
 public import CatLib.FusionCategory.Frobenius.FanProduct
-public import CatLib.FusionCategory.Frobenius.SharpBoundary
+public import CatLib.FusionCategory.Frobenius.SixEquality
 
 /-! # Joint reduction of the two ordered inputs -/
 
@@ -50,14 +50,20 @@ theorem OrderedFormsAt.rank_five {n r : ℕ} {S : Finset ℕ} (forms : OrderedFo
       (fun j => (Boundary.trivialAlong_iff _ _).mp (hb j))
   exact boundary_below_marks hr ok lt lt
 
+theorem OrderedFormsAt.rank_six {n r : ℕ} {S : Finset ℕ} (forms : OrderedFormsAt r)
+    (hr : 0 < r) (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card) : FaceDetection n r S 6 := by
+  rcases size.eq_or_lt with e|lt
+  · intro B _ _ ss b hb
+    exact forms.five_active ok e.symm B ss b
+      (fun j => (Boundary.trivialAlong_iff _ _).mp (hb j))
+  exact boundary_rank_six hr ok lt (by omega)
+
 open Boundary Disk.Cuts Module in
-/-- With ordered forms, independent boundary tests have 6 ≤ s and 2s ≤ d+6,
-with strict inequality as soon as s ≥ 7. -/
+/-- With ordered forms, independent boundary tests have 6 ≤ s and 2s ≤ d+5. -/
 def RemainingBoundary (n r : ℕ) : Prop :=
   ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
     ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
-      B.ρ.IsIrreducible → 2 * S.card ≤ finrank ℂ B + 6 →
-      (7 ≤ S.card → 2 * S.card ≤ finrank ℂ B + 5) →
+      B.ρ.IsIrreducible → 2 * S.card ≤ finrank ℂ B + 5 →
       Chord.MovesNeighbors B.ρ →
       (∀ T ⊆ S, S.card ≤ T.card + finrank ℂ (fixedOnMarks B T) + 1) →
       (∀ a b : S, 2*S.card + finrank ℂ (LinearMap.range (B.ρ (Chord.bothEnds n r a b) - 1))
@@ -72,7 +78,7 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
   constructor
   · rintro ⟨h,d⟩
     exact ⟨fun r hr => (orderedFormsAt_iff_simple (by omega)).mp (h r hr),
-      fun n r _ hr S ok size B _ irr _ _ _ _ _ _ _ =>
+      fun n r _ hr S ok size B _ irr _ _ _ _ _ _ =>
         (d n r hr).faces ok (by omega) _ B rfl inferInstance⟩
   rintro ⟨h,d⟩
   have forms (r) (hr : 3 ≤ r) : OrderedFormsAt r :=
@@ -83,15 +89,14 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
   · exact Chord.joint_five ok e.symm B irr (forms r hr)
   have := Finset.card_le_card ok
   rw [Nat.card_Icc] at this
-  by_cases le : 2 * S.card ≤ Module.finrank ℂ B + 6
-  · intro b hb
-    by_contra bad
-    choose x hx using Chord.omitted B b ok (by omega) hb
-    have w : Chord.WindowWitness B b x := ⟨by omega,ok,by omega,irr,hb,bad,hx⟩
-    exact bad (d n r (by omega) hr S ok lt B irr le w.strict_interval_count w.moves_neighbors
-      (Chord.fixed_bound B (by omega) ok lt irr b hb bad)
-      (w.diagonal_rank lt le)
-      (w.sparse_fans lt) w.large_neighbors b hb)
-  exact boundary_intervals (by omega) ok lt (not_le.mp le) B rfl inferInstance
+  intro b hb
+  by_contra bad
+  choose x hx using Chord.omitted B b ok (by omega) hb
+  have w : Chord.WindowWitness B b x := ⟨by omega,ok,by omega,irr,hb,bad,hx⟩
+  have le := w.boundary_count lt
+  exact bad (d n r (by omega) hr S ok lt B irr le w.moves_neighbors
+    (Chord.fixed_bound B (by omega) ok lt irr b hb bad)
+    (w.diagonal_rank lt (by omega))
+    (w.sparse_fans lt) w.large_neighbors b hb)
 
 end CatLib.Frobenius.External

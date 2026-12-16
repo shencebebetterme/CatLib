@@ -49,6 +49,8 @@ public import CatLib.FusionCategory.Frobenius.BendTensor
 public import CatLib.FusionCategory.Frobenius.BlockAlignment
 public import CatLib.FusionCategory.Frobenius.BlockInduction
 public import CatLib.FusionCategory.Frobenius.BlockPass
+public import CatLib.FusionCategory.Frobenius.BlockSlide
+public import CatLib.FusionCategory.Frobenius.BlockSuffix
 public import CatLib.FusionCategory.Frobenius.BlockTraces
 public import CatLib.FusionCategory.Frobenius.BoundaryInterpretation
 public import CatLib.FusionCategory.Frobenius.BoundaryNeighbors
@@ -501,6 +503,7 @@ public import CatLib.FusionCategory.Frobenius.InverseTwist
 public import CatLib.FusionCategory.Frobenius.Isaacs
 public import CatLib.FusionCategory.Frobenius.JoinMotion
 public import CatLib.FusionCategory.Frobenius.JointPeriods
+public import CatLib.FusionCategory.Frobenius.KernelPlane
 public import CatLib.FusionCategory.Frobenius.LabelTurns
 public import CatLib.FusionCategory.Frobenius.LargeEigenspace
 public import CatLib.FusionCategory.Frobenius.LastPanel
@@ -708,6 +711,7 @@ public import CatLib.FusionCategory.Frobenius.Outgoing
 public import CatLib.FusionCategory.Frobenius.OutsideMark
 public import CatLib.FusionCategory.Frobenius.PackedBlock
 public import CatLib.FusionCategory.Frobenius.PacketChain
+public import CatLib.FusionCategory.Frobenius.PacketChart
 public import CatLib.FusionCategory.Frobenius.PacketCodimension
 public import CatLib.FusionCategory.Frobenius.PacketCovector
 public import CatLib.FusionCategory.Frobenius.PacketDetection
@@ -715,6 +719,7 @@ public import CatLib.FusionCategory.Frobenius.PacketDetectionNormal
 public import CatLib.FusionCategory.Frobenius.PacketFixed
 public import CatLib.FusionCategory.Frobenius.PacketMotion
 public import CatLib.FusionCategory.Frobenius.PacketNormal
+public import CatLib.FusionCategory.Frobenius.PacketPull
 public import CatLib.FusionCategory.Frobenius.PacketRank
 public import CatLib.FusionCategory.Frobenius.PadTensors
 public import CatLib.FusionCategory.Frobenius.PadWords
@@ -889,8 +894,10 @@ public import CatLib.FusionCategory.Frobenius.RigidIntegrality
 public import CatLib.FusionCategory.Frobenius.RigidRankThree
 public import CatLib.FusionCategory.Frobenius.RigidReflection
 public import CatLib.FusionCategory.Frobenius.RigidTriple
+public import CatLib.FusionCategory.Frobenius.RollCuts
 public import CatLib.FusionCategory.Frobenius.RootDistances
 public import CatLib.FusionCategory.Frobenius.RootLifting
+public import CatLib.FusionCategory.Frobenius.RotateSix
 public import CatLib.FusionCategory.Frobenius.RowTransport
 public import CatLib.FusionCategory.Frobenius.ScalarCommutator
 public import CatLib.FusionCategory.Frobenius.ScalarPentagon
@@ -908,7 +915,9 @@ public import CatLib.FusionCategory.Frobenius.ShiftedCycles
 public import CatLib.FusionCategory.Frobenius.ShiftedTraces
 public import CatLib.FusionCategory.Frobenius.ShortEndpoints
 public import CatLib.FusionCategory.Frobenius.ShortExceptions
+public import CatLib.FusionCategory.Frobenius.ShortPattern
 public import CatLib.FusionCategory.Frobenius.ShortSpan
+public import CatLib.FusionCategory.Frobenius.ShortTriangle
 public import CatLib.FusionCategory.Frobenius.SignMoves
 public import CatLib.FusionCategory.Frobenius.SignRules
 public import CatLib.FusionCategory.Frobenius.SignWitness
@@ -922,6 +931,7 @@ public import CatLib.FusionCategory.Frobenius.SimpleSpectrum
 public import CatLib.FusionCategory.Frobenius.SimpleSplitting
 public import CatLib.FusionCategory.Frobenius.SingleEquation
 public import CatLib.FusionCategory.Frobenius.SixBoundary
+public import CatLib.FusionCategory.Frobenius.SixEquality
 public import CatLib.FusionCategory.Frobenius.SixKernel
 public import CatLib.FusionCategory.Frobenius.SliceSemisimple
 public import CatLib.FusionCategory.Frobenius.SliceTransport
