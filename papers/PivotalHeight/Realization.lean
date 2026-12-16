@@ -1,9 +1,9 @@
 module
 
-public import papers.PivotalHeight.Simultaneous
+public import papers.PivotalHeight.Hierarchy
 public import CatLib.FusionCategory.Sphericalization.Diagonal
 
-/-! # Theorems B and C, realization by diagonal condensation -/
+/-! # Theorem C, realization by diagonal condensation -/
 
 @[expose] public section
 noncomputable section
@@ -39,20 +39,13 @@ theorem theorem_C_trivial [Subsingleton (semisimpleUniversalGradingGroup ℂ C)]
 
 end Diagonal
 
-theorem realization : Realization := by
+/-- The rank, height and marked-group conclusions of Theorem C used here. -/
+theorem realization :
+  ∀ (M : Model) (Γ : Type) [Group Γ] [Finite Γ] (c : Γ), c ^ 2 = 1 → (∀ g, Commute c g) →
+    ∃ E : Model, E.rank = Nat.card Γ * M.rank ∧
+      E.height = min M.height (twoHeight (Abelianization.of c)) ∧
+      ∃ e : E.marked ≃* M.marked × Γ, e E.z = (M.z,c) := by
   intro M Γ g f c hc cent
   exact ⟨Model.mk (diagonal M.C Γ c hc cent), theorem_C M.C Γ c hc cent⟩
-
-/-- Theorem B, simultaneous realization at one rank and with one ordinary group. -/
-theorem theorem_B_simultaneous (S : Finset ℕ∞) :
-    ∃ (n : ℕ) (H : Type) (_ : Group H) (_ : Finite H),
-      ∀ r ∈ S, ∃ E : Model, E.height = r ∧ E.rank = n ∧ Nonempty (E.group ≃* H) :=
-  simultaneous realization S
-
-/-- Theorem B, infinitely many inequivalent categories at every height. -/
-theorem theorem_B_infinitely_many (r : ℕ∞) :
-    ∃ E : ℕ → Model, (∀ i, (E i).height = r) ∧
-      Pairwise (fun i j => ¬ Nonempty ((E i).C ≌ (E j).C)) :=
-  infinitely_many realization r
 
 end CatLib.PivotalHeight

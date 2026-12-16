@@ -15,8 +15,9 @@ open CategoryTheory
 /-- Proposition 4.1 for every positive index, including odd indices. -/
 theorem proposition_4_1 (C : Type*) [Category* C] [FusionCategory ℂ C]
     [Fintype (SimpleClass C)] (N : ℕ) [NeZero N] :
+    Nat.card (SimpleClass (RootCover.Cover C N)) = 2 * N * Nat.card (SimpleClass C) ∧
     pivotalHeight (RootCover.Cover C N) = min (pivotalHeight C) (N.factorization 2 : ℕ∞) :=
-  RootCover.height_eq_min C N
+  ⟨RootCover.rank C N, RootCover.height_eq_min C N⟩
 
 /-- The universal height and rank formulas, without a rank assumption on the input. -/
 theorem theorem_B {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]

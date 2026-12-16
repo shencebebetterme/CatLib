@@ -44,7 +44,7 @@ theorem restrict_balanced :
   rw [comp_whiskerRight, Category.assoc, tensorQuotient_balanced,
     associator_naturality_middle_assoc, whiskerLeft_comp, Category.assoc]
 
-def restrictTensorator : (R).obj M ⊗ (R).obj N ⟶ (R).obj (M ⊗ N) := by
+def restrictScalarsTensorator : (R).obj M ⊗ (R).obj N ⟶ (R).obj (M ⊗ N) := by
   let m := tensorDesc ((R).obj M) ((R).obj N) (tensorQuotient M N) (restrict_balanced i M N)
   have fac := tensorQuotient_desc ((R).obj M) ((R).obj N) (tensorQuotient M N)
     (restrict_balanced i M N)
@@ -62,7 +62,7 @@ theorem restrict_unit_forget : ε U ≫ (U).map (restrictUnit i) = ε V := by
   simp [IsMonHom.one_hom]
 
 theorem restrict_tensor_forget :
-    Functor.LaxMonoidal.μ U ((R).obj M) ((R).obj N) ≫ (U).map (restrictTensorator i M N) =
+    Functor.LaxMonoidal.μ U ((R).obj M) ((R).obj N) ≫ (U).map (restrictScalarsTensorator i M N) =
       Functor.LaxMonoidal.μ V M N := by
   rw [forget_tensorator, forget_tensorator]
   exact tensorQuotient_desc _ _ _ (restrict_balanced i M N)
@@ -73,7 +73,7 @@ instance restrictLaxMonoidal : (R).LaxMonoidal := by
     rw [forget_tensorator]; infer_instance
   letI (X Y Z : RightModules B) : Epi (Functor.LaxMonoidal.μ U X Y ▷ (U).obj Z) := by
     rw [forget_tensorator]; infer_instance
-  exact laxMonoidalOfComposite (R) U (restrictUnit i) (restrictTensorator i)
+  exact laxMonoidalOfComposite (R) U (restrictUnit i) (restrictScalarsTensorator i)
     (restrict_unit_forget i) (restrict_tensor_forget i)
 
 theorem restrict_comp_unit : ε ((R) ⋙ U) = ε V := restrict_unit_forget i

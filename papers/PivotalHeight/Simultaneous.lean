@@ -1,6 +1,6 @@
 module
 
-public import papers.PivotalHeight.Hierarchy
+public import papers.PivotalHeight.Realization
 public import CatLib.GroupTheory.SimultaneousHeights
 public import CatLib.CategoryTheory.Abelian.SimpleEquivalence
 
@@ -18,16 +18,9 @@ namespace CatLib.PivotalHeight
 open CategoryTheory BalancedCover
 set_option backward.isDefEq.respectTransparency false
 
-/-- The rank, height and marked-group conclusions of Theorem C used here. -/
-def Realization : Prop :=
-  ∀ (M : Model) (Γ : Type) [Group Γ] [Finite Γ] (c : Γ), c ^ 2 = 1 → (∀ g, Commute c g) →
-    ∃ E : Model, E.rank = Nat.card Γ * M.rank ∧
-      E.height = min M.height (twoHeight (Abelianization.of c)) ∧
-      ∃ e : E.marked ≃* M.marked × Γ, e E.z = (M.z,c)
-
 /-- Theorem B. A finite family of prescribed heights, possibly including
 infinity, occurs with one rank and one ordinary universal grading group. -/
-theorem simultaneous (hC : Realization) (S : Finset ℕ∞) :
+theorem theorem_B_simultaneous (S : Finset ℕ∞) :
     ∃ (n : ℕ) (H : Type) (_ : Group H) (_ : Finite H),
       ∀ r ∈ S, ∃ E : Model, E.height = r ∧ E.rank = n ∧ Nonempty (E.group ≃* H) := by
   obtain ⟨M,ht⟩ := nonpivotal
@@ -36,7 +29,7 @@ theorem simultaneous (hC : Realization) (S : Finset ℕ∞) :
   refine ⟨k * M.rank, H, g, fin, ?_⟩
   intro r hr
   obtain ⟨W,hk,π,surj,ker⟩ := common ⟨r,hr⟩
-  obtain ⟨E,rank,height,e,he⟩ := hC M W.Γ W.c W.sq W.central
+  obtain ⟨E,rank,height,e,he⟩ := realization M W.Γ W.c W.sq W.central
   refine ⟨E, ?_, rank.trans (congrArg (· * M.rank) hk),
     ⟨gradingEquivOfSurjection E.C e π surj (by rw [he]; exact ker)⟩⟩
   rw [height, ht, W.height, min_eq_right le_top]
@@ -46,14 +39,14 @@ private theorem positive_rank (M : Model) : 0 < M.rank := by
   exact Nat.card_pos
 
 /-- For each height a full arithmetic progression of positive ranks occurs. -/
-theorem rank_multiples (hC : Realization) (r : ℕ∞) :
+theorem rank_multiples (r : ℕ∞) :
     ∃ k : ℕ, 0 < k ∧ ∀ n : ℕ, ∃ E : Model, E.height = r ∧ E.rank = (n+1) * k := by
   obtain ⟨M,ht⟩ := nonpivotal
   let W := HeightWitness.ofHeight r
   refine ⟨Nat.card W.Γ * M.rank, Nat.mul_pos Nat.card_pos (positive_rank M), ?_⟩
   intro n
   let V := W.inflate (Multiplicative (ZMod (n+1)))
-  obtain ⟨E,rank,height,_⟩ := hC M V.Γ V.c V.sq V.central
+  obtain ⟨E,rank,height,_⟩ := realization M V.Γ V.c V.sq V.central
   refine ⟨E, by rw [height,ht,V.height,min_eq_right le_top], ?_⟩
   rw [rank]
   change Nat.card (W.Γ × Multiplicative (ZMod (n+1))) * M.rank = _
@@ -61,18 +54,18 @@ theorem rank_multiples (hC : Realization) (r : ℕ∞) :
   ac_rfl
 
 /-- Examples of arbitrarily large rank at each prescribed height. -/
-theorem unbounded (hC : Realization) (r : ℕ∞) (n : ℕ) :
+theorem unbounded (r : ℕ∞) (n : ℕ) :
     ∃ E : Model, E.height = r ∧ n < E.rank := by
-  obtain ⟨k,hk,all⟩ := rank_multiples hC r
+  obtain ⟨k,hk,all⟩ := rank_multiples r
   obtain ⟨E,h,rk⟩ := all n
   exact ⟨E,h,rk.symm ▸ lt_of_lt_of_le (Nat.lt_succ_self n) (Nat.le_mul_of_pos_right _ hk)⟩
 
 /-- Theorem B. Infinitely many pairwise inequivalent examples occur at
 every height. Even equivalences of the underlying categories are excluded. -/
-theorem infinitely_many (hC : Realization) (r : ℕ∞) :
+theorem theorem_B_infinitely_many (r : ℕ∞) :
     ∃ E : ℕ → Model, (∀ i, (E i).height = r) ∧
       Pairwise (fun i j => ¬ Nonempty ((E i).C ≌ (E j).C)) := by
-  obtain ⟨k,hk,all⟩ := rank_multiples hC r
+  obtain ⟨k,hk,all⟩ := rank_multiples r
   choose E ht rk using all
   refine ⟨E, ht, ?_⟩
   rintro i j ne ⟨f⟩
