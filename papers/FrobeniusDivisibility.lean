@@ -51,7 +51,9 @@ coloring and strand count, even with quasi-unipotent twists.
 In prime rank or rank at most five, only irreducible pure restrictions remain.
 In prime rank the number of strands is at most 2d, and on four strands
 no proper interval twist is scalar.
-The chamber input tests the primitive equations on simple summands.
+The chamber input is confined to the standard five-point sphere.
+It tests edge semisimplicity and primitive equations on simple summands.
+Pure braid splitting provides all required edge restrictions on larger spheres.
 Independent boundary tests in rank d require s ≥ 6 active marks,
 with 3s ≤ d+11. Both the first short twist and the twist from the first
 to the penultimate mark have fixed-space codimension at least (s−2)/2.
@@ -78,13 +80,14 @@ adjacent pair twists. Projectively commuting pairs and spherical
 triangle groups are already handled. -/
 theorem theorem11_standard_of_remaining
     (eg : Sphere.PeriodicLocalBounds)
-    (three : RemainingCenterBraids) (sec : ∀ r, 3 ≤ r → SimpleChambers r)
+    (three : RemainingCenterBraids) (sec : ∀ r, 3 ≤ r → PentagonTests r)
     (inj : ∀ n r, 6 ≤ n → 3 ≤ r → RemainingBoundary n r) : Theorem11 :=
-  let ordered := ordered_inputs_iff.mpr ⟨sec,inj⟩
+  let five := pentagons_of_tests sec
+  let boundary := boundary_of_pentagons (fun r hr => five r (by omega)) inj
   fun C _ _ => divisibility_of_central_bounds (central_bounds_of_proposition41
-    (proposition41_of_modular_configuration (Sphere.configuration_iff_local.mpr eg)
-      ((pureBraids_iff_remaining_centers ordered.2).mpr three).modular
-      ordered.1 ordered.2)) C
+    (proposition41_of_pentagons (Sphere.configuration_iff_local.mpr eg)
+      ((pureBraids_iff_remaining_centers boundary).mpr three).modular
+      five boundary)) C
 
 #print axioms theorem11_standard_of_remaining
 
@@ -1437,6 +1440,20 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.boundary_rank_le
 #check External.boundary_beyond_double
 #check External.OrderedFormsAt.five_active
+#check External.FiveChamber.joint
+#check Hodge.Packets.three_joint
+#check Boundary.semisimple_of_joint
+#check Hodge.Packets.chart_semisimple
+#check External.AffineImage.transfer
+#check Hodge.Packets.chart_atom
+#check Hodge.Packets.compatible_of_five
+#check External.orderedFormsAt_iff_five
+#check External.pentagonTests_iff
+#check External.boundary_of_pentagons
+#check Hodge.edges_of_cuts
+#check Hodge.five_of_pentagon
+#check Sphere.high_of_pentagon
+#check Palcoux.proposition41_of_pentagons
 #check External.OrderedFormsAt.rank_two
 #check Boundary.single_equation
 #check Boundary.strict_family

@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.Frobenius.AdjointDual
 public import CatLib.FusionCategory.Frobenius.AdjointTrace
 public import CatLib.FusionCategory.Frobenius.AffineImage
 public import CatLib.FusionCategory.Frobenius.AffineIrreducible
+public import CatLib.FusionCategory.Frobenius.AffineTransfer
 public import CatLib.FusionCategory.Frobenius.AffineTriangle
 public import CatLib.FusionCategory.Frobenius.AlgebraicCharacter
 public import CatLib.FusionCategory.Frobenius.AlgebraicDerivations
@@ -136,6 +137,9 @@ public import CatLib.FusionCategory.Frobenius.ChangeTensor
 public import CatLib.FusionCategory.Frobenius.CharacterField
 public import CatLib.FusionCategory.Frobenius.CharacterPlace
 public import CatLib.FusionCategory.Frobenius.CharacterTransfer
+public import CatLib.FusionCategory.Frobenius.ChartDetection
+public import CatLib.FusionCategory.Frobenius.ChartSplitting
+public import CatLib.FusionCategory.Frobenius.ChartTransfer
 public import CatLib.FusionCategory.Frobenius.ChordExtension
 public import CatLib.FusionCategory.Frobenius.ClearComparison
 public import CatLib.FusionCategory.Frobenius.ClearPoint
@@ -379,9 +383,11 @@ public import CatLib.FusionCategory.Frobenius.FiveActive
 public import CatLib.FusionCategory.Frobenius.FiveBasis
 public import CatLib.FusionCategory.Frobenius.FiveBoundary
 public import CatLib.FusionCategory.Frobenius.FiveCancellation
+public import CatLib.FusionCategory.Frobenius.FiveChamber
 public import CatLib.FusionCategory.Frobenius.FiveConjugate
 public import CatLib.FusionCategory.Frobenius.FiveEndpoints
 public import CatLib.FusionCategory.Frobenius.FiveFinite
+public import CatLib.FusionCategory.Frobenius.FiveForms
 public import CatLib.FusionCategory.Frobenius.FiveGeometry
 public import CatLib.FusionCategory.Frobenius.FivePeriods
 public import CatLib.FusionCategory.Frobenius.FiveReflections
@@ -1063,6 +1069,7 @@ public import CatLib.FusionCategory.Frobenius.TriangleTrace
 public import CatLib.FusionCategory.Frobenius.TripleBound
 public import CatLib.FusionCategory.Frobenius.TripleBoundary
 public import CatLib.FusionCategory.Frobenius.TripleGrowth
+public import CatLib.FusionCategory.Frobenius.TrivialPadding
 public import CatLib.FusionCategory.Frobenius.TurnAction
 public import CatLib.FusionCategory.Frobenius.TurnBounds
 public import CatLib.FusionCategory.Frobenius.TurnCorrection

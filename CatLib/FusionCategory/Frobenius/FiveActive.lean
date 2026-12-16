@@ -44,8 +44,8 @@ variable (ok : S ⊆ Finset.Icc 1 n) (size : S.card = 5)
     (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S))
 include ok size
 
-theorem joint_five [FiniteDimensional ℂ B] (irr : B.ρ.IsIrreducible)
-    (forms : OrderedFormsAt r) :
+theorem joint_five_of_curves [FiniteDimensional ℂ B] (irr : B.ρ.IsIrreducible)
+    (curves : JointRestriction (Five.curves r)) :
     JointOn (fun f : OrderedFace n S => (f.cut r).subtype) B := by
   intro b hb
   by_contra bad
@@ -53,7 +53,7 @@ theorem joint_five [FiniteDimensional ℂ B] (irr : B.ρ.IsIrreducible)
   let u := S.orderIsoOfFin size
   obtain ⟨q,surj,eq⟩ := contract u (send b) ok (onto b) (central b irr nt bad)
   apply bad
-  apply detect b irr (Five.joint forms) q surj
+  apply detect b irr curves q surj
   have along {s x y : Diagonal} (e : Edge s x y) :
       ∃ v : B, ∀ t, motion b (q (Five.chart.edge r e t)) v = v := by
     let U : Finset ℕ := {(u x.1).val,(u x.2).val,(u y.1).val,(u y.2).val}
@@ -77,6 +77,11 @@ theorem joint_five [FiniteDimensional ℂ B] (irr : B.ρ.IsIrreducible)
   · exact along side0
   · exact along side1
   · exact along side3
+
+theorem joint_five [FiniteDimensional ℂ B] (irr : B.ρ.IsIrreducible)
+    (forms : OrderedFormsAt r) :
+    JointOn (fun f : OrderedFace n S => (f.cut r).subtype) B :=
+  joint_five_of_curves ok size B irr (Five.joint forms)
 
 end Chord
 

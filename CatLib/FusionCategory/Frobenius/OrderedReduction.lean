@@ -20,8 +20,8 @@ set_option synthInstance.maxSize 4096
 variable (M : Type 1) [Category.{0} M] [BraidedFusionCategory ℂ M] [Fintype (SimpleClass M)]
     (r : RibbonStructure M)
 
-theorem high_of_splitting (modular : r.IsModular ℂ) (split : Disk.Slots.BraidSplitting M)
-    (sec : OrderedForms) (inj : OrderedBoundary) : HighVanishing M r ∧ HighSemisimple M := by
+theorem high_of_pentagon (modular : r.IsModular ℂ) (split : Disk.Slots.BraidSplitting M)
+    (sec : FiveChamber (ribbonTwistLevel r)) (inj : OrderedBoundary) : HighVanishing M r ∧ HighSemisimple M := by
   have rev := Disk.Slots.reverse_splitting split
   have ss : Disk.Slots.PureSplitting (FusionProduct ℂ M M) :=
     Disk.Slots.braid_iff_pure.mp (@DiskMap.product_splitting M M _ _ _
@@ -32,11 +32,15 @@ theorem high_of_splitting (modular : r.IsModular ℂ) (split : Disk.Slots.BraidS
       (FiniteDimensional ℂ (Module.Dual ℂ (space (color ℂ (ofFusion ℂ M M)) w)))
     exact boundary_injection inj.colored (ribbonTwistLevel_pos r) (semisimple_of_pure M r w ss)
   have per : FiveCutPeriods M r := by
-    refine ⟨0,fun n w hn _ => ?_⟩
-    exact Hodge.five_of_ordered (σ := onDiagonal M r w) hn (ribbonTwistLevel_pos r)
+    refine ⟨0,fun n w _ _ => ?_⟩
+    exact Hodge.five_of_pentagon (σ := onDiagonal M r w) (ribbonTwistLevel_pos r)
       sec (semisimple_of_pure M r w ss) _
   obtain ⟨geo,h⟩ := disks_of_cuts M r (cuts_of_pure M r ss det (coherent_of_five M r per))
   exact ⟨high_of_disks M r modular geo,h⟩
+
+theorem high_of_splitting (modular : r.IsModular ℂ) (split : Disk.Slots.BraidSplitting M)
+    (sec : OrderedForms) (inj : OrderedBoundary) : HighVanishing M r ∧ HighSemisimple M :=
+  high_of_pentagon M r modular split (sec _ (ribbonTwistLevel_pos r)).five_chamber inj
 
 theorem high_of_ordered (modular : r.IsModular ℂ) (pure : PureBraids)
     (sec : OrderedForms) (inj : OrderedBoundary) : HighVanishing M r ∧ HighSemisimple M :=

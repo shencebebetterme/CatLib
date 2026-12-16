@@ -6,7 +6,7 @@ public import CatLib.FusionCategory.Frobenius.FiveActive
 public import CatLib.FusionCategory.Frobenius.OddBoundary
 public import CatLib.FusionCategory.Frobenius.PacketRank
 public import CatLib.FusionCategory.Frobenius.PacketCodimension
-public import CatLib.FusionCategory.Frobenius.SimpleChamber
+public import CatLib.FusionCategory.Frobenius.FiveForms
 public import CatLib.FusionCategory.Frobenius.SmallComparisons
 public import CatLib.FusionCategory.Frobenius.DiagonalRank
 public import CatLib.FusionCategory.Frobenius.ThinNeighbors
@@ -76,22 +76,37 @@ def RemainingBoundary (n r : ℕ) : Prop :=
       Chord.SparseFans B.ρ → Chord.LargeNeighbors B.ρ →
         JointOn (fun f : OrderedFace n S => (f.cut r).subtype) B
 
-theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
-    (∀ r, 3 ≤ r → SimpleChambers r) ∧
-    (∀ n r, 6 ≤ n → 3 ≤ r → RemainingBoundary n r) := by
-  rw [orderedForms_iff,orderedBoundary_iff]
+open Hodge Sphere in
+/-- Only simple summands in the standard chart on five marks. -/
+def PentagonTests (r : ℕ) : Prop :=
+  ∀ (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V],
+    ∃ S : FourForms V r, ∀ ρ : Representation ℂ (Ordered r 5) V,
+      ρ.IsSemisimpleRepresentation →
+        ∃ h : EdgeSemisimple ρ Five.chart, SimpleTests S ρ Five.chart h
+
+theorem pentagonTests_iff {r : ℕ} (hr : 0 < r) : PentagonTests r ↔ FiveChamber r := by
   constructor
-  · rintro ⟨h,d⟩
-    exact ⟨fun r hr => (orderedFormsAt_iff_simple (by omega)).mp (h r hr),
-      fun n r _ hr S ok size B _ irr _ _ _ _ _ _ _ _ _ =>
-        (d n r hr).faces ok (by omega) _ B rfl inferInstance⟩
-  rintro ⟨h,d⟩
-  have forms (r) (hr : 3 ≤ r) : OrderedFormsAt r :=
-    (orderedFormsAt_iff_simple (by omega)).mpr (h r hr)
-  refine ⟨forms,fun n r hr => orderedBoundaryAt_iff_simple.mpr ?_⟩
+  · intro h V _ _ _
+    obtain ⟨S,t⟩ := h V
+    exact ⟨S,fun ρ ss => (Hodge.compatible_iff_simple S ρ Five.chart hr ss).mpr (t ρ ss)⟩
+  intro h V _ _ _
+  obtain ⟨S,t⟩ := h V
+  exact ⟨S,fun ρ ss => (Hodge.compatible_iff_simple S ρ Five.chart hr ss).mp (t ρ ss)⟩
+
+theorem pentagons_of_tests (h : ∀ r, 3 ≤ r → PentagonTests r) (r : ℕ) (hr : 0 < r) :
+    FiveChamber r := by
+  rcases le_or_gt 3 r with high|low
+  · exact (pentagonTests_iff hr).mp (h r high)
+  exact (orderedForms_small hr (by omega)).five_chamber
+
+theorem boundary_of_pentagons (five : ∀ r, 3 ≤ r → FiveChamber r)
+    (d : ∀ n r, 6 ≤ n → 3 ≤ r → RemainingBoundary n r) : OrderedBoundary := by
+  apply orderedBoundary_iff.mpr
+  intro n r hr
+  apply orderedBoundaryAt_iff_simple.mpr
   intro S ok size B _ irr _
   rcases size.eq_or_lt with e|lt
-  · exact Chord.joint_five ok e.symm B irr (forms r hr)
+  · exact Chord.joint_five_of_curves ok e.symm B irr (five r hr).joint
   have := Finset.card_le_card ok
   rw [Nat.card_Icc] at this
   intro b hb
@@ -105,5 +120,19 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
     (Chord.fixed_bound B (by omega) ok lt irr b hb bad)
     (w.diagonal_rank lt (by omega))
     (w.sparse_fans lt) w.large_neighbors b hb)
+
+theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
+    (∀ r, 3 ≤ r → SimpleChambers r) ∧
+    (∀ n r, 6 ≤ n → 3 ≤ r → RemainingBoundary n r) := by
+  rw [orderedForms_iff,orderedBoundary_iff]
+  constructor
+  · rintro ⟨h,d⟩
+    exact ⟨fun r hr => (orderedFormsAt_iff_simple (by omega)).mp (h r hr),
+      fun n r _ hr S ok size B _ irr _ _ _ _ _ _ _ _ _ =>
+        (d n r hr).faces ok (by omega) _ B rfl inferInstance⟩
+  rintro ⟨h,d⟩
+  have forms (r) (hr : 3 ≤ r) : OrderedFormsAt r :=
+    (orderedFormsAt_iff_simple (by omega)).mpr (h r hr)
+  exact ⟨forms,orderedBoundary_iff.mp (boundary_of_pentagons (fun r hr => (forms r hr).five_chamber) d)⟩
 
 end CatLib.Frobenius.External

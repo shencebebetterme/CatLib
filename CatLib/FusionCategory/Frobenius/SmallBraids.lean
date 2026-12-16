@@ -99,14 +99,18 @@ end External
 namespace Palcoux
 open Sphere External
 
-theorem proposition41_of_modular_configuration (eg : ConfigurationIntegrality) (h : ModularPureBraids)
-    (sec : OrderedForms) (inj : OrderedBoundary) : Proposition41 := by
+theorem proposition41_of_pentagons (eg : ConfigurationIntegrality) (h : ModularPureBraids)
+    (sec : ∀ r, 0 < r → FiveChamber r) (inj : OrderedBoundary) : Proposition41 := by
   apply highPure_iff.mp
   intro M _ _ _ _ r hr
   let : BraidedFusionCategory ℂ M := @BraidedFusionCategory.ofExisting ℂ _ M _ _ _
-  obtain ⟨van,ss⟩ := high_of_splitting M r hr
-    (Disk.Slots.braid_iff_pure.mpr (h.splitting M r hr)) sec inj
+  obtain ⟨van,ss⟩ := high_of_pentagon M r hr
+    (Disk.Slots.braid_iff_pure.mpr (h.splitting M r hr)) (sec _ (ribbonTwistLevel_pos r)) inj
   exact high_characters M r eg van ss
+
+theorem proposition41_of_modular_configuration (eg : ConfigurationIntegrality) (h : ModularPureBraids)
+    (sec : OrderedForms) (inj : OrderedBoundary) : Proposition41 :=
+  proposition41_of_pentagons eg h (fun r hr => (sec r hr).five_chamber) inj
 
 theorem proposition41_of_modular_pure (eg : EsnaultGroechenig) (h : ModularPureBraids)
     (sec : OrderedForms) (inj : OrderedBoundary) : Proposition41 :=
