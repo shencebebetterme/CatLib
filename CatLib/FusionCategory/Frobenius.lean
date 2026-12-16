@@ -161,6 +161,7 @@ public import CatLib.FusionCategory.Frobenius.ColoredLattice
 public import CatLib.FusionCategory.Frobenius.ColumnSection
 public import CatLib.FusionCategory.Frobenius.ColumnStages
 public import CatLib.FusionCategory.Frobenius.CommonBranch
+public import CatLib.FusionCategory.Frobenius.CommonProjection
 public import CatLib.FusionCategory.Frobenius.CommutantProjection
 public import CatLib.FusionCategory.Frobenius.CommutingEnd
 public import CatLib.FusionCategory.Frobenius.CommutingRigidity
@@ -230,6 +231,8 @@ public import CatLib.FusionCategory.Frobenius.CutTranslate
 public import CatLib.FusionCategory.Frobenius.CutWeights
 public import CatLib.FusionCategory.Frobenius.CyclicExample
 public import CatLib.FusionCategory.Frobenius.CyclicExampleClosure
+public import CatLib.FusionCategory.Frobenius.CosetIntersection
+public import CatLib.FusionCategory.Frobenius.CosetStabilizer
 public import CatLib.FusionCategory.Frobenius.CyclicExampleCosets
 public import CatLib.FusionCategory.Frobenius.CyclicExampleDimensions
 public import CatLib.FusionCategory.Frobenius.CyclicExampleGeneration
@@ -966,6 +969,11 @@ public import CatLib.FusionCategory.Frobenius.SmallLevelSplitting
 public import CatLib.FusionCategory.Frobenius.SmallLinearTests
 public import CatLib.FusionCategory.Frobenius.SmallComparisons
 public import CatLib.FusionCategory.Frobenius.SmallOrdered
+public import CatLib.FusionCategory.Frobenius.SmallBlock
+public import CatLib.FusionCategory.Frobenius.SmallComponents
+public import CatLib.FusionCategory.Frobenius.SmallGraph
+public import CatLib.FusionCategory.Frobenius.SmallMass
+public import CatLib.FusionCategory.Frobenius.SmallSpectrum
 public import CatLib.FusionCategory.Frobenius.SmallSubcategoryIndex
 public import CatLib.FusionCategory.Frobenius.SmallTwist
 public import CatLib.FusionCategory.Frobenius.SourceBasis
@@ -1080,6 +1088,9 @@ public import CatLib.FusionCategory.Frobenius.TurnWeights
 public import CatLib.FusionCategory.Frobenius.TurnedCap
 public import CatLib.FusionCategory.Frobenius.TwistQuotient
 public import CatLib.FusionCategory.Frobenius.TwistSlide
+public import CatLib.FusionCategory.Frobenius.TwoSidedProduct
+public import CatLib.FusionCategory.Frobenius.TwoSidedOrbit
+public import CatLib.FusionCategory.Frobenius.TwoSidedDivisibility
 public import CatLib.FusionCategory.Frobenius.UnframedSplitting
 public import CatLib.FusionCategory.Frobenius.UniformAction
 public import CatLib.FusionCategory.Frobenius.UniformBraidLattice
@@ -1145,6 +1156,10 @@ public import CatLib.NumberTheory.UltrametricDeterminant
 * `Frobenius.Local.corollary10_4_sum` and `Frobenius.Local.corollary10_6_fp`
   give the small-index restriction for components and double cosets in v3.
   `Frobenius.theorem12_1` proves it for connected Frobenius algebras.
+
+* Sections 10.5 and 10.6 include `Local.corollary10_7_intersection`, `Local.proposition10_8`
+  and `Local.corollary10_9_categorical`. The per-simple divisibility in Corollary 10.7
+  uses the global divisibility theorem.
 
 The source reader is `papers.FrobeniusDivisibility`.
 -/

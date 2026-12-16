@@ -2130,6 +2130,16 @@ norms are independent of them.
 #check Local.corollary10_6_realization
 #check Local.fpIndex_sub_one_mem
 #check IndexDivisors.exceptional
+#check Local.corollary10_7_mass
+#check Local.corollary10_7_simple
+#check Local.corollary10_7_simple_of_references
+#check Local.corollary10_7_intersection
+#check Local.corollary10_7_dNumber
+#check LocalBlock.small_end
+#check Linking.proposition10_8
+#check Local.proposition10_8
+#check Local.proposition10_8_doubleCoset
+#check Local.corollary10_9_categorical
 #check Local.corollary10_9_fp
 #check Local.corollary10_9_fp_iff
 #check simple_regular_of_connected_frobenius

@@ -615,6 +615,16 @@ example {C M : Type 1} [Category.{0} C] [FusionCategory ℂ C] [Fintype (SimpleC
 #print axioms Local.corollary10_6_fp
 #print axioms verlindeFundamentals
 #print axioms Local.corollary10_6_realization
+#print axioms Local.corollary10_7_mass
+#print axioms Local.corollary10_7_simple
+#print axioms Local.corollary10_7_simple_of_references
+#print axioms Local.corollary10_7_intersection
+#print axioms Local.corollary10_7_dNumber
+#print axioms LocalBlock.small_end
+#print axioms Linking.proposition10_8
+#print axioms Local.proposition10_8
+#print axioms Local.proposition10_8_doubleCoset
+#print axioms Local.corollary10_9_categorical
 #print axioms Local.corollary10_9_fp
 #print axioms Local.corollary10_9_fp_iff
 #print axioms RestrictionIndex.spectrum

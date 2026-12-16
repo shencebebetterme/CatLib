@@ -49,6 +49,32 @@ theorem proposition10_8 {ι : Type*} (s : Finset ι) (hs : s.Nonempty)
 end Linking
 
 namespace Local
+
+/-- Proposition 10.8 on any indecomposable semisimple module category.
+Choose the induced presentations once, before specifying the family of components. -/
+theorem proposition10_8 {M : Type 1} [Category.{0} M] [Abelian M] [Linear ℂ M]
+    [FiniteAbelianCategory ℂ M] [MonoidalLeftAction C M] [LinearModuleCategory C M ℂ]
+    [Fintype (SimpleClass M)] (E : ClosedSimpleClasses ℂ C)
+    (irr : IsIndecomposableSemisimpleAction (C := C) (M := M))
+    (ss : ∀ m : M, IsFiniteSemisimple m) :
+    let N := ModCat.of ℂ C M ss
+    let H := fun i : SimpleClass M => ModuleInternalHom.fusionObject (C := C) ℂ i.rep i.rep
+    ∃ R : ∀ i : SimpleClass M, Linking.Induction E N i.rep (H i),
+      ∀ d : M → ℝ, IsModuleFPDimension (C := C) ℂ d →
+      mass d = fusionGlobalFPDim (C := C) ℂ →
+      ∀ s : Finset (SimpleClass M), s.Nonempty →
+      (∑ i ∈ s, normalizedMass E ss d i.rep) ≤ 4 →
+      MassAgreement (∑ i ∈ s, (R i).link.tgt.componentMass E i.rep / E.categoricalDim)
+        (∑ i ∈ s, normalizedMass E ss d i.rep) := by
+  let N := ModCat.of ℂ C M ss
+  let H := fun i : SimpleClass M => ModuleInternalHom.fusionObject (C := C) ℂ i.rep i.rep
+  let R (i : SimpleClass M) : Linking.Induction E N i.rep (H i) :=
+    (proposition10_3 E irr ss i.rep).choose
+  refine ⟨R,fun d hd nd s hs small => ?_⟩
+  let : Nonempty (SimpleClass M) := ⟨hs.choose⟩
+  exact Linking.proposition10_8 E N irr hd nd s hs SimpleClass.rep
+    (fun i => ModuleInternalHom.fusionWitness (C := C) ℂ i.rep i.rep) R small
+
 variable (D E : ClosedSimpleClasses ℂ C)
 local notation "I" => SimpleClass C
 local notation "ss" => (IsMultifusionCategory.semisimple (C := C) (k := ℂ))
@@ -127,7 +153,6 @@ theorem proposition10_8_doubleCoset (X : C) [Simple X] (H : ClosedSimpleClasses 
   rw [doubleCoset_dual_mass] at small
   rw [doubleCoset_dual_categoricalMass,doubleCoset_dual_mass]
   exact stable_small H (doubleCoset_nonempty H D _) (doubleCoset_stable H D _) small
-
 
 /-- The categorical index in Corollary 10.9. Removing the unit coset
 subtracts one in both normalizations and leaves a mass at most four. -/
