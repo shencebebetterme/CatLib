@@ -86,6 +86,7 @@ public import CatLib.FusionCategory.Indicators.OddMultiplicity
 public import CatLib.FusionCategory.Indicators.ModularFormula
 public import CatLib.FusionCategory.Indicators.WindingArithmetic
 public import CatLib.FusionCategory.LocalModuleModularity
+public import CatLib.FusionCategory.ModularHeight
 public import CatLib.FusionCategory.MugerRibbonSplitting
 public import CatLib.FusionCategory.Symmetric.NaturalDimension
 
