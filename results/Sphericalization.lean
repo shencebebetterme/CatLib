@@ -6,10 +6,7 @@ public import CatLib.FusionCategory.Sphericalization.QuarterFusion
 public import CatLib.FusionCategory.Sphericalization.Saturation
 public import CatLib.FusionCategory.Sphericalization.ArithmeticObstruction
 public import CatLib.FusionCategory.Sphericalization.ComputedObstruction
-public import CatLib.FusionCategory.Sphericalization.Diagonal
-public import CatLib.FusionCategory.Sphericalization.RootFormula
-public import CatLib.FusionCategory.Sphericalization.RootTower
-public import CatLib.FusionCategory.ModularHeight
+public import results.PivotalHeight
 
 /-! # Spherical covers and obstructions to sphericality
 
@@ -84,31 +81,4 @@ Whether a spherical structure descends to `C` is a separate question.
 #check CatLib.SignedTensorSearch.computedObstructions
 #check CatLib.IntrinsicSphericalization.spherical_of_computedObstructions_empty
 
-/-! ## Pivotal height -/
-
--- The sign marks the universal grading of the sphericalization. A pivot
--- amounts to a character sending this mark to minus one.
-#check CatLib.BalancedCover.grading_exact
-#check CatLib.BalancedCover.pivotCharacterEquiv
-#check CatLib.BalancedCover.pivotalSlope_eq_character
-#check CatLib.pivotalHeight
-#check CatLib.pivotalHeight_eq_zero_iff
-#check CatLib.pivotalHeight_eq_top_iff
-#check CatLib.pivotalHeight_le_iff
-#check CatLib.pivotalHeight_min_order
-
--- The cyclic covers give a strictly increasing tower for nonpivotal input.
--- Diagonal condensation prescribes a second factor in the marked group.
-#check CatLib.RootCover.height_eq_min
-#check CatLib.RootCover.tower
-#check CatLib.RootCover.tower_filtration
-#check CatLib.NegativeFiber.exists_equivalence
-#check CatLib.BalancedCover.MarkedProduct.grading_sign
-#check CatLib.BalancedCover.MarkedProduct.height
-
--- For a connected étale algebra in a modular category the nonzero
--- invertible rows of S times the multiplicity vector detect every slope order.
-#check CatLib.ModularHeight.slopeOrders
-#check CatLib.ModularHeight.two_pow_height
-#check CatLib.ModularHeight.exists_even
-#check CatLib.ModularHeight.even_equivalence
+-- For the marked grading, slope order and root covers see `results.PivotalHeight`.

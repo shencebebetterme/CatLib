@@ -1,6 +1,7 @@
 module
 
 public import CatLib.Models.SlTwo
+public import CatLib.Models.VerlindeTwo
 
 /-! # SU(2)ₖ at every natural level
 
@@ -10,6 +11,23 @@ level `k : ℕ`. We use the convention that the weight `a` has spin `a/2`.
 -/
 
 open CatLib.SlTwo
+
+/-! ## Generic parameters and the level-two quotient -/
+
+-- At infinite order, tensoring with the fundamental module gives a splitting.
+-- The recurrence determines all products of string classes in the Grothendieck ring.
+#check Generic.infiniteOrder
+#check Generic.split
+#check Generic.clebschGordan
+#check Generic.commute
+
+-- At a primitive eighth root, Clebsch–Gordan maps make the projection
+-- monoidal. The quantum trace quotient has three simple classes.
+#check CatLib.VerlindeTwo.inc_dividedPower
+#check CatLib.VerlindeTwo.proj_dividedPower
+#check CatLib.VerlindeTwo.recoupling_on_modules
+#check CatLib.VerlindeTwo.Summand.projectionCore
+#check CatLib.VerlindeTwo.Summand.rank
 
 /-! ## The categories and the comparison functor -/
 

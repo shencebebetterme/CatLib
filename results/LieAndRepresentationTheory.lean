@@ -23,6 +23,10 @@ public import CatLib.LieTheory.InvariantFlag
 public import CatLib.LieTheory.HighestWeight.WeylCharacter
 public import CatLib.LieTheory.KillingSign
 public import CatLib.LieTheory.LieGroups
+public import CatLib.LieTheory.ClosedImage
+public import CatLib.LieTheory.CoordinateRotations
+public import CatLib.LieTheory.RealLine
+public import CatLib.LieTheory.RightBracket
 public import CatLib.LieTheory.OneParameter
 public import CatLib.LieTheory.PerfectSpecialLinear
 public import CatLib.LieTheory.RegularLocus
@@ -55,6 +59,25 @@ public import CatLib.RepresentationTheory.Unitary
 -- algebra is determined by its derivative at zero.
 #check CatLib.LieTheory.surjective_of_surjective_mfderiv_one
 #check CatLib.LieTheory.oneParameter_eq_exp
+
+-- Inversion exchanges left and right translations. The right-invariant bracket changes sign.
+#check CatLib.LieTheory.inversion_pullback
+#check CatLib.LieTheory.rightInvariant_bracket
+#check CatLib.LieTheory.abelian_tangent
+
+-- Covering kernels, closed immersions and the coset description of homogeneous spaces.
+#check CatLib.LieTheory.covering_kernel
+#check CatLib.LieTheory.closed_immersion_isSmoothEmbedding
+#check CatLib.LieTheory.homogeneous_cosets
+
+-- Exponentiate a rotation generator and recover invariant subspaces of a
+-- one-parameter representation from its derivative.
+#check CatLib.LieTheory.rotation_exp
+#check CatLib.LieTheory.coordinate_rotations
+#check CatLib.LieTheory.RealLine.intertwines_iff
+#check CatLib.LieTheory.RealLine.invariantOrder
+#check CatLib.LieTheory.RealLine.completely_reducible_iff
+#check CatLib.LieTheory.RealLine.irreducible_iff
 
 /-! ## Solvable actions and matrix Lie algebras -/
 

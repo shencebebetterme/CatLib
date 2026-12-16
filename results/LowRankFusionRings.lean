@@ -15,8 +15,9 @@ public import CatLib.Models.RankSix.Subrings
 
 /-! # Low-rank Grothendieck rings and obstructions to categorification
 
-Ranks two and three have classification theorems over `ℂ`. In higher ranks
-the results below distinguish restrictions on arbitrary fusion categories
+Ranks two and three have classification theorems over `ℂ`. The unrestricted
+rank-four theorem `classification_of_rank_four` requires the [separate census](../papers/P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4/Impl/Full.lean).
+For ranks five and six, distinguish restrictions on arbitrary fusion categories
 from bounds that require membership in a particular list of tables.
 -/
 
@@ -33,6 +34,11 @@ from bounds that require membership in a particular list of tables.
 #check CatLib.RankThree.Model
 #check CatLib.RankThree.theorem_1_1
 
+-- Rational global FP dimension is equivalent to weak integrality. In that case
+-- only the pointed, Ising and Rep(S₃) tables occur.
+#check CatLib.RankThree.rational_globalFPDim_iff_weaklyIntegral
+#check CatLib.RankThree.weaklyIntegral_classification_iff
+
 -- The global FP dimension determines the based ring. The maximum
 -- `6 + 2 * Real.sqrt 3` occurs precisely for the even E₆ table.
 #check CatLib.RankThree.categorification_iff_globalFPDim_eq
@@ -41,6 +47,9 @@ from bounds that require membership in a particular list of tables.
 -- A fusion coefficient of `2` also characterizes this table.
 #check CatLib.RankThree.fusionMultiplicity_le_two
 #check CatLib.RankThree.exists_multiplicity_two_iff
+
+-- Combine the multiplicity and dimension criteria with irrationality of √3 as in
+-- Tests/Readme.lean to deduce multiplicity-freeness in the rational case.
 
 /-! ## Rank four -/
 

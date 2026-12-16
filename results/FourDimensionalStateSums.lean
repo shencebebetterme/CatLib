@@ -1,0 +1,42 @@
+module
+
+public import CatLib.TwoCategory.StateSum
+
+/-! # Four-dimensional state sums -/
+
+open CatLib.TwoCategory.StateSum
+
+/-! ## From traces to the partition function -/
+
+-- Spherical traces and perfect tetrahedral pairings supply the contractions.
+#check Surface.spherical_iff
+#check Surface.dim_fusion
+#check TenJ.Tetra.perfect
+#check TenJ.Tetra.copairing
+
+-- Contract the two oriented simplex forms. Expand the partition function in local bases.
+#check TenJ.Simplex.form_pos
+#check TenJ.Simplex.form_neg
+#check TenJ.Network.amplitude_eq_sum
+#check TenJ.Geometry.partition
+#check TenJ.Geometry.partition_expansion
+
+-- Build the incidence data of an ordered presentation and evaluate it.
+#check Incidence.geometry
+#check Incidence.evaluate
+
+/-! ## Pointed invariance -/
+
+-- For finite gauge groups, the sum is invariant under Pachner moves and changes of cocycle representative.
+#check Z
+#check pachner
+#check Z_gauge
+#check Order.Z_reorder
+#check Presentation.ofClass
+
+-- Evaluate the sphere and compose transfer matrices across a common boundary.
+#check Sphere.value
+#check Sphere.ofClass
+#check Transfer.matrix_append
+#check Transfer.relative_append
+#check Transfer.relative_move

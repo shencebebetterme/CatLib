@@ -1,0 +1,114 @@
+# CatLib results
+
+[Project overview](../README.md) · [Papers by author and date](../papers/README.md) · [Import guide](../docs/UsingCatLib.md) · [All subject imports](../results.lean)
+
+Each link below opens a Lean file organized by mathematical question. Hover over a name
+after `#check` to see the statement with all its hypotheses. Use **Go to Definition** to
+read the proof. To use it in your own file, import the module containing the declaration.
+
+For example, [low-rank fusion rings](LowRankFusionRings.lean) lists both the sharp dimension
+bound and the multiplicity criterion. The [rank-three example](../Tests/Readme.lean) combines
+them in a single proof.
+
+[Foundations](#foundations) · [Fusion rules](#fusion-rules-and-dimensions) · [Modularity](#centers-and-modularity) · [Morita theory](#modules-symmetry-and-witt-theory) · [Finiteness](#rigidity-and-finiteness) · [Models](#models-and-classification) · [Representations](#representations-and-surfaces) · [Higher categories](#higher-categories-and-topology)
+
+## Foundations
+
+| Subject | What to look for |
+| --- | --- |
+| [Finite abelian categories](FiniteAbelianCategories.lean) | Simple objects, projective generators and semisimple reconstruction |
+| [Tensor and fusion categories](TensorCategories.lean) | The hypotheses of `FusionCategory k C`, rigidity and finite tensor structure |
+| [Deligne tensor products](DeligneTensorProduct.lean) | Universal properties and constructions of external products |
+| [Pivotal and ribbon structures](PivotalAndRibbon.lean) | Left and right traces, twists and sphericality in categories and bicategories |
+| [Unitary categories](UnitaryCategories.lean) | Dagger structures, standard duality solutions and positivity |
+
+## Fusion rules and dimensions
+
+| Subject | What to look for |
+| --- | --- |
+| [Fusion rings](FusionRings.lean) | Based rings, structure constants and positive characters |
+| [Grothendieck rings and dimensions](GrothendieckRingsAndDimensions.lean) | From simple objects to a numbered multiplication table and its Frobenius–Perron dimensions |
+| [Subcategories and gradings](FusionSubcategoriesAndGradings.lean) | The adjoint subcategory, universal grading group and upper central series |
+| [Classification by dimension](DimensionAndSolvability.lean) | The Ising exception at dimension four, prime-power nilpotence and the categorical Burnside theorem |
+| [Spectral methods](SpectralMethods.lean) | Bounds from eigenvalues, traces and moments |
+| [Arithmetic of dimensions](ArithmeticOfDimensions.lean) | Galois action, formal codegrees, d-numbers and divisibility criteria |
+| [Frobenius divisibility and indices](FrobeniusDivisibility.lean) | Hypotheses of the general reduction, local masses, the seven subcategory indices up to five and the Jones spectrum |
+
+## Centers and modularity
+
+| Subject | What to look for |
+| --- | --- |
+| [Central induction](CenterInduction.lean) | The right adjoint to the forgetful functor from the Drinfeld center |
+| [Modular categories](ModularCategories.lean) | Müger’s double centralizer and decomposition theorems, nondegeneracy and modularity of centers |
+| [Modular data](ModularData.lean) | Hopf links, Gauss sums and the Verlinde formula |
+| [Indicators and congruence](IndicatorsAndCongruence.lean) | Frobenius–Schur exponents, twist levels and kernels of modular representations |
+| [Sphericalization](Sphericalization.lean) | Constructing spherical covers and detecting obstructions to descent |
+| [Pivotal height](PivotalHeight.lean) | The minimum slope order, root covers and height from modular data. See also [simultaneous realization](../papers/P20261216_Shen_PivotalHeight/Impl/Simultaneous.lean) |
+
+## Modules, symmetry and Witt theory
+
+| Subject | What to look for |
+| --- | --- |
+| [Algebra objects and modules](AlgebraObjectsAndModules.lean) | Internal Homs, module actions and reconstruction from a separator |
+| [Anyon condensation](AnyonCondensation.lean) | Local modules, their dimension and the Lagrangian criterion |
+| [Categorical Morita theory](CategoricalMoritaTheory.lean) | Dual categories, invertible bimodules and equivalence of centers |
+| [Categorical symmetry](CategoricalSymmetry.lean) | Group actions, Tannakian reconstruction, de-equivariantization and gauging |
+| [Fusion extensions](FusionExtensions.lean) | Graded extensions, obstructions and reconstruction of the neutral component |
+| [Witt group](Witt.lean) | Centers, condensation and the unique completely anisotropic representative |
+| [Super-Witt group](SuperWitt.lean) | Base change to super vector spaces and minimal extensions |
+
+## Rigidity and finiteness
+
+| Subject | What to look for |
+| --- | --- |
+| [Rigidity and finiteness](RigidityAndFiniteness.lean) | Ocneanu rigidity, categorical Lagrange and Cauchy theorems, finiteness of braidings |
+| [Davydov–Yetter cohomology](DavydovYetter.lean) | Cochains, deformation theory and vanishing in positive degrees |
+| [Ocneanu finiteness](OcneanuFiniteness.lean) | Finitely many categorifications of a fixed based ring, tensor functors and module categories |
+| [Modular rank-finiteness](ModularRankFiniteness.lean) | Finitely many ribbon classes at bounded rank via a unit equation |
+| [Categorification obstructions](CategorificationObstructions.lean) | Schur tests and good reduction |
+
+## Models and classification
+
+| Subject | What to look for |
+| --- | --- |
+| [Fusion spaces](FusionSpaces.lean) | Associator and braiding matrices, multiplicities and changes of basis |
+| [Concrete fusion categories](ConcreteFusionCategories.lean) | Fibonacci, Ising and even E₆ models with explicit tensor rules |
+| [Tambara–Yamagami categories](TambaraYamagami.lean) | Construction, classification and tensor equivalence |
+| [Quantum sl₂ and SU(2)ₖ](SlTwo.lean) | Generic Clebsch–Gordan rules, the level-two quotient and unitary models at every level |
+| [WZW categories](WZW.lean) | All simple Lie types, alcove labels, quantum dimensions and fusion multiplicities |
+| [Pointed and group-theoretical categories](PointedAndGroupTheoretical.lean) | Graded spaces, twisted doubles, module categories and their centers |
+| [Low-rank fusion rings](LowRankFusionRings.lean) | Rank-two and rank-three classifications, rank-four criteria and restrictions in ranks five and six |
+
+The [exhaustive rank-four census](../papers/P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4/Impl/Full.lean)
+is a separate build. It supplies `classification_of_rank_four` and `rank_four_sharp_bounds`.
+See the [coverage guide](../docs/papers/GrothendieckRings.md) for the build command and theorem scope.
+
+## Representations and surfaces
+
+| Subject | What to look for |
+| --- | --- |
+| [Hopf algebras and quantum groups](HopfAndQuantumGroups.lean) | Finite duals, twists, quasi-Hopf algebras and universal R-matrices |
+| [Reconstruction](Reconstruction.lean) | Fiber functors, coends, weak and quasi-Hopf reconstruction, Nichols–Zoeller and Larson–Radford |
+| [Lie and representation theory](LieAndRepresentationTheory.lean) | Lie groups, highest weights, Weyl characters and compact group representations |
+| [Conformal blocks and modular functors](ConformalBlocksAndModularFunctors.lean) | Coinvariants, sewing, torus relations and surgery normalizations |
+
+## Higher categories and topology
+
+| Subject | What to look for |
+| --- | --- |
+| [Fusion 2-categories](FusionTwoCategories.lean) | Strictification, 2Vect, reconstruction from a generator and loops at the unit |
+| [Components and dimensions](FusionTwoStructure.lean) | Connectedness, dimension under biequivalence and rigidity of scalar pointed models |
+| [Higher Morita theory](HigherMoritaTheory.lean) | Algebras in 2Vect, evaluation on regular modules and ordered Morita equivalences |
+| [Higher centers](HigherCenters.lean) | Braided Gray monoids, loop obstructions, transparency and framed pairings |
+| [Higher anyon condensation](HigherCondensation.lean) | Local modules, braided module categories and the criterion for equivalence with 2Vect |
+| [Pointed fusion 2-categories](PointedFusionTwoCategories.lean) | Fourth cohomology, higher twisted doubles, flux sectors and boundaries |
+| [Four-dimensional state sums](FourDimensionalStateSums.lean) | 10j contractions, pointed Pachner invariance, the sphere value and transfer matrices |
+
+See the [higher category guide](../CatLib/TwoCategory/README.md) and [theorem audit](../CatLib/TwoCategory/Audit/README.md)
+for conventions, model-specific results and open comparisons.
+
+## Check the index
+
+Run `lake build results` for the full index or `lake build results.HigherCenters` for one topic.
+When adding a reader, link it here and import it in [results.lean](../results.lean).
+The [contribution guide](../CONTRIBUTION.md) explains how to keep reusable proofs and source-specific statements connected.

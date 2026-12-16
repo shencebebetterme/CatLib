@@ -11,6 +11,7 @@ public import results.UnitaryCategories
 public import results.FusionRings
 public import results.GrothendieckRingsAndDimensions
 public import results.FusionSubcategoriesAndGradings
+public import results.DimensionAndSolvability
 public import results.SpectralMethods
 public import results.ArithmeticOfDimensions
 
@@ -20,6 +21,7 @@ public import results.ModularCategories
 public import results.ModularData
 public import results.IndicatorsAndCongruence
 public import results.Sphericalization
+public import results.PivotalHeight
 
 -- Algebras and modules
 public import results.AlgebraObjectsAndModules
@@ -38,6 +40,7 @@ public import results.DavydovYetter
 public import results.OcneanuFiniteness
 public import results.ModularRankFiniteness
 public import results.CategorificationObstructions
+public import results.FrobeniusDivisibility
 
 -- Models and classification
 public import results.FusionSpaces
@@ -50,12 +53,23 @@ public import results.LowRankFusionRings
 
 -- Representations and surfaces
 public import results.HopfAndQuantumGroups
+public import results.Reconstruction
 public import results.LieAndRepresentationTheory
 public import results.ConformalBlocksAndModularFunctors
 
+-- Higher categories and four-dimensional topology
+public import results.FusionTwoCategories
+public import results.FusionTwoStructure
+public import results.HigherMoritaTheory
+public import results.HigherCenters
+public import results.HigherCondensation
+public import results.PointedFusionTwoCategories
+public import results.FourDimensionalStateSums
+
 /-! # Selected CatLib definitions and theorems
 
-Start with `results.TensorCategories` for the assumptions of `CatLib.FusionCategory`.
+Browse the [subject guide](results/README.md) or start with `results.TensorCategories`
+for the assumptions of `CatLib.FusionCategory`.
 Each reader groups original declarations by subject. A `#check` displays the full
 statement with its hypotheses. Use Go to Definition on the name to reach the source.
 

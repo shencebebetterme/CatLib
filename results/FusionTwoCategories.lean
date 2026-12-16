@@ -1,0 +1,55 @@
+module
+
+public import CatLib.TwoCategory.Connected
+public import CatLib.TwoCategory.Modules.Generator
+public import CatLib.TwoCategory.Strictification
+public import CatLib.TwoCategory.TwoVect
+public import CatLib.TwoCategory.Condensation
+public import CatLib.TwoCategory.Strong
+
+/-! # From bicategories to fusion 2-categories -/
+
+open CategoryTheory CatLib CatLib.TwoCategory
+
+/-! ## Strictification and semisimplicity -/
+
+-- Replace a bicategory by a strict model and compare its hom categories.
+#check strictification
+#check strictification_strict
+
+-- Finite semisimple linear categories admit matrix descriptions. Rank detects equivalence in 2Vect.
+#check TwoVect.matrixEquivalence
+#check TwoVect.equivalent_iff_rank_eq
+#check TwoVect.decomposition
+
+-- Separable monads split in Cat. Condensations compose.
+#check SeparableMonad.splittingInCat
+#check SeparableMonad.separable_iff_splits_in_cat
+#check Condensation.comp
+
+/-! ## Reconstruction from a generator -/
+
+-- The regular module generates its module bicategory. A generator in a finite semisimple
+-- 2-category gives a comparison with modules over its endomorphism category.
+#check ModCat.regular_generates
+#check exists_multifusion_generator
+#check Comparison.locallyEquivalent
+#check Comparison.reconstruction
+#check Comparison.exists_reconstruction
+
+-- In the connected case a simple object suffices.
+#check simple_generates
+#check Comparison.reconstructionAtSimple
+
+/-! ## Loops at the unit -/
+
+-- Interchange braids the loops. For connected fusion input the unit generates,
+-- so comparison at the unit is a biequivalence of underlying bicategories.
+#check Gray.MonoidStructure.braided
+#check Gray.IsFusion.omega
+#check Gray.IsFusion.unit_generates
+#check Gray.IsFusion.reconstruction
+
+-- Strong fusion can be detected on the rank or the equivalence class of the loop category.
+#check Gray.IsFusion.stronglyFusion_iff_rank_one
+#check Gray.IsFusion.stronglyFusion_iff_omega_vec
