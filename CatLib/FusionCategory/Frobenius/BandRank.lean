@@ -42,6 +42,32 @@ theorem outer_marks (size : 6 ≤ S.card) :
   rw [ArcIndex.le,ArcIndex.le]
   omega
 
+theorem two_support {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    (P : S → V → Prop) (L : Submodule ℂ V) (I : Finset S)
+    (h : ∀ i ∈ I, ∃ y ∈ L, y ≠ 0 ∧ P i y)
+    (test : ∀ y ∈ L, y ≠ 0 → ∃ (u p : S) (A : End ℂ V), A y ≠ 0 ∧
+      ∀ i z, i ≠ u → i ≠ p → P i z → A z = 0) :
+    I.card ≤ 2 * finrank ℂ L := by
+  induction d : finrank ℂ L using Nat.strong_induction_on generalizing L I with
+  | h d ih =>
+    rcases I.eq_empty_or_nonempty with rfl|⟨i,hi⟩
+    · simp
+    obtain ⟨y,hy,nz,_⟩ := h i hi
+    obtain ⟨u,p,A,hit,keep⟩ := test y hy nz
+    have lt : L ⊓ LinearMap.ker A < L := lt_iff_le_not_ge.mpr
+      ⟨inf_le_left,fun le => hit (le hy).2⟩
+    have dim := Submodule.finrank_lt_finrank_of_lt lt
+    have small := ih _ (dim.trans_eq d) (L ⊓ LinearMap.ker A) (I \ {u,p}) (by
+      intro j hj
+      obtain ⟨hj,g⟩ := Finset.mem_sdiff.mp hj
+      simp at g
+      obtain ⟨z,hz,nz',fix⟩ := h j hj
+      exact ⟨z,⟨hz,keep j z g.1 g.2 fix⟩,nz',fix⟩) (fun y hy => test y hy.1) rfl
+    have bound : I.card ≤ (I \ {u,p}).card + ({u,p} : Finset S).card :=
+      Finset.card_le_card_sdiff_add_card
+    have pair : ({u,p} : Finset S).card ≤ 2 := Finset.card_le_two
+    omega
+
 namespace WindowWitness
 variable (w : WindowWitness B β x)
 include w
@@ -52,26 +78,13 @@ theorem band_count {a t : S} (at' : a < t)
       ∀ u v p q : S, Gap u v → v ≤ p → Gap p q → q ≤ t → i ≠ u → i ≠ p →
         band n u.val v.val p.val q.val ∈ braidLift (stabilizes (homogeneous β) y)) :
     I.card ≤ 2 * finrank ℂ L := by
-  induction d : finrank ℂ L using Nat.strong_induction_on generalizing L I with
-  | h d ih =>
-    rcases I.eq_empty_or_nonempty with rfl|⟨i,hi⟩
-    · simp
-    obtain ⟨y,hy,nz,_⟩ := h i hi
-    obtain ⟨u,v,p,q,uv,vp,pq,qt,miss⟩ := w.band_test at' (sub hy) nz
-    obtain ⟨A,hit,keep⟩ := lift_test _ miss (band_in_top r w.ok uv vp pq)
-    have lt : L ⊓ LinearMap.ker A < L := lt_iff_le_not_ge.mpr
-      ⟨inf_le_left,fun le => hit (le hy).2⟩
-    have dim := Submodule.finrank_lt_finrank_of_lt lt
-    have small := ih _ (dim.trans_eq d) _ (lt.le.trans sub) (I \ {u,p}) (by
-      intro j hj
-      obtain ⟨hj,g⟩ := Finset.mem_sdiff.mp hj
-      simp at g
-      obtain ⟨z,hz,nz',fix⟩ := h j hj
-      exact ⟨z,⟨hz,keep z (fix _ _ _ _ uv vp pq qt g.1 g.2)⟩,nz',fix⟩) rfl
-    have bound : I.card ≤ (I \ {u,p}).card + ({u,p} : Finset S).card :=
-      Finset.card_le_card_sdiff_add_card
-    have pair : ({u,p} : Finset S).card ≤ 2 := Finset.card_le_two
-    omega
+  refine two_support (fun i y => ∀ u v p q : S, Gap u v → v ≤ p → Gap p q → q ≤ t →
+    i ≠ u → i ≠ p → band n u.val v.val p.val q.val ∈ braidLift (stabilizes (homogeneous β) y))
+    L I h ?_
+  intro y hy nz
+  obtain ⟨u,v,p,q,uv,vp,pq,qt,miss⟩ := w.band_test at' (sub hy) nz
+  obtain ⟨A,hit,keep⟩ := lift_test _ miss (band_in_top r w.ok uv vp pq)
+  exact ⟨u,p,A,hit,fun i z a b fix => keep z (fix _ _ _ _ uv vp pq qt a b)⟩
 
 theorem outer_rank (size : 6 ≤ S.card) {a t z : S} (at' : a < t) (tz : Gap t z)
     (ends : ∀ u : S, a ≤ u ∧ u ≤ z) :
