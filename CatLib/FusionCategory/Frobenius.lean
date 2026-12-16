@@ -37,6 +37,11 @@ public import CatLib.FusionCategory.Frobenius.BalancedEquations
 public import CatLib.FusionCategory.Frobenius.BalancedPair
 public import CatLib.FusionCategory.Frobenius.BalancedPoint
 public import CatLib.FusionCategory.Frobenius.BalancedProjection
+public import CatLib.FusionCategory.Frobenius.BandGeneration
+public import CatLib.FusionCategory.Frobenius.BandLift
+public import CatLib.FusionCategory.Frobenius.BandRank
+public import CatLib.FusionCategory.Frobenius.BandSupport
+public import CatLib.FusionCategory.Frobenius.BandVector
 public import CatLib.FusionCategory.Frobenius.BarEigen
 public import CatLib.FusionCategory.Frobenius.BarMap
 public import CatLib.FusionCategory.Frobenius.BarPeriod
@@ -717,6 +722,7 @@ public import CatLib.FusionCategory.Frobenius.PacketCovector
 public import CatLib.FusionCategory.Frobenius.PacketDetection
 public import CatLib.FusionCategory.Frobenius.PacketDetectionNormal
 public import CatLib.FusionCategory.Frobenius.PacketFixed
+public import CatLib.FusionCategory.Frobenius.PacketInsert
 public import CatLib.FusionCategory.Frobenius.PacketMotion
 public import CatLib.FusionCategory.Frobenius.PacketNormal
 public import CatLib.FusionCategory.Frobenius.PacketPull
@@ -895,6 +901,7 @@ public import CatLib.FusionCategory.Frobenius.RigidRankThree
 public import CatLib.FusionCategory.Frobenius.RigidReflection
 public import CatLib.FusionCategory.Frobenius.RigidTriple
 public import CatLib.FusionCategory.Frobenius.RollCuts
+public import CatLib.FusionCategory.Frobenius.RollSplit
 public import CatLib.FusionCategory.Frobenius.RootDistances
 public import CatLib.FusionCategory.Frobenius.RootLifting
 public import CatLib.FusionCategory.Frobenius.RotateSix
@@ -916,6 +923,7 @@ public import CatLib.FusionCategory.Frobenius.ShiftedTraces
 public import CatLib.FusionCategory.Frobenius.ShortEndpoints
 public import CatLib.FusionCategory.Frobenius.ShortExceptions
 public import CatLib.FusionCategory.Frobenius.ShortPattern
+public import CatLib.FusionCategory.Frobenius.ShortProducts
 public import CatLib.FusionCategory.Frobenius.ShortSpan
 public import CatLib.FusionCategory.Frobenius.ShortTriangle
 public import CatLib.FusionCategory.Frobenius.SignMoves

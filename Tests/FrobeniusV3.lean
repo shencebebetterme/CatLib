@@ -81,6 +81,12 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms External.Chord.WindowWitness.pull_pattern
 #print axioms External.Chord.WindowWitness.six_strict
 #print axioms External.boundary_rank_six
+#print axioms External.Chord.WindowWitness.short_products
+#print axioms External.Chord.insert_packet
+#print axioms External.Chord.WindowWitness.band_vector
+#print axioms External.Chord.bands_generate
+#print axioms External.Chord.WindowWitness.outer_rank
+#print axioms External.boundary_bands
 #print axioms External.Chord.WindowWitness.arc_bound
 #print axioms External.Chord.WindowWitness.two_arcs
 #print axioms External.Chord.WindowWitness.diagonal_rank

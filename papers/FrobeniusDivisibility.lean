@@ -52,7 +52,9 @@ In prime rank or rank at most five, only irreducible pure restrictions remain.
 In prime rank the number of strands is at most 2d, and on four strands
 no proper interval twist is scalar.
 The chamber input tests the primitive equations on simple summands.
-Independent boundary tests in rank d require s ≥ 6 active marks and 2s ≤ d+5.
+Independent boundary tests in rank d require s ≥ 6 active marks,
+2s ≤ d+5 and 5s ≤ 2d+18. The twist from the first to the penultimate
+mark has fixed-space codimension at least (s−2)/2.
 Consequently ordered forms suffice through coefficient rank six.
 On six marks a pair of packet rotations excludes equality in the nested cut bound.
 On any four consecutive marks, at least one of the two
@@ -62,6 +64,9 @@ For any subset T, the joint fixed space has dimension at least
 s − |T| − 1. Every diagonal twist fixes at least 2s − 8 dimensions.
 All products of two distinct twist differences at the same mark
 must have a common kernel of dimension at least 2s − 7.
+For s ≥ 7, the product of the short twist differences on the first and last
+triples of five consecutive marks is zero or has rank at least two below
+the larger factor rank.
 Both inputs
 start at level three. Boundary detection reduces the splitting input
 to three strands in modular centers of twist level at least five.
@@ -1490,6 +1495,12 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Chord.WindowWitness.pull_pattern
 #check External.Chord.WindowWitness.six_strict
 #check External.boundary_rank_six
+#check External.Chord.WindowWitness.short_products
+#check External.Chord.insert_packet
+#check External.Chord.WindowWitness.band_vector
+#check External.Chord.bands_generate
+#check External.Chord.WindowWitness.outer_rank
+#check External.boundary_bands
 #check External.Chord.WindowWitness.arc_bound
 #check External.Chord.WindowWitness.two_arcs
 #check External.Chord.WindowWitness.diagonal_rank

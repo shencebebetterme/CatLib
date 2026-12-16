@@ -11,7 +11,7 @@ public import CatLib.FusionCategory.Frobenius.SmallComparisons
 public import CatLib.FusionCategory.Frobenius.DiagonalRank
 public import CatLib.FusionCategory.Frobenius.ThinNeighbors
 public import CatLib.FusionCategory.Frobenius.FanProduct
-public import CatLib.FusionCategory.Frobenius.SixEquality
+public import CatLib.FusionCategory.Frobenius.BandRank
 
 /-! # Joint reduction of the two ordered inputs -/
 
@@ -59,11 +59,15 @@ theorem OrderedFormsAt.rank_six {n r : ℕ} {S : Finset ℕ} (forms : OrderedFor
   exact boundary_rank_six hr ok lt (by omega)
 
 open Boundary Disk.Cuts Module in
-/-- With ordered forms, independent boundary tests have 6 ≤ s and 2s ≤ d+5. -/
+/-- With ordered forms, independent boundary tests require 6 ≤ s, 2s ≤ d+5 and 5s ≤ 2d+18. -/
 def RemainingBoundary (n r : ℕ) : Prop :=
   ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
     ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
       B.ρ.IsIrreducible → 2 * S.card ≤ finrank ℂ B + 5 →
+      5 * S.card ≤ 2 * finrank ℂ B + 18 →
+      (7 ≤ S.card → Chord.ShortProducts B.ρ) →
+      (∀ a t z : S, a < t → Chord.Gap t z → (∀ u : S, a ≤ u ∧ u ≤ z) →
+        S.card ≤ 2 * Chord.imageDim (B.ρ (Chord.bothEnds n r a t) - 1) + 2) →
       Chord.MovesNeighbors B.ρ →
       (∀ T ⊆ S, S.card ≤ T.card + finrank ℂ (fixedOnMarks B T) + 1) →
       (∀ a b : S, 2*S.card + finrank ℂ (LinearMap.range (B.ρ (Chord.bothEnds n r a b) - 1))
@@ -78,7 +82,7 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
   constructor
   · rintro ⟨h,d⟩
     exact ⟨fun r hr => (orderedFormsAt_iff_simple (by omega)).mp (h r hr),
-      fun n r _ hr S ok size B _ irr _ _ _ _ _ _ =>
+      fun n r _ hr S ok size B _ irr _ _ _ _ _ _ _ _ _ =>
         (d n r hr).faces ok (by omega) _ B rfl inferInstance⟩
   rintro ⟨h,d⟩
   have forms (r) (hr : 3 ≤ r) : OrderedFormsAt r :=
@@ -94,7 +98,8 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
   choose x hx using Chord.omitted B b ok (by omega) hb
   have w : Chord.WindowWitness B b x := ⟨by omega,ok,by omega,irr,hb,bad,hx⟩
   have le := w.boundary_count lt
-  exact bad (d n r (by omega) hr S ok lt B irr le w.moves_neighbors
+  exact bad (d n r (by omega) hr S ok lt B irr le (w.packet_rank_bound lt)
+    w.short_products (fun _ _ _ => w.outer_rank lt) w.moves_neighbors
     (Chord.fixed_bound B (by omega) ok lt irr b hb bad)
     (w.diagonal_rank lt (by omega))
     (w.sparse_fans lt) w.large_neighbors b hb)
