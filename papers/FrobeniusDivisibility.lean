@@ -53,8 +53,8 @@ In prime rank the number of strands is at most 2d, and on four strands
 no proper interval twist is scalar.
 The chamber input tests the primitive equations on simple summands.
 Independent boundary tests in rank d require s ≥ 6 active marks,
-2s ≤ d+5 and 5s ≤ 2d+18. The twist from the first to the penultimate
-mark has fixed-space codimension at least (s−2)/2.
+with 3s ≤ d+11. Both the first short twist and the twist from the first
+to the penultimate mark have fixed-space codimension at least (s−2)/2.
 Consequently ordered forms suffice through coefficient rank six.
 On six marks a pair of packet rotations excludes equality in the nested cut bound.
 On any four consecutive marks, at least one of the two
@@ -1501,6 +1501,15 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Chord.bands_generate
 #check External.Chord.WindowWitness.outer_rank
 #check External.boundary_bands
+#check External.Chord.WindowWitness.front_vector
+#check External.Chord.WindowWitness.front_test
+#check External.Chord.WindowWitness.front_rank
+#check External.Chord.WindowWitness.first_linear
+#check External.Chord.WindowWitness.pair_image
+#check External.Chord.WindowWitness.double_band
+#check External.Chord.WindowWitness.matching
+#check External.Chord.WindowWitness.strict_bands
+#check External.boundary_double_bands
 #check External.Chord.WindowWitness.arc_bound
 #check External.Chord.WindowWitness.two_arcs
 #check External.Chord.WindowWitness.diagonal_rank

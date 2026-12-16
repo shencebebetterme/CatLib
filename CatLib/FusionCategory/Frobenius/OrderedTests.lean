@@ -11,7 +11,7 @@ public import CatLib.FusionCategory.Frobenius.SmallComparisons
 public import CatLib.FusionCategory.Frobenius.DiagonalRank
 public import CatLib.FusionCategory.Frobenius.ThinNeighbors
 public import CatLib.FusionCategory.Frobenius.FanProduct
-public import CatLib.FusionCategory.Frobenius.BandRank
+public import CatLib.FusionCategory.Frobenius.StrictBands
 
 /-! # Joint reduction of the two ordered inputs -/
 
@@ -59,12 +59,13 @@ theorem OrderedFormsAt.rank_six {n r : ℕ} {S : Finset ℕ} (forms : OrderedFor
   exact boundary_rank_six hr ok lt (by omega)
 
 open Boundary Disk.Cuts Module in
-/-- With ordered forms, independent boundary tests require 6 ≤ s, 2s ≤ d+5 and 5s ≤ 2d+18. -/
+/-- With ordered forms, independent boundary tests require 6 ≤ s and 3s ≤ d+11. -/
 def RemainingBoundary (n r : ℕ) : Prop :=
   ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
     ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
-      B.ρ.IsIrreducible → 2 * S.card ≤ finrank ℂ B + 5 →
-      5 * S.card ≤ 2 * finrank ℂ B + 18 →
+      B.ρ.IsIrreducible → 3 * S.card ≤ finrank ℂ B + 11 →
+      (∀ a b c z : S, Chord.Gap a b → Chord.Gap b c → (∀ u : S, a ≤ u ∧ u ≤ z) →
+        S.card ≤ 2 * Chord.imageDim (B.ρ (Chord.bothEnds n r a c) - 1) + 2) →
       (7 ≤ S.card → Chord.ShortProducts B.ρ) →
       (∀ a t z : S, a < t → Chord.Gap t z → (∀ u : S, a ≤ u ∧ u ≤ z) →
         S.card ≤ 2 * Chord.imageDim (B.ρ (Chord.bothEnds n r a t) - 1) + 2) →
@@ -97,8 +98,9 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
   by_contra bad
   choose x hx using Chord.omitted B b ok (by omega) hb
   have w : Chord.WindowWitness B b x := ⟨by omega,ok,by omega,irr,hb,bad,hx⟩
-  have le := w.boundary_count lt
-  exact bad (d n r (by omega) hr S ok lt B irr le (w.packet_rank_bound lt)
+  have rank := w.strict_bands lt
+  exact bad (d n r (by omega) hr S ok lt B irr rank
+    (fun _ _ _ _ => w.first_linear lt)
     w.short_products (fun _ _ _ => w.outer_rank lt) w.moves_neighbors
     (Chord.fixed_bound B (by omega) ok lt irr b hb bad)
     (w.diagonal_rank lt (by omega))

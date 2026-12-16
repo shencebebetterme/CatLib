@@ -40,6 +40,7 @@ public import CatLib.FusionCategory.Frobenius.BalancedProjection
 public import CatLib.FusionCategory.Frobenius.BandGeneration
 public import CatLib.FusionCategory.Frobenius.BandLift
 public import CatLib.FusionCategory.Frobenius.BandRank
+public import CatLib.FusionCategory.Frobenius.BandRatio
 public import CatLib.FusionCategory.Frobenius.BandSupport
 public import CatLib.FusionCategory.Frobenius.BandVector
 public import CatLib.FusionCategory.Frobenius.BarEigen
@@ -312,6 +313,7 @@ public import CatLib.FusionCategory.Frobenius.DiskTurns
 public import CatLib.FusionCategory.Frobenius.DiskUnit
 public import CatLib.FusionCategory.Frobenius.DiskWordFaces
 public import CatLib.FusionCategory.Frobenius.DiskWordRelations
+public import CatLib.FusionCategory.Frobenius.DoubleBand
 public import CatLib.FusionCategory.Frobenius.DoubleCosetCategorical
 public import CatLib.FusionCategory.Frobenius.DoubleCosetIndex
 public import CatLib.FusionCategory.Frobenius.DualBlock
@@ -410,8 +412,12 @@ public import CatLib.FusionCategory.Frobenius.FramedSlots
 public import CatLib.FusionCategory.Frobenius.FramedWords
 public import CatLib.FusionCategory.Frobenius.FrobeniusIndex
 public import CatLib.FusionCategory.Frobenius.FrontContraction
+public import CatLib.FusionCategory.Frobenius.FrontPacket
+public import CatLib.FusionCategory.Frobenius.FrontRank
 public import CatLib.FusionCategory.Frobenius.FrontSection
 public import CatLib.FusionCategory.Frobenius.FrontStrand
+public import CatLib.FusionCategory.Frobenius.FrontTest
+public import CatLib.FusionCategory.Frobenius.FrontVector
 public import CatLib.FusionCategory.Frobenius.FullComparison
 public import CatLib.FusionCategory.Frobenius.FullParabolic
 public import CatLib.FusionCategory.Frobenius.FullPeriod
@@ -647,6 +653,7 @@ public import CatLib.FusionCategory.Frobenius.MaskPrefix
 public import CatLib.FusionCategory.Frobenius.MaskRelations
 public import CatLib.FusionCategory.Frobenius.MaskTwists
 public import CatLib.FusionCategory.Frobenius.MatchedGeometry
+public import CatLib.FusionCategory.Frobenius.MatchingBands
 public import CatLib.FusionCategory.Frobenius.MatchingChords
 public import CatLib.FusionCategory.Frobenius.MatrixAverage
 public import CatLib.FusionCategory.Frobenius.MatrixCrossing
@@ -978,6 +985,7 @@ public import CatLib.FusionCategory.Frobenius.StationarySplitting
 public import CatLib.FusionCategory.Frobenius.StrandDescent
 public import CatLib.FusionCategory.Frobenius.StrandPass
 public import CatLib.FusionCategory.Frobenius.StrandProfile
+public import CatLib.FusionCategory.Frobenius.StrictBands
 public import CatLib.FusionCategory.Frobenius.StrictFamily
 public import CatLib.FusionCategory.Frobenius.StrongFrobenius
 public import CatLib.FusionCategory.Frobenius.StructuralArrows
