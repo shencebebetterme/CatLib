@@ -474,3 +474,9 @@ end
 #print axioms HeckeCenter.eight_width
 #print axioms Principal.traceClassification
 #print axioms HeckeCenter.trace_dual
+#print axioms HeckeCenter.trace_parameters
+#print axioms MixedGram.retract_of_multiplicity_le
+#print axioms Classification.profile_iff
+#print axioms Classification.realize_map_table
+#print axioms Classification.summand_without_map
+#print axioms Principal.summand_without_map

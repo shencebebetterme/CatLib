@@ -83,6 +83,13 @@ theorem TraceClassification.pairingTrace_iff (c : TraceClassification S)
 
 variable {C : Type} [Category.{0} C] [FusionCategory ℂ C]
 
+/-- A fixed vector with parameters `a,c` has trace `1255 - 61a - 40c`.
+The sum form avoids subtraction in the natural numbers. -/
+theorem HeckeCenter.trace_parameters (i : Fin 9) :
+    HeckeCenter.traceValue i + 61 * (parameters i).1 + 40 * (parameters i).2 = 1255 := by
+  revert i
+  decide +kernel
+
 /-- On the dual of a module, the trace can be read from the module rank. -/
 theorem HeckeCenter.trace_dual (h : HeckeCenter C) (H : HeckeRules C)
     (x : ModuleClass C) (r : Row) (hr : r.moduleRank = moduleClassRank x) :

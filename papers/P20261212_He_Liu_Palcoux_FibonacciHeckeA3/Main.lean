@@ -6,7 +6,7 @@ public import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Impl.Endpoint
 public import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Impl.Exceptional
 public import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Impl.Modular.Dimensions
 public import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Impl.Modular.Sign
-public import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Impl.ProfileMaps
+public import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Impl.RealizedMaps
 public import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Impl.TraceClassification
 
 /-! # The Morita class of the Fibonacci Hecke category of type A₃
@@ -57,6 +57,12 @@ namespace CatLib.MoritaClassification
 #check HeckeCenter.unique_iso
 #check HeckeCenter.profile_maps
 #check HeckeCenter.profile_endomorphism
+#check HeckeCenter.trace_parameters
+#check MixedGram.retract_of_multiplicity_le
+#check Classification.profile_iff
+#check Classification.realize_map_table
+#check Classification.summand_without_map
+#check Principal.summand_without_map
 
 /-! ## §§1–2. Ranks, dimensions, and the rank-two algebra -/
 
