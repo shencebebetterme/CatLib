@@ -1090,8 +1090,8 @@ Reference	Book page	Printed kind	Reader kind	Reader	Line	Checks
 8.21.6	246	Lemma	Lemma	Chapter08.lean	1295	2
 8.21.7	247	Corollary	Corollary	Chapter08.lean	1301	1
 §8.22	247	Section	Section	Chapter08.lean	1305	—
-8.22.1	247	Lemma	Lemma	Chapter08.lean	1307	6
-8.22.2	247	Remark	Remark	Chapter08.lean	1319	1
+8.22.1	247	Lemma	Lemma	Chapter08.lean	1307	5
+8.22.2	247	Remark	Remark	Chapter08.lean	1318	3
 8.22.3	247	Definition	Definition	Chapter08.lean	1324	2
 8.22.4	247	Definition	Definition	Chapter08.lean	1329	2
 8.22.5	248	Proposition	Proposition	Chapter08.lean	1334	3

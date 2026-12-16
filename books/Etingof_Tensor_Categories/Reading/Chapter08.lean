@@ -1304,22 +1304,22 @@ open CategoryTheory MonoidalCategory
 
 /-! ### §8.22. Projective centralizers -/
 
--- Lemma 8.22.1 · p. 247. Partial proof. For every X, the scalar monodromy
--- sectors multiply in degrees λμ and dualize in degree λ⁻¹, proving (i) and (ii).
--- Their additive closure is a fusion subcategory. The direct sum in (iii)
--- gives the stated grading exactly when X ≠ 0. If X = 0, every sector contains
--- the unit since all scalars act equally on the zero object.
+-- Lemma 8.22.1 · p. 247. Fix a nonzero object X (hx : ¬ IsZero X).
+-- (i) Tensor products multiply the monodromy scalars. (ii) Duals invert them.
+-- (iii) The direct sum of the scalar sectors is a fusion subcategory.
+-- We add the nonzero hypothesis to the printed lemma for the direct sum
+-- in (8.93). The tensor product and duality statements hold for all X.
 #check ScalarMonodromy.tensor_right
 #check ScalarMonodromy.dual_right
-#check ScalarMonodromy.of_isZero_left
 #check scalarMonodromyClasses
 #check scalarMonodromyGrading
-#check exists_scalarMonodromyGrading_iff
+#check exists_scalarMonodromyGrading
 
--- Remark 8.22.2 · p. 247. For nonzero X, the degree-λ objects are exactly
--- the λ-sector of the resulting grading. When X = 0 every scalar acts identically
--- on X ⊗ Y, so the scalar sectors need not be distinct.
+-- Remark 8.22.2 · p. 247. The degree-λ objects are exactly the λ-sector.
+-- The grading requires X ≠ 0 because otherwise every sector contains the unit.
 #check scalarMonodromyGrading_component
+#check ScalarMonodromy.of_isZero_left
+#check exists_scalarMonodromyGrading_iff
 
 -- Definition 8.22.3 · p. 247. For simple objects the double braiding must be a nonzero scalar. For
 -- arbitrary objects this condition is tested separately on pairs of simple constituents.

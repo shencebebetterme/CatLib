@@ -2812,11 +2812,12 @@ Chapter08.lean	1299	ClosedSimpleClasses.fpDim_mul_eq_sup_mul_inf_of_commute	CatL
 Chapter08.lean	1303	ClosedSimpleClasses.fpDim_mul_centralizer_of_ambient_nondegenerate	CatLib.ClosedSimpleClasses.fpDim_mul_centralizer_of_ambient_nondegenerate	Classical.choice, Quot.sound, propext
 Chapter08.lean	1312	ScalarMonodromy.tensor_right	CatLib.ScalarMonodromy.tensor_right	Classical.choice, Quot.sound, propext
 Chapter08.lean	1313	ScalarMonodromy.dual_right	CatLib.ScalarMonodromy.dual_right	Classical.choice, Quot.sound, propext
-Chapter08.lean	1314	ScalarMonodromy.of_isZero_left	CatLib.ScalarMonodromy.of_isZero_left	Classical.choice, Quot.sound, propext
-Chapter08.lean	1315	scalarMonodromyClasses	CatLib.scalarMonodromyClasses	Classical.choice, Quot.sound, propext
-Chapter08.lean	1316	scalarMonodromyGrading	CatLib.scalarMonodromyGrading	Classical.choice, Quot.sound, propext
-Chapter08.lean	1317	exists_scalarMonodromyGrading_iff	CatLib.exists_scalarMonodromyGrading_iff	Classical.choice, Quot.sound, propext
-Chapter08.lean	1322	scalarMonodromyGrading_component	CatLib.scalarMonodromyGrading_component	Classical.choice, Quot.sound, propext
+Chapter08.lean	1314	scalarMonodromyClasses	CatLib.scalarMonodromyClasses	Classical.choice, Quot.sound, propext
+Chapter08.lean	1315	scalarMonodromyGrading	CatLib.scalarMonodromyGrading	Classical.choice, Quot.sound, propext
+Chapter08.lean	1316	exists_scalarMonodromyGrading	CatLib.exists_scalarMonodromyGrading	Classical.choice, Quot.sound, propext
+Chapter08.lean	1320	scalarMonodromyGrading_component	CatLib.scalarMonodromyGrading_component	Classical.choice, Quot.sound, propext
+Chapter08.lean	1321	ScalarMonodromy.of_isZero_left	CatLib.ScalarMonodromy.of_isZero_left	Classical.choice, Quot.sound, propext
+Chapter08.lean	1322	exists_scalarMonodromyGrading_iff	CatLib.exists_scalarMonodromyGrading_iff	Classical.choice, Quot.sound, propext
 Chapter08.lean	1326	HasScalarDoubleBraiding	CatLib.HasScalarDoubleBraiding	Classical.choice, Quot.sound, propext
 Chapter08.lean	1327	ProjectivelyCentralizes	CatLib.ProjectivelyCentralizes	Classical.choice, Quot.sound, propext
 Chapter08.lean	1331	projectiveCentralizer	CatLib.projectiveCentralizer	Classical.choice, Quot.sound, propext

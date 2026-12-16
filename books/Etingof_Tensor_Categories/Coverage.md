@@ -32,9 +32,9 @@ The [errata register](Errata.tsv) summarizes all 240 bullets in the supplied cor
 | [5 · Representation categories of Hopf algebras](#chapter-5) | 25 | 0 | 0 | 2 | 0 | 0 | **27** |
 | [6 · Finite tensor categories](#chapter-6) | 26 | 0 | 0 | 0 | 0 | 0 | **26** |
 | [7 · Module categories](#chapter-7) | 79 | 1 | 0 | 0 | 0 | 0 | **80** |
-| [8 · Braided categories](#chapter-8) | 81 | 2 | 0 | 0 | 0 | 1 | **84** |
+| [8 · Braided categories](#chapter-8) | 82 | 1 | 0 | 0 | 0 | 1 | **84** |
 | [9 · Fusion categories](#chapter-9) | 86 | 0 | 0 | 1 | 1 | 0 | **88** |
-| **All chapters** | 397 | 3 | 0 | 3 | 2 | 1 | **406** |
+| **All chapters** | 398 | 2 | 0 | 3 | 2 | 1 | **406** |
 
 ## Remaining proof obligations
 
@@ -44,12 +44,9 @@ The [remaining-section theorem](../../CatLib/RepresentationTheory/Projective/Sim
 
 [The classification adapter](../../CatLib/RepresentationTheory/Projective/ClassificationReduction.lean) accepts a classification up to isomorphism in Lean’s smallest type universe and transfers it to groups of any size. The [AxiomMath classification theorem](https://github.com/AxiomMath/CFSG/blob/8972cb4c2995b844dc0de2bd4cd6b8142aa256ba/CFSG/Certified/Classification.lean#L4615) uses [Tau Ceti’s concrete group models](https://github.com/TauCetiProject/TauCeti/blob/1f9b4414105d86e487a4ac4c3d3397076a44d0d2/TauCeti/GroupTheory/SpecificGroups/CFSG/Classification.lean). That [Lean 4.35 snapshot](https://github.com/AxiomMath/CFSG/blob/8972cb4c2995b844dc0de2bd4cd6b8142aa256ba/lean-toolchain) [pins Mathlib at 07406378](https://github.com/AxiomMath/CFSG/blob/8972cb4c2995b844dc0de2bd4cd6b8142aa256ba/lake-manifest.json#L7), while [CatLib pins 56a00585](../../lake-manifest.json). The adapter is checked independently. Importing the certified classification, identifying its models with the groups used here, and supplying the remaining prime tests are separate obligations.
 
-The two remaining partial entries have complete proofs of their corrected versions. Their unrestricted claims fail, so neither is an outstanding proof obligation.
+**8.11.2 is the other partial entry.** The twist acts by v⁻¹. For finite-dimensional H the proof gives a bijection on structures, and on classes for equivalences preserving the fiber functor up to monoidal isomorphism. Counterexamples rule out the unrestricted classification.
 
-| EGNO | What Lean proves | Why the restriction matters |
-|:--|:--|:--|
-| 8.11.2 | The twist acts by v⁻¹. For finite-dimensional H, ribbon structures correspond bijectively, and the bijection descends to classes when equivalences preserve the fiber functor up to monoidal isomorphism. | A ribbon equivalence can change the fiber functor. Finite-dimensional representations can also miss a central involution of an infinite-dimensional Hopf algebra. |
-| 8.22.1 | Products, duals and fusion closure work for every X. The specified grading exists exactly when X ≠ 0. | For X = 0, every scalar sector contains the unit. |
+**8.22.1 is proved with the added hypothesis X ≠ 0.** This hypothesis is needed for the direct sum in (8.93). The tensor product and duality assertions hold for every X. The converse in the reader explains why the zero object must be excluded.
 
 **Standing assumptions.** For 8.6.3 we retain the finiteness assumption on p. 207 used by the proof. For 9.14.6, 9.14.7 and 9.14.10 we use the algebraically closed ground field of characteristic zero specified on pp. 1 and 275. All four results are proved with these assumptions.
 
@@ -749,7 +746,7 @@ lake env lean Tests/EGNOYetterTensorCategory.lean
 
 </details>
 
-The [axiom ledger](Axioms.tsv) contains **3781 checks** across all nine readers, including checks of definitions and repeated uses. It includes every `#check` and the actual instances found by all nine `#synth` commands. The [audit script](../../scripts/audit_egno.py) resolves each name in the original imports and namespace context, elaborates compound expressions and runs Lean’s `#print axioms`. It checks registry links, statuses and declaration lists against the readers and fails on errors, missing reports or additional axioms. The [adapter tests](../../Tests/EGNOAdapters.lean) and the additional clients listed above exercise the declarations directly. A clean dependency report does not establish that a type matches the book. That judgment is recorded below.
+The [axiom ledger](Axioms.tsv) contains **3782 checks** across all nine readers, including checks of definitions and repeated uses. It includes every `#check` and the actual instances found by all nine `#synth` commands. The [audit script](../../scripts/audit_egno.py) resolves each name in the original imports and namespace context, elaborates compound expressions and runs Lean’s `#print axioms`. It checks registry links, statuses and declaration lists against the readers and fails on errors, missing reports or additional axioms. The [adapter tests](../../Tests/EGNOAdapters.lean) and the additional clients listed above exercise the declarations directly. A clean dependency report does not establish that a type matches the book. That judgment is recorded below.
 
 | Reported axiom set | Checks |
 |:--|--:|
@@ -758,7 +755,7 @@ The [axiom ledger](Axioms.tsv) contains **3781 checks** across all nine readers,
 | `Quot.sound` | 6 |
 | `Quot.sound, propext` | 117 |
 | `Classical.choice, propext` | 2 |
-| `Classical.choice, Quot.sound, propext` | 3550 |
+| `Classical.choice, Quot.sound, propext` | 3551 |
 
 ## Chapter 1
 
@@ -1117,7 +1114,7 @@ The [axiom ledger](Axioms.tsv) contains **3781 checks** across all nine readers,
 | [8.21.5](Reading/Chapter08.lean#L1290)<br>Theorem, p. 246 | The centralizer dimension formula for Frobenius–Perron dimensions is FPdim(D)FPdim(D′) = FPdim(C)FPdim(D∩C′). | Fully proved | `ClosedSimpleClasses.fpDim_mul_centralizer` | The intersection term is retained for a possibly degenerate ambient category. | — |
 | [8.21.6](Reading/Chapter08.lean#L1295)<br>Lemma, p. 246 | The FP dimensions of two commuting fusion subcategories multiply to the FP dimensions of their join and intersection. | Fully proved | `ClosedSimpleClasses.CommutesOnSimples`<br>`ClosedSimpleClasses.fpDim_mul_eq_sup_mul_inf_of_commute` | The only commutation hypothesis is an isomorphism X⊗Y ≅ Y⊗X for each supported cross-pair of simples. The proof uses regular elements and does not impose a braiding. | — |
 | [8.21.7](Reading/Chapter08.lean#L1301)<br>Corollary, p. 247 | In the nondegenerate case FPdim(D)FPdim(D′) = FPdim(C). | Fully proved | `ClosedSimpleClasses.fpDim_mul_centralizer_of_ambient_nondegenerate` | Triviality of the ambient Müger center removes the intersection factor. | — |
-| [8.22.1](Reading/Chapter08.lean#L1307)<br>Lemma, p. 247 | Scalar-monodromy sectors multiply and dualize by the group law and grade their additive closure. | Partially proved | `ScalarMonodromy.tensor_right`<br>`ScalarMonodromy.dual_right`<br>`ScalarMonodromy.of_isZero_left`<br>`scalarMonodromyClasses`<br>`scalarMonodromyGrading`<br>`exists_scalarMonodromyGrading_iff` | The closure is a fusion subcategory. The designated grading exists if and only if the fixed object is nonzero. For X = 0 the unit belongs to every sector, disproving the unrestricted direct-sum assertion. | False as printed |
+| [8.22.1](Reading/Chapter08.lean#L1307)<br>Lemma, p. 247 | For nonzero X, scalar-monodromy sectors multiply under tensor products, invert under duality and grade their fusion subcategory. | Fully proved | `ScalarMonodromy.tensor_right`<br>`ScalarMonodromy.dual_right`<br>`scalarMonodromyClasses`<br>`scalarMonodromyGrading`<br>`exists_scalarMonodromyGrading` | The corrected statement adds X ≠ 0 for (iii). The grading has exactly the prescribed components. CatLib also proves necessity alongside Remark 8.22.2. Parts (i) and (ii) hold for all X. | — |
 | [8.22.5](Reading/Chapter08.lean#L1334)<br>Proposition, p. 248 | For simples X and Y, scalar double braiding is equivalent to X centralizing Y⊗Y* and to X⊗X* centralizing Y. | Fully proved | `hasScalarDoubleBraiding_iff_centralizes_tensor_dual`<br>`ProjectivelyCentralizes.symm`<br>`projectivelyCentralizes_iff_centralizes_adjoint` | All three conditions are compared under the stated hypotheses via duality and the simple-object scalar endomorphism theorem. | — |
 | [8.22.6](Reading/Chapter08.lean#L1340)<br>Proposition, p. 248 | The projective centralizer of K is (K_ad)′ and is the commutator of K′. | Fully proved | `braidedCentralizer_adjoint_eq_projective`<br>`braidedCentralizer_adjoint_eq_commutator` | Equalities of object properties of the full fusion subcategories, using their simple constituents. | — |
 | [8.22.7](Reading/Chapter08.lean#L1345)<br>Corollary, p. 248 | The adjoint of K′ is contained in the centralizer of the commutator of K, with equality for nondegenerate C. | Fully proved | `adjoint_centralizer_le_centralizer_commutator`<br>`adjoint_centralizer_eq_centralizer_commutator` | General inclusion from the preceding centralizer identities. The reverse inclusion uses double centralization in characteristic zero. | — |

@@ -3,11 +3,11 @@ module
 public import CatLib.FusionCategory.Grading.MonodromyGrading
 public import CatLib.FusionCategory.GradedComponents
 
-/-! # When the scalar-monodromy sum is direct
+/-! # The scalar-monodromy grading for a nonzero object
 
-EGNO 8.22.1(iii) allows a zero fixed object. Then the scalar sectors
-all contain the unit. The fusion subcategory still exists, but the
-specified sectors cannot be the components of a grading.
+For a nonzero fixed object, the scalar sectors grade their fusion subcategory
+as in EGNO 8.22.1(iii). The converse explains the hypothesis. If the fixed
+object is zero, every sector contains the unit.
 -/
 
 @[expose] public section
@@ -21,7 +21,19 @@ variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
     [BraidedFusionCategory k C] [Fintype (SimpleClass C)]
 local notation "S" X => scalarMonodromyClasses (k := k) X
 
-/-- The specified components form a grading exactly for nonzero X. -/
+/-- EGNO 8.22.1(iii), with the hypothesis that `X` is nonzero.
+The degree-`r` component consists of the objects whose double braiding
+with `X` is multiplication by `r`. -/
+theorem exists_scalarMonodromyGrading (X : C) (hx : ¬ IsZero X) :
+    letI := (S X).fusionCategory
+    letI := Fintype.ofEquiv {i // (S X).mem i} (S X).simpleEquiv.symm
+    ∃ γ : FusionGrading k (S X).Category kˣ,
+      ∀ r Y, γ.component k _ r Y ↔ ScalarMonodromy r X Y.obj := by
+  let := (S X).fusionCategory
+  let := Fintype.ofEquiv {i // (S X).mem i} (S X).simpleEquiv.symm
+  exact ⟨scalarMonodromyGrading X hx, scalarMonodromyGrading_component X hx⟩
+
+/-- The specified components form a grading exactly for nonzero `X`. -/
 theorem exists_scalarMonodromyGrading_iff (X : C) :
     letI := (S X).fusionCategory
     letI := Fintype.ofEquiv {i // (S X).mem i} (S X).simpleEquiv.symm
@@ -38,6 +50,6 @@ theorem exists_scalarMonodromyGrading_iff (X : C) :
     have he : γ.degree i = r := (γ.component_simple_rep r i).mp
       ((spec r i.rep).mpr (ScalarMonodromy.of_isZero_left r hx _))
     exact hx'.2 (congrArg Units.val he.symm)
-  · exact fun hx => ⟨scalarMonodromyGrading X hx, scalarMonodromyGrading_component X hx⟩
+  · exact exists_scalarMonodromyGrading (k := k) X
 
 end CatLib
