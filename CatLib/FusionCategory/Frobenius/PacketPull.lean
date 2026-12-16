@@ -77,17 +77,17 @@ theorem packetPull_face (e : orderedMoving r a S = orderedMoving r 1 T)
     rfl
   exact ⟨g,fun x hx => eq.le ⟨_,hx,rfl⟩⟩
 
-theorem WindowWitness.pull_pattern {B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)}
-    [FiniteDimensional ℂ B] {β : cocycles₁ B} {x : S → B} (w : WindowWitness B β x)
-    (size : S.card = 6) (dim : Module.finrank ℂ B = 6)
-    (ok : T ⊆ Finset.Icc 1 n) (sz : T.card = 6)
-    (e : orderedMoving r a S = orderedMoving r 1 T) : SixPattern (B.ρ.comp (packetPull e)) := by
+theorem WindowWitness.pull_witness {B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)}
+    {β : cocycles₁ B} {x : S → B} (w : WindowWitness B β x)
+    (ok : T ⊆ Finset.Icc 1 n) (sz : T.card = S.card)
+    (e : orderedMoving r a S = orderedMoving r 1 T) :
+    ∃ y, WindowWitness (pull B (packetPull e)) (restrict β (packetPull e)) y := by
+  have := w.size
   let φ := packetPull e
   let C := pull B φ
-  let : FiniteDimensional ℂ C := inferInstanceAs (FiniteDimensional ℂ B)
   let b : cocycles₁ C := restrict β φ
   have loc (f : OrderedFace n T) : TrivialAlong b (f.cut r).subtype := by
-    obtain ⟨g,hg⟩ := packetPull_face e (size.trans sz.symm) f
+    obtain ⟨g,hg⟩ := packetPull_face e sz.symm f
     obtain ⟨z,hz⟩ := w.localize g
     exact ⟨z,fun y => hz ⟨_,hg _ y.property⟩⟩
   have bad : H1π C b ≠ 0 := by
@@ -100,6 +100,15 @@ theorem WindowWitness.pull_pattern {B : Rep.{0} ℂ (orderedMoving (n := n) r 1 
   choose y hy using omitted C b ok (show 5 ≤ T.card by omega) loc
   have W : WindowWitness C b y :=
     ⟨w.level,ok,by omega,simple_precomp w.irr (packetPull_onto e),loc,bad,hy⟩
+  exact ⟨y,W⟩
+
+theorem WindowWitness.pull_pattern {B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)}
+    [FiniteDimensional ℂ B] {β : cocycles₁ B} {x : S → B} (w : WindowWitness B β x)
+    (size : S.card = 6) (dim : Module.finrank ℂ B = 6)
+    (ok : T ⊆ Finset.Icc 1 n) (sz : T.card = 6)
+    (e : orderedMoving r a S = orderedMoving r 1 T) : SixPattern (B.ρ.comp (packetPull e)) := by
+  let : FiniteDimensional ℂ (pull B (packetPull e)) := inferInstanceAs (FiniteDimensional ℂ B)
+  obtain ⟨_,W⟩ := w.pull_witness ok (sz.trans size.symm) e
   exact W.six_pattern sz dim
 
 end Chord
