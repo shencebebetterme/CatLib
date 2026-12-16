@@ -87,11 +87,12 @@ private theorem unit_scalar (z : μ) :
   intro hc
   exact id_nonzero U (by rw [← v.hom_inv_id, hv, hc, zero_smul, Limits.zero_comp])
 
-/-- If the scalar at the chosen root is an `N`-th root of unity, restriction
-of the pivot descends through the sphericalization. -/
-theorem descend_or_dvd {r : ℕ} (hN : N = 2 ^ r) (m : ℕ)
-    (hm : ∀ i, pivotalSlope ℂ p i ^ m = 1) :
-    (BalancedCover.component (restrict p) (signObject C)).hom = (doubleDualUnit (C := C)).hom ∨ 2 ^ r ∣ m := by
+/-- A bound on the slope order bounds the scalar of a pivot on a root
+of the sign. The sign component is the `N`-th power of this scalar. -/
+theorem sign_component_of_slope (m : ℕ) (hm : ∀ i, pivotalSlope ℂ p i ^ m = 1) :
+    ∃ c : ℂ, c ^ (2 * m) = 1 ∧ c ^ (2 * N) = 1 ∧
+      (BalancedCover.component (restrict p) (signObject C)).hom =
+        c ^ N • (doubleDualUnit (C := C)).hom := by
   let : Simple U := FusionCategory.simpleUnit ℂ
   obtain ⟨a,ha⟩ := IsAlgClosed.exists_pow_nat_eq (-1 : ℂ) (NeZero.pos N)
   have ha' : a ^ (2 * N) = 1 := by rw [mul_comm, pow_mul, ha]; norm_num
@@ -102,9 +103,6 @@ theorem descend_or_dvd {r : ℕ} (hN : N = 2 ^ r) (m : ℕ)
   have h' : (component p (uniform z U)).hom = c • (j).hom.app (uniform z U).obj :=
     h.trans (congrArg (c • ·) BalancedCover.comparison_unit.symm)
   rw [ratio_of_component _ _ _ hn h', inv_pow, inv_eq_one, ← pow_mul] at hp
-  by_cases he : c ^ N = 1
-  · exact Or.inl ((sign_component p z ha c h).trans (by rw [he, one_smul]))
-  right
   have hs : c ^ (2 * N) = 1 := by
     have u : z ^ (2 * N) = z ^ 0 := by
       rw [pow_zero]
@@ -114,6 +112,17 @@ theorem descend_or_dvd {r : ℕ} (hN : N = 2 ^ r) (m : ℕ)
     have nz : (doubleDualUnit (C := C)).hom ≠ 0 := fun hz =>
       id_nonzero U (by rw [← doubleDualUnit.hom_inv_id, hz, Limits.zero_comp])
     exact smul_left_injective ℂ nz e.symm
+  exact ⟨c, hp, hs, sign_component p z ha c h⟩
+
+/-- If the scalar at the chosen root is an `N`-th root of unity, restriction
+of the pivot descends through the sphericalization. -/
+theorem descend_or_dvd {r : ℕ} (hN : N = 2 ^ r) (m : ℕ)
+    (hm : ∀ i, pivotalSlope ℂ p i ^ m = 1) :
+    (BalancedCover.component (restrict p) (signObject C)).hom = (doubleDualUnit (C := C)).hom ∨ 2 ^ r ∣ m := by
+  obtain ⟨c,hp,hs,sc⟩ := sign_component_of_slope p m hm
+  by_cases he : c ^ N = 1
+  · exact Or.inl (sc.trans (by rw [he, one_smul]))
+  right
   have div := orderOf_dvd_of_pow_eq_one hs
   rw [hN, ← pow_succ'] at div
   obtain ⟨k,hk,ek⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp div

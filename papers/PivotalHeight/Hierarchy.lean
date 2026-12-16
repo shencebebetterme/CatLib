@@ -1,7 +1,8 @@
 module
 
 public import papers.PivotalHeight.Basic
-public import CatLib.FusionCategory.Sphericalization.RootHeight
+public import CatLib.FusionCategory.Sphericalization.RootFormula
+public import CatLib.FusionCategory.Sphericalization.RootTower
 public import papers.PivotalAndSpherical.Symplectic
 
 /-! # Theorem B, the root tower and strict hierarchy -/
@@ -10,6 +11,12 @@ public import papers.PivotalAndSpherical.Symplectic
 noncomputable section
 namespace CatLib.PivotalHeight
 open CategoryTheory
+
+/-- Proposition 4.1 for every positive index, including odd indices. -/
+theorem proposition_4_1 (C : Type*) [Category* C] [FusionCategory ℂ C]
+    [Fintype (SimpleClass C)] (N : ℕ) [NeZero N] :
+    pivotalHeight (RootCover.Cover C N) = min (pivotalHeight C) (N.factorization 2 : ℕ∞) :=
+  RootCover.height_eq_min C N
 
 /-- The universal height and rank formulas, without a rank assumption on the input. -/
 theorem theorem_B {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
