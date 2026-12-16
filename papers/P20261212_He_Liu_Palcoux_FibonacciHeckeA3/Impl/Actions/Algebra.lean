@@ -138,11 +138,11 @@ theorem Model.rank_of_diagonal (r : Model) (irr : IsIndecomposableSemisimpleActi
 end Action
 
 include unit sd fusion in
-/-- Any separable multiplication on the internal end of row `r` gives a
-category of right modules with precisely the listed three generator matrices. -/
-theorem Model.action_of_algebra (r : Model) (A : Mon C) (sep : IsSeparableAlgebraObject A.X)
+/-- The root can be chosen to represent the regular right module. -/
+theorem Model.pointed_action_of_algebra (r : Model) (A : Mon C) (sep : IsSeparableAlgebraObject A.X)
     (obj : ∀ i, Module.finrank k ((e i).rep ⟶ A.X) = r.profile i) :
-    ∃ f : Fin r.rank ≃ SimpleClass (RightModules A.X), ∀ c i j,
+    ∃ f : Fin r.rank ≃ SimpleClass (RightModules A.X),
+      Nonempty ((f r.root).rep ≅ RightModules.regular A.X) ∧ ∀ c i j,
       moduleActionMatrix k (e (generator c)).rep (f i) (f j) = (r.triple.N c i j : ℤ) := by
   let := RightModules.finiteAbelian k A
   let := SimpleClass.fintype k (RightModules A.X)
@@ -154,8 +154,8 @@ theorem Model.action_of_algebra (r : Model) (A : Mon C) (sep : IsSeparableAlgebr
   let : Simple S := RightModules.simple_regular_of_finrank_one k A.X (ss _) conn
   let m := SimpleClass.of S
   suffices ∀ i, Module.finrank k (m.rep ⟶ (e i).rep ⊙ₗ m.rep) = r.profile i by
-    obtain ⟨f, _, hf⟩ := Model.action_of_diagonal k e unit sd fusion ss r irr m this
-    exact ⟨f, hf⟩
+    obtain ⟨f, root, hf⟩ := Model.action_of_diagonal k e unit sd fusion ss r irr m this
+    exact ⟨f, ⟨eqToIso (congrArg SimpleClass.rep root) ≪≫ SimpleClass.repOfIso S⟩, hf⟩
   intro i
   let X := (e i).rep
   have adj : Module.finrank k (X ⊙ₗ S ⟶ S) = Module.finrank k (X ⟶ A.X) :=
@@ -163,6 +163,16 @@ theorem Model.action_of_algebra (r : Model) (A : Mon C) (sep : IsSeparableAlgebr
   rw [(ss _).finrank_simple_swap k m]
   exact (Linear.homCongr k ((actionLeft _ X).mapIso (SimpleClass.repOfIso S))
     (SimpleClass.repOfIso S)).finrank_eq.trans (adj.trans (obj i))
+
+include unit sd fusion in
+/-- Any separable multiplication on the internal end of row `r` gives a
+category of right modules with precisely the listed three generator matrices. -/
+theorem Model.action_of_algebra (r : Model) (A : Mon C) (sep : IsSeparableAlgebraObject A.X)
+    (obj : ∀ i, Module.finrank k ((e i).rep ⟶ A.X) = r.profile i) :
+    ∃ f : Fin r.rank ≃ SimpleClass (RightModules A.X), ∀ c i j,
+      moduleActionMatrix k (e (generator c)).rep (f i) (f j) = (r.triple.N c i j : ℤ) := by
+  obtain ⟨f, _, hf⟩ := r.pointed_action_of_algebra k e unit sd fusion A sep obj
+  exact ⟨f, hf⟩
 
 include unit sd fusion in
 /-- Any separable multiplication on the internal end of row `r` gives a

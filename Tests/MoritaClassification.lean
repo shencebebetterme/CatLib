@@ -7,6 +7,35 @@ open scoped goldenRatio TensorProduct
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 
+-- Nesting of the carriers can fail to give any algebra map.
+section
+open Actions
+example : (∀ i, Model.r16.profile i ≤ Model.r8.profile i) ∧ ¬ Model.r16.CanEmbed .r8 := by
+  unfold Model.CanEmbed
+  decide +kernel
+
+example {C : Type} [Category.{0} C] [FusionCategory ℂ C] (H : HeckeRules C)
+    (h : HeckeCenter C) (A B : Mon C)
+    (sa : IsSeparableAlgebraObject A.X) (sb : IsSeparableAlgebraObject B.X)
+    (oa : GoldenRatio.HasMultiplicities H.e Model.r16.profile A.X)
+    (ob : GoldenRatio.HasMultiplicities H.e Model.r8.profile B.X) : IsEmpty (A ⟶ B) := by
+  have no : ¬ Model.r16.CanEmbed .r8 := by unfold Model.CanEmbed; decide
+  exact ⟨fun f => no ((h.profile_maps H .r16 .r8 A B sa sb oa ob (by decide)).2.mp ⟨f⟩)⟩
+
+example {C : Type} [Category.{0} C] [FusionCategory ℂ C] (H : HeckeRules C)
+    (h : HeckeCenter C) (A B : Mon C)
+    (sa : IsSeparableAlgebraObject A.X) (sb : IsSeparableAlgebraObject B.X)
+    (oa : GoldenRatio.HasMultiplicities H.e Model.r8'.profile A.X)
+    (ob : GoldenRatio.HasMultiplicities H.e Model.r2.profile B.X) : Nat.card (A ⟶ B) = 1 := by
+  obtain ⟨sub, iff⟩ := h.profile_maps H .r8' .r2 A B sa sb oa ob (by decide)
+  exact Nat.card_eq_one_iff_unique.mpr ⟨sub, iff.mpr (by unfold Model.CanEmbed; decide)⟩
+
+-- A width-six factor has two roots. At width ten none is possible.
+example : Model.EightBounds.Allowed 6 2 ∧ ¬ Model.EightBounds.Allowed 10 1 := by
+  unfold Model.EightBounds.Allowed
+  decide
+end
+
 -- The two rank-seven candidates have different representation degrees.
 example {v : Fin 29 → ℕ} (h : IsFixed v) (seven : dualRank v = 7) :
     (heckeRank v = 2 ∧ v 2 = 2) ∨ (heckeRank v = 10 ∧ v 2 = 1) := by
@@ -395,3 +424,53 @@ end
 #print axioms Traces.trace_values
 #print axioms Traces.rotation
 #print axioms Traces.etale_iff
+
+-- Mixed Grams, maps of algebras and trace classification.
+#print axioms Principal.pairingTrace_iff
+#print axioms Principal.pairingTrace_values
+#print axioms Classification.pairingTrace_iff
+#print axioms Classification.pairingTrace_values
+#print axioms MixedGram.homActionEquiv
+#print axioms MixedGram.hom_columns
+#print axioms MixedGram.hom_bound
+#print axioms MixedGram.regular_hom_factor
+#print axioms MixedGram.regular_iso_factor
+#print axioms Actions.Model.unique_iso_large
+#print axioms Actions.Model.factor_exists_eight_iff
+#print axioms Actions.Model.iso_count_eight
+#print axioms Actions.Model.iso_iff_eight
+#print axioms HeckeCenter.unique_iso
+#print axioms HeckeCenter.profile_maps
+#print axioms HeckeCenter.profile_endomorphism
+#print axioms IntegralGram.unitColumn_bound
+#print axioms IntegralGram.unitColumn_count_of_neighbors
+#print axioms IntegralGram.extract_signed
+#print axioms IntegralGram.extract_orthonormal
+#print axioms IntegralGram.complete_of_residual
+#print axioms IntegralGram.equiv_of_divisible
+#print axioms IntegralGram.card_of_unit_column
+#print axioms MixedGram.mono_of_connected
+#print axioms MixedGram.multiplicity_le
+#print axioms MixedGram.isoHomEquiv
+#print axioms MixedGram.action_eq_of_iso
+#print axioms MixedGram.action_columns
+#print axioms MixedGram.hom_factor
+#print axioms MixedGram.regular_end_iso
+#print axioms MixedGram.regular_indexed_hom_factor
+#print axioms Actions.Model.pointed_action_of_algebra
+#print axioms Actions.Model.EightBounds.classify
+#print axioms Actions.Model.root_column_eight_iff
+#print axioms Actions.Model.factor_equiv_eight_iff
+#print axioms Actions.Model.unique_factor_eight
+#print axioms Actions.Model.seven_inequivalent
+#print axioms Actions.Model.large_bounds
+#print axioms Actions.Model.hom_factor
+#print axioms Actions.Model.small_hom_count
+#print axioms Actions.Model.two_count
+#print axioms Actions.Model.no_ten_four
+#print axioms Actions.Model.no_ten_small
+#print axioms Actions.Model.width_of_sixteen_eight_root
+#print axioms HeckeCenter.width_of_profiles
+#print axioms HeckeCenter.eight_width
+#print axioms Principal.traceClassification
+#print axioms HeckeCenter.trace_dual

@@ -3,6 +3,7 @@ module
 public import CatLib.LinearAlgebra.CliffordPairing
 public import CatLib.LinearAlgebra.GramColumns
 public import CatLib.LinearAlgebra.GramExtraction
+public import CatLib.LinearAlgebra.GramNeighbors
 public import CatLib.LinearAlgebra.IntegralGram
 public import CatLib.LinearAlgebra.LagrangianSum
 public import CatLib.LinearAlgebra.LagrangianLift

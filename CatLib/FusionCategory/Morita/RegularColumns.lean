@@ -72,14 +72,11 @@ theorem regular_hom_factor :
   exact ⟨M, pos, eq, dom, ⟨(Iso.homCongr (Iso.refl A) b).trans e⟩⟩
 
 include conn u gram sa sb in
-/-- A version indexed by the mixed rank, suitable for finite Gram tests.
-The root count equals the number of algebra isomorphisms when the
-source is also connected and the two carriers agree. -/
-theorem regular_iso_factor
-    (ca : Module.finrank k (𝟙_ C ⟶ A.X) = 1) (same : A.X ≅ B.X) :
+/-- A version indexed by the mixed rank, suitable for finite Gram tests. -/
+theorem regular_indexed_hom_factor :
     ∃ M : Matrix I (Fin (Nat.card (SimpleClass (LeftActionModules (RightModules B.X) A.X)))) ℤ,
       (∀ i j, 0 ≤ M i j) ∧ M * Mᵀ = G ∧ (∀ j, ∃ i, M i j ≠ 0) ∧
-      Nonempty ((A ≅ B) ≃ {j // IsUnitColumn M r j}) := by
+      Nonempty ((A ⟶ B) ≃ {j // IsUnitColumn M r j}) := by
   let := RightModules.finiteAbelian k B
   let : PreservesFiniteColimits (actionLeft (RightModules B.X) A.X) :=
     (actionLeft_exact A.X).2
@@ -96,6 +93,18 @@ theorem regular_iso_factor
     rfl
   · have iff (j : J) : IsUnitColumn M r j ↔ IsUnitColumn M' r (t j) := by
       simp only [IsUnitColumn, M', Matrix.of_apply, Equiv.symm_apply_apply]
-    exact ⟨((isoHomEquiv k A B sa ca same).trans e).trans (t.subtypeEquiv iff)⟩
+    exact ⟨e.trans (t.subtypeEquiv iff)⟩
+
+include conn u gram sa sb in
+/-- A version indexed by the mixed rank, suitable for finite Gram tests.
+The root count equals the number of algebra isomorphisms when the
+source is also connected and the two carriers agree. -/
+theorem regular_iso_factor
+    (ca : Module.finrank k (𝟙_ C ⟶ A.X) = 1) (same : A.X ≅ B.X) :
+    ∃ M : Matrix I (Fin (Nat.card (SimpleClass (LeftActionModules (RightModules B.X) A.X)))) ℤ,
+      (∀ i j, 0 ≤ M i j) ∧ M * Mᵀ = G ∧ (∀ j, ∃ i, M i j ≠ 0) ∧
+      Nonempty ((A ≅ B) ≃ {j // IsUnitColumn M r j}) := by
+  obtain ⟨M, pos, eq, dom, ⟨e⟩⟩ := regular_indexed_hom_factor k B sb conn g r u A sa G gram
+  exact ⟨M, pos, eq, dom, ⟨(isoHomEquiv k A B sa ca same).trans e⟩⟩
 
 end CatLib.MixedGram

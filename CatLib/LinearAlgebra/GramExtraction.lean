@@ -1,6 +1,7 @@
 module
 
-public import CatLib.LinearAlgebra.IntegralGram
+public import CatLib.LinearAlgebra.GramColumns
+import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 
@@ -189,5 +190,29 @@ theorem equiv_of_divisible (F : Matrix ι ν ℤ) (H : Matrix ι κ ℤ) (R : Ma
     have row : C i ⬝ᵥ C i = 0 := congrArg (fun m => m i i) zero
     exact ne (congrFun (dotProduct_self_eq_zero.mp row) ⟨j, outside⟩)
   exact ⟨Equiv.ofBijective e ⟨e.injective, onto⟩, eq⟩
+
+/-- If deleting a unit column leaves the Gram of a split integral factor
+`H`, then the original width is `Fintype.card K + 1`, where `K` indexes
+the columns of `H`. No sign hypothesis is necessary. -/
+theorem card_of_unit_column {I J K : Type*} [Fintype I] [Fintype J] [Fintype K]
+    [DecidableEq I] [DecidableEq K] (F : Matrix I J ℤ) (H : Matrix I K ℤ)
+    (R : Matrix K I ℤ) (r : I) (j : J) (unit : IsUnitColumn F r j)
+    (gram : ∀ i k, (F * Fᵀ) i k =
+      (if i = r then 1 else 0) * (if k = r then 1 else 0) + (H * Hᵀ) i k)
+    (left : R * H = 1) (dom : ∀ j, ∃ i, F i j ≠ 0) :
+    Fintype.card J = Fintype.card K + 1 := by
+  classical
+  let G : Matrix I {l // l ≠ j} ℤ := Matrix.of fun i l => F i l.val
+  have eq : G * Gᵀ = H * Hᵀ := by
+    ext i k
+    have h := gram i k
+    rw [Matrix.mul_apply, Fintype.sum_eq_add_sum_subtype_ne _ j, Matrix.transpose_apply,
+      unit i, unit k] at h
+    exact add_left_cancel h
+  have c := card G H R eq left (fun l => dom l.val)
+  have d : Fintype.card {l : J // l ≠ j} = Fintype.card J - 1 := by
+    simp
+  have pos := Fintype.card_pos_iff.mpr (Nonempty.intro j)
+  omega
 
 end CatLib.IntegralGram

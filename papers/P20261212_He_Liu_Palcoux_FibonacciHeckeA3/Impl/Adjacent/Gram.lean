@@ -2,7 +2,7 @@ module
 
 public import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Impl.Adjacent.Basic
 public import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Impl.MinimumAlgebra
-public import CatLib.TensorCategory.Module.BimodulePresentation
+public import CatLib.FusionCategory.Morita.ActionColumns
 
 /-! # Left-module Gram matrices on a second action
 
@@ -34,33 +34,8 @@ theorem left_gram_factor {I : Type*} (g : I → SimpleClass N) (A : Mon C)
     let _ := SimpleClass.fintype ℂ (LeftActionModules N A.X)
     ∃ F : Matrix I (SimpleClass (LeftActionModules N A.X)) ℤ,
       (∀ i j, (F * Fᵀ) i j = moduleActionMatrix ℂ A.X (g i) (g j)) ∧
-      ∀ i j, F i j = (Module.finrank ℂ ((g i).rep ⟶ j.rep.A) : ℤ) := by
-  let : PreservesFiniteColimits (actionLeft N A.X) := (actionLeft_exact A.X).2
-  let := LeftActionModules.finiteAbelian ℂ A.X sep ss
-  let := SimpleClass.fintype ℂ (LeftActionModules N A.X)
-  let sem := LeftActionModules.semisimple N A.X ℂ sep ss
-  let T := leftActionMonad N A.X
-  let L (i : I) := T.free.obj (g i).rep
-  let F : Matrix I (SimpleClass (LeftActionModules N A.X)) ℤ := Matrix.of fun i j =>
-    (Module.finrank ℂ (j.rep ⟶ L i) : ℤ)
-  refine ⟨F, ?_, ?_⟩
-  · intro i j
-    have adj : Module.finrank ℂ (L i ⟶ L j) =
-        Module.finrank ℂ ((g i).rep ⟶ A.X ⊙ₗ (g j).rep) :=
-      (LinearAdjunction.homEquiv ℂ T.adj (g i).rep (L j)).finrank_eq.symm
-    unfold moduleActionMatrix
-    rw [← adj, Matrix.mul_apply]
-    have eq := (sem (L j)).finrank_map_sum ℂ (𝟭 _) (L i)
-    simp only [Functor.id_obj] at eq
-    rw [eq, Nat.cast_sum]
-    apply Finset.sum_congr rfl
-    intro a _
-    simp only [F, Matrix.of_apply, transpose_apply, Nat.cast_mul,
-      (sem (L i)).finrank_simple_swap ℂ a, mul_comm]
-  · intro i j
-    change (Module.finrank ℂ (j.rep ⟶ L i) : ℤ) = _
-    rw [(sem (L i)).finrank_simple_swap ℂ j]
-    exact congrArg Nat.cast (LinearAdjunction.homEquiv ℂ T.adj (g i).rep j.rep).finrank_eq.symm
+      ∀ i j, F i j = (Module.finrank ℂ ((g i).rep ⟶ j.rep.A) : ℤ) :=
+  MixedGram.left_gram_factor ℂ ss g A sep
 
 /-- Test the incidence matrix of the left action over a small finite type. -/
 def Model.ForcesRoot (r : Model) : Prop :=
@@ -94,16 +69,7 @@ theorem Model.action_on_root (r : Model) (g : Fin r.rank ≃ SimpleClass N)
   obtain ⟨F, eq, obj⟩ := left_gram_factor ss g A sep
   have pos (i j) : 0 ≤ F i j := by rw [obj]; exact Int.natCast_nonneg _
   obtain ⟨j, hj⟩ := force.apply F pos (by ext i j; exact (eq i j).trans (gram i j))
-  let : Finite (SimpleClass N) := FiniteAbelianCategory.finite_simples (k := ℂ)
-  have mult (i : SimpleClass N) : Module.finrank ℂ (i.rep ⟶ j.rep.A) =
-      Module.finrank ℂ (i.rep ⟶ (g r.root).rep) := by
-    obtain ⟨a, rfl⟩ := g.surjective i
-    apply Nat.cast_injective (R := ℤ)
-    rw [← obj, hj, simpleClass_hom_finrank]
-    simp
-  let u := (ss j.rep.A).isoOfHomDimensions ℂ (ss _) mult
-  let := LeftActionModules.action j.rep
-  let : IsMonHom (Iso.refl A.X).hom := inferInstanceAs (IsMonHom (𝟙 A.X))
-  exact ⟨ModObj.ofIso (Iso.refl A.X) u⟩
+  obtain ⟨t⟩ := MixedGram.action_columns ℂ ss g r.root A F obj
+  exact ⟨t.symm ⟨j, hj⟩⟩
 
 end CatLib.MoritaClassification.Actions

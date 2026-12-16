@@ -85,11 +85,12 @@ end Action
 
 variable (k : Type*) [Field k] {C : Type*} [Category* C] [FusionCategory k C]
 
-/-- Equal carriers suffice for invertibility of an algebra map from a
-connected separable algebra. No braiding or commutativity is required. -/
-theorem isIso_of_same_carrier (A B : Mon C)
+/-- Every algebra map from a connected separable algebra to a connected
+algebra is monic on carriers. Its kernel as a right `A`-module is zero
+by simplicity of the regular module and preservation of the unit. -/
+theorem mono_of_connected (A B : Mon C)
     (sep : IsSeparableAlgebraObject A.X) (conn : Module.finrank k (𝟙_ C ⟶ A.X) = 1)
-    (e : A.X ≅ B.X) (f : A.X ⟶ B.X) [IsMonHom f] : IsIso f := by
+    (cb : Module.finrank k (𝟙_ C ⟶ B.X) = 1) (f : A.X ⟶ B.X) [IsMonHom f] : Mono f := by
   let R := RightModules.regular A.X
   let : Simple R := RightModules.simple_regular_of_finrank_one k A.X
     (RightModules.semisimple_of_fusion k sep _) conn
@@ -105,10 +106,28 @@ theorem isIso_of_same_carrier (A B : Mon C)
     have zero : IsZero B.X := by
       apply IsZero.of_epi_eq_zero (λ_ B.X).hom
       rw [← MonObj.one_mul, ← u, MonoidalPreadditive.zero_whiskerRight, zero_comp]
-    let : Subsingleton (𝟙_ C ⟶ A.X) := ⟨fun a b => (zero.of_iso e).eq_of_tgt a b⟩
-    exact Nat.zero_ne_one ((Module.finrank_zero_of_subsingleton (R := k)).symm.trans conn)
+    let : Subsingleton (𝟙_ C ⟶ B.X) := ⟨fun a b => zero.eq_of_tgt a b⟩
+    exact Nat.zero_ne_one ((Module.finrank_zero_of_subsingleton (R := k)).symm.trans cb)
   let := mono_of_nonzero_from_simple ng
-  let : Mono f := inferInstanceAs (Mono ((rightModuleMonad A.X).forget.map g))
+  exact inferInstanceAs (Mono ((rightModuleMonad A.X).forget.map g))
+
+/-- Postcomposition by an algebra map embeds `Hom(X, A.X)` into
+`Hom(X, B.X)`. In particular, every simple multiplicity is monotone. -/
+theorem multiplicity_le (A B : Mon C)
+    (sep : IsSeparableAlgebraObject A.X) (conn : Module.finrank k (𝟙_ C ⟶ A.X) = 1)
+    (cb : Module.finrank k (𝟙_ C ⟶ B.X) = 1) (f : A ⟶ B) (X : C) :
+    Module.finrank k (X ⟶ A.X) ≤ Module.finrank k (X ⟶ B.X) := by
+  let := mono_of_connected k A B sep conn cb f.hom
+  exact LinearMap.finrank_le_finrank_of_injective (f := Linear.rightComp k X f.hom)
+    fun _ _ h => (cancel_mono f.hom).mp h
+
+/-- Equal carriers suffice for invertibility of an algebra map from a
+connected separable algebra. No braiding or commutativity is required. -/
+theorem isIso_of_same_carrier (A B : Mon C)
+    (sep : IsSeparableAlgebraObject A.X) (conn : Module.finrank k (𝟙_ C ⟶ A.X) = 1)
+    (e : A.X ≅ B.X) (f : A.X ⟶ B.X) [IsMonHom f] : IsIso f := by
+  have cb := (Linear.homCongr k (Iso.refl (𝟙_ C)) e).finrank_eq.symm.trans conn
+  let := mono_of_connected k A B sep conn cb f
   let := (LocallyFinite.finite_length (k := k) A.X).isIso_of_mono (f ≫ e.inv)
   exact (isIso_comp_right_iff f e.inv).mp inferInstance
 

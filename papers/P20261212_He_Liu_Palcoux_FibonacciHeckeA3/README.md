@@ -69,6 +69,29 @@ For [rank ten](Impl/RankTen/MixedGram.lean) and [rank sixteen](Impl/Adjacent/Six
 
 CatLib's general [`range_dualClass`](../../CatLib/FusionCategory/Finiteness/MoritaClasses.lean) identifies the image of the dual construction with the full Morita class, formed as a set of tensor equivalence classes. Precomposing the module action with a tensor autoequivalence preserves this image pointwise.
 
+## Counting maps between profile algebras
+
+[The map criterion](Impl/ProfileMaps.lean) compares algebras on **different** carriers. Under `HeckeRules` and `HeckeCenter`, take any two separable algebras with the indicated profiles. For the seven source profiles below, `HeckeCenter.profile_maps` proves that every unital map is unique when it exists. Each entry denotes a profile of the category of right modules.
+
+| Source | Targets admitting a map |
+|---|---|
+| 8 | 8, 2 |
+| 8′ | 8′, 2 |
+| 10 | 10 |
+| 12 | 12, 2, 4, 6 if realized |
+| 16 | 16, 4 |
+| 16′ | 16′, 4 |
+| 24 | Every realized profile |
+
+The rank-six target is a conditional case in this test. The full classification excludes it. Repeated ranks keep the two endpoint markings separate. In particular every algebra endomorphism in the seven source profiles is the identity. This concerns actual maps of algebras. Invertible objects of the dual can also move the chosen root.
+
+* [Action columns](../../CatLib/FusionCategory/Morita/ActionColumns.lean) identify algebra homomorphisms into an internal end with individual unit columns by Schur's lemma. [The regular module](../../CatLib/FusionCategory/Morita/RegularColumns.lean) turns this into a count of maps between arbitrary connected separable algebras.
+* [Same-profile rigidity](Impl/Adjacent/Rigidity.lean) gives a unique isomorphism at ranks 10, 12, 16 and 24 over an algebraically closed field from the marked generator rules alone. At rank eight the [six factorizations](Impl/Adjacent/EightBounds.lean) have widths 4, 6, 7, 7, 8 and 10. A width-six factor has two roots, a width-eight factor has one, and the others have none. The [center calculation](Impl/Adjacent/EightOverlap.lean) selects width eight.
+* The rank-16 carrier is a summand of the corresponding rank-eight carrier. [Deleting a proposed unit column](Impl/Adjacent/NoSixteenEight.lean) would force mixed rank six, in contradiction with mixed rank eight. The [rank-ten obstructions](Impl/Adjacent/TenObstruction.lean) use two integral quadratic forms.
+* [Partial Gram recovery](../../CatLib/LinearAlgebra/GramExtraction.lean) extracts columns from orthonormal row combinations and passes to the residual. For row denominators, divisibility of the row combinations in the unknown factor is an explicit hypothesis.
+
+[The trace criterion](Impl/TraceClassification.lean) strengthens the based-ring comparison. For representatives already in the Morita class, `Principal.pairingTrace_iff` characterizes linear tensor equivalence by equality of the single integer ∑ᵢⱼₖ Nᵢⱼᵏ Nⱼᵢᵏ. In order of increasing module rank the seven values are 1093, 1114, 1133, 1154, 1175, 1194 and 1255. This uses the principal presentation, its specified connection corner and pseudo-unitarity.
+
 ## From the center of the source to all its Morita partners
 
 [`HeckeCenter`](Impl/Restriction.lean) records a spherical pivot, the labels of the 29 central simples, their twists and seven columns of the normalized S matrix. [Modular recognition](Impl/Modular/Recognition.lean) reconstructs all seven columns from the vacuum column and twists. The [simultaneous list of dimensions and twists](Impl/Modular/Dimensions.lean) is enough to identify the vacuum and its scale. [`exists_transport`](Impl/Transport.lean) transfers these data to any Morita partner. The proof recovers positivity from the vacuum column. The [overlap with the regular category](../../CatLib/FusionCategory/Center/MoritaOverlap.lean) and [mixed overlap](../../CatLib/FusionCategory/Center/MixedOverlap.lean) are proved in CatLib.

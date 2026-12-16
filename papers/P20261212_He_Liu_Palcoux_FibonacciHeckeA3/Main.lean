@@ -6,7 +6,8 @@ public import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Impl.Endpoint
 public import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Impl.Exceptional
 public import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Impl.Modular.Dimensions
 public import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Impl.Modular.Sign
-public import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Impl.MoritaClass
+public import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Impl.ProfileMaps
+public import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Impl.TraceClassification
 
 /-! # The Morita class of the Fibonacci Hecke category of type A₃
 
@@ -37,6 +38,25 @@ namespace CatLib.MoritaClassification
 #check HeckeCenter.table_exchange
 #check HeckeCenter.table_representatives
 #check Classification.based_iff
+
+/-! ## Further results on algebra maps and the trace invariant -/
+
+#check Principal.pairingTrace_iff
+#check Principal.pairingTrace_values
+#check Classification.pairingTrace_iff
+#check Classification.pairingTrace_values
+#check MixedGram.homActionEquiv
+#check MixedGram.hom_columns
+#check MixedGram.hom_bound
+#check MixedGram.regular_hom_factor
+#check MixedGram.regular_iso_factor
+#check Actions.Model.unique_iso_large
+#check Actions.Model.factor_exists_eight_iff
+#check Actions.Model.iso_count_eight
+#check Actions.Model.iso_iff_eight
+#check HeckeCenter.unique_iso
+#check HeckeCenter.profile_maps
+#check HeckeCenter.profile_endomorphism
 
 /-! ## §§1–2. Ranks, dimensions, and the rank-two algebra -/
 
