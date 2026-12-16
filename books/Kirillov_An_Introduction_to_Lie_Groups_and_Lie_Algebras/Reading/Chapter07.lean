@@ -1,6 +1,7 @@
 module
 
 public import CatLib.LieTheory.RootSystem.ConnectedDiagram
+import CatLib.Modular.WZW.BasicForm
 public import CatLib.LieTheory.RootSystem.WeightQuotient
 public import CatLib.LieTheory.RootSystem.ChamberWalls
 public import CatLib.LieTheory.RootSystem.ChamberGalleries
@@ -285,6 +286,12 @@ example : CartanMatrix.G₂ 0 1 * CartanMatrix.G₂ 1 0 = 3 := by decide
 -- Bₙ and Cₙ (n≥2), Dₙ (n≥4), E₆, E₇, E₈, F₄ and G₂. All occur, with B₂ ≅ C₂.
 -- Each indecomposable finite Cartan matrix has an irreducible reduced realization.
 #check Matrix.IsFiniteCartan.isIrreducible_toRootPairing
+-- The list now has a canonical based realization for every allowed rank.
+-- Exhaustion of all irreducible systems remains the converse direction.
+#check CatLib.WZW.DynkinType.finiteCartan
+#check CatLib.WZW.DynkinType.indecomposable
+#check CatLib.WZW.DynkinType.irreducible
+#check CatLib.WZW.DynkinType.pairing_simple
 #check CartanMatrix.B_two
 #check CartanMatrix.C_two
 -- Remark 7.50 (pp. 122–123). B₁=C₁=A₁, B₂=C₂ after relabeling, D₂=A₁⊔A₁,
@@ -295,10 +302,82 @@ example : CartanMatrix.G₂ 0 1 * CartanMatrix.G₂ 1 0 = 3 := by decide
 #check CartanMatrix.C_two
 #check CartanMatrix.D_two
 #check CartanMatrix.D_three'
--- Corollary 7.51 (p. 123). At most two squared lengths occur. Statement only for
+-- Corollary 7.51 (p. 123). At most two squared lengths occur. Here are
 -- their maximum/minimum ratios by type: 1 for ADE, 2 for BCF, 3 for G₂.
 #check RootPairing.InvariantForm.exists_apply_eq_or
 #check RootPairing.EmbeddedG2.long_eq_three_mul_short
+#check CatLib.WZW.DynkinType.lacing
+#check CatLib.WZW.DynkinType.d_eq_one_or_lacing
+
+section
+open CatLib.WZW
+
+-- Both values of the symmetrizer occur, allowing equality in type ADE.
+private theorem symmetrizer_extrema (t : DynkinType) :
+    ∃ i j : Fin t.rank, t.d i = 1 ∧ t.d j = t.lacing := by
+  cases t with
+  | A n h | D n h => exact ⟨⟨0,by simp [DynkinType.rank]; omega⟩,
+      ⟨0,by simp [DynkinType.rank]; omega⟩,rfl,rfl⟩
+  | B n h =>
+    refine ⟨⟨n-1, by change _ < n; omega⟩, ⟨0, by change _ < n; omega⟩, ?_⟩
+    simp only [DynkinType.d, DynkinType.lacing]; split_ifs <;> omega
+  | C n h =>
+    refine ⟨⟨0, by change _ < n; omega⟩, ⟨n-1, by change _ < n; omega⟩, ?_⟩
+    simp only [DynkinType.d, DynkinType.lacing]; split_ifs <;> omega
+  | _ => decide
+
+-- Fix any positive invariant inner product. Its diagonal on the simple
+-- roots is proportional to the integral symmetrizer by connectedness.
+-- Reflection induction transfers the resulting two lengths to every root.
+theorem rootLengthRatio (t : DynkinType) (B : (t.rootPairing ℝ).InvariantForm)
+    (pos : ∀ i, 0 < B.form ((t.rootPairing ℝ).root i) ((t.rootPairing ℝ).root i)) :
+    ∃ c : ℝ, 0 < c ∧
+      Set.range (fun i => B.form ((t.rootPairing ℝ).root i) ((t.rootPairing ℝ).root i)) =
+        {c, (t.lacing : ℝ) * c} := by
+  let P := t.rootPairing ℝ
+  let l (i : (t.realisation ℝ).idx) := B.form (P.root i) (P.root i)
+  let d (i : Fin t.rank) := l (t.simpleIndex ℝ i) / (t.d i : ℝ)
+  have nz (i : Fin t.rank) : (t.d i : ℝ) ≠ 0 := by exact_mod_cast (t.d_pos i).ne'
+  have htri : t.cartan.BlockTriangular d := by
+    intro i j lt
+    by_contra hn
+    apply lt.ne'
+    apply (div_eq_div_iff (nz i) (nz j)).mpr
+    apply mul_left_cancel₀ (show (t.cartan i j : ℝ) ≠ 0 by exact_mod_cast hn)
+    have h := B.pairing_mul_eq_pairing_mul_swap (t.simpleIndex ℝ i) (t.simpleIndex ℝ j)
+    rw [t.simple_pairing_real, t.simple_pairing_real] at h
+    change (t.cartan j i : ℝ) * l (t.simpleIndex ℝ i) =
+        (t.cartan i j : ℝ) * l (t.simpleIndex ℝ j) at h
+    have e : (t.d i : ℝ) * (t.cartan j i : ℝ) = (t.d j : ℝ) * (t.cartan i j : ℝ) := by
+      exact_mod_cast t.cartan_symmetrized i j
+    linear_combination (t.d i : ℝ) * h - l (t.simpleIndex ℝ i) * e
+  obtain ⟨c,hc⟩ := (t.cartan.isIndecomposable_iff_blockTriangular_const.mp t.indecomposable) d htri
+  have simple (i : Fin t.rank) : l (t.simpleIndex ℝ i) = (t.d i : ℝ) * c := by
+    rw [mul_comm]
+    exact (div_eq_iff (nz i)).mp (congrFun hc i)
+  obtain ⟨a,b,ha,hb⟩ := symmetrizer_extrema t
+  have small : l (t.simpleIndex ℝ a) = c := by simp [simple,ha]
+  refine ⟨c, small ▸ pos (t.simpleIndex ℝ a), ?_⟩
+  change Set.range l = _
+  ext x
+  constructor
+  · rintro ⟨i,rfl⟩
+    have step (j k : (t.realisation ℝ).idx) (h : l j ∈ ({c,(t.lacing : ℝ) * c} : Set ℝ)) :
+        l (P.reflectionPerm k j) ∈ ({c,(t.lacing : ℝ) * c} : Set ℝ) := by
+      unfold l
+      rw [P.root_reflectionPerm, B.isOrthogonal_reflection k]
+      exact h
+    refine (t.base ℝ).induction_reflect i (fun j => step j j) ?_ (fun j k h _ => step j k h)
+    intro j hj
+    obtain ⟨k,hk⟩ := (t.simpleIndex ℝ).surjective ⟨j,hj⟩
+    have e : (t.simpleIndex ℝ k).val = j := congrArg Subtype.val hk
+    rw [← e, simple]
+    rcases t.d_eq_one_or_lacing k with h|h <;> simp [h]
+  · simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+    rintro (rfl|rfl)
+    · exact ⟨_,small⟩
+    · exact ⟨t.simpleIndex ℝ b, by rw [simple,hb]⟩
+end
 
 /-! ## 7.9. Serre relations and classification of semisimple Lie algebras -/
 
@@ -322,12 +401,15 @@ example : CartanMatrix.G₂ 0 1 * CartanMatrix.G₂ 1 0 = 3 := by decide
 #check RootPairing.GeckConstruction.equivRootSystem
 -- Corollary 7.55 (p. 125). Isomorphism classes of semisimple complex Lie algebras
 -- correspond to reduced root systems. Simplicity corresponds to irreducibility. For
--- simple algebras the Geck construction supplies the reverse isomorphism. Statement
--- only here for the Serre isomorphism and the general direct-sum correspondence.
+-- simple algebras the Geck construction supplies the reverse isomorphism.
+-- Statement only here for the Serre isomorphism and the general direct-sum correspondence.
 #check RootPairing.GeckConstruction.equivLieAlgebra
 #check LieAlgebra.IsKilling.isSimple_iff_isIrreducible
 -- Theorem 7.56 (p. 125). Statement only. The list in 7.49 classifies the simple
 -- finite-dimensional complex Lie algebras up to isomorphism.
+-- Every listed diagram gives an irreducible root system over ℂ for
+-- the Geck construction. Completeness still depends on 7.49.
+#check fun t : CatLib.WZW.DynkinType => t.irreducible ℂ
 
 /-! ## 7.10. Proof of the classification theorem in simply-laced case -/
 

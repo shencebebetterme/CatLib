@@ -4,9 +4,16 @@ public import CatLib.CategoryTheory.Monoidal.ArtinBraid
 public import CatLib.LieTheory.KZCurvature
 public import CatLib.HopfAlgebra.Quantum.HighestTensorWeight
 public import CatLib.Models.SlTwo.GenericParameter
+import CatLib.Models.SlTwo.GenericClebschGordan
 public import CatLib.CategoryTheory.CoherentFamily
 public import CatLib.RepresentationTheory.DoubleCharacters
 public import CatLib.ConformalBlocks.KnizhnikZamolodchikov
+import CatLib.HopfAlgebra.Quantum.RootFactorFormal
+import CatLib.HopfAlgebra.Quantum.IntegralRepresentation
+import CatLib.HopfAlgebra.Quantum.TypeOne
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+import Mathlib.Analysis.Normed.Algebra.Exponential
 import CatLib.HopfAlgebra.ModuleRep.Braided
 import CatLib.Models.SlTwo.WeylString
 import CatLib.CategoryTheory.Abelian.Deligne
@@ -195,16 +202,37 @@ end
 #check QuantumGroup.tensor_hasWeight
 #check QuantumGroup.tensor_annihilated_E
 #check QuantumGroup.hasWeight_map
+-- For each simple-root factor the intertwining identity is proved
+-- by homogeneous degree over ℚ(v). In the divided-power category,
+-- tensor products of highest vectors are highest for every divided power.
+#check QuantumGroup.Lusztig.RootFactor.generic_intertwining
+#check QuantumGroup.Lusztig.Highest.tensor
 
 -- (1.3.16–18) and Theorem 1.3.2 (Lusztig) · p. 21. Statement only. Specialize the
 -- divided-power integral form at q = exp(πi/(mκ)), where m is the ratio of squared root
 -- lengths. For κ ∉ ℚ the weight-module category is semisimple, with simples indexed by
 -- dominant integral weights and tensor multiplicities as for the classical Lie algebra.
+-- Scalar extension of the integral form gives the specialized Hopf algebra.
+-- Integral matrices act after specialization. The type-one modules are
+-- closed under tensors and duals and forget fully faithfully.
+#check QuantumGroup.Lusztig.Specialized
+#check QuantumGroup.Lusztig.specializedCoproduct_dp
+#check QuantumGroup.Lusztig.specializeRep
+#check QuantumGroup.Lusztig.TypeOne.closed
+#check QuantumGroup.Lusztig.TypeOne.fullyFaithful
 -- For q² of infinite order every explicit sl₂ Weyl string is simple.
 #check SlTwo.weylString_invariantSubspaces
 -- At precisely BK's parameter, κ outside ℚ forces the square of q to have infinite order.
 #check SlTwo.orderOf_exp_parameter_sq
 #check SlTwo.irrational_weylString_simple
+-- At this parameter the specialized rank-one category has simple
+-- highest strings for every n. The tensor rule holds on their classes.
+#check SlTwo.Generic.datum
+#check SlTwo.Generic.infiniteOrder
+#check SlTwo.Generic.realizable
+#check SlTwo.Generic.V
+#check SlTwo.Generic.clebschGordan
+#check SlTwo.Generic.commute
 
 -- Remark 1.3.3 · p. 21. The classical fusion ring does not characterize the monoidal
 -- structure. The text states the ±κ equivalence criterion for slₙ. Its literal parameter
@@ -238,12 +266,61 @@ end
 -- solution on (0,1) with that asymptotic. Linearity gives the isomorphism φ₀ from the
 -- solution space to the tensor product.
 
+-- On a simultaneous eigenvector the solution is the product of the
+-- two scalar powers. This checks the analytic remainder at zero without
+-- any nonresonance hypothesis. General noncommuting residues remain.
+open Complex in
+theorem kz_jointEigenvector {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
+    (κ : ℂˣ) {A B : V →ₗ[ℂ] V} {v : V} {a b : ℂ} (ha : A v = a • v) (hb : B v = b • v) :
+    ∃ f, IsThreePointKZSolution κ A B f ∧ HasKZAsymptotic κ a v f := by
+  let s := a / (κ : ℂ)
+  let u := b / (κ : ℂ)
+  let g (z : ℂ) := z ^ s * (1-z) ^ u
+  refine ⟨fun t => g t • v, ?_, ?_⟩
+  · intro t ht
+    have hx : (t:ℂ) ∈ slitPlane := by simp [ht.1]
+    have hy : (1-(t:ℂ)) ∈ slitPlane := by simp [slitPlane, sub_pos.mpr ht.2]
+    have dz : HasDerivAt g (g t * (s/t + u/((t : ℂ)-1))) (t : ℂ) := by
+      have dx := (hasDerivAt_id' (t : ℂ)).cpow_const (c := s) hx
+      have dy := ((hasDerivAt_id' (t : ℂ)).const_sub (1:ℂ)).cpow_const (c := u) hy
+      convert dx.mul dy using 1
+      have hn : (t:ℂ) ≠ 0 := slitPlane_ne_zero hx
+      have hm : 1-(t:ℂ) ≠ 0 := slitPlane_ne_zero hy
+      simp only [g, cpow_sub _ _ hn, cpow_sub _ _ hm, cpow_one]
+      rw [show (t:ℂ)-1 = -(1-t : ℂ) by ring]
+      field_simp
+    convert dz.comp_ofReal.smul_const v using 1
+    simp only [map_smul, ha, hb, smul_smul, ← add_smul]
+    congr 1
+    dsimp [s,u]
+    simp only [div_eq_mul_inv, mul_inv]
+    ring
+  · refine ⟨fun t => ((1 - (t:ℂ)) ^ u) • v - v, ?_, by simp, 1, zero_lt_one, ?_⟩
+    · have han : AnalyticAt ℂ (fun z : ℂ => (1-z) ^ u) 0 :=
+        (analyticAt_const.sub analyticAt_id).cpow analyticAt_const (by simp)
+      have h' : AnalyticAt ℝ (fun t : ℝ => (1 - (t:ℂ)) ^ u) 0 := by
+        change AnalyticAt ℂ _ (ofRealCLM 0) at han
+        exact han.restrictScalars.comp (ofRealCLM.analyticAt 0)
+      exact (h'.smul analyticAt_const).sub analyticAt_const
+    · intro t _
+      simp [g, s, mul_smul]
+
 -- Remark 1.4.4 · p. 22. Poles may occur for rational κ. At 1 one obtains φ₁ using Ω₂₃;
 -- both asymptotic isomorphisms intertwine the Lie algebra actions.
 
 -- Theorem 1.4.5 (Drinfeld) · pp. 22–23. Statement only. For κ ∉ ℚ, finite-dimensional
 -- complex g-modules with the ordinary tensor, associator φ₁φ₀⁻¹, and crossing
 -- P exp(πiΩ/κ) form a braided tensor category.
+
+-- The exponential factor is invertible and still intertwines every
+-- operator commuting with the split Casimir. This applies to the
+-- diagonal action, prior to the flip. The associator identities remain.
+theorem kz_crossing_factor {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
+    (κ : ℂˣ) {x Ω : R} (h : Commute x Ω) :
+    let r := NormedSpace.exp ((Real.pi * Complex.I / (κ : ℂ)) • Ω)
+    IsUnit r ∧ Commute x r := by
+  let +nondep : NormedAlgebra ℚ R := .restrictScalars ℚ ℂ R
+  exact ⟨NormedSpace.isUnit_exp _, (h.smul_right _).exp_right⟩
 
 -- Theorem 1.4.6 (Drinfeld, Kazhdan–Lusztig) · p. 23. Statement only. This KZ category
 -- and the type-one quantum-group category at q = exp(πi/(mκ)) are braided equivalent.

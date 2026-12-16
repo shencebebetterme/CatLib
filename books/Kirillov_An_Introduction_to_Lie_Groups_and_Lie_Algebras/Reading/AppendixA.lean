@@ -1,6 +1,11 @@
 module
 
 public import CatLib.LieTheory.RootSystem.ClassicalLattices
+import CatLib.Modular.WZW.HighestRoot
+import CatLib.Modular.WZW.TypeAOrbit
+import CatLib.Modular.WZW.TypeBOrbit
+import CatLib.Modular.WZW.TypeCOrbit
+import CatLib.Modular.WZW.TypeDOrbit
 public import CatLib.LieTheory.Semisimple
 public import Mathlib.Algebra.Lie.Classical
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
@@ -21,8 +26,17 @@ quotients, identifications of Weyl groups, and Coxeter data are stated alongside
 namespace books.Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras
 
 open CatLib.LieTheory
+open CatLib.WZW
 
 section AppendixA
+
+-- The WZW realization uses coordinates in the simple-root and
+-- simple-coroot bases. The marks and comarks are the actual coefficients
+-- of θ and θ∨. This identifies the tabulated h∨ with 1 + ht(θ∨).
+#check DynkinType.root_highestRoot
+#check DynkinType.coroot_highestRoot
+#check DynkinType.dualCoxeter
+#check DynkinType.dynkinCoordinates
 
 /-! ### §A.1. Aₙ = sl(n+1, ℂ), n ≥ 1 (p. 160) -/
 
@@ -50,6 +64,12 @@ section AppendixA
 -- Normalize the final coordinate to zero. The coordinate-sum residue presents P/Q.
 #check typeA_coordinateLatticeQuotient
 #check ncard_positiveRootsA
+-- In Dynkin coordinates the weights of the vector representation sum
+-- to zero. The Weyl action on r-subsets realizes each exterior orbit.
+#check TypeA.sum_eps
+#check TypeA.onLattice_subset
+#check TypeA.exteriorEquiv
+#check DynkinType.dualCoxeter_A
 
 /-! ### §A.2. Bₙ = so(2n+1, ℂ), n ≥ 1 (pp. 161–162) -/
 
@@ -84,6 +104,10 @@ section AppendixA
 #check reflection_difference_coordinates
 -- The short root together with all coordinate differences generates the full integral lattice.
 #check typeB_coordinateRootLattice
+-- Every Weyl element permutes the signed coordinate weights. The
+-- comark computation applies at rank at least two.
+#check TypeB.step_permutation
+#check DynkinType.dualCoxeter_B
 
 /-! ### §A.3. Cₙ = sp(n, ℂ), n ≥ 1 (p. 163) -/
 
@@ -110,6 +134,12 @@ section AppendixA
 #check coordinateRootLattice_eq_ker
 #check typeC_coordinateLatticeQuotient
 #check ncard_positiveRootsBC
+-- In rank at least two the first fundamental orbit consists of all
+-- signed coordinate weights. The rank-one case is type A₁.
+#check TypeC.step_permutation
+#check TypeC.vector_orbit
+#check TypeC.vector_mem
+#check DynkinType.dualCoxeter_C
 
 /-! ### §A.4. Dₙ = so(2n, ℂ), n ≥ 2 (pp. 164–165) -/
 
@@ -137,6 +167,11 @@ section AppendixA
 -- The even-sum root lattice has index two among integral weights; half-integral weights enlarge P.
 #check typeD_integralLatticeQuotient
 #check ncard_positiveRootsD
+-- The action and the comark sum are checked in the irreducible
+-- D family of rank at least four. The parity restriction remains.
+#check TypeD.step_permutation
+#check TypeD.vector_orbit
+#check DynkinType.dualCoxeter_D
 
 end AppendixA
 

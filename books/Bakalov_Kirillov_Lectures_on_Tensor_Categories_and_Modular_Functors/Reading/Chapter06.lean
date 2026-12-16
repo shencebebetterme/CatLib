@@ -4,6 +4,9 @@ public import CatLib.ConformalBlocks.Monodromy
 import CatLib.ConformalBlocks.CentralCharge
 import CatLib.ConformalBlocks.TangentCoordinates
 import CatLib.CategoryTheory.Monoidal.ArtinBraid
+import CatLib.FusionCategory.Frobenius.FullPeriod
+import CatLib.LieTheory.KZCurvature
+import CatLib.Modular.OrientedHopfLink
 import CatLib.ConformalBlocks.NormalCrossingMonodromy
 import CatLib.ConformalBlocks.ColatticeDeterminant
 import CatLib.ConformalBlocks.NodeCharts
@@ -51,6 +54,8 @@ section Chapter06
 -- genus-g moduli space with the orbit space of Teichmüller space by the mapping class group.
 -- Theorem 6.1.2 (Bers) · p. 142. Statement only. Teichmüller space is complex analytic,
 -- with holomorphic mapping-class action. For g > 1 it is real analytically ℝ^(6g−6).
+-- The genus-one uniformizing model carries the holomorphic action.
+#check UpperHalfPlane.mdifferentiable_smul
 -- Example 6.1.3 · p. 142. For the torus T₁ = ℍ, Γ₁ = SL₂(ℤ), and ℍ/Γ₁ ≅ ℂ.
 -- The fractional-linear action in the quotient is implemented.
 #check UpperHalfPlane.coe_specialLinearGroup_apply
@@ -190,6 +195,44 @@ example {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module �
 -- Theorem 6.3.8 · p. 155. Statement only. For each section ℂ/ℤ → ℂ there is a unique
 -- logarithmic extension in a regular-singular meromorphic class whose residue eigenvalues
 -- belong to that section.
+-- For a scalar logarithmic system each permitted monodromy determines
+-- exactly one residue in the chosen section. First determine the ambiguity.
+theorem same_scalar_turn (a b : ℂ) :
+    Complex.exp (-a * (2 * Real.pi * Complex.I)) =
+      Complex.exp (-b * (2 * Real.pi * Complex.I)) ↔ ∃ n : ℤ, a = b + n := by
+  have h : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero))
+      Complex.I_ne_zero
+  rw [Complex.exp_eq_exp_iff_exists_int]
+  constructor
+  · rintro ⟨n,hn⟩
+    rw [← add_mul] at hn
+    refine ⟨-n, ?_⟩
+    rw [Int.cast_neg]
+    linear_combination -(mul_right_cancel₀ h hn)
+  · rintro ⟨n,rfl⟩
+    refine ⟨-n, ?_⟩
+    rw [Int.cast_neg]
+    ring
+
+theorem scalar_residue_in_section (rep : ℂ → ℂ)
+    (period : ∀ x (n : ℤ), rep (x + n) = rep x)
+    (lift : ∀ x, ∃ n : ℤ, rep x = x + n) (m : ℂ) (hm : m ≠ 0) :
+    ∃! r : ℂ, rep r = r ∧ Complex.exp (-r * (2 * Real.pi * Complex.I)) = m := by
+  let b := -(Complex.log m / (2 * Real.pi * Complex.I))
+  have h : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero))
+      Complex.I_ne_zero
+  have hb : Complex.exp (-b * (2 * Real.pi * Complex.I)) = m := by
+    unfold b
+    rw [neg_neg, div_mul_cancel₀ _ h, Complex.exp_log hm]
+  refine ⟨rep b, ⟨?_, ((same_scalar_turn _ _).mpr (lift b)).trans hb⟩, ?_⟩
+  · obtain ⟨n, e⟩ := lift b
+    exact (congrArg rep e).trans (period b n)
+  · rintro r ⟨hr, hturn⟩
+    obtain ⟨n, e⟩ := (same_scalar_turn r b).mp (hturn.trans hb.symm)
+    exact hr.symm.trans ((congrArg rep e).trans (period b n))
+#check scalar_residue_in_section
 -- Corollary 6.3.9 · p. 155. Statement only. Every such class has a nonresonant log representative.
 -- Once a logarithmic extension with the chosen representatives exists,
 -- the nonresonance condition follows from the section property.
@@ -203,11 +246,43 @@ example {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module �
 -- crossings divisor implies regularity along the whole divisor.
 -- Theorem 6.3.11 · p. 155. Statement only. A holomorphic flat bundle on the complement
 -- extends with regular singularities, uniquely up to meromorphic isomorphism.
+-- For a rank-one local system on the punctured disk take the constant
+-- logarithmic residue in the fundamental strip.
+theorem scalar_log_extension (m : ℂ) (hm : m ≠ 0) :
+    ∃! r : ℂ, stripResidue r = r ∧ Complex.exp (-r * (2 * Real.pi * Complex.I)) = m :=
+  scalar_residue_in_section stripResidue stripResidue_add_int
+    (fun x => ⟨-⌊x.re⌋, by simp [stripResidue, sub_eq_add_neg]⟩) m hm
+#check scalar_log_extension
 -- Corollary 6.3.12 (Riemann–Hilbert) · p. 155. Statement only. Horizontal sections
 -- give an equivalence of regular-singular flat bundles with meromorphic arrows and
 -- local systems on the complement.
+-- On logarithmic lines equal monodromies give precisely the integral
+-- residue shifts. The horizontal solutions then differ by the corresponding
+-- Laurent monomial, which is an invertible meromorphic gauge.
+theorem scalar_monomial_gauge (a b : ℂ) :
+    Complex.exp (-a * (2 * Real.pi * Complex.I)) =
+      Complex.exp (-b * (2 * Real.pi * Complex.I)) ↔
+    ∃ n : ℤ, a = b + n ∧ ∀ w : ℂ,
+      Complex.exp (-a * w) * Complex.exp w ^ n = Complex.exp (-b * w) := by
+  rw [same_scalar_turn]
+  constructor
+  · rintro ⟨n,rfl⟩
+    refine ⟨n,rfl,fun w => ?_⟩
+    rw [← Complex.exp_int_mul, ← Complex.exp_add]
+    congr 1
+    ring
+  · exact fun ⟨n,e,_⟩ => ⟨n,e⟩
+#check scalar_monomial_gauge
 -- Lemma 6.3.13 · pp. 155–156. Statement only. Regularity is equivalent to regularity
 -- of every holomorphic disk pullback meeting the divisor precisely at the origin.
+-- For a ramified disk map z ↦ z^(n+1), the pullback of r dz/z has
+-- residue (n+1)r. This is the logarithmic monomial case of the forward direction.
+theorem scalar_disk_pullback (n : ℕ) (r z : ℂ) (hz : z ≠ 0) :
+    (r / z^(n+1)) * deriv (fun w : ℂ => w^(n+1)) z = ((n+1 : ℂ) * r) / z := by
+  rw [deriv_pow_field]
+  simp only [Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one, pow_succ]
+  field_simp
+#check scalar_disk_pullback
 -- p. 156. Flat bundles correspond to O-coherent D-modules. In a logarithmic chart
 -- the tangent differential operators are generated by functions and tangent vector fields.
 -- Definition 6.3.14 · p. 156. A monodromic connection on a line bundle's punctured total
@@ -251,6 +326,9 @@ example {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module �
 -- The braid action on tensor powers satisfies the Artin relations. On
 -- the vacuum torus, equality of the two Gauss sums removes the anomaly.
 #check ArtinBraid.action
+-- On a colored disk block each disk twist has period dividing the
+-- ribbon twist level, as required for the proposed local monodromy.
+#check Frobenius.BraidPadding.colored_twist_period
 #check vacuumTorus_zeroCharge
 #check RibbonStructure.IsModular
 -- Remark 6.4.5 · p. 160. Putting the dual of W at infinity identifies these blocks with
@@ -266,10 +344,12 @@ example {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module �
 -- The three-point ordinary KZ system in the real chamber is developed in §1.4.
 #check IsThreePointKZSolution
 -- Lemma 6.5.1 · p. 161. The algebraic three-point term in the KZ curvature vanishes by
--- the infinitesimal braid relation for the split Casimir. Flatness of the connection as
--- a differential form, permutation equivariance, and the unique PSL₂(ℂ)-invariant
--- extension to configurations with marks at infinity remain open.
+-- the infinitesimal braid relation for the split Casimir. On configurations of
+-- distinct points this gives zero coordinate curvature for symmetric residues
+-- satisfying the braid and disjointness relations. Permutation equivariance
+-- and the unique PSL₂(ℂ)-invariant extension through infinity remain open.
 #check CatLib.LieTheory.splitCasimir_infinitesimal_braid
+#check LieTheory.KZ.curvature_zero
 -- Remark 6.5.2 · p. 162. With one decorated mark fixed at infinity the remaining affine
 -- configurations are taken modulo translations. The inherited KZ connection agrees
 -- with the preceding one on invariants.
@@ -357,6 +437,17 @@ example {V W : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module �
 -- root. Its additive charges form a single coset of the even integers.
 #check surgeryAnomaly_square
 #check charge_of_surgery
+-- Every sixth root of that ratio has finite order. The multiplier of
+-- the central extension therefore has finite order as well.
+theorem charge_multiplier_torsion {C : Type*} [Category* C] [FusionCategory ℂ C]
+    [BraidedCategory C] [Fintype (SimpleClass C)] (r : RibbonStructure C) (hm : r.IsModular ℂ)
+    {a : ℂ} (ha : chargeMultiplier a =
+      FusionCenter.positiveGaussSum ℂ r / FusionCenter.negativeGaussSum ℂ r) :
+    IsOfFinOrder (chargeMultiplier a) := by
+  obtain ⟨z,hz⟩ := IsAlgClosed.exists_pow_nat_eq (chargeMultiplier a) (show 0 < 6 by decide)
+  rw [← hz]
+  exact (FusionCenter.anomaly_isOfFinOrder ℂ r hm (hz.trans ha)).pow
+#check charge_multiplier_torsion
 -- For a modular input the product is the nonzero global dimension.
 -- Thus the ratio is nonzero and admits an additive charge as above.
 #check FusionCenter.positive_mul_negativeGaussSum

@@ -1,6 +1,7 @@
 module
 
 public import CatLib.LieTheory.AdjointFixedVectors
+public import CatLib.LieTheory.ClosedImage
 public import CatLib.LieTheory.SpecialLinearMatrices
 public import CatLib.LieTheory.SurjectiveDifferential
 public import CatLib.LieTheory.SpecialUnitaryTwo
@@ -100,6 +101,10 @@ example (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 -- A checked instance of the fundamental group computation for ℝ → ℝ/pℤ (p > 0).
 #check AddCircle.windingNumberIso
 #check discrete_normal_le_center
+-- Given a covering homomorphism with simply connected total space, its
+-- kernel is discrete, central and isomorphic to the full fundamental group.
+-- Constructing the Lie group structure on the cover remains.
+#check covering_kernel
 
 -- Definition 2.8 (p. 15). A closed Lie subgroup is a subgroup whose inclusion
 -- is an embedded submanifold over the same base field as G.
@@ -141,14 +146,20 @@ example (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 -- Definition 2.14 (pp. 17–18). An immersed Lie subgroup H carries its own manifold
 -- topology, with an immersive inclusion. This permits the irrational winding. An
--- immersed subgroup whose image is closed is embedded (statement only).
+-- immersed subgroup whose image is closed is embedded. Apply the open
+-- mapping theorem to the inclusion with codomain restricted to its closed
+-- image. The domain is σ-compact and the image is locally compact.
 #check Manifold.IsImmersion
+#check MonoidHom.isOpenMap_of_sigmaCompact
+#check closed_immersion_isSmoothEmbedding
 
 -- Theorem 2.15 (p. 18). Every Lie homomorphism f identifies its abstract quotient
 -- G₁/ker f with its image. Statement only for the smooth conclusions. The kernel
 -- is a closed normal Lie subgroup and the induced injection is an immersion.
 -- If the image is embedded, it is closed and this identification is a Lie group isomorphism.
 #check QuotientGroup.quotientKerEquivRange
+-- For a closed image, the isomorphism is also a homeomorphism.
+#check closedRangeEquiv
 
 /-! ### 2.4. Action of Lie groups on manifolds and representations -/
 
@@ -195,6 +206,10 @@ example (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 -- Corollary 2.23 (p. 19). Statement only. For a homogeneous G-space M the orbit
 -- map G → M at m is a locally trivial bundle with fiber Gₘ.
 #check MulAction.orbitEquivQuotientStabilizer
+-- The orbit map is open and the coset bijection is a homeomorphism.
+-- Local smooth sections are the remaining bundle input.
+#check isOpenMap_smul_of_sigmaCompact
+#check homogeneous_cosets
 
 -- Example 2.24 (pp. 19–20). Statement only. For n ≥ 2 the real and complex sphere
 -- actions give bundles SO(n−1) → SO(n) → Sⁿ⁻¹ and SU(n−1) → SU(n) → S²ⁿ⁻¹.

@@ -13,6 +13,12 @@ public import CatLib.LieTheory.HighestWeight.OrdinaryWeightQuotients
 public import CatLib.LieTheory.HighestWeight.SlTwoStrings
 public import CatLib.LieTheory.HighestWeight.WeightBasisCharacters
 public import CatLib.LieTheory.RootSystem.DominantOrbit
+import CatLib.LieTheory.RootSystem.Denominator
+import CatLib.LieTheory.RootSystem.Opposition
+import CatLib.LieTheory.HighestWeight.ClebschGordan
+import CatLib.Modular.WZW.AllTypes
+import CatLib.Modular.WZW.TypeAOrbit
+import CatLib.Modular.WZW.WeightCharacter
 public import CatLib.LieTheory.RootSystem.ChamberGalleries
 import CatLib.Modular.WeylDimensionProduct
 public import CatLib.LieTheory.HighestWeight.TypeAExamples
@@ -237,17 +243,65 @@ example (n : ℤ) : n - 2 * (n + 1) = -n - 2 := by ring
 -- denominator equals ∑_{w∈W} (−1)^ℓ(w) e^(w(λ+ρ)). Both sides lie in the group algebra.
 #check HasWeylCharacter
 #check slTwo_character_identity
+-- Over the full weight lattice the rank-one string satisfies the
+-- denominator-cleared identity before any specialization.
+#check RankOne.numerator
+-- CatLib proves the quantum-group version for every listed Dynkin
+-- family at all alcove points. The classical module case remains.
+#check CatLib.WZW.DynkinType.characters
 
 -- Remark 8.35 (p. 142). Kirillov derives the formula by taking the alternating
 -- character of the BGG resolution, and mentions proofs independent of that resolution.
 
--- Corollary 8.36 (p. 143). Statement only. Aρ = e^ρ ∏_{α>0}(1−e^(−α)), the
+-- Corollary 8.36 (p. 143). Aρ = e^ρ ∏_{α>0}(1−e^(−α)), the
 -- Weyl denominator identity, is Theorem 8.34 evaluated on the trivial representation.
 #check weylDenominator
 #check typeA_denominator
+#check WeylDenominator.identity
+
+section
+open RootPairing WeylWord WeylDenominator
+open scoped Classical
+variable {ι M N : Type*} [Fintype ι] [NormedAddCommGroup M] [NormedSpace ℝ M]
+  [FiniteDimensional ℝ M] [AddCommGroup N] [Module ℝ N] {P : RootPairing ι ℝ M N}
+  [P.IsCrystallographic] [P.IsReduced] [P.IsRootSystem] [Fintype P.weylGroup] (b : P.Base)
+
+-- Testing the Weyl denominator against a point mass gives exactly the
+-- coefficient of each monomial. The determinant on a shortest word has
+-- sign (−1)^ℓ by the inversion-count theorem in Chapter 7.
+theorem integralWeylDenominator :
+    weylAlternant (weylInversionCount P b) (weylVector P b) =
+      weylDenominator ((positives b).map P.root) (weylVector P b) := by
+  let ε : P.weylGroup →* ℂ := (Affine.sign P.flip).comp (Affine.linearPart P.flip)
+  have hs (j) (h : j ∈ b.support) : ε (weylGroup.ofIdx P j) = -1 := by
+    simpa only [eval_cons, eval_nil, mul_one, List.length_singleton, pow_one] using!
+      Affine.sign_word P.flip b.flip [⟨j,h⟩]
+  have es (w : P.weylGroup) : ε w = (-1) ^ weylInversionCount P b w := by
+    obtain ⟨l,hw,hl⟩ := shortest b w
+    rw [← hl, ← hw]
+    exact Affine.sign_word P.flip b.flip l
+  have term (s : Finset ι) :
+      AddMonoidAlgebra.single (weylVector P b) (1 : ℤ) *
+        ((-1)^s.card * ∏ i ∈ s, AddMonoidAlgebra.single (-P.root i) 1) =
+        AddMonoidAlgebra.single (exponent b s) ((-1) ^ s.card) := by
+    rw [AddMonoidAlgebra.prod_single, Finset.prod_const_one, Finset.sum_neg_distrib]
+    rw [show (-1 : AddMonoidAlgebra ℤ M) ^ s.card =
+      AddMonoidAlgebra.single 0 ((-1 : ℤ) ^ s.card) by
+        simpa using! AddMonoidAlgebra.single_pow (0 : M) (-1 : ℤ) s.card]
+    simp [AddMonoidAlgebra.single_mul_single, exponent, sub_eq_add_neg]
+  rw [weylAlternant, weylDenominator, Finset.prod_map, Finset.prod_sub, Finset.mul_sum]
+  simp only [Finset.prod_const_one, mul_one, term]
+  ext x
+  have h := WeylDenominator.identity b ε hs (fun y => if y = x then 1 else 0)
+  simp only [expansion, es, mul_ite, mul_one, mul_zero] at h
+  simp only [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply,
+    AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
+  exact_mod_cast h
+end
 
 -- Corollary 8.37 (p. 143). Statement only. ch L(λ) = A(λ+ρ)/Aρ and w(Aρ) = (−1)^ℓ(w) Aρ.
 #check weylAlternant_skew
+#check WeylDenominator.coeff_smul
 
 -- Definition 8.38 (p. 143). For an integral normalization of the form, push each
 -- monomial e^μ to q^(2(ρ,μ)). Evaluating this quantum dimension at q=1 sums multiplicities.
@@ -260,6 +314,14 @@ example (n : ℤ) : n - 2 * (n + 1) = -n - 2 := by ring
 -- the Weyl sum. The character and denominator identities are inputs here.
 #check CatLib.alternant_swap
 #check CatLib.quantumDimension_of_weyl
+-- The denominator evaluation holds for every real functional and
+-- complex parameter. At a WZW root of unity the cleared formal character
+-- gives the pivotal dimension of any module with that weight sum.
+#check WeylDenominator.exponential
+#check CatLib.WZW.DynkinType.character_of_weights
+#check CatLib.WZW.DynkinType.pivotalDim_eq_qdim
+-- For alcove simples the sine product holds at every nonnegative level.
+#check CatLib.WZW.DynkinType.quantum_dimension
 
 -- Corollary 8.40 (p. 144). Statement only. For λ ∈ P₊, dim L(λ) is the product over
 -- positive roots of ⟨λ+ρ,α∨⟩/⟨ρ,α∨⟩. The opening quantifier prints α for λ.
@@ -272,6 +334,12 @@ example (n : ℤ) : n - 2 * (n + 1) = -n - 2 := by ring
 -- a vector-space basis of ℂ[P]^W. Given ch V, the coefficient at any maximal occurring
 -- weight λ gives the multiplicity of L(λ). Subtract that many copies of ch L(λ) and repeat.
 #check weyl_complete_reducibility
+-- In rank one the invariant Laurent polynomials have a unique integral
+-- expansion in strings. Successive coefficient differences recover the
+-- multiplicities without a choice of subtraction order.
+#check RankOne.character_ring
+#check RankOne.expansion_coeff
+#check RankOne.clebsch_gordan
 
 /-! ### §8.7. Representations of sl(n, ℂ) -/
 
@@ -288,6 +356,12 @@ example (n : ℤ) : n - 2 * (n + 1) = -n - 2 := by ring
 -- Example 8.44 (p. 146). Statement only. For 1 ≤ k < n, ∧ᵏ ℂⁿ has highest weight
 -- e₁+⋯+eₖ, a column of k boxes. The top exterior power is trivial on slₙ.
 -- More generally L(λ) occurs in the tensor power of degree ∑ λᵢ with Young symmetry λ.
+-- The initial k-subset has the fundamental degree, is dominant, and
+-- its Weyl orbit consists of all k-subsets.
+#check CatLib.WZW.TypeA.initial_degree
+#check CatLib.WZW.TypeA.dominant_initial
+#check CatLib.WZW.TypeA.exteriorEquiv
+
 -- Example 8.45 (p. 146). For the adjoint of sl₃, e₁−e₃ has dominant
 -- representative (2,1,0). Indeed e₁+e₂+e₃ vanishes on trace-zero diagonal matrices.
 #check diagonal_lie_matrixUnit
@@ -303,6 +377,13 @@ example (h₁ h₂ h₃ : ℤ) (h : h₁ + h₂ + h₃ = 0) : h₁ - h₃ = 2 * 
 
 -- Theorem 8.47 (p. 147). Statement only. For λ₁ ≥ ⋯ ≥ λₙ ≥ 0, ch L(λ) is the Schur
 -- polynomial det(xᵢ^(λⱼ+n−j)) / det(xᵢ^(n−j)), using 1-based indices.
+-- Expand the numerator in the column order of the Vandermonde formula.
+theorem typeA_numerator {R : Type*} [CommRing R] {n : ℕ} (x : Fin n → R)
+    (μ : Fin n → ℕ) :
+    (Matrix.of fun i j : Fin n => x i ^ (μ j + j.rev.val)).det =
+      ∑ σ : Equiv.Perm (Fin n), Equiv.Perm.sign σ • ∏ i, x (σ i) ^ (μ i + i.rev.val) :=
+  Matrix.det_apply _
+
 -- Example 8.48 (p. 147). In type A₂ the fundamental alternant quotient is x+y+z.
 -- This identity also makes sense when two torus coordinates coincide.
 example {R : Type*} [CommRing R] (x y z : R) :

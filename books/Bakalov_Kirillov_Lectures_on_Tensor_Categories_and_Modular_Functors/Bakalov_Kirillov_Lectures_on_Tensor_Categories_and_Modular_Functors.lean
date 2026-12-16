@@ -32,6 +32,8 @@ in §3.3, rational splitting for the torus and the Lie-generator proof in §7.3.
 The third review follows all 75 entries unchanged at `a4e8255`. It separates
 proofs of the printed claim from deductions with unproved inputs and from
 special cases. See 5.3.9 and 7.2.2 for corrections to the printed arguments.
+The recheck against expanded CatLib records the new evidence for 52 entries
+and identifies which steps still require the geometric or affine construction.
 
 ## Where the proofs live
 
@@ -39,6 +41,8 @@ special cases. See 5.3.9 and 7.2.2 for corrections to the printed arguments.
   `CatLib.LieTheory.EnvelopingAlgebra.SplitCasimir` proves the infinitesimal braid relation.
   `CatLib.LieTheory.KZCurvature` proves flatness on finite configuration spaces.
   `CatLib.LieTheory.HighestWeight.ClebschGordan` treats the integral character ring.
+  `CatLib.Models.SlTwo.GenericClebschGordan` gives all products of string
+  classes in the quantum Grothendieck ring when q² has infinite order.
   `CatLib.TensorCategory.Ribbon.DrinfeldComparison` accounts for the direction of ψ.
   The analytic KZ construction, Drinfeld–Kohno equivalence and ribbon-tangle
   evaluation theorem remain open.
@@ -56,6 +60,9 @@ special cases. See 5.3.9 and 7.2.2 for corrections to the printed arguments.
   Turaev's field theory and the Moore–Seiberg reconstruction remain open.
 * Chapters 6–7 check dual insertion at infinity, current-algebra coinvariants,
   logarithmic actions on thickenings and continuity for Tate lattices.
+  The quantum WZW model supplies three-point ranks, vacuum insertion and
+  twists for every simple type and level. Their comparison with the affine
+  conformal blocks is still open.
   `CatLib.CommutativeAlgebra.FreeThickenings` proves the local freeness
   criterion over Noetherian local rings. The comparison of topological
   and analytic modular functors, WZW factorization and the determinant-line

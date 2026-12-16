@@ -6,6 +6,10 @@ public import CatLib.ModularFunctor.CollarGluing
 public import CatLib.ModularFunctor.SurfaceBlocks
 public import CatLib.ModularFunctor.HandleBlocks
 public import CatLib.ModularFunctor.TorusSurgery
+import CatLib.ModularFunctor.HandleMeridian
+import CatLib.FusionCategory.Center.PivotalGaussSums
+import CatLib.FusionCategory.Frobenius.DirectedBraids
+import Mathlib.Tactic.FinCases
 public import CatLib.ModularFunctor.VacuumTorus
 public import CatLib.ModularFunctor.FrobeniusCorrelators
 public import CatLib.Modular.ProjectiveActionOver
@@ -55,6 +59,22 @@ section Chapter04
 #check standardTorusRelations
 #check ModularGroup.coe_T_zpow
 
+-- Preserving the meridian line means the lower left entry vanishes.
+-- The determinant then forces exactly the two kinds of extensions above.
+open scoped MatrixGroups in
+theorem meridian_stabilizer (g : SL(2, ℤ)) (h : g 1 0 = 0) :
+    ∃ n : ℤ, g = ModularGroup.T ^ n ∨ g = -(ModularGroup.T ^ n) := by
+  have hd := g.det_coe
+  rw [Matrix.det_fin_two, h, mul_zero, sub_zero] at hd
+  rcases Int.eq_one_or_neg_one_of_mul_eq_one' hd with ⟨ha, hb⟩ | ⟨ha, hb⟩
+  · refine ⟨g 0 1, Or.inl ?_⟩
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [ModularGroup.coe_T_zpow, ha, hb, h]
+  · refine ⟨-g 0 1, Or.inr ?_⟩
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [ModularGroup.coe_T_zpow, ha, hb, h]
+#check meridian_stabilizer
+
 -- Theorem 4.1.4 · pp. 73–74. The standard integral matrices satisfy the two relations.
 -- A pair in any group satisfying them extends uniquely to a homomorphism from SL₂(ℤ).
 #check SpecialLinearGroup.SL2Z_generators
@@ -68,6 +88,23 @@ section Chapter04
 -- Definition 4.1.7 · p. 74. For a directed framed link, attach by αᵢ ↦ −β, βᵢ ↦ α,
 -- using the meridian and the longitude specified by the framing. Write M_L for the result.
 -- Lemma 4.1.8 · pp. 74–75. Statement only. Reversing directions on components preserves M_L.
+-- In meridian and longitude coordinates reversal inverts both circles.
+-- This proves the homeomorphism of the resulting fillings with an arbitrary
+-- exterior. The geometric identification of the framed coordinates remains.
+open CategoryTheory.Limits in
+noncomputable def reverseFilling (N : TopCat) (j : TopCat.of (Circle × Circle) ⟶ N) :
+    let i : TopCat.of (Circle × Circle) ⟶
+        TopCat.of (Metric.closedBall (0 : ℂ) 1 × Circle) :=
+      TopCat.ofHom ⟨fun p => SolidTorus.boundary p.1 p.2, by unfold SolidTorus.boundary; fun_prop⟩
+    let h : TopCat.of (Circle × Circle) ≅ TopCat.of (Circle × Circle) :=
+      TopCat.isoOfHomeo (Homeomorph.inv (Circle × Circle))
+    (pushout i (h.hom ≫ j) : TopCat) ≃ₜ (pushout i j : TopCat) := by
+  intro i h
+  refine gluingHomeomorph i j h (TopCat.isoOfHomeo SolidTorus.reversal) ?_
+  apply ConcreteCategory.hom_ext
+  intro p
+  exact SolidTorus.reversal_boundary p.1 p.2
+#check reverseFilling
 -- Theorem 4.1.9 · p. 75. Statement only. Framed links suffice to present all connected
 -- closed oriented 3-manifolds.
 -- Examples 4.1.10 · p. 75. Statement only. The empty link, the zero-framed unknot,
@@ -104,6 +141,9 @@ example {k : Type*} [Field k] (D a : kˣ) : surgeryScalar D a 1 0 ((D : k) ^ 2) 
 -- This controls encircling a colored strand. General colored handle slides remain geometric.
 #check kirbyVacuumProjector_on_simple
 #check kirbyVacuumProjector_idempotent
+-- Directed algebraic ribbon diagrams close by iterated partial traces
+-- of framed braids. Invariance under geometric Kirby moves is still needed.
+#check Frobenius.Alexander.directed_closure
 
 /-! ## 4.2. Topological quantum field theory -/
 
@@ -123,6 +163,20 @@ example {k : Type*} [Field k] (D a : kˣ) : surgeryScalar D a 1 0 ((D : k) ^ 2) 
 -- Theorem 4.2.3 · p. 78. Statement only for the topological step: gluing mapping
 -- cylinders yields functorial maps depending only on isotopy classes.
 #check Functor.map_comp
+-- A boundary isotopy gives a homeomorphism of the cylinders, fixed on
+-- their incoming end and equal to the specified map on the outgoing end.
+theorem cylinder_isotopy (S : TopCat) (h : unitInterval → S ≃ₜ S)
+    (fwd : Continuous fun p : unitInterval × S => h p.1 p.2)
+    (bwd : Continuous fun p : unitInterval × S => (h p.1).symm p.2)
+    (atZero : h 0 = Homeomorph.refl S) :
+    ∃ e : (unitInterval × S) ≃ₜ (unitInterval × S),
+      (∀ x : S, e (0,x) = (0,x)) ∧ (∀ x : S, e (1,x) = (1,h 1 x)) := by
+  refine ⟨collarIsotopy S h fwd bwd, ?_, fun _ => rfl⟩
+  intro x
+  change ((0 : unitInterval), h 0 x) = _
+  rw [atZero]
+  rfl
+#check cylinder_isotopy
 -- Corollary 4.2.4 · p. 78. Once τ is a functor on that groupoid, restriction to the
 -- automorphisms of N gives the representation of its mapping class group.
 #check Functor.mapAut
@@ -168,6 +222,9 @@ example {k : Type*} [Field k] (D a : kˣ) : surgeryScalar D a 1 0 ((D : k) ^ 2) 
 #check surfaceBlock_verlinde
 -- The anomaly-free generators act linearly on the categorical torus block Hom(𝟙,H).
 #check vacuumTorus_zeroCharge
+-- The two center Gauss sums coincide even for the more general balanced
+-- twists induced by pivotal structures. The ribbon case uses a spherical input.
+#check FusionCenter.pivotal_center_gaussSum
 -- Remark 4.4.4 · p. 83. Statement only (Funar [Fu]).
 -- A multiplicative complex invariant of connected sums taking conjugate values under
 -- reversal comes from an essentially unique unextended TQFT, in the cited formulation.
@@ -214,6 +271,10 @@ example {C : Type*} [Category* C] [MonoidalCategory C] {U V W : C}
 -- They transport the normalized Hopf-link matrix to this space in the vacuum case.
 #check vacuumTorusCoordinates
 #check vacuumTorus_zeroCharge
+-- On the simple puncture block the three handle identities give the
+-- projective action and its fourth power. The geometric S is still required.
+#check punctured_torus
+#check meridian_on_block
 -- Example 4.5.7 · p. 90. Statement only. Surgery on the special link of Fig. 4.15
 -- presents the cylinder on a one-marked torus and gives the identity on Hom(W,H).
 -- Example 4.5.8 · pp. 90–91. The adjacent exchange of marked points on the sphere

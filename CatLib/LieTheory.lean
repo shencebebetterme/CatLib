@@ -8,6 +8,7 @@ public import CatLib.LieTheory.CartanHyperplanes
 public import CatLib.LieTheory.CharacterSplitting
 public import CatLib.LieTheory.ClosedImage
 public import CatLib.LieTheory.CompactKilling
+public import CatLib.LieTheory.CoordinateRotations
 public import CatLib.LieTheory.DerivedNilpotent
 public import CatLib.LieTheory.DetectingCasimir
 public import CatLib.LieTheory.EnvelopingAlgebra.Casimir
@@ -42,10 +43,11 @@ public import CatLib.LieTheory.LocallyNilpotentBasis
 public import CatLib.LieTheory.LocallyNilpotentGenerators
 public import CatLib.LieTheory.OneParameter
 public import CatLib.LieTheory.OpenSubgroup
-public import CatLib.LieTheory.RightBracket
 public import CatLib.LieTheory.PerfectSpecialLinear
+public import CatLib.LieTheory.RealLine
 public import CatLib.LieTheory.Reductive
 public import CatLib.LieTheory.RegularLocus
+public import CatLib.LieTheory.RightBracket
 public import CatLib.LieTheory.RootSlTwo
 public import CatLib.LieTheory.RootSystem.ChamberGalleries
 public import CatLib.LieTheory.RootSystem.ChamberOrbit

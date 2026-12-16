@@ -5,6 +5,16 @@ public import CatLib.ModularFunctor.SewingCoherence
 public import CatLib.ModularFunctor.VacuumTorus
 public import CatLib.ModularFunctor.SewingMatrices
 public import CatLib.ModularFunctor.TorusCubic
+import CatLib.FusionCategory.Frobenius.ThreeActions
+import CatLib.FusionCategory.Frobenius.DiskCentral
+import CatLib.FusionCategory.Frobenius.DiskCommute
+import CatLib.FusionCategory.Frobenius.BlockSlide
+import CatLib.FusionCategory.Frobenius.AssociateMotion
+import CatLib.FusionCategory.Frobenius.HochschildRotation
+import CatLib.FusionCategory.Frobenius.TwistSlide
+import CatLib.FusionCategory.Indicators.HigherRotationIndicator
+import CatLib.Modular.WZW.ModularRelation
+import Mathlib.GroupTheory.SemidirectProduct
 public import CatLib.CategoryTheory.LabeledFibers
 public import CatLib.CategoryTheory.Semisimple.CompositionSewing
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakContraction
@@ -63,6 +73,22 @@ discussion resumes in the middle of 5.1.5 on p. 95.
 #check Functor.mapAut
 -- Theorem 5.1.4 (Dehn) · p. 94. Statement only. Twists about simple closed curves
 -- generate the mapping class group of a connected closed oriented surface.
+-- In the integral homology model for genus one, two transverse twists
+-- generate. Their product in the order ABA is S⁻¹.
+open ModularGroup Subgroup in
+theorem transverse_twists :
+    closure {T, S * T * S⁻¹} = ⊤ := by
+  have h : T * (S * T * S⁻¹) * T = S⁻¹ := by decide
+  apply top_unique
+  rw [← SpecialLinearGroup.SL2Z_generators, closure_le]
+  have a : T ∈ closure {T, S * T * S⁻¹} := subset_closure (by simp)
+  have b : S * T * S⁻¹ ∈ closure {T, S * T * S⁻¹} := subset_closure (by simp)
+  rintro x (rfl | hx)
+  · have hm := mul_mem (mul_mem a b) a
+    rw [h] at hm
+    exact inv_mem_iff.mp hm
+  · exact (Set.mem_singleton_iff.mp hx).symm ▸ a
+#check transverse_twists
 -- Example 5.1.5 · pp. 94–95. Γ₁ ≅ SL₂(ℤ). In its presentation on s,t the cubic
 -- relation alone implies s²t = ts². Meridian and longitude twists also generate it.
 #check square_commutes_of_torus_relation
@@ -83,9 +109,35 @@ discussion resumes in the middle of 5.1.5 on p. 95.
 #check square_commutes_of_torus_relation
 -- Substitution u=t⁻¹ and v=tst converts the cubic presentation to the three-strand braid relation.
 #check torusBraidGenerators
+-- The corresponding half twist s=uvu squares to the full three-strand twist.
+#check Frobenius.External.Three.half_full
+#check Frobenius.Disk.full_central
 -- Example 5.1.12 · p. 97. Statement only. Compactly supported mapping classes of the
 -- plane with n tangent-marked points form the framed braid group ℤⁿ ⋊ Bₙ, with the
 -- braid permuting coordinates.
+-- Conjugating the integral frame rotations by an ordinary braid permutes
+-- them by its endpoint permutation. The full disk twist acts trivially on them.
+open ArtinBraid in
+def frameAction (n : ℕ) : GroupOn n →* MulAut (Fin n → Multiplicative ℤ) where
+  toFun b :=
+    { toFun := fun x i => x ((endpointPerm n b)⁻¹ i)
+      invFun := fun x i => x (endpointPerm n b i)
+      left_inv := by intro x; ext i; simp
+      right_inv := by intro x; ext i; simp
+      map_mul' := fun _ _ => rfl }
+  map_one' := by ext x i; simp
+  map_mul' := by intros; ext x i; simp
+
+abbrev FramedBraids (n : ℕ) :=
+  (Fin n → Multiplicative ℤ) ⋊[frameAction n] ArtinBraid.GroupOn n
+
+open ArtinBraid SemidirectProduct in
+theorem braid_moves_frames {n : ℕ} (b : GroupOn n) (x : Fin n → Multiplicative ℤ) :
+    (inr b * inl x * inr b⁻¹ : FramedBraids n) =
+      inl (fun i => x ((endpointPerm n b)⁻¹ i)) :=
+  (inl_aut (φ := frameAction n) b x).symm
+#check braid_moves_frames
+#check Frobenius.BraidPadding.full_pure
 
 -- Definition 5.1.13 · pp. 97–98. A C-extended modular functor assigns polylinear
 -- finite-dimensional spaces τ(Σ;Wα), functorial under isotopy classes and monoidal
@@ -120,6 +172,13 @@ discussion resumes in the middle of 5.1.5 on p. 95.
 -- and simply connected. In a space with that property there is precisely one path
 -- class between any two parameterizations.
 #check simply_connected_iff_unique_homotopic
+-- In the disk braid presentation, disjoint packet moves commute (MF4)
+-- and crossing a union of two packets factors through the two crossings
+-- (MF6). This checks the braid relations without identifying the move complex.
+#check Frobenius.Disk.front_back
+#check Frobenius.Disk.Intervals.roll_add
+-- On the two-point ribbon block the boundary twists coincide (MF7).
+#check Frobenius.ribbon_slides
 -- Example 5.2.4 · p. 104. A boundary twist is performed by inserting a nearby cut,
 -- doing the inverse generalized braid in the resulting annulus and fusing the cut.
 -- S-move · pp. 104–105. On a one-holed torus it exchanges the old meridional cut
@@ -135,6 +194,9 @@ discussion resumes in the middle of 5.1.5 on p. 95.
 -- one-holed torus (ST)³ = S², S²T = TS² and S⁴ is the inverse boundary twist.
 #check square_commutes_of_torus_relation
 #check torusBraidGenerators
+-- The two sides of the cubic relation are the full twist in the braid model.
+#check Frobenius.External.Three.cube_full
+#check Frobenius.External.Three.half_full
 -- Theorem 5.2.10 · pp. 107–108. Statement only. In arbitrary genus, adjoining
 -- the S-move and relations MF8–MF9 gives a connected and simply connected complex.
 
@@ -170,6 +232,14 @@ discussion resumes in the middle of 5.1.5 on p. 95.
 -- It is an isomorphism for a finite split simple-label set.
 #check Semisimple.compositionSewEquiv
 #check Semisimple.compositionSew_single
+-- Rotation on invariants is natural in both blocks, is involutive on
+-- pairs, and composes under tensoring. On n equal labels its nth power
+-- is the identity (MS4). The full twist computes the balancing correction.
+#check Frobenius.Hochschild.pivotalRotation
+#check Frobenius.Hochschild.Rotation.tensor
+#check cyclicRotationLinear_pow
+#check Frobenius.BraidPadding.full_balance
+#check Frobenius.ribbon_slides
 -- Definition 5.3.4 · p. 111. A weak dual corepresents X ↦ Hom(𝟙,V⊗X). Weak rigidity
 -- requires this assignment to give a contravariant equivalence. Applying the Hom
 -- equivalence to the identity supplies a coevaluation. Rigidity supplies weak duals.
@@ -224,9 +294,19 @@ def SemisimpleWeakRigidityQuestion (C : Type*) [Category* C] [Abelian C] [Monoid
 #check Sewing.deleteUnit
 -- For structural unitors and associators of an existing monoidal category this is the triangle.
 #check MonoidalCategory.triangle
--- Corollary 5.3.12 · p. 114. Statement only for the reconstruction: the unitors
--- obtained from (5.3.13) obey the triangle. The required equation in Mathlib is:
-#check MonoidalCategory.triangle
+-- Corollary 5.3.12 · p. 114. Statement only for the reconstruction. The
+-- unitors obtained from (5.3.13) obey the triangle. Given the two deletion
+-- diagrams of 5.3.11 and the definition of the associator by flattening
+-- to the common word P, the conclusion uses no monoidal coherence axioms.
+theorem triangle_of_flattening {C : Type*} [Category* C] [MonoidalCategoryStruct C]
+    (X Y P : C) (l : (X ⊗ 𝟙_ C) ⊗ Y ≅ P) (r : X ⊗ (𝟙_ C ⊗ Y) ≅ P)
+    (delete : P ⟶ X ⊗ Y)
+    (assoc : (α_ X (𝟙_ C) Y).hom = l.hom ≫ r.inv)
+    (left : l.hom ≫ delete = (ρ_ X).hom ▷ Y)
+    (right : r.hom ≫ delete = X ◁ (λ_ Y).hom) :
+    (α_ X (𝟙_ C) Y).hom ≫ X ◁ (λ_ Y).hom = (ρ_ X).hom ▷ Y := by
+  rw [assoc, ← left, ← right, Category.assoc, Iso.inv_hom_id_assoc]
+#check triangle_of_flattening
 -- Proposition 5.3.13 · pp. 115–116. In a semisimple weakly rigid
 -- category with V** ≅ V, project id ⊗ i_Vᵢ : Vᵢ* → (Vᵢ* ⊗ Vᵢ) ⊗ Vᵢ* onto the
 -- unit channel of the first pair. The resulting aᵢ : 𝟙 → Vᵢ* ⊗ Vᵢ is nonzero
@@ -294,6 +374,29 @@ def SemisimpleWeakRigidityQuestion (C : Type*) [Category* C] [Abelian C] [Monoid
 -- ribbon morphism equality (5.5.4) for every triple of simple labels i,j,k.
 -- Proposition 5.5.3 · p. 123. Statement only. For a nondegenerate C-extended MF on
 -- semisimple abelian C, S₀₀ ≠ 0 implies rigidity, hence modularity.
+-- Given the unit specialization of (5.5.7) on the two identity blocks,
+-- divide the vacuum row by S₀₀. This recovers the contraction of 5.3.14.
+-- Deriving that specialization from MF9 remains open.
+theorem rigid_of_vacuum_row {C : Type*} [Category* C] [Abelian C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [BraidedCategory C]
+    [Linear ℂ C] [MonoidalLinear ℂ C] (W : WeakRigidity C)
+    (ss : ∀ Y : C, IsFiniteSemisimple Y) (a : ℂ) (ha : a ≠ 0)
+    (row : ∀ X : C, Simple X → ∃ p : W.dual.functor.obj (.op X) ⊗ X ⟶ 𝟙_ C,
+      let c := weakCoevaluation (W.represents X)
+      W.contractBlocks X p c c = a • c) :
+    Nonempty (RigidCategory C) := by
+  refine ⟨rigidOfSimpleCupContractions W ss fun X hX => ?_⟩
+  obtain ⟨p, hp⟩ := row X hX
+  let c := weakCoevaluation (W.represents X)
+  refine ⟨a⁻¹ • p, ?_⟩
+  change W.contractBlocks X (a⁻¹ • p) c c = c
+  calc
+    _ = a⁻¹ • W.contractBlocks X p c c := by
+      simp [WeakRigidity.contractBlocks, monoidalComp,
+        MonoidalLinear.smul_whiskerRight, MonoidalLinear.whiskerLeft_smul,
+        Linear.smul_comp, Linear.comp_smul]
+    _ = c := by rw [show W.contractBlocks X p c c = a • c from hp, inv_smul_smul₀ ha]
+#check rigid_of_vacuum_row
 -- Corollary 5.5.4 · p. 123. Statement only for the action. With p⁺ = p⁻, Γ′g,n
 -- acts on Hom(𝟙,H^⊗g ⊗ W₁ ⊗ ⋯ ⊗ Wₙ). For g=n=1 it is the action of 3.1.17.
 #check surfaceBlock
@@ -303,6 +406,12 @@ def SemisimpleWeakRigidityQuestion (C : Type*) [Category* C] [Abelian C] [Monoid
 -- For the unmarked genus-one space the action is explicitly linear on Hom(𝟙,H).
 #check vacuumTorusCoordinates
 #check vacuumTorus_zeroCharge
+-- A disk acting on a packet of boundary labels acts by the colored
+-- braid action. Reassociation has trivial braid, and braids on the
+-- two subdisks act independently.
+#check Frobenius.Disk.associate_action
+#check Frobenius.Disk.front_action
+#check Frobenius.Disk.back_action
 -- Remark 5.5.5 · p. 123. For arbitrary multiplicative central charge the action is
 -- projective. For the unmarked torus CatLib constructs the homomorphism to PGL on
 -- simple labels, sending T to the inverse twist in its matrix convention.
@@ -435,6 +544,10 @@ example {I : Type*} [DecidableEq I] (boundary : Finset I) (a b : I) :
 #check CatLib.FusionCenter.positive_mul_negativeGaussSum
 -- Squaring the normalized surgery anomaly gives exactly p⁺/p⁻ for either rank choice.
 #check surgeryAnomaly_square
+-- The WZW matrices also satisfy the cubic projective relation at every
+-- type and level, using the inverse twist in the positive Fourier convention.
+#check WZW.DynkinType.modularRelation
+#check WZW.DynkinType.anomaly_norm
 #check liftedProduct_centralCharge
 
 /-! ## 5.8. From 2D MF to 3D TQFT -/

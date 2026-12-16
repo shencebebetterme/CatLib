@@ -10,6 +10,7 @@ public import CatLib.RepresentationTheory.UnitaryMatrixCoefficients
 public import CatLib.LieTheory.SpecialUnitaryRealForm
 public import CatLib.RepresentationTheory.CompactAveraging
 public import CatLib.LieTheory.OneParameter
+public import CatLib.LieTheory.RealLine
 public import CatLib.CategoryTheory.Semisimple.SchurGenerators
 public import CatLib.RepresentationTheory.TangentOrbit
 public import CatLib.LieTheory.EnvelopingAlgebra.IndependentWords
@@ -68,6 +69,9 @@ group it uses smooth ones. Mathlib's `Representation` stores the algebraic actio
 -- descent for the representation homomorphism is the quotient universal property.
 #check QuotientGroup.lift
 #check QuotientGroup.lift_comp_mk'
+-- For representations of the real line, differentiating at zero gives
+-- an equivalence of intertwining equations in any fixed dimension.
+#check RealLine.intertwines_iff
 
 -- Lemma 4.4 (p. 50). For N = Endℂ(V), a real Lie homomorphism extends uniquely
 -- to a complex Lie homomorphism by a ⊗ x ↦ a • ρ(x). A complex-linear
@@ -105,6 +109,9 @@ example {G : Type*} [Group G] (g : G) (z : ℂ) :
 -- p. 51. Statement only. For connected G, a subspace is G-stable iff it is Lie(G)-stable.
 -- The representative-function tangent gives the forward implication algebraically.
 #check FunctionTangent.action_mem
+-- For the additive real line every invariant subspace is detected by
+-- the derivative at zero, and conversely.
+#check RealLine.stable_iff
 -- Lemma 4.10 (p. 51). On the dual take the inverse transpose, on a direct sum
 -- act componentwise, and on a tensor product act on both factors.
 #check Representation.dual
@@ -150,10 +157,21 @@ example {k L : Type*} [CommRing k] [LieRing L] [LieAlgebra k L]
 -- of irreducibles. Equivalently every subrepresentation has a complement.
 #check Representation.IsSemisimpleRepresentation
 
--- Example 4.19 (p. 53). Statement only. Smooth representations of (ℝ,+) are
+-- Example 4.19 (p. 53). Smooth representations of (ℝ,+) are
 -- t ↦ exp(tA). Isomorphism amounts to similarity of A. The representation is
 -- completely reducible iff A is diagonalizable, and irreducible iff its dimension is one.
 #check oneParameter_eq_exp
+-- Differentiating at zero detects the intertwiners. For an isomorphism,
+-- choose coordinates of equal dimension and take the intertwiner invertible.
+-- The invariant subspaces agree, since a closed subalgebra containing
+-- the generator contains each exponential and conversely contains the
+-- derivative at zero if it contains the whole one-parameter group.
+#check RealLine.intertwines_iff
+#check RealLine.stable_iff
+#check RealLine.invariantOrder
+#check RealLine.diagonal_iff
+#check RealLine.completely_reducible_iff
+#check RealLine.irreducible_iff
 #check Representation.IsIrreducible.finrank_eq_one_of_isMulCommutative
 
 -- Lemma 4.20 (p. 53). The eigenspaces of an intertwiner are stable. When the

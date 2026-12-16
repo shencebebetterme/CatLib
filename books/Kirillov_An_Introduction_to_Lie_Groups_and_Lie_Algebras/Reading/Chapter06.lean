@@ -4,6 +4,8 @@ public import CatLib.LieTheory.RootSlTwo
 public import CatLib.LieTheory.CompactKilling
 public import CatLib.LieTheory.DetectingCasimir
 public import CatLib.LieTheory.CartanHyperplanes
+public import CatLib.LieTheory.SpecialUnitaryRealForm
+import CatLib.LieTheory.TraceCriterion
 
 public import CatLib.LieTheory.RegularLocus
 
@@ -19,6 +21,7 @@ public import Mathlib.Algebra.Lie.Rank
 public import Mathlib.Algebra.Lie.Weights.RootSystem
 public import Mathlib.LinearAlgebra.JordanChevalley
 public import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
 # Chapter 6. Complex Semisimple Lie Algebras
@@ -95,8 +98,14 @@ end
 -- Theorem 6.13 (p. 91). Statement only. A complex semisimple g is the complexification
 -- of a compact real form, unique up to conjugacy. For any connected complex integration G,
 -- the corresponding compact real group can be chosen inside G.
+-- The special linear family has an explicit real form.
+#check complexifySpecialUnitaryEquiv
 -- Example 6.14 (p. 91). Statement only. The compact forms of sl(n,ℂ) and SL(n,ℂ)
 -- are respectively su(n) and SU(n).
+-- Complexification of the traceless skew-adjoint Lie algebra is checked
+-- in every size. The assertion on integrating Lie groups remains.
+#check specialUnitaryLie
+#check complexifySpecialUnitaryEquiv
 
 /-! ## 6.3. Complete reducibility of representations -/
 
@@ -152,11 +161,69 @@ end
 #check Module.End.IsSemisimple
 #check IsNilpotent
 
--- Theorem 6.26 (p. 95). Statement only. Every x has a unique x = s + n with semisimple
+-- Theorem 6.26 (p. 95). Every x has a unique x = s + n with semisimple
 -- s, nilpotent n and [s,n] = 0. Every y commuting with x commutes with s. The operator
 -- decomposition applied to ad(x) supplies the semisimple and nilpotent parts in End(g).
 #check Module.End.exists_isNilpotent_isSemisimple
 #check LieDerivation.IsKilling.exists_eq_ad
+section
+open Module.End
+attribute [local instance 100] LieRing.ofAssociativeRing
+
+-- On the generalized eigenspaces of ad x its semisimple part acts by the
+-- eigenvalue. The bracket adds these eigenvalues, so the part is a derivation.
+theorem intrinsicJordan {K L : Type*} [Field K] [CharZero K] [IsAlgClosed K]
+    [LieRing L] [LieAlgebra K L] [FiniteDimensional K L] [IsKilling K L] (x : L) :
+    ∃ s n : L, x = s + n ∧ (ad K L s).IsSemisimple ∧ IsNilpotent (ad K L n) ∧
+      ⁅s,n⁆ = 0 ∧ (∀ y : L, ⁅x,y⁆ = 0 → ⁅s,y⁆ = 0) ∧
+      (∀ u v, x = u + v → (ad K L u).IsSemisimple → IsNilpotent (ad K L v) →
+        ⁅u,v⁆ = 0 → u = s ∧ v = n) := by
+  let T := ad K L x
+  obtain ⟨N, -, S, hS, hn, hs, eqn⟩ := T.exists_isNilpotent_isSemisimple
+  have hcomm := Algebra.commute_of_mem_adjoin_self hS
+  have acts {a : K} {y : L} (h : y ∈ T.maxGenEigenspace a) : S y = a • y := by
+    rw [maxGenEigenspace_eq] at h
+    exact apply_eq_of_mem_of_comm_of_isFinitelySemisimple_of_isNil h hcomm
+      hs.isFinitelySemisimple (by rwa [eqn, add_sub_cancel_right])
+  have span (y : L) : y ∈ ⨆ a : K, T.maxGenEigenspace a := by
+    rw [iSup_maxGenEigenspace_eq_top]
+    exact Submodule.mem_top
+  have rule (y z : L) : S ⁅y,z⁆ = ⁅S y,z⁆ + ⁅y,S z⁆ := by
+    refine Submodule.iSup_induction (fun a => T.maxGenEigenspace a)
+      (motive := fun u => S ⁅u,z⁆ = ⁅S u,z⁆ + ⁅u,S z⁆) (span y) ?_ ?_ ?_
+    · intro a u hy
+      refine Submodule.iSup_induction (fun b => T.maxGenEigenspace b)
+        (motive := fun v => S ⁅u,v⁆ = ⁅S u,v⁆ + ⁅u,S v⁆) (span z) ?_ ?_ ?_
+      · intro b v hz
+        have h : ⁅u,v⁆ ∈ T.maxGenEigenspace (a + b) :=
+          LieModule.lie_mem_maxGenEigenspace_toEnd (x:=x) hy hz
+        rw [acts hy, acts hz, acts h, smul_lie, lie_smul, add_smul]
+      · simp
+      · intro v w h g; simp only [lie_add, map_add, h, g]; abel
+    · simp
+    · intro v w h g; simp only [add_lie, map_add, h, g]; abel
+  let D : LieDerivation K L L := ⟨S, fun y z => by
+    rw [rule, ← lie_skew (S y) z, sub_eq_add_neg, add_comm]⟩
+  obtain ⟨s, he⟩ := LieDerivation.IsKilling.exists_eq_ad D
+  have se : ad K L s = S := by rw [← LieDerivation.coe_ad_apply_eq_ad_apply s, he]
+  have ne : ad K L (x - s) = N := by
+    rw [map_sub, se, show ad K L x = N + S from eqn, add_sub_cancel_right]
+  have inj : Function.Injective (ad K L) := LieModule.IsFaithful.injective_toEnd
+  have comm (y z : L) : ⁅y,z⁆ = 0 ↔ Commute (ad K L y) (ad K L z) := by
+    rw [← inj.eq_iff, map_zero, LieHom.map_lie, Ring.lie_def, sub_eq_zero]
+    rfl
+  have cx (y : L) (h : ⁅x,y⁆ = 0) : ⁅s,y⁆ = 0 := by
+    rw [comm, se]
+    exact (Algebra.commute_of_mem_adjoin_singleton_of_commute hS ((comm _ _).mp h).symm).symm
+  have cs : ⁅s,x-s⁆ = 0 := by rw [lie_sub, cx x (lie_self _), lie_self, sub_zero]
+  refine ⟨s, x-s, by abel, se.symm ▸ hs, ne.symm ▸ hn, cs, cx, ?_⟩
+  intro u v hx hu hv huv
+  have eq : ad K L v + ad K L u = ad K L (x-s) + ad K L s := by
+    rw [← map_add, ← map_add, sub_add_cancel, add_comm v u, ← hx]
+  obtain ⟨h₁,h₂⟩ := isNilpotent_isSemisimple_unique hv hu
+    (ne.symm ▸ hn) (se.symm ▸ hs) ((comm _ _).mp huv).symm ((comm _ _).mp cs).symm eq
+  exact ⟨inj h₂, inj h₁⟩
+end
 -- Lemma 6.27 (p. 95). Bracketing generalized eigenvectors adds their eigenvalues.
 #check LieModule.lie_mem_maxGenEigenspace_toEnd
 -- Corollary 6.28 (p. 95). A nonzero semisimple complex Lie algebra
@@ -177,10 +244,42 @@ end
 #check perfectPair_opposite_weightSpaces
 #check LieAlgebra.rootSpaceProduct
 -- Lemma 6.31 (p. 96). At weight zero the preceding perfect pairing makes B
--- nondegenerate on g₀. Statement only for reductivity of g₀ and its closure
--- under taking the two Jordan components.
+-- nondegenerate on g₀. Restrict the adjoint action to this subalgebra.
+-- Its trace form is the restricted Killing form, so 5.48 gives reductivity.
 #check LinearMap.IsPerfPair.nondegenerate
 #check perfectPair_opposite_weightSpaces
+#check hasCentralRadical_of_nondegenerate_traceForm
+theorem zeroRoot_reductive {K L : Type*} [Field K] [CharZero K] [IsAlgClosed K]
+    [LieRing L] [LieAlgebra K L] [FiniteDimensional K L] [IsKilling K L]
+    (H : LieSubalgebra K L) [IsLieAbelian H]
+    (hs : ∀ x ∈ H, (ad K L x).IsSemisimple) :
+    HasCentralRadical K (zeroRootSubalgebra K L H) := by
+  have inv : (killingForm K L).lieInvariant H :=
+    fun x => LieModule.traceForm_lieInvariant K L L (x : L)
+  have h := perfectPair_opposite_weightSpaces (toral_iSup_weightSpace H ⟨inferInstance,hs⟩)
+    (killingForm K L) inv (IsKilling.killingForm_nondegenerate K L)
+    ⟨LieModule.traceForm_comm K L L⟩ (0 : H → K)
+  rw [neg_zero] at h
+  apply hasCentralRadical_of_nondegenerate_traceForm K _ L
+  let nondeg (V : Submodule K L) := ((killingForm K L).restrict V).Nondegenerate
+  change nondeg (zeroRootSubalgebra K L H).toSubmodule
+  have sem (x : H) : (LieModule.toEnd K H L x).IsSemisimple := hs x x.property
+  change nondeg (LieModule.genWeightSpace L (0 : H → K)).toSubmodule
+  rw [genWeightSpace_eq_weightSpace_of_semisimple sem]
+  exact LinearMap.IsPerfPair.nondegenerate h
+-- The zero space is the centralizer. Both Jordan components centralize
+-- the same family, even without assuming the family is toral.
+theorem jordan_centralizer {K L : Type*} [Field K] [CharZero K] [IsAlgClosed K]
+    [LieRing L] [LieAlgebra K L] [FiniteDimensional K L] [IsKilling K L]
+    (A : Set L) (x : L) (hx : ∀ y ∈ A, ⁅x,y⁆ = 0) :
+    ∃ s n : L, x = s + n ∧ (ad K L s).IsSemisimple ∧ IsNilpotent (ad K L n) ∧
+      ⁅s,n⁆ = 0 ∧ ∀ y ∈ A, ⁅s,y⁆ = 0 ∧ ⁅n,y⁆ = 0 := by
+  obtain ⟨s,n,e,hs,hn,h,hy,_⟩ := intrinsicJordan (K:=K) x
+  refine ⟨s,n,e,hs,hn,h,fun y hA => ?_⟩
+  have hz := hx y hA
+  have he := hy y hz
+  rw [e, add_lie, he, zero_add] at hz
+  exact ⟨he,hz⟩
 
 /-! ## 6.5. Cartan subalgebra -/
 
@@ -196,6 +295,10 @@ end
 -- proving self-centralization appears explicitly in Example 6.47 below.
 #check centralizes_diagonal_iff
 -- Theorem 6.35 (p. 97). Statement only. A toral subalgebra maximal by inclusion is Cartan.
+-- The theorem on zero spaces makes its centralizer reductive and its
+-- Jordan components stay inside. Equality with the toral subalgebra remains.
+#check zeroRoot_reductive
+#check jordan_centralizer
 #check LieAlgebra.zeroRootSubalgebra_eq_iff_is_cartan
 -- Corollary 6.36 (p. 97). A Cartan subalgebra exists, even as an Engel subalgebra.
 #check LieAlgebra.exists_isCartanSubalgebra_engel
@@ -260,6 +363,19 @@ end
 -- its intersection with H is iHℝ. Compatibility is needed: choose H as the
 -- complexification of a maximal torus in that compact form. For the standard H in sl(n),
 -- su(n) meets H in the purely imaginary traceless diagonals.
+open Matrix in
+theorem diagonal_skew_iff {n : Type*} [DecidableEq n] (d : n → ℂ) :
+    (diagonal d)ᴴ = -diagonal d ↔ ∀ i, (d i).re = 0 := by
+  constructor
+  · intro h i
+    have e := congrArg (fun A : Matrix n n ℂ => (A i i).re) h
+    simp at e
+    linarith
+  · intro h
+    ext i j
+    by_cases e : i = j
+    · subst j; apply Complex.ext <;> simp [h]
+    · simp [e, Ne.symm e]
 
 /-! ## 6.7. Regular elements and conjugacy of Cartan subalgebras -/
 
@@ -287,6 +403,32 @@ end
 #check LieAlgebra.isRegular_iff_finrank_engel_eq_rank
 -- Every prescribed Cartan has a point outside all root hyperplanes.
 #check exists_cartan_avoiding_roots
+-- The complement itself has the claimed topology in every Cartan.
+theorem cartanComplement_topology {L : Type*} [LieRing L] [LieAlgebra ℂ L]
+    [FiniteDimensional ℂ L] (H : LieSubalgebra ℂ L) [H.IsCartanSubalgebra]
+    [TopologicalSpace H] [IsTopologicalAddGroup H] [T2Space H] [ContinuousSMul ℂ H] :
+    let U := {x : H | ∀ a : LieModule.Weight ℂ H L, a.IsNonZero → a x ≠ 0}
+    IsOpen U ∧ Dense U ∧ IsPathConnected U := by
+  classical
+  let b := Module.finBasis ℂ H
+  let e := b.equivFunL.toHomeomorph
+  let R := {a : LieModule.Weight ℂ H L // a.IsNonZero}
+  let := Fintype.ofFinite R
+  let p := ∏ a : R, ∑ i, MvPolynomial.X i * MvPolynomial.C (a.val (b i))
+  have iff' (x : H) : (∀ a : LieModule.Weight ℂ H L, a.IsNonZero → a x ≠ 0) ↔
+      MvPolynomial.eval (e x) p ≠ 0 := by
+    have val (a : R) : (∑ i, e x i * a.val (b i)) = a.val x := by
+      simpa only [map_sum, map_smul, smul_eq_mul] using!
+        congrArg (a.val.toLinear ℂ H L) (b.sum_equivFun x)
+    simp only [p, map_prod, map_sum, map_mul, MvPolynomial.eval_X, MvPolynomial.eval_C,
+      val, Finset.prod_ne_zero_iff, Finset.mem_univ, true_implies]
+    exact ⟨fun h a => h _ a.property, fun h a ha => h ⟨a,ha⟩⟩
+  obtain ⟨x,hx⟩ := exists_cartan_avoiding_roots H
+  obtain ⟨ho,hd,hc⟩ := polynomial_nonvanishing_locus p (e x) ((iff' x).mp hx)
+  dsimp only
+  rw [show {y : H | ∀ a : LieModule.Weight ℂ H L, a.IsNonZero → a y ≠ 0} =
+    e ⁻¹' {v | MvPolynomial.eval v p ≠ 0} from Set.ext fun y => iff' y]
+  exact ⟨ho.preimage e.continuous, hd.preimage e.isOpenMap, e.isPathConnected_preimage.mpr hc⟩
 -- Theorem 6.53 (pp. 103–104). The centralizer of a regular semisimple x is Cartan.
 -- Every Cartan occurs as the centralizer of a root-avoiding semisimple point.
 -- Statement only for global regularity of this point (equality of its Engel dimension to rank).

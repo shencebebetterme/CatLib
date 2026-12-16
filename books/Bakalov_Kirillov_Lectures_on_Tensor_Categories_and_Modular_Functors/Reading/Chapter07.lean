@@ -27,6 +27,8 @@ import CatLib.LieTheory.LocallyNilpotentGenerators
 import CatLib.Models.VerlindeTwo.QuantumQuotient
 import CatLib.Models.VerlindeTwo.ThreePoint
 import CatLib.Models.SlTwo.SU2
+import CatLib.Models.WZW.AllTypes
+import CatLib.Modular.WZW.Gaussian
 import Mathlib.LinearAlgebra.ExteriorPower.Basis
 import Mathlib.RingTheory.PowerSeries.Substitution
 
@@ -58,6 +60,25 @@ section Chapter07
 #check SlTwo.SU2.threePoint
 #check SlTwo.SU2.threePoint_rank
 #check SlTwo.SU2.tensorLines
+-- The quantum group construction now works for every simple type and
+-- every natural level. Its three-point ranks use the outgoing dual line.
+-- An affine realization of these spaces is still required.
+#check WZW.DynkinType.modular
+#check WZW.quantumModel
+#check WZW.quantumModel_verlinde_finrank
+
+open CategoryTheory MonoidalCategory in
+theorem wzw_threePoint_rank (t : WZW.DynkinType) (k : ℕ) (a b c : WZW.Weight t k) :
+    let m := WZW.quantumModel t k
+    t.verlinde k a b c =
+      (Module.finrank ℂ (𝟙_ m.C ⟶ (m.line a ⊗ m.line b) ⊗ (m.line c)ᘁ) : ℂ) := by
+  let m := WZW.quantumModel t k
+  have e : (m.line c ⟶ m.line a ⊗ m.line b) ≃ₗ[ℂ]
+      (𝟙_ m.C ⟶ (m.line a ⊗ m.line b) ⊗ (m.line c)ᘁ) :=
+    (Linear.homCongr ℂ (λ_ _).symm (Iso.refl _)).trans
+      (tensorRightHomLinearEquiv ℂ _ (m.line c) ((m.line c)ᘁ) _)
+  exact (WZW.quantumModel_verlinde_finrank t k a b c).trans (congrArg Nat.cast e.finrank_eq)
+
 -- Theorem 7.0.2 (Finkelberg, as stated in this edition) · pp. 173–174. Statement only.
 -- At κ=k+h∨ this is equivalent as a modular tensor category to the root-of-unity
 -- quantum-group subquotient Cⁱⁿᵗ(𝔤,κ) from §3.3.
@@ -71,6 +92,13 @@ section Chapter07
 #check VerlindeTwo.Summand.lineDecomposition
 #check VerlindeTwo.channel_rank
 #check VerlindeTwo.channelEquiv
+-- In arbitrary type the trace quotient closes on the surviving alcove
+-- and has the predicted character, S and dimension formulas. The affine
+-- comparison functor of the theorem remains to be constructed.
+#check WZW.DynkinType.survivingClosed
+#check WZW.DynkinType.characters
+#check WZW.quantumModel_normalizedS
+#check WZW.quantumModel_qdim
 
 /-! ### 7.1. Preliminaries on affine Lie algebras -/
 
@@ -88,6 +116,13 @@ section Chapter07
 -- eθ[−1]^(k−⟨λ,θ∨⟩+1)vλ. Modes shift homogeneous degree by their index. D is the
 -- graded restricted dual twisted by a[n]↦(−1)^n a[−n], K↦−K, and sends λ to −w₀λ.
 -- These affine representation and classification results are Statement only.
+-- The bound cuts out the shifted alcove, with the stated involution
+-- on labels. This involution gives duality in the quantum model.
+#check WZW.DynkinType.highestRoot_apply
+#check WZW.DynkinType.shiftedEquiv
+#check WZW.DynkinType.charge_shifted
+#check WZW.DynkinType.charge_charge
+#check WZW.quantumModel_labels_charge
 
 /-! ### 7.2. Reminders from algebraic geometry -/
 
@@ -150,6 +185,23 @@ section Chapter07
 #check coinvariants_quotient_lieSpan
 -- Corollary 7.3.5 · p. 179. Statement only. For integrable insertions, inserting the
 -- vacuum L₀ at a new marked point via its highest-weight vector preserves coinvariants.
+-- The corresponding three-point rule in the quantum model is the
+-- Kronecker delta. Propagation on a general curve remains open.
+#check WZW.quantumModel_labels_vacuum
+#check WZW.DynkinType.verlinde_vacuum
+#check wzw_threePoint_rank
+
+open CategoryTheory MonoidalCategory in
+noncomputable def wzw_vacuum_insertion (t : WZW.DynkinType) (k : ℕ) (X : WZW.W t k) :
+    let m := WZW.quantumModel t k
+    (𝟙_ m.C ⟶ X) ≃ₗ[ℂ] (𝟙_ m.C ⟶ X ⊗ m.line (WZW.Weight.vacuum t k)) := by
+  let m := WZW.quantumModel t k
+  have h : m.labels (WZW.Weight.vacuum t k) = fusionUnitClass ℂ :=
+    WZW.quantumModel_labels_vacuum t k
+  let e : m.line (WZW.Weight.vacuum t k) ≅ 𝟙_ m.C :=
+    (m.repIso _).symm ≪≫ eqToIso (congrArg SimpleClass.rep h) ≪≫ fusionUnitClassRepIso ℂ
+  exact Linear.homCongr ℂ (Iso.refl _) ((ρ_ X).symm ≪≫ (Iso.refl X ⊗ᵢ e.symm))
+
 -- Proposition 7.3.6 · p. 179. Statement only. Integral-level integrable insertions have
 -- finite-dimensional coinvariants on each compact marked curve.
 -- Lemma 7.3.7 · p. 179. If Lie generators of a finite-dimensional Lie
@@ -171,6 +223,11 @@ section Chapter07
 -- p. 180. With insertions at 0 and ∞ and Weyl modules at zᵢ, the dual coinvariants
 -- are loop intertwiners from V₀⊗(⊗ᵢ Vλᵢ(zᵢ)) into the completion of D V∞.
 -- The three-point sl₂ dimensions give the fusion multiplicities of (3.3.24).
+-- The ranks are known in the algebraic model. The quotient by T^(k+1)
+-- and its comparison with these ranks are still needed.
+#check SlTwo.SU2.threePoint_rank
+#check wzw_threePoint_rank
+#check WZW.DynkinType.kacWalton_integral
 -- Remark 7.3.9 · p. 181. For integrable insertions, higher current-algebra homology
 -- factors as H₀ with those coefficients tensored with homology with trivial coefficients.
 
@@ -330,11 +387,38 @@ example (x y : ℂ) (hx : x ≠ 0) (k l : ℕ) :
 -- Theorem 7.7.1 · p. 194. Statement only. For a one-node stable curve with integrable
 -- labels, normalization gives τ(C) ≅ ⨁_{λ∈Pₖ} τ(Cᵛ;…,Lλ,DLλ) by inserting the
 -- canonical tensor in the finite-dimensional tops at the two preimages of the node.
+-- The insertion is independent of basis and killed by the diagonal Lie
+-- algebra. In the fusion model the two four-point rank sums agree.
+-- Descent and invertibility for the nodal curve remain open.
+#check sewingTensor_eq_sum
+#check sewingTensor_lie_zero
+#check WZW.DynkinType.verlinde_assoc
 -- Lemma 7.7.2 · p. 195. Statement only. Inserting the cyclic vector 1 of the induced
 -- two-point module U on the normalization identifies its coinvariants with those on C.
 -- In U this vector is killed by both positive current algebras and the diagonal 𝔤.
 -- Lemma 7.7.3 · p. 195. Statement only. The maximal integrable quotient of U is
 -- ⨁_{λ∈Pₖ} Lλ⊗DLλ, each dual pair occurring once.
+-- The multiplicity of the vacuum is exactly one for dual pairs and
+-- zero otherwise in the quantum model. Identifying U is a separate step.
+#check WZW.DynkinType.verlinde_unit
+#check WZW.quantumModel_labels_charge
+
+open CategoryTheory MonoidalCategory Limits CatLib.ModularFunctor in
+attribute [local instance] Abelian.hasFiniteBiproducts in
+noncomputable def wzw_handle (t : WZW.DynkinType) (k : ℕ)
+    [Fintype (SimpleClass (WZW.W t k))] :
+    let m := WZW.quantumModel t k
+    (⨁ fun a : WZW.Weight t k => m.line a ⊗ m.line (t.charge k a)) ≅
+      handleObject (C := m.C) ℂ := by
+  let m := WZW.quantumModel t k
+  let e := Fintype.equivFin (SimpleClass m.C)
+  refine biproduct.whiskerEquiv (g := handleSummand (C := m.C) ℂ)
+    (m.labels.trans e) (fun a => ?_)
+  simp only [handleSummand, Equiv.trans_apply, e, Equiv.symm_apply_apply]
+  have h : m.labels (t.charge k a) = fusionDualClass ℂ (m.labels a) :=
+    WZW.quantumModel_labels_charge t k a
+  rw [← h]
+  exact m.repIso a ⊗ᵢ m.repIso _
 
 /-! ### 7.8. The gluing axiom for the bundle of coinvariants -/
 
@@ -347,6 +431,13 @@ example (x y : ℂ) (hx : x ≠ 0) (k l : ℕ) :
 -- branch parameters t′=u/w and t″=v/w. The logarithmic field q∂q can be lifted by
 -- scaling one branch. The normalized bundle descends along (v′,v″)↦v′⊗v″ because
 -- dual labels have equal conformal weight.
+theorem wzw_dual_weight (t : WZW.DynkinType) (k : ℕ) (a : WZW.Weight t k) :
+    (t.charge k a).casimir = a.casimir := by
+  have eq := t.levelForm.invariant t.longest (t.charge k a).shifted (t.charge k a).shifted
+  rw [t.charge_shifted, map_neg, LinearMap.map_neg₂, neg_neg, a.shifted_norm,
+    WZW.Weight.shifted_norm] at eq
+  exact add_right_cancel eq.symm
+
 -- Proposition 7.8.4 · pp. 197–198. Statement only. Restricting log tangent fields to D
 -- gives the extension O_D ↪ Θ_S⁽⁰⁾ ↠ Θ_D, identified with first-order operators on
 -- the conormal line. The restricted logarithmic differential-operator algebra agrees
@@ -383,6 +474,21 @@ example (x y : ℂ) (hx : x ≠ 0) (k l : ℕ) :
 -- identification with the smoothed module requires Theorem 7.8.8.
 #check boundarySummandMonodromy_eigenspaces
 
+theorem wzw_twist (t : WZW.DynkinType) (k : ℕ) (a : WZW.Weight t k) :
+    a.twist = Complex.exp (2 * Real.pi * Complex.I *
+      conformalWeight (a.casimir : ℂ) ((k : ℂ) + t.dualCoxeter)) := by
+  unfold WZW.Weight.twist conformalWeight
+  congr 1
+  rw [div_mul_eq_div_div]
+  ring
+
+theorem wzw_coinvariant_turn (t : WZW.DynkinType) (k : ℕ) (a : WZW.Weight t k) :
+    Complex.exp (-conformalWeight (a.casimir : ℂ) ((k : ℂ) + t.dualCoxeter) *
+      (2 * Real.pi * Complex.I)) = a.twist⁻¹ := by
+  rw [wzw_twist, ← Complex.exp_neg]
+  congr 1
+  ring
+
 /-! ### 7.9. WZW modular functor -/
 
 -- Theorem 7.9.1 · p. 202. Statement only. With positive integral level and integrable
@@ -393,6 +499,10 @@ example (x y : ℂ) (hx : x ≠ 0) (k l : ℕ) :
 #check chargeMultiplier_neg
 -- On the contragredient Lie module the central scalar itself changes sign.
 #check dual_scalar_charge
+-- Dualizing all labels preserves the fusion coefficients and twists.
+#check WZW.DynkinType.verlinde_charge
+#check WZW.DynkinType.twist_charge
+#check wzw_dual_weight
 -- Corollary 7.9.3 · p. 202. Statement only. In Oₖⁱⁿᵗ the tensor unit is L₀, the twist
 -- is exp(2πiL₀), and Hom(𝟙,V₁⊠⋯⊠Vₙ) is the fiber of blocks on the standard
 -- punctured sphere. The text invokes rigidity; its modular matrices also act on affine
@@ -407,6 +517,12 @@ example (x y : ℂ) (hx : x ≠ 0) (k l : ℕ) :
 -- sl₂ level. The comparison with affine characters is still needed.
 #check SlTwo.SU2.normalizedS_eq
 #check SlTwo.SU2.twist_line
+-- The same checks for the quantum model in arbitrary simple type.
+#check WZW.quantumModel_labels_vacuum
+#check WZW.quantumModel_normalizedS
+#check WZW.Model.twist
+#check wzw_twist
+#check wzw_threePoint_rank
 -- For every rank-one label, the ribbon twist agrees with the exponential
 -- of the Sugawara conformal weight of the finite-dimensional top.
 example (k : ℕ) (j : SlTwo.Weight k) :

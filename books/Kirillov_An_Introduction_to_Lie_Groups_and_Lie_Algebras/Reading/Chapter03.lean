@@ -3,6 +3,9 @@ module
 public import CatLib.LieTheory.SpecialLinearMatrices
 public import CatLib.LieTheory.SpecialUnitaryRealForm
 public import CatLib.LieTheory.OneParameter
+public import CatLib.LieTheory.RightBracket
+public import CatLib.LieTheory.ClosedImage
+public import CatLib.LieTheory.CoordinateRotations
 public import CatLib.LieTheory.OpenSubgroup
 public import CatLib.LieTheory.SpecialUnitaryTwo
 public import CatLib.LieTheory.SkewAdjointRealForm
@@ -95,9 +98,12 @@ example (a : ℝ) : AddCircle.toCircle (a : AddCircle (1 : ℝ)) =
 #check oneParameter_eq_exp
 
 -- Example 3.10 (p. 31). The three skew coordinate-plane generators Jₓ,Jᵧ,J𝓏
--- in so(3,ℝ) exponentiate to rotations by t about their respective axes (statement
--- only for the exponential computation). The basis brackets are checked in §3.10.
+-- in so(3,ℝ) exponentiate to rotations by t about their respective axes.
+-- Each generator satisfies J³ = −J. The last check gives all three matrices
+-- with the signs of §3.10, where the basis brackets are checked.
 #check LieAlgebra.Orthogonal.mem_so (Fin 3) ℝ
+#check rotation_exp
+#check coordinate_rotations
 
 /-! ### 3.2. The commutator -/
 
@@ -113,9 +119,10 @@ example (a : ℝ) : AddCircle.toCircle (a : AddCircle (1 : ℝ)) =
 -- After bundling a Lie algebra homomorphism this is its bracket-preservation law.
 #check LieHom.map_lie
 
--- Corollary 3.13 (p. 32). Statement only. An abelian Lie group has zero bracket
--- on its Lie algebra. In Mathlib this conclusion is the predicate IsLieAbelian.
-#check IsLieAbelian
+-- Corollary 3.13 (p. 32). An abelian Lie group has zero tangent bracket.
+-- Left and right translations agree, so their opposite brackets agree as
+-- well. In characteristic zero this forces the bracket to vanish.
+#check abelian_tangent
 
 -- Example 3.14 (p. 32). For matrices the bracket is XY−YX. This is its value
 -- on the trace-zero matrix Lie algebra, with the inclusion into all matrices explicit.
@@ -202,9 +209,14 @@ example {L : Type*} [LieRing L] [IsLieAbelian L] (x y : L) : ⁅x, y⁆ = 0 :=
 #check rightInvariantField_one
 
 -- Corollary 3.28 (p. 36). Evaluation at 1 determines a right-invariant field.
--- Statement only for preservation of Kirillov's bracket by this identification.
+-- Inversion pulls the left-invariant extension back to the right-invariant
+-- extension of the negative velocity. Hence the usual vector-field bracket
+-- on right-invariant fields has the opposite sign to the tangent bracket.
+-- Kirillov reverses the vector-field bracket, giving the claimed identification.
 #check rightInvariantField_eq_extension
--- Mathlib uses left-invariant fields and its usual sign for the following identity.
+#check inversion_at_one
+#check inversion_pullback
+#check rightInvariant_bracket
 #check mulInvariantVector_mlieBracket
 
 /-! ### 3.6. Stabilizers and the center -/
@@ -312,6 +324,9 @@ end Integration
 -- integration is its quotient by a discrete central subgroup.
 #check discrete_normal_le_center
 #check Subgroup.isQuotientCoveringMap
+-- For a simply connected covering homomorphism the discrete central
+-- subgroup is canonically identified, up to the choice of loop convention.
+#check covering_kernel
 -- Corollary 3.44 (p. 41). Statement only. The Lie functor gives an equivalence
 -- from connected simply connected Lie groups to finite-dimensional Lie algebras
 -- over ℝ or ℂ (choose the same field on both sides).
@@ -359,8 +374,8 @@ noncomputable example (n : Type*) [Fintype n] [DecidableEq n] :
   complexifySkewAdjointEquiv
 
 -- Definition 3.51 (p. 43). A real form of a connected complex Lie group G is a
--- closed real Lie subgroup K for which Lie(K) is a real form of Lie(G). Statement
--- only for the following existence assertion: every real form of Lie(G) integrates
+-- closed real Lie subgroup K for which Lie(K) is a real form of Lie(G).
+-- Statement only for existence. Every real form of Lie(G) integrates
 -- to one of G when G is simply connected.
 
 -- Example 3.52 (p. 43). Statement only. SU(n) is a compact real form of SLₙ(ℂ).

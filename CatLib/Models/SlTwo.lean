@@ -3,6 +3,7 @@ module
 public import CatLib.Models.SlTwo.SU2
 public import CatLib.Models.SlTwo.WeylString
 public import CatLib.Models.SlTwo.GenericParameter
+public import CatLib.Models.SlTwo.GenericClebschGordan
 public import CatLib.Models.SlTwo.RacahFundamentalRows
 public import CatLib.Models.SlTwo.LowLevels
 public import CatLib.Models.SlTwo.LevelOne

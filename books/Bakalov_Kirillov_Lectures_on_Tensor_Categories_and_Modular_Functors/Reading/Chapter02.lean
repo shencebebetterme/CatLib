@@ -13,6 +13,10 @@ public import CatLib.TensorCategory.Ribbon.Hierarchy
 public import CatLib.TensorCategory.Ribbon.NegligibleMorphisms
 import CatLib.RepresentationTheory.OrientedBrauer.Evaluation
 import CatLib.Models.SlTwo.SU2
+import CatLib.Models.SlTwo.GenericClebschGordan
+import CatLib.HopfAlgebra.Quantum.DividedPowerPivot
+import CatLib.Modular.WZW.LongestRibbon
+import CatLib.Modular.WZW.TripleEdgeAction
 import CatLib.LieTheory.HighestWeight.WeylCharacter
 import CatLib.Models.FiniteVectorSpaces
 import CatLib.HopfAlgebra.Coalgebra
@@ -91,8 +95,8 @@ example (X Y : C) : GrothendieckRing.of X * GrothendieckRing.of Y =
   simpa only [GrothendieckRing.of_tensor] using GrothendieckRing.of_iso (β_ X Y)
 end
 
--- Example 2.1.10 · p. 32. Statement only for passage from the classical
--- and generic quantum module categories to the formal string basis.
+-- Example 2.1.10 · p. 32. Statement only for the complete identification
+-- of both Grothendieck rings with the invariant Laurent ring.
 -- For sl₂, Vₘ⊗Vₙ contains once each Vₖ with |m−n|≤k≤m+n and m+n+k even.
 -- The resulting character ring is ℤ[x,x⁻¹] invariant under inversion; generic q gives
 -- the same ring. For V₂ ⊗ V₃ the occurring highest weights are 1,3,5.
@@ -104,6 +108,13 @@ example : (Finset.range 6).filter (fun k => 1 ≤ k ∧ Even (2 + 3 + k)) = {1, 
 #check LieTheory.RankOne.clebsch_gordan
 #check LieTheory.RankOne.expansion_coeff
 #check LieTheory.RankOne.character_ring
+-- In the actual generic quantum category the two summands in the
+-- fundamental rule split. Iterating the recurrence in the Grothendieck
+-- ring gives every ordered product, and the classes commute.
+#check SlTwo.Generic.split
+#check SlTwo.Generic.cls_zero
+#check SlTwo.Generic.clebschGordan
+#check SlTwo.Generic.commute
 -- For comparison, the level-k category has a truncated tensor rule.
 #check SlTwo.SU2.tensorLines
 
@@ -166,6 +177,12 @@ example : (Finset.range 6).filter (fun k => 1 ≤ k ∧ Even (2 + 3 + k)) = {1, 
 #check QuantumGroup.antipode_sq_twoRho
 #check QuantumGroup.exists_twoRho_pivotal
 #check FiniteModuleRep.pivotalOfGroupLike_apply
+-- The same pivot works on Lusztig's divided-power specialization.
+-- At WZW levels its restriction to a full subcategory is ribbon.
+#check QuantumGroup.Lusztig.antipode_sq_of_wordPairing
+#check QuantumGroup.Lusztig.pivotalOfWord
+#check WZW.DynkinType.LongestAction.pivotal_component
+#check WZW.DynkinType.LongestAction.ambientRibbonCategory
 
 -- Lemma 2.2.5 · p. 34. Statement only. Write R₂₁⁻¹=∑ aⱼ⊗bⱼ. In the completion,
 -- u⁻¹=∑ S⁻¹(aⱼ)bⱼ and the twist is the central operator u⁻¹ q^(2ρ).
@@ -179,6 +196,11 @@ example : (Finset.range 6).filter (fun k => 1 ≤ k ∧ Even (2 + 3 + k)) = {1, 
 #check QuasitriangularStructure.drinfeldUnit_inv_inverseFlippedR
 #check QuasitriangularStructure.drinfeld_pivot_central
 #check FiniteModuleRep.pivot_comp_drinfeld_inverse
+-- At integral WZW levels the longest-word crossing gives the
+-- Drinfeld factor on the highest vector and the twist on the simple.
+#check WZW.DynkinType.longestAction
+#check WZW.DynkinType.LongestAction.drinfeld_highest
+#check WZW.DynkinType.LongestAction.line_twist
 
 -- Theorem 2.2.7 · p. 35. Statement only as printed. Drinfeld's category admits a ribbon
 -- structure with twist exp(πiD/κ), D the quadratic Casimir; the text specifies the usual
@@ -186,6 +208,20 @@ example : (Finset.range 6).filter (fun k => 1 ≤ k ∧ Even (2 + 3 + k)) = {1, 
 -- Taken literally, those four ordinary maps give classical dimension in (2.3.8), while
 -- the ribbon-equivalent quantum sl₂ category gives [2]=q+q⁻¹ for its fundamental module.
 -- Thus the comparison requires normalized duality data for the nontrivial KZ associator.
+-- Here is the numerical obstruction at every irrational parameter.
+theorem generic_quantum_dimension_ne_two {κ : ℂ} (irr : ∀ r : ℚ, κ ≠ (r : ℂ)) :
+    let q := (SlTwo.genericParameter 1 κ : ℂ)
+    q + q⁻¹ ≠ 2 := by
+  let q := (SlTwo.genericParameter 1 κ : ℂ)
+  have hn : q ≠ 0 := (SlTwo.genericParameter 1 κ).ne_zero
+  have ho : orderOf (q ^ 2) = 0 := SlTwo.orderOf_exp_parameter_sq irr one_ne_zero
+  change q + q⁻¹ ≠ 2
+  intro he
+  have hs : (q - 1)^2 = 0 := by
+    field_simp at he
+    linear_combination he
+  have h1 := sub_eq_zero.mp (sq_eq_zero_iff.mp hs)
+  simp [h1] at ho
 
 -- Example 2.2.8 · p. 35. Multiplying the ordinary pivotal map on the irreducible sl₂
 -- module Vₙ by (−1)ⁿ gives another ribbon structure: the parity sign multiplies on tensors.

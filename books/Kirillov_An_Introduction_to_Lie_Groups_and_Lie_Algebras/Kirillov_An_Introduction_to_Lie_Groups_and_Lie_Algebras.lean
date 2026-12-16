@@ -26,14 +26,20 @@ Examples with a narrower calculation say which part they verify.
 The accompanying `Coverage.md` reviews all remaining markers from revision
 `00dbfca` in printed order. It links each to the relevant reading module
 and identifies the checked ingredients of unfinished proofs. The second
-review follows the 141 partial entries at `e9d4911`.
+review follows the 141 partial entries at `e9d4911`. The recheck against
+expanded CatLib adds three previously missed markers (3.10, 3.51 and 7.55)
+and records nine completed proofs, including the rotations in 3.10.
 
 ## Where the proofs live
 
 * Chapters 2–4 use `CatLib.LieTheory.LieGroups` for invariant fields and
   `CatLib.RepresentationTheory.Unitary` for compact group representations.
   `CatLib.LieTheory.SurjectiveDifferential` gives the range theorem for
-  Lie homomorphisms. `CatLib.RepresentationTheory.CompactAveraging`
+  Lie homomorphisms. `ClosedImage` treats covering kernels and closed
+  immersed subgroups. `RightBracket` compares the two invariant brackets.
+  `CoordinateRotations` computes the three matrix exponentials and
+  `RealLine` classifies finite-dimensional complex representations of ℝ.
+  `CatLib.RepresentationTheory.CompactAveraging`
   proves complete reducibility by integration over the compact group.
   `HaarProjection` and `CharacterNorm` compute the character inner product,
   multiplicities and Schur orthogonality for compact groups.
@@ -52,14 +58,18 @@ review follows the 141 partial entries at `e9d4911`.
   `CatLib.LieTheory.CompleteReducibility` proves Weyl's theorem and the first
   Whitehead lemma. Applying complete reducibility to the adjoint image in
   `CatLib.LieTheory.Reductive` splits off the center of a reductive algebra.
+  Chapter 6 proves intrinsic Jordan decomposition and reductivity of the
+  zero-root subalgebra.
 * Chapters 7–8 and Appendix A use `CatLib.LieTheory.RootSystem` and
   `CatLib.LieTheory.HighestWeight`. See `InversionLength` and
   `ChamberGalleries` for minimal words, walls and dominant weights.
   `WeightReflection` proves Weyl invariance of multiplicity, and
   `FiniteIntegrable` applies the Lie-generator criterion to cyclic modules.
-  The Casimir calculation is explicit for
-  sl₂ and for a supplied normalized root basis. The general normalization,
-  classification and highest-weight character results retain their scope notes.
+  Chapter 7 computes squared root-length ratios for the listed Dynkin types.
+  Chapter 8 proves the Weyl denominator identity in the integral group algebra.
+  The Casimir calculation is explicit for sl₂ and for a supplied normalized
+  root basis. The general normalization, classification and irreducible
+  character formula retain their scope notes.
 
 The literature survey (pp. 155–157) gives references before the appendices. Appendix B
 points back to the chapter readings by lecture. Exercises are outside this reader.
