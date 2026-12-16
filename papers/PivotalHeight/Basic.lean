@@ -47,8 +47,15 @@ theorem theorem_A_slope (p : PivotalStructure C) (b : Bool) (i : SimpleClass C) 
 
 /-- Theorem A, minimum order. -/
 theorem theorem_A {r : ℕ} (h : pivotalHeight C = r) :
-    IsLeast (Set.range (slopeOrder (C := C))) (2 ^ r) :=
-  pivotalHeight_min_order C h
+    IsLeast (Set.range fun p : PivotalStructure C => orderOf (pivotalSlopeAut ℂ p)) (2 ^ r) := by
+  simp_rw [orderOf_pivotalSlopeAut]
+  exact pivotalHeight_min_order C h
+
+/-- The intrinsic height criterion in terms of the slope automorphism. -/
+theorem theorem_A_intrinsic (r : ℕ) :
+    pivotalHeight C ≤ r ↔ ∃ p : PivotalStructure C, pivotalSlopeAut ℂ p ^ (2 ^ r : ℕ) = 1 := by
+  simp_rw [pivotalSlopeAut_pow_eq_one_iff]
+  exact pivotalHeight_le_iff C r
 
 /-- Theorem A, sign degree criteria and endpoints of the hierarchy. -/
 theorem theorem_A_trichotomy :

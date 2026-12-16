@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Sphericalization.PivotCharacter
+public import CatLib.FusionCategory.Dimension.SlopeOrder
 public import CatLib.GroupTheory.TwoHeightAbelianization
 public import CatLib.TensorCategory.Pivotal.SphericalTrace
 
@@ -39,14 +40,6 @@ theorem isSpherical_iff_slope (p : PivotalStructure C) :
     change pivotalDimension ℂ p X = pivotalDimension ℂ p (Xᘁ : C)
     rw [← pivotalSlopeAut_trace, e, Category.id_comp]
     rfl
-
-/-- The order of the family of ratios on all simple classes. -/
-def slopeOrder (p : PivotalStructure C) : ℕ := orderOf (pivotalSlope ℂ p)
-
-theorem slopeOrder_dvd_iff (p : PivotalStructure C) (m : ℕ) :
-    slopeOrder p ∣ m ↔ ∀ i, pivotalSlope ℂ p i ^ m = 1 := by
-  rw [slopeOrder, orderOf_dvd_iff_pow_eq_one, funext_iff]
-  simp only [Pi.pow_apply, Pi.one_apply]
 
 variable (C) [Fintype (SimpleClass C)]
 
