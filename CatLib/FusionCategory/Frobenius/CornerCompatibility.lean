@@ -24,18 +24,18 @@ variable {n r : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
 
 /-- A nonzero vector fixed by both twists at some corner of the chart. -/
 def FixedCorner : Prop :=
-  ∃ s x, diagonal s ∧ diagonal x ∧ ¬ crosses s x ∧
+  ∃ s x, diagonal s ∧ diagonal x ∧ s ≠ x ∧ ¬ crosses s x ∧
     ∃ v : V, v ≠ 0 ∧ ρ (p.loopAt r s) v = v ∧ ρ (p.loopAt r x) v = v
 
 theorem primitives_of_projection (hr : 0 < r) (ss : EdgeSemisimple ρ p)
     (b : cocycles₁ (Rep.of ρ)) (L : Module.End ℂ V)
     (lin : ∀ g v, L (ρ g v) = ρ g (L v)) (fixb : ∀ g, L (b g) = b g)
-    (kill : ∀ s x, diagonal s → diagonal x → ¬ crosses s x →
+    (kill : ∀ s x, diagonal s → diagonal x → s ≠ x → ¬ crosses s x →
       ∀ v : V, ρ (p.loopAt r s) v = v → ρ (p.loopAt r x) v = v → L v = 0) :
     ∃ u, Primitives S ρ p ss b u := by
   let u (i : Flag) : V :=
     if h : ∃ v, Corner ρ p b i v then h.choose else 0
-  have unique (s x) (hs : diagonal s) (hx : diagonal x) (nc : ¬ crosses s x)
+  have unique (s x) (hs : diagonal s) (hx : diagonal x) (ne : s ≠ x) (nc : ¬ crosses s x)
       (v) (hv : Corner ρ p b {s,x} v) : L (u {s,x}) = L v := by
     have hu : Corner ρ p b {s,x} (u {s,x}) := by
       rw [show u {s,x} = (show ∃ v, Corner ρ p b {s,x} v from ⟨v,hv⟩).choose from
@@ -46,12 +46,14 @@ theorem primitives_of_projection (hr : 0 < r) (ss : EdgeSemisimple ρ p)
       rw [map_sub,eq_add_of_sub_eq (hu d hd),eq_add_of_sub_eq (hv d hd)]
       abel
     rw [← sub_eq_zero,← map_sub]
-    exact kill s x hs hx nc _ (fix s (by simp)) (fix x (by simp))
+    exact kill s x hs hx ne nc _ (fix s (by simp)) (fix x (by simp))
   refine ⟨fun i => L (u i),?_⟩
   intro s x y e
   obtain ⟨v,w,hv,hw,h⟩ := S.edge_pair (ρ := ρ) (p := p) hr e (ss e) b
   dsimp only
-  rw [unique s x e.seam e.start e.left v hv,unique s y e.seam e.finish e.right w hw]
+  have sx : s ≠ x := fun eq => e.right (eq.symm ▸ e.alternate)
+  have sy : s ≠ y := fun eq => e.left (eq.symm ▸ (show crosses y x from Or.symm e.alternate))
+  rw [unique s x e.seam e.start sx e.left v hv,unique s y e.seam e.finish sy e.right w hw]
   refine ⟨?_,?_,?_⟩
   · rw [← lin,← map_sub,hv x (by simp),fixb]
   · rw [← lin,← map_sub,hw y (by simp),fixb]
@@ -65,9 +67,9 @@ theorem primitives_of_no_fixed_corner (hr : 0 < r) (ss : EdgeSemisimple ρ p)
     (none : ¬ FixedCorner ρ p) (b : cocycles₁ (Rep.of ρ)) :
     ∃ u, Primitives S ρ p ss b u := by
   apply primitives_of_projection S ρ p hr ss b LinearMap.id (fun _ _ => rfl) (fun _ => rfl)
-  intro s x hs hx nc v a d
+  intro s x hs hx distinct nc v a d
   by_contra ne
-  exact none ⟨s,x,hs,hx,nc,v,ne,a,d⟩
+  exact none ⟨s,x,hs,hx,distinct,nc,v,ne,a,d⟩
 
 theorem compatible_of_no_fixed_corner (hr : 0 < r) (ss : EdgeSemisimple ρ p)
     (none : ¬ FixedCorner ρ p) : Compatible S ρ p :=

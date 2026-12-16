@@ -130,10 +130,10 @@ theorem compatible_iff_simple [FiniteDimensional ℂ V] (hr : 0 < r)
   obtain ⟨L,i,e⟩ := split semi U
   refine primitives_of_projection S ρ p hr h b (U.toSubmodule.subtype.comp L)
     (fun g v => congrArg Subtype.val (e g v)) (fun g => congrArg Subtype.val (i ⟨_,mem g⟩)) ?_
-  intro s x hs hx nc v a t
+  intro s x hs hx distinct nc v a t
   have eq : L v = 0 := by
     by_contra ne
-    exact fixed ⟨s,x,hs,hx,nc,L v,ne,(e _ _).symm.trans (congrArg L a),
+    exact fixed ⟨s,x,hs,hx,distinct,nc,L v,ne,(e _ _).symm.trans (congrArg L a),
       (e _ _).symm.trans (congrArg L t)⟩
   exact congrArg Subtype.val eq
 
