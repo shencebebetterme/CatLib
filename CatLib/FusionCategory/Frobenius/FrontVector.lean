@@ -59,7 +59,7 @@ theorem WindowWitness.after_start (w : WindowWitness B β x) {a b c : S}
   rw [← End.mul_apply,comm.eq,End.mul_apply,w.support u v c cu.ne (by grind),map_zero]
 
 theorem WindowWitness.front_vector (w : WindowWitness B β x)
-    {a b c t z i k : S} (ab : Gap a b) (bc : Gap b c) (tz : Gap t z)
+    {a b c t z i k : S} (ab : Gap a b) (bc : Gap b c) (tz : t ≤ z)
     (ci : c ≤ i) (ik : Gap i k) (kt : k ≤ t) :
     ∃ y ∈ LinearMap.range (F a c) ⊓ LinearMap.ker (F a t), y ≠ 0 ∧
       ∀ u v p q : S, c ≤ u → Gap u v → v ≤ p → (Gap p q ∨ p = z ∧ q = a) → i ≠ u → i ≠ p →
@@ -73,7 +73,7 @@ theorem WindowWitness.front_vector (w : WindowWitness B β x)
   have a₁ : a.val < b.val := ab.lt
   have b₁ : b.val < c.val := bc.lt
   have c₁ : c.val ≤ i.val := ci
-  have z₁ : t.val < z.val := tz.lt
+  have z₁ : t.val ≤ z.val := tz
   obtain ⟨D⟩ := front_packet (i := i.val) (c := c.val) (m := m) r w.ok c.property i.property
     (mk.symm ▸ k.property) pos c₁ (by rw [mk]; exact fun u h => ik.out ⟨u,h⟩)
   let A : D.marks := ⟨a.val,(D.mem _).mpr (.inl ⟨.inl (by omega),a.property⟩)⟩
