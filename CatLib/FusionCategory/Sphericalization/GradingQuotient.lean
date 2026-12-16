@@ -1,6 +1,7 @@
 module
 
 public import CatLib.FusionCategory.Sphericalization.MarkedGrading
+public import CatLib.FusionCategory.Sphericalization.GradingEquivalence
 public import CatLib.GroupTheory.AbelianizationQuotient
 public import Mathlib.Algebra.Exact.Basic
 
@@ -18,13 +19,6 @@ open CategoryTheory GrothendieckRing
 open scoped CatLib.BalancedCover.Cover
 set_option backward.isDefEq.respectTransparency false
 
-private theorem coeff_ne_zero_iff {D : Type*} [Category* D] [FusionCategory ℂ D]
-    (i j k : SimpleClass D) :
-    (compositionPositiveBasis (C := D) ℂ).coeff i j k ≠ 0 ↔
-      fusionMultiplicity ℂ i.rep j.rep k.rep ≠ 0 := by
-  rw [composition_coeff_ne_zero_iff ℂ (IsMultifusionCategory.semisimple ℂ),
-    fusionMultiplicity, ← Nat.pos_iff_ne_zero, Module.finrank_pos_iff_exists_ne_zero]
-
 variable (C : Type*) [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
 local notation "d" => semisimpleUniversalGrading ℂ (Cover C)
 local notation "u" => semisimpleUniversalGrading ℂ C
@@ -33,7 +27,7 @@ local notation "L" => simpleClasses C
 private theorem cover_coeff_iff (a b c : Bool) (i j k : SimpleClass C) :
     (compositionPositiveBasis (C := Cover C) ℂ).coeff (L (a,i)) (L (b,j)) (L (c,k)) ≠ 0 ↔
       signMultiplicity C (a ^^ b ^^ c) i j k ≠ 0 := by
-  rw [coeff_ne_zero_iff, fusionMultiplicity_congr ℂ (signedObjectIso C a i)
+  rw [composition_ne_iff_fusion, fusionMultiplicity_congr ℂ (signedObjectIso C a i)
     (signedObjectIso C b j) (signedObjectIso C c k), cover_multiplicity]
 
 /-- Pull the universal degrees of the underlying category back to both lifts. -/
@@ -45,7 +39,7 @@ def forgetGrading : SemisimpleGrading ℂ (Cover C) (semisimpleUniversalGradingG
     obtain ⟨⟨c, k⟩, rfl⟩ := (L).surjective Z
     simp only [Equiv.symm_apply_apply]
     apply (u).mul_degree
-    rw [coeff_ne_zero_iff, ← signMultiplicity_add]
+    rw [composition_ne_iff_fusion, ← signMultiplicity_add]
     rw [cover_coeff_iff] at h
     cases hsign : a ^^ b ^^ c <;> rw [hsign] at h <;> omega
 
@@ -85,7 +79,7 @@ theorem exists_comp_forgetDegree :
   let δ : SemisimpleGrading ℂ C K := {
     degree i := φ ((d).degree (L (false,i)))
     mul_degree i j k hn := by
-      rw [coeff_ne_zero_iff, ← signMultiplicity_add] at hn
+      rw [composition_ne_iff_fusion, ← signMultiplicity_add] at hn
       obtain ⟨c, hc⟩ : ∃ c, signMultiplicity C c i j k ≠ 0 := by
         by_contra! he
         exact hn (by rw [he, he, zero_add])
@@ -141,6 +135,20 @@ theorem grading_exact : Function.MulExact (signDegreeHom C) (forgetDegree C) := 
 def gradingQuotient : markedGroup C ⧸ Subgroup.zpowers (signDegree C) ≃*
     semisimpleUniversalGradingGroup ℂ C :=
   QuotientGroup.liftEquiv _ (forgetDegree_surjective C) (forgetDegree_ker C).symm
+
+/-- Carry the quotient description of the ordinary universal grading group
+through an isomorphism of marked groups. -/
+def gradingEquivOfSurjection {G H : Type*} [Group G] [Group H]
+    (e : markedGroup C ≃* G) (π : G →* H) (surj : Function.Surjective π)
+    (ker : π.ker = Subgroup.zpowers (e (signDegree C))) : semisimpleUniversalGradingGroup ℂ C ≃* H := by
+  let f := π.comp e.toMonoidHom
+  have eq : Subgroup.zpowers (signDegree C) = f.ker := by
+    ext x
+    change x ∈ Subgroup.zpowers (signDegree C) ↔ e x ∈ π.ker
+    rw [ker, Subgroup.mem_zpowers_iff, Subgroup.mem_zpowers_iff]
+    simp only [← map_zpow, e.injective.eq_iff]
+  exact (gradingQuotient C).symm.trans
+    (QuotientGroup.liftEquiv _ (surj.comp e.surjective) eq)
 
 /-- The corresponding quotient of the marked abelian group. -/
 def abelianGradingQuotient : Abelianization (markedGroup C) ⧸ Subgroup.zpowers (signMark C) ≃*
