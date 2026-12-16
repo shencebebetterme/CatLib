@@ -15,6 +15,7 @@ public import CatLib.FusionCategory.Center.CentralTranslationDominance
 public import CatLib.FusionCategory.FiniteDual
 public import CatLib.FusionCategory.SemisimpleDual
 public import CatLib.FusionCategory.Dimension.Morita
+public import CatLib.FusionCategory.Morita.RegularColumns
 public import CatLib.FusionCategory.Morita.InvertibleClasses
 public import CatLib.FusionCategory.RelativeDeligne
 public import CatLib.FusionCategory.SemisimpleRelativeDeligne
