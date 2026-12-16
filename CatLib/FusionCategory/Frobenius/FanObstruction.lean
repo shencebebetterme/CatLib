@@ -85,15 +85,13 @@ theorem enlargements (size : 6 ≤ S.card) {a c e : S}
   rw [← la] at ha
   exact ⟨L,la,le,by omega⟩
 
-theorem opposite_packet (size : 6 ≤ S.card)
+theorem opposite_top
     {a b c d e p q : S} (ab : Gap a b) (bc : Gap b c) (cd : Gap c d) (de : Gap d e)
     (gap : CyclicGap p q)
     (out : ∀ k, k = p ∨ k = q → k ≠ a ∧ k ≠ b ∧ k ≠ d ∧ k ≠ e)
-    (left : finrank ℂ (LinearMap.ker (F c a)) + 7 ≤ 2*S.card)
-    (right : finrank ℂ (LinearMap.ker (F c e)) + 7 ≤ 2*S.card)
-    (dim : 2*S.card ≤ finrank ℂ B + 6) : False := by
-  obtain ⟨L,la,le,ha⟩ := w.enlargements size left right
-    (by rw [w.rules.symm]; exact (w.short ab bc).1) (w.short cd de).2
+    {L : Submodule ℂ (B × ℂ)}
+    (la : L = LinearMap.ker (F c a) ⊔ Submodule.span ℂ {v a})
+    (le : L = LinearMap.ker (F c e) ⊔ Submodule.span ℂ {v e}) : L = ⊤ := by
   have keep (i k : S) (hk : k = p ∨ k = q) :
       T i k ∈ preservesKernel (homogeneous β) L.mkQ := by
     have t := out k hk
@@ -109,13 +107,23 @@ theorem opposite_packet (size : 6 ≤ S.card)
       apply commute_of_separated w.ok
       exact CyclicGap.sep (.inl ab) (.inl bc) (by grind) t.2.1
     exact sub_eq_zero.mp (w.support i k a (by grind) t.1.symm)
-  have top : L = ⊤ := by
-    apply top_unique
-    intro u _
-    exact (Submodule.Quotient.mk_eq_zero _).mp (w.packet_span gap L.mkQ b
-      ((Submodule.Quotient.mk_eq_zero _).mpr (by rw [la]; exact Submodule.mem_sup_left (w.support c a b bc.lt.ne ab.lt.ne.symm)))
-      (fun i => (preservesKernel _ _).mul_mem (keep i p (.inl rfl))
-        ((preservesKernel _ _).inv_mem (keep i q (.inr rfl)))) u)
+  apply top_unique
+  intro u _
+  exact (Submodule.Quotient.mk_eq_zero _).mp (w.packet_span gap L.mkQ b
+    ((Submodule.Quotient.mk_eq_zero _).mpr (by rw [la]; exact Submodule.mem_sup_left (w.support c a b bc.lt.ne ab.lt.ne.symm)))
+    (fun i => (preservesKernel _ _).mul_mem (keep i p (.inl rfl))
+      ((preservesKernel _ _).inv_mem (keep i q (.inr rfl)))) u)
+
+theorem opposite_packet (size : 6 ≤ S.card)
+    {a b c d e p q : S} (ab : Gap a b) (bc : Gap b c) (cd : Gap c d) (de : Gap d e)
+    (gap : CyclicGap p q)
+    (out : ∀ k, k = p ∨ k = q → k ≠ a ∧ k ≠ b ∧ k ≠ d ∧ k ≠ e)
+    (left : finrank ℂ (LinearMap.ker (F c a)) + 7 ≤ 2*S.card)
+    (right : finrank ℂ (LinearMap.ker (F c e)) + 7 ≤ 2*S.card)
+    (dim : 2*S.card ≤ finrank ℂ B + 6) : False := by
+  obtain ⟨L,la,le,ha⟩ := w.enlargements size left right
+    (by rw [w.rules.symm]; exact (w.short ab bc).1) (w.short cd de).2
+  have top := w.opposite_top ab bc cd de gap out la le
   rw [top,finrank_top,finrank_prod,finrank_self] at ha
   omega
 
