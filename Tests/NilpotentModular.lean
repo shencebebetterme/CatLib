@@ -5,7 +5,7 @@ Created: 2026-12-18 00:22:40 +08:00
 -/
 import CatLib.FusionCategory.Witt.IntegralPrimePower
 import CatLib.FusionCategory.Deligne.BraidedFactorization
-import CatLib.FusionCategory.Grading.TransparentStabilizer
+import CatLib.FusionCategory.Grading.NilpotentDimensions
 
 /-! # Group-theoretical properties of nilpotent modular categories
 
@@ -76,3 +76,35 @@ open CatLib CatLib.ClosedSimpleClasses
 #print axioms positive_of_stabilizer
 #print axioms exists_regular_algebra
 #print axioms transparent_prime_complement
+
+-- The composite-order case and the Sylow decomposition, Theorems 1.1, 6.10 and 6.12.
+#print axioms adjoint_lt
+#print axioms pointed_of_prime_order
+#print axioms exists_proper_tannakian
+#print axioms exists_transparent_representation
+#print axioms EquivariantObject.fpDim_stable
+#print axioms IsNilpotentFusion.of_dominant
+#print axioms hall_invariant
+#print axioms hall_equivariant
+#print axioms Deequivariantization.nilpotent_modules
+#print axioms Deequivariantization.dim_modules
+#print axioms Deequivariantization.lift_hall
+#print axioms HallBelow.proper
+#print axioms HallBelow.composite
+#print axioms HallBelow.step
+#print axioms hallBelow_all
+#print axioms hall_existence
+#print axioms sylow_order
+#print axioms le_sylow
+#print axioms sylow_unique
+#print axioms sylow_coprime
+#print axioms sylow_sup
+#print axioms sylow_rest_order
+#print axioms sylow_factorization
+#print axioms sylowEquivalence
+
+-- Corollary 6.13.
+#print axioms simple_square_dvd_square
+#print axioms simple_square_dvd_square_over
+#print axioms two_power_simple_dimension
+#print axioms IsNilpotentFusion.simple_dimension

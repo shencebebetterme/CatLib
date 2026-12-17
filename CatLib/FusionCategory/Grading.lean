@@ -42,7 +42,7 @@ public import CatLib.FusionCategory.Grading.TensorOrder
 public import CatLib.FusionCategory.Grading.UniversalIndex
 public import CatLib.FusionCategory.Grading.TwoPrimeSolvability
 public import CatLib.FusionCategory.Grading.WeakIntegrality
-public import CatLib.FusionCategory.Grading.TransparentStabilizer
+public import CatLib.FusionCategory.Grading.NilpotentDimensions
 public import CatLib.FusionCategory.Grading.WeakSubquotients
 
 /-! # Extensions, gradings, nilpotence and solvability -/

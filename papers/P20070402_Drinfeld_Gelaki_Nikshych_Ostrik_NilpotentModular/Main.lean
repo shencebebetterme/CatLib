@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Witt.IntegralPrimePower
 public import CatLib.FusionCategory.Deligne.BraidedFactorization
-public import CatLib.FusionCategory.Grading.TransparentStabilizer
+public import CatLib.FusionCategory.Grading.NilpotentDimensions
 
 /-! # Group-theoretical properties of nilpotent modular categories
 
@@ -78,3 +78,35 @@ open CatLib CatLib.ClosedSimpleClasses
 #check positive_of_stabilizer
 #check exists_regular_algebra
 #check transparent_prime_complement
+
+-- The composite-order case and the Sylow decomposition, Theorems 1.1, 6.10 and 6.12.
+#check adjoint_lt
+#check pointed_of_prime_order
+#check exists_proper_tannakian
+#check exists_transparent_representation
+#check EquivariantObject.fpDim_stable
+#check IsNilpotentFusion.of_dominant
+#check hall_invariant
+#check hall_equivariant
+#check Deequivariantization.nilpotent_modules
+#check Deequivariantization.dim_modules
+#check Deequivariantization.lift_hall
+#check HallBelow.proper
+#check HallBelow.composite
+#check HallBelow.step
+#check hallBelow_all
+#check hall_existence
+#check sylow_order
+#check le_sylow
+#check sylow_unique
+#check sylow_coprime
+#check sylow_sup
+#check sylow_rest_order
+#check sylow_factorization
+#check sylowEquivalence
+
+-- Corollary 6.13.
+#check simple_square_dvd_square
+#check simple_square_dvd_square_over
+#check two_power_simple_dimension
+#check IsNilpotentFusion.simple_dimension
