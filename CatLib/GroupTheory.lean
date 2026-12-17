@@ -6,6 +6,7 @@ Created: 2026-12-13 00:04:11 +08:00
 module
 
 public import CatLib.GroupTheory.CyclicCohomology
+public import CatLib.GroupTheory.DoubleCosetSeries
 public import CatLib.GroupTheory.ExtensionH2
 public import CatLib.GroupTheory.NonabelianH1
 public import CatLib.GroupTheory.PreMetricComplement

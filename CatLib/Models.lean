@@ -23,6 +23,7 @@ public import CatLib.Models.Fibonacci
 public import CatLib.Models.FiniteVectorSpaces.Dimension
 public import CatLib.Models.FiniteVectorSpaces.Growth
 public import CatLib.Models.GradedVec.ParityTwist
+public import CatLib.Models.GradedVec.DoubleCosets
 public import CatLib.Models.Ising
 public import CatLib.Models.RankFive.Pointed
 public import CatLib.Models.RankFour.Dimensions

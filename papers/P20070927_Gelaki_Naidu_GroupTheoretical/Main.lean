@@ -1,0 +1,50 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-17 22:37:46 +08:00
+-/
+module
+
+public import CatLib.FusionCategory.Grading.DoubleCoset
+public import CatLib.Models.GradedVec.DoubleCosets
+
+/-! # Some properties of group-theoretical categories
+
+Shlomo Gelaki and Deepak Naidu, [arXiv:0709.4326](https://arxiv.org/abs/0709.4326).
+See the [guide](README.md) for the hypothesis in Proposition 3.5.
+-/
+
+open CatLib CatLib.DoubleCosetSupport CatLib.DoubleCosetGrading
+
+-- Definitions 3.1 and 3.3, Proposition 3.5.
+#check DoubleCosetGrading
+#check Faithful
+#check FullProducts
+#check FullProducts.faithful
+#check series_le
+#check FullProducts.series_eq
+#check upper_bound
+#check FullProducts.nilpotent_iff
+#check neutral_terminates_iff
+#check fusion_upper_bound
+#check FullProducts.fusion_nilpotent_iff
+
+-- Distinguishing component products from products of simples.
+#check coarsen_faithful
+#check GradedVec.doubleCosetGrading_faithful
+#check S3.different
+#check S3.labels
+#check S3.square_support
+#check S3.not_subnormal
+#check GradedVec.point_stabilizer_example
+
+-- Lemma 3.6 and Proposition 3.7.
+#check correspondence
+#check Closed.adjoint_le_iff
+#check subgroup_series
+#check trivial_iff
+#check nilpotent_iff_subnormal
+
+-- Remark 4.2.
+#check quotientGrading
+#check quotient_surjective
