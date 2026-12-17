@@ -6,6 +6,7 @@ Created: 2026-12-10 17:46:42 +08:00
 module
 
 public import CatLib.FusionCategory.Pointed.Classification
+public import CatLib.FusionCategory.Pointed.InductionBoundary
 public import CatLib.FusionCategory.Pointed.ConjugateAlgebra
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Pointed.SubgroupModules

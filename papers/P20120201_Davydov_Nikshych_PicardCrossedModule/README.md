@@ -36,4 +36,12 @@ The issue is the inference from $f b(G)⊆R$ to $f(G^*)⊆R$ near the end of the
 
 [PicardSplitImage](../../CatLib/GroupTheory/PicardSplitImage.lean) and [PicardCokernel](../../CatLib/GroupTheory/PicardCokernel.lean) prove a replacement result. If $q$ is pulled back along a split surjection onto an odd-order metric group, the boundary image consists of **all** isometries fixing the kernel pointwise. First lift the isometry on the quotient through a section. The remaining shear is a product of two lifts of inversion through different sections. Hence the cokernel acts faithfully on the radical.
 
-The comparison with invertible module categories and the general finite tensor category theorems are open here.
+## Module classes and the boundary
+
+[ModuleBicharacter](../../CatLib/FusionCategory/Pointed/ModuleBicharacter.lean) proves Proposition 5.1, Corollary 5.2 and (68). With forward associators, the multiplication $ψ$ is inverse to the cochain in (63). The pairing is $β(x,y)=c(x,y)ψ(y,x)/ψ(x,y)$. The map from module classes to pairs is a bijection. The proof uses twisted conjugacy and the abelian third cohomology classification.
+
+[CentralLineMap](../../CatLib/FusionCategory/Pointed/CentralLineMap.lean) and [ActionKernel](../../CatLib/FusionCategory/Pointed/ActionKernel.lean) determine which central lines act as the identity on the module. By representability it suffices to test a central map to the subgroup algebra. [InvertibleModule](../../CatLib/FusionCategory/Pointed/InvertibleModule.lean) uses this test for both induction functors. Each is an equivalence exactly when $β$ is perfect (Proposition 5.5). [PicardClasses](../../CatLib/FusionCategory/Pointed/PicardClasses.lean) thus gives a bijection from the module classes satisfying the two induction tests to the stabilizer of the positive section, as in Theorem 4.3.
+
+[InductionBoundary](../../CatLib/FusionCategory/Pointed/InductionBoundary.lean) proves that $α^+(x)$ and $α^-(y)$ are isomorphic module endofunctors exactly when $y=∂(M)(x)$. For uniqueness one needs the condition in **Remark 5.7**, tested on every $x$ in the ambient group. [BoundaryUniqueness](BoundaryUniqueness.lean) checks that the three conditions in [Corollary 5.6](https://msp.org/ant/2013/7-6/ant-v7-n6-p04-p.pdf#page=31) alone admit two solutions on the hyperbolic plane over $C_2$. Take the diagonal subgroup. Both the identity and coordinate swap fix it pointwise and act trivially on the quotient. The full boundary formula selects the swap.
+
+The comparison with the relative tensor product law on module classes, the monoidal comparison in (23) beyond simple labels, and the general finite tensor category theorems remain open.

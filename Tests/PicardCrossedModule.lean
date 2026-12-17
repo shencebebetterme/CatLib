@@ -5,6 +5,7 @@ Created: 2026-12-18 03:52:32 +08:00
 -/
 import CatLib.GroupTheory.SymmetricPicard
 import CatLib.Models.GradedVec.Twist.PointedCrossedModule
+import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.BoundaryUniqueness
 import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.Cokernel
 
 /-! # Picard crossed modules -/
@@ -21,6 +22,39 @@ open CatLib PointedPicard
 #print axioms BraidedAutEquivClass.mem_trivialOn
 #print axioms FusionCenter.map_positive
 #print axioms FusionCenter.braidedInductionHom
+
+-- Proposition 5.1, Corollary 5.2 and Remark 5.3.
+#print axioms AbelianThreeCocycle.modulePairing_apply
+#print axioms AbelianThreeCocycle.modulePairing_diag
+#print axioms AbelianThreeCocycle.modulePairing_polar
+#print axioms AbelianThreeCocycle.braided_admissible
+#print axioms AbelianThreeCocycle.modulePair_eq_iff
+#print axioms AbelianThreeCocycle.modulePair_surjective
+#print axioms AbelianThreeCocycle.moduleBijection
+#print axioms AbelianThreeCocycle.moduleBijection_model
+
+-- Proposition 5.5 and the module classes in Theorem 4.3.
+#print axioms pointed_equivalence_iff
+#print axioms TwistedGradedVec.SubgroupDatum.centralMap_iff
+#print axioms TwistedGradedVec.SubgroupDatum.centralMap_nontrivial_iff
+#print axioms TwistedGradedVec.SubgroupDatum.centralAction_iff
+#print axioms TwistedGradedVec.SubgroupDatum.induction_equivalence_iff
+#print axioms AbelianThreeCocycle.kernel_iff
+#print axioms AbelianThreeCocycle.positive_equivalence_iff
+#print axioms AbelianThreeCocycle.negative_kernel_iff
+#print axioms AbelianThreeCocycle.negative_equivalence_iff
+#print axioms AbelianThreeCocycle.bothInductions_iff
+#print axioms AbelianThreeCocycle.invertibleClass_model
+#print axioms AbelianThreeCocycle.picardParameters
+#print axioms AbelianThreeCocycle.picardStabilizer
+#print axioms AbelianThreeCocycle.parameter_model
+
+-- Corollary 5.6 with the full test in Remark 5.7.
+#print axioms PointedPicard.Pair.boundary_iff
+#print axioms AbelianThreeCocycle.induction_on_lines_iff
+#print axioms DavydovNikshych.Plane.perfect
+#print axioms DavydovNikshych.Plane.nonunique
+#print axioms DavydovNikshych.Plane.actual_boundary
 
 -- Proposition 5.8, the two canonical inclusions, and the marked model.
 #print axioms AbelianThreeCocycle.centralPairEquiv

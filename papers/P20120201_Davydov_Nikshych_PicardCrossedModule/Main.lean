@@ -7,6 +7,7 @@ module
 
 public import CatLib.GroupTheory.SymmetricPicard
 public import CatLib.Models.GradedVec.Twist.PointedCrossedModule
+public import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.BoundaryUniqueness
 public import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.Cokernel
 
 /-! # The Picard crossed module of a braided tensor category
@@ -26,6 +27,39 @@ open CatLib PointedPicard
 #check BraidedAutEquivClass.mem_trivialOn
 #check FusionCenter.map_positive
 #check FusionCenter.braidedInductionHom
+
+-- Proposition 5.1, Corollary 5.2 and Remark 5.3.
+#check AbelianThreeCocycle.modulePairing_apply
+#check AbelianThreeCocycle.modulePairing_diag
+#check AbelianThreeCocycle.modulePairing_polar
+#check AbelianThreeCocycle.braided_admissible
+#check AbelianThreeCocycle.modulePair_eq_iff
+#check AbelianThreeCocycle.modulePair_surjective
+#check AbelianThreeCocycle.moduleBijection
+#check AbelianThreeCocycle.moduleBijection_model
+
+-- Proposition 5.5 and the module classes in Theorem 4.3.
+#check pointed_equivalence_iff
+#check TwistedGradedVec.SubgroupDatum.centralMap_iff
+#check TwistedGradedVec.SubgroupDatum.centralMap_nontrivial_iff
+#check TwistedGradedVec.SubgroupDatum.centralAction_iff
+#check TwistedGradedVec.SubgroupDatum.induction_equivalence_iff
+#check AbelianThreeCocycle.kernel_iff
+#check AbelianThreeCocycle.positive_equivalence_iff
+#check AbelianThreeCocycle.negative_kernel_iff
+#check AbelianThreeCocycle.negative_equivalence_iff
+#check AbelianThreeCocycle.bothInductions_iff
+#check AbelianThreeCocycle.invertibleClass_model
+#check AbelianThreeCocycle.picardParameters
+#check AbelianThreeCocycle.picardStabilizer
+#check AbelianThreeCocycle.parameter_model
+
+-- Corollary 5.6 with the full test in Remark 5.7.
+#check PointedPicard.Pair.boundary_iff
+#check AbelianThreeCocycle.induction_on_lines_iff
+#check DavydovNikshych.Plane.perfect
+#check DavydovNikshych.Plane.nonunique
+#check DavydovNikshych.Plane.actual_boundary
 
 -- Proposition 5.8, the two canonical inclusions, and the marked model.
 #check AbelianThreeCocycle.centralPairEquiv
