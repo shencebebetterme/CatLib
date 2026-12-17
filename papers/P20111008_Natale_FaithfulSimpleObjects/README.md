@@ -21,12 +21,13 @@ The categorical definition of faithfulness uses the full tensor Serre subcategor
 * [Stabilizers](../../CatLib/FusionCategory/Grading/SimpleStabilizer.lean) identify the common stabilizer with the adjoint category and prove that a universal component containing a noninvertible simple has rank one.
 * [Dimensions](../../CatLib/FusionCategory/Grading/TambaraYamagamiDimension.lean) give the squared dimension formula of Lemma 5.1(ii), the group order formula of Proposition 5.3(ii), and squared dimension two for noninvertible simples in a nondegenerate braided category in characteristic zero.
 * [The neutral pair](../../CatLib/FusionCategory/Grading/TambaraYamagamiFermion.lean) gives Lemma 5.4(i). Over ℂ the unique nontrivial neutral simple has negative self-braiding. A [client](../../Tests/GeneralizedTambaraYamagami.lean) checks that this fermion fixes every noninvertible simple.
+* [Theorem 5.5](../../CatLib/FusionCategory/Grading/TambaraYamagamiClassification.lean) is proved for nondegenerate braided fusion categories over ℂ in the universes of the Deligne product. A [character detecting the fermion](../../CatLib/FusionCategory/Pointed/FermionComplement.lean) gives a nondegenerate pointed factor. Its centralizer is nonpointed of dimension four, hence Ising by `FusionGrading.isingEquivalence_of_four_nonpointed`. The [splitting](../../CatLib/FusionCategory/Grading/TambaraYamagamiSplitting.lean) respects any given ribbon structure. The converse applies to any braided presentation as such a product.
 
 Proposition 5.3(iv) in v1 gives rank two on the invertible side. The neutral component already has rank equal to the stabilizer order, which need not be two before imposing nondegeneracy. We use the rank-one assertion on the noninvertible side.
 
 ## Remaining coverage
 
-The classification of modular categories with generalized Tambara–Yamagami rules (Theorem 5.5) and the modularization of braided Tambara–Yamagami categories (Theorem 6.5) remain open here. The reader also leaves out the Hopf algebra applications, prime-power dimension claims, Deligne product lemma and the reformulation using invertible objects in Corollary 4.9.
+The modularization of braided Tambara–Yamagami categories (Theorem 6.5) remains open here. The reader also leaves out the Hopf algebra applications, prime-power dimension claims, Deligne product lemma and the reformulation using invertible objects in Corollary 4.9.
 
 ## Check
 

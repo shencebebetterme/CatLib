@@ -3,7 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-17 20:26:49 +08:00
 -/
-import CatLib.FusionCategory.Grading.TambaraYamagamiFermion
+import CatLib.FusionCategory.Grading.TambaraYamagamiClassification
 
 /-! # Generalized Tambara–Yamagami categories as a client -/
 
@@ -31,3 +31,13 @@ example {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] [Fintype (Simple
 #print axioms neutral_pair
 #print axioms fpDim_sq_two
 #print axioms exists_neutral_fermion
+
+-- Theorem 5.5. Pointed and Ising factors.
+#print axioms IsFermion.exists_pointed_complement
+#print axioms ClosedSimpleClasses.pointed_iff_le_invertibles
+#print axioms exists_pointed_factor
+#print axioms ribbon_splitting
+#print axioms FusionGrading.isingEquivalence_of_four_nonpointed
+#print axioms generalizedTambaraYamagami_of_fpDim_sq_two
+#print axioms of_product
+#print axioms iff_pointed_ising

@@ -6,7 +6,7 @@ Created: 2026-12-17 20:14:44 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.TensorOrder
-public import CatLib.FusionCategory.Grading.TambaraYamagamiFermion
+public import CatLib.FusionCategory.Grading.TambaraYamagamiClassification
 
 /-! # Faithful simple objects, orders and gradings of fusion categories
 
@@ -60,3 +60,13 @@ open HasGeneralizedTambaraYamagamiRules
 #check neutral_pair
 #check fpDim_sq_two
 #check exists_neutral_fermion
+
+-- Theorem 5.5. Pointed and Ising factors.
+#check IsFermion.exists_pointed_complement
+#check ClosedSimpleClasses.pointed_iff_le_invertibles
+#check exists_pointed_factor
+#check ribbon_splitting
+#check FusionGrading.isingEquivalence_of_four_nonpointed
+#check generalizedTambaraYamagami_of_fpDim_sq_two
+#check of_product
+#check iff_pointed_ising

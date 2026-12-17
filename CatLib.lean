@@ -58,6 +58,7 @@ public import CatLib.TwoCategory
 public import CatLib.Rigidity
 public import CatLib.Classification
 public import CatLib.FusionCategory.Grading.DimensionFourIsing
+public import CatLib.FusionCategory.Grading.TambaraYamagamiClassification
 public import CatLib.FusionCategory.Grading.PrimeSquareTransfer
 public import CatLib.Models.VerlindeTwo
 
