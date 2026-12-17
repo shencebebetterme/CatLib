@@ -1,5 +1,7 @@
 # Research papers
 
+See the [52-paper expansion plan](../docs/papers/Expansion.md) for upcoming theorems and proof dependencies.
+
 Browse by date below, find [results by subject](../results/README.md), follow the [thematic reading guide](../docs/papers/README.md),
 or compare [Grothendieck rings in ranks two through four](../docs/papers/GrothendieckRings.md).
 Each title opens a paper folder. **Lean** opens its entry point and **Guide** describes the proof coverage.

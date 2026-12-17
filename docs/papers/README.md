@@ -1,5 +1,7 @@
 # 113 papers on fusion categories, modularity and categorical constructions
 
+The [52-paper expansion plan](Expansion.md) tracks new work beyond this thematic selection.
+
 [All papers by date](../../papers/README.md) · [Definitions and theorem audit](../../CatLib/TwoCategory/Audit/README.md) · [Lean proof inventory](Proofs.md) · [All Lean imports](../../papers.lean) · [How to check the proofs](#checking-the-proofs) · [Research areas in CatLib](../../README.md#browse-definitions-and-theorems)
 
 **Entries 109–113** connect [higher traces to four-dimensional state sums](StateSum.md). Continue from [Douglas–Reutter](Higher.md#p87) to the [categorical partition function](StateSum.md#p111) and the [pointed invariant](StateSum.md#p112).
