@@ -43,7 +43,7 @@ them in a single proof.
 | [Modular data](ModularData.lean) | Hopf links, Gauss sums and the Verlinde formula |
 | [Indicators and congruence](IndicatorsAndCongruence.lean) | Frobenius–Schur exponents, twist levels and kernels of modular representations |
 | [Sphericalization](Sphericalization.lean) | Constructing spherical covers and detecting obstructions to descent |
-| [Pivotal height](PivotalHeight.lean) | The minimum slope order, root covers and height from modular data. See also [simultaneous realization](../papers/P20261216_Shen_PivotalHeight/Impl/Simultaneous.lean) |
+| [Pivotal height](PivotalHeight.lean) | Minimum slope order, root covers, modular data and rank bounds. See also [simultaneous realization](../papers/P20261216_Shen_PivotalHeight/Impl/Simultaneous.lean) and [small ranks](../papers/P20261216_Shen_PivotalHeight/README.md#small-ranks-in-section-10) |
 
 ## Modules, symmetry and Witt theory
 

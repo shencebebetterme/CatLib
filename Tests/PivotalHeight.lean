@@ -46,6 +46,12 @@ example (r : ℕ) : ∃ M : Model, M.rank = 24 * 2^r ∧ M.height = r ∧
     Nat.card (PivotalStructure M.C) = 2^r ∧
     ∀ p : PivotalStructure M.C, orderOf (pivotalSlopeAut ℂ p) = 2^r := theorem_10_6 r
 
+example : ∃ M : Model, M.rank = 48 ∧ M.height = ⊤ ∧
+    Subsingleton M.group ∧ Subsingleton M.marked ∧ UniversalRank 48 :=
+  proposition_10_5_equality
+
+example : UniversalRank 48 := corollary_1_1
+
 #print axioms theorem_A_characters
 #print axioms theorem_A_slope
 #print axioms theorem_A
@@ -72,7 +78,13 @@ example (r : ℕ) : ∃ M : Model, M.rank = 24 * 2^r ∧ M.height = r ∧
 #print axioms proposition_10_5
 #print axioms pointed_bounds
 #print axioms lin_zheng
+#print axioms proposition_10_5_equality
 #print axioms theorem_10_6
+#print axioms Direct.dimension_zero
+#print axioms corollary_1_1
+#print axioms corollary_1_1_cyclic
+#print axioms CatLib.WZW.ExceptionalFour.exists_adjoint
+#print axioms CatLib.WZW.SpecialLinearFour.exists_ising_branches
 
 -- Fail on any nonstandard axiom, including an admitted proof, in the
 -- exported declarations of the reader and the imported subject modules.
@@ -96,7 +108,9 @@ run_cmd do
     `CatLib.Models.WZW.SpecialLinearFour, `CatLib.Models.WZW.ExceptionalFour,
     `CatLib.Models.WZW.SymplecticFour.AdjointBranches, `CatLib.Models.WZW.SymplecticFour.IsingBranches,
     `CatLib.Models.WZW.SymplecticFour.IsingGalois, `CatLib.LinearAlgebra.AdjacencyEigenvector,
-    `CatLib.LinearAlgebra.CliffordMatrices]
+    `CatLib.LinearAlgebra.CliffordMatrices, `CatLib.LinearAlgebra.Cauchy,
+    `CatLib.FusionCategory.BraidedOperator.ChannelTrace,
+    `CatLib.FusionCategory.BraidedOperator.Transpose]
   let mut count : Nat := 0
   for mod in env.header.moduleNames, data in env.header.moduleData do
     unless roots.any (·.isPrefixOf mod) do continue

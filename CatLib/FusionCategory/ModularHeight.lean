@@ -18,5 +18,6 @@ public import CatLib.FusionCategory.ModularHeight.IsingUniqueness
 public import CatLib.FusionCategory.ModularHeight.SpinBound
 public import CatLib.FusionCategory.ModularHeight.SubalgebraGram
 public import CatLib.FusionCategory.ModularHeight.UnitVacuum
+public import CatLib.FusionCategory.ModularHeight.ZeroDimension
 
 /-! # Pivotal height, twist eigenspaces and gluing along local modules -/

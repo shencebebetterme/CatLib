@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Sphericalization.CanonicalCover
 public import CatLib.FusionCategory.Sphericalization.QuarterDescent
 public import CatLib.FusionCategory.Sphericalization.QuarterFusion
 public import CatLib.FusionCategory.Sphericalization.PivotalHeight
+public import CatLib.FusionCategory.Sphericalization.PivotCount
 public import CatLib.FusionCategory.Sphericalization.RootFormula
 public import CatLib.FusionCategory.Sphericalization.RootTower
 public import CatLib.FusionCategory.Sphericalization.Diagonal

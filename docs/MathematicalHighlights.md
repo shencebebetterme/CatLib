@@ -153,7 +153,7 @@ The [Lin–Wang–Zheng formalization](../papers/P20261213_Lin_Wang_Zheng_Pivota
 constructs a fusion category with no pivotal structure and a pivotal fusion category
 with no spherical structure.
 
-[Shen’s pivotal height](https://hexagonmath.org/2612.02792v1) distinguishes the intermediate
+[Shen’s pivotal height](https://hexagonmath.org/2612.02792v2) distinguishes the intermediate
 possibilities. Height zero means sphericality is possible. Infinite height means no pivot
 exists. At a finite height $r$, the [least possible order of the slope](../results/PivotalHeight.lean),
 which compares left and right dimensions, is exactly $2^r$.
@@ -169,6 +169,14 @@ have heights $0,1,2,3,\ldots$. Even fixing the rank and universal grading group 
 cannot recover this invariant. The [simultaneous realization theorem](../papers/P20261216_Shen_PivotalHeight/Impl/Simultaneous.lean)
 realizes any finite list of heights, including infinity, at a common rank with isomorphic
 universal grading groups.
+
+How small can the rank be? At positive finite height $r$, each component of a
+faithful grading has [at least two simple classes](../CatLib/FusionCategory/Grading/SlopeRank.lean).
+This gives a lower bound of $2^{r+1}$. Direct Ising gluing reaches
+[rank 24 at height one](../papers/P20261216_Shen_PivotalHeight/Impl/Existence.lean),
+the minimum within that construction. With the two symplectic factors fixed and a
+pointed third factor, [rank $24\cdot 2^r$](../papers/P20261216_Shen_PivotalHeight/Impl/SmallRanks.lean)
+is attained for every $r\geq 0$. All $2^r$ pivots have slope order $2^r$.
 
 ## Modular tensor categories
 

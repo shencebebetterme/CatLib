@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Sphericalization.Diagonal
 public import CatLib.FusionCategory.Sphericalization.RootFormula
 public import CatLib.FusionCategory.Sphericalization.RootTower
+public import CatLib.FusionCategory.Sphericalization.PivotCount
 public import CatLib.FusionCategory.ModularHeight
 public import CatLib.FusionCategory.Grading.SlopeRank
 
@@ -30,6 +31,7 @@ of a pivotal structure. At finite height `r` the least slope order is `2 ^ r`.
 #check CatLib.pivotalHeight_le_iff
 #check CatLib.pivotalHeight_dvd
 #check CatLib.pivotalHeight_min_order
+#check CatLib.pivotalHeight_exact_order
 #check CatLib.pivotal_iff_signDegree
 #check CatLib.spherical_iff_signDegree
 
@@ -52,6 +54,7 @@ of a pivotal structure. At finite height `r` the least slope order is `2 ^ r`.
 -- invertible rows of S times the multiplicity vector detect every slope order.
 #check CatLib.ModularHeight.slopeOrders
 #check CatLib.ModularHeight.two_pow_height
+#check CatLib.ModularHeight.dimension_zero_of_nonspherical
 #check CatLib.ModularHeight.exists_even
 #check CatLib.ModularHeight.even_equivalence
 

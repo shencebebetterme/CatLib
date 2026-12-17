@@ -25,7 +25,7 @@ Dates link to the source record when available. They follow the first posting, e
 
 | Date | Authors | Paper | Files |
 | --- | --- | --- | --- |
-| [2026-12-16](https://hexagonmath.org/2612.02792v1) | Ce Shen | [A Hierarchy of Fusion Categories by Pivotal Height](P20261216_Shen_PivotalHeight/) | [Lean](P20261216_Shen_PivotalHeight/Main.lean) · [Guide](P20261216_Shen_PivotalHeight/README.md) |
+| [2026-12-16](https://hexagonmath.org/2612.02792v2) | Ce Shen | [A Hierarchy of Fusion Categories by Pivotal Height](P20261216_Shen_PivotalHeight/) | [Lean](P20261216_Shen_PivotalHeight/Main.lean) · [Guide](P20261216_Shen_PivotalHeight/README.md) |
 | [2026-12-13](https://hexagonmath.org/2612.01644v3) | Sebastian Burciu, Sébastien Palcoux and Ce Shen | [Frobenius divisibility for fusion categories and their module categories](P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/) | [Lean](P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Main.lean) · [Guide](P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/README.md) |
 | [2026-12-13](https://hexagonmath.org/2612.01769v1) | Quan Chen | [Pivotal and spherical structures on fusion 2-categories](P20261213_Chen_PivotalFusion2Categories/) | [Lean](P20261213_Chen_PivotalFusion2Categories/Main.lean) · [Guide](P20261213_Chen_PivotalFusion2Categories/README.md) |
 | [2026-12-13](https://hexagonmath.org/2612.01691v2) | Hanlin Lin, Yilong Wang and Hao Zheng | [Pivotal and spherical structures on fusion categories](P20261213_Lin_Wang_Zheng_PivotalAndSpherical/) | [Lean](P20261213_Lin_Wang_Zheng_PivotalAndSpherical/Main.lean) · [Guide](P20261213_Lin_Wang_Zheng_PivotalAndSpherical/README.md) |

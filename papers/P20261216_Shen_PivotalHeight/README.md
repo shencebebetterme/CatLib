@@ -1,8 +1,9 @@
 # A Hierarchy of Fusion Categories by Pivotal Height
 
-Ce Shen · December 16, 2026 · [Hexagon 2612.02792v1](https://hexagonmath.org/2612.02792v1)
+Ce Shen · [Hexagon 2612.02792v2](https://hexagonmath.org/2612.02792v2)
 
-This reader verifies the four main theorems A–D.
+This reader verifies Theorems A–D, Corollary 1.1 and all six numbered
+results in [Section 10](https://hexagonmath.org/pdf/2612.02792v2#page=26).
 Import `papers.P20261216_Shen_PivotalHeight.Main` and open `CatLib.PivotalHeight`
 for the statements below. The reusable definitions and proofs live in CatLib.
 
@@ -20,6 +21,46 @@ for the statements below. The reusable definitions and proofs live in CatLib.
 | Proposition 4.1 | [`proposition_4_1`](Impl/Hierarchy.lean) | Rank and height at every positive root index |
 | Lemma 5.3 | [`CatLib.trivial_grading_of_rank_lt_sixty`](../../CatLib/FusionCategory/Grading/SmallRank.lean) | Trivial universal grading in rank below 60 if all invertibles in the center are trivial |
 | Theorem 5.7 | [`theorem_5_7`, `universality`](Impl/Universality.lean), [`theorem_5_7_rank`](Impl/UniversalRank.lean) | A uniform positive rank multiplier for every marked group and the characterization of all such multipliers |
+| Corollary 1.1 | [`corollary_1_1`](Impl/LinZheng.lean), [`corollary_1_1_cyclic`](Impl/Rank48.lean) | Realization at rank $48\lvert\Gamma\rvert$ and the pivot count and slope orders for the cyclic markings of a single rank-48 input |
+
+## Small ranks in Section 10
+
+The three existence statements below take no category, algebra or gluing
+as input. The only parameter to `theorem_10_6` is a natural number.
+
+| Paper | Lean declarations | What the statement gives |
+| --- | --- | --- |
+| Proposition 10.1 | [`proposition_10_1`](Impl/RankLower.lean) | At positive finite height $r$, each component of any faithful grading contains at least two simples, so the rank is at least $2^{r+1}$ |
+| Lemma 10.2 | [`lemma_10_2`](Impl/Branching.lean) | A bijection from pivots to invertible constituents of one branch, the slope order of each pivot, and occurrence of every power of the square in the vacuum |
+| Proposition 10.3 | [`proposition_10_3`](Impl/Direct.lean), [`proposition_10_3_gluing`](Impl/DirectGluing.lean) | For $x=\dim\operatorname{End}(R)$ the rank is $6x$. The fermion branch gives the pivots and $x\geq\max(4,2^r)$ at positive finite height |
+| Theorem 10.4 | [`theorem_10_4`, `theorem_10_4_minimal`](Impl/Existence.lean) | Rank 24, height one, two pivots of slope order two and no spherical structure. Rank 24 is least among direct Ising gluings of height one |
+| Proposition 10.5 | [`proposition_10_5`](Impl/PointedBounds.lean), [`pointed_bounds`, `pointed_bounds_of_duality`](Impl/PointedSpecialization.lean), [`proposition_10_5_equality`](Impl/LinZheng.lean) | With the two symplectic factors fixed, rank $24x$ and pivots from branch 2. The lower bounds are $24\cdot 2^r$ at finite height and 48 at infinite height. The Lin–Zheng construction attains 48 |
+| Theorem 10.6 | [`theorem_10_6`](Impl/SmallRanks.lean) | At each $r\geq 0$, a category of rank $24\cdot 2^r$ and height $r$ with exactly $2^r$ pivots, each of slope order $2^r$ |
+
+### How the examples are constructed
+
+* [Gluing](../../CatLib/FusionCategory/Witt/GluingDiagonal.lean) lifts the
+  diagonal Lagrangian through condensation. [Branch Gram matrices](../../CatLib/FusionCategory/Center/BranchGram.lean)
+  give the rank formulas, including the overlap of the two odd branches in
+  Proposition 10.5. [The single-column criterion](../../CatLib/FusionCategory/ModularHeight/Branching.lean)
+  then gives the pivots. The [spin bound](../../CatLib/FusionCategory/ModularHeight/SpinBound.lean)
+  rules out a vacuum squared norm below four at positive finite height in the direct case.
+* The [symplectic input](../../CatLib/Models/WZW/SymplecticFour/IsingGalois.lean)
+  separates the transported ambient twist from the positive local twist for
+  the third and eleventh Galois conjugates. The [rank-24 computation](Impl/Rank24.lean)
+  uses the reversed [level-four $\mathfrak{sl}_4$ extension](../../CatLib/Models/WZW/SpecialLinearFour/IsingBranches.lean).
+  Lean derives all three columns, including the double occurrence of $111$.
+  [The dimension check](../../CatLib/FusionCategory/ModularHeight/ZeroDimension.lean)
+  holds for every ambient ribbon structure.
+* The [rank-48 proof](Impl/LinZheng.lean) constructs the [level-four $G_2$ algebra](../../CatLib/Models/WZW/ExceptionalFour/Adjoint.lean)
+  with vacuum $00\oplus03$. The proof uses [categorical crossing matrices](../../CatLib/Models/WZW/ExceptionalFour/AnnulusModel.lean),
+  [reconstruction from the path equations](../../CatLib/Models/WZW/ExceptionalFour/Reconstruction.lean)
+  and [exact Clifford relations](../../CatLib/Models/WZW/ExceptionalFour/SpinRelation.lean).
+  Dimension and central charge [identify the local category](../../CatLib/FusionCategory/ModularHeight/CyclicCharge.lean).
+  The example has trivial ordinary and marked grading groups.
+* [The cyclic gluing](Impl/PointedGluing.lean) uses the metric group of
+  order $4N^2$ for $N=2^r$. [Counting the lifts](../../CatLib/FusionCategory/ModularHeight/CyclicCount.lean)
+  gives their exact number and the order of every square, including $N=1$.
 
 ## Conventions and proof choices
 
@@ -43,9 +84,8 @@ for the statements below. The reusable definitions and proofs live in CatLib.
   For Theorem 5.7, [SeedDimension](Impl/SeedDimension.lean) bounds the square of the order of
   the seed's universal group by divisibility into `2^24`. The group is solvable and
   the center has no nontrivial invertibles, so [Seed](Impl/Seed.lean) proves triviality.
-  This argument leaves the multiplier unspecified. The separate rank-48 calculation
-  of Corollary 1.1 and the common modular ambient category in Theorem 9.3 are outside
-  this reader's coverage.
+  The independent construction in Section 10 gives the explicit multiplier 48.
+  The common modular ambient category of Theorem 9.3 is outside this reader's coverage.
 * The modular criterion uses the unnormalized ribbon trace and the left action
   `c_{M,A}⁻¹ ≫ ρ_M` for right modules. In `theorem_D_even` the pivot on the even
   module category induces the original twist along central induction. The two
@@ -62,8 +102,9 @@ for the statements below. The reusable definitions and proofs live in CatLib.
 From the repository root, run
 
 ```sh
-lake build papers.P20261216_Shen_PivotalHeight.Main CatLib.FusionCategory results.Sphericalization
+lake build papers.P20261216_Shen_PivotalHeight.Main results.PivotalHeight results.Sphericalization
 lake env lean Tests/PivotalHeight.lean
+lake env lean Tests/GradingImports.lean
 ```
 
 The [test](../../Tests/PivotalHeight.lean) checks the client-facing constructions

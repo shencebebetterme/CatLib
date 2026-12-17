@@ -164,7 +164,7 @@ Each paper reader follows the source’s numbering and links its results to reus
 
 | Research project | What Lean verifies |
 | --- | --- |
-| [*A Hierarchy of Fusion Categories by Pivotal Height*](https://hexagonmath.org/2612.02792v1) | [Theorems A–D](papers/P20261216_Shen_PivotalHeight/README.md), including the root-cover formula and simultaneous realization. |
+| [*A Hierarchy of Fusion Categories by Pivotal Height*](https://hexagonmath.org/2612.02792v2) | [Theorems A–D and Section 10](papers/P20261216_Shen_PivotalHeight/README.md), including the rank-24 example and the sharp ranks for pointed gluing. |
 | [*Grothendieck Rings of Fusion Categories of Rank Four*](papers/P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4/Impl/Classification.lean) | Exhaustive classification of the fifteen possible based rings. |
 | [*Pivotal and Spherical Structures on Fusion Categories*](papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/README.md) | Explicit examples of a nonpivotal fusion category and a pivotal one admitting no spherical structure. |
 | [*The Morita Class of the Fibonacci Hecke Category of Type A₃*](papers/P20261212_He_Liu_Palcoux_FibonacciHeckeA3/README.md) | Main classification and equivalence results under the stated realization hypotheses. |

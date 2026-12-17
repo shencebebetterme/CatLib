@@ -8,6 +8,7 @@ module
 public import papers.P20261216_Shen_PivotalHeight.Impl.DirectGluing
 public import papers.P20261216_Shen_PivotalHeight.Impl.Labels
 public import CatLib.Models.WZW.SpecialLinearFour.IsingBranches
+public import CatLib.FusionCategory.ModularHeight.ZeroDimension
 
 /-! # Theorem 10.4. The least rank in direct Ising gluing at height one -/
 
@@ -88,5 +89,13 @@ theorem theorem_10_4 :
 
 theorem theorem_10_4_minimal : IsLeast {d | DirectRank d} 24 :=
   ⟨direct_example.1,fun d => directRank_le d⟩
+
+/-- The dimension check after Theorem 10.4, for every choice of the
+ambient ribbon structure on a direct gluing with the adjoint rows. -/
+theorem Direct.dimension_zero {M : Witt.Model ℂ} {R : M.C} [MonObj R]
+    {e : Fin 3 ≃ SimpleClass (LocalModules R)} {B : Blocks e}
+    (G : Direct B) (V : AdjointRows.Embedding e) (r : RibbonStructure B.D.C) :
+    ribbonTrace ℂ r B.A (𝟙 B.A) = 0 :=
+  dimension_zero_of_nonspherical B.A B.lag.1 B.D.nd (G.of_adjoint V).2.2.2.2 r
 
 end CatLib.PivotalHeight
