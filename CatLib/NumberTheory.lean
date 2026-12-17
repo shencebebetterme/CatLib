@@ -10,6 +10,7 @@ public import CatLib.NumberTheory.CarmichaelBound
 public import CatLib.NumberTheory.CyclotomicHouse
 public import CatLib.NumberTheory.DNumberQuotientNorm
 public import CatLib.NumberTheory.FinitePlaceExtension
+public import CatLib.NumberTheory.GaussianTorsion
 public import CatLib.NumberTheory.IntegralPowerSums
 public import CatLib.NumberTheory.KroneckerWeber
 public import CatLib.NumberTheory.MaclaurinBounds

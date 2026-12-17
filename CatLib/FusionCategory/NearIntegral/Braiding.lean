@@ -76,16 +76,23 @@ theorem tensor_twist (r : RibbonStructure C) {i : L} (hi : i ≠ ρ) :
   rw [nat, ← twistScalar_smul_id ℂ r ρ]
   simp [Linear.smul_comp, Linear.comp_smul]
 
-theorem transparent_iff_twist (r : RibbonStructure C) {i : L} (hi : i ≠ ρ) :
-    (Z).mem i ↔ twistScalar ℂ r i = 1 := by
-  change braidedCentralizer ⊤ i.rep ↔ _
-  rw [h.transparent_iff]
+theorem twist_smul_monodromy (r : RibbonStructure C) {i : L} (hi : i ≠ ρ) :
+    twistScalar ℂ r i • (doubleBraiding i.rep ρ.rep).hom = 𝟙 _ := by
   let M := (doubleBraiding i.rep ρ.rep).hom
   have e := h.tensor_twist r hi
   rw [r.tensor, ← twistScalar_smul_id ℂ r i, ← twistScalar_smul_id ℂ r ρ] at e
   have eq : twistScalar ℂ r ρ • (twistScalar ℂ r i • M) = twistScalar ℂ r ρ • 𝟙 _ := by
     simpa [M, MonoidalCategory.tensorHom_def, Linear.comp_smul, smul_smul, mul_comm] using e
   have scalar := (smul_right_injective _ (Vafa.twistUnit ℂ r ρ).ne_zero) eq
+  change twistScalar ℂ r i • M = 𝟙 _ at scalar
+  exact scalar
+
+theorem transparent_iff_twist (r : RibbonStructure C) {i : L} (hi : i ≠ ρ) :
+    (Z).mem i ↔ twistScalar ℂ r i = 1 := by
+  change braidedCentralizer ⊤ i.rep ↔ _
+  rw [h.transparent_iff]
+  let M := (doubleBraiding i.rep ρ.rep).hom
+  have scalar := h.twist_smul_monodromy r hi
   change twistScalar ℂ r i • M = 𝟙 _ at scalar
   change M = 𝟙 _ ↔ _
   constructor
@@ -144,18 +151,27 @@ theorem tannakian_le_center {D : Type*} [Category* D] [SymmetricFusionCategory �
     pos.dim_eq X, ← fusionFPDim_map ℂ F (fun U V => (Functor.Monoidal.μIso F U V).symm)
       (Functor.Monoidal.εIso F).symm X, fusionFPDim_iso ℂ e]
 
-/-- Proposition 4.9. For a nonsymmetric braiding the Müger center is
-Tannakian. Together with Lemma 4.8 this gives the greatest such subcategory. -/
-theorem center_tannakian (ns : ¬ ∀ X Y : C, Centralizes X Y) :
-    letI := (Z).fusionCategory
-    IsTannakian ℂ (Z).Category := by
-  let S := (Z)
+omit h in
+@[instance_reducible] def inheritedSymmetry (S : ClosedSimpleClasses ℂ C)
+    (sym : S ≤ S.centralizer) : SymmetricCategory S.Category where
+  symmetry X Y := by
+    apply ObjectProperty.hom_ext
+    have hx := (ClosedSimpleClasses.property_le_iff _ _).mpr sym X.obj X.property
+    rw [ClosedSimpleClasses.centralizer, centralizerClasses_property] at hx
+    exact hx Y.obj Y.property
+
+theorem tannakian_of_central (S : ClosedSimpleClasses ℂ C) (sym : S ≤ S.centralizer)
+    (central : S ≤ (Z)) (omitρ : ¬ S.mem ρ) :
+    letI := S.fusionCategory
+    letI := inheritedSymmetry S sym
+    IsTannakian ℂ S.Category := by
   let := S.fusionCategory
+  let := inheritedSymmetry S sym
   apply IsPositiveSymmetric.isTannakian
   intro j
   let i := (S.simpleEquiv j).val
   have mem : S.mem i := (S.simpleEquiv j).property
-  have ne : i ≠ ρ := fun e => ns (h.exceptional_transparent_iff.mp (e ▸ mem))
+  have ne : i ≠ ρ := fun e => omitρ (e ▸ mem)
   let e := S.underlyingRepIso j
   have iso : drinfeldDimension ℂ i.rep = drinfeldDimension ℂ j.rep.obj :=
     quantumDimension_conjugate ℂ e _ _ (drinfeldIso_natural e.hom)
@@ -163,6 +179,13 @@ theorem center_tannakian (ns : ¬ ∀ X Y : C, Centralizes X Y) :
     S.fpDim_obj]
   change drinfeldDimension ℂ j.rep.obj = _
   rw [← iso, ← fusionFPDim_iso ℂ e]
-  exact (h.transparent_iff_drinfeld ne).mp mem
+  exact (h.transparent_iff_drinfeld ne).mp (central mem)
+
+/-- Proposition 4.9. For a nonsymmetric braiding the Müger center is
+Tannakian. Together with Lemma 4.8 this gives the greatest such subcategory. -/
+theorem center_tannakian (ns : ¬ ∀ X Y : C, Centralizes X Y) :
+    letI := (Z).fusionCategory
+    IsTannakian ℂ (Z).Category := by
+  exact h.tannakian_of_central (Z) (fun _ hi Y _ => hi Y trivial) le_rfl (fun e => ns (h.exceptional_transparent_iff.mp e))
 
 end CatLib.IsNearIntegralAt

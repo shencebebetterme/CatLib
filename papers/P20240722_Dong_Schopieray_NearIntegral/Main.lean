@@ -5,7 +5,7 @@ Created: 2026-12-17 21:42:24 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.NearIntegral.Braiding
+public import CatLib.FusionCategory.NearIntegral.Twists
 
 /-! # Near-integral fusion
 
@@ -56,3 +56,19 @@ open CatLib
 #check IsNearIntegralAt.exceptional_transparent_iff
 #check IsNearIntegralAt.tannakian_le_center
 #check IsNearIntegralAt.center_tannakian
+
+-- Self-crossing traces, symmetry of the complement and Proposition 4.12.
+#check FusionCenter.ribbonTrace_self_braiding
+#check FusionCenter.channelCrossing_sq
+#check FusionCenter.channelCrossing_trace
+#check FusionCenter.twist_sq_dimension
+#check pow_four_of_mem_gaussian
+#check IsNearIntegralAt.monodromy_sign
+#check IsNearIntegralAt.twist_sq
+#check IsNearIntegralAt.symmetric_complement
+#check IsNearIntegralAt.complement_tannakian_iff
+#check IsNearIntegralAt.kappa_eq_zero
+#check IsNearIntegralAt.ribbon_quadratic
+#check IsNearIntegralAt.twist_pow_sixteen
+#check IsNearIntegralAt.nontransparent_case
+#check IsNearIntegralAt.non_tannakian_case

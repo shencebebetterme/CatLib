@@ -3,7 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-17 21:42:26 +08:00
 -/
-import CatLib.FusionCategory.NearIntegral.Braiding
+import CatLib.FusionCategory.NearIntegral.Twists
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -59,3 +59,19 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.exceptional_transparent_iff
 #print axioms IsNearIntegralAt.tannakian_le_center
 #print axioms IsNearIntegralAt.center_tannakian
+
+-- Self-crossing traces, symmetry of the complement and Proposition 4.12.
+#print axioms FusionCenter.ribbonTrace_self_braiding
+#print axioms FusionCenter.channelCrossing_sq
+#print axioms FusionCenter.channelCrossing_trace
+#print axioms FusionCenter.twist_sq_dimension
+#print axioms pow_four_of_mem_gaussian
+#print axioms IsNearIntegralAt.monodromy_sign
+#print axioms IsNearIntegralAt.twist_sq
+#print axioms IsNearIntegralAt.symmetric_complement
+#print axioms IsNearIntegralAt.complement_tannakian_iff
+#print axioms IsNearIntegralAt.kappa_eq_zero
+#print axioms IsNearIntegralAt.ribbon_quadratic
+#print axioms IsNearIntegralAt.twist_pow_sixteen
+#print axioms IsNearIntegralAt.nontransparent_case
+#print axioms IsNearIntegralAt.non_tannakian_case
