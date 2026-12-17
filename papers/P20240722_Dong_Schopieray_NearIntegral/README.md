@@ -15,6 +15,16 @@ Write ρ for the label missing from the subring, κ for the multiplicity of ρ i
 * **Lemma 4.1.** Every complex near-integral fusion category admits a spherical structure and has a pseudo-unitary Galois conjugate. The [proof](../../CatLib/FusionCategory/NearIntegral/Spherical.lean) works in the spherical cover. A [quadratic comparison](../../CatLib/FusionRing/NearIntegral/Quadratic.lean) uses the integral quotient of the global dimensions and bounds on the signed fusion coefficients to identify an automorphism carrying the intrinsic dimension to the FP dimension.
 * **Lemma 4.8 and Proposition 4.9.** The [braiding results](../../CatLib/FusionCategory/NearIntegral/Braiding.lean) test transparency on the single generator ρ. Away from ρ this is equivalent to trivial twist, or intrinsically to equality of Drinfeld and FP dimensions. Every fully faithful braided embedding of a Tannakian fusion category lands in the Müger center. For nonsymmetric braidings the center is itself Tannakian.
 
+## The Tannakian case
+
+* **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.
+
+| Exceptional twist | Multiplicity constraint | Global FP dimension |
+| --- | --- | --- |
+| θρ² = −1 | κ = 0 | 2N |
+| Primitive cube root | N = 2κ² | 3N |
+| −1 | 4N = 3κ² | 4N |
+
 ## The non-Tannakian case
 
 * **Proposition 4.12.** The [sign argument](../../CatLib/FusionCategory/NearIntegral/Signs.lean) proves that the complementary subcategory D is always symmetric. It is Tannakian exactly when it lies in the Müger center. Otherwise κ = 0, the global FP dimension is 2N and the [exceptional twist](../../CatLib/FusionCategory/NearIntegral/Twists.lean) satisfies θρ¹⁶ = 1 for every ribbon structure.

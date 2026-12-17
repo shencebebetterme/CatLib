@@ -5,7 +5,7 @@ Created: 2026-12-17 21:42:24 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.NearIntegral.Twists
+public import CatLib.FusionCategory.NearIntegral.Integral
 
 /-! # Near-integral fusion
 
@@ -72,3 +72,12 @@ open CatLib
 #check IsNearIntegralAt.twist_pow_sixteen
 #check IsNearIntegralAt.nontransparent_case
 #check IsNearIntegralAt.non_tannakian_case
+
+-- Proposition 4.11.
+#check IsNearIntegralAt.exceptional_balancing
+#check IsNearIntegralAt.exceptional_entry_nonsymmetric
+#check IsNearIntegralAt.twist_relation
+#check IsNearIntegralAt.integral_of_central
+#check IsNearIntegralAt.trace_integer_cases
+#check IsNearIntegralAt.integral_alternatives
+#check IsNearIntegralAt.tannakian_case

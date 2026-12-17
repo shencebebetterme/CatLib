@@ -3,7 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-17 21:42:26 +08:00
 -/
-import CatLib.FusionCategory.NearIntegral.Twists
+import CatLib.FusionCategory.NearIntegral.Integral
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -75,3 +75,12 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.twist_pow_sixteen
 #print axioms IsNearIntegralAt.nontransparent_case
 #print axioms IsNearIntegralAt.non_tannakian_case
+
+-- Proposition 4.11.
+#print axioms IsNearIntegralAt.exceptional_balancing
+#print axioms IsNearIntegralAt.exceptional_entry_nonsymmetric
+#print axioms IsNearIntegralAt.twist_relation
+#print axioms IsNearIntegralAt.integral_of_central
+#print axioms IsNearIntegralAt.trace_integer_cases
+#print axioms IsNearIntegralAt.integral_alternatives
+#print axioms IsNearIntegralAt.tannakian_case
