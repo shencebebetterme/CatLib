@@ -31,6 +31,17 @@ When the proof of a special case works under weaker hypotheses, extract the gene
 
 When a passage serves both purposes, put the reusable statement and proof in the subject module. Import it in the reader and derive the source formulation there, with its original notation and numbering.
 
+### Headers for new Lean files
+
+Run `python scripts/lean_headers.py CatLib/Example.lean` from the repository root with
+the paths of your new files. Do this before recording source line numbers. The five-line
+header uses the Git author and the local file creation time, or the current time on systems
+without a creation timestamp. Existing attribution blocks are preserved.
+
+To add missing headers automatically on the first commit in a clone, run
+`git config --local core.hooksPath .githooks` once. The hook requires Python 3.9 or later.
+It skips `vendor/` and `.lake/` and leaves unstaged edits out of the commit.
+
 ## 3. Keep imports close to the mathematics
 
 Choose the smallest set of assumptions that makes a construction meaningful. For example,
