@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Witt.IntegralPrimePower
 public import CatLib.FusionCategory.Deligne.BraidedFactorization
-public import CatLib.FusionCategory.Grading.HallReduction
+public import CatLib.FusionCategory.Grading.TransparentStabilizer
 
 /-! # Group-theoretical properties of nilpotent modular categories
 
@@ -55,3 +55,26 @@ open CatLib CatLib.ClosedSimpleClasses
 #check hasHallFactors_of_intrinsic
 #check hall_complement
 #check hall_reduction
+
+-- Prime-order transparent complements in the induction step.
+#check Intertwines.iterate
+#check iterate_constituent
+#check orbit_period
+#check translate_intertwines
+#check fixed_of_coprime_orbit
+#check exists_fixed_of_mixed_square
+#check fixed_on_join_orbit
+#check universal_neutral_le
+#check degree_order_sum
+#check exists_fixed_component
+#check no_fixed_square_split
+#check order_of_grading
+#check exists_of_universal_index
+#check prime_complement
+#check prime_square_dvd_of_isotypic
+#check tensor_stabilizer_isotypic
+#check prime_square_of_stabilizer
+#check prime_le_stabilizer
+#check positive_of_stabilizer
+#check exists_regular_algebra
+#check transparent_prime_complement
