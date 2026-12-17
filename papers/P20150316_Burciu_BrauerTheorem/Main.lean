@@ -5,7 +5,7 @@ Created: 2026-12-17 20:48:34 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Grading.BrauerCriterion
+public import CatLib.FusionCategory.Grading.GeneratorIndex
 
 /-! # On an analogue of a Brauer theorem for fusion categories
 
@@ -24,3 +24,18 @@ open CatLib
 #check HasTrivialCharacterKernel.simple_power
 #check HasTrivialCharacterKernel.embeds_sum
 #check HasTrivialCharacterKernel.tensorGenerator
+
+-- Proposition 3.14 and the spectral index in Section 4.
+#check isTensorGenerator_iff_powerGenerates
+#check IsTensorGenerator.trivialKernel
+#check trivialKernel_iff_tensorGenerator
+#check PositiveBasis.mem_leftSpectrum_iff
+#check BasedRingData.eigenfunctional_on_power
+#check BasedRingData.peripheral_iff_pow_eq_one
+#check BasedRingData.imprimitivityIndex_eq_orderOf
+#check BasedRingData.modEq_of_common_constituent
+#check IsTensorGenerator.power_modEq
+#check IsTensorGenerator.index_eq_universalCard
+#check IsTensorGenerator.indexEquiv
+#check IsTensorGenerator.indexEquiv_one
+#check IsTensorGenerator.index_dvd_order
