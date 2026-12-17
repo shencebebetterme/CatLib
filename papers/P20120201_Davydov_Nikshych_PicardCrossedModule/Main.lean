@@ -6,6 +6,7 @@ Created: 2026-12-18 03:52:30 +08:00
 module
 
 public import CatLib.GroupTheory.SymmetricPicard
+public import CatLib.Models.GradedVec.Twist.PointedCrossedModule
 public import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.Cokernel
 
 /-! # The Picard crossed module of a braided tensor category
@@ -20,6 +21,24 @@ open CatLib PointedPicard
 #check CrossedModule.ker_central
 #check CrossedModule.range_normal
 
+-- Trivializability and the induced equivalence on the positive section.
+#check BraidedAutEquivClass.trivialOn
+#check BraidedAutEquivClass.mem_trivialOn
+#check FusionCenter.map_positive
+#check FusionCenter.braidedInductionHom
+
+-- Proposition 5.8, the two canonical inclusions, and the marked model.
+#check AbelianThreeCocycle.centralPairEquiv
+#check AbelianThreeCocycle.centralPair_form
+#check AbelianThreeCocycle.centralPair_pointed
+#check AbelianThreeCocycle.positive_pair
+#check AbelianThreeCocycle.negative_pair
+#check AbelianThreeCocycle.Marking.autEquiv
+#check AbelianThreeCocycle.Marking.autEquiv_iso
+#check AbelianThreeCocycle.doubleMarking
+#check AbelianThreeCocycle.orthogonalEquiv
+#check AbelianThreeCocycle.doubleOrthogonalEquiv
+
 -- Equations (69)–(71), Proposition 5.11 and the multiplication in Proposition 5.12.
 #check PointedPicard.double
 #check PointedPicard.pairing
@@ -32,6 +51,8 @@ open CatLib PointedPicard
 #check PointedPicard.Admissible.bijective
 #check PointedPicard.parameters
 #check PointedPicard.shift_mul
+#check AbelianThreeCocycle.stabilizer_iff
+#check AbelianThreeCocycle.stabilizerEquiv
 
 -- Remarks 5.13, 5.15 and Example 5.16(i).
 #check PointedPicard.shift_inv
@@ -61,6 +82,14 @@ open CatLib PointedPicard
 #check PointedPicard.equivariant
 #check PointedPicard.peiffer
 #check PointedPicard.crossedModule
+
+-- Corollary 4.8 on the actual pointed model. The action is (59) and the boundary is (57).
+#check CrossedModule.transport
+#check AbelianThreeCocycle.induction_coordinates
+#check AbelianThreeCocycle.autoCrossedModule
+#check AbelianThreeCocycle.action_conjugation
+#check AbelianThreeCocycle.boundary_coordinates
+#check AbelianThreeCocycle.boundary_restriction
 
 -- Proposition 5.17.
 #check PointedPicard.fixes_radical

@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-18 03:52:32 +08:00
 -/
 import CatLib.GroupTheory.SymmetricPicard
+import CatLib.Models.GradedVec.Twist.PointedCrossedModule
 import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.Cokernel
 
 /-! # Picard crossed modules -/
@@ -14,6 +15,24 @@ open CatLib PointedPicard
 #print axioms CrossedModule
 #print axioms CrossedModule.ker_central
 #print axioms CrossedModule.range_normal
+
+-- Trivializability and the induced equivalence on the positive section.
+#print axioms BraidedAutEquivClass.trivialOn
+#print axioms BraidedAutEquivClass.mem_trivialOn
+#print axioms FusionCenter.map_positive
+#print axioms FusionCenter.braidedInductionHom
+
+-- Proposition 5.8, the two canonical inclusions, and the marked model.
+#print axioms AbelianThreeCocycle.centralPairEquiv
+#print axioms AbelianThreeCocycle.centralPair_form
+#print axioms AbelianThreeCocycle.centralPair_pointed
+#print axioms AbelianThreeCocycle.positive_pair
+#print axioms AbelianThreeCocycle.negative_pair
+#print axioms AbelianThreeCocycle.Marking.autEquiv
+#print axioms AbelianThreeCocycle.Marking.autEquiv_iso
+#print axioms AbelianThreeCocycle.doubleMarking
+#print axioms AbelianThreeCocycle.orthogonalEquiv
+#print axioms AbelianThreeCocycle.doubleOrthogonalEquiv
 
 -- Equations (69)–(71), Proposition 5.11 and the multiplication in Proposition 5.12.
 #print axioms PointedPicard.double
@@ -27,6 +46,8 @@ open CatLib PointedPicard
 #print axioms PointedPicard.Admissible.bijective
 #print axioms PointedPicard.parameters
 #print axioms PointedPicard.shift_mul
+#print axioms AbelianThreeCocycle.stabilizer_iff
+#print axioms AbelianThreeCocycle.stabilizerEquiv
 
 -- Remarks 5.13, 5.15 and Example 5.16(i).
 #print axioms PointedPicard.shift_inv
@@ -56,6 +77,14 @@ open CatLib PointedPicard
 #print axioms PointedPicard.equivariant
 #print axioms PointedPicard.peiffer
 #print axioms PointedPicard.crossedModule
+
+-- Corollary 4.8 on the actual pointed model. The action is (59) and the boundary is (57).
+#print axioms CrossedModule.transport
+#print axioms AbelianThreeCocycle.induction_coordinates
+#print axioms AbelianThreeCocycle.autoCrossedModule
+#print axioms AbelianThreeCocycle.action_conjugation
+#print axioms AbelianThreeCocycle.boundary_coordinates
+#print axioms AbelianThreeCocycle.boundary_restriction
 
 -- Proposition 5.17.
 #print axioms PointedPicard.fixes_radical

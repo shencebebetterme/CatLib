@@ -45,6 +45,9 @@ public import CatLib.Models.GradedVec.Twist.DoubleRepresentationGroup
 public import CatLib.Models.GradedVec.Twist.DoubleSubcategoryOrder
 public import CatLib.Models.GradedVec.Twist.DoubleTransport
 public import CatLib.Models.GradedVec.Twist.FreeLineQuotient
+public import CatLib.Models.GradedVec.Twist.PointedCrossedModule
+public import CatLib.GroupTheory.SymmetricPicard
+public import CatLib.GroupTheory.PicardCokernel
 public import CatLib.Models.GradedVec.Twist.ExtensionSequence
 public import CatLib.GroupTheory.SelfDualCriterion
 

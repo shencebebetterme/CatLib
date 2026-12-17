@@ -15,6 +15,7 @@ public import CatLib.FusionCategory.Center.InductionUnitCrossing
 public import CatLib.FusionCategory.Center.IntrinsicDimensionActions
 public import CatLib.FusionCategory.Center.IntrinsicDimensionSquare
 public import CatLib.FusionCategory.Center.InductionHom
+public import CatLib.FusionCategory.Center.BraidedInduction
 public import CatLib.FusionCategory.Center.MultifusionColumn
 public import CatLib.FusionCategory.Center.MultifusionMaschke
 public import CatLib.FusionCategory.Center.PivotalGaussSums

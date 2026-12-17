@@ -2,6 +2,14 @@
 
 Alexei Davydov and Dmitri Nikshych · [preprint](https://arxiv.org/abs/1202.0061v1) · [Lean reader](Main.lean) · [axiom checks](../../Tests/PicardCrossedModule.lean)
 
+## The categorical boundary in the pointed case
+
+Let $C$ be a braided category of finite-dimensional graded spaces defined by an abelian three-cocycle over an algebraically closed field of characteristic zero. The two groups in [PointedCrossedModule](../../CatLib/Models/GradedVec/Twist/PointedCrossedModule.lean) are the group of linear braided autoequivalences of $C$ and the subgroup of linear braided autoequivalences of its Drinfeld center that are tensor-trivializable on the positive copy. Both groups use monoidal natural isomorphism classes.
+
+* [PicardDouble](../../CatLib/Models/GradedVec/Twist/PicardDouble.lean) and [MarkedDouble](../../CatLib/Models/GradedVec/Twist/MarkedDouble.lean) prove Proposition 5.8. The graded presentation of the center remembers the representative of every simple object. The proof identifies both canonical embeddings on homogeneous lines.
+* [MarkedBraiding](../../CatLib/Models/GradedVec/Twist/MarkedBraiding.lean) computes the group of braided autoequivalences with prescribed labels. [PicardStabilizer](../../CatLib/Models/GradedVec/Twist/PicardStabilizer.lean) proves Proposition 5.12. Triviality on positive labels gives an actual monoidal natural isomorphism on the entire positive section.
+* For Corollary 4.8, the action is conjugation by the induced center equivalence (59). [BraidedInduction](../../CatLib/FusionCategory/Center/BraidedInduction.lean) checks the comparison on the positive embedding. The boundary is restriction to the negative section (57), verified by a monoidal natural isomorphism of the two functors. This realizes the crossed module below on the categorical groups of autoequivalences.
+
 ## The orthogonal model
 
 [CrossedModule](../../CatLib/GroupTheory/CrossedModule.lean) records the two identities in Definition 3.8 and deduces centrality of the kernel and normality of the image. The following results concern the pointed model from §5. Write $G$ for the finite abelian group of labels, $q$ for the quadratic form and $b$ for its polarization.
@@ -28,4 +36,4 @@ The issue is the inference from $f b(G)⊆R$ to $f(G^*)⊆R$ near the end of the
 
 [PicardSplitImage](../../CatLib/GroupTheory/PicardSplitImage.lean) and [PicardCokernel](../../CatLib/GroupTheory/PicardCokernel.lean) prove a replacement result. If $q$ is pulled back along a split surjection onto an odd-order metric group, the boundary image consists of **all** isometries fixing the kernel pointwise. First lift the isometry on the quotient through a section. The remaining shear is a product of two lifts of inversion through different sections. Hence the cokernel acts faithfully on the radical.
 
-The comparison with module categories and the general finite tensor category theorems are open here.
+The comparison with invertible module categories and the general finite tensor category theorems are open here.
