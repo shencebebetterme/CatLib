@@ -1,0 +1,41 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-17 22:23:09 +08:00
+-/
+import CatLib.FusionCategory.Deligne.ExactFactorization
+
+/-! # Exact factorization with no ambient braiding -/
+
+open CategoryTheory CatLib CatLib.ClosedSimpleClasses
+
+example {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
+    [Fintype (SimpleClass C)] (S T : ClosedSimpleClasses k C)
+    (h : S.UniqueSimpleProducts T) :
+    T.UniqueSimpleProducts S ∧ S.fpDim * T.fpDim = fusionGlobalFPDim (C := C) k :=
+  ⟨h.exactFactorization.symm.unique, ((exactFactorization_iff_dim S T).mp h.exactFactorization).2⟩
+
+-- Definitions 3.1 and 3.4, Lemma 3.2 and Corollary 3.3.
+#print axioms productSupport
+#print axioms Factors
+#print axioms productFPDim_mul_inf
+#print axioms factorization_bound
+#print axioms factors_iff_dim
+#print axioms ExactFactorization
+#print axioms ExactFactorization.symm
+#print axioms exactFactorization_iff_dim
+
+-- Lemma 3.7 and Theorem 3.8.
+#print axioms tensorProduct_hom_finrank
+#print axioms simple_tensorProduct
+#print axioms mixed_product_injective
+#print axioms UniqueSimpleProducts
+#print axioms exactFactorization_iff
+#print axioms ExactFactorization.labelEquiv
+#print axioms ExactFactorization.repIso
+
+-- Corollary 3.9.
+#print axioms projective_of_unit_intersection
+#print axioms CatLib.DeligneTensorProduct.monoidalLift
+#print axioms ExactFactorization.isEquivalence_lift
+#print axioms ExactFactorization.tensor_equivalence

@@ -6,6 +6,7 @@ Created: 2026-12-09 19:17:23 +08:00
 module
 
 public import CatLib.FusionCategory.MugerLattice
+public import CatLib.FusionCategory.Center.DualMultiplicity
 public import CatLib.Modular.MugerNondegeneracy
 public import CatLib.CategoryTheory.Monoidal.Duality.RigidLinear
 
@@ -23,6 +24,7 @@ open scoped Classical
 namespace CatLib.ClosedSimpleClasses
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
+section Braided
 variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [BraidedFusionCategory k C]
   [Fintype (SimpleClass C)] {S T : ClosedSimpleClasses k C}
 
@@ -49,6 +51,10 @@ theorem eq_unit_of_mem_centralizer (nd : IsMugerNondegenerate S.Category)
   refine (SimpleClass.of_rep i).symm.trans ((SimpleClass.of_eq_iff.mpr ?_).trans eq')
   exact ⟨(S.property.ι.mapIso (SimpleClass.repOfIso I)).symm⟩
 
+end Braided
+
+variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
+  [Fintype (SimpleClass C)] {S T : ClosedSimpleClasses k C}
 variable (disjointSimples : ∀ i : SimpleClass C, S.mem i → T.mem i → i = fusionUnitClass k)
 include disjointSimples
 
@@ -82,7 +88,10 @@ theorem tensorProduct_hom_finrank {a b c d : C} (ha : S.property a) (hb : T.prop
       (Linear.homCongr k (λ_ a) (Iso.refl b)).finrank_eq]
   rw [move.finrank_eq, hom_finrank_of_unit_intersection disjointSimples
     (ObjectProperty.prop_tensor (S.rightDual_mem hc) ha) (ObjectProperty.prop_tensor hd (T.rightDual_mem hb)),
-    (Linear.homCongr k (Iso.refl _) (β_ (cᘁ : C) a)).finrank_eq, coeff, coeff]
+    coeff, simple_hom_finrank_swap k (fusionUnitClass k).rep _,
+    (Linear.homCongr k (Iso.refl _) (fusionUnitClassRepIso (C := C) k)).finrank_eq,
+    (tensorLeftHomLinearEquiv k a c (cᘁ : C) (𝟙_ C)).finrank_eq,
+    (Linear.homCongr k (Iso.refl a) (ρ_ c)).finrank_eq, FusionCenter.hom_finrank_symmetric k a c]
 
 /-- The tensor product of simple objects from the two subcategories is simple. -/
 theorem simple_tensorProduct {a b : C} [Simple a] [Simple b] (ha : S.property a) (hb : T.property b) :

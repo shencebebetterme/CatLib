@@ -65,10 +65,13 @@ private theorem regularProduct_column (S T : Sub) (i : I) :
   · simp only [h, ite_true, regularMatrix, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, sum_mul]
   · simp [h]
 
-/-- The unit column of the product of regular elements detects the generated join. -/
-theorem regularProduct_column_pos_iff_of_commute (S T : Sub) (h : S.CommutesOnSimples T) (i : I) :
-    0 < (S.regularMatrix k * T.regularMatrix k) i u₀ ↔ (S ⊔ T).mem i := by
-  rw [regularProduct_column, mem_sup_iff_simple_product_of_commute _ _ h]
+/-- Support of the ordered product of two fusion subcategories. -/
+def productSupport (S T : Sub) (i : I) : Prop :=
+  ∃ a b : I, S.mem a ∧ T.mem b ∧ 0 < fusionMultiplicity k a.rep b.rep i.rep
+
+theorem regularProduct_pos_iff_productSupport (S T : Sub) (i : I) :
+    0 < (S.regularMatrix k * T.regularMatrix k) i u₀ ↔ S.productSupport T i := by
+  rw [regularProduct_column]
   have nn (a b : I) : 0 ≤ d a * realFusionMatrix k a i b * d b :=
     mul_nonneg (mul_nonneg (fusionFPDim_rep_pos k a).le (Nat.cast_nonneg _)) (fusionFPDim_rep_pos k b).le
   rw [sum_pos_iff_of_nonneg (fun b _ => sum_nonneg fun a _ => nn a b)]
@@ -83,7 +86,13 @@ theorem regularProduct_column_pos_iff_of_commute (S T : Sub) (h : S.CommutesOnSi
     exact ⟨b,mem_filter.mpr ⟨mem_univ _,hb⟩,a,mem_filter.mpr ⟨mem_univ _,ha⟩,
       mul_pos (mul_pos (fusionFPDim_rep_pos k a) pos) (fusionFPDim_rep_pos k b)⟩
 
-private theorem regularProduct_diagonal (S T : Sub) :
+/-- The unit column of the product of regular elements detects the generated join. -/
+theorem regularProduct_column_pos_iff_of_commute (S T : Sub) (h : S.CommutesOnSimples T) (i : I) :
+    0 < (S.regularMatrix k * T.regularMatrix k) i u₀ ↔ (S ⊔ T).mem i := by
+  rw [regularProduct_pos_iff_productSupport, mem_sup_iff_simple_product_of_commute _ _ h]
+  rfl
+
+theorem regularProduct_diagonal (S T : Sub) :
     (S.regularMatrix k * T.regularMatrix k) u₀ u₀ = (S ⊓ T).fpDim := by
   rw [Matrix.mul_apply, fpDim_eq_sum, sum_filter]
   apply sum_congr rfl
