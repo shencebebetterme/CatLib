@@ -44,5 +44,6 @@ public import CatLib.Models.TambaraYamagami.Integrality
 public import CatLib.Models.GradedVec.Twist.DoubleRepresentationGroup
 public import CatLib.Models.GradedVec.Twist.DoubleSubcategoryOrder
 public import CatLib.Models.GradedVec.Twist.DoubleTransport
+public import CatLib.Models.GradedVec.Twist.PointedCenter
 
 /-! # Concrete tensor categories and low-rank fusion rules -/

@@ -24,7 +24,8 @@ namespace CatLib.AbelianThreeCocycle
 
 variable {G A : Type*} [CommGroup G] [CommGroup A]
 
-private theorem cyclicFactors [Finite G] (P : (G →* G) → Prop) (one : P 1)
+/-- Induction on the identity endomorphism using a cyclic factorization. -/
+theorem cyclicFactors [Finite G] (P : (G →* G) → Prop) (one : P 1)
     (join : ∀ f g, P f → P g → P (f*g))
     (axis : ∀ (V : Type) [CommGroup V] [Finite V] [IsCyclic V] (i : V →* G) (p : G →* V),
       P (i.comp p)) : P (MonoidHom.id G) := by
