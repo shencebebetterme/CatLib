@@ -1,0 +1,58 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 03:52:30 +08:00
+-/
+module
+
+public import CatLib.GroupTheory.PicardPairs
+
+/-! # The Picard crossed module of a braided tensor category
+
+Alexei Davydov and Dmitri Nikshych, [arXiv:1202.0061](https://arxiv.org/abs/1202.0061).
+-/
+
+open CatLib PointedPicard
+
+-- Definition 3.8 and general consequences of the two identities.
+#check CrossedModule
+#check CrossedModule.ker_central
+#check CrossedModule.range_normal
+
+-- Equations (69)–(71), Proposition 5.11 and the multiplication in Proposition 5.12.
+#check PointedPicard.double
+#check PointedPicard.pairing
+#check PointedPicard.negative
+#check PointedPicard.double_negative
+#check PointedPicard.fixed
+#check PointedPicard.coordinates
+#check PointedPicard.admissible
+#check PointedPicard.Admissible.polarize
+#check PointedPicard.Admissible.bijective
+#check PointedPicard.parameters
+#check PointedPicard.shift_mul
+
+-- Remarks 5.13, 5.15 and Example 5.16(i).
+#check PointedPicard.shift_inv
+#check PointedPicard.Pair.formula
+#check PointedPicard.pairEquiv
+#check PointedPicard.boundary_bijective
+
+-- §5.4. Equations (85)–(87) and the crossed module identities.
+#check PointedPicard.on_negative
+#check PointedPicard.boundary_apply
+#check PointedPicard.lift_double
+#check PointedPicard.shift_action
+#check PointedPicard.equivariant
+#check PointedPicard.peiffer
+#check PointedPicard.crossedModule
+
+-- Proposition 5.17.
+#check PointedPicard.fixes_radical
+#check PointedPicard.ker_iff
+#check PointedPicard.shift_radical
+#check PointedPicard.shift_induce
+#check PointedPicard.induce_injective
+#check PointedPicard.mem_induce_iff
+#check PointedPicard.radical_range
+#check PointedPicard.radicalEquiv

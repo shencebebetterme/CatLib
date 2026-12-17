@@ -85,6 +85,7 @@ public import papers.P20111008_Natale_FaithfulSimpleObjects.Main
 public import papers.P2012_Barrett_Meusburger_Schaumann_GrayCategoriesWithDuals.Main
 public import papers.P2012_Dong_Lin_Ng_CongruenceProperty.Main
 public import papers.P2012_LopezFranco_TensorProducts.Main
+public import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.Main
 public import papers.P20130919_Nikshych_Riepel_LagrangianGrassmannians.Main
 public import papers.P2013_BruillardEtAl_RankFiniteness.Main
 public import papers.P2013_Ostrik_PivotalFusionCategoriesRank3.Main

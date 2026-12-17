@@ -1,0 +1,53 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 03:52:32 +08:00
+-/
+import CatLib.GroupTheory.PicardPairs
+
+/-! # Picard crossed modules -/
+
+open CatLib PointedPicard
+
+-- Definition 3.8 and general consequences of the two identities.
+#print axioms CrossedModule
+#print axioms CrossedModule.ker_central
+#print axioms CrossedModule.range_normal
+
+-- Equations (69)–(71), Proposition 5.11 and the multiplication in Proposition 5.12.
+#print axioms PointedPicard.double
+#print axioms PointedPicard.pairing
+#print axioms PointedPicard.negative
+#print axioms PointedPicard.double_negative
+#print axioms PointedPicard.fixed
+#print axioms PointedPicard.coordinates
+#print axioms PointedPicard.admissible
+#print axioms PointedPicard.Admissible.polarize
+#print axioms PointedPicard.Admissible.bijective
+#print axioms PointedPicard.parameters
+#print axioms PointedPicard.shift_mul
+
+-- Remarks 5.13, 5.15 and Example 5.16(i).
+#print axioms PointedPicard.shift_inv
+#print axioms PointedPicard.Pair.formula
+#print axioms PointedPicard.pairEquiv
+#print axioms PointedPicard.boundary_bijective
+
+-- §5.4. Equations (85)–(87) and the crossed module identities.
+#print axioms PointedPicard.on_negative
+#print axioms PointedPicard.boundary_apply
+#print axioms PointedPicard.lift_double
+#print axioms PointedPicard.shift_action
+#print axioms PointedPicard.equivariant
+#print axioms PointedPicard.peiffer
+#print axioms PointedPicard.crossedModule
+
+-- Proposition 5.17.
+#print axioms PointedPicard.fixes_radical
+#print axioms PointedPicard.ker_iff
+#print axioms PointedPicard.shift_radical
+#print axioms PointedPicard.shift_induce
+#print axioms PointedPicard.induce_injective
+#print axioms PointedPicard.mem_induce_iff
+#print axioms PointedPicard.radical_range
+#print axioms PointedPicard.radicalEquiv
