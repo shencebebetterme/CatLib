@@ -3,11 +3,11 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-18 02:08:35 +08:00
 -/
-import CatLib.FusionCategory.Center.RepresentationStabilizer
+import CatLib.FusionCategory.Center.RepresentationInduction
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
-open CatLib CatLib.TwistedGradedVec
+open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 
 #print axioms CentralCondensation.exists_pointedCenter_with_multiplicities
 #print axioms HasIndependentAction.exists_marked_center
@@ -47,3 +47,17 @@ open CatLib CatLib.TwistedGradedVec
 #print axioms mem_stabilizer_iff
 #print axioms grassmannian_subsingleton
 #print axioms stabilizer_eq_top
+
+-- Induction, Remark 6.6 and Lemma 6.10.
+#print axioms freeInduction_monoidal
+#print axioms descend_of_algebra
+#print axioms monoidallyIsomorphic_of_forget
+#print axioms isInduced_iff
+#print axioms canonicalIso
+#print axioms induction_image
+#print axioms induce_eq_iff
+#print axioms induce_comp
+#print axioms induce_eq_one_iff
+#print axioms induce_id
+#print axioms induce_injective
+#print axioms mem_stabilizer_iff_induced

@@ -5,14 +5,14 @@ Created: 2026-12-18 02:08:32 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Center.RepresentationStabilizer
+public import CatLib.FusionCategory.Center.RepresentationInduction
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
 Dmitri Nikshych and Brianna Riepel, [arXiv:1309.5026v2](https://arxiv.org/abs/1309.5026v2).
 -/
 
-open CatLib CatLib.TwistedGradedVec
+open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 
 -- Remark 7.5. Detect the associator and remember the representation image.
 #check module_count_lt_of_twist
@@ -56,3 +56,17 @@ open CatLib CatLib.TwistedGradedVec
 #check mem_stabilizer_iff
 #check grassmannian_subsingleton
 #check stabilizer_eq_top
+
+-- Induction, Remark 6.6 and Lemma 6.10.
+#check freeInduction_monoidal
+#check descend_of_algebra
+#check monoidallyIsomorphic_of_forget
+#check isInduced_iff
+#check canonicalIso
+#check induction_image
+#check induce_eq_iff
+#check induce_comp
+#check induce_eq_one_iff
+#check induce_id
+#check induce_injective
+#check mem_stabilizer_iff_induced
