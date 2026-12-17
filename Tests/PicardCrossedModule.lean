@@ -3,7 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-18 03:52:32 +08:00
 -/
-import CatLib.GroupTheory.PicardPairs
+import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.Cokernel
 
 /-! # Picard crossed modules -/
 
@@ -51,3 +51,18 @@ open CatLib PointedPicard
 #print axioms PointedPicard.mem_induce_iff
 #print axioms PointedPicard.radical_range
 #print axioms PointedPicard.radicalEquiv
+
+-- The pointed cokernel and a counterexample to Proposition 5.18.
+#print axioms PointedPicard.onRadical
+#print axioms PointedPicard.cokernelAction
+#print axioms PointedPicard.lift_section
+#print axioms PointedPicard.shear
+#print axioms PointedPicard.split_image
+#print axioms PointedPicard.cokernelAction_injective
+#print axioms DavydovNikshych.nondegenerate
+#print axioms DavydovNikshych.radical_eq
+#print axioms DavydovNikshych.tannakian
+#print axioms DavydovNikshych.nontrivial_hom
+#print axioms DavydovNikshych.faithful
+#print axioms DavydovNikshych.no_isomorphism
+#print axioms DavydovNikshych.counterexample

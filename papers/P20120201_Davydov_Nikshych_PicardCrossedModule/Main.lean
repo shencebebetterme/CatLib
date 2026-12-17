@@ -5,7 +5,7 @@ Created: 2026-12-18 03:52:30 +08:00
 -/
 module
 
-public import CatLib.GroupTheory.PicardPairs
+public import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.Cokernel
 
 /-! # The Picard crossed module of a braided tensor category
 
@@ -56,3 +56,18 @@ open CatLib PointedPicard
 #check PointedPicard.mem_induce_iff
 #check PointedPicard.radical_range
 #check PointedPicard.radicalEquiv
+
+-- The pointed cokernel and a counterexample to Proposition 5.18.
+#check PointedPicard.onRadical
+#check PointedPicard.cokernelAction
+#check PointedPicard.lift_section
+#check PointedPicard.shear
+#check PointedPicard.split_image
+#check PointedPicard.cokernelAction_injective
+#check DavydovNikshych.nondegenerate
+#check DavydovNikshych.radical_eq
+#check DavydovNikshych.tannakian
+#check DavydovNikshych.nontrivial_hom
+#check DavydovNikshych.faithful
+#check DavydovNikshych.no_isomorphism
+#check DavydovNikshych.counterexample
