@@ -40,14 +40,14 @@ theorem induction_unitMultiplicity [LeftRigidCategory (RightModules L)] (X : D) 
 include lag nd in
 /-- A Lagrangian with maximal endomorphism dimension presents the ambient
 category as a twisted graded center. The chosen equivalence remembers L. -/
-theorem exists_pointedCenter
+theorem exists_pointedCenter_with_multiplicities
     (ge : fusionFPDim ℂ L ≤ (Module.finrank ℂ (L ⟶ L) : ℝ)) :
     ∃ (G : Type) (_ : Group G) (_ : Fintype G) (ω : G → G → G → ℂˣ)
       (h : IsAssociatorCocycle ω) (_ : IsNormalizedAssociator ω)
       (E : LinearBraidedEquivalence ℂ D (Center (TwistedGradedVec ω h))),
       fusionFPDim ℂ L = (Fintype.card G : ℝ) ∧
-      Module.finrank ℂ ((E.equiv.functor.obj L).1 ⟶ 𝟙_ (TwistedGradedVec ω h)) =
-        Module.finrank ℂ (L ⟶ L) := by
+      ∀ X : D, Module.finrank ℂ ((E.equiv.functor.obj X).1 ⟶ 𝟙_ (TwistedGradedVec ω h)) =
+        Module.finrank ℂ (X ⟶ L) := by
   let original : BraidedCategory D := inferInstance
   let comm := RightModules.commutative_reverse L
   let nr := nondegenerate_reverse nd
@@ -73,6 +73,20 @@ theorem exists_pointedCenter
     (inferInstanceAs ((J ⋙ T.equiv.functor).Linear ℂ))
   refine ⟨G,g,fin,ω,h,n,equiv,?_,?_⟩
   · exact ((isLagrangianAlgebra_iff_module_dimension ℂ L rev.1).mp rev).symm.trans dim
-  · exact (unitMultiplicity_map ℂ F (J.obj L)).trans (induction_unitMultiplicity L L)
+  · exact fun X => (unitMultiplicity_map ℂ F (J.obj X)).trans (induction_unitMultiplicity L X)
+
+include lag nd in
+/-- A Lagrangian with maximal endomorphism dimension presents the ambient
+category as a twisted graded center. The chosen equivalence remembers L. -/
+theorem exists_pointedCenter
+    (ge : fusionFPDim ℂ L ≤ (Module.finrank ℂ (L ⟶ L) : ℝ)) :
+    ∃ (G : Type) (_ : Group G) (_ : Fintype G) (ω : G → G → G → ℂˣ)
+      (h : IsAssociatorCocycle ω) (_ : IsNormalizedAssociator ω)
+      (E : LinearBraidedEquivalence ℂ D (Center (TwistedGradedVec ω h))),
+      fusionFPDim ℂ L = (Fintype.card G : ℝ) ∧
+      Module.finrank ℂ ((E.equiv.functor.obj L).1 ⟶ 𝟙_ (TwistedGradedVec ω h)) =
+        Module.finrank ℂ (L ⟶ L) := by
+  obtain ⟨G,g,t,ω,h,n,E,d,m⟩ := exists_pointedCenter_with_multiplicities L lag nd ge
+  exact ⟨G,g,t,ω,h,n,E,d,m L⟩
 
 end CatLib.CentralCondensation

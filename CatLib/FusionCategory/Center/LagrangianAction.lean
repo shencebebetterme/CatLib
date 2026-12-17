@@ -32,6 +32,50 @@ namespace HasIndependentAction
 variable {D : Type*} [Category.{0} D] [FusionCategory ℂ D] [BraidedCategory D]
     {L : Mon D} {Q : Type} [Group Q] [Finite Q]
 
+/-- Keep the unit multiplicities for all objects, so that the simple
+constituents of L can be read off in the newly constructed center. -/
+theorem exists_marked_center (ρ : Q →* End L)
+    (faithful : Function.Injective fun q => (ρ q).asHom.hom)
+    (lag : IsLagrangianAlgebra ℂ L.X) (nd : IsMugerNondegenerate D)
+    (dim : fusionFPDim ℂ L.X = Nat.card Q)
+    (ge : fusionFPDim ℂ L.X ≤ (Module.finrank ℂ (L.X ⟶ L.X) : ℝ)) :
+    ∃ (ω : Q → Q → Q → ℂˣ) (h : IsAssociatorCocycle ω)
+      (E : LinearBraidedEquivalence ℂ D (Center (TwistedGradedVec ω h))),
+      IsNormalizedAssociator ω ∧ IsUnitaryAssociator ω ∧
+      ∀ X : D, Module.finrank ℂ ((E.equiv.functor.obj X).1 ⟶ 𝟙_ (TwistedGradedVec ω h)) =
+        Module.finrank ℂ (X ⟶ L.X) := by
+  let := Fintype.ofFinite Q
+  let := lag.1.1.1
+  rw [Nat.card_eq_fintype_card] at dim
+  have le : Fintype.card Q ≤ Module.finrank ℂ (L.X ⟶ L.X) := by
+    rw [dim] at ge
+    exact_mod_cast ge
+  obtain ⟨K,g,fin,η,h,n,E,card,mult⟩ :=
+    CentralCondensation.exists_pointedCenter_with_multiplicities L.X lag nd ge
+  have size : Fintype.card Q = Fintype.card K := Nat.cast_injective (R := ℝ) (dim.symm.trans card)
+  let F := E.equiv.functor
+  let T := F.mapMon.obj L
+  have et : IsConnectedEtaleAlgebraObject ℂ T.X := (lag.map E.equiv).1
+  obtain ⟨p,inj⟩ := TwistedGradedVec.end_embedding_of_unitMultiplicity h n T et
+    (size.symm.le.trans (le.trans (mult L.X).symm.le))
+  let i := p.comp ((F.mapMon.mapEnd L).comp ρ)
+  have mono : Function.Injective i := by
+    intro a b eq
+    have m : F.mapMon.map (ρ a).asHom = F.mapMon.map (ρ b).asHom :=
+      congrArg End.asHom (inj eq)
+    exact faithful (congrArg Mon.Hom.hom (F.mapMon.map_injective m))
+  let e : Q ≃* K := MulEquiv.ofBijective i ((Fintype.bijective_iff_injective_and_card i).mpr
+    ⟨mono,size⟩)
+  obtain ⟨ω,hω,nω,u,j,hj⟩ := h.exists_unitary n
+  let := TwistedGradedVec.gaugeMonoidal h hω hj
+  let A := TwistedGradedVec.changeTwist h hω
+  let B := TwistedGradedVec.regrade e hω
+  let U := E.trans (braidedEquivalence A)
+  refine ⟨_,hω.comap e.toMonoidHom,U.trans (braidedEquivalence B),
+    nω.comap e.toMonoidHom,fun _ _ _ => u _ _ _,fun X => ?_⟩
+  exact (unitMultiplicity_map ℂ B (U.equiv.functor.obj X)).trans
+    ((unitMultiplicity_map ℂ A (E.equiv.functor.obj X)).trans (mult X))
+
 /-- A Lagrangian with a full set of independent Q-symmetries reconstructs
 a normalized U(1)-valued cocycle ω on Q and a linear braided equivalence D ≃ᵇʳ Z(Vec_Q^ω). -/
 theorem exists_centerEquivalence (act : HasIndependentAction ℂ L Q)
@@ -41,34 +85,12 @@ theorem exists_centerEquivalence (act : HasIndependentAction ℂ L Q)
       IsNormalizedAssociator ω ∧ IsUnitaryAssociator ω ∧
       Nonempty (LinearBraidedEquivalence ℂ D (Center (TwistedGradedVec ω h))) := by
   let := Fintype.ofFinite Q
-  let := lag.1.1.1
   obtain ⟨ρ,lin⟩ := act
-  rw [Nat.card_eq_fintype_card] at dim
-  have le := lin.fintype_card_le_finrank
   have ge : fusionFPDim ℂ L.X ≤ (Module.finrank ℂ (L.X ⟶ L.X) : ℝ) := by
-    rw [dim]
-    exact_mod_cast le
-  obtain ⟨K,g,fin,η,h,n,E,card,mult⟩ :=
-    CentralCondensation.exists_pointedCenter L.X lag nd ge
-  have size : Fintype.card Q = Fintype.card K := Nat.cast_injective (R := ℝ) (dim.symm.trans card)
-  let F := E.equiv.functor
-  let T := F.mapMon.obj L
-  have et : IsConnectedEtaleAlgebraObject ℂ T.X := (lag.map E.equiv).1
-  obtain ⟨p,inj⟩ := TwistedGradedVec.end_embedding_of_unitMultiplicity h n T et
-    (size.symm.le.trans (le.trans mult.symm.le))
-  let i := p.comp ((F.mapMon.mapEnd L).comp ρ)
-  have mono : Function.Injective i := by
-    intro a b eq
-    have m : F.mapMon.map (ρ a).asHom = F.mapMon.map (ρ b).asHom :=
-      congrArg End.asHom (inj eq)
-    exact lin.injective (congrArg Mon.Hom.hom (F.mapMon.map_injective m))
-  let e : Q ≃* K := MulEquiv.ofBijective i ((Fintype.bijective_iff_injective_and_card i).mpr
-    ⟨mono,size⟩)
-  obtain ⟨ω,hω,nω,u,j,hj⟩ := h.exists_unitary n
-  let := TwistedGradedVec.gaugeMonoidal h hω hj
-  let U := E.trans (braidedEquivalence (TwistedGradedVec.changeTwist h hω))
-  exact ⟨_,hω.comap e.toMonoidHom,nω.comap e.toMonoidHom,fun _ _ _ => u _ _ _,
-    ⟨U.trans (braidedEquivalence (TwistedGradedVec.regrade e hω))⟩⟩
+    rw [dim,Nat.card_eq_fintype_card]
+    exact_mod_cast lin.fintype_card_le_finrank
+  obtain ⟨ω,h,E,n,u,_⟩ := exists_marked_center ρ lin.injective lag nd dim ge
+  exact ⟨ω,h,n,u,⟨E⟩⟩
 
 end HasIndependentAction
 end CatLib
