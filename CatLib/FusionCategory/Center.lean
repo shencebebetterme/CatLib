@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Center.ClassifyingBraidings
 public import CatLib.FusionCategory.Center.DualDimension
 public import CatLib.FusionCategory.Center.EnvelopingInternalHom
 public import CatLib.FusionCategory.Center.FactorizableCriterion
+public import CatLib.FusionCategory.Center.MoritaLeftCenter
 public import CatLib.FusionCategory.Center.HopfBimoduleCrossing
 public import CatLib.FusionCategory.Center.InductionBidualBlocks
 public import CatLib.FusionCategory.Center.InductionUnitCrossing

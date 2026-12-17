@@ -1,0 +1,70 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 04:58:55 +08:00
+-/
+module
+
+import CatLib.FusionCategory.Center.MoritaLeftCenter
+
+/-! # Morita classes of algebras in modular tensor categories
+
+Liang Kong and Ingo Runkel, [arXiv:0708.1897](https://arxiv.org/abs/0708.1897).
+-/
+
+open CatLib FusionCenter
+
+-- Theorem 1.1. The relative tensor products in AlgebraMoritaEquivalent
+-- have the regular bimodules as their values.
+#print axioms AlgebraMoritaEquivalent
+#print axioms algebraMoritaEquivalent_iff
+#print axioms FullCenter.morita_iff_leftCenter
+#print axioms FullCenter.morita_iff_fullCenter
+#print axioms FullCenter.morita_iff
+#print axioms FullCenter.morita_iff_underlying
+
+-- Definitions 2.4 and 2.6. The left center by its universal property.
+#print axioms IsLeftCenter
+#print axioms IsLeftCenter.unique
+#print axioms FullCenter.left_iff
+#print axioms FullCenter.isLeftCenter
+#print axioms FusionCenter.augmentation
+#print axioms doubledAlgebra
+#print axioms doubledMap_hom
+#print axioms doubledIso
+#print axioms doubledIso_counit
+#print axioms doubled_bijective
+#print axioms doubled_leftCenter
+#print axioms FullCenter.leftCenter_iso
+
+-- Proposition 2.7(ii), haploidity and Frobenius–Perron dimensions.
+#print axioms Bimodule.simple_modules
+#print axioms FullCenter.lagrangian_of_simple
+#print axioms FullCenter.fpDim_of_simple
+
+-- Section 3. Morita invariance.
+#print axioms FullCenter.moritaAlgebraIso
+#print axioms FullCenter.algebraIso_of_morita
+
+-- Proposition 4.3. Present the product by its projections.
+#print axioms FullCenter.componentHom
+#print axioms FullCenter.component_eval
+#print axioms halfBraidingOfSubobject
+#print axioms central_kernel
+#print axioms FullCenter.stable_component
+#print axioms FullCenter.joint_mono
+#print axioms FullCenter.joint_isIso
+#print axioms FullCenter.inclusion_component
+#print axioms FullCenter.inclusion_other
+#print axioms FullCenter.sum_projections
+#print axioms FullCenter.block
+
+-- Proposition 4.10(ii) and reconstruction in §4.
+#print axioms Bimodule.simple_of_haploid
+#print axioms Bimodule.haploid_representative
+#print axioms AlgebraBlock.factors
+#print axioms AlgebraBlock.iso_of_overlap
+#print axioms FullCenter.exists_component
+#print axioms FullCenter.reconstruct
+#print axioms FullCenter.moduleEquivalence_of_underlyingIso
+#print axioms FullCenter.morita_of_underlyingIso
