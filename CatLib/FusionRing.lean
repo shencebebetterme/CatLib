@@ -16,6 +16,8 @@ public import CatLib.FusionRing.Table.CasimirSpectrum
 public import CatLib.FusionRing.Table.CharacterConcentration
 public import CatLib.FusionRing.CharacterOrthogonality
 public import CatLib.FusionRing.Dimension.FPDimFunctoriality
+public import CatLib.FusionRing.Dimension.GeneratorField
+public import CatLib.FusionRing.Grading.GaloisDimension
 public import CatLib.FusionRing.Dimension.PositiveModulePerron
 public import CatLib.FusionRing.Dimension.SmallDimensions
 public import CatLib.FusionRing.Grading.AdjointComponents

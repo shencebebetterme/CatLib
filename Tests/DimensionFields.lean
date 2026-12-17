@@ -1,0 +1,45 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-17 21:18:41 +08:00
+-/
+import CatLib.FusionCategory.Grading.DimensionFields
+
+/-! # Dimension fields, tensor generators and the dimensional grading -/
+
+open CategoryTheory CatLib IntermediateField
+
+variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+    [FusionCategory k C]
+
+example {X : C} (gen : IsTensorGenerator X) (Y : C) :
+    (fusionFPDim k Y : ℂ) ∈ ℚ⟮(fusionFPDim k X : ℂ)⟯ :=
+  gen.fpDim_mem k Y
+
+example [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C) :
+    (S.fpDim : ℂ) ∈ ℚ⟮(fusionGlobalFPDim (C := C) k : ℂ)⟯ :=
+  S.fpDim_mem_globalFPField
+
+-- Lemma 1.1 and Propositions 1.3–1.5.
+#print axioms PositiveBasis.fpDim_summands_mem
+#print axioms PositiveBasis.fpDim_mem_of_occurs
+#print axioms BasedRingData.sum_sq_mem_globalFPField
+#print axioms ClosedSimpleClasses.fpDim_mem_globalFPField
+#print axioms BasedRingData.fpDim_sq_mem_globalFPField
+#print axioms BasedRingData.fpDim_totallyReal
+
+-- Propositions 1.6 and 1.7. Support and generation on the positive cone.
+#print axioms BasedRingData.fpDim_mem_iff_support
+#print axioms BasedRingData.fpDim_closed
+#print axioms dimensionSubcategory_iff
+#print axioms BasedRingData.simpleFPField_eq_of_powerGenerates
+#print axioms IsTensorGenerator.fpDim_mem
+
+-- Propositions 1.8 and 1.9. The relative Galois group and its characters.
+#print axioms BasedRingData.dimension_isGalois
+#print axioms BasedRingData.dimensionGal_sq
+#print axioms BasedRingData.triple_mem_globalFPField
+#print axioms BasedRingData.signGrading_faithful
+#print axioms BasedRingData.exists_galois_dimension_grading
+#print axioms BasedRingData.dimension_degree_dvd_two
+#print axioms BasedRingData.globalFPField_eq_of_odd
