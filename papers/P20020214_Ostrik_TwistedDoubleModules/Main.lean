@@ -5,7 +5,7 @@ Created: 2026-12-18 01:04:41 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Pointed.GroupTheoreticalModules
+public import CatLib.FusionCategory.Pointed.TwistedDoubleModules
 
 /-! # Module categories over the Drinfeld double of a finite group
 
@@ -43,3 +43,24 @@ open CatLib CatLib.SemisimpleModuleModel CatLib.TwistedGradedVec
 -- Theorem 3.1. Parameter space of the group-theoretical category.
 #check TwistedGradedVec.moduleParameters
 #check GroupTheoreticalCategory.moduleParameters
+
+-- Theorem 3.2. The tensor reverse and the associator on the direct square.
+#check envelopingCocycle
+#check reverseProductCocycle
+#check inversionCochain
+#check IsAssociatorCocycle.enveloping
+#check IsAssociatorCocycle.reverseProduct
+#check IsAssociatorCocycle.inversion_gauge
+#check PointedFusionCategory.cohomologous_of_vertices
+#check PointedFusionCategory.reconstructWithVertices
+#check inverseVertex_assoc
+#check DeligneTensorProduct.purePairs_map_scalars
+#check productVertex_assoc
+#check productLabels
+#check productRep
+#check productUnit
+#check enveloping_equivalence
+
+-- Theorem 3.2. Admissible subgroups and the parametrization of twisted-double modules.
+#check double_admissible
+#check doubleModuleParameters

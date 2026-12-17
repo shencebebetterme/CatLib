@@ -10,4 +10,10 @@ Throughout, k is algebraically closed of characteristic zero. The module classes
 * Proposition 2.1 and Corollary 2.2. The [Morita correspondence](../../CatLib/FusionCategory/Finiteness/MoritaParameters.lean) uses the mixed category of module functors. Essential surjectivity supplies a preimage, and postcomposition shows that distinct classes have distinct preimages. Applying the cardinal inequality to the inverse Morita equivalence gives bijectivity by finiteness. We use small models when transporting through a braided equivalence of centers.
 * The [parametrization in Theorem 3.1](../../CatLib/FusionCategory/Pointed/GroupTheoreticalModules.lean) follows for actual subgroup bimodule categories. The explicit identification of each transported class with the indicated mixed bimodule model remains open.
 
-Theorem 3.2, the rank formulas and the fiber functor criteria remain open here.
+## Theorem 3.2
+
+The [twisted-double classification](../../CatLib/FusionCategory/Pointed/TwistedDoubleModules.lean) gives a bijection from twisted conjugacy classes of subgroup data on G × G to equivalence classes of indecomposable module categories over Z(Vec_G^ω). A subgroup is admissible exactly when the class of the ratio of the two pullbacks vanishes on it.
+
+In the second factor of the enveloping category, label each [reversed line](../../CatLib/FusionCategory/Pointed/ReverseVertices.lean) by its inverse degree. Its associator on a triple (a,b,c) is the inverse of ω(c⁻¹,b⁻¹,a⁻¹). A [two-cochain](../../CatLib/GroupTheory/EnvelopingCocycle.lean) changes that associator to the inverse of ω(a,b,c), including the correction for unnormalized cocycles. [Reconstruction with a specified associator](../../CatLib/FusionCategory/Pointed/VertexReconstruction.lean) now gives the [tensor equivalence](../../CatLib/FusionCategory/Pointed/EnvelopingProduct.lean) with graded spaces on G × G, preserving the simple labels.
+
+The rank formulas in Proposition 3.1 and Theorem 3.3 and the fiber functor criteria remain open here.
