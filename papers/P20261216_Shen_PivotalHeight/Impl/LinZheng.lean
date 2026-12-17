@@ -7,7 +7,7 @@ module
 
 public import papers.P20261216_Shen_PivotalHeight.Impl.PointedSpecialization
 public import papers.P20261216_Shen_PivotalHeight.Impl.DirectGluing
-public import CatLib.Models.WZW.ExceptionalFour.Extension
+public import CatLib.Models.WZW.ExceptionalFour.Adjoint
 public import CatLib.FusionCategory.ModularHeight.CyclicCharge
 
 /-! # The rank-48 equality case for a proper extension of G₂ at level four -/
@@ -57,5 +57,18 @@ theorem lin_zheng (A : S) [MonObj A] (h : IsConnectedEtaleAlgebraObject ℂ A)
     exact np ((pivotal_iff_signDegree _).mpr bad)
   exact ⟨B.boundary,rank,top,group,markedGroup_subsingleton B.boundary.C hz,
     (theorem_5_7_rank _).mpr ⟨B.boundary,rank,top,group⟩⟩
+
+/-- Proposition 10.5, equality at infinite height. Both symplectic factors
+and the proper extension at level four in G₂ are constructed in CatLib. -/
+theorem proposition_10_5_equality :
+    ∃ C : Model, C.rank = 48 ∧ C.height = ⊤ ∧ Subsingleton C.group ∧
+      Subsingleton C.marked ∧ UniversalRank 48 := by
+  obtain ⟨A,m,h,proper⟩ := WZW.ExceptionalFour.exists_proper
+  exact lin_zheng A h proper
+
+/-- Corollary 1.1, realization of each marked group at rank 48 times its order. -/
+theorem corollary_1_1 : UniversalRank 48 := by
+  obtain ⟨_,_,_,_,_,u⟩ := proposition_10_5_equality
+  exact u
 
 end CatLib.PivotalHeight
