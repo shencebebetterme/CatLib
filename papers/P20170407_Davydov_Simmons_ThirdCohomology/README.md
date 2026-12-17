@@ -43,4 +43,13 @@ $
 {\omega(s_x,s_{y+z},v)\,\omega(u,s_{x+y},s_z)\,\omega(r,w,u)\,c(s_{x+y},u)\,\eta(w,u)}.
 $
 
-The two reassociations at $r$ contribute the ratio $\omega(r,t,v)/\omega(r,w,u)$. The proof chooses a gauge $j$ matching the prescribed kernel multiplication and computes the discrepancy from the descended cocycle as the coboundary of $j(s_x,s_y)/j(s_{x+y},\gamma(x,y))$. This proves the pentagon and identifies the class for any section. The right-module identification in Theorem A.1.4 remains open.
+The two reassociations at $r$ contribute the ratio $\omega(r,t,v)/\omega(r,w,u)$. The proof chooses a gauge $j$ matching the prescribed kernel multiplication and computes the discrepancy from the descended cocycle as the coboundary of $j(s_x,s_y)/j(s_{x+y},\gamma(x,y))$. This proves the pentagon and identifies the class for any section.
+
+### Tensor category of right modules
+
+[CentralLabels](../../CatLib/Models/GradedVec/Twist/CentralLabels.lean) and [CentralQuotient](../../CatLib/Models/GradedVec/Twist/CentralQuotient.lean) prove the categorical identification in Theorem A.1.4 with this correction. For a braided functor from the graded category to the center of a fusion category, assume that its underlying functor hits every simple object on a graded line, and that exactly the lines of kernel degree map to the unit. Then the target has a linear tensor equivalence to the graded category on the quotient with the displayed associator.
+
+[FreeLineQuotient](../../CatLib/Models/GradedVec/Twist/FreeLineQuotient.lean) applies this to any connected étale algebra $R$ supported exactly on the kernel. The free-forgetful adjunction gives both hypotheses. The multiplication cochain can be any solution of the two algebra laws on the kernel. The result gives a tensor equivalence and does not specify its tensorator in the chosen bases.
+
+* For the tensor product using $c_{R,Y}$, as in the paper's free-module functor, the lift to CatLib's center is braided for the reverse braiding. In the displayed expression use $c^{\rm rev}(a,b)=c(b,a)^{-1}$ throughout the crossing factors. This is `rightModules_formula`.
+* For the tensor product using $c_{Y,R}^{-1}$, use $c$ as written. This is `rightModules_negative_formula`.

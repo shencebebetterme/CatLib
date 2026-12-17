@@ -5,10 +5,9 @@ Created: 2026-12-18 02:57:54 +08:00
 -/
 module
 
-public import CatLib.Models.GradedVec.Twist.LagrangianRealization
+public import CatLib.Models.GradedVec.Twist.FreeLineQuotient
 public import CatLib.Models.GradedVec.Twist.ExtensionSequence
 public import CatLib.GroupTheory.SelfDualCriterion
-public import CatLib.GroupTheory.QuotientAssociatorFormula
 public import papers.P20170407_Davydov_Simmons_ThirdCohomology.Formula24
 
 /-! # Third Cohomology and Fusion Categories
@@ -135,3 +134,12 @@ open CatLib
 #check AbelianThreeCocycle.QuotientTwist.sectionFormula
 #check AbelianThreeCocycle.QuotientTwist.formula_class
 #check AbelianThreeCocycle.QuotientTwist.formula_cocycle
+
+-- The quotient tensor category, with both relative tensor product conventions.
+#check AbelianThreeCocycle.central_labels
+#check AbelianThreeCocycle.quotient_of_labels
+#check AbelianThreeCocycle.central_quotient
+#check AbelianThreeCocycle.central_formula
+#check AbelianThreeCocycle.induced_labels
+#check AbelianThreeCocycle.rightModules_formula
+#check AbelianThreeCocycle.rightModules_negative_formula

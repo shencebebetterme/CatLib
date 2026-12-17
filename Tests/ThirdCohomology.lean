@@ -3,10 +3,9 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-18 02:57:56 +08:00
 -/
-import CatLib.Models.GradedVec.Twist.LagrangianRealization
+import CatLib.Models.GradedVec.Twist.FreeLineQuotient
 import CatLib.Models.GradedVec.Twist.ExtensionSequence
 import CatLib.GroupTheory.SelfDualCriterion
-import CatLib.GroupTheory.QuotientAssociatorFormula
 import papers.P20170407_Davydov_Simmons_ThirdCohomology.Formula24
 
 /-! # Soft cohomology and Lagrangian extensions -/
@@ -130,3 +129,12 @@ open CatLib
 #print axioms AbelianThreeCocycle.QuotientTwist.sectionFormula
 #print axioms AbelianThreeCocycle.QuotientTwist.formula_class
 #print axioms AbelianThreeCocycle.QuotientTwist.formula_cocycle
+
+-- The quotient tensor category, with both relative tensor product conventions.
+#print axioms AbelianThreeCocycle.central_labels
+#print axioms AbelianThreeCocycle.quotient_of_labels
+#print axioms AbelianThreeCocycle.central_quotient
+#print axioms AbelianThreeCocycle.central_formula
+#print axioms AbelianThreeCocycle.induced_labels
+#print axioms AbelianThreeCocycle.rightModules_formula
+#print axioms AbelianThreeCocycle.rightModules_negative_formula
