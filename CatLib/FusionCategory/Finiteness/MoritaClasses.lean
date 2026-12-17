@@ -76,31 +76,33 @@ theorem AreCategoricallyMoritaEquivalent.moritaClass_eq
 
 namespace SemisimpleModuleModel
 section Partner
-universe v
-variable (M : SemisimpleModuleModel.{v} k C)
+universe v w
+variable {K : Type w} [Field K] [IsAlgClosed K] [CharZero K]
+  {B : Type u} [Category.{w} B] [FusionCategory K B]
+variable (M : SemisimpleModuleModel.{v} K B)
 
 /-- Reconstruct a model for the dual with the same universe bounds as the
 acting category. -/
 theorem exists_partner :
-    ∃ D : FusionModel.{u,0,0} k,
-      Nonempty (MoritaDualEquivalence (C := C) (D := D.carrier) k M.carrier) := by
+    ∃ D : FusionModel.{max u w,w,w} K,
+      Nonempty (MoritaDualEquivalence (C := B) (D := D.carrier) K M.carrier) := by
   let m := Classical.choice M.nonzero
-  let h (x : M.carrier) := fusionWitness (C := C) k m.rep x
+  let h (x : M.carrier) := fusionWitness (C := B) K m.rep x
   let A := endAlgebra (h m.rep)
-  have sep := separable_endAlgebra k h M.semisimple
-  have conn := CanonicalAlgebra.connected_internalEnd k (h m.rep)
-  let irr := RightModules.indecomposable_of_separable_of_finrank_one k A.X sep conn
+  have sep := separable_endAlgebra K h M.semisimple
+  have conn := CanonicalAlgebra.connected_internalEnd K (h m.rep)
+  let irr := RightModules.indecomposable_of_separable_of_finrank_one K A.X sep conn
   let E := reconstructionFromSimple M.semisimple M.indecomposable m h
   have : Nonempty (SimpleClass (RightModules A.X)) :=
     ⟨SimpleClass.mapEquivalence E.toFunctor m⟩
-  let : E.inverse.toFunctor.Linear k := ModuleFunctor.linearOfAction k E.inverse.toModuleFunctor
-  let := bimoduleFusion k A sep irr
-  exact ⟨⟨Bimod A A⟩, ⟨(bimoduleMoritaDual k A sep irr).transport E.inverse⟩⟩
+  let : E.inverse.toFunctor.Linear K := ModuleFunctor.linearOfAction K E.inverse.toModuleFunctor
+  let := bimoduleFusion K A sep irr
+  exact ⟨⟨Bimod A A⟩, ⟨(bimoduleMoritaDual K A sep irr).transport E.inverse⟩⟩
 
 /-- A specific representative of the tensor equivalence class of the dual. -/
-def partner : FusionModel.{u,0,0} k := M.exists_partner.choose
+def partner : FusionModel.{max u w,w,w} K := M.exists_partner.choose
 
-def comparison : MoritaDualEquivalence (C := C) (D := M.partner.carrier) k M.carrier :=
+def comparison : MoritaDualEquivalence (C := B) (D := M.partner.carrier) K M.carrier :=
   M.exists_partner.choose_spec.some
 
 end Partner

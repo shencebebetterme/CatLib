@@ -24,13 +24,13 @@ open CategoryTheory MonoidalCategory MonoidalOpposite MonoidalLeftAction DualMod
 set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 2000000
-universe u
+universe u v
 variable {k : Type u} [Field k]
     {C : Type u} [Category.{u} C] [FusionCategory k C]
     {M : Type u} [Category.{u} M] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
     [LinearModuleCategory C M k] [FiniteAbelianCategory k M]
     (ss : ∀ m : M, IsFiniteSemisimple m) (nz : Nonempty (SimpleClass M))
-    {R : Type u} [Category.{u} R] [Abelian R] [Linear k R] [FiniteAbelianCategory k R]
+    {R : Type v} [Category.{u} R] [Abelian R] [Linear k R] [FiniteAbelianCategory k R]
     {L : Type*} [Category* L] [FusionCategory k L]
 local notation "D" => (DualModuleCategory C M k)ᴹᵒᵖ
 
@@ -41,7 +41,7 @@ theorem moritaPreimage [MonoidalLeftAction D R]
     (ex : IsExactModuleAction D R)
     (t : letI := reverseFiniteMultitensorOfExact k (show IsExactModuleAction C M from fun _ _ _ => projective_of_semisimple ss _)
       MoritaDualEquivalence (C := D) («D» := L) k R) :
-    ∃ N : SemisimpleModuleModel.{u} k C,
+    ∃ N : SemisimpleModuleModel.{max u v} k C,
       Nonempty (ModuleEquivalence D R (RightExactModuleFunctor C M N.carrier k)) ∧
       Nonempty (MoritaDualEquivalence (C := C) («D» := L) k N.carrier) := by
   let em : IsExactModuleAction C M := fun _ _ _ => projective_of_semisimple ss _
