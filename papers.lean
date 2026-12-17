@@ -34,6 +34,7 @@ public import papers.P1998_Mackaay_Spherical2Categories.Main
 public import papers.P1998_Tambara_Yamagami_SelfDualFusionRules.Main
 public import papers.P2000_Bantay_VerlindeGeneralizations.Main
 public import papers.P2000_Coste_Gannon_Ruelle_FiniteGroupModularData.Main
+public import papers.P20000731_Etingof_Gelaki_IsocategoricalGroups.Main
 public import papers.P2001_Bantay_KernelOfModularRepresentation.Main
 public import papers.P2001_Kirillov_Ostrik_McKayCorrespondence.Main
 public import papers.P2001_Muger_QuantumDouble.Main

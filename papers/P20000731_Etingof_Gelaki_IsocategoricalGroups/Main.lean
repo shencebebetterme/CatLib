@@ -1,0 +1,90 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 06:15:04 +08:00
+-/
+module
+
+public import CatLib.GroupTheory.IsocategoricalChoices
+public import CatLib.Models.FiniteGroupRepresentations.CategoricalRigidity
+
+/-! # Isocategorical groups
+
+Pavel Etingof and Shlomo Gelaki,
+[arXiv:math/0007196](https://arxiv.org/abs/math/0007196).
+-/
+
+open CatLib CatLib.FiniteGroupRepresentations
+
+#check Isocategorical
+#check Isocategorical.card_eq
+
+-- Section 3. Recover the normal abelian subgroup directly from the symmetry.
+#check Crossing.Degree
+#check Crossing.formula
+#check Crossing.sum_part
+#check Crossing.part_degree
+#check Crossing.Degree.tensor
+#check Crossing.Degree.translate
+#check Crossing.Degree.unique
+#check Crossing.support
+#check Crossing.weight_act
+#check Crossing.skew
+#check Crossing.perfect
+#check Crossing.invariant
+#check Crossing.trace_interchange
+#check Crossing.alternating
+#check Crossing.transported
+#check Crossing.transported_trace
+#check Crossing.transported_alternating
+
+open Isocategorical Isocategorical.Datum
+
+-- The cochain construction, equations (1)–(3).
+#check Datum
+#check Datum.act_R
+#check Datum.exists_system
+#check Datum.System.correction_spec
+#check Datum.System.equation_two
+#check Datum.System.cocycle
+#check Datum.System.label_mul
+#check Datum.System.inclusion
+#check Datum.System.card
+#check Datum.sum_proj
+#check Datum.proj_weight
+#check Datum.Weight.proj
+
+-- Theorem 1.3(1), including the explicit comparison on each weight space.
+#check Datum.System.on_weight
+#check Datum.System.operator_subgroup
+#check Datum.System.functor
+#check Datum.System.tensor_apply
+#check Datum.System.tensorIso
+#check Datum.System.isocategorical
+
+-- Choice independence in H² and on the underlying group.
+#check Datum.System.scalar_change
+#check Datum.System.class_independent
+#check Datum.System.group_independent
+
+-- Theorem 1.3(2), from an arbitrary tensor equivalence.
+#check Tannaka.group_unique
+#check Isocategorical.recovered
+#check Isocategorical.interchange
+#check Isocategorical.braided
+#check Isocategorical.group_recovered
+#check Datum.card_square
+#check Datum.card_two
+#check Datum.two_group
+#check Datum.reduced
+#check Datum.System.raised_correction
+#check Datum.System.reduce_correction
+#check Datum.System.reduction
+#check Isocategorical.presentation
+#check Isocategorical.classification
+
+-- Corollary 1.4.
+#check Isocategorical.Rigid
+#check Isocategorical.obstruction
+#check Isocategorical.rigid_of_four_not_dvd
+#check Isocategorical.rigid_of_simple

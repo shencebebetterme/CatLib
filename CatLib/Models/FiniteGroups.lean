@@ -5,7 +5,8 @@ Created: 2026-12-13 00:04:11 +08:00
 -/
 module
 
-public import CatLib.Models.FiniteGroupRepresentations.Isocategorical
+public import CatLib.GroupTheory.IsocategoricalChoices
+public import CatLib.Models.FiniteGroupRepresentations.CategoricalRigidity
 public import CatLib.Models.FiniteGroupRepresentations.ModuleClassification
 public import CatLib.Models.FiniteGroupRepresentations.PseudoUnitary
 public import CatLib.Models.FiniteGroupRepresentations.Solvable

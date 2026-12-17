@@ -150,6 +150,7 @@ Dates link to the source record when available. They follow the first posting, e
 | 2001 | Peter Schauenburg | [The monoidal center construction and bimodules](P2001_Schauenburg_MonoidalCenterAndBimodules/) | [Lean](P2001_Schauenburg_MonoidalCenterAndBimodules/Main.lean) · [Guide](../docs/papers/Morita.md#p18) |
 | 2000 | Peter Bantay | [On generalizations of Verlinde's formula](P2000_Bantay_VerlindeGeneralizations/) | [Lean](P2000_Bantay_VerlindeGeneralizations/Main.lean) · [Guide](../docs/papers/Topology.md#p68) |
 | 2000 | Antoine Coste, Terry Gannon and Philippe Ruelle | [Finite Group Modular Data](P2000_Coste_Gannon_Ruelle_FiniteGroupModularData/) | [Lean](P2000_Coste_Gannon_Ruelle_FiniteGroupModularData/Main.lean) · [Guide](../docs/papers/Symmetry.md#p60) |
+| [2000-07-31](https://arxiv.org/abs/math/0007196) | Pavel Etingof and Shlomo Gelaki | [Isocategorical groups](P20000731_Etingof_Gelaki_IsocategoricalGroups/) | [Lean](P20000731_Etingof_Gelaki_IsocategoricalGroups/Main.lean) · [Guide](P20000731_Etingof_Gelaki_IsocategoricalGroups/README.md) |
 
 ## 1990s
 
