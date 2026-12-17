@@ -5,7 +5,7 @@ Created: 2026-12-17 23:28:20 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Equivariant.Saturation
+public import CatLib.FusionCategory.Equivariant.Classification
 
 /-! # Equivariant fusion subcategories
 
@@ -29,3 +29,30 @@ open CatLib.EquivariantObject
 #check VanishesOn.kernel
 #check simple_mem_of_fixed
 #check mem_iff_fixed_embedding
+
+-- Theorem 4.8, construction of the triple.
+#check carrierImage_tensor
+#check carrierImage_invariant
+#check carrierImage.descend_comp
+#check carrierImage.descend_natural
+#check carrierImage.descend_iso
+#check carrierImage.descend_mul
+#check carrierImage.descend_equivariant
+#check carrierImage.descend_tensor
+#check Triple
+#check recover
+#check objects_recover
+
+-- Theorem 4.8, recovery of the data and the bijection. Corollary 4.9(2).
+#check Triple.objects_tensorSubcategory
+#check Triple.difference_mul
+#check Triple.difference_conj
+#check Triple.traceMap_difference
+#check Triple.traceMap_factors
+#check Triple.traceMap_identity
+#check Triple.traceMap_block
+#check Triple.carrierImage_objects
+#check Triple.carrierKernel_objects
+#check Triple.objects_injective
+#check fusionSubcategoryEquiv
+#check Triple.objects_le_iff
