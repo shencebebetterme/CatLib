@@ -42,23 +42,8 @@ include h
 open IntermediateField
 open scoped IntermediateField
 
-theorem square_sum (f : L → ℂ) (hf : ∀ i, i ≠ ρ → f i = d i) :
-    ∑ i : L, (fusionMultiplicity ℂ ρ.rep ρ.rep i.rep : ℂ) * f i =
-      N + (κ : ℂ) * f ρ := by
-  rw [← sum_erase_add _ _ (mem_univ ρ), Int.cast_sum]
-  congr 1
-  apply sum_congr rfl
-  intro i hi
-  have ne := (mem_erase.mp hi).1
-  have e := (h.square_multiplicity ne).trans (h.fusion_natural ne)
-  have eq : fusionMultiplicity ℂ ρ.rep ρ.rep i.rep =
-      fusionMultiplicity ℂ i.rep ρ.rep ρ.rep := by exact_mod_cast e
-  simp [eq, hf i ne, h.fusion_natural ne, sq]
-
-theorem ribbon_quadratic : x ^ 2 = N + (κ : ℂ) * x := by
-  unfold ribbonSimpleDimensionOver
-  rw [sq, ← pivotalDimension_tensor, pivotalDimension_sum_simples]
-  exact h.square_sum _ (fun _ hi => h.pivotal_dimension _ hi)
+theorem ribbon_quadratic : x ^ 2 = N + (κ : ℂ) * x :=
+  h.pivotal_quadratic r.toBraidingTwist.toPivotal
 
 theorem twist_sq_dimension_mem (zero : κ = 0) (R : Subring ℂ)
     (roots : ∀ j, j ≠ ρ → ∃ u : ℂ, u ∈ R ∧ u ^ 2 = t j) :

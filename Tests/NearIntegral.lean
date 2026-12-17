@@ -3,7 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-17 21:42:26 +08:00
 -/
-import CatLib.FusionCategory.NearIntegral.Integral
+import CatLib.FusionCategory.NearIntegral.Fibonacci
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -84,3 +84,17 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.trace_integer_cases
 #print axioms IsNearIntegralAt.integral_alternatives
 #print axioms IsNearIntegralAt.tannakian_case
+
+-- Lemma 4.3 and Proposition 4.10 (fusion rule, modularity and twist).
+#print axioms IsNearIntegralAt.swap_roots
+#print axioms IsNearIntegralAt.projector_dimension
+#print axioms IsNearIntegralAt.mass_dvd_kappa
+#print axioms IsNearIntegralAt.weak_iff_categorical
+#print axioms IsNearIntegralAt.central_of_irrational
+#print axioms IsNearIntegralAt.irrational_bound
+#print axioms IsNearIntegralAt.irrational_parameters
+#print axioms IsNearIntegralAt.irrational_rank
+#print axioms IsNearIntegralAt.irrational_dimension
+#print axioms IsNearIntegralAt.fibonacci_square
+#print axioms IsNearIntegralAt.irrational_modular
+#print axioms IsNearIntegralAt.fifth_root_twist

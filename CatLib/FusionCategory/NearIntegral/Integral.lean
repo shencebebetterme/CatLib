@@ -41,14 +41,6 @@ include h
 
 open scoped ComplexConjugate
 
-theorem fp_square : D ^ 2 = (N : ℝ) + (κ : ℝ) * D := by
-  rw [h.quadratic, h.mass, add_comm]
-
-theorem global_real : F = (N : ℝ) + D ^ 2 := by
-  rw [fusionGlobalFPDim_numbering ℂ (Equiv.refl L)]
-  change (∑ i : L, fusionFPDim ℂ i.rep ^ 2) = _
-  rw [← sum_erase_add _ _ (mem_univ ρ), h.mass]
-
 omit h in
 theorem ribbon_square_of_weak (weak : IsWeaklyIntegralFusion (C := C) ℂ) :
     x ^ 2 = (D : ℂ) ^ 2 := by

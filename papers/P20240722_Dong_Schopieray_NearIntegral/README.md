@@ -15,6 +15,11 @@ Write ρ for the label missing from the subring, κ for the multiplicity of ρ i
 * **Lemma 4.1.** Every complex near-integral fusion category admits a spherical structure and has a pseudo-unitary Galois conjugate. The [proof](../../CatLib/FusionCategory/NearIntegral/Spherical.lean) works in the spherical cover. A [quadratic comparison](../../CatLib/FusionRing/NearIntegral/Quadratic.lean) uses the integral quotient of the global dimensions and bounds on the signed fusion coefficients to identify an automorphism carrying the intrinsic dimension to the FP dimension.
 * **Lemma 4.8 and Proposition 4.9.** The [braiding results](../../CatLib/FusionCategory/NearIntegral/Braiding.lean) test transparency on the single generator ρ. Away from ρ this is equivalent to trivial twist, or intrinsically to equality of Drinfeld and FP dimensions. Every fully faithful braided embedding of a Tannakian fusion category lands in the Müger center. For nonsymmetric braidings the center is itself Tannakian.
 
+## Irrational global dimension
+
+* **Lemma 4.3.** The [divisibility proof](../../CatLib/FusionCategory/NearIntegral/Divisibility.lean) uses central induction to realize the ratio of two conjugate global dimensions as the dimension of an object. Its multiplicity at ρ is κ/N. This proves N ∣ κ without a braiding assumption. The proof also checks the equivalence of integrality for the categorical and FP global dimensions.
+* **Proposition 4.10, intrinsic conclusions.** The [braided irrational case](../../CatLib/FusionCategory/NearIntegral/Fibonacci.lean) gives κ FPdim(ρ) ≤ 2N by conjugating the twist equation to the positive root. Consequently N = κ = 1, the category has rank two and ρ ⊗ ρ ≅ 𝟙 ⊕ ρ. Every ribbon structure is modular and its exceptional twist is a primitive fifth root of unity.
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.
@@ -32,4 +37,4 @@ Write ρ for the label missing from the subring, κ for the multiplicity of ρ i
 
 ## Remaining scope
 
-The braided characterization is in progress. The general extension of higher-dimensional representations in Proposition 3.4, the complete formal codegree list and the case tables of Section 5 are outside the current reader.
+The specific braided equivalence with the adjoint quantum-group model in Proposition 4.10 is still open. Proposition 4.4 on commutativity without a braiding and Proposition 4.13 on group representations also remain open. The general extension of higher-dimensional representations in Proposition 3.4, the complete formal codegree list and the case tables of Section 5 are outside the current reader.

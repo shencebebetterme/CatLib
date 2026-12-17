@@ -5,7 +5,7 @@ Created: 2026-12-17 21:49:47 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.NearIntegral.Spherical
+public import CatLib.FusionCategory.NearIntegral.Divisibility
 public import CatLib.FusionCategory.Grading.AdjointCentralizer
 public import CatLib.FusionCategory.NondegenerateImage
 public import CatLib.FusionCategory.Symmetric.Deligne
@@ -42,18 +42,6 @@ theorem transparent_iff (X : C) :
   unfold IsTensorGenerator at gen
   rw [← gen, braidedCentralizer_tensorSerreClosure (k := ℂ)]
   exact ⟨fun a => a _ rfl, fun a Y e => e ▸ a⟩
-
-/-- Every pivotal dimension agrees with FP dimension away from ρ. -/
-theorem pivotal_dimension (p : PivotalStructure C) {i : L} (hi : i ≠ ρ) :
-    pivotalDimension ℂ p i.rep = d i := by
-  apply mul_right_cancel₀ (show pivotalDimension ℂ p ρ.rep ≠ 0 from
-    simple_quantumDimension_ne_zero ℂ (X := ρ.rep) (p.iso.app ρ.rep))
-  rw [← pivotalDimension_tensor, pivotalDimension_sum_simples, sum_eq_single ρ]
-  · simp only [h.fusion_natural hi, Complex.ofReal_natCast, fusionMultiplicity]
-  · intro l _ hl
-    have e : Module.finrank ℂ (l.rep ⟶ i.rep ⊗ ρ.rep) = 0 := h.no_other_constituent hi hl
-    rw [e, Nat.cast_zero, zero_mul]
-  · simp
 
 /-- An isotypic tensor product carries a scalar twist. -/
 theorem tensor_twist (r : RibbonStructure C) {i : L} (hi : i ≠ ρ) :

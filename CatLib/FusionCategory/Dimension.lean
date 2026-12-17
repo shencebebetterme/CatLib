@@ -23,6 +23,6 @@ public import CatLib.FusionCategory.Dimension.MugerDecomposition
 public import CatLib.FusionCategory.Dimension.TwoPrimeInvertible
 public import CatLib.FusionCategory.Dimension.TwoPrimeSimples
 public import CatLib.FusionCategory.Dimension.UnitTrace
-public import CatLib.FusionCategory.NearIntegral.Integral
+public import CatLib.FusionCategory.NearIntegral.Fibonacci
 
 /-! # Dimension formulas and the arithmetic of simple objects -/

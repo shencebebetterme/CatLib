@@ -5,7 +5,7 @@ Created: 2026-12-17 21:42:24 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.NearIntegral.Integral
+public import CatLib.FusionCategory.NearIntegral.Fibonacci
 
 /-! # Near-integral fusion
 
@@ -81,3 +81,17 @@ open CatLib
 #check IsNearIntegralAt.trace_integer_cases
 #check IsNearIntegralAt.integral_alternatives
 #check IsNearIntegralAt.tannakian_case
+
+-- Lemma 4.3 and Proposition 4.10 (fusion rule, modularity and twist).
+#check IsNearIntegralAt.swap_roots
+#check IsNearIntegralAt.projector_dimension
+#check IsNearIntegralAt.mass_dvd_kappa
+#check IsNearIntegralAt.weak_iff_categorical
+#check IsNearIntegralAt.central_of_irrational
+#check IsNearIntegralAt.irrational_bound
+#check IsNearIntegralAt.irrational_parameters
+#check IsNearIntegralAt.irrational_rank
+#check IsNearIntegralAt.irrational_dimension
+#check IsNearIntegralAt.fibonacci_square
+#check IsNearIntegralAt.irrational_modular
+#check IsNearIntegralAt.fifth_root_twist
