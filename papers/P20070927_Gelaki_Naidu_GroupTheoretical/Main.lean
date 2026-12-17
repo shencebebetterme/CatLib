@@ -6,6 +6,7 @@ Created: 2026-12-17 22:37:46 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.DoubleCoset
+public import CatLib.FusionCategory.Pointed.NormalizerHom
 public import CatLib.Models.GradedVec.DoubleCosets
 
 /-! # Some properties of group-theoretical categories
@@ -48,3 +49,31 @@ open CatLib CatLib.DoubleCosetSupport CatLib.DoubleCosetGrading
 -- Remark 4.2.
 #check quotientGrading
 #check quotient_surjective
+
+open CatLib.GroupTheoreticalCategory
+
+-- Theorem 4.1 and the neutral-component version of Corollary 4.3.
+#check hasDegree_iff_hom
+#check HasDegree.mul
+#check HasDegree.transport
+#check hasDegree_tensor_iff
+#check HasDegree.unique
+#check HasDegree.constituent
+#check degree_iff
+#check degree_surjective
+#check grading_fullProducts
+#check grading_faithful
+#check GroupTheoreticalCategory.neutral_iff
+#check GroupTheoreticalCategory.nilpotent_iff
+
+-- Invertible objects in Section 5.
+#check simple_right_tensor
+#check invertible_iff_simple_right
+#check HasDegree.normalizes
+#check HasDegree.right_iso
+#check HasDegree.finrank_of_invertible
+#check invertible_of_finrank
+#check invertible_iff_normalizer_lines
+#check normalizerHom
+#check normalizerHom_eq
+#check mem_kernel_iff

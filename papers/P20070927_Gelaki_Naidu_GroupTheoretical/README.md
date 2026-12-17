@@ -14,4 +14,12 @@ Shlomo Gelaki and Deepak Naidu · [preprint](https://arxiv.org/abs/0709.4326) ·
 
 The [upper bound](../../CatLib/FusionRing/Grading/DoubleCoset.lean) needs only compatibility. For the lower bound, `FullProducts` requires every simple pair to realize every allowed output degree, with every input degree represented. Under this hypothesis the image agrees with the series at each stage. The [categorical criterion](../../CatLib/FusionCategory/Grading/DoubleCoset.lean) computes the neutral adjoint series inside the ambient category.
 
-The example concerns the general grading hypothesis. The specific bimodule grading in Theorem 4.1, its neutral category and the parameterizations in Section 5 require separate arguments.
+## The concrete category C(G,ω,H,ψ)
+
+[Theorem 4.1](../../CatLib/FusionCategory/Pointed/DoubleCosetGrading.lean) uses actual twisted subgroup bimodules over an algebraically closed field of characteristic zero. The [support calculation](../../CatLib/FusionCategory/Pointed/BimoduleSupport.lean) starts with a nonzero vector of degree x in P. It gives a split inclusion of the free right module on the line of degree x. Tensoring over the subgroup algebra with Q exhibits the translate by x of Q as a retract. This proves the full product condition. A simple quotient of the free bimodule on a line is supported on a single double coset.
+
+The neutral simples are precisely those supported on H. The resulting nilpotence criterion requires subnormality and termination of the neutral adjoint series. The equivalence of this neutral category with Rep(H) and the group-only form of Corollary 4.3 remain open.
+
+## Invertibles
+
+For a simple bimodule, [invertibility](../../CatLib/FusionCategory/Pointed/BimoduleInvertible.lean) is equivalent to simplicity as a right module. Equivalently its fibres have rank one throughout a single normalizer coset and vanish elsewhere. The [homomorphism to N_G(H)/H](../../CatLib/FusionCategory/Pointed/NormalizerHom.lean) has kernel exactly the invertibles with nonzero identity fibre. The projective stabilizer correspondence in Theorem 5.1, the character kernel and explicit crossed product in Theorem 5.2, and Section 6 remain open.

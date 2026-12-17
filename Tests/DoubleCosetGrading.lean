@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-17 22:37:48 +08:00
 -/
 import CatLib.FusionCategory.Grading.DoubleCoset
+import CatLib.FusionCategory.Pointed.NormalizerHom
 import CatLib.Models.GradedVec.DoubleCosets
 
 /-! # Double-coset series and full products -/
@@ -42,3 +43,31 @@ open CatLib CatLib.DoubleCosetSupport CatLib.DoubleCosetGrading
 -- Remark 4.2.
 #print axioms quotientGrading
 #print axioms quotient_surjective
+
+open CatLib.GroupTheoreticalCategory
+
+-- Theorem 4.1 and the neutral-component version of Corollary 4.3.
+#print axioms hasDegree_iff_hom
+#print axioms HasDegree.mul
+#print axioms HasDegree.transport
+#print axioms hasDegree_tensor_iff
+#print axioms HasDegree.unique
+#print axioms HasDegree.constituent
+#print axioms degree_iff
+#print axioms degree_surjective
+#print axioms grading_fullProducts
+#print axioms grading_faithful
+#print axioms GroupTheoreticalCategory.neutral_iff
+#print axioms GroupTheoreticalCategory.nilpotent_iff
+
+-- Invertible objects in Section 5.
+#print axioms simple_right_tensor
+#print axioms invertible_iff_simple_right
+#print axioms HasDegree.normalizes
+#print axioms HasDegree.right_iso
+#print axioms HasDegree.finrank_of_invertible
+#print axioms invertible_of_finrank
+#print axioms invertible_iff_normalizer_lines
+#print axioms normalizerHom
+#print axioms normalizerHom_eq
+#print axioms mem_kernel_iff

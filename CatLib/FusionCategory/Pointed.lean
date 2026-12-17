@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Pointed.Classification
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Pointed.SubgroupModules
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
+public import CatLib.FusionCategory.Pointed.NormalizerHom
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 
