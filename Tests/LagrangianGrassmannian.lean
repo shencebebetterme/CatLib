@@ -3,7 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-18 02:08:35 +08:00
 -/
-import CatLib.FusionCategory.Center.LagrangianGrassmannian
+import CatLib.FusionCategory.Center.RepresentationStabilizer
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -36,3 +36,14 @@ open CatLib CatLib.TwistedGradedVec
 #print axioms representationOrbit_pretransitive
 #print axioms RepCopy.stabilizer_index
 #print axioms RepCopy.order
+
+-- The canonical algebra and the geometric part of Corollary 7.8.
+#print axioms fullSupport_bot_of_unitMultiplicity
+#print axioms regularLagrangian_unique
+#print axioms canonicalMultiplicity
+#print axioms canonicalCopy_multiplicity
+#print axioms canonicalCopy_algebra
+#print axioms canonicalCopy_support
+#print axioms mem_stabilizer_iff
+#print axioms grassmannian_subsingleton
+#print axioms stabilizer_eq_top

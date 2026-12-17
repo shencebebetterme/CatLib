@@ -5,7 +5,7 @@ Created: 2026-12-18 02:08:32 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Center.LagrangianGrassmannian
+public import CatLib.FusionCategory.Center.RepresentationStabilizer
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -45,3 +45,14 @@ open CatLib CatLib.TwistedGradedVec
 #check representationOrbit_pretransitive
 #check RepCopy.stabilizer_index
 #check RepCopy.order
+
+-- The canonical algebra and the geometric part of Corollary 7.8.
+#check fullSupport_bot_of_unitMultiplicity
+#check regularLagrangian_unique
+#check canonicalMultiplicity
+#check canonicalCopy_multiplicity
+#check canonicalCopy_algebra
+#check canonicalCopy_support
+#check mem_stabilizer_iff
+#check grassmannian_subsingleton
+#check stabilizer_eq_top
