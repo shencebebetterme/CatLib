@@ -18,6 +18,7 @@ public import CatLib.FusionRing.Dimension.FPDimFunctoriality
 public import CatLib.FusionRing.Dimension.PositiveModulePerron
 public import CatLib.FusionRing.Dimension.SmallDimensions
 public import CatLib.FusionRing.Grading.AdjointComponents
+public import CatLib.FusionRing.Grading.Generators
 public import CatLib.FusionRing.Grading.IndexTwoGrading
 public import CatLib.FusionRing.PositiveBasisModules
 public import CatLib.FusionRing.FibonacciAction.Braid

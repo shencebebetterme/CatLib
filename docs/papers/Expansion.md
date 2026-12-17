@@ -8,7 +8,7 @@ I selected papers for results that other proofs can use, especially recognition 
 
 ## Progress
 
-All 52 papers are queued.
+1. [Natale · partial](../../papers/P20111008_Natale_FaithfulSimpleObjects/README.md) · [Lean](../../papers/P20111008_Natale_FaithfulSimpleObjects/Main.lean). Theorems 2.1, 4.1 and 4.7, Corollary 4.4(i) and Proposition 4.8 are checked. Theorems 5.5 and 6.5 remain. Papers 2–52 are queued.
 
 ## Starting points in Lean
 

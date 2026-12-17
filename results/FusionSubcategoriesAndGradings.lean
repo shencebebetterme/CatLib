@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.FusionTensorPowers
 public import CatLib.FusionCategory.Grading.Nilpotence
+public import CatLib.FusionCategory.Grading.TensorOrder
 public import CatLib.FusionCategory.SubcategoryProduct
 public import CatLib.FusionCategory.MugerLattice
 public import CatLib.FusionCategory.Dimension.Join
@@ -93,3 +94,17 @@ the braiding. The grading construction works without one.
 #check CatLib.IsWeaklyGroupTheoreticalFusion
 #check CatLib.weaklyGroupTheoretical_of_groupTheoretical
 #check CatLib.weaklyGroupTheoretical_of_solvable
+
+/-! ## Detecting tensor generators -/
+
+-- For nilpotent categories with commutative fusion rules the degrees
+-- detect generation. In particular a generator of a cyclic group lifts.
+#check CatLib.IsTensorGenerator
+#check CatLib.tensorGenerates_iff_degrees
+#check CatLib.exists_simple_tensorGenerator_iff_isCyclic
+
+-- The grading degree returns to one whenever a power contains the unit.
+#check CatLib.simpleTensorOrder_spec
+#check CatLib.FusionGrading.orderOf_dvd_of_unit_map
+#check CatLib.IsTensorGenerator.universalCard_dvd
+#check CatLib.TensorGenerates.exponent_dvd_lcm
