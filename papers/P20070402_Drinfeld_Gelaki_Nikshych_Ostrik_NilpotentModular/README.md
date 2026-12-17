@@ -1,0 +1,19 @@
+# Group-theoretical properties of nilpotent modular categories
+
+Vladimir Drinfeld, Shlomo Gelaki, Dmitri Nikshych and Victor Ostrik, [arXiv:0704.0195v2](https://arxiv.org/abs/0704.0195v2). [Lean reader](Main.lean) · [Axiom checks](../../Tests/NilpotentModular.lean)
+
+## Group-theoretical criteria
+
+* Proposition 6.1 holds in the braided nilpotent case. For any maximal symmetric K, [the adjoint of its centralizer](../../CatLib/FusionCategory/Grading/MaximalSymmetric.lean) lies in K. This yields [a faithful abelian grading](../../CatLib/FusionCategory/Grading/MaximalSymmetricGrading.lean) of the centralizer with neutral component K.
+* For Corollary 6.2 and the first assertion of Theorem 6.10, CatLib's [diagonal construction](../../CatLib/FusionCategory/Witt/IntegralBraided.lean) proves that every integral nilpotent braided fusion category is group-theoretical.
+* [Theorem 1.5 and Corollaries 6.7–6.8](../../CatLib/FusionCategory/Witt/IntegralPrimePower.lean) apply the braided result to the Drinfeld center and descend along its dominant forgetful functor. The prime-power specialization is available over an algebraically closed field of characteristic zero with small hom spaces, and over ℂ in arbitrary hom universes.
+
+## Sylow decomposition
+
+For Theorems 1.1, 6.10 and 6.12 consider more generally a Hall factor, meaning a fusion subcategory whose FP dimension is coprime to its index. The following arguments use [integer orders](../../CatLib/FusionCategory/Grading/NilpotentMass.lean) in a nilpotent ambient category.
+
+* [Coprime orders imply mutual centralization](../../CatLib/FusionCategory/Grading/CoprimeCentralizer.lean). The proof combines the dimension of a join, the full Müger centralizer formula and divisibility for nested subcategories.
+* [Uniqueness](../../CatLib/FusionCategory/Grading/HallSubcategory.lean) follows because any subcategory of order coprime to the index of S lies inside S. Given complementary orders, multiplication gives an exact factorization and a [braided Deligne product equivalence](../../CatLib/FusionCategory/Deligne/BraidedFactorization.lean). This proof avoids applying (24) to arbitrary objects. For instance, a direct sum of the unit with an object outside the factor passes its tensor-power test.
+* [Nilpotence passes to subcategories](../../CatLib/FusionCategory/Grading/NilpotentSubcategory.lean). The abelian universal grading of every nontrivial stage admits a prime cyclic quotient. Assuming existence in proper subcategories, the [induction step](../../CatLib/FusionCategory/Grading/HallReduction.lean) reduces existence to complements for Hall factors contained in the Müger center.
+
+Existence of those complements and the pointed-center characterizations in Theorems 1.2 and 1.3 remain open here.
