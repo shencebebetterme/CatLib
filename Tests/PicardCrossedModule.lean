@@ -3,6 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-18 03:52:32 +08:00
 -/
+import CatLib.GroupTheory.SymmetricPicard
 import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.Cokernel
 
 /-! # Picard crossed modules -/
@@ -32,6 +33,20 @@ open CatLib PointedPicard
 #print axioms PointedPicard.Pair.formula
 #print axioms PointedPicard.pairEquiv
 #print axioms PointedPicard.boundary_bijective
+
+-- Example 5.16(ii) and the corrected alternatives in (iii).
+#print axioms ScalarCocycle.alternatingEquiv
+#print axioms exists_sign_lift
+#print axioms sign_lift_at
+#print axioms CharacteristicPairing.kernelEquiv
+#print axioms CharacteristicPairing.trivial_of_square
+#print axioms CharacteristicPairing.split_iff
+#print axioms parity_direct_factor
+#print axioms CharacteristicPairing.extraEquiv
+#print axioms PointedPicard.symmetricEquiv
+#print axioms PointedPicard.symmetric_square
+#print axioms PointedPicard.symmetric_nonsquare
+#print axioms PointedPicard.symmetric_iff
 
 -- §5.4. Equations (85)–(87) and the crossed module identities.
 #print axioms PointedPicard.on_negative

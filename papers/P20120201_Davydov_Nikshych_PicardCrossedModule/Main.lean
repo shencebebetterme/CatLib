@@ -5,6 +5,7 @@ Created: 2026-12-18 03:52:30 +08:00
 -/
 module
 
+public import CatLib.GroupTheory.SymmetricPicard
 public import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.Cokernel
 
 /-! # The Picard crossed module of a braided tensor category
@@ -37,6 +38,20 @@ open CatLib PointedPicard
 #check PointedPicard.Pair.formula
 #check PointedPicard.pairEquiv
 #check PointedPicard.boundary_bijective
+
+-- Example 5.16(ii) and the corrected alternatives in (iii).
+#check ScalarCocycle.alternatingEquiv
+#check exists_sign_lift
+#check sign_lift_at
+#check CharacteristicPairing.kernelEquiv
+#check CharacteristicPairing.trivial_of_square
+#check CharacteristicPairing.split_iff
+#check parity_direct_factor
+#check CharacteristicPairing.extraEquiv
+#check PointedPicard.symmetricEquiv
+#check PointedPicard.symmetric_square
+#check PointedPicard.symmetric_nonsquare
+#check PointedPicard.symmetric_iff
 
 -- §5.4. Equations (85)–(87) and the crossed module identities.
 #check PointedPicard.on_negative

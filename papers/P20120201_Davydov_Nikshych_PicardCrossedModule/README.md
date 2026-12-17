@@ -11,6 +11,15 @@ Alexei Davydov and Dmitri Nikshych · [preprint](https://arxiv.org/abs/1202.0061
 * [PicardSubgroup](../../CatLib/GroupTheory/PicardSubgroup.lean) proves Proposition 5.17 over algebraically closed fields of characteristic zero. For every subgroup, induction is injective with image exactly those shifts landing in the subgroup. For the radical, this is exactly the kernel of the boundary.
 * [PicardPairs](../../CatLib/GroupTheory/PicardPairs.lean) proves formula (84) and the bijection with subgroups equipped with a perfect bicharacter of diagonal $q$. The boundary is an isomorphism in the nondegenerate case, Example 5.16(i).
 
+## Symmetric categories
+
+In [Example 5.16(iii)](https://msp.org/ant/2013/7-6/ant-v7-n6-p04-p.pdf#page=36) the two cases are interchanged. For a symmetric category the quadratic form is a character $ε$ of order dividing two. [SymmetricPicard](../../CatLib/GroupTheory/SymmetricPicard.lean) proves the following formulas over an algebraically closed field of characteristic zero.
+
+* If $ε$ is a square in $G^*$, the group is $H^2(G^*,k^×)$. This includes the Tannakian case of Example 5.16(ii).
+* If $ε$ is not a square, the group is $H^2(G^*,k^×)×C_2$. For $ε$ of order two this is exactly when it generates a direct summand. A parity character detects $ε$ and gives a retraction onto its subgroup.
+
+By double duality, shifts become bicharacters $B$ on $G^*$ satisfying $B(x,x)=B(x,ε)$. The extra sign is $B(ε,ε)$. [CharacteristicPairing](../../CatLib/GroupTheory/CharacteristicPairing.lean) proves that the kernel is isomorphic to the group of alternating bicharacters, using [simultaneous lifts of sign characters](../../CatLib/GroupTheory/SignDiagonal.lean) on the quotient by $ε$. [AlternatingH2](../../CatLib/GroupTheory/AlternatingH2.lean) identifies this group with Mathlib cohomology. [CharacteristicSplit](../../CatLib/GroupTheory/CharacteristicSplit.lean) splits off a sign exactly in the second case. The theorem `symmetric_iff` also checks that the two alternatives have different orders.
+
 ## Testing Proposition 5.18
 
 [Cokernel.lean](Cokernel.lean) proves a **counterexample in the pointed crossed module of §5.4** to [Proposition 5.18, equation (88)](https://msp.org/ant/2013/7-6/ant-v7-n6-p04-p.pdf#page=38). Work over any algebraically closed field of characteristic zero. Take $G=C_3×C_3$, a self-duality $D$ of $C_3$, and $q(x,y)=D(x)(x)$. The radical $R$ is the second factor and $q$ is trivial there. The group $\mathrm{Hom}(G/R,R)$ is nontrivial, witnessed by $(x,y)↦(0,x)$. Yet the kernel of the restriction from the cokernel to $\mathrm{Aut}(R)$ is trivial.
