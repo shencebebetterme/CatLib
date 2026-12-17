@@ -1,0 +1,45 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-17 21:42:26 +08:00
+-/
+import CatLib.FusionCategory.NearIntegral.Basic
+
+/-! # Near-integral fusion rules and characters -/
+
+open CategoryTheory CatLib
+
+example {I R : Type*} [Fintype I] [Ring R] (B : BasedRingData I R) (hu : B.IsUnital)
+    (ρ : I) (h : B.IsNearIntegralAt ρ) :
+    ∃ χ : R →+* ℂ, χ (B.basis ρ) ≠ (B.fpDim (B.basis ρ) : ℂ) ∧
+      ∀ i, i ≠ ρ → χ (B.basis i) = (B.fpDim (B.basis i) : ℂ) :=
+  (B.isNearIntegralAt_iff hu ρ).mp h
+
+example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
+    {ρ : SimpleClass C} (h : IsNearIntegralAt ℂ ρ) : IsTensorGenerator ρ.rep :=
+  h.generator
+
+-- Section 3.1 and Lemma 3.2.
+#print axioms BasedRingData.IsNearIntegralAt.mul_exceptional
+#print axioms BasedRingData.IsNearIntegralAt.exceptional_mul
+#print axioms BasedRingData.IsNearIntegralAt.integral_left
+#print axioms BasedRingData.IsNearIntegralAt.integral_right
+#print axioms BasedRingData.IsNearIntegralAt.square_coeff
+#print axioms BasedRingData.IsNearIntegralAt.quadratic
+#print axioms BasedRingData.IsNearIntegralAt.kappa_lt_mass
+
+-- Proposition 3.3 and Theorem 3.6.
+#print axioms BasedRingData.IsNearIntegralAt.negativeCharacter_negative
+#print axioms BasedRingData.IsNearIntegralAt.negativeCharacter_ne
+#print axioms BasedRingData.IsNearIntegralAt.character_ne_zero_iff
+#print axioms BasedRingData.isNearIntegralAt_iff
+#print axioms exists_nearIntegralAt_iff
+#print axioms isNearIntegralAt_iff_basedRing
+#print axioms isNearIntegralAt_iff_character
+
+-- Fusion category consequences.
+#print axioms IsNearIntegralAt.fusion_natural
+#print axioms IsNearIntegralAt.no_other_constituent
+#print axioms IsNearIntegralAt.square_multiplicity
+#print axioms IsNearIntegralAt.quadratic
+#print axioms IsNearIntegralAt.generator

@@ -119,6 +119,7 @@ public import papers.P20230613_Decoppet_Yu_Fiber2Functors.Main
 public import papers.P20230706_Decoppet_Xu_LocalModules.Main
 public import papers.P20231128_Decoppet_DualizabilityOfFusion2Categories.Main
 public import papers.P20240305_Decoppet_FermionicExtensions.Main
+public import papers.P20240722_Dong_Schopieray_NearIntegral.Main
 public import papers.P20241108_DecoppetEtAl_ClassificationOfFusion2Categories.Main
 public import papers.P20241206_Galindo_UnitaryFusionCategories.Main
 public import papers.P20241219_Decoppet_Sanford_MoritaConnectedness.Main
