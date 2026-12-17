@@ -5,6 +5,7 @@ Created: 2026-12-13 00:04:11 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.BrauerCriterion
 public import CatLib.FusionCategory.Grading.CategoricalBurnside
 public import CatLib.FusionCategory.Grading.CategoricalDimension
 public import CatLib.FusionCategory.Grading.CenterCategoricalDimension

@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionRing.PrincipalQuotientBaseChange
 public import CatLib.FusionRing.SignedQuotientBasis
+public import CatLib.FusionRing.BrauerCriterion
 public import CatLib.FusionRing.CharacterColumns
 public import CatLib.FusionRing.CharacterMoments
 public import CatLib.FusionRing.Dimension.CharacterConcentration
