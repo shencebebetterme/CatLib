@@ -6,6 +6,7 @@ Created: 2026-12-17 20:14:44 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.TensorOrder
+public import CatLib.FusionCategory.Grading.TambaraYamagamiFermion
 
 /-! # Faithful simple objects, orders and gradings of fusion categories
 
@@ -40,3 +41,22 @@ open CatLib
 #check exists_simple_tensorGenerator_iff_isCyclic
 #check TensorGenerates.exponent_dvd_lcm
 #check TensorGenerates.exponent_dvd_two
+
+-- Section 5. Generalized Tambara–Yamagami rules and the common stabilizer.
+open HasGeneralizedTambaraYamagamiRules
+#check HasGeneralizedTambaraYamagamiRules
+#check upperCentral_two
+#check transitive_left
+#check transitive_right
+#check fpDim_eq
+#check fpDim_sq_eq_stabilizer_card
+
+-- Proposition 5.3. Neutral simples, group order and the rank-one components.
+#check adjoint_eq_stabilizer
+#check universalCard_mul_stabilizer_card
+#check eq_of_degree_eq
+
+-- Lemma 5.4(i). Order two and, over the complex numbers, a fermion.
+#check neutral_pair
+#check fpDim_sq_two
+#check exists_neutral_fermion

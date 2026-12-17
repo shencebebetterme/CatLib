@@ -5,6 +5,7 @@ Created: 2026-12-13 00:04:11 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.TambaraYamagamiFermion
 public import CatLib.FusionCategory.SuperWitt.BurnsideTransfer
 public import CatLib.FusionCategory.SuperWitt.OddDimension
 public import CatLib.FusionCategory.SuperWitt.OddLineAction
