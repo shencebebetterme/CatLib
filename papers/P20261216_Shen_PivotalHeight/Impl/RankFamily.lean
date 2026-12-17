@@ -47,7 +47,7 @@ theorem CyclicGluing.matches {N : ℕ} [NeZero N] (G : CyclicGluing N) :
 
 /-- Theorem 10.6. Compute the rank, height, number of pivots and the
 order of every slope on the specified glued category, including at n = 0. -/
-theorem theorem_10_6 (n : ℕ) (G : CyclicGluing (2^n)) :
+theorem CyclicGluing.invariants (n : ℕ) (G : CyclicGluing (2^n)) :
     G.B.boundary.rank = 24 * 2^n ∧ G.B.boundary.height = n ∧
     Nat.card (PivotalStructure G.B.boundary.C) = 2^n ∧
     ∀ p : PivotalStructure G.B.boundary.C, orderOf (pivotalSlopeAut ℂ p) = 2^n := by
@@ -68,13 +68,5 @@ theorem theorem_10_6 (n : ℕ) (G : CyclicGluing (2^n)) :
   · intro i
     change ∑ j, Module.finrank ℂ ((numbering N i).rep.obj.A ⟶ (numbering N j).rep.obj.A) = N
     simp [matrix]
-
-/-- Existence formulation with the same gluing input. -/
-theorem rank_family (glue : ∀ n : ℕ, Nonempty (CyclicGluing (2^n))) (n : ℕ) :
-    ∃ C : Model, C.rank = 24 * 2^n ∧ C.height = n ∧
-      Nat.card (PivotalStructure C.C) = 2^n ∧
-      ∀ p : PivotalStructure C.C, orderOf (pivotalSlopeAut ℂ p) = 2^n := by
-  obtain ⟨G⟩ := glue n
-  exact ⟨G.B.boundary,theorem_10_6 n G⟩
 
 end CatLib.PivotalHeight
