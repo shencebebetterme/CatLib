@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-18 00:22:40 +08:00
 -/
 import CatLib.FusionCategory.Witt.IntegralPrimePower
+import CatLib.FusionCategory.Witt.GroupTheoreticalCriterion
 import CatLib.FusionCategory.Deligne.BraidedFactorization
 import CatLib.FusionCategory.Grading.NilpotentDimensions
 
@@ -14,6 +15,17 @@ Vladimir Drinfeld, Shlomo Gelaki, Dmitri Nikshych and Victor Ostrik,
 -/
 
 open CatLib CatLib.ClosedSimpleClasses
+
+-- Corollary 4.14.
+#print axioms centralizer_labels
+#print axioms FusionCenter.firstProjection
+#print axioms FusionCenter.mem_first
+#print axioms FusionCenter.centralizes_pair_label
+#print axioms FusionCenter.positive_in_centralizer
+#print axioms FusionCenter.positive_label
+#print axioms FusionCenter.positive_slice
+#print axioms FusionCenter.symmetric_slice
+#print axioms groupTheoretical_iff_integral_symmetric
 
 -- Proposition 6.1 and Corollary 6.2.
 #print axioms adjoint_centralizer_le_of_maximal_symmetric

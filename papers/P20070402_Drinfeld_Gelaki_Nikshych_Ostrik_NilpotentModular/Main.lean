@@ -6,6 +6,7 @@ Created: 2026-12-18 00:22:37 +08:00
 module
 
 public import CatLib.FusionCategory.Witt.IntegralPrimePower
+public import CatLib.FusionCategory.Witt.GroupTheoreticalCriterion
 public import CatLib.FusionCategory.Deligne.BraidedFactorization
 public import CatLib.FusionCategory.Grading.NilpotentDimensions
 
@@ -16,6 +17,17 @@ Vladimir Drinfeld, Shlomo Gelaki, Dmitri Nikshych and Victor Ostrik,
 -/
 
 open CatLib CatLib.ClosedSimpleClasses
+
+-- Corollary 4.14.
+#check centralizer_labels
+#check FusionCenter.firstProjection
+#check FusionCenter.mem_first
+#check FusionCenter.centralizes_pair_label
+#check FusionCenter.positive_in_centralizer
+#check FusionCenter.positive_label
+#check FusionCenter.positive_slice
+#check FusionCenter.symmetric_slice
+#check groupTheoretical_iff_integral_symmetric
 
 -- Proposition 6.1 and Corollary 6.2.
 #check adjoint_centralizer_le_of_maximal_symmetric

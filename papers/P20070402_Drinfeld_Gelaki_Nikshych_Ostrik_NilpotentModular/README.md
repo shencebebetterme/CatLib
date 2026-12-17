@@ -4,6 +4,8 @@ Vladimir Drinfeld, Shlomo Gelaki, Dmitri Nikshych and Victor Ostrik, [arXiv:0704
 
 ## Group-theoretical criteria
 
+[Corollary 4.14](../../CatLib/FusionCategory/Witt/GroupTheoreticalCriterion.lean) holds for nondegenerate braided fusion categories over an algebraically closed field of characteristic zero. Given a self-centralizing S in the center, [project the simple pairs](../../CatLib/FusionCategory/Witt/CenterProjection.lean) onto the first coordinate to get A. Its centralizer K consists of those X whose positive lifts belong to S. Thus K lies in A. For each pair (X,Y) in S, its product with its dual contains every (Z,1) for Z a constituent of X ⊗ X*. Thus the adjoint of A lies in K. Double centralization gives K′ = A. The reverse implication uses CatLib’s diagonal construction.
+
 * Proposition 6.1 holds in the braided nilpotent case. For any maximal symmetric K, [the adjoint of its centralizer](../../CatLib/FusionCategory/Grading/MaximalSymmetric.lean) lies in K. This yields [a faithful abelian grading](../../CatLib/FusionCategory/Grading/MaximalSymmetricGrading.lean) of the centralizer with neutral component K.
 * For Corollary 6.2 and the first assertion of Theorem 6.10, CatLib's [diagonal construction](../../CatLib/FusionCategory/Witt/IntegralBraided.lean) proves that every integral nilpotent braided fusion category is group-theoretical.
 * [Theorem 1.5 and Corollaries 6.7–6.8](../../CatLib/FusionCategory/Witt/IntegralPrimePower.lean) apply the braided result to the Drinfeld center and descend along its dominant forgetful functor. The prime-power specialization is available over an algebraically closed field of characteristic zero with small hom spaces, and over ℂ in arbitrary hom universes.
