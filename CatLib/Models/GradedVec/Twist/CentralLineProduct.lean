@@ -126,7 +126,7 @@ theorem contraction :
   rw [map_mul]
   apply Subtype.ext
   exact (Z.invariant_eq (CentralLine.realizes (h.mul g) n w)).trans
-    (congrArg ofAdd (h.cohomologyClass_mul g))
+    (congrArg ofAdd (h.cohomologyClass_mul_pair g))
 
 end LagrangianExtension
 end CatLib

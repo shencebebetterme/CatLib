@@ -26,7 +26,7 @@ theorem mul : IsAssociatorCocycle (ω * η) := by
   rw [mul_mul_mul_comm,h,g]
   ac_rfl
 
-theorem cohomologyClass_mul :
+theorem cohomologyClass_mul_pair :
     (h.mul g).cohomologyClass = h.cohomologyClass + g.cohomologyClass := by
   unfold cohomologyClass
   rw [← map_add]
@@ -69,7 +69,7 @@ def alternation : ScalarH3 G A →* alternatingForms G A :=
     obtain ⟨ω,h,p⟩ := exists_associatorCocycle_of_class c.toAdd
     obtain ⟨η,g,q⟩ := exists_associatorCocycle_of_class d.toAdd
     change value (ofAdd (c.toAdd + d.toAdd)) = value (ofAdd c.toAdd) * value (ofAdd d.toAdd)
-    rw [← p,← q,← h.cohomologyClass_mul g,value_class,value_class,value_class,h.alternating_mul g])
+    rw [← p,← q,← h.cohomologyClass_mul_pair g,value_class,value_class,value_class,h.alternating_mul g])
 
 theorem alternation_class (h : IsAssociatorCocycle ω) :
     alternation G A (ofAdd h.cohomologyClass) = h.alternating := value_class h

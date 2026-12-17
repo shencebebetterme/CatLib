@@ -77,7 +77,7 @@ theorem forgetBraiding_mul (q r : quadraticForms B kˣ) :
   rw [← show diagonal B kˣ v = q from Subtype.ext (funext h),
     ← show diagonal B kˣ w = r from Subtype.ext (funext g),← map_mul,
     forgetBraiding_apply,forgetBraiding_apply,forgetBraiding_apply]
-  exact Subtype.ext (congrArg ofAdd ((Laws.pentagon v.property).cohomologyClass_mul
+  exact Subtype.ext (congrArg ofAdd ((Laws.pentagon v.property).cohomologyClass_mul_pair
     (Laws.pentagon w.property)))
 
 def bicharacterTrace (k B : Type u) [Field k] [CommGroup B] :
