@@ -128,6 +128,7 @@ theorem monoidal_of_restriction (α : J.functor ⋙ F ≅ J.functor ⋙ G)
     rw [Category.assoc, ← μ_natural, ← Category.assoc, ← Category.assoc, tensorHom_comp_tensorHom,
       tensorHom_comp_tensorHom, β.naturality, β.naturality]
 
+omit [MonoidalPreadditive H] in
 theorem extend_monoidal_iso (a : J.functor ⋙ F ≅ J.functor ⋙ G) [a.hom.IsMonoidal] :
     ∃ b : F ≅ G, b.hom.IsMonoidal ∧ ∀ x, b.hom.app (J.functor.obj x) = a.hom.app x := by
   obtain ⟨f,hf⟩ := J.extend_transformation (F := F) (G := G) a.hom

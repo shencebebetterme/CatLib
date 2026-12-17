@@ -12,6 +12,10 @@ public import CatLib.FusionCategory.Grading.CategoricalBurnside
 public import CatLib.FusionCategory.Grading.CategoricalDimension
 public import CatLib.FusionCategory.Grading.CenterCategoricalDimension
 public import CatLib.FusionCategory.Grading.CentralGrading
+public import CatLib.FusionCategory.Grading.CentralBraiding
+public import CatLib.FusionCategory.Grading.CrossedClassification
+public import CatLib.FusionCategory.Grading.CrossedComparisons
+public import CatLib.FusionCategory.Grading.CrossedMaps
 public import CatLib.FusionCategory.Grading.CliffordComparison
 public import CatLib.FusionCategory.Grading.EquivariantExtension
 public import CatLib.FusionCategory.Grading.FaithfulDeequivariantization

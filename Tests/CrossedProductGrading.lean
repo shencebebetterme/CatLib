@@ -1,0 +1,85 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 05:47:38 +08:00
+-/
+module
+
+import CatLib.FusionCategory.Grading.CrossedClassification
+import CatLib.FusionCategory.Grading.CentralBraiding
+import CatLib.FusionCategory.Grading.CrossedComparisons
+import CatLib.FusionCategory.Grading.CrossedMaps
+
+/-! # Crossed product tensor categories
+
+César Galindo, [arXiv:0911.0881](https://arxiv.org/abs/0911.0881).
+-/
+
+open CatLib CatLib.FusionGrading
+
+-- Section 3. Regular components, translation and the obstruction.
+#print axioms regularComponent
+#print axioms unit_image_invertible
+#print axioms strong_iff_regular
+#print axioms ModuleEquivalence.regularTwist
+#print axioms ModuleEquivalence.regularTwistIso
+#print axioms ModuleEquivalence.regularTwist_isEquivalence
+#print axioms PicardMultiplication.IsCrossed
+#print axioms InvertibleBimoduleClass.Extension.exists_crossed_iff
+
+-- Section 4. Multiplication in homogeneous coordinates.
+#print axioms IsStrong.frame
+#print axioms Frame.chart
+#print axioms Frame.twist
+#print axioms Frame.move
+#print axioms Frame.move_natural
+#print axioms Frame.factor
+#print axioms Frame.factor_invertible
+#print axioms Frame.factorIso
+#print axioms Frame.tensorIso
+#print axioms Frame.tensorIso_natural
+
+#print axioms Frame.chi
+#print axioms Frame.omega
+#print axioms Frame.coordinate_product
+#print axioms Frame.coordinate_tensorHom
+#print axioms Frame.reconstruction
+#print axioms TensorGenerators.restrictExtend
+#print axioms TensorGenerators.extend_monoidal_iso
+#print axioms Presentation.gradedMapEquivalence
+#print axioms Frame.mapEquivalence
+#print axioms Frame.shift_invertible
+#print axioms Frame.shiftProduct
+#print axioms Frame.imageIso
+#print axioms Frame.imageIso_natural
+#print axioms Frame.cell_formula
+#print axioms Frame.cell_ext
+
+-- Section 5. Braiding over the specified neutral crossing.
+#print axioms TensorGenerators.braidingEquiv
+#print axioms homogeneousBraiding
+#print axioms homogeneousBraiding_apply
+#print axioms ExtendsNeutral
+#print axioms Frame.commutative
+#print axioms Frame.Central
+#print axioms Frame.central
+#print axioms RelativeHalfBraiding.difference
+#print axioms RelativeHalfBraiding.difference_spec
+#print axioms TensorFactors.Triple.crossing
+#print axioms TensorFactors.Triple.Valid
+#print axioms TensorFactors.classification
+#print axioms Frame.braidingClassification
+#print axioms Frame.theta
+#print axioms Frame.theta_spec
+#print axioms Frame.exchangeIso
+#print axioms Frame.Tables
+#print axioms Frame.encode
+#print axioms Frame.decode_spec
+#print axioms Frame.centralClassification
+
+-- Section 6. Recognition and classification using bimodule products.
+#print axioms InvertibleBimoduleClass.Extension.crossed_iff
+#print axioms GradedEquivalence.strong_iff
+#print axioms crossedClassification
+#print axioms crossedClassification_apply
+#print axioms crossedClassification_symm_apply
