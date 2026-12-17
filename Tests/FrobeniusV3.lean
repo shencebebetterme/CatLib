@@ -110,6 +110,18 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms External.Chord.WindowWitness.matching
 #print axioms External.Chord.WindowWitness.strict_bands
 #print axioms External.boundary_double_bands
+#print axioms External.Chord.slide_packet
+#print axioms External.Chord.WindowWitness.inactive_any
+#print axioms External.Chord.WindowWitness.first_distinct
+#print axioms External.Chord.WindowWitness.parity_bands
+#print axioms External.boundary_parity_bands
+#print axioms External.Chord.WindowWitness.short_rank
+#print axioms External.Chord.joint_of_short_rank
+-- The first odd case beyond the previous bound has seven marks and rank ten.
+example {n r : ℕ} {S : Finset ℕ} (hr : 0 < r)
+    (ok : S ⊆ Finset.Icc 1 n) (seven : S.card = 7) : External.FaceDetection n r S 10 :=
+  External.boundary_parity_bands hr ok (by omega) (by omega)
+
 #print axioms External.Chord.WindowWitness.arc_bound
 #print axioms External.Chord.WindowWitness.two_arcs
 #print axioms External.Chord.WindowWitness.diagonal_rank

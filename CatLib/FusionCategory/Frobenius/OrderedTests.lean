@@ -11,7 +11,8 @@ public import CatLib.FusionCategory.Frobenius.SmallComparisons
 public import CatLib.FusionCategory.Frobenius.DiagonalRank
 public import CatLib.FusionCategory.Frobenius.ThinNeighbors
 public import CatLib.FusionCategory.Frobenius.FanProduct
-public import CatLib.FusionCategory.Frobenius.StrictBands
+public import CatLib.FusionCategory.Frobenius.OddBands
+public import CatLib.FusionCategory.Frobenius.ShortRank
 
 /-! # Joint reduction of the two ordered inputs -/
 
@@ -59,12 +60,12 @@ theorem OrderedFormsAt.rank_six {n r : ℕ} {S : Finset ℕ} (forms : OrderedFor
   exact boundary_rank_six hr ok lt (by omega)
 
 open Boundary Disk.Cuts Module in
-/-- With ordered forms, independent boundary tests require 6 ≤ s and 3s ≤ d+11. -/
+/-- With ordered forms, independent boundary tests require 6 ≤ s and 3s + (s mod 2) ≤ d+11. -/
 def RemainingBoundary (n r : ℕ) : Prop :=
   ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
     ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
-      B.ρ.IsIrreducible → 3 * S.card ≤ finrank ℂ B + 11 →
-      (∀ a b c z : S, Chord.Gap a b → Chord.Gap b c → (∀ u : S, a ≤ u ∧ u ≤ z) →
+      B.ρ.IsIrreducible → 3 * S.card + S.card%2 ≤ finrank ℂ B + 11 →
+      (∀ a b c : S, Chord.Gap a b → Chord.Gap b c →
         S.card ≤ 2 * Chord.imageDim (B.ρ (Chord.bothEnds n r a c) - 1) + 2) →
       (7 ≤ S.card → Chord.ShortProducts B.ρ) →
       (∀ a t z : S, a < t → Chord.Gap t z → (∀ u : S, a ≤ u ∧ u ≤ z) →
@@ -113,9 +114,9 @@ theorem boundary_of_pentagons (five : ∀ r, 3 ≤ r → FiveChamber r)
   by_contra bad
   choose x hx using Chord.omitted B b ok (by omega) hb
   have w : Chord.WindowWitness B b x := ⟨by omega,ok,by omega,irr,hb,bad,hx⟩
-  have rank := w.strict_bands lt
+  have rank := w.parity_bands lt
   exact bad (d n r (by omega) hr S ok lt B irr rank
-    (fun _ _ _ _ => w.first_linear lt)
+    (fun _ _ _ => w.short_rank lt)
     w.short_products (fun _ _ _ => w.outer_rank lt) w.moves_neighbors
     (Chord.fixed_bound B (by omega) ok lt irr b hb bad)
     (w.diagonal_rank lt (by omega))

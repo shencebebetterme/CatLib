@@ -57,13 +57,13 @@ The chamber input is confined to the standard five-point sphere.
 It tests edge semisimplicity and primitive equations on simple summands.
 Pure braid splitting provides all required edge restrictions on larger spheres.
 Independent boundary tests in rank d require s ≥ 6 active marks,
-with 3s ≤ d+11. Both the first short twist and the twist from the first
-to the penultimate mark have fixed-space codimension at least (s−2)/2.
+with 3s + (s mod 2) ≤ d+11. Every short twist on three consecutive
+marks and the twist from the first to the penultimate mark have
+fixed-space codimension at least (s−2)/2.
 Consequently ordered forms suffice through coefficient rank six.
 On six marks a pair of packet rotations excludes equality in the nested cut bound.
-On any four consecutive marks, at least one of the two
-crossing short twists must have fixed-space
-codimension at least two. Each of the two twists must move the fixed space of the other.
+On any four consecutive marks each crossing short twist must move
+the fixed space of the other.
 For any subset T, the joint fixed space has dimension at least
 s − |T| − 1. Every diagonal twist fixes at least 2s − 8 dimensions.
 All products of two distinct twist differences at the same mark
@@ -1529,6 +1529,13 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Chord.WindowWitness.matching
 #check External.Chord.WindowWitness.strict_bands
 #check External.boundary_double_bands
+#check External.Chord.slide_packet
+#check External.Chord.WindowWitness.inactive_any
+#check External.Chord.WindowWitness.first_distinct
+#check External.Chord.WindowWitness.parity_bands
+#check External.boundary_parity_bands
+#check External.Chord.WindowWitness.short_rank
+#check External.Chord.joint_of_short_rank
 #check External.Chord.WindowWitness.arc_bound
 #check External.Chord.WindowWitness.two_arcs
 #check External.Chord.WindowWitness.diagonal_rank
