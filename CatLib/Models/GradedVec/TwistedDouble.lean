@@ -11,6 +11,8 @@ public import CatLib.Models.GradedVec.Twist.DoubleTMatrix
 public import CatLib.Models.GradedVec.Twist.DoubleGauss
 public import CatLib.Models.GradedVec.Twist.DoubleSubcategoryClassification
 public import CatLib.Models.GradedVec.Twist.DoubleLagrangian
+public import CatLib.Models.GradedVec.Twist.DoubleLagrangianSubcategories
+public import CatLib.Models.GradedVec.Twist.DoubleEquivalenceCriterion
 public import CatLib.GroupTheory.EtaleEquivariance
 public import CatLib.Models.GradedVec.Twist.EtaleLocalCenter
 public import CatLib.Models.GradedVec.Twist.EtaleFullCenter

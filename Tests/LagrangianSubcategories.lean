@@ -1,0 +1,54 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 01:46:24 +08:00
+-/
+import CatLib.Models.GradedVec.Twist.DoubleLagrangianSubcategories
+import CatLib.Models.GradedVec.Twist.DoubleEquivalenceCriterion
+
+/-! # Lagrangian subcategories and braided tensor equivalences of twisted quantum doubles of finite groups
+
+Deepak Naidu and Dmitri Nikshych, [arXiv:0705.0665v2](https://arxiv.org/abs/0705.0665v2).
+-/
+
+open CatLib CatLib.TwistedGradedVec CatLib.TwistedGradedVec.SubgroupDatum
+
+-- Theorems 1.1 and 1.2. The trivial cocycle is included.
+#print axioms DoubleTriple.Alternating
+#print axioms TwistedDouble.subcategoryClassification
+#print axioms TwistedDouble.subcategoryClassification_centralizer
+#print axioms DoubleTriple.regular_support
+#print axioms twist_on_flux
+#print axioms DoubleTriple.lagrangian_iff
+#print axioms DoubleTriple.lagrangianClassification
+#print axioms TwistedDouble.IsLagrangian
+#print axioms TwistedDouble.isLagrangian_iff_dimension
+#print axioms TwistedDouble.isLagrangian_iff
+#print axioms TwistedDouble.lagrangianClassification
+
+-- Equation (6), then Theorem 1.3. Pass to actual module classes.
+#print axioms IsSubgroupAlgebraCochain.boundary_inv
+#print axioms IsSubgroupAlgebraCochain.commutator_mul
+#print axioms IsSubgroupAlgebraCochain.rescaling_iff_commutator
+#print axioms exists_cochain_of_alternating
+#print axioms SubgroupDatum.pairing_translate
+#print axioms SubgroupDatum.iso_iff_pairing
+#print axioms SubgroupDatum.pairing_invariant_iff
+#print axioms Admissible.triple
+#print axioms Admissible.alternating
+#print axioms Admissible.triple_eq_iff
+#print axioms exists_admissible
+#print axioms SemisimpleModuleModel.HasPointedDual
+#print axioms SemisimpleModuleModel.hasPointedDual_iff
+#print axioms SubgroupDatum.model_pointed_iff
+#print axioms PointedDualClasses.alternatingEquiv
+#print axioms TwistedDouble.pointedDualEquiv
+#print axioms TwistedDouble.pointedDualEquiv_model
+
+-- Theorem 1.4 and Corollary 1.5.
+#print axioms categoricallyMoritaEquivalent_iff_equivalentCenters
+#print axioms TwistedDouble.braided_iff_morita
+#print axioms pointed_dual_iff_scalar
+#print axioms Admissible.dualGroup
+#print axioms Admissible.dualAssociator
+#print axioms TwistedDouble.braided_iff_dual_group
