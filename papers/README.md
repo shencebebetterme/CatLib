@@ -106,6 +106,7 @@ Dates link to the source record when available. They follow the first posting, e
 
 | Year | Authors | Paper | Files |
 | --- | --- | --- | --- |
+| [2009-02-06](https://arxiv.org/abs/0902.1088) | César Galindo | [Clifford theory for tensor categories](P20090206_Galindo_CliffordTheory/) | [Lean](P20090206_Galindo_CliffordTheory/Main.lean) · [Guide](P20090206_Galindo_CliffordTheory/README.md) |
 | 2009 | Pavel Etingof, Dmitri Nikshych and Victor Ostrik, with an appendix by Ehud Meir | [Fusion categories and homotopy theory](P2009_Etingof_Nikshych_Ostrik_FusionCategoriesAndHomotopy/) | [Lean](P2009_Etingof_Nikshych_Ostrik_FusionCategoriesAndHomotopy/Main.lean) · [Guide](../docs/papers/Fusion.md#p30) |
 | 2009 | Shlomo Gelaki, Deepak Naidu and Dmitri Nikshych | [Centers of graded fusion categories](P2009_Gelaki_Naidu_Nikshych_CentersOfGradedFusionCategories/) | [Lean](P2009_Gelaki_Naidu_Nikshych_CentersOfGradedFusionCategories/Main.lean) · [Guide](../docs/papers/Morita.md#p23) |
 | 2009 | Deepak Naidu, Dmitri Nikshych and Sarah Witherspoon | [Fusion subcategories of representation categories of twisted quantum doubles of finite groups](P2009_Naidu_Nikshych_Witherspoon_TwistedQuantumDoubles/) | [Lean](P2009_Naidu_Nikshych_Witherspoon_TwistedQuantumDoubles/Main.lean) · [Guide](../docs/papers/Morita.md#p24) |

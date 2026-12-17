@@ -5,21 +5,56 @@ Created: 2026-12-18 05:16:48 +08:00
 -/
 module
 
-import CatLib.FusionCategory.Grading.CliffordInduction
+import CatLib.FusionCategory.Grading.CliffordComparison
+
+/-! # Clifford theory for tensor categories
+
+César Galindo, [arXiv:0902.1088](https://arxiv.org/abs/0902.1088).
+-/
 
 open CatLib CatLib.FusionGrading
 
+-- Theorem 1.5. The group acts on equivalence classes of submodules.
+#print axioms simpleActionOrbit.minimal_iff
+#print axioms Omega
+#print axioms point_eq
+#print axioms classAction
+#print axioms class_pretransitive
+#print axioms classStabilizer
+#print axioms subgroup_orbit
+#print axioms clifford
+#print axioms cliffordComparison
+
+-- Lemma 3.1. Only finite sums are taken in the product subcategory.
+#print axioms IsStrong
 #print axioms FiniteTensorCategory.invertible_of_rightInverse
 #print axioms strong_iff
 #print axioms IsStrong.faithful
 #print axioms IsStrong.invertible
 #print axioms factor_of_invertible
+
+-- Proposition 4.2 on a simple neutral submodule.
+#print axioms Translates
 #print axioms Translates.total
+#print axioms Translates.action
+#print axioms Translates.dense
+#print axioms SubcategoryAction.pairEvaluations
+#print axioms Translates.product
+#print axioms Translates.product_obj
+#print axioms Translates.slices
+
+-- Corollary 4.3. Translation preserves equivalence of submodules.
 #print axioms orbitAction
 #print axioms translate_eq
 #print axioms orbit_pretransitive
-#print axioms subgroup_orbit
+#print axioms BalancedBifunctor.LeftSlices.compare
+#print axioms Translates.compare
+#print axioms onClasses_eq
+
+-- Proof of Theorem 1.5(2). Induction works for every subgroup
+-- containing the stabilizer of the actual neutral component.
 #print axioms inertia_eq
+#print axioms inertia_le
 #print axioms block_indecomposable
 #print axioms block_linear
 #print axioms internalHom_mem
@@ -27,3 +62,4 @@ open CatLib CatLib.FusionGrading
 #print axioms SubcategoryAction.induction
 #print axioms cliffordInduction
 #print axioms cliffordInduction_obj
+#print axioms cliffordSlices
