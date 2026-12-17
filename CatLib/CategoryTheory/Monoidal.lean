@@ -11,13 +11,16 @@ public import CatLib.CategoryTheory.Monoidal.Centralizer.Closure
 public import CatLib.CategoryTheory.Monoidal.Duality.DualBraiding
 public import CatLib.CategoryTheory.Monoidal.Duality.TensorMates
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
+public import CatLib.CategoryTheory.Monoidal.FrobeniusCartesian
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification
 public import CatLib.CategoryTheory.Monoidal.OddLine
 public import CatLib.CategoryTheory.Monoidal.SchurTransport
 public import CatLib.CategoryTheory.Monoidal.SkeletalBraidedFunctor
 public import CatLib.CategoryTheory.Monoidal.SkeletalCocycleClassification
 public import CatLib.CategoryTheory.Monoidal.SkeletalNormalization
+public import CatLib.CategoryTheory.Monoidal.StringDiagram.Components
 public import CatLib.CategoryTheory.Monoidal.SymmetricPower
 public import CatLib.CategoryTheory.Monoidal.UnitUniqueness
+public import CatLib.CategoryTheory.Monoidal.YangBaxterTransport
 
 /-! # Monoidal coherence, duals and skeletal constructions -/

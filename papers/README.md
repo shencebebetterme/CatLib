@@ -107,6 +107,7 @@ Dates link to the source record when available. They follow the first posting, e
 | Year | Authors | Paper | Files |
 | --- | --- | --- | --- |
 | [2009-11-04](https://arxiv.org/abs/0911.0881) | César Galindo | [Crossed product tensor categories](P20091104_Galindo_CrossedProducts/) | [Lean](P20091104_Galindo_CrossedProducts/Main.lean) · [Guide](P20091104_Galindo_CrossedProducts/README.md) |
+| [2009-04-22](https://arxiv.org/abs/0904.3449) | Micah Blake McCurdy and Ross Street | [What Separable Frobenius Monoidal Functors Preserve](P20090422_McCurdy_Street_FrobeniusInvariance/) | [Lean](P20090422_McCurdy_Street_FrobeniusInvariance/Main.lean) · [Guide](P20090422_McCurdy_Street_FrobeniusInvariance/README.md) |
 | [2009-02-06](https://arxiv.org/abs/0902.1088) | César Galindo | [Clifford theory for tensor categories](P20090206_Galindo_CliffordTheory/) | [Lean](P20090206_Galindo_CliffordTheory/Main.lean) · [Guide](P20090206_Galindo_CliffordTheory/README.md) |
 | 2009 | Pavel Etingof, Dmitri Nikshych and Victor Ostrik, with an appendix by Ehud Meir | [Fusion categories and homotopy theory](P2009_Etingof_Nikshych_Ostrik_FusionCategoriesAndHomotopy/) | [Lean](P2009_Etingof_Nikshych_Ostrik_FusionCategoriesAndHomotopy/Main.lean) · [Guide](../docs/papers/Fusion.md#p30) |
 | 2009 | Shlomo Gelaki, Deepak Naidu and Dmitri Nikshych | [Centers of graded fusion categories](P2009_Gelaki_Naidu_Nikshych_CentersOfGradedFusionCategories/) | [Lean](P2009_Gelaki_Naidu_Nikshych_CentersOfGradedFusionCategories/Main.lean) · [Guide](../docs/papers/Morita.md#p23) |

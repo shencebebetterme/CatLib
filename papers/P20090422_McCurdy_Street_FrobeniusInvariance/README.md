@@ -1,0 +1,24 @@
+# What Separable Frobenius Monoidal Functors Preserve
+
+Micah Blake McCurdy and Ross Street, [arXiv:0904.3449v4](https://arxiv.org/abs/0904.3449v4). [Lean reader](Main.lean) · [axiom audit](../../Tests/FrobeniusInvariance.lean).
+
+## Theorems 3.1 and 3.3
+
+[Typed diagrams](../../CatLib/CategoryTheory/Monoidal/StringDiagram/Syntax.lean) retain parentheses, unit objects and the associators in the overlap moves. A label gives each box a morphism. Preservation equates evaluation after conjugating the labels with conjugation of the evaluated morphism.
+
+The [two criteria](../../CatLib/CategoryTheory/Monoidal/StringDiagram/Components.lean) take a contraction presentation `s.Components n`. A connected piece is assembled by gluing along nonempty words as in Figures 2 and 5. Independent pieces can be placed side by side or joined along an empty seam. The empty diagram has zero pieces. Rebracketing and unit moves are allowed throughout.
+
+* Separable Frobenius invariance holds exactly when `n = 1`. For the converse a functor into natural-number matrices counts two-colorings. Each connected component contributes a factor of two, including components with no free ends. Conjugation of the whole diagram gives exactly two.
+* Frobenius invariance holds exactly when `n = 1` and `s.excess = 0`. Within a connected piece each join of width p contributes p − 1 to the excess, so vanishing means precisely a tree. A second functor detects excess by an integer weight.
+
+The forward proofs work across universes. For the iff statements, testing categories with objects in `Type 1` and homs in `Type` suffices. The input includes the contraction structure. Extracting it from an arbitrary plane embedding or normalizing every raw expression modulo diagram moves remains outside this formalization.
+
+## Yang–Baxter operators
+
+[Corollaries 3.2, 3.6 and 3.7](../../CatLib/CategoryTheory/Monoidal/YangBaxterTransport.lean) follow by evaluating the two overlaps on three wires. The initial two operators require only the Frobenius laws. Separability allows arbitrary suffixes on either side of an equation, hence the braid equation and preservation of weak operators.
+
+[Proposition 3.8](https://arxiv.org/pdf/0904.3449v4#page=11) fails as stated. In sets all idempotents split. On the two-element set take the idempotent and both operators to be the constant map on pairs with value (false, false). All the weak axioms hold, since adjacent resets in either order reset all three bits. Yet this operator is noninvertible.
+
+For any Frobenius monoidal functor into a cartesian monoidal category, the two mixed laws at the middle tensor unit give the two projections of the [tensor comparison followed by the opmonoidal comparison](../../CatLib/CategoryTheory/Monoidal/FrobeniusCartesian.lean). This composite is the identity. Separability supplies the reverse identity. Thus conjugation preserves invertibility. The [checked counterexample](Proposition38.lean) allows an arbitrary isomorphism between the image object and the two-element set.
+
+Corollaries 3.4–3.5 and Propositions 3.9–3.11 on other applications are outside this reader.

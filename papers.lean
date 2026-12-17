@@ -73,6 +73,7 @@ public import papers.P2008_Etingof_Nikshych_Ostrik_WeaklyGroupTheoretical.Main
 public import papers.P2008_Ng_Schauenburg_CongruenceSubgroups.Main
 public import papers.P2008_Ostrik_FormalCodegrees.Main
 public import papers.P20090206_Galindo_CliffordTheory.Main
+public import papers.P20090422_McCurdy_Street_FrobeniusInvariance.Main
 public import papers.P20091104_Galindo_CrossedProducts.Main
 public import papers.P2009_Etingof_Nikshych_Ostrik_FusionCategoriesAndHomotopy.Main
 public import papers.P2009_Gelaki_Naidu_Nikshych_CentersOfGradedFusionCategories.Main
