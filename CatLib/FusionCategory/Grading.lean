@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.Grading.CategoricalBurnside
 public import CatLib.FusionCategory.Grading.CategoricalDimension
 public import CatLib.FusionCategory.Grading.CenterCategoricalDimension
 public import CatLib.FusionCategory.Grading.CentralGrading
+public import CatLib.FusionCategory.Grading.CliffordInduction
 public import CatLib.FusionCategory.Grading.EquivariantExtension
 public import CatLib.FusionCategory.Grading.FaithfulDeequivariantization
 public import CatLib.FusionCategory.Grading.IntrinsicDimension
