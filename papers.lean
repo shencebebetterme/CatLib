@@ -56,6 +56,7 @@ public import papers.P2004_Kirillov_EquivariantModularCategories.Main
 public import papers.P2004_Muger_GaloisExtensions.Main
 public import papers.P2005_Ng_Schauenburg_HigherIndicators.Main
 public import papers.P2005_Willerton_TwistedDrinfeldDouble.Main
+public import papers.P20060408_Bruguieres_Virelizier_HopfMonads.Main
 public import papers.P20060518_Naidu_PointedMorita.Main
 public import papers.P2006_Gelaki_Nikshych_NilpotentFusionCategories.Main
 public import papers.P2006_Joyal_Kock_WeakUnits.Main

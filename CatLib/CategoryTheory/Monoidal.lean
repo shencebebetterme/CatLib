@@ -6,6 +6,7 @@ Created: 2026-12-13 00:04:11 +08:00
 module
 
 public import CatLib.CategoryTheory.Monoidal.ActionEquiv
+public import CatLib.CategoryTheory.Monoidal.Bimonad
 public import CatLib.CategoryTheory.Monoidal.CategoricalGroupClassification
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Closure
 public import CatLib.CategoryTheory.Monoidal.Duality.DualBraiding

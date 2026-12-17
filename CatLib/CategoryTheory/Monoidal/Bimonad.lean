@@ -1,0 +1,12 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 07:56:02 +08:00
+-/
+module
+
+public import CatLib.CategoryTheory.Monoidal.Bimonad.AntiComultiplicative
+public import CatLib.CategoryTheory.Monoidal.Bimonad.HopfEquivalence
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Maschke
+
+/-! # Bimonads, antipodes and Hopf modules -/
