@@ -5,6 +5,7 @@ Created: 2026-12-17 21:18:41 +08:00
 -/
 import CatLib.FusionCategory.Grading.DimensionFields
 import CatLib.Modular.ColumnCharge
+import CatLib.FusionCategory.Witt.DimensionField
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -57,3 +58,26 @@ example [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C) :
 #print axioms FusionCenter.twistProduct_bound
 #print axioms FusionCenter.centralCharge_det
 #print axioms FusionCenter.centralCharge_bound_of_rank
+
+example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ) :
+    Witt.conjugate σ x ∈ Witt.dimensionSubgroup ℂ K ↔ x ∈ Witt.dimensionSubgroup ℂ K :=
+  Witt.conjugate_mem_dimensionSubgroup_iff σ K x
+
+-- Lemmas 3.2–3.3. Connected étale algebras, right modules and local modules.
+#print axioms BasedRingData.fpDim_mem_of_mul_global
+#print axioms fusionFPDim_mem_of_mul_global
+#print axioms etale_fpDim_mem_globalFPField
+#print axioms RightModules.globalFPDim_mem_globalFPField
+#print axioms LocalModules.globalFPDim_mem_globalFPField
+
+-- Lemmas 3.6–3.7 and Proposition 3.8. The Witt field and its subgroups.
+#print axioms Witt.Reduces.fpField_le
+#print axioms Witt.dimensionField_eq
+#print axioms Witt.dimensionField_finite
+#print axioms Witt.dimensionField_le_iff
+#print axioms Witt.dimensionSubgroup
+#print axioms Witt.dimensionSubgroup_mono
+#print axioms Witt.rationalSubgroup_le
+#print axioms Witt.dimensionSubgroup_inf
+#print axioms Witt.conjugate_mem_dimensionSubgroup_iff
+#print axioms Witt.dimensionField_conjugate

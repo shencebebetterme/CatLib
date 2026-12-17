@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Witt.ChargeInvariant
 public import CatLib.FusionCategory.Witt.ChargeObstruction
 public import CatLib.FusionCategory.Witt.ChargeRank
+public import CatLib.FusionCategory.Witt.DimensionField
 public import CatLib.FusionCategory.Witt.Extension
 public import CatLib.FusionCategory.Witt.FermionAnisotropy
 public import CatLib.FusionCategory.Witt.SpinCharge

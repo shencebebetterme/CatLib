@@ -22,6 +22,11 @@ The [column field](../../CatLib/Modular/ColumnField.lean) is finite abelian Galo
 * For every complex modular category, projective symmetry at the vacuum implies that the orders of both ξ and the product of twists divide f(2N).
 * When 3 does not divide the rank, the determinant relation ξ^(4 rank) = (∏ θᵢ)^12 gives the full f(2N)/3 bound without the lift hypothesis.
 
+## Witt classes
+
+* **Lemmas 3.2–3.3.** The [condensation proof](../../CatLib/FusionCategory/Dimension/CondensationField.lean) takes place in the category of right modules. Multiply its global FP dimension by the dimension of the free module on the connected étale algebra A. This gives the ambient global dimension. The unit contribution to the positive sum recovers FPdim(A), so the algebra and module dimensions lie in K₀. The inclusion of local modules gives the remaining field membership. This argument also works for degenerate braidings.
+* **Lemmas 3.6–3.7 and Proposition 3.8.** The [Witt proof](../../CatLib/FusionCategory/Witt/DimensionField.lean) uses CatLib's Witt group over an algebraically closed field of characteristic zero. The intersection of the global FP fields over all representatives is exactly the field of the completely anisotropic representative. This yields an additive subgroup for each intermediate field in ℂ. These subgroups respect inclusions and intersections. Scalar conjugation fixes the field of a class, so it preserves each subgroup in both directions.
+
 ## Remaining scope
 
-The Witt subgroup is outstanding. The quantum group tables and case calculations are outside the selected targets.
+The unrestricted linear symmetry step in §2 remains open here. Super Witt classes, quantum group tables and case calculations are outside the selected targets.
