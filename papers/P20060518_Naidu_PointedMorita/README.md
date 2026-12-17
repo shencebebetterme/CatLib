@@ -12,7 +12,7 @@ $$
 |G| = |U|\, |[H,H]|\, [G:N]\, [N/H:B].
 $$
 
-This uses [the character count](../../CatLib/GroupTheory/CharacterCount.lean) and [Gelaki–Naidu’s extension](../P20070927_Gelaki_Naidu_GroupTheoretical/README.md). The dual is pointed exactly when all three factors after |U| are one. Thus H must be abelian and normal, and every translate must preserve the multiplication cochain up to a coboundary. [The translation test](../../CatLib/FusionCategory/Pointed/ModuleConjugacy.lean) uses the internal endomorphism algebra of the translated regular module.
+This uses [the character count](../../CatLib/GroupTheory/CharacterCount.lean) and [Gelaki–Naidu’s extension](../P20070927_Gelaki_Naidu_GroupTheoretical/README.md). The dual is pointed exactly when all three factors after |U| are one. Thus H must be abelian and normal, and every translate must preserve the multiplication cochain up to a coboundary. [The translation test](../../CatLib/FusionCategory/Pointed/ModuleConjugacy.lean) uses the internal endomorphism algebra of the translated regular module. [Natale’s scalar criterion](../P20160815_Natale_ModuleEquivalence/README.md) now gives a version entirely in group cochains, `pointed_dual_iff_scalar`.
 
 ## Building the partner
 

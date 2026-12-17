@@ -6,6 +6,7 @@ Created: 2026-12-18 01:23:27 +08:00
 module
 
 public import CatLib.FusionCategory.Pointed.MoritaCriterion
+public import CatLib.FusionCategory.Pointed.ConjugateAlgebra
 
 /-! # Categorical Morita equivalence for group-theoretical categories
 
@@ -24,6 +25,7 @@ open CatLib CatLib.TwistedGradedVec CatLib.TwistedGradedVec.SubgroupDatum
 #check SubgroupDatum.translated_cochain
 #check Admissible
 #check pointed_dual_iff
+#check pointed_dual_iff_scalar
 
 -- Corollary 4.3 and Theorem 4.5. Section, crossed product and based ring.
 #check normalizerQuotient

@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-18 01:23:29 +08:00
 -/
 import CatLib.FusionCategory.Pointed.MoritaCriterion
+import CatLib.FusionCategory.Pointed.ConjugateAlgebra
 
 /-! # Categorical Morita equivalence for group-theoretical categories
 
@@ -22,6 +23,7 @@ open CatLib CatLib.TwistedGradedVec CatLib.TwistedGradedVec.SubgroupDatum
 #print axioms SubgroupDatum.translated_cochain
 #print axioms Admissible
 #print axioms pointed_dual_iff
+#print axioms pointed_dual_iff_scalar
 
 -- Corollary 4.3 and Theorem 4.5. Section, crossed product and based ring.
 #print axioms normalizerQuotient
