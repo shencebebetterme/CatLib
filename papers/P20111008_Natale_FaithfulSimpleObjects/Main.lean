@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Grading.TensorOrder
 public import CatLib.FusionCategory.Grading.TambaraYamagamiClassification
+public import CatLib.FusionCategory.Grading.TambaraYamagamiModularization
 
 /-! # Faithful simple objects, orders and gradings of fusion categories
 
@@ -70,3 +71,14 @@ open HasGeneralizedTambaraYamagamiRules
 #check generalizedTambaraYamagami_of_fpDim_sq_two
 #check of_product
 #check iff_pointed_ising
+
+-- Theorem 6.5. Dominant braided images in a nondegenerate target.
+#check TensorConstituents.surjective_of_dominant
+#check of_dominant
+#check invertible_iff_of_occurs
+#check integral_iff_of_dominant
+#check integral_iff_pointed
+#check HasTambaraYamagamiRules.adjoint_eq_pointed
+#check HasTambaraYamagamiRules.pointed_image_symmetric
+#check HasTambaraYamagamiRules.ising_of_not_integral
+#check FusionGrading.braidedIsing_of_four_nonpointed

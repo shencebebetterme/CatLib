@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-17 20:26:49 +08:00
 -/
 import CatLib.FusionCategory.Grading.TambaraYamagamiClassification
+import CatLib.FusionCategory.Grading.TambaraYamagamiModularization
 
 /-! # Generalized Tambara–Yamagami categories as a client -/
 
@@ -41,3 +42,28 @@ example {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] [Fintype (Simple
 #print axioms generalizedTambaraYamagami_of_fpDim_sq_two
 #print axioms of_product
 #print axioms iff_pointed_ising
+
+-- Theorem 6.5. Dominant braided images in a nondegenerate target.
+#print axioms TensorConstituents.surjective_of_dominant
+#print axioms of_dominant
+#print axioms invertible_iff_of_occurs
+#print axioms integral_iff_of_dominant
+#print axioms integral_iff_pointed
+#print axioms HasTambaraYamagamiRules.adjoint_eq_pointed
+#print axioms HasTambaraYamagamiRules.pointed_image_symmetric
+#print axioms HasTambaraYamagamiRules.ising_of_not_integral
+#print axioms FusionGrading.braidedIsing_of_four_nonpointed
+
+-- Compose the intrinsic result with a braided presentation on the Ising model.
+universe v
+open CatLib.TambaraYamagami in
+example {C D : Type*} [CategoryTheory.Category.{v} C] [CategoryTheory.Category.{0} D]
+    [BraidedFusionCategory ℂ C] [BraidedFusionCategory ℂ D]
+    (F : C ⥤ D) [F.Additive] [F.Braided] [F.Faithful]
+    (h : HasTambaraYamagamiRules C) (dom : IsDominant F) (nd : IsMugerNondegenerate D)
+    (ni : ¬ IsIntegralFusion (C := C) ℂ) :
+    ∃ (ε : ℤˣ) (_b : BraidedCategory (TambaraYamagami.Category (cyclicBicharacter 2) (cyclicTau 2 ε))),
+      Nonempty (LinearBraidedEquivalence ℂ
+        (TambaraYamagami.Category (cyclicBicharacter 2) (cyclicTau 2 ε)) D) := by
+  obtain ⟨dim, np⟩ := h.ising_of_not_integral ℂ F dom nd ni
+  exact FusionGrading.braidedIsing_of_four_nonpointed dim np

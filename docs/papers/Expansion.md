@@ -8,7 +8,7 @@ I selected papers for results that other proofs can use, especially recognition 
 
 ## Progress
 
-1. [Natale · partial](../../papers/P20111008_Natale_FaithfulSimpleObjects/README.md) · [Lean](../../papers/P20111008_Natale_FaithfulSimpleObjects/Main.lean). Theorems 2.1, 4.1 and 4.7, Corollary 4.4(i), Proposition 4.8, Lemma 5.4(i) and Theorem 5.5 are checked. Theorem 6.5 remains. Papers 2–52 are queued.
+1. [Natale · main targets checked](../../papers/P20111008_Natale_FaithfulSimpleObjects/README.md) · [Lean](../../papers/P20111008_Natale_FaithfulSimpleObjects/Main.lean). Theorems 2.1, 4.1 and 4.7, Corollary 4.4(i), Proposition 4.8, Lemma 5.4(i) and Theorems 5.5 and 6.5 are checked. The guide specifies the universe and field assumptions and remaining secondary statements. Papers 2–52 are queued.
 
 ## Starting points in Lean
 

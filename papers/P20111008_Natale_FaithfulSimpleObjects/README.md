@@ -25,9 +25,16 @@ The categorical definition of faithfulness uses the full tensor Serre subcategor
 
 Proposition 5.3(iv) in v1 gives rank two on the invertible side. The neutral component already has rank equal to the stabilizer order, which need not be two before imposing nondegeneracy. We use the rank-one assertion on the noninvertible side.
 
+## Modularization
+
+[Theorem 6.5](../../CatLib/FusionCategory/Grading/TambaraYamagamiModularization.lean) takes a dominant additive braided tensor functor into a nondegenerate fusion category in characteristic zero. The theorem concerns the target of a given functor. It does not construct the modularization.
+
+1. Integrality of the source is equivalent to pointedness of the target, even for generalized rules. The [descent argument](../../CatLib/FusionCategory/Grading/TambaraYamagamiImage.lean) and the proof of `integral_iff_of_dominant` work without a braiding.
+2. For ordinary rules and a faithful functor, a nonintegral source gives a nonpointed target of dimension four. Over ℂ, `FusionGrading.braidedIsing_of_four_nonpointed` equips a cyclic order-two model with a braiding and supplies a linear braided equivalence. The [standalone client](../../Tests/GeneralizedTambaraYamagami.lean) composes the two proofs.
+
 ## Remaining coverage
 
-The modularization of braided Tambara–Yamagami categories (Theorem 6.5) remains open here. The reader also leaves out the Hopf algebra applications, prime-power dimension claims, Deligne product lemma and the reformulation using invertible objects in Corollary 4.9.
+The reader covers the main results above. It omits secondary statements including the Hopf algebra applications, prime-power dimension claims, Deligne product lemma, the reformulation in Corollary 4.9, Lemma 5.4(ii) and the explicit description of the modularization functor’s kernel.
 
 ## Check
 

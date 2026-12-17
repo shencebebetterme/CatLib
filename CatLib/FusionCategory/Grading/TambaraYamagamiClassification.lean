@@ -135,4 +135,29 @@ theorem iff_pointed_ising [Fintype (SimpleClass C)] (nd : IsMugerNondegenerate C
     exact of_product (A := S.Category) (D := S.centralizer.Category) pt dim np e
 
 end HasGeneralizedTambaraYamagamiRules
+
+open TambaraYamagami
+
+/-- A braided Ising category admits a braided presentation on one of the
+two Tambara–Yamagami models of the cyclic group of order two. -/
+theorem FusionGrading.braidedIsing_of_four_nonpointed {C : Type*} [CategoryTheory.Category.{0} C]
+    [BraidedFusionCategory ℂ C] (dim : fusionGlobalFPDim (C := C) ℂ = 4)
+    (np : ¬ IsPointedTensorCategory (C := C)) :
+    ∃ (ε : ℤˣ) (_b : BraidedCategory (TambaraYamagami.Category (cyclicBicharacter 2) (cyclicTau 2 ε))),
+      Nonempty (LinearBraidedEquivalence ℂ
+        (TambaraYamagami.Category (cyclicBicharacter 2) (cyclicTau 2 ε)) C) := by
+  let := SimpleClass.fintype ℂ C
+  obtain ⟨ε, E, ⟨m⟩, lin⟩ := FusionGrading.isingEquivalence_of_four_nonpointed dim np
+  let := E.inverseMonoidal
+  let b := BraidedCategory.ofFullyFaithful E.inverse
+  let : E.inverse.Braided := { E.inverseMonoidal with
+    braided := by
+      intro X Y
+      simp +instances [b, BraidedCategory.ofFullyFaithful, BraidedCategory.ofFaithful] }
+  let : E.functor.Additive := Functor.additive_of_preserves_binary_products _
+  exact ⟨ε, b, ⟨{ equiv := E.symm
+                  braided := inferInstanceAs E.inverse.Braided
+                  additive := inferInstanceAs E.inverse.Additive
+                  linear := inferInstanceAs (E.inverse.Linear ℂ) }⟩⟩
+
 end CatLib
