@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-17 22:37:48 +08:00
 -/
 import CatLib.FusionCategory.Grading.DoubleCoset
+import CatLib.FusionCategory.Pointed.DoubleCosetSimples
 import CatLib.FusionCategory.Pointed.InvertibleExtension
 import CatLib.FusionCategory.Pointed.NormalizerMultiplier
 import CatLib.Models.GradedVec.DoubleCosets
@@ -60,6 +61,23 @@ open CatLib.GroupTheoreticalCategory
 #print axioms grading_faithful
 #print axioms GroupTheoreticalCategory.neutral_iff
 #print axioms GroupTheoreticalCategory.nilpotent_iff
+
+-- Theorem 5.1, with the stabilizer multiplier in a normalized basis.
+#print axioms exists_supportedHomBasis
+#print axioms ProjectiveEndBasis.irreducible
+#print axioms ProjectiveEndBasis.iso_of_intertwiner
+#print axioms ProjectiveEndBasis.existsUnique_label
+#print axioms ProjectiveEndBasis.classify_fibers
+#print axioms ProjectiveEndBasis.cocycle
+#print axioms ProjectiveEndBasis.normalized
+#print axioms GradedVec.SubgroupAlgebra.basis_presentation
+#print axioms GradedVec.SubgroupAlgebra.basis_mul
+#print axioms LeftActionModules.exists_stabilizer_basis
+#print axioms freeAt_simple
+#print axioms stabilizerAt_iff
+#print axioms exists_projective_basis
+#print axioms evaluationEquiv
+#print axioms simple_classification
 
 -- Invertible objects in Section 5.
 #print axioms simple_right_tensor

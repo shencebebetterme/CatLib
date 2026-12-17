@@ -6,6 +6,7 @@ Created: 2026-12-17 22:37:46 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.DoubleCoset
+public import CatLib.FusionCategory.Pointed.DoubleCosetSimples
 public import CatLib.FusionCategory.Pointed.InvertibleExtension
 public import CatLib.FusionCategory.Pointed.NormalizerMultiplier
 public import CatLib.Models.GradedVec.DoubleCosets
@@ -66,6 +67,23 @@ open CatLib.GroupTheoreticalCategory
 #check grading_faithful
 #check GroupTheoreticalCategory.neutral_iff
 #check GroupTheoreticalCategory.nilpotent_iff
+
+-- Theorem 5.1, with the stabilizer multiplier in a normalized basis.
+#check exists_supportedHomBasis
+#check ProjectiveEndBasis.irreducible
+#check ProjectiveEndBasis.iso_of_intertwiner
+#check ProjectiveEndBasis.existsUnique_label
+#check ProjectiveEndBasis.classify_fibers
+#check ProjectiveEndBasis.cocycle
+#check ProjectiveEndBasis.normalized
+#check GradedVec.SubgroupAlgebra.basis_presentation
+#check GradedVec.SubgroupAlgebra.basis_mul
+#check LeftActionModules.exists_stabilizer_basis
+#check freeAt_simple
+#check stabilizerAt_iff
+#check exists_projective_basis
+#check evaluationEquiv
+#check simple_classification
 
 -- Invertible objects in Section 5.
 #check simple_right_tensor
