@@ -45,5 +45,7 @@ public import CatLib.Models.GradedVec.Twist.DoubleRepresentationGroup
 public import CatLib.Models.GradedVec.Twist.DoubleSubcategoryOrder
 public import CatLib.Models.GradedVec.Twist.DoubleTransport
 public import CatLib.Models.GradedVec.Twist.LagrangianRealization
+public import CatLib.Models.GradedVec.Twist.ExtensionSequence
+public import CatLib.GroupTheory.SelfDualCriterion
 
 /-! # Concrete tensor categories and low-rank fusion rules -/

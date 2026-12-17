@@ -4,6 +4,8 @@ Authors: Ce Shen
 Created: 2026-12-18 02:57:56 +08:00
 -/
 import CatLib.Models.GradedVec.Twist.LagrangianRealization
+import CatLib.Models.GradedVec.Twist.ExtensionSequence
+import CatLib.GroupTheory.SelfDualCriterion
 
 /-! # Soft cohomology and Lagrangian extensions -/
 
@@ -76,6 +78,30 @@ open CatLib
 #print axioms LagrangianExtension.softEquiv
 #print axioms LagrangianExtension.exact_sequence
 #print axioms LagrangianExtension.braided_center
+
+-- Sections 3.3–3.4. Self-duality, the split kernel and the obstruction.
+#print axioms SectionPairing
+#print axioms SectionPairing.symmetrize
+#print axioms SelfDualExt.IsSelfDual
+#print axioms SelfDualExt.criterion
+#print axioms SelfDualExt.represented
+#print axioms LagrangianExtension.ordinary_eq_iff
+#print axioms LagrangianExtension.ordinary_one_iff
+#print axioms LagrangianExtension.ordinary_product
+#print axioms LagrangianExtension.forget
+#print axioms AbelianThreeCocycle.Laws.sectionHom
+#print axioms LagrangianExtension.split_iff_braiding
+#print axioms AbelianThreeCocycle.forgetBraiding_one_iff
+#print axioms LagrangianExtension.kernelIso
+#print axioms square_root_character
+#print axioms SectionPairing.refinement
+#print axioms SectionPairing.quadratic_refinement
+#print axioms SelfDualExt.obstruction_apply
+#print axioms SelfDualExt.obstruction_surjective
+#print axioms SectionPairing.realize
+#print axioms LagrangianExtension.obstruction_ordinary
+#print axioms LagrangianExtension.range_forget
+#print axioms LagrangianExtension.extension_sequence
 
 -- Appendix A. Cochain descent along an isotropic subgroup.
 #print axioms AbelianThreeCocycle.Representatives.adapted

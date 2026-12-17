@@ -6,6 +6,8 @@ Created: 2026-12-18 02:57:54 +08:00
 module
 
 public import CatLib.Models.GradedVec.Twist.LagrangianRealization
+public import CatLib.Models.GradedVec.Twist.ExtensionSequence
+public import CatLib.GroupTheory.SelfDualCriterion
 
 /-! # Third Cohomology and Fusion Categories
 
@@ -81,6 +83,30 @@ open CatLib
 #check LagrangianExtension.softEquiv
 #check LagrangianExtension.exact_sequence
 #check LagrangianExtension.braided_center
+
+-- Sections 3.3–3.4. Self-duality, the split kernel and the obstruction.
+#check SectionPairing
+#check SectionPairing.symmetrize
+#check SelfDualExt.IsSelfDual
+#check SelfDualExt.criterion
+#check SelfDualExt.represented
+#check LagrangianExtension.ordinary_eq_iff
+#check LagrangianExtension.ordinary_one_iff
+#check LagrangianExtension.ordinary_product
+#check LagrangianExtension.forget
+#check AbelianThreeCocycle.Laws.sectionHom
+#check LagrangianExtension.split_iff_braiding
+#check AbelianThreeCocycle.forgetBraiding_one_iff
+#check LagrangianExtension.kernelIso
+#check square_root_character
+#check SectionPairing.refinement
+#check SectionPairing.quadratic_refinement
+#check SelfDualExt.obstruction_apply
+#check SelfDualExt.obstruction_surjective
+#check SectionPairing.realize
+#check LagrangianExtension.obstruction_ordinary
+#check LagrangianExtension.range_forget
+#check LagrangianExtension.extension_sequence
 
 -- Appendix A. Cochain descent along an isotropic subgroup.
 #check AbelianThreeCocycle.Representatives.adapted
