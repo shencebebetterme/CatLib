@@ -56,16 +56,8 @@ variable {T : Monad C} [IsBimonad T] (M N : T.Algebra)
 def underlying [ExactPairing M N] : ExactPairing M.A N.A where
   coevaluation' := (η_ M N).f
   evaluation' := (ε_ M N).f
-  coevaluation_evaluation' := by
-    have e := congrArg (T.forget.map) (ExactPairing.coevaluation_evaluation M N)
-    change (𝟙 N.A ⊗ₘ (η_ M N).f) ≫ (α_ _ _ _).inv ≫ ((ε_ M N).f ⊗ₘ 𝟙 N.A) =
-      (ρ_ _).hom ≫ (λ_ _).inv at e
-    simpa only [id_tensorHom,tensorHom_id] using e
-  evaluation_coevaluation' := by
-    have e := congrArg (T.forget.map) (ExactPairing.evaluation_coevaluation M N)
-    change ((η_ M N).f ⊗ₘ 𝟙 M.A) ≫ (α_ _ _ _).hom ≫ (𝟙 M.A ⊗ₘ (ε_ M N).f) =
-      (λ_ _).hom ≫ (ρ_ _).inv at e
-    simpa only [id_tensorHom,tensorHom_id] using e
+  coevaluation_evaluation' := congrArg T.forget.map (ExactPairing.coevaluation_evaluation M N)
+  evaluation_coevaluation' := congrArg T.forget.map (ExactPairing.evaluation_coevaluation M N)
 
 theorem ofPairing [ExactPairing M N] :
     let _ := underlying M N
@@ -106,11 +98,6 @@ theorem right_natural [HasRightDual M.A] [HasRightDual N.A]
     (second M h) (inferInstanceAs (ExactPairing M.A (M.Aᘁ))) h)
   let e : HasRightDual N := @HasRightDual.mk _ _ _ N (second N k) (@lift C _ _ T _ N
     (second N k) (inferInstanceAs (ExactPairing N.A (N.Aᘁ))) k)
-  have eq : (fᘁ).f = f.fᘁ := by
-    change (ρ_ (N.Aᘁ)).inv ≫ (𝟙 _ ⊗ₘ η_ M.A (M.Aᘁ)) ≫ (𝟙 _ ⊗ₘ (f.f ⊗ₘ 𝟙 (M.Aᘁ))) ≫
-      (α_ _ _ _).inv ≫ (ε_ N.A (N.Aᘁ) ⊗ₘ 𝟙 _) ≫ (λ_ _).hom = _
-    simp only [id_tensorHom,tensorHom_id,rightAdjointMate]
-  rw [← eq]
   exact (fᘁ).h
 
 theorem left_natural [HasLeftDual M.A] [HasLeftDual N.A]
@@ -121,11 +108,6 @@ theorem left_natural [HasLeftDual M.A] [HasLeftDual N.A]
     M (inferInstanceAs (ExactPairing (ᘁM.A) M.A)) h)
   let e : HasLeftDual N := @HasLeftDual.mk _ _ _ N (first N k) (@lift C _ _ T _ (first N k)
     N (inferInstanceAs (ExactPairing (ᘁN.A) N.A)) k)
-  have eq : (ᘁf).f = ᘁf.f := by
-    change (λ_ (ᘁN.A)).inv ≫ (η_ (ᘁM.A) M.A ⊗ₘ 𝟙 _) ≫ ((𝟙 (ᘁM.A) ⊗ₘ f.f) ⊗ₘ 𝟙 _) ≫
-      (α_ _ _ _).hom ≫ (𝟙 _ ⊗ₘ ε_ (ᘁN.A) N.A) ≫ (ρ_ _).hom = _
-    simp only [id_tensorHom,tensorHom_id,leftAdjointMate]
-  rw [← eq]
   exact (ᘁf).h
 
 end Compatible

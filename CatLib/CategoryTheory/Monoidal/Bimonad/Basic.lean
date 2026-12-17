@@ -30,7 +30,7 @@ class IsBimonad (T : Monad C) extends T.toFunctor.OplaxMonoidal where
   mul_tensor (X Y : C) :
     T.μ.app (X ⊗ Y) ≫ δ X Y =
       T.map (δ X Y) ≫ δ (T.obj X) (T.obj Y) ≫ (T.μ.app X ⊗ₘ T.μ.app Y)
-  mul_one : T.μ.app (𝟙_ C) ≫ η = T.map (η) ≫ η
+  mul_one : T.μ.app (𝟙_ C) ≫ η = T.map η ≫ η
 
 attribute [reassoc] IsBimonad.unit_tensor IsBimonad.mul_tensor
 
@@ -80,8 +80,12 @@ def rightIso (M : T.Algebra) : tensor M (unit T) ≅ M :=
 instance tensorStruct : MonoidalCategoryStruct T.Algebra where
   tensorObj := tensor
   tensorHom := tensorMap
-  whiskerLeft M _ _ f := tensorMap (𝟙 M) f
-  whiskerRight f M := tensorMap f (𝟙 M)
+  whiskerLeft M _ _ f := ⟨M.A ◁ f.f, by
+    have h := (tensorMap (𝟙 M) f).h
+    simpa only [tensorMap,Monad.Algebra.id_f,id_tensorHom] using h⟩
+  whiskerRight f M := ⟨f.f ▷ M.A, by
+    have h := (tensorMap f (𝟙 M)).h
+    simpa only [tensorMap,Monad.Algebra.id_f,tensorHom_id] using h⟩
   tensorUnit := unit T
   associator := associatorIso
   leftUnitor := leftIso
@@ -93,10 +97,10 @@ def inducingData : Monoidal.InducingFunctorData T.forget where
   μIso _ _ := Iso.refl _
   εIso := Iso.refl _
   whiskerLeft_eq M {_ _} f := by
-    change 𝟙 M.A ⊗ₘ f.f = 𝟙 _ ≫ M.A ◁ f.f ≫ 𝟙 _
+    change M.A ◁ f.f = 𝟙 _ ≫ M.A ◁ f.f ≫ 𝟙 _
     simp
   whiskerRight_eq f M := by
-    change f.f ⊗ₘ 𝟙 M.A = 𝟙 _ ≫ f.f ▷ M.A ≫ 𝟙 _
+    change f.f ▷ M.A = 𝟙 _ ≫ f.f ▷ M.A ≫ 𝟙 _
     simp
   tensorHom_eq f g := by
     change f.f ⊗ₘ g.f = 𝟙 _ ≫ (f.f ⊗ₘ g.f) ≫ 𝟙 _

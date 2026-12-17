@@ -92,14 +92,10 @@ def lift (M N : T.Algebra) [ExactPairing M.A N.A] (h : Compatible T.toFunctor M.
   evaluation' := ⟨ε_ M.A N.A,h.ev.trans (Category.assoc _ _ _).symm⟩
   coevaluation_evaluation' := by
     apply T.forget.map_injective
-    change (𝟙 N.A ⊗ₘ η_ M.A N.A) ≫ (α_ _ _ _).inv ≫ (ε_ M.A N.A ⊗ₘ 𝟙 N.A) =
-      (ρ_ _).hom ≫ (λ_ _).inv
-    simp
+    exact ExactPairing.coevaluation_evaluation M.A N.A
   evaluation_coevaluation' := by
     apply T.forget.map_injective
-    change (η_ M.A N.A ⊗ₘ 𝟙 M.A) ≫ (α_ _ _ _).hom ≫ (𝟙 M.A ⊗ₘ ε_ M.A N.A) =
-      (λ_ _).hom ≫ (ρ_ _).inv
-    simp
+    exact ExactPairing.evaluation_coevaluation M.A N.A
 
 end Compatible
 end CatLib.Bimonad
