@@ -11,6 +11,7 @@ public import CatLib.FusionCategory.AlgebraModules
 public import CatLib.FusionCategory.Morita
 public import CatLib.FusionCategory.Condensation
 public import CatLib.FusionCategory.Pointed
+public import CatLib.FusionCategory.Equivariant.Saturation
 public import CatLib.FusionCategory.FibonacciAction
 public import CatLib.FusionCategory.GeneratorInterchange.Extension
 public import CatLib.FusionCategory.Fibonacci.Normalize
