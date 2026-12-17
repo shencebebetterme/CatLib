@@ -10,6 +10,11 @@ Write ρ for the label missing from the subring, κ for the multiplicity of ρ i
 * **Proposition 3.3 and Theorem 3.6.** The [character proof](../../CatLib/FusionRing/NearIntegral/Characters.lean) constructs the second character by changing just the value at ρ to κ − d. Orthogonality gives uniqueness among characters distinct from the Perron character and nonzero at ρ. Conversely the disagreement at a single label forces the complement to be closed under multiplication and duality. These proofs allow noncommutative fusion rings.
 * The [category version](../../CatLib/FusionCategory/NearIntegral/Basic.lean) uses a full fusion subcategory of rank one less than the ambient category over an algebraically closed field. It proves the character criterion on the fusion matrix algebra and shows that the exceptional simple generates. Every other simple occurs in its square.
 
+## Spherical structures and the Müger center
+
+* **Lemma 4.1.** Every complex near-integral fusion category admits a spherical structure and has a pseudo-unitary Galois conjugate. The [proof](../../CatLib/FusionCategory/NearIntegral/Spherical.lean) works in the spherical cover. A [quadratic comparison](../../CatLib/FusionRing/NearIntegral/Quadratic.lean) uses the integral quotient of the global dimensions and bounds on the signed fusion coefficients to identify an automorphism carrying the intrinsic dimension to the FP dimension.
+* **Lemma 4.8 and Proposition 4.9.** The [braiding results](../../CatLib/FusionCategory/NearIntegral/Braiding.lean) test transparency on the single generator ρ. Away from ρ this is equivalent to trivial twist, or intrinsically to equality of Drinfeld and FP dimensions. Every fully faithful braided embedding of a Tannakian fusion category lands in the Müger center. For nonsymmetric braidings the center is itself Tannakian.
+
 ## Remaining scope
 
 The braided characterization is in progress. The general extension of higher-dimensional representations in Proposition 3.4, the complete formal codegree list and the case tables of Section 5 are outside the current reader.

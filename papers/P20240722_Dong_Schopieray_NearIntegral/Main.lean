@@ -5,7 +5,7 @@ Created: 2026-12-17 21:42:24 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.NearIntegral.Basic
+public import CatLib.FusionCategory.NearIntegral.Braiding
 
 /-! # Near-integral fusion
 
@@ -40,3 +40,19 @@ open CatLib
 #check IsNearIntegralAt.square_multiplicity
 #check IsNearIntegralAt.quadratic
 #check IsNearIntegralAt.generator
+
+-- Lemma 4.1.
+#check NearIntegral.conjugate_of_quadratic
+#check IsNearIntegralAt.signed_dimension
+#check IsNearIntegralAt.moves_signed_dimension
+#check IsNearIntegralAt.signed_quadratic
+#check IsNearIntegralAt.conjugate_dimension
+#check IsNearIntegralAt.spherical_and_pseudoUnitary_conjugate
+
+-- Lemma 4.8 and Proposition 4.9.
+#check IsNearIntegralAt.pivotal_dimension
+#check IsNearIntegralAt.transparent_iff_twist
+#check IsNearIntegralAt.transparent_iff_drinfeld
+#check IsNearIntegralAt.exceptional_transparent_iff
+#check IsNearIntegralAt.tannakian_le_center
+#check IsNearIntegralAt.center_tannakian

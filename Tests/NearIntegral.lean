@@ -3,7 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-17 21:42:26 +08:00
 -/
-import CatLib.FusionCategory.NearIntegral.Basic
+import CatLib.FusionCategory.NearIntegral.Braiding
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -43,3 +43,19 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.square_multiplicity
 #print axioms IsNearIntegralAt.quadratic
 #print axioms IsNearIntegralAt.generator
+
+-- Lemma 4.1.
+#print axioms NearIntegral.conjugate_of_quadratic
+#print axioms IsNearIntegralAt.signed_dimension
+#print axioms IsNearIntegralAt.moves_signed_dimension
+#print axioms IsNearIntegralAt.signed_quadratic
+#print axioms IsNearIntegralAt.conjugate_dimension
+#print axioms IsNearIntegralAt.spherical_and_pseudoUnitary_conjugate
+
+-- Lemma 4.8 and Proposition 4.9.
+#print axioms IsNearIntegralAt.pivotal_dimension
+#print axioms IsNearIntegralAt.transparent_iff_twist
+#print axioms IsNearIntegralAt.transparent_iff_drinfeld
+#print axioms IsNearIntegralAt.exceptional_transparent_iff
+#print axioms IsNearIntegralAt.tannakian_le_center
+#print axioms IsNearIntegralAt.center_tannakian
