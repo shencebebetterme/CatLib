@@ -59,6 +59,7 @@ Dates link to the source record when available. They follow the first posting, e
 
 | Year | Authors | Paper | Files |
 | --- | --- | --- | --- |
+| [2020-01-03](https://arxiv.org/abs/2001.00785) | Zhiqiang Yu | [Pre-modular fusion categories of small global dimensions](P20200103_Yu_SmallGlobalDimensions/) | [Lean](P20200103_Yu_SmallGlobalDimensions/Main.lean) · [Guide](P20200103_Yu_SmallGlobalDimensions/README.md) |
 | 2019 | Sebastian Burciu and Sonia Natale | [Fusion rules of equivariantizations of fusion categories](P2019_Burciu_Natale_FusionRulesOfEquivariantizations/) | [Lean](P2019_Burciu_Natale_FusionRulesOfEquivariantizations/Main.lean) · [Guide](../docs/papers/Symmetry.md#p61) |
 | 2019 | Pavel Etingof and Victor Ostrik | [On semisimplification of tensor categories](P2019_Etingof_Ostrik_Semisimplification/) | [Lean](P2019_Etingof_Ostrik_Semisimplification/Main.lean) · [Guide](../docs/papers/Foundations.md#p49) |
 | 2019 | Azat M. Gainutdinov, Jonas Haferkamp and Christoph Schweigert | [Davydov–Yetter cohomology, comonads and Ocneanu rigidity](P2019_Gainutdinov_Haferkamp_Schweigert_DavydovYetterCohomology/) | [Lean](P2019_Gainutdinov_Haferkamp_Schweigert_DavydovYetterCohomology/Main.lean) · [Guide](../docs/papers/Fusion.md#p34) |

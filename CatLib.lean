@@ -37,6 +37,7 @@ public import CatLib.FusionCategory
 public import CatLib.FusionCategory.Braided
 public import CatLib.FusionCategory.Center
 public import CatLib.FusionCategory.Dimension
+public import CatLib.FusionCategory.Dimension.DominantGlobalIndex
 public import CatLib.FusionCategory.Finiteness
 public import CatLib.FusionCategory.Frobenius
 public import CatLib.FusionCategory.Grading

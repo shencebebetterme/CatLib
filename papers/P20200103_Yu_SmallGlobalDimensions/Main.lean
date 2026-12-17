@@ -1,0 +1,32 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-17 21:05:04 +08:00
+-/
+module
+
+public import CatLib.FusionCategory.Dimension.DominantGlobalIndex
+
+/-! # Pre-modular fusion categories of small global dimensions
+
+Zhiqiang Yu, [arXiv:2001.00785v2](https://arxiv.org/abs/2001.00785v2).
+This reader covers the general Lagrange theorem and its functorial
+consequence. See the [guide](README.md).
+-/
+
+open CatLib
+
+-- Theorem 3.1. Spherical transfer, descent and fully faithful functors.
+#check ClosedSimpleClasses.restrictedTransfer_comp
+#check ClosedSimpleClasses.restrictedTransfer_square
+#check ClosedSimpleClasses.restrictedTransfer_trace
+#check ClosedSimpleClasses.restrictedCodegree_quotient
+#check ClosedSimpleClasses.pivotalIndex_isIntegral
+#check ClosedSimpleClasses.globalIndex_isIntegral
+#check ClosedSimpleClasses.categoricalIndex_isIntegral
+#check ClosedSimpleClasses.intrinsicIndex_isIntegral
+#check globalLagrange
+
+-- Corollary 3.3. Dualization and invariance under center equivalence.
+#check HaveEquivalentCenters.globalDimension
+#check IsDominant.globalIndex_isIntegral

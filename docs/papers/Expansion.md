@@ -9,7 +9,8 @@ I selected papers for results that other proofs can use, especially recognition 
 ## Progress
 
 1. [Natale · main targets checked](../../papers/P20111008_Natale_FaithfulSimpleObjects/README.md) · [Lean](../../papers/P20111008_Natale_FaithfulSimpleObjects/Main.lean). Theorems 2.1, 4.1 and 4.7, Corollary 4.4(i), Proposition 4.8, Lemma 5.4(i) and Theorems 5.5 and 6.5 are checked. The guide specifies the universe and field assumptions and remaining secondary statements.
-2. [Burciu · main targets checked](../../papers/P20150316_Burciu_BrauerTheorem/README.md) · [Lean](../../papers/P20150316_Burciu_BrauerTheorem/Main.lean). Theorem 3.9 for simple constituents, Proposition 3.14, Theorems 4.1 and 4.2 for faithful simples, and Corollary 4.4 are checked. Papers 3–52 are queued.
+2. [Burciu · main targets checked](../../papers/P20150316_Burciu_BrauerTheorem/README.md) · [Lean](../../papers/P20150316_Burciu_BrauerTheorem/Main.lean). Theorem 3.9 for simple constituents, Proposition 3.14, Theorems 4.1 and 4.2 for faithful simples, and Corollary 4.4 are checked.
+3. [Yu · general targets checked](../../papers/P20200103_Yu_SmallGlobalDimensions/README.md) · [Lean](../../papers/P20200103_Yu_SmallGlobalDimensions/Main.lean). Theorem 3.1 and Corollary 3.3 are checked over ℂ. Papers 4–52 are queued.
 
 ## Starting points in Lean
 
