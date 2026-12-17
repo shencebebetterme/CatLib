@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Pointed.SubgroupModules
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
 public import CatLib.FusionCategory.Pointed.TwistedDoubleModules
+public import CatLib.FusionCategory.Pointed.MoritaCriterion
 public import CatLib.FusionCategory.Pointed.NormalizerHom
 public import CatLib.FusionCategory.Pointed.InvertibleExtension
 public import CatLib.FusionCategory.Pointed.NormalizerMultiplier
