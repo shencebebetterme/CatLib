@@ -10,6 +10,8 @@ public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Pointed.SubgroupModules
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
 public import CatLib.FusionCategory.Pointed.NormalizerHom
+public import CatLib.FusionCategory.Pointed.InvertibleExtension
+public import CatLib.FusionCategory.Pointed.NormalizerMultiplier
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 

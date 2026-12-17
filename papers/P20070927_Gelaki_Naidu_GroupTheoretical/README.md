@@ -22,4 +22,12 @@ The neutral simples are precisely those supported on H. The resulting nilpotence
 
 ## Invertibles
 
-For a simple bimodule, [invertibility](../../CatLib/FusionCategory/Pointed/BimoduleInvertible.lean) is equivalent to simplicity as a right module. Equivalently its fibres have rank one throughout a single normalizer coset and vanish elsewhere. The [homomorphism to N_G(H)/H](../../CatLib/FusionCategory/Pointed/NormalizerHom.lean) has kernel exactly the invertibles with nonzero identity fibre. The projective stabilizer correspondence in Theorem 5.1, the character kernel and explicit crossed product in Theorem 5.2, and Section 6 remain open.
+For a simple bimodule, [invertibility](../../CatLib/FusionCategory/Pointed/BimoduleInvertible.lean) is equivalent to simplicity as a right module. Equivalently its fibres have rank one throughout a single normalizer coset and vanish elsewhere. The [homomorphism to N_G(H)/H](../../CatLib/FusionCategory/Pointed/NormalizerHom.lean) has kernel exactly the invertibles with nonzero identity fibre.
+
+Theorem 5.2 is checked in intrinsic coordinates.
+
+* The [kernel](../../CatLib/FusionCategory/Pointed/CharacterKernel.lean) is Hom(H, kˣ). [Twisting the regular left action](../../CatLib/TensorCategory/Module/RegularTwist.lean) realizes its elements. Every graded endomorphism of the subgroup algebra [comes from a unique character](../../CatLib/Models/GradedVec/Twist/SubgroupCharacters.lean).
+* A normalizer coset belongs to the image K precisely when its free right line admits a [commuting left action](../../CatLib/FusionCategory/Pointed/NormalizerAction.lean). The [internal end of this line](../../CatLib/FusionCategory/Pointed/NormalizerMultiplier.lean) gives a cochain φ on H. Membership in K is equivalent to φ differing from ψ by a coboundary.
+* With any section σ of the map onto K, [the crossed product isomorphism](../../CatLib/FusionCategory/Pointed/InvertibleExtension.lean) sends (χ, g) to the character twist times σ(g). Its action is induced by conjugation on the kernel. Its cocycle is determined by σ(g)σ(h)σ(gh)⁻¹. The isomorphism uses the actual group of units of the category's skeleton.
+
+The comparison with the paper's specific scalar formulas (5)–(7), the full projective stabilizer correspondence in Theorem 5.1 and Section 6 remain open.

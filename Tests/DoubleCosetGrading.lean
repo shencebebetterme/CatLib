@@ -4,7 +4,8 @@ Authors: Ce Shen
 Created: 2026-12-17 22:37:48 +08:00
 -/
 import CatLib.FusionCategory.Grading.DoubleCoset
-import CatLib.FusionCategory.Pointed.NormalizerHom
+import CatLib.FusionCategory.Pointed.InvertibleExtension
+import CatLib.FusionCategory.Pointed.NormalizerMultiplier
 import CatLib.Models.GradedVec.DoubleCosets
 
 /-! # Double-coset series and full products -/
@@ -71,3 +72,21 @@ open CatLib.GroupTheoreticalCategory
 #print axioms normalizerHom
 #print axioms normalizerHom_eq
 #print axioms mem_kernel_iff
+
+-- Characters, translated multipliers, and Theorem 5.2.
+#print axioms Bimodule.exists_regularTwist
+#print axioms Bimodule.regularTwist_comp
+#print axioms GradedVec.SubgroupAlgebra.characterEnd_comp
+#print axioms GradedVec.SubgroupAlgebra.characterEnd_bijective
+#print axioms characterHom_injective
+#print axioms character_range_eq_ker
+#print axioms invertibleExtension
+#print axioms simple_of_simple_right
+#print axioms normalizerHom_range_iff
+#print axioms translated_stabilizer
+#print axioms exists_translated_multiplier
+#print axioms ExtensionH2.quotientAction
+#print axioms ExtensionH2.hasQuotientAction
+#print axioms ExtensionH2.crossedEquiv
+#print axioms invertibleCrossedEquiv
+#print axioms invertibleCrossedEquiv_apply

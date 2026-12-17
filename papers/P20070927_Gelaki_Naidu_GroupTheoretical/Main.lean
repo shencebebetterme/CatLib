@@ -6,7 +6,8 @@ Created: 2026-12-17 22:37:46 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.DoubleCoset
-public import CatLib.FusionCategory.Pointed.NormalizerHom
+public import CatLib.FusionCategory.Pointed.InvertibleExtension
+public import CatLib.FusionCategory.Pointed.NormalizerMultiplier
 public import CatLib.Models.GradedVec.DoubleCosets
 
 /-! # Some properties of group-theoretical categories
@@ -77,3 +78,21 @@ open CatLib.GroupTheoreticalCategory
 #check normalizerHom
 #check normalizerHom_eq
 #check mem_kernel_iff
+
+-- Characters, translated multipliers, and Theorem 5.2.
+#check Bimodule.exists_regularTwist
+#check Bimodule.regularTwist_comp
+#check GradedVec.SubgroupAlgebra.characterEnd_comp
+#check GradedVec.SubgroupAlgebra.characterEnd_bijective
+#check characterHom_injective
+#check character_range_eq_ker
+#check invertibleExtension
+#check simple_of_simple_right
+#check normalizerHom_range_iff
+#check translated_stabilizer
+#check exists_translated_multiplier
+#check ExtensionH2.quotientAction
+#check ExtensionH2.hasQuotientAction
+#check ExtensionH2.crossedEquiv
+#check invertibleCrossedEquiv
+#check invertibleCrossedEquiv_apply
