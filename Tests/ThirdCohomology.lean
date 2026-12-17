@@ -6,6 +6,8 @@ Created: 2026-12-18 02:57:56 +08:00
 import CatLib.Models.GradedVec.Twist.LagrangianRealization
 import CatLib.Models.GradedVec.Twist.ExtensionSequence
 import CatLib.GroupTheory.SelfDualCriterion
+import CatLib.GroupTheory.QuotientAssociatorFormula
+import papers.P20170407_Davydov_Simmons_ThirdCohomology.Formula24
 
 /-! # Soft cohomology and Lagrangian extensions -/
 
@@ -110,3 +112,21 @@ open CatLib
 #print axioms AbelianThreeCocycle.QuotientTwist.soft
 #print axioms AbelianThreeCocycle.QuotientTwist.descend_gauge
 #print axioms AbelianThreeCocycle.QuotientTwist.unique
+
+-- Theorem A.1.4. Test (24) on a split metric extension, then use the corrected formula.
+#print axioms DavydovSimmons.exampleExtension
+#print axioms DavydovSimmons.section_spec
+#print axioms DavydovSimmons.section_one
+#print axioms DavydovSimmons.laws
+#print axioms DavydovSimmons.normalized
+#print axioms DavydovSimmons.sign
+#print axioms DavydovSimmons.crossing_units
+#print axioms DavydovSimmons.printed_hexagons
+#print axioms DavydovSimmons.trivial_on_kernel
+#print axioms DavydovSimmons.pentagon_values
+#print axioms DavydovSimmons.not_cocycle
+#print axioms AbelianThreeCocycle.QuotientTwist.Multiplication
+#print axioms AbelianThreeCocycle.QuotientTwist.exists_gauge
+#print axioms AbelianThreeCocycle.QuotientTwist.sectionFormula
+#print axioms AbelianThreeCocycle.QuotientTwist.formula_class
+#print axioms AbelianThreeCocycle.QuotientTwist.formula_cocycle

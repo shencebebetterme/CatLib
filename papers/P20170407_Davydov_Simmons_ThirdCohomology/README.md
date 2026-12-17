@@ -26,4 +26,21 @@ Write D for the character group of B. With B as the marked quotient, [SelfDualCr
 * Lemma 3.4.4. [SplitExtension](../../CatLib/Models/GradedVec/Twist/SplitExtension.lean) and [ExtensionSequence](../../CatLib/Models/GradedVec/Twist/ExtensionSequence.lean) identify the kernel with quadratic forms on B modulo diagonals of bicharacters. An ordinary splitting pulls the descended braiding back to B. Conversely a braiding gives a multiplicative section into the central lines.
 * Theorem 3.4.7. The checked exact sequence uses this presentation of the kernel and the character group of B[2] for the cokernel. For an element x of order dividing two, square a lift and evaluate the resulting character at x. [ExtensionObstruction](../../CatLib/GroupTheory/ExtensionObstruction.lean) checks independence of the chosen section. [ExtensionRefinement](../../CatLib/GroupTheory/ExtensionRefinement.lean) constructs a metric refinement when this character is trivial. [ObstructionSurjective](../../CatLib/GroupTheory/ObstructionSurjective.lean) lifts each character of B[2] through a cyclic image. These are pointwise statements for finite abelian groups. The comparison of polynomial functors, including the auxiliary Tate cohomology description of the cokernel, is outside this proof.
 
-The identification with the category of right modules in Theorem A.1.4 and the specific scalar expression (24) remain open.
+## The pentagon test for Appendix A
+
+[Formula24.lean](Formula24.lean) checks a **counterexample to (24) as printed** in [arXiv v2, p. 26](https://arxiv.org/pdf/1704.02401v2#page=26). It concerns the formula for arbitrary section and basis choices. The classification and both of the group sequences above use independent proofs.
+
+Take $B=C_2\times C_2$ with basis $x,y$, and $E=B\times B$ with projection to the first factor. Fix an identification $D:B\simeq\widehat B$. Start with crossing $c_0(a,b)=D(a_2)(b_1)$, and change basis by a cochain equal to $-1$ on $((x,0),(0,x))$ and $1$ elsewhere. The associator takes values in the signs, so inversion does not change it. Lean verifies normalization, both hexagons, the two equations printed after (8), the metric extension and the trivial multiplication cochain on the kernel. Use the section $s(a)=(a,0)$ except for $s(x+y)=(x+y,x)$.
+
+At $(x,x,y,y)$, the two factors on one side of the pentagon for (24) are $1,1$. On the other side they are $1,-1,1$. Thus the displayed expression does not always define a cocycle.
+
+### A verified expression
+
+[QuotientAssociatorFormula](../../CatLib/GroupTheory/QuotientAssociatorFormula.lean) uses CatLib’s forward associator $\omega$ and multiplication $\eta$ with $\delta\eta=\omega^{-1}$ on the kernel. Write $s_x=s(x)$, $r=s_{x+y+z}$ and $\gamma(x,y)=s_x+s_y-s_{x+y}$. Put $u=\gamma(x,y)$, $v=\gamma(y,z)$, $w=\gamma(x+y,z)$ and $t=\gamma(x,y+z)$. The formula in this convention is
+
+$
+\frac{\omega(s_x,s_y,s_z)\,\omega(r,t,v)\,c(s_{x+y}+s_z,u)\,\eta(t,v)}
+{\omega(s_x,s_{y+z},v)\,\omega(u,s_{x+y},s_z)\,\omega(r,w,u)\,c(s_{x+y},u)\,\eta(w,u)}.
+$
+
+The two reassociations at $r$ contribute the ratio $\omega(r,t,v)/\omega(r,w,u)$. The proof chooses a gauge $j$ matching the prescribed kernel multiplication and computes the discrepancy from the descended cocycle as the coboundary of $j(s_x,s_y)/j(s_{x+y},\gamma(x,y))$. This proves the pentagon and identifies the class for any section. The right-module identification in Theorem A.1.4 remains open.

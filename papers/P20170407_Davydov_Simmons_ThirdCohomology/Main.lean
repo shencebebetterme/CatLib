@@ -8,6 +8,8 @@ module
 public import CatLib.Models.GradedVec.Twist.LagrangianRealization
 public import CatLib.Models.GradedVec.Twist.ExtensionSequence
 public import CatLib.GroupTheory.SelfDualCriterion
+public import CatLib.GroupTheory.QuotientAssociatorFormula
+public import papers.P20170407_Davydov_Simmons_ThirdCohomology.Formula24
 
 /-! # Third Cohomology and Fusion Categories
 
@@ -115,3 +117,21 @@ open CatLib
 #check AbelianThreeCocycle.QuotientTwist.soft
 #check AbelianThreeCocycle.QuotientTwist.descend_gauge
 #check AbelianThreeCocycle.QuotientTwist.unique
+
+-- Theorem A.1.4. Test (24) on a split metric extension, then use the corrected formula.
+#check DavydovSimmons.exampleExtension
+#check DavydovSimmons.section_spec
+#check DavydovSimmons.section_one
+#check DavydovSimmons.laws
+#check DavydovSimmons.normalized
+#check DavydovSimmons.sign
+#check DavydovSimmons.crossing_units
+#check DavydovSimmons.printed_hexagons
+#check DavydovSimmons.trivial_on_kernel
+#check DavydovSimmons.pentagon_values
+#check DavydovSimmons.not_cocycle
+#check AbelianThreeCocycle.QuotientTwist.Multiplication
+#check AbelianThreeCocycle.QuotientTwist.exists_gauge
+#check AbelianThreeCocycle.QuotientTwist.sectionFormula
+#check AbelianThreeCocycle.QuotientTwist.formula_class
+#check AbelianThreeCocycle.QuotientTwist.formula_cocycle
