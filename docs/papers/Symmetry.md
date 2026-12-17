@@ -33,7 +33,7 @@ flowchart TD
 
 **Example 2.1 and the construction in §3.** For a finite group and an algebraically closed field, choose a simple `i` in a semisimple indecomposable linear module category over `Vec_G^ω`. Its stabilizer `H` supports the internal endomorphism algebra. [`exists_twistedSubgroupModuleEquivalence`](../../CatLib/FusionCategory/Pointed/StabilizerMultiplier.lean) produces a cochain and a module equivalence with right modules for `k_ψ[H]`. CatLib's associator convention gives `dψ = (ω|H)⁻¹`. The converse [semisimplicity and indecomposability](../../CatLib/FusionCategory/Pointed/SubgroupModules.lean) and the [coset parametrization of simples](../../CatLib/FusionCategory/Pointed/ModuleCosets.lean) make this model useful for calculations.
 
-In characteristic zero [`exists_bimodulePresentation`](../../CatLib/FusionCategory/Pointed/GroupTheoreticalPresentation.lean) realizes any group-theoretical fusion category as the corresponding bimodule category. The full equivalence relation on cochains and the classification over the double by pairs on `G × G` in Theorem 3.2 remain separate.
+In characteristic zero [`exists_bimodulePresentation`](../../CatLib/FusionCategory/Pointed/GroupTheoreticalPresentation.lean) realizes any group-theoretical fusion category as the corresponding bimodule category. The [extended reader](../../papers/P2006_Ostrik_DrinfeldDoubleModules/README.md) proves the twisted conjugacy criterion and Theorem 3.2, classifying indecomposable modules over the double by subgroup data on `G × G`.
 
 <a id="p59"></a>
 ### 59 · Simon Willerton, [The twisted Drinfeld double of a finite group via gerbes and finite groupoids](https://arxiv.org/abs/math/0503266v1) (2005)

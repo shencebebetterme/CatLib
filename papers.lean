@@ -39,7 +39,6 @@ public import papers.P2001_Kirillov_Ostrik_McKayCorrespondence.Main
 public import papers.P2001_Muger_QuantumDouble.Main
 public import papers.P2001_Ostrik_ModuleCategories.Main
 public import papers.P2001_Schauenburg_MonoidalCenterAndBimodules.Main
-public import papers.P20020214_Ostrik_TwistedDoubleModules.Main
 public import papers.P2002_Etingof_Nikshych_Ostrik_OnFusionCategories.Main
 public import papers.P2002_Etingof_VafaTheorem.Main
 public import papers.P2002_Muger_StructureOfModularCategories.Main

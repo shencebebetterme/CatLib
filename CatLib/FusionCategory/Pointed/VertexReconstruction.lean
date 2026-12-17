@@ -31,10 +31,10 @@ local notation "L" => basis hη
 local notation "T" => TwistedGradedVec η hη
 
 section
-variable (F : C ⥤ TwistedGradedVec η hη) [F.Monoidal] [F.Additive] [F.Linear k]
+variable (F : C ⥤ TwistedGradedVec η hη) [F.Monoidal] [F.Linear k]
     (i : ∀ a, F.obj (X a) ≅ basis hη a)
 
-omit [F.Additive] [F.Linear k] in
+omit [F.Linear k] in
 include i in
 private theorem vertex_factor (a b : G) :
     ∃ j : kˣ, mapVertex F (i a) (i b) (i (a*b)) (v a b rfl).hom =
