@@ -5,7 +5,7 @@ Created: 2026-12-18 02:57:54 +08:00
 -/
 module
 
-public import CatLib.Models.GradedVec.Twist.PointedCenter
+public import CatLib.Models.GradedVec.Twist.LagrangianRealization
 
 /-! # Third Cohomology and Fusion Categories
 
@@ -48,3 +48,44 @@ open CatLib
 #check ScalarH3.alternation_surjective
 #check ScalarH3.mem_soft_iff_pointed
 #check ScalarH3.quotientEquiv
+
+-- Section 3.1. Self-crossing, quadratic forms and the trace theorem.
+#check AbelianThreeCocycle.Laws.preMetricForm
+#check AbelianThreeCocycle.traceEquiv
+#check AbelianThreeCocycle.braided_equivalent_iff_isometry
+#check CentralLine.self_scalar
+
+-- Section 3.2. The kernel is marked by the dual of B.
+#check LagrangianExtension
+#check LagrangianExtension.Equivalent
+#check LagrangianExtension.card_ker
+#check LagrangianExtension.kernelEquiv
+#check LagrangianExtension.mark
+#check LagrangianExtension.mark_injective
+#check LagrangianExtension.mark_range
+#check LagrangianExtension.mark_value
+#check LagrangianExtension.mem_fiber_iff
+#check LagrangianExtension.contraction_kernel
+#check CentralLine.combine_mul
+#check CentralLine.combine_surjective
+#check LagrangianExtension.contraction
+
+-- Corollary 3.2.3. The two constructions are inverse on marked classes.
+#check CentralLine.metric
+#check CentralLine.extension
+#check CentralLine.realizes
+#check LagrangianExtension.exists_twist
+#check LagrangianExtension.invariant_eq
+#check LagrangianExtension.equivalent_extension
+#check LagrangianExtension.invariant_iff
+#check LagrangianExtension.softEquiv
+#check LagrangianExtension.exact_sequence
+#check LagrangianExtension.braided_center
+
+-- Appendix A. Cochain descent along an isotropic subgroup.
+#check AbelianThreeCocycle.Representatives.adapted
+#check AbelianThreeCocycle.QuotientTwist
+#check AbelianThreeCocycle.QuotientTwist.exists_of_isotropic
+#check AbelianThreeCocycle.QuotientTwist.soft
+#check AbelianThreeCocycle.QuotientTwist.descend_gauge
+#check AbelianThreeCocycle.QuotientTwist.unique

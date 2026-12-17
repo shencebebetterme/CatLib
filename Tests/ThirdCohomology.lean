@@ -3,12 +3,9 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-18 02:57:56 +08:00
 -/
-import CatLib.Models.GradedVec.Twist.PointedCenter
+import CatLib.Models.GradedVec.Twist.LagrangianRealization
 
-/-! # Third Cohomology and Fusion Categories
-
-Alexei Davydov and Darren Simmons, [arXiv:1704.02401v2](https://arxiv.org/abs/1704.02401v2).
--/
+/-! # Soft cohomology and Lagrangian extensions -/
 
 open CatLib
 
@@ -46,3 +43,44 @@ open CatLib
 #print axioms ScalarH3.alternation_surjective
 #print axioms ScalarH3.mem_soft_iff_pointed
 #print axioms ScalarH3.quotientEquiv
+
+-- Section 3.1. Self-crossing, quadratic forms and the trace theorem.
+#print axioms AbelianThreeCocycle.Laws.preMetricForm
+#print axioms AbelianThreeCocycle.traceEquiv
+#print axioms AbelianThreeCocycle.braided_equivalent_iff_isometry
+#print axioms CentralLine.self_scalar
+
+-- Section 3.2. The kernel is marked by the dual of B.
+#print axioms LagrangianExtension
+#print axioms LagrangianExtension.Equivalent
+#print axioms LagrangianExtension.card_ker
+#print axioms LagrangianExtension.kernelEquiv
+#print axioms LagrangianExtension.mark
+#print axioms LagrangianExtension.mark_injective
+#print axioms LagrangianExtension.mark_range
+#print axioms LagrangianExtension.mark_value
+#print axioms LagrangianExtension.mem_fiber_iff
+#print axioms LagrangianExtension.contraction_kernel
+#print axioms CentralLine.combine_mul
+#print axioms CentralLine.combine_surjective
+#print axioms LagrangianExtension.contraction
+
+-- Corollary 3.2.3. The two constructions are inverse on marked classes.
+#print axioms CentralLine.metric
+#print axioms CentralLine.extension
+#print axioms CentralLine.realizes
+#print axioms LagrangianExtension.exists_twist
+#print axioms LagrangianExtension.invariant_eq
+#print axioms LagrangianExtension.equivalent_extension
+#print axioms LagrangianExtension.invariant_iff
+#print axioms LagrangianExtension.softEquiv
+#print axioms LagrangianExtension.exact_sequence
+#print axioms LagrangianExtension.braided_center
+
+-- Appendix A. Cochain descent along an isotropic subgroup.
+#print axioms AbelianThreeCocycle.Representatives.adapted
+#print axioms AbelianThreeCocycle.QuotientTwist
+#print axioms AbelianThreeCocycle.QuotientTwist.exists_of_isotropic
+#print axioms AbelianThreeCocycle.QuotientTwist.soft
+#print axioms AbelianThreeCocycle.QuotientTwist.descend_gauge
+#print axioms AbelianThreeCocycle.QuotientTwist.unique
