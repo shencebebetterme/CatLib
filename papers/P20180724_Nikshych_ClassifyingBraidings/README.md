@@ -15,4 +15,10 @@ Over an algebraically closed field of characteristic zero, [the equivalence](../
 * [Transversality](../../CatLib/FusionCategory/Center/Transversality.lean) is the equality of Hom multiplicities into the induced unit and into the tensor unit. It is equivalent to fullness of the restricted forgetful functor by adjunction and rigidity. The [simple test](../../CatLib/FusionCategory/Center/TransverseSimples.lean) requires vanishing on all nonunit simples of S.
 * Full faithfulness and the dimension equality give essential surjectivity. [A full tensor section](../../CatLib/FusionCategory/Center/BraidingSection.lean) gives a unique crossing on each object. Its two hexagons come from the individual half-braidings and tensor closure. The two inverse identities are part of the equivalence.
 
-The nondegenerate specialization in Section 4 remains open.
+## Theorem 4.1
+
+For a fixed nondegenerate braiding, [the classification](../../CatLib/FusionCategory/Center/ClassifyingBraidings.lean) identifies all braidings with pairs of graded subcategories which generate C, have pointed intersection and induce an isomorphism from the simples of their intersection to the grading group. Each parameter is recorded by its support of pairs. Theorem 2.2 supplies the canonical grading data and accounts for relabelling.
+
+The [combined degree](../../CatLib/FusionRing/Grading/Diagonal.lean) multiplies the two degrees. Lean checks bijectivity and multiplicativity on every constituent. Injectivity gives pointedness and is equivalent to [transversality on simple pairs](../../CatLib/FusionCategory/Center/NondegenerateLabels.lean). Given generation, surjectivity lets us [match degrees](../../CatLib/FusionRing/Grading/MatchedProducts.lean) by inserting a simple and its dual into a tensor product. This gives the required dimension by [full faithfulness and coverage](../../CatLib/FusionCategory/Center/TransverseCover.lean).
+
+For Remark 4.2, `matched_braiding` computes the crossing of a matched pair against any object of C, with the reverse crossing on the second factor. The remaining applications in Sections 4 and 5 are outside this reader.

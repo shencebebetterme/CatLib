@@ -3,7 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-17 23:49:11 +08:00
 -/
-import CatLib.FusionCategory.Center.TransverseSimples
+import CatLib.FusionCategory.Center.ClassifyingBraidings
 import CatLib.FusionCategory.Deligne.Goursat
 
 /-! # Classifying braidings on fusion categories
@@ -43,3 +43,20 @@ open CatLib CatLib.FusionCenter
 #print axioms braidingSection
 #print axioms imageSubcategory_property
 #print axioms braidingEquiv
+
+-- Theorem 4.1 and the crossing on a matched pair (Remark 4.2).
+#print axioms Subgrading.combined_mul
+#print axioms Subgrading.injective_iff
+#print axioms Subgrading.pointed_intersection
+#print axioms Subgrading.matched_iff
+#print axioms transverse_dimension_iff
+#print axioms centerPairs
+#print axioms transversal_pairs
+#print axioms dimension_pairs
+#print axioms spans_iff_join
+#print axioms common_pointed
+#print axioms braidingData_iff
+#print axioms braidingData_congr
+#print axioms support_valid
+#print axioms nondegenerateBraidingEquiv
+#print axioms matched_braiding

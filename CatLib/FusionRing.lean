@@ -24,6 +24,7 @@ public import CatLib.FusionRing.Dimension.SmallDimensions
 public import CatLib.FusionRing.Grading.AdjointComponents
 public import CatLib.FusionRing.Grading.DoubleCosetQuotient
 public import CatLib.FusionRing.Grading.FiberProductUnique
+public import CatLib.FusionRing.Grading.MatchedProducts
 public import CatLib.FusionRing.Grading.Generators
 public import CatLib.FusionRing.Grading.ImprimitivityIndex
 public import CatLib.FusionRing.Grading.IndexTwoGrading
