@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:40:21 +08:00
+-/
 module
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.InverseDual

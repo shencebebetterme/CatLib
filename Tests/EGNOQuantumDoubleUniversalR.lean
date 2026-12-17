@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 01:29:20 +08:00
+-/
 import CatLib.HopfAlgebra.QuantumDouble.UniversalRUniqueness
 import CatLib.HopfAlgebra.QuantumDouble.UniversalRFactorizable
 

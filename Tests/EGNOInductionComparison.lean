@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 23:52:16 +08:00
+-/
 import CatLib.TensorCategory.Center.CanonicalComparison
 import CatLib.TensorCategory.Center.InductionDimension
 

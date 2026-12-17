@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 19:26:36 +08:00
+-/
 module
 
 import CatLib.TensorCategory.Tannaka.SuperTensor

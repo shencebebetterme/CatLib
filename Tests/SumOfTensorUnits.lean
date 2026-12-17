@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 17:44:49 +08:00
+-/
 import CatLib.CategoryTheory.Monoidal.SumOfUnits
 
 /-! Preservation and reflection of sums of the unit in additive monoidal categories. -/

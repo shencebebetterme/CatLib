@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 03:42:27 +08:00
+-/
 import CatLib.FusionCategory.GoodReduction.Dimension
 
 /-! # Good and bad primes for rigid coefficient models -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-09 20:31:44 +08:00
+-/
 import CatLib.FusionCategory.Center.RelativeAdjunction
 
 noncomputable section

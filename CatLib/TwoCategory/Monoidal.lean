@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 23:25:11 +08:00
+-/
 module
 
 public import CatLib.TwoCategory.Monoidal.Pentagon

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:37:44 +08:00
+-/
 import CatLib.RepresentationTheory.Chevalley
 
 /-! Specializations of the complete reducibility results for EGNO 4.12.1. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:27:22 +08:00
+-/
 import CatLib.HopfAlgebra.Generation.Pointed
 
 /-! EGNO 5.11.9 for a pointed Hopf algebra, with no characteristic or dimension bound. -/

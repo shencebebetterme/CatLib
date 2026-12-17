@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 03:58:26 +08:00
+-/
 module
 
 public import CatLib.CategoryTheory.Abelian.Finite

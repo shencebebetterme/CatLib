@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-09 20:47:25 +08:00
+-/
 module
 
 public import CatLib.FusionCategory.Dimension.Subcategory

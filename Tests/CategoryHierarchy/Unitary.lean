@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-08 08:44:35 +08:00
+-/
 import CatLib.TensorCategory.Unitary.PseudoUnitary
 
 open CategoryTheory CategoryTheory.MonoidalCategory CatLib

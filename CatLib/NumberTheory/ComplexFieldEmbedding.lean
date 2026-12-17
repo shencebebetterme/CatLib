@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 03:56:49 +08:00
+-/
 module
 
 public import Mathlib.FieldTheory.IsAlgClosed.Classification

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 20:23:51 +08:00
+-/
 import CatLib.Models.TambaraYamagami.Classification
 
 /-! Check classification without importing categorical realization or complex analysis. -/

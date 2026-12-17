@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 23:59:09 +08:00
+-/
 import CatLib.TensorCategory.Center.RelativeRigid
 
 /-! General duality used by the relative-center proof of EGNO 7.17.6. -/

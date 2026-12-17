@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 22:37:00 +08:00
+-/
 import CatLib.Models.FiniteGroupRepresentations.ModuleClassification
 
 /-! EGNO 7.12.20, with no assumption on the characteristic or on global finiteness of M. -/

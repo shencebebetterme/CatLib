@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 02:33:23 +08:00
+-/
 module
 
 public import CatLib.HopfAlgebra.Quantum.DrinfeldRegularModel

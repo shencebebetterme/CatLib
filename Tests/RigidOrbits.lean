@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 11:28:44 +08:00
+-/
 import CatLib.AlgebraicGeometry.RigidOrbits
 
 /-! Standalone client for the infinitesimal criterion for an actual group action. -/

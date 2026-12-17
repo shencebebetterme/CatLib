@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 17:04:39 +08:00
+-/
 import CatLib.Modular.WZW.Fusion
 
 /-! # Categorical consequences of the WZW Hopf-link formula -/

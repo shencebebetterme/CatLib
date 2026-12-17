@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-08 08:43:30 +08:00
+-/
 import CatLib.TensorCategory.Ribbon.Hierarchy
 
 /-! Different local pivots on the same fusion category, and the pivot selected by a ribbon. -/

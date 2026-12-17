@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 19:25:25 +08:00
+-/
 import CatLib.TwoCategory.Local.TrivialComponent
 
 /-! A rank-one component and the effect of an unpointed biequivalence. -/

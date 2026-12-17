@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-06 18:39:49 +08:00
+-/
 module
 
 public import books.Etingof_Tensor_Categories.Reading.Chapter01  -- Abelian categories

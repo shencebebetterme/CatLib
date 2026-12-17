@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:28:59 +08:00
+-/
 import CatLib.TensorCategory.Reconstruction.MonoidalComparison
 
 open CategoryTheory CatLib CatLib.FiberEnd

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:27:06 +08:00
+-/
 import CatLib.TensorCategory.Reconstruction.Quasi.Associator
 
 /-! The associator is a unit without a monoidal or normalization assumption. -/

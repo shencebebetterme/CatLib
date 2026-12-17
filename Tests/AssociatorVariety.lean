@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 11:30:22 +08:00
+-/
 import CatLib.FusionCategory.Deformation.AssociatorOrbit
 import CatLib.FusionCategory.Deformation.AssociatorEquivalence
 import CatLib.FusionCategory.Deformation.AssociatorFiniteness

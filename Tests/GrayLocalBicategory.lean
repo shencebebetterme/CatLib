@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 19:06:28 +08:00
+-/
 import CatLib.TwoCategory.Local.Gray.Bicategory
 
 /-! Checks on the two strict module bicategories and the two forgetful 2-functors. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-13 18:07:00 +08:00
+-/
 import CatLib.LieTheory.PerfectSpecialLinear
 import CatLib.LieTheory.HighestWeight.IntegrablePart
 import Mathlib.Basic.Real.Basic

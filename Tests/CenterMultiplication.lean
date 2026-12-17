@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 14:04:21 +08:00
+-/
 import CatLib.FusionCategory.Morita.CenterMultiplication
 
 /-! # Center transport and multiplication of invertible bimodule classes -/

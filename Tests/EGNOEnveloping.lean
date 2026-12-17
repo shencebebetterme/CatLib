@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:54:22 +08:00
+-/
 import CatLib.HopfAlgebra.Enveloping
 
 /-! Checks for the enveloping Hopf algebra and its generating subspace. -/

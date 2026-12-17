@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 20:56:15 +08:00
+-/
 import CatLib.Modular.WZW.TypeBReverse
 import CatLib.Modular.WZW.TypeBRotation
 import CatLib.Modular.WZW.TypeBVectorClosure

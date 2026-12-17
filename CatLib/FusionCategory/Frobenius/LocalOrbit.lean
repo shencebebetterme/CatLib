@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 14:26:45 +08:00
+-/
 module
 
 public import CatLib.FusionCategory.Frobenius.LocalInternalEnd

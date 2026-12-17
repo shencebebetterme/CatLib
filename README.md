@@ -169,7 +169,7 @@ Each paper reader follows the source’s numbering and links its results to reus
 | [*Pivotal and Spherical Structures on Fusion Categories*](papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/README.md) | Explicit examples of a nonpivotal fusion category and a pivotal one admitting no spherical structure. |
 | [*The Morita Class of the Fibonacci Hecke Category of Type A₃*](papers/P20261212_He_Liu_Palcoux_FibonacciHeckeA3/README.md) | Main classification and equivalence results under the stated realization hypotheses. |
 | [*Frobenius Divisibility for Fusion Categories and Their Module Categories*](papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/README.md) | Unconditional braided and pointed cases. The general reduction uses four geometric inputs. |
-| [EGNO mathematical audit](books/Etingof_Tensor_Categories/Coverage.md) | Two further corrections. The finite-dimensional classification in [Proposition 8.11.2](books/Etingof_Tensor_Categories/Reading/Chapter08.lean#L764) needs fiber compatibility. [Lemma 8.22.1](books/Etingof_Tensor_Categories/Reading/Chapter08.lean#L1307) requires a nonzero object. |
+| [EGNO mathematical audit](books/Etingof_Tensor_Categories/Coverage.md) | Two further corrections. The finite-dimensional classification in [Proposition 8.11.2](books/Etingof_Tensor_Categories/Reading/Chapter08.lean#L769) needs fiber compatibility. [Lemma 8.22.1](books/Etingof_Tensor_Categories/Reading/Chapter08.lean#L1312) requires a nonzero object. |
 
 [Browse all papers](papers/README.md) · [Follow a research question](docs/papers/README.md)
 

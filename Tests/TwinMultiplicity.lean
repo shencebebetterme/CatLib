@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 17:18:30 +08:00
+-/
 import CatLib.Models.GradedVec.Twist.TwinMultiplicity
 
 /-! Standalone clients for Proposition II.7 of arXiv:2605.31602v2. -/

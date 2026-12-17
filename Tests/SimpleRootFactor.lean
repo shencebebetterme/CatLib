@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 17:56:04 +08:00
+-/
 import CatLib.HopfAlgebra.Quantum.SimpleRootFactor
 
 /-! # Simple-root operators on specialized representations -/

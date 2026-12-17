@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 00:11:30 +08:00
+-/
 import CatLib.FusionCategory.Witt.Positive
 
 /-! # Clients for positive twists, Gauss sums and central charge -/

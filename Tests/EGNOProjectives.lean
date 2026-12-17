@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 14:57:27 +08:00
+-/
 import CatLib.TensorCategory.ProjectiveActions
 
 /-! # EGNO 6.1.1 and 6.1.2 with the book's hypotheses -/

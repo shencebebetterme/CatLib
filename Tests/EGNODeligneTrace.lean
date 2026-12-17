@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 18:59:45 +08:00
+-/
 import CatLib.RepresentationTheory.SpechtMultiplicity
 import CatLib.RepresentationTheory.PartitionDiagram.DimensionSpecialize
 import CatLib.RepresentationTheory.PartitionDiagram.CategoricalTrace

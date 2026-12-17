@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-16 16:15:37 +08:00
+-/
 module
 
 public import CatLib.FusionCategory.ModularHeight.Modules

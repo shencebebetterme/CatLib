@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 14:32:32 +08:00
+-/
 import CatLib.FusionCategory.Grading.ComponentCenterLift
 
 /-! A faithful grading gives an actual braided action and has `O₃ = 0`. -/

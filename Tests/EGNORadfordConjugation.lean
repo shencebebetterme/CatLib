@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 00:40:05 +08:00
+-/
 import CatLib.TensorCategory.Distinguished.RadfordConjugation
 import CatLib.TensorCategory.Distinguished.RadfordPower
 

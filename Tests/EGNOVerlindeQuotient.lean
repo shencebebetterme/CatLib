@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 20:32:37 +08:00
+-/
 import CatLib.Models.VerlindeTwo.QuotientPaths
 
 open CatLib.VerlindeTwo CatLib.VerlindeTwo.Summand CategoryTheory

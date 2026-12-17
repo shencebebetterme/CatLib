@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-13 21:04:49 +08:00
+-/
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal

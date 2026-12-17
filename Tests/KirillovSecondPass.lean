@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-13 19:20:42 +08:00
+-/
 import CatLib.LieTheory.EnvelopingAlgebra.PrincipalSymbol
 import CatLib.LieTheory.HighestWeight.WeightReflection
 import CatLib.LieTheory.HighestWeight.FiniteIntegrable

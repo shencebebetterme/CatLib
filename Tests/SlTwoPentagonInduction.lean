@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 21:08:51 +08:00
+-/
 import CatLib.Models.SlTwo.GeneratorPentagon
 import CatLib.Models.SlTwo.RacahPentagonFactors
 import CatLib.Models.SlTwo.LevelOne

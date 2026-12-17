@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 02:47:25 +08:00
+-/
 import CatLib.FusionCategory.Finiteness.Pointed
 import CatLib.FusionCategory.Finiteness.PointedFunctors
 

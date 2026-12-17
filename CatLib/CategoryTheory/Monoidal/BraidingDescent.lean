@@ -1,4 +1,9 @@
 /-
+CatLib adaptation
+Authors: Ce Shen
+Created: 2026-12-10 00:19:22 +08:00
+-/
+/-
 Copyright (c) 2020 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kim Morrison

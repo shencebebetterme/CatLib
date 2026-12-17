@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:38:59 +08:00
+-/
 import CatLib.TensorCategory.Reconstruction.Quasi.Comparison
 
 open CategoryTheory CatLib CatLib.FiberEnd

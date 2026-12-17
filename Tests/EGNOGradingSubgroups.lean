@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:44:09 +08:00
+-/
 import CatLib.FusionRing.Grading.Subgroups
 
 /-! EGNO 4.14.7 on the basis labels, without finite-rank assumptions. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 14:00:35 +08:00
+-/
 import CatLib.FusionCategory.Symmetric.Separability
 
 /-! # From an explicit duality to a proper connected étale algebra -/

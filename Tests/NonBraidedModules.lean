@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 17:36:12 +08:00
+-/
 import CatLib.FusionCategory.AlgebraModules
 
 /-! # Client tests for right modules over arbitrary internal algebras

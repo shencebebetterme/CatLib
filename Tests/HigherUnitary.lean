@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 21:11:39 +08:00
+-/
 import CatLib.TwoCategory.StateSum.Unitary.Braided
 import CatLib.TwoCategory.StateSum.Unitary.Sewing
 import CatLib.Models.Fibonacci.UnitaryModular

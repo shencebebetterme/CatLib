@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 00:54:13 +08:00
+-/
 import CatLib.CategoryTheory.Semisimple.IdempotentFunctor
 
 /-! # A client of the semisimple envelope

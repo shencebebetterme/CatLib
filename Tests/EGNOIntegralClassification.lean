@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:04:36 +08:00
+-/
 import CatLib.TensorCategory.IntegralFiber.Classification
 
 /-! EGNO 6.1.14–15. Both inverse laws use plain linear monoidal equivalence. -/

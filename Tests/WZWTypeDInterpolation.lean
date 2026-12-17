@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 20:41:17 +08:00
+-/
 import CatLib.Modular.WZW.TypeDKernelSpan
 import CatLib.Modular.WZW.TypeDKernelShift
 import CatLib.Modular.WZW.TypeDInterpolation

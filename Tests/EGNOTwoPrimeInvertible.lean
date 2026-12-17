@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 06:02:02 +08:00
+-/
 import CatLib.FusionCategory.Dimension.TwoPrimeInvertible
 
 #print axioms CatLib.exists_invertible_of_symmetric_character

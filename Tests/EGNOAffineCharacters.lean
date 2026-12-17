@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 21:06:50 +08:00
+-/
 import CatLib.GroupTheory.RadicalCentralizer
 import CatLib.RepresentationTheory.Projective.AffineRestriction
 

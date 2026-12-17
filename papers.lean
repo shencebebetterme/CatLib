@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-07 02:24:09 +08:00
+-/
 module
 
 public import papers.P1960_Watts_AdditiveFunctors.Main

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:12:10 +08:00
+-/
 import CatLib.CategoryTheory.Abelian.UnitExtensionsSemisimple
 
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits CatLib

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:45:38 +08:00
+-/
 import CatLib.TensorCategory.QuantumTraceLaws
 
 /-! # EGNO 4.7.3 for arbitrary maps, without a pivotal structure -/

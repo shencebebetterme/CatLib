@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 17:27:24 +08:00
+-/
 import CatLib.HopfAlgebra.PointedCoradical
 
 /-! The first two stages of a pointed coalgebra, without a dimension bound. -/

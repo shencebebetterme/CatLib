@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 12:32:14 +08:00
+-/
 import CatLib.NumberTheory.SUnitProduct
 
 /-! # Normalized local weights for finite products of units -/

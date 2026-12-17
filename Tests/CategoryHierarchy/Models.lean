@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-08 08:32:45 +08:00
+-/
 import CatLib.Models.RankThree.Realizations
 import CatLib.Models.RankTwo.Realizations
 import CatLib.Models.GradedVec.TwistedFusion

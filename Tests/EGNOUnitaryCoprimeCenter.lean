@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 22:27:14 +08:00
+-/
 import CatLib.GroupTheory.UnitaryCoprimeCenter
 
 /-! The special unitary center in the small ranks used for EGNO 7.12.23. -/

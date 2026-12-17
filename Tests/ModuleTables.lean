@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 11:49:20 +08:00
+-/
 import CatLib.FusionCategory.Finiteness.ModuleTables
 
 /-! # Clients of the action-table bound and its categorical realization -/

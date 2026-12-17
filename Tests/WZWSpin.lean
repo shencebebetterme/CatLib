@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:06:41 +08:00
+-/
 import CatLib.Modular.WZW.Spin
 
 /-! # Spin-square realizations in every rank B -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 19:00:34 +08:00
+-/
 import CatLib.TwoCategory.Local.TwoVect.Sums
 
 /-! Testing the lifted sum with the original 1-cells as legs. -/

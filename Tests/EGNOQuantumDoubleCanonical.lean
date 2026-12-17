@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 23:11:06 +08:00
+-/
 import CatLib.HopfAlgebra.QuantumDouble.Canonical
 
 /-! EGNO 7.14.3–4. Check the two antipode conventions and both inverse formulas. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 04:05:21 +08:00
+-/
 import CatLib.HopfAlgebra.LarsonRadfordInvolutive
 
 open CatLib HopfAlgebra IntegralPairing

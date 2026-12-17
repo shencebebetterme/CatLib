@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:23:14 +08:00
+-/
 import CatLib.HopfAlgebra.Generation.Length
 
 /-! Regression tests for the coefficient criterion in EGNO 5.11.9. -/

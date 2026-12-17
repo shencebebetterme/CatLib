@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 13:32:57 +08:00
+-/
 module
 
 public import Mathlib.RingTheory.Binomial

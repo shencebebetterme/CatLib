@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:41:41 +08:00
+-/
 import CatLib.HopfAlgebra.FiniteModuleRep.TensorCategory
 
 /-! EGNO 5.3.7. Only the last two examples use finiteness of the algebra. -/

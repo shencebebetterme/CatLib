@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:10:36 +08:00
+-/
 import CatLib.HopfAlgebra.Quantum.SL2.Uniqueness
 
 /-! EGNO 5.6.2 and Exercise 5.6.3, on the actual quotient algebra. -/

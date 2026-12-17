@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 01:31:59 +08:00
+-/
 import CatLib.CategoryTheory.Linear.ChosenInverse
 
 /-! The inverse functor remembers prescribed labels, including on zero objects. -/

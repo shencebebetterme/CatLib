@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 13:50:37 +08:00
+-/
 import CatLib.FusionCategory.Morita.CenterTranslation
 
 /-! # The ENO center comparison on an arbitrary invertible bimodule -/

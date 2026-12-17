@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 09:09:52 +08:00
+-/
 module
 
 public import CatLib.FusionCategory.Center.UnderlyingModules

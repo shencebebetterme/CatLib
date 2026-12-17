@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:53:18 +08:00
+-/
 import CatLib.TensorCategory.DominantEquivalence
 
 /-! # EGNO 6.3.4 without semisimplicity or a specified adjoint -/

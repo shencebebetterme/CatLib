@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 05:58:45 +08:00
+-/
 import CatLib.TensorCategory.Crossed.RecoverCrossing
 
 open CategoryTheory CatLib

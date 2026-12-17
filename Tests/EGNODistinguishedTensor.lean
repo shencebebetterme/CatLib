@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:16:38 +08:00
+-/
 import CatLib.TensorCategory.Distinguished.DoubleDual
 
 /-! EGNO 6.4.2–3, checked with independently chosen projective covers. -/

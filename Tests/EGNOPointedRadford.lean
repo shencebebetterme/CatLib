@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 04:29:00 +08:00
+-/
 import CatLib.HopfAlgebra.Radford.PointedGrading
 
 open CatLib CatLib.RadfordBiproduct Coalgebra

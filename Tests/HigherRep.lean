@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 19:43:29 +08:00
+-/
 import CatLib.TwoCategory.Pointed.Rep.Actions
 import CatLib.TwoCategory.Pointed.Rep.Morita
 import CatLib.TwoCategory.Pointed.Rep.Recover

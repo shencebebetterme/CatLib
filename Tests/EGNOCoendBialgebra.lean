@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:44:50 +08:00
+-/
 import CatLib.TensorCategory.CoendReconstruction.Bialgebra
 
 open CategoryTheory Limits MonoidalCategory Module CatLib CatLib.MatrixCoefficient

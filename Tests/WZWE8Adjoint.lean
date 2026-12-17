@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:39:07 +08:00
+-/
 import CatLib.Modular.WZW.E8Contraction
 
 /-! # The adjoint module, its paired highest tensor and the A₇ contraction -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 17:15:06 +08:00
+-/
 import CatLib.CategoryTheory.Abelian.TensorAdjunction
 
 open CategoryTheory CatLib.FiniteEilenbergWatts

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:25:27 +08:00
+-/
 import CatLib.TensorCategory.Module.LinearActionEquiv
 
 /-! EGNO 7.3.3, including both inverse laws and the exactness assertion in the footnote. -/

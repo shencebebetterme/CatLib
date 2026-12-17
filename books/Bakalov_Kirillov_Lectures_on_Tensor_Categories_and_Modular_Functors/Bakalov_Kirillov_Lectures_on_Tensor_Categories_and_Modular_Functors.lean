@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-06 22:45:57 +08:00
+-/
 module
 
 public import books.Bakalov_Kirillov_Lectures_on_Tensor_Categories_and_Modular_Functors.Reading.Introduction  -- Introduction

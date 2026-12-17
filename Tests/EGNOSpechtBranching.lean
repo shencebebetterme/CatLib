@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 18:47:05 +08:00
+-/
 import CatLib.RepresentationTheory.SpechtPadded
 import CatLib.RepresentationTheory.SpechtOccurrence
 

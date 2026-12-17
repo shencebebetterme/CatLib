@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 13:43:18 +08:00
+-/
 import CatLib.FusionCategory.Morita.CentralAction
 
 /-! # Center transport on equivalence classes of invertible bimodules -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 23:44:51 +08:00
+-/
 import CatLib.FusionCategory.Witt.Product
 
 /-! # Concrete products and categorical representatives for arbitrary Witt classes -/

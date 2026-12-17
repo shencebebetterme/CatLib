@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 14:36:53 +08:00
+-/
 import CatLib.FusionCategory.Grading.RealizeComparisons
 
 /-! # Prescribing the multiplication isomorphisms on the center -/

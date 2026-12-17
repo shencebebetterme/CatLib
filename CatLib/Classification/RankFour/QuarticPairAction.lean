@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-07 21:09:39 +08:00
+-/
 module
 
 public import CatLib.NumberTheory.QuarticPairing

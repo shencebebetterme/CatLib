@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 20:33:22 +08:00
+-/
 import CatLib.Models.SlTwo.LevelOne
 import CatLib.Models.SlTwo.LevelTwoCategory
 import CatLib.Models.SlTwo.Unitary

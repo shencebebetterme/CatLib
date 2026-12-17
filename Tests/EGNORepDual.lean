@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:35:05 +08:00
+-/
 import CatLib.HopfAlgebra.FiniteModuleRep.Dual
 
 /-! EGNO 5.3.7(i). Mathlib's right dual is the book's left dual.

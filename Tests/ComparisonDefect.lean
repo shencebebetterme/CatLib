@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:32:08 +08:00
+-/
 import CatLib.TensorCategory.Extension.ComparisonDefect
 
 /-! # Reflecting scalar pentagons and comparing fourth obstructions -/

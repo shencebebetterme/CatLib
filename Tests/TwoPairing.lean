@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 18:01:08 +08:00
+-/
 import CatLib.TwoCategory.Pairing.Fourier
 import CatLib.TwoCategory.Pairing.Coherence
 

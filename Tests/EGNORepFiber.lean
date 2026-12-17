@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:22:48 +08:00
+-/
 import CatLib.HopfAlgebra.FiniteModuleRep.Fiber
 
 /-! EGNO 5.2.3. The underlying algebra and the exact faithful vector-space functor. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 21:33:26 +08:00
+-/
 import CatLib.Modular.WZW.TypeE8Linkage
 
 /-! # Shifted linkage and the adjoint products of E₈ -/

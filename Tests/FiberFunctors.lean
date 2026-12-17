@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 12:17:52 +08:00
+-/
 import CatLib.FusionCategory.Finiteness.FiberFunctors
 
 /-! # Fiber functors with values in the ambient category of modules -/

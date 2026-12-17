@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-07 23:40:01 +08:00
+-/
 module
 
 public import Mathlib.Analysis.Real.Sqrt

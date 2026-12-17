@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 23:31:10 +08:00
+-/
 import CatLib.Models.FiniteGroupRepresentations.RegularAlgebra
 
 /-! # The regular algebra and its torsor map in finite representations

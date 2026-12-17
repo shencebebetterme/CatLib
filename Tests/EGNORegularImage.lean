@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:45:51 +08:00
+-/
 import CatLib.TensorCategory.RegularImage
 
 /-! Regression checks for EGNO 6.1.16 and 6.2.1 in the generality of the book.

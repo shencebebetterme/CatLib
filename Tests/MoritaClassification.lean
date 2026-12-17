@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-15 11:54:19 +08:00
+-/
 import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Main
 
 /-! Regression checks for the He, Liu and Palcoux reader. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 21:41:30 +08:00
+-/
 module
 
 public import CatLib.RepresentationTheory.Projective.OrbitProduct

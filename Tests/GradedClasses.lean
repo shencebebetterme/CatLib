@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:33:18 +08:00
+-/
 import CatLib.FusionCategory.Grading.GradedClasses
 
 /-! The classification permits different ambient and neutral fusion categories. -/

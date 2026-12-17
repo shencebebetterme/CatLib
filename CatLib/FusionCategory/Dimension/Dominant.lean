@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 08:34:53 +08:00
+-/
 module
 
 public import CatLib.FusionCategory.Dimension.Epimorphism

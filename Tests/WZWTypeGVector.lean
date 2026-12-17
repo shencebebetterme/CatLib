@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 21:03:11 +08:00
+-/
 import CatLib.Modular.WZW.TypeGFusion
 import CatLib.Modular.WZW.TypeGReverse
 

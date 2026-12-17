@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:41:04 +08:00
+-/
 import CatLib.Modular.WZW.RibbonAmbient
 
 /-! # Ribbon ambient categories and highest weight labels -/

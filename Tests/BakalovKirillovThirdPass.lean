@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-13 20:08:12 +08:00
+-/
 import CatLib.LieTheory.KZCurvature
 import CatLib.LieTheory.HighestWeight.ClebschGordan
 import CatLib.HopfAlgebra.Quantum.WeylVectorPivot

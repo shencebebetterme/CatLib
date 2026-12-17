@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 17:19:05 +08:00
+-/
 import CatLib.TwoCategory.Morita.Ordered.External
 
 /-! Regression checks for ordered pseudofunctors and their higher morphisms. -/

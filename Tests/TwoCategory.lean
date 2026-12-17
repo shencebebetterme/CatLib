@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 16:05:38 +08:00
+-/
 import CatLib.TwoCategory.Components
 import CatLib.TwoCategory.Single
 import CatLib.TwoCategory.Sums

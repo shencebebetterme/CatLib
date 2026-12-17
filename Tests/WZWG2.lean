@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:23:11 +08:00
+-/
 import CatLib.Modular.WZW.G2Realizable
 
 /-! # The short and long fundamental modules at G₂ WZW parameters -/

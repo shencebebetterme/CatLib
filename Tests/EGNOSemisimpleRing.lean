@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:07:47 +08:00
+-/
 import CatLib.TensorCategory.Semisimple.GrothendieckRing
 
 /-! # EGNO 4.9.1, including the infinite-rank case -/

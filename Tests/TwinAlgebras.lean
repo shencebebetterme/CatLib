@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 17:25:04 +08:00
+-/
 import CatLib.Models.GradedVec.Twist.TwinSubLagrangian
 import CatLib.Models.GradedVec.Twist.TwinMaximality
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 00:12:01 +08:00
+-/
 import CatLib.TensorCategory.Module.BlockMoritaUnit
 
 /-! The unit of the translation equivalence in EGNO 7.17.5. -/

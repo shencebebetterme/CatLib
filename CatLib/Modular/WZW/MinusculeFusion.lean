@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:05:45 +08:00
+-/
 module
 
 public import CatLib.Modular.WZW.MinusculeCharacter

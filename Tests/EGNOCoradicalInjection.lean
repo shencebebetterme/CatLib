@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 17:05:48 +08:00
+-/
 import CatLib.HopfAlgebra.CoradicalInjection
 
 /-! EGNO 1.13.8, including the algebraic argument and the unrestricted

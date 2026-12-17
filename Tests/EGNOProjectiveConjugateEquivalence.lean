@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 22:44:29 +08:00
+-/
 import CatLib.RepresentationTheory.Projective.ConjugateEquivalence
 
 /-! EGNO 7.12.24. Conjugation and a coboundary do not change the module category. -/

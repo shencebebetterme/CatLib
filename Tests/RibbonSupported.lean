@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:52:20 +08:00
+-/
 import CatLib.TensorCategory.Ribbon.Supported
 
 /-! # Fusion categories on finite support inside a semisimple ribbon category -/

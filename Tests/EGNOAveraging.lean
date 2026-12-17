@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 03:20:30 +08:00
+-/
 import CatLib.FusionCategory.SubcategoryAveraging
 
 open CategoryTheory MonoidalCategory CatLib CatLib.ClosedSimpleClasses

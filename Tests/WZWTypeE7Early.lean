@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 21:32:42 +08:00
+-/
 import CatLib.Modular.WZW.TypeE7Early
 
 open CatLib.WZW TypeE7 DynkinType CategoryTheory MonoidalCategory Limits

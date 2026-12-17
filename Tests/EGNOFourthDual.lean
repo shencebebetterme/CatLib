@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:31:43 +08:00
+-/
 import CatLib.FusionCategory.Dimension.TotalPositivity
 import CatLib.FusionCategory.Sphericalization.CanonicalCover
 import CatLib.FusionCategory.Sphericalization.BalancedComparison

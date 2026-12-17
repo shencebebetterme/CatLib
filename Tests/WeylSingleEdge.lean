@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 19:14:22 +08:00
+-/
 import CatLib.HopfAlgebra.Quantum.WeylSingleEdge
 
 /-! # Divided generator transport and simply laced braid relations -/

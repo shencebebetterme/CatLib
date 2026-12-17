@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 01:18:26 +08:00
+-/
 import CatLib.FusionCategory.Grading.Obstruction
 import CatLib.FusionCategory.Grading.CocycleTwist
 import CatLib.GroupTheory.ParityCocycle

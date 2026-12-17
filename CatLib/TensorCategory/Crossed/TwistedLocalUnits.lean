@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 06:19:22 +08:00
+-/
 module
 
 public import CatLib.TensorCategory.Crossed.TwistedLocalHexagons

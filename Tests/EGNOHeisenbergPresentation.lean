@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:45:56 +08:00
+-/
 import CatLib.HopfAlgebra.Heisenberg.Presentation
 
 /-! Compatibility of the Heisenberg action with the internal convolution algebra. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 12:24:06 +08:00
+-/
 import CatLib.FusionCategory.Rigidity.MultilinearFaces
 
 /-! # Evaluation of the internal and last faces in every degree -/

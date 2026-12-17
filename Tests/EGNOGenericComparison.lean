@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 19:09:51 +08:00
+-/
 import CatLib.TensorCategory.Tannaka.GenericComparison
 
 noncomputable section

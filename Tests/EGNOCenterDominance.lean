@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 23:10:23 +08:00
+-/
 import CatLib.TensorCategory.Center.Dominance
 import CatLib.TensorCategory.Center.Diagonal
 

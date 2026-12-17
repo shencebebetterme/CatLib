@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:19:19 +08:00
+-/
 import CatLib.HopfAlgebra.QuasiRep.DistinguishedCharacter
 
 /-! EGNO 6.5.5. The convention uses right multiplication on left integrals. -/

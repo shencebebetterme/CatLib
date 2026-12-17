@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:43:11 +08:00
+-/
 import CatLib.HopfAlgebra.QuasiRep.Gauge
 
 /-! EGNO 5.12.7. Restriction changes the tensor comparison by the prescribed twist. -/

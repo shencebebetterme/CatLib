@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 16:27:07 +08:00
+-/
 import papers.P1967_Benabou_IntroductionToBicategories.Main
 import papers.P1974_Kelly_Street_ElementsOf2Categories.Main
 import papers.P1998_Leinster_BasicBicategories.Main

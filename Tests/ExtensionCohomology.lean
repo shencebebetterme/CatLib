@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 23:39:13 +08:00
+-/
 import CatLib.TensorCategory.Extension.Cohomology
 
 /-! # Gauges in third and fourth group cohomology -/

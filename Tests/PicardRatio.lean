@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:06:58 +08:00
+-/
 import CatLib.FusionCategory.Grading.PicardRatio
 
 /-! # Independence from the balanced reassociation -/

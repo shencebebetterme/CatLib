@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:46:14 +08:00
+-/
 import CatLib.FusionRing.Grading.FaithfulClasses
 
 /-! EGNO 4.14.8. These tests have no finiteness assumption on the basis or groups. -/

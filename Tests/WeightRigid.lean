@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 17:51:43 +08:00
+-/
 import CatLib.HopfAlgebra.Quantum.WeightRigid
 
 /-! # Graded duals and the tensor category of weight modules -/

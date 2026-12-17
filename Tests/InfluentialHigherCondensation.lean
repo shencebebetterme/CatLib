@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 19:12:49 +08:00
+-/
 import papers.P20200614_Davydov_Nikshych_BraidedPicardGroups.Main
 import papers.P20230706_Decoppet_Xu_LocalModules.Main
 

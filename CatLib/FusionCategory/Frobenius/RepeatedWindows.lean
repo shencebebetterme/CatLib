@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-16 00:06:56 +08:00
+-/
 module
 
 public import Mathlib.Data.List.Lex

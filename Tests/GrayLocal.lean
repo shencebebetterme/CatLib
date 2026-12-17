@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 18:51:49 +08:00
+-/
 import CatLib.TwoCategory.Local.Gray.Composition
 import CatLib.TwoCategory.Local.Gray.Thin
 import CatLib.TwoCategory.Local.Gray.UnitAction

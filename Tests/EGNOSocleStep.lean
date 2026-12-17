@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:31:18 +08:00
+-/
 import CatLib.CategoryTheory.Abelian.SocleStep
 
 /-! Structural steps in the proof of EGNO 4.12.6. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 15:20:53 +08:00
+-/
 import papers.P1989_Moore_Seiberg_ClassicalAndQuantumCFT.Main
 import papers.P1994_Beauville_ConformalBlocks.Main
 import papers.P1994_Lyubashenko_MappingClassGroups.Main

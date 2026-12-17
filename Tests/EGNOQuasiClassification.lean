@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:46:59 +08:00
+-/
 import CatLib.TensorCategory.Reconstruction.Quasi.Classification
 
 /-! EGNO 5.12.7. Both maps are the assignments of (5.26) on representatives. -/

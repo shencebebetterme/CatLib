@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 14:42:49 +08:00
+-/
 import CatLib.HopfAlgebra.FiniteModuleRep.RibbonFiniteCounterexample
 
 /-! EGNO 8.11.2. Even on a finite-dimensional function Hopf algebra,

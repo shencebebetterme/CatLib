@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 04:09:20 +08:00
+-/
 import CatLib.FusionCategory.Center.InductionBidualBlocks
 
 #check CatLib.FusionCenter.inductionUnit_bidualIso_of_naturalIso

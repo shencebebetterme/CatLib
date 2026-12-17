@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-16 19:58:39 +08:00
+-/
 import CatLib.Classification.RankThree.Consequences
 import Mathlib.NumberTheory.Real.Irrational
 

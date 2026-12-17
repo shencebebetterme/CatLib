@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:31:54 +08:00
+-/
 import CatLib.TensorCategory.Reconstruction.Antipode
 
 open CategoryTheory CatLib.FiberEnd

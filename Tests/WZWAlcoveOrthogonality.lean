@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 20:25:13 +08:00
+-/
 import CatLib.Modular.WZW.AlcoveOrthogonality
 
 open CatLib.WZW CatLib.WZW.DynkinType

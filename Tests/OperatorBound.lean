@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 14:10:52 +08:00
+-/
 import CatLib.FusionCategory.Symmetric.OperatorBound
 
 /-! The determinant test and its dimension consequence for positive symmetry. -/

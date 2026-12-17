@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 01:50:08 +08:00
+-/
 import CatLib.GroupTheory.AbelianTraceKernel
 import CatLib.GroupTheory.SymmetricMultiplier
 import Mathlib.Analysis.Complex.Basic

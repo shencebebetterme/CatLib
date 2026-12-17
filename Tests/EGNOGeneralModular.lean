@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:20:18 +08:00
+-/
 import CatLib.Modular.GaussSumTorsion
 import CatLib.Modular.NormalizedRibbon
 import CatLib.Modular.DatumArithmetic

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 19:09:24 +08:00
+-/
 import CatLib.TwoCategory.Local.Gray.Equivalence
 
 /-! Regression tests for local adjoints and equivalences of local modules. -/

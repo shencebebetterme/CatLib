@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 16:07:45 +08:00
+-/
 import CatLib.TwoCategory.Condensation
 
 /-! # Clients of 2-condensations and separable splittings

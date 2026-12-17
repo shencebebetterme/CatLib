@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-09 22:23:21 +08:00
+-/
 import results.AlgebraObjectsAndModules
 
 open CategoryTheory MonoidalCategory Limits CatLib

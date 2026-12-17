@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 13:56:11 +08:00
+-/
 import CatLib.RepresentationTheory.FiniteOrbitProjection
 
 open CatLib.RepresentationTheory

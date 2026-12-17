@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 03:24:32 +08:00
+-/
 import CatLib.Modular.PremodularTwistBound
 import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 

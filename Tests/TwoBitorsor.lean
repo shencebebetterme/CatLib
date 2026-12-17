@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 18:10:58 +08:00
+-/
 import CatLib.TwoCategory.Center.Balanced
 
 /-! # A pointed bitorsor transports the full scalar center -/

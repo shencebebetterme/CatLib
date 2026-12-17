@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-13 18:11:09 +08:00
+-/
 import CatLib.LieTheory.DerivedNilpotent
 import CatLib.LieTheory.InvariantFlag
 import CatLib.LieTheory.SimpleSlTwo

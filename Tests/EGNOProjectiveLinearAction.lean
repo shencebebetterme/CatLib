@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 22:33:44 +08:00
+-/
 import CatLib.RepresentationTheory.Projective.LinearAction
 
 /-! EGNO 7.4.9 and the target of 7.12.20. -/

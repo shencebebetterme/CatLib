@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 00:01:08 +08:00
+-/
 import CatLib.TensorCategory.Center.RelativeDimension
 
 /-! EGNO 7.17.6. Both categories may have independent object and morphism universes. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 11:54:11 +08:00
+-/
 import CatLib.FusionCategory.Rigidity.ThirdVanishing
 
 /-! # Degree-three Ocneanu rigidity for arbitrary characteristic-zero fusion categories -/

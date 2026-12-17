@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 21:40:11 +08:00
+-/
 import CatLib.Modular.WZW.TypeE6Fusion
 import CatLib.Modular.WZW.TypeE6TwistShift
 import CatLib.Modular.WZW.TypeE6Early

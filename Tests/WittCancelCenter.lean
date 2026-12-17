@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 00:21:58 +08:00
+-/
 import CatLib.FusionCategory.Witt.CancelCenter
 
 /-! # Recovering a braided product factor via local modules -/

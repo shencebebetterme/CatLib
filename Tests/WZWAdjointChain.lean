@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:39:13 +08:00
+-/
 import CatLib.Modular.WZW.E8Wedge
 import CatLib.Modular.WZW.F4Realizable
 import CatLib.Modular.WZW.ExceptionalRealizable

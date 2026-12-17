@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 00:03:53 +08:00
+-/
 module
 
 public import CatLib.FusionCategory.Frobenius.IndBimoduleAction

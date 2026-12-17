@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 20:50:27 +08:00
+-/
 import CatLib.Modular.WZW.TypeBSpinExterior
 
 /-! # The spin character of the odd orthogonal family -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 02:54:59 +08:00
+-/
 module
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.Ribbon

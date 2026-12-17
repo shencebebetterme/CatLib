@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:26:43 +08:00
+-/
 import CatLib.TensorCategory.Module.DirectSum
 
 open CategoryTheory CatLib MonoidalCategory MonoidalLeftAction

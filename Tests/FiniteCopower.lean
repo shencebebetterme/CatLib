@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 13:46:31 +08:00
+-/
 import CatLib.CategoryTheory.Linear.CopowerTensor
 
 /-! Standalone checks for `Hom(V ⊙ X,Y) ≃ₗ[k] Homₖ(V,Hom(X,Y))` and its tensor law. -/

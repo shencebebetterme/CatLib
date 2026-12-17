@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 15:06:01 +08:00
+-/
 import CatLib.HopfAlgebra.AssociatedGraded.Bosonization
 
 /-! EGNO 8.25.5. The input here is the original pointed Hopf algebra,

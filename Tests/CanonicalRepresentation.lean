@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 13:57:45 +08:00
+-/
 import CatLib.TensorCategory.Equivariantization.RepLinear
 
 /-! Standalone client for the central copy `Repₖ(G) ⥤ Z(Cᴳ)`. -/

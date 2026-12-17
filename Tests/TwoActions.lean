@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 17:14:38 +08:00
+-/
 import CatLib.TwoCategory.Morita.Actions
 
 /-! # Evaluation on actual module 2-categories -/

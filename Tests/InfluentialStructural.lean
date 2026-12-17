@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 20:39:36 +08:00
+-/
 import papers.P20231128_Decoppet_DualizabilityOfFusion2Categories.Main
 import papers.P20241219_Decoppet_Sanford_MoritaConnectedness.Main
 import papers.P20240305_Decoppet_FermionicExtensions.Main

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 06:26:43 +08:00
+-/
 module
 
 public import Mathlib.CategoryTheory.Idempotents.Basic

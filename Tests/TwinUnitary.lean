@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 17:14:01 +08:00
+-/
 import CatLib.Models.GradedVec.Twist.TwinUnitary
 
 /-! Standalone clients for unitary gauges of block embeddings. -/

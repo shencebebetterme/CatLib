@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 23:47:37 +08:00
+-/
 import CatLib.TensorCategory.Center.Dimension
 
 /-! EGNO 7.16.6–7 without assuming semisimplicity or characteristic zero. -/

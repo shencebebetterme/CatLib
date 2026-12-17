@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 18:04:08 +08:00
+-/
 import CatLib.FusionCategory.Center.FiniteLength
 import CatLib.FusionCategory.Center.AdjunctionMultiplicities
 import CatLib.TensorCategory.Module.ModuleBraided

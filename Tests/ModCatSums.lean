@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 19:04:51 +08:00
+-/
 import CatLib.TwoCategory.Modules.Sums
 
 /-! Componentwise action, ordinary sum and adjoint legs. -/

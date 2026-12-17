@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 16:29:10 +08:00
+-/
 import CatLib.Modular.WZW.QuantumDatum
 
 /-! # WZW quantum parameter and the Cartan orientation -/

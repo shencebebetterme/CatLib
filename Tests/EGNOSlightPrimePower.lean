@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 05:32:43 +08:00
+-/
 import CatLib.FusionCategory.SuperWitt.PrimeToPartner
 import CatLib.FusionCategory.Symmetric.TannakianSubcategory
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 11:45:26 +08:00
+-/
 import CatLib.FusionCategory.Deformation.RecouplingRigidity
 
 /-! From dual-number deformations to actual equivalences and formal rigidity. -/

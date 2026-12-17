@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-06 23:49:19 +08:00
+-/
 module
 
 public import books.Kirillov_An_Introduction_to_Lie_Groups_and_Lie_Algebras.Reading.Chapter01  -- Introduction

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 21:16:44 +08:00
+-/
 import CatLib.Modular.WZW.TypeFDiagonal
 
 /-! # Diagonal multiplicities for the F₄ vector representation -/

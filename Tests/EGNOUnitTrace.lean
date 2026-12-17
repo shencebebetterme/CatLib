@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 04:29:30 +08:00
+-/
 import CatLib.FusionCategory.Dimension.UnitTrace
 
 #check CatLib.BlockMorita.exists_column_of_simple

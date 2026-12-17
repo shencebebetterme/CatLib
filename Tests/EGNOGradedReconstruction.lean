@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:26:24 +08:00
+-/
 import CatLib.FusionCategory.Pointed.Classification
 
 /-! EGNO 4.10.3 with the labelling fixed and no finiteness assumption on the group. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 15:20:49 +08:00
+-/
 import papers.P2002_Ostrik_FusionCategoriesRank2.Main
 import papers.P2013_Ostrik_PivotalFusionCategoriesRank3.Main
 import papers.P2014_Larson_NonSelfDualRank4.Main

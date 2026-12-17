@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 18:20:17 +08:00
+-/
 import CatLib.FusionCategory.GoodReduction.NoLocalLift
 
 open CatLib CatLib.LiftingExample CategoryTheory IsLocalRing

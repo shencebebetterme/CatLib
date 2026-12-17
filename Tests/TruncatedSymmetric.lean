@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 14:02:41 +08:00
+-/
 import CatLib.CategoryTheory.Monoidal.TruncatedSymmetric
 import CatLib.FusionCategory.Symmetric.PowerVanishing
 

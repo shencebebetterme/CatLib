@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-15 00:38:16 +08:00
+-/
 module
 
 public import CatLib.Models.WZW.SymplecticFour.SpinData

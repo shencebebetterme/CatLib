@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:21:01 +08:00
+-/
 import CatLib.HopfAlgebra.QuasiRep.Maschke
 
 open CategoryTheory CatLib

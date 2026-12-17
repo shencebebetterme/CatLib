@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 17:58:49 +08:00
+-/
 import CatLib.TwoCategory.Morita.Ordered.Center.Gray
 
 /-! # Client checks for the braided Morita equivalence in the ordered model -/

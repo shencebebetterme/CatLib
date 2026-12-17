@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 15:36:40 +08:00
+-/
 import CatLib.FusionCategory.Pointed.GroupQuotient
 
 /-! EGNO 9.7.9, including non-simple units in the quotient. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 21:05:49 +08:00
+-/
 import CatLib.Models.SlTwo.RacahFundamentalRows
 import CatLib.Models.SlTwo.RacahRanges
 import CatLib.Models.SlTwo.RacahSeriesFormula

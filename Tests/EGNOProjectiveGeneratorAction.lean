@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 22:32:43 +08:00
+-/
 import CatLib.RepresentationTheory.Projective.GeneratorAction
 
 open CatLib CatLib.ProjectiveRep

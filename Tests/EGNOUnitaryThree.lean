@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 22:32:04 +08:00
+-/
 import CatLib.GroupTheory.UnitaryThreeDegree
 
 open CatLib Matrix Subgroup

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 04:37:51 +08:00
+-/
 module
 
 public import CatLib.FusionCategory.Dimension.Gap

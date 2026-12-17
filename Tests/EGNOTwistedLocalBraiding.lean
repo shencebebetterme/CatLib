@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 06:22:22 +08:00
+-/
 import CatLib.TensorCategory.Crossed.TwistedLocalBraiding
 
 open CategoryTheory MonoidalCategory BraidedCategory CatLib RightModules GaloisAlgebra

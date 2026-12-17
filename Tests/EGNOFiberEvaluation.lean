@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:16:36 +08:00
+-/
 import CatLib.TensorCategory.Reconstruction.Evaluation
 
 /-! EGNO 5.2.1. The tensor evaluation tests use only finite-dimensional

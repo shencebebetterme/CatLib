@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 00:08:01 +08:00
+-/
 import CatLib.FusionCategory.Witt.Uniqueness
 
 /-! # Clients for internal End separability and anisotropic uniqueness

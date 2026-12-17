@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:08:05 +08:00
+-/
 import CatLib.HopfAlgebra.GroupLikeOrder
 
 /-! EGNO 6.2.6–7 over any field, without a separate finiteness hypothesis on B. -/

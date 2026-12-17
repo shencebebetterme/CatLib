@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:19:05 +08:00
+-/
 import CatLib.TensorCategory.Reconstruction.Counit
 
 /-! EGNO 5.2.1. The two counit equations have the form required by `Bialgebra.ofAlgHom`. -/

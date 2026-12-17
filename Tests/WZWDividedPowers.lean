@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 16:48:49 +08:00
+-/
 import CatLib.Modular.WZW.DividedPowers
 
 /-! # Integral specialization, including different orders in the same root system -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:17:50 +08:00
+-/
 import CatLib.TensorCategory.Reconstruction.Comultiplication
 
 /-! EGNO 5.2.1 and the underlying coproduct in 5.12.4. -/

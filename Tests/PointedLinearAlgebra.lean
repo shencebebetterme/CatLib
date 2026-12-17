@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 19:59:45 +08:00
+-/
 import CatLib.TwoCategory.Pointed.LinearAlgebra
 
 /-! # Client checks for the 2Vect algebra at a transgressed flux -/

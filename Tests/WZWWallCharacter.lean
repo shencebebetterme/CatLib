@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 19:55:32 +08:00
+-/
 import CatLib.Modular.WZW.WallProjection
 import CatLib.Modular.WZW.ProbeValue
 import CatLib.Modular.WZW.ProbeTop

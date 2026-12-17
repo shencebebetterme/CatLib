@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 19:38:40 +08:00
+-/
 import CatLib.TensorCategory.Ribbon.SupportedDual
 
 /-! # A finite family of simples in a possibly infinite braided category -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 23:50:37 +08:00
+-/
 module
 
 import CatLib.TensorCategory.Extension.Trivial

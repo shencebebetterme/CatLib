@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:38:36 +08:00
+-/
 import CatLib.FusionCategory.Grading.ProductRepresentatives
 
 /-! Transport on arbitrary systems of representatives, with no pentagon hypothesis. -/

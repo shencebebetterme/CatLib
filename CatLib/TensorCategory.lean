@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-09 00:10:56 +08:00
+-/
 module
 
 public import CatLib.TensorCategory.Braided.Trivalent

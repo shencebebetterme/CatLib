@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 19:03:39 +08:00
+-/
 import CatLib.HopfAlgebra.Quantum.WeylFactors
 import CatLib.Modular.WZW.QuantumDatum
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 19:36:28 +08:00
+-/
 import CatLib.HopfAlgebra.Quantum.TripleEdgeGeneric
 
 /-! # Triple-edge reduction over the generic coefficient field -/

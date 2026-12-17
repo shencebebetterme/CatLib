@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 16:03:18 +08:00
+-/
 import CatLib.TensorCategory.ExactQuantumTrace
 
 /-! # EGNO 4.7.5 without semisimplicity, a field, or a simple unit -/

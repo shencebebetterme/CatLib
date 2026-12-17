@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:58:40 +08:00
+-/
 import CatLib.HopfAlgebra.FiniteModuleRep.Twist
 
 open CategoryTheory MonoidalCategory Functor.LaxMonoidal CatLib CatLib.FiniteModuleRep

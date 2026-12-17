@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:11:09 +08:00
+-/
 import CatLib.HopfAlgebra.Quantum.ShortWeights
 
 /-! # Rank-one identities using the integral grading -/

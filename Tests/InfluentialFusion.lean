@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 13:35:54 +08:00
+-/
 import papers.P2002_Etingof_Nikshych_Ostrik_OnFusionCategories.Main
 import papers.P2006_Gelaki_Nikshych_NilpotentFusionCategories.Main
 import papers.P2008_Etingof_Nikshych_Ostrik_WeaklyGroupTheoretical.Main

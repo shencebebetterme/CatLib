@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 13:50:31 +08:00
+-/
 import CatLib.RepresentationTheory.Reductive
 
 open CatLib UnitGroup RepresentationTheory

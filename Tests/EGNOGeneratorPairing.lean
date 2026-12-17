@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 00:46:24 +08:00
+-/
 import CatLib.CategoryTheory.Abelian.GeneratorPairingSeparator
 
 open CategoryTheory CategoryTheory.Limits CatLib.GeneratorPairing

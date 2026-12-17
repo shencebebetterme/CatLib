@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:40:39 +08:00
+-/
 import CatLib.HopfAlgebra.Heisenberg.DualAlgebra
 
 open CategoryTheory MonoidalCategory WithConv CatLib.FiniteModuleRep

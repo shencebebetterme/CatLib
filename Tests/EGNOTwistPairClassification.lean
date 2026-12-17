@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 22:50:50 +08:00
+-/
 import CatLib.Models.FiniteGroupRepresentations.TwistClassification
 
 /-! Both directions of EGNO 7.12.24, with the source group fixed. -/

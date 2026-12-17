@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:17:39 +08:00
+-/
 import CatLib.CategoryTheory.Monoidal.ActionEquiv
 
 /-! # Complete action and monoidal structure round trips (EGNO 7.1.3) -/

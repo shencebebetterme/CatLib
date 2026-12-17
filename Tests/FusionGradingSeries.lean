@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 23:19:43 +08:00
+-/
 import CatLib.FusionCategory.Grading.Nilpotence
 
 /-! # The universal grading, the upper central series and categorical nilpotence -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 05:08:18 +08:00
+-/
 import CatLib.FusionCategory.Dimension.BurnsideLink
 
 open CatLib FusionCenter

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 17:44:28 +08:00
+-/
 import CatLib.HopfAlgebra.Quantum.WeightDual
 
 /-! # The full grading on both duals -/

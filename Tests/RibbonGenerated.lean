@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:38:02 +08:00
+-/
 import CatLib.TensorCategory.Ribbon.SimpleGenerators
 import CatLib.TensorCategory.Ribbon.Subcategory
 

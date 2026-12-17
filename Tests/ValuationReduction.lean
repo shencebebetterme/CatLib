@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 04:08:22 +08:00
+-/
 import CatLib.FusionCategory.GoodReduction.Valuation
 
 /-! # Rigid valuation models and the two fibers -/

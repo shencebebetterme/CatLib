@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 00:19:29 +08:00
+-/
 import CatLib.FusionCategory.Deligne.CenterProduct
 
 /-! Neither input fusion category needs a braiding. -/

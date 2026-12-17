@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 22:04:36 +08:00
+-/
 import CatLib.TensorCategory.Module.MoritaSurjective
 
 /-! EGNO 7.12.16, finite exact module categories without semisimplicity. -/

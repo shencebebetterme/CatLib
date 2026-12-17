@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 14:58:05 +08:00
+-/
 import CatLib.FusionCategory.Grading.PicardRestriction
 
 /-! # The regular component and its corrected tensor comparison -/

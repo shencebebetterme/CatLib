@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:00:02 +08:00
+-/
 import CatLib.TensorCategory.Equivariantization.StabilizerExtension
 
 /-! EGNO 4.15.8–9. The lift group, the stabilizer projection and the weight-one action. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 13:40:17 +08:00
+-/
 module
 
 public import CatLib.CategoryTheory.Abelian.DeligneStageMorphisms

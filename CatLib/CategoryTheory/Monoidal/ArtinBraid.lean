@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-13 19:39:01 +08:00
+-/
 module
 
 public import CatLib.CategoryTheory.Linear.Symmetrizer

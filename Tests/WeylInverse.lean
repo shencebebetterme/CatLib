@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 19:10:30 +08:00
+-/
 import CatLib.HopfAlgebra.Quantum.WeylInverse
 
 /-! # Reversed divided adjoints and inverse conjugation -/

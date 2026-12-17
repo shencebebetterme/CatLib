@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 18:11:57 +08:00
+-/
 import CatLib.TwoCategory.Center.Invariance
 import CatLib.TwoCategory.Morita.Ordered.Center.Gray
 

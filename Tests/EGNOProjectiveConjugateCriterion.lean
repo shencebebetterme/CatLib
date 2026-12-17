@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 22:45:49 +08:00
+-/
 import CatLib.RepresentationTheory.Projective.ConjugateOfEquivalence
 
 /-! The degree comparison in EGNO 7.12.24 is valid in arbitrary characteristic. -/

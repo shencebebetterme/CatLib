@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 22:09:43 +08:00
+-/
 import CatLib.TensorCategory.Module.MoritaYoneda
 
 /-! The comparison for (7.36) recovers the original module category,

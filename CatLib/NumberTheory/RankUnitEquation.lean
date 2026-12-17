@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 11:26:42 +08:00
+-/
 module
 
 public import CatLib.NumberTheory.RankUnits

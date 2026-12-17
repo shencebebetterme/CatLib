@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 17:54:29 +08:00
+-/
 import CatLib.CategoryTheory.Monoidal.SkeletalCocycleFunctor
 import CatLib.CategoryTheory.Monoidal.AssociatorGaugeTorsor
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 04:48:04 +08:00
+-/
 import CatLib.FusionCategory.Center.MultifusionMaschke
 import CatLib.FusionCategory.Finiteness.MultifusionTargets
 import CatLib.FusionCategory.Deformation.ModuleAction

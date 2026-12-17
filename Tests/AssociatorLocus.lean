@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 12:08:21 +08:00
+-/
 import CatLib.FusionCategory.Finiteness.AssociatorLocus
 
 /-! # Orbits in a scheme that may also contain nonfusion points -/

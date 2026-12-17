@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:41:05 +08:00
+-/
 import CatLib.HopfAlgebra.FiniteModuleRep.MatrixMorita
 
 open CategoryTheory CatLib CatLib.FiniteModuleRep

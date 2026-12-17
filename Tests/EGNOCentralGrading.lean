@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 16:28:46 +08:00
+-/
 import CatLib.FusionCategory.Grading.CentralGrading
 
 open CategoryTheory CatLib

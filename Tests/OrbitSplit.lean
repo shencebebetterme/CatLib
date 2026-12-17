@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 17:30:33 +08:00
+-/
 import CatLib.TwoCategory.Morita.OrbitSplit
 
 /-! A dominant module functor gives an explicit condensation and separable

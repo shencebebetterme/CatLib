@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 00:54:48 +08:00
+-/
 import CatLib.FusionCategory.Grading.HomogeneousEnvelope
 
 /-! # Graded equivalences determined on homogeneous objects -/

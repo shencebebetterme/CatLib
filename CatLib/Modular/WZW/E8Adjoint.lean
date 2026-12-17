@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:37:28 +08:00
+-/
 module
 
 public import CatLib.HopfAlgebra.Quantum.E8Vector

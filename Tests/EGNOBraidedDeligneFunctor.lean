@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 02:17:22 +08:00
+-/
 import CatLib.TensorCategory.Center.BraidedDeligneFunctor
 
 noncomputable section

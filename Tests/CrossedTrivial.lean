@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 01:28:27 +08:00
+-/
 import CatLib.TensorCategory.Crossed.Trivial
 import CatLib.TensorCategory.Crossed.TrivialGrading
 import CatLib.TensorCategory.Crossed.Nondegenerate

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 23:05:30 +08:00
+-/
 import CatLib.CategoryTheory.Abelian.ExtendSimple
 
 /-! The extension step for EGNO 7.13.11 works for a general abelian target. -/

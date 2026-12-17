@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:05:36 +08:00
+-/
 import CatLib.Modular.WZW.ExceptionalWedge
 
 /-! # Simple highest modules from quantum exterior tensors -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:50:24 +08:00
+-/
 import CatLib.HopfAlgebra.Heisenberg.HopfModules
 import CatLib.HopfAlgebra.Heisenberg.InternalHom
 

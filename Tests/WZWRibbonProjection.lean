@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:46:47 +08:00
+-/
 import CatLib.Modular.WZW.RibbonProjection
 
 /-! # WZW labels in the ambient ribbon trace quotient -/

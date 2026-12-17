@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 12:14:05 +08:00
+-/
 import CatLib.FusionCategory.Finiteness.Categorifications
 
 /-! # Standalone client for Ocneanu finiteness with and without a marking -/

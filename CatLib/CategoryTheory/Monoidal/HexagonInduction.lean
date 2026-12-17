@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 20:40:32 +08:00
+-/
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Category

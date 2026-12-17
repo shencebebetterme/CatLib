@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 21:28:35 +08:00
+-/
 import papers.P2012_Barrett_Meusburger_Schaumann_GrayCategoriesWithDuals.Main
 import papers.P20210525_ChenEtAl_QSystemCompletion.Main
 import papers.P1998_Mackaay_Spherical2Categories.Main

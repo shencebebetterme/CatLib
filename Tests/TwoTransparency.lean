@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 18:18:05 +08:00
+-/
 import CatLib.TwoCategory.Center.Monodromy
 import CatLib.TwoCategory.Center.Characters
 import Mathlib.Data.ZMod.Basic

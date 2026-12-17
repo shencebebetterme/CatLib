@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 16:12:39 +08:00
+-/
 import CatLib.TwoCategory.Gray.Coherent
 
 /-! Regression checks for Eckmann–Hilton and the one-object delooping. -/

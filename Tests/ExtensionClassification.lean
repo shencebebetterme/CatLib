@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 01:35:44 +08:00
+-/
 import CatLib.FusionCategory.Grading.Classification
 
 /-! # Recognizing graded extensions by their marked homogeneous pieces -/

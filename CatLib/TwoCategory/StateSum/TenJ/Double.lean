@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 21:09:59 +08:00
+-/
 module
 
 public import CatLib.TwoCategory.StateSum.TenJ.Global

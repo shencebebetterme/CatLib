@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 21:30:44 +08:00
+-/
 module
 
 public import CatLib.GroupTheory.CoprimeSection

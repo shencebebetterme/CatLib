@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 21:12:51 +08:00
+-/
 import CatLib.TwoCategory.StateSum.Pivotal.Examples
 import Mathlib.Data.ZMod.Basic
 import Mathlib.GroupTheory.Perm.Finite

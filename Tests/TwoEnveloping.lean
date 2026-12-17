@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 17:35:18 +08:00
+-/
 import CatLib.TwoCategory.TwoVect.ConnectedAlgebra.Identification
 import CatLib.Models.Fibonacci.Fusion
 import CatLib.Models.Ising.Fusion

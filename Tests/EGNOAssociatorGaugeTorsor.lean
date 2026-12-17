@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 17:52:21 +08:00
+-/
 import CatLib.CategoryTheory.Monoidal.AssociatorGaugeTorsor
 
 /-! EGNO 2.6.1(i)–(ii) at a fixed group homomorphism. -/

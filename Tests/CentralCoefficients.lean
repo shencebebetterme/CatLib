@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 12:18:51 +08:00
+-/
 import CatLib.FusionCategory.Rigidity.CentralCoefficients
 
 /-! # Clients of the coefficient adjunction for a tensor functor -/

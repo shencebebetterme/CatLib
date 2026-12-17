@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 17:02:21 +08:00
+-/
 import CatLib.TwoCategory.TwoVect.Modules
 
 /-! Client tests for module objects in 2Vect. -/

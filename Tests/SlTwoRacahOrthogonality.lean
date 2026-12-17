@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 20:45:01 +08:00
+-/
 import CatLib.Models.SlTwo.RacahOrthogonality
 
 /-! Test the capped tetrahedral symmetry, a row at the vacuum independent of

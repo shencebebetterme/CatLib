@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:26:31 +08:00
+-/
 import CatLib.TensorCategory.Module.SerreSubcategory
 
 /-! EGNO 7.6.7. The module and the acting category need not share a universe. -/

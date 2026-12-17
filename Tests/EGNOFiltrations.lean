@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:00:46 +08:00
+-/
 import CatLib.TensorCategory.GrothendieckDimension
 
 /-! # EGNO 1.5.4 and §4.5 with no finite-abelian hypothesis -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 20:44:06 +08:00
+-/
 import CatLib.Models.TambaraYamagami.ClassificationTheorem
 
 /-! Classification from the tensor multiplicities of an abstract category. -/

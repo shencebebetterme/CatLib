@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:52:23 +08:00
+-/
 import CatLib.TensorCategory.RegularImageConsequences
 
 /-! EGNO 6.2.2, 6.2.4 and 6.2.5. -/

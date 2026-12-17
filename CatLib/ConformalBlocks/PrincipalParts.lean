@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-13 19:41:21 +08:00
+-/
 module
 
 public import Mathlib.RingTheory.LaurentSeries

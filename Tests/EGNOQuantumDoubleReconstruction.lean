@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 23:10:41 +08:00
+-/
 import CatLib.HopfAlgebra.QuantumDouble.Reconstruction
 
 open CategoryTheory CatLib CatLib.QuantumDouble

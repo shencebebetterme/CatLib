@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 20:25:39 +08:00
+-/
 import CatLib.Modular.WZW.TypeCSpan
 
 /-! # Interpolation probes at all dominant labels in type C -/

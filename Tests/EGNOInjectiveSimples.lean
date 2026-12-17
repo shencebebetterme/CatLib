@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 16:02:20 +08:00
+-/
 import CatLib.TensorCategory.InjectiveSimples
 
 /-! The target in EGNO 6.3.1 need only be locally finite. -/

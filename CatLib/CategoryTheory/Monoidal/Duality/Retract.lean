@@ -1,4 +1,9 @@
 /-
+CatLib adaptation
+Authors: Ce Shen
+Created: 2026-12-10 00:34:46 +08:00
+-/
+/-
 Copyright (c) 2021 Jakob von Raumer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 The triangle calculations adapt the transport of exact pairings in Mathlib.

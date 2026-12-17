@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:49:47 +08:00
+-/
 import CatLib.TensorCategory.CoendReconstruction.Antipode
 
 /-! EGNO 5.4.1(2) and (3). No finite-category or finite-coend assumption. -/

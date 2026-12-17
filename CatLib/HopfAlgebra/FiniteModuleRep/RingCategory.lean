@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:26:22 +08:00
+-/
 module
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.Equivalence

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:50:52 +08:00
+-/
 import CatLib.TensorCategory.Reconstruction.Quasi.Dual
 import CatLib.TensorCategory.Reconstruction.Quasi.Bialgebra
 

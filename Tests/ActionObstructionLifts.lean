@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 01:25:51 +08:00
+-/
 import CatLib.FusionCategory.Center.ActionObstructionLifts
 
 /-! Clients using actual braided actions with varying representatives. -/

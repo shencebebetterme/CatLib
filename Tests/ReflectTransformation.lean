@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 01:35:03 +08:00
+-/
 import CatLib.CategoryTheory.Monoidal.ReflectTransformation
 
 /-! Monoidal natural transformations and specified comparisons after postcomposition. -/

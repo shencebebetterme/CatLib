@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 18:29:51 +08:00
+-/
 import CatLib.TwoCategory.Gray.Braided.LoopUnit
 
 /-! Symmetric loops with no normalized-unit assumption. -/

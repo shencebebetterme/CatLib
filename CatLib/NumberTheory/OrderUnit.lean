@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-07 22:15:30 +08:00
+-/
 module
 
 public import Mathlib.Algebra.Polynomial.Reverse

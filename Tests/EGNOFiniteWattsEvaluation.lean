@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 17:41:21 +08:00
+-/
 import CatLib.CategoryTheory.Abelian.FiniteWattsEvaluation
 
 /-! EGNO 2.5.4. The functor on right exact endofunctors and its inverse on morphisms. -/

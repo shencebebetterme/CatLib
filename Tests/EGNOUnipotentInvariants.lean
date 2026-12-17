@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:42:38 +08:00
+-/
 import CatLib.RepresentationTheory.UnipotentInvariants
 
 /-! EGNO 4.12.2. Test elementwise unipotence over an arbitrary field and group. -/

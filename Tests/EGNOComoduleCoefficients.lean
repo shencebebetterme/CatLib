@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 17:09:05 +08:00
+-/
 import CatLib.HopfAlgebra.ComoduleCoefficients
 
 open CatLib CategoryTheory CategoryTheory.Limits

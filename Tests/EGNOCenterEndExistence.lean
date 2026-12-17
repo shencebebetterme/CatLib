@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 22:55:31 +08:00
+-/
 import CatLib.TensorCategory.Center.EndExistence
 
 /-! EGNO 7.13.8. The central end in separate field, object and morphism universes. -/

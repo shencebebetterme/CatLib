@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 17:49:40 +08:00
+-/
 import CatLib.CategoryTheory.Abelian.FiniteWattsMonoidal
 
 /-! EGNO 2.5.4 over an arbitrary finite-dimensional, possibly noncommutative algebra. -/

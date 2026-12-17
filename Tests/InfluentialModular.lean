@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 13:33:39 +08:00
+-/
 import papers.P1988_Verlinde_FusionRulesAndModularTransformations.Main
 import papers.P1988_Vafa_ClassificationOfConformalTheories.Main
 import papers.P2002_Muger_StructureOfModularCategories.Main

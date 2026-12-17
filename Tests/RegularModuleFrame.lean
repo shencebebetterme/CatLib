@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 13:27:59 +08:00
+-/
 import CatLib.TensorCategory.Deequivariantization.RegularFrame
 
 /-! # The regular module of an arbitrary tensor image of `Rep(G)` -/

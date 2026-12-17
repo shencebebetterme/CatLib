@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 22:58:53 +08:00
+-/
 import CatLib.TensorCategory.Center.Adjunction
 
 /-! The center adjunction requires only rigidity and the universal family. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 12:36:45 +08:00
+-/
 import CatLib.AlgebraicGeometry.RationalImage
 
 /-! # Rational fibers and nonempty open sets, with an arbitrary affine base -/

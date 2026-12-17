@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 20:09:42 +08:00
+-/
 import CatLib.Modular.WZW.AlcoveModular
 
 /-! # Modularity under the first-wall condition in types A and C -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-13 00:07:39 +08:00
+-/
 import CatLib.CategoryTheory.Linear.EilenbergWatts.Evaluation
 
 /-! Evaluation and extension of transformations precede the inverse tensor functor. -/

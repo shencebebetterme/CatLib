@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 17:59:34 +08:00
+-/
 import CatLib.CategoryTheory.Monoidal.CategoricalGroupScalar
 
 /-! Check EGNO 2.11.5 with independent object and morphism universes. -/

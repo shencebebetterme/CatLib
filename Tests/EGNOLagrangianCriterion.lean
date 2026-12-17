@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 05:06:25 +08:00
+-/
 import CatLib.FusionCategory.Witt.OddLagrangian
 
 noncomputable section

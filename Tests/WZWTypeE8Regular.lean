@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 22:15:46 +08:00
+-/
 import CatLib.Modular.WZW.TypeE8Regular
 import CatLib.Modular.WZW.TypeE8Three
 

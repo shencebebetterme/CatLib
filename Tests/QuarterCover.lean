@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 23:16:54 +08:00
+-/
 import papers.P20261213_Lin_Wang_Zheng_PivotalAndSpherical.Impl.Quarter
 
 noncomputable section

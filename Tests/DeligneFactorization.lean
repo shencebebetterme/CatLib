@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-09 18:45:10 +08:00
+-/
 import CatLib.FusionCategory.Center.DeligneFactorization
 
 open CategoryTheory MonoidalCategory CatLib CatLib.FusionCenter

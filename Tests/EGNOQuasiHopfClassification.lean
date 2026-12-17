@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:53:50 +08:00
+-/
 import CatLib.TensorCategory.Reconstruction.Quasi.HopfClassification
 
 /-! EGNO 5.13.7. The relation on tensor categories requires no specified fiber isomorphism. -/

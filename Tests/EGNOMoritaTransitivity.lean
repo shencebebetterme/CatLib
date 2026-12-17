@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 22:20:38 +08:00
+-/
 import CatLib.TensorCategory.Module.MoritaCompositionWitness
 import CatLib.TensorCategory.Module.RegularDual
 

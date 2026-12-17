@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 17:29:40 +08:00
+-/
 import CatLib.CategoryTheory.Monoidal.SchurTransport
 import CatLib.CategoryTheory.Monoidal.OddLine
 

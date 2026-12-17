@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:46:10 +08:00
+-/
 import CatLib.HopfAlgebra.ComoduleTensor.RingCategory
 
 /-! EGNO §§5.2 and 5.4. Arbitrary bialgebras, with no dimension hypothesis. -/

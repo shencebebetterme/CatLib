@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 16:39:44 +08:00
+-/
 import CatLib.Models.WZW.A2LevelOne
 
 /-! # The level-one type A family, including both parities of the rank -/

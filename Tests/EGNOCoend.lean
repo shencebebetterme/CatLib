@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 17:10:31 +08:00
+-/
 import CatLib.HopfAlgebra.CoendComparison
 
 /-! EGNO 1.10.1. The small case needs no coend or coalgebra hypothesis. -/

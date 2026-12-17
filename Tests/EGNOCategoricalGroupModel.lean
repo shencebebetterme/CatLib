@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 17:58:44 +08:00
+-/
 import CatLib.CategoryTheory.Monoidal.CategoricalGroupModelFunctor
 
 /-! The skeletal model and the forward construction of corrected EGNO 2.11.5. -/

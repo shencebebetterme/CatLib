@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 00:30:58 +08:00
+-/
 import results.CategoricalMoritaTheory
 
 open CategoryTheory MonoidalCategory MonoidalLeftAction CatLib

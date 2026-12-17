@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 15:26:45 +08:00
+-/
 import papers.P1977_Takeuchi_ComoduleMoritaTheorems.Main
 import papers.P2012_LopezFranco_TensorProducts.Main
 import papers.P2008_Day_Pastro_FrobeniusMonoidalFunctors.Main

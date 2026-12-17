@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 23:17:25 +08:00
+-/
 import CatLib.HopfAlgebra.QuantumDouble.Regular
 
 open CatLib CatLib.FiniteModuleRep CatLib.QuantumDouble

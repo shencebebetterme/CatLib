@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 17:07:56 +08:00
+-/
 import CatLib.Models.WZW.FibonacciMatrix
 
 /-! # The two exceptional rank-two models and their WZW transforms -/

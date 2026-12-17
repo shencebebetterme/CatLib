@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 22:40:19 +08:00
+-/
 import CatLib.RepresentationTheory.Projective.Nondegenerate
 
 /-! EGNO 7.12.21, the square order observation, and the algebraic part of 7.12.24. -/

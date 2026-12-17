@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 22:33:52 +08:00
+-/
 import CatLib.RepresentationTheory.Projective.UnitaryThreePrime
 
 open CatLib Subgroup Matrix

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 16:48:31 +08:00
+-/
 import CatLib.Modular.WZW.QuantumDimensions
 
 open CatLib.WZW

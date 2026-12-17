@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 02:37:20 +08:00
+-/
 import CatLib.FusionCategory.Dimension.Cauchy
 
 /-! # Cauchy divisibility without an ambient braiding or a chosen center ribbon -/

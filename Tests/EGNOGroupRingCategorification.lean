@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:27:12 +08:00
+-/
 import CatLib.TensorCategory.GroupRingCategorification
 
 /-! EGNO 4.10.3 with the arbitrary-rank correction to Definition 4.10.1. -/

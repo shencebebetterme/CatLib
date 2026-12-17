@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 13:53:01 +08:00
+-/
 import CatLib.TensorCategory.Deequivariantization.Map
 
 /-! # Client tests for de-equivariantizing an equivalence over `Rep(G)` -/

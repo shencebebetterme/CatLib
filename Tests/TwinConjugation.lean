@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 17:24:16 +08:00
+-/
 import CatLib.Models.GradedVec.Twist.TwinConjugation
 
 /-! Clients for the left-action formulas of Lemma II.5 and Corollary II.6. -/

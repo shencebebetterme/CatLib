@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 00:49:16 +08:00
+-/
 import CatLib.CategoryTheory.Abelian.DeligneGenerator
 import CatLib.TensorCategory.Basic
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:06:28 +08:00
+-/
 import CatLib.Modular.DatumOfRibbon
 
 /-! Regression checks for the modular datum attached to a category (EGNO 8.17.2). -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:28:28 +08:00
+-/
 import CatLib.FusionCategory.Morita.ProductClasses
 
 /-! # Comparing two universal products via central transport -/

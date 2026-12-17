@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 13:56:15 +08:00
+-/
 import CatLib.CategoryTheory.Linear.SymmetrizerOpposite
 import CatLib.FusionCategory.Symmetric.PowerVanishing
 import CatLib.RingTheory.CountableSpecialization

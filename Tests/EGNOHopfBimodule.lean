@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 00:26:43 +08:00
+-/
 import CatLib.TensorCategory.Module.HopfBimoduleKernel
 import CatLib.TensorCategory.Module.HopfBimoduleObject
 

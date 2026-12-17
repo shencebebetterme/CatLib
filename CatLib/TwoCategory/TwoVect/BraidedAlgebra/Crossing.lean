@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 17:11:08 +08:00
+-/
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic

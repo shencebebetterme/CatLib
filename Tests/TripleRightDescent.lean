@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:11:12 +08:00
+-/
 import CatLib.TensorCategory.Module.TripleRightDescent
 
 /-! Right linearity on a balanced comparison of iterated products. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 06:06:34 +08:00
+-/
 import CatLib.FusionCategory.Grading.PrimeDeequivariantization
 
 open CategoryTheory MonoidalCategory CatLib

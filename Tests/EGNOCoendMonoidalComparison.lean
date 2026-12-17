@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:48:59 +08:00
+-/
 import CatLib.TensorCategory.CoendReconstruction.MonoidalComparison
 
 open CategoryTheory Limits CatLib CatLib.MatrixCoefficient

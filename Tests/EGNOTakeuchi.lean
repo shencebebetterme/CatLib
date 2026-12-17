@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 13:23:30 +08:00
+-/
 import CatLib.HopfAlgebra.Takeuchi
 
 open CategoryTheory CatLib Limits

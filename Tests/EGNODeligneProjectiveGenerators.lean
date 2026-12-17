@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 13:32:38 +08:00
+-/
 import CatLib.CategoryTheory.Abelian.DeligneGenerators
 
 /-! A generator test for the Deligne product in EGNO 1.11.2.

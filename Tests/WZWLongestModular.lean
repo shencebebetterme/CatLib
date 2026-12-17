@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 19:41:12 +08:00
+-/
 import CatLib.Models.WZW.Quantum
 
 /-! # The alcove-supported modular category and its WZW model -/

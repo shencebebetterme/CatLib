@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 16:06:34 +08:00
+-/
 import CatLib.TensorCategory.InjectiveDimension
 import books.Etingof_Tensor_Categories.Reading.FiniteTensorStatements
 

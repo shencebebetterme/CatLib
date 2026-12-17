@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:34:03 +08:00
+-/
 import CatLib.Modular.WZW.F4Realizable
 
 /-! # Short and long fundamental weights of F₄ -/

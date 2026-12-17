@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 15:18:44 +08:00
+-/
 import papers.P2006_Ostrik_DrinfeldDoubleModules.Main
 import papers.P2005_Willerton_TwistedDrinfeldDouble.Main
 import papers.P2000_Coste_Gannon_Ruelle_FiniteGroupModularData.Main

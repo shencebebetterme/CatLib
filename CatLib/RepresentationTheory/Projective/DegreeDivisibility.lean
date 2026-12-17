@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 19:45:00 +08:00
+-/
 module
 
 public import Mathlib.RepresentationTheory.AlgebraRepresentation.Basic

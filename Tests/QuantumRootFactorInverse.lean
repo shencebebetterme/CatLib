@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:59:10 +08:00
+-/
 import CatLib.HopfAlgebra.Quantum.RootFactorInverse
 
 open CatLib QuantumGroup QuantumGroup.Lusztig WeightModule RootSeries

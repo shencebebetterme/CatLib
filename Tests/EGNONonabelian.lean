@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 17:59:55 +08:00
+-/
 import CatLib.RepresentationTheory.PartitionDiagram.Nonabelian
 
 open CatLib CategoryTheory Limits PartitionDiagram

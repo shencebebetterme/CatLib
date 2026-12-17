@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-13 16:54:50 +08:00
+-/
 import CatLib.Modular.ComplexHopfLink
 import CatLib.Modular.EncirclingProjector
 import CatLib.Modular.OrientedVerlinde

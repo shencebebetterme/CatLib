@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:06:32 +08:00
+-/
 import CatLib.HopfAlgebra.QuasiRep.Hopf
 
 /-! An ordinary Hopf algebra has a quasi-antipode before any finiteness assumption. -/

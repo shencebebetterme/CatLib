@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:20:06 +08:00
+-/
 import CatLib.TensorCategory.Reconstruction.Bialgebra
 
 /-! EGNO 5.2.1, including the bundled fiber functor and the weaker left-exact form. -/

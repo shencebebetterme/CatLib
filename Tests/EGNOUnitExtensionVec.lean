@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:14:12 +08:00
+-/
 import CatLib.TensorCategory.UnitExtensionVec
 
 /-! EGNO 4.4.2 with no rigidity or algebraic closure assumptions. -/

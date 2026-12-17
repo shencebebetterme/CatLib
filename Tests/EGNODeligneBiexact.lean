@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 13:24:37 +08:00
+-/
 import CatLib.CategoryTheory.Abelian.DeligneBiexact
 
 /-! Test the generality of EGNO 1.11.2(iv) and (v) with neither finite

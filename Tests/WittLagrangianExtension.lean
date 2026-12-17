@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 00:19:25 +08:00
+-/
 import CatLib.FusionCategory.Witt.LagrangianExtension
 
 /-! # Clients for extending a connected étale algebra and condensing a center -/

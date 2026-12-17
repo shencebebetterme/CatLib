@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 21:22:39 +08:00
+-/
 import CatLib.RepresentationTheory.Projective.PSL2Prime
 
 open CatLib

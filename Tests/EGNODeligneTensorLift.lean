@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:20:48 +08:00
+-/
 import CatLib.TensorCategory.DeligneTensorLift
 
 /-! EGNO 4.6.1. Evaluate the two natural comparisons on arbitrary pure inputs. -/

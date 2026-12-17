@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:47:05 +08:00
+-/
 import CatLib.Modular.WZW.RibbonTwist
 
 /-! # Conformal twists of the root-series construction -/

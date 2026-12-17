@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 17:30:20 +08:00
+-/
 import CatLib.TwoCategory.TwoVect.ConnectedAlgebra.Separable
 
 /-! # The two mates and the section of a multiplication counit -/

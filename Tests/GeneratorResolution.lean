@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 16:30:45 +08:00
+-/
 import CatLib.TensorCategory.Ribbon.GeneratorResolution
 
 /-! # From local products to all summands of sums of words -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:28:56 +08:00
+-/
 import CatLib.TensorCategory.Reconstruction.Recovery
 
 /-! EGNO 5.2.3. Reconstruct the original bialgebra from its forgetful functor. -/

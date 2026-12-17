@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 14:18:58 +08:00
+-/
 import CatLib.FusionCategory.Symmetric.Detection
 import CatLib.FusionCategory.Symmetric.OperatorRepresentation
 import CatLib.FusionCategory.Symmetric.UniversalAlgebra

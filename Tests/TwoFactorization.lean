@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 18:06:57 +08:00
+-/
 import CatLib.TwoCategory.Pairing.Factorization
 
 /-! A direct client on the evaluation pairing of a product group. -/

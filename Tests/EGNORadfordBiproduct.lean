@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 04:17:17 +08:00
+-/
 import CatLib.HopfAlgebra.Radford.Multiplication
 
 open CatLib.RadfordBiproduct

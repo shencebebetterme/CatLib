@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 14:20:54 +08:00
+-/
 import CatLib.TensorCategory.Equivariantization.RepNaturality
 import CatLib.TensorCategory.Equivariantization.RepLinear
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 21:06:10 +08:00
+-/
 import CatLib.Models.SlTwo.RacahCategory
 import CatLib.Models.SlTwo.RacahBalance
 import CatLib.Models.SlTwo.RacahOrientation

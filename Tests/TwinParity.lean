@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 17:24:37 +08:00
+-/
 import CatLib.GroupTheory.ParityCocycle
 import CatLib.Models.GradedVec.Twist.TwinMaximality
 import Mathlib.Algebra.Group.TypeTags.Finite

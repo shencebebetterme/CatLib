@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 20:00:23 +08:00
+-/
 import papers.P20201015_JohnsonFreyd_Yu_GrouplikeFusion2Categories.Main
 import papers.P2004_Elgueta_RepresentationsOf2Groups.Main
 import papers.P2019_Kong_Tian_Zhou_DijkgraafWittenCenter.Main

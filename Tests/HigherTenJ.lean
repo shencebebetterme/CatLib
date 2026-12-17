@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 21:09:00 +08:00
+-/
 import CatLib.TwoCategory.StateSum.TenJ.Examples
 
 /-! # Client checks for oriented 10j symbols and the closed 10j action -/

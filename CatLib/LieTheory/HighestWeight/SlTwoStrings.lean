@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-13 19:01:36 +08:00
+-/
 module
 
 public import Mathlib.Algebra.Lie.Sl2

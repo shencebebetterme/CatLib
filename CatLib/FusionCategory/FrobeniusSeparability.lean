@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 07:35:18 +08:00
+-/
 module
 
 public import CatLib.TensorCategory.Module.FrobeniusComultiplication

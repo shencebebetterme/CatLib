@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 02:16:53 +08:00
+-/
 import CatLib.FusionCategory.Dimension.Lagrange
 
 /-! # Lagrange's theorem for non-braided fusion categories -/

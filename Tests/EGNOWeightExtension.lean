@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 21:29:14 +08:00
+-/
 import CatLib.RepresentationTheory.Projective.WeightExtension
 import CatLib.RepresentationTheory.Projective.WeightPairing
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 21:00:22 +08:00
+-/
 module
 
 public import CatLib.Models.SlTwo.RacahFundamentalOrthogonality

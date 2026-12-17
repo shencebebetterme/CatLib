@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 17:00:50 +08:00
+-/
 import CatLib.Modular.WZW.Verlinde
 
 /-! # Products in the WZW character basis -/

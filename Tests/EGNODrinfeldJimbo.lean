@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 14:00:52 +08:00
+-/
 import CatLib.HopfAlgebra.Quantum.DrinfeldJimbo
 
 /-! EGNO 5.7.1–5.7.2. Check both normalizations, the first nontrivial

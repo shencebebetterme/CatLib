@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 13:52:24 +08:00
+-/
 import papers.P1963_MacLane_NaturalAssociativity.Main
 import papers.P2006_Kock_UnitsInMonoidalCategories.Main
 import papers.P1993_Joyal_Street_BraidedTensorCategories.Main

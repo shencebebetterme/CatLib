@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:39:48 +08:00
+-/
 import CatLib.HopfAlgebra.QuasiRep.RingCategory
 
 /-! EGNO §5.12. The representation category of a quasi-bialgebra and the forgetful functor. -/

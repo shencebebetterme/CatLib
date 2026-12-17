@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 06:03:36 +08:00
+-/
 module
 
 public import CatLib.Models.FiniteGroupRepresentations.IntrinsicDimension

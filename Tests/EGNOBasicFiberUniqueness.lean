@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 17:35:02 +08:00
+-/
 import CatLib.CategoryTheory.Abelian.BasicFiberUniqueness
 
 open CategoryTheory CategoryTheory.Limits CatLib CatLib.FiniteAbelianCategory

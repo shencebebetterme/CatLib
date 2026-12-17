@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 17:35:46 +08:00
+-/
 import papers.P20210723_Decoppet_SemisimpleModule2Categories.Main
 import papers.P20220513_Decoppet_RigidAndSeparableAlgebras.Main
 import papers.P20220818_Decoppet_MoritaTheoryOfFusion2Categories.Main

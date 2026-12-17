@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 02:33:58 +08:00
+-/
 import CatLib.FusionCategory.Pointed.PreMetricIdentification
 
 noncomputable section

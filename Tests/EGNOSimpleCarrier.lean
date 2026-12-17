@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:54:28 +08:00
+-/
 import CatLib.TensorCategory.Equivariantization.SimpleCarrier
 
 /-! EGNO 4.15.8–9. Forgetting a simple object gives a single orbit of simples. -/

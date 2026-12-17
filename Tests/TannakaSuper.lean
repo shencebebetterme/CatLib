@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 23:51:37 +08:00
+-/
 import CatLib.TensorCategory.Tannaka.SuperTannakian
 
 /-! # Super reconstruction with no parity-lift assumption

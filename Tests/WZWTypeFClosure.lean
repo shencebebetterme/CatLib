@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 21:19:17 +08:00
+-/
 import CatLib.Modular.WZW.ClosedSummand
 import CatLib.Modular.WZW.TypeFReverse
 import CatLib.Modular.WZW.TypeFVectorClosure

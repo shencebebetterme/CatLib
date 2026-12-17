@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 03:39:52 +08:00
+-/
 import CatLib.FusionCategory.Center.RationalSurjection
 
 open CategoryTheory MonoidalCategory CatLib CatLib.GrothendieckRing

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:08:16 +08:00
+-/
 import CatLib.TensorCategory.OneSidedRigidity
 
 /-! EGNO 4.2.10, starting with just Mathlib right duals. -/

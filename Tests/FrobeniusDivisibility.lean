@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-13 20:52:30 +08:00
+-/
 import papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main
 import Lean.Util.CollectAxioms
 

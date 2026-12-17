@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:34:25 +08:00
+-/
 import CatLib.HopfAlgebra.FiniteModuleRep.InverseDual
 
 noncomputable section

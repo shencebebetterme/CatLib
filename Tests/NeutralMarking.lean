@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 01:14:18 +08:00
+-/
 import CatLib.FusionCategory.Grading.NeutralMarking
 
 /-! # Marking a reconstructed category by the original neutral component

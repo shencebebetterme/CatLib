@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 01:32:40 +08:00
+-/
 import CatLib.FusionCategory.Dimension.BlockNonvanishing
 
 #check CatLib.BlockMorita.blockNorm_totallyPositive

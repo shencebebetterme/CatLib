@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 17:16:40 +08:00
+-/
 module
 
 public import CatLib.RepresentationTheory.PartitionDiagram.GluingLaws

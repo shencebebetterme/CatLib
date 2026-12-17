@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:07:41 +08:00
+-/
 import CatLib.HopfAlgebra.QuasiRep.NicholsZoeller
 
 /-! EGNO 6.2.6. Test the subalgebra and ordinary Hopf statements in independent universes. -/

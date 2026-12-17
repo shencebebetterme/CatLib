@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 05:25:40 +08:00
+-/
 import CatLib.FusionCategory.Sphericalization.Equivariantization
 
 /-! The canonical order-two action and equivalence, with the group in the field universe. -/

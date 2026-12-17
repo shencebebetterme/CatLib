@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 02:54:39 +08:00
+-/
 import CatLib.HopfAlgebra.QuantumDouble.AntipodeOrder
 
 open CatLib CatLib.QuantumDouble

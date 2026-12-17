@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:55:17 +08:00
+-/
 import CatLib.TensorCategory.ProjectiveSocle
 
 /-! EGNO 6.1.5. Every indecomposable projective has a unique simple subobject. -/

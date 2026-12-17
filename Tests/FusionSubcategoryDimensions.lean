@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-09 18:26:41 +08:00
+-/
 import CatLib.FusionCategory.Dimension.Subcategory
 import CatLib.FusionCategory.Dimension.Join
 import CatLib.FusionCategory.MugerLattice

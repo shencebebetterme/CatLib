@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-16 16:40:01 +08:00
+-/
 import papers.P20261216_Shen_PivotalHeight.Main
 import Lean.Util.CollectAxioms
 

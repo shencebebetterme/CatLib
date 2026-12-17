@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 14:29:53 +08:00
+-/
 import CatLib.TensorCategory.Module.GeneratorCriteria
 import CatLib.TensorCategory.Module.BimoduleAbelian
 import CatLib.FusionCategory.Dimension.Dominant

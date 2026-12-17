@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 17:11:41 +08:00
+-/
 import CatLib.FusionCategory.CondensableOrder
 
 /-! Standalone clients for the embedding order of Proposition II.11. -/

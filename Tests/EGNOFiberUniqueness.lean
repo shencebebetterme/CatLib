@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 15:42:08 +08:00
+-/
 import CatLib.TensorCategory.Tannaka.DeligneClassification
 
 /-! # EGNO 9.9.22(ii), 9.9.25 and 9.9.26 -/

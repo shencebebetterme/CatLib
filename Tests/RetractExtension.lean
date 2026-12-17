@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 00:36:58 +08:00
+-/
 import CatLib.TensorCategory.Module.RelativeDelignePairs
 
 /-! Standalone client for extension across retracts and the balanced pair criterion. -/

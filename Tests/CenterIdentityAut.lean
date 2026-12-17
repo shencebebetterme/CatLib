@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 01:11:16 +08:00
+-/
 import CatLib.FusionCategory.Center.IdentityAutCenter
 import CatLib.TensorCategory.BraidedAutoequivalence
 

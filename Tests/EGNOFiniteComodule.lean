@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 16:55:20 +08:00
+-/
 import CatLib.HopfAlgebra.FiniteComodule
 
 open CategoryTheory CatLib

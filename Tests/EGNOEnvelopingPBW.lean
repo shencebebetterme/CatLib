@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:02:02 +08:00
+-/
 import CatLib.HopfAlgebra.EnvelopingPBW
 
 /-! PBW degree one applies to all fields, with no finite-dimensionality assumption. -/

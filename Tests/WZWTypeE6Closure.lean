@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 21:48:00 +08:00
+-/
 import CatLib.Modular.WZW.TypeE6Closure
 
 open CatLib CatLib.WZW TypeE6 DynkinType CategoryTheory MonoidalCategory

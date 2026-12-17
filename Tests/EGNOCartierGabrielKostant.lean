@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:21:36 +08:00
+-/
 import CatLib.HopfAlgebra.Cartier.SmashProduct
 import CatLib.HopfAlgebra.Cartier.MilnorMoore
 

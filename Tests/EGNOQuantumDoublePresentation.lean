@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 23:29:25 +08:00
+-/
 import CatLib.HopfAlgebra.QuantumDouble.Presentation
 
 /-! The two-sided presentation in EGNO §7.14 and its commuting-factor specialization. -/

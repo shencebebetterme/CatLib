@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:30:14 +08:00
+-/
 import CatLib.TensorCategory.GroupRingClassification
 
 /-! EGNO 4.10.3–4. Keep the marking for the classification, then forget it. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 22:53:16 +08:00
+-/
 import CatLib.TensorCategory.Module.DualInternalHom
 
 /-! Clients of the two internal Hom constructions for EGNO 7.12.28. -/

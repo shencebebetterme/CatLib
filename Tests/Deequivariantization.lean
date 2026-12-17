@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 23:39:19 +08:00
+-/
 import CatLib.TensorCategory.Deequivariantization.CentralAlgebra
 import CatLib.TensorCategory.Deequivariantization.Representation
 

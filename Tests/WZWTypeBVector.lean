@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 20:53:42 +08:00
+-/
 import CatLib.Modular.WZW.TypeBVector
 
 /-! # Multiplicity and character of the odd orthogonal vector representation -/

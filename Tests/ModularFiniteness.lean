@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 12:05:33 +08:00
+-/
 import CatLib.FusionCategory.Finiteness.ModularRank
 import CatLib.FusionCategory.Finiteness.ModularBound
 

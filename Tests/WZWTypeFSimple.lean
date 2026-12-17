@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 21:14:52 +08:00
+-/
 import CatLib.Modular.WZW.TypeFZero
 
 /-! # The 26-dimensional simple and its zero weight space -/

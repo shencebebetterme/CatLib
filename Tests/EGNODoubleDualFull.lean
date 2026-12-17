@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:54:46 +08:00
+-/
 import CatLib.TensorCategory.Module.DoubleDualFull
 import CatLib.TensorCategory.Module.FaithfulAction
 

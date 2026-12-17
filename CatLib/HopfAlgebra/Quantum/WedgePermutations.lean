@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 17:59:09 +08:00
+-/
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic

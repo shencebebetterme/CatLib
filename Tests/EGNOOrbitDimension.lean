@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:57:23 +08:00
+-/
 import CatLib.TensorCategory.Equivariantization.OrbitDimension
 
 /-! EGNO 4.15.8–9. In particular no invertibility condition on the group order is used. -/

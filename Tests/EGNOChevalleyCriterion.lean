@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:40:03 +08:00
+-/
 import CatLib.TensorCategory.ChevalleyCriterion
 
 /-! EGNO 4.12.7. The criterion and duality require no algebraic closure hypotheses. -/

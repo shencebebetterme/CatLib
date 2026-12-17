@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 01:33:30 +08:00
+-/
 import CatLib.TensorCategory.CoendReconstruction.ForgetfulFaces
 
 /-! EGNO 7.22.3 works over every field and does not assume H is finite-dimensional. -/

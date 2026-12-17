@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 21:13:40 +08:00
+-/
 import CatLib.Models.SlTwo.RacahPentagon
 
 /-! # The Biedenharn–Elliott identity as a standalone client

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 12:48:32 +08:00
+-/
 import CatLib.FusionCategory.Finiteness.BoundedModularRank
 
 /-! # Bounded rank without numberings or fixed ranks -/

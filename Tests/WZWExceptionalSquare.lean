@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:14:43 +08:00
+-/
 import CatLib.Modular.WZW.ExceptionalSquare
 
 /-! # Exterior tensor from an end node and the third E₇ label -/

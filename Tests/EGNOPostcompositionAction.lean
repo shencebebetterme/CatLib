@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:52:01 +08:00
+-/
 import CatLib.TensorCategory.Module.PostcompositionExact
 
 open CategoryTheory MonoidalCategory MonoidalLeftAction

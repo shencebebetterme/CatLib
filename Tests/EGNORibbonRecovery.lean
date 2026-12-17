@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 02:56:02 +08:00
+-/
 import CatLib.HopfAlgebra.FiniteModuleRep.RibbonRecovery
 
 noncomputable section

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 16:50:07 +08:00
+-/
 import CatLib.CategoryTheory.Abelian.ExternalEnd
 
 /-! EGNO Proposition 1.8.15. Check the canonical algebra equivalence for a

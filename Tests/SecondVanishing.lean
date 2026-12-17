@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 11:55:12 +08:00
+-/
 import CatLib.FusionCategory.Rigidity.SecondVanishing
 
 /-! Conventional vanishing and rigidity for a linear tensor functor. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 11:34:09 +08:00
+-/
 import CatLib.FusionCategory.Deformation.InfinitesimalAssociator
 
 /-! A first-order pentagon on an arbitrary linear monoidal category. -/

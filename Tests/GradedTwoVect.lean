@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 19:57:26 +08:00
+-/
 import CatLib.TwoCategory.Pointed.Graded.Exact
 import CatLib.TwoCategory.Pointed.Graded.Loops
 import CatLib.TwoCategory.Pointed.Graded.Rules

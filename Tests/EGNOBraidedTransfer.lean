@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 16:49:16 +08:00
+-/
 import CatLib.FusionCategory.SuperWitt.BurnsideTransfer
 import CatLib.FusionCategory.Dimension.BurnsideRibbon
 

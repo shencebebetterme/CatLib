@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 17:43:20 +08:00
+-/
 import CatLib.FusionCategory.Symmetric.SimultaneousSplitting
 
 open CategoryTheory CatLib Limits MonoidalCategory TensorPermutation SplittingTarget

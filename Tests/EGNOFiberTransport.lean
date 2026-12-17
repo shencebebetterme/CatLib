@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:52:58 +08:00
+-/
 import CatLib.HopfAlgebra.FiniteModuleRep.FiberTransport
 
 /-! EGNO 5.14.4 with independent universes for H and its representation spaces. -/

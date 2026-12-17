@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 17:03:34 +08:00
+-/
 import CatLib.TwoCategory.Gray.Algebra.Identity
 import CatLib.TwoCategory.Gray.Algebra.Ordered
 import Mathlib.Algebra.Group.Pointwise.Set.Basic

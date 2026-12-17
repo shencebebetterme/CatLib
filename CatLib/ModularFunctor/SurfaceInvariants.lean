@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-07 16:50:43 +08:00
+-/
 module
 
 public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 19:27:26 +08:00
+-/
 import CatLib.TwoCategory.Local.RankComparison
 
 /-! Universe and axiom checks for products and rank comparison. -/

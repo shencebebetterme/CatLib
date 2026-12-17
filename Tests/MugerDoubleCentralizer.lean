@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-09 20:04:12 +08:00
+-/
 import CatLib.FusionCategory.Dimension.MugerCentralizer
 
 noncomputable section

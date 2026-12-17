@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 03:56:39 +08:00
+-/
 import CatLib.FusionCategory.Finiteness.PointedRank
 
 /-! # Braiding, ribbon and pointed rank-finiteness clients -/

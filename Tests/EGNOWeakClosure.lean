@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 15:55:41 +08:00
+-/
 import CatLib.FusionCategory.Grading.CenterTowers
 
 /-! Axiom audit for the closure properties of EGNO 9.8.4. -/

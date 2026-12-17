@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 13:35:12 +08:00
+-/
 import CatLib.TensorCategory.Equivariantization.RepFrame
 import CatLib.TensorCategory.Deequivariantization.CentralVectors
 

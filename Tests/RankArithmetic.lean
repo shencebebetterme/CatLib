@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 11:38:43 +08:00
+-/
 import CatLib.FusionCategory.Finiteness.RankCriterion
 
 /-! # Clients for the fixed-rank S-unit and field-norm reductions -/

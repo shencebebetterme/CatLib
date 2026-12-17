@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 23:45:49 +08:00
+-/
 import CatLib.HopfAlgebra.YetterDrinfeld.Monoidal
 
 open CatLib CategoryTheory MonoidalCategory

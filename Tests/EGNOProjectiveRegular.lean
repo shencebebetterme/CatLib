@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 22:40:44 +08:00
+-/
 import CatLib.RepresentationTheory.Projective.Regular
 
 /-! Simplicity, weights and multiplier of the regular object for EGNO 7.12.24. -/

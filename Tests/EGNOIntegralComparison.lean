@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:01:41 +08:00
+-/
 import CatLib.TensorCategory.IntegralComparison
 
 open CategoryTheory MonoidalCategory Opposite CatLib

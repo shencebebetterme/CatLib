@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 17:59:11 +08:00
+-/
 import CatLib.CategoryTheory.Monoidal.CategoricalGroupModelEquivalence
 
 open CategoryTheory CatLib CatLib.CategoricalGroupModel

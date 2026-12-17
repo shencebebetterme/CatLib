@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:41:42 +08:00
+-/
 import CatLib.FusionCategory.Grading.ExtensionObstructions
 
 /-! # The two obstruction tests starting with bimodule classes -/

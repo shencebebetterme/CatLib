@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 15:29:50 +08:00
+-/
 import CatLib.FusionCategory.Finiteness.HopfNumberField
 
 /-! # EGNO 9.1.8 — number-field forms, including compatibility with the antipode -/

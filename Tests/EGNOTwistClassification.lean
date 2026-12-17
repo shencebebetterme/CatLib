@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:59:00 +08:00
+-/
 import CatLib.HopfAlgebra.FiniteModuleRep.TwistClassification
 
 /-! The classifying map keeps Rep(H) fixed and sends J to (Forget, J). -/

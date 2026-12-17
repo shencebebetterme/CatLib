@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 12:16:38 +08:00
+-/
 import CatLib.FusionCategory.Finiteness.ModuleCategories
 
 /-! # Finiteness for actual module categories, both bundled and in families -/

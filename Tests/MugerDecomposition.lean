@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-09 19:23:32 +08:00
+-/
 import CatLib.FusionCategory.Dimension.MugerDecomposition
 
 noncomputable section

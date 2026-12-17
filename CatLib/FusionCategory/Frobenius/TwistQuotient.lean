@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-13 22:25:52 +08:00
+-/
 module
 
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree

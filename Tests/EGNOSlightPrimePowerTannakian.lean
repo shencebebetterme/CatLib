@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 05:37:56 +08:00
+-/
 import CatLib.FusionCategory.SuperWitt.PrimePowerTannakian
 
 #check CatLib.FusionImage.nondegenerate_image

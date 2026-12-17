@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:47:55 +08:00
+-/
 import CatLib.HopfAlgebra.QuasiRep.Dual
 
 /-! EGNO §5.13, p. 113. Left duals require no inverse antipode. -/

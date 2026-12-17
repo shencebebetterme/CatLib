@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:36:42 +08:00
+-/
 import CatLib.TensorCategory.SocleTensor
 
 /-! EGNO 4.12.6 in a locally finite category with the Chevalley property. -/

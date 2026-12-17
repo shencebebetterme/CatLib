@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 01:06:57 +08:00
+-/
 import CatLib.CategoryTheory.Monoidal.SemigroupalRigidity
 
 /-! The ambient target is only monoidal, and no unit axioms are supplied. -/

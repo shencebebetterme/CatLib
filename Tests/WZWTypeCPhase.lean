@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 20:16:54 +08:00
+-/
 import CatLib.Modular.WZW.TypeCPhase
 
 open CatLib.WZW CatLib.WZW.DynkinType CatLib.WZW.TypeC

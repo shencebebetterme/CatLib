@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:30:04 +08:00
+-/
 import CatLib.TensorCategory.Reconstruction.Quasi.Normalization
 
 /-! EGNO 5.12.4. Both counit laws and the normalization equation for Φ. -/

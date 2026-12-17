@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 00:10:50 +08:00
+-/
 import CatLib.FusionCategory.SuperWitt.Decomposition
 import CatLib.FusionCategory.SuperWitt.Reverse
 

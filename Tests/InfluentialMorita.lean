@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 13:38:53 +08:00
+-/
 import papers.P2001_Ostrik_ModuleCategories.Main
 import papers.P2018_Douglas_SchommerPries_Snyder_BalancedTensorProduct.Main
 import papers.P2010_Davydov_CentreOfAnAlgebra.Main

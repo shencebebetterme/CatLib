@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 02:15:05 +08:00
+-/
 import CatLib.TensorCategory.Module.BraidedInductionGeneral
 import CatLib.TensorCategory.Module.BraidedInductionExact
 import CatLib.TensorCategory.Module.DualCenterBraiding

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 22:27:05 +08:00
+-/
 import CatLib.Models.FiniteGroupRepresentations.ModuleSeparator
 
 /-! Tests of the arbitrary-characteristic part of EGNO 7.12.20. -/

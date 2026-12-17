@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 19:49:37 +08:00
+-/
 import CatLib.Modular.WZW.AlcoveSemisimple
 
 open CatLib CatLib.WZW CategoryTheory Limits MonoidalCategory

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 18:27:03 +08:00
+-/
 module
 
 /-! # Matchings of an oriented row

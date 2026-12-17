@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:04:32 +08:00
+-/
 import CatLib.HopfAlgebra.Quantum.MinusculePair
 
 /-! # Dominant sums in pairs of minuscule orbits -/

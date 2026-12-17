@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:47:07 +08:00
+-/
 import CatLib.TensorCategory.Semisimple.GradingSupport
 
 /-! EGNO 4.14.5 and 4.14.7 with no finiteness hypothesis on the simple labels. -/

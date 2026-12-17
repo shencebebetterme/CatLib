@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:53:43 +08:00
+-/
 import CatLib.TensorCategory.Reconstruction.Quasi.Antipode
 
 /-! EGNO (5.27)–(5.28) and existence of a quasi-antipode from one-sided duals. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 21:18:57 +08:00
+-/
 import CatLib.Models.SlTwo.SU2
 
 /-! # Standalone use of the level-`k` modular and unitary categories

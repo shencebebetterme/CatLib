@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 23:05:23 +08:00
+-/
 import CatLib.TensorCategory.Equivariantization.Rigid
 
 /-! # Duals in `Cᴳ` without finiteness or linearity -/

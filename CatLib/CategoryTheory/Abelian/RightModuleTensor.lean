@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 23:18:06 +08:00
+-/
 module
 
 public import Mathlib.Algebra.Category.Grp.Abelian

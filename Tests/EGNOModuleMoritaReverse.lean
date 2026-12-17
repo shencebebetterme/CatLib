@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 22:14:53 +08:00
+-/
 import CatLib.TensorCategory.Module.MoritaReverse
 
 open CategoryTheory MonoidalCategory MonoidalOpposite MonoidalLeftAction CatLib

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 21:16:05 +08:00
+-/
 import CatLib.FusionCategory.FusionChannels.LineDecomposition
 
 /-! The canonical channel decomposition, including a product with no outputs. -/

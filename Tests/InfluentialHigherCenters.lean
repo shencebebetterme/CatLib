@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 18:12:40 +08:00
+-/
 import papers.P1995_Baez_Neuchl_BraidedMonoidal2Categories.Main
 import papers.P2011_Gurski_LoopSpacesAndCoherence.Main
 import papers.P2011_Schappi_FormalTannakaDuality.Main

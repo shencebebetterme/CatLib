@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-13 16:53:05 +08:00
+-/
 import CatLib.Analysis.SphericalLaplacian
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import CatLib.LieTheory.LieGroups

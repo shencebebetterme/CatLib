@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 01:20:11 +08:00
+-/
 import CatLib.TensorCategory.Extension.CorrectionTorsor
 import CatLib.FusionCategory.Grading.ScalarEquivalence
 

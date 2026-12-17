@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:17:36 +08:00
+-/
 import CatLib.Modular.WZW.RootFactor
 open CatLib CatLib.WZW CatLib.QuantumGroup CatLib.QuantumGroup.Lusztig
 open scoped TensorProduct

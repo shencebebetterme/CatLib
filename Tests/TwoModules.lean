@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 16:18:51 +08:00
+-/
 import CatLib.TwoCategory.Modules
 
 /-! # Client tests for the module bicategory

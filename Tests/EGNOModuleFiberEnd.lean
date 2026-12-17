@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 17:34:08 +08:00
+-/
 import CatLib.HopfAlgebra.ModuleFiberEnd
 
 /-! EGNO 1.9.15. The algebra of the forgetful functor, with multiplication in

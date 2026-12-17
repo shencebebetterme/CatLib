@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 10:38:50 +08:00
+-/
 module
 
 public import CatLib.FusionCategory.Frobenius.DiskFaces

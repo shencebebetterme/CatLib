@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 19:33:39 +08:00
+-/
 import CatLib.TensorCategory.Reconstruction.HopfAlgebra
 
 open CategoryTheory Limits CatLib CatLib.FiberEnd

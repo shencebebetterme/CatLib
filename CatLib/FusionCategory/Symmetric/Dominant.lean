@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 04:10:59 +08:00
+-/
 module
 
 public import CatLib.FusionCategory.Symmetric.Deligne

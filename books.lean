@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-06 00:33:58 +08:00
+-/
 module
 
 public import books.Etingof_Tensor_Categories.Etingof_Tensor_Categories

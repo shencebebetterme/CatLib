@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 21:01:03 +08:00
+-/
 import CatLib.TensorCategory.IntegralFiber.Basic
 
 /-! EGNO 6.1.14, including (6.4) on arbitrary objects. -/

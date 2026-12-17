@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 01:15:00 +08:00
+-/
 import CatLib.CategoryTheory.Monoidal.ReassociationComparison
 import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 

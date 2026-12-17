@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-10 12:19:33 +08:00
+-/
 module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic

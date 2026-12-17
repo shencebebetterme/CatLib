@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 20:31:39 +08:00
+-/
 import Lib.ClassField.Global.AlbertBrauerHasseNoether
 
 -- The cohomological local-to-global theorem actually used by the descent.

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 03:49:43 +08:00
+-/
 import CatLib.Models.TambaraYamagami.GoodReduction
 
 /-! # Reductions of the Tambara–Yamagami tensor categories -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-16 17:57:01 +08:00
+-/
 import CatLib.Models.GradedVec.CenterSupport
 import CatLib.Models.GradedVec.CharacterAutomorphism
 import CatLib.Models.GradedVec.SmallCenter

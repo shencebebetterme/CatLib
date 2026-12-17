@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:05:54 +08:00
+-/
 import CatLib.CategoryTheory.Abelian.CoverPermutation
 
 /-! The cover argument of EGNO 4.2.10 with arbitrary, possibly nonsplit simple objects. -/

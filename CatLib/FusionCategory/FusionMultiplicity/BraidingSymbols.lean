@@ -1,4 +1,9 @@
 /-
+CatLib adaptation
+Authors: Ce Shen
+Created: 2026-12-09 09:43:58 +08:00
+-/
+/-
 Adapted from TauCeti.CategoryTheory.Monoidal.FSymbols.Defs (f98bd9c3).
 Copyright (c) 2026 The Tau Ceti contributors. Released under Apache 2.0.
 -/

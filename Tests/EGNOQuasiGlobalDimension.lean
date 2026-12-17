@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 20:56:38 +08:00
+-/
 import CatLib.HopfAlgebra.QuasiRep.GlobalDimension
 
 /-! EGNO Example 6.1.9. Both formulas hold in positive characteristic, including nonsemisimple cases. -/

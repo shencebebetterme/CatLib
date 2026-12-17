@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 18:21:44 +08:00
+-/
 import CatLib.RepresentationTheory.PartitionDiagram.Semisimple
 import CatLib.RepresentationTheory.PartitionDiagram.Nonabelian
 

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 14:25:42 +08:00
+-/
 import CatLib.TensorCategory.Deequivariantization.FunctorRecovery
 
 /-! Descent recovers tensor functors over `Repₖ(G)` up to monoidal natural isomorphism. -/

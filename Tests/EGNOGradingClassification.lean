@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:56:03 +08:00
+-/
 import CatLib.TensorCategory.Semisimple.GradingClassification
 import CatLib.TensorCategory.Semisimple.CentralSeries
 

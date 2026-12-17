@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 14:09:47 +08:00
+-/
 import CatLib.CategoryTheory.Monoidal.OperatorRealization
 
 /-! # Detecting a nonzero contraction by a commuting pair -/

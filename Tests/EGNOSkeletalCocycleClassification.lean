@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 17:56:17 +08:00
+-/
 import CatLib.CategoryTheory.Monoidal.SkeletalCocycleClassification
 
 /-! EGNO 2.6.1, including the two nonemptiness conditions in the authors' corrections. -/

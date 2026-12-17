@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 02:18:13 +08:00
+-/
 import CatLib.FusionCategory.Rigidity.Ocneanu
 
 /-! # Relative resolutions and Ocneanu rigidity

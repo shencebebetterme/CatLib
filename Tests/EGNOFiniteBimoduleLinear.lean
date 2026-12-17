@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 17:42:55 +08:00
+-/
 import CatLib.CategoryTheory.Abelian.FiniteBimoduleLinear
 
 /-! The linearity assertions of finite Eilenberg–Watts. -/

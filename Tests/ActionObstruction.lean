@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 01:16:50 +08:00
+-/
 import CatLib.FusionCategory.Center.ActionObstructionCenter
 
 /-! The coefficient action, the obstruction, and its action on comparison systems. -/

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 16:54:31 +08:00
+-/
 import CatLib.Models.WZW.A1Matrix
 
 open CatLib.WZW

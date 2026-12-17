@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-14 18:24:19 +08:00
+-/
 import CatLib.HopfAlgebra.Quantum.RootFactorLegs
 
 /-! # Both coproducts of the finite root factor, and their actions -/

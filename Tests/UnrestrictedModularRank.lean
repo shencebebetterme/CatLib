@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 12:53:13 +08:00
+-/
 import CatLib.FusionCategory.Finiteness.RankFiniteness
 
 /-! # Rank-finiteness with no arithmetic or weak-integrality hypothesis -/

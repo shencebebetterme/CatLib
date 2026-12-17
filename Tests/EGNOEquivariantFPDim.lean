@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 18:57:03 +08:00
+-/
 import CatLib.TensorCategory.Equivariantization.FPDim
 
 /-! EGNO 4.15.9. No semisimplicity, projective covers or restriction on characteristic. -/

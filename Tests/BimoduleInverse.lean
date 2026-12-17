@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 14:54:10 +08:00
+-/
 import CatLib.TensorCategory.Module.BimoduleInverse
 
 /-! Inverses inherit the two actions from an ordinary equivalence. -/

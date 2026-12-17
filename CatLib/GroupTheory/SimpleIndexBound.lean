@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-12 20:51:55 +08:00
+-/
 module
 
 public import CatLib.GroupTheory.SolvableIndex

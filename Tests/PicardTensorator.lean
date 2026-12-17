@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-11 15:21:53 +08:00
+-/
 import CatLib.FusionCategory.Grading.PicardTensorator
 
 /-! # Testing the unrestricted balanced tensorator criterion -/
