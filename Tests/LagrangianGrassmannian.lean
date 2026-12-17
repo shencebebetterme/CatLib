@@ -3,7 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-18 02:08:35 +08:00
 -/
-import CatLib.FusionCategory.Center.GrassmannianOrder
+import CatLib.FusionCategory.Center.InductionHom
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -21,6 +21,9 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms lineScalars_tensor
 #print axioms changeTwist_scalar
 #print axioms exists_scalarAuto
+#print axioms scalarAuto_degree_eq
+#print axioms realizeAut_bijective
+#print axioms tensorAutEquiv
 
 -- Proposition 6.5 on the kernel of induction.
 #print axioms RegularTransport.projection
@@ -44,6 +47,10 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms induce_id
 #print axioms induce_injective
 #print axioms mem_stabilizer_iff_induced
+#print axioms inductionHom
+#print axioms inductionHom_apply
+#print axioms inductionHom_ker
+#print axioms inductionHom_range
 
 -- Remark 7.5. Detect the associator and remember the representation image.
 #print axioms module_count_lt_of_twist
@@ -99,3 +106,9 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms stabilizerEquiv_apply
 #print axioms centerAut_order
 #print axioms centerAutEquiv
+
+-- Example 6.11 and Proposition 7.11.
+#print axioms induced_crossing
+#print axioms induced_transport
+#print axioms ActsBy.induce
+#print axioms induction_action

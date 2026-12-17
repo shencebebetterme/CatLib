@@ -5,7 +5,7 @@ Created: 2026-12-18 02:08:32 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Center.GrassmannianOrder
+public import CatLib.FusionCategory.Center.InductionHom
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -26,6 +26,9 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check lineScalars_tensor
 #check changeTwist_scalar
 #check exists_scalarAuto
+#check scalarAuto_degree_eq
+#check realizeAut_bijective
+#check tensorAutEquiv
 
 -- Proposition 6.5 on the kernel of induction.
 #check RegularTransport.projection
@@ -49,6 +52,10 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check induce_id
 #check induce_injective
 #check mem_stabilizer_iff_induced
+#check inductionHom
+#check inductionHom_apply
+#check inductionHom_ker
+#check inductionHom_range
 
 -- Remark 7.5. Detect the associator and remember the representation image.
 #check module_count_lt_of_twist
@@ -104,3 +111,9 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check stabilizerEquiv_apply
 #check centerAut_order
 #check centerAutEquiv
+
+-- Example 6.11 and Proposition 7.11.
+#check induced_crossing
+#check induced_transport
+#check ActsBy.induce
+#check induction_action
