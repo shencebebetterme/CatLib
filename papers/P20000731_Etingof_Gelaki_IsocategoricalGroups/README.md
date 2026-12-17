@@ -13,6 +13,14 @@ For finite groups G and H, `CatLib.Isocategorical.classification` proves both di
 * Conversely, transport the symmetry from Rep(H) to Rep(G). Evaluating it against the regular representation gives a grading by G. The nonzero degrees form A. Symmetry supplies the pairing and the [trace calculation](../../CatLib/Models/FiniteGroupRepresentations/TransportedSymmetry.lean) gives alternation. The new functor preserves this transported symmetry. [Tannaka reconstruction](../../CatLib/Models/FiniteGroupRepresentations/SymmetricTwist.lean) identifies H with the modified group.
 * For n the odd part of |A| the power map p(a) = aⁿ has 2-primary image. The new pairing is p R p*. [Reduction](../../CatLib/GroupTheory/IsocategoricalReduction.lean) identifies the two group laws after a change of cochains. The [square-order argument](../../CatLib/GroupTheory/IsocategoricalOrder.lean) uses the regular element criterion for simple twisted group algebras.
 
-[Corollary 1.4](../../CatLib/Models/FiniteGroupRepresentations/CategoricalRigidity.lean) includes categorical rigidity for all simple groups and for all orders prime to 4 or twice an odd number. A nonrigid group must contain a proper normal subgroup with the indicated pairing and m positive.
+[Corollary 1.4](../../CatLib/Models/FiniteGroupRepresentations/CategoricalRigidity.lean) includes categorical rigidity for all simple groups and whenever 4 does not divide the order. A nonrigid group must contain a proper normal subgroup with the indicated pairing and m positive.
 
-Theorem 1.2, the application to triangular Hopf algebras in §5 and the further representation theory of §6 are outside the current reader.
+## The affine symplectic example
+
+The [hyperbolic model](../../CatLib/GroupTheory/BinaryHyperbolic.lean) uses the additive group of Y × Y* over the field of two elements. The character pairing takes the values ±1. Its automorphism group preserves exactly the usual symplectic form. The [example](../../CatLib/Models/FiniteGroupRepresentations/AffineSymplecticExample.lean) proves Theorem 1.2 for dim Y ≥ 2, including the stated range dim Y ≥ 3.
+
+Here is a direct proof of [Theorem 4.1](../../CatLib/GroupTheory/AffineSymplecticClass.lean). If the extension class vanished, there would be a multiplicative lift of the symplectic action on the twisted group algebra. The [transvection](../../CatLib/GroupTheory/TransvectionObstruction.lean) along v has order two, forcing the lift to act nontrivially on the basis line indexed by v. Commutation with perpendicular transvections forces it to fix the lines indexed by w and w + v for any independent perpendicular w. Their product spans the line indexed by v, a contradiction.
+
+An [abstract isomorphism](../../CatLib/GroupTheory/AffinePseudosymplectic.lean) would give a homomorphism from the original affine group onto the linear group with abelian kernel. [Restriction to the linear complement](../../CatLib/GroupTheory/AffineSymplecticKernel.lean) is injective, so this would produce a splitting.
+
+The positive characteristic variant in Theorem 3.10, the application to triangular Hopf algebras in §5 and the further representation theory of §6 are outside the current reader.

@@ -6,6 +6,7 @@ Created: 2026-12-18 06:15:06 +08:00
 module
 
 import CatLib.GroupTheory.IsocategoricalChoices
+import CatLib.Models.FiniteGroupRepresentations.AffineSymplecticExample
 import CatLib.Models.FiniteGroupRepresentations.CategoricalRigidity
 
 /-! # Isocategorical groups
@@ -88,3 +89,19 @@ open Isocategorical Isocategorical.Datum
 #print axioms Isocategorical.obstruction
 #print axioms Isocategorical.rigid_of_four_not_dvd
 #print axioms Isocategorical.rigid_of_simple
+
+-- Section 4. A transvection proof of Theorems 4.1 and 1.2.
+#print axioms BinarySymplectic.transvection
+#print axioms BinarySymplectic.commute
+#print axioms BinarySymplectic.Lift.axis
+#print axioms BinarySymplectic.Lift.off_axis
+#print axioms BinarySymplectic.no_lift
+#print axioms BinarySymplectic.datum
+#print axioms BinarySymplectic.factor_cocycle
+#print axioms BinarySymplectic.nonzero_class
+#print axioms BinarySymplectic.injective_on_linear
+#print axioms BinarySymplectic.not_isomorphic
+#print axioms BinarySymplectic.example_of_card
+#print axioms BinarySymplectic.hyperbolic
+#print axioms BinarySymplectic.preserves_iff
+#print axioms BinarySymplectic.affine_example
