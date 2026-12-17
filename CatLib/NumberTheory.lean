@@ -6,6 +6,7 @@ Created: 2026-12-13 00:04:11 +08:00
 module
 
 public import CatLib.NumberTheory.BoundedPowers
+public import CatLib.NumberTheory.CarmichaelBound
 public import CatLib.NumberTheory.CyclotomicHouse
 public import CatLib.NumberTheory.DNumberQuotientNorm
 public import CatLib.NumberTheory.FinitePlaceExtension

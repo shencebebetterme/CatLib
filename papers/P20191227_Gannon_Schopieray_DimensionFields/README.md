@@ -12,6 +12,16 @@ Write K₀ for the field generated over ℚ by the global FP dimension and K₁ 
 
 The [ring proofs](../../CatLib/FusionRing/Dimension/GeneratorField.lean), [Galois grading](../../CatLib/FusionRing/Grading/GaloisDimension.lean) and [categorical consequences](../../CatLib/FusionCategory/Grading/DimensionFields.lean) are reusable separately. The categorical results use an algebraically closed ground field.
 
+## Column fields and the central charge
+
+The [arithmetic bound](../../CatLib/NumberTheory/CarmichaelBound.lean) uses the largest modulus whose Carmichael exponent **divides** n. This agrees with the largest modulus of exponent exactly n when such a modulus exists. The divisibility convention also covers gaps in the range of the Carmichael function, as in the paper's table for n = 14.
+
+The [column field](../../CatLib/Modular/ColumnField.lean) is finite abelian Galois over ℚ. Its Galois exponent N acts trivially on the column. The [charge proofs](../../CatLib/Modular/ColumnCharge.lean) have three scopes.
+
+* Proposition 2.1 and Corollary 2.2 follow assuming squared Galois symmetry on the normalized diagonal θᵢ/ζ, with ζ³ = ξ. CatLib's [Dong–Lin–Ng reader](../P2012_Dong_Lin_Ng_CongruenceProperty/Main.lean) proves symmetry on ratios. Removing the normalization hypothesis in full generality remains open here.
+* For every complex modular category, projective symmetry at the vacuum implies that the orders of both ξ and the product of twists divide f(2N).
+* When 3 does not divide the rank, the determinant relation ξ^(4 rank) = (∏ θᵢ)^12 gives the full f(2N)/3 bound without the lift hypothesis.
+
 ## Remaining scope
 
-The central charge bound and Witt subgroup are outstanding. The quantum group tables and case calculations are outside the selected targets.
+The Witt subgroup is outstanding. The quantum group tables and case calculations are outside the selected targets.

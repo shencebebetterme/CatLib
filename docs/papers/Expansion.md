@@ -11,7 +11,7 @@ I selected papers for results that other proofs can use, especially recognition 
 1. [Natale · main targets checked](../../papers/P20111008_Natale_FaithfulSimpleObjects/README.md) · [Lean](../../papers/P20111008_Natale_FaithfulSimpleObjects/Main.lean). Theorems 2.1, 4.1 and 4.7, Corollary 4.4(i), Proposition 4.8, Lemma 5.4(i) and Theorems 5.5 and 6.5 are checked. The guide specifies the universe and field assumptions and remaining secondary statements.
 2. [Burciu · main targets checked](../../papers/P20150316_Burciu_BrauerTheorem/README.md) · [Lean](../../papers/P20150316_Burciu_BrauerTheorem/Main.lean). Theorem 3.9 for simple constituents, Proposition 3.14, Theorems 4.1 and 4.2 for faithful simples, and Corollary 4.4 are checked.
 3. [Yu · general targets checked](../../papers/P20200103_Yu_SmallGlobalDimensions/README.md) · [Lean](../../papers/P20200103_Yu_SmallGlobalDimensions/Main.lean). Theorem 3.1 and Corollary 3.3 are checked over ℂ.
-4. [Gannon–Schopieray · in progress](../../papers/P20191227_Gannon_Schopieray_DimensionFields/README.md) · [Lean](../../papers/P20191227_Gannon_Schopieray_DimensionFields/Main.lean). Lemma 1.1 and Propositions 1.3–1.9 are checked with the positivity conditions in the guide. Central charge and Witt classes remain open. Papers 5–52 are queued.
+4. [Gannon–Schopieray · in progress](../../papers/P20191227_Gannon_Schopieray_DimensionFields/README.md) · [Lean](../../papers/P20191227_Gannon_Schopieray_DimensionFields/Main.lean). Lemma 1.1 and Propositions 1.3–1.9 are checked with the positivity conditions in the guide. The sharp charge bound is checked for rank coprime to three, and in general assuming linear Galois symmetry. Witt classes remain open. Papers 5–52 are queued.
 
 ## Starting points in Lean
 
