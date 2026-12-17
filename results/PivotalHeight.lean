@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Sphericalization.Diagonal
 public import CatLib.FusionCategory.Sphericalization.RootFormula
 public import CatLib.FusionCategory.Sphericalization.RootTower
 public import CatLib.FusionCategory.ModularHeight
+public import CatLib.FusionCategory.Grading.SlopeRank
 
 /-! # Pivotal height, root covers and modular data
 
@@ -53,3 +54,15 @@ of a pivotal structure. At finite height `r` the least slope order is `2 ^ r`.
 #check CatLib.ModularHeight.two_pow_height
 #check CatLib.ModularHeight.exists_even
 #check CatLib.ModularHeight.even_equivalence
+
+/-! ## Rank bounds and gluing -/
+
+-- The slope grading gives an intrinsic bound. For glued categories the
+-- branch Gram matrix and one column of the right branching matrix
+-- determine the rank and the available pivots.
+#check CatLib.rank_lower_of_pivotalHeight
+#check CatLib.Witt.Product.glue
+#check CatLib.ModularHeight.branching
+#check CatLib.ModularHeight.subalgebraGram
+#check CatLib.ModularHeight.four_le
+#check CatLib.CyclicMetric.squareOrder

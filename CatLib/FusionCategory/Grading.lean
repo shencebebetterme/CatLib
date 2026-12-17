@@ -33,6 +33,7 @@ public import CatLib.FusionCategory.Grading.RepresentationCentralizer
 public import CatLib.FusionCategory.Grading.SolvableInvertible
 public import CatLib.FusionCategory.Grading.SolvableProducts
 public import CatLib.FusionCategory.Grading.SmallRank
+public import CatLib.FusionCategory.Grading.SlopeRank
 public import CatLib.FusionCategory.Grading.UniversalIndex
 public import CatLib.FusionCategory.Grading.TwoPrimeSolvability
 public import CatLib.FusionCategory.Grading.WeakIntegrality

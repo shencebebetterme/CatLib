@@ -33,6 +33,19 @@ example : ∃ (n : ℕ) (H : Type) (_ : Group H) (_ : Finite H),
 
 example : ∃ d : ℕ, 0 < d ∧ UniversalRank d := universality
 
+-- These statements must be usable without a prescribed WZW extension,
+-- gluing witness or nonpivotal input.
+example : ∃ M : Model, M.rank = 24 ∧ M.height = 1 ∧
+    Nat.card (PivotalStructure M.C) = 2 ∧
+    (∀ p : PivotalStructure M.C, orderOf (pivotalSlopeAut ℂ p) = 2) ∧
+    ¬ AdmitsSphericalStructure M.C := theorem_10_4
+
+example : IsLeast {d | DirectRank d} 24 := theorem_10_4_minimal
+
+example (r : ℕ) : ∃ M : Model, M.rank = 24 * 2^r ∧ M.height = r ∧
+    Nat.card (PivotalStructure M.C) = 2^r ∧
+    ∀ p : PivotalStructure M.C, orderOf (pivotalSlopeAut ℂ p) = 2^r := theorem_10_6 r
+
 #print axioms theorem_A_characters
 #print axioms theorem_A_slope
 #print axioms theorem_A
@@ -50,6 +63,16 @@ example : ∃ d : ℕ, 0 < d ∧ UniversalRank d := universality
 #print axioms proposition_4_1
 #print axioms theorem_5_7
 #print axioms theorem_5_7_rank
+#print axioms proposition_10_1
+#print axioms lemma_10_2
+#print axioms proposition_10_3
+#print axioms proposition_10_3_gluing
+#print axioms theorem_10_4
+#print axioms theorem_10_4_minimal
+#print axioms proposition_10_5
+#print axioms pointed_bounds
+#print axioms lin_zheng
+#print axioms theorem_10_6
 
 -- Fail on any nonstandard axiom, including an admitted proof, in the
 -- exported declarations of the reader and the imported subject modules.
@@ -61,7 +84,19 @@ run_cmd do
     `CatLib.FusionCategory.Grading.SmallRank, `CatLib.FusionCategory.Grading.TrivialOfCenter,
     `CatLib.FusionCategory.Grading.UniversalIndex, `CatLib.GroupTheory.TwoHeight,
     `CatLib.GroupTheory.TwoHeightAbelianization, `CatLib.GroupTheory.AbelianizationQuotient,
-    `CatLib.GroupTheory.SimultaneousHeights]
+    `CatLib.GroupTheory.SimultaneousHeights,
+    `CatLib.FusionCategory.Grading.SlopeNormalization, `CatLib.FusionCategory.Grading.SlopeRank,
+    `CatLib.GroupTheory.CyclicMetric, `CatLib.GroupTheory.CyclicMetricCoset,
+    `CatLib.GroupTheory.CyclicMetricSubgroup, `CatLib.FusionCategory.Center.BranchGram,
+    `CatLib.FusionCategory.Center.BranchGramProduct, `CatLib.FusionCategory.Center.BranchGramVacuum,
+    `CatLib.FusionCategory.Witt.Diagonal, `CatLib.FusionCategory.Witt.Gluing,
+    `CatLib.FusionCategory.Witt.GluingBoth, `CatLib.FusionCategory.Witt.GluingDiagonal,
+    `CatLib.FusionCategory.Witt.GluingFactor, `CatLib.FusionCategory.Witt.GluingTransport,
+    `CatLib.FusionCategory.Witt.ProductRibbon, `CatLib.FusionCategory.Witt.ProductRibbonDescent,
+    `CatLib.Models.WZW.SpecialLinearFour, `CatLib.Models.WZW.ExceptionalFour,
+    `CatLib.Models.WZW.SymplecticFour.AdjointBranches, `CatLib.Models.WZW.SymplecticFour.IsingBranches,
+    `CatLib.Models.WZW.SymplecticFour.IsingGalois, `CatLib.LinearAlgebra.AdjacencyEigenvector,
+    `CatLib.LinearAlgebra.CliffordMatrices]
   let mut count : Nat := 0
   for mod in env.header.moduleNames, data in env.header.moduleData do
     unless roots.any (·.isPrefixOf mod) do continue
