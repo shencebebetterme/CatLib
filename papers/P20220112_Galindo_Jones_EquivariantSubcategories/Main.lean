@@ -5,7 +5,7 @@ Created: 2026-12-17 23:28:20 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Equivariant.Classification
+public import CatLib.FusionCategory.Equivariant.Dimension
 
 /-! # Equivariant fusion subcategories
 
@@ -56,3 +56,17 @@ open CatLib.EquivariantObject
 #check Triple.objects_injective
 #check fusionSubcategoryEquiv
 #check Triple.objects_le_iff
+
+-- Corollary 4.9(1).
+#check CatLib.homTrace_cyclic
+#check CatLib.homTrace_biproduct
+#check Triple.traceMap_image
+#check Triple.difference_off
+#check Triple.comp_traceMap
+#check Triple.hom_finrank_image
+#check Triple.trace_induced
+#check Triple.finrank_carrier_image
+#check Triple.fpDim_induced
+#check Triple.fpDim_image
+#check Triple.fpDim_restricted
+#check Triple.fpDim_objects

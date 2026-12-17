@@ -20,4 +20,10 @@ The [restricted embedding criterion](../../CatLib/FusionCategory/Equivariant/Sat
 2. Starting from a triple, the [compatible objects](../../CatLib/FusionCategory/Equivariant/Compatible.lean) form a fusion subcategory. [Comparing the two H-actions](../../CatLib/FusionCategory/Equivariant/Difference.lean) gives an equivariant sum of endomorphisms. On [induction](../../CatLib/FusionCategory/Equivariant/RestrictedInduction.lean), its image is compatible and the identity block is the identity.
 3. This [recovers E and H](../../CatLib/FusionCategory/Equivariant/Recovery.lean). Every object of E occurs as a summand. For the induced unit, the block from g to the identity vanishes off H. This detects all elements outside H. Naturality on summands then recovers the trivialization.
 
-[Corollary 4.9(2)](../../CatLib/FusionCategory/Equivariant/Classification.lean) compares two triples by inclusion of their subcategories, reverse inclusion of their subgroups, and equality of the trivializations on the common domain. The dimension formula in part (1) remains open.
+[Corollary 4.9(2)](../../CatLib/FusionCategory/Equivariant/Classification.lean) compares two triples by inclusion of their subcategories, reverse inclusion of their subgroups, and equality of the trivializations on the common domain.
+
+## Dimension
+
+[Corollary 4.9(1)](../../CatLib/FusionCategory/Equivariant/Dimension.lean) gives FPdim(P) = [G : H] FPdim(E). On induction of an object A of E, the compatible part has [dimension](../../CatLib/FusionCategory/Equivariant/InductionMultiplicity.lean) [G : H] FPdim(A). To see this, compute the trace of the sum on Hom(B, Ind A) in two ways. Cyclicity through the image gives the order of H times the compatible multiplicity. In the orbit sum every nonidentity element has vanishing [diagonal blocks](../../CatLib/CategoryTheory/Linear/HomTrace.lean). Summing against the FP dimensions of simples and applying the induction adjunction gives the formula.
+
+The specializations to pointed categories and Hopf algebras in later sections are outside the general classification proved here.

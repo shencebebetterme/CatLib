@@ -29,9 +29,9 @@ variable [Fintype G]
 local notation "Ind" => induction G C
 
 /-- The sum factors in the equivariant category through a compatible object. -/
-theorem traceMap_factors {X : D} (x : T.E X.obj) :
+theorem traceMap_image {X : D} (x : T.E X.obj) :
     ∃ (Y : D) (_ : T.objects Y) (p : X ⟶ Y) (i : Y ⟶ X),
-      p ≫ i = T.traceMap (X := X) x := by
+      Mono i ∧ p ≫ i = T.traceMap (X := X) x := by
   let f := T.traceMap (X := X) x
   let Y := image f
   let p := factorThruImage f
@@ -40,7 +40,7 @@ theorem traceMap_factors {X : D} (x : T.E X.obj) :
   let : Mono i.hom := (forget G C).map_mono i
   let : Epi p.hom := (forget G C).map_epi p
   let y : T.E Y.obj := T.closed.subquotient ⟨Y.obj,i.hom,𝟙 _,inferInstance,inferInstance⟩ x
-  refine ⟨Y,⟨y,?_⟩,p,i,image.fac f⟩
+  refine ⟨Y,⟨y,?_⟩,p,i,inferInstance,image.fac f⟩
   intro h a
   have fixed : i.hom ≫ T.difference (X := X) x ⟨h,a⟩ = i.hom := by
     apply (cancel_epi p.hom).mp
@@ -51,6 +51,13 @@ theorem traceMap_factors {X : D} (x : T.E X.obj) :
   conv_lhs => rw [← fixed,← Category.assoc,i.comm,Category.assoc]
   rw [difference,Iso.hom_inv_id_assoc]
 
+/-- The sum factors in the equivariant category through a compatible object. -/
+theorem traceMap_factors {X : D} (x : T.E X.obj) :
+    ∃ (Y : D) (_ : T.objects Y) (p : X ⟶ Y) (i : Y ⟶ X),
+      p ≫ i = T.traceMap (X := X) x := by
+  obtain ⟨Y,y,p,i,_,e⟩ := T.traceMap_image k (X := X) x
+  exact ⟨Y,y,p,i,e⟩
+
 variable {A : C} (a : T.E A)
 
 include a in
@@ -60,20 +67,25 @@ theorem induced_mem : T.E ((Ind).obj A).obj := by
   exact T.closed.of_retract (.ofIso u.symm) (T.closed.sum _ (fun i => T.stable (e i) a))
 
 /-- On induction the discrepancy permutes summands by inverse left translation. -/
+theorem difference_off (h : T.H) (g j : G) (ne : g ≠ h.val*j) :
+    biproduct.ι (orbit G A) g ≫ T.difference (X := (Ind).obj A) (T.induced_mem k a) h ≫
+      biproduct.π (orbit G A) j = 0 := by
+  have b : (inductionAction A h.val).hom ≫ biproduct.π (orbit G A) (h.val*j) =
+      (act C h.val).map (biproduct.π (orbit G A) j) ≫ (mulIso C h.val j).hom.app A := by
+    exact inductionAction_π A h.val j
+  have e : (inductionAction A h.val).inv ≫ (act C h.val).map (biproduct.π (orbit G A) j) =
+      biproduct.π (orbit G A) (h.val*j) ≫ (mulIso C h.val j).inv.app A := by
+    apply (cancel_epi (inductionAction A h.val).hom).mp
+    erw [Iso.hom_inv_id_assoc,← Category.assoc,b,Category.assoc,Iso.hom_inv_id_app,Category.comp_id]
+  rw [difference, Category.assoc,T.natural h.property _ (T.stable j a)]
+  change _ ≫ (inductionAction A h.val).inv ≫ _ ≫ _ = _
+  rw [← Category.assoc (inductionAction A h.val).inv,e,Category.assoc,
+    biproduct.ι_π_ne_assoc _ ne,zero_comp]
+
 theorem difference_block (h : T.H) (g : G) (ne : g ≠ h.val) :
     biproduct.ι (orbit G A) g ≫ T.difference (X := (Ind).obj A) (T.induced_mem k a) h ≫
       biproduct.π (orbit G A) 1 = 0 := by
-  have b : (inductionAction A h.val).hom ≫ biproduct.π (orbit G A) (h.val*1) =
-      (act C h.val).map (biproduct.π (orbit G A) 1) ≫ (mulIso C h.val 1).hom.app A := by
-    exact inductionAction_π A h.val 1
-  have e : (inductionAction A h.val).inv ≫ (act C h.val).map (biproduct.π (orbit G A) 1) =
-      biproduct.π (orbit G A) (h.val*1) ≫ (mulIso C h.val 1).inv.app A := by
-    apply (cancel_epi (inductionAction A h.val).hom).mp
-    erw [Iso.hom_inv_id_assoc,← Category.assoc,b,Category.assoc,Iso.hom_inv_id_app,Category.comp_id]
-  rw [difference, Category.assoc,T.natural h.property _ (T.stable 1 a)]
-  change _ ≫ (inductionAction A h.val).inv ≫ _ ≫ _ = _
-  rw [← Category.assoc (inductionAction A h.val).inv,e,Category.assoc,
-    biproduct.ι_π_ne_assoc _ (show g ≠ h.val*1 by simpa using ne),zero_comp]
+  exact T.difference_off k a h g 1 (by simpa using ne)
 
 theorem traceMap_block (g : G) (hg : g ∉ T.H) :
     biproduct.ι (orbit G A) g ≫ (T.traceMap (X := (Ind).obj A) (T.induced_mem k a)).hom ≫

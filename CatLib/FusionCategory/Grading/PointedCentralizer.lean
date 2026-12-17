@@ -6,6 +6,7 @@ Created: 2026-12-12 03:43:51 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.AdjointCentralizer
+public import CatLib.FusionCategory.Grading.SubcategoryLabels
 public import CatLib.CategoryTheory.Monoidal.InvertibleClasses
 
 /-! # Pointed and adjoint subcategories of a nondegenerate braided fusion category -/
@@ -20,20 +21,6 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [BraidedFusionCategory k C]
   [Fintype (SimpleClass C)]
 local notation "Sub" => ClosedSimpleClasses k C
-
-/-- The simple labels of a tensor subcategory together with its closure operations. -/
-def IsTensorSubcategory.simpleClasses {P : ObjectProperty C} (h : IsTensorSubcategory P) : Sub :=
-  ClosedSimpleClasses.ofTensorClosed k (fun i => P i.rep) (h.of_iso (fusionUnitClassRepIso k).symm h.unit) (by
-    intro i j l hi hj n
-    obtain ⟨f,hf⟩ := Module.finrank_pos_iff_exists_ne_zero.mp (Nat.pos_of_ne_zero n)
-    let := mono_of_nonzero_from_simple hf
-    exact h.of_mono f (h.tensor hi hj))
-
-omit [Fintype (SimpleClass C)] in
-theorem IsTensorSubcategory.simpleClasses_property {P : ObjectProperty C} (h : IsTensorSubcategory P) :
-    (h.simpleClasses (k := k)).property = P := by
-  funext X
-  exact propext (h.iff_support k X).symm
 
 include k in
 theorem braidedCentralizer_double_of_nondegenerate [CharZero k] (nd : IsMugerNondegenerate C)

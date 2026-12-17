@@ -3,7 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-17 23:28:23 +08:00
 -/
-import CatLib.FusionCategory.Equivariant.Classification
+import CatLib.FusionCategory.Equivariant.Dimension
 
 /-! # Equivariant fusion subcategories
 
@@ -54,3 +54,17 @@ open CatLib.EquivariantObject
 #print axioms Triple.objects_injective
 #print axioms fusionSubcategoryEquiv
 #print axioms Triple.objects_le_iff
+
+-- Corollary 4.9(1).
+#print axioms CatLib.homTrace_cyclic
+#print axioms CatLib.homTrace_biproduct
+#print axioms Triple.traceMap_image
+#print axioms Triple.difference_off
+#print axioms Triple.comp_traceMap
+#print axioms Triple.hom_finrank_image
+#print axioms Triple.trace_induced
+#print axioms Triple.finrank_carrier_image
+#print axioms Triple.fpDim_induced
+#print axioms Triple.fpDim_image
+#print axioms Triple.fpDim_restricted
+#print axioms Triple.fpDim_objects
