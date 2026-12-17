@@ -3,12 +3,52 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-18 02:08:35 +08:00
 -/
-import CatLib.FusionCategory.Center.RepresentationInduction
+import CatLib.FusionCategory.Center.GrassmannianOrder
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
 open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 
+-- Proposition 4.1 and the description of tensor autoequivalences.
+#print axioms ScalarCocycle.classes_eq_iff
+#print axioms ScalarCocycle.classes_surjective
+#print axioms ScalarCocycle.pull_inner
+#print axioms ScalarCocycle.outerAction_apply
+#print axioms scalarAuto_tensor
+#print axioms scalarAuto_comp
+#print axioms scalarAuto_congr
+#print axioms isAssociatorGauge_of_lineScalars
+#print axioms lineScalars_tensor
+#print axioms changeTwist_scalar
+#print axioms exists_scalarAuto
+
+-- Proposition 6.5 on the kernel of induction.
+#print axioms RegularTransport.projection
+#print axioms RegularTransport.multiply_apply
+#print axioms KernelTest.coeff_mul
+#print axioms KernelTest.necessary
+#print axioms innerTransport
+#print axioms inductionClass_mul
+#print axioms inductionClass_eq_one_iff
+
+-- Induction, Remark 6.6 and Lemma 6.10.
+#print axioms freeInduction_monoidal
+#print axioms descend_of_algebra
+#print axioms monoidallyIsomorphic_of_forget
+#print axioms isInduced_iff
+#print axioms canonicalIso
+#print axioms induction_image
+#print axioms induce_eq_iff
+#print axioms induce_comp
+#print axioms induce_eq_one_iff
+#print axioms induce_id
+#print axioms induce_injective
+#print axioms mem_stabilizer_iff_induced
+
+-- Remark 7.5. Detect the associator and remember the representation image.
+#print axioms module_count_lt_of_twist
+#print axioms morita_untwisted_iff
+#print axioms equivalent_of_morita_untwisted
 #print axioms CentralCondensation.exists_pointedCenter_with_multiplicities
 #print axioms HasIndependentAction.exists_marked_center
 #print axioms Deequivariantization.functions_faithful
@@ -48,16 +88,14 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms grassmannian_subsingleton
 #print axioms stabilizer_eq_top
 
--- Induction, Remark 6.6 and Lemma 6.10.
-#print axioms freeInduction_monoidal
-#print axioms descend_of_algebra
-#print axioms monoidallyIsomorphic_of_forget
-#print axioms isInduced_iff
-#print axioms canonicalIso
-#print axioms induction_image
-#print axioms induce_eq_iff
-#print axioms induce_comp
-#print axioms induce_eq_one_iff
-#print axioms induce_id
-#print axioms induce_injective
-#print axioms mem_stabilizer_iff_induced
+-- Corollary 6.9, equation (30), Corollaries 7.7 and 7.8.
+#print axioms mem_stabilizer_iff_parameters
+#print axioms secondInduction_apply
+#print axioms outerInduction_apply
+#print axioms induction_conj
+#print axioms parameterAction_injective
+#print axioms range_parameterAction
+#print axioms stabilizerEquiv
+#print axioms stabilizerEquiv_apply
+#print axioms centerAut_order
+#print axioms centerAutEquiv

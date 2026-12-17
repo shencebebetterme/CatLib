@@ -61,6 +61,40 @@ theorem tensoratorAut_hom_of_iso {X Y : GradedVec k G} {a b : G} {r : k}
   rw [← tensoratorAut_natural, hr]
   simp
 
+/-- The actual tensorator scalars, in any choice of homogeneous lines,
+satisfy the gauge equation. -/
+theorem isAssociatorGauge_of_lineScalars {j : G → G → kˣ}
+    (hj : ∀ a b, (tensoratorAut hω hη (line k a) (line k b)).hom = (j a b : k) • 𝟙 _) :
+    IsAssociatorGauge ω η j := by
+  intro a b c
+  let X := line k a
+  let Y := line k b
+  let Z := line k c
+  have left := tensoratorAut_hom_of_iso hω hη (hj (a*b) c) (lineTensorIso k a b) (Iso.refl Z)
+  have right := tensoratorAut_hom_of_iso hω hη (hj a (b*c)) (Iso.refl X) (lineTensorIso k b c)
+  have eq :
+      (tensoratorAut hω hη X Y).hom ▷ Z ≫
+        (tensoratorAut hω hη (X ⊗ Y) Z).hom ≫ (lineAssociator ω a b c).hom =
+      (lineAssociator η a b c).hom ≫ X ◁ (tensoratorAut hω hη Y Z).hom ≫ (tensoratorAut hω hη X (Y ⊗ Z)).hom :=
+    Functor.LaxMonoidal.associativity (changeTwist hω hη).functor X Y Z
+  rw [left, right, hj a b, hj b c, lineAssociator_hom, lineAssociator_hom] at eq
+  change ((j a b : k) • 𝟙 (X ⊗ Y)) ▷ Z ≫
+      ((j (a*b) c : k) • 𝟙 ((X ⊗ Y) ⊗ Z)) ≫ ((ω a b c : k) • (α_ X Y Z).hom) =
+    ((η a b c : k) • (α_ X Y Z).hom) ≫ X ◁ ((j b c : k) • 𝟙 (Y ⊗ Z)) ≫ ((j a (b*c) : k) • 𝟙 (X ⊗ Y ⊗ Z)) at eq
+  simp only [MonoidalLinear.smul_whiskerRight, MonoidalLinear.whiskerLeft_smul, id_whiskerRight,
+    whiskerLeft_id, Linear.smul_comp, Linear.comp_smul, Category.id_comp, Category.comp_id, smul_smul] at eq
+  let iso := (lineTensorIso k a b ⊗ᵢ Iso.refl Z) ≪≫ lineTensorIso k (a*b) c
+  let : Simple ((X ⊗ Y) ⊗ Z) := Simple.of_iso iso
+  have hn : (α_ X Y Z).hom ≠ 0 := by
+    intro hz
+    exact Simple.not_isZero _ (Limits.IsZero.of_mono_eq_zero _ hz)
+  have unitsEq : j a b * (j (a*b) c * ω a b c) = η a b c * (j b c * j a (b*c)) := by
+    apply Units.ext
+    apply smul_left_injective k hn
+    simpa only [Units.val_mul, mul_comm, mul_left_comm, mul_assoc] using eq
+  rw [associatorCoboundary, ← mul_div_assoc, eq_div_iff_mul_eq']
+  simpa only [mul_comm, mul_left_comm, mul_assoc] using unitsEq
+
 end
 
 /-- The identity on underlying graded spaces admits a tensor structure exactly when
@@ -71,34 +105,7 @@ theorem changeTwist_monoidal_iff :
   · rintro ⟨m⟩
     let := m
     choose j hj using exists_lineTensoratorScalar hω hη
-    refine ⟨j, fun a b c => ?_⟩
-    let X := line k a
-    let Y := line k b
-    let Z := line k c
-    have left := tensoratorAut_hom_of_iso hω hη (hj (a*b) c) (lineTensorIso k a b) (Iso.refl Z)
-    have right := tensoratorAut_hom_of_iso hω hη (hj a (b*c)) (Iso.refl X) (lineTensorIso k b c)
-    have eq :
-        (tensoratorAut hω hη X Y).hom ▷ Z ≫
-          (tensoratorAut hω hη (X ⊗ Y) Z).hom ≫ (lineAssociator ω a b c).hom =
-        (lineAssociator η a b c).hom ≫ X ◁ (tensoratorAut hω hη Y Z).hom ≫ (tensoratorAut hω hη X (Y ⊗ Z)).hom :=
-      Functor.LaxMonoidal.associativity (changeTwist hω hη).functor X Y Z
-    rw [left, right, hj a b, hj b c, lineAssociator_hom, lineAssociator_hom] at eq
-    change ((j a b : k) • 𝟙 (X ⊗ Y)) ▷ Z ≫
-        ((j (a*b) c : k) • 𝟙 ((X ⊗ Y) ⊗ Z)) ≫ ((ω a b c : k) • (α_ X Y Z).hom) =
-      ((η a b c : k) • (α_ X Y Z).hom) ≫ X ◁ ((j b c : k) • 𝟙 (Y ⊗ Z)) ≫ ((j a (b*c) : k) • 𝟙 (X ⊗ Y ⊗ Z)) at eq
-    simp only [MonoidalLinear.smul_whiskerRight, MonoidalLinear.whiskerLeft_smul, id_whiskerRight,
-      whiskerLeft_id, Linear.smul_comp, Linear.comp_smul, Category.id_comp, Category.comp_id, smul_smul] at eq
-    let iso := (lineTensorIso k a b ⊗ᵢ Iso.refl Z) ≪≫ lineTensorIso k (a*b) c
-    let : Simple ((X ⊗ Y) ⊗ Z) := Simple.of_iso iso
-    have hn : (α_ X Y Z).hom ≠ 0 := by
-      intro hz
-      exact Simple.not_isZero _ (Limits.IsZero.of_mono_eq_zero _ hz)
-    have unitsEq : j a b * (j (a*b) c * ω a b c) = η a b c * (j b c * j a (b*c)) := by
-      apply Units.ext
-      apply smul_left_injective k hn
-      simpa only [Units.val_mul, mul_comm, mul_left_comm, mul_assoc] using eq
-    rw [associatorCoboundary, ← mul_div_assoc, eq_div_iff_mul_eq']
-    simpa only [mul_comm, mul_left_comm, mul_assoc] using unitsEq
+    exact ⟨j, isAssociatorGauge_of_lineScalars hω hη hj⟩
   · rintro ⟨j, hj⟩
     exact ⟨gaugeMonoidal hω hη hj⟩
 

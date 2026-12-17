@@ -5,7 +5,7 @@ Created: 2026-12-18 02:08:32 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Center.RepresentationInduction
+public import CatLib.FusionCategory.Center.GrassmannianOrder
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -13,6 +13,42 @@ Dmitri Nikshych and Brianna Riepel, [arXiv:1309.5026v2](https://arxiv.org/abs/13
 -/
 
 open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
+
+-- Proposition 4.1 and the description of tensor autoequivalences.
+#check ScalarCocycle.classes_eq_iff
+#check ScalarCocycle.classes_surjective
+#check ScalarCocycle.pull_inner
+#check ScalarCocycle.outerAction_apply
+#check scalarAuto_tensor
+#check scalarAuto_comp
+#check scalarAuto_congr
+#check isAssociatorGauge_of_lineScalars
+#check lineScalars_tensor
+#check changeTwist_scalar
+#check exists_scalarAuto
+
+-- Proposition 6.5 on the kernel of induction.
+#check RegularTransport.projection
+#check RegularTransport.multiply_apply
+#check KernelTest.coeff_mul
+#check KernelTest.necessary
+#check innerTransport
+#check inductionClass_mul
+#check inductionClass_eq_one_iff
+
+-- Induction, Remark 6.6 and Lemma 6.10.
+#check freeInduction_monoidal
+#check descend_of_algebra
+#check monoidallyIsomorphic_of_forget
+#check isInduced_iff
+#check canonicalIso
+#check induction_image
+#check induce_eq_iff
+#check induce_comp
+#check induce_eq_one_iff
+#check induce_id
+#check induce_injective
+#check mem_stabilizer_iff_induced
 
 -- Remark 7.5. Detect the associator and remember the representation image.
 #check module_count_lt_of_twist
@@ -57,16 +93,14 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check grassmannian_subsingleton
 #check stabilizer_eq_top
 
--- Induction, Remark 6.6 and Lemma 6.10.
-#check freeInduction_monoidal
-#check descend_of_algebra
-#check monoidallyIsomorphic_of_forget
-#check isInduced_iff
-#check canonicalIso
-#check induction_image
-#check induce_eq_iff
-#check induce_comp
-#check induce_eq_one_iff
-#check induce_id
-#check induce_injective
-#check mem_stabilizer_iff_induced
+-- Corollary 6.9, equation (30), Corollaries 7.7 and 7.8.
+#check mem_stabilizer_iff_parameters
+#check secondInduction_apply
+#check outerInduction_apply
+#check induction_conj
+#check parameterAction_injective
+#check range_parameterAction
+#check stabilizerEquiv
+#check stabilizerEquiv_apply
+#check centerAut_order
+#check centerAutEquiv
