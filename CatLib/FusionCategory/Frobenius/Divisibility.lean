@@ -21,6 +21,7 @@ public import CatLib.FusionCategory.Frobenius.DiskTrees
 public import CatLib.FusionCategory.Frobenius.FaithfulOrbit
 public import CatLib.FusionCategory.Frobenius.FiniteGeometry
 public import CatLib.FusionCategory.Frobenius.IntegralActor
+public import CatLib.FusionCategory.Frobenius.OrbitCut
 public import CatLib.FusionCategory.Frobenius.IntervalCycles
 public import CatLib.FusionCategory.Frobenius.Isaacs
 public import CatLib.FusionCategory.Frobenius.LocalAdjoint
@@ -118,6 +119,11 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   generation by labels of nonintegral ratio on every stage orbit, without
   a pivot. `Tower.of_pair_loop_gap` tests the other label of a pair.
   `Frobenius.divisibility_of_stage_survivors` gives the joint signed test.
+* `Frobenius.divisibility_of_prime_test` uses one prime for all signed
+  minors and products on all stages. `Tower.SignedElimination.PrimeTest.mixed`
+  forces one surviving actor to cross the cut and have a signed loop on
+  the missing side. `Tower.SignedElimination.pair_denominator` tests the
+  reduced mixing denominators against two orbit indices.
 * `Frobenius.minimal_test_iff` uses induction on spherical rank. Every
   excluded label must generate. The surviving part of its orbit
   generates at every positive stage by

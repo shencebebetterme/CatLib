@@ -98,6 +98,18 @@ example [Fintype (SimpleClass C)] (s : ∀ i : SimpleClass C, i.rep ≅ (doubleD
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
   Tower.of_pair_loop_gap s x pair S proper loops
 
+open scoped Classical in
+set_option backward.isDefEq.respectTransparency false in
+set_option synthInstance.maxSize 4096 in
+example [Fintype (SimpleClass C)] (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+    {n : ℕ} {x y : SimpleClass C} (pair : Tower.piece C n x = {x,y})
+    (no : ∀ a ∈ (fusionBasedRingData (C := C) ℂ).upperCentralSeries n,
+      (fusionBasedRingData (C := C) ℂ).Occurs a x y →
+      (fusionBasedRingData (C := C) ℂ).Occurs a x x →
+      ¬ (fusionBasedRingData (C := C) ℂ).Occurs a y y) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
+  Tower.SignedElimination.of_no_mixed_pair s pair no
+
 example : MinimalTest ↔ Palcoux.Theorem11 := minimal_test_iff
 
 example (test : MinimalTest) : Palcoux.Intrinsic C :=
@@ -1684,6 +1696,19 @@ end
 #print axioms Tower.pair_loops_generate
 #print axioms Tower.of_pair_loop_gap
 #print axioms divisibility_of_stage_survivors
+#print axioms Tower.orbit_product
+#print axioms Tower.norm_factor
+#print axioms Tower.stage_index
+#print axioms Tower.pair_index_quotient
+#print axioms Tower.Residue.product_survives
+#print axioms Tower.SignedElimination.minor
+#print axioms Tower.SignedElimination.common_prime
+#print axioms Tower.SignedElimination.of_coprime
+#print axioms Tower.SignedElimination.of_certificates
+#print axioms Tower.SignedElimination.PrimeTest.mixed
+#print axioms Tower.SignedElimination.of_no_mixed_pair
+#print axioms Tower.SignedElimination.pair_denominator
+#print axioms divisibility_of_prime_test
 #print axioms minimal_test_iff
 #print axioms MinimalObstruction.sibling_triple
 #print axioms MinimalObstruction.survivors_generate

@@ -140,6 +140,24 @@ A failure at $x$ gives [one support](../../CatLib/FusionCategory/Frobenius/Intri
 
 This holds without a pivot or minimality assumption on **every orbit of every stage**, including the terminal stage in trivial grading. Deleting the squared norm class of $x$ from any such orbit must leave enough simples to generate that orbit. For a pair $\{x,y\}$, even the stage actors of nonintegral ratio with $M_{ay}^y\ne0$ must generate the stage. Thus it suffices for divisibility at $x$ that all stage actors with $N_{ay}^y>0$ lie in a proper fusion subcategory of the stage. Cases where these actors generate the stage remain open in general.
 
+### Stabilizers, products and cuts in an orbit
+
+At one adjoint step the children of an orbit have equal mass. The parent actors taking a fixed child to itself form a union of orbits of the next stage, each of the same mass as that stage. Multiply the numbers of children along a path to obtain $k_O$, and the corresponding numbers of orbits in the stabilizers to obtain $h_O$. These [integers](../../CatLib/FusionCategory/Frobenius/OrbitStabilizer.lean) depend only on fusion support. For an orbit $O$ at stage $T$ the [signed projector formula](../../CatLib/FusionCategory/Frobenius/OrbitFactors.lean) gives
+
+$$D=k_O w(O),\qquad w(O)=h_O D_T,\qquad d_i d_j=h_O\sum_{a\in T} M_{ai}^j d_a\quad(i,j\in O).$$
+
+In particular $h_O$ divides every squared norm on $O$, and $k_O h_O$ is the index of the unit orbit at this stage.
+
+Let $J$ be the kernel of the finite reduction witnessing a failure and $V$ its surviving labels. Close the [signed rows](../../CatLib/FusionCategory/Frobenius/SignedOrbitMinors.lean) under addition, integer multiples, multiplication on both sides and projected trace identities. Two vanishing rows supported on $O$ can be paired using the displayed formula. Their product belongs to $J^2$. If the paired row is $m$ times a row $r$ and $h_O m$ divides any orbit index, multiplying by the complementary factor puts $D r$ (after evaluation) in $J^2$. Thus $r$ vanishes, even when the factor cancelled is a nonunit. In particular, if $i,j\in O$ are excluded, the row $(M_{ai}^j)_{a\in T}$ vanishes with all other coordinates set to zero.
+
+Conversely [two surviving dimensions](../../CatLib/FusionCategory/Frobenius/SurvivingProducts.lean) have product outside $J^2$. Indeed $U=J+(d_i)$ and $W=J+(d_j)$ both contain $D$. If $d_i d_j\in J^2$, then $UW=(U+W)J$. The Dedekind identity $UW=(U+W)(U\cap W)$ would force $D\in J$.
+
+[One prime](../../CatLib/FusionCategory/Frobenius/SignedOrbitPrime.lean) divides every multiplier putting a survivor in the vanishing rows or a product of survivors in the span of products of vanishing rows. Choose any second orbit $P$ at any stage. If for each $i\in O\cap V$ a row isolates $m_i$ times $i$ and $m_i^2\mid t k_O k_P$, the same prime divides $t$. Indeed $tD^2\in J^2$. Each $m_i$ can come from a separate determinant. Two coprime values of $t$ preclude such a failure.
+
+Finally, let $U=O\setminus V$ be nonempty. Consider the subcategory of $T$ preserving the [cut](../../CatLib/FusionCategory/Frobenius/OrbitCut.lean) between $U$ and its complement in both directions. Sum the vanishing diagonal rows over one of its orbits in $U$. Restriction to this subcategory evaluates to its nonvanishing dimension, so a surviving actor outside it contributes a signed loop in $U$. After taking the dual if necessary, this actor sends some member of $U$ across the cut. It also has a signed edge between survivors.
+
+On a pair $\{x,y\}$ with $x$ excluded, one actor must therefore mix the two labels and have nonzero signed diagonal entries at both. For every signed mixing coefficient $b=M_{ax}^y\ne0$ one may take any $m$ with $b\mid m(M_{ay}^y-M_{ax}^x)$ in the prime test. This includes the reduced denominator. Excluding simultaneous solutions of these conditions for arbitrary realizable orbits remains open.
+
 ### Induction on spherical rank
 
 A second [equivalent reduction](../../CatLib/FusionCategory/Frobenius/MinimalObstruction.lean) chooses a counterexample of least rank among spherical categories. This argument permits a generator that is not self-dual. Every simple outside $V$ fails divisibility, so it must tensor-generate the whole category. Otherwise the restricted pivot and the categorical index give the result by induction. Its universal degree must therefore have full order. When the universal grading is nontrivial, every label of every positive stage survives.
