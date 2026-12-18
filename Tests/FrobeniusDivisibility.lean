@@ -86,6 +86,27 @@ example [Fintype (SimpleClass C)] (p : PivotalStructure C) (hs : p.IsSpherical)
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
   Tower.of_pair_zero_diagonal p hs s pair ha zero actor
 
+example : MinimalTest ↔ Palcoux.Theorem11 := minimal_test_iff
+
+example (test : MinimalTest) : Palcoux.Intrinsic C :=
+  Palcoux.intrinsic_iff.mpr (divisibility_of_minimal_test test C)
+
+open scoped Classical in
+set_option backward.isDefEq.respectTransparency false in
+set_option synthInstance.maxSize 4096 in
+example [Fintype (SimpleClass C)] (p : PivotalStructure C) (hs : p.IsSpherical)
+    (even : Even (Nat.card (fusionUniversalGradingGroup ℂ C)))
+    (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+    {n t : ℕ} {x y a : SimpleClass C} (ne : x ≠ y) (pair : Tower.piece C (n+1) x = {x,y})
+    (ha : a ∈ (fusionBasedRingData (C := C) ℂ).upperCentralSeries (n+1))
+    (mix : (fusionBasedRingData (C := C) ℂ).Occurs a x y)
+    (dim : fusionFPDim ℂ a.rep = t) (small : t < 9) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) := by
+  by_contra fail
+  have bound := Tower.actor_lower_bound p hs s ne pair ha mix (t := t) dim fail
+  rw [ite_eq_left even] at bound
+  exact small.not_ge bound
+
 example : DegreeTwoGeneratorTest ↔ Palcoux.Theorem11 := degree_two_generator_test_iff
 
 example (test : DegreeTwoGeneratorTest) : Palcoux.Intrinsic C :=
@@ -1638,6 +1659,18 @@ end
 #print axioms Tower.JointObstruction.diagonal
 #print axioms Tower.of_pair_zero_diagonal
 #print axioms Tower.of_local_edge_covers
+#print axioms Tower.JointObstruction.between
+#print axioms Tower.JointObstruction.graded
+#print axioms minimal_test_iff
+#print axioms MinimalObstruction.sibling_triple
+#print axioms MinimalObstruction.survivors_generate
+#print axioms MinimalObstruction.pair_generator
+#print axioms Tower.of_ordinary_crossing
+#print axioms Tower.actor_square
+#print axioms Tower.actor_lower_bound
+#print axioms Tower.pseudo_actor_square
+#print axioms Tower.weak_pair_generators
+#print axioms weak_minimal_pair_bound
 #print axioms Palcoux.theorem11_intrinsic
 #print axioms Palcoux.theorem11_of_configuration_covers
 #print axioms integral_basis_at_place

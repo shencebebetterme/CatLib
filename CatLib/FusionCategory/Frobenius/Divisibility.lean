@@ -20,6 +20,7 @@ public import CatLib.FusionCategory.Frobenius.DiagonalMonomials
 public import CatLib.FusionCategory.Frobenius.DiskTrees
 public import CatLib.FusionCategory.Frobenius.FaithfulOrbit
 public import CatLib.FusionCategory.Frobenius.FiniteGeometry
+public import CatLib.FusionCategory.Frobenius.IntegralActor
 public import CatLib.FusionCategory.Frobenius.IntervalCycles
 public import CatLib.FusionCategory.Frobenius.Isaacs
 public import CatLib.FusionCategory.Frobenius.LocalAdjoint
@@ -43,7 +44,6 @@ public import CatLib.FusionCategory.Frobenius.PerturbationMoments
 public import CatLib.FusionCategory.Frobenius.ReflectionModel
 public import CatLib.FusionCategory.Frobenius.RemainingCenters
 public import CatLib.FusionCategory.Frobenius.PairedGram
-public import CatLib.FusionCategory.Frobenius.SurvivingEdges
 public import CatLib.FusionCategory.Frobenius.TowerObstruction
 public import CatLib.FusionCategory.Frobenius.TraceCriteria
 public import CatLib.FusionCategory.Frobenius.UniformBraidLattice
@@ -112,6 +112,15 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   an edge between surviving labels on every orbit of its stage.
   `Tower.of_pair_zero_diagonal` transfers divisibility from an actor
   with a zero diagonal, with no bound on the crossing multiplicity.
+* `Frobenius.minimal_test_iff` uses induction on spherical rank. Every
+  excluded label must generate. With nontrivial universal grading the
+  surviving part of its orbit generates at every positive stage by
+  `MinimalObstruction.survivors_generate`. This reduction allows
+  generators that are not self-dual.
+* `Tower.actor_square` uses an individual integral FP dimension and
+  `Tower.weak_pair_generators` tests the diagonal gaps of generators
+  in weakly integral categories. `weak_minimal_pair_bound` raises the
+  bound to ten in the minimal weakly integral case with even grading.
 * `Frobenius.degree_two_generator_test_iff` permits assuming the grading
   has order two, every stage has rank at least four, and the ambient
   rank is at least six and exceeds every orbit count by at least four.

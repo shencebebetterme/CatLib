@@ -10,8 +10,8 @@ public import CatLib.FusionCategory.Frobenius.PrimeSupport
 
 /-! # Restricting fusion matrices to surviving coordinates
 
-If a virtual combination of stage actors has zero matrix on the
-surviving rows and columns of one orbit, its dimension vanishes in the
+If a virtual combination of actors carries an orbit to a block and has
+zero matrix on the surviving rows and columns, its dimension vanishes in the
 original finite quotient. This conclusion retains nilpotent elements.
 -/
 
@@ -35,10 +35,26 @@ namespace PrimeOrbit
 
 def entry (r : I → ℤ) (i j : I) : ℤ := ∑ a, r a * product a i j
 
+/-- Each actor sends the source orbit into T, and its dual sends T back. -/
+def Carries (a : I) (S T : Set I) : Prop :=
+  ∀ i j, (B).Occurs a i j → (i ∈ S ↔ j ∈ T)
+
 def Compression (w : I → R) : Prop :=
+  ∀ (n : ℕ) (x : I) (T : Set I) (r : I → ℤ),
+    (∀ a, r a ≠ 0 → Carries a (piece C (n+1) x) T) →
+    (∀ i ∈ piece C (n+1) x, w i ≠ 0 → ∀ j ∈ T, w j ≠ 0 → entry r i j = 0) →
+    value w r = 0
+
+theorem Compression.square {w : SimpleClass C → R} (c : Compression w) :
   ∀ (n : ℕ) (x : I) (r : I → ℤ), (∀ a, r a ≠ 0 → a ∈ (B).upperCentralSeries (n+1)) →
     (∀ i ∈ piece C (n+1) x, w i ≠ 0 → ∀ j ∈ piece C (n+1) x, w j ≠ 0 → entry r i j = 0) →
-    value w r = 0
+    value w r = 0 := by
+  intro n x r act
+  apply c n x (piece C (n+1) x) r
+  intro a nz i j ij
+  have fwd : j ∈ piece C (n+1) i := ⟨a,act a nz,ij⟩
+  exact ⟨fun h => trans (B) (closed_stage (B) _) h fwd,fun h =>
+    trans (B) (closed_stage (B) _) h (back (B) (closed_stage (B) _) fwd)⟩
 
 theorem piece_mul {n : ℕ} {x a i j : I} (ha : a ∈ (B).upperCentralSeries n)
     (hi : i ∈ piece C n x) (nz : N a.rep i.rep j.rep ≠ 0) : j ∈ piece C n x := by
@@ -65,7 +81,8 @@ theorem compression (v : 𝓞 (K) →+* R) (onto : Function.Surjective v)
     (hd : v (∑ i : I, u i ^ 2) ≠ 0) (soc : ∀ r : R, r ≠ 0 → r ∣ v (∑ i : I, u i ^ 2)) :
     Compression (fun i => v (u i)) := by
   let := numberField (δ) (fun i => pivotalDimension_isIntegral ℂ p i.rep)
-  intro n x r act vanish
+  intro n x T r act vanish
+  let U := univ.filter (· ∈ T)
   let S := univ.filter (· ∈ piece C (n+1) x)
   let d := ∑ a : I, (r a : 𝓞 (K)) * u a
   suffices v d = 0 by simpa [d,value] using this
@@ -81,13 +98,13 @@ theorem compression (v : 𝓞 (K) →+* R) (onto : Function.Surjective v)
     rfl
   rw [eq,mul_left_comm]
   apply Ideal.mul_mem_left
-  have row (a i : I) (ha : a ∈ (B).upperCentralSeries (n+1)) (hi : i ∈ S) :
-      ∑ j ∈ S, (N a.rep i.rep j.rep : 𝓞 (K)) * u j = u a * u i := by
-    rw [sum_subset (subset_univ S) (by
+  have row (a i : I) (W : Finset I) (closed : ∀ j, (B).Occurs a i j → j ∈ W) :
+      ∑ j ∈ W, (N a.rep i.rep j.rep : 𝓞 (K)) * u j = u a * u i := by
+    rw [sum_subset (subset_univ W) (by
       intro j _ hj
       have z : N a.rep i.rep j.rep = 0 := by
         by_contra nz
-        exact hj (mem_filter.mpr ⟨mem_univ _,piece_mul ha (mem_filter.mp hi).2 nz⟩)
+        exact hj (closed j ((Perron.occurs ..).mpr (Nat.cast_ne_zero.mpr nz)))
       rw [z,Nat.cast_zero,zero_mul])]
     apply injective (K)
     simp only [map_sum,map_mul,map_natCast,lift_val]
@@ -96,7 +113,7 @@ theorem compression (v : 𝓞 (K) →+* R) (onto : Function.Surjective v)
     apply injective (K)
     rw [lift_val,lift_val]
     exact (pivotalDimension_dual_conj p a).trans (sphericalDimension_real p hs a.rep)
-  apply square_mass v S (u) (fun i j => (entry r i j : 𝓞 (K))) d
+  apply square_mass v S U (u) (fun i j => (entry r i j : 𝓞 (K))) d
   · intro i hi
     simp only [entry,product,Int.cast_sum,Int.cast_mul,Int.cast_natCast,d,sum_mul]
     rw [sum_comm]
@@ -104,7 +121,9 @@ theorem compression (v : 𝓞 (K) →+* R) (onto : Function.Surjective v)
     intro a _
     by_cases z : r a = 0
     · simp [z]
-    simp only [mul_assoc,← mul_sum,row a i (act a z) hi]
+    have e := row a i U (fun j ij => mem_filter.mpr
+      ⟨mem_univ _,(act a z i j ij).mp (mem_filter.mp hi).2⟩)
+    simp only [mul_assoc,← mul_sum,e]
   · intro j hj
     simp only [entry,product,Int.cast_sum,Int.cast_mul,Int.cast_natCast,d,sum_mul]
     rw [sum_comm]
@@ -112,7 +131,8 @@ theorem compression (v : 𝓞 (K) →+* R) (onto : Function.Surjective v)
     intro a _
     by_cases z : r a = 0
     · simp [z]
-    have eq' := row (fusionDualClass ℂ a) j ((closed_stage (B) _).dual (act a z)) hj
+    have eq' := row (fusionDualClass ℂ a) j S (fun i ji => mem_filter.mpr
+      ⟨mem_univ _,(act a z i j (((B).occurs_left_dual _ _ _).mpr ji)).mpr (mem_filter.mp hj).2⟩)
     simp only [dual_nat,dual] at eq'
     simp only [mul_assoc,← mul_sum,eq']
   · intro i hi ni j hj nj

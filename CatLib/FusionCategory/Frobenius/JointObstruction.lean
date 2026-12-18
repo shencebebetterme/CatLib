@@ -108,17 +108,25 @@ structure JointObstruction (V : Set I) (l : ℕ) : Prop where
   even : Nat.card (fusionUniversalGradingGroup ℂ C) = 2 → ∀ x ∉ V, EvenPairObstruction x
 
 include hs in
-theorem joint_of_failure (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
+theorem joint_failures (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
     (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
-    ∃ V l, x ∉ V ∧ JointObstruction p hs V l := by
+    ∃ V l, x ∉ V ∧ JointObstruction p hs V l ∧
+      ∀ i ∉ V, ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s i)) := by
   obtain ⟨A,c,f,w,Q,hw,compress,hx,k⟩ := Residue.common_kernel p hs s x fail
   obtain ⟨l,t⟩ := PrimeOrbit.common_prime hw
-  refine ⟨{i | w i ≠ 0},l,fun h => h hx,⟨A,c,f,w,hw,compress,rfl⟩,t,fun i hi n =>
+  refine ⟨{i | w i ≠ 0},l,fun h => h hx,⟨⟨A,c,f,w,hw,compress,rfl⟩,t,fun i hi n =>
     k.obstruction n hi,k.center p hs,?_,fun i hi n => pair_obstruction_of_failure s n i (k.miss hi),
-    fun two i hi => even_pair_obstruction s two i (k.miss hi)⟩
+    fun two i hi => even_pair_obstruction s two i (k.miss hi)⟩,fun _ hi => k.miss hi⟩
   intro i hi j hj
   simpa only [norm_eq C s] using bad_ne_norm s i (k.separates i hi hj)
 
+
+include hs in
+theorem joint_of_failure (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
+    (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
+    ∃ V l, x ∉ V ∧ JointObstruction p hs V l := by
+  obtain ⟨V,l,out,h,_⟩ := joint_failures p hs s x fail
+  exact ⟨V,l,out,h⟩
 
 /-- For a two-label orbit one and the same prime divides every crossing
 multiplicity. At the prime two the grading factor forces divisibility by four. -/

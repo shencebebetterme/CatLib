@@ -63,10 +63,10 @@ theorem cancel_square [IsDedekindDomain A] (onto : Function.Surjective v)
   exact no ((mul_left_cancel₀ ne same : U = J) ▸ du)
 
 
-theorem square_mass {ι : Type*} (S : Finset ι) (u : ι → A) (M : ι → ι → A) (a : A)
-    (row : ∀ i ∈ S, ∑ j ∈ S, M i j * u j = a * u i)
-    (col : ∀ j ∈ S, ∑ i ∈ S, M i j * u i = a * u j)
-    (zero : ∀ i ∈ S, v (u i) ≠ 0 → ∀ j ∈ S, v (u j) ≠ 0 → M i j = 0) :
+theorem square_mass {ι : Type*} (S T : Finset ι) (u : ι → A) (M : ι → ι → A) (a : A)
+    (row : ∀ i ∈ S, ∑ j ∈ T, M i j * u j = a * u i)
+    (col : ∀ j ∈ T, ∑ i ∈ S, M i j * u i = a * u j)
+    (zero : ∀ i ∈ S, v (u i) ≠ 0 → ∀ j ∈ T, v (u j) ≠ 0 → M i j = 0) :
     a * ∑ i ∈ S, u i ^ 2 ∈ RingHom.ker v * RingHom.ker v := by
   let J := RingHom.ker v
   let b := fun i => if v (u i) = 0 then u i else 0
@@ -75,7 +75,7 @@ theorem square_mass {ι : Type*} (S : Finset ι) (u : ι → A) (M : ι → ι �
     split
     · assumption
     exact J.zero_mem
-  have expand (i) (hi : i ∈ S) (j) (hj : j ∈ S) :
+  have expand (i) (hi : i ∈ S) (j) (hj : j ∈ T) :
       M i j * u j * u i =
       M i j * u j * b i + M i j * u i * b j - M i j * (b i * b j) := by
     by_cases h : v (u i) = 0
@@ -89,13 +89,13 @@ theorem square_mass {ι : Type*} (S : Finset ι) (u : ι → A) (M : ι → ι �
     by_cases h : v (u i) = 0
     · exact Ideal.mul_mem_mul (J.mul_mem_left a (show u i ∈ J from h)) (inside i)
     simp [b,h]
-  have full : a * ∑ i ∈ S, u i ^ 2 = ∑ i ∈ S, ∑ j ∈ S, M i j * u j * u i := by
+  have full : a * ∑ i ∈ S, u i ^ 2 = ∑ i ∈ S, ∑ j ∈ T, M i j * u j * u i := by
     rw [mul_sum]
     refine sum_congr rfl fun i hi => ?_
     rw [← sum_mul,row i hi,sq,mul_assoc]
   rw [full]
   have exp := sum_congr (s₁ := S) (s₂ := S) rfl (fun i hi =>
-    sum_congr (s₁ := S) (s₂ := S) rfl (fun j hj => expand i hi j hj))
+    sum_congr (s₁ := T) (s₂ := T) rfl (fun j hj => expand i hi j hj))
   rw [exp]
   simp only [sum_sub_distrib,sum_add_distrib]
   refine (J*J).sub_mem ((J*J).add_mem ?_ ?_) ?_

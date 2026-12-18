@@ -35,13 +35,13 @@ namespace PrimeOrbit
 variable {w : SimpleClass C → R}
 
 omit [Finite R] in
-theorem Compression.edge (c : Compression w) {n : ℕ} {a : I}
-    (ha : a ∈ (B).upperCentralSeries (n+1)) (nz : w a ≠ 0) (x : I) :
-    ∃ i ∈ piece C (n+1) x, w i ≠ 0 ∧ ∃ j ∈ piece C (n+1) x, w j ≠ 0 ∧ (B).Occurs a i j := by
+theorem Compression.between (c : Compression w) {n : ℕ} {a x : I} {T : Set I}
+    (ha : Carries a (piece C (n+1) x) T) (nz : w a ≠ 0) :
+    ∃ i ∈ piece C (n+1) x, w i ≠ 0 ∧ ∃ j ∈ T, w j ≠ 0 ∧ (B).Occurs a i j := by
   by_contra! no
   apply nz
   rw [← value_single w a]
-  apply c n x (single a)
+  apply c n x T (single a)
   · intro b hb
     by_contra out
     exact hb (by simp [single,show b ≠ a from fun e => out (e.symm ▸ ha)])
@@ -50,6 +50,16 @@ theorem Compression.edge (c : Compression w) {n : ℕ} {a : I}
     by_contra nz
     exact (Perron.occurs a i j).mpr (Nat.cast_ne_zero.mpr nz) (no i hi vi j hj vj)
   simp [entry,single,Pi.single_apply,ite_mul,product,eq]
+
+omit [Finite R] in
+theorem Compression.edge (c : Compression w) {n : ℕ} {a : I}
+    (ha : a ∈ (B).upperCentralSeries (n+1)) (nz : w a ≠ 0) (x : I) :
+    ∃ i ∈ piece C (n+1) x, w i ≠ 0 ∧ ∃ j ∈ piece C (n+1) x, w j ≠ 0 ∧ (B).Occurs a i j := by
+  apply c.between _ nz
+  intro i j ij
+  have fwd : j ∈ piece C (n+1) i := ⟨a,ha,ij⟩
+  exact ⟨fun h => trans (B) (closed_stage (B) _) h fwd,fun h =>
+    trans (B) (closed_stage (B) _) h (back (B) (closed_stage (B) _) fwd)⟩
 
 omit [Finite R] in
 theorem Compression.diagonal (c : Compression w) (h : FiniteCharacter w)
@@ -63,7 +73,7 @@ theorem Compression.diagonal (c : Compression w) (h : FiniteCharacter w)
     exact eq
   let q := product a y y
   have van : value w (single a - q • single e) = 0 := by
-    apply c n x
+    apply c.square n x
     · intro b hb
       by_cases ba : b = a
       · exact ba.symm ▸ ha
@@ -88,6 +98,36 @@ theorem JointObstruction.edge (h : JointObstruction p hs V l) {n : ℕ} {a : I}
     ∃ i ∈ piece C (n+1) x, i ∈ V ∧ ∃ j ∈ piece C (n+1) x, j ∈ V ∧ (B).Occurs a i j := by
   obtain ⟨A,c,f,w,_,compress,rfl⟩ := h.reduced
   exact compress.edge ha alive x
+
+/-- A surviving label of the preceding stage must connect the two
+surviving sets in every pair of refined orbits that it connects at all. -/
+theorem JointObstruction.between (h : JointObstruction p hs V l) {n : ℕ} {a x y : I}
+    (ha : a ∈ (B).upperCentralSeries n) (alive : a ∈ V) (xy : (B).Occurs a x y) :
+    ∃ i ∈ piece C (n+1) x, i ∈ V ∧ ∃ j ∈ piece C (n+1) y, j ∈ V ∧ (B).Occurs a i j := by
+  obtain ⟨A,c,f,w,_,compress,rfl⟩ := h.reduced
+  apply compress.between _ alive
+  intro i j ij
+  exact translate (B) (fusionBasedRingData_isFusion ℂ).2 (closed_stage (B) n) ha xy ij
+
+/-- Every surviving simple acts between surviving labels above
+each prescribed degree of the universal grading. -/
+theorem JointObstruction.graded (h : JointObstruction p hs V l) {a : I}
+    (alive : a ∈ V) (g : fusionUniversalGradingGroup ℂ C) :
+    ∃ i ∈ V, (fusionUniversalGrading ℂ C).degree i = g ∧
+      ∃ j ∈ V, (fusionUniversalGrading ℂ C).degree j =
+        (fusionUniversalGrading ℂ C).degree a * g ∧ (B).Occurs a i j := by
+  obtain ⟨x,rfl⟩ := fusionUniversalGrading_faithful ℂ C g
+  let γ := fusionUniversalGrading ℂ C
+  let T := {j | γ.degree j = γ.degree a * γ.degree x}
+  have map : PrimeOrbit.Carries a (piece C (0+1) x) T := by
+    intro i j ij
+    rw [first_piece]
+    change γ.degree i = γ.degree x ↔ γ.degree j = _
+    rw [γ.mul_degree _ _ _ ij,mul_right_inj]
+  obtain ⟨A,c,f,w,_,compress,rfl⟩ := h.reduced
+  obtain ⟨i,hi,vi,j,hj,vj,ij⟩ := compress.between map alive
+  rw [first_piece] at hi
+  exact ⟨i,vi,hi,j,vj,hj,ij⟩
 
 /-- All orbits with a single survivor use one modulus, the characteristic
 of the full finite quotient. It cannot divide the grading order. -/
