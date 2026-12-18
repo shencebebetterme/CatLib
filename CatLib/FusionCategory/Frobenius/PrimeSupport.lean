@@ -131,7 +131,8 @@ theorem vanish {r : I → ℤ} (hr : Relation {i | w i ≠ 0} r) : value w r = 0
     change value w r * w a = _
     rw [ih,zero_mul]
 
-theorem common_prime : ∃ l, Test {i | w i ≠ 0} l := by
+theorem common_prime_with_units : ∃ l, Test {i | w i ≠ 0} l ∧
+    ∀ m : ℤ, ¬ (l : ℤ) ∣ m → IsUnit (m : R) := by
   obtain ⟨l,prime,van,units⟩ := Residue.residue_prime h.global h.socle
   have keep (r : I → ℤ) (nz : value w r ≠ 0) : Protected {i | w i ≠ 0} l r := by
     intro m hm
@@ -141,8 +142,8 @@ theorem common_prime : ∃ l, Test {i | w i ≠ 0} l := by
     exact nz ((units m miss).mul_right_eq_zero.mp z)
   have one : (1 : R) ≠ 0 := fun e => h.global (by
     simpa only [one_mul,zero_mul] using congrArg (fun z => z * ∑ i, w i ^ 2) e)
-  refine ⟨l,prime,shared h prime van,h.unit.trans_ne one,fun i => by simp [h.dual],
-    fun i hi => keep _ (by rw [value_single]; exact hi),?_,?_,?_,?_,?_⟩
+  refine ⟨l,⟨prime,shared h prime van,h.unit.trans_ne one,fun i => by simp [h.dual],
+    fun i hi => keep _ (by rw [value_single]; exact hi),?_,?_,?_,?_,?_⟩,units⟩
   · intro b
     apply keep
     simpa [value,row] using h.center b
@@ -178,6 +179,10 @@ theorem common_prime : ∃ l, Test {i | w i ≠ 0} l := by
     · rw [e,zero_mul]
     exact (no j (mem_filter.mp hj).2 z (keep _ (by
       rw [map_smul,zsmul_eq_mul,Int.cast_natCast,value_single]; exact e))).elim
+
+theorem common_prime : ∃ l, Test {i | w i ≠ 0} l := by
+  obtain ⟨l,t,_⟩ := common_prime_with_units h
+  exact ⟨l,t⟩
 
 end
 

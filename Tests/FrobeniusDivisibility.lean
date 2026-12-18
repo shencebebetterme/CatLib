@@ -1827,6 +1827,11 @@ end
 #print axioms Tower.of_second_pair
 #print axioms Tower.pair_cube_escape
 #print axioms Tower.of_pair_noncommuting
+#print axioms Tower.Residue.ideal_transfer
+#print axioms Tower.Residue.indicator_protection
+#print axioms Tower.Residue.indicator_joint
+#print axioms Tower.IndicatorTest.self_dual
+#print axioms Tower.of_indicator_tests
 #print axioms cross_generator_test_iff
 #print axioms Tower.SignedElimination.of_no_mixed_pair
 #print axioms Tower.SignedElimination.pair_denominator

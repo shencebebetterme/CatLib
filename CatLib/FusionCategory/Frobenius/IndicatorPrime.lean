@@ -1,0 +1,151 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-19 03:40:44 +08:00
+-/
+module
+
+public import CatLib.FusionCategory.Frobenius.IndicatorIdeal
+
+/-! # Central restriction rows surviving every virtual indicator test -/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.Frobenius.Tower
+open CategoryTheory MonoidalCategory FusionCenter CharacterProjector Finset
+open scoped Classical ComplexConjugate
+attribute [local instance] centerRigid
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1700000
+set_option synthInstance.maxSize 4096
+variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
+local notation "I" => SimpleClass C
+local notation "J" => SimpleClass (Center C)
+local notation "R" => restrictionCoeff ℂ (Center.forget C)
+local notation "γ" => fusionUniversalGrading ℂ C
+variable [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
+open PrimeOrbit
+
+def inductionEntry (r : I → ℤ) (j : J) : ℤ := ∑ i, r i * R i j
+
+/-- The same prime and support work for all virtual objects. -/
+def IndicatorTest (p : PivotalStructure C) (V : Set I) (l : ℕ) : Prop :=
+  ∀ r : I → ℤ, r (fusionUnitClass ℂ) = 0 →
+    ∀ m : ℤ, (∑ i, (r i : ℂ) * secondIndicator p i.rep) = m → ¬ (l : ℤ) ∣ m →
+      ∃ j : J, Protected V l (inductionEntry r j • row j) ∧
+        ∃ i ∈ V, Protected V l ((inductionEntry r j * R i j) • single i)
+
+namespace Residue
+open scoped NumberField
+variable (p : PivotalStructure C) (hs : p.IsSpherical)
+local notation "δ" => fun i : SimpleClass C => pivotalDimension ℂ p (SimpleClass.rep i)
+local notation "K" => field (δ)
+local notation "u" => lift (δ) (fun i => pivotalDimension_isIntegral ℂ p (SimpleClass.rep i))
+
+include hs in
+theorem indicator_protection {A : Type} [CommRing A] [Finite A] (v : 𝓞 (K) →+* A)
+    {x : I} (hx : v (u x) = 0)
+    (hd : v (∑ i : I, u i^2) ≠ 0) (soc : ∀ a : A, a ≠ 0 → a ∣ v (∑ i : I, u i^2)) :
+    ∀ {l : ℕ}, (∀ m : ℤ, ¬ (l : ℤ) ∣ m → IsUnit (m : A)) →
+      IndicatorTest p {i | v (u i) ≠ 0} l := by
+  let := numberField (δ) (fun i => pivotalDimension_isIntegral ℂ p i.rep)
+  let w (i : I) := v (u i)
+  let D := ∑ i : I, u i ^ 2
+  intro l units
+  have hw := reduced_character p hs v hd soc
+  have keep (r : I → ℤ) (nz : value w r ≠ 0) : Protected {i | w i ≠ 0} l r := by
+    intro m hm
+    by_contra miss
+    have h := vanish hw hm
+    rw [map_smul,zsmul_eq_mul] at h
+    exact nz ((units m miss).mul_right_eq_zero.mp h)
+  intro r zero m eq miss
+  let y (j : J) := (inductionEntry r j : 𝓞 (K)) * ∑ i, (R i j : 𝓞 (K)) * u i
+  have nz : ∃ j, v (y j) ≠ 0 := by
+    by_contra! killed
+    have hn : emb (K) (u x) ≠ 0 := by
+      rw [lift_val]
+      exact simple_quantumDimension_ne_zero ℂ (X := x.rep) (p.iso.app x.rep)
+    have bad : (m : 𝓞 (K)) * D ∈ RingHom.ker v := by
+      refine ideal_transfer (K) _ (x := u x) hx hn y _ ?_ (fun i => killed i)
+      intro a div
+      have h := indicator_divisor p hs r zero a (by
+        intro j
+        rw [pivotalDimension_sum_simples]
+        simpa only [y,map_mul,map_sum,map_natCast,map_intCast,lift_val,inductionEntry,
+          Int.cast_sum,Int.cast_mul,Int.cast_natCast] using! div j)
+      rw [eq,mul_comm] at h
+      simpa only [D,map_mul,map_sum,map_intCast,map_pow,lift_val] using h
+    change v ((m : 𝓞 (K)) * D) = 0 at bad
+    rw [map_mul,map_intCast] at bad
+    exact hd ((units m miss).mul_right_eq_zero.mp bad)
+  obtain ⟨j,hj⟩ := nz
+  simp only [y,map_mul,map_intCast,map_sum,map_natCast] at hj
+  refine ⟨j,keep _ ?_,?_⟩
+  · rw [map_smul,zsmul_eq_mul]
+    simpa only [value,row,LinearMap.coe_mk,AddHom.coe_mk,Int.cast_natCast,w] using hj
+  rw [mul_sum] at hj
+  obtain ⟨i,_,hi⟩ := exists_ne_zero_of_sum_ne_zero hj
+  refine ⟨i,fun h => hi (by rw [h,mul_zero,mul_zero]),keep _ ?_⟩
+  rw [map_smul,zsmul_eq_mul,value_single,Int.cast_mul,Int.cast_natCast,mul_assoc]
+  exact hi
+
+include hs in
+/-- Ordinary prime tests and all indicator tests use one prime
+in the very same quotient, independent of the orbit. -/
+theorem indicator_joint (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
+    (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
+    ∃ V l, x ∉ V ∧ JointObstruction p hs V l ∧ IndicatorTest p V l := by
+  have missing := fail
+  rw [intrinsic_eq_spherical s p hs,squaredNorm_eq_pivotal_sq p hs,← div_pow] at missing
+  obtain ⟨A,c,f,v,onto,hx,hd,soc⟩ := reduce (δ) (fun i => pivotalDimension_isIntegral ℂ p i.rep) x
+    (simple_quantumDimension_ne_zero ℂ (X := x.rep) (p.iso.app x.rep)) (fun h => missing (h.pow 2))
+  obtain ⟨Q,k⟩ := reduction_kernel p hs s v hd
+  have hw := reduced_character p hs v hd soc
+  have cmp := compression p hs v onto hd soc
+  obtain ⟨l,t,uL⟩ := common_prime_with_units hw
+  refine ⟨{i | v (u i) ≠ 0},l,fun h => h hx,?_,indicator_protection p hs v hx hd soc uL⟩
+  refine ⟨⟨A,c,f,_,hw,cmp,rfl⟩,t,fun i hi n => k.obstruction n hi,k.center p hs,?_,
+    fun i hi n => pair_obstruction_of_failure s n i (k.miss hi),
+    fun two i hi => even_pair_obstruction s two i (k.miss hi)⟩
+  intro i hi j hj
+  simpa only [norm_eq C s] using bad_ne_norm s i (k.separates i hi hj)
+
+end Residue
+omit [IsFusionCategory ℂ (Center C)] [Fintype J] in
+/-- At a self-dual non-unit object one entire row and at least one
+of its surviving entries remain protected after multiplying by the
+induction multiplicity of that object. -/
+theorem IndicatorTest.self_dual {p : PivotalStructure C} {V : Set I} {l : ℕ}
+    (h : IndicatorTest p V l) (prime : l.Prime)
+    {x : I} (ne : x ≠ fusionUnitClass ℂ) (sd : x.rep ≅ x.repᘁ) :
+    ∃ j : J, Protected V l ((R x j : ℤ) • row j) ∧
+      ∃ i ∈ V, Protected V l (((R x j : ℤ) * R i j) • single i) := by
+  have sign : ∃ m : ℤ, secondIndicator p x.rep = m ∧ ¬ (l : ℤ) ∣ m := by
+    have miss : ¬ (l : ℤ) ∣ 1 := fun dv =>
+      (Nat.prime_iff_prime_int.mp prime).not_isUnit (isUnit_of_dvd_one dv)
+    rcases secondIndicator_selfDual p x.rep sd with e|e
+    · exact ⟨1,by simp [e],miss⟩
+    exact ⟨-1,by simp [e],by simpa only [dvd_neg] using miss⟩
+  obtain ⟨m,e,miss⟩ := sign
+  have test := h (single x) (by simp [single,ne.symm]) m
+    (by simpa [single,Pi.single_apply,ite_mul] using e) miss
+  simpa [inductionEntry,single,Pi.single_apply,ite_mul] using test
+
+/-- A virtual object may be chosen separately for each candidate
+support and prime. The sign of its second indicator is immaterial. -/
+theorem of_indicator_tests (p : PivotalStructure C) (hs : p.IsSpherical)
+    (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
+    (cover : ∀ V l, x ∉ V → JointObstruction p hs V l →
+      ∃ r : I → ℤ, r (fusionUnitClass ℂ) = 0 ∧ ∃ m : ℤ,
+        (∑ i, (r i : ℂ) * secondIndicator p i.rep) = m ∧ ¬ (l : ℤ) ∣ m ∧
+        ∀ j : J, Protected V l (inductionEntry r j • row j) →
+          ∀ i ∈ V, ¬ Protected V l ((inductionEntry r j * R i j) • single i)) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) := by
+  by_contra fail
+  obtain ⟨V,l,out,joint,test⟩ := Residue.indicator_joint p hs s x fail
+  obtain ⟨r,zero,m,eq,miss,cut⟩ := cover V l out joint
+  obtain ⟨j,hj,i,hi,keep⟩ := test r zero m eq miss
+  exact cut j hj i hi keep
+
+end CatLib.Frobenius.Tower

@@ -253,6 +253,12 @@ $$\sqrt g\sum wt z^2=2gL(B\nu_x-A\nu_y).$$
 
 Divide by $P^2$ and multiply by $-(A\nu_y+B\nu_x)$. Integrality implies $P^2\mid 2gL(A^2-B^2)$. Between 312 inclusive and 490 exclusive, the [arithmetic constraints](../../CatLib/FusionCategory/Frobenius/PairGap.lean) leave only $(A,B,g,n)=(3,2,24,12)$ and $(3,2,25,25)$. The first violates this congruence at $P=13$. The second has no positive deviation row satisfying the class equation and strict bound. Thus [both labels satisfy divisibility for $M<490$](../../CatLib/FusionCategory/Frobenius/PairSmall.lean).
 
+### Virtual second indicators in the same finite quotient
+
+For an integer combination $r$ with zero coefficient at the unit, set $c_b=\sum_i r_i B_{bi}$ and $m=\sum_i r_i\nu_2(i)$. The [weighted indicator identity](../../CatLib/FusionCategory/Frobenius/IndicatorDivisor.lean) expresses $mD$ as $\sum_b c_b\dim(b)\theta_b^2$. Every ideal of the dimension ring containing all $c_b\dim(b)$ contains $mD$ when $m$ is an integer. To see this for a nonzero ideal $J$, take $0\ne x\in J$ and write $(x)=JL$. Each $a\in L$ makes all $a c_b\dim(b)/x$ integral. The twists are integral, so $a mD/x$ is integral too. [Cancel $L$](../../CatLib/FusionCategory/Frobenius/IndicatorIdeal.lean) to obtain $mD\in J$.
+
+In a counterexample the [same support and prime](../../CatLib/FusionCategory/Frobenius/IndicatorPrime.lean) work for the ordinary fusion tests and every such $r$. If $\ell\nmid m$, some row $c_b B_b$ and at least one of its entries $c_b B_{bi}$ on the surviving labels remain nonzero in the quotient. Every integer multiplier putting either vector in the relation lattice must be divisible by $\ell$. For a non-unit self-dual $x$, one can always take $r=x$, in which case the multiplier on the central row is $B_{bx}$. One may also combine labels from any terminal orbit to test all rows simultaneously.
+
 ### Second indicators and the complementary index
 
 Let $S$ be a set of non-unit labels such that every central restriction meeting $S$ is supported in $S$. For each one-dimensional character $\chi$ with codegree $f_\chi$, the [exchange identity](../../CatLib/FusionCategory/Frobenius/SecondExchange.lean) gives integers $k_i$ with
