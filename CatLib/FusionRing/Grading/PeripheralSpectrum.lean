@@ -75,17 +75,18 @@ variable (B : BasedRingData I A) (hu : B.IsUnital) {x : A}
     (hx : ∀ i, 0 ≤ B.basis.repr x i) (gen : B.PowerGenerates x)
 local notation "d" => B.fpDimRingHom hu (B.isTransitive_of_unital hu)
 
-include hu hx gen in
-/-- Equality in the dimension bound propagates from a maximizing
-coordinate back to the unit, then to every constituent of every power. -/
-theorem eigenfunctional_on_power {z : ℂ} (hz : ‖z‖ = 1)
+include hu hx in
+/-- A maximizing coordinate for a peripheral eigenfunctional propagates
+its phase to every constituent reached by multiplication. -/
+theorem peripheral_maximum {z : ℂ} (hz : ‖z‖ = 1)
     (v : A →ₗ[ℤ] ℂ) (nv : v ≠ 0) (eig : ∀ y, v (x * y) = z * (B.fpDim x : ℂ) * v y) :
-    v 1 ≠ 0 ∧ ∀ i (n : ℕ), B.basis.repr (x ^ n) i ≠ 0 →
-      v (B.basis i) = z ^ n * v 1 * (B.fpDim (B.basis i) : ℂ) := by
+    ∃ (j : I) (c : ℂ), 0 < ‖c‖ ∧ v (B.basis j) = c * ((d) (B.basis j) : ℂ) ∧
+      ∀ (n : ℕ) (y : A), (∀ i, 0 ≤ B.basis.repr y i) → ∀ t : ℂ,
+        ‖t‖ = ‖c‖ → v y = t * ((d) y : ℂ) → ∀ i : I,
+        B.basis.repr (x ^ n * y) i ≠ 0 →
+        v (B.basis i) = z ^ n * t * ((d) (B.basis i) : ℂ) := by
   have pos (i : I) : 0 < (d) (B.basis i) :=
     B.fpDim_basis_pos hu (B.isTransitive_of_unital hu) i
-  obtain ⟨u, he⟩ := hu
-  have hunit : B.IsUnital := ⟨u, he⟩
   have pow (n : ℕ) (y : A) :
       v (x ^ n * y) = (z * (B.fpDim x : ℂ)) ^ n * v y := by
     induction n with
@@ -96,7 +97,7 @@ theorem eigenfunctional_on_power {z : ℂ} (hz : ‖z‖ = 1)
     exact nv (B.basis.ext all)
   obtain ⟨a, na⟩ := ex
   let : Nonempty I := ⟨a⟩
-  let D := B.fpDimRingHom hunit (B.isTransitive_of_unital hunit)
+  let D := B.fpDimRingHom hu (B.isTransitive_of_unital hu)
   obtain ⟨j, _, max⟩ := Finset.exists_max_image Finset.univ
     (fun i => ‖v (B.basis i)‖ / D (B.basis i)) Finset.univ_nonempty
   let c := v (B.basis j) / (D (B.basis j) : ℂ)
@@ -108,11 +109,6 @@ theorem eigenfunctional_on_power {z : ℂ} (hz : ‖z‖ = 1)
   have bound (i) : ‖v (B.basis i)‖ ≤ ‖c‖ * D (B.basis i) := by
     rw [norm]
     exact (div_le_iff₀ (pos i)).mp (max i (Finset.mem_univ _))
-  obtain ⟨m, hm⟩ := gen (B.dual j)
-  have co : B.coeff (B.dual j) j u ≠ 0 := by
-    simpa only [B.dual_involutive j] using (B.coeff_dual_unit he (B.dual j)).trans_ne one_ne_zero
-  have unit := B.mul_coord_ne_zero (B.pow_coords_nonneg hx m) (B.basis_coords_nonneg j) hm
-    (by simp : B.basis.repr (B.basis j) j ≠ 0) co
   have step (n : ℕ) (y : A) (hy : ∀ i, 0 ≤ B.basis.repr y i) (t : ℂ)
       (nt : ‖t‖ = ‖c‖) (ty : v y = t * (D y : ℂ)) (i : I)
       (hi : B.basis.repr (x ^ n * y) i ≠ 0) :
@@ -123,8 +119,24 @@ theorem eigenfunctional_on_power {z : ℂ} (hz : ‖z‖ = 1)
     rw [pow, ty, map_mul, map_pow, Complex.ofReal_mul, Complex.ofReal_pow]
     change (z * (D x : ℂ)) ^ n * _ = _
     ring
-  have first := step m _ (B.basis_coords_nonneg j) c rfl
-    (div_mul_cancel₀ _ (Complex.ofReal_ne_zero.mpr (pos j).ne')).symm u unit
+  exact ⟨j,c,nc,(div_mul_cancel₀ _ (Complex.ofReal_ne_zero.mpr (pos j).ne')).symm,step⟩
+
+include hu hx gen in
+/-- Equality in the dimension bound propagates from a maximizing
+coordinate back to the unit, then to every constituent of every power. -/
+theorem eigenfunctional_on_power {z : ℂ} (hz : ‖z‖ = 1)
+    (v : A →ₗ[ℤ] ℂ) (nv : v ≠ 0) (eig : ∀ y, v (x * y) = z * (B.fpDim x : ℂ) * v y) :
+    v 1 ≠ 0 ∧ ∀ i (n : ℕ), B.basis.repr (x ^ n) i ≠ 0 →
+      v (B.basis i) = z ^ n * v 1 * (B.fpDim (B.basis i) : ℂ) := by
+  obtain ⟨j,c,nc,value,step⟩ := B.peripheral_maximum hu hx hz v nv eig
+  let D := B.fpDimRingHom hu (B.isTransitive_of_unital hu)
+  obtain ⟨u, he⟩ := hu
+  obtain ⟨m, hm⟩ := gen (B.dual j)
+  have co : B.coeff (B.dual j) j u ≠ 0 := by
+    simpa only [B.dual_involutive j] using (B.coeff_dual_unit he (B.dual j)).trans_ne one_ne_zero
+  have unit := B.mul_coord_ne_zero (B.pow_coords_nonneg hx m) (B.basis_coords_nonneg j) hm
+    (by simp : B.basis.repr (B.basis j) j ≠ 0) co
+  have first := step m _ (B.basis_coords_nonneg j) c rfl value u unit
   rw [he, map_one D, Complex.ofReal_one, mul_one] at first
   have n1 : ‖v 1‖ = ‖c‖ := by rw [first, norm_mul, norm_pow, hz, one_pow, one_mul]
   have ne : v 1 ≠ 0 := norm_pos_iff.mp (n1.symm ▸ nc)
