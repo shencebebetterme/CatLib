@@ -1,0 +1,21 @@
+# Projection formulas and induced functors on centers of monoidal categories
+
+Johannes Flake, Robert Laugwitz, Sebastian Posur · [arXiv:2402.10094v1](https://arxiv.org/abs/2402.10094v1) · [Lean](Main.lean) · [Axiom checks](../../Tests/ProjectionFormulas.lean)
+
+## Theorems A and B
+
+Let `F : C ⥤ D` be strong monoidal with right adjoint `R`. The [projection morphisms](../../CatLib/TensorCategory/ExactSequence/Central/Projection.lean) are the transposes of the counit tensored on the left and on the right by identities. Their invertibility is the only extra hypothesis in Theorem 4.10. It follows from rigidity of C in Corollaries 3.19 and 4.11.
+
+[The induced functor](../../CatLib/TensorCategory/ExactSequence/Central/Braided.lean) first restricts the half-braiding to the objects F(X). The right adjoint of pushforward to the relative center then gives an object in Z(C). On an object V of Z(D), the crossing is
+
+```text
+R(V) ⊗ X → R(V ⊗ F(X)) → R(F(X) ⊗ V) → X ⊗ R(V).
+```
+
+The outside arrows are the right projection and the inverse left projection. The middle arrow applies R to the original crossing. Transposition along the adjunction proves that the unit and tensor maps agree with those of R and that the resulting lax monoidal functor is braided.
+
+## Section 5
+
+For the monad of this adjunction, [the comparison](../../CatLib/CategoryTheory/Monoidal/KleisliComparison.lean) identifies the Kleisli category with the full image of F. Choosing the tensor of free objects to be free on their tensor makes the free functor and comparison strong monoidal. [The two comparison isomorphisms](../../CatLib/TensorCategory/ExactSequence/Central/Kleisli.lean) are monoidal and transposition is preserved. Lemma 5.11 follows by computing both projection maps. Under essential surjectivity the comparison is an equivalence and induces a braided equivalence of centers (Theorem 5.15). The equivalence argument itself needs no projection hypothesis.
+
+The construction starts with a given monoidal adjunction. The independent construction from an abstract monoidal monad in Theorem 5.9, the general Eilenberg–Moore and local module results of §6, and the Hopf algebra applications remain outside this reader.

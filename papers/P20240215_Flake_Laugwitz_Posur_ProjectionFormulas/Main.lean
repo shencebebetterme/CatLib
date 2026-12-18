@@ -1,0 +1,54 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 15:13:34 +08:00
+-/
+module
+
+public import CatLib.TensorCategory.ExactSequence.Central.Kleisli
+
+/-! # Projection formulas and induced functors on centers of monoidal categories
+
+Johannes Flake, Robert Laugwitz and Sebastian Posur,
+[arXiv:2402.10094v1](https://arxiv.org/abs/2402.10094v1).
+-/
+
+open CatLib
+
+-- Section 3, including Corollary 3.19.
+#check TensorFunctor.projLeft
+#check TensorFunctor.projRight
+#check TensorFunctor.projLeft_counit
+#check TensorFunctor.projRight_counit
+#check TensorFunctor.ProjectionFormula
+#check TensorFunctor.rigidProjection
+
+-- Theorem 4.10 and Corollary 4.11. The relative lift precedes restriction.
+#check RelativeCenter.rightCrossing_counit
+#check RelativeCenter.rightCrossing_tensor
+#check RelativeCenter.right_transpose
+#check RelativeCenter.liftRight
+#check RelativeCenter.induced
+#check RelativeCenter.induced_obj
+#check RelativeCenter.induced_map
+#check RelativeCenter.induced_crossing
+#check RelativeCenter.induced_ε
+#check RelativeCenter.induced_μ
+#check RelativeCenter.inducedBraided
+
+-- Section 5 for the monad of a strong monoidal left adjoint.
+#check KleisliComparison.comparison
+#check KleisliComparison.monoidal
+#check KleisliComparison.strong
+#check KleisliComparison.freeStrong
+#check KleisliComparison.freeIso
+#check KleisliComparison.forgetIso
+#check KleisliComparison.transpose
+#check KleisliComparison.counit
+#check KleisliComparison.free_monoidal
+#check KleisliComparison.forget_monoidal
+#check KleisliComparison.projLeft_eq
+#check KleisliComparison.projRight_eq
+#check KleisliComparison.projection
+#check KleisliComparison.equivalence
+#check KleisliComparison.centers

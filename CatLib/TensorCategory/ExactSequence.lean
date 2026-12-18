@@ -8,6 +8,7 @@ module
 public import CatLib.TensorCategory.ExactSequence.HopfPresentation
 public import CatLib.TensorCategory.ExactSequence.Induced
 public import CatLib.TensorCategory.ExactSequence.Central.Fusion
+public import CatLib.TensorCategory.ExactSequence.Central.Kleisli
 public import CatLib.TensorCategory.ExactSequence.FiveLemma
 public import CatLib.TensorCategory.ExactSequence.IndexTwo
 public import CatLib.TensorCategory.ExactSequence.Centrality.Prime

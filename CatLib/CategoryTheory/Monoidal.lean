@@ -13,6 +13,7 @@ public import CatLib.CategoryTheory.Monoidal.Duality.DualBraiding
 public import CatLib.CategoryTheory.Monoidal.Duality.TensorMates
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.CategoryTheory.Monoidal.FrobeniusCartesian
+public import CatLib.CategoryTheory.Monoidal.KleisliComparison
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification
 public import CatLib.CategoryTheory.Monoidal.OddSymmetry
 public import CatLib.CategoryTheory.Monoidal.OddLine
