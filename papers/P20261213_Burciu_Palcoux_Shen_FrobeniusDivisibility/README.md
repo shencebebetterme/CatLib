@@ -1,6 +1,14 @@
 # Frobenius divisibility for fusion categories and their module categories
 
-**[Revised manuscript by Burciu, Palcoux and Shen](V3.md)** · [v3 client tests](../../Tests/FrobeniusV3.lean)
+**[Burciu, Palcoux and Shen, v4](https://hexagonmath.org/2612.01644v4)** · [Lean reader](Main.lean) · [Earlier v3 guide](V3.md)
+
+## What changed in v4
+
+* **Theorem 1.1.** After Proposition 4.1, [the direct reduction](../../CatLib/FusionCategory/Frobenius/Proposition41.lean) uses braid characters on centers. The [marked trace estimate](../../CatLib/FusionCategory/Frobenius/MarkedPlaces.lean) bounds the spherical ratio at each finite place. This proves divisibility by spherical reduction. The older equivalence with bounded powers remains available independently.
+* **Lemma 10.1 and Theorem 1.4.** The [restricted internal end](../../CatLib/FusionCategory/Frobenius/LocalComponentDimension.lean) computes the square of the dimension of the chosen simple. Comparing with the ambient internal end proves the least-subcategory criterion. [Local FP divisibility](../../CatLib/FusionCategory/Frobenius/LocalDivisibility.lean) uses only this criterion. The complete comparison of component masses is still available for Proposition 3.1 of the companion paper.
+* **Scope.** The [small-indices reader](../P20261216_Burciu_Palcoux_SmallIndices/README.md) collects the coset, mass and index results previously in §§9–10 and 12. The proof of Theorem 1.1 still takes the four explicit geometric inputs. The references numbered [7], [15], [16] in the v2 audit below are [6], [13], [14] in v4.
+
+## Earlier versions
 
 The v3 results include [Proposition 3.1 in every degree](../../CatLib/FusionCategory/Frobenius/AllDegreeGrading.lean), [Corollary 4.5 over one field](../../CatLib/FusionCategory/Frobenius/UniformBraidLattice.lean), and [Proposition 6.1 for a central functor](../../CatLib/FusionCategory/Frobenius/CentralNormFunctor.lean). The detailed audit below uses v2 numbering and traces the degree-three argument used in Theorem 1.1.
 
@@ -8,14 +16,16 @@ The v3 results include [Proposition 3.1 in every degree](../../CatLib/FusionCate
 
 **[Version 2 results and hypotheses](V2.md).** Theorems 1.2 and 1.4, Corollaries 1.3 and 10.2, and (1.2) use the four geometric inputs to Theorem 1.1. Lean constructs the linking category and graded corners. The local FP implications assume strong Frobenius for the chosen subcategory, which also follows from the four inputs if that subcategory is pseudo-unitary. Corollary 9.2 and Propositions 10.1 and 11.1 are unconditional. The theorem, equation, section and bibliography numbers below follow v2.
 
-**Conditional proof of Theorem 1.1.** [ReferenceReduction.lean](../../CatLib/FusionCategory/Frobenius/ReferenceReduction.lean) proves all three assertions for any complex fusion category, assuming four propositions described below. These include geometric comparisons as well as the cited results. Lean proves Theorem 1.1 unconditionally for braided and pointed categories, and Proposition 9.1 for braided categories. Unconditional Theorems 1.1 and 1.2 remain open.
+## Conditional proof of Theorem 1.1
 
-Import `CatLib.FusionCategory.Frobenius` and open `CatLib.Frobenius`. The reader adds the namespace `Palcoux` and indexes the results in the order of the paper.
+[ReferenceReduction.lean](../../CatLib/FusionCategory/Frobenius/ReferenceReduction.lean) proves all three assertions for any complex fusion category, assuming four propositions described below. These include geometric comparisons as well as the cited results. Lean proves Theorem 1.1 unconditionally for braided and pointed categories, and Proposition 9.1 for braided categories. Unconditional Theorems 1.1 and 1.2 remain open.
+
+Import `CatLib.FusionCategory.Frobenius.Divisibility` for the v4 results or `CatLib.FusionCategory.Frobenius` for both collections, and open `CatLib.Frobenius`. The reader adds the namespace `Palcoux` and indexes the results in the order of the paper.
 
 ## Conditional proof and assumptions
 
 ```lean
-import CatLib.FusionCategory.Frobenius
+import CatLib.FusionCategory.Frobenius.Divisibility
 open CategoryTheory CatLib CatLib.Frobenius
 #check Palcoux.theorem11_intrinsic
 #print axioms Palcoux.theorem11_intrinsic
@@ -100,7 +110,7 @@ On [three strands](../../CatLib/FusionCategory/Frobenius/RigidTriple.lean), Lean
 **An alternative arithmetic input.** [`theorem11_of_configuration_covers`](../../CatLib/FusionCategory/Frobenius/IntrinsicStatement.lean) accepts `OnConfigurationCovers` in place of `EsnaultGroechenig`. [CollisionTree.lean](../../CatLib/FusionCategory/Frobenius/CollisionTree.lean) proves commutation for nested or disjoint blocks from the Artin relations, and expresses every disk twist as a conjugate of the standard collision of the final `m` strands. [CollisionCover.lean](../../CatLib/FusionCategory/Frobenius/CollisionCover.lean) proves the peripheral comparison simultaneously on intermediate covers by raising a local loop to the order of its permutation. This version assumes a common family of local groups on the unordered configuration, their description by collision trees on the ordered cover, and the degree-one and integrality results on the induced covers. The construction of such geometric charts remains external.
 
 **What follows in Lean.** [OrderedReduction.lean](../../CatLib/FusionCategory/Frobenius/OrderedReduction.lean) yields the high-content vanishing (4.2), including the period identities and boundary induction. [TraceFreeRigidity.lean](../../CatLib/FusionCategory/Frobenius/TraceFreeRigidity.lean) splits the trace-free summand. [LocalMonodromy.lean](../../CatLib/FusionCategory/Frobenius/LocalMonodromy.lean) proves finite local order by commuting products and base change. [LocalRestriction.lean](../../CatLib/FusionCategory/Frobenius/LocalRestriction.lean) computes the kernel of restriction on first cohomology and proves it vanishes for this summand. [ProjectiveModel.lean](../../CatLib/FusionCategory/Frobenius/ProjectiveModel.lean) passes from scalar extension of a finite projective module over a number ring to a stable spanning abelian group. [RigidIntegrality.lean](../../CatLib/FusionCategory/Frobenius/RigidIntegrality.lean) then proves `Sphere.ConfigurationIntegrality`. The chain
-`proposition41_of_references` → `central_bounds_of_references` → `divisibility_of_references` gives the braid spectrum, power bounds and full divisibility statement. None of the four hypotheses mentions the desired quotient, power bounds, integrality of braid eigenvalues, or vanishing (4.2).
+`divisibility_of_references` combines `proposition41_of_references` with `divisibility_of_proposition41`. The separate theorem `central_bounds_of_references` recovers the power bounds from the same inputs. None of the four hypotheses mentions the desired quotient, power bounds, integrality of braid eigenvalues, or vanishing (4.2).
 
 ## What the main statement means
 
@@ -114,7 +124,7 @@ for every simple `X`, every comparison `u : X ≅ (doubleDual C).obj X`, and eve
 
 `Palcoux.Theorem11` quantifies over categories with objects in `Type 1` and morphisms in `Type`. [Transport.lean](../../CatLib/FusionCategory/Frobenius/Transport.lean) passes to such a model by linear monoidal equivalence, so the conclusions of the reductions apply in arbitrary universes.
 
-## Starting at the end of the proof
+## Alternative proof via bounded powers
 
 1. [TracePairing.lean](../../CatLib/FusionCategory/Frobenius/TracePairing.lean) proves that the categorical trace pairing on `End(V)` is perfect. [TraceTest.lean](../../CatLib/FusionCategory/Frobenius/TraceTest.lean) constructs its scaled inverse and proves independence of the dual bases. A tensor is this inverse exactly when its product trace against every `a ⊠ b` equals `D * tr(a ≫ b)`.
 2. [Diagonal.lean](../../CatLib/FusionCategory/Frobenius/Diagonal.lean) identifies the action on `Hom(X,V) ⊗ Hom(X,V)` with `(D / d(X)) • flip`. The square is `(D / d(X))² • 1`. Mixed blocks for distinct simples vanish. [DeligneAction.lean](../../CatLib/FusionCategory/Frobenius/DeligneAction.lean) realizes the calculation in the Deligne product with reversed tensor order in the second factor. [DeligneTrace.lean](../../CatLib/FusionCategory/Frobenius/DeligneTrace.lean) proves the actual product trace test for a product pivot compatible on simple dimensions in the two factors.

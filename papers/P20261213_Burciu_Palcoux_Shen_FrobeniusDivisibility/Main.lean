@@ -5,19 +5,17 @@ Created: 2026-12-16 17:24:03 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Frobenius
+public import CatLib.FusionCategory.Frobenius.Divisibility
 
 /-! # Frobenius divisibility for fusion categories and their module categories
 
-[Proof guide](README.md) · [Original reduction](V2.md) · [Revised results](V3.md)
+[Burciu, Palcoux and Shen, v4](https://hexagonmath.org/2612.01644v4) · [Proof guide](README.md)
+· [Earlier reductions](V2.md) · [Companion paper](../P20261216_Burciu_Palcoux_SmallIndices/README.md)
 
-The final section covers the revised Burciu–Palcoux–Shen manuscript (v3).
-The preceding sections follow [Burciu and Palcoux, Hexagon 2612.01644v2](https://hexagonmath.org/pdf/2612.01644v2).
-The geometric references [7], [15] and [16] in v2 correspond to [12], [22] and [23] in the published v3.
-The namespace `Palcoux` is retained for compatibility.
-The conditional proof is `theorem11_full_of_references`. Its inputs
-include the geometric comparisons needed to express the references in
-group coordinates. See `papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/README.md` for the audit.
+Theorem 1.1 uses the four explicit geometric hypotheses in
+`theorem11_full_of_references`, including the comparisons with group coordinates.
+References [6], [13], [14] in v4 correspond to [7], [15], [16] in v2.
+The namespace `Palcoux` and earlier theorem names are retained for compatibility.
 -/
 
 public section
@@ -32,7 +30,7 @@ universes is `divisibility_of_standard`. -/
 def Theorem11 : Prop :=
   ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], Divisibility C
 
-/-- The entire quantified proposition, using [7], [15], [16] in
+/-- The entire quantified proposition, using [6], [13], [14] in
 the coordinates specified by the four input propositions. -/
 theorem theorem11_standard_of_references (eg : External.EsnaultGroechenig)
     (pure : External.PureBraids) (sec : External.OrderedForms)
@@ -91,10 +89,10 @@ theorem theorem11_standard_of_remaining
     (inj : ∀ n r, 6 ≤ n → 3 ≤ r → RemainingBoundary n r) : Theorem11 :=
   let five := pentagons_of_tests sec
   let boundary := boundary_of_pentagons (fun r hr => five r (by omega)) inj
-  fun C _ _ => divisibility_of_central_bounds (central_bounds_of_proposition41
+  fun C _ _ => divisibility_of_proposition41
     (proposition41_of_pentagons (Sphere.configuration_iff_local.mpr eg)
       ((pureBraids_iff_remaining_centers boundary).mpr three).modular
-      five boundary)) C
+      five boundary) C
 
 #print axioms theorem11_standard_of_remaining
 
@@ -185,7 +183,7 @@ theorem theorem11_of_modular_spectrum (h : RecoupledCenter.ModularSpectrum) :
 /-- The general implication from the simple-color assertion of §4. -/
 theorem theorem11_of_proposition41 (h : Proposition41) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) :=
-  theorem11_of_modular_spectrum s X u (proposition41_iff.mp h)
+  divisibility_of_proposition41 h C s X u
 
 /-- Only pure braids on unit-source words of sufficiently large
 content in every simple color are needed. -/
@@ -2018,15 +2016,17 @@ reference inputs to Theorem 1.1.
 #check ModuleLink.squaredNorm_of_corner
 #check ordinary_iff_strong
 
-/-! ## §10.1. Restriction to one component, Proposition 10.1 and (10.1) -/
+/-! ## §10. Restriction to one component, Lemma 10.1 and (10.1) -/
 
 #check Local.orbit_iff_retract
 #check Local.stable_complement
 #check Local.orbitIndecomposable
 #check Local.projectedHom
-#check Local.proposition10_1
+#check Local.projected_dim
+#check Local.restricted_end
+#check Local.lemma10_1
 
-/-! ## §10.2. Theorem 1.4, Corollary 10.2 and (1.2)
+/-! ## Theorem 1.4, Corollary 10.2 and (1.2)
 
 The restricted exchange construction supplies the categorical quotient.
 The FP implications assume strong Frobenius for the smaller category.
@@ -2053,9 +2053,8 @@ Pseudo-unitarity of that category suffices under the four reference inputs.
 #check Local.theorem1_4
 #check Local.equation1_2
 
-/-! ## §10.3. Right cosets, (10.2)–(10.3) and the integral case -/
+/-! ## Equation (10.2) and the integral case -/
 
-#check Local.right_coset
 #check Local.integer_quotient
 #check Palcoux.integer_quotient_of_references
 
@@ -2085,9 +2084,9 @@ Pseudo-unitarity of that category suffices under the four reference inputs.
 #check CyclicExample.example112
 #check CyclicExample.two_factors
 
-/-! ## Burciu, Palcoux and Shen, revised manuscript
+/-! ## Additional statements in §§1–8
 
-The v3 additions are indexed in `papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/V3.md`.
+The historical v3 comparison is in [V3.md](V3.md).
 The four reference inputs are explicit arguments to Corollary 4.5 and
 the 1-Isaacs implication. The homology comparison and the transfer of
 norms are independent of them.
@@ -2111,62 +2110,10 @@ norms are independent of them.
 #check CentralNorm.lemma81
 #check CentralLift.lemma82
 #check RecoupledCenter.lemma82
+
+/-! ### After §8.2. The earlier bounded-power criteria remain available separately. -/
+
 #check proposition83
 #check proposition83_generator
-#check LocalBlock.restricted_transport_of_column
-
-/-! ## Normalized masses and indices in the 44-page v3 -/
-
-#check IndexSpectrum.of_gram
-#check IndexSpectrum.jones
-#check Local.projected_isMonHom
-#check Local.induction_on_free
-#check Local.induced_generator
-#check Linking.Induction.carrier_iff
-#check Linking.Induction.restriction_equivalence
-#check Linking.Induction.proposition10_3
-#check Linking.Induction.equation10_6
-#check Linking.Induction.equation10_6_integral
-#check Local.proposition10_3
-#check Linking.Induction.corollary10_4
-#check Local.corollary10_4
-#check Local.corollary10_4_sum
-#check Local.componentMass_eq_one
-#check Local.component_count_bound
-#check Local.fpIndex_lt_count_succ_iff
-#check Local.fpIndex_eq_count_iff
-#check Local.doubleCoset_indices
-#check Local.corollary10_6
-#check Local.categoricalContribution_factor
-#check Local.categoricalIndex_eq_component_sum
-#check Local.corollary10_6_fp
-#check verlindeFundamentals
-#check Local.corollary10_6_realization
-#check Local.fpIndex_sub_one_mem
-#check IndexDivisors.exceptional
-#check Local.corollary10_7_mass
-#check Local.corollary10_7_simple
-#check Local.corollary10_7_simple_of_references
-#check Local.corollary10_7_intersection
-#check Local.corollary10_7_dNumber
-#check LocalBlock.small_end
-#check Linking.proposition10_8
-#check Local.proposition10_8
-#check Local.proposition10_8_doubleCoset
-#check Local.corollary10_9_categorical
-#check Local.corollary10_9_fp
-#check Local.corollary10_9_fp_iff
-#check simple_regular_of_connected_frobenius
-#check frobenius_of_simple_regular
-#check RestrictionIndex.spectrum
-#check theorem12_1
-#check realizedOverUnit_of_simple
-#check theorem12_1_realization
-#check normalizedMass_sum_mem
-#check frobenius_index_mem
-#check CyclotomicMean.bounded_length
-#check cyclotomicHouseWellOrdering
-#check indexValues_isWF
-#check corollary12_2
 
 end CatLib.Frobenius.Palcoux

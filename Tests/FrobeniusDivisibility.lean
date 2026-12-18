@@ -4,9 +4,10 @@ Authors: Ce Shen
 Created: 2026-12-13 20:52:30 +08:00
 -/
 import papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main
+import papers.P20261216_Burciu_Palcoux_SmallIndices.Main
 import Lean.Util.CollectAxioms
 
-/-! Client checks for Hexagon 2612.01644v2. -/
+/-! Divisibility client checks and a joint axiom audit of the two paper readers. -/
 
 open CategoryTheory CatLib CatLib.Frobenius CatLib.FusionCenter
 open scoped TensorProduct
@@ -1476,8 +1477,9 @@ end
 #print axioms Local.stable_complement
 #print axioms Local.orbitIndecomposable
 #print axioms Local.projectedHom
-#print axioms Local.proposition10_1
-#print axioms Local.right_coset
+#print axioms Palcoux.divisibility_of_proposition41
+#print axioms Local.restricted_end
+#print axioms Local.lemma10_1
 #print axioms Local.theorem1_4_fp
 #print axioms Local.theorem1_4_pseudoUnitary
 #print axioms Local.corollary10_2_fp
@@ -1513,6 +1515,7 @@ open Lean in
 run_cmd do
   let env ← getEnv
   let roots := [`CatLib.FusionCategory.Frobenius, `papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility,
+    `papers.P20261216_Burciu_Palcoux_SmallIndices,
     `CatLib.CategoryTheory.Ind, `CatLib.CategoryTheory.Linear.ScalarExtension,
     `CatLib.CategoryTheory.Linear.MonoidalScalarExtension,
     `CatLib.NumberTheory.BoundedCoordinates, `CatLib.NumberTheory.BoundedPowers,

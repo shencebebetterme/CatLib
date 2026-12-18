@@ -153,6 +153,7 @@ public import papers.P20261212_He_Liu_Palcoux_FibonacciHeckeA3.Main
 public import papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main
 public import papers.P20261213_Chen_PivotalFusion2Categories.Main
 public import papers.P20261213_Lin_Wang_Zheng_PivotalAndSpherical.Main
+public import papers.P20261216_Burciu_Palcoux_SmallIndices.Main
 public import papers.P20261216_Shen_PivotalHeight.Main
 
 /-! # Research papers
