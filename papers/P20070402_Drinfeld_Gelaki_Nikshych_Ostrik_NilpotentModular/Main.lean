@@ -5,6 +5,7 @@ Created: 2026-12-18 00:22:37 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Witt.PrimePowerDouble
 public import CatLib.FusionCategory.Witt.IntegralPrimePower
 public import CatLib.FusionCategory.Witt.GroupTheoreticalCriterion
 public import CatLib.FusionCategory.Deligne.BraidedFactorization
@@ -122,3 +123,31 @@ open CatLib CatLib.ClosedSimpleClasses
 #check simple_square_dvd_square_over
 #check two_power_simple_dimension
 #check IsNilpotentFusion.simple_dimension
+
+-- The pointed complement and prime-power criteria, Theorems 1.2 and 1.3.
+#check IsNilpotentFusion.of_embedding
+#check adjoint_centralizer_le
+#check adjoint_iterate_centralizes
+#check nilpotent_of_selfCentralizing
+#check TwistedGradedVec.nilpotent_center_iff
+#check Witt.Product.integral
+#check Witt.Product.nilpotent_left
+#check Witt.IsTwistedDouble
+#check Witt.IsTwistedDouble.nilpotent_iff
+#check Witt.IsTwistedDouble.dimension
+#check Witt.IsTwistedDouble.integral
+#check Witt.IsTwistedDouble.isCenter
+#check Witt.IsCenter.nilpotent_double
+#check Witt.nilpotent_iff_pointed_complement
+#check Witt.Reduces.dimension_factor
+#check Witt.Reduces.square_prime_power
+#check CyclotomicProjection.trace_nonpos
+#check CyclotomicProjection.exists_one
+#check ClosedSimpleClasses.exists_tannakian_of_self
+#check Witt.pointed_twist_power
+#check Witt.anisotropic_boson
+#check Witt.anisotropic_pointed_charge_one
+#check Witt.integral_positive
+#check Witt.class_zero_of_prime_power_charge_one
+#check Witt.prime_power_double_iff
+#check Witt.p_group_double_iff

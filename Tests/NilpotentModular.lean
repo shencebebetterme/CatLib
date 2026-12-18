@@ -3,6 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-18 00:22:40 +08:00
 -/
+import CatLib.FusionCategory.Witt.PrimePowerDouble
 import CatLib.FusionCategory.Witt.IntegralPrimePower
 import CatLib.FusionCategory.Witt.GroupTheoreticalCriterion
 import CatLib.FusionCategory.Deligne.BraidedFactorization
@@ -120,3 +121,31 @@ open CatLib CatLib.ClosedSimpleClasses
 #print axioms simple_square_dvd_square_over
 #print axioms two_power_simple_dimension
 #print axioms IsNilpotentFusion.simple_dimension
+
+-- The pointed complement and prime-power criteria, Theorems 1.2 and 1.3.
+#print axioms IsNilpotentFusion.of_embedding
+#print axioms adjoint_centralizer_le
+#print axioms adjoint_iterate_centralizes
+#print axioms nilpotent_of_selfCentralizing
+#print axioms TwistedGradedVec.nilpotent_center_iff
+#print axioms Witt.Product.integral
+#print axioms Witt.Product.nilpotent_left
+#print axioms Witt.IsTwistedDouble
+#print axioms Witt.IsTwistedDouble.nilpotent_iff
+#print axioms Witt.IsTwistedDouble.dimension
+#print axioms Witt.IsTwistedDouble.integral
+#print axioms Witt.IsTwistedDouble.isCenter
+#print axioms Witt.IsCenter.nilpotent_double
+#print axioms Witt.nilpotent_iff_pointed_complement
+#print axioms Witt.Reduces.dimension_factor
+#print axioms Witt.Reduces.square_prime_power
+#print axioms CyclotomicProjection.trace_nonpos
+#print axioms CyclotomicProjection.exists_one
+#print axioms ClosedSimpleClasses.exists_tannakian_of_self
+#print axioms Witt.pointed_twist_power
+#print axioms Witt.anisotropic_boson
+#print axioms Witt.anisotropic_pointed_charge_one
+#print axioms Witt.integral_positive
+#print axioms Witt.class_zero_of_prime_power_charge_one
+#print axioms Witt.prime_power_double_iff
+#print axioms Witt.p_group_double_iff

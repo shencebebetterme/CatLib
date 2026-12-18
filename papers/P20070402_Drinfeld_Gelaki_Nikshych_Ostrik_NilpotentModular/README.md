@@ -32,4 +32,14 @@ A [transparent factor of composite order](../../CatLib/FusionCategory/Grading/Tr
 
 [Corollary 6.13](../../CatLib/FusionCategory/Grading/NilpotentDimensions.lean) is checked for an algebraically closed characteristic-zero field in Type with small morphisms and objects in Type 1. The odd factor is integral. In the 2-factor the square of a simple dimension divides the square of the global dimension by [ribbon divisibility](../../CatLib/FusionCategory/Dimension/WeakSimpleDivisibility.lean), so each simple dimension lies in ℕ or √2 ℕ.
 
-The pointed-center characterizations in Theorems 1.2 and 1.3 remain open here.
+## The pointed complement and the prime-power criterion
+
+[Theorem 1.2](../../CatLib/FusionCategory/Witt/NilpotentDouble.lean) holds over an algebraically closed field of characteristic zero, using the same universe convention as the Deligne equivalence. The complement is the reverse of a completely anisotropic pointed representative of the Witt class. The product is a center. Integrality descends to its underlying fusion category, which has a pointed Morita partner by the nilpotent-center criterion. The witness includes a normalized cocycle and a linear braided equivalence with the center of Vec_G^ω. No preservation of a chosen twist is required.
+
+The key [nilpotence test](../../CatLib/Models/GradedVec/Twist/NilpotentCenter.lean) works for every twist. Rep(G) embeds in the center of Vec_G^ω and equals its own centralizer. A [self-centralizing subcategory](../../CatLib/FusionCategory/Grading/NilpotentCentralizer.lean) of class n bounds the ambient class by 2n. Moving an adjoint step from one side of a centralizer inclusion to the other uses symmetry of projective centralization. Conversely, nilpotence restricts along full tensor embeddings.
+
+[Theorem 1.3](../../CatLib/FusionCategory/Witt/PrimePowerDouble.lean) uses the canonical positive ribbon over ℂ for the central charge in [§2.6](https://arxiv.org/pdf/0704.0195v2#page=7). The fixed-order version gives |G| = pⁿ from FPdim = p²ⁿ. The existential version also includes the trivial group.
+
+1. Under [integral condensation](../../CatLib/FusionCategory/Witt/ReductionOrder.lean), FPdim drops by an integer square. The anisotropic representative therefore still has dimension a square power of p. It is pointed and retains central charge one.
+2. The [quadratic form on the simple labels](../../CatLib/FusionCategory/Witt/AnisotropicTwists.lean) makes all twists roots of unity of p-power order. Removing the tensor unit from the Gauss sum leaves a positive integer unless the category is trivial. By [averaging over coprime powers](../../CatLib/NumberTheory/PrimePowerRootSum.lean), one remaining twist must be 1.
+3. Such an invertible would be a nontrivial object in a [Tannakian subcategory](../../CatLib/FusionCategory/Grading/EvenSimple.lean), contradicting complete anisotropy. Thus the Witt class vanishes and the nilpotent-center criterion supplies the group and cocycle.
