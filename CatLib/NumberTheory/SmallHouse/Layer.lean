@@ -27,11 +27,11 @@ structure Small (x : ℂ) : Prop where
   big : 2 < ‖x‖
   bound : ∀ σ : Aut, ‖σ x‖ ≤ 76/33
 
-theorem layer_map (hm : 0 < m) (hp : p.Prime) (hw : w^(m*p) = 1)
+theorem layer_map (hm : 0 < m) (hp : 0 < p) (hw : w^(m*p) = 1)
     (ha : ∀ i, a i ∈ R m) {k : ℕ} (cop : p.Coprime k) (mod : k ≡ 1 [MOD m]) :
     ∃ σ : Aut, σ (eval w a) = eval (w^k) a := by
   have c : k.Coprime m := Nat.coprime_of_mul_modEq_one 1 (by simpa using mod)
-  obtain ⟨σ,h⟩ := CyclotomicProjection.power_automorphism (Nat.mul_pos hm hp.pos) (c.symm.mul_left cop)
+  obtain ⟨σ,h⟩ := CyclotomicProjection.power_automorphism (Nat.mul_pos hm hp) (c.symm.mul_left cop)
   have fix (i) : σ (a i) = a i := by
     apply ring_ext (σ := σ.toRingEquiv.toRingHom) (τ := RingHom.id ℂ) _ (ha i)
     intro z hz
@@ -39,12 +39,12 @@ theorem layer_map (hm : 0 < m) (hp : p.Prime) (hw : w^(m*p) = 1)
     rw [h z (by rw [pow_mul,hz,one_pow]),pow_eq_pow_of_modEq mod hz,pow_one]
   exact ⟨σ,by simp only [eval,map_sum,map_pow,map_mul,h w hw,fix]⟩
 
-theorem Small.descend (small : Small x) (hm : 0 < m) (prime : p.Prime) (hp : 5 ≤ p)
+theorem Small.frequency (small : Small x) (hm : 0 < m) (order : Nat.Coprime 2 p ∨ p = 8) (hp : 5 ≤ p)
     (hr : IsPrimitiveRoot r p) (hv : v^(m*p) = 1) (ha : ∀ i, a i ∈ R m)
     (card : (supportOf a).card ≤ 3) (start : ℕ) (e : x = eval (r^start*v) a)
     (cover : ∀ k < p, (10 ≤ p → k ≠ 0) → ∃ σ : Aut, σ x = eval (r^k*v) a) :
-    x ∈ R m := by
-  have pos := Nat.mul_pos hm prime.pos
+    ∀ i, a i ≠ 0 → ¬ Nat.Coprime i.val p := by
+  have pos := Nat.mul_pos hm (by omega : 0 < p)
   have rm : r ∈ R (m*p) := ring_mono (dvd_mul_left _ _) (root_mem hr.pow_eq_one)
   have am (i) := ring_mono (dvd_mul_right m p) (ha i)
   have vm : v ∈ R (m*p) := root_mem hv
@@ -64,7 +64,7 @@ theorem Small.descend (small : Small x) (hm : 0 < m) (prime : p.Prime) (hp : 5 �
       have z : a i = 0 := by simpa [supportOf] using hi
       rw [z,mul_zero]
   have nz : v ≠ 0 := by intro h; rw [h,zero_pow pos.ne'] at hv; exact zero_ne_one hv
-  have only := three_terms (s := supportOf a) pos prime hp root inj (fun i => pow_mem rm _)
+  have only := no_primitive (s := supportOf a) pos order hp root inj (fun i => pow_mem rm _)
     (fun i => show b i ∈ R (m*p) from mul_mem (pow_mem vm _) (am i))
     (fun i hi => mul_ne_zero (pow_ne_zero _ nz) (mem_filter.mp hi).2) card
     (fun k hk ok => by
@@ -75,6 +75,16 @@ theorem Small.descend (small : Small x) (hm : 0 < m) (prime : p.Prime) (hp : 5 �
       rw [id,← h]
       exact small.bound (σ.trans τ))
     start (by rw [id,← e]; exact small.big)
+  exact fun i hi cop => only i (mem_filter.mpr ⟨mem_univ _,hi⟩) (hr.pow_of_coprime _ cop)
+
+theorem Small.descend (small : Small x) (hm : 0 < m) (prime : p.Prime) (hp : 5 ≤ p)
+    (hr : IsPrimitiveRoot r p) (hv : v^(m*p) = 1) (ha : ∀ i, a i ∈ R m)
+    (card : (supportOf a).card ≤ 3) (start : ℕ) (e : x = eval (r^start*v) a)
+    (cover : ∀ k < p, (10 ≤ p → k ≠ 0) → ∃ σ : Aut, σ x = eval (r^k*v) a) :
+    x ∈ R m := by
+  have cop := (prime.coprime_iff_not_dvd.mpr
+    (Nat.not_dvd_of_pos_of_lt (by decide) (by omega : 2 < p))).symm
+  have only := small.frequency hm (.inl cop) hp hr hv ha card start e cover
   rw [e,eval]
   apply sum_mem
   intro i _
@@ -82,7 +92,8 @@ theorem Small.descend (small : Small x) (hm : 0 < m) (prime : p.Prime) (hp : 5 �
   · rw [hi,mul_zero]; exact zero_mem _
   have z : i.val = 0 := by
     by_contra ne
-    exact hr.pow_ne_one_of_pos_of_lt ne i.isLt (only i (mem_filter.mpr ⟨mem_univ _,hi⟩))
+    exact only i hi (prime.coprime_iff_not_dvd.mpr
+      (Nat.not_dvd_of_pos_of_lt (Nat.pos_of_ne_zero ne) i.isLt)).symm
   rw [z,pow_zero,one_mul]
   exact ha i
 
@@ -111,7 +122,7 @@ theorem Small.repeated (small : Small x) (h5 : x^2 ≠ 5) (hm : 0 < m)
   apply small.descend hm prime hp hr hw.pow_eq_one ha (by omega) 0 (by simpa using e)
   intro k _ _
   have cop : m.Coprime (1+m*k) := by simp
-  obtain ⟨σ,h⟩ := layer_map hm prime hw.pow_eq_one ha (cop.coprime_dvd_left hd) (by simp [Nat.ModEq])
+  obtain ⟨σ,h⟩ := layer_map hm prime.pos hw.pow_eq_one ha (cop.coprime_dvd_left hd) (by simp [Nat.ModEq])
   exact ⟨σ,by rw [e,h,pow_add,pow_one,pow_mul,mul_comm w]⟩
 
 theorem Small.fresh (small : Small x) (hm : 0 < m) (prime : p.Prime)
@@ -124,7 +135,7 @@ theorem Small.fresh (small : Small x) (hm : 0 < m) (prime : p.Prime)
     ok hp (Nat.eq_zero_of_dvd_of_lt (Nat.modEq_zero_iff_dvd.mp
       (t.property.1.symm.trans (Nat.modEq_zero_iff_dvd.mpr h))) hk)
   have top : w^(m*p) = 1 := by rw [Nat.mul_comm,pow_mul,hw.pow_eq_one,one_pow]
-  obtain ⟨σ,h⟩ := layer_map hm prime top ha cop t.property.2
+  obtain ⟨σ,h⟩ := layer_map hm prime.pos top ha cop t.property.2
   exact ⟨σ,by rw [e,h,mul_one,pow_eq_pow_of_modEq t.property.1 hw.pow_eq_one]⟩
 
 theorem Small.large_prime (small : Small x) (h5 : x^2 ≠ 5) (hm : 0 < m)

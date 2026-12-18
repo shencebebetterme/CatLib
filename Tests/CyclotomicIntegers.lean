@@ -20,6 +20,7 @@ open CatLib CatLib.CyclotomicMean
 #print axioms RadicalValue
 #print axioms Exceptional
 #print axioms FusionCategory.fp_exceptional
+#print axioms FusionCategory.finite_dimensions
 
 -- Theorem 1.0.3, the FP dimension obstruction for index realizations.
 #print axioms RootedGraph
@@ -51,6 +52,20 @@ open CatLib CatLib.CyclotomicMean
 #print axioms Sample.fresh
 #print axioms Sample.expansion
 #print axioms bounded_length
+
+-- Unrestricted finiteness above two.
+#print axioms projection_peak
+#print axioms pair_rigidity
+#print axioms real_coeff
+#print axioms three_terms
+#print axioms Sample.few
+#print axioms Small.large_prime
+#print axioms Small.repeated
+#print axioms Small.eight
+#print axioms Small.nine
+#print axioms Small.minimal_dvd
+#print axioms Small.common
+#print axioms finite_small
 
 -- Alternative arithmetic proof in small degree.
 #print axioms quadratic_data

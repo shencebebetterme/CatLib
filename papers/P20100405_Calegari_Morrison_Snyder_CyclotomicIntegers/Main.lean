@@ -20,6 +20,7 @@ open CatLib CatLib.CyclotomicMean
 #check RadicalValue
 #check Exceptional
 #check FusionCategory.fp_exceptional
+#check FusionCategory.finite_dimensions
 
 -- Theorem 1.0.3, the FP dimension obstruction for index realizations.
 #check RootedGraph
@@ -51,6 +52,20 @@ open CatLib CatLib.CyclotomicMean
 #check Sample.fresh
 #check Sample.expansion
 #check bounded_length
+
+-- Unrestricted finiteness above two.
+#check projection_peak
+#check pair_rigidity
+#check real_coeff
+#check three_terms
+#check Sample.few
+#check Small.large_prime
+#check Small.repeated
+#check Small.eight
+#check Small.nine
+#check Small.minimal_dvd
+#check Small.common
+#check finite_small
 
 -- Alternative arithmetic proof in small degree.
 #check quadratic_data

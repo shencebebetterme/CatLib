@@ -6,6 +6,7 @@ Created: 2026-12-19 04:27:08 +08:00
 module
 
 public import CatLib.NumberTheory.SmallHouse.DegreeThree
+public import CatLib.NumberTheory.SmallHouse.Finiteness
 public import CatLib.LinearAlgebra.RootedGraph.Abelian
 public import CatLib.FusionCategory.Sphericalization.CyclotomicTransfer
 public import CatLib.FusionCategory.Grading.GeneratorIndex
@@ -70,5 +71,16 @@ theorem fp_exceptional (X : C) (lo : 2 < fusionFPDim k X) (hi : fusionFPDim k X 
     (deg : (minpoly ℤ ((fusionFPDim k X : ℂ)^2)).natDegree ≤ 3) :
     CyclotomicMean.Exceptional (fusionFPDim k X) :=
   CyclotomicMean.degree_three (fp_cyclotomic k X) (fp_house k X) lo hi deg
+
+/-- One finite set covers all fields, categories and objects in the interval. -/
+theorem finite_dimensions : ∃ S : Finset ℝ, ∀ (K : Type) [Field K] [IsAlgClosed K] [CharZero K]
+    (D : Type*) [Category.{0} D] [FusionCategory K D] (X : D),
+    2 < fusionFPDim K X → fusionFPDim K X ≤ 76/33 → fusionFPDim K X ∈ S := by
+  refine ⟨(CyclotomicMean.finite_small.image Complex.re).toFinset,?_⟩
+  intro K _ _ _ D _ _ X lo hi
+  rw [Set.Finite.mem_toFinset]
+  refine ⟨(fusionFPDim K X : ℂ),⟨fp_cyclotomic K X,⟨Complex.conj_ofReal _,?_,?_⟩⟩,rfl⟩
+  · rwa [norm_fp]
+  · exact fun σ => (fp_house K X σ).trans hi
 
 end CatLib.FusionCategory

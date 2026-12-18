@@ -39,20 +39,20 @@ private theorem cancel (hu : IsPrimitiveRoot u p) (d : ℕ) (lo : 0 < d) (hi : d
   simp_rw [mul_pow,pow_right_comm u _ d]
   rw [← sum_mul,h,zero_mul,Complex.zero_re]
 
-private theorem positive (hu : IsPrimitiveRoot u p) (hp : 5 ≤ p) (hz : ‖z‖ = 1) :
-    ∑ k ∈ range p, weight (u^k*z).re = 4*p := by
+private theorem positive (hu : IsPrimitiveRoot u p) (hp : 4 ≤ p) (hz : ‖z‖ = 1) :
+    ∑ k ∈ range p, weight (u^k*z).re = 4*p + 3*∑ k ∈ range p, ((u^k*z)^4).re := by
   have norm : ‖u‖ = 1 := Complex.norm_eq_one_of_pow_eq_one hu.pow_eq_one (by omega)
   have term (k : ℕ) := fourier (z := u^k*z) (by simp [norm,hz])
   have l := cancel (z := z) hu 1 (by decide) (by omega)
   simp only [pow_one] at l
   simp only [term,sum_add_distrib,← mul_sum,l,cancel (z := z) hu 2 (by decide) (by omega),
-    cancel (z := z) hu 3 (by decide) (by omega),cancel (z := z) hu 4 (by decide) (by omega),
+    cancel (z := z) hu 3 (by decide) (by omega),
     sum_const,card_range,nsmul_eq_mul]
   ring
 
 /-- Among p equally spaced translates, one has real part larger than
 two thirds of the radius. For p ≥ 10 the starting point may be omitted. -/
-theorem projection_peak (hu : IsPrimitiveRoot u p) (hp : 5 ≤ p) (nz : z ≠ 0) :
+theorem projection_peak (hu : IsPrimitiveRoot u p) (hp : 4 ≤ p) (nz : z ≠ 0) :
     ∃ k < p, (10 ≤ p → k ≠ 0) ∧ 2 * ‖z‖ < 3 * (u^k*z).re := by
   let v := z / (‖z‖ : ℂ)
   have pos := norm_pos_iff.mpr nz
@@ -71,9 +71,10 @@ theorem projection_peak (hu : IsPrimitiveRoot u p) (hp : 5 ≤ p) (nz : z ≠ 0)
       (mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos (by norm_num)
         (sub_nonpos.mpr le)) (by linarith [(abs_le.mp (b k)).1])) (sq_nonneg _)
   have e := positive hu hp unit
-  have pp : (5:ℝ) ≤ p := by exact_mod_cast hp
+  have pp : (4:ℝ) ≤ p := by exact_mod_cast hp
   by_cases big : 10 ≤ p
-  · have zero : 0 ∈ range p := mem_range.mpr (by omega)
+  · rw [cancel (z := v) hu 4 (by decide) (by omega)] at e
+    have zero : 0 ∈ range p := mem_range.mpr (by omega)
     have rem := sum_nonpos (s := (range p).erase 0) fun k hk =>
       nonpos k (mem_range.mp (mem_of_mem_erase hk)) (fun _ => (mem_erase.mp hk).1)
     rw [← add_sum_erase _ _ zero] at e
@@ -84,8 +85,12 @@ theorem projection_peak (hu : IsPrimitiveRoot u p) (hp : 5 ≤ p) (nz : z ≠ 0)
       show (10:ℝ) ≤ p by exact_mod_cast big]
   · have rem := sum_nonpos (s := range p) fun k hk =>
       nonpos k (mem_range.mp hk) (fun b => (big b).elim)
+    have lb : -(p:ℝ) ≤ ∑ k ∈ range p, ((u^k*v)^4).re := by
+      have a := sum_le_sum (s := range p) fun k _ =>
+        (abs_le.mp ((Complex.abs_re_le_norm ((u^k*v)^4)).trans_eq
+          (by simp [norm,unit] : ‖(u^k*v)^4‖ = 1))).1
+      simpa using a
     linarith
-
 
 open scoped ComplexConjugate
 variable {n : ℕ}

@@ -21,4 +21,10 @@ For [Theorem 1.0.3](https://arxiv.org/pdf/1004.0665v2#page=1), [graph_exclusion]
 
 The proof uses Galois symmetry. In [degree two](../../CatLib/NumberTheory/SmallHouse/Quadratic.lean) the norm is a square or becomes one on multiplication by the discriminant. In [degree three](../../CatLib/NumberTheory/SmallHouse/CubicOrbit.lean) a choice of signs lifts the cyclic action on the squares to their square roots. The signed pair sum is integral. Its equation and the square discriminant leave [one cubic](../../CatLib/NumberTheory/SmallHouse/CubicCheck.lean) in a finite search checked by the Lean kernel. [The large root](../../CatLib/NumberTheory/SmallHouse/CubicRoots.lean) gives the seventh-root value even up to √(11/2).
 
+## Unrestricted finiteness
+
+[finite_dimensions](../../CatLib/FusionCategory/Dimension/GraphIndex.lean) gives one finite set for all possible FP dimensions in (2, 76/33] over the fields and categories above. It has no degree hypothesis. The proof applies to [all real cyclotomic integers](../../CatLib/NumberTheory/SmallHouse/Finiteness.lean) with absolute value above two and house at most 76/33.
+
+After separating √5 up to sign, a minimal conductor divides 8 · 9 times the product of the primes from 5 through 71. [Counting unequal coefficients](../../CatLib/NumberTheory/SmallHouse/Sparsity.lean) leaves at most three terms across each prime at least 73. [Fourier inversion](../../CatLib/NumberTheory/SmallHouse/Frequencies.lean) recovers the conjugate pairs even when one translate is missing. [A fourth-degree polynomial](../../CatLib/NumberTheory/SmallHouse/Peak.lean) controls their real projections. This gives [descent](../../CatLib/NumberTheory/SmallHouse/Layer.lean) across those primes and all repeated primes at least five. [Eight and nine translates](../../CatLib/NumberTheory/SmallHouse/PrimePower.lean) bound the exponents of two and three.
+
 The unrestricted higher-degree exclusion, realizations including the appendix, the small-index application in Theorem 1.0.8, and the effective estimates and worked families remain open here.

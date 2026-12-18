@@ -20,28 +20,21 @@ set_option backward.isDefEq.respectTransparency false
 open scoped ComplexConjugate
 variable {p n : ℕ} {s : Finset (Fin p)} {u b : Fin p → ℂ}
 
-private theorem separate (prime : p.Prime) (hp : 5 ≤ p) {z : ℂ} (root : z^p = 1) (ne : z ≠ 1) :
-    z ≠ conj z := by
-  have prim := isPrimitiveRoot_of_mem_nthRootsFinset prime
-    ((mem_nthRootsFinset prime.pos _).mpr root) ne
-  intro eq
-  apply prim.pow_ne_one_of_pos_of_lt (by decide : 2 ≠ 0) (by omega)
-  rw [sq,show z*z = z*conj z by rw [← eq],Complex.mul_conj,Complex.normSq_eq_norm_sq,
-    Complex.norm_eq_one_of_pow_eq_one root prime.ne_zero,one_pow,Complex.ofReal_one]
-
-theorem three_terms (hn : 0 < n) (prime : p.Prime) (hp : 5 ≤ p)
+theorem no_primitive (hn : 0 < n) (order : Nat.Coprime 2 p ∨ p = 8) (hp : 5 ≤ p)
     (root : ∀ i, u i ^ p = 1) (inj : Function.Injective u) (um : ∀ i, u i ∈ R n)
     (bm : ∀ i, b i ∈ R n) (nz : ∀ i ∈ s, b i ≠ 0) (card : s.card ≤ 3)
     (real : ∀ k < p, (10 ≤ p → k ≠ 0) → conj (wave s u b k) = wave s u b k)
     (bound : ∀ σ : Aut, ∀ k < p, (10 ≤ p → k ≠ 0) → ‖σ (wave s u b k)‖ ≤ 76/33)
     (k₀ : ℕ) (big : 2 < ‖wave s u b k₀‖) :
-    ∀ i ∈ s, u i = 1 := by
-  intro i hi
-  by_contra ne
+    ∀ i ∈ s, ¬ IsPrimitiveRoot (u i) p := by
+  intro i hi prim
   have pair (l) (hl : l ∈ s) :=
-    partner prime.pos root inj real (by omega) hl (nz l hl)
+    partner (by omega) root inj real (by omega) hl (nz l hl)
   obtain ⟨j,hj,uj,bj⟩ := pair i hi
-  have ji : j ≠ i := fun e => separate prime hp (root i) ne (e ▸ uj)
+  have ji : j ≠ i := by
+    intro e
+    apply prim.pow_ne_one_of_pos_of_lt (by decide : 2 ≠ 0) (by omega)
+    exact square_fixed (by rw [← uj,e]) (Complex.norm_eq_one_of_pow_eq_one (root i) (by omega))
   have hj' := mem_erase.mpr ⟨ji,hj⟩
   let t := (s.erase i).erase j
   have small : t.card ≤ 1 := by
@@ -71,25 +64,41 @@ theorem three_terms (hn : 0 < n) (prime : p.Prime) (hp : 5 ≤ p)
   have cr : conj c = c := by
     rw [show c = ∑ l ∈ t, b l from rfl,map_sum]
     exact sum_congr rfl fun l hl => (rest l hl).2
-  have form (k : ℕ) : wave s u b k = c + u i ^k * b i + conj (u i ^k * b i) := by
-    have e : ∑ l ∈ t, u l ^ k * b l = c := by
-      refine sum_congr rfl fun l hl => ?_
-      have one : u l = 1 := by
-        by_contra h
-        exact separate prime hp (root l) h (rest l hl).1.symm
-      simp [one]
+  obtain ⟨v,hv,rv,ev⟩ : ∃ v : ℂ, v^p = 1 ∧ conj v = v ∧ ∀ l ∈ t, u l = v := by
+    by_cases empty : t = ∅
+    · exact ⟨1,one_pow _,map_one _,by simp [empty]⟩
+    obtain ⟨l,hl⟩ := nonempty_iff_ne_empty.mpr empty
+    exact ⟨u l,root l,(rest l hl).1,fun k hk => congrArg u (card_le_one.mp small k hk l hl)⟩
+  have form (k : ℕ) : wave s u b k = v^k*c + u i ^k * b i + conj (u i ^k * b i) := by
+    have e : ∑ l ∈ t, u l ^ k * b l = v^k*c := by
+      unfold c
+      rw [mul_sum]
+      exact sum_congr rfl fun l hl => by rw [ev l hl]
     rw [wave,← add_sum_erase _ _ hi,← add_sum_erase _ _ hj',e,uj,bj,map_mul,map_pow]
     ring
-  have prim := isPrimitiveRoot_of_mem_nthRootsFinset prime
-    ((mem_nthRootsFinset prime.pos _).mpr (root i)) ne
-  obtain ⟨zero,unit⟩ := pair_rigidity hn cm cr (bm i) (nz i hi) prim prime hp (fun σ k hk ok => by
+  obtain ⟨zero,unit⟩ := modulated hn cm cr (bm i) (nz i hi) prim order hp hv rv (fun σ k hk ok => by
     have h := bound σ k hk ok
-    rw [form,map_add,map_add,← conj_comm hn (mul_mem (pow_mem (um i) k) (bm i)),map_mul,map_pow] at h
+    rw [form,map_add,map_add,← conj_comm hn (mul_mem (pow_mem (um i) k) (bm i)),
+      map_mul,map_pow,map_mul,map_pow] at h
     exact h)
-  rw [form,zero,zero_add] at big
+  rw [form,zero,mul_zero,zero_add] at big
   apply big.not_ge
   refine (norm_add_le _ _).trans ?_
-  simp [unit,Complex.norm_eq_one_of_pow_eq_one (root i) prime.ne_zero]
+  simp [unit,Complex.norm_eq_one_of_pow_eq_one (root i) (by omega)]
   norm_num
+
+theorem three_terms (hn : 0 < n) (prime : p.Prime) (hp : 5 ≤ p)
+    (root : ∀ i, u i ^ p = 1) (inj : Function.Injective u) (um : ∀ i, u i ∈ R n)
+    (bm : ∀ i, b i ∈ R n) (nz : ∀ i ∈ s, b i ≠ 0) (card : s.card ≤ 3)
+    (real : ∀ k < p, (10 ≤ p → k ≠ 0) → conj (wave s u b k) = wave s u b k)
+    (bound : ∀ σ : Aut, ∀ k < p, (10 ≤ p → k ≠ 0) → ‖σ (wave s u b k)‖ ≤ 76/33)
+    (k₀ : ℕ) (big : 2 < ‖wave s u b k₀‖) :
+    ∀ i ∈ s, u i = 1 := by
+  intro i hi
+  by_contra ne
+  have cop := (prime.coprime_iff_not_dvd.mpr
+    (Nat.not_dvd_of_pos_of_lt (by decide) (by omega : 2 < p))).symm
+  exact no_primitive hn (.inl cop) hp root inj um bm nz card real bound k₀ big i hi
+    (isPrimitiveRoot_of_mem_nthRootsFinset prime ((mem_nthRootsFinset prime.pos _).mpr (root i)) ne)
 
 end CatLib.CyclotomicMean
