@@ -1,0 +1,83 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 13:59:49 +08:00
+-/
+module
+
+import CatLib.TensorCategory.Factorization
+
+/-! # Exact factorizations and extensions of finite tensor categories
+
+Tathagata Basak and Shlomo Gelaki,
+[arXiv:2202.07701v2](https://arxiv.org/abs/2202.07701v2).
+-/
+
+open CatLib
+
+-- Section 3. Trivial intersection and the projective argument.
+#print axioms FiniteFactorization.Disjoint
+#print axioms FiniteFactorization.Disjoint.rank
+#print axioms FiniteFactorization.Disjoint.rank_pair
+#print axioms FiniteFactorization.TwoSidedExact
+#print axioms FiniteFactorization.TwoSidedExact.pair
+#print axioms FiniteFactorization.Orbit
+#print axioms FiniteFactorization.TwoSidedExact.quotient
+#print axioms FiniteFactorization.simple_probe
+#print axioms FiniteFactorization.unique_pair
+#print axioms FiniteFactorization.simple_pair
+#print axioms FiniteFactorization.cover_pair
+
+-- Proposition 3.7 and Corollary 3.8 for trivial intersection.
+#print axioms FiniteFactorization.labels
+#print axioms FiniteFactorization.repIso
+#print axioms FiniteFactorization.coverIso
+#print axioms FiniteFactorization.orbit_iff
+#print axioms FiniteFactorization.orbit_dimension
+#print axioms FiniteFactorization.dimension_criterion
+
+-- Definition 3.9, Remark 3.10 and Theorem 3.11.
+#print axioms FiniteFactorization.Exact
+#print axioms FiniteFactorization.Exact.reverse
+#print axioms FiniteFactorization.Matching
+#print axioms FiniteFactorization.Exact.matching
+#print axioms SimpleProjectiveCovers.full_of_cover_maps
+#print axioms SimpleProjectiveCovers.equivalence_of_matching
+#print axioms FiniteFactorization.multiplication
+#print axioms FiniteFactorization.lift_equivalence
+#print axioms FiniteFactorization.Matching.universal
+#print axioms FiniteFactorization.Matching.product
+#print axioms FiniteFactorization.trivial_of_rank
+#print axioms FiniteFactorization.disjoint_of_product
+#print axioms FiniteFactorization.action_of_product
+#print axioms FiniteFactorization.exact_of_product
+#print axioms FiniteFactorization.Exact.quotient
+#print axioms FiniteFactorization.criterion
+
+-- Corollary 3.13.
+#print axioms FiniteFactorization.fpDim_quotient_mem
+#print axioms FiniteFactorization.fpDim_quotient_nat
+#print axioms FiniteFactorization.realize
+#print axioms FiniteFactorization.Exact.weakly_integral
+#print axioms FiniteFactorization.Exact.integral
+#print axioms FiniteFactorization.Exact.fusion
+#print axioms FiniteFactorization.Exact.pointed
+#print axioms FiniteFactorization.Exact.decompose
+#print axioms FiniteFactorization.Exact.semisimple_pair
+#print axioms FiniteFactorization.Exact.chevalley
+#print axioms FiniteFactorization.tensor_equivalence
+#print axioms FiniteFactorization.projective_crossing
+
+-- Theorem 5.1 in the action and duality models of Etingof–Gelaki.
+#print axioms RelativeSequence.orbit_equivalence
+#print axioms RelativeSequence.Translations.embedding
+#print axioms RelativeSequence.mixed_orbit
+#print axioms RelativeSequence.exact_of_orbit
+#print axioms RelativeSequence.regular_factors
+#print axioms RelativeSequence.finite_dual_factorization
+#print axioms FiniteFactorization.Exact.product
+#print axioms FiniteFactorization.Exact.extends_action
+#print axioms FiniteFactorization.Exact.sliceLinear
+#print axioms FiniteFactorization.Exact.closed
+#print axioms FiniteFactorization.Exact.regular_exact
+#print axioms FiniteFactorization.dual_extension

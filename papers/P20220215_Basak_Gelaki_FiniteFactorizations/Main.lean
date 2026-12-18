@@ -1,0 +1,83 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 13:59:49 +08:00
+-/
+module
+
+public import CatLib.TensorCategory.Factorization
+
+/-! # Exact factorizations and extensions of finite tensor categories
+
+Tathagata Basak and Shlomo Gelaki,
+[arXiv:2202.07701v2](https://arxiv.org/abs/2202.07701v2).
+-/
+
+open CatLib
+
+-- Section 3. Trivial intersection and the projective argument.
+#check FiniteFactorization.Disjoint
+#check FiniteFactorization.Disjoint.rank
+#check FiniteFactorization.Disjoint.rank_pair
+#check FiniteFactorization.TwoSidedExact
+#check FiniteFactorization.TwoSidedExact.pair
+#check FiniteFactorization.Orbit
+#check FiniteFactorization.TwoSidedExact.quotient
+#check FiniteFactorization.simple_probe
+#check FiniteFactorization.unique_pair
+#check FiniteFactorization.simple_pair
+#check FiniteFactorization.cover_pair
+
+-- Proposition 3.7 and Corollary 3.8 for trivial intersection.
+#check FiniteFactorization.labels
+#check FiniteFactorization.repIso
+#check FiniteFactorization.coverIso
+#check FiniteFactorization.orbit_iff
+#check FiniteFactorization.orbit_dimension
+#check FiniteFactorization.dimension_criterion
+
+-- Definition 3.9, Remark 3.10 and Theorem 3.11.
+#check FiniteFactorization.Exact
+#check FiniteFactorization.Exact.reverse
+#check FiniteFactorization.Matching
+#check FiniteFactorization.Exact.matching
+#check SimpleProjectiveCovers.full_of_cover_maps
+#check SimpleProjectiveCovers.equivalence_of_matching
+#check FiniteFactorization.multiplication
+#check FiniteFactorization.lift_equivalence
+#check FiniteFactorization.Matching.universal
+#check FiniteFactorization.Matching.product
+#check FiniteFactorization.trivial_of_rank
+#check FiniteFactorization.disjoint_of_product
+#check FiniteFactorization.action_of_product
+#check FiniteFactorization.exact_of_product
+#check FiniteFactorization.Exact.quotient
+#check FiniteFactorization.criterion
+
+-- Corollary 3.13.
+#check FiniteFactorization.fpDim_quotient_mem
+#check FiniteFactorization.fpDim_quotient_nat
+#check FiniteFactorization.realize
+#check FiniteFactorization.Exact.weakly_integral
+#check FiniteFactorization.Exact.integral
+#check FiniteFactorization.Exact.fusion
+#check FiniteFactorization.Exact.pointed
+#check FiniteFactorization.Exact.decompose
+#check FiniteFactorization.Exact.semisimple_pair
+#check FiniteFactorization.Exact.chevalley
+#check FiniteFactorization.tensor_equivalence
+#check FiniteFactorization.projective_crossing
+
+-- Theorem 5.1 in the action and duality models of Etingof–Gelaki.
+#check RelativeSequence.orbit_equivalence
+#check RelativeSequence.Translations.embedding
+#check RelativeSequence.mixed_orbit
+#check RelativeSequence.exact_of_orbit
+#check RelativeSequence.regular_factors
+#check RelativeSequence.finite_dual_factorization
+#check FiniteFactorization.Exact.product
+#check FiniteFactorization.Exact.extends_action
+#check FiniteFactorization.Exact.sliceLinear
+#check FiniteFactorization.Exact.closed
+#check FiniteFactorization.Exact.regular_exact
+#check FiniteFactorization.dual_extension

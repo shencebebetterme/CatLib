@@ -24,6 +24,7 @@ public import CatLib.TensorCategory.Semisimple.Recognition
 public import CatLib.TensorCategory.Semisimple.TensorUnitEnd
 public import CatLib.TensorCategory.ExactSequence
 public import CatLib.TensorCategory.RelativeSequence
+public import CatLib.TensorCategory.Factorization
 public import CatLib.TensorCategory.Equivariantization
 public import CatLib.TensorCategory.Exactness.ProjectiveTensorPairing
 public import CatLib.TensorCategory.Exactness.TensorImages
