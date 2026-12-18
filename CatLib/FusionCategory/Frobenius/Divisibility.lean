@@ -88,6 +88,10 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   four twists forces an integral category and exactly the fourth roots
   by `Tower.integral_four_of_no_cubic`. The character argument uses
   only the twists over the chosen generator.
+* `Frobenius.divisibility_of_orbit_excess` proves the theorem if at some
+  stage of the upper central series the rank exceeds the number of
+  orbits by at most two. In particular `Frobenius.divisibility_of_graded_rank`
+  applies when the rank is at most the universal grading order plus two.
 * `Frobenius.degree_two_generator_test_iff` permits assuming the grading
   has order two. Passing to a second balanced cover separates the
   two lifts by degree. Finite-place amplification removes the factor

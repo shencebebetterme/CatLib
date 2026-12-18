@@ -6,7 +6,6 @@ Created: 2026-12-18 23:08:32 +08:00
 module
 
 public import CatLib.FusionCategory.Frobenius.DegreeTwoGenerator
-public import CatLib.FusionRing.Grading.Neutral
 
 /-! # Paired Gram bounds in the odd component
 
@@ -64,25 +63,6 @@ local notation "I" => SimpleClass C
 local notation "J" => SimpleClass (Center C)
 local notation "B" => restrictionCoeff ℂ (Center.forget C)
 local notation "γ" => fusionUniversalGrading ℂ C
-
-theorem degree_of_terminal {n : ℕ} (stable : Stable C n) {i j : I} (h : j ∈ piece C n i) :
-    (γ).degree j = (γ).degree i := by
-  let R := fusionBasedRingData (C := C) ℂ
-  obtain ⟨a,ha,occ⟩ := h
-  have neutral : (γ).degree a = 1 := by
-    apply (R.universalDegree_eq_one_iff (fusionBasedRingData_isFusion ℂ).2 a).mpr
-    rw [← stable] at ha
-    refine R.generated_subset (closed_ad R Set.univ) ?_ ha
-    rintro l ⟨u,_,hu⟩
-    exact .of_mem ⟨u,Set.mem_univ _,hu⟩
-  rw [(γ).mul_degree a i j occ,neutral,one_mul]
-
-theorem disjoint_terminal {n : ℕ} (stable : Stable C n)
-    (i : I) (gen : IsTensorGenerator i.rep) (two : Nat.card (fusionUniversalGradingGroup ℂ C) = 2) :
-    Disjoint (piece C n i) (piece C n (fusionUnitClass ℂ)) := by
-  refine Set.disjoint_left.mpr fun j hi hu => generator_nontrivial i gen two ?_
-  rw [← degree_of_terminal stable hi,degree_of_terminal stable hu]
-  exact (γ).degree_unit
 
 def oddPart (V : Set I) : Set I := {j ∈ V | (γ).degree j ≠ 1}
 

@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.MarkedGenerator
 public import CatLib.FusionCategory.Frobenius.SelfDualGenerator
-public import CatLib.FusionCategory.Frobenius.TwistTranslation
+public import CatLib.FusionCategory.Frobenius.OrbitExcess
 
 /-! # Reduction to generators of degree two
 
@@ -35,6 +35,8 @@ def DegreeTwoGeneratorTest : Prop :=
     [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
     (p : PivotalStructure C) (hs : p.IsSpherical) (x : SimpleClass C), IsTensorGenerator x.rep →
     Nonempty (x.rep ≅ x.repᘁ) → Nat.card (fusionUniversalGradingGroup ℂ C) = 2 →
+    5 ≤ Fintype.card (SimpleClass C) →
+    (∀ n, orbitCount C n + 3 ≤ Fintype.card (SimpleClass C)) →
     (∀ z ∈ spectrum p hs x, -z ∈ spectrum p hs x) → Even (spectrum p hs x).card →
     (((spectrum p hs x).card = 4 ∧ IsIntegralFusion (C := C) ℂ ∧
       ∀ z ∈ spectrum p hs x, z ^ 4 = 1) ∨ 6 ≤ (spectrum p hs x).card) →
@@ -75,7 +77,15 @@ theorem of_marked [Fintype (SimpleClass C)]
     apply fail
     rw [intrinsic_eq_spherical _ _ hp,squaredNorm_eq_pivotal_sq _ hp,← div_pow]
     exact h.pow 2
-  refine fail (test A _ hp x gen ⟨e⟩ two (fun _ hz => spectrum_neg _ hp x gen two hz)
+  have excess (m : ℕ) : orbitCount A m + 3 ≤ Fintype.card (SimpleClass A) := by
+    by_contra! low
+    exact fail (divisibility_of_orbit_excess (C := A) (n := m) (by omega)
+      (simpleDoubleDualIso ℂ) x.rep (simpleDoubleDualIso ℂ x))
+  have five : 5 ≤ Fintype.card (SimpleClass A) := by
+    have le := grading_le_orbits hn
+    rw [two] at le
+    exact (Nat.add_le_add_right le 3).trans (excess n)
+  refine fail (test A _ hp x gen ⟨e⟩ two five excess (fun _ hz => spectrum_neg _ hp x gen two hz)
     even ?_ degree br rank nil n hn pair V obs center mixed different)
   by_cases h : (spectrum _ hp x).card = 4
   · exact Or.inl ⟨h,integral_four_of_no_cubic _ hp x e gen (no_cubic_of_order_two x e gen two) h missing⟩
@@ -137,7 +147,7 @@ theorem divisibility_of_degree_two_generator_test (test : DegreeTwoGeneratorTest
 theorem degree_two_generator_test_iff : DegreeTwoGeneratorTest ↔
     ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], Divisibility C := by
   refine ⟨fun h C _ _ => divisibility_of_degree_two_generator_test h C,?_⟩
-  intro all C _ _ _ _ _ p hs x gen _ _ _ _ _
+  intro all C _ _ _ _ _ p hs x gen _ _ _ _ _ _ _
   exact (center_generator_test_iff.mpr all) C p hs x gen
 
 end CatLib.Frobenius

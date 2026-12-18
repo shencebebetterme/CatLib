@@ -28,6 +28,15 @@ example : SelfDualSphericalTest ↔ Palcoux.Theorem11 := selfDual_spherical_test
 
 example : SelfDualGeneratorTest ↔ Palcoux.Theorem11 := selfDual_generator_test_iff
 
+example [Fintype (SimpleClass C)] {n : ℕ}
+    (bound : Fintype.card (SimpleClass C) ≤ Tower.orbitCount C n + 2) : Palcoux.Intrinsic C :=
+  Palcoux.intrinsic_iff.mpr (divisibility_of_orbit_excess bound)
+
+example [Fintype (SimpleClass C)]
+    (bound : Fintype.card (SimpleClass C) ≤ Nat.card (fusionUniversalGradingGroup ℂ C) + 2) :
+    Palcoux.Intrinsic C :=
+  Palcoux.intrinsic_iff.mpr (divisibility_of_graded_rank bound)
+
 example : DegreeTwoGeneratorTest ↔ Palcoux.Theorem11 := degree_two_generator_test_iff
 
 example (test : DegreeTwoGeneratorTest) : Palcoux.Intrinsic C :=
@@ -1531,6 +1540,8 @@ end
 #print axioms Tower.spectrum_translate
 #print axioms Tower.even_spectrum_of_degree
 #print axioms Tower.disjoint_terminal
+#print axioms divisibility_of_orbit_excess
+#print axioms divisibility_of_graded_rank
 #print axioms Tower.CenterObstruction.paired
 #print axioms Tower.CenterObstruction.odd_four
 #print axioms selfDual_generator_test_iff

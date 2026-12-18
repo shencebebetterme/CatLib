@@ -34,6 +34,10 @@ Three further arguments apply without geometric hypotheses. Write $d_i$ for the 
 
 For a failure put $V=\{j:d_j/d_x\text{ is not integral}\}$. This same set must contain the unit, exclude $x$, meet every terminal orbit and contain a noninvertible constituent of $x\otimes x^*$ that acts on $x$ with more than one output. There is also a [simultaneous integer linear test](../../CatLib/FusionCategory/Frobenius/TerminalOrbitTest.lean). For a set $U$ the vector with entries $\sum_{i\in U}M_{aii}$ evaluates to $w(U)$. No such vector for any terminal orbit or fusion subcategory can lie in the [lattice of known relations](../../CatLib/FusionCategory/Frobenius/OrbitTraceLattice.lean), since this would make $w(U)/d_x$ integral and $w(U)$ divides $D$. These are necessary conditions for a failure. The proof does not yet exclude all such configurations.
 
+The [orbit-count criterion](../../CatLib/FusionCategory/Frobenius/OrbitExcess.lean) proves Theorem 1.1 if at any stage the number of simples exceeds the number of orbits by at most two. Indeed, the unit orbit then has size at most three. If it has size at most two, the quadratic-stage criterion applies. If it has size three, all other orbits are singletons. A simple in the unit orbit generates a fusion subcategory of rank at most three, where the categorical rank-three theorem applies. The index transfers that conclusion to the ambient category.
+
+Each terminal orbit has constant universal degree. Thus the theorem also holds if the rank is at most $|U(\mathcal C)|+2$, where $U(\mathcal C)$ is the universal grading group. In particular the degree-two test below only needs ranks at least five.
+
 ### Reduction to self-dual generators
 
 The [self-dual generator test](../../CatLib/FusionCategory/Frobenius/SelfDualGenerator.lean) is equivalent to the unrestricted theorem. We may take the category to be spherical and $x$ to be self-dual. Its universal grading then has order one or two. All the preceding terminal tests still apply.
