@@ -126,9 +126,10 @@ def freeOnGenerator (X Y : C) :
 variable (conn : Module.finrank k (𝟙_ D ⟶ A) = 1)
 
 omit [IsCommMonObj A] in
-include ff nd central conn in
-/-- Connectedness gives exactly one generator for each original map. -/
-theorem freeOnGenerator_bijective (X Y : C) :
+include ff in
+theorem freeOnGenerator_bijective_of_finrank (X Y : C)
+    (conn : Module.finrank k (𝟙_ D ⟶ A) = 1)
+    (dim : Module.finrank k (F.obj X ⟶ F.obj Y ⊗ A) = Module.finrank k (X ⟶ Y)) :
     Function.Bijective (freeOnGenerator k F A X Y) := by
   let L := freeOnGenerator k F A X Y
   have inj : Function.Injective L := by
@@ -141,6 +142,14 @@ theorem freeOnGenerator_bijective (X Y : C) :
       mono_comp (ρ_ (F.obj Y)).inv (F.obj Y ◁ MonObj.one (X := A))
     exact ff.map_injective ((cancel_mono ((rightModuleMonad A).η.app (F.obj Y))).mp e)
   refine ⟨inj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := L) ?_).mp inj⟩
+  exact dim.symm
+
+omit [IsCommMonObj A] in
+include ff nd central conn in
+/-- Connectedness gives exactly one generator for each original map. -/
+theorem freeOnGenerator_bijective (X Y : C) :
+    Function.Bijective (freeOnGenerator k F A X Y) := by
+  apply freeOnGenerator_bijective_of_finrank k F A ff X Y conn
   rw [freeOn_hom_finrank k F A central ff nd X Y, conn, Nat.one_mul]
 
 /-- Free local induction remains fully faithful on a nondegenerate braided
