@@ -6,7 +6,7 @@ Created: 2026-12-19 02:04:55 +08:00
 module
 
 public import CatLib.FusionCategory.Frobenius.PairIndex
-public import CatLib.FusionCategory.Frobenius.PairStage
+public import CatLib.FusionCategory.Frobenius.PairExceptional
 public import CatLib.FusionCategory.Frobenius.FourthCharacter
 public import CatLib.FusionCategory.Frobenius.OrbitChannels
 
@@ -97,7 +97,7 @@ theorem pair_large_spectrum (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
     {n : ℕ} {x y : I} (two : Nat.card (fusionUniversalGradingGroup ℂ C) = 2)
     (gen : IsTensorGenerator x.rep) (sd : x.rep ≅ x.repᘁ)
     (ne : x ≠ y) (pair : piece C (n+1) x = {x,y})
-    (small : mass f ((fusionBasedRingData (C := C) ℂ).upperCentralSeries (n+1)) < 130)
+    (small : mass f ((fusionBasedRingData (C := C) ℂ).upperCentralSeries (n+1)) < 156)
     (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
     ¬ IsWeaklyIntegralFusion (C := C) ℂ ∧
       6 ≤ (spectrum p hs x).card ∧ PairedGram x (bad C x) 6 := by
@@ -105,5 +105,22 @@ theorem pair_large_spectrum (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
     fun w => fail (of_small_pair_stage s w (by rw [two]; decide) ne pair small)
   exact ⟨nw,(channels_of_failure p hs s x sd gen two fail).resolve_left
     (fun h => nw h.1.isWeaklyIntegral)⟩
+
+/-- The four-twist branch cannot occur at any two-label stage below 190. -/
+theorem pair_six_of_small_stage (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
+    {n : ℕ} {x y : I} (two : Nat.card (fusionUniversalGradingGroup ℂ C) = 2)
+    (gen : IsTensorGenerator x.rep) (sd : x.rep ≅ x.repᘁ)
+    (ne : x ≠ y) (pair : piece C (n+1) x = {x,y})
+    (small : mass f ((fusionBasedRingData (C := C) ℂ).upperCentralSeries (n+1)) < 190)
+    (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
+    6 ≤ (spectrum p hs x).card ∧ PairedGram x (bad C x) 6 := by
+  apply (channels_of_failure p hs s x sd gen two fail).resolve_left
+  rintro ⟨int,_⟩
+  apply small.not_ge
+  apply integral_pair_stage_bound s int.isWeaklyIntegral (by rw [two]; decide) ne pair _ fail
+  obtain ⟨m,hm⟩ := int x.rep
+  change f x = m at hm
+  have hp : 0 < m := by exact_mod_cast (hm ▸ pos x : (0 : ℝ) < m)
+  exact ⟨m.toNat,by rw [hm,← Int.cast_natCast,Int.toNat_of_nonneg hp.le]⟩
 
 end CatLib.Frobenius.Tower

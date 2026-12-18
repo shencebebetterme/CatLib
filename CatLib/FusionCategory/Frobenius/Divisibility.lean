@@ -96,9 +96,12 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   by `Tower.integral_four_of_no_cubic`. The character argument uses
   only the twists over the chosen generator.
 * `Tower.Perron.of_small_pair_stage` handles every two-label orbit
-  at a positive stage of FP dimension below 130 in a weakly integral
-  category of even grading order. `Tower.pair_large_spectrum` isolates
-  the remaining branch below the bound. When the odd component itself
+  at a positive stage of FP dimension below 156 in a weakly integral
+  category of even grading order. Below 190 the only remaining stage
+  dimension is 156, and the distinguished label must have nonintegral
+  FP dimension. In the order-two generator reduction,
+  `Tower.pair_six_of_small_stage` forces at least six twists below 190.
+  When the odd component itself
   has two labels, `Tower.Perron.pair_character` computes a second
   character and its formal codegree. `Tower.pair_twist_alternatives`
   forces a square index in the four-twist branch.

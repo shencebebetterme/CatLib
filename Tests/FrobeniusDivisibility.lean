@@ -163,7 +163,7 @@ example [Fintype (SimpleClass C)] (s : ∀ i : SimpleClass C, i.rep ≅ (doubleD
     (even : Even (Nat.card (fusionUniversalGradingGroup ℂ C)))
     {n : ℕ} {x y : SimpleClass C} (ne : x ≠ y) (pair : Tower.piece C (n+1) x = {x,y})
     (small : Tower.mass Tower.Perron.f
-      ((fusionBasedRingData (C := C) ℂ).upperCentralSeries (n+1)) < 130) :
+      ((fusionBasedRingData (C := C) ℂ).upperCentralSeries (n+1)) < 156) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
   Tower.Perron.of_small_pair_stage s weak even ne pair small
 
@@ -1667,6 +1667,10 @@ end
 #print axioms Tower.Perron.pair_character
 #print axioms Tower.Perron.pair_index_of_failure
 #print axioms Tower.Perron.mixing_bounds
+#print axioms Tower.Perron.pair_lagrange
+#print axioms Tower.Perron.pair_stage_gap
+#print axioms Tower.Perron.integral_pair_stage_bound
+#print axioms Tower.pair_six_of_small_stage
 #print axioms Tower.Perron.pair_stage_bound
 #print axioms Tower.pair_twist_alternatives
 #print axioms Tower.of_pair_indices

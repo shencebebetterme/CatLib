@@ -31,11 +31,11 @@ private theorem split_square {X Y R : ℕ} (hx : 0 < X) (hy : 0 < Y) (sq : R^2 =
   exact ⟨a,b,g,by omega,by by_contra! h; simp [Nat.eq_zero_of_le_zero h] at pos,
     Nat.pos_of_mul_pos_left pos,cop,by rw [ha,hg]; ring,y⟩
 
-theorem mixing_lower_bound {X Y R L : ℕ} (hx : 0 < X) (hy : 0 < Y)
+theorem mixing_small_values {X Y R L : ℕ} (hx : 0 < X) (hy : 0 < Y)
     (sq : R^2 = X*Y) (ly : L ≤ Y)
     (dx : X ∣ Y*L) (dy : Y ∣ X*L) (cs : X*Y + L ≤ (X+Y)*L)
     (miss : ¬ X ∣ (X+Y)^2) (even : ¬ X ∣ 4*Y) :
-    130 ≤ X+Y := by
+    X+Y = 130 ∨ X+Y = 143 ∨ (X+Y = 156 ∧ X = 108) ∨ 190 ≤ X+Y := by
   obtain ⟨a,b,g,pa,pb,pg,cop,rfl,rfl⟩ := split_square hx hy sq
   have high : 3 ≤ a := by
     by_contra! h
@@ -60,7 +60,9 @@ theorem mixing_lower_bound {X Y R L : ℕ} (hx : 0 < X) (hy : 0 < Y)
     refine lt_of_le_of_ne le fun eq => miss ?_
     rw [← add_mul,mul_pow,← eq,← pow_two]
     exact dvd_mul_left _ _
-  by_contra! small
+  by_cases highMass : 190 ≤ a^2*g + b^2*g
+  · exact .inr (.inr (.inr highMass))
+  have small := lt_of_not_ge highMass
   have ha : a = 3 := by
     by_contra h
     have a4 : 4 ≤ a := by omega
@@ -68,14 +70,33 @@ theorem mixing_lower_bound {X Y R L : ℕ} (hx : 0 < X) (hy : 0 < Y)
     nlinarith [Nat.mul_le_mul a16 (show 17 ≤ g by omega)]
   subst a
   norm_num at gap small lo dv
-  have hb : b = 1 := by
-    by_contra h
-    have b4 : 4 ≤ b^2 := by nlinarith [show 2 ≤ b by omega]
-    nlinarith [Nat.mul_le_mul b4 (show 10 ≤ g by omega)]
-  subst b
-  norm_num at ly cs small dv lo
-  have : L = 9 := by omega
-  subst L
-  nlinarith [show g ≤ 12 by omega]
+  have hb : b ≤ 2 := by
+    by_contra! h
+    have b4 : 4 ≤ b := by
+      have : b ≠ 3 := by intro e; rw [e] at cop; revert cop; decide
+      omega
+    have b16 : 16 ≤ b^2 := by nlinarith
+    nlinarith [Nat.mul_le_mul b16 (show 10 ≤ g by omega)]
+  interval_cases b
+  · norm_num at ly cs small dv lo miss ⊢
+    have h : L = 9 ∨ g = 18 := by omega
+    rcases h with l|e
+    · subst L
+      exfalso
+      nlinarith [show g ≤ 18 by omega]
+    · subst g
+      exact (miss (by decide)).elim
+  · norm_num at ly cs small dv lo ⊢
+    have : L = 36 := by omega
+    subst L
+    have le : g ≤ 12 := by nlinarith
+    omega
+
+theorem mixing_lower_bound {X Y R L : ℕ} (hx : 0 < X) (hy : 0 < Y)
+    (sq : R^2 = X*Y) (ly : L ≤ Y)
+    (dx : X ∣ Y*L) (dy : Y ∣ X*L) (cs : X*Y + L ≤ (X+Y)*L)
+    (miss : ¬ X ∣ (X+Y)^2) (even : ¬ X ∣ 4*Y) :
+    130 ≤ X+Y := by
+  rcases mixing_small_values hx hy sq ly dx dy cs miss even with h|h|h|h <;> omega
 
 end CatLib.Frobenius.Tower.Perron

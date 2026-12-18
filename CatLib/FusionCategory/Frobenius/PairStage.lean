@@ -6,7 +6,7 @@ Created: 2026-12-19 02:10:11 +08:00
 module
 
 public import CatLib.FusionCategory.Frobenius.MixingArithmetic
-public import CatLib.FusionCategory.Frobenius.IntegralActor
+public import CatLib.FusionCategory.Frobenius.PairLagrange
 
 /-! # A uniform lower bound for a two-label obstruction
 
@@ -40,12 +40,15 @@ theorem weak_partial_nat (weak : IsWeaklyIntegralFusion (C := C) ℂ)
   obtain ⟨t,ht⟩ := weak_stage_nat weak (mem_filter.mp ha).2
   simp [ht,N]
 
-theorem pair_stage_bound (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
+theorem pair_stage_gap (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
     (weak : IsWeaklyIntegralFusion (C := C) ℂ)
     (even : Even (Nat.card (fusionUniversalGradingGroup ℂ C)))
     {n : ℕ} {x y : I} (ne : x ≠ y) (pair : piece C (n+1) x = {x,y})
     (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
-    130 ≤ mass f (T (n+1)) := by
+    190 ≤ mass f (T (n+1)) ∨
+      (mass f (T (n+1)) = 156 ∧ partialDimension (T (n+1)) x x = 108 ∧
+        ∃ a : I, a ∈ T (n+1) ∧ f a = 12 ∧ (B).Occurs a x y ∧
+        ∃ S : ClosedSimpleClasses ℂ C, S.mem = {b ∈ T (n+1) | b ≠ a} ∧ S.fpDim = 12) := by
   let M := mass f (T (n+1))
   have mp : 0 < M := sum_pos (fun i _ => sq_pos_of_pos (pos i))
     ⟨fusionUnitClass ℂ,mem_filter.mpr ⟨mem_univ _,(closed_stage (B) _).unit
@@ -74,9 +77,33 @@ theorem pair_stage_bound (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
   obtain ⟨le,dy,_⟩ := mixing_bounds ne.symm pair' hy (hm.trans (add_comm ..))
   rw [mixing_symm _ y x] at le dy
   rw [hr] at sq
-  rw [show mass f (T (n+1)) = _ from hm]
-  suffices 130 ≤ X + Y by exact_mod_cast this
-  apply mixing_lower_bound (R := R) posX posY (by exact_mod_cast sq) le dx dy cs
+  have size : mass f (T (n+1)) = ↑(X+Y) := by rw [Nat.cast_add]; exact hm
+  suffices X+Y = 130 ∨ X+Y = 143 ∨ (X+Y = 156 ∧ X = 108) ∨ 190 ≤ X+Y by
+    by_cases large : 190 ≤ X+Y
+    · left; rw [size]; exact_mod_cast large
+    obtain ⟨t,lo,lt,dv,a,ha,ht,mix,S,labels,order⟩ :=
+      pair_lagrange s weak even ne pair fail size (by omega)
+    have hi : t ≤ 12 := by
+      have upper : X+Y ≤ 156 := by omega
+      nlinarith
+    have key : X+Y = 156 ∧ X = 108 ∧ t = 12 := by
+      rcases this with h|h|h|h
+      · rw [h] at dv lt
+        exfalso
+        interval_cases t <;> revert dv <;> decide
+      · rw [h] at dv lt
+        exfalso
+        interval_cases t <;> revert dv <;> decide
+      · rw [h.1] at dv
+        refine ⟨h.1,h.2,?_⟩
+        interval_cases t <;> revert dv <;> decide
+      exact (large h).elim
+    rw [key.1] at size order
+    rw [key.2.2] at ht order
+    rw [key.2.1] at hx
+    norm_num at size order ht hx
+    exact .inr ⟨size,hx,a,ha,ht,mix,S,labels,order⟩
+  apply mixing_small_values (R := R) posX posY (by exact_mod_cast sq) le dx dy cs
   · rintro ⟨z,hz⟩
     apply fail
     apply of_partial_dimension (n+1) (RingEquiv.refl ℂ) _ s x
@@ -110,11 +137,19 @@ theorem pair_stage_bound (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
     rw [hc]
     exact ((isIntegral_natCast k).pow _).mul (isIntegral_natCast z)
 
+theorem pair_stage_bound (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
+    (weak : IsWeaklyIntegralFusion (C := C) ℂ)
+    (even : Even (Nat.card (fusionUniversalGradingGroup ℂ C)))
+    {n : ℕ} {x y : I} (ne : x ≠ y) (pair : piece C (n+1) x = {x,y})
+    (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
+    156 ≤ mass f (T (n+1)) := by
+  rcases pair_stage_gap s weak even ne pair fail with h | ⟨h,_⟩ <;> linarith
+
 theorem of_small_pair_stage (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
     (weak : IsWeaklyIntegralFusion (C := C) ℂ)
     (even : Even (Nat.card (fusionUniversalGradingGroup ℂ C)))
     {n : ℕ} {x y : I} (ne : x ≠ y) (pair : piece C (n+1) x = {x,y})
-    (small : mass f (T (n+1)) < 130) :
+    (small : mass f (T (n+1)) < 156) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) := by
   by_contra fail
   exact small.not_ge (pair_stage_bound s weak even ne pair fail)
