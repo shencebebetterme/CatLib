@@ -7,6 +7,7 @@ module
 
 public import CatLib.CategoryTheory.Monoidal.Bimonad.AntiComultiplicative
 public import CatLib.CategoryTheory.Monoidal.Bimonad.ClosedAdjunction
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double
 public import CatLib.CategoryTheory.Monoidal.Bimonad.FusionRigidity
 public import CatLib.CategoryTheory.Monoidal.Bimonad.HopfEquivalence
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Maschke

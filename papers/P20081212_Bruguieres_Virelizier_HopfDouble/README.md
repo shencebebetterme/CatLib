@@ -1,0 +1,20 @@
+# The double of a Hopf monad
+
+Alain Bruguières and Alexis Virelizier, [arXiv:0812.2443v2](https://arxiv.org/abs/0812.2443v2). [Lean reader](Main.lean) · [axiom audit](../../Tests/HopfDouble.lean).
+
+Let T be a bimonad on a rigid monoidal category C. The construction uses a choice of rigidity on T-algebras, equivalent to the Hopf condition by [the earlier antipode theorem](../P20060408_Bruguieres_Virelizier_HopfMonads/README.md). The only existence hypothesis on the centralizer is the objectwise universal property. The [coend entry points](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double.lean) use Mathlib’s `HasCoend` directly.
+
+## Universal families
+
+For each X, the functor in [Proposition 5.3](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Coend.lean) sends (i,j) to (Ti)ᘁ ⊗ (X ⊗ j). Its coend Z(X) represents natural families from X ⊗ Y to T(Y) ⊗ N. Mathlib writes the dual with evaluation D ⊗ Y → 𝟙 as a right dual. The proof constructs a colimiting cowedge and converts a colimit back to a universal family.
+
+[Restriction to algebras](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Relative.lean) identifies these families with maps from X ⊗ U(M) to U(M) ⊗ N natural in T-algebras M, where U is the forgetful functor. This lets us use CatLib’s existing relative center. For any strong monoidal U between rigid categories, the [free object](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Free.lean) is obtained from the universal family by tensoring on the right. The [hexagon](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Hexagon.lean) follows by testing against three inputs and the [inverse crossing](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Inverse.lean) uses the image of a dual pairing. Beck’s theorem gives the [Hopf monad and comparison equivalence](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Monad.lean). Taking U to be the identity recovers the ordinary center.
+
+## The double
+
+* **Theorem 6.1.** The [right adjoint of T](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/../RightAdjoint.lean) and the two fusion isomorphisms imply [preservation of the universal family](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Preservation.lean). The [exchange](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Exchange.lean) Ω from TZ to ZT is the unique isomorphism between two representations. [Coefficients](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Coefficients.lean) verifies the defining formula in §6.1, including the unary antipode. The [four distributive-law identities](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Law.lean) and [opmonoidality](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/OpmonoidalLaw.lean) follow from linearity on free algebras.
+* **Theorem 6.4.** The composite free adjunction gives the [double](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Construction.lean) D. Its [unit and product](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Upstairs.lean) are those of the composite ZT with Ω. Transporting the center braiding gives an R-matrix whose [formula on C](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Matrix.lean) is the universal family followed by u(TY) ⊗ Z(ηX).
+* **Theorem 6.5.** The comparison goes from the center of T-algebras to D-algebras. It is braided, is [bijective on objects](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Strict.lean), has identity tensor comparisons on carriers and admits a strict inverse over C. The [recovery formulas](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Recover.lean) give the original action and half-braiding from the D-action.
+* **Theorem 6.9.** [Lifting](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Lift.lean) shows that the same universal family represents the centralizer of the identity on T-algebras. At the unit it gives the coend of that category, carried by Z(𝟙) with action Z(T₀) ∘ Ω.
+
+The reader focuses on centralizable Hopf monads. It does not cover the full generality of arbitrary endofunctors in §5, the two-monad extension of §7, or the further Hopf algebra and fusion-category computations of §§8–9.
