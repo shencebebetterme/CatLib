@@ -181,6 +181,17 @@ example [Fintype (SimpleClass C)] (s : ∀ i : SimpleClass C, i.rep ≅ (doubleD
 
 example : DegreeTwoGeneratorTest ↔ Palcoux.Theorem11 := degree_two_generator_test_iff
 
+example : CrossGeneratorTest ↔ Palcoux.Theorem11 := cross_generator_test_iff
+
+set_option backward.isDefEq.respectTransparency false in
+set_option synthInstance.maxSize 4096 in
+example [Fintype (SimpleClass C)] (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+    (x : SimpleClass C) (n m : ℕ)
+    (alone : ∀ j ∈ Tower.piece C n x, fusionDualClass ℂ j ∈ Tower.piece C m (fusionDualClass ℂ x) →
+      j = x) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
+  Tower.of_isolated_overlap s x n m alone
+
 example (test : DegreeTwoGeneratorTest) : Palcoux.Intrinsic C :=
   Palcoux.intrinsic_iff.mpr (divisibility_of_degree_two_generator_test test C)
 
@@ -1782,6 +1793,16 @@ end
 #print axioms Tower.SignedElimination.of_coprime
 #print axioms Tower.SignedElimination.of_certificates
 #print axioms Tower.SignedElimination.PrimeTest.mixed
+#print axioms Tower.overlap_mass
+#print axioms Tower.of_overlap_norm
+#print axioms Tower.of_isolated_overlap
+#print axioms Tower.SignedElimination.PrimeTest.cross_cover
+#print axioms Tower.CrossObstruction.meets
+#print axioms Tower.second_piece
+#print axioms Tower.of_second_pair
+#print axioms Tower.pair_cube_escape
+#print axioms Tower.of_pair_noncommuting
+#print axioms cross_generator_test_iff
 #print axioms Tower.SignedElimination.of_no_mixed_pair
 #print axioms Tower.SignedElimination.pair_denominator
 #print axioms divisibility_of_prime_test

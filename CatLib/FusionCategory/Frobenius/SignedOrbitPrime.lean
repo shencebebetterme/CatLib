@@ -6,6 +6,7 @@ Created: 2026-12-19 01:17:10 +08:00
 module
 
 public import CatLib.FusionCategory.Frobenius.SurvivingProducts
+public import CatLib.FusionCategory.Frobenius.CrossOrbit
 
 /-! # A common prime for the surviving coordinates of the signed matrices
 
@@ -61,6 +62,9 @@ structure PrimeTest (V : Set I) (l : ℕ) : Prop where
   projected : ∀ (S : ClosedSimpleClasses ℂ C) (y : I), ¬ Row V (projectedTrace S y)
   row : ∀ i ∈ V, ∀ m : ℤ, Row V (m • Pi.single i 1) → (l : ℤ) ∣ m
   pair : ∀ i ∈ V, ∀ j ∈ V, ∀ m : ℤ, m • signedCoefficient C i j ∈ squareRows V → (l : ℤ) ∣ m
+  cross : ∀ (n m : ℕ) (y : I) (t : ℤ),
+    (t * k y n * k (fusionDualClass ℂ y) m) • traceVector C (overlap n m y) ∈ squareRows V →
+      (l : ℤ) ∣ t
   cert : ∀ t, Certificate V t → (l : ℤ) ∣ t
 
 theorem common_prime {V : Set I} (real : Realized V) :
@@ -126,7 +130,7 @@ theorem common_prime {V : Set I} (real : Realized V) :
       v ((m : 𝓞 (K)) * u i) ≠ 0 := by
     rw [map_mul,map_intCast]
     exact fun h => hi ((units m miss).mul_right_eq_zero.mp h)
-  refine ⟨l,prime,⟨?_,?_,?_,?_⟩⟩
+  refine ⟨l,prime,⟨?_,?_,?_,?_,?_⟩⟩
   · intro S y h
     apply q.subcategory S
     rw [← evaluate_projectedTrace S y,mem]
@@ -144,6 +148,23 @@ theorem common_prime {V : Set I} (real : Realized V) :
       rw [ev,map_smul,evaluate_product,zsmul_eq_mul,map_mul,map_mul,map_intCast,lift_val,lift_val,mul_assoc]
     rw [e]
     exact sqmem rel
+  · intro n m y t rel
+    by_contra miss
+    apply product_survives v onto hd soc (a := (t : 𝓞 (K)) * D) (b := D) _ hd
+    · have e : (t : 𝓞 (K)) * D * D =
+          L ((t * k y n * k (fusionDualClass ℂ y) m) • traceVector C (overlap n m y)) *
+          ∑ j ∈ univ.filter (· ∈ doubleOrbit n m y), u j ^ 2 := by
+        apply injective (K)
+        rw [map_mul,map_mul,map_mul,ev,map_smul,evaluate_trace,zsmul_eq_mul]
+        have em : emb (K) D = categoricalDimOfIso ℂ s := by
+          simp only [D,map_sum,map_pow,lift_val,intrinsicDimension_eq_sum C s]
+        rw [em,mul_assoc,← sq,overlap_mass s n m y]
+        simp only [map_sum,map_pow,lift_val,map_intCast,Int.cast_mul,Int.cast_natCast,mass]
+        ring
+      rw [e]
+      exact (J*J).mul_mem_right _ (sqmem rel)
+    rw [map_mul,map_intCast]
+    exact fun z => hd ((units t miss).mul_right_eq_zero.mp z)
   intro t cert
   obtain ⟨n,r,y,z,cover⟩ := cert
   have term (i : I) (hi : i ∈ piece C n y) :

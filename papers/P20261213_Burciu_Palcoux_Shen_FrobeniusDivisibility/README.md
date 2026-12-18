@@ -44,6 +44,22 @@ The [orbit-count criterion](../../CatLib/FusionCategory/Frobenius/OrbitExcess.le
 
 In the equivalent degree-two test below, every stage now has rank at least four. The generator has a nonsingleton terminal orbit disjoint from the unit orbit. This gives at least six simple labels and at least four labels in excess of the orbit count, even at earlier stages where orbits can merge.
 
+### Intersecting left and right orbits
+
+Write $T_n$ for the $n$th term of the upper central series. For a simple $y$ take the left orbit $L=T_n y$, the right orbit $R=yT_m$ and the double orbit $U=T_n y T_m$. The depths can differ. Let $w$ sum the intrinsic squared norms and put $k_L=D/w(L)$, $k_R=D/w(R)$, both natural numbers. The [intersection formula](../../CatLib/FusionCategory/Frobenius/CrossOrbit.lean) is
+
+$$D^2=k_L k_R\,w(L\cap R)\,w(U).$$
+
+To see this, weight the indicator of each left block by its index and use the squared norms as the summation weights. Each row has total $D$. The left and right operators [commute](../../CatLib/FusionCategory/Frobenius/CrossAverages.lean) by associativity in the signed fusion ring and the orbit projector formula. Their product is constant on the double orbit and zero outside it. Its diagonal entry at $y$ is $k_L k_R w(L\cap R)$, giving the identity by summing that row.
+
+For divisibility at $x$, it suffices that every $j\in L\cap R$ have integral $|j|^2/|x|^2$ for **one** choice of $y,n,m$. In particular, a singleton intersection through $x$ suffices, regardless of the sizes of the two orbits. The argument uses neither weak integrality nor a pivot on the original category. In the [signed prime test](../../CatLib/FusionCategory/Frobenius/CrossPrime.lean), one support must meet every such intersection simultaneously. A multiple of its trace vector, scaled by both indices, cannot belong to the lattice of products of vanishing rows unless the same obstruction prime divides the multiplier.
+
+For a self-dual tensor generator $x$ of nonidentity degree, the [first and second orbits coincide](../../CatLib/FusionCategory/Frobenius/SecondPiece.lean). Every constituent $a$ of $x^2$ belongs to the first stage and $ax$ contains $x$. The action therefore fixes the second orbit through $x$. Induction on odd powers gives the claim.
+
+If $T_{n+1}x=\{x,y\}$ and divisibility fails at $x$, the intersection through $x$ forces $y$ to be self-dual. The [fusion coefficients](../../CatLib/FusionCategory/Frobenius/PairCommutation.lean) then give $ax=xa$ for every $a\in T_{n+1}$ and $xy=yx$. If the pair is strictly smaller than the odd component, $n+1\ge3$ and [the cube already leaves the pair](../../CatLib/FusionCategory/Frobenius/PairEscape.lean). Some $a$ occurring in $x^2$ lies in $T_1\setminus T_n$ and $ax$ contains both $x$ and an outside label. Otherwise right stability of the pair makes it closed under $x^2$, and the odd powers stay inside it.
+
+The [combined generator test](../../CatLib/FusionCategory/Frobenius/CrossGenerator.lean) is equivalent to Theorem 1.1. It keeps the spherical tests and imposes these extra conditions using the signed support. The two reductions may use different primes. The remaining problem is to rule out all such generators.
+
 ### Reduction to self-dual generators
 
 The [self-dual generator test](../../CatLib/FusionCategory/Frobenius/SelfDualGenerator.lean) is equivalent to the unrestricted theorem. We may take the category to be spherical and $x$ to be self-dual. Its universal grading then has order one or two. All the preceding terminal tests still apply.

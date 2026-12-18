@@ -13,6 +13,7 @@ public import CatLib.FusionCategory.Frobenius.CentralNormFunctor
 public import CatLib.FusionCategory.Frobenius.CentralNormIsometry
 public import CatLib.FusionCategory.Frobenius.CentralNormTrace
 public import CatLib.FusionCategory.Frobenius.Corollary13
+public import CatLib.FusionCategory.Frobenius.CrossGenerator
 public import CatLib.FusionCategory.Frobenius.CutWeights
 public import CatLib.FusionCategory.Frobenius.CyclicExample
 public import CatLib.FusionCategory.Frobenius.DiagonalCharacters
@@ -39,7 +40,6 @@ public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
 public import CatLib.FusionCategory.Frobenius.MeridianContraction
 public import CatLib.FusionCategory.Frobenius.OddTensor
 public import CatLib.FusionCategory.Frobenius.OrderedTests
-public import CatLib.FusionCategory.Frobenius.PairSmall
 public import CatLib.FusionCategory.Frobenius.ParityResults
 public import CatLib.FusionCategory.Frobenius.PeriodMatch
 public import CatLib.FusionCategory.Frobenius.PerturbationMoments
@@ -95,6 +95,16 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   four twists forces an integral category and exactly the fourth roots
   by `Tower.integral_four_of_no_cubic`. The character argument uses
   only the twists over the chosen generator.
+* `cross_generator_test_iff` retains the degree-two reduction and adds
+  a common support and prime for the signed tests on all intersections
+  of left and right adjoint orbits. `Tower.overlap_mass` factors the
+  squared global dimension using such an intersection and the double
+  orbit. In particular, `Tower.of_isolated_overlap` suffices whenever
+  the two orbits meet only at the proposed counterexample.
+  `Tower.second_piece` identifies the generator's first two orbits.
+  A failing pair in a later, strictly smaller orbit must satisfy
+  `Tower.pair_cube_escape` and the commutation tests of
+  `Tower.of_pair_noncommuting`.
 * `Tower.Perron.of_small_pair_stage` handles every two-label orbit
   at a positive stage of FP dimension below 156 in a weakly integral
   category of even grading order. Below 190 the only remaining stage
