@@ -48,11 +48,13 @@ def SinglePlace (E : IntermediateField ℚ ℂ) (l : ℕ) : Prop :=
 
 variable {V : Set (SimpleClass C)} {l : ℕ} {b : ℂ}
 
-theorem local_vanish (test : ScalarTest s V l b) (pr : l.Prime)
-    (out : x ∉ V) (hy : y ∈ piece C n x) (one : SinglePlace (K n) l) :
-    ∃ P : Ideal (Zbar), P.IsMaximal ∧ (l : Zbar) ∈ P ∧
-      ∀ σ : A, Vanishes P (σ (d x * d y / weight C n x)) := by
-  obtain ⟨P,pm,mem,force⟩ := common_prime test pr
+theorem local_vanish_at (test : ScalarTest s V l b)
+    {P : Ideal (Zbar)} (pm : P.IsMaximal)
+    (force : ∀ (E : IntermediateField ℚ ℂ) (t : 𝓞 E),
+      IsIntegral ℤ (emb E t * D s / b) → t ∈ contraction P E)
+    (out : x ∉ V) (hy : y ∈ piece C n x) (σ : A)
+    (eq : contraction P (K n) = P.comap (conjugateEmbedding (K n) σ)) :
+    Vanishes P (σ (d x * d y / weight C n x)) := by
   let E := K n
   let : NumberField E := { to_finiteDimensional := finite_stage C n }
   let W : 𝓞 E := ⟨⟨_,mass_mem n x⟩,(isIntegral_algebraMap_iff («B» := ℂ)).mp
@@ -77,16 +79,26 @@ theorem local_vanish (test : ScalarTest s V l b) (pr : l.Prime)
     field_simp
   have pp : (contraction P E).IsPrime := Ideal.comap_isPrime (algebraicEmbedding E) P
   obtain ⟨u,un,v,vm,e⟩ := local_fraction pp.ne_top wn cond
-  refine ⟨P,pm,mem,fun σ => ?_⟩
   let f := conjugateEmbedding E σ
-  have eq := one (contraction P E) (P.comap f) pp (Ideal.comap_isPrime f P)
-    (show algebraicEmbedding E (l : 𝓞 E) ∈ P by rwa [map_natCast])
-    (show f (l : 𝓞 E) ∈ P by rwa [map_natCast])
   rw [eq] at un vm
   refine ⟨f u,un,f v,vm,?_⟩
   change σ (emb E u) * _ = σ (emb E v)
   rw [← map_mul,← ez,← ew,← mul_div_assoc,← map_mul,e,map_mul,mul_div_cancel_left₀ _
     (show emb E W ≠ 0 by rw [ew]; exact mass_ne n x)]
+
+theorem local_vanish (test : ScalarTest s V l b) (pr : l.Prime)
+    (out : x ∉ V) (hy : y ∈ piece C n x) (one : SinglePlace (K n) l) :
+    ∃ P : Ideal (Zbar), P.IsMaximal ∧ (l : Zbar) ∈ P ∧
+      ∀ σ : A, Vanishes P (σ (d x * d y / weight C n x)) := by
+  obtain ⟨P,pm,mem,force⟩ := common_prime test pr
+  let E := K n
+  have pp : (contraction P E).IsPrime := Ideal.comap_isPrime (algebraicEmbedding E) P
+  refine ⟨P,pm,mem,fun σ => ?_⟩
+  let f := conjugateEmbedding E σ
+  have eq := one (contraction P E) (P.comap f) pp (Ideal.comap_isPrime f P)
+    (show algebraicEmbedding E (l : 𝓞 E) ∈ P by rwa [map_natCast])
+    (show f (l : 𝓞 E) ∈ P by rwa [map_natCast])
+  exact local_vanish_at test pm force out hy σ eq
 
 theorem one_place_entry (test : ScalarTest s V l b) (pr : l.Prime)
     (out : x ∉ V) (one : SinglePlace (K n) l) (hy : y ∈ piece C n x) :

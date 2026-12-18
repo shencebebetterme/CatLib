@@ -2117,6 +2117,16 @@ end
 #print axioms Tower.OrbitDegree.full_of_single_place
 #print axioms Tower.OrbitDegree.one_place_card
 #print axioms Tower.OrbitDegree.place_test
+#print axioms Tower.OrbitDegree.local_vanish_at
+#print axioms Tower.OrbitDegree.entry_full
+#print axioms Tower.OrbitDegree.edge_trace
+#print axioms Tower.OrbitDegree.edge_separation
+#print axioms Tower.OrbitDegree.split_of_move
+#print axioms Tower.OrbitDegree.signed_edge
+#print axioms Tower.OrbitDegree.golden_conjugates
+#print axioms Tower.OrbitDegree.golden_split
+#print axioms Tower.OrbitDegree.relative_test
+#print axioms Tower.OrbitDegree.of_no_golden_split
 #print axioms fibonacciTest_of_cross
 #print axioms movingNormTest_of_cross
 #print axioms nonNaturalNormTest_of_cross

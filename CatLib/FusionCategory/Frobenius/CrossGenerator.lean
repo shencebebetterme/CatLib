@@ -8,8 +8,7 @@ module
 public import CatLib.FusionCategory.Frobenius.CrossObstruction
 public import CatLib.FusionCategory.Frobenius.SixOrbit
 public import CatLib.FusionCategory.Frobenius.SixMixing
-public import CatLib.FusionCategory.Frobenius.OrbitGlobalPlace
-public import CatLib.FusionCategory.Frobenius.OrbitIdealGolden
+public import CatLib.FusionCategory.Frobenius.OrbitGoldenSplit
 public import CatLib.FusionCategory.Frobenius.ActorRestrictions
 public import CatLib.FusionCategory.Frobenius.CubicExclusion
 public import CatLib.FusionCategory.Frobenius.ActorSupport
@@ -39,6 +38,8 @@ whenever the Fibonacci polynomial has no root in the prime field.
 If only one prime lies above it in the global FP dimension field,
 the survivors span every positive-stage orbit. An orbit meeting the
 missing labels then has at least two more labels than the field degree.
+On a full orbit meeting the missing labels, two distinct primes
+must agree on the field of the Fibonacci dimension.
 One prime and support must work simultaneously for all such orbits,
 the projected rows and the center. The Fibonacci involution pairs
 the labels of each orbit and preserves both supports. If at most four
@@ -96,7 +97,7 @@ def CrossGeneratorTest : Prop :=
     DeligneExchange.PairedTest V l → OrbitDegree.Restrictions V → OrbitDegree.ActorMinors V l →
     OrbitDegree.PerronObstruction V →
     OrbitDegree.IdealTest (simpleDoubleDualIso ℂ) V l → OrbitDegree.GoldenTest V l →
-    OrbitDegree.PlaceTest (simpleDoubleDualIso ℂ) V l →
+    OrbitDegree.PlaceTest (simpleDoubleDualIso ℂ) V l → OrbitDegree.RelativeTest V l →
     (∀ n u, u ∉ V → (PrimeOrbit.survivors V n u).card ≤ 4 →
       DeligneExchange.FibonacciLoop.DistinctColumns V n u →
       ∃ b ∈ (fusionBasedRingData (C := C) ℂ).upperCentralSeries (n+1),
@@ -144,6 +145,7 @@ theorem fibonacciTest_of_cross (test : CrossGeneratorTest) : DeligneExchange.Fib
     (OrbitDegree.ideal_test scalar joint.prime.prime)
     (OrbitDegree.golden_test p hs loop scalar joint.prime.prime)
     (OrbitDegree.place_test p hs loop scalar joint.prime)
+    (OrbitDegree.relative_test p hs scalar joint.prime.prime)
     (fun _ _ miss size distinct => loop.repeated_of_distinct joint.prime miss distinct size) (by
       intro n u miss full
       obtain ⟨m,ne,cert⟩ := PrimeOrbit.full_span_minor p hs n u full

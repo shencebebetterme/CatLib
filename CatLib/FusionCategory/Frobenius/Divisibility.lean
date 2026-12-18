@@ -181,6 +181,9 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   stage field over the obstruction prime. In the one-prime case
   every missing squared norm is divisible by that rational prime
   squared, even without the d-number condition.
+  For a full orbit, weighting the trace by the Fibonacci actor
+  forces two primes above the same prime of the quadratic subfield
+  by `Tower.OrbitDegree.golden_split`.
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections
