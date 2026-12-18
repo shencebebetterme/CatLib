@@ -31,6 +31,12 @@ public import CatLib.TensorCategory.Module.RegularDual
 public import CatLib.TensorCategory.Module.RegularDoubleDual
 public import CatLib.TensorCategory.Module.RelativeDeligneAlgebra
 public import CatLib.TensorCategory.Module.RelativeDeligneTransport
+public import CatLib.TensorCategory.Module.ActionCoefficients
+public import CatLib.TensorCategory.Module.BalancedChange
+public import CatLib.TensorCategory.Module.MixedComparison
+public import CatLib.TensorCategory.Module.RelativeUniversal
+public import CatLib.TensorCategory.Module.RelativeContraction
+public import CatLib.TensorCategory.Module.RelativeSeparator
 public import CatLib.TensorCategory.Module.ReverseAlgebraModules
 public import CatLib.TensorCategory.Module.FullCenterMorita
 

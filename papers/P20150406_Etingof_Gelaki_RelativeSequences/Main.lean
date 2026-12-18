@@ -1,0 +1,87 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 12:29:29 +08:00
+-/
+module
+
+public import CatLib.TensorCategory.RelativeSequence
+
+/-! # Exact sequences of tensor categories with respect to a module category
+
+Pavel Etingof and Shlomo Gelaki,
+[arXiv:1504.01300v1](https://arxiv.org/abs/1504.01300v1).
+-/
+
+open CatLib CatLib.RelativeSequence
+
+-- Section 2. Generators and dimensions.
+#check TransitiveAction
+#check IsIndecomposableModuleCategory.transitive
+#check TransitiveAction.indecomposable
+#check ModuleWeight.proportional
+#check ModuleWeight.internal
+#check ModuleWeight.exact
+#check ModuleWeight.normalization
+#check ModuleWeight.commuting
+#check slice
+#check sliceHom
+#check Extends
+#check RelativeSequence.action
+#check Surjective
+#check surjective_iff
+#check Extends.transitive
+#check Extends.exactAction
+#check BaseChange.transitive
+#check Extends.factor
+#check Extends.ratio
+#check Extends.compare
+
+-- Proposition 2.12. The embedding and restriction of module functors.
+#check MixedRankOne.cover_epi
+#check MixedRankOne.mono_comparison
+#check MixedRankOne.mono_generator
+#check MixedRankOne.dominant
+#check EmbeddingModel.full
+#check RestrictionModel.transitive
+#check dual_separator
+#check epi_lift_of_independent
+#check TransitiveAction.coefficients
+#check TransitiveAction.epi_sum
+#check TransitiveAction.translate_quotient
+#check RelativeSequence.surjective
+
+-- Definition 3.1 and Theorem 3.4.
+#check RelativeSequence.kernel
+#check RelativeSequence.Normal
+#check IsExact
+#check Closed
+#check closed_of_normal
+#check Closed.quotient
+#check Extends.normal_iff
+#check Extends.dimension
+#check Extends.dimension_criterion
+
+-- Theorems 3.6(i)–(ii) and 3.8.
+#check BalancedBifunctor.Evaluations.ofGenerators
+#check pairing
+#check evaluate_bijective
+#check contract_bijective
+#check RelativeSequence.induction
+#check RelativeDeligneTensorProduct.comparison
+#check BalancedBifunctor.evaluation
+#check BalancedBifunctor.contraction_of_universal
+#check closed_of_universal
+#check zero_of_pure_tensors
+#check transitive_of_separates
+#check RelativeSequence.exact_iff
+#check Closed.fusion
+
+-- Theorem 4.1. Exactness in dual models and involutivity on the common module.
+#check DualModel.dimension
+#check DualModel.transitive
+#check dual_exact
+#check DualModuleCategory.doubleDualIsEquivalenceOfFaithful
+#check recover
+#check recover_monoidal
+#check recover_lineator

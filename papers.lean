@@ -102,6 +102,7 @@ public import papers.P2014_Chen_SeparableFunctorsAndMonads.Main
 public import papers.P2014_Larson_NonSelfDualRank4.Main
 public import papers.P2014_Wan_Wang_He_TwistedGaugeTheory.Main
 public import papers.P20150316_Burciu_BrauerTheorem.Main
+public import papers.P20150406_Etingof_Gelaki_RelativeSequences.Main
 public import papers.P20160304_Gelaki_ExactFactorizations.Main
 public import papers.P20160815_Natale_ModuleEquivalence.Main
 public import papers.P2016_CuiEtAl_GaugingSymmetry.Main

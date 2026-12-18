@@ -1,0 +1,87 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 12:29:31 +08:00
+-/
+module
+
+import CatLib.TensorCategory.RelativeSequence
+
+/-! # Exact sequences of tensor categories with respect to a module category
+
+Pavel Etingof and Shlomo Gelaki,
+[arXiv:1504.01300v1](https://arxiv.org/abs/1504.01300v1).
+-/
+
+open CatLib CatLib.RelativeSequence
+
+-- Section 2. Generators and dimensions.
+#print axioms TransitiveAction
+#print axioms IsIndecomposableModuleCategory.transitive
+#print axioms TransitiveAction.indecomposable
+#print axioms ModuleWeight.proportional
+#print axioms ModuleWeight.internal
+#print axioms ModuleWeight.exact
+#print axioms ModuleWeight.normalization
+#print axioms ModuleWeight.commuting
+#print axioms slice
+#print axioms sliceHom
+#print axioms Extends
+#print axioms RelativeSequence.action
+#print axioms Surjective
+#print axioms surjective_iff
+#print axioms Extends.transitive
+#print axioms Extends.exactAction
+#print axioms BaseChange.transitive
+#print axioms Extends.factor
+#print axioms Extends.ratio
+#print axioms Extends.compare
+
+-- Proposition 2.12. The embedding and restriction of module functors.
+#print axioms MixedRankOne.cover_epi
+#print axioms MixedRankOne.mono_comparison
+#print axioms MixedRankOne.mono_generator
+#print axioms MixedRankOne.dominant
+#print axioms EmbeddingModel.full
+#print axioms RestrictionModel.transitive
+#print axioms dual_separator
+#print axioms epi_lift_of_independent
+#print axioms TransitiveAction.coefficients
+#print axioms TransitiveAction.epi_sum
+#print axioms TransitiveAction.translate_quotient
+#print axioms RelativeSequence.surjective
+
+-- Definition 3.1 and Theorem 3.4.
+#print axioms RelativeSequence.kernel
+#print axioms RelativeSequence.Normal
+#print axioms IsExact
+#print axioms Closed
+#print axioms closed_of_normal
+#print axioms Closed.quotient
+#print axioms Extends.normal_iff
+#print axioms Extends.dimension
+#print axioms Extends.dimension_criterion
+
+-- Theorems 3.6(i)–(ii) and 3.8.
+#print axioms BalancedBifunctor.Evaluations.ofGenerators
+#print axioms pairing
+#print axioms evaluate_bijective
+#print axioms contract_bijective
+#print axioms RelativeSequence.induction
+#print axioms RelativeDeligneTensorProduct.comparison
+#print axioms BalancedBifunctor.evaluation
+#print axioms BalancedBifunctor.contraction_of_universal
+#print axioms closed_of_universal
+#print axioms zero_of_pure_tensors
+#print axioms transitive_of_separates
+#print axioms RelativeSequence.exact_iff
+#print axioms Closed.fusion
+
+-- Theorem 4.1. Exactness in dual models and involutivity on the common module.
+#print axioms DualModel.dimension
+#print axioms DualModel.transitive
+#print axioms dual_exact
+#print axioms DualModuleCategory.doubleDualIsEquivalenceOfFaithful
+#print axioms recover
+#print axioms recover_monoidal
+#print axioms recover_lineator

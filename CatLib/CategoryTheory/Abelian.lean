@@ -9,6 +9,7 @@ public import CatLib.CategoryTheory.Abelian.Coradical
 public import CatLib.CategoryTheory.Abelian.DeligneBiexact
 public import CatLib.CategoryTheory.Abelian.DeligneExact
 public import CatLib.CategoryTheory.Abelian.DeligneSquare
+public import CatLib.CategoryTheory.Abelian.DualSeparator
 public import CatLib.CategoryTheory.Abelian.ExternalEnd
 public import CatLib.CategoryTheory.Abelian.Filtrations
 public import CatLib.CategoryTheory.Abelian.FiniteModuleDuality

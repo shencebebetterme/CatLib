@@ -1,0 +1,28 @@
+# Exact sequences of tensor categories with respect to a module category
+
+Pavel Etingof and Shlomo Gelaki · [arXiv:1504.01300v1](https://arxiv.org/abs/1504.01300v1) · [Lean reader](Main.lean) · [Axiom checks](../../Tests/RelativeSequences.lean)
+
+## The action presentation
+
+Work over an algebraically closed field with finite tensor categories A, B, C and a nonzero indecomposable exact A-module M. Write N = C ⊠ M and J(m) = 𝟙 ⊠ m. The [library entry point](../../CatLib/TensorCategory/RelativeSequence.lean) uses the B-action on N. In (5) the value of F(X) at m is X ⊙ J(m). The source and target categories use a common universe for morphisms.
+
+* [Extends](../../CatLib/TensorCategory/RelativeSequence/Action.lean) records restriction along the tensor embedding i and commuting right translations on N. Induction also uses the coherent A-linearity of J.
+* [Surjective](../../CatLib/TensorCategory/RelativeSequence/Dominance.lean) asks for an epimorphism from some F(X) onto each right exact linear functor M → N. The file also proves equivalence with subquotient dominance given enough projectives which are injective.
+* The kernel preserves the slice J(M). Normality uses the quotient version of Definition 3.1, tested on maps X ⊙ J(m) → J(n). A single quotient of X must work for every m and n. This gives a direct action formulation. The comparison of these tests with a separately constructed largest quotient in the category of endofunctors is outside this reader.
+
+## Checked results
+
+1. **Theorems 2.9 and 2.11.** Surjectivity gives transitivity and exactness on N and on [base change](../../CatLib/TensorCategory/RelativeSequence/BaseChange.lean) to L ⊠ M for any indecomposable exact C-module L. [Normalization](../../CatLib/TensorCategory/Module/Dimension/Normalization.lean) and the [internal Hom ratio](../../CatLib/TensorCategory/RelativeSequence/Ratio.lean) compare the two action dimensions without square roots.
+2. **Theorem 3.4.** [The dimension criterion](../../CatLib/TensorCategory/RelativeSequence/Dimension.lean) proves FPdim B ≥ FPdim A · FPdim C. Under surjectivity equality is equivalent to normality and equality of the kernel with the image of i. A key step identifies these two conditions with closure of all slice internal Homs in the image.
+3. **Theorem 3.6(i)–(ii).** [Induction](../../CatLib/TensorCategory/RelativeSequence/Induction.lean) makes (X,m) ↦ X ⊙ J(m) a relative Deligne product B ⊠ₐ M for arbitrary abelian targets. The comparison with any other such product is an equivalence. Conversely, [three tests](../../CatLib/TensorCategory/RelativeSequence/Recognition.lean) suffice. Use equivalences on restriction for targets B and N and faithfulness for vector spaces. [Action coefficients](../../CatLib/TensorCategory/Module/ActionCoefficients.lean) turn generation at a simple into surjectivity on right exact functors. This direction does not assume dominance.
+4. **Theorem 3.8.** If A and C are fusion, [B is fusion](../../CatLib/TensorCategory/RelativeSequence/Semisimple.lean). Take a nonzero projective in M. Its internal end in the unit slice is projective over B and lies in A, where the unit splits off.
+5. **Proposition 2.12 and Theorem 4.1.** [Dual exactness](../../CatLib/TensorCategory/RelativeSequence/Duality.lean) is proved in the tensor models of (8) described below. [Bidual recovery](../../CatLib/TensorCategory/RelativeSequence/Bidual.lean) identifies each twice-dualized arrow with the original action on the common module, including the monoidal comparison and the lineator against every module endofunctor. This calculation allows a nonrigid target.
+
+## What the duality theorem takes as input
+
+Choose tensor models D ≃ C*ₗ, E ≃ B*ₗ⊠ₘ and Q ≃ A*ₘ, with L acted on by evaluation. Use the candidate dual diagram j : D → E acting on U = Q ⊠ L. Supply the action of B on L ⊠ M and its base-change comparisons, the dual action and its restriction and right translations. Two identifications express how the arrows are obtained.
+
+* [EmbeddingModel](../../CatLib/TensorCategory/RelativeSequence/DualEmbedding.lean) identifies restriction of the E-action to the slice along j with evaluation of C-module endofunctors.
+* [RestrictionModel](../../CatLib/TensorCategory/RelativeSequence/DualRestriction.lean) identifies U with the category of right exact A-module functors M → L ⊠ M. The slice at x is exterior product with x. Acting on it by E is postcomposition with the restricted B-module endofunctor.
+
+The proof derives fullness of j, dual surjectivity, the kernel and normality. [Mixed dual dominance](../../CatLib/TensorCategory/Module/MixedComparison.lean) avoids assuming that L ⊠ M is exact over A. The construction of all the displayed models from a bare functor into C ⊠ End(M), Theorem 3.6(iii), the algebraic integrality refinement and the classification of extension classes remain outside this formalization.
