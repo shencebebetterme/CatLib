@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Center.FormalCodegreeTransfer
 public import CatLib.FusionCategory.Center.Trace
+public import CatLib.TensorCategory.Pivotal.FiniteLengthTrace
 public import CatLib.FusionCategory.Center.AdjunctionMultiplicities
 public import CatLib.FusionCategory.Center.Abelian
 public import CatLib.TensorCategory.Pivotal.PivotalGlobalDimension
@@ -24,7 +25,7 @@ set_option backward.isDefEq.respectTransparency false
 section Rigid
 variable {C : Type*} [Category* C] [MonoidalCategory C] [RightRigidCategory C]
 
-private theorem pivotalCap_slide (p : PivotalStructure C) {X Y : C} (k : X ⟶ Y) :
+theorem pivotalCap_slide (p : PivotalStructure C) {X Y : C} (k : X ⟶ Y) :
     k ▷ (Yᘁ : C) ≫ pivotalCap p Y = X ◁ kᘁ ≫ pivotalCap p X := by
   have h : k ≫ p.iso.hom.app Y = p.iso.hom.app X ≫ (kᘁ)ᘁ := p.iso.hom.naturality k
   unfold pivotalCap
@@ -45,7 +46,7 @@ theorem closeStrand_cyclic (p : PivotalStructure C) {X Y Z : C} (k : X ⟶ Y) (g
       rw [← whisker_exchange]; monoidal
     _ = _ := by rw [coevaluation_comp_rightAdjointMate]; monoidal
 
-private def transferFamily (Z : Center C) (f : Z.1 ⟶ 𝟙_ C) : tensorLeft Z.1 ⟶ 𝟭 C where
+def transferFamily (Z : Center C) (f : Z.1 ⟶ 𝟙_ C) : tensorLeft Z.1 ⟶ 𝟭 C where
   app X := (Z.2.β X).hom ≫ X ◁ f ≫ (ρ_ X).hom
   naturality {X Y} k := by
     change Z.1 ◁ k ≫ (Z.2.β Y).hom ≫ _ = ((Z.2.β X).hom ≫ X ◁ f ≫ (ρ_ X).hom) ≫ k
@@ -66,6 +67,21 @@ theorem transfer_iso (p : PivotalStructure C) {X Y : C} (e : X ≅ Y) (Z : Cente
   have h := closeStrand_cyclic p e.inv (F.app X ≫ e.hom)
   rw [l, r] at h
   exact h
+
+attribute [local instance 2000] RightRigidCategory.rightDual
+
+theorem transfer_unit_general (p : PivotalStructure C) (Z : Center C) (f : Z.1 ⟶ 𝟙_ C) :
+    transfer p (𝟙_ C) Z f = f := by
+  let V := 𝟙_ C
+  let B := (Vᘁ : C)
+  have hdim : p.dim V = 1 := p.dim_unit
+  have hv : η_ V B ≫ pivotalCap p V = 𝟙 V := congrArg End.asHom hdim
+  unfold transfer closeStrand
+  rw [show (Z.2.β (𝟙_ C)).hom = _ from halfBraiding_unit Z]
+  calc
+    _ = 𝟙 Z.1 ⊗≫ (Z.1 ◁ η_ V B ≫ f ▷ (V ⊗ B)) ⊗≫ pivotalCap p V := by dsimp only [V, B]; monoidal
+    _ = f ≫ (η_ V B ≫ pivotalCap p V) := by rw [whisker_exchange]; dsimp only [V]; monoidal
+    _ = f := by rw [hv, Category.comp_id]
 end Rigid
 
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Abelian C] [Linear k C]
@@ -140,18 +156,7 @@ include k in
 omit [Fintype (SimpleClass D)] in
 /-- A strand labelled by the unit acts by the identity. -/
 theorem transfer_unit_over (p : PivotalStructure D) (Z : Center D) (f : Z.1 ⟶ 𝟙_ D) :
-    transfer p (𝟙_ D) Z f = f := by
-  let V := 𝟙_ D
-  let B := (Vᘁ : D)
-  have hdim : p.dim V = 1 := (TensorCategory.unitEndEquiv (k := k) (C := D)).symm.injective
-    ((pivotalDimension_unit_over k p).trans (map_one _).symm)
-  have hv : η_ V B ≫ pivotalCap p V = 𝟙 V := congrArg End.asHom hdim
-  unfold transfer closeStrand
-  rw [show (Z.2.β (𝟙_ D)).hom = _ from halfBraiding_unit Z]
-  calc
-    _ = 𝟙 Z.1 ⊗≫ (Z.1 ◁ η_ V B ≫ f ▷ (V ⊗ B)) ⊗≫ pivotalCap p V := by dsimp only [V, B]; monoidal
-    _ = f ≫ (η_ V B ≫ pivotalCap p V) := by rw [whisker_exchange]; dsimp only [V]; monoidal
-    _ = f := by rw [hv, Category.comp_id]
+    transfer p (𝟙_ D) Z f = f := transfer_unit_general p Z f
 
 theorem transferEnd_unit_rep_over (p : PivotalStructure D) :
     transferEnd k p (fusionUnitClass (C := D) k).rep = 𝟙 _ := by

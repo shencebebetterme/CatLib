@@ -29,15 +29,16 @@ variable {C : Type*} [Category* C] [Abelian C]
 /-- The diagram chase shared by the two traces. The maps `u, v, w` are the
 three cups and `a, b, c` their closures. The middle cup projects to the
 quotient cup along `p` and restricts to the subobject cup along `r`. -/
-private theorem add_closures {I A B Q L R U V : C}
-    (u : I ⟶ A) (v : I ⟶ B) (w : I ⟶ Q) (a : A ⟶ I) (b : B ⟶ I) (c : Q ⟶ I)
+theorem add_closures (F : C ⥤ C) [F.Additive] [F.PreservesEpimorphisms] {I J A B Q L R U V : C}
+    (u : I ⟶ A) (v : I ⟶ B) (w : I ⟶ Q)
+    (a : F.obj A ⟶ J) (b : F.obj B ⟶ J) (c : F.obj Q ⟶ J)
     (i : L ⟶ B) (p : B ⟶ V) (j : R ⟶ B) (q : R ⟶ Q) (k : Q ⟶ V)
     (m : L ⟶ A) (n : A ⟶ U) (r : B ⟶ U) [Mono n] [Epi q]
     (lift : ∀ ⦃T : C⦄ (f : T ⟶ B), f ≫ p = 0 → ∃ d : T ⟶ L, d ≫ i = f)
     (vp : v ≫ p = w ≫ k) (jp : j ≫ p = q ≫ k)
     (vr : v ≫ r = u ≫ n) (ir : i ≫ r = m ≫ n) (jr : j ≫ r = 0)
-    (ib : i ≫ b = m ≫ a) (jb : j ≫ b = q ≫ c) :
-    v ≫ b = u ≫ a + w ≫ c := by
+    (ib : F.map i ≫ b = F.map m ≫ a) (jb : F.map j ≫ b = F.map q ≫ c) :
+    F.map v ≫ b = F.map u ≫ a + F.map w ≫ c := by
   let s := pullback.snd q w
   let l := pullback.fst q w
   have hl : l ≫ q = s ≫ w := pullback.condition
@@ -48,10 +49,12 @@ private theorem add_closures {I A B Q L R U V : C}
     apply (cancel_mono n).mp
     rw [Category.assoc, Category.assoc, ← ir, ← vr, ← Category.assoc, hd,
       Preadditive.sub_comp, Category.assoc, Category.assoc, jr, comp_zero, sub_zero]
-  apply (cancel_epi s).mp
-  rw [← Category.assoc, sub_eq_iff_eq_add.mp hd.symm, Preadditive.add_comp,
-    Category.assoc, Category.assoc, ib, jb, ← Category.assoc d, sub,
-    ← Category.assoc l, hl, Preadditive.comp_add, Category.assoc, Category.assoc]
+  apply (cancel_epi (F.map s)).mp
+  rw [← Category.assoc, ← F.map_comp, sub_eq_iff_eq_add.mp hd.symm, F.map_add,
+    Preadditive.add_comp, F.map_comp, F.map_comp, Category.assoc, Category.assoc, ib, jb,
+    ← Category.assoc (F.map d), ← F.map_comp, sub, ← Category.assoc (F.map l),
+    ← F.map_comp, hl, Preadditive.comp_add, F.map_comp, F.map_comp,
+    Category.assoc, Category.assoc]
 
 variable [MonoidalCategory C] [MonoidalPreadditive C] [RigidCategory C]
 
@@ -81,7 +84,7 @@ theorem leftQuantumTrace_shortExact (S : ShortComplex C) (h : S.ShortExact)
   have : Mono (S.f ▷ (S.X₁ᘁ : C)) := (tensorRight_shortExact (S.X₁ᘁ) h).mono_f
   have : Epi (S.g ▷ (S.X₃ᘁ : C)) := (tensorRight_shortExact (S.X₃ᘁ) h).epi_g
   apply End.ext
-  refine add_closures (η_ S.X₁ (S.X₁ᘁ)) (η_ S.X₂ (S.X₂ᘁ)) (η_ S.X₃ (S.X₃ᘁ))
+  refine add_closures (𝟭 C) (η_ S.X₁ (S.X₁ᘁ)) (η_ S.X₂ (S.X₂ᘁ)) (η_ S.X₃ (S.X₃ᘁ))
     (a ▷ (S.X₁ᘁ : C) ≫ ε_ (S.X₁ᘁ) ((S.X₁ᘁ)ᘁ))
     (b ▷ (S.X₂ᘁ : C) ≫ ε_ (S.X₂ᘁ) ((S.X₂ᘁ)ᘁ))
     (c ▷ (S.X₃ᘁ : C) ≫ ε_ (S.X₃ᘁ) ((S.X₃ᘁ)ᘁ))
@@ -122,7 +125,7 @@ theorem rightQuantumTrace_shortExact (S : ShortComplex C) (h : S.ShortExact)
   have : Mono ((ᘁS.X₁ : C) ◁ S.f) := (tensorLeft_shortExact (ᘁS.X₁) h).mono_f
   have : Epi ((ᘁS.X₃ : C) ◁ S.g) := (tensorLeft_shortExact (ᘁS.X₃) h).epi_g
   apply End.ext
-  refine add_closures (η_ (ᘁS.X₁) S.X₁) (η_ (ᘁS.X₂) S.X₂) (η_ (ᘁS.X₃) S.X₃)
+  refine add_closures (𝟭 C) (η_ (ᘁS.X₁) S.X₁) (η_ (ᘁS.X₂) S.X₂) (η_ (ᘁS.X₃) S.X₃)
     ((ᘁS.X₁ : C) ◁ a ≫ ε_ (ᘁ(ᘁS.X₁)) (ᘁS.X₁))
     ((ᘁS.X₂ : C) ◁ b ≫ ε_ (ᘁ(ᘁS.X₂)) (ᘁS.X₂))
     ((ᘁS.X₃ : C) ◁ c ≫ ε_ (ᘁ(ᘁS.X₃)) (ᘁS.X₃))
