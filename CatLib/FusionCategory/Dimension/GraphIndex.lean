@@ -5,7 +5,7 @@ Created: 2026-12-19 04:27:08 +08:00
 -/
 module
 
-public import CatLib.NumberTheory.SmallHouse.Thirteen
+public import CatLib.NumberTheory.SmallHouse.Eleven
 public import CatLib.LinearAlgebra.RootedGraph.Abelian
 public import CatLib.FusionCategory.Sphericalization.CyclotomicTransfer
 public import CatLib.FusionCategory.Grading.GeneratorIndex
@@ -89,5 +89,9 @@ theorem fp_reduction (X : C) (lo : 2 < fusionFPDim k X) (hi : fusionFPDim k X �
 theorem fp_reduce_thirteen (X : C) (lo : 2 < fusionFPDim k X) (hi : fusionFPDim k X ≤ 76/33) :
     CyclotomicMean.Exceptional (fusionFPDim k X) ∨ (fusionFPDim k X : ℂ) ∈ CyclotomicMean.R 4620 :=
   CyclotomicMean.reduce_thirteen (fp_cyclotomic k X) (fp_house k X) lo hi
+
+theorem fp_reduce_420 (X : C) (lo : 2 < fusionFPDim k X) (hi : fusionFPDim k X ≤ 76/33) :
+    CyclotomicMean.Exceptional (fusionFPDim k X) ∨ (fusionFPDim k X : ℂ) ∈ CyclotomicMean.R 420 :=
+  CyclotomicMean.reduce_420 (fp_cyclotomic k X) (fp_house k X) lo hi
 
 end CatLib.FusionCategory

@@ -91,6 +91,13 @@ open CatLib CatLib.CyclotomicMean
 #print axioms Small.thirteen
 #print axioms reduce_thirteen
 #print axioms FusionCategory.fp_reduce_thirteen
+#print axioms pairing_or_defect
+#print axioms Sample.defect_difference
+#print axioms Small.paired_eleven
+#print axioms Sample.three_pairs
+#print axioms Small.eleven
+#print axioms reduce_420
+#print axioms FusionCategory.fp_reduce_420
 
 -- Alternative arithmetic proof in small degree.
 #print axioms quadratic_data

@@ -50,12 +50,11 @@ theorem coeff_missing (w : ℂ) (h : w ∉ s.image u) : coeffAt s u b w = 0 :=
 theorem coeff_self (inj : Function.Injective u) {i : Fin p} (hi : i ∈ s) :
     coeffAt s u b (u i) = b i := by simp [coeffAt,inj.eq_iff,hi]
 
-/-- Reality on the nonidentity translates suffices when the combined supports
-of a wave and its conjugate miss a frequency. -/
-theorem real_coeff (pos : 0 < p) (root : ∀ i, u i ^ p = 1) (inj : Function.Injective u)
-    (real : ∀ k < p, (10 ≤ p → k ≠ 0) → conj (wave s u b k) = wave s u b k)
-    (sparse : 10 ≤ p → 2 * s.card < p) {w : ℂ} (hw : w^p = 1) :
-    coeffAt s (conj ∘ u) (conj ∘ b) w = coeffAt s u b w := by
+theorem real_defect (pos : 0 < p) (root : ∀ i, u i ^ p = 1)
+    (real : ∀ k < p, (10 ≤ p → k ≠ 0) → conj (wave s u b k) = wave s u b k) :
+    ∀ v : ℂ, v^p = 1 →
+      (p:ℂ) * coeffAt s (conj ∘ u) (conj ∘ b) v - p * coeffAt s u b v =
+        conj (wave s u b 0) - wave s u b 0 := by
   have rc (i) : (conj ∘ u) i ^ p = 1 := by simp only [Function.comp_apply,← map_pow,root,map_one]
   have e (v : ℂ) (hv : v^p = 1) :
       (p:ℂ) * coeffAt s (conj ∘ u) (conj ∘ b) v - p * coeffAt s u b v =
@@ -67,6 +66,15 @@ theorem real_coeff (pos : 0 < p) (root : ∀ i, u i ^ p = 1) (inj : Function.Inj
       have r := real k (mem_range.mp hk) (fun _ => ne)
       simp only [wave,map_sum,map_mul,map_pow] at r
       exact sub_eq_zero.mpr (congrArg (· / v^k) r)
+  exact e
+
+/-- Reality on the nonidentity translates suffices when the combined supports
+of a wave and its conjugate miss a frequency. -/
+theorem real_coeff (pos : 0 < p) (root : ∀ i, u i ^ p = 1) (inj : Function.Injective u)
+    (real : ∀ k < p, (10 ≤ p → k ≠ 0) → conj (wave s u b k) = wave s u b k)
+    (sparse : 10 ≤ p → 2 * s.card < p) {w : ℂ} (hw : w^p = 1) :
+    coeffAt s (conj ∘ u) (conj ∘ b) w = coeffAt s u b w := by
+  have e := real_defect pos root real
   have r : conj (wave s u b 0) - wave s u b 0 = 0 := by
     by_cases big : 10 ≤ p
     · obtain ⟨v,hv,miss⟩ := exists_mem_notMem_of_card_lt_card
@@ -80,11 +88,9 @@ theorem real_coeff (pos : 0 < p) (root : ∀ i, u i ^ p = 1) (inj : Function.Inj
     · exact sub_eq_zero.mpr (real 0 pos (fun l => (big l).elim))
   exact mul_left_cancel₀ (Nat.cast_ne_zero.mpr pos.ne') (sub_eq_zero.mp ((e w hw).trans r))
 
-theorem partner (pos : 0 < p) (root : ∀ i, u i ^ p = 1) (inj : Function.Injective u)
-    (real : ∀ k < p, (10 ≤ p → k ≠ 0) → conj (wave s u b k) = wave s u b k)
-    (sparse : 10 ≤ p → 2 * s.card < p) {i : Fin p} (hi : i ∈ s) (ne : b i ≠ 0) :
+theorem partner_of_coeff (inj : Function.Injective u) {i : Fin p} (hi : i ∈ s) (ne : b i ≠ 0)
+    (e : coeffAt s (conj ∘ u) (conj ∘ b) (u i) = coeffAt s u b (u i)) :
     ∃ j ∈ s, u j = conj (u i) ∧ b j = conj (b i) := by
-  have e := real_coeff pos root inj real sparse (root i)
   rw [coeff_self inj hi] at e
   have h : u i ∈ s.image (conj ∘ u) := by
     by_contra miss
@@ -94,5 +100,12 @@ theorem partner (pos : 0 < p) (root : ∀ i, u i ^ p = 1) (inj : Function.Inject
   have ci : Function.Injective (conj ∘ u) := Complex.conjAe.injective.comp inj
   rw [← h,coeff_self ci hj] at e
   exact ⟨j,hj,by rw [← h]; simp,by rw [← e]; simp⟩
+
+theorem partner (pos : 0 < p) (root : ∀ i, u i ^ p = 1) (inj : Function.Injective u)
+    (real : ∀ k < p, (10 ≤ p → k ≠ 0) → conj (wave s u b k) = wave s u b k)
+    (sparse : 10 ≤ p → 2 * s.card < p) {i : Fin p} (hi : i ∈ s) (ne : b i ≠ 0) :
+    ∃ j ∈ s, u j = conj (u i) ∧ b j = conj (b i) := by
+  have e := real_coeff pos root inj real sparse (root i)
+  exact partner_of_coeff inj hi ne e
 
 end CatLib.CyclotomicMean

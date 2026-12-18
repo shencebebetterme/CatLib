@@ -91,6 +91,13 @@ open CatLib CatLib.CyclotomicMean
 #check Small.thirteen
 #check reduce_thirteen
 #check FusionCategory.fp_reduce_thirteen
+#check pairing_or_defect
+#check Sample.defect_difference
+#check Small.paired_eleven
+#check Sample.three_pairs
+#check Small.eleven
+#check reduce_420
+#check FusionCategory.fp_reduce_420
 
 -- Alternative arithmetic proof in small degree.
 #check quadratic_data
