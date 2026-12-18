@@ -19,7 +19,7 @@ variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [Monoida
     {F : C ⥤ D} [F.Monoidal] {R : D ⥤ C} (a : F ⊣ R)
 namespace RelativeCenter
 open TensorFunctor RelativeHalfBraiding
-variable [RigidCategory C] (P : RelativeCenter F)
+variable [ProjectionFormula a] (P : RelativeCenter F)
 
 theorem right_transpose (Z : Center C) (h : Z.1 ⟶ R.obj P.1) (X : C) :
     h ▷ X ≫ (rightCrossing a P X).hom = (Z.2.β X).hom ≫ X ◁ h ↔

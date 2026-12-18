@@ -50,6 +50,7 @@ def rightFormula [LeftRigidCategory C] (V : D) (X : C) :
       δ F (R.obj V) X ≫ a.counit.app V ▷ F.obj X :=
   congrArg Quiver.Hom.unmop (leftFormula_counit (reversedAdjunction a) (mop X) (mop V))
 
+section
 variable [RightRigidCategory C]
 
 def project (X : C) : X ⊗ R.obj (𝟙_ D) ≅ R.obj (F.obj X) :=
@@ -61,6 +62,57 @@ def project (X : C) : X ⊗ R.obj (𝟙_ D) ≅ R.obj (F.obj X) :=
   simp only [project,Iso.trans_hom,Functor.mapIso_hom,F.map_comp,assoc]
   erw [a.counit.naturality,leftFormula_counit_assoc]
   rfl
+
+end
+
+/-- The two projection morphisms are mates of the counit tensored with an identity. -/
+def projLeft (X : C) (V : D) : X ⊗ R.obj V ⟶ R.obj (F.obj X ⊗ V) :=
+  a.homEquiv _ _ (δ F X (R.obj V) ≫ F.obj X ◁ a.counit.app V)
+
+def projRight (V : D) (X : C) : R.obj V ⊗ X ⟶ R.obj (V ⊗ F.obj X) :=
+  a.homEquiv _ _ (δ F (R.obj V) X ≫ a.counit.app V ▷ F.obj X)
+
+/-- The hypotheses of the projection formula need no duals or colimits. -/
+class ProjectionFormula : Prop where
+  left (X : C) (V : D) : IsIso (projLeft a X V)
+  right (V : D) (X : C) : IsIso (projRight a V X)
+
+attribute [instance] ProjectionFormula.left ProjectionFormula.right
+
+instance rigidProjection [RigidCategory C] : ProjectionFormula a where
+  left X V := by
+    have h : projLeft a X V = (leftFormula a X V).hom := by
+      apply (a.homEquiv _ _).symm.injective
+      rw [projLeft, Equiv.symm_apply_apply]
+      exact (leftFormula_counit a X V).symm
+    rw [h]
+    infer_instance
+  right V X := by
+    have h : projRight a V X = (rightFormula a V X).hom := by
+      apply (a.homEquiv _ _).symm.injective
+      rw [projRight, Equiv.symm_apply_apply]
+      exact (rightFormula_counit a V X).symm
+    rw [h]
+    infer_instance
+
+@[reassoc] theorem projLeft_counit (X : C) (V : D) :
+    F.map (projLeft a X V) ≫ a.counit.app (F.obj X ⊗ V) =
+      δ F X (R.obj V) ≫ F.obj X ◁ a.counit.app V :=
+  (a.homEquiv _ _).symm_apply_apply _
+
+@[reassoc] theorem projRight_counit (V : D) (X : C) :
+    F.map (projRight a V X) ≫ a.counit.app (V ⊗ F.obj X) =
+      δ F (R.obj V) X ≫ a.counit.app V ▷ F.obj X :=
+  (a.homEquiv _ _).symm_apply_apply _
+
+abbrev productMap (X Y : D) : R.obj X ⊗ R.obj Y ⟶ R.obj (X ⊗ Y) :=
+  letI := a.rightAdjointLaxMonoidal
+  μ R X Y
+
+@[reassoc] theorem productMap_counit (X Y : D) :
+    F.map (productMap a X Y) ≫ a.counit.app (X ⊗ Y) =
+      δ F (R.obj X) (R.obj Y) ≫ (a.counit.app X ⊗ₘ a.counit.app Y) :=
+  (a.homEquiv _ _).symm_apply_apply _
 
 end TensorFunctor
 end CatLib

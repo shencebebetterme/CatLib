@@ -19,28 +19,30 @@ variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [Monoida
     {F : C ⥤ D} [F.Monoidal] {R : D ⥤ C} (a : F ⊣ R)
 namespace RelativeCenter
 open TensorFunctor RelativeHalfBraiding
-variable [RigidCategory C] (P : RelativeCenter F)
+variable [ProjectionFormula a] (P : RelativeCenter F)
 
 def rightCrossing (X : C) : R.obj P.1 ⊗ X ≅ X ⊗ R.obj P.1 :=
-  rightFormula a P.1 X ≪≫ R.mapIso (P.2.β X) ≪≫ (leftFormula a X P.1).symm
+  asIso (projRight a P.1 X) ≪≫ R.mapIso (P.2.β X) ≪≫ (asIso (projLeft a X P.1)).symm
 
 @[reassoc] theorem rightCrossing_counit (X : C) :
     (mapCrossing F (rightCrossing a P X)).hom ≫ F.obj X ◁ a.counit.app P.1 =
       a.counit.app P.1 ▷ F.obj X ≫ (P.2.β X).hom := by
-  rw [mapCrossing_hom,assoc,assoc,← leftFormula_counit,← F.map_comp_assoc]
+  rw [mapCrossing_hom,assoc,assoc,← projLeft_counit,← F.map_comp_assoc]
+  change μ F _ _ ≫ F.map (_ ≫ (asIso (projLeft a X P.1)).hom) ≫ _ = _
   simp only [rightCrossing,Iso.trans_hom,Iso.symm_hom,assoc,Iso.inv_hom_id,comp_id,
-    Functor.mapIso_hom,F.map_comp]
-  erw [a.counit.naturality,rightFormula_counit_assoc,μ_δ_assoc]
+    Functor.mapIso_hom]
+  simp only [asIso_hom,F.map_comp,assoc]
+  erw [a.counit.naturality,projRight_counit_assoc,μ_δ_assoc]
   rfl
 
 theorem right_ext {Z X Y : C} {f g : Z ⊗ X ⟶ Y ⊗ R.obj P.1}
     (e : μ F Z X ≫ F.map f ≫ δ F Y (R.obj P.1) ≫ F.obj Y ◁ a.counit.app P.1 =
       μ F Z X ≫ F.map g ≫ δ F Y (R.obj P.1) ≫ F.obj Y ◁ a.counit.app P.1) :
     f = g := by
-  apply (cancel_mono (leftFormula a Y P.1).hom).mp
+  apply (cancel_mono (projLeft a Y P.1)).mp
   apply (a.homEquiv _ _).symm.injective
   apply (cancel_epi (μ F Z X)).mp
-  simpa only [Adjunction.homEquiv_counit,F.map_comp,assoc,leftFormula_counit] using e
+  simpa only [Adjunction.homEquiv_counit,F.map_comp,assoc,projLeft_counit] using e
 
 theorem rightCrossing_natural {X Y : C} (f : X ⟶ Y) :
     R.obj P.1 ◁ f ≫ (rightCrossing a P Y).hom =

@@ -30,16 +30,6 @@ local notation "H" => unitInternalHom a
 open scoped CentralMonObj
 local notation "K" => modules a
 
-abbrev productMap (X Y : D) : R.obj X ⊗ R.obj Y ⟶ R.obj (X ⊗ Y) :=
-  letI := a.rightAdjointLaxMonoidal
-  μ R X Y
-
-omit [RigidCategory C] in
-@[reassoc] theorem productMap_counit (X Y : D) :
-    F.map (productMap a X Y) ≫ a.counit.app (X ⊗ Y) =
-      δ F (R.obj X) (R.obj Y) ≫ (a.counit.app X ⊗ₘ a.counit.app Y) :=
-  (a.homEquiv _ _).symm_apply_apply _
-
 theorem right_action (X : D) :
     ((K).obj X).a = productMap a X (𝟙_ D) ≫ R.map (ρ_ X).hom := by
   rw [modules_act]
