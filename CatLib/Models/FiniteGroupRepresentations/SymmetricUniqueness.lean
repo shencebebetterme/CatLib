@@ -17,9 +17,10 @@ namespace CatLib.Tannaka
 open CategoryTheory MonoidalCategory
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
-variable {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
+universe u
+variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
     {C : Type*} [Category* C] [FusionCategory k C]
-    {G H : Type} [Group G] [Finite G] [Group H] [Finite H]
+    {G H : Type u} [Group G] [Finite G] [Group H] [Finite H]
     (E : C ≌ FDRep k G) [E.functor.Additive] [E.functor.Linear k]
 
 omit [IsAlgClosed k] [CharZero k] [Finite G] in
@@ -34,6 +35,7 @@ variable [BraidedCategory C] [E.functor.Braided]
     (P : C ≌ FDRep k H) [P.functor.Additive] [P.functor.Linear k] [P.functor.Braided]
 
 include E P in
+omit [CharZero k] in
 theorem group_unique : Nonempty (G ≃* H) := by
   have hf : CommonFlip (underlying E.functor) (underlying P.functor) := fun X Y =>
     ⟨(β_ X Y).hom,
