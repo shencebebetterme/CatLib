@@ -1515,6 +1515,12 @@ end
 #print axioms Tower.third_moment_zero
 #print axioms Tower.fourth_roots_of_no_cubic
 #print axioms Tower.of_four_twists
+#print axioms Tower.local_character_field
+#print axioms Tower.integral_of_local_quadratic
+#print axioms IsTensorGenerator.global_mem_of_square
+#print axioms Tower.weak_of_second_line
+#print axioms Tower.integral_four_of_no_cubic
+#print axioms Tower.of_nonintegral_four
 #print axioms selfDual_generator_test_iff
 #print axioms divisibility_of_stable_orbits
 #print axioms boundedDiagonal_of_nilpotent

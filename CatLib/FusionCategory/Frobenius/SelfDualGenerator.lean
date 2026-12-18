@@ -6,7 +6,7 @@ Created: 2026-12-18 22:30:36 +08:00
 module
 
 public import CatLib.FusionCategory.Frobenius.SelfDualReduction
-public import CatLib.FusionCategory.Frobenius.FourTwistCubic
+public import CatLib.FusionCategory.Frobenius.FourTwistIntegral
 
 /-! # The residual self-dual generator problem
 
@@ -33,8 +33,9 @@ def SelfDualGeneratorTest : Prop :=
     Nonempty (x.rep ≅ x.repᘁ) →
     (Nat.card (fusionUniversalGradingGroup ℂ C) = 1 ∨ Nat.card (fusionUniversalGradingGroup ℂ C) = 2) →
     4 ≤ (spectrum p hs x).card → FourTest p hs x →
-    (IsWeaklyIntegralFusion (C := C) ℂ → Nat.card (fusionUniversalGradingGroup ℂ C) = 2 →
-      (spectrum p hs x).card = 4 → ∀ z ∈ spectrum p hs x, z ^ 4 = 1) →
+    ((∀ f : 𝟙_ C ⟶ tensorPowerObject (x.repᘁ : C) 3, f = 0) →
+      (spectrum p hs x).card = 4 →
+      IsIntegralFusion (C := C) ℂ ∧ ∀ z ∈ spectrum p hs x, z ^ 4 = 1) →
     CenterCase p hs x
 
 theorem divisibility_of_selfDual_generator_test (test : SelfDualGeneratorTest)
@@ -63,7 +64,7 @@ theorem divisibility_of_selfDual_generator_test (test : SelfDualGeneratorTest)
     rw [intrinsic_eq_spherical _ _ hp,squaredNorm_eq_pivotal_sq _ hp,← div_pow]
     exact h.pow 2
   exact fail (test A _ hp x gen ⟨e⟩ card twists (four_test_of_failure _ hp x e missing)
-    (fun weak two count => roots_of_four _ hp x e gen weak two count missing)
+    (fun none count => integral_four_of_no_cubic _ hp x e gen none count missing)
     degree br rank nil n hn pair V obs center mixed different)
 
 theorem selfDual_generator_test_iff : SelfDualGeneratorTest ↔

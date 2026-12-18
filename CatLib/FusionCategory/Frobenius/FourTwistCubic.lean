@@ -58,16 +58,16 @@ theorem third_relation {a b c t : ℂ}
   linear_combination -eq
 
 omit h in
-private theorem cayley {s r : ℂ} (eq : s*ν + r*d = 0)
-    (dual : r = -conj s) (real : conj d = d) (sign : ν = 1 ∨ ν = -1)
-    (nonunit : ¬ IsIntegral ℤ (1/d)) : s = 0 ∧ r = 0 := by
+theorem even_coefficients {s r P : ℂ} (eq : s*ν + r*d = 0)
+    (dual : r = P * conj s) (unit : P * conj P = 1) (real : conj d = d)
+    (sign : ν = 1 ∨ ν = -1) (nonunit : ¬ IsIntegral ℤ (1/d)) : s = 0 ∧ r = 0 := by
   have one : ν ^ 2 = 1 := by rcases sign with e|e <;> simp [e]
   have fixed : conj ν = ν := by rcases sign with e|e <;> simp [e]
+  have rev : P * conj r = s := by rw [dual,map_mul,starRingEnd_self_apply,← mul_assoc,unit,one_mul]
   have other := congrArg (starRingEnd ℂ) eq
-  rw [map_add,map_mul,map_mul,fixed,real,dual,map_neg,starRingEnd_self_apply,map_zero] at other
+  rw [map_add,map_mul,map_mul,fixed,real,map_zero] at other
   have prod : s * (d^2 - 1) = 0 := by
-    rw [dual] at eq
-    linear_combination -ν*eq - d*other + s*one
+    linear_combination -ν*eq + P*d*other + s*one + ν*d*dual - d^2*rev
   have val : s = 0 := by
     rcases mul_eq_zero.mp prod with e|e
     · exact e
@@ -86,11 +86,11 @@ theorem fourth_roots {a b c t : ℂ}
     (realD : conj D = D) (real : conj d = d) (sign : ν = 1 ∨ ν = -1)
     (nonunit : ¬ IsIntegral ℤ (1/d)) :
     ∀ x, x = a ∨ x = b ∨ x = c ∨ x = t → x ^ 4 = 1 := by
-  have dual : a*b*c+a*b*t+a*c*t+b*c*t = -conj (a+b+c+t) := by
+  have dual : a*b*c+a*b*t+a*c*t+b*c*t = -1 * conj (a+b+c+t) := by
     simp only [map_add]
     linear_combination (conj a + conj b + conj c + conj t) * prod -
       b*c*t*ua - a*c*t*ub - a*b*t*uc - a*b*c*ut
-  obtain ⟨s,r⟩ := cayley (h.third_relation cover zero) dual real sign nonunit
+  obtain ⟨s,r⟩ := even_coefficients (h.third_relation cover zero) dual (by simp) real sign nonunit
   have mid := h.four a b c t cover sign realD
   rw [prod,add_neg_cancel,zero_mul] at mid
   have nz : d ≠ 0 := fun e => nonunit (by rw [e,div_zero]; exact isIntegral_zero)

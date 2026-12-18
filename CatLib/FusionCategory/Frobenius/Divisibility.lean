@@ -83,9 +83,11 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   realizes the square of its quotient exactly.
   For four twists, `Tower.four_test_of_failure` restricts the order of
   their negative product. `Tower.FourTest.product` forces their product
-  to equal minus one in the weakly integral case. If the grading also
-  has order two, `Tower.roots_of_four` forces every twist over the
-  generator to be a fourth root of unity.
+  to equal minus one in the weakly integral case. If there are no cubic
+  invariants (in particular for grading of order two), a failure with
+  four twists forces an integral category and exactly the fourth roots
+  by `Tower.integral_four_of_no_cubic`. The character argument uses
+  only the twists over the chosen generator.
 * `Frobenius.divisibility_of_exceptional_traces` reduces the general case
   to a single central generator at finitely many places per spherical
   category and pivot.
