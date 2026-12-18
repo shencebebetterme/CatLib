@@ -51,18 +51,19 @@ theorem Escapes.separates {t : ℂ} (e : Escapes b l t) (test : ScalarTest s V l
   simpa only [div_mul_div_cancel₀ ((signed_weights C).nonzero y)]
     using ok.mul ((test.support y).mp hy)
 
-theorem Reads.escapes {z : I → ℤ} (read : Reads n x z)
-    (test : ScalarTest s V l b) (prime : l.Prime) (hit : ¬ (l : ℤ) ∣ z x) :
-    ∃ σ : A, Escapes b l (σ (coefficient n x z)) := by
-  obtain ⟨τ,u,ok,eq⟩ := read.decompose s
+theorem escapes_of_sum (test : ScalarTest s V l b) (prime : l.Prime)
+    {J : Type} [Fintype J] {τ : J → (A)} {u : J → ℂ} {c : ℂ} {k : ℤ}
+    (ok : ∀ j, IsIntegral ℤ (u j))
+    (eq : (k : ℂ) * categoricalDimOfIso ℂ s = ∑ j, u j * τ j c)
+    (hit : ¬ (l : ℤ) ∣ k) : ∃ σ : A, Escapes b l (σ c) := by
   have pp := Nat.prime_iff_prime_int.mp prime
   by_contra no
-  have choose (j : Fin (degree (T n))) : ∃ m : ℤ,
-      IsIntegral ℤ ((m : ℂ) * τ j (coefficient n x z) / b) ∧ ¬ (l : ℤ) ∣ m := by
+  have choose (j : J) : ∃ m : ℤ,
+      IsIntegral ℤ ((m : ℂ) * τ j c / b) ∧ ¬ (l : ℤ) ∣ m := by
     by_contra! all
     exact no ⟨τ j,all⟩
   choose m hm miss using choose
-  have avoid (S : Finset (Fin (degree (T n)))) : ¬ (l : ℤ) ∣ ∏ j ∈ S, m j := by
+  have avoid (S : Finset (J)) : ¬ (l : ℤ) ∣ ∏ j ∈ S, m j := by
     induction S using Finset.induction_on with
     | empty => simpa using pp.not_dvd_one
     | @insert j S hj ih =>
@@ -78,6 +79,12 @@ theorem Reads.escapes {z : I → ℤ} (read : Reads n x z)
   convert ((isIntegral_intCast k).mul (ok j)).mul (hm j) using 1
   ring
 
+
+theorem Reads.escapes {z : I → ℤ} (read : Reads n x z)
+    (test : ScalarTest s V l b) (prime : l.Prime) (hit : ¬ (l : ℤ) ∣ z x) :
+    ∃ σ : A, Escapes b l (σ (coefficient n x z)) := by
+  obtain ⟨τ,u,ok,eq⟩ := read.decompose s
+  exact escapes_of_sum test prime ok eq hit
 
 theorem escape_full (test : ScalarTest s V l b) (prime : l.Prime)
     (full : (O n x).card ≤ finrank ℚ (orbitSpan n x)) :

@@ -167,6 +167,10 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   The signed trace projection forces the same prime to divide a
   coefficient denominator of every monic polynomial annihilating
   a missing squared norm on a full orbit (nonzero constant term).
+  On any orbit the same holds if the prime avoids the diagonal trace
+  numerator. A d-number squared norm satisfies Theorem 1.1 whenever
+  every rational integer whose square divides it divides the orbit
+  index, by `Tower.OrbitDegree.of_content_index`.
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections

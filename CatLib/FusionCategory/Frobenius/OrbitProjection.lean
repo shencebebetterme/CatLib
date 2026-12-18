@@ -30,10 +30,16 @@ local notation "A" => ℂ ≃ₐ[ℚ] ℂ
 variable {n : ℕ} {x y a : SimpleClass C} {s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep}
 
 
-theorem projector (n : ℕ) (x : I) :
-    ∃ (τ : Fin (degree (T n)) → (A)) (r : I → ℚ),
-      (∀ y ∈ piece C n x, (r y : ℂ) = ∑ j, τ j (d x * d y / weight C n x)) ∧
-      (∑ y ∈ O n x, (r y : ℂ) * d y) = d x := by
+/-- Rational trace of the orbit matrix coefficient, extended by zero. -/
+def entry (n : ℕ) (x y : I) : ℚ :=
+  if hy : y ∈ piece C n x then
+    Algebra.trace ℚ (K n) ⟨_, (K n).div_mem (product_mem hy) (mass_mem n x)⟩
+  else 0
+
+theorem entry_projector (n : ℕ) (x : I) :
+    ∃ (τ : Fin (degree (T n)) → (A)),
+      (∀ y ∈ piece C n x, (entry n x y : ℂ) = ∑ j, τ j (d x * d y / weight C n x)) ∧
+      (∑ y ∈ O n x, (entry n x y : ℂ) * d y) = d x := by
   let E := K n
   let := finite_stage C n
   let J := E →ₐ[ℚ] ℂ
@@ -42,15 +48,14 @@ theorem projector (n : ℕ) (x : I) :
       Field.finSepDegree_eq_finrank_of_isSeparable,← field_degree (closed_stage (B) n)]
   let g := (Fintype.equivOfCardEq size).symm
   choose σ ext using fun j : J => extend_complex_embedding E j
-  have rat (y : I) (hy : y ∈ piece C n x) : ∃ r : ℚ, (r : ℂ) =
+  have hr (y : I) (hy : y ∈ piece C n x) : (entry n x y : ℂ) =
       ∑ j : J, σ j (d x * d y / weight C n x) := by
     let z : E := ⟨_, E.div_mem (product_mem hy) (mass_mem n x)⟩
-    refine ⟨Algebra.trace ℚ E z,?_⟩
+    rw [entry,dite_eq_left hy]
     change algebraMap ℚ ℂ (Algebra.trace ℚ E z) = _
     rw [trace_eq_sum_embeddings]
     exact sum_congr rfl fun j _ => (ext j z).symm
-  choose! r hr using rat
-  refine ⟨σ ∘ g,r,fun y hy => (hr y hy).trans (Equiv.sum_comp g
+  refine ⟨σ ∘ g,fun y hy => (hr y hy).trans (Equiv.sum_comp g
     (fun j => σ j (d x * d y / weight C n x))).symm,?_⟩
   calc
     _ = ∑ j : J, ∑ y ∈ O n x, σ j (d x * d y / weight C n x) * d y := by
@@ -90,6 +95,13 @@ theorem projector (n : ℕ) (x : I) :
           _ = 0 := by rw [orthogonal _ ha mv, mul_zero]
       · simp
 
+
+theorem projector (n : ℕ) (x : I) :
+    ∃ (τ : Fin (degree (T n)) → (A)) (r : I → ℚ),
+      (∀ y ∈ piece C n x, (r y : ℂ) = ∑ j, τ j (d x * d y / weight C n x)) ∧
+      (∑ y ∈ O n x, (r y : ℂ) * d y) = d x := by
+  obtain ⟨τ,hr,eq⟩ := entry_projector n x
+  exact ⟨τ,entry n x,hr,eq⟩
 
 /-- Any rational expression for the target dimension in this orbit has
 the prescribed integer value when evaluated on the row. -/

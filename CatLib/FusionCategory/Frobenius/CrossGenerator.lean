@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.Frobenius.CrossObstruction
 public import CatLib.FusionCategory.Frobenius.SixOrbit
 public import CatLib.FusionCategory.Frobenius.SixMixing
 public import CatLib.FusionCategory.Frobenius.StageField
-public import CatLib.FusionCategory.Frobenius.TracePolynomial
+public import CatLib.FusionCategory.Frobenius.TraceSpan
 public import CatLib.FusionCategory.Frobenius.ActorRestrictions
 public import CatLib.FusionCategory.Frobenius.CubicExclusion
 public import CatLib.FusionCategory.Frobenius.ActorSupport
@@ -27,6 +27,11 @@ conjugate characters and the rank is at least twenty-four. On orbits with
 full span a nonzero minor gives finitely many candidate primes.
 Each missing squared norm must also fail the polynomial divisibility
 test at that prime for every monic annihilator with nonzero constant.
+This persists on dependent orbits whenever the diagonal trace numerator
+is prime to the obstruction. Missing d-number norms force divisibility
+in the integral span beyond what the orbit index can absorb.
+On an orbit where every missing squared norm is a d-number,
+the survivors span the entire dimension space.
 One prime and support must work simultaneously for all such orbits,
 the projected rows and the center. The Fibonacci involution pairs
 the labels of each orbit and preserves both supports. If at most four
@@ -83,7 +88,7 @@ def CrossGeneratorTest : Prop :=
     ∀ V l, x ∉ V → V ⊆ bad C x → JointObstruction p hs V l →
     DeligneExchange.PairedTest V l → OrbitDegree.Restrictions V → OrbitDegree.ActorMinors V l →
     OrbitDegree.PerronObstruction V →
-    OrbitDegree.ArithmeticTest (simpleDoubleDualIso ℂ) V l →
+    OrbitDegree.SpanTest (simpleDoubleDualIso ℂ) V l →
     (∀ n u, u ∉ V → (PrimeOrbit.survivors V n u).card ≤ 4 →
       DeligneExchange.FibonacciLoop.DistinctColumns V n u →
       ∃ b ∈ (fusionBasedRingData (C := C) ℂ).upperCentralSeries (n+1),
@@ -128,7 +133,7 @@ theorem fibonacciTest_of_cross (test : CrossGeneratorTest) : DeligneExchange.Fib
     (OrbitDegree.restrictions p hs loop motion k joint.prime)
     (OrbitDegree.actor_minors p hs motion two joint.prime k res)
     (OrbitDegree.perron_obstruction p hs k two span)
-    (OrbitDegree.arithmetic_test scalar joint.prime.prime)
+    (OrbitDegree.span_test scalar joint.prime.prime)
     (fun _ _ miss size distinct => loop.repeated_of_distinct joint.prime miss distinct size) (by
       intro n u miss full
       obtain ⟨m,ne,cert⟩ := PrimeOrbit.full_span_minor p hs n u full
