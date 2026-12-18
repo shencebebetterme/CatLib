@@ -48,15 +48,12 @@ theorem Powers.sub (s : Powers k C p) (S : ClosedSimpleClasses k C) :
   exact s.simple _
 
 omit [CharZero k] in
-theorem Powers.stabilizer (s : Powers k C p) (hp : p.Prime)
+theorem stabilizer_of_common (hp : p.Prime) (d : SimpleClass C → ℕ)
+    (hd : ∀ i, fusionFPDim k i.rep = d i)
+    (div : ∀ i : SimpleClass C, ¬ IsTensorInvertible i.rep → p ∣ d i)
     {i : SimpleClass C} (hi : ¬ IsTensorInvertible i.rep) :
     leftStabilizer k i.rep ≠ ⊥ := by
-  choose a ha using s
-  have div (j : SimpleClass C) (hj : ¬ IsTensorInvertible j.rep) : p ∣ p ^ a j := by
-    apply dvd_pow_self
-    intro e
-    exact hj (tensorInvertible_of_fusionFPDim_sq k j (by rw [ha,e,pow_zero,Nat.cast_one,one_pow]))
-  obtain ⟨g,hg,_,ne,occ⟩ := CommonDivisor.exists_neutral (fun j => p ^ a j) ha hp.one_lt div hi
+  obtain ⟨g,hg,_,ne,occ⟩ := CommonDivisor.exists_neutral d hd hp.one_lt div hi
   have fix : (leftStabilizer k i.rep).mem g := by
     refine ⟨hg,(invertible_occurs_dual_iff k hg i).mp ?_⟩
     change (fusionBasedRingData k).coeff i (fusionDualClass k i) g ≠ 0
@@ -67,6 +64,17 @@ theorem Powers.stabilizer (s : Powers k C p) (hp : p.Prime)
   intro eq
   rw [eq,bottom_eq_trivial] at fix
   exact ne fix
+
+omit [CharZero k] in
+theorem Powers.stabilizer (s : Powers k C p) (hp : p.Prime)
+    {i : SimpleClass C} (hi : ¬ IsTensorInvertible i.rep) :
+    leftStabilizer k i.rep ≠ ⊥ := by
+  choose a ha using s
+  have div (j : SimpleClass C) (hj : ¬ IsTensorInvertible j.rep) : p ∣ p ^ a j := by
+    apply dvd_pow_self
+    intro e
+    exact hj (tensorInvertible_of_fusionFPDim_sq k j (by rw [ha,e,pow_zero,Nat.cast_one,one_pow]))
+  exact stabilizer_of_common hp (fun j => p ^ a j) ha div hi
 
 theorem Powers.transparent (s : Powers k C p) (hp : p.Prime)
     (np : ¬ IsPointedTensorCategory (C := C))

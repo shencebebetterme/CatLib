@@ -18,7 +18,7 @@ The [Lean proof](../../CatLib/FusionCategory/Core/FermionAnisotropy.lean) allows
 
 ## Other results
 
-- [Theorem 5.1](../../CatLib/FusionCategory/Core/Solvability.lean) gives the equivalence between solvability of the category, solvability of some maximal Tannakian subcategory, and solvability of every Tannakian subcategory. [Corollary 5.2](../../CatLib/FusionCategory/Core/Condensation.lean) applies the group-order criterion to square divisors of the global Frobenius–Perron dimension.
+- [Theorem 5.1](../../CatLib/FusionCategory/Core/Solvability.lean) gives the equivalence between solvability of the category, solvability of some maximal Tannakian subcategory, and solvability of every Tannakian subcategory. [Corollary 5.2](../../CatLib/FusionCategory/Core/Condensation.lean) applies the group-order criterion to square divisors of the global Frobenius–Perron dimension. [Corollary 5.4](../../CatLib/FusionCategory/PrimeDegrees/Burnside.lean) proves solvability for a product of two prime powers and a square-free factor.
 - [Theorem 1.2](../../CatLib/FusionCategory/Core/SmallDimensions.lean) proves that an integral nondegenerate braided category with all simple dimensions at most two is group-theoretical. A common stabilizer and the Drinfeld trace first give nilpotence.
 
 These results use algebraically closed fields of characteristic zero. This reader leaves the S-matrix criterion in Theorem 5.6 and the remaining numerical applications in §§4–5 outside its scope.

@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Core.Core
 public import CatLib.FusionCategory.Core.Condensation
 public import CatLib.FusionCategory.Core.SmallDimensions
+public import CatLib.FusionCategory.PrimeDegrees.Burnside
 
 /-! # Natale, The core of a weakly group-theoretical braided fusion category -/
 
@@ -57,7 +58,7 @@ open CatLib CatLib.ClosedSimpleClasses
 #check Deequivariantization.core
 #check Deequivariantization.core_classification
 
--- §5. Theorem 5.1 and Corollary 5.2.
+-- §5. Theorem 5.1 and Corollaries 5.2 and 5.4.
 #check ClosedSimpleClasses.cyclic_tower
 #check FusionGrading.cyclic_tower
 #check Deequivariantization.present
@@ -68,6 +69,7 @@ open CatLib CatLib.ClosedSimpleClasses
 #check Witt.Model.condense_integral
 #check Witt.square_dvd
 #check Witt.solvable_of_square_divisors
+#check PrimeDegrees.solvable_of_two_prime_squarefree
 
 -- §6. Theorem 1.2 via the common stabilizer.
 #check DegreeTwo.common_stabilizer
