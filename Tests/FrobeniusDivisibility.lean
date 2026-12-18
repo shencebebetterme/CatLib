@@ -86,6 +86,18 @@ example [Fintype (SimpleClass C)] (p : PivotalStructure C) (hs : p.IsSpherical)
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
   Tower.of_pair_zero_diagonal p hs s pair ha zero actor
 
+open scoped Classical in
+set_option backward.isDefEq.respectTransparency false in
+set_option synthInstance.maxSize 4096 in
+example [Fintype (SimpleClass C)] (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+    {n : ℕ} {x y : SimpleClass C} (pair : Tower.piece C n x = {x,y})
+    (S : ClosedSimpleClasses ℂ C)
+    (proper : ¬ (fusionBasedRingData (C := C) ℂ).upperCentralSeries n ⊆ {i | S.mem i})
+    (loops : ∀ a ∈ (fusionBasedRingData (C := C) ℂ).upperCentralSeries n,
+      (fusionBasedRingData (C := C) ℂ).Occurs a y y → S.mem a) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
+  Tower.of_pair_loop_gap s x pair S proper loops
+
 example : MinimalTest ↔ Palcoux.Theorem11 := minimal_test_iff
 
 example (test : MinimalTest) : Palcoux.Intrinsic C :=
@@ -1661,6 +1673,17 @@ end
 #print axioms Tower.of_local_edge_covers
 #print axioms Tower.JointObstruction.between
 #print axioms Tower.JointObstruction.graded
+#print axioms Tower.OrbitProjector.orbit_trace
+#print axioms Tower.OrbitProjector.signed_trace
+#print axioms Tower.FiniteCharacter.generates
+#print axioms Tower.JointObstruction.orbit_generated
+#print axioms Tower.of_projected_trace
+#print axioms Tower.bad_generates
+#print axioms Tower.intrinsic_orbit_generation
+#print axioms Tower.of_orbit_generation_gap
+#print axioms Tower.pair_loops_generate
+#print axioms Tower.of_pair_loop_gap
+#print axioms divisibility_of_stage_survivors
 #print axioms minimal_test_iff
 #print axioms MinimalObstruction.sibling_triple
 #print axioms MinimalObstruction.survivors_generate

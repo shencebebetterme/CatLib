@@ -112,9 +112,15 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   an edge between surviving labels on every orbit of its stage.
   `Tower.of_pair_zero_diagonal` transfers divisibility from an actor
   with a zero diagonal, with no bound on the crossing multiplicity.
+* `Tower.OrbitProjector.signed_trace` computes the trace of an arbitrary
+  subcategory on each orbit. `Tower.of_projected_trace` uses this in the
+  signed relation lattice. `Tower.intrinsic_orbit_generation` forces
+  generation by labels of nonintegral ratio on every stage orbit, without
+  a pivot. `Tower.of_pair_loop_gap` tests the other label of a pair.
+  `Frobenius.divisibility_of_stage_survivors` gives the joint signed test.
 * `Frobenius.minimal_test_iff` uses induction on spherical rank. Every
-  excluded label must generate. With nontrivial universal grading the
-  surviving part of its orbit generates at every positive stage by
+  excluded label must generate. The surviving part of its orbit
+  generates at every positive stage by
   `MinimalObstruction.survivors_generate`. This reduction allows
   generators that are not self-dual.
 * `Tower.actor_square` uses an individual integral FP dimension and
