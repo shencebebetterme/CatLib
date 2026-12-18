@@ -42,14 +42,15 @@ local notation "Q" => EquivariantObject G C
 
 /-- A nontrivial characteristic Tannakian subcategory of the neutral
 component gives one strictly larger than the canonical Rep(G) upstairs. -/
-theorem larger_tannakian [Fintype (SimpleClass (γ.Component 1))]
+theorem larger_tannakian_containing_kernel [Fintype (SimpleClass (γ.Component 1))]
     [Fintype (SimpleClass (EquivariantObject G C))]
     (S : ClosedSimpleClasses k (γ.Component 1))
     (stable : letI := B.neutralBraidedFusion; S.Characteristic)
     (tan : letI := B.neutralBraidedFusion; S.Tannakian) (ne : S ≠ ⊥) :
     letI := B.gaugedFusion
     ∃ K : ClosedSimpleClasses k (EquivariantObject G C), K.Tannakian ∧
-      (Fintype.card G : ℝ) < K.fpDim := by
+      (Fintype.card G : ℝ) < K.fpDim ∧
+      ∀ X : EquivariantObject G C, IsSumOfTensorUnits X.obj → K.property X := by
   let := B.neutralBraided
   let := B.gauging
   let := B.neutralBraidedFusion
@@ -72,7 +73,7 @@ theorem larger_tannakian [Fintype (SimpleClass (γ.Component 1))]
       (ClosedSimpleClasses.comapEquivalence_property k e.equiv S X).mp (by rw [stable e]; exact s)
     exact (FusionImage.property k J ff _).mpr ⟨⟨_,hs⟩,⟨Iso.refl _⟩⟩
   let K := T.comapTensor (EquivariantObject.forget G C)
-  refine ⟨K,?_,?_⟩
+  refine ⟨K,?_,?_,?_⟩
   · let F := K.property.ι ⋙ EquivariantObject.forget G C
     have h (X : K.Category) := mem ((T.comapTensor_property _ X.obj).mp X.property)
     let l (X : K.Category) := (h X).choose
@@ -105,5 +106,19 @@ theorem larger_tannakian [Fintype (SimpleClass (γ.Component 1))]
     have gt := ClosedSimpleClasses.strictMono_fpDim (bot_lt_iff_ne_bot.mpr ne)
     rw [ClosedSimpleClasses.bottom_eq_trivial,ClosedSimpleClasses.fpDim_trivial] at gt
     exact lt_mul_of_one_lt_right (by positivity) gt
+  · intro X hx
+    exact (T.comapTensor_property _ X).mpr ((ClosedSimpleClasses.property_le_iff ..).mpr
+      T.trivial_le _ ((ClosedSimpleClasses.trivial_property _).mpr hx))
+
+theorem larger_tannakian [Fintype (SimpleClass (γ.Component 1))]
+    [Fintype (SimpleClass (EquivariantObject G C))]
+    (S : ClosedSimpleClasses k (γ.Component 1))
+    (stable : letI := B.neutralBraidedFusion; S.Characteristic)
+    (tan : letI := B.neutralBraidedFusion; S.Tannakian) (ne : S ≠ ⊥) :
+    letI := B.gaugedFusion
+    ∃ K : ClosedSimpleClasses k (EquivariantObject G C), K.Tannakian ∧
+      (Fintype.card G : ℝ) < K.fpDim := by
+  obtain ⟨K,t,gt,_⟩ := B.larger_tannakian_containing_kernel S stable tan ne
+  exact ⟨K,t,gt⟩
 
 end CatLib.CrossedBraiding
