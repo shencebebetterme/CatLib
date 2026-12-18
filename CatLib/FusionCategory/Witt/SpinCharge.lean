@@ -98,7 +98,7 @@ end Invertible
 section Primitive
 variable {X : Model ℂ} [Fintype (SimpleClass X.C)] {r : RibbonStructure X.C} {z : ℂ}
 
-private theorem gauss_four (hr : PositiveRibbon r) (h : multiplicativeCentralCharge r = z)
+theorem gauss_four (hr : PositiveRibbon r) (h : multiplicativeCentralCharge r = z)
     (dim : fusionGlobalFPDim (C := X.C) ℂ = 4) :
     (∑ i : SimpleClass X.C, twistScalar ℂ r i * ((fusionFPDim ℂ i.rep ^ 2 : ℝ) : ℂ)) =
       2 * z := by
