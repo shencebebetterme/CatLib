@@ -21,8 +21,9 @@ variable {C D : Type*} [Category* C] [Category* D]
   [UnitaryFusionCategory C] [UnitaryFusionCategory D]
 
 /-- The underlying functor respects the specified adjoints. -/
-def PreservesDagger (F : C ⥤ D) : Prop :=
-  ∀ {X Y : C} (f : X ⟶ Y), F.map (dagger f) = dagger (F.map f)
+def PreservesDagger {A B : Type*} [Category* A] [Category* B] [DaggerCategory A] [DaggerCategory B]
+    (F : A ⥤ B) : Prop :=
+  ∀ {X Y : A} (f : X ⟶ Y), F.map (dagger f) = dagger (F.map f)
 
 /-- A dagger functor with unitary structure maps. -/
 structure IsUnitary (F : C ⥤ D) [F.Monoidal] : Prop where

@@ -17,10 +17,10 @@ open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 set_option backward.isDefEq.respectTransparency false
 
 variable {C D : Type*} [Category* C] [Category* D]
-  [UnitaryFusionCategory C] [UnitaryFusionCategory D]
 
 open UnitaryMonoidalCategory
 section
+variable [DaggerCategory D]
 variable {A B E L : D}
 
 /-- Postcompose one map by the positive square on the target of the other. -/
@@ -38,7 +38,7 @@ def stepIso (k f : A ≅ B) : A ≅ B where
       rw [← DaggerCategory.dagger_comp,f.hom_inv_id,DaggerCategory.dagger_id]
     simp only [step,Category.assoc,k.inv_hom_id_assoc,reassoc_of% h,f.inv_hom_id]
 
-private theorem square {i : A ⟶ B} {j : E ⟶ L} {k f : A ⟶ E} {l g : B ⟶ L}
+theorem square {i : A ⟶ B} {j : E ⟶ L} {k f : A ⟶ E} {l g : B ⟶ L}
     (hk : i ≫ l = k ≫ j) (hf : i ≫ g = f ≫ j)
     (hd : dagger i ≫ f = g ≫ dagger j) : i ≫ step l g = step k f ≫ j := by
   have e := congrArg dagger hd
@@ -46,7 +46,7 @@ private theorem square {i : A ⟶ B} {j : E ⟶ L} {k f : A ⟶ E} {l g : B ⟶ 
   simp only [step,Category.assoc]
   rw [reassoc_of% hk, ← reassoc_of% e, hf]
 
-private theorem stitch {k f : A ⟶ B} {l g : B ⟶ E} {t : E ⟶ E}
+theorem stitch {k f : A ⟶ B} {l g : B ⟶ E} {t : E ⟶ E}
     (hk : (dagger f ≫ f) ≫ l = l ≫ t) (hg : (dagger f ≫ f) ≫ g = g ≫ t)
     (ht : dagger t = t) :
     step k f ≫ step l g = step (k ≫ l) (f ≫ g) := by
@@ -57,24 +57,30 @@ private theorem stitch {k f : A ⟶ B} {l g : B ⟶ E} {t : E ⟶ E}
     DaggerCategory.dagger_comp, ← reassoc_of% e]
   simp only [Category.assoc]
 
-private theorem step_post (k f : A ⟶ B) (e : B ≅ E) (h : IsUnitaryIso e) :
+theorem step_post (k f : A ⟶ B) (e : B ≅ E) (h : IsUnitaryIso e) :
     step k f ≫ e.hom = step (k ≫ e.hom) (f ≫ e.hom) := by
   unfold IsUnitaryIso at h
   simp only [step,DaggerCategory.dagger_comp,h,Category.assoc,e.hom_inv_id_assoc]
 
-private theorem step_pre (k f : B ⟶ E) (e : A ≅ B) (h : IsUnitaryIso e) :
+theorem step_pre (k f : B ⟶ E) (e : A ≅ B) (h : IsUnitaryIso e) :
     e.hom ≫ step k f = step (e.hom ≫ k) (e.hom ≫ f) := by
   unfold IsUnitaryIso at h
   simp only [step,DaggerCategory.dagger_comp,h,Category.assoc,e.inv_hom_id_assoc]
 
-private theorem step_unit (e : A ≅ B) (h : IsUnitaryIso e) :
+theorem step_unit (e : A ≅ B) (h : IsUnitaryIso e) :
     step e.hom e.hom = e.hom := by unfold IsUnitaryIso at h; simp [step,h]
 end
 
+theorem map_unitary [DaggerCategory C] [DaggerCategory D] {F : C ⥤ D} (h : PreservesDagger F)
+    {X Y : C} {e : X ≅ Y} (u : IsUnitaryIso e) : IsUnitaryIso (F.mapIso e) := by
+  change dagger (F.map e.hom) = F.map e.inv
+  rw [← h,u]
+
+variable [UnitaryFusionCategory C] [UnitaryFusionCategory D]
 variable {F : C ⥤ D} (h : PreservesDagger F) (K M : F.CoreMonoidal)
 include h
 
-private theorem stitch_left [F.Full] [F.Faithful] {A : D} {X : C} (k f : A ⟶ F.obj X) (Y : C) :
+theorem stitch_left [F.Full] [F.Faithful] {A : D} {X : C} (k f : A ⟶ F.obj X) (Y : C) :
     step k f ▷ F.obj Y ≫ step (K.μIso X Y).hom (M.μIso X Y).hom =
       step (k ▷ F.obj Y ≫ (K.μIso X Y).hom) (f ▷ F.obj Y ≫ (M.μIso X Y).hom) := by
   let t := F.preimage (dagger f ≫ f)
@@ -89,7 +95,7 @@ private theorem stitch_left [F.Full] [F.Faithful] {A : D} {X : C} (k f : A ⟶ F
   · simpa only [eq,comp_whiskerRight,dagger_whiskerRight] using M.μIso_hom_natural_left t Y
   · rw [← h,dagger_whiskerRight,sa]
 
-private theorem stitch_right [F.Full] [F.Faithful] {A : D} {X : C} (k f : A ⟶ F.obj X) (Y : C) :
+theorem stitch_right [F.Full] [F.Faithful] {A : D} {X : C} (k f : A ⟶ F.obj X) (Y : C) :
     F.obj Y ◁ step k f ≫ step (K.μIso Y X).hom (M.μIso Y X).hom =
       step (F.obj Y ◁ k ≫ (K.μIso Y X).hom) (F.obj Y ◁ f ≫ (M.μIso Y X).hom) := by
   let t := F.preimage (dagger f ≫ f)
@@ -103,11 +109,6 @@ private theorem stitch_right [F.Full] [F.Faithful] {A : D} {X : C} (k f : A ⟶ 
   · simpa only [eq,whiskerLeft_comp,dagger_whiskerLeft] using K.μIso_hom_natural_right Y t
   · simpa only [eq,whiskerLeft_comp,dagger_whiskerLeft] using M.μIso_hom_natural_right Y t
   · rw [← h,dagger_whiskerLeft,sa]
-
-theorem map_unitary {X Y : C} {e : X ≅ Y} (u : IsUnitaryIso e) :
-    IsUnitaryIso (F.mapIso e) := by
-  change dagger (F.map e.hom) = F.map e.inv
-  rw [← h,u]
 
 /-- For a fully faithful dagger functor, the square of one tensorator can
 be applied after another. The resulting comparisons still satisfy coherence. -/

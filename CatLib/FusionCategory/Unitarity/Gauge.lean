@@ -6,6 +6,7 @@ Created: 2026-12-19 03:53:14 +08:00
 module
 
 public import CatLib.FusionCategory.Unitarity.Tensorators
+public import CatLib.CategoryTheory.Semisimple.SimpleComponentIso
 
 /-! # Roots and coboundaries of natural automorphisms -/
 
@@ -16,9 +17,11 @@ open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 set_option backward.isDefEq.respectTransparency false
 
 variable {C D : Type*} [Category* C] [Category* D]
-  [UnitaryFusionCategory C] [UnitaryFusionCategory D]
 
-open FusionCenter Limits
+section
+variable [Abelian C] [Linear ℂ C] [LocallyFinite ℂ C]
+
+open Limits Semisimple
 
 private theorem simple_root (a : Aut (𝟭 C)) {n : ℕ} (hn : 0 < n) (i : SimpleClass C) :
     ∃ e : i.rep ≅ i.rep, (Aut.of e ^ n).asIso.hom = a.asIso.hom.app i.rep := by
@@ -44,10 +47,11 @@ private theorem simple_root (a : Aut (𝟭 C)) {n : ℕ} (hn : 0 < n) (i : Simpl
   exact ⟨e,by rw [aux,hb,hz]⟩
 
 /-- Natural automorphisms of the identity admit all positive integral roots. -/
-theorem natural_root (a : Aut (𝟭 C)) {n : ℕ} (hn : 0 < n) :
+theorem natural_root (ss : ∀ X : C, IsFiniteSemisimple X) (a : Aut (𝟭 C)) {n : ℕ} (hn : 0 < n) :
     ∃ b : Aut (𝟭 C), b ^ n = a := by
   choose e he using simple_root a hn
-  obtain ⟨b,hb⟩ := exists_natIso_extending_simples ℂ (F := 𝟭 C) e
+  let b := isoOfSimpleComponents ℂ (split_of_isAlgClosed C ℂ) ss (𝟭 C) (𝟭 C) e
+  have hb (i : SimpleClass C) : b.hom.app i.rep = (e i).hom := isoOfSimpleComponents_hom_app ..
   have eq (i : SimpleClass C) (m : ℕ) :
       (Aut.of b ^ m).asIso.hom.app i.rep = (Aut.of (e i) ^ m).asIso.hom := by
     induction m with
@@ -58,11 +62,15 @@ theorem natural_root (a : Aut (𝟭 C)) {n : ℕ} (hn : 0 < n) :
       exact congrArg (fun f => f ≫ _) (hb i)
   refine ⟨Aut.of b, Aut.isoEquiv.injective (Iso.ext (NatTrans.ext (funext fun X => ?_)))⟩
   change (Aut.of b ^ n).asIso.hom.app X = a.asIso.hom.app X
-  apply hom_ext_from_simple ℂ
+  apply map_ext_simple (𝟭 C) (ss X)
   intro i f
   have p := (Aut.of b ^ n).asIso.hom.naturality f
   rw [eq,he] at p
   exact p.trans (a.asIso.hom.naturality f).symm
+
+end
+
+variable [UnitaryFusionCategory C] [UnitaryFusionCategory D]
 
 /-- The multiplicative coboundary on a pair of objects, mapped along a functor. -/
 def boundary (F : C ⥤ D) (X Y : C) : Aut (𝟭 C) →* End (F.obj (X ⊗ Y)) where

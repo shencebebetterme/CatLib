@@ -121,6 +121,8 @@ public import CatLib.FusionCategory.LocalModuleModularity
 public import CatLib.FusionCategory.ModularHeight
 public import CatLib.FusionCategory.MugerRibbonSplitting
 public import CatLib.FusionCategory.Symmetric.NaturalDimension
+public import CatLib.FusionCategory.Unitarity.Equivalences
+public import CatLib.FusionCategory.Unitarity.ModuleEquivalences
 public import CatLib.Modular.Transitive.Classification
 
 /-! # Fusion categories, indicators and intrinsic dimensions -/

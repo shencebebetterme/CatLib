@@ -18,11 +18,13 @@ open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 set_option backward.isDefEq.respectTransparency false
 
 variable {C D : Type*} [Category* C] [Category* D]
-  [UnitaryFusionCategory C] [UnitaryFusionCategory D]
+  [Abelian C] [Linear ℂ C] [LocallyFinite ℂ C] [CStarCategory C]
+  [Abelian D] [Linear ℂ D] [LocallyFinite ℂ D] [CStarCategory D]
 
 open CStarCategory
 variable (F : C ⥤ D) [F.Additive] [F.Linear ℂ]
 
+omit [LocallyFinite ℂ D] in
 private theorem simple_map (i j : SimpleClass C) (f : i.rep ⟶ j.rep) :
     F.map (dagger f) = dagger (F.map f) := by
   by_cases h : f = 0
@@ -33,6 +35,9 @@ private theorem simple_map (i j : SimpleClass C) (f : i.rep ⟶ j.rep) :
   obtain ⟨z, rfl⟩ := endomorphism_simple_eq_smul_id ℂ f
   simp
 
+variable (ss : ∀ X : C, IsFiniteSemisimple X)
+include ss
+
 /-- A change of metric, characterized on the images of simple summands. -/
 theorem metric (X : C) : ∃ e : F.obj X ≅ F.obj X,
     ∀ (i : SimpleClass C) (f : i.rep ⟶ X),
@@ -41,7 +46,7 @@ theorem metric (X : C) : ∃ e : F.obj X ≅ F.obj X,
     ∀ (i : SimpleClass C) (f : i.rep ⟶ X),
       F.map f ≫ t ≫ dagger t = dagger (F.map (p ≫ dagger f))
   have h : P (𝟙 X) := by
-    apply simple_resolution
+    apply simple_resolution (ss X)
     · exact ⟨0, fun i f => by simp⟩
     · rintro a b ⟨r,hr⟩ ⟨s,hs⟩
       obtain ⟨c,hc⟩ := add_square r s
@@ -60,7 +65,7 @@ theorem metric (X : C) : ∃ e : F.obj X ≅ F.obj X,
     intro a b hab
     change a ≫ t = b ≫ t at hab
     have e : a ≫ F.map (𝟙 X) = b ≫ F.map (𝟙 X) := by
-      apply simple_resolution (fun p => a ≫ F.map p = b ≫ F.map p)
+      apply simple_resolution (ss X) (fun p => a ≫ F.map p = b ≫ F.map p)
       · simp
       · intro p q hp hq
         rw [F.map_add, Preadditive.comp_add, Preadditive.comp_add, hp, hq]
@@ -78,7 +83,7 @@ theorem metric (X : C) : ∃ e : F.obj X ≅ F.obj X,
 isomorphic to a dagger functor. The objects can be kept unchanged. -/
 theorem dagger_model :
     ∃ (G : C ⥤ D) (_ : F ≅ G), PreservesDagger G := by
-  choose e he using metric F
+  choose e he using metric F ss
   let G : C ⥤ D := {
     obj := F.obj
     map := fun {X Y} f => (e X).inv ≫ F.map f ≫ (e Y).hom
@@ -88,7 +93,7 @@ theorem dagger_model :
   have intertwine {X Y : C} (f : X ⟶ Y) :
       F.map f ≫ (e Y).hom ≫ dagger (e Y).hom =
         (e X).hom ≫ dagger (e X).hom ≫ dagger (F.map (dagger f)) := by
-    apply Semisimple.map_ext_simple F (IsMultifusionCategory.semisimple (k := ℂ) X)
+    apply Semisimple.map_ext_simple F (ss X)
     intro i a
     rw [← Category.assoc, ← F.map_comp, he, ← Category.assoc _ _ (dagger (F.map _)), ← Category.assoc,
       he, DaggerCategory.dagger_comp, F.map_comp, DaggerCategory.dagger_comp]

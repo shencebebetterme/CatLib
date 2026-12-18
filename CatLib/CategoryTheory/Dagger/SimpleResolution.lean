@@ -7,7 +7,7 @@ module
 
 public import CatLib.CategoryTheory.Dagger.Torsion
 public import CatLib.CategoryTheory.Dagger.OrthogonalSplitting
-public import CatLib.CategoryTheory.Abelian.SimpleComponents
+public import CatLib.CategoryTheory.Semisimple.SimpleTransformations
 public import CatLib.TensorCategory.Unitary.Basic
 
 /-! # Resolution of the identity by positive simple summands -/
@@ -34,7 +34,7 @@ theorem add_square {X : C} (a b : X ⟶ X) :
   exact ⟨c.asHom, congrArg End.asHom h⟩
 
 section
-variable {D : Type*} [Category* D] [UnitaryFusionCategory D] {X : D}
+variable {D : Type*} [Category* D] [Abelian D] [Linear ℂ D] [LocallyFinite ℂ D] [CStarCategory D] {X : D}
 
 private def fixedBy (p : X ⟶ X) : Submodule ℂ (X ⟶ X) where
   carrier := {a | a ≫ p = a}
@@ -46,6 +46,9 @@ private def fixedBy (p : X ⟶ X) : Submodule ℂ (X ⟶ X) where
     change (z • a) ≫ p = _
     rw [Linear.smul_comp, show a ≫ p = a from ha]
 
+variable (ss : IsFiniteSemisimple X)
+include ss
+
 private theorem resolution (P : (X ⟶ X) → Prop) (zero : P 0)
     (add : ∀ a b, P a → P b → P (a + b))
     (atom : ∀ (i : SimpleClass D) (f : X ⟶ i.rep), P (f ≫ dagger f))
@@ -56,7 +59,7 @@ private theorem resolution (P : (X ⟶ X) → Prop) (zero : P 0)
     · exact z.symm ▸ zero
     obtain ⟨i,f,hf⟩ : ∃ (i : SimpleClass D) (f : i.rep ⟶ X), f ≫ p ≠ 0 := by
       by_contra! h
-      exact z (FusionCenter.hom_ext_from_simple ℂ fun i a => by rw [h, comp_zero])
+      exact z (Semisimple.map_ext_simple (𝟭 D) (f := p) (g := 0) ss fun i a => by simp [h])
     have := mono_of_nonzero_from_simple hf
     obtain ⟨u,hu⟩ := exists_isometric_mono (f ≫ p)
     let g := u.hom ≫ f ≫ p
@@ -99,7 +102,7 @@ squares of maps to the chosen simple representatives. -/
 theorem simple_resolution (P : (X ⟶ X) → Prop) (zero : P 0)
     (add : ∀ a b, P a → P b → P (a + b))
     (atom : ∀ (i : SimpleClass D) (f : X ⟶ i.rep), P (f ≫ dagger f)) : P (𝟙 X) :=
-  resolution P zero add atom _ (Category.id_comp _) (DaggerCategory.dagger_id _)
+  resolution ss P zero add atom _ (Category.id_comp _) (DaggerCategory.dagger_id _)
 end
 
 end CatLib.CStarCategory

@@ -45,7 +45,7 @@ private def coords (h : PreservesDagger F) (n : ℕ) : TensoratorSpace F :=
 
 
 omit [UnitaryFusionCategory C] [UnitaryFusionCategory D] [F.Monoidal] in
-private theorem lift (e : F ≅ F) :
+theorem lift (e : F ≅ F) :
     ∃ a : 𝟭 C ≅ 𝟭 C, ∀ X, F.map (a.hom.app X) = e.hom.app X := by
   refine ⟨NatIso.ofComponents (fun X => F.preimageIso (e.app X)) ?_,?_⟩
   · intro X Y f

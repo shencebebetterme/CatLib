@@ -56,7 +56,7 @@ theorem unitary_model (F : C ⥤ D) [F.Monoidal] [F.Full] [F.Faithful]
     [F.Additive] [F.Linear ℂ] :
     ∃ (G : C ⥤ D) (i : F ≅ G), letI := transport i
                               IsUnitary G := by
-  obtain ⟨G,i,h⟩ := dagger_model F
+  obtain ⟨G,i,h⟩ := dagger_model F (IsMultifusionCategory.semisimple (k := ℂ))
   let := Functor.Full.of_iso i
   let := Functor.Faithful.of_iso i
   let := Functor.additive_of_iso i

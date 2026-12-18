@@ -139,6 +139,7 @@ public import papers.P2019_Gainutdinov_Haferkamp_Schweigert_DavydovYetterCohomol
 public import papers.P2019_Gaiotto_JohnsonFreyd_Condensations.Main
 public import papers.P2019_Kong_Tian_Zhou_DijkgraafWittenCenter.Main
 public import papers.P2019_Liu_Palcoux_Wu_FusionBialgebras.Main
+public import papers.P20190624_Reutter_Unitarity.Main
 public import papers.P20191106_Green_Nikshych_BraidImages.Main
 public import papers.P20191227_Gannon_Schopieray_DimensionFields.Main
 public import papers.P20200103_Yu_SmallGlobalDimensions.Main
