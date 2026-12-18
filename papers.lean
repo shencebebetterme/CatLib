@@ -89,6 +89,7 @@ public import papers.P2010_DavydovEtAl_WittGroup.Main
 public import papers.P2010_Davydov_CentreOfAnAlgebra.Main
 public import papers.P2010_DrinfeldEtAl_BraidedFusionCategoriesI.Main
 public import papers.P20100309_Bruguieres_Lack_Virelizier_HopfAdjunctions.Main
+public import papers.P20100405_Calegari_Morrison_Snyder_CyclotomicIntegers.Main
 public import papers.P20100603_Bruguieres_Natale_ExactSequences.Main
 public import papers.P20100909_Turaev_Vainerman_LensSpaces.Main
 public import papers.P2011_Davydov_Nikshych_Ostrik_StructureOfWittGroup.Main

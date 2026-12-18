@@ -1,0 +1,80 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-19 04:40:06 +08:00
+-/
+module
+
+public import CatLib.FusionCategory.Dimension.GraphIndex
+
+/-! # Cyclotomic integers, fusion categories, and subfactors
+
+Frank Calegari, Kim Morrison and Noah Snyder, arXiv:1004.0665v2.
+The graph results are qualitative. The explicit list above two is
+currently checked through degree three of the square.
+-/
+
+open CatLib CatLib.CyclotomicMean
+
+-- Theorem 1.0.1, with the degree bound.
+#check RadicalValue
+#check Exceptional
+#check FusionCategory.fp_exceptional
+
+-- Theorem 1.0.3, the FP dimension obstruction for index realizations.
+#check RootedGraph
+#check RootedGraph.tail
+#check RootedGraph.index
+#check RootedGraph.IsAD
+#check FusionCategory.graph_exclusion
+
+-- Theorems 1.0.5 and 1.0.6.
+#check house_cos
+#check degree_three
+#check RootedGraph.abelian_alternative
+
+-- Section 3. Characters, dimensions, spectral bounds.
+#check FusionCategory.character_values_cyclotomic
+#check FusionCategory.fusionFPDim_cyclotomic
+#check FusionCategory.fp_house
+#check FusionCategory.fp_cos
+#check kronecker_interval
+#check kronecker_max_root
+
+-- Lemma 5.1.1. An alternative log certificate with three factors.
+#check log_upper
+#check trace_upper
+#check Sample.small_mass
+
+-- Sections 5 and 6. Prime layers and the length estimate.
+#check Sample.repeated
+#check Sample.fresh
+#check Sample.expansion
+#check bounded_length
+
+-- Alternative arithmetic proof in small degree.
+#check quadratic_data
+#check quadratic
+#check Cubic.integers
+#check Cubic.coefficients
+#check Cubic.unique
+#check Cubic.seventh
+#check cubic
+
+-- Sections 9 to 11. Finiteness via moments and the spectral outliers.
+#check orbit_degree
+#check finite_house_degree
+#check upper_of_moments
+#check moment_le
+#check finite_outliers
+#check SpectralOutliers.card_le
+#check SpectralOutliers.outliers_le
+#check SpectralOutliers.finite_squares
+#check RootedGraph.strictMono
+#check RootedGraph.uniform
+#check RootedGraph.finite_large
+#check RootedGraph.eventually_noncyclotomic
+#check RootedGraph.supercritical
+#check RootedGraph.dichotomy
+#check RootedGraph.cyclotomic_iff
+#check RootedGraph.small

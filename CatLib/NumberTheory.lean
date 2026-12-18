@@ -13,6 +13,8 @@ public import CatLib.NumberTheory.SquareOrbit
 public import CatLib.NumberTheory.TraceGap
 public import CatLib.NumberTheory.CommutingOrbit
 public import CatLib.NumberTheory.CyclotomicHouse
+public import CatLib.NumberTheory.CyclotomicOutliers.Finiteness
+public import CatLib.NumberTheory.SmallHouse.DegreeThree
 public import CatLib.NumberTheory.DNumberQuotientNorm
 public import CatLib.NumberTheory.FinitePlaceExtension
 public import CatLib.NumberTheory.GaussianTorsion

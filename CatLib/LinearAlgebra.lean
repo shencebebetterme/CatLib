@@ -14,6 +14,7 @@ public import CatLib.LinearAlgebra.LagrangianSum
 public import CatLib.LinearAlgebra.LagrangianLift
 public import CatLib.LinearAlgebra.MomentNumerator
 public import CatLib.LinearAlgebra.PositiveTraceDecomposition
+public import CatLib.LinearAlgebra.RootedGraph.Abelian
 public import CatLib.LinearAlgebra.TateLattices
 
 /-! # Linear algebra of pairings, traces and lattices -/

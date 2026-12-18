@@ -37,6 +37,7 @@ public import CatLib.FusionCategory.Dimension.CharacterEquality
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 public import CatLib.FusionCategory.Symmetric.ParityGrading
 public import CatLib.FusionCategory.Dimension.GaloisConjugate
+public import CatLib.FusionCategory.Dimension.GraphIndex
 public import CatLib.FusionCategory.Dimension.Casimir
 
 -- Centers, modular data and centralizers

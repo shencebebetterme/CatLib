@@ -1,0 +1,80 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-19 04:40:07 +08:00
+-/
+module
+
+import CatLib.FusionCategory.Dimension.GraphIndex
+
+/-! # Cyclotomic integers, fusion categories, and subfactors
+
+Frank Calegari, Kim Morrison and Noah Snyder, arXiv:1004.0665v2.
+The graph results are qualitative. The explicit list above two is
+currently checked through degree three of the square.
+-/
+
+open CatLib CatLib.CyclotomicMean
+
+-- Theorem 1.0.1, with the degree bound.
+#print axioms RadicalValue
+#print axioms Exceptional
+#print axioms FusionCategory.fp_exceptional
+
+-- Theorem 1.0.3, the FP dimension obstruction for index realizations.
+#print axioms RootedGraph
+#print axioms RootedGraph.tail
+#print axioms RootedGraph.index
+#print axioms RootedGraph.IsAD
+#print axioms FusionCategory.graph_exclusion
+
+-- Theorems 1.0.5 and 1.0.6.
+#print axioms house_cos
+#print axioms degree_three
+#print axioms RootedGraph.abelian_alternative
+
+-- Section 3. Characters, dimensions, spectral bounds.
+#print axioms FusionCategory.character_values_cyclotomic
+#print axioms FusionCategory.fusionFPDim_cyclotomic
+#print axioms FusionCategory.fp_house
+#print axioms FusionCategory.fp_cos
+#print axioms kronecker_interval
+#print axioms kronecker_max_root
+
+-- Lemma 5.1.1. An alternative log certificate with three factors.
+#print axioms log_upper
+#print axioms trace_upper
+#print axioms Sample.small_mass
+
+-- Sections 5 and 6. Prime layers and the length estimate.
+#print axioms Sample.repeated
+#print axioms Sample.fresh
+#print axioms Sample.expansion
+#print axioms bounded_length
+
+-- Alternative arithmetic proof in small degree.
+#print axioms quadratic_data
+#print axioms quadratic
+#print axioms Cubic.integers
+#print axioms Cubic.coefficients
+#print axioms Cubic.unique
+#print axioms Cubic.seventh
+#print axioms cubic
+
+-- Sections 9 to 11. Finiteness via moments and the spectral outliers.
+#print axioms orbit_degree
+#print axioms finite_house_degree
+#print axioms upper_of_moments
+#print axioms moment_le
+#print axioms finite_outliers
+#print axioms SpectralOutliers.card_le
+#print axioms SpectralOutliers.outliers_le
+#print axioms SpectralOutliers.finite_squares
+#print axioms RootedGraph.strictMono
+#print axioms RootedGraph.uniform
+#print axioms RootedGraph.finite_large
+#print axioms RootedGraph.eventually_noncyclotomic
+#print axioms RootedGraph.supercritical
+#print axioms RootedGraph.dichotomy
+#print axioms RootedGraph.cyclotomic_iff
+#print axioms RootedGraph.small
