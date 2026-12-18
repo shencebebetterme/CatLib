@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.Grading.DoubleCoset
 public import CatLib.FusionCategory.Pointed.DoubleCosetSimples
 public import CatLib.FusionCategory.Pointed.InvertibleExtension
 public import CatLib.FusionCategory.Pointed.NormalizerMultiplier
-public import CatLib.FusionCategory.Pointed.NeutralEquivalence
+public import CatLib.FusionCategory.Pointed.DoubleCosetNilpotence
 public import CatLib.Models.GradedVec.DoubleCosets
 
 /-! # Some properties of group-theoretical categories
@@ -55,7 +55,7 @@ open CatLib CatLib.DoubleCosetSupport CatLib.DoubleCosetGrading
 
 open CatLib.GroupTheoreticalCategory
 
--- Theorem 4.1 and the neutral-component version of Corollary 4.3.
+-- Theorem 4.1 and Corollary 4.3.
 #check hasDegree_iff_hom
 #check HasDegree.mul
 #check HasDegree.transport
@@ -79,6 +79,20 @@ open CatLib.GroupTheoreticalCategory
 #check neutral_dimension
 #check neutral_equivalence
 #check GroupTheoreticalCategory.nilpotent_iff
+#check Fitting.sup_nilpotent
+#check Fitting.map_fitting_le
+#check Fitting.normalClosure_iff
+#check FiniteGroupRepresentations.conjugation
+#check FiniteGroupRepresentations.simple_adjoint
+#check FiniteGroupRepresentations.fixedBy_adjoint
+#check FiniteGroupRepresentations.fixedBy_upper
+#check FiniteGroupRepresentations.upper_eq_units_iff
+#check FiniteGroupRepresentations.nilpotent_iff
+#check upperCentral_of_equivalence
+#check GroupTheoreticalCategory.central_lower
+#check GroupTheoreticalCategory.central_upper
+#check GroupTheoreticalCategory.nilpotent_iff_subnormal_nilpotent
+#check GroupTheoreticalCategory.nilpotent_iff_normalClosure
 
 -- Theorem 5.1, with the stabilizer multiplier in a normalized basis.
 #check exists_supportedHomBasis

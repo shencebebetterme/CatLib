@@ -20,7 +20,7 @@ The [upper bound](../../CatLib/FusionRing/Grading/DoubleCoset.lean) needs only c
 
 The neutral simples are precisely those supported on H. The [neutral tensor equivalence with Rep(H)](../../CatLib/FusionCategory/Pointed/NeutralEquivalence.lean) sends a bimodule to the multiplicity space of the regular right module. The translations on the source and target of a morphism have matching twists, so [their conjugation action](../../CatLib/TensorCategory/Module/Stabilizer.lean) satisfies the ordinary group law. Composition gives the tensor comparison. It is invertible because [all right summands are regular](../../CatLib/FusionCategory/Pointed/NeutralSupport.lean). Intertwiners lift by Eilenberg–Watts. The [free left module on the regular right module](../../CatLib/FusionCategory/Pointed/NeutralGenerator.lean) represents this fibre functor and has |H| independent endomorphisms forming a basis. Hence the neutral category has dimension |H| and the embedding is essentially surjective.
 
-The nilpotence criterion currently requires subnormality and termination of the neutral adjoint series.
+[Corollary 4.3](../../CatLib/FusionCategory/Pointed/DoubleCosetNilpotence.lean) follows in both directions. For Rep(H), the common kernel at stage n of the adjoint series is [the nth term of the upper central series of H](../../CatLib/Models/FiniteGroupRepresentations/Nilpotence.lean). If C terminates by stage n, H has class at most n. If H has class at most n and subnormal defect at most d, C terminates by d + n. The [Fitting subgroup argument](../../CatLib/GroupTheory/Fitting.lean) identifies subnormal nilpotent subgroups of a finite group with those having nilpotent normal closure.
 
 ## Simple objects
 

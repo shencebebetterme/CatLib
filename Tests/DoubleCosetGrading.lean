@@ -7,7 +7,7 @@ import CatLib.FusionCategory.Grading.DoubleCoset
 import CatLib.FusionCategory.Pointed.DoubleCosetSimples
 import CatLib.FusionCategory.Pointed.InvertibleExtension
 import CatLib.FusionCategory.Pointed.NormalizerMultiplier
-import CatLib.FusionCategory.Pointed.NeutralEquivalence
+import CatLib.FusionCategory.Pointed.DoubleCosetNilpotence
 import CatLib.Models.GradedVec.DoubleCosets
 
 /-! # Double-coset series and full products -/
@@ -49,7 +49,7 @@ open CatLib CatLib.DoubleCosetSupport CatLib.DoubleCosetGrading
 
 open CatLib.GroupTheoreticalCategory
 
--- Theorem 4.1 and the neutral-component version of Corollary 4.3.
+-- Theorem 4.1 and Corollary 4.3.
 #print axioms hasDegree_iff_hom
 #print axioms HasDegree.mul
 #print axioms HasDegree.transport
@@ -73,6 +73,20 @@ open CatLib.GroupTheoreticalCategory
 #print axioms neutral_dimension
 #print axioms neutral_equivalence
 #print axioms GroupTheoreticalCategory.nilpotent_iff
+#print axioms Fitting.sup_nilpotent
+#print axioms Fitting.map_fitting_le
+#print axioms Fitting.normalClosure_iff
+#print axioms FiniteGroupRepresentations.conjugation
+#print axioms FiniteGroupRepresentations.simple_adjoint
+#print axioms FiniteGroupRepresentations.fixedBy_adjoint
+#print axioms FiniteGroupRepresentations.fixedBy_upper
+#print axioms FiniteGroupRepresentations.upper_eq_units_iff
+#print axioms FiniteGroupRepresentations.nilpotent_iff
+#print axioms upperCentral_of_equivalence
+#print axioms GroupTheoreticalCategory.central_lower
+#print axioms GroupTheoreticalCategory.central_upper
+#print axioms GroupTheoreticalCategory.nilpotent_iff_subnormal_nilpotent
+#print axioms GroupTheoreticalCategory.nilpotent_iff_normalClosure
 
 -- Theorem 5.1, with the stabilizer multiplier in a normalized basis.
 #print axioms exists_supportedHomBasis
