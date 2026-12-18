@@ -22,6 +22,11 @@ example [Fintype (SimpleClass C)] (rank : Fintype.card (SimpleClass C) = 3) :
 
 example : GeneratorTest ↔ Palcoux.Theorem11 := generator_test_iff
 
+example : CenterGeneratorTest ↔ Palcoux.Theorem11 := center_generator_test_iff
+
+example (test : CenterGeneratorTest) : Palcoux.Intrinsic C :=
+  Palcoux.intrinsic_iff.mpr (divisibility_of_center_generator_test test C)
+
 example [Fintype (SimpleClass C)] (rank : Fintype.card (SimpleClass C) ≤ 3) :
     Palcoux.Intrinsic C :=
   Palcoux.intrinsic_iff.mpr (divisibility_of_rank_le_three rank)
@@ -1485,6 +1490,13 @@ end
 #print axioms Tower.obstruction_of_failure
 #print axioms divisibility_of_terminal_tests
 #print axioms generator_test_iff
+#print axioms Tower.induction_moments
+#print axioms Tower.spectrum_lower
+#print axioms Tower.of_central_row
+#print axioms Tower.gram_bound
+#print axioms divisibility_of_mixed_test
+#print axioms divisibility_of_small_spectra
+#print axioms center_generator_test_iff
 #print axioms divisibility_of_stable_orbits
 #print axioms boundedDiagonal_of_nilpotent
 #print axioms LocalChain.local_divisibility_of_nilpotent_side

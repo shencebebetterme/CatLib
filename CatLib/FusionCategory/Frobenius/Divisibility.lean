@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.AllDegreeGrading
 public import CatLib.FusionCategory.Frobenius.CenterInputs
+public import CatLib.FusionCategory.Frobenius.CenterOrbitTest
 public import CatLib.FusionCategory.Frobenius.CentralNormCenter
 public import CatLib.FusionCategory.Frobenius.CentralNormFunctor
 public import CatLib.FusionCategory.Frobenius.CentralNormIsometry
@@ -71,6 +72,10 @@ public import CatLib.NumberTheory.UltrametricDeterminant
 * `Frobenius.generator_test_iff` restricts the general problem to simple
   tensor generators of rank at least four with a simultaneous obstruction
   to signed elimination and all the orbit and subcategory trace tests.
+* `Frobenius.center_generator_test_iff` further reduces to spherical generators.
+  Every central restriction row must avoid the signed relation lattice.
+  `Frobenius.divisibility_of_mixed_test` uses the resulting mixed Gram bounds
+  and `Frobenius.divisibility_of_small_spectra` uses the twist counts.
 * `Frobenius.divisibility_of_exceptional_traces` reduces the general case
   to a single central generator at finitely many places per spherical
   category and pivot.
