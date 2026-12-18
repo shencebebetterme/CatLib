@@ -1917,6 +1917,15 @@ end
 #print axioms Tower.PrimeOrbit.Test.actor_support
 #print axioms Tower.PrimeOrbit.ActorSupport.loop
 #print axioms Tower.PrimeOrbit.of_isolated_loops
+#print axioms Tower.PrimeOrbit.separated_columns
+#print axioms Tower.PrimeOrbit.nonzero_minor
+#print axioms Tower.PrimeOrbit.Triple.nonzero_columns
+#print axioms Tower.PrimeOrbit.of_column_divisors
+#print axioms Tower.PrimeOrbit.Test.triple_period
+#print axioms Tower.PrimeOrbit.allowedSeven_of_cubic
+#print axioms Tower.PrimeOrbit.cubicPair_of_subcategory
+#print axioms Tower.PrimeOrbit.of_cubic_minor
+#print axioms Tower.PrimeOrbit.Test.triples
 #print axioms Tower.rank_seven
 #print axioms movingNormTest_of_cross
 #print axioms nonNaturalNormTest_of_cross

@@ -161,10 +161,8 @@ theorem partial_mass (x : I) :
   rw [prop x (self_mem (B) (fusionBasedRingData_isFusion ℂ).2 (closed_labels S) x),
     mul_right_comm,eq,sq,mul_assoc]
 
-/-- The orbit has precisely one copy of the pivotal character of the
-subcategory. The formula also covers an orbit outside the subcategory. -/
-theorem orbit_trace (hs : p.IsSpherical) (x : I) :
-    ∑ i ∈ univ.filter (· ∈ O x), entry p S i i = ∑ a ∈ univ.filter S.mem, δ a ^ 2 := by
+theorem diagonal_mass_ne (hs : p.IsSpherical) (x : I) :
+    entry p S x x * (∑ i ∈ univ.filter (· ∈ O x), δ i ^ 2) ≠ 0 := by
   let := SimpleClass.fintype ℂ S.Category
   let s := simpleDoubleDualIso (C := C) ℂ
   have nz : (∑ a ∈ univ.filter S.mem, δ a ^ 2) ≠ 0 := by
@@ -175,7 +173,13 @@ theorem orbit_trace (hs : p.IsSpherical) (x : I) :
     rw [eq,S.categoricalDim_eq_intrinsic (simpleDoubleDualIso ℂ)]
     exact categoricalDimOfIso_ne_zero (C := S.Category) ℂ (simpleDoubleDualIso ℂ)
   have nd : δ x ≠ 0 := simple_quantumDimension_ne_zero ℂ (X := x.rep) (p.iso.app x.rep)
-  have ne := right_ne_zero_of_mul ((partial_mass p S x).trans_ne (mul_ne_zero nz (pow_ne_zero 2 nd)))
+  exact (partial_mass p S x).trans_ne (mul_ne_zero nz (pow_ne_zero 2 nd))
+
+/-- The orbit has precisely one copy of the pivotal character of the
+subcategory. The formula also covers an orbit outside the subcategory. -/
+theorem orbit_trace (hs : p.IsSpherical) (x : I) :
+    ∑ i ∈ univ.filter (· ∈ O x), entry p S i i = ∑ a ∈ univ.filter S.mem, δ a ^ 2 := by
+  have ne := right_ne_zero_of_mul (diagonal_mass_ne p S hs x)
   apply mul_right_cancel₀ ne
   rw [sum_mul,mul_sum]
   apply sum_congr rfl

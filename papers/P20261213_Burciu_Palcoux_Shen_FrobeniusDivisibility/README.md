@@ -162,6 +162,18 @@ Extending by zero gives a nonzero vector $v$ supported on $O\cap V$ and satisfyi
 
 For two orbits and any common actor, the [difference of the two actions](../../CatLib/FusionCategory/Frobenius/OrbitMatching.lean) $N_a\otimes I-I\otimes N_a$ kills the tensor of the two vectors. Use columns covering the product of the two surviving sets. Every square determinant using these columns and rows of the differences is divisible by $\ell$, even when the actor varies by row. One may simply delete pairs containing the target label. Two coprime determinants settle that label, and one may also combine this test with the preceding single-orbit test. The outstanding issue is to exclude common characters in all realizable cases.
 
+### A finite prime test on three labels
+
+Fix a spherical pivot and a missing label $x$ in an orbit $\{x,y,z\}$ of a positive adjoint stage. In the combined generator test the squared norms of $y,z$ have irrational ratio. For any stage actor $a$ taking $x$ to $y$, some stage actor $b$ has
+$$M=N_{ax}^y N_{bx}^z-N_{ax}^z N_{bx}^y\ne0.$$
+Indeed, if all these determinants vanished, summing against the categorical dimensions of $b$ and applying the [projector formula](../../CatLib/FusionCategory/Frobenius/SeparatedColumns.lean) would give $N_{ax}^y d_z=N_{ax}^z d_y$. The projector factor is nonzero by the orbit mass identity. This argument for two columns works for any fusion subcategory.
+
+The [nonzero minor](../../CatLib/FusionCategory/Frobenius/TripleMinor.lean) gives a finite list of possible primes. One can [cancel common factors](../../CatLib/FusionCategory/Frobenius/TripleDivisor.lean) before testing. Let $g$ be the grading order. One of the two labels, say $y$, survives with $g y$ protected. For every pair of actors and every nonzero common divisor $c$ of their two $z$ entries, the prime divides every integer $m$ satisfying $M\mid cgm$. Indeed, eliminating $z$ with multipliers $N_{bx}^z/c,-N_{ax}^z/c$ isolates $(M/c)y$ after deletion of $x$. Test both choices of the protected label. Each choice must use a single prime across all its rows.
+
+At stage $n+1$ the residue character generates a field of degree at most two on that stage, since at most two orbit labels survive. [Lifting Frobenius](../../CatLib/FusionCategory/Frobenius/TripleFrobenius.lean) through each preceding stage at most doubles the period, since the square of each character value is a sum of next-stage values. Thus on the whole category $\chi(i)^{\ell^{2^{n+2}}}=\chi(i)$. In characteristic two the fourth power already fixes all values.
+
+If the [two fusion products](../../CatLib/FusionCategory/Frobenius/CubicPair.lean) $b^2=1+a$ and $ab=a+b$ occur anywhere in the category, then $\ell=7$ or $\ell\equiv\pm1\pmod7$. Indeed $t=\chi(b)$ satisfies $t^3-t^2-2t+1=0$. A root $u$ of $u^2+tu+1=0$ satisfies $1+u+\cdots+u^6=0$. Outside characteristic seven it has order seven. A further doubling of the period fixes $u$, forcing the [congruence](../../CatLib/FusionCategory/Frobenius/CubicResidue.lean) since the group of units modulo seven has order six. These products hold in any subcategory realizing the even level-five table. The reduction to moving squared norms alone does not supply such a subcategory.
+
 ### Projecting relations at a missing label
 
 The [categorical projector](../../CatLib/FusionCategory/Frobenius/ProjectorResidue.lean) supplies more than its trace. Let $S$ be any fusion subcategory and let $O$ be its orbit through $i$. Write $w$ for the character in the original finite quotient, $V$ for its support, and $\chi$ for its reduction to the residue field at the same prime $\ell$. Set

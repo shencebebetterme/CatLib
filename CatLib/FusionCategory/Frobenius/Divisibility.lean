@@ -106,6 +106,12 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   subcategory meeting the support. `Tower.PrimeOrbit.of_coprime_actors`
   allows projected rows from different subcategories in one minor.
   These relations also restrict the degree sequence on every stage.
+* `Tower.PrimeOrbit.Test.triples` forces a nonzero minor divisible
+  by the same prime at every missing label in a three-label orbit.
+  `Tower.PrimeOrbit.of_column_divisors` allows cancellation before
+  testing the prime. With the two cubic fusion products,
+  `Tower.PrimeOrbit.of_cubic_minor` only needs to exclude seven
+  and primes congruent to one or minus one modulo seven.
 * `cross_generator_test_iff` only requires generators with at least six
   twists in categories that are not weakly integral. Using the even
   level-five category and amplification, every orbit must contain three
