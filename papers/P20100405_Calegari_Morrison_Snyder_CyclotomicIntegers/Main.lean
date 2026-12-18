@@ -79,6 +79,18 @@ open CatLib CatLib.CyclotomicMean
 #check Small.remove_nine
 #check Small.reduction
 #check reduction
+#check Harmonic.phases_match
+#check Harmonic.Modes.real_pairs
+#check Harmonic.estimate
+#check Harmonic.constant_bound
+#check Harmonic.periods
+#check Sample.cost_real
+#check Sample.two_pairs
+#check Small.support_gap
+#check Small.six_degree
+#check Small.thirteen
+#check reduce_thirteen
+#check FusionCategory.fp_reduce_thirteen
 
 -- Alternative arithmetic proof in small degree.
 #check quadratic_data

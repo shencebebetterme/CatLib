@@ -36,14 +36,14 @@ theorem from_support (hw : IsOfFinOrder w) (e : x = eval w a)
   refine sum_subset (subset_univ _) fun i _ hi => ?_
   rw [show a i = 0 by simpa [s,supportOf] using hi,mul_zero]
 
-private theorem shift (hp : p.Prime) (hw : IsPrimitiveRoot w p) (a : Fin p → ℂ) (c : ℂ) :
+theorem shift (hp : p.Prime) (hw : IsPrimitiveRoot w p) (a : Fin p → ℂ) (c : ℂ) :
     eval w a = eval w (fun i => a i - c) := by
   have z : ∑ i : Fin p, w^i.val = 0 := by
     rw [← sum_range (fun i => w^i)]
     exact hw.geom_sum_eq_zero hp.one_lt
   simp only [eval,mul_sub,sum_sub_distrib,← sum_mul,z,zero_mul,sub_zero]
 
-private theorem complement (v : ℂ) (nz : v ≠ 0)
+theorem complement (v : ℂ) (nz : v ≠ 0)
     (same : ∀ i ∈ supportOf a, a i = v) :
     supportOf (fun i => a i - v) = (supportOf a)ᶜ := by
   ext i

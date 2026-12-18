@@ -79,6 +79,18 @@ open CatLib CatLib.CyclotomicMean
 #print axioms Small.remove_nine
 #print axioms Small.reduction
 #print axioms reduction
+#print axioms Harmonic.phases_match
+#print axioms Harmonic.Modes.real_pairs
+#print axioms Harmonic.estimate
+#print axioms Harmonic.constant_bound
+#print axioms Harmonic.periods
+#print axioms Sample.cost_real
+#print axioms Sample.two_pairs
+#print axioms Small.support_gap
+#print axioms Small.six_degree
+#print axioms Small.thirteen
+#print axioms reduce_thirteen
+#print axioms FusionCategory.fp_reduce_thirteen
 
 -- Alternative arithmetic proof in small degree.
 #print axioms quadratic_data

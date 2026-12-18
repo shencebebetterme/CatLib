@@ -5,7 +5,7 @@ Created: 2026-12-19 04:27:08 +08:00
 -/
 module
 
-public import CatLib.NumberTheory.SmallHouse.Reduction
+public import CatLib.NumberTheory.SmallHouse.Thirteen
 public import CatLib.LinearAlgebra.RootedGraph.Abelian
 public import CatLib.FusionCategory.Sphericalization.CyclotomicTransfer
 public import CatLib.FusionCategory.Grading.GeneratorIndex
@@ -85,5 +85,9 @@ theorem finite_dimensions : ∃ S : Finset ℝ, ∀ (K : Type) [Field K] [IsAlgC
 theorem fp_reduction (X : C) (lo : 2 < fusionFPDim k X) (hi : fusionFPDim k X ≤ 76/33) :
     CyclotomicMean.Exceptional (fusionFPDim k X) ∨ (fusionFPDim k X : ℂ) ∈ CyclotomicMean.R 60060 :=
   CyclotomicMean.reduction (fp_cyclotomic k X) (fp_house k X) lo hi
+
+theorem fp_reduce_thirteen (X : C) (lo : 2 < fusionFPDim k X) (hi : fusionFPDim k X ≤ 76/33) :
+    CyclotomicMean.Exceptional (fusionFPDim k X) ∨ (fusionFPDim k X : ℂ) ∈ CyclotomicMean.R 4620 :=
+  CyclotomicMean.reduce_thirteen (fp_cyclotomic k X) (fp_house k X) lo hi
 
 end CatLib.FusionCategory
