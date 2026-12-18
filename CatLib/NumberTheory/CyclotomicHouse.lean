@@ -45,9 +45,14 @@ private theorem remove_polynomial {a b C : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
 
 variable {ι : Type} [Fintype ι] (U : Ultrafilter ℕ) (u : ℕ → ι → ℂ)
 
-private theorem upper (root : ∀ n i, IsOfFinOrder (u n i))
+/-- The house at a specialization preserving all stabilized monomial
+relations is controlled by eventual bounds on every fixed moment.
+The constant in front of the exponential need not be one. -/
+theorem upper_of_moments (root : ∀ n i, IsOfFinOrder (u n i))
     (k : ℕ) (ne : ∀ n i, u n i ≠ 0) (stable : relations U u ne ≤ atPoint U u ne k)
-    {b : ℝ} (hb : 0 ≤ b) (bound : ∀ᶠ n in U, ∀ σ : Aut, ‖σ (∑ i, u n i)‖ ≤ b) :
+    {b : ℝ} (hb : 0 ≤ b) {C : ℝ} (hc : 0 ≤ C)
+    (bound : ∀ d : ℕ, ∀ᶠ n in U, ∀ {N : ℕ} (A : Sample N), (∑ i, u n i) ∈ R N →
+      A.mass ((∑ i, u n i) ^ d) ≤ (C * b ^ d) ^ 2) :
     ∀ τ : Aut, ‖τ (∑ i, u k i)‖ ≤ b := by
   intro τ
   let D := fun n => ∏ i, orderOf (u n i)
@@ -55,7 +60,7 @@ private theorem upper (root : ∀ n i, IsOfFinOrder (u n i))
   have order (n i) : u n i ^ D n = 1 :=
     orderOf_dvd_iff_pow_eq_one.mp (dvd_prod_of_mem _ (mem_univ i))
   let A (n) := Classical.choice (sample (pos n))
-  apply remove_polynomial (norm_nonneg _) hb (Nat.cast_nonneg (A k).size) (Fintype.card ι)
+  apply remove_polynomial (norm_nonneg _) hb (mul_nonneg (Nat.cast_nonneg (A k).size) hc) (Fintype.card ι)
   intro d
   let s := piAntidiag (univ : Finset ι) d
   let c := Nat.multinomial (univ : Finset ι)
@@ -63,16 +68,14 @@ private theorem upper (root : ∀ n i, IsOfFinOrder (u n i))
     sum_pow_eq_sum_piAntidiag univ (u n) d
   rw [← norm_pow, ← map_pow, eq]
   refine (sum_bound U A (fun n => power (u n)) (fun n => power_root (order n)) k τ
-    (stable_ratio U u ne k stable) s c (b ^ d) (by positivity) ?_).trans ?_
-  · filter_upwards [bound] with n hn
+    (stable_ratio U u ne k stable) s c (C * b ^ d) (by positivity) ?_).trans ?_
+  · filter_upwards [bound d] with n hn
     rw [← eq]
-    apply (A n).mass_le
-    intro σ
-    rw [map_pow, norm_pow]
-    exact pow_le_pow_left₀ (by positivity) (pow_le_pow_left₀ (norm_nonneg _) (hn σ) d) 2
+    exact hn (A n) (Subalgebra.sum_mem _ fun i _ => root_mem (order n i))
+  rw [mul_assoc ((A k).size : ℝ)]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast card_bound (ι := ι) d) (by positivity)
 
-private theorem fixed_length {z : ℕ → ℂ} {L : ℕ} (h : ∀ n, Short L (z n)) :
+theorem fixed_length {z : ℕ → ℂ} {L : ℕ} (h : ∀ n, Short L (z n)) :
     ∃ l : ℕ, ∃ v : ℕ → Fin l → ℂ, (∀ n i, IsOfFinOrder (v n i)) ∧
       ∀ᶠ n in U, z n = ∑ i, v n i := by
   have e : ∀ᶠ n in U, ∃ l : Fin (L + 1), ∃ v : Fin l.val → ℂ,
@@ -128,6 +131,13 @@ theorem squares_isWF :
     exact ((greatest n).2 ⟨σ, rfl⟩).trans (strict.antitone le)
   apply (strict (Nat.lt_succ_self k)).not_ge
   rw [← eτ, ek]
-  exact upper U v root k ne stable (pos _) small τ
+  refine upper_of_moments U v root k ne stable (pos _) zero_le_one ?_ τ
+  intro d
+  filter_upwards [small] with n hn N A _
+  rw [one_mul]
+  apply A.mass_le
+  intro σ
+  rw [map_pow, norm_pow]
+  exact pow_le_pow_left₀ (by positivity) (pow_le_pow_left₀ (norm_nonneg _) (hn σ) d) 2
 
 end CatLib.CyclotomicMean
