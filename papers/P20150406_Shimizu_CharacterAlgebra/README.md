@@ -1,0 +1,20 @@
+# The monoidal center and the character algebra
+
+Kenichi Shimizu · [arXiv:1504.01178v3](https://arxiv.org/abs/1504.01178v3) · [Lean](Main.lean) · [Axiom checks](../../Tests/CharacterAlgebra.lean)
+
+## The character embedding
+
+Write U for the forgetful functor from the Drinfeld center and I for any right adjoint. The adjoint algebra A is UI(1). The [end equivalence](../../CatLib/FusionCategory/Characters/Action.lean) identifies maps T → A with natural families T ⊗ X → X, up to the unit constraint. The universal action crosses I(1) past X and applies the counit.
+
+* Theorem 3.8 identifies class functions A → 1 with central endomorphisms of I(1). The [ring construction](../../CatLib/FusionCategory/Characters/Ring.lean) uses this endomorphism algebra and verifies the comonad formula (3.14) for its multiplication. Theorem 3.10 gives multiplicativity of the pivotal partial trace.
+* [Additivity](../../CatLib/FusionCategory/Characters/Additivity.lean) holds on arbitrary short exact sequences. The proof uses a local lift of the quotient cup along an epimorphism.
+* Theorem 4.1 gives [linear independence](../../CatLib/FusionCategory/Characters/Independence.lean) over a splitting field in arbitrary characteristic. A projective parameter can act by prescribed maps on all simple representatives at once. Choosing one nonzero component isolates its character without dividing by any pivotal dimension.
+* Corollaries 4.2 and 4.3 give an injective algebra homomorphism from the exact Grothendieck ring after extension of scalars to k. The corresponding linear map into Hom(A, 1) sends the simple basis to the irreducible characters.
+
+## Semisimplicity
+
+For Theorem 5.9, k is algebraically closed, with objects in the next universe and Hom spaces in the universe of k. In a unimodular pivotal finite tensor category, [equality of dimensions and bijectivity](../../CatLib/FusionCategory/Characters/Semisimplicity.lean) are each equivalent to semisimplicity.
+
+The proof uses [double adjunction](../../CatLib/TensorCategory/Distinguished/DoubleAdjoint.lean) to obtain a [cointegral](../../CatLib/FusionCategory/Characters/Cointegral.lean) with perfect multiplication pairing. If characters span, any generalized element acting by zero on every simple [pairs to zero](../../CatLib/FusionCategory/Characters/Separation.lean) with the entire algebra. Thus the actions separate elements. In coordinates on projective covers this forces the cover of the unit to be an isomorphism. The reverse direction counts dimensions using the twisted Fourier transform (5.16).
+
+The remaining integral and trace formulas, the Hopf algebra examples and the conjugacy class results in Section 6 are outside this reader.

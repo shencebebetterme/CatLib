@@ -1,0 +1,68 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 16:02:27 +08:00
+-/
+module
+
+public import CatLib.FusionCategory.Characters.Semisimplicity
+
+/-! # The monoidal center and the character algebra
+
+Kenichi Shimizu, [arXiv:1504.01178v3](https://arxiv.org/abs/1504.01178v3).
+-/
+
+open CatLib FusionCenter
+
+-- Sections 3.1–3.4. The adjoint algebra, action and convolution.
+#check CentralEnd.finiteAdjunction
+#check CentralEnd.inductionHomEquiv
+#check inductionHomEquiv_app
+#check TensorFunctor.inducedUnitAlgebra
+#check inducedUnit_mul_counit
+#check adjointAction
+#check inductionHomEquiv_action
+#check adjointAction_mul
+#check classFunctionEquiv
+#check classFunctionEquiv_apply
+#check classFunctionEquiv_mul
+
+-- Section 3.5. Definition 3.9 and Theorem 3.10.
+#check internalCharacter
+#check character_comp
+#check transfer_unit_general
+#check characterEnd
+#check characterEnd_apply
+#check characterEnd_tensor
+
+-- Section 4. Additivity, Theorem 4.1 and Corollaries 4.2–4.3.
+#check closeStrand_shortExact
+#check transfer_shortExact
+#check actionCoordinates
+#check actionCoordinates_head
+#check exists_action
+#check character_probe
+#check internalCharacter_linearIndependent
+#check characterRingHom
+#check characterMap
+#check characterMap_of
+#check classFunctionMap
+#check classFunctionMap_basis
+#check classFunctionMap_injective
+#check characterMap_injective
+#check finrank_classFunctions
+
+-- Section 5. Cointegrals, the twisted Fourier transform and Theorem 5.9.
+#check TensorFunctor.doubleRight_distinguished
+#check TensorFunctor.exists_relative_counit
+#check center_unimodular
+#check exists_cointegral
+#check perfect_induced
+#check exists_perfect_classFunction
+#check twistedFourier
+#check character_mul_zero
+#check separates_of_surjective
+#check radical_coordinate_zero
+#check semisimple_of_separates
+#check character_dimension_iff
+#check classFunctionMap_bijective_iff

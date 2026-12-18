@@ -1,0 +1,68 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 16:02:28 +08:00
+-/
+module
+
+import CatLib.FusionCategory.Characters.Semisimplicity
+
+/-! # The monoidal center and the character algebra
+
+Kenichi Shimizu, [arXiv:1504.01178v3](https://arxiv.org/abs/1504.01178v3).
+-/
+
+open CatLib FusionCenter
+
+-- Sections 3.1–3.4. The adjoint algebra, action and convolution.
+#print axioms CentralEnd.finiteAdjunction
+#print axioms CentralEnd.inductionHomEquiv
+#print axioms inductionHomEquiv_app
+#print axioms TensorFunctor.inducedUnitAlgebra
+#print axioms inducedUnit_mul_counit
+#print axioms adjointAction
+#print axioms inductionHomEquiv_action
+#print axioms adjointAction_mul
+#print axioms classFunctionEquiv
+#print axioms classFunctionEquiv_apply
+#print axioms classFunctionEquiv_mul
+
+-- Section 3.5. Definition 3.9 and Theorem 3.10.
+#print axioms internalCharacter
+#print axioms character_comp
+#print axioms transfer_unit_general
+#print axioms characterEnd
+#print axioms characterEnd_apply
+#print axioms characterEnd_tensor
+
+-- Section 4. Additivity, Theorem 4.1 and Corollaries 4.2–4.3.
+#print axioms closeStrand_shortExact
+#print axioms transfer_shortExact
+#print axioms actionCoordinates
+#print axioms actionCoordinates_head
+#print axioms exists_action
+#print axioms character_probe
+#print axioms internalCharacter_linearIndependent
+#print axioms characterRingHom
+#print axioms characterMap
+#print axioms characterMap_of
+#print axioms classFunctionMap
+#print axioms classFunctionMap_basis
+#print axioms classFunctionMap_injective
+#print axioms characterMap_injective
+#print axioms finrank_classFunctions
+
+-- Section 5. Cointegrals, the twisted Fourier transform and Theorem 5.9.
+#print axioms TensorFunctor.doubleRight_distinguished
+#print axioms TensorFunctor.exists_relative_counit
+#print axioms center_unimodular
+#print axioms exists_cointegral
+#print axioms perfect_induced
+#print axioms exists_perfect_classFunction
+#print axioms twistedFourier
+#print axioms character_mul_zero
+#print axioms separates_of_surjective
+#print axioms radical_coordinate_zero
+#print axioms semisimple_of_separates
+#print axioms character_dimension_iff
+#print axioms classFunctionMap_bijective_iff
