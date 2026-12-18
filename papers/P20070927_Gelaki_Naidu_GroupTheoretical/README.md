@@ -18,7 +18,9 @@ The [upper bound](../../CatLib/FusionRing/Grading/DoubleCoset.lean) needs only c
 
 [Theorem 4.1](../../CatLib/FusionCategory/Pointed/DoubleCosetGrading.lean) uses actual twisted subgroup bimodules over an algebraically closed field of characteristic zero. The [support calculation](../../CatLib/FusionCategory/Pointed/BimoduleSupport.lean) starts with a nonzero vector of degree x in P. It gives a split inclusion of the free right module on the line of degree x. Tensoring over the subgroup algebra with Q exhibits the translate by x of Q as a retract. This proves the full product condition. A simple quotient of the free bimodule on a line is supported on a single double coset.
 
-The neutral simples are precisely those supported on H. The resulting nilpotence criterion requires subnormality and termination of the neutral adjoint series. The equivalence of this neutral category with Rep(H) and the group-only form of Corollary 4.3 remain open.
+The neutral simples are precisely those supported on H. The [neutral tensor equivalence with Rep(H)](../../CatLib/FusionCategory/Pointed/NeutralEquivalence.lean) sends a bimodule to the multiplicity space of the regular right module. The translations on the source and target of a morphism have matching twists, so [their conjugation action](../../CatLib/TensorCategory/Module/Stabilizer.lean) satisfies the ordinary group law. Composition gives the tensor comparison. It is invertible because [all right summands are regular](../../CatLib/FusionCategory/Pointed/NeutralSupport.lean). Intertwiners lift by Eilenberg–Watts. The [free left module on the regular right module](../../CatLib/FusionCategory/Pointed/NeutralGenerator.lean) represents this fibre functor and has |H| independent endomorphisms forming a basis. Hence the neutral category has dimension |H| and the embedding is essentially surjective.
+
+The nilpotence criterion currently requires subnormality and termination of the neutral adjoint series.
 
 ## Simple objects
 

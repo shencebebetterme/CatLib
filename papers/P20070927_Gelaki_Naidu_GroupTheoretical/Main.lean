@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Grading.DoubleCoset
 public import CatLib.FusionCategory.Pointed.DoubleCosetSimples
 public import CatLib.FusionCategory.Pointed.InvertibleExtension
 public import CatLib.FusionCategory.Pointed.NormalizerMultiplier
+public import CatLib.FusionCategory.Pointed.NeutralEquivalence
 public import CatLib.Models.GradedVec.DoubleCosets
 
 /-! # Some properties of group-theoretical categories
@@ -66,6 +67,17 @@ open CatLib.GroupTheoreticalCategory
 #check grading_fullProducts
 #check grading_faithful
 #check GroupTheoreticalCategory.neutral_iff
+#check ModuleFunctor.Stabilizer.move_mul
+#check ModuleFunctor.Stabilizer.monoidal
+#check ModuleFunctor.Stabilizer.full_faithful
+#check neutral_copies
+#check neutral_embedding
+#check neutral_monoidal
+#check neutral_linear
+#check generatorHom
+#check generatorEnd
+#check neutral_dimension
+#check neutral_equivalence
 #check GroupTheoreticalCategory.nilpotent_iff
 
 -- Theorem 5.1, with the stabilizer multiplier in a normalized basis.

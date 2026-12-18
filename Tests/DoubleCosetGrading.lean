@@ -7,6 +7,7 @@ import CatLib.FusionCategory.Grading.DoubleCoset
 import CatLib.FusionCategory.Pointed.DoubleCosetSimples
 import CatLib.FusionCategory.Pointed.InvertibleExtension
 import CatLib.FusionCategory.Pointed.NormalizerMultiplier
+import CatLib.FusionCategory.Pointed.NeutralEquivalence
 import CatLib.Models.GradedVec.DoubleCosets
 
 /-! # Double-coset series and full products -/
@@ -60,6 +61,17 @@ open CatLib.GroupTheoreticalCategory
 #print axioms grading_fullProducts
 #print axioms grading_faithful
 #print axioms GroupTheoreticalCategory.neutral_iff
+#print axioms ModuleFunctor.Stabilizer.move_mul
+#print axioms ModuleFunctor.Stabilizer.monoidal
+#print axioms ModuleFunctor.Stabilizer.full_faithful
+#print axioms neutral_copies
+#print axioms neutral_embedding
+#print axioms neutral_monoidal
+#print axioms neutral_linear
+#print axioms generatorHom
+#print axioms generatorEnd
+#print axioms neutral_dimension
+#print axioms neutral_equivalence
 #print axioms GroupTheoreticalCategory.nilpotent_iff
 
 -- Theorem 5.1, with the stabilizer multiplier in a normalized basis.
