@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Pointed.DoubleCosetSimples
 public import CatLib.FusionCategory.Pointed.InvertibleExtension
 public import CatLib.FusionCategory.Pointed.NormalizerMultiplier
 public import CatLib.FusionCategory.Pointed.DoubleCosetNilpotence
+public import CatLib.FusionCategory.Pointed.NormalUniversalGrading
 public import CatLib.Models.GradedVec.DoubleCosets
 
 /-! # Some properties of group-theoretical categories
@@ -140,3 +141,33 @@ open CatLib.GroupTheoreticalCategory
 #check ExtensionH2.crossedEquiv
 #check invertibleCrossedEquiv
 #check invertibleCrossedEquiv_apply
+
+-- Universal grading groups and the splitting in Section 6.
+#check ClosedSimpleClasses.universalInclusion
+#check ClosedSimpleClasses.universalInclusion_degree
+#check ClosedSimpleClasses.universalInclusion_component
+#check ClosedSimpleClasses.universalInclusion_injective_iff
+#check ClosedSimpleClasses.adjoint_of_strong
+#check ClosedSimpleClasses.universalInclusion_injective
+#check ClosedSimpleClasses.universalInclusion_range
+#check ClosedSimpleClasses.split_universal
+#check ClosedSimpleClasses.split_extension
+#check FiniteGroupRepresentations.centerEquivAut
+#check FiniteGroupRepresentations.universal_aut
+#check FiniteGroupRepresentations.universal_center
+#check FiniteGroupRepresentations.universal_of_equivalence
+#check Bimodule.extension
+#check Bimodule.multiply
+#check Bimodule.tensorProjection_natural
+#check Bimodule.multiply_apply
+#check GradedVec.SubgroupAlgebra.inclusion
+#check coset_eq
+#check coset_invertible
+#check coset_unique
+#check product_ne_zero
+#check coset_summands
+#check GroupTheoreticalCategory.quotientGrading
+#check quotient_neutral
+#check universal_split_of_extension
+#check universal_split
+#check universal_semidirect

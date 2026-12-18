@@ -8,6 +8,7 @@ import CatLib.FusionCategory.Pointed.DoubleCosetSimples
 import CatLib.FusionCategory.Pointed.InvertibleExtension
 import CatLib.FusionCategory.Pointed.NormalizerMultiplier
 import CatLib.FusionCategory.Pointed.DoubleCosetNilpotence
+import CatLib.FusionCategory.Pointed.NormalUniversalGrading
 import CatLib.Models.GradedVec.DoubleCosets
 
 /-! # Double-coset series and full products -/
@@ -134,3 +135,33 @@ open CatLib.GroupTheoreticalCategory
 #print axioms ExtensionH2.crossedEquiv
 #print axioms invertibleCrossedEquiv
 #print axioms invertibleCrossedEquiv_apply
+
+-- Universal grading groups and the splitting in Section 6.
+#print axioms ClosedSimpleClasses.universalInclusion
+#print axioms ClosedSimpleClasses.universalInclusion_degree
+#print axioms ClosedSimpleClasses.universalInclusion_component
+#print axioms ClosedSimpleClasses.universalInclusion_injective_iff
+#print axioms ClosedSimpleClasses.adjoint_of_strong
+#print axioms ClosedSimpleClasses.universalInclusion_injective
+#print axioms ClosedSimpleClasses.universalInclusion_range
+#print axioms ClosedSimpleClasses.split_universal
+#print axioms ClosedSimpleClasses.split_extension
+#print axioms FiniteGroupRepresentations.centerEquivAut
+#print axioms FiniteGroupRepresentations.universal_aut
+#print axioms FiniteGroupRepresentations.universal_center
+#print axioms FiniteGroupRepresentations.universal_of_equivalence
+#print axioms Bimodule.extension
+#print axioms Bimodule.multiply
+#print axioms Bimodule.tensorProjection_natural
+#print axioms Bimodule.multiply_apply
+#print axioms GradedVec.SubgroupAlgebra.inclusion
+#print axioms coset_eq
+#print axioms coset_invertible
+#print axioms coset_unique
+#print axioms product_ne_zero
+#print axioms coset_summands
+#print axioms GroupTheoreticalCategory.quotientGrading
+#print axioms quotient_neutral
+#print axioms universal_split_of_extension
+#print axioms universal_split
+#print axioms universal_semidirect
