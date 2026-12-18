@@ -7,12 +7,12 @@ module
 
 public import CatLib.FusionCategory.Frobenius.CrossObstruction
 public import CatLib.FusionCategory.Frobenius.DegreeTwoGenerator
-public import CatLib.FusionCategory.Frobenius.IndicatorPrime
+public import CatLib.FusionCategory.Frobenius.PowerGramTest
 
 /-! # Reducing Theorem 1.1 to generators with simultaneous orbit constraints
 
-The first support and prime govern both the ordinary fusion and virtual
-indicator tests for the spherical character. The second support comes from
+The first support and prime govern both the ordinary fusion and central
+row divisor tests for the spherical character. The second support comes from
 the signed intrinsic dimensions. No equality of the two finite quotients
 or their residue characteristics is required.
 -/
@@ -35,7 +35,7 @@ def CrossGeneratorTest : Prop :=
     6 ≤ Fintype.card (SimpleClass C) →
     (∀ n, 4 ≤ (Finset.univ.filter (· ∈ piece C n (fusionUnitClass ℂ))).card) →
     (∀ n, orbitCount C n + 4 ≤ Fintype.card (SimpleClass C)) →
-    ∀ V l, x ∉ V → JointObstruction p hs V l → IndicatorTest p V l →
+    ∀ V l, x ∉ V → JointObstruction p hs V l → RowDivisorTest p V l →
     (∀ z ∈ spectrum p hs x, -z ∈ spectrum p hs x) → Even (spectrum p hs x).card →
     (((spectrum p hs x).card = 4 ∧ IsIntegralFusion (C := C) ℂ ∧
       ∀ z ∈ spectrum p hs x, z ^ 4 = 1) ∨ 6 ≤ (spectrum p hs x).card) →
@@ -48,9 +48,9 @@ def CrossGeneratorTest : Prop :=
 theorem degree_two_of_cross (test : CrossGeneratorTest) : DegreeTwoGeneratorTest := by
   intro C _ _ _ _ _ p hs x gen sd two rank stages size _ _ _ _ neg even spectrum deg br nil
   by_contra fail
-  obtain ⟨V,l,out,joint,ind⟩ := Residue.indicator_joint p hs (simpleDoubleDualIso ℂ) x fail
+  obtain ⟨V,l,out,joint,rows⟩ := Residue.row_joint p hs (simpleDoubleDualIso ℂ) x fail
   obtain ⟨W,sub,q,ob⟩ := cross_of_failure (simpleDoubleDualIso ℂ) x gen sd.some two fail
-  exact fail (test C p hs x gen sd two rank stages size V l out joint ind neg even spectrum deg br nil W q sub ob)
+  exact fail (test C p hs x gen sd two rank stages size V l out joint rows neg even spectrum deg br nil W q sub ob)
 
 theorem cross_generator_test_iff : CrossGeneratorTest ↔
     ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], Divisibility C := by

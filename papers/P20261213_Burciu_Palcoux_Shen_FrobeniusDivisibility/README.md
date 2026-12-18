@@ -253,6 +253,18 @@ $$\sqrt g\sum wt z^2=2gL(B\nu_x-A\nu_y).$$
 
 Divide by $P^2$ and multiply by $-(A\nu_y+B\nu_x)$. Integrality implies $P^2\mid 2gL(A^2-B^2)$. Between 312 inclusive and 490 exclusive, the [arithmetic constraints](../../CatLib/FusionCategory/Frobenius/PairGap.lean) leave only $(A,B,g,n)=(3,2,24,12)$ and $(3,2,25,25)$. The first violates this congruence at $P=13$. The second has no positive deviation row satisfying the class equation and strict bound. Thus [both labels satisfy divisibility for $M<490$](../../CatLib/FusionCategory/Frobenius/PairSmall.lean).
 
+### Prime-power tests for the same surviving labels
+
+Fix a candidate support $V$ and prime $\ell$ from the spherical reduction. For any integer vector $r$ on the simple labels, including the unit, define
+$$c_j=\sum_i r_i B_{ji},\qquad P_N(r)=\sum_i r_i[i^{\otimes N}],\qquad m_b(N)=\sum_i r_i\dim\operatorname{Hom}(F b,i^{\otimes N}).$$
+Here $B_{ji}=[Fj:i]$ and $F$ forgets the half-braiding. The power is applied before extending linearly. Call a row a witness if the weighted row $c_jB_j$ and some entry $c_jB_{ji}e_i$ with $i\in V$ are both protected. In each case, every integer multiple in the relation lattice has multiplier divisible by $\ell$.
+
+For **every** $N=\ell^k$ and every central simple $b$, if $\ell\nmid m_b(N)$ then there is a witness. If also $\ell\mid c_b$, [two witnesses](../../CatLib/FusionCategory/Frobenius/PowerProtection.lean) must have different values of $\theta_j^{N-1}$. The same support and prime work for all choices of $r,b,k$.
+
+To see this, scale the rotations at $b$ by a common $N$th root of $\theta_b$. The resulting weighted trace $T$ satisfies $T^N\equiv m_b(N)\pmod{\ell}$ by [Frobenius on algebraic integers](../../CatLib/FusionCategory/Frobenius/SpectrumFrobenius.lean). The [winding formula](../../CatLib/FusionCategory/Frobenius/WindingDivisor.lean) and integrality of the normalized Hopf links show that every common divisor of the $c_j\dim(j)$ divides $DT$. When $\ell\mid c_b$, subtract a multiple of the degree-one formula to omit all rows with a prescribed common value of $\theta_j^{N-1}$. Allowing $\ell D$ among the generators then gives [divisibility of $Dm_b(N)$](../../CatLib/FusionCategory/Frobenius/PowerEntry.lean). The [ideal argument](../../CatLib/FusionCategory/Frobenius/IndicatorPrime.lean) applies because $\ell D$ vanishes in the finite quotient.
+
+The [Gram criterion](../../CatLib/FusionCategory/Frobenius/PowerGramTest.lean) uses the induction pairing $G$ computed from the fusion table. If the simple supports of $r,s$ are pairwise orthogonal for $G$ but $G(P_N(r),s)$ is nonzero modulo $\ell$, two different twist powers must survive for $r$. If neither $r$ nor $s$ has a witness, then $\ell^2$ divides $G(P_N(r),P_M(s))$ for all powers $N,M$ of $\ell$. These tests apply to combinations supported on arbitrary terminal orbits. A general exclusion of surviving supports is still open.
+
 ### Virtual second indicators in the same finite quotient
 
 For an integer combination $r$ with zero coefficient at the unit, set $c_b=\sum_i r_i B_{bi}$ and $m=\sum_i r_i\nu_2(i)$. The [weighted indicator identity](../../CatLib/FusionCategory/Frobenius/IndicatorDivisor.lean) expresses $mD$ as $\sum_b c_b\dim(b)\theta_b^2$. Every ideal of the dimension ring containing all $c_b\dim(b)$ contains $mD$ when $m$ is an integer. To see this for a nonzero ideal $J$, take $0\ne x\in J$ and write $(x)=JL$. Each $a\in L$ makes all $a c_b\dim(b)/x$ integral. The twists are integral, so $a mD/x$ is integral too. [Cancel $L$](../../CatLib/FusionCategory/Frobenius/IndicatorIdeal.lean) to obtain $mD\in J$.

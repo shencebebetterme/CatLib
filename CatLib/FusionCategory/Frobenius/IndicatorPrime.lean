@@ -28,6 +28,17 @@ open PrimeOrbit
 
 def inductionEntry (r : I → ℤ) (j : J) : ℤ := ∑ i, r i * R i j
 
+/-- Central rows detected by a common scalar divisor test, allowing
+the additional element ℓD in the ideal. -/
+def RowDivisorTest (p : PivotalStructure C) (V : Set I) (l : ℕ) : Prop :=
+  let D := ∑ i : I, pivotalDimension ℂ p i.rep ^ 2
+  ∀ (c : J → ℤ) (m : ℤ), ¬ (l : ℤ) ∣ m →
+    (∀ a : ℂ, IsIntegral ℤ (l * D / a) →
+      (∀ j, IsIntegral ℤ (c j * pivotalDimension ℂ p j.rep.1 / a)) →
+      IsIntegral ℤ (m * D / a)) →
+    ∃ j : J, Protected V l (c j • row j) ∧
+      ∃ i ∈ V, Protected V l ((c j * R i j) • single i)
+
 /-- The same prime and support work for all virtual objects. -/
 def IndicatorTest (p : PivotalStructure C) (V : Set I) (l : ℕ) : Prop :=
   ∀ r : I → ℤ, r (fusionUnitClass ℂ) = 0 →
@@ -43,11 +54,12 @@ local notation "K" => field (δ)
 local notation "u" => lift (δ) (fun i => pivotalDimension_isIntegral ℂ p (SimpleClass.rep i))
 
 include hs in
-theorem indicator_protection {A : Type} [CommRing A] [Finite A] (v : 𝓞 (K) →+* A)
+omit [IsFusionCategory ℂ (Center C)] in
+theorem row_protection {A : Type} [CommRing A] [Finite A] (v : 𝓞 (K) →+* A)
     {x : I} (hx : v (u x) = 0)
     (hd : v (∑ i : I, u i^2) ≠ 0) (soc : ∀ a : A, a ≠ 0 → a ∣ v (∑ i : I, u i^2)) :
     ∀ {l : ℕ}, (∀ m : ℤ, ¬ (l : ℤ) ∣ m → IsUnit (m : A)) →
-      IndicatorTest p {i | v (u i) ≠ 0} l := by
+      RowDivisorTest p {i | v (u i) ≠ 0} l := by
   let := numberField (δ) (fun i => pivotalDimension_isIntegral ℂ p i.rep)
   let w (i : I) := v (u i)
   let D := ∑ i : I, u i ^ 2
@@ -59,23 +71,38 @@ theorem indicator_protection {A : Type} [CommRing A] [Finite A] (v : 𝓞 (K) �
     have h := vanish hw hm
     rw [map_smul,zsmul_eq_mul] at h
     exact nz ((units m miss).mul_right_eq_zero.mp h)
-  intro r zero m eq miss
-  let y (j : J) := (inductionEntry r j : 𝓞 (K)) * ∑ i, (R i j : 𝓞 (K)) * u i
+  intro c m miss transfer
+  have van : v ((l : 𝓞 (K)) * D) = 0 := by
+    obtain ⟨q,prime,zero,_⟩ := residue_prime hd soc
+    have dv : l ∣ q := by
+      by_contra h
+      have un := units q (by exact_mod_cast h)
+      rw [Int.cast_natCast] at un
+      exact hd (un.mul_right_eq_zero.mp zero)
+    rcases (Nat.dvd_prime prime).mp dv with e|e
+    · exact (miss (by simp [e])).elim
+    rw [map_mul,map_natCast,e]
+    exact zero
+  let y (j : J) := (c j : 𝓞 (K)) * ∑ i, (R i j : 𝓞 (K)) * u i
   have nz : ∃ j, v (y j) ≠ 0 := by
     by_contra! killed
     have hn : emb (K) (u x) ≠ 0 := by
       rw [lift_val]
       exact simple_quantumDimension_ne_zero ℂ (X := x.rep) (p.iso.app x.rep)
     have bad : (m : 𝓞 (K)) * D ∈ RingHom.ker v := by
-      refine ideal_transfer (K) _ (x := u x) hx hn y _ ?_ (fun i => killed i)
-      intro a div
-      have h := indicator_divisor p hs r zero a (by
-        intro j
-        rw [pivotalDimension_sum_simples]
-        simpa only [y,map_mul,map_sum,map_natCast,map_intCast,lift_val,inductionEntry,
-          Int.cast_sum,Int.cast_mul,Int.cast_natCast] using! div j)
-      rw [eq,mul_comm] at h
-      simpa only [D,map_mul,map_sum,map_intCast,map_pow,lift_val] using h
+      let Y : Option J → 𝓞 (K) := fun j => j.elim ((l : 𝓞 (K)) * D) y
+      refine ideal_transfer (K) _ (x := u x) hx hn Y _ ?_ ?_
+      · intro a div
+        have h := transfer a (by
+          simpa only [Y,Option.elim,D,map_mul,map_natCast,map_sum,map_pow,lift_val] using! div none)
+          (fun j => by
+            rw [pivotalDimension_sum_simples]
+            simpa only [Y,Option.elim,y,map_mul,map_sum,map_natCast,map_intCast,lift_val]
+              using! div (some j))
+        simpa only [D,map_mul,map_sum,map_intCast,map_pow,lift_val] using h
+      rintro (_|j)
+      · exact van
+      exact killed j
     change v ((m : 𝓞 (K)) * D) = 0 at bad
     rw [map_mul,map_intCast] at bad
     exact hd ((units m miss).mul_right_eq_zero.mp bad)
@@ -91,11 +118,31 @@ theorem indicator_protection {A : Type} [CommRing A] [Finite A] (v : 𝓞 (K) �
   exact hi
 
 include hs in
-/-- Ordinary prime tests and all indicator tests use one prime
+theorem indicators_of_rows {V : Set I} {l : ℕ} (h : RowDivisorTest p V l) :
+    IndicatorTest p V l := by
+  intro r zero m eq miss
+  apply h (inductionEntry r) m miss
+  intro a _ div
+  have e := indicator_divisor p hs r zero a (by
+    simpa only [inductionEntry,Int.cast_sum,Int.cast_mul,Int.cast_natCast] using div)
+  rw [eq,mul_comm] at e
+  exact e
+
+include hs in
+theorem indicator_protection {A : Type} [CommRing A] [Finite A] (v : 𝓞 (K) →+* A)
+    {x : I} (hx : v (u x) = 0)
+    (hd : v (∑ i : I, u i^2) ≠ 0) (soc : ∀ a : A, a ≠ 0 → a ∣ v (∑ i : I, u i^2)) :
+    ∀ {l : ℕ}, (∀ m : ℤ, ¬ (l : ℤ) ∣ m → IsUnit (m : A)) →
+      IndicatorTest p {i | v (u i) ≠ 0} l := by
+  intro l units
+  exact indicators_of_rows p hs (row_protection p hs v hx hd soc units)
+
+include hs in
+/-- Ordinary prime tests and the divisor tests use one prime
 in the very same quotient, independent of the orbit. -/
-theorem indicator_joint (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
+theorem row_joint (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
     (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
-    ∃ V l, x ∉ V ∧ JointObstruction p hs V l ∧ IndicatorTest p V l := by
+    ∃ V l, x ∉ V ∧ JointObstruction p hs V l ∧ RowDivisorTest p V l := by
   have missing := fail
   rw [intrinsic_eq_spherical s p hs,squaredNorm_eq_pivotal_sq p hs,← div_pow] at missing
   obtain ⟨A,c,f,v,onto,hx,hd,soc⟩ := reduce (δ) (fun i => pivotalDimension_isIntegral ℂ p i.rep) x
@@ -104,12 +151,21 @@ theorem indicator_joint (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x :
   have hw := reduced_character p hs v hd soc
   have cmp := compression p hs v onto hd soc
   obtain ⟨l,t,uL⟩ := common_prime_with_units hw
-  refine ⟨{i | v (u i) ≠ 0},l,fun h => h hx,?_,indicator_protection p hs v hx hd soc uL⟩
+  refine ⟨{i | v (u i) ≠ 0},l,fun h => h hx,?_,row_protection p hs v hx hd soc uL⟩
   refine ⟨⟨A,c,f,_,hw,cmp,rfl⟩,t,fun i hi n => k.obstruction n hi,k.center p hs,?_,
     fun i hi n => pair_obstruction_of_failure s n i (k.miss hi),
     fun two i hi => even_pair_obstruction s two i (k.miss hi)⟩
   intro i hi j hj
   simpa only [norm_eq C s] using bad_ne_norm s i (k.separates i hi hj)
+
+include hs in
+/-- Ordinary prime tests and all indicator tests use one prime
+in the very same quotient, independent of the orbit. -/
+theorem indicator_joint (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
+    (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
+    ∃ V l, x ∉ V ∧ JointObstruction p hs V l ∧ IndicatorTest p V l := by
+  obtain ⟨V,l,out,joint,rows⟩ := row_joint p hs s x fail
+  exact ⟨V,l,out,joint,indicators_of_rows p hs rows⟩
 
 end Residue
 omit [IsFusionCategory ℂ (Center C)] [Fintype J] in
