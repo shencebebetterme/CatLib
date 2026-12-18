@@ -1,0 +1,30 @@
+# Group-theoretical Frobenius–Schur indicators
+
+Peter Schauenburg, [A Higher Frobenius-Schur Indicator Formula for Group-Theoretical Fusion Categories](https://arxiv.org/abs/1502.02906), with the [2016 erratum](https://doi.org/10.1007/s00220-016-2770-0).
+
+[Reader](Main.lean) · [Axiom checks](../../Tests/GroupTheoreticalIndicators.lean) · [Proofs](../../CatLib/FusionCategory/Pointed/Indicators/)
+
+## Reading the formulas
+
+The group is finite and the categorical formulas are over ℂ. CatLib uses the associator from `(X ⊗ Y) ⊗ Z` to `X ⊗ (Y ⊗ Z)`. Its normalized scalar `ω` is the inverse of the paper's cocycle. The subgroup product is still `ψ`. Thus the paper's πₘ is `(factor ω g m)⁻¹`. For the positive degree `m = l + 1` the induction convention gives the trace of forward rotation on the invariant tensors of the right dual.
+
+| Source | Lean result | Content |
+| --- | --- | --- |
+| §§2–3 | `factor_succ`, `factor_conjugate`, `twisted_regular_sum` | Integer power factors and the character sum weighted by dimensions and twists |
+| Proposition 4.1 | `subgroup_indicator` | Homogeneous sum over all degrees, valid for every bimodule and arbitrary compatible subgroup cochain |
+| Theorem 4.2 | `adapted` | The simple-object sum over a right coset with adapted cocycle and trivial subgroup cochain |
+| (5.1)–(5.2) | `stabilizerAction`, `action_mul`, `beta_cocycle` | The action on the actual fiber and its multiplier. Right multiplication by g⁻¹s⁻¹g returns the left translate to degree g |
+| Theorem 5.1 | `gauged`, `orbit_formula` | The full weight from (5.6) and the orbit reduction with denominator the stabilizer centralizing the coset element |
+| Corollary 5.3 | `trivial_cochain` | Both correction factors in the erratum |
+| Theorem 6.1 | `double_indicator`, `double_label` | The corrected twisted-double indicator for every conjugacy-class and projective-character label |
+| Proposition 6.2 | `Parity.labels`, `Parity.parity` | Bijection of labels and the sign change precisely for outside flux and degree congruent to 2 modulo 4 |
+
+## Proof route
+
+[Morita transport](../../CatLib/FusionCategory/Indicators/Morita.lean) gives a single spherical structure working for all objects and all powers. [Restriction to the unit](../../CatLib/FusionCategory/Center/TranslationMaps.lean) turns maps out of the transported central object into maps commuting with the subgroup actions. Their dimension is the trace of a subgroup average. The twisted regular character sum then leaves just the inverse power of each degree.
+
+For a simple object, `HasDegree M g` selects a nonzero component. The stabilizer character is computed on this component. In `weightedTerm` the test for membership in H suffices because `power_mem` proves membership in the stabilizer. The theorem `direct` uses the left and right actions on the fiber to compute the correction without choosing an adapting cochain. The theorem `gauged` takes the adapting cochains in Theorem 5.1 as inputs.
+
+The double calculation uses the modular indicator formula directly in the center of twisted graded vector spaces. In particular, the summand in `doubleValue` includes the inverse conjugation cochain. Omitting it would give the uncorrected preprint formula.
+
+The general cyclic inflation comparison in Proposition 5.2, the adaptation construction and the numerical examples are outside this reader.

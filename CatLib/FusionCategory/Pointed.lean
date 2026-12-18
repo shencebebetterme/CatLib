@@ -20,6 +20,8 @@ public import CatLib.FusionCategory.Pointed.NormalizerHom
 public import CatLib.FusionCategory.Pointed.InvertibleExtension
 public import CatLib.FusionCategory.Pointed.NormalizerMultiplier
 public import CatLib.FusionCategory.Pointed.DoubleCosetSimples
+public import CatLib.FusionCategory.Pointed.Indicators.StabilizerOrbits
+public import CatLib.FusionCategory.Pointed.Indicators.Parity
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
 
