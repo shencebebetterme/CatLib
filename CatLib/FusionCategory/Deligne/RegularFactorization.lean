@@ -36,18 +36,6 @@ open scoped CategoryTheory.Prod TensorProduct
 open ClosedSimpleClasses
 variable [Fintype (SimpleClass B)] [i.Full] {q : C ⥤ B} [q.Monoidal] [q.Additive] [q.Linear k]
 
-omit [IsAlgClosed k] [Fintype (SimpleClass B)] [FiniteAbelianCategory k M] [FiniteAbelianCategory k N]
-    [LinearModuleCategory A M k] [LinearModuleCategory B N k] [i.Additive] [i.Full] [i.Monoidal]
-    [IsTensorFunctor k i] [q.Monoidal] [q.Additive] [q.Linear k] in
-theorem mixed_orbit (e : Extends i T) {m : M}
-    (u : ∀ X, q.obj X ⊙ₗ (slice T).obj m ≅ T.tensor.obj.obj (X,m)) (Y : A) (X : C) :
-    Nonempty ((i.obj Y ⊗ q.obj X) ⊙ₗ (slice T).obj m ≅ T.tensor.obj.obj (X,Y ⊙ₗ m)) := by
-  obtain ⟨R,_,_,_,comm,t⟩ := e.translate X
-  let v (n : M) : R.obj ((slice T).obj n) ≅ T.tensor.obj.obj (X,n) :=
-    (t (𝟙_ C) n).some ≪≫ (Prod.sectL C n ⋙ T.tensor.obj).mapIso (λ_ X)
-  exact ⟨αₗ _ _ _ ≪≫ (actionLeft N (i.obj Y)).mapIso (u X ≪≫ (v m).symm) ≪≫
-    (comm _ _).some.symm ≪≫ R.mapIso (e.restrict Y m).some ≪≫ v _⟩
-
 omit [Fintype (SimpleClass B)] [FiniteAbelianCategory k M] [FiniteAbelianCategory k N]
     [LinearModuleCategory A M k] [IsAlgClosed k] [i.Additive] [i.Monoidal]
     [IsTensorFunctor k i] [i.Full] [q.Linear k] in

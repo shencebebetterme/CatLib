@@ -101,5 +101,17 @@ theorem Translations.embedding (t : Translations B T)
   rw [F.map_smul]
   exact (q ⋙ F).map_smul c f
 
+omit [IsAlgClosed k] [FiniteAbelianCategory k M] [FiniteAbelianCategory k N]
+    [LinearModuleCategory A M k] [LinearModuleCategory B N k] [i.Additive] [i.Monoidal]
+    [IsTensorFunctor k i] in
+theorem mixed_orbit {q : C ⥤ B} (e : Extends i T) {m : M}
+    (u : ∀ X, q.obj X ⊙ₗ (slice T).obj m ≅ T.tensor.obj.obj (X,m)) (Y : A) (X : C) :
+    Nonempty ((i.obj Y ⊗ q.obj X) ⊙ₗ (slice T).obj m ≅ T.tensor.obj.obj (X,Y ⊙ₗ m)) := by
+  obtain ⟨R,_,_,_,comm,t⟩ := e.translate X
+  let v (n : M) : R.obj ((slice T).obj n) ≅ T.tensor.obj.obj (X,n) :=
+    (t (𝟙_ C) n).some ≪≫ (Prod.sectL C n ⋙ T.tensor.obj).mapIso (λ_ X)
+  exact ⟨αₗ _ _ _ ≪≫ (actionLeft N (i.obj Y)).mapIso (u X ≪≫ (v m).symm) ≪≫
+    (comm _ _).some.symm ≪≫ R.mapIso (e.restrict Y m).some ≪≫ v _⟩
+
 end RelativeSequence
 end CatLib

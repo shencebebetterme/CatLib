@@ -6,8 +6,7 @@ Created: 2026-12-18 12:43:06 +08:00
 module
 
 public import CatLib.FusionCategory.Deligne.FactorProduct
-public import CatLib.TensorCategory.RelativeSequence.BaseChange
-public import CatLib.TensorCategory.Module.InternalHomDuality
+public import CatLib.TensorCategory.Factorization.Regular
 
 /-! # The regular extension associated with an exact factorization -/
 
@@ -26,14 +25,8 @@ open scoped MonoidalLeftAction
 attribute [local instance] regularLinearModuleCategory
 
 theorem regular_transitive (k : Type*) [Field k] {D : Type*} [Category* D] [FiniteTensorCategory k D] :
-    TransitiveAction D D := by
-  intro m hm n
-  let := RingCategory.simpleUnit (C := D) k
-  let := (coevaluation_mono_evaluation_epi m (mᘁ)
-    (fun h => hm ((IsZero.iff_id_eq_zero m).2 h))).2
-  have : Epi (n ◁ ε_ m (mᘁ)) := (tensorLeft n).map_epi _
-  exact ⟨n ⊗ (mᘁ : D),_,𝟙 _,(α_ n (mᘁ : D) m).hom ≫ n ◁ ε_ m (mᘁ) ≫ (ρ_ n).hom,
-    inferInstance,by infer_instance⟩
+    TransitiveAction D D :=
+  FiniteFactorization.regular_transitive k
 
 variable (h : S.ExactFactorization T)
 
