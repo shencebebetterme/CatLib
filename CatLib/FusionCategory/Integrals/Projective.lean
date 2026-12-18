@@ -59,8 +59,8 @@ theorem integrated_vector :
   exact id_nonzero _ hz
 
 /-- Morphisms that vanish in the stable category. -/
-def ThroughProjective {V W : C} (f : V ⟶ W) : Prop :=
-  ∃ (P : C) (_ : Projective P) (i : V ⟶ P) (j : P ⟶ W), i ≫ j = f
+def ThroughProjective {E : Type*} [Category* E] {V W : E} (f : V ⟶ W) : Prop :=
+  ∃ (P : E) (_ : Projective P) (i : V ⟶ P) (j : P ⟶ W), i ≫ j = f
 
 include d in
 theorem through_iff {X : C} (f : 𝟙_ C ⟶ X) :

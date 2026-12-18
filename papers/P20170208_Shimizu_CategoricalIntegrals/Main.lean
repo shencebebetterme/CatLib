@@ -6,7 +6,7 @@ Created: 2026-12-18 16:50:01 +08:00
 module
 
 public import CatLib.FusionCategory.Integrals.ModularLaws
-public import CatLib.FusionCategory.Integrals.Projective
+public import CatLib.FusionCategory.Integrals.ProjectiveCenter
 public import CatLib.HopfAlgebra.Indicators.Comparison
 
 /-! # Integrals for finite tensor categories
@@ -60,7 +60,7 @@ open CatLib FusionCenter Integrals
 #check augmentation_of_semisimple
 #check maschke
 
--- Section 5. The integration functor and Theorem 5.5.
+-- Section 5. The integration functor and Theorems 5.5 and 5.7.
 #check transformEquiv
 #check transformEquiv_apply
 #check contraction
@@ -73,6 +73,12 @@ open CatLib FusionCenter Integrals
 #check ThroughProjective
 #check through_iff
 #check projective_iff
+
+#check stable_iff
+#check actionMap_apply
+#check centralElements
+#check centralElements_apply
+#check projective_center_iff
 
 -- Section 6. Sweedler powers, indicators and Theorem 6.3.
 #check HopfIndicator.power
