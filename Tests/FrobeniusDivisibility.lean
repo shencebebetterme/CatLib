@@ -1512,6 +1512,9 @@ end
 #print axioms Tower.four_test_of_failure
 #print axioms Tower.half_global_of_selfDual
 #print axioms Tower.FourTest.product
+#print axioms Tower.third_moment_zero
+#print axioms Tower.fourth_roots_of_no_cubic
+#print axioms Tower.of_four_twists
 #print axioms selfDual_generator_test_iff
 #print axioms divisibility_of_stable_orbits
 #print axioms boundedDiagonal_of_nilpotent

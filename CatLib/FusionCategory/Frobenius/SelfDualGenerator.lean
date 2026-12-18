@@ -6,7 +6,7 @@ Created: 2026-12-18 22:30:36 +08:00
 module
 
 public import CatLib.FusionCategory.Frobenius.SelfDualReduction
-public import CatLib.FusionCategory.Frobenius.FourTwistParity
+public import CatLib.FusionCategory.Frobenius.FourTwistCubic
 
 /-! # The residual self-dual generator problem
 
@@ -32,7 +32,10 @@ def SelfDualGeneratorTest : Prop :=
     (p : PivotalStructure C) (hs : p.IsSpherical) (x : SimpleClass C), IsTensorGenerator x.rep →
     Nonempty (x.rep ≅ x.repᘁ) →
     (Nat.card (fusionUniversalGradingGroup ℂ C) = 1 ∨ Nat.card (fusionUniversalGradingGroup ℂ C) = 2) →
-    4 ≤ (spectrum p hs x).card → FourTest p hs x → CenterCase p hs x
+    4 ≤ (spectrum p hs x).card → FourTest p hs x →
+    (IsWeaklyIntegralFusion (C := C) ℂ → Nat.card (fusionUniversalGradingGroup ℂ C) = 2 →
+      (spectrum p hs x).card = 4 → ∀ z ∈ spectrum p hs x, z ^ 4 = 1) →
+    CenterCase p hs x
 
 theorem divisibility_of_selfDual_generator_test (test : SelfDualGeneratorTest)
     (C : Type*) [Category* C] [FusionCategory ℂ C] : Divisibility C := by
@@ -60,12 +63,13 @@ theorem divisibility_of_selfDual_generator_test (test : SelfDualGeneratorTest)
     rw [intrinsic_eq_spherical _ _ hp,squaredNorm_eq_pivotal_sq _ hp,← div_pow]
     exact h.pow 2
   exact fail (test A _ hp x gen ⟨e⟩ card twists (four_test_of_failure _ hp x e missing)
+    (fun weak two count => roots_of_four _ hp x e gen weak two count missing)
     degree br rank nil n hn pair V obs center mixed different)
 
 theorem selfDual_generator_test_iff : SelfDualGeneratorTest ↔
     ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], Divisibility C := by
   refine ⟨fun h C _ _ => divisibility_of_selfDual_generator_test h C,?_⟩
-  intro all C _ _ _ _ _ p hs x gen _ _ _ _
+  intro all C _ _ _ _ _ p hs x gen _ _ _ _ _
   exact (center_generator_test_iff.mpr all) C p hs x gen
 
 end CatLib.Frobenius
