@@ -35,20 +35,18 @@ def mass (U : Set ι) := ∑ i ∈ univ.filter (· ∈ U), d i ^ 2
 variable {B d} {M : ι → ι → ι → K} (w : Weights B d M) (hu : B.IsUnital)
 include w hu
 
-theorem equal_mass (cl : B.IsClosedSupport S) {x y : ι} (h : y ∈ orbit B S x) :
-    mass d (orbit B (B.adjointSupport S) x) = mass d (orbit B (B.adjointSupport S) y) := by
-  obtain ⟨a,ha,xy⟩ := h
-  let U := orbit B (B.adjointSupport S) x
-  let V := orbit B (B.adjointSupport S) y
+omit hu in
+theorem transport_mass (a : ι) (U V : Set ι)
+    (pairs : ∀ i j, B.Occurs a i j → (i ∈ U ↔ j ∈ V)) :
+    mass d U = mass d V := by
   have split (i j : ι) :
       (if i ∈ U then M a i j * d j * d i else 0) =
       (if j ∈ V then M a i j * d i * d j else 0) := by
     by_cases z : M a i j = 0
     · simp [z]
-    have e : i ∈ U ↔ j ∈ V := translate B hu cl ha xy (w.support a i j z)
+    have e : i ∈ U ↔ j ∈ V := pairs i j (w.support a i j z)
     rw [e,mul_right_comm]
   apply mul_left_cancel₀ (w.nonzero a)
-  change d a * mass d U = d a * mass d V
   simp only [mass,sum_filter,mul_sum]
   calc
     _ = ∑ i, ∑ j, if i ∈ U then M a i j * d j * d i else 0 := by
@@ -66,6 +64,36 @@ theorem equal_mass (cl : B.IsClosedSupport S) {x y : ι} (h : y ∈ orbit B S x)
       by_cases m : j ∈ V
       · simp only [m,ite_true,← sum_mul,w.col]; ring
       simp [m]
+
+theorem equal_mass (cl : B.IsClosedSupport S) {x y : ι} (h : y ∈ orbit B S x) :
+    mass d (orbit B (B.adjointSupport S) x) = mass d (orbit B (B.adjointSupport S) y) := by
+  obtain ⟨a,ha,xy⟩ := h
+  exact transport_mass w a _ _ fun _ _ => translate B hu cl ha xy
+
+omit hu in
+/-- The orbit of x has the mass of S whenever S contains x times its dual.
+Left multiplication by the dual of x transports S to the dual orbit. -/
+theorem local_mass (dual : ∀ i, d (B.dual i) = d i) (cl : B.IsClosedSupport S) (x : ι)
+    (contains : ∀ a, B.Occurs x (B.dual x) a → a ∈ S) :
+    mass d S = mass d (orbit B S x) := by
+  let V := {j | B.dual j ∈ orbit B S x}
+  have h : mass d S = mass d V := by
+    apply transport_mass w (B.dual x)
+    intro i j ij
+    have e := (B.occurs_dual _ _ _).mpr ij
+    rw [B.dual_involutive] at e
+    constructor
+    · exact fun hi => ⟨_,cl.dual hi,e⟩
+    rintro ⟨a,ha,ea⟩
+    have r := (B.occurs_right_dual _ _ _).mp e
+    obtain ⟨b,hb,h⟩ := (B.occurs_assoc a x (B.dual x) (B.dual i)).mp ⟨_,ea,r⟩
+    simpa only [B.dual_involutive i] using cl.dual (cl.mul ha (contains b hb) h)
+  rw [h]
+  refine sum_equiv B.dual_involutive.toPerm ?_ ?_
+  · intro i
+    simp [V]
+  · intro i _
+    exact congrArg (· ^ 2) (dual i).symm
 
 /-- Refinement by the adjoint partitions an orbit into equally weighted pieces. -/
 theorem refine_mass (cl : B.IsClosedSupport S) (x : ι) :
