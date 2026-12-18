@@ -6,6 +6,7 @@ Created: 2026-12-19 04:52:03 +08:00
 module
 
 public import CatLib.NumberTheory.SmallHouse.PrimePower
+public import CatLib.NumberTheory.SmallHouse.Seventeen
 public import CatLib.NumberTheory.SmallHouse.Maximum
 
 /-! # A common explicit conductor and finiteness above two -/
@@ -18,13 +19,13 @@ open scoped Classical
 set_option maxHeartbeats 900000
 set_option backward.isDefEq.respectTransparency false
 
-/-- An initial conductor bound, before treating primes from 5 through 71. -/
-def modulus : ℕ := 8*9*5*7*11*13*17*19*23*29*31*37*41*43*47*53*59*61*67*71
+/-- A conductor bound before treating primes from 5 through 13. -/
+def modulus : ℕ := 8*9*5*7*11*13
 
 theorem modulus_pos : 0 < modulus := by decide
 
-private theorem small_prime_dvd {p : ℕ} (hp : p.Prime) (lt : p < 73) : p ∣ modulus := by
-  have all : ∀ p : Fin 73, p.val.Prime → p.val ∣ modulus := by decide +kernel
+private theorem small_prime_dvd {p : ℕ} (hp : p.Prime) (lt : p < 17) : p ∣ modulus := by
+  have all : ∀ p : Fin 17, p.val.Prime → p.val ∣ modulus := by decide +kernel
   exact all ⟨p,lt⟩ hp
 
 variable {x : ℂ} {n : ℕ}
@@ -36,7 +37,7 @@ theorem Small.minimal_dvd (small : Small x) (h5 : x^2 ≠ 5) (hn : 0 < n) (hx : 
   by_cases hd : p ∣ n
   swap
   · simp [Nat.factorization_eq_zero_of_not_dvd hd]
-  have lt : p < 73 := by
+  have lt : p < 17 := by
     by_contra! large
     obtain ⟨a,e⟩ := hd
     rw [Nat.mul_comm] at e

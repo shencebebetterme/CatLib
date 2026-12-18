@@ -125,31 +125,23 @@ theorem Small.repeated (small : Small x) (h5 : x^2 ≠ 5) (hm : 0 < m)
   obtain ⟨σ,h⟩ := layer_map hm prime.pos hw.pow_eq_one ha (cop.coprime_dvd_left hd) (by simp [Nat.ModEq])
   exact ⟨σ,by rw [e,h,pow_add,pow_one,pow_mul,mul_comm w]⟩
 
+theorem fresh_cover (hm : 0 < m) (prime : p.Prime) (hd : ¬ p ∣ m)
+    (hw : IsPrimitiveRoot w p) (ha : ∀ i, a i ∈ R m) (e : x = eval w a)
+    (k : ℕ) (hk : k < p) (ok : k ≠ 0) : ∃ σ : Aut, σ x = eval (w^k) a := by
+  let t := Nat.chineseRemainder (prime.coprime_iff_not_dvd.mpr hd) k 1
+  have cop : p.Coprime t.val := prime.coprime_iff_not_dvd.mpr fun h =>
+    ok (Nat.eq_zero_of_dvd_of_lt (Nat.modEq_zero_iff_dvd.mp
+      (t.property.1.symm.trans (Nat.modEq_zero_iff_dvd.mpr h))) hk)
+  have top : w^(m*p) = 1 := by rw [Nat.mul_comm,pow_mul,hw.pow_eq_one,one_pow]
+  obtain ⟨σ,h⟩ := layer_map hm prime.pos top ha cop t.property.2
+  exact ⟨σ,by rw [e,h,pow_eq_pow_of_modEq t.property.1 hw.pow_eq_one]⟩
+
 theorem Small.fresh (small : Small x) (hm : 0 < m) (prime : p.Prime)
     (hp : 10 ≤ p) (hd : ¬ p ∣ m) (hw : IsPrimitiveRoot w p)
     (ha : ∀ i, a i ∈ R m) (e : x = eval w a) (card : (supportOf a).card ≤ 3) : x ∈ R m := by
   apply small.descend hm prime (by omega) hw (one_pow _) ha card 1 (by simpa using e)
   intro k hk ok
-  let t := Nat.chineseRemainder (prime.coprime_iff_not_dvd.mpr hd) k 1
-  have cop : p.Coprime t.val := prime.coprime_iff_not_dvd.mpr fun h =>
-    ok hp (Nat.eq_zero_of_dvd_of_lt (Nat.modEq_zero_iff_dvd.mp
-      (t.property.1.symm.trans (Nat.modEq_zero_iff_dvd.mpr h))) hk)
-  have top : w^(m*p) = 1 := by rw [Nat.mul_comm,pow_mul,hw.pow_eq_one,one_pow]
-  obtain ⟨σ,h⟩ := layer_map hm prime.pos top ha cop t.property.2
-  exact ⟨σ,by rw [e,h,mul_one,pow_eq_pow_of_modEq t.property.1 hw.pow_eq_one]⟩
-
-theorem Small.large_prime (small : Small x) (h5 : x^2 ≠ 5) (hm : 0 < m)
-    (prime : p.Prime) (hp : 73 ≤ p) (hx : x ∈ R (m*p)) : x ∈ R m := by
-  by_cases hd : p ∣ m
-  · exact small.repeated h5 hm prime (by omega) hd hx
-  obtain ⟨A⟩ := sample (Nat.mul_pos hm prime.pos)
-  obtain ⟨w,a,hw,ha,e,le,lt⟩ := A.few hm prime hd hx (small.mass h5 A hx)
-  apply small.fresh hm prime (by omega) hd hw ha e
-  have pp : (73:ℝ) ≤ p := by exact_mod_cast hp
-  by_contra! h
-  have l : (4:ℝ) ≤ (supportOf a).card := by exact_mod_cast h
-  have r : ((supportOf a).card:ℝ) ≤ 7 := by exact_mod_cast le
-  nlinarith [mul_nonneg (sub_nonneg.mpr l)
-    (by linarith : (0:ℝ) ≤ p - 4 - (supportOf a).card)]
+  rw [mul_one]
+  exact fresh_cover hm prime hd hw ha e k hk (ok hp)
 
 end CatLib.CyclotomicMean

@@ -6,6 +6,7 @@ Created: 2026-12-19 04:40:07 +08:00
 module
 
 import CatLib.FusionCategory.Dimension.GraphIndex
+import CatLib.NumberTheory.SmallHouse.TwoRoots
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -46,6 +47,8 @@ open CatLib CatLib.CyclotomicMean
 #print axioms log_upper
 #print axioms trace_upper
 #print axioms Sample.small_mass
+#print axioms Sample.torsion_of_mass_lt
+#print axioms Sample.two_roots
 
 -- Sections 5 and 6. Prime layers and the length estimate.
 #print axioms Sample.repeated
@@ -59,6 +62,10 @@ open CatLib CatLib.CyclotomicMean
 #print axioms real_coeff
 #print axioms three_terms
 #print axioms Sample.few
+#print axioms Sample.distance_formula
+#print axioms Sample.large_support
+#print axioms Harmonic.Modes.four_impossible
+#print axioms Harmonic.Modes.five_impossible
 #print axioms Small.large_prime
 #print axioms Small.repeated
 #print axioms Small.eight
