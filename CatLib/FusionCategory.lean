@@ -16,6 +16,7 @@ public import CatLib.FusionCategory.Braid.Metaplectic
 public import CatLib.FusionCategory.Braid.NeutralCenter
 public import CatLib.FusionCategory.Braid.SmallDimension
 public import CatLib.FusionCategory.Braid.Two
+public import CatLib.FusionCategory.Braid.WeaklyGroupTheoretical
 public import CatLib.FusionCategory.Equivariant.Dimension
 public import CatLib.FusionCategory.FibonacciAction
 public import CatLib.FusionCategory.GeneratorInterchange.Extension
