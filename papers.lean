@@ -91,6 +91,7 @@ public import papers.P2011_Gurski_LoopSpacesAndCoherence.Main
 public import papers.P2011_McCurdy_GraphicalTannakaDuality.Main
 public import papers.P2011_Schappi_FormalTannakaDuality.Main
 public import papers.P20111008_Natale_FaithfulSimpleObjects.Main
+public import papers.P20111214_Bruguieres_Natale_CentralSequences.Main
 public import papers.P2012_Barrett_Meusburger_Schaumann_GrayCategoriesWithDuals.Main
 public import papers.P2012_Dong_Lin_Ng_CongruenceProperty.Main
 public import papers.P2012_LopezFranco_TensorProducts.Main

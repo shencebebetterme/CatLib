@@ -1,0 +1,72 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 13:29:09 +08:00
+-/
+module
+
+public import CatLib.TensorCategory.ExactSequence.Centrality.Prime
+
+/-! # Central Exact Sequences of Tensor Categories, Equivariantization and Applications
+
+Alain Bruguières and Sonia Natale,
+[arXiv:1112.3135v1](https://arxiv.org/abs/1112.3135v1).
+-/
+
+open CatLib
+
+-- Section 2. The full lift of the kernel to the center.
+#check RelativeCenter.Central
+#check RelativeCenter.kernel_full
+#check RelativeCenter.kernel_surjective
+#check RelativeCenter.normal_push_iff
+#check RelativeCenter.central_iff
+
+-- Lemma 3.1. Evaluate the two Hopf operators and restrict to free algebras.
+#check Bimonad.Cocommutative
+#check Bimonad.Cocommutative.balanced
+#check Bimonad.of_free
+#check RelativeCenter.left_operator
+#check RelativeCenter.right_operator
+#check RelativeCenter.balanced_iff
+#check RelativeCenter.cocommutative_iff_projections
+
+-- Sections 3 and 5. Centrality and the normal Hopf monad.
+#check RelativeCenter.liftAdjunction
+#check RelativeCenter.liftRight
+#check RelativeCenter.central_iff_cocommutative
+
+-- Theorems 3.5 and 3.6 in the finite group case.
+#check TensorExactSequence.flip_map
+#check TensorExactSequence.lifts_flip
+#check KernelOrbit
+#check KernelOrbit.regular
+#check KernelOrbit.exists_of_normal
+#check KernelOrbit.translate_mon
+#check KernelOrbit.action
+#check KernelOrbit.evaluations_iso
+#check KernelOrbit.galois
+#check KernelOrbit.split
+#check GaloisAlgebra.separable
+#check TensorFunctor.equivalence_of_separable
+#check TensorFunctor.perfect_of_separable
+#check TensorFunctor.Descent
+#check TensorFunctor.descent_of_galois
+#check TensorFunctor.recognition
+#check TensorFunctor.Equivariant.swap
+#check TensorFunctor.CanSwap.of_iso
+#check TensorFunctor.central_of_swap
+#check TensorFunctor.Equivariantization
+#check TensorFunctor.Equivariantization.adjoints
+#check TensorFunctor.central_iff_equivariantization
+#check TensorFunctor.equivariantization_iff
+
+-- Proposition 4.1 and the two small index theorems.
+#check RelativeCenter.central_of_braided
+#check TensorFunctor.pushed_simple
+#check TensorFunctor.central_of_gap
+#check TensorFunctor.Realized.card
+#check TensorFunctor.cyclic_of_gap
+#check TensorFunctor.equivariantization_two
+#check TensorFunctor.prime_gap
+#check TensorFunctor.equivariantization_prime

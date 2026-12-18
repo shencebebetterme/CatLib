@@ -1,0 +1,72 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 13:29:11 +08:00
+-/
+module
+
+import CatLib.TensorCategory.ExactSequence.Centrality.Prime
+
+/-! # Central Exact Sequences of Tensor Categories, Equivariantization and Applications
+
+Alain Bruguières and Sonia Natale,
+[arXiv:1112.3135v1](https://arxiv.org/abs/1112.3135v1).
+-/
+
+open CatLib
+
+-- Section 2. The full lift of the kernel to the center.
+#print axioms RelativeCenter.Central
+#print axioms RelativeCenter.kernel_full
+#print axioms RelativeCenter.kernel_surjective
+#print axioms RelativeCenter.normal_push_iff
+#print axioms RelativeCenter.central_iff
+
+-- Lemma 3.1. Evaluate the two Hopf operators and restrict to free algebras.
+#print axioms Bimonad.Cocommutative
+#print axioms Bimonad.Cocommutative.balanced
+#print axioms Bimonad.of_free
+#print axioms RelativeCenter.left_operator
+#print axioms RelativeCenter.right_operator
+#print axioms RelativeCenter.balanced_iff
+#print axioms RelativeCenter.cocommutative_iff_projections
+
+-- Sections 3 and 5. Centrality and the normal Hopf monad.
+#print axioms RelativeCenter.liftAdjunction
+#print axioms RelativeCenter.liftRight
+#print axioms RelativeCenter.central_iff_cocommutative
+
+-- Theorems 3.5 and 3.6 in the finite group case.
+#print axioms TensorExactSequence.flip_map
+#print axioms TensorExactSequence.lifts_flip
+#print axioms KernelOrbit
+#print axioms KernelOrbit.regular
+#print axioms KernelOrbit.exists_of_normal
+#print axioms KernelOrbit.translate_mon
+#print axioms KernelOrbit.action
+#print axioms KernelOrbit.evaluations_iso
+#print axioms KernelOrbit.galois
+#print axioms KernelOrbit.split
+#print axioms GaloisAlgebra.separable
+#print axioms TensorFunctor.equivalence_of_separable
+#print axioms TensorFunctor.perfect_of_separable
+#print axioms TensorFunctor.Descent
+#print axioms TensorFunctor.descent_of_galois
+#print axioms TensorFunctor.recognition
+#print axioms TensorFunctor.Equivariant.swap
+#print axioms TensorFunctor.CanSwap.of_iso
+#print axioms TensorFunctor.central_of_swap
+#print axioms TensorFunctor.Equivariantization
+#print axioms TensorFunctor.Equivariantization.adjoints
+#print axioms TensorFunctor.central_iff_equivariantization
+#print axioms TensorFunctor.equivariantization_iff
+
+-- Proposition 4.1 and the two small index theorems.
+#print axioms RelativeCenter.central_of_braided
+#print axioms TensorFunctor.pushed_simple
+#print axioms TensorFunctor.central_of_gap
+#print axioms TensorFunctor.Realized.card
+#print axioms TensorFunctor.cyclic_of_gap
+#print axioms TensorFunctor.equivariantization_two
+#print axioms TensorFunctor.prime_gap
+#print axioms TensorFunctor.equivariantization_prime
