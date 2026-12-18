@@ -37,6 +37,8 @@ public import CatLib.TensorCategory.Ribbon.RibbonStructures
 public import CatLib.TensorCategory.Ribbon.SimpleDimension
 public import CatLib.TensorCategory.Pivotal.TraceIdentities
 public import CatLib.TensorCategory.Pivotal.Character
+public import CatLib.TensorCategory.Pivotal.Cover.Lift
+public import CatLib.TensorCategory.Pivotal.Cover.Scaling
 public import CatLib.TensorCategory.Recoupling.HomCoordinates
 public import CatLib.TensorCategory.Ribbon.SMatrix
 public import CatLib.CategoryTheory.Abelian.ModuleEilenbergWatts

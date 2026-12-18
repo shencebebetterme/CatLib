@@ -1,0 +1,81 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 15:36:49 +08:00
+-/
+module
+
+public import CatLib.FusionCategory.Indicators.AdjointTransport
+
+/-! # The pivotal cover and Frobenius-Schur indicators
+
+Kenichi Shimizu, [arXiv:1309.4539v4](https://arxiv.org/abs/1309.4539v4).
+-/
+
+open CatLib FusionCenter PivotalPair
+
+-- Section 3. Duality comparisons.
+#check Frobenius.PivotalTransport.doubleComparison
+#check comparison_natural
+#check rightMate
+#check rightMate_eq
+#check leftMate
+#check leftMate_eq
+
+-- Theorems 4.2 and 4.3.
+#check PivotalPair
+#check PivotalPair.forget
+#check forgetMonoidal
+#check PivotalPair.rigid
+#check pivotal
+#check pivotal_dim
+#check Preserves
+#check Over.functor
+#check Over.forget_eq
+#check Over.preserves_iff
+#check liftOver
+#check universal
+
+-- Functoriality on tensor functors, Corollary 4.7 and Theorem 4.10.
+#check PivotalPair.image
+#check PivotalPair.map
+#check map_preserves
+#check map_equivalence
+#check coinduce
+#check coinduceEquiv
+#check PivotalPair.liftRight
+#check induce
+#check induceEquiv
+#check PivotalPair.liftLeft
+
+-- Definition 5.1 and formulas (5.1) to (5.3).
+#check rotate
+#check rotate_pairings
+#check step
+#check positive
+#check closure_dual
+#check indicator
+#check indicator_iso
+#check indicator_dual
+#check indicator_scale
+#check step_pivotal
+
+-- Theorems 5.2, 5.3 and 5.6.
+#check rotate_map
+#check word_append
+#check step_map
+#check positive_map
+#check indicator_map
+#check traceInvariant
+#check independent
+#check traceInvariant_map
+
+-- Section 6. Theorems 6.1, 6.2 and the pivotal case of 6.7.
+#check PivotalPair.adjoint
+#check finiteAdjoint
+#check coinduce_unit
+#check adjoint_pivotal
+#check forgetSquare
+#check adjointIso
+#check adjoint_indicator
+#check adjoint_period

@@ -5,6 +5,7 @@ Created: 2026-12-10 17:46:42 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Indicators.AdjointTransport
 public import CatLib.FusionCategory.Indicators.GeneralizedWindingTrace
 public import CatLib.FusionCategory.Indicators.HigherIndicator
 public import CatLib.FusionCategory.Indicators.TwistLevelField
