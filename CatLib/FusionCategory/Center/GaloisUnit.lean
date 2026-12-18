@@ -6,6 +6,7 @@ Created: 2026-12-07 21:19:02 +08:00
 module
 
 public import CatLib.FusionCategory.Center.GaloisColumns
+public import CatLib.FusionCategory.Center.DualCodegreeColumns
 public import CatLib.FusionCategory.Dimension.PositiveCharacter
 public import CatLib.FusionCategory.Grothendieck.SimpleMultiplicity
 
@@ -70,24 +71,31 @@ variable [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
 
 /-- A Galois automorphism fixing the global Frobenius–Perron dimension has
 a central lift of the unit that realizes its conjugate pivotal character. -/
-theorem exists_galois_unit (p : PivotalStructure C) (hs : p.IsSpherical)
-    (sd : SelfDualSimples C) (σ : ℂ ≃+* ℂ)
+theorem exists_galois_unit_of_fixed_fp (p : PivotalStructure C) (hs : p.IsSpherical)
+    (σ : ℂ ≃+* ℂ)
     (fixD : σ (fusionGlobalFPDim (C := C) ℂ : ℂ) = (fusionGlobalFPDim (C := C) ℂ : ℂ)) :
     ∃ b : ↥(inducedUnitSupport (C := C)), ∃ e : b.1.rep.1 ≅ 𝟙_ C,
       ∀ X : C, transfer p X b.1.rep e.hom = σ (pivotalDimension ℂ p X) • e.hom := by
+  let := FusionCategory.ofExisting ℂ C
   obtain ⟨χ, pos⟩ := exists_positive_grothendieck_character (C := C)
   let ψ := Complex.ofRealHom.comp χ
-  have cd : codegree ψ = (fusionGlobalFPDim (C := C) ℂ : ℂ) := by
+  have cd : dualCodegree ψ = (fusionGlobalFPDim (C := C) ℂ : ℂ) := by
     rw [ModularDimension.globalFPDim_of_character χ pos]
-    simp [ψ,codegree]
-  have nz : codegree ψ ≠ 0 := by
-    have h := (codegree_positive ψ (fun i => congrArg ψ (GrothendieckRing.of_iso (sd i).some.symm))).1
-    exact fun z => h.ne' (congrArg Complex.re z)
-  obtain ⟨b, ⟨f, nf, val⟩, col⟩ := exists_galois_column p hs sd σ
+    simp [dualCodegree,ψ,ModularDimension.character_rightDual χ pos,pow_two]
+  have nz : dualCodegree ψ ≠ 0 := fun z => (dualCodegree_positive ψ).ne' (congrArg Complex.re z)
+  obtain ⟨b, ⟨f, nf, val⟩, col⟩ := exists_galois_dualCodegree_column p hs σ
   have one := col ψ
   rw [← cd] at fixD
   rw [fixD, div_self nz] at one
   let := functional_iso_of_positive_dimension_one χ pos (Complex.ofReal_injective one) nf
   exact ⟨b, asIso f, fun X => by simpa using val X⟩
+
+theorem exists_galois_unit (p : PivotalStructure C) (hs : p.IsSpherical)
+    (sd : SelfDualSimples C) (σ : ℂ ≃+* ℂ)
+    (fixD : σ (fusionGlobalFPDim (C := C) ℂ : ℂ) = (fusionGlobalFPDim (C := C) ℂ : ℂ)) :
+    ∃ b : ↥(inducedUnitSupport (C := C)), ∃ e : b.1.rep.1 ≅ 𝟙_ C,
+      ∀ X : C, transfer p X b.1.rep e.hom = σ (pivotalDimension ℂ p X) • e.hom := by
+  have _ := sd
+  exact exists_galois_unit_of_fixed_fp p hs σ fixD
 
 end CatLib.InducedUnit

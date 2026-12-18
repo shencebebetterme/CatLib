@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Frobenius.CrossObstruction
 public import CatLib.FusionCategory.Frobenius.SixOrbit
 public import CatLib.FusionCategory.Frobenius.SixMixing
+public import CatLib.FusionCategory.Frobenius.StageField
 public import CatLib.FusionCategory.Frobenius.ActorRestrictions
 public import CatLib.FusionCategory.Frobenius.CubicExclusion
 public import CatLib.FusionCategory.Frobenius.ActorSupport
@@ -18,7 +19,10 @@ public import CatLib.FusionCategory.Frobenius.WitnessGenerator
 /-! # Reducing Theorem 1.1 to generators with simultaneous orbit constraints
 
 The combined Fibonacci and cubic reduction forces at least six
-rationally independent dimensions in every orbit. On orbits with
+rationally independent dimensions in every orbit. Either one automorphism
+recovers all FP squares and the missing labels generate a proper ideal
+in the FP dimension order, or every orbit has room for both sets of
+conjugate characters and the rank is at least twenty-four. On orbits with
 full span a nonzero minor gives finitely many candidate primes.
 One prime and support must work simultaneously for all such orbits,
 the projected rows and the center. The Fibonacci involution pairs
@@ -75,6 +79,7 @@ def CrossGeneratorTest : Prop :=
     (∀ n, 6 * orbitCount C n ≤ Fintype.card (SimpleClass C)) →
     ∀ V l, x ∉ V → V ⊆ bad C x → JointObstruction p hs V l →
     DeligneExchange.PairedTest V l → OrbitDegree.Restrictions V → OrbitDegree.ActorMinors V l →
+    OrbitDegree.PerronObstruction V →
     (∀ n u, u ∉ V → (PrimeOrbit.survivors V n u).card ≤ 4 →
       DeligneExchange.FibonacciLoop.DistinctColumns V n u →
       ∃ b ∈ (fusionBasedRingData (C := C) ℂ).upperCentralSeries (n+1),
@@ -118,6 +123,7 @@ theorem fibonacciTest_of_cross (test : CrossGeneratorTest) : DeligneExchange.Fib
     (DeligneExchange.paired_test p hs span joint.prime loop)
     (OrbitDegree.restrictions p hs loop motion k joint.prime)
     (OrbitDegree.actor_minors p hs motion two joint.prime k res)
+    (OrbitDegree.perron_obstruction p hs k two span)
     (fun _ _ miss size distinct => loop.repeated_of_distinct joint.prime miss distinct size) (by
       intro n u miss full
       obtain ⟨m,ne,cert⟩ := PrimeOrbit.full_span_minor p hs n u full

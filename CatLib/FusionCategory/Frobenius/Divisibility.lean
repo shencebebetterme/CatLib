@@ -154,6 +154,16 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   by `Tower.OrbitDegree.of_small_six` and `Tower.OrbitDegree.of_binary_six`.
   All crossing actors face a simultaneous determinant divisibility test
   at the same prime by `Tower.OrbitDegree.actor_minors`.
+  A single orbit smaller than the sum of the two character field degrees
+  makes Theorem 1.1 equivalent for every simple to FP divisibility by
+  `Tower.OrbitDegree.iff_fp_of_short`. In the generator test absence of a
+  common positive conjugate forces at least twelve labels in each
+  orbit and rank at least twenty-four, by
+  `Tower.OrbitDegree.perron_obstruction`.
+  By `Tower.OrbitDegree.orbit_degree_global`, the dimension of the
+  rational span is the degree of the global FP dimension at every
+  positive stage. One orbit of size below twice that degree suffices
+  for FP equivalence by `Tower.OrbitDegree.iff_fp_of_below_double`.
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections
