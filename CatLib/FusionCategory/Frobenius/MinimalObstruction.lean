@@ -7,6 +7,8 @@ module
 
 public import CatLib.FusionCategory.Frobenius.SurvivingEdges
 public import CatLib.FusionCategory.Frobenius.DegreeTwoGenerator
+public import CatLib.FusionCategory.Frobenius.OrbitChannels
+public import CatLib.FusionCategory.Frobenius.PowerRelations
 
 /-! # Minimal spherical obstructions
 
@@ -69,22 +71,28 @@ structure MinimalObstruction (p : PivotalStructure C) (hs : p.IsSpherical)
   nonnilpotent : ∀ i ∉ V, ¬ NilpotentSide i.rep
   nonbraided : ¬ Nonempty (BraidedCategory C)
   stageRank : ∀ n, 4 ≤ (univ.filter (· ∈ piece C n (fusionUnitClass ℂ))).card
+  channels : Nat.card (fusionUniversalGradingGroup ℂ C) = 2 →
+    ∀ i ∉ V, Nonempty (i.rep ≅ i.repᘁ) →
+      ((∀ z ∈ spectrum p hs i, z^4 = 1) ∧ IsIntegralFusion (C := C) ℂ ∧ FourthChannels p hs i) ∨
+      (6 ≤ (spectrum p hs i).card ∧ PairedGram i V 6)
 
 theorem minimal_of_failure (p : PivotalStructure C) (hs : p.IsSpherical)
     (ih : Smaller (Fintype.card I)) (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
     (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
     ∃ V l, x ∉ V ∧ MinimalObstruction p hs V l := by
   obtain ⟨V,l,out,joint,miss⟩ := joint_failures p hs s x fail
-  refine ⟨V,l,out,joint,fun i hi => ?_,fun i hi nil => ?_,fun br => ?_,fun n => ?_⟩
-  · exact Classical.byContradiction fun ng => miss i hi (of_smaller p hs ih i ng s)
+  have gen (i : I) (hi : i ∉ V) : IsTensorGenerator i.rep :=
+    Classical.byContradiction fun ng => miss i hi (of_smaller p hs ih i ng s)
+  refine ⟨V,l,out,joint,gen,fun i hi nil => ?_,fun br => ?_,fun n => ?_,?_⟩
   · apply miss i hi
     rw [sq,mul_div_assoc]
     exact (IntrinsicSphericalization.intrinsicDimension_isIntegral s).mul
       (global_div_norm_of_nilpotent_side i.rep nil s (s i))
   · let := br.some
     exact fail (divisibility_of_braided C s x.rep (s x))
-  by_contra! small
-  exact fail (divisibility_of_stage_le_three (C := C) (n := n) (by omega) s x.rep (s x))
+  · by_contra! small
+    exact fail (divisibility_of_stage_le_three (C := C) (n := n) (by omega) s x.rep (s x))
+  exact fun two i hi sd => channel_alternatives p hs s i sd.some (gen i hi) two joint.center hi (miss i hi)
 
 
 namespace MinimalObstruction
@@ -124,6 +132,26 @@ theorem pair_positive (nt : Nat.card (fusionUniversalGradingGroup ℂ C) ≠ 1)
   rw [one i hi vi,one j hj vj] at occ
   exact Nat.pos_of_ne_zero (Nat.cast_ne_zero.mp ((Perron.occurs ..).mp occ :
     Perron.N a y y ≠ 0))
+
+/-- Any two power relations on excluded self-dual labels can force a
+large spectrum inside their support. They may use just one terminal orbit. -/
+theorem power_escape (two : Nat.card (fusionUniversalGradingGroup ℂ C) = 2)
+    {m : ℕ} (prime : m.Prime) (odd : Odd m) {r u : I → ℤ}
+    (a : PowerRelation r m) (b : PowerRelation u m)
+    (inside : ∀ i, r i ≠ 0 ∨ u i ≠ 0 → i ∉ V ∧ Nonempty (i.rep ≅ i.repᘁ))
+    (miss : ¬ (m : ℤ)^2 ∣ inductionForm r u) :
+    ∃ i : I, (r i ≠ 0 ∨ u i ≠ 0) ∧ (∃ z ∈ spectrum p hs i, m ∣ orderOf z) ∧
+      6 ≤ (spectrum p hs i).card ∧ PairedGram i V 6 := by
+  obtain ⟨i,hi,z,hz,dv⟩ := a.forces_order p hs b prime miss
+  obtain ⟨out,sd⟩ := inside i hi
+  refine ⟨i,hi,⟨z,hz,dv⟩,?_⟩
+  apply (h.channels two i out sd).resolve_left
+  intro small
+  have div : m ∣ 4 := dv.trans (orderOf_dvd_iff_pow_eq_one.mpr (small.1 z hz))
+  have e := prime.dvd_mul.mp (show m ∣ 2 * 2 from div)
+  have eq := (Nat.prime_dvd_prime_iff_eq prime Nat.prime_two).mp (e.elim id id)
+  rw [eq] at odd
+  exact (by decide : ¬ Odd 2) odd
 
 end MinimalObstruction
 

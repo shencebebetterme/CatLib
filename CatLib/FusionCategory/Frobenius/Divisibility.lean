@@ -94,6 +94,12 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   four twists forces an integral category and exactly the fourth roots
   by `Tower.integral_four_of_no_cubic`. The character argument uses
   only the twists over the chosen generator.
+* `Tower.loop_twist_field` tests the odd multiplicities in the tensor
+  square using the field of squared twist ratios. `Tower.prime_transport`
+  computes prime power multiplicities modulo the prime after a common
+  signed Galois permutation. `MinimalObstruction.power_escape` can force
+  a spectrum of size at least six inside a specified set of missing labels.
+  `Tower.of_power_gram` combines a failed power test with a Gram bound.
 * `Frobenius.divisibility_of_orbit_excess` proves the theorem if at some
   stage of the upper central series the rank exceeds the number of
   orbits by at most two. In particular `Frobenius.divisibility_of_graded_rank`

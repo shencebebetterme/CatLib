@@ -131,6 +131,30 @@ example [Fintype (SimpleClass C)] (p : PivotalStructure C) (hs : p.IsSpherical)
   rw [ite_eq_left even] at bound
   exact small.not_ge bound
 
+section
+attribute [local instance] centerRigid
+open scoped Classical MonoidalCategory
+set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxSize 4096
+variable [Fintype (SimpleClass C)] [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
+    (p : PivotalStructure C) (hs : p.IsSpherical)
+
+include hs in
+example (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+    (x : SimpleClass C) (sd : x.rep ≅ x.repᘁ) (gen : IsTensorGenerator x.rep)
+    (two : Nat.card (fusionUniversalGradingGroup ℂ C) = 2)
+    (small : ¬ Tower.PairedGram x (Tower.bad C x) 6)
+    (cubic : ¬ Tower.PowerGram x 3) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
+  Tower.of_power_gram p hs s x sd gen two small (by decide : Nat.Prime 3) (by decide) cubic
+
+example {r u : SimpleClass C → ℤ} (hr : Tower.PowerRelation r 3) (hu : Tower.PowerRelation u 3)
+    (miss : ¬ (9 : ℤ) ∣ Tower.inductionForm r u) :
+    ∃ i, (r i ≠ 0 ∨ u i ≠ 0) ∧ ∃ z ∈ Tower.spectrum p hs i, 3 ∣ orderOf z :=
+  hr.forces_order p hs hu (by decide) miss
+
+end
+
 example : DegreeTwoGeneratorTest ↔ Palcoux.Theorem11 := degree_two_generator_test_iff
 
 example (test : DegreeTwoGeneratorTest) : Palcoux.Intrinsic C :=
@@ -1628,6 +1652,18 @@ end
 #print axioms IsTensorGenerator.global_mem_of_square
 #print axioms Tower.weak_of_second_line
 #print axioms Tower.integral_four_of_no_cubic
+#print axioms Tower.square_channel
+#print axioms Tower.channel_twist_move
+#print axioms Tower.loop_twist_field
+#print axioms Tower.prime_rotation
+#print axioms Tower.prime_channel
+#print axioms Tower.local_prime_transport
+#print axioms Tower.PowerRelation.square
+#print axioms Tower.PowerRelation.forces_order
+#print axioms Tower.PowerRelation.forces_dimension
+#print axioms Tower.channels_of_failure
+#print axioms Tower.of_power_gram
+#print axioms MinimalObstruction.power_escape
 #print axioms Tower.of_nonintegral_four
 #print axioms DeligneExchange.marked_lift
 #print axioms degree_two_generator_test_iff
