@@ -1,0 +1,76 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 23:48:00 +08:00
+-/
+module
+
+public import CatLib.FusionCategory.Core.Core
+public import CatLib.FusionCategory.Core.Condensation
+public import CatLib.FusionCategory.Core.SmallDimensions
+
+/-! # Natale, The core of a weakly group-theoretical braided fusion category -/
+
+open CatLib CatLib.ClosedSimpleClasses
+
+-- §§2–3. Tannakian subcategories and the obstruction from a perfect category.
+#check Tannakian
+#check tannakian_iff
+#check Characteristic
+#check WeaklyAnisotropic
+#check WeaklyAnisotropic.restrict
+#check PerfectFusion.grading_or_trivial
+#check PerfectFusion.obstruction
+#check PerfectFusion.tannakian
+
+-- §4. Theorem 4.1 and the integral objects of the core.
+#check tannakian_in_minimal
+#check characteristic_tannakian
+#check WeaklyAnisotropic.pointed
+#check WeaklyAnisotropic.integral_pointed
+#check WeaklyAnisotropic.radical
+#check WeaklyAnisotropic.adjoint_le
+#check WeaklyAnisotropic.square_two
+#check WeaklyAnisotropic.generalized
+#check WeaklyAnisotropic.nondegenerate
+
+-- Theorem 4.2. Descent to a complement of the fermion.
+#check WeaklyAnisotropic.orbit
+#check PointedPicard.defect
+#check PointedPicard.correct
+#check PointedPicard.isotropic_orbit
+#check AbelianThreeCocycle.Marking.onLabels_surjective
+#check AbelianThreeCocycle.Marking.injective
+#check Tannakian.self_one
+#check FermionComplement.project
+#check FermionComplement.weaklyAnisotropic
+#check IsingSplitting
+#check WeaklyAnisotropic.ising
+#check WeaklyAnisotropic.classification
+
+-- Theorem 1.1. Maximality is by inclusion.
+#check CrossedBraiding.maximal_embedding
+#check CrossedBraiding.larger_tannakian_containing_kernel
+#check CrossedBraiding.neutral_weaklyAnisotropic
+#check CrossedBraiding.neutral_weak
+#check CrossedBraiding.neutral_integral
+#check Deequivariantization.core
+#check Deequivariantization.core_classification
+
+-- §5. Theorem 5.1 and Corollary 5.2.
+#check ClosedSimpleClasses.cyclic_tower
+#check FusionGrading.cyclic_tower
+#check Deequivariantization.present
+#check Deequivariantization.solvable_of_group
+#check Deequivariantization.solvable_iff_maximal
+#check Deequivariantization.solvable_iff_all
+#check Witt.Model.condense_weak
+#check Witt.Model.condense_integral
+#check Witt.square_dvd
+#check Witt.solvable_of_square_divisors
+
+-- §6. Theorem 1.2 via the common stabilizer.
+#check DegreeTwo.common_stabilizer
+#check DegreeTwo.centralizes_fixed
+#check DegreeTwo.nilpotent_of_nondegenerate
+#check DegreeTwo.groupTheoretical

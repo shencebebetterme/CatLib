@@ -1,0 +1,24 @@
+# The core of a weakly group-theoretical braided fusion category
+
+Sonia Natale · [arXiv:1704.03523](https://arxiv.org/abs/1704.03523) · [Main.lean](Main.lean) · [axiom checks](../../Tests/NataleCore.lean)
+
+## Theorem 1.1
+
+[core_classification](../../CatLib/FusionCategory/Core/Core.lean) starts with any maximal Tannakian subcategory presented by a fully faithful braided tensor functor from Rep(G). It constructs the crossed grading on the de-equivariantization, identifies the objects of the neutral component with the local modules, and supplies a braided equivalence from the original category to the equivariantization. Maximality is by inclusion. [present](../../CatLib/FusionCategory/Core/Solvability.lean) supplies a presentation of any Tannakian subcategory.
+
+Over ℂ the neutral component is pointed or splits as the Deligne product of a pointed weakly anisotropic factor and an Ising factor. The pointed alternative absorbs the unit factor Vec. [IsingSplitting](../../CatLib/FusionCategory/Core/Classification.lean) puts the pointed factor first and specifies the nondegenerate Ising factor by dimension four and nonpointedness. See the [Ising recognition theorem](../../CatLib/FusionCategory/Grading/TambaraYamagamiClassification.lean).
+
+[core](../../CatLib/FusionCategory/Core/Recovery.lean) proves weak anisotropy, weak group-theoreticality and pointedness in the integral case over any algebraically closed field of characteristic zero. The field, finite group and Hom types share a universe and the objects live one universe higher.
+
+### The pointed factor in Theorem 4.2
+
+The [opening paragraph of the proof](https://arxiv.org/pdf/1704.03523#page=15) identifies the pointed factor D with the centralizer of the pointed part of the Ising factor I. That centralizer also contains the Ising fermion, since it centralizes itself. The identification therefore does not justify invariance of D.
+
+The [Lean proof](../../CatLib/FusionCategory/Core/FermionAnisotropy.lean) allows symmetries to move D. Projecting along the fermion preserves the monodromy pairing. For a nontrivial characteristic Tannakian subgroup in D, the [metric group argument](../../CatLib/GroupTheory/IsotropicOrbit.lean) gives a nonidentity label whose projected orbit stays in that subgroup. Self-braiding detects any extra fermion, so the entire ambient orbit stays there as well. [Intersecting all translates](../../CatLib/FusionCategory/Core/WholeOrbit.lean) then contradicts weak anisotropy.
+
+## Other results
+
+- [Theorem 5.1](../../CatLib/FusionCategory/Core/Solvability.lean) gives the equivalence between solvability of the category, solvability of some maximal Tannakian subcategory, and solvability of every Tannakian subcategory. [Corollary 5.2](../../CatLib/FusionCategory/Core/Condensation.lean) applies the group-order criterion to square divisors of the global Frobenius–Perron dimension.
+- [Theorem 1.2](../../CatLib/FusionCategory/Core/SmallDimensions.lean) proves that an integral nondegenerate braided category with all simple dimensions at most two is group-theoretical. A common stabilizer and the Drinfeld trace first give nilpotence.
+
+These results use algebraically closed fields of characteristic zero. This reader leaves the S-matrix criterion in Theorem 5.6 and the remaining numerical applications in §§4–5 outside its scope.

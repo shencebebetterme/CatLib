@@ -95,6 +95,9 @@ public import CatLib.FusionCategory.Center.NegativeGaussSum
 public import CatLib.FusionCategory.Dimension.NondegenerateCategorical
 public import CatLib.FusionCategory.Dimension.UnitaryRibbon
 public import CatLib.FusionCategory.Composition.Factors
+public import CatLib.FusionCategory.Core.Condensation
+public import CatLib.FusionCategory.Core.Core
+public import CatLib.FusionCategory.Core.SmallDimensions
 public import CatLib.FusionCategory.Grading.NilpotentTower
 public import CatLib.FusionCategory.Grading.TwoPrimeNonintegral
 public import CatLib.FusionCategory.IndecomposablePresentation
