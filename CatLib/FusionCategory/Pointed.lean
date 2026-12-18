@@ -14,6 +14,7 @@ public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
 public import CatLib.FusionCategory.Pointed.TwistedDoubleModules
 public import CatLib.FusionCategory.Pointed.TwistRigidity
 public import CatLib.FusionCategory.Pointed.MoritaCriterion
+public import CatLib.FusionCategory.Pointed.OddSymmetry
 public import CatLib.FusionCategory.Pointed.PointedDualClasses
 public import CatLib.FusionCategory.Pointed.NormalizerHom
 public import CatLib.FusionCategory.Pointed.InvertibleExtension

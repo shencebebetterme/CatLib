@@ -18,6 +18,8 @@ public import CatLib.CategoryTheory.Abelian.Gabber
 public import CatLib.CategoryTheory.Abelian.KrullSchmidt
 public import CatLib.CategoryTheory.Abelian.LinearFreydMitchell
 public import CatLib.CategoryTheory.Abelian.QuasiFrobeniusDimension
+public import CatLib.CategoryTheory.Abelian.PresentationIso
+public import CatLib.CategoryTheory.Abelian.RepresentedCoend
 public import CatLib.CategoryTheory.Abelian.RepresentingGenerator
 public import CatLib.CategoryTheory.Abelian.RightModuleTensor
 public import CatLib.CategoryTheory.Abelian.TensorAdjunction

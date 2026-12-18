@@ -1,0 +1,127 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 11:22:29 +08:00
+-/
+module
+
+import CatLib.TensorCategory.ExactSequence
+import CatLib.Models.Fibonacci.DimensionFive
+
+/-! # Exact sequences of tensor categories
+
+Alain Bruguières and Sonia Natale,
+[arXiv:1006.0569v1](https://arxiv.org/abs/1006.0569v1).
+-/
+
+open CatLib
+
+-- Sections 1 and 2. Trivial objects, dominance, normality and exactness.
+#print axioms IsSumOfTensorUnits.subobject
+#print axioms IsSumOfTensorUnits.quotient
+#print axioms IsSumOfTensorUnits.tensor
+#print axioms Bimonad.algebraCategory
+#print axioms Bimonad.rightExact
+#print axioms Bimonad.forgetTensor
+#print axioms DominantBySubobjects.iff_unit
+#print axioms DominantBySubobjects.iff_left
+#print axioms DominantBySubobjects.iff_monad
+#print axioms DominantBySubobjects.iff_quotients
+#print axioms DominantBySubobjects.iff_right
+#print axioms DominantBySubobjects.iff_dominant
+#print axioms tensorKernel
+#print axioms TensorFunctor.kernel
+#print axioms IsNormalTensorFunctor
+#print axioms IsNormalTensorFunctor.iff_left
+#print axioms IsNormalTensorFunctor.iff_right
+#print axioms TensorExactSequence
+#print axioms TensorExactSequence.of_kernel
+#print axioms TensorExactSequence.trivial
+#print axioms TensorExactSequence.lift
+#print axioms TensorExactSequence.fiberMonoidal
+#print axioms TensorExactSequence.isFiber
+#print axioms TensorExactSequence.induced
+#print axioms TensorExactSequence.kernel_comodules
+
+-- Proposition 2.15. Finite kernel, adjoints and induced Hopf algebra.
+#print axioms TensorExactSequence.representsUnit
+#print axioms TensorExactSequence.hasLeftAdjoint
+#print axioms TensorFunctor.rightFromLeft
+#print axioms TensorExactSequence.hasRightAdjoint
+#print axioms TensorFunctor.leftFromRight
+#print axioms TensorExactSequence.finiteKernel
+#print axioms MatrixCoefficient.represented
+#print axioms IsSumOfTensorUnits.dualEquiv
+#print axioms TensorExactSequence.induced_finite
+#print axioms TensorExactSequence.inducedHom
+
+-- Section 3. Dimension criterion, short five lemma and index two.
+#print axioms TensorFunctor.mono_counit
+#print axioms TensorFunctor.kernel_weight
+#print axioms TensorFunctor.index
+#print axioms TensorFunctor.exact_iff_mem
+#print axioms tensorSequence_dimension
+#print axioms TensorExactSequence.dimension
+#print axioms TensorExactSequence.adjoint_dimension
+#print axioms TensorExactSequence.short_five
+#print axioms TensorFunctor.index_two_decomposition
+#print axioms TensorFunctor.normal_of_index_two
+#print axioms TensorFunctor.index_two
+
+-- Section 4. The Hopf monad and its comparison over the target.
+#print axioms TensorFunctor.monadic
+#print axioms Bimonad.Normal
+#print axioms Bimonad.normal_iff
+#print axioms Bimonad.exact_iff
+#print axioms Bimonad.recover
+#print axioms TensorExactSequence.Presented
+#print axioms TensorExactSequence.present
+#print axioms TensorExactSequence.presentation
+
+-- Section 5. Modules over the induced central algebra.
+#print axioms TensorFunctor.leftFormula
+#print axioms TensorFunctor.rightFormula
+#print axioms RelativeCenter.liftRight
+#print axioms TensorFunctor.centralUnit
+#print axioms TensorFunctor.modules
+#print axioms TensorFunctor.modules_equivalence
+#print axioms TensorFunctor.freeIso
+#print axioms TensorFunctor.balanced
+#print axioms TensorFunctor.tensorator
+#print axioms TensorFunctor.strong
+#print axioms TensorFunctor.triangle
+#print axioms TensorFunctor.triangle_monoidal
+#print axioms TensorFunctor.connected
+#print axioms TensorFunctor.moduleCategory
+#print axioms TensorFunctor.reconstruct
+#print axioms CentralMonObj.FreeRetracts
+#print axioms CentralMonObj.rigidOfRetracts
+#print axioms CentralMonObj.tensorOfConnected
+#print axioms CentralMonObj.free_dominant
+#print axioms CentralMonObj.free_tensor
+#print axioms CentralMonObj.recover_one
+#print axioms CentralMonObj.recover_mul
+#print axioms CentralMonObj.recover_crossing
+#print axioms CentralMonObj.fusionOfRetracts
+#print axioms TensorFunctor.exactRight
+#print axioms TensorFunctor.induced_retracts
+#print axioms TensorFunctor.free_iso_iff
+#print axioms TensorFunctor.trivializes_iff
+#print axioms TensorFunctor.normal_iff_self
+#print axioms TensorFunctor.kernel_generated
+#print axioms TensorFunctor.free_sequence
+#print axioms TensorFunctor.kernel_dimension
+#print axioms TensorFunctor.simple_retract
+#print axioms TensorFunctor.kernel_multiplicity
+#print axioms TensorFunctor.regular_kernel
+
+-- Section 6 and Theorem 0.1. Which global dimension?
+#print axioms OddSquarefree.pointed
+#print axioms OddSquarefree.transparent_group
+#print axioms OddCrossing.of_pointed
+#print axioms OddCrossing.of_faithful
+#print axioms OddSquarefree.symmetrizable
+#print axioms OddSquarefree.classification
+#print axioms Fibonacci.pseudoUnitary
+#print axioms Fibonacci.global_polynomial
+#print axioms OddSquarefree.dimension_five

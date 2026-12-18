@@ -5,6 +5,7 @@ Created: 2026-12-09 00:10:56 +08:00
 -/
 module
 
+public import CatLib.Models.Fibonacci.DimensionFive
 public import CatLib.Models.Fibonacci.Modular
 public import CatLib.Models.Fibonacci.UnitaryModular
 public import CatLib.Models.Fibonacci.StandardDuality

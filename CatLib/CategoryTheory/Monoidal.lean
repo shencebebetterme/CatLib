@@ -14,6 +14,7 @@ public import CatLib.CategoryTheory.Monoidal.Duality.TensorMates
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakRigidity
 public import CatLib.CategoryTheory.Monoidal.FrobeniusCartesian
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification
+public import CatLib.CategoryTheory.Monoidal.OddSymmetry
 public import CatLib.CategoryTheory.Monoidal.OddLine
 public import CatLib.CategoryTheory.Monoidal.SchurTransport
 public import CatLib.CategoryTheory.Monoidal.SkeletalBraidedFunctor
