@@ -24,12 +24,12 @@ local notation "u₀" => Center.Hom.f (MonObj.one (X := Mon.X (TensorFunctor.ind
 local notation "ε₀" => NatTrans.app (Adjunction.counit a) (𝟙_ C)
 variable {D : C} (t : 𝟙_ C ⟶ (I.obj D).1)
 
-private def evaluate (X : C) : (I.obj D).1 ⊗ X ⟶ X ⊗ D :=
+def evaluateAt (X : C) : (I.obj D).1 ⊗ X ⟶ X ⊗ D :=
   ((I.obj D).2.β X).hom ≫ X ◁ a.counit.app D
 
-private theorem evaluate_left (D X : C) :
-    leftAction a D ▷ X ≫ evaluate k a (D := D) X =
-    (α_ A (I.obj D).1 X).hom ≫ A ◁ evaluate k a (D := D) X ≫
+theorem evaluate_left (D X : C) :
+    leftAction a D ▷ X ≫ evaluateAt k a (D := D) X =
+    (α_ A (I.obj D).1 X).hom ≫ A ◁ evaluateAt k a (D := D) X ≫
       (α_ A X D).inv ≫ adjointAction k a X ▷ D := by
   let Z := I.obj (𝟙_ C)
   let W := I.obj D
@@ -38,7 +38,7 @@ private theorem evaluate_left (D X : C) :
   let b := (β_ W Z).inv ≫ ((inducedModules a).obj D).a
   have h : leftAction a D ▷ X ≫ (W.2.β X).hom =
       ((Z ⊗ W).2.β X).hom ≫ X ◁ leftAction a D := b.comm X
-  unfold evaluate adjointAction
+  unfold evaluateAt adjointAction
   erw [← assoc, h, assoc, ← whiskerLeft_comp, left_counit]
   simp only [Center.tensor_β, Center.tensor_fst, Iso.trans_hom, whiskerLeftIso_hom,
     Iso.symm_hom, whiskerRightIso_hom, tensorHom_def']
@@ -55,11 +55,11 @@ include h
 theorem transform_action (X : C) :
     A ◁ (transform k a t).app X ≫ (α_ A X D).inv ≫ adjointAction k a X ▷ D =
       ε₀ ▷ X ≫ (λ_ X).hom ≫ (transform k a t).app X := by
-  have hx : (transform k a t).app X = (λ_ X).inv ≫ t ▷ X ≫ evaluate k a (D := D) X :=
+  have hx : (transform k a t).app X = (λ_ X).inv ≫ t ▷ X ≫ evaluateAt k a (D := D) X :=
     transform_app k a t X
   rw [hx]
   calc
-    _ = (ρ_ A).inv ▷ X ≫ (A ◁ t ≫ leftAction a D) ▷ X ≫ evaluate k a (D := D) X := by
+    _ = (ρ_ A).inv ▷ X ≫ (A ◁ t ≫ leftAction a D) ▷ X ≫ evaluateAt k a (D := D) X := by
       rw [comp_whiskerRight, assoc, evaluate_left]
       monoidal
     _ = _ := by unfold LeftInvariant at h; rw [h]; monoidal
