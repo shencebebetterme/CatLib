@@ -11,15 +11,16 @@ import CatLib.NumberTheory.SmallHouse.TwoRoots
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
 Frank Calegari, Kim Morrison and Noah Snyder, arXiv:1004.0665v2.
-The graph results are qualitative. The explicit list above two is
-currently checked through degree three of the square.
+The graph results are qualitative. The dimension classification
+covers the closed upper endpoint in every degree.
 -/
 
 open CatLib CatLib.CyclotomicMean
 
--- Theorem 1.0.1, with the degree bound.
+-- Theorem 1.0.1, for arbitrary objects.
 #print axioms RadicalValue
 #print axioms Exceptional
+#print axioms FusionCategory.fp_classification
 #print axioms FusionCategory.fp_exceptional
 #print axioms FusionCategory.finite_dimensions
 #print axioms FusionCategory.fp_reduction
@@ -32,6 +33,10 @@ open CatLib CatLib.CyclotomicMean
 #print axioms FusionCategory.graph_exclusion
 
 -- Theorems 1.0.5 and 1.0.6.
+#print axioms classification
+#print axioms house_attained
+#print axioms real_house
+#print axioms two_endpoint
 #print axioms house_cos
 #print axioms degree_three
 #print axioms RootedGraph.abelian_alternative
@@ -98,6 +103,22 @@ open CatLib CatLib.CyclotomicMean
 #print axioms Small.eleven
 #print axioms reduce_420
 #print axioms FusionCategory.fp_reduce_420
+
+-- Conductor 420. Coordinates, trace forms and kernel-checked enumeration.
+#print axioms Small.pure
+#print axioms Lattice.coordinates
+#print axioms Lattice.gram_eval
+#print axioms Lattice.box
+#print axioms Lattice.digit_pack
+#print axioms Lattice.scan_sound
+#print axioms Lattice.certify
+#print axioms Lattice.rows_exact
+#print axioms Lattice.approx_bound
+#print axioms Lattice.projected
+#print axioms Lattice.candidate_eq
+#print axioms Lattice.checked
+#print axioms Lattice.values
+#print axioms Lattice.classify
 
 -- Alternative arithmetic proof in small degree.
 #print axioms quadratic_data

@@ -5,7 +5,7 @@ Created: 2026-12-19 04:27:08 +08:00
 -/
 module
 
-public import CatLib.NumberTheory.SmallHouse.Eleven
+public import CatLib.NumberTheory.SmallHouse.Lattice.Classification
 public import CatLib.LinearAlgebra.RootedGraph.Abelian
 public import CatLib.FusionCategory.Sphericalization.CyclotomicTransfer
 public import CatLib.FusionCategory.Grading.GeneratorIndex
@@ -93,5 +93,21 @@ theorem fp_reduce_thirteen (X : C) (lo : 2 < fusionFPDim k X) (hi : fusionFPDim 
 theorem fp_reduce_420 (X : C) (lo : 2 < fusionFPDim k X) (hi : fusionFPDim k X ≤ 76/33) :
     CyclotomicMean.Exceptional (fusionFPDim k X) ∨ (fusionFPDim k X : ℂ) ∈ CyclotomicMean.R 420 :=
   CyclotomicMean.reduce_420 (fp_cyclotomic k X) (fp_house k X) lo hi
+
+/-- The five values of Calegari–Morrison–Snyder, Theorem 1.0.1. -/
+theorem fp_classification (X : C) (lo : 2 < fusionFPDim k X) (hi : fusionFPDim k X ≤ 76/33) :
+    fusionFPDim k X = (Real.sqrt 7 + Real.sqrt 3)/2 ∨
+    fusionFPDim k X = Real.sqrt 5 ∨
+    fusionFPDim k X = 1 + 2*Real.cos (2*Real.pi/7) ∨
+    fusionFPDim k X = (1 + Real.sqrt 5)/Real.sqrt 2 ∨
+    fusionFPDim k X = (1 + Real.sqrt 13)/2 := by
+  have eq : Real.sqrt (3 + Real.sqrt 5) = (1 + Real.sqrt 5)/Real.sqrt 2 := by
+    apply (sq_eq_sq₀ (by positivity) (by positivity)).mp
+    rw [div_pow,Real.sq_sqrt (by positivity),Real.sq_sqrt (by norm_num)]
+    linarith [Real.sq_sqrt (show (0:ℝ) ≤ 5 by norm_num)]
+  have h := CyclotomicMean.classification (fp_cyclotomic k X) (fp_house k X) lo hi
+  unfold CyclotomicMean.Exceptional CyclotomicMean.RadicalValue at h
+  rw [eq] at h
+  tauto
 
 end CatLib.FusionCategory

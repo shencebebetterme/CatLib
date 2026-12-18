@@ -11,15 +11,16 @@ public import CatLib.NumberTheory.SmallHouse.TwoRoots
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
 Frank Calegari, Kim Morrison and Noah Snyder, arXiv:1004.0665v2.
-The graph results are qualitative. The explicit list above two is
-currently checked through degree three of the square.
+The graph results are qualitative. The dimension classification
+covers the closed upper endpoint in every degree.
 -/
 
 open CatLib CatLib.CyclotomicMean
 
--- Theorem 1.0.1, with the degree bound.
+-- Theorem 1.0.1, for arbitrary objects.
 #check RadicalValue
 #check Exceptional
+#check FusionCategory.fp_classification
 #check FusionCategory.fp_exceptional
 #check FusionCategory.finite_dimensions
 #check FusionCategory.fp_reduction
@@ -32,6 +33,10 @@ open CatLib CatLib.CyclotomicMean
 #check FusionCategory.graph_exclusion
 
 -- Theorems 1.0.5 and 1.0.6.
+#check classification
+#check house_attained
+#check real_house
+#check two_endpoint
 #check house_cos
 #check degree_three
 #check RootedGraph.abelian_alternative
@@ -98,6 +103,22 @@ open CatLib CatLib.CyclotomicMean
 #check Small.eleven
 #check reduce_420
 #check FusionCategory.fp_reduce_420
+
+-- Conductor 420. Coordinates, trace forms and kernel-checked enumeration.
+#check Small.pure
+#check Lattice.coordinates
+#check Lattice.gram_eval
+#check Lattice.box
+#check Lattice.digit_pack
+#check Lattice.scan_sound
+#check Lattice.certify
+#check Lattice.rows_exact
+#check Lattice.approx_bound
+#check Lattice.projected
+#check Lattice.candidate_eq
+#check Lattice.checked
+#check Lattice.values
+#check Lattice.classify
 
 -- Alternative arithmetic proof in small degree.
 #check quadratic_data
