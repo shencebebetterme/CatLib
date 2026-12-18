@@ -11,6 +11,7 @@ public import CatLib.FusionCategory.Dimension.BlockNonvanishing
 public import CatLib.FusionCategory.Dimension.BurnsideRibbon
 public import CatLib.FusionCategory.Dimension.BurnsideSymmetric
 public import CatLib.FusionCategory.Dimension.CategoricalJoin
+public import CatLib.FusionCategory.Dimension.PrimeExponent
 public import CatLib.FusionCategory.Dimension.CentralizerFormula
 public import CatLib.FusionCategory.Dimension.Commuting
 public import CatLib.FusionCategory.Deligne.BraidedFactorization

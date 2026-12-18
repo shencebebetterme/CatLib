@@ -1,0 +1,32 @@
+# Norm, trace, and formal codegrees of fusion categories
+
+Andrew Schopieray, [arXiv:2005.13760v1](https://arxiv.org/abs/2005.13760v1). [Reader](Main.lean) · [Axiom checks](../../Tests/SchopierayFormalCodegrees.lean).
+
+The results concern complex fusion categories. The absolute norm is the absolute constant coefficient of the monic minimal polynomial. The degree is taken over the rationals. The reader follows the numbering of the first arXiv version.
+
+## Checked statements
+
+| Source | Lean result and scope |
+| --- | --- |
+| Theorem 3.1, Propositions 3.2–3.3 | [Finiteness](../../CatLib/FusionCategory/Codegree/Finiteness.lean) proves that every family with bounded norm has finitely many tensor equivalence classes. A bounded positive absolute coefficient also suffices, even when its index varies. [Rank](../../CatLib/FusionCategory/Codegree/Rank.lean) proves rank raised to degree is at most the norm. |
+| Proposition 4.2 and Corollary 4.3 | [ReciprocalTrace](../../CatLib/NumberTheory/ReciprocalTrace.lean) characterizes divisibility and proves integrality of reciprocal moments under prime multiplicity bounds. |
+| Theorem 4.4 and Corollary 4.6 | [Formal](../../CatLib/FusionCategory/Codegree/Formal.lean) derives Galois conjugacy of every formal codegree, rank equal to degree and commutativity. The starting representation can have arbitrary finite dimension. Noncommutativity therefore excludes an indivisible codegree. |
+| Proposition 4.11 and Corollary 4.12 | The prime multiplicity estimate for degree greater than one yields the degree bound for square-free norm. The estimate uses a [central idempotent argument](../../CatLib/FusionRing/Codegree/Orbit.lean) requiring no spherical structure. The norm-one codegree of the trivial category has no prime divisor and must be excluded from the existence assertion. |
+| Theorem 4.13 | [Squarefree](../../CatLib/FusionCategory/Codegree/Squarefree.lean) gives an integer or one of the two numbers $(5\pm\sqrt5)/2$. In the latter case the rank is two and the nonunit satisfies $X^2=1+X$. |
+| Theorem 5.5 | [SafePrime](../../CatLib/FusionCategory/Codegree/SafePrime.lean) proves pointedness or $p=5$ for spherical categories of norm $p=2q+1$ with both primes. No braiding is required. |
+| Proposition 5.11 | [Prime](../../CatLib/FusionCategory/Codegree/Prime.lean) proves pointedness in prime global dimension other than five for braided categories equipped with a ribbon structure. |
+| Theorem 5.12 | [PrimeNorm](../../CatLib/FusionCategory/Codegree/PrimeNorm.lean) gives pointedness, the Fibonacci rule with one of the two irrational global dimensions, or the Fibonacci product based ring at global dimension five. |
+
+## Proofs of the prime cases
+
+For Theorem 5.5, let $d$ be the degree of the global Frobenius–Perron dimension. When that dimension differs from $p$, [SphericalBound](../../CatLib/FusionCategory/Codegree/SphericalBound.lean) constructs two disjoint families of $d$ characters. A [partial character bound](../../CatLib/FusionCategory/Codegree/CharacterBound.lean) and the [trace gap](../../CatLib/NumberTheory/TraceGap.lean) give $26d<11p$. The categorical Cauchy theorem puts the simple dimensions in a prime-power cyclotomic field. Reality and the strict bound imply $d$ divides $(p-1)/2$. This proof only needs the degree estimate for the Perron character.
+
+For Proposition 5.11, a nontrivial Müger center already accounts for the full rank. In the modular case the [normalized twist orbits](../../CatLib/Modular/PrimeDimension/Shift.lean) leave an exceptional possibility at five. In the [fixed vacuum case](../../CatLib/Modular/PrimeDimension/Fixed.lean), finite Fourier inversion shows that the vacuum is the only simple with twist one. Galois invariance then forces integer simple dimensions.
+
+At five, the two exceptional squared dimensions have sum three and product one. The [sum of formal codegrees](../../CatLib/Modular/TableNorm.lean) is therefore 25. [NormTwentyFive](../../CatLib/Classification/RankFour/NormTwentyFive.lean) proves by the rank-four associativity equations and kernel-checked finite enumeration that this determines the based ring up to relabeling.
+
+## Remaining scope
+
+The identifications in Theorems 4.13 and 5.12 stop at based rings and dimensions. Lifting them to spherical tensor equivalences with the specific Fibonacci models still requires coherence and pivotal compatibility. The reader does not claim the intermediate assertions for all formal codegrees in Section 5.1 or the conjectures in Section 6.
+
+Run `lake build papers.P20200528_Schopieray_FormalCodegrees.Main` and `lake env lean -DautoImplicit=false Tests/SchopierayFormalCodegrees.lean`.

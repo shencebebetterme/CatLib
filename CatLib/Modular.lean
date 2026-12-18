@@ -15,6 +15,9 @@ public import CatLib.Modular.PremodularTwistBound
 public import CatLib.Modular.VafaCentralChargeBound
 public import CatLib.Modular.ColumnCharge
 public import CatLib.Modular.LinearGalois
+public import CatLib.Modular.PrimeDimension.Modular
+public import CatLib.Modular.PrimeDimension.Five
+public import CatLib.Modular.TableNorm
 public import CatLib.Modular.FusionTraceInteger
 public import CatLib.Modular.SelfCrossing
 

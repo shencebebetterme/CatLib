@@ -1,0 +1,55 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-19 02:29:29 +08:00
+-/
+module
+
+public import CatLib.FusionCategory.Dimension.Cauchy
+
+/-! # The Frobenius–Schur exponent in prime spherical dimension -/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.Codegree
+open CategoryTheory MonoidalCategory FusionCenter
+open scoped Classical
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] centerRigid
+set_option maxHeartbeats 1000000
+variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
+    [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
+
+theorem prime_exponent (P : PivotalStructure C) (hs : P.IsSpherical)
+    {p : ℕ} (hp : p.Prime)
+    (dim : (∑ i : SimpleClass C, pivotalDimension ℂ P i.rep ^ 2) = (p:ℂ)) :
+    ∃ n : ℕ, frobeniusSchurExponent P hs = p^n := by
+  have unique {q : ℕ} (hq : q.Prime) (h : q ∣ frobeniusSchurExponent P hs) : q = p := by
+    let := Fact.mk hq
+    let R := integralClosure ℤ ℂ
+    let J := Ideal.span ({(q : ℤ)} : Set ℤ)
+    let : J.IsPrime := (Ideal.span_singleton_prime (Int.natCast_ne_zero.mpr hq.ne_zero)).mpr (Nat.prime_iff_prime_int.mp hq)
+    obtain ⟨Q,hQ,e⟩ := J.exists_ideal_over_prime_of_isIntegral_of_isDomain (S := R)
+      (by
+        intro z hz
+        have a : z = 0 := FaithfulSMul.algebraMap_injective ℤ R
+          ((RingHom.mem_ker.mp hz).trans (map_zero _).symm)
+        exact a ▸ J.zero_mem)
+    have val : sphericalDimensionInteger P = (p : R) := by
+      apply Subtype.ext
+      change (∑ i : SimpleClass C, pivotalDimension ℂ P i.rep ^ 2) = ((p:R):ℂ)
+      simpa using dim
+    have m : (q:ℤ) ∈ J := Ideal.subset_span (Set.mem_singleton _)
+    rw [← e,Ideal.mem_comap,map_natCast] at m
+    obtain ⟨b,hb⟩ : q ∣ frobeniusSchurExponent P hs := h
+    have mem := (categoricalCauchy P hs Q).mpr (by
+      rw [hb,Nat.cast_mul];exact Ideal.mul_mem_right _ _ m)
+    rw [val] at mem
+    have m : (p:ℤ) ∈ J := by rw [← e,Ideal.mem_comap,map_natCast];exact mem
+    rw [Ideal.mem_span_singleton] at m
+    exact (Nat.prime_dvd_prime_iff_eq hq hp).mp (by exact_mod_cast m)
+  have e := Nat.eq_prime_pow_of_unique_prime_dvd (n := frobeniusSchurExponent P hs)
+    (ribbonTwistLevel_pos _).ne' unique
+  exact ⟨_,e⟩
+
+end CatLib.Codegree

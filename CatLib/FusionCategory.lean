@@ -14,6 +14,9 @@ public import CatLib.FusionCategory.OddSquarefree.Classification
 public import CatLib.FusionCategory.Pointed
 public import CatLib.FusionCategory.Braid.Metaplectic
 public import CatLib.FusionCategory.Braid.NeutralCenter
+public import CatLib.FusionCategory.Codegree.Finiteness
+public import CatLib.FusionCategory.Codegree.PrimeNorm
+public import CatLib.FusionCategory.Codegree.SafePrime
 public import CatLib.FusionCategory.Braid.SmallDimension
 public import CatLib.FusionCategory.Braid.Two
 public import CatLib.FusionCategory.Braid.WeaklyGroupTheoretical

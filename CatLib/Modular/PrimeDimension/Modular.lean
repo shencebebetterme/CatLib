@@ -8,6 +8,7 @@ module
 public import CatLib.Modular.PrimeDimension.Fixed
 public import CatLib.Modular.LinearGalois
 public import CatLib.Modular.HigherGaussGalois
+public import CatLib.FusionCategory.Dimension.PrimeExponent
 public import CatLib.FusionCategory.Center.BraidedPairLevel
 public import CatLib.FusionCategory.Finiteness.RankArithmetic
 public import CatLib.FusionCategory.Grading.PrimePowerComplex
@@ -50,32 +51,8 @@ theorem prime_period : ∃ n : ℕ, ∀ i, t i ^ (p^n) = 1 := by
   have lev : frobeniusSchurExponent P hs = ribbonTwistLevel r :=
     braidedPairTwistLevel r P (fun _ => rfl) (hopfLinkCharacter_injective_of_isModular r hm)
       (ribbonCenterOfSpherical ℂ P hs) (centerBraidingTwist_induced P) hs
-  have unique {q : ℕ} (hq : q.Prime) (h : q ∣ ribbonTwistLevel r) : q = p := by
-    let := Fact.mk hq
-    let R := integralClosure ℤ ℂ
-    let J := Ideal.span ({(q : ℤ)} : Set ℤ)
-    let : J.IsPrime := (Ideal.span_singleton_prime (Int.natCast_ne_zero.mpr hq.ne_zero)).mpr (Nat.prime_iff_prime_int.mp hq)
-    obtain ⟨Q,hQ,e⟩ := J.exists_ideal_over_prime_of_isIntegral_of_isDomain (S := R)
-      (by
-        intro z hz
-        have a : z = 0 := FaithfulSMul.algebraMap_injective ℤ R
-          ((RingHom.mem_ker.mp hz).trans (map_zero _).symm)
-        exact a ▸ J.zero_mem)
-    have val : sphericalDimensionInteger P = (p : R) := by
-      apply Subtype.ext
-      change (∑ i : L, d i ^ 2) = ((p:R):ℂ)
-      simpa using dim
-    have m : (q:ℤ) ∈ J := Ideal.subset_span (Set.mem_singleton _)
-    rw [← e,Ideal.mem_comap,map_natCast] at m
-    obtain ⟨b,hb⟩ : q ∣ frobeniusSchurExponent P hs := lev.symm ▸ h
-    have mem := (categoricalCauchy P hs Q).mpr (by
-      rw [hb,Nat.cast_mul];exact Ideal.mul_mem_right _ _ m)
-    rw [val] at mem
-    have m : (p:ℤ) ∈ J := by rw [← e,Ideal.mem_comap,map_natCast];exact mem
-    rw [Ideal.mem_span_singleton] at m
-    exact (Nat.prime_dvd_prime_iff_eq hq hp).mp (by exact_mod_cast m)
-  have e := Nat.eq_prime_pow_of_unique_prime_dvd (ribbonTwistLevel_pos r).ne' unique
-  exact ⟨_,(ribbonTwistLevel_dvd_iff r _).mp e.dvd⟩
+  obtain ⟨n,e⟩ := prime_exponent P hs hp dim
+  exact ⟨n,(ribbonTwistLevel_dvd_iff r _).mp (lev.symm.trans e).dvd⟩
 
 theorem prime_data :
     ∃ A : PrimeData (SimpleClass C) p, A.u = u ∧ (∀ i, A.w i = ‖d i‖^2) ∧

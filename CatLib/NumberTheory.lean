@@ -7,6 +7,10 @@ module
 
 public import CatLib.NumberTheory.BoundedPowers
 public import CatLib.NumberTheory.CarmichaelBound
+public import CatLib.NumberTheory.AbsoluteNorm
+public import CatLib.NumberTheory.ReciprocalTrace
+public import CatLib.NumberTheory.SquareOrbit
+public import CatLib.NumberTheory.TraceGap
 public import CatLib.NumberTheory.CommutingOrbit
 public import CatLib.NumberTheory.CyclotomicHouse
 public import CatLib.NumberTheory.DNumberQuotientNorm

@@ -13,6 +13,7 @@ public import CatLib.Classification.RankFour.SphericalDescent
 public import CatLib.Classification.RankFive.CategoricalBounds
 public import CatLib.Classification.RankFour.Moments
 public import CatLib.Classification.RankFour.NormalForm
+public import CatLib.Classification.RankFour.NormTwentyFive
 public import CatLib.Classification.RankFour.Signs
 public import CatLib.Classification.RankThree.Consequences
 public import CatLib.Classification.RankThree.MainTheorem
