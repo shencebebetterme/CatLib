@@ -1,0 +1,89 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 08:28:18 +08:00
+-/
+module
+
+import CatLib.CategoryTheory.Monoidal.Bimonad
+
+/-! # Hopf monads on monoidal categories
+
+Alain Bruguières, Steve Lack and Alexis Virelizier,
+[arXiv:1003.1920v4](https://arxiv.org/abs/1003.1920v4).
+-/
+
+open CatLib CatLib.Bimonad CatLib.MonadAlgebras
+
+-- Section 2. Fusion and Hopf operators.
+#print axioms leftFusion
+#print axioms rightFusion
+#print axioms LeftFusionInvertible
+#print axioms RightFusionInvertible
+#print axioms Adjunction.left
+#print axioms Adjunction.right
+#print axioms Adjunction.fusion_left
+#print axioms Adjunction.fusion_right
+#print axioms Adjunction.left_at
+#print axioms Adjunction.right_at
+#print axioms Adjunction.hopf_iff
+#print axioms Adjunction.preHopf_iff
+#print axioms Adjunction.left_iff
+#print axioms Adjunction.right_iff
+#print axioms Adjunction.left_comp
+#print axioms Adjunction.right_comp
+#print axioms Adjunction.left_iso_comp
+#print axioms Adjunction.right_iso_comp
+#print axioms CarrierMap.inverse
+#print axioms CarrierMap.iso
+#print axioms isIso_of_free
+
+-- Proposition 3.5. The induced maps on internal Homs are mates.
+#print axioms Adjunction.leftComparison
+#print axioms Adjunction.rightComparison
+#print axioms Adjunction.left_mate
+#print axioms Adjunction.right_mate
+#print axioms Adjunction.left_hopf_iff
+#print axioms Adjunction.right_hopf_iff
+
+-- Theorem 3.6. Both the general criterion and chosen lifts.
+#print axioms Adjunction.left_preserves_iff
+#print axioms Adjunction.right_preserves_iff
+#print axioms left_closed_iff
+#print axioms right_closed_iff
+#print axioms leftClosed
+#print axioms rightClosed
+#print axioms ParametricLifting.transpose
+#print axioms ParametricLifting.BinaryAntipode
+#print axioms left_comparison
+#print axioms right_comparison
+#print axioms left_binary_iff
+#print axioms right_binary_iff
+#print axioms ParametricLifting.antipode
+#print axioms ParametricLifting.BinaryAntipode.invertible
+#print axioms CarrierMap.Binary.inverse
+
+-- Theorem 3.10.
+#print axioms left_dual_of_operator
+#print axioms right_dual_of_operator
+#print axioms left_unary_iff
+#print axioms right_unary_iff
+
+-- Theorem 3.13 and Lemma 3.14.
+#print axioms Lifting.functor
+#print axioms Lifting.Paired
+#print axioms Lifting.Paired.adjunction
+#print axioms Lifting.Paired.cell_rev
+#print axioms Lifting.Paired.rev_cell
+#print axioms Lifting.Paired.unique
+#print axioms Lifting.rightLift
+#print axioms Lifting.paired_rightLift
+#print axioms Lifting.lift_iff
+
+-- Maschke, Theorem 6.11 and Remark 6.12, right side.
+#print axioms rightPreHopf_iff
+#print axioms maschke_pre
+#print axioms RightModule.decomposition
+#print axioms RightModule.ofIso
+#print axioms RightModule.preserved_of_induce
+#print axioms RightModule.fundamental_pre

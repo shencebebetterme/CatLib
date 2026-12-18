@@ -1,0 +1,89 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 08:28:16 +08:00
+-/
+module
+
+public import CatLib.CategoryTheory.Monoidal.Bimonad
+
+/-! # Hopf monads on monoidal categories
+
+Alain Bruguières, Steve Lack and Alexis Virelizier,
+[arXiv:1003.1920v4](https://arxiv.org/abs/1003.1920v4).
+-/
+
+open CatLib CatLib.Bimonad CatLib.MonadAlgebras
+
+-- Section 2. Fusion and Hopf operators.
+#check leftFusion
+#check rightFusion
+#check LeftFusionInvertible
+#check RightFusionInvertible
+#check Adjunction.left
+#check Adjunction.right
+#check Adjunction.fusion_left
+#check Adjunction.fusion_right
+#check Adjunction.left_at
+#check Adjunction.right_at
+#check Adjunction.hopf_iff
+#check Adjunction.preHopf_iff
+#check Adjunction.left_iff
+#check Adjunction.right_iff
+#check Adjunction.left_comp
+#check Adjunction.right_comp
+#check Adjunction.left_iso_comp
+#check Adjunction.right_iso_comp
+#check CarrierMap.inverse
+#check CarrierMap.iso
+#check isIso_of_free
+
+-- Proposition 3.5. The induced maps on internal Homs are mates.
+#check Adjunction.leftComparison
+#check Adjunction.rightComparison
+#check Adjunction.left_mate
+#check Adjunction.right_mate
+#check Adjunction.left_hopf_iff
+#check Adjunction.right_hopf_iff
+
+-- Theorem 3.6. Both the general criterion and chosen lifts.
+#check Adjunction.left_preserves_iff
+#check Adjunction.right_preserves_iff
+#check left_closed_iff
+#check right_closed_iff
+#check leftClosed
+#check rightClosed
+#check ParametricLifting.transpose
+#check ParametricLifting.BinaryAntipode
+#check left_comparison
+#check right_comparison
+#check left_binary_iff
+#check right_binary_iff
+#check ParametricLifting.antipode
+#check ParametricLifting.BinaryAntipode.invertible
+#check CarrierMap.Binary.inverse
+
+-- Theorem 3.10.
+#check left_dual_of_operator
+#check right_dual_of_operator
+#check left_unary_iff
+#check right_unary_iff
+
+-- Theorem 3.13 and Lemma 3.14.
+#check Lifting.functor
+#check Lifting.Paired
+#check Lifting.Paired.adjunction
+#check Lifting.Paired.cell_rev
+#check Lifting.Paired.rev_cell
+#check Lifting.Paired.unique
+#check Lifting.rightLift
+#check Lifting.paired_rightLift
+#check Lifting.lift_iff
+
+-- Maschke, Theorem 6.11 and Remark 6.12, right side.
+#check rightPreHopf_iff
+#check maschke_pre
+#check RightModule.decomposition
+#check RightModule.ofIso
+#check RightModule.preserved_of_induce
+#check RightModule.fundamental_pre

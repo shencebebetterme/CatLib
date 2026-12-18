@@ -1,0 +1,25 @@
+# Hopf monads on monoidal categories
+
+Alain Bruguières, Steve Lack and Alexis Virelizier, [arXiv:1003.1920v4](https://arxiv.org/abs/1003.1920v4). [Lean reader](Main.lean) · [axiom audit](../../Tests/HopfAdjunctions.lean).
+
+## Fusion and Hopf adjunctions
+
+The [fusion operators](../../CatLib/CategoryTheory/Monoidal/Bimonad/Fusion.lean) use the multiplication of the monad on one tensor factor. When that factor is a general algebra, its action replaces the multiplication. The proof of [Lemma 2.19](../../CatLib/CategoryTheory/MonadFreeTest.lean) constructs the inverse on any algebra using the unit, inverse on a free algebra and algebra action.
+
+[Propositions 2.14 and 2.16 and Theorem 2.15](../../CatLib/CategoryTheory/Monoidal/Bimonad/HopfAdjunction.lean) compare fusion with the Hopf operators for a monoidal adjunction. They cover both sides separately, composition and the pre-Hopf tests at the unit.
+
+## Closed and rigid categories
+
+[Proposition 3.5](../../CatLib/CategoryTheory/Monoidal/Bimonad/ClosedAdjunction.lean) identifies the internal Hom comparison as the mate of the Hopf operator. Theorem 3.6 uses arbitrary choices of adjunctions for tensoring. For example, `Adjunction.left_preserves_iff` tests whether each functor tensoring on the right in the algebra category has a right adjoint whose comparison is invertible. [The construction](../../CatLib/CategoryTheory/Monoidal/Bimonad/Closed.lean) supplies the right adjoints.
+
+The [binary antipode](../../CatLib/CategoryTheory/ParametricLifting.lean) has components from T[TX,Y] to [X,TY]. We express naturality in X and the two axioms on their mates β(X,Y), from TY ⊗ X to T(Y ⊗ TX) on the left side. In this presentation (1b) composes β with fusion to give TY ⊗ η(X). Equation (1a) starts with the opmonoidal comparison, then applies β(TX,Y) and T(Y ⊗ μ(X)), giving T(Y ⊗ η(X)). The lemmas `left_comparison` and `right_comparison` identify the comparison in this [general inverse construction](../../CatLib/CategoryTheory/MonadBinaryInverse.lean) with the opmonoidal map. The right side reverses the tensor factors.
+
+[Theorem 3.10](../../CatLib/CategoryTheory/Monoidal/Bimonad/FusionRigidity.lean) compares fusion with the [unary antipodes](../P20060408_Bruguieres_Virelizier_HopfMonads/README.md). For a single algebra with dualizable carrier, invertibility at the unit and the carrier dual suffices to lift the dual. The proof defines the dual action by transposing evaluation and verifies coevaluation by cancellation.
+
+[Theorem 3.13](../../CatLib/CategoryTheory/MonadLifting.lean) works for two arbitrary monads. The lifting datum for the left adjoint extends to a pair exactly when it is invertible. The mate of the inverse is the unique possible partner. The construction lifts the unit and counit to actual algebra morphisms.
+
+## Pre-Hopf modules
+
+[Theorem 6.11 and Remark 6.12](../../CatLib/CategoryTheory/Monoidal/Bimonad/PreHopf.lean) are proved for right Hopf modules. The free functor is an equivalence exactly when T reflects isomorphisms and admits and preserves the coinvariant equalizers. In the reverse construction an isomorphism from a free module gives the equalizer. Its preservation follows from the split descent map. Maschke’s criterion also holds under the right pre-Hopf hypothesis.
+
+The separate left-module descent proof, the central Hopf algebra and coalgebra constructions, cross quotients, and bialgebroids lie outside this reader.
