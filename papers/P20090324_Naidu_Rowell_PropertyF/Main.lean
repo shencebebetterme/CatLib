@@ -1,0 +1,67 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 21:28:13 +08:00
+-/
+module
+
+public import CatLib.FusionCategory.Braid.Metaplectic
+public import CatLib.FusionCategory.Braid.NeutralCenter
+public import CatLib.FusionCategory.Braid.SmallDimension
+public import CatLib.FusionCategory.Braid.Two
+
+/-! # Naidu and Rowell, A finiteness property for braided fusion categories -/
+
+open CatLib
+
+-- §2. Property F, transport and the group-theoretical criterion.
+#check ArtinBraid.PropertyF
+#check ArtinBraid.PropertyF.of_faithful
+#check IsGroupTheoreticalFusion.propertyF
+#check groupTheoretical_of_integral_nilpotent_braided
+#check groupTheoretical_of_adjoint_centralizer_le
+
+-- §3. Theorems 3.3 and 3.5 from the indicated link entries.
+#check ClosedSimpleClasses.adjoint_le_of_half
+#check ClosedSimpleClasses.groupTheoretical_of_large_symmetric
+#check FusionCenter.PositiveRibbon.centralizes_of_link
+#check Metaplectic.symmetric_minor
+#check Metaplectic.groupTheoretical_of_minor
+#check Metaplectic.Table
+#check Metaplectic.Table.groupTheoretical
+#check Metaplectic.typeB
+#check Metaplectic.typeD
+
+-- §4. Corollary 4.3 and Theorem 1.1(i), without self-duality.
+#check DegreeTwo.Small
+#check DegreeTwo.Small.integral
+#check DegreeTwo.intersection
+#check DegreeTwo.triple
+#check DegreeTwo.fixes_constituent
+#check DegreeTwo.nilpotent
+#check DegreeTwo.common_stabilizer
+#check DegreeTwo.centralizes_entry
+#check DegreeTwo.square_unit
+#check DegreeTwo.twist_one
+#check DegreeTwo.common_boson
+#check DegreeTwo.fixed_end
+#check DegreeTwo.pointed_target
+#check DegreeTwo.pointed_quotient
+#check DegreeTwo.propertyF
+
+-- §4. Numerical obstructions and Theorem 1.1(ii).
+#check CommonDivisor.exists_neutral
+#check CommonDivisor.universal_card
+#check CommonDivisor.missing_degree
+#check CommonDivisor.fourth_power
+#check CommonDivisor.composite_square
+#check CommonDivisor.pointed_pq_cube
+#check CommonDivisor.small_nonpointed
+#check CommonDivisor.small_groupTheoretical
+#check CommonDivisor.modular_propertyF
+
+-- §5. The neutral component of the center, Theorem 1.1(iv).
+#check FusionGrading.neutralRestriction_faithful
+#check FusionGrading.pointed_neutral
+#check FusionGrading.neutral_center_propertyF
+#check FusionGrading.tambara_yamagami

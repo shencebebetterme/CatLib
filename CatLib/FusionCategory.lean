@@ -12,6 +12,10 @@ public import CatLib.FusionCategory.Morita
 public import CatLib.FusionCategory.Condensation
 public import CatLib.FusionCategory.OddSquarefree.Classification
 public import CatLib.FusionCategory.Pointed
+public import CatLib.FusionCategory.Braid.Metaplectic
+public import CatLib.FusionCategory.Braid.NeutralCenter
+public import CatLib.FusionCategory.Braid.SmallDimension
+public import CatLib.FusionCategory.Braid.Two
 public import CatLib.FusionCategory.Equivariant.Dimension
 public import CatLib.FusionCategory.FibonacciAction
 public import CatLib.FusionCategory.GeneratorInterchange.Extension
