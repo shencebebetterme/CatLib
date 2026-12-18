@@ -156,4 +156,41 @@ theorem kronecker_max_root (p : ℤ[X]) (hm : p.Monic) {s : ℝ} (hs : 0 ≤ s) 
   rw [top, show angle = 2 * (Real.pi/n) by dsimp [angle]; ring, Real.cos_two_mul]
   ring
 
+/-- Kronecker's interval theorem. Each root of a monic integer polynomial
+with spectrum in [-2,2] is the sum of a root of unity and its inverse. -/
+theorem kronecker_interval (p : ℤ[X]) (hm : p.Monic) {x : ℂ} (hx : aeval x p = 0)
+    (bound : ∀ z : ℂ, aeval z p = 0 → ∃ t : ℝ, -2 ≤ t ∧ t ≤ 2 ∧ z = (t : ℂ)) :
+    ∃ q : ℂ, IsOfFinOrder q ∧ x = q + q⁻¹ := by
+  obtain ⟨t,lo,hi,rfl⟩ := bound x hx
+  obtain ⟨q,qn,_,eq⟩ := exists_circlePoint (t := t + 2) (by linarith) (by linarith)
+  push_cast at eq
+  have it : IsIntegral ℤ (t : ℂ) := ⟨p,hm,hx⟩
+  have iq : IsIntegral ℤ q := integral_of_circleValue qn (eq.symm ▸ it.add (by simpa using isIntegral_natCast (R := ℤ) (B := ℂ) 2))
+  unfold circleValue at eq
+  have qt := add_right_cancel eq
+  let K := ℚ⟮q⟯
+  let Q : K := AdjoinSimple.gen ℚ q
+  let : FiniteDimensional ℚ K := adjoin.finiteDimensional (iq.tower_top (A := ℚ))
+  let : NumberField K := {}
+  have iQ : IsIntegral ℤ Q := (isIntegral_algebraMap_iff (A := K) (B := ℂ)).mp iq
+  have nQ : Q ≠ 0 := fun e => qn (by change (Q : ℂ) = 0; rw [e]; rfl)
+  let y := Q + Q⁻¹
+  have py : aeval y p = 0 := by
+    apply (algebraMap K ℂ).injective
+    have h : algebraMap K ℂ y = q + q⁻¹ := by rw [show y = Q + Q⁻¹ from rfl,map_add,map_inv₀]; rfl
+    rw [← aeval_algebraMap_apply,h,qt,hx,map_zero]
+  obtain ⟨m,pos,h⟩ := NumberField.Embeddings.pow_eq_one_of_norm_le_one K ℂ nQ iQ (fun φ => by
+    have e := aeval_algHom_apply φ.toIntAlgHom y p
+    change aeval (φ y) p = φ (aeval y p) at e
+    rw [py,map_zero] at e
+    obtain ⟨r,hr,hr',ev⟩ := bound _ e
+    apply le_of_eq
+    apply norm_one_of_circleValue ((map_ne_zero φ).mpr nQ) (t := r + 2) (by linarith) (by linarith)
+    simp only [y,map_add,map_inv₀] at ev
+    simp [circleValue,ev])
+  refine ⟨q,isOfFinOrder_iff_pow_eq_one.mpr ⟨m,pos,?_⟩,qt.symm⟩
+  have mapped := congrArg (algebraMap K ℂ) h
+  rw [map_pow,map_one] at mapped
+  exact mapped
+
 end CatLib
