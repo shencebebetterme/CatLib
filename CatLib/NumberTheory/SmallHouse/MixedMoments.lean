@@ -107,7 +107,8 @@ theorem mix31 (ha : ‖a‖ = 1) (b : ℂ) :
     inner h.prime.pos root h.right.pow_eq_one]
 
 theorem corr (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) {t : ℝ}
-    (case' : t = 2 ∨ t = 1 ∧ 37/10 ≤ |2*a.re + 2*b.re|) :
+    (case' : t = 2 ∨ t = 1 ∧ (37/10 ≤ |2*a.re + 2*b.re| ∨
+      (2*a.re)^2 = 3 ∧ (2*b.re)^2 = 3)) :
     -(p:ℝ)*t ≤ ∑ k ∈ range p, tone u a k ^3 * tone v b k := by
   have big := h.large
   rw [h.mix31 ha]

@@ -56,13 +56,29 @@ theorem alignment (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
     (by simp only [Complex.neg_re]; linarith)
   simpa [show (-a)^3 = -(a^3) by ring] using h
 
+theorem sq_coords (ha : ‖a‖ = 1) : a.re^2+a.im^2 = 1 := by
+  rw [sq,sq,← Complex.normSq_apply,Complex.normSq_eq_norm_sq,ha,one_pow]
+
 theorem corr_bound (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) {t : ℝ}
-    (cases' : t = 2 ∨ t = 1 ∧ 37/10 ≤ |2*a.re + 2*b.re|) :
+    (cases' : t = 2 ∨ t = 1 ∧ (37/10 ≤ |2*a.re + 2*b.re| ∨
+      (2*a.re)^2 = 3 ∧ (2*b.re)^2 = 3)) :
     -t ≤ 2*(a^3*conj b).re := by
   rcases cases' with rfl|⟨rfl,h⟩
   · have b := (abs_le.mp (Complex.abs_re_le_norm (a^3*conj b))).1
     simp only [norm_mul,norm_pow,RCLike.norm_conj,ha,hb,one_pow,one_mul] at b
     linarith
-  exact alignment ha hb h
+  rcases h with h|⟨x,y⟩
+  · exact alignment ha hb h
+  have r : (a^3).re = 0 := by
+    rw [show a^3 = a*a*a by ring]
+    simp only [Complex.mul_re,Complex.mul_im]
+    linear_combination a.re * x - 3*a.re * sq_coords ha
+  have u : (a^3).im^2 = 1 := by
+    have e := sq_coords (show ‖a^3‖ = 1 by simp [ha])
+    rw [r] at e
+    linarith
+  have v : b.im^2 = 1/4 := by linarith [sq_coords hb]
+  rw [Complex.mul_re,r,Complex.conj_im]
+  nlinarith [sq_nonneg ((a^3).im+2*b.im)]
 
 end CatLib.CyclotomicMean.Harmonic

@@ -59,14 +59,15 @@ theorem fourth (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) :
   ring
 
 theorem fourth_lb (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) {t : ℝ}
-    (case' : t = 2 ∨ t = 1 ∧ 37/10 ≤ |2*a.re + 2*b.re|) :
+    (case' : t = 2 ∨ t = 1 ∧ (37/10 ≤ |2*a.re + 2*b.re| ∨
+      (2*a.re)^2 = 3 ∧ (2*b.re)^2 = 3)) :
     (36 - 4*t)*p ≤ ∑ k ∈ range p, (tone u a k + tone v b k)^4 := by
   rw [h.fourth ha hb]
   by_cases c : Cross u v
   · rw [h.flip.zero_corr hb a (h.exclusive c)]
     linarith [h.corr ha hb case']
   rw [h.zero_corr ha b c]
-  have r := h.flip.corr hb ha (t := t) (by rwa [add_comm (2*b.re)])
+  have r := h.flip.corr hb ha (t := t) (by rwa [add_comm (2*b.re),@and_comm ((2*b.re)^2 = 3) ((2*a.re)^2 = 3)])
   linarith
 
 theorem four_impossible (pl : 17 ≤ p) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
@@ -82,7 +83,7 @@ theorem four_impossible (pl : 17 ≤ p) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
     have s := abs_le.mp ((Complex.abs_re_le_norm b).trans_eq hb)
     rw [abs_le]
     constructor <;> linarith
-  linarith [upper _ cap (by norm_num),h.fourth_lb ha hb (.inr ⟨rfl,l⟩)]
+  linarith [upper _ cap (by norm_num),h.fourth_lb ha hb (.inr ⟨rfl,.inl l⟩)]
 
 end Modes
 
