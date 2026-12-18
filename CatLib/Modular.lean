@@ -14,6 +14,7 @@ public import CatLib.Modular.MugerCriterion
 public import CatLib.Modular.PremodularTwistBound
 public import CatLib.Modular.VafaCentralChargeBound
 public import CatLib.Modular.ColumnCharge
+public import CatLib.Modular.LinearGalois
 public import CatLib.Modular.FusionTraceInteger
 public import CatLib.Modular.SelfCrossing
 

@@ -4,7 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-17 21:18:41 +08:00
 -/
 import CatLib.FusionCategory.Grading.DimensionFields
-import CatLib.Modular.ColumnCharge
+import CatLib.Modular.LinearGalois
 import CatLib.FusionCategory.Witt.DimensionField
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
@@ -46,12 +46,15 @@ example [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C) :
 #print axioms BasedRingData.dimension_degree_dvd_two
 #print axioms BasedRingData.globalFPField_eq_of_odd
 
--- Proposition 2.1 and Corollary 2.2. See the guide for the lift hypothesis.
+-- Proposition 2.1 and Corollary 2.2.
 #print axioms dvd_carmichaelBound_iff
 #print axioms carmichael_bound_eq
 #print axioms orderOf_dvd_carmichaelBound
 #print axioms FusionCenter.columnField_abelian
 #print axioms FusionCenter.columnExponent_fixes
+#print axioms FusionCenter.squaredGaloisSymmetry
+#print axioms FusionCenter.normalized_twist_order_dvd
+#print axioms FusionCenter.centralCharge_order_dvd
 #print axioms FusionCenter.normalized_twist_bound
 #print axioms FusionCenter.centralCharge_bound_of_linear
 #print axioms FusionCenter.centralCharge_projective_bound

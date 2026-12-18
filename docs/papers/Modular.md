@@ -137,7 +137,9 @@ For any matrix `Z` of nonnegative integers commuting with the categorical `S`, [
 
 [Lean reader](../../papers/P2012_Dong_Lin_Ng_CongruenceProperty/Main.lean)
 
-**Partial, Lemma 4.2 and Theorem II(iii).** [`centerSquaredTwistSymmetry`](../../CatLib/FusionCategory/Center/WindingOne.lean) treats the canonical center action. For a general complex modular category [`ribbon_galois_twist_ratios`](../../CatLib/FusionCategory/Center/ProjectiveGalois.lean) proves that the character permutation `π` also satisfies `σ²(θᵢ/θⱼ) = θ_{π(i)}/θ_{π(j)}`. This removes the choice of overall scalar from a useful arithmetic test. The linear normalization for every lift and the vertex-operator-algebra conjecture are outside these results.
+**Partial, Lemma 4.2 and Theorem II(iii).** [`centerSquaredTwistSymmetry`](../../CatLib/FusionCategory/Center/WindingOne.lean) treats the canonical center action. For a general complex modular category [`ribbon_galois_twist_ratios`](../../CatLib/FusionCategory/Center/ProjectiveGalois.lean) proves that the character permutation `π` also satisfies `σ²(θᵢ/θⱼ) = θ_{π(i)}/θ_{π(j)}`.
+
+For every cube root γ of the multiplicative central charge, [`ribbon_galois_normalized_twists`](../../CatLib/Modular/LinearGalois.lean) proves the exact relation `σ²(θᵢ/γ) = θ_{π(i)}/γ` from [equation (4.7)](https://arxiv.org/pdf/1201.6644v7#page=22). The [modular relations](../../CatLib/Modular/LinearCongruenceSymmetry.lean) reduce the discrepancy to a cube root of unity. A [central extension argument](../../CatLib/GroupTheory/CubicMultiplier/Descent.lean) kills it by transfer and descent along the levels divisible by nine. This covers the normalized translation and its inverse. The vertex-operator-algebra conjecture and the full linear congruence theorem remain outside this proof.
 
 <a id="p13"></a>
 

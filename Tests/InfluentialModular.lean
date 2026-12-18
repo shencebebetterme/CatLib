@@ -155,6 +155,9 @@ end ComplexModular
 #print axioms ribbonTwistLevel_dvd_rankBound
 #print axioms centerSquaredTwistSymmetry
 #print axioms ribbon_galois_twist_ratios
+#print axioms CubicMultiplier.trivial
+#print axioms ribbon_galois_normalized_twists
+#print axioms squaredGaloisSymmetry
 #print axioms categoricalCauchy_cyclotomic
 #print axioms ModularRankModel.finite
 #print axioms finite_modular_family_of_rank_le
