@@ -66,6 +66,10 @@ structure Test (V : Set I) (l : ℕ) : Prop where
   dual : ∀ i, fusionDualClass ℂ i ∈ V ↔ i ∈ V
   singles : ∀ i ∈ V, Protected V l (single i)
   rows : ∀ b : J, Protected V l (row b)
+  localRows : ∀ (S : ClosedSimpleClasses ℂ C) (b : SimpleClass (Center S.Category))
+    (m : ℕ), IndexFactor S m →
+      Protected V l ((m : ℤ) • fun i => (localRow S b i : ℤ)) ∧
+      ∃ i ∈ V, localRow S b i ≠ 0 ∧ Protected V l (((m * localRow S b i : ℕ) : ℤ) • single i)
   subcategories : ∀ S : ClosedSimpleClasses ℂ C, Protected V l (squares {i | S.mem i})
   orbits : ∀ n i, Protected V l ((g : ℤ) • squares (piece C (n+1) i))
   meets : ∀ n i, ∃ j ∈ piece C (n+1) i, j ∈ V ∧ Protected V l ((g : ℤ) • single j)
@@ -125,10 +129,21 @@ theorem common_prime : ∃ l, Test {i | w i ≠ 0} l := by
   have one : (1 : R) ≠ 0 := fun e => h.global (by
     simpa only [one_mul,zero_mul] using congrArg (fun z => z * ∑ i, w i ^ 2) e)
   refine ⟨l,prime,shared h prime van,h.unit.trans_ne one,fun i => by simp [h.dual],
-    fun i hi => keep _ (by rw [value_single]; exact hi),?_,?_,?_,?_⟩
+    fun i hi => keep _ (by rw [value_single]; exact hi),?_,?_,?_,?_,?_⟩
   · intro b
     apply keep
     simpa [value,row] using h.center b
+  · intro S b m factor
+    have nz := h.localCenter S b m factor
+    constructor
+    · apply keep
+      rw [map_smul,zsmul_eq_mul,Int.cast_natCast]
+      simpa [value] using nz
+    rw [mul_sum] at nz
+    obtain ⟨i,_,hi⟩ := exists_ne_zero_of_sum_ne_zero nz
+    refine ⟨i,fun z => hi (by rw [z,mul_zero,mul_zero]),
+      fun z => hi (by rw [z,Nat.cast_zero,zero_mul,mul_zero]),keep _ ?_⟩
+    rwa [map_smul,zsmul_eq_mul,value_single,Int.cast_natCast,Nat.cast_mul,mul_assoc]
   · intro S
     apply keep
     rw [value_squares h]

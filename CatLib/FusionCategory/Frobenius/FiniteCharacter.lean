@@ -5,15 +5,15 @@ Created: 2026-12-18 23:52:34 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Frobenius.FiniteObstruction
-public import CatLib.FusionCategory.Frobenius.CenterOrbitTest
+public import CatLib.FusionCategory.Frobenius.SubcategoryRows
 
 /-! # Simultaneous finite-ring constraints on all the orbits
 
 A failure in a spherical category produces an ordinary fusion character
 in a finite commutative ring. Its values may vanish, but the global
 dimension, every subcategory dimension, every orbit mass, and every
-restriction from a central simple survive in the same ring.
+restriction from a central simple survive in the same ring. This
+includes the central simples of every fusion subcategory.
 -/
 
 @[expose] public section
@@ -47,6 +47,8 @@ structure FiniteCharacter (w : I → R) : Prop where
     (∑ i ∈ univ.filter (· ∈ piece C (n+1) x), w i ^ 2) ≠ 0
   subcategories : ∀ S : ClosedSimpleClasses ℂ C, (∑ i ∈ univ.filter S.mem, w i ^ 2) ≠ 0
   center : ∀ b : J, (∑ i, (F i b : R) * w i) ≠ 0
+  localCenter : ∀ (S : ClosedSimpleClasses ℂ C) (b : SimpleClass (Center S.Category))
+    (m : ℕ), IndexFactor S m → (m : R) * (∑ i, (localRow S b i : R) * w i) ≠ 0
 
 def FiniteObstruction (x : I) : Prop :=
   ∃ (A : Type) (_ : CommRing A) (_ : Finite A) (w : I → A), FiniteCharacter w ∧ w x = 0
@@ -128,6 +130,12 @@ theorem reduced_character (v : 𝓞 (K) →+* R)
       exact ribbonDimension_ne_zero _ b
     simpa only [t,map_sum,map_mul,map_natCast] using keep t (eq.trans_ne nz)
       (by rw [eq,intrinsic_eq_spherical s p hs]; exact sphericalClass_divisibility ℂ p hs b.rep)
+  · intro S b m factor
+    have ⟨nz,hi⟩ := local_class S p hs s factor b
+    let t := (m : 𝓞 (K)) * ∑ i : I, (localRow S b i : 𝓞 (K)) * u i
+    have eq : emb (K) t = (m : ℂ) * ∑ i : I, (localRow S b i : ℂ) * pivotalDimension ℂ p i.rep := by
+      simp only [t,map_sum,map_mul,map_natCast,lift_val]
+    simpa only [t,map_mul,map_sum,map_natCast] using keep t (eq.trans_ne nz) (by rw [eq]; exact hi)
 
 theorem of_failure (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
     (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :

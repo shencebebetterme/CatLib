@@ -61,6 +61,19 @@ example [Fintype (SimpleClass C)] (p : PivotalStructure C) (hs : p.IsSpherical)
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
   Tower.of_coprime_certificates p hs s x (.inr ha) (.inl hb) cop
 
+section
+attribute [local instance] centerRigid Abelian.hasFiniteBiproducts ClosedSimpleClasses.fusionCategory
+
+example [Fintype (SimpleClass C)] (S : ClosedSimpleClasses ℂ C)
+    (p : PivotalStructure C) (hs : p.IsSpherical)
+    (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep) (x : SimpleClass C)
+    (b : SimpleClass (Center S.Category))
+    (only : ∀ i, Tower.localRow S b i ≠ 0 → i = x) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
+  Tower.of_local_products S p hs s x b (m := 1) (.inl rfl) fun i ne nz => (ne (only i nz)).elim
+
+end
+
 example : DegreeTwoGeneratorTest ↔ Palcoux.Theorem11 := degree_two_generator_test_iff
 
 example (test : DegreeTwoGeneratorTest) : Palcoux.Intrinsic C :=
@@ -1603,6 +1616,10 @@ end
 #print axioms Tower.PrimeOrbit.Test.matching
 #print axioms Tower.PrimeOrbit.Test.shifted
 #print axioms Tower.of_coprime_certificates
+#print axioms Tower.local_class
+#print axioms Tower.PrimeOrbit.Test.local_output
+#print axioms Tower.of_local_minors
+#print axioms Tower.of_local_products
 #print axioms Palcoux.theorem11_intrinsic
 #print axioms Palcoux.theorem11_of_configuration_covers
 #print axioms integral_basis_at_place

@@ -100,6 +100,12 @@ Extending by zero gives a nonzero vector $v$ supported on $O\cap V$ and satisfyi
 
 For two orbits and any common actor, the [difference of the two actions](../../CatLib/FusionCategory/Frobenius/OrbitMatching.lean) $N_a\otimes I-I\otimes N_a$ kills the tensor of the two vectors. Use columns covering the product of the two surviving sets. Every square determinant using these columns and rows of the differences is divisible by $\ell$, even when the actor varies by row. One may simply delete pairs containing the target label. Two coprime determinants settle that label, and one may also combine this test with the preceding single-orbit test. The outstanding issue is to exclude common characters in all realizable cases.
 
+### Using centers of smaller categories
+
+Take any fusion subcategory $S$ and a simple $b$ of $Z(S)$. Write $c_i$ for the multiplicities in its underlying object in the ambient category. The [class equation in the subcategory](../../CatLib/FusionCategory/Frobenius/SubcategoryRows.lean) gives $\dim(S)/\sum_i c_i\delta_i$ integral. The index gives $D/(m\sum_i c_i\delta_i)$ integral for $m=1$, and also for $m=|U(\mathcal C)|$ whenever $S$ is a positive stage. Thus the same finite quotient must keep at least one summand $m c_y w_y$ nonzero for every such row.
+
+This gives a [constituent-by-constituent test](../../CatLib/FusionCategory/Frobenius/LocalMinors.lean). For each $y\ne x$ with $c_y>0$, one may choose a different product $a_y x$ whose only output other than $x$ is $y$. If $N_{a_y x}^y$ divides $m c_y$ for each of these choices, the quotient for $x$ is integral. This includes a central restriction consisting entirely of copies of $x$. More generally one can isolate each $y$ by a separate determinant. The test requires no condition on labels absent from this restriction.
+
 ### The four-twist case without a weak-integrality hypothesis
 
 A [one-dimensional character](../../CatLib/FusionCategory/Frobenius/LocalTwistField.lean) $\chi$ gives a twist-one constituent of induction of the unit. The generalized indicator at this constituent computes the twist moments with weights $\overline{B_{bi}\chi(Fb)/f_\chi}$, where $F$ is the forgetful functor and $f_\chi$ the formal codegree. If all twists above $i$ are $n$-th roots, the degree-$n$ trace is $\overline{\chi(i)}$. In particular, if $i$ generates, all Frobenius–Perron dimensions lie in $\mathbb Q(\zeta_n)$. For $n=3,4,6$ this forces integrality.

@@ -29,6 +29,7 @@ public import CatLib.FusionCategory.Frobenius.LocalBar
 public import CatLib.FusionCategory.Frobenius.LocalBlockSymmetry
 public import CatLib.FusionCategory.Frobenius.LocalChains
 public import CatLib.FusionCategory.Frobenius.LocalMatrices
+public import CatLib.FusionCategory.Frobenius.LocalMinors
 public import CatLib.FusionCategory.Frobenius.LocalNilpotence
 public import CatLib.FusionCategory.Frobenius.LocalSymmetry
 public import CatLib.FusionCategory.Frobenius.LocalTraceBounds
@@ -39,7 +40,6 @@ public import CatLib.FusionCategory.Frobenius.OrderedTests
 public import CatLib.FusionCategory.Frobenius.ParityResults
 public import CatLib.FusionCategory.Frobenius.PeriodMatch
 public import CatLib.FusionCategory.Frobenius.PerturbationMoments
-public import CatLib.FusionCategory.Frobenius.OrbitMatching
 public import CatLib.FusionCategory.Frobenius.ReflectionModel
 public import CatLib.FusionCategory.Frobenius.RemainingCenters
 public import CatLib.FusionCategory.Frobenius.PairedGram
@@ -104,6 +104,9 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   `Tower.PrimeOrbit.Test.eigenvector` gives a common residue character
   on every orbit. `Tower.of_coprime_certificates` also allows determinants
   comparing two actions after deletion of the target label.
+  `Tower.of_local_minors` permits a separate elimination for each
+  constituent of a single restriction from any subcategory center.
+  `Tower.of_local_products` gives the one-product version.
 * `Frobenius.degree_two_generator_test_iff` permits assuming the grading
   has order two, every stage has rank at least four, and the ambient
   rank is at least six and exceeds every orbit count by at least four.
