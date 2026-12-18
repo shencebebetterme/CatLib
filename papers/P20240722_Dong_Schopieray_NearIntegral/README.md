@@ -42,8 +42,13 @@ Write ρ for the label missing from the subring, κ for the multiplicity of ρ i
 * **Proposition 4.12.** The [sign argument](../../CatLib/FusionCategory/NearIntegral/Signs.lean) proves that the complementary subcategory D is always symmetric. It is Tannakian exactly when it lies in the Müger center. Otherwise κ = 0, the global FP dimension is 2N and the [exceptional twist](../../CatLib/FusionCategory/NearIntegral/Twists.lean) satisfies θρ¹⁶ = 1 for every ribbon structure.
 * The [self-crossing identity](../../CatLib/Modular/SelfCrossing.lean) expresses θρ² dim(ρ) as a weighted sum of ordinary traces. Here each summand is a Gaussian integer since the normalized crossing squares to a sign on every nonzero channel. Squaring the sum and dividing by N puts θρ⁴ in ℚ(i). [Torsion in that field](../../CatLib/NumberTheory/GaussianTorsion.lean) has order dividing four.
 
+## Group representations
+
+* **Proposition 4.13.** Write N = FPdim(D) as in §3.1. When the categorical dimension is 3N, the [group theorem](../../CatLib/FusionCategory/NearIntegral/Group.lean) gives a linear tensor equivalence with Rep(G) for a group of order 3N. The equivalence need not preserve the given braiding.
+* The proof also works for any odd square-free FP index. A nontransparent ordinary simple would force κ = 0 and index two. Hence D is transparent and Tannakian. The [index argument](../../CatLib/FusionCategory/OddSquarefree/Index.lean) applies the odd square-free theorem to the de-equivariantization and pulls its symmetry back along the faithful free module functor. Deligne’s theorem then supplies the group.
+
 ## Remaining scope
 
 **Proposition 4.4 remains open here.** In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. This identifies a gap in that argument. It leaves open whether the proposition holds.
 
-Proposition 4.13 on group representations and the case tables of Section 5 remain outside the checked results.
+The case tables of Section 5 are outside the selected targets.

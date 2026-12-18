@@ -6,6 +6,7 @@ Created: 2026-12-17 21:42:24 +08:00
 module
 
 public import CatLib.FusionCategory.NearIntegral.Adjoint
+public import CatLib.FusionCategory.NearIntegral.Group
 public import CatLib.FusionRing.NearIntegral.Ising
 
 /-! # Near-integral fusion
@@ -118,3 +119,10 @@ open CatLib
 #check SlTwo.SU2.equivalentAtFive_of_fibonacci
 #check IsNearIntegralAt.adjoint_of_irrational
 #check IsNearIntegralAt.adjoint_of_categorical
+
+-- Proposition 4.13.
+#check OddSquarefree.symmetrizable_of_index
+#check OddSquarefree.representation_of_symmetrizable
+#check IsNearIntegralAt.complement_mass
+#check IsNearIntegralAt.group_of_odd_squarefree_index
+#check IsNearIntegralAt.group_of_index_three

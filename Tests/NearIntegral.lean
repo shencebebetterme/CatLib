@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-17 21:42:26 +08:00
 -/
 import CatLib.FusionCategory.NearIntegral.Adjoint
+import CatLib.FusionCategory.NearIntegral.Group
 import CatLib.FusionRing.NearIntegral.Ising
 
 /-! # Near-integral fusion rules and characters -/
@@ -121,3 +122,10 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms SlTwo.SU2.equivalentAtFive_of_fibonacci
 #print axioms IsNearIntegralAt.adjoint_of_irrational
 #print axioms IsNearIntegralAt.adjoint_of_categorical
+
+-- Proposition 4.13.
+#print axioms OddSquarefree.symmetrizable_of_index
+#print axioms OddSquarefree.representation_of_symmetrizable
+#print axioms IsNearIntegralAt.complement_mass
+#print axioms IsNearIntegralAt.group_of_odd_squarefree_index
+#print axioms IsNearIntegralAt.group_of_index_three

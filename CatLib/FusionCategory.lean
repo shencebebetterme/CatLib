@@ -10,7 +10,9 @@ public import CatLib.FusionCategory.AlgebraBlocks
 public import CatLib.FusionCategory.AlgebraModules
 public import CatLib.FusionCategory.Morita
 public import CatLib.FusionCategory.Condensation
-public import CatLib.FusionCategory.OddSquarefree.Classification
+public import CatLib.FusionCategory.NearIntegral.Group
+public import CatLib.FusionCategory.NearIntegral.Adjoint
+public import CatLib.FusionCategory.OddSquarefree.Index
 public import CatLib.FusionCategory.Pointed
 public import CatLib.FusionCategory.Braid.Metaplectic
 public import CatLib.FusionCategory.Braid.NeutralCenter

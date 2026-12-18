@@ -29,7 +29,8 @@ set_option maxRecDepth 4000
 variable {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
 
 omit [CharZero k] in
-private theorem step {C : Type 1} [Category.{0} C] [BraidedFusionCategory k C]
+/-- Pull an odd symmetric crossing back along the free module functor. -/
+theorem of_deequivariantization {C : Type 1} [Category.{0} C] [BraidedFusionCategory k C]
     {G : Type} [Group G] [Fintype G] (F : FDRep k G ⥤ C)
     [F.Braided] [F.Additive] [F.Linear k] [F.Full] [F.Faithful]
     (central : ∀ V X, Centralizes X (F.obj V))
@@ -64,7 +65,7 @@ theorem symmetrizable {N : ℕ} (odd : Odd N) (sf : Squarefree N)
     have lt : m < N := by
       rw [e]
       exact (one_mul m).symm.trans_lt (Nat.mul_lt_mul_of_pos_right large pos)
-    apply step F t
+    apply of_deequivariantization F t
     have d : fusionGlobalFPDim (C := Modules F) k = m := by
       rw [dim_modules F t,dim,e,Nat.cast_mul,mul_div_cancel_left₀ _ (by exact_mod_cast Nat.card_pos.ne')]
     exact ih m lt (Odd.of_dvd_nat odd dv) (sf.squarefree_of_dvd dv) d
