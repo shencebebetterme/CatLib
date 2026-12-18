@@ -122,6 +122,9 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   The second indicators give a congruence in
   `Tower.Perron.pair_indicator_test`, raising the bound to 490
   in `Tower.Perron.of_small_first_pair`.
+  The character-weighted involutions in `Tower.second_exchange`
+  force a square index for unequal dimensions. Combined with the
+  central links, this gives `Tower.Perron.of_first_pair_below_650`.
 * `Tower.loop_twist_field` tests the odd multiplicities in the tensor
   square using the field of squared twist ratios. `Tower.prime_transport`
   computes prime power multiplicities modulo the prime after a common

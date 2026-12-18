@@ -175,9 +175,9 @@ example [Fintype (SimpleClass C)] (s : ∀ i : SimpleClass C, i.rep ≅ (doubleD
     (two : Nat.card (fusionUniversalGradingGroup ℂ C) = 2)
     {x y : SimpleClass C} (ne : x ≠ y) (pair : Tower.piece C 1 x = {x,y})
     (small : Tower.mass Tower.Perron.f
-      ((fusionBasedRingData (C := C) ℂ).upperCentralSeries 1) < 490) :
+      ((fusionBasedRingData (C := C) ℂ).upperCentralSeries 1) < 650) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
-  Tower.Perron.of_small_first_pair s two ne pair weak small
+  Tower.Perron.of_first_pair_below_650 s two ne pair weak small
 
 example : DegreeTwoGeneratorTest ↔ Palcoux.Theorem11 := degree_two_generator_test_iff
 
@@ -1703,6 +1703,16 @@ end
 #print axioms Tower.Perron.first_pair_cutoff
 #print axioms Tower.Perron.pair_indicator_test
 #print axioms Tower.Perron.of_small_first_pair
+#print axioms Tower.second_character_int
+#print axioms Tower.second_exchange
+#print axioms Tower.indicator_divisor
+#print axioms Tower.Perron.pair_second_exchange
+#print axioms Tower.Perron.index_square
+#print axioms Tower.Perron.link_row
+#print axioms Tower.Perron.link_indicator
+#print axioms Tower.Perron.exclude490
+#print axioms Tower.Perron.index_four_34
+#print axioms Tower.Perron.of_first_pair_below_650
 #print axioms Tower.square_channel
 #print axioms Tower.channel_twist_move
 #print axioms Tower.loop_twist_field

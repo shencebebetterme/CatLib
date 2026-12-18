@@ -45,7 +45,7 @@ structure CrossObstruction (x : I) (V : Set I) (l : ℕ) : Prop where
   commutes : ∀ n y, piece C (n+1) x = {x,y} → ∀ a ∈ insert y (T (n+1)),
     ∀ j : I, fusionMultiplicity ℂ x.rep a.rep j.rep = fusionMultiplicity ℂ a.rep x.rep j.rep
   split : ∀ n y, piece C (n+1) x = {x,y} →
-    (piece C 1 x = {x,y} ∧ (IsWeaklyIntegralFusion (C := C) ℂ → 490 ≤ mass Perron.f (T 1))) ∨
+    (piece C 1 x = {x,y} ∧ (IsWeaklyIntegralFusion (C := C) ℂ → 650 ≤ mass Perron.f (T 1))) ∨
     (2 ≤ n ∧ ∃ a ∈ T 1, a ∉ T n ∧ (B).Occurs x x a ∧ (B).Occurs a x x ∧
       ∃ z ∉ ({x,y} : Set I), (B).Occurs a x z)
 
@@ -95,7 +95,7 @@ theorem cross_of_failure (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
         exact ih ⟨a,ad_le (B) (closed_stage (B) (n+1)) ha,h⟩
     have one := (Set.Subset.antisymm equal back).trans pair
     refine .inl ⟨one,fun weak => le_of_not_gt fun small => fail
-      (Perron.of_small_first_pair s two ?_ one weak small)⟩
+      (Perron.of_first_pair_below_650 s two ?_ one weak small)⟩
     intro e
     obtain ⟨j,hj,bad⟩ := (obs 1).meets x
     rw [one,← e] at hj

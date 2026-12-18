@@ -253,6 +253,22 @@ $$\sqrt g\sum wt z^2=2gL(B\nu_x-A\nu_y).$$
 
 Divide by $P^2$ and multiply by $-(A\nu_y+B\nu_x)$. Integrality implies $P^2\mid 2gL(A^2-B^2)$. Between 312 inclusive and 490 exclusive, the [arithmetic constraints](../../CatLib/FusionCategory/Frobenius/PairGap.lean) leave only $(A,B,g,n)=(3,2,24,12)$ and $(3,2,25,25)$. The first violates this congruence at $P=13$. The second has no positive deviation row satisfying the class equation and strict bound. Thus [both labels satisfy divisibility for $M<490$](../../CatLib/FusionCategory/Frobenius/PairSmall.lean).
 
+### Second indicators and the complementary index
+
+Let $S$ be a set of non-unit labels such that every central restriction meeting $S$ is supported in $S$. For each one-dimensional character $\chi$ with codegree $f_\chi$, the [exchange identity](../../CatLib/FusionCategory/Frobenius/SecondExchange.lean) gives integers $k_i$ with
+$$\sum_{i\in S}\delta_i k_i=D\sum_{i\in S}\overline{\chi(i)/f_\chi}\,\nu_2(i).$$
+Indeed, the $k_i$ are traces of involutions at the twist-one central simple associated to $\chi$. Both sides expand into the same sum over the central rows, weighted by squared twists.
+
+For the unequal weakly integral odd pair above, the [complementary character](../../CatLib/FusionCategory/Frobenius/PairSecondExchange.lean) gives
+$$A k_x+B k_y=\sqrt n(B\nu_2(x)-A\nu_2(y)).$$
+The last factor is nonzero since both signs are units and $A\ne B$. Thus $\sqrt n$ is rational and integral, so [the entire index is a square](../../CatLib/FusionCategory/Frobenius/PairIndexSquare.lean), with no condition on twist orders.
+
+Write $n=d^2$ and $g=d^2e$. Each central restriction $rx+ly$ satisfies $t\mid dw$ by the [normalized Hopf link](../../CatLib/FusionCategory/Frobenius/PairClassLink.lean). If $P$ divides $(r-ml)t$ for every nonnegative integral solution, the [indicator congruence](../../CatLib/FusionCategory/Frobenius/LinkIndicator.lean) gives $P^2\mid 4gL^2(1-m^2)^2$. For $(A,B,d)=(3,4,2)$ take $m=2$ and $P=125$ to obtain $25\mid e$.
+
+The other candidate in $490\le M<650$ has $(A,B,d,e)=(3,1,7,1)$. Set $v=r-2l$. The column identities give $\sum w^2=200$, $\sum wv=140$ and $\sum v^2=196$. The [row calculation](../../CatLib/FusionCategory/Frobenius/PairRow490.lean) forces exactly four rows $(11,2)$ and $v=0$ elsewhere. Thus $49\mid vt$ on all rows. The [second indicator](../../CatLib/FusionCategory/Frobenius/PairExclude490.lean) would give $343\mid 980(\nu_2(x)-2\nu_2(y))$, impossible for either choice of signs.
+
+Consequently [both labels satisfy divisibility for $M<650$](../../CatLib/FusionCategory/Frobenius/PairBound650.lean). This bound concerns the whole two-label odd component. The square-index argument uses central restriction support and does not by itself apply to a proper suborbit.
+
 ### Induction on spherical rank
 
 A second [equivalent reduction](../../CatLib/FusionCategory/Frobenius/MinimalObstruction.lean) chooses a counterexample of least rank among spherical categories. This argument permits a generator that is not self-dual. Every simple outside $V$ fails divisibility, so it must tensor-generate the whole category. Otherwise the restricted pivot and the categorical index give the result by induction. Its universal degree must therefore have full order. When the universal grading is nontrivial, every label of every positive stage survives.
