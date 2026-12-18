@@ -51,34 +51,61 @@ theorem eighty_mul_selfDual (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C)
   norm_num at v
   exact v
 
-theorem eighty_mul (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+end DeligneExchange
+
+/-- A uniform multiplier only has to work on self-dual simples. -/
+def SelfDualMultiple (m : ℕ) : Prop :=
+  ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C]
+    (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+    (i : SimpleClass C), (i.rep ≅ i.repᘁ) →
+    IsIntegral ℤ ((m : ℂ) * (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s i)))
+
+namespace DeligneExchange
+
+theorem all_multiple {m : ℕ} (test : SelfDualMultiple m)
+    {C : Type 1} [Category.{0} C] [FusionCategory ℂ C] (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
     (i : SimpleClass C) :
-    IsIntegral ℤ (80 * (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s i))) := by
+    IsIntegral ℤ ((m : ℂ) * (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s i))) := by
   by_cases h : Nonempty (i.rep ≅ i.repᘁ)
-  · exact eighty_mul_selfDual test s i h.some
+  · exact test C s i h.some
   obtain ⟨A,c,f,t,Y,sy,v,⟨e⟩,eq⟩ := realize_square C s i h
   let j := SimpleClass.of Y
   let a : j.rep ≅ Y := SimpleClass.repOfIso Y
-  have r := eighty_mul_selfDual test t j (a ≪≫ e ≪≫ dualIso a)
+  have r := test A t j (a ≪≫ e ≪≫ dualIso a)
   rw [squaredNormOfIso_congr ℂ a (t j) v,eq] at r
   apply IsIntegral.of_pow (by decide : 0 < 2)
-  rw [mul_pow,sq (80 : ℂ),mul_assoc]
-  exact (show IsIntegral ℤ (80 : ℂ) by exact_mod_cast (isIntegral_natCast (B := ℂ) 80)).mul r
+  rw [mul_pow,sq (m : ℂ),mul_assoc]
+  exact (isIntegral_natCast (R := ℤ) (B := ℂ) m).mul r
+
+theorem eighty_multiple (test : NonNaturalNormTest) : SelfDualMultiple 80 := by
+  intro C _ _ s i e
+  simpa using eighty_mul_selfDual test s i e
+
+theorem eighty_mul (test : NonNaturalNormTest)
+    {C : Type 1} [Category.{0} C] [FusionCategory ℂ C]
+    (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+    (i : SimpleClass C) :
+    IsIntegral ℤ (80 * (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s i))) := by
+  simpa using all_multiple (eighty_multiple test) s i
 
 end DeligneExchange
 
-theorem divisibility_of_nonNaturalNormTest (test : NonNaturalNormTest)
+theorem divisibility_of_selfDualMultiple {m : ℕ} (pos : 0 < m) (test : SelfDualMultiple m)
     (C : Type*) [Category* C] [FusionCategory ℂ C] : Divisibility C := by
   apply divisibility_of_standard _ C
   intro E _ _ s X _ u
   let i := SimpleClass.of X
   rw [← squaredNormOfIso_congr ℂ (SimpleClass.repOfIso X) (s i) u]
-  apply isIntegral_of_integral_natCast_mul_pow _ 80 (by decide)
+  apply isIntegral_of_integral_natCast_mul_pow _ m pos
   intro n hn
   obtain ⟨A,c,f,t,j,dim,norm⟩ := exists_deligne_power ℂ s i n hn
-  have hc := DeligneExchange.eighty_mul test t j
+  have hc := DeligneExchange.all_multiple test t j
   rw [dim,norm,← pow_mul,mul_comm n,pow_mul,← div_pow] at hc
   simpa using hc
+
+theorem divisibility_of_nonNaturalNormTest (test : NonNaturalNormTest)
+    (C : Type*) [Category* C] [FusionCategory ℂ C] : Divisibility C :=
+  divisibility_of_selfDualMultiple (by decide : 0 < 80) (DeligneExchange.eighty_multiple test) C
 
 theorem nonNaturalNormTest_iff : NonNaturalNormTest ↔
     ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], Divisibility C :=

@@ -183,6 +183,7 @@ example : DegreeTwoGeneratorTest ↔ Palcoux.Theorem11 := degree_two_generator_t
 
 example : NonNaturalNormTest ↔ Palcoux.Theorem11 := nonNaturalNormTest_iff
 
+example : MovingNormTest ↔ Palcoux.Theorem11 := movingNormTest_iff
 example : CrossGeneratorTest ↔ Palcoux.Theorem11 := cross_generator_test_iff
 
 set_option backward.isDefEq.respectTransparency false in
@@ -1884,6 +1885,18 @@ end
 #print axioms Tower.Perron.irrational_mass
 #print axioms Tower.Perron.irrational_actor
 #print axioms nonweak_of_norm
+#print axioms DyadicMotion.cubic
+#print axioms DeligneExchange.cubic_factor
+#print axioms DeligneExchange.cubic_extension
+#print axioms divisibility_of_selfDualMultiple
+#print axioms moving_multiple
+#print axioms movingNormTest_iff
+#print axioms Tower.moving_actor
+#print axioms Tower.three_ratios
+#print axioms Tower.orbit_triples
+#print axioms Tower.triple_rank
+#print axioms Tower.rank_seven
+#print axioms movingNormTest_of_cross
 #print axioms nonNaturalNormTest_of_cross
 #print axioms divisibility_of_cross
 #print axioms cross_generator_test_iff

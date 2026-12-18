@@ -44,6 +44,20 @@ The [orbit-count criterion](../../CatLib/FusionCategory/Frobenius/OrbitExcess.le
 
 In the equivalent degree-two test below, every stage now has rank at least four. The generator has a nonsingleton terminal orbit disjoint from the unit orbit. This gives at least six simple labels and at least four labels in excess of the orbit count, even at earlier stages where orbits can merge.
 
+### Three rationally inequivalent squared norms in every orbit
+
+The [combined generator test](../../CatLib/FusionCategory/Frobenius/CrossGenerator.lean) can be restricted further. Through **every** label of **every** adjoint orbit there are two other labels such that the three intrinsic squared norms have pairwise irrational ratios. Thus the two-label obstructions studied below can be omitted from the universal test. This reduction changes categories. It gives no direct contradiction for a pair in the original category.
+
+Call a complex number $z$ moving if some automorphism $\sigma$ of $\mathbb C$ over $\mathbb Q$ satisfies $\sigma^{2^k}(z)\ne z$ for every $k\ge 0$. The [even level-five category](../../CatLib/FusionCategory/Frobenius/CubicFactor.lean) has a self-dual simple of spherical dimension $t$ with
+$$t^3-t^2-2t+1=0,\qquad (4-t^2)D=7.$$
+The other roots are $2-t^2$ and $t^2-t-1$. Integrality and the absence of integer roots give a nontrivial automorphism on $t$, which [cycles the roots](../../CatLib/FusionCategory/Frobenius/CubicMotion.lean). Consequently $t^2$ is moving. If $z$ is nonzero and fails this condition, a power of two of that automorphism fixes $z$ and still moves $t^2$ under all further squarings. So $zt^2$ is moving.
+
+Apply the [exterior product](../../CatLib/FusionCategory/Frobenius/CubicExtension.lean) only when the original self-dual simple has nonmoving squared norm. Multiplying the new quotient by the algebraic integer $(4-t^2)^2t^2$ gives 49 times the original quotient. Including the two covers yields the [uniform multiplier](../../CatLib/FusionCategory/Frobenius/MovingNorm.lean) $16\cdot49=784$, independently of the power under consideration. Amplification removes it. This argument is independent of the Fibonacci multiplier of 80.
+
+Suppose the reduced generator has moving squared norm. If an automorphism fixes all signed dimensions at the next adjoint stage, it fixes $d_i^2$ at the present stage by the decomposition of $i\otimes i^*$. Its square fixes $d_i$. [Iterating backwards](../../CatLib/FusionCategory/Frobenius/MovingActor.lean) shows that every stage contains an actor $a$ with $\sigma^4(d_a)\ne d_a$. Put $\tau=\sigma^2$. On each orbit the signed matrix of $a$ has independent eigenvectors $d,\tau d,\tau^2d$ because their eigenvalues are distinct. Dividing coordinatewise by $d$ gives $1,r,\tau(r)r$ where $r_i=\tau(d_i)/d_i$. Hence [at least three values](../../CatLib/FusionCategory/Frobenius/OrbitRatios.lean) of $r$ must occur. A rational ratio $d_i^2/d_j^2$ would make $\sigma$ preserve $d_i/d_j$ up to sign and force $r_i=r_j$. Choosing three values including that of any prescribed label proves the [orbit assertion](../../CatLib/FusionCategory/Frobenius/OrbitTriples.lean).
+
+Since the unit orbit already needs four labels in a counterexample, [counting the orbits](../../CatLib/FusionCategory/Frobenius/TripleRank.lean) gives $\operatorname{rank}(\mathcal C)\ge 3b_n+1$ for the number $b_n$ of orbits at any stage. The terminal stage has at least two orbits by the grading, giving rank at least seven.
+
 ### Removing the four-twist branch from the universal reduction
 
 The [combined generator test](../../CatLib/FusionCategory/Frobenius/CrossGenerator.lean) is equivalent to the full theorem even when restricted to generators of nonnatural squared norm. Such categories cannot be weakly integral. Consequently it suffices to prove divisibility for generators with **at least six distinct twists** in this test. This is a reduction between problems in different categories. It does not say that a four-twist generator in its original category satisfies divisibility unconditionally.

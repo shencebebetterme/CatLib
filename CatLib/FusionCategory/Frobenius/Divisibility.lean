@@ -97,9 +97,11 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   by `Tower.integral_four_of_no_cubic`. The character argument uses
   only the twists over the chosen generator.
 * `cross_generator_test_iff` only requires generators with at least six
-  twists in categories that are not weakly integral. The exterior product
-  with the Fibonacci simple costs a fixed factor of five, removed by
-  amplification. At each stage a single actor takes every label to a
+  twists in categories that are not weakly integral. Using the even
+  level-five category and amplification, every orbit must contain three
+  pairwise rationally inequivalent intrinsic squared norms. The rank is
+  at least seven and strictly exceeds three times the number of orbits.
+  At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections
   of left and right adjoint orbits. `Tower.overlap_mass` factors the
