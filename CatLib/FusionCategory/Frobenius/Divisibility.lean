@@ -120,10 +120,13 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   triple gives simultaneous conjugacy on its acting stage by
   `Tower.PrimeOrbit.Triple.perron_conjugate`.
 * `cross_generator_test_iff` only requires generators with at least six
-  twists in categories that are not weakly integral. Using the even
-  level-five category and amplification, every orbit must contain three
-  pairwise rationally inequivalent intrinsic squared norms. The rank is
-  at least seven and strictly exceeds three times the number of orbits.
+  twists in categories that are not weakly integral. Combining the
+  Fibonacci and even level-five categories gives six rationally
+  independent dimensions and three pairwise rationally inequivalent
+  squared norms on every orbit. The ambient rank is at least twelve
+  and at least six times the number of orbits. The categorical projector
+  gives a nonzero minor at each missing label in every full-span orbit,
+  including all six-label orbits, by `Tower.PrimeOrbit.full_span_minor`.
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections

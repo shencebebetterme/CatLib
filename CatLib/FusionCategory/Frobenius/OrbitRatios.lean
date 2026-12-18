@@ -30,8 +30,8 @@ local notation "B" => fusionBasedRingData (C := C) ℂ
 local notation "d" => IntrinsicSphericalization.simpleDimension C
 open Module
 
-theorem three_conjugates {J : Type*} [Fintype J] [Nonempty J] (v : J → ℂ)
-    (nv : ∀ i, v i ≠ 0) (M : J → J → ℤ) (z : ℂ)
+theorem three_rat_conjugates {J : Type*} [Fintype J] [Nonempty J] (v : J → ℂ)
+    (nv : ∀ i, v i ≠ 0) (M : J → J → ℚ) (z : ℂ)
     (row : ∀ i, ∑ j, (M i j : ℂ) * v j = z * v i)
     (σ : ℂ ≃ₐ[ℚ] ℂ) (move : (σ ^ 2) z ≠ z) :
     LinearIndependent ℂ (fun (k : Fin 3) i => (![1,σ,σ^2] : Fin 3 → ℂ ≃ₐ[ℚ] ℂ) k (v i)) := by
@@ -59,11 +59,19 @@ theorem three_conjugates {J : Type*} [Fintype J] [Nonempty J] (v : J → ℂ)
     refine ⟨End.mem_eigenspace_iff.mpr ?_,?_⟩
     · funext i
       change ∑ j, (M i j : ℂ) * τ k (v j) = τ k z * τ k (v i)
-      simpa only [map_sum,map_mul,map_intCast] using congrArg (τ k) (row i)
+      simpa only [map_sum,map_mul,map_ratCast] using congrArg (τ k) (row i)
     intro eq
     let i := Classical.arbitrary J
     exact ((map_ne_zero (τ k)).mpr (nv i)) (congrFun eq i)
   exact li
+
+theorem three_conjugates {J : Type*} [Fintype J] [Nonempty J] (v : J → ℂ)
+    (nv : ∀ i, v i ≠ 0) (M : J → J → ℤ) (z : ℂ)
+    (row : ∀ i, ∑ j, (M i j : ℂ) * v j = z * v i)
+    (σ : ℂ ≃ₐ[ℚ] ℂ) (move : (σ ^ 2) z ≠ z) :
+    LinearIndependent ℂ (fun (k : Fin 3) i => (![1,σ,σ^2] : Fin 3 → ℂ ≃ₐ[ℚ] ℂ) k (v i)) := by
+  apply three_rat_conjugates v nv (fun i j => (M i j : ℚ)) z _ σ move
+  simpa only [Rat.cast_intCast] using row
 
 theorem three_ratios {J : Type*} [Fintype J] [Nonempty J] (v : J → ℂ)
     (nv : ∀ i, v i ≠ 0) (M : J → J → ℤ) (z : ℂ)

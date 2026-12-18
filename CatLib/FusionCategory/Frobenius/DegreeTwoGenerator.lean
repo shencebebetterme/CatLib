@@ -68,11 +68,16 @@ open BalancedCover
 open scoped CatLib.BalancedCover.Cover
 variable {C : Type 1} [Category.{0} C] [FusionCategory ℂ C]
 
-theorem of_marked_norm [Fintype (SimpleClass C)]
+theorem of_marked_subcategory [Fintype (SimpleClass C)]
     (p : PivotalStructure C) (hs : p.IsSpherical) (i : SimpleClass C)
     (self : Nonempty (i.rep ≅ i.repᘁ))
     (nz : (semisimpleUniversalGrading ℂ C).degree i ≠ 1)
-    (test : DegreeTwoNormTest (squaredNormOfIso ℂ (simpleDoubleDualIso ℂ i))) :
+    (test : ∀ (S : ClosedSimpleClasses ℂ C) [Fintype (SimpleClass S.Category)]
+      [IsFusionCategory ℂ (Center S.Category)] [Fintype (SimpleClass (Center S.Category))]
+      (q : PivotalStructure S.Category) (hq : q.IsSpherical) (y : SimpleClass S.Category),
+      Nonempty (y.rep.obj ≅ i.rep) →
+      squaredNormOfIso ℂ (simpleDoubleDualIso ℂ y) = squaredNormOfIso ℂ (simpleDoubleDualIso ℂ i) →
+      DegreeTwoCase q hq y) :
     IsIntegral ℤ (categoricalDimOfIso ℂ (simpleDoubleDualIso (C := C) ℂ) ^ 2 /
       squaredNormOfIso ℂ (simpleDoubleDualIso ℂ i)) := by
   apply of_generated_representative _ i.rep
@@ -117,7 +122,7 @@ theorem of_marked_norm [Fintype (SimpleClass C)]
     let u := BalancedCover.comparison.app (F.obj x.rep)
     rw [← squaredNormOfIso_map ℂ F (simpleDoubleDualIso ℂ x) u]
     exact squaredNormOfIso_congr ℂ a u _
-  refine fail (test A _ hp x norm gen ⟨e⟩ two six large excess
+  refine fail (test (Local.generated i.rep) _ hp x iso norm gen ⟨e⟩ two six large excess
     V l out joint (fun _ hz => spectrum_neg _ hp x gen two hz)
     even ?_ degree br nil)
   by_cases h : (spectrum _ hp x).card = 4
@@ -125,6 +130,17 @@ theorem of_marked_norm [Fintype (SimpleClass C)]
   right
   obtain ⟨k,hk⟩ := even
   omega
+
+theorem of_marked_norm [Fintype (SimpleClass C)]
+    (p : PivotalStructure C) (hs : p.IsSpherical) (i : SimpleClass C)
+    (self : Nonempty (i.rep ≅ i.repᘁ))
+    (nz : (semisimpleUniversalGrading ℂ C).degree i ≠ 1)
+    (test : DegreeTwoNormTest (squaredNormOfIso ℂ (simpleDoubleDualIso ℂ i))) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ (simpleDoubleDualIso (C := C) ℂ) ^ 2 /
+      squaredNormOfIso ℂ (simpleDoubleDualIso ℂ i)) := by
+  apply of_marked_subcategory p hs i self nz
+  intro S _ _ _ q hq y _ h
+  exact test S.Category q hq y h
 
 theorem four_mul_pivotal_norm [Fintype (SimpleClass C)] (p : PivotalStructure C)
     (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)

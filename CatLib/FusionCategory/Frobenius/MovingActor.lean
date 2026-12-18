@@ -46,21 +46,26 @@ private theorem fixed_previous (n : ℕ) (σ : ℂ ≃ₐ[ℚ] ℂ)
   · rw [h,h]
   rw [h,map_neg,h,neg_neg]
 
+theorem moving_actor_powers {x : I} (motion : DyadicMotion (d x ^ 2)) :
+    ∃ σ : ℂ ≃ₐ[ℚ] ℂ, ∀ n k : ℕ, ∃ a ∈ (B).upperCentralSeries n,
+      (σ ^ (2 ^ k : ℕ)) (d a) ≠ d a := by
+  obtain ⟨σ,hσ⟩ := motion
+  refine ⟨σ,fun n k => ?_⟩
+  induction n generalizing k with
+  | zero =>
+    refine ⟨x,Set.mem_univ _,fun h => hσ k ?_⟩
+    rw [map_pow,h]
+  | succ n ih =>
+    by_contra! fixed
+    obtain ⟨a,ha,out⟩ := ih (k+1)
+    rw [pow_succ,pow_mul] at out
+    exact out (fixed_previous n _ fixed a ha)
+
 /-- One automorphism works at all stages. At each stage its fourth power
 moves the dimension of at least one acting label. -/
 theorem moving_actor {x : I} (motion : DyadicMotion (d x ^ 2)) :
     ∃ σ : ℂ ≃ₐ[ℚ] ℂ, ∀ n, ∃ a ∈ (B).upperCentralSeries n, ((σ ^ 2) ^ 2) (d a) ≠ d a := by
-  obtain ⟨σ,hσ⟩ := motion
-  have descend (n k : ℕ) : ∃ a ∈ (B).upperCentralSeries n, (σ ^ (2 ^ k : ℕ)) (d a) ≠ d a := by
-    induction n generalizing k with
-    | zero =>
-      refine ⟨x,Set.mem_univ _,fun h => hσ k ?_⟩
-      rw [map_pow,h]
-    | succ n ih =>
-      by_contra! fixed
-      obtain ⟨a,ha,out⟩ := ih (k+1)
-      rw [pow_succ,pow_mul] at out
-      exact out (fixed_previous n _ fixed a ha)
+  obtain ⟨σ,descend⟩ := moving_actor_powers motion
   exact ⟨σ,fun n => by rw [← pow_mul]; exact descend n 2⟩
 
 end CatLib.Frobenius.Tower
