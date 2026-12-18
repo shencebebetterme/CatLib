@@ -1564,6 +1564,14 @@ end
 #print axioms Tower.Perron.rankThreeConjugate
 #print axioms divisibility_of_stage_le_three
 #print axioms Tower.terminal_excess
+#print axioms Tower.Perron.pair_crossing
+#print axioms Tower.Perron.pair_dimension
+#print axioms Tower.Perron.pair_rankThree_generators
+#print axioms Tower.graded_mass
+#print axioms Tower.pair_graded_quotient
+#print axioms Tower.pair_even_generators
+#print axioms Tower.pair_integral_bound
+#print axioms Tower.even_pair_obstruction
 #print axioms Palcoux.theorem11_intrinsic
 #print axioms Palcoux.theorem11_of_configuration_covers
 #print axioms integral_basis_at_place

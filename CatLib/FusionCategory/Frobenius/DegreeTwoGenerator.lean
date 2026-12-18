@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.MarkedGenerator
 public import CatLib.FusionCategory.Frobenius.SelfDualGenerator
-public import CatLib.FusionCategory.Frobenius.OrbitExcess
+public import CatLib.FusionCategory.Frobenius.GradedPair
 
 /-! # Reduction to generators of degree two
 
@@ -38,6 +38,7 @@ def DegreeTwoGeneratorTest : Prop :=
     6 ≤ Fintype.card (SimpleClass C) →
     (∀ n, 4 ≤ (Finset.univ.filter (· ∈ piece C n (fusionUnitClass ℂ))).card) →
     (∀ n, orbitCount C n + 4 ≤ Fintype.card (SimpleClass C)) →
+    EvenPairObstruction x →
     (∀ z ∈ spectrum p hs x, -z ∈ spectrum p hs x) → Even (spectrum p hs x).card →
     (((spectrum p hs x).card = 4 ∧ IsIntegralFusion (C := C) ℂ ∧
       ∀ z ∈ spectrum p hs x, z ^ 4 = 1) ∨ 6 ≤ (spectrum p hs x).card) →
@@ -89,7 +90,8 @@ theorem of_marked [Fintype (SimpleClass C)]
     have le := grading_le_orbits hn
     rw [two] at le
     exact (Nat.add_le_add_right le 4).trans (excess n)
-  refine fail (test A _ hp x gen ⟨e⟩ two six large excess (fun _ hz => spectrum_neg _ hp x gen two hz)
+  refine fail (test A _ hp x gen ⟨e⟩ two six large excess
+    (even_pair_obstruction _ two x fail) (fun _ hz => spectrum_neg _ hp x gen two hz)
     even ?_ degree br rank nil n hn pair V obs center mixed different)
   by_cases h : (spectrum _ hp x).card = 4
   · exact Or.inl ⟨h,integral_four_of_no_cubic _ hp x e gen (no_cubic_of_order_two x e gen two) h missing⟩
@@ -151,7 +153,7 @@ theorem divisibility_of_degree_two_generator_test (test : DegreeTwoGeneratorTest
 theorem degree_two_generator_test_iff : DegreeTwoGeneratorTest ↔
     ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], Divisibility C := by
   refine ⟨fun h C _ _ => divisibility_of_degree_two_generator_test h C,?_⟩
-  intro all C _ _ _ _ _ p hs x gen _ _ _ _ _ _ _ _
+  intro all C _ _ _ _ _ p hs x gen _ _ _ _ _ _ _ _ _
   exact (center_generator_test_iff.mpr all) C p hs x gen
 
 end CatLib.Frobenius

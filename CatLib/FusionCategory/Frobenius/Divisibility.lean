@@ -102,7 +102,11 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   Passing to a second balanced cover separates the
   two lifts by degree. Finite-place amplification removes the factor
   sixteen in the squared quotient. The unit and generator terminal
-  orbits are disjoint. Above odd labels every central restriction row
+  orbits are disjoint. On a two-label generator orbit, every simple
+  moving one label to the other must have FP dimension at least three,
+  or at least nine in an integral category.
+  `Tower.pair_graded_quotient` uses the grading order to clear additional
+  denominators. Above odd labels every central restriction row
   has a partner with opposite twist and the same multiplicities.
   `Tower.CenterObstruction.paired` gives a stronger Gram bound using
   odd labels alone. Only the integral fourth-root case and even

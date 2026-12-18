@@ -63,7 +63,7 @@ theorem two_label_equation {n : ℕ} {x y a : I} (ne : x ≠ y)
   field_simp [w.nonzero x]
   linear_combination d y * r - d x * t
 
-private theorem scaled_integral {r : ℂ} {b c m k : ℤ} (nb : b ≠ 0)
+theorem two_label_scaled_integral {r : ℂ} {b c m k : ℤ} (nb : b ≠ 0)
     (eq : (b : ℂ) * (r^2 - 1) = (c : ℂ) * r) (cancel : m*c = b*k) :
     IsIntegral ℤ ((m : ℂ) * r) := by
   let P : ℤ[X] := X^2 - Polynomial.C k * X - Polynomial.C (m^2)
@@ -88,7 +88,7 @@ theorem two_label_quotient {n : ℕ} {x y a : I} (ne : x ≠ y)
   obtain ⟨k,hk⟩ := clear
   have q := (two_label_equation ne pair ha).2
   rw [← Int.cast_sub] at q
-  have h := scaled_integral nb q hk
+  have h := two_label_scaled_integral nb q hk
   have sum : weight C n x = d x ^ 2 + d y ^ 2 := by
     rw [weight,mass,pair,Finset.sum_filter]
     apply (two_terms ne _ ?_).trans
@@ -111,7 +111,7 @@ theorem two_label_units {n : ℕ} {x y a : I} (ne : x ≠ y)
   have q := (two_label_equation ne pair ha).2
   rw [← Int.cast_sub] at q
   have h : IsIntegral ℤ (d y / d x) := by
-    simpa using (scaled_integral (m := 1) nb q ((one_mul _).trans hk))
+    simpa using (two_label_scaled_integral (m := 1) nb q ((one_mul _).trans hk))
   refine ⟨h,?_⟩
   have b : (M a x y : ℂ) ≠ 0 := by exact_mod_cast nb
   rw [hk,Int.cast_mul,mul_assoc] at q
