@@ -3,7 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-17 21:42:26 +08:00
 -/
-import CatLib.FusionCategory.NearIntegral.Fibonacci
+import CatLib.FusionCategory.NearIntegral.Adjoint
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -85,7 +85,7 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.integral_alternatives
 #print axioms IsNearIntegralAt.tannakian_case
 
--- Lemma 4.3 and Proposition 4.10 (fusion rule, modularity and twist).
+-- Lemma 4.3 and Proposition 4.10 (intrinsic results and braided equivalence).
 #print axioms IsNearIntegralAt.swap_roots
 #print axioms IsNearIntegralAt.projector_dimension
 #print axioms IsNearIntegralAt.mass_dvd_kappa
@@ -98,3 +98,14 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.fibonacci_square
 #print axioms IsNearIntegralAt.irrational_modular
 #print axioms IsNearIntegralAt.fifth_root_twist
+#print axioms ChannelComparison.Basis.recognition
+#print axioms Fibonacci.Split.MatrixData.hexagon
+#print axioms Fibonacci.Split.normal_form
+#print axioms Fibonacci.Split.galois_equivalence
+#print axioms SlTwo.SU2.adjoint_property
+#print axioms SlTwo.SU2.adjoint_iff
+#print axioms SlTwo.SU2.even_categoryTable
+#print axioms SlTwo.SU2.parameter_at_five
+#print axioms SlTwo.SU2.equivalentAtFive_of_fibonacci
+#print axioms IsNearIntegralAt.adjoint_of_irrational
+#print axioms IsNearIntegralAt.adjoint_of_categorical

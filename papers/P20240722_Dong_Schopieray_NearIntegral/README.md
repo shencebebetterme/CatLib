@@ -19,6 +19,8 @@ Write ρ for the label missing from the subring, κ for the multiplicity of ρ i
 
 * **Lemma 4.3.** The [divisibility proof](../../CatLib/FusionCategory/NearIntegral/Divisibility.lean) uses central induction to realize the ratio of two conjugate global dimensions as the dimension of an object. Its multiplicity at ρ is κ/N. This proves N ∣ κ without a braiding assumption. The proof also checks the equivalence of integrality for the categorical and FP global dimensions.
 * **Proposition 4.10, intrinsic conclusions.** The [braided irrational case](../../CatLib/FusionCategory/NearIntegral/Fibonacci.lean) gives κ FPdim(ρ) ≤ 2N by conjugating the twist equation to the positive root. Consequently N = κ = 1, the category has rank two and ρ ⊗ ρ ≅ 𝟙 ⊕ ρ. Every ribbon structure is modular and its exceptional twist is a primitive fifth root of unity.
+* **Proposition 4.10, braided equivalence.** The [categorical theorem](../../CatLib/FusionCategory/NearIntegral/Adjoint.lean) identifies C with a Galois conjugate of the full adjoint subcategory of SU(2) at level three. The [target](../../CatLib/Models/SlTwo/Fibonacci.lean) uses the Racah model with its restricted braiding and the conjugate of q = exp(πi/5). Lean checks that q² is a primitive fifth root. [At every level](../../CatLib/Models/SlTwo/Adjoint.lean) the adjoint objects have exactly the even weights as simple constituents.
+* In a [normalized basis](../../CatLib/FusionCategory/Fibonacci/BraidedForm.lean) the crossing eigenvalues on the two channels are z² and z, with −z a primitive fifth root. The [hexagon](../../CatLib/FusionCategory/Fibonacci/Hexagon.lean) determines all remaining coefficients from z. [Scalar conjugation](../../CatLib/FusionCategory/Fibonacci/GaloisOrbit.lean) matches the two sets of coefficients. The [recognition theorem](../../CatLib/FusionCategory/FusionChannels/BraidedRecognition.lean) extends these comparisons to a linear braided equivalence. This last argument applies to arbitrary multiplicity-free rules over an algebraically closed field, with morphisms in `Type 0`.
 
 ## The Tannakian case
 
@@ -37,4 +39,4 @@ Write ρ for the label missing from the subring, κ for the multiplicity of ρ i
 
 ## Remaining scope
 
-The specific braided equivalence with the adjoint quantum-group model in Proposition 4.10 is still open. Proposition 4.4 on commutativity without a braiding and Proposition 4.13 on group representations also remain open. The general extension of higher-dimensional representations in Proposition 3.4, the complete formal codegree list and the case tables of Section 5 are outside the current reader.
+Proposition 4.4 on commutativity without a braiding and Proposition 4.13 on group representations also remain open. The general extension of higher-dimensional representations in Proposition 3.4, the complete formal codegree list and the case tables of Section 5 are outside the current reader.
