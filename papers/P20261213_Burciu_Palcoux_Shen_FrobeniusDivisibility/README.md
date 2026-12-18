@@ -179,6 +179,22 @@ In the [fourth-root case](../../CatLib/FusionCategory/Frobenius/PrimeChannel.lea
 
 More generally, take two integer vectors $r,s$ giving [relations among the $p$th powers](../../CatLib/FusionCategory/Frobenius/PowerRelations.lean) modulo $p$. For example, they can be supported on one terminal orbit. Unless a twist above their combined support has order divisible by $p$, the common permutation shows that $Br$ and $Bs$ both vanish modulo $p$. Thus $p^2\mid r^{\mathsf T}Gs$. A failed square divisibility test forces such a twist, and forces $p$ to divide the global dimension when it is a rational integer. In a minimal spherical counterexample of grading order two, for an odd prime and vectors supported on excluded self-dual labels, [one such label](../../CatLib/FusionCategory/Frobenius/MinimalObstruction.lean) must have at least six twists and satisfy the corresponding paired Gram inequalities. It remains open whether the full set of necessary conditions can hold for a counterexample.
 
+### Two-label orbits and the complementary character
+
+**At any positive stage.** Suppose a stage $T$ acts on an orbit $\{x,y\}$ and put $u=f_x$, $v=f_y$ for the FP dimensions. Write $M=\sum_{a\in T}f_a^2$, $P=\sum_{a\in T}f_a N_{ax}^x$, $Q=\sum_{a\in T}f_a N_{ay}^y$ and $L=\sum_{a\in T}(N_{ax}^y)^2$. The Perron projector gives $P+Q=M$ and $P:Q=u^2:v^2$. In a weakly integral category these are integers, and $PQ=(\sum_{a\in T}f_a N_{ax}^y)^2$. The [mixing inequalities](../../CatLib/FusionCategory/Frobenius/PairMixing.lean) give
+
+$$PQ\le (M-1)L,\qquad L\le\min(P,Q),\qquad P\mid QL,\qquad Q\mid PL.$$
+
+The first inequality removes the unit before Cauchy–Schwarz. The divisibilities come from squaring the diagonal gaps $f_a-N_{ax}^x$ and $f_a-N_{ay}^y$. If the grading order is even, a failure requires $P\nmid M^2$ and $P\nmid 4Q$. Writing $P=a^2g$, $Q=b^2g$ with $a,b$ coprime forces $a\ge3$, $a^2b^2\mid L$ and $g>a^2$. The [integer bounds](../../CatLib/FusionCategory/Frobenius/MixingArithmetic.lean) then give $M\ge130$. Thus [Theorem 1.1 holds at either label](../../CatLib/FusionCategory/Frobenius/PairStage.lean) for $M<130$ under these hypotheses, including at the terminal stage. This argument does not require self-duality or generation.
+
+**When the whole odd component is the pair.** Suppose the grading has order two and $x$ is self-dual and odd. The [functional](../../CatLib/FusionCategory/Frobenius/PairAction.lean) with values $1,-u/v$ on $x,y$ kills the odd regular vector. Left and right multiplication by an even label induce the same scalar $\lambda_a=N_{ax}^x-(u/v)N_{ax}^y$ on the quotient. Associativity gives a [character](../../CatLib/FusionCategory/Frobenius/PairCharacter.lean) with even values $\lambda_a$ and odd values $\sqrt E,-(u/v)\sqrt E$, where $E=\sum_a N_{xx}^a\lambda_a>0$. Its formal codegree is $2(1+u^2/v^2)E$.
+
+In a weakly integral category the [index](../../CatLib/FusionCategory/Frobenius/PairCodegree.lean) $n=v^2/E$ is an [integer dividing both](../../CatLib/FusionCategory/Frobenius/PairArithmetic.lean) $X=u^2$ and $Y=v^2$. A failure requires $n>1$, $X\le nY$, $Y\le nX$ and
+
+$$(X+Y)[x^{\otimes3}:x]=X^2+Y(Y/n).$$
+
+This gives a [finite list of indices](../../CatLib/FusionCategory/Frobenius/PairIndex.lean) depending only on $X,Y$. If all twists over $x$ are fourth roots of unity, the [local trace formula](../../CatLib/FusionCategory/Frobenius/FourthCharacter.lean) makes the real part of every character value at $x$ an integer. For a tensor generator in the four-twist failure branch, [both $E$ and $n$ must be squares](../../CatLib/FusionCategory/Frobenius/PairTwists.lean). These necessary conditions leave numerical possibilities and do not establish their categorical realizability.
+
 ### Induction on spherical rank
 
 A second [equivalent reduction](../../CatLib/FusionCategory/Frobenius/MinimalObstruction.lean) chooses a counterexample of least rank among spherical categories. This argument permits a generator that is not self-dual. Every simple outside $V$ fails divisibility, so it must tensor-generate the whole category. Otherwise the restricted pivot and the categorical index give the result by induction. Its universal degree must therefore have full order. When the universal grading is nontrivial, every label of every positive stage survives.

@@ -155,6 +155,18 @@ example {r u : SimpleClass C → ℤ} (hr : Tower.PowerRelation r 3) (hu : Tower
 
 end
 
+open scoped Classical in
+set_option backward.isDefEq.respectTransparency false in
+set_option synthInstance.maxSize 4096 in
+example [Fintype (SimpleClass C)] (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+    (weak : IsWeaklyIntegralFusion (C := C) ℂ)
+    (even : Even (Nat.card (fusionUniversalGradingGroup ℂ C)))
+    {n : ℕ} {x y : SimpleClass C} (ne : x ≠ y) (pair : Tower.piece C (n+1) x = {x,y})
+    (small : Tower.mass Tower.Perron.f
+      ((fusionBasedRingData (C := C) ℂ).upperCentralSeries (n+1)) < 130) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
+  Tower.Perron.of_small_pair_stage s weak even ne pair small
+
 example : DegreeTwoGeneratorTest ↔ Palcoux.Theorem11 := degree_two_generator_test_iff
 
 example (test : DegreeTwoGeneratorTest) : Palcoux.Intrinsic C :=
@@ -1652,6 +1664,13 @@ end
 #print axioms IsTensorGenerator.global_mem_of_square
 #print axioms Tower.weak_of_second_line
 #print axioms Tower.integral_four_of_no_cubic
+#print axioms Tower.Perron.pair_character
+#print axioms Tower.Perron.pair_index_of_failure
+#print axioms Tower.Perron.mixing_bounds
+#print axioms Tower.Perron.pair_stage_bound
+#print axioms Tower.pair_twist_alternatives
+#print axioms Tower.of_pair_indices
+#print axioms Tower.pair_large_spectrum
 #print axioms Tower.square_channel
 #print axioms Tower.channel_twist_move
 #print axioms Tower.loop_twist_field

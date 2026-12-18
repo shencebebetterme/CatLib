@@ -39,6 +39,7 @@ public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
 public import CatLib.FusionCategory.Frobenius.MeridianContraction
 public import CatLib.FusionCategory.Frobenius.OddTensor
 public import CatLib.FusionCategory.Frobenius.OrderedTests
+public import CatLib.FusionCategory.Frobenius.PairTwists
 public import CatLib.FusionCategory.Frobenius.ParityResults
 public import CatLib.FusionCategory.Frobenius.PeriodMatch
 public import CatLib.FusionCategory.Frobenius.PerturbationMoments
@@ -94,6 +95,13 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   four twists forces an integral category and exactly the fourth roots
   by `Tower.integral_four_of_no_cubic`. The character argument uses
   only the twists over the chosen generator.
+* `Tower.Perron.of_small_pair_stage` handles every two-label orbit
+  at a positive stage of FP dimension below 130 in a weakly integral
+  category of even grading order. `Tower.pair_large_spectrum` isolates
+  the remaining branch below the bound. When the odd component itself
+  has two labels, `Tower.Perron.pair_character` computes a second
+  character and its formal codegree. `Tower.pair_twist_alternatives`
+  forces a square index in the four-twist branch.
 * `Tower.loop_twist_field` tests the odd multiplicities in the tensor
   square using the field of squared twist ratios. `Tower.prime_transport`
   computes prime power multiplicities modulo the prime after a common
