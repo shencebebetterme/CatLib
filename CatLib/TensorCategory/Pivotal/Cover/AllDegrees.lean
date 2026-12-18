@@ -76,6 +76,22 @@ def indicator (V : PivotalPair C) : ℤ → ℤ → k
   | .ofNat 0, .ofNat r => empty k (dual V) r
   | .ofNat 0, .negSucc r => empty k V (r+1)
 
+/-- Formula (5.1), including both signs of winding on the empty word. -/
+theorem indicator_dual (V : PivotalPair C) (n r : ℤ) :
+    indicator k V n r = indicator k (dual V) (-n) (-r) := by
+  let i : V ≅ dual (dual V) := bidual V
+  match n,r with
+  | .ofNat (n+1), r =>
+    change positive k V n r = positive k (dual (dual V)) n (- -r)
+    rw [neg_neg,positive_iso k i]
+  | .negSucc n, r => rfl
+  | .ofNat 0, .ofNat 0 => simp [indicator,empty]
+  | .ofNat 0, .ofNat (r+1) => rfl
+  | .ofNat 0, .negSucc r =>
+    change empty k V (r+1) = empty k (dual (dual V)) (r+1)
+    unfold empty
+    rw [closure_iso i]
+
 variable [Preadditive D] [Linear k D] [MonoidalPreadditive D] [MonoidalLinear k D]
   (F : C ⥤ D) [F.Monoidal] [F.Additive] [F.Linear k] [F.Full] [F.Faithful]
 
