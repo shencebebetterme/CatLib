@@ -1,0 +1,79 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 17:54:38 +08:00
+-/
+module
+
+public import CatLib.TensorCategory.RelativeModular.Perfect
+public import CatLib.TensorCategory.RelativeModular.Twists
+public import CatLib.HopfAlgebra.RelativeModular.Right
+
+/-! # The relative modular object and Frobenius extensions of finite Hopf algebras
+
+Kenichi Shimizu, [arXiv:1412.0211v3](https://arxiv.org/abs/1412.0211v3).
+-/
+
+open CatLib
+
+-- Equations (1.1) and (1.2).
+#check HopfExtension.modular_spec
+#check HopfExtension.relative_apply
+#check HopfExtension.beta_apply
+#check HopfExtension.beta_wind
+#check HopfExtension.modular_beta
+
+-- Lemma 4.3 and Definition 4.4.
+#check RelativeModular.left
+#check RelativeModular.right
+#check RelativeModular.rightTensor
+#check RelativeModular.leftTensor
+#check RelativeModular.preserves_iff
+#check RelativeModular.left_exact_iff
+#check RelativeModular.right_exact_iff
+#check RelativeModular.perfect
+#check RelativeModular.IsRelative
+#check RelativeModular.further
+#check RelativeModular.recover
+#check RelativeModular.exists_iff
+
+-- Proposition 4.6 and Proposition 4.7 (1)–(2).
+#check RelativeModular.comparison
+#check RelativeModular.comparisonLeft
+#check RelativeModular.criterion
+#check RelativeModular.unique
+#check RelativeModular.twistLeft
+#check RelativeModular.untwist
+#check RelativeModular.untwistLeft
+#check RelativeModular.left_unique
+#check RelativeModular.inverse_unique
+#check RelativeModular.inverse_left_unique
+#check RelativeModular.frobenius_iff
+
+-- Theorem 4.8.
+#check TensorFunctor.doubleRight_distinguished
+#check RelativeModular.solve
+#check RelativeModular.formula_of_pairings
+#check RelativeModular.formula
+#check RelativeModular.frobenius
+
+-- Remark 4.9 and (1.3), by integral duality.
+#check HopfExtension.pairing_apply
+#check HopfExtension.rotate
+#check HopfExtension.transfer_apply
+#check HopfExtension.transfer_right
+#check HopfExtension.transfer_left
+#check HopfExtension.rightHom
+#check HopfExtension.compare_bijective
+#check HopfExtension.comparison_apply
+#check HopfExtension.Intertwines
+#check HopfExtension.twisted
+#check HopfExtension.relative_iff
+#check HopfExtension.trivial_of_comparison
+#check HopfExtension.frobenius_iff
+#check HopfExtension.projective_of_baseChange
+#check HopfExtension.projective_left
+#check HopfExtension.projective_right
+#check HopfExtension.Frobenius
+#check HopfExtension.fischman_montgomery_schneider
+#check HopfExtension.extension_iff

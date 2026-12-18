@@ -1,0 +1,79 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 17:54:38 +08:00
+-/
+module
+
+import CatLib.TensorCategory.RelativeModular.Perfect
+import CatLib.TensorCategory.RelativeModular.Twists
+import CatLib.HopfAlgebra.RelativeModular.Right
+
+/-! # The relative modular object and Frobenius extensions of finite Hopf algebras
+
+Kenichi Shimizu, [arXiv:1412.0211v3](https://arxiv.org/abs/1412.0211v3).
+-/
+
+open CatLib
+
+-- Equations (1.1) and (1.2).
+#print axioms HopfExtension.modular_spec
+#print axioms HopfExtension.relative_apply
+#print axioms HopfExtension.beta_apply
+#print axioms HopfExtension.beta_wind
+#print axioms HopfExtension.modular_beta
+
+-- Lemma 4.3 and Definition 4.4.
+#print axioms RelativeModular.left
+#print axioms RelativeModular.right
+#print axioms RelativeModular.rightTensor
+#print axioms RelativeModular.leftTensor
+#print axioms RelativeModular.preserves_iff
+#print axioms RelativeModular.left_exact_iff
+#print axioms RelativeModular.right_exact_iff
+#print axioms RelativeModular.perfect
+#print axioms RelativeModular.IsRelative
+#print axioms RelativeModular.further
+#print axioms RelativeModular.recover
+#print axioms RelativeModular.exists_iff
+
+-- Proposition 4.6 and Proposition 4.7 (1)–(2).
+#print axioms RelativeModular.comparison
+#print axioms RelativeModular.comparisonLeft
+#print axioms RelativeModular.criterion
+#print axioms RelativeModular.unique
+#print axioms RelativeModular.twistLeft
+#print axioms RelativeModular.untwist
+#print axioms RelativeModular.untwistLeft
+#print axioms RelativeModular.left_unique
+#print axioms RelativeModular.inverse_unique
+#print axioms RelativeModular.inverse_left_unique
+#print axioms RelativeModular.frobenius_iff
+
+-- Theorem 4.8.
+#print axioms TensorFunctor.doubleRight_distinguished
+#print axioms RelativeModular.solve
+#print axioms RelativeModular.formula_of_pairings
+#print axioms RelativeModular.formula
+#print axioms RelativeModular.frobenius
+
+-- Remark 4.9 and (1.3), by integral duality.
+#print axioms HopfExtension.pairing_apply
+#print axioms HopfExtension.rotate
+#print axioms HopfExtension.transfer_apply
+#print axioms HopfExtension.transfer_right
+#print axioms HopfExtension.transfer_left
+#print axioms HopfExtension.rightHom
+#print axioms HopfExtension.compare_bijective
+#print axioms HopfExtension.comparison_apply
+#print axioms HopfExtension.Intertwines
+#print axioms HopfExtension.twisted
+#print axioms HopfExtension.relative_iff
+#print axioms HopfExtension.trivial_of_comparison
+#print axioms HopfExtension.frobenius_iff
+#print axioms HopfExtension.projective_of_baseChange
+#print axioms HopfExtension.projective_left
+#print axioms HopfExtension.projective_right
+#print axioms HopfExtension.Frobenius
+#print axioms HopfExtension.fischman_montgomery_schneider
+#print axioms HopfExtension.extension_iff

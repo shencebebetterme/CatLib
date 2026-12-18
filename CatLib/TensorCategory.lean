@@ -26,6 +26,8 @@ public import CatLib.TensorCategory.Semisimple.GrothendieckRing
 public import CatLib.TensorCategory.Semisimple.Recognition
 public import CatLib.TensorCategory.Semisimple.TensorUnitEnd
 public import CatLib.TensorCategory.ExactSequence
+public import CatLib.TensorCategory.RelativeModular.Perfect
+public import CatLib.TensorCategory.RelativeModular.Twists
 public import CatLib.TensorCategory.RelativeSequence
 public import CatLib.TensorCategory.Factorization
 public import CatLib.TensorCategory.Equivariantization

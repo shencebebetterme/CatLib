@@ -103,6 +103,7 @@ public import papers.P2013_Ostrik_PivotalFusionCategoriesRank3.Main
 public import papers.P2014_Chen_SeparableFunctorsAndMonads.Main
 public import papers.P2014_Larson_NonSelfDualRank4.Main
 public import papers.P2014_Wan_Wang_He_TwistedGaugeTheory.Main
+public import papers.P20141130_Shimizu_RelativeModularObject.Main
 public import papers.P20150316_Burciu_BrauerTheorem.Main
 public import papers.P20150406_Etingof_Gelaki_RelativeSequences.Main
 public import papers.P20150406_Shimizu_CharacterAlgebra.Main
