@@ -79,13 +79,17 @@ theorem slice_epi {m : M} (hm : ¬ IsZero m) (Z : C) (n : M) :
   have : Epi (F.map p) := F.map_epi p
   exact ⟨X,F.map p ≫ R.map f,epi_comp _ _⟩
 
-omit [FiniteAbelianCategory k N] [i.Additive] [i.Monoidal] [IsTensorFunctor k i] in
-include e dom ta in
+variable (cover : ∀ {m : M}, ¬ IsZero m → ∀ (Z : C) (n : M),
+    ∃ (X : B) (p : X ⊙ₗ (slice T).obj m ⟶ T.tensor.obj.obj (Z,n)), Epi p)
+
+omit [IsAlgClosed k] [LinearModuleCategory A M k] [LinearModuleCategory B N k]
+  [FiniteAbelianCategory k M] [FiniteAbelianCategory k N] [i.Additive] [i.Monoidal] [IsTensorFunctor k i] in
+include e cover in
 theorem Extends.exterior_epi {m : M} (hm : ¬ IsZero m) (Y : C) (hy : ¬ IsZero Y)
     (Z : C) (n : M) :
     ∃ (X : B) (p : X ⊙ₗ T.tensor.obj.obj (Y,m) ⟶ T.tensor.obj.obj (Z,n)), Epi p := by
   obtain ⟨R,a,l,c,comm,t⟩ := e.translate Y
-  obtain ⟨X,f,ef⟩ := slice_epi (T := T) dom ta hm (Z ⊗ (Yᘁ : C)) n
+  obtain ⟨X,f,ef⟩ := cover hm (Z ⊗ (Yᘁ : C)) n
   let L := Prod.sectL C n ⋙ T.tensor.obj
   let : PreservesFiniteColimits L := (T.tensor.property.1 n).1
   let := RingCategory.simpleUnit (C := C) k
@@ -101,18 +105,23 @@ theorem Extends.exterior_epi {m : M} (hm : ¬ IsZero m) (Y : C) (hy : ¬ IsZero 
   exact ⟨X,v.hom ≫ R.map f ≫ (t _ n).some.hom ≫ L.map p,
     by infer_instance⟩
 
-omit [i.Additive] [i.Monoidal] [IsTensorFunctor k i] in
-include e dom ta in
-theorem Extends.transitive : TransitiveAction B N := by
+omit [LinearModuleCategory A M k] [i.Additive] [i.Monoidal] [IsTensorFunctor k i] in
+include e cover in
+theorem Extends.transitive_of_slice : TransitiveAction B N := by
   intro V hv W
   obtain ⟨z,p,ep⟩ := (LocallyFinite.finite_length (k := k) V).exists_epi_simple hv
   obtain ⟨⟨y,m⟩,rfl⟩ := T.exteriorSimpleEquiv.surjective z
   obtain ⟨⟨Z,n⟩,q,eq⟩ := T.exists_epi_from_exterior (LocallyFinite.finite_length (k := k) W)
-  obtain ⟨X,f,ef⟩ := e.exterior_epi dom ta (Simple.not_isZero m.rep) y.rep
+  obtain ⟨X,f,ef⟩ := e.exterior_epi cover (Simple.not_isZero m.rep) y.rep
     (Simple.not_isZero _) Z n
   let := (actionLeft_exact (M := N) X).2
   let g := (actionLeft N X).map (p ≫ (T.exteriorSimpleRepIso (y,m)).hom)
   exact ⟨X,_,𝟙 _,g ≫ f ≫ q,inferInstance,by unfold g; infer_instance⟩
+
+omit [i.Additive] [i.Monoidal] [IsTensorFunctor k i] in
+include e dom ta in
+theorem Extends.transitive : TransitiveAction B N :=
+  e.transitive_of_slice (slice_epi dom ta)
 
 omit [i.Additive] [i.Monoidal] [IsTensorFunctor k i] in
 include e dom ta in
