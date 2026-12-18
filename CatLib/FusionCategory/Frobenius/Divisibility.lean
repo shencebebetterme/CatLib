@@ -39,7 +39,7 @@ public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
 public import CatLib.FusionCategory.Frobenius.MeridianContraction
 public import CatLib.FusionCategory.Frobenius.OddTensor
 public import CatLib.FusionCategory.Frobenius.OrderedTests
-public import CatLib.FusionCategory.Frobenius.PairCutoff
+public import CatLib.FusionCategory.Frobenius.PairSmall
 public import CatLib.FusionCategory.Frobenius.ParityResults
 public import CatLib.FusionCategory.Frobenius.PeriodMatch
 public import CatLib.FusionCategory.Frobenius.PerturbationMoments
@@ -108,6 +108,9 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   order-two case with a two-label component, the Hopf link gives
   `Tower.Perron.equal_of_squarefree_gcd` and any failure requires
   adjoint dimension at least 312 by `Tower.Perron.first_pair_cutoff`.
+  The second indicators give a congruence in
+  `Tower.Perron.pair_indicator_test`, raising the bound to 490
+  in `Tower.Perron.of_small_first_pair`.
 * `Tower.loop_twist_field` tests the odd multiplicities in the tensor
   square using the field of squared twist ratios. `Tower.prime_transport`
   computes prime power multiplicities modulo the prime after a common

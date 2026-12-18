@@ -175,9 +175,9 @@ example [Fintype (SimpleClass C)] (s : ∀ i : SimpleClass C, i.rep ≅ (doubleD
     (two : Nat.card (fusionUniversalGradingGroup ℂ C) = 2)
     {x y : SimpleClass C} (ne : x ≠ y) (pair : Tower.piece C 1 x = {x,y})
     (small : Tower.mass Tower.Perron.f
-      ((fusionBasedRingData (C := C) ℂ).upperCentralSeries 1) < 312) :
+      ((fusionBasedRingData (C := C) ℂ).upperCentralSeries 1) < 490) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
-  Classical.byContradiction fun fail => small.not_ge (Tower.Perron.first_pair_cutoff s two ne pair weak fail)
+  Tower.Perron.of_small_first_pair s two ne pair weak small
 
 example : DegreeTwoGeneratorTest ↔ Palcoux.Theorem11 := degree_two_generator_test_iff
 
@@ -1690,6 +1690,8 @@ end
 #print axioms Tower.Perron.of_prime_pair
 #print axioms Tower.Perron.equal_of_squarefree_gcd
 #print axioms Tower.Perron.first_pair_cutoff
+#print axioms Tower.Perron.pair_indicator_test
+#print axioms Tower.Perron.of_small_first_pair
 #print axioms Tower.square_channel
 #print axioms Tower.channel_twist_move
 #print axioms Tower.loop_twist_field

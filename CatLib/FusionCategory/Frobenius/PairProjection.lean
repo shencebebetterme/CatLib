@@ -111,12 +111,12 @@ theorem character_column (χ : GrothendieckRing C →+* ℂ) (i : I) :
   refine sum_congr rfl fun j _ => ?_
   field_simp
 
-/-- A positive deviation row strictly below the half-codegree bound. -/
-theorem positive_deviation {x y : SimpleClass C} (two : Nat.card (fusionUniversalGradingGroup ℂ C) = 2)
+theorem deviation_columns {x y : SimpleClass C} (two : Nat.card (fusionUniversalGradingGroup ℂ C) = 2)
     (odd : (γ).degree x ≠ 1) (ne : x ≠ y) (pair : piece C 1 x = {x,y}) (sd : x.rep ≅ x.repᘁ)
     (p : PivotalStructure C) (hs : p.IsSpherical) {a b : ℝ}
-    (ha : 0 < a) (hb : 0 < b) (ea : pairEigenvalue x y = a^2) (eb : f x / f y * a = b) :
-    ∃ j : J, 0 < a*B x j - b*B y j ∧ a*B x j - b*B y j < a^2+b^2 := by
+    (ha : 0 < a) (ea : pairEigenvalue x y = a^2) (eb : f x / f y * a = b) :
+    (∑ j : J, (a*B x j - b*B y j) * B x j = 2*(a^2+b^2)*a) ∧
+    (∑ j : J, (a*B x j - b*B y j) * B y j = -(2*(a^2+b^2)*b)) := by
   obtain ⟨χ,hx,hy,code⟩ := pair_character two odd ne pair sd
   rw [ea,Real.sqrt_sq ha.le] at hx hy
   rw [neg_mul,eb] at hy
@@ -142,11 +142,36 @@ theorem positive_deviation {x y : SimpleClass C} (two : Nat.card (fusionUniversa
     rw [h,odd_row_sum ne j supp (fun k => χ (GrothendieckRing.of k.rep)),hx,hy]
     simp only [w,Complex.ofReal_mul,Complex.ofReal_sub,Complex.ofReal_natCast,Complex.ofReal_neg]
     ring
-  apply two_signs (B x) (B y) ha hb w (fun _ => rfl)
+  constructor
   · apply Complex.ofReal_injective
     rw [col x (.inl rfl),code,hx,← Complex.ofReal_mul]
   · apply Complex.ofReal_injective
     rw [col y (.inr rfl),code,hy,← Complex.ofReal_mul,mul_neg]
+
+theorem deviation_norm {x y : SimpleClass C} (two : Nat.card (fusionUniversalGradingGroup ℂ C) = 2)
+    (odd : (γ).degree x ≠ 1) (ne : x ≠ y) (pair : piece C 1 x = {x,y}) (sd : x.rep ≅ x.repᘁ)
+    (p : PivotalStructure C) (hs : p.IsSpherical) {a b : ℝ}
+    (ha : 0 < a) (ea : pairEigenvalue x y = a^2) (eb : f x / f y * a = b) :
+    ∑ j : J, (a*B x j - b*B y j)^2 = 2*(a^2+b^2)^2 := by
+  obtain ⟨left,right⟩ := deviation_columns two odd ne pair sd p hs ha ea eb
+  have eq (j : J) : (a*B x j - b*B y j)^2 =
+      a*((a*B x j - b*B y j)*B x j) - b*((a*B x j - b*B y j)*B y j) := by ring
+  simp_rw [eq]
+  rw [sum_sub_distrib,← mul_sum,← mul_sum,left,right]
+  ring
+
+/-- A positive deviation row strictly below the half-codegree bound. -/
+theorem positive_deviation {x y : SimpleClass C} (two : Nat.card (fusionUniversalGradingGroup ℂ C) = 2)
+    (odd : (γ).degree x ≠ 1) (ne : x ≠ y) (pair : piece C 1 x = {x,y}) (sd : x.rep ≅ x.repᘁ)
+    (p : PivotalStructure C) (hs : p.IsSpherical) {a b : ℝ}
+    (ha : 0 < a) (hb : 0 < b) (ea : pairEigenvalue x y = a^2) (eb : f x / f y * a = b) :
+    ∃ j : J, 0 < a*B x j - b*B y j ∧ a*B x j - b*B y j < a^2+b^2 := by
+  let w (j : J) := a*B x j - b*B y j
+  have hit (j : J) (h : w j ≠ 0) : B x j ≠ 0 ∨ B y j ≠ 0 := by
+    by_contra! e
+    exact h (by simp [w,e])
+  obtain ⟨left,right⟩ := deviation_columns two odd ne pair sd p hs ha ea eb
+  apply two_signs (B x) (B y) ha hb w (fun _ => rfl) left right
   intro i hi
   obtain ⟨j,hj,same⟩ := (odd_row_support two odd pair p hs i (hit i hi)).2
   exact ⟨j,hj,by simp only [w,same]⟩

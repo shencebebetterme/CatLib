@@ -28,12 +28,15 @@ local notation "F" => fusionBasedRingData (C := C) ℂ
 local notation "T" => BasedRingData.upperCentralSeries (F)
 
 
-theorem first_pair_cutoff (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
+theorem first_pair_data (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
     {x y : I} (two : Nat.card (fusionUniversalGradingGroup ℂ C) = 2)
     (ne : x ≠ y) (pair : piece C 1 x = {x,y})
     (weak : IsWeaklyIntegralFusion (C := C) ℂ)
     (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
-    312 ≤ mass f (T 1) := by
+    ∃ A B g n d : ℕ, 0 < A ∧ 0 < B ∧ 0 < g ∧ A.Coprime B ∧ ¬ A^2 ∣ 4*g ∧
+      1 < n ∧ n ∣ g ∧ A^2+B^2 ∣ g+g/n ∧ d^2 ∣ n ∧ A ≤ d*B ∧
+      f x ^ 2 = (A^2*g : ℕ) ∧ f y ^ 2 = (B^2*g : ℕ) ∧ pairEigenvalue x y = ↑(B^2*g/n) ∧
+      mass f (T 1) = (((A^2+B^2)*g : ℕ) : ℝ) := by
   have odd := odd_of_pair_failure s ne pair fail
   obtain ⟨X,px,ex⟩ := weak.simple_fpDim_sqrt ℂ x.rep
   obtain ⟨Y,py,ey⟩ := weak.simple_fpDim_sqrt ℂ y.rep
@@ -60,7 +63,7 @@ theorem first_pair_cutoff (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
     rw [Nat.gcd_self] at one
     exact miss (by simp [one])
   obtain ⟨sd⟩ := odd_pair_selfDual two pair odd diff
-  obtain ⟨n,mem,en,_⟩ := pair_index_of_failure s two odd ne pair sd weak _ _ hx hy fail
+  obtain ⟨n,mem,en,ev,_⟩ := pair_index_of_failure s two odd ne pair sd weak _ _ hx hy fail
   obtain ⟨dn,dv⟩ := index_divisors pg cop mem
   have hn := (mem_filter.mp mem).2.1
   obtain ⟨d,dd,le⟩ := link_square two ne pair odd diff weak (by omega : 0 < n) en
@@ -71,6 +74,16 @@ theorem first_pair_cutoff (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
   have ab : A ≤ d*B :=
     (sq_le_sq₀ (Nat.zero_le _) (Nat.zero_le _)).mp (Nat.le_of_mul_le_mul_right nat pg)
   have size : mass f (T 1) = (((A^2+B^2)*g : ℕ) : ℝ) := by rw [add_mul,Nat.cast_add]; exact M
+  exact ⟨A,B,g,n,d,pa,pb,pg,cop,miss,hn,dn,dv,dd,ab,hx,hy,ev,size⟩
+
+theorem first_pair_cutoff (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
+    {x y : I} (two : Nat.card (fusionUniversalGradingGroup ℂ C) = 2)
+    (ne : x ≠ y) (pair : piece C 1 x = {x,y})
+    (weak : IsWeaklyIntegralFusion (C := C) ℂ)
+    (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
+    312 ≤ mass f (T 1) := by
+  obtain ⟨A,B,g,n,d,pa,pb,pg,cop,miss,hn,dn,dv,dd,ab,_,_,_,size⟩ :=
+    first_pair_data s two ne pair weak fail
   have lower := first_pair_bound s two ne pair weak fail
   rw [size] at lower ⊢
   exact_mod_cast pair_range pa pb pg cop miss hn dn dv dd ab (by exact_mod_cast lower)

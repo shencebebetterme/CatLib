@@ -207,6 +207,14 @@ For a central simple restricting to $rx+ly$ put $w=Br-Al$ and $t=Ar+Bl$. The [in
 
 By [Hopf link symmetry](../../CatLib/FusionCategory/Frobenius/PairLink.lean), $n(w/t)^2$ is an algebraic integer. The reduced denominator $d$ of $w/t$ satisfies $d^2\mid n$ and $A/B\le d$. Applying the same argument in reverse shows that a [squarefree gcd](../../CatLib/FusionCategory/Frobenius/PairSquare.lean) of the squared FP dimensions forces equality. Combining the link bound with the prime case and the earlier stage constraints gives [divisibility for both labels when $M<312$](../../CatLib/FusionCategory/Frobenius/PairCutoff.lean). A pair appearing only after further adjoint refinements need not support entire central restrictions, so the stronger bound does not yet extend to those pairs.
 
+The [second indicators](../../CatLib/FusionCategory/Frobenius/PairIndicator.lean) give a further test for $A>B$. Take $P\mid L$ coprime to $A$ with $2eL^2<A^2P^2$. Suppose the class equation forces $P\mid t$ whenever $r>0$. Then $Aw=Bt-Ll$ gives $P\mid w$ on these rows. On the remaining rows $w=-Al$, so $P^2\mid\sum_{r=0}l^2$. The bound on $\sum w^2$ forces this last sum to vanish. Thus $P^2\mid wt$ on every row.
+
+Writing $z$ for each central twist and $\nu_x,\nu_y$ for the two indicator signs, the moment identity gives
+
+$$\sqrt g\sum wt z^2=2gL(B\nu_x-A\nu_y).$$
+
+Divide by $P^2$ and multiply by $-(A\nu_y+B\nu_x)$. Integrality implies $P^2\mid 2gL(A^2-B^2)$. Between 312 inclusive and 490 exclusive, the [arithmetic constraints](../../CatLib/FusionCategory/Frobenius/PairGap.lean) leave only $(A,B,g,n)=(3,2,24,12)$ and $(3,2,25,25)$. The first violates this congruence at $P=13$. The second has no positive deviation row satisfying the class equation and strict bound. Thus [both labels satisfy divisibility for $M<490$](../../CatLib/FusionCategory/Frobenius/PairSmall.lean).
+
 ### Induction on spherical rank
 
 A second [equivalent reduction](../../CatLib/FusionCategory/Frobenius/MinimalObstruction.lean) chooses a counterexample of least rank among spherical categories. This argument permits a generator that is not self-dual. Every simple outside $V$ fails divisibility, so it must tensor-generate the whole category. Otherwise the restricted pivot and the categorical index give the result by induction. Its universal degree must therefore have full order. When the universal grading is nontrivial, every label of every positive stage survives.
