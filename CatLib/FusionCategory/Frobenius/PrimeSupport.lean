@@ -10,7 +10,8 @@ public import CatLib.FusionCategory.Frobenius.OrbitReduction
 /-! # A common prime in the fusion and central restriction equations
 
 For a putative support V, form integral relations by killing its complement,
-identifying duals and commuting products. Relations can also be multiplied
+identifying duals, commuting products and imposing the orbit traces of
+all fusion subcategory projectors. Relations can also be multiplied
 by arbitrary simple labels. The same prime must obstruct elimination of
 every surviving row, with an extra grading factor on every positive stage.
 -/
@@ -42,12 +43,19 @@ def row (b : J) : I → ℤ := fun i => F i b
 def squares (S : Set I) : I → ℤ :=
   ∑ i ∈ univ.filter (· ∈ S), product i (fusionDualClass ℂ i)
 
+/-- The trace on an orbit of the regular element of the acting subcategory. -/
+def orbitTrace (S : ClosedSimpleClasses ℂ C) (x : I) : I → ℤ :=
+  ∑ i ∈ univ.filter (· ∈ orbit (B) S.mem x),
+    ∑ a ∈ univ.filter S.mem, (N a.rep i.rep i.rep : ℤ) • single a
+
 /-- Integer relations in the commutative quotient with duals identified.
 The coefficients use ordinary fusion multiplicities. -/
 inductive Relation (V : Set I) : (I → ℤ) → Prop
   | missing (i : I) (h : i ∉ V) : Relation V (single i)
   | dual (i : I) : Relation V (single (fusionDualClass ℂ i) - single i)
   | comm (i j : I) : Relation V (product i j - product j i)
+  | projector (S : ClosedSimpleClasses ℂ C) (x : I) :
+      Relation V (orbitTrace S x - squares S.mem)
   | zero : Relation V 0
   | add {r t} (hr : Relation V r) (ht : Relation V t) : Relation V (r + t)
   | smul (m : ℤ) {r} (hr : Relation V r) : Relation V (m • r)
@@ -102,6 +110,11 @@ theorem vanish {r : I → ℤ} (hr : Relation {i | w i ≠ 0} r) : value w r = 0
   | missing i hi => simpa [value_single] using (show w i = 0 from not_not.mp hi)
   | dual i => rw [map_sub,value_single,value_single,h.dual,sub_self]
   | comm i j => rw [map_sub,value_product h,value_product h,mul_comm,sub_self]
+  | projector S x =>
+    rw [map_sub,value_squares h,sub_eq_zero]
+    simp only [orbitTrace,map_sum,map_smul,value_single]
+    simp only [zsmul_eq_mul,Int.cast_natCast]
+    exact h.orbitTrace S x
   | zero => exact map_zero _
   | add _ _ hr ht => rw [map_add,hr,ht,add_zero]
   | smul m _ hr => rw [map_smul,hr,smul_zero]

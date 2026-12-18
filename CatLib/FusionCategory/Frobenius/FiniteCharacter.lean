@@ -5,7 +5,7 @@ Created: 2026-12-18 23:52:34 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Frobenius.SubcategoryRows
+public import CatLib.FusionCategory.Frobenius.OrbitProjector
 
 /-! # Simultaneous finite-ring constraints on all the orbits
 
@@ -13,7 +13,8 @@ A failure in a spherical category produces an ordinary fusion character
 in a finite commutative ring. Its values may vanish, but the global
 dimension, every subcategory dimension, every orbit mass, and every
 restriction from a central simple survive in the same ring. This
-includes the central simples of every fusion subcategory.
+includes the central simples of every fusion subcategory. The trace of
+the subcategory projector is imposed separately on every one of its orbits.
 -/
 
 @[expose] public section
@@ -46,6 +47,10 @@ structure FiniteCharacter (w : I → R) : Prop where
   orbits : ∀ n x, (Nat.card (fusionUniversalGradingGroup ℂ C) : R) *
     (∑ i ∈ univ.filter (· ∈ piece C (n+1) x), w i ^ 2) ≠ 0
   subcategories : ∀ S : ClosedSimpleClasses ℂ C, (∑ i ∈ univ.filter S.mem, w i ^ 2) ≠ 0
+  orbitTrace : ∀ (S : ClosedSimpleClasses ℂ C) (x : I),
+    ∑ i ∈ univ.filter (· ∈ orbit (B) S.mem x),
+      ∑ a ∈ univ.filter S.mem, (N a.rep i.rep i.rep : R) * w a =
+        ∑ a ∈ univ.filter S.mem, w a ^ 2
   center : ∀ b : J, (∑ i, (F i b : R) * w i) ≠ 0
   localCenter : ∀ (S : ClosedSimpleClasses ℂ C) (b : SimpleClass (Center S.Category))
     (m : ℕ), IndexFactor S m → (m : R) * (∑ i, (localRow S b i : R) * w i) ≠ 0
@@ -118,6 +123,14 @@ theorem reduced_character (v : 𝓞 (K) →+* R)
       exact categoricalDimOfIso_ne_zero ℂ _
     simpa only [map_sum,map_pow] using keep (∑ i ∈ univ.filter S.mem, u i ^ 2)
       (eq.trans_ne nz) (by rw [eq]; exact S.globalIndex_isIntegral s)
+  · intro S x
+    have eq : ∑ i ∈ univ.filter (· ∈ orbit (B) S.mem x),
+        ∑ a ∈ univ.filter S.mem, (N a.rep i.rep i.rep : 𝓞 (K)) * u a =
+          ∑ a ∈ univ.filter S.mem, u a ^ 2 := by
+      apply injective (K)
+      simp only [map_sum,map_mul,map_natCast,lift_val,map_pow]
+      exact OrbitProjector.orbit_trace p S hs x
+    simpa only [map_sum,map_mul,map_natCast,map_pow] using congrArg v eq
   · intro b
     let t := ∑ i : I, (F i b : 𝓞 (K)) * u i
     have eq : emb (K) t = pivotalDimension ℂ p b.rep.1 := by
