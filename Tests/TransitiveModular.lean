@@ -1,0 +1,109 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-19 03:41:02 +08:00
+-/
+module
+
+import CatLib.Modular.Transitive.Classification
+
+/-! # Modular categories with transitive Galois actions
+
+Siu-Hung Ng, Yilong Wang and Qing Zhang, arXiv:2007.01366v3.
+Section 6 reaches the prime fusion rules and complete modular data.
+The external recognition up to ribbon equivalence is a further step.
+-/
+
+open CatLib CatLib.Transitive
+
+-- Section 3. The regular orbit and the dimension field.
+#print axioms Transitive.Action
+#print axioms CharacterOrbit.full
+#print axioms CharacterOrbit.independent
+#print axioms Action.perron
+#print axioms Action.independent_dimension
+#print axioms Action.independent
+#print axioms Action.self_dual
+#print axioms Action.regular
+#print axioms Action.dimension_injective
+#print axioms Action.squares
+#print axioms Action.field
+#print axioms Action.degree
+#print axioms Action.matrix_field
+#print axioms Action.matrix_unit
+#print axioms Action.inverse_dimension
+#print axioms Action.invertible
+#print axioms Independent.integral_trivial
+#print axioms Independent.subcategory
+#print axioms Independent.symmetric
+#print axioms Independent.nondegenerate
+#print axioms Action.no_weak
+#print axioms action_iff
+#print axioms Action.subcategory
+
+-- Theorem 3.11. Internal prime factors and multiplication.
+#print axioms Independent.split
+#print axioms Independent.perfect_prime
+#print axioms Independent.separates
+#print axioms Independent.generated
+#print axioms Action.factorization
+#print axioms Action.canonical
+#print axioms Action.product
+#print axioms Action.splitLabels
+#print axioms multiplication_equivalence
+
+-- Section 4. The even table at an odd level.
+#print axioms SlTwo.evenTable_laws
+#print axioms SlTwo.evenTable_fpDim
+#print axioms even_character
+#print axioms EvenData.action
+
+-- Section 5. A proof using the square-zero layer and local determinants.
+#print axioms Action.shift
+#print axioms Action.charge_period
+#print axioms Action.fixed_charge
+#print axioms Action.level_coprime
+#print axioms Action.short_spectrum
+#print axioms TranslationSpectrum.quadratic
+#print axioms TranslationSpectrum.curve
+#print axioms TranslationSpectrum.obstruction
+#print axioms Action.level_squarefree
+#print axioms Action.galois_diagonal
+#print axioms Action.fiber_iff
+#print axioms Action.fiber_move
+#print axioms Action.vacuum_fixed
+#print axioms TranslationSpectrum.System.bound
+#print axioms TranslationSpectrum.System.cycle
+#print axioms TranslationSpectrum.cyclic_det
+#print axioms TranslationSpectrum.System.determinant_test
+#print axioms TranslationSpectrum.System.local_sign
+#print axioms TranslationSpectrum.signs
+#print axioms Action.vacuum_twist
+#print axioms Action.twist_injective
+#print axioms Action.minimal
+#print axioms Action.irreducible
+
+-- Section 6. Prime level and recovery from the split trace equations.
+#print axioms TranslationSpectrum.System.rectangle
+#print axioms Action.no_rectangle
+#print axioms Action.prime_level
+#print axioms PrimeFourier.minor
+#print axioms PrimeFourier.vanish
+#print axioms PrimeFourier.unique
+#print axioms Action.frequencies
+#print axioms Action.split_trace
+#print axioms Action.sine_diagonal
+#print axioms Action.trace_twice
+#print axioms Action.global_sine
+#print axioms Action.sine_row
+#print axioms SquareLabels.alcove
+#print axioms Transitive.recover
+#print axioms even_comparison
+#print axioms EvenData
+#print axioms Action.even_data
+#print axioms Action.factor_model
+#print axioms Action.factor_support
+#print axioms Action.distinct_levels
+#print axioms Modeled.local_move
+#print axioms glued
+#print axioms Transitive.classification

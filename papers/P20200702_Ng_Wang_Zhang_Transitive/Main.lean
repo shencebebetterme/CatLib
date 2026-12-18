@@ -1,0 +1,109 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-19 03:41:02 +08:00
+-/
+module
+
+public import CatLib.Modular.Transitive.Classification
+
+/-! # Modular categories with transitive Galois actions
+
+Siu-Hung Ng, Yilong Wang and Qing Zhang, arXiv:2007.01366v3.
+Section 6 reaches the prime fusion rules and complete modular data.
+The external recognition up to ribbon equivalence is a further step.
+-/
+
+open CatLib CatLib.Transitive
+
+-- Section 3. The regular orbit and the dimension field.
+#check Transitive.Action
+#check CharacterOrbit.full
+#check CharacterOrbit.independent
+#check Action.perron
+#check Action.independent_dimension
+#check Action.independent
+#check Action.self_dual
+#check Action.regular
+#check Action.dimension_injective
+#check Action.squares
+#check Action.field
+#check Action.degree
+#check Action.matrix_field
+#check Action.matrix_unit
+#check Action.inverse_dimension
+#check Action.invertible
+#check Independent.integral_trivial
+#check Independent.subcategory
+#check Independent.symmetric
+#check Independent.nondegenerate
+#check Action.no_weak
+#check action_iff
+#check Action.subcategory
+
+-- Theorem 3.11. Internal prime factors and multiplication.
+#check Independent.split
+#check Independent.perfect_prime
+#check Independent.separates
+#check Independent.generated
+#check Action.factorization
+#check Action.canonical
+#check Action.product
+#check Action.splitLabels
+#check multiplication_equivalence
+
+-- Section 4. The even table at an odd level.
+#check SlTwo.evenTable_laws
+#check SlTwo.evenTable_fpDim
+#check even_character
+#check EvenData.action
+
+-- Section 5. A proof using the square-zero layer and local determinants.
+#check Action.shift
+#check Action.charge_period
+#check Action.fixed_charge
+#check Action.level_coprime
+#check Action.short_spectrum
+#check TranslationSpectrum.quadratic
+#check TranslationSpectrum.curve
+#check TranslationSpectrum.obstruction
+#check Action.level_squarefree
+#check Action.galois_diagonal
+#check Action.fiber_iff
+#check Action.fiber_move
+#check Action.vacuum_fixed
+#check TranslationSpectrum.System.bound
+#check TranslationSpectrum.System.cycle
+#check TranslationSpectrum.cyclic_det
+#check TranslationSpectrum.System.determinant_test
+#check TranslationSpectrum.System.local_sign
+#check TranslationSpectrum.signs
+#check Action.vacuum_twist
+#check Action.twist_injective
+#check Action.minimal
+#check Action.irreducible
+
+-- Section 6. Prime level and recovery from the split trace equations.
+#check TranslationSpectrum.System.rectangle
+#check Action.no_rectangle
+#check Action.prime_level
+#check PrimeFourier.minor
+#check PrimeFourier.vanish
+#check PrimeFourier.unique
+#check Action.frequencies
+#check Action.split_trace
+#check Action.sine_diagonal
+#check Action.trace_twice
+#check Action.global_sine
+#check Action.sine_row
+#check SquareLabels.alcove
+#check Transitive.recover
+#check even_comparison
+#check EvenData
+#check Action.even_data
+#check Action.factor_model
+#check Action.factor_support
+#check Action.distinct_levels
+#check Modeled.local_move
+#check glued
+#check Transitive.classification

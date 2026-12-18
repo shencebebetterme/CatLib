@@ -68,12 +68,14 @@ theorem global_sine (pr : Nat.Prime N) {ψ : AddChar (ZMod N) ℂ} {x : L → ZM
   intro i
   simpa only [sine,mul_one] using h.sine_diagonal pr labs prim val i
 
-theorem dimensions (pr : Nat.Prime N) {ψ : AddChar (ZMod N) ℂ} {x : L → ZMod N}
+theorem sine_row (pr : Nat.Prime N) {ψ : AddChar (ZMod N) ℂ} {x : L → ZMod N}
     (labs : SquareLabels u x) (prim : IsPrimitiveRoot (ψ 1) N)
     (val : ∀ i, (t i)⁻¹ = ψ (x i - 1))
     {c : ℂ} {k : ℕ} (root : c^3 = multiplicativeCentralCharge r) (phase : ψ 1 = (c^24)^k)
     (form : ∀ i, ((t i)^24)^k = t i) (i : L) (v : (ZMod N)ˣ) (e : x i = (v:ZMod N)^2) :
-    (d i * sine ψ 1)^2 = sine ψ (v:ZMod N)^2 := by
+    (d i * sine ψ 1)^2 = sine ψ (v:ZMod N)^2 ∧
+      ∃ σ : ℂ ≃ₐ[ℚ] ℂ, (∀ a, σ (sine ψ a) = sine ψ ((v:ZMod N)*a)) ∧
+        ∀ j, S i j = σ (d j) * d i := by
   let := Fact.mk pr
   obtain ⟨σ,act⟩ := CyclotomicProjection.power_automorphism (ribbonTwistLevel_pos r)
     (ZMod.val_coe_unit_coprime v).symm
@@ -100,9 +102,14 @@ theorem dimensions (pr : Nat.Prime N) {ψ : AddChar (ZMod N) ℂ} {x : L → ZMo
   have sin : σ (sine ψ 1) = sine ψ (v:ZMod N) := by
     rw [sine,sine,map_sub,power,power,mul_one,mul_comm (v:ZMod N) 2,mul_neg,mul_comm (v:ZMod N) 2]
   rw [map_mul,map_neg,map_pow,sin,map_natCast,← g] at z
-  apply mul_left_cancel₀ (neg_ne_zero.mpr ((map_ne_zero σ).mpr
+  refine ⟨?_,σ,fun a => ?_,fun j => ?_⟩
+  · apply mul_left_cancel₀ (neg_ne_zero.mpr ((map_ne_zero σ).mpr
     (ribbonGlobalDimension_ne_zero_over ℂ r h.modular)))
-  rw [mul_pow,← mul_assoc,neg_mul,weight,← z]
+    rw [mul_pow,← mul_assoc,neg_mul,weight,← z]
+  · rw [sine,sine,map_sub,power,power,mul_neg,← mul_assoc,mul_comm (v:ZMod N) 2,mul_assoc]
+  · have eq := move (fusionUnitClass ℂ) j
+    rw [ribbonDimension_vacuum,sMatrix_vacuum_over,div_one,ij] at eq
+    rw [eq,div_mul_cancel₀ _ (ribbonSimpleDimension_ne_zero r i)]
 
 end Action
 

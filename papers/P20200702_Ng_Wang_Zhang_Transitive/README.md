@@ -1,0 +1,27 @@
+# Modular categories with transitive Galois actions
+
+Siu-Hung Ng, Yilong Wang and Qing Zhang · [arXiv v3](https://arxiv.org/abs/2007.01366v3) · [Reader](Main.lean) · [Axiom checks](../../Tests/TransitiveModular.lean)
+
+The central statement is [`Transitive.classification`](../../CatLib/Modular/Transitive/Classification.lean). For a modular ribbon structure on a complex braided fusion category, it characterizes transitivity by a family of pairwise centralizing prime fusion subcategories generating the category. The factors have distinct prime twist orders greater than three. Each carries the even rank-one fusion table and the corresponding Hopf links and twists for a primitive additive character.
+
+## Checked results
+
+| Source | Lean result and scope |
+| --- | --- |
+| §3 | [Action](../../CatLib/Modular/Transitive/Action.lean) uses the vacuum orbit of normalized Hopf-link characters. [Field](../../CatLib/Modular/Transitive/Field.lean) proves regularity, the degree and generation statements, and the unit property of the entries. Transitivity is equivalent to integral linear independence of the simple Perron dimensions. |
+| Theorem 3.11 | [Decomposition](../../CatLib/Modular/Transitive/Decomposition.lean) gives a unique internal factorization. Multiplication gives the simple-label bijections and an equivalence on a supplied Deligne tensor product in the indicated universes. |
+| Theorem 5.14 | [Squarefree](../../CatLib/Modular/Transitive/Squarefree.lean) and [Irreducible](../../CatLib/Modular/Transitive/Irreducible.lean) prove squarefreeness, exclusion of 2 and 3, distinct twists, one orbit under squares, and irreducibility for arbitrary nonzero normalizations of the two generators. |
+| Theorem 6.3 | [PrimeLevel](../../CatLib/Modular/Transitive/PrimeLevel.lean) proves that every nontrivial prime transitive category has prime twist order. |
+| Theorems 6.4 and 6.5 | [EvenData](../../CatLib/Modular/Transitive/EvenData.lean) identifies all fusion multiplicities with `SlTwo.evenTable (p-2)`, the dimensions, the full S-matrix, and the twists. [Support](../../CatLib/Modular/Transitive/Support.lean) recovers each prime factor from its twist orders. [Classification](../../CatLib/Modular/Transitive/Classification.lean) proves both directions of the internal modular-data criterion. |
+
+## Proof route
+
+1. A prime-order power of translation has at most half the nonzero residues as eigenvalues. A repeated prime would give a quadratic sequence of eigenvalues in a square-zero congruence layer, contradicting this bound.
+2. The diagonal involutions act transitively on each twist fiber. A cyclic basis on their simultaneous eigenspaces computes a determinant for each local modular group. This forces the involutions to act by scalars on the vacuum eigenspace.
+3. A coprime factorization of the level gives a rank-one rectangle through the vacuum in the Hopf matrix. The tensor-generator criterion rules this out for a prime category.
+4. At prime level the split regular classes have trace zero. [Prime Fourier minors](../../CatLib/NumberTheory/PrimeFourier/Vanishing.lean) make these conditions determine the diagonal entries. The unipotent trace fixes the global dimension. Galois transport and [independence of the dimensions](../../CatLib/Modular/Transitive/Signs.lean) then recover the fusion coefficients and resolve the signs.
+5. For the converse, the Chinese remainder theorem realizes a prescribed character on each factor by a single cyclotomic power. The characters agree on the whole category because products of simples from complementary factors are simple.
+
+## Remaining scope
+
+The identification of an arbitrary factor with the quantum group category up to ribbon equivalence needs the categorical recognition step in Lemma 4.2. Matching modular data alone does not construct that equivalence. The enumeration of equivalence classes and the super-modular results of §7 remain open here.

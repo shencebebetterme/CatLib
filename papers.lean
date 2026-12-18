@@ -145,6 +145,7 @@ public import papers.P20200103_Yu_SmallGlobalDimensions.Main
 public import papers.P20200210_NgEtAl_Signatures.Main
 public import papers.P20200528_Schopieray_FormalCodegrees.Main
 public import papers.P20200614_Davydov_Nikshych_BraidedPicardGroups.Main
+public import papers.P20200702_Ng_Wang_Zhang_Transitive.Main
 public import papers.P20201015_JohnsonFreyd_Yu_GrouplikeFusion2Categories.Main
 public import papers.P20201231_Decoppet_MultifusionCategories.Main
 public import papers.P20210226_Etingof_Nikshych_Ostrik_UnitaryCategorification.Main
