@@ -1,0 +1,20 @@
+# Fermionic Modular Categories and the 16-fold Way
+
+Paul Bruillard, Cesar Galindo, Tobias Hagge, Siu-Hung Ng, Julia Yael Plavnik, Eric C. Rowell and Zhenghan Wang · [arXiv:1603.09294v3](https://arxiv.org/abs/1603.09294v3) · [Lean reader](Main.lean) · [Axiom checks](../../Tests/FermionicModular.lean)
+
+## The fermionic quotient
+
+[Theorem 2.6](../../CatLib/FusionCategory/Fermionic/Verlinde.lean) is proved directly for the unconfined sector. Over ℂ a [positive ribbon structure and a copy of sVec identifying the Müger center](../../CatLib/FusionCategory/Fermionic/SuperCenter.lean) suffice. A modular extension is unnecessary for the formula.
+
+Write $D$ for the global dimension of this sector. The [premodular Gram formula](../../CatLib/FusionCategory/Fermionic/Premodular.lean) retains precisely the transparent constituents of a product with a dual. Here they are the unit and the fermion. Choose one simple in each two-element orbit and divide the corresponding S-block by $\sqrt{D/2}$. The resulting matrix is [unitary](../../CatLib/FusionCategory/Fermionic/Unitary.lean). The vacuum row in the denominator is the simple dimension divided by the same scale, even if the chosen lift of the vacuum is the fermion. The quotient multiplicity is the sum of the two output multiplicities. It is independent of all three lifts.
+
+[Theorem 3.5](../../CatLib/FusionCategory/Fermionic/Orbits.lean) gives the S and T factorizations entrywise under an explicit reindexing. The reduced S-block is invertible. Pairing terms proves Corollary 3.6 for the positive and [inverse](../../CatLib/FusionCategory/Fermionic/Duality.lean) twists and gives vanishing of every odd positive Gauss sum.
+
+## The sixteen Witt classes
+
+The extension results use linear braided embeddings of complex braided fusion categories. Minimality means that the embedded category is the centralizer of its copy of sVec. Equivalently the ambient Frobenius–Perron dimension is twice that of the subcategory.
+
+- [Theorem 3.13](../../CatLib/FusionCategory/Fermionic/Extension.lean) uses the order-two boson given by the pair of fermions, its connected étale algebra and free local induction. The [Hom calculation](../../CatLib/FusionCategory/Fermionic/Induction.lean) proves full faithfulness. [Repeated Ising shifts](../../CatLib/FusionCategory/Fermionic/Sixteen.lean) realize sixteen distinct Witt classes. The central charge calculation uses positive ribbons.
+- [Theorem 3.14](../../CatLib/FusionCategory/Fermionic/Fiber.lean) follows by comparing two extensions directly. The right adjoint of the central tensor functor gives the [diagonal algebra](../../CatLib/FusionCategory/Fermionic/DiagonalAlgebra.lean) of their common subcategory. Condensing it in the product with the second braiding reversed leaves a [dimension-four representative with a fermion](../../CatLib/FusionCategory/Fermionic/Difference.lean). Its [charge is a sixteenth root of unity](../../CatLib/FusionCategory/Fermionic/ChargeBound.lean), and the charge determines its Witt class. Thus the actual set of realized classes is in bijection with `Fin 16`.
+
+This count assumes one minimal extension. It does not establish existence for every super-modular category, classify extensions up to equivalence over the base, or supply dagger structures on the constructed categories. Conjecture 3.9 is outside this claim. The reader also leaves out the theta subgroup representation, the split criterion, twisted-double examples and the explicit zested families.

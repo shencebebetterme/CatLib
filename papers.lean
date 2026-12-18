@@ -118,6 +118,7 @@ public import papers.P20150406_Shimizu_CharacterAlgebra.Main
 public import papers.P20150531_Natale_JordanHolder.Main
 public import papers.P20151115_Bruguieres_HopfPolyads.Main
 public import papers.P20160304_Gelaki_ExactFactorizations.Main
+public import papers.P20160330_BruillardEtAl_Fermionic.Main
 public import papers.P20160815_Natale_ModuleEquivalence.Main
 public import papers.P2016_CuiEtAl_GaugingSymmetry.Main
 public import papers.P2016_Davydov_Simmons_LagrangianAlgebras.Main

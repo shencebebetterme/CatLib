@@ -1,0 +1,91 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-19 00:35:44 +08:00
+-/
+module
+
+import CatLib.FusionCategory.Fermionic.Duality
+import CatLib.FusionCategory.Fermionic.Fiber
+
+/-! # Bruillard et al., Fermionic Modular Categories and the 16-fold Way -/
+
+open CatLib
+
+-- §2. Fermion translation and the unconfined sector.
+#print axioms IsFermion
+#print axioms IsFermion.invertible
+#print axioms IsFermion.ne_unit
+#print axioms ModularHeight.fermion_twist
+#print axioms Fermionic.Sector
+#print axioms Fermionic.Sector.flip
+#print axioms Fermionic.Sector.twice
+#print axioms Fermionic.Sector.free
+#print axioms Fermionic.Sector.vacuum
+#print axioms Fermionic.Sector.twist
+#print axioms Fermionic.Sector.twist_sq
+#print axioms Fermionic.Sector.dual_ne_flip
+#print axioms Fermionic.Sector.dimension
+#print axioms Fermionic.Sector.translate
+#print axioms Fermionic.Sector.Label
+#print axioms Fermionic.Sector.labels
+#print axioms Fermionic.Sector.coeff
+#print axioms Fermionic.Sector.change_lifts
+
+-- Theorem 2.6, directly for a slightly degenerate positive ribbon category.
+#print axioms Fermionic.weighted
+#print axioms Fermionic.gram
+#print axioms Fermionic.Sector.orthogonal
+#print axioms Fermionic.Sector.scale_sq
+#print axioms Fermionic.Sector.reduced_rows
+#print axioms Fermionic.Sector.normalized
+#print axioms Fermionic.Sector.unitary
+#print axioms Fermionic.Sector.sum_all
+#print axioms Fermionic.Sector.verlinde
+
+-- Theorem 3.5 and Corollary 3.6.
+#print axioms Fermionic.oddLine
+#print axioms Fermionic.ofSuperCenter
+#print axioms Fermionic.exists_sector
+#print axioms Fermionic.Sector.blocks
+#print axioms Fermionic.Sector.twists
+#print axioms Fermionic.Sector.invertible
+#print axioms Fermionic.Sector.odd_gauss
+#print axioms Fermionic.Sector.inverse_gauss
+
+-- §§3.4–3.5. Theorem 3.13.
+#print axioms SuperWitt.IsMinimalExtension
+#print axioms SuperWitt.isMinimalExtension_iff
+#print axioms Fermionic.Extends
+#print axioms IsFermion.tensor_square
+#print axioms IsFermion.boson
+#print axioms Witt.Product.ne_unit_of_fermions
+#print axioms BosonAlgebra.connectedEtale
+#print axioms LocalModules.freeOnFullyFaithfulOfFinrank
+#print axioms Fermionic.diagonal_finrank
+#print axioms Fermionic.diagonal
+#print axioms Fermionic.Extends.shift
+#print axioms Fermionic.shift_charge
+#print axioms Fermionic.charge_injective
+#print axioms Fermionic.generator
+#print axioms Fermionic.period
+#print axioms Fermionic.representatives
+#print axioms Fermionic.distinct
+#print axioms Fermionic.Extends.rotate
+#print axioms Fermionic.Extends.sixteen
+
+-- Theorem 3.14. Compare arbitrary minimal extensions by their common diagonal.
+#print axioms Fermionic.Extends.baseChange
+#print axioms Fermionic.diagonal_algebra
+#print axioms Fermionic.diagonal_image
+#print axioms Fermionic.block_sum
+#print axioms Fermionic.block_connected
+#print axioms Fermionic.block_central
+#print axioms Fermionic.compare_extensions
+#print axioms Fermionic.Extends.difference
+#print axioms Fermionic.off_lines
+#print axioms Fermionic.charge_bound
+#print axioms Fermionic.four_class
+#print axioms Fermionic.Extends.spectrum
+#print axioms Fermionic.Extends.equiv
+#print axioms Fermionic.Extends.card

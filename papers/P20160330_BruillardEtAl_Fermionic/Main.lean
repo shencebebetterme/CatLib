@@ -1,0 +1,91 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-19 00:35:43 +08:00
+-/
+module
+
+public import CatLib.FusionCategory.Fermionic.Duality
+public import CatLib.FusionCategory.Fermionic.Fiber
+
+/-! # Bruillard et al., Fermionic Modular Categories and the 16-fold Way -/
+
+open CatLib
+
+-- §2. Fermion translation and the unconfined sector.
+#check IsFermion
+#check IsFermion.invertible
+#check IsFermion.ne_unit
+#check ModularHeight.fermion_twist
+#check Fermionic.Sector
+#check Fermionic.Sector.flip
+#check Fermionic.Sector.twice
+#check Fermionic.Sector.free
+#check Fermionic.Sector.vacuum
+#check Fermionic.Sector.twist
+#check Fermionic.Sector.twist_sq
+#check Fermionic.Sector.dual_ne_flip
+#check Fermionic.Sector.dimension
+#check Fermionic.Sector.translate
+#check Fermionic.Sector.Label
+#check Fermionic.Sector.labels
+#check Fermionic.Sector.coeff
+#check Fermionic.Sector.change_lifts
+
+-- Theorem 2.6, directly for a slightly degenerate positive ribbon category.
+#check Fermionic.weighted
+#check Fermionic.gram
+#check Fermionic.Sector.orthogonal
+#check Fermionic.Sector.scale_sq
+#check Fermionic.Sector.reduced_rows
+#check Fermionic.Sector.normalized
+#check Fermionic.Sector.unitary
+#check Fermionic.Sector.sum_all
+#check Fermionic.Sector.verlinde
+
+-- Theorem 3.5 and Corollary 3.6.
+#check Fermionic.oddLine
+#check Fermionic.ofSuperCenter
+#check Fermionic.exists_sector
+#check Fermionic.Sector.blocks
+#check Fermionic.Sector.twists
+#check Fermionic.Sector.invertible
+#check Fermionic.Sector.odd_gauss
+#check Fermionic.Sector.inverse_gauss
+
+-- §§3.4–3.5. Theorem 3.13.
+#check SuperWitt.IsMinimalExtension
+#check SuperWitt.isMinimalExtension_iff
+#check Fermionic.Extends
+#check IsFermion.tensor_square
+#check IsFermion.boson
+#check Witt.Product.ne_unit_of_fermions
+#check BosonAlgebra.connectedEtale
+#check LocalModules.freeOnFullyFaithfulOfFinrank
+#check Fermionic.diagonal_finrank
+#check Fermionic.diagonal
+#check Fermionic.Extends.shift
+#check Fermionic.shift_charge
+#check Fermionic.charge_injective
+#check Fermionic.generator
+#check Fermionic.period
+#check Fermionic.representatives
+#check Fermionic.distinct
+#check Fermionic.Extends.rotate
+#check Fermionic.Extends.sixteen
+
+-- Theorem 3.14. Compare arbitrary minimal extensions by their common diagonal.
+#check Fermionic.Extends.baseChange
+#check Fermionic.diagonal_algebra
+#check Fermionic.diagonal_image
+#check Fermionic.block_sum
+#check Fermionic.block_connected
+#check Fermionic.block_central
+#check Fermionic.compare_extensions
+#check Fermionic.Extends.difference
+#check Fermionic.off_lines
+#check Fermionic.charge_bound
+#check Fermionic.four_class
+#check Fermionic.Extends.spectrum
+#check Fermionic.Extends.equiv
+#check Fermionic.Extends.card
