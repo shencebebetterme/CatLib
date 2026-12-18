@@ -162,6 +162,25 @@ Extending by zero gives a nonzero vector $v$ supported on $O\cap V$ and satisfyi
 
 For two orbits and any common actor, the [difference of the two actions](../../CatLib/FusionCategory/Frobenius/OrbitMatching.lean) $N_a\otimes I-I\otimes N_a$ kills the tensor of the two vectors. Use columns covering the product of the two surviving sets. Every square determinant using these columns and rows of the differences is divisible by $\ell$, even when the actor varies by row. One may simply delete pairs containing the target label. Two coprime determinants settle that label, and one may also combine this test with the preceding single-orbit test. The outstanding issue is to exclude common characters in all realizable cases.
 
+### Residue degrees and ranks of the surviving actions
+
+There is a simultaneous test using only the ordinary fusion table once a prime $\ell$ and a set of retained labels have been chosen. Number the positive adjoint stages by $n=0,1,\ldots$, starting with $T_1=\mathcal C_{\rm ad}$. Write $E_n$ for the [field generated](../../CatLib/FusionCategory/Frobenius/StageResidue.lean) over $\mathbb F_\ell$ by $\chi(a)$ for $a\in T_{n+1}$, and $k_n$ for its degree. Closure of the fusion rules makes the linear span of the same values a field. The [tower constraints](../../CatLib/FusionCategory/Frobenius/ResidueTower.lean) are
+$$ k_{n+1}\mid k_n,\qquad k_n\mid 2 k_{n+1},\qquad \ell=2\ \Longrightarrow\ k_n=k_{n+1}.$$
+Indeed $\chi(a)^2=\chi(a)\chi(a^*)$ belongs to $E_{n+1}$. Its Frobenius therefore acts on each $\chi(a)$ by a possible sign change. Squaring the automorphism removes all signs. In characteristic two the signs already agree.
+
+Choose any $V$ containing the surviving support, any orbit $O$ at this stage, and put $S=O\cap V$. Compress the multiplication matrices to $S$ and write $A_a$ for right multiplication of a row by the resulting matrix. Form a space $B_k$ of rows over $\mathbb F_\ell$ by the following rules.
+
+* Keep the columns in $S$ of any fusion row whose input or acting label lies outside $V$. The actor must belong to the stage. The input may be any label.
+* Include the difference between the restricted rows for an actor and its dual at the same input.
+* Include the image of $A_a^{\ell^k}-A_a$ for every stage actor.
+* Take the span and close under right multiplication by all the compressed matrices.
+
+A [necessary inequality](../../CatLib/FusionCategory/Frobenius/SurvivorRank.lean) for failure of divisibility is
+$$k_n+\dim_{\mathbb F_\ell} B_{k_n}\ \leq\ |S|.$$
+Evaluate rows against the localized vector $v$ normalized to have one entry equal to one. Evaluation intertwines $A_a$ with multiplication by $\chi(a)$, so it kills $B_{k_n}$. Its image contains all of $E_n$, by evaluating the rows at that normalized input. Rank-nullity gives the bound. The same sequence of degrees must work for every orbit and every allowed enlargement of the support.
+
+For the [single-stage criterion](../../CatLib/FusionCategory/Frobenius/ResidueDegreeTest.lean), take a nonzero integer certificate from a minor or a matching minor. Only its prime divisors need to be considered. Delete just the proposed counterexample. For each such prime choose a stage and one orbit to bound the list of positive candidate degrees by its remaining size. If each candidate violates the inequality on some orbit of that stage, divisibility follows. Both the stage and the orbits can depend on the prime.
+
 ### Using centers of smaller categories
 
 Take any fusion subcategory $S$ and a simple $b$ of $Z(S)$. Write $c_i$ for the multiplicities in its underlying object in the ambient category. The [class equation in the subcategory](../../CatLib/FusionCategory/Frobenius/SubcategoryRows.lean) gives $\dim(S)/\sum_i c_i\delta_i$ integral. The index gives $D/(m\sum_i c_i\delta_i)$ integral for $m=1$, and also for $m=|U(\mathcal C)|$ whenever $S$ is a positive stage. Thus the same finite quotient must keep at least one summand $m c_y w_y$ nonzero for every such row.

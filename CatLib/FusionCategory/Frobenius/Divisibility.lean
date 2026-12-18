@@ -96,6 +96,11 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   four twists forces an integral category and exactly the fourth roots
   by `Tower.integral_four_of_no_cubic`. The character argument uses
   only the twists over the chosen generator.
+* `Tower.PrimeOrbit.of_stage_ranks` uses one minor certificate and
+  the action on surviving columns over each candidate prime field.
+  A common residue degree must fit on every orbit after quotienting by
+  missing, dual and Frobenius rows. At each step the degree can only
+  stay the same or halve, and is constant in characteristic two.
 * `cross_generator_test_iff` only requires generators with at least six
   twists in categories that are not weakly integral. Using the even
   level-five category and amplification, every orbit must contain three

@@ -1895,6 +1895,15 @@ end
 #print axioms Tower.three_ratios
 #print axioms Tower.orbit_triples
 #print axioms Tower.triple_rank
+#print axioms Tower.PrimeOrbit.actor_span
+#print axioms Tower.PrimeOrbit.actor_period
+#print axioms Tower.PrimeOrbit.Test.field_rank
+#print axioms Tower.PrimeOrbit.actor_degree_dvd
+#print axioms Tower.PrimeOrbit.actor_square_mem
+#print axioms Tower.PrimeOrbit.actor_tower
+#print axioms Tower.PrimeOrbit.Test.degree_sequence
+#print axioms Tower.PrimeOrbit.of_certificate_rank
+#print axioms Tower.PrimeOrbit.of_stage_ranks
 #print axioms Tower.rank_seven
 #print axioms movingNormTest_of_cross
 #print axioms nonNaturalNormTest_of_cross
