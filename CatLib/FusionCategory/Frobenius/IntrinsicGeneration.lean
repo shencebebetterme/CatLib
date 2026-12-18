@@ -62,13 +62,24 @@ local notation "K" => Residue.field (d)
 local notation "u" => Residue.lift (d) (dim_integral C)
 variable {R : Type} [CommRing R]
 
+/-- A single finite quotient retaining the global dimension and its
+divisibility by every nonzero element. -/
+def Realized (V : Set I) : Prop :=
+  ∃ (A : Type) (_ : CommRing A) (_ : Finite A) (v : 𝓞 (K) →+* A),
+    Function.Surjective v ∧ v (∑ i : I, u i ^ 2) ≠ 0 ∧
+    (∀ a : A, a ≠ 0 → a ∣ v (∑ i : I, u i ^ 2)) ∧ V = {i | v (u i) ≠ 0}
+
 theorem intrinsic_kernel (v : 𝓞 (K) →+* R)
     (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
     (hd : v (∑ i : I, u i ^ 2) ≠ 0) :
-    ∃ Q, ReductionKernel s {i | v (u i) ≠ 0} Q := by
+    ∃ Q, ReductionKernel s {i | v (u i) ≠ 0} Q ∧
+      ∀ t : 𝓞 (K), emb (K) t ∈ Q ↔ v t = 0 := by
   let Q := (LinearMap.ker v.toIntAlgHom.toLinearMap).map (emb (K)).toIntAlgHom.toLinearMap
   have mem (z : ℂ) : z ∈ Q ↔ ∃ t : 𝓞 (K), v t = 0 ∧ emb (K) t = z := Iff.rfl
-  refine ⟨Q,?_,?_,?_,?_⟩
+  have van (t : 𝓞 (K)) (ht : emb (K) t ∈ Q) : v t = 0 := by
+    obtain ⟨a,ha,e⟩ := (mem _).mp ht
+    exact (injective (K) e) ▸ ha
+  refine ⟨Q,⟨?_,?_,?_,?_⟩,fun t => ⟨van t,fun ht => (mem _).mpr ⟨t,ht,rfl⟩⟩⟩
   · intro i
     change v (u i) ≠ 0 ↔ d i ∉ Q
     rw [mem]
@@ -154,7 +165,7 @@ structure SignedOrbit (T : Set I) (y : I) (V : Set I) : Prop where
 All its members have nonintegral dimension ratio to the proposed failure. -/
 theorem intrinsic_survivors
     (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
-    ∃ V ⊆ bad C x, x ∉ V ∧ ProjectedTest V ∧ (∀ n, ObstructionSet C n x V) ∧
+    ∃ V ⊆ bad C x, x ∉ V ∧ Residue.Realized V ∧ ProjectedTest V ∧ (∀ n, ObstructionSet C n x V) ∧
       ∀ T, (B).IsClosedSupport T → ∀ y, mass d (orbit (B) T y) ≠ 0 →
         IsIntegral ℤ (categoricalDimOfIso ℂ s / mass d (orbit (B) T y)) →
         SignedOrbit T y V := by
@@ -165,7 +176,7 @@ theorem intrinsic_survivors
     exact h.pow 2
   obtain ⟨R,cr,fr,v,onto,hx,hd,soc⟩ := Residue.reduce (d) (dim_integral C) x
     ((signed_weights C).nonzero x) miss
-  obtain ⟨Q,k⟩ := Residue.intrinsic_kernel v s hd
+  obtain ⟨Q,k,_⟩ := Residue.intrinsic_kernel v s hd
   let V := {i | v (Residue.lift (d) (dim_integral C) i) ≠ 0}
   have out : x ∉ V := fun h => h hx
   have test : ProjectedTest V := by
@@ -173,7 +184,7 @@ theorem intrinsic_survivors
     apply k.subcategory S
     rw [← evaluate_projectedTrace S y]
     exact k.relation h
-  refine ⟨V,k.separates x out,out,test,fun n => k.obstruction n out,?_⟩
+  refine ⟨V,k.separates x out,out,⟨R,cr,fr,v,onto,hd,soc,rfl⟩,test,fun n => k.obstruction n out,?_⟩
   intro T cl y nz div
   have hit : ∃ i ∈ orbit (B) T y, i ∈ V := by
     by_contra! lost
@@ -184,10 +195,10 @@ theorem intrinsic_survivors
 /-- The same set works on every orbit, independently of the grading order. -/
 theorem stage_survivors
     (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
-    ∃ V ⊆ bad C x, ProjectedTest V ∧ (∀ n, ObstructionSet C n x V) ∧
+    ∃ V ⊆ bad C x, Residue.Realized V ∧ ProjectedTest V ∧ (∀ n, ObstructionSet C n x V) ∧
       ∀ n y, SignedOrbit ((B).upperCentralSeries n) y V := by
-  obtain ⟨V,sub,_,test,ob,edges⟩ := intrinsic_survivors s x fail
-  refine ⟨V,sub,test,ob,fun n y => ?_⟩
+  obtain ⟨V,sub,_,real,test,ob,edges⟩ := intrinsic_survivors s x fail
+  refine ⟨V,sub,real,test,ob,fun n y => ?_⟩
   obtain ⟨m,eq⟩ := global_eq C s n y
   have nz : weight C n y ≠ 0 := fun z => categoricalDimOfIso_ne_zero ℂ s (by rw [eq,z,mul_zero])
   have div : IsIntegral ℤ (categoricalDimOfIso ℂ s / weight C n y) := by
@@ -203,7 +214,7 @@ theorem actor_generation
     (keep : ∀ a ∈ (B).upperCentralSeries n, a ∈ bad C x →
       ∀ i ∈ piece C n y ∩ bad C x, ∀ j ∈ piece C n y ∩ bad C x, M a i j ≠ 0 → a ∈ U) :
     (B).upperCentralSeries n ⊆ (B).Generated U := by
-  obtain ⟨V,sub,test,ob,edges⟩ := stage_survivors s x fail
+  obtain ⟨V,sub,_,test,ob,edges⟩ := stage_survivors s x fail
   have gen := test.generates (ob n).dual (closed_stage (B) n)
   have incl : (B).upperCentralSeries n ∩ V ⊆ U := by
     rintro a ⟨ha,va⟩
@@ -220,7 +231,7 @@ theorem intrinsic_orbit_generation
     (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)))
     (n : ℕ) (y : I) {U : Set I} (keep : piece C n y ∩ bad C x ⊆ U) :
     (B).upperCentralSeries n ⊆ (B).Generated U ∧ piece C n y ⊆ (B).Generated U := by
-  obtain ⟨V,sub,test,ob,edges⟩ := stage_survivors s x fail
+  obtain ⟨V,sub,_,test,ob,edges⟩ := stage_survivors s x fail
   have cl := closed_stage (B) n
   apply generate_of_edges cl (test.generates (ob n).dual cl) (edges n y).hit _
     (fun _ h => keep ⟨h.1,sub h.2⟩)
@@ -288,7 +299,7 @@ theorem divisibility_of_stage_survivors {C : Type*} [Category* C] [FusionCategor
   let x := SimpleClass.of X
   rw [← squaredNormOfIso_congr ℂ (SimpleClass.repOfIso X) (s x) u]
   by_contra fail
-  obtain ⟨V,_,test,ob,edges⟩ := stage_survivors s x fail
+  obtain ⟨V,_,_,test,ob,edges⟩ := stage_survivors s x fail
   exact exclude x V (ob n) test (edges n)
 
 end CatLib.Frobenius

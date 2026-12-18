@@ -135,5 +135,52 @@ theorem signed_trace (x : I) :
     rw [dim,dim]
     simp [SphericalCover.signScalar,two_mul]
 
+private theorem lifted_mass (P : J → Prop) (Q : Set I)
+    (mem : ∀ b i, P (L (b,i)) ↔ i ∈ Q) :
+    (∑ j ∈ univ.filter P, δ j ^ 2) = 2 * mass d Q := by
+  rw [mass,mul_sum]
+  apply sum_lifts _ _ (fun i => δ i ^ 2) _ mem
+  intro i
+  rw [dim,dim]
+  simp [SphericalCover.signScalar,two_mul]
+
+omit [Fintype (SimpleClass (Cover C))] in
+/-- An individual matrix entry of the projected regular element is the
+product of the two signed dimensions scaled by the same orbit factor. -/
+theorem signed_product (x y : I) (hy : y ∈ orbit (B) S.mem x) :
+    (∑ a ∈ univ.filter S.mem, (signedCoefficient C a x y : ℂ) * d a) *
+        mass d (orbit (B) S.mem x) = mass d S.mem * d x * d y := by
+  let := SimpleClass.fintype ℂ (Cover C)
+  let X := L (false,x)
+  let Y := L (false,y)
+  let P := coverPivotal C
+  let U := lifted S
+  let R := orbit (A) U.mem X
+  have mem : Y ∈ R := (lifted_orbit S x false y).mpr hy
+  obtain ⟨c,hc⟩ := proportional P U X
+  have e : entry P U X Y * δ X = entry P U X X * δ Y := by
+    rw [hc Y mem,hc X (self_mem (A) (fusionBasedRingData_isFusion ℂ).2 (closed_labels U) X)]
+    exact mul_right_comm ..
+  have nonzero : δ X ≠ 0 := simple_quantumDimension_ne_zero ℂ (X := X.rep) (P.iso.app X.rep)
+  have eq : entry P U X Y * (∑ i ∈ univ.filter (· ∈ R), δ i ^ 2) =
+      (∑ a ∈ univ.filter U.mem, δ a ^ 2) * δ X * δ Y := by
+    apply mul_right_cancel₀ nonzero
+    rw [mul_right_comm, e, mul_right_comm (entry P U X X), partial_mass, sq]
+    ring
+  have ent : entry P U X Y = ∑ a ∈ univ.filter S.mem, (signedCoefficient C a x y : ℂ) * d a := by
+    apply sum_lifts _ _ _ _ (lifted_mem S)
+    intro a
+    unfold X Y P
+    rw [coeff,coeff,dim,dim]
+    simp [signedCoefficient,SphericalCover.signScalar]
+    ring
+  have mx := lifted_mass (C := C) (· ∈ R) (orbit (B) S.mem x) (lifted_orbit S x)
+  have mu := lifted_mass (C := C) U.mem S.mem (lifted_mem S)
+  rw [ent,mx,mu] at eq
+  unfold X Y at eq
+  rw [dim,dim] at eq
+  simp only [SphericalCover.signScalar,Bool.false_eq_true,ite_false,one_mul] at eq
+  linear_combination eq / 2
+
 end OrbitProjector
 end CatLib.Frobenius.Tower
