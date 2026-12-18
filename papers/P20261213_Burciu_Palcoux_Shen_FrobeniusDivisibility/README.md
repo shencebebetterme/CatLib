@@ -44,6 +44,16 @@ The [orbit-count criterion](../../CatLib/FusionCategory/Frobenius/OrbitExcess.le
 
 In the equivalent degree-two test below, every stage now has rank at least four. The generator has a nonsingleton terminal orbit disjoint from the unit orbit. This gives at least six simple labels and at least four labels in excess of the orbit count, even at earlier stages where orbits can merge.
 
+### Removing the four-twist branch from the universal reduction
+
+The [combined generator test](../../CatLib/FusionCategory/Frobenius/CrossGenerator.lean) is equivalent to the full theorem even when restricted to generators of nonnatural squared norm. Such categories cannot be weakly integral. Consequently it suffices to prove divisibility for generators with **at least six distinct twists** in this test. This is a reduction between problems in different categories. It does not say that a four-twist generator in its original category satisfies divisibility unconditionally.
+
+Write $Q(X)=D^2/|X|^2$ and let $\tau$ be the nontrivial Fibonacci simple. If $f=\operatorname{FPdim}(\tau)$ then $f^2=1+f$ and the global dimension is $2+f$. Thus $(2+f)^2=5f^2$, and $nf^2$ cannot be a natural number for any positive integer $n$. The [Fibonacci product](../../CatLib/FusionCategory/Frobenius/FibonacciExtension.lean) preserves self-duality and replaces $Q(X)$ by $5Q(X)$.
+
+For each positive Deligne power of the original simple, first use the exchange construction if necessary to make the simple self-dual. This step either preserves the quotient or squares it. Apply the Fibonacci product only if the resulting squared norm is natural. The [two covers and restriction](../../CatLib/FusionCategory/Frobenius/DegreeTwoGenerator.lean) preserve the new squared norm, so the restricted generator hypothesis applies. The covers cost a factor of sixteen, while restriction to the generated subcategory uses the integral index. Hence [one fixed multiplier](../../CatLib/FusionCategory/Frobenius/NonNaturalNorm.lean) suffices to make $80Q(X)^n$ integral for every $n\ge1$. Amplification gives integrality of $Q(X)$.
+
+At **every adjoint stage** $T$, the [orbit mass argument](../../CatLib/FusionCategory/Frobenius/IrrationalActor.lean) gives one simple $a\in T$ with irrational $\operatorname{FPdim}(a)^2$. For every simple $x$, some constituent $y$ of $a\otimes x$ has irrational $\operatorname{FPdim}(y)/\operatorname{FPdim}(x)$. Indeed, the global FP dimension is an integer multiple of the mass of each orbit, so even the unit orbit has irrational mass. The fusion equation for $a\otimes x$ then rules out rational ratios for all its constituents. In particular, no terminal orbit is a singleton in this reduction.
+
 ### Intersecting left and right orbits
 
 Write $T_n$ for the $n$th term of the upper central series. For a simple $y$ take the left orbit $L=T_n y$, the right orbit $R=yT_m$ and the double orbit $U=T_n y T_m$. The depths can differ. Let $w$ sum the intrinsic squared norms and put $k_L=D/w(L)$, $k_R=D/w(R)$, both natural numbers. The [intersection formula](../../CatLib/FusionCategory/Frobenius/CrossOrbit.lean) is
@@ -327,7 +337,7 @@ A [one-dimensional character](../../CatLib/FusionCategory/Frobenius/LocalTwistFi
 
 For a possible failure with four twists and no cubic invariants, the first and third moments make the quartic even. If its middle coefficient is nonzero, the squared twists satisfy $z^2+P\overline{z^2}=L'$ with $L'\ne0$. The [second indicator at a character](../../CatLib/FusionCategory/Frobenius/SquareTwistCharacters.lean) is the trace of an involution, an integer $k$. Summing the line equation for each real character gives $(1+P)k=L'\chi(x)$. Since the ordinary second indicator is $\pm1$, every real character takes an integer multiple of $\delta_x$ at $x$. Applying this to each conjugate of the pivot and its inverse conjugation shows that $\delta_x^2$ is rational. The Perron character now gives rational $\mathrm{FPdim}(x)^2$, hence [weak integrality](../../CatLib/FusionCategory/Frobenius/GeneratorSquareField.lean) by considering even tensor powers. Parity then forces $P=-1$, contradicting the nonzero middle coefficient.
 
-Consequently the quartic is $T^4-1$, and the local character field argument [forces an integral category](../../CatLib/FusionCategory/Frobenius/FourTwistIntegral.lean). In the degree-two reduction the open cases are an integral category with the four fourth roots above the generator, and even spectra of size at least six. The local twist condition concerns only the generator and does not assert that the entire center has exponent four.
+Consequently the quartic is $T^4-1$, and the local character field argument [forces an integral category](../../CatLib/FusionCategory/Frobenius/FourTwistIntegral.lean). The degree-two test has a four-twist integral branch and a branch with at least six twists. The Fibonacci reduction above removes the first branch from the combined generator test. The local twist condition concerns only the generator and does not assert that the entire center has exponent four.
 
 ## Earlier versions
 

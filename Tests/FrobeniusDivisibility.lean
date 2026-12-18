@@ -181,6 +181,8 @@ example [Fintype (SimpleClass C)] (s : ∀ i : SimpleClass C, i.rep ≅ (doubleD
 
 example : DegreeTwoGeneratorTest ↔ Palcoux.Theorem11 := degree_two_generator_test_iff
 
+example : NonNaturalNormTest ↔ Palcoux.Theorem11 := nonNaturalNormTest_iff
+
 example : CrossGeneratorTest ↔ Palcoux.Theorem11 := cross_generator_test_iff
 
 set_option backward.isDefEq.respectTransparency false in
@@ -1872,6 +1874,18 @@ end
 #print axioms Tower.witness_subset
 #print axioms Tower.witness_neg
 #print axioms Tower.RelationDivisorTest.exhausts_four
+#print axioms DeligneExchange.tau_factor
+#print axioms DeligneExchange.tau_nonintegral
+#print axioms DeligneExchange.fibonacci_extension
+#print axioms DeligneExchange.of_marked_norm
+#print axioms DeligneExchange.sixteen_mul_selfDual_norm
+#print axioms DeligneExchange.eighty_mul
+#print axioms nonNaturalNormTest_iff
+#print axioms Tower.Perron.irrational_mass
+#print axioms Tower.Perron.irrational_actor
+#print axioms nonweak_of_norm
+#print axioms nonNaturalNormTest_of_cross
+#print axioms divisibility_of_cross
 #print axioms cross_generator_test_iff
 #print axioms Tower.SignedElimination.of_no_mixed_pair
 #print axioms Tower.SignedElimination.pair_denominator

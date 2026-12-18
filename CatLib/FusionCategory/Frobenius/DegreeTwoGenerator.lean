@@ -28,12 +28,11 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxSize 4096
 
-/-- The two remaining spectral cases, subject in both instances to
-one common prime and support for all stages and central restrictions. -/
-def DegreeTwoGeneratorTest : Prop :=
-  ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
+/-- The generator problem at a specified simple in a spherical category. -/
+def DegreeTwoCase {C : Type 1} [Category.{0} C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
     [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
-    (p : PivotalStructure C) (hs : p.IsSpherical) (x : SimpleClass C), IsTensorGenerator x.rep →
+    (p : PivotalStructure C) (hs : p.IsSpherical) (x : SimpleClass C) : Prop :=
+    IsTensorGenerator x.rep →
     Nonempty (x.rep ≅ x.repᘁ) → Nat.card (fusionUniversalGradingGroup ℂ C) = 2 →
     6 ≤ Fintype.card (SimpleClass C) →
     (∀ n, 4 ≤ (Finset.univ.filter (· ∈ piece C n (fusionUnitClass ℂ))).card) →
@@ -47,16 +46,33 @@ def DegreeTwoGeneratorTest : Prop :=
     IsIntegral ℤ (categoricalDimOfIso ℂ (simpleDoubleDualIso (C := C) ℂ) ^ 2 /
       squaredNormOfIso ℂ (simpleDoubleDualIso ℂ x))
 
+/-- The two remaining spectral cases, subject in both instances to
+one common prime and support for all stages and central restrictions. -/
+def DegreeTwoGeneratorTest : Prop :=
+  ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
+    [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
+    (p : PivotalStructure C) (hs : p.IsSpherical) (x : SimpleClass C), DegreeTwoCase p hs x
+
+/-- Keep the squared norm fixed through both covers and restriction. -/
+def DegreeTwoNormTest (z : ℂ) : Prop :=
+  ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
+    [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
+    (p : PivotalStructure C) (hs : p.IsSpherical) (x : SimpleClass C),
+    squaredNormOfIso ℂ (simpleDoubleDualIso ℂ x) = z → DegreeTwoCase p hs x
+
+theorem DegreeTwoGeneratorTest.at_norm (h : DegreeTwoGeneratorTest) (z : ℂ) : DegreeTwoNormTest z :=
+  fun C _ _ _ _ _ p hs x _ => h C p hs x
+
 namespace DeligneExchange
 open BalancedCover
 open scoped CatLib.BalancedCover.Cover
-variable (test : DegreeTwoGeneratorTest) {C : Type 1} [Category.{0} C] [FusionCategory ℂ C]
-include test
+variable {C : Type 1} [Category.{0} C] [FusionCategory ℂ C]
 
-theorem of_marked [Fintype (SimpleClass C)]
+theorem of_marked_norm [Fintype (SimpleClass C)]
     (p : PivotalStructure C) (hs : p.IsSpherical) (i : SimpleClass C)
     (self : Nonempty (i.rep ≅ i.repᘁ))
-    (nz : (semisimpleUniversalGrading ℂ C).degree i ≠ 1) :
+    (nz : (semisimpleUniversalGrading ℂ C).degree i ≠ 1)
+    (test : DegreeTwoNormTest (squaredNormOfIso ℂ (simpleDoubleDualIso ℂ i))) :
     IsIntegral ℤ (categoricalDimOfIso ℂ (simpleDoubleDualIso (C := C) ℂ) ^ 2 /
       squaredNormOfIso ℂ (simpleDoubleDualIso ℂ i)) := by
   apply of_generated_representative _ i.rep
@@ -95,7 +111,13 @@ theorem of_marked [Fintype (SimpleClass C)]
     have le := grading_le_orbits hn
     rw [two] at le
     exact (Nat.add_le_add_right le 4).trans (excess n)
-  refine fail (test A _ hp x gen ⟨e⟩ two six large excess
+  have norm : squaredNormOfIso ℂ (simpleDoubleDualIso ℂ x) =
+      squaredNormOfIso ℂ (simpleDoubleDualIso ℂ i) := by
+    let : Simple (F.obj x.rep) := Simple.of_iso a
+    let u := BalancedCover.comparison.app (F.obj x.rep)
+    rw [← squaredNormOfIso_map ℂ F (simpleDoubleDualIso ℂ x) u]
+    exact squaredNormOfIso_congr ℂ a u _
+  refine fail (test A _ hp x norm gen ⟨e⟩ two six large excess
     V l out joint (fun _ hz => spectrum_neg _ hp x gen two hz)
     even ?_ degree br nil)
   by_cases h : (spectrum _ hp x).card = 4
@@ -104,29 +126,58 @@ theorem of_marked [Fintype (SimpleClass C)]
   obtain ⟨k,hk⟩ := even
   omega
 
-theorem four_mul_pivotal [Fintype (SimpleClass C)] (p : PivotalStructure C)
+theorem four_mul_pivotal_norm [Fintype (SimpleClass C)] (p : PivotalStructure C)
     (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
-    (i : SimpleClass C) (e : i.rep ≅ i.repᘁ) :
+    (i : SimpleClass C) (e : i.rep ≅ i.repᘁ)
+    (test : DegreeTwoNormTest (squaredNormOfIso ℂ (s i))) :
     IsIntegral ℤ (4 * (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s i))) := by
   let := Fintype.ofEquiv (Bool × SimpleClass C) (simpleClasses C)
   obtain ⟨b,hb⟩ := marked_lift p i
   rw [← signed_quotient_eq s i b]
-  exact of_marked test (coverPivotal C) (coverPivotal_spherical C) _
+  apply of_marked_norm (coverPivotal C) (coverPivotal_spherical C) _
     (signed_selfDual b i e) hb
+  rw [squaredNorm_eq_pivotal_sq _ (coverPivotal_spherical C),signed_square b i (s i)]
+  exact test
 
-theorem sixteen_mul_selfDual (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
-    (X : C) [Simple X] (u : X ≅ (doubleDual C).obj X) (e : X ≅ Xᘁ) :
+theorem sixteen_mul_selfDual_norm (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+    (X : C) [Simple X] (u : X ≅ (doubleDual C).obj X) (e : X ≅ Xᘁ)
+    (test : DegreeTwoNormTest (squaredNormOfIso ℂ u)) :
     IsIntegral ℤ (16 * (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u)) := by
   let := SimpleClass.fintype ℂ C
   let := Fintype.ofEquiv (Bool × SimpleClass C) (simpleClasses C)
   let i := SimpleClass.of X
   let a := SimpleClass.repOfIso X
   let b : i.rep ≅ i.repᘁ := a ≪≫ e ≪≫ dualIso a
-  have h := four_mul_pivotal test (coverPivotal C) (simpleDoubleDualIso ℂ) _
-    (signed_selfDual false i b).some
+  have h := four_mul_pivotal_norm (coverPivotal C) (simpleDoubleDualIso ℂ) _
+    (signed_selfDual false i b).some (by
+      rw [squaredNorm_eq_pivotal_sq _ (coverPivotal_spherical C),signed_square false i (s i),
+        squaredNormOfIso_congr ℂ a (s i) u]
+      exact test)
   rw [signed_quotient_eq s i false,← mul_assoc,squaredNormOfIso_congr ℂ a (s i) u] at h
   norm_num at h
   exact h
+
+variable (test : DegreeTwoGeneratorTest)
+include test
+
+theorem of_marked [Fintype (SimpleClass C)]
+    (p : PivotalStructure C) (hs : p.IsSpherical) (i : SimpleClass C)
+    (self : Nonempty (i.rep ≅ i.repᘁ))
+    (nz : (semisimpleUniversalGrading ℂ C).degree i ≠ 1) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ (simpleDoubleDualIso (C := C) ℂ) ^ 2 /
+      squaredNormOfIso ℂ (simpleDoubleDualIso ℂ i)) := by
+  exact of_marked_norm p hs i self nz (test.at_norm _)
+
+theorem four_mul_pivotal [Fintype (SimpleClass C)] (p : PivotalStructure C)
+    (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+    (i : SimpleClass C) (e : i.rep ≅ i.repᘁ) :
+    IsIntegral ℤ (4 * (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s i))) := by
+  exact four_mul_pivotal_norm p s i e (test.at_norm _)
+
+theorem sixteen_mul_selfDual (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+    (X : C) [Simple X] (u : X ≅ (doubleDual C).obj X) (e : X ≅ Xᘁ) :
+    IsIntegral ℤ (16 * (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u)) := by
+  exact sixteen_mul_selfDual_norm s X u e (test.at_norm _)
 
 theorem sixteen_mul (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
     (i : SimpleClass C) :
