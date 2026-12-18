@@ -28,6 +28,11 @@ example : SelfDualSphericalTest ↔ Palcoux.Theorem11 := selfDual_spherical_test
 
 example : SelfDualGeneratorTest ↔ Palcoux.Theorem11 := selfDual_generator_test_iff
 
+example : DegreeTwoGeneratorTest ↔ Palcoux.Theorem11 := degree_two_generator_test_iff
+
+example (test : DegreeTwoGeneratorTest) : Palcoux.Intrinsic C :=
+  Palcoux.intrinsic_iff.mpr (divisibility_of_degree_two_generator_test test C)
+
 example (test : SelfDualGeneratorTest) : Palcoux.Intrinsic C :=
   Palcoux.intrinsic_iff.mpr (divisibility_of_selfDual_generator_test test C)
 
@@ -1521,6 +1526,13 @@ end
 #print axioms Tower.weak_of_second_line
 #print axioms Tower.integral_four_of_no_cubic
 #print axioms Tower.of_nonintegral_four
+#print axioms DeligneExchange.marked_lift
+#print axioms degree_two_generator_test_iff
+#print axioms Tower.spectrum_translate
+#print axioms Tower.even_spectrum_of_degree
+#print axioms Tower.disjoint_terminal
+#print axioms Tower.CenterObstruction.paired
+#print axioms Tower.CenterObstruction.odd_four
 #print axioms selfDual_generator_test_iff
 #print axioms divisibility_of_stable_orbits
 #print axioms boundedDiagonal_of_nilpotent

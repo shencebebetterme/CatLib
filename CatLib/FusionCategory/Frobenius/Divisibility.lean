@@ -42,7 +42,7 @@ public import CatLib.FusionCategory.Frobenius.PerturbationMoments
 public import CatLib.FusionCategory.Frobenius.RankThreeDivisibility
 public import CatLib.FusionCategory.Frobenius.ReflectionModel
 public import CatLib.FusionCategory.Frobenius.RemainingCenters
-public import CatLib.FusionCategory.Frobenius.SelfDualGenerator
+public import CatLib.FusionCategory.Frobenius.PairedGram
 public import CatLib.FusionCategory.Frobenius.TowerObstruction
 public import CatLib.FusionCategory.Frobenius.TraceCriteria
 public import CatLib.FusionCategory.Frobenius.UniformBraidLattice
@@ -88,6 +88,15 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   four twists forces an integral category and exactly the fourth roots
   by `Tower.integral_four_of_no_cubic`. The character argument uses
   only the twists over the chosen generator.
+* `Frobenius.degree_two_generator_test_iff` permits assuming the grading
+  has order two. Passing to a second balanced cover separates the
+  two lifts by degree. Finite-place amplification removes the factor
+  sixteen in the squared quotient. The unit and generator terminal
+  orbits are disjoint. Above odd labels every central restriction row
+  has a partner with opposite twist and the same multiplicities.
+  `Tower.CenterObstruction.paired` gives a stronger Gram bound using
+  odd labels alone. Only the integral fourth-root case and even
+  spectra of size at least six remain in this reduction.
 * `Frobenius.divisibility_of_exceptional_traces` reduces the general case
   to a single central generator at finitely many places per spherical
   category and pivot.

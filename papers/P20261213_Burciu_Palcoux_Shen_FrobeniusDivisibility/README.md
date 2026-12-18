@@ -58,7 +58,25 @@ $$(1+P)\nu_2(x)=-(ab+ac+at+bc+bt+ct)\delta_x.$$
 
 Since $\nu_2(x)=\pm1$, the dimension divides $1+P$. Thus the [order of $-P$](../../CatLib/FusionCategory/Frobenius/FourTwistOrder.lean) is one or a prime power. In the latter case the dimension divides the prime, which consequently cannot divide $D$ in the algebraic integers. [Categorical Cauchy](../../CatLib/FusionCategory/Frobenius/FourTwistCauchy.lean) forces $P=\pm1$ when $D$ is a rational integer. For weakly integral categories [parity of the second moment](../../CatLib/FusionCategory/Frobenius/FourTwistParity.lean) gives $P=-1$. If the universal grading also has order two, the [vanishing third moment](../../CatLib/FusionCategory/Frobenius/FourTwistCubic.lean) forces the four twists to be exactly the fourth roots of unity.
 
-These tests leave open the compatible four-twist cases and spectra with at least five values.
+### Reduction to degree two
+
+The [degree-two generator test](../../CatLib/FusionCategory/Frobenius/DegreeTwoGenerator.lean) is equivalent to Theorem 1.1. Take a second balanced cover after the first. The base of the second cover already has a pivot, so its sign has nonidentity universal degree. The two lifts of the self-dual simple differ by that sign. [Both are self-dual](../../CatLib/FusionCategory/Frobenius/MarkedGenerator.lean) and have the same squared norm. Choose one of nonidentity degree. Its degree stays nontrivial on restriction to the fusion subcategory it generates, whose universal grading therefore has order two. The two covers multiply the squared quotient by sixteen, independently of the Deligne power. The same amplification removes this constant.
+
+The terminal orbit of the generator now lies in the odd component and is disjoint from the terminal orbit of the unit. Tensoring with the central lift of the unit given by the sign character [pairs the central rows](../../CatLib/FusionCategory/Frobenius/TwistTranslation.lean) over any odd label. Each pair has identical restriction multiplicities and opposite twists. Every entry of either row is supported in the odd component. Thus $m$ is even, and $m\ge4$ for every odd $i\notin V$, including those that are not self-dual.
+
+For $L$ summed over just the odd labels of $V$, the [paired bound](../../CatLib/FusionCategory/Frobenius/PairedGram.lean) is
+
+$$m\le L,\qquad 2(G_{ii}+m)\le (L-m)^2+4L.$$
+
+Indeed each excess multiplicity over one has an equal partner, so its size is at most half the total excess. This halves the quadratic term in the bound on $G_{ii}$.
+
+### The four-twist case without a weak-integrality hypothesis
+
+A [one-dimensional character](../../CatLib/FusionCategory/Frobenius/LocalTwistField.lean) $\chi$ gives a twist-one constituent of induction of the unit. The generalized indicator at this constituent computes the twist moments with weights $\overline{B_{bi}\chi(Fb)/f_\chi}$, where $F$ is the forgetful functor and $f_\chi$ the formal codegree. If all twists above $i$ are $n$-th roots, the degree-$n$ trace is $\overline{\chi(i)}$. In particular, if $i$ generates, all Frobenius–Perron dimensions lie in $\mathbb Q(\zeta_n)$. For $n=3,4,6$ this forces integrality.
+
+For a possible failure with four twists and no cubic invariants, the first and third moments make the quartic even. If its middle coefficient is nonzero, the squared twists satisfy $z^2+P\overline{z^2}=L'$ with $L'\ne0$. The [second indicator at a character](../../CatLib/FusionCategory/Frobenius/SquareTwistCharacters.lean) is the trace of an involution, an integer $k$. Summing the line equation for each real character gives $(1+P)k=L'\chi(x)$. Since the ordinary second indicator is $\pm1$, every real character takes an integer multiple of $\delta_x$ at $x$. Applying this to each conjugate of the pivot and its inverse conjugation shows that $\delta_x^2$ is rational. The Perron character now gives rational $\mathrm{FPdim}(x)^2$, hence [weak integrality](../../CatLib/FusionCategory/Frobenius/GeneratorSquareField.lean) by considering even tensor powers. Parity then forces $P=-1$, contradicting the nonzero middle coefficient.
+
+Consequently the quartic is $T^4-1$, and the local character field argument [forces an integral category](../../CatLib/FusionCategory/Frobenius/FourTwistIntegral.lean). In the degree-two reduction the open cases are an integral category with the four fourth roots above the generator, and even spectra of size at least six. The local twist condition concerns only the generator and does not assert that the entire center has exponent four.
 
 ## Earlier versions
 

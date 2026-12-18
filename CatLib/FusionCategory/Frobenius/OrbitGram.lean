@@ -65,7 +65,7 @@ structure GramBound (i : I) (V : Set I) (m : ℕ) : Prop where
 
 variable [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
 
-private theorem total_bound (i : I) (V : Set I) (S : Finset J)
+theorem total_bound (i : I) (V : Set I) (S : Finset J)
     (hit : ∀ b ∈ S, ∃ j ∈ V, B j b ≠ 0) :
     ∑ b ∈ S, B i b ≤ mixedTotal i V := by
   unfold mixedTotal mixedGram
