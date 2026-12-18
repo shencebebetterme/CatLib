@@ -1,0 +1,30 @@
+# Further results on the structure of (co)ends in finite tensor categories
+
+Kenichi Shimizu · [arXiv:1801.02493v2](https://arxiv.org/abs/1801.02493v2) · [Lean reader](Main.lean) · [Axiom checks](../../Tests/ModuleClassFunctions.lean)
+
+Write C for the finite tensor category, M for its finite linear left module category and D for the module dual. CatLib places the outer functor on the left in D. The central action J therefore reverses the braiding. Exactness of M means that acting by a projective yields projective objects. The results using transitivity and the subcategory filtration use a common hom universe and an algebraically closed field.
+
+## The action end and Morita duality
+
+* [Adjunction](../../CatLib/TensorCategory/Module/ActionEnd/Adjunction.lean) constructs the right adjoint of the action even on the full endofunctor category. [End](../../CatLib/TensorCategory/Module/ActionEnd/End.lean) proves Theorem 3.4 with a limiting wedge whose legs transpose the counit. [Projectives](../../CatLib/TensorCategory/Module/ActionEnd/Projectives.lean), [Dominance](../../CatLib/TensorCategory/Module/ActionEnd/Dominance.lean) and [Projection](../../CatLib/TensorCategory/Module/ActionEnd/Projection.lean) give the projective criterion in the forward direction of Lemma 3.2, preservation of epis and finite limits, and faithfulness under transitivity.
+* [Lift](../../CatLib/TensorCategory/Module/ActionEnd/Lift.lean) and [Morita](../../CatLib/TensorCategory/Module/ActionEnd/Morita.lean) prove Theorems 3.11 and 3.14 by lifting the adjunction through a relative center. Applying J to the lifted end gives central induction in D. [Algebra](../../CatLib/TensorCategory/Module/ActionEnd/Algebra.lean) proves commutativity for the whole module category in Theorem 4.9.
+* [Reflector](../../CatLib/TensorCategory/Module/ActionEnd/Reflector.lean) constructs the largest quotient in a full subcategory closed under subquotients and finite sums. [Idempotent](../../CatLib/TensorCategory/Module/ActionEnd/Idempotent.lean) equips the reflector with its quotient monad. [Subcategory](../../CatLib/TensorCategory/Module/ActionEnd/Subcategory.lean) gives the limiting wedge in (4.5) and the projection identity (4.8). [Order](../../CatLib/TensorCategory/Module/ActionEnd/Order.lean) and [Reflection](../../CatLib/TensorCategory/Module/ActionEnd/Reflection.lean) prove Theorem 4.6. In an indecomposable exact module, a factorization of the quotient maps forces kernel inclusions on each projective cover. A presentation by finite sums of these covers recovers the subcategory inclusion.
+
+## Class functions
+
+[ClassFunctions](../../CatLib/TensorCategory/Module/ActionEnd/ClassFunctions.lean) proves Lemma 5.3 and Theorems 5.4 and 5.12. Write A for the module adjoint and B for the central induction of the tensor unit of C. The following descriptions distinguish the two spaces arising from the same module category.
+
+| Space | Model in the center of C |
+| --- | --- |
+| CF(M) | Hom(A,B), with End(B) acting by postcomposition |
+| CF(D) | End(A), with multiplication given by composition |
+
+The module equivalence transports (5.1) to composition in the dual center. [Fusion](../../CatLib/TensorCategory/Module/ActionEnd/Fusion.lean) and [Multiplicity](../../CatLib/TensorCategory/Module/ActionEnd/Multiplicity.lean) prove Corollaries 5.13 and 5.14 over an algebraically closed field of characteristic zero for an indecomposable nonzero finite semisimple module and a pivot on the dual. The ordinary Grothendieck ring of D is commutative exactly when A is multiplicity-free.
+
+## Characters
+
+[Serre](../../CatLib/TensorCategory/Module/ActionEnd/Serre.lean) takes the relative Serre isomorphisms (5.2) with their naturality in paired form. The twisted lineator is supplied with its compatibility with the pairing in generalized elements. Equation (5.4) then gives partial trace compatibility. The file derives cyclicity, nondegeneracy and the character formula (5.6). Existence of the relative Serre functor and the construction of its twisted lineator are inputs.
+
+[Trace](../../CatLib/TensorCategory/Module/ActionEnd/Trace.lean) proves Lemma 5.10 by splitting the sequence after acting by a projective parameter. [Tensor](../../CatLib/TensorCategory/Module/ActionEnd/Tensor.lean) proves Lemma 5.9 using equivariance of evaluation. [SimpleProbes](../../CatLib/TensorCategory/Module/ActionEnd/SimpleProbes.lean) and [Characters](../../CatLib/TensorCategory/Module/ActionEnd/Characters.lean) prove Theorem 5.11 and injectivity on the scalar extension of the Grothendieck group over a splitting field. [FirstLayer](../../CatLib/TensorCategory/Module/ActionEnd/FirstLayer.lean) and [Span](../../CatLib/TensorCategory/Module/ActionEnd/Span.lean) identify the first layer of the filtration with (6.17) and prove that it is spanned by the irreducible characters when the relative Serre functor is trivialized.
+
+The scope leaves out the left adjoint calculation in Theorem 3.5, the general action-stable subcategory case of Theorem 4.9, the Reynolds ideal and higher layers of §6, and Hochschild (co)homology in §7.

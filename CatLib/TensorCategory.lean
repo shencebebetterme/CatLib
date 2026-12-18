@@ -18,6 +18,9 @@ public import CatLib.TensorCategory.Unitary.SimpleStandardSolution
 public import CatLib.TensorCategory.Basic
 public import CatLib.TensorCategory.CartanDegenerate
 public import CatLib.TensorCategory.ImageDimension
+public import CatLib.TensorCategory.Module.ActionEnd.Multiplicity
+public import CatLib.TensorCategory.Module.ActionEnd.Reflection
+public import CatLib.TensorCategory.Module.ActionEnd.Span
 public import CatLib.TensorCategory.PointedChevalley
 public import CatLib.TensorCategory.Semisimple.GrothendieckRing
 public import CatLib.TensorCategory.Semisimple.Recognition

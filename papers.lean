@@ -114,6 +114,7 @@ public import papers.P2016_Davydov_Simmons_LagrangianAlgebras.Main
 public import papers.P2016_Shimizu_NondegeneracyConditions.Main
 public import papers.P20170208_Shimizu_CategoricalIntegrals.Main
 public import papers.P20170407_Davydov_Simmons_ThirdCohomology.Main
+public import papers.P20180108_Shimizu_ModuleClassFunctions.Main
 public import papers.P2018_Douglas_Reutter_Fusion2CategoriesAndStateSums.Main
 public import papers.P2018_Douglas_SchommerPries_Snyder_BalancedTensorProduct.Main
 public import papers.P2018_Ng_Schopieray_Wang_HigherGaussSums.Main

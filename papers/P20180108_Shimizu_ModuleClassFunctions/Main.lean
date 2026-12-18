@@ -1,0 +1,124 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 17:35:18 +08:00
+-/
+module
+
+public import CatLib.TensorCategory.Module.ActionEnd.Reflection
+public import CatLib.TensorCategory.Module.ActionEnd.Span
+public import CatLib.TensorCategory.Module.ActionEnd.Multiplicity
+
+/-! # Further results on the structure of (co)ends in finite tensor categories
+
+Kenichi Shimizu, [arXiv:1801.02493v2](https://arxiv.org/abs/1801.02493v2).
+-/
+
+open CatLib
+
+-- Section 3. The action adjunction and its end formula.
+#check ActionEnd.projective_rex
+#check ActionEnd.action
+#check ActionEnd.projective_action
+#check ActionEnd.raw_leftAdjoint
+#check ActionEnd.right
+#check ActionEnd.adj
+#check ActionEnd.homEquiv
+#check ActionEnd.integrand
+#check ActionEnd.projection
+#check ActionEnd.at_projection
+#check ActionEnd.wedge
+#check ActionEnd.isLimit
+#check ActionEnd.hasEnd
+#check ActionEnd.exact
+#check ActionEnd.counit_cover
+#check ActionEnd.counit_epi
+#check ActionEnd.faithful
+#check ActionEnd.action_monoidal
+#check ActionEnd.projective_right
+
+-- Sections 3.6–3.7. Central induction for the dual.
+#check ActionEnd.crossings
+#check ActionEnd.lift
+#check ActionEnd.liftUnderlying
+#check ActionEnd.actionComparison
+#check ActionEnd.liftAdj
+#check ActionEnd.morita
+#check ActionEnd.inductionIso
+#check ActionEnd.adjoint
+#check ActionEnd.adjointIso
+
+-- Section 4. Topologizing subcategories, quotient algebras and order reflection.
+#check ActionEnd.reflection
+#check ActionEnd.tau
+#check ActionEnd.quotient
+#check ActionEnd.fixed
+#check ActionEnd.idempotent
+#check ActionEnd.restrict
+#check ActionEnd.restrict_fac
+#check ActionEnd.restrictEquiv
+#check ActionEnd.restrictedEquiv
+#check ActionEnd.subcategoryLimit
+#check ActionEnd.reduction_component
+#check ActionEnd.subcategoryEnd
+#check ActionEnd.reduction
+#check ActionEnd.reduction_hom
+#check ActionEnd.restrictEnd
+#check ActionEnd.reduction_fac
+#check ActionEnd.reduction_epi
+#check ActionEnd.restrict_epi
+#check ActionEnd.kernel_cover
+#check ActionEnd.order_iff
+#check ActionEnd.commutative_of_reverse
+#check ActionEnd.algebra
+#check ActionEnd.algebra_obj
+
+-- Section 5.1. The class-function action.
+#check ActionEnd.ClassFunctions
+#check ActionEnd.star
+#check ActionEnd.phi
+#check ActionEnd.phi_apply
+#check ActionEnd.phi_star
+#check ActionEnd.star_one
+#check ActionEnd.star_assoc
+#check ActionEnd.moritaClassFunctions
+#check ActionEnd.morita_star
+
+-- Sections 5.2–5.3. Module traces and characters.
+#check ActionEnd.serreDuality
+#check ActionEnd.SerreNaturality
+#check ActionEnd.SerreLineator
+#check ActionEnd.IsPivotal
+#check ActionEnd.InternalTrace
+#check ActionEnd.serreTrace
+#check ActionEnd.compatible_of_pivotal
+#check ActionEnd.InternalTrace.character
+#check ActionEnd.serre_character
+#check ActionEnd.evaluation_tensor
+#check ActionEnd.InternalTrace.character_transfer
+#check ActionEnd.InternalTrace.character_tensor
+#check ActionEnd.InternalTrace.tr_shortExact
+#check ActionEnd.InternalTrace.character_shortExact
+#check ActionEnd.InternalTrace.simpleValues
+#check ActionEnd.InternalTrace.probe
+#check ActionEnd.InternalTrace.independent
+#check ActionEnd.InternalTrace.characterMap
+#check ActionEnd.InternalTrace.characterMap_class
+#check ActionEnd.InternalTrace.injective
+#check ActionEnd.InternalTrace.intertwines
+
+-- Section 5.4. Dual class functions and fusion consequences.
+#check ActionEnd.dualAlgebra
+#check ActionEnd.fusionCharacters
+#check ActionEnd.dualGrothendieck
+#check ActionEnd.multiplicity_criterion
+#check ActionEnd.extension_comm_iff
+#check ActionEnd.commutative_iff
+
+-- Sections 6.1 and 6.5. The first layer of the filtration.
+#check ActionEnd.layer
+#check ActionEnd.layer_mono
+#check ActionEnd.coordinates_iso
+#check ActionEnd.firstEquiv
+#check ActionEnd.first_span
+#check ActionEnd.layer_top

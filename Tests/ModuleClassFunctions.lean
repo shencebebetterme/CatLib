@@ -1,0 +1,124 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 17:35:19 +08:00
+-/
+module
+
+import CatLib.TensorCategory.Module.ActionEnd.Reflection
+import CatLib.TensorCategory.Module.ActionEnd.Span
+import CatLib.TensorCategory.Module.ActionEnd.Multiplicity
+
+/-! # Further results on the structure of (co)ends in finite tensor categories
+
+Kenichi Shimizu, [arXiv:1801.02493v2](https://arxiv.org/abs/1801.02493v2).
+-/
+
+open CatLib
+
+-- Section 3. The action adjunction and its end formula.
+#print axioms ActionEnd.projective_rex
+#print axioms ActionEnd.action
+#print axioms ActionEnd.projective_action
+#print axioms ActionEnd.raw_leftAdjoint
+#print axioms ActionEnd.right
+#print axioms ActionEnd.adj
+#print axioms ActionEnd.homEquiv
+#print axioms ActionEnd.integrand
+#print axioms ActionEnd.projection
+#print axioms ActionEnd.at_projection
+#print axioms ActionEnd.wedge
+#print axioms ActionEnd.isLimit
+#print axioms ActionEnd.hasEnd
+#print axioms ActionEnd.exact
+#print axioms ActionEnd.counit_cover
+#print axioms ActionEnd.counit_epi
+#print axioms ActionEnd.faithful
+#print axioms ActionEnd.action_monoidal
+#print axioms ActionEnd.projective_right
+
+-- Sections 3.6–3.7. Central induction for the dual.
+#print axioms ActionEnd.crossings
+#print axioms ActionEnd.lift
+#print axioms ActionEnd.liftUnderlying
+#print axioms ActionEnd.actionComparison
+#print axioms ActionEnd.liftAdj
+#print axioms ActionEnd.morita
+#print axioms ActionEnd.inductionIso
+#print axioms ActionEnd.adjoint
+#print axioms ActionEnd.adjointIso
+
+-- Section 4. Topologizing subcategories, quotient algebras and order reflection.
+#print axioms ActionEnd.reflection
+#print axioms ActionEnd.tau
+#print axioms ActionEnd.quotient
+#print axioms ActionEnd.fixed
+#print axioms ActionEnd.idempotent
+#print axioms ActionEnd.restrict
+#print axioms ActionEnd.restrict_fac
+#print axioms ActionEnd.restrictEquiv
+#print axioms ActionEnd.restrictedEquiv
+#print axioms ActionEnd.subcategoryLimit
+#print axioms ActionEnd.reduction_component
+#print axioms ActionEnd.subcategoryEnd
+#print axioms ActionEnd.reduction
+#print axioms ActionEnd.reduction_hom
+#print axioms ActionEnd.restrictEnd
+#print axioms ActionEnd.reduction_fac
+#print axioms ActionEnd.reduction_epi
+#print axioms ActionEnd.restrict_epi
+#print axioms ActionEnd.kernel_cover
+#print axioms ActionEnd.order_iff
+#print axioms ActionEnd.commutative_of_reverse
+#print axioms ActionEnd.algebra
+#print axioms ActionEnd.algebra_obj
+
+-- Section 5.1. The class-function action.
+#print axioms ActionEnd.ClassFunctions
+#print axioms ActionEnd.star
+#print axioms ActionEnd.phi
+#print axioms ActionEnd.phi_apply
+#print axioms ActionEnd.phi_star
+#print axioms ActionEnd.star_one
+#print axioms ActionEnd.star_assoc
+#print axioms ActionEnd.moritaClassFunctions
+#print axioms ActionEnd.morita_star
+
+-- Sections 5.2–5.3. Module traces and characters.
+#print axioms ActionEnd.serreDuality
+#print axioms ActionEnd.SerreNaturality
+#print axioms ActionEnd.SerreLineator
+#print axioms ActionEnd.IsPivotal
+#print axioms ActionEnd.InternalTrace
+#print axioms ActionEnd.serreTrace
+#print axioms ActionEnd.compatible_of_pivotal
+#print axioms ActionEnd.InternalTrace.character
+#print axioms ActionEnd.serre_character
+#print axioms ActionEnd.evaluation_tensor
+#print axioms ActionEnd.InternalTrace.character_transfer
+#print axioms ActionEnd.InternalTrace.character_tensor
+#print axioms ActionEnd.InternalTrace.tr_shortExact
+#print axioms ActionEnd.InternalTrace.character_shortExact
+#print axioms ActionEnd.InternalTrace.simpleValues
+#print axioms ActionEnd.InternalTrace.probe
+#print axioms ActionEnd.InternalTrace.independent
+#print axioms ActionEnd.InternalTrace.characterMap
+#print axioms ActionEnd.InternalTrace.characterMap_class
+#print axioms ActionEnd.InternalTrace.injective
+#print axioms ActionEnd.InternalTrace.intertwines
+
+-- Section 5.4. Dual class functions and fusion consequences.
+#print axioms ActionEnd.dualAlgebra
+#print axioms ActionEnd.fusionCharacters
+#print axioms ActionEnd.dualGrothendieck
+#print axioms ActionEnd.multiplicity_criterion
+#print axioms ActionEnd.extension_comm_iff
+#print axioms ActionEnd.commutative_iff
+
+-- Sections 6.1 and 6.5. The first layer of the filtration.
+#print axioms ActionEnd.layer
+#print axioms ActionEnd.layer_mono
+#print axioms ActionEnd.coordinates_iso
+#print axioms ActionEnd.firstEquiv
+#print axioms ActionEnd.first_span
+#print axioms ActionEnd.layer_top
