@@ -1,0 +1,129 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 19:42:30 +08:00
+-/
+module
+
+public import CatLib.HopfAlgebra.HigherIndicators.Returns
+public import CatLib.HopfAlgebra.HigherIndicators.RationalCenter
+public import CatLib.HopfAlgebra.HigherIndicators.InducedCharacter
+
+/-! # Kashina, Sommerhäuser and Zhu, On Higher Frobenius-Schur Indicators -/
+
+open CatLib CatLib.HigherIndicator
+
+-- §2. Normalized integral, tensor coordinates and rotation.
+#check regular_trace
+#check integral_mem
+#check integral_norm
+#check integral_mul
+#check regular_integral
+#check dual_trace
+#check cyclic
+#check Words.sum_diagonal
+#check Words.sum_cyclic
+#check tensorRep
+#check tensorRep_apply
+#check character
+#check indicator
+#check projection_sq
+#check rotation_commutes
+#check trace_projection
+#check first_projected
+#check averaging
+#check mem_invariants
+#check multiplicity
+#check rotation_period
+#check HigherIndicator.first
+
+-- §3. The canonical tensor, module exponent, Galois action and Cauchy's theorem.
+#check canonical_power
+#check moduleExponent
+#check exponent_test
+#check moduleExponent_dvd
+#check regular_exponent
+#check coeff_power
+#check coeff_order
+#check exponent_ne_zero
+#check second
+#check periodic
+#check at_zero
+#check finite_order_trace_spectrum
+#check PeriodicTrace.power
+#check PeriodicTrace.separate
+#check PeriodicTrace.coprime
+#check integer_of_large
+#check integer_of_squarefree
+#check galois_rotation
+#check galois_indicator
+#check coprime_value
+#check regular_power
+#check regular_multiplicity
+#check prime_order_trace_reduction
+#check cauchy_split
+#check HigherIndicator.cauchy
+#check prime_dvd_iff
+
+-- §4. First occurrence of the tensor unit.
+#check mult_cast
+#check mult_eq
+#check character_moment
+#check exponent_mult
+#check order_spec
+#check order_le
+#check order_le_exponent
+#check Frobenius.first_trace
+#check order_bounds
+
+-- §5. Character degree, return periods, Hopf images and spectral index.
+#check degree_le
+#check order_le_degree
+#check order_le_characterSpace
+#check BasedRingData.dvd_period
+#check BasedRingData.dual_reachable
+#check BasedRingData.returns_modEq
+#check BasedRingData.return_phase
+#check BasedRingData.peripheral_iff_return
+#check BasedRingData.index_eq_returnPeriod
+#check HopfImage.fiber_exact
+#check HopfImage.quotient_apply
+#check HopfImage.quotient_surjective
+#check HopfImage.kernel
+#check HopfImage.groupLike_of_simple
+#check HopfImage.power_scalar
+#check HopfImage.scalar_root
+#check HopfImage.phase_exists
+#check HopfImage.scalarEquiv
+#check HopfImage.index
+#check HopfImage.scalar_iff_central
+#check HopfImage.power_character
+#check HopfImage.mult_hom
+#check HopfImage.tau_mult
+#check HopfImage.index_dvd_iff
+#check HopfImage.index_dvd_order
+#check HopfImage.index_dvd_moduleExponent
+#check HopfImage.index_dvd_exponent
+
+-- §6. Character fields and the induced trace formula.
+#check FusionCenter.sMatrix_mem_of_period
+#check FusionCenter.characters_of_period
+#check CharacterSubfields.decomposition
+#check CharacterSubfields.center_surjective
+#check CharacterSubfields.rational_decomposition
+#check double_characters
+#check rational_double
+#check GrothendieckRing.rationalCentralForget_surjective
+#check rational_center
+#check induced_orbit
+#check induction_property
+#check induced_central
+#check drinfeld_action
+#check third
+#check average_central
+#check average_fixed
+#check average_trace
+#check double_semisimple
+#check double_normalized
+#check pairing_apply
+#check induced_character

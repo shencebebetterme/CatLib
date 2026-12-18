@@ -48,6 +48,7 @@ public import papers.P2002_Muger_StructureOfModularCategories.Main
 public import papers.P2002_Ostrik_FusionCategoriesRank2.Main
 public import papers.P2002_Schauenburg_FiniteQuasiHopfAlgebras.Main
 public import papers.P2002_Siehler_NearGroupCategories.Main
+public import papers.P20031112_Kashina_Sommerhaeuser_Zhu_HigherIndicators.Main
 public import papers.P2003_Etingof_Gelaki_Ostrik_DimensionPQ.Main
 public import papers.P2003_Etingof_Ostrik_FiniteTensorCategories.Main
 public import papers.P2004_Baez_Lauda_TwoGroups.Main

@@ -28,6 +28,9 @@ public import CatLib.HopfAlgebra.GroupAlgebraIntegral
 public import CatLib.HopfAlgebra.IntegralPairingRight
 public import CatLib.HopfAlgebra.IntegralPairingTrace
 public import CatLib.HopfAlgebra.RelativeModular.Right
+public import CatLib.HopfAlgebra.HigherIndicators.InducedCharacter
+public import CatLib.HopfAlgebra.HigherIndicators.RationalCenter
+public import CatLib.HopfAlgebra.HigherIndicators.Returns
 public import CatLib.HopfAlgebra.Indicators.Comparison
 public import CatLib.HopfAlgebra.LarsonRadfordInvolutive
 public import CatLib.HopfAlgebra.Lifting.DiagonalCommutator

@@ -125,4 +125,22 @@ theorem index [CharZero k] :
   rw [index_eq,← Nat.card_congr (scalarEquiv k X).toEquiv]
   exact HasEnoughRootsOfUnity.natCard_rootsOfUnity k _
 
+/-- For a simple module the scalar subgroup consists of all grouplikes
+central in the Hopf image. -/
+theorem scalar_iff_central [Simple X] (g : GroupLike k (E)) :
+    g ∈ scalars k X ↔ ∀ a : E, Commute g.val a := by
+  refine ⟨fun h => scalar_central k X ⟨g,h⟩, fun h => ?_⟩
+  let f : X ⟶ X := ⟨ModuleCat.ofHom ((α₀) g.val), fun a x => by
+    have e := congrArg (α₀) (h ((Q) a)).eq
+    rw [map_mul,map_mul,action_quotient] at e
+    exact DFunLike.congr_fun e x⟩
+  obtain ⟨z,hz⟩ := endomorphism_simple_eq_smul_id k f
+  have e : (α₀) g.val = z • 1 := congrArg (fun u : X ⟶ X => u.hom.hom) hz.symm
+  have hn : z ≠ 0 := by
+    intro h0
+    have h1 := scalar_root k X g.isGroupLikeElem_val e
+    rw [h0,zero_pow (period_positive k X)] at h1
+    exact zero_ne_one h1
+  exact ⟨Units.mk0 z hn,e⟩
+
 end CatLib.HopfImage

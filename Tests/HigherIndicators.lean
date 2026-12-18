@@ -1,0 +1,129 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 19:42:30 +08:00
+-/
+module
+
+import CatLib.HopfAlgebra.HigherIndicators.Returns
+import CatLib.HopfAlgebra.HigherIndicators.RationalCenter
+import CatLib.HopfAlgebra.HigherIndicators.InducedCharacter
+
+/-! # Kashina, Sommerhäuser and Zhu, On Higher Frobenius-Schur Indicators -/
+
+open CatLib CatLib.HigherIndicator
+
+-- §2. Normalized integral, tensor coordinates and rotation.
+#print axioms regular_trace
+#print axioms integral_mem
+#print axioms integral_norm
+#print axioms integral_mul
+#print axioms regular_integral
+#print axioms dual_trace
+#print axioms cyclic
+#print axioms Words.sum_diagonal
+#print axioms Words.sum_cyclic
+#print axioms tensorRep
+#print axioms tensorRep_apply
+#print axioms character
+#print axioms indicator
+#print axioms projection_sq
+#print axioms rotation_commutes
+#print axioms trace_projection
+#print axioms first_projected
+#print axioms averaging
+#print axioms mem_invariants
+#print axioms multiplicity
+#print axioms rotation_period
+#print axioms HigherIndicator.first
+
+-- §3. The canonical tensor, module exponent, Galois action and Cauchy's theorem.
+#print axioms canonical_power
+#print axioms moduleExponent
+#print axioms exponent_test
+#print axioms moduleExponent_dvd
+#print axioms regular_exponent
+#print axioms coeff_power
+#print axioms coeff_order
+#print axioms exponent_ne_zero
+#print axioms second
+#print axioms periodic
+#print axioms at_zero
+#print axioms finite_order_trace_spectrum
+#print axioms PeriodicTrace.power
+#print axioms PeriodicTrace.separate
+#print axioms PeriodicTrace.coprime
+#print axioms integer_of_large
+#print axioms integer_of_squarefree
+#print axioms galois_rotation
+#print axioms galois_indicator
+#print axioms coprime_value
+#print axioms regular_power
+#print axioms regular_multiplicity
+#print axioms prime_order_trace_reduction
+#print axioms cauchy_split
+#print axioms HigherIndicator.cauchy
+#print axioms prime_dvd_iff
+
+-- §4. First occurrence of the tensor unit.
+#print axioms mult_cast
+#print axioms mult_eq
+#print axioms character_moment
+#print axioms exponent_mult
+#print axioms order_spec
+#print axioms order_le
+#print axioms order_le_exponent
+#print axioms Frobenius.first_trace
+#print axioms order_bounds
+
+-- §5. Character degree, return periods, Hopf images and spectral index.
+#print axioms degree_le
+#print axioms order_le_degree
+#print axioms order_le_characterSpace
+#print axioms BasedRingData.dvd_period
+#print axioms BasedRingData.dual_reachable
+#print axioms BasedRingData.returns_modEq
+#print axioms BasedRingData.return_phase
+#print axioms BasedRingData.peripheral_iff_return
+#print axioms BasedRingData.index_eq_returnPeriod
+#print axioms HopfImage.fiber_exact
+#print axioms HopfImage.quotient_apply
+#print axioms HopfImage.quotient_surjective
+#print axioms HopfImage.kernel
+#print axioms HopfImage.groupLike_of_simple
+#print axioms HopfImage.power_scalar
+#print axioms HopfImage.scalar_root
+#print axioms HopfImage.phase_exists
+#print axioms HopfImage.scalarEquiv
+#print axioms HopfImage.index
+#print axioms HopfImage.scalar_iff_central
+#print axioms HopfImage.power_character
+#print axioms HopfImage.mult_hom
+#print axioms HopfImage.tau_mult
+#print axioms HopfImage.index_dvd_iff
+#print axioms HopfImage.index_dvd_order
+#print axioms HopfImage.index_dvd_moduleExponent
+#print axioms HopfImage.index_dvd_exponent
+
+-- §6. Character fields and the induced trace formula.
+#print axioms FusionCenter.sMatrix_mem_of_period
+#print axioms FusionCenter.characters_of_period
+#print axioms CharacterSubfields.decomposition
+#print axioms CharacterSubfields.center_surjective
+#print axioms CharacterSubfields.rational_decomposition
+#print axioms double_characters
+#print axioms rational_double
+#print axioms GrothendieckRing.rationalCentralForget_surjective
+#print axioms rational_center
+#print axioms induced_orbit
+#print axioms induction_property
+#print axioms induced_central
+#print axioms drinfeld_action
+#print axioms third
+#print axioms average_central
+#print axioms average_fixed
+#print axioms average_trace
+#print axioms double_semisimple
+#print axioms double_normalized
+#print axioms pairing_apply
+#print axioms induced_character
