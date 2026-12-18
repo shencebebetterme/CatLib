@@ -53,25 +53,26 @@ theorem count_diff (A : Sample m) (ha : ∀ i, a i ∈ R m) (v : ℂ) :
   simp only [sum_const,nsmul_eq_mul,ct] at both
   linarith
 
-/-- A coefficient repeated at least p-7 times. The second inequality gives
-a useful smaller support even before exploiting reality. -/
-theorem few (A : Sample (m*p)) (hm : 0 < m) (hp : p.Prime) (hd : ¬ p ∣ m)
-    (hx : x ∈ R (m*p)) (mass : A.mass x < 23/6) :
+variable {N : ℕ}
+
+/-- Center a fresh prime expansion at a coefficient whose row of differences
+has cost at most the average. -/
+theorem center (A : Sample N) (hm : 0 < m) (hp : p.Prime) (hd : ¬ p ∣ m)
+    (dv : m*p ∣ N) (hx : x ∈ R (m*p)) :
     ∃ (w : ℂ) (b : Fin p → ℂ), IsPrimitiveRoot w p ∧ (∀ i, b i ∈ R m) ∧
-      x = eval w b ∧ (supportOf b).card ≤ 7 ∧
-      ((supportOf b).card : ℝ) * ((p:ℝ) - (supportOf b).card) < (p-1:ℝ)*(23/6) := by
+      x = eval w b ∧ (p:ℝ) * (∑ i, A.mass (b i)) ≤ 2*(p-1:ℝ)*A.mass x ∧
+      ((supportOf b).card : ℝ) * ((p:ℝ) - (supportOf b).card) ≤ (p-1:ℝ)*A.mass x := by
   obtain ⟨w,hw⟩ := primitive hp.ne_zero
   obtain ⟨f,hf,e⟩ := expand hm hp.pos (hw.pow_of_coprime m
     (hp.coprime_iff_not_dvd.mpr hd).symm) hx
-  have me (i) := ring_mono (dvd_mul_right m p) (hf i)
-  have cost := A.fresh hm hp dvd_rfl hf hd hw
+  have me (i) := ring_mono ((dvd_mul_right m p).trans dv) (hf i)
+  have cost := A.fresh hm hp dv hf hd hw
   rw [← e] at cost
   let : NeZero p := ⟨hp.ne_zero⟩
-  have pp : (1 : ℝ) < p := by exact_mod_cast hp.one_lt
-  have lt := mul_lt_mul_of_pos_left mass (by linarith : 0 < 2*((p:ℝ)-1))
+  have pp : (0 : ℝ) < p := Nat.cast_pos.mpr hp.pos
   obtain ⟨j,_,small⟩ := exists_le_of_sum_le (univ_nonempty (α := Fin p))
-    (f := fun i => ∑ j, A.mass (f i - f j)) (g := fun _ => 23/3)
-    (by rw [cost,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul]; linarith)
+    (f := fun i => ∑ j, A.mass (f i - f j)) (g := fun _ => 2*(p-1:ℝ)*A.mass x / p)
+    (by rw [cost,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,mul_div_cancel₀ _ pp.ne'])
   let b (i) := f i - f j
   have mb (i) : b i ∈ R m := sub_mem (hf i) (hf j)
   refine ⟨w,b,hw,mb,?_,?_,?_⟩
@@ -81,15 +82,12 @@ theorem few (A : Sample (m*p)) (hm : 0 < m) (hp : p.Prime) (hd : ¬ p ∣ m)
       rw [geom_sum_mul,hw.pow_eq_one,sub_self,zero_mul]
     rw [e,eval,eval]
     simp only [b,mul_sub,sum_sub_distrib,← sum_mul,z,zero_mul,sub_zero]
-  · have le := A.count (fun i => ring_mono (dvd_mul_right m p) (mb i))
-    have q : ∑ i, A.mass (b i) = ∑ i, A.mass (f j - f i) := by
+  · have q : ∑ i, A.mass (b i) = ∑ i, A.mass (f j - f i) := by
       refine sum_congr rfl fun i _ => ?_
       rw [show b i = -(f j - f i) by dsimp [b]; ring]
       simp only [Sample.mass,map_neg,norm_neg]
-    rw [q] at le
-    have : ((supportOf b).card : ℝ) < 8 := by linarith
-    have c : (supportOf b).card < 8 := by exact_mod_cast this
-    omega
+    rw [q,mul_comm]
+    exact (le_div_iff₀ pp).mp small
   · have q := A.count_diff me (f j)
     rw [cost] at q
     have t : supportOf b = univ.filter fun i => f i ≠ f j := by
@@ -98,6 +96,21 @@ theorem few (A : Sample (m*p)) (hm : 0 < m) (hp : p.Prime) (hd : ¬ p ∣ m)
     dsimp only at q
     linarith
 
-end Sample
+/-- A coefficient repeated at least p-7 times. The second inequality gives
+a useful smaller support even before exploiting reality. -/
+theorem few (A : Sample (m*p)) (hm : 0 < m) (hp : p.Prime) (hd : ¬ p ∣ m)
+    (hx : x ∈ R (m*p)) (mass : A.mass x < 23/6) :
+    ∃ (w : ℂ) (b : Fin p → ℂ), IsPrimitiveRoot w p ∧ (∀ i, b i ∈ R m) ∧
+      x = eval w b ∧ (supportOf b).card ≤ 7 ∧
+      ((supportOf b).card : ℝ) * ((p:ℝ) - (supportOf b).card) < (p-1:ℝ)*(23/6) := by
+  obtain ⟨w,b,hw,mb,e,l,r⟩ := A.center hm hp hd dvd_rfl hx
+  have pp : (1 : ℝ) < p := by exact_mod_cast hp.one_lt
+  have lt := mul_lt_mul_of_pos_left mass (by linarith : 0 < (p:ℝ)-1)
+  refine ⟨w,b,hw,mb,e,?_,by linarith⟩
+  have le := A.count (fun i => ring_mono (dvd_mul_right m p) (mb i))
+  by_contra! big
+  have bnd : (8:ℝ) ≤ (supportOf b).card := by exact_mod_cast big
+  linarith [mul_le_mul_of_nonneg_left (bnd.trans le) (by positivity : (0:ℝ) ≤ p)]
 
+end Sample
 end CatLib.CyclotomicMean
