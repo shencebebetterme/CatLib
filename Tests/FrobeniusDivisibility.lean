@@ -20,6 +20,32 @@ example [Fintype (SimpleClass C)] (rank : Fintype.card (SimpleClass C) = 3) :
     Palcoux.Intrinsic C :=
   Palcoux.intrinsic_iff.mpr (divisibility_of_rank_three rank)
 
+example : GeneratorTest ↔ Palcoux.Theorem11 := generator_test_iff
+
+example [Fintype (SimpleClass C)] (rank : Fintype.card (SimpleClass C) ≤ 3) :
+    Palcoux.Intrinsic C :=
+  Palcoux.intrinsic_iff.mpr (divisibility_of_rank_le_three rank)
+
+open scoped Classical in
+example [Fintype (SimpleClass C)] (n : ℕ)
+    (gen : (fusionBasedRingData (C := C) ℂ).upperCentralSeries n ⊆
+      (fusionBasedRingData (C := C) ℂ).Generated {a | Tower.Quadratic C a})
+    (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+    (X : C) [Simple X] (u : X ≅ (doubleDual C).obj X) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s / squaredNormOfIso ℂ u) :=
+  global_div_norm_of_quadratic_stage gen s X u
+
+example (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+    (same : ∀ x a : SimpleClass C, ¬ IsTensorInvertible x.rep → ¬ IsTensorInvertible a.rep →
+      squaredNormOfIso ℂ (s a) = squaredNormOfIso ℂ (s x)) :
+    Palcoux.Intrinsic C :=
+  Palcoux.intrinsic_iff.mpr (divisibility_of_common_noninvertible_norm s same)
+
+example [Fintype (SimpleClass C)] (n : ℕ)
+    (test : ∀ (x : SimpleClass C) (V : Set (SimpleClass C)), ¬ Tower.ObstructionSet C n x V) :
+    Palcoux.Intrinsic C :=
+  Palcoux.intrinsic_iff.mpr (divisibility_of_no_obstruction test)
+
 example (nil : IsNilpotentFusion C) : Palcoux.Intrinsic C :=
   Palcoux.intrinsic_iff.mpr (divisibility_of_nilpotent nil)
 
@@ -1453,6 +1479,12 @@ end
 #print axioms Palcoux.Intrinsic
 #print axioms Palcoux.intrinsic_iff
 #print axioms Tower.global_eq
+#print axioms global_div_norm_of_quadratic_stage
+#print axioms divisibility_of_common_noninvertible_norm
+#print axioms Tower.two_label_quotient
+#print axioms Tower.obstruction_of_failure
+#print axioms divisibility_of_terminal_tests
+#print axioms generator_test_iff
 #print axioms divisibility_of_stable_orbits
 #print axioms boundedDiagonal_of_nilpotent
 #print axioms LocalChain.local_divisibility_of_nilpotent_side
