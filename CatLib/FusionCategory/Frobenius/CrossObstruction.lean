@@ -6,7 +6,7 @@ Created: 2026-12-19 03:00:33 +08:00
 module
 
 public import CatLib.FusionCategory.Frobenius.PairCommutation
-public import CatLib.FusionCategory.Frobenius.CrossPrime
+public import CatLib.FusionCategory.Frobenius.MixedCuts
 
 /-! # Simultaneous restrictions on a self-dual generator
 
@@ -54,6 +54,21 @@ theorem CrossObstruction.meets {x : I} {V : Set I} {l : ℕ} (h : CrossObstructi
     ∃ j ∈ piece C n y, δ j ∈ piece C m (δ y) ∧ j ∈ V := by
   obtain ⟨j,⟨a,b⟩,c⟩ := h.test.meets_overlap h.prime n m y
   exact ⟨j,a,b,c⟩
+
+/-- On a pair the common prime divides the full mixed content even after
+allowing the orbit index and any second index in the square test. -/
+theorem CrossObstruction.content {x : I} {V : Set I} {l : ℕ} (h : CrossObstruction x V l)
+    {n : ℕ} {y : I} (pair : piece C n x = {x,y}) :
+    (l : ℤ) ∣ PairBlock.signedContent y x ∧
+    ∀ m (z : I) (t : ℤ), PairBlock.signedContent y x ^ 2 ∣ t * k x n * k z m → (l : ℤ) ∣ t := by
+  have out := (h.signed n).outside
+  have only (i : I) (hi : i ∈ piece C n x) (vi : i ∈ V) : i = y := by
+    rw [pair] at hi
+    exact (show i = x ∨ i = y from hi).resolve_left fun e => out (e ▸ vi)
+  obtain ⟨j,hj,vj⟩ := (h.signed n).meets x
+  obtain rfl := only j hj vj
+  have hx : x ∈ piece C n x := (piece_eq_iff ..).mp rfl
+  exact ⟨h.test.mixed_content hx out ⟨hj,vj⟩ only,h.test.mixed_index hx out hj only⟩
 
 theorem cross_of_failure (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
     (x : I) (gen : IsTensorGenerator x.rep) (sd : x.rep ≅ x.repᘁ)

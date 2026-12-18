@@ -39,9 +39,12 @@ local notation "u" => Residue.lift (d) (dim_integral C)
 theorem Row.killed {s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep}
     {V : Set I} {Q : Submodule ℤ ℂ} (q : ReductionKernel s V Q)
     (scaled : ∀ x ∉ V, ∀ y (m : ℤ), IsIntegral ℤ ((m : ℂ) * (d y / d x)) → (m : ℂ) * d y ∈ Q)
+    (stable : ∀ r t, (∃ c : ℂ, IsIntegral ℤ c ∧ evaluate C t = c * evaluate C r) →
+      evaluate C r ∈ Q → evaluate C t ∈ Q)
     (cancel : ∀ r w t, Factors r w t → evaluate C r ∈ Q → evaluate C w ∈ Q → evaluate C t ∈ Q)
     {r : I → ℤ} (h : Row V r) : evaluate C r ∈ Q := by
   induction h with
+  | compress x _ hf supp ih => exact stable _ _ (Cross.evaluate_compress hf x supp) ih
   | cancel _ _ fac a b => exact cancel _ _ _ fac a b
   | pair hx ne o ha mix clear =>
     rw [map_smul,evaluate_single,zsmul_eq_mul]
@@ -94,7 +97,7 @@ theorem common_prime {V : Set I} (real : Realized V) :
     rw [← ev,van]; rfl
   have killed {r : I → ℤ} (rel : Row {i | v (u i) ≠ 0} r) : L r ∈ J := by
     apply (mem _).mp
-    refine rel.killed q ?_ ?_
+    refine rel.killed q ?_ ?_ ?_
     · intro x hx y m ok
       have div : u x ∣ (m : 𝓞 (K)) * u y := by
         apply (divides_iff (K) _ _ ((signed_weights C).nonzero x)).mpr
@@ -102,6 +105,17 @@ theorem common_prime {V : Set I} (real : Realized V) :
       rw [show (m : ℂ) * d y = emb (K) ((m : 𝓞 (K)) * u y) by rw [map_mul,map_intCast,lift_val],van]
       obtain ⟨b,hb⟩ := div
       rw [hb,map_mul,show v (u x) = 0 from not_not.mp hx,zero_mul]
+    · rintro a t ⟨c,hc,eqc⟩ ha
+      by_cases h : evaluate C a = 0
+      · rw [eqc,h,mul_zero]
+        exact Q.zero_mem
+      have div : L a ∣ L t := by
+        apply (divides_iff (K) _ _ (by rwa [ev])).mpr
+        rwa [ev,ev,eqc,mul_div_cancel_right₀ _ h]
+      obtain ⟨b,hb⟩ := div
+      apply (mem _).mpr
+      rw [hb]
+      exact J.mul_mem_right _ ((mem _).mp ha)
     intro a b t fac ha hb
     rw [← ev,van]
     apply cancel_square v onto hd soc

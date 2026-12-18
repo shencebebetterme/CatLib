@@ -5,7 +5,7 @@ Created: 2026-12-19 01:15:04 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Frobenius.OrbitFactors
+public import CatLib.FusionCategory.Frobenius.OrbitEigenline
 public import CatLib.FusionCategory.Frobenius.IntrinsicGeneration
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 
@@ -87,6 +87,8 @@ theorem Factors.equation {r s t : I → ℤ} (fac : Factors r s t) :
 /-- Close the signed relations under multiplication by simple objects
 and include the identity of projected traces on arbitrary orbits. -/
 inductive Row (V : Set I) : (I → ℤ) → Prop
+  | compress {r n F} (x : I) (hr : Row V r) (hf : Cross.Intertwiner n F)
+      (supp : ∀ j, r j ≠ 0 → j ∈ piece C n x) : Row V (Cross.compress n x F r)
   | cancel {r s t} (hr : Row V r) (hs : Row V s) (fac : Factors r s t) : Row V t
   | pair {n : ℕ} {x y a : I} {m : ℤ} (hx : x ∉ V) (ne : x ≠ y)
       (orbit : piece C n x = {x,y}) (ha : a ∈ T n) (mix : M a x y ≠ 0)
@@ -131,6 +133,7 @@ theorem Row.restrict {W : Set I} (sub : W ⊆ V) {r : I → ℤ} (hr : Row V r) 
   | smul m _ a => exact .smul m a
   | left a _ h => exact .left a h
   | right a _ h => exact .right a h
+  | compress x _ hf supp ih => exact .compress x ih hf supp
   | cancel _ _ f a b => exact .cancel a b f
 
 theorem Row.missing {i : I} (hi : i ∉ V) : Row V (Pi.single i 1) :=

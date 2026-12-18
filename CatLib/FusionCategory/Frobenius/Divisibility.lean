@@ -6,6 +6,7 @@ Created: 2026-12-18 14:51:30 +08:00
 module
 
 public import CatLib.FusionCategory.Frobenius.AllDegreeGrading
+public import CatLib.FusionCategory.Frobenius.AmbientPair
 public import CatLib.FusionCategory.Frobenius.CenterInputs
 public import CatLib.FusionCategory.Frobenius.CenterOrbitTest
 public import CatLib.FusionCategory.Frobenius.CentralNormCenter

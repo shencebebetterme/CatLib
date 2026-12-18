@@ -60,6 +60,28 @@ If $T_{n+1}x=\{x,y\}$ and divisibility fails at $x$, the intersection through $x
 
 The [combined generator test](../../CatLib/FusionCategory/Frobenius/CrossGenerator.lean) is equivalent to Theorem 1.1. It keeps the spherical tests and imposes these extra conditions using the signed support. The two reductions may use different primes. The remaining problem is to rule out all such generators.
 
+### Restricting commuting matrices to an orbit
+
+Fix a left orbit $O=T_n w$ and use signed fusion multiplicities $M$. Let $F$ be any integer matrix commuting with left multiplication by each label in $T_n$. This includes right multiplication by **every** simple $z$, even outside $T_n$. The [orbit projector](../../CatLib/FusionCategory/Frobenius/OrbitEigenline.lean) gives a scalar $c$ such that
+$$\sum_{i\in O} d_i F_{ij}=c d_j\qquad (j\in O).$$
+The integer span of the $d_i$ on $O$ is nonzero, finitely generated and stable under $c$, so $c$ is an algebraic integer. Consequently the orbit block sends any vanishing row supported on $O$ to another vanishing row in the same finite quotient. This operation can be iterated.
+
+For a test at $x$, list the labels in $O$ with nonintegral $d_i/d_x$. Take columns indexed by labels in the rest of $O$ and restrict them to this list. Each column may use a different $F$. If the gcd of a finite family of [full size minors](../../CatLib/FusionCategory/Frobenius/OrbitColumns.lean) is $b$, it suffices that $b^2\mid k_O k_P$ for any other orbit $P$, including $O$ itself.
+
+A [criterion using only ordinary fusion multiplicities](../../CatLib/FusionCategory/Frobenius/MixedCuts.lean) takes $w=x$. For every nonempty $U\subseteq O$ avoiding $x$, find $a\in O\setminus U$ and a simple $z$ which occurs in $i^*\otimes a$ for exactly one $i\in U$, with multiplicity one. Then Theorem 1.1 holds at $x$. Indeed, if $U$ is the surviving set on this orbit, the column of right multiplication by $z$ at $a$ would isolate a survivor with coefficient $\pm1$.
+
+For a pair $\{x,y\}$ at positive depth, [associativity](../../CatLib/FusionCategory/Frobenius/PairBlock.lean) gives
+$$M_{ax}^y(M_{yz}^y-M_{xz}^x)=M_{xz}^y(M_{ay}^y-M_{ax}^x)\qquad(a\in T_n,\ z\in\mathcal C\text{ simple}).$$
+It suffices for the [gcd of the signed coefficients](../../CatLib/FusionCategory/Frobenius/PairContent.lean) of $x^*\otimes y$ to divide the universal grading order. In the spherical case the same implication holds with ordinary multiplicities.
+
+Consider a self-dual tensor generator in the degree-two reduction. If $T_{n+1}x=\{x,y\}$ is smaller than the odd component, a failure forces a [constituent](../../CatLib/FusionCategory/Frobenius/MixedEscape.lean) $z$ of $yx$ outside $T_n$ for which $zx$ leaves the pair. In a spherical category it occurs at least three times in $yx$.
+
+In the weakly integral case, write $f_x/f_y=A/B$ in lowest terms. The [ambient bound](../../CatLib/FusionCategory/Frobenius/AmbientPair.lean) uses
+$N_{xz}^y(A^2-B^2)=(N_{xz}^x-N_{yz}^y)AB.$
+Thus $AB\mid N_{xz}^y$. A failure in grading order two forces $A\ge3$. Whenever $N_{xz}^y>0$, we get $f_z\ge 9+N_{yz}^y$, strictly if $xz$ leaves the pair. Applying this to the dual of the escaping constituent above forces an object of FP dimension at least ten outside $T_n$.
+
+The tests leave open the case where no suitable separation or divisibility is known.
+
 ### Reduction to self-dual generators
 
 The [self-dual generator test](../../CatLib/FusionCategory/Frobenius/SelfDualGenerator.lean) is equivalent to the unrestricted theorem. We may take the category to be spherical and $x$ to be self-dual. Its universal grading then has order one or two. All the preceding terminal tests still apply.
