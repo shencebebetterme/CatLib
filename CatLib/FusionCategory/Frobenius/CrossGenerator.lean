@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.CrossObstruction
 public import CatLib.FusionCategory.Frobenius.DegreeTwoGenerator
-public import CatLib.FusionCategory.Frobenius.PowerGramTest
+public import CatLib.FusionCategory.Frobenius.GramPeriod
 
 /-! # Reducing Theorem 1.1 to generators with simultaneous orbit constraints
 

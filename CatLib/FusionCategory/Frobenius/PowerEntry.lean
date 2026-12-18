@@ -36,14 +36,14 @@ def powerEntry (r : I → ℤ) (b : J) (N : ℕ) : ℤ :=
 
 /-- Normalize all rotations at one source by the same root of its twist.
 The resulting virtual trace recovers the virtual multiplicity by Frobenius. -/
-theorem winding_frobenius (r : I → ℤ) (b : J) {l : ℕ} (prime : l.Prime) (k : ℕ)
+theorem winding_frobenius_phase (r : I → ℤ) (b : J) {l : ℕ} (prime : l.Prime) (k : ℕ)
     {n : ℕ} (en : n + 1 = l ^ k) :
-    ∃ z : ℂ, IsIntegral ℤ z ∧
+    ∃ z : ℂ, IsIntegral ℤ z ∧ z ^ (n + 1) = Z b ∧
       let t := z * ∑ i, (r i : ℂ) * q b i.rep n 1
       IsIntegral ℤ t ∧ ∃ c : ℂ, IsIntegral ℤ c ∧
         t ^ (l ^ k) - (powerEntry r b (n+1) : ℂ) = l * c := by
   obtain ⟨z,hz⟩ := IsAlgClosed.exists_pow_nat_eq (Z b) (Nat.succ_pos n)
-  refine ⟨z,IsIntegral.of_pow (Nat.succ_pos n) (by rw [hz]; exact rotation_twist_integral p hs b),?_⟩
+  refine ⟨z,IsIntegral.of_pow (Nat.succ_pos n) (by rw [hz]; exact rotation_twist_integral p hs b),hz,?_⟩
   let A (i : I) := z • (generalizedRotationUnit p (rib)
     (centerBraidingTwist_induced p) b i.rep n).val
   have pow (i : I) : A i ^ (l ^ k) = 1 := by
@@ -59,6 +59,15 @@ theorem winding_frobenius (r : I → ℤ) (b : J) {l : ℕ} (prime : l.Prime) (k
   dsimp only at h ⊢
   simp_rw [eq,← mul_left_comm z (r _ : ℂ),← mul_sum] at h
   simpa only [powerEntry,Int.cast_sum,Int.cast_mul,Int.cast_natCast] using h
+
+theorem winding_frobenius (r : I → ℤ) (b : J) {l : ℕ} (prime : l.Prime) (k : ℕ)
+    {n : ℕ} (en : n + 1 = l ^ k) :
+    ∃ z : ℂ, IsIntegral ℤ z ∧
+      let t := z * ∑ i, (r i : ℂ) * q b i.rep n 1
+      IsIntegral ℤ t ∧ ∃ c : ℂ, IsIntegral ℤ c ∧
+        t ^ (l ^ k) - (powerEntry r b (n+1) : ℂ) = l * c := by
+  obtain ⟨z,hz,_,h⟩ := winding_frobenius_phase p hs r b prime k en
+  exact ⟨z,hz,h⟩
 
 theorem power_entry_outside (r : I → ℤ) (b : J) {l : ℕ} (prime : l.Prime) (k : ℕ)
     (t : ℂ) (htwist : IsIntegral ℤ t)

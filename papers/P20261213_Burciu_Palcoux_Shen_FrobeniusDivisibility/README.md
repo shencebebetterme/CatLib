@@ -265,6 +265,18 @@ To see this, scale the rotations at $b$ by a common $N$th root of $\theta_b$. Th
 
 The [Gram criterion](../../CatLib/FusionCategory/Frobenius/PowerGramTest.lean) uses the induction pairing $G$ computed from the fusion table. If the simple supports of $r,s$ are pairwise orthogonal for $G$ but $G(P_N(r),s)$ is nonzero modulo $\ell$, two different twist powers must survive for $r$. If neither $r$ nor $s$ has a witness, then $\ell^2$ divides $G(P_N(r),P_M(s))$ for all powers $N,M$ of $\ell$. These tests apply to combinations supported on arbitrary terminal orbits. A general exclusion of surviving supports is still open.
 
+### A common sign at all central sources
+
+Take $N=\ell^k$ and any family $S$ of virtual objects, for example combinations on a nonconstant terminal orbit. Suppose $\theta_b^{N-1}$ has a common value $t$ on all witness rows of all members of $S$. Then there is [one sign](../../CatLib/FusionCategory/Frobenius/SurvivingSign.lean) $\varepsilon\in\{1,-1\}$ such that for **every** $r\in S$, central source $b$ and integer $j\ge0$,
+
+$$m_b(N^j;r)\equiv \varepsilon^j c_b(r)\pmod\ell.$$
+
+The degree-one multiplicities can be nonzero. To [cancel the phase](../../CatLib/FusionCategory/Frobenius/PowerPhase.lean), take any common divisor $a$ of $\ell D$ and the weighted dimensions outside the specified twist power. With $u=D/a$ the number $u(m_b(N;r)-t^{N-1}c_b(r))$ is integral. For a second object use the conjugate divisor, then pair the two expressions using just one factor of $u$. Row by row, the gcd of the two weights suffices, since at least one of the quotients by a nonzero gcd is prime to $\ell$. Thus all pairwise products of multiplicities agree modulo $\ell$, which forces a common sign.
+
+For [iteration](../../CatLib/FusionCategory/Frobenius/IteratedSign.lean), put $e=1+N+\cdots+N^{j-1}$. The new phase is $(t^{N-1})^{e^2}$. The original phase can be replaced by its sign on the weighted column before taking this power. For odd $\ell$, $e^2$ and $j$ have the same parity. In characteristic two take the positive sign.
+
+The resulting [Gram test](../../CatLib/FusionCategory/Frobenius/GramPeriod.lean) uses only the fusion table once the family and exponents are chosen. Every difference $P_{N^j}(r)-\varepsilon^j r$ pairs with every column to a multiple of $\ell$. Two such differences pair to a multiple of $\ell^2$, even at different iterations. Failure of both signs forces two different surviving twist powers.
+
 ### Virtual second indicators in the same finite quotient
 
 For an integer combination $r$ with zero coefficient at the unit, set $c_b=\sum_i r_i B_{bi}$ and $m=\sum_i r_i\nu_2(i)$. The [weighted indicator identity](../../CatLib/FusionCategory/Frobenius/IndicatorDivisor.lean) expresses $mD$ as $\sum_b c_b\dim(b)\theta_b^2$. Every ideal of the dimension ring containing all $c_b\dim(b)$ contains $mD$ when $m$ is an integer. To see this for a nonzero ideal $J$, take $0\ne x\in J$ and write $(x)=JL$. Each $a\in L$ makes all $a c_b\dim(b)/x$ integral. The twists are integral, so $a mD/x$ is integral too. [Cancel $L$](../../CatLib/FusionCategory/Frobenius/IndicatorIdeal.lean) to obtain $mD\in J$.
