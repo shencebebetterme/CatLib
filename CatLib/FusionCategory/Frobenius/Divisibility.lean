@@ -171,6 +171,12 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   numerator. A d-number squared norm satisfies Theorem 1.1 whenever
   every rational integer whose square divides it divides the orbit
   index, by `Tower.OrbitDegree.of_content_index`.
+  In general the common denominator ideal for the orbit ratios has
+  square dividing the principal ideal of the squared norm divided by
+  the relative mass. Squarefree principal ideals suffice. A failure
+  forces one rational prime square to divide all stage block norms
+  by `Tower.OrbitDegree.failure_blockSize`. With a Fibonacci actor and
+  no root of its polynomial modulo that prime, the fourth power divides.
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections
