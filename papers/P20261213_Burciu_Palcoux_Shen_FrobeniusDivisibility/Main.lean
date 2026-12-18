@@ -60,7 +60,9 @@ The chamber input is confined to the standard five-point sphere.
 It tests edge semisimplicity and primitive equations on simple summands.
 Pure braid splitting provides all required edge restrictions on larger spheres.
 Independent boundary tests in rank d require s ≥ 6 active marks,
-with 3s + (s mod 2) ≤ d+11. Every short twist on three consecutive
+with 3s + (s mod 2) ≤ d+11 and quadraticRank s ≤ d. The fixed space
+of every short twist has dimension at least quadraticRank s − ⌊(s−1)/2⌋.
+Every short twist on three consecutive
 marks and the twist from the first to the penultimate mark have
 fixed-space codimension at least (s−2)/2.
 Consequently ordered forms suffice through coefficient rank six.
@@ -1537,6 +1539,12 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Chord.WindowWitness.first_distinct
 #check External.Chord.WindowWitness.parity_bands
 #check External.boundary_parity_bands
+#check External.Chord.WindowWitness.suffix_image
+#check External.Chord.WindowWitness.suffix_step
+#check External.Chord.WindowWitness.suffix_count
+#check External.Chord.WindowWitness.short_fixed
+#check External.Chord.joint_of_short_fixed
+#check External.boundary_quadratic
 #check External.Chord.WindowWitness.short_rank
 #check External.Chord.joint_of_short_rank
 #check External.Chord.WindowWitness.arc_bound

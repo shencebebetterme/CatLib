@@ -17,7 +17,7 @@ public import CatLib.FusionCategory.Frobenius.DiagonalRank
 public import CatLib.FusionCategory.Frobenius.ThinNeighbors
 public import CatLib.FusionCategory.Frobenius.FanProduct
 public import CatLib.FusionCategory.Frobenius.OddBands
-public import CatLib.FusionCategory.Frobenius.ShortRank
+public import CatLib.FusionCategory.Frobenius.QuadraticBoundary
 
 /-! # Joint reduction of the two ordered inputs -/
 
@@ -65,13 +65,17 @@ theorem OrderedFormsAt.rank_six {n r : ℕ} {S : Finset ℕ} (forms : OrderedFor
   exact boundary_rank_six hr ok lt (by omega)
 
 open Boundary Disk.Cuts Module in
-/-- With ordered forms, independent boundary tests require 6 ≤ s and 3s + (s mod 2) ≤ d+11. -/
+/-- Only ranks above both the parity and nested fixed-space thresholds remain. -/
 def RemainingBoundary (n r : ℕ) : Prop :=
   ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
     ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
       B.ρ.IsIrreducible → 3 * S.card + S.card%2 ≤ finrank ℂ B + 11 →
+      Chord.quadraticRank S.card ≤ finrank ℂ B →
       (∀ a b c : S, Chord.Gap a b → Chord.Gap b c →
         S.card ≤ 2 * Chord.imageDim (B.ρ (Chord.bothEnds n r a c) - 1) + 2) →
+      (∀ a b c : S, Chord.Gap a b → Chord.Gap b c →
+        Chord.suffixBound (S.card-3) ≤
+          2 * (finrank ℂ (LinearMap.ker (B.ρ (Chord.bothEnds n r a c) - 1)) + 1)) →
       (7 ≤ S.card → Chord.ShortProducts B.ρ) →
       (∀ a t z : S, a < t → Chord.Gap t z → (∀ u : S, a ≤ u ∧ u ≤ z) →
         S.card ≤ 2 * Chord.imageDim (B.ρ (Chord.bothEnds n r a t) - 1) + 2) →
@@ -120,8 +124,8 @@ theorem boundary_of_pentagons (five : ∀ r, 3 ≤ r → FiveChamber r)
   choose x hx using Chord.omitted B b ok (by omega) hb
   have w : Chord.WindowWitness B b x := ⟨by omega,ok,by omega,irr,hb,bad,hx⟩
   have rank := w.parity_bands lt
-  exact bad (d n r (by omega) hr S ok lt B irr rank
-    (fun _ _ _ => w.short_rank lt)
+  exact bad (d n r (by omega) hr S ok lt B irr rank (w.quadratic_rank lt)
+    (fun _ _ _ => w.short_rank lt) (fun _ _ _ => w.short_fixed lt)
     w.short_products (fun _ _ _ => w.outer_rank lt) w.moves_neighbors
     (Chord.fixed_bound B (by omega) ok lt irr b hb bad)
     (w.diagonal_rank lt (by omega))
@@ -134,7 +138,7 @@ theorem ordered_inputs_iff : OrderedForms ∧ OrderedBoundary ↔
   constructor
   · rintro ⟨h,d⟩
     exact ⟨fun r hr => (orderedFormsAt_iff_simple (by omega)).mp (h r hr),
-      fun n r _ hr S ok size B _ irr _ _ _ _ _ _ _ _ _ =>
+      fun n r _ hr S ok size B _ irr _ _ _ _ _ _ _ _ _ _ _ =>
         (d n r hr).faces ok (by omega) _ B rfl inferInstance⟩
   rintro ⟨h,d⟩
   have forms (r) (hr : 3 ≤ r) : OrderedFormsAt r :=

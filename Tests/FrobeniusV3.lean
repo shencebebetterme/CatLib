@@ -120,6 +120,20 @@ example (n : ℕ) : External.OrderedFormsAt 2 ∧ External.OrderedBoundaryAt n 2
 #print axioms External.Chord.WindowWitness.first_distinct
 #print axioms External.Chord.WindowWitness.parity_bands
 #print axioms External.boundary_parity_bands
+#print axioms External.Chord.WindowWitness.suffix_count
+#print axioms External.Chord.WindowWitness.short_fixed
+#print axioms External.Chord.joint_of_short_fixed
+#print axioms External.boundary_quadratic
+
+-- At thirteen marks the quadratic test first goes beyond the parity test.
+example {n r : ℕ} {S : Finset ℕ} (hr : 0 < r)
+    (ok : S ⊆ Finset.Icc 1 n) (size : S.card = 13) : External.FaceDetection n r S 29 :=
+  External.boundary_quadratic hr ok (by omega) (by rw [size]; decide)
+
+example {n r : ℕ} {S : Finset ℕ} (hr : 0 < r)
+    (ok : S ⊆ Finset.Icc 1 n) (size : S.card = 20) : External.FaceDetection n r S 61 :=
+  External.boundary_quadratic hr ok (by omega) (by rw [size]; decide)
+
 #print axioms External.Chord.WindowWitness.short_rank
 #print axioms External.Chord.joint_of_short_rank
 -- The first odd case beyond the previous bound has seven marks and rank ten.
