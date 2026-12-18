@@ -5,15 +5,13 @@ Created: 2026-12-18 23:13:11 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Frobenius.FaithfulOrbit
+public import CatLib.FusionCategory.Frobenius.RankThreeStage
 public import CatLib.FusionCategory.Frobenius.TwistTranslation
 
 /-! # Divisibility with at most two labels in excess of the orbit count
 
-An adjoint stage of rank at most two suffices for every orbit. At
-rank three it suffices for its own labels by the categorical rank-three
-theorem. With at most two labels in excess of the number of orbits,
-the remaining orbits are then singletons.
+The unit orbit bounds the stage rank. Repetitions on disjoint orbits
+give additional lower bounds on the ambient rank.
 -/
 
 @[expose] public section
@@ -52,39 +50,6 @@ theorem disjoint_terminal {n : ℕ} (stable : Stable C n)
   rw [← degree_of_terminal stable hi,degree_of_terminal stable hu]
   exact (γ).degree_unit
 
-theorem unit_piece (n : ℕ) :
-    piece C n (fusionUnitClass ℂ) = (B).upperCentralSeries n := by
-  have e : (B).basis (fusionUnitClass ℂ) = 1 := fusionClassBasis_unit ℂ
-  ext i
-  constructor
-  · rintro ⟨j,hj,occ⟩
-    exact ((B).occurs_unit_right e j i).mp occ ▸ hj
-  exact fun hi => ⟨i,hi,((B).occurs_unit_right e i i).mpr rfl⟩
-
-theorem of_small_unit_piece {n : ℕ}
-    (small : (Finset.univ.filter (· ∈ piece C n (fusionUnitClass ℂ))).card ≤ 3)
-    (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
-    (inside : x ∈ piece C n (fusionUnitClass ℂ)) :
-    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) := by
-  rw [unit_piece] at small inside
-  let S := Local.generated x.rep
-  let E := ClosedSimpleClasses.generated ℂ ((B).upperCentralSeries n)
-  have le : S ≤ E := (Local.generated_le_iff E _).mpr
-    ((E.simple_rep x).mpr (BasedRingData.Generated.of_mem inside))
-  apply of_generated_simple s x.rep
-  intro _ i _
-  let A := Finset.univ.filter (· ∈ (B).upperCentralSeries n)
-  let f : SimpleClass S.Category → ↥A := fun j =>
-    ⟨(S.simpleEquiv j).1,Finset.mem_filter.mpr ⟨Finset.mem_univ _,
-      (B).generated_subset (closed_stage (B) n) (Set.Subset.refl _) (le (S.simpleEquiv j).2)⟩⟩
-  have inj : Function.Injective f := fun _ _ eq =>
-    S.simpleEquiv.injective (Subtype.ext (congrArg (fun j : ↥A => j.val) eq))
-  have card : Fintype.card (SimpleClass S.Category) ≤ 3 := by
-    apply (Fintype.card_le_of_injective f inj).trans
-    rw [Fintype.card_coe]
-    exact small
-  exact divisibility_of_rank_le_three card _ i.rep _
-
 /-- Count distinct label sets, with no need to choose representatives. -/
 def orbitCount (C : Type*) [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
     (n : ℕ) : ℕ := (Finset.univ.image (piece C n)).card
@@ -96,18 +61,18 @@ theorem piece_eq_iff (n : ℕ) (i j : I) : piece C n i = piece C n j ↔ i ∈ p
     exact self_mem (B) (fusionBasedRingData_isFusion ℂ).2 (closed_stage (B) n) i
   exact orbit_eq (B) (closed_stage (B) n)
 
-/-- If three labels are already accounted for by the unit orbit, any
-additional repetition outside it would exceed the available rank. -/
-theorem excess_two {n : ℕ} (bound : Fintype.card I ≤ orbitCount C n + 2) :
-    let U := Finset.univ.filter (· ∈ piece C n (fusionUnitClass ℂ))
-    U.card ≤ 3 ∧ (3 ≤ U.card → Set.InjOn (piece C n) (↑Uᶜ : Set I)) := by
-  intro U
+/-- Every repetition outside a chosen subset of the unit orbit costs
+another label in excess of the orbit count. -/
+theorem excess_bound {n k : ℕ} {U : Finset I}
+    (mem : ∀ i ∈ U, i ∈ piece C n (fusionUnitClass ℂ))
+    (bound : Fintype.card I ≤ orbitCount C n + k) :
+    U.card ≤ k+1 ∧ (k+1 ≤ U.card → Set.InjOn (piece C n) (↑Uᶜ : Set I)) := by
   let T := Uᶜ.image (piece C n)
   have sub : Finset.univ.image (piece C n) ⊆ insert (piece C n (fusionUnitClass ℂ)) T := by
     intro a ha
     obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp ha
     by_cases h : i ∈ U
-    · exact Finset.mem_insert.mpr (Or.inl ((piece_eq_iff _ _ _).mpr (Finset.mem_filter.mp h).2))
+    · exact Finset.mem_insert.mpr (Or.inl ((piece_eq_iff _ _ _).mpr (mem i h)))
     exact Finset.mem_insert.mpr (Or.inr (Finset.mem_image.mpr ⟨i,Finset.mem_compl.mpr h,rfl⟩))
   have a : orbitCount C n ≤ T.card + 1 :=
     (Finset.card_le_card sub).trans (Finset.card_insert_le _ _)
@@ -117,38 +82,83 @@ theorem excess_two {n : ℕ} (bound : Fintype.card I ≤ orbitCount C n + 2) :
   change T.card = Uᶜ.card
   omega
 
+/-- If three labels are already accounted for by the unit orbit, any
+additional repetition outside it would exceed the available rank. -/
+theorem excess_two {n : ℕ} (bound : Fintype.card I ≤ orbitCount C n + 2) :
+    let U := Finset.univ.filter (· ∈ piece C n (fusionUnitClass ℂ))
+    U.card ≤ 3 ∧ (3 ≤ U.card → Set.InjOn (piece C n) (↑Uᶜ : Set I)) :=
+  excess_bound (fun _ h => (Finset.mem_filter.mp h).2) bound
+
+theorem divisibility_of_stage_le_two {n : ℕ}
+    (low : (Finset.univ.filter (· ∈ piece C n (fusionUnitClass ℂ))).card ≤ 2) :
+    Divisibility C := by
+  let U := Finset.univ.filter (· ∈ piece C n (fusionUnitClass ℂ))
+  have mem (i : I) : i ∈ U ↔ i ∈ (B).upperCentralSeries n := by simp [U,unit_piece]
+  change U.card ≤ 2 at low
+  apply divisibility_of_small_stage (n := n)
+  have unit : fusionUnitClass ℂ ∈ U := (mem _).mpr ((closed_stage (B) n).unit
+    (by rw [← show (B).basis (fusionUnitClass ℂ) = 1 from fusionClassBasis_unit ℂ]; simp))
+  have card : (U.erase (fusionUnitClass ℂ)).card ≤ 1 := by
+    rw [Finset.card_erase_of_mem unit]; omega
+  intro a ha b hb na nb
+  exact Finset.card_le_one.mp card a (Finset.mem_erase.mpr ⟨na,(mem a).mpr ha⟩)
+    b (Finset.mem_erase.mpr ⟨nb,(mem b).mpr hb⟩)
+
+theorem terminal_subset {n : ℕ} (hn : Stable C n) (m : ℕ) (x : I) :
+    piece C n x ⊆ piece C m x := by
+  have le : (B).upperCentralSeries n ⊆ (B).upperCentralSeries m := by
+    induction m with
+    | zero => exact Set.subset_univ _
+    | succ m ih =>
+      unfold Stable at hn
+      rw [← hn]
+      apply (B).generated_subset (closed_stage (B) (m+1))
+      rintro j ⟨i,hi,h⟩
+      exact BasedRingData.Generated.of_mem ⟨i,ih hi,h⟩
+  rintro i ⟨a,ha,h⟩
+  exact ⟨a,le ha,h⟩
+
+/-- In degree two, repetition on the generator orbit contributes to the
+excess at every stage, even before the orbits have stopped splitting. -/
+theorem terminal_excess {n : ℕ} (hn : Stable C n) (x : I) (gen : IsTensorGenerator x.rep)
+    (two : Nat.card (fusionUniversalGradingGroup ℂ C) = 2)
+    (large : 4 ≤ (Finset.univ.filter (· ∈ piece C n (fusionUnitClass ℂ))).card)
+    {y : I} (hy : y ∈ piece C n x) (ne : y ≠ x) (m : ℕ) :
+    orbitCount C m + 4 ≤ Fintype.card I := by
+  by_contra! low
+  let U := Finset.univ.filter (· ∈ piece C n (fusionUnitClass ℂ))
+  have outside {j} (h : j ∈ piece C n x) : j ∈ Uᶜ :=
+    Finset.mem_compl.mpr fun hu => Set.disjoint_left.mp (disjoint_terminal hn x gen two) h
+      (Finset.mem_filter.mp hu).2
+  have inj := (excess_bound (n := m) (k := 3) (U := U)
+    (fun i hi => terminal_subset hn m _ (Finset.mem_filter.mp hi).2) (by omega)).2 large
+  have hx := (piece_eq_iff n x x).mp rfl
+  exact ne (inj (outside hy) (outside hx) ((piece_eq_iff m y x).mpr (terminal_subset hn m x hy)))
+
+end Tower
+
+/-- Theorem 1.1 for arbitrary ambient rank if any adjoint stage has rank at most three. -/
+theorem divisibility_of_stage_le_three {n : ℕ}
+    (small : (Finset.univ.filter (· ∈ piece C n (fusionUnitClass ℂ))).card ≤ 3) :
+    Divisibility C := by
+  rcases small.eq_or_lt with eq | lt
+  · exact divisibility_of_rank_three_stage eq
+  exact divisibility_of_stage_le_two (n := n) (by omega)
+
+namespace Tower
+
+theorem of_small_unit_piece {n : ℕ}
+    (small : (Finset.univ.filter (· ∈ piece C n (fusionUnitClass ℂ))).card ≤ 3)
+    (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
+    (_inside : x ∈ piece C n (fusionUnitClass ℂ)) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) := by
+  exact divisibility_of_stage_le_three small s x.rep (s x)
+
 end Tower
 
 theorem divisibility_of_orbit_excess {n : ℕ}
     (bound : Fintype.card I ≤ orbitCount C n + 2) : Divisibility C := by
-  let U := Finset.univ.filter (· ∈ piece C n (fusionUnitClass ℂ))
-  have mem (i : I) : i ∈ U ↔ i ∈ (B).upperCentralSeries n := by simp [U,unit_piece]
-  obtain ⟨small,inj⟩ := excess_two bound
-  by_cases low : U.card ≤ 2
-  · apply divisibility_of_small_stage (n := n)
-    have unit : fusionUnitClass ℂ ∈ U := (mem _).mpr ((closed_stage (B) n).unit
-      (by rw [← show (B).basis (fusionUnitClass ℂ) = 1 from fusionClassBasis_unit ℂ]; simp))
-    have card : (U.erase (fusionUnitClass ℂ)).card ≤ 1 := by
-      rw [Finset.card_erase_of_mem unit]; omega
-    intro a ha b hb na nb
-    exact Finset.card_le_one.mp card a (Finset.mem_erase.mpr ⟨na,(mem a).mpr ha⟩)
-      b (Finset.mem_erase.mpr ⟨nb,(mem b).mpr hb⟩)
-  intro s X _ u
-  let x := SimpleClass.of X
-  rw [← squaredNormOfIso_congr ℂ (SimpleClass.repOfIso X) (s x) u]
-  by_cases hx : x ∈ U
-  · exact of_small_unit_piece small s x (Finset.mem_filter.mp hx).2
-  apply of_multiple s
-  apply integer_multiple s (n := n)
-  intro y hy
-  have eq := (piece_eq_iff n y x).mpr hy
-  have out : y ∉ U := by
-    intro h
-    apply hx
-    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(piece_eq_iff _ _ _).mp
-      (eq.symm.trans ((piece_eq_iff _ _ _).mpr (Finset.mem_filter.mp h).2))⟩
-  have e : y = x := inj (Nat.lt_of_not_ge low) (Finset.mem_compl.mpr out) (Finset.mem_compl.mpr hx) eq
-  rw [e]
+  exact divisibility_of_stage_le_three (n := n) (excess_two bound).1
 
 theorem Tower.grading_le_orbits {n : ℕ} (stable : Stable C n) :
     Nat.card (fusionUniversalGradingGroup ℂ C) ≤ orbitCount C n := by

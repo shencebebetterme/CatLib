@@ -76,7 +76,7 @@ private theorem rankThreeQuotient (a : Model) (d : Fin 3 → ℂ)
 
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
 
-private theorem listed (hr : Fintype.card (SimpleClass C) = 3) :
+theorem rankThreePresentation (hr : Fintype.card (SimpleClass C) = 3) :
     ∃ (a : Model) (e : Fin 3 ≃ SimpleClass C), categoryTable ℂ e = table a := by
   let l := (Fintype.equivFinOfCardEq hr).symm
   let f := (Equiv.swap 0 (l.symm (fusionUnitClass ℂ))).trans l
@@ -89,7 +89,7 @@ private theorem listed (hr : Fintype.card (SimpleClass C) = 3) :
 /-- Rank three requires neither a braiding nor pseudo-unitarity. -/
 theorem divisibility_of_rank_three (hr : Fintype.card (SimpleClass C) = 3) :
     Divisibility C := by
-  obtain ⟨a,e,he⟩ := listed hr
+  obtain ⟨a,e,he⟩ := rankThreePresentation hr
   obtain ⟨p,hp⟩ := category_admits_spherical hr
   apply (divisibility_iff_spherical p hp).mpr
   intro X _
@@ -111,7 +111,7 @@ theorem divisibility_of_rank_three (hr : Fintype.card (SimpleClass C) = 3) :
 theorem Tower.Obstruction.excluded (e : Fin 3 ≃ SimpleClass C) :
     categoryTable ℂ e ≠ Tower.Obstruction.table := by
   intro h
-  obtain ⟨a,f,hf⟩ := listed (C := C) (by simpa using (Fintype.card_congr e).symm)
+  obtain ⟨a,f,hf⟩ := rankThreePresentation (C := C) (by simpa using (Fintype.card_congr e).symm)
   have iso : Tower.Obstruction.table.Isomorphic (RankThree.table a) := by
     rw [← h,← hf]
     exact ⟨e.trans f.symm,fun i j k => by simp [categoryTable]⟩

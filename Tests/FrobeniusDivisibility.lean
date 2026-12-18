@@ -20,6 +20,12 @@ example [Fintype (SimpleClass C)] (rank : Fintype.card (SimpleClass C) = 3) :
     Palcoux.Intrinsic C :=
   Palcoux.intrinsic_iff.mpr (divisibility_of_rank_three rank)
 
+open scoped Classical in
+example [Fintype (SimpleClass C)] {n : ℕ}
+    (rank : (Finset.univ.filter (· ∈ Tower.piece C n (fusionUnitClass ℂ))).card ≤ 3) :
+    Palcoux.Intrinsic C :=
+  Palcoux.intrinsic_iff.mpr (divisibility_of_stage_le_three rank)
+
 example : GeneratorTest ↔ Palcoux.Theorem11 := generator_test_iff
 
 example : CenterGeneratorTest ↔ Palcoux.Theorem11 := center_generator_test_iff
@@ -1552,6 +1558,12 @@ end
 #print axioms Tower.Obstruction.failure_complex
 #print axioms Tower.Obstruction.excluded
 #print axioms divisibility_of_rank_three
+#print axioms Tower.Perron.partial_mass
+#print axioms Tower.Perron.of_partial_dimension
+#print axioms Tower.Perron.rankThreeArithmetic
+#print axioms Tower.Perron.rankThreeConjugate
+#print axioms divisibility_of_stage_le_three
+#print axioms Tower.terminal_excess
 #print axioms Palcoux.theorem11_intrinsic
 #print axioms Palcoux.theorem11_of_configuration_covers
 #print axioms integral_basis_at_place
