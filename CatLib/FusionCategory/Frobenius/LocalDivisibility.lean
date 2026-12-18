@@ -54,9 +54,9 @@ theorem local_divisibility (J : M) [Simple J] {H : C}
   let : Nonempty (SimpleClass P.FullSubcategory) := ⟨SimpleClass.of (base E.Category J)⟩
   have ind := orbitIndecomposable E.Category ss J
   obtain ⟨t,⟨ht,nt⟩,_⟩ := existsUnique_moduleFPDimension ℂ ind sem
-  have f := proposition10_1 E hd irr ss norm J a t ht nt
+  have f := lemma10_1 E hd irr ss norm J a t ht nt
   have h := strong P.FullSubcategory ind sem t ht nt (base E.Category J)
-  rw [f.at_base.mp ((generated_le_iff E H).mpr mem)] at h
+  rw [f.mp ((generated_le_iff E H).mpr mem)] at h
   exact h
 
 include hd irr ss norm in

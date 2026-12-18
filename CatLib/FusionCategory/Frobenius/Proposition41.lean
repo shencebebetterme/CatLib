@@ -45,6 +45,13 @@ theorem highPure_iff : HighPure ↔ Proposition41 := by
     exact high_pure_iff.mp (h C r hr)
   · exact fun h C _ _ _ _ r hr => high_pure_iff.mpr (h C r hr)
 
+/-- The direct route in v4 §8.2. The contractive diagonal gives the
+spherical quotient at each place, before any power bounds are formed. -/
+theorem divisibility_of_proposition41 (h : Proposition41)
+    (C : Type*) [Category* C] [FusionCategory ℂ C] : Divisibility C :=
+  RecoupledCenter.character_divisibility
+    (RecoupledCenter.characters_of_modular (proposition41_iff.mp h)) C
+
 theorem central_bounds_of_proposition41 (h : Proposition41) : AllCentralBounds :=
   RecoupledCenter.character_bounds (RecoupledCenter.characters_of_modular (proposition41_iff.mp h))
 
