@@ -5,7 +5,7 @@ Created: 2026-12-16 02:27:45 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Frobenius.FiniteCharacter
+public import CatLib.FusionCategory.Frobenius.OrbitReduction
 
 /-! # A common prime in the fusion and central restriction equations
 
@@ -61,6 +61,7 @@ def Protected (V : Set I) (l : ℕ) (r : I → ℤ) : Prop :=
 
 structure Test (V : Set I) (l : ℕ) : Prop where
   prime : l.Prime
+  shared : Shared V l
   unit : fusionUnitClass ℂ ∈ V
   dual : ∀ i, fusionDualClass ℂ i ∈ V ↔ i ∈ V
   singles : ∀ i ∈ V, Protected V l (single i)
@@ -114,7 +115,7 @@ theorem vanish {r : I → ℤ} (hr : Relation {i | w i ≠ 0} r) : value w r = 0
     rw [ih,zero_mul]
 
 theorem common_prime : ∃ l, Test {i | w i ≠ 0} l := by
-  obtain ⟨l,prime,_,units⟩ := Residue.residue_prime h.global h.socle
+  obtain ⟨l,prime,van,units⟩ := Residue.residue_prime h.global h.socle
   have keep (r : I → ℤ) (nz : value w r ≠ 0) : Protected {i | w i ≠ 0} l r := by
     intro m hm
     by_contra miss
@@ -123,7 +124,7 @@ theorem common_prime : ∃ l, Test {i | w i ≠ 0} l := by
     exact nz ((units m miss).mul_right_eq_zero.mp z)
   have one : (1 : R) ≠ 0 := fun e => h.global (by
     simpa only [one_mul,zero_mul] using congrArg (fun z => z * ∑ i, w i ^ 2) e)
-  refine ⟨l,prime,h.unit.trans_ne one,fun i => by simp [h.dual],
+  refine ⟨l,prime,shared h prime van,h.unit.trans_ne one,fun i => by simp [h.dual],
     fun i hi => keep _ (by rw [value_single]; exact hi),?_,?_,?_,?_⟩
   · intro b
     apply keep

@@ -92,6 +92,14 @@ For the [integer test](../../CatLib/FusionCategory/Frobenius/PrimeSupport.lean),
 
 A [determinant criterion](../../CatLib/FusionCategory/Frobenius/OrbitMinors.lean) uses only ordinary fusion multiplicities. Choose a square matrix whose rows are products $a_i x$ and whose columns include every possible output except possibly $x$. The columns must also cover a positive-stage orbit apart from $x$. If its determinant divides $m|U(\mathcal C)|$, then $\ell$ divides $m$. Thus two such matrices with coprime multipliers prove the quotient integral. Their sizes, stages and orbits may differ. Excluding all joint obstructions is still open.
 
+### Comparing nonconstant orbits
+
+Let $R,w,\bar D,V,\ell$ be as above. The [residue field](../../CatLib/FusionCategory/Frobenius/OrbitReduction.lean) $K=R/\operatorname{Ann}(\bar D)$ has characteristic $\ell$, since elements outside the annihilator are units. The character $\chi$ obtained from $w$ in $K$ can vanish on an entire orbit $O$. To recover a nonzero vector, first scale the entries of $w$ on $O$ into $R\bar D$. Start by scaling one nonzero entry to $\bar D$. Whenever another scaled entry lies outside $R\bar D$, multiply the entire vector by a factor sending that entry to $\bar D$. All previously processed entries stay in the ideal. In the end write each entry as $c_i\bar D$ and take the class of $c_i$ in $K$.
+
+Extending by zero gives a nonzero vector $v$ supported on $O\cap V$ and satisfying $N_a v=\chi(a)v$ for all simples $a$ of the acting stage, where $(N_a)_{ij}=N_{ai}^j$. This works simultaneously at all positive stages. If $O\cap V=\{y\}$, every other orbit must admit the same simultaneous eigenvalues $N_{ay}^y\bmod\ell$.
+
+For two orbits and any common actor, the [difference of the two actions](../../CatLib/FusionCategory/Frobenius/OrbitMatching.lean) $N_a\otimes I-I\otimes N_a$ kills the tensor of the two vectors. Use columns covering the product of the two surviving sets. Every square determinant using these columns and rows of the differences is divisible by $\ell$, even when the actor varies by row. One may simply delete pairs containing the target label. Two coprime determinants settle that label, and one may also combine this test with the preceding single-orbit test. The outstanding issue is to exclude common characters in all realizable cases.
+
 ### The four-twist case without a weak-integrality hypothesis
 
 A [one-dimensional character](../../CatLib/FusionCategory/Frobenius/LocalTwistField.lean) $\chi$ gives a twist-one constituent of induction of the unit. The generalized indicator at this constituent computes the twist moments with weights $\overline{B_{bi}\chi(Fb)/f_\chi}$, where $F$ is the forgetful functor and $f_\chi$ the formal codegree. If all twists above $i$ are $n$-th roots, the degree-$n$ trace is $\overline{\chi(i)}$. In particular, if $i$ generates, all Frobenius–Perron dimensions lie in $\mathbb Q(\zeta_n)$. For $n=3,4,6$ this forces integrality.

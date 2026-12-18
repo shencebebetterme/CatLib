@@ -39,7 +39,7 @@ public import CatLib.FusionCategory.Frobenius.OrderedTests
 public import CatLib.FusionCategory.Frobenius.ParityResults
 public import CatLib.FusionCategory.Frobenius.PeriodMatch
 public import CatLib.FusionCategory.Frobenius.PerturbationMoments
-public import CatLib.FusionCategory.Frobenius.OrbitMinors
+public import CatLib.FusionCategory.Frobenius.OrbitMatching
 public import CatLib.FusionCategory.Frobenius.ReflectionModel
 public import CatLib.FusionCategory.Frobenius.RemainingCenters
 public import CatLib.FusionCategory.Frobenius.PairedGram
@@ -101,6 +101,9 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   `Frobenius.divisibility_of_prime_support` tests ordinary fusion rules
   and central rows. `Tower.of_coprime_minors` permits combining determinants
   from different orbits to settle the quotient of a single simple.
+  `Tower.PrimeOrbit.Test.eigenvector` gives a common residue character
+  on every orbit. `Tower.of_coprime_certificates` also allows determinants
+  comparing two actions after deletion of the target label.
 * `Frobenius.degree_two_generator_test_iff` permits assuming the grading
   has order two, every stage has rank at least four, and the ambient
   rank is at least six and exceeds every orbit count by at least four.

@@ -54,6 +54,13 @@ example [Fintype (SimpleClass C)] (p : PivotalStructure C) (hs : p.IsSpherical)
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
   Tower.of_coprime_minors p hs s x ha hb cop
 
+example [Fintype (SimpleClass C)] (p : PivotalStructure C) (hs : p.IsSpherical)
+    (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep) (x : SimpleClass C)
+    {a b : ℤ} (ha : Tower.PrimeOrbit.MatchingMinor x a) (hb : Tower.PrimeOrbit.Minor x b)
+    (cop : IsCoprime a b) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
+  Tower.of_coprime_certificates p hs s x (.inr ha) (.inl hb) cop
+
 example : DegreeTwoGeneratorTest ↔ Palcoux.Theorem11 := degree_two_generator_test_iff
 
 example (test : DegreeTwoGeneratorTest) : Palcoux.Intrinsic C :=
@@ -1591,6 +1598,11 @@ end
 #print axioms divisibility_of_prime_support
 #print axioms Tower.PrimeOrbit.Test.minor
 #print axioms Tower.of_coprime_minors
+#print axioms Tower.PrimeOrbit.shared
+#print axioms Tower.PrimeOrbit.Test.eigenvector
+#print axioms Tower.PrimeOrbit.Test.matching
+#print axioms Tower.PrimeOrbit.Test.shifted
+#print axioms Tower.of_coprime_certificates
 #print axioms Palcoux.theorem11_intrinsic
 #print axioms Palcoux.theorem11_of_configuration_covers
 #print axioms integral_basis_at_place
