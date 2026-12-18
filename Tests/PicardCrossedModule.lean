@@ -3,6 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-18 03:52:32 +08:00
 -/
+import CatLib.FusionCategory.Pointed.MonoidalBoundary
 import CatLib.GroupTheory.SymmetricPicard
 import CatLib.Models.GradedVec.Twist.PointedCrossedModule
 import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.BoundaryUniqueness
@@ -144,3 +145,10 @@ open CatLib PointedPicard
 #print axioms DavydovNikshych.faithful
 #print axioms DavydovNikshych.no_isomorphism
 #print axioms DavydovNikshych.counterexample
+
+-- Equation (23) on the entire module category.
+#print axioms FusionCenter.InductionComparison.comparison_braided
+#print axioms FusionCenter.InductionComparison.exists_boundary
+#print axioms DualModuleCategory.induction_boundary
+#print axioms AbelianThreeCocycle.monoidal_boundary_iff
+#print axioms AbelianThreeCocycle.induction_restriction

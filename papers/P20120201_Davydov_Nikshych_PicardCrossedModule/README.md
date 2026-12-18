@@ -44,4 +44,10 @@ The issue is the inference from $f b(G)⊆R$ to $f(G^*)⊆R$ near the end of the
 
 [InductionBoundary](../../CatLib/FusionCategory/Pointed/InductionBoundary.lean) proves that $α^+(x)$ and $α^-(y)$ are isomorphic module endofunctors exactly when $y=∂(M)(x)$. For uniqueness one needs the condition in **Remark 5.7**, tested on every $x$ in the ambient group. [BoundaryUniqueness](BoundaryUniqueness.lean) checks that the three conditions in [Corollary 5.6](https://msp.org/ant/2013/7-6/ant-v7-n6-p04-p.pdf#page=31) alone admit two solutions on the hyperbolic plane over $C_2$. Take the diagonal subgroup. Both the identity and coordinate swap fix it pointwise and act trivially on the quotient. The full boundary formula selects the swap.
 
-The comparison with the relative tensor product law on module classes, the monoidal comparison in (23) beyond simple labels, and the general finite tensor category theorems remain open.
+## The monoidal comparison in (23)
+
+[InductionComparison](../../CatLib/FusionCategory/Center/InductionComparison.lean) proves that when the two inductions are equivalences, the comparison is braided. The proof uses naturality of the half-braidings and mutual centralization of the positive and negative sections. [InductionBoundary](../../CatLib/TensorCategory/Module/InductionBoundary.lean) applies this to module categories without any pointedness assumption. It constructs a linear braided autoequivalence $T$, unique up to monoidal natural isomorphism, satisfying $α^+ ≅ α^- ∘ T$ as tensor functors.
+
+[MonoidalBoundary](../../CatLib/FusionCategory/Pointed/MonoidalBoundary.lean) identifies this class for every invertible subgroup model. Theorem `monoidal_boundary_iff` computes the orthogonal transformation from the pairing. Theorem `induction_restriction` identifies it with restriction to the negative section under the stabilizer bijection. Both results concern all objects and include the tensor constraints.
+
+The relative tensor product comparison on module classes and the general finite tensor category isomorphism theorems remain open.

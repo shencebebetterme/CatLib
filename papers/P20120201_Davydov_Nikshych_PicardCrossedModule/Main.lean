@@ -5,6 +5,7 @@ Created: 2026-12-18 03:52:30 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Pointed.MonoidalBoundary
 public import CatLib.GroupTheory.SymmetricPicard
 public import CatLib.Models.GradedVec.Twist.PointedCrossedModule
 public import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.BoundaryUniqueness
@@ -149,3 +150,10 @@ open CatLib PointedPicard
 #check DavydovNikshych.faithful
 #check DavydovNikshych.no_isomorphism
 #check DavydovNikshych.counterexample
+
+-- Equation (23) on the entire module category.
+#check FusionCenter.InductionComparison.comparison_braided
+#check FusionCenter.InductionComparison.exists_boundary
+#check DualModuleCategory.induction_boundary
+#check AbelianThreeCocycle.monoidal_boundary_iff
+#check AbelianThreeCocycle.induction_restriction
