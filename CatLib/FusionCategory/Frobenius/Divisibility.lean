@@ -81,6 +81,9 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   generators with at least four twists and universal grading of order
   one or two. For a non-self-dual label the equivariant Deligne square
   realizes the square of its quotient exactly.
+  For four twists, `Tower.four_test_of_failure` restricts the order of
+  their negative product. `Tower.FourTest.product` forces their product
+  to equal minus one in the weakly integral case.
 * `Frobenius.divisibility_of_exceptional_traces` reduces the general case
   to a single central generator at finitely many places per spherical
   category and pivot.

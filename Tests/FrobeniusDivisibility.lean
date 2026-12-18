@@ -1508,6 +1508,10 @@ end
 #print axioms DeligneExchange.norm_induction
 #print axioms DeligneExchange.realize_square
 #print axioms selfDual_spherical_test_iff
+#print axioms Tower.four_twist_order
+#print axioms Tower.four_test_of_failure
+#print axioms Tower.half_global_of_selfDual
+#print axioms Tower.FourTest.product
 #print axioms selfDual_generator_test_iff
 #print axioms divisibility_of_stable_orbits
 #print axioms boundedDiagonal_of_nilpotent
