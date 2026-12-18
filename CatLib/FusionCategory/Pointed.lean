@@ -11,6 +11,8 @@ public import CatLib.FusionCategory.Pointed.ConjugateAlgebra
 public import CatLib.FusionCategory.Pointed.StabilizerMultiplier
 public import CatLib.FusionCategory.Pointed.SubgroupModules
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
+public import CatLib.FusionCategory.Pointed.BraidImage
+public import CatLib.Models.GradedVec.Twist.Braid.Trivial
 public import CatLib.FusionCategory.Pointed.TwistedDoubleModules
 public import CatLib.FusionCategory.Pointed.TwistRigidity
 public import CatLib.FusionCategory.Pointed.MoritaCriterion
