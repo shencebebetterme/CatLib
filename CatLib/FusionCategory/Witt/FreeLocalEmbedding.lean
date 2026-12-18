@@ -152,9 +152,10 @@ theorem freeOnGenerator_bijective (X Y : C) :
   apply freeOnGenerator_bijective_of_finrank k F A ff X Y conn
   rw [freeOn_hom_finrank k F A central ff nd X Y, conn, Nat.one_mul]
 
-/-- Free local induction remains fully faithful on a nondegenerate braided
-subcategory centralizing a connected commutative algebra. -/
-def freeOnFullyFaithful : (freeOn F A central).FullyFaithful := by
+/-- A full embedding into the centralizer of the algebra remains full
+after induction if free generators have the original Hom dimensions. -/
+def freeOnFullyFaithfulOfFinrank
+    (dim : ∀ X Y, Module.finrank k (F.obj X ⟶ F.obj Y ⊗ A) = Module.finrank k (X ⟶ Y)) : (freeOn F A central).FullyFaithful := by
   let H := freeOn F A central
   let T := rightModuleMonad A
   let e (X Y : C) : (H.obj X ⟶ H.obj Y) ≃ (F.obj X ⟶ T.obj (F.obj Y)) :=
@@ -165,11 +166,17 @@ def freeOnFullyFaithful : (freeOn F A central).FullyFaithful := by
     simp only [Monad.adj, Adjunction.mkOfHomEquiv_homEquiv, Equiv.coe_fn_mk]
     exact (T.η.naturality (F.map f)).symm
   let i (X Y : C) := Equiv.ofBijective (freeOnGenerator k F A X Y)
-    (freeOnGenerator_bijective k F A central ff nd conn X Y)
+    (freeOnGenerator_bijective_of_finrank k F A ff X Y conn (dim X Y))
   exact {
     preimage := fun {X Y} f => (i X Y).symm (e X Y f)
     map_preimage := fun {X Y} f => (e X Y).injective ((fac _).trans ((i X Y).apply_symm_apply _))
     preimage_map := fun {X Y} f => by rw [fac]; exact (i X Y).symm_apply_apply f }
+
+/-- Free local induction remains fully faithful on a nondegenerate braided
+subcategory centralizing a connected commutative algebra. -/
+def freeOnFullyFaithful : (freeOn F A central).FullyFaithful :=
+  freeOnFullyFaithfulOfFinrank k F A central ff conn fun X Y => by
+    rw [freeOn_hom_finrank k F A central ff nd X Y, conn, Nat.one_mul]
 
 end LocalModules
 end CatLib

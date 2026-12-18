@@ -78,15 +78,10 @@ theorem tensor_square (hf : IsFermion f) (hg : IsFermion g) :
     ⟨tensorμ f g f g, tensorδ f g f g, tensorμ_tensorδ _ _ _ _, tensorδ_tensorμ _ _ _ _⟩
   exact ⟨s ≪≫ asIso (e.hom ⊗ₘ d.hom) ≪≫ λ_ _⟩
 
-theorem centralizes_algebra (hf : IsFermion f) (h : Centralizes f g) :
-    Centralizes f ((𝟙_ C) ⊞ (f ⊗ g)) := by
-  have s : Centralizes f f := by
-    change (β_ f f).hom ≫ (β_ f f).hom = _
-    simp [hf.crossing]
-  have b := (s.tensor_left h.symm).symm
+theorem centralizes_sum {W : C} (b : Centralizes f W) :
+    Centralizes f ((𝟙_ C) ⊞ W) := by
   have u := (Centralizes.unit_left f).symm
   let V := 𝟙_ C
-  let W := f ⊗ g
   have total := (congrArg (tensorLeft f).map (biprod.total (X := V) (Y := W))).trans
     ((tensorLeft f).map_id _)
   simp only [Functor.map_add, Functor.map_comp] at total
@@ -99,6 +94,14 @@ theorem centralizes_algebra (hf : IsFermion f) (h : Centralizes f g) :
   simp only [Preadditive.add_comp, Category.assoc, ← doubleBraiding_naturality_right, b, u,
     Category.id_comp]
   exact total
+
+theorem centralizes_algebra (hf : IsFermion f) (h : Centralizes f g) :
+    Centralizes f ((𝟙_ C) ⊞ (f ⊗ g)) := by
+  have s : Centralizes f f := by
+    change (β_ f f).hom ≫ (β_ f f).hom = _
+    simp [hf.crossing]
+  have b := (s.tensor_left h.symm).symm
+  exact centralizes_sum b
 
 end IsFermion
 
