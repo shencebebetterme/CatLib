@@ -164,6 +164,9 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   rational span is the degree of the global FP dimension at every
   positive stage. One orbit of size below twice that degree suffices
   for FP equivalence by `Tower.OrbitDegree.iff_fp_of_below_double`.
+  The signed trace projection forces the same prime to divide a
+  coefficient denominator of every monic polynomial annihilating
+  a missing squared norm on a full orbit (nonzero constant term).
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections

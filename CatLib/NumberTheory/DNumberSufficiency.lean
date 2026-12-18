@@ -22,9 +22,9 @@ namespace CatLib
 open Polynomial
 open scoped Polynomial
 
-private theorem integral_unit_of_monic_root {Q : ℂ[X]} (mon : Q.Monic) (one : Q.coeff 0 = 1)
+private theorem integral_factors_of_monic_root {Q : ℂ[X]} (mon : Q.Monic)
     (coeff : ∀ k, IsIntegral ℤ (Q.coeff k)) {x : ℂ} (root : Q.eval x = 0) :
-    IsIntegral ℤ x ∧ IsIntegral ℤ x⁻¹ := by
+    IsIntegral ℤ x ∧ ∃ y : ℂ, IsIntegral ℤ y ∧ x * y = Q.coeff 0 := by
   let A := integralClosure ℤ ℂ
   let f : A →+* ℂ := algebraMap A ℂ
   have lifts : Q ∈ Polynomial.lifts f := (lifts_iff_coeff_lifts Q).mpr (fun k => ⟨⟨_,coeff k⟩,rfl⟩)
@@ -32,19 +32,58 @@ private theorem integral_unit_of_monic_root {Q : ℂ[X]} (mon : Q.Monic) (one : 
   have hx : aeval x q = 0 := by rw [aeval_def,eval₂_eq_eval_map]; change (q.map f).eval x = 0; rwa [hq]
   have integral : IsIntegral ℤ x := isIntegral_trans (A := A) x ⟨q,monic,hx⟩
   let y : A := ⟨x,integral⟩
-  have constant : q.coeff 0 = 1 := by
-    apply Subtype.ext
-    exact (coeff_map f 0).symm.trans ((congrArg (fun p : ℂ[X] => p.coeff 0) hq).trans one)
   have ey : q.eval y = 0 := by
     apply Subtype.ext
     change f (q.eval y) = 0
     rw [← eval_map_apply,hq]
     exact root
   have id := congrArg (eval y) (X_mul_divX_add q)
-  simp only [eval_add,eval_mul,eval_X,eval_C,constant,ey] at id
+  simp only [eval_add,eval_mul,eval_X,eval_C,ey] at id
   let u : A := -q.divX.eval y
-  have inv : x * (u : ℂ) = 1 := congrArg f (show y*u = 1 by dsimp [u]; linear_combination -id)
-  exact ⟨integral,(inv_eq_of_mul_eq_one_right inv) ▸ u.property⟩
+  have inv : y*u = q.coeff 0 := by dsimp [u]; linear_combination -id
+  refine ⟨integral,u,u.property,?_⟩
+  exact (congrArg f inv).trans
+    ((coeff_map f 0).symm.trans (congrArg (fun p : ℂ[X] => p.coeff 0) hq))
+
+/-- After scaling by m divided by an e-th root of the constant term,
+each root is integral and divides the scaled constant term. -/
+theorem scaled_factors_of_coeff_dvd {g : ℤ[X]} (mon : g.Monic)
+    (nonzero : g.coeff 0 ≠ 0) {e : ℕ} (pos : 0 < e) (m : ℤ)
+    (dvd : ∀ i ≤ g.natDegree, g.coeff 0 ^ i ∣ (m ^ i * g.coeff (g.natDegree-i)) ^ e) :
+    ∃ t : ℂ, t ^ e = (g.coeff 0 : ℂ) ∧ t ≠ 0 ∧
+      ∀ z : ℂ, aeval z g = 0 → IsIntegral ℤ ((m : ℂ) / t * z) ∧
+        ∃ y : ℂ, IsIntegral ℤ y ∧ ((m : ℂ) / t * z)*y =
+          g.coeff 0 * ((m : ℂ) / t)^g.natDegree := by
+  let d := g.natDegree
+  let c := g.coeff 0
+  obtain ⟨t,ht⟩ := IsAlgClosed.exists_pow_nat_eq (c : ℂ) pos
+  have cn : (c : ℂ) ≠ 0 := by exact_mod_cast nonzero
+  have tn : t ≠ 0 := by intro h; exact cn (ht.symm.trans (by rw [h,zero_pow pos.ne']))
+  let P := g.map (algebraMap ℤ ℂ)
+  let Q := P.scaleRoots ((m : ℂ) / t)
+  have coeffQ (k) : Q.coeff k = (g.coeff k : ℂ) * ((m : ℂ) / t)^(d-k) := by
+    simp [Q,coeff_scaleRoots,P,d,mon.natDegree_map]
+  have coefficients (k) : IsIntegral ℤ (Q.coeff k) := by
+    rw [coeffQ]
+    by_cases hk : k ≤ d
+    · let i := d-k
+      obtain ⟨a,ha⟩ := dvd i (Nat.sub_le ..)
+      rw [show g.natDegree-i = k from Nat.sub_sub_self hk] at ha
+      have eq : ((g.coeff k : ℂ) * ((m : ℂ)/t)^i)^e = (a : ℂ) := by
+        rw [div_pow,← mul_div_assoc,mul_comm (g.coeff k : ℂ),div_pow,← pow_mul,
+          Nat.mul_comm i e,pow_mul,ht,div_eq_iff (pow_ne_zero _ cn)]
+        exact_mod_cast (ha.trans (mul_comm _ _))
+      apply IsIntegral.of_pow pos
+      rw [show d-k = i from rfl,eq]
+      exact isIntegral_intCast a
+    · rw [coeff_eq_zero_of_natDegree_lt (lt_of_not_ge hk),Int.cast_zero,zero_mul]
+      exact isIntegral_zero
+  refine ⟨t,ht,tn,fun z h => ?_⟩
+  have root : Q.eval ((m : ℂ) / t * z) = 0 := by
+    unfold Q
+    rw [scaleRoots_eval_mul,show P.eval z = 0 from (eval₂_eq_eval_map ..).symm.trans h,mul_zero]
+  have pair := integral_factors_of_monic_root ((monic_scaleRoots_iff _).mpr (mon.map _)) coefficients root
+  rwa [coeffQ,Nat.sub_zero] at pair
 
 /-- After normalization by a degree-th root of the constant coefficient,
 every root is a unit in the ring of algebraic integers. -/
@@ -53,34 +92,13 @@ theorem exists_normalizing_root_of_coeff_dvd {g : ℤ[X]} (mon : g.Monic) (deg :
     (dvd : ∀ i ≤ g.natDegree, g.coeff 0 ^ i ∣ g.coeff (g.natDegree-i) ^ g.natDegree) :
     ∃ t : ℂ, t ^ g.natDegree = (g.coeff 0 : ℂ) ∧ t ≠ 0 ∧
       ∀ z : ℂ, aeval z g = 0 → IsIntegral ℤ (t⁻¹*z) ∧ IsIntegral ℤ (t⁻¹*z)⁻¹ := by
-  let d := g.natDegree
-  let c := g.coeff 0
-  obtain ⟨t,ht⟩ := IsAlgClosed.exists_pow_nat_eq (c : ℂ) deg
-  have cn : (c : ℂ) ≠ 0 := by exact_mod_cast nonzero
-  have tn : t ≠ 0 := by intro h; exact cn (ht.symm.trans (by rw [h,zero_pow deg.ne']))
-  let P := g.map (algebraMap ℤ ℂ)
-  let Q := P.scaleRoots t⁻¹
-  have coeffQ (k) : Q.coeff k = (g.coeff k : ℂ) / t^(d-k) := by
-    simp [Q,coeff_scaleRoots,P,d,mon.natDegree_map,div_eq_mul_inv]
-  have one : Q.coeff 0 = 1 := by rw [coeffQ,Nat.sub_zero,show t^d = _ from ht,div_self cn]
-  have coefficients (k) : IsIntegral ℤ (Q.coeff k) := by
-    rw [coeffQ]
-    by_cases hk : k ≤ d
-    · let i := d-k
-      obtain ⟨m,hm⟩ := dvd i (Nat.sub_le ..)
-      rw [show g.natDegree-i = k from Nat.sub_sub_self hk] at hm
-      have eq : ((g.coeff k : ℂ)/t^i)^d = (m : ℂ) := by
-        rw [div_pow,← pow_mul,Nat.mul_comm i d,pow_mul,show t^d = (c : ℂ) from ht,div_eq_iff (pow_ne_zero _ cn)]
-        exact_mod_cast (hm.trans (mul_comm _ _))
-      apply IsIntegral.of_pow deg
-      rw [show g.natDegree-k = i from rfl,eq]
-      exact isIntegral_intCast m
-    · rw [coeff_eq_zero_of_natDegree_lt (lt_of_not_ge hk)]
-      simpa using (isIntegral_zero : IsIntegral ℤ (0 : ℂ))
-  have unit (z : ℂ) (h : aeval z g = 0) : IsIntegral ℤ (t⁻¹*z) ∧ IsIntegral ℤ (t⁻¹*z)⁻¹ := by
-    apply integral_unit_of_monic_root ((monic_scaleRoots_iff _).mpr (mon.map _)) one coefficients
-    rw [scaleRoots_eval_mul,show P.eval z = 0 from (eval₂_eq_eval_map ..).symm.trans h,mul_zero]
-  exact ⟨t,ht,tn,unit⟩
+  obtain ⟨t,ht,tn,all⟩ := scaled_factors_of_coeff_dvd mon nonzero deg 1
+    (by simpa using dvd)
+  refine ⟨t,ht,tn,fun z h => ?_⟩
+  obtain ⟨i,u,iu,prod⟩ := all z h
+  rw [Int.cast_one,one_div,inv_pow,← ht,mul_inv_cancel₀ (pow_ne_zero _ tn)] at prod
+  rw [Int.cast_one,one_div] at i
+  exact ⟨i,(inv_eq_of_mul_eq_one_right prod) ▸ iu⟩
 
 /-- The coefficient condition of Ostrik, Lemma 2.7(vi), gives integral
 ratios for every pair of roots. Irreducibility is unnecessary here. -/
