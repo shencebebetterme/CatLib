@@ -138,6 +138,17 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   divisibility directly on a full-span orbit of size six when every
   stage product with the target has multiplicity at most one on
   constituents with nonintegral dimension ratio to the target.
+  `Tower.OrbitDegree.orbit_eq` identifies the dimension of every
+  orbit span with the degree of the acting dimension field.
+  On a full-span orbit, `Tower.OrbitDegree.of_small_generators`
+  gives the stronger quotient with a single global dimension when
+  rank-two and rank-three subcategories generate the stage.
+  A Fibonacci actor and an even level-five subcategory suffice on
+  any positive-stage orbit of size below twelve, without full span,
+  by `Tower.OrbitDegree.of_cubic_orbit`. On full orbits of size twice
+  a prime, any actor crossing between Fibonacci pairs must have a
+  moving squared norm by `Tower.OrbitDegree.of_stationary_cross`.
+  The joint restrictions use the same automorphism across stages.
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections

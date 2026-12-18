@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.CrossObstruction
 public import CatLib.FusionCategory.Frobenius.SixOrbit
-public import CatLib.FusionCategory.Frobenius.RepeatedConstituent
+public import CatLib.FusionCategory.Frobenius.ActorRestrictions
 public import CatLib.FusionCategory.Frobenius.CubicExclusion
 public import CatLib.FusionCategory.Frobenius.ActorSupport
 public import CatLib.FusionCategory.Frobenius.IrrationalActor
@@ -23,7 +23,9 @@ One prime and support must work simultaneously for all such orbits,
 the projected rows and the center. The Fibonacci involution pairs
 the labels of each orbit and preserves both supports. If at most four
 surviving columns are pairwise distinct, some stage product from the
-missing input must repeat a surviving constituent. The second support comes from
+missing input must repeat a surviving constituent. On full orbits
+of twice prime size, one Galois automorphism detects every actor
+crossing between Fibonacci pairs. The second support comes from
 the signed intrinsic dimensions. No equality of the two finite quotients
 or their residue characteristics is required.
 -/
@@ -69,7 +71,7 @@ def CrossGeneratorTest : Prop :=
     (∀ n u, Module.finrank ℚ (orbitSpan (C := C) n u) ≤ (PrimeOrbit.actionTable n u).rank) →
     (∀ n, 6 * orbitCount C n ≤ Fintype.card (SimpleClass C)) →
     ∀ V l, x ∉ V → V ⊆ bad C x → JointObstruction p hs V l →
-    DeligneExchange.PairedTest V l →
+    DeligneExchange.PairedTest V l → OrbitDegree.Restrictions V →
     (∀ n u, u ∉ V → (PrimeOrbit.survivors V n u).card ≤ 4 →
       DeligneExchange.FibonacciLoop.DistinctColumns V n u →
       ∃ b ∈ (fusionBasedRingData (C := C) ℂ).upperCentralSeries (n+1),
@@ -110,6 +112,7 @@ theorem fibonacciTest_of_cross (test : CrossGeneratorTest) : DeligneExchange.Fib
     (rank_twelve two bound) path (orbit_triples motion) span (PrimeOrbit.span_le_action p hs)
     bound V l out (k.separates x out) joint
     (DeligneExchange.paired_test p hs span joint.prime loop)
+    (OrbitDegree.restrictions p hs loop motion k joint.prime)
     (fun _ _ miss size distinct => loop.repeated_of_distinct joint.prime miss distinct size) (by
       intro n u miss full
       obtain ⟨m,ne,cert⟩ := PrimeOrbit.full_span_minor p hs n u full

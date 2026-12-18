@@ -70,6 +70,30 @@ On an orbit $O$ of stage $n$, the [rational span](../../CatLib/FusionCategory/Fr
 
 The [fusion matrix with rows indexed by stage actors](../../CatLib/FusionCategory/Frobenius/FullSpanMinor.lean) and entries $N_{ax}^j$ has rational rank at least the dimension of this span. Indeed the categorical projector sends each column to a common nonzero multiple of the pivotal dimension of $j$, which differs from $d_j$ by at most a sign. If the span has full dimension, delete the target column and [select independent rows](../../CatLib/FusionCategory/Frobenius/SelectRows.lean) to obtain a nonzero integer minor. This applies to all six-label orbits in the reduction. A missing label forces the common prime to divide that minor. This gives a finite list of candidate primes, without showing that the list is empty.
 
+### Dimension fields and the action of small fusion subcategories
+
+Work in the spherical setting. For a set of labels $U$, let $L(U)$ be the rational span of their signed dimensions. Signs do not affect this space. For a fusion subcategory $S$ its span is a [number field](../../CatLib/FusionCategory/Frobenius/DimensionField.lean), since it is finite-dimensional, contains $1$ and is closed under multiplication. For every simple $y$ one has
+$$L(Sy)=d_y L(S).$$
+The action gives the inclusion from right to left. In the reverse direction the categorical projector gives a nonzero scalar $c$ with $cL(Sy)\subseteq L(S)$. This proves [equality of dimensions](../../CatLib/FusionCategory/Frobenius/OrbitDegree.lean), hence the displayed identity. This argument does not require positive pivotal dimensions.
+
+Call an orbit full if its simple dimensions are rationally independent. For a full orbit $O$ of a stage $T$, every subcategory $S\subseteq T$ has orbits of size $[L(S):\mathbb Q]$ inside $O$. For each stage actor $b$ and every $y\in O$ one has the [equivalence](../../CatLib/FusionCategory/Frobenius/ActorSpan.lean)
+$$\operatorname{supp}(by)\subseteq Sy\quad\Longleftrightarrow\quad d_b\in L(S).$$
+Indeed, multiply $d_b$ by $d_y$ and expand in the independent pivotal dimensions of the orbit. Thus the containment for one input implies it for all inputs.
+
+Let $H$ consist of the actors $b\in T$ such that every constituent $z$ of every $by$ with $y\in O$ has $d_z/d_y$ an algebraic unit. These actors form a [fusion subcategory](../../CatLib/FusionCategory/Frobenius/UnitStage.lean) by reciprocity and associativity. Its orbits cannot cross between the missing and surviving labels, since the reduction kernel separates the two by nonintegral ratios. On a positive-stage orbit with a missing label the support meets the orbit, so **each side has at least $[L(H):\mathbb Q]$ labels**, even without fullness.
+
+For a full orbit, $H$ contains every rank-two and rank-three fusion subcategory of $T$. The rank-three proof uses the [categorical classification and the action on ambient simples](../../CatLib/FusionCategory/Frobenius/ThreeTable.lean). The pointed table has degree one. The three near-group tables have degree at most two, and each off-diagonal multiplicity has square at most three by the diagonal of the fusion product. A nonzero off-diagonal entry on a two-label orbit is therefore one. For the cubic table the partial dimension $1+u\delta_1+v\delta_2$ is always a unit, by the diagonal inequalities and the [explicit inverses](../../CatLib/FusionCategory/Frobenius/RankThreeOrbitArithmetic.lean). Taking a ratio of projector entries now gives the [integral ratios in both directions](../../CatLib/FusionCategory/Frobenius/ThreeRatios.lean). If the small subcategories generate $T$, this proves the stronger integrality of $D/|x|^2$ for the chosen input.
+
+### A single automorphism detects motion between Fibonacci pairs
+
+Suppose the stage contains the persistent Fibonacci actor of the reduction. A moving dimension in $H$ forces $[L(H):\mathbb Q]\ge 6$ by the [two simultaneous eigenvalue tests](../../CatLib/FusionCategory/Frobenius/UnitFibonacci.lean). In particular a realized even level-five subcategory gives such an actor at every stage. With both factors present, [every positive-stage orbit of size below twelve](../../CatLib/FusionCategory/Frobenius/CubicOrbit.lean) satisfies Theorem 1.1, even with repeated multiplicities. No commutation between the two subcategories is assumed.
+
+Now suppose the missing orbit is full of size $2p$ for a prime $p$. The Fibonacci involution forces the degree of $H$ to be even. This degree divides $2p$ and is at most $p$, hence equals two. The $H$-orbits are exactly the [Fibonacci pairs](../../CatLib/FusionCategory/Frobenius/DegreePairs.lean). The stage field has prime degree over $L(H)$. Take the square $\sigma$ of the automorphism supplied by the generator's moving norm. Each $\sigma^{2^j}$ fixes $L(H)$ and moves some stage dimension. Its fixed elements in the stage field therefore form precisely $L(H)$. Applying this also to the next power removes a possible sign in the squared norm. For every actor $b$, input $y$ in this orbit and $j\ge 0$,
+$$\sigma^{2^j}(d_b^2)=d_b^2
+\quad\Longleftrightarrow\quad b\in H
+\quad\Longleftrightarrow\quad \operatorname{supp}(by)\subseteq\{y,\operatorname{mate}(y)\}.$$
+The [same automorphism](../../CatLib/FusionCategory/Frobenius/PrimeOrbitField.lean) works for all these stages and orbits. In particular the repeated constituent required on six labels must come from an actor that leaves **every** pair and has moving squared norm. The [joint test](../../CatLib/FusionCategory/Frobenius/ActorRestrictions.lean) retains these restrictions. It does not exclude the existence of such an actor in general.
+
 ### A repeated constituent is necessary on six labels
 
 Orient a Fibonacci pair $(y,Y)$ so that $ay=Y$ and $aY=y+Y$. On any integral relation supported on this pair after removing the missing labels, multiplication by $a$ changes the coefficients $(u,v)$ to $(v,u+v)$. Eliminating $Y$ shows that the common prime divides

@@ -57,10 +57,10 @@ private theorem near (a : ℝ) (ha : 0 < a) (ia : IsIntegral ℤ a)
     · apply cert (-8) 8; norm_num; linear_combination -12 * eq'
     · apply cert 12 0; norm_num; linear_combination 4 * eq'
 
-private theorem cubic (a b : ℝ) (ia : IsIntegral ℤ a) (ib : IsIntegral ℤ b)
+theorem cubicInverse {K : Type*} [Field K] [CharZero K] (a b : K) (ia : IsIntegral ℤ a) (ib : IsIntegral ℤ b)
     (u v : ℕ) (hu : u^2 ≤ 1 + u + v) (hv : v^2 ≤ 1 + u)
     (xx : a*a = 1 + a + b) (xy : a*b = a + b) (yy : b*b = 1 + a) :
-    IsIntegral ℤ ((1 + a^2 + b^2)^2 / (1 + a*u + b*v)) := by
+    IsIntegral ℤ (1 + a*u + b*v)⁻¹ := by
   have vu : v ≤ u + 1 := by nlinarith
   have hu' : u ≤ 2 := by nlinarith
   have hv' : v ≤ 1 := by nlinarith
@@ -68,10 +68,10 @@ private theorem cubic (a b : ℝ) (ia : IsIntegral ℤ a) (ib : IsIntegral ℤ b
   have invB : b * (1-a+b) = 1 := by linear_combination yy - xy
   have iA := ia.sub ib
   have iB := (isIntegral_one.sub ia).add ib
-  have cert (t : ℝ) (it : IsIntegral ℤ t) (eq : (1 + a*u + b*v)*t = 1) :
-      IsIntegral ℤ ((1 + a^2 + b^2)^2 / (1 + a*u + b*v)) := by
-    rw [div_eq_mul_inv,inv_eq_of_mul_eq_one_right eq]
-    exact (((isIntegral_one.add (ia.pow 2)).add (ib.pow 2)).pow 2).mul it
+  have cert (t : K) (it : IsIntegral ℤ t) (eq : (1 + a*u + b*v)*t = 1) :
+      IsIntegral ℤ (1 + a*u + b*v)⁻¹ := by
+    rw [inv_eq_of_mul_eq_one_right eq]
+    exact it
   interval_cases u <;> interval_cases v
   · apply cert 1 isIntegral_one; norm_num
   · apply cert _ (((ib.add ib).sub ia).sub isIntegral_one)
@@ -85,7 +85,7 @@ private theorem cubic (a b : ℝ) (ia : IsIntegral ℤ a) (ib : IsIntegral ℤ b
     rw [← xx,← sq,← mul_pow,invA,one_pow]
   · norm_num at hu
   · apply cert _ (iA.mul (iB.pow 2))
-    rw [show (1 + a*(↑(2 : ℕ) : ℝ) + b*(↑(1 : ℕ) : ℝ)) = a * b^2 by
+    rw [show (1 + a*(↑(2 : ℕ) : K) + b*(↑(1 : ℕ) : K)) = a * b^2 by
           norm_num; rw [sq b,yy]; linear_combination -xx,
         mul_mul_mul_comm,invA,← mul_pow,invB,one_pow,one_mul]
 
@@ -114,7 +114,9 @@ theorem rankThreeArithmetic (a : Model) (w : Fin 3 → ℝ) (p : Fin 3 → ℕ)
   | evenE6 => exact ng 2 (by decide) rfl
   | evenSU2Five =>
     simp [table,selfDualTable,Fin.sum_univ_three,unit,base] at xx xy yy hu hv
-    exact cubic _ _ (integ 1) (integ 2) _ _ hu hv xx xy yy
+    rw [div_eq_mul_inv]
+    exact (((isIntegral_one.add ((integ 1).pow 2)).add ((integ 2).pow 2)).pow 2).mul
+      (cubicInverse _ _ (integ 1) (integ 2) _ _ hu hv xx xy yy)
   | pointed =>
     norm_num [table,pointedTable,Fin.sum_univ_three,unit,base] at xx xy yy hu hv
     have ab : w 1 = w 2 := by nlinarith [pos 1,pos 2]
