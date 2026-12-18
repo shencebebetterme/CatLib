@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.CrossObstruction
 public import CatLib.FusionCategory.Frobenius.MovingNorm
-public import CatLib.FusionCategory.Frobenius.CubicPair
+public import CatLib.FusionCategory.Frobenius.CubicExclusion
 public import CatLib.FusionCategory.Frobenius.ActorSupport
 public import CatLib.FusionCategory.Frobenius.IrrationalActor
 public import CatLib.FusionCategory.Frobenius.GramPeriod
@@ -61,6 +61,9 @@ def CrossGeneratorTest : Prop :=
     (∀ n, 4 ≤ (Finset.univ.filter (· ∈ piece C n (fusionUnitClass ℂ))).card) →
     (∀ n, 3 * orbitCount C n + 1 ≤ Fintype.card (SimpleClass C)) →
     ∀ V l, x ∉ V → V ⊆ bad C x → JointObstruction p hs V l → PrimeOrbit.TripleTest V l →
+    PrimeOrbit.ActionTest p V l →
+    (∀ n u, u ∉ V → (Finset.univ.filter (· ∈ piece C (n+1) u)).card ≤ 3 →
+      ∀ a b : SimpleClass C, ¬ PrimeOrbit.CubicPair a b) →
     Residue.ProjectedField V l → (∃ A, PrimeOrbit.ActorSupport V V A l) →
     PrimeOrbit.DegreeSequence V l (PrimeOrbit.ProjectedIdeal V V) →
     (∀ m, PrimeOrbit.ActorCertificate (simpleDoubleDualIso ℂ) x m → (l : ℤ) ∣ m) →
@@ -90,7 +93,11 @@ theorem movingNormTest_of_cross (test : CrossGeneratorTest) : MovingNormTest := 
   obtain ⟨W,sub,q,ob⟩ := cross_of_failure (simpleDoubleDualIso ℂ) x gen sd.some two fail
   exact fail (test C p hs x gen moving nonnat nw (Perron.irrational_actor nw) sd two
     (rank_seven two bound) (orbit_triples motion) stages bound V l out (k.separates x out) joint
-    (PrimeOrbit.Test.triples p hs joint.prime motion) field
+    (PrimeOrbit.Test.triples p hs joint.prime motion)
+    (PrimeOrbit.Test.actions p hs joint.prime motion two) (by
+      intro n u miss small a b
+      obtain ⟨y,z,h,_⟩ := PrimeOrbit.triple_of_motion motion small
+      exact PrimeOrbit.Test.no_cubic p hs joint.prime motion two miss h) field
     (joint.prime.actor_support field (Set.Subset.refl _) (Set.Subset.refl _))
     (joint.prime.projected_degrees field (Set.Subset.refl _) (Set.Subset.refl _))
     (fun _ cert => joint.prime.actor_certificate field k out cert) rows
@@ -110,7 +117,7 @@ theorem degree_two_of_cross (test : CrossGeneratorTest) : DegreeTwoGeneratorTest
 theorem cross_generator_test_iff : CrossGeneratorTest ↔
     ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], Divisibility C := by
   refine ⟨fun h C _ _ => divisibility_of_cross h C,?_⟩
-  intro all C _ _ _ _ _ p hs x _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  intro all C _ _ _ _ _ p hs x _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
   exact all C (simpleDoubleDualIso ℂ) x.rep (simpleDoubleDualIso ℂ x)
 
 end CatLib.Frobenius

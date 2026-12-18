@@ -174,6 +174,22 @@ At stage $n+1$ the residue character generates a field of degree at most two on 
 
 If the [two fusion products](../../CatLib/FusionCategory/Frobenius/CubicPair.lean) $b^2=1+a$ and $ab=a+b$ occur anywhere in the category, then $\ell=7$ or $\ell\equiv\pm1\pmod7$. Indeed $t=\chi(b)$ satisfies $t^3-t^2-2t+1=0$. A root $u$ of $u^2+tu+1=0$ satisfies $1+u+\cdots+u^6=0$. Outside characteristic seven it has order seven. A further doubling of the period fixes $u$, forcing the [congruence](../../CatLib/FusionCategory/Frobenius/CubicResidue.lean) since the group of units modulo seven has order six. These products hold in any subcategory realizing the even level-five table. The reduction to moving squared norms alone does not supply such a subcategory.
 
+### What a single three-label orbit forces
+
+Assume a spherical category with a moving squared norm as in the combined generator reduction. Suppose one adjoint stage has an orbit $O=\{x,y,z\}$. There is **no rank condition on the acting stage**.
+
+Write $\delta$ for pivotal dimensions. On $O$, three Galois translates of the dimension vector form a [simultaneous eigenbasis](../../CatLib/FusionCategory/Frobenius/TripleAction.lean) for all stage actions. Indeed, the moving actor has three distinct eigenvalues on these translates. A nonzero coordinate of the Perron vector in this basis picks out **one** [field automorphism](../../CatLib/FusionCategory/Frobenius/TripleConjugacy.lean) carrying $\delta_a$ to $\operatorname{FPdim}(a)$ for every stage simple $a$. At the first adjoint stage, decomposing $i\otimes i^*$ extends this comparison to squared norms of every ambient simple. At any stage one can use the partial dimension criterion above on **any** orbit of that stage.
+
+Call $a$ mixing if $N_{ai}^j>0$ for distinct $i,j$ in $O$. Such an actor must have $\sigma^2(\delta_a)\ne\delta_a$ for the automorphism used to construct the basis. Otherwise all three eigenvalues agree and the action is scalar. In particular, $\delta_a$ satisfies no rational quadratic equation. By simultaneous conjugacy the mixing actors are [exactly those with irrational squared FP dimension](../../CatLib/FusionCategory/Frobenius/TripleConstraints.lean). Every other actor has integer FP dimension.
+
+For a mixing actor, take the rows for $ax$ and $a^2x$ and keep columns $y,z$. Their [determinant](../../CatLib/FusionCategory/Frobenius/CyclicMinor.lean) is
+$$M=u^2 N_{ay}^z+uv(N_{az}^z-N_{ay}^y)-v^2 N_{az}^y,\qquad u=N_{ax}^y,\quad v=N_{ax}^z.$$
+If $M=0$, an integer combination of the rows leaves only column $x$, giving a quadratic or linear equation for $\delta_a$. Thus $M\ne0$. If $x$ is missing and the grading has order two, then $|M|\ge3$, since a nonzero determinant of absolute value at most two divides the grading order. Hence **every mixing action has a [repeated constituent](../../CatLib/FusionCategory/Frobenius/BinaryTriple.lean)** on $O$.
+
+In fact $\operatorname{FPdim}(a)^2>5$. If an entire row has no column in common with any other row, evaluating the product with the dual gives $\delta_a^2$ equal to the integer sum of the squares of that row. Thus every row shares a column. The positive Perron equations then give a [strict bound](../../CatLib/FusionCategory/Frobenius/RepeatedPerron.lean) on each squared row norm by $\operatorname{FPdim}(a)^2$, and likewise for columns. A repeated entry forces some row or column to have squared norm at least five.
+
+This excludes **all primes** for a missing triple in this reduction if the two cubic products above occur anywhere. Because $ab$ contains both $a$ and $b$, reciprocity puts both factors in [every adjoint stage](../../CatLib/FusionCategory/Frobenius/CubicExclusion.lean). The positive root given by $\operatorname{FPdim}(b)$ is strictly between one and two. It must mix, contradicting the strict bound. The argument leaves open triples where every mixing actor is large, as well as larger orbits.
+
 ### Projecting relations at a missing label
 
 The [categorical projector](../../CatLib/FusionCategory/Frobenius/ProjectorResidue.lean) supplies more than its trace. Let $S$ be any fusion subcategory and let $O$ be its orbit through $i$. Write $w$ for the character in the original finite quotient, $V$ for its support, and $\chi$ for its reduction to the residue field at the same prime $\ell$. Set

@@ -112,6 +112,13 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   testing the prime. With the two cubic fusion products,
   `Tower.PrimeOrbit.of_cubic_minor` only needs to exclude seven
   and primes congruent to one or minus one modulo seven.
+* In the degree-two reduction, `Tower.PrimeOrbit.Test.actions`
+  forces every mixing actor on a three-label orbit with a missing
+  label to have a repeated constituent and squared FP dimension
+  strictly greater than five. `Tower.PrimeOrbit.of_cubic_triple`
+  excludes every prime when both cubic products occur. A single
+  triple gives simultaneous conjugacy on its acting stage by
+  `Tower.PrimeOrbit.Triple.perron_conjugate`.
 * `cross_generator_test_iff` only requires generators with at least six
   twists in categories that are not weakly integral. Using the even
   level-five category and amplification, every orbit must contain three

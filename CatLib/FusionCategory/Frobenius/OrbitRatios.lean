@@ -30,11 +30,11 @@ local notation "B" => fusionBasedRingData (C := C) ℂ
 local notation "d" => IntrinsicSphericalization.simpleDimension C
 open Module
 
-theorem three_ratios {J : Type*} [Fintype J] [Nonempty J] (v : J → ℂ)
+theorem three_conjugates {J : Type*} [Fintype J] [Nonempty J] (v : J → ℂ)
     (nv : ∀ i, v i ≠ 0) (M : J → J → ℤ) (z : ℂ)
     (row : ∀ i, ∑ j, (M i j : ℂ) * v j = z * v i)
     (σ : ℂ ≃ₐ[ℚ] ℂ) (move : (σ ^ 2) z ≠ z) :
-    3 ≤ (univ.image fun i => σ (v i) / v i).card := by
+    LinearIndependent ℂ (fun (k : Fin 3) i => (![1,σ,σ^2] : Fin 3 → ℂ ≃ₐ[ℚ] ℂ) k (v i)) := by
   let τ : Fin 3 → ℂ ≃ₐ[ℚ] ℂ := ![1,σ,σ^2]
   have m : σ z ≠ z := by
     intro h
@@ -63,6 +63,15 @@ theorem three_ratios {J : Type*} [Fintype J] [Nonempty J] (v : J → ℂ)
     intro eq
     let i := Classical.arbitrary J
     exact ((map_ne_zero (τ k)).mpr (nv i)) (congrFun eq i)
+  exact li
+
+theorem three_ratios {J : Type*} [Fintype J] [Nonempty J] (v : J → ℂ)
+    (nv : ∀ i, v i ≠ 0) (M : J → J → ℤ) (z : ℂ)
+    (row : ∀ i, ∑ j, (M i j : ℂ) * v j = z * v i)
+    (σ : ℂ ≃ₐ[ℚ] ℂ) (move : (σ ^ 2) z ≠ z) :
+    3 ≤ (univ.image fun i => σ (v i) / v i).card := by
+  let τ : Fin 3 → ℂ ≃ₐ[ℚ] ℂ := ![1,σ,σ^2]
+  have li := three_conjugates v nv M z row σ move
   let r (i : J) := σ (v i) / v i
   let S := univ.image r
   let p (i : J) : S := ⟨r i,mem_image_of_mem _ (mem_univ i)⟩
