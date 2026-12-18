@@ -6,6 +6,7 @@ Created: 2026-12-18 23:59:14 +08:00
 module
 
 public import CatLib.FusionCategory.Frobenius.CommonSupport
+public import CatLib.FusionCategory.Frobenius.OrbitCompression
 
 /-! # Joint finite and categorical obstruction
 
@@ -82,12 +83,12 @@ include hs in
 theorem common_kernel (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
     (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
     ∃ (A : Type) (_ : CommRing A) (_ : Finite A) (w : I → A) (Q : Submodule ℤ ℂ),
-      FiniteCharacter w ∧ w x = 0 ∧ ReductionKernel s {i | w i ≠ 0} Q := by
+      FiniteCharacter w ∧ PrimeOrbit.Compression w ∧ w x = 0 ∧ ReductionKernel s {i | w i ≠ 0} Q := by
   rw [intrinsic_eq_spherical s p hs,squaredNorm_eq_pivotal_sq p hs,← div_pow] at fail
-  obtain ⟨A,c,f,v,hx,hd,soc⟩ := reduce (δ) (fun i => pivotalDimension_isIntegral ℂ p i.rep) x
+  obtain ⟨A,c,f,v,onto,hx,hd,soc⟩ := reduce (δ) (fun i => pivotalDimension_isIntegral ℂ p i.rep) x
     (simple_quantumDimension_ne_zero ℂ (X := x.rep) (p.iso.app x.rep)) (fun h => fail (h.pow 2))
   obtain ⟨Q,hQ⟩ := reduction_kernel p hs s v hd
-  exact ⟨A,c,f,_,Q,reduced_character p hs v hd soc,hx,hQ⟩
+  exact ⟨A,c,f,_,Q,reduced_character p hs v hd soc,compression p hs v onto hd soc,hx,hQ⟩
 
 end Residue
 
@@ -98,7 +99,7 @@ variable [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
 without assuming divisibility or failure of any simple quotient. -/
 structure JointObstruction (V : Set I) (l : ℕ) : Prop where
   reduced : ∃ (A : Type) (_ : CommRing A) (_ : Finite A) (w : I → A),
-    FiniteCharacter w ∧ V = {i | w i ≠ 0}
+    FiniteCharacter w ∧ PrimeOrbit.Compression w ∧ V = {i | w i ≠ 0}
   prime : PrimeOrbit.Test V l
   signed : ∀ x ∉ V, ∀ n, ObstructionSet C n x V
   center : CenterObstruction p hs V
@@ -110,9 +111,9 @@ include hs in
 theorem joint_of_failure (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
     (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
     ∃ V l, x ∉ V ∧ JointObstruction p hs V l := by
-  obtain ⟨A,c,f,w,Q,hw,hx,k⟩ := Residue.common_kernel p hs s x fail
+  obtain ⟨A,c,f,w,Q,hw,compress,hx,k⟩ := Residue.common_kernel p hs s x fail
   obtain ⟨l,t⟩ := PrimeOrbit.common_prime hw
-  refine ⟨{i | w i ≠ 0},l,fun h => h hx,⟨A,c,f,w,hw,rfl⟩,t,fun i hi n =>
+  refine ⟨{i | w i ≠ 0},l,fun h => h hx,⟨A,c,f,w,hw,compress,rfl⟩,t,fun i hi n =>
     k.obstruction n hi,k.center p hs,?_,fun i hi n => pair_obstruction_of_failure s n i (k.miss hi),
     fun two i hi => even_pair_obstruction s two i (k.miss hi)⟩
   intro i hi j hj

@@ -43,6 +43,7 @@ public import CatLib.FusionCategory.Frobenius.PerturbationMoments
 public import CatLib.FusionCategory.Frobenius.ReflectionModel
 public import CatLib.FusionCategory.Frobenius.RemainingCenters
 public import CatLib.FusionCategory.Frobenius.PairedGram
+public import CatLib.FusionCategory.Frobenius.SurvivingEdges
 public import CatLib.FusionCategory.Frobenius.TowerObstruction
 public import CatLib.FusionCategory.Frobenius.TraceCriteria
 public import CatLib.FusionCategory.Frobenius.UniformBraidLattice
@@ -107,6 +108,10 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   `Tower.of_local_minors` permits a separate elimination for each
   constituent of a single restriction from any subcategory center.
   `Tower.of_local_products` gives the one-product version.
+  `Tower.JointObstruction.edge` forces every surviving actor to have
+  an edge between surviving labels on every orbit of its stage.
+  `Tower.of_pair_zero_diagonal` transfers divisibility from an actor
+  with a zero diagonal, with no bound on the crossing multiplicity.
 * `Frobenius.degree_two_generator_test_iff` permits assuming the grading
   has order two, every stage has rank at least four, and the ambient
   rank is at least six and exceeds every orbit count by at least four.

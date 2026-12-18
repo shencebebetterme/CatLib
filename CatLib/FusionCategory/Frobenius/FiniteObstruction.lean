@@ -28,7 +28,7 @@ namespace Residue
 theorem separate {A : Type} [CommRing A] [Ring.HasFiniteQuotients A]
     (x D : A) (nz : x ≠ 0) (miss : ¬ x ∣ D) :
     ∃ (R : Type) (_ : CommRing R) (_ : Finite R) (v : A →+* R),
-      v x = 0 ∧ v D ≠ 0 ∧ ∀ r : R, r ≠ 0 → r ∣ v D := by
+      Function.Surjective v ∧ v x = 0 ∧ v D ≠ 0 ∧ ∀ r : R, r ≠ 0 → r ∣ v D := by
   let P : Set (Ideal A) := {J | x ∈ J ∧ D ∉ J}
   have mem : Ideal.span {x} ∈ P := by
     simp [P,Ideal.mem_span_singleton,miss]
@@ -36,7 +36,7 @@ theorem separate {A : Type} [CommRing A] [Ring.HasFiniteQuotients A]
   have ne : J ≠ ⊥ := fun h => nz (Ideal.mem_bot.mp (h ▸ jx))
   let := Ring.HasFiniteQuotients.finiteQuotient ne
   let v := Ideal.Quotient.mk J
-  refine ⟨A ⧸ J,inferInstance,inferInstance,v,Ideal.Quotient.eq_zero_iff_mem.mpr jx,
+  refine ⟨A ⧸ J,inferInstance,inferInstance,v,Ideal.Quotient.mk_surjective,Ideal.Quotient.eq_zero_iff_mem.mpr jx,
     fun z => jd (Ideal.Quotient.eq_zero_iff_mem.mp z),?_⟩
   intro r nr
   obtain ⟨a,rfl⟩ := Ideal.Quotient.mk_surjective r
@@ -135,7 +135,7 @@ have nilpotents, since a field quotient can kill the numerator too. -/
 theorem reduce (int : ∀ i, IsIntegral ℤ (w i)) (x : ι) (nz : w x ≠ 0)
     (miss : ¬ IsIntegral ℤ ((∑ i, w i ^ 2) / w x)) :
     ∃ (R : Type) (_ : CommRing R) (_ : Finite R) (v : 𝓞 (field w) →+* R),
-      v (lift w int x) = 0 ∧ v (∑ i, lift w int i ^ 2) ≠ 0 ∧
+      Function.Surjective v ∧ v (lift w int x) = 0 ∧ v (∑ i, lift w int i ^ 2) ≠ 0 ∧
       ∀ r : R, r ≠ 0 → r ∣ v (∑ i, lift w int i ^ 2) := by
   let := numberField w int
   let := Ring.HasFiniteQuotients.of_module_finite ℤ (𝓞 (field w))

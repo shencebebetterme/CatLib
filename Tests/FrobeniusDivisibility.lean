@@ -74,6 +74,18 @@ example [Fintype (SimpleClass C)] (S : ClosedSimpleClasses ℂ C)
 
 end
 
+open scoped Classical in
+set_option backward.isDefEq.respectTransparency false in
+set_option synthInstance.maxSize 4096 in
+example [Fintype (SimpleClass C)] (p : PivotalStructure C) (hs : p.IsSpherical)
+    (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+    {n : ℕ} {x y a : SimpleClass C} (pair : Tower.piece C (n+1) x = {x,y})
+    (ha : a ∈ (fusionBasedRingData (C := C) ℂ).upperCentralSeries (n+1))
+    (zero : fusionMultiplicity ℂ a.rep y.rep y.rep = 0)
+    (actor : IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s a))) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
+  Tower.of_pair_zero_diagonal p hs s pair ha zero actor
+
 example : DegreeTwoGeneratorTest ↔ Palcoux.Theorem11 := degree_two_generator_test_iff
 
 example (test : DegreeTwoGeneratorTest) : Palcoux.Intrinsic C :=
@@ -1620,6 +1632,12 @@ end
 #print axioms Tower.PrimeOrbit.Test.local_output
 #print axioms Tower.of_local_minors
 #print axioms Tower.of_local_products
+#print axioms Tower.Residue.cancel_square
+#print axioms Tower.Residue.compression
+#print axioms Tower.JointObstruction.edge
+#print axioms Tower.JointObstruction.diagonal
+#print axioms Tower.of_pair_zero_diagonal
+#print axioms Tower.of_local_edge_covers
 #print axioms Palcoux.theorem11_intrinsic
 #print axioms Palcoux.theorem11_of_configuration_covers
 #print axioms integral_basis_at_place

@@ -106,6 +106,20 @@ Take any fusion subcategory $S$ and a simple $b$ of $Z(S)$. Write $c_i$ for the 
 
 This gives a [constituent-by-constituent test](../../CatLib/FusionCategory/Frobenius/LocalMinors.lean). For each $y\ne x$ with $c_y>0$, one may choose a different product $a_y x$ whose only output other than $x$ is $y$. If $N_{a_y x}^y$ divides $m c_y$ for each of these choices, the quotient for $x$ is integral. This includes a central restriction consisting entirely of copies of $x$. More generally one can isolate each $y$ by a separate determinant. The test requires no condition on labels absent from this restriction.
 
+### What survives on both sides of a fusion matrix
+
+Let $J$ be the kernel of the finite quotient in the ring of integers. For every $A$ in that ring, [ideal cancellation](../../CatLib/FusionCategory/Frobenius/SquareKernel.lean) gives
+$$A D\in J^2\ \Longrightarrow\ A\in J.$$
+Indeed if $A\notin J$ then $D=Ac+j$ with $j\in J$. For $U=J+(D)$ this gives $D^2\in UJ$ and hence $U^2=UJ$. Cancelling $U$ contradicts $D\notin J$.
+
+Take an integer linear combination of stage actors with dimension $A$ and matrix $M$ on one orbit $O$. The dimension vector $u$ satisfies $Mu=M^{\mathsf T}u=Au$. Let $b$ agree with $u$ on the excluded coordinates and be zero elsewhere. If $M$ is zero on $(V\cap O)\times(V\cap O)$, then
+$$0=(u-b)^{\mathsf T}M(u-b)=A w(O)-2A b^{\mathsf T}b+b^{\mathsf T}Mb.$$
+Both terms involving $b$ belong to $J^2$. Since $D$ is an integer multiple of $w(O)$, the [matrix test](../../CatLib/FusionCategory/Frobenius/OrbitCompression.lean) gives $A\in J$.
+
+In particular every surviving actor must have an [edge between surviving labels](../../CatLib/FusionCategory/Frobenius/SurvivingEdges.lean) in every orbit of its stage. If only $y$ survives, subtracting $N_{ay}^y$ copies of the unit shows $w_a=N_{ay}^y$ in the original finite ring. Thus one modulus, the characteristic of this ring, determines the surviving actors by their diagonals in every such orbit. This modulus cannot divide the grading order.
+
+On $\{x,y\}$ a zero diagonal at $y$ therefore transfers divisibility from $a$ to $x$ for any crossing multiplicity. More generally, if removing $x$ erases every edge of $a$ on an orbit, the same transfer holds. It also suffices to erase the edges of each constituent other than $x$ of one central restriction from any subcategory. The constituents can use different stages and orbits. These tests leave open configurations with surviving edges throughout.
+
 ### The four-twist case without a weak-integrality hypothesis
 
 A [one-dimensional character](../../CatLib/FusionCategory/Frobenius/LocalTwistField.lean) $\chi$ gives a twist-one constituent of induction of the unit. The generalized indicator at this constituent computes the twist moments with weights $\overline{B_{bi}\chi(Fb)/f_\chi}$, where $F$ is the forgetful functor and $f_\chi$ the formal codegree. If all twists above $i$ are $n$-th roots, the degree-$n$ trace is $\overline{\chi(i)}$. In particular, if $i$ generates, all Frobenius–Perron dimensions lie in $\mathbb Q(\zeta_n)$. For $n=3,4,6$ this forces integrality.
