@@ -27,17 +27,22 @@ structure Small (x : ℂ) : Prop where
   big : 2 < ‖x‖
   bound : ∀ σ : Aut, ‖σ x‖ ≤ 76/33
 
+theorem power_map (hm : 0 < m) (hp : 0 < p) (hw : w^(m*p) = 1)
+    {k : ℕ} (cop : p.Coprime k) (mod : k ≡ 1 [MOD m]) :
+    ∃ σ : Aut, σ w = w^k ∧ ∀ z ∈ R m, σ z = z := by
+  have c : k.Coprime m := Nat.coprime_of_mul_modEq_one 1 (by simpa using mod)
+  obtain ⟨σ,h⟩ := CyclotomicProjection.power_automorphism (Nat.mul_pos hm hp) (c.symm.mul_left cop)
+  refine ⟨σ,h w hw,fun y hy => ?_⟩
+  apply ring_ext (σ := σ.toRingEquiv.toRingHom) (τ := RingHom.id ℂ) _ hy
+  intro z hz
+  change σ z = z
+  rw [h z (by rw [pow_mul,hz,one_pow]),pow_eq_pow_of_modEq mod hz,pow_one]
+
 theorem layer_map (hm : 0 < m) (hp : 0 < p) (hw : w^(m*p) = 1)
     (ha : ∀ i, a i ∈ R m) {k : ℕ} (cop : p.Coprime k) (mod : k ≡ 1 [MOD m]) :
     ∃ σ : Aut, σ (eval w a) = eval (w^k) a := by
-  have c : k.Coprime m := Nat.coprime_of_mul_modEq_one 1 (by simpa using mod)
-  obtain ⟨σ,h⟩ := CyclotomicProjection.power_automorphism (Nat.mul_pos hm hp) (c.symm.mul_left cop)
-  have fix (i) : σ (a i) = a i := by
-    apply ring_ext (σ := σ.toRingEquiv.toRingHom) (τ := RingHom.id ℂ) _ (ha i)
-    intro z hz
-    change σ z = z
-    rw [h z (by rw [pow_mul,hz,one_pow]),pow_eq_pow_of_modEq mod hz,pow_one]
-  exact ⟨σ,by simp only [eval,map_sum,map_pow,map_mul,h w hw,fix]⟩
+  obtain ⟨σ,h,fix⟩ := power_map hm hp hw cop mod
+  exact ⟨σ,by simp only [eval,map_sum,map_pow,map_mul,h,fun i => fix _ (ha i)]⟩
 
 theorem Small.frequency (small : Small x) (hm : 0 < m) (order : Nat.Coprime 2 p ∨ p = 8) (hp : 5 ≤ p)
     (hr : IsPrimitiveRoot r p) (hv : v^(m*p) = 1) (ha : ∀ i, a i ∈ R m)

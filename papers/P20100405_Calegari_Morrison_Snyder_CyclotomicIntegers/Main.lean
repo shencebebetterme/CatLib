@@ -22,6 +22,7 @@ open CatLib CatLib.CyclotomicMean
 #check Exceptional
 #check FusionCategory.fp_exceptional
 #check FusionCategory.finite_dimensions
+#check FusionCategory.fp_reduction
 
 -- Theorem 1.0.3, the FP dimension obstruction for index realizations.
 #check RootedGraph
@@ -73,6 +74,11 @@ open CatLib CatLib.CyclotomicMean
 #check Small.minimal_dvd
 #check Small.common
 #check finite_small
+#check small_modulus
+#check Small.remove_eight
+#check Small.remove_nine
+#check Small.reduction
+#check reduction
 
 -- Alternative arithmetic proof in small degree.
 #check quadratic_data
