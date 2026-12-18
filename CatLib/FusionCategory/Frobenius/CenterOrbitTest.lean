@@ -97,11 +97,10 @@ theorem divisibility_of_small_spectra [IsFusionCategory ℂ (Center C)]
 
 end
 
-/-- Residual case after simultaneous categorical and signed tests. -/
-def CenterGeneratorTest : Prop :=
-  ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
+/-- The tests remaining at one specified generating label. -/
+def CenterCase {C : Type 1} [Category.{0} C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
     [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
-    (p : PivotalStructure C) (hs : p.IsSpherical) (x : SimpleClass C), IsTensorGenerator x.rep →
+    (p : PivotalStructure C) (hs : p.IsSpherical) (x : SimpleClass C) : Prop :=
     Subgroup.zpowers ((fusionUniversalGrading ℂ C).degree x) = ⊤ →
     ¬ Nonempty (BraidedCategory C) → 4 ≤ Fintype.card (SimpleClass C) →
     ¬ NilpotentSide x.rep →
@@ -112,15 +111,12 @@ def CenterGeneratorTest : Prop :=
     IsIntegral ℤ (categoricalDimOfIso ℂ (simpleDoubleDualIso (C := C) ℂ) ^ 2 /
       squaredNormOfIso ℂ (simpleDoubleDualIso ℂ x))
 
-theorem divisibility_of_center_generator_test (test : CenterGeneratorTest)
-    (C : Type*) [Category* C] [FusionCategory ℂ C] : Divisibility C := by
-  apply divisibility_of_spherical _ C
-  intro E _ _ _ p hs
-  apply (divisibility_iff_spherical p hs).mp
-  intro s X _ u
-  apply of_generated_simple s X u
-  intro _ x gen
-  let A := (Local.generated X).Category
+theorem of_center_case {A : Type 1} [Category.{0} A] [FusionCategory ℂ A]
+    [Fintype (SimpleClass A)] [IsFusionCategory ℂ (Center A)] [Fintype (SimpleClass (Center A))]
+    (p : PivotalStructure A) (hp : p.IsSpherical) (x : SimpleClass A)
+    (gen : IsTensorGenerator x.rep) (test : CenterCase p hp x) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ (simpleDoubleDualIso (C := A) ℂ) ^ 2 /
+      squaredNormOfIso ℂ (simpleDoubleDualIso ℂ x)) := by
   let t := simpleDoubleDualIso (C := A) ℂ
   by_cases br : Nonempty (BraidedCategory A)
   · let := br.some
@@ -138,13 +134,31 @@ theorem divisibility_of_center_generator_test (test : CenterGeneratorTest)
   by_contra fail
   have g := obstruction_of_failure t x n fail
   obtain ⟨y,hy,b⟩ := g.meets x
+  have z := center_obstruction_of_failure _ hp t x fail
+  exact fail (test degree br rank nil n hn (pair_obstruction_of_failure t n x fail)
+    _ g z (z.mixed _ hp) ⟨y,hy,b,bad_ne_norm t x b⟩)
+
+/-- Residual case after simultaneous categorical and signed tests. -/
+def CenterGeneratorTest : Prop :=
+  ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
+    [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
+    (p : PivotalStructure C) (hs : p.IsSpherical) (x : SimpleClass C), IsTensorGenerator x.rep →
+    CenterCase p hs x
+
+theorem divisibility_of_center_generator_test (test : CenterGeneratorTest)
+    (C : Type*) [Category* C] [FusionCategory ℂ C] : Divisibility C := by
+  apply divisibility_of_spherical _ C
+  intro E _ _ _ p hs
+  apply (divisibility_iff_spherical p hs).mp
+  intro s X _ u
+  apply of_generated_simple s X u
+  intro _ x gen
+  let A := (Local.generated X).Category
   let := fusionCategory_center ℂ A
   let := SimpleClass.fintype ℂ (Center A)
   let F := (Local.generated X).property.ι
   have hp : (p.restrict F).IsSpherical := hs.restrict F
-  have z := center_obstruction_of_failure _ hp t x fail
-  exact fail (test A _ hp x gen degree br rank nil n hn (pair_obstruction_of_failure t n x fail)
-    _ g z (z.mixed _ hp) ⟨y,hy,b,bad_ne_norm t x b⟩)
+  exact of_center_case _ hp x gen (test A _ hp x gen)
 
 theorem center_generator_test_iff : CenterGeneratorTest ↔
     ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], Divisibility C := by

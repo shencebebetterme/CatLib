@@ -19,7 +19,7 @@ is self-dual. The category need not have a pivotal structure.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.Frobenius.Exchange
+namespace CatLib.Frobenius.DeligneExchange
 open CategoryTheory MonoidalCategory Limits EquivariantObject CategoricalGroupAction FusionCenter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
@@ -112,4 +112,4 @@ theorem norm_induction (X : C) [Simple X] [Simple ((F).obj X)]
     quantumDimension ℂ (rightAdjointMate (P.inv.app Y)) = _
   rw [left,right,sq,mul_assoc]
 
-end CatLib.Frobenius.Exchange
+end CatLib.Frobenius.DeligneExchange

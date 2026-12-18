@@ -42,6 +42,7 @@ public import CatLib.FusionCategory.Frobenius.PerturbationMoments
 public import CatLib.FusionCategory.Frobenius.RankThreeDivisibility
 public import CatLib.FusionCategory.Frobenius.ReflectionModel
 public import CatLib.FusionCategory.Frobenius.RemainingCenters
+public import CatLib.FusionCategory.Frobenius.SelfDualGenerator
 public import CatLib.FusionCategory.Frobenius.TowerObstruction
 public import CatLib.FusionCategory.Frobenius.TraceCriteria
 public import CatLib.FusionCategory.Frobenius.UniformBraidLattice
@@ -76,6 +77,10 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   Every central restriction row must avoid the signed relation lattice.
   `Frobenius.divisibility_of_mixed_test` uses the resulting mixed Gram bounds
   and `Frobenius.divisibility_of_small_spectra` uses the twist counts.
+* `Frobenius.selfDual_generator_test_iff` reduces further to self-dual
+  generators with at least four twists and universal grading of order
+  one or two. For a non-self-dual label the equivariant Deligne square
+  realizes the square of its quotient exactly.
 * `Frobenius.divisibility_of_exceptional_traces` reduces the general case
   to a single central generator at finitely many places per spherical
   category and pivot.

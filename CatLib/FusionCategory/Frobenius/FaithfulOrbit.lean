@@ -62,11 +62,12 @@ theorem generator_inside (X : C) :
     ((ClosedSimpleClasses.property_le_iff ..).mpr le _ Z.property)
   exact T.isTensor.of_iso (S.property.isoMk (X := W.obj) (Y := Z) e) W.property
 
-/-- It suffices to prove the ratio for the generating simple itself. -/
-theorem of_generated_simple (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+/-- Keep the identification with X when passing to its tensor subcategory. -/
+theorem of_generated_representative (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
     (X : C) [Simple X] (u : X ≅ (doubleDual C).obj X)
     (test : ∀ [Fintype (SimpleClass (Local.generated X).Category)]
       (x : SimpleClass (Local.generated X).Category), IsTensorGenerator x.rep →
+      Nonempty (x.rep.obj ≅ X) →
       IsIntegral ℤ (categoricalDimOfIso ℂ (simpleDoubleDualIso (C := (Local.generated X).Category) ℂ) ^ 2 /
         squaredNormOfIso ℂ (simpleDoubleDualIso ℂ x))) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) := by
@@ -84,12 +85,24 @@ theorem of_generated_simple (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C)
     rw [isTensorGenerator_iff_singleton ℂ,SimpleClass.of_rep]
     exact (isTensorGenerator_iff_singleton ℂ Y).mp (generator_inside X)
   have h : IsIntegral ℤ (categoricalDimOfIso ℂ t ^ 2 / squaredNormOfIso ℂ (t (SimpleClass.of Y))) :=
-    test _ gen
+    test _ gen ⟨(S.property.ι).mapIso (SimpleClass.repOfIso Y)⟩
   rw [squaredNormOfIso_congr ℂ (SimpleClass.repOfIso Y) _ v] at h
   rw [squaredNormOfIso_map ℂ F v u]
   have nz := categoricalDimOfIso_ne_zero ℂ t
   have r := ((S.intrinsicIndex_isIntegral s t).pow 2).mul h
   rwa [div_pow,div_mul_div_cancel₀ (pow_ne_zero 2 nz)] at r
+
+/-- It suffices to prove the ratio for the generating simple itself. -/
+theorem of_generated_simple (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+    (X : C) [Simple X] (u : X ≅ (doubleDual C).obj X)
+    (test : ∀ [Fintype (SimpleClass (Local.generated X).Category)]
+      (x : SimpleClass (Local.generated X).Category), IsTensorGenerator x.rep →
+      IsIntegral ℤ (categoricalDimOfIso ℂ (simpleDoubleDualIso (C := (Local.generated X).Category) ℂ) ^ 2 /
+        squaredNormOfIso ℂ (simpleDoubleDualIso ℂ x))) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u) := by
+  apply of_generated_representative s X u
+  intro _ x gen _
+  exact test x gen
 
 end
 

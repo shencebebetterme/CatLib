@@ -31,7 +31,7 @@ def SelfDualSphericalTest : Prop :=
       (X : C) [Simple X] (u : X ≅ (doubleDual C).obj X), Nonempty (X ≅ Xᘁ) →
         IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ u)
 
-namespace Exchange
+namespace DeligneExchange
 open BalancedCover
 open scoped CatLib.BalancedCover.Cover
 
@@ -81,7 +81,7 @@ theorem four_mul (test : SelfDualSphericalTest)
   rw [mul_pow,sq (4 : ℂ),mul_assoc]
   exact (show IsIntegral ℤ (4 : ℂ) by exact_mod_cast (isIntegral_natCast (B := ℂ) 4)).mul a
 
-end Exchange
+end DeligneExchange
 
 theorem divisibility_of_selfDual_spherical (test : SelfDualSphericalTest)
     (C : Type*) [Category* C] [FusionCategory ℂ C] : Divisibility C := by
@@ -92,7 +92,7 @@ theorem divisibility_of_selfDual_spherical (test : SelfDualSphericalTest)
   apply isIntegral_of_integral_four_mul_pow
   intro n hn
   obtain ⟨A,c,f,t,j,dim,norm⟩ := exists_deligne_power ℂ s i n hn
-  have hc := Exchange.four_mul test t j
+  have hc := DeligneExchange.four_mul test t j
   rw [dim,norm,← pow_mul,mul_comm n,pow_mul,← div_pow] at hc
   exact hc
 

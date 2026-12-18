@@ -12,7 +12,7 @@ public import Mathlib.Data.ZMod.Basic
 
 @[expose] public section
 noncomputable section
-namespace CatLib.Frobenius.Exchange
+namespace CatLib.Frobenius.DeligneExchange
 open CategoryTheory MonoidalCategory CategoricalGroupAction Functor.LaxMonoidal
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
@@ -139,4 +139,4 @@ theorem unitComparison :
   mul_monoidal := comparison k C
   one_monoidal := unitComparison k C
 
-end CatLib.Frobenius.Exchange
+end CatLib.Frobenius.DeligneExchange

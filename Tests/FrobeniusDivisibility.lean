@@ -24,6 +24,13 @@ example : GeneratorTest ↔ Palcoux.Theorem11 := generator_test_iff
 
 example : CenterGeneratorTest ↔ Palcoux.Theorem11 := center_generator_test_iff
 
+example : SelfDualSphericalTest ↔ Palcoux.Theorem11 := selfDual_spherical_test_iff
+
+example : SelfDualGeneratorTest ↔ Palcoux.Theorem11 := selfDual_generator_test_iff
+
+example (test : SelfDualGeneratorTest) : Palcoux.Intrinsic C :=
+  Palcoux.intrinsic_iff.mpr (divisibility_of_selfDual_generator_test test C)
+
 example (test : CenterGeneratorTest) : Palcoux.Intrinsic C :=
   Palcoux.intrinsic_iff.mpr (divisibility_of_center_generator_test test C)
 
@@ -1497,6 +1504,11 @@ end
 #print axioms divisibility_of_mixed_test
 #print axioms divisibility_of_small_spectra
 #print axioms center_generator_test_iff
+#print axioms DeligneExchange.tensorAction
+#print axioms DeligneExchange.norm_induction
+#print axioms DeligneExchange.realize_square
+#print axioms selfDual_spherical_test_iff
+#print axioms selfDual_generator_test_iff
 #print axioms divisibility_of_stable_orbits
 #print axioms boundedDiagonal_of_nilpotent
 #print axioms LocalChain.local_divisibility_of_nilpotent_side

@@ -18,7 +18,7 @@ duality. The group order cancels from the quotient exactly.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.Frobenius.Exchange
+namespace CatLib.Frobenius.DeligneExchange
 open CategoryTheory MonoidalCategory FusionCenter DeligneTensorProduct CategoricalGroupAction
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
@@ -95,4 +95,4 @@ theorem realize_square (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj 
       (pow_ne_zero _ (Nat.cast_ne_zero.mpr (Fintype.card_ne_zero (α := Two))))]
   rw [div_pow,← sq,← sq]
 
-end CatLib.Frobenius.Exchange
+end CatLib.Frobenius.DeligneExchange

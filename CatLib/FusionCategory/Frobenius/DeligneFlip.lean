@@ -18,7 +18,7 @@ its square is the identity even on morphisms, without a braiding on C.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.Frobenius.Exchange
+namespace CatLib.Frobenius.DeligneExchange
 open CategoryTheory MonoidalCategory LinearTensorProduct DeligneTensorProduct AdditiveEnvelope
 open scoped TensorProduct Classical
 set_option backward.isDefEq.respectTransparency false
@@ -87,4 +87,4 @@ theorem swap_unit : Functor.LaxMonoidal.ε (swap k C) = 𝟙 _ :=
 theorem swap_tensor (X Y : Q) : Functor.LaxMonoidal.μ (swap k C) X Y = 𝟙 _ :=
   (id_eq_reindex _).symm
 
-end CatLib.Frobenius.Exchange
+end CatLib.Frobenius.DeligneExchange
