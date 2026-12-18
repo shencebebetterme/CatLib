@@ -20,8 +20,14 @@ The [bimonad library](../../CatLib/CategoryTheory/Monoidal/Bimonad/) uses Mathli
 
 [Propositions 6.1 and 6.3](../../CatLib/CategoryTheory/MonadSections.lean) compare three descriptions each of semisimplicity and separability for arbitrary monads. [Theorem 6.5](../../CatLib/CategoryTheory/Monoidal/Bimonad/Maschke.lean) gives equivalence with existence of a normalized cointegral for a right Hopf monad. The natural section is obtained by tensoring with the cointegral and inverting the right Hopf operator at the unit. This projection formula alone suffices for the decomposition and Maschke arguments.
 
+## R-matrices, twists and the ribbon condition
+
+[Theorem 8.5](../../CatLib/CategoryTheory/Monoidal/Bimonad/RMatrix/Classification.lean) is an equivalence of types between R-matrices and braidings on the algebra category. Restricting an exchange to free algebras and precomposing with the monad units recovers R. Evaluating R followed by the two algebra actions recovers the exchange. Convolution invertibility gives isomorphisms, (55) gives linearity and (56)–(57) give the two hexagons. All four implications are reversible. Corollary 8.8 follows by transporting duals through this braiding.
+
+[Theorem 8.13](../../CatLib/CategoryTheory/Monoidal/Bimonad/RMatrix/Twist.lean) identifies twists with CatLib’s `BraidingTwist` on algebras. The proof evaluates the convolution products of (59) on free algebras and uses the [monad element correspondence](../../CatLib/CategoryTheory/MonadElements.lean). For the explicit choices of duals from the antipodes, [equation (60)](../../CatLib/CategoryTheory/Monoidal/Bimonad/RMatrix/Ribbon.lean) is equivalent to `BraidingTwist.IsRibbon`.
+
 ## Adjunctions
 
 [Theorem 9.1](../../CatLib/CategoryTheory/Monoidal/Bimonad/Hopf.lean) constructs a Hopf monad from an adjunction between rigid categories with strong monoidal right adjoint. The [comparison functor](../../CatLib/CategoryTheory/Monoidal/Bimonad/Adjunction.lean) is strong monoidal. Its [comparison identities](../../CatLib/CategoryTheory/Monoidal/Bimonad/Free.lean) cover the tensor and unit maps for both composites. The one-sided statements only need the chosen duals of the objects in the image of the left adjoint, as in Remark 9.3.
 
-Universal integrals, sovereign structures, R-matrices, twists and the bimodule reconstruction application are outside the current reader.
+Universal integrals, sovereign structures, Drinfeld elements and the bimodule reconstruction application are outside the current reader.

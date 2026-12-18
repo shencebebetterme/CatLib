@@ -15,6 +15,16 @@ Alain Bruguières and Alexis Virelizier,
 
 open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 
+-- Lemmas 1.2 to 1.4, including the two-variable exchange case.
+#print axioms Element.correspondence
+#print axioms Element.central_iff
+#print axioms Element.inverse_iff
+#print axioms Element.invertible_iff
+#print axioms Element.automorphism
+#print axioms exchangeEquiv
+#print axioms Exchange.inverse_iff
+#print axioms Exchange.invertible_iff
+
 -- Section 2. Tensor structure on the category of algebras.
 #print axioms IsBimonad
 #print axioms Bimonad.tensor
@@ -89,6 +99,23 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms cointegral_iff
 #print axioms cointegralSection
 #print axioms maschke
+
+-- Theorems 8.5, 8.13 and Corollary 8.8.
+#print axioms RMatrix
+#print axioms Exchange.linear_iff
+#print axioms Exchange.reverse_iff
+#print axioms Exchange.forward_iff
+#print axioms RMatrix.crossing
+#print axioms RMatrix.braiding
+#print axioms RMatrix.ofBraiding
+#print axioms RMatrix.classification
+#print axioms RMatrix.antipodes
+#print axioms RMatrix.Twist
+#print axioms RMatrix.balanced_iff
+#print axioms RMatrix.twists
+#print axioms preferred
+#print axioms RMatrix.Twist.SelfDual
+#print axioms RMatrix.ribbon_iff
 
 -- Theorem 9.1 and Remarks 9.2–9.3.
 #print axioms ofAdjunction

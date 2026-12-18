@@ -15,6 +15,16 @@ Alain Bruguières and Alexis Virelizier,
 
 open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 
+-- Lemmas 1.2 to 1.4, including the two-variable exchange case.
+#check Element.correspondence
+#check Element.central_iff
+#check Element.inverse_iff
+#check Element.invertible_iff
+#check Element.automorphism
+#check exchangeEquiv
+#check Exchange.inverse_iff
+#check Exchange.invertible_iff
+
 -- Section 2. Tensor structure on the category of algebras.
 #check IsBimonad
 #check Bimonad.tensor
@@ -89,6 +99,23 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check cointegral_iff
 #check cointegralSection
 #check maschke
+
+-- Theorems 8.5, 8.13 and Corollary 8.8.
+#check RMatrix
+#check Exchange.linear_iff
+#check Exchange.reverse_iff
+#check Exchange.forward_iff
+#check RMatrix.crossing
+#check RMatrix.braiding
+#check RMatrix.ofBraiding
+#check RMatrix.classification
+#check RMatrix.antipodes
+#check RMatrix.Twist
+#check RMatrix.balanced_iff
+#check RMatrix.twists
+#check preferred
+#check RMatrix.Twist.SelfDual
+#check RMatrix.ribbon_iff
 
 -- Theorem 9.1 and Remarks 9.2–9.3.
 #check ofAdjunction

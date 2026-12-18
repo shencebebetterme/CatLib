@@ -8,5 +8,6 @@ module
 public import CatLib.CategoryTheory.Monoidal.Bimonad.AntiComultiplicative
 public import CatLib.CategoryTheory.Monoidal.Bimonad.HopfEquivalence
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Maschke
+public import CatLib.CategoryTheory.Monoidal.Bimonad.RMatrix.Ribbon
 
 /-! # Bimonads, antipodes and Hopf modules -/

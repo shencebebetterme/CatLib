@@ -48,6 +48,12 @@ scoped instance adjMonoidal : T.adj.IsMonoidal where
     rw [IsBimonad.unit_tensor_assoc,tensorHom_comp_tensorHom,M.unit,N.unit]
     simp
 
+theorem extend_unit (X Y : C) :
+    T.map (T.η.app X ⊗ₘ T.η.app Y) ≫ (T.free.obj X ⊗ T.free.obj Y).a = δ T.toFunctor X Y := by
+  change _ ≫ δ T.toFunctor _ _ ≫ (T.μ.app X ⊗ₘ T.μ.app Y) = _
+  rw [← δ_natural_assoc,tensorHom_comp_tensorHom,T.right_unit,T.right_unit]
+  simp
+
 open Functor.LaxMonoidal Functor.Monoidal
 variable {D : Type*} [Category* D] [MonoidalCategory D]
   {F : C ⥤ D} {U : D ⥤ C} (a : F ⊣ U) [F.OplaxMonoidal] [U.Monoidal] [a.IsMonoidal]

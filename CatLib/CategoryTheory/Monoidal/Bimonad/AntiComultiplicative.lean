@@ -6,6 +6,7 @@ Created: 2026-12-18 07:39:20 +08:00
 module
 
 public import CatLib.CategoryTheory.Monoidal.Bimonad.AntiMultiplicative
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Free
 public import CatLib.CategoryTheory.Monoidal.Bimonad.TensorMates
 public import CatLib.CategoryTheory.Monoidal.Bimonad.TensorPairing
 
@@ -19,12 +20,6 @@ universe v u
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 variable {T : Monad C} [IsBimonad T]
-
-theorem extend_unit (T : Monad C) [IsBimonad T] (X Y : C) :
-    T.map (T.η.app X ⊗ₘ T.η.app Y) ≫ (T.free.obj X ⊗ T.free.obj Y).a = δ T.toFunctor X Y := by
-  change _ ≫ δ T.toFunctor _ _ ≫ (T.μ.app X ⊗ₘ T.μ.app Y) = _
-  rw [← δ_natural_assoc,tensorHom_comp_tensorHom,T.right_unit,T.right_unit]
-  simp
 
 namespace LeftAntipode
 variable [RightRigidCategory C] (s : LeftAntipode T)
