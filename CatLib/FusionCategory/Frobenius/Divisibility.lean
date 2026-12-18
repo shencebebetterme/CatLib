@@ -39,7 +39,7 @@ public import CatLib.FusionCategory.Frobenius.OrderedTests
 public import CatLib.FusionCategory.Frobenius.ParityResults
 public import CatLib.FusionCategory.Frobenius.PeriodMatch
 public import CatLib.FusionCategory.Frobenius.PerturbationMoments
-public import CatLib.FusionCategory.Frobenius.OrbitExcess
+public import CatLib.FusionCategory.Frobenius.OrbitMinors
 public import CatLib.FusionCategory.Frobenius.ReflectionModel
 public import CatLib.FusionCategory.Frobenius.RemainingCenters
 public import CatLib.FusionCategory.Frobenius.PairedGram
@@ -96,6 +96,11 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   stage of the upper central series the rank exceeds the number of
   orbits by at most two. In particular `Frobenius.divisibility_of_graded_rank`
   applies when the rank is at most the universal grading order plus two.
+* `Tower.joint_of_failure` gives one character over a finite commutative
+  ring and one prime for every stage, subcategory and central restriction.
+  `Frobenius.divisibility_of_prime_support` tests ordinary fusion rules
+  and central rows. `Tower.of_coprime_minors` permits combining determinants
+  from different orbits to settle the quotient of a single simple.
 * `Frobenius.degree_two_generator_test_iff` permits assuming the grading
   has order two, every stage has rank at least four, and the ambient
   rank is at least six and exceeds every orbit count by at least four.

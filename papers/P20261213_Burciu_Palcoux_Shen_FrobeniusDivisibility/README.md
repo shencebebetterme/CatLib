@@ -80,6 +80,18 @@ $$m\le L,\qquad 2(G_{ii}+m)\le (L-m)^2+4L.$$
 
 Indeed each excess multiplicity over one has an equal partner, so its size is at most half the total excess. This halves the quadratic term in the bound on $G_{ii}$.
 
+### A single finite quotient for all stages
+
+Suppose a spherical category has a simple $x$ with $D/\delta_x$ nonintegral. In the ring of integers of the dimension field, choose an ideal maximal among those containing $\delta_x$ and avoiding $D$. The [finite quotient](../../CatLib/FusionCategory/Frobenius/FiniteObstruction.lean) keeps $\bar D$ nonzero, and every nonzero element divides $\bar D$. Multiplication by a nonunit has a nonzero kernel, so every nonunit annihilates $\bar D$. The additive order of $\bar D$ is a prime $\ell$. Passing straight to a field could lose $\bar D$.
+
+The [reduced dimension character](../../CatLib/FusionCategory/Frobenius/FiniteCharacter.lean) $w_i=\bar\delta_i$ obeys the ordinary fusion rules. All central restriction sums $\sum_i B_{bi}w_i$ and all subcategory dimensions remain nonzero because they divide $D$ in the ring of integers. For each orbit $O$ at each positive stage,
+$$|U(\mathcal C)|\sum_{i\in O} w_i^2\ne0.$$
+The [same support](../../CatLib/FusionCategory/Frobenius/JointObstruction.lean) $V=\{i:w_i\ne0\}$ works for every label outside $V$, including $x$. It satisfies the [signed tests](../../CatLib/FusionCategory/Frobenius/CommonSupport.lean) simultaneously. It can be smaller than the set defined using nonintegral ratios alone.
+
+For the [integer test](../../CatLib/FusionCategory/Frobenius/PrimeSupport.lean), kill labels outside $V$, identify duals, commute products, and close these relations under integer combinations and multiplication by simples on both sides. If a multiple of a surviving label, a central restriction row or a subcategory sum of squares lies in the resulting lattice, the multiplier is divisible by $\ell$. Each positive-stage orbit contains some label with this property even after multiplying that label by the grading order. In the degree-two reduction this forces every mixing multiplicity on an obstructed pair to be divisible by the same odd prime, or all of them to be divisible by four.
+
+A [determinant criterion](../../CatLib/FusionCategory/Frobenius/OrbitMinors.lean) uses only ordinary fusion multiplicities. Choose a square matrix whose rows are products $a_i x$ and whose columns include every possible output except possibly $x$. The columns must also cover a positive-stage orbit apart from $x$. If its determinant divides $m|U(\mathcal C)|$, then $\ell$ divides $m$. Thus two such matrices with coprime multipliers prove the quotient integral. Their sizes, stages and orbits may differ. Excluding all joint obstructions is still open.
+
 ### The four-twist case without a weak-integrality hypothesis
 
 A [one-dimensional character](../../CatLib/FusionCategory/Frobenius/LocalTwistField.lean) $\chi$ gives a twist-one constituent of induction of the unit. The generalized indicator at this constituent computes the twist moments with weights $\overline{B_{bi}\chi(Fb)/f_\chi}$, where $F$ is the forgetful functor and $f_\chi$ the formal codegree. If all twists above $i$ are $n$-th roots, the degree-$n$ trace is $\overline{\chi(i)}$. In particular, if $i$ generates, all Frobenius–Perron dimensions lie in $\mathbb Q(\zeta_n)$. For $n=3,4,6$ this forces integrality.

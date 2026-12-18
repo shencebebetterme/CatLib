@@ -43,6 +43,17 @@ example [Fintype (SimpleClass C)]
     Palcoux.Intrinsic C :=
   Palcoux.intrinsic_iff.mpr (divisibility_of_graded_rank bound)
 
+example [Fintype (SimpleClass C)] (p : PivotalStructure C) (hs : p.IsSpherical)
+    (full : ∀ V l, Tower.PrimeOrbit.Test (C := C) V l → V = Set.univ) : Palcoux.Intrinsic C :=
+  Palcoux.intrinsic_iff.mpr (divisibility_of_prime_support p hs full)
+
+example [Fintype (SimpleClass C)] (p : PivotalStructure C) (hs : p.IsSpherical)
+    (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep) (x : SimpleClass C)
+    {a b : ℤ} (ha : Tower.PrimeOrbit.Minor x a) (hb : Tower.PrimeOrbit.Minor x b)
+    (cop : IsCoprime a b) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
+  Tower.of_coprime_minors p hs s x ha hb cop
+
 example : DegreeTwoGeneratorTest ↔ Palcoux.Theorem11 := degree_two_generator_test_iff
 
 example (test : DegreeTwoGeneratorTest) : Palcoux.Intrinsic C :=
@@ -1572,6 +1583,14 @@ end
 #print axioms Tower.pair_even_generators
 #print axioms Tower.pair_integral_bound
 #print axioms Tower.even_pair_obstruction
+#print axioms Tower.Residue.separate
+#print axioms Tower.Residue.of_failure
+#print axioms Tower.PrimeOrbit.common_prime
+#print axioms Tower.JointObstruction.pair
+#print axioms Tower.joint_of_failure
+#print axioms divisibility_of_prime_support
+#print axioms Tower.PrimeOrbit.Test.minor
+#print axioms Tower.of_coprime_minors
 #print axioms Palcoux.theorem11_intrinsic
 #print axioms Palcoux.theorem11_of_configuration_covers
 #print axioms integral_basis_at_place

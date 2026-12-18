@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.MarkedGenerator
 public import CatLib.FusionCategory.Frobenius.SelfDualGenerator
-public import CatLib.FusionCategory.Frobenius.GradedPair
+public import CatLib.FusionCategory.Frobenius.JointObstruction
 
 /-! # Reduction to generators of degree two
 
@@ -29,7 +29,7 @@ set_option maxHeartbeats 2000000
 set_option synthInstance.maxSize 4096
 
 /-- The two remaining spectral cases, subject in both instances to
-the simultaneous terminal-orbit and central restriction tests. -/
+one common prime and support for all stages and central restrictions. -/
 def DegreeTwoGeneratorTest : Prop :=
   ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
     [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
@@ -38,11 +38,14 @@ def DegreeTwoGeneratorTest : Prop :=
     6 ≤ Fintype.card (SimpleClass C) →
     (∀ n, 4 ≤ (Finset.univ.filter (· ∈ piece C n (fusionUnitClass ℂ))).card) →
     (∀ n, orbitCount C n + 4 ≤ Fintype.card (SimpleClass C)) →
-    EvenPairObstruction x →
+    ∀ V l, x ∉ V → JointObstruction p hs V l →
     (∀ z ∈ spectrum p hs x, -z ∈ spectrum p hs x) → Even (spectrum p hs x).card →
     (((spectrum p hs x).card = 4 ∧ IsIntegralFusion (C := C) ℂ ∧
       ∀ z ∈ spectrum p hs x, z ^ 4 = 1) ∨ 6 ≤ (spectrum p hs x).card) →
-    CenterCase p hs x
+    Subgroup.zpowers ((fusionUniversalGrading ℂ C).degree x) = ⊤ →
+    ¬ Nonempty (BraidedCategory C) → ¬ NilpotentSide x.rep →
+    IsIntegral ℤ (categoricalDimOfIso ℂ (simpleDoubleDualIso (C := C) ℂ) ^ 2 /
+      squaredNormOfIso ℂ (simpleDoubleDualIso ℂ x))
 
 namespace DeligneExchange
 open BalancedCover
@@ -69,10 +72,12 @@ theorem of_marked [Fintype (SimpleClass C)]
   have two := (IsTensorGenerator.card_of_selfDual ℂ gen e.symm).resolve_left
     (nontrivial_degree (Local.generated i.rep) x i a nz)
   apply of_center_case _ hp x gen
-  intro degree br rank nil n hn pair V obs center mixed different
-  have twists := (center.twists x obs.outside).2 ⟨e⟩
+  intro degree br _ nil n hn _ _ _ _ _ _
   have even := even_spectrum _ hp x gen two
   by_contra fail
+  obtain ⟨V,l,out,joint⟩ := joint_of_failure _ hp (simpleDoubleDualIso ℂ) x fail
+  have obs := joint.signed x out n
+  have twists := (joint.center.twists x out).2 ⟨e⟩
   have missing : ¬ IsIntegral ℤ ((∑ j : SimpleClass A, pivotalDimension ℂ (p.restrict F) j.rep ^ 2) /
       pivotalDimension ℂ (p.restrict F) x.rep) := by
     intro h
@@ -91,8 +96,8 @@ theorem of_marked [Fintype (SimpleClass C)]
     rw [two] at le
     exact (Nat.add_le_add_right le 4).trans (excess n)
   refine fail (test A _ hp x gen ⟨e⟩ two six large excess
-    (even_pair_obstruction _ two x fail) (fun _ hz => spectrum_neg _ hp x gen two hz)
-    even ?_ degree br rank nil n hn pair V obs center mixed different)
+    V l out joint (fun _ hz => spectrum_neg _ hp x gen two hz)
+    even ?_ degree br nil)
   by_cases h : (spectrum _ hp x).card = 4
   · exact Or.inl ⟨h,integral_four_of_no_cubic _ hp x e gen (no_cubic_of_order_two x e gen two) h missing⟩
   right
@@ -153,7 +158,7 @@ theorem divisibility_of_degree_two_generator_test (test : DegreeTwoGeneratorTest
 theorem degree_two_generator_test_iff : DegreeTwoGeneratorTest ↔
     ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], Divisibility C := by
   refine ⟨fun h C _ _ => divisibility_of_degree_two_generator_test h C,?_⟩
-  intro all C _ _ _ _ _ p hs x gen _ _ _ _ _ _ _ _ _
-  exact (center_generator_test_iff.mpr all) C p hs x gen
+  intro all C _ _ _ _ _ p hs x _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  exact all C (simpleDoubleDualIso ℂ) x.rep (simpleDoubleDualIso ℂ x)
 
 end CatLib.Frobenius
