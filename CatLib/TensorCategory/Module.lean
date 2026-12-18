@@ -28,6 +28,7 @@ public import CatLib.TensorCategory.Module.RelativeCenterAdjoint
 public import CatLib.TensorCategory.Module.TensorFunctorReconstruction
 public import CatLib.TensorCategory.Module.RegularModuleFunctors
 public import CatLib.TensorCategory.Module.RegularDual
+public import CatLib.TensorCategory.Module.RegularEvaluation
 public import CatLib.TensorCategory.Module.RegularDoubleDual
 public import CatLib.TensorCategory.Module.RelativeDeligneAlgebra
 public import CatLib.TensorCategory.Module.RelativeDeligneTransport

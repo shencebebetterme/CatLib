@@ -5,7 +5,7 @@ Created: 2026-12-17 22:23:06 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Deligne.ExactFactorization
+public import CatLib.FusionCategory.Deligne.ExtensionDuality
 
 /-! # Exact factorizations and extensions of fusion categories
 
@@ -39,3 +39,21 @@ open CatLib.ClosedSimpleClasses
 #check CatLib.DeligneTensorProduct.monoidalLift
 #check ExactFactorization.isEquivalence_lift
 #check ExactFactorization.tensor_equivalence
+
+-- Theorem 4.1. Regular extensions and the two applications of duality.
+#check CatLib.RelativeSequence.orbit_equivalence
+#check CatLib.ModuleFunctor.regularEvaluation
+#check CatLib.ModuleFunctor.regularEvaluation_monoidal
+#check CatLib.RelativeSequence.Translations.embedding
+#check CatLib.RelativeSequence.mixed_orbit
+#check CatLib.RelativeSequence.orbit_intersection
+#check CatLib.RelativeSequence.factor_of_orbit
+#check CatLib.RelativeSequence.regular_factorization
+#check CatLib.RelativeSequence.dual_factorization
+#check ExactFactorization.ordered_equivalence
+#check ExactFactorization.product
+#check ExactFactorization.extends_action
+#check ExactFactorization.sliceLinear
+#check ExactFactorization.closed
+#check ExactFactorization.regular_exact
+#check ExactFactorization.dual_extension

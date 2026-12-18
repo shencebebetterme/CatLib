@@ -7,5 +7,6 @@ module
 
 public import CatLib.TensorCategory.RelativeSequence.Bidual
 public import CatLib.TensorCategory.RelativeSequence.Semisimple
+public import CatLib.TensorCategory.RelativeSequence.Translation
 
 /-! # Exact sequences of tensor categories relative to a module category -/

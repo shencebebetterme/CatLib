@@ -3,7 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-17 22:23:09 +08:00
 -/
-import CatLib.FusionCategory.Deligne.ExactFactorization
+import CatLib.FusionCategory.Deligne.ExtensionDuality
 
 /-! # Exact factorization with no ambient braiding -/
 
@@ -39,3 +39,21 @@ example {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionC
 #print axioms CatLib.DeligneTensorProduct.monoidalLift
 #print axioms ExactFactorization.isEquivalence_lift
 #print axioms ExactFactorization.tensor_equivalence
+
+-- Theorem 4.1. Regular extensions and the two applications of duality.
+#print axioms CatLib.RelativeSequence.orbit_equivalence
+#print axioms CatLib.ModuleFunctor.regularEvaluation
+#print axioms CatLib.ModuleFunctor.regularEvaluation_monoidal
+#print axioms CatLib.RelativeSequence.Translations.embedding
+#print axioms CatLib.RelativeSequence.mixed_orbit
+#print axioms CatLib.RelativeSequence.orbit_intersection
+#print axioms CatLib.RelativeSequence.factor_of_orbit
+#print axioms CatLib.RelativeSequence.regular_factorization
+#print axioms CatLib.RelativeSequence.dual_factorization
+#print axioms ExactFactorization.ordered_equivalence
+#print axioms ExactFactorization.product
+#print axioms ExactFactorization.extends_action
+#print axioms ExactFactorization.sliceLinear
+#print axioms ExactFactorization.closed
+#print axioms ExactFactorization.regular_exact
+#print axioms ExactFactorization.dual_extension
