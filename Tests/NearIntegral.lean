@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-17 21:42:26 +08:00
 -/
 import CatLib.FusionCategory.NearIntegral.Adjoint
+import CatLib.FusionRing.NearIntegral.Ising
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -36,6 +37,17 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms exists_nearIntegralAt_iff
 #print axioms isNearIntegralAt_iff_basedRing
 #print axioms isNearIntegralAt_iff_character
+
+-- Proposition 3.4 and the representation-indexed correction to Corollary 3.5.
+#print axioms BasedRingData.IsNearIntegralAt.regularPart_left
+#print axioms BasedRingData.IsNearIntegralAt.regularPart_zero
+#print axioms BasedRingData.IsNearIntegralAt.extension
+#print axioms BasedRingData.IsNearIntegralAt.exceptional_central
+#print axioms BasedRingData.IsNearIntegralAt.nonzero_classification
+#print axioms BasedRingData.IsNearIntegralAt.restrict_irreducible
+#print axioms BasedRingData.IsNearIntegralAt.restrict_nonPerron
+#print axioms BasedRingData.IsNearIntegralAt.codegrees
+#print axioms NearIntegral.Ising.inherited_mass
 
 -- Fusion category consequences.
 #print axioms IsNearIntegralAt.fusion_natural

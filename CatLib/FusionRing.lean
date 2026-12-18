@@ -19,7 +19,7 @@ public import CatLib.FusionRing.CharacterOrthogonality
 public import CatLib.FusionRing.Dimension.FPDimFunctoriality
 public import CatLib.FusionRing.Dimension.GeneratorField
 public import CatLib.FusionRing.Grading.GaloisDimension
-public import CatLib.FusionRing.NearIntegral.Characters
+public import CatLib.FusionRing.NearIntegral.Codegrees
 public import CatLib.FusionRing.Dimension.PositiveModulePerron
 public import CatLib.FusionRing.Dimension.SmallDimensions
 public import CatLib.FusionRing.Grading.AdjointComponents

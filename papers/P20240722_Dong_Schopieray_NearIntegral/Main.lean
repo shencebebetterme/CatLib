@@ -6,6 +6,7 @@ Created: 2026-12-17 21:42:24 +08:00
 module
 
 public import CatLib.FusionCategory.NearIntegral.Adjoint
+public import CatLib.FusionRing.NearIntegral.Ising
 
 /-! # Near-integral fusion
 
@@ -33,6 +34,17 @@ open CatLib
 #check exists_nearIntegralAt_iff
 #check isNearIntegralAt_iff_basedRing
 #check isNearIntegralAt_iff_character
+
+-- Proposition 3.4 and the representation-indexed correction to Corollary 3.5.
+#check BasedRingData.IsNearIntegralAt.regularPart_left
+#check BasedRingData.IsNearIntegralAt.regularPart_zero
+#check BasedRingData.IsNearIntegralAt.extension
+#check BasedRingData.IsNearIntegralAt.exceptional_central
+#check BasedRingData.IsNearIntegralAt.nonzero_classification
+#check BasedRingData.IsNearIntegralAt.restrict_irreducible
+#check BasedRingData.IsNearIntegralAt.restrict_nonPerron
+#check BasedRingData.IsNearIntegralAt.codegrees
+#check NearIntegral.Ising.inherited_mass
 
 -- Fusion category consequences.
 #check IsNearIntegralAt.fusion_natural

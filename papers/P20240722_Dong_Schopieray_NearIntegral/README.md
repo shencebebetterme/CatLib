@@ -10,6 +10,11 @@ Write ρ for the label missing from the subring, κ for the multiplicity of ρ i
 * **Proposition 3.3 and Theorem 3.6.** The [character proof](../../CatLib/FusionRing/NearIntegral/Characters.lean) constructs the second character by changing just the value at ρ to κ − d. Orthogonality gives uniqueness among characters distinct from the Perron character and nonzero at ρ. Conversely the disagreement at a single label forces the complement to be closed under multiplication and duality. These proofs allow noncommutative fusion rings.
 * The [category version](../../CatLib/FusionCategory/NearIntegral/Basic.lean) uses a full fusion subcategory of rank one less than the ambient category over an algebraically closed field. It proves the character criterion on the fusion matrix algebra and shows that the exceptional simple generates. Every other simple occurs in its square.
 
+## Higher-dimensional representations and formal codegrees
+
+* **Proposition 3.4.** The [complementary subring](../../CatLib/FusionRing/NearIntegral/Subring.lean) has an additive projection that deletes the ρ coordinate. A non-Perron irreducible representation annihilates the projection of ρ². Its composite with the projection is therefore a [unique irreducible extension](../../CatLib/FusionRing/NearIntegral/Extension.lean) killing ρ. Conversely, [every finite-dimensional irreducible](../../CatLib/FusionRing/NearIntegral/Representations.lean) killing ρ restricts to a non-Perron irreducible, and the others are precisely the two one-dimensional characters from Proposition 3.3.
+* **Corollary 3.5, corrected.** The [codegree list](../../CatLib/FusionRing/NearIntegral/Codegrees.lean) consists of the values on all non-Perron irreducibles of the complement, together with N + d² and N + (κ − d)². Removing the numerical value N, as in the [printed statement](https://arxiv.org/pdf/2407.15955#page=13), can lose a codegree. In the [Ising ring](../../CatLib/FusionRing/NearIntegral/Ising.lean) the character taking values (1, 0, −1) on weights (0, 1, 2) has codegree 2 = N. Both exceptional characters have codegree 4.
+
 ## Spherical structures and the Müger center
 
 * **Lemma 4.1.** Every complex near-integral fusion category admits a spherical structure and has a pseudo-unitary Galois conjugate. The [proof](../../CatLib/FusionCategory/NearIntegral/Spherical.lean) works in the spherical cover. A [quadratic comparison](../../CatLib/FusionRing/NearIntegral/Quadratic.lean) uses the integral quotient of the global dimensions and bounds on the signed fusion coefficients to identify an automorphism carrying the intrinsic dimension to the FP dimension.
@@ -39,4 +44,6 @@ Write ρ for the label missing from the subring, κ for the multiplicity of ρ i
 
 ## Remaining scope
 
-Proposition 4.4 on commutativity without a braiding and Proposition 4.13 on group representations also remain open. The general extension of higher-dimensional representations in Proposition 3.4, the complete formal codegree list and the case tables of Section 5 are outside the current reader.
+**Proposition 4.4 remains open here.** In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. This identifies a gap in that argument. It leaves open whether the proposition holds.
+
+Proposition 4.13 on group representations and the case tables of Section 5 remain outside the checked results.
