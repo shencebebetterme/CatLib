@@ -131,6 +131,13 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   sizes. A missing label on six leaves either two or four survivors.
   `DeligneExchange.of_paired_minors` deletes both partners before
   testing the determinant in any positive-stage orbit.
+  When the surviving columns are pairwise distinct and there are
+  at most four survivors, a missing input forces a repeated
+  surviving constituent by `DeligneExchange.FibonacciLoop.repeated_of_distinct`.
+  In particular `DeligneExchange.FibonacciLoop.of_six` proves the
+  divisibility directly on a full-span orbit of size six when every
+  stage product with the target has multiplicity at most one on
+  constituents with nonintegral dimension ratio to the target.
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections

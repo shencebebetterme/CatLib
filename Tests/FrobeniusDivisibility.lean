@@ -1967,6 +1967,13 @@ end
 #print axioms DeligneExchange.two_or_four
 #print axioms DeligneExchange.paired_test
 #print axioms DeligneExchange.of_paired_minors
+#print axioms DeligneExchange.FibonacciLoop.pair_dvd
+#print axioms DeligneExchange.FibonacciLoop.vanish_small
+#print axioms DeligneExchange.FibonacciLoop.mate_row
+#print axioms DeligneExchange.FibonacciLoop.repeated_of_distinct
+#print axioms DeligneExchange.FibonacciLoop.repeated
+#print axioms DeligneExchange.FibonacciLoop.of_distinct_columns
+#print axioms DeligneExchange.FibonacciLoop.of_six
 #print axioms fibonacciTest_of_cross
 #print axioms movingNormTest_of_cross
 #print axioms nonNaturalNormTest_of_cross

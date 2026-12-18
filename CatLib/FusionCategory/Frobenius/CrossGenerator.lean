@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.CrossObstruction
 public import CatLib.FusionCategory.Frobenius.SixOrbit
-public import CatLib.FusionCategory.Frobenius.PairedMinors
+public import CatLib.FusionCategory.Frobenius.RepeatedConstituent
 public import CatLib.FusionCategory.Frobenius.CubicExclusion
 public import CatLib.FusionCategory.Frobenius.ActorSupport
 public import CatLib.FusionCategory.Frobenius.IrrationalActor
@@ -21,7 +21,9 @@ rationally independent dimensions in every orbit. On orbits with
 full span a nonzero minor gives finitely many candidate primes.
 One prime and support must work simultaneously for all such orbits,
 the projected rows and the center. The Fibonacci involution pairs
-the labels of each orbit and preserves both supports. The second support comes from
+the labels of each orbit and preserves both supports. If at most four
+surviving columns are pairwise distinct, some stage product from the
+missing input must repeat a surviving constituent. The second support comes from
 the signed intrinsic dimensions. No equality of the two finite quotients
 or their residue characteristics is required.
 -/
@@ -68,6 +70,10 @@ def CrossGeneratorTest : Prop :=
     (∀ n, 6 * orbitCount C n ≤ Fintype.card (SimpleClass C)) →
     ∀ V l, x ∉ V → V ⊆ bad C x → JointObstruction p hs V l →
     DeligneExchange.PairedTest V l →
+    (∀ n u, u ∉ V → (PrimeOrbit.survivors V n u).card ≤ 4 →
+      DeligneExchange.FibonacciLoop.DistinctColumns V n u →
+      ∃ b ∈ (fusionBasedRingData (C := C) ℂ).upperCentralSeries (n+1),
+        ∃ j ∈ V, 2 ≤ PrimeOrbit.product b u j) →
     (∀ n u, u ∉ V → (Finset.univ.filter (· ∈ piece C (n+1) u)).card ≤
       Module.finrank ℚ (orbitSpan (n+1) u) →
       ∃ m : ℤ, m ≠ 0 ∧ PrimeOrbit.Minor u m ∧ (l : ℤ) ∣ m) →
@@ -103,7 +109,8 @@ theorem fibonacciTest_of_cross (test : CrossGeneratorTest) : DeligneExchange.Fib
   exact fail (test C p hs x gen moving nonnat nw (Perron.irrational_actor nw) sd two
     (rank_twelve two bound) path (orbit_triples motion) span (PrimeOrbit.span_le_action p hs)
     bound V l out (k.separates x out) joint
-    (DeligneExchange.paired_test p hs span joint.prime loop) (by
+    (DeligneExchange.paired_test p hs span joint.prime loop)
+    (fun _ _ miss size distinct => loop.repeated_of_distinct joint.prime miss distinct size) (by
       intro n u miss full
       obtain ⟨m,ne,cert⟩ := PrimeOrbit.full_span_minor p hs n u full
       exact ⟨m,ne,cert,joint.prime.dvd_minor miss cert⟩) field
