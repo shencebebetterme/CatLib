@@ -65,10 +65,13 @@ include h
 
 /-- A pointed nondegenerate subcategory has nonpointed centralizer of
 dimension four for a suitable choice of the complement to the fermion. -/
-theorem exists_pointed_factor (nd : IsMugerNondegenerate C) :
+theorem exists_fermion_complement (nd : IsMugerNondegenerate C) :
     ∃ S : ClosedSimpleClasses ℂ C, IsPointedTensorCategory (C := S.Category) ∧
       IsMugerNondegenerate S.Category ∧ IsMugerNondegenerate S.centralizer.Category ∧
-      S.centralizer.fpDim = 4 ∧ ¬ IsPointedTensorCategory (C := S.centralizer.Category) := by
+      S.centralizer.fpDim = 4 ∧ ¬ IsPointedTensorCategory (C := S.centralizer.Category) ∧
+      ∃ f : SimpleClass C, IsFermion f.rep ∧ (P).centralizer.mem f ∧
+        S ⊔ (P).centralizer = (P) ∧
+        ∀ i, (P).centralizer.mem i ↔ i = fusionUnitClass ℂ ∨ i = f := by
   obtain ⟨f, hf, pair⟩ := h.exists_neutral_fermion nd
   have eq : (P).centralizer = (γ).neutralClasses := by
     have e : (P).centralizer.property = (γ).neutralClasses.property := by
@@ -103,7 +106,7 @@ theorem exists_pointed_factor (nd : IsMugerNondegenerate C) :
   have four := S.fpDim_mul_centralizer_of_nondegenerate ns
   rw [h.global_eq_twice_pointed ℂ, ← dim] at four
   refine ⟨S, S.pointed_iff_le_invertibles.mpr le, ns, (S.nondegenerate_centralizer_iff ns).mpr nd,
-    mul_left_cancel₀ S.fpDim_pos.ne' (four.trans (by ring)), ?_⟩
+    mul_left_cancel₀ S.fpDim_pos.ne' (four.trans (by ring)), ?_, f, hf, tr, gen, by rw [eq]; exact pair⟩
   intro pt
   have top : (⊤ : ClosedSimpleClasses ℂ C) ≤ (P) :=
     (S.sup_centralizer_of_nondegenerate ns).ge.trans
@@ -113,6 +116,15 @@ theorem exists_pointed_factor (nd : IsMugerNondegenerate C) :
   have inv : IsTensorInvertible (SimpleClass.of X).rep := top (show
     (⊤ : ClosedSimpleClasses ℂ C).mem (SimpleClass.of X) from trivial)
   exact inv.of_iso (SimpleClass.repOfIso X)
+
+/-- A pointed nondegenerate subcategory has nonpointed centralizer of
+dimension four for a suitable choice of the complement to the fermion. -/
+theorem exists_pointed_factor (nd : IsMugerNondegenerate C) :
+    ∃ S : ClosedSimpleClasses ℂ C, IsPointedTensorCategory (C := S.Category) ∧
+      IsMugerNondegenerate S.Category ∧ IsMugerNondegenerate S.centralizer.Category ∧
+      S.centralizer.fpDim = 4 ∧ ¬ IsPointedTensorCategory (C := S.centralizer.Category) := by
+  obtain ⟨S, pt, ns, nc, d, np, _⟩ := h.exists_fermion_complement nd
+  exact ⟨S, pt, ns, nc, d, np⟩
 
 end
 section Ribbon
