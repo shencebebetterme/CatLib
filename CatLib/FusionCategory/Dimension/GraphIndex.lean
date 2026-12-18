@@ -5,7 +5,7 @@ Created: 2026-12-19 04:27:08 +08:00
 -/
 module
 
-public import CatLib.NumberTheory.SmallHouse.Maximum
+public import CatLib.NumberTheory.SmallHouse.DegreeThree
 public import CatLib.LinearAlgebra.RootedGraph.Abelian
 public import CatLib.FusionCategory.Sphericalization.CyclotomicTransfer
 public import CatLib.FusionCategory.Grading.GeneratorIndex
@@ -63,5 +63,12 @@ theorem fp_cos (X : C) (h : fusionFPDim k X ≤ 2) :
     fusionFPDim k X = 2 ∨ ∃ n : ℕ, 2 ≤ n ∧
       fusionFPDim k X = 2 * Real.cos (Real.pi/n) :=
   h.eq_or_lt.imp_right (CyclotomicMean.house_cos (fp_cyclotomic k X) (norm_fp k X) (fp_house k X))
+
+/-- Calegari–Morrison–Snyder, Theorem 1.0.1, through degree three
+of the squared dimension. -/
+theorem fp_exceptional (X : C) (lo : 2 < fusionFPDim k X) (hi : fusionFPDim k X ≤ 76/33)
+    (deg : (minpoly ℤ ((fusionFPDim k X : ℂ)^2)).natDegree ≤ 3) :
+    CyclotomicMean.Exceptional (fusionFPDim k X) :=
+  CyclotomicMean.degree_three (fp_cyclotomic k X) (fp_house k X) lo hi deg
 
 end CatLib.FusionCategory
