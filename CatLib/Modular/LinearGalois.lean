@@ -30,7 +30,7 @@ local notation "N" => ribbonTwistLevel r
 include hm
 set_option backward.isDefEq.respectTransparency false
 
-private theorem signed_rows (σ : ℂ ≃+* ℂ) (π : Equiv.Perm L)
+theorem signed_rows (σ : ℂ ≃+* ℂ) (π : Equiv.Perm L)
     (move : ∀ i j, σ (S i j / d i) = S (π i) j / d (π i))
     (sqD : δ ^ 2 = D) (nz : δ ≠ 0) :
     ∃ ε : L → ℂ, (∀ i, ε i = 1 ∨ ε i = -1) ∧

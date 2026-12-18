@@ -36,17 +36,14 @@ theorem conjugation_cube {s t g : B} (st : (s*t)^3 = s^2)
   rw [c.mul_pow,← map_pow,← map_pow,st,map_pow σ,map_pow] at eq
   exact mul_right_cancel (eq.trans (one_mul _).symm)
 
-theorem linear_symmetry (p : B →* H) (sur : Function.Surjective p)
-    (cent : ∀ z, p z = 1 → z ∈ center B) (root : Rooted p)
-    (ρ : SL(2,ZMod N) →* H) {s t g : B} (s4 : s^4 = 1) (st : (s*t)^3 = s^2)
+theorem projective_diagonal (p : B →* H) (sur : Function.Surjective p)
+    (ρ : SL(2,ZMod N) →* H) {s t g : B}
     (hs : ρ (inversion (ZMod N)) = p s) (ht : ρ (upper 1) = p t)
     (σ : B →* B) (stable : ∀ x, p x = 1 → p (σ x) = 1)
-    (left : σ s = g*s) (right : σ s = s*g⁻¹) (fixed : σ g = g)
-    {a : ℕ} (power : σ t = t^a) (ha : ∃ k : ℕ, a^2 = 1+12*k)
+    (left : σ s = g*s) (right : σ s = s*g⁻¹)
+    {a : ℕ} (power : σ t = t^a)
     (u : (ZMod N)ˣ) (hu : (a : ZMod N) = (u : ZMod N))
-    (projective : p (conj g t) = p (t^(a^2))) : conj g t = σ (σ t) := by
-  have cub := conjugation_cube st σ left right fixed power (cent _ (by
-    rw [map_mul,map_inv,projective,mul_inv_cancel]))
+    (projective : p (conj g t) = p (t^(a^2))) : ρ (diagonal u) = p g := by
   obtain ⟨j,hj⟩ := sur.hasRightInverse
   let b : {b : B →* H // p.ker ≤ b.ker} := ⟨p.comp σ,fun x hx => stable x hx⟩
   let τ := p.liftOfRightInverse j hj b
@@ -64,10 +61,22 @@ theorem linear_symmetry (p : B →* H) (sur : Function.Surjective p)
   have tw : p g * ρ (upper 1) * (p g)⁻¹ = ρ (upper ((u : ZMod N)^2)) := by
     rw [ht,← map_inv,← map_mul,← map_mul,← conj_apply,projective,map_pow,← ht,
       ← map_pow,upper_pow,one_mul,Nat.cast_pow,hu]
-  have hg : ρ (diagonal u) = p g := by
-    have e := galois_inversion_eq_diagonal_word ρ τ u tr rat (by dsimp only; rw [eg,tw])
-    rw [← map_mul,← diagonal_mul_inversion,map_mul] at e
-    rw [← eg,e,mul_inv_cancel_right]
+  have e := galois_inversion_eq_diagonal_word ρ τ u tr rat (by dsimp only; rw [eg,tw])
+  rw [← map_mul,← diagonal_mul_inversion,map_mul] at e
+  rw [← eg,e,mul_inv_cancel_right]
+
+theorem linear_symmetry (p : B →* H) (sur : Function.Surjective p)
+    (cent : ∀ z, p z = 1 → z ∈ center B) (root : Rooted p)
+    (ρ : SL(2,ZMod N) →* H) {s t g : B} (s4 : s^4 = 1) (st : (s*t)^3 = s^2)
+    (hs : ρ (inversion (ZMod N)) = p s) (ht : ρ (upper 1) = p t)
+    (σ : B →* B) (stable : ∀ x, p x = 1 → p (σ x) = 1)
+    (left : σ s = g*s) (right : σ s = s*g⁻¹) (fixed : σ g = g)
+    {a : ℕ} (power : σ t = t^a) (ha : ∃ k : ℕ, a^2 = 1+12*k)
+    (u : (ZMod N)ˣ) (hu : (a : ZMod N) = (u : ZMod N))
+    (projective : p (conj g t) = p (t^(a^2))) : conj g t = σ (σ t) := by
+  have cub := conjugation_cube st σ left right fixed power (cent _ (by
+    rw [map_mul,map_inv,projective,mul_inv_cancel]))
+  have hg := projective_diagonal p sur ρ hs ht σ stable left right power u hu projective
   rw [power,map_pow,power,← pow_mul,← sq]
   exact exact_conjugation p sur cent root ρ s4 st hs ht hg ha (by rw [Nat.cast_pow,hu]) cub
 
