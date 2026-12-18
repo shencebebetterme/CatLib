@@ -16,6 +16,7 @@ public import CatLib.CategoryTheory.Monoidal.FrobeniusCartesian
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification
 public import CatLib.CategoryTheory.Monoidal.OddSymmetry
 public import CatLib.CategoryTheory.Monoidal.OddLine
+public import CatLib.CategoryTheory.Monoidal.Polyad
 public import CatLib.CategoryTheory.Monoidal.SchurTransport
 public import CatLib.CategoryTheory.Monoidal.SkeletalBraidedFunctor
 public import CatLib.CategoryTheory.Monoidal.SkeletalCocycleClassification
