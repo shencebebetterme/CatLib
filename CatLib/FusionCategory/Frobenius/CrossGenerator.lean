@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Frobenius.CrossObstruction
 public import CatLib.FusionCategory.Frobenius.DegreeTwoGenerator
 public import CatLib.FusionCategory.Frobenius.GramPeriod
+public import CatLib.FusionCategory.Frobenius.WitnessGenerator
 
 /-! # Reducing Theorem 1.1 to generators with simultaneous orbit constraints
 
@@ -35,9 +36,14 @@ def CrossGeneratorTest : Prop :=
     6 ≤ Fintype.card (SimpleClass C) →
     (∀ n, 4 ≤ (Finset.univ.filter (· ∈ piece C n (fusionUnitClass ℂ))).card) →
     (∀ n, orbitCount C n + 4 ≤ Fintype.card (SimpleClass C)) →
-    ∀ V l, x ∉ V → JointObstruction p hs V l → RowDivisorTest p V l →
+    ∀ V l, x ∉ V → JointObstruction p hs V l → RelationDivisorTest p V l →
+    4 ≤ (witnessSpectrum p hs V l (PrimeOrbit.single x)).card →
+    (∀ z ∈ witnessSpectrum p hs V l (PrimeOrbit.single x),
+      -z ∈ witnessSpectrum p hs V l (PrimeOrbit.single x)) →
     (∀ z ∈ spectrum p hs x, -z ∈ spectrum p hs x) → Even (spectrum p hs x).card →
-    (((spectrum p hs x).card = 4 ∧ IsIntegralFusion (C := C) ℂ ∧
+    (((spectrum p hs x).card = 4 ∧
+      witnessSpectrum p hs V l (PrimeOrbit.single x) = spectrum p hs x ∧
+      IsIntegralFusion (C := C) ℂ ∧
       ∀ z ∈ spectrum p hs x, z ^ 4 = 1) ∨ 6 ≤ (spectrum p hs x).card) →
     Subgroup.zpowers ((fusionUniversalGrading ℂ C).degree x) = ⊤ →
     ¬ Nonempty (BraidedCategory C) → ¬ NilpotentSide x.rep →
@@ -48,14 +54,19 @@ def CrossGeneratorTest : Prop :=
 theorem degree_two_of_cross (test : CrossGeneratorTest) : DegreeTwoGeneratorTest := by
   intro C _ _ _ _ _ p hs x gen sd two rank stages size _ _ _ _ neg even spectrum deg br nil
   by_contra fail
-  obtain ⟨V,l,out,joint,rows⟩ := Residue.row_joint p hs (simpleDoubleDualIso ℂ) x fail
+  obtain ⟨V,l,out,joint,rows⟩ := Residue.relation_joint p hs (simpleDoubleDualIso ℂ) x fail
   obtain ⟨W,sub,q,ob⟩ := cross_of_failure (simpleDoubleDualIso ℂ) x gen sd.some two fail
-  exact fail (test C p hs x gen sd two rank stages size V l out joint rows neg even spectrum deg br nil W q sub ob)
+  refine fail (test C p hs x gen sd two rank stages size V l out joint rows
+    (rows.missing_four p hs joint.prime x out sd.some)
+    (fun _ hz => witness_neg p hs x gen two joint.prime.prime hz) neg even ?_ deg br nil W q sub ob)
+  rcases spectrum with ⟨four,rest⟩|many
+  · exact .inl ⟨four,rows.exhausts_four p hs joint.prime x out sd.some four,rest⟩
+  exact .inr many
 
 theorem cross_generator_test_iff : CrossGeneratorTest ↔
     ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], Divisibility C := by
   refine ⟨fun h => degree_two_generator_test_iff.mp (degree_two_of_cross h),?_⟩
-  intro all C _ _ _ _ _ p hs x _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  intro all C _ _ _ _ _ p hs x _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
   exact all C (simpleDoubleDualIso ℂ) x.rep (simpleDoubleDualIso ℂ x)
 
 end CatLib.Frobenius

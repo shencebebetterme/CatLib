@@ -265,6 +265,14 @@ To see this, scale the rotations at $b$ by a common $N$th root of $\theta_b$. Th
 
 The [Gram criterion](../../CatLib/FusionCategory/Frobenius/PowerGramTest.lean) uses the induction pairing $G$ computed from the fusion table. If the simple supports of $r,s$ are pairwise orthogonal for $G$ but $G(P_N(r),s)$ is nonzero modulo $\ell$, two different twist powers must survive for $r$. If neither $r$ nor $s$ has a witness, then $\ell^2$ divides $G(P_N(r),P_M(s))$ for all powers $N,M$ of $\ell$. These tests apply to combinations supported on arbitrary terminal orbits. A general exclusion of surviving supports is still open.
 
+### Four distinct twists must survive
+
+Let $r$ be an integral fusion relation for $V$, with zero coefficient at the unit, and suppose $m=\sum_i r_i\nu_2(i)$ is an integer prime to $\ell$. Count only the twists on witness rows for $r$. There must be [at least four distinct values](../../CatLib/FusionCategory/Frobenius/WitnessSpectrum.lean). If four values $a,b,c,t$ cover these rows, every prime divisor of the order of $-abct$ is $\ell$.
+
+The [virtual moments](../../CatLib/FusionCategory/Frobenius/VirtualMoments.lean) have mass $D\dim(r)$, zero first moment and second moment $Dm$. The dimension of a relation vanishes in the [same finite quotient](../../CatLib/FusionCategory/Frobenius/IndicatorPrime.lean). Evaluate $(z-a)(z-b)(z-c)(z-t)/z^2$ against the moments. The terms of degrees $1,-1$ vanish, the constant term is a multiple of the mass, and degrees $2,-2$ give $(1+abct)Dm$. Thus every common divisor of $\dim(r)$ and the weights outside these values [divides this last expression](../../CatLib/FusionCategory/Frobenius/MomentDivisor.lean). Taking $t=0$ rules out three values. With four twists the geometric sum for a primitive root of each prime order dividing the order of $-abct$ forces that prime to annihilate $Dm$ in the quotient.
+
+In particular, take $r$ to be a missing self-dual simple. Its second indicator is a sign. For an odd tensor generator in the order-two reduction the [surviving twists](../../CatLib/FusionCategory/Frobenius/WitnessGenerator.lean) are closed under negation. If the original spectrum has exactly four twists, every one of them must still occur on a witness row.
+
 ### A common sign at all central sources
 
 Take $N=\ell^k$ and any family $S$ of virtual objects, for example combinations on a nonconstant terminal orbit. Suppose $\theta_b^{N-1}$ has a common value $t$ on all witness rows of all members of $S$. Then there is [one sign](../../CatLib/FusionCategory/Frobenius/SurvivingSign.lean) $\varepsilon\in\{1,-1\}$ such that for **every** $r\in S$, central source $b$ and integer $j\ge0$,

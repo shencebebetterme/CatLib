@@ -39,6 +39,23 @@ def RowDivisorTest (p : PivotalStructure C) (V : Set I) (l : ℕ) : Prop :=
     ∃ j : J, Protected V l (c j • row j) ∧
       ∃ i ∈ V, Protected V l ((c j * R i j) • single i)
 
+/-- The same test after adjoining the dimension of any fusion relation
+to the common divisor problem. -/
+def RelationDivisorTest (p : PivotalStructure C) (V : Set I) (l : ℕ) : Prop :=
+  let D := ∑ i : I, pivotalDimension ℂ p i.rep ^ 2
+  ∀ r : I → ℤ, Relation V r → ∀ (c : J → ℤ) (m : ℤ), ¬ (l : ℤ) ∣ m →
+    (∀ a : ℂ, IsIntegral ℤ (l * D / a) →
+      IsIntegral ℤ ((∑ i, (r i : ℂ) * pivotalDimension ℂ p i.rep) / a) →
+      (∀ j, IsIntegral ℤ (c j * pivotalDimension ℂ p j.rep.1 / a)) →
+      IsIntegral ℤ (m * D / a)) →
+    ∃ j : J, Protected V l (c j • row j) ∧
+      ∃ i ∈ V, Protected V l ((c j * R i j) • single i)
+
+omit [IsFusionCategory ℂ (Center C)] [Fintype J] in
+theorem RelationDivisorTest.rows {p : PivotalStructure C} {V : Set I} {l : ℕ}
+    (h : RelationDivisorTest p V l) : RowDivisorTest p V l :=
+  fun c m miss dv => h 0 Relation.zero c m miss fun a ld _ => dv a ld
+
 /-- The same prime and support work for all virtual objects. -/
 def IndicatorTest (p : PivotalStructure C) (V : Set I) (l : ℕ) : Prop :=
   ∀ r : I → ℤ, r (fusionUnitClass ℂ) = 0 →
@@ -55,11 +72,11 @@ local notation "u" => lift (δ) (fun i => pivotalDimension_isIntegral ℂ p (Sim
 
 include hs in
 omit [IsFusionCategory ℂ (Center C)] in
-theorem row_protection {A : Type} [CommRing A] [Finite A] (v : 𝓞 (K) →+* A)
+theorem relation_protection {A : Type} [CommRing A] [Finite A] (v : 𝓞 (K) →+* A)
     {x : I} (hx : v (u x) = 0)
     (hd : v (∑ i : I, u i^2) ≠ 0) (soc : ∀ a : A, a ≠ 0 → a ∣ v (∑ i : I, u i^2)) :
     ∀ {l : ℕ}, (∀ m : ℤ, ¬ (l : ℤ) ∣ m → IsUnit (m : A)) →
-      RowDivisorTest p {i | v (u i) ≠ 0} l := by
+      RelationDivisorTest p {i | v (u i) ≠ 0} l := by
   let := numberField (δ) (fun i => pivotalDimension_isIntegral ℂ p i.rep)
   let w (i : I) := v (u i)
   let D := ∑ i : I, u i ^ 2
@@ -71,7 +88,11 @@ theorem row_protection {A : Type} [CommRing A] [Finite A] (v : 𝓞 (K) →+* A)
     have h := vanish hw hm
     rw [map_smul,zsmul_eq_mul] at h
     exact nz ((units m miss).mul_right_eq_zero.mp h)
-  intro c m miss transfer
+  intro r rel c m miss transfer
+  let z := ∑ i, (r i : 𝓞 (K)) * u i
+  have vz : v z = 0 := by
+    simp only [z,map_sum,map_mul,map_intCast]
+    exact vanish hw rel
   have van : v ((l : 𝓞 (K)) * D) = 0 := by
     obtain ⟨q,prime,zero,_⟩ := residue_prime hd soc
     have dv : l ∣ q := by
@@ -90,18 +111,22 @@ theorem row_protection {A : Type} [CommRing A] [Finite A] (v : 𝓞 (K) →+* A)
       rw [lift_val]
       exact simple_quantumDimension_ne_zero ℂ (X := x.rep) (p.iso.app x.rep)
     have bad : (m : 𝓞 (K)) * D ∈ RingHom.ker v := by
-      let Y : Option J → 𝓞 (K) := fun j => j.elim ((l : 𝓞 (K)) * D) y
+      let Y : Option (Option J) → 𝓞 (K) := fun j =>
+        j.elim ((l : 𝓞 (K)) * D) (fun b => b.elim z y)
       refine ideal_transfer (K) _ (x := u x) hx hn Y _ ?_ ?_
       · intro a div
         have h := transfer a (by
           simpa only [Y,Option.elim,D,map_mul,map_natCast,map_sum,map_pow,lift_val] using! div none)
+          (by simpa only [Y,Option.elim,z,map_sum,map_mul,map_intCast,lift_val]
+                using! div (some none))
           (fun j => by
             rw [pivotalDimension_sum_simples]
             simpa only [Y,Option.elim,y,map_mul,map_sum,map_natCast,map_intCast,lift_val]
-              using! div (some j))
+              using! div (some (some j)))
         simpa only [D,map_mul,map_sum,map_intCast,map_pow,lift_val] using h
-      rintro (_|j)
+      rintro (_|(_|j))
       · exact van
+      · exact vz
       exact killed j
     change v ((m : 𝓞 (K)) * D) = 0 at bad
     rw [map_mul,map_intCast] at bad
@@ -116,6 +141,16 @@ theorem row_protection {A : Type} [CommRing A] [Finite A] (v : 𝓞 (K) →+* A)
   refine ⟨i,fun h => hi (by rw [h,mul_zero,mul_zero]),keep _ ?_⟩
   rw [map_smul,zsmul_eq_mul,value_single,Int.cast_mul,Int.cast_natCast,mul_assoc]
   exact hi
+
+include hs in
+omit [IsFusionCategory ℂ (Center C)] in
+theorem row_protection {A : Type} [CommRing A] [Finite A] (v : 𝓞 (K) →+* A)
+    {x : I} (hx : v (u x) = 0)
+    (hd : v (∑ i : I, u i^2) ≠ 0) (soc : ∀ a : A, a ≠ 0 → a ∣ v (∑ i : I, u i^2)) :
+    ∀ {l : ℕ}, (∀ m : ℤ, ¬ (l : ℤ) ∣ m → IsUnit (m : A)) →
+      RowDivisorTest p {i | v (u i) ≠ 0} l := by
+  intro l units
+  exact (relation_protection p hs v hx hd soc units).rows
 
 include hs in
 theorem indicators_of_rows {V : Set I} {l : ℕ} (h : RowDivisorTest p V l) :
@@ -138,11 +173,11 @@ theorem indicator_protection {A : Type} [CommRing A] [Finite A] (v : 𝓞 (K) �
   exact indicators_of_rows p hs (row_protection p hs v hx hd soc units)
 
 include hs in
-/-- Ordinary prime tests and the divisor tests use one prime
+/-- Ordinary prime tests and the relation divisor tests use one prime
 in the very same quotient, independent of the orbit. -/
-theorem row_joint (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
+theorem relation_joint (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
     (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
-    ∃ V l, x ∉ V ∧ JointObstruction p hs V l ∧ RowDivisorTest p V l := by
+    ∃ V l, x ∉ V ∧ JointObstruction p hs V l ∧ RelationDivisorTest p V l := by
   have missing := fail
   rw [intrinsic_eq_spherical s p hs,squaredNorm_eq_pivotal_sq p hs,← div_pow] at missing
   obtain ⟨A,c,f,v,onto,hx,hd,soc⟩ := reduce (δ) (fun i => pivotalDimension_isIntegral ℂ p i.rep) x
@@ -151,12 +186,21 @@ theorem row_joint (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
   have hw := reduced_character p hs v hd soc
   have cmp := compression p hs v onto hd soc
   obtain ⟨l,t,uL⟩ := common_prime_with_units hw
-  refine ⟨{i | v (u i) ≠ 0},l,fun h => h hx,?_,row_protection p hs v hx hd soc uL⟩
+  refine ⟨{i | v (u i) ≠ 0},l,fun h => h hx,?_,relation_protection p hs v hx hd soc uL⟩
   refine ⟨⟨A,c,f,_,hw,cmp,rfl⟩,t,fun i hi n => k.obstruction n hi,k.center p hs,?_,
     fun i hi n => pair_obstruction_of_failure s n i (k.miss hi),
     fun two i hi => even_pair_obstruction s two i (k.miss hi)⟩
   intro i hi j hj
   simpa only [norm_eq C s] using bad_ne_norm s i (k.separates i hi hj)
+
+include hs in
+/-- Ordinary prime tests and the divisor tests use one prime
+in the very same quotient, independent of the orbit. -/
+theorem row_joint (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
+    (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
+    ∃ V l, x ∉ V ∧ JointObstruction p hs V l ∧ RowDivisorTest p V l := by
+  obtain ⟨V,l,out,joint,h⟩ := relation_joint p hs s x fail
+  exact ⟨V,l,out,joint,h.rows⟩
 
 include hs in
 /-- Ordinary prime tests and all indicator tests use one prime
