@@ -84,6 +84,8 @@ public import CatLib.FusionCategory.FusionMultiplicity.BraidingSymbols
 public import CatLib.FusionCategory.ClosedSimpleRibbon
 public import CatLib.FusionCategory.Center.LocalDescent
 public import CatLib.FusionCategory.Characters.Semisimplicity
+public import CatLib.FusionCategory.Integrals.ModularLaws
+public import CatLib.FusionCategory.Integrals.Projective
 public import CatLib.FusionCategory.Center.NegativeGaussSum
 public import CatLib.FusionCategory.Dimension.NondegenerateCategorical
 public import CatLib.FusionCategory.Dimension.UnitaryRibbon

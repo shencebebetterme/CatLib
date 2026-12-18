@@ -1,0 +1,96 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 16:50:02 +08:00
+-/
+module
+
+import CatLib.FusionCategory.Integrals.ModularLaws
+import CatLib.FusionCategory.Integrals.Projective
+import CatLib.HopfAlgebra.Indicators.Comparison
+
+/-! # Integrals for finite tensor categories
+
+Kenichi Shimizu, [arXiv:1702.02425v1](https://arxiv.org/abs/1702.02425v1).
+-/
+
+open CatLib FusionCenter Integrals
+
+-- Section 3. The adjoint algebra, universal action and invertible characters.
+#print axioms CentralEnd.finiteAdjunction
+#print axioms CentralEnd.inductionHomEquiv
+#print axioms inductionHomEquiv_app
+#print axioms adjointAction
+#print axioms adjointAction_mul
+#print axioms character
+#print axioms character_spec
+#print axioms character_eq_counit
+
+-- Sections 4.1–4.3. Modular object, cointegrals and integrals.
+#print axioms central_iff
+#print axioms IsCointegral
+#print axioms cointegral_iff
+#print axioms modular_object
+#print axioms representable
+#print axioms leftAction
+#print axioms rightAction
+#print axioms left_counit
+#print axioms right_counit
+#print axioms LeftInvariant
+#print axioms RightInvariant
+#print axioms HopfIndicator.coord_bijective
+#print axioms HopfIndicator.coord_action
+#print axioms HopfIndicator.invariant
+#print axioms HopfIndicator.coinvariant
+
+-- Theorems 4.8–4.9, Corollary 4.10 and Lemma 4.11.
+#print axioms pairings
+#print axioms left_integrals
+#print axioms right_integrals
+#print axioms dimensions
+#print axioms exists_normalization
+#print axioms left_iff
+#print axioms right_iff
+#print axioms right_character
+#print axioms left_character
+#print axioms left_eq_right_iff
+
+-- Section 4.6. Maschke's theorem.
+#print axioms semisimple_of_augmentation
+#print axioms augmentation_of_semisimple
+#print axioms maschke
+
+-- Section 5. The integration functor and Theorem 5.5.
+#print axioms transformEquiv
+#print axioms transformEquiv_apply
+#print axioms contraction
+#print axioms integration
+#print axioms projection_inclusion
+#print axioms projection_epi
+#print axioms trivial_of_action
+#print axioms integration_trivial
+#print axioms passage_epi
+#print axioms ThroughProjective
+#print axioms through_iff
+#print axioms projective_iff
+
+-- Section 6. Sweedler powers, indicators and Theorem 6.3.
+#print axioms HopfIndicator.power
+#print axioms HopfIndicator.traceIndicator
+#print axioms HopfIndicator.traceIndicator_eq
+#print axioms swap_left
+#print axioms swap_right
+#print axioms interchange
+#print axioms contract_move
+#print axioms shift_contract
+#print axioms sweedlerPower_spec
+#print axioms scale_sweedler
+#print axioms value_spec
+#print axioms value_independent
+#print axioms indicator_eq
+#print axioms HopfIndicator.close_step
+#print axioms HopfIndicator.operator_power
+#print axioms HopfIndicator.contract_apply
+#print axioms HopfIndicator.sweedler_apply
+#print axioms HopfIndicator.coord_power
+#print axioms HopfIndicator.indicator_eq_trace

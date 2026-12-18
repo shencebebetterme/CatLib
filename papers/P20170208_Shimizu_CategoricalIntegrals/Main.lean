@@ -1,0 +1,96 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 16:50:01 +08:00
+-/
+module
+
+public import CatLib.FusionCategory.Integrals.ModularLaws
+public import CatLib.FusionCategory.Integrals.Projective
+public import CatLib.HopfAlgebra.Indicators.Comparison
+
+/-! # Integrals for finite tensor categories
+
+Kenichi Shimizu, [arXiv:1702.02425v1](https://arxiv.org/abs/1702.02425v1).
+-/
+
+open CatLib FusionCenter Integrals
+
+-- Section 3. The adjoint algebra, universal action and invertible characters.
+#check CentralEnd.finiteAdjunction
+#check CentralEnd.inductionHomEquiv
+#check inductionHomEquiv_app
+#check adjointAction
+#check adjointAction_mul
+#check character
+#check character_spec
+#check character_eq_counit
+
+-- Sections 4.1–4.3. Modular object, cointegrals and integrals.
+#check central_iff
+#check IsCointegral
+#check cointegral_iff
+#check modular_object
+#check representable
+#check leftAction
+#check rightAction
+#check left_counit
+#check right_counit
+#check LeftInvariant
+#check RightInvariant
+#check HopfIndicator.coord_bijective
+#check HopfIndicator.coord_action
+#check HopfIndicator.invariant
+#check HopfIndicator.coinvariant
+
+-- Theorems 4.8–4.9, Corollary 4.10 and Lemma 4.11.
+#check pairings
+#check left_integrals
+#check right_integrals
+#check dimensions
+#check exists_normalization
+#check left_iff
+#check right_iff
+#check right_character
+#check left_character
+#check left_eq_right_iff
+
+-- Section 4.6. Maschke's theorem.
+#check semisimple_of_augmentation
+#check augmentation_of_semisimple
+#check maschke
+
+-- Section 5. The integration functor and Theorem 5.5.
+#check transformEquiv
+#check transformEquiv_apply
+#check contraction
+#check integration
+#check projection_inclusion
+#check projection_epi
+#check trivial_of_action
+#check integration_trivial
+#check passage_epi
+#check ThroughProjective
+#check through_iff
+#check projective_iff
+
+-- Section 6. Sweedler powers, indicators and Theorem 6.3.
+#check HopfIndicator.power
+#check HopfIndicator.traceIndicator
+#check HopfIndicator.traceIndicator_eq
+#check swap_left
+#check swap_right
+#check interchange
+#check contract_move
+#check shift_contract
+#check sweedlerPower_spec
+#check scale_sweedler
+#check value_spec
+#check value_independent
+#check indicator_eq
+#check HopfIndicator.close_step
+#check HopfIndicator.operator_power
+#check HopfIndicator.contract_apply
+#check HopfIndicator.sweedler_apply
+#check HopfIndicator.coord_power
+#check HopfIndicator.indicator_eq_trace
