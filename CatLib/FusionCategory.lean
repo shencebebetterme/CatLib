@@ -88,6 +88,7 @@ public import CatLib.FusionCategory.FusionTensorPowers
 public import CatLib.FusionCategory.Grothendieck.MultifusionRing
 public import CatLib.FusionCategory.Grothendieck.NearGroup
 public import CatLib.FusionCategory.Grothendieck.TableRealization
+public import CatLib.FusionCategory.FusionChannels.BraidedRecognition
 public import CatLib.FusionCategory.FusionChannels.Gauge
 public import CatLib.FusionCategory.FusionMultiplicity.BraidingSymbols
 public import CatLib.FusionCategory.ClosedSimpleRibbon
