@@ -8,6 +8,7 @@ module
 public import CatLib.Models.TambaraYamagami.ClassificationTheorem
 public import CatLib.Models.TambaraYamagami.CategoricalDimension
 public import CatLib.Models.TambaraYamagami.Cyclic
+public import CatLib.Models.TambaraYamagami.Lens.Equivalence
 
 /-! # Tambara–Yamagami fusion categories
 

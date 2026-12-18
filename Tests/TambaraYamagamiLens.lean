@@ -1,0 +1,80 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 20:44:49 +08:00
+-/
+module
+
+import CatLib.Models.TambaraYamagami.Lens.Equivalence
+
+/-! # Turaev and Vainerman, The Tambara-Yamagami categories and 3-manifold invariants -/
+
+open CatLib CatLib.Bicharacter CatLib.TambaraYamagami.Lens
+
+-- §1. Center families, twist powers and lens surgery.
+#print axioms CenterData
+#print axioms CenterData.sum
+#print axioms ordinary_eq
+#print axioms square
+#print axioms CatLib.TambaraYamagami.Lens.spectrum
+#print axioms twist_odd
+#print axioms twist_even
+#print axioms Presentation
+#print axioms Presentation.odd_formula
+#print axioms Presentation.even_formula
+
+-- §2. Refinements, Gauss sums and the sign.
+#print axioms exists_refinement
+#print axioms Refines.pow_odd
+#print axioms Refines.pow_twice
+#print axioms Refines.norm
+#print axioms Bicharacter.parameters
+#print axioms shift_bijective
+#print axioms shift_sum
+#print axioms norm_sum
+#print axioms Refines.norm_gauss
+#print axioms square_unit
+#print axioms spectrum_eq
+#print axioms spectrum_conj
+#print axioms spectrum_norm
+#print axioms spectrum_one
+#print axioms torsion_mul
+#print axioms Agree.card
+#print axioms Agree.killed_eq
+#print axioms Agree.two
+#print axioms Agree.sign_of_odd_torsion
+#print axioms Agree.sign_of_odd_divisor
+#print axioms Agree.exceptional
+#print axioms Agree.sign
+
+-- §3. An alternate proof using the odd-order distribution of diagonal values.
+#print axioms mass_eq
+#print axioms count_eq
+#print axioms value_match
+#print axioms norm_moment
+#print axioms moment_ne_zero
+#print axioms kills_of_diagonal
+#print axioms matching_line
+#print axioms splitting
+#print axioms pairing_split
+#print axioms perp_nondegenerate
+#print axioms moment_split
+#print axioms odd_classification
+#print axioms fiber_parity
+#print axioms phase_eq
+#print axioms scaled_classification
+#print axioms torsionSplit
+#print axioms component_nondegenerate
+#print axioms adapted_refinement
+#print axioms CatLib.TambaraYamagami.Lens.extract
+#print axioms component
+#print axioms Agree.odd_hall
+#print axioms mem_primary
+#print axioms Agree.odd_primary
+#print axioms Agree.odd_order
+#print axioms Agree.equivalence
+
+-- Theorem 0.1 and Corollary 0.2 with the two external inputs of §1.
+#print axioms Presentation.reconstruction
+#print axioms Presentation.odd_order
+#print axioms Presentation.equivalence
