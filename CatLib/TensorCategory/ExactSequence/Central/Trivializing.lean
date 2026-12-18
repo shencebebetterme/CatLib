@@ -21,6 +21,7 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 universe v
 namespace TensorFunctor
+section
 variable (k : Type*) [Field k] {C D : Type*} [Category.{v} C] [Category.{v} D]
     [TensorCategory k C] [TensorCategory k D] {F : C ⥤ D}
     [F.Monoidal] {R : D ⥤ C} (a : F ⊣ R)
@@ -77,7 +78,11 @@ theorem normal_iff_self :
   (IsNormalTensorFunctor.iff_right k (leftFromRight a).2 a).trans
     (trivializes_iff k a (A)).symm
 
-variable [IsTensorFunctor k F]
+end
+
+variable (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]
+    [TensorCategory k C] [TensorCategory k D] {F : C ⥤ D}
+    [F.Monoidal] [F.Additive] [IsTensorFunctor k F] {R : D ⥤ C} (a : F ⊣ R)
 
 include a
 
