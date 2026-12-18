@@ -70,7 +70,7 @@ theorem closed_of_normal (nor : Normal B T) (ker : ∀ X, kernel B T X → i.ess
 variable [i.Full]
 
 include k in
-private theorem universal_quotient (X : B) :
+theorem universal_quotient (X : B) :
     ∃ (Y : B) (p : X ⟶ Y), Epi p ∧ i.essImage Y ∧
       ∀ Z, i.essImage Z → ∀ f : X ⟶ Z, ∃ g, p ≫ g = f := by
   let := TensorFunctor.colimits k (F := i)
