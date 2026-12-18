@@ -1,0 +1,76 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-19 00:12:23 +08:00
+-/
+module
+
+import CatLib.FusionCategory.Witt.WeakGeneration
+import CatLib.FusionCategory.PrimeDegrees.SmallDimensions
+import papers.P20130125_Natale_WeakWitt.MissingOrders
+
+/-! # Natale, On weakly group-theoretical non-degenerate braided fusion categories -/
+
+open CatLib
+
+-- §§3–4. Reduction by a Tannakian subcategory.
+#print axioms Deequivariantization.exists_crossed_recovery
+#print axioms Deequivariantization.exists_faithful_grading
+#print axioms PrimeDegrees.orbit_multiple
+#print axioms PrimeDegrees.simple_multiple
+#print axioms PrimeDegrees.Powers.descent
+#print axioms PrimeDegrees.lift_solvable
+#print axioms PrimeDegrees.reduction_order
+
+-- §5. Theorem 5.3.
+#print axioms ClosedSimpleClasses.characteristic_tannakian
+#print axioms ClosedSimpleClasses.WeaklyAnisotropic.classification
+#print axioms Witt.tannakian_or_split
+
+-- §6. Lemma 6.1 and Theorem 6.2.
+#print axioms Witt.Model.condense_weak
+#print axioms Witt.Model.condense_integral
+#print axioms Witt.Reduces.weak
+#print axioms Witt.Reduces.integral
+#print axioms Witt.trivial_tannakian
+#print axioms Witt.weaklyAnisotropic_of_anisotropic
+#print axioms Witt.nilpotent_of_anisotropic
+#print axioms Witt.weak_representative
+#print axioms Witt.integral_representative
+#print axioms Witt.pointedSubgroup
+#print axioms Witt.isingSubgroup
+#print axioms Witt.integral_mem_pointed
+#print axioms Witt.pointed_or_single_ising
+#print axioms Witt.weak_mem_pointed_ising
+
+-- §7. Single-prime simple dimensions and a square-free cofactor.
+#print axioms PrimeDegrees.stabilizer_of_common
+#print axioms PrimeDegrees.Powers.transparent
+#print axioms PrimeDegrees.Powers.quotient
+#print axioms PrimeDegrees.solvable_of_adjoint
+#print axioms PrimeDegrees.Powers.solvable
+#print axioms PrimeDegrees.solvable
+#print axioms PrimeDegrees.square_dvd
+#print axioms PrimeDegrees.solvable_of_prime_squarefree
+#print axioms PrimeDegrees.small_symmetric
+#print axioms PrimeDegrees.no_odd_power
+#print axioms PrimeDegrees.no_common
+#print axioms PrimeDegrees.pointed_of_support
+#print axioms PrimeDegrees.solvable_of_square_bound
+#print axioms PrimeDegrees.solvable_of_two_prime_squarefree
+#print axioms PrimeDegrees.weak_of_two_prime_squarefree
+
+-- §8. Corrected arithmetic split and both dimension bounds.
+#print axioms NataleWeakWitt.missed_even
+#print axioms NataleWeakWitt.missed_odd
+#print axioms PrimeDegrees.square_decomposition
+#print axioms PrimeDegrees.small_order_cases
+#print axioms PrimeDegrees.Exceptional.solvable
+#print axioms PrimeDegrees.Exceptional.no_sum
+#print axioms PrimeDegrees.exceptional_center
+#print axioms PrimeDegrees.pair_bound
+#print axioms PrimeDegrees.exceptional_pointed
+#print axioms PrimeDegrees.small_solvable
+#print axioms PrimeDegrees.below_1800
+#print axioms PrimeDegrees.weak_below_1800
+#print axioms PrimeDegrees.odd_below_33075

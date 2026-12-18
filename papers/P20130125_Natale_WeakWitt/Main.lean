@@ -1,0 +1,76 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-19 00:12:23 +08:00
+-/
+module
+
+public import CatLib.FusionCategory.Witt.WeakGeneration
+public import CatLib.FusionCategory.PrimeDegrees.SmallDimensions
+public import papers.P20130125_Natale_WeakWitt.MissingOrders
+
+/-! # Natale, On weakly group-theoretical non-degenerate braided fusion categories -/
+
+open CatLib
+
+-- §§3–4. Reduction by a Tannakian subcategory.
+#check Deequivariantization.exists_crossed_recovery
+#check Deequivariantization.exists_faithful_grading
+#check PrimeDegrees.orbit_multiple
+#check PrimeDegrees.simple_multiple
+#check PrimeDegrees.Powers.descent
+#check PrimeDegrees.lift_solvable
+#check PrimeDegrees.reduction_order
+
+-- §5. Theorem 5.3.
+#check ClosedSimpleClasses.characteristic_tannakian
+#check ClosedSimpleClasses.WeaklyAnisotropic.classification
+#check Witt.tannakian_or_split
+
+-- §6. Lemma 6.1 and Theorem 6.2.
+#check Witt.Model.condense_weak
+#check Witt.Model.condense_integral
+#check Witt.Reduces.weak
+#check Witt.Reduces.integral
+#check Witt.trivial_tannakian
+#check Witt.weaklyAnisotropic_of_anisotropic
+#check Witt.nilpotent_of_anisotropic
+#check Witt.weak_representative
+#check Witt.integral_representative
+#check Witt.pointedSubgroup
+#check Witt.isingSubgroup
+#check Witt.integral_mem_pointed
+#check Witt.pointed_or_single_ising
+#check Witt.weak_mem_pointed_ising
+
+-- §7. Single-prime simple dimensions and a square-free cofactor.
+#check PrimeDegrees.stabilizer_of_common
+#check PrimeDegrees.Powers.transparent
+#check PrimeDegrees.Powers.quotient
+#check PrimeDegrees.solvable_of_adjoint
+#check PrimeDegrees.Powers.solvable
+#check PrimeDegrees.solvable
+#check PrimeDegrees.square_dvd
+#check PrimeDegrees.solvable_of_prime_squarefree
+#check PrimeDegrees.small_symmetric
+#check PrimeDegrees.no_odd_power
+#check PrimeDegrees.no_common
+#check PrimeDegrees.pointed_of_support
+#check PrimeDegrees.solvable_of_square_bound
+#check PrimeDegrees.solvable_of_two_prime_squarefree
+#check PrimeDegrees.weak_of_two_prime_squarefree
+
+-- §8. Corrected arithmetic split and both dimension bounds.
+#check NataleWeakWitt.missed_even
+#check NataleWeakWitt.missed_odd
+#check PrimeDegrees.square_decomposition
+#check PrimeDegrees.small_order_cases
+#check PrimeDegrees.Exceptional.solvable
+#check PrimeDegrees.Exceptional.no_sum
+#check PrimeDegrees.exceptional_center
+#check PrimeDegrees.pair_bound
+#check PrimeDegrees.exceptional_pointed
+#check PrimeDegrees.small_solvable
+#check PrimeDegrees.below_1800
+#check PrimeDegrees.weak_below_1800
+#check PrimeDegrees.odd_below_33075

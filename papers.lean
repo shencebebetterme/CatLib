@@ -102,6 +102,7 @@ public import papers.P2012_Barrett_Meusburger_Schaumann_GrayCategoriesWithDuals.
 public import papers.P2012_Dong_Lin_Ng_CongruenceProperty.Main
 public import papers.P2012_LopezFranco_TensorProducts.Main
 public import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.Main
+public import papers.P20130125_Natale_WeakWitt.Main
 public import papers.P20130918_Shimizu_PivotalCover.Main
 public import papers.P20130919_Nikshych_Riepel_LagrangianGrassmannians.Main
 public import papers.P2013_BruillardEtAl_RankFiniteness.Main
