@@ -78,34 +78,48 @@ theorem span_le_action (n : ℕ) (x : I) : finrank ℚ (orbitSpan n x) ≤ (acti
   exact (Submodule.finrank_mono incl).trans (Submodule.finrank_map_le L W)
 
 include hs in
+theorem full_columns (n : ℕ) (x : I)
+    (full : (univ.filter (· ∈ piece C n x)).card ≤ finrank ℚ (orbitSpan n x)) :
+    LinearIndependent ℚ (actionTable n x).col := by
+  apply linearIndependent_iff_card_eq_finrank_span.mpr
+  change Fintype.card ↥(univ.filter (· ∈ piece C n x)) =
+    finrank ℚ (Submodule.span ℚ (Set.range (actionTable n x).col))
+  rw [← Matrix.rank_eq_finrank_span_cols]
+  exact le_antisymm (by rw [Fintype.card_coe]; exact full.trans (span_le_action p hs _ _))
+    (actionTable n x).rank_le_card_width
+
+def stageDet (x : I) {k : ℕ} (e a : Fin k → I) : ℤ :=
+  (Matrix.of (fun i j => product (a i) x (e j))).det
+
+include hs in
+theorem select_stage (n : ℕ) (x : I)
+    (full : (univ.filter (· ∈ piece C n x)).card ≤ finrank ℚ (orbitSpan n x))
+    {k : ℕ} (e : Fin k → I) (inj : Function.Injective e) (mem : ∀ j, e j ∈ piece C n x) :
+    ∃ a : Fin k → I, (∀ i, a i ∈ T n) ∧ stageDet x e a ≠ 0 := by
+  let U := univ.filter (· ∈ T n)
+  let J := univ.filter (· ∈ piece C n x)
+  let j (r : Fin k) : J := ⟨e r,mem_filter.mpr ⟨mem_univ _,mem r⟩⟩
+  have lift : Function.Injective j := fun i l eq => inj (congrArg Subtype.val eq)
+  let M (a : U) (i : Fin k) := product a.val x (e i)
+  obtain ⟨a,ne⟩ := select_rows M ((full_columns p hs n x full).comp j lift)
+  exact ⟨fun i => (a i).val,fun i => (mem_filter.mp (a i).property).2,ne⟩
+
+include hs in
 theorem full_span_minor (n : ℕ) (x : I)
     (full : (univ.filter (· ∈ piece C (n+1) x)).card ≤ finrank ℚ (orbitSpan (n+1) x)) :
     ∃ m : ℤ, m ≠ 0 ∧ Minor x m := by
-  let U := univ.filter (· ∈ T (n+1))
   let J := univ.filter (· ∈ piece C (n+1) x)
-  let A := actionTable (n+1) x
-  have li : LinearIndependent ℚ A.col := by
-    apply linearIndependent_iff_card_eq_finrank_span.mpr
-    change Fintype.card J = finrank ℚ (Submodule.span ℚ (Set.range A.col))
-    rw [← A.rank_eq_finrank_span_cols]
-    exact le_antisymm (by rw [Fintype.card_coe]; exact full.trans (span_le_action p hs _ _))
-      A.rank_le_card_width
   let K := J.erase x
   let k := Fintype.card K
   let e : Fin k ≃ K := (Fintype.equivFin K).symm
-  let j : Fin k → J := fun i => ⟨(e i).val,(mem_erase.mp (e i).property).2⟩
-  have inj : Function.Injective j := by
-    intro i l eq
-    have v := congrArg Subtype.val eq
-    exact e.injective (Subtype.ext v)
-  let M (a : U) (i : Fin k) := product a.val x (j i).val
-  obtain ⟨a,ne⟩ := select_rows M (li.comp j inj)
-  have cover (u : I) (hu : u ∈ piece C (n+1) x) (diff : u ≠ x) :
-      u ∈ Set.range (fun i => (j i).val) := by
+  let col (i : Fin k) := (e i).val
+  have inj : Function.Injective col := fun i l eq => e.injective (Subtype.ext eq)
+  have mem (i : Fin k) := (mem_filter.mp (mem_erase.mp (e i).property).2).2
+  obtain ⟨a,ha,ne⟩ := select_stage p hs _ _ full col inj mem
+  have cover (u : I) (hu : u ∈ piece C (n+1) x) (diff : u ≠ x) : u ∈ Set.range col := by
     let v : K := ⟨u,mem_erase.mpr ⟨diff,mem_filter.mpr ⟨mem_univ _,hu⟩⟩⟩
     exact ⟨e.symm v,congrArg Subtype.val (e.apply_symm_apply v)⟩
-  exact ⟨_,ne,n,x,k,fun i => (j i).val,fun i => (a i).val,cover,
-    fun i u occ => cover u ⟨_,(mem_filter.mp (a i).property).2,occ⟩,dvd_mul_right _ _⟩
+  exact ⟨_,ne,n,x,k,col,a,cover,fun i u occ => cover u ⟨_,ha i,occ⟩,dvd_mul_right _ _⟩
 
 end PrimeOrbit
 end CatLib.Frobenius.Tower

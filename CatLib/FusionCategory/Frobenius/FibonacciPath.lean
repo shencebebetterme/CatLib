@@ -5,7 +5,8 @@ Created: 2026-12-19 05:23:59 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Frobenius.SquarePath
+public import CatLib.FusionCategory.Frobenius.FibonacciLoop
+public import CatLib.FusionCategory.Frobenius.FPGrading
 public import CatLib.FusionCategory.Frobenius.FibonacciExtension
 public import CatLib.FusionCategory.Frobenius.GradedProduct
 
@@ -51,7 +52,7 @@ private theorem tau_hit (j : SimpleClass F) (e : j.rep ≅ Fibonacci.tauLine) :
 theorem fibonacci_path (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
     (i : SimpleClass C) (self : i.rep ≅ i.repᘁ) :
     ∃ (A : Type 1) (_ : Category.{0} A) (_ : FusionCategory ℂ A) (_ : Fintype (SimpleClass A))
-      (j : SimpleClass A), Nonempty (j.rep ≅ j.repᘁ) ∧ Persistent (φ^2) j ∧
+      (j : SimpleClass A), Nonempty (j.rep ≅ j.repᘁ) ∧ Persistent (φ^2) j ∧ ReachesLoop j ∧
       squaredNormOfIso ℂ (simpleDoubleDualIso ℂ j) = squaredNormOfIso ℂ (s i) * φ^2 ∧
       categoricalDimOfIso ℂ (simpleDoubleDualIso (C := A) ℂ) ^ 2 /
         squaredNormOfIso ℂ (simpleDoubleDualIso ℂ j) =
@@ -87,10 +88,15 @@ theorem fibonacci_path (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj 
     induction n with
     | zero => exact .zero _
     | succ n ih => exact step one sd ih
-  refine ⟨A,inferInstance,inferInstance,inferInstance,e (i,j),self_dual_pair i j self td,?_,?_,?_⟩
+  refine ⟨A,inferInstance,inferInstance,inferInstance,e (i,j),self_dual_pair i j self td,?_,?_,?_,?_⟩
   · rintro (_|n)
     · exact .zero _
     exact step i self (path n)
+  · refine .step (repeatHit i self) (.here ⟨self_dual_pair one j sd td,repeatHit one sd,?_⟩)
+    have eq : Perron.f (e (one,j)) = fusionFPDim ℂ Fibonacci.tauLine := by
+      unfold Perron.f e
+      rw [fpDim_pair,fusionFPDim_iso ℂ h,fusionFPDim_unit,one_mul,fusionFPDim_iso ℂ a]
+    rw [eq,Fibonacci.tau_square]
   · exact (squaredNorm_pair ℂ i j (s i) (u j) w).trans (by rw [sq])
   change categoricalDimOfIso ℂ w ^ 2 / squaredNormOfIso ℂ (w (pairClasses ℂ C F (i,j))) = _
   rw [categoricalDim_deligne ℂ s u w,mul_pow,tau_factor,

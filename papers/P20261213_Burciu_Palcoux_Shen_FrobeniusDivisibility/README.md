@@ -70,6 +70,16 @@ On an orbit $O$ of stage $n$, the [rational span](../../CatLib/FusionCategory/Fr
 
 The [fusion matrix with rows indexed by stage actors](../../CatLib/FusionCategory/Frobenius/FullSpanMinor.lean) and entries $N_{ax}^j$ has rational rank at least the dimension of this span. Indeed the categorical projector sends each column to a common nonzero multiple of the pivotal dimension of $j$, which differs from $d_j$ by at most a sign. If the span has full dimension, delete the target column and [select independent rows](../../CatLib/FusionCategory/Frobenius/SelectRows.lean) to obtain a nonzero integer minor. This applies to all six-label orbits in the reduction. A missing label forces the common prime to divide that minor. This gives a finite list of candidate primes, without showing that the list is empty.
 
+### Pairing the labels that survive
+
+The same reduction also retains a simple $a$ with $a^2=\mathbf1+a$ in every stage. Start with $\mathbf1\boxtimes\tau$ in the tensor square. It is self-dual, occurs in its own square and has FP dimension satisfying $f_a^2=1+f_a$. In a balanced cover both signs give the same tensor square since the two input signs cancel. A lift occurring in that square therefore occurs in **its own** square. It can be reached from the lifted generator by taking one further step if necessary. The [resulting path](../../CatLib/FusionCategory/Frobenius/FibonacciLoop.lean) restricts to the generated subcategory. The FP equation is preserved by the tensor functors. Positivity and the unit multiplicity one then give the [exact fusion rule](../../CatLib/FusionCategory/Frobenius/FibonacciAction.lean).
+
+For its symmetric action matrix $M$, the diagonal of $M^2=I+M$ gives
+$$\sum_{j\ne i} M_{ji}^2=1+M_{ii}-M_{ii}^2=1.$$
+Thus every label has a unique distinct partner of multiplicity one. Symmetry gives a [fixed-point-free involution](../../CatLib/FusionCategory/Frobenius/FibonacciPairs.lean). Both partners lie in the same orbit at every stage. When $i$ is missing, the row for $ai$ forces its partner to be missing as well. The same involution preserves the signed support by the multiplicity-one crossing test.
+
+Every orbit has even size. On a positive-stage orbit of size six with a missing label, the support meets the orbit in **two or four** labels. Delete the missing pair and form determinants on any subset of the remaining four columns that contains all survivors. [For each such choice](../../CatLib/FusionCategory/Frobenius/PairedMinors.lean) there is a nonzero determinant. For every row selection, if the determinant divides $2m$, the common prime divides $m$. One may always keep all four columns without identifying the other survivors. This refinement gives no general coprimality assertion for these determinants.
+
 ### Removing the four-twist branch from the universal reduction
 
 The [combined generator test](../../CatLib/FusionCategory/Frobenius/CrossGenerator.lean) is equivalent to the full theorem even when restricted to generators of nonnatural squared norm. Such categories cannot be weakly integral. Consequently it suffices to prove divisibility for generators with **at least six distinct twists** in this test. This is a reduction between problems in different categories. It does not say that a four-twist generator in its original category satisfies divisibility unconditionally.

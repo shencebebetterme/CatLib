@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.CrossObstruction
 public import CatLib.FusionCategory.Frobenius.SixOrbit
-public import CatLib.FusionCategory.Frobenius.FullSpanMinor
+public import CatLib.FusionCategory.Frobenius.PairedMinors
 public import CatLib.FusionCategory.Frobenius.CubicExclusion
 public import CatLib.FusionCategory.Frobenius.ActorSupport
 public import CatLib.FusionCategory.Frobenius.IrrationalActor
@@ -20,7 +20,8 @@ The combined Fibonacci and cubic reduction forces at least six
 rationally independent dimensions in every orbit. On orbits with
 full span a nonzero minor gives finitely many candidate primes.
 One prime and support must work simultaneously for all such orbits,
-the projected rows and the center. The second support comes from
+the projected rows and the center. The Fibonacci involution pairs
+the labels of each orbit and preserves both supports. The second support comes from
 the signed intrinsic dimensions. No equality of the two finite quotients
 or their residue characteristics is required.
 -/
@@ -66,6 +67,7 @@ def CrossGeneratorTest : Prop :=
     (∀ n u, Module.finrank ℚ (orbitSpan (C := C) n u) ≤ (PrimeOrbit.actionTable n u).rank) →
     (∀ n, 6 * orbitCount C n ≤ Fintype.card (SimpleClass C)) →
     ∀ V l, x ∉ V → V ⊆ bad C x → JointObstruction p hs V l →
+    DeligneExchange.PairedTest V l →
     (∀ n u, u ∉ V → (Finset.univ.filter (· ∈ piece C (n+1) u)).card ≤
       Module.finrank ℚ (orbitSpan (n+1) u) →
       ∃ m : ℤ, m ≠ 0 ∧ PrimeOrbit.Minor u m ∧ (l : ℤ) ∣ m) →
@@ -85,11 +87,12 @@ def CrossGeneratorTest : Prop :=
       squaredNormOfIso ℂ (simpleDoubleDualIso ℂ x))
 
 theorem fibonacciTest_of_cross (test : CrossGeneratorTest) : DeligneExchange.FibonacciTest := by
-  intro z irr C _ _ _ _ _ p hs x path norm gen sd two _ _ _ _ _ _ _ neg even spectrum deg br nil
+  intro z irr C _ _ _ _ _ p hs x path tail norm gen sd two _ _ _ _ _ _ _ neg even spectrum deg br nil
   have moving : DyadicMotion (squaredNormOfIso ℂ (simpleDoubleDualIso ℂ x)) := norm.symm ▸ irr
   have nonnat := moving.nonnatural
   have motion := moving
   rw [norm_eq C] at motion
+  obtain ⟨a,loop⟩ := tail.exists
   have span := six_in_span motion path sd
   have bound := six_rank span
   have nw := nonweak_of_norm x nonnat
@@ -99,7 +102,8 @@ theorem fibonacciTest_of_cross (test : CrossGeneratorTest) : DeligneExchange.Fib
   obtain ⟨W,sub,q,ob⟩ := cross_of_failure (simpleDoubleDualIso ℂ) x gen sd.some two fail
   exact fail (test C p hs x gen moving nonnat nw (Perron.irrational_actor nw) sd two
     (rank_twelve two bound) path (orbit_triples motion) span (PrimeOrbit.span_le_action p hs)
-    bound V l out (k.separates x out) joint (by
+    bound V l out (k.separates x out) joint
+    (DeligneExchange.paired_test p hs span joint.prime loop) (by
       intro n u miss full
       obtain ⟨m,ne,cert⟩ := PrimeOrbit.full_span_minor p hs n u full
       exact ⟨m,ne,cert,joint.prime.dvd_minor miss cert⟩) field

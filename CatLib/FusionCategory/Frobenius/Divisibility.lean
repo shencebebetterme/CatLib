@@ -127,6 +127,10 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   and at least six times the number of orbits. The categorical projector
   gives a nonzero minor at each missing label in every full-span orbit,
   including all six-label orbits, by `Tower.PrimeOrbit.full_span_minor`.
+  `DeligneExchange.paired_test` also forces even orbit and support
+  sizes. A missing label on six leaves either two or four survivors.
+  `DeligneExchange.of_paired_minors` deletes both partners before
+  testing the determinant in any positive-stage orbit.
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections

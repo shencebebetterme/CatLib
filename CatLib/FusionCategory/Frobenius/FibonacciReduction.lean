@@ -62,8 +62,8 @@ theorem eighty_moving (test : FibonacciTest)
     (i : SimpleClass C) (self : i.rep ≅ i.repᘁ)
     (motion : DyadicMotion (squaredNormOfIso ℂ (s i))) :
     IsIntegral ℤ (80 * (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s i))) := by
-  obtain ⟨A,c,f,fin,j,⟨e⟩,path,norm,eq⟩ := fibonacci_path s i self
-  have h := sixteen_mul_persistent e path (test _ (norm.symm ▸ moving_tau motion))
+  obtain ⟨A,c,f,fin,j,⟨e⟩,path,tail,norm,eq⟩ := fibonacci_path s i self
+  have h := sixteen_mul_persistent e path tail (test _ (norm.symm ▸ moving_tau motion))
   rw [eq,← mul_assoc] at h
   norm_num at h
   exact h
