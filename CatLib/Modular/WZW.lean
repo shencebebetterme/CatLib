@@ -26,6 +26,7 @@ public import CatLib.Modular.WZW.A1FusionStep
 public import CatLib.Modular.WZW.Premodular
 public import CatLib.Modular.WZW.MinusculeTensor
 public import CatLib.Modular.WZW.GlobalDimension
+public import CatLib.Modular.WZW.OddOrthogonal.Separation
 public import CatLib.Modular.WZW.TwistOrder
 public import CatLib.Modular.WZW.Multiplicity
 public import CatLib.Modular.WZW.FromBalancing
