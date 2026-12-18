@@ -1,0 +1,93 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 18:52:03 +08:00
+-/
+module
+
+public import CatLib.HopfAlgebra.QuasiExponent.Naturality
+public import CatLib.HopfAlgebra.QuasiExponent.Pointed
+public import CatLib.HopfAlgebra.QuasiExponent.Twist
+public import CatLib.Models.FiniteGroupRepresentations.IsocategoricalExponent
+
+/-! # On the quasi-exponent of finite-dimensional Hopf algebras
+
+Pavel Etingof and Shlomo Gelaki, [arXiv:math/0109196v2](https://arxiv.org/abs/math/0109196v2).
+-/
+
+open CatLib
+
+-- Definition 2.1 and Remark 2.2.
+#check QuasiExponent.Near.torsion_part
+#check QuasiExponent.Near.torsion_eq
+#check QuasiExponent.Near.unique
+#check QuasiExponent.part
+#check QuasiExponent.near_part
+#check QuasiExponent.qexp
+#check QuasiExponent.dvd_bound
+#check QuasiExponent.positive
+#check QuasiExponent.dvd_iff
+#check QuasiExponent.least
+#check QuasiExponent.dvd_exponent
+#check QuasiExponent.eq_exponent
+#check QuasiExponent.semisimple
+
+-- Proposition 2.3 and Corollary 2.4.
+#check QuasiExponent.decode_aeval
+#check QuasiExponent.embed_aeval
+#check QuasiExponent.powerSum_iff
+#check QuasiExponent.rSum_iff
+#check QuasiExponent.difference_test
+#check QuasiExponent.power_test
+#check QuasiExponent.r_test
+
+-- Proposition 2.5(1, 2, 5, 6).
+#check QuasiExponent.map_difference
+#check QuasiExponent.subalgebra
+#check QuasiExponent.quotient
+#check QuasiExponent.baseChange
+#check QuasiExponent.groupLike_order
+#check QuasiExponent.central_of_power
+#check QuasiExponent.central
+#check QuasiExponent.square_order
+#check QuasiExponent.trivial_of_one
+
+-- Proposition 3.2, Theorem 3.3, Remark 3.4 and Corollary 3.5.
+#check QuasiExponent.grouplike_polynomial
+#check QuasiExponent.groupLike_part
+#check QuasiExponent.monodromy_test
+#check QuasiExponent.groupLike_eq_one
+#check QuasiExponent.unique_solution
+#check QuasiExponent.unipotent_product
+#check QuasiExponent.invariant
+#check QuasiExponent.twist
+#check QuasiExponent.balance_iff
+#check QuasiExponent.balance
+#check QuasiExponent.balance_unique
+#check QuasiExponent.map_power
+#check QuasiExponent.doubleEquiv
+#check QuasiExponent.twist_power
+#check QuasiExponent.twist_group_dvd
+
+-- Theorem 4.4 and Corollary 4.5.
+#check dual_subalgebra_eq_top
+#check finite_order_eq_one_of_first
+#check QuasiExponent.group_exponent_dvd
+#check QuasiExponent.square_skew
+#check QuasiExponent.skew_fixed
+#check QuasiExponent.pointed_square
+#check QuasiExponent.pointed_square_dimension
+
+-- Theorem 4.6, Corollaries 4.7–4.8 and Example 4.9.
+#check IsPointedCoalgebra.coefficient_mem
+#check IsPointedCoalgebra.nilpotent
+#check QuasiExponent.power_add
+#check QuasiExponent.power_period
+#check QuasiExponent.difference_period
+#check QuasiExponent.convolution_test
+#check QuasiExponent.group_dvd
+#check QuasiExponent.pointed
+#check QuasiExponent.pointed_twist_dvd
+#check QuasiExponent.pointed_twist
+#check QuasiExponent.group_algebra
+#check Isocategorical.exponent_eq

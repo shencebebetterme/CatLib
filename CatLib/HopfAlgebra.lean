@@ -17,6 +17,9 @@ public import CatLib.HopfAlgebra.Exponent.Canonical
 public import CatLib.HopfAlgebra.Exponent.Dimension
 public import CatLib.HopfAlgebra.Exponent.FiniteOrder
 public import CatLib.HopfAlgebra.Exponent.Triangular
+public import CatLib.HopfAlgebra.QuasiExponent.Naturality
+public import CatLib.HopfAlgebra.QuasiExponent.Pointed
+public import CatLib.HopfAlgebra.QuasiExponent.Twist
 public import CatLib.HopfAlgebra.FiniteDualCoalgebra
 public import CatLib.HopfAlgebra.Functions.Classification
 public import CatLib.HopfAlgebra.Functions.Monoid

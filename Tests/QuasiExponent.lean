@@ -1,0 +1,93 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 18:52:04 +08:00
+-/
+module
+
+import CatLib.HopfAlgebra.QuasiExponent.Naturality
+import CatLib.HopfAlgebra.QuasiExponent.Pointed
+import CatLib.HopfAlgebra.QuasiExponent.Twist
+import CatLib.Models.FiniteGroupRepresentations.IsocategoricalExponent
+
+/-! # On the quasi-exponent of finite-dimensional Hopf algebras
+
+Pavel Etingof and Shlomo Gelaki, [arXiv:math/0109196v2](https://arxiv.org/abs/math/0109196v2).
+-/
+
+open CatLib
+
+-- Definition 2.1 and Remark 2.2.
+#print axioms QuasiExponent.Near.torsion_part
+#print axioms QuasiExponent.Near.torsion_eq
+#print axioms QuasiExponent.Near.unique
+#print axioms QuasiExponent.part
+#print axioms QuasiExponent.near_part
+#print axioms QuasiExponent.qexp
+#print axioms QuasiExponent.dvd_bound
+#print axioms QuasiExponent.positive
+#print axioms QuasiExponent.dvd_iff
+#print axioms QuasiExponent.least
+#print axioms QuasiExponent.dvd_exponent
+#print axioms QuasiExponent.eq_exponent
+#print axioms QuasiExponent.semisimple
+
+-- Proposition 2.3 and Corollary 2.4.
+#print axioms QuasiExponent.decode_aeval
+#print axioms QuasiExponent.embed_aeval
+#print axioms QuasiExponent.powerSum_iff
+#print axioms QuasiExponent.rSum_iff
+#print axioms QuasiExponent.difference_test
+#print axioms QuasiExponent.power_test
+#print axioms QuasiExponent.r_test
+
+-- Proposition 2.5(1, 2, 5, 6).
+#print axioms QuasiExponent.map_difference
+#print axioms QuasiExponent.subalgebra
+#print axioms QuasiExponent.quotient
+#print axioms QuasiExponent.baseChange
+#print axioms QuasiExponent.groupLike_order
+#print axioms QuasiExponent.central_of_power
+#print axioms QuasiExponent.central
+#print axioms QuasiExponent.square_order
+#print axioms QuasiExponent.trivial_of_one
+
+-- Proposition 3.2, Theorem 3.3, Remark 3.4 and Corollary 3.5.
+#print axioms QuasiExponent.grouplike_polynomial
+#print axioms QuasiExponent.groupLike_part
+#print axioms QuasiExponent.monodromy_test
+#print axioms QuasiExponent.groupLike_eq_one
+#print axioms QuasiExponent.unique_solution
+#print axioms QuasiExponent.unipotent_product
+#print axioms QuasiExponent.invariant
+#print axioms QuasiExponent.twist
+#print axioms QuasiExponent.balance_iff
+#print axioms QuasiExponent.balance
+#print axioms QuasiExponent.balance_unique
+#print axioms QuasiExponent.map_power
+#print axioms QuasiExponent.doubleEquiv
+#print axioms QuasiExponent.twist_power
+#print axioms QuasiExponent.twist_group_dvd
+
+-- Theorem 4.4 and Corollary 4.5.
+#print axioms dual_subalgebra_eq_top
+#print axioms finite_order_eq_one_of_first
+#print axioms QuasiExponent.group_exponent_dvd
+#print axioms QuasiExponent.square_skew
+#print axioms QuasiExponent.skew_fixed
+#print axioms QuasiExponent.pointed_square
+#print axioms QuasiExponent.pointed_square_dimension
+
+-- Theorem 4.6, Corollaries 4.7–4.8 and Example 4.9.
+#print axioms IsPointedCoalgebra.coefficient_mem
+#print axioms IsPointedCoalgebra.nilpotent
+#print axioms QuasiExponent.power_add
+#print axioms QuasiExponent.power_period
+#print axioms QuasiExponent.difference_period
+#print axioms QuasiExponent.convolution_test
+#print axioms QuasiExponent.group_dvd
+#print axioms QuasiExponent.pointed
+#print axioms QuasiExponent.pointed_twist_dvd
+#print axioms QuasiExponent.pointed_twist
+#print axioms QuasiExponent.group_algebra
+#print axioms Isocategorical.exponent_eq
