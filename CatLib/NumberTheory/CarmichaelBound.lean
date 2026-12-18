@@ -102,4 +102,12 @@ theorem orderOf_dvd_carmichaelBound {z : ℂ} (hz : IsOfFinOrder z) {n : ℕ} (h
   rw [Units.val_pow_eq_pow_val, Units.val_one]
   simpa only [a, ZMod.natCast_zmod_val] using mod
 
+/-- A torsion number fixed by every squared automorphism is a 24th root. -/
+theorem pow_twenty_four_of_squared_fixed {z : ℂ} (hz : IsOfFinOrder z)
+    (fix : ∀ σ : ℂ ≃ₐ[ℚ] ℂ, σ (σ z) = z) : z ^ 24 = 1 := by
+  have d := orderOf_dvd_carmichaelBound hz (by decide : 0 < 2)
+    (fun σ => by rw [sq,AlgEquiv.mul_apply];exact fix σ)
+  have e := (dvd_carmichaelBound_iff (by decide : 0 < 2) hz.orderOf_pos).mp d
+  exact orderOf_dvd_iff_pow_eq_one.mp (rough_dvd hz.orderOf_pos e)
+
 end CatLib
