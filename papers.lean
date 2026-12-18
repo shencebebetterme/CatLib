@@ -142,6 +142,7 @@ public import papers.P2019_Liu_Palcoux_Wu_FusionBialgebras.Main
 public import papers.P20191106_Green_Nikshych_BraidImages.Main
 public import papers.P20191227_Gannon_Schopieray_DimensionFields.Main
 public import papers.P20200103_Yu_SmallGlobalDimensions.Main
+public import papers.P20200210_NgEtAl_Signatures.Main
 public import papers.P20200614_Davydov_Nikshych_BraidedPicardGroups.Main
 public import papers.P20201015_JohnsonFreyd_Yu_GrouplikeFusion2Categories.Main
 public import papers.P20201231_Decoppet_MultifusionCategories.Main

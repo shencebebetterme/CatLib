@@ -1,0 +1,99 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-19 01:40:57 +08:00
+-/
+module
+
+import CatLib.FusionCategory.Signature.Cyclotomic
+import CatLib.FusionCategory.Signature.WittCharge
+import CatLib.Models.WZW.OddOrthogonal.Ising
+
+/-! # Higher central charges and Witt groups
+
+Ng, Rowell, Wang and Zhang, arXiv:2002.03570v3.
+The explicit conformal embedding input to the final consequences is
+`WZW.TypeB.IsingRelation`. Signature separation does not use it.
+-/
+
+open CatLib
+
+-- Section 2. The normalized fermionic S-matrix and cyclotomic square roots.
+#print axioms Fermionic.Sector.signed_row
+#print axioms Signature.signed_permutation
+#print axioms Signature.nd_orbit
+#print axioms Signature.slight_orbit
+#print axioms Signature.root_integral
+#print axioms Signature.root_totallyReal
+#print axioms Signature.reduce_center
+#print axioms Signature.commuting
+#print axioms CommutingOrbit.cyclotomic
+#print axioms Signature.cyclotomic
+
+-- Section 3. Ordinary and relative Witt signatures.
+#print axioms Signature.root
+#print axioms Signature.Positive.action
+#print axioms Signature.Positive.sign_mul
+#print axioms Signature.Positive.sign_sq
+#print axioms Signature.intrinsic_of_pu
+#print axioms Signature.fp_class
+#print axioms Signature.superFP_class
+#print axioms Signature.superFP_baseChange
+#print axioms Signature.prod
+#print axioms Signature.center
+#print axioms Signature.cat_class
+#print axioms Signature.superCat_class
+#print axioms Signature.cat_eq_fp
+
+-- Section 4. Higher charges, the normalized transform and its kernel.
+#print axioms FusionCenter.ribbon_galois_normalized_twists
+#print axioms Signature.higher
+#print axioms Signature.higher_formula
+#print axioms Signature.higher_direct
+#print axioms Signature.independent
+#print axioms Signature.transform
+#print axioms Signature.transform_not_injective
+#print axioms Signature.transform_injOn
+#print axioms Signature.unitary
+#print axioms Signature.charge_eq
+#print axioms Signature.normalized
+#print axioms Signature.psi
+#print axioms Signature.psi_eval
+#print axioms Signature.psi_eq_iff
+#print axioms Signature.mem_ker_psi
+
+-- Section 5. The odd orthogonal vacuum product.
+#print axioms WZW.quantumModel_global
+#print axioms WZW.quantum_signature
+#print axioms WZW.quantum_sign
+#print axioms WZW.TypeB.Direction.equiv
+#print axioms WZW.TypeB.Direction.value
+#print axioms WZW.TypeB.vacuum_product
+#print axioms WZW.TypeB.vacuum_eq
+
+-- Sections 6 and 7. A family with isolated signatures even modulo pointed classes.
+#print axioms WZW.TypeB.substitute
+#print axioms WZW.TypeB.change_sine
+#print axioms WZW.TypeB.long_pos
+#print axioms WZW.TypeB.short_neg
+#print axioms WZW.TypeB.vacuum_moved
+#print axioms WZW.TypeB.vacuum_fixed
+#print axioms WZW.TypeB.pairwise_cop
+#print axioms WZW.TypeB.isolate
+#print axioms WZW.TypeB.detect
+#print axioms Signature.pointed_ker
+#print axioms Signature.Separated.sums
+#print axioms WZW.TypeB.separated
+#print axioms WZW.TypeB.super_separated
+#print axioms WZW.TypeB.distinct_super_sums
+#print axioms Fermionic.baseChange_four
+#print axioms Fermionic.baseChange_ising
+#print axioms Fermionic.ising_order
+#print axioms Fermionic.root_order
+
+-- Consequences conditional on the odd powers in (6.23).
+#print axioms WZW.TypeB.IsingRelation
+#print axioms WZW.TypeB.IsingRelation.order
+#print axioms WZW.TypeB.IsingRelation.roots
+#print axioms WZW.TypeB.IsingRelation.infinite_roots
+#print axioms WZW.TypeB.IsingRelation.super_rank
