@@ -22,7 +22,6 @@ variable {I : Type*} [Fintype I] {p : ℕ}
 Here w records the squared dimensions and c is a cube root of the charge. -/
 structure PrimeData (I : Type*) [Fintype I] (p : ℕ) where
   prime : p.Prime
-  large : 5 ≤ p
   u : I
   w : I → ℝ
   t : I → ℂ
@@ -102,12 +101,12 @@ theorem normalized_power (i : I) : ∃ n : ℕ, D.normalized i ^ (p^n) = 1 := by
   exact ⟨n,by rw [normalized,← pow_mul,mul_comm,pow_mul,div_pow,h,one_div,inv_pow,
     pow_twenty_four_of_squared_fixed (D.torsion.pow) fix,inv_one]⟩
 
-theorem orbit (i : I) (ne : D.normalized i ≠ 1)
+theorem orbit [Fact (5 ≤ p)] (i : I) (ne : D.normalized i ≠ 1)
     (s : Finset I) (mem : ∀ σ, D.perm σ i ∈ s) :
     D.normalized i ^ p = 1 ∧ p ≤ 2*s.card+1 := by
   obtain ⟨n,h⟩ := D.normalized_power i
   have le : Fintype.card s ≤ p := by simpa using s.card_le_univ.trans D.rank
-  simpa using prime_orbit D.prime D.large ne h (fun j : s => D.normalized j)
+  simpa using prime_orbit D.prime (Fact.out : 5 ≤ p) ne h (fun j : s => D.normalized j)
     (fun σ => ⟨⟨_,mem σ⟩,D.normalized_perm σ i⟩) le
 
 end PrimeData

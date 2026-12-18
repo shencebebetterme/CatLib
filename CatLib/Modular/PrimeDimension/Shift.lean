@@ -19,13 +19,13 @@ set_option maxHeartbeats 900000
 variable {I : Type*} [Fintype I] {p : ℕ}
 
 namespace PrimeData
-variable (D : PrimeData I p)
+variable (D : PrimeData I p) [Fact (5 ≤ p)]
 
 include D in
 theorem coprime : p.Coprime 24 := by
   have c (q : ℕ) (h : q = 2 ∨ q = 3) : p.Coprime q :=
     D.prime.coprime_iff_not_dvd.mpr (fun e => by
-      have := D.large
+      have := (Fact.out : 5 ≤ p)
       have a := Nat.le_of_dvd (by omega : 0 < q) e
       omega)
   exact ((c 2 (.inl rfl)).pow_right 3).mul_right (c 3 (.inr rfl))
@@ -63,6 +63,7 @@ theorem twist_eq {i j : I} (h : D.normalized i = D.normalized j) : D.t i = D.t j
 
 def gaussSum : ℂ := ∑ i, (D.w i:ℂ) * D.t i
 
+omit [Fact (5 ≤ p)] in
 theorem gn : D.gaussSum ≠ 0 := by
   have e : D.gaussSum^2 = (p:ℂ) * D.c^6 := D.gauss
   exact fun h => mul_ne_zero (Nat.cast_ne_zero.mpr D.prime.ne_zero : (p:ℂ) ≠ 0)
@@ -70,12 +71,14 @@ theorem gn : D.gaussSum ≠ 0 := by
 
 variable (σ : ℂ ≃ₐ[ℚ] ℂ)
 
+omit [Fact (5 ≤ p)] in
 theorem vacuum_action : σ (σ D.c) * D.t (D.perm σ D.u) = D.c := by
   have e := D.twist_perm σ D.u
   rw [D.u_twist,one_div,map_inv₀,map_inv₀,inv_eq_one_div,div_eq_div_iff
     ((map_ne_zero σ).mpr ((map_ne_zero σ).mpr D.c_ne)) D.c_ne,one_mul,mul_comm] at e
   exact e.symm
 
+omit [Fact (5 ≤ p)] in
 theorem twist_action (i : I) :
     σ (σ (D.t i)) * D.t (D.perm σ D.u) = D.t (D.perm σ i) := by
   have e := D.twist_perm σ i
@@ -85,6 +88,7 @@ theorem twist_action (i : I) :
   apply mul_right_cancel₀ ((map_ne_zero σ).mpr ((map_ne_zero σ).mpr D.c_ne))
   linear_combination e + σ (σ (D.t i)) * h
 
+omit [Fact (5 ≤ p)] in
 theorem gauss_action :
     σ (σ D.gaussSum) * D.t (D.perm σ D.u)^3 = D.gaussSum := by
   let x := D.gaussSum / D.c^3
@@ -140,9 +144,9 @@ theorem shifted (hu : D.normalized D.u ≠ 1) :
   have b := (D.orbit i ne D.other fun τ => (D.mem_other _).mpr
     (mt (D.invariant τ _).mp ((D.mem_other i).mp hi))).2
   have g := D.gap ⟨i,hi⟩
-  have odd := D.prime.odd_of_ne_two (by have := D.large; omega)
+  have odd := D.prime.odd_of_ne_two (by have := (Fact.out : 5 ≤ p); omega)
   obtain ⟨k,hk⟩ := odd
-  have := D.large
+  have := (Fact.out : 5 ≤ p)
   omega
 
 end PrimeData

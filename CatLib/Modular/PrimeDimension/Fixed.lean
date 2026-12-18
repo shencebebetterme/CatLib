@@ -21,7 +21,7 @@ variable {I : Type*} [Fintype I] {p : ℕ}
 
 
 namespace PrimeData
-variable (D : PrimeData I p)
+variable (D : PrimeData I p) [Fact (5 ≤ p)]
 
 variable (hu : D.normalized D.u = 1)
 include hu
