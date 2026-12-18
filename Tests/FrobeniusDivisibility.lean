@@ -2106,6 +2106,17 @@ end
 #print axioms Tower.OrbitDegree.golden_test
 #print axioms Tower.OrbitDegree.failure_golden
 #print axioms Tower.OrbitDegree.of_golden_block
+#print axioms Tower.OrbitDegree.local_fraction
+#print axioms Tower.OrbitDegree.Vanishes.rational
+#print axioms Tower.OrbitDegree.local_vanish
+#print axioms Tower.OrbitDegree.one_place_entry
+#print axioms Tower.OrbitDegree.one_place_square
+#print axioms Tower.OrbitDegree.one_place_span
+#print axioms Tower.OrbitDegree.full_splits
+#print axioms Tower.OrbitDegree.of_single_place
+#print axioms Tower.OrbitDegree.full_of_single_place
+#print axioms Tower.OrbitDegree.one_place_card
+#print axioms Tower.OrbitDegree.place_test
 #print axioms fibonacciTest_of_cross
 #print axioms movingNormTest_of_cross
 #print axioms nonNaturalNormTest_of_cross

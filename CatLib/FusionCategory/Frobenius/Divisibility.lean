@@ -177,6 +177,10 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   forces one rational prime square to divide all stage block norms
   by `Tower.OrbitDegree.failure_blockSize`. With a Fibonacci actor and
   no root of its polynomial modulo that prime, the fourth power divides.
+  A missing label on a full orbit forces two distinct primes of the
+  stage field over the obstruction prime. In the one-prime case
+  every missing squared norm is divisible by that rational prime
+  squared, even without the d-number condition.
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections
