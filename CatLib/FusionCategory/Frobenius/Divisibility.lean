@@ -27,6 +27,7 @@ public import CatLib.FusionCategory.Frobenius.LocalBar
 public import CatLib.FusionCategory.Frobenius.LocalBlockSymmetry
 public import CatLib.FusionCategory.Frobenius.LocalChains
 public import CatLib.FusionCategory.Frobenius.LocalMatrices
+public import CatLib.FusionCategory.Frobenius.LocalNilpotence
 public import CatLib.FusionCategory.Frobenius.LocalSymmetry
 public import CatLib.FusionCategory.Frobenius.LocalTraceBounds
 public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
@@ -36,8 +37,10 @@ public import CatLib.FusionCategory.Frobenius.OrderedTests
 public import CatLib.FusionCategory.Frobenius.ParityResults
 public import CatLib.FusionCategory.Frobenius.PeriodMatch
 public import CatLib.FusionCategory.Frobenius.PerturbationMoments
+public import CatLib.FusionCategory.Frobenius.RankThreeDivisibility
 public import CatLib.FusionCategory.Frobenius.ReflectionModel
 public import CatLib.FusionCategory.Frobenius.RemainingCenters
+public import CatLib.FusionCategory.Frobenius.TowerObstruction
 public import CatLib.FusionCategory.Frobenius.TraceCriteria
 public import CatLib.FusionCategory.Frobenius.UniformBraidLattice
 public import CatLib.FusionCategory.Frobenius.WordCovers
@@ -49,6 +52,17 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   of Burciu, Palcoux and Shen (v4).
 * `Frobenius.divisibility_of_braided` and `Frobenius.divisibility_of_pointed`
   establish special cases.
+* `Frobenius.divisibility_of_nilpotent` proves the result by successive
+  adjoint orbits. More locally, `Frobenius.LocalChain.local_multiple`
+  proves that the dimension of ⟨X ⊗ Xᘁ⟩ is a natural number multiple of
+  the squared norm of X when either local subcategory is nilpotent.
+  `Frobenius.divisibility_of_nilpotent_sides` allows the side to vary with X.
+* `Frobenius.divisibility_of_stable_orbits` reduces the remaining arithmetic
+  to nonconstant orbits of the terminal adjoint subcategory.
+  `Frobenius.Tower.Obstruction.failure_complex` exhibits the limitation
+  of the eigenvector argument on abstract fusion rings.
+  `Frobenius.divisibility_of_rank_three` uses the categorical classification
+  to prove the result for every complex fusion category of rank three.
 * `Frobenius.divisibility_of_exceptional_traces` reduces the general case
   to a single central generator at finitely many places per spherical
   category and pivot.

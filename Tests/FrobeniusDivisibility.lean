@@ -12,6 +12,38 @@ import Lean.Util.CollectAxioms
 open CategoryTheory CatLib CatLib.Frobenius CatLib.FusionCenter
 open scoped TensorProduct
 
+-- This route has no geometric or pivotal hypotheses for intrinsic divisibility.
+section
+variable {C : Type*} [Category* C] [FusionCategory ℂ C]
+
+example [Fintype (SimpleClass C)] (rank : Fintype.card (SimpleClass C) = 3) :
+    Palcoux.Intrinsic C :=
+  Palcoux.intrinsic_iff.mpr (divisibility_of_rank_three rank)
+
+example (nil : IsNilpotentFusion C) : Palcoux.Intrinsic C :=
+  Palcoux.intrinsic_iff.mpr (divisibility_of_nilpotent nil)
+
+example (nil : ∀ (X : C) [Simple X], LocalChain.NilpotentSide X) : Palcoux.Intrinsic C :=
+  Palcoux.intrinsic_iff.mpr (divisibility_of_nilpotent_sides nil)
+
+example (X : C) [Simple X] (nil : LocalChain.NilpotentSide X)
+    (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+    (u : X ≅ (doubleDual C).obj X) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s / squaredNormOfIso ℂ u) :=
+  LocalChain.global_div_norm_of_nilpotent_side X nil s u
+
+example [Fintype (SimpleClass C)] (nil : IsNilpotentFusion C)
+    (p : PivotalStructure C) (hs : p.IsSpherical) (V : C) :
+    BoundedDiagonal p V (sumSquares p) :=
+  boundedDiagonal_of_nilpotent nil p hs V
+
+open Tower.Obstruction in
+example : table.Laws 0 id ∧
+    ¬ IsIntegral ℤ ((table.globalFPDim : ℂ) ^ 2 / (table.fpDim 1 : ℂ) ^ 2) :=
+  ⟨laws, failure_complex⟩
+
+end
+
 section
 open MonoidalCategory BlockMorita
 open scoped CatLib.SerreSubcategory CatLib.Frobenius.LocalBlock
@@ -1420,6 +1452,14 @@ end
 #print axioms Palcoux.positiveNorm_spec
 #print axioms Palcoux.Intrinsic
 #print axioms Palcoux.intrinsic_iff
+#print axioms Tower.global_eq
+#print axioms divisibility_of_stable_orbits
+#print axioms boundedDiagonal_of_nilpotent
+#print axioms LocalChain.local_divisibility_of_nilpotent_side
+#print axioms divisibility_of_nilpotent_sides
+#print axioms Tower.Obstruction.failure_complex
+#print axioms Tower.Obstruction.excluded
+#print axioms divisibility_of_rank_three
 #print axioms Palcoux.theorem11_intrinsic
 #print axioms Palcoux.theorem11_of_configuration_covers
 #print axioms integral_basis_at_place

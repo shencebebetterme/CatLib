@@ -8,6 +8,20 @@
 * **Lemma 10.1 and Theorem 1.4.** The [restricted internal end](../../CatLib/FusionCategory/Frobenius/LocalComponentDimension.lean) computes the square of the dimension of the chosen simple. Comparing with the ambient internal end proves the least-subcategory criterion. [Local FP divisibility](../../CatLib/FusionCategory/Frobenius/LocalDivisibility.lean) uses only this criterion. The complete comparison of component masses is still available for Proposition 3.1 of the companion paper.
 * **Scope.** The [small-indices reader](../P20261216_Burciu_Palcoux_SmallIndices/README.md) collects the coset, mass and index results previously in §§9–10 and 12. The proof of Theorem 1.1 still takes the four explicit geometric inputs. The references numbered [7], [15], [16] in the v2 audit below are [6], [13], [14] in v4.
 
+## A proof without the four geometric hypotheses in special cases
+
+Write $D$ for the intrinsic global dimension. For a fusion subcategory $S$, let $Sx$ consist of all simple constituents of $a\otimes x$ with $a$ simple in $S$. Give a set of simples the mass $w(U)=\sum_{i\in U}|i|^2$.
+
+1. Each $S$-orbit splits into $S_{\mathrm{ad}}$-orbits of [equal mass](../../CatLib/FusionCategory/Frobenius/AdjointMass.lean). Indeed, left tensoring by a fixed simple of $S$ matches the smaller orbits in its support. Summing the row and column eigenvector identities over a matched pair gives equality after cancelling the nonzero simple dimension. The [signed coefficients of the spherical cover](../../CatLib/FusionCategory/Frobenius/IntrinsicOrbit.lean) give these identities without a pivot on the original category.
+2. Starting from the whole category shows that $D$ is a natural-number multiple of each orbit mass at every stage. When the category is [nilpotent](../../CatLib/FusionCategory/Frobenius/AdjointDivisibility.lean), the final orbits are singletons. This proves $D=m|X|^2$ with $m\in\mathbb N$ and yields the diagonal power bound for every object with any spherical pivot.
+3. More locally, if $X\otimes X^*\in S$, then [the starting mass](../../CatLib/FusionCategory/Frobenius/LocalAdjointTower.lean) is $w(SX)=\dim(S)$ even when $X$ lies outside $S$. If either $\langle X\otimes X^*\rangle$ or $\langle X^*\otimes X\rangle$ is nilpotent, [duality and the subcategory index theorem](../../CatLib/FusionCategory/Frobenius/LocalNilpotence.lean) give the stronger conclusion that $D/|X|^2$ is an algebraic integer.
+
+For the terminal subcategory $T=T_{\mathrm{ad}}$, it suffices to prove integrality of $w(T\mathbf1)w(TX)/|X|^2$ on orbits with nonconstant squared norms. When $T$ is the whole category both masses equal $D$, so this step can retain the original difficulty.
+
+The [rank-three obstruction](../../CatLib/FusionCategory/Frobenius/TowerObstruction.lean) shows why these identities alone cannot finish the proof. The fusion ring $K(1,3,2,3)$ has $x^2=1+2x+y$, $xy=x+3y$, $y^2=1+3x+3y$. Its adjoint is the whole ring. For its positive dimension character let $q=\mathrm{FPdim}(K)/\mathrm{FPdim}(x)$. The minimal polynomial of $3q$ is $t^3-37t^2+2889$. If $q$ were integral, the coefficient of $t^2$ would be divisible by three. Thus even $q^2$ fails integrality. The [categorical classification in rank three](../../CatLib/FusionCategory/Frobenius/RankThreeDivisibility.lean) excludes this table and supplies a spherical pivot for every complex fusion category of that rank.
+
+For the five allowed tables the quotient can be computed directly. In the three near-group cases $xy=x$ forces the dimension of $y$ to be one. Writing $d$ for the dimension of $x$ gives $d^2=2+md$ and $D/d=2d-m$. In the remaining nonpointed case the two nontrivial dimensions $a,b$ have inverses $a-b$ and $1-a+b$ respectively. The pointed case uses the duals as inverses. This proves Theorem 1.1 in rank three without any of the four geometric hypotheses.
+
 ## Earlier versions
 
 The v3 results include [Proposition 3.1 in every degree](../../CatLib/FusionCategory/Frobenius/AllDegreeGrading.lean), [Corollary 4.5 over one field](../../CatLib/FusionCategory/Frobenius/UniformBraidLattice.lean), and [Proposition 6.1 for a central functor](../../CatLib/FusionCategory/Frobenius/CentralNormFunctor.lean). The detailed audit below uses v2 numbering and traces the degree-three argument used in Theorem 1.1.
@@ -18,7 +32,7 @@ The v3 results include [Proposition 3.1 in every degree](../../CatLib/FusionCate
 
 ## Conditional proof of Theorem 1.1
 
-[ReferenceReduction.lean](../../CatLib/FusionCategory/Frobenius/ReferenceReduction.lean) proves all three assertions for any complex fusion category, assuming four propositions described below. These include geometric comparisons as well as the cited results. Lean proves Theorem 1.1 unconditionally for braided and pointed categories, and Proposition 9.1 for braided categories. Unconditional Theorems 1.1 and 1.2 remain open.
+[ReferenceReduction.lean](../../CatLib/FusionCategory/Frobenius/ReferenceReduction.lean) proves all three assertions for any complex fusion category, assuming four propositions described below. These include geometric comparisons as well as the cited results. Lean proves Theorem 1.1 for braided categories, pointed categories, nilpotent categories, categories of rank three and the local cases above without these four hypotheses. It also proves Proposition 9.1 for braided categories. Unconditional Theorems 1.1 and 1.2 remain open.
 
 Import `CatLib.FusionCategory.Frobenius.Divisibility` for the v4 results or `CatLib.FusionCategory.Frobenius` for both collections, and open `CatLib.Frobenius`. The reader adds the namespace `Palcoux` and indexes the results in the order of the paper.
 
