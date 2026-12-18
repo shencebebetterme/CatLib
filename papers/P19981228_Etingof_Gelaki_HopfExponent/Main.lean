@@ -1,0 +1,104 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-18 18:32:18 +08:00
+-/
+module
+
+public import CatLib.HopfAlgebra.Exponent.Canonical
+public import CatLib.HopfAlgebra.Exponent.Dimension
+public import CatLib.HopfAlgebra.Exponent.FiniteOrder
+public import CatLib.HopfAlgebra.Exponent.Triangular
+
+/-! # On the exponent of finite-dimensional Hopf algebras
+
+Pavel Etingof and Shlomo Gelaki, [arXiv:math/9812151v2](https://arxiv.org/abs/math/9812151v2).
+-/
+
+open CatLib
+
+-- Definition 2.1 and Proposition 2.2, in finite dimension.
+#check HopfExponent.shift
+#check HopfExponent.power
+#check HopfExponent.power_succ
+#check HopfExponent.power_involutive
+#check HopfExponent.exponent
+#check HopfExponent.groupLike_power
+#check HopfExponent.groupLike_dvd
+#check HopfExponent.group_algebra
+#check HopfExponent.dvd_iff
+#check HopfExponent.map_power
+#check HopfExponent.subalgebra
+#check HopfExponent.quotient
+#check HopfExponent.congr
+#check HopfExponent.power_extend
+#check HopfExponent.baseChange
+
+-- Theorem 2.5. All four tests, including arbitrary nonzero solutions.
+#check HopfExponent.tensorPower
+#check HopfExponent.code
+#check HopfExponent.code_power
+#check HopfExponent.rProduct
+#check HopfExponent.embed_power
+#check HopfExponent.rProduct_iff
+#check HopfExponent.drinfeld_iff
+#check HopfExponent.monodromy_power
+#check HopfExponent.double_groupLike_power
+#check HopfExponent.grouplike_drinfeld
+#check HopfExponent.monodromy_iff
+#check HopfExponent.solution_factors
+#check HopfExponent.solution_iff
+
+-- Theorem 3.3 via invariance of the braiding on the center.
+#check HopfExponent.action_crossing
+#check HopfExponent.center_test
+#check HopfExponent.center_period
+#check HopfExponent.tensor_invariant
+#check HopfExponent.exponent_invariant
+#check HopfExponent.twist_test
+#check HopfExponent.twist
+
+-- Theorem 4.2.
+#check HopfExponent.triangular_split
+#check HopfExponent.triangular
+
+-- Theorem 4.3, including descent from characteristic zero.
+#check HopfExponent.pivot_spherical
+#check HopfExponent.blocks
+#check HopfExponent.simple_dvd
+#check HopfExponent.double_involutive
+#check HopfExponent.drinfeld_central
+#check HopfExponent.block_power
+#check HopfExponent.cubic_split
+#check HopfExponent.period_extend
+#check HopfExponent.period_descend
+#check HopfExponent.period_transport
+#check HopfExponent.cubic_charZero
+#check HopfExponent.cubic_lift
+#check HopfExponent.cubic_geometric
+#check HopfExponent.cubic
+#check HopfExponent.finite
+
+-- Lemma 4.7.
+#check HopfExponent.Det.pair
+#check HopfExponent.Det.shearEquiv
+#check HopfExponent.Det.det_diagonal
+#check HopfExponent.Det.canonical_det
+#check HopfExponent.Det.drinfeld_det
+
+-- Theorem 4.8 and Corollaries 4.9–4.10.
+#check HopfExponent.central_power
+#check HopfExponent.central_det
+#check HopfExponent.central_unique
+#check HopfExponent.central_order
+#check HopfExponent.drinfeld_order
+#check HopfExponent.eigenvalue_power
+#check HopfExponent.bound
+#check HopfExponent.bound_pos
+#check HopfExponent.unipotent_split
+#check HopfExponent.decode_power
+#check HopfExponent.difference_extend
+#check HopfExponent.unipotent
+#check HopfExponent.finite_of_semisimple
+#check HopfExponent.positive_bound
+#check HopfExponent.finite_positive

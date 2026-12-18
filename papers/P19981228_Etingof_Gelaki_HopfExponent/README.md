@@ -1,0 +1,33 @@
+# On the exponent of finite-dimensional Hopf algebras
+
+Pavel Etingof and Shlomo Gelaki, [arXiv:math/9812151v2](https://arxiv.org/abs/math/9812151v2).
+[Lean reader](Main.lean) · [Axiom audit](../../Tests/HopfExponent.lean) · [Library](../../CatLib/HopfAlgebra/Exponent/)
+
+## How to read the exponent
+
+For a finite-dimensional Hopf algebra over a field, `HopfExponent.power k H n`
+is the twisted Sweedler power of Definition 2.1. The unit in its convolution
+algebra is the counit followed by the unit map. As in Lean's `orderOf`,
+zero denotes infinite exponent. Thus `dvd_iff` tests the defining identity
+even when the exponent is infinite.
+
+| Paper | Result | Proof in CatLib |
+| --- | --- | --- |
+| Proposition 2.2(1–3, 7–8) | Grouplikes, finite group algebras, multiples, subalgebras, quotients and field extension | [Characters](../../CatLib/HopfAlgebra/Exponent/Characters.lean), [Naturality](../../CatLib/HopfAlgebra/Exponent/Naturality.lean), [Triangular](../../CatLib/HopfAlgebra/Exponent/Triangular.lean) |
+| Theorem 2.5 | Equivalence with the R-product, Drinfeld order, monodromy order and every nonzero solution of the coproduct equation | [Drinfeld](../../CatLib/HopfAlgebra/Exponent/Drinfeld.lean), [Canonical](../../CatLib/HopfAlgebra/Exponent/Canonical.lean), [Monodromy](../../CatLib/HopfAlgebra/Exponent/Monodromy.lean) |
+| Theorem 3.3 | Twists preserve the exponent. More generally a tensor equivalence of finite representation categories preserves it. | [Center](../../CatLib/HopfAlgebra/Exponent/Center.lean), [Twist](../../CatLib/HopfAlgebra/Exponent/Twist.lean) |
+| Theorem 4.2 | For semisimple triangular Hopf algebras in characteristic zero the exponent divides the dimension d. | [Triangular](../../CatLib/HopfAlgebra/Exponent/Triangular.lean) |
+| Theorem 4.3 | Under semisimplicity and cosemisimplicity the exponent divides d³ over every field. | [Cubic](../../CatLib/HopfAlgebra/Exponent/Cubic.lean), [Dimension](../../CatLib/HopfAlgebra/Exponent/Dimension.lean) |
+| Lemma 4.7 | The canonical tensor and Drinfeld determinant bounds hold for arbitrary finite-dimensional representations. | [Determinants](../../CatLib/HopfAlgebra/Exponent/Determinant/Drinfeld.lean) |
+| Theorem 4.8 | Over an algebraically closed field, the orders of the eigenvalues of z and u divide d²N and 2d²N, where N is the gcd of the dimensions of the simples in the block. | [Blocks](../../CatLib/HopfAlgebra/FiniteModuleRep/Block.lean), [Eigenvalues](../../CatLib/HopfAlgebra/Exponent/Eigenvalues.lean) |
+| Corollaries 4.9–4.10 | The exponent is finite when u acts semisimply in the regular module or when the field has positive characteristic. | [Unipotence](../../CatLib/HopfAlgebra/Exponent/Unipotence.lean), [Finite order](../../CatLib/HopfAlgebra/Exponent/FiniteOrder.lean) |
+
+The cubic bound uses modularity of the center in characteristic zero and
+specializes the ordinary power identity through a Witt lift. For general
+Hopf algebras, higher differences of the twisted powers descend a unipotence
+identity from the algebraic closure. This last argument needs no lift.
+
+The reader treats finite dimension throughout. It leaves out Proposition
+2.2(4–6), Example 2.4, the explicit double isomorphism in Proposition 3.2
+and the subsequent applications of twist invariance. The open questions
+in §5 are outside its scope.

@@ -13,6 +13,10 @@ public import CatLib.HopfAlgebra.Cartier.SmashProduct
 public import CatLib.HopfAlgebra.CoendCongr
 public import CatLib.HopfAlgebra.CosemisimpleCharZero
 public import CatLib.HopfAlgebra.EnvelopingInjection
+public import CatLib.HopfAlgebra.Exponent.Canonical
+public import CatLib.HopfAlgebra.Exponent.Dimension
+public import CatLib.HopfAlgebra.Exponent.FiniteOrder
+public import CatLib.HopfAlgebra.Exponent.Triangular
 public import CatLib.HopfAlgebra.FiniteDualCoalgebra
 public import CatLib.HopfAlgebra.Functions.Classification
 public import CatLib.HopfAlgebra.Functions.Monoid

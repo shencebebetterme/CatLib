@@ -32,6 +32,7 @@ public import papers.P1998_Barrett_Westbury_SphericalCategories.Main
 public import papers.P1998_Leinster_BasicBicategories.Main
 public import papers.P1998_Mackaay_Spherical2Categories.Main
 public import papers.P1998_Tambara_Yamagami_SelfDualFusionRules.Main
+public import papers.P19981228_Etingof_Gelaki_HopfExponent.Main
 public import papers.P2000_Bantay_VerlindeGeneralizations.Main
 public import papers.P2000_Coste_Gannon_Ruelle_FiniteGroupModularData.Main
 public import papers.P20000731_Etingof_Gelaki_IsocategoricalGroups.Main
