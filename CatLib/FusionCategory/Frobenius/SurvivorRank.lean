@@ -43,25 +43,32 @@ def shiftRow (l : ℕ) (V : Set I) (n : ℕ) (x a : I) (r : survivors V n x → 
 
 /-- Relations in the compressed action, including the Frobenius
 polynomial for the candidate residue degree k. -/
-inductive Silent (l : ℕ) (V : Set I) (n : ℕ) (x : I) (k : ℕ) :
+inductive SilentWith (P : (I → ℤ) → Prop) (l : ℕ) (V : Set I) (n : ℕ) (x : I) (k : ℕ) :
     (survivors V n x → ZMod l) → Prop where
   | missing (a : I) (ha : a ∈ T n) (i : I) (out : a ∉ V ∨ i ∉ V) :
-      Silent l V n x k (survivingRow l V n x a i)
+      SilentWith P l V n x k (survivingRow l V n x a i)
   | dual (a : I) (ha : a ∈ T n) (i : I) :
-      Silent l V n x k (survivingRow l V n x a i - survivingRow l V n x (fusionDualClass ℂ a) i)
+      SilentWith P l V n x k (survivingRow l V n x a i - survivingRow l V n x (fusionDualClass ℂ a) i)
   | period (a : I) (ha : a ∈ T n) (r : survivors V n x → ZMod l) :
-      Silent l V n x k ((shiftRow l V n x a)^[l^k] r - shiftRow l V n x a r)
-  | act (a : I) (ha : a ∈ T n) {r} (hr : Silent l V n x k r) :
-      Silent l V n x k (shiftRow l V n x a r)
+      SilentWith P l V n x k ((shiftRow l V n x a)^[l^k] r - shiftRow l V n x a r)
+  | relation (r : I → ℤ) (zero : P r) (support : ∀ a, r a ≠ 0 → a ∈ T n) (i : I) :
+      SilentWith P l V n x k (∑ a, (r a : ZMod l) • survivingRow l V n x a i)
+  | act (a : I) (ha : a ∈ T n) {r} (hr : SilentWith P l V n x k r) :
+      SilentWith P l V n x k (shiftRow l V n x a r)
 
-def boundarySpace (l : ℕ) [Fact l.Prime] (V : Set I) (n : ℕ) (x : I) (k : ℕ) :
+abbrev Silent (l : ℕ) (V : Set I) (n : ℕ) (x : I) (k : ℕ) :=
+  SilentWith (fun _ => False) l V n x k
+
+def boundarySpace (l : ℕ) [Fact l.Prime] (V : Set I) (n : ℕ) (x : I) (k : ℕ)
+    (P : (I → ℤ) → Prop := fun _ => False) :
     Submodule (ZMod l) (survivors V n x → ZMod l) :=
-  Submodule.span (ZMod l) {r | Silent l V n x k r}
+  Submodule.span (ZMod l) {r | SilentWith P l V n x k r}
 
-theorem Test.field_rank [Finite K] [Algebra (ZMod l) K] {U : Set I} (t : Test U l)
-    {χ : I → K} (h : ResidueCharacter U χ) (sub : U ⊆ V) (n : ℕ) (x : I) :
+theorem Test.field_rank_of [Finite K] [Algebra (ZMod l) K] {U : Set I} (t : Test U l)
+    {χ : I → K} (h : ResidueCharacter U χ) {P : (I → ℤ) → Prop}
+    (null : ∀ r, P r → value χ r = 0) (sub : U ⊆ V) (n : ℕ) (x : I) :
     let k := finrank (ZMod l) (actorField l χ n)
-    k + finrank (ZMod l) (boundarySpace l V n x k) ≤
+    k + finrank (ZMod l) (boundarySpace l V n x k P) ≤
       (survivors V n x).card := by
   obtain ⟨v,⟨j,hj⟩,supp,ev⟩ := t.eigenvector h n x
   let S := survivors V n x
@@ -91,10 +98,10 @@ theorem Test.field_rank [Finite K] [Algebra (ZMod l) K] {U : Set I} (t : Test U 
     conv_rhs => rw [show L r = ∑ j, r j • v j.val from Fintype.linearCombination_apply ..,mul_sum]
     exact sum_congr rfl fun _ _ => (mul_smul_comm ..).symm
   let k := finrank (ZMod l) (actorField l χ n)
-  have kills : boundarySpace l V n x k ≤ LinearMap.ker L := by
+  have kills : boundarySpace l V n x k P ≤ LinearMap.ker L := by
     apply Submodule.span_le.mpr
     intro r hr
-    change Silent l V n x k r at hr
+    change SilentWith P l V n x k r at hr
     rw [SetLike.mem_coe,LinearMap.mem_ker]
     induction hr with
     | missing a ha i out =>
@@ -107,6 +114,16 @@ theorem Test.field_rank [Finite K] [Algebra (ZMod l) K] {U : Set I} (t : Test U 
       rw [z,mul_zero]
     | dual a ha i =>
       rw [map_sub,eval a ha,eval (fusionDualClass ℂ a) ((closed_stage (B) _).dual ha),h.dual,sub_self]
+    | relation r zero support i =>
+      rw [map_sum]
+      have terms (a : I) : L ((r a : ZMod l) • survivingRow l V n x a i) =
+          (r a : K) * χ a * v i := by
+        by_cases z : r a = 0
+        · simp [z]
+        rw [map_smul,eval _ (support a z),Algebra.smul_def,map_intCast,mul_assoc]
+      rw [sum_congr rfl (fun a _ => terms a),← sum_mul]
+      change value χ r * v i = 0
+      rw [null r zero,zero_mul]
     | act a ha hr ih => rw [shift a ha,ih,mul_zero]
     | period a ha r =>
       have power (m : ℕ) : L ((shiftRow l V n x a)^[m] r) = χ a ^ m * L r := by
@@ -117,5 +134,12 @@ theorem Test.field_rank [Finite K] [Algebra (ZMod l) K] {U : Set I} (t : Test U 
   have bound := Nat.add_le_add (Submodule.finrank_mono covers) (Submodule.finrank_mono kills)
   rw [L.finrank_range_add_finrank_ker,finrank_pi,Fintype.card_coe] at bound
   exact bound
+
+theorem Test.field_rank [Finite K] [Algebra (ZMod l) K] {U : Set I} (t : Test U l)
+    {χ : I → K} (h : ResidueCharacter U χ) (sub : U ⊆ V) (n : ℕ) (x : I) :
+    let k := finrank (ZMod l) (actorField l χ n)
+    k + finrank (ZMod l) (boundarySpace l V n x k) ≤
+      (survivors V n x).card := by
+  exact t.field_rank_of h (P := fun _ => False) (fun _ h => h.elim) sub n x
 
 end CatLib.Frobenius.Tower.PrimeOrbit

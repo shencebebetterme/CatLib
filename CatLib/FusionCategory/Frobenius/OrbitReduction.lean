@@ -103,11 +103,14 @@ structure ResidueCharacter (V : Set I) (χ : I → K) : Prop where
 def Shared (V : Set I) (l : ℕ) : Prop :=
   ∃ (L : Type) (_ : Field L) (_ : Finite L) (_ : CharP L l) (χ : I → L), ResidueCharacter V χ
 
-theorem shared {w : I → R} (h : FiniteCharacter w) {l : ℕ} (hp : l.Prime)
-    (van : (l : R) * (∑ i, w i ^ 2) = 0) : Shared {i | w i ≠ 0} l := by
+theorem shared_lift {w : I → R} (h : FiniteCharacter w) {l : ℕ} (hp : l.Prime)
+    (van : (l : R) * (∑ i, w i ^ 2) = 0) :
+    ∃ (L : Type) (_ : Field L) (_ : Finite L) (_ : CharP L l) (q : R →+* L),
+      (∀ a b, q a = q b ↔ a * (∑ i, w i ^ 2) = b * (∑ i, w i ^ 2)) ∧
+      ResidueCharacter {i | w i ≠ 0} (fun i => q (w i)) := by
   let D := ∑ i, w i ^ 2
   obtain ⟨L,field,fin,ch,q,eq⟩ := Residue.residue_field h.global h.socle hp van
-  refine ⟨L,field,fin,ch,fun i => q (w i),by rw [h.unit,map_one],fun i => by rw [h.dual],
+  refine ⟨L,field,fin,ch,q,eq,by rw [h.unit,map_one],fun i => by rw [h.dual],
     fun a i => ?_,fun i hi => by rw [show w i = 0 from not_not.mp hi,map_zero],?_⟩
   · simpa only [map_mul,map_sum,map_natCast] using congrArg q (h.mul a i)
   intro S hit
@@ -144,6 +147,11 @@ theorem shared {w : I → R} (h : FiniteCharacter w) {l : ℕ} (hp : l.Prime)
     have occ := (Perron.occurs a i k).mpr (by unfold Perron.N; exact Nat.cast_ne_zero.mpr z)
     have he := keep k (or_iff_not_imp_right.mpr (fun nz => out k nz occ))
     rw [mul_assoc,he,mul_left_comm]
+
+theorem shared {w : I → R} (h : FiniteCharacter w) {l : ℕ} (hp : l.Prime)
+    (van : (l : R) * (∑ i, w i ^ 2) = 0) : Shared {i | w i ≠ 0} l := by
+  obtain ⟨L,field,fin,ch,q,_,hq⟩ := shared_lift h hp van
+  exact ⟨L,field,fin,ch,_,hq⟩
 
 end PrimeOrbit
 

@@ -101,6 +101,11 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   A common residue degree must fit on every orbit after quotienting by
   missing, dual and Frobenius rows. At each step the degree can only
   stay the same or halve, and is constant in characteristic two.
+* `Tower.PrimeOrbit.of_isolated_loops` proves divisibility when
+  each possible nonunit loop at a target can be isolated in a
+  subcategory meeting the support. `Tower.PrimeOrbit.of_coprime_actors`
+  allows projected rows from different subcategories in one minor.
+  These relations also restrict the degree sequence on every stage.
 * `cross_generator_test_iff` only requires generators with at least six
   twists in categories that are not weakly integral. Using the even
   level-five category and amplification, every orbit must contain three

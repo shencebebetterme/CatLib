@@ -6,6 +6,7 @@ Created: 2026-12-19 03:40:44 +08:00
 module
 
 public import CatLib.FusionCategory.Frobenius.IndicatorIdeal
+public import CatLib.FusionCategory.Frobenius.ProjectorResidue
 
 /-! # Central restriction rows surviving every virtual indicator test -/
 
@@ -172,12 +173,17 @@ theorem indicator_protection {A : Type} [CommRing A] [Finite A] (v : 𝓞 (K) �
   intro l units
   exact indicators_of_rows p hs (row_protection p hs v hx hd soc units)
 
+def ProjectedField (V : Set I) (l : ℕ) : Prop :=
+  ∃ (L : Type) (_ : Field L) (_ : Finite L) (_ : CharP L l) (χ : I → L),
+    ResidueCharacter V χ ∧ ProjectedResidue V χ
+
 include hs in
-/-- Ordinary prime tests and the relation divisor tests use one prime
-in the very same quotient, independent of the orbit. -/
-theorem relation_joint (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
+/-- The projector relations hold over the residue field of the
+same quotient that witnesses all ordinary tests and divisor tests. -/
+theorem projected_joint (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
     (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
-    ∃ V l, x ∉ V ∧ JointObstruction p hs V l ∧ RelationDivisorTest p V l := by
+    ∃ V l, x ∉ V ∧ JointObstruction p hs V l ∧ RelationDivisorTest p V l ∧
+      ProjectedField V l ∧ ∃ Q, ReductionKernel s V Q := by
   have missing := fail
   rw [intrinsic_eq_spherical s p hs,squaredNorm_eq_pivotal_sq p hs,← div_pow] at missing
   obtain ⟨A,c,f,v,onto,hx,hd,soc⟩ := reduce (δ) (fun i => pivotalDimension_isIntegral ℂ p i.rep) x
@@ -185,13 +191,25 @@ theorem relation_joint (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : 
   obtain ⟨Q,k⟩ := reduction_kernel p hs s v hd
   have hw := reduced_character p hs v hd soc
   have cmp := compression p hs v onto hd soc
-  obtain ⟨l,t,uL⟩ := common_prime_with_units hw
-  refine ⟨{i | v (u i) ≠ 0},l,fun h => h hx,?_,relation_protection p hs v hx hd soc uL⟩
+  obtain ⟨l,t,van,uL⟩ := common_prime_with_socle hw
+  obtain ⟨L,fl,fin,ch,q,eq,hq⟩ := shared_lift hw t.prime van
+  refine ⟨{i | v (u i) ≠ 0},l,fun h => h hx,?_,relation_protection p hs v hx hd soc uL,
+    ⟨L,fl,fin,ch,_,hq,projected_residue p (u) (emb (K)) (injective (K))
+      (fun i => by rw [lift_val]) v hw q eq⟩,Q,k⟩
   refine ⟨⟨A,c,f,_,hw,cmp,rfl⟩,t,fun i hi n => k.obstruction n hi,k.center p hs,?_,
     fun i hi n => pair_obstruction_of_failure s n i (k.miss hi),
     fun two i hi => even_pair_obstruction s two i (k.miss hi)⟩
   intro i hi j hj
   simpa only [norm_eq C s] using bad_ne_norm s i (k.separates i hi hj)
+
+include hs in
+/-- Ordinary prime tests and the relation divisor tests use one prime
+in the very same quotient, independent of the orbit. -/
+theorem relation_joint (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (x : I)
+    (fail : ¬ IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x))) :
+    ∃ V l, x ∉ V ∧ JointObstruction p hs V l ∧ RelationDivisorTest p V l := by
+  obtain ⟨V,l,out,joint,rows,_⟩ := projected_joint p hs s x fail
+  exact ⟨V,l,out,joint,rows⟩
 
 include hs in
 /-- Ordinary prime tests and the divisor tests use one prime

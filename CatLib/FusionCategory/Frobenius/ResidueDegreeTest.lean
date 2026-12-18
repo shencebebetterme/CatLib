@@ -29,22 +29,29 @@ local notation "N" => fusionMultiplicity ℂ
 variable {V : Set (SimpleClass C)} {l : ℕ} {K : Type} [Field K]
 
 /-- The indices start at the first adjoint subcategory. -/
-def DegreeSequence (U : Set I) (l : ℕ) : Prop :=
+def DegreeSequence (U : Set I) (l : ℕ)
+    (P : (I → ℤ) → Prop := fun _ => False) : Prop :=
   ∃ (_ : Fact l.Prime) (k : ℕ → ℕ), ∀ n,
     0 < k n ∧ k (n+1) ∣ k n ∧ k n ∣ k (n+1) * 2 ∧ (l = 2 → k n = k (n+1)) ∧
     ∀ V : Set I, U ⊆ V → ∀ x : I,
-      k n + finrank (ZMod l) (boundarySpace l V n x (k n)) ≤ (survivors V n x).card
+      k n + finrank (ZMod l) (boundarySpace l V n x (k n) P) ≤ (survivors V n x).card
 
-theorem Test.degree_sequence (t : Test V l) : DegreeSequence V l := by
+theorem Test.degree_sequence_of (t : Test V l) [Finite K] [CharP K l] {χ : I → K}
+    (hχ : ResidueCharacter V χ) {P : (I → ℤ) → Prop}
+    (null : ∀ r, P r → value χ r = 0) : DegreeSequence V l P := by
   let hp : Fact l.Prime := ⟨t.prime⟩
-  obtain ⟨L,field,fin,ch,χ,hχ⟩ := t.shared
-  let := ZMod.algebra L l
+  let := ZMod.algebra K l
   refine ⟨hp,fun n => finrank (ZMod l) (actorField l χ n),fun n => ?_⟩
   obtain ⟨down,up,two⟩ := actor_tower (l := l) hχ n
-  exact ⟨finrank_pos,down,up,two,fun _ sub x => t.field_rank hχ sub n x⟩
+  exact ⟨finrank_pos,down,up,two,fun _ sub x => t.field_rank_of hχ null sub n x⟩
 
-theorem DegreeSequence.mono {U : Set I} (h : DegreeSequence V l) (incl : V ⊆ U) :
-    DegreeSequence U l := by
+theorem Test.degree_sequence (t : Test V l) : DegreeSequence V l := by
+  obtain ⟨L,field,fin,ch,χ,hχ⟩ := t.shared
+  exact t.degree_sequence_of hχ (P := fun _ => False) (fun _ h => h.elim)
+
+theorem DegreeSequence.mono {U : Set I} {P : (I → ℤ) → Prop}
+    (h : DegreeSequence V l P) (incl : V ⊆ U) :
+    DegreeSequence U l P := by
   obtain ⟨hp,k,test⟩ := h
   refine ⟨hp,k,fun n => ?_⟩
   obtain ⟨pos,down,up,two,rank⟩ := test n

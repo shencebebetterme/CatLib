@@ -162,6 +162,22 @@ Extending by zero gives a nonzero vector $v$ supported on $O\cap V$ and satisfyi
 
 For two orbits and any common actor, the [difference of the two actions](../../CatLib/FusionCategory/Frobenius/OrbitMatching.lean) $N_a\otimes I-I\otimes N_a$ kills the tensor of the two vectors. Use columns covering the product of the two surviving sets. Every square determinant using these columns and rows of the differences is divisible by $\ell$, even when the actor varies by row. One may simply delete pairs containing the target label. Two coprime determinants settle that label, and one may also combine this test with the preceding single-orbit test. The outstanding issue is to exclude common characters in all realizable cases.
 
+### Projecting relations at a missing label
+
+The [categorical projector](../../CatLib/FusionCategory/Frobenius/ProjectorResidue.lean) supplies more than its trace. Let $S$ be any fusion subcategory and let $O$ be its orbit through $i$. Write $w$ for the character in the original finite quotient, $V$ for its support, and $\chi$ for its reduction to the residue field at the same prime $\ell$. Set
+$$P_{ij}=\sum_{a\in S}N_{ai}^j w_a.$$
+The partial trace in characteristic zero gives proportionality to the dimension vector on $O$. Cross multiplication before reduction gives $P_{ij}w_k=P_{ik}w_j$ for $j,k\in O$. This step does not require integrality of the proportionality factor.
+
+Suppose $k\in O\cap V$. If an ordinary integer relation $r$ vanishes on evaluation at $w$ and its surviving terms lie in $O$, then $(\sum_j r_jP_{ij})w_k=0$. The nonzero element $w_k$ divides the image of the global dimension. Consequently $\sum_j r_jP_{ij}$ annihilates that image and vanishes in the residue field. In particular, for every missing label $x$,
+$$\sum_{a\in S}N_{ai}^x\chi(a)=0.$$
+The [projected relations](../../CatLib/FusionCategory/Frobenius/ProjectedIdeal.lean) can be multiplied on either side by any simple. They enter the residue-degree bound whenever supported on the acting stage. A [single minor](../../CatLib/FusionCategory/Frobenius/ProjectedMinor.lean) can combine rows from different subcategories. Its columns must include the unit and all potentially surviving labels used by those rows. The same prime divides all these determinants, so two coprime values suffice.
+
+The [isolated loop criterion](../../CatLib/FusionCategory/Frobenius/ActorSupport.lean) uses only multiplicities and bounds $L\subseteq V\subseteq U$. One may include in $L$ labels already known to satisfy divisibility and omit from $U$ labels whose intrinsic dimension ratio to $x$ is integral. A subcategory orbit is guaranteed to meet $V$ if it meets $L$ or contains an entire orbit of a positive adjoint stage.
+
+* Choose such an orbit through $x$ for a subcategory $S$, with $x\notin U$. In the displayed equation for $i=x$ the unit contributes one. Thus some nonunit $a\in S\cap U$ must have $\chi(a)\ne0$ and $\ell\nmid N_{ax}^x$.
+* For each candidate $a$ with $N_{ax}^x>0$, find a subcategory $R$ containing $a$ and an input $i$ whose $R$-orbit is guaranteed to meet $V$. Require $N_{ai}^x\mid N_{ax}^x$ and $N_{bi}^x=0$ for all other $b\in R\cap U$.
+* The displayed equation for this $R$ forces $\ell\mid N_{ai}^x$ whenever $\chi(a)\ne0$. This rules out every candidate and proves divisibility at $x$. Neither the prime nor the actual support needs to be known.
+
 ### Residue degrees and ranks of the surviving actions
 
 There is a simultaneous test using only the ordinary fusion table once a prime $\ell$ and a set of retained labels have been chosen. Number the positive adjoint stages by $n=0,1,\ldots$, starting with $T_1=\mathcal C_{\rm ad}$. Write $E_n$ for the [field generated](../../CatLib/FusionCategory/Frobenius/StageResidue.lean) over $\mathbb F_\ell$ by $\chi(a)$ for $a\in T_{n+1}$, and $k_n$ for its degree. Closure of the fusion rules makes the linear span of the same values a field. The [tower constraints](../../CatLib/FusionCategory/Frobenius/ResidueTower.lean) are
