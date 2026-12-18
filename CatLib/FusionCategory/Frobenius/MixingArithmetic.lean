@@ -12,7 +12,7 @@ public import CatLib.FusionCategory.Frobenius.PairMixing
 @[expose] public section
 namespace CatLib.Frobenius.Tower.Perron
 
-private theorem split_square {X Y R : ℕ} (hx : 0 < X) (hy : 0 < Y) (sq : R^2 = X*Y) :
+theorem split_square {X Y R : ℕ} (hx : 0 < X) (hy : 0 < Y) (sq : R^2 = X*Y) :
     ∃ a b g : ℕ, 0 < a ∧ 0 < b ∧ 0 < g ∧ a.Coprime b ∧ X = a^2*g ∧ Y = b^2*g := by
   obtain ⟨a,b,cop,ha,hb⟩ := Nat.exists_coprime X R
   have hd := Nat.gcd_pos_of_pos_left R hx

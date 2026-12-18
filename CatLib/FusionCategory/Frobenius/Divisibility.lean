@@ -39,7 +39,7 @@ public import CatLib.FusionCategory.Frobenius.LocalizedPeriod
 public import CatLib.FusionCategory.Frobenius.MeridianContraction
 public import CatLib.FusionCategory.Frobenius.OddTensor
 public import CatLib.FusionCategory.Frobenius.OrderedTests
-public import CatLib.FusionCategory.Frobenius.PairTwists
+public import CatLib.FusionCategory.Frobenius.PairCutoff
 public import CatLib.FusionCategory.Frobenius.ParityResults
 public import CatLib.FusionCategory.Frobenius.PeriodMatch
 public import CatLib.FusionCategory.Frobenius.PerturbationMoments
@@ -104,7 +104,10 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   When the odd component itself
   has two labels, `Tower.Perron.pair_character` computes a second
   character and its formal codegree. `Tower.pair_twist_alternatives`
-  forces a square index in the four-twist branch.
+  forces a square index in the four-twist branch. In the weakly integral
+  order-two case with a two-label component, the Hopf link gives
+  `Tower.Perron.equal_of_squarefree_gcd` and any failure requires
+  adjoint dimension at least 312 by `Tower.Perron.first_pair_cutoff`.
 * `Tower.loop_twist_field` tests the odd multiplicities in the tensor
   square using the field of squared twist ratios. `Tower.prime_transport`
   computes prime power multiplicities modulo the prime after a common

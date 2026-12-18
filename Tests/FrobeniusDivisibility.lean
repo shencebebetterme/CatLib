@@ -167,6 +167,18 @@ example [Fintype (SimpleClass C)] (s : ∀ i : SimpleClass C, i.rep ≅ (doubleD
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
   Tower.Perron.of_small_pair_stage s weak even ne pair small
 
+open scoped Classical in
+set_option backward.isDefEq.respectTransparency false in
+set_option synthInstance.maxSize 4096 in
+example [Fintype (SimpleClass C)] (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
+    (weak : IsWeaklyIntegralFusion (C := C) ℂ)
+    (two : Nat.card (fusionUniversalGradingGroup ℂ C) = 2)
+    {x y : SimpleClass C} (ne : x ≠ y) (pair : Tower.piece C 1 x = {x,y})
+    (small : Tower.mass Tower.Perron.f
+      ((fusionBasedRingData (C := C) ℂ).upperCentralSeries 1) < 312) :
+    IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) :=
+  Classical.byContradiction fun fail => small.not_ge (Tower.Perron.first_pair_cutoff s two ne pair weak fail)
+
 example : DegreeTwoGeneratorTest ↔ Palcoux.Theorem11 := degree_two_generator_test_iff
 
 example (test : DegreeTwoGeneratorTest) : Palcoux.Intrinsic C :=
@@ -1675,6 +1687,9 @@ end
 #print axioms Tower.pair_twist_alternatives
 #print axioms Tower.of_pair_indices
 #print axioms Tower.pair_large_spectrum
+#print axioms Tower.Perron.of_prime_pair
+#print axioms Tower.Perron.equal_of_squarefree_gcd
+#print axioms Tower.Perron.first_pair_cutoff
 #print axioms Tower.square_channel
 #print axioms Tower.channel_twist_move
 #print axioms Tower.loop_twist_field
