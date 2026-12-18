@@ -34,9 +34,11 @@ namespace Action
 variable (h : Action r)
 include h
 
-theorem vacuum_twist {i : L} (hi : t i = 1) : i = u := by
-  let : NeZero N := ⟨(ribbonTwistLevel_pos r).ne'⟩
-  obtain ⟨ρ,hs,ht⟩ := exists_ribbon_projective_congruence r h.modular
+theorem system [NeZero (ribbonTwistLevel r)] (ρ : SL(2,ZMod (ribbonTwistLevel r)) →* PGL(SimpleClass C,ℂ))
+    (hs : ρ (CongruenceProjection.inversion (ZMod N)) = ρ₀ (ribbonHopfGL r h.modular))
+    (ht : ρ (CongruenceProjection.upper 1) = ρ₀ (ribbonTranslationGL r)) :
+    TranslationSpectrum.System ρ (ribbonHopfGL r h.modular) (ribbonTranslationGL r)
+      (fun j => (t j)⁻¹) := by
   let T := ribbonTranslationGL r
   let f (j : L) := (t j)⁻¹
   have val : T.val = Matrix.diagonal f := rfl
@@ -60,6 +62,15 @@ theorem vacuum_twist {i : L} (hi : t i = 1) : i = u := by
     · intro j k e
       obtain ⟨v,X,a,hsq,hx,ne,ev⟩ := h.fiber_move ρ hs ht j k (inv_injective e)
       exact ⟨X,a,⟨v,hsq,hx⟩,ne,ev⟩
+  exact data
+
+theorem vacuum_twist {i : L} (hi : t i = 1) : i = u := by
+  let : NeZero N := ⟨(ribbonTwistLevel_pos r).ne'⟩
+  obtain ⟨ρ,hs,ht⟩ := exists_ribbon_projective_congruence r h.modular
+  let T := ribbonTranslationGL r
+  let f (j : L) := (t j)⁻¹
+  have val : T.val = Matrix.diagonal f := rfl
+  have data := h.system ρ hs ht
   exact data.vacuum h.level_squarefree (show f i = 1 by simp [f,hi])
     (show f u = 1 by simp [f,twistScalar_vacuum_over])
 
