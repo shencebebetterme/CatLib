@@ -71,6 +71,41 @@ theorem front_rank (size : 6 ≤ S.card) {a b c t z : S} (ab : Gap a b) (bc : Ga
   have triple : ({b,t,z} : Finset S).card ≤ 3 := Finset.card_le_three
   omega
 
+/-- One vector for each packet opposite the first short diagonal,
+including the packet through infinity. -/
+theorem opposite_vector {a b c z i : S} (ab : Gap a b) (bc : Gap b c)
+    (ends : ∀ u : S, a ≤ u ∧ u ≤ z) (ci : c ≤ i) :
+    ∃ y ∈ LinearMap.range (F a c), y ≠ 0 ∧
+      ∀ u v p q : S, c ≤ u → Gap u v → v ≤ p → (Gap p q ∨ p = z ∧ q = a) → i ≠ u → i ≠ p →
+        reverseBand (strand n) u.val v.val p.val q.val ∈ braidLift (stabilizes (homogeneous β) y) := by
+  have ac := ab.lt.trans bc.lt
+  rcases (ends i).2.eq_or_lt with rfl|l
+  · refine ⟨_,⟨(x a,1),rfl⟩,(w.short ab bc).1,?_⟩
+    intro u v p q cu uv vp pq _ np
+    have g : Gap p q := pq.resolve_right (fun h => np h.1.symm)
+    have cv := cu.trans uv.lt.le
+    have cp := cv.trans vp
+    have cq := cp.trans g.lt.le
+    have fix (s t : S) (cs : c ≤ s) (ct : c ≤ t) :
+        chordTwist (strand n) s.val t.val ∈
+          braidLift (stabilizes (homogeneous β) (F a c (x a,1))) := by
+      apply chord_lift _ w.ok (u := s) (v := t)
+      have comm : Commute (F s t) (F a c) :=
+        (((commute_of_separated w.ok (show Separated s t a c by unfold Separated; grind)).map
+          (homogeneous β)).sub_left (Commute.one_left _)).sub_right (Commute.one_right _)
+      apply sub_eq_zero.mp (show F s t (F a c (x a,1)) = 0 from ?_)
+      rw [← End.mul_apply,comm.eq,End.mul_apply,w.support s t a (ac.trans_le cs).ne
+        (ac.trans_le ct).ne,map_zero]
+    apply reverse_mem
+    rintro s t (rfl|rfl) (rfl|rfl)
+    · exact fix u p cu cp
+    · exact fix u q cu cq
+    · exact fix v p cv cp
+    exact fix v q cv cq
+  obtain ⟨k,ik,kz⟩ := next_gap l
+  obtain ⟨y,h,nz,f⟩ := w.front_vector ab bc (le_refl z) ci ik kz
+  exact ⟨y,h.1,nz,f⟩
+
 theorem first_rank (size : 6 ≤ S.card) {a b c z : S} (ab : Gap a b) (bc : Gap b c)
     (ends : ∀ u : S, a ≤ u ∧ u ≤ z) :
     S.card ≤ 2 * imageDim (F a c) + 2 := by
@@ -84,32 +119,7 @@ theorem first_rank (size : 6 ≤ S.card) {a b c z : S} (ab : Gap a b) (bc : Gap 
       have := ab.out i
       have := bc.out i
       grind
-    rcases (ends i).2.eq_or_lt with rfl|l
-    · refine ⟨_,⟨(x a,1),rfl⟩,(w.short ab bc).1,?_⟩
-      intro u v p q cu uv vp pq _ np
-      have g : Gap p q := pq.resolve_right (fun h => np h.1.symm)
-      have cv := cu.trans uv.lt.le
-      have cp := cv.trans vp
-      have cq := cp.trans g.lt.le
-      have fix (s t : S) (cs : c ≤ s) (ct : c ≤ t) :
-          chordTwist (strand n) s.val t.val ∈
-            braidLift (stabilizes (homogeneous β) (F a c (x a,1))) := by
-        apply chord_lift _ w.ok (u := s) (v := t)
-        have comm : Commute (F s t) (F a c) :=
-          (((commute_of_separated w.ok (show Separated s t a c by unfold Separated; grind)).map
-            (homogeneous β)).sub_left (Commute.one_left _)).sub_right (Commute.one_right _)
-        apply sub_eq_zero.mp (show F s t (F a c (x a,1)) = 0 from ?_)
-        rw [← End.mul_apply,comm.eq,End.mul_apply,w.support s t a (ac.trans_le cs).ne
-          (ac.trans_le ct).ne,map_zero]
-      apply reverse_mem
-      rintro s t (rfl|rfl) (rfl|rfl)
-      · exact fix u p cu cp
-      · exact fix u q cu cq
-      · exact fix v p cv cp
-      exact fix v q cv cq
-    obtain ⟨k,ik,kz⟩ := next_gap l
-    obtain ⟨y,h,nz,f⟩ := w.front_vector ab bc (le_refl z) ci ik kz
-    exact ⟨y,h.1,nz,f⟩)
+    exact w.opposite_vector ab bc ends ci)
   have bound : (Finset.univ : Finset S).card ≤ I.card + ({a,b} : Finset S).card :=
     Finset.card_le_card_sdiff_add_card
   rw [Finset.card_univ,Fintype.card_coe] at bound
