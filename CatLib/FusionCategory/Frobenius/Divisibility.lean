@@ -149,6 +149,11 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   a prime, any actor crossing between Fibonacci pairs must have a
   moving squared norm by `Tower.OrbitDegree.of_stationary_cross`.
   The joint restrictions use the same automorphism across stages.
+  On six labels with full span, a single crossing actor of FP dimension
+  at most 19/8 or with multiplicities at most one on the orbit suffices
+  by `Tower.OrbitDegree.of_small_six` and `Tower.OrbitDegree.of_binary_six`.
+  All crossing actors face a simultaneous determinant divisibility test
+  at the same prime by `Tower.OrbitDegree.actor_minors`.
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections

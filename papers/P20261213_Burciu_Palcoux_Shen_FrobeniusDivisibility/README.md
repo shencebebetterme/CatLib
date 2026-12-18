@@ -70,6 +70,19 @@ On an orbit $O$ of stage $n$, the [rational span](../../CatLib/FusionCategory/Fr
 
 The [fusion matrix with rows indexed by stage actors](../../CatLib/FusionCategory/Frobenius/FullSpanMinor.lean) and entries $N_{ax}^j$ has rational rank at least the dimension of this span. Indeed the categorical projector sends each column to a common nonzero multiple of the pivotal dimension of $j$, which differs from $d_j$ by at most a sign. If the span has full dimension, delete the target column and [select independent rows](../../CatLib/FusionCategory/Frobenius/SelectRows.lean) to obtain a nonzero integer minor. This applies to all six-label orbits in the reduction. A missing label forces the common prime to divide that minor. This gives a finite list of candidate primes, without showing that the list is empty.
 
+### A determinant test for every actor crossing between three Fibonacci pairs
+
+Suppose that a positive-stage orbit with a missing label is full of size six, under the moving-norm and grading-order-two hypotheses of the joint reduction. The [action matrices](../../CatLib/FusionCategory/Frobenius/FullRows.lean) are symmetric by reciprocity and rational independence of pivotal dimensions. They commute with the Fibonacci action on this orbit by the same independence. Order each pair with the label of zero Fibonacci diagonal first. Every block then has the form
+$$\begin{pmatrix}u&v\\v&u+v\end{pmatrix},\qquad u,v\in\mathbb N.$$
+Encode it by $u+vt$ in $\mathbb Z[t]/(t^2-t-1)$. Choose the first pair to be missing and use the [same three pairs](../../CatLib/FusionCategory/Frobenius/SixFrame.lean) for all stage actors.
+
+For any actor crossing between pairs write the compressed matrix and minor as
+$$A=\begin{pmatrix}a&u&v\\u&b&w\\v&w&c\end{pmatrix},\qquad
+\Delta=uv(c-b)+w(u^2-v^2).$$
+This is the determinant of the first rows of $1,A,A^2$. It is [nonzero](../../CatLib/FusionCategory/Frobenius/FrameDeterminant.lean), since a zero determinant would force a quadratic equation over the Fibonacci field for a moving eigenvalue. In the residue quotient the first coordinate vanishes, so $\Delta$ annihilates both remaining coordinates. The orbit mass must survive after multiplication by two. Consequently the [same prime](../../CatLib/FusionCategory/Frobenius/SixPrime.lean) must divide **every** integer $m$ such that $\Delta$ divides $2m(1+t^2)$ in the quadratic order, for every crossing actor.
+
+If the entries on the orbit are all at most one, each of the five blocks occurring in the determinant belongs to $\{0,1,t\}$. The [finite calculation](../../CatLib/FusionCategory/Frobenius/GoldenMinor.lean) gives $m=1$ whenever $\Delta\ne0$. The [Perron inequalities](../../CatLib/FusionCategory/Frobenius/SharpSix.lean) also force these five blocks to belong to this set if the FP dimension is at most $19/8$. Indeed nonvanishing for each ordering gives each vertex a neighbor and excludes two disconnected leaves both having zero diagonal. A diagonal of weight at least two or an edge of weight at least two then contradicts the three row bounds on the positive vector. Thus [one crossing actor](../../CatLib/FusionCategory/Frobenius/SixMixing.lean) satisfying either bound proves Theorem 1.1 at the target. This leaves the case where all crossing actors have repeated constituents and larger FP dimensions.
+
 ### Dimension fields and the action of small fusion subcategories
 
 Work in the spherical setting. For a set of labels $U$, let $L(U)$ be the rational span of their signed dimensions. Signs do not affect this space. For a fusion subcategory $S$ its span is a [number field](../../CatLib/FusionCategory/Frobenius/DimensionField.lean), since it is finite-dimensional, contains $1$ and is closed under multiplication. For every simple $y$ one has
