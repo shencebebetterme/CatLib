@@ -43,13 +43,7 @@ theorem orbit_full_of_dimension {x : N} (hx : ¬ IsZero x) {H : B}
   let p := a.homEquiv.symm (λₗ[B] x).hom
   have h : p ⊵ₗ x ≫ a.eval = (λₗ[B] x).hom :=
     (a.homEquiv_eq p).symm.trans (Equiv.apply_symm_apply _ _)
-  have ne : p ≠ 0 := by
-    intro z
-    let : (actionRight B x).Additive := Functor.additive_of_preserves_binary_products _
-    change (actionRight B x).map p ≫ _ = _ at h
-    rw [z,Functor.map_zero,zero_comp] at h
-    exact hx ((IsZero.iff_id_eq_zero _).mpr (by rw [← (λₗ[B] x).inv_hom_id,← h,comp_zero]))
-  let := mono_of_nonzero_from_simple ne
+  let : Mono p := internalEnd_unit_mono (k := k) hx a
   let := isIso_of_mono_of_fpDim_eq k p (by rw [fpDim_unit,dim])
   constructor
   intro X Y f

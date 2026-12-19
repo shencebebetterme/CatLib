@@ -21,6 +21,7 @@ import CatLib.TensorCategory.RelativeSequence.SliceExactness
 import CatLib.TensorCategory.RelativeSequence.NormalQuotient
 import CatLib.TensorCategory.RelativeSequence.NormalSubobject
 import CatLib.TensorCategory.RelativeSequence.SubquotientDominance
+import CatLib.TensorCategory.RelativeSequence.IndexRealization
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -289,3 +290,12 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RelativeSequence.Extends.surjective_iff_dominant
 #print axioms CatLib.RelativeSequence.Extends.dominant_dimension_criterion
 #print axioms CatLib.RelativeSequence.Extends.exact_iff_dominant_dimension
+
+-- Proposition 2.16 from exterior translations and the resulting index gap.
+#print axioms CatLib.RelativeSequence.internalEnd_unit_mono
+#print axioms CatLib.RelativeSequence.Extends.realized_ratio_mono
+#print axioms CatLib.RelativeSequence.regular_dual_extension
+#print axioms CatLib.RelativeSequence.ExteriorTranslations.realize_index
+#print axioms CatLib.RelativeSequence.ExteriorTranslations.integral_index
+#print axioms CatLib.RelativeSequence.ExteriorTranslations.index_gap
+#print axioms CatLib.RelativeSequence.ExteriorTranslations.exact_iff_index_lt_two

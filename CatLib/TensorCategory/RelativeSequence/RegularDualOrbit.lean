@@ -70,6 +70,34 @@ theorem ExteriorTranslations.extends_action (tr : ExteriorTranslations i T) : Ex
   exact ⟨fun X m => ⟨Functor.LeftLinear.μₗIso (act.inclusion.obj (𝟙_ C)).obj.toFunctor X m⟩,
     t.translate T⟩
 
+omit [LinearModuleCategory D C k] in
+/-- Right translations on the original extension give the dual embedding
+and restriction action already under transitivity. -/
+theorem regular_dual_extension (tb : TransitiveAction B N)
+    (ta : TransitiveAction A M) (m : ∃ x : M, ¬ IsZero x)
+    (a : DualModel k A M Q) (b : DualModel k B N E) (c : DualModel k C C D)
+    (ev : ∀ X x, Nonempty (X ⊙ₗ x ≅ (c.equiv.functor.obj X).unmop.obj.toFunctor.obj x))
+    (tr : ExteriorTranslations i T) :
+    ∃ (_ : MonoidalLeftAction E U) (_ : LinearModuleCategory E U k)
+      (j : D ⥤ E) (_ : j.Monoidal) (_ : j.Additive) (_ : IsTensorFunctor k j) (_ : j.Full),
+      Extends j S ∧ Translations E S ∧ RestrictionModel i T S b.equiv := by
+  have en := ModuleWeight.exact k tb
+  obtain ⟨n,hn⟩ := m
+  obtain ⟨s,_,_⟩ := (LocallyFinite.finite_length (k := k) n).exists_epi_simple hn
+  let := RestrictAction.action i N
+  obtain ⟨act,P,⟨mon⟩,u,w⟩ := tr
+  obtain ⟨j,jm,ja,jt,jf,v⟩ := translation_embedding c b P en (u s.rep).some
+  obtain ⟨eu,lu,res,t,z⟩ := dualTranslations_slice i b T S a (ModuleWeight.exact k ta) en act
+  have ext : Extends j S := by
+    refine ⟨?_,t.translate S⟩
+    intro X x
+    apply z
+    let η := (RestrictAction.restriction i N N).mapIso (v X).some
+    let δ := c.baseIso X x ≪≫ (ev X x).some.symm
+    exact ⟨(ModuleFunctor.precompose (act.inclusion.obj x).obj N).mapIso η ≪≫
+      (w x _).some ≪≫ (rightExactModuleFunctor A M N k).ι.mapIso (act.inclusion.mapIso δ)⟩
+  exact ⟨eu,lu,j,jm,ja,jt,jf,ext,t,res⟩
+
 /-- At the regular module the orbit for the constructed dual action
 is an equivalence. No dual arrow, slice lineator or dual translations
 are required as inputs. -/
@@ -87,19 +115,7 @@ theorem regular_dual_orbit [i.Full] (h : IsExact i T)
   have tb := e.transitive h.1 ta
   have en := ModuleWeight.exact k tb
   obtain ⟨n,hn⟩ := m
-  obtain ⟨s,_,_⟩ := (LocallyFinite.finite_length (k := k) n).exists_epi_simple hn
-  let := RestrictAction.action i N
-  obtain ⟨act,P,⟨mon⟩,u,w⟩ := tr
-  obtain ⟨j,jm,ja,jt,jf,v⟩ := translation_embedding c b P en (u s.rep).some
-  obtain ⟨eu,lu,res,t,z⟩ := dualTranslations_slice i b T S a (ModuleWeight.exact k ta) en act
-  have ext : Extends j S := by
-    refine ⟨?_,t.translate S⟩
-    intro X x
-    apply z
-    let η := (RestrictAction.restriction i N N).mapIso (v X).some
-    let δ := c.baseIso X x ≪≫ (ev X x).some.symm
-    exact ⟨(ModuleFunctor.precompose (act.inclusion.obj x).obj N).mapIso η ≪≫
-      (w x _).some ≪≫ (rightExactModuleFunctor A M N k).ι.mapIso (act.inclusion.mapIso δ)⟩
+  obtain ⟨eu,lu,j,jm,ja,jt,jf,ext,t,res⟩ := regular_dual_extension S tb ta ⟨n,hn⟩ a b c ev tr
   have tc := FiniteFactorization.regular_transitive (D := C) k
   have td := c.transitive (ModuleWeight.exact k tc) ev
   let := c.regular_equivalence ev
