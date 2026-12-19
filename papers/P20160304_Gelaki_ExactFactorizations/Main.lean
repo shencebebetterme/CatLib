@@ -6,6 +6,7 @@ Created: 2026-12-17 22:23:06 +08:00
 module
 
 public import CatLib.FusionCategory.Deligne.ExtensionDuality
+public import CatLib.FusionCategory.Deligne.DualConstruction
 
 /-! # Exact factorizations and extensions of fusion categories
 
@@ -57,3 +58,8 @@ open CatLib.ClosedSimpleClasses
 #check ExactFactorization.closed
 #check ExactFactorization.regular_exact
 #check ExactFactorization.dual_extension
+
+-- Theorem 4.1. Both constructions with the dual action and translations derived.
+#check CatLib.RelativeSequence.dualTranslations
+#check CatLib.RelativeSequence.dual_factorization_action
+#check CatLib.ClosedSimpleClasses.ExactFactorization.dual_extension_action

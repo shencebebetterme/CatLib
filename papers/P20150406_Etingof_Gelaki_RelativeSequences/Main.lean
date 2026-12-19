@@ -14,6 +14,7 @@ public import CatLib.TensorCategory.RelativeSequence.ForwardComparison
 public import CatLib.TensorCategory.RelativeSequence.InductionComparison
 public import CatLib.TensorCategory.RelativeSequence.RestrictionAction
 public import CatLib.TensorCategory.RelativeSequence.ExteriorModel
+public import CatLib.TensorCategory.RelativeSequence.DualTranslations
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -207,3 +208,13 @@ open CatLib CatLib.RelativeSequence
 #check MixedRankOne.ExteriorAction.comparison
 #check ExteriorModel.of_action
 #check dual_of_exterior
+
+-- Theorem 4.1. Coherent right translations on the dual product.
+#check MixedRankOne.pre
+#check MixedRankOne.translations
+#check MixedRankOne.translations_monoidal
+#check RestrictAction.restriction_monoidal
+#check LinearAction.alongLinear
+#check Translations.along
+#check Translations.translate
+#check dualTranslations

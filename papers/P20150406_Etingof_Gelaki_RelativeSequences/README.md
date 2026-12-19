@@ -45,6 +45,8 @@ The proof constructs this right adjoint before imposing dominance or exactness. 
 
 Using this equivalence, [dual_action](../../CatLib/TensorCategory/RelativeSequence/RestrictionAction.lean) constructs the E-action, its restriction comparison and all commuting right translations. Exactness of [restricted postcomposition](../../CatLib/TensorCategory/RelativeSequence/MixedAction.lean) follows by evaluating at a separator of M.
 
+[dualTranslations](../../CatLib/TensorCategory/RelativeSequence/DualTranslations.lean) constructs the translations as a strong monoidal functor Q → Funₑ(U,U). The [tensor comparison](../../CatLib/TensorCategory/Module/EquivariantPrecomposition.lean) uses the associator for composition of module functors. [Transport](../../CatLib/TensorCategory/RelativeSequence/TranslationTransport.lean) preserves the unit-slice formula and rigidity gives exactness of each translation. This is the coherence used in both factorization papers.
+
 The arrow j from D to E still needs the [embedding comparison](../../CatLib/TensorCategory/RelativeSequence/DualEmbedding.lean) and a D-linear structure on the unit slice. The earlier [restriction formulation](../../CatLib/TensorCategory/RelativeSequence/DualRestriction.lean) also accommodates a given E-action.
 
 The proof derives fullness of j, dual surjectivity, the kernel and normality. [Mixed dual dominance](../../CatLib/TensorCategory/Module/MixedComparison.lean) avoids assuming that L ⊠ M is exact over A. Constructing the compatible base change and embedding from a bare functor into C ⊠ End(M), the term-by-term comparison with the paper’s separate factorization through End(M) and the dual action in Theorem 3.6(iii) and the classification of extension classes remain outside this formalization.

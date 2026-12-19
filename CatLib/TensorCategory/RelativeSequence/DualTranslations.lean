@@ -1,0 +1,93 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-19 17:57:58 +08:00
+-/
+module
+
+public import CatLib.TensorCategory.Module.EquivariantPrecomposition
+public import CatLib.TensorCategory.RelativeSequence.TranslationTransport
+public import CatLib.TensorCategory.RelativeSequence.ExteriorModel
+
+/-! # The monoidal action of the second dual factor -/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.RelativeSequence
+open CategoryTheory Limits MonoidalCategory MonoidalLeftAction
+open scoped MonoidalLeftAction Classical
+open FiniteTensorCategory DualModuleCategory MonoidalOpposite ShortComplex
+open RightExactModuleFunctor
+set_option maxRecDepth 4600
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxSize 4096
+universe l u v w
+set_option backward.isDefEq.respectTransparency false
+variable {k : Type l} [Field k] {A B M W : Type*}
+    [Category.{v} A] [Category.{v} B] [Category.{v} M] [Category.{v} W]
+    [FiniteTensorCategory k A] [FiniteTensorCategory k B]
+    [Abelian M] [Linear k M] [FiniteAbelianCategory k M]
+    [Abelian W] [Linear k W] [FiniteAbelianCategory k W]
+    [MonoidalLeftAction A M] [LinearModuleCategory A M k]
+    [MonoidalLeftAction B W] [LinearModuleCategory B W k]
+    (i : A ⥤ B) [i.Additive] [i.Monoidal] [IsTensorFunctor k i]
+    {E : Type*} [Category.{v} E] [FiniteTensorCategory k E]
+    (d : DualModel k B W E)
+    {L Q U : Type*} [Category.{v} L] [Category.{v} Q] [Category.{v} U]
+    [Abelian L] [Linear k L] [FiniteAbelianCategory k L]
+    [FiniteTensorCategory k Q]
+    [Abelian U] [Linear k U] [FiniteAbelianCategory k U]
+    (V : DeligneTensorProduct.{v,max (v+1) l} k L M W)
+    (S : DeligneTensorProduct.{v,max (v+1) l} k Q L U)
+    (a : DualModel k A M Q)
+
+local notation "R" => RightExactModuleFunctor A M W k
+
+include a in
+/-- The dual action carries a strong monoidal family of commuting
+translations. On the tensor model these are precomposition by Q. -/
+theorem dualTranslations (ex : IsExactModuleAction A M) (ew : IsExactModuleAction B W)
+    (h : letI := RestrictAction.action i W; MixedRankOne.ExteriorAction A V) :
+    ∃ (_ : MonoidalLeftAction E U) (_ : LinearModuleCategory E U k),
+      RestrictionModel i V S d.equiv ∧ Translations E S := by
+  let := RestrictAction.action i W
+  let := RestrictAction.linearOfTensorFunctor i W k
+  let := a.linear
+  let := a.monoidal
+  let G := a.equiv.trans (unmopEquiv _)
+  let : G.functor.Linear k := inferInstanceAs ((a.equiv.functor ⋙ unmopFunctor _).Linear k)
+  obtain ⟨e,lin,⟨φ⟩⟩ := h.comparison G S ex
+  let t (x : L) : e.functor.obj ((slice S).obj x) ≅ h.inclusion.obj x :=
+    φ.app (𝟙_ Q,x) ≪≫ (postcompose M (h.inclusion.obj x)).mapIso
+      ((unmopFunctor _).mapIso (Functor.Monoidal.εIso a.equiv.functor).symm) ≪≫
+      ObjectProperty.isoMk _ (ModuleFunctor.idComp (h.inclusion.obj x).obj)
+  let F := (rightExactModuleFunctor A M W k).ι ⋙ ModuleFunctor.forget
+  let := RightExactModuleFunctor.abelian k A M W
+  let := RightExactModuleFunctor.finiteAbelian k A M W
+  let := d.monoidal
+  let D := d.equiv.functor ⋙ dualTensorFunctor k i W
+  let := RestrictAction.action D R
+  let := DualModel.mixed i d ex ew
+  let := LinearAction.along E e
+  let := LinearAction.linearAlong E e k
+  refine ⟨inferInstance,inferInstance,
+    ⟨e,fun x => ⟨F.mapIso (t x).symm⟩,fun X x => ⟨LinearAction.alongIso E e X _⟩⟩,?_⟩
+  let P := a.equiv.functor ⋙ MixedRankOne.translations k A M W ⋙
+    RestrictAction.restriction D R R
+  apply Translations.along S e P
+  intro x
+  let J := h.inclusion.obj x
+  let H := P ⋙ ModuleFunctor.forget
+  let v := Functor.isoWhiskerLeft H ((CategoryTheory.evaluation R R).mapIso (t x))
+  let z : H ⋙ (CategoryTheory.evaluation R R).obj J ≅
+      Prod.sectL Q x ⋙ h.exterior G := by
+    refine NatIso.ofComponents (fun X => Iso.refl _) ?_
+    intro X Y f
+    simp only [Iso.refl_hom, Category.comp_id, Category.id_comp]
+    change (postcompose M J).map (G.functor.map f) =
+      (postcompose M J).map (G.functor.map f) ≫
+      (precompose W (G.functor.obj Y)).map (h.inclusion.map (𝟙 x))
+    erw [h.inclusion.map_id,CategoryTheory.Functor.map_id,Category.comp_id]
+  exact ⟨v ≪≫ z ≪≫ Functor.isoWhiskerLeft (Prod.sectL Q x) φ.symm⟩
+
+end CatLib.RelativeSequence

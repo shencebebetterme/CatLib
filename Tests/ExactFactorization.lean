@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-17 22:23:09 +08:00
 -/
 import CatLib.FusionCategory.Deligne.ExtensionDuality
+import CatLib.FusionCategory.Deligne.DualConstruction
 
 /-! # Exact factorization with no ambient braiding -/
 
@@ -57,3 +58,8 @@ example {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionC
 #print axioms ExactFactorization.closed
 #print axioms ExactFactorization.regular_exact
 #print axioms ExactFactorization.dual_extension
+
+-- Theorem 4.1. Both constructions with the dual action and translations derived.
+#print axioms CatLib.RelativeSequence.dualTranslations
+#print axioms CatLib.RelativeSequence.dual_factorization_action
+#print axioms CatLib.ClosedSimpleClasses.ExactFactorization.dual_extension_action

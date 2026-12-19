@@ -6,6 +6,7 @@ Created: 2026-12-18 13:59:49 +08:00
 module
 
 public import CatLib.TensorCategory.Factorization
+public import CatLib.TensorCategory.Factorization.DualConstruction
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -81,3 +82,8 @@ open CatLib
 #check FiniteFactorization.Exact.closed
 #check FiniteFactorization.Exact.regular_exact
 #check FiniteFactorization.dual_extension
+
+-- Theorem 5.1. Both constructions with the dual action and translations derived.
+#check CatLib.RelativeSequence.dualTranslations
+#check CatLib.RelativeSequence.finite_dual_factorization_action
+#check CatLib.FiniteFactorization.dual_extension_action
