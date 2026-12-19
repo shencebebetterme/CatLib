@@ -5,7 +5,7 @@ Created: 2026-12-19 13:14:34 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Frobenius.PacketCommutator
+public import CatLib.FusionCategory.Frobenius.PacketTriangleSpectrum
 
 /-! # Necessary crossing and multiplicity tests on the first packet -/
 @[expose] public section
@@ -39,6 +39,16 @@ structure CrossingTests (l p q c : S) : Prop where
       finrank ℂ (refined B q p l c) = finrank ℂ (fixed B q q) + 1
   shear : 6 ≤ S.card → finrank ℂ (fixed B p q) ≤ finrank ℂ (jointFixed B l p q c) + 2 →
     HasShear B l p q c
+  generates : ThreePackets B l p q c
+  escape : Escape B p c (fixed B p q) ∧ Escape B q l (fixed B p q)
+  exchange : 6 ≤ S.card → ∀ a : ℂ,
+    crossingValues B l p q c ≤ End.eigenspace (B.ρ (exchangeWord n r l p q c)) a →
+      ¬ End.eigenspace (B.ρ (exchangeWord n r l p q c)) a ≤
+        End.eigenspace (B.ρ (reverseWord n r l p q c)) a
+  mixing : 6 ≤ S.card → finrank ℂ (fixed B p q) ≤ finrank ℂ (jointFixed B l p q c) + 2 →
+    CrossingMixing B l p q c
+  spectrum : 6 ≤ S.card → finrank ℂ (fixed B p q) ≤ finrank ℂ (jointFixed B l p q c) + 2 →
+    CrossingSpectrum B l p q c
   simple : ∀ U : Subrepresentation (part B (packet (n := n) r p q)), IsAtom U →
     finrank ℂ (intertwining B p q (matrices B p q U)) ≤
       finrank ℂ (sharedSpan B l p q c (matrices B p q U))
@@ -63,6 +73,12 @@ theorem crossing_tests [FiniteDimensional ℂ B] {b : cocycles₁ B} {x : S → 
     obtain ⟨_,a,d,e⟩ := tight_equalities w size pq qc first last small
     exact ⟨tight_unbounded w size pq qc first last small,e,a,d⟩
   · exact fun size => crossing_shear w size pq qc first last
+  · exact three_packets w pq qc first last
+  · exact crossing_escape w pq qc
+      (.inr ⟨(pq.lt.trans qc.lt).trans_le (last c),fun i => ⟨first i,last i⟩⟩)
+  · exact fun size => exchange_separates w size pq qc first last
+  · exact fun size => crossing_mixing w size pq qc first last
+  · exact fun size => crossing_spectrum w size pq qc first last
   · intro U atom
     exact (Nat.le_mul_of_pos_left _ pos).trans (shared_bound w.ok w.size w.level w.irr
       pq qc first last (canLift_of_onto (onto_simple U atom)))

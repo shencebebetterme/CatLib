@@ -36,7 +36,7 @@ variable {B} [FiniteDimensional ℂ B] {b : cocycles₁ B} {x : S → B}
     (first : ∀ i : S, p ≤ i) (last : ∀ i : S, i ≤ l)
 
 include w six in
-private theorem opposite_move (h : Four l p q c) :
+theorem opposite_move (h : Four l p q c) :
     ∃ v ∈ fixed B p q, B.ρ (T q l) v = v ∧ B.ρ (T p c) v ≠ v := by
   let := Defect.finite B w.ok w.size w.level w.irr
   have pos : 0 < finrank ℂ (invisible B) := Submodule.one_le_finrank_iff.mpr (missed w)

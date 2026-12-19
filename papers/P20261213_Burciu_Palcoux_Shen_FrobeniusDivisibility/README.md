@@ -914,6 +914,32 @@ W^m v=v+md \qquad(m\ge 0).
 $$
 Thus periodicity of every tail vector under this one word proves detection in the last case. These arguments leave open higher-dimensional systems and the exceptional unbounded actions.
 
+### Three packets and a spectral obstruction
+
+Keep the same hypotheses and suppose a nonzero class is missed. Write $D_i=\rho(T_{ip}T_{iq}^{-1})$, $R=\rho(T_{cl})$, $I=I_P+I_Q$ and $A=(P-1)(H\cap\ker(QP-1))$. A space generates under a packet if its smallest linear span stable under the packet generators is the entire coefficient space.
+
+The [three generation statements](../../CatLib/FusionCategory/Frobenius/PacketGeneration.lean) hold without a bound on $h$.
+
+| Packet | Generating subspace |
+|---|---|
+| $p,q$ | $A$ |
+| $q,c$ | $I_P$ |
+| $l,p$ | $I_Q$ |
+
+For the first packet the affine displacements at the exchanged point all belong to $A$. For the second, the primitive omitting $p$ solves every motion except possibly the one at $p$. That motion acts by the inverse of the short twist. Subtracting the primitive for the original cut puts its displacement in any stable subspace containing $I_P$. The third packet uses the primitive omitting $q$. In each case a quotient by the stable subspace would have a common affine fixed point, so the quotient vanishes. In particular, if a proper subspace contains $I_Q$ and is stable under the twists avoiding $q$, then [some vector leaves it under $Q$](../../CatLib/FusionCategory/Frobenius/PacketEscape.lean). The same holds for $I_P,p,P$.
+
+Set $C=R^{-1}PQ$ and $C'=R^{-1}QP$. The [five-mark relation](../../CatLib/FusionCategory/Frobenius/PacketExchangeWord.lean) gives
+$$
+C D_i=D_i C'\qquad(i\ne p,q).
+$$
+If the $\lambda$-eigenspace of $C$ contains $A$, it [cannot be contained](../../CatLib/FusionCategory/Frobenius/PacketExchangeEigen.lean) in the $\lambda$-eigenspace of $C'$. Such containment would make the first eigenspace stable under every packet generator. Both operators would then equal $\lambda$ times the identity. A nonzero product-fixed tail vector forces $\lambda=1$, contradicting the existence in $H$ of a vector fixed by $Q$ and moved by $P$.
+
+Suppose now $h\le\dim J+2$. Then $I$ is a line on which $P,Q$ act by scalars $a,b$. Each scalar differs from one by periodicity and the presence of a nonzero displacement along the line. The same argument for $PQ$ gives $ab\ne1$, since $PQ$ has finite order and moves a $Q$-fixed tail vector. The $a$-eigenspace of $P$ contains $I_Q$ and is stable under every twist avoiding $q$. The [escape argument](../../CatLib/FusionCategory/Frobenius/PacketMixing.lean) forces a vector outside $H$ in this eigenspace which $Q$ takes out of the eigenspace. The reverse assertion holds for $Q$. Finally $I$ lies in both $ab$-eigenspaces of $C,C'$, and the first eigenspace contains a vector outside the second. Thus [all three multiplicities](../../CatLib/FusionCategory/Frobenius/PacketTriangleSpectrum.lean) satisfy
+$$
+\dim E_a(P)\ge2,\qquad \dim E_b(Q)\ge2,\qquad \dim E_{ab}(R^{-1}PQ)\ge2.
+$$
+In this dimension range, the absence of any such pair $a,b$ proves detection. The tests leave open systems with the indicated multiplicities and those with larger $h$.
+
 ## Conditional proof and assumptions
 
 ```lean
