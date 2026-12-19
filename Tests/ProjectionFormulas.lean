@@ -12,6 +12,7 @@ import CatLib.CategoryTheory.Monoidal.EilenbergMoore.Associator
 import CatLib.TensorCategory.ExactSequence.Central.MonoidalAlgebras
 import CatLib.TensorCategory.ExactSequence.Central.ComparisonEquivalence
 import CatLib.TensorCategory.ExactSequence.Central.CentralProduct
+import CatLib.TensorCategory.ExactSequence.Central.Local.Projection
 
 /-! # Projection formulas and induced functors on centers of monoidal categories
 
@@ -182,3 +183,27 @@ open CatLib
 #print axioms MonoidalEM.module_tensor
 #print axioms MonoidalEM.moduleStrong
 #print axioms MonoidalEM.module_equivalence
+
+-- Schauenburg's equivalence and Corollary G (6.28).
+#print axioms CentralLocal.on_free
+#print axioms CentralLocal.crossing
+#print axioms CentralLocal.locality
+#print axioms CentralLocal.central_action
+#print axioms CentralLocal.localObj
+#print axioms CentralLocal.comparison
+#print axioms CentralLocal.forget_eq
+#print axioms CentralLocal.fullyFaithful
+#print axioms CentralLocal.quotient_action
+#print axioms CentralLocal.descend
+#print axioms CentralLocal.descend_iso
+#print axioms CentralLocal.upstairs
+#print axioms CentralLocal.recover_crossing
+#print axioms CentralLocal.equivalence
+#print axioms CentralLocal.inverse_crossing
+#print axioms CentralLocal.braided_equivalence
+#print axioms CentralLocal.laxBraided
+#print axioms CentralLocal.forget_tensor
+#print axioms CentralLocal.relative_braiding
+#print axioms CentralLocal.comparison_monoidal
+#print axioms CentralLocal.comparison_identity
+#print axioms CentralLocal.projection_local
