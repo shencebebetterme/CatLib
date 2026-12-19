@@ -7,6 +7,7 @@ module
 
 import CatLib.Modular.Transitive.Classification
 import CatLib.FusionCategory.FusionChannels.GeneratorRecognition
+import CatLib.Models.SlTwo.TadpoleRecognition
 
 /-! # Modular categories with transitive Galois actions
 
@@ -122,3 +123,16 @@ open CatLib CatLib.Transitive
 #print axioms TensorLink.extend
 #print axioms TensorLink.of_cover
 #print axioms TensorLink.recognition
+
+-- Tadpole graph and ribbon recognition.
+#print axioms SlTwo.Tadpole.even_top
+#print axioms SlTwo.Tadpole.Graph.oneNew
+#print axioms SlTwo.Tadpole.Graph.covers
+#print axioms SlTwo.Tadpole.edges
+#print axioms SlTwo.Tadpole.Edges.ratio
+#print axioms SlTwo.Tadpole.match_of_dim
+#print axioms SlTwo.Tadpole.Edges.link
+#print axioms SlTwo.Tadpole.Edges.dual
+#print axioms SlTwo.Tadpole.Alcove.eigen_eq
+#print axioms SlTwo.Tadpole.Alcove.braided
+#print axioms SlTwo.Tadpole.Alcove.ribbon

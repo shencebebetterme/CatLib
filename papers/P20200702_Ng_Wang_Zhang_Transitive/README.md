@@ -28,6 +28,8 @@ The central statement is [`Transitive.classification`](../../CatLib/Modular/Tran
 
 [Generator recognition](../../CatLib/FusionCategory/FusionChannels/GeneratorRecognition.lean) then constructs a braided tensor structure on the given linear functor. It requires a unit isomorphism, a comparison preserving the self-crossing and duality, and an even power containing every simple. The proof extends the comparison to the summands of that power and checks coherence using maps from the same power.
 
+[Tadpole recognition](../../CatLib/Models/SlTwo/TadpoleRecognition.lean) proves the categorical step for the even fusion graph at odd level, over algebraically closed fields of characteristic zero with small morphism spaces. Two categories with this labelled graph and matching simple dimensions and twists admit a label-preserving linear braided equivalence respecting the twists on all objects. The proof unfolds the [graph](../../CatLib/Models/SlTwo/Tadpole.lean) to a path. The [ribbon trace](../../CatLib/Models/SlTwo/TadpoleTrace.lean) fixes the ratios of the coefficients of opposite edges. This lets us [match dualities](../../CatLib/Models/SlTwo/TadpoleDuality.lean). The trace and square of the [self-crossing](../../CatLib/Models/SlTwo/TadpoleSpectrum.lean) resolve both eigenvalue signs.
+
 ## Remaining scope
 
-The identification of an arbitrary factor with the quantum group category up to ribbon equivalence needs the categorical recognition step in Lemma 4.2. Matching modular data alone does not construct that equivalence. The enumeration of equivalence classes and the super-modular results of §7 remain open here.
+The application of the recognition theorem to the Galois conjugates of the even SU(2) model still needs a comparison of the labelled data. The enumeration of equivalence classes and the super-modular results of §7 remain open here.
