@@ -6,6 +6,8 @@ Created: 2026-12-17 20:48:34 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.GeneratorIndex
+public import CatLib.FusionCategory.Grading.CharacterCenter
+public import CatLib.FusionRing.Grading.CenterKernel
 
 /-! # On an analogue of a Brauer theorem for fusion categories
 
@@ -39,3 +41,27 @@ open CatLib
 #check IsTensorGenerator.indexEquiv
 #check IsTensorGenerator.indexEquiv_one
 #check IsTensorGenerator.index_dvd_order
+
+-- Theorems 4.1 and 4.2 and Corollaries 4.4 and 4.7 with the ambient spectral index.
+#check PositiveBasis.normalized_eigenfunctional
+#check PositiveBasis.leftSpectrum_embedding
+#check PositiveBasis.index_embedding
+#check ClosedSimpleClasses.fusionInclusion_injective
+#check ClosedSimpleClasses.tensorIndex_obj
+#check powerClasses.property_eq
+#check powerClasses.generates
+#check powerClasses.power_modEq
+#check powerClasses.indexEquiv
+#check powerClasses.indexEquiv_one
+#check powerClasses.index_eq_universalCard
+#check powerClasses.index_dvd_order
+#check BasedRingData.peripheral_character
+#check objectCharacterCenter
+#check IsTensorGenerator.center_equiv
+#check powerClasses.center_equiv
+#check powerClasses.card_center
+
+-- Definition 4.5 and the two kernel identities after (4.6).
+#check BasedRingData.character_basis_bound
+#check BasedRingData.kernel_adjoint_iff
+#check BasedRingData.kernel_adjoint_sum_iff

@@ -18,7 +18,17 @@ Theorem 3.9 in v1 says “any other object”. Its proof tests simple constituen
 * [Imprimitivity](../../CatLib/FusionRing/Grading/ImprimitivityIndex.lean). For a generating basis element, peripheral phases are exactly the roots of unity of order dividing the order of its universal degree. This counts the eigenvalues and proves the congruence for powers with a common constituent.
 * [Theorems 4.1 and 4.2, Corollary 4.4](../../CatLib/FusionCategory/Grading/GeneratorIndex.lean). For a faithful simple object, `indexEquiv` identifies the cyclic group of order the spectral index with the universal group. It sends the standard generator to the degree of the object. The index divides the least positive tensor return.
 
-The index results use the faithful simple case in the abstract. For a simple object generating a proper subcategory they apply inside that subcategory. This reader does not compare spectra across the inclusion or cover the center of an object and the Hopf algebra applications.
+### Proper generated subcategories
+
+[Theorems 4.1 and 4.2 and Corollary 4.4](../../CatLib/FusionCategory/Grading/GeneratedIndex.lean) hold for every simple object X. The index is measured in the ambient category and the universal group is that of C(X). The [support of all powers](../../CatLib/FusionCategory/Grading/PowerClasses.lean) constructs C(X) and agrees with the tensor Serre closure. [Inclusion](../../CatLib/FusionCategory/Grading/IndexInclusion.lean) preserves the index. In fact [any ring embedding](../../CatLib/FusionRing/Grading/SpectrumInclusion.lean) between these integral algebras preserves the whole left multiplication spectrum. Right translation normalizes eigenfunctionals and Cayley–Hamilton gives the reverse inclusion.
+
+### Character centers
+
+For Definition 4.5 the center consists of complex characters whose value on X has modulus FPdim(X). The [two identities following (4.6)](../../CatLib/FusionRing/Grading/CenterKernel.lean) identify it with the kernel for XX* when X is simple. Intersecting over all simples gives the kernel for the sum of their adjoint products.
+
+[Corollary 4.7](../../CatLib/FusionCategory/Grading/CharacterCenter.lean) gives an explicit bijection for a simple X. The characters in its center in C(X) take every value ξ FPdim(X) exactly once as ξ ranges over the p-th roots of unity, where p is the ambient index. The [uniqueness of normalized eigenfunctionals](../../CatLib/FusionRing/Grading/PeripheralCharacters.lean) forces multiplicativity even for a noncommutative fusion ring.
+
+The Hopf algebra applications and modular comparisons remain outside this reader.
 
 ## Check
 

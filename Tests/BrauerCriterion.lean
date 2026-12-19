@@ -4,6 +4,8 @@ Authors: Ce Shen
 Created: 2026-12-17 20:48:36 +08:00
 -/
 import CatLib.FusionCategory.Grading.GeneratorIndex
+import CatLib.FusionCategory.Grading.CharacterCenter
+import CatLib.FusionRing.Grading.CenterKernel
 
 /-! # Burnside–Brauer for a braided fusion category -/
 
@@ -47,3 +49,27 @@ example {X : C} [Simple X] (h : IsTensorGenerator X) :
     Nonempty (Multiplicative (ZMod (tensorIndex k X)) ≃* fusionUniversalGradingGroup k C) ∧
       tensorIndex k X ∣ simpleTensorOrder k X :=
   ⟨⟨h.indexEquiv k⟩, h.index_dvd_order k⟩
+
+-- Theorems 4.1 and 4.2 and Corollaries 4.4 and 4.7 with the ambient spectral index.
+#print axioms PositiveBasis.normalized_eigenfunctional
+#print axioms PositiveBasis.leftSpectrum_embedding
+#print axioms PositiveBasis.index_embedding
+#print axioms ClosedSimpleClasses.fusionInclusion_injective
+#print axioms ClosedSimpleClasses.tensorIndex_obj
+#print axioms powerClasses.property_eq
+#print axioms powerClasses.generates
+#print axioms powerClasses.power_modEq
+#print axioms powerClasses.indexEquiv
+#print axioms powerClasses.indexEquiv_one
+#print axioms powerClasses.index_eq_universalCard
+#print axioms powerClasses.index_dvd_order
+#print axioms BasedRingData.peripheral_character
+#print axioms objectCharacterCenter
+#print axioms IsTensorGenerator.center_equiv
+#print axioms powerClasses.center_equiv
+#print axioms powerClasses.card_center
+
+-- Definition 4.5 and the two kernel identities after (4.6).
+#print axioms BasedRingData.character_basis_bound
+#print axioms BasedRingData.kernel_adjoint_iff
+#print axioms BasedRingData.kernel_adjoint_sum_iff
