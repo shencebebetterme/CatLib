@@ -20,6 +20,7 @@ public import CatLib.CategoryTheory.Monoidal.CrossedSystemNaturality
 public import CatLib.FusionCategory.Grading.CrossedSystemRealization
 public import CatLib.FusionCategory.Grading.CrossedAssembly
 public import CatLib.FusionCategory.Grading.CrossedSystemMaps
+public import CatLib.FusionCategory.Grading.CrossedSystemMapCells
 
 /-! # Crossed product tensor categories
 
@@ -233,3 +234,13 @@ open CatLib CatLib.FusionGrading
 #check CrossedSystem.LinearData.Mapping.induce
 #check CrossedSystem.LinearData.Mapping.restriction
 #check CrossedSystem.LinearData.Mapping.formula_natural
+
+-- Theorem 4.1, transformations on generators and full faithfulness of induction
+#check FactorTransport.Intertwines.tensor_unit
+#check CrossedSystem.Image.OnPairs.formula
+#check CrossedSystem.Image.OnPairs.product
+#check CrossedSystem.Image.OnPairs.cross
+#check CrossedSystem.Image.cellEquiv
+#check CrossedSystem.LinearData.Mapping.cellEquiv
+#check CrossedSystem.LinearData.Mapping.realizeFF
+#check CrossedSystem.LinearData.Mapping.inductionFF

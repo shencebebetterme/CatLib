@@ -42,6 +42,8 @@ They satisfy naturality and the images of the three equations defining ψ, χ an
 
 [Induction on pairs](../../CatLib/CategoryTheory/Monoidal/CrossedSystemInduction.lean) sends $[V,g]$ to $J(V) ⊗ L_g$. For a linear functor with neutral image and lines in the prescribed degrees, [Mapping.induce](../../CatLib/FusionCategory/Grading/CrossedSystemMaps.lean) gives a graded tensor functor on the entire crossed product. Its restriction agrees with this formula on objects and maps by a monoidal isomorphism.
 
+For two such functors, a [change of generators](../../CatLib/CategoryTheory/Monoidal/CrossedSystemCellCriterion.lean) consists of a monoidal natural isomorphism on the base and an isomorphism on each line, compatible with the crossing and the product. The proof [recovers the base](../../CatLib/CategoryTheory/Monoidal/CrossedSystemCells.lean) by cancelling a line, then shows it is independent of the degree using essential surjectivity of each $R_{g,h}$. The [unit coefficient](../../CatLib/CategoryTheory/Monoidal/CrossedSystemLineUnit.lean) recovers the product square. Cancelling the second line gives the crossing square. Consequently [induction is fully faithful](../../CatLib/FusionCategory/Grading/CrossedSystemMapCells.lean) on the groupoids, including after adjoining finite sums.
+
 ## Braidings
 
 [Theorem 5.4](../../CatLib/FusionCategory/Grading/CentralBraidingCriterion.lean) gives an equivalence `Frame.reducedClassification` using only equations (5.3)–(5.6). The group must be abelian. Fix a relative half-braiding of each $X_g$ with the neutral component. Such choices are automatic in the presence of an ambient braiding. Fix also the neutral braiding to be extended.
@@ -56,4 +58,4 @@ For sufficiency, [a half-braiding on generators](../../CatLib/FusionCategory/Gra
 
 ## Scope
 
-The action data in the classification retain the homogeneous multiplication and associator, and the local equivalences use tensorators on all pairs. Reducing the local equivalences to the specified data on generators and assembling the 2-categorical biequivalence remain open.
+The action data in the classification retain the homogeneous multiplication and associator, and the local equivalences use tensorators on all pairs. Essential surjectivity for the generator description and assembly of the 2-categorical biequivalence remain open.
