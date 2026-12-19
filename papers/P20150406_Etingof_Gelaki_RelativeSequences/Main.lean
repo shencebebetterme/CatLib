@@ -36,6 +36,7 @@ public import CatLib.TensorCategory.RelativeSequence.Representatives
 public import CatLib.TensorCategory.Module.DualTriangle
 public import CatLib.TensorCategory.Module.ExtensionSquare
 public import CatLib.TensorCategory.RelativeSequence.MarkedOrbit
+public import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -678,3 +679,7 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.InducedModule.essSurj
 #check CatLib.InducedModule.equivalence
 #check CatLib.RelativeSequence.marked_restriction
+
+-- Definition 3.1(ii) and marked extensions.
+#check CatLib.RelativeSequence.Extension.ofSequence
+#check CatLib.RelativeSequence.Extension.conditions

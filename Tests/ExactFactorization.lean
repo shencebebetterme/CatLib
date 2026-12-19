@@ -11,6 +11,8 @@ import CatLib.FusionCategory.Deligne.FromFactorization
 import CatLib.TensorCategory.Factorization.FusionFromFunctor
 import CatLib.FusionCategory.Deligne.MarkedExtension
 import CatLib.FusionCategory.Deligne.ForwardClasses
+import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
+import CatLib.FusionCategory.Deligne.ReverseClasses
 
 /-! # Exact factorization with no ambient braiding -/
 
@@ -124,3 +126,13 @@ example {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionC
 #print axioms CatLib.RelativeSequence.Extension.IsForward.fusion
 #print axioms CatLib.RelativeSequence.Extension.alphaM
 #print axioms CatLib.RelativeSequence.Extension.alpha_eq
+
+-- Definition 3.1(ii) and marked extensions.
+#print axioms CatLib.RelativeSequence.Extension.ofSequence
+#print axioms CatLib.RelativeSequence.Extension.conditions
+
+-- Theorem 4.1(ii) including the regular case and independence of choices.
+#print axioms CatLib.ClosedSimpleClasses.ExactFactorization.diagram
+#print axioms CatLib.ClosedSimpleClasses.ExactFactorization.regular_sequence
+#print axioms CatLib.ClosedSimpleClasses.ExactFactorization.reverse_is_fusion
+#print axioms CatLib.ClosedSimpleClasses.ExactFactorization.reverse_classes

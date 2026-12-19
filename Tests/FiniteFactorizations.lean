@@ -20,6 +20,7 @@ import CatLib.TensorCategory.Factorization.InducedModel
 import CatLib.TensorCategory.Module.MarkedLift
 import CatLib.TensorCategory.Module.PullbackSquare
 import CatLib.TensorCategory.Factorization.ReverseClasses
+import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -299,3 +300,7 @@ open CatLib
 #print axioms CatLib.FiniteFactorization.beta
 #print axioms CatLib.FiniteFactorization.beta_eq
 #print axioms CatLib.FiniteFactorization.betaM
+
+-- Definition 3.1(ii) and marked extensions.
+#print axioms CatLib.RelativeSequence.Extension.ofSequence
+#print axioms CatLib.RelativeSequence.Extension.conditions

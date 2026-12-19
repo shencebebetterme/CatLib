@@ -13,6 +13,8 @@ public import CatLib.FusionCategory.Deligne.FromFactorization
 public import CatLib.TensorCategory.Factorization.FusionFromFunctor
 public import CatLib.FusionCategory.Deligne.MarkedExtension
 public import CatLib.FusionCategory.Deligne.ForwardClasses
+public import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
+public import CatLib.FusionCategory.Deligne.ReverseClasses
 
 /-! # Exact factorizations and extensions of fusion categories
 
@@ -124,3 +126,13 @@ open CatLib.ClosedSimpleClasses
 #check CatLib.RelativeSequence.Extension.IsForward.fusion
 #check CatLib.RelativeSequence.Extension.alphaM
 #check CatLib.RelativeSequence.Extension.alpha_eq
+
+-- Definition 3.1(ii) and marked extensions.
+#check CatLib.RelativeSequence.Extension.ofSequence
+#check CatLib.RelativeSequence.Extension.conditions
+
+-- Theorem 4.1(ii) including the regular case and independence of choices.
+#check CatLib.ClosedSimpleClasses.ExactFactorization.diagram
+#check CatLib.ClosedSimpleClasses.ExactFactorization.regular_sequence
+#check CatLib.ClosedSimpleClasses.ExactFactorization.reverse_is_fusion
+#check CatLib.ClosedSimpleClasses.ExactFactorization.reverse_classes
