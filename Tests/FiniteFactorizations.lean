@@ -19,6 +19,7 @@ import CatLib.TensorCategory.Factorization.InducedRestriction
 import CatLib.TensorCategory.Factorization.InducedModel
 import CatLib.TensorCategory.Module.MarkedLift
 import CatLib.TensorCategory.Module.PullbackSquare
+import CatLib.TensorCategory.Factorization.ReverseClasses
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -273,3 +274,28 @@ open CatLib
 #print axioms CatLib.IdentityLineator.pull_square
 #print axioms CatLib.IdentityLineator.pull_square_monoidal
 #print axioms CatLib.FiniteFactorization.Induced
+
+-- Theorem 5.1(2) on marked extension classes.
+#print axioms CatLib.ExtensionLift.compare_sequence
+#print axioms CatLib.FiniteFactorization.Induced.Represents
+#print axioms CatLib.FiniteFactorization.Diagram.IsReverse
+#print axioms CatLib.FiniteFactorization.Induced.Represents.compare
+#print axioms CatLib.RightModules.imageLinear
+#print axioms CatLib.FreeModulePresentation.transportPair
+#print axioms CatLib.FiniteFactorization.Induced.ofProduct
+#print axioms CatLib.FiniteFactorization.Diagram.induced
+#print axioms CatLib.ExtensionLift.dualLinear
+#print axioms CatLib.MarkedTriangle.square
+#print axioms CatLib.FiniteFactorization.Induced.lift_full
+#print axioms CatLib.FiniteFactorization.Induced.kernel_mark
+#print axioms CatLib.FiniteFactorization.Induced.embedding
+#print axioms CatLib.IdentityLineator.pull_assoc
+#print axioms CatLib.IdentityLineator.pull_unit
+#print axioms CatLib.IdentityLineator.pull_mark
+#print axioms CatLib.FiniteFactorization.Induced.reverse_extension
+#print axioms CatLib.FiniteFactorization.Diagram.exists_reverse
+#print axioms CatLib.FiniteFactorization.Diagram.equivalent_refl
+#print axioms CatLib.FiniteFactorization.Diagram.IsReverse.compare
+#print axioms CatLib.FiniteFactorization.beta
+#print axioms CatLib.FiniteFactorization.beta_eq
+#print axioms CatLib.FiniteFactorization.betaM

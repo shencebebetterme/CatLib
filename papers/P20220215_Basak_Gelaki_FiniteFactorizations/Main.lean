@@ -19,6 +19,7 @@ public import CatLib.TensorCategory.Factorization.InducedRestriction
 public import CatLib.TensorCategory.Factorization.InducedModel
 public import CatLib.TensorCategory.Module.MarkedLift
 public import CatLib.TensorCategory.Module.PullbackSquare
+public import CatLib.TensorCategory.Factorization.ReverseClasses
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -273,3 +274,28 @@ open CatLib
 #check CatLib.IdentityLineator.pull_square
 #check CatLib.IdentityLineator.pull_square_monoidal
 #check CatLib.FiniteFactorization.Induced
+
+-- Theorem 5.1(2) on marked extension classes.
+#check CatLib.ExtensionLift.compare_sequence
+#check CatLib.FiniteFactorization.Induced.Represents
+#check CatLib.FiniteFactorization.Diagram.IsReverse
+#check CatLib.FiniteFactorization.Induced.Represents.compare
+#check CatLib.RightModules.imageLinear
+#check CatLib.FreeModulePresentation.transportPair
+#check CatLib.FiniteFactorization.Induced.ofProduct
+#check CatLib.FiniteFactorization.Diagram.induced
+#check CatLib.ExtensionLift.dualLinear
+#check CatLib.MarkedTriangle.square
+#check CatLib.FiniteFactorization.Induced.lift_full
+#check CatLib.FiniteFactorization.Induced.kernel_mark
+#check CatLib.FiniteFactorization.Induced.embedding
+#check CatLib.IdentityLineator.pull_assoc
+#check CatLib.IdentityLineator.pull_unit
+#check CatLib.IdentityLineator.pull_mark
+#check CatLib.FiniteFactorization.Induced.reverse_extension
+#check CatLib.FiniteFactorization.Diagram.exists_reverse
+#check CatLib.FiniteFactorization.Diagram.equivalent_refl
+#check CatLib.FiniteFactorization.Diagram.IsReverse.compare
+#check CatLib.FiniteFactorization.beta
+#check CatLib.FiniteFactorization.beta_eq
+#check CatLib.FiniteFactorization.betaM
