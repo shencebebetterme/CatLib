@@ -23,6 +23,7 @@ public import CatLib.FusionCategory.Grading.CrossedSystemMaps
 public import CatLib.FusionCategory.Grading.CrossedSystemMapCells
 public import CatLib.FusionCategory.Grading.CrossedSystemFrame
 public import CatLib.FusionCategory.Grading.CrossedBiequivalence
+public import CatLib.CategoryTheory.Monoidal.CrossedSystemNeutralAction
 
 /-! # Crossed product tensor categories
 
@@ -261,3 +262,13 @@ open CatLib CatLib.FusionGrading
 #check OuterSystem.onPairs
 #check OuterSystem.fromExtracted
 #check OuterSystem.biequivalence
+
+-- Realizing generators by right module endofunctors.
+#check RightTranslation.eval
+#check RightTranslation.present
+#check CrossedSystem.LinearData.pre_pentagon
+#check CrossedSystem.LinearData.act_pentagon
+#check CrossedSystem.LinearData.neutralOp
+#check CrossedSystem.LinearData.lineOp
+#check CrossedSystem.LinearData.neutralAction
+#check CrossedSystem.LinearData.preTensor
