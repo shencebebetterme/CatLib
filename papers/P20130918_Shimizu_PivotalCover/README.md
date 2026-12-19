@@ -8,6 +8,7 @@ An object of the [cover](../../CatLib/TensorCategory/Pivotal/Cover/Basic.lean) i
 
 * Theorems 4.2 and 4.3 give the tautological pivot and [unique lift](../../CatLib/TensorCategory/Pivotal/Cover/Universal.lean) of a strong monoidal functor from a pivotal category. `Over F` fixes the underlying functor and its constraints. `Over.preserves_iff` checks preservation using the actual double-dual comparison in the cover.
 * The construction on [strong monoidal functors](../../CatLib/TensorCategory/Pivotal/Cover/Functor.lean) preserves pivots and takes equivalences to equivalences (Corollary 4.7). Theorem 4.10 constructs [both lifted adjunctions](../../CatLib/TensorCategory/Pivotal/Cover/Lift.lean). The mates are invertible because both double duals are fully faithful and every source object is a double dual.
+* Theorem 4.6 is checked as the laws on objects, functors and transformations. [Lemmas 3.1 and 3.2](../../CatLib/TensorCategory/Pivotal/Cover/Cells.lean) compare the double-dual maps under composition and monoidal transformations. The lift preserves identities and vertical composition. [Horizontal composition](../../CatLib/TensorCategory/Pivotal/Cover/Composition.lean) uses the canonical identifications of the lifted functors. The underlying functors agree by equality, the identifications are monoidal and the two unit and associativity diagrams commute.
 
 ## Indicators
 
@@ -31,4 +32,4 @@ An object of the [cover](../../CatLib/TensorCategory/Pivotal/Cover/Basic.lean) i
 
 [Remark 4.11](../../CatLib/TensorCategory/Pivotal/Cover/AdjointDuals.lean) proves both comparisons of lifted adjoints by duality. In particular the dual of the free pivotal object is the adjoint object. [Rotation of functionals](../../CatLib/FusionCategory/Indicators/FunctionalRotation.lean) is conjugate to rotation on the dual word via its evaluation pairing. [Proposition 6.6](../../CatLib/FusionCategory/Indicators/FreeRotation.lean) proves (6.12) and (6.11) through Φ itself. The proof compares each coefficient with its double dual, including the crossing past the suffix. [Theorem 6.7](../../CatLib/FusionCategory/Indicators/FreePeriod.lean) gives the order bound for this operator and identifies its winding traces with the adjoint indicators.
 
-The full 2-functor of Theorem 4.6 and the Hopf algebra comparisons and examples also remain open.
+The Hopf algebra comparisons and examples remain open.

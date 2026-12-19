@@ -9,6 +9,7 @@ import CatLib.FusionCategory.Indicators.TensorRotation
 import CatLib.FusionCategory.Indicators.AdjointDrinfeld
 import CatLib.TensorCategory.Center.FreeCoefficients
 import CatLib.FusionCategory.Indicators.FreePeriod
+import CatLib.TensorCategory.Pivotal.Cover.Composition
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -211,3 +212,29 @@ open CatLib FusionCenter PivotalPair
 #print axioms HopfDouble.Centralizer.rotation_trace
 #print axioms HopfDouble.Centralizer.rotation_period
 #print axioms HopfDouble.Centralizer.finite_order
+
+-- Lemmas 3.1 and 3.2 and the two-dimensional functoriality of Theorem 4.6.
+#print axioms PivotalPair.comparison_cell
+#print axioms PivotalPair.double_cell
+#print axioms PivotalPair.comparison_id
+#print axioms PivotalPair.double_id
+#print axioms PivotalPair.comparison_comp
+#print axioms PivotalPair.double_comp
+#print axioms PivotalPair.cell
+#print axioms PivotalPair.cell_monoidal
+#print axioms PivotalPair.cell_id
+#print axioms PivotalPair.cell_comp
+#print axioms PivotalPair.image_id
+#print axioms PivotalPair.image_comp
+#print axioms PivotalPair.mapId
+#print axioms PivotalPair.mapComp
+#print axioms PivotalPair.map_id
+#print axioms PivotalPair.map_comp
+#print axioms PivotalPair.mapId_app
+#print axioms PivotalPair.mapComp_app
+#print axioms PivotalPair.mapId_monoidal
+#print axioms PivotalPair.mapComp_monoidal
+#print axioms PivotalPair.cell_horizontal
+#print axioms PivotalPair.cell_leftUnitor
+#print axioms PivotalPair.cell_rightUnitor
+#print axioms PivotalPair.cell_associator
