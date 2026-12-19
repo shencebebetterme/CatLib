@@ -46,6 +46,16 @@ The difficult direction requires ruling out v(B) > 1 with n(B) = 0. The [Galois 
 
 The last step uses a [general criterion](../../CatLib/FusionCategory/Center/MultiplicityFree.lean) for pivotal fusion categories over ℂ. The Grothendieck ring is commutative exactly when I(1) is multiplicity-free.
 
+### Restrictions on a possible counterexample
+
+Assume the global FP dimension is irrational and put m = κ/N. This is a positive integer. For **every** repeated constituent B the following hold.
+
+* [RepeatedTransfer](../../CatLib/FusionCategory/NearIntegral/RepeatedTransfer.lean) shows that ρ acts by zero on the multiplicity space. If the action had a nonzero eigenvalue, the eigenline would be stable under every transfer and hence every endomorphism of I(1). Simplicity of B then forces v(B) = 1.
+* [RepeatedDivisibility](../../CatLib/FusionCategory/NearIntegral/RepeatedDivisibility.lean) gives κ dim(B) = n(B) dim(C). The quotient dim(C)/dim(B) is an algebraic integer by modularity of the center. Thus n(B) divides κ.
+* [RepeatedRatio](../../CatLib/FusionCategory/NearIntegral/RepeatedRatio.lean) proves n(B) ≥ m v(B). The [restricted induced unit](../../CatLib/FusionCategory/Center/TransferAverage.lean) acts by v(B) κ/n(B). Its ρ² term vanishes, so the [Perron bound](../../CatLib/FusionCategory/Center/TransferPerron.lean) for the remaining object gives v(B) κ/n(B) ≤ N.
+
+The weighted count now forces a further constituent outside B, the unit and the Galois constituent. Its exceptional multiplicity is not divisible by n(B). The sum of squared vacuum multiplicities therefore gives [rank at least v(B)² + 3](../../CatLib/FusionCategory/NearIntegral/RepeatedBounds.lean). This proves Proposition 4.4 through rank six. In every rank, the unweighted sum either equals κ or is at most κ − 2m. These bounds are additional deductions from the induction argument.
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.
@@ -68,6 +78,6 @@ The last step uses a [general criterion](../../CatLib/FusionCategory/Center/Mult
 
 ## Remaining scope
 
-**Proposition 4.4 for a nonpointed complement remains open here.** In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. The separate argument above uses pointedness both to compute the induction multiplicity and to evaluate the character on the ordinary part of F I(1).
+**Proposition 4.4 for a nonpointed complement in rank seven and higher remains open here.** In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. The separate argument above uses pointedness both to compute the induction multiplicity and to evaluate the character on the ordinary part of F I(1).
 
 The case tables of Section 5 are outside the selected targets.

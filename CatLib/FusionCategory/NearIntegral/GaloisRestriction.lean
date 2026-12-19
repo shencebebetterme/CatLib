@@ -40,10 +40,11 @@ local notation "G" => (∑ i : I, pivotalDimension ℂ p i.rep ^ 2)
 include h
 
 omit [Fintype (SimpleClass (Center C))] in
-theorem galois_restriction (hs : p.IsSpherical) (irr : ¬ IsWeaklyIntegralFusion (C := C) ℂ)
+theorem galois_restriction_mass (hs : p.IsSpherical) (irr : ¬ IsWeaklyIntegralFusion (C := C) ℂ)
     (σ : ℂ ≃ₐ[ℚ] ℂ) (ne : σ x ≠ x) (swap : σ x + x = (κ : ℂ))
     (b : L) (v : vacuum b ≠ 0) (d : pivotalDimension ℂ p b.rep.1 = G / σ G) :
-    of b.rep.1 = 1 + (coeff b ρ : ℤ) • of ρ.rep ∧ coeff b ρ ≠ 0 := by
+    of b.rep.1 = 1 + (coeff b ρ : ℤ) • of ρ.rep ∧ coeff b ρ ≠ 0 ∧
+      N * (coeff b ρ : ℤ) = κ := by
   have nz := (_root_.map_ne_zero σ).mpr (sphericalGlobalDimension_ne_zero p hs)
   have prod : x * σ x = -(N : ℂ) := by
     linear_combination x * swap - h.pivotal_quadratic p
@@ -97,11 +98,20 @@ theorem galois_restriction (hs : p.IsSpherical) (irr : ¬ IsWeaklyIntegralFusion
     have e := (sum_eq_zero_iff_of_nonneg (fun j _ => Nat.zero_le _)).mp z i hi
     have eq := (mul_eq_zero.mp e).resolve_right (pos _ (mem_erase.mp (mem_erase.mp hi).2).1).ne'
     simp [eq]
-  · intro z
+  · refine ⟨?_,by exact_mod_cast bρ⟩
+    intro z
     rw [z,Nat.cast_zero,mul_zero] at bρ
     have k : κ = 0 := by exact_mod_cast bρ.symm
     apply irr
     refine ⟨2*N,?_⟩
     rw [h.global_real,h.fp_square,k,Nat.cast_zero,zero_mul,add_zero,Int.cast_mul,Int.cast_ofNat,two_mul]
+
+omit [Fintype (SimpleClass (Center C))] in
+theorem galois_restriction (hs : p.IsSpherical) (irr : ¬ IsWeaklyIntegralFusion (C := C) ℂ)
+    (σ : ℂ ≃ₐ[ℚ] ℂ) (ne : σ x ≠ x) (swap : σ x + x = (κ : ℂ))
+    (b : L) (v : vacuum b ≠ 0) (d : pivotalDimension ℂ p b.rep.1 = G / σ G) :
+    of b.rep.1 = 1 + (coeff b ρ : ℤ) • of ρ.rep ∧ coeff b ρ ≠ 0 := by
+  obtain ⟨f,m,_⟩ := h.galois_restriction_mass p hs irr σ ne swap b v d
+  exact ⟨f,m⟩
 
 end CatLib.IsNearIntegralAt

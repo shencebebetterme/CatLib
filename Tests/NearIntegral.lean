@@ -8,6 +8,7 @@ import CatLib.FusionCategory.NearIntegral.Group
 import CatLib.FusionRing.NearIntegral.Ising
 import CatLib.FusionCategory.NearIntegral.PointedCommutativity
 import CatLib.FusionCategory.NearIntegral.CommutativityCriterion
+import CatLib.FusionCategory.NearIntegral.RepeatedRatio
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -156,3 +157,26 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms CatLib.IsNearIntegralAt.weighted_count
 #print axioms CatLib.IsNearIntegralAt.support_count_le
 #print axioms CatLib.IsNearIntegralAt.support_count_eq_iff
+
+-- Restrictions on a possible failure of the unweighted equality in (21)–(25).
+#print axioms CatLib.InducedUnit.transfer_conjugate
+#print axioms CatLib.InducedUnit.eigenvalue_le
+#print axioms CatLib.InducedUnit.transfer_simple_scalar
+#print axioms CatLib.InducedUnit.transfer_average
+#print axioms CatLib.IsNearIntegralAt.galois_restriction_mass
+#print axioms CatLib.IsNearIntegralAt.eigenline_simple
+#print axioms CatLib.IsNearIntegralAt.repeated_action
+#print axioms CatLib.IsNearIntegralAt.repeated_fixed
+#print axioms CatLib.IsNearIntegralAt.repeated_dimension
+#print axioms CatLib.IsNearIntegralAt.quotient_integral
+#print axioms CatLib.IsNearIntegralAt.repeated_dvd
+#print axioms CatLib.IsNearIntegralAt.mass_rank
+#print axioms CatLib.IsNearIntegralAt.special_pair
+#print axioms CatLib.IsNearIntegralAt.support_norm
+#print axioms CatLib.IsNearIntegralAt.repetition_bound
+#print axioms CatLib.IsNearIntegralAt.commutative_of_rank_le_six
+#print axioms CatLib.IsNearIntegralAt.ordinary_average
+#print axioms CatLib.IsNearIntegralAt.repeated_weight
+#print axioms CatLib.IsNearIntegralAt.repetition_separates
+#print axioms CatLib.IsNearIntegralAt.count_gap
+#print axioms CatLib.IsNearIntegralAt.commutative_iff_small_defect

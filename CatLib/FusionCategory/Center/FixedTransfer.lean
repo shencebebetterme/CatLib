@@ -26,14 +26,12 @@ variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass 
     (Z B : Center C) [Simple Z] [Simple B]
 attribute [local instance] FusionCategory.center BraidedFusionCategory.ofExisting
 
-include hs in
-/-- On a multiplicity space of a simple B whose dimension is fixed by σ,
-the underlying class of the σ-pivotal constituent acts by its dimension. -/
-theorem transfer_fixed
+/-- Action of the conjugate pivotal constituent on each multiplicity space. -/
+theorem transfer_conjugate
     (tr : HasTransferCharacter p Z (σ.toRingHom.comp (pivotalCharacter p)))
-    (eq : σ (pivotalDimension ℂ p B.1) = pivotalDimension ℂ p B.1)
     (s : B ⟶ centralInductionObj ℂ (𝟙_ C)) (ns : s ≠ 0) :
-    transferRepresentation p B (of Z.1) s = pivotalDimension ℂ p Z.1 • s := by
+    ∃ y : ℂ, transferRepresentation p B (of Z.1) s = y • s ∧
+      y * pivotalDimension ℂ p B.1 = σ (pivotalDimension ℂ p B.1) * pivotalDimension ℂ p Z.1 := by
   let a := (inductionAdjunction (C := C) ℂ).2
   let E := adjointHomLinearEquiv ℂ a B (𝟙_ C)
   have nf : E s ≠ 0 := fun z => ns (E.map_eq_zero_iff.mp z)
@@ -45,7 +43,26 @@ theorem transfer_fixed
     rw [Linear.smul_comp,Category.id_comp]
   have e := transfer_evaluation_symmetry p B Z nf hf w (t _)
   change _ = σ ((pivotalCharacter p) (of B.1)) * _ at e
-  rw [pivotalCharacter_of,eq,mul_comm (pivotalDimension ℂ p B.1)] at e
+  rw [pivotalCharacter_of] at e
+  refine ⟨y,?_,e⟩
+  rw [transferRepresentation_of]
+  apply E.injective
+  rw [map_smul,← w]
+  change (s.f ≫ (transferEnd ℂ p Z.1).f) ≫ a.counit.app _ =
+    transfer p Z.1 B (s.f ≫ a.counit.app _)
+  rw [Category.assoc,transferEnd_counit,transfer_precomp]
+  rfl
+
+include hs in
+/-- On a multiplicity space of a simple B whose dimension is fixed by σ,
+the underlying class of the σ-pivotal constituent acts by its dimension. -/
+theorem transfer_fixed
+    (tr : HasTransferCharacter p Z (σ.toRingHom.comp (pivotalCharacter p)))
+    (eq : σ (pivotalDimension ℂ p B.1) = pivotalDimension ℂ p B.1)
+    (s : B ⟶ centralInductionObj ℂ (𝟙_ C)) (ns : s ≠ 0) :
+    transferRepresentation p B (of Z.1) s = pivotalDimension ℂ p Z.1 • s := by
+  obtain ⟨y,w,e⟩ := transfer_conjugate p σ Z B tr s ns
+  rw [eq,mul_comm (pivotalDimension ℂ p B.1)] at e
   have nb : pivotalDimension ℂ p B.1 ≠ 0 := by
     let r := ribbonCenterOfSpherical ℂ p hs
     let b := SimpleClass.of B
@@ -56,13 +73,7 @@ theorem transfer_fixed
       congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm
         (pivotalDimension_iso p ((Center.forget C).mapIso (SimpleClass.repOfIso B)))
     exact h ▸ q
-  rw [← mul_right_cancel₀ nb e,transferRepresentation_of]
-  apply E.injective
-  rw [map_smul,← w]
-  change (s.f ≫ (transferEnd ℂ p Z.1).f) ≫ a.counit.app _ =
-    transfer p Z.1 B (s.f ≫ a.counit.app _)
-  rw [Category.assoc,transferEnd_counit,transfer_precomp]
-  rfl
+  rw [w,mul_right_cancel₀ nb e]
 
 include hs in
 open ModularDimension in

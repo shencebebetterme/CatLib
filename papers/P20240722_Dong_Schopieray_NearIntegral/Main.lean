@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.NearIntegral.Group
 public import CatLib.FusionRing.NearIntegral.Ising
 public import CatLib.FusionCategory.NearIntegral.PointedCommutativity
 public import CatLib.FusionCategory.NearIntegral.CommutativityCriterion
+public import CatLib.FusionCategory.NearIntegral.RepeatedRatio
 
 /-! # Near-integral fusion
 
@@ -153,3 +154,26 @@ open CatLib
 #check CatLib.IsNearIntegralAt.weighted_count
 #check CatLib.IsNearIntegralAt.support_count_le
 #check CatLib.IsNearIntegralAt.support_count_eq_iff
+
+-- Restrictions on a possible failure of the unweighted equality in (21)–(25).
+#check CatLib.InducedUnit.transfer_conjugate
+#check CatLib.InducedUnit.eigenvalue_le
+#check CatLib.InducedUnit.transfer_simple_scalar
+#check CatLib.InducedUnit.transfer_average
+#check CatLib.IsNearIntegralAt.galois_restriction_mass
+#check CatLib.IsNearIntegralAt.eigenline_simple
+#check CatLib.IsNearIntegralAt.repeated_action
+#check CatLib.IsNearIntegralAt.repeated_fixed
+#check CatLib.IsNearIntegralAt.repeated_dimension
+#check CatLib.IsNearIntegralAt.quotient_integral
+#check CatLib.IsNearIntegralAt.repeated_dvd
+#check CatLib.IsNearIntegralAt.mass_rank
+#check CatLib.IsNearIntegralAt.special_pair
+#check CatLib.IsNearIntegralAt.support_norm
+#check CatLib.IsNearIntegralAt.repetition_bound
+#check CatLib.IsNearIntegralAt.commutative_of_rank_le_six
+#check CatLib.IsNearIntegralAt.ordinary_average
+#check CatLib.IsNearIntegralAt.repeated_weight
+#check CatLib.IsNearIntegralAt.repetition_separates
+#check CatLib.IsNearIntegralAt.count_gap
+#check CatLib.IsNearIntegralAt.commutative_iff_small_defect
