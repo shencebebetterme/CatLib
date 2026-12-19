@@ -41,7 +41,15 @@ In [PositiveClasses](../../CatLib/TensorCategory/Center/PositiveClasses.lean), `
 
 [PositiveBoundary](../../CatLib/TensorCategory/Center/PositiveBoundary.lean) shows that with a balancing twist this boundary equals the earlier boundary defined via negative induction. [The action on classes](../../CatLib/TensorCategory/Center/PositiveActionOnClasses.lean) is equivariant in general. The Peiffer identity reduces to commutation of the two stabilizers.
 
-## Corollary 4.8 and the Peiffer identity
+## Theorem 3.10 and the operations on representatives
+
+[Restriction of central actions](../../CatLib/TensorCategory/Center/RestrictedCentralAction.lean) compares the two module duals under a change of acting category. [Lemma 4.7](../../CatLib/TensorCategory/Center/PicardModuleAction.lean) then identifies conjugation by the induced center symmetry of $g$ with the class of the module on which $X$ acts by $g^{-1}(X)$. The proof constructs this exact indecomposable module and checks the induction equivalence.
+
+[Lemma 4.4 and formula (23)](../../CatLib/TensorCategory/Center/NormalizedInduction.lean) require specifying the tensorators of the two functors in (22). In CatLib’s order of composition, take negative induction from the negative section. For positive induction use the same endofunctors and module constraints as usual, with tensorator given by inverse action associativity followed by the double braiding acting on the module object. This tensorator comes from [forgetting the right action](../../CatLib/TensorCategory/Center/PositiveForget.lean) on the negative section. With these conventions (23) characterizes exactly the restriction boundary. The proof also checks (36) and the Peiffer identity on the twisted representatives.
+
+There is a precise test for omitting the double braiding. For a representative of the restriction boundary, `uncorrected_iff` proves that the two induction functors with the unmodified tensorators satisfy (23) up to monoidal isomorphism **if and only if** the category admits a balancing twist.
+
+## Corollaries 4.8–4.9 and the Peiffer identity
 
 [PicardCrossedModule](../../CatLib/TensorCategory/Center/PicardCrossedModule.lean) proves that the two stabilizers centralize one another for every braided finite tensor category over an algebraically closed field. This proves the Peiffer identity and gives an isomorphism of crossed modules from the Picard classes with the positive right action to the positive stabilizer with restriction to the negative section. Both use the action in (59) and the same base group of braided autoequivalences. Neither factorizability nor a balancing twist is required.
 

@@ -18,6 +18,7 @@ import CatLib.TensorCategory.Center.InnerDescent
 import CatLib.TensorCategory.Center.BrauerPicard
 import CatLib.TensorCategory.Center.PositiveActionOnClasses
 import CatLib.TensorCategory.Center.PicardCrossedModule
+import CatLib.TensorCategory.Center.NormalizedInduction
 
 /-! # Picard crossed modules -/
 
@@ -449,3 +450,34 @@ open CatLib PointedPicard
 #print axioms CatLib.PicardClasses.crossedModule_boundary
 #print axioms CatLib.PicardClasses.stabilizerModule
 #print axioms CatLib.PicardClasses.stabilizerIso
+
+-- Theorem 3.10, Lemmas 4.4 and 4.7 and Corollary 4.9 on representatives.
+#print axioms CatLib.CentralRestriction.crossing
+#print axioms CatLib.CentralRestriction.restricted
+#print axioms CatLib.CentralRestriction.positive
+#print axioms CatLib.CentralRestriction.positive_equivalence
+#print axioms CatLib.SectionTransport.rightForget
+#print axioms CatLib.SectionTransport.rightForget_μ
+#print axioms CatLib.SectionTransport.natural
+#print axioms CatLib.SectionTransport.right_factor
+#print axioms CatLib.SectionTransport.positive_square
+#print axioms CatLib.SectionTransport.cancel_right
+#print axioms CatLib.SectionTransport.correction_μ
+#print axioms CatLib.SectionTransport.correction_iff
+#print axioms CatLib.SectionTransport.normalized
+#print axioms CatLib.SectionTransport.normalized_μ
+#print axioms CatLib.SectionTransport.normalized_iff
+#print axioms CatLib.SectionTransport.boundary_comparison
+#print axioms CatLib.SectionTransport.boundary_iff
+#print axioms CatLib.SectionTransport.uncorrected_iff
+#print axioms CatLib.SectionTransport.crossed_boundary_iff
+#print axioms CatLib.SectionTransport.twist_boundary
+#print axioms CatLib.SectionTransport.twist_peiffer
+#print axioms CatLib.PicardModule.pull
+#print axioms CatLib.PicardModule.pullDual
+#print axioms CatLib.PicardModule.pullDual_equivalence
+#print axioms CatLib.PicardModule.pull_square
+#print axioms CatLib.PicardModule.intertwine
+#print axioms CatLib.PicardModule.twist
+#print axioms CatLib.PicardModule.twist_symmetry
+#print axioms CatLib.PicardModule.twist_class

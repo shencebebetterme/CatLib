@@ -20,6 +20,7 @@ public import CatLib.TensorCategory.Center.InnerDescent
 public import CatLib.TensorCategory.Center.BrauerPicard
 public import CatLib.TensorCategory.Center.PositiveActionOnClasses
 public import CatLib.TensorCategory.Center.PicardCrossedModule
+public import CatLib.TensorCategory.Center.NormalizedInduction
 
 /-! # The Picard crossed module of a braided tensor category
 
@@ -454,3 +455,34 @@ open CatLib PointedPicard
 #check CatLib.PicardClasses.crossedModule_boundary
 #check CatLib.PicardClasses.stabilizerModule
 #check CatLib.PicardClasses.stabilizerIso
+
+-- Theorem 3.10, Lemmas 4.4 and 4.7 and Corollary 4.9 on representatives.
+#check CatLib.CentralRestriction.crossing
+#check CatLib.CentralRestriction.restricted
+#check CatLib.CentralRestriction.positive
+#check CatLib.CentralRestriction.positive_equivalence
+#check CatLib.SectionTransport.rightForget
+#check CatLib.SectionTransport.rightForget_μ
+#check CatLib.SectionTransport.natural
+#check CatLib.SectionTransport.right_factor
+#check CatLib.SectionTransport.positive_square
+#check CatLib.SectionTransport.cancel_right
+#check CatLib.SectionTransport.correction_μ
+#check CatLib.SectionTransport.correction_iff
+#check CatLib.SectionTransport.normalized
+#check CatLib.SectionTransport.normalized_μ
+#check CatLib.SectionTransport.normalized_iff
+#check CatLib.SectionTransport.boundary_comparison
+#check CatLib.SectionTransport.boundary_iff
+#check CatLib.SectionTransport.uncorrected_iff
+#check CatLib.SectionTransport.crossed_boundary_iff
+#check CatLib.SectionTransport.twist_boundary
+#check CatLib.SectionTransport.twist_peiffer
+#check CatLib.PicardModule.pull
+#check CatLib.PicardModule.pullDual
+#check CatLib.PicardModule.pullDual_equivalence
+#check CatLib.PicardModule.pull_square
+#check CatLib.PicardModule.intertwine
+#check CatLib.PicardModule.twist
+#check CatLib.PicardModule.twist_symmetry
+#check CatLib.PicardModule.twist_class
