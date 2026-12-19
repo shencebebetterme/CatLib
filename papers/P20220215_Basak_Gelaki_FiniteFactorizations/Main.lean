@@ -16,6 +16,9 @@ public import CatLib.TensorCategory.Factorization.MarkedExtension
 public import CatLib.TensorCategory.Factorization.Classes
 public import CatLib.TensorCategory.Factorization.ForwardClasses
 public import CatLib.TensorCategory.Factorization.InducedRestriction
+public import CatLib.TensorCategory.Factorization.InducedModel
+public import CatLib.TensorCategory.Module.MarkedLift
+public import CatLib.TensorCategory.Module.PullbackSquare
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -243,3 +246,30 @@ open CatLib
 #check CatLib.FiniteFactorization.right_rex
 #check CatLib.FiniteFactorization.Exact.induced_universal
 #check CatLib.FiniteFactorization.Exact.induced_orbit
+
+-- Equivariant comparison of induced actions and their duals.
+#check CatLib.InducedModule.onFactor
+#check CatLib.InducedModule.comparison
+#check CatLib.InducedModule.comparison_unit
+#check CatLib.InducedModule.agree
+#check CatLib.InducedModule.extend_lineator
+#check CatLib.FiniteFactorization.Exact.free_regular
+#check CatLib.FiniteFactorization.Exact.compare_actions
+#check CatLib.MarkedTriangle.mark
+#check CatLib.MarkedTriangle.compare
+#check CatLib.FiniteFactorization.Induced.right
+#check CatLib.FiniteFactorization.Induced.orbit
+#check CatLib.FiniteFactorization.Induced.sliceIso
+#check CatLib.FiniteFactorization.Induced.freeIso
+#check CatLib.FiniteFactorization.Induced.compare
+#check CatLib.IdentityLineator.pull
+#check CatLib.IdentityLineator.pull_monoidal
+#check CatLib.IdentityLineator.pull_equivalence
+#check CatLib.IdentityLineator.pull_map
+#check CatLib.IdentityLineator.iso_naturality
+#check CatLib.ExtensionLift.markedOf
+#check CatLib.ExtensionLift.marked_square
+#check CatLib.IdentityLineator.pull_square_map
+#check CatLib.IdentityLineator.pull_square
+#check CatLib.IdentityLineator.pull_square_monoidal
+#check CatLib.FiniteFactorization.Induced

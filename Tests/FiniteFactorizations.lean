@@ -16,6 +16,9 @@ import CatLib.TensorCategory.Factorization.MarkedExtension
 import CatLib.TensorCategory.Factorization.Classes
 import CatLib.TensorCategory.Factorization.ForwardClasses
 import CatLib.TensorCategory.Factorization.InducedRestriction
+import CatLib.TensorCategory.Factorization.InducedModel
+import CatLib.TensorCategory.Module.MarkedLift
+import CatLib.TensorCategory.Module.PullbackSquare
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -243,3 +246,30 @@ open CatLib
 #print axioms CatLib.FiniteFactorization.right_rex
 #print axioms CatLib.FiniteFactorization.Exact.induced_universal
 #print axioms CatLib.FiniteFactorization.Exact.induced_orbit
+
+-- Equivariant comparison of induced actions and their duals.
+#print axioms CatLib.InducedModule.onFactor
+#print axioms CatLib.InducedModule.comparison
+#print axioms CatLib.InducedModule.comparison_unit
+#print axioms CatLib.InducedModule.agree
+#print axioms CatLib.InducedModule.extend_lineator
+#print axioms CatLib.FiniteFactorization.Exact.free_regular
+#print axioms CatLib.FiniteFactorization.Exact.compare_actions
+#print axioms CatLib.MarkedTriangle.mark
+#print axioms CatLib.MarkedTriangle.compare
+#print axioms CatLib.FiniteFactorization.Induced.right
+#print axioms CatLib.FiniteFactorization.Induced.orbit
+#print axioms CatLib.FiniteFactorization.Induced.sliceIso
+#print axioms CatLib.FiniteFactorization.Induced.freeIso
+#print axioms CatLib.FiniteFactorization.Induced.compare
+#print axioms CatLib.IdentityLineator.pull
+#print axioms CatLib.IdentityLineator.pull_monoidal
+#print axioms CatLib.IdentityLineator.pull_equivalence
+#print axioms CatLib.IdentityLineator.pull_map
+#print axioms CatLib.IdentityLineator.iso_naturality
+#print axioms CatLib.ExtensionLift.markedOf
+#print axioms CatLib.ExtensionLift.marked_square
+#print axioms CatLib.IdentityLineator.pull_square_map
+#print axioms CatLib.IdentityLineator.pull_square
+#print axioms CatLib.IdentityLineator.pull_square_monoidal
+#print axioms CatLib.FiniteFactorization.Induced
