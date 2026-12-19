@@ -670,6 +670,20 @@ Import `CatLib.FusionCategory.Frobenius.Divisibility` for the v4 results or `Cat
 
 For the residual irreducible systems at levels $r\ge 3$, one must still realize the face subgroups as component images with these incidences and construct compatible representatives. The comparison above concerns cubical cochains on spaces. Passage from the moduli stacks and their harmonic forms to these data is open. This separates the path argument of [Godfard, §5.1](https://arxiv.org/pdf/2511.19795#page=30) from its Hodge-theoretic input. Generation alone does not identify the primitives on different components.
 
+### One additional twist and a matrix test
+
+For an irreducible coefficient system $V$ at positive level on at least five marks, let $K$ be the common kernel in $H^1$ of all proper face restrictions. Take three consecutive marks $i,m,j$ and put $D=\rho(T_{ij})-1$ for the short twist. Write $F_{ik}$ for the vectors fixed by all interval twists whose endpoints avoid $i,k$. Thus $F_{ii}$ omits only $i$.
+
+A cocycle $b$ representing a class in $K$ has a primitive $v$ on the intervals avoiding $i$. The [one-twist test](../../CatLib/FusionCategory/Frobenius/ShortDefect.lean) says that its class vanishes precisely when $b(T_{ij})-Dv$ lies in $D F_{ii}$. Indeed, after adjusting $v$ by a vector in $F_{ii}$, the extra short-twist equation gives a primitive on a normal packet subgroup. This uses the hypothesis that the class vanishes on all faces.
+
+For each $k\ne i,j$ the difference of the primitives omitting $k$ and $i$ belongs to $F_{ik}$. The [simultaneous dimension bound](../../CatLib/FusionCategory/Frobenius/DefectSpace.lean) is therefore
+$$
+\dim K + \dim D F_{ii} \ \le\ \dim \bigcap_{k\ne i,j} D F_{ik}.
+$$
+Equality of the two matrix subspaces for even one short twist proves detection without geometry.
+
+In the remaining cases, [two components meeting at a point](../../CatLib/FusionCategory/Frobenius/TwoCharts.lean) suffice. One supplies the intervals avoiding $i$, the other supplies $T_{ij}$. A [four-mark subgroup](../../CatLib/FusionCategory/Frobenius/BranchFour.lean) on $i,m,j,l$ with $j<l$ works for the second image. Both subgroup containments in proper faces are proved. The [conditional Theorem 1.1](../../CatLib/FusionCategory/Frobenius/IncidenceTests.lean) still needs the based maps and compatible representatives for the residual systems, together with configuration integrality, center braid splitting and pentagon tests.
+
 ## Conditional proof and assumptions
 
 ```lean

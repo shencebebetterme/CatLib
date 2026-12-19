@@ -1643,6 +1643,17 @@ end
 #print axioms PathGeometry.Corner.joint
 #print axioms PathGeometry.CornerCharts.boundary
 #print axioms Palcoux.theorem11_of_corners
+#print axioms External.Chord.Defect.Primitive.one_short
+#print axioms External.Chord.Defect.Primitive.test
+#print axioms External.Chord.Defect.embedding
+#print axioms External.Chord.Defect.dimension
+#print axioms External.Chord.Defect.matrix_detection
+#print axioms PathGeometry.TwoCharts.joint
+#print axioms PathGeometry.branch_face
+#print axioms PathGeometry.BranchFour.charts
+#print axioms PathGeometry.TransverseCurves.incidence
+#print axioms PathGeometry.IncidenceTests.boundary
+#print axioms Palcoux.theorem11_of_incidence
 #print axioms Palcoux.theorem11_full_of_references
 #print axioms Palcoux.theorem11_standard_of_references
 #print axioms Linking.canonical

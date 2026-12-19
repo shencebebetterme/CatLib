@@ -1,0 +1,95 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-19 11:20:34 +08:00
+-/
+module
+
+public import CatLib.FusionCategory.Frobenius.BranchFour
+public import CatLib.FusionCategory.Frobenius.DefectSpace
+
+/-! # Restricting the geometric input to a single incidence -/
+@[expose] public section
+noncomputable section
+namespace CatLib.Frobenius
+open CategoryTheory External Disk.Cuts Boundary PathGeometry Module
+open External.Chord External.Chord.Defect
+open scoped Classical
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 900000
+
+namespace External.Chord.Defect
+variable {n r : ℕ} {S : Finset ℕ}
+    (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S))
+
+/-- A test using only the coefficient representation. -/
+def StrictImages : Prop :=
+  ∀ i m j : S, Gap i m → Gap m j → ambiguity B i j < possible B i j
+
+theorem matrix_detection [FiniteDimensional ℂ B] (ok : S ⊆ Finset.Icc 1 n)
+    (size : 5 ≤ S.card) (hr : 0 < r) (irr : B.ρ.IsIrreducible)
+    (h : ¬ StrictImages B) :
+    JointOn (fun face : OrderedFace n S => (face.cut r).subtype) B := by
+  unfold StrictImages at h
+  push Not at h
+  obtain ⟨i,m,j,im,mj,e⟩ := h
+  have le : possible B i j ≤ ambiguity B i j := by
+    by_contra bad
+    exact e (lt_iff_le_not_ge.mpr ⟨ambiguity_le B i j,bad⟩)
+  intro b hb
+  have loc : Local B b := hb
+  obtain ⟨v,hv⟩ := loc.primitive ok size i
+  exact (hv.test ok size hr irr im mj loc).mp (le (hv.mem_possible ok size loc j))
+
+end External.Chord.Defect
+
+namespace PathGeometry
+
+/-- Geometry is needed only if the matrix inclusion is strict at every
+short diagonal. One incidence can be chosen separately for each system. -/
+def IncidenceTests : Prop :=
+  ∀ (n r : ℕ), 6 ≤ n → 3 ≤ r →
+    ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
+      ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
+        B.ρ.IsIrreducible → 3*S.card + S.card%2 ≤ finrank ℂ B + 11 →
+        Chord.quadraticRank S.card ≤ finrank ℂ B →
+        MovesNeighbors B.ρ → SparseFans B.ρ → LargeNeighbors B.ρ → StrictImages B →
+        ∃ i m j : S, Gap i m ∧ Gap m j ∧ TwoCharts B i j
+
+/-- A sufficient geometric construction with a four-mark source. -/
+def TransverseCurves : Prop :=
+  ∀ (n r : ℕ), 6 ≤ n → 3 ≤ r →
+    ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
+      ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
+        B.ρ.IsIrreducible → 3*S.card + S.card%2 ≤ finrank ℂ B + 11 →
+        Chord.quadraticRank S.card ≤ finrank ℂ B →
+        MovesNeighbors B.ρ → SparseFans B.ρ → LargeNeighbors B.ρ → StrictImages B →
+        ∃ i m j l : S, Gap i m ∧ Gap m j ∧ j < l ∧ BranchFour B i m j l
+
+theorem TransverseCurves.incidence (h : TransverseCurves) : IncidenceTests := by
+  intro n r hn hr S ok size B _ irr parity quad moves sparse large strict
+  obtain ⟨i,m,j,l,im,mj,_,charts⟩ :=
+    h n r hn hr S ok size B irr parity quad moves sparse large strict
+  exact ⟨i,m,j,im,mj,charts.charts B ok (by omega)⟩
+
+theorem IncidenceTests.boundary (h : IncidenceTests)
+    (five : ∀ r, 3 ≤ r → PentagonTests r) : OrderedBoundary := by
+  apply boundary_of_pentagons (fun r hr => pentagons_of_tests five r (by omega))
+  intro n r hn hr S ok size B _ irr parity quad _ _ _ _ moves _ _ sparse large
+  by_cases strict : StrictImages B
+  · obtain ⟨i,m,j,im,mj,c⟩ := h n r hn hr S ok size B irr parity quad moves sparse large strict
+    exact c.joint B ok (by omega) (by omega) irr im mj
+  exact matrix_detection B ok (by omega) (by omega) irr strict
+
+end PathGeometry
+
+namespace Palcoux
+theorem theorem11_of_incidence (eg : Sphere.ConfigurationIntegrality)
+    (braid : RemainingCenterBraids) (five : ∀ r, 3 ≤ r → PentagonTests r)
+    (h : IncidenceTests) (C : Type*) [Category* C] [FusionCategory ℂ C] : Intrinsic C := by
+  have inj := h.boundary five
+  have pure := (pureBraids_iff_remaining_centers inj).mpr braid
+  exact intrinsic_iff.mpr (divisibility_of_proposition41
+    (proposition41_of_pentagons eg pure.modular (pentagons_of_tests five) inj) C)
+end Palcoux
+end CatLib.Frobenius
