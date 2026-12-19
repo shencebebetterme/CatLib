@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.NearIntegral.Adjoint
 public import CatLib.FusionCategory.NearIntegral.Group
 public import CatLib.FusionRing.NearIntegral.Ising
+public import CatLib.FusionCategory.NearIntegral.PointedCommutativity
 
 /-! # Near-integral fusion
 
@@ -126,3 +127,15 @@ open CatLib
 #check IsNearIntegralAt.complement_mass
 #check IsNearIntegralAt.group_of_odd_squarefree_index
 #check IsNearIntegralAt.group_of_index_three
+
+-- Proposition 4.4 for a pointed complement, without a braiding.
+#check IsNearIntegralAt.ordinary_one
+#check IsNearIntegralAt.pointed_average
+#check IsNearIntegralAt.pointed_character_root
+#check IsNearIntegralAt.pointed_row_dimension
+#check IsNearIntegralAt.pointed_induction
+#check IsNearIntegralAt.ordinary_bound
+#check IsNearIntegralAt.pointed_lift
+#check IsNearIntegralAt.exceptional_commutes
+#check IsNearIntegralAt.pointed_commutes
+#check IsNearIntegralAt.commutative_of_pointed_complement

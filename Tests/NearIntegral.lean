@@ -6,6 +6,7 @@ Created: 2026-12-17 21:42:26 +08:00
 import CatLib.FusionCategory.NearIntegral.Adjoint
 import CatLib.FusionCategory.NearIntegral.Group
 import CatLib.FusionRing.NearIntegral.Ising
+import CatLib.FusionCategory.NearIntegral.PointedCommutativity
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -129,3 +130,15 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.complement_mass
 #print axioms IsNearIntegralAt.group_of_odd_squarefree_index
 #print axioms IsNearIntegralAt.group_of_index_three
+
+-- Proposition 4.4 for a pointed complement, without a braiding.
+#print axioms IsNearIntegralAt.ordinary_one
+#print axioms IsNearIntegralAt.pointed_average
+#print axioms IsNearIntegralAt.pointed_character_root
+#print axioms IsNearIntegralAt.pointed_row_dimension
+#print axioms IsNearIntegralAt.pointed_induction
+#print axioms IsNearIntegralAt.ordinary_bound
+#print axioms IsNearIntegralAt.pointed_lift
+#print axioms IsNearIntegralAt.exceptional_commutes
+#print axioms IsNearIntegralAt.pointed_commutes
+#print axioms IsNearIntegralAt.commutative_of_pointed_complement

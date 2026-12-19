@@ -27,6 +27,14 @@ Write ρ for the label missing from the subring, κ for the multiplicity of ρ i
 * **Proposition 4.10, braided equivalence.** The [categorical theorem](../../CatLib/FusionCategory/NearIntegral/Adjoint.lean) identifies C with a Galois conjugate of the full adjoint subcategory of SU(2) at level three. The [target](../../CatLib/Models/SlTwo/Fibonacci.lean) uses the Racah model with its restricted braiding and the conjugate of q = exp(πi/5). Lean checks that q² is a primitive fifth root. [At every level](../../CatLib/Models/SlTwo/Adjoint.lean) the adjoint objects have exactly the even weights as simple constituents.
 * In a [normalized basis](../../CatLib/FusionCategory/Fibonacci/BraidedForm.lean) the crossing eigenvalues on the two channels are z² and z, with −z a primitive fifth root. The [hexagon](../../CatLib/FusionCategory/Fibonacci/Hexagon.lean) determines all remaining coefficients from z. [Scalar conjugation](../../CatLib/FusionCategory/Fibonacci/GaloisOrbit.lean) matches the two sets of coefficients. The [recognition theorem](../../CatLib/FusionCategory/FusionChannels/BraidedRecognition.lean) extends these comparisons to a linear braided equivalence. This last argument applies to arbitrary multiplicity-free rules over an algebraically closed field, with morphisms in `Type 0`.
 
+### Proposition 4.4 for a pointed complement
+
+For an irrational global FP dimension, [`commutative_of_pointed_complement`](../../CatLib/FusionCategory/NearIntegral/PointedCommutativity.lean) proves commutativity of the whole Grothendieck ring when every simple other than ρ is invertible. This recovers the irrational near-group implication in [Izumi, Theorem 3.9](https://arxiv.org/pdf/1512.04288#page=20) in this setting. The proof does not assume unitarity or a braiding.
+
+1. For an invertible g other than the unit, the multiplicity of g in F I(1) is one. In the [induction formula](../../CatLib/FusionCategory/NearIntegral/PointedInduction.lean), only the exceptional label contributes. Consequently some simple B in the center contains both g and the unit once after forgetting.
+2. The multiplicity of the unit gives a one-dimensional [character](../../CatLib/FusionCategory/Center/CharacterDescent.lean). Its [codegree](../../CatLib/FusionCategory/NearIntegral/PointedCodegree.lean) is N + χ(ρ)². Either χ(ρ) vanishes or it is one of the two quadratic roots. Comparing the spherical dimension of B and its conjugate bounds the number of ordinary summands by two.
+3. The two summands are already accounted for. Hence the class of F(B) is 1 + g + mρ. The half-braiding makes this class central. The exceptional class commutes with all simples by the fusion rules, so g is central.
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.
@@ -49,6 +57,6 @@ Write ρ for the label missing from the subring, κ for the multiplicity of ρ i
 
 ## Remaining scope
 
-**Proposition 4.4 remains open here.** In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. This identifies a gap in that argument. It leaves open whether the proposition holds.
+**Proposition 4.4 for a nonpointed complement remains open here.** In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. The separate argument above uses pointedness both to compute the induction multiplicity and to evaluate the character on the ordinary part of F I(1).
 
 The case tables of Section 5 are outside the selected targets.
