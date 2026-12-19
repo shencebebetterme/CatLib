@@ -68,4 +68,12 @@ $Z(K) ∘ H ≅ J ∘ E.$
 
 In the pointed model [ExchangeLines](../../CatLib/Models/GradedVec/Twist/ExchangeLines.lean) computes $E(1,χ) ≅ (1,χ^{-1})$. [InductionStabilizer](../../CatLib/FusionCategory/Pointed/InductionStabilizer.lean) computes the shift of $H$ on all characters via the kernel of the action. This determines the entire center symmetry, even when restriction to the negative section has a kernel. The result identifies the constructed class with the stabilizer bijection for every invertible subgroup model.
 
-The relative tensor product comparison on module classes and the general finite tensor category isomorphism theorems remain open.
+## Relative products and the image criterion
+
+Here $C$ is a balanced braided fusion category over an algebraically closed field of characteristic zero. An invertible bimodule is [one-sided](../../CatLib/FusionCategory/Morita/OneSidedTransport.lean) when its right action on the left module is monoidally isomorphic to negative induction from the tensor reverse. Write $F_M$ for CatLib’s transport of central objects from left to right. The proof compares the two central translation actions to give $H_M ≅ E ∘ F_M ∘ E$.
+
+[OneSidedCriterion](../../CatLib/FusionCategory/Morita/OneSidedCriterion.lean) gives the image test of Theorem 4.3 in these conventions. The bimodule is one-sided if and only if $F_M$ is trivializable on the **negative** section. The exchange changes this into the positive stabilizer for $H_M$. The reverse implication reconstructs the right action by forgetting the center comparison.
+
+[ExchangeSquare](../../CatLib/FusionCategory/Center/ExchangeSquare.lean) proves $E^2 ≅ 1$ monoidally. [OneSidedMultiplication](../../CatLib/FusionCategory/Morita/OneSidedMultiplication.lean) and [OneSidedClasses](../../CatLib/FusionCategory/Morita/OneSidedClasses.lean) give closure, independence of representatives, the regular unit and the product law for any relative product $P ≃ M ⊠_C N$ of invertible bimodules. In the left-to-right convention these identities read $H_P = H_N H_M$ and $Σ(H_P) = Σ(H_N) Σ(H_M)$. The order follows the direction of transport.
+
+The product theorem assumes a relative product and invertible bimodule representatives. Constructing these for every pair of module classes passing the induction test, proving the general Brauer–Picard isomorphism and extending the crossed module identities to all finite braided tensor categories remain open.

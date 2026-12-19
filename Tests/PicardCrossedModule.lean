@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-18 03:52:32 +08:00
 -/
 import CatLib.FusionCategory.Center.FactorizableRestriction
+import CatLib.FusionCategory.Morita.OneSidedClasses
 import CatLib.FusionCategory.Pointed.InductionStabilizer
 import CatLib.GroupTheory.SymmetricPicard
 import CatLib.Models.GradedVec.Twist.PointedCrossedModule
@@ -190,3 +191,18 @@ open CatLib PointedPicard
 #print axioms AbelianThreeCocycle.induction_shift
 #print axioms AbelianThreeCocycle.inductionStabilizer_model
 #print axioms AbelianThreeCocycle.inductionStabilizer_surjective
+
+-- Theorem 4.3 on invertible bimodule classes and multiplication under a relative product.
+#print axioms FusionCenter.exchange_square
+#print axioms FiniteSemisimpleBimoduleCategory.IsOneSided
+#print axioms FiniteSemisimpleBimoduleCategory.IsOneSided.negative_equivalence
+#print axioms FiniteSemisimpleBimoduleCategory.IsOneSided.symmetry_transport
+#print axioms FiniteSemisimpleBimoduleCategory.oneSided_iff_exchange
+#print axioms FiniteSemisimpleBimoduleCategory.oneSided_iff_negative
+#print axioms FiniteSemisimpleBimoduleCategory.IsOneSided.product_symmetry
+#print axioms InvertibleBimoduleClass.oneSided_iff
+#print axioms InvertibleBimoduleClass.OneSided.stabilizer_of
+#print axioms InvertibleBimoduleClass.IsProduct.oneSided
+#print axioms InvertibleBimoduleClass.IsProduct.stabilizer
+#print axioms InvertibleBimoduleClass.IsProduct.boundary
+#print axioms InvertibleBimoduleClass.stabilizer_regular
