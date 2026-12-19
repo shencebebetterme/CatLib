@@ -2,6 +2,13 @@
 
 Alexei Davydov and Dmitri Nikshych · [preprint](https://arxiv.org/abs/1202.0061v1) · [Lean reader](Main.lean) · [axiom checks](../../Tests/PicardCrossedModule.lean)
 
+## Detecting inner tensor equivalences
+
+For the injectivity argument in Theorem 4.1, let U forget half-braidings. If a tensor equivalence K of a finite tensor category over an algebraically closed field satisfies U ≅ U ⋙ K monoidally, then K is inner. [The proof](../../CatLib/TensorCategory/Center/InnerDescent.lean) constructs an invertible m with a tensor-compatible natural isomorphism K(X) ⊗ m ≅ m ⊗ X. The resulting isomorphism from the identity functor to X ↦ mᘁ ⊗ K(X) ⊗ m uses the contraction of the two middle factors.
+
+* [Natural operations](../../CatLib/TensorCategory/Center/CanonicalOperations.lean) on the regular module detect zero and interpolate on simples. Transport along the comparison with K gives a [character of the canonical algebra](../../CatLib/TensorCategory/Center/CanonicalCharacter.lean), realized by an [invertible simple object](../../CatLib/TensorCategory/Module/ActionEnd/RegularScalar.lean).
+* The [projection formula](../../CatLib/TensorCategory/Center/InnerCrossing.lean) reduces naturality on arbitrary maps between underlying central objects to the character identity. [Descent through epimorphisms](../../CatLib/CategoryTheory/Abelian/EpiDescent.lean) extends the isomorphism to every object. Cancelling the tensor product of two covers gives the tensor law.
+
 ## Realizing a prescribed equivalence of centers
 
 [Theorem 4.1](https://arxiv.org/pdf/1202.0061v1#page=16), realization direction. [`CentralEnd.realize_translation`](../../CatLib/TensorCategory/Center/TranslationRealization.lean) works for finite tensor categories C and B over an algebraically closed field. Given a linear braided equivalence E from Z(C) to Z(B), it constructs a finite exact indecomposable C-module M and a tensor equivalence from the tensor reverse of B to the module dual. This gives M its right B-action. For every central object Z, the proof identifies Z acting on the left with E(Z) acting on the right. It checks naturality in both inputs, both module equations and the tensor equation.

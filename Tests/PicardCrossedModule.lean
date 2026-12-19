@@ -14,6 +14,7 @@ import CatLib.TensorCategory.Center.TranslationRealization
 import CatLib.TensorCategory.Center.InductionRealization
 import CatLib.TensorCategory.Center.InductionInjectivity
 import CatLib.TensorCategory.Center.PicardClasses
+import CatLib.TensorCategory.Center.InnerDescent
 
 /-! # Picard crossed modules -/
 
@@ -263,3 +264,33 @@ open CatLib PointedPicard
 #print axioms CatLib.PicardClasses.boundary
 #print axioms CatLib.PicardClasses.boundaryEquiv
 #print axioms CatLib.PicardClasses.boundaryEquiv_apply
+
+-- The kernel of induction on tensor equivalences.
+#print axioms TensorFunctor.induced_of_universal_fac
+#print axioms TensorFunctor.induced_of_square_fac
+#print axioms ActionEnd.NaturalAction.atUnit
+#print axioms ActionEnd.NaturalAction.atUnit_one
+#print axioms ActionEnd.NaturalAction.scalar_of_below
+#print axioms ActionEnd.NaturalAction.invertible_of_scalar
+#print axioms ActionEnd.NaturalAction.exists_scalar
+#print axioms CentralEnd.canonicalOperations
+#print axioms CentralEnd.canonicalOperations_unit
+#print axioms CentralEnd.canonical_evaluation
+#print axioms CentralEnd.canonical_detects
+#print axioms CentralEnd.canonical_interpolates
+#print axioms CentralEnd.canonical_character
+#print axioms CentralEnd.scalar_of_trivial_lift
+#print axioms EpiDescent.extend
+#print axioms EpiDescent.hom_ext
+#print axioms EpiDescent.extendIso
+#print axioms CentralEnd.Inner.cross
+#print axioms CentralEnd.Inner.central
+#print axioms CentralEnd.Inner.cross_unit
+#print axioms CentralEnd.Inner.cross_tensor
+#print axioms CentralEnd.Inner.comp
+#print axioms CentralEnd.Inner.whisker
+#print axioms CentralEnd.Inner.factor
+#print axioms CentralEnd.Inner.all_maps
+#print axioms CentralEnd.Inner.pair_natural
+#print axioms CentralEnd.Inner.exists_crossing
+#print axioms CentralEnd.Inner.inner_of_trivial_lift

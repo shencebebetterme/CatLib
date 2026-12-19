@@ -16,6 +16,7 @@ public import CatLib.TensorCategory.Center.TranslationRealization
 public import CatLib.TensorCategory.Center.InductionRealization
 public import CatLib.TensorCategory.Center.InductionInjectivity
 public import CatLib.TensorCategory.Center.PicardClasses
+public import CatLib.TensorCategory.Center.InnerDescent
 
 /-! # The Picard crossed module of a braided tensor category
 
@@ -268,3 +269,33 @@ open CatLib PointedPicard
 #check CatLib.PicardClasses.boundary
 #check CatLib.PicardClasses.boundaryEquiv
 #check CatLib.PicardClasses.boundaryEquiv_apply
+
+-- The kernel of induction on tensor equivalences.
+#check TensorFunctor.induced_of_universal_fac
+#check TensorFunctor.induced_of_square_fac
+#check ActionEnd.NaturalAction.atUnit
+#check ActionEnd.NaturalAction.atUnit_one
+#check ActionEnd.NaturalAction.scalar_of_below
+#check ActionEnd.NaturalAction.invertible_of_scalar
+#check ActionEnd.NaturalAction.exists_scalar
+#check CentralEnd.canonicalOperations
+#check CentralEnd.canonicalOperations_unit
+#check CentralEnd.canonical_evaluation
+#check CentralEnd.canonical_detects
+#check CentralEnd.canonical_interpolates
+#check CentralEnd.canonical_character
+#check CentralEnd.scalar_of_trivial_lift
+#check EpiDescent.extend
+#check EpiDescent.hom_ext
+#check EpiDescent.extendIso
+#check CentralEnd.Inner.cross
+#check CentralEnd.Inner.central
+#check CentralEnd.Inner.cross_unit
+#check CentralEnd.Inner.cross_tensor
+#check CentralEnd.Inner.comp
+#check CentralEnd.Inner.whisker
+#check CentralEnd.Inner.factor
+#check CentralEnd.Inner.all_maps
+#check CentralEnd.Inner.pair_natural
+#check CentralEnd.Inner.exists_crossing
+#check CentralEnd.Inner.inner_of_trivial_lift

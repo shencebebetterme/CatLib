@@ -26,11 +26,11 @@ variable {C B D : Type*} [Category* C] [Category* B] [Category* D]
 
 /-- Recognize the induced algebra by a universal arrow compatible with
 multiplication. The unit is forced by invertibility. -/
-theorem induced_of_universal (A : Mon C) (p : F.obj A.X ⟶ 𝟙_ D)
+theorem induced_of_universal_fac (A : Mon C) (p : F.obj A.X ⟶ 𝟙_ D)
     (h : ∀ T : C, Function.Bijective (fun g : T ⟶ A.X => F.map g ≫ p))
     (m : Functor.LaxMonoidal.μ F A.X A.X ≫ F.map μ[A.X] ≫ p =
       (p ⊗ₘ p) ≫ (λ_ (𝟙_ D)).hom) :
-    Nonempty (A ≅ inducedUnitAlgebra a) := by
+    ∃ i : A ≅ inducedUnitAlgebra a, F.map i.hom.hom ≫ a.counit.app (𝟙_ D) = p := by
   let t := a.homEquiv _ _ p
   let q := a.counit.app (𝟙_ D)
   have eq : F.map t ≫ q = p := (a.homEquiv _ _).symm_apply_apply p
@@ -55,21 +55,29 @@ theorem induced_of_universal (A : Mon C) (p : F.obj A.X ⟶ 𝟙_ D)
     erw [inducedUnit_mul_counit a,tensorHom_comp_tensorHom_assoc,eq]
   let : IsMonHom (M := A.X) (N := B.X) (asIso t).hom :=
     isMonHom_of_iso_mul (A := A.X) (B := B.X) (asIso t) l
-  exact ⟨Mon.mkIso' (M := A.X) (N := B.X) (asIso t)⟩
+  exact ⟨Mon.mkIso' (M := A.X) (N := B.X) (asIso t),eq⟩
 
+theorem induced_of_universal (A : Mon C) (p : F.obj A.X ⟶ 𝟙_ D)
+    (h : ∀ T : C, Function.Bijective (fun g : T ⟶ A.X => F.map g ≫ p))
+    (m : Functor.LaxMonoidal.μ F A.X A.X ≫ F.map μ[A.X] ≫ p =
+      (p ⊗ₘ p) ≫ (λ_ (𝟙_ D)).hom) :
+    Nonempty (A ≅ inducedUnitAlgebra a) := by
+  obtain ⟨i,_⟩ := induced_of_universal_fac a A p h m
+  exact ⟨i⟩
 
 variable {G : C ⥤ B} [G.Monoidal] {R : B ⥤ C} (b : G ⊣ R)
     (K : B ⥤ D) [K.Monoidal] [K.Full] [K.Faithful]
 
 /-- A fully faithful change of target in a tensor square leaves the
 algebra induced from the unit unchanged. -/
-theorem induced_of_square (s : MonoidallyIsomorphic F (G ⋙ K)) :
-    Nonempty (inducedUnitAlgebra b ≅ inducedUnitAlgebra a) := by
-  obtain ⟨w,hw⟩ := s
+theorem induced_of_square_fac (w : F ≅ G ⋙ K) [w.hom.IsMonoidal] :
+    ∃ i : inducedUnitAlgebra b ≅ inducedUnitAlgebra a,
+      F.map i.hom.hom ≫ a.counit.app (𝟙_ D) =
+        w.hom.app (inducedUnitAlgebra b).X ≫ K.map (b.counit.app (𝟙_ B)) ≫ Functor.OplaxMonoidal.η K := by
   let A := inducedUnitAlgebra b
   let q := b.counit.app (𝟙_ B)
   let p := w.hom.app A.X ≫ K.map q ≫ Functor.OplaxMonoidal.η K
-  apply induced_of_universal a A p
+  apply induced_of_universal_fac a A p
   · intro T
     let e := (b.homEquiv T (𝟙_ B)).symm.trans <|
       (Functor.FullyFaithful.ofFullyFaithful K).homEquiv.trans <|
@@ -91,5 +99,11 @@ theorem induced_of_square (s : MonoidallyIsomorphic F (G ⋙ K)) :
     simp only [comp_μ,Functor.comp_map,assoc]
     erw [← K.map_comp_assoc,← K.map_comp_assoc,assoc,inducedUnit_mul_counit b,K.map_comp,assoc,
       ← μ_natural_assoc,t, tensorHom_comp_tensorHom_assoc,tensorHom_comp_tensorHom_assoc,assoc]
+
+theorem induced_of_square (s : MonoidallyIsomorphic F (G ⋙ K)) :
+    Nonempty (inducedUnitAlgebra b ≅ inducedUnitAlgebra a) := by
+  obtain ⟨w,hw⟩ := s
+  obtain ⟨i,_⟩ := induced_of_square_fac a b K w
+  exact ⟨i⟩
 
 end CatLib.TensorFunctor
