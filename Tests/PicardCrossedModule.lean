@@ -16,6 +16,7 @@ import CatLib.TensorCategory.Center.InductionInjectivity
 import CatLib.TensorCategory.Center.PicardClasses
 import CatLib.TensorCategory.Center.InnerDescent
 import CatLib.TensorCategory.Center.BrauerPicard
+import CatLib.TensorCategory.Center.PositiveActionOnClasses
 
 /-! # Picard crossed modules -/
 
@@ -340,3 +341,43 @@ open CatLib PointedPicard
 #print axioms CatLib.MoritaClasses.ofModule
 #print axioms CatLib.MoritaClasses.brauerPicard_mk
 #print axioms CatLib.MoritaClasses.mul_of_product
+
+-- Positive right translations in Theorem 4.3 and Corollaries 4.6 and 4.8.
+#print axioms CatLib.PositiveAction.reverseBoth
+#print axioms CatLib.PositiveAction.sectionRight
+#print axioms CatLib.PositiveAction.sectionRight_equivalence
+#print axioms CatLib.PositiveAction.section_ext
+#print axioms CatLib.PositiveAction.selected_square
+#print axioms CatLib.PositiveAction.positive_iff
+#print axioms CatLib.PositiveAction.dual
+#print axioms CatLib.PositiveAction.dual_positive
+#print axioms CatLib.PositiveAction.dual_fixes
+#print axioms CatLib.PositiveAction.positive_invertible
+#print axioms CatLib.PositiveAction.compare_right
+#print axioms CatLib.PositiveAction.bimodule_of_left
+#print axioms CatLib.PositiveAction.compare_sections
+#print axioms CatLib.PositiveAction.inverse_comparison
+#print axioms CatLib.PositiveAction.boundary_eq
+#print axioms CatLib.PositiveAction.class_boundary_eq
+#print axioms CatLib.PicardModule.positiveTest
+#print axioms CatLib.PicardModule.morita
+#print axioms CatLib.PicardModule.positive
+#print axioms CatLib.PicardModule.positiveSymmetry
+#print axioms CatLib.PicardModule.positiveSymmetry_eq_iff
+#print axioms CatLib.PicardModule.positiveSymmetry_surjective
+#print axioms CatLib.PicardClasses.positiveEquiv
+#print axioms CatLib.PicardClasses.group
+#print axioms CatLib.PicardClasses.positiveIso
+#print axioms CatLib.PicardClasses.inclusion
+#print axioms CatLib.PicardClasses.inclusion_mk
+#print axioms CatLib.PicardClasses.inclusion_injective
+#print axioms CatLib.PicardClasses.inclusion_range
+#print axioms CatLib.PicardClasses.mul_of_product
+#print axioms CatLib.PicardClasses.positiveBoundary
+#print axioms CatLib.PicardClasses.positiveBoundaryIso
+#print axioms CatLib.PicardClasses.positiveBoundaryIso_apply
+#print axioms CatLib.PicardClasses.positiveAction
+#print axioms CatLib.PicardClasses.positiveAction_apply
+#print axioms CatLib.PicardClasses.positive_equivariant
+#print axioms CatLib.PicardClasses.peiffer_of_commute
+#print axioms CatLib.PicardClasses.factorizableModule

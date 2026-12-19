@@ -18,6 +18,7 @@ public import CatLib.TensorCategory.Center.InductionInjectivity
 public import CatLib.TensorCategory.Center.PicardClasses
 public import CatLib.TensorCategory.Center.InnerDescent
 public import CatLib.TensorCategory.Center.BrauerPicard
+public import CatLib.TensorCategory.Center.PositiveActionOnClasses
 
 /-! # The Picard crossed module of a braided tensor category
 
@@ -345,3 +346,43 @@ open CatLib PointedPicard
 #check CatLib.MoritaClasses.ofModule
 #check CatLib.MoritaClasses.brauerPicard_mk
 #check CatLib.MoritaClasses.mul_of_product
+
+-- Positive right translations in Theorem 4.3 and Corollaries 4.6 and 4.8.
+#check CatLib.PositiveAction.reverseBoth
+#check CatLib.PositiveAction.sectionRight
+#check CatLib.PositiveAction.sectionRight_equivalence
+#check CatLib.PositiveAction.section_ext
+#check CatLib.PositiveAction.selected_square
+#check CatLib.PositiveAction.positive_iff
+#check CatLib.PositiveAction.dual
+#check CatLib.PositiveAction.dual_positive
+#check CatLib.PositiveAction.dual_fixes
+#check CatLib.PositiveAction.positive_invertible
+#check CatLib.PositiveAction.compare_right
+#check CatLib.PositiveAction.bimodule_of_left
+#check CatLib.PositiveAction.compare_sections
+#check CatLib.PositiveAction.inverse_comparison
+#check CatLib.PositiveAction.boundary_eq
+#check CatLib.PositiveAction.class_boundary_eq
+#check CatLib.PicardModule.positiveTest
+#check CatLib.PicardModule.morita
+#check CatLib.PicardModule.positive
+#check CatLib.PicardModule.positiveSymmetry
+#check CatLib.PicardModule.positiveSymmetry_eq_iff
+#check CatLib.PicardModule.positiveSymmetry_surjective
+#check CatLib.PicardClasses.positiveEquiv
+#check CatLib.PicardClasses.group
+#check CatLib.PicardClasses.positiveIso
+#check CatLib.PicardClasses.inclusion
+#check CatLib.PicardClasses.inclusion_mk
+#check CatLib.PicardClasses.inclusion_injective
+#check CatLib.PicardClasses.inclusion_range
+#check CatLib.PicardClasses.mul_of_product
+#check CatLib.PicardClasses.positiveBoundary
+#check CatLib.PicardClasses.positiveBoundaryIso
+#check CatLib.PicardClasses.positiveBoundaryIso_apply
+#check CatLib.PicardClasses.positiveAction
+#check CatLib.PicardClasses.positiveAction_apply
+#check CatLib.PicardClasses.positive_equivariant
+#check CatLib.PicardClasses.peiffer_of_commute
+#check CatLib.PicardClasses.factorizableModule
