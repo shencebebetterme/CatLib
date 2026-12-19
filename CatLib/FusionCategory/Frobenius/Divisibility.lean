@@ -190,6 +190,10 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   actors generating the entire dimension field at every positive stage.
   On short orbits the vacuum units alone suffice. See
   `Tower.OrbitDegree.detector_transitive` and `Tower.OrbitDegree.of_sparse_vacua`.
+  Every simple of golden FP dimension preserves integral ratios without
+  a pivot. Above the field of unit actors a moving vacuum has FP dimension
+  strictly greater than 31/10. The same bound holds for the automorphism
+  witnessing a deficient surviving span by `Tower.OrbitDegree.large_at_place`.
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections

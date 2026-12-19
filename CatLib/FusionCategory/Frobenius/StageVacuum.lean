@@ -54,7 +54,9 @@ def Vacuum (S : ClosedSimpleClasses ℂ C) (p : PivotalStructure C) (σ : A)
   let := SimpleClass.fintype ℂ S.Category
   let q := p.restrict S.property.ι
   HasTransferCharacter q u.rep (σ.toRingEquiv.toRingHom.comp (pivotalCharacter q)) ∧
-    IsUnit (GrothendieckRing.of u.rep)
+    IsUnit (GrothendieckRing.of u.rep) ∧
+    ∀ χ : GrothendieckRing S.Category →+* ℂ,
+      χ (GrothendieckRing.of u.rep.1) = dualCodegree χ / σ (dualCodegree χ)
 
 theorem stage_vacuum (p : PivotalStructure C) (hs : p.IsSpherical)
     (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep) (n : ℕ) (σ : A) :
@@ -68,7 +70,7 @@ theorem stage_vacuum (p : PivotalStructure C) (hs : p.IsSpherical)
   let q := p.restrict S.property.ι
   have sphere : q.IsSpherical := hs.restrict S.property.ι
   obtain ⟨u,tr,unit,col⟩ := exists_galois_dualCodegree_unit q sphere σ.toRingEquiv
-  refine ⟨u.1,⟨tr,unit⟩,?_⟩
+  refine ⟨u.1,⟨tr,unit,col⟩,?_⟩
   have cd : dualCodegree (pivotalCharacter q) = weight C n (e₀) := by
     rw [← stage_dimension S n (stageCat_mem n),S.categoricalDim_eq_intrinsic (simpleDoubleDualIso ℂ),
       intrinsic_eq_spherical _ q sphere]

@@ -5,7 +5,7 @@ Created: 2026-12-19 08:01:16 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Frobenius.CentralGenerators
+public import CatLib.FusionCategory.Frobenius.VacuumMotion
 
 /-! # Branching of the restrictions of central units on short orbits -/
 @[expose] public section
@@ -96,23 +96,56 @@ theorem vacuum_edge (p : PivotalStructure C) (hs : p.IsSpherical)
   obtain ⟨a,ha,occ⟩ := detector_transitive p hs short hy
   exact out ((preserves_generated sub base ha x ((piece_eq_iff ..).mp rfl) y occ).mpr hit)
 
+
+def LargeVacuumActor (p : PivotalStructure C) (n : ℕ) (a : I) : Prop :=
+  a ∈ T n ∧ ∃ (σ : A) (u : SimpleClass (Center (stageCat C n).Category)),
+    Vacuum (stageCat C n) p σ u ∧ localRow (stageCat C n) u a ≠ 0 ∧ σ (d a) ≠ d a ∧
+      31/10 < ‖(F) / σ (F)‖
+
+theorem VacuumActor.large (p : PivotalStructure C) (hs : p.IsSpherical)
+    (scalar : ScalarTest s V l b) (actor : VacuumActor p (n+1) a)
+    (edge : ∃ i ∈ piece C (n+1) x, i ∉ V ∧ ∃ j ∈ piece C (n+1) x, j ∈ V ∧
+      ((B).Occurs a i j ∨ (B).Occurs ((B).dual a) i j)) :
+    LargeVacuumActor p (n+1) a := by
+  obtain ⟨ha,σ,u,vac,nz,mv⟩ := actor
+  refine ⟨ha,σ,u,vac,nz,mv,?_⟩
+  by_contra! small
+  have other : σ (F) ≠ (F) := by
+    intro eq
+    have fixed : K (n+1) ≤ fixedBy σ := by
+      rw [field_eq_global p hs n]
+      exact adjoin_simple_le_iff.mpr eq
+    exact mv (fixed ((field_mem (closed_stage (B) _)).mpr (member ha)))
+  have ne : (e₀) ≠ a := by
+    rintro rfl
+    exact mv (by rw [simpleDimension_unit,map_one])
+  have mem : (unitStage (n+1) x).mem a :=
+    unitStage_iff.mpr ⟨ha,golden_safe (vac.golden other small nz ne) _⟩
+  obtain ⟨i,hi,out,j,_,hit,occ⟩ := edge
+  apply out
+  apply (scalar_support scalar hi (z := j) ?_).mp hit
+  rcases occ with o|o
+  · exact ⟨a,mem,o⟩
+  exact ⟨_,(unitStage _ _).dual a mem,o⟩
+
 def Branch (p : PivotalStructure C) (n : ℕ) (x : I) (V : Set I) (l : ℕ) : Prop :=
-  ∃ a, VacuumActor p n a ∧ ∃ c ∈ ({a,(B).dual a} : Set I),
+  ∃ a, LargeVacuumActor p n a ∧ ∃ c ∈ ({a,(B).dual a} : Set I),
     ∃ i ∈ piece C n x, i ∉ V ∧ ∃ j ∈ piece C n x, j ∈ V ∧ (B).Occurs c i j ∧
       ((l : ℤ) ∣ PrimeOrbit.product c i j ∨ ∃ k ∈ V, k ≠ j ∧ (B).Occurs c i k)
 
 theorem vacuum_branch (p : PivotalStructure C) (hs : p.IsSpherical)
-    (test : PrimeOrbit.Test V l) (out : x ∉ V)
+    (scalar : ScalarTest s V l b) (test : PrimeOrbit.Test V l) (out : x ∉ V)
     (short : (O (n+1) x).card < 2 * finrank ℚ (orbitSpan (n+1) x)) :
     Branch p (n+1) x V l := by
   obtain ⟨y,hy,hit,_⟩ := test.meets n x
   obtain ⟨a,ha,i,hi,miss,j,hj,vis,occ⟩ := vacuum_edge p hs short out hy hit
+  have large := VacuumActor.large (x := x) p hs scalar ha ⟨i,hi,miss,j,hj,vis,occ⟩
   have alt : ∃ c ∈ ({a,(B).dual a} : Set I), (B).Occurs c i j := by
     rcases occ with h|h
     · exact ⟨a,Or.inl rfl,h⟩
     exact ⟨_,Or.inr rfl,h⟩
   obtain ⟨c,hc,e⟩ := alt
-  refine ⟨a,ha,c,hc,i,hi,miss,j,hj,vis,e,or_iff_not_imp_right.mpr ?_⟩
+  refine ⟨a,large,c,hc,i,hi,miss,j,hj,vis,e,or_iff_not_imp_right.mpr ?_⟩
   intro no
   apply test.coefficient (PrimeOrbit.missing_product miss c) vis
   intro k hk ne

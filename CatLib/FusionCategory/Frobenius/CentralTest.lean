@@ -6,6 +6,7 @@ Created: 2026-12-19 08:02:02 +08:00
 module
 
 public import CatLib.FusionCategory.Frobenius.VacuumBranch
+public import CatLib.FusionCategory.Frobenius.VacuumExclusion
 
 /-! # Simultaneous categorical and relative tests at all positive stages -/
 @[expose] public section
@@ -80,6 +81,10 @@ def CentralTest (p : PivotalStructure C) (x : I) (V : Set I) (l : ℕ) : Prop :=
       l ^ (finrank ℚ (K n) / finrank ℚ H * 2) ∣ blockSize n x ∧
       ∀ y, StableOn n y V H → space (piece C n y ∩ V) = orbitSpan n y ∧
         (y ∉ V → finrank ℚ (orbitSpan n y) + degree (unitActors n y) ≤ (O n y).card)) ∧
+    (∀ n y, space (piece C (n+1) y ∩ V) ≠ orbitSpan (n+1) y →
+      ∃ σ : A, stableField (n+1) y V ≤ fixedBy σ ∧
+        contraction P (K (n+1)) ≠ P.comap (conjugateEmbedding (K (n+1)) σ) ∧
+        31/10 < ‖(F) / σ (F)‖ ∧ CentralMotion p σ) ∧
     ∀ n y W, V ⊆ W → space (piece C (n+1) y ∩ W) ≠ orbitSpan (n+1) y →
       ∃ σ : A, stableField (n+1) y W ≤ fixedBy σ ∧
         contraction P (K (n+1)) ≠ P.comap (conjugateEmbedding (K (n+1)) σ) ∧ CentralMotion p σ
@@ -88,8 +93,9 @@ theorem central_test (p : PivotalStructure C) (hs : p.IsSpherical)
     (test : ScalarTest s V l b) (t : PrimeOrbit.Test V l) (sub : V ⊆ bad C x) :
     CentralTest p x V l := by
   obtain ⟨P,place⟩ : ∃ P, AtPlace s b l P := common_prime test t.prime
-  refine ⟨block_square test t.prime sub,fun _ _ out => vacuum_branch p hs t out,
-    P,place.1,place.2.1,?_,fun _ _ _ incl => detects_split p hs test place incl⟩
+  refine ⟨block_square test t.prime sub,fun _ _ out => vacuum_branch p hs test t out,
+    P,place.1,place.2.1,?_,fun _ _ => large_at_place p hs test place,
+    fun _ _ _ incl => detects_split p hs test place incl⟩
   intro n H le stay
   refine ⟨relative_block test place t.prime le stay sub,fun y stable => ?_⟩
   have eq := relative_span test place le stable stay

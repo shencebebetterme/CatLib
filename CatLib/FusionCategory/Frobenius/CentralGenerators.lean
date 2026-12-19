@@ -82,19 +82,20 @@ theorem detector_degree (p : PivotalStructure C) (hs : p.IsSpherical) (n : ℕ) 
   exact congrArg (fun E : IntermediateField ℚ ℂ => finrank ℚ E)
     (le_antisymm (field_le (detector_sub p _)) ((detectors_generate p hs n).ge.trans (field_le le)))
 
-theorem detector_transitive (p : PivotalStructure C) (hs : p.IsSpherical)
+theorem field_transitive (p : PivotalStructure C) (hs : p.IsSpherical)
+    (S : ClosedSimpleClasses ℂ C) (sub : {a | S.mem a} ⊆ T (n+1))
+    (degree_eq : ∀ y, degree (orbit (B) S.mem y) = finrank ℚ (K (n+1)))
     (short : (O (n+1) x).card < 2 * finrank ℚ (orbitSpan (n+1) x)) :
-    piece C (n+1) x ⊆ orbit (B) (detectorCat p (n+1)).mem x := by
-  let S := detectorCat p (n+1)
+    piece C (n+1) x ⊆ orbit (B) S.mem x := by
   let U := fun i : I => univ.filter (· ∈ orbit (B) S.mem i)
   have cl := closed_labels S
   have lower (i : I) : finrank ℚ (K (n+1)) ≤ (U i).card :=
-    (detector_degree p hs n i).symm.le.trans (degree_le _)
+    (degree_eq i).symm.le.trans (degree_le _)
   have inc (i : I) (hi : i ∈ piece C (n+1) x) : U i ⊆ O (n+1) x := by
     intro j hj
     obtain ⟨a,ha,occ⟩ := (mem_filter.mp hj).2
     exact mem_filter.mpr ⟨mem_univ _,trans (B) (closed_stage (B) _) hi
-      ⟨a,detector_sub p _ ha,occ⟩⟩
+      ⟨a,sub ha,occ⟩⟩
   intro y hy
   by_contra out
   have dis : Disjoint (U x) (U y) := by
@@ -106,6 +107,10 @@ theorem detector_transitive (p : PivotalStructure C) (hs : p.IsSpherical)
   rw [stage_eq p hs,← field_degree (closed_stage (B) _),two_mul] at short
   exact short.not_ge ((Nat.add_le_add (lower x) (lower y)).trans upper)
 
+theorem detector_transitive (p : PivotalStructure C) (hs : p.IsSpherical)
+    (short : (O (n+1) x).card < 2 * finrank ℚ (orbitSpan (n+1) x)) :
+    piece C (n+1) x ⊆ orbit (B) (detectorCat p (n+1)).mem x :=
+  field_transitive p hs _ (detector_sub p _) (detector_degree p hs n) short
 
 /-- On a short orbit it suffices to control the non-fixed constituents
 of the restrictions of central Galois units. -/
