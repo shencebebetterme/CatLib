@@ -18,6 +18,7 @@ import CatLib.TensorCategory.RelativeSequence.DualTranslations
 import CatLib.TensorCategory.RelativeSequence.RegularDualOrbit
 import CatLib.TensorCategory.RelativeSequence.DualTransport
 import CatLib.TensorCategory.RelativeSequence.SliceExactness
+import CatLib.TensorCategory.RelativeSequence.NormalQuotient
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -251,3 +252,16 @@ open CatLib CatLib.RelativeSequence
 -- Surjectivity under naturality in the module variable alone.
 #print axioms surjective_of_translates
 #print axioms surjective_of_slice
+
+-- Definition 3.1(ii) and Lemma 3.3(ii)–(iii).
+#print axioms CatLib.RelativeSequence.unit_factor
+#print axioms CatLib.RelativeSequence.unit_epi
+#print axioms CatLib.RelativeSequence.slice_right_adjoint
+#print axioms CatLib.RelativeSequence.largest_of_components
+#print axioms CatLib.RelativeSequence.exists_largest
+#print axioms CatLib.RelativeSequence.onSlice_iff
+#print axioms CatLib.RelativeSequence.largest_iff_components
+#print axioms CatLib.RelativeSequence.normal_iff_largest
+#print axioms CatLib.RelativeSequence.image_of_projective_factors
+#print axioms CatLib.RelativeSequence.closed_of_projectives
+#print axioms CatLib.RelativeSequence.Extends.normal_iff_projectives
