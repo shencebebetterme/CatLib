@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.NearIntegral.Adjoint
 public import CatLib.FusionCategory.NearIntegral.Group
 public import CatLib.FusionRing.NearIntegral.Ising
 public import CatLib.FusionCategory.NearIntegral.PointedCommutativity
+public import CatLib.FusionCategory.NearIntegral.CommutativityCriterion
 
 /-! # Near-integral fusion
 
@@ -139,3 +140,16 @@ open CatLib
 #check IsNearIntegralAt.exceptional_commutes
 #check IsNearIntegralAt.pointed_commutes
 #check IsNearIntegralAt.commutative_of_pointed_complement
+
+-- Proposition 4.4 and the equality condition in the general case.
+#check CatLib.InducedUnit.faithful_transfer
+#check CatLib.InducedUnit.commutative_iff_end
+#check CatLib.InducedUnit.commutative_iff_multiplicity_free
+#check CatLib.InducedUnit.transfer_fixed
+#check CatLib.InducedUnit.multiplicity_of_transfer
+#check CatLib.IsNearIntegralAt.galois_restriction
+#check CatLib.IsNearIntegralAt.pivotal_eigenline
+#check CatLib.IsNearIntegralAt.repeated_contains
+#check CatLib.IsNearIntegralAt.weighted_count
+#check CatLib.IsNearIntegralAt.support_count_le
+#check CatLib.IsNearIntegralAt.support_count_eq_iff

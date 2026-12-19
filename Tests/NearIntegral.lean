@@ -7,6 +7,7 @@ import CatLib.FusionCategory.NearIntegral.Adjoint
 import CatLib.FusionCategory.NearIntegral.Group
 import CatLib.FusionRing.NearIntegral.Ising
 import CatLib.FusionCategory.NearIntegral.PointedCommutativity
+import CatLib.FusionCategory.NearIntegral.CommutativityCriterion
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -142,3 +143,16 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.exceptional_commutes
 #print axioms IsNearIntegralAt.pointed_commutes
 #print axioms IsNearIntegralAt.commutative_of_pointed_complement
+
+-- Proposition 4.4 and the equality condition in the general case.
+#print axioms CatLib.InducedUnit.faithful_transfer
+#print axioms CatLib.InducedUnit.commutative_iff_end
+#print axioms CatLib.InducedUnit.commutative_iff_multiplicity_free
+#print axioms CatLib.InducedUnit.transfer_fixed
+#print axioms CatLib.InducedUnit.multiplicity_of_transfer
+#print axioms CatLib.IsNearIntegralAt.galois_restriction
+#print axioms CatLib.IsNearIntegralAt.pivotal_eigenline
+#print axioms CatLib.IsNearIntegralAt.repeated_contains
+#print axioms CatLib.IsNearIntegralAt.weighted_count
+#print axioms CatLib.IsNearIntegralAt.support_count_le
+#print axioms CatLib.IsNearIntegralAt.support_count_eq_iff

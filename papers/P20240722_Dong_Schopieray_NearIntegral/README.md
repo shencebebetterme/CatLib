@@ -35,6 +35,17 @@ For an irrational global FP dimension, [`commutative_of_pointed_complement`](../
 2. The multiplicity of the unit gives a one-dimensional [character](../../CatLib/FusionCategory/Center/CharacterDescent.lean). Its [codegree](../../CatLib/FusionCategory/NearIntegral/PointedCodegree.lean) is N + χ(ρ)². Either χ(ρ) vanishes or it is one of the two quadratic roots. Comparing the spherical dimension of B and its conjugate bounds the number of ordinary summands by two.
 3. The two summands are already accounted for. Hence the class of F(B) is 1 + g + mρ. The half-braiding makes this class central. The exceptional class commutes with all simples by the fusion rules, so g is central.
 
+### Proposition 4.4 for an arbitrary complement
+
+Let B range over the distinct simple summands of I(1), let v(B) be their multiplicities there and let n(B) count copies of ρ in F(B). The [induction criterion](../../CatLib/FusionCategory/NearIntegral/CommutativityCriterion.lean) gives
+
+* ∑ v(B)n(B) = κ and ∑ n(B) ≤ κ for every near-integral category over ℂ.
+* If the global FP dimension is irrational, ∑ n(B) = κ exactly when the Grothendieck ring is commutative.
+
+The difficult direction requires ruling out v(B) > 1 with n(B) = 0. The [Galois conjugate](../../CatLib/FusionCategory/NearIntegral/GaloisRestriction.lean) of the pivotal constituent restricts to 1 + mρ with m nonzero. If n(B) = 0 then the underlying dimension of B is an integer. The [transfer calculation](../../CatLib/FusionCategory/Center/FixedTransfer.lean) gives a scalar action of 1 + mρ on the multiplicity space of B. The fusion rules then force the [pivotal character](../../CatLib/FusionCategory/NearIntegral/InducedMultiplicity.lean) on this space and v(B) = 1.
+
+The last step uses a [general criterion](../../CatLib/FusionCategory/Center/MultiplicityFree.lean) for pivotal fusion categories over ℂ. The Grothendieck ring is commutative exactly when I(1) is multiplicity-free.
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.
