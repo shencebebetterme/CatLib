@@ -2,6 +2,16 @@
 
 Alexei Davydov and Dmitri Nikshych · [preprint](https://arxiv.org/abs/1202.0061v1) · [Lean reader](Main.lean) · [axiom checks](../../Tests/PicardCrossedModule.lean)
 
+## Realizing a prescribed equivalence of centers
+
+[Theorem 4.1](https://arxiv.org/pdf/1202.0061v1#page=16), realization direction. [`CentralEnd.realize_translation`](../../CatLib/TensorCategory/Center/TranslationRealization.lean) works for finite tensor categories C and B over an algebraically closed field. Given a linear braided equivalence E from Z(C) to Z(B), it constructs a finite exact indecomposable C-module M and a tensor equivalence from the tensor reverse of B to the module dual. This gives M its right B-action. For every central object Z, the proof identifies Z acting on the left with E(Z) acting on the right. It checks naturality in both inputs, both module equations and the tensor equation.
+
+* [Canonical descent](../../CatLib/TensorCategory/Center/CanonicalDescent.lean) starts from an embedding of the transported canonical algebra into the canonical algebra. Equality of FP dimensions gives an algebra isomorphism. [Free induction](../../CatLib/TensorCategory/Center/FiniteInduction.lean) identifies the underlying functor and [uniqueness of braided lifts](../../CatLib/TensorCategory/Center/FiniteBraidedLift.lean) recovers the prescribed equivalence using epimorphic covers.
+* [The exact module](../../CatLib/TensorCategory/Center/PrescribedMorita.lean) comes from a simple quotient of the underlying algebra. Its full center gives the required embedding. This uses the finite Morita criterion with a specified comparison throughout.
+* [Reversal of tensor order](../../CatLib/CategoryTheory/Monoidal/CenterOppositeTransport.lean) transports the half-braidings and tensorators across the equivalence. The [comparison of center actions](../../CatLib/TensorCategory/Center/MoritaTransport.lean) then gives the [coherent translations](../../CatLib/TensorCategory/Center/MoritaComparison.lean) on M.
+
+Here invertibility is expressed by the equivalence with the module dual. This result does not build the two inverse relative products or prove uniqueness of the bimodule class.
+
 ## Restriction and conjugation
 
 [NegativeRestriction](../../CatLib/FusionCategory/Center/NegativeRestriction.lean) and [RestrictionHom](../../CatLib/FusionCategory/Center/RestrictionHom.lean) construct the homomorphism $Σ$ in (57) for linear braided monoidal categories. A symmetry that is tensor-trivializable on the positive section preserves the negative section because the two centralize one another. Its restriction is uniquely determined up to monoidal natural isomorphism. The kernel consists of the classes trivializable on both sections. Every element of the image is tensor-trivializable on the Müger center.
@@ -76,4 +86,4 @@ Here $C$ is a balanced braided fusion category over an algebraically closed fiel
 
 [ExchangeSquare](../../CatLib/FusionCategory/Center/ExchangeSquare.lean) proves $E^2 ≅ 1$ monoidally. [OneSidedMultiplication](../../CatLib/FusionCategory/Morita/OneSidedMultiplication.lean) and [OneSidedClasses](../../CatLib/FusionCategory/Morita/OneSidedClasses.lean) give closure, independence of representatives, the regular unit and the product law for any relative product $P ≃ M ⊠_C N$ of invertible bimodules. In the left-to-right convention these identities read $H_P = H_N H_M$ and $Σ(H_P) = Σ(H_N) Σ(H_M)$. The order follows the direction of transport.
 
-The product theorem assumes a relative product and invertible bimodule representatives. Constructing these for every pair of module classes passing the induction test, proving the general Brauer–Picard isomorphism and extending the crossed module identities to all finite braided tensor categories remain open.
+The product theorem assumes a relative product and invertible bimodule representatives. Constructing these for every pair of module classes passing the induction test, proving injectivity and the full group law in Theorem 4.1 and extending the crossed module identities to all finite braided tensor categories remain open.

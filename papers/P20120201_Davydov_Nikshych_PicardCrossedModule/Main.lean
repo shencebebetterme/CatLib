@@ -12,6 +12,7 @@ public import CatLib.GroupTheory.SymmetricPicard
 public import CatLib.Models.GradedVec.Twist.PointedCrossedModule
 public import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.BoundaryUniqueness
 public import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.Cokernel
+public import CatLib.TensorCategory.Center.TranslationRealization
 
 /-! # The Picard crossed module of a braided tensor category
 
@@ -211,3 +212,20 @@ open CatLib PointedPicard
 #check InvertibleBimoduleClass.IsProduct.stabilizer
 #check InvertibleBimoduleClass.IsProduct.boundary
 #check InvertibleBimoduleClass.stabilizer_regular
+
+-- Theorem 4.1. Surjectivity in the exact module presentation.
+#check FusionCenter.induction_forget
+#check FusionCenter.finite_induced_of_forget
+#check FusionCenter.descend_between
+#check FusionCenter.freeInduction_finite
+#check FusionCenter.opposite_crossing
+#check FusionCenter.opposite_comparison
+#check FusionCenter.opposite_tensor
+#check FusionCenter.opposite_transport
+#check CentralEnd.induced_of_canonical_embedding
+#check CentralEnd.Realized
+#check CentralEnd.realize_quotient
+#check CentralEnd.realize
+#check CentralEnd.recover_action
+#check MoritaDualEquivalence.translation_of_comparison
+#check CentralEnd.realize_translation
