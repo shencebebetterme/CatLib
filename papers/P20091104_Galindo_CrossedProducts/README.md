@@ -16,6 +16,8 @@ Choose an invertible $X_g$ in each degree. The functor $V ↦ V ⊗ X_g$ identif
 
 [Transport through a line](../../CatLib/FusionCategory/Grading/OuterTransport.lean) specifies the oplax comparison ψ by moving the two factors successively. [The pentagon on three lines and a final object](../../CatLib/FusionCategory/Grading/OuterPentagon.lean) gives the modification equation for ω when the last input is neutral and [diagram (3.1)](https://arxiv.org/pdf/0911.0881v3#page=9) when it is a line. The indices of the two branches are determined by the inputs. In the notation of the paper the two factors to which $σ_*$ is applied on the long branch are $U_{τ,ρ}$ and $U_{τρ,μ}$. The inner factor on the short branch is $τ_*(U_{ρ,μ})$. The proof uses the [ordinary pentagon](../../CatLib/CategoryTheory/Monoidal/FactorPentagon.lean) and faithfulness of right translation.
 
+[The monoidal structure with tensorator ψ⁻¹](../../CatLib/FusionCategory/Grading/OuterMonoidal.lean) and [pseudonaturality of χ](../../CatLib/FusionCategory/Grading/OuterPseudonatural.lean) complete the verification of the reduced equations. [CrossedSystem.Coherent](../../CatLib/CategoryTheory/Monoidal/CrossedSystem.lean) states them entirely inside a monoidal category. [Frame.system_coherent](../../CatLib/FusionCategory/Grading/CoherentOuterAction.lean) proves §3.4 without requiring the line in degree one to be the tensor unit.
+
 The [category of pairs](../../CatLib/FusionCategory/Grading/CrossedCoordinates.lean) has product
 $$[V,g] ⊗ [W,h]=[(V ⊗ g_*(W)) ⊗ U(g,h),gh].$$
 The corresponding map is $(f ⊗ g_*(u)) ⊗ 1$. The associator is transported by the tensor comparisons, so the entire pentagon holds. Evaluation on finite sums gives a linear tensor equivalence.
@@ -36,4 +38,4 @@ For sufficiency, [a half-braiding on generators](../../CatLib/FusionCategory/Gra
 
 ## Scope
 
-The action data in the classification retain the homogeneous multiplication and associator, and the local equivalences use tensorators on all pairs. Identifying this presentation with the paper's reduced diagrams for coherent outer actions and assembling the specific 2-categorical biequivalence remain open.
+The action data in the classification retain the homogeneous multiplication and associator, and the local equivalences use tensorators on all pairs. Constructing a crossed product from the reduced data alone and assembling the specific 2-categorical biequivalence remain open.

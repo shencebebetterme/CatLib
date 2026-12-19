@@ -14,6 +14,7 @@ import CatLib.FusionCategory.Grading.CentralLineHexagons
 import CatLib.FusionCategory.Grading.GeneratorHalfBraiding
 import CatLib.FusionCategory.Grading.CentralBraidingCriterion
 import CatLib.FusionCategory.Grading.OuterPentagon
+import CatLib.FusionCategory.Grading.CoherentOuterAction
 
 /-! # Crossed product tensor categories
 
@@ -168,3 +169,16 @@ open CatLib CatLib.FusionGrading
 #print axioms Frame.Tail.pentagon
 #print axioms Frame.omega_modification
 #print axioms Frame.outer_pentagon
+
+-- All reduced outer-action equations for a choice of homogeneous lines.
+#print axioms FactorTransport.Intertwines.determined
+#print axioms FactorTransport.Intertwines.through_iff
+#print axioms FactorTransport.Intertwines.stack_across
+#print axioms Frame.outerCore
+#print axioms Frame.chi_natural
+#print axioms Frame.chi_tensor
+#print axioms Frame.chi_unit
+#print axioms CrossedSystem
+#print axioms CrossedSystem.Coherent
+#print axioms Frame.system
+#print axioms Frame.system_coherent
