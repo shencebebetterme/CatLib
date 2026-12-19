@@ -22,6 +22,7 @@ public import CatLib.FusionCategory.Grading.CrossedAssembly
 public import CatLib.FusionCategory.Grading.CrossedSystemMaps
 public import CatLib.FusionCategory.Grading.CrossedSystemMapCells
 public import CatLib.FusionCategory.Grading.CrossedSystemFrame
+public import CatLib.FusionCategory.Grading.CrossedBiequivalence
 
 /-! # Crossed product tensor categories
 
@@ -253,3 +254,10 @@ open CatLib CatLib.FusionGrading
 #check Frame.generatorMap
 #check Frame.generatorCell
 #check Frame.generatorEquivalence
+
+-- Biequivalence with maps on the completed products
+#check CrossedCategory.ofGraded
+#check OuterSystem.counit
+#check OuterSystem.onPairs
+#check OuterSystem.fromExtracted
+#check OuterSystem.biequivalence

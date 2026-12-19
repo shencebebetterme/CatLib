@@ -46,6 +46,10 @@ For two such functors, a [change of generators](../../CatLib/CategoryTheory/Mono
 
 For a source with a chosen frame, the generator description is also essentially surjective. [Postcomposition](../../CatLib/CategoryTheory/Monoidal/CrossedSystemPush.lean) transports the crossing and product through any tensor functor, preserving the comparison for pairs. [Frame.generatorEquivalence](../../CatLib/FusionCategory/Grading/CrossedSystemFrame.lean) gives the resulting equivalence with the groupoid of all graded tensor functors out of the original category. Its target can be any graded fusion category.
 
+## Bicategories
+
+[Strongly graded categories](../../CatLib/FusionCategory/Grading/CrossedBicategory.lean) form a bicategory with all graded linear tensor functors and monoidal natural isomorphisms. [OuterSystem.biequivalence](../../CatLib/FusionCategory/Grading/CrossedBiequivalence.lean) uses coherent outer actions as objects and graded functors on their completions as 1-cells. The comparison is strict in this presentation. Local equivalence is immediate by construction. Essential surjectivity follows from `Frame.recover`. The theorem `OuterSystem.onPairs` identifies each hom category with the presentation using only homogeneous pairs.
+
 ## Braidings
 
 [Theorem 5.4](../../CatLib/FusionCategory/Grading/CentralBraidingCriterion.lean) gives an equivalence `Frame.reducedClassification` using only equations (5.3)–(5.6). The group must be abelian. Fix a relative half-braiding of each $X_g$ with the neutral component. Such choices are automatic in the presence of an ambient braiding. Fix also the neutral braiding to be extended.
@@ -60,4 +64,4 @@ For sufficiency, [a half-braiding on generators](../../CatLib/FusionCategory/Gra
 
 ## Scope
 
-The action data in the classification retain the homogeneous multiplication and associator, and the local equivalences use tensorators on all pairs. For an arbitrary input system, identifying the generator description with all graded maps and assembling the 2-categorical biequivalence remain open.
+The action data in the classification retain the homogeneous multiplication and associator, and the local equivalences use tensorators on all pairs. In the bicategorical statement the maps are taken on the completed products. A local equivalence using only the generators of an arbitrary input system remains open.
