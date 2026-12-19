@@ -28,6 +28,7 @@ import CatLib.TensorCategory.RelativeSequence.TargetPairs
 import CatLib.TensorCategory.RelativeSequence.TargetExactness
 import CatLib.TensorCategory.Module.FreeRelativeProduct
 import CatLib.TensorCategory.RelativeSequence.FromKernel
+import CatLib.TensorCategory.RelativeSequence.GeneralBaseChange
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -488,3 +489,29 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RelativeSequence.kernelSlice
 #print axioms CatLib.RelativeSequence.kernelLinear
 #print axioms CatLib.RelativeSequence.of_kernel
+
+-- Base change to an arbitrary exact indecomposable left module.
+#print axioms CatLib.RelativeDeligneTensorProduct.firstFunctor
+#print axioms CatLib.RelativeDeligneTensorProduct.firstAction
+#print axioms CatLib.RelativeDeligneTensorProduct.firstPoint
+#print axioms CatLib.RelativeDeligneTensorProduct.firstPoint_left
+#print axioms CatLib.RelativeDeligneTensorProduct.firstPoint_right
+#print axioms CatLib.RelativeDeligneTensorProduct.first_rex
+#print axioms CatLib.RelativeDeligneTensorProduct.orbitIso
+#print axioms CatLib.RelativeDeligneTensorProduct.firstPoint_unit
+#print axioms CatLib.RelativeDeligneTensorProduct.firstTensor_app
+#print axioms CatLib.RelativeDeligneTensorProduct.firstPoint_mul
+#print axioms CatLib.RelativeDeligneTensorProduct.firstLinear
+#print axioms CatLib.RelativeDeligneTensorProduct.firstFamily
+#print axioms CatLib.RelativeSequence.ExteriorRight.regularRight
+#print axioms CatLib.RelativeSequence.ExteriorRight.regularFree
+#print axioms CatLib.RelativeSequence.ExteriorRight.regularRex
+#print axioms CatLib.RelativeSequence.ExteriorRight.base
+#print axioms CatLib.RelativeSequence.ExteriorRight.basePair
+#print axioms CatLib.RelativeSequence.ExteriorRight.baseChange
+#print axioms CatLib.RelativeSequence.ExteriorRight.unitBase
+#print axioms CatLib.RelativeSequence.ExteriorRight.base_rex
+#print axioms CatLib.RelativeSequence.ExteriorRight.base_linear
+#print axioms CatLib.RelativeSequence.ExteriorRight.ofFamily
+#print axioms CatLib.RelativeSequence.ExteriorRight.baseExterior
+#print axioms CatLib.RelativeSequence.general_base_change

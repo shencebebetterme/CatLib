@@ -28,6 +28,7 @@ public import CatLib.TensorCategory.RelativeSequence.TargetPairs
 public import CatLib.TensorCategory.RelativeSequence.TargetExactness
 public import CatLib.TensorCategory.Module.FreeRelativeProduct
 public import CatLib.TensorCategory.RelativeSequence.FromKernel
+public import CatLib.TensorCategory.RelativeSequence.GeneralBaseChange
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -488,3 +489,29 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RelativeSequence.kernelSlice
 #check CatLib.RelativeSequence.kernelLinear
 #check CatLib.RelativeSequence.of_kernel
+
+-- Base change to an arbitrary exact indecomposable left module.
+#check CatLib.RelativeDeligneTensorProduct.firstFunctor
+#check CatLib.RelativeDeligneTensorProduct.firstAction
+#check CatLib.RelativeDeligneTensorProduct.firstPoint
+#check CatLib.RelativeDeligneTensorProduct.firstPoint_left
+#check CatLib.RelativeDeligneTensorProduct.firstPoint_right
+#check CatLib.RelativeDeligneTensorProduct.first_rex
+#check CatLib.RelativeDeligneTensorProduct.orbitIso
+#check CatLib.RelativeDeligneTensorProduct.firstPoint_unit
+#check CatLib.RelativeDeligneTensorProduct.firstTensor_app
+#check CatLib.RelativeDeligneTensorProduct.firstPoint_mul
+#check CatLib.RelativeDeligneTensorProduct.firstLinear
+#check CatLib.RelativeDeligneTensorProduct.firstFamily
+#check CatLib.RelativeSequence.ExteriorRight.regularRight
+#check CatLib.RelativeSequence.ExteriorRight.regularFree
+#check CatLib.RelativeSequence.ExteriorRight.regularRex
+#check CatLib.RelativeSequence.ExteriorRight.base
+#check CatLib.RelativeSequence.ExteriorRight.basePair
+#check CatLib.RelativeSequence.ExteriorRight.baseChange
+#check CatLib.RelativeSequence.ExteriorRight.unitBase
+#check CatLib.RelativeSequence.ExteriorRight.base_rex
+#check CatLib.RelativeSequence.ExteriorRight.base_linear
+#check CatLib.RelativeSequence.ExteriorRight.ofFamily
+#check CatLib.RelativeSequence.ExteriorRight.baseExterior
+#check CatLib.RelativeSequence.general_base_change
