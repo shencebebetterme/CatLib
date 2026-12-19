@@ -4,7 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-18 03:52:32 +08:00
 -/
 import CatLib.FusionCategory.Center.FactorizableRestriction
-import CatLib.FusionCategory.Pointed.MonoidalBoundary
+import CatLib.FusionCategory.Pointed.InductionStabilizer
 import CatLib.GroupTheory.SymmetricPicard
 import CatLib.Models.GradedVec.Twist.PointedCrossedModule
 import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.BoundaryUniqueness
@@ -172,3 +172,21 @@ open CatLib PointedPicard
 #print axioms DualModuleCategory.induction_boundary
 #print axioms AbelianThreeCocycle.monoidal_boundary_iff
 #print axioms AbelianThreeCocycle.induction_restriction
+
+-- From negative induction to the stabilizer, and the pointed realization.
+#print axioms FusionCenter.exchange_positive
+#print axioms FusionCenter.exchange_negative
+#print axioms FusionCenter.braided_section
+#print axioms FusionCenter.negative_section
+#print axioms FusionCenter.induction_symmetry
+#print axioms FusionCenter.induction_symmetry_boundary
+#print axioms FusionCenter.induction_equivalence_iff
+#print axioms DualModuleCategory.inductions_iff
+#print axioms DualModuleCategory.inductionStabilizer
+#print axioms DualModuleCategory.inductionStabilizer_eq_iff
+#print axioms DualModuleCategory.inductionStabilizer_boundary
+#print axioms AbelianThreeCocycle.exchange_character
+#print axioms AbelianThreeCocycle.induction_character
+#print axioms AbelianThreeCocycle.induction_shift
+#print axioms AbelianThreeCocycle.inductionStabilizer_model
+#print axioms AbelianThreeCocycle.inductionStabilizer_surjective

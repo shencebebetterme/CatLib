@@ -58,4 +58,14 @@ The issue is the inference from $f b(G)⊆R$ to $f(G^*)⊆R$ near the end of the
 
 [MonoidalBoundary](../../CatLib/FusionCategory/Pointed/MonoidalBoundary.lean) identifies this class for every invertible subgroup model. Theorem `monoidal_boundary_iff` computes the orthogonal transformation from the pairing. Theorem `induction_restriction` identifies it with restriction to the negative section under the stabilizer bijection. Both results concern all objects and include the tensor constraints.
 
+## The center symmetry associated to a module
+
+[ExchangeSections](../../CatLib/FusionCategory/Center/ExchangeSections.lean) constructs a braiding-reversing equivalence $E$ of the center by reversing half-braidings and restoring the tensor order. Write $J$ for the action of the center on the module, valued in the center of the module dual, and $K$ for negative induction. The symmetry $H$ is characterized up to monoidal isomorphism by
+
+$Z(K) ∘ H ≅ J ∘ E.$
+
+[BraidedSection](../../CatLib/FusionCategory/Center/BraidedSection.lean) and [InductionSymmetry](../../CatLib/FusionCategory/Center/InductionSymmetry.lean) show that $H$ is trivializable on the positive section. [The module version](../../CatLib/TensorCategory/Module/InductionSymmetry.lean) proves that for a linear module category over a finite braided tensor category, either induction test implies the other. With a balancing twist, $E$ exchanges the sections monoidally in both directions, and restriction of $H$ satisfies (23). The twist enters the comparison of tensor constraints on the negative section.
+
+In the pointed model [ExchangeLines](../../CatLib/Models/GradedVec/Twist/ExchangeLines.lean) computes $E(1,χ) ≅ (1,χ^{-1})$. [InductionStabilizer](../../CatLib/FusionCategory/Pointed/InductionStabilizer.lean) computes the shift of $H$ on all characters via the kernel of the action. This determines the entire center symmetry, even when restriction to the negative section has a kernel. The result identifies the constructed class with the stabilizer bijection for every invertible subgroup model.
+
 The relative tensor product comparison on module classes and the general finite tensor category isomorphism theorems remain open.

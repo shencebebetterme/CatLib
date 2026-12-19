@@ -6,7 +6,7 @@ Created: 2026-12-18 03:52:30 +08:00
 module
 
 public import CatLib.FusionCategory.Center.FactorizableRestriction
-public import CatLib.FusionCategory.Pointed.MonoidalBoundary
+public import CatLib.FusionCategory.Pointed.InductionStabilizer
 public import CatLib.GroupTheory.SymmetricPicard
 public import CatLib.Models.GradedVec.Twist.PointedCrossedModule
 public import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.BoundaryUniqueness
@@ -177,3 +177,21 @@ open CatLib PointedPicard
 #check DualModuleCategory.induction_boundary
 #check AbelianThreeCocycle.monoidal_boundary_iff
 #check AbelianThreeCocycle.induction_restriction
+
+-- From negative induction to the stabilizer, and the pointed realization.
+#check FusionCenter.exchange_positive
+#check FusionCenter.exchange_negative
+#check FusionCenter.braided_section
+#check FusionCenter.negative_section
+#check FusionCenter.induction_symmetry
+#check FusionCenter.induction_symmetry_boundary
+#check FusionCenter.induction_equivalence_iff
+#check DualModuleCategory.inductions_iff
+#check DualModuleCategory.inductionStabilizer
+#check DualModuleCategory.inductionStabilizer_eq_iff
+#check DualModuleCategory.inductionStabilizer_boundary
+#check AbelianThreeCocycle.exchange_character
+#check AbelianThreeCocycle.induction_character
+#check AbelianThreeCocycle.induction_shift
+#check AbelianThreeCocycle.inductionStabilizer_model
+#check AbelianThreeCocycle.inductionStabilizer_surjective
