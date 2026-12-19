@@ -176,3 +176,30 @@ open CatLib
 -- Forward factorization from a dominant monoidal functor and the index bound.
 #print axioms CatLib.RelativeSequence.finite_factorization_of_functor
 #print axioms CatLib.RelativeSequence.finite_factorization_of_sequence
+
+-- The quotient functor obtained from the exact factorization.
+#print axioms CatLib.IdentityLineator.backward
+#print axioms CatLib.IdentityLineator.forward
+#print axioms CatLib.IdentityLineator.iso
+#print axioms CatLib.IdentityLineator.backward_map
+#print axioms CatLib.IdentityLineator.change
+#print axioms CatLib.IdentityLineator.change_map
+#print axioms CatLib.IdentityLineator.Comparison.mk
+#print axioms CatLib.IdentityLineator.map
+#print axioms CatLib.IdentityLineator.unitIso
+#print axioms CatLib.IdentityLineator.tensorIso
+#print axioms CatLib.IdentityLineator.mapExact
+#print axioms CatLib.IdentityLineator.mapExact_monoidal
+#print axioms CatLib.RelativeSequence.ExteriorRight.rightComparison
+#print axioms CatLib.RelativeSequence.ExteriorRight.quotient
+#print axioms CatLib.RelativeSequence.ExteriorRight.quotient_monoidal
+#print axioms CatLib.RelativeSequence.ExteriorRight.quotient_linear
+#print axioms CatLib.RelativeSequence.ExteriorRight.quotient_restriction
+#print axioms CatLib.RelativeSequence.ExteriorRight.quotient_exact
+#print axioms CatLib.RelativeSequence.ExteriorRight.quotient_sequence
+#print axioms CatLib.RelativeSequence.ExteriorRight.FunctorPresentation
+#print axioms CatLib.RelativeSequence.ExteriorRight.presentation
+#print axioms CatLib.FiniteFactorization.firstFactor
+#print axioms CatLib.FiniteFactorization.firstFactor_monoidal
+#print axioms CatLib.FiniteFactorization.regularPair
+#print axioms CatLib.FiniteFactorization.Exact.exists_dual_sequence

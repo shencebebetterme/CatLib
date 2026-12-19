@@ -109,3 +109,7 @@ open CatLib.ClosedSimpleClasses
 -- Forward factorization from a dominant monoidal functor and the index bound.
 #check CatLib.RelativeSequence.fusion_factorization_of_functor
 #check CatLib.RelativeSequence.fusion_factorization_of_sequence
+
+-- The quotient functor obtained from the exact factorization.
+#check CatLib.RelativeSequence.ExteriorRight.FunctorPresentation
+#check CatLib.ClosedSimpleClasses.ExactFactorization.exists_dual_sequence

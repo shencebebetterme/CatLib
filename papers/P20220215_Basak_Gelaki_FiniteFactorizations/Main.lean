@@ -176,3 +176,30 @@ open CatLib
 -- Forward factorization from a dominant monoidal functor and the index bound.
 #check CatLib.RelativeSequence.finite_factorization_of_functor
 #check CatLib.RelativeSequence.finite_factorization_of_sequence
+
+-- The quotient functor obtained from the exact factorization.
+#check CatLib.IdentityLineator.backward
+#check CatLib.IdentityLineator.forward
+#check CatLib.IdentityLineator.iso
+#check CatLib.IdentityLineator.backward_map
+#check CatLib.IdentityLineator.change
+#check CatLib.IdentityLineator.change_map
+#check CatLib.IdentityLineator.Comparison.mk
+#check CatLib.IdentityLineator.map
+#check CatLib.IdentityLineator.unitIso
+#check CatLib.IdentityLineator.tensorIso
+#check CatLib.IdentityLineator.mapExact
+#check CatLib.IdentityLineator.mapExact_monoidal
+#check CatLib.RelativeSequence.ExteriorRight.rightComparison
+#check CatLib.RelativeSequence.ExteriorRight.quotient
+#check CatLib.RelativeSequence.ExteriorRight.quotient_monoidal
+#check CatLib.RelativeSequence.ExteriorRight.quotient_linear
+#check CatLib.RelativeSequence.ExteriorRight.quotient_restriction
+#check CatLib.RelativeSequence.ExteriorRight.quotient_exact
+#check CatLib.RelativeSequence.ExteriorRight.quotient_sequence
+#check CatLib.RelativeSequence.ExteriorRight.FunctorPresentation
+#check CatLib.RelativeSequence.ExteriorRight.presentation
+#check CatLib.FiniteFactorization.firstFactor
+#check CatLib.FiniteFactorization.firstFactor_monoidal
+#check CatLib.FiniteFactorization.regularPair
+#check CatLib.FiniteFactorization.Exact.exists_dual_sequence
