@@ -29,6 +29,7 @@ import CatLib.TensorCategory.RelativeSequence.TargetExactness
 import CatLib.TensorCategory.Module.FreeRelativeProduct
 import CatLib.TensorCategory.RelativeSequence.FromKernel
 import CatLib.TensorCategory.RelativeSequence.GeneralBaseChange
+import CatLib.TensorCategory.RelativeSequence.InducedEmbedding
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -515,3 +516,43 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RelativeSequence.ExteriorRight.ofFamily
 #print axioms CatLib.RelativeSequence.ExteriorRight.baseExterior
 #print axioms CatLib.RelativeSequence.general_base_change
+
+-- Construction and fullness of the induced tensor embedding.
+#print axioms CatLib.RelativeDeligneTensorProduct.firstSecond
+#print axioms CatLib.RelativeDeligneTensorProduct.secondFirst
+#print axioms CatLib.RelativeDeligneTensorProduct.firstSecond_app
+#print axioms CatLib.RelativeDeligneTensorProduct.secondFirst_app
+#print axioms CatLib.RelativeDeligneTensorProduct.interchange
+#print axioms CatLib.RelativeDeligneTensorProduct.interchange_app
+#print axioms CatLib.RelativeDeligneTensorProduct.second_naturality
+#print axioms CatLib.RelativeDeligneTensorProduct.second_first
+#print axioms CatLib.RelativeDeligneTensorProduct.second_map
+#print axioms CatLib.RelativeDeligneTensorProduct.second_rex
+#print axioms CatLib.RelativeDeligneTensorProduct.cross_nat
+#print axioms CatLib.RelativeDeligneTensorProduct.cross_left
+#print axioms CatLib.RelativeDeligneTensorProduct.cross_unit
+#print axioms CatLib.RelativeDeligneTensorProduct.cross_mul
+#print axioms CatLib.RelativeDeligneTensorProduct.secondLinear
+#print axioms CatLib.RelativeDeligneTensorProduct.cross_right
+#print axioms CatLib.RelativeDeligneTensorProduct.secondLift
+#print axioms CatLib.RelativeDeligneTensorProduct.secondTensor_app
+#print axioms CatLib.RelativeDeligneTensorProduct.secondUnit_app
+#print axioms CatLib.RelativeDeligneTensorProduct.cross_one
+#print axioms CatLib.RelativeDeligneTensorProduct.cross_pair
+#print axioms CatLib.RelativeDeligneTensorProduct.secondMonoidal
+#print axioms CatLib.RelativeDeligneTensorProduct.component
+#print axioms CatLib.RelativeDeligneTensorProduct.component_app
+#print axioms CatLib.RelativeDeligneTensorProduct.component_nat
+#print axioms CatLib.RelativeDeligneTensorProduct.component_first
+#print axioms CatLib.RelativeDeligneTensorProduct.component_action
+#print axioms CatLib.RelativeDeligneTensorProduct.component_generated
+#print axioms CatLib.RelativeDeligneTensorProduct.second_balance
+#print axioms CatLib.RelativeDeligneTensorProduct.component_balance
+#print axioms CatLib.RelativeDeligneTensorProduct.recover
+#print axioms CatLib.RelativeDeligneTensorProduct.recover_app
+#print axioms CatLib.RelativeDeligneTensorProduct.recover_comm
+#print axioms CatLib.RelativeDeligneTensorProduct.secondLift_full
+#print axioms CatLib.RelativeSequence.ExteriorRight.secondSlice
+#print axioms CatLib.RelativeSequence.ExteriorRight.secondSlice_ff
+#print axioms CatLib.RelativeSequence.ExteriorRight.second_full
+#print axioms CatLib.RelativeSequence.ExteriorRight.dual_embedding

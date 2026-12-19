@@ -29,6 +29,7 @@ public import CatLib.TensorCategory.RelativeSequence.TargetExactness
 public import CatLib.TensorCategory.Module.FreeRelativeProduct
 public import CatLib.TensorCategory.RelativeSequence.FromKernel
 public import CatLib.TensorCategory.RelativeSequence.GeneralBaseChange
+public import CatLib.TensorCategory.RelativeSequence.InducedEmbedding
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -515,3 +516,43 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RelativeSequence.ExteriorRight.ofFamily
 #check CatLib.RelativeSequence.ExteriorRight.baseExterior
 #check CatLib.RelativeSequence.general_base_change
+
+-- Construction and fullness of the induced tensor embedding.
+#check CatLib.RelativeDeligneTensorProduct.firstSecond
+#check CatLib.RelativeDeligneTensorProduct.secondFirst
+#check CatLib.RelativeDeligneTensorProduct.firstSecond_app
+#check CatLib.RelativeDeligneTensorProduct.secondFirst_app
+#check CatLib.RelativeDeligneTensorProduct.interchange
+#check CatLib.RelativeDeligneTensorProduct.interchange_app
+#check CatLib.RelativeDeligneTensorProduct.second_naturality
+#check CatLib.RelativeDeligneTensorProduct.second_first
+#check CatLib.RelativeDeligneTensorProduct.second_map
+#check CatLib.RelativeDeligneTensorProduct.second_rex
+#check CatLib.RelativeDeligneTensorProduct.cross_nat
+#check CatLib.RelativeDeligneTensorProduct.cross_left
+#check CatLib.RelativeDeligneTensorProduct.cross_unit
+#check CatLib.RelativeDeligneTensorProduct.cross_mul
+#check CatLib.RelativeDeligneTensorProduct.secondLinear
+#check CatLib.RelativeDeligneTensorProduct.cross_right
+#check CatLib.RelativeDeligneTensorProduct.secondLift
+#check CatLib.RelativeDeligneTensorProduct.secondTensor_app
+#check CatLib.RelativeDeligneTensorProduct.secondUnit_app
+#check CatLib.RelativeDeligneTensorProduct.cross_one
+#check CatLib.RelativeDeligneTensorProduct.cross_pair
+#check CatLib.RelativeDeligneTensorProduct.secondMonoidal
+#check CatLib.RelativeDeligneTensorProduct.component
+#check CatLib.RelativeDeligneTensorProduct.component_app
+#check CatLib.RelativeDeligneTensorProduct.component_nat
+#check CatLib.RelativeDeligneTensorProduct.component_first
+#check CatLib.RelativeDeligneTensorProduct.component_action
+#check CatLib.RelativeDeligneTensorProduct.component_generated
+#check CatLib.RelativeDeligneTensorProduct.second_balance
+#check CatLib.RelativeDeligneTensorProduct.component_balance
+#check CatLib.RelativeDeligneTensorProduct.recover
+#check CatLib.RelativeDeligneTensorProduct.recover_app
+#check CatLib.RelativeDeligneTensorProduct.recover_comm
+#check CatLib.RelativeDeligneTensorProduct.secondLift_full
+#check CatLib.RelativeSequence.ExteriorRight.secondSlice
+#check CatLib.RelativeSequence.ExteriorRight.secondSlice_ff
+#check CatLib.RelativeSequence.ExteriorRight.second_full
+#check CatLib.RelativeSequence.ExteriorRight.dual_embedding
