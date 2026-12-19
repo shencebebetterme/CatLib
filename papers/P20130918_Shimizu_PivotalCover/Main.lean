@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Indicators.TensorRotation
 public import CatLib.FusionCategory.Indicators.AdjointDrinfeld
+public import CatLib.TensorCategory.Center.FreeCoefficients
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -162,3 +163,18 @@ open CatLib FusionCenter PivotalPair
 #check tensorRotation_period
 #check tensorRotation_trace
 #check finite_tensor_order
+
+-- Proposition 6.5, the left adjoint construction of (6.10).
+#check HopfDouble.Universal.through_natural
+#check HopfDouble.Universal.strand_app
+#check HopfDouble.Universal.prependEquiv
+#check HopfDouble.Universal.cons
+#check HopfDouble.Universal.cons_app
+#check HopfDouble.Centralizer.coefficient_app
+#check HopfDouble.Centralizer.through_eq
+#check HopfDouble.Centralizer.coefficients
+#check HopfDouble.Centralizer.coefficients_cons
+#check HopfDouble.Centralizer.word
+#check HopfDouble.Centralizer.phi
+#check HopfDouble.Centralizer.phi_app
+#check HopfDouble.Centralizer.finite
