@@ -77,16 +77,15 @@ instance : (liftTranslations (k := k) P).Monoidal :=
 
 omit [FiniteAbelianCategory k N] [MonoidalLeftAction B N] [LinearModuleCategory B N k] in
 /-- A tensor comparison can be tested by a single faithful exact
-evaluation against a fully faithful right exact functor. -/
-theorem tensor_of_evaluation (j : D ⥤ E) [j.Monoidal]
+evaluation against a linear right exact functor. -/
+theorem tensor_of_exact_evaluation (j : D ⥤ E) [j.Monoidal]
     (F : E ⥤ N) [F.Faithful] [F.Additive] [F.Linear k] [PreservesFiniteLimits F]
     [PreservesFiniteColimits F]
-    (H : D ⥤ N) [H.Full] [H.Linear k] [PreservesFiniteColimits H]
-    (u : j ⋙ F ≅ H) : ∃ _ : j.Additive, IsTensorFunctor k j ∧ j.Full := by
+    (H : D ⥤ N) [H.Linear k] [PreservesFiniteColimits H]
+    (u : j ⋙ F ≅ H) : ∃ _ : j.Additive, IsTensorFunctor k j := by
   let := RingCategory.simpleUnit (C := D) k
   let := RingCategory.simpleUnit (C := E) k
   let : H.Additive := rightExactFunctor_le_additiveFunctor _ _ H (inferInstanceAs (PreservesFiniteColimits H))
-  let := Functor.Full.of_iso u.symm
   let := Functor.additive_of_iso u.symm
   let : (j ⋙ F).Linear k := Functor.linear_of_iso k u.symm
   let : PreservesFiniteColimits (j ⋙ F) := preservesFiniteColimits_of_natIso u.symm
@@ -102,8 +101,19 @@ theorem tensor_of_evaluation (j : D ⥤ E) [j.Monoidal]
     apply F.map_injective
     rw [F.map_smul]
     exact (j ⋙ F).map_smul a f
-  exact ⟨inferInstance,isTensorFunctor_of_rightExactMonoidal k j (Simple.not_isZero _),
-    Functor.Full.of_comp_faithful j F⟩
+  exact ⟨inferInstance,isTensorFunctor_of_rightExactMonoidal k j (Simple.not_isZero _)⟩
+
+omit [FiniteAbelianCategory k N] [MonoidalLeftAction B N] [LinearModuleCategory B N k] in
+/-- A tensor comparison can be tested by a single faithful exact
+evaluation against a fully faithful right exact functor. -/
+theorem tensor_of_evaluation (j : D ⥤ E) [j.Monoidal]
+    (F : E ⥤ N) [F.Faithful] [F.Additive] [F.Linear k] [PreservesFiniteLimits F]
+    [PreservesFiniteColimits F]
+    (H : D ⥤ N) [H.Full] [H.Linear k] [PreservesFiniteColimits H]
+    (u : j ⋙ F ≅ H) : ∃ _ : j.Additive, IsTensorFunctor k j ∧ j.Full := by
+  obtain ⟨a,t⟩ := tensor_of_exact_evaluation (k := k) j F H u
+  let := Functor.Full.of_iso u.symm
+  exact ⟨a,t,Functor.Full.of_comp_faithful j F⟩
 
 include b c in
 /-- The original right translations give the first embedding into the

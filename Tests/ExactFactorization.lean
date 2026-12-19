@@ -6,6 +6,7 @@ Created: 2026-12-17 22:23:09 +08:00
 import CatLib.FusionCategory.Deligne.ExtensionDuality
 import CatLib.FusionCategory.Deligne.DualConstruction
 import CatLib.FusionCategory.Deligne.FromTranslations
+import CatLib.TensorCategory.Factorization.InducedDual
 
 /-! # Exact factorization with no ambient braiding -/
 
@@ -69,3 +70,25 @@ example {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionC
 #print axioms CatLib.RelativeSequence.regular_dual_orbit
 #print axioms CatLib.RelativeSequence.DualModel.fusion
 #print axioms CatLib.RelativeSequence.exists_fusion_dual_factorization
+
+-- Theorem 4.1(ii) — induced module category and dual embedding.
+#print axioms CatLib.RightModules.imageFree
+#print axioms CatLib.RightModules.imageAction
+#print axioms CatLib.RightModules.exteriorFree
+#print axioms CatLib.RightModules.exteriorFree_unit
+#print axioms CatLib.tensorByBimodule.imageIso
+#print axioms CatLib.tensorByBimodule.π_imageIso
+#print axioms CatLib.tensorByBimodule.imageTensor
+#print axioms CatLib.tensorByBimodule.image_naturality
+#print axioms CatLib.FiniteFactorization.freeHom
+#print axioms CatLib.FiniteFactorization.image_exact
+#print axioms CatLib.FiniteFactorization.modulePairing
+#print axioms CatLib.FiniteFactorization.modulePairing_map
+#print axioms CatLib.FiniteFactorization.exteriorHom
+#print axioms CatLib.FiniteFactorization.exteriorHom_pair
+#print axioms CatLib.FiniteFactorization.modulePairing_bijective
+#print axioms CatLib.FiniteFactorization.Exact.moduleProduct
+#print axioms CatLib.FiniteFactorization.cancel_translate
+#print axioms CatLib.FiniteFactorization.Exact.module_transitive
+#print axioms CatLib.FiniteFactorization.image_not_zero
+#print axioms CatLib.FiniteFactorization.induced_embedding

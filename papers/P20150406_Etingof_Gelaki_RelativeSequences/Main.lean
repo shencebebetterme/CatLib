@@ -16,6 +16,8 @@ public import CatLib.TensorCategory.RelativeSequence.RestrictionAction
 public import CatLib.TensorCategory.RelativeSequence.ExteriorModel
 public import CatLib.TensorCategory.RelativeSequence.DualTranslations
 public import CatLib.TensorCategory.RelativeSequence.RegularDualOrbit
+public import CatLib.TensorCategory.RelativeSequence.DualTransport
+public import CatLib.TensorCategory.RelativeSequence.SliceExactness
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -235,3 +237,17 @@ open CatLib CatLib.RelativeSequence
 #check ExteriorTranslations.extends_action
 #check DualModel.regular_equivalence
 #check regular_dual_orbit
+
+-- Evaluation, change of presentation and the tensor criterion.
+#check tensor_of_exact_evaluation
+#check DualModel.evalAction
+#check DualModel.evalLinear
+#check DualModel.evalTransitive
+#check DualModel.tensor_of_intertwiner
+#check DualModel.move_transitive
+#check DualModel.move
+#check DualModel.moveIso
+
+-- Surjectivity under naturality in the module variable alone.
+#check surjective_of_translates
+#check surjective_of_slice

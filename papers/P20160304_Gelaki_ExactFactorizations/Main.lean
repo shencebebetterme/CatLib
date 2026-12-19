@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Deligne.ExtensionDuality
 public import CatLib.FusionCategory.Deligne.DualConstruction
 public import CatLib.FusionCategory.Deligne.FromTranslations
+public import CatLib.TensorCategory.Factorization.InducedDual
 
 /-! # Exact factorizations and extensions of fusion categories
 
@@ -69,3 +70,25 @@ open CatLib.ClosedSimpleClasses
 #check CatLib.RelativeSequence.regular_dual_orbit
 #check CatLib.RelativeSequence.DualModel.fusion
 #check CatLib.RelativeSequence.exists_fusion_dual_factorization
+
+-- Theorem 4.1(ii) — induced module category and dual embedding.
+#check CatLib.RightModules.imageFree
+#check CatLib.RightModules.imageAction
+#check CatLib.RightModules.exteriorFree
+#check CatLib.RightModules.exteriorFree_unit
+#check CatLib.tensorByBimodule.imageIso
+#check CatLib.tensorByBimodule.π_imageIso
+#check CatLib.tensorByBimodule.imageTensor
+#check CatLib.tensorByBimodule.image_naturality
+#check CatLib.FiniteFactorization.freeHom
+#check CatLib.FiniteFactorization.image_exact
+#check CatLib.FiniteFactorization.modulePairing
+#check CatLib.FiniteFactorization.modulePairing_map
+#check CatLib.FiniteFactorization.exteriorHom
+#check CatLib.FiniteFactorization.exteriorHom_pair
+#check CatLib.FiniteFactorization.modulePairing_bijective
+#check CatLib.FiniteFactorization.Exact.moduleProduct
+#check CatLib.FiniteFactorization.cancel_translate
+#check CatLib.FiniteFactorization.Exact.module_transitive
+#check CatLib.FiniteFactorization.image_not_zero
+#check CatLib.FiniteFactorization.induced_embedding

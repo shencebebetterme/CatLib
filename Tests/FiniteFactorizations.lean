@@ -8,6 +8,7 @@ module
 import CatLib.TensorCategory.Factorization
 import CatLib.TensorCategory.Factorization.DualConstruction
 import CatLib.TensorCategory.Factorization.FromTranslations
+import CatLib.TensorCategory.Factorization.InducedDual
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -92,3 +93,25 @@ open CatLib
 -- Theorem 5.1(1). Both embeddings and all three dual models are constructed.
 #print axioms CatLib.RelativeSequence.regular_dual_orbit
 #print axioms CatLib.RelativeSequence.exists_finite_dual_factorization
+
+-- Theorem 5.1(2) — induced module category and dual embedding.
+#print axioms CatLib.RightModules.imageFree
+#print axioms CatLib.RightModules.imageAction
+#print axioms CatLib.RightModules.exteriorFree
+#print axioms CatLib.RightModules.exteriorFree_unit
+#print axioms CatLib.tensorByBimodule.imageIso
+#print axioms CatLib.tensorByBimodule.π_imageIso
+#print axioms CatLib.tensorByBimodule.imageTensor
+#print axioms CatLib.tensorByBimodule.image_naturality
+#print axioms CatLib.FiniteFactorization.freeHom
+#print axioms CatLib.FiniteFactorization.image_exact
+#print axioms CatLib.FiniteFactorization.modulePairing
+#print axioms CatLib.FiniteFactorization.modulePairing_map
+#print axioms CatLib.FiniteFactorization.exteriorHom
+#print axioms CatLib.FiniteFactorization.exteriorHom_pair
+#print axioms CatLib.FiniteFactorization.modulePairing_bijective
+#print axioms CatLib.FiniteFactorization.Exact.moduleProduct
+#print axioms CatLib.FiniteFactorization.cancel_translate
+#print axioms CatLib.FiniteFactorization.Exact.module_transitive
+#print axioms CatLib.FiniteFactorization.image_not_zero
+#print axioms CatLib.FiniteFactorization.induced_embedding

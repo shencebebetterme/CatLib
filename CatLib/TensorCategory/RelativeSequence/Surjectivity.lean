@@ -55,11 +55,13 @@ def translateIso (X : B) (L : A) :
     rw [id_actionHom (X ⊗ i.obj L),id_actionHom X] at h
     exact h)
 
-omit [i.Additive] [IsTensorFunctor k i] in
-include lin in
+omit [i.Additive] [IsTensorFunctor k i] [i.Monoidal] in
 /-- Surjectivity on the functor category follows from generation by translates
 in each of the two module categories. -/
-theorem surjective (ta : TransitiveAction A M) (tb : TransitiveAction B N)
+theorem surjective_of_translates
+    (tr : ∀ X L, Nonempty (((action B T).obj (X ⊗ i.obj L)).obj ≅
+      actionLeft M L ⋙ ((action B T).obj X).obj))
+    (ta : TransitiveAction A M) (tb : TransitiveAction B N)
     (nz : ∃ m : M, ¬ IsZero m) : Surjective B T := by
   intro G
   obtain ⟨m,hm⟩ := nz
@@ -77,7 +79,7 @@ theorem surjective (ta : TransitiveAction A M) (tb : TransitiveAction B N)
   let : F.obj.Additive := rightExactFunctor_le_additiveFunctor _ _ _ F.property.1
   let : G.obj.Additive := rightExactFunctor_le_additiveFunctor _ _ _ G.property.1
   obtain ⟨L,α,ha⟩ := TransitiveAction.translate_quotient k F.obj G.obj ta sep (S := S) p
-  let u := translateIso i T lin X L
+  let u := (tr X L).some
   refine ⟨X ⊗ i.obj L,ObjectProperty.homMk (u.hom ≫ α),⟨?_⟩⟩
   intro H a b eq
   have gp : GeneratesByFiniteSums P := fun Y => ⟨_,_,FiniteRightAdjoint.epi_basisDesc k P Y sep⟩
@@ -88,6 +90,14 @@ theorem surjective (ta : TransitiveAction A M) (tb : TransitiveAction B N)
   simpa only [Category.assoc] using
     (show (u.hom.app P ≫ α.app P) ≫ a.hom.app P = (u.hom.app P ≫ α.app P) ≫ b.hom.app P from
       congrArg (fun f : (action B T).obj (X ⊗ i.obj L) ⟶ H => f.hom.app P) eq)
+
+omit [i.Additive] [IsTensorFunctor k i] in
+include lin in
+/-- Surjectivity on the functor category follows from generation by translates
+in each of the two module categories. -/
+theorem surjective (ta : TransitiveAction A M) (tb : TransitiveAction B N)
+    (nz : ∃ m : M, ¬ IsZero m) : Surjective B T := by
+  exact surjective_of_translates i T (fun X L => ⟨translateIso i T lin X L⟩) ta tb nz
 
 end RelativeSequence
 end CatLib
