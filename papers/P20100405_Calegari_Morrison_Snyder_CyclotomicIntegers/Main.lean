@@ -8,12 +8,13 @@ module
 public import CatLib.FusionCategory.Dimension.GraphIndex
 public import CatLib.NumberTheory.SmallHouse.TwoRoots
 public import CatLib.NumberTheory.CyclotomicOutliers.DegreeBound
+public import CatLib.FusionCategory.Dimension.EffectiveGraphIndex
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
 Frank Calegari, Kim Morrison and Noah Snyder, arXiv:1004.0665v2.
-The graph results are qualitative. The dimension classification
-covers the closed upper endpoint in every degree.
+The graph cutoff is computable from the adjacency matrix.
+The dimension classification covers the closed upper endpoint in every degree.
 -/
 
 open CatLib CatLib.CyclotomicMean
@@ -163,3 +164,25 @@ open CatLib CatLib.CyclotomicMean
 #check testPower_gap
 #check degreeCap
 #check degree_bound
+
+-- Theorems 1.0.6 and 1.0.3 with an explicit cutoff in terms of adjacency entries.
+#check orbit_sq_le
+#check norm_lower
+#check RootedGraph.small_tail
+#check RootedGraph.characteristic_step
+#check RootedGraph.perron_degree
+#check RootedGraph.perron_house
+#check RootedGraph.tail_gap
+#check RootedGraph.few_outliers
+#check RootedGraph.reverse_growth
+#check RootedGraph.invariant_tail
+#check RootedGraph.invariant_end
+#check RootedGraph.invariant_lower
+#check RootedGraph.length_estimate
+#check RootedGraph.radius_degree
+#check RootedGraph.tailCutoff
+#check RootedGraph.noncyclotomic_from
+#check RootedGraph.effective_alternative
+#check RootedGraph.adjacencyCutoff
+#check RootedGraph.adjacency_alternative
+#check FusionCategory.effective_graph_exclusion
