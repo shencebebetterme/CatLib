@@ -1073,6 +1073,31 @@ The upper bound follows by [excluding simultaneous eigenvectors](../../CatLib/Fu
 
 For any consecutive pair and any $i\in A$, [replace the matrices](../../CatLib/FusionCategory/Frobenius/PacketCentered.lean) by $N_i=M_i$ and $N_j=1+M_i-M_j$ for $j\ne i$. The same lower and upper bounds hold for the resulting intersection and quadratic ranks, using $\dim (M_i-1)F_{A\setminus\{i\}}$ in place of $\dim C$. The [new reduction of Theorem 1.1](../../CatLib/FusionCategory/Frobenius/PacketMotionBoundary.lean) requires word certificates only for the systems passing the [motion tests](../../CatLib/FusionCategory/Frobenius/PacketMotionTests.lean). It retains the configuration, center braid and five-mark hypotheses. Universal detection on these remaining systems is open.
 
+### Simultaneous errors in a packet
+
+Keep $A,U,h,d$ as above. Put $m=|A|$, $D_i=M_i-1$ and $H_i=D_i F_{A\setminus\{i\}}$. For each $i\in A$ set
+$$
+R_i=\bigcap_{j\in A\setminus\{i\}}D_i F_{A\setminus\{i,j\}}.
+$$
+An error in $R_i$ can be realized with displacements on just $i,j$, for any chosen partner $j$. [Subtracting two realizations](../../CatLib/FusionCategory/Frobenius/PacketPortable.lean) shows that the displacement at $j$ itself belongs to $R_j$. Consequently $k=\dim R_i-\dim H_i$ is [independent of $i$](../../CatLib/FusionCategory/Frobenius/PacketPairedRank.lean), and [projection through the intertwiners](../../CatLib/FusionCategory/Frobenius/PacketPairedWeight.lean) gives $k\ge hd$.
+
+For every nonempty $J\subseteq A$ we have the [exact dimension](../../CatLib/FusionCategory/Frobenius/PacketPairedDimension.lean)
+$$
+\dim\{x\in F_{A\setminus J}:D_i x\in R_i\text{ for every }i\}
+=(|J|-1)k+\sum_{j\in J}\dim H_j+\dim F_A.
+$$
+In particular each $R_i$ lies in $I_i=\operatorname{im}D_i\cap\bigcap_{j\ne i}\operatorname{im}(M_i-M_j)$. Restricting the left side only by these larger $I_i$ still gives a lower bound with $hd$ in place of $k$. A single failure with $h=1$ proves detection.
+
+For the first pair let $Z$ consist of common targets attainable after any single deletion, allowing the primitive to vary. Write $\ell=\dim Z-\dim C$ and $\delta=\sum_{i\in A}\dim H_i$. Exchanging the identity and an active motion as reference [preserves $\ell$](../../CatLib/FusionCategory/Frobenius/PacketReferenceLoss.lean). We obtain $hd\le\ell\le k$ and, if $h>0$, the [combined estimate](../../CatLib/FusionCategory/Frobenius/PacketPairedComparison.lean)
+$$
+m(m-2)k + m\dim F_A + (m-1)(\ell+\dim C+\delta)\le (m-1)\dim U.
+$$
+A second test retains the relative positions of the images. Set $K=I\cap\bigcap_i I_i$ and let $P$ consist of $x$ with $D_i x\in I+I_i$ and $(M_i-M_j)x\in I_i+I_j$ for all $i,j\in A$. [Eliminating the target](../../CatLib/FusionCategory/Frobenius/PacketProjectedRows.lean) gives the [necessary inequality](../../CatLib/FusionCategory/Frobenius/PacketPencil.lean)
+$$
+mhd+\dim C+\delta\le\dim P+\dim K.
+$$
+The [simultaneous tests](../../CatLib/FusionCategory/Frobenius/PacketSimultaneousTests.lean) apply to reducible packet subrepresentations too. The [conditional theorem](../../CatLib/FusionCategory/Frobenius/PacketSimultaneousBoundary.lean) retains configuration integrality, the remaining center braid traces and the five-mark compatibility problem. Given the five-mark input, the certificate problem for systems passing all these tests is equivalent to ordered boundary detection. That problem is still open.
+
 ## Conditional proof and assumptions
 
 ```lean

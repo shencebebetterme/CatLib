@@ -22,7 +22,7 @@ public import CatLib.FusionCategory.Frobenius.DiagonalMonomials
 public import CatLib.FusionCategory.Frobenius.DiskTrees
 public import CatLib.FusionCategory.Frobenius.FaithfulOrbit
 public import CatLib.FusionCategory.Frobenius.FiniteGeometry
-public import CatLib.FusionCategory.Frobenius.PacketMotionBoundary
+public import CatLib.FusionCategory.Frobenius.PacketSimultaneousBoundary
 public import CatLib.FusionCategory.Frobenius.IntegralActor
 public import CatLib.FusionCategory.Frobenius.OrbitCut
 public import CatLib.FusionCategory.Frobenius.IntervalCycles
