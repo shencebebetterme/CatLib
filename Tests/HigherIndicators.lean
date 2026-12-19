@@ -33,7 +33,7 @@ open CatLib CatLib.HigherIndicator
 #print axioms first_projected
 #print axioms averaging
 #print axioms mem_invariants
-#print axioms multiplicity
+#print axioms HigherIndicator.multiplicity
 #print axioms rotation_period
 #print axioms HigherIndicator.first
 

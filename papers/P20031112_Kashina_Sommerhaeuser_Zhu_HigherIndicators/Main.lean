@@ -33,7 +33,7 @@ open CatLib CatLib.HigherIndicator
 #check first_projected
 #check averaging
 #check mem_invariants
-#check multiplicity
+#check HigherIndicator.multiplicity
 #check rotation_period
 #check HigherIndicator.first
 
