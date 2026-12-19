@@ -5,6 +5,7 @@ Created: 2026-12-13 20:52:30 +08:00
 -/
 import papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main
 import papers.P20261216_Burciu_Palcoux_SmallIndices.Main
+import CatLib.FusionCategory.Frobenius.PacketFourSharpness
 import Lean.Util.CollectAxioms
 
 /-! Divisibility client checks and a joint axiom audit of the two paper readers. -/
@@ -2144,6 +2145,21 @@ end
 #print axioms PathGeometry.simultaneous_word_tests_iff
 #print axioms PathGeometry.simultaneous_boundary_iff
 #print axioms Palcoux.theorem11_of_simultaneous_tests
+#print axioms External.Chord.PacketTest.FourReflections.motion_eval
+#print axioms External.Chord.PacketTest.FourReflections.motion_sum
+#print axioms External.Chord.PacketTest.FourReflections.motion_diag
+#print axioms External.Chord.PacketTest.FourReflections.motion_square
+#print axioms External.Chord.PacketTest.FourReflections.motion_cube
+#print axioms External.Chord.PacketTest.FourReflections.change_signs
+#print axioms External.Chord.PacketTest.FourReflections.off_diagonal
+#print axioms External.Chord.PacketTest.FourReflections.isolate
+#print axioms External.Chord.PacketTest.FourReflections.irreducible
+#print axioms External.Chord.PacketTest.FourReflections.constant_ne
+#print axioms External.Chord.PacketTest.FourReflections.deletion
+#print axioms External.Chord.PacketTest.FourReflections.equal_motion
+#print axioms External.Chord.PacketTest.FourReflections.no_common
+#print axioms External.Chord.PacketTest.FourReflections.full_span
+#print axioms External.Chord.PacketTest.FourReflections.sharpness
 #print axioms Palcoux.theorem11_full_of_references
 #print axioms Palcoux.theorem11_standard_of_references
 #print axioms Linking.canonical

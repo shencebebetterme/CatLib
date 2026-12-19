@@ -1098,6 +1098,18 @@ mhd+\dim C+\delta\le\dim P+\dim K.
 $$
 The [simultaneous tests](../../CatLib/FusionCategory/Frobenius/PacketSimultaneousTests.lean) apply to reducible packet subrepresentations too. The [conditional theorem](../../CatLib/FusionCategory/Frobenius/PacketSimultaneousBoundary.lean) retains configuration integrality, the remaining center braid traces and the five-mark compatibility problem. Given the five-mark input, the certificate problem for systems passing all these tests is equivalent to ordered boundary detection. That problem is still open.
 
+### A limit of the single-packet argument
+
+Take four active rows on $\mathbb C^4$. Write $e_i$ for the coordinate vectors and $b=(1,1,1,1)$. Let $M_i$ be reflection in the hyperplane perpendicular to $e_i$ followed by reflection in the hyperplane perpendicular to $b$. Explicitly,
+$$
+M_i x=x-2x_i e_i+\left(x_i-\tfrac12\sum_j x_j\right)b.
+$$
+The [products of reflections](../../CatLib/FusionCategory/Frobenius/PacketFourReflections.lean) satisfy $M_i^3=1$. For $i\ne j$, $M_i^{-1}M_j$ reverses just the signs at $i,j$. These sign changes isolate the individual coordinates in any common invariant subspace, and the motions then give [irreducibility](../../CatLib/FusionCategory/Frobenius/PacketFourSimple.lean).
+
+For every omitted $j$, $x=e_j$ solves $(M_i-1)x=-b/2$ for all $i\ne j$. If the four displacements of a single $x$ agree, all the double sign changes fix $x$, hence $x=0$. Thus the [same nonzero target](../../CatLib/FusionCategory/Frobenius/PacketFourDeletion.lean) passes every deletion and fails the full system. The motion images span the space, $k=\ell=1$, and $\dim C+\delta=0$. [Both sets of simultaneous bounds hold](../../CatLib/FusionCategory/Frobenius/PacketFourSharpness.lean) at the numerical parameter $hd=1$.
+
+This calculation concerns an isolated tuple of matrices. It provides neither a representation of the full ordered group nor an undetected cohomology class. It shows why these rank bounds and finite order alone cannot finish the argument. Additional relations, for instance compatibility between packets, must enter any proof along this route.
+
 ## Conditional proof and assumptions
 
 ```lean
