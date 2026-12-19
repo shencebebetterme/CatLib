@@ -695,6 +695,21 @@ Choose linear cocycle representatives for $K$. For any set of marks, keep both t
 
 [Adding one omission at a time](../../CatLib/FusionCategory/Frobenius/OmissionMass.lean) now gives the estimate by rank-nullity. In particular, failure of the inequality with $\dim K$ replaced by one proves detection. The incidence reduction imposes this test before asking for a geometric construction.
 
+### What a single packet must contain
+
+Suppose a nonzero class of an irreducible coefficient system $V$ on $s\ge 5$ marks vanishes on every ordered face at positive level. Choose cyclically adjacent marks $p,q$ and write $D_i=T_{ip}T_{iq}^{-1}$. The active indices are the $s-2$ marks other than $p,q$. For any finite-dimensional $W$ and matrices $M_i$ on it, let $d$ be the dimension of the space of linear maps $f:V\to W$ satisfying $f\rho(D_i)=M_i f$ for all $i$. The matrices need satisfy no relations.
+
+For each active $i$ there is a primitive $x_i$ solving every motion except possibly $D_i$. [The remaining displacement](../../CatLib/FusionCategory/Frobenius/PacketCyclic.lean) detects every intertwiner. Fixing one active index $c$, the [evaluations](../../CatLib/FusionCategory/Frobenius/PacketMultiplicity.lean) on $x_i-x_c$ for the other active indices have independent images. Writing $R_i=\operatorname{im}(M_i-I)$, the [dimension bounds](../../CatLib/FusionCategory/Frobenius/PacketBounds.lean) are
+$$
+(s-3)d\le\dim W,\qquad d\le\dim R_i\le\dim W-(s-4)d.
+$$
+
+When $p,q$ are the first two marks, [exchanging the two packets](../../CatLib/FusionCategory/Frobenius/PacketExchange.lean) gives a point $y$ that every active affine motion sends to the same point $z$. Evaluation at $z-y$ embeds the intertwiner space into the [intersection](../../CatLib/FusionCategory/Frobenius/PacketIntersection.lean) of the active $R_i$. Their [sum](../../CatLib/FusionCategory/Frobenius/PacketSpan.lean) contains the image of every intertwiner. In particular,
+$$
+(s-3)d\le \dim\sum_i R_i\le d+(s-2)\bigl(\dim W-(s-3)d\bigr).
+$$
+For $d>0$ this rules out equality in $\dim W\ge(s-3)d$. Every nonzero invariant subspace for the first packet therefore has dimension at least $s-2$, since the restriction to the normal packet is semisimple and gives a projection onto that subspace. Failure of any [necessary matrix test](../../CatLib/FusionCategory/Frobenius/PacketTests.lean) proves joint detection for the coefficient system. The [incidence reduction](../../CatLib/FusionCategory/Frobenius/IncidenceTests.lean) now requires geometry only for systems passing these tests.
+
 ## Conditional proof and assumptions
 
 ```lean

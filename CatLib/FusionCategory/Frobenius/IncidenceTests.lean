@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.BranchFour
 public import CatLib.FusionCategory.Frobenius.OmissionBound
+public import CatLib.FusionCategory.Frobenius.PacketTests
 
 /-! # Restricting the geometric input to a single incidence -/
 @[expose] public section
@@ -46,7 +47,7 @@ end External.Chord.Defect
 namespace PathGeometry
 
 /-- Geometry is needed only if the matrix inclusion is strict at every
-short diagonal and the simultaneous fixed-space bounds hold.
+short diagonal and the fixed-space and packet bounds hold.
 One incidence can be chosen separately for each system. -/
 def IncidenceTests : Prop :=
   ∀ (n r : ℕ), 6 ≤ n → 3 ≤ r →
@@ -55,7 +56,7 @@ def IncidenceTests : Prop :=
         B.ρ.IsIrreducible → 3*S.card + S.card%2 ≤ finrank ℂ B + 11 →
         Chord.quadraticRank S.card ≤ finrank ℂ B →
         MovesNeighbors B.ρ → SparseFans B.ρ → LargeNeighbors B.ρ → StrictImages B →
-        EnoughFixed B →
+        EnoughFixed B → PacketTest.Necessary B →
         ∃ i m j : S, Gap i m ∧ Gap m j ∧ TwoCharts B i j
 
 /-- A sufficient geometric construction with a four-mark source. -/
@@ -66,13 +67,13 @@ def TransverseCurves : Prop :=
         B.ρ.IsIrreducible → 3*S.card + S.card%2 ≤ finrank ℂ B + 11 →
         Chord.quadraticRank S.card ≤ finrank ℂ B →
         MovesNeighbors B.ρ → SparseFans B.ρ → LargeNeighbors B.ρ → StrictImages B →
-        EnoughFixed B →
+        EnoughFixed B → PacketTest.Necessary B →
         ∃ i m j l : S, Gap i m ∧ Gap m j ∧ j < l ∧ BranchFour B i m j l
 
 theorem TransverseCurves.incidence (h : TransverseCurves) : IncidenceTests := by
-  intro n r hn hr S ok size B _ irr parity quad moves sparse large strict enough
+  intro n r hn hr S ok size B _ irr parity quad moves sparse large strict enough packets
   obtain ⟨i,m,j,l,im,mj,_,charts⟩ :=
-    h n r hn hr S ok size B irr parity quad moves sparse large strict enough
+    h n r hn hr S ok size B irr parity quad moves sparse large strict enough packets
   exact ⟨i,m,j,im,mj,charts.charts B ok (by omega)⟩
 
 theorem IncidenceTests.boundary (h : IncidenceTests)
@@ -88,8 +89,11 @@ theorem IncidenceTests.boundary (h : IncidenceTests)
       rw [e,Submodule.mem_bot] at mem
       exact bad mem
     have enough := enough_fixed B ok (by omega) (by omega) irr ne
+    choose y hy using omitted B b ok (show 5 ≤ S.card by omega) hb
+    have counter : WindowWitness B b y := ⟨by omega,ok,by omega,irr,hb,bad,hy⟩
+    have packets := PacketTest.necessary counter
     obtain ⟨i,m,j,im,mj,c⟩ :=
-      h n r hn hr S ok size B irr parity quad moves sparse large strict enough
+      h n r hn hr S ok size B irr parity quad moves sparse large strict enough packets
     exact bad (c.joint B ok (by omega) (by omega) irr im mj b hb)
   exact matrix_detection B ok (by omega) (by omega) irr strict
 
