@@ -194,6 +194,10 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   a pivot. Above the field of unit actors a moving vacuum has FP dimension
   strictly greater than 31/10. The same bound holds for the automorphism
   witnessing a deficient surviving span by `Tower.OrbitDegree.large_at_place`.
+  Even when survivors span, row reduction of ordinary tensor products
+  can force splitting over the multipliers of the remaining span
+  (`Tower.OrbitDegree.of_fusion_pivots`). The same prime controls the
+  contributions of entire unit-actor suborbits by `Tower.OrbitDegree.pivot_test`.
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections

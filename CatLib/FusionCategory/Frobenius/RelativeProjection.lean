@@ -40,11 +40,12 @@ local notation "Zbar" => integralClosure ℤ ℂ
 local notation "D" => categoricalDimOfIso ℂ
 variable {V : Set (SimpleClass C)} {l : ℕ} {b : ℂ} {H : IntermediateField ℚ ℂ}
 
-theorem relative_projection {P : Ideal (Zbar)} (pr : P.IsPrime) (le : H ≤ K n)
+theorem project_scalar {P : Ideal (Zbar)} (pr : P.IsPrime) (le : H ≤ K n)
+    {v : ℂ} (mem : ∀ y ∈ piece C n x, v * d y ∈ K n)
     (van : ∀ y ∈ piece C n x, ∀ σ : A, H ≤ fixedBy σ →
-      Vanishes P (σ (d x * d y / weight C n x))) :
+      Vanishes P (σ (v * d y / weight C n x))) :
     ∃ r : I → ℂ, (∀ y ∈ piece C n x, r y ∈ H ∧ Vanishes P (r y)) ∧
-      (∑ y ∈ O n x, r y * d y) = d x := by
+      (∑ y ∈ O n x, r y * d y) = v := by
   let E := IntermediateField.extendScalars le
   let : FiniteDimensional ℚ (K n) := finite_stage C n
   let : FiniteDimensional ℚ E := finite_stage C n
@@ -55,9 +56,9 @@ theorem relative_projection {P : Ideal (Zbar)} (pr : P.IsPrime) (le : H ≤ K n)
     intro z hz
     let t : H := ⟨_,hz⟩
     exact (ext j (algebraMap H E t)).trans (j.commutes t)
-  let r := fun y : I => ∑ j : J, σ j (d x * d y / weight C n x)
+  let r := fun y : I => ∑ j : J, σ j (v * d y / weight C n x)
   refine ⟨r,fun y hy => ⟨?_,vanishing_sum pr _ _ (fun j => van y hy _ (fixes j))⟩,?_⟩
-  · let z : E := ⟨_,(K n).div_mem (product_mem hy) (mass_mem n x)⟩
+  · let z : E := ⟨_,(K n).div_mem (mem y hy) (mass_mem n x)⟩
     have eq : r y = algebraMap H ℂ (Algebra.trace H E z) := by
       rw [trace_eq_sum_embeddings]
       exact sum_congr rfl fun j _ => ext j z
@@ -66,10 +67,10 @@ theorem relative_projection {P : Ideal (Zbar)} (pr : P.IsPrime) (le : H ≤ K n)
   simp only [r,sum_mul]
   rw [sum_comm,sum_eq_single E.val]
   · have same (y : I) (hy : y ∈ O n x) :
-        σ E.val (d x * d y / weight C n x) = d x * d y / weight C n x :=
-      ext E.val ⟨_,(K n).div_mem (product_mem (mem_filter.mp hy).2) (mass_mem n x)⟩
+        σ E.val (v * d y / weight C n x) = v * d y / weight C n x :=
+      ext E.val ⟨_,(K n).div_mem (mem y (mem_filter.mp hy).2) (mass_mem n x)⟩
     calc
-      _ = (d x / weight C n x) * (∑ y ∈ O n x, d y ^ 2) := by
+      _ = (v / weight C n x) * (∑ y ∈ O n x, d y ^ 2) := by
         rw [mul_sum]
         apply sum_congr rfl
         intro y hy
@@ -88,7 +89,7 @@ theorem relative_projection {P : Ideal (Zbar)} (pr : P.IsPrime) (le : H ≤ K n)
       exact AlgHom.ext fun t => DFunLike.congr_fun eq t
     obtain ⟨a,ha,mv⟩ := moved
     calc
-      _ = σ j (d x / weight C n x) * (∑ y ∈ O n x, σ j (d y) * d y) := by
+      _ = σ j (v / weight C n x) * (∑ y ∈ O n x, σ j (d y) * d y) := by
         rw [mul_sum]
         apply sum_congr rfl
         intro y _
@@ -96,5 +97,12 @@ theorem relative_projection {P : Ideal (Zbar)} (pr : P.IsPrime) (le : H ≤ K n)
         ring
       _ = 0 := by rw [orthogonal _ ha mv,mul_zero]
   · simp
+
+theorem relative_projection {P : Ideal (Zbar)} (pr : P.IsPrime) (le : H ≤ K n)
+    (van : ∀ y ∈ piece C n x, ∀ σ : A, H ≤ fixedBy σ →
+      Vanishes P (σ (d x * d y / weight C n x))) :
+    ∃ r : I → ℂ, (∀ y ∈ piece C n x, r y ∈ H ∧ Vanishes P (r y)) ∧
+      (∑ y ∈ O n x, r y * d y) = d x := by
+  exact project_scalar pr le (fun _ hy => product_mem hy) van
 
 end CatLib.Frobenius.Tower.OrbitDegree
