@@ -20,6 +20,12 @@ structure CrossedModule (M P : Type*) [Group M] [Group P] where
   equivariant (g : P) (m : M) : boundary (action g m) = g * boundary m * g⁻¹
   peiffer (m n : M) : action (boundary m) n = m * n * m⁻¹
 
+/-- An isomorphism of crossed modules inducing the identity on the base. -/
+structure CrossedModule.IsoOver {M N P : Type*} [Group M] [Group N] [Group P]
+    (A : CrossedModule M P) (B : CrossedModule N P) extends M ≃* N where
+  boundary (m : M) : B.boundary (toMulEquiv m) = A.boundary m
+  action (g : P) (m : M) : toMulEquiv (A.action g m) = B.action g (toMulEquiv m)
+
 namespace CrossedModule
 variable {M P : Type*} [Group M] [Group P] (D : CrossedModule M P)
 

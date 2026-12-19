@@ -17,6 +17,7 @@ import CatLib.TensorCategory.Center.PicardClasses
 import CatLib.TensorCategory.Center.InnerDescent
 import CatLib.TensorCategory.Center.BrauerPicard
 import CatLib.TensorCategory.Center.PositiveActionOnClasses
+import CatLib.TensorCategory.Center.PicardCrossedModule
 
 /-! # Picard crossed modules -/
 
@@ -381,3 +382,70 @@ open CatLib PointedPicard
 #print axioms CatLib.PicardClasses.positive_equivariant
 #print axioms CatLib.PicardClasses.peiffer_of_commute
 #print axioms CatLib.PicardClasses.factorizableModule
+
+-- Corollary 4.8 via central coefficients and commuting stabilizers.
+#print axioms CatLib.SectionTransport.move
+#print axioms CatLib.SectionTransport.move_coeff
+#print axioms CatLib.SectionTransport.fixed_tensor
+#print axioms CatLib.SectionTransport.fixed_unit
+#print axioms CatLib.SectionTransport.move_plain
+#print axioms CatLib.SectionTransport.move_comp
+#print axioms CatLib.SectionTransport.move_left
+#print axioms CatLib.SectionTransport.evaluate
+#print axioms CatLib.SectionTransport.evaluate_coeff
+#print axioms CatLib.SectionTransport.evaluate_plain
+#print axioms CatLib.SectionTransport.evaluate_comp
+#print axioms CatLib.SectionTransport.evaluate_left
+#print axioms CatLib.SectionTransport.evaluate_post
+#print axioms CatLib.SectionTransport.evaluate_pre
+#print axioms CatLib.SectionTransport.evaluate_hom
+#print axioms CatLib.SectionTransport.Moves.coeff
+#print axioms CatLib.SectionTransport.Moves.unique
+#print axioms CatLib.SectionTransport.Moves.plain
+#print axioms CatLib.SectionTransport.Moves.comp
+#print axioms CatLib.SectionTransport.Moves.map
+#print axioms CatLib.SectionTransport.Moves.act
+#print axioms CatLib.SectionTransport.Moves.identity
+#print axioms CatLib.SectionTransport.Moves.shift
+#print axioms CatLib.SectionTransport.Moves.left
+#print axioms CatLib.SectionTransport.turn_tensor
+#print axioms CatLib.SectionTransport.central_of_turn
+#print axioms CatLib.SectionTransport.exists_coeff
+#print axioms CatLib.SectionTransport.Compatible.moves
+#print axioms CatLib.SectionTransport.Compatible.inverse
+#print axioms CatLib.SectionTransport.Compatible.move_iso
+#print axioms CatLib.SectionTransport.Pair.left
+#print axioms CatLib.SectionTransport.Pair.comp
+#print axioms CatLib.SectionTransport.Pair.braid
+#print axioms CatLib.SectionTransport.Pair.braid_inv
+#print axioms CatLib.SectionTransport.through_natural
+#print axioms CatLib.SectionTransport.Moves.through
+#print axioms CatLib.SectionTransport.shift_form
+#print axioms CatLib.SectionTransport.transfer_linearity
+#print axioms CatLib.SectionTransport.Moves.combine
+#print axioms CatLib.SectionTransport.Comparison.transport
+#print axioms CatLib.SectionTransport.combine_map
+#print axioms CatLib.SectionTransport.patch_turn
+#print axioms CatLib.SectionTransport.Comparison.compatible
+#print axioms CatLib.SectionTransport.linear_iff
+#print axioms CatLib.SectionTransport.tensor_step
+#print axioms CatLib.SectionTransport.ev_left
+#print axioms CatLib.SectionTransport.ev_positive
+#print axioms CatLib.SectionTransport.inverse_μ
+#print axioms CatLib.SectionTransport.ev_right
+#print axioms CatLib.SectionTransport.component_linear
+#print axioms CatLib.SectionTransport.component_tensor_iff
+#print axioms CatLib.SectionTransport.ofIso
+#print axioms CatLib.SectionTransport.comparison_iff
+#print axioms CatLib.SectionTransport.lift_positive
+#print axioms CatLib.SectionTransport.square
+#print axioms CatLib.SectionTransport.agreement
+#print axioms CatLib.SectionTransport.transported
+#print axioms CatLib.SectionTransport.reflect
+#print axioms CatLib.SectionTransport.commute
+#print axioms CatLib.PicardClasses.stabilizers_commute
+#print axioms CatLib.PicardClasses.positive_peiffer
+#print axioms CatLib.PicardClasses.crossedModule
+#print axioms CatLib.PicardClasses.crossedModule_boundary
+#print axioms CatLib.PicardClasses.stabilizerModule
+#print axioms CatLib.PicardClasses.stabilizerIso

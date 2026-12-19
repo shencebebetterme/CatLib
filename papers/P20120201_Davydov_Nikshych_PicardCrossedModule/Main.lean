@@ -19,6 +19,7 @@ public import CatLib.TensorCategory.Center.PicardClasses
 public import CatLib.TensorCategory.Center.InnerDescent
 public import CatLib.TensorCategory.Center.BrauerPicard
 public import CatLib.TensorCategory.Center.PositiveActionOnClasses
+public import CatLib.TensorCategory.Center.PicardCrossedModule
 
 /-! # The Picard crossed module of a braided tensor category
 
@@ -386,3 +387,70 @@ open CatLib PointedPicard
 #check CatLib.PicardClasses.positive_equivariant
 #check CatLib.PicardClasses.peiffer_of_commute
 #check CatLib.PicardClasses.factorizableModule
+
+-- Corollary 4.8 via central coefficients and commuting stabilizers.
+#check CatLib.SectionTransport.move
+#check CatLib.SectionTransport.move_coeff
+#check CatLib.SectionTransport.fixed_tensor
+#check CatLib.SectionTransport.fixed_unit
+#check CatLib.SectionTransport.move_plain
+#check CatLib.SectionTransport.move_comp
+#check CatLib.SectionTransport.move_left
+#check CatLib.SectionTransport.evaluate
+#check CatLib.SectionTransport.evaluate_coeff
+#check CatLib.SectionTransport.evaluate_plain
+#check CatLib.SectionTransport.evaluate_comp
+#check CatLib.SectionTransport.evaluate_left
+#check CatLib.SectionTransport.evaluate_post
+#check CatLib.SectionTransport.evaluate_pre
+#check CatLib.SectionTransport.evaluate_hom
+#check CatLib.SectionTransport.Moves.coeff
+#check CatLib.SectionTransport.Moves.unique
+#check CatLib.SectionTransport.Moves.plain
+#check CatLib.SectionTransport.Moves.comp
+#check CatLib.SectionTransport.Moves.map
+#check CatLib.SectionTransport.Moves.act
+#check CatLib.SectionTransport.Moves.identity
+#check CatLib.SectionTransport.Moves.shift
+#check CatLib.SectionTransport.Moves.left
+#check CatLib.SectionTransport.turn_tensor
+#check CatLib.SectionTransport.central_of_turn
+#check CatLib.SectionTransport.exists_coeff
+#check CatLib.SectionTransport.Compatible.moves
+#check CatLib.SectionTransport.Compatible.inverse
+#check CatLib.SectionTransport.Compatible.move_iso
+#check CatLib.SectionTransport.Pair.left
+#check CatLib.SectionTransport.Pair.comp
+#check CatLib.SectionTransport.Pair.braid
+#check CatLib.SectionTransport.Pair.braid_inv
+#check CatLib.SectionTransport.through_natural
+#check CatLib.SectionTransport.Moves.through
+#check CatLib.SectionTransport.shift_form
+#check CatLib.SectionTransport.transfer_linearity
+#check CatLib.SectionTransport.Moves.combine
+#check CatLib.SectionTransport.Comparison.transport
+#check CatLib.SectionTransport.combine_map
+#check CatLib.SectionTransport.patch_turn
+#check CatLib.SectionTransport.Comparison.compatible
+#check CatLib.SectionTransport.linear_iff
+#check CatLib.SectionTransport.tensor_step
+#check CatLib.SectionTransport.ev_left
+#check CatLib.SectionTransport.ev_positive
+#check CatLib.SectionTransport.inverse_μ
+#check CatLib.SectionTransport.ev_right
+#check CatLib.SectionTransport.component_linear
+#check CatLib.SectionTransport.component_tensor_iff
+#check CatLib.SectionTransport.ofIso
+#check CatLib.SectionTransport.comparison_iff
+#check CatLib.SectionTransport.lift_positive
+#check CatLib.SectionTransport.square
+#check CatLib.SectionTransport.agreement
+#check CatLib.SectionTransport.transported
+#check CatLib.SectionTransport.reflect
+#check CatLib.SectionTransport.commute
+#check CatLib.PicardClasses.stabilizers_commute
+#check CatLib.PicardClasses.positive_peiffer
+#check CatLib.PicardClasses.crossedModule
+#check CatLib.PicardClasses.crossedModule_boundary
+#check CatLib.PicardClasses.stabilizerModule
+#check CatLib.PicardClasses.stabilizerIso

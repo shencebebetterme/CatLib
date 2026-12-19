@@ -39,7 +39,17 @@ For the convention of (44), [PositiveAction](../../CatLib/TensorCategory/Center/
 
 In [PositiveClasses](../../CatLib/TensorCategory/Center/PositiveClasses.lean), `positiveIso` identifies the Picard group with the positive stabilizer. The map `inclusion` equips each module with the positive right action and embeds its class into the Brauer–Picard group. The range is precisely the preimage of the stabilizer. The group law on Picard classes is transported along the bijection, and `mul_of_product` proves agreement with any relative tensor product of the associated bimodules. In the factorizable case `positiveBoundaryIso` gives Corollary 4.6 as an isomorphism of groups.
 
-[PositiveBoundary](../../CatLib/TensorCategory/Center/PositiveBoundary.lean) shows that with a balancing twist this boundary equals the earlier boundary defined via negative induction. [The action on classes](../../CatLib/TensorCategory/Center/PositiveActionOnClasses.lean) is equivariant in general. The Peiffer identity follows if the two stabilizers centralize each other. For factorizable categories the boundary is injective and the crossed module on Picard classes follows directly.
+[PositiveBoundary](../../CatLib/TensorCategory/Center/PositiveBoundary.lean) shows that with a balancing twist this boundary equals the earlier boundary defined via negative induction. [The action on classes](../../CatLib/TensorCategory/Center/PositiveActionOnClasses.lean) is equivariant in general. The Peiffer identity reduces to commutation of the two stabilizers.
+
+## Corollary 4.8 and the Peiffer identity
+
+[PicardCrossedModule](../../CatLib/TensorCategory/Center/PicardCrossedModule.lean) proves that the two stabilizers centralize one another for every braided finite tensor category over an algebraically closed field. This proves the Peiffer identity and gives an isomorphism of crossed modules from the Picard classes with the positive right action to the positive stabilizer with restriction to the negative section. Both use the action in (59) and the same base group of braided autoequivalences. Neither factorizability nor a balancing twist is required.
+
+For the commutation argument, let $H$ be the center equivalence of a Picard module $M$ and let $K$ be trivialized on the negative section $N$.
+
+1. [Monodromy](../../CatLib/TensorCategory/Center/TransportMonodromy.lean) detects when a map $Z ⊙ m → W ⊙ n$ comes from a morphism $Z → W ⊗ N([m,n])$ in the center. Applying $K$ to this morphism and using its trivialization gives a map $KZ ⊙ m → KW ⊙ n$. [Uniqueness](../../CatLib/TensorCategory/Center/TransportRelation.lean) makes the construction independent of the chosen coefficient object.
+2. [ComparisonIsomorphism](../../CatLib/TensorCategory/Center/ComparisonIsomorphism.lean) expresses the monoidal comparison between the central action and positive induction in terms of maps on $M$. Agreement on positive objects implies [monodromy compatibility](../../CatLib/TensorCategory/Center/ComparisonMonodromy.lean). The [transported maps](../../CatLib/TensorCategory/Center/SectionComparison.lean) preserve the module and tensor equations.
+3. In the [comparison square](../../CatLib/TensorCategory/Center/TransportSquare.lean), transporting by $K$ and precomposing by $K$ give the same source. The two targets involve $KH$ and $HK$. Cancelling the dual equivalence and recovering the half-braidings gives a monoidal isomorphism $KH ≅ HK$. Theorem 4.3 then accounts for every class in the positive stabilizer.
 
 ## Restriction and conjugation
 
@@ -115,4 +125,4 @@ Here $C$ is a balanced braided fusion category over an algebraically closed fiel
 
 [ExchangeSquare](../../CatLib/FusionCategory/Center/ExchangeSquare.lean) proves $E^2 ≅ 1$ monoidally. [OneSidedMultiplication](../../CatLib/FusionCategory/Morita/OneSidedMultiplication.lean) and [OneSidedClasses](../../CatLib/FusionCategory/Morita/OneSidedClasses.lean) give closure, independence of representatives, the regular unit and the product law for any relative product $P ≃ M ⊠_C N$ of invertible bimodules. In the left-to-right convention these identities read $H_P = H_N H_M$ and $Σ(H_P) = Σ(H_N) Σ(H_M)$. The order follows the direction of transport.
 
-For the presentation by bimodules with explicit inverses, the product theorem assumes a relative product. Constructing these products and inverses for all the exact Morita representatives above and extending the crossed module identities to every finite braided tensor category remain open.
+For the presentation by bimodules with explicit inverses, the product theorem assumes a relative product. Constructing these products and inverses for all the exact Morita representatives above remains open.
