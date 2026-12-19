@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.BranchFour
 public import CatLib.FusionCategory.Frobenius.OmissionBound
-public import CatLib.FusionCategory.Frobenius.PacketQuotients
+public import CatLib.FusionCategory.Frobenius.PacketCommutant
 
 /-! # Restricting the geometric input to a single incidence -/
 @[expose] public section
@@ -56,13 +56,14 @@ def IncidenceTests : Prop :=
         B.ρ.IsIrreducible → 3*S.card + S.card%2 ≤ finrank ℂ B + 11 →
         Chord.quadraticRank S.card ≤ finrank ℂ B →
         MovesNeighbors B.ρ → SparseFans B.ρ → LargeNeighbors B.ρ → StrictImages B →
-        EnoughFixed B → PacketTest.Necessary B → PacketTest.EnoughQuotients B → PacketTest.StrictValues B →
+        EnoughFixed B → PacketTest.Necessary B → PacketTest.EnoughQuotients B →
+        PacketTest.StrictValues B → PacketTest.EnoughValues B →
         ∃ i m j : S, Gap i m ∧ Gap m j ∧ TwoCharts B i j
 
 /-- A purely linear sufficient condition for the ordered boundary step
 above five marks, for systems passing the simple quotient tests.
-In the first packet every constant right hand side
-attainable after each deletion must be globally attainable. -/
+The excess dimension after deletion must be smaller than the dimension
+of the commutant of the first packet. -/
 def PacketPatching : Prop :=
   ∀ (n r : ℕ), 6 ≤ n → 3 ≤ r →
     ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
@@ -72,13 +73,14 @@ def PacketPatching : Prop :=
         MovesNeighbors B.ρ → SparseFans B.ρ → LargeNeighbors B.ρ → StrictImages B →
         EnoughFixed B → PacketTest.Necessary B → PacketTest.EnoughQuotients B →
         ∃ p q c : S, Gap p q ∧ Gap q c ∧ (∀ i : S, p ≤ i) ∧
-          PacketTest.localValues B p q ≤ PacketTest.allValues B p q
+          finrank ℂ (PacketTest.localValues B p q) < finrank ℂ (PacketTest.commutant B p q) +
+            finrank ℂ (PacketTest.allValues B p q)
 
 theorem PacketPatching.incidence (h : PacketPatching) : IncidenceTests := by
-  intro n r hn hr S ok size B _ irr parity quad moves sparse large strict enough packets quotients values
+  intro n r hn hr S ok size B _ irr parity quad moves sparse large strict enough packets quotients _ excess
   obtain ⟨p,q,c,pq,qc,start,glue⟩ :=
     h n r hn hr S ok size B irr parity quad moves sparse large strict enough packets quotients
-  exact ((values p q c pq qc start).not_ge glue).elim
+  exact (glue.not_ge (excess p q c pq qc start)).elim
 
 /-- A sufficient geometric construction with a four-mark source. -/
 def TransverseCurves : Prop :=
@@ -88,13 +90,14 @@ def TransverseCurves : Prop :=
         B.ρ.IsIrreducible → 3*S.card + S.card%2 ≤ finrank ℂ B + 11 →
         Chord.quadraticRank S.card ≤ finrank ℂ B →
         MovesNeighbors B.ρ → SparseFans B.ρ → LargeNeighbors B.ρ → StrictImages B →
-        EnoughFixed B → PacketTest.Necessary B → PacketTest.EnoughQuotients B → PacketTest.StrictValues B →
+        EnoughFixed B → PacketTest.Necessary B → PacketTest.EnoughQuotients B →
+        PacketTest.StrictValues B → PacketTest.EnoughValues B →
         ∃ i m j l : S, Gap i m ∧ Gap m j ∧ j < l ∧ BranchFour B i m j l
 
 theorem TransverseCurves.incidence (h : TransverseCurves) : IncidenceTests := by
-  intro n r hn hr S ok size B _ irr parity quad moves sparse large strict enough packets quotients values
+  intro n r hn hr S ok size B _ irr parity quad moves sparse large strict enough packets quotients values excess
   obtain ⟨i,m,j,l,im,mj,_,charts⟩ :=
-    h n r hn hr S ok size B irr parity quad moves sparse large strict enough packets quotients values
+    h n r hn hr S ok size B irr parity quad moves sparse large strict enough packets quotients values excess
   exact ⟨i,m,j,im,mj,charts.charts B ok (by omega)⟩
 
 theorem IncidenceTests.boundary (h : IncidenceTests)
@@ -115,8 +118,9 @@ theorem IncidenceTests.boundary (h : IncidenceTests)
     have packets := PacketTest.necessary counter
     have quotients := PacketTest.enough_quotients counter
     have values := PacketTest.strict_values B ok (by omega) (by omega) irr ne
+    have excess := PacketTest.enough_values B ok (by omega) (by omega) irr ne
     obtain ⟨i,m,j,im,mj,c⟩ :=
-      h n r hn hr S ok size B irr parity quad moves sparse large strict enough packets quotients values
+      h n r hn hr S ok size B irr parity quad moves sparse large strict enough packets quotients values excess
     exact bad (c.joint B ok (by omega) (by omega) irr im mj b hb)
   exact matrix_detection B ok (by omega) (by omega) irr strict
 

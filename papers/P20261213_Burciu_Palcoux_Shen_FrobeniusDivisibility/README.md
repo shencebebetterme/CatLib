@@ -734,6 +734,17 @@ The multiplicity comes from varying both the class and the projection. Choose a 
 
 For the second inequality, retain a vector and its common right hand side as a pair. Each [single deletion](../../CatLib/FusionCategory/Frobenius/PacketRows.lean) adds at least $h$ dimensions of solutions. Combining all deletions except row $i$ gives $\operatorname{rank}(M_i-I)\le\dim U-(m-2)h$. If $k>0$, the images of the $M_i-I$ span $U$ and all contain $C_{\rm loc}(U)$. [Counting their common part only once](../../CatLib/FusionCategory/Frobenius/PacketLoss.lean) gives the stated estimate, even with $h$ in place of $dk$. The incidence and packet patching reductions now require their remaining input only on systems satisfying these tests for every simple constituent.
 
+### Counting the full commutant
+
+The [semisimple target version](../../CatLib/FusionCategory/Frobenius/PacketCommutant.lean) works without decomposing $V|_N$. In fact, for any finite-dimensional semisimple packet representation $W$,
+$$
+\dim K\cdot\dim\operatorname{Hom}_N(V,W)
+\ \le\ \dim C_{\rm loc}(W)-\dim C(W).
+$$
+The sum of the images of any family of intertwiners admits an equivariant retraction. [Projecting a global primitive](../../CatLib/FusionCategory/Frobenius/PacketLift.lean) onto that sum lets one change the primitive of each individual class.
+
+Take $W=V|_N$ and solve the linear equations $X\rho(D_i)=\rho(D_i)X$. If their solution space has dimension $e$, any gap strictly smaller than $e$ proves detection. Equality of the right hand side spaces suffices because the identity commutes with every motion. The [packet patching criterion](../../CatLib/FusionCategory/Frobenius/IncidenceTests.lean) now uses the strict numerical test. It remains open for the systems surviving the other tests.
+
 ## Conditional proof and assumptions
 
 ```lean

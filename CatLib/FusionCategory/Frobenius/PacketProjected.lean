@@ -52,7 +52,7 @@ variable {c : S} (qc : Gap q c) (first : ∀ i : S, p ≤ i)
 include ok size hr irr pq qc first
 
 include s e in
-theorem projected (onto : ∀ f : L, f ≠ 0 → Function.Surjective f.val) :
+theorem projected_of_lift (lift : CanLift B p q M) :
     ∃ F : ((ι → L) × ↥(testValues M (active p q))) →ₗ[ℂ] deletedValues p q M,
       Function.Injective F := by
   have eq (i : ι) : ∃ u : B, (u,e i) ∈ compatible s p q := by
@@ -77,7 +77,7 @@ theorem projected (onto : ∀ f : L, f ≠ 0 → Function.Surjective f.val) :
   have z : (∑ i, (f i).val (u i)) - t.val = 0 := congrArg Subtype.val h
   obtain ⟨v,hv⟩ := t.property
   have k : f = 0 := by
-    apply family_lift ok size hr irr pq s e onto f y v
+    apply family_lift ok size hr irr pq s e lift f y v
     intro j hj
     rw [hv j hj,← sub_eq_zero.mp z]
     apply Finset.sum_congr rfl
@@ -88,14 +88,25 @@ theorem projected (onto : ∀ f : L, f ≠ 0 → Function.Surjective f.val) :
   subst f
   exact Prod.ext rfl (Subtype.ext (by simpa using z))
 
-theorem projected_bound [FiniteDimensional ℂ W] (onto : ∀ f : L, f ≠ 0 → Function.Surjective f.val) :
+theorem bound_of_lift [FiniteDimensional ℂ W] (lift : CanLift B p q M) :
     finrank ℂ (invisible B) * finrank ℂ L + finrank ℂ (testValues M (active p q)) ≤
       finrank ℂ (deletedValues p q M) := by
   let := Defect.finite B ok size hr irr
   obtain ⟨t⟩ := hasSection B
-  obtain ⟨F,hF⟩ := projected ok size hr irr pq t (finBasis ℂ (invisible B)) qc first onto
+  obtain ⟨F,hF⟩ := projected_of_lift ok size hr irr pq t (finBasis ℂ (invisible B)) qc first lift
   have h := LinearMap.finrank_le_finrank_of_injective hF
   simpa only [finrank_prod,finrank_pi_fintype,Finset.sum_const,Finset.card_univ,
     Fintype.card_fin,smul_eq_mul] using h
+
+include s e in
+theorem projected (onto : ∀ f : L, f ≠ 0 → Function.Surjective f.val) :
+    ∃ F : ((ι → L) × ↥(testValues M (active p q))) →ₗ[ℂ] deletedValues p q M,
+      Function.Injective F :=
+  projected_of_lift ok size hr irr pq s e qc first (canLift_of_onto onto)
+
+theorem projected_bound [FiniteDimensional ℂ W] (onto : ∀ f : L, f ≠ 0 → Function.Surjective f.val) :
+    finrank ℂ (invisible B) * finrank ℂ L + finrank ℂ (testValues M (active p q)) ≤
+      finrank ℂ (deletedValues p q M) :=
+  bound_of_lift ok size hr irr pq qc first (canLift_of_onto onto)
 
 end CatLib.Frobenius.External.Chord.PacketTest

@@ -43,8 +43,9 @@ private theorem extend {G V W : Type} [Group G]
     rw [← End.mul_apply,← map_mul,mul_inv_cancel,map_one,End.one_apply] at eq
     rw [eq,← End.mul_apply,← map_mul,inv_mul_cancel,map_one,End.one_apply]
 
-theorem equivariant (f : L) (g : N) (v : B) :
-    f.val (B.ρ g.val v) = U.toRepresentation g (f.val v) := by
+theorem on_packet {W : Type} [AddCommGroup W] [Module ℂ W] (T : Representation ℂ N W)
+    (f : intertwining B p q (fun i => T ⟨_,motion_mem i⟩)) (g : N) (v : B) :
+    f.val (B.ρ g.val v) = T g (f.val v) := by
   let A : S → N := fun i => ⟨_,motion_mem i⟩
   have gen : N ≤ (Subgroup.closure (Set.range A)).map (N).subtype := by
     apply (Subgroup.closure_le _).mpr
@@ -53,9 +54,13 @@ theorem equivariant (f : L) (g : N) (v : B) :
   obtain ⟨k,hk,e⟩ := gen g.property
   have eq : k = g := Subtype.ext e
   subst k
-  apply extend (part B N) U.toRepresentation f.val _ _ g hk v
+  apply extend (part B N) T f.val _ _ g hk v
   rintro _ ⟨i,rfl⟩
   exact f.property i
+
+theorem equivariant (f : L) (g : N) (v : B) :
+    f.val (B.ρ g.val v) = U.toRepresentation g (f.val v) :=
+  on_packet U.toRepresentation f g v
 
 theorem onto_simple (atom : IsAtom U) (f : L) (ne : f ≠ 0) :
     Function.Surjective f.val := by

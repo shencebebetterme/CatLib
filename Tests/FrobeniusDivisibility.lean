@@ -1698,6 +1698,15 @@ end
 #print axioms External.Chord.PacketTest.weighted_dimension
 #print axioms External.Chord.PacketTest.enough_quotients
 #print axioms External.Chord.PacketTest.detect_constituent
+#print axioms External.Chord.PacketTest.on_packet
+#print axioms External.Chord.PacketTest.canLift_of_onto
+#print axioms External.Chord.PacketTest.canLift_of_semisimple
+#print axioms External.Chord.PacketTest.projected_of_lift
+#print axioms External.Chord.PacketTest.bound_of_lift
+#print axioms External.Chord.PacketTest.semisimple_bound
+#print axioms External.Chord.PacketTest.commutant_bound
+#print axioms External.Chord.PacketTest.enough_values
+#print axioms External.Chord.PacketTest.detect_commutant
 #print axioms External.Chord.Defect.matrix_detection
 #print axioms PathGeometry.TwoCharts.joint
 #print axioms PathGeometry.branch_face
