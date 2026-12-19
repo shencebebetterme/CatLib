@@ -13,6 +13,7 @@ import CatLib.FusionCategory.Deligne.MarkedExtension
 import CatLib.FusionCategory.Deligne.ForwardClasses
 import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
 import CatLib.FusionCategory.Deligne.ReverseClasses
+import CatLib.TensorCategory.Factorization.ExtensionEquivalence
 
 /-! # Exact factorization with no ambient braiding -/
 
@@ -136,3 +137,10 @@ example {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionC
 #print axioms CatLib.ClosedSimpleClasses.ExactFactorization.regular_sequence
 #print axioms CatLib.ClosedSimpleClasses.ExactFactorization.reverse_is_fusion
 #print axioms CatLib.ClosedSimpleClasses.ExactFactorization.reverse_classes
+
+-- Inverse comparison with matching module and regular dual endpoints.
+#print axioms CatLib.RelativeSequence.Extension.IsForward.recover
+#print axioms CatLib.RelativeSequence.Extension.reverse_alpha
+#print axioms CatLib.FiniteFactorization.Diagram.IsReverse.recover
+#print axioms CatLib.FiniteFactorization.alpha_beta
+#print axioms CatLib.RelativeSequence.Extension.factorizationEquiv

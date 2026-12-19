@@ -15,6 +15,7 @@ public import CatLib.FusionCategory.Deligne.MarkedExtension
 public import CatLib.FusionCategory.Deligne.ForwardClasses
 public import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
 public import CatLib.FusionCategory.Deligne.ReverseClasses
+public import CatLib.TensorCategory.Factorization.ExtensionEquivalence
 
 /-! # Exact factorizations and extensions of fusion categories
 
@@ -136,3 +137,10 @@ open CatLib.ClosedSimpleClasses
 #check CatLib.ClosedSimpleClasses.ExactFactorization.regular_sequence
 #check CatLib.ClosedSimpleClasses.ExactFactorization.reverse_is_fusion
 #check CatLib.ClosedSimpleClasses.ExactFactorization.reverse_classes
+
+-- Inverse comparison with matching module and regular dual endpoints.
+#check CatLib.RelativeSequence.Extension.IsForward.recover
+#check CatLib.RelativeSequence.Extension.reverse_alpha
+#check CatLib.FiniteFactorization.Diagram.IsReverse.recover
+#check CatLib.FiniteFactorization.alpha_beta
+#check CatLib.RelativeSequence.Extension.factorizationEquiv

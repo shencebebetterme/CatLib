@@ -41,8 +41,8 @@ private theorem identity_of_eq {C N : Type*} [Category* C] [Category* N]
 
 variable {k : Type v} [Field k] {A B E W : Type*}
     [Category.{v} A] [Category.{v} B] [Category.{v} E] [Category.{v} W]
-    [FiniteTensorCategory k A] [FiniteTensorCategory k B] [FiniteTensorCategory k E]
-    [Abelian W] [Linear k W] [s : MonoidalLeftAction A W] [LinearModuleCategory A W k]
+    [MonoidalCategory A] [RigidCategory A] [FiniteTensorCategory k B] [FiniteTensorCategory k E]
+    [Abelian W] [Linear k W] [s : MonoidalLeftAction A W] [∀ X : A, (actionLeft W X).Linear k]
     (F : B ⥤ DualModuleCategory A W k) [F.Monoidal]
     [l : letI := RestrictAction.action F W; LinearModuleCategory B W k]
     (b : letI := RestrictAction.action F W; DualModel k B W E)

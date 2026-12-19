@@ -85,14 +85,18 @@ private theorem action_ext {P N : Type*} [Category* P] [Category* N]
   subst d
   rfl
 
-omit [FiniteAbelianCategory k M] in
+section
+variable {U L : Type*} [Category.{v} U] [MonoidalCategory U] [RigidCategory U]
+    [Category.{v} L] [Abelian L] [Linear k L] [t : MonoidalLeftAction U L]
+    [∀ X : U, (actionLeft L X).Linear k]
+
 /-- For any tensor functor to the commutant the twice-restricted
 action agrees with the original one, including its associator. -/
 theorem restricted_action {P : Type*} [Category* P] [MonoidalCategory P]
-    (F : P ⥤ DualModuleCategory A M k) [F.Monoidal] :
-    letI := RestrictAction.action F M
-    RestrictAction.action (doubleDualAction k A M ⋙ dualTensorFunctor k F M) M = s := by
-  let := RestrictAction.action F M
+    (F : P ⥤ DualModuleCategory U L k) [F.Monoidal] :
+    letI := RestrictAction.action F L
+    RestrictAction.action (doubleDualAction k U L ⋙ dualTensorFunctor k F L) L = t := by
+  let := RestrictAction.action F L
   refine action_ext _ _ rfl HEq.rfl HEq.rfl ?_ ?_
   · apply heq_of_eq
     funext X Y m
@@ -102,8 +106,10 @@ theorem restricted_action {P : Type*} [Category* P] [MonoidalCategory P]
   · apply heq_of_eq
     funext m
     apply Iso.ext
-    change (((λₗ[A] m).hom ≫ 𝟙 _) ≫ 𝟙 _) = _
+    change (((λₗ[U] m).hom ≫ 𝟙 _) ≫ 𝟙 _) = _
     simp
+
+end
 
 /-- The bidual evaluation recovers the given action including both
 structural isomorphisms. -/

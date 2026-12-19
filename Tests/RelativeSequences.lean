@@ -41,6 +41,7 @@ import CatLib.FusionCategory.Deligne.RegularCounterexample
 import CatLib.TensorCategory.RelativeSequence.NoActionComparison
 import CatLib.TensorCategory.RelativeSequence.TransposeLift
 import CatLib.TensorCategory.RelativeSequence.TransposeRestriction
+import CatLib.TensorCategory.RelativeSequence.CommonDual
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -729,3 +730,29 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.IdentityLineator.right_of_square
 #print axioms CatLib.IdentityLineator.transpose_pull_map
 #print axioms CatLib.IdentityLineator.transpose_pull
+
+-- Proposition 4.2(ii) via classification by factorizations with fixed dual endpoints.
+#print axioms CatLib.RelativeSequence.ExteriorRight.pair_of_right
+#print axioms CatLib.FiniteFactorization.firstFactor_equivalence
+#print axioms CatLib.FiniteFactorization.partner
+#print axioms CatLib.FiniteFactorization.partner_cancel
+#print axioms CatLib.FiniteFactorization.partner_square
+#print axioms CatLib.FiniteFactorization.Induced.RepresentsAt
+#print axioms CatLib.FiniteFactorization.betaAt
+#print axioms CatLib.FiniteFactorization.Induced.RepresentsAt.beta_eq
+#print axioms CatLib.RelativeSequence.Extension.IsForward.recover
+#print axioms CatLib.RelativeSequence.Extension.reverseClasses
+#print axioms CatLib.RelativeSequence.Extension.reverse_alpha
+#print axioms CatLib.RelativeSequence.DualModel.transposeAlong
+#print axioms CatLib.RelativeSequence.DualModel.transposeAlong_map
+#print axioms CatLib.ExtensionLift.transpose_lift_along
+#print axioms CatLib.IdentityLineator.quotient_lineator
+#print axioms CatLib.IdentityLineator.recover_translation_map
+#print axioms CatLib.IdentityLineator.recover_translations
+#print axioms CatLib.FiniteFactorization.Diagram.IsReverse.recover
+#print axioms CatLib.FiniteFactorization.alpha_beta
+#print axioms CatLib.FiniteFactorization.betaAt_injective
+#print axioms CatLib.RelativeSequence.DualModel.oppositeEndpoint
+#print axioms CatLib.RelativeSequence.Extension.factorizationEquiv
+#print axioms CatLib.RelativeSequence.Extension.commonDual
+#print axioms CatLib.RelativeSequence.Extension.regularKernel

@@ -21,6 +21,7 @@ public import CatLib.TensorCategory.Module.MarkedLift
 public import CatLib.TensorCategory.Module.PullbackSquare
 public import CatLib.TensorCategory.Factorization.ReverseClasses
 public import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
+public import CatLib.TensorCategory.Factorization.ExtensionEquivalence
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -304,3 +305,10 @@ open CatLib
 -- Definition 3.1(ii) and marked extensions.
 #check CatLib.RelativeSequence.Extension.ofSequence
 #check CatLib.RelativeSequence.Extension.conditions
+
+-- Inverse comparison with matching module and regular dual endpoints.
+#check CatLib.RelativeSequence.Extension.IsForward.recover
+#check CatLib.RelativeSequence.Extension.reverse_alpha
+#check CatLib.FiniteFactorization.Diagram.IsReverse.recover
+#check CatLib.FiniteFactorization.alpha_beta
+#check CatLib.RelativeSequence.Extension.factorizationEquiv

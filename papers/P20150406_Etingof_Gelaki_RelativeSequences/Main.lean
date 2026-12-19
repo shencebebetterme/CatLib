@@ -41,6 +41,7 @@ public import CatLib.FusionCategory.Deligne.RegularCounterexample
 public import CatLib.TensorCategory.RelativeSequence.NoActionComparison
 public import CatLib.TensorCategory.RelativeSequence.TransposeLift
 public import CatLib.TensorCategory.RelativeSequence.TransposeRestriction
+public import CatLib.TensorCategory.RelativeSequence.CommonDual
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -729,3 +730,29 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.IdentityLineator.right_of_square
 #check CatLib.IdentityLineator.transpose_pull_map
 #check CatLib.IdentityLineator.transpose_pull
+
+-- Proposition 4.2(ii) via classification by factorizations with fixed dual endpoints.
+#check CatLib.RelativeSequence.ExteriorRight.pair_of_right
+#check CatLib.FiniteFactorization.firstFactor_equivalence
+#check CatLib.FiniteFactorization.partner
+#check CatLib.FiniteFactorization.partner_cancel
+#check CatLib.FiniteFactorization.partner_square
+#check CatLib.FiniteFactorization.Induced.RepresentsAt
+#check CatLib.FiniteFactorization.betaAt
+#check CatLib.FiniteFactorization.Induced.RepresentsAt.beta_eq
+#check CatLib.RelativeSequence.Extension.IsForward.recover
+#check CatLib.RelativeSequence.Extension.reverseClasses
+#check CatLib.RelativeSequence.Extension.reverse_alpha
+#check CatLib.RelativeSequence.DualModel.transposeAlong
+#check CatLib.RelativeSequence.DualModel.transposeAlong_map
+#check CatLib.ExtensionLift.transpose_lift_along
+#check CatLib.IdentityLineator.quotient_lineator
+#check CatLib.IdentityLineator.recover_translation_map
+#check CatLib.IdentityLineator.recover_translations
+#check CatLib.FiniteFactorization.Diagram.IsReverse.recover
+#check CatLib.FiniteFactorization.alpha_beta
+#check CatLib.FiniteFactorization.betaAt_injective
+#check CatLib.RelativeSequence.DualModel.oppositeEndpoint
+#check CatLib.RelativeSequence.Extension.factorizationEquiv
+#check CatLib.RelativeSequence.Extension.commonDual
+#check CatLib.RelativeSequence.Extension.regularKernel
