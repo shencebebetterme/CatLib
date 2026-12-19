@@ -2,6 +2,14 @@
 
 Alexei Davydov and Dmitri Nikshych · [preprint](https://arxiv.org/abs/1202.0061v1) · [Lean reader](Main.lean) · [axiom checks](../../Tests/PicardCrossedModule.lean)
 
+## Restriction and conjugation
+
+[NegativeRestriction](../../CatLib/FusionCategory/Center/NegativeRestriction.lean) and [RestrictionHom](../../CatLib/FusionCategory/Center/RestrictionHom.lean) construct the homomorphism $Σ$ in (57) for linear braided monoidal categories. A symmetry that is tensor-trivializable on the positive section preserves the negative section because the two centralize one another. Its restriction is uniquely determined up to monoidal natural isomorphism. The kernel consists of the classes trivializable on both sections. Every element of the image is tensor-trivializable on the Müger center.
+
+[BraidedInduction](../../CatLib/FusionCategory/Center/BraidedInduction.lean) and [RestrictionAction](../../CatLib/FusionCategory/Center/RestrictionAction.lean) prove that (59) defines an action and that $Σ$ is equivariant. These results work over a field without a finiteness or semisimplicity assumption.
+
+[FactorizableRestriction](../../CatLib/FusionCategory/Center/FactorizableRestriction.lean) proves the autoequivalence statement used in Corollary 4.6 and the crossed module in Corollary 4.8 for **factorizable braided multitensor categories**. The hypothesis is that the canonical functor from the Deligne product to the center is an equivalence. To prove injectivity, [PairSections](../../CatLib/CategoryTheory/Monoidal/PairSections.lean) combines the two trivializations and [DeligneReflection](../../CatLib/CategoryTheory/Monoidal/DeligneReflection.lean) extends the resulting monoidal comparison from exterior pairs. For surjectivity, [DeligneSymmetry](../../CatLib/TensorCategory/DeligneSymmetry.lean) changes the second factor by the prescribed autoequivalence. The two unit sections recover the required restrictions. Injectivity then gives the Peiffer identity from equivariance.
+
 ## The categorical boundary in the pointed case
 
 Let $C$ be a braided category of finite-dimensional graded spaces defined by an abelian three-cocycle over an algebraically closed field of characteristic zero. The two groups in [PointedCrossedModule](../../CatLib/Models/GradedVec/Twist/PointedCrossedModule.lean) are the group of linear braided autoequivalences of $C$ and the subgroup of linear braided autoequivalences of its Drinfeld center that are tensor-trivializable on the positive copy. Both groups use monoidal natural isomorphism classes.

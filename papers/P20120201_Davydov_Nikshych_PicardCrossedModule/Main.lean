@@ -5,6 +5,7 @@ Created: 2026-12-18 03:52:30 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Center.FactorizableRestriction
 public import CatLib.FusionCategory.Pointed.MonoidalBoundary
 public import CatLib.GroupTheory.SymmetricPicard
 public import CatLib.Models.GradedVec.Twist.PointedCrossedModule
@@ -28,6 +29,25 @@ open CatLib PointedPicard
 #check BraidedAutEquivClass.mem_trivialOn
 #check FusionCenter.map_positive
 #check FusionCenter.braidedInductionHom
+
+-- Equations (57), (59) and the autoequivalence side of Corollaries 4.6 and 4.8.
+#check BraidedAutEquivClass.restricts_of_iff
+#check FusionCenter.negative_lift
+#check FusionCenter.exists_negative
+#check FusionCenter.restrictionHom
+#check FusionCenter.restriction_eq_iff
+#check FusionCenter.restriction_eq_one_iff
+#check FusionCenter.restriction_transparent
+#check FusionCenter.induced_positive
+#check FusionCenter.induced_negative
+#check FusionCenter.restrictionAction_val
+#check FusionCenter.restriction_equivariant
+#check DeligneTensorProduct.monoidallyIsomorphic_of_exterior
+#check DeligneTensorProduct.braided_comparison
+#check FusionCenter.centerProduct
+#check FusionCenter.extend_second
+#check FusionCenter.factorizableRestriction
+#check FusionCenter.factorizableCrossedModule
 
 -- Proposition 5.1, Corollary 5.2 and Remark 5.3.
 #check AbelianThreeCocycle.modulePairing_apply

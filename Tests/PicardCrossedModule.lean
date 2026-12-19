@@ -3,6 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-18 03:52:32 +08:00
 -/
+import CatLib.FusionCategory.Center.FactorizableRestriction
 import CatLib.FusionCategory.Pointed.MonoidalBoundary
 import CatLib.GroupTheory.SymmetricPicard
 import CatLib.Models.GradedVec.Twist.PointedCrossedModule
@@ -23,6 +24,25 @@ open CatLib PointedPicard
 #print axioms BraidedAutEquivClass.mem_trivialOn
 #print axioms FusionCenter.map_positive
 #print axioms FusionCenter.braidedInductionHom
+
+-- Equations (57), (59) and the autoequivalence side of Corollaries 4.6 and 4.8.
+#print axioms BraidedAutEquivClass.restricts_of_iff
+#print axioms FusionCenter.negative_lift
+#print axioms FusionCenter.exists_negative
+#print axioms FusionCenter.restrictionHom
+#print axioms FusionCenter.restriction_eq_iff
+#print axioms FusionCenter.restriction_eq_one_iff
+#print axioms FusionCenter.restriction_transparent
+#print axioms FusionCenter.induced_positive
+#print axioms FusionCenter.induced_negative
+#print axioms FusionCenter.restrictionAction_val
+#print axioms FusionCenter.restriction_equivariant
+#print axioms DeligneTensorProduct.monoidallyIsomorphic_of_exterior
+#print axioms DeligneTensorProduct.braided_comparison
+#print axioms FusionCenter.centerProduct
+#print axioms FusionCenter.extend_second
+#print axioms FusionCenter.factorizableRestriction
+#print axioms FusionCenter.factorizableCrossedModule
 
 -- Proposition 5.1, Corollary 5.2 and Remark 5.3.
 #print axioms AbelianThreeCocycle.modulePairing_apply
