@@ -20,6 +20,7 @@ import CatLib.TensorCategory.RelativeSequence.DualTransport
 import CatLib.TensorCategory.RelativeSequence.SliceExactness
 import CatLib.TensorCategory.RelativeSequence.NormalQuotient
 import CatLib.TensorCategory.RelativeSequence.NormalSubobject
+import CatLib.TensorCategory.RelativeSequence.SubquotientDominance
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -277,3 +278,14 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RelativeSequence.Extends.subobjects_of_normal
 #print axioms CatLib.RelativeSequence.Extends.normal_iff_injectives
 #print axioms CatLib.RelativeSequence.Extends.normal_iff_subobjects
+
+-- Subquotient dominance and Theorem 3.4.
+#print axioms CatLib.ProjectiveEvaluation.column_extend
+#print axioms CatLib.ProjectiveEvaluation.probe_ext
+#print axioms CatLib.ProjectiveEvaluation.mono_app
+#print axioms CatLib.ProjectiveEvaluation.projective
+#print axioms CatLib.ProjectiveEvaluation.dominant
+#print axioms CatLib.RelativeSequence.Extends.transitive_of_subquotients
+#print axioms CatLib.RelativeSequence.Extends.surjective_iff_dominant
+#print axioms CatLib.RelativeSequence.Extends.dominant_dimension_criterion
+#print axioms CatLib.RelativeSequence.Extends.exact_iff_dominant_dimension

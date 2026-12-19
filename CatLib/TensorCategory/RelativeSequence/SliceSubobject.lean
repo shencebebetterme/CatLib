@@ -6,7 +6,7 @@ Created: 2026-12-19 19:02:10 +08:00
 module
 
 public import CatLib.TensorCategory.RelativeSequence.NormalQuotient
-public import CatLib.CategoryTheory.Linear.FiniteCopowerFunctor
+public import CatLib.CategoryTheory.Abelian.ProjectiveEvaluation
 
 /-! # Projective probes for the largest subobject on the unit slice -/
 
@@ -60,7 +60,7 @@ theorem largest_subobject_of_components (mono : ∀ m, Mono (p.hom.app m)) (h : 
     rw [Category.assoc,eq,Category.assoc,p.hom.naturality,← Category.assoc,eq,f.hom.naturality]
   · exact ObjectProperty.hom_ext _ (NatTrans.ext (funext eq))
 
-open FiniteCopower Opposite
+open FiniteCopower Opposite ProjectiveEvaluation
 omit [IsAlgClosed k] [FiniteAbelianCategory k N] in
 /-- At a projective input, the natural transformation test detects
 every morphism from the unit slice. -/
@@ -72,30 +72,12 @@ theorem LargestSliceSubobject.projective_factor (h : LargestSliceSubobject T p)
   let : J.Linear k := (T.tensor.property.2 _).2
   let V := (linearCoyoneda k M).obj (op m)
   let (x : M) : Module.Finite k (V.obj x) := inferInstanceAs (Module.Finite k (m ⟶ x))
-  let : PreservesFiniteColimits V := linearCoyoneda_preservesFiniteColimits_of_projective k m
-  let H : RightExactLinearFunctor k M N := ⟨ofFunctor k V (J.obj n),
-    ⟨(inferInstance : PreservesFiniteColimits (ofFunctor k V (J.obj n))),inferInstance⟩⟩
+  let H := probe k m (J.obj n)
   have t : OnSlice T H := fun x => ⟨obj k (V.obj x) n,⟨FiniteCopower.mapIso k (V.obj x) n J
     (Iso.refl _) (LinearEquiv.refl k (V.obj x))⟩⟩
-  let : F.obj.Linear k := F.property.2
-  let : F.obj.Additive := rightExactFunctor_le_additiveFunctor _ _ _ F.property.1
-  let d (x : M) : V.obj x →ₗ[k] (J.obj n ⟶ F.obj.obj x) :=
-    (Linear.leftComp k _ f).comp (F.obj.mapLinearMap k)
-  let a : H ⟶ F := ObjectProperty.homMk {
-    app := fun x => desc k (d x)
-    naturality := by
-      intro x y u
-      apply FiniteCopower.hom_ext k
-      intro v
-      change ι k _ _ v ≫ (ofFunctor k V (J.obj n)).map u ≫ desc k (d y) =
-        ι k _ _ v ≫ desc k (d x) ≫ F.obj.map u
-      rw [ι_ofFunctor_map_assoc,ι_desc,ι_desc_assoc]
-      change f ≫ F.obj.map (v ≫ u) = (f ≫ F.obj.map v) ≫ F.obj.map u
-      rw [F.obj.map_comp,Category.assoc] }
-  obtain ⟨b,e⟩ := h.2.2 H t a
-  refine ⟨ι k (V.obj m) (J.obj n) (𝟙 m) ≫ b.hom.app m,?_⟩
-  rw [Category.assoc,show b.hom.app m ≫ p.hom.app m = desc k (d m) from
-    NatTrans.congr_app (congrArg (fun z => z.hom) e) m,ι_desc]
-  change f ≫ F.obj.map (𝟙 m) = f
-  rw [F.obj.map_id,Category.comp_id]
+  obtain ⟨b,e⟩ := h.2.2 H t (extend (F := F) f)
+  refine ⟨column k m (J.obj n) ≫ b.hom.app m,?_⟩
+  rw [Category.assoc,show b.hom.app m ≫ p.hom.app m = (extend (F := F) f).hom.app m from
+    NatTrans.congr_app (congrArg (fun z => z.hom) e) m,column_extend]
+
 end CatLib.RelativeSequence

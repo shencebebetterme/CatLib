@@ -6,6 +6,7 @@ Created: 2026-12-19 19:03:12 +08:00
 module
 
 public import CatLib.TensorCategory.RelativeSequence.SliceSubobject
+public import CatLib.TensorCategory.RelativeSequence.SubquotientDominance
 public import CatLib.TensorCategory.Distinguished.Duality
 public import CatLib.TensorCategory.Module.ActionFirstExact
 
@@ -124,7 +125,7 @@ theorem Extends.subobjects_of_normal (nor : Normal B T) : ∀ X : B, SubnormalAt
 
 /-- Lemma 3.3(i),(iii). It suffices to test the largest subobject at
 indecomposable injectives. -/
-theorem Extends.normal_iff_injectives (dom : Surjective B T)
+theorem Extends.normal_iff_injectives (dom : IsDominant (action B T))
     (ta : TransitiveAction A M) (nz : ∃ m : M, ¬ IsZero m) :
     Normal B T ↔ ∀ X : B, Injective X → Indecomposable X → SubnormalAt T X := by
   refine ⟨fun h X _ _ => e.subobjects_of_normal ker h X,?_⟩
@@ -136,10 +137,10 @@ theorem Extends.normal_iff_injectives (dom : Surjective B T)
     e.kernel_le ((TensorFunctor.image_subcategory k i).dual (ker Y hy)).2
   have t := h (ᘁX) (injective_of_projective _) (indecomposable_leftDual ind)
   let u := rightDualIso (RightRigidCategory.rightDual (ᘁX : B)).exact (HasLeftDual.exact (Y := X))
-  exact NormalAt.of_iso u (t.dual d (ModuleWeight.exact k (e.transitive dom ta)))
+  exact NormalAt.of_iso u (t.dual d (ModuleWeight.exact k (e.transitive_of_subquotients dom ta)))
 
 /-- Definition 3.1(i) and (ii) agree in the right exact functor model. -/
-theorem Extends.normal_iff_subobjects (dom : Surjective B T)
+theorem Extends.normal_iff_subobjects (dom : IsDominant (action B T))
     (ta : TransitiveAction A M) (nz : ∃ m : M, ¬ IsZero m) :
     Normal B T ↔ ∀ X : B, SubnormalAt T X :=
   ⟨e.subobjects_of_normal ker,fun h => (e.normal_iff_injectives ker dom ta nz).mpr
