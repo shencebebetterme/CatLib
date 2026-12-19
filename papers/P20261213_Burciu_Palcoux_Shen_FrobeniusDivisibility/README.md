@@ -721,6 +721,19 @@ To see this, lift classes $a\in K$ linearly to cocycles $b_a$. Consider the [spa
 
 Thus equality $C=C_{\rm loc}$ proves boundary detection. For six or more marks, [Theorem 1.1 via packet patching](../../CatLib/FusionCategory/Frobenius/IncidenceTests.lean) allows this equality on the remaining systems in place of a geometric incidence construction. The universal equality is a sufficient condition still to be proved. Configuration integrality, the residual center braid condition and the five-mark tests remain separate hypotheses.
 
+### A test on any simple constituent of the first packet
+
+Let $V$ be the irreducible coefficient system above, $N$ the first packet subgroup and $U$ a simple constituent of $V|_N$. Write $d=\dim\operatorname{Hom}_N(V,U)$, $m=s-2$ and $k=\dim K$. Form the two spaces of right hand sides on $U$ alone, with the motion matrices restricted to $U$. Put $c=\dim C(U)$ and $h=\dim C_{\rm loc}(U)-c$. The [constituent bounds](../../CatLib/FusionCategory/Frobenius/PacketQuotients.lean) give
+$$
+d k\le h,\qquad
+\bigl(m(m-1)-1\bigr) d k+(m-1)c\le (m-1)\dim U .
+$$
+In particular **one** constituent with $h<d$ proves detection. For example, with six marks and a constituent occurring twice, one missed class requires $\dim U-c\ge 8$, and two missed classes require $\dim U-c\ge 15$.
+
+The multiplicity comes from varying both the class and the projection. Choose a basis of $K$ and put the lifted cocycles in separate copies of $V$. Semisimplicity on the normal subgroup gives a [supporting subspace invariant under the whole group](../../CatLib/FusionCategory/Frobenius/AffineIrreducible.lean). Since the group operators span all endomorphisms of $V$, any nonzero family of maps killing this subspace would give a [nontrivial scalar relation](../../CatLib/FusionCategory/Frobenius/AffineFamily.lean) among the restricted classes. A global solution on $U$ can be lifted through any nonzero projection to $U$. This proves [independence modulo globally attainable values](../../CatLib/FusionCategory/Frobenius/PacketProjected.lean).
+
+For the second inequality, retain a vector and its common right hand side as a pair. Each [single deletion](../../CatLib/FusionCategory/Frobenius/PacketRows.lean) adds at least $h$ dimensions of solutions. Combining all deletions except row $i$ gives $\operatorname{rank}(M_i-I)\le\dim U-(m-2)h$. If $k>0$, the images of the $M_i-I$ span $U$ and all contain $C_{\rm loc}(U)$. [Counting their common part only once](../../CatLib/FusionCategory/Frobenius/PacketLoss.lean) gives the stated estimate, even with $h$ in place of $dk$. The incidence and packet patching reductions now require their remaining input only on systems satisfying these tests for every simple constituent.
+
 ## Conditional proof and assumptions
 
 ```lean

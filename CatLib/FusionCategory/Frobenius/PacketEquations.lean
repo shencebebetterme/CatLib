@@ -24,8 +24,9 @@ local notation "D" => packetStep (S := S) n r p q
 open Defect
 
 /-- Right hand sides shared by all equations indexed by A. -/
-def constantValues (p q : S) (A : Finset S) : Submodule ℂ B where
-  carrier := {u | ∃ y : B, ∀ i ∈ A, B.ρ (packetStep n r p q i) y - y = u}
+def testValues {W : Type} [AddCommGroup W] [Module ℂ W]
+    (M : S → End ℂ W) (A : Finset S) : Submodule ℂ W where
+  carrier := {u | ∃ y : W, ∀ i ∈ A, M i y - y = u}
   zero_mem' := ⟨0,fun i _ => by rw [map_zero,sub_self]⟩
   add_mem' := by
     rintro _ _ ⟨y,hy⟩ ⟨z,hz⟩
@@ -33,6 +34,9 @@ def constantValues (p q : S) (A : Finset S) : Submodule ℂ B where
   smul_mem' := by
     rintro a _ ⟨y,hy⟩
     exact ⟨a • y,fun i hi => by rw [map_smul,← smul_sub,hy i hi]⟩
+
+def constantValues (p q : S) (A : Finset S) :=
+  testValues (fun i => B.ρ (packetStep n r p q i)) A
 
 def allValues (p q : S) := constantValues B p q (active p q)
 

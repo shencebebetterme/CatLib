@@ -40,12 +40,11 @@ theorem difference (g : G) (x y : B) :
 
 variable [FiniteDimensional ℂ B] (irr : B.ρ.IsIrreducible)
 
-include irr in
-theorem inf_supports {U W : Subrepresentation (part B N)}
+omit norm [FiniteDimensional ℂ B] in
+theorem inf_supports_ss (ss : (part B N).IsSemisimpleRepresentation) {U W : Subrepresentation (part B N)}
     (h : Supports b N U) (k : Supports b N W) : Supports b N (U ⊓ W) := by
   obtain ⟨x,hx⟩ := h
   obtain ⟨y,hy⟩ := k
-  have ss : (part B N).IsSemisimpleRepresentation := normal_restriction B.ρ N inferInstance
   obtain ⟨p,i,e⟩ := split ss (U ⊔ W)
   have mem : (p (x-y) : B) ∈ U.toSubmodule ⊔ W.toSubmodule := (p _).property
   obtain ⟨u,hu,w,hw,t⟩ := Submodule.mem_sup.mp mem
@@ -79,6 +78,11 @@ theorem inf_supports {U W : Subrepresentation (part B N)}
   rw [g]
   exact W.toSubmodule.add_mem (hy n) (W.toSubmodule.sub_mem (W.apply_mem_toSubmodule n hw) hw)
 
+include irr in
+theorem inf_supports {U W : Subrepresentation (part B N)}
+    (h : Supports b N U) (k : Supports b N W) : Supports b N (U ⊓ W) :=
+  inf_supports_ss b N (normal_restriction B.ρ N inferInstance) h k
+
 def shifted (g : G) (U : Subrepresentation (part B N)) : Subrepresentation (part B N) where
   toSubmodule := U.toSubmodule.comap (B.ρ g)
   apply_mem_toSubmodule n v hv := by
@@ -97,34 +101,47 @@ theorem shift_supports {U : Subrepresentation (part B N)} (h : Supports b N U) (
     ← map_inv,← map_mul,← map_mul,← map_mul,mul_inv_cancel,map_one]
   exact hx ⟨_,norm.conj_mem _ n.property g⟩
 
-include irr in
-theorem full_support (bad : ¬ ∃ v : B, N ≤ fixesNegative b v)
-    (U : Subrepresentation (part B N)) (h : Supports b N U) : U = ⊤ := by
+/-- For a semisimple restriction, any supporting direction contains a
+supporting direction invariant under the entire ambient group. -/
+theorem ambient_support (ss : (part B N).IsSemisimpleRepresentation)
+    (U : Subrepresentation (part B N)) (h : Supports b N U) :
+    ∃ A : Subrepresentation B.ρ, A.toSubmodule ≤ U.toSubmodule ∧
+      ∃ v : B, ∀ n : N, transform b n.val v - v ∈ A.toSubmodule := by
   suffices ∀ (k : ℕ) (W : Subrepresentation (part B N)),
-      finrank ℂ W.toSubmodule = k → Supports b N W → W = ⊤ from this _ U rfl h
+      finrank ℂ W.toSubmodule = k → Supports b N W →
+      ∃ A : Subrepresentation B.ρ, A.toSubmodule ≤ W.toSubmodule ∧
+      ∃ v : B, ∀ n : N, transform b n.val v - v ∈ A.toSubmodule from this _ U rfl h
   intro k
   induction k using Nat.strong_induction_on with
   | h k ih =>
     intro W dim hw
+    by_cases small : ∃ L : Subrepresentation (part B N), L < W ∧ Supports b N L
+    · obtain ⟨L,lt,hl⟩ := small
+      have rank := Submodule.finrank_lt_finrank_of_lt (show L.toSubmodule < W.toSubmodule from lt)
+      obtain ⟨A,le,hA⟩ := ih _ (rank.trans_eq dim) _ rfl hl
+      exact ⟨A,le.trans (show L.toSubmodule ≤ W.toSubmodule from lt.le),hA⟩
     have le (L : Subrepresentation (part B N)) (hl : Supports b N L) : W ≤ L := by
       by_contra nle
       have lt : W ⊓ L < W := lt_of_le_of_ne inf_le_left (fun e => nle (inf_eq_left.mp e))
-      have rank := Submodule.finrank_lt_finrank_of_lt (show (W ⊓ L).toSubmodule < W.toSubmodule from lt)
-      have t := ih _ (rank.trans_eq dim) _ rfl (inf_supports b N irr hw hl)
-      rw [t] at lt
-      exact not_top_lt lt
+      exact small ⟨_,lt,inf_supports_ss b N ss hw hl⟩
     let A : Subrepresentation B.ρ := {
       toSubmodule := W.toSubmodule
       apply_mem_toSubmodule := fun g _ hv => le _ (shift_supports b N hw g) hv }
-    rcases eq_bot_or_eq_top A with e|e
-    · obtain ⟨v,hv⟩ := hw
-      apply (bad ⟨v,?_⟩).elim
-      intro g hg
-      have c : transform b g v - v ∈ A.toSubmodule := hv ⟨g,hg⟩
-      rw [e] at c
-      have f : B.ρ g v - b g = v := sub_eq_zero.mp c
-      exact sub_eq_iff_eq_add.mpr ((eq_add_of_sub_eq f).trans (add_comm _ _))
-    exact SetLike.ext fun v => show v ∈ A ↔ v ∈ (⊤ : Subrepresentation B.ρ) from by rw [e]
+    exact ⟨A,le_rfl,hw⟩
+
+include irr in
+theorem full_support (bad : ¬ ∃ v : B, N ≤ fixesNegative b v)
+    (U : Subrepresentation (part B N)) (h : Supports b N U) : U = ⊤ := by
+  obtain ⟨A,le,v,hv⟩ := ambient_support b N (normal_restriction B.ρ N inferInstance) U h
+  rcases eq_bot_or_eq_top A with e|e
+  · apply (bad ⟨v,?_⟩).elim
+    intro g hg
+    have c : transform b g v - v ∈ A.toSubmodule := hv ⟨g,hg⟩
+    rw [e] at c
+    have f : B.ρ g v - b g = v := sub_eq_zero.mp c
+    exact sub_eq_iff_eq_add.mpr ((eq_add_of_sub_eq f).trans (add_comm _ _))
+  rw [e] at le
+  exact top_unique le
 
 include irr in
 theorem centralizer_trivial (bad : ¬ ∃ v : B, N ≤ fixesNegative b v)

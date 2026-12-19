@@ -37,7 +37,7 @@ theorem image_le {i : S} (ip : i ≠ p) (iq : i ≠ q) :
     LinearMap.range (M i - 1) ≤ total p q M :=
   Finset.le_sup (f := fun j => LinearMap.range (M j - 1)) (by simp [active,ip,iq])
 
-private theorem union_bound {ι : Type} (A : Finset ι) (F : ι → Submodule ℂ W)
+theorem sum_rank_bound {ι : Type} (A : Finset ι) (F : ι → Submodule ℂ W)
     (Z : Submodule ℂ W) (d t : ℕ) (lower : d ≤ finrank ℂ Z)
     (le : ∀ i ∈ A, Z ≤ F i) (upper : ∀ i ∈ A, finrank ℂ (F i) ≤ d + t) :
     finrank ℂ ↥(A.sup F) ≤ d + A.card * t := by
@@ -99,7 +99,7 @@ theorem total_upper :
       Finset.card_univ,Fintype.card_coe]
     omega
   rw [← card]
-  refine union_bound (active p q) (fun i => LinearMap.range (M i - 1)) _ d _ (common_bound w pq qc first M) ?_ ?_
+  refine sum_rank_bound (active p q) (fun i => LinearMap.range (M i - 1)) _ d _ (common_bound w pq qc first M) ?_ ?_
   · intro i hi
     simp only [active,Finset.mem_erase] at hi
     exact iInf_le_of_le i (iInf_le_of_le hi.2.1 (iInf_le_of_le hi.1 le_rfl))

@@ -64,6 +64,27 @@ theorem kernel_stable (f : intertwining B p q M) (ok : S ⊆ Finset.Icc 1 n)
     exact step i
   exact (le g.property z).mpr hz
 
+/-- Vanishing on the motion generators propagates to the packet even
+for reducible coefficients and arbitrary target operators. -/
+theorem propagate (ok : S ⊆ Finset.Icc 1 n) (hr : 0 < r)
+    (v : B) (f : intertwining B p q M)
+    (h : ∀ j : S, f.val (transform b (D j) v - v) = 0)
+    (g : N) : f.val (transform b g.val v - v) = 0 := by
+  have hg : g.val ∈ Subgroup.closure (Set.range D) := g.property
+  generalize g.val = y at *
+  induction hg using Subgroup.closure_induction with
+  | mem y hy => obtain ⟨j,rfl⟩ := hy; exact h j
+  | one => simp
+  | mul a c ha hc ia ic =>
+    rw [map_mul,Equiv.Perm.mul_apply,← sub_add_sub_cancel _ (transform b a v),
+      difference,map_add,kernel_stable f ok hr ⟨a,ha⟩ ic,ia,zero_add]
+  | inv a ha ia =>
+    have e := kernel_stable f ok hr ⟨a⁻¹,(N).inv_mem ha⟩ ia
+    change f.val (B.ρ a⁻¹ _) = 0 at e
+    rw [← difference,← Equiv.Perm.mul_apply,← map_mul,inv_mul_cancel,map_one] at e
+    change f.val (v - transform b a⁻¹ v) = 0 at e
+    rw [← neg_sub,map_neg,e,neg_zero]
+
 variable [FiniteDimensional ℂ B] (w : WindowWitness B b x) (gap : CyclicGap p q)
 include w gap
 
@@ -81,21 +102,7 @@ theorem cyclic_of_steps (v : B) (f : intertwining B p q M)
   have top : U = ⊤ := by
     apply full_support b N w.irr no
     refine ⟨v,fun g => ?_⟩
-    change f.val (transform b g.val v - v) = 0
-    have hg : g.val ∈ Subgroup.closure (Set.range D) := g.property
-    generalize g.val = y at *
-    induction hg using Subgroup.closure_induction with
-    | mem y hy => obtain ⟨j,rfl⟩ := hy; exact h j
-    | one => simp
-    | mul a c ha hc ia ic =>
-      rw [map_mul,Equiv.Perm.mul_apply,← sub_add_sub_cancel _ (transform b a v),
-        difference,map_add,kernel_stable f w.ok w.level ⟨a,ha⟩ ic,ia,zero_add]
-    | inv a ha ia =>
-      have e := kernel_stable f w.ok w.level ⟨a⁻¹,(N).inv_mem ha⟩ ia
-      change f.val (B.ρ a⁻¹ _) = 0 at e
-      rw [← difference,← Equiv.Perm.mul_apply,← map_mul,inv_mul_cancel,map_one] at e
-      change f.val (v - transform b a⁻¹ v) = 0 at e
-      rw [← neg_sub,map_neg,e,neg_zero]
+    exact propagate w.ok w.level v f h g
   apply Subtype.ext
   ext z
   exact (show z ∈ U.toSubmodule by rw [top]; trivial)

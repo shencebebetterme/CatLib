@@ -63,22 +63,26 @@ theorem first_bound (U : Subrepresentation (part B N)) (ne : U ≠ ⊥) :
   have k := lt_of_le_of_lt (Nat.le_mul_of_pos_right _ pos) h
   omega
 
-include w pq qc first in
-theorem constituent_bound (U : Subrepresentation (part B N)) :
-    let d := finrank ℂ (intertwining B p q (matrices B p q U))
-    let u := finrank ℂ U.toSubmodule
-    u ≤ d + (S.card - 2) * (u - (S.card - 3) * d) := by
+include w pq in
+theorem sum_top (U : Subrepresentation (part B N)) :
+    total p q (matrices B p q U) = ⊤ := by
   let : (N).Normal := packet_normal_next w.ok (.inl pq) w.level
   have irr := w.irr
   have ss : (part B N).IsSemisimpleRepresentation := normal_restriction B.ρ N inferInstance
   obtain ⟨f,hf,eq⟩ := Constituent.split ss U
   let M := matrices B p q U
   have mem : f ∈ intertwining B p q M := fun i v => eq ⟨_,motion_mem i⟩ v
-  have top : total p q M = ⊤ := by
-    apply top_unique
-    intro u _
-    exact range_le w pq M _ (fun _ ip iq => image_le M ip iq) ⟨f,mem⟩ ⟨u,hf u⟩
-  have h := total_upper w pq qc first M
+  apply top_unique
+  intro u _
+  exact range_le w pq M _ (fun _ ip iq => image_le M ip iq) ⟨f,mem⟩ ⟨u,hf u⟩
+
+include w pq qc first in
+theorem constituent_bound (U : Subrepresentation (part B N)) :
+    let d := finrank ℂ (intertwining B p q (matrices B p q U))
+    let u := finrank ℂ U.toSubmodule
+    u ≤ d + (S.card - 2) * (u - (S.card - 3) * d) := by
+  have top := sum_top w pq U
+  have h := total_upper w pq qc first (matrices B p q U)
   dsimp only at h
   rw [top,finrank_top] at h
   exact h
