@@ -5,7 +5,8 @@ Created: 2026-12-18 15:36:49 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Indicators.FinitePeriod
+public import CatLib.FusionCategory.Indicators.TensorRotation
+public import CatLib.FusionCategory.Indicators.AdjointDrinfeld
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -105,7 +106,7 @@ open CatLib FusionCenter PivotalPair
 #check adjoint_periodic
 #check adjoint_mem_roots
 
--- Equation (6.12) in one variable and Theorem 6.8.
+-- Equation (6.11) in one variable and Theorem 6.8.
 #check actionEquiv
 #check actionEquiv_apply
 #check evaluate_turn
@@ -135,3 +136,29 @@ open CatLib FusionCenter PivotalPair
 #check finite_period
 #check finite_periodic
 #check finite_mem_roots
+
+-- Proposition 6.4, Equation (6.9), Proposition 6.6 and Theorem 6.7 via the right adjoint.
+#check centerDrinfeld_unit
+#check coinduce_drinfeld
+#check adjoint_drinfeld
+#check CentralEnd.Strands.families_app
+#check CentralEnd.Strands.coefficient_app
+#check CentralEnd.Strands.slideEquiv_app
+#check CentralEnd.Strands.extendEquiv
+#check CentralEnd.Strands.extendEquiv_app
+#check CentralEnd.Strands.Actions
+#check CentralEnd.Strands.appendAction
+#check CentralEnd.Strands.action
+#check CentralEnd.Strands.tensorEquiv
+#check CentralEnd.Strands.tensorEquiv_app
+#check crossing_square
+#check evaluation_square
+#check slide_square
+#check action_square
+#check tensor_turn
+#check tensorRotation
+#check tensorRotation_pow
+#check tensorRotation_full
+#check tensorRotation_period
+#check tensorRotation_trace
+#check finite_tensor_order

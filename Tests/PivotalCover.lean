@@ -5,7 +5,8 @@ Created: 2026-12-18 15:36:50 +08:00
 -/
 module
 
-import CatLib.FusionCategory.Indicators.FinitePeriod
+import CatLib.FusionCategory.Indicators.TensorRotation
+import CatLib.FusionCategory.Indicators.AdjointDrinfeld
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -105,7 +106,7 @@ open CatLib FusionCenter PivotalPair
 #print axioms adjoint_periodic
 #print axioms adjoint_mem_roots
 
--- Equation (6.12) in one variable and Theorem 6.8.
+-- Equation (6.11) in one variable and Theorem 6.8.
 #print axioms actionEquiv
 #print axioms actionEquiv_apply
 #print axioms evaluate_turn
@@ -135,3 +136,29 @@ open CatLib FusionCenter PivotalPair
 #print axioms finite_period
 #print axioms finite_periodic
 #print axioms finite_mem_roots
+
+-- Proposition 6.4, Equation (6.9), Proposition 6.6 and Theorem 6.7 via the right adjoint.
+#print axioms centerDrinfeld_unit
+#print axioms coinduce_drinfeld
+#print axioms adjoint_drinfeld
+#print axioms CentralEnd.Strands.families_app
+#print axioms CentralEnd.Strands.coefficient_app
+#print axioms CentralEnd.Strands.slideEquiv_app
+#print axioms CentralEnd.Strands.extendEquiv
+#print axioms CentralEnd.Strands.extendEquiv_app
+#print axioms CentralEnd.Strands.Actions
+#print axioms CentralEnd.Strands.appendAction
+#print axioms CentralEnd.Strands.action
+#print axioms CentralEnd.Strands.tensorEquiv
+#print axioms CentralEnd.Strands.tensorEquiv_app
+#print axioms crossing_square
+#print axioms evaluation_square
+#print axioms slide_square
+#print axioms action_square
+#print axioms tensor_turn
+#print axioms tensorRotation
+#print axioms tensorRotation_pow
+#print axioms tensorRotation_full
+#print axioms tensorRotation_period
+#print axioms tensorRotation_trace
+#print axioms finite_tensor_order
