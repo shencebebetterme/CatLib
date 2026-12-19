@@ -9,6 +9,7 @@ import CatLib.TensorCategory.RelativeModular.Perfect
 import CatLib.TensorCategory.RelativeModular.Twists
 import CatLib.HopfAlgebra.RelativeModular.Right
 import CatLib.TensorCategory.RelativeModular.Centralizer
+import CatLib.TensorCategory.RelativeModular.Invertible
 
 /-! # The relative modular object and Frobenius extensions of finite Hopf algebras
 
@@ -93,3 +94,21 @@ open CatLib
 #print axioms RelativeModular.half
 #print axioms RelativeModular.centralizer
 #print axioms RelativeModular.IsRelative.centralizes
+
+-- Propositions 4.6 and 4.7(2) with simple unit, including (4.5) and (4.6).
+#print axioms RelativeModular.test_first
+#print axioms RelativeModular.test_second
+#print axioms RelativeModular.flipEquiv
+#print axioms RelativeModular.flip_spec
+#print axioms RelativeModular.flipMap_isIso
+#print axioms RelativeModular.flip_natural
+#print axioms RelativeModular.represent
+#print axioms RelativeModular.represent_mate
+#print axioms RelativeModular.represent_natural
+#print axioms RelativeModular.compare_natural
+#print axioms RelativeModular.cancel
+#print axioms RelativeModular.invertible_of_cap_source
+#print axioms RelativeModular.IsRelative.invertible
+#print axioms RelativeModular.four_twists
+#print axioms RelativeModular.outer_twists
+#print axioms RelativeModular.outer_units

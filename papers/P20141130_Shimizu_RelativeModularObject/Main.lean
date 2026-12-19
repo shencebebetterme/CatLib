@@ -9,6 +9,7 @@ public import CatLib.TensorCategory.RelativeModular.Perfect
 public import CatLib.TensorCategory.RelativeModular.Twists
 public import CatLib.HopfAlgebra.RelativeModular.Right
 public import CatLib.TensorCategory.RelativeModular.Centralizer
+public import CatLib.TensorCategory.RelativeModular.Invertible
 
 /-! # The relative modular object and Frobenius extensions of finite Hopf algebras
 
@@ -93,3 +94,21 @@ open CatLib
 #check RelativeModular.half
 #check RelativeModular.centralizer
 #check RelativeModular.IsRelative.centralizes
+
+-- Propositions 4.6 and 4.7(2) with simple unit, including (4.5) and (4.6).
+#check RelativeModular.test_first
+#check RelativeModular.test_second
+#check RelativeModular.flipEquiv
+#check RelativeModular.flip_spec
+#check RelativeModular.flipMap_isIso
+#check RelativeModular.flip_natural
+#check RelativeModular.represent
+#check RelativeModular.represent_mate
+#check RelativeModular.represent_natural
+#check RelativeModular.compare_natural
+#check RelativeModular.cancel
+#check RelativeModular.invertible_of_cap_source
+#check RelativeModular.IsRelative.invertible
+#check RelativeModular.four_twists
+#check RelativeModular.outer_twists
+#check RelativeModular.outer_units
