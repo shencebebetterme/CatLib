@@ -39,6 +39,8 @@ import CatLib.TensorCategory.RelativeSequence.MarkedOrbit
 import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
 import CatLib.FusionCategory.Deligne.RegularCounterexample
 import CatLib.TensorCategory.RelativeSequence.NoActionComparison
+import CatLib.TensorCategory.RelativeSequence.TransposeLift
+import CatLib.TensorCategory.RelativeSequence.TransposeRestriction
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -712,3 +714,18 @@ open CatLib CatLib.RelativeSequence
 -- The two natural isomorphisms fail for the regular example.
 #print axioms CatLib.RelativeSequence.ActionObstruction.Distinguishes.no_action_iso
 #print axioms CatLib.RelativeSequence.ActionObstruction.Distinguishes.no_action_induction
+
+-- Proposition 4.2. Transposition of marked kernel embeddings.
+#print axioms CatLib.ExtensionLift.unique_over
+#print axioms CatLib.RelativeSequence.DualModel.transpose
+#print axioms CatLib.RelativeSequence.DualModel.restricted_action
+#print axioms CatLib.RelativeSequence.DualModel.transpose_action
+#print axioms CatLib.ExtensionLift.Interchange
+#print axioms CatLib.ExtensionLift.interchange_flip
+#print axioms CatLib.ExtensionLift.interchange_of_lift
+#print axioms CatLib.ExtensionLift.transpose_lift
+
+-- Proposition 4.2. Monoidal recovery of the quotient on the common module.
+#print axioms CatLib.IdentityLineator.right_of_square
+#print axioms CatLib.IdentityLineator.transpose_pull_map
+#print axioms CatLib.IdentityLineator.transpose_pull

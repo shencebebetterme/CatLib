@@ -84,8 +84,20 @@ theorem Induced.reverse_extension (ta : TransitiveAction A M) (nz : ∃ m : M, �
   obtain ⟨l,hl⟩ := x.kernel_mark a b i e
   obtain ⟨y,hy⟩ := pull_mark (K) x.right k b.equiv.functor i (J) l
   let bl := b.evalLinear (ModuleWeight.exact k x.transitive)
-  let : (F).Linear k := quotient_linear S (K) (J) x.pair b
-  let : PreservesFiniteColimits (F) := (quotient_exact S (K) (J) x.pair b bl).2
+  let : (F).Linear k := by
+    let := b.linear
+    constructor
+    intro X Y g r
+    apply Quiver.Hom.unmop_inj
+    apply ObjectProperty.hom_ext
+    apply ModuleFunctor.Hom.ext
+    change (b.equiv.functor.map (r • g)).unmop.hom.hom =
+      (r • b.equiv.functor.map g).unmop.hom.hom
+    rw [Functor.map_smul]
+  let : PreservesFiniteColimits (F) := by
+    let := b.evalAction
+    let : PreservesFiniteColimits ((F) ⋙ restriction S) := (functor_exact (B := E) S).2.1
+    exact preservesFiniteColimits_of_reflects_of_preserves _ (restriction S)
   let := RestrictAction.action (F) W
   let := RestrictAction.linear_of_endofunctors (F)
   have ext := (canonical S i (F) y).2.extends_action

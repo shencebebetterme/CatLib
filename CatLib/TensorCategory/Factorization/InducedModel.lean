@@ -55,6 +55,14 @@ structure Induced where
   pair : letI := action
          letI := RestrictAction.action (K) W
          FreeModulePresentation.pair Qᴹᵒᵖ (J) ≅ ((unmopFunctor Q).prod (𝟭 M)) ⋙ S.tensor.obj
+  /-- An explicit lineator allows a dualized quotient to retain its
+  original constraints. The free presentation supplies the default. -/
+  right : letI := action
+          @Functor.LeftLinear W W _ _ (𝟭 W) Qᴹᵒᵖ _ _ (rightAction S)
+            (RestrictAction.action (K) W) :=
+    letI := action
+    letI := linear
+    rightComparison S (K) (J) pair
 
 variable [IsAlgClosed k] {X c S} {Y : Diagram k C A}
     (x : Induced X c S) (y : Induced Y c S)
@@ -65,13 +73,6 @@ local notation "I" => (letI := x.action; markedSlice (T := S) (i := X.first) x.m
 local notation "T₀" => (letI := y.action; RestrictAction.action H W)
 local notation "V" => firstFactor c ⋙ Y.second
 local notation "Z" => rightAction S
-
-@[instance_reducible] def Induced.right :
-    letI := x.action
-    @Functor.LeftLinear W W _ _ (𝟭 W) Qᴹᵒᵖ _ _ (Z) (RestrictAction.action (K) W) := by
-  let := x.action
-  let := x.linear
-  exact rightComparison S (K) (J) x.pair
 
 theorem Induced.orbit :
     letI := x.action

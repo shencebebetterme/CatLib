@@ -68,7 +68,9 @@ theorem Induced.ofProduct (t : TransitiveAction X.middle Y) : Nonempty (Induced 
     { toFunctor := e.functor, linear := LinearAction.alongLinear X.middle e }
   let v : (J) ⋙ E.toFunctor ≅ I :=
     Functor.isoWhiskerLeft (Prod.sectR (𝟙_ Q) M) (S.comparisonTensorIso U) ≪≫ w
-  refine ⟨⟨inferInstance,inferInstance,DualModel.move_transitive E.inverse t,?_,?_⟩⟩
+  refine ⟨{ action := inferInstance, linear := inferInstance
+            transitive := DualModel.move_transitive E.inverse t
+            marking := ?_, pair := ?_ }⟩
   · let := RestrictAction.action X.first W
     let := RestrictAction.action X.first Y
     let L : ModuleFunctor A M Y := { toFunctor := I, linear := x }
