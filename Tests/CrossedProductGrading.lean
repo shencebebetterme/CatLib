@@ -25,6 +25,7 @@ import CatLib.FusionCategory.Grading.CrossedSystemFrame
 import CatLib.FusionCategory.Grading.CrossedBiequivalence
 import CatLib.CategoryTheory.Monoidal.CrossedSystemNeutralAction
 import CatLib.CategoryTheory.Monoidal.CrossedSystemActionLaws
+import CatLib.FusionCategory.Grading.CrossedSystemGenerators
 
 /-! # Crossed product tensor categories
 
@@ -284,3 +285,18 @@ open CatLib CatLib.FusionGrading
 #print axioms CrossedSystem.LinearData.action_double
 #print axioms CrossedSystem.LinearData.action_triple
 #print axioms CrossedSystem.LinearData.regularImage
+
+-- Local equivalence for arbitrary input systems.
+#print axioms CrossedSystem.LinearData.regular_move
+#print axioms CrossedSystem.LinearData.regular_structure
+#print axioms CrossedSystem.LinearData.regular_assoc
+#print axioms CrossedSystem.LinearData.regular_tensor
+#print axioms CrossedSystem.LinearData.generatorImage
+#print axioms CrossedSystem.LinearData.generatorIso
+#print axioms CrossedSystem.LinearData.generator_tensor
+#print axioms CrossedSystem.LinearData.Mapping.restrictGenerators
+#print axioms CrossedSystem.LinearData.Mapping.generatorCell
+#print axioms CrossedSystem.LinearData.Mapping.realizeEquivalence
+#print axioms CrossedSystem.LinearData.Mapping.inductionEquivalence
+#print axioms CrossedSystem.LinearData.Mapping.generatorEquivalence
+#print axioms CrossedSystem.LinearData.Mapping.outerGenerators

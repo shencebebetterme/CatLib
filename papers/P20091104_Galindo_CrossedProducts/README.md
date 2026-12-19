@@ -50,6 +50,8 @@ A [right module endofunctor](../../CatLib/CategoryTheory/Monoidal/RightTranslati
 
 The [crossing and multiplication](../../CatLib/CategoryTheory/Monoidal/CrossedSystemActionComparisons.lean) are module isomorphisms. [Calculations on each component](../../CatLib/CategoryTheory/Monoidal/CrossedSystemActionEdges.lean) identify the three defining equations with the tensor comparison for a translation, the compatibility of two successive translations with the base action, and the translation pentagon. This gives [the regular generator image](../../CatLib/CategoryTheory/Monoidal/CrossedSystemActionLaws.lean).
 
+For every input system the [regular comparison](../../CatLib/CategoryTheory/Monoidal/CrossedSystemRegularAction.lean) evaluates at a third pair to the ambient associator. At the tensor unit the right unitor then gives a [monoidal natural isomorphism](../../CatLib/CategoryTheory/Monoidal/CrossedSystemRegularComparison.lean) from any tensor functor on pairs to the one reconstructed from its images of the generators. This proves [essential surjectivity and the local equivalence](../../CatLib/FusionCategory/Grading/CrossedSystemGenerators.lean) for arbitrary systems. The forward functor of `Mapping.generatorEquivalence` is induction on finite sums.
+
 ## Bicategories
 
 [Strongly graded categories](../../CatLib/FusionCategory/Grading/CrossedBicategory.lean) form a bicategory with all graded linear tensor functors and monoidal natural isomorphisms. [OuterSystem.biequivalence](../../CatLib/FusionCategory/Grading/CrossedBiequivalence.lean) uses coherent outer actions as objects and graded functors on their completions as 1-cells. The comparison is strict in this presentation. Local equivalence is immediate by construction. Essential surjectivity follows from `Frame.recover`. The theorem `OuterSystem.onPairs` identifies each hom category with the presentation using only homogeneous pairs.
@@ -68,4 +70,4 @@ For sufficiency, [a half-braiding on generators](../../CatLib/FusionCategory/Gra
 
 ## Scope
 
-The action data in the classification retain the homogeneous multiplication and associator, and the local equivalences use tensorators on all pairs. In the bicategorical statement the maps are taken on the completed products. A local equivalence using only the generators of an arbitrary input system remains open.
+The classification on classes retains the homogeneous multiplication and associator. The bicategory uses graded tensor functors on the completed products for composition. For each pair of systems, `Mapping.outerGenerators` presents this hom groupoid using just the neutral functor, the lines, the two families of comparisons and the two squares on morphisms.
