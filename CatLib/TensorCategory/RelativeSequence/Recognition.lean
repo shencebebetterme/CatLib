@@ -44,8 +44,10 @@ def Separates : Prop :=
   (relativeDeligneRestriction (ModuleCat.{v} k) k (pairing i T lin)).Faithful
 
 omit [i.Additive] [IsTensorFunctor k i] in
-theorem transitive_of_separates (e : Extends i T) (ta : TransitiveAction A M)
-    (faith : Separates i T lin) : TransitiveAction B N := by
+theorem transitive_of_detection (e : Extends i T) (ta : TransitiveAction A M)
+    (detect : letI := RestrictAction.right i B
+      ∀ {X Y : N} (f : X ⟶ Y), (∀ m n, ∀ g : (pairing i T lin).obj.toFunctor.obj (m,n) ⟶ X,
+        g ≫ f = 0) → f = 0) : TransitiveAction B N := by
   let := RestrictAction.right i B
   obtain ⟨P,_,sep⟩ := FiniteAbelianCategory.exists_projective_separator (C := B) k
   have gp : GeneratesByFiniteSums P := fun X => ⟨_,_,FiniteRightAdjoint.epi_basisDesc k P X sep⟩
@@ -58,7 +60,7 @@ theorem transitive_of_separates (e : Extends i T) (ta : TransitiveAction A M)
   have s : IsSeparator (F.obj P) := by
     apply (Preadditive.isSeparator_iff _).mpr
     intro X Y f h
-    apply zero_of_pure_tensors (pairing i T lin) faith
+    apply detect
     intro U t g
     obtain ⟨L,p,ep⟩ := gen t
     let : PreservesFiniteColimits (slice T) := (T.tensor.property.2 (𝟙_ C)).1
@@ -77,6 +79,13 @@ theorem transitive_of_separates (e : Extends i T) (ta : TransitiveAction A M)
   let d : (⨁ F.obj ∘ V) ⟶ W := biproduct.desc b
   let : Epi d := FiniteRightAdjoint.epi_basisDesc k _ W s
   exact ⟨⨁ V,(F.mapBiproduct V).hom ≫ d,epi_comp _ d⟩
+
+omit [i.Additive] [IsTensorFunctor k i] in
+theorem transitive_of_separates (e : Extends i T) (ta : TransitiveAction A M)
+    (faith : Separates i T lin) : TransitiveAction B N := by
+  let := RestrictAction.right i B
+  exact transitive_of_detection i T lin e ta
+    (fun f => zero_of_pure_tensors (pairing i T lin) faith f)
 
 /-- Etingof–Gelaki, Theorem 3.6(i)–(ii). Three target tests suffice,
 with no prior dominance or exactness of the B-module assumed. -/

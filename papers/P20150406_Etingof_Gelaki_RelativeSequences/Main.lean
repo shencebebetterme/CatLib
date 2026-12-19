@@ -7,6 +7,7 @@ module
 
 public import CatLib.TensorCategory.RelativeSequence
 public import CatLib.TensorCategory.RelativeSequence.DualRatio
+public import CatLib.TensorCategory.RelativeSequence.VectorCriterion
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -92,3 +93,18 @@ open CatLib CatLib.RelativeSequence
 #check Extends.integral_ratio
 #check DualModel.regular
 #check integral_of_dual
+
+-- Theorem 3.6. Detection by the finite vector dual of induction.
+#check vectorRestriction
+#check vectorRestriction.extend
+#check vectorRestriction.lift
+#check vectorRestriction.detect
+#check vectorRestriction.probe_finite
+#check vectorRestriction.detects_zero
+#check BalancedBifunctor.scalarEvaluation_apply
+#check BalancedBifunctor.contraction_of_vector
+#check vectorRestriction.of_universal
+#check transitive_of_detection
+#check VectorTest
+#check closed_of_vector
+#check exact_iff_vector

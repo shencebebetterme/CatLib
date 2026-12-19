@@ -23,7 +23,8 @@ variable {k : Type l} [Field k] {A M N P : Type*}
     [MonoidalCategory A] [MonoidalRightAction A M] [MonoidalLeftAction A N]
     [Abelian M] [Linear k M] [Abelian N] [Linear k N] [Abelian P] [Linear k P]
     (T : RightExactBalancedFunctor A M N P k)
-    (faith : (relativeDeligneRestriction (ModuleCat.{v} k) k T).Faithful)
+    (faith : ∀ X : P, let F := DeligneTensorProduct.dualHomProbe (k := k) X
+      Function.Injective (fun f : F ⟶ F => (relativeDeligneRestriction (ModuleCat.{v} k) k T).map f))
 
 include faith in
 private theorem end_zero {X : P} (f : X ⟶ X)
@@ -34,7 +35,7 @@ private theorem end_zero {X : P} (f : X ⟶ X)
     (Functor.whiskerRight ((linearYoneda k P).map f).rightOp
       ((linearYoneda k (ModuleCat.{v} k)).obj V))
   have eq : α = 0 := by
-    apply (relativeDeligneRestriction (ModuleCat.{v} k) k T).map_injective
+    apply faith X
     apply ObjectProperty.hom_ext
     apply BalancedBifunctor.Hom.ext
     apply NatTrans.ext
@@ -54,7 +55,7 @@ include faith in
 /-- Faithful restriction of vector-space valued right exact functors detects
 arrows out of an arbitrary object. Apply the dual Hom probe to the
 off-diagonal endomorphism. -/
-theorem zero_of_pure_tensors {X Y : P} (f : X ⟶ Y)
+theorem zero_of_dual_probes {X Y : P} (f : X ⟶ Y)
     (h : ∀ m n, ∀ g : T.obj.toFunctor.obj (m,n) ⟶ X, g ≫ f = 0) : f = 0 := by
   let a : X ⊞ Y ⟶ X ⊞ Y := biprod.fst ≫ f ≫ biprod.inr
   have z : a = 0 := by
@@ -63,5 +64,11 @@ theorem zero_of_pure_tensors {X Y : P} (f : X ⟶ Y)
     unfold a
     rw [← Category.assoc,← Category.assoc,h,zero_comp]
   simpa [a] using congrArg (fun t : X ⊞ Y ⟶ X ⊞ Y => biprod.inl ≫ t ≫ biprod.snd) z
+
+theorem zero_of_pure_tensors (faith : (relativeDeligneRestriction (ModuleCat.{v} k) k T).Faithful)
+    {X Y : P} (f : X ⟶ Y)
+    (h : ∀ m n, ∀ g : T.obj.toFunctor.obj (m,n) ⟶ X, g ≫ f = 0) : f = 0 :=
+  zero_of_dual_probes T (fun _ => (relativeDeligneRestriction (ModuleCat.{v} k) k T).map_injective)
+    f h
 
 end CatLib
