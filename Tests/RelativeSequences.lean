@@ -30,6 +30,7 @@ import CatLib.TensorCategory.Module.FreeRelativeProduct
 import CatLib.TensorCategory.RelativeSequence.FromKernel
 import CatLib.TensorCategory.RelativeSequence.GeneralBaseChange
 import CatLib.TensorCategory.RelativeSequence.InducedEmbedding
+import CatLib.TensorCategory.RelativeSequence.DualExistence
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -556,3 +557,24 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RelativeSequence.ExteriorRight.secondSlice_ff
 #print axioms CatLib.RelativeSequence.ExteriorRight.second_full
 #print axioms CatLib.RelativeSequence.ExteriorRight.dual_embedding
+
+-- General duality from Definition 3.1(ii), including the dual slice lineator.
+#print axioms CatLib.RelativeDeligneTensorProduct.sliceFamily
+#print axioms CatLib.RelativeDeligneTensorProduct.sliceMap
+#print axioms CatLib.RelativeDeligneTensorProduct.mixedSlice
+#print axioms CatLib.RelativeDeligneTensorProduct.mixedLinear
+#print axioms CatLib.RestrictAction.square_unit
+#print axioms CatLib.RestrictAction.square_tensor
+#print axioms CatLib.RestrictAction.nested_assoc
+#print axioms CatLib.RestrictAction.nested_unit
+#print axioms CatLib.RestrictAction.tensor_act
+#print axioms CatLib.RestrictAction.square_assoc
+#print axioms CatLib.RestrictAction.square
+#print axioms CatLib.RelativeSequence.ExteriorRight.ofFamilyIso
+#print axioms CatLib.RelativeSequence.ExteriorRight.mixed_lineator
+#print axioms CatLib.RelativeSequence.transportSlice
+#print axioms CatLib.RelativeSequence.dual_slice
+#print axioms CatLib.RelativeSequence.general_duality
+#print axioms CatLib.RelativeSequence.exists_general_duality
+#print axioms CatLib.RelativeSequence.dualTranslations_model
+#print axioms CatLib.RelativeSequence.dual_exact_of_full

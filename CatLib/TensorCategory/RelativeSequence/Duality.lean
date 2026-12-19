@@ -46,6 +46,33 @@ variable {D E Q U : Type*}
     {S : DeligneTensorProduct.{v,max (v+1) l} k Q L U}
 open MonoidalOpposite
 
+/-- Dual exactness once the induced arrow is known to be full. -/
+theorem dual_exact_of_full [i.Full] [j.Full] (h : IsExact i T) (e : Extends i T)
+    (ta : TransitiveAction A M) (tc : TransitiveAction C L)
+    (m : ∃ x : M, ¬ IsZero x) (l : ∃ x : L, ¬ IsZero x)
+    (a : DualModel k A M Q) (b : DualModel k B W E) (c : DualModel k C L D)
+    (change : BaseChange B T V)
+    (eval : ∀ X x, Nonempty (X ⊙ₗ x ≅ (c.equiv.functor.obj X).unmop.obj.toFunctor.obj x))
+    (res : RestrictionModel i V S b.equiv)
+    (e' : Extends j S)
+    (lin : letI := RestrictAction.action j U; (slice S).LeftLinear D) :
+    j.Full ∧ IsExactModuleAction D L ∧ IsIndecomposableModuleCategory k D L ∧
+      IsExact j S := by
+  have tw := change.transitive h.1 ta tc
+  have ew := ModuleWeight.exact k tw
+  have td := c.transitive (ModuleWeight.exact k tc) eval
+  have tu := res.transitive e' (ModuleWeight.exact k ta) ew
+  refine ⟨inferInstance,ModuleWeight.exact k td,td.indecomposable k,
+    surjective j S lin td tu l,(e'.dimension td tu l).2.mpr ?_⟩
+  have nw : ∃ x : W, ¬ IsZero x := by
+    obtain ⟨x,hx⟩ := l
+    obtain ⟨y,hy⟩ := m
+    obtain ⟨s,_,_⟩ := (LocallyFinite.finite_length (k := k) x).exists_epi_simple hx
+    obtain ⟨t,_,_⟩ := (LocallyFinite.finite_length (k := k) y).exists_epi_simple hy
+    exact ⟨(V.exteriorSimpleEquiv (s,t)).rep,Simple.not_isZero _⟩
+  rw [b.dimension tw nw,c.dimension tc l,a.dimension ta m,
+    (e.dimension ta (e.transitive h.1 ta) m).2.mp h.2,mul_comm]
+
 /-- Etingof–Gelaki, Theorem 4.1. In tensor models of the three duals,
 with the evaluation and restriction comparisons of (8), dualization
 preserves exactness. In particular fullness and surjectivity on the dual
@@ -61,21 +88,8 @@ theorem dual_exact [i.Full] (h : IsExact i T) (e : Extends i T)
     (lin : letI := RestrictAction.action j U; (slice S).LeftLinear D) :
     j.Full ∧ IsExactModuleAction D L ∧ IsIndecomposableModuleCategory k D L ∧
       IsExact j S := by
-  have tw := change.transitive h.1 ta tc
-  have ew := ModuleWeight.exact k tw
-  have td := c.transitive (ModuleWeight.exact k tc) eval
-  have tu := res.transitive e' (ModuleWeight.exact k ta) ew
   let := emb.full l
-  refine ⟨inferInstance,ModuleWeight.exact k td,td.indecomposable k,
-    surjective j S lin td tu l,(e'.dimension td tu l).2.mpr ?_⟩
-  have nw : ∃ x : W, ¬ IsZero x := by
-    obtain ⟨x,hx⟩ := l
-    obtain ⟨y,hy⟩ := m
-    obtain ⟨s,_,_⟩ := (LocallyFinite.finite_length (k := k) x).exists_epi_simple hx
-    obtain ⟨t,_,_⟩ := (LocallyFinite.finite_length (k := k) y).exists_epi_simple hy
-    exact ⟨(V.exteriorSimpleEquiv (s,t)).rep,Simple.not_isZero _⟩
-  rw [b.dimension tw nw,c.dimension tc l,a.dimension ta m,
-    (e.dimension ta (e.transitive h.1 ta) m).2.mp h.2,mul_comm]
+  exact dual_exact_of_full h e ta tc m l a b c change eval res e' lin
 
 end RelativeSequence
 end CatLib

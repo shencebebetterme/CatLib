@@ -30,6 +30,7 @@ public import CatLib.TensorCategory.Module.FreeRelativeProduct
 public import CatLib.TensorCategory.RelativeSequence.FromKernel
 public import CatLib.TensorCategory.RelativeSequence.GeneralBaseChange
 public import CatLib.TensorCategory.RelativeSequence.InducedEmbedding
+public import CatLib.TensorCategory.RelativeSequence.DualExistence
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -556,3 +557,24 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RelativeSequence.ExteriorRight.secondSlice_ff
 #check CatLib.RelativeSequence.ExteriorRight.second_full
 #check CatLib.RelativeSequence.ExteriorRight.dual_embedding
+
+-- General duality from Definition 3.1(ii), including the dual slice lineator.
+#check CatLib.RelativeDeligneTensorProduct.sliceFamily
+#check CatLib.RelativeDeligneTensorProduct.sliceMap
+#check CatLib.RelativeDeligneTensorProduct.mixedSlice
+#check CatLib.RelativeDeligneTensorProduct.mixedLinear
+#check CatLib.RestrictAction.square_unit
+#check CatLib.RestrictAction.square_tensor
+#check CatLib.RestrictAction.nested_assoc
+#check CatLib.RestrictAction.nested_unit
+#check CatLib.RestrictAction.tensor_act
+#check CatLib.RestrictAction.square_assoc
+#check CatLib.RestrictAction.square
+#check CatLib.RelativeSequence.ExteriorRight.ofFamilyIso
+#check CatLib.RelativeSequence.ExteriorRight.mixed_lineator
+#check CatLib.RelativeSequence.transportSlice
+#check CatLib.RelativeSequence.dual_slice
+#check CatLib.RelativeSequence.general_duality
+#check CatLib.RelativeSequence.exists_general_duality
+#check CatLib.RelativeSequence.dualTranslations_model
+#check CatLib.RelativeSequence.dual_exact_of_full

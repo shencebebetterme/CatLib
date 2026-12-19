@@ -65,7 +65,9 @@ The argument uses [monadicity of evaluation](../../CatLib/CategoryTheory/Abelian
 
 [TargetExactness](../../CatLib/TensorCategory/RelativeSequence/TargetExactness.lean) proves exactness of (5) and of its values in Rex(M,N). It also identifies the pointwise kernel test with belonging to the image of 𝟙 ⊠ End(M) in the Deligne model.
 
-## What the duality theorem takes as input
+## Theorem 4.1 from Definition 3.1(ii)
+
+[exists_general_duality](../../CatLib/TensorCategory/RelativeSequence/DualExistence.lean) starts with i, F, the kernel identity, dominance, normality and the nonzero indecomposable exact module categories M and L. The choices of Deligne products C ⊠ M and L ⊠ M fix the ambient categories. It constructs the three dual tensor categories, Q ⊠ L, the dual embedding and the restriction action. The conclusion includes exactness of the dual sequence in the action presentation and a D-linear structure on its unit slice. [general_duality](../../CatLib/TensorCategory/RelativeSequence/GeneralDuality.lean) works with specified dual models.
 
 [DualModel.exists_evaluation](../../CatLib/TensorCategory/RelativeSequence/DualRealization.lean) constructs tensor models D ≃ C*ₗ, E ≃ B*ₗ⊠ₘ and Q ≃ A*ₘ with evaluation actions. It applies to each of the three nonzero indecomposable exact actions separately. A faithful evaluation makes the morphism spaces small enough for the Deligne products. [Transport of the tensor structure](../../CatLib/TensorCategory/Resize.lean) preserves linearity.
 
@@ -85,4 +87,6 @@ For general L, [dual_embedding](../../CatLib/TensorCategory/RelativeSequence/Ind
 
 The earlier [restriction formulation](../../CatLib/TensorCategory/RelativeSequence/DualRestriction.lean) accommodates a given E-action.
 
-The proof derives fullness of j, dual surjectivity, the kernel and normality. [Mixed dual dominance](../../CatLib/TensorCategory/Module/MixedComparison.lean) avoids assuming that L ⊠ M is exact over A. Identifying the action of this embedding on the dual slice, the term-by-term comparison with the paper’s separate factorization through End(M) and the dual action in Theorem 3.6(iii) and the classification of extension classes remain outside this formalization.
+The proof derives fullness of j, dual surjectivity, the kernel and normality. [Mixed dual dominance](../../CatLib/TensorCategory/Module/MixedComparison.lean) avoids assuming that L ⊠ M is exact over A. The [mixed slice](../../CatLib/TensorCategory/Module/RelativeMixedSlice.lean) sends l to the module functor m ↦ l ⊠ m. The action of j on this family is [D-linear](../../CatLib/TensorCategory/RelativeSequence/InducedLineator.lean) by interchange of the two induced actions. [Transport to Q ⊠ L](../../CatLib/TensorCategory/RelativeSequence/DualSliceTransport.lean) gives the D-linear unit slice used in the exactness proof.
+
+The term-by-term comparison with the paper’s separate factorization through End(M) and the dual action in Theorem 3.6(iii) and the classification of extension classes remain outside this formalization.

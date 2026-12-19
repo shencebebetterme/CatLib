@@ -15,7 +15,7 @@ public import CatLib.TensorCategory.RelativeSequence.ExteriorModel
 noncomputable section
 namespace CatLib.RelativeSequence
 open CategoryTheory Limits MonoidalCategory MonoidalLeftAction
-open scoped MonoidalLeftAction Classical
+open scoped MonoidalLeftAction Classical CategoryTheory.Prod
 open FiniteTensorCategory DualModuleCategory MonoidalOpposite ShortComplex
 open RightExactModuleFunctor
 set_option maxRecDepth 4600
@@ -46,15 +46,19 @@ local notation "R" => RightExactModuleFunctor A M W k
 include a in
 /-- The dual action carries a strong monoidal family of commuting
 translations. On the tensor model these are precomposition by Q. -/
-theorem dualTranslations_slice (ex : IsExactModuleAction A M) (ew : IsExactModuleAction B W)
+theorem dualTranslations_model (ex : IsExactModuleAction A M) (ew : IsExactModuleAction B W)
     (h : letI := RestrictAction.action i W; MixedRankOne.ExteriorAction A V) :
     ∃ (_ : MonoidalLeftAction E U) (_ : LinearModuleCategory E U k),
       RestrictionModel i V S d.equiv ∧ Translations E S ∧
       letI := RestrictAction.action i W
-      ∀ (Y : E) (x z : L),
+      (∀ (Y : E) (x z : L),
         Nonempty ((h.inclusion.obj x).obj.comp
           (RestrictAction.restrict i (d.equiv.functor.obj Y).unmop.obj) ≅
-          (h.inclusion.obj z).obj) → Nonempty (Y ⊙ₗ (slice S).obj x ≅ (slice S).obj z) := by
+          (h.inclusion.obj z).obj) → Nonempty (Y ⊙ₗ (slice S).obj x ≅ (slice S).obj z)) ∧
+      letI := d.monoidal
+      letI := RestrictAction.action (d.equiv.functor ⋙ dualTensorFunctor k i W) R
+      ∃ e : U ≌ R, Nonempty (e.functor.LeftLinear E) ∧
+        Nonempty (slice S ⋙ e.functor ≅ h.inclusion) := by
   let := RestrictAction.action i W
   let := RestrictAction.linearOfTensorFunctor i W k
   let := a.linear
@@ -76,7 +80,27 @@ theorem dualTranslations_slice (ex : IsExactModuleAction A M) (ew : IsExactModul
   let := LinearAction.along E e
   let := LinearAction.linearAlong E e k
   refine ⟨inferInstance,inferInstance,
-    ⟨e,fun x => ⟨F.mapIso (t x).symm⟩,fun X x => ⟨LinearAction.alongIso E e X _⟩⟩,?_,?_⟩
+    ⟨e,fun x => ⟨F.mapIso (t x).symm⟩,fun X x => ⟨LinearAction.alongIso E e X _⟩⟩,?_,?_,e,⟨LinearAction.alongLinear E e⟩,⟨?_⟩⟩
+  case refine_3 =>
+    refine NatIso.ofComponents t ?_
+    intro x y f
+    have e₀ := φ.hom.naturality (𝟙 (𝟙_ Q) ×ₘ f)
+    change e.functor.map ((slice S).map f) ≫ _ =
+      _ ≫ (h.exterior G).map (𝟙 (𝟙_ Q) ×ₘ f) at e₀
+    change e.functor.map ((slice S).map f) ≫ _ = _
+    unfold t
+    simp only [Iso.trans_hom,Iso.app_hom,Category.assoc]
+    erw [← Category.assoc,e₀,Category.assoc]
+    congr 1
+    apply ObjectProperty.hom_ext
+    apply ModuleFunctor.Hom.ext
+    ext m
+    let g := ((Functor.Monoidal.εIso a.equiv.functor).inv.unmop).hom.hom.app m
+    change ((h.exterior G).map (𝟙 (𝟙_ Q) ×ₘ f)).hom.hom.app m ≫
+      ((h.inclusion.obj y).obj.toFunctor.map g ≫ 𝟙 _) =
+      (h.inclusion.obj x).obj.toFunctor.map g ≫ 𝟙 _ ≫ (h.inclusion.map f).hom.hom.app m
+    erw [Category.comp_id,Category.id_comp,h.exterior_map,CategoryTheory.Functor.map_id]
+    exact ((h.inclusion.map f).hom.hom.naturality g).symm
   case refine_2 =>
     intro Y x z v
     exact ⟨e.functor.preimageIso (LinearAction.alongIso E e Y _ ≪≫
@@ -100,6 +124,21 @@ theorem dualTranslations_slice (ex : IsExactModuleAction A M) (ew : IsExactModul
       (precompose W (G.functor.obj Y)).map (h.inclusion.map (𝟙 x))
     erw [h.inclusion.map_id,CategoryTheory.Functor.map_id,Category.comp_id]
   exact ⟨v ≪≫ z ≪≫ Functor.isoWhiskerLeft (Prod.sectL Q x) φ.symm⟩
+
+include a in
+/-- The dual action carries a strong monoidal family of commuting
+translations. On the tensor model these are precomposition by Q. -/
+theorem dualTranslations_slice (ex : IsExactModuleAction A M) (ew : IsExactModuleAction B W)
+    (h : letI := RestrictAction.action i W; MixedRankOne.ExteriorAction A V) :
+    ∃ (_ : MonoidalLeftAction E U) (_ : LinearModuleCategory E U k),
+      RestrictionModel i V S d.equiv ∧ Translations E S ∧
+      letI := RestrictAction.action i W
+      ∀ (Y : E) (x z : L),
+        Nonempty ((h.inclusion.obj x).obj.comp
+          (RestrictAction.restrict i (d.equiv.functor.obj Y).unmop.obj) ≅
+          (h.inclusion.obj z).obj) → Nonempty (Y ⊙ₗ (slice S).obj x ≅ (slice S).obj z) := by
+  obtain ⟨act,lin,res,tr,s,_⟩ := dualTranslations_model i d V S a ex ew h
+  exact ⟨act,lin,res,tr,s⟩
 
 include a in
 /-- The dual action carries a strong monoidal family of commuting
