@@ -24,6 +24,7 @@ public import CatLib.FusionCategory.Grading.CrossedSystemMapCells
 public import CatLib.FusionCategory.Grading.CrossedSystemFrame
 public import CatLib.FusionCategory.Grading.CrossedBiequivalence
 public import CatLib.CategoryTheory.Monoidal.CrossedSystemNeutralAction
+public import CatLib.CategoryTheory.Monoidal.CrossedSystemActionLaws
 
 /-! # Crossed product tensor categories
 
@@ -272,3 +273,14 @@ open CatLib CatLib.FusionGrading
 #check CrossedSystem.LinearData.lineOp
 #check CrossedSystem.LinearData.neutralAction
 #check CrossedSystem.LinearData.preTensor
+
+-- Comparisons of the regular generator image.
+#check CrossedSystem.LinearData.crossOp
+#check CrossedSystem.LinearData.productOp
+#check CrossedSystem.LinearData.tag_invertible
+#check CrossedSystem.LinearData.line_invertible
+#check CrossedSystem.LinearData.action_natural
+#check CrossedSystem.LinearData.action_tensor
+#check CrossedSystem.LinearData.action_double
+#check CrossedSystem.LinearData.action_triple
+#check CrossedSystem.LinearData.regularImage
