@@ -788,6 +788,43 @@ The [packet patching condition](../../CatLib/FusionCategory/Frobenius/IncidenceT
 
 This proves a sufficient test for a fixed system once the relevant subspaces are known. Proving it uniformly for the remaining representations on six or more marks is open. The five-mark tests, configuration integrality and residual center braid condition are separate inputs.
 
+### Splitting the omitted marks
+
+Take at least six marks, positive level and irreducible coefficients. Write $k=\dim K$ for the dimension of the classes missed by all cuts. Suppose $k>0$. Let $D(R)$ be the common fixed space of twists with both endpoints in the set of marks $R$. For any two proper sets $R,U$ covering all marks and sharing a consecutive pair, the [splitting inequality](../../CatLib/FusionCategory/Frobenius/OmissionSplit.lean) is
+$$
+\dim D(R\cap U)\ \ge\ \dim D(R)+\dim D(U)+k .
+$$
+Indeed, on each set the space of primitives paired with a missed class has dimension $\dim D+k$. The two spaces embed as a direct sum into the space on their intersection. The common consecutive pair ensures that a primitive on both sets would solve the entire packet.
+
+For four cyclically consecutive marks $l,i,m,j$, write $F_{im}$ for the fixed space of twists avoiding $i,m$ and $F_i=F_{ii}$. Put $P=\rho(T_{ij})-I$, $Q=\rho(T_{ml})-I$. The [adjacent pair estimate](../../CatLib/FusionCategory/Frobenius/OmissionPair.lean) gives an extra contribution and keeps track of the common kernel.
+$$
+\dim F_{im}\ \ge\ \dim F_i+\dim F_m+2k+
+\dim(F_{im}\cap\ker P\cap\ker Q).
+$$
+For the [first contribution](../../CatLib/FusionCategory/Frobenius/OmissionResidual.lean), keep the primitive omitting $i$ together with its class. Its discrepancy at $T_{ij}$ determines both entries. Subtracting that primitive from one on the cut through $l,j$ gives a vector in $F_{im}\cap\ker Q$ producing the discrepancy under $P$. Hence even the [smaller intersection](../../CatLib/FusionCategory/Frobenius/OmissionNeighbor.lean)
+$$
+P(F_{im}\cap\ker Q)\ \cap\ \bigcap_{a\ne i,j} P(F_{ia})
+$$
+has dimension at least $\dim F_i+k$. Reversing the four marks supplies the second contribution in the other coordinate of $(P,Q)$.
+
+### A test on three motions in any consecutive packet
+
+Take any consecutive pair $p<q$ and one simple constituent $W$ of its packet, with multiplicity $d$. For the active motions $M_j$ on $W$, write $H_j=\ker(M_j-I)$. Define $V_{ab}^0$ as the intersection of the $H_j$ with $j$ outside $\{a,b\}$. In particular $V_{aa}^0$ omits just one equation. Repeat the following [triangle test](../../CatLib/FusionCategory/Frobenius/PacketTriangles.lean), with $c$ running over the active marks.
+$$
+V_{ab}^{t+1}= V_{ab}^t\cap\bigcap_c(V_{ac}^t+V_{cb}^t).
+$$
+For every $a\ne b$ and every $t\ge0$, the [bound with multiplicities](../../CatLib/FusionCategory/Frobenius/PacketTriangleBound.lean) is
+$$
+\dim V_{ab}^t\ \ge\ \dim(V_{aa}^0+V_{bb}^0)+kd.
+$$
+The difference of two local primitives decomposes through every third primitive. This property persists under linear combinations and packet projections. A relation between these differences modulo the two single-omission spaces would supply a global primitive after projection. Semisimplicity on the packet lifts the primitive to the original copies, where independence of the classes forces every coefficient map to vanish.
+
+One consequence applies in arbitrary rank. For three distinct active marks $a,c,b$, if
+$$
+H_c\cap(V_{ac}^0+V_{cb}^0)=(H_c\cap V_{ac}^0)+(H_c\cap V_{cb}^0),
+$$
+the first iteration gives $V_{ab}^1=V_{aa}^0+V_{bb}^0$ and boundary detection follows. In particular [averaging over the finite-order motion](../../CatLib/FusionCategory/Frobenius/PacketDistributivity.lean) proves detection whenever $M_c$ preserves both $V_{ac}^0$ and $V_{cb}^0$. Thus in a counterexample, for each $c$ at most one other mark $a$ can have $V_{ac}^0$ preserved by $M_c$ on a given simple constituent. These tests leave open the systems where the required distributivity fails for every triple.
+
 ## Conditional proof and assumptions
 
 ```lean
