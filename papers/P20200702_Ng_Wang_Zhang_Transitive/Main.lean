@@ -10,6 +10,8 @@ public import CatLib.FusionCategory.FusionChannels.GeneratorRecognition
 public import CatLib.Models.SlTwo.TadpoleRecognition
 public import CatLib.Modular.Transitive.RibbonClassification
 public import CatLib.Modular.Transitive.Enumeration
+public import CatLib.Modular.Transitive.SuperSplit
+public import CatLib.Modular.Transitive.SuperTannakian
 
 /-! # Modular categories with transitive Galois actions
 
@@ -165,3 +167,34 @@ open CatLib CatLib.Transitive
 #check Profile.equivalent_iff
 #check realized_iff
 #check parameter_count
+
+-- Section 7. Reduced rows, the dimension field and split classification.
+#check SuperAction
+#check OddLine.ofCenter
+#check OddLine.free
+#check OddLine.sign
+#check OddLine.orthogonal
+#check OddLine.labels
+#check OddLine.norm_row
+#check OddLine.same_row
+#check Moves.link
+#check Moves.row
+#check Moves.orbit_squares
+#check Moves.degree
+#check Moves.regular
+#check Moves.exhaustive
+#check Moves.field
+#check Moves.matrix_field
+#check Moves.matrix_unit
+#check Moves.integral_square
+#check Moves.subcategory
+#check SuperAction.symmetric
+#check SuperAction.center_le
+#check SuperAction.split
+#check SuperAction.sub_modular
+#check SuperAction.sub_super
+#check split_iff
+#check split_classification
+
+-- Theorem 7.6(iii), including arbitrary braided embeddings.
+#check SuperAction.no_tannakian

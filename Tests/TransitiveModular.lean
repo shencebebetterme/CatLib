@@ -10,6 +10,8 @@ import CatLib.FusionCategory.FusionChannels.GeneratorRecognition
 import CatLib.Models.SlTwo.TadpoleRecognition
 import CatLib.Modular.Transitive.RibbonClassification
 import CatLib.Modular.Transitive.Enumeration
+import CatLib.Modular.Transitive.SuperSplit
+import CatLib.Modular.Transitive.SuperTannakian
 
 /-! # Modular categories with transitive Galois actions
 
@@ -165,3 +167,34 @@ open CatLib CatLib.Transitive
 #print axioms Profile.equivalent_iff
 #print axioms realized_iff
 #print axioms parameter_count
+
+-- Section 7. Reduced rows, the dimension field and split classification.
+#print axioms SuperAction
+#print axioms OddLine.ofCenter
+#print axioms OddLine.free
+#print axioms OddLine.sign
+#print axioms OddLine.orthogonal
+#print axioms OddLine.labels
+#print axioms OddLine.norm_row
+#print axioms OddLine.same_row
+#print axioms Moves.link
+#print axioms Moves.row
+#print axioms Moves.orbit_squares
+#print axioms Moves.degree
+#print axioms Moves.regular
+#print axioms Moves.exhaustive
+#print axioms Moves.field
+#print axioms Moves.matrix_field
+#print axioms Moves.matrix_unit
+#print axioms Moves.integral_square
+#print axioms Moves.subcategory
+#print axioms SuperAction.symmetric
+#print axioms SuperAction.center_le
+#print axioms SuperAction.split
+#print axioms SuperAction.sub_modular
+#print axioms SuperAction.sub_super
+#print axioms split_iff
+#print axioms split_classification
+
+-- Theorem 7.6(iii), including arbitrary braided embeddings.
+#print axioms SuperAction.no_tannakian
