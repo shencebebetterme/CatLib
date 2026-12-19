@@ -9,6 +9,7 @@ public import CatLib.TensorCategory.RelativeSequence
 public import CatLib.TensorCategory.RelativeSequence.DualRatio
 public import CatLib.TensorCategory.RelativeSequence.VectorCriterion
 public import CatLib.TensorCategory.ScalarEquivalence
+public import CatLib.TensorCategory.RelativeSequence.FunctorCriterion
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -121,3 +122,22 @@ open CatLib CatLib.RelativeSequence
 #check FiniteVectorDual.scalar_equivalence
 #check FiniteVectorDual.scalar_family
 #check FiniteVectorDual.scalar_reflects
+
+-- Theorem 3.6. Pulling scalar kernels back between functor categories.
+#check BifunctorSubstitution.substitute_full
+#check DeligneTensorProduct.finiteRestriction_equivalence
+#check FiniteVectorDual.of_kernel
+#check FiniteVectorDual.kernel_equivalence
+#check FiniteVectorDual.deligneEquivalence
+#check FiniteVectorDual.deligneIso
+#check BalancedBifunctor.liftedLineator_comm
+#check BalancedBifunctor.liftedLineator_natural
+#check BalancedBifunctor.liftedLineator_assoc
+#check BalancedBifunctor.liftedLineator_unit
+#check BalancedBifunctor.liftModuleIso
+#check BalancedBifunctor.module_of_balanced
+#check BalancedBifunctor.substituteModule_full
+#check FiniteVectorDual.moduleEquivalence
+#check RelativeSequence.pullback
+#check pullbackIso
+#check exact_iff_pullback

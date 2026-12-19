@@ -9,6 +9,7 @@ import CatLib.TensorCategory.RelativeSequence
 import CatLib.TensorCategory.RelativeSequence.DualRatio
 import CatLib.TensorCategory.RelativeSequence.VectorCriterion
 import CatLib.TensorCategory.ScalarEquivalence
+import CatLib.TensorCategory.RelativeSequence.FunctorCriterion
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -121,3 +122,22 @@ open CatLib CatLib.RelativeSequence
 #print axioms FiniteVectorDual.scalar_equivalence
 #print axioms FiniteVectorDual.scalar_family
 #print axioms FiniteVectorDual.scalar_reflects
+
+-- Theorem 3.6. Pulling scalar kernels back between functor categories.
+#print axioms BifunctorSubstitution.substitute_full
+#print axioms DeligneTensorProduct.finiteRestriction_equivalence
+#print axioms FiniteVectorDual.of_kernel
+#print axioms FiniteVectorDual.kernel_equivalence
+#print axioms FiniteVectorDual.deligneEquivalence
+#print axioms FiniteVectorDual.deligneIso
+#print axioms BalancedBifunctor.liftedLineator_comm
+#print axioms BalancedBifunctor.liftedLineator_natural
+#print axioms BalancedBifunctor.liftedLineator_assoc
+#print axioms BalancedBifunctor.liftedLineator_unit
+#print axioms BalancedBifunctor.liftModuleIso
+#print axioms BalancedBifunctor.module_of_balanced
+#print axioms BalancedBifunctor.substituteModule_full
+#print axioms FiniteVectorDual.moduleEquivalence
+#print axioms RelativeSequence.pullback
+#print axioms pullbackIso
+#print axioms exact_iff_pullback

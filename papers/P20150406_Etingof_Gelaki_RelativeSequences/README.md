@@ -27,6 +27,12 @@ For the converse, faithfulness on [finite probes](../../CatLib/TensorCategory/Mo
 
 For a finite rigid linear abelian category D with field and Hom spaces in the same universe, [scalar duality](../../CatLib/TensorCategory/ScalarEquivalence.lean) identifies D with its finite vector dual. The pairing sends (b,X) to Hom(b ⊗ X,𝟙)⁎. [Representability](../../CatLib/CategoryTheory/Abelian/DualRepresentable.lean) uses a projective generator and finite-dimensional biduality. [Evaluation at a right dual](../../CatLib/TensorCategory/ScalarPairing.lean) recovers the morphisms.
 
+## Functor categories in Theorem 3.6(iii)
+
+[Ordinary scalar kernels](../../CatLib/TensorCategory/ScalarFunctors.lean) identify right exact linear functors M → C with finite tests on N. [Balanced scalar kernels](../../CatLib/TensorCategory/Module/BalancedScalarKernel.lean) identify right exact A-module functors M → B with finite balanced tests on B × M. The second identification recovers the [module structure](../../CatLib/TensorCategory/Module/BalancedLift.lean) from the balancing and [checks equivariance of transformations](../../CatLib/TensorCategory/Module/BalancedSubstitution.lean).
+
+[Pullback](../../CatLib/TensorCategory/RelativeSequence/FunctorCriterion.lean) along the action pairing therefore gives a functor Rex(M,C) → Funₐ(M,B). The theorem `exact_iff_pullback` proves that this functor is an equivalence exactly for exact sequences. Its direction is opposite to the displayed Φ⁎ in (iii).
+
 ## What the duality theorem takes as input
 
 Choose tensor models D ≃ C*ₗ, E ≃ B*ₗ⊠ₘ and Q ≃ A*ₘ, with L acted on by evaluation. Use the candidate dual diagram j : D → E acting on U = Q ⊠ L. Supply the action of B on L ⊠ M and its base-change comparisons, the dual action and its restriction and right translations. Two identifications express how the arrows are obtained.
@@ -34,4 +40,4 @@ Choose tensor models D ≃ C*ₗ, E ≃ B*ₗ⊠ₘ and Q ≃ A*ₘ, with L acte
 * [EmbeddingModel](../../CatLib/TensorCategory/RelativeSequence/DualEmbedding.lean) identifies restriction of the E-action to the slice along j with evaluation of C-module endofunctors.
 * [RestrictionModel](../../CatLib/TensorCategory/RelativeSequence/DualRestriction.lean) identifies U with the category of right exact A-module functors M → L ⊠ M. The slice at x is exterior product with x. Acting on it by E is postcomposition with the restricted B-module endofunctor.
 
-The proof derives fullness of j, dual surjectivity, the kernel and normality. [Mixed dual dominance](../../CatLib/TensorCategory/Module/MixedComparison.lean) avoids assuming that L ⊠ M is exact over A. The construction of all the displayed models from a bare functor into C ⊠ End(M), Theorem 3.6(iii) and the classification of extension classes remain outside this formalization.
+The proof derives fullness of j, dual surjectivity, the kernel and normality. [Mixed dual dominance](../../CatLib/TensorCategory/Module/MixedComparison.lean) avoids assuming that L ⊠ M is exact over A. The construction of all the displayed models from a bare functor into C ⊠ End(M), the displayed forward composite of Theorem 3.6(iii) and the classification of extension classes remain outside this formalization.

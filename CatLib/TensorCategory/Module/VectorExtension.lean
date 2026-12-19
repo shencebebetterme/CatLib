@@ -29,18 +29,8 @@ theorem vectorRestriction.of_universal
     [u : (relativeDeligneRestriction (ModuleCat.{v} k) k T).IsEquivalence]
     (gen : ∀ p, ∃ (m : M) (n : N) (f : T.obj.toFunctor.obj (m,n) ⟶ p), Epi f) :
     (vectorRestriction T).IsEquivalence where
-  faithful := by
-    constructor
-    intro X Y f g h
-    apply ObjectProperty.hom_ext
-    apply (relativeDeligneRestriction (ModuleCat.{v} k) k T).map_injective
-    exact congrArg (fun s => (finiteBalancedValues k A M N).ι.map s) h
-  full := by
-    constructor
-    intro X Y f
-    obtain ⟨g,h⟩ := (relativeDeligneRestriction (ModuleCat.{v} k) k T).map_surjective
-      (X := X.obj) (Y := Y.obj) f.hom
-    exact ⟨ObjectProperty.homMk g,ObjectProperty.hom_ext _ h⟩
+  faithful := by unfold vectorRestriction; infer_instance
+  full := by unfold vectorRestriction; infer_instance
   essSurj := by
     constructor
     intro H
