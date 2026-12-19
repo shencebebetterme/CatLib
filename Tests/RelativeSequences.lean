@@ -26,6 +26,7 @@ import CatLib.TensorCategory.RelativeSequence.CanonicalTranslations
 import CatLib.TensorCategory.RelativeSequence.TargetCriterion
 import CatLib.TensorCategory.RelativeSequence.TargetPairs
 import CatLib.TensorCategory.RelativeSequence.TargetExactness
+import CatLib.TensorCategory.Module.FreeRelativeProduct
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -420,3 +421,55 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RelativeSequence.ExteriorRight.functor_exact
 #print axioms CatLib.RelativeSequence.ExteriorRight.exact_of_monoidal
 #print axioms CatLib.RelativeSequence.ExteriorRight.slice_iff
+
+-- Free relative Deligne products, their balanced transformations and endofunctors.
+#print axioms CatLib.RelativeDeligneTensorProduct.pairProduct_monoidal
+#print axioms CatLib.RelativeDeligneTensorProduct.firstEnd
+#print axioms CatLib.RelativeDeligneTensorProduct.secondEnd
+#print axioms CatLib.RelativeDeligneTensorProduct.firstIso
+#print axioms CatLib.RelativeDeligneTensorProduct.secondIso
+#print axioms CatLib.FreeBalanced.pure
+#print axioms CatLib.FreeBalanced.Free
+#print axioms CatLib.FreeBalanced.Free.prod
+#print axioms CatLib.FreeBalanced.acting
+#print axioms CatLib.FreeBalanced.onPairs
+#print axioms CatLib.FreeBalanced.onPairs_rex
+#print axioms CatLib.FreeBalanced.family
+#print axioms CatLib.FreeBalanced.rex
+#print axioms CatLib.FreeBalanced.rex_flip
+#print axioms CatLib.FreeBalanced.cmp
+#print axioms CatLib.FreeBalanced.cmp_map
+#print axioms CatLib.FreeBalanced.cmp_param
+#print axioms CatLib.FreeBalanced.pureBal
+#print axioms CatLib.FreeBalanced.bal
+#print axioms CatLib.FreeBalanced.bal_app
+#print axioms CatLib.FreeBalanced.bal_nat
+#print axioms CatLib.FreeBalanced.bal_param
+#print axioms CatLib.FreeBalanced.bal_second
+#print axioms CatLib.FreeBalanced.bal_unit
+#print axioms CatLib.FreeBalanced.bal_assoc
+#print axioms CatLib.FreeBalanced.pair
+#print axioms CatLib.FreeBalanced.pair_map
+#print axioms CatLib.FreeBalanced.balanced
+#print axioms CatLib.FreeBalanced.tensor
+#print axioms CatLib.FreeBalanced.slice_nat
+#print axioms CatLib.FreeBalanced.pureMap
+#print axioms CatLib.FreeBalanced.extend
+#print axioms CatLib.FreeBalanced.extend_app
+#print axioms CatLib.FreeBalanced.extend_second
+#print axioms CatLib.FreeBalanced.extend_first
+#print axioms CatLib.FreeBalanced.extendNat
+#print axioms CatLib.FreeBalanced.extend_unit
+#print axioms CatLib.FreeBalanced.balanceMap
+#print axioms CatLib.FreeBalanced.extend_comm
+#print axioms CatLib.FreeBalanced.extendBalanced
+#print axioms CatLib.FreeBalanced.determined
+#print axioms CatLib.FreeBalanced.rex_slice
+#print axioms CatLib.FreeBalanced.restrict
+#print axioms CatLib.FreeBalanced.restrict_faithful
+#print axioms CatLib.FreeBalanced.restrict_full
+#print axioms CatLib.FreeBalanced.universal
+#print axioms CatLib.FreeBalanced.atUnit
+#print axioms CatLib.FreeBalanced.atUnit_app
+#print axioms CatLib.FreeBalanced.unitIso
+#print axioms CatLib.FreeBalanced.relative

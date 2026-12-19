@@ -26,6 +26,7 @@ public import CatLib.TensorCategory.RelativeSequence.CanonicalTranslations
 public import CatLib.TensorCategory.RelativeSequence.TargetCriterion
 public import CatLib.TensorCategory.RelativeSequence.TargetPairs
 public import CatLib.TensorCategory.RelativeSequence.TargetExactness
+public import CatLib.TensorCategory.Module.FreeRelativeProduct
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -420,3 +421,55 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RelativeSequence.ExteriorRight.functor_exact
 #check CatLib.RelativeSequence.ExteriorRight.exact_of_monoidal
 #check CatLib.RelativeSequence.ExteriorRight.slice_iff
+
+-- Free relative Deligne products, their balanced transformations and endofunctors.
+#check CatLib.RelativeDeligneTensorProduct.pairProduct_monoidal
+#check CatLib.RelativeDeligneTensorProduct.firstEnd
+#check CatLib.RelativeDeligneTensorProduct.secondEnd
+#check CatLib.RelativeDeligneTensorProduct.firstIso
+#check CatLib.RelativeDeligneTensorProduct.secondIso
+#check CatLib.FreeBalanced.pure
+#check CatLib.FreeBalanced.Free
+#check CatLib.FreeBalanced.Free.prod
+#check CatLib.FreeBalanced.acting
+#check CatLib.FreeBalanced.onPairs
+#check CatLib.FreeBalanced.onPairs_rex
+#check CatLib.FreeBalanced.family
+#check CatLib.FreeBalanced.rex
+#check CatLib.FreeBalanced.rex_flip
+#check CatLib.FreeBalanced.cmp
+#check CatLib.FreeBalanced.cmp_map
+#check CatLib.FreeBalanced.cmp_param
+#check CatLib.FreeBalanced.pureBal
+#check CatLib.FreeBalanced.bal
+#check CatLib.FreeBalanced.bal_app
+#check CatLib.FreeBalanced.bal_nat
+#check CatLib.FreeBalanced.bal_param
+#check CatLib.FreeBalanced.bal_second
+#check CatLib.FreeBalanced.bal_unit
+#check CatLib.FreeBalanced.bal_assoc
+#check CatLib.FreeBalanced.pair
+#check CatLib.FreeBalanced.pair_map
+#check CatLib.FreeBalanced.balanced
+#check CatLib.FreeBalanced.tensor
+#check CatLib.FreeBalanced.slice_nat
+#check CatLib.FreeBalanced.pureMap
+#check CatLib.FreeBalanced.extend
+#check CatLib.FreeBalanced.extend_app
+#check CatLib.FreeBalanced.extend_second
+#check CatLib.FreeBalanced.extend_first
+#check CatLib.FreeBalanced.extendNat
+#check CatLib.FreeBalanced.extend_unit
+#check CatLib.FreeBalanced.balanceMap
+#check CatLib.FreeBalanced.extend_comm
+#check CatLib.FreeBalanced.extendBalanced
+#check CatLib.FreeBalanced.determined
+#check CatLib.FreeBalanced.rex_slice
+#check CatLib.FreeBalanced.restrict
+#check CatLib.FreeBalanced.restrict_faithful
+#check CatLib.FreeBalanced.restrict_full
+#check CatLib.FreeBalanced.universal
+#check CatLib.FreeBalanced.atUnit
+#check CatLib.FreeBalanced.atUnit_app
+#check CatLib.FreeBalanced.unitIso
+#check CatLib.FreeBalanced.relative
