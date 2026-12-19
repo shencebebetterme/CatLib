@@ -17,6 +17,7 @@ public import CatLib.TensorCategory.Center.InductionRealization
 public import CatLib.TensorCategory.Center.InductionInjectivity
 public import CatLib.TensorCategory.Center.PicardClasses
 public import CatLib.TensorCategory.Center.InnerDescent
+public import CatLib.TensorCategory.Center.BrauerPicard
 
 /-! # The Picard crossed module of a braided tensor category
 
@@ -299,3 +300,48 @@ open CatLib PointedPicard
 #check CentralEnd.Inner.pair_natural
 #check CentralEnd.Inner.exists_crossing
 #check CentralEnd.Inner.inner_of_trivial_lift
+
+-- Theorem 4.1 in the exact Morita presentation, including relative products.
+#check CatLib.CentralEnd.Inner.Intertwiner
+#check CatLib.CentralEnd.Inner.intertwine
+#check CatLib.CentralEnd.Inner.cancel_left
+#check CatLib.CentralEnd.Inner.of_square
+#check CatLib.CentralEnd.algebra_of_common_action
+#check CatLib.CentralEnd.intertwiner_of_common_action
+#check CatLib.CentralEnd.equivalent_of_common_action
+#check CatLib.CentralEnd.equivalent_of_center
+#check CatLib.ModuleLineator.unitality_of_tensor
+#check CatLib.ModuleLineator.ofTensor
+#check CatLib.MoritaDualEquivalence.Comparison
+#check CatLib.MoritaDualEquivalence.Comparison.atObject
+#check CatLib.MoritaDualEquivalence.Comparison.bimodule
+#check CatLib.MoritaDualEquivalence.Comparison.equivalence
+#check CatLib.MoritaDualEquivalence.transportIso
+#check CatLib.MoritaDualEquivalence.transportIso_app
+#check CatLib.MoritaDualEquivalence.transportTensor
+#check CatLib.MoritaDualEquivalence.transportComparison
+#check CatLib.MoritaDualEquivalence.comparisonOfIntertwiner
+#check CatLib.MoritaDualEquivalence.endofunctor_equivalence
+#check CatLib.MoritaDualEquivalence.equivalent_of_intertwiner
+#check CatLib.MoritaDualEquivalence.comparison_of_translation
+#check CatLib.MoritaDualEquivalence.oppositeBraided
+#check CatLib.MoritaDualEquivalence.selected
+#check CatLib.MoritaDualEquivalence.selected_comparison
+#check CatLib.MoritaDualEquivalence.selected_translation
+#check CatLib.MoritaDualEquivalence.selected_iff
+#check CatLib.MoritaModule.equivalence
+#check CatLib.MoritaModule.transport
+#check CatLib.MoritaModule.transportClass
+#check CatLib.MoritaModule.transport_congr
+#check CatLib.MoritaModule.transport_injective
+#check CatLib.MoritaModule.transport_eq_iff
+#check CatLib.MoritaModule.transport_surjective
+#check CatLib.MoritaClasses.centerEquiv
+#check CatLib.MoritaClasses.centerEquiv_mk
+#check CatLib.MoritaClasses.transport_product
+#check CatLib.MoritaClasses.brauerPicardEquiv
+#check CatLib.MoritaClasses.group
+#check CatLib.MoritaClasses.brauerPicard
+#check CatLib.MoritaClasses.ofModule
+#check CatLib.MoritaClasses.brauerPicard_mk
+#check CatLib.MoritaClasses.mul_of_product

@@ -15,6 +15,7 @@ import CatLib.TensorCategory.Center.InductionRealization
 import CatLib.TensorCategory.Center.InductionInjectivity
 import CatLib.TensorCategory.Center.PicardClasses
 import CatLib.TensorCategory.Center.InnerDescent
+import CatLib.TensorCategory.Center.BrauerPicard
 
 /-! # Picard crossed modules -/
 
@@ -294,3 +295,48 @@ open CatLib PointedPicard
 #print axioms CentralEnd.Inner.pair_natural
 #print axioms CentralEnd.Inner.exists_crossing
 #print axioms CentralEnd.Inner.inner_of_trivial_lift
+
+-- Theorem 4.1 in the exact Morita presentation, including relative products.
+#print axioms CatLib.CentralEnd.Inner.Intertwiner
+#print axioms CatLib.CentralEnd.Inner.intertwine
+#print axioms CatLib.CentralEnd.Inner.cancel_left
+#print axioms CatLib.CentralEnd.Inner.of_square
+#print axioms CatLib.CentralEnd.algebra_of_common_action
+#print axioms CatLib.CentralEnd.intertwiner_of_common_action
+#print axioms CatLib.CentralEnd.equivalent_of_common_action
+#print axioms CatLib.CentralEnd.equivalent_of_center
+#print axioms CatLib.ModuleLineator.unitality_of_tensor
+#print axioms CatLib.ModuleLineator.ofTensor
+#print axioms CatLib.MoritaDualEquivalence.Comparison
+#print axioms CatLib.MoritaDualEquivalence.Comparison.atObject
+#print axioms CatLib.MoritaDualEquivalence.Comparison.bimodule
+#print axioms CatLib.MoritaDualEquivalence.Comparison.equivalence
+#print axioms CatLib.MoritaDualEquivalence.transportIso
+#print axioms CatLib.MoritaDualEquivalence.transportIso_app
+#print axioms CatLib.MoritaDualEquivalence.transportTensor
+#print axioms CatLib.MoritaDualEquivalence.transportComparison
+#print axioms CatLib.MoritaDualEquivalence.comparisonOfIntertwiner
+#print axioms CatLib.MoritaDualEquivalence.endofunctor_equivalence
+#print axioms CatLib.MoritaDualEquivalence.equivalent_of_intertwiner
+#print axioms CatLib.MoritaDualEquivalence.comparison_of_translation
+#print axioms CatLib.MoritaDualEquivalence.oppositeBraided
+#print axioms CatLib.MoritaDualEquivalence.selected
+#print axioms CatLib.MoritaDualEquivalence.selected_comparison
+#print axioms CatLib.MoritaDualEquivalence.selected_translation
+#print axioms CatLib.MoritaDualEquivalence.selected_iff
+#print axioms CatLib.MoritaModule.equivalence
+#print axioms CatLib.MoritaModule.transport
+#print axioms CatLib.MoritaModule.transportClass
+#print axioms CatLib.MoritaModule.transport_congr
+#print axioms CatLib.MoritaModule.transport_injective
+#print axioms CatLib.MoritaModule.transport_eq_iff
+#print axioms CatLib.MoritaModule.transport_surjective
+#print axioms CatLib.MoritaClasses.centerEquiv
+#print axioms CatLib.MoritaClasses.centerEquiv_mk
+#print axioms CatLib.MoritaClasses.transport_product
+#print axioms CatLib.MoritaClasses.brauerPicardEquiv
+#print axioms CatLib.MoritaClasses.group
+#print axioms CatLib.MoritaClasses.brauerPicard
+#print axioms CatLib.MoritaClasses.ofModule
+#print axioms CatLib.MoritaClasses.brauerPicard_mk
+#print axioms CatLib.MoritaClasses.mul_of_product

@@ -2,6 +2,14 @@
 
 Alexei Davydov and Dmitri Nikshych · [preprint](https://arxiv.org/abs/1202.0061v1) · [Lean reader](Main.lean) · [axiom checks](../../Tests/PicardCrossedModule.lean)
 
+## Theorem 4.1 on equivalence classes
+
+[MoritaClasses](../../CatLib/TensorCategory/Center/MoritaClasses.lean) proves a bijection for finite tensor categories C and D over an algebraically closed field. The source consists of finite exact C-modules equipped with an equivalence from the tensor reverse of D to the module dual. Representatives are identified by equivalence of bimodule categories. The target consists of linear braided equivalences Z(C) ≃ Z(D) modulo monoidal natural isomorphism.
+
+The [forward map](../../CatLib/TensorCategory/Center/TranslationEquivalence.lean) is characterized by the two central translations. [Recovery](../../CatLib/TensorCategory/Center/TranslationRecovery.lean) uses both action equations. For [injectivity](../../CatLib/TensorCategory/Center/TranslationUniqueness.lean), reconstruction first gives an equivalence of left modules. The right translations then differ by [conjugation](../../CatLib/TensorCategory/Center/TranslationIntertwiner.lean). Adjusting the equivalence by the resulting invertible endofunctor makes it a bimodule equivalence.
+
+For D = C, [BrauerPicard](../../CatLib/TensorCategory/Center/BrauerPicard.lean) takes the inverse of left-to-right transport to match (44). It transports the group structure along the bijection. Independently, `transport_product` proves that any bimodule relative tensor product with its balanced universal property induces composition on the centers. Thus `mul_of_product` identifies every such product with the transported multiplication. This leaves existence of relative products for arbitrary representatives as a separate question.
+
 ## Detecting inner tensor equivalences
 
 For the injectivity argument in Theorem 4.1, let U forget half-braidings. If a tensor equivalence K of a finite tensor category over an algebraically closed field satisfies U ≅ U ⋙ K monoidally, then K is inner. [The proof](../../CatLib/TensorCategory/Center/InnerDescent.lean) constructs an invertible m with a tensor-compatible natural isomorphism K(X) ⊗ m ≅ m ⊗ X. The resulting isomorphism from the identity functor to X ↦ mᘁ ⊗ K(X) ⊗ m uses the contraction of the two middle factors.
@@ -16,8 +24,6 @@ For the injectivity argument in Theorem 4.1, let U forget half-braidings. If a t
 * [Canonical descent](../../CatLib/TensorCategory/Center/CanonicalDescent.lean) starts from an embedding of the transported canonical algebra into the canonical algebra. Equality of FP dimensions gives an algebra isomorphism. [Free induction](../../CatLib/TensorCategory/Center/FiniteInduction.lean) identifies the underlying functor and [uniqueness of braided lifts](../../CatLib/TensorCategory/Center/FiniteBraidedLift.lean) recovers the prescribed equivalence using epimorphic covers.
 * [The exact module](../../CatLib/TensorCategory/Center/PrescribedMorita.lean) comes from a simple quotient of the underlying algebra. Its full center gives the required embedding. This uses the finite Morita criterion with a specified comparison throughout.
 * [Reversal of tensor order](../../CatLib/CategoryTheory/Monoidal/CenterOppositeTransport.lean) transports the half-braidings and tensorators across the equivalence. The [comparison of center actions](../../CatLib/TensorCategory/Center/MoritaTransport.lean) then gives the [coherent translations](../../CatLib/TensorCategory/Center/MoritaComparison.lean) on M.
-
-Here invertibility is expressed by the equivalence with the module dual. This result does not build the two inverse relative products or prove uniqueness of the bimodule class.
 
 ## Picard classes and the positive stabilizer
 
@@ -101,4 +107,4 @@ Here $C$ is a balanced braided fusion category over an algebraically closed fiel
 
 [ExchangeSquare](../../CatLib/FusionCategory/Center/ExchangeSquare.lean) proves $E^2 ≅ 1$ monoidally. [OneSidedMultiplication](../../CatLib/FusionCategory/Morita/OneSidedMultiplication.lean) and [OneSidedClasses](../../CatLib/FusionCategory/Morita/OneSidedClasses.lean) give closure, independence of representatives, the regular unit and the product law for any relative product $P ≃ M ⊠_C N$ of invertible bimodules. In the left-to-right convention these identities read $H_P = H_N H_M$ and $Σ(H_P) = Σ(H_N) Σ(H_M)$. The order follows the direction of transport.
 
-The product theorem assumes a relative product and invertible bimodule representatives. Constructing these for every pair of module classes passing the induction test, proving injectivity and the full group law in Theorem 4.1 and extending the crossed module identities to all finite braided tensor categories remain open.
+For the presentation by bimodules with explicit inverses, the product theorem assumes a relative product. Constructing these products and inverses for all the exact Morita representatives above and extending the crossed module identities to every finite braided tensor category remain open.
