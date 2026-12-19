@@ -21,6 +21,7 @@ import CatLib.FusionCategory.Grading.CrossedSystemRealization
 import CatLib.FusionCategory.Grading.CrossedAssembly
 import CatLib.FusionCategory.Grading.CrossedSystemMaps
 import CatLib.FusionCategory.Grading.CrossedSystemMapCells
+import CatLib.FusionCategory.Grading.CrossedSystemFrame
 
 /-! # Crossed product tensor categories
 
@@ -244,3 +245,11 @@ open CatLib CatLib.FusionGrading
 #print axioms CrossedSystem.LinearData.Mapping.cellEquiv
 #print axioms CrossedSystem.LinearData.Mapping.realizeFF
 #print axioms CrossedSystem.LinearData.Mapping.inductionFF
+
+-- Theorem 4.1, local equivalence in generator coordinates for a framed source
+#print axioms CrossedSystem.Image.push
+#print axioms CrossedSystem.Image.push_eval
+#print axioms Frame.native
+#print axioms Frame.generatorMap
+#print axioms Frame.generatorCell
+#print axioms Frame.generatorEquivalence
