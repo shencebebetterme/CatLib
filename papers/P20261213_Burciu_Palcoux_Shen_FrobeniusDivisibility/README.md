@@ -684,6 +684,17 @@ Equality of the two matrix subspaces for even one short twist proves detection w
 
 In the remaining cases, [two components meeting at a point](../../CatLib/FusionCategory/Frobenius/TwoCharts.lean) suffice. One supplies the intervals avoiding $i$, the other supplies $T_{ij}$. A [four-mark subgroup](../../CatLib/FusionCategory/Frobenius/BranchFour.lean) on $i,m,j,l$ with $j<l$ works for the second image. Both subgroup containments in proper faces are proved. The [conditional Theorem 1.1](../../CatLib/FusionCategory/Frobenius/IncidenceTests.lean) still needs the based maps and compatible representatives for the residual systems, together with configuration integrality, center braid splitting and pentagon tests.
 
+### The cost of several invisible classes
+
+There is a second matrix test for the same irreducible system. Let $A$ be a nonempty set of omitted marks such that $R=S\setminus A$ contains a consecutive pair. Write $V_R$ for the common fixed space of twists with both endpoints in $R$. When $K\ne0$, [the simultaneous bound](../../CatLib/FusionCategory/Frobenius/OmissionBound.lean) gives
+$$
+\sum_{i\in A}\dim F_{ii}+(|A|-1)\dim K\ \le\ \dim V_R.
+$$
+
+Choose linear cocycle representatives for $K$. For any set of marks, keep both the class and a primitive for its interval equations. These pairs form a [linear space](../../CatLib/FusionCategory/Frobenius/SimultaneousPrimitives.lean). Two such spaces have zero intersection when their sets cover all the marks and share a consecutive pair. Indeed, a common solution solves the normal packet equations, which kills the class. The packet has no fixed direction when some invisible class is nonzero.
+
+[Adding one omission at a time](../../CatLib/FusionCategory/Frobenius/OmissionMass.lean) now gives the estimate by rank-nullity. In particular, failure of the inequality with $\dim K$ replaced by one proves detection. The incidence reduction imposes this test before asking for a geometric construction.
+
 ## Conditional proof and assumptions
 
 ```lean

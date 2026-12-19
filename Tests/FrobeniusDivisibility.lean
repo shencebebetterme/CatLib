@@ -1647,6 +1647,10 @@ end
 #print axioms External.Chord.Defect.Primitive.test
 #print axioms External.Chord.Defect.embedding
 #print axioms External.Chord.Defect.dimension
+#print axioms External.Chord.Defect.Section.disjoint
+#print axioms External.Chord.Defect.Section.sum_bound
+#print axioms External.Chord.Defect.omission_bound
+#print axioms External.Chord.Defect.enough_fixed
 #print axioms External.Chord.Defect.matrix_detection
 #print axioms PathGeometry.TwoCharts.joint
 #print axioms PathGeometry.branch_face

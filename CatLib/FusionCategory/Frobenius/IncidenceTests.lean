@@ -6,7 +6,7 @@ Created: 2026-12-19 11:20:34 +08:00
 module
 
 public import CatLib.FusionCategory.Frobenius.BranchFour
-public import CatLib.FusionCategory.Frobenius.DefectSpace
+public import CatLib.FusionCategory.Frobenius.OmissionBound
 
 /-! # Restricting the geometric input to a single incidence -/
 @[expose] public section
@@ -46,7 +46,8 @@ end External.Chord.Defect
 namespace PathGeometry
 
 /-- Geometry is needed only if the matrix inclusion is strict at every
-short diagonal. One incidence can be chosen separately for each system. -/
+short diagonal and the simultaneous fixed-space bounds hold.
+One incidence can be chosen separately for each system. -/
 def IncidenceTests : Prop :=
   ∀ (n r : ℕ), 6 ≤ n → 3 ≤ r →
     ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
@@ -54,6 +55,7 @@ def IncidenceTests : Prop :=
         B.ρ.IsIrreducible → 3*S.card + S.card%2 ≤ finrank ℂ B + 11 →
         Chord.quadraticRank S.card ≤ finrank ℂ B →
         MovesNeighbors B.ρ → SparseFans B.ρ → LargeNeighbors B.ρ → StrictImages B →
+        EnoughFixed B →
         ∃ i m j : S, Gap i m ∧ Gap m j ∧ TwoCharts B i j
 
 /-- A sufficient geometric construction with a four-mark source. -/
@@ -64,12 +66,13 @@ def TransverseCurves : Prop :=
         B.ρ.IsIrreducible → 3*S.card + S.card%2 ≤ finrank ℂ B + 11 →
         Chord.quadraticRank S.card ≤ finrank ℂ B →
         MovesNeighbors B.ρ → SparseFans B.ρ → LargeNeighbors B.ρ → StrictImages B →
+        EnoughFixed B →
         ∃ i m j l : S, Gap i m ∧ Gap m j ∧ j < l ∧ BranchFour B i m j l
 
 theorem TransverseCurves.incidence (h : TransverseCurves) : IncidenceTests := by
-  intro n r hn hr S ok size B _ irr parity quad moves sparse large strict
+  intro n r hn hr S ok size B _ irr parity quad moves sparse large strict enough
   obtain ⟨i,m,j,l,im,mj,_,charts⟩ :=
-    h n r hn hr S ok size B irr parity quad moves sparse large strict
+    h n r hn hr S ok size B irr parity quad moves sparse large strict enough
   exact ⟨i,m,j,im,mj,charts.charts B ok (by omega)⟩
 
 theorem IncidenceTests.boundary (h : IncidenceTests)
@@ -77,8 +80,17 @@ theorem IncidenceTests.boundary (h : IncidenceTests)
   apply boundary_of_pentagons (fun r hr => pentagons_of_tests five r (by omega))
   intro n r hn hr S ok size B _ irr parity quad _ _ _ _ moves _ _ sparse large
   by_cases strict : StrictImages B
-  · obtain ⟨i,m,j,im,mj,c⟩ := h n r hn hr S ok size B irr parity quad moves sparse large strict
-    exact c.joint B ok (by omega) (by omega) irr im mj
+  · intro b hb
+    by_contra bad
+    have ne : invisible B ≠ ⊥ := by
+      intro e
+      have mem := (invisible_iff B b).mpr hb
+      rw [e,Submodule.mem_bot] at mem
+      exact bad mem
+    have enough := enough_fixed B ok (by omega) (by omega) irr ne
+    obtain ⟨i,m,j,im,mj,c⟩ :=
+      h n r hn hr S ok size B irr parity quad moves sparse large strict enough
+    exact bad (c.joint B ok (by omega) (by omega) irr im mj b hb)
   exact matrix_detection B ok (by omega) (by omega) irr strict
 
 end PathGeometry
