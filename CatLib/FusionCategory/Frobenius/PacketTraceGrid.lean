@@ -49,20 +49,23 @@ theorem fixedMaps_rank (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteD
     finrank ℂ (fixedMaps B p q s) ≤ finrank ℂ (commutant B p q) :=
   Submodule.finrank_mono (fixedMaps_le B p q s)
 
-include e lift in
-theorem collapse_of_trace_grid (table : traceGrid B l p q c s v) :
-    SharedCollapse B l p q c := by
-  intro u mem
+/-- Interpolation only needs a spanning family for the subspace on which
+a correction is sought. The sampled values may belong to a smaller subspace. -/
+theorem grid_correction {Z : Submodule ℂ (B ⧸ C)}
+    (d : Basis ι ℂ Z) (v : ι → sharedValues B l p q c)
+    (hv : ∀ i, (C).mkQ (v i).val = (d i).val)
+    (table : traceGrid B l p q c s v) {u : B} (hu : (C).mkQ u ∈ Z) :
+    ∃ f : commutant B p q, f ≠ 0 ∧ f.val u ∈ C := by
   by_contra! fail
   let W := sharedValues B l p q c
   let L := fixedMaps B p q s
-  let a : sharedQuotient B l p q c := ⟨(C).mkQ u,u,mem,rfl⟩
-  let y := ∑ i, e.repr a i • v i
+  let a : Z := ⟨(C).mkQ u,hu⟩
+  let y := ∑ i, d.repr a i • v i
   have diff : u - y.val ∈ C := by
     have eq : (C).mkQ y.val = (C).mkQ u := by
-      simp only [y,Submodule.coe_sum,Submodule.coe_smul_of_tower,map_sum,map_smul,lift]
+      simp only [y,Submodule.coe_sum,Submodule.coe_smul_of_tower,map_sum,map_smul,hv]
       simpa only [Submodule.coe_sum,Submodule.coe_smul_of_tower] using
-        congrArg Subtype.val (e.sum_repr a)
+        congrArg Subtype.val (d.sum_repr a)
     rw [← Submodule.Quotient.mk_eq_zero,← Submodule.mkQ_apply,map_sub,eq,sub_self]
   have good : Function.Injective (evalQuotient W C L (0+y)) := by
     rw [zero_add,evalQuotient_iff]
@@ -75,12 +78,18 @@ theorem collapse_of_trace_grid (table : traceGrid B l p q c s v) :
       rw [map_sub] at b
       simpa only [g,sub_add_cancel] using (C).add_mem b (show g.val y.val ∈ C from h)
     exact Subtype.ext (congrArg (fun h : F => h.val) z)
-  obtain ⟨t,ht⟩ := sample (evalQuotient W C L) v Finset.univ (fun i => e.repr a i) 0 good
+  obtain ⟨t,ht⟩ := sample (evalQuotient W C L) v Finset.univ (fun i => d.repr a i) 0 good
   rw [zero_add,evalQuotient_iff] at ht
   obtain ⟨f,hf,one,hit⟩ := table t
   have vanish : f = 0 := congrArg Subtype.val (ht ⟨f,hf⟩ (by
     simpa only [Submodule.coe_sum,Submodule.coe_smul_of_tower] using hit))
   exact zero_ne_one ((map_zero (LinearMap.trace ℂ B)).symm.trans (vanish ▸ one))
+
+include e lift in
+theorem collapse_of_trace_grid (table : traceGrid B l p q c s v) :
+    SharedCollapse B l p q c := by
+  intro u mem
+  exact grid_correction e v lift table ⟨u,mem,rfl⟩
 
 include e lift in
 theorem trace_grid_iff (ok : S ⊆ Finset.Icc 1 n) (hr : 0 < r)

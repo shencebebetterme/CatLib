@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Frobenius.BranchFour
 public import CatLib.FusionCategory.Frobenius.PacketSharedPatching
 public import CatLib.FusionCategory.Frobenius.PacketCrossingTests
+public import CatLib.FusionCategory.Frobenius.PacketMatchedTable
 
 /-! # Restricting the geometric input to a single incidence -/
 @[expose] public section
@@ -49,6 +50,8 @@ namespace External.Chord.PacketTest
 variable {n r : ℕ} {S : Finset ℕ} (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S))
 
 structure FanTests : Prop where
+  common : CommonParameter B
+  errors : ∀ p q : S, Gap p q → ∀ i ∈ active p q, ErrorTests B p q i
   different : DifferentFans B
   rank : SectorTests B
   single : UsableTests B
@@ -58,7 +61,8 @@ structure FanTests : Prop where
 
 theorem fan_tests [FiniteDimensional ℂ B] {b : groupCohomology.cocycles₁ B} {x : S → B}
     (w : WindowWitness B b x) : FanTests B :=
-  ⟨different_fans w,sector_tests w,usable_tests w,fun _ _ g _ hc => direct_ne w g hc,
+  ⟨common_parameter w.ok w.size w.level w.irr (missed w),
+    fun _ _ pq _ hi => error_tests B w pq hi,different_fans w,sector_tests w,usable_tests w,fun _ _ g _ hc => direct_ne w g hc,
     fun _ _ _ _ => crossing_tests B w⟩
 
 end External.Chord.PacketTest
@@ -79,7 +83,7 @@ def IncidenceTests : Prop :=
         EnoughFixed B → StrictSplits B → NeighborImages B → PacketTest.Necessary B →
         PacketTest.EnoughQuotients B → PacketTest.TriangleTests B → PacketTest.FanTests B →
         PacketTest.StrictValues B → PacketTest.EnoughTail B → PacketTest.HasFrames B →
-        PacketTest.HasShared B →
+        PacketTest.HasMatched B →
         ∃ i m j : S, Gap i m ∧ Gap m j ∧ TwoCharts B i j
 
 /-- The common quantifiers for the two forms of packet patching. -/
@@ -109,6 +113,29 @@ def PacketPatching : Prop :=
 def FanTablePatching : Prop :=
   PatchingWith (fun {_ _ _} B _ => PacketTest.FanTable B)
 
+/-- Only test displacements compatible with the incident twists at every mark. -/
+def MatchedPatching : Prop :=
+  PatchingWith (fun {_ _ _} B _ => PacketTest.MatchedTable B)
+
+theorem FanTablePatching.matched (h : FanTablePatching) : MatchedPatching := by
+  intro n r hn hr S ok size B _ irr parity quad moves sparse large strict enough splits images
+    packets quotients triangles fans
+  obtain ⟨l,p,q,c,pq,qc,start,finish,table⟩ :=
+    h n r hn hr S ok size B irr parity quad moves sparse large strict enough splits images
+      packets quotients triangles fans
+  exact ⟨l,p,q,c,pq,qc,start,finish,
+    PacketTest.matched_of_fan B ok (by omega) irr pq qc start table⟩
+
+theorem MatchedPatching.incidence (h : MatchedPatching) : IncidenceTests := by
+  intro n r hn hr S ok size B _ irr parity quad moves sparse large strict enough splits images
+    packets quotients triangles fans _ _ _ matched
+  obtain ⟨l,p,q,c,pq,qc,start,finish,table⟩ :=
+    h n r hn hr S ok size B irr parity quad moves sparse large strict enough splits images
+      packets quotients triangles fans
+  obtain ⟨u,mem,sep⟩ := matched l p q c pq qc start finish
+  obtain ⟨f,ne,hit⟩ := (PacketTest.matched_table_iff B ok (by omega) irr pq qc start).mp table u mem
+  exact (ne (sep f hit)).elim
+
 theorem fan_patching_iff : FanTablePatching ↔ PacketPatching := by
   constructor
   · intro h n r hn hr S ok size B _ irr parity quad moves sparse large strict enough splits images
@@ -133,7 +160,7 @@ theorem PacketPatching.incidence (h : PacketPatching) : IncidenceTests := by
     h n r hn hr S ok size B irr parity quad moves sparse large strict enough splits images
       packets quotients triangles fans
   obtain ⟨u,mem,sep⟩ := shared l p q c pq qc start finish
-  exact (PacketTest.shared_excludes B sep mem collapse).elim
+  exact (PacketTest.shared_excludes B sep mem.1 collapse).elim
 
 /-- A sufficient geometric construction with a four-mark source. -/
 def TransverseCurves : Prop :=
@@ -154,7 +181,7 @@ theorem TransverseCurves.incidence (h : TransverseCurves) : IncidenceTests := by
     packets quotients triangles fans values excess frames shared
   obtain ⟨i,m,j,l,im,mj,_,charts⟩ :=
     h n r hn hr S ok size B irr parity quad moves sparse large strict enough splits images
-      packets quotients triangles fans values excess frames shared
+      packets quotients triangles fans values excess frames (PacketTest.HasMatched.shared B shared)
   exact ⟨i,m,j,im,mj,charts.charts B ok (by omega)⟩
 
 theorem IncidenceTests.boundary (h : IncidenceTests)
@@ -180,7 +207,7 @@ theorem IncidenceTests.boundary (h : IncidenceTests)
     have quotients := PacketTest.enough_quotients counter
     have values := PacketTest.strict_values B ok (by omega) (by omega) irr ne
     have frames := PacketTest.has_frames counter
-    have shared := PacketTest.has_shared B counter
+    have shared := PacketTest.has_matched B counter
     have excess := PacketTest.EnoughFrames.tail B ok (PacketTest.HasFrames.enough B frames)
     obtain ⟨i,m,j,im,mj,c⟩ :=
       h n r hn hr S ok size B irr parity quad moves sparse large strict enough splits images
@@ -208,6 +235,11 @@ theorem theorem11_of_fan_tables (eg : Sphere.ConfigurationIntegrality)
     (braid : RemainingCenterBraids) (five : ∀ r, 3 ≤ r → PentagonTests r)
     (h : FanTablePatching) (C : Type*) [Category* C] [FusionCategory ℂ C] : Intrinsic C :=
   theorem11_of_packet_patching eg braid five (fan_patching_iff.mp h) C
+
+theorem theorem11_of_matched_tables (eg : Sphere.ConfigurationIntegrality)
+    (braid : RemainingCenterBraids) (five : ∀ r, 3 ≤ r → PentagonTests r)
+    (h : MatchedPatching) (C : Type*) [Category* C] [FusionCategory ℂ C] : Intrinsic C :=
+  theorem11_of_incidence eg braid five h.incidence C
 
 end Palcoux
 end CatLib.Frobenius
