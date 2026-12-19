@@ -8,6 +8,7 @@ module
 import CatLib.FusionCategory.Indicators.TensorRotation
 import CatLib.FusionCategory.Indicators.AdjointDrinfeld
 import CatLib.TensorCategory.Center.FreeCoefficients
+import CatLib.FusionCategory.Indicators.FreePeriod
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -178,3 +179,35 @@ open CatLib FusionCenter PivotalPair
 #print axioms HopfDouble.Centralizer.phi
 #print axioms HopfDouble.Centralizer.phi_app
 #print axioms HopfDouble.Centralizer.finite
+
+-- Remark 4.11, Proposition 6.6 and Theorem 6.7 for the free central object.
+#print axioms dualLift
+#print axioms induceDual
+#print axioms coinduceDual
+#print axioms adjointUnitDual
+#print axioms imageUnitDual
+#print axioms appendPair
+#print axioms appendPair_hom
+#print axioms dualWord
+#print axioms wordCap
+#print axioms functional
+#print axioms functional_apply
+#print axioms barStep
+#print axioms barStep_pow
+#print axioms barStep_full
+#print axioms HopfDouble.Centralizer.freePair
+#print axioms HopfDouble.Centralizer.freeUnit
+#print axioms HopfDouble.Centralizer.freeCrossing
+#print axioms HopfDouble.Centralizer.coefficient_square
+#print axioms HopfDouble.Centralizer.word_square
+#print axioms HopfDouble.Centralizer.coefficients_square
+#print axioms HopfDouble.Centralizer.phi_turn
+#print axioms HopfDouble.Centralizer.rotation
+#print axioms HopfDouble.Centralizer.rotation_pow
+#print axioms HopfDouble.Centralizer.rotation_full
+#print axioms HopfDouble.Centralizer.freeDual
+#print axioms HopfDouble.Centralizer.invariants
+#print axioms HopfDouble.Centralizer.rotation_invariants
+#print axioms HopfDouble.Centralizer.rotation_trace
+#print axioms HopfDouble.Centralizer.rotation_period
+#print axioms HopfDouble.Centralizer.finite_order

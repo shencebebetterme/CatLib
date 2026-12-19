@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Indicators.TensorRotation
 public import CatLib.FusionCategory.Indicators.AdjointDrinfeld
 public import CatLib.TensorCategory.Center.FreeCoefficients
+public import CatLib.FusionCategory.Indicators.FreePeriod
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -178,3 +179,35 @@ open CatLib FusionCenter PivotalPair
 #check HopfDouble.Centralizer.phi
 #check HopfDouble.Centralizer.phi_app
 #check HopfDouble.Centralizer.finite
+
+-- Remark 4.11, Proposition 6.6 and Theorem 6.7 for the free central object.
+#check dualLift
+#check induceDual
+#check coinduceDual
+#check adjointUnitDual
+#check imageUnitDual
+#check appendPair
+#check appendPair_hom
+#check dualWord
+#check wordCap
+#check functional
+#check functional_apply
+#check barStep
+#check barStep_pow
+#check barStep_full
+#check HopfDouble.Centralizer.freePair
+#check HopfDouble.Centralizer.freeUnit
+#check HopfDouble.Centralizer.freeCrossing
+#check HopfDouble.Centralizer.coefficient_square
+#check HopfDouble.Centralizer.word_square
+#check HopfDouble.Centralizer.coefficients_square
+#check HopfDouble.Centralizer.phi_turn
+#check HopfDouble.Centralizer.rotation
+#check HopfDouble.Centralizer.rotation_pow
+#check HopfDouble.Centralizer.rotation_full
+#check HopfDouble.Centralizer.freeDual
+#check HopfDouble.Centralizer.invariants
+#check HopfDouble.Centralizer.rotation_invariants
+#check HopfDouble.Centralizer.rotation_trace
+#check HopfDouble.Centralizer.rotation_period
+#check HopfDouble.Centralizer.finite_order
