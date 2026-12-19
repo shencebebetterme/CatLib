@@ -9,7 +9,8 @@ public import CatLib.FusionCategory.Grading.CrossedClassification
 public import CatLib.FusionCategory.Grading.CentralBraiding
 public import CatLib.FusionCategory.Grading.CrossedComparisons
 public import CatLib.FusionCategory.Grading.CrossedMaps
-import CatLib.FusionCategory.Grading.CentralMixedHexagon
+public import CatLib.FusionCategory.Grading.CentralMixedHexagon
+public import CatLib.FusionCategory.Grading.CentralLineHexagons
 
 /-! # Crossed product tensor categories
 
@@ -104,3 +105,18 @@ open CatLib CatLib.FusionGrading
 #check Frame.factor_crossing
 #check Frame.CenterTables.Mixed
 #check Frame.CenterTables.Coherent.mixed
+
+-- Central modification and equations (5.5) and (5.6).
+#check FactorTrees.left_swap
+#check FactorTrees.right_swap
+#check FactorTrees.left_block
+#check FactorTrees.right_block
+#check FactorTrees.descend
+#check Frame.centralOmega
+#check Frame.centralOmega_spec
+#check Frame.pairAt_exchange
+#check Frame.leftTree_block
+#check Frame.rightTree_block
+#check Frame.CenterTables.LeftHexagon
+#check Frame.CenterTables.RightHexagon
+#check Frame.CenterTables.Coherent.hexagons
