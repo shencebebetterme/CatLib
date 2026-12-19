@@ -2188,6 +2188,16 @@ end
 #print axioms Tower.OrbitDegree.of_fusion_pivots
 #print axioms Tower.OrbitDegree.vacuum_split
 #print axioms Tower.OrbitDegree.pivot_test
+#print axioms Tower.OrbitDegree.Separated.orth
+#print axioms Tower.OrbitDegree.Separated.pick
+#print axioms Tower.OrbitDegree.local_conjugates
+#print axioms Tower.OrbitDegree.local_independent
+#print axioms Tower.OrbitDegree.local_rank
+#print axioms Tower.OrbitDegree.local_degree
+#print axioms Tower.OrbitDegree.local_relative_degree
+#print axioms Tower.OrbitDegree.local_ranks
+#print axioms Tower.OrbitDegree.LocalRanks.mono
+#print axioms Tower.OrbitDegree.of_local_ranks
 #print axioms fibonacciTest_of_cross
 #print axioms movingNormTest_of_cross
 #print axioms nonNaturalNormTest_of_cross

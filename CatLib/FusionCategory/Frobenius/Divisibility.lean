@@ -198,6 +198,8 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   can force splitting over the multipliers of the remaining span
   (`Tower.OrbitDegree.of_fusion_pivots`). The same prime controls the
   contributions of entire unit-actor suborbits by `Tower.OrbitDegree.pivot_test`.
+  At split primes, `Tower.OrbitDegree.local_relative_degree` bounds the
+  retained rational dimension using conjugates inducing that prime.
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections

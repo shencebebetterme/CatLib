@@ -5,9 +5,8 @@ Created: 2026-12-19 08:33:55 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Frobenius.OrbitFusionPivot
+public import CatLib.FusionCategory.Frobenius.LocalConjugates
 public import CatLib.FusionCategory.Frobenius.VacuumExclusion
-public import CatLib.FusionCategory.Frobenius.RelativeTest
 
 /-! # A tensor product test beyond the surviving span -/
 @[expose] public section
@@ -123,6 +122,7 @@ theorem vacuum_split (p : PivotalStructure C) (hs : p.IsSpherical)
 
 /-- Every obstruction passes these simultaneous tests at one prime. -/
 def PivotTest (p : PivotalStructure C) (V : Set I) (l : ℕ) (P : Ideal (Zbar)) : Prop :=
+  LocalRanks V l P ∧
   (∀ n x W R, V ⊆ W → FusionPivots n x W R l →
     space (piece C n x ∩ R) ≠ orbitSpan n x → MovesOver (K n) (stableField n x R) P) ∧
   (∀ n x, ¬ MovesOver (K n) ⊥ P →
@@ -138,7 +138,7 @@ def PivotTest (p : PivotalStructure C) (V : Set I) (l : ℕ) (P : Ideal (Zbar)) 
 theorem pivot_test (p : PivotalStructure C) (hs : p.IsSpherical)
     (test : ScalarTest s V l b) (pr : l.Prime) (place : AtPlace s b l P) :
     PivotTest p V l P := by
-  refine ⟨fun _ _ _ _ => pivot_motion p hs test place,
+  refine ⟨local_ranks p hs test pr place,fun _ _ _ _ => pivot_motion p hs test place,
     fun _ _ stay tight _ ha _ hi out _ hit =>
       tight_fusion p hs test pr place stay tight ha hi out hit,?_⟩
   intro n x
