@@ -13,6 +13,7 @@ public import CatLib.FusionCategory.Frobenius.CentralNormCenter
 public import CatLib.FusionCategory.Frobenius.CentralNormFunctor
 public import CatLib.FusionCategory.Frobenius.CentralNormIsometry
 public import CatLib.FusionCategory.Frobenius.CentralNormTrace
+public import CatLib.FusionCategory.Frobenius.CornerGeometry
 public import CatLib.FusionCategory.Frobenius.Corollary13
 public import CatLib.FusionCategory.Frobenius.CrossGenerator
 public import CatLib.FusionCategory.Frobenius.CutWeights

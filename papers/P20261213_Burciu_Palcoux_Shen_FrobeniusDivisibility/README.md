@@ -660,6 +660,16 @@ The v3 results include [Proposition 3.1 in every degree](../../CatLib/FusionCate
 
 Import `CatLib.FusionCategory.Frobenius.Divisibility` for the v4 results or `CatLib.FusionCategory.Frobenius` for both collections, and open `CatLib.Frobenius`. The reader adds the namespace `Palcoux` and indexes the results in the order of the paper.
 
+### Three components of the ordered boundary
+
+[Theorem 1.1 from three components](../../CatLib/FusionCategory/Frobenius/CornerGeometry.lean) replaces the ordered boundary injectivity hypothesis by a geometric construction. The conclusion includes the positive square root and the pivotal clause. It remains conditional on configuration integrality, the residual braid splitting on centers, the pentagon tests, and the construction below.
+
+* [Degree one](../../CatLib/FusionCategory/Frobenius/CubicalComparison.lean). Use paths with values in the terminal fibre and impose equality of the two transported sums around each [continuous square](../../CatLib/FusionCategory/Frobenius/SingularSquare.lean). On a path-connected space with transport, the resulting first cohomology is linearly isomorphic to group cohomology of the fundamental group with the induced action. This uses neither asphericity nor a universal cover. [Restriction](../../CatLib/FusionCategory/Frobenius/CubicalPullback.lean) of classes realized from the acting group allows a separate basepoint on every component.
+* [Generation](../../CatLib/FusionCategory/Frobenius/ThreeEars.lean). Number the $m\ge 6$ marks from zero in increasing order. The cuts $[1,m-1]$, $[1,3]$, $[3,5]$ leave large branches omitting marks $0,2,4$ respectively. Every interval has both endpoints in one of these branches. The three face subgroups therefore generate the moving group, unconditionally. The five-mark case is handled by the separate pentagon argument.
+* [Descent](../../CatLib/FusionCategory/Frobenius/WalkDescent.lean). If representatives commute with pullback and the component representatives send zero to zero, a locally trivial class has a representative with zero period on every path assembled from the components. Evaluating one global coboundary at the basepoint supplies a single primitive for all these loops. [Two intersections](../../CatLib/FusionCategory/Frobenius/ThreeCutWalks.lean) suffice when the two paths to each intersection have equal transport. A common basepoint is a special case.
+
+For the residual irreducible systems at levels $r\ge 3$, one must still realize the face subgroups as component images with these incidences and construct compatible representatives. The comparison above concerns cubical cochains on spaces. Passage from the moduli stacks and their harmonic forms to these data is open. This separates the path argument of [Godfard, §5.1](https://arxiv.org/pdf/2511.19795#page=30) from its Hodge-theoretic input. Generation alone does not identify the primitives on different components.
+
 ## Conditional proof and assumptions
 
 ```lean

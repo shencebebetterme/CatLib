@@ -1633,6 +1633,16 @@ end
 #print axioms Palcoux.divisibility_of_references
 #print axioms Palcoux.squared_iff_positive_root
 #print axioms Palcoux.theorem11_of_references
+#print axioms PathGeometry.Fills.homotopic
+#print axioms PathGeometry.comparison
+#print axioms PathGeometry.component_restriction
+#print axioms PathGeometry.joint_of_walks
+#print axioms PathGeometry.ThreeCuts.detect
+#print axioms PathGeometry.corner_exists
+#print axioms PathGeometry.Corner.generate
+#print axioms PathGeometry.Corner.joint
+#print axioms PathGeometry.CornerCharts.boundary
+#print axioms Palcoux.theorem11_of_corners
 #print axioms Palcoux.theorem11_full_of_references
 #print axioms Palcoux.theorem11_standard_of_references
 #print axioms Linking.canonical
