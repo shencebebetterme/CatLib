@@ -5,6 +5,7 @@ Created: 2026-12-17 22:23:09 +08:00
 -/
 import CatLib.FusionCategory.Deligne.ExtensionDuality
 import CatLib.FusionCategory.Deligne.DualConstruction
+import CatLib.FusionCategory.Deligne.FromTranslations
 
 /-! # Exact factorization with no ambient braiding -/
 
@@ -63,3 +64,8 @@ example {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionC
 #print axioms CatLib.RelativeSequence.dualTranslations
 #print axioms CatLib.RelativeSequence.dual_factorization_action
 #print axioms CatLib.ClosedSimpleClasses.ExactFactorization.dual_extension_action
+
+-- Theorem 4.1(i). Both embeddings and all three dual models are constructed.
+#print axioms CatLib.RelativeSequence.regular_dual_orbit
+#print axioms CatLib.RelativeSequence.DualModel.fusion
+#print axioms CatLib.RelativeSequence.exists_fusion_dual_factorization

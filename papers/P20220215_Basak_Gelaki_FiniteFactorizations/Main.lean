@@ -7,6 +7,7 @@ module
 
 public import CatLib.TensorCategory.Factorization
 public import CatLib.TensorCategory.Factorization.DualConstruction
+public import CatLib.TensorCategory.Factorization.FromTranslations
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -87,3 +88,7 @@ open CatLib
 #check CatLib.RelativeSequence.dualTranslations
 #check CatLib.RelativeSequence.finite_dual_factorization_action
 #check CatLib.FiniteFactorization.dual_extension_action
+
+-- Theorem 5.1(1). Both embeddings and all three dual models are constructed.
+#check CatLib.RelativeSequence.regular_dual_orbit
+#check CatLib.RelativeSequence.exists_finite_dual_factorization

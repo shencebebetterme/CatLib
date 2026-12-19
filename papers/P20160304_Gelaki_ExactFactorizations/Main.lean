@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Deligne.ExtensionDuality
 public import CatLib.FusionCategory.Deligne.DualConstruction
+public import CatLib.FusionCategory.Deligne.FromTranslations
 
 /-! # Exact factorizations and extensions of fusion categories
 
@@ -63,3 +64,8 @@ open CatLib.ClosedSimpleClasses
 #check CatLib.RelativeSequence.dualTranslations
 #check CatLib.RelativeSequence.dual_factorization_action
 #check CatLib.ClosedSimpleClasses.ExactFactorization.dual_extension_action
+
+-- Theorem 4.1(i). Both embeddings and all three dual models are constructed.
+#check CatLib.RelativeSequence.regular_dual_orbit
+#check CatLib.RelativeSequence.DualModel.fusion
+#check CatLib.RelativeSequence.exists_fusion_dual_factorization

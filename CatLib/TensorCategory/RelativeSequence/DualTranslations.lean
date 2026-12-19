@@ -46,10 +46,15 @@ local notation "R" => RightExactModuleFunctor A M W k
 include a in
 /-- The dual action carries a strong monoidal family of commuting
 translations. On the tensor model these are precomposition by Q. -/
-theorem dualTranslations (ex : IsExactModuleAction A M) (ew : IsExactModuleAction B W)
+theorem dualTranslations_slice (ex : IsExactModuleAction A M) (ew : IsExactModuleAction B W)
     (h : letI := RestrictAction.action i W; MixedRankOne.ExteriorAction A V) :
     ∃ (_ : MonoidalLeftAction E U) (_ : LinearModuleCategory E U k),
-      RestrictionModel i V S d.equiv ∧ Translations E S := by
+      RestrictionModel i V S d.equiv ∧ Translations E S ∧
+      letI := RestrictAction.action i W
+      ∀ (Y : E) (x z : L),
+        Nonempty ((h.inclusion.obj x).obj.comp
+          (RestrictAction.restrict i (d.equiv.functor.obj Y).unmop.obj) ≅
+          (h.inclusion.obj z).obj) → Nonempty (Y ⊙ₗ (slice S).obj x ≅ (slice S).obj z) := by
   let := RestrictAction.action i W
   let := RestrictAction.linearOfTensorFunctor i W k
   let := a.linear
@@ -71,7 +76,13 @@ theorem dualTranslations (ex : IsExactModuleAction A M) (ew : IsExactModuleActio
   let := LinearAction.along E e
   let := LinearAction.linearAlong E e k
   refine ⟨inferInstance,inferInstance,
-    ⟨e,fun x => ⟨F.mapIso (t x).symm⟩,fun X x => ⟨LinearAction.alongIso E e X _⟩⟩,?_⟩
+    ⟨e,fun x => ⟨F.mapIso (t x).symm⟩,fun X x => ⟨LinearAction.alongIso E e X _⟩⟩,?_,?_⟩
+  case refine_2 =>
+    intro Y x z v
+    exact ⟨e.functor.preimageIso (LinearAction.alongIso E e Y _ ≪≫
+      (actionLeft R Y).mapIso (t x) ≪≫
+      (show Y ⊙ₗ h.inclusion.obj x ≅ h.inclusion.obj z from ObjectProperty.isoMk _ v.some)
+      ≪≫ (t z).symm)⟩
   let P := a.equiv.functor ⋙ MixedRankOne.translations k A M W ⋙
     RestrictAction.restriction D R R
   apply Translations.along S e P
@@ -89,5 +100,15 @@ theorem dualTranslations (ex : IsExactModuleAction A M) (ew : IsExactModuleActio
       (precompose W (G.functor.obj Y)).map (h.inclusion.map (𝟙 x))
     erw [h.inclusion.map_id,CategoryTheory.Functor.map_id,Category.comp_id]
   exact ⟨v ≪≫ z ≪≫ Functor.isoWhiskerLeft (Prod.sectL Q x) φ.symm⟩
+
+include a in
+/-- The dual action carries a strong monoidal family of commuting
+translations. On the tensor model these are precomposition by Q. -/
+theorem dualTranslations (ex : IsExactModuleAction A M) (ew : IsExactModuleAction B W)
+    (h : letI := RestrictAction.action i W; MixedRankOne.ExteriorAction A V) :
+    ∃ (_ : MonoidalLeftAction E U) (_ : LinearModuleCategory E U k),
+      RestrictionModel i V S d.equiv ∧ Translations E S := by
+  obtain ⟨act,lin,res,tr,_⟩ := dualTranslations_slice i d V S a ex ew h
+  exact ⟨act,lin,res,tr⟩
 
 end CatLib.RelativeSequence

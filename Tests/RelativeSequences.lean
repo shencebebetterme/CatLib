@@ -15,6 +15,7 @@ import CatLib.TensorCategory.RelativeSequence.InductionComparison
 import CatLib.TensorCategory.RelativeSequence.RestrictionAction
 import CatLib.TensorCategory.RelativeSequence.ExteriorModel
 import CatLib.TensorCategory.RelativeSequence.DualTranslations
+import CatLib.TensorCategory.RelativeSequence.RegularDualOrbit
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -218,3 +219,19 @@ open CatLib CatLib.RelativeSequence
 #print axioms Translations.along
 #print axioms Translations.translate
 #print axioms dualTranslations
+
+-- Regular base change. Construct the embedding and recognize the orbit by its internal end.
+#print axioms orbit_full_of_dimension
+#print axioms Extends.regular_orbit
+#print axioms dualTranslations_slice
+#print axioms DualModel.base
+#print axioms DualModel.base_linear
+#print axioms DualModel.baseIso
+#print axioms translates_exact
+#print axioms liftTranslations
+#print axioms tensor_of_evaluation
+#print axioms translation_embedding
+#print axioms ExteriorTranslations
+#print axioms ExteriorTranslations.extends_action
+#print axioms DualModel.regular_equivalence
+#print axioms regular_dual_orbit
