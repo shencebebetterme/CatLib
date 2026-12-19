@@ -19,6 +19,7 @@ import CatLib.CategoryTheory.Monoidal.CrossedSystemReassociation
 import CatLib.CategoryTheory.Monoidal.CrossedSystemNaturality
 import CatLib.FusionCategory.Grading.CrossedSystemRealization
 import CatLib.FusionCategory.Grading.CrossedAssembly
+import CatLib.FusionCategory.Grading.CrossedSystemMaps
 
 /-! # Crossed product tensor categories
 
@@ -221,3 +222,14 @@ open CatLib CatLib.FusionGrading
 #print axioms Frame.assembled
 #print axioms Frame.recover
 #print axioms Frame.recoverIso
+
+-- Theorem 4.1, inducing a graded functor from the generator comparisons
+#print axioms FactorImage.lift_insert
+#print axioms FactorImage.lift_append
+#print axioms CrossedSystem.Image
+#print axioms CrossedSystem.Image.reassociate_eval
+#print axioms CrossedSystem.Image.comparison_assoc
+#print axioms CrossedSystem.LinearData.Mapping
+#print axioms CrossedSystem.LinearData.Mapping.induce
+#print axioms CrossedSystem.LinearData.Mapping.restriction
+#print axioms CrossedSystem.LinearData.Mapping.formula_natural

@@ -34,6 +34,14 @@ Given a coherent system in the neutral category alone, [translation](../../CatLi
 
 Starting with any frame in a strongly graded category, [evaluation in the original grading](../../CatLib/FusionCategory/Grading/CrossedEvaluation.lean) carries the associator defined by ψ, χ and ω to the ambient associator. [The functor on pairs](../../CatLib/FusionCategory/Grading/CrossedAssembly.lean) uses the tensor comparisons given by the chosen lines. After completion, `Frame.recover` gives a graded tensor equivalence and `Frame.recoverIso` identifies its restriction with evaluation on pairs by a monoidal natural isomorphism.
 
+## Functors on generators
+
+[CrossedSystem.Image](../../CatLib/CategoryTheory/Monoidal/CrossedSystemImage.lean) specifies a tensor functor $J$ out of the base, invertible images $L_g$ of the lines, and two comparisons
+$J(g_* V) ⊗ L_g ≅ L_g ⊗ J(V), \qquad J(U(g,h)) ⊗ L_{gh} ≅ L_g ⊗ L_h.$
+They satisfy naturality and the images of the three equations defining ψ, χ and ω. This formulation evaluates the shifts in the target graded category. The [factorization lemmas](../../CatLib/CategoryTheory/Monoidal/FactorFunctor.lean) keep track of the tensorator of $J$.
+
+[Induction on pairs](../../CatLib/CategoryTheory/Monoidal/CrossedSystemInduction.lean) sends $[V,g]$ to $J(V) ⊗ L_g$. For a linear functor with neutral image and lines in the prescribed degrees, [Mapping.induce](../../CatLib/FusionCategory/Grading/CrossedSystemMaps.lean) gives a graded tensor functor on the entire crossed product. Its restriction agrees with this formula on objects and maps by a monoidal isomorphism.
+
 ## Braidings
 
 [Theorem 5.4](../../CatLib/FusionCategory/Grading/CentralBraidingCriterion.lean) gives an equivalence `Frame.reducedClassification` using only equations (5.3)–(5.6). The group must be abelian. Fix a relative half-braiding of each $X_g$ with the neutral component. Such choices are automatic in the presence of an ambient braiding. Fix also the neutral braiding to be extended.
