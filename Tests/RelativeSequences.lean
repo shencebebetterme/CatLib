@@ -22,6 +22,7 @@ import CatLib.TensorCategory.RelativeSequence.NormalQuotient
 import CatLib.TensorCategory.RelativeSequence.NormalSubobject
 import CatLib.TensorCategory.RelativeSequence.SubquotientDominance
 import CatLib.TensorCategory.RelativeSequence.IndexRealization
+import CatLib.TensorCategory.RelativeSequence.CanonicalTranslations
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -299,3 +300,45 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RelativeSequence.ExteriorTranslations.integral_index
 #print axioms CatLib.RelativeSequence.ExteriorTranslations.index_gap
 #print axioms CatLib.RelativeSequence.ExteriorTranslations.exact_iff_index_lt_two
+
+-- Regular translations on a Deligne product and the endofunctor model.
+#print axioms CatLib.ModuleFunctor.Pointwise.line
+#print axioms CatLib.ModuleFunctor.Pointwise.line_fac
+#print axioms CatLib.ModuleFunctor.Pointwise.structureOnPoint
+#print axioms CatLib.ModuleFunctor.Pointwise.lifted
+#print axioms CatLib.ModuleFunctor.Pointwise.isColimit
+#print axioms CatLib.ModuleFunctor.Pointwise.hasColimits
+#print axioms CatLib.ModuleFunctor.Pointwise.forget_preserves
+#print axioms CatLib.RightExactModuleFunctor.createsShape
+#print axioms CatLib.RightExactModuleFunctor.evaluation_rightExact
+#print axioms CatLib.RestrictAction.orbit_rightExact
+#print axioms CatLib.RestrictAction.linear_of_endofunctors
+#print axioms CatLib.MixedRankOne.ExteriorAction.transported
+#print axioms CatLib.MixedRankOne.ExteriorAction.familyIso
+#print axioms CatLib.MixedRankOne.ExteriorAction.ofIso
+#print axioms CatLib.RelativeSequence.exterior_of_slice
+#print axioms CatLib.RelativeSequence.regularSlice
+#print axioms CatLib.RelativeSequence.endTranslations
+#print axioms CatLib.RelativeSequence.endTranslations_monoidal
+#print axioms CatLib.RelativeSequence.exterior_of_endofunctors
+#print axioms CatLib.RelativeSequence.ExteriorRight.act
+#print axioms CatLib.RelativeSequence.ExteriorRight.rex
+#print axioms CatLib.RelativeSequence.ExteriorRight.comp
+#print axioms CatLib.RelativeSequence.ExteriorRight.comp_map
+#print axioms CatLib.RelativeSequence.ExteriorRight.comp_param
+#print axioms CatLib.RelativeSequence.ExteriorRight.unit
+#print axioms CatLib.RelativeSequence.ExteriorRight.mul
+#print axioms CatLib.RelativeSequence.ExteriorRight.unit_app
+#print axioms CatLib.RelativeSequence.ExteriorRight.mul_app
+#print axioms CatLib.RelativeSequence.ExteriorRight.natural_left
+#print axioms CatLib.RelativeSequence.ExteriorRight.natural_right
+#print axioms CatLib.RelativeSequence.ExteriorRight.pentagon
+#print axioms CatLib.RelativeSequence.ExteriorRight.left_unit
+#print axioms CatLib.RelativeSequence.ExteriorRight.right_unit
+#print axioms CatLib.RelativeSequence.ExteriorRight.act_monoidal
+#print axioms CatLib.RelativeSequence.ExteriorRight.rightAction
+#print axioms CatLib.RelativeSequence.ExteriorRight.linear
+#print axioms CatLib.RelativeSequence.ExteriorRight.additive
+#print axioms CatLib.RelativeSequence.ExteriorRight.sliceComp
+#print axioms CatLib.RelativeSequence.ExteriorRight.sliceIso
+#print axioms CatLib.RelativeSequence.ExteriorRight.canonical

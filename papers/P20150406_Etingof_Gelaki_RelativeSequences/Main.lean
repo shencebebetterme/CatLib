@@ -22,6 +22,7 @@ public import CatLib.TensorCategory.RelativeSequence.NormalQuotient
 public import CatLib.TensorCategory.RelativeSequence.NormalSubobject
 public import CatLib.TensorCategory.RelativeSequence.SubquotientDominance
 public import CatLib.TensorCategory.RelativeSequence.IndexRealization
+public import CatLib.TensorCategory.RelativeSequence.CanonicalTranslations
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -299,3 +300,45 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RelativeSequence.ExteriorTranslations.integral_index
 #check CatLib.RelativeSequence.ExteriorTranslations.index_gap
 #check CatLib.RelativeSequence.ExteriorTranslations.exact_iff_index_lt_two
+
+-- Regular translations on a Deligne product and the endofunctor model.
+#check CatLib.ModuleFunctor.Pointwise.line
+#check CatLib.ModuleFunctor.Pointwise.line_fac
+#check CatLib.ModuleFunctor.Pointwise.structureOnPoint
+#check CatLib.ModuleFunctor.Pointwise.lifted
+#check CatLib.ModuleFunctor.Pointwise.isColimit
+#check CatLib.ModuleFunctor.Pointwise.hasColimits
+#check CatLib.ModuleFunctor.Pointwise.forget_preserves
+#check CatLib.RightExactModuleFunctor.createsShape
+#check CatLib.RightExactModuleFunctor.evaluation_rightExact
+#check CatLib.RestrictAction.orbit_rightExact
+#check CatLib.RestrictAction.linear_of_endofunctors
+#check CatLib.MixedRankOne.ExteriorAction.transported
+#check CatLib.MixedRankOne.ExteriorAction.familyIso
+#check CatLib.MixedRankOne.ExteriorAction.ofIso
+#check CatLib.RelativeSequence.exterior_of_slice
+#check CatLib.RelativeSequence.regularSlice
+#check CatLib.RelativeSequence.endTranslations
+#check CatLib.RelativeSequence.endTranslations_monoidal
+#check CatLib.RelativeSequence.exterior_of_endofunctors
+#check CatLib.RelativeSequence.ExteriorRight.act
+#check CatLib.RelativeSequence.ExteriorRight.rex
+#check CatLib.RelativeSequence.ExteriorRight.comp
+#check CatLib.RelativeSequence.ExteriorRight.comp_map
+#check CatLib.RelativeSequence.ExteriorRight.comp_param
+#check CatLib.RelativeSequence.ExteriorRight.unit
+#check CatLib.RelativeSequence.ExteriorRight.mul
+#check CatLib.RelativeSequence.ExteriorRight.unit_app
+#check CatLib.RelativeSequence.ExteriorRight.mul_app
+#check CatLib.RelativeSequence.ExteriorRight.natural_left
+#check CatLib.RelativeSequence.ExteriorRight.natural_right
+#check CatLib.RelativeSequence.ExteriorRight.pentagon
+#check CatLib.RelativeSequence.ExteriorRight.left_unit
+#check CatLib.RelativeSequence.ExteriorRight.right_unit
+#check CatLib.RelativeSequence.ExteriorRight.act_monoidal
+#check CatLib.RelativeSequence.ExteriorRight.rightAction
+#check CatLib.RelativeSequence.ExteriorRight.linear
+#check CatLib.RelativeSequence.ExteriorRight.additive
+#check CatLib.RelativeSequence.ExteriorRight.sliceComp
+#check CatLib.RelativeSequence.ExteriorRight.sliceIso
+#check CatLib.RelativeSequence.ExteriorRight.canonical
