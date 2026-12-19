@@ -885,6 +885,35 @@ $$
 $$
 The universal patching statement is still open, as are the separate five-mark, configuration integrality and center braid inputs.
 
+### When the third contribution can be lost
+
+Keep the notation $H,J,P,Q,U$ above. Let $A$ be the refined image of the omission error at $p$ for the twist $P$, with the opposite twist $Q$ held fixed. Define $B'$ by interchanging the two ends. Consider the [overlap](../../CatLib/FusionCategory/Frobenius/PacketOverlap.lean)
+$$
+O=\{u\in U\mid u\in A,\ -Qu\in B'\}.
+$$
+Write $\bar U,\bar O$ for the images modulo globally attainable values $C(V)$ and put $\delta=\dim\bar U-\dim\bar O$. The map $t\mapsto ((P-I)t,(Q-I)t)$ on $H$ has kernel $J$. Its image contains $A\times B'$ by adding the two opposite corrections. It also contains the graph $(u,-Qu)$ for $u\in U$, since $u=Pt-t$ with $QPt=t$. The intersection has dimension $\dim O$. With at least six marks and $k>0$, the adjacent omission bounds therefore give
+$$
+\dim F_p+\dim F_q+2k+\dim J+\delta\le h.
+$$
+A [linear choice of representatives](../../CatLib/FusionCategory/Frobenius/PacketSeparatingSpace.lean) embeds the missed space in $\bar U$. Every representative of a nonzero class in the image separates the entire packet commutant. Consequently $\bar O$ contains a [subspace of dimension at least $k-\delta$](../../CatLib/FusionCategory/Frobenius/PacketOverlapSpace.lean) with the same property. If every $u\in O$ can be taken into $C(V)$ by some nonzero packet endomorphism, then $k\le\delta$ and the [third contribution](../../CatLib/FusionCategory/Frobenius/PacketOverlapBound.lean) follows without a spanning hypothesis.
+
+### An unbounded orbit of two crossing twists
+
+With at least six marks and $k>0$, boundedness of every orbit of $\langle P,Q\rangle$ on $H$ implies the [stronger estimate](../../CatLib/FusionCategory/Frobenius/PacketTightOrbit.lean)
+$
+\dim F_p+\dim F_q+3k+\dim J\le h .
+$ To see this, let $D=P+Q-2I$ on $H$. Pointwise boundedness gives a uniform operator bound, including for the inverses. If $Dv=0$ but $Pv\ne v$, the norms of $g(Pv-v)$ are bounded away from zero. The [parallelogram identity](../../CatLib/FusionCategory/Frobenius/PacketMeanEnergy.lean) gives
+$$
+\frac{\|gPv\|^2+\|gQv\|^2}{2}=\|gv\|^2+\|g(Pv-v)\|^2.
+$$
+Choosing the larger term at each step contradicts boundedness. Thus $\ker D=J$. If $Dv=d\in J$, repeated averaging starting at $2v$ gives $2v+md$ in the convex hull of its orbit, forcing $d=0$. Hence [rank-nullity](../../CatLib/FusionCategory/Frobenius/PacketMeanSplit.lean) gives $H=J+\operatorname{im}D\subseteq J+I_P+I_Q$.
+
+For six or more marks, if a class is missed and $h<\dim F_p+\dim F_q+\dim J+3$, then $k=1$, $U=O$ and the crossing action must have an unbounded orbit. If also $h\le\dim J+2$, the sum $I_P+I_Q$ is a line. Each twist moves some vector fixed by the other. Since both twists have finite order, each moves every nonzero vector on the image line. The [commutator](../../CatLib/FusionCategory/Frobenius/PacketCommutator.lean) $W=PQ(QP)^{-1}$ fixes that line and moves some $v\in H$ along it. In particular for a nonzero $d$ in the line,
+$$
+W^m v=v+md \qquad(m\ge 0).
+$$
+Thus periodicity of every tail vector under this one word proves detection in the last case. These arguments leave open higher-dimensional systems and the exceptional unbounded actions.
+
 ## Conditional proof and assumptions
 
 ```lean
