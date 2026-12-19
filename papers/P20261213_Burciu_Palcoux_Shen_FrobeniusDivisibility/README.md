@@ -1050,6 +1050,29 @@ whenever $g_w$ lies in that cut subgroup. Include the trivial subgroup as an ext
 
 [Theorem 1.1 via word certificates](../../CatLib/FusionCategory/Frobenius/PacketWordBoundary.lean) uses configuration integrality, the remaining braid splitting on centers, the five-mark tests and existence of certificates on the remaining irreducible systems. Given the five-mark tests, the last input is equivalent to the ordered boundary assertion. Finite selection does not prove existence of the eliminating maps.
 
+### Packet motions and pairs of fixed spaces
+
+These tests apply at positive level on $s\ge 5$ active marks with irreducible finite-dimensional coefficients. Fix any consecutive pair $p<q$ and any packet subrepresentation $U$, including a reducible one. Write $A$ for the other $s-2$ marks, $M_j$ for the packet motions on $U$, $d$ for the dimension of the space of packet intertwiners from the coefficient space to $U$, and $h$ for the dimension of the kernel of boundary restriction.
+
+For $R\subseteq A$ let $F_R$ be the common fixed space of the motions in $R$. For every cover $R\cup V=A$ by two proper subsets,
+$$
+\dim F_{R\cap V} \ \ge\ \dim(F_R+F_V)+hd .
+$$
+Indeed, choose a mark outside each part and [subtract the corresponding local primitives](../../CatLib/FusionCategory/Frobenius/PacketRowCover.lean). Their differences are independent modulo the sum, even after applying separate intertwiners to a basis of undetected classes. [Splitting over the normal packet](../../CatLib/FusionCategory/Frobenius/PacketInside.lean) allows the argument to work on every subrepresentation. Since $d>0$ for nonzero $U$, equality $F_{R\cap V}=F_R+F_V$ suffices for detection. [Iterating the bound](../../CatLib/FusionCategory/Frobenius/PacketRowMass.lean) gives
+$$
+\dim U \ \ge\ (s-3)hd + \sum_{j\in A}\dim (M_j-1)F_{A\setminus\{j\}} .
+$$
+
+If $h>0$, no [motion image](../../CatLib/FusionCategory/Frobenius/PacketImageDeficit.lean) $\operatorname{im}(M_i-1)$ contains a nonzero subspace stable under every active motion. The [descending sequence](../../CatLib/FusionCategory/Frobenius/PacketImageEscape.lean) obtained by intersecting a space with all its inverse images therefore reaches zero in at most $\operatorname{rank}(M_i-1)$ steps, starting at such a motion image.
+
+For the first pair of marks, put $I=\bigcap_{j\in A}\operatorname{im}(M_j-1)$ and let $C$ be the space of vectors $u$ for which $(M_j-1)y=u$ for all $j$ with one common $y$. For any scalars $a_j$,
+$$
+hd+\dim C\ \le\ \dim I\ \le\ \sum_{j\in A}\operatorname{rank}\big((M_j-a_j)(M_j-1)\big).
+$$
+The upper bound follows by [excluding simultaneous eigenvectors](../../CatLib/FusionCategory/Frobenius/PacketDeviations.lean) in $I$. In particular, the [quadratic identities](../../CatLib/FusionCategory/Frobenius/PacketQuadraticTest.lean) $(M_j-a_j)(M_j-1)=0$ on any nonzero $U$ suffice for detection, regardless of its dimension.
+
+For any consecutive pair and any $i\in A$, [replace the matrices](../../CatLib/FusionCategory/Frobenius/PacketCentered.lean) by $N_i=M_i$ and $N_j=1+M_i-M_j$ for $j\ne i$. The same lower and upper bounds hold for the resulting intersection and quadratic ranks, using $\dim (M_i-1)F_{A\setminus\{i\}}$ in place of $\dim C$. The [new reduction of Theorem 1.1](../../CatLib/FusionCategory/Frobenius/PacketMotionBoundary.lean) requires word certificates only for the systems passing the [motion tests](../../CatLib/FusionCategory/Frobenius/PacketMotionTests.lean). It retains the configuration, center braid and five-mark hypotheses. Universal detection on these remaining systems is open.
+
 ## Conditional proof and assumptions
 
 ```lean
