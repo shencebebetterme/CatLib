@@ -49,9 +49,11 @@ theorem two_subgroups (i : S) : away n r i ⊔ incident n r i = ⊤ := by
   exact Subgroup.mem_sup_left (away_twist h e)
 
 variable {B} {b : cocycles₁ B} {x : S → B} (w : WindowWitness B b x)
-include w
 
-theorem incident_point (i : S) (s : Finset S) :
+variable (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.card) (hr : 0 < r) (loc : Local B b)
+include ok size hr loc
+
+theorem local_incident_point (i : S) (s : Finset S) :
     ∃ v : B, ∀ j ∈ s, transform b (T i j) v = v := by
   induction s using Finset.induction_on with
   | empty => exact ⟨0,by simp⟩
@@ -60,17 +62,20 @@ theorem incident_point (i : S) (s : Finset S) :
     obtain ⟨k,_,hk⟩ := Finset.exists_mem_notMem_of_card_lt_card
       (show ({i,j} : Finset S).card < Finset.univ.card by
         rw [Finset.card_univ,Fintype.card_coe]
-        exact lt_of_le_of_lt Finset.card_le_two (lt_of_lt_of_le (by decide) w.size))
+        exact lt_of_le_of_lt Finset.card_le_two (lt_of_lt_of_le (by decide) size))
     simp only [Finset.mem_insert,Finset.mem_singleton,not_or] at hk
-    have fix := away_fixes w (T i j) (away_twist (Ne.symm hk.1) (Ne.symm hk.2))
-    refine ⟨around B r (T i j) (x k) v,fun a ha => ?_⟩
+    obtain ⟨z,hz⟩ := loc.primitive ok size k
+    have fix : transform b (T i j) z = z := by
+      change B.ρ _ z - b _ = z
+      rw [← hz i j (Ne.symm hk.1) (Ne.symm hk.2),sub_sub_cancel]
+    refine ⟨around B r (T i j) z v,fun a ha => ?_⟩
     rcases Finset.mem_insert.mp ha with e|h
     · subst a
-      exact around_fixes (both_period w.ok _ _) fix _
-    exact around_commuting w.level (touching w.ok i j a) fix (hv a h)
+      exact around_fixes (both_period ok _ _) fix _
+    exact around_commuting hr (touching ok i j a) fix (hv a h)
 
-theorem incident_primitive (i : S) : ∃ y : B, incident n r i ≤ fixesNegative b y := by
-  obtain ⟨y,hy⟩ := incident_point w i Finset.univ
+theorem local_incident_primitive (i : S) : ∃ y : B, incident n r i ≤ fixesNegative b y := by
+  obtain ⟨y,hy⟩ := local_incident_point ok size hr loc i Finset.univ
   refine ⟨y,(Subgroup.closure_le _).mpr ?_⟩
   rintro _ ⟨j,rfl⟩
   have e : B.ρ (T i j) y - b (T i j) = y := hy j (Finset.mem_univ _)
@@ -79,5 +84,14 @@ theorem incident_primitive (i : S) : ∃ y : B, incident n r i ≤ fixesNegative
     _ = B.ρ (T i j) y - (B.ρ (T i j) y - b (T i j)) := congrArg (B.ρ (T i j) y - ·) e.symm
     _ = _ := by abel
 
+omit ok size hr loc
+include w
+
+theorem incident_point (i : S) (s : Finset S) :
+    ∃ v : B, ∀ j ∈ s, transform b (T i j) v = v :=
+  local_incident_point w.ok w.size w.level w.localize i s
+
+theorem incident_primitive (i : S) : ∃ y : B, incident n r i ≤ fixesNegative b y :=
+  local_incident_primitive w.ok w.size w.level w.localize i
 
 end CatLib.Frobenius.External.Chord.PacketTest
