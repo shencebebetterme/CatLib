@@ -940,6 +940,38 @@ $$
 $$
 In this dimension range, the absence of any such pair $a,b$ proves detection. The tests leave open systems with the indicated multiplicities and those with larger $h$.
 
+### Two rank bounds without a tail dimension restriction
+
+Use the same twists $P,Q,R$ on an irreducible coefficient space $V$, at positive level with $s\ge6$ marks. Suppose the space of classes missed by the boundary has dimension $k>0$. Let $I$ consist of the $s-4$ marks strictly between $c$ and $l$. For $\lambda\in\mathbb C$ put
+$$
+H_\lambda=E_\lambda(R),\qquad
+d_\lambda=\dim\{f\in\operatorname{End}(V): fD_i=D_i f\text{ for all }i,\ f(H_1)\subseteq H_\lambda\}.
+$$
+In particular $d_1\ge1$ by the identity map. For $J\subseteq I$ define
+$$
+Y_J=\{v\in H_\lambda:D_i v=Pv\text{ for every active }i\notin J\},\qquad
+K_J=Y_J\cap\ker(P-1).
+$$
+The active rows are all marks other than $p,q$. Let $G$ be the space of constant values $u$ for which some $v\in V$ satisfies $(D_i-1)v=u$ on every active row. Write $\pi:V\to V/G$ and
+$$
+e_j=\dim\ker\big(\pi(P-1)|_{Y_{\{j\}}}\big)-\dim Y_\varnothing .
+$$
+These differences are nonnegative. The [partial solution count](../../CatLib/FusionCategory/Frobenius/PacketSlices.lean) also works in a prescribed input subspace and [after projection](../../CatLib/FusionCategory/Frobenius/PacketSliceMaps.lean) to a simple constituent of the packet.
+
+The two retained endpoints act by $P$ and $Q^{-1}$. Consequently $Y_I=H_\lambda\cap\ker(QP-1)$. For $\lambda\ne0$ this is the joint eigenspace with eigenvalues $\lambda,\lambda^{-1}$ for $R,R^{-1}QP$. The [first bound](../../CatLib/FusionCategory/Frobenius/PacketSectorRank.lean) is
+$$
+\dim Y_I\ \ge\ \dim Y_\varnothing+\sum_{j\in I} e_j+(s-4)k\,d_\lambda .
+$$
+Indeed, for a shared displacement $u$ the difference of the exchanged primitive and the primitive omitting $j$ is fixed by $R$. Applying any of the endomorphisms counted by $d_\lambda$ [produces a solution](../../CatLib/FusionCategory/Frobenius/PacketTailSlices.lean) in $Y_{\{j\}}$ with value $f(u)$. The projected classes contribute independently modulo $G$. When another row is deleted, the previous solution space intersects the new single-deletion space in $Y_\varnothing$.
+
+There is a [second bound](../../CatLib/FusionCategory/Frobenius/PacketJointSectors.lean) on the smaller space $K_I=H_\lambda\cap\ker(P-1)\cap\ker(Q-1)$,
+$$
+\dim K_I\ \ge\ \sum_{j\in I}\dim K_{\{j\}}+(s-5)k\,d_\lambda .
+$$
+Here it matters that the **same** value $f(u)$ is available for every deletion. For distinct $i,j$ the [intersection of the two images](../../CatLib/FusionCategory/Frobenius/PacketSliceIntersection.lean) under $P-1$ has dimension at least $\dim Y_\varnothing+k\,d_\lambda$. The global solutions contribute their full dimension because a vector fixed by the entire packet must vanish. [Subtracting partial solutions](../../CatLib/FusionCategory/Frobenius/PacketStationary.lean) with equal values therefore contributes at least $k\,d_\lambda$ extra fixed directions at each deletion after the first.
+
+Either inequality failing with $k=1$ [proves boundary detection](../../CatLib/FusionCategory/Frobenius/PacketSectorDetection.lean). At $\lambda=1$ one may also replace $d_1$ by $1$. The estimates do not rule out all coefficient systems.
+
 ## Conditional proof and assumptions
 
 ```lean

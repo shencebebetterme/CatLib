@@ -5,7 +5,7 @@ Created: 2026-12-19 13:14:34 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Frobenius.PacketTriangleSpectrum
+public import CatLib.FusionCategory.Frobenius.PacketSectorDetection
 
 /-! # Necessary crossing and multiplicity tests on the first packet -/
 @[expose] public section
@@ -49,6 +49,10 @@ structure CrossingTests (l p q c : S) : Prop where
     CrossingMixing B l p q c
   spectrum : 6 ≤ S.card → finrank ℂ (fixed B p q) ≤ finrank ℂ (jointFixed B l p q c) + 2 →
     CrossingSpectrum B l p q c
+  slices : ∀ {W : Type} [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
+    (M : S → End ℂ W), CanLift B p q M → SliceTests B M l p q c
+  sector : 6 ≤ S.card → SectorBounds B l p q c
+  joint : 6 ≤ S.card → JointSectors B l p q c
   simple : ∀ U : Subrepresentation (part B (packet (n := n) r p q)), IsAtom U →
     finrank ℂ (intertwining B p q (matrices B p q U)) ≤
       finrank ℂ (sharedSpan B l p q c (matrices B p q U))
@@ -79,6 +83,10 @@ theorem crossing_tests [FiniteDimensional ℂ B] {b : cocycles₁ B} {x : S → 
   · exact fun size => exchange_separates w size pq qc first last
   · exact fun size => crossing_mixing w size pq qc first last
   · exact fun size => crossing_spectrum w size pq qc first last
+  · intro W _ _ _ M lift
+    exact slice_tests (M := M) pq qc first last w lift
+  · exact fun size => sector_bounds w size pq qc first last
+  · exact fun size => joint_sectors w size pq qc first last
   · intro U atom
     exact (Nat.le_mul_of_pos_left _ pos).trans (shared_bound w.ok w.size w.level w.irr
       pq qc first last (canLift_of_onto (onto_simple U atom)))
