@@ -108,3 +108,4 @@ open CatLib.ClosedSimpleClasses
 
 -- Forward factorization from a dominant monoidal functor and the index bound.
 #check CatLib.RelativeSequence.fusion_factorization_of_functor
+#check CatLib.RelativeSequence.fusion_factorization_of_sequence

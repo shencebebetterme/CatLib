@@ -175,3 +175,4 @@ open CatLib
 
 -- Forward factorization from a dominant monoidal functor and the index bound.
 #check CatLib.RelativeSequence.finite_factorization_of_functor
+#check CatLib.RelativeSequence.finite_factorization_of_sequence

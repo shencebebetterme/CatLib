@@ -108,3 +108,4 @@ example {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionC
 
 -- Forward factorization from a dominant monoidal functor and the index bound.
 #print axioms CatLib.RelativeSequence.fusion_factorization_of_functor
+#print axioms CatLib.RelativeSequence.fusion_factorization_of_sequence

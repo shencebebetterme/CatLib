@@ -6,7 +6,7 @@ Created: 2026-12-19 20:34:03 +08:00
 module
 
 public import CatLib.TensorCategory.Factorization.FromTranslations
-public import CatLib.TensorCategory.RelativeSequence.TargetExactness
+public import CatLib.TensorCategory.RelativeSequence.FromKernel
 
 /-! # Dual finite factorization from a dominant tensor functor -/
 
@@ -31,11 +31,13 @@ variable {k : Type v} [Field k] [IsAlgClosed k] {A : Type a} {B : Type b} {C : T
     [FiniteTensorCategory k A] [FiniteTensorCategory k B] [FiniteTensorCategory k C]
     [Abelian M] [Linear k M] [FiniteAbelianCategory k M]
     [Abelian N] [Linear k N] [FiniteAbelianCategory k N]
-    [MonoidalLeftAction A M] [LinearModuleCategory A M k]
     (i : A ⥤ B) [i.Additive] [i.Monoidal] [IsTensorFunctor k i] [i.Full]
     (T : DeligneTensorProduct.{v,v+1} k C M N)
 
 open ExteriorRight
+
+section
+variable [MonoidalLeftAction A M] [LinearModuleCategory A M k]
 
 /-- The forward factorization theorem in the functor presentation.
 Dominance and index less than two imply the exactness needed for the
@@ -68,5 +70,41 @@ theorem finite_factorization_of_functor
   intro dom j
   have h := ((exactness T i ta m0 F j).2).mpr ⟨dom,lt⟩
   exact exists_finite_dual_factorization h ta m0 (canonical T i F j).2
+
+end
+
+/-- Forward dual factorization from Definition 3.1(ii). The kernel acts on M
+through the given functor. No slice lineator or translation data are inputs. -/
+theorem finite_factorization_of_sequence (m0 : ∃ m : M, ¬ IsZero m) :
+    letI := rightAction T
+    letI := additive T
+    letI := linear T
+    ∀ (F : B ⥤ DualModuleCategory Cᴹᵒᵖ N k) [F.Monoidal] [F.Linear k] [PreservesFiniteColimits F],
+    letI := RestrictAction.action F N
+    letI := RestrictAction.linear_of_endofunctors F
+    ∀ (ker : ∀ X, i.essImage X ↔ kernel B T X),
+    letI := kernelAction i T ker
+    letI := kernelLinear i T ker
+    IsExactModuleAction A M → IsIndecomposableModuleCategory k A M →
+    IsDominant F → (∀ X : B, NormalAt T X) →
+    ∃ (D : Type (max c v)) (_ : Category.{v} D) (_ : FiniteTensorCategory k D)
+      (E : Type (max b (v+1))) (_ : Category.{v} E) (_ : FiniteTensorCategory k E)
+      (Q : Type (max a m v)) (_ : Category.{v} Q) (_ : FiniteTensorCategory k Q)
+      (_ : DualModel k A M Q) (_ : DualModel k B N E) (_ : DualModel k C C D)
+      (j : D ⥤ E) (_ : j.Monoidal) (_ : j.Additive) (_ : IsTensorFunctor k j) (_ : j.Full)
+      (q : Q ⥤ E) (_ : q.Monoidal) (_ : q.Additive) (_ : IsTensorFunctor k q) (_ : q.Full),
+      FiniteFactorization.Exact (k := k) j q := by
+  let := rightAction T
+  let := additive T
+  let := linear T
+  intro F _ _ _
+  let := RestrictAction.action F N
+  let := RestrictAction.linear_of_endofunctors F
+  intro ker
+  let := kernelAction i T ker
+  let := kernelLinear i T ker
+  intro ex ind dom nor
+  obtain ⟨h,tr⟩ := of_kernel i T m0 F ker ex ind dom nor
+  exact exists_finite_dual_factorization h (ind.transitive k ex) m0 tr
 
 end CatLib.RelativeSequence

@@ -27,6 +27,7 @@ import CatLib.TensorCategory.RelativeSequence.TargetCriterion
 import CatLib.TensorCategory.RelativeSequence.TargetPairs
 import CatLib.TensorCategory.RelativeSequence.TargetExactness
 import CatLib.TensorCategory.Module.FreeRelativeProduct
+import CatLib.TensorCategory.RelativeSequence.FromKernel
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -473,3 +474,17 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.FreeBalanced.atUnit_app
 #print axioms CatLib.FreeBalanced.unitIso
 #print axioms CatLib.FreeBalanced.relative
+
+-- Recovery of the action and coherent translations from Definition 3.1(ii).
+#print axioms CatLib.StableImage.Stable
+#print axioms CatLib.StableImage.closed
+#print axioms CatLib.StableImage.action
+#print axioms CatLib.StableImage.inclusion
+#print axioms CatLib.StableImage.linear
+#print axioms CatLib.RelativeSequence.slice_full
+#print axioms CatLib.RelativeSequence.slice_faithful
+#print axioms CatLib.RelativeSequence.stable
+#print axioms CatLib.RelativeSequence.kernelAction
+#print axioms CatLib.RelativeSequence.kernelSlice
+#print axioms CatLib.RelativeSequence.kernelLinear
+#print axioms CatLib.RelativeSequence.of_kernel
