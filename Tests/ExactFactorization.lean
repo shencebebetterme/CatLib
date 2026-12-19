@@ -8,6 +8,7 @@ import CatLib.FusionCategory.Deligne.DualConstruction
 import CatLib.FusionCategory.Deligne.FromTranslations
 import CatLib.TensorCategory.Factorization.InducedDual
 import CatLib.FusionCategory.Deligne.FromFactorization
+import CatLib.TensorCategory.Factorization.FusionFromFunctor
 
 /-! # Exact factorization with no ambient braiding -/
 
@@ -104,3 +105,6 @@ example {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionC
 #print axioms CatLib.FiniteFactorization.Exact.dimension_product
 #print axioms CatLib.FiniteFactorization.induced_exact
 #print axioms CatLib.ClosedSimpleClasses.ExactFactorization.exists_dual_extension
+
+-- Forward factorization from a dominant monoidal functor and the index bound.
+#print axioms CatLib.RelativeSequence.fusion_factorization_of_functor

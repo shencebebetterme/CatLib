@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Deligne.DualConstruction
 public import CatLib.FusionCategory.Deligne.FromTranslations
 public import CatLib.TensorCategory.Factorization.InducedDual
 public import CatLib.FusionCategory.Deligne.FromFactorization
+public import CatLib.TensorCategory.Factorization.FusionFromFunctor
 
 /-! # Exact factorizations and extensions of fusion categories
 
@@ -104,3 +105,6 @@ open CatLib.ClosedSimpleClasses
 #check CatLib.FiniteFactorization.Exact.dimension_product
 #check CatLib.FiniteFactorization.induced_exact
 #check CatLib.ClosedSimpleClasses.ExactFactorization.exists_dual_extension
+
+-- Forward factorization from a dominant monoidal functor and the index bound.
+#check CatLib.RelativeSequence.fusion_factorization_of_functor

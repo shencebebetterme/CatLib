@@ -11,6 +11,7 @@ public import CatLib.TensorCategory.Factorization.FromTranslations
 public import CatLib.TensorCategory.Factorization.InducedDual
 public import CatLib.TensorCategory.Factorization.FromFactorization
 public import CatLib.TensorCategory.Factorization.Chevalley
+public import CatLib.TensorCategory.Factorization.FiniteFromFunctor
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -171,3 +172,6 @@ open CatLib
 #check CatLib.FiniteFactorization.semisimpleObjects
 #check CatLib.FiniteFactorization.preserves_semisimple
 #check CatLib.FiniteFactorization.Exact.semisimple_factorization
+
+-- Forward factorization from a dominant monoidal functor and the index bound.
+#check CatLib.RelativeSequence.finite_factorization_of_functor
