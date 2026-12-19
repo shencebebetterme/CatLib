@@ -23,6 +23,7 @@ public import CatLib.TensorCategory.RelativeSequence.NormalSubobject
 public import CatLib.TensorCategory.RelativeSequence.SubquotientDominance
 public import CatLib.TensorCategory.RelativeSequence.IndexRealization
 public import CatLib.TensorCategory.RelativeSequence.CanonicalTranslations
+public import CatLib.TensorCategory.RelativeSequence.TargetCriterion
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -342,3 +343,35 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RelativeSequence.ExteriorRight.sliceComp
 #check CatLib.RelativeSequence.ExteriorRight.sliceIso
 #check CatLib.RelativeSequence.ExteriorRight.canonical
+
+-- Free module categories, restriction to the slice and the original dominance test.
+#check CatLib.DeligneTensorProduct.change
+#check CatLib.DeligneTensorProduct.extendIsoTo
+#check CatLib.DeligneTensorProduct.extendIsoTo_app
+#check CatLib.FreeModulePresentation.pair
+#check CatLib.FreeModulePresentation.IsFree
+#check CatLib.FreeModulePresentation.IsFree.product
+#check CatLib.FreeModulePresentation.IsFree.slice
+#check CatLib.FreeModulePresentation.pair_rex
+#check CatLib.FreeModulePresentation.pair_map
+#check CatLib.FreeModulePresentation.onPairs
+#check CatLib.FreeModulePresentation.IsFree.hasLineator
+#check CatLib.FreeModulePresentation.IsFree.restrict
+#check CatLib.FreeModulePresentation.atUnit
+#check CatLib.FreeModulePresentation.IsFree.essSurj
+#check CatLib.FreeModulePresentation.line_map
+#check CatLib.FreeModulePresentation.spread
+#check CatLib.FreeModulePresentation.atSlice
+#check CatLib.FreeModulePresentation.atPair
+#check CatLib.FreeModulePresentation.IsFree.equivariant
+#check CatLib.FreeModulePresentation.IsFree.full
+#check CatLib.FreeModulePresentation.IsFree.faithful
+#check CatLib.FreeModulePresentation.IsFree.equivalence
+#check CatLib.RelativeSequence.ExteriorRight.regular_rex
+#check CatLib.RelativeSequence.ExteriorRight.orbit_rex
+#check CatLib.RelativeSequence.ExteriorRight.free
+#check CatLib.RelativeSequence.ExteriorRight.restriction
+#check CatLib.RelativeSequence.ExteriorRight.restriction_equivalence
+#check CatLib.RelativeSequence.ExteriorRight.dominant_iff
+#check CatLib.RelativeSequence.ExteriorRight.restriction_linear
+#check CatLib.RelativeSequence.ExteriorRight.exactness

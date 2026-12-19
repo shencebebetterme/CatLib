@@ -23,6 +23,7 @@ import CatLib.TensorCategory.RelativeSequence.NormalSubobject
 import CatLib.TensorCategory.RelativeSequence.SubquotientDominance
 import CatLib.TensorCategory.RelativeSequence.IndexRealization
 import CatLib.TensorCategory.RelativeSequence.CanonicalTranslations
+import CatLib.TensorCategory.RelativeSequence.TargetCriterion
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -342,3 +343,35 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RelativeSequence.ExteriorRight.sliceComp
 #print axioms CatLib.RelativeSequence.ExteriorRight.sliceIso
 #print axioms CatLib.RelativeSequence.ExteriorRight.canonical
+
+-- Free module categories, restriction to the slice and the original dominance test.
+#print axioms CatLib.DeligneTensorProduct.change
+#print axioms CatLib.DeligneTensorProduct.extendIsoTo
+#print axioms CatLib.DeligneTensorProduct.extendIsoTo_app
+#print axioms CatLib.FreeModulePresentation.pair
+#print axioms CatLib.FreeModulePresentation.IsFree
+#print axioms CatLib.FreeModulePresentation.IsFree.product
+#print axioms CatLib.FreeModulePresentation.IsFree.slice
+#print axioms CatLib.FreeModulePresentation.pair_rex
+#print axioms CatLib.FreeModulePresentation.pair_map
+#print axioms CatLib.FreeModulePresentation.onPairs
+#print axioms CatLib.FreeModulePresentation.IsFree.hasLineator
+#print axioms CatLib.FreeModulePresentation.IsFree.restrict
+#print axioms CatLib.FreeModulePresentation.atUnit
+#print axioms CatLib.FreeModulePresentation.IsFree.essSurj
+#print axioms CatLib.FreeModulePresentation.line_map
+#print axioms CatLib.FreeModulePresentation.spread
+#print axioms CatLib.FreeModulePresentation.atSlice
+#print axioms CatLib.FreeModulePresentation.atPair
+#print axioms CatLib.FreeModulePresentation.IsFree.equivariant
+#print axioms CatLib.FreeModulePresentation.IsFree.full
+#print axioms CatLib.FreeModulePresentation.IsFree.faithful
+#print axioms CatLib.FreeModulePresentation.IsFree.equivalence
+#print axioms CatLib.RelativeSequence.ExteriorRight.regular_rex
+#print axioms CatLib.RelativeSequence.ExteriorRight.orbit_rex
+#print axioms CatLib.RelativeSequence.ExteriorRight.free
+#print axioms CatLib.RelativeSequence.ExteriorRight.restriction
+#print axioms CatLib.RelativeSequence.ExteriorRight.restriction_equivalence
+#print axioms CatLib.RelativeSequence.ExteriorRight.dominant_iff
+#print axioms CatLib.RelativeSequence.ExteriorRight.restriction_linear
+#print axioms CatLib.RelativeSequence.ExteriorRight.exactness

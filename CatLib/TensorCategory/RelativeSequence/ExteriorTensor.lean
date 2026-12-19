@@ -6,6 +6,7 @@ Created: 2026-12-19 20:03:32 +08:00
 module
 
 public import CatLib.TensorCategory.RelativeSequence.ExteriorRight
+public import CatLib.CategoryTheory.Abelian.DeligneChange
 
 /-! # Tensor and unit comparisons for exterior right translations -/
 
@@ -31,16 +32,6 @@ local notation "J" => T.tensor.obj
 local notation "U" => 𝟙_ C
 
 local notation "R" => act T
-local notation "rexN" => rightExactLinear k N N
-
-def extend {F G : N ⥤ N} (f : rexN F) (g : rexN G) (e : (J) ⋙ F ≅ (J) ⋙ G) : F ≅ G where
-  hom := T.extendHom f g e.hom
-  inv := T.extendHom g f e.inv
-  hom_inv_id := T.hom_ext f f fun a => by
-    rw [NatTrans.comp_app,extendHom_app,extendHom_app,e.hom_inv_id_app]; rfl
-  inv_hom_id := T.hom_ext g g fun a => by
-    rw [NatTrans.comp_app,extendHom_app,extendHom_app,e.inv_hom_id_app]; rfl
-
 
 def pureUnit : (J) ⋙ 𝟭 N ≅ (J) ⋙ (R).obj (U) :=
   (NatIso.ofComponents (F := (J) ⋙ 𝟭 N) (G := (pure T).obj (U))
@@ -67,18 +58,17 @@ def pureMul (X Y : C) : (J) ⋙ ((R).obj X ⋙ (R).obj Y) ≅ (J) ⋙ (R).obj (X
       ext <;> simp)) ≪≫ (pureIso T (X ⊗ Y)).symm
 
 def unit : 𝟭 N ≅ (R).obj (U) :=
-  extend T ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩ (rex T _) (pureUnit T)
+  T.extendIsoTo ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩ (rex T _) (pureUnit T)
 
 def mul (X Y : C) : (R).obj X ⋙ (R).obj Y ≅ (R).obj (X ⊗ Y) :=
-  extend T (rightExactLinear_comp k N (rex T X) (rex T Y)) (rex T _) (pureMul T X Y)
+  T.extendIsoTo (rightExactLinear_comp k N (rex T X) (rex T Y)) (rex T _) (pureMul T X Y)
 
 
 @[reassoc] theorem unit_app (a : C) (m : M) :
     (unit T).hom.app ((J).obj (a,m)) ≫ (comp T a (U) m).hom =
       (J).map ((ρ_ a).inv ×ₘ 𝟙 m) := by
-  unfold unit extend
-  dsimp only
-  rw [extendHom_app]
+  unfold unit
+  rw [extendIsoTo_app]
   change ((J).map ((ρ_ a).inv ×ₘ 𝟙 m) ≫ (comp T a (U) m).inv) ≫ _ = _
   rw [Category.assoc,Iso.inv_hom_id,Category.comp_id]
 
@@ -86,9 +76,8 @@ def mul (X Y : C) : (R).obj X ⋙ (R).obj Y ≅ (R).obj (X ⊗ Y) :=
     (mul T X Y).hom.app ((J).obj (a,m)) ≫ (comp T a (X ⊗ Y) m).hom =
       ((R).obj Y).map (comp T a X m).hom ≫ (comp T (a ⊗ X) Y m).hom ≫
         (J).map ((α_ a X Y).hom ×ₘ 𝟙 m) := by
-  unfold mul extend
-  dsimp only
-  rw [extendHom_app]
+  unfold mul
+  rw [extendIsoTo_app]
   change (_ ≫ (comp T a (X ⊗ Y) m).inv) ≫ _ = _
   rw [Category.assoc,Iso.inv_hom_id,Category.comp_id]
   rfl

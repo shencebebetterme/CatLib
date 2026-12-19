@@ -51,6 +51,10 @@ The construction [extends right multiplication](../../CatLib/TensorCategory/Rela
 
 [Pointwise colimits](../../CatLib/TensorCategory/Module/FunctorColimit.lean) give right exactness of evaluation even when N is not exact over the acting category. For any diagram whose colimits are preserved by the action, the [induced lineator](../../CatLib/TensorCategory/Module/LineatorColimit.lean) compares two colimits of isomorphic diagrams. [Rigidity of B](../../CatLib/TensorCategory/Module/EndofunctorRestriction.lean) promotes right exactness of the orbit functors to exactness.
 
+[Free module categories](../../CatLib/TensorCategory/Module/FreeEquivalence.lean) give the comparison with (5). Suppose acting on a slice I presents N as a Deligne product of the acting category with M. Then restriction to I identifies right exact module functors N → P with right exact linear functors M → P, under separate right exactness and linearity of the relevant actions. The [lift of a functor](../../CatLib/TensorCategory/Module/FreeExtension.lean) descends the lineator from pairs. The [lift of a transformation](../../CatLib/TensorCategory/Module/FreeTransformation.lean) is forced by its values at I.
+
+For the regular right action the [restriction equivalence](../../CatLib/TensorCategory/RelativeSequence/FreeTarget.lean) sends an equivariant endofunctor H to m ↦ H(J(m)). Composing with F gives exactly (5). Thus [the dimension test and the index bound](../../CatLib/TensorCategory/RelativeSequence/TargetCriterion.lean) can use dominance of F itself. Here the field is in the morphism universe and the object universe of N is one level higher.
+
 ## What the duality theorem takes as input
 
 [DualModel.exists_evaluation](../../CatLib/TensorCategory/RelativeSequence/DualRealization.lean) constructs tensor models D ≃ C*ₗ, E ≃ B*ₗ⊠ₘ and Q ≃ A*ₘ with evaluation actions. It applies to each of the three nonzero indecomposable exact actions separately. A faithful evaluation makes the morphism spaces small enough for the Deligne products. [Transport of the tensor structure](../../CatLib/TensorCategory/Resize.lean) preserves linearity.
