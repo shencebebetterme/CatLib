@@ -74,7 +74,7 @@ theorem forward_model (ta : TransitiveAction A M) (nz : ∃ m : M, ¬ IsZero m) 
   let : (V).inverse.Monoidal := (V).inverseMonoidal
   let : b.equiv.inverse.Monoidal := b.equiv.inverseMonoidal
   let : b.equiv.counitIso.hom.IsMonoidal := inferInstanceAs b.equiv.counit.IsMonoidal
-  let r : (R).IsEquivalence := slice_equivalence a c X ta nz b
+  let r : (R).IsEquivalence := slice_equivalence X ta nz
   let U := (Z₀) ⋙ dualTensorFunctor k X.quotient N
   let W := a.equiv.functor ⋙ (L)
   let j := U ⋙ b.equiv.inverse

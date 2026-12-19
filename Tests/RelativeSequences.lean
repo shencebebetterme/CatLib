@@ -650,3 +650,31 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.ExtensionLift.transport_square
 #print axioms CatLib.ExtensionLift.marked
 #print axioms CatLib.ExtensionLift.square
+
+-- Induced modules and equivariant restriction.
+#print axioms CatLib.InducedModule.paired
+#print axioms CatLib.InducedModule.constraint
+#print axioms CatLib.InducedModule.balance
+#print axioms CatLib.InducedModule.shifted
+#print axioms CatLib.InducedModule.shifted_balance
+#print axioms CatLib.InducedModule.underlyingIso
+#print axioms CatLib.InducedModule.shifted_naturality
+#print axioms CatLib.InducedModule.pairIso
+#print axioms CatLib.InducedModule.ext
+#print axioms CatLib.InducedModule.linear
+#print axioms CatLib.InducedModule.atUnit
+#print axioms CatLib.InducedModule.atUnit_app
+#print axioms CatLib.InducedModule.left_unit
+#print axioms CatLib.InducedModule.atUnit_balanced
+#print axioms CatLib.InducedModule.atUnit_action
+#print axioms CatLib.InducedModule.atUnit_linear
+#print axioms CatLib.InducedModule.restriction
+#print axioms CatLib.InducedModule.pairingIso
+#print axioms CatLib.InducedModule.spreadBalanced
+#print axioms CatLib.InducedModule.spread_app
+#print axioms CatLib.InducedModule.equivariant
+#print axioms CatLib.InducedModule.full
+#print axioms CatLib.InducedModule.faithful
+#print axioms CatLib.InducedModule.essSurj
+#print axioms CatLib.InducedModule.equivalence
+#print axioms CatLib.RelativeSequence.marked_restriction

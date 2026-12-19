@@ -15,6 +15,7 @@ public import CatLib.TensorCategory.Factorization.FiniteFromFunctor
 public import CatLib.TensorCategory.Factorization.MarkedExtension
 public import CatLib.TensorCategory.Factorization.Classes
 public import CatLib.TensorCategory.Factorization.ForwardClasses
+public import CatLib.TensorCategory.Factorization.InducedRestriction
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -236,3 +237,9 @@ open CatLib
 #check CatLib.RelativeSequence.Extension.alpha_eq
 #check CatLib.RelativeSequence.Extension.alphaM
 #check CatLib.ExtensionLift.compare_arrow
+
+-- The underlying relative product in the reverse construction.
+#check CatLib.FiniteFactorization.Exact.free_right
+#check CatLib.FiniteFactorization.right_rex
+#check CatLib.FiniteFactorization.Exact.induced_universal
+#check CatLib.FiniteFactorization.Exact.induced_orbit

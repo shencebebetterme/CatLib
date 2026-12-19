@@ -84,7 +84,6 @@ theorem transitive (ta : TransitiveAction A M) :
   let := RestrictAction.linear_of_endofunctors X.quotient
   exact (canonical T X.inclusion X.quotient X.marking).2.extends_action.transitive X.exact.1 ta
 
-include a c in
 theorem slice_equivalence (ta : TransitiveAction A M) (nz : ∃ m : M, ¬ IsZero m) :
     letI := rightAction T
     letI := additive T
@@ -92,19 +91,14 @@ theorem slice_equivalence (ta : TransitiveAction A M) (nz : ∃ m : M, ¬ IsZero
     letI := X.linear
     letI := RestrictAction.action X.quotient N
     letI := RestrictAction.linear_of_endofunctors X.quotient
-    ∀ {E : Type (v+1)} [Category.{v} E] [FiniteTensorCategory k E]
-      (_ : DualModel k X.middle N E), (R).IsEquivalence := by
+    (R).IsEquivalence := by
   let := rightAction T
   let := additive T
   let := ExteriorRight.linear T
   let := X.linear
   let := RestrictAction.action X.quotient N
   let := RestrictAction.linear_of_endofunctors X.quotient
-  intro E _ _ b
-  let := c.evalAction
-  let := c.evalLinear (ModuleWeight.exact k (FiniteFactorization.regular_transitive (D := C) k))
-  obtain ⟨U,_,_,_,_,⟨S⟩⟩ := exists_finiteAbelianDeligne.{v,v+1} k Q C
-  exact marked_orbit S X.exact ta nz a b c (fun _ _ => ⟨Iso.refl _⟩)
-    (endTranslations X.quotient) X.marking (sliceIso T)
+  have e := (canonical T X.inclusion X.quotient X.marking).2.extends_action
+  exact marked_orbit ((e.normal_iff nz).mp X.exact.2) (X.transitive ta) nz X.marking
 
 end CatLib.RelativeSequence.Extension

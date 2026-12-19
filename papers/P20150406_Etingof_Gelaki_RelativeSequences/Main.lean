@@ -650,3 +650,31 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.ExtensionLift.transport_square
 #check CatLib.ExtensionLift.marked
 #check CatLib.ExtensionLift.square
+
+-- Induced modules and equivariant restriction.
+#check CatLib.InducedModule.paired
+#check CatLib.InducedModule.constraint
+#check CatLib.InducedModule.balance
+#check CatLib.InducedModule.shifted
+#check CatLib.InducedModule.shifted_balance
+#check CatLib.InducedModule.underlyingIso
+#check CatLib.InducedModule.shifted_naturality
+#check CatLib.InducedModule.pairIso
+#check CatLib.InducedModule.ext
+#check CatLib.InducedModule.linear
+#check CatLib.InducedModule.atUnit
+#check CatLib.InducedModule.atUnit_app
+#check CatLib.InducedModule.left_unit
+#check CatLib.InducedModule.atUnit_balanced
+#check CatLib.InducedModule.atUnit_action
+#check CatLib.InducedModule.atUnit_linear
+#check CatLib.InducedModule.restriction
+#check CatLib.InducedModule.pairingIso
+#check CatLib.InducedModule.spreadBalanced
+#check CatLib.InducedModule.spread_app
+#check CatLib.InducedModule.equivariant
+#check CatLib.InducedModule.full
+#check CatLib.InducedModule.faithful
+#check CatLib.InducedModule.essSurj
+#check CatLib.InducedModule.equivalence
+#check CatLib.RelativeSequence.marked_restriction
