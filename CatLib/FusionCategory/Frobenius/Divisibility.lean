@@ -206,6 +206,10 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   by `Tower.OrbitDegree.reduction_exact`. Ordinary fusion matrices act on a
   common flag for every ordering of these conjugates. See
   `Tower.OrbitDegree.of_no_flags` and `Tower.OrbitDegree.FusionFlag.unit_crossing`.
+  Right tensor products transport all layers between different orbits.
+  `Tower.OrbitDegree.of_right_elimination` and
+  `Tower.OrbitDegree.of_orbit_determinants` give integer tests for
+  excluding these compatible families of flags.
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections

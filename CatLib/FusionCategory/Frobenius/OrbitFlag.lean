@@ -5,8 +5,7 @@ Created: 2026-12-19 08:57:19 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Frobenius.OrdinaryReduction
-public import CatLib.FusionCategory.Frobenius.RelationFlag
+public import CatLib.FusionCategory.Frobenius.OrbitTransfer
 public import CatLib.FusionCategory.Frobenius.IndexedDenominators
 
 /-! # Simultaneous invariant flags from the ordinary fusion rules -/
@@ -174,23 +173,42 @@ theorem FusionFlag.mono {W : Set I} (h : FusionFlag p V l y n x ρ L) (sub : V �
   ratio := h.ratio
   shift := h.shift
 
+/-- The same flags work simultaneously on every orbit and every
+right tensor product. The source and the target may be different. -/
+structure OrbitFlags (p : PivotalStructure C) (V : Set I) (l : ℕ) (y : I)
+    (n : ℕ) (ρ : J → A) (R : I → Finset J → Submodule (κ) (I → κ)) : Prop where
+  localFlag : ∀ x, FusionFlag p V l y n x ρ (R x)
+  right : ∀ x z t S v, v ∈ R x S → actRow (rightBlock n x z) v ∈ R t S
+
+variable {R : SimpleClass C → Finset J →
+  Submodule (integralClosure ℤ ℂ ⧸ P) (SimpleClass C → (integralClosure ℤ ℂ ⧸ P))}
+
+omit [P.IsMaximal] in
+theorem OrbitFlags.mono {W : Set I} (h : OrbitFlags p V l y n ρ R) (sub : V ⊆ W) :
+    OrbitFlags p W l y n ρ R :=
+  ⟨fun x => (h.localFlag x).mono sub,h.right⟩
+
 variable (P) in
 def FlagTest (p : PivotalStructure C) (y : I) (V : Set I) (l : ℕ) : Prop :=
   ∀ (n m : ℕ) (ρ : Fin m → A), Separated (C := C) n ρ →
     (∀ r, contraction P (K n) = P.comap (conjugateEmbedding (K n) (ρ r))) →
-    ∀ x : I, ∃ L : Finset (Fin m) → Submodule (κ) (I → κ),
-      FusionFlag p V l y n x ρ L
+    ∃ R : I → Finset (Fin m) → Submodule (κ) (I → κ),
+      OrbitFlags p V l y n ρ R
 
 theorem flag_test (p : PivotalStructure C) (hs : p.IsSpherical)
     (test : ScalarTest s V l b) (out : y ∉ V) (pr : l.Prime) (place : AtPlace s b l P) :
-    FlagTest P p y V l := fun _ _ _ sep same x => ⟨_,fusion_flag p hs test out pr place sep same x⟩
+    FlagTest P p y V l := by
+  intro n m ρ sep same
+  refine ⟨fun x => relationLayer P (ordinaryVectors p n x ρ),
+    fusion_flag p hs test out pr place sep same,?_⟩
+  exact fun _ _ _ _ _ hv => layer_right p hs hv _ _
 
 omit [P.IsMaximal] in
 theorem FlagTest.mono {W : Set I} (h : FlagTest P p y V l) (sub : V ⊆ W) :
     FlagTest P p y W l := by
-  intro n m ρ sep same x
-  obtain ⟨L,hL⟩ := h n m ρ sep same x
-  exact ⟨L,hL.mono sub⟩
+  intro n m ρ sep same
+  obtain ⟨R,hR⟩ := h n m ρ sep same
+  exact ⟨R,hR.mono sub⟩
 
 theorem of_no_flags (p : PivotalStructure C) (hs : p.IsSpherical)
     (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)

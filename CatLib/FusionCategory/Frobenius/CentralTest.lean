@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Frobenius.VacuumBranch
 public import CatLib.FusionCategory.Frobenius.FusionPivotTest
 public import CatLib.FusionCategory.Frobenius.UnitCrossing
+public import CatLib.FusionCategory.Frobenius.OrbitRows
 
 /-! # Simultaneous categorical and relative tests at all positive stages -/
 @[expose] public section
