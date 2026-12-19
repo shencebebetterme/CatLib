@@ -82,12 +82,10 @@ def IncidenceTests : Prop :=
         PacketTest.HasShared B →
         ∃ i m j : S, Gap i m ∧ Gap m j ∧ TwoCharts B i j
 
-/-- A purely linear sufficient condition for the ordered boundary step
-above five marks, for systems passing the simple quotient tests.
-For each displacement shared by the crossing and all the averaging tests,
-one nonzero endomorphism of the
-packet must send it into the space of globally attainable values. -/
-def PacketPatching : Prop :=
+/-- The common quantifiers for the two forms of packet patching. -/
+def PatchingWith (test : ∀ {n r : ℕ} {S : Finset ℕ}
+    (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
+    S → S → S → S → Prop) : Prop :=
   ∀ (n r : ℕ), 6 ≤ n → 3 ≤ r →
     ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
       ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
@@ -97,7 +95,36 @@ def PacketPatching : Prop :=
         EnoughFixed B → StrictSplits B → NeighborImages B → PacketTest.Necessary B →
         PacketTest.EnoughQuotients B → PacketTest.TriangleTests B → PacketTest.FanTests B →
         ∃ l p q c : S, Gap p q ∧ Gap q c ∧ (∀ i : S, p ≤ i) ∧ (∀ i : S, i ≤ l) ∧
-          PacketTest.SharedCollapse B l p q c
+          test B l p q c
+
+/-- A purely linear sufficient condition for the ordered boundary step
+above five marks, for systems passing the simple quotient tests.
+For each displacement shared by the crossing and all the averaging tests,
+one nonzero endomorphism of the
+packet must send it into the space of globally attainable values. -/
+def PacketPatching : Prop :=
+  PatchingWith (fun {_ _ _} B _ => PacketTest.SharedCollapse B)
+
+/-- Finite trace-one systems for each coefficient representation. -/
+def FanTablePatching : Prop :=
+  PatchingWith (fun {_ _ _} B _ => PacketTest.FanTable B)
+
+theorem fan_patching_iff : FanTablePatching ↔ PacketPatching := by
+  constructor
+  · intro h n r hn hr S ok size B _ irr parity quad moves sparse large strict enough splits images
+      packets quotients triangles fans
+    obtain ⟨l,p,q,c,pq,qc,start,finish,t⟩ :=
+      h n r hn hr S ok size B irr parity quad moves sparse large strict enough splits images
+        packets quotients triangles fans
+    exact ⟨l,p,q,c,pq,qc,start,finish,
+      (PacketTest.fan_table_iff B ok (by omega) irr pq qc start).mp t⟩
+  · intro h n r hn hr S ok size B _ irr parity quad moves sparse large strict enough splits images
+      packets quotients triangles fans
+    obtain ⟨l,p,q,c,pq,qc,start,finish,t⟩ :=
+      h n r hn hr S ok size B irr parity quad moves sparse large strict enough splits images
+        packets quotients triangles fans
+    exact ⟨l,p,q,c,pq,qc,start,finish,
+      (PacketTest.fan_table_iff B ok (by omega) irr pq qc start).mpr t⟩
 
 theorem PacketPatching.incidence (h : PacketPatching) : IncidenceTests := by
   intro n r hn hr S ok size B _ irr parity quad moves sparse large strict enough splits images
@@ -176,6 +203,11 @@ theorem theorem11_of_packet_patching (eg : Sphere.ConfigurationIntegrality)
     (braid : RemainingCenterBraids) (five : ∀ r, 3 ≤ r → PentagonTests r)
     (h : PacketPatching) (C : Type*) [Category* C] [FusionCategory ℂ C] : Intrinsic C :=
   theorem11_of_incidence eg braid five h.incidence C
+
+theorem theorem11_of_fan_tables (eg : Sphere.ConfigurationIntegrality)
+    (braid : RemainingCenterBraids) (five : ∀ r, 3 ≤ r → PentagonTests r)
+    (h : FanTablePatching) (C : Type*) [Category* C] [FusionCategory ℂ C] : Intrinsic C :=
+  theorem11_of_packet_patching eg braid five (fan_patching_iff.mp h) C
 
 end Palcoux
 end CatLib.Frobenius

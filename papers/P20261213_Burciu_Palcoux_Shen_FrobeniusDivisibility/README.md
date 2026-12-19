@@ -972,6 +972,30 @@ Here it matters that the **same** value $f(u)$ is available for every deletion. 
 
 Either inequality failing with $k=1$ [proves boundary detection](../../CatLib/FusionCategory/Frobenius/PacketSectorDetection.lean). At $\lambda=1$ one may also replace $d_1$ by $1$. The estimates do not rule out all coefficient systems.
 
+### Reciprocal weights and trace-one corrections
+
+Let $A$ be the commutant of the packet. When $k>0$, the fixed space of $R$ generates $V$ under the packet. Since $R$ normalizes the packet, this [identifies the maps counted by $d_\lambda$](../../CatLib/FusionCategory/Frobenius/PacketTailWeights.lean) with the $\lambda$-eigenspace for conjugation by $R$ on $A$. The [trace pairing](../../CatLib/FusionCategory/Frobenius/PacketTraceDual.lean) on $A$ is perfect by semisimplicity of the packet restriction. It is invariant under conjugation, so
+$$
+d_\lambda=d_{\lambda^{-1}},\qquad \sum_{\lambda^r=1}d_\lambda=\dim A.
+$$
+The [image of $P-1$ on $Y_I$](../../CatLib/FusionCategory/Frobenius/PacketExchangeExcess.lean) contains the common image from two different deletions. Rank-nullity gives a third bound
+$$
+\dim Y_I-\dim K_I\ \ge\ \dim Y_\varnothing+k\,d_\lambda .
+$$
+Let $b_\lambda$ be the least of the three integer upper bounds for $k\,d_\lambda$ obtained from these inequalities, taking negative differences as zero. The [combined estimate](../../CatLib/FusionCategory/Frobenius/PacketReciprocalRank.lean) is
+$$
+k\dim A\ \le\ \sum_{\lambda^r=1}\min(b_\lambda,b_{\lambda^{-1}}).
+$$
+A sum strictly less than $\dim A$ proves boundary detection for this coefficient system.
+
+There is also a [finite linear test](../../CatLib/FusionCategory/Frobenius/PacketFanTable.lean) for the packet patching hypothesis. It applies independently of the existence of a missed class. For a shared displacement $u$, suppose $f\in A$ is nonzero and $f(u)\in G$. Composing on the left with a trace partner preserves the condition on $u$. After rescaling, [averaging over commuting tail twists](../../CatLib/FusionCategory/Frobenius/PacketTraceCorrection.lean) gives a correction of trace one commuting with the chosen twists. This works because they fix $u$ and preserve $G$.
+
+Take the fan $T_{cd}$ for $d>c$ and let $L\subseteq A$ commute with the entire fan. Put $m=\dim L$ and choose shared lifts $v_1,\ldots,v_h$ of a basis of the image of the shared values in $V/G$. For every $t\in\{0,\ldots,m\}^h$ solve
+$$
+f\in L,\qquad \operatorname{tr}(f)=1,\qquad f\left(\sum_i t_i v_i\right)\in G.
+$$
+The unknown $f$ may vary with $t$. [Interpolation](../../CatLib/FusionCategory/Frobenius/PacketTraceGrid.lean) shows that consistency at all these samples suffices for every shared displacement. The grid uses $m+1\le\dim A+1$ choices per coordinate. [Theorem 1.1 via fan tables](../../CatLib/FusionCategory/Frobenius/IncidenceTests.lean) still requires uniform consistency for all systems passing the preliminary tests, configuration integrality, the remaining center braid statement and the five-mark tests.
+
 ## Conditional proof and assumptions
 
 ```lean
