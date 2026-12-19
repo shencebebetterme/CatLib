@@ -33,7 +33,7 @@ def evaluation (k : Type*) [Field k] (C M : Type*) [Category* C] [Category* M]
     actionLeft M (adjoint k C M).1 ⟶ 𝟭 M :=
   ((adj k C M).counit.app (identity k C M)).hom
 
-private theorem raw_evaluation :
+theorem raw_evaluation :
     ((rawAdj k C M).counit.app (mop (𝟭 M))).unmop = evaluation k C M := by
   let := raw_leftAdjoint k C M
   let a := Adjunction.ofIsLeftAdjoint (curriedAction C M)

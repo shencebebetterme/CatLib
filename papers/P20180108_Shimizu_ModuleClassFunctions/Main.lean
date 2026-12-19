@@ -8,6 +8,7 @@ module
 public import CatLib.TensorCategory.Module.ActionEnd.Reflection
 public import CatLib.TensorCategory.Module.ActionEnd.Span
 public import CatLib.TensorCategory.Module.ActionEnd.Multiplicity
+public import CatLib.TensorCategory.Module.ActionEnd.Reconstruction
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -122,3 +123,23 @@ open CatLib
 #check ActionEnd.firstEquiv
 #check ActionEnd.first_span
 #check ActionEnd.layer_top
+
+-- Application of the action end to reconstruction of the module category.
+#check ActionEnd.NaturalAction
+#check ActionEnd.NaturalAction.eval_mul
+#check ActionEnd.NaturalAction.restrict
+#check ActionEnd.NaturalAction.toEnd
+#check ActionEnd.NaturalAction.toEnd_eval
+#check ActionEnd.NaturalAction.kill_extension
+#check ActionEnd.NaturalAction.exists_below
+#check ActionEnd.underlying
+#check ActionEnd.operations
+#check ActionEnd.operations_eval
+#check ActionEnd.operations_detect
+#check ActionEnd.operations_interpolate
+#check ActionEnd.NaturalAction.toEnd_epi
+#check ActionEnd.NaturalAction.eq_of_below
+#check ActionEnd.NaturalAction.match_simple
+#check ActionEnd.iso_of_equal_kernels
+#check ActionEnd.NaturalAction.end_iso
+#check ActionEnd.reconstruct
