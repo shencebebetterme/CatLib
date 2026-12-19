@@ -7,6 +7,7 @@ import CatLib.FusionCategory.Pointed.MoritaCriterion
 import CatLib.FusionCategory.Pointed.ConjugateAlgebra
 import CatLib.GroupTheory.Naidu.FiberProduct
 import CatLib.FusionCategory.Pointed.DualGenerators
+import CatLib.FusionCategory.Pointed.CosetPresentation
 
 /-! # Categorical Morita equivalence for group-theoretical categories
 
@@ -99,3 +100,18 @@ open CatLib CatLib.TwistedGradedVec CatLib.TwistedGradedVec.SubgroupDatum
 #print axioms Admissible.support
 #print axioms Admissible.generators
 #print axioms Admissible.fiber
+
+-- Theorems 4.5 and 4.9 in coset coordinates for normalized input.
+#print axioms GroupTheoreticalCategory.character_actions
+#print axioms GroupTheoreticalCategory.coordinate_product
+#print axioms Admissible.product_comparison
+#print axioms Admissible.commutator
+#print axioms Admissible.stabilizer_product
+#print axioms Admissible.cosetData
+#print axioms Admissible.pairing_character
+#print axioms Admissible.pairing_bijective
+#print axioms Admissible.coset_restriction
+#print axioms Admissible.cosetLabels
+#print axioms Admissible.cosetLabels_mul
+#print axioms Admissible.coset_class
+#print axioms Admissible.coset_equivalence
