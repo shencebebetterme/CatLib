@@ -202,6 +202,10 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   retained rational dimension using conjugates inducing that prime.
   On every orbit, `Tower.OrbitDegree.denominator_failure` bounds the span
   of ratios still having a denominator after multiplication by the orbit index.
+  The residue quotient keeps one dimension per selected local conjugate
+  by `Tower.OrbitDegree.reduction_exact`. Ordinary fusion matrices act on a
+  common flag for every ordering of these conjugates. See
+  `Tower.OrbitDegree.of_no_flags` and `Tower.OrbitDegree.FusionFlag.unit_crossing`.
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections

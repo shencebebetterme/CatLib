@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.VacuumBranch
 public import CatLib.FusionCategory.Frobenius.FusionPivotTest
-public import CatLib.FusionCategory.Frobenius.IndexedDenominators
+public import CatLib.FusionCategory.Frobenius.UnitCrossing
 
 /-! # Simultaneous categorical and relative tests at all positive stages -/
 @[expose] public section
@@ -85,7 +85,8 @@ def CentralTest (p : PivotalStructure C) (x : I) (V : Set I) (l : ℕ) : Prop :=
   (∀ n y, y ∉ V → (O (n+1) y).card < 2 * finrank ℚ (orbitSpan (n+1) y) →
     Branch p (n+1) y V l) ∧
   ∃ P : Ideal (Zbar), P.IsMaximal ∧ (l : Zbar) ∈ P ∧
-    PivotTest p V l P ∧ DenominatorRanks x l P ∧
+    PivotTest p V l P ∧
+    (∀ y, y ∉ V → DenominatorRanks y l P ∧ FlagTest P p y V l) ∧
     (∀ n (H : IntermediateField ℚ ℂ), H ≤ K n → ¬ MovesOver (K n) H P →
       l ^ (finrank ℚ (K n) / finrank ℚ H * 2) ∣ blockSize n x ∧
       ∀ y, StableOn n y V H → space (piece C n y ∩ V) = orbitSpan n y ∧
@@ -102,12 +103,11 @@ theorem central_test (p : PivotalStructure C) (hs : p.IsSpherical)
     (test : ScalarTest s V l b) (t : PrimeOrbit.Test V l) (sub : V ⊆ bad C x) :
     CentralTest p x V l := by
   obtain ⟨P,place⟩ : ∃ P, AtPlace s b l P := common_prime test t.prime
-  have out : x ∉ V := fun h => sub h (by
-    rw [div_self ((signed_weights C).nonzero x)]
-    exact isIntegral_one)
+  have pm : P.IsMaximal := place.1
   refine ⟨block_square test t.prime sub,fun _ _ out => vacuum_branch p hs test t out,
     P,place.1,place.2.1,pivot_test p hs test t.prime place,
-    denominator_ranks test out t.prime place,?_,fun _ _ => large_at_place p hs test place,
+    fun _ out => ⟨denominator_ranks test out t.prime place,flag_test p hs test out t.prime place⟩,
+    ?_,fun _ _ => large_at_place p hs test place,
     fun _ _ _ incl => detects_split p hs test place incl⟩
   intro n H le stay
   refine ⟨relative_block test place t.prime le stay sub,fun y stable => ?_⟩
