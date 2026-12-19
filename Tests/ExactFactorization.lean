@@ -7,6 +7,7 @@ import CatLib.FusionCategory.Deligne.ExtensionDuality
 import CatLib.FusionCategory.Deligne.DualConstruction
 import CatLib.FusionCategory.Deligne.FromTranslations
 import CatLib.TensorCategory.Factorization.InducedDual
+import CatLib.FusionCategory.Deligne.FromFactorization
 
 /-! # Exact factorization with no ambient braiding -/
 
@@ -92,3 +93,14 @@ example {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionC
 #print axioms CatLib.FiniteFactorization.Exact.module_transitive
 #print axioms CatLib.FiniteFactorization.image_not_zero
 #print axioms CatLib.FiniteFactorization.induced_embedding
+
+-- Theorem 4.1(ii) from the original factorization and the module over the second factor.
+#print axioms CatLib.FiniteFactorization.reverseUnit
+#print axioms CatLib.FiniteFactorization.reverseTensor
+#print axioms CatLib.FiniteFactorization.Exact.inducedProduct
+#print axioms CatLib.FiniteFactorization.inducedSlice
+#print axioms CatLib.FiniteFactorization.slice_embedding
+#print axioms CatLib.FiniteFactorization.induced_extends
+#print axioms CatLib.FiniteFactorization.Exact.dimension_product
+#print axioms CatLib.FiniteFactorization.induced_exact
+#print axioms CatLib.ClosedSimpleClasses.ExactFactorization.exists_dual_extension

@@ -9,6 +9,7 @@ import CatLib.TensorCategory.Factorization
 import CatLib.TensorCategory.Factorization.DualConstruction
 import CatLib.TensorCategory.Factorization.FromTranslations
 import CatLib.TensorCategory.Factorization.InducedDual
+import CatLib.TensorCategory.Factorization.FromFactorization
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -115,3 +116,14 @@ open CatLib
 #print axioms CatLib.FiniteFactorization.Exact.module_transitive
 #print axioms CatLib.FiniteFactorization.image_not_zero
 #print axioms CatLib.FiniteFactorization.induced_embedding
+
+-- Theorem 5.1(2) from the original factorization and the module over the second factor.
+#print axioms CatLib.FiniteFactorization.reverseUnit
+#print axioms CatLib.FiniteFactorization.reverseTensor
+#print axioms CatLib.FiniteFactorization.Exact.inducedProduct
+#print axioms CatLib.FiniteFactorization.inducedSlice
+#print axioms CatLib.FiniteFactorization.slice_embedding
+#print axioms CatLib.FiniteFactorization.induced_extends
+#print axioms CatLib.FiniteFactorization.Exact.dimension_product
+#print axioms CatLib.FiniteFactorization.induced_exact
+#print axioms CatLib.FiniteFactorization.Exact.exists_dual_extension

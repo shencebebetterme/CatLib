@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Deligne.ExtensionDuality
 public import CatLib.FusionCategory.Deligne.DualConstruction
 public import CatLib.FusionCategory.Deligne.FromTranslations
 public import CatLib.TensorCategory.Factorization.InducedDual
+public import CatLib.FusionCategory.Deligne.FromFactorization
 
 /-! # Exact factorizations and extensions of fusion categories
 
@@ -92,3 +93,14 @@ open CatLib.ClosedSimpleClasses
 #check CatLib.FiniteFactorization.Exact.module_transitive
 #check CatLib.FiniteFactorization.image_not_zero
 #check CatLib.FiniteFactorization.induced_embedding
+
+-- Theorem 4.1(ii) from the original factorization and the module over the second factor.
+#check CatLib.FiniteFactorization.reverseUnit
+#check CatLib.FiniteFactorization.reverseTensor
+#check CatLib.FiniteFactorization.Exact.inducedProduct
+#check CatLib.FiniteFactorization.inducedSlice
+#check CatLib.FiniteFactorization.slice_embedding
+#check CatLib.FiniteFactorization.induced_extends
+#check CatLib.FiniteFactorization.Exact.dimension_product
+#check CatLib.FiniteFactorization.induced_exact
+#check CatLib.ClosedSimpleClasses.ExactFactorization.exists_dual_extension
