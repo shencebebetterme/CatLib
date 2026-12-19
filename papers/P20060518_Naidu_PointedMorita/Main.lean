@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Pointed.MoritaCriterion
 public import CatLib.FusionCategory.Pointed.ConjugateAlgebra
 public import CatLib.GroupTheory.Naidu.FiberProduct
+public import CatLib.FusionCategory.Pointed.DualGenerators
 
 /-! # Categorical Morita equivalence for group-theoretical categories
 
@@ -84,3 +85,19 @@ open CatLib CatLib.TwistedGradedVec CatLib.TwistedGradedVec.SubgroupDatum
 #check Naidu.Fiber.data
 #check Naidu.Fiber.pairing
 #check Naidu.Fiber.subgroup
+
+-- Recover the fiber product cochain from the subgroup bimodules.
+#check Bimodule.projection_triple
+#check Bimodule.projection_generator
+#check Bimodule.projection_of_free
+#check Categorification.productScalar_inv
+#check Naidu.scalar_relation
+#check Naidu.Generators.fiber
+#check GroupTheoreticalCategory.projection_isIso
+#check GroupTheoreticalCategory.product_ne_zero
+#check GroupTheoreticalCategory.product_scalar
+#check Admissible.product_assoc
+#check Admissible.projection
+#check Admissible.support
+#check Admissible.generators
+#check Admissible.fiber

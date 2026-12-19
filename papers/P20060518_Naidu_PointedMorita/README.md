@@ -26,4 +26,6 @@ This uses [the character count](../../CatLib/GroupTheory/CharacterCount.lean) an
 
 [Scalar functors](../../CatLib/GroupTheory/Naidu/ScalarFunctors.lean) give the cocycle on the quotient. When the commutator pairing identifies the kernel of the dual projection with the characters of H, [the coordinates](../../CatLib/GroupTheory/Naidu/Labels.lean) are bijective with multiplication (21). [The associator (24)](../../CatLib/GroupTheory/Naidu/CrossedProduct.lean) is gauge equivalent to the input dual cocycle.
 
-Constructing these multiplication constants and verifying the pairing for the bimodule representatives, the group-only formulation of Corollary 5.9 and the examples of §6 remain open.
+[Homogeneous generators](../../CatLib/FusionCategory/Pointed/BimoduleGenerators.lean) of invertible bimodules give nonzero products in every compatible degree. This uses the [free generator isomorphism](../../CatLib/TensorCategory/Module/BalancedProducts.lean) for relative tensor products. [Comparing the two bracketings](../../CatLib/FusionCategory/Pointed/FiberConstants.lean) constructs [the required multiplication constants](../../CatLib/FusionCategory/Pointed/DualGenerators.lean) for the bimodules above.
+
+Verifying the pairing for the bimodule representatives, the group-only formulation of Corollary 5.9 and the examples of §6 remain open.
