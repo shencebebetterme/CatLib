@@ -13,6 +13,7 @@ public import CatLib.Models.GradedVec.Twist.PointedCrossedModule
 public import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.BoundaryUniqueness
 public import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.Cokernel
 public import CatLib.TensorCategory.Center.TranslationRealization
+public import CatLib.TensorCategory.Center.InductionRealization
 
 /-! # The Picard crossed module of a braided tensor category
 
@@ -229,3 +230,13 @@ open CatLib PointedPicard
 #check CentralEnd.recover_action
 #check MoritaDualEquivalence.translation_of_comparison
 #check CentralEnd.realize_translation
+
+-- Realization in Theorem 4.3 and Corollary 4.6.
+#check FusionCenter.inverse_reverses
+#check FusionCenter.undo_exchange
+#check FusionCenter.forget_induced_positive
+#check FusionCenter.recognize_induction
+#check FusionCenter.exchange_action
+#check FusionCenter.recognize_square
+#check DualModuleCategory.realize_stabilizer
+#check DualModuleCategory.realize_boundary

@@ -12,6 +12,12 @@ Alexei Davydov and Dmitri Nikshych · [preprint](https://arxiv.org/abs/1202.0061
 
 Here invertibility is expressed by the equivalence with the module dual. This result does not build the two inverse relative products or prove uniqueness of the bimodule class.
 
+## Realizing the positive stabilizer
+
+[Theorem 4.3](https://arxiv.org/pdf/1202.0061v1#page=17), realization direction. For a braided finite tensor category over an algebraically closed field, [`DualModuleCategory.realize_stabilizer`](../../CatLib/TensorCategory/Center/InductionRealization.lean) constructs a finite exact indecomposable module for every linear braided symmetry of the center tensor-trivializable on the positive section. Both induction functors are equivalences. The right action is monoidally isomorphic to negative induction, and the normalized symmetry is the prescribed class.
+
+To handle tensor order, [UndoExchange](../../CatLib/FusionCategory/Center/UndoExchange.lean) solves $A E A ≅ H$ for the prescribed symmetry $H$ and the exchange $A$. It uses the inverse of $A$ twice, so no balancing twist is required. Apply the realization of Theorem 4.1 to $E$. [ExchangeInduction](../../CatLib/FusionCategory/Center/ExchangeInduction.lean) then restricts the comparison to the positive section and forgets the half-braidings to recover the right action. For factorizable categories, `realize_boundary` gives every braided autoequivalence class as the restriction of such a module symmetry, proving surjectivity in Corollary 4.6. Injectivity on module classes remains open in this generality.
+
 ## Restriction and conjugation
 
 [NegativeRestriction](../../CatLib/FusionCategory/Center/NegativeRestriction.lean) and [RestrictionHom](../../CatLib/FusionCategory/Center/RestrictionHom.lean) construct the homomorphism $Σ$ in (57) for linear braided monoidal categories. A symmetry that is tensor-trivializable on the positive section preserves the negative section because the two centralize one another. Its restriction is uniquely determined up to monoidal natural isomorphism. The kernel consists of the classes trivializable on both sections. Every element of the image is tensor-trivializable on the Müger center.

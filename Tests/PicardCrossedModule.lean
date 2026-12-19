@@ -11,6 +11,7 @@ import CatLib.Models.GradedVec.Twist.PointedCrossedModule
 import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.BoundaryUniqueness
 import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.Cokernel
 import CatLib.TensorCategory.Center.TranslationRealization
+import CatLib.TensorCategory.Center.InductionRealization
 
 /-! # Picard crossed modules -/
 
@@ -224,3 +225,13 @@ open CatLib PointedPicard
 #print axioms CentralEnd.recover_action
 #print axioms MoritaDualEquivalence.translation_of_comparison
 #print axioms CentralEnd.realize_translation
+
+-- Realization in Theorem 4.3 and Corollary 4.6.
+#print axioms FusionCenter.inverse_reverses
+#print axioms FusionCenter.undo_exchange
+#print axioms FusionCenter.forget_induced_positive
+#print axioms FusionCenter.recognize_induction
+#print axioms FusionCenter.exchange_action
+#print axioms FusionCenter.recognize_square
+#print axioms DualModuleCategory.realize_stabilizer
+#print axioms DualModuleCategory.realize_boundary
