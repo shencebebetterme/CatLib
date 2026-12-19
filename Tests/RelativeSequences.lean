@@ -10,6 +10,7 @@ import CatLib.TensorCategory.RelativeSequence.DualRatio
 import CatLib.TensorCategory.RelativeSequence.VectorCriterion
 import CatLib.TensorCategory.ScalarEquivalence
 import CatLib.TensorCategory.RelativeSequence.FunctorCriterion
+import CatLib.TensorCategory.RelativeSequence.ForwardComparison
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -141,3 +142,18 @@ open CatLib CatLib.RelativeSequence
 #print axioms RelativeSequence.pullback
 #print axioms pullbackIso
 #print axioms exact_iff_pullback
+
+-- Theorem 3.6. Forward comparison by right extension of scalar kernels.
+#print axioms FiniteVectorDual.probeMap_bijective
+#print axioms FiniteVectorDual.probes_colimits
+#print axioms FiniteVectorDual.dualYoneda_equivalence
+#print axioms BalancedBifunctor.forget_reflectsColimitsOfShape
+#print axioms BalancedBifunctor.finite_hom
+#print axioms leftAdjoint_of_opposite
+#print axioms vectorRestriction.probe_colimits
+#print axioms vectorRestriction.leftAdjoint
+#print axioms vectorRestriction.pure_quotient
+#print axioms vectorRestriction.finite_equivalence
+#print axioms RelativeSequence.forward
+#print axioms forwardAdjunction
+#print axioms exact_iff_forward
