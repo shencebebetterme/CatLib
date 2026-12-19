@@ -12,6 +12,7 @@ public import CatLib.TensorCategory.Factorization.InducedDual
 public import CatLib.FusionCategory.Deligne.FromFactorization
 public import CatLib.TensorCategory.Factorization.FusionFromFunctor
 public import CatLib.FusionCategory.Deligne.MarkedExtension
+public import CatLib.FusionCategory.Deligne.ForwardClasses
 
 /-! # Exact factorizations and extensions of fusion categories
 
@@ -117,3 +118,9 @@ open CatLib.ClosedSimpleClasses
 
 -- Retain the specified kernel module, including its action constraints.
 #check CatLib.ClosedSimpleClasses.ExactFactorization.marked_extension
+
+-- Fusion subcategories of a marked forward diagram.
+#check CatLib.FiniteFactorization.Exact.fusion_images
+#check CatLib.RelativeSequence.Extension.IsForward.fusion
+#check CatLib.RelativeSequence.Extension.alphaM
+#check CatLib.RelativeSequence.Extension.alpha_eq

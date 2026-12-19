@@ -37,6 +37,10 @@ Choose an algebra R presenting L. If j includes T in B, the category of right j(
 
 [ExFac](../../CatLib/TensorCategory/Factorization/Classes.lean) quotients by tensor equivalences intertwining both embeddings monoidally. Reversal of factor order induces an equivalence of these sets. The [extension classes](../../CatLib/TensorCategory/RelativeSequence/Classes.lean) keep the kernel identification fixed.
 
-Descent of the two constructions to equivalence classes remains open.
+**Theorem 5.1(1) on classes.** [alphaM](../../CatLib/TensorCategory/Factorization/ForwardClasses.lean) maps Ext(C,A,M) to ExFac(D,Q), with D a fixed model of the regular dual of C and Q a fixed model of the dual of A at M. Thus the first embedding in this order is Q. The [forward diagram](../../CatLib/TensorCategory/Factorization/ForwardDiagram.lean) specifies it by extension across the marked unit slice. The second embedding is restriction along F of the double-dual action after identifying D with the tensor opposite of C.
+
+[Existence](../../CatLib/TensorCategory/Factorization/ForwardExistence.lean) uses the marked restriction equivalence and compares the tensor products of the two embeddings with exterior pairs. [Comparison](../../CatLib/TensorCategory/Factorization/ForwardComparison.lean) intertwines both arrows monoidally under an equivalence of input extensions. The dual equivalence goes in the opposite direction. The theorem `alpha_eq` shows that every choice of forward diagram gives the same factorization class. The field is algebraically closed of arbitrary characteristic. The field and Hom spaces have universe v, with middle categories and the Deligne target in v+1.
+
+For Theorem 5.1(2) the construction on representatives is checked. Descent of β to equivalence classes remains open.
 
 Further scope includes quasi-Hopf and group scheme applications and the remaining corollaries of Section 5. Questions 3.4 and 3.12 are left open.

@@ -115,17 +115,16 @@ theorem tensor_of_evaluation (j : D ⥤ E) [j.Monoidal]
   let := Functor.Full.of_iso u.symm
   exact ⟨a,t,Functor.Full.of_comp_faithful j F⟩
 
-include b c in
-/-- The original right translations give the first embedding into the
-dual category. One simple m suffices to detect fullness and exactness. -/
-theorem translation_embedding [IsAlgClosed k] (e : IsExactModuleAction B N)
+omit [P.Monoidal] in
+/-- Detect a specified translation factor by its evaluation on a simple slice. -/
+theorem tensor_of_translation [IsAlgClosed k] (e : IsExactModuleAction B N)
     {m : M} [Simple m]
+    (j : D ⥤ E) [j.Monoidal]
     (u : P ⋙ ModuleFunctor.forget ⋙ (CategoryTheory.evaluation N N).obj ((slice T).obj m) ≅
-      Prod.sectL C m ⋙ T.tensor.obj) :
-    ∃ (j : D ⥤ E) (_ : j.Monoidal) (_ : j.Additive) (_ : IsTensorFunctor k j) (_ : j.Full),
-      ∀ X : D, Nonempty ((b.equiv.functor.obj (j.obj X)).unmop.obj ≅
-        P.obj (c.base.functor.obj X)) := by
-  let := c.monoidal
+      Prod.sectL C m ⋙ T.tensor.obj)
+    (z : j ⋙ b.equiv.functor ⋙ unmopFunctor _ ⋙ (rightExactModuleFunctor B N N k).ι ≅
+      c.base.functor ⋙ P) :
+    ∃ _ : j.Additive, IsTensorFunctor k j ∧ j.Full := by
   let := b.monoidal
   let := b.linear
   let := b.additive
@@ -144,6 +143,23 @@ theorem translation_embedding [IsAlgClosed k] (e : IsExactModuleAction B N)
   let : H.Linear k := (T.tensor.property.1 m).2
   let : PreservesFiniteColimits H := (T.tensor.property.1 m).1
   let := c.base_linear
+  let v : j ⋙ F ≅ c.base.functor ⋙ H :=
+    Functor.isoWhiskerRight z (ModuleFunctor.forget ⋙ (CategoryTheory.evaluation N N).obj w) ≪≫
+      Functor.isoWhiskerLeft c.base.functor u
+  exact tensor_of_evaluation (k := k) j F (c.base.functor ⋙ H) v
+
+include b c in
+/-- The original right translations give the first embedding into the
+dual category. One simple m suffices to detect fullness and exactness. -/
+theorem translation_embedding [IsAlgClosed k] (e : IsExactModuleAction B N)
+    {m : M} [Simple m]
+    (u : P ⋙ ModuleFunctor.forget ⋙ (CategoryTheory.evaluation N N).obj ((slice T).obj m) ≅
+      Prod.sectL C m ⋙ T.tensor.obj) :
+    ∃ (j : D ⥤ E) (_ : j.Monoidal) (_ : j.Additive) (_ : IsTensorFunctor k j) (_ : j.Full),
+      ∀ X : D, Nonempty ((b.equiv.functor.obj (j.obj X)).unmop.obj ≅
+        P.obj (c.base.functor.obj X)) := by
+  let := c.monoidal
+  let := b.monoidal
   let M' := ModuleFunctor.regularDualEquivalence k C
   let : M'.functor.Monoidal := inferInstanceAs (ModuleFunctor.regularDualEquivalence k C).functor.Monoidal
   let : M'.inverse.Monoidal := M'.inverseMonoidal
@@ -152,10 +168,7 @@ theorem translation_embedding [IsAlgClosed k] (e : IsExactModuleAction B N)
   let j := L ⋙ b.equiv.inverse
   let V := unmopFunctor _ ⋙ (rightExactModuleFunctor B N N k).ι
   let z := Functor.isoWhiskerRight (Functor.isoWhiskerLeft L b.equiv.counitIso) V
-  let v : j ⋙ F ≅ c.base.functor ⋙ H :=
-    Functor.isoWhiskerRight z (ModuleFunctor.forget ⋙ (CategoryTheory.evaluation N N).obj w) ≪≫
-      Functor.isoWhiskerLeft c.base.functor u
-  obtain ⟨add,tens,ff⟩ := tensor_of_evaluation (k := k) j F (c.base.functor ⋙ H) v
+  obtain ⟨add,tens,ff⟩ := tensor_of_translation c b P e j u z
   exact ⟨j,inferInstance,add,tens,ff,fun X => ⟨z.app X⟩⟩
 
 end CatLib.RelativeSequence

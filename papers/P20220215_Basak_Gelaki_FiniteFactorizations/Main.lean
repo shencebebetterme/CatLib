@@ -14,6 +14,7 @@ public import CatLib.TensorCategory.Factorization.Chevalley
 public import CatLib.TensorCategory.Factorization.FiniteFromFunctor
 public import CatLib.TensorCategory.Factorization.MarkedExtension
 public import CatLib.TensorCategory.Factorization.Classes
+public import CatLib.TensorCategory.Factorization.ForwardClasses
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -219,3 +220,19 @@ open CatLib
 #check CatLib.FiniteFactorization.Diagram.reverse
 #check CatLib.FiniteFactorization.Diagram.Equivalent.reverse
 #check CatLib.FiniteFactorization.reverseClasses
+
+-- Theorem 5.1(1) on marked extension classes.
+#check CatLib.RelativeSequence.tensor_of_translation
+#check CatLib.RelativeSequence.marked_product
+#check CatLib.RelativeSequence.marked_factors
+#check CatLib.RelativeSequence.Extension.IsForward
+#check CatLib.RelativeSequence.Extension.transitive
+#check CatLib.RelativeSequence.Extension.slice_equivalence
+#check CatLib.RelativeSequence.Extension.forward_model
+#check CatLib.RelativeSequence.Extension.exists_forward
+#check CatLib.RelativeSequence.Extension.IsForward.compare
+#check CatLib.RelativeSequence.Extension.equivalent_refl
+#check CatLib.RelativeSequence.Extension.alpha
+#check CatLib.RelativeSequence.Extension.alpha_eq
+#check CatLib.RelativeSequence.Extension.alphaM
+#check CatLib.ExtensionLift.compare_arrow

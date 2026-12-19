@@ -10,6 +10,7 @@ import CatLib.TensorCategory.Factorization.InducedDual
 import CatLib.FusionCategory.Deligne.FromFactorization
 import CatLib.TensorCategory.Factorization.FusionFromFunctor
 import CatLib.FusionCategory.Deligne.MarkedExtension
+import CatLib.FusionCategory.Deligne.ForwardClasses
 
 /-! # Exact factorization with no ambient braiding -/
 
@@ -117,3 +118,9 @@ example {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionC
 
 -- Retain the specified kernel module, including its action constraints.
 #print axioms CatLib.ClosedSimpleClasses.ExactFactorization.marked_extension
+
+-- Fusion subcategories of a marked forward diagram.
+#print axioms CatLib.FiniteFactorization.Exact.fusion_images
+#print axioms CatLib.RelativeSequence.Extension.IsForward.fusion
+#print axioms CatLib.RelativeSequence.Extension.alphaM
+#print axioms CatLib.RelativeSequence.Extension.alpha_eq
