@@ -7,6 +7,7 @@ import CatLib.FusionCategory.Grading.GeneratorIndex
 import CatLib.FusionCategory.Grading.CharacterCenter
 import CatLib.FusionRing.Grading.CenterKernel
 import CatLib.FusionCategory.Grading.ModularGenerator
+import CatLib.Models.Fibonacci.AdjointKernel
 
 /-! # Burnside–Brauer for a braided fusion category -/
 
@@ -83,3 +84,18 @@ example {X : C} [Simple X] (h : IsTensorGenerator X) :
 #print axioms FusionCenter.all_peripheral_iff_codegree
 #print axioms FusionCenter.all_peripheral_iff_invertible
 #print axioms FusionCenter.generator_peripheral_iff_invertible
+
+-- Proposition 6.7 and the necessity of pseudo-unitarity.
+#print axioms FusionCenter.Restriction.character_average_real
+#print axioms FusionCenter.Restriction.fp_average
+#print axioms FusionCenter.Restriction.character_square
+#print axioms FusionCenter.Restriction.row_multiplicity
+#print axioms FusionCenter.Restriction.row_codegree
+#print axioms FusionCenter.Restriction.row_unique
+#print axioms FusionCenter.Restriction.supported_descent
+#print axioms FusionCenter.Restriction.kernel_iff
+#print axioms FusionCenter.Restriction.perron_obstruction
+#print axioms FusionCenter.Restriction.identity_iff
+#print axioms Fibonacci.other_root
+#print axioms Fibonacci.non_pseudo_unitary
+#print axioms Fibonacci.adjoint_counterexample

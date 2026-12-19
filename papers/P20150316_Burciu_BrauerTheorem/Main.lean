@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Grading.GeneratorIndex
 public import CatLib.FusionCategory.Grading.CharacterCenter
 public import CatLib.FusionRing.Grading.CenterKernel
 public import CatLib.FusionCategory.Grading.ModularGenerator
+public import CatLib.Models.Fibonacci.AdjointKernel
 
 /-! # On an analogue of a Brauer theorem for fusion categories
 
@@ -75,3 +76,18 @@ open CatLib
 #check FusionCenter.all_peripheral_iff_codegree
 #check FusionCenter.all_peripheral_iff_invertible
 #check FusionCenter.generator_peripheral_iff_invertible
+
+-- Proposition 6.7 and the necessity of pseudo-unitarity.
+#check FusionCenter.Restriction.character_average_real
+#check FusionCenter.Restriction.fp_average
+#check FusionCenter.Restriction.character_square
+#check FusionCenter.Restriction.row_multiplicity
+#check FusionCenter.Restriction.row_codegree
+#check FusionCenter.Restriction.row_unique
+#check FusionCenter.Restriction.supported_descent
+#check FusionCenter.Restriction.kernel_iff
+#check FusionCenter.Restriction.perron_obstruction
+#check FusionCenter.Restriction.identity_iff
+#check Fibonacci.other_root
+#check Fibonacci.non_pseudo_unitary
+#check Fibonacci.adjoint_counterexample

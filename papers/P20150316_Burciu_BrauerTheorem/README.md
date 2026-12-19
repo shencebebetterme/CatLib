@@ -34,7 +34,16 @@ For Definition 4.5 the center consists of complex characters whose value on X ha
 
 For the geometric statements we assume that the ribbon dimensions equal the positive FP dimensions. Under this hypothesis the character kernel detects centralization, and a simple label generates exactly when its only simple centralizer is the unit. [Corollary 6.3 and (6.5)](../../CatLib/FusionCategory/Grading/ModularCharacterCenter.lean) identify the labels in the character center of a simple generator, or the intersection of all simple character centers, with the invertible labels. The positivity assumption matters for the argument in [§6](https://arxiv.org/pdf/1503.04601v1#page=14). Even with the unit as one input, (6.1) would force the ribbon dimensions to be the FP dimensions.
 
-The Hopf algebra examples and Proposition 6.7 remain outside this reader.
+## Proposition 6.7
+
+[Equation (6.8)](https://arxiv.org/pdf/1503.04601v1#page=15) holds for a spherical fusion category over ℂ **if and only if it is pseudo-unitary**. Here the kernel is defined using the Frobenius–Perron value. We specify the central label A of a character χ by χ ∘ F = s_A on Grothendieck rings, where F forgets the half-braiding. This formulation needs no surjectivity of F on rings.
+
+* [The square formula](../../CatLib/FusionCategory/Center/CharacterSquare.lean) computes the codegree of χ ∘ F as the square of the codegree of χ. It uses the induction adjunction and complex conjugation on duals.
+* [Unitarity of the normalized S-matrix](../../CatLib/FusionCategory/Center/CharacterVacuum.lean) and its fixed column of unit multiplicities imply that A occurs once in I(𝟙). The value of χ on the adjoint sum times the ribbon dimension of A equals the spherical global dimension. Conversely, each multiplicity-one row [descends uniquely](../../CatLib/FusionCategory/Center/CharacterDescent.lean) via the action on its line in I(𝟙).
+* [Under pseudo-unitarity](../../CatLib/FusionCategory/Center/CharacterKernel.lean) the norm of the ribbon dimension of A is its FP dimension, even for a signed spherical structure. An invertible A in I(𝟙) forgets to the unit. Applying this to the Perron character alone [forces pseudo-unitarity](../../CatLib/FusionCategory/Center/AdjointKernel.lean).
+* [The other Galois conjugate of Fibonacci](../../CatLib/Models/Fibonacci/OtherRoot.lean) is spherical and its intrinsic global dimension differs from its FP dimension. This gives a [counterexample](../../CatLib/Models/Fibonacci/AdjointKernel.lean) to (6.8) for every choice of spherical pivot on that category.
+
+The Hopf algebra applications in Section 5 remain outside this reader.
 
 ## Check
 
