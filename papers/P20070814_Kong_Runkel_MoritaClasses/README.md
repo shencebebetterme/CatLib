@@ -8,13 +8,19 @@ Liang Kong and Ingo Runkel · [arXiv:0708.1897v2](https://arxiv.org/abs/0708.189
 
 The proof needs no trace-pairing hypothesis. A simple algebra has an exact module category. Over a fusion category this gives semisimplicity, and the simple unit of the dual forces indecomposability.
 
+## Extension to finite tensor categories
+
+[FiniteFullCenter](../../CatLib/TensorCategory/Center/FiniteFullCenter.lean) proves the same criterion for simple algebra objects in **any finite tensor category over an algebraically closed field**. The theorem `FullCenter.finite_morita_iff_fullCenter` uses the canonical equalizer construction. The versions `finite_morita_iff` and `finite_morita_iff_underlying` work for arbitrary choices of full centers. The latter only asks for an isomorphism of the two algebras after forgetting their half-braidings.
+
+The proof identifies the full center with the adjoint algebra of the category of right modules using the [universal property of the induced algebra](../../CatLib/TensorCategory/Module/InducedUnitTransport.lean). Simplicity gives an exact indecomposable module. The [finite-length reconstruction argument](../P20180108_Shimizu_ModuleClassFunctions/README.md#application-to-reconstruction) recovers its equivalence class. As in the fusion case, the conclusion uses two actual bimodules and their relative tensor products.
+
 ## Comparison with the paper
 
 For a braided category we work in the Drinfeld center as the doubled category. The positive embedding represents the first copy. The canonical algebra $R$ is central induction of the unit. [InducedLeftCenter](../../CatLib/FusionCategory/Center/InducedLeftCenter.lean) constructs $(A ⊠ 1) ⊗ R$ with the inverse crossing of §2.3, then proves the universal full center is its positive left center. [MoritaLeftCenter](../../CatLib/FusionCategory/Center/MoritaLeftCenter.lean) gives the criterion for any two such left centers. The proof uses the universal property in §1. It does not compute the Frobenius idempotent (2.10) or the basis expansion of $R$ in (2.8).
 
 For Proposition 2.7(ii) the reader includes haploidity, étaleness and the Frobenius–Perron dimension formula. [HaploidRepresentative](../../CatLib/FusionCategory/Center/HaploidRepresentative.lean) gives a simple connected separable Morita representative as in Proposition 4.10(ii). The additional assertions about categorical dimensions, normalized Frobenius structures and the trace pairing are outside this proof.
 
-## How to recover the module category
+## Recovering the module category in the fusion case
 
 1. A central operation on right modules evaluates at each simple $m$ as an algebra map into the internal End $[m,m]$. These are the factors of Proposition 4.3 in the right-module convention.
 2. [FullCenterJoint](../../CatLib/FusionCategory/Center/FullCenterJoint.lean) proves joint injectivity. The common kernel is stable under the half-braiding and acts trivially on every module. The universal property then forces it to vanish.

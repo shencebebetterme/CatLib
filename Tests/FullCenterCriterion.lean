@@ -6,6 +6,7 @@ Created: 2026-12-18 04:58:55 +08:00
 module
 
 import CatLib.FusionCategory.Center.MoritaLeftCenter
+import CatLib.TensorCategory.Center.FiniteFullCenter
 
 /-! # Morita classes of algebras in modular tensor categories
 
@@ -68,3 +69,12 @@ open CatLib FusionCenter
 #print axioms FullCenter.reconstruct
 #print axioms FullCenter.moduleEquivalence_of_underlyingIso
 #print axioms FullCenter.morita_of_underlyingIso
+
+-- Extension of the full center criterion to finite tensor categories.
+#print axioms FullCenter.adjointAlgebra_iso
+#print axioms FullCenter.indecomposable_of_simple
+#print axioms FullCenter.finite_morita_of_underlyingIso
+#print axioms FullCenter.finite_morita_iff
+#print axioms FullCenter.finite_morita_iff_underlying
+#print axioms FullCenter.ofFinite
+#print axioms FullCenter.finite_morita_iff_fullCenter
