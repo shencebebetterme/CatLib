@@ -2,7 +2,7 @@
 
 Siu-Hung Ng, Yilong Wang and Qing Zhang · [arXiv v3](https://arxiv.org/abs/2007.01366v3) · [Reader](Main.lean) · [Axiom checks](../../Tests/TransitiveModular.lean)
 
-The central statement is [`Transitive.classification`](../../CatLib/Modular/Transitive/Classification.lean). For a modular ribbon structure on a complex braided fusion category, it characterizes transitivity by a family of pairwise centralizing prime fusion subcategories generating the category. The factors have distinct prime twist orders greater than three. Each carries the even rank-one fusion table and the corresponding Hopf links and twists for a primitive additive character.
+The central statement is [`Transitive.ribbon_classification`](../../CatLib/Modular/Transitive/RibbonClassification.lean) for categories with small morphism spaces. For a modular ribbon structure on a complex braided fusion category, it characterizes transitivity by a family of pairwise centralizing prime fusion subcategories generating the category. The factors have distinct prime twist orders greater than three. Each factor is ribbon equivalent to a Galois conjugate of the even SU(2) category at level two less than its twist order. The [modular-data version](../../CatLib/Modular/Transitive/Classification.lean) also applies in larger morphism universes.
 
 ## Checked results
 
@@ -30,6 +30,8 @@ The central statement is [`Transitive.classification`](../../CatLib/Modular/Tran
 
 [Tadpole recognition](../../CatLib/Models/SlTwo/TadpoleRecognition.lean) proves the categorical step for the even fusion graph at odd level, over algebraically closed fields of characteristic zero with small morphism spaces. Two categories with this labelled graph and matching simple dimensions and twists admit a label-preserving linear braided equivalence respecting the twists on all objects. The proof unfolds the [graph](../../CatLib/Models/SlTwo/Tadpole.lean) to a path. The [ribbon trace](../../CatLib/Models/SlTwo/TadpoleTrace.lean) fixes the ratios of the coefficients of opposite edges. This lets us [match dualities](../../CatLib/Models/SlTwo/TadpoleDuality.lean). The trace and square of the [self-crossing](../../CatLib/Models/SlTwo/TadpoleSpectrum.lean) resolve both eigenvalue signs.
 
+[Cyclotomic normalization](../../CatLib/Modular/Transitive/AlcovePhase.lean) matches both [even SU(2) labels](../../CatLib/Modular/Transitive/EvenModel.lean) and the twist convention with a single automorphism of ℂ over ℚ. [Recognition](../../CatLib/Modular/Transitive/Recognition.lean) yields Theorem 6.4’s equivalence. For the reverse implication in 6.5, [Perron independence](../../CatLib/Modular/Transitive/EvenPerron.lean) follows from the distinct conjugates of the dimension of the weight-two object. This part uses only the fusion ring.
+
 ## Remaining scope
 
-The application of the recognition theorem to the Galois conjugates of the even SU(2) model still needs a comparison of the labelled data. The enumeration of equivalence classes and the super-modular results of §7 remain open here.
+The enumeration of equivalence classes and the super-modular results of §7 remain open here.

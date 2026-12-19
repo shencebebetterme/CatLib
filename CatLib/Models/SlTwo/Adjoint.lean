@@ -117,7 +117,7 @@ abbrev EvenPart := (adjoint k).Category
 instance evenFusion : FusionCategory ℂ (EvenPart k) := (adjoint k).fusionCategory
 
 instance evenBraiding : BraidedCategory (EvenPart k) :=
-  BraidedCategory.ofFullyFaithful (adjoint k).property.ι
+  (adjoint k).property.fullBraidedSubcategory
 
 def evenLabels : Fin (k / 2 + 1) ≃ SimpleClass (EvenPart k) := by
   let f : Fin (k / 2 + 1) → {i // (adjoint k).mem i} :=

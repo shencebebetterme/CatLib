@@ -8,12 +8,13 @@ module
 public import CatLib.Modular.Transitive.Classification
 public import CatLib.FusionCategory.FusionChannels.GeneratorRecognition
 public import CatLib.Models.SlTwo.TadpoleRecognition
+public import CatLib.Modular.Transitive.RibbonClassification
 
 /-! # Modular categories with transitive Galois actions
 
 Siu-Hung Ng, Yilong Wang and Qing Zhang, arXiv:2007.01366v3.
-Section 6 reaches the prime fusion rules and complete modular data.
-A recognition criterion reduces the braided structure to a single translation.
+Section 6 includes a ribbon classification with the actual even SU(2) models
+for categories with small morphism spaces.
 -/
 
 open CatLib CatLib.Transitive
@@ -136,3 +137,19 @@ open CatLib CatLib.Transitive
 #check SlTwo.Tadpole.Alcove.eigen_eq
 #check SlTwo.Tadpole.Alcove.braided
 #check SlTwo.Tadpole.Alcove.ribbon
+
+-- Theorems 6.4 and 6.5 with the concrete even SU(2) category.
+#check phase_conjugate
+#check phase_dimension
+#check phase_twist
+#check even_independent
+#check even_dim
+#check even_twist
+#check SlTwo.Tadpole.Alcove.conjugate
+#check EvenModel
+#check EvenData.ribbon
+#check Action.ribbon_prime
+#check EvenModel.action
+#check prime_iff
+#check factor_iff
+#check ribbon_classification
