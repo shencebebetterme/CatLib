@@ -5,6 +5,7 @@ Created: 2026-12-18 01:23:29 +08:00
 -/
 import CatLib.FusionCategory.Pointed.MoritaCriterion
 import CatLib.FusionCategory.Pointed.ConjugateAlgebra
+import CatLib.GroupTheory.Naidu.FiberProduct
 
 /-! # Categorical Morita equivalence for group-theoretical categories
 
@@ -50,3 +51,34 @@ open CatLib CatLib.TwistedGradedVec CatLib.TwistedGradedVec.SubgroupDatum
 -- Theorem 5.8 and the criterion for braided equivalence of the centers.
 #print axioms morita_iff_dual_group
 #print axioms centers_iff_dual_group
+
+-- Section 4 in coset coordinates.
+#print axioms Naidu.Section.κ
+#print axioms Naidu.Section.factor
+#print axioms Naidu.Data
+#print axioms Naidu.Data.rescale
+#print axioms Naidu.Data.normalized_rep
+#print axioms Naidu.Data.scalar_gauge
+#print axioms Naidu.Data.scalar_cocycle
+#print axioms Naidu.Data.eta_relation
+#print axioms Naidu.Data.tildeν_cocycle
+#print axioms Naidu.Data.tildeν_product
+#print axioms Naidu.Data.ν
+#print axioms Naidu.Data.ρ
+#print axioms Naidu.Data.zeta_formula
+#print axioms Naidu.Data.factor_cocycle
+#print axioms Naidu.Data.rho_mul
+#print axioms Naidu.Data.varpi_eq
+#print axioms Naidu.Data.varpi_gauge
+#print axioms Naidu.Data.varpi_cocycle
+#print axioms Naidu.Data.pairing
+#print axioms Naidu.Data.coordinates
+#print axioms Naidu.Data.coordinates_mul
+#print axioms Naidu.Biset.data
+#print axioms Naidu.prism_law
+#print axioms Naidu.Section.correction_law
+#print axioms Naidu.Fiber.gauge
+#print axioms Naidu.Fiber.transport
+#print axioms Naidu.Fiber.data
+#print axioms Naidu.Fiber.pairing
+#print axioms Naidu.Fiber.subgroup

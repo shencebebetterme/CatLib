@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Pointed.MoritaCriterion
 public import CatLib.FusionCategory.Pointed.ConjugateAlgebra
+public import CatLib.GroupTheory.Naidu.FiberProduct
 
 /-! # Categorical Morita equivalence for group-theoretical categories
 
@@ -52,3 +53,34 @@ open CatLib CatLib.TwistedGradedVec CatLib.TwistedGradedVec.SubgroupDatum
 -- Theorem 5.8 and the criterion for braided equivalence of the centers.
 #check morita_iff_dual_group
 #check centers_iff_dual_group
+
+-- Section 4 in coset coordinates.
+#check Naidu.Section.κ
+#check Naidu.Section.factor
+#check Naidu.Data
+#check Naidu.Data.rescale
+#check Naidu.Data.normalized_rep
+#check Naidu.Data.scalar_gauge
+#check Naidu.Data.scalar_cocycle
+#check Naidu.Data.eta_relation
+#check Naidu.Data.tildeν_cocycle
+#check Naidu.Data.tildeν_product
+#check Naidu.Data.ν
+#check Naidu.Data.ρ
+#check Naidu.Data.zeta_formula
+#check Naidu.Data.factor_cocycle
+#check Naidu.Data.rho_mul
+#check Naidu.Data.varpi_eq
+#check Naidu.Data.varpi_gauge
+#check Naidu.Data.varpi_cocycle
+#check Naidu.Data.pairing
+#check Naidu.Data.coordinates
+#check Naidu.Data.coordinates_mul
+#check Naidu.Biset.data
+#check Naidu.prism_law
+#check Naidu.Section.correction_law
+#check Naidu.Fiber.gauge
+#check Naidu.Fiber.transport
+#check Naidu.Fiber.data
+#check Naidu.Fiber.pairing
+#check Naidu.Fiber.subgroup

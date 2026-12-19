@@ -20,4 +20,10 @@ This uses [the character count](../../CatLib/GroupTheory/CharacterCount.lean) an
 * Theorem 4.9. A [general construction for categorified group rings](../../CatLib/FusionCategory/Pointed/GroupRingAssociator.lean) extracts the associator as the scalar ratio between the two maps from the simple of degree abc to the triple tensor product. It proves the cocycle equation and gives a tensor equivalence preserving the prescribed labels.
 * [Theorem 5.8](../../CatLib/FusionCategory/Pointed/MoritaCriterion.lean) tests whether some admissible subgroup datum yields a group isomorphic to the second group with matching third cohomology class. The same test detects braided equivalence of the twisted doubles.
 
-These proofs use bimodule representatives and their multiplication maps. Comparing these choices explicitly with Naidu’s coset cochains in (21) and (24), the group-only formulation of Corollary 5.9 and the examples of §6 remain open.
+## Coset coordinates in §4
+
+[Transport from the fiber product](../../CatLib/GroupTheory/Naidu/FiberProduct.lean) converts multiplication constants over the common quotient into the coset cochain μ and the scalar maps of the dual action. The restriction to the stabilizer is the inverse of the multiplication cochain, in accordance with the two coboundary conventions. The [change of representatives](../../CatLib/GroupTheory/Naidu/Transport.lean) includes the correction from the original associator.
+
+[Scalar functors](../../CatLib/GroupTheory/Naidu/ScalarFunctors.lean) give the cocycle on the quotient. When the commutator pairing identifies the kernel of the dual projection with the characters of H, [the coordinates](../../CatLib/GroupTheory/Naidu/Labels.lean) are bijective with multiplication (21). [The associator (24)](../../CatLib/GroupTheory/Naidu/CrossedProduct.lean) is gauge equivalent to the input dual cocycle.
+
+Constructing these multiplication constants and verifying the pairing for the bimodule representatives, the group-only formulation of Corollary 5.9 and the examples of §6 remain open.
