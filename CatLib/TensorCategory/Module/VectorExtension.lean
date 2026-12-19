@@ -21,11 +21,6 @@ variable {k : Type l} [Field k] {A M N P : Type*}
     [MonoidalCategory A] [MonoidalRightAction A M] [MonoidalLeftAction A N]
     [Abelian M] [Linear k M] [Abelian N] [Linear k N] [Abelian P] [Linear k P]
 set_option backward.isDefEq.respectTransparency false
-theorem finiteValues_of_epi (F : RightExactLinearFunctor k P (ModuleCat.{v} k))
-    {p : P} {V : ModuleCat.{v} k} [Module.Finite k V] (g : V ⟶ F.obj.obj p)
-    [Epi g] : Module.Finite k (F.obj.obj p) :=
-  Module.Finite.of_surjective g.hom ((ModuleCat.epi_iff_surjective g).mp inferInstance)
-
 variable (T : RightExactBalancedFunctor A M N P k)
 
 /-- Finite values on the pairing extend to finite values everywhere

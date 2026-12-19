@@ -8,6 +8,7 @@ module
 public import CatLib.TensorCategory.RelativeSequence
 public import CatLib.TensorCategory.RelativeSequence.DualRatio
 public import CatLib.TensorCategory.RelativeSequence.VectorCriterion
+public import CatLib.TensorCategory.ScalarEquivalence
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -108,3 +109,15 @@ open CatLib CatLib.RelativeSequence
 #check VectorTest
 #check closed_of_vector
 #check exact_iff_vector
+
+-- Scalar duality for a rigid finite abelian category.
+#check FiniteVectorDual.probe_exact
+#check FiniteVectorDual.represent_dual
+#check FiniteVectorDual.represent
+#check FiniteVectorDual.scalar_ext
+#check FiniteVectorDual.scalar_bijective
+#check FiniteVectorDual.scalarIso
+#check FiniteVectorDual.scalar_exists
+#check FiniteVectorDual.scalar_equivalence
+#check FiniteVectorDual.scalar_family
+#check FiniteVectorDual.scalar_reflects

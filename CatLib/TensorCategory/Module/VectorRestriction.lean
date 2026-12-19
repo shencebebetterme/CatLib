@@ -7,6 +7,7 @@ module
 
 public import CatLib.TensorCategory.Module.RelativeSeparator
 public import CatLib.CategoryTheory.Abelian.DeligneHomTensor
+public import CatLib.CategoryTheory.Abelian.FiniteVectorDual
 
 /-! # Finite vector space valued balanced restriction -/
 
@@ -22,21 +23,12 @@ variable {k : Type l} [Field k] {A M N P : Type*}
     [MonoidalCategory A] [MonoidalRightAction A M] [MonoidalLeftAction A N]
     [Abelian M] [Linear k M] [Abelian N] [Linear k N] [Abelian P] [Linear k P]
 set_option backward.isDefEq.respectTransparency false
-/-- Finite-dimensional values distinguish the dual of a finite abelian
-category from its ind-completion. -/
-def finiteValues (k : Type l) [Field k] (P : Type*) [Category.{v} P] [Abelian P] [Linear k P] :
-    ObjectProperty (RightExactLinearFunctor k P (ModuleCat.{v} k)) :=
-  fun F => ∀ p, Module.Finite k (F.obj.obj p)
-
 def finiteBalancedValues (k : Type l) [Field k] (A M N : Type*) [Category* A]
     [Category.{v} M] [Category.{v} N] [MonoidalCategory A]
     [MonoidalRightAction A M] [MonoidalLeftAction A N]
     [Abelian M] [Linear k M] [Abelian N] [Linear k N] :
     ObjectProperty (RightExactBalancedFunctor A M N (ModuleCat.{v} k) k) :=
   fun F => ∀ m n, Module.Finite k (F.obj.toFunctor.obj (m,n))
-
-abbrev FiniteVectorDual (k : Type l) [Field k] (P : Type*) [Category.{v} P] [Abelian P] [Linear k P] :=
-  (finiteValues k P).FullSubcategory
 
 variable (T : RightExactBalancedFunctor A M N P k)
 

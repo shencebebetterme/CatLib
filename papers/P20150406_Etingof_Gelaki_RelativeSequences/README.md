@@ -25,6 +25,8 @@ Work over an algebraically closed field with finite tensor categories A, B, C an
 
 For the converse, faithfulness on [finite probes](../../CatLib/TensorCategory/Module/FiniteProbes.lean) gives transitivity. [Projective Hom spaces](../../CatLib/TensorCategory/Module/VectorContraction.lean) recover the contraction formula when the first variable is projective. Applying it to an epimorphism from a projective onto a slice internal Hom [exhibits that internal Hom as a quotient](../../CatLib/TensorCategory/RelativeSequence/VectorRecognition.lean) of an object in the image of i. This proves the kernel condition and normality.
 
+For a finite rigid linear abelian category D with field and Hom spaces in the same universe, [scalar duality](../../CatLib/TensorCategory/ScalarEquivalence.lean) identifies D with its finite vector dual. The pairing sends (b,X) to Hom(b ⊗ X,𝟙)⁎. [Representability](../../CatLib/CategoryTheory/Abelian/DualRepresentable.lean) uses a projective generator and finite-dimensional biduality. [Evaluation at a right dual](../../CatLib/TensorCategory/ScalarPairing.lean) recovers the morphisms.
+
 ## What the duality theorem takes as input
 
 Choose tensor models D ≃ C*ₗ, E ≃ B*ₗ⊠ₘ and Q ≃ A*ₘ, with L acted on by evaluation. Use the candidate dual diagram j : D → E acting on U = Q ⊠ L. Supply the action of B on L ⊠ M and its base-change comparisons, the dual action and its restriction and right translations. Two identifications express how the arrows are obtained.
