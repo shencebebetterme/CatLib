@@ -6,6 +6,7 @@ Created: 2026-12-18 15:13:34 +08:00
 module
 
 public import CatLib.TensorCategory.ExactSequence.Central.Kleisli
+public import CatLib.TensorCategory.ExactSequence.Central.MonoidalKleisli
 
 /-! # Projection formulas and induced functors on centers of monoidal categories
 
@@ -52,3 +53,33 @@ open CatLib
 #check KleisliComparison.projection
 #check KleisliComparison.equivalence
 #check KleisliComparison.centers
+
+-- Theorem C, starting with an abstract monoidal monad.
+#check IsMonoidalMonad
+#check MonoidalKleisli.unit_monoidal
+#check MonoidalKleisli.mul_monoidal
+#check MonoidalKleisli.times
+#check MonoidalKleisli.times_comp
+#check MonoidalKleisli.pure_times
+#check MonoidalKleisli.times_assoc
+#check MonoidalKleisli.monoidal
+#check MonoidalKleisli.free
+#check MonoidalKleisli.forget
+#check MonoidalKleisli.adjunction
+#check MonoidalKleisli.forget_one
+#check MonoidalKleisli.forget_tensor
+#check MonoidalKleisli.recovery
+#check MonoidalKleisli.multiplication
+#check MonoidalKleisli.ofAdjunction
+#check MonoidalKleisli.transpose_tensor
+#check MonoidalKleisli.tensor_square
+#check MonoidalKleisli.strongComparison
+#check MonoidalKleisli.free_square
+#check MonoidalKleisli.forget_square
+#check MonoidalKleisli.factor
+#check MonoidalKleisli.uniqueIso
+#check MonoidalKleisli.uniqueIso_eq
+#check MonoidalKleisli.unique_monoidal
+#check MonoidalKleisli.left_projection
+#check MonoidalKleisli.right_projection
+#check MonoidalKleisli.projection

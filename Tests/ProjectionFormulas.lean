@@ -6,6 +6,7 @@ Created: 2026-12-18 15:13:35 +08:00
 module
 
 import CatLib.TensorCategory.ExactSequence.Central.Kleisli
+import CatLib.TensorCategory.ExactSequence.Central.MonoidalKleisli
 
 /-! # Projection formulas and induced functors on centers of monoidal categories
 
@@ -52,3 +53,33 @@ open CatLib
 #print axioms KleisliComparison.projection
 #print axioms KleisliComparison.equivalence
 #print axioms KleisliComparison.centers
+
+-- Theorem C, starting with an abstract monoidal monad.
+#print axioms IsMonoidalMonad
+#print axioms MonoidalKleisli.unit_monoidal
+#print axioms MonoidalKleisli.mul_monoidal
+#print axioms MonoidalKleisli.times
+#print axioms MonoidalKleisli.times_comp
+#print axioms MonoidalKleisli.pure_times
+#print axioms MonoidalKleisli.times_assoc
+#print axioms MonoidalKleisli.monoidal
+#print axioms MonoidalKleisli.free
+#print axioms MonoidalKleisli.forget
+#print axioms MonoidalKleisli.adjunction
+#print axioms MonoidalKleisli.forget_one
+#print axioms MonoidalKleisli.forget_tensor
+#print axioms MonoidalKleisli.recovery
+#print axioms MonoidalKleisli.multiplication
+#print axioms MonoidalKleisli.ofAdjunction
+#print axioms MonoidalKleisli.transpose_tensor
+#print axioms MonoidalKleisli.tensor_square
+#print axioms MonoidalKleisli.strongComparison
+#print axioms MonoidalKleisli.free_square
+#print axioms MonoidalKleisli.forget_square
+#print axioms MonoidalKleisli.factor
+#print axioms MonoidalKleisli.uniqueIso
+#print axioms MonoidalKleisli.uniqueIso_eq
+#print axioms MonoidalKleisli.unique_monoidal
+#print axioms MonoidalKleisli.left_projection
+#print axioms MonoidalKleisli.right_projection
+#print axioms MonoidalKleisli.projection
