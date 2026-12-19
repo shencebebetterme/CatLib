@@ -43,7 +43,9 @@ open ExteriorRight
 include a in
 /-- Dualize while retaining the specified module actions. The choices of
 the endpoint tensor models are independent of the middle category. -/
-theorem dual_of_quotient [i.Full] (m0 : ∃ m : M, ¬ IsZero m) (l0 : ∃ l : L, ¬ IsZero l)
+theorem dual_on [i.Full]
+    {U : Type (v+1)} [Category.{v} U] [Abelian U] [Linear k U] [FiniteAbelianCategory k U]
+    (S : DeligneTensorProduct.{v,v+1} k Q L U) (m0 : ∃ m : M, ¬ IsZero m) (l0 : ∃ l : L, ¬ IsZero l)
     (ex : IsExactModuleAction A M) (ind : IsIndecomposableModuleCategory k A M)
     (el : IsExactModuleAction C L) (il : IsIndecomposableModuleCategory k C L)
     (h : IsExact i T) (q : HasQuotient T i) :
@@ -53,8 +55,6 @@ theorem dual_of_quotient [i.Full] (m0 : ∃ m : M, ¬ IsZero m) (l0 : ∃ l : L,
       (V : DeligneTensorProduct.{v,v+1} k L M W)
       (E : Type (max b (v+1))) (_ : Category.{v} E) (_ : FiniteTensorCategory k E)
       (b : DualModel k B W E)
-      (U : Type (v+1)) (_ : Category.{v} U) (_ : Abelian U) (_ : Linear k U)
-      (_ : FiniteAbelianCategory k U) (S : DeligneTensorProduct.{v,v+1} k Q L U)
       (_ : MonoidalLeftAction E U) (_ : LinearModuleCategory E U k)
       (j : D ⥤ E) (_ : j.Monoidal) (_ : j.Additive) (_ : IsTensorFunctor k j) (_ : j.Full),
       TransitiveAction B W ∧ BaseChange B T V ∧ RestrictionModel i V S b.equiv ∧
@@ -80,7 +80,6 @@ theorem dual_of_quotient [i.Full] (m0 : ∃ m : M, ¬ IsZero m) (l0 : ∃ l : L,
     obtain ⟨t,_,_⟩ := (LocallyFinite.finite_length (k := k) y).exists_epi_simple hy
     exact ⟨(V.exteriorSimpleEquiv (s,t)).rep,Simple.not_isZero _⟩
   obtain ⟨E,_,_,b,_⟩ := DualModel.exists_evaluation (ModuleWeight.exact k tw) (tw.indecomposable k) nw
-  obtain ⟨U,_,_,_,_,⟨S⟩⟩ := exists_finiteAbelianDeligne.{v,v+1} k Q L
   let := c.monoidal
   let := c.evalAction
   let := b.monoidal
@@ -88,7 +87,32 @@ theorem dual_of_quotient [i.Full] (m0 : ∃ m : M, ¬ IsZero m) (l0 : ∃ l : L,
   obtain ⟨act,le,j,jm,ja,jt,jf,_,_,res,tr,⟨sl⟩,ed,id',ext,hd⟩ :=
     marked_duality i T V S c m0 l0 el il F j0 ex ind h a b
   exact ⟨W,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,V,
-    E,inferInstance,inferInstance,b,U,inferInstance,inferInstance,inferInstance,inferInstance,
-    S,act,le,j,jm,ja,jt,jf,tw,change,res,ed,id',ext,hd,hasQuotient S j tr hd sl⟩
+    E,inferInstance,inferInstance,b,
+    act,le,j,jm,ja,jt,jf,tw,change,res,ed,id',ext,hd,hasQuotient S j tr hd sl⟩
+
+include a in
+/-- Dualize while retaining the specified module actions. The choices of
+the endpoint tensor models are independent of the middle category. -/
+theorem dual_of_quotient [i.Full] (m0 : ∃ m : M, ¬ IsZero m) (l0 : ∃ l : L, ¬ IsZero l)
+    (ex : IsExactModuleAction A M) (ind : IsIndecomposableModuleCategory k A M)
+    (el : IsExactModuleAction C L) (il : IsIndecomposableModuleCategory k C L)
+    (h : IsExact i T) (q : HasQuotient T i) :
+    letI := c.evalAction
+    ∃ (W : Type (v+1)) (_ : Category.{v} W) (_ : Abelian W) (_ : Linear k W)
+      (_ : FiniteAbelianCategory k W) (_ : MonoidalLeftAction B W) (_ : LinearModuleCategory B W k)
+      (V : DeligneTensorProduct.{v,v+1} k L M W)
+      (E : Type (max b (v+1))) (_ : Category.{v} E) (_ : FiniteTensorCategory k E)
+      (b : DualModel k B W E)
+      (U : Type (v+1)) (_ : Category.{v} U) (_ : Abelian U) (_ : Linear k U)
+      (_ : FiniteAbelianCategory k U) (S : DeligneTensorProduct.{v,v+1} k Q L U)
+      (_ : MonoidalLeftAction E U) (_ : LinearModuleCategory E U k)
+      (j : D ⥤ E) (_ : j.Monoidal) (_ : j.Additive) (_ : IsTensorFunctor k j) (_ : j.Full),
+      TransitiveAction B W ∧ BaseChange B T V ∧ RestrictionModel i V S b.equiv ∧
+      IsExactModuleAction D L ∧ IsIndecomposableModuleCategory k D L ∧
+      Extends j S ∧ IsExact j S ∧ HasQuotient S j := by
+  obtain ⟨U,_,_,_,_,⟨S⟩⟩ := exists_finiteAbelianDeligne.{v,v+1} k Q L
+  obtain ⟨W,_,_,_,_,_,_,V,E,_,_,b,t⟩ := dual_on i T a c S m0 l0 ex ind el il h q
+  exact ⟨W,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,V,
+    E,inferInstance,inferInstance,b,U,inferInstance,inferInstance,inferInstance,inferInstance,S,t⟩
 
 end CatLib.RelativeSequence

@@ -34,16 +34,6 @@ variable {k : Type v} [Field k] {Q E L : Type*} {W : Type (v+1)}
     (P : Q ⥤ ModuleFunctor E W W) [P.Monoidal]
     (p : translationFamily P (slice T) ≅ T.tensor.obj)
 
-variable (k) in
-/-- A rigid family of equivariant translations takes values in the
-right exact linear endofunctors. -/
-def liftTranslations : Q ⥤ RightExactModuleFunctor E W W k := by
-  letI := actionOfMonoidalFunctorToEndofunctorMop (reversedFunctor (P ⋙ ModuleFunctor.forget))
-  exact (rightExactModuleFunctor E W W k).lift P fun X =>
-    ⟨(actionLeft_exact (M := W) (mop X)).2,ModuleFunctor.linearOfAction k (P.obj X)⟩
-
-instance liftTranslations_monoidal : (liftTranslations k P).Monoidal := monoidalLift _ _ _
-
 local notation "G" => reversedFunctor (liftTranslations k P)
 local notation "A" => RestrictAction.action (G) W
 

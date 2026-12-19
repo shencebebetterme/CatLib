@@ -35,6 +35,8 @@ Choose an algebra R presenting L. If j includes T in B, the category of right j(
 
 [marked_extension](../../CatLib/TensorCategory/Factorization/MarkedExtension.lean) retains the full module constraints. Start with the [regular quotient](../../CatLib/TensorCategory/Factorization/RegularFunctor.lean) and apply [general duality](../../CatLib/TensorCategory/RelativeSequence/MarkedDuality.lean). The endpoint dual models can be fixed in advance. The exact quotient now comes with a unit slice linear for the prescribed dual action on L. This version takes L in the object universe one level above the morphisms.
 
+[ExFac](../../CatLib/TensorCategory/Factorization/Classes.lean) quotients by tensor equivalences intertwining both embeddings monoidally. Reversal of factor order induces an equivalence of these sets. The [extension classes](../../CatLib/TensorCategory/RelativeSequence/Classes.lean) keep the kernel identification fixed.
+
 Descent of the two constructions to equivalence classes remains open.
 
 Further scope includes quasi-Hopf and group scheme applications and the remaining corollaries of Section 5. Questions 3.4 and 3.12 are left open.

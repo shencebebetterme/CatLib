@@ -13,6 +13,7 @@ public import CatLib.TensorCategory.Factorization.FromFactorization
 public import CatLib.TensorCategory.Factorization.Chevalley
 public import CatLib.TensorCategory.Factorization.FiniteFromFunctor
 public import CatLib.TensorCategory.Factorization.MarkedExtension
+public import CatLib.TensorCategory.Factorization.Classes
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -210,3 +211,11 @@ open CatLib
 #check CatLib.FiniteFactorization.Exact.jointTranslations
 #check CatLib.FiniteFactorization.Exact.regular_quotient
 #check CatLib.FiniteFactorization.Exact.marked_extension
+
+-- Reversal on classes of factorizations.
+#check CatLib.FiniteFactorization.Diagram.mk
+#check CatLib.FiniteFactorization.Diagram.Equivalent
+#check CatLib.FiniteFactorization.ExFac
+#check CatLib.FiniteFactorization.Diagram.reverse
+#check CatLib.FiniteFactorization.Diagram.Equivalent.reverse
+#check CatLib.FiniteFactorization.reverseClasses

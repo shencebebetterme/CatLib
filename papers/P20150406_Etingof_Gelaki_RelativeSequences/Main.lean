@@ -32,6 +32,8 @@ public import CatLib.TensorCategory.RelativeSequence.GeneralBaseChange
 public import CatLib.TensorCategory.RelativeSequence.InducedEmbedding
 public import CatLib.TensorCategory.RelativeSequence.DualExistence
 public import CatLib.TensorCategory.RelativeSequence.MarkedDuality
+public import CatLib.TensorCategory.RelativeSequence.Representatives
+public import CatLib.TensorCategory.Module.DualTriangle
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -586,8 +588,6 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RelativeSequence.JointTranslations.weak
 #check CatLib.RelativeSequence.JointTranslations.along
 #check CatLib.RelativeSequence.translationFamilyIso
-#check CatLib.RelativeSequence.ExteriorRight.liftTranslations
-#check CatLib.RelativeSequence.ExteriorRight.liftTranslations_monoidal
 #check CatLib.RelativeSequence.ExteriorRight.translationComparison
 #check CatLib.RelativeSequence.ExteriorRight.fromTranslations
 #check CatLib.RelativeSequence.ExteriorRight.fromTranslations_monoidal
@@ -603,3 +603,26 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RelativeSequence.dual_slice_joint
 #check CatLib.RelativeSequence.marked_duality
 #check CatLib.RelativeSequence.ExteriorRight.rightComparisonOfAction
+
+-- Extension classes and the comparison of dual restrictions.
+#check CatLib.RelativeSequence.Extension.mk
+#check CatLib.RelativeSequence.Extension.constraint
+#check CatLib.RelativeSequence.Extension.Equivalent
+#check CatLib.RelativeSequence.ExtensionClasses
+#check CatLib.RelativeSequence.representative
+#check CatLib.RelativeSequence.Extension.hasQuotient
+#check CatLib.IdentityLineator.Comparison.symm
+#check CatLib.IdentityLineator.Comparison.symm_iso
+#check CatLib.IdentityLineator.cancel
+#check CatLib.IdentityLineator.comparisonEquivalence
+#check CatLib.IdentityLineator.mapExact_equivalence
+#check CatLib.RestrictAction.triangle_unit
+#check CatLib.RestrictAction.triangle_tensor
+#check CatLib.RestrictAction.triangle
+#check CatLib.RestrictAction.triangleDual
+#check CatLib.RestrictAction.triangleDual_monoidal
+#check CatLib.RestrictAction.triangleDual_equivalence
+#check CatLib.RestrictAction.triangleDual_lineator
+#check CatLib.RestrictAction.triangleDualIso
+#check CatLib.RestrictAction.triangleDualIso_monoidal
+#check CatLib.RelativeSequence.dual_on

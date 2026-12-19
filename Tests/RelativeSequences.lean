@@ -32,6 +32,8 @@ import CatLib.TensorCategory.RelativeSequence.GeneralBaseChange
 import CatLib.TensorCategory.RelativeSequence.InducedEmbedding
 import CatLib.TensorCategory.RelativeSequence.DualExistence
 import CatLib.TensorCategory.RelativeSequence.MarkedDuality
+import CatLib.TensorCategory.RelativeSequence.Representatives
+import CatLib.TensorCategory.Module.DualTriangle
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -586,8 +588,6 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RelativeSequence.JointTranslations.weak
 #print axioms CatLib.RelativeSequence.JointTranslations.along
 #print axioms CatLib.RelativeSequence.translationFamilyIso
-#print axioms CatLib.RelativeSequence.ExteriorRight.liftTranslations
-#print axioms CatLib.RelativeSequence.ExteriorRight.liftTranslations_monoidal
 #print axioms CatLib.RelativeSequence.ExteriorRight.translationComparison
 #print axioms CatLib.RelativeSequence.ExteriorRight.fromTranslations
 #print axioms CatLib.RelativeSequence.ExteriorRight.fromTranslations_monoidal
@@ -603,3 +603,26 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RelativeSequence.dual_slice_joint
 #print axioms CatLib.RelativeSequence.marked_duality
 #print axioms CatLib.RelativeSequence.ExteriorRight.rightComparisonOfAction
+
+-- Extension classes and the comparison of dual restrictions.
+#print axioms CatLib.RelativeSequence.Extension.mk
+#print axioms CatLib.RelativeSequence.Extension.constraint
+#print axioms CatLib.RelativeSequence.Extension.Equivalent
+#print axioms CatLib.RelativeSequence.ExtensionClasses
+#print axioms CatLib.RelativeSequence.representative
+#print axioms CatLib.RelativeSequence.Extension.hasQuotient
+#print axioms CatLib.IdentityLineator.Comparison.symm
+#print axioms CatLib.IdentityLineator.Comparison.symm_iso
+#print axioms CatLib.IdentityLineator.cancel
+#print axioms CatLib.IdentityLineator.comparisonEquivalence
+#print axioms CatLib.IdentityLineator.mapExact_equivalence
+#print axioms CatLib.RestrictAction.triangle_unit
+#print axioms CatLib.RestrictAction.triangle_tensor
+#print axioms CatLib.RestrictAction.triangle
+#print axioms CatLib.RestrictAction.triangleDual
+#print axioms CatLib.RestrictAction.triangleDual_monoidal
+#print axioms CatLib.RestrictAction.triangleDual_equivalence
+#print axioms CatLib.RestrictAction.triangleDual_lineator
+#print axioms CatLib.RestrictAction.triangleDualIso
+#print axioms CatLib.RestrictAction.triangleDualIso_monoidal
+#print axioms CatLib.RelativeSequence.dual_on
