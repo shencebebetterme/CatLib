@@ -45,12 +45,15 @@ variable {k : Type*} [Field k] [IsAlgClosed k]
   (P : B ⥤ C) [P.Monoidal] [P.IsEquivalence] [P.Additive] [P.Linear k]
 attribute [local instance] centerRigid
 
-theorem finite_induced_of_forget
-    (h : MonoidallyIsomorphic (E.equiv.functor ⋙ Center.forget C) (Center.forget B ⋙ P)) :
-    E.Isomorphic (linearMapEquivalence P) := by
+/-- A monoidal comparison after forgetting half-braidings lifts uniquely
+as a transformation of braided equivalences. Central epimorphic covers
+suffice, including in the nonsemisimple case. -/
+theorem finite_lift_unique (Q : LinearBraidedEquivalence k (Center B) (Center C))
+    (h : MonoidallyIsomorphic (E.equiv.functor ⋙ Center.forget C)
+      (Q.equiv.functor ⋙ Center.forget C)) : E.Isomorphic Q := by
   let F := E.equiv.functor
-  let G := mapEquivalence P
-  obtain ⟨i,m⟩ := h.trans (induction_forget P).symm
+  let G := Q.equiv.functor
+  obtain ⟨i,m⟩ := h
   have comm (X : Center B) (W : C) :
       i.hom.app X ▷ W ≫ ((G.obj X).2.β W).hom =
         ((F.obj X).2.β W).hom ≫ W ◁ i.hom.app X := by
@@ -69,5 +72,10 @@ theorem finite_induced_of_forget
   have eq : Functor.whiskerRight e.hom (Center.forget C) = i.hom := by ext; rfl
   let : (Functor.whiskerRight e.hom (Center.forget C)).IsMonoidal := eq.symm ▸ m
   exact ⟨e,isMonoidal_of_whiskerRight (Center.forget C) e.hom⟩
+
+theorem finite_induced_of_forget
+    (h : MonoidallyIsomorphic (E.equiv.functor ⋙ Center.forget C) (Center.forget B ⋙ P)) :
+    E.Isomorphic (linearMapEquivalence P) := by
+  exact finite_lift_unique E (linearMapEquivalence P) (h.trans (induction_forget P).symm)
 
 end CatLib.FusionCenter

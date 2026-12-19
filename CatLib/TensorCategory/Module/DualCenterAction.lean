@@ -37,7 +37,8 @@ theorem centralTranslation_lineator (Z : Center C) (X : C) (m : M) :
 
 /-- Crossing an equivariant functor with a central translation has
 components `Z ⊙ P(m) ≅ P(Z ⊙ m)`. -/
-def centralTranslationCrossing (Z : Center C) (P : ModuleFunctor C M M) :
+def centralTranslationCrossing {N : Type*} [Category* N] [MonoidalLeftAction C N]
+    (Z : Center C) (P : ModuleFunctor C M N) :
     P.comp (centralTranslation Z) ≅ (centralTranslation Z).comp P := by
   let e : (P.comp (centralTranslation Z)).toFunctor ≅ ((centralTranslation Z).comp P).toFunctor :=
     NatIso.ofComponents (fun m => μₗIso P.toFunctor Z.1 m) (fun f => μₗ_naturality_right P.toFunctor Z.1 f)

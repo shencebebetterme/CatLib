@@ -13,6 +13,7 @@ import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.Cokernel
 import CatLib.TensorCategory.Center.TranslationRealization
 import CatLib.TensorCategory.Center.InductionRealization
 import CatLib.TensorCategory.Center.InductionInjectivity
+import CatLib.TensorCategory.Center.PicardClasses
 
 /-! # Picard crossed modules -/
 
@@ -244,3 +245,21 @@ open CatLib PointedPicard
 #print axioms DualModuleCategory.adjoint_of_stabilizer
 #print axioms DualModuleCategory.moduleEquivalence_of_stabilizer
 #print axioms DualModuleCategory.moduleEquivalence_of_boundary
+
+-- Theorem 4.3 and Corollary 4.6 on equivalence classes.
+#print axioms ModuleFunctor.centralTranslationCrossing
+#print axioms ModuleFunctor.conjugateTranslation
+#print axioms ModuleFunctor.conjugateTranslation_tensor
+#print axioms ModuleFunctor.conjugate_action
+#print axioms FusionCenter.finite_lift_unique
+#print axioms DualModuleCategory.normalized_congr
+#print axioms DualModuleCategory.forget_stabilizer
+#print axioms DualModuleCategory.stabilizer_of_moduleEquivalence
+#print axioms CatLib.PicardModule.equivalence
+#print axioms CatLib.PicardModule.symmetry_eq_iff
+#print axioms CatLib.PicardModule.symmetry_surjective
+#print axioms CatLib.PicardClasses.stabilizerEquiv
+#print axioms CatLib.PicardClasses.stabilizerEquiv_mk
+#print axioms CatLib.PicardClasses.boundary
+#print axioms CatLib.PicardClasses.boundaryEquiv
+#print axioms CatLib.PicardClasses.boundaryEquiv_apply

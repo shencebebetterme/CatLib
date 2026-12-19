@@ -15,6 +15,7 @@ public import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.Cokernel
 public import CatLib.TensorCategory.Center.TranslationRealization
 public import CatLib.TensorCategory.Center.InductionRealization
 public import CatLib.TensorCategory.Center.InductionInjectivity
+public import CatLib.TensorCategory.Center.PicardClasses
 
 /-! # The Picard crossed module of a braided tensor category
 
@@ -249,3 +250,21 @@ open CatLib PointedPicard
 #check DualModuleCategory.adjoint_of_stabilizer
 #check DualModuleCategory.moduleEquivalence_of_stabilizer
 #check DualModuleCategory.moduleEquivalence_of_boundary
+
+-- Theorem 4.3 and Corollary 4.6 on equivalence classes.
+#check ModuleFunctor.centralTranslationCrossing
+#check ModuleFunctor.conjugateTranslation
+#check ModuleFunctor.conjugateTranslation_tensor
+#check ModuleFunctor.conjugate_action
+#check FusionCenter.finite_lift_unique
+#check DualModuleCategory.normalized_congr
+#check DualModuleCategory.forget_stabilizer
+#check DualModuleCategory.stabilizer_of_moduleEquivalence
+#check CatLib.PicardModule.equivalence
+#check CatLib.PicardModule.symmetry_eq_iff
+#check CatLib.PicardModule.symmetry_surjective
+#check CatLib.PicardClasses.stabilizerEquiv
+#check CatLib.PicardClasses.stabilizerEquiv_mk
+#check CatLib.PicardClasses.boundary
+#check CatLib.PicardClasses.boundaryEquiv
+#check CatLib.PicardClasses.boundaryEquiv_apply
