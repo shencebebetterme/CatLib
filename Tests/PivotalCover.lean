@@ -5,8 +5,7 @@ Created: 2026-12-18 15:36:50 +08:00
 -/
 module
 
-import CatLib.FusionCategory.Indicators.AdjointWinding
-import CatLib.FusionCategory.Indicators.OneStrand
+import CatLib.FusionCategory.Indicators.FinitePeriod
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -116,3 +115,23 @@ open CatLib FusionCenter PivotalPair
 #print axioms oneEquiv_pow
 #print axioms adjoint_single
 #print axioms finite_single
+
+-- Equation (6.14) and the unconditional finite tensor category statements.
+#print axioms Radford.cancelDual_nat
+#print axioms Radford.cancelDual_tensor
+#print axioms Radford.cancelDouble
+#print axioms Radford.cancelDouble_tensor
+#print axioms Radford.cancelPower
+#print axioms Radford.doublePeriod
+#print axioms Radford.period_of_distinguished
+#print axioms Radford.exists_period
+#print axioms Radford.periodDiff
+#print axioms Radford.doubleDualOrder_pos
+#print axioms Radford.doubleDualOrder_spec
+#print axioms Radford.doubleDualOrder_dvd
+#print axioms Radford.doubleDualOrder_dvd_twice
+#print axioms Return.ofComparison
+#print axioms leastReturn
+#print axioms finite_period
+#print axioms finite_periodic
+#print axioms finite_mem_roots
