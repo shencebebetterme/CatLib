@@ -5,6 +5,7 @@ Created: 2026-12-19 15:16:24 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Linear.ChosenInverse
 public import CatLib.TensorCategory.ExactSequence.Central.Local.Inverse
 
 /-! # Schauenburg’s equivalence for the balanced algebra tensor product -/
@@ -24,25 +25,6 @@ variable [Canonical M]
 local notation "L" => liftAlgebra M
 set_option backward.isDefEq.respectTransparency false
 
-section
-variable {D E : Type*} [Category* D] [Category* E] (F : D ⥤ E)
-  (h : F.FullyFaithful) (G : E → D) (e : ∀ X, F.obj (G X) ≅ X)
-
-def chosenInverse : E ⥤ D where
-  obj := G
-  map {X Y} f := h.preimage ((e X).hom ≫ f ≫ (e Y).inv)
-  map_id X := h.map_injective (by simp)
-  map_comp f g := h.map_injective (by simp)
-
-def chosenEquivalence : D ≌ E where
-  functor := F
-  inverse := chosenInverse F h G e
-  unitIso := NatIso.ofComponents (fun X => (h.preimageIso (e (F.obj X))).symm)
-    (fun f => h.map_injective (by simp [chosenInverse,Functor.FullyFaithful.preimageIso]))
-  counitIso := NatIso.ofComponents e (by simp [chosenInverse])
-  functor_unitIso_comp X := by simp [Functor.FullyFaithful.preimageIso]
-
-end
 
 variable (A : LocalModules (liftAlgebra M))
 
@@ -56,7 +38,7 @@ variable (M)
 
 /-- The comparison is an equivalence, with inverse defined by balanced descent. -/
 def equivalence : Center (RightModules M) ≌ LocalModules (liftAlgebra M) :=
-  chosenEquivalence (comparison M) fullyFaithful upstairs recoverLocal
+  equivalenceOfLifts (comparison M) fullyFaithful upstairs recoverLocal
 
 theorem inverse_crossing (A : LocalModules (liftAlgebra M)) (B : RightModules M) :
     q (underlying A) B ≫ ((((equivalence M).inverse.obj A).2.β B).hom).f =
