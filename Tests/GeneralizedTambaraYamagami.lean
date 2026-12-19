@@ -5,6 +5,9 @@ Created: 2026-12-17 20:26:49 +08:00
 -/
 import CatLib.FusionCategory.Grading.TambaraYamagamiClassification
 import CatLib.FusionCategory.Grading.TambaraYamagamiModularization
+import CatLib.FusionCategory.Grading.TambaraYamagamiOrder
+import CatLib.FusionCategory.Grading.TambaraYamagamiQuotient
+import CatLib.FusionCategory.Grading.TambaraYamagamiParity
 
 /-! # Generalized Tambara–Yamagami categories as a client -/
 
@@ -67,3 +70,45 @@ example {C D : Type*} [CategoryTheory.Category.{v} C] [CategoryTheory.Category.{
         (TambaraYamagami.Category (cyclicBicharacter 2) (cyclicTau 2 ε)) D) := by
   obtain ⟨dim, np⟩ := h.ising_of_not_integral ℂ F dom nd ni
   exact FusionGrading.braidedIsing_of_four_nonpointed dim np
+
+-- Lemma 5.4(ii). The spin object has tensor order two.
+#print axioms simpleTensorOrder_two_of_square
+#print axioms FusionGrading.unit_in_square_of_four_nonpointed
+#print axioms HasGeneralizedTambaraYamagamiRules.exists_order_two
+
+-- Lemmas 6.1 and 6.4, Proposition 6.3 and Theorem 6.5 with existence.
+#print axioms RightModules.free_centralizes_iff
+#print axioms Deequivariantization.kernel_iff_transparent
+#print axioms Deequivariantization.dominant_free
+#print axioms Deequivariantization.nondegenerate_modules
+#print axioms Deequivariantization.quotientBraided
+#print axioms GaloisAlgebra.braided_twists
+#print axioms GaloisAlgebra.comparisonBraided
+#print axioms Deequivariantization.Recovered
+#print axioms Deequivariantization.recovered
+#print axioms Deequivariantization.full_representation
+#print axioms Deequivariantization.modularize
+#print axioms FusionImage.reflect_simple
+#print axioms FiniteGroupRepresentations.line_dimension
+#print axioms FiniteGroupRepresentations.lineCharacter
+#print axioms FiniteGroupRepresentations.line_injective
+#print axioms FiniteGroupRepresentations.pointed_dual
+#print axioms HasTambaraYamagamiRules.near_integral
+#print axioms HasTambaraYamagamiRules.tannakian_center
+#print axioms HasTambaraYamagamiRules.transparent_iff_self_braiding
+#print axioms HasTambaraYamagamiRules.pointed_dimension
+#print axioms HasTambaraYamagamiRules.unit_kernel
+#print axioms HasTambaraYamagamiRules.unit_surjective
+#print axioms HasTambaraYamagamiRules.card_target_units
+#print axioms HasTambaraYamagamiRules.quotient_units
+#print axioms HasTambaraYamagamiRules.target_units
+#print axioms HasTambaraYamagamiRules.acting_group
+#print axioms HasTambaraYamagamiRules.kernel_labels
+#print axioms HasTambaraYamagamiRules.center_dimension_of_alternating
+#print axioms HasTambaraYamagamiRules.exists_modularization
+
+-- Remark 6.2 and the parity criterion following Theorem 6.5.
+#print axioms HasTambaraYamagamiRules.nontrivial_self_braiding
+#print axioms HasTambaraYamagamiRules.exceptional_sq
+#print axioms HasTambaraYamagamiRules.integral_iff_square
+#print axioms HasTambaraYamagamiRules.integral_iff_even_rank

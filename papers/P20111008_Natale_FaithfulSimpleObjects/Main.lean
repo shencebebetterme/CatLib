@@ -8,6 +8,9 @@ module
 public import CatLib.FusionCategory.Grading.TensorOrder
 public import CatLib.FusionCategory.Grading.TambaraYamagamiClassification
 public import CatLib.FusionCategory.Grading.TambaraYamagamiModularization
+public import CatLib.FusionCategory.Grading.TambaraYamagamiOrder
+public import CatLib.FusionCategory.Grading.TambaraYamagamiQuotient
+public import CatLib.FusionCategory.Grading.TambaraYamagamiParity
 
 /-! # Faithful simple objects, orders and gradings of fusion categories
 
@@ -82,3 +85,45 @@ open HasGeneralizedTambaraYamagamiRules
 #check HasTambaraYamagamiRules.pointed_image_symmetric
 #check HasTambaraYamagamiRules.ising_of_not_integral
 #check FusionGrading.braidedIsing_of_four_nonpointed
+
+-- Lemma 5.4(ii). The spin object has tensor order two.
+#check simpleTensorOrder_two_of_square
+#check FusionGrading.unit_in_square_of_four_nonpointed
+#check HasGeneralizedTambaraYamagamiRules.exists_order_two
+
+-- Lemmas 6.1 and 6.4, Proposition 6.3 and Theorem 6.5 with existence.
+#check RightModules.free_centralizes_iff
+#check Deequivariantization.kernel_iff_transparent
+#check Deequivariantization.dominant_free
+#check Deequivariantization.nondegenerate_modules
+#check Deequivariantization.quotientBraided
+#check GaloisAlgebra.braided_twists
+#check GaloisAlgebra.comparisonBraided
+#check Deequivariantization.Recovered
+#check Deequivariantization.recovered
+#check Deequivariantization.full_representation
+#check Deequivariantization.modularize
+#check FusionImage.reflect_simple
+#check FiniteGroupRepresentations.line_dimension
+#check FiniteGroupRepresentations.lineCharacter
+#check FiniteGroupRepresentations.line_injective
+#check FiniteGroupRepresentations.pointed_dual
+#check HasTambaraYamagamiRules.near_integral
+#check HasTambaraYamagamiRules.tannakian_center
+#check HasTambaraYamagamiRules.transparent_iff_self_braiding
+#check HasTambaraYamagamiRules.pointed_dimension
+#check HasTambaraYamagamiRules.unit_kernel
+#check HasTambaraYamagamiRules.unit_surjective
+#check HasTambaraYamagamiRules.card_target_units
+#check HasTambaraYamagamiRules.quotient_units
+#check HasTambaraYamagamiRules.target_units
+#check HasTambaraYamagamiRules.acting_group
+#check HasTambaraYamagamiRules.kernel_labels
+#check HasTambaraYamagamiRules.center_dimension_of_alternating
+#check HasTambaraYamagamiRules.exists_modularization
+
+-- Remark 6.2 and the parity criterion following Theorem 6.5.
+#check HasTambaraYamagamiRules.nontrivial_self_braiding
+#check HasTambaraYamagamiRules.exceptional_sq
+#check HasTambaraYamagamiRules.integral_iff_square
+#check HasTambaraYamagamiRules.integral_iff_even_rank

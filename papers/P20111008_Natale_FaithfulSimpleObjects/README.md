@@ -21,20 +21,31 @@ The categorical definition of faithfulness uses the full tensor Serre subcategor
 * [Stabilizers](../../CatLib/FusionCategory/Grading/SimpleStabilizer.lean) identify the common stabilizer with the adjoint category and prove that a universal component containing a noninvertible simple has rank one.
 * [Dimensions](../../CatLib/FusionCategory/Grading/TambaraYamagamiDimension.lean) give the squared dimension formula of Lemma 5.1(ii), the group order formula of Proposition 5.3(ii), and squared dimension two for noninvertible simples in a nondegenerate braided category in characteristic zero.
 * [The neutral pair](../../CatLib/FusionCategory/Grading/TambaraYamagamiFermion.lean) gives Lemma 5.4(i). Over ℂ the unique nontrivial neutral simple has negative self-braiding. A [client](../../Tests/GeneralizedTambaraYamagami.lean) checks that this fermion fixes every noninvertible simple.
+* [Lemma 5.4(ii)](../../CatLib/FusionCategory/Grading/TambaraYamagamiOrder.lean) follows from the pointed splitting. The unit occurs in the square of every simple in the dimension-four nonpointed factor. Choosing a noninvertible one rules out a return in degree one.
 * [Theorem 5.5](../../CatLib/FusionCategory/Grading/TambaraYamagamiClassification.lean) is proved for nondegenerate braided fusion categories over ℂ in the universes of the Deligne product. A [character detecting the fermion](../../CatLib/FusionCategory/Pointed/FermionComplement.lean) gives a nondegenerate pointed factor. Its centralizer is nonpointed of dimension four, hence Ising by `FusionGrading.isingEquivalence_of_four_nonpointed`. The [splitting](../../CatLib/FusionCategory/Grading/TambaraYamagamiSplitting.lean) respects any given ribbon structure. The converse applies to any braided presentation as such a product.
 
 Proposition 5.3(iv) in v1 gives rank two on the invertible side. The neutral component already has rank equal to the stabilizer order, which need not be two before imposing nondegeneracy. We use the rank-one assertion on the noninvertible side.
 
 ## Modularization
 
-[Theorem 6.5](../../CatLib/FusionCategory/Grading/TambaraYamagamiModularization.lean) takes a dominant additive braided tensor functor into a nondegenerate fusion category in characteristic zero. The theorem concerns the target of a given functor. It does not construct the modularization.
+[Theorem 6.5](../../CatLib/FusionCategory/Grading/TambaraYamagamiModularization.lean) takes a dominant additive braided tensor functor into a nondegenerate fusion category in characteristic zero. This form applies to any such functor.
 
 1. Integrality of the source is equivalent to pointedness of the target, even for generalized rules. The [descent argument](../../CatLib/FusionCategory/Grading/TambaraYamagamiImage.lean) and the proof of `integral_iff_of_dominant` work without a braiding.
 2. For ordinary rules and a faithful functor, a nonintegral source gives a nonpointed target of dimension four. Over ℂ, `FusionGrading.braidedIsing_of_four_nonpointed` equips a cyclic order-two model with a braiding and supplies a linear braided equivalence. The [standalone client](../../Tests/GeneralizedTambaraYamagami.lean) composes the two proofs.
 
+For nonsymmetric braided Tambara–Yamagami categories over ℂ with small hom spaces, [`exists_modularization`](../../CatLib/FusionCategory/Grading/TambaraYamagamiQuotient.lean) constructs the functor and its target. The proof uses the following ingredients.
+
+* [Lemma 6.1](../../CatLib/FusionCategory/Grading/TambaraYamagamiKernel.lean) identifies the transparent simples as invertibles with identity self-braiding, the intrinsic form of χ(g,g) = 1. Their full subcategory is Tannakian.
+* [Modularization](../../CatLib/TensorCategory/Deequivariantization/TransparentQuotient.lean) works for any Tannakian Müger center in characteristic zero. The [free module calculation](../../CatLib/TensorCategory/Deequivariantization/FreeMonodromy.lean) identifies monodromy under the adjunction and gives [nondegeneracy](../../CatLib/TensorCategory/Deequivariantization/Modularization.lean) of the category of modules.
+* [Proposition 6.3](../../CatLib/TensorCategory/Deequivariantization/BraidedRecovery.lean) gives a [braided action](../../CatLib/TensorCategory/Deequivariantization/TranslationBraiding.lean) and a linear braided equivalence to the equivariantization. Its composite with the forgetful functor is monoidally isomorphic to the modularization. The [acting group](../../CatLib/FusionCategory/Grading/TambaraYamagamiAction.lean) is isomorphic to the subgroup of transparent invertibles via [finite abelian duality](../../CatLib/Models/FiniteGroupRepresentations/PointedDual.lean). The choice of isomorphism is noncanonical. The formulation specifies compatibility with the forgetful functor and the kernel, without a separately chosen comparison of embeddings of Rep(T).
+* [Remark 6.2](../../CatLib/FusionCategory/Grading/TambaraYamagamiQuotient.lean) excludes trivial self-braiding on nonidentity invertibles in the nondegenerate case. If all invertibles have trivial self-braiding, the nonsymmetric case gives a pointed quotient of dimension two.
+* [Lemma 6.4](../../CatLib/FusionCategory/Grading/TambaraYamagamiUnits.lean) identifies the group of invertible classes in a nonpointed target with the quotient by that kernel and with the cyclic group of order two.
+
+The [parity criterion](../../CatLib/FusionCategory/Grading/TambaraYamagamiParity.lean) after Theorem 6.5 first characterizes integrality by the order of the invertible group being a square. If this order is 2ʳ, integrality is equivalent to r being even. This last statement takes the cardinality formula as a hypothesis.
+
 ## Remaining coverage
 
-The reader covers the main results above. It omits secondary statements including the Hopf algebra applications, prime-power dimension claims, Deligne product lemma, the reformulation in Corollary 4.9, Lemma 5.4(ii) and the explicit description of the modularization functor’s kernel.
+The reader covers the main results above. It omits secondary statements including the Hopf algebra applications, prime-power dimension claims, the Deligne product lemma and the reformulation in Corollary 4.9.
 
 ## Check
 
