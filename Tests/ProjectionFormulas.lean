@@ -9,6 +9,7 @@ import CatLib.TensorCategory.ExactSequence.Central.Kleisli
 import CatLib.TensorCategory.ExactSequence.Central.MonoidalKleisli
 import CatLib.CategoryTheory.Monoidal.EilenbergMoore.Projection
 import CatLib.CategoryTheory.Monoidal.EilenbergMoore.Associator
+import CatLib.TensorCategory.ExactSequence.Central.MonoidalAlgebras
 
 /-! # Projection formulas and induced functors on centers of monoidal categories
 
@@ -114,3 +115,23 @@ open CatLib
 #print axioms MonoidalEM.backward_eq
 #print axioms MonoidalEM.q_epi
 #print axioms MonoidalEM.associator
+
+-- Lemmas 6.8, 6.13 and Proposition 6.11.
+#print axioms MonoidalEM.leftUnit
+#print axioms MonoidalEM.rightUnit
+#print axioms MonoidalEM.triangle_law
+#print axioms MonoidalEM.pentagon_law
+#print axioms MonoidalEM.monoidal
+#print axioms MonoidalEM.tensor_exact
+#print axioms MonoidalEM.forget
+#print axioms MonoidalEM.free
+#print axioms MonoidalEM.free_unit
+#print axioms MonoidalEM.free_tensor
+#print axioms MonoidalEM.free_inv_gen
+#print axioms MonoidalEM.adjunction
+#print axioms MonoidalEM.tensorIso
+#print axioms MonoidalEM.exact_monad
+#print axioms MonoidalEM.left_eq
+#print axioms MonoidalEM.right_eq
+#print axioms MonoidalEM.strength
+#print axioms MonoidalEM.projection

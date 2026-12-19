@@ -9,6 +9,7 @@ public import CatLib.TensorCategory.ExactSequence.Central.Kleisli
 public import CatLib.TensorCategory.ExactSequence.Central.MonoidalKleisli
 public import CatLib.CategoryTheory.Monoidal.EilenbergMoore.Projection
 public import CatLib.CategoryTheory.Monoidal.EilenbergMoore.Associator
+public import CatLib.TensorCategory.ExactSequence.Central.MonoidalAlgebras
 
 /-! # Projection formulas and induced functors on centers of monoidal categories
 
@@ -114,3 +115,23 @@ open CatLib
 #check MonoidalEM.backward_eq
 #check MonoidalEM.q_epi
 #check MonoidalEM.associator
+
+-- Lemmas 6.8, 6.13 and Proposition 6.11.
+#check MonoidalEM.leftUnit
+#check MonoidalEM.rightUnit
+#check MonoidalEM.triangle_law
+#check MonoidalEM.pentagon_law
+#check MonoidalEM.monoidal
+#check MonoidalEM.tensor_exact
+#check MonoidalEM.forget
+#check MonoidalEM.free
+#check MonoidalEM.free_unit
+#check MonoidalEM.free_tensor
+#check MonoidalEM.free_inv_gen
+#check MonoidalEM.adjunction
+#check MonoidalEM.tensorIso
+#check MonoidalEM.exact_monad
+#check MonoidalEM.left_eq
+#check MonoidalEM.right_eq
+#check MonoidalEM.strength
+#check MonoidalEM.projection
