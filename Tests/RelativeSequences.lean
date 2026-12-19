@@ -6,6 +6,7 @@ Created: 2026-12-18 12:29:31 +08:00
 module
 
 import CatLib.TensorCategory.RelativeSequence
+import CatLib.TensorCategory.RelativeSequence.DualRatio
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -85,3 +86,9 @@ open CatLib CatLib.RelativeSequence
 #print axioms recover
 #print axioms recover_monoidal
 #print axioms recover_lineator
+
+-- Proposition 2.16. Algebraic integrality using the regular dual.
+#print axioms Extends.realized_ratio
+#print axioms Extends.integral_ratio
+#print axioms DualModel.regular
+#print axioms integral_of_dual
