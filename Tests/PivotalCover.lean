@@ -5,7 +5,7 @@ Created: 2026-12-18 15:36:50 +08:00
 -/
 module
 
-import CatLib.FusionCategory.Indicators.AdjointTransport
+import CatLib.FusionCategory.Indicators.AdjointWinding
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -70,7 +70,7 @@ open CatLib FusionCenter PivotalPair
 #print axioms independent
 #print axioms traceInvariant_map
 
--- Section 6. Theorems 6.1, 6.2 and the pivotal case of 6.7.
+-- Section 6. Theorems 6.1 and 6.2.
 #print axioms PivotalPair.adjoint
 #print axioms finiteAdjoint
 #print axioms coinduce_unit
@@ -79,3 +79,28 @@ open CatLib FusionCenter PivotalPair
 #print axioms adjointIso
 #print axioms adjoint_indicator
 #print axioms adjoint_period
+
+-- Theorem 6.7 and Corollaries 6.9 and 6.10 on the adjoint object.
+#print axioms rotate_with
+#print axioms rotate_tensor
+#print axioms rotate_move
+#print axioms rotate_end
+#print axioms block_step
+#print axioms step_block
+#print axioms full_turn
+#print axioms iterLift
+#print axioms iterLift_natural
+#print axioms iterLift_tensor
+#print axioms PivotalPair.Return
+#print axioms Return.word_eq
+#print axioms turns
+#print axioms step_period
+#print axioms Crosses.iterate
+#print axioms Crosses.comm
+#print axioms image_crosses
+#print axioms adjoint_lift
+#print axioms adjoint_power
+#print axioms adjoint_order
+#print axioms trace_mem_roots
+#print axioms adjoint_periodic
+#print axioms adjoint_mem_roots
