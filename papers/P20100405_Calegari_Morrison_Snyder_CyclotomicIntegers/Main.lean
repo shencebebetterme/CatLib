@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Dimension.GraphIndex
 public import CatLib.NumberTheory.SmallHouse.TwoRoots
 public import CatLib.NumberTheory.CyclotomicOutliers.DegreeBound
 public import CatLib.FusionCategory.Dimension.EffectiveGraphIndex
+public import CatLib.FusionCategory.Dimension.SmallIndex
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -186,3 +187,9 @@ open CatLib CatLib.CyclotomicMean
 #check RootedGraph.adjacencyCutoff
 #check RootedGraph.adjacency_alternative
 #check FusionCategory.effective_graph_exclusion
+
+-- Theorem 1.0.8 from an FP realization of the graph index, with the upper endpoint.
+#check negative_of_quartic
+#check negative_small
+#check small_index
+#check FusionCategory.small_graph_index

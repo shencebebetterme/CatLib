@@ -17,6 +17,8 @@ The independent [qualitative proof](../../CatLib/LinearAlgebra/RootedGraph/Abeli
 
 For [Theorem 1.0.3](https://arxiv.org/pdf/1004.0665v2#page=1), [effective_graph_exclusion](../../CatLib/FusionCategory/Dimension/EffectiveGraphIndex.lean) rules out realization of the index as the FP dimension of **any** object of a fusion category over an algebraically closed field of characteristic zero, with field and homs in universe zero. Applying this to finite-depth subfactors requires the external construction of the even part and the identification of the dimension of its canonical object with the index.
 
+[Theorem 1.0.8](https://arxiv.org/pdf/1004.0665v2#page=3) has the same external subfactor inputs. [small_graph_index](../../CatLib/FusionCategory/Dimension/SmallIndex.lean) proves that an index in (4, 4 + 10/33] realized this way is either 3 + 2 cos(2π/7) or (5 + √13)/2. Subtracting two gives one of the five small houses. [Three have a conjugate equal to their negative](../../CatLib/NumberTheory/SmallHouse/Negative.lean), which would force a negative conjugate of the index. Every conjugate is a square of a real eigenvalue. The argument includes the upper endpoint.
+
 ### An explicit degree bound
 
 [degree_bound](../../CatLib/NumberTheory/CyclotomicOutliers/DegreeBound.lean) gives an integer bound for the degree of a cyclotomic integer of house at most H with at most K conjugates outside the closed disk of radius four, provided its own modulus is at least 4 + 1/q. All three inputs are natural numbers and q is positive. This proof is independent of the ultrafilter argument above.
@@ -52,4 +54,4 @@ The [enumeration proof](../../CatLib/NumberTheory/SmallHouse/Lattice/Search.lean
 
 Run [the reproduction script](../../scripts/small_house_certificates.py) with `python scripts/small_house_certificates.py` to regenerate and compare the numerical data. It counts 2,613 and 2,925 vectors before the projection tests. Lean verifies the certificates independently of Python.
 
-The realizations in Remark 1.0.2 and the appendix, the small-index application in Theorem 1.0.8, the paper’s sharper computational estimates and the worked graph families remain open here.
+The realizations in Remark 1.0.2 and the appendix, the paper’s sharper computational estimates and the worked graph families remain open here.
