@@ -46,6 +46,10 @@ The central statement is [`Transitive.ribbon_classification`](../../CatLib/Modul
 
 The [mixed-product lemma](../../CatLib/FusionCategory/SuperWitt/MixedProduct.lean) works in characteristic zero without transitivity. Two simple objects from subcategories intersecting inside the fermionic center have simple tensor product. For [inequivalence](../../CatLib/Modular/Transitive/SuperInequivalence.lean), invariance of squared norms forces every fully faithful linear tensor functor between subcategories above the center to preserve each fermion orbit. Distinct minimal factors therefore admit no such functor.
 
-## Remaining scope
+## Nonsplit examples
 
-The nonsplit examples in Propositions 7.14 and 7.15 remain open here.
+[Propositions 7.14 and 7.15](../../CatLib/Modular/Transitive/Nonsplit.lean) hold for the even subcategory of SU(2) at level 4m + 2, m positive, and all its Galois conjugates. The [extreme weight](../../CatLib/Modular/Transitive/EvenLine.lean) has dimension one and twist −1. The [center computation](../../CatLib/Modular/Transitive/EvenCenter.lean) and [recognition lemma](../../CatLib/Modular/Transitive/FermionCenter.lean) identify sVec. Any simple outside the center [generates the entire category](../../CatLib/Modular/Transitive/EvenGeneration.lean), proving s-simplicity and nonsplitting.
+
+Transitivity holds exactly when m + 1 is a power of two. In the [weight-two test](../../CatLib/Modular/Transitive/EvenRows.lean), the normalized entry is one plus a root of unity and its inverse. Thus every row exponent must be coprime to the order of that root. An odd prime factor of m + 1 would itself be a forbidden exponent. Conversely, [cyclotomic automorphisms](../../CatLib/Modular/Transitive/EvenOrbit.lean) realize the required powers. [Balancing](../../CatLib/Modular/Transitive/EvenProfile.lean) transfers the test from the numerical table to the ribbon categories.
+
+Conjecture 7.16 asks whether these examples exhaust the nonsplit s-simple case. This reader makes no such claim.

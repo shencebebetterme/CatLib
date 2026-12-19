@@ -13,6 +13,7 @@ import CatLib.Modular.Transitive.Enumeration
 import CatLib.Modular.Transitive.SuperSplit
 import CatLib.Modular.Transitive.SuperTannakian
 import CatLib.Modular.Transitive.SuperRelativeProduct
+import CatLib.Modular.Transitive.Nonsplit
 
 /-! # Modular categories with transitive Galois actions
 
@@ -221,3 +222,25 @@ open CatLib CatLib.Transitive
 #print axioms SuperAction.remove
 #print axioms SuperAction.decomposition
 #print axioms SuperAction.product
+
+-- Propositions 7.14 and 7.15. The nonsplit even SU(2) family.
+#print axioms EvenRows.normalized
+#print axioms EvenRows.test
+#print axioms EvenRows.criterion
+#print axioms EvenRows.moves_iff
+#print axioms even_moves
+#print axioms EvenRows.generate
+#print axioms EvenRows.nonsplit
+#print axioms EvenRows.ends
+#print axioms slight_of_line
+#print axioms Profile.matrix
+#print axioms Profile.orbit
+#print axioms Profile.center
+#print axioms Profile.slight
+#print axioms Profile.s_simple
+#print axioms Profile.nonsplit
+#print axioms Profile.super_iff
+#print axioms even_conjugate
+#print axioms NonsplitSeries
+#print axioms nonsplit_family
+#print axioms nonsplit_power
