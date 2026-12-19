@@ -28,6 +28,10 @@ For Theorem 4.1, [restriction](../../CatLib/FusionCategory/Grading/GradedTensorM
 
 Given a coherent system in the neutral category alone, [translation](../../CatLib/CategoryTheory/Monoidal/CrossedSystemTranslation.lean) by a line sends $[Y,h]$ to $[g_*(Y) ⊗ U(g,h), gh]$. The comparison of two translations uses ψ, ω and χ in that order. Its compatibility with a neutral tensor factor follows from pseudonaturality. [The pentagon for three lines acting on a pair](../../CatLib/CategoryTheory/Monoidal/CrossedSystemPentagon.lean) uses the modification equation on the neutral part and (3.1) on the degree. [The full pentagon](../../CatLib/CategoryTheory/Monoidal/CrossedSystemReassociation.lean) and [naturality](../../CatLib/CategoryTheory/Monoidal/CrossedSystemNaturality.lean) then hold for arbitrary pairs. This direction groups $V ⊗ (g_*(W) ⊗ U(g,h))$ on the right.
 
+[Orthogonal sums](../../CatLib/CategoryTheory/Monoidal/CrossedSystemHomogeneous.lean) put the multiplication on tagged objects, including zero maps between different degrees. [Forgetting the tags](../../CatLib/CategoryTheory/Monoidal/CrossedSystemCharts.lean) detects the pentagon. Write $R_{g,h}(Y)=g_*(Y) ⊗ U(g,h)$. For the [tensor unit](../../CatLib/CategoryTheory/Monoidal/CrossedSystemUnit.lean), take a preimage of the unit under $R_{1,1}$ and give it degree one. Its multiplication is invertible and tensoring on either side is fully faithful. This supplies the unitors even without normalization. The [neutral equivalence](../../CatLib/CategoryTheory/Monoidal/CrossedSystemCategory.lean) uses $R_{1,1}$ itself. Its tensor coherence is an instance of the pentagon with one line and three pairs.
+
+[Finite sums of pairs](../../CatLib/FusionCategory/Grading/CrossedSystemRealization.lean) form a fusion category. To split the unit in degrees $g^{-1},g$, choose the unit of the base in degree $g$ and invert right translation by its image under $R_{g^{-1},g}$. This suffices for automatic rigidity and gives an invertible object in every degree. The singleton embedding preserves the neutral equivalence.
+
 ## Braidings
 
 [Theorem 5.4](../../CatLib/FusionCategory/Grading/CentralBraidingCriterion.lean) gives an equivalence `Frame.reducedClassification` using only equations (5.3)–(5.6). The group must be abelian. Fix a relative half-braiding of each $X_g$ with the neutral component. Such choices are automatic in the presence of an ambient braiding. Fix also the neutral braiding to be extended.
@@ -42,4 +46,4 @@ For sufficiency, [a half-braiding on generators](../../CatLib/FusionCategory/Gra
 
 ## Scope
 
-The action data in the classification retain the homogeneous multiplication and associator, and the local equivalences use tensorators on all pairs. Adding the unit and finite sums to the construction from reduced data and assembling the specific 2-categorical biequivalence remain open.
+The action data in the classification retain the homogeneous multiplication and associator, and the local equivalences use tensorators on all pairs. Identifying the two constructions by a graded tensor equivalence and assembling the specific 2-categorical biequivalence remain open.

@@ -17,6 +17,7 @@ public import CatLib.FusionCategory.Grading.OuterPentagon
 public import CatLib.FusionCategory.Grading.CoherentOuterAction
 public import CatLib.CategoryTheory.Monoidal.CrossedSystemReassociation
 public import CatLib.CategoryTheory.Monoidal.CrossedSystemNaturality
+public import CatLib.FusionCategory.Grading.CrossedSystemRealization
 
 /-! # Crossed product tensor categories
 
@@ -200,3 +201,13 @@ open CatLib CatLib.FusionGrading
 -- Naturality on all pairs.
 #check CrossedSystem.Coherent.move_natural
 #check CrossedSystem.Coherent.reassociate_natural
+
+-- Section 3.3 with unnormalized data, finite sums and the neutral equivalence
+#check CrossedSystem.LinearData.pentagon
+#check CrossedSystem.LinearData.unit_invertible
+#check CrossedSystem.LinearData.monoidal
+#check CrossedSystem.LinearData.δ_assoc
+#check CrossedSystem.LinearData.split_unit
+#check CrossedSystem.LinearData.homogeneous
+#check CrossedSystem.LinearData.strong
+#check CrossedSystem.LinearData.baseEquivalence
