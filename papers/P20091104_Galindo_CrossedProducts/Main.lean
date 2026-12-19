@@ -15,6 +15,8 @@ public import CatLib.FusionCategory.Grading.GeneratorHalfBraiding
 public import CatLib.FusionCategory.Grading.CentralBraidingCriterion
 public import CatLib.FusionCategory.Grading.OuterPentagon
 public import CatLib.FusionCategory.Grading.CoherentOuterAction
+public import CatLib.CategoryTheory.Monoidal.CrossedSystemReassociation
+public import CatLib.CategoryTheory.Monoidal.CrossedSystemNaturality
 
 /-! # Crossed product tensor categories
 
@@ -182,3 +184,19 @@ open CatLib CatLib.FusionGrading
 #check CrossedSystem.Coherent
 #check Frame.system
 #check Frame.system_coherent
+
+-- Deriving the full pentagon on pairs from the reduced equations.
+#check FactorSquare.comp
+#check FactorSquare.compare
+#check FactorSquare.cancel_split
+#check FactorTranslation.map_square
+#check FactorSquare.split_extend
+#check CrossedSystem.compose
+#check CrossedSystem.Coherent.compose_linear
+#check CrossedSystem.Coherent.translation_pentagon
+#check CrossedSystem.reassociate
+#check CrossedSystem.Coherent.pentagon_pairs
+
+-- Naturality on all pairs.
+#check CrossedSystem.Coherent.move_natural
+#check CrossedSystem.Coherent.reassociate_natural

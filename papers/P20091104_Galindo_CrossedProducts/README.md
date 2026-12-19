@@ -24,6 +24,10 @@ The corresponding map is $(f ⊗ g_*(u)) ⊗ 1$. The associator is transported b
 
 For Theorem 4.1, [restriction](../../CatLib/FusionCategory/Grading/GradedTensorMaps.lean) is an equivalence of groupoids between graded linear tensor functors and degree-preserving linear tensor functors on the pairs, with monoidal natural isomorphisms in both cases. This includes noninvertible functors. The [coordinate formulas](../../CatLib/FusionCategory/Grading/CrossedMaps.lean) give the invertible shifts, the comparison on two lines, the rule for maps and the uniqueness of a 2-cell from its neutral and line components.
 
+## From reduced data to multiplication
+
+Given a coherent system in the neutral category alone, [translation](../../CatLib/CategoryTheory/Monoidal/CrossedSystemTranslation.lean) by a line sends $[Y,h]$ to $[g_*(Y) ⊗ U(g,h), gh]$. The comparison of two translations uses ψ, ω and χ in that order. Its compatibility with a neutral tensor factor follows from pseudonaturality. [The pentagon for three lines acting on a pair](../../CatLib/CategoryTheory/Monoidal/CrossedSystemPentagon.lean) uses the modification equation on the neutral part and (3.1) on the degree. [The full pentagon](../../CatLib/CategoryTheory/Monoidal/CrossedSystemReassociation.lean) and [naturality](../../CatLib/CategoryTheory/Monoidal/CrossedSystemNaturality.lean) then hold for arbitrary pairs. This direction groups $V ⊗ (g_*(W) ⊗ U(g,h))$ on the right.
+
 ## Braidings
 
 [Theorem 5.4](../../CatLib/FusionCategory/Grading/CentralBraidingCriterion.lean) gives an equivalence `Frame.reducedClassification` using only equations (5.3)–(5.6). The group must be abelian. Fix a relative half-braiding of each $X_g$ with the neutral component. Such choices are automatic in the presence of an ambient braiding. Fix also the neutral braiding to be extended.
@@ -38,4 +42,4 @@ For sufficiency, [a half-braiding on generators](../../CatLib/FusionCategory/Gra
 
 ## Scope
 
-The action data in the classification retain the homogeneous multiplication and associator, and the local equivalences use tensorators on all pairs. Constructing a crossed product from the reduced data alone and assembling the specific 2-categorical biequivalence remain open.
+The action data in the classification retain the homogeneous multiplication and associator, and the local equivalences use tensorators on all pairs. Adding the unit and finite sums to the construction from reduced data and assembling the specific 2-categorical biequivalence remain open.
