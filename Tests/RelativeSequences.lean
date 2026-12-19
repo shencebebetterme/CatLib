@@ -37,6 +37,8 @@ import CatLib.TensorCategory.Module.DualTriangle
 import CatLib.TensorCategory.Module.ExtensionSquare
 import CatLib.TensorCategory.RelativeSequence.MarkedOrbit
 import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
+import CatLib.FusionCategory.Deligne.RegularCounterexample
+import CatLib.TensorCategory.RelativeSequence.NoActionComparison
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -683,3 +685,30 @@ open CatLib CatLib.RelativeSequence
 -- Definition 3.1(ii) and marked extensions.
 #print axioms CatLib.RelativeSequence.Extension.ofSequence
 #print axioms CatLib.RelativeSequence.Extension.conditions
+
+-- Theorem 3.6 and the obstruction to the printed final actions.
+#print axioms CatLib.RelativeSequence.ActionObstruction.two_nonunits
+#print axioms CatLib.RelativeSequence.ActionObstruction.not_full
+#print axioms CatLib.Semisimple.faithful_on_simples
+#print axioms CatLib.DeligneTensorProduct.faithful_on_pairs
+#print axioms CatLib.RelativeSequence.ActionObstruction.post_full
+#print axioms CatLib.RelativeSequence.ActionObstruction.post_not_equivalence
+#print axioms CatLib.RelativeSequence.ActionObstruction.regular_not_equivalence
+#print axioms CatLib.RelativeSequence.ActionObstruction.action_nonzero
+#print axioms CatLib.RelativeSequence.ActionObstruction.action_faithful
+#print axioms CatLib.RelativeSequence.ActionObstruction.exterior_action_faithful
+#print axioms CatLib.RelativeSequence.ActionObstruction.kernelFunctor
+#print axioms CatLib.RelativeSequence.ActionObstruction.Obstructed
+#print axioms CatLib.RelativeSequence.ActionObstruction.obstructed
+#print axioms CatLib.RelativeDeligneTensorProduct.atUnit_equivalence
+#print axioms CatLib.RelativeDeligneTensorProduct.atUnit_square
+#print axioms CatLib.RelativeSequence.ActionObstruction.tensor_not_equivalence
+#print axioms CatLib.RelativeSequence.ActionObstruction.rex_not_equivalence
+#print axioms CatLib.RelativeSequence.ActionObstruction.Distinguishes
+#print axioms CatLib.RelativeSequence.ActionObstruction.regular_separates
+#print axioms CatLib.RelativeSequence.ActionObstruction.whole_kernel
+#print axioms CatLib.RelativeSequence.ActionObstruction.parity
+
+-- The two natural isomorphisms fail for the regular example.
+#print axioms CatLib.RelativeSequence.ActionObstruction.Distinguishes.no_action_iso
+#print axioms CatLib.RelativeSequence.ActionObstruction.Distinguishes.no_action_induction

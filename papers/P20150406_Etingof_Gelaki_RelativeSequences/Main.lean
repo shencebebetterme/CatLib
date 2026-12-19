@@ -37,6 +37,8 @@ public import CatLib.TensorCategory.Module.DualTriangle
 public import CatLib.TensorCategory.Module.ExtensionSquare
 public import CatLib.TensorCategory.RelativeSequence.MarkedOrbit
 public import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
+public import CatLib.FusionCategory.Deligne.RegularCounterexample
+public import CatLib.TensorCategory.RelativeSequence.NoActionComparison
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -683,3 +685,30 @@ open CatLib CatLib.RelativeSequence
 -- Definition 3.1(ii) and marked extensions.
 #check CatLib.RelativeSequence.Extension.ofSequence
 #check CatLib.RelativeSequence.Extension.conditions
+
+-- Theorem 3.6 and the obstruction to the printed final actions.
+#check CatLib.RelativeSequence.ActionObstruction.two_nonunits
+#check CatLib.RelativeSequence.ActionObstruction.not_full
+#check CatLib.Semisimple.faithful_on_simples
+#check CatLib.DeligneTensorProduct.faithful_on_pairs
+#check CatLib.RelativeSequence.ActionObstruction.post_full
+#check CatLib.RelativeSequence.ActionObstruction.post_not_equivalence
+#check CatLib.RelativeSequence.ActionObstruction.regular_not_equivalence
+#check CatLib.RelativeSequence.ActionObstruction.action_nonzero
+#check CatLib.RelativeSequence.ActionObstruction.action_faithful
+#check CatLib.RelativeSequence.ActionObstruction.exterior_action_faithful
+#check CatLib.RelativeSequence.ActionObstruction.kernelFunctor
+#check CatLib.RelativeSequence.ActionObstruction.Obstructed
+#check CatLib.RelativeSequence.ActionObstruction.obstructed
+#check CatLib.RelativeDeligneTensorProduct.atUnit_equivalence
+#check CatLib.RelativeDeligneTensorProduct.atUnit_square
+#check CatLib.RelativeSequence.ActionObstruction.tensor_not_equivalence
+#check CatLib.RelativeSequence.ActionObstruction.rex_not_equivalence
+#check CatLib.RelativeSequence.ActionObstruction.Distinguishes
+#check CatLib.RelativeSequence.ActionObstruction.regular_separates
+#check CatLib.RelativeSequence.ActionObstruction.whole_kernel
+#check CatLib.RelativeSequence.ActionObstruction.parity
+
+-- The two natural isomorphisms fail for the regular example.
+#check CatLib.RelativeSequence.ActionObstruction.Distinguishes.no_action_iso
+#check CatLib.RelativeSequence.ActionObstruction.Distinguishes.no_action_induction
