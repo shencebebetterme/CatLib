@@ -743,7 +743,22 @@ $$
 $$
 The sum of the images of any family of intertwiners admits an equivariant retraction. [Projecting a global primitive](../../CatLib/FusionCategory/Frobenius/PacketLift.lean) onto that sum lets one change the primitive of each individual class.
 
-Take $W=V|_N$ and solve the linear equations $X\rho(D_i)=\rho(D_i)X$. If their solution space has dimension $e$, any gap strictly smaller than $e$ proves detection. Equality of the right hand side spaces suffices because the identity commutes with every motion. The [packet patching criterion](../../CatLib/FusionCategory/Frobenius/IncidenceTests.lean) now uses the strict numerical test. It remains open for the systems surviving the other tests.
+Take $W=V|_N$ and solve the linear equations $X\rho(D_i)=\rho(D_i)X$. If their solution space has dimension $e$, any gap strictly smaller than $e$ proves detection. Equality of the right hand side spaces suffices because the identity commutes with every motion. This strict numerical test is a special case of the following family.
+
+### Testing additional twists
+
+Choose any set $A$ of twists $T_{ad}$ with $q<a<d$. Let $E_A$ be the endomorphisms commuting with the packet motions and every chosen twist. Inside $C_{\rm loc}(V)$ retain only the vectors $u$ satisfying
+$$
+(\rho(T^{-1})-I)u\in C(V) \qquad (T\in A).
+$$
+Call the resulting space $Z_A$. The [bound with additional twists](../../CatLib/FusionCategory/Frobenius/PacketTailBound.lean) is
+$$
+\dim K\cdot\dim E_A+\dim C(V)\le\dim Z_A .
+$$
+
+Indeed, suppose every active affine motion takes $y$ to $z$. The [five-point relation](../../CatLib/FusionCategory/Frobenius/PacketCrossing.lean) shows that $T D_i T^{-1}$ also takes $y$ to $z$. In the crossing case its expression $D_a D_d^{-1} D_i D_a^{-1} D_d$ alternates between the two points. Applying $T^{-1}$ and subtracting the original equations proves the displayed condition for $u=z-y$. The same argument with the zero cocycle gives $C(V)\subseteq Z_A$. Projecting by maps in $E_A$ preserves this condition.
+
+An empty collection gives the commutant test. Adding twists can shrink both $Z_A$ and $E_A$, so one can choose the collection separately for each coefficient system. The remaining [linear criterion for Theorem 1.1](../../CatLib/FusionCategory/Frobenius/IncidenceTests.lean) asks for one collection with $\dim Z_A-\dim C(V)<\dim E_A$ on each surviving system of six or more marks. The existence of such a collection is open.
 
 ## Conditional proof and assumptions
 

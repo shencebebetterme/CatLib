@@ -52,9 +52,10 @@ variable {c : S} (qc : Gap q c) (first : ∀ i : S, p ≤ i)
 include ok size hr irr pq qc first
 
 include s e in
-theorem projected_of_lift (lift : CanLift B p q M) :
+theorem projected_formula (lift : CanLift B p q M) :
+    ∃ u : ι → B, (∀ i, (u i,e i) ∈ compatible s p q) ∧
     ∃ F : ((ι → L) × ↥(testValues M (active p q))) →ₗ[ℂ] deletedValues p q M,
-      Function.Injective F := by
+      Function.Injective F ∧ ∀ t, (F t).val = (∑ i, (t.1 i).val (u i)) - t.2.val := by
   have eq (i : ι) : ∃ u : B, (u,e i) ∈ compatible s p q := by
     obtain ⟨t,ht⟩ := snd_onto s ok size hr irr pq qc first (e i)
     change t.val.2 = e i at ht
@@ -72,7 +73,7 @@ theorem projected_of_lift (lift : CanLift B p q M) :
   have mem (t) : F t ∈ deletedValues p q M :=
     Submodule.sub_mem _ (Submodule.sum_mem _ (fun i _ => push_value (t.1 i) (loc i)))
       (global_le_local t.2.property)
-  refine ⟨F.codRestrict _ mem,(injective_iff_map_eq_zero _).mpr ?_⟩
+  refine ⟨u,hu,F.codRestrict _ mem,(injective_iff_map_eq_zero _).mpr ?_,fun _ => rfl⟩
   rintro ⟨f,t⟩ h
   have z : (∑ i, (f i).val (u i)) - t.val = 0 := congrArg Subtype.val h
   obtain ⟨v,hv⟩ := t.property
@@ -87,6 +88,13 @@ theorem projected_of_lift (lift : CanLift B p q M) :
     rw [sub_right_comm,hy i j hj,add_sub_cancel_right]
   subst f
   exact Prod.ext rfl (Subtype.ext (by simpa using z))
+
+include s e in
+theorem projected_of_lift (lift : CanLift B p q M) :
+    ∃ F : ((ι → L) × ↥(testValues M (active p q))) →ₗ[ℂ] deletedValues p q M,
+      Function.Injective F := by
+  obtain ⟨_,_,F,hF,_⟩ := projected_formula ok size hr irr pq s e qc first lift
+  exact ⟨F,hF⟩
 
 theorem bound_of_lift [FiniteDimensional ℂ W] (lift : CanLift B p q M) :
     finrank ℂ (invisible B) * finrank ℂ L + finrank ℂ (testValues M (active p q)) ≤

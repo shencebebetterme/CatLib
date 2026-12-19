@@ -1707,6 +1707,16 @@ end
 #print axioms External.Chord.PacketTest.commutant_bound
 #print axioms External.Chord.PacketTest.enough_values
 #print axioms External.Chord.PacketTest.detect_commutant
+#print axioms External.Chord.PacketTest.projected_formula
+#print axioms External.Chord.PacketTest.crossed
+#print axioms External.Chord.PacketTest.difference_value
+#print axioms External.Chord.PacketTest.push_global
+#print axioms External.Chord.PacketTest.global_tail
+#print axioms External.Chord.PacketTest.projected_tail
+#print axioms External.Chord.PacketTest.tail_bound
+#print axioms External.Chord.PacketTest.enough_tail
+#print axioms External.Chord.PacketTest.detect_tail
+#print axioms External.Chord.PacketTest.EnoughTail.basic
 #print axioms External.Chord.Defect.matrix_detection
 #print axioms PathGeometry.TwoCharts.joint
 #print axioms PathGeometry.branch_face
