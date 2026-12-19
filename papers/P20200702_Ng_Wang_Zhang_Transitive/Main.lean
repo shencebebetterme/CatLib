@@ -12,6 +12,7 @@ public import CatLib.Modular.Transitive.RibbonClassification
 public import CatLib.Modular.Transitive.Enumeration
 public import CatLib.Modular.Transitive.SuperSplit
 public import CatLib.Modular.Transitive.SuperTannakian
+public import CatLib.Modular.Transitive.SuperRelativeProduct
 
 /-! # Modular categories with transitive Galois actions
 
@@ -198,3 +199,25 @@ open CatLib CatLib.Transitive
 
 -- Theorem 7.6(iii), including arbitrary braided embeddings.
 #check SuperAction.no_tannakian
+
+-- Theorem 7.13. Relative prime factors and inequivalence.
+#check SuperCenter.transparent_support
+#check SuperCenter.simple_mixed
+#check SuperCenter.projective
+#check SSimple
+#check SuperAction.invertible
+#check SuperAction.adjoint
+#check SuperAction.separates
+#check SFactorization
+#check SuperAction.generated
+#check SuperAction.factors
+#check SuperAction.complete
+#check SuperAction.unique
+#check SuperAction.le_of_embedding
+#check SuperAction.inequivalent
+#check Complementary
+#check SuperAction.relative
+#check SuperAction.complement
+#check SuperAction.remove
+#check SuperAction.decomposition
+#check SuperAction.product
