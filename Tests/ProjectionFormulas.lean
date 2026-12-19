@@ -10,6 +10,7 @@ import CatLib.TensorCategory.ExactSequence.Central.MonoidalKleisli
 import CatLib.CategoryTheory.Monoidal.EilenbergMoore.Projection
 import CatLib.CategoryTheory.Monoidal.EilenbergMoore.Associator
 import CatLib.TensorCategory.ExactSequence.Central.MonoidalAlgebras
+import CatLib.TensorCategory.ExactSequence.Central.ComparisonEquivalence
 
 /-! # Projection formulas and induced functors on centers of monoidal categories
 
@@ -135,3 +136,22 @@ open CatLib
 #print axioms MonoidalEM.right_eq
 #print axioms MonoidalEM.strength
 #print axioms MonoidalEM.projection
+
+-- Theorems E and F, including the strong comparison on reflexive generators.
+#print axioms MonoidalEM.comparison_bilin
+#print axioms MonoidalEM.comparison
+#print axioms MonoidalEM.comparison_one
+#print axioms MonoidalEM.comparison_tensor
+#print axioms MonoidalEM.forget_square
+#print axioms MonoidalEM.free_square
+#print axioms MonoidalEM.comparison_unique
+#print axioms MonoidalEM.transpose
+#print axioms MonoidalEM.algebra_comparison
+#print axioms MonoidalEM.comparison_exact
+#print axioms MonoidalEM.tensor_isIso
+#print axioms MonoidalEM.tensor_free_isIso
+#print axioms MonoidalEM.strong
+#print axioms MonoidalEM.generated
+#print axioms MonoidalEM.equivalence
+#print axioms MonoidalEM.monoidalComparison
+#print axioms MonoidalEM.crude_monadicity

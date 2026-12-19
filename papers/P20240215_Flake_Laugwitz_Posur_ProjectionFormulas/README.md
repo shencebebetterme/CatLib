@@ -32,4 +32,8 @@ Assume tensoring on both sides preserves reflexive coequalizers in C. [Descent](
 
 [Projection formulas](../../CatLib/TensorCategory/ExactSequence/Central/MonoidalAlgebras.lean) for a presenting adjunction imply invertibility of the two strengths of T. The left strength at the unit identifies the endofunctor with tensoring on the right by T(𝟙), so preservation by T follows from preservation by tensoring. Both projection formulas then hold for the algebra adjunction (Lemma 6.13).
 
-The comparison, local module results and Hopf algebra applications remain outside this reader.
+The [comparison](../../CatLib/TensorCategory/ExactSequence/Central/AlgebraComparison.lean) to algebras over the adjunction monad has a unique lax monoidal structure compatible with the forgetful triangle (Theorem 6.15). The free triangle is also monoidal and the comparison respects transposition. This completes the three claims of Theorem E.
+
+For [crude monoidal monadicity](../../CatLib/TensorCategory/ExactSequence/Central/MonoidalMonadicity.lean), assume also that D admits reflexive coequalizers preserved by tensoring and R preserves them. The comparison preserves them as well. Its tensorator on free objects is invertible, and [descent in both variables](../../CatLib/CategoryTheory/Monoidal/EilenbergMoore/Generation.lean) suffices whenever every object of D admits a reflexive presentation by objects in the image of F. If R reflects isomorphisms, the counit gives precisely such presentations. Beck's theorem and this strong monoidal structure give a [monoidal equivalence](../../CatLib/TensorCategory/ExactSequence/Central/ComparisonEquivalence.lean) compatible with both triangles (Theorem F, 6.22). As in Mathlib's reflexive monadicity theorem the two categories share a morphism universe.
+
+The comparison here targets algebras over the adjunction monad. The explicit central module identification, local module results and Hopf algebra applications remain outside this reader.
