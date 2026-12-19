@@ -34,6 +34,8 @@ import CatLib.TensorCategory.RelativeSequence.DualExistence
 import CatLib.TensorCategory.RelativeSequence.MarkedDuality
 import CatLib.TensorCategory.RelativeSequence.Representatives
 import CatLib.TensorCategory.Module.DualTriangle
+import CatLib.TensorCategory.Module.ExtensionSquare
+import CatLib.TensorCategory.RelativeSequence.MarkedOrbit
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -626,3 +628,25 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RestrictAction.triangleDualIso
 #print axioms CatLib.RestrictAction.triangleDualIso_monoidal
 #print axioms CatLib.RelativeSequence.dual_on
+
+-- Extension and comparison of endofunctors across the marked slice.
+#print axioms CatLib.RelativeSequence.markedSlice
+#print axioms CatLib.RelativeSequence.marked_orbit
+#print axioms CatLib.ExtensionLift.orbit
+#print axioms CatLib.ExtensionLift.lift
+#print axioms CatLib.ExtensionLift.comparison
+#print axioms CatLib.ExtensionLift.atSlice
+#print axioms CatLib.ExtensionLift.hom_ext
+#print axioms CatLib.ExtensionLift.unit
+#print axioms CatLib.ExtensionLift.mul
+#print axioms CatLib.ExtensionLift.unit_app
+#print axioms CatLib.ExtensionLift.mul_app
+#print axioms CatLib.ExtensionLift.natural
+#print axioms CatLib.ExtensionLift.natural_obj
+#print axioms CatLib.ExtensionLift.monoidal
+#print axioms CatLib.ExtensionLift.underlying
+#print axioms CatLib.ExtensionLift.unique
+#print axioms CatLib.ExtensionLift.lineator_square
+#print axioms CatLib.ExtensionLift.transport_square
+#print axioms CatLib.ExtensionLift.marked
+#print axioms CatLib.ExtensionLift.square

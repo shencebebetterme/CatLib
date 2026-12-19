@@ -34,6 +34,8 @@ public import CatLib.TensorCategory.RelativeSequence.DualExistence
 public import CatLib.TensorCategory.RelativeSequence.MarkedDuality
 public import CatLib.TensorCategory.RelativeSequence.Representatives
 public import CatLib.TensorCategory.Module.DualTriangle
+public import CatLib.TensorCategory.Module.ExtensionSquare
+public import CatLib.TensorCategory.RelativeSequence.MarkedOrbit
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -626,3 +628,25 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RestrictAction.triangleDualIso
 #check CatLib.RestrictAction.triangleDualIso_monoidal
 #check CatLib.RelativeSequence.dual_on
+
+-- Extension and comparison of endofunctors across the marked slice.
+#check CatLib.RelativeSequence.markedSlice
+#check CatLib.RelativeSequence.marked_orbit
+#check CatLib.ExtensionLift.orbit
+#check CatLib.ExtensionLift.lift
+#check CatLib.ExtensionLift.comparison
+#check CatLib.ExtensionLift.atSlice
+#check CatLib.ExtensionLift.hom_ext
+#check CatLib.ExtensionLift.unit
+#check CatLib.ExtensionLift.mul
+#check CatLib.ExtensionLift.unit_app
+#check CatLib.ExtensionLift.mul_app
+#check CatLib.ExtensionLift.natural
+#check CatLib.ExtensionLift.natural_obj
+#check CatLib.ExtensionLift.monoidal
+#check CatLib.ExtensionLift.underlying
+#check CatLib.ExtensionLift.unique
+#check CatLib.ExtensionLift.lineator_square
+#check CatLib.ExtensionLift.transport_square
+#check CatLib.ExtensionLift.marked
+#check CatLib.ExtensionLift.square
