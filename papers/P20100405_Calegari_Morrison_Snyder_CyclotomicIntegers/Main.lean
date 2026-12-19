@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Dimension.GraphIndex
 public import CatLib.NumberTheory.SmallHouse.TwoRoots
+public import CatLib.NumberTheory.CyclotomicOutliers.DegreeBound
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -146,3 +147,19 @@ open CatLib CatLib.CyclotomicMean
 #check RootedGraph.dichotomy
 #check RootedGraph.cyclotomic_iff
 #check RootedGraph.small
+
+-- Effective degree bound for squares with few exceptional conjugates.
+#check Sample.conductor_length
+#check Sample.length_bound
+#check lengthCap
+#check short_of_house
+#check Sample.count_fixing
+#check Sample.relative_decay
+#check Sample.conditional_moment
+#check Sample.fiber_bound
+#check Sample.reconstruct
+#check power_estimate
+#check testPower
+#check testPower_gap
+#check degreeCap
+#check degree_bound

@@ -13,6 +13,12 @@ The proof works uniformly in the matrix size. [A rank bound](../../CatLib/Linear
 
 For [Theorem 1.0.3](https://arxiv.org/pdf/1004.0665v2#page=1), [graph_exclusion](../../CatLib/FusionCategory/Dimension/GraphIndex.lean) rules out realization of the index as the FP dimension of **any** object of a fusion category over an algebraically closed field of characteristic zero, with field and homs in universe zero. Applying this to finite-depth subfactors requires the external construction of the even part and the identification of the dimension of its canonical object with the index.
 
+### An explicit degree bound
+
+[degree_bound](../../CatLib/NumberTheory/CyclotomicOutliers/DegreeBound.lean) gives an integer bound for the degree of a cyclotomic integer of house at most H with at most K conjugates outside the closed disk of radius four, provided its own modulus is at least 4 + 1/q. All three inputs are natural numbers and q is positive. This proof is independent of the ultrafilter argument above.
+
+First [bound the length](../../CatLib/NumberTheory/CyclotomicOutliers/LengthBound.lean) of an expression as a sum of roots of unity. Expand a high power by the multinomial theorem. Average over automorphisms fixing the roots of order dividing a factorial M. [Decay of the averages](../../CatLib/NumberTheory/CyclotomicOutliers/RelativeDecay.lean) allows [recovery of each group of terms with equal M-th powers](../../CatLib/NumberTheory/CyclotomicOutliers/Reconstruction.lean) up to error one. If the degree were large, the [exceptional conjugates](../../CatLib/NumberTheory/CyclotomicOutliers/ConditionalMoment.lean) would contribute at most one more. [An explicit choice of the power](../../CatLib/NumberTheory/CyclotomicOutliers/Growth.lean) makes the gap outweigh both errors and the polynomial growth of the number of terms. The resulting bound is very large.
+
 ## Small dimensions
 
 * [house_cos](../../CatLib/NumberTheory/SmallHouse/Maximum.lean) identifies every cyclotomic house strictly below two as twice the cosine of π divided by an integer at least two. The house is the maximum modulus over all conjugates. [fp_cos](../../CatLib/FusionCategory/Dimension/GraphIndex.lean) applies this to arbitrary objects and includes the endpoint two separately.
