@@ -6,8 +6,8 @@ Created: 2026-12-19 11:20:34 +08:00
 module
 
 public import CatLib.FusionCategory.Frobenius.BranchFour
-public import CatLib.FusionCategory.Frobenius.PacketSectorSingle
-public import CatLib.FusionCategory.Frobenius.PacketGrid
+public import CatLib.FusionCategory.Frobenius.PacketSharedPatching
+public import CatLib.FusionCategory.Frobenius.PacketCrossingTests
 
 /-! # Restricting the geometric input to a single incidence -/
 @[expose] public section
@@ -53,10 +53,13 @@ structure FanTests : Prop where
   rank : SectorTests B
   single : UsableTests B
   direct : ∀ p q : S, Gap p q → ∀ c ∈ active p q, directSpace B c p q ≠ ⊥
+  crossing : ∀ l p q c : S, Gap p q → Gap q c → (∀ i : S, p ≤ i) → (∀ i : S, i ≤ l) →
+    CrossingTests B l p q c
 
 theorem fan_tests [FiniteDimensional ℂ B] {b : groupCohomology.cocycles₁ B} {x : S → B}
     (w : WindowWitness B b x) : FanTests B :=
-  ⟨different_fans w,sector_tests w,usable_tests w,fun _ _ g _ hc => direct_ne w g hc⟩
+  ⟨different_fans w,sector_tests w,usable_tests w,fun _ _ g _ hc => direct_ne w g hc,
+    fun _ _ _ _ => crossing_tests B w⟩
 
 end External.Chord.PacketTest
 
@@ -76,11 +79,13 @@ def IncidenceTests : Prop :=
         EnoughFixed B → StrictSplits B → NeighborImages B → PacketTest.Necessary B →
         PacketTest.EnoughQuotients B → PacketTest.TriangleTests B → PacketTest.FanTests B →
         PacketTest.StrictValues B → PacketTest.EnoughTail B → PacketTest.HasFrames B →
+        PacketTest.HasShared B →
         ∃ i m j : S, Gap i m ∧ Gap m j ∧ TwoCharts B i j
 
 /-- A purely linear sufficient condition for the ordered boundary step
 above five marks, for systems passing the simple quotient tests.
-For each admissible displacement, one nonzero endomorphism of the
+For each displacement shared by the crossing and all the averaging tests,
+one nonzero endomorphism of the
 packet must send it into the space of globally attainable values. -/
 def PacketPatching : Prop :=
   ∀ (n r : ℕ), 6 ≤ n → 3 ≤ r →
@@ -91,17 +96,17 @@ def PacketPatching : Prop :=
         MovesNeighbors B.ρ → SparseFans B.ρ → LargeNeighbors B.ρ → StrictImages B →
         EnoughFixed B → StrictSplits B → NeighborImages B → PacketTest.Necessary B →
         PacketTest.EnoughQuotients B → PacketTest.TriangleTests B → PacketTest.FanTests B →
-        ∃ p q c : S, Gap p q ∧ Gap q c ∧ (∀ i : S, p ≤ i) ∧
-          PacketTest.Collapses B p q
+        ∃ l p q c : S, Gap p q ∧ Gap q c ∧ (∀ i : S, p ≤ i) ∧ (∀ i : S, i ≤ l) ∧
+          PacketTest.SharedCollapse B l p q c
 
 theorem PacketPatching.incidence (h : PacketPatching) : IncidenceTests := by
   intro n r hn hr S ok size B _ irr parity quad moves sparse large strict enough splits images
-    packets quotients triangles fans _ _ frames
-  obtain ⟨p,q,c,pq,qc,start,collapse⟩ :=
+    packets quotients triangles fans _ _ _ shared
+  obtain ⟨l,p,q,c,pq,qc,start,finish,collapse⟩ :=
     h n r hn hr S ok size B irr parity quad moves sparse large strict enough splits images
       packets quotients triangles fans
-  obtain ⟨u,mem,sep⟩ := frames p q c pq qc start
-  exact (PacketTest.Separates.excludes sep mem collapse).elim
+  obtain ⟨u,mem,sep⟩ := shared l p q c pq qc start finish
+  exact (PacketTest.shared_excludes B sep mem collapse).elim
 
 /-- A sufficient geometric construction with a four-mark source. -/
 def TransverseCurves : Prop :=
@@ -114,14 +119,15 @@ def TransverseCurves : Prop :=
         EnoughFixed B → StrictSplits B → NeighborImages B → PacketTest.Necessary B →
         PacketTest.EnoughQuotients B → PacketTest.TriangleTests B → PacketTest.FanTests B →
         PacketTest.StrictValues B → PacketTest.EnoughTail B → PacketTest.HasFrames B →
+        PacketTest.HasShared B →
         ∃ i m j l : S, Gap i m ∧ Gap m j ∧ j < l ∧ BranchFour B i m j l
 
 theorem TransverseCurves.incidence (h : TransverseCurves) : IncidenceTests := by
   intro n r hn hr S ok size B _ irr parity quad moves sparse large strict enough splits images
-    packets quotients triangles fans values excess frames
+    packets quotients triangles fans values excess frames shared
   obtain ⟨i,m,j,l,im,mj,_,charts⟩ :=
     h n r hn hr S ok size B irr parity quad moves sparse large strict enough splits images
-      packets quotients triangles fans values excess frames
+      packets quotients triangles fans values excess frames shared
   exact ⟨i,m,j,im,mj,charts.charts B ok (by omega)⟩
 
 theorem IncidenceTests.boundary (h : IncidenceTests)
@@ -147,10 +153,11 @@ theorem IncidenceTests.boundary (h : IncidenceTests)
     have quotients := PacketTest.enough_quotients counter
     have values := PacketTest.strict_values B ok (by omega) (by omega) irr ne
     have frames := PacketTest.has_frames counter
+    have shared := PacketTest.has_shared B counter
     have excess := PacketTest.EnoughFrames.tail B ok (PacketTest.HasFrames.enough B frames)
     obtain ⟨i,m,j,im,mj,c⟩ :=
       h n r hn hr S ok size B irr parity quad moves sparse large strict enough splits images
-        packets quotients triangles fans values excess frames
+        packets quotients triangles fans values excess frames shared
     exact bad (c.joint B ok (by omega) (by omega) irr im mj b hb)
   exact matrix_detection B ok (by omega) (by omega) irr strict
 

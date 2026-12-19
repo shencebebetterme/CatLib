@@ -75,10 +75,10 @@ theorem frames_local : frames B p q ≤ localValues B p q := by
 
 variable {B} {b : cocycles₁ B} {x : S → B} {c : S}
 
-theorem with_frame [FiniteDimensional ℂ B] (w : WindowWitness B b x)
-    (pq : Gap p q) (qc : Gap q c) (first : ∀ a : S, p ≤ a) :
-    ∃ u ∈ frames B p q, ∃ y : B, ∀ i ∈ active p q, B.ρ (D i) y - y = u + b (D i) := by
-  obtain ⟨y,z,step,tail⟩ := common_pair w pq qc first
+theorem frame_of_pair (w : WindowWitness B b x) {y z : B}
+    (step : ∀ i : S, i ≠ p → i ≠ q → transform b (D i) y = z)
+    (tail : ∀ a d : S, q < a → a < d → transform b (T a d) y = y ∧ transform b (T a d) z = z) :
+    z-y ∈ frames B p q ∧ ∀ i ∈ active p q, B.ρ (D i) y - y = z-y + b (D i) := by
   have motion (i : S) (hi : i ∈ active p q) : B.ρ (D i) y - y = z-y + b (D i) := by
     simp only [active,Finset.mem_erase] at hi
     have e : B.ρ (D i) y - b (D i) = z := step i hi.2.1 hi.1
@@ -88,8 +88,8 @@ theorem with_frame [FiniteDimensional ℂ B] (w : WindowWitness B b x)
     have e : B.ρ (T a d) (x j) - x j = b (T a d) := w.omitMark j a d aj dj
     change B.ρ _ _ - b _ = _
     rw [← e,sub_sub_cancel]
-  refine ⟨z-y,⟨fun j => y-x j,fun a d qa ad => ?_,fun a d j qa ad aj dj => ?_,
-    fun a d j k aj dj ak dk => ?_,fun i hi j hj ij => ?_,fun f => ?_⟩,y,motion⟩
+  refine ⟨⟨fun j => y-x j,fun a d qa ad => ?_,fun a d j qa ad aj dj => ?_,
+    fun a d j k aj dj ak dk => ?_,fun i hi j hj ij => ?_,fun f => ?_⟩,motion⟩
   · rw [← difference b, (tail a d qa ad).2, (tail a d qa ad).1]
   · rw [← difference b, (tail a d qa ad).1,fix a d j aj dj]
   · rw [sub_sub_sub_cancel_left,← difference b,fix a d k ak dk,fix a d j aj dj]
@@ -103,5 +103,12 @@ theorem with_frame [FiniteDimensional ℂ B] (w : WindowWitness B b x)
       add_sub_add_left_eq_sub]
   have e : B.ρ (D i) t - t = b (D i) := ht ⟨_,m⟩
   rw [map_sub,sub_sub_sub_comm,motion i hi,e,add_sub_cancel_right]
+
+theorem with_frame [FiniteDimensional ℂ B] (w : WindowWitness B b x)
+    (pq : Gap p q) (qc : Gap q c) (first : ∀ a : S, p ≤ a) :
+    ∃ u ∈ frames B p q, ∃ y : B, ∀ i ∈ active p q, B.ρ (D i) y - y = u + b (D i) := by
+  obtain ⟨y,z,step,tail⟩ := common_pair w pq qc first
+  obtain ⟨mem,eq⟩ := frame_of_pair w step tail
+  exact ⟨z-y,mem,y,eq⟩
 
 end CatLib.Frobenius.External.Chord.PacketTest

@@ -784,7 +784,7 @@ $$
 $$
 For $L=E_A$ the space on the right [lies in](../../CatLib/FusionCategory/Frobenius/PacketComparison.lean) $Z_A$. A separating vector by itself implies the same inequality with $1$ in place of $\dim K$.
 
-The [packet patching condition](../../CatLib/FusionCategory/Frobenius/IncidenceTests.lean) now asks that each $u\in F$ admit some nonzero $f\in E$ with $f(u)\in C(V)$. The choice of $f$ can depend on $u$. In any given basis of $F$ it suffices to test the [finite grid](../../CatLib/FusionCategory/Frobenius/PacketGrid.lean) with coordinates $0,\ldots,\dim E$. To see this, start at an injective evaluation and vary one coordinate. Compose with a left inverse at the starting point. Each exceptional coordinate produces a distinct eigenvalue of a single operator on $E$, so at most $\dim E$ values can fail. Changing coordinates in succession gives an injective evaluation on the grid.
+A sufficient condition for [packet patching](../../CatLib/FusionCategory/Frobenius/IncidenceTests.lean) is that each $u\in F$ admit some nonzero $f\in E$ with $f(u)\in C(V)$. The choice of $f$ can depend on $u$. In any given basis of $F$ it suffices to test the [finite grid](../../CatLib/FusionCategory/Frobenius/PacketGrid.lean) with coordinates $0,\ldots,\dim E$. To see this, start at an injective evaluation and vary one coordinate. Compose with a left inverse at the starting point. Each exceptional coordinate produces a distinct eigenvalue of a single operator on $E$, so at most $\dim E$ values can fail. Changing coordinates in succession gives an injective evaluation on the grid.
 
 This proves a sufficient test for a fixed system once the relevant subspaces are known. Proving it uniformly for the remaining representations on six or more marks is open. The five-mark tests, configuration integrality and residual center braid condition are separate inputs.
 
@@ -849,6 +849,41 @@ k\dim L\le
 \xrightarrow{f\times f} W^2\longrightarrow W^2/C_W\right).
 $$
 A relation in the quotient would give a global correction of a linear combination of the projected primitive equations. Lifting this correction contradicts independence of the restricted classes. Thus [one nonzero projection](../../CatLib/FusionCategory/Frobenius/PacketSectorSingle.lean) for which all the pairs are correctable proves detection. The same test works directly on $V$ using the identity map. Proving detection for systems that pass all these necessary tests remains open.
+
+### The product of two crossing twists
+
+Let $p,q,c$ be the first three marks and $l$ the last, with at least five marks. Set $P=\rho(T_{pc})$, $Q=\rho(T_{lq})$ and let $H=F_{pq}$ be the vectors fixed by all twists on the remaining marks after removing $p,q$. Inside $H$ write
+$$
+J=H\cap\ker(P-I)\cap\ker(Q-I),\qquad R=H\cap\ker(QP-I).
+$$
+The [product bound](../../CatLib/FusionCategory/Frobenius/PacketProductDetection.lean) gives $k+\dim J\le\dim R$ for $k=\dim K$. In particular **$R=J$ proves boundary detection**.
+
+To see the source of the bound, let $y,z$ be the two points from the exchanged chart. The original cut through $l,c$ has an affine primitive $o$ fixed by both crossing twists and all tail twists. The first active motion acts as the first crossing twist and the last as the inverse of the second, since the adjacent twists act trivially in a missed class. Thus the [endpoint equations](../../CatLib/FusionCategory/Frobenius/PacketCrossingFixed.lean) give
+$$
+t=y-o\in H,\qquad Pt=z-o,\qquad QPt=t,\qquad u=z-y=(P-I)t .
+$$
+The possible displacements from these equations form $(P-I)R$, of dimension $\dim R-\dim J$. A missed class imposes further restrictions on this same $u$.
+
+* Require $u\in F$ from the exchanged chart.
+* For each active $a$, use the two sectors at $a$ from the averaging argument. Choose a pair in them and form the row corrections $s_i$ with $s_a=0$. Require one $t_a$ such that $L_i(t_a-s_i)=u$ for all active $i$, where $L_i=\rho(D_i)-I$. Indeed one may take $t_a$ to be $y$ minus the double average at $a$.
+
+Denote the resulting [intersection](../../CatLib/FusionCategory/Frobenius/PacketSharedValue.lean) with $(P-I)R$ by $U$. For a simple packet constituent $W$, set $L=\operatorname{Hom}_N(V,W)$. Then
+$$
+k\dim L\le\dim\left((C(W)+\sum_{f\in L}f(U))/C(W)\right).
+$$
+The [independence proof](../../CatLib/FusionCategory/Frobenius/PacketSharedRank.lean) works by lifting any relation modulo global solutions. On $V$ itself the identity map gives $k\le\dim(U/(U\cap C(V)))$, proving the product bound. The [packet patching condition](../../CatLib/FusionCategory/Frobenius/IncidenceTests.lean) now asks for a nonzero $f\in E$ taking $u$ into $C(V)$ for each $u\in U$. The [smaller grid](../../CatLib/FusionCategory/Frobenius/PacketSharedPatching.lean) uses any lifts of a basis of $U/(U\cap C(V))$, with the same coordinate range as before. This works because every packet endomorphism preserves $C(V)$.
+
+### Counting the two images
+
+For six or more marks and $k>0$, put $I_P=(P-I)H$, $I_Q=(Q-I)H$ and $h=\dim H$. Both images lie in $H$ by noncrossing. The [three contributions](../../CatLib/FusionCategory/Frobenius/PacketTripleBound.lean) give
+$$
+\dim F_p+\dim F_q+3k+2\dim J+\dim(I_P+I_Q)\le 2h .
+$$
+The two omission estimates give at least $\dim F_p+k$ and $\dim F_q+k$ directions in the opposite kernels modulo $J$. The third contribution comes from $(P-I)R\subseteq I_P\cap I_Q$, since $(P-I)t=-(Q-I)Pt$ on $R$. Now apply rank-nullity to the two operators on $H$. If $I_P+I_Q+J=H$, this improves the earlier adjacent pair inequality to
+$$
+\dim F_p+\dim F_q+3k+\dim J\le h.
+$$
+The universal patching statement is still open, as are the separate five-mark, configuration integrality and center braid inputs.
 
 ## Conditional proof and assumptions
 
