@@ -30,4 +30,10 @@ This uses [the character count](../../CatLib/GroupTheory/CharacterCount.lean) an
 
 For normalized ω the [mixed commutator](../../CatLib/FusionCategory/Pointed/DualCommutator.lean) gives the inverse of the twisting character, up to a constant removed by normalization. Thus [the pairing is perfect](../../CatLib/FusionCategory/Pointed/DualPairing.lean). The [coset presentation](../../CatLib/FusionCategory/Pointed/CosetPresentation.lean) identifies the restriction of μ with ψ⁻¹ up to coboundary, proves (21) on the actual labels and gives the tensor equivalence for (24). The proof works for any sections and any normalization of the dual associator. The existence of a normalization follows from [the cocycle equation](../../CatLib/GroupTheory/AssociatorNormalization.lean).
 
-The group-only formulation of Corollary 5.9 and the examples of §6 remain open.
+## Testing two given groups
+
+[Theorem 5.8 in group cochains](../../CatLib/FusionCategory/Pointed/CosetCriterion.lean) holds for normalized ω. Choose a normal abelian H, a section of G → G/H and [cochains μ and η](../../CatLib/GroupTheory/Naidu/Input.lean) satisfying the module equation and (18). The test asks for a multiplicative bijection from the second group to (21) under which (24) represents its prescribed third cohomology class. All inputs on this side of the theorem are group data.
+
+The reverse implication is independent of how these cochains were found. [Conjugation](../../CatLib/GroupTheory/Naidu/Conjugation.lean) proves the scalar pointedness obstruction vanishes for the algebra with multiplication μ(1,−,−)⁻¹ on H. [Restriction](../../CatLib/GroupTheory/Naidu/Restriction.lean) extends a change of basis on H to a change of the module cochain. Perfectness then [realizes the prescribed η](../../CatLib/GroupTheory/Naidu/Realization.lean) by a choice of section of the dual extension. [Recognition](../../CatLib/GroupTheory/Naidu/Recognition.lean) compares the resulting product and cocycle with those of the target.
+
+[Corollary 5.9](../../CatLib/FusionCategory/Pointed/GroupCriterion.lean) takes both associators trivial. It uses a coset cochain representing the invariant class on H and asks that (24) be a coboundary. The same file proves the braided equivalence criterion for twisted doubles. The family of examples in §6 is outside this reader.

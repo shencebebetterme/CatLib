@@ -7,6 +7,7 @@ module
 
 public import CatLib.Models.GradedVec.Twist.DoubleLagrangianSubcategories
 public import CatLib.Models.GradedVec.Twist.DoubleEquivalenceCriterion
+public import CatLib.FusionCategory.Pointed.GroupCriterion
 
 /-! # Lagrangian subcategories and braided tensor equivalences of twisted quantum doubles of finite groups
 
@@ -54,3 +55,6 @@ open CatLib CatLib.TwistedGradedVec CatLib.TwistedGradedVec.SubgroupDatum
 #check Admissible.dualGroup
 #check Admissible.dualAssociator
 #check TwistedDouble.braided_iff_dual_group
+#check Naidu.Criterion
+#check morita_iff_coset
+#check doubles_iff_coset

@@ -8,6 +8,7 @@ import CatLib.FusionCategory.Pointed.ConjugateAlgebra
 import CatLib.GroupTheory.Naidu.FiberProduct
 import CatLib.FusionCategory.Pointed.DualGenerators
 import CatLib.FusionCategory.Pointed.CosetPresentation
+import CatLib.FusionCategory.Pointed.GroupCriterion
 
 /-! # Categorical Morita equivalence for group-theoretical categories
 
@@ -115,3 +116,22 @@ open CatLib CatLib.TwistedGradedVec CatLib.TwistedGradedVec.SubgroupDatum
 #print axioms Admissible.cosetLabels_mul
 #print axioms Admissible.coset_class
 #print axioms Admissible.coset_equivalence
+
+-- Theorem 5.8 and Corollary 5.9 using only groups and cochains.
+#print axioms Naidu.Section.extend_primitive
+#print axioms Naidu.Data.changeModule
+#print axioms Naidu.Input
+#print axioms Naidu.Input.multiply
+#print axioms Naidu.Input.varpi
+#print axioms Naidu.Input.Presents
+#print axioms Naidu.Data.realize_eta
+#print axioms Naidu.Data.realize
+#print axioms Naidu.Data.recognition
+#print axioms Naidu.Input.conjugation
+#print axioms Naidu.Criterion
+#print axioms SubgroupDatum.input_admissible
+#print axioms SubgroupDatum.input_recognition
+#print axioms morita_iff_coset
+#print axioms centers_iff_coset
+#print axioms doubles_iff_coset
+#print axioms groups_iff_coset
