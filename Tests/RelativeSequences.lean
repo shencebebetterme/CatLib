@@ -12,6 +12,7 @@ import CatLib.TensorCategory.ScalarEquivalence
 import CatLib.TensorCategory.RelativeSequence.FunctorCriterion
 import CatLib.TensorCategory.RelativeSequence.ForwardComparison
 import CatLib.TensorCategory.RelativeSequence.InductionComparison
+import CatLib.TensorCategory.RelativeSequence.RestrictionAction
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -169,3 +170,18 @@ open CatLib CatLib.RelativeSequence
 #print axioms RelativeSequence.forwardIso
 #print axioms RelativeSequence.forwardInduction
 #print axioms RelativeSequence.exact_iff_induction
+
+-- Theorem 4.1. Tensor models, evaluation and the dual action from the exterior equivalence.
+#print axioms FiniteTensorCategory.ofMonoidalEquivalence
+#print axioms FiniteTensorCategory.model
+#print axioms FiniteTensorCategory.resize
+#print axioms DualModel.locallySmall
+#print axioms DualModel.exists_evaluation
+#print axioms RightExactModuleFunctor.faithful_evaluation
+#print axioms DualModel.mixed
+#print axioms LinearAction.along
+#print axioms LinearAction.alongIso
+#print axioms LinearAction.linearAlong
+#print axioms ExteriorModel
+#print axioms restrictionAction
+#print axioms dual_action
