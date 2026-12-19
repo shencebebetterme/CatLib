@@ -31,6 +31,7 @@ import CatLib.TensorCategory.RelativeSequence.FromKernel
 import CatLib.TensorCategory.RelativeSequence.GeneralBaseChange
 import CatLib.TensorCategory.RelativeSequence.InducedEmbedding
 import CatLib.TensorCategory.RelativeSequence.DualExistence
+import CatLib.TensorCategory.RelativeSequence.MarkedDuality
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -578,3 +579,27 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RelativeSequence.exists_general_duality
 #print axioms CatLib.RelativeSequence.dualTranslations_model
 #print axioms CatLib.RelativeSequence.dual_exact_of_full
+
+-- Reconstruction of the dual tensor quotient, with the module actions fixed.
+#print axioms CatLib.RelativeSequence.translationFamily
+#print axioms CatLib.RelativeSequence.JointTranslations
+#print axioms CatLib.RelativeSequence.JointTranslations.weak
+#print axioms CatLib.RelativeSequence.JointTranslations.along
+#print axioms CatLib.RelativeSequence.translationFamilyIso
+#print axioms CatLib.RelativeSequence.ExteriorRight.liftTranslations
+#print axioms CatLib.RelativeSequence.ExteriorRight.liftTranslations_monoidal
+#print axioms CatLib.RelativeSequence.ExteriorRight.translationComparison
+#print axioms CatLib.RelativeSequence.ExteriorRight.fromTranslations
+#print axioms CatLib.RelativeSequence.ExteriorRight.fromTranslations_monoidal
+#print axioms CatLib.RelativeSequence.ExteriorRight.fromTranslations_linear
+#print axioms CatLib.RestrictAction.reconstruct
+#print axioms CatLib.RestrictAction.monoidal_equal
+#print axioms CatLib.RelativeSequence.ExteriorRight.translation_evaluation
+#print axioms CatLib.RelativeSequence.ExteriorRight.fromTranslations_exact
+#print axioms CatLib.RelativeSequence.ExteriorRight.HasQuotient
+#print axioms CatLib.RelativeSequence.ExteriorRight.hasQuotient
+#print axioms CatLib.RelativeSequence.dual_of_quotient
+#print axioms CatLib.RelativeSequence.dualTranslations_joint
+#print axioms CatLib.RelativeSequence.dual_slice_joint
+#print axioms CatLib.RelativeSequence.marked_duality
+#print axioms CatLib.RelativeSequence.ExteriorRight.rightComparisonOfAction

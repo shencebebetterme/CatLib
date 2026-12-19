@@ -73,6 +73,23 @@ variable {D : Type*} [Category.{v} D] [FiniteTensorCategory k D]
     [MonoidalLeftAction D L] (j : D ⥤ E) [j.Monoidal]
 
 include a in
+theorem dual_slice_joint (ex : IsExactModuleAction A M) (ew : IsExactModuleAction B W)
+    (h : letI := RestrictAction.action i W; MixedRankOne.ExteriorAction A V)
+    (r : letI := RestrictAction.action i W
+         letI := d.monoidal
+         letI := RestrictAction.action (d.equiv.functor ⋙ dualTensorFunctor k i W) R
+         letI := RestrictAction.action j R
+         h.inclusion.LeftLinear D) :
+    ∃ (_ : MonoidalLeftAction E U) (_ : LinearModuleCategory E U k),
+      RestrictionModel i V S d.equiv ∧ JointTranslations E S ∧
+        Nonempty (letI := RestrictAction.action j U; (slice S).LeftLinear D) := by
+  let := RestrictAction.action i W
+  let := d.monoidal
+  let := RestrictAction.action (d.equiv.functor ⋙ dualTensorFunctor k i W) R
+  obtain ⟨_,_,res,tr,_,e,⟨lin⟩,⟨t⟩⟩ := dualTranslations_joint i d V S a ex ew h
+  exact ⟨inferInstance,inferInstance,res,tr,⟨transportSlice e j (slice S) h.inclusion t r⟩⟩
+
+include a in
 theorem dual_slice (ex : IsExactModuleAction A M) (ew : IsExactModuleAction B W)
     (h : letI := RestrictAction.action i W; MixedRankOne.ExteriorAction A V)
     (r : letI := RestrictAction.action i W
@@ -83,10 +100,7 @@ theorem dual_slice (ex : IsExactModuleAction A M) (ew : IsExactModuleAction B W)
     ∃ (_ : MonoidalLeftAction E U) (_ : LinearModuleCategory E U k),
       RestrictionModel i V S d.equiv ∧ Translations E S ∧
         Nonempty (letI := RestrictAction.action j U; (slice S).LeftLinear D) := by
-  let := RestrictAction.action i W
-  let := d.monoidal
-  let := RestrictAction.action (d.equiv.functor ⋙ dualTensorFunctor k i W) R
-  obtain ⟨_,_,res,tr,_,e,⟨lin⟩,⟨t⟩⟩ := dualTranslations_model i d V S a ex ew h
-  exact ⟨inferInstance,inferInstance,res,tr,⟨transportSlice e j (slice S) h.inclusion t r⟩⟩
+  obtain ⟨act,lin,res,tr,w⟩ := dual_slice_joint i d V S a j ex ew h r
+  exact ⟨act,lin,res,tr.weak S,w⟩
 
 end CatLib.RelativeSequence

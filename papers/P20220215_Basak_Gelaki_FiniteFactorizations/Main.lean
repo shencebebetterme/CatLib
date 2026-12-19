@@ -12,6 +12,7 @@ public import CatLib.TensorCategory.Factorization.InducedDual
 public import CatLib.TensorCategory.Factorization.FromFactorization
 public import CatLib.TensorCategory.Factorization.Chevalley
 public import CatLib.TensorCategory.Factorization.FiniteFromFunctor
+public import CatLib.TensorCategory.Factorization.MarkedExtension
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -203,3 +204,9 @@ open CatLib
 #check CatLib.FiniteFactorization.firstFactor_monoidal
 #check CatLib.FiniteFactorization.regularPair
 #check CatLib.FiniteFactorization.Exact.exists_dual_sequence
+
+-- Retain the specified kernel module, including its action constraints.
+#check CatLib.FiniteFactorization.Exact.sliceIso
+#check CatLib.FiniteFactorization.Exact.jointTranslations
+#check CatLib.FiniteFactorization.Exact.regular_quotient
+#check CatLib.FiniteFactorization.Exact.marked_extension

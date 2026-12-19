@@ -9,6 +9,7 @@ import CatLib.FusionCategory.Deligne.FromTranslations
 import CatLib.TensorCategory.Factorization.InducedDual
 import CatLib.FusionCategory.Deligne.FromFactorization
 import CatLib.TensorCategory.Factorization.FusionFromFunctor
+import CatLib.FusionCategory.Deligne.MarkedExtension
 
 /-! # Exact factorization with no ambient braiding -/
 
@@ -113,3 +114,6 @@ example {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionC
 -- The quotient functor obtained from the exact factorization.
 #print axioms CatLib.RelativeSequence.ExteriorRight.FunctorPresentation
 #print axioms CatLib.ClosedSimpleClasses.ExactFactorization.exists_dual_sequence
+
+-- Retain the specified kernel module, including its action constraints.
+#print axioms CatLib.ClosedSimpleClasses.ExactFactorization.marked_extension

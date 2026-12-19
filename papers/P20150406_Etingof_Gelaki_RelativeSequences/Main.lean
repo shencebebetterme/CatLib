@@ -31,6 +31,7 @@ public import CatLib.TensorCategory.RelativeSequence.FromKernel
 public import CatLib.TensorCategory.RelativeSequence.GeneralBaseChange
 public import CatLib.TensorCategory.RelativeSequence.InducedEmbedding
 public import CatLib.TensorCategory.RelativeSequence.DualExistence
+public import CatLib.TensorCategory.RelativeSequence.MarkedDuality
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -578,3 +579,27 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RelativeSequence.exists_general_duality
 #check CatLib.RelativeSequence.dualTranslations_model
 #check CatLib.RelativeSequence.dual_exact_of_full
+
+-- Reconstruction of the dual tensor quotient, with the module actions fixed.
+#check CatLib.RelativeSequence.translationFamily
+#check CatLib.RelativeSequence.JointTranslations
+#check CatLib.RelativeSequence.JointTranslations.weak
+#check CatLib.RelativeSequence.JointTranslations.along
+#check CatLib.RelativeSequence.translationFamilyIso
+#check CatLib.RelativeSequence.ExteriorRight.liftTranslations
+#check CatLib.RelativeSequence.ExteriorRight.liftTranslations_monoidal
+#check CatLib.RelativeSequence.ExteriorRight.translationComparison
+#check CatLib.RelativeSequence.ExteriorRight.fromTranslations
+#check CatLib.RelativeSequence.ExteriorRight.fromTranslations_monoidal
+#check CatLib.RelativeSequence.ExteriorRight.fromTranslations_linear
+#check CatLib.RestrictAction.reconstruct
+#check CatLib.RestrictAction.monoidal_equal
+#check CatLib.RelativeSequence.ExteriorRight.translation_evaluation
+#check CatLib.RelativeSequence.ExteriorRight.fromTranslations_exact
+#check CatLib.RelativeSequence.ExteriorRight.HasQuotient
+#check CatLib.RelativeSequence.ExteriorRight.hasQuotient
+#check CatLib.RelativeSequence.dual_of_quotient
+#check CatLib.RelativeSequence.dualTranslations_joint
+#check CatLib.RelativeSequence.dual_slice_joint
+#check CatLib.RelativeSequence.marked_duality
+#check CatLib.RelativeSequence.ExteriorRight.rightComparisonOfAction

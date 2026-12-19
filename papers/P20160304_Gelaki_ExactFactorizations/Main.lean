@@ -11,6 +11,7 @@ public import CatLib.FusionCategory.Deligne.FromTranslations
 public import CatLib.TensorCategory.Factorization.InducedDual
 public import CatLib.FusionCategory.Deligne.FromFactorization
 public import CatLib.TensorCategory.Factorization.FusionFromFunctor
+public import CatLib.FusionCategory.Deligne.MarkedExtension
 
 /-! # Exact factorizations and extensions of fusion categories
 
@@ -113,3 +114,6 @@ open CatLib.ClosedSimpleClasses
 -- The quotient functor obtained from the exact factorization.
 #check CatLib.RelativeSequence.ExteriorRight.FunctorPresentation
 #check CatLib.ClosedSimpleClasses.ExactFactorization.exists_dual_sequence
+
+-- Retain the specified kernel module, including its action constraints.
+#check CatLib.ClosedSimpleClasses.ExactFactorization.marked_extension

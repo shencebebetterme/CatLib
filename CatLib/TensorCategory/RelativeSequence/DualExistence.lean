@@ -6,6 +6,7 @@ Created: 2026-12-19 21:26:22 +08:00
 module
 
 public import CatLib.TensorCategory.RelativeSequence.GeneralDuality
+public import CatLib.TensorCategory.RelativeSequence.TranslationEvaluation
 public import CatLib.TensorCategory.Center.FiniteProducts
 
 /-! # Existence of dual exact sequences in the functor presentation -/
@@ -75,7 +76,7 @@ theorem exists_general_duality [i.Full] (m0 : ∃ m : M, ¬ IsZero m) (l0 : ∃ 
       z.hom.IsMonoidal ∧ RestrictionModel i V S b.equiv ∧ Translations E S ∧
       Nonempty (letI := RestrictAction.action j U; (slice S).LeftLinear D) ∧
       IsExactModuleAction D L ∧ IsIndecomposableModuleCategory k D L ∧
-      Extends j S ∧ IsExact j S := by
+      Extends j S ∧ IsExact j S ∧ HasQuotient S j := by
   let := rightAction T
   let := regularRight T
   let := additive T
@@ -100,8 +101,14 @@ theorem exists_general_duality [i.Full] (m0 : ∃ m : M, ¬ IsZero m) (l0 : ∃ 
   obtain ⟨D,_,_,c,_⟩ := DualModel.exists_evaluation el il l0
   obtain ⟨E,_,_,b,_⟩ := DualModel.exists_evaluation ew iw nw
   obtain ⟨U,_,_,_,_,⟨S⟩⟩ := exists_finiteAbelianDeligne.{v,v+1} k Q L
+  let := c.monoidal
+  let := c.evalAction
+  let := b.monoidal
+  let := (P).secondMonoidal F
+  obtain ⟨act,lin,j,jm,ja,jt,jf,z,zm,res,tr,⟨sl⟩,ed,id',ext,hd⟩ :=
+    general_duality i T V S c m0 l0 el il F ker ex ind dom nor a b
   exact ⟨D,inferInstance,inferInstance,E,inferInstance,inferInstance,Q,inferInstance,inferInstance,
     U,inferInstance,inferInstance,inferInstance,inferInstance,S,a,b,c,
-    general_duality i T V S c m0 l0 el il F ker ex ind dom nor a b⟩
+    act,lin,j,jm,ja,jt,jf,z,zm,res,tr.weak S,⟨sl⟩,ed,id',ext,hd,hasQuotient S j tr hd sl⟩
 
 end CatLib.RelativeSequence

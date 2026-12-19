@@ -27,28 +27,26 @@ open scoped CategoryTheory.Prod MonoidalRightAction
 attribute [local instance] Abelian.hasFiniteBiproducts endofunctorMonoidalCategory
 set_option backward.isDefEq.respectTransparency false
 open FreeModulePresentation
-variable {k : Type v} [Field k] {Q B L : Type*} {W : Type (v+1)}
-    [Category.{v} Q] [Category.{v} B] [Category.{v} L] [Category.{v} W]
-    [FiniteTensorCategory k Q] [FiniteTensorCategory k B]
+variable {k : Type v} [Field k] {Q L : Type*} {W : Type (v+1)}
+    [Category.{v} Q] [Category.{v} L] [Category.{v} W]
+    [FiniteTensorCategory k Q]
     [Abelian L] [Linear k L] [Abelian W] [Linear k W]
-    [MonoidalLeftAction B W] [LinearModuleCategory B W k]
     (T : DeligneTensorProduct.{v,v+1} k Q L W)
-    (f : Qᴹᵒᵖ ⥤ B) [f.Monoidal] (K : L ⥤ W)
-    (p : letI := RestrictAction.action f W
+    (s : MonoidalLeftAction Qᴹᵒᵖ W) (K : L ⥤ W)
+    (p : letI := s
          FreeModulePresentation.pair Qᴹᵒᵖ K ≅ ((unmopFunctor Q).prod (𝟭 L)) ⋙ T.tensor.obj)
 
 attribute [local instance] reverseAbelian
 
 /-- Identify the canonical right action with a given one on the same
 Deligne product. The comparison on the generating family suffices. -/
-@[instance_reducible] def rightComparison :
+@[instance_reducible] def rightComparisonOfAction
+    (r : letI := s; ∀ X : Qᴹᵒᵖ, rightExactLinear k W W (actionLeft W X)) :
     letI := rightAction T
-    @Functor.LeftLinear W W _ _ (𝟭 W) Qᴹᵒᵖ _ _ (rightAction T) (RestrictAction.action f W) := by
+    @Functor.LeftLinear W W _ _ (𝟭 W) Qᴹᵒᵖ _ _ (rightAction T) (s) := by
   let := rightAction T
   let I := slice T
   have l (X : Qᴹᵒᵖ) : rightExactLinear k W W (actionLeft W X) := rex T X.unmop
-  have r (X : Qᴹᵒᵖ) : rightExactLinear k W W (actionLeft W (f.obj X)) :=
-    ⟨(actionLeft_exact _).2,LinearModuleCategory.linear_left _⟩
   let z : FreeModulePresentation.pair Qᴹᵒᵖ I ≅ ((unmopFunctor Q).prod (𝟭 L)) ⋙ T.tensor.obj := by
     refine NatIso.ofComponents (fun u => sliceComp T u.1.unmop u.2) ?_
     rintro ⟨X,m⟩ ⟨Y,n⟩ ⟨g,h⟩
@@ -64,7 +62,29 @@ Deligne product. The comparison on the generating family suffices. -/
     erw [actionHom_def,Category.assoc,w,← Category.assoc,u,Category.assoc,← T.tensor.obj.map_comp]
     simp
   exact (@IsFree.hasLineator k _ Qᴹᵒᵖ L W _ _ _ _ (rightAction T) _ _ _ _ _ _
-    W _ _ _ (RestrictAction.action f W) I (free T) l r K (𝟭 W)
+    W _ _ _ (s) I (free T) l r K (𝟭 W)
     ⟨inferInstanceAs (PreservesFiniteColimits (𝟭 W)),inferInstance⟩ ((FreeModulePresentation.pair Qᴹᵒᵖ I).rightUnitor ≪≫ z ≪≫ p.symm)).some
+
+section
+variable {k : Type v} [Field k] {Q B L : Type*} {W : Type (v+1)}
+    [Category.{v} Q] [Category.{v} B] [Category.{v} L] [Category.{v} W]
+    [FiniteTensorCategory k Q] [FiniteTensorCategory k B]
+    [Abelian L] [Linear k L] [Abelian W] [Linear k W]
+    [MonoidalLeftAction B W] [LinearModuleCategory B W k]
+    (T : DeligneTensorProduct.{v,v+1} k Q L W)
+    (f : Qᴹᵒᵖ ⥤ B) [f.Monoidal] (K : L ⥤ W)
+    (p : letI := RestrictAction.action f W
+         FreeModulePresentation.pair Qᴹᵒᵖ K ≅ ((unmopFunctor Q).prod (𝟭 L)) ⋙ T.tensor.obj)
+
+
+/-- Identify the canonical right action with a given one on the same
+Deligne product. The comparison on the generating family suffices. -/
+@[instance_reducible] def rightComparison :
+    letI := rightAction T
+    @Functor.LeftLinear W W _ _ (𝟭 W) Qᴹᵒᵖ _ _ (rightAction T) (RestrictAction.action f W) := by
+  exact rightComparisonOfAction T (RestrictAction.action f W) K p fun X =>
+    ⟨(actionLeft_exact (M := W) (f.obj X)).2,LinearModuleCategory.linear_left (f.obj X)⟩
+
+end
 
 end CatLib.RelativeSequence.ExteriorRight
