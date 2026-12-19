@@ -6,6 +6,7 @@ Created: 2026-12-17 20:48:36 +08:00
 import CatLib.FusionCategory.Grading.GeneratorIndex
 import CatLib.FusionCategory.Grading.CharacterCenter
 import CatLib.FusionRing.Grading.CenterKernel
+import CatLib.FusionCategory.Grading.ModularGenerator
 
 /-! # Burnside–Brauer for a braided fusion category -/
 
@@ -73,3 +74,12 @@ example {X : C} [Simple X] (h : IsTensorGenerator X) :
 #print axioms BasedRingData.character_basis_bound
 #print axioms BasedRingData.kernel_adjoint_iff
 #print axioms BasedRingData.kernel_adjoint_sum_iff
+
+-- Section 6, including (6.2), Corollary 6.3 and (6.5).
+#print axioms IsTensorGenerator.character_norm_iff
+#print axioms FusionCenter.kernel_iff_centralizes
+#print axioms FusionCenter.all_characters_modular
+#print axioms FusionCenter.generator_iff_unit_centralizer
+#print axioms FusionCenter.all_peripheral_iff_codegree
+#print axioms FusionCenter.all_peripheral_iff_invertible
+#print axioms FusionCenter.generator_peripheral_iff_invertible

@@ -28,7 +28,13 @@ For Definition 4.5 the center consists of complex characters whose value on X ha
 
 [Corollary 4.7](../../CatLib/FusionCategory/Grading/CharacterCenter.lean) gives an explicit bijection for a simple X. The characters in its center in C(X) take every value ξ FPdim(X) exactly once as ξ ranges over the p-th roots of unity, where p is the ambient index. The [uniqueness of normalized eigenfunctionals](../../CatLib/FusionRing/Grading/PeripheralCharacters.lean) forces multiplicativity even for a noncommutative fusion ring.
 
-The Hopf algebra applications and modular comparisons remain outside this reader.
+## Modular categories
+
+[Equation (6.2)](../../CatLib/FusionCategory/Grading/ModularGenerator.lean) identifies the simple labels with all complex ring characters by normalized Hopf links. For a simple tensor generator, [equality of character moduli](../../CatLib/FusionCategory/Grading/GeneratorCharacter.lean) at the generator is equivalent to equality on every simple. For a modular category this holds exactly when the corresponding formal codegree equals the global FP dimension.
+
+For the geometric statements we assume that the ribbon dimensions equal the positive FP dimensions. Under this hypothesis the character kernel detects centralization, and a simple label generates exactly when its only simple centralizer is the unit. [Corollary 6.3 and (6.5)](../../CatLib/FusionCategory/Grading/ModularCharacterCenter.lean) identify the labels in the character center of a simple generator, or the intersection of all simple character centers, with the invertible labels. The positivity assumption matters for the argument in [§6](https://arxiv.org/pdf/1503.04601v1#page=14). Even with the unit as one input, (6.1) would force the ribbon dimensions to be the FP dimensions.
+
+The Hopf algebra examples and Proposition 6.7 remain outside this reader.
 
 ## Check
 

@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Grading.GeneratorIndex
 public import CatLib.FusionCategory.Grading.CharacterCenter
 public import CatLib.FusionRing.Grading.CenterKernel
+public import CatLib.FusionCategory.Grading.ModularGenerator
 
 /-! # On an analogue of a Brauer theorem for fusion categories
 
@@ -65,3 +66,12 @@ open CatLib
 #check BasedRingData.character_basis_bound
 #check BasedRingData.kernel_adjoint_iff
 #check BasedRingData.kernel_adjoint_sum_iff
+
+-- Section 6, including (6.2), Corollary 6.3 and (6.5).
+#check IsTensorGenerator.character_norm_iff
+#check FusionCenter.kernel_iff_centralizes
+#check FusionCenter.all_characters_modular
+#check FusionCenter.generator_iff_unit_centralizer
+#check FusionCenter.all_peripheral_iff_codegree
+#check FusionCenter.all_peripheral_iff_invertible
+#check FusionCenter.generator_peripheral_iff_invertible
