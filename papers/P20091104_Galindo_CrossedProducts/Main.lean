@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.Grading.CrossedMaps
 public import CatLib.FusionCategory.Grading.CentralMixedHexagon
 public import CatLib.FusionCategory.Grading.CentralLineHexagons
 public import CatLib.FusionCategory.Grading.GeneratorHalfBraiding
+public import CatLib.FusionCategory.Grading.CentralBraidingCriterion
 
 /-! # Crossed product tensor categories
 
@@ -130,3 +131,25 @@ open CatLib CatLib.FusionGrading
 #check Frame.GeneratorCrossing.first
 #check Frame.GeneratorCrossing.second
 #check Frame.GeneratorCrossing.extend
+
+-- Sufficiency of (5.3)–(5.6) and Theorem 5.4.
+#check TensorFactors.valid_of_halfBraidings
+#check CrossingSquare.interchange
+#check CrossingSquare.rotate
+#check RelativeHalfBraiding.twist
+#check RelativeHalfBraiding.intertwine_change
+#check Frame.twisted_product
+#check Frame.neutralGenerator
+#check Frame.CenterTables.liftPair
+#check Frame.CenterTables.pair_encoded
+#check Frame.line_swap
+#check FactorTrees.left_block_iff
+#check FactorTrees.right_block_iff
+#check FactorTrees.ascend
+#check Frame.CenterTables.left_product
+#check Frame.CenterTables.right_product
+#check Frame.CenterTables.upperGenerator
+#check Frame.CenterTables.lowerGenerator
+#check Frame.CenterTables.Reduced
+#check Frame.CenterTables.coherent_iff
+#check Frame.reducedClassification

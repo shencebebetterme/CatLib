@@ -12,6 +12,7 @@ import CatLib.FusionCategory.Grading.CrossedMaps
 import CatLib.FusionCategory.Grading.CentralMixedHexagon
 import CatLib.FusionCategory.Grading.CentralLineHexagons
 import CatLib.FusionCategory.Grading.GeneratorHalfBraiding
+import CatLib.FusionCategory.Grading.CentralBraidingCriterion
 
 /-! # Crossed product tensor categories
 
@@ -130,3 +131,25 @@ open CatLib CatLib.FusionGrading
 #print axioms Frame.GeneratorCrossing.first
 #print axioms Frame.GeneratorCrossing.second
 #print axioms Frame.GeneratorCrossing.extend
+
+-- Sufficiency of (5.3)–(5.6) and Theorem 5.4.
+#print axioms TensorFactors.valid_of_halfBraidings
+#print axioms CrossingSquare.interchange
+#print axioms CrossingSquare.rotate
+#print axioms RelativeHalfBraiding.twist
+#print axioms RelativeHalfBraiding.intertwine_change
+#print axioms Frame.twisted_product
+#print axioms Frame.neutralGenerator
+#print axioms Frame.CenterTables.liftPair
+#print axioms Frame.CenterTables.pair_encoded
+#print axioms Frame.line_swap
+#print axioms FactorTrees.left_block_iff
+#print axioms FactorTrees.right_block_iff
+#print axioms FactorTrees.ascend
+#print axioms Frame.CenterTables.left_product
+#print axioms Frame.CenterTables.right_product
+#print axioms Frame.CenterTables.upperGenerator
+#print axioms Frame.CenterTables.lowerGenerator
+#print axioms Frame.CenterTables.Reduced
+#print axioms Frame.CenterTables.coherent_iff
+#print axioms Frame.reducedClassification
