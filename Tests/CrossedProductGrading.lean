@@ -9,6 +9,7 @@ import CatLib.FusionCategory.Grading.CrossedClassification
 import CatLib.FusionCategory.Grading.CentralBraiding
 import CatLib.FusionCategory.Grading.CrossedComparisons
 import CatLib.FusionCategory.Grading.CrossedMaps
+import CatLib.FusionCategory.Grading.CentralMixedHexagon
 
 /-! # Crossed product tensor categories
 
@@ -83,3 +84,23 @@ open CatLib CatLib.FusionGrading
 #print axioms crossedClassification
 #print axioms crossedClassification_apply
 #print axioms crossedClassification_symm_apply
+
+-- Definition 5.3 and Theorem 5.4. Central exchange and the mixed hexagons.
+#print axioms RelativeHalfBraiding.tensor_change
+#print axioms RelativeHalfBraiding.exchange
+#print axioms RelativeCenter.exchange
+#print axioms RelativeCenter.invertible
+#print axioms RelativeCenter.supported
+#print axioms RelativeCenter.supportedIso
+#print axioms Frame.relativeLine
+#print axioms Frame.centralFactor
+#print axioms Frame.forget_relativeFactorIso
+#print axioms Frame.centralExchange
+#print axioms Frame.centralExchange_spec
+#print axioms Frame.CenterTables
+#print axioms Frame.centerClassification
+#print axioms RelativeCenter.comparison_iso
+#print axioms RelativeCenter.comparison_tensor
+#print axioms Frame.factor_crossing
+#print axioms Frame.CenterTables.Mixed
+#print axioms Frame.CenterTables.Coherent.mixed
