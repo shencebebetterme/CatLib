@@ -19,6 +19,7 @@ import CatLib.TensorCategory.RelativeSequence.RegularDualOrbit
 import CatLib.TensorCategory.RelativeSequence.DualTransport
 import CatLib.TensorCategory.RelativeSequence.SliceExactness
 import CatLib.TensorCategory.RelativeSequence.NormalQuotient
+import CatLib.TensorCategory.RelativeSequence.NormalSubobject
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -265,3 +266,14 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RelativeSequence.image_of_projective_factors
 #print axioms CatLib.RelativeSequence.closed_of_projectives
 #print axioms CatLib.RelativeSequence.Extends.normal_iff_projectives
+
+-- Definition 3.1(i), Remark 3.2 and Lemma 3.3(i),(iii).
+#print axioms CatLib.RelativeSequence.largest_subobject_of_components
+#print axioms CatLib.RelativeSequence.LargestSliceSubobject.projective_factor
+#print axioms CatLib.RelativeSequence.NormalAt.of_iso
+#print axioms CatLib.RelativeSequence.SubnormalAt.of_iso
+#print axioms CatLib.RelativeSequence.NormalAt.dual
+#print axioms CatLib.RelativeSequence.SubnormalAt.dual
+#print axioms CatLib.RelativeSequence.Extends.subobjects_of_normal
+#print axioms CatLib.RelativeSequence.Extends.normal_iff_injectives
+#print axioms CatLib.RelativeSequence.Extends.normal_iff_subobjects
