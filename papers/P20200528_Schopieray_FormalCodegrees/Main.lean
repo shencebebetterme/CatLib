@@ -9,11 +9,12 @@ public import CatLib.FusionCategory.Codegree.Finiteness
 public import CatLib.FusionCategory.Codegree.PrimeNorm
 public import CatLib.FusionCategory.Codegree.SafePrime
 public import CatLib.FusionCategory.Codegree.Fibonacci
+public import CatLib.FusionCategory.Codegree.PrimeClassification
 
 /-! # Norm, trace, and formal codegrees of fusion categories
 
-Andrew Schopieray, arXiv:2005.13760v1. Theorem 4.13 includes the two
-spherical Fibonacci forms. The product in 5.12 is identified by its based ring.
+Andrew Schopieray, arXiv:2005.13760v1. Theorems 4.13 and 5.12 include
+spherical equivalences to the Fibonacci models and their mixed product.
 -/
 
 open CatLib CatLib.Codegree
@@ -122,3 +123,22 @@ open CatLib CatLib.Codegree
 #check Fibonacci.recognition
 #check fibonacci_of_presentation
 #check squarefree_spherical
+
+-- Theorem 5.12 with spherical equivalences, including the dimension-five product.
+#check ClosedSimpleClasses.ExactFactorization.categoricalDim_mul
+#check ClosedSimpleClasses.ExactFactorization.withModels
+#check PivotalStructure.restrict_injective
+#check ClosedSimpleClasses.ExactFactorization.sphericalModels
+#check Fibonacci.Square.of_model
+#check Fibonacci.Square.exact_pair
+#check Fibonacci.Square.factor_form
+#check Fibonacci.mass_equiv
+#check Fibonacci.mass_conjugate
+#check Fibonacci.mass_standard
+#check Fibonacci.mass_other
+#check Fibonacci.opposite_forms
+#check Fibonacci.mixed_factors
+#check Fibonacci.IsMixedProduct
+#check Fibonacci.mixed_product
+#check prime_spherical
+#check prime_spherical_sum

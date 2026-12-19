@@ -15,7 +15,7 @@ The results concern complex fusion categories. The absolute norm is the absolute
 | Theorem 4.13 | [Squarefree](../../CatLib/FusionCategory/Codegree/Squarefree.lean) gives an integer or one of the two numbers $(5\pm\sqrt5)/2$. In the latter case the rank is two and the nonunit satisfies $X^2=1+X$. With small morphism spaces [the pivotal equivalence](../../CatLib/FusionCategory/Codegree/Fibonacci.lean) identifies the category with Fibonacci or its conjugate. |
 | Theorem 5.5 | [SafePrime](../../CatLib/FusionCategory/Codegree/SafePrime.lean) proves pointedness or $p=5$ for spherical categories of norm $p=2q+1$ with both primes. No braiding is required. |
 | Proposition 5.11 | [Prime](../../CatLib/FusionCategory/Codegree/Prime.lean) proves pointedness in prime global dimension other than five for braided categories equipped with a ribbon structure. |
-| Theorem 5.12 | [PrimeNorm](../../CatLib/FusionCategory/Codegree/PrimeNorm.lean) gives pointedness, the Fibonacci rule with one of the two irrational global dimensions, or the Fibonacci product based ring at global dimension five. |
+| Theorem 5.12 | [PrimeNorm](../../CatLib/FusionCategory/Codegree/PrimeNorm.lean) gives pointedness, the Fibonacci rule with one of the two irrational global dimensions, or the Fibonacci product based ring at global dimension five. [PrimeClassification](../../CatLib/FusionCategory/Codegree/PrimeClassification.lean) lifts this to spherical tensor equivalence for objects in universe one and morphisms in universe zero. |
 
 ## Proofs of the prime cases
 
@@ -29,8 +29,14 @@ At five, the two exceptional squared dimensions have sum three and product one. 
 
 For Theorem 4.13, the [pentagon equations](../../CatLib/FusionCategory/Fibonacci/Equations.lean) force the normalized recoupling parameter to satisfy $a^2+a=1$. [The two tensor forms](../../CatLib/FusionCategory/Fibonacci/TensorForm.lean) are exchanged by a field automorphism that negates $\sqrt5$. [Tensor recognition](../../CatLib/FusionCategory/FusionChannels/TensorRecognition.lean) compares the associators using these coefficients. It also proves uniqueness of a pivot whenever every simple occurs in its own square. Thus the equivalence respects the specified pivot, including when the input has no chosen braiding. The [target](../../CatLib/Models/Fibonacci/Recognition.lean) has the pivot of the standard ribbon structure, with the scalar action conjugated in the second case. This part assumes morphisms in universe zero.
 
+## The dimension-five product
+
+The two rank-two subcategories give an [exact factorization](../../CatLib/FusionCategory/Fibonacci/Factors.lean). The [intrinsic dimension of an exact factorization](../../CatLib/FusionCategory/Dimension/Factorization.lean) is multiplicative. The possible factor dimensions are $(5+\sqrt5)/2$ and $(5-\sqrt5)/2$. Since their product is five, [both forms occur](../../CatLib/FusionCategory/Fibonacci/Mixed.lean).
+
+Using the Deligne product construction of paper 6, [multiplication with specified factor models](../../CatLib/FusionCategory/Deligne/FactorEquivalence.lean) gives an equivalence from the [mixed Fibonacci product](../../CatLib/Models/Fibonacci/MixedProduct.lean). Every simple occurs in its own square, so the [pivot on the product](../../CatLib/FusionCategory/Deligne/FactorPivot.lean) is unique and spherical. Theorem `prime_spherical_sum` starts with the given spherical pivot and the norm of the sum of squared dimensions. The conclusion concerns spherical tensor equivalence. It imposes no compatibility with the source braiding.
+
 ## Remaining scope
 
-For the product in Theorem 5.12 the identification stops at the based ring. The reader does not claim the intermediate assertions for all formal codegrees in Section 5.1 or the conjectures in Section 6.
+The reader does not claim the intermediate assertions for all formal codegrees in Section 5.1 or the conjectures in Section 6.
 
 Run `lake build papers.P20200528_Schopieray_FormalCodegrees.Main` and `lake env lean -DautoImplicit=false Tests/SchopierayFormalCodegrees.lean`.

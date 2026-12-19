@@ -9,11 +9,12 @@ import CatLib.FusionCategory.Codegree.Finiteness
 import CatLib.FusionCategory.Codegree.PrimeNorm
 import CatLib.FusionCategory.Codegree.SafePrime
 import CatLib.FusionCategory.Codegree.Fibonacci
+import CatLib.FusionCategory.Codegree.PrimeClassification
 
 /-! # Norm, trace, and formal codegrees of fusion categories
 
-Andrew Schopieray, arXiv:2005.13760v1. Theorem 4.13 includes the two
-spherical Fibonacci forms. The product in 5.12 is identified by its based ring.
+Andrew Schopieray, arXiv:2005.13760v1. Theorems 4.13 and 5.12 include
+spherical equivalences to the Fibonacci models and their mixed product.
 -/
 
 open CatLib CatLib.Codegree
@@ -122,3 +123,22 @@ open CatLib CatLib.Codegree
 #print axioms Fibonacci.recognition
 #print axioms fibonacci_of_presentation
 #print axioms squarefree_spherical
+
+-- Theorem 5.12 with spherical equivalences, including the dimension-five product.
+#print axioms ClosedSimpleClasses.ExactFactorization.categoricalDim_mul
+#print axioms ClosedSimpleClasses.ExactFactorization.withModels
+#print axioms PivotalStructure.restrict_injective
+#print axioms ClosedSimpleClasses.ExactFactorization.sphericalModels
+#print axioms Fibonacci.Square.of_model
+#print axioms Fibonacci.Square.exact_pair
+#print axioms Fibonacci.Square.factor_form
+#print axioms Fibonacci.mass_equiv
+#print axioms Fibonacci.mass_conjugate
+#print axioms Fibonacci.mass_standard
+#print axioms Fibonacci.mass_other
+#print axioms Fibonacci.opposite_forms
+#print axioms Fibonacci.mixed_factors
+#print axioms Fibonacci.IsMixedProduct
+#print axioms Fibonacci.mixed_product
+#print axioms prime_spherical
+#print axioms prime_spherical_sum
