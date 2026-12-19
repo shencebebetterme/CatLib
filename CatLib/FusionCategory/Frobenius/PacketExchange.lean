@@ -97,12 +97,33 @@ private theorem in_exchange (ok : S ⊆ Finset.Icc 1 n) (pq : p < q) (qc : q < c
     edge_val _ _ (pq.trans (qc.trans ci)),edge_val _ _ (qc.trans ci),edge_val _ _ qc,reorder_one]
   exact hp
 
+private theorem tail_in_exchange (ok : S ⊆ Finset.Icc 1 n) (pq : p < q) (qc : q < c)
+    {E : Finset ℕ} {a d : S} (ha : a.val ∈ E) (hd : d.val ∈ E) (ca : c ≤ a) (ad : a < d) :
+    (T a d).val ∈ orderedMoving r (exchangeBraid n p q c) E := by
+  have bound := (Finset.mem_Icc.mp (ok d.property)).2
+  have l : a.val < d.val := ad
+  have dis : Commute (exchangeBraid n p q c) (between n a d).val := by
+    rw [between_val l bound]
+    have : p.val < q.val := pq
+    have : q.val < c.val := qc
+    have : c.val ≤ a.val := ca
+    exact (cross_far_twist (strand_artin n) p.val (c.val-q.val) (q.val-p.val)
+      a.val (d.val-a.val) (by omega) (by omega)).inv_left
+  have e : reorderPure (exchangeBraid n p q c) (between n a d) = between n a d := by
+    apply Subtype.ext
+    change exchangeBraid n p q c * (between n a d).val * (exchangeBraid n p q c)⁻¹ = _
+    rw [dis.eq,mul_inv_cancel_right]
+  rw [both_lt ad,edge_val _ _ ad,reorder_one]
+  refine Subgroup.subset_closure ⟨a.val,ha,d.val,hd,l,?_⟩
+  exact congrArg (projection r _) e
+
 variable {B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)}
     {b : cocycles₁ B} {x : S → B}
 
 private theorem prim_on_ratios (w : WindowWitness B b x)
     (pq : Gap p q) (qc : Gap q c) (first : ∀ a : S, p ≤ a) :
-    ∃ v : B, ∀ i : S, i ≠ p → i ≠ q → (T p c)⁻¹ * D i * T q c ∈ fixesNegative b v := by
+    ∃ v : B, (∀ i : S, i ≠ p → i ≠ q → (T p c)⁻¹ * D i * T q c ∈ fixesNegative b v) ∧
+      ∀ a d : S, c ≤ a → a < d → T a d ∈ fixesNegative b v := by
   let U := (S.erase p.val).erase q.val
   let t := shiftedMark p q c
   let E := insert t U
@@ -150,7 +171,9 @@ private theorem prim_on_ratios (w : WindowWitness B b x)
   have sub : E ⊆ R := Finset.subset_insert _ _
   obtain ⟨f,hf⟩ := conjugated_face (r := r) w.size (exchangeBraid n p q c) valid card sub lt
   obtain ⟨v,hv⟩ := w.localize f
-  refine ⟨v,fun i ip iq => ?_⟩
+  refine ⟨v,fun i ip iq => ?_,fun a d ca ad => ?_⟩
+  case refine_2 =>
+    exact hv ⟨_,hf (tail_in_exchange w.ok pq.lt qc.lt (mem a ca) (mem d (ca.trans ad.le)) ca ad)⟩
   rcases (ge i ip iq).eq_or_lt with e|ci
   · subst i
     rw [packetStep,both_swap n r c p,both_swap n r c q,← mul_assoc,inv_mul_cancel,one_mul,
@@ -159,13 +182,25 @@ private theorem prim_on_ratios (w : WindowWitness B b x)
   exact hv ⟨_,hf (in_exchange w.ok pq.lt qc.lt (sub.trans valid) (Finset.mem_insert_self _ _)
     (mem c le_rfl) (mem i ci.le) ci)⟩
 
-/-- For the first pair, there is a single point that all active generators
-send to the same image. The primitive comes from the exchanged chart. -/
-theorem common_motion (w : WindowWitness B b x)
+/-- Both points of the exchange are affine fixed points for every twist
+whose endpoints are among the remaining marks. -/
+theorem common_pair (w : WindowWitness B b x)
     (pq : Gap p q) (qc : Gap q c) (first : ∀ a : S, p ≤ a) :
-    ∃ y z : B, ∀ i : S, i ≠ p → i ≠ q → transform b (D i) y = z := by
-  obtain ⟨v,hv⟩ := prim_on_ratios w pq qc first
-  refine ⟨transform b (T q c) v,transform b (T p c) v,fun i ip iq => ?_⟩
+    ∃ y z : B, (∀ i : S, i ≠ p → i ≠ q → transform b (D i) y = z) ∧
+      ∀ a d : S, q < a → a < d → transform b (T a d) y = y ∧ transform b (T a d) z = z := by
+  obtain ⟨v,hv,tail⟩ := prim_on_ratios w pq qc first
+  have fix (a d : S) (qa : q < a) (ad : a < d) (k : S) (kc : k < c) :
+      transform b (T a d) (transform b (T k c) v) = transform b (T k c) v := by
+    have ca : c ≤ a := (qc.out a).resolve_left qa.not_ge
+    have comm : Commute (T a d) (T k c) :=
+      commute_of_separated w.ok (by unfold Separated; grind)
+    have e : B.ρ (T a d) v - v = b (T a d) := tail a d ca ad
+    have f : transform b (T a d) v = v := by
+      change B.ρ (T a d) v - b (T a d) = v
+      rw [← e,sub_sub_cancel]
+    rw [← Equiv.Perm.mul_apply,(comm.map (transform b)).eq,Equiv.Perm.mul_apply,f]
+  refine ⟨transform b (T q c) v,transform b (T p c) v,fun i ip iq => ?_,
+    fun a d qa ad => ⟨fix a d qa ad q qc.lt,fix a d qa ad p (pq.lt.trans qc.lt)⟩⟩
   let u := (T p c)⁻¹ * D i * T q c
   have h : B.ρ u v - v = b u := hv i ip iq
   have e : transform b u v = v := by
@@ -174,5 +209,13 @@ theorem common_motion (w : WindowWitness B b x)
   unfold u at e
   rw [map_mul,map_mul,map_inv,Equiv.Perm.mul_apply,Equiv.Perm.mul_apply] at e
   exact (Equiv.symm_apply_eq _).mp e
+
+/-- For the first pair, there is a single point that all active generators
+send to the same image. The primitive comes from the exchanged chart. -/
+theorem common_motion (w : WindowWitness B b x)
+    (pq : Gap p q) (qc : Gap q c) (first : ∀ a : S, p ≤ a) :
+    ∃ y z : B, ∀ i : S, i ≠ p → i ≠ q → transform b (D i) y = z := by
+  obtain ⟨y,z,h,_⟩ := common_pair w pq qc first
+  exact ⟨y,z,h⟩
 
 end CatLib.Frobenius.External.Chord.PacketTest

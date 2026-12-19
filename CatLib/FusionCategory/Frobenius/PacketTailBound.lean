@@ -50,9 +50,12 @@ variable [FiniteDimensional ℂ B] (ok : S ⊆ Finset.Icc 1 n) (size : 5 ≤ S.c
 
 include ok size hr irr pq qc first
 
-theorem tail_bound :
-    finrank ℂ (invisible B) * finrank ℂ (tailMaps B p q A) + finrank ℂ (allValues B p q) ≤
-      finrank ℂ (tailValues B p q A) := by
+/-- Restricting both the coefficient maps and the range of the
+evaluations preserves the dimension estimate. -/
+theorem projected_space (L : Submodule ℂ (commutant B p q)) (Z : Submodule ℂ B)
+    (base : allValues B p q ≤ Z)
+    (test : ∀ (s : Defect.Section B) (f : L) (t : compatible s p q), f.val.val t.val.1 ∈ Z) :
+    finrank ℂ (invisible B) * finrank ℂ L + finrank ℂ (allValues B p q) ≤ finrank ℂ Z := by
   let : (N).Normal := packet_normal ok pq hr
   have ss : (part B N).IsSemisimpleRepresentation := normal_restriction B.ρ N inferInstance
   let := Defect.finite B ok size hr irr
@@ -62,7 +65,6 @@ theorem tail_bound :
   let M (i : S) := B.ρ (D i)
   obtain ⟨u,hu,F,hF,formula⟩ := projected_formula (M := M) ok size hr irr pq s e qc first
     (canLift_of_semisimple (part B N) ss)
-  let L := tailMaps B p q A
   let C := allValues B p q
   let inc : ((ι → L) × ↥C) →ₗ[ℂ] ((ι → commutant B p q) × ↥C) := {
     toFun t := (fun i => (t.1 i).val,t.2)
@@ -73,17 +75,23 @@ theorem tail_bound :
     have snd := congrArg Prod.snd eq
     exact Prod.ext (funext fun i => Subtype.ext (congrFun (congrArg Prod.fst eq) i)) snd
   let G := (localValues B p q).subtype.comp (F.comp inc)
-  have mem (t : (ι → L) × ↥C) : G t ∈ tailValues B p q A := by
+  have mem (t : (ι → L) × ↥C) : G t ∈ Z := by
     change (F (inc t)).val ∈ _
     rw [formula]
     exact Submodule.sub_mem _ (Submodule.sum_mem _ fun i _ =>
-      projected_tail ok pq first A size s (t.1 i) ⟨_,hu i⟩)
-      (global_tail ok pq first A t.2.property)
+      test s (t.1 i) ⟨_,hu i⟩)
+      (base t.2.property)
   have hinj : Function.Injective (G.codRestrict _ mem) := by
     intro x y h
     have val := congrArg Subtype.val h
     exact inj (hF (Subtype.ext val))
   exact count (X := ↥L) (Y := ↥C) (k := finrank ℂ (invisible B)) hinj
+
+theorem tail_bound :
+    finrank ℂ (invisible B) * finrank ℂ (tailMaps B p q A) + finrank ℂ (allValues B p q) ≤
+      finrank ℂ (tailValues B p q A) :=
+  projected_space B ok size hr irr pq qc first _ _ (global_tail ok pq first A)
+    (projected_tail ok pq first A size)
 
 omit pq qc first in
 theorem enough_tail (ne : invisible B ≠ ⊥) : EnoughTail B := by

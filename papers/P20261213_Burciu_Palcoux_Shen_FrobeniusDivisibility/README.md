@@ -758,7 +758,35 @@ $$
 
 Indeed, suppose every active affine motion takes $y$ to $z$. The [five-point relation](../../CatLib/FusionCategory/Frobenius/PacketCrossing.lean) shows that $T D_i T^{-1}$ also takes $y$ to $z$. In the crossing case its expression $D_a D_d^{-1} D_i D_a^{-1} D_d$ alternates between the two points. Applying $T^{-1}$ and subtracting the original equations proves the displayed condition for $u=z-y$. The same argument with the zero cocycle gives $C(V)\subseteq Z_A$. Projecting by maps in $E_A$ preserves this condition.
 
-An empty collection gives the commutant test. Adding twists can shrink both $Z_A$ and $E_A$, so one can choose the collection separately for each coefficient system. The remaining [linear criterion for Theorem 1.1](../../CatLib/FusionCategory/Frobenius/IncidenceTests.lean) asks for one collection with $\dim Z_A-\dim C(V)<\dim E_A$ on each surviving system of six or more marks. The existence of such a collection is open.
+An empty collection gives the commutant test. Adding twists can shrink both $Z_A$ and $E_A$, so one can choose the collection separately for each coefficient system. One sufficient criterion for Theorem 1.1 is to find a collection with $\dim Z_A-\dim C(V)<\dim E_A$ on each surviving system of six or more marks. The existence of such a collection is open.
+
+### A finite test for each coefficient system
+
+The [exchanged chart](../../CatLib/FusionCategory/Frobenius/PacketExchange.lean) gives two points $y,z$ fixed by every affine twist $T_{ad}$ with $q<a<d$. Every active affine motion takes $y$ to $z$. Put $u=z-y$ and $v_j=y-x_j$, where $x_j$ is the primitive omitting mark $j$. The following [linear conditions](../../CatLib/FusionCategory/Frobenius/PacketFrame.lean) define a subspace $F$ of possible $u$ by allowing the $v_j$ to vary.
+
+* Every tail twist fixes $u$ and fixes $v_j$ when it avoids $j$.
+* Every twist avoiding both $j$ and $k$ fixes $v_j-v_k$.
+* For distinct active indices $i,j$, one has $L_i v_j=u$.
+* Each cut has one vector $w$ such that $L_i w=u$ for all active motions in the cut. Every twist in that cut avoiding $j$ fixes $w-v_j$.
+
+Here the actions in the four conditions are linear. A missed class supplies $w$ by subtracting the cut primitive from $y$. Only the membership patterns of the named twists and motions enter these equations. Finitely many cuts represent all such patterns, though the proof does not compute representatives.
+
+Let $E$ be the packet commutant. If boundary detection fails, [one vector](../../CatLib/FusionCategory/Frobenius/PacketSeparation.lean) $u\in F$ makes the following map injective.
+$$
+E\longrightarrow V/C(V),\qquad f\longmapsto f(u)+C(V).
+$$
+Indeed, a solution for $f(u)$ can be projected back into the image of $f$ by semisimplicity on the normal packet. Changing the origin by a lift then makes $f$ kill every affine displacement. Full support forces $f=0$.
+
+For any linear subspace $L\subseteq E$, the [dimension estimate](../../CatLib/FusionCategory/Frobenius/PacketFrameBound.lean) is
+$$
+\dim K\cdot\dim L+\dim C(V)
+\le \dim\left(C(V)+\sum_{f\in L}f(F)\right).
+$$
+For $L=E_A$ the space on the right [lies in](../../CatLib/FusionCategory/Frobenius/PacketComparison.lean) $Z_A$. A separating vector by itself implies the same inequality with $1$ in place of $\dim K$.
+
+The [packet patching condition](../../CatLib/FusionCategory/Frobenius/IncidenceTests.lean) now asks that each $u\in F$ admit some nonzero $f\in E$ with $f(u)\in C(V)$. The choice of $f$ can depend on $u$. In any given basis of $F$ it suffices to test the [finite grid](../../CatLib/FusionCategory/Frobenius/PacketGrid.lean) with coordinates $0,\ldots,\dim E$. To see this, start at an injective evaluation and vary one coordinate. Compose with a left inverse at the starting point. Each exceptional coordinate produces a distinct eigenvalue of a single operator on $E$, so at most $\dim E$ values can fail. Changing coordinates in succession gives an injective evaluation on the grid.
+
+This proves a sufficient test for a fixed system once the relevant subspaces are known. Proving it uniformly for the remaining representations on six or more marks is open. The five-mark tests, configuration integrality and residual center braid condition are separate inputs.
 
 ## Conditional proof and assumptions
 

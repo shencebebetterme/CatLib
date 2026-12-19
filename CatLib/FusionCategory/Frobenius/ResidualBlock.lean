@@ -85,6 +85,14 @@ private theorem pass_far (i n j t : ℕ) (hi : i+n < j) (hj : j+t ≤ N) :
     exact (ih (i+1) (by omega)).mul_left
       (restrict_twist H j t hj _ fun k _ _ => H.far _ _ (by omega) (by omega))
 
+theorem cross_far_twist (i n m j t : ℕ) (hi : i+n+m ≤ j) (hj : j+t ≤ N) :
+    Commute (cross s i n m) (twist s j t) := by
+  induction m generalizing i with
+  | zero => rw [cross]; exact Commute.one_left _
+  | succ m ih =>
+    rw [cross]
+    exact (pass_far H i n j t (by omega) hj).mul_left (ih (i+1) (by omega))
+
 theorem residual_left (i l n d : ℕ) (h : i+l+n+d ≤ N) :
     residual s i l n d =
       (cross s i n l)⁻¹ * residual s (i+n) l 0 d * cross s i n l := by
