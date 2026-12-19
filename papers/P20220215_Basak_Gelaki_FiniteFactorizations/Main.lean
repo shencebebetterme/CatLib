@@ -10,6 +10,7 @@ public import CatLib.TensorCategory.Factorization.DualConstruction
 public import CatLib.TensorCategory.Factorization.FromTranslations
 public import CatLib.TensorCategory.Factorization.InducedDual
 public import CatLib.TensorCategory.Factorization.FromFactorization
+public import CatLib.TensorCategory.Factorization.Chevalley
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -127,3 +128,46 @@ open CatLib
 #check CatLib.FiniteFactorization.Exact.dimension_product
 #check CatLib.FiniteFactorization.induced_exact
 #check CatLib.FiniteFactorization.Exact.exists_dual_extension
+
+-- Proposition 3.7, Corollary 3.8 and the fusion subcategories in Corollary 3.13(5).
+#check CatLib.FiniteFactorization.weight
+#check CatLib.FiniteFactorization.weight_iso
+#check CatLib.FiniteFactorization.weight_left
+#check CatLib.FiniteFactorization.weight_right
+#check CatLib.FiniteFactorization.pairWeight
+#check CatLib.FiniteFactorization.pairWeight_rows
+#check CatLib.FiniteFactorization.pairWeight_columns
+#check CatLib.FiniteFactorization.pairWeight_left
+#check CatLib.FiniteFactorization.pairWeight_right
+#check CatLib.FiniteFactorization.pairWeight_iso
+#check CatLib.FiniteFactorization.pairWeight_nonneg
+#check CatLib.FiniteFactorization.pairWeight_outside
+#check CatLib.FiniteFactorization.TwoSidedExact.pairWeight_add
+#check CatLib.FiniteFactorization.TwoSidedExact.bound
+#check CatLib.FiniteFactorization.TwoSidedExact.subquotient_eq
+#check CatLib.FiniteFactorization.TwoSidedExact.return_unit
+#check CatLib.FiniteFactorization.TwoSidedExact.orbit_weight
+#check CatLib.FiniteFactorization.orbitDim
+#check CatLib.FiniteFactorization.TwoSidedExact.dimension_weight
+#check CatLib.FiniteFactorization.FusionIntersection
+#check CatLib.FiniteFactorization.FusionIntersection.cover_rank
+#check CatLib.FiniteFactorization.intersectionDim
+#check CatLib.FiniteFactorization.weight_simple
+#check CatLib.FiniteFactorization.FusionIntersection.pair_unit
+#check CatLib.FiniteFactorization.FusionIntersection.unit_weight
+#check CatLib.FiniteFactorization.FusionIntersection.dimension
+#check CatLib.FiniteFactorization.FusionIntersection.criterion
+#check CatLib.IsTensorSubcategory.ofIso
+#check CatLib.IsTensorSubcategory.pullback
+#check CatLib.IsTensorSubcategory.restrict
+#check CatLib.IsTensorSubcategory.restrictFull
+#check CatLib.IsTensorSubcategory.restrictAdditive
+#check CatLib.IsTensorSubcategory.restrictMonoidal
+#check CatLib.IsTensorSubcategory.restrictTensor
+#check CatLib.FiniteFactorization.fusion_of_semisimple
+#check CatLib.FiniteFactorization.fusion_dimension
+#check CatLib.FiniteFactorization.subcategory_dimension
+#check CatLib.FiniteFactorization.FusionIntersection.category
+#check CatLib.FiniteFactorization.semisimpleObjects
+#check CatLib.FiniteFactorization.preserves_semisimple
+#check CatLib.FiniteFactorization.Exact.semisimple_factorization

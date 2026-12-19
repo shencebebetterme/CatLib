@@ -10,6 +10,7 @@ import CatLib.TensorCategory.Factorization.DualConstruction
 import CatLib.TensorCategory.Factorization.FromTranslations
 import CatLib.TensorCategory.Factorization.InducedDual
 import CatLib.TensorCategory.Factorization.FromFactorization
+import CatLib.TensorCategory.Factorization.Chevalley
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -127,3 +128,46 @@ open CatLib
 #print axioms CatLib.FiniteFactorization.Exact.dimension_product
 #print axioms CatLib.FiniteFactorization.induced_exact
 #print axioms CatLib.FiniteFactorization.Exact.exists_dual_extension
+
+-- Proposition 3.7, Corollary 3.8 and the fusion subcategories in Corollary 3.13(5).
+#print axioms CatLib.FiniteFactorization.weight
+#print axioms CatLib.FiniteFactorization.weight_iso
+#print axioms CatLib.FiniteFactorization.weight_left
+#print axioms CatLib.FiniteFactorization.weight_right
+#print axioms CatLib.FiniteFactorization.pairWeight
+#print axioms CatLib.FiniteFactorization.pairWeight_rows
+#print axioms CatLib.FiniteFactorization.pairWeight_columns
+#print axioms CatLib.FiniteFactorization.pairWeight_left
+#print axioms CatLib.FiniteFactorization.pairWeight_right
+#print axioms CatLib.FiniteFactorization.pairWeight_iso
+#print axioms CatLib.FiniteFactorization.pairWeight_nonneg
+#print axioms CatLib.FiniteFactorization.pairWeight_outside
+#print axioms CatLib.FiniteFactorization.TwoSidedExact.pairWeight_add
+#print axioms CatLib.FiniteFactorization.TwoSidedExact.bound
+#print axioms CatLib.FiniteFactorization.TwoSidedExact.subquotient_eq
+#print axioms CatLib.FiniteFactorization.TwoSidedExact.return_unit
+#print axioms CatLib.FiniteFactorization.TwoSidedExact.orbit_weight
+#print axioms CatLib.FiniteFactorization.orbitDim
+#print axioms CatLib.FiniteFactorization.TwoSidedExact.dimension_weight
+#print axioms CatLib.FiniteFactorization.FusionIntersection
+#print axioms CatLib.FiniteFactorization.FusionIntersection.cover_rank
+#print axioms CatLib.FiniteFactorization.intersectionDim
+#print axioms CatLib.FiniteFactorization.weight_simple
+#print axioms CatLib.FiniteFactorization.FusionIntersection.pair_unit
+#print axioms CatLib.FiniteFactorization.FusionIntersection.unit_weight
+#print axioms CatLib.FiniteFactorization.FusionIntersection.dimension
+#print axioms CatLib.FiniteFactorization.FusionIntersection.criterion
+#print axioms CatLib.IsTensorSubcategory.ofIso
+#print axioms CatLib.IsTensorSubcategory.pullback
+#print axioms CatLib.IsTensorSubcategory.restrict
+#print axioms CatLib.IsTensorSubcategory.restrictFull
+#print axioms CatLib.IsTensorSubcategory.restrictAdditive
+#print axioms CatLib.IsTensorSubcategory.restrictMonoidal
+#print axioms CatLib.IsTensorSubcategory.restrictTensor
+#print axioms CatLib.FiniteFactorization.fusion_of_semisimple
+#print axioms CatLib.FiniteFactorization.fusion_dimension
+#print axioms CatLib.FiniteFactorization.subcategory_dimension
+#print axioms CatLib.FiniteFactorization.FusionIntersection.category
+#print axioms CatLib.FiniteFactorization.semisimpleObjects
+#print axioms CatLib.FiniteFactorization.preserves_semisimple
+#print axioms CatLib.FiniteFactorization.Exact.semisimple_factorization
