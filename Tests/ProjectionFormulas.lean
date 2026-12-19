@@ -11,6 +11,7 @@ import CatLib.CategoryTheory.Monoidal.EilenbergMoore.Projection
 import CatLib.CategoryTheory.Monoidal.EilenbergMoore.Associator
 import CatLib.TensorCategory.ExactSequence.Central.MonoidalAlgebras
 import CatLib.TensorCategory.ExactSequence.Central.ComparisonEquivalence
+import CatLib.TensorCategory.ExactSequence.Central.CentralProduct
 
 /-! # Projection formulas and induced functors on centers of monoidal categories
 
@@ -155,3 +156,29 @@ open CatLib
 #print axioms MonoidalEM.equivalence
 #print axioms MonoidalEM.monoidalComparison
 #print axioms MonoidalEM.crude_monadicity
+
+-- The induced central monoid and the identification with the relative tensor product.
+#print axioms TensorFunctor.centralUnit
+#print axioms MonoidalEM.act_eq
+#print axioms MonoidalEM.freeToModule_eq
+#print axioms MonoidalEM.induced_action
+#print axioms MonoidalEM.centralHom
+#print axioms MonoidalEM.centralIso
+#print axioms MonoidalEM.centralEquiv
+#print axioms MonoidalEM.pullMonad
+#print axioms MonoidalEM.pullMonad_monoidal
+#print axioms MonoidalEM.change_strength
+#print axioms MonoidalEM.changeMonoidal
+#print axioms MonoidalEM.centralMonad
+#print axioms MonoidalEM.central_monoidal
+#print axioms MonoidalEM.left_canonical
+#print axioms MonoidalEM.right_canonical
+#print axioms MonoidalEM.exchange_canonical
+#print axioms MonoidalEM.central_tensor
+#print axioms MonoidalEM.balanced
+#print axioms MonoidalEM.relative_product
+#print axioms MonoidalEM.central_equivalence
+#print axioms MonoidalEM.module_action
+#print axioms MonoidalEM.module_tensor
+#print axioms MonoidalEM.moduleStrong
+#print axioms MonoidalEM.module_equivalence

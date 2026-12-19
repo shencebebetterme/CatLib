@@ -11,6 +11,7 @@ public import CatLib.CategoryTheory.Monoidal.EilenbergMoore.Projection
 public import CatLib.CategoryTheory.Monoidal.EilenbergMoore.Associator
 public import CatLib.TensorCategory.ExactSequence.Central.MonoidalAlgebras
 public import CatLib.TensorCategory.ExactSequence.Central.ComparisonEquivalence
+public import CatLib.TensorCategory.ExactSequence.Central.CentralProduct
 
 /-! # Projection formulas and induced functors on centers of monoidal categories
 
@@ -155,3 +156,29 @@ open CatLib
 #check MonoidalEM.equivalence
 #check MonoidalEM.monoidalComparison
 #check MonoidalEM.crude_monadicity
+
+-- The induced central monoid and the identification with the relative tensor product.
+#check TensorFunctor.centralUnit
+#check MonoidalEM.act_eq
+#check MonoidalEM.freeToModule_eq
+#check MonoidalEM.induced_action
+#check MonoidalEM.centralHom
+#check MonoidalEM.centralIso
+#check MonoidalEM.centralEquiv
+#check MonoidalEM.pullMonad
+#check MonoidalEM.pullMonad_monoidal
+#check MonoidalEM.change_strength
+#check MonoidalEM.changeMonoidal
+#check MonoidalEM.centralMonad
+#check MonoidalEM.central_monoidal
+#check MonoidalEM.left_canonical
+#check MonoidalEM.right_canonical
+#check MonoidalEM.exchange_canonical
+#check MonoidalEM.central_tensor
+#check MonoidalEM.balanced
+#check MonoidalEM.relative_product
+#check MonoidalEM.central_equivalence
+#check MonoidalEM.module_action
+#check MonoidalEM.module_tensor
+#check MonoidalEM.moduleStrong
+#check MonoidalEM.module_equivalence

@@ -24,7 +24,7 @@ open scoped MonoidalLeftAction
 local notation "A" => Mon.X (inducedUnitAlgebra a)
 local notation "e" => a.counit.app (𝟙_ D)
 open RelativeCenter RelativeHalfBraiding
-variable [RigidCategory C]
+variable [ProjectionFormula a]
 local notation "U" => 𝟙_ (RelativeCenter F)
 local notation "Z" => rightObj a U
 local notation "B" => Mon.X (inducedUnitAlgebra (Sigma.snd (liftRight a)))
