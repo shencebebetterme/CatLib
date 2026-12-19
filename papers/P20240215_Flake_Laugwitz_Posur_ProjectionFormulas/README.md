@@ -22,4 +22,10 @@ For any monoidal adjunction presenting T, the [comparison](../../CatLib/Category
 
 For the monad of a given adjunction, [the comparison](../../CatLib/CategoryTheory/Monoidal/KleisliComparison.lean) identifies the Kleisli category with the full image of F. Choosing the tensor of free objects to be free on their tensor makes the free functor and comparison strong monoidal. [The two comparison isomorphisms](../../CatLib/TensorCategory/ExactSequence/Central/Kleisli.lean) are monoidal and transposition is preserved. Lemma 5.11 follows by computing both projection maps. Under essential surjectivity the comparison is an equivalence and induces a braided equivalence of centers (Theorem 5.15). The equivalence argument itself needs no projection hypothesis.
 
-The general Eilenberg–Moore and local module results of §6 and the Hopf algebra applications remain outside this reader.
+## Section 6
+
+Suppose C admits reflexive coequalizers and T preserves them. The [forgetful functor](../../CatLib/CategoryTheory/Monoidal/EilenbergMoore/ReflexiveAlgebras.lean) creates these coequalizers. For a monoidal monad the [tensor product](../../CatLib/CategoryTheory/Monoidal/EilenbergMoore/Product.lean) of algebras A and B is presented by two arrows from the free algebra on T(A) ⊗ T(B) to the free algebra on A ⊗ B. One arrow comes from the actions, the other from the tensorator. The quotient represents bilinear maps.
+
+Assume tensoring on both sides preserves reflexive coequalizers in C. [Descent](../../CatLib/CategoryTheory/Monoidal/EilenbergMoore/Descent.lean) of bilinear maps through two presentations proves [exactness in each variable](../../CatLib/CategoryTheory/Monoidal/EilenbergMoore/Exact.lean) and gives a [reassociation isomorphism](../../CatLib/CategoryTheory/Monoidal/EilenbergMoore/Associator.lean) when the tensorators of T are split epimorphisms. The [free product isomorphism and both projection maps](../../CatLib/CategoryTheory/Monoidal/EilenbergMoore/Projection.lean) use the canonical presentation by free algebras to extend the projection formulas from free objects to all algebras. Invertibility on free objects already implies the splitting used for reassociation.
+
+The remaining monoidal coherence, comparison and local module results and the Hopf algebra applications are outside this reader.

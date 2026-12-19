@@ -7,6 +7,8 @@ module
 
 public import CatLib.TensorCategory.ExactSequence.Central.Kleisli
 public import CatLib.TensorCategory.ExactSequence.Central.MonoidalKleisli
+public import CatLib.CategoryTheory.Monoidal.EilenbergMoore.Projection
+public import CatLib.CategoryTheory.Monoidal.EilenbergMoore.Associator
 
 /-! # Projection formulas and induced functors on centers of monoidal categories
 
@@ -83,3 +85,32 @@ open CatLib
 #check MonoidalKleisli.left_projection
 #check MonoidalKleisli.right_projection
 #check MonoidalKleisli.projection
+
+-- Section 6, reflexive presentations, tensor products and projection maps.
+#check MonoidalEM.creates
+#check MonoidalEM.has
+#check MonoidalEM.preserves
+#check MonoidalEM.algebra_beck
+#check MonoidalEM.Bilin
+#check MonoidalEM.Bilin.free_ext
+#check MonoidalEM.presentation
+#check MonoidalEM.universal
+#check MonoidalEM.desc
+#check MonoidalEM.fac
+#check MonoidalEM.hom_ext
+#check MonoidalEM.first_exact
+#check MonoidalEM.second_exact
+#check MonoidalEM.generators
+#check MonoidalEM.TriL.lift
+#check MonoidalEM.TriR.lift
+#check MonoidalEM.freeIso
+#check MonoidalEM.freeIso_eq
+#check MonoidalEM.InvertibleStrength
+#check MonoidalEM.left_iso
+#check MonoidalEM.right_iso
+
+-- Reassociation on the two iterated products.
+#check MonoidalEM.forward_eq
+#check MonoidalEM.backward_eq
+#check MonoidalEM.q_epi
+#check MonoidalEM.associator

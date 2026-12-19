@@ -7,6 +7,8 @@ module
 
 import CatLib.TensorCategory.ExactSequence.Central.Kleisli
 import CatLib.TensorCategory.ExactSequence.Central.MonoidalKleisli
+import CatLib.CategoryTheory.Monoidal.EilenbergMoore.Projection
+import CatLib.CategoryTheory.Monoidal.EilenbergMoore.Associator
 
 /-! # Projection formulas and induced functors on centers of monoidal categories
 
@@ -83,3 +85,32 @@ open CatLib
 #print axioms MonoidalKleisli.left_projection
 #print axioms MonoidalKleisli.right_projection
 #print axioms MonoidalKleisli.projection
+
+-- Section 6, reflexive presentations, tensor products and projection maps.
+#print axioms MonoidalEM.creates
+#print axioms MonoidalEM.has
+#print axioms MonoidalEM.preserves
+#print axioms MonoidalEM.algebra_beck
+#print axioms MonoidalEM.Bilin
+#print axioms MonoidalEM.Bilin.free_ext
+#print axioms MonoidalEM.presentation
+#print axioms MonoidalEM.universal
+#print axioms MonoidalEM.desc
+#print axioms MonoidalEM.fac
+#print axioms MonoidalEM.hom_ext
+#print axioms MonoidalEM.first_exact
+#print axioms MonoidalEM.second_exact
+#print axioms MonoidalEM.generators
+#print axioms MonoidalEM.TriL.lift
+#print axioms MonoidalEM.TriR.lift
+#print axioms MonoidalEM.freeIso
+#print axioms MonoidalEM.freeIso_eq
+#print axioms MonoidalEM.InvertibleStrength
+#print axioms MonoidalEM.left_iso
+#print axioms MonoidalEM.right_iso
+
+-- Reassociation on the two iterated products.
+#print axioms MonoidalEM.forward_eq
+#print axioms MonoidalEM.backward_eq
+#print axioms MonoidalEM.q_epi
+#print axioms MonoidalEM.associator
