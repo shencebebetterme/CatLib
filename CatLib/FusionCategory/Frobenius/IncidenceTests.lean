@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.BranchFour
 public import CatLib.FusionCategory.Frobenius.OmissionBound
-public import CatLib.FusionCategory.Frobenius.PacketTests
+public import CatLib.FusionCategory.Frobenius.PacketRankGap
 
 /-! # Restricting the geometric input to a single incidence -/
 @[expose] public section
@@ -47,7 +47,7 @@ end External.Chord.Defect
 namespace PathGeometry
 
 /-- Geometry is needed only if the matrix inclusion is strict at every
-short diagonal and the fixed-space and packet bounds hold.
+short diagonal and the fixed-space, packet and simultaneous equation tests hold.
 One incidence can be chosen separately for each system. -/
 def IncidenceTests : Prop :=
   ∀ (n r : ℕ), 6 ≤ n → 3 ≤ r →
@@ -56,8 +56,28 @@ def IncidenceTests : Prop :=
         B.ρ.IsIrreducible → 3*S.card + S.card%2 ≤ finrank ℂ B + 11 →
         Chord.quadraticRank S.card ≤ finrank ℂ B →
         MovesNeighbors B.ρ → SparseFans B.ρ → LargeNeighbors B.ρ → StrictImages B →
-        EnoughFixed B → PacketTest.Necessary B →
+        EnoughFixed B → PacketTest.Necessary B → PacketTest.StrictValues B →
         ∃ i m j : S, Gap i m ∧ Gap m j ∧ TwoCharts B i j
+
+/-- A purely linear sufficient condition for the ordered boundary step
+above five marks. In the first packet every constant right hand side
+attainable after each deletion must be globally attainable. -/
+def PacketPatching : Prop :=
+  ∀ (n r : ℕ), 6 ≤ n → 3 ≤ r →
+    ∀ (S : Finset ℕ), S ⊆ Finset.Icc 1 n → 6 ≤ S.card →
+      ∀ (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S)) [FiniteDimensional ℂ B],
+        B.ρ.IsIrreducible → 3*S.card + S.card%2 ≤ finrank ℂ B + 11 →
+        Chord.quadraticRank S.card ≤ finrank ℂ B →
+        MovesNeighbors B.ρ → SparseFans B.ρ → LargeNeighbors B.ρ → StrictImages B →
+        EnoughFixed B → PacketTest.Necessary B →
+        ∃ p q c : S, Gap p q ∧ Gap q c ∧ (∀ i : S, p ≤ i) ∧
+          PacketTest.localValues B p q ≤ PacketTest.allValues B p q
+
+theorem PacketPatching.incidence (h : PacketPatching) : IncidenceTests := by
+  intro n r hn hr S ok size B _ irr parity quad moves sparse large strict enough packets values
+  obtain ⟨p,q,c,pq,qc,start,glue⟩ :=
+    h n r hn hr S ok size B irr parity quad moves sparse large strict enough packets
+  exact ((values p q c pq qc start).not_ge glue).elim
 
 /-- A sufficient geometric construction with a four-mark source. -/
 def TransverseCurves : Prop :=
@@ -67,13 +87,13 @@ def TransverseCurves : Prop :=
         B.ρ.IsIrreducible → 3*S.card + S.card%2 ≤ finrank ℂ B + 11 →
         Chord.quadraticRank S.card ≤ finrank ℂ B →
         MovesNeighbors B.ρ → SparseFans B.ρ → LargeNeighbors B.ρ → StrictImages B →
-        EnoughFixed B → PacketTest.Necessary B →
+        EnoughFixed B → PacketTest.Necessary B → PacketTest.StrictValues B →
         ∃ i m j l : S, Gap i m ∧ Gap m j ∧ j < l ∧ BranchFour B i m j l
 
 theorem TransverseCurves.incidence (h : TransverseCurves) : IncidenceTests := by
-  intro n r hn hr S ok size B _ irr parity quad moves sparse large strict enough packets
+  intro n r hn hr S ok size B _ irr parity quad moves sparse large strict enough packets values
   obtain ⟨i,m,j,l,im,mj,_,charts⟩ :=
-    h n r hn hr S ok size B irr parity quad moves sparse large strict enough packets
+    h n r hn hr S ok size B irr parity quad moves sparse large strict enough packets values
   exact ⟨i,m,j,im,mj,charts.charts B ok (by omega)⟩
 
 theorem IncidenceTests.boundary (h : IncidenceTests)
@@ -92,8 +112,9 @@ theorem IncidenceTests.boundary (h : IncidenceTests)
     choose y hy using omitted B b ok (show 5 ≤ S.card by omega) hb
     have counter : WindowWitness B b y := ⟨by omega,ok,by omega,irr,hb,bad,hy⟩
     have packets := PacketTest.necessary counter
+    have values := PacketTest.strict_values B ok (by omega) (by omega) irr ne
     obtain ⟨i,m,j,im,mj,c⟩ :=
-      h n r hn hr S ok size B irr parity quad moves sparse large strict enough packets
+      h n r hn hr S ok size B irr parity quad moves sparse large strict enough packets values
     exact bad (c.joint B ok (by omega) (by omega) irr im mj b hb)
   exact matrix_detection B ok (by omega) (by omega) irr strict
 
@@ -107,5 +128,11 @@ theorem theorem11_of_incidence (eg : Sphere.ConfigurationIntegrality)
   have pure := (pureBraids_iff_remaining_centers inj).mpr braid
   exact intrinsic_iff.mpr (divisibility_of_proposition41
     (proposition41_of_pentagons eg pure.modular (pentagons_of_tests five) inj) C)
+
+theorem theorem11_of_packet_patching (eg : Sphere.ConfigurationIntegrality)
+    (braid : RemainingCenterBraids) (five : ∀ r, 3 ≤ r → PentagonTests r)
+    (h : PacketPatching) (C : Type*) [Category* C] [FusionCategory ℂ C] : Intrinsic C :=
+  theorem11_of_incidence eg braid five h.incidence C
+
 end Palcoux
 end CatLib.Frobenius

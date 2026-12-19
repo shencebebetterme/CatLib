@@ -710,6 +710,17 @@ $$
 $$
 For $d>0$ this rules out equality in $\dim W\ge(s-3)d$. Every nonzero invariant subspace for the first packet therefore has dimension at least $s-2$, since the restriction to the normal packet is semisimple and gives a projection onto that subspace. Failure of any [necessary matrix test](../../CatLib/FusionCategory/Frobenius/PacketTests.lean) proves joint detection for the coefficient system. The [incidence reduction](../../CatLib/FusionCategory/Frobenius/IncidenceTests.lean) now requires geometry only for systems passing these tests.
 
+### One simultaneous system and its deletions
+
+Take the first packet on $s\ge 5$ marks and write $L_i=\rho(D_i)-I$ for the active indices. Let $C$ consist of the right hand sides $u$ for which one vector $v$ satisfies $L_i v=u$ for every active $i$. Let $C_{\rm loc}$ consist of the $u$ for which this is possible after deleting any one equation, allowing $v$ to depend on the deletion. The [rank bound](../../CatLib/FusionCategory/Frobenius/PacketRankGap.lean) for the entire invisible space $K$ is
+$$
+\dim K\le \dim C_{\rm loc}-\dim C.
+$$
+
+To see this, lift classes $a\in K$ linearly to cocycles $b_a$. Consider the [space of pairs](../../CatLib/FusionCategory/Frobenius/PacketEquations.lean) $(u,a)$ for which $L_i v=u+b_a(D_i)$ simultaneously. Exchange of packets makes the projection onto $K$ surjective, with kernel $C$. Projection onto $u$ is injective because a common primitive on the packet kills the class. Subtracting the primitive omitting $j$ solves the equations with row $j$ deleted.
+
+Thus equality $C=C_{\rm loc}$ proves boundary detection. For six or more marks, [Theorem 1.1 via packet patching](../../CatLib/FusionCategory/Frobenius/IncidenceTests.lean) allows this equality on the remaining systems in place of a geometric incidence construction. The universal equality is a sufficient condition still to be proved. Configuration integrality, the residual center braid condition and the five-mark tests remain separate hypotheses.
+
 ## Conditional proof and assumptions
 
 ```lean

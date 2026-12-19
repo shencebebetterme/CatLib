@@ -1671,6 +1671,13 @@ end
 #print axioms External.Chord.PacketTest.constituent_bound
 #print axioms External.Chord.PacketTest.detect
 #print axioms External.Chord.PacketTest.detect_first
+#print axioms External.Chord.PacketTest.values_le
+#print axioms External.Chord.PacketTest.into_local
+#print axioms External.Chord.PacketTest.fst_inj
+#print axioms External.Chord.PacketTest.snd_onto
+#print axioms External.Chord.PacketTest.rank_gap
+#print axioms External.Chord.PacketTest.detect_equations
+#print axioms External.Chord.PacketTest.strict_values
 #print axioms External.Chord.Defect.matrix_detection
 #print axioms PathGeometry.TwoCharts.joint
 #print axioms PathGeometry.branch_face
@@ -1678,6 +1685,8 @@ end
 #print axioms PathGeometry.TransverseCurves.incidence
 #print axioms PathGeometry.IncidenceTests.boundary
 #print axioms Palcoux.theorem11_of_incidence
+#print axioms PathGeometry.PacketPatching.incidence
+#print axioms Palcoux.theorem11_of_packet_patching
 #print axioms Palcoux.theorem11_full_of_references
 #print axioms Palcoux.theorem11_standard_of_references
 #print axioms Linking.canonical
