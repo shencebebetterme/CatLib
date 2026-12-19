@@ -32,6 +32,8 @@ Given a coherent system in the neutral category alone, [translation](../../CatLi
 
 [Finite sums of pairs](../../CatLib/FusionCategory/Grading/CrossedSystemRealization.lean) form a fusion category. To split the unit in degrees $g^{-1},g$, choose the unit of the base in degree $g$ and invert right translation by its image under $R_{g^{-1},g}$. This suffices for automatic rigidity and gives an invertible object in every degree. The singleton embedding preserves the neutral equivalence.
 
+Starting with any frame in a strongly graded category, [evaluation in the original grading](../../CatLib/FusionCategory/Grading/CrossedEvaluation.lean) carries the associator defined by ψ, χ and ω to the ambient associator. [The functor on pairs](../../CatLib/FusionCategory/Grading/CrossedAssembly.lean) uses the tensor comparisons given by the chosen lines. After completion, `Frame.recover` gives a graded tensor equivalence and `Frame.recoverIso` identifies its restriction with evaluation on pairs by a monoidal natural isomorphism.
+
 ## Braidings
 
 [Theorem 5.4](../../CatLib/FusionCategory/Grading/CentralBraidingCriterion.lean) gives an equivalence `Frame.reducedClassification` using only equations (5.3)–(5.6). The group must be abelian. Fix a relative half-braiding of each $X_g$ with the neutral component. Such choices are automatic in the presence of an ambient braiding. Fix also the neutral braiding to be extended.
@@ -46,4 +48,4 @@ For sufficiency, [a half-braiding on generators](../../CatLib/FusionCategory/Gra
 
 ## Scope
 
-The action data in the classification retain the homogeneous multiplication and associator, and the local equivalences use tensorators on all pairs. Identifying the two constructions by a graded tensor equivalence and assembling the specific 2-categorical biequivalence remain open.
+The action data in the classification retain the homogeneous multiplication and associator, and the local equivalences use tensorators on all pairs. Reducing the local equivalences to the specified data on generators and assembling the 2-categorical biequivalence remain open.

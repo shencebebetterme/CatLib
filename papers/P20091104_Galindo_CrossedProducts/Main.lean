@@ -18,6 +18,7 @@ public import CatLib.FusionCategory.Grading.CoherentOuterAction
 public import CatLib.CategoryTheory.Monoidal.CrossedSystemReassociation
 public import CatLib.CategoryTheory.Monoidal.CrossedSystemNaturality
 public import CatLib.FusionCategory.Grading.CrossedSystemRealization
+public import CatLib.FusionCategory.Grading.CrossedAssembly
 
 /-! # Crossed product tensor categories
 
@@ -211,3 +212,12 @@ open CatLib CatLib.FusionGrading
 #check CrossedSystem.LinearData.homogeneous
 #check CrossedSystem.LinearData.strong
 #check CrossedSystem.LinearData.baseEquivalence
+
+-- Recovery of the original grading by the reduced crossed product
+#check Frame.reduced
+#check Frame.reassociate_eval
+#check Frame.comparison_natural
+#check Frame.comparison_assoc
+#check Frame.assembled
+#check Frame.recover
+#check Frame.recoverIso
