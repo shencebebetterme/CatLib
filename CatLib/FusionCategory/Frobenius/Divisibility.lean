@@ -184,6 +184,12 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   For a full orbit, weighting the trace by the Fibonacci actor
   forces two primes above the same prime of the quadratic subfield
   by `Tower.OrbitDegree.golden_split`.
+  A relative trace over any intermediate field now forces splitting
+  or a block norm exponent twice the relative degree. The central
+  simples realizing Galois and positive transfer characters supply
+  actors generating the entire dimension field at every positive stage.
+  On short orbits the vacuum units alone suffice. See
+  `Tower.OrbitDegree.detector_transitive` and `Tower.OrbitDegree.of_sparse_vacua`.
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections
