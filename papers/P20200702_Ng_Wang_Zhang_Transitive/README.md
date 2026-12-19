@@ -32,6 +32,8 @@ The central statement is [`Transitive.ribbon_classification`](../../CatLib/Modul
 
 [Cyclotomic normalization](../../CatLib/Modular/Transitive/AlcovePhase.lean) matches both [even SU(2) labels](../../CatLib/Modular/Transitive/EvenModel.lean) and the twist convention with a single automorphism of ℂ over ℚ. [Recognition](../../CatLib/Modular/Transitive/Recognition.lean) yields Theorem 6.4’s equivalence. For the reverse implication in 6.5, [Perron independence](../../CatLib/Modular/Transitive/EvenPerron.lean) follows from the distinct conjugates of the dimension of the weight-two object. This part uses only the fusion ring.
 
+[Enumeration](../../CatLib/Modular/Transitive/Enumeration.lean) completes Theorem 6.4. At prime twist order p greater than three, [each category has a parameter](../../CatLib/Modular/Transitive/Parameter.lean) among the primitive p-th roots. Every such parameter occurs in a conjugate of the even SU(2) model, which is [prime and transitive of order p](../../CatLib/Modular/Transitive/EvenPrime.lean). Two such categories are ribbon equivalent exactly when their parameters agree. There are p − 1 parameters.
+
 ## Remaining scope
 
-The enumeration of equivalence classes and the super-modular results of §7 remain open here.
+The super-modular results of §7 remain open here.

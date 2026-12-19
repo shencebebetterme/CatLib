@@ -9,6 +9,7 @@ public import CatLib.Modular.Transitive.Classification
 public import CatLib.FusionCategory.FusionChannels.GeneratorRecognition
 public import CatLib.Models.SlTwo.TadpoleRecognition
 public import CatLib.Modular.Transitive.RibbonClassification
+public import CatLib.Modular.Transitive.Enumeration
 
 /-! # Modular categories with transitive Galois actions
 
@@ -153,3 +154,14 @@ open CatLib CatLib.Transitive
 #check prime_iff
 #check factor_iff
 #check ribbon_classification
+
+-- Theorem 6.4. Enumeration by primitive roots of the prime twist order.
+#check even_prime
+#check even_prime_action
+#check EvenData.parameter
+#check Profile.primitive
+#check Profile.realizes
+#check Profile.same_labels
+#check Profile.equivalent_iff
+#check realized_iff
+#check parameter_count
