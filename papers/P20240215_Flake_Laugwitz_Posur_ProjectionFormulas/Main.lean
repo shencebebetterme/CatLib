@@ -13,6 +13,7 @@ public import CatLib.TensorCategory.ExactSequence.Central.MonoidalAlgebras
 public import CatLib.TensorCategory.ExactSequence.Central.ComparisonEquivalence
 public import CatLib.TensorCategory.ExactSequence.Central.CentralProduct
 public import CatLib.TensorCategory.ExactSequence.Central.Local.Projection
+public import CatLib.TensorCategory.ExactSequence.Central.Local.Arbitrary
 
 /-! # Projection formulas and induced functors on centers of monoidal categories
 
@@ -207,3 +208,21 @@ open CatLib
 #check CentralLocal.comparison_monoidal
 #check CentralLocal.comparison_identity
 #check CentralLocal.projection_local
+
+-- Arbitrary commutative central monoids (5.6 and 6.27).
+#check CommutingStrengths.tensor
+#check CommutingStrengths.from_left
+#check CommutingStrengths.from_right
+#check CommutingStrengths.mul
+#check CommutingStrengths.tensor_assoc
+#check CommutingStrengths.monoidal
+#check CentralStrength.rm
+#check CentralStrength.commute
+#check CentralStrength.strengths
+#check CentralStrength.monoidalMonad
+#check CentralStrength.tensorator
+#check CentralStrength.invertible
+#check CentralStrength.canonical
+#check CentralStrength.relative
+#check CentralStrength.schauenburg
+#check CentralStrength.comparison
