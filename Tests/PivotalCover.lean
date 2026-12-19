@@ -6,6 +6,7 @@ Created: 2026-12-18 15:36:50 +08:00
 module
 
 import CatLib.FusionCategory.Indicators.AdjointWinding
+import CatLib.FusionCategory.Indicators.OneStrand
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -104,3 +105,14 @@ open CatLib FusionCenter PivotalPair
 #print axioms trace_mem_roots
 #print axioms adjoint_periodic
 #print axioms adjoint_mem_roots
+
+-- Equation (6.12) in one variable and Theorem 6.8.
+#print axioms actionEquiv
+#print axioms actionEquiv_apply
+#print axioms evaluate_turn
+#print axioms oneEquiv
+#print axioms step_single
+#print axioms oneEquiv_step
+#print axioms oneEquiv_pow
+#print axioms adjoint_single
+#print axioms finite_single
