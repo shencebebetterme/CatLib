@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.VacuumBranch
 public import CatLib.FusionCategory.Frobenius.FusionPivotTest
+public import CatLib.FusionCategory.Frobenius.IndexedDenominators
 
 /-! # Simultaneous categorical and relative tests at all positive stages -/
 @[expose] public section
@@ -72,12 +73,19 @@ theorem of_sparse_vacua (p : PivotalStructure C) (hs : p.IsSpherical)
   obtain ⟨one,uniq⟩ := sparse a ha c hc i hi good j bad' ij
   exact no_crossing C x (crosses_of_one C good bad' one uniq)
 
+theorem DenominatorRanks.vacuum (p : PivotalStructure C) (hs : p.IsSpherical)
+    {P : Ideal (Zbar)} (ranks : DenominatorRanks x l P)
+    (thin : space (piece C (n+1) y ∩ denominators x (n+1) y l) ≠ orbitSpan (n+1) y) :
+    VacuumSplit p (n+1) y P := by
+  apply vacuum_split p hs
+  exact by_contra fun stay => thin ((ranks (n+1) y).1 stay)
+
 def CentralTest (p : PivotalStructure C) (x : I) (V : Set I) (l : ℕ) : Prop :=
   (∀ n, l ^ 2 ∣ blockSize n x) ∧
   (∀ n y, y ∉ V → (O (n+1) y).card < 2 * finrank ℚ (orbitSpan (n+1) y) →
     Branch p (n+1) y V l) ∧
   ∃ P : Ideal (Zbar), P.IsMaximal ∧ (l : Zbar) ∈ P ∧
-    PivotTest p V l P ∧
+    PivotTest p V l P ∧ DenominatorRanks x l P ∧
     (∀ n (H : IntermediateField ℚ ℂ), H ≤ K n → ¬ MovesOver (K n) H P →
       l ^ (finrank ℚ (K n) / finrank ℚ H * 2) ∣ blockSize n x ∧
       ∀ y, StableOn n y V H → space (piece C n y ∩ V) = orbitSpan n y ∧
@@ -94,8 +102,12 @@ theorem central_test (p : PivotalStructure C) (hs : p.IsSpherical)
     (test : ScalarTest s V l b) (t : PrimeOrbit.Test V l) (sub : V ⊆ bad C x) :
     CentralTest p x V l := by
   obtain ⟨P,place⟩ : ∃ P, AtPlace s b l P := common_prime test t.prime
+  have out : x ∉ V := fun h => sub h (by
+    rw [div_self ((signed_weights C).nonzero x)]
+    exact isIntegral_one)
   refine ⟨block_square test t.prime sub,fun _ _ out => vacuum_branch p hs test t out,
-    P,place.1,place.2.1,pivot_test p hs test t.prime place,?_,fun _ _ => large_at_place p hs test place,
+    P,place.1,place.2.1,pivot_test p hs test t.prime place,
+    denominator_ranks test out t.prime place,?_,fun _ _ => large_at_place p hs test place,
     fun _ _ _ incl => detects_split p hs test place incl⟩
   intro n H le stay
   refine ⟨relative_block test place t.prime le stay sub,fun y stable => ?_⟩

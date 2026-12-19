@@ -2198,6 +2198,13 @@ end
 #print axioms Tower.OrbitDegree.local_ranks
 #print axioms Tower.OrbitDegree.LocalRanks.mono
 #print axioms Tower.OrbitDegree.of_local_ranks
+#print axioms Tower.OrbitDegree.denominators_subset
+#print axioms Tower.OrbitDegree.denominator_pivots
+#print axioms Tower.OrbitDegree.denominators_stable
+#print axioms Tower.OrbitDegree.denominator_ranks
+#print axioms Tower.OrbitDegree.denominator_failure
+#print axioms Tower.OrbitDegree.of_denominator_gap
+#print axioms Tower.OrbitDegree.DenominatorRanks.vacuum
 #print axioms fibonacciTest_of_cross
 #print axioms movingNormTest_of_cross
 #print axioms nonNaturalNormTest_of_cross

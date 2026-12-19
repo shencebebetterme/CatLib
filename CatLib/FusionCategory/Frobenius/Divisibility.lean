@@ -200,6 +200,8 @@ public import CatLib.NumberTheory.UltrametricDeterminant
   contributions of entire unit-actor suborbits by `Tower.OrbitDegree.pivot_test`.
   At split primes, `Tower.OrbitDegree.local_relative_degree` bounds the
   retained rational dimension using conjugates inducing that prime.
+  On every orbit, `Tower.OrbitDegree.denominator_failure` bounds the span
+  of ratios still having a denominator after multiplication by the orbit index.
   At each stage a single actor takes every label to a
   constituent with irrational FP dimension ratio. The reduction also
   supplies a common support and prime for the signed tests on all intersections
