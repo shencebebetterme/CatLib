@@ -6,7 +6,7 @@ Created: 2026-12-19 11:20:34 +08:00
 module
 
 public import CatLib.FusionCategory.Frobenius.BranchFour
-public import CatLib.FusionCategory.Frobenius.PacketDistributivity
+public import CatLib.FusionCategory.Frobenius.PacketSectorSingle
 public import CatLib.FusionCategory.Frobenius.PacketGrid
 
 /-! # Restricting the geometric input to a single incidence -/
@@ -44,11 +44,27 @@ theorem matrix_detection [FiniteDimensional ℂ B] (ok : S ⊆ Finset.Icc 1 n)
 
 end External.Chord.Defect
 
+namespace External.Chord.PacketTest
+
+variable {n r : ℕ} {S : Finset ℕ} (B : Rep.{0} ℂ (orderedMoving (n := n) r 1 S))
+
+structure FanTests : Prop where
+  different : DifferentFans B
+  rank : SectorTests B
+  single : UsableTests B
+  direct : ∀ p q : S, Gap p q → ∀ c ∈ active p q, directSpace B c p q ≠ ⊥
+
+theorem fan_tests [FiniteDimensional ℂ B] {b : groupCohomology.cocycles₁ B} {x : S → B}
+    (w : WindowWitness B b x) : FanTests B :=
+  ⟨different_fans w,sector_tests w,usable_tests w,fun _ _ g _ hc => direct_ne w g hc⟩
+
+end External.Chord.PacketTest
+
 namespace PathGeometry
 
 /-- Geometry is needed only if the matrix inclusion is strict at every
 short diagonal and the tests on neighboring twists, complementary sets of marks
-and packet constituents hold.
+and packet constituents hold, including the two incident twist averages.
 One incidence can be chosen separately for each system. -/
 def IncidenceTests : Prop :=
   ∀ (n r : ℕ), 6 ≤ n → 3 ≤ r →
@@ -58,7 +74,7 @@ def IncidenceTests : Prop :=
         Chord.quadraticRank S.card ≤ finrank ℂ B →
         MovesNeighbors B.ρ → SparseFans B.ρ → LargeNeighbors B.ρ → StrictImages B →
         EnoughFixed B → StrictSplits B → NeighborImages B → PacketTest.Necessary B →
-        PacketTest.EnoughQuotients B → PacketTest.TriangleTests B →
+        PacketTest.EnoughQuotients B → PacketTest.TriangleTests B → PacketTest.FanTests B →
         PacketTest.StrictValues B → PacketTest.EnoughTail B → PacketTest.HasFrames B →
         ∃ i m j : S, Gap i m ∧ Gap m j ∧ TwoCharts B i j
 
@@ -74,16 +90,16 @@ def PacketPatching : Prop :=
         Chord.quadraticRank S.card ≤ finrank ℂ B →
         MovesNeighbors B.ρ → SparseFans B.ρ → LargeNeighbors B.ρ → StrictImages B →
         EnoughFixed B → StrictSplits B → NeighborImages B → PacketTest.Necessary B →
-        PacketTest.EnoughQuotients B → PacketTest.TriangleTests B →
+        PacketTest.EnoughQuotients B → PacketTest.TriangleTests B → PacketTest.FanTests B →
         ∃ p q c : S, Gap p q ∧ Gap q c ∧ (∀ i : S, p ≤ i) ∧
           PacketTest.Collapses B p q
 
 theorem PacketPatching.incidence (h : PacketPatching) : IncidenceTests := by
   intro n r hn hr S ok size B _ irr parity quad moves sparse large strict enough splits images
-    packets quotients triangles _ _ frames
+    packets quotients triangles fans _ _ frames
   obtain ⟨p,q,c,pq,qc,start,collapse⟩ :=
     h n r hn hr S ok size B irr parity quad moves sparse large strict enough splits images
-      packets quotients triangles
+      packets quotients triangles fans
   obtain ⟨u,mem,sep⟩ := frames p q c pq qc start
   exact (PacketTest.Separates.excludes sep mem collapse).elim
 
@@ -96,16 +112,16 @@ def TransverseCurves : Prop :=
         Chord.quadraticRank S.card ≤ finrank ℂ B →
         MovesNeighbors B.ρ → SparseFans B.ρ → LargeNeighbors B.ρ → StrictImages B →
         EnoughFixed B → StrictSplits B → NeighborImages B → PacketTest.Necessary B →
-        PacketTest.EnoughQuotients B → PacketTest.TriangleTests B →
+        PacketTest.EnoughQuotients B → PacketTest.TriangleTests B → PacketTest.FanTests B →
         PacketTest.StrictValues B → PacketTest.EnoughTail B → PacketTest.HasFrames B →
         ∃ i m j l : S, Gap i m ∧ Gap m j ∧ j < l ∧ BranchFour B i m j l
 
 theorem TransverseCurves.incidence (h : TransverseCurves) : IncidenceTests := by
   intro n r hn hr S ok size B _ irr parity quad moves sparse large strict enough splits images
-    packets quotients triangles values excess frames
+    packets quotients triangles fans values excess frames
   obtain ⟨i,m,j,l,im,mj,_,charts⟩ :=
     h n r hn hr S ok size B irr parity quad moves sparse large strict enough splits images
-      packets quotients triangles values excess frames
+      packets quotients triangles fans values excess frames
   exact ⟨i,m,j,im,mj,charts.charts B ok (by omega)⟩
 
 theorem IncidenceTests.boundary (h : IncidenceTests)
@@ -126,6 +142,7 @@ theorem IncidenceTests.boundary (h : IncidenceTests)
     have splits := strict_splits counter
     have images := neighbor_images counter size
     have triangles := PacketTest.triangle_tests counter
+    have fans := PacketTest.fan_tests B counter
     have packets := PacketTest.necessary counter
     have quotients := PacketTest.enough_quotients counter
     have values := PacketTest.strict_values B ok (by omega) (by omega) irr ne
@@ -133,7 +150,7 @@ theorem IncidenceTests.boundary (h : IncidenceTests)
     have excess := PacketTest.EnoughFrames.tail B ok (PacketTest.HasFrames.enough B frames)
     obtain ⟨i,m,j,im,mj,c⟩ :=
       h n r hn hr S ok size B irr parity quad moves sparse large strict enough splits images
-        packets quotients triangles values excess frames
+        packets quotients triangles fans values excess frames
     exact bad (c.joint B ok (by omega) (by omega) irr im mj b hb)
   exact matrix_detection B ok (by omega) (by omega) irr strict
 
