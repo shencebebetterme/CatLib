@@ -13,6 +13,7 @@ public import CatLib.FusionCategory.Grading.CentralMixedHexagon
 public import CatLib.FusionCategory.Grading.CentralLineHexagons
 public import CatLib.FusionCategory.Grading.GeneratorHalfBraiding
 public import CatLib.FusionCategory.Grading.CentralBraidingCriterion
+public import CatLib.FusionCategory.Grading.OuterPentagon
 
 /-! # Crossed product tensor categories
 
@@ -153,3 +154,17 @@ open CatLib CatLib.FusionGrading
 #check Frame.CenterTables.Reduced
 #check Frame.CenterTables.coherent_iff
 #check Frame.reducedClassification
+
+-- Recovering the modification square and (3.1) by cancellation.
+#check FactorTrees.insert_nest
+#check FactorTrees.insert_slide
+#check FactorTrees.lift_append
+#check FactorTrees.lift_insert
+#check FactorTrees.pentagon_cancel
+#check Frame.psi_spec
+#check Frame.chi_spec
+#check Frame.omega_spec
+#check Frame.Tail.compare_spec
+#check Frame.Tail.pentagon
+#check Frame.omega_modification
+#check Frame.outer_pentagon

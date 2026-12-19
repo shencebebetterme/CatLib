@@ -14,6 +14,8 @@ In the [Brauer–Picard presentation](../../CatLib/FusionCategory/Grading/Crosse
 
 Choose an invertible $X_g$ in each degree. The functor $V ↦ V ⊗ X_g$ identifies the neutral category with that piece. [Right translation](../../CatLib/TensorCategory/Module/RegularTranslation.lean) in these coordinates gives a tensor autoequivalence $g_*$ and an intertwiner $g_*(V) ⊗ X_g ≅ X_g ⊗ V$. The [factor set](../../CatLib/FusionCategory/Grading/CrossedFrame.lean) is $U(g,h)=(X_g ⊗ X_h) ⊗ X_{gh}^*$. [Cancelling the last line](../../CatLib/FusionCategory/Grading/CrossedComparisons.lean) gives the two comparisons $χ,ω$.
 
+[Transport through a line](../../CatLib/FusionCategory/Grading/OuterTransport.lean) specifies the oplax comparison ψ by moving the two factors successively. [The pentagon on three lines and a final object](../../CatLib/FusionCategory/Grading/OuterPentagon.lean) gives the modification equation for ω when the last input is neutral and [diagram (3.1)](https://arxiv.org/pdf/0911.0881v3#page=9) when it is a line. The indices of the two branches are determined by the inputs. In the notation of the paper the two factors to which $σ_*$ is applied on the long branch are $U_{τ,ρ}$ and $U_{τρ,μ}$. The inner factor on the short branch is $τ_*(U_{ρ,μ})$. The proof uses the [ordinary pentagon](../../CatLib/CategoryTheory/Monoidal/FactorPentagon.lean) and faithfulness of right translation.
+
 The [category of pairs](../../CatLib/FusionCategory/Grading/CrossedCoordinates.lean) has product
 $$[V,g] ⊗ [W,h]=[(V ⊗ g_*(W)) ⊗ U(g,h),gh].$$
 The corresponding map is $(f ⊗ g_*(u)) ⊗ 1$. The associator is transported by the tensor comparisons, so the entire pentagon holds. Evaluation on finite sums gives a linear tensor equivalence.
