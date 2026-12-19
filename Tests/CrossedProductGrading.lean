@@ -11,6 +11,7 @@ import CatLib.FusionCategory.Grading.CrossedComparisons
 import CatLib.FusionCategory.Grading.CrossedMaps
 import CatLib.FusionCategory.Grading.CentralMixedHexagon
 import CatLib.FusionCategory.Grading.CentralLineHexagons
+import CatLib.FusionCategory.Grading.GeneratorHalfBraiding
 
 /-! # Crossed product tensor categories
 
@@ -120,3 +121,12 @@ open CatLib CatLib.FusionGrading
 #print axioms Frame.CenterTables.LeftHexagon
 #print axioms Frame.CenterTables.RightHexagon
 #print axioms Frame.CenterTables.Coherent.hexagons
+
+-- Half-braidings from the two types of generators.
+#print axioms CrossingSquare.tensor
+#print axioms CrossingSquare.pairMap_hom
+#print axioms Frame.GeneratorCrossing.pair_natural
+#print axioms Frame.GeneratorCrossing.tensor
+#print axioms Frame.GeneratorCrossing.first
+#print axioms Frame.GeneratorCrossing.second
+#print axioms Frame.GeneratorCrossing.extend
