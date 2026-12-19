@@ -55,6 +55,14 @@ The construction [extends right multiplication](../../CatLib/TensorCategory/Rela
 
 For the regular right action the [restriction equivalence](../../CatLib/TensorCategory/RelativeSequence/FreeTarget.lean) sends an equivariant endofunctor H to m ↦ H(J(m)). Composing with F gives exactly (5). Thus [the dimension test and the index bound](../../CatLib/TensorCategory/RelativeSequence/TargetCriterion.lean) can use dominance of F itself. Here the field is in the morphism universe and the object universe of N is one level higher.
 
+## The Deligne target in §2.8
+
+[DeligneTarget](../../CatLib/TensorCategory/RelativeSequence/DeligneTarget.lean) constructs a model of C ⊠ End(M) and a linear strong monoidal equivalence to the commuting endofunctors. The product on the model is transported from composition. On the unit slice, X ⊠ q sends m to X ⊠ q(m), naturally in the pair and in m. The [unit and multiplication formulas](../../CatLib/TensorCategory/RelativeSequence/TargetPairs.lean) identify (X ⊠ q) ⊗ (Y ⊠ r) with (X ⊗ Y) ⊠ (q ∘ r) up to isomorphism. These formulas describe the transported multiplication on objects. No independent tensor structure on a preassigned target is compared here.
+
+The argument uses [monadicity of evaluation](../../CatLib/CategoryTheory/Abelian/ProjectiveMonadic.lean) at a projective separator to show that [Rex(A,M) is finite abelian](../../CatLib/CategoryTheory/Abelian/FiniteRex.lean). The [exterior product functor](../../CatLib/CategoryTheory/Abelian/RexExterior.lean) takes the [Yoneda probe](../../CatLib/CategoryTheory/Abelian/ProbeComposition.lean) to the probe with the corresponding exterior coefficient. Its [endomorphism calculation](../../CatLib/CategoryTheory/Abelian/RexGenerator.lean) yields the general [equivalence C ⊠ Rex(A,M) ≃ Rex(A,C ⊠ M)](../../CatLib/CategoryTheory/Abelian/RexDeligne.lean) for finite abelian categories.
+
+[TargetExactness](../../CatLib/TensorCategory/RelativeSequence/TargetExactness.lean) proves exactness of (5) and of its values in Rex(M,N). It also identifies the pointwise kernel test with belonging to the image of 𝟙 ⊠ End(M) in the Deligne model.
+
 ## What the duality theorem takes as input
 
 [DualModel.exists_evaluation](../../CatLib/TensorCategory/RelativeSequence/DualRealization.lean) constructs tensor models D ≃ C*ₗ, E ≃ B*ₗ⊠ₘ and Q ≃ A*ₘ with evaluation actions. It applies to each of the three nonzero indecomposable exact actions separately. A faithful evaluation makes the morphism spaces small enough for the Deligne products. [Transport of the tensor structure](../../CatLib/TensorCategory/Resize.lean) preserves linearity.

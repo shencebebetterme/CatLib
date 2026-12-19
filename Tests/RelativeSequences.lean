@@ -24,6 +24,8 @@ import CatLib.TensorCategory.RelativeSequence.SubquotientDominance
 import CatLib.TensorCategory.RelativeSequence.IndexRealization
 import CatLib.TensorCategory.RelativeSequence.CanonicalTranslations
 import CatLib.TensorCategory.RelativeSequence.TargetCriterion
+import CatLib.TensorCategory.RelativeSequence.TargetPairs
+import CatLib.TensorCategory.RelativeSequence.TargetExactness
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -375,3 +377,46 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RelativeSequence.ExteriorRight.dominant_iff
 #print axioms CatLib.RelativeSequence.ExteriorRight.restriction_linear
 #print axioms CatLib.RelativeSequence.ExteriorRight.exactness
+
+-- The target C ⊠ End(M), composition of exterior pairs and finiteness of Rex.
+#print axioms CatLib.abelianOfConservativeRightAdjoint
+#print axioms CatLib.ProjectiveEvaluation.ev
+#print axioms CatLib.ProjectiveEvaluation.ev_colimits
+#print axioms CatLib.ProjectiveEvaluation.yoneda
+#print axioms CatLib.ProjectiveEvaluation.yoneda_natural
+#print axioms CatLib.ProjectiveEvaluation.free
+#print axioms CatLib.ProjectiveEvaluation.adj
+#print axioms CatLib.ProjectiveEvaluation.generates
+#print axioms CatLib.ProjectiveEvaluation.faithful
+#print axioms CatLib.ProjectiveEvaluation.reflects
+#print axioms CatLib.ProjectiveEvaluation.ev_additive
+#print axioms CatLib.ProjectiveEvaluation.ev_linear
+#print axioms CatLib.ProjectiveEvaluation.probe_separator
+#print axioms CatLib.ProjectiveEvaluation.locallySmall
+#print axioms CatLib.ProjectiveEvaluation.abelian
+#print axioms CatLib.ProjectiveEvaluation.finiteAbelian
+#print axioms CatLib.ProjectiveEvaluation.postIso
+#print axioms CatLib.ProjectiveEvaluation.postIso_column
+#print axioms CatLib.ProjectiveEvaluation.vector
+#print axioms CatLib.ProjectiveEvaluation.probeEquiv
+#print axioms CatLib.ProjectiveEvaluation.vector_post
+#print axioms CatLib.RexExterior.exterior
+#print axioms CatLib.RexExterior.pointwise
+#print axioms CatLib.RexExterior.pairing
+#print axioms CatLib.RexExterior.inclusion
+#print axioms CatLib.RexExterior.onProbe
+#print axioms CatLib.RexExterior.vector_pair
+#print axioms CatLib.RexExterior.endEquiv
+#print axioms CatLib.RexExterior.endEquiv_tmul
+#print axioms CatLib.RexExterior.comparison
+#print axioms CatLib.RexExterior.model
+#print axioms CatLib.RelativeSequence.ExteriorRight.deligneTarget
+#print axioms CatLib.RelativeSequence.ExteriorRight.exists_target
+#print axioms CatLib.RelativeSequence.ExteriorRight.includeAt
+#print axioms CatLib.RelativeSequence.ExteriorRight.evaluatePair
+#print axioms CatLib.RelativeSequence.ExteriorRight.target_pairs
+
+-- Section 2.8 and the unit-slice description of the kernel.
+#print axioms CatLib.RelativeSequence.ExteriorRight.functor_exact
+#print axioms CatLib.RelativeSequence.ExteriorRight.exact_of_monoidal
+#print axioms CatLib.RelativeSequence.ExteriorRight.slice_iff
