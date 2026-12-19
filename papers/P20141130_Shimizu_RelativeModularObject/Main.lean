@@ -8,6 +8,7 @@ module
 public import CatLib.TensorCategory.RelativeModular.Perfect
 public import CatLib.TensorCategory.RelativeModular.Twists
 public import CatLib.HopfAlgebra.RelativeModular.Right
+public import CatLib.TensorCategory.RelativeModular.Centralizer
 
 /-! # The relative modular object and Frobenius extensions of finite Hopf algebras
 
@@ -77,3 +78,18 @@ open CatLib
 #check HopfExtension.Frobenius
 #check HopfExtension.fischman_montgomery_schneider
 #check HopfExtension.extension_iff
+
+-- Proposition 4.7(3), the relative half-braiding.
+#check RelativeModular.pull
+#check RelativeModular.pull_counit
+#check RelativeModular.pull_unique
+#check RelativeModular.pull_joined
+#check RelativeModular.double_left
+#check RelativeModular.double_right
+#check RelativeModular.pull_ext
+#check RelativeModular.crossing
+#check RelativeModular.crossing_counit
+#check RelativeModular.crossing_tensor
+#check RelativeModular.half
+#check RelativeModular.centralizer
+#check RelativeModular.IsRelative.centralizes
