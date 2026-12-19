@@ -11,6 +11,7 @@ import CatLib.TensorCategory.RelativeSequence.VectorCriterion
 import CatLib.TensorCategory.ScalarEquivalence
 import CatLib.TensorCategory.RelativeSequence.FunctorCriterion
 import CatLib.TensorCategory.RelativeSequence.ForwardComparison
+import CatLib.TensorCategory.RelativeSequence.InductionComparison
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -157,3 +158,14 @@ open CatLib CatLib.RelativeSequence
 #print axioms RelativeSequence.forward
 #print axioms forwardAdjunction
 #print axioms exact_iff_forward
+
+-- Theorem 3.6. The forward comparison is naturally opposite induction.
+#print axioms FiniteVectorDual.probeAdjunction
+#print axioms FiniteVectorDual.probeAdjunction_natural
+#print axioms vectorRestriction.comparison
+#print axioms conjugateRightAdjoint
+#print axioms RelativeSequence.ordinaryModel
+#print axioms RelativeSequence.moduleModel
+#print axioms RelativeSequence.forwardIso
+#print axioms RelativeSequence.forwardInduction
+#print axioms RelativeSequence.exact_iff_induction
