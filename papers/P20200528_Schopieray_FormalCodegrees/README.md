@@ -12,7 +12,7 @@ The results concern complex fusion categories. The absolute norm is the absolute
 | Proposition 4.2 and Corollary 4.3 | [ReciprocalTrace](../../CatLib/NumberTheory/ReciprocalTrace.lean) characterizes divisibility and proves integrality of reciprocal moments under prime multiplicity bounds. |
 | Theorem 4.4 and Corollary 4.6 | [Formal](../../CatLib/FusionCategory/Codegree/Formal.lean) derives Galois conjugacy of every formal codegree, rank equal to degree and commutativity. The starting representation can have arbitrary finite dimension. Noncommutativity therefore excludes an indivisible codegree. |
 | Proposition 4.11 and Corollary 4.12 | The prime multiplicity estimate for degree greater than one yields the degree bound for square-free norm. The estimate uses a [central idempotent argument](../../CatLib/FusionRing/Codegree/Orbit.lean) requiring no spherical structure. The norm-one codegree of the trivial category has no prime divisor and must be excluded from the existence assertion. |
-| Theorem 4.13 | [Squarefree](../../CatLib/FusionCategory/Codegree/Squarefree.lean) gives an integer or one of the two numbers $(5\pm\sqrt5)/2$. In the latter case the rank is two and the nonunit satisfies $X^2=1+X$. |
+| Theorem 4.13 | [Squarefree](../../CatLib/FusionCategory/Codegree/Squarefree.lean) gives an integer or one of the two numbers $(5\pm\sqrt5)/2$. In the latter case the rank is two and the nonunit satisfies $X^2=1+X$. With small morphism spaces [the pivotal equivalence](../../CatLib/FusionCategory/Codegree/Fibonacci.lean) identifies the category with Fibonacci or its conjugate. |
 | Theorem 5.5 | [SafePrime](../../CatLib/FusionCategory/Codegree/SafePrime.lean) proves pointedness or $p=5$ for spherical categories of norm $p=2q+1$ with both primes. No braiding is required. |
 | Proposition 5.11 | [Prime](../../CatLib/FusionCategory/Codegree/Prime.lean) proves pointedness in prime global dimension other than five for braided categories equipped with a ribbon structure. |
 | Theorem 5.12 | [PrimeNorm](../../CatLib/FusionCategory/Codegree/PrimeNorm.lean) gives pointedness, the Fibonacci rule with one of the two irrational global dimensions, or the Fibonacci product based ring at global dimension five. |
@@ -25,8 +25,12 @@ For Proposition 5.11, a nontrivial Müger center already accounts for the full r
 
 At five, the two exceptional squared dimensions have sum three and product one. The [sum of formal codegrees](../../CatLib/Modular/TableNorm.lean) is therefore 25. [NormTwentyFive](../../CatLib/Classification/RankFour/NormTwentyFive.lean) proves by the rank-four associativity equations and kernel-checked finite enumeration that this determines the based ring up to relabeling.
 
+## Identifying Fibonacci
+
+For Theorem 4.13, the [pentagon equations](../../CatLib/FusionCategory/Fibonacci/Equations.lean) force the normalized recoupling parameter to satisfy $a^2+a=1$. [The two tensor forms](../../CatLib/FusionCategory/Fibonacci/TensorForm.lean) are exchanged by a field automorphism that negates $\sqrt5$. [Tensor recognition](../../CatLib/FusionCategory/FusionChannels/TensorRecognition.lean) compares the associators using these coefficients. It also proves uniqueness of a pivot whenever every simple occurs in its own square. Thus the equivalence respects the specified pivot, including when the input has no chosen braiding. The [target](../../CatLib/Models/Fibonacci/Recognition.lean) has the pivot of the standard ribbon structure, with the scalar action conjugated in the second case. This part assumes morphisms in universe zero.
+
 ## Remaining scope
 
-The identifications in Theorems 4.13 and 5.12 stop at based rings and dimensions. Lifting them to spherical tensor equivalences with the specific Fibonacci models still requires coherence and pivotal compatibility. The reader does not claim the intermediate assertions for all formal codegrees in Section 5.1 or the conjectures in Section 6.
+For the product in Theorem 5.12 the identification stops at the based ring. The reader does not claim the intermediate assertions for all formal codegrees in Section 5.1 or the conjectures in Section 6.
 
 Run `lake build papers.P20200528_Schopieray_FormalCodegrees.Main` and `lake env lean -DautoImplicit=false Tests/SchopierayFormalCodegrees.lean`.

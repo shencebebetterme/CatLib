@@ -8,11 +8,12 @@ module
 public import CatLib.FusionCategory.Codegree.Finiteness
 public import CatLib.FusionCategory.Codegree.PrimeNorm
 public import CatLib.FusionCategory.Codegree.SafePrime
+public import CatLib.FusionCategory.Codegree.Fibonacci
 
 /-! # Norm, trace, and formal codegrees of fusion categories
 
-Andrew Schopieray, arXiv:2005.13760v1. The exceptional categories in
-Theorems 4.13 and 5.12 are identified here by their based rings.
+Andrew Schopieray, arXiv:2005.13760v1. Theorem 4.13 includes the two
+spherical Fibonacci forms. The product in 5.12 is identified by its based ring.
 -/
 
 open CatLib CatLib.Codegree
@@ -106,3 +107,18 @@ open CatLib CatLib.Codegree
 #check five_product
 #check prime_global_dimension
 #check prime_global_norm
+
+-- Theorem 4.13 with a pivotal equivalence to the Fibonacci models.
+#check ChannelComparison.Basis.tensorRecognition
+#check subsingleton_pivotal_of_squares
+#check PivotallyEquivalent
+#check pivotallyEquivalent_of_unique
+#check Fibonacci.Split.tensor_form
+#check Fibonacci.Split.TensorForm.conjugate
+#check Fibonacci.Split.root_exchange
+#check Fibonacci.Split.pivotal_forms
+#check Fibonacci.tau_fp
+#check Fibonacci.unique_pivot
+#check Fibonacci.recognition
+#check fibonacci_of_presentation
+#check squarefree_spherical
