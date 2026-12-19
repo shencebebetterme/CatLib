@@ -12,6 +12,7 @@ import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.BoundaryUniqueness
 import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.Cokernel
 import CatLib.TensorCategory.Center.TranslationRealization
 import CatLib.TensorCategory.Center.InductionRealization
+import CatLib.TensorCategory.Center.InductionInjectivity
 
 /-! # Picard crossed modules -/
 
@@ -235,3 +236,11 @@ open CatLib PointedPicard
 #print axioms FusionCenter.recognize_square
 #print axioms DualModuleCategory.realize_stabilizer
 #print axioms DualModuleCategory.realize_boundary
+
+-- Recovering the exact module from its center symmetry.
+#print axioms TensorFunctor.induced_of_universal
+#print axioms TensorFunctor.induced_of_square
+#print axioms DualModuleCategory.forget_exchanged_square
+#print axioms DualModuleCategory.adjoint_of_stabilizer
+#print axioms DualModuleCategory.moduleEquivalence_of_stabilizer
+#print axioms DualModuleCategory.moduleEquivalence_of_boundary

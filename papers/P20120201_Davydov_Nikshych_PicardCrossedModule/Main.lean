@@ -14,6 +14,7 @@ public import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.BoundaryUniq
 public import papers.P20120201_Davydov_Nikshych_PicardCrossedModule.Cokernel
 public import CatLib.TensorCategory.Center.TranslationRealization
 public import CatLib.TensorCategory.Center.InductionRealization
+public import CatLib.TensorCategory.Center.InductionInjectivity
 
 /-! # The Picard crossed module of a braided tensor category
 
@@ -240,3 +241,11 @@ open CatLib PointedPicard
 #check FusionCenter.recognize_square
 #check DualModuleCategory.realize_stabilizer
 #check DualModuleCategory.realize_boundary
+
+-- Recovering the exact module from its center symmetry.
+#check TensorFunctor.induced_of_universal
+#check TensorFunctor.induced_of_square
+#check DualModuleCategory.forget_exchanged_square
+#check DualModuleCategory.adjoint_of_stabilizer
+#check DualModuleCategory.moduleEquivalence_of_stabilizer
+#check DualModuleCategory.moduleEquivalence_of_boundary
