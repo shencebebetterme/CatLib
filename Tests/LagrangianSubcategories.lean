@@ -6,6 +6,7 @@ Created: 2026-12-18 01:46:24 +08:00
 import CatLib.Models.GradedVec.Twist.DoubleLagrangianSubcategories
 import CatLib.Models.GradedVec.Twist.DoubleEquivalenceCriterion
 import CatLib.FusionCategory.Pointed.GroupCriterion
+import CatLib.Models.GradedVec.Twist.LagrangianIntersection
 
 /-! # Lagrangian subcategories and braided tensor equivalences of twisted quantum doubles of finite groups
 
@@ -56,3 +57,17 @@ open CatLib CatLib.TwistedGradedVec CatLib.TwistedGradedVec.SubgroupDatum
 #print axioms Naidu.Criterion
 #print axioms morita_iff_coset
 #print axioms doubles_iff_coset
+
+-- Introduction, p. 2. The intersection with the canonical Lagrangian is Rep(G/H).
+#print axioms DoubleTriple.fluxTriple_iff
+#print axioms DoubleTriple.one_B
+#print axioms DoubleTriple.charge_iff
+#print axioms DoubleTriple.intersection_iff
+#print axioms DoubleTriple.quotientLines_faithful
+#print axioms DoubleTriple.hasFlux_iff_map
+#print axioms DoubleTriple.quotientLines_neutral
+#print axioms DoubleTriple.centralizes_quotient
+#print axioms DoubleTriple.quotient_image
+#print axioms DoubleTriple.intersection_image
+#print axioms TwistedDouble.canonical_isLagrangian
+#print axioms TwistedDouble.canonical_intersection
