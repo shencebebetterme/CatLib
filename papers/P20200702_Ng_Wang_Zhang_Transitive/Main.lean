@@ -6,12 +6,13 @@ Created: 2026-12-19 03:41:02 +08:00
 module
 
 public import CatLib.Modular.Transitive.Classification
+public import CatLib.FusionCategory.FusionChannels.GeneratorRecognition
 
 /-! # Modular categories with transitive Galois actions
 
 Siu-Hung Ng, Yilong Wang and Qing Zhang, arXiv:2007.01366v3.
 Section 6 reaches the prime fusion rules and complete modular data.
-The external recognition up to ribbon equivalence is a further step.
+A recognition criterion reduces the braided structure to a single translation.
 -/
 
 open CatLib CatLib.Transitive
@@ -107,3 +108,17 @@ open CatLib CatLib.Transitive
 #check Modeled.local_move
 #check glued
 #check Transitive.classification
+
+-- Recognition via powers of a self-dual generator, for Lemma 4.2.
+#check TensorLink
+#check TensorLink.value_tensor
+#check TensorLink.μ_mul
+#check TensorLink.Pairs.braiding
+#check TensorLink.Dual.slide
+#check TensorLink.Dual.square
+#check TensorLink.Cross.powers
+#check TensorLink.oneNew_full
+#check TensorLink.Dual.full
+#check TensorLink.extend
+#check TensorLink.of_cover
+#check TensorLink.recognition

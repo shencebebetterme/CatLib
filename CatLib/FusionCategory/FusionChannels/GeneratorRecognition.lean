@@ -1,0 +1,95 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-19 11:50:11 +08:00
+-/
+module
+
+public import CatLib.FusionCategory.FusionChannels.GeneratorExtension
+
+/-! # Recognition of a braided tensor structure from one self-dual generator -/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.TensorLink
+open CategoryTheory MonoidalCategory Category
+open scoped Classical
+set_option synthInstance.maxSize 4096
+set_option maxHeartbeats 1100000
+set_option backward.defeqAttrib.useBackward true
+variable {k : Type} [Field k] [IsAlgClosed k]
+    {C D : Type*} [Category.{0} C] [FusionCategory k C] [Category.{0} D] [FusionCategory k D]
+    {F : C ⥤ D} [F.Additive] [F.Linear k] {X Y : C} {X' Y' : D}
+    {P : TensorLink F X X'} {Q : TensorLink F Y Y'}
+open ChannelComparison.Labels
+set_option backward.isDefEq.respectTransparency false
+
+variable (e : 𝟙_ D ≅ F.obj (𝟙_ C))
+    (u : curriedTensorPre F ≅ curriedTensorPost F)
+local notation "m" => fun A B => Iso.app (Iso.app u A) B
+
+omit [IsAlgClosed k] [F.Linear k] in
+theorem Covers.association (c : Covers X) (t : ∀ A,
+    (m A X).hom ▷ F.obj X ≫ (m (A ⊗ X) X).hom ≫ F.map (α_ A X X).hom =
+      (α_ _ _ _).hom ≫ F.obj A ◁ (m X X).hom ≫ (m A (X ⊗ X)).hom) (A B T : C) :
+    (m A B).hom ▷ F.obj T ≫ (m (A ⊗ B) T).hom ≫ F.map (α_ A B T).hom =
+      (α_ _ _ _).hom ≫ F.obj A ◁ (m B T).hom ≫ (m A (B ⊗ T)).hom := by
+  apply c.test (F ⋙ tensorLeft (F.obj A) ⋙ tensorRight (F.obj T))
+  intro g
+  apply c.test (F ⋙ tensorLeft (F.obj A ⊗ F.obj X))
+  intro h
+  have l := left_natural F u (𝟙 A) g h
+  have r := right_natural F u (𝟙 A) g h
+  have a := associator_naturality (𝟙 A) g h
+  simp only [F.map_id,id_tensorHom] at l r a
+  change (F.obj A ⊗ F.obj X) ◁ F.map h ≫ (F.obj A ◁ F.map g) ▷ F.obj T ≫ _ =
+    (F.obj A ⊗ F.obj X) ◁ F.map h ≫ (F.obj A ◁ F.map g) ▷ F.obj T ≫ _
+  rw [← tensorHom_def'_assoc,← tensorHom_def'_assoc,reassoc_of% l,← F.map_comp,a,
+    F.map_comp]
+  have p := associator_naturality (𝟙 (F.obj A)) (F.map g) (F.map h)
+  simp only [id_tensorHom] at p
+  rw [reassoc_of% p,r]
+  simpa only [assoc] using t A =≫ F.map (A ◁ (g ⊗ₘ h))
+
+variable [BraidedCategory C] [BraidedCategory D]
+open BraidedCategory
+
+omit [IsAlgClosed k] [F.Linear k] in
+theorem Covers.crossing (c : Covers X) (t :
+    (m X X).hom ≫ F.map (β_ _ _).hom = (β_ _ _).hom ≫ (m X X).hom) (A B : C) :
+    (m A B).hom ≫ F.map (β_ _ _).hom = (β_ _ _).hom ≫ (m B A).hom := by
+  apply c.test (F ⋙ tensorRight (F.obj B))
+  intro f
+  apply c.test (F ⋙ tensorLeft (F.obj X))
+  intro g
+  change F.obj X ◁ F.map g ≫ F.map f ▷ _ ≫ _ =
+    F.obj X ◁ F.map g ≫ F.map f ▷ _ ≫ _
+  rw [← tensorHom_def'_assoc,← tensorHom_def'_assoc,← assoc,ChannelComparison.Labels.natural,assoc,← F.map_comp,
+    braiding_naturality,F.map_comp,← assoc,t,assoc,braiding_naturality_assoc,ChannelComparison.Labels.natural]
+
+include e in
+theorem of_cover (c : Covers X) (h : P.FullPair P) (w : P.FullPair (P.mul P))
+    (b : P.Cross P) : Nonempty F.Braided := by
+  obtain ⟨v,t⟩ := extend e c h
+  have a := compatible e c w v t
+  have s := c.association v (by
+    intro A
+    change (v.hom.app A).app X ▷ F.obj X ≫ (v.hom.app _).app X ≫ _ =
+      _ ≫ F.obj A ◁ (v.hom.app X).app X ≫ (v.hom.app _).app _
+    rw [t,t,t]
+    erw [a]
+    exact (P.μ_mul e P A).symm)
+  let z := coreMonoidalOfAssociativity F e (fun A B => (v.app A).app B) (ChannelComparison.Labels.natural F v) s
+  refine ⟨{ z.toMonoidal with braided := c.crossing v ?_ }⟩
+  change (v.hom.app X).app X ≫ _ = _ ≫ (v.hom.app X).app X
+  rw [t]
+  exact Pairs.braiding e b
+
+include e in
+/-- A test involving only translations by X, its duality and its self-crossing. -/
+theorem recognition [CharZero k] [Simple X] [ExactPairing X X] [ExactPairing X' X']
+    (d : P.Dual) (b : P.Cross P) (h : ∀ n, OneNew k (tower X (n+2)) (tower X n))
+    (n : ℕ) (c : Covers (tower X (n+n))) : Nonempty F.Braided :=
+  of_cover e c (d.full h _) (d.square n (d.full h _)) (b.powers _ _)
+
+end CatLib.TensorLink

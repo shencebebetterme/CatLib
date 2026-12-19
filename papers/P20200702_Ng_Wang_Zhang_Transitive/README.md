@@ -22,6 +22,12 @@ The central statement is [`Transitive.classification`](../../CatLib/Modular/Tran
 4. At prime level the split regular classes have trace zero. [Prime Fourier minors](../../CatLib/NumberTheory/PrimeFourier/Vanishing.lean) make these conditions determine the diagonal entries. The unipotent trace fixes the global dimension. Galois transport and [independence of the dimensions](../../CatLib/Modular/Transitive/Signs.lean) then recover the fusion coefficients and resolve the signs.
 5. For the converse, the Chinese remainder theorem realizes a prescribed character on each factor by a single cyclotomic power. The characters agree on the whole category because products of simples from complementary factors are simple.
 
+## Recognition by a generator
+
+[Tower fullness](../../CatLib/FusionCategory/FusionChannels/TowerFullness.lean) proves an intermediate result for Lemma 4.2. A [comparison of translations](../../CatLib/CategoryTheory/Monoidal/TensorLink.lean) preserving evaluation and coevaluation on a simple self-dual generator lifts all endomorphisms of its tensor powers if each power adds at most one new simple with multiplicity one over the power two steps earlier. Modulo the maps factoring through the earlier power, the identity spans the endomorphisms. [Duality](../../CatLib/CategoryTheory/Monoidal/TensorLinkPowers.lean) rotates both legs of the factorization into endomorphisms of the intervening power.
+
+[Generator recognition](../../CatLib/FusionCategory/FusionChannels/GeneratorRecognition.lean) then constructs a braided tensor structure on the given linear functor. It requires a unit isomorphism, a comparison preserving the self-crossing and duality, and an even power containing every simple. The proof extends the comparison to the summands of that power and checks coherence using maps from the same power.
+
 ## Remaining scope
 
 The identification of an arbitrary factor with the quantum group category up to ribbon equivalence needs the categorical recognition step in Lemma 4.2. Matching modular data alone does not construct that equivalence. The enumeration of equivalence classes and the super-modular results of §7 remain open here.
