@@ -6,7 +6,7 @@ Created: 2026-12-19 17:38:27 +08:00
 module
 
 public import CatLib.TensorCategory.RelativeSequence.DualRealization
-public import CatLib.TensorCategory.Module.PostcompositionExact
+public import CatLib.TensorCategory.Module.RankOneEvaluation
 public import CatLib.TensorCategory.Module.ExactPairTensor
 
 /-! # Restricted postcomposition on mixed module functor categories -/
@@ -23,29 +23,6 @@ set_option maxHeartbeats 1400000
 set_option synthInstance.maxSize 4096
 universe l u v w
 set_option backward.isDefEq.respectTransparency false
-namespace RightExactModuleFunctor
-
-variable (k : Type l) [Field k] {A M : Type*} (W : Type*)
-    [Category.{v} A] [Category.{v} M] [Category.{v} W]
-    [FiniteTensorCategory k A]
-    [Abelian M] [Linear k M]
-    [Abelian W] [Linear k W]
-    [MonoidalLeftAction A M] [LinearModuleCategory A M k]
-    [MonoidalLeftAction A W]
-
-/-- A separator detects maps of right exact module functors. -/
-theorem faithful_evaluation {X : M} (sep : IsSeparator X) :
-    (evaluation k A W X).Faithful where
-  map_injective {Y Z} {f g} h := by
-    let : PreservesFiniteColimits Y.obj.toFunctor := Y.property.1
-    let : Y.obj.toFunctor.Additive := rightExactFunctor_le_additiveFunctor _ _ _ Y.property.1
-    have gen : GeneratesByFiniteSums X := fun m => ⟨_, _, FiniteRightAdjoint.epi_basisDesc k X m sep⟩
-    apply ObjectProperty.hom_ext
-    apply ModuleFunctor.Hom.ext
-    exact TensorPresentation.natTrans_ext X gen h
-
-end RightExactModuleFunctor
-
 namespace RelativeSequence.DualModel
 
 variable {k : Type l} [Field k] {A B M W : Type*}

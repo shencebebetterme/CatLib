@@ -13,6 +13,7 @@ import CatLib.TensorCategory.RelativeSequence.FunctorCriterion
 import CatLib.TensorCategory.RelativeSequence.ForwardComparison
 import CatLib.TensorCategory.RelativeSequence.InductionComparison
 import CatLib.TensorCategory.RelativeSequence.RestrictionAction
+import CatLib.TensorCategory.RelativeSequence.ExteriorModel
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -185,3 +186,24 @@ open CatLib CatLib.RelativeSequence
 #print axioms ExteriorModel
 #print axioms restrictionAction
 #print axioms dual_action
+
+-- Theorem 4.1. Identifying the mixed functor category by a rank-one generator.
+#print axioms DeligneTensorProduct.compare_via
+#print axioms DeligneTensorProduct.recognize
+#print axioms MixedRankOne.Represents
+#print axioms MixedRankOne.represents
+#print axioms MixedRankOne.represents_post
+#print axioms MixedRankOne.Represents.projective
+#print axioms MixedRankOne.Represents.separator
+#print axioms MixedRankOne.Represents.transport
+#print axioms MixedRankOne.Represents.equiv
+#print axioms MixedRankOne.choose_rank
+#print axioms MixedRankOne.ExteriorAction
+#print axioms MixedRankOne.check_rightExact
+#print axioms MixedRankOne.ExteriorAction.inclusion
+#print axioms MixedRankOne.ExteriorAction.exterior_map
+#print axioms MixedRankOne.ExteriorAction.pairing
+#print axioms MixedRankOne.ExteriorAction.endEquiv_tmul
+#print axioms MixedRankOne.ExteriorAction.comparison
+#print axioms ExteriorModel.of_action
+#print axioms dual_of_exterior
