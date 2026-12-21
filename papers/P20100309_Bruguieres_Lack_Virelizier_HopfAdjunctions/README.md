@@ -57,6 +57,10 @@ The assertion of associativity on [arXiv v4, p. 33](https://arxiv.org/pdf/1003.1
 
 This obstructs the construction of the monoidal source of Theorem 6.4 under its stated hypotheses. Lemma 6.3 assumes preservation of coreflexive equalizers by tensoring on both sides with arbitrary objects. The example does not satisfy that stronger assumption.
 
+### A sufficient hypothesis for associativity
+
+[`Cotensor`](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/System.lean) asks that the defining equalizers be preserved by tensoring with each object on either side. `ofCoreflexive` derives these data from the assumptions of Lemma 6.3. [The triple equalizer argument](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/Triple.lean) constructs both directions of the associator by balancing at one pair and then the other. [The monoidal structure](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/Monoidal.lean) includes the regular comodule as unit, the triangle and pentagon, and the forgetful functor’s oplax structure.
+
 ## Pre-Hopf modules
 
 [Theorem 6.11 and Remark 6.12](../../CatLib/CategoryTheory/Monoidal/Bimonad/PreHopf.lean) are proved for right Hopf modules. The free functor is an equivalence exactly when T reflects isomorphisms and admits and preserves the coinvariant equalizers. In the reverse construction an isomorphism from a free module gives the equalizer. Its preservation follows from the split descent map. Maschke’s criterion also holds under the right pre-Hopf hypothesis.

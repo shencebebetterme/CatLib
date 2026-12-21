@@ -15,6 +15,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.Representation
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.Representation
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.Comonoidal
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Associativity
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Monoidal
 
 /-! # Hopf monads on monoidal categories
 
@@ -236,3 +237,19 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check Bimonad.Primitive.products
 #check Bimonad.Primitive.concrete_sizes
 #check Bimonad.Primitive.counterexample
+
+-- A sufficient hypothesis for the monoidal construction in section 6.1.
+#check Bimonad.Cotensor.ofCoreflexive
+#check Bimonad.Cotensor.cotensorable
+#check Bimonad.Cotensor.right_co
+#check Bimonad.Cotensor.map
+#check Bimonad.Cotensor.left_iff
+#check Bimonad.Cotensor.right_iff
+#check Bimonad.Cotensor.triple
+#check Bimonad.Cotensor.assocIso
+#check Bimonad.Cotensor.leftUnitor
+#check Bimonad.Cotensor.rightUnitor
+#check Bimonad.Cotensor.triangle
+#check Bimonad.Cotensor.pentagon
+#check Bimonad.Cotensor.monoidal
+#check Bimonad.Cotensor.forgetOplax
