@@ -11,6 +11,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Split
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Integral.Theorem
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Sovereign.Adjoint
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Sovereign.InverseCrossing
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Integral.Preservation
 
 /-! # Hopf monads
 
@@ -245,3 +246,24 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check Bimonad.Sovereign.ribbon
 #check Bimonad.Sovereign.ribbon_square
 #check Bimonad.Sovereign.involutory_twist
+
+-- Propositions 5.6 and 5.7. Transport by the antipodes.
+#check Bimonad.Integral.extend_right
+#check Bimonad.Integral.evalR
+#check Bimonad.Integral.evalL
+#check Bimonad.Integral.transport_right
+#check Bimonad.Integral.transport_left
+#check Bimonad.Integral.turnR
+#check Bimonad.Integral.turnL
+#check Bimonad.Integral.transpose_right
+#check Bimonad.Integral.transpose_left
+#check Bimonad.Integral.adj_left
+#check Bimonad.Integral.adj_right
+#check Bimonad.Integral.from_left
+#check Bimonad.Integral.from_right
+#check Bimonad.Integral.bijection
+#check Bimonad.Integral.scalarR
+#check Bimonad.Integral.scalarL
+#check Bimonad.Integral.universal_right
+#check Bimonad.Integral.universal_left
+#check Bimonad.Integral.preserves_universal

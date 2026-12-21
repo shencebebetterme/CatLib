@@ -45,31 +45,29 @@ theorem left_colinear {M N : LeftModule T} (f : M ⟶ N) :
 theorem left_ext {M N : LeftModule T} {f g : M ⟶ N} (e : leftMap f = leftMap g) : f = g :=
   @RightModule.ext C _ (tensorReversal C) T (cop T) M N f g e
 
-variable [RigidCategory T.Algebra]
-
-def transposeR (M : RightModule T) : LeftModule T :=
+def transposeR [RightRigidCategory T.Algebra] (M : RightModule T) : LeftModule T :=
   LeftModule.ofCoaction T (M.objᘁ) (toLeft (M.objᘁ) M.ρ)
     (((slide_left M.ρ).counit _).mp M.counit)
     (((slide_left M.ρ).coassoc _).mp (by rw [delta]; exact M.coassoc))
 
-def transposeL (M : LeftModule T) : RightModule T where
+def transposeL [LeftRigidCategory T.Algebra] (M : LeftModule T) : RightModule T where
   obj := ᘁ(LeftModule.algebra T M)
   ρ := toRight _ (LeftModule.ρ T M)
   counit := ((slide_right (LeftModule.ρ T M)).counit _).mpr (LeftModule.counit T M)
   coassoc := ((slide_right (LeftModule.ρ T M)).coassoc _).mpr
     (by rw [← delta]; exact LeftModule.coassoc T M)
 
-theorem pairR (M : RightModule T) :
+theorem pairR [RightRigidCategory T.Algebra] (M : RightModule T) :
     @Slide T.Algebra _ _ M.obj (M.objᘁ) _ inferInstance M.ρ (LeftModule.ρ T (transposeR M)) :=
   slide_left (Y := M.objᘁ) M.ρ
 
-theorem pairL (M : LeftModule T) :
+theorem pairL [LeftRigidCategory T.Algebra] (M : LeftModule T) :
     @Slide T.Algebra _ _ (ᘁ(LeftModule.algebra T M)) (LeftModule.algebra T M) _ inferInstance (transposeL M).ρ (LeftModule.ρ T M) :=
   slide_right (X := ᘁ(LeftModule.algebra T M)) (LeftModule.ρ T M)
 
 variable (T)
 
-def dualR : RightModule T ⥤ (LeftModule T)ᵒᵖ where
+def dualR [RightRigidCategory T.Algebra] : RightModule T ⥤ (LeftModule T)ᵒᵖ where
   obj M := op (transposeR M)
   map {M N} f := (leftHom (M := transposeR N) (N := transposeR M) (f.mapᘁ)
     (((pairR M).colinear (pairR N) (coevaluation_comp_rightAdjointMate f.map).symm).mp
@@ -77,7 +75,7 @@ def dualR : RightModule T ⥤ (LeftModule T)ᵒᵖ where
   map_id M := Quiver.Hom.unop_inj (left_ext (rightAdjointMate_id (X := M.obj)))
   map_comp f g := Quiver.Hom.unop_inj (left_ext (comp_rightAdjointMate (f := f.map) (g := g.map)))
 
-def dualL : LeftModule T ⥤ (RightModule T)ᵒᵖ where
+def dualL [LeftRigidCategory T.Algebra] : LeftModule T ⥤ (RightModule T)ᵒᵖ where
   obj M := op (transposeL M)
   map {M N} f := Quiver.Hom.op (show transposeL N ⟶ transposeL M from
     ⟨ᘁ(leftMap f),((pairL N).colinear (pairL M) (coevaluation_comp_leftAdjointMate (leftMap f))).mpr

@@ -60,4 +60,8 @@ The [Drinfeld element](../../CatLib/CategoryTheory/Monoidal/Bimonad/Sovereign/Dr
 
 [Theorem 8.14](../../CatLib/CategoryTheory/Monoidal/Bimonad/Sovereign/Ribbon.lean) sends a twist θ to the sovereign element G = u ∗ θ and tests self-duality by S(u) = G⁻¹ ∗ u ∗ G⁻¹. Both equalities of Corollary 8.15 hold for every convolution inverse of θ. Corollary 8.16 constructs a twist inverse to u in the involutory case.
 
-Transport along antipodes (Propositions 5.6–5.7) remains outside the current reader.
+## Transport of integrals
+
+[Proposition 5.6](../../CatLib/CategoryTheory/Monoidal/Bimonad/Integral/Bijection.lean) uses just the right antipode for part (a) and just the left antipode for part (b). The [one-sided proof](../../CatLib/CategoryTheory/Monoidal/Bimonad/Integral/Apply.lean) extends a coinvariant generator to a map of Hopf modules and composes with the dual of the free unit. The two [transport formulas](../../CatLib/CategoryTheory/Monoidal/Bimonad/Integral/Transport.lean) use explicit comparisons between opposite duals. With J left adjoint to the prefix dual of K, the [two triangular identities](../../CatLib/CategoryTheory/Monoidal/Bimonad/Integral/Counit.lean) and [double transposition](../../CatLib/CategoryTheory/Monoidal/Bimonad/Integral/Turn.lean) make these transports inverse.
+
+[Proposition 5.7](../../CatLib/CategoryTheory/Monoidal/Bimonad/Integral/Preservation.lean) preserves and reflects universality for every such adjunction under the assumptions of Theorem 5.3. [Comparison of value functors](../../CatLib/CategoryTheory/Monoidal/Bimonad/Integral/Identify.lean) produces universal integrals with the specified values. The [transport of a value endomorphism](../../CatLib/CategoryTheory/Monoidal/Bimonad/Integral/Scalar.lean) acts through an endomorphism of the identity functor, so naturality makes the comparison splitting two-sided.
