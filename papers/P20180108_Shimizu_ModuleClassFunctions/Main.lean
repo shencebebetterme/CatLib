@@ -14,6 +14,7 @@ public import CatLib.TensorCategory.Module.ActionEnd.LeftExactness
 public import CatLib.TensorCategory.Module.ActionEnd.SerreNaturality
 public import CatLib.TensorCategory.Module.ActionEnd.SerreLineator
 public import CatLib.TensorCategory.Module.ActionEnd.SymmetricForms
+public import CatLib.TensorCategory.Module.ActionEnd.TensorParameter
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -228,3 +229,15 @@ open CatLib
 #check ActionEnd.subcategoryForms
 #check ActionEnd.subcategoryForms_natural
 #check ActionEnd.hochschildHomology
+
+-- Naturality of (5.3) and Theorems 6.9 and 7.4.
+#check ActionEnd.Serre.twist_tensor
+#check ActionEnd.Serre.twist_module
+#check ActionEnd.Serre.untwistAction
+#check ActionEnd.secondComparison
+#check ActionEnd.formsWith
+#check ActionEnd.formsWith_left
+#check ActionEnd.formsWith_right
+#check ActionEnd.extWith
+#check ActionEnd.extWith_left
+#check ActionEnd.extWith_right

@@ -39,7 +39,9 @@ Write U for the right adjoint of the action. [SecondAdjoint](../../CatLib/Tensor
 
 [SymmetricForms](../../CatLib/TensorCategory/Module/ActionEnd/SymmetricForms.lean) proves the class function and filtered comparisons of Theorem 6.9. For any topologizing subcategory the end computes the forms vanishing on the kernel in Rex of the reflector quotient. The theorem applies to every layer once the Loewy subcategories are identified. [Ext](../../CatLib/TensorCategory/Module/ActionEnd/Ext.lean) proves Theorem 7.3 and the Ext comparison for U and V. Together these give both formulas of Corollary 7.5 in every degree, using Definitions 7.1 and 7.2.
 
-The general tensor parameter in Theorems 6.9 and 7.4, the radical filtration and Reynolds ideals of §6, the second-layer decomposition and the modular action in §7.3 remain separate tasks.
+[TwistNaturality](../../CatLib/TensorCategory/Module/ActionEnd/TwistNaturality.lean) proves naturality of (5.3) in both inputs. A natural trivialization of S then identifies the double-dual action with the ordinary action. [TensorParameter](../../CatLib/TensorCategory/Module/ActionEnd/TensorParameter.lean) combines this with the projection formula from the relative modular object library to prove Theorems 6.9 and 7.4 for all tensor parameters. Both the Hom and Ext equivalences have naturality checks in each variable.
+
+The radical filtration and Reynolds ideals of §6, the second-layer decomposition and the modular action in §7.3 remain separate tasks.
 
 ## Application to reconstruction
 
