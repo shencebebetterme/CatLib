@@ -6,6 +6,8 @@ Created: 2026-12-18 05:16:48 +08:00
 module
 
 import CatLib.FusionCategory.Grading.CliffordComparison
+import CatLib.TensorCategory.Grading.Clifford.UnitFactor
+import CatLib.TensorCategory.Grading.Clifford.Product
 
 /-! # Clifford theory for tensor categories
 
@@ -63,3 +65,20 @@ open CatLib CatLib.FusionGrading
 #print axioms cliffordInduction
 #print axioms cliffordInduction_obj
 #print axioms cliffordSlices
+
+-- Definition 1.3 gives one-sided inverses in the abelian setting.
+#print axioms TensorGrading.Products
+#print axioms TensorGrading.products_iff
+#print axioms TensorGrading.Crossed.strong
+
+-- Neutral submodules over arbitrary fields and induction for crossed gradings.
+#print axioms TensorGrading.Strong.image_iff
+#print axioms TensorGrading.Strong.minimal
+#print axioms TensorGrading.Strong.irreducible
+#print axioms TensorGrading.Strong.transitive
+#print axioms TensorGrading.Strong.stabilizer_block
+#print axioms TensorGrading.sectors
+#print axioms TensorGrading.sector_act
+#print axioms TensorGrading.Crossed.free_action
+#print axioms BalancedBifunctor.Free.universal
+#print axioms TensorGrading.Crossed.product

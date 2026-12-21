@@ -2,7 +2,15 @@
 
 César Galindo · [arXiv:0902.1088v2](https://arxiv.org/abs/0902.1088v2) · [Lean reader](Main.lean) · [Axiom checks](../../Tests/CliffordTheory.lean)
 
-## Theorem 1.5
+## Abelian module categories over arbitrary fields
+
+[UnitFactor](../../CatLib/TensorCategory/Grading/Clifford/UnitFactor.lean) proves that Definition 1.3 is equivalent to finding $U_g,V_g$ of degrees $g,g^{-1}$ with $U_g ⊗ V_g ≅ 1$. The proof uses the one-dimensional endomorphism space of the unit. This is all the forward argument of Lemma 3.1 gives directly. The stronger condition in the abstract, a two-sided inverse in each degree, is called `TensorGrading.Crossed`.
+
+[Translation](../../CatLib/TensorCategory/Grading/Clifford/Translation.lean) and [Transitivity](../../CatLib/TensorCategory/Grading/Clifford/Transitivity.lean) prove the group action and transitivity on actual simple neutral submodules using Definition 1.3. Submodules here are stable full replete subcategories closed under finite sums and subquotients, the closure used for sums in §4. If “Serre” in Definition 1.1 requires extension closure as well, simplicity against those subcategories alone is a weaker hypothesis.
+
+[Product](../../CatLib/TensorCategory/Grading/Clifford/Product.lean) proves Theorem 3.8(1) for the two-sided condition. The canonical action realizes the balanced product for every transitive grading set, with no finiteness restriction on the group. Its universal property covers bilinear functors and their balanced transformations into any linear category with finite direct sums.
+
+## Theorem 1.5 for fusion categories
 
 Let $C$ be a fusion category over an algebraically closed field, graded faithfully by $G$. Let $M$ be a nonzero indecomposable finite semisimple linear module category. Fix a simple object $i$ in $M$ and let $N$ be the component it generates under $C_1$.
 
@@ -23,4 +31,4 @@ Two distinct supports can give equivalent module categories. [Proposition 4.2 fo
 
 [Module induction](../../CatLib/FusionCategory/ModuleInduction.lean) then computes the maps between pairs using $\mathrm{Hom}(X,Y ⊗ [n,q])$. [Evaluation and balancing](../../CatLib/TensorCategory/Module/RelativeDeligneEvaluation.lean) give the universal property for balanced right exact linear functors and transformations. The epimorphism $[i,m] ⊙ i → m$ splits and supplies retract density.
 
-The reader focuses on the main Clifford theorem. It leaves the general transitive-set graded functor classification in Theorem 3.8 and the applications to crossed products and equivariantizations in §5 outside its scope.
+The reader focuses on the main Clifford theorem. It leaves the graded functor classification in Theorem 3.8 and the applications to crossed products and equivariantizations in §5 outside its scope.

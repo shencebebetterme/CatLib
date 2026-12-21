@@ -22,15 +22,19 @@ variable {G C M : Type*} [Group G] [Category* C] [Abelian C] [MonoidalCategory C
 variable {P Q : Topologizing M}
 
 namespace Strong
-variable (s : γ.Strong)
+variable (s : γ.Strong) [∀ X : C, (actionLeft M X).Additive]
+    [∀ X : C, (actionLeft M X).PreservesMonomorphisms]
+    [∀ X : C, (actionLeft M X).PreservesEpimorphisms]
 
 @[instance_reducible] def permutation (M : Type*) [Category* M] [Abelian M]
-    [MonoidalLeftAction C M] : MulAction G (components γ M) where
+    [MonoidalLeftAction C M] [∀ X : C, (actionLeft M X).Additive]
+    [∀ X : C, (actionLeft M X).PreservesMonomorphisms]
+    [∀ X : C, (actionLeft M X).PreservesEpimorphisms] : MulAction G (components γ M) where
   smul g i := ⟨s.translate g i.val,s.minimal i.property g⟩
   one_smul i := Subtype.ext (s.one i.property.1)
   mul_smul g h i := Subtype.ext (s.mul i.property.1 g h).symm
 
-variable [∀ X : C, (actionLeft M X).Additive] [∀ m : M, (actionRight C m).Additive]
+variable [∀ m : M, (actionRight C m).Additive]
     (hM : SimpleModule C M)
 include hM
 

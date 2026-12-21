@@ -48,7 +48,9 @@ theorem homogeneous [∀ m : M, (actionRight C m).Additive]
   exact ⟨_,u (a j) e,F.map (r j),F.map (i j),(F.map_comp _ _).symm⟩
 
 namespace Strong
-variable (s : γ.Strong)
+variable (s : γ.Strong) [∀ X : C, (actionLeft M X).Additive]
+    [∀ X : C, (actionLeft M X).PreservesMonomorphisms]
+    [∀ X : C, (actionLeft M X).PreservesEpimorphisms]
 
 def orbit (P : Topologizing M) (H : Subgroup G) : Set (Topologizing M) :=
   {Q | ∃ g ∈ H, s.translate g P = Q}
@@ -71,7 +73,7 @@ theorem part (t : γ.Minimal P) (p : g ∈ H) :
 theorem contains (t : γ.Minimal P) (H : Subgroup G) : P.obj ≤ (s.induced t H).obj := by
   simpa only [s.one t.1] using s.part t H.one_mem
 
-theorem graded [∀ X : C, (actionLeft M X).Additive]
+theorem graded
     (t : γ.Minimal P) (p : g ∈ H) (q : γ.grade g X) (v : (s.induced t H).obj m) :
     (s.induced t H).obj (X ⊙ₗ m) := by
   apply Topologizing.Span.map (P := fun i : s.orbit P H => i.val)

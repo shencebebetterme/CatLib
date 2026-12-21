@@ -22,7 +22,7 @@ variable {G C M : Type*} [Group G] [Category* C] [Abelian C] [MonoidalCategory C
   [Category* M] [Abelian M] [MonoidalLeftAction C M]
   {γ : TensorGrading G C} {g h : G} {X Y : C} {m n : M}
 
-def Strong (γ : TensorGrading G C) : Prop :=
+def Crossed (γ : TensorGrading G C) : Prop :=
   ∀ g : G, ∃ X, γ.grade g X ∧ IsTensorInvertible X
 
 theorem inverse_grade (p : γ.grade g X) (t : IsTensorInvertible X) (e : X ⊗ Y ≅ 𝟙_ C) :
@@ -39,8 +39,8 @@ theorem inverse_grade (p : γ.grade g X) (t : IsTensorInvertible X) (e : X ⊗ Y
 def Stable (γ : TensorGrading G C) (P : Topologizing M) : Prop :=
   ∀ ⦃X m⦄, γ.grade 1 X → P.obj m → P.obj (X ⊙ₗ m)
 
-namespace Strong
-variable (s : γ.Strong)
+namespace Crossed
+variable (s : γ.Crossed)
 
 def line (g : G) : C := (s g).choose
 
@@ -51,24 +51,47 @@ theorem invertible (g : G) : IsTensorInvertible (s.line g) := (s g).choose_spec.
 instance translation (g : G) : (actionLeft M (s.line g)).IsEquivalence :=
   (s.invertible g).isEquivalence_actionLeft M
 
+end Crossed
+
+/-- One-sided factorizations of the unit in each degree. -/
+def Strong (γ : TensorGrading G C) : Prop :=
+  ∀ g : G, ∃ U V, γ.grade g U ∧ γ.grade g⁻¹ V ∧ Nonempty (U ⊗ V ≅ 𝟙_ C)
+
+theorem Crossed.strong (s : γ.Crossed) : γ.Strong := by
+  intro g
+  obtain ⟨U,p,t⟩ := s g
+  obtain ⟨V,⟨e⟩,_⟩ := (show IsTensorInvertible U from t)
+  exact ⟨U,V,p,inverse_grade p t e,⟨e⟩⟩
+
+namespace Strong
+variable (s : γ.Strong)
+
+def front (g : G) : C := (s g).choose
+def back (g : G) : C := (s g).choose_spec.choose
+
+theorem first (g : G) : γ.grade g (s.front g) := (s g).choose_spec.choose_spec.1
+theorem second (g : G) : γ.grade g⁻¹ (s.back g) := (s g).choose_spec.choose_spec.2.1
+def cancel (g : G) : s.front g ⊗ s.back g ≅ 𝟙_ C := (s g).choose_spec.choose_spec.2.2.some
+
+variable [∀ X : C, (actionLeft M X).Additive]
+    [∀ X : C, (actionLeft M X).PreservesMonomorphisms]
+    [∀ X : C, (actionLeft M X).PreservesEpimorphisms]
+
 def translate (g : G) (P : Topologizing M) : Topologizing M :=
-  letI : (actionLeft M (s.line g⁻¹)).Additive := Functor.additive_of_preserves_binary_products _
-  Topologizing.pull (actionLeft M (s.line g⁻¹)) P
+  Topologizing.pull (actionLeft M (s.back g)) P
 
 theorem test {P : Topologizing M} (t : γ.Stable P) (g : G) :
     (s.translate g P).obj m ↔ ∀ ⦃X⦄, γ.grade g⁻¹ X → P.obj (X ⊙ₗ m) := by
   constructor
   · intro h X p
-    obtain ⟨U,⟨e⟩,⟨v⟩⟩ := s.invertible g⁻¹
-    have u : γ.grade g U := by
-      simpa using inverse_grade (s.grade g⁻¹) (s.invertible g⁻¹) e
-    have q : γ.grade 1 (X ⊗ U) := by simpa [TensorGrading.grade] using γ.tensor p u
-    let i : (X ⊗ U) ⊙ₗ (s.line g⁻¹ ⊙ₗ m) ≅ X ⊙ₗ m :=
-      αₗ X U _ ≪≫ (actionLeft M X).mapIso
-        ((αₗ U _ m).symm ≪≫ (actionRight C m).mapIso v ≪≫ λₗ[C] m)
+    have q : γ.grade 1 (X ⊗ s.front g) := by
+      simpa [TensorGrading.grade] using γ.tensor p (s.first g)
+    let i : (X ⊗ s.front g) ⊙ₗ (s.back g ⊙ₗ m) ≅ X ⊙ₗ m :=
+      αₗ X _ _ ≪≫ (actionLeft M X).mapIso
+        ((αₗ _ _ m).symm ≪≫ (actionRight C m).mapIso (s.cancel g) ≪≫ λₗ[C] m)
     exact P.obj.prop_of_iso i (t q h)
   · intro h
-    exact h (s.grade g⁻¹)
+    exact h (s.second g)
 
 end Strong
 end CatLib.TensorGrading

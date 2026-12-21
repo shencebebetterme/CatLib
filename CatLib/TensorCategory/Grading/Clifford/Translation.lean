@@ -33,7 +33,9 @@ theorem Minimal.eq (a : γ.Minimal P) (b : γ.Minimal Q)
   exact (a.2.2 S u v (fun _ e => e.1)).symm.trans (b.2.2 S u v (fun _ e => e.2))
 
 namespace Strong
-variable (s : γ.Strong)
+variable (s : γ.Strong) [∀ X : C, (actionLeft M X).Additive]
+    [∀ X : C, (actionLeft M X).PreservesMonomorphisms]
+    [∀ X : C, (actionLeft M X).PreservesEpimorphisms]
 
 theorem stable (t : γ.Stable P) (g : G) : γ.Stable (s.translate g P) := by
   intro X m p q
@@ -51,10 +53,8 @@ theorem moves (t : γ.Stable P) (p : γ.grade g X) (q : P.obj m) :
 
 theorem recover (q : (s.translate g P).obj m) :
     ∃ X : C, γ.grade g X ∧ ∃ n, P.obj n ∧ Nonempty (X ⊙ₗ n ≅ m) := by
-  obtain ⟨U,⟨e⟩,⟨v⟩⟩ := s.invertible g⁻¹
-  have u : γ.grade g U := by
-    simpa using inverse_grade (s.grade g⁻¹) (s.invertible g⁻¹) e
-  exact ⟨U,u,s.line g⁻¹ ⊙ₗ m,q,⟨(αₗ U _ m).symm ≪≫ (actionRight C m).mapIso v ≪≫ λₗ[C] m⟩⟩
+  exact ⟨_,s.first g,s.back g ⊙ₗ m,q,
+    ⟨(αₗ _ _ m).symm ≪≫ (actionRight C m).mapIso (s.cancel g) ≪≫ λₗ[C] m⟩⟩
 
 theorem image_iff (t : γ.Stable P) :
     (s.translate g P).obj m ↔
@@ -98,10 +98,11 @@ theorem monotone (g : G) (e : P.obj ≤ Q.obj) : (s.translate g P).obj ≤ (s.tr
 theorem nontrivial (t : γ.Stable P) (n : P.Nontrivial) (g : G) :
     (s.translate g P).Nontrivial := by
   obtain ⟨m,p,u⟩ := n
-  refine ⟨_,s.moves t (s.grade g) p,fun h => u ?_⟩
-  apply (IsZero.iff_id_eq_zero _).mpr
-  apply (actionLeft M (s.line g)).map_injective
-  exact h.eq_of_src _ _
+  have w : γ.grade g (s.back g⁻¹) := by simpa using s.second g⁻¹
+  refine ⟨_,s.moves t w p,fun h => u ?_⟩
+  let i : s.front g⁻¹ ⊙ₗ (s.back g⁻¹ ⊙ₗ m) ≅ m :=
+    (αₗ _ _ m).symm ≪≫ (actionRight C m).mapIso (s.cancel g⁻¹) ≪≫ λₗ[C] m
+  exact ((actionLeft M (s.front g⁻¹)).map_isZero h).of_iso i.symm
 
 theorem minimal (t : γ.Minimal P) (g : G) : γ.Minimal (s.translate g P) := by
   refine ⟨s.stable t.1 _,s.nontrivial t.1 t.2.1 _,?_⟩

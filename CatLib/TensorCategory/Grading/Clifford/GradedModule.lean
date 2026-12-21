@@ -32,8 +32,10 @@ structure GradedModule (γ : TensorGrading G C) (I M : Type*) [MulAction G I]
 variable {I : Type*} [MulAction G I]
 
 namespace Strong
-variable (s : γ.Strong)
-    [∀ X : C, (actionLeft M X).Additive] [∀ m : M, (actionRight C m).Additive]
+variable (s : γ.Strong) [∀ X : C, (actionLeft M X).Additive]
+    [∀ X : C, (actionLeft M X).PreservesMonomorphisms]
+    [∀ X : C, (actionLeft M X).PreservesEpimorphisms]
+    [∀ m : M, (actionRight C m).Additive]
     (hM : SimpleModule C M) (a : γ.Minimal P)
     (q : components γ M → I)
     (e : ∀ g (i : components γ M), q ⟨s.translate g i.val,s.minimal i.property g⟩ = g • q i)
