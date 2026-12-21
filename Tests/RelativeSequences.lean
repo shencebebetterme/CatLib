@@ -42,6 +42,7 @@ import CatLib.TensorCategory.RelativeSequence.NoActionComparison
 import CatLib.TensorCategory.RelativeSequence.TransposeLift
 import CatLib.TensorCategory.RelativeSequence.TransposeRestriction
 import CatLib.TensorCategory.RelativeSequence.CommonDual
+import CatLib.TensorCategory.RelativeSequence.MoritaUnion
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -756,3 +757,33 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RelativeSequence.Extension.factorizationEquiv
 #print axioms CatLib.RelativeSequence.Extension.commonDual
 #print axioms CatLib.RelativeSequence.Extension.regularKernel
+
+-- Proposition 4.2(i), corresponding modules and the full disjoint union.
+#print axioms CatLib.RestrictAction.round
+#print axioms CatLib.RelativeSequence.DualModel.Sends
+#print axioms CatLib.RelativeSequence.DualModel.witness
+#print axioms CatLib.RelativeSequence.DualModel.ofWitness
+#print axioms CatLib.RelativeSequence.DualModel.common_witness
+#print axioms CatLib.RelativeSequence.Extension.morita_classes
+#print axioms CatLib.RelativeSequence.Extension.commonDual_apply
+#print axioms CatLib.RelativeSequence.Extension.commonDual_refl
+#print axioms CatLib.RelativeSequence.Extension.commonDual_trans
+#print axioms CatLib.RelativeSequence.KernelModule
+#print axioms CatLib.RelativeSequence.KernelModule.setoid
+#print axioms CatLib.RelativeSequence.KernelModule.Index
+#print axioms CatLib.RelativeSequence.KernelModule.classOf
+#print axioms CatLib.RelativeSequence.KernelModule.class_eq
+#print axioms CatLib.RelativeSequence.KernelModule.exact
+#print axioms CatLib.RelativeSequence.KernelModule.Product
+#print axioms CatLib.RelativeSequence.KernelModule.product
+#print axioms CatLib.RelativeSequence.KernelModule.Total
+#print axioms CatLib.RelativeSequence.KernelModule.sends_of_class
+#print axioms CatLib.RelativeSequence.KernelModule.class_iff
+#print axioms CatLib.RelativeSequence.KernelModule.image_exists
+#print axioms CatLib.RelativeSequence.KernelModule.preimage_exists
+#print axioms CatLib.RelativeSequence.KernelModule.indexMap
+#print axioms CatLib.RelativeSequence.KernelModule.index_sends
+#print axioms CatLib.RelativeSequence.KernelModule.index_bijective
+#print axioms CatLib.RelativeSequence.KernelModule.indexEquiv
+#print axioms CatLib.RelativeSequence.KernelModule.totalEquiv
+#print axioms CatLib.RelativeSequence.KernelModule.totalEquiv_index

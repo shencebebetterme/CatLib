@@ -42,6 +42,7 @@ public import CatLib.TensorCategory.RelativeSequence.NoActionComparison
 public import CatLib.TensorCategory.RelativeSequence.TransposeLift
 public import CatLib.TensorCategory.RelativeSequence.TransposeRestriction
 public import CatLib.TensorCategory.RelativeSequence.CommonDual
+public import CatLib.TensorCategory.RelativeSequence.MoritaUnion
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -756,3 +757,33 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RelativeSequence.Extension.factorizationEquiv
 #check CatLib.RelativeSequence.Extension.commonDual
 #check CatLib.RelativeSequence.Extension.regularKernel
+
+-- Proposition 4.2(i), corresponding modules and the full disjoint union.
+#check CatLib.RestrictAction.round
+#check CatLib.RelativeSequence.DualModel.Sends
+#check CatLib.RelativeSequence.DualModel.witness
+#check CatLib.RelativeSequence.DualModel.ofWitness
+#check CatLib.RelativeSequence.DualModel.common_witness
+#check CatLib.RelativeSequence.Extension.morita_classes
+#check CatLib.RelativeSequence.Extension.commonDual_apply
+#check CatLib.RelativeSequence.Extension.commonDual_refl
+#check CatLib.RelativeSequence.Extension.commonDual_trans
+#check CatLib.RelativeSequence.KernelModule
+#check CatLib.RelativeSequence.KernelModule.setoid
+#check CatLib.RelativeSequence.KernelModule.Index
+#check CatLib.RelativeSequence.KernelModule.classOf
+#check CatLib.RelativeSequence.KernelModule.class_eq
+#check CatLib.RelativeSequence.KernelModule.exact
+#check CatLib.RelativeSequence.KernelModule.Product
+#check CatLib.RelativeSequence.KernelModule.product
+#check CatLib.RelativeSequence.KernelModule.Total
+#check CatLib.RelativeSequence.KernelModule.sends_of_class
+#check CatLib.RelativeSequence.KernelModule.class_iff
+#check CatLib.RelativeSequence.KernelModule.image_exists
+#check CatLib.RelativeSequence.KernelModule.preimage_exists
+#check CatLib.RelativeSequence.KernelModule.indexMap
+#check CatLib.RelativeSequence.KernelModule.index_sends
+#check CatLib.RelativeSequence.KernelModule.index_bijective
+#check CatLib.RelativeSequence.KernelModule.indexEquiv
+#check CatLib.RelativeSequence.KernelModule.totalEquiv
+#check CatLib.RelativeSequence.KernelModule.totalEquiv_index
