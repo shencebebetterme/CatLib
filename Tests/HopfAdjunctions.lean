@@ -24,6 +24,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.Monadic
 import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.BimonadInverse
 import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.HopfQuotient
 import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.Split
+import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Regular
 
 /-! # Hopf monads on monoidal categories
 
@@ -407,3 +408,20 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms Bimonad.Cross.augmentedIso_bimonad
 #print axioms Bimonad.Cross.change_factor
 #print axioms Bimonad.Cross.split_hopf
+
+-- Theorem 7.7. The left regular representation and its coend.
+#print axioms Bimonad.Fibre.equivalence
+#print axioms Bimonad.Fibre.monadic
+#print axioms Bimonad.Fibre.atUnit
+#print axioms Bimonad.Fibre.regular
+#print axioms Bimonad.Fibre.right
+#print axioms Bimonad.Fibre.left
+#print axioms Bimonad.Fibre.hopf
+#print axioms Bimonad.Fibre.dinatural
+#print axioms Bimonad.Fibre.isColimit
+#print axioms Bimonad.Fibre.universal
+#print axioms Bimonad.Fibre.colimitOfAdj
+#print axioms Bimonad.Fibre.adj
+#print axioms Bimonad.Fibre.leftAdjoint_obj
+#print axioms Bimonad.Fibre.right_hopf
+#print axioms Bimonad.Fibre.coend_iff

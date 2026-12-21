@@ -99,4 +99,10 @@ This obstructs the construction of the monoidal source of Theorem 6.4 under its 
 
 [Corollary 5.12](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cross/Split.lean) starts with two Hopf monads and the given bimonad maps `f : T ⟶ P`, `g : P ⟶ T` with `f ≫ g = 𝟙 T`. Only P and tensoring on each side need to preserve reflexive coequalizers. [Preservation for T](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cross/Retract.lean) follows by retraction. Restriction along g [augments the quotient](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cross/Section.lean), so Proposition 4.13 and Theorem 5.7 produce a central Hopf algebra in T-algebras. [Both triangles](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cross/Triangles.lean) identify f with the canonical inclusion and g with the projection from the augmentation. [Changing the augmented factor](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cross/ProductIso.lean) preserves both identifications.
 
+## The regular representation
+
+[Theorem 7.7(a)](../../CatLib/CategoryTheory/Monoidal/Bimonad/Fibre/Hopf.lean) applies to a strong monoidal functor into a category of endofunctors whose underlying action is naturally isomorphic to left tensoring. Evaluation at the unit is a left inverse. The [explicit inverse to the comparison](../../CatLib/CategoryTheory/Monoidal/Bimonad/Fibre/Monadic.lean) works even with different morphism universes, and the comparison is strong monoidal.
+
+[Part (b)](../../CatLib/CategoryTheory/Monoidal/Bimonad/Fibre/Regular.lean) uses full faithfulness of the inclusion into endofunctors. The left adjoint exists exactly when the [coends of e(Y) ⊗ Y∨](../../CatLib/CategoryTheory/Monoidal/Bimonad/Fibre/Coend.lean) exist for every e. Its value is that coend. The paper's right dual Y∨ has evaluation Y ⊗ Y∨ → 1, so this uses mathlib's `LeftRigidCategory`. The right fusion map is invertible. For (c), the duals of the free algebras are obtained by applying the comparison to duals in the source of the right adjoint. Both fusion maps are then invertible.
+
 The bialgebroid results remain open.
