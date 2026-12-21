@@ -8,6 +8,7 @@ module
 import CatLib.CategoryTheory.Monoidal.Bimonad
 import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Projective
 import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Split
+import CatLib.CategoryTheory.Monoidal.Bimonad.Integral.Theorem
 
 /-! # Hopf monads
 
@@ -168,3 +169,34 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms GradedVec.piece_merge
 #print axioms GradedVec.productEquivalence
 #print axioms Fibre.split_base
+
+-- Lemma 4.4 and universal integrals in Proposition 5.2 and Theorem 5.3.
+#print axioms Bimonad.Integral.Slide
+#print axioms Bimonad.Integral.slide_left
+#print axioms Bimonad.Integral.slide_right
+#print axioms Bimonad.Integral.Slide.counit
+#print axioms Bimonad.Integral.Slide.coassoc
+#print axioms Bimonad.Integral.Slide.colinear
+#print axioms Bimonad.Integral.rightEquiv
+#print axioms Bimonad.Integral.leftEquiv
+#print axioms Bimonad.Integral.transposeR
+#print axioms Bimonad.Integral.transposeL
+#print axioms Bimonad.Integral.dualR
+#print axioms Bimonad.Integral.dualL
+#print axioms Bimonad.Integral.doubleR
+#print axioms Bimonad.Integral.doubleL
+#print axioms Bimonad.Integral.equivalenceR
+#print axioms Bimonad.Integral.equivalenceL
+#print axioms Bimonad.Integral.Universal
+#print axioms Bimonad.Integral.Solution.universal
+#print axioms Bimonad.Integral.ofFork
+#print axioms Bimonad.Integral.converted_limit
+#print axioms Bimonad.Integral.test_right
+#print axioms Bimonad.Integral.test_left
+#print axioms Bimonad.Integral.right_exists
+#print axioms Bimonad.Integral.left_exists
+#print axioms Bimonad.Integral.inverseR
+#print axioms Bimonad.Integral.inverseL
+#print axioms Bimonad.Integral.universalR
+#print axioms Bimonad.Integral.universalL
+#print axioms Bimonad.Integral.integrals

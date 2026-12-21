@@ -8,6 +8,7 @@ module
 public import CatLib.CategoryTheory.Monoidal.Bimonad
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Projective
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Split
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Integral.Theorem
 
 /-! # Hopf monads
 
@@ -168,3 +169,34 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check GradedVec.piece_merge
 #check GradedVec.productEquivalence
 #check Fibre.split_base
+
+-- Lemma 4.4 and universal integrals in Proposition 5.2 and Theorem 5.3.
+#check Bimonad.Integral.Slide
+#check Bimonad.Integral.slide_left
+#check Bimonad.Integral.slide_right
+#check Bimonad.Integral.Slide.counit
+#check Bimonad.Integral.Slide.coassoc
+#check Bimonad.Integral.Slide.colinear
+#check Bimonad.Integral.rightEquiv
+#check Bimonad.Integral.leftEquiv
+#check Bimonad.Integral.transposeR
+#check Bimonad.Integral.transposeL
+#check Bimonad.Integral.dualR
+#check Bimonad.Integral.dualL
+#check Bimonad.Integral.doubleR
+#check Bimonad.Integral.doubleL
+#check Bimonad.Integral.equivalenceR
+#check Bimonad.Integral.equivalenceL
+#check Bimonad.Integral.Universal
+#check Bimonad.Integral.Solution.universal
+#check Bimonad.Integral.ofFork
+#check Bimonad.Integral.converted_limit
+#check Bimonad.Integral.test_right
+#check Bimonad.Integral.test_left
+#check Bimonad.Integral.right_exists
+#check Bimonad.Integral.left_exists
+#check Bimonad.Integral.inverseR
+#check Bimonad.Integral.inverseL
+#check Bimonad.Integral.universalR
+#check Bimonad.Integral.universalL
+#check Bimonad.Integral.integrals
