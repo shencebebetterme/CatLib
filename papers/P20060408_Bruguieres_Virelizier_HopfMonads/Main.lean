@@ -7,6 +7,7 @@ module
 
 public import CatLib.CategoryTheory.Monoidal.Bimonad
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Projective
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Split
 
 /-! # Hopf monads
 
@@ -158,3 +159,12 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check Fibre.image_projective
 #check Fibre.bimodules
 #check Fibre.reconstruction
+
+-- Corollary 9.5 for the algebra of functions on the set of simple classes.
+#check GradedVec.bundle
+#check GradedVec.bundle_full
+#check GradedVec.bundle_faithful
+#check GradedVec.merge_piece
+#check GradedVec.piece_merge
+#check GradedVec.productEquivalence
+#check Fibre.split_base

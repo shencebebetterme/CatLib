@@ -40,4 +40,6 @@ Here projective means finitely generated projective **separately on the left and
 * [Closure under tensor product](../../CatLib/CategoryTheory/Abelian/FiniteWattsClosure.lean) uses the usual balanced product. To descend a right-linear functional on the first factor, [restriction to vector spaces](../../CatLib/CategoryTheory/Abelian/FiniteWattsVector.lean) preserves its universal property by representability.
 * [Restriction](../../CatLib/CategoryTheory/Monoidal/Bimonad/Fibre/Reconstruction/Restriction.lean) to any full monoidal subcategory containing the underlying objects of all algebras gives a bimonad with the same fusion maps. The two comparison functors are strict inverses. [The inclusion is linear and strong monoidal](../../CatLib/CategoryTheory/Monoidal/Bimonad/Fibre/Reconstruction/Monoidal.lean).
 
-Universal integrals, sovereign structures, Drinfeld elements and Corollary 9.5 are outside the current reader.
+[Corollary 9.5](../../CatLib/CategoryTheory/Monoidal/Bimonad/Fibre/Reconstruction/Split.lean) uses the algebra of functions on any finite numbering of the simple classes. The [product-module equivalence](../../CatLib/CategoryTheory/Semisimple/ProductEquivalence.lean) recovers each homogeneous component as the image of a coordinate idempotent. Composing with the multiplicity equivalence gives the specified algebra presentation, to which the regular-action reconstruction of paper 23 applies. Splitness is explicit and the field is arbitrary.
+
+Universal integrals, sovereign structures and Drinfeld elements are outside the current reader.

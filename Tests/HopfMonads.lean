@@ -7,6 +7,7 @@ module
 
 import CatLib.CategoryTheory.Monoidal.Bimonad
 import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Projective
+import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Split
 
 /-! # Hopf monads
 
@@ -158,3 +159,12 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms Fibre.image_projective
 #print axioms Fibre.bimodules
 #print axioms Fibre.reconstruction
+
+-- Corollary 9.5 for the algebra of functions on the set of simple classes.
+#print axioms GradedVec.bundle
+#print axioms GradedVec.bundle_full
+#print axioms GradedVec.bundle_faithful
+#print axioms GradedVec.merge_piece
+#print axioms GradedVec.piece_merge
+#print axioms GradedVec.productEquivalence
+#print axioms Fibre.split_base
