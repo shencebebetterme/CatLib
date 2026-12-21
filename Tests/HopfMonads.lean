@@ -6,6 +6,7 @@ Created: 2026-12-18 07:56:07 +08:00
 module
 
 import CatLib.CategoryTheory.Monoidal.Bimonad
+import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Projective
 
 /-! # Hopf monads
 
@@ -128,3 +129,32 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms right_of_adjunction
 #print axioms hopf_of_adjunction
 #print axioms canonical
+
+-- Theorem 9.4, including both actions on the bimodules.
+#print axioms FiniteEilenbergWatts.dual_basis
+#print axioms FiniteEilenbergWatts.bend_cup
+#print axioms FiniteEilenbergWatts.turn_cup
+#print axioms FiniteEilenbergWatts.projective_left
+#print axioms FiniteEilenbergWatts.projective_right
+#print axioms FiniteEilenbergWatts.biproj
+#print axioms FiniteEilenbergWatts.vector_desc
+#print axioms FiniteEilenbergWatts.right_projection
+#print axioms FiniteEilenbergWatts.left_projection
+#print axioms FiniteEilenbergWatts.tensor_left
+#print axioms FiniteEilenbergWatts.tensor_right
+#print axioms FiniteEilenbergWatts.projectives_monoidal
+#print axioms Fibre.Cut.restrict
+#print axioms Fibre.Cut.equivalence
+#print axioms Fibre.Cut.strict
+#print axioms Fibre.Cut.bimonad
+#print axioms Fibre.Cut.hopf
+#print axioms Fibre.Cut.monoidal
+#print axioms Fibre.Cut.linear
+#print axioms Fibre.Cut.extend_linear
+#print axioms Fibre.faithful
+#print axioms Fibre.adjoint
+#print axioms Fibre.Reconstructs
+#print axioms Fibre.reconstructs
+#print axioms Fibre.image_projective
+#print axioms Fibre.bimodules
+#print axioms Fibre.reconstruction

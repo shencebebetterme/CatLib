@@ -30,4 +30,14 @@ The [bimonad library](../../CatLib/CategoryTheory/Monoidal/Bimonad/) uses Mathli
 
 [Theorem 9.1](../../CatLib/CategoryTheory/Monoidal/Bimonad/Hopf.lean) constructs a Hopf monad from an adjunction between rigid categories with strong monoidal right adjoint. The [comparison functor](../../CatLib/CategoryTheory/Monoidal/Bimonad/Adjunction.lean) is strong monoidal. Its [comparison identities](../../CatLib/CategoryTheory/Monoidal/Bimonad/Free.lean) cover the tensor and unit maps for both composites. The one-sided statements only need the chosen duals of the objects in the image of the left adjoint, as in Remark 9.3.
 
-Universal integrals, sovereign structures, Drinfeld elements and the bimodule reconstruction application are outside the current reader.
+## Bimodule reconstruction
+
+[Theorem 9.4](../../CatLib/CategoryTheory/Monoidal/Bimonad/Fibre/Reconstruction/Projective.lean) starts with the exact linear strong monoidal functor into finite bimodules as in the theorem statement. The field and Hom spaces share a universe. The algebra is nonzero and finite-dimensional, hence Noetherian. [Faithfulness](../../CatLib/CategoryTheory/Monoidal/Bimonad/Fibre/Reconstruction/Exact.lean) follows from simplicity of the source unit and nonvanishing of the target unit. Representability gives the left adjoint and Beck gives the linear strong monoidal comparison equivalence. Both fusion maps are already invertible on the whole finite bimodule category by the argument of paper 23.
+
+Here projective means finitely generated projective **separately on the left and right**. This is the interpretation of the paper's observation that duality implies projectivity. For example, projectivity of the tensor unit as an enveloping-algebra module would require separability of the base algebra.
+
+* [Both triangle identities](../../CatLib/CategoryTheory/Abelian/FiniteWattsTriangles.lean) give [finite dual bases](../../CatLib/CategoryTheory/Abelian/FiniteWattsProjective.lean) by expanding coevaluation at 1. Every module over the monad comes from the comparison up to isomorphism, so [every underlying bimodule](../../CatLib/CategoryTheory/Monoidal/Bimonad/Fibre/Reconstruction/Bimodules.lean) is projective on each side.
+* [Closure under tensor product](../../CatLib/CategoryTheory/Abelian/FiniteWattsClosure.lean) uses the usual balanced product. To descend a right-linear functional on the first factor, [restriction to vector spaces](../../CatLib/CategoryTheory/Abelian/FiniteWattsVector.lean) preserves its universal property by representability.
+* [Restriction](../../CatLib/CategoryTheory/Monoidal/Bimonad/Fibre/Reconstruction/Restriction.lean) to any full monoidal subcategory containing the underlying objects of all algebras gives a bimonad with the same fusion maps. The two comparison functors are strict inverses. [The inclusion is linear and strong monoidal](../../CatLib/CategoryTheory/Monoidal/Bimonad/Fibre/Reconstruction/Monoidal.lean).
+
+Universal integrals, sovereign structures, Drinfeld elements and Corollary 9.5 are outside the current reader.

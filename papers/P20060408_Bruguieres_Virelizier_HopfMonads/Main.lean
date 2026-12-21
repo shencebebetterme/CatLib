@@ -6,6 +6,7 @@ Created: 2026-12-18 07:56:04 +08:00
 module
 
 public import CatLib.CategoryTheory.Monoidal.Bimonad
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Projective
 
 /-! # Hopf monads
 
@@ -128,3 +129,32 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check right_of_adjunction
 #check hopf_of_adjunction
 #check canonical
+
+-- Theorem 9.4, including both actions on the bimodules.
+#check FiniteEilenbergWatts.dual_basis
+#check FiniteEilenbergWatts.bend_cup
+#check FiniteEilenbergWatts.turn_cup
+#check FiniteEilenbergWatts.projective_left
+#check FiniteEilenbergWatts.projective_right
+#check FiniteEilenbergWatts.biproj
+#check FiniteEilenbergWatts.vector_desc
+#check FiniteEilenbergWatts.right_projection
+#check FiniteEilenbergWatts.left_projection
+#check FiniteEilenbergWatts.tensor_left
+#check FiniteEilenbergWatts.tensor_right
+#check FiniteEilenbergWatts.projectives_monoidal
+#check Fibre.Cut.restrict
+#check Fibre.Cut.equivalence
+#check Fibre.Cut.strict
+#check Fibre.Cut.bimonad
+#check Fibre.Cut.hopf
+#check Fibre.Cut.monoidal
+#check Fibre.Cut.linear
+#check Fibre.Cut.extend_linear
+#check Fibre.faithful
+#check Fibre.adjoint
+#check Fibre.Reconstructs
+#check Fibre.reconstructs
+#check Fibre.image_projective
+#check Fibre.bimodules
+#check Fibre.reconstruction
