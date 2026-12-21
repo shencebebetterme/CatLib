@@ -27,10 +27,10 @@ open PointedBraiding
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 
-variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] [Fintype (SimpleClass C)]
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] {C : Type*} [Category* C] [BraidedFusionCategory k C] [Fintype (SimpleClass C)]
 local notation "G" => (Skeleton C)ˣ
 local notation "T" => Multiplicative (ZMod 2)
-local notation "P" => ClosedSimpleClasses.invertibles ℂ C
+local notation "P" => ClosedSimpleClasses.invertibles k C
 
 namespace IsFermion
 
@@ -41,7 +41,7 @@ fermion to the nonidentity in `ℤ/2`. -/
 theorem exists_sign (tr : (P).centralizer.mem f) :
     ∃ χ : G →* T, χ ((isTensorInvertible_iff_isUnit f.rep).mp hf.invertible).unit =
       Multiplicative.ofAdd 1 := by
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit ℂ
+  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
   let label (v : G) := @SimpleClass.of C _ _ (rep v) (PointedBraiding.invertible v).simple
   let : Finite G := Finite.of_injective label (by
     intro a b eq
@@ -50,7 +50,7 @@ theorem exists_sign (tr : (P).centralizer.mem f) :
     let := (PointedBraiding.invertible b).simple
     have e := toSkeleton_eq_toSkeleton_iff.mpr (SimpleClass.of_eq_iff.mp eq)
     simpa only [rep, toSkeleton_fromSkeleton_obj] using e)
-  let s := split_of_isAlgClosed C ℂ
+  let s := split_of_isAlgClosed C k
   let Q := preMetricForm s
   let u := ((isTensorInvertible_iff_isUnit f.rep).mp hf.invertible).unit
   let e : f.rep ≅ rep u :=
@@ -61,7 +61,7 @@ theorem exists_sign (tr : (P).centralizer.mem f) :
     change self s u = 1 at one
     rw [one, Units.val_one, one_smul] at id
     let : Simple (f.rep ⊗ f.rep) := (hf.invertible.tensor hf.invertible).simple
-    have contrary : (-1 : ℂ) = 1 := smul_left_injective ℂ (id_nonzero (f.rep ⊗ f.rep))
+    have contrary : (-1 : k) = 1 := smul_left_injective k (id_nonzero (f.rep ⊗ f.rep))
       (by simpa using hf.crossing.symm.trans id)
     norm_num at contrary
   have rad (v : G) : polarization Q.q u v = 1 := by
@@ -75,15 +75,15 @@ theorem exists_sign (tr : (P).centralizer.mem f) :
     change (doubleBraiding (rep u) (rep v)).hom = _ at mon
     rw [tv] at mon
     let : Simple (rep u ⊗ rep v) := ((PointedBraiding.invertible u).tensor (PointedBraiding.invertible v)).simple
-    exact Units.ext (smul_left_injective ℂ (id_nonzero _) (by simpa using mon.symm))
+    exact Units.ext (smul_left_injective k (id_nonzero _) (by simpa using mon.symm))
   exact Q.exists_sign_character u non rad
 
 /-- Invertibles in the kernel of a sign character form a fusion subcategory. -/
-def evenInvertibles (χ : G →* T) : ClosedSimpleClasses ℂ C := by
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit ℂ
-  refine ClosedSimpleClasses.ofTensorClosed ℂ
+def evenInvertibles (χ : G →* T) : ClosedSimpleClasses k C := by
+  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
+  refine ClosedSimpleClasses.ofTensorClosed k
     (fun i => ∃ u : G, u.val = toSkeleton i.rep ∧ χ u = 1)
-    ⟨1, (toSkeleton_eq_toSkeleton_iff.mpr ⟨fusionUnitClassRepIso ℂ⟩).symm, map_one χ⟩ ?_
+    ⟨1, (toSkeleton_eq_toSkeleton_iff.mpr ⟨fusionUnitClassRepIso k⟩).symm, map_one χ⟩ ?_
   rintro i j l ⟨u, hu, eu⟩ ⟨v, hv, ev⟩ occ
   have hi := (isTensorInvertible_iff_isUnit i.rep).mpr ⟨u, hu⟩
   have hj := (isTensorInvertible_iff_isUnit j.rep).mpr ⟨v, hv⟩
@@ -98,11 +98,11 @@ include hf in
 /-- The even part excludes `f` and generates all invertibles together with
 any pointed subcategory containing `f`. -/
 theorem exists_pointed_complement (tr : (P).centralizer.mem f) :
-    ∃ S : ClosedSimpleClasses ℂ C, S ≤ (P) ∧ ¬ S.mem f ∧
-      ∀ A : ClosedSimpleClasses ℂ C, A ≤ (P) → A.mem f → S ⊔ A = (P) := by
+    ∃ S : ClosedSimpleClasses k C, S ≤ (P) ∧ ¬ S.mem f ∧
+      ∀ A : ClosedSimpleClasses k C, A ≤ (P) → A.mem f → S ⊔ A = (P) := by
   obtain ⟨χ, odd⟩ := hf.exists_sign tr
   let u := ((isTensorInvertible_iff_isUnit f.rep).mp hf.invertible).unit
-  let S := evenInvertibles χ
+  let S := evenInvertibles (k := k) χ
   have le : S ≤ (P) := by
     rintro i ⟨v, hv, _⟩
     exact (isTensorInvertible_iff_isUnit i.rep).mpr ⟨v, hv⟩
@@ -119,7 +119,7 @@ theorem exists_pointed_complement (tr : (P).centralizer.mem f) :
   rcases cases (χ v) with even | eq
   · exact le_sup_left (a := S) (b := A) (show S.mem i from ⟨v, rfl, even⟩)
   let w := v * u⁻¹
-  let := FusionCategory.simpleUnit (C := C) ℂ
+  let := FusionCategory.simpleUnit (C := C) k
   let := (PointedBraiding.invertible w).simple
   let j := SimpleClass.of (rep w)
   have val : toSkeleton j.rep = w.val :=

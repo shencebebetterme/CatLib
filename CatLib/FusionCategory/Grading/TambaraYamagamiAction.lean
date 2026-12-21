@@ -23,9 +23,6 @@ set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1100000
 set_option maxRecDepth 4000
 
-variable {C D : Type*} [Category.{0} C] [Category* D] [BraidedFusionCategory ℂ C]
-    [BraidedFusionCategory ℂ D] [Fintype (SimpleClass C)] {G : Type} [Group G] [Fintype G]
-    (h : HasTambaraYamagamiRules C) (ns : ¬ ∀ X Y : C, Centralizes X Y)
 set_option backward.isDefEq.respectTransparency false
 
 theorem FusionImage.reflect_simple (k : Type*) [Field k] [IsAlgClosed k] {A B : Type*} [Category* A] [Category* B] [FusionCategory k A]
@@ -35,25 +32,33 @@ theorem FusionImage.reflect_simple (k : Type*) [Field k] [IsAlgClosed k] {A B : 
   exact (IsMultifusionCategory.semisimple (k := k) X).simple_of_end_finrank_one k
     (d.finrank_eq.trans (finrank_endomorphism_simple_eq_one k (E.obj X)))
 
+variable {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
+    {C D : Type*} [Category.{0} C] [Category* D] [BraidedFusionCategory k C]
+    [BraidedFusionCategory k D] [Fintype (SimpleClass C)] {G : Type} [Group G] [Fintype G]
+    (h : HasTambaraYamagamiRules C) (ns : ¬ ∀ X Y : C, Centralizes X Y)
+
 include h ns in
 theorem HasTambaraYamagamiRules.acting_group (J : C ⥤ D) [J.Braided] [J.Additive] (dom : IsDominant J)
-    (nd : IsMugerNondegenerate D) (F : FDRep ℂ G ⥤ C) [F.Braided] [F.Additive]
-    [F.Linear ℂ] [F.Full] [F.Faithful] (c : ∀ V X, Centralizes X (F.obj V))
+    (nd : IsMugerNondegenerate D) (F : FDRep k G ⥤ C) [F.Braided] [F.Additive]
+    [F.Linear k] [F.Full] [F.Faithful] (c : ∀ V X, Centralizes X (F.obj V))
     (t : ∀ X, (∀ Y, Centralizes X Y) → F.essImage X) :
     IsMulCommutative G ∧ Nonempty (G ≃* (Units.map (Skeleton.monoidHom J)).ker) := by
   let ff := Functor.FullyFaithful.ofFullyFaithful F
-  let : NeZero (Nat.card G : ℂ) := ⟨by exact_mod_cast Nat.card_pos.ne'⟩
-  have pt : IsPointedTensorCategory (C := FDRep ℂ G) := by
+  let : NeZero (Nat.card G : k) := ⟨by exact_mod_cast Nat.card_pos.ne'⟩
+  have pt : IsPointedTensorCategory (C := FDRep k G) := by
     intro V s
-    let := FusionImage.simple ℂ F ff V
-    let e := SimpleClass.repOfIso (F.obj V)
-    have tr := (h.transparent_iff_self_braiding ns (SimpleClass.of (F.obj V))).mp
-      (fun Y => ((c V Y).of_mono_right e.hom).symm)
-    apply (simple_invertible_iff_fpDim_sq_one ℂ V).mpr
-    rw [← fusionFPDim_map ℂ F (fun X Y => (Functor.Monoidal.μIso F X Y).symm)
+    let := FusionImage.simple k F ff V
+    have tr : IsTensorInvertible (F.obj V) := by
+      by_contra non
+      obtain ⟨i,ni,m⟩ := h.near_integral_over k
+      obtain ⟨u⟩ := h.unique (F.obj V) i.rep inferInstance inferInstance non ni
+      exact ns (m.exceptional_transparent_iff.mp
+        (fun Y _ => ((c V Y).of_mono_right u.inv).symm))
+    apply (simple_invertible_iff_fpDim_sq_one k V).mpr
+    rw [← fusionFPDim_map k F (fun X Y => (Functor.Monoidal.μIso F X Y).symm)
       (Functor.Monoidal.εIso F).symm]
-    exact (simple_invertible_iff_fpDim_sq_one ℂ _).mp (tr.1.of_iso e)
-  obtain ⟨ab,⟨e⟩⟩ := FiniteGroupRepresentations.pointed_dual G pt
+    exact (simple_invertible_iff_fpDim_sq_one k _).mp tr
+  obtain ⟨ab,⟨e⟩⟩ := FiniteGroupRepresentations.pointed_dual_over k G pt
   let f := Units.map (Skeleton.monoidHom F)
   have inj : Function.Injective f := by
     intro x y w
@@ -65,7 +70,7 @@ theorem HasTambaraYamagamiRules.acting_group (J : C ⥤ D) [J.Braided] [J.Additi
       toSkeleton_eq_toSkeleton_iff.mpr ⟨ff.preimageIso i⟩
   have eq : f.range = (Units.map (Skeleton.monoidHom J)).ker := by
     ext x
-    rw [unit_kernel ℂ J dom nd]
+    rw [unit_kernel k J dom nd]
     constructor
     · rintro ⟨y,rfl⟩ Y
       let V := (fromSkeleton _).obj y.val
@@ -73,10 +78,10 @@ theorem HasTambaraYamagamiRules.acting_group (J : C ⥤ D) [J.Braided] [J.Additi
     intro a
     let X := (fromSkeleton C).obj x.val
     obtain ⟨V,⟨i⟩⟩ := t X a
-    let : Simple (𝟙_ C) := FusionCategory.simpleUnit ℂ
+    let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
     let : Simple X := (PointedBraiding.invertible x).simple
     let : Simple (F.obj V) := Simple.of_iso i
-    let : Simple V := FusionImage.reflect_simple ℂ F ff V
+    let : Simple V := FusionImage.reflect_simple k F ff V
     refine ⟨((isTensorInvertible_iff_isUnit V).mp (pt V inferInstance)).unit,Units.ext ?_⟩
     exact (toSkeleton_eq_toSkeleton_iff.mpr
       ⟨F.mapIso ((skeletonEquivalence _).counitIso.app V) ≪≫ i⟩).trans

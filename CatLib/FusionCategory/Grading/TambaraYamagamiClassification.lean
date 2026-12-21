@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Grading.TambaraYamagamiSplitting
 public import CatLib.FusionCategory.Grading.DimensionFourIsing
+public import CatLib.FusionCategory.Grading.PrimeSquareTransfer
 public import CatLib.FusionCategory.Dimension.Gap
 public import CatLib.CategoryTheory.Abelian.DeligneSimple
 
@@ -74,6 +75,70 @@ theorem generalizedTambaraYamagami_of_fpDim_sq_two
 end Dimension
 
 namespace HasGeneralizedTambaraYamagamiRules
+section
+variable (k : Type) [Field k] [IsAlgClosed k] [CharZero k]
+    {C A D : Type 1} [Category.{0} C] [Category.{0} A] [Category.{0} D]
+    [BraidedFusionCategory k C] [BraidedFusionCategory k A] [BraidedFusionCategory k D]
+
+/-- Any braided presentation as a pointed factor times a nonpointed
+dimension-four factor has generalized Tambara–Yamagami fusion rules. -/
+theorem of_product_over (pt : IsPointedTensorCategory (C := A))
+    (dim : fusionGlobalFPDim (C := D) k = 4) (np : ¬ IsPointedTensorCategory (C := D))
+    (E : LinearBraidedEquivalence k (FusionProduct k A D) C) :
+    HasGeneralizedTambaraYamagamiRules C := by
+  let := SimpleClass.fintype k D
+  let F := E.equiv.functor
+  let T := ofFusion k A D
+  have mass (X : A) (Y : D) [Simple X] :
+      fusionFPDim k (F.obj (T.tensor.obj.obj (X,Y))) ^ 2 = fusionFPDim k Y ^ 2 := by
+    rw [fusionFPDim_map k F (fun U V => (Functor.Monoidal.μIso F U V).symm)
+      (Functor.Monoidal.εIso F).symm, fusionProduct_objFPDim, mul_pow,
+      (simple_invertible_iff_fpDim_sq_one k X).mp (pt X inferInstance), one_mul]
+  apply generalizedTambaraYamagami_of_fpDim_sq_two k
+  · intro all
+    apply np
+    intro Y sy
+    let : Simple (𝟙_ A) := FusionCategory.simpleUnit k
+    let := T.simple_pair (split_of_isAlgClosed A k) (𝟙_ A) Y
+    apply (simple_invertible_iff_fpDim_sq_one k Y).mpr
+    rw [← mass (𝟙_ A) Y]
+    have sm := simple_obj F (T.tensor.obj.obj (𝟙_ A,Y))
+    exact (simple_invertible_iff_fpDim_sq_one k _).mp (all _ sm)
+  · intro Z sz nz
+    let := simple_obj E.equiv.inverse Z
+    obtain ⟨X, Y, sx, sy, ⟨e⟩⟩ := T.exists_iso_simple_pair (split_of_isAlgClosed A k)
+      (E.equiv.inverse.obj Z)
+    have eq : fusionFPDim k Z ^ 2 = fusionFPDim k (SimpleClass.of Y).rep ^ 2 := by
+      let u : F.obj (T.tensor.obj.obj (X,Y)) ≅ Z := F.mapIso e ≪≫ E.equiv.counitIso.app Z
+      rw [← fusionFPDim_iso k u, mass,
+        fusionFPDim_iso k (SimpleClass.repOfIso Y)]
+    have alt := FusionGrading.simple_sq_of_prime_square_of_charZero k Nat.prime_two
+      (C := D) (by norm_num; exact dim) (SimpleClass.of Y)
+    rw [← eq] at alt
+    exact_mod_cast alt.resolve_left (mt (simple_invertible_iff_fpDim_sq_one k Z).mpr nz)
+
+/-- Natale 5.5. For a nondegenerate braided fusion category, the fusion
+rule condition is equivalent to the existence of a pointed modular factor
+with a nonpointed dimension-four modular centralizer. The equivalence is
+given by multiplication on the actual Deligne product. -/
+theorem iff_pointed_ising_over [Fintype (SimpleClass C)] (nd : IsMugerNondegenerate C) :
+    HasGeneralizedTambaraYamagamiRules C ↔
+      ∃ S : ClosedSimpleClasses k C, IsPointedTensorCategory (C := S.Category) ∧
+        IsMugerNondegenerate S.Category ∧ IsMugerNondegenerate S.centralizer.Category ∧
+        S.centralizer.fpDim = 4 ∧ ¬ IsPointedTensorCategory (C := S.centralizer.Category) ∧
+        Nonempty (LinearBraidedEquivalence k
+          (FusionProduct k S.Category S.centralizer.Category) C) := by
+  constructor
+  · intro h
+    obtain ⟨S, pt, ns, nc, dim, np⟩ := h.exists_pointed_factor_over k nd
+    exact ⟨S, pt, ns, nc, dim, np, ⟨S.mugerBraidedEquivalence ns⟩⟩
+  · rintro ⟨S, pt, _, _, dim, np, ⟨e⟩⟩
+    let := BraidedFusionCategory.ofExisting k S.Category
+    let := BraidedFusionCategory.ofExisting k S.centralizer.Category
+    exact of_product_over k (A := S.Category) (D := S.centralizer.Category) pt dim np e
+
+end
+
 variable {C A D : Type 1} [Category.{0} C] [Category.{0} A] [Category.{0} D]
     [BraidedFusionCategory ℂ C] [BraidedFusionCategory ℂ A] [BraidedFusionCategory ℂ D]
 
@@ -83,36 +148,7 @@ theorem of_product (pt : IsPointedTensorCategory (C := A))
     (dim : fusionGlobalFPDim (C := D) ℂ = 4) (np : ¬ IsPointedTensorCategory (C := D))
     (E : LinearBraidedEquivalence ℂ (FusionProduct ℂ A D) C) :
     HasGeneralizedTambaraYamagamiRules C := by
-  let := SimpleClass.fintype ℂ D
-  let F := E.equiv.functor
-  let T := ofFusion ℂ A D
-  have mass (X : A) (Y : D) [Simple X] :
-      fusionFPDim ℂ (F.obj (T.tensor.obj.obj (X,Y))) ^ 2 = fusionFPDim ℂ Y ^ 2 := by
-    rw [fusionFPDim_map ℂ F (fun U V => (Functor.Monoidal.μIso F U V).symm)
-      (Functor.Monoidal.εIso F).symm, fusionProduct_objFPDim, mul_pow,
-      (simple_invertible_iff_fpDim_sq_one ℂ X).mp (pt X inferInstance), one_mul]
-  apply generalizedTambaraYamagami_of_fpDim_sq_two ℂ
-  · intro all
-    apply np
-    intro Y sy
-    let : Simple (𝟙_ A) := FusionCategory.simpleUnit ℂ
-    let := T.simple_pair (split_of_isAlgClosed A ℂ) (𝟙_ A) Y
-    apply (simple_invertible_iff_fpDim_sq_one ℂ Y).mpr
-    rw [← mass (𝟙_ A) Y]
-    have sm := simple_obj F (T.tensor.obj.obj (𝟙_ A,Y))
-    exact (simple_invertible_iff_fpDim_sq_one ℂ _).mp (all _ sm)
-  · intro Z sz nz
-    let := simple_obj E.equiv.inverse Z
-    obtain ⟨X, Y, sx, sy, ⟨e⟩⟩ := T.exists_iso_simple_pair (split_of_isAlgClosed A ℂ)
-      (E.equiv.inverse.obj Z)
-    have eq : fusionFPDim ℂ Z ^ 2 = fusionFPDim ℂ (SimpleClass.of Y).rep ^ 2 := by
-      let u : F.obj (T.tensor.obj.obj (X,Y)) ≅ Z := F.mapIso e ≪≫ E.equiv.counitIso.app Z
-      rw [← fusionFPDim_iso ℂ u, mass,
-        fusionFPDim_iso ℂ (SimpleClass.repOfIso Y)]
-    have alt := FusionGrading.simple_sq_of_prime_square Nat.prime_two
-      (C := D) (by norm_num; exact dim) (SimpleClass.of Y)
-    rw [← eq] at alt
-    exact_mod_cast alt.resolve_left (mt (simple_invertible_iff_fpDim_sq_one ℂ Z).mpr nz)
+  exact of_product_over ℂ pt dim np E
 
 /-- Natale 5.5. For a nondegenerate braided fusion category, the fusion
 rule condition is equivalent to the existence of a pointed modular factor
@@ -125,14 +161,7 @@ theorem iff_pointed_ising [Fintype (SimpleClass C)] (nd : IsMugerNondegenerate C
         S.centralizer.fpDim = 4 ∧ ¬ IsPointedTensorCategory (C := S.centralizer.Category) ∧
         Nonempty (LinearBraidedEquivalence ℂ
           (FusionProduct ℂ S.Category S.centralizer.Category) C) := by
-  constructor
-  · intro h
-    obtain ⟨S, pt, ns, nc, dim, np⟩ := h.exists_pointed_factor nd
-    exact ⟨S, pt, ns, nc, dim, np, ⟨S.mugerBraidedEquivalence ns⟩⟩
-  · rintro ⟨S, pt, _, _, dim, np, ⟨e⟩⟩
-    let := BraidedFusionCategory.ofExisting ℂ S.Category
-    let := BraidedFusionCategory.ofExisting ℂ S.centralizer.Category
-    exact of_product (A := S.Category) (D := S.centralizer.Category) pt dim np e
+  exact iff_pointed_ising_over ℂ nd
 
 end HasGeneralizedTambaraYamagamiRules
 
@@ -159,5 +188,31 @@ theorem FusionGrading.braidedIsing_of_four_nonpointed {C : Type*} [CategoryTheor
                   braided := inferInstanceAs E.inverse.Braided
                   additive := inferInstanceAs E.inverse.Additive
                   linear := inferInstanceAs (E.inverse.Linear ℂ) }⟩⟩
+
+/-- A braided Ising presentation in characteristic zero, using a primitive
+eighth root in the ground field to specify the parameter. -/
+theorem FusionGrading.braidedIsing_of_four_nonpointed_over (k : Type)
+    [Field k] [IsAlgClosed k] [CharZero k] {C : Type*} [CategoryTheory.Category.{0} C]
+    [BraidedFusionCategory k C] (dim : fusionGlobalFPDim (C := C) k = 4)
+    (np : ¬ IsPointedTensorCategory (C := C)) :
+    ∃ (q : k) (hq : IsPrimitiveRoot q 8)
+      (_b : BraidedCategory (TambaraYamagami.Category (isingPairing k) (isingTau q hq))),
+      Nonempty (LinearBraidedEquivalence k
+        (TambaraYamagami.Category (isingPairing k) (isingTau q hq)) C) := by
+  obtain ⟨_,q,hq,E,⟨m⟩,lin⟩ :=
+    (FusionGrading.prime_square_classification_of_charZero k Nat.prime_two (C := C)
+      (by norm_num; exact dim)).resolve_left np
+  let := E.inverseMonoidal
+  let b := BraidedCategory.ofFullyFaithful E.inverse
+  let : E.inverse.Braided := { E.inverseMonoidal with
+    braided := by
+      intro X Y
+      simp +instances [b, BraidedCategory.ofFullyFaithful, BraidedCategory.ofFaithful] }
+  let : E.functor.Additive := Functor.additive_of_preserves_binary_products _
+  exact ⟨q, hq, b, ⟨{
+    equiv := E.symm
+    braided := inferInstanceAs E.inverse.Braided
+    additive := inferInstanceAs E.inverse.Additive
+    linear := inferInstanceAs (E.inverse.Linear k) }⟩⟩
 
 end CatLib

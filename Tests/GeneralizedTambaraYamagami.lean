@@ -8,6 +8,7 @@ import CatLib.FusionCategory.Grading.TambaraYamagamiModularization
 import CatLib.FusionCategory.Grading.TambaraYamagamiOrder
 import CatLib.FusionCategory.Grading.TambaraYamagamiQuotient
 import CatLib.FusionCategory.Grading.TambaraYamagamiParity
+import CatLib.FusionCategory.Dimension.IntegralSimpleRibbon
 
 /-! # Generalized Tambara–Yamagami categories as a client -/
 
@@ -16,13 +17,14 @@ open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
 
 -- All noninvertible simples are fixed by the same fermion.
-example {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] [Fintype (SimpleClass C)]
+example {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
+    {C : Type 1} [Category.{0} C] [BraidedFusionCategory k C] [Fintype (SimpleClass C)]
     (h : HasGeneralizedTambaraYamagamiRules C) (nd : IsMugerNondegenerate C) :
     ∃ g : SimpleClass C, IsFermion g.rep ∧ ∀ i : SimpleClass C,
       ¬ IsTensorInvertible i.rep → Nonempty (g.rep ⊗ i.rep ≅ i.rep) := by
-  obtain ⟨g, hg, pair⟩ := h.exists_neutral_fermion nd
+  obtain ⟨g, hg, pair⟩ := h.exists_neutral_fermion_over k nd
   exact ⟨g, hg, fun i hi =>
-    ((h.degree_one_iff_stabilizer ℂ hi g).mp ((pair g).mpr (Or.inr rfl))).2⟩
+    ((h.degree_one_iff_stabilizer k hi g).mp ((pair g).mpr (Or.inr rfl))).2⟩
 
 #print axioms upperCentral_two
 #print axioms transitive_left
@@ -112,3 +114,28 @@ example {C D : Type*} [CategoryTheory.Category.{v} C] [CategoryTheory.Category.{
 #print axioms HasTambaraYamagamiRules.exceptional_sq
 #print axioms HasTambaraYamagamiRules.integral_iff_square
 #print axioms HasTambaraYamagamiRules.integral_iff_even_rank
+
+-- Natale 5.4–5.5 and 6.1–6.5 over an algebraically closed field of characteristic zero.
+#print axioms CatLib.IsWeaklyIntegralFusion.ribbon_integral_simples
+#print axioms CatLib.RibbonStructure.self_braiding_of_dimension_one
+#print axioms CatLib.centralizes_of_twist_one_of_fixes_over
+#print axioms CatLib.HasGeneralizedTambaraYamagamiRules.neutral_fermion_of_ribbon
+#print axioms CatLib.HasGeneralizedTambaraYamagamiRules.exists_neutral_fermion_over
+#print axioms CatLib.HasGeneralizedTambaraYamagamiRules.complement_of_neutral_fermion
+#print axioms CatLib.HasGeneralizedTambaraYamagamiRules.exists_fermion_complement_over
+#print axioms CatLib.HasGeneralizedTambaraYamagamiRules.exists_pointed_factor_over
+#print axioms CatLib.HasGeneralizedTambaraYamagamiRules.ribbon_splitting_over
+#print axioms CatLib.HasGeneralizedTambaraYamagamiRules.of_product_over
+#print axioms CatLib.HasGeneralizedTambaraYamagamiRules.iff_pointed_ising_over
+#print axioms CatLib.HasGeneralizedTambaraYamagamiRules.exists_order_two_over
+#print axioms CatLib.FusionGrading.braidedIsing_of_four_nonpointed_over
+#print axioms CatLib.FusionGrading.unit_in_square_of_four_nonpointed_over
+#print axioms CatLib.FiniteGroupRepresentations.pointed_dual_over
+#print axioms CatLib.HasTambaraYamagamiRules.near_integral_over
+#print axioms CatLib.HasTambaraYamagamiRules.tannakian_center_over
+#print axioms CatLib.HasTambaraYamagamiRules.transparent_of_ribbon
+#print axioms CatLib.HasTambaraYamagamiRules.transparent_iff_self_braiding_over
+#print axioms CatLib.HasTambaraYamagamiRules.center_dimension_of_transparency
+#print axioms CatLib.HasTambaraYamagamiRules.modularization_of_transparency
+#print axioms CatLib.HasTambaraYamagamiRules.nontrivial_self_braiding_over
+#print axioms CatLib.HasTambaraYamagamiRules.exists_modularization_over

@@ -29,73 +29,87 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
 
-variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] [Fintype (SimpleClass C)]
-    {ρ : SimpleClass C} (h : IsNearIntegralAt ℂ ρ)
+section
+variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [BraidedFusionCategory k C] [Fintype (SimpleClass C)]
+    {ρ : SimpleClass C} (h : IsNearIntegralAt k ρ)
 local notation "L" => SimpleClass C
-local notation "Z" => centralizerClasses ℂ (⊤ : ObjectProperty C)
-local notation "d" => (fun i : L => (fusionFPDim ℂ (SimpleClass.rep i) : ℂ))
+local notation "Z" => centralizerClasses k (⊤ : ObjectProperty C)
 include h
 
 theorem transparent_iff (X : C) :
     braidedCentralizer (⊤ : ObjectProperty C) X ↔ Centralizes X ρ.rep := by
   have gen := h.generator
   unfold IsTensorGenerator at gen
-  rw [← gen, braidedCentralizer_tensorSerreClosure (k := ℂ)]
+  rw [← gen, braidedCentralizer_tensorSerreClosure (k := k)]
   exact ⟨fun a => a _ rfl, fun a Y e => e ▸ a⟩
 
 /-- An isotypic tensor product carries a scalar twist. -/
 theorem tensor_twist (r : RibbonStructure C) {i : L} (hi : i ≠ ρ) :
-    r.θ.hom.app (i.rep ⊗ ρ.rep) = twistScalar ℂ r ρ • 𝟙 _ := by
+    r.θ.hom.app (i.rep ⊗ ρ.rep) = twistScalar k r ρ • 𝟙 _ := by
   apply Semisimple.map_ext_simple (𝟭 C) (X := i.rep ⊗ ρ.rep)
-    (IsMultifusionCategory.semisimple (k := ℂ) _)
+    (IsMultifusionCategory.semisimple (k := k) _)
   intro l f
   change l.rep ⟶ i.rep ⊗ ρ.rep at f
-  change f ≫ r.θ.hom.app _ = f ≫ (twistScalar ℂ r ρ • 𝟙 (i.rep ⊗ ρ.rep))
+  change f ≫ r.θ.hom.app _ = f ≫ (twistScalar k r ρ • 𝟙 (i.rep ⊗ ρ.rep))
   by_cases zero : f = 0
   · simp [zero]
   have eq : l = ρ := by
     by_contra ne
-    have e : 0 < Module.finrank ℂ (l.rep ⟶ i.rep ⊗ ρ.rep) :=
+    have e : 0 < Module.finrank k (l.rep ⟶ i.rep ⊗ ρ.rep) :=
       Module.finrank_pos_iff_exists_ne_zero.mpr ⟨f,zero⟩
     exact e.ne' (h.no_other_constituent hi ne)
   subst l
   have nat := r.θ.hom.naturality f
   change f ≫ _ = r.θ.hom.app ρ.rep ≫ f at nat
-  rw [nat, ← twistScalar_smul_id ℂ r ρ]
+  rw [nat, ← twistScalar_smul_id k r ρ]
   simp [Linear.smul_comp, Linear.comp_smul]
 
 theorem twist_smul_monodromy (r : RibbonStructure C) {i : L} (hi : i ≠ ρ) :
-    twistScalar ℂ r i • (doubleBraiding i.rep ρ.rep).hom = 𝟙 _ := by
+    twistScalar k r i • (doubleBraiding i.rep ρ.rep).hom = 𝟙 _ := by
   let M := (doubleBraiding i.rep ρ.rep).hom
   have e := h.tensor_twist r hi
-  rw [r.tensor, ← twistScalar_smul_id ℂ r i, ← twistScalar_smul_id ℂ r ρ] at e
-  have eq : twistScalar ℂ r ρ • (twistScalar ℂ r i • M) = twistScalar ℂ r ρ • 𝟙 _ := by
+  rw [r.tensor, ← twistScalar_smul_id k r i, ← twistScalar_smul_id k r ρ] at e
+  have eq : twistScalar k r ρ • (twistScalar k r i • M) = twistScalar k r ρ • 𝟙 _ := by
     simpa [M, MonoidalCategory.tensorHom_def, Linear.comp_smul, smul_smul, mul_comm] using e
-  have scalar := (smul_right_injective _ (Vafa.twistUnit ℂ r ρ).ne_zero) eq
-  change twistScalar ℂ r i • M = 𝟙 _ at scalar
+  have scalar := (smul_right_injective _ (Vafa.twistUnit k r ρ).ne_zero) eq
+  change twistScalar k r i • M = 𝟙 _ at scalar
   exact scalar
 
 theorem transparent_iff_twist (r : RibbonStructure C) {i : L} (hi : i ≠ ρ) :
-    (Z).mem i ↔ twistScalar ℂ r i = 1 := by
+    (Z).mem i ↔ twistScalar k r i = 1 := by
   change braidedCentralizer ⊤ i.rep ↔ _
   rw [h.transparent_iff]
   let M := (doubleBraiding i.rep ρ.rep).hom
   have scalar := h.twist_smul_monodromy r hi
-  change twistScalar ℂ r i • M = 𝟙 _ at scalar
+  change twistScalar k r i • M = 𝟙 _ at scalar
   change M = 𝟙 _ ↔ _
   constructor
   · intro cen
     obtain ⟨f,nz⟩ := Module.finrank_pos_iff_exists_ne_zero.mp
-      (show 0 < Module.finrank ℂ (ρ.rep ⟶ i.rep ⊗ ρ.rep) from by
-        have pos := fusionFPDim_rep_pos ℂ i
+      (show 0 < Module.finrank k (ρ.rep ⟶ i.rep ⊗ ρ.rep) from by
+        have pos := fusionFPDim_rep_pos k i
         rw [h.fusion_natural hi] at pos
         exact_mod_cast pos)
-    apply smul_left_injective ℂ nz
-    change twistScalar ℂ r i • f = (1 : ℂ) • f
+    apply smul_left_injective k nz
+    change twistScalar k r i • f = (1 : k) • f
     have v := congrArg (f ≫ ·) scalar
     simpa [cen, Linear.comp_smul] using v
   · intro eq
     simpa [eq] using scalar
+
+theorem exceptional_transparent_iff :
+    (Z).mem ρ ↔ ∀ X Y : C, Centralizes X Y := by
+  refine ⟨fun tr X Y => ?_, fun sym Y _ => sym _ Y⟩
+  exact (h.transparent_iff X).mpr (tr X trivial).symm Y trivial
+
+end
+
+variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] [Fintype (SimpleClass C)]
+    {ρ : SimpleClass C} (h : IsNearIntegralAt ℂ ρ)
+local notation "L" => SimpleClass C
+local notation "Z" => centralizerClasses ℂ (⊤ : ObjectProperty C)
+local notation "d" => (fun i : L => (fusionFPDim ℂ (SimpleClass.rep i) : ℂ))
+include h
 
 theorem transparent_iff_drinfeld {i : L} (hi : i ≠ ρ) :
     (Z).mem i ↔ drinfeldDimension ℂ i.rep = d i := by
@@ -113,11 +127,6 @@ theorem transparent_iff_drinfeld {i : L} (hi : i ≠ ρ) :
   exact ⟨fun e => by rwa [e, one_mul] at eq, fun e =>
     mul_right_cancel₀ (simple_quantumDimension_ne_zero ℂ (drinfeldIso i.rep))
       (eq.trans (e.symm.trans (one_mul _).symm))⟩
-
-theorem exceptional_transparent_iff :
-    (Z).mem ρ ↔ ∀ X Y : C, Centralizes X Y := by
-  refine ⟨fun tr X Y => ?_, fun sym Y _ => sym _ Y⟩
-  exact (h.transparent_iff X).mpr (tr X trivial).symm Y trivial
 
 /-- Lemma 4.8. Every fully faithful braided embedding of a Tannakian
 category lands in the Müger center. -/

@@ -33,11 +33,12 @@ structure IsFermion {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCateg
 
 namespace IsFermion
 
+theorem invertible {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
+    [Preadditive C] {f : C} (hf : IsFermion f) : IsTensorInvertible f :=
+  ⟨f, hf.square, hf.square⟩
+
 variable {C D : Type*} [Category* C] [Category* D]
   [BraidedFusionCategory ℂ C] [BraidedFusionCategory ℂ D] {f g : C}
-
-theorem invertible (hf : IsFermion f) : IsTensorInvertible f :=
-  ⟨f, hf.square, hf.square⟩
 
 theorem simple (hf : IsFermion f) : Simple f := by
   let := FusionCategory.simpleUnit (C := C) ℂ

@@ -11,6 +11,7 @@ public import CatLib.FusionCategory.Grading.TambaraYamagamiModularization
 public import CatLib.FusionCategory.Grading.TambaraYamagamiOrder
 public import CatLib.FusionCategory.Grading.TambaraYamagamiQuotient
 public import CatLib.FusionCategory.Grading.TambaraYamagamiParity
+public import CatLib.FusionCategory.Dimension.IntegralSimpleRibbon
 
 /-! # Faithful simple objects, orders and gradings of fusion categories
 
@@ -127,3 +128,28 @@ open HasGeneralizedTambaraYamagamiRules
 #check HasTambaraYamagamiRules.exceptional_sq
 #check HasTambaraYamagamiRules.integral_iff_square
 #check HasTambaraYamagamiRules.integral_iff_even_rank
+
+-- Natale 5.4–5.5 and 6.1–6.5 over an algebraically closed field of characteristic zero.
+#check CatLib.IsWeaklyIntegralFusion.ribbon_integral_simples
+#check CatLib.RibbonStructure.self_braiding_of_dimension_one
+#check CatLib.centralizes_of_twist_one_of_fixes_over
+#check CatLib.HasGeneralizedTambaraYamagamiRules.neutral_fermion_of_ribbon
+#check CatLib.HasGeneralizedTambaraYamagamiRules.exists_neutral_fermion_over
+#check CatLib.HasGeneralizedTambaraYamagamiRules.complement_of_neutral_fermion
+#check CatLib.HasGeneralizedTambaraYamagamiRules.exists_fermion_complement_over
+#check CatLib.HasGeneralizedTambaraYamagamiRules.exists_pointed_factor_over
+#check CatLib.HasGeneralizedTambaraYamagamiRules.ribbon_splitting_over
+#check CatLib.HasGeneralizedTambaraYamagamiRules.of_product_over
+#check CatLib.HasGeneralizedTambaraYamagamiRules.iff_pointed_ising_over
+#check CatLib.HasGeneralizedTambaraYamagamiRules.exists_order_two_over
+#check CatLib.FusionGrading.braidedIsing_of_four_nonpointed_over
+#check CatLib.FusionGrading.unit_in_square_of_four_nonpointed_over
+#check CatLib.FiniteGroupRepresentations.pointed_dual_over
+#check CatLib.HasTambaraYamagamiRules.near_integral_over
+#check CatLib.HasTambaraYamagamiRules.tannakian_center_over
+#check CatLib.HasTambaraYamagamiRules.transparent_of_ribbon
+#check CatLib.HasTambaraYamagamiRules.transparent_iff_self_braiding_over
+#check CatLib.HasTambaraYamagamiRules.center_dimension_of_transparency
+#check CatLib.HasTambaraYamagamiRules.modularization_of_transparency
+#check CatLib.HasTambaraYamagamiRules.nontrivial_self_braiding_over
+#check CatLib.HasTambaraYamagamiRules.exists_modularization_over
