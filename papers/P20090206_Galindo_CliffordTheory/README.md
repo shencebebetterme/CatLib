@@ -10,6 +10,12 @@ César Galindo · [arXiv:0902.1088v2](https://arxiv.org/abs/0902.1088v2) · [Lea
 
 [StrongProduct](../../CatLib/TensorCategory/Grading/Clifford/StrongProduct.lean) proves Theorem 3.8(1) directly from Definition 1.3. On a summand of degree $gx$, extend a balanced functor $B$ by $m ↦ B(U_g,V_g ⊙ m)$. The [comparison](../../CatLib/TensorCategory/Module/FreeBalanced/SplitProduct.lean) uses balancing to move $V_g$ across and cancels $U_g ⊗ V_g$. The [two-sided specialization](../../CatLib/TensorCategory/Grading/Clifford/Product.lean) also identifies free generators. The canonical action realizes the balanced product for every transitive grading set, with no finiteness restriction on the group. Its universal property covers bilinear functors and their balanced transformations into any linear category with finite direct sums.
 
+### Theorem 1.5
+
+* [TranslateProduct](../../CatLib/TensorCategory/Grading/Clifford/TranslateProduct.lean) proves Proposition 4.2 for the actual translate using both bilinear and right exact balanced functors. The left constraints are those of the ambient action. [Transport](../../CatLib/TensorCategory/Grading/Clifford/Transport.lean) proves Corollary 4.3 by changing the second input of the relative product along a module equivalence.
+* [Classes](../../CatLib/TensorCategory/Grading/Clifford/Classes.lean) constructs the action on the quotient by neutral module equivalence and proves transitivity. The subgroup $H$ fixes the equivalence class. The summand at this class is exactly the sum of translates by $H$.
+* [Theorem](../../CatLib/TensorCategory/Grading/Clifford/Theorem.lean) identifies $C_H$ by vanishing of all projectors outside $H$, proves simplicity of the summand and realizes induction by the original action. The proof uses additive linear actions, right exact in both variables and preserving monomorphisms in the module variable. The field is arbitrary. Neither rigidity nor a bound on the grading group is required.
+
 ## Theorem 1.5 for fusion categories
 
 Let $C$ be a fusion category over an algebraically closed field, graded faithfully by $G$. Let $M$ be a nonzero indecomposable finite semisimple linear module category. Fix a simple object $i$ in $M$ and let $N$ be the component it generates under $C_1$.

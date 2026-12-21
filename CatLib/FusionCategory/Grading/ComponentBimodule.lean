@@ -6,6 +6,7 @@ Created: 2026-12-11 00:34:47 +08:00
 module
 
 public import CatLib.FusionCategory.GradedComponents
+public import CatLib.CategoryTheory.Abelian.RightExactRestriction
 public import CatLib.CategoryTheory.Semisimple.SupportedObjects
 public import CatLib.TensorCategory.Module.RestrictedTensor
 public import CatLib.FusionCategory.Morita.InvertibleClasses
@@ -26,20 +27,6 @@ namespace CatLib
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
-
-/-- A functor `F` into a full subcategory is right exact and linear whenever
-its composite with the inclusion is isomorphic to a right exact linear functor. -/
-theorem rightExactLinear_of_fullyFaithful (k : Type*) [Field k]
-    {M N V : Type*} [Category* M] [Category* N] [Category* V]
-    [Abelian M] [Abelian N] [Abelian V] [Linear k M] [Linear k N] [Linear k V]
-    (U : N ⥤ V) [U.Full] [U.Faithful] [U.Linear k] (F : M ⥤ N)
-    (G : M ⥤ V) [PreservesFiniteColimits G] [G.Linear k] (e : G ≅ F ⋙ U) :
-    rightExactLinear k M N F := by
-  let : PreservesFiniteColimits (F ⋙ U) := preservesFiniteColimits_of_natIso e
-  let : (F ⋙ U).Linear k := Functor.linear_of_iso k e
-  refine ⟨preservesFiniteColimits_of_reflects_of_preserves F U, ⟨fun f r => ?_⟩⟩
-  apply U.map_injective
-  exact ((F ⋙ U).map_smul r f).trans (U.map_smul r _).symm
 
 /-- Splitting the coevaluation of a nonzero object `m` gives, for every
 `X`, a retract `X ↪ m ⊗ (mᘁ ⊗ X) ↠ X`. -/

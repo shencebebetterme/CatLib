@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Grading.CliffordComparison
 public import CatLib.TensorCategory.Grading.Clifford.UnitFactor
 public import CatLib.TensorCategory.Grading.Clifford.Product
 public import CatLib.TensorCategory.Grading.Clifford.StrongProduct
+public import CatLib.TensorCategory.Grading.Clifford.Theorem
 
 /-! # Clifford theory for tensor categories
 
@@ -89,3 +90,20 @@ open CatLib CatLib.FusionGrading
 #check TensorGrading.GradedModule.slices
 #check TensorGrading.Strong.splitting
 #check TensorGrading.Strong.product
+
+-- Proposition 4.2, Corollary 4.3 and Theorem 1.5 over arbitrary fields.
+#check BalancedBifunctor.Splitting.linear_universal
+#check BalancedBifunctor.Splitting.rex_universal
+#check TensorGrading.Strong.translate_product
+#check TensorGrading.Strong.relativeProduct
+#check TensorGrading.Strong.slices
+#check TensorGrading.Strong.compare
+#check TensorGrading.point_eq
+#check TensorGrading.Strong.classAction
+#check TensorGrading.Strong.on_point
+#check TensorGrading.Strong.class_transitive
+#check TensorGrading.Strong.stabilizer_iff
+#check TensorGrading.sector_iff
+#check TensorGrading.Strong.base_class
+#check TensorGrading.Strong.base_simple
+#check TensorGrading.Strong.clifford
