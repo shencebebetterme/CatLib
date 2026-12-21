@@ -19,6 +19,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Monoidal
 import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Recovery
 import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Preservation
 import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.MonoidalComparison
+import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.RoundTrip
 
 /-! # Hopf monads on monoidal categories
 
@@ -299,3 +300,33 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms Bimonad.Induced.left_of_middle
 #print axioms Bimonad.Induced.right_of_middle
 #print axioms Bimonad.Induced.preHopf_comparison
+
+-- Lemmas 6.15–6.16 and the three correspondences in Theorem 6.14.
+#print axioms Bimonad.Induced.UnitLimit
+#print axioms Bimonad.Induced.unit_limit
+#print axioms Bimonad.Induced.middle_limit
+#print axioms Bimonad.Induced.middle_of_fusion
+#print axioms Bimonad.PreservesReflexive.algebras
+#print axioms Bimonad.PreservesReflexive.forget
+#print axioms Bimonad.Exactness.Base
+#print axioms Bimonad.Exactness.A
+#print axioms Bimonad.Exactness.B
+#print axioms Bimonad.Exactness.Central
+#print axioms Bimonad.Exactness.beck
+#print axioms Bimonad.Exactness.toMonad
+#print axioms Bimonad.Exactness.algebra_base
+#print axioms Bimonad.Exactness.free
+#print axioms Bimonad.Exactness.comodule_base
+#print axioms Bimonad.Exactness.cofree
+#print axioms Bimonad.Exactness.toCentral
+#print axioms Bimonad.Exactness.middle
+#print axioms Bimonad.Exactness.stable
+#print axioms Bimonad.Exactness.reconstruction
+#print axioms Bimonad.Exactness.chosen
+#print axioms Bimonad.Exactness.split_iso
+#print axioms Bimonad.Exactness.monoidal
+#print axioms Bimonad.Exactness.cofreeIso
+#print axioms Bimonad.Exactness.compare_unit
+#print axioms Bimonad.Exactness.compare_counit
+#print axioms Bimonad.Exactness.cofree_monoidal
+#print axioms Bimonad.Exactness.free_round_trip
