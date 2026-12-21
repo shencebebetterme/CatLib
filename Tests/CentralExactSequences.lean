@@ -8,6 +8,7 @@ module
 import CatLib.TensorCategory.ExactSequence.Centrality.Prime
 import CatLib.TensorCategory.ExactSequence.Centrality.Scheme.Multiplication
 import CatLib.TensorCategory.ExactSequence.Centrality.Scheme.Coproduct
+import CatLib.TensorCategory.SchemeAction.Criterion
 
 /-! # Central Exact Sequences of Tensor Categories, Equivariantization and Applications
 
@@ -87,3 +88,27 @@ open CatLib
 #print axioms TensorExactSequence.entry_counit
 #print axioms TensorExactSequence.induced_comul
 #print axioms TensorExactSequence.induced_counit
+
+-- Theorem 3.5 in the regular-object presentation over arbitrary fields.
+#print axioms SchemeAction.left
+#print axioms SchemeAction.right
+#print axioms SchemeAction.convolution
+#print axioms SchemeAction.mul_resolution
+#print axioms SchemeAction.Functions
+#print axioms SchemeAction.Functions.cocommutative
+#print axioms SchemeAction.coregular
+#print axioms SchemeAction.Functions.coinduced
+#print axioms SchemeAction.Functions.unitFiber
+#print axioms SchemeAction.Functions.diagonal
+#print axioms SchemeAction.Family
+#print axioms SchemeAction.Family.cocommutative
+#print axioms SchemeAction.limits
+#print axioms SchemeAction.Over
+#print axioms SchemeAction.construct
+#print axioms SchemeAction.push_cocommutative
+#print axioms SchemeAction.Over.exact
+#print axioms SchemeAction.RegularEquivariantization
+#print axioms SchemeAction.criterion
+#print axioms SchemeAction.central_perfect
+#print axioms TensorExactSequence.regularFunctions
+#print axioms TensorExactSequence.regular_trace
