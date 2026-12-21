@@ -6,7 +6,7 @@ Created: 2026-12-18 06:00:19 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.CrossedFrame
-public import CatLib.FusionCategory.Grading.HomogeneousEnvelope
+public import CatLib.TensorCategory.Grading.Crossed.Homogeneous
 public import CatLib.CategoryTheory.Monoidal.TensorRepresentatives
 
 /-! # Reconstructing a crossed product in tensor coordinates
@@ -17,15 +17,15 @@ give the associator and its pentagon by fully faithful transport.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FusionGrading
+namespace CatLib.LinearGrading
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 universe u
-variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [Category.{u} C] [FusionCategory k C]
-    [Fintype (SimpleClass C)] {G : Type u} [Group G] (γ : FusionGrading k C G)
+variable {k : Type u} [Field k] {C : Type (u+1)} [Category.{u} C] [Abelian C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+    {G : Type u} [Group G] (γ : LinearGrading k C G)
 attribute [local instance] Abelian.hasFiniteBiproducts
-attribute [local instance] neutralFusionCategory
 set_option maxHeartbeats 1200000
 local notation "D" => γ.Component 1
 variable {γ}
@@ -38,21 +38,21 @@ abbrev Coordinates := InducedCategory C P.value
 
 abbrev eval : P.Coordinates ⥤ C := inducedFunctor P.value
 
-theorem support (X : P.Coordinates) : γ.component k C X.1 (P.eval.obj X) := by
-  change γ.component k C X.1 (X.2.obj ⊗ (P.line X.1).obj)
+theorem support (X : P.Coordinates) : γ.component X.1 (P.eval.obj X) := by
+  change γ.component X.1 (X.2.obj ⊗ (P.line X.1).obj)
   simpa only [one_mul] using γ.tensor_support X.2.property (P.line X.1).property
 
 def coordinate {g : G} (X : γ.Component g) : P.Coordinates :=
   (g,(P.chart g).toFunctor.asEquivalence.inverse.obj X)
 
 def evaluationIso {g : G} (X : γ.Component g) : P.eval.obj (P.coordinate X) ≅ X.obj :=
-  (γ.component k C g).ι.mapIso ((P.chart g).toFunctor.asEquivalence.counitIso.app X)
+  (γ.component g).ι.mapIso ((P.chart g).toFunctor.asEquivalence.counitIso.app X)
 
 def lifts : TensorRepresentatives P.eval where
   tensor X Y := (X.1 * Y.1, P.product X.1 Y.1 X.2 Y.2)
-  unit := P.coordinate (g := 1) ⟨𝟙_ C,(γ.component k C 1).prop_unit⟩
+  unit := P.coordinate (g := 1) ⟨𝟙_ C,(γ.component 1).prop_unit⟩
   tensorIso X Y := (P.tensorIso X.1 Y.1 X.2 Y.2).symm
-  unitIso := (P.evaluationIso (g := 1) ⟨𝟙_ C,(γ.component k C 1).prop_unit⟩).symm
+  unitIso := (P.evaluationIso (g := 1) ⟨𝟙_ C,(γ.component 1).prop_unit⟩).symm
 
 instance : MonoidalCategory P.Coordinates := P.lifts.monoidal
 instance : P.eval.Monoidal := P.lifts.functorMonoidal
@@ -83,14 +83,13 @@ def generators : TensorGenerators k P.Coordinates C where
   functor := P.eval
   ff := fullyFaithfulInducedFunctor _
   generate X := by
-    obtain ⟨n,V,⟨e⟩⟩ := exists_rep_decomposition k X
-    let Z (i : Fin n) : γ.Component (γ.degree (V i)) :=
-      ⟨(V i).rep,(γ.component_simple_rep _ _).mpr rfl⟩
+    obtain ⟨n,V,⟨e⟩⟩ := γ.homogeneousGenerators.generate X
+    let Z (i : Fin n) : γ.Component (V i).degree := ⟨(V i).obj,(V i).member⟩
     exact ⟨n,fun i => P.coordinate (Z i),
-      ⟨biproduct.mapIso (fun i => P.evaluationIso (Z i)) ≪≫ e.symm⟩⟩
+      ⟨biproduct.mapIso (fun i => P.evaluationIso (Z i)) ≪≫ e⟩⟩
 
 /-- Evaluation of finite families of pairs is a linear tensor equivalence. -/
 abbrev reconstruction : Mat_ P.Coordinates ≌ C := P.generators.envelope
 
 end Frame
-end CatLib.FusionGrading
+end CatLib.LinearGrading

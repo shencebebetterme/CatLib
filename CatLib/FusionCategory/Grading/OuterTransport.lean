@@ -7,27 +7,27 @@ module
 
 public import CatLib.FusionCategory.Grading.CrossedComparisons
 public import CatLib.CategoryTheory.Monoidal.FactorPentagon
-public import CatLib.FusionCategory.Grading.CentralTrees
+public import CatLib.TensorCategory.Grading.Crossed.Homogeneous
 
 /-! # The tensorator, pseudonatural comparison and modification in line coordinates -/
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FusionGrading
+namespace CatLib.LinearGrading
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 universe u
-variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [Category.{u} C] [FusionCategory k C]
-    [Fintype (SimpleClass C)] {G : Type u} [Group G] (γ : FusionGrading k C G)
+variable {k : Type u} [Field k] {C : Type (u+1)} [Category.{u} C] [Abelian C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+    {G : Type u} [Group G] (γ : LinearGrading k C G)
 attribute [local instance] Abelian.hasFiniteBiproducts
-attribute [local instance] neutralFusionCategory
 set_option maxHeartbeats 1200000
 local notation "D" => γ.Component 1
 variable {γ}
 namespace Frame
 variable (P : γ.Frame)
 local notation "J" => γ.homogeneousInclusion
-local notation "I" => ObjectProperty.ι (γ.component k C 1)
+local notation "I" => ObjectProperty.ι (γ.component 1)
 
 open Category FactorTrees
 set_option backward.defeqAttrib.useBackward true
@@ -36,7 +36,7 @@ set_option backward.isDefEq.respectTransparency false
 theorem cancelLine_hom (g : G) {V W : D} (e : V.obj ⊗ P.X g ≅ W.obj ⊗ P.X g) :
     (P.cancelLine g e).hom.hom ▷ P.X g = e.hom :=
   congrArg InducedCategory.Hom.hom
-    ((P.chart g).toFunctor.map_preimage ((γ.component k C g).homMk e.hom))
+    ((P.chart g).toFunctor.map_preimage ((γ.component g).homMk e.hom))
 
 /-- Oplax orientation, determined by the chosen intertwiner of the line. -/
 def psi (g : G) (V W : D) :
@@ -76,4 +76,4 @@ theorem omega_spec (g h l : G) :
 
 end Frame
 
-end CatLib.FusionGrading
+end CatLib.LinearGrading

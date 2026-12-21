@@ -11,21 +11,21 @@ public import CatLib.FusionCategory.Grading.CentralBlockSwap
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FusionGrading
+namespace CatLib.LinearGrading
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 universe u
-variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [Category.{u} C] [FusionCategory k C]
-    [Fintype (SimpleClass C)] {G : Type u} [Group G] (γ : FusionGrading k C G)
+variable {k : Type u} [Field k] {C : Type (u+1)} [Category.{u} C] [Abelian C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+    {G : Type u} [Group G] (γ : LinearGrading k C G)
 attribute [local instance] Abelian.hasFiniteBiproducts
-attribute [local instance] neutralFusionCategory
 set_option maxHeartbeats 1200000
 local notation "D" => γ.Component 1
 variable {γ}
 namespace Frame
 variable (P : γ.Frame)
 local notation "J" => γ.homogeneousInclusion
-local notation "I" => ObjectProperty.ι (γ.component k C 1)
+local notation "I" => ObjectProperty.ι (γ.component 1)
 
 variable (r : P.Central)
 
@@ -58,7 +58,7 @@ variable (b : BraidedCategory C)
 theorem decodeCenter_left : CenterTables.LeftHexagon P r (P.decodeCenter r b) := by
   intro g h l m n o a p q q' w w' e e' f d
   let := (P.inv a).isEquivalence_tensorRight
-  apply (γ.component k C 1).hom_ext
+  apply (γ.component 1).hom_ext
   exact descend (P.leftTree p e) (P.rightTree r q f) (P.rightTree r q' f)
     (P.leftTree w d) (P.leftTree w' d) (P.rightTree r p e')
     (braiding_tensor_left_hom (P.X g) (P.X h) (P.X l))
@@ -69,7 +69,7 @@ theorem decodeCenter_left : CenterTables.LeftHexagon P r (P.decodeCenter r b) :=
 theorem decodeCenter_right : CenterTables.RightHexagon P r (P.decodeCenter r b) := by
   intro g h l m n o a p p' q w w' e f f' d
   let := (P.inv a).isEquivalence_tensorRight
-  apply (γ.component k C 1).hom_ext
+  apply (γ.component 1).hom_ext
   exact descend (P.rightTree r q f) (P.leftTree p e) (P.leftTree p' e)
     (P.rightTree r w d) (P.rightTree r w' d) (P.leftTree q f')
     (braiding_tensor_right_hom (P.X g) (P.X h) (P.X l))
@@ -86,4 +86,4 @@ theorem CenterTables.Coherent.hexagons {c : BraidedCategory (D)} {s : P.CenterTa
 
 end Frame
 
-end CatLib.FusionGrading
+end CatLib.LinearGrading

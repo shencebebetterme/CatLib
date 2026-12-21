@@ -13,32 +13,42 @@ public import CatLib.TwoCategory.TwoVect.Module.Induced
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FusionGrading
-open CategoryTheory
+namespace CatLib.LinearGrading
+open CategoryTheory MonoidalCategory Limits
 set_option maxHeartbeats 1400000
 universe u
-variable (k G : Type u) [Field k] [IsAlgClosed k] [Group G] [Finite G]
+variable (k G : Type u) [Field k] [Group G]
 set_option backward.isDefEq.respectTransparency false
 
 open TwoCategory
-attribute [local instance] neutralFusionCategory
 
-/-- A fusion category with a linear coherent outer action. -/
+/-- An abelian tensor category with a linear coherent outer action. -/
 structure OuterSystem where
   base : Type (u+1)
   [cat : Category.{u} base]
-  [fusion : FusionCategory k base]
+  [ab : Abelian base]
+  [linear : Linear k base]
+  [mon : MonoidalCategory base]
+  [add : MonoidalPreadditive base]
+  [bilinear : MonoidalLinear k base]
+  axioms : TensorAxioms k base
   action : CrossedSystem.LinearData k G base
 
 namespace OuterSystem
-attribute [instance] cat fusion
+attribute [instance] cat ab linear mon add bilinear
 variable {k G}
 
 /-- Realization by adjoining sums of homogeneous pairs. -/
 def realize (P : OuterSystem k G) : CrossedCategory k G where
-  carrier := P.action.homogeneous.Total
-  grading := P.action.homogeneous.grading
-  strong := P.action.strong
+  carrier := Mat_ P.action.Part
+  grading := P.action.linearGrading
+  strong := P.action.crossed
+  axioms := by
+    let (X : P.base) : PreservesFiniteLimits (tensorLeft X) := (P.axioms.left X).1
+    let (X : P.base) : PreservesFiniteColimits (tensorLeft X) := (P.axioms.left X).2
+    let (X : P.base) : PreservesFiniteLimits (tensorRight X) := (P.axioms.right X).1
+    let (X : P.base) : PreservesFiniteColimits (tensorRight X) := (P.axioms.right X).2
+    exact ⟨P.action.scalars P.axioms.scalars,P.action.exact_left,P.action.exact_right⟩
 
 /-- The presentation with graded functors on the completed crossed products.
 The hom groupoids can equivalently be evaluated on pairs. -/
@@ -47,6 +57,7 @@ instance : Bicategory (OuterSystem k G) :=
 
 def extract (C : CrossedCategory k G) : OuterSystem k G where
   base := C.grading.Component 1
+  axioms := C.grading.neutral_axioms C.axioms
   action := C.strong.frame.reduced
 
 def counit (C : CrossedCategory k G) : Bicategory.Equivalence (realize (extract C)) C :=
@@ -77,4 +88,4 @@ def fromExtracted (X Y : CrossedCategory k G) :
 
 end OuterSystem
 
-end CatLib.FusionGrading
+end CatLib.LinearGrading

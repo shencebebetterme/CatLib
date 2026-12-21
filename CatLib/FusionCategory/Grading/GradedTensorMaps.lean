@@ -5,7 +5,7 @@ Created: 2026-12-18 05:56:47 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Grading.HomogeneousEnvelope
+public import CatLib.TensorCategory.Grading.Crossed.Homogeneous
 public import CatLib.CategoryTheory.Linear.GeneratorComparison
 
 /-! # Local equivalences for graded tensor functors
@@ -17,17 +17,18 @@ The functors themselves need not be equivalences.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FusionGrading
+namespace CatLib.LinearGrading
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 universe u
-variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [Category.{u} C] [FusionCategory k C]
-    [Fintype (SimpleClass C)] {G : Type u} [Group G]
-    {B : Type (u+1)} [Category.{u} B] [FusionCategory k B] [Fintype (SimpleClass B)]
-    (γ : FusionGrading k C G) (δ : FusionGrading k B G)
+variable {k : Type u} [Field k] {C : Type (u+1)} [Category.{u} C] [Abelian C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+    {G : Type u} [Group G]
+    {B : Type (u+1)} [Category.{u} B] [Abelian B] [Linear k B]
+    [MonoidalCategory B] [MonoidalPreadditive B] [MonoidalLinear k B]
+    (γ : LinearGrading k C G) (δ : LinearGrading k B G)
 attribute [local instance] Abelian.hasFiniteBiproducts
-attribute [local instance] neutralFusionCategory
 set_option maxHeartbeats 1200000
 local notation "D" => γ.Component 1
 
@@ -67,7 +68,7 @@ instance : Groupoid (TensorMap k A B p) where
 end
 
 abbrev GradedMaps := TensorMap k C B fun X Y =>
-  ∀ g, γ.component k C g X → δ.component k B g Y
+  ∀ g, γ.component g X → δ.component g Y
 
 variable {A : Type (u+1)} [Category.{u} A] [Preadditive A] [Linear k A]
     [MonoidalCategory A] [MonoidalPreadditive A]
@@ -77,7 +78,7 @@ structure Presentation (A : Type (u+1)) [Category.{u} A] [Preadditive A] [Linear
     [MonoidalCategory A] where
   generators : TensorGenerators k A C
   degree : A → G
-  member (X : A) : γ.component k C (degree X) (generators.functor.obj X)
+  member (X : A) : γ.component (degree X) (generators.functor.obj X)
   cover {g : G} (X : γ.Component g) :
     ∃ Y, degree Y = g ∧ Nonempty (generators.functor.obj Y ≅ X.obj)
 
@@ -91,7 +92,7 @@ variable {γ}
 namespace Presentation
 variable (J : γ.Presentation A)
 
-abbrev Maps := TensorMap k A B fun X Y => δ.component k B (J.degree X) Y
+abbrev Maps := TensorMap k A B fun X Y => δ.component (J.degree X) Y
 
 def restrictMaps : γ.GradedMaps δ ⥤ J.Maps δ where
   obj F := { functor := J.generators.functor ⋙ F.functor
@@ -107,7 +108,7 @@ def extendMap (F : J.Maps δ) : γ.GradedMaps δ where
   functor := J.generators.extend F.functor
   preserves X g hx := by
     obtain ⟨Y,rfl,⟨e⟩⟩ := J.cover ⟨X,hx⟩
-    exact (δ.component k B _).prop_of_iso
+    exact (δ.component _).prop_of_iso
       (((J.generators.restrictExtend F.functor).app Y).symm ≪≫
         (J.generators.extend F.functor).mapIso e) (F.preserves Y)
 
@@ -140,4 +141,4 @@ def gradedMapEquivalence : γ.GradedMaps δ ≌ J.Maps δ :=
   (J.restrictMaps δ).asEquivalence
 
 end Presentation
-end CatLib.FusionGrading
+end CatLib.LinearGrading

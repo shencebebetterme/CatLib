@@ -16,28 +16,28 @@ strictification.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FusionGrading
+namespace CatLib.LinearGrading
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 universe u
-variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [Category.{u} C] [FusionCategory k C]
-    [Fintype (SimpleClass C)] {G : Type u} [Group G] (γ : FusionGrading k C G)
+variable {k : Type u} [Field k] {C : Type (u+1)} [Category.{u} C] [Abelian C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+    {G : Type u} [Group G] (γ : LinearGrading k C G)
 attribute [local instance] Abelian.hasFiniteBiproducts
-attribute [local instance] neutralFusionCategory
 set_option maxHeartbeats 1200000
 local notation "D" => γ.Component 1
 variable {γ}
 namespace Frame
 variable (P : γ.Frame)
 local notation "J" => γ.homogeneousInclusion
-local notation "I" => ObjectProperty.ι (γ.component k C 1)
+local notation "I" => ObjectProperty.ι (γ.component 1)
 
 variable [IsMulCommutative G] (r : P.Central)
 
 /-- Extract the two natural automorphisms and the interchange of factors. -/
 def decode (b : BraidedCategory C) : P.Tables where
-  lower := P.theta r (@central _ _ _ _ _ _ _ _ _ _ P (reverseBraiding C))
+  lower := P.theta r (letI := reverseBraiding C; P.central)
   upper := P.theta r P.central
   exchange g h := (P.exchangeIso g h).symm
     (@BraidedCategory.braiding _ _ _ (γ.homogeneousBraiding b)
@@ -49,7 +49,7 @@ theorem decode_spec (b : BraidedCategory C) :
   · funext V g
     apply Iso.ext
     apply (J).map_injective
-    let e := P.theta_spec r (@central _ _ _ _ _ _ _ _ _ _ P (reverseBraiding C)) g V
+    let e := P.theta_spec r (letI := reverseBraiding C; P.central) g V
     let f := γ.homogeneousBraiding_apply b (P.factors.first V) (P.factors.second g)
     exact (congrArg Iso.inv e).trans (congrArg Iso.hom f).symm
   · funext g V
@@ -86,4 +86,4 @@ def centralClassification (c : BraidedCategory (D)) :
       ((P.braidingClassification c).apply_symm_apply ⟨P.encode r t.val,t.property⟩)
 
 end Frame
-end CatLib.FusionGrading
+end CatLib.LinearGrading

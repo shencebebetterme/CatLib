@@ -5,7 +5,8 @@ Created: 2026-12-18 05:44:37 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Grading.RegularComponent
+public import CatLib.TensorCategory.Grading.Crossed.Components
+public import CatLib.CategoryTheory.Monoidal.Duality.BiproductDuality
 public import CatLib.TensorCategory.Module.RegularTranslation
 
 /-! # Crossed product coordinates for a strong grading
@@ -16,13 +17,13 @@ associators of the original category throughout.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FusionGrading
+namespace CatLib.LinearGrading
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
-variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
-    [Fintype (SimpleClass C)] {G : Type*} [Group G] (γ : FusionGrading k C G)
-attribute [local instance] neutralFusionCategory
+variable {k : Type*} [Field k] {C : Type*} [Category* C] [Abelian C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+    {G : Type*} [Group G] (γ : LinearGrading k C G)
 set_option maxHeartbeats 1200000
 local notation "D" => γ.Component 1
 
@@ -31,17 +32,17 @@ theorem leftTranslation_equivalence {g : G} (X : γ.Component g) (h : IsTensorIn
   let := h.isEquivalence_tensorLeft
   refine { full := ⟨?_⟩, faithful := ⟨?_⟩, essSurj := ⟨?_⟩ }
   · intro m p f f' eq
-    exact (γ.component k C 1).hom_ext ((tensorLeft X.obj).map_injective
+    exact (γ.component 1).hom_ext ((tensorLeft X.obj).map_injective
       (show (tensorLeft X.obj).map f.hom = (tensorLeft X.obj).map f'.hom from
-        congrArg (γ.component k C g).ι.map eq))
+        congrArg (γ.component g).ι.map eq))
   · intro m p f
     let a := (tensorLeft X.obj).preimage (X := m.obj) (Y := p.obj) f.hom
-    exact ⟨(γ.component k C 1).homMk a,
-      (γ.component k C g).hom_ext ((tensorLeft X.obj).map_preimage f.hom)⟩
+    exact ⟨(γ.component 1).homMk a,
+      (γ.component g).hom_ext ((tensorLeft X.obj).map_preimage f.hom)⟩
   · intro Z
     obtain ⟨V,⟨e⟩⟩ := γ.factor_of_invertible (h := 1) X.property h
       (Z := Z.obj) (by rw [mul_one]; exact Z.property)
-    exact ⟨V,⟨(γ.component k C g).isoMk e.symm⟩⟩
+    exact ⟨V,⟨(γ.component g).isoMk e.symm⟩⟩
 
 structure Frame where
   line : ∀ g : G, γ.Component g
@@ -64,12 +65,13 @@ def chart (g : G) := γ.regularComponent (P.line g) (P.inv g)
 abbrev twist (g : G) := (P.chart g).regularTwist
 
 instance (g : G) : (P.twist g).IsEquivalence := by
-  let := γ.leftTranslation_equivalence _ (γ.unit_image_invertible (P.chart g))
+  let := γ.leftTranslation_equivalence ((P.chart g).toFunctor.obj (𝟙_ (D)))
+    ((P.inv g).of_iso (λ_ (P.X g)).symm)
   exact (P.chart g).regularTwist_isEquivalence
 
 /-- The natural commutation isomorphism defining the outer action. -/
 def move (g : G) (V : D) : ((P.twist g).obj V).obj ⊗ P.X g ≅ P.X g ⊗ V.obj :=
-  (γ.component k C g).ι.mapIso ((P.chart g).regularTwistIso.app V) ≪≫
+  (γ.component g).ι.mapIso ((P.chart g).regularTwistIso.app V) ≪≫
     whiskerRightIso (λ_ (P.X g)) V.obj
 
 @[reassoc] theorem move_natural (g : G) {V W : D} (f : V ⟶ W) :
@@ -82,26 +84,38 @@ def move (g : G) (V : D) : ((P.twist g).obj V).obj ⊗ P.X g ≅ P.X g ⊗ V.obj
     (((P.chart g).regularTwistIso.hom.app V).hom ≫ (λ_ (P.X g)).hom ▷ V.obj) ≫ _
   rw [← Category.assoc, e, Category.assoc, Category.assoc, whisker_exchange]
 
+/-- Only the chosen lines need inverses. -/
+def back (g : G) : C := (P.inv g).choose
+
+@[instance_reducible] def linePairing (g : G) : ExactPairing (P.X g) (P.back g) :=
+  exactPairingOfTensorInverse (P.inv g).choose_spec.1.some.symm (P.inv g).choose_spec.2.some
+
+def evalLine (g : G) : P.back g ⊗ P.X g ≅ 𝟙_ C := by
+  let := P.linePairing g
+  let := ((P.inv g).pairing_isIso (P.back g)).1
+  exact asIso (ε_ (P.X g) (P.back g))
+
+theorem back_inv (g : G) : IsTensorInvertible (P.back g) :=
+  ⟨P.X g,(P.inv g).choose_spec.2,(P.inv g).choose_spec.1⟩
+
+def coefficient (g : G) (Y : γ.Component g) : D :=
+  ⟨Y.obj ⊗ P.back g,by
+    have a := TensorGrading.inverse_grade (γ := γ.grading) (P.line g).property (P.inv g)
+      (Y := P.back g) (P.inv g).choose_spec.1.some
+    simpa only [mul_inv_cancel] using γ.tensor_support Y.property a⟩
+
+def cancel (g : G) (Y : γ.Component g) : (P.coefficient g Y).obj ⊗ P.X g ≅ Y.obj :=
+  α_ _ _ _ ≪≫ whiskerLeftIso _ (P.evalLine g) ≪≫ ρ_ _
+
 /-- The factor set takes values in the neutral component. -/
 def factor (g h : G) : D :=
-  ⟨(P.X g ⊗ P.X h) ⊗ (P.X (g*h))ᘁ,
-    γ.neutral_tensor_rightDual ⟨_,γ.tensor_support (P.line g).property (P.line h).property⟩
-      (P.line (g*h))⟩
+  P.coefficient (g*h) ⟨_,γ.tensor_support (P.line g).property (P.line h).property⟩
 
-theorem factor_invertible (g h : G) : IsTensorInvertible (P.factor g h) := by
-  let U := P.factor g h
-  have a : IsTensorInvertible U.obj :=
-    ((P.inv g).tensor (P.inv h)).tensor ((P.inv (g*h)).dual _)
-  let V : D := ⟨U.objᘁ, by simpa using γ.rightDual_support U.property⟩
-  let := (a.pairing_isIso (U.objᘁ : C)).2
-  exact FiniteTensorCategory.invertible_of_rightInverse k (Y := V)
-    ((γ.component k C 1).isoMk (asIso (η_ U.obj (U.objᘁ : C))).symm)
+theorem factor_invertible (g h : G) : IsTensorInvertible (P.factor g h) :=
+  γ.neutral_invertible _ (((P.inv g).tensor (P.inv h)).tensor (P.back_inv (g*h)))
 
-def factorIso (g h : G) : (P.factor g h).obj ⊗ P.X (g*h) ≅ P.X g ⊗ P.X h := by
-  let Z := P.X (g*h)
-  let := ((P.inv (g*h)).pairing_isIso (Zᘁ : C)).1
-  exact (α_ _ (Zᘁ : C) Z) ≪≫
-    (Iso.refl _ ⊗ᵢ asIso (ε_ Z (Zᘁ : C))) ≪≫ ρ_ _
+def factorIso (g h : G) : (P.factor g h).obj ⊗ P.X (g*h) ≅ P.X g ⊗ P.X h :=
+  P.cancel (g*h) ⟨_,γ.tensor_support (P.line g).property (P.line h).property⟩
 
 def product (g h : G) (V W : D) : D := (V ⊗ (P.twist g).obj W) ⊗ P.factor g h
 
@@ -134,4 +148,4 @@ theorem tensorIso_natural (g h : G) {V V' W W' : D} (f : V ⟶ V') (u : W ⟶ W'
     Category.id_comp, m]
 
 end Frame
-end CatLib.FusionGrading
+end CatLib.LinearGrading

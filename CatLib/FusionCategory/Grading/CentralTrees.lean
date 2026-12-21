@@ -7,26 +7,27 @@ module
 
 public import CatLib.CategoryTheory.Monoidal.FactorTrees
 public import CatLib.FusionCategory.Grading.CentralFactors
+public import CatLib.FusionCategory.Grading.CrossedComparisons
 
 /-! # The two central factorizations of a product of three lines -/
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FusionGrading
+namespace CatLib.LinearGrading
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 universe u
-variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [Category.{u} C] [FusionCategory k C]
-    [Fintype (SimpleClass C)] {G : Type u} [Group G] (γ : FusionGrading k C G)
+variable {k : Type u} [Field k] {C : Type (u+1)} [Category.{u} C] [Abelian C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+    {G : Type u} [Group G] (γ : LinearGrading k C G)
 attribute [local instance] Abelian.hasFiniteBiproducts
-attribute [local instance] neutralFusionCategory
 set_option maxHeartbeats 1200000
 local notation "D" => γ.Component 1
 variable {γ}
 namespace Frame
 variable (P : γ.Frame)
 local notation "J" => γ.homogeneousInclusion
-local notation "I" => ObjectProperty.ι (γ.component k C 1)
+local notation "I" => ObjectProperty.ι (γ.component 1)
 
 variable (r : P.Central)
 
@@ -35,9 +36,6 @@ local notation "R" => RelativeCenter (I)
 local notation "U" => RelativeCenter.forget (I)
 variable {g h l m n a : G}
 set_option backward.isDefEq.respectTransparency false
-
-def pairAt (p : g*h = m) : (P.factor g h).obj ⊗ P.X m ≅ P.X g ⊗ P.X h :=
-  whiskerLeftIso _ (eqToIso (congrArg P.X p.symm)) ≪≫ P.factorIso g h
 
 def relativePair (p : g*h = m) :
     P.relativeFactor r g h ⊗ P.relativeLine r m ≅ P.relativeLine r g ⊗ P.relativeLine r h :=
@@ -85,4 +83,4 @@ theorem forget_right (q : h*l = n) (f : g*n = a) :
 
 end Frame
 
-end CatLib.FusionGrading
+end CatLib.LinearGrading

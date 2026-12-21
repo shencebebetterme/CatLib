@@ -11,13 +11,13 @@ public import CatLib.FusionCategory.Grading.CrossedFrame
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FusionGrading
+namespace CatLib.LinearGrading
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
-variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
-    [Fintype (SimpleClass C)] {G : Type*} [Group G] (γ : FusionGrading k C G)
-attribute [local instance] neutralFusionCategory
+variable {k : Type*} [Field k] {C : Type*} [Category* C] [Abelian C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+    {G : Type*} [Group G] (γ : LinearGrading k C G)
 set_option maxHeartbeats 1200000
 local notation "D" => γ.Component 1
 variable {γ}
@@ -25,7 +25,7 @@ namespace Frame
 variable (P : γ.Frame)
 
 def cancelLine (g : G) {V W : D} (e : V.obj ⊗ P.X g ≅ W.obj ⊗ P.X g) : V ≅ W :=
-  (P.chart g).toFunctor.preimageIso ((γ.component k C g).isoMk e)
+  (P.chart g).toFunctor.preimageIso ((γ.component g).isoMk e)
 
 /-- Compare the composite automorphism with the product automorphism,
 sliding the object through the two lines successively. -/
@@ -55,5 +55,8 @@ def omega (g h l : G) :
     whiskerLeftIso _ (P.factorIso (g*h) l).symm ≪≫ (α_ _ _ _).symm ≪≫
     whiskerLeftIso _ (eqToIso (congrArg P.X (mul_assoc g h l)))
 
+def pairAt {g h m : G} (p : g*h = m) : (P.factor g h).obj ⊗ P.X m ≅ P.X g ⊗ P.X h :=
+  whiskerLeftIso _ (eqToIso (congrArg P.X p.symm)) ≪≫ P.factorIso g h
+
 end Frame
-end CatLib.FusionGrading
+end CatLib.LinearGrading

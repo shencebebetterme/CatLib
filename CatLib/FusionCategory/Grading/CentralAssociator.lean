@@ -11,21 +11,21 @@ public import CatLib.FusionCategory.Grading.CentralTrees
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FusionGrading
+namespace CatLib.LinearGrading
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 universe u
-variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [Category.{u} C] [FusionCategory k C]
-    [Fintype (SimpleClass C)] {G : Type u} [Group G] (γ : FusionGrading k C G)
+variable {k : Type u} [Field k] {C : Type (u+1)} [Category.{u} C] [Abelian C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+    {G : Type u} [Group G] (γ : LinearGrading k C G)
 attribute [local instance] Abelian.hasFiniteBiproducts
-attribute [local instance] neutralFusionCategory
 set_option maxHeartbeats 1200000
 local notation "D" => γ.Component 1
 variable {γ}
 namespace Frame
 variable (P : γ.Frame)
 local notation "J" => γ.homogeneousInclusion
-local notation "I" => ObjectProperty.ι (γ.component k C 1)
+local notation "I" => ObjectProperty.ι (γ.component 1)
 
 variable (r : P.Central)
 
@@ -72,4 +72,4 @@ theorem centralOmega_inv :
 
 end Frame
 
-end CatLib.FusionGrading
+end CatLib.LinearGrading

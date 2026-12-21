@@ -6,7 +6,6 @@ Created: 2026-12-18 05:52:45 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.CrossedBraiding
-public import CatLib.FusionCategory.Grading.FaithfulSimple
 public import CatLib.CategoryTheory.Monoidal.RelativeDifference
 public import CatLib.TensorCategory.Extension.TensorAut
 public import Mathlib.CategoryTheory.HomCongr
@@ -15,26 +14,38 @@ public import Mathlib.CategoryTheory.HomCongr
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FusionGrading
+namespace CatLib.LinearGrading
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 universe u
-variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [Category.{u} C] [FusionCategory k C]
-    [Fintype (SimpleClass C)] {G : Type u} [Group G] (γ : FusionGrading k C G)
+variable {k : Type u} [Field k] {C : Type (u+1)} [Category.{u} C] [Abelian C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+    {G : Type u} [Group G] (γ : LinearGrading k C G)
 attribute [local instance] Abelian.hasFiniteBiproducts
-attribute [local instance] neutralFusionCategory
 set_option maxHeartbeats 1200000
 local notation "D" => γ.Component 1
 variable {γ}
 namespace Frame
 variable (P : γ.Frame)
 local notation "J" => γ.homogeneousInclusion
-local notation "I" => ObjectProperty.ι (γ.component k C 1)
+local notation "I" => ObjectProperty.ι (γ.component 1)
 
-theorem commutative [BraidedCategory C] (s : γ.IsStrong) : IsMulCommutative G :=
-  (fusionBasedRingData (C := C) k).faithfulGrading_isMulCommutative
-    (fusionBasedRingData_isFusion k).2 γ s.faithful (fusionClassBasis_comm k)
+theorem commutative [BraidedCategory C] (s : γ.IsStrong)
+    (scalars : Function.Bijective (algebraMap k (End (𝟙_ C)))) : IsMulCommutative G := by
+  apply isMulCommutative_iff.mpr
+  intro g h
+  obtain ⟨X,p,a⟩ := s.invertible g
+  obtain ⟨Y,q,b⟩ := s.invertible h
+  by_contra ne
+  have e := γ.hom_eq_zero_of_ne (γ.tensor_support p q) (γ.tensor_support q p) ne (β_ X Y).hom
+  have z := (IsZero.iff_id_eq_zero (X ⊗ Y)).mpr (by rw [← (β_ X Y).hom_inv_id,e,zero_comp])
+  obtain ⟨Z,⟨u⟩,_⟩ := a.tensor b
+  have t : IsZero (𝟙_ C) := ((tensorRight Z).map_isZero z).of_iso u.symm
+  apply one_ne_zero (α := k)
+  apply scalars.injective
+  rw [map_one,map_zero]
+  exact End.ext (t.eq_of_src _ _)
 
 /-- A choice of commutation with the neutral category for each generator. -/
 abbrev Central := ∀ g, RelativeHalfBraiding (I) (P.X g)
@@ -114,4 +125,4 @@ theorem encode_injective : Function.Injective (P.encode r) := by
     exact (P.exchangeIso g h).injective (congrArg (fun a : P.factors.Triple => a.exchange g h) e)
 
 end Frame
-end CatLib.FusionGrading
+end CatLib.LinearGrading

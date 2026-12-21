@@ -12,21 +12,21 @@ public import CatLib.FusionCategory.Grading.CentralTrees
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FusionGrading
+namespace CatLib.LinearGrading
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 universe u
-variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [Category.{u} C] [FusionCategory k C]
-    [Fintype (SimpleClass C)] {G : Type u} [Group G] (γ : FusionGrading k C G)
+variable {k : Type u} [Field k] {C : Type (u+1)} [Category.{u} C] [Abelian C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+    {G : Type u} [Group G] (γ : LinearGrading k C G)
 attribute [local instance] Abelian.hasFiniteBiproducts
-attribute [local instance] neutralFusionCategory
 set_option maxHeartbeats 1200000
 local notation "D" => γ.Component 1
 variable {γ}
 namespace Frame
 variable (P : γ.Frame)
 local notation "J" => γ.homogeneousInclusion
-local notation "I" => ObjectProperty.ι (γ.component k C 1)
+local notation "I" => ObjectProperty.ι (γ.component 1)
 
 open RelativeHalfBraiding CrossingSquare
 local notation "H" => γ.Homogeneous
@@ -60,12 +60,12 @@ theorem pair_natural (V W : D) (g h : G) (f : V.obj ⊗ P.X g ⟶ W.obj ⊗ P.X 
     let b := (tensorRight (P.X g)).preimage (X := V.obj) (Y := W.obj) f
     have a : b ▷ P.X g = f := (tensorRight (P.X g)).map_preimage f
     have n : CrossingSquare (s.neutral.β V) (s.neutral.β W) b :=
-      s.neutral.naturality ((γ.component k C 1).homMk b)
+      s.neutral.naturality ((γ.component 1).homMk b)
     have d := n.tensor (CrossingSquare.refl (s.line g))
     rw [tensorHom_id,a] at d
     exact d
-  have hv : γ.component k C g (V.obj ⊗ P.X g) := ((P.chart g).toFunctor.obj V).property
-  have hw : γ.component k C h (W.obj ⊗ P.X h) := ((P.chart h).toFunctor.obj W).property
+  have hv : γ.component g (V.obj ⊗ P.X g) := ((P.chart g).toFunctor.obj V).property
+  have hw : γ.component h (W.obj ⊗ P.X h) := ((P.chart h).toFunctor.obj W).property
   rw [γ.hom_eq_zero_of_ne hv hw e f]
   simp [CrossingSquare]
 
@@ -92,7 +92,7 @@ theorem natural (Y Z : H) (f : Y.obj ⟶ Z.obj) : CrossingSquare (s.cross Y) (s.
 
 theorem neutral_tensor (V W : D) :
     s.neutral.β (V ⊗ W) = crossTests (s.neutral.β V) (s.neutral.β W) :=
-  Iso.ext (RelativeCenter.inclusion_hexagon (P := γ.component k C 1) ⟨X,s.neutral⟩ V W)
+  Iso.ext (RelativeCenter.inclusion_hexagon (P := γ.component 1) ⟨X,s.neutral⟩ V W)
 
 theorem tensor (Y Z : H) : s.cross (Y ⊗ Z) = crossTests (s.cross Y) (s.cross Z) := by
   let A := P.factors.left Y
@@ -142,4 +142,4 @@ def extend {Y : H} (b : P.GeneratorCrossing Y.obj) : HalfBraiding Y where
 end GeneratorCrossing
 end Frame
 
-end CatLib.FusionGrading
+end CatLib.LinearGrading

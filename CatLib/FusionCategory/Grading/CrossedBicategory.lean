@@ -6,32 +6,87 @@ Created: 2026-12-19 11:00:07 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.GradedTensorMaps
-public import CatLib.FusionCategory.Grading.Strong
-public import CatLib.FusionCategory.Grading.BalancedClassification
+public import CatLib.CategoryTheory.Semisimple.SchurGenerators
 public import CatLib.TwoCategory.Biequivalence
 
-/-! # The bicategory of strongly graded fusion categories -/
+/-! # The bicategory of crossed abelian tensor categories -/
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FusionGrading
+namespace CatLib.LinearGrading
 open CategoryTheory
 set_option maxHeartbeats 1400000
 universe u
-variable (k G : Type u) [Field k] [IsAlgClosed k] [Group G]
+variable (k G : Type u) [Field k] [Group G]
 set_option backward.isDefEq.respectTransparency false
+
+open Limits MonoidalCategory
+
+/-- Galindo's tensor category assumptions beyond the bilinear abelian structure. -/
+structure TensorAxioms (k C : Type*) [Field k] [Category* C] [Abelian C] [Linear k C]
+    [MonoidalCategory C] : Prop where
+  scalars : Function.Bijective (algebraMap k (End (𝟙_ C)))
+  left (X : C) : PreservesFiniteLimits (tensorLeft X) ∧ PreservesFiniteColimits (tensorLeft X)
+  right (X : C) : PreservesFiniteLimits (tensorRight X) ∧ PreservesFiniteColimits (tensorRight X)
+
+section
+variable {k G} {C D : Type (u+1)} [Category.{u} C] [Category.{u} D] [Abelian C] [Abelian D]
+    [Linear k C] [Linear k D] [MonoidalCategory C] [MonoidalCategory D]
+    [MonoidalPreadditive C] [MonoidalPreadditive D] [MonoidalLinear k C] [MonoidalLinear k D]
+    {γ : LinearGrading k C G} {δ : LinearGrading k D G}
+
+def GradedEquivalence.symm (e : γ.GradedEquivalence δ) : δ.GradedEquivalence γ where
+  equiv := e.equiv.symm
+  additive := by
+    let := preservesBinaryBiproducts_of_preservesBinaryCoproducts e.equiv.inverse
+    exact e.equiv.inverse.additive_of_preservesBinaryBiproducts
+  linear := inferInstanceAs (e.equiv.inverse.Linear k)
+  monoidal := e.equiv.inverseMonoidal
+  preserves g Y h := (e.component_iff g _).mp
+    ((δ.component g).prop_of_iso (e.equiv.counitIso.app Y).symm h)
+
+theorem neutral_axioms (γ : LinearGrading k C G) (a : TensorAxioms k C) :
+    TensorAxioms k (γ.Component 1) := by
+  let J := (γ.component 1).ι
+  have : PreservesFiniteLimits J := by
+    have := (γ.component 1).preservesKernels_ι
+    exact Functor.preservesFiniteLimits_of_preservesKernels _
+  have : PreservesFiniteColimits J := γ.grading.inclusion_exact 1
+  refine ⟨(bijective_algebraMap_end_map_iff k J (Functor.FullyFaithful.ofFullyFaithful _)
+    (𝟙_ (γ.Component 1))).mp a.scalars,?_,?_⟩
+  · intro X
+    obtain ⟨b,c⟩ := a.left X.obj
+    have : PreservesFiniteLimits (tensorLeft X ⋙ J) :=
+      inferInstanceAs (PreservesFiniteLimits (J ⋙ tensorLeft X.obj))
+    have : PreservesFiniteColimits (tensorLeft X ⋙ J) :=
+      inferInstanceAs (PreservesFiniteColimits (J ⋙ tensorLeft X.obj))
+    exact ⟨preservesFiniteLimits_of_reflects_of_preserves _ J,
+      preservesFiniteColimits_of_reflects_of_preserves _ J⟩
+  · intro X
+    obtain ⟨b,c⟩ := a.right X.obj
+    have : PreservesFiniteLimits (tensorRight X ⋙ J) :=
+      inferInstanceAs (PreservesFiniteLimits (J ⋙ tensorRight X.obj))
+    have : PreservesFiniteColimits (tensorRight X ⋙ J) :=
+      inferInstanceAs (PreservesFiniteColimits (J ⋙ tensorRight X.obj))
+    exact ⟨preservesFiniteLimits_of_reflects_of_preserves _ J,
+      preservesFiniteColimits_of_reflects_of_preserves _ J⟩
+end
 
 structure CrossedCategory where
   carrier : Type (u+1)
   [cat : Category.{u} carrier]
-  [fusion : FusionCategory k carrier]
-  [simples : Fintype (SimpleClass carrier)]
-  grading : FusionGrading k carrier G
+  [ab : Abelian carrier]
+  [linear : Linear k carrier]
+  [mon : MonoidalCategory carrier]
+  [add : MonoidalPreadditive carrier]
+  [bilinear : MonoidalLinear k carrier]
+  axioms : TensorAxioms k carrier
+  grading : LinearGrading k carrier G
   strong : grading.IsStrong
 
 namespace CrossedCategory
-open FusionGrading
-attribute [instance] cat fusion simples
+open LinearGrading
+attribute [instance] cat ab linear mon add bilinear
 variable {k G} {A B C D : CrossedCategory k G}
 
 instance : Quiver (CrossedCategory k G) where
@@ -101,4 +156,4 @@ def ofGraded (e : A.grading.GradedEquivalence B.grading) : Bicategory.Equivalenc
 
 end CrossedCategory
 
-end CatLib.FusionGrading
+end CatLib.LinearGrading

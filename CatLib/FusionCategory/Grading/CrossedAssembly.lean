@@ -7,27 +7,40 @@ module
 
 public import CatLib.FusionCategory.Grading.CrossedEvaluation
 public import CatLib.CategoryTheory.Monoidal.FactorEvaluation
-public import CatLib.FusionCategory.Grading.CrossedSystemRealization
+public import CatLib.TensorCategory.Grading.Crossed.Exact
+public import CatLib.TensorCategory.Grading.Crossed.Neutral
 public import CatLib.CategoryTheory.Monoidal.Marking
 
 /-! # Assembling the homogeneous evaluation functor -/
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FusionGrading
+namespace CatLib.CrossedSystem.LinearData
+open CategoryTheory
+universe u
+variable {k G : Type u} [Field k] [Group G] {D : Type (u+1)} [Category.{u} D] [Abelian D]
+    [Linear k D] [MonoidalCategory D] [MonoidalPreadditive D] [MonoidalLinear k D]
+    (S : LinearData k G D)
+
+set_option backward.isDefEq.respectTransparency false
+def linearGrading : LinearGrading k (Mat_ S.Part) G := ⟨S.grading⟩
+
+end CatLib.CrossedSystem.LinearData
+
+namespace CatLib.LinearGrading
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 universe u
-variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [Category.{u} C] [FusionCategory k C]
-    [Fintype (SimpleClass C)] {G : Type u} [Group G] (γ : FusionGrading k C G)
+variable {k : Type u} [Field k] {C : Type (u+1)} [Category.{u} C] [Abelian C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+    {G : Type u} [Group G] (γ : LinearGrading k C G)
 attribute [local instance] Abelian.hasFiniteBiproducts
-attribute [local instance] neutralFusionCategory
 set_option maxHeartbeats 1200000
 variable {γ}
 namespace Frame
 variable (P : γ.Frame)
 local notation "J" => γ.homogeneousInclusion
-local notation "I" => ObjectProperty.ι (γ.component k C 1)
+local notation "I" => ObjectProperty.ι (γ.component 1)
 
 open Category FactorTrees
 set_option backward.defeqAttrib.useBackward true
@@ -59,7 +72,7 @@ instance assemblyLinear : P.assembly.Linear k :=
   inferInstanceAs ((OrthogonalSum.fold (D := fun _ : G => γ.Component 1) P.slice).Linear k)
 
 theorem assembly_support (X : P.reduced.Part) :
-    γ.component k C (P.reduced.degree X) (P.assembly.obj X) := by
+    γ.component (P.reduced.degree X) (P.assembly.obj X) := by
   obtain ⟨g,V⟩ := X
   simpa only [one_mul] using! γ.tensor_support V.property (P.line g).property
 
@@ -142,10 +155,10 @@ def rep {g : G} (X : γ.Component g) : P.reduced.Part :=
   ⟨g,(P.chart g).toFunctor.asEquivalence.inverse.obj X⟩
 
 def repIso {g : G} (X : γ.Component g) : P.assembly.obj (P.rep X) ≅ X.obj :=
-  (γ.component k C g).ι.mapIso ((P.chart g).toFunctor.asEquivalence.counitIso.app X)
+  (γ.component g).ι.mapIso ((P.chart g).toFunctor.asEquivalence.counitIso.app X)
 
 def assemblyUnit : 𝟙_ C ≅ P.assembly.obj (𝟙_ P.reduced.Part) :=
-  let X : γ.Component 1 := ⟨𝟙_ C,(γ.component k C 1).prop_unit⟩
+  let X : γ.Component 1 := ⟨𝟙_ C,(γ.component 1).prop_unit⟩
   (P.repIso X).symm ≪≫ P.assembly.mapIso (λ_ (P.rep X)).symm ≪≫
     P.comparison _ _ ≪≫ whiskerLeftIso _ (P.repIso X) ≪≫ ρ_ _
 
@@ -165,24 +178,27 @@ instance : P.assembly.Monoidal :=
       simpa only [Iso.trans_inv, Iso.symm_hom, Iso.symm_inv, CategoryTheory.Functor.mapIso_inv,
         whiskerLeftIso_inv, whiskerRightIso_inv, assoc] using congrArg Iso.inv h)).toMonoidal
 
-variable [Finite G]
-
-def assembled : P.reduced.homogeneous.Realization γ where
+def assembled : TensorGenerators k P.reduced.Part C where
   functor := P.assembly
   ff := P.assemblyFF
   generate X := by
-    obtain ⟨n,V,⟨e⟩⟩ := exists_rep_decomposition k X
-    let Z (i : Fin n) : γ.Component (γ.degree (V i)) :=
-      ⟨(V i).rep,(γ.component_simple_rep _ _).mpr rfl⟩
+    obtain ⟨n,V,⟨e⟩⟩ := γ.homogeneousGenerators.generate X
+    let Z (i : Fin n) : γ.Component (V i).degree := ⟨(V i).obj,(V i).member⟩
     exact ⟨n,fun i => P.rep (Z i),
-      ⟨biproduct.mapIso (fun i => P.repIso (Z i)) ≪≫ e.symm⟩⟩
-  preserves := P.assembly_support
+      ⟨biproduct.mapIso (fun i => P.repIso (Z i)) ≪≫ e⟩⟩
 
 /-- Galindo §§3.3–3.4. Extracting the coherent outer action and forming its
 crossed product recovers the original graded category. -/
-def recover : P.reduced.homogeneous.grading.GradedEquivalence γ := P.assembled.extend
+def recover : P.reduced.linearGrading.GradedEquivalence γ where
+  equiv := P.assembled.envelope
+  preserves g X hx := by
+    obtain ⟨V,⟨e⟩⟩ := P.reduced.represent (g := g) hx
+    let Y : P.reduced.Part := (P.reduced.tag g).obj V
+    exact (γ.component g).prop_of_iso
+      ((P.assembled.restriction.app Y).symm ≪≫ P.assembled.envelope.functor.mapIso e)
+      (P.assembly_support Y)
 
-def recoverIso : P.reduced.homogeneous.inclusion ⋙ P.recover.equiv.functor ≅ P.assembly :=
+def recoverIso : P.reduced.singleton ⋙ P.recover.equiv.functor ≅ P.assembly :=
   P.assembled.restriction
 
 instance : P.recoverIso.hom.IsMonoidal :=
@@ -190,4 +206,4 @@ instance : P.recoverIso.hom.IsMonoidal :=
 
 end Frame
 
-end CatLib.FusionGrading
+end CatLib.LinearGrading

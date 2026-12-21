@@ -6,6 +6,7 @@ Created: 2026-12-18 05:47:38 +08:00
 module
 
 import CatLib.FusionCategory.Grading.CrossedClassification
+import CatLib.FusionCategory.Grading.RegularComponent
 import CatLib.FusionCategory.Grading.CentralBraiding
 import CatLib.FusionCategory.Grading.CrossedComparisons
 import CatLib.FusionCategory.Grading.CrossedMaps
@@ -28,16 +29,19 @@ import CatLib.CategoryTheory.Monoidal.CrossedSystemActionLaws
 import CatLib.FusionCategory.Grading.CrossedSystemGenerators
 import CatLib.TensorCategory.Grading.Crossed.Exact
 import CatLib.TensorCategory.Grading.Crossed.Neutral
+import CatLib.TensorCategory.Center.RelativeInverse
+import CatLib.TensorCategory.Grading.Crossed.Fusion
 
 /-! # Crossed product tensor categories
 
 César Galindo, [arXiv:0911.0881](https://arxiv.org/abs/0911.0881).
 -/
 
-open CatLib CatLib.FusionGrading
+open CatLib CatLib.FusionGrading CatLib.LinearGrading
 
 -- Section 3. Regular components, translation and the obstruction.
-#print axioms regularComponent
+#print axioms FusionGrading.regularComponent
+#print axioms LinearGrading.regularComponent
 #print axioms unit_image_invertible
 #print axioms strong_iff_regular
 #print axioms ModuleEquivalence.regularTwist
@@ -47,7 +51,7 @@ open CatLib CatLib.FusionGrading
 #print axioms InvertibleBimoduleClass.Extension.exists_crossed_iff
 
 -- Section 4. Multiplication in homogeneous coordinates.
-#print axioms IsStrong.frame
+#print axioms LinearGrading.IsStrong.frame
 #print axioms Frame.chart
 #print axioms Frame.twist
 #print axioms Frame.move
@@ -98,7 +102,7 @@ open CatLib CatLib.FusionGrading
 
 -- Section 6. Recognition and classification using bimodule products.
 #print axioms InvertibleBimoduleClass.Extension.crossed_iff
-#print axioms GradedEquivalence.strong_iff
+#print axioms FusionGrading.GradedEquivalence.strong_iff
 #print axioms crossedClassification
 #print axioms crossedClassification_apply
 #print axioms crossedClassification_symm_apply
@@ -322,3 +326,20 @@ open CatLib CatLib.FusionGrading
 #print axioms CrossedSystem.LinearData.mark
 #print axioms CrossedSystem.LinearData.base
 #print axioms CrossedSystem.LinearData.scalars
+
+-- Inversion without rigidity of the test category and the general grading.
+#print axioms RelativeCenter.mate_iso
+#print axioms RelativeCenter.inverse
+#print axioms RelativeCenter.inversePairing
+#print axioms RelativeCenter.invertible_of_pairing
+#print axioms LinearGrading.homogeneousGenerators
+#print axioms LinearGrading.GradedEquivalence.component_iff
+#print axioms LinearGrading.neutral_axioms
+#print axioms LinearGrading.Frame.linePairing
+#print axioms LinearGrading.Frame.relativeEval
+
+-- Compatibility with gradings of fusion categories.
+#print axioms FusionGrading.linearGrading
+#print axioms FusionGrading.linearGrading_iff
+#print axioms FusionGrading.crossed_iff_linear
+#print axioms FusionGrading.IsStrong.frame

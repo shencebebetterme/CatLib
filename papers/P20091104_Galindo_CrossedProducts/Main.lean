@@ -6,6 +6,7 @@ Created: 2026-12-18 05:47:36 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.CrossedClassification
+public import CatLib.FusionCategory.Grading.RegularComponent
 public import CatLib.FusionCategory.Grading.CentralBraiding
 public import CatLib.FusionCategory.Grading.CrossedComparisons
 public import CatLib.FusionCategory.Grading.CrossedMaps
@@ -28,16 +29,19 @@ public import CatLib.CategoryTheory.Monoidal.CrossedSystemActionLaws
 public import CatLib.FusionCategory.Grading.CrossedSystemGenerators
 public import CatLib.TensorCategory.Grading.Crossed.Exact
 public import CatLib.TensorCategory.Grading.Crossed.Neutral
+public import CatLib.TensorCategory.Center.RelativeInverse
+public import CatLib.TensorCategory.Grading.Crossed.Fusion
 
 /-! # Crossed product tensor categories
 
 César Galindo, [arXiv:0911.0881](https://arxiv.org/abs/0911.0881).
 -/
 
-open CatLib CatLib.FusionGrading
+open CatLib CatLib.FusionGrading CatLib.LinearGrading
 
 -- Section 3. Regular components, translation and the obstruction.
-#check regularComponent
+#check FusionGrading.regularComponent
+#check LinearGrading.regularComponent
 #check unit_image_invertible
 #check strong_iff_regular
 #check ModuleEquivalence.regularTwist
@@ -47,7 +51,7 @@ open CatLib CatLib.FusionGrading
 #check InvertibleBimoduleClass.Extension.exists_crossed_iff
 
 -- Section 4. Multiplication in homogeneous coordinates.
-#check IsStrong.frame
+#check LinearGrading.IsStrong.frame
 #check Frame.chart
 #check Frame.twist
 #check Frame.move
@@ -98,7 +102,7 @@ open CatLib CatLib.FusionGrading
 
 -- Section 6. Recognition and classification using bimodule products.
 #check InvertibleBimoduleClass.Extension.crossed_iff
-#check GradedEquivalence.strong_iff
+#check FusionGrading.GradedEquivalence.strong_iff
 #check crossedClassification
 #check crossedClassification_apply
 #check crossedClassification_symm_apply
@@ -322,3 +326,20 @@ open CatLib CatLib.FusionGrading
 #check CrossedSystem.LinearData.mark
 #check CrossedSystem.LinearData.base
 #check CrossedSystem.LinearData.scalars
+
+-- Inversion without rigidity of the test category and the general grading.
+#check RelativeCenter.mate_iso
+#check RelativeCenter.inverse
+#check RelativeCenter.inversePairing
+#check RelativeCenter.invertible_of_pairing
+#check LinearGrading.homogeneousGenerators
+#check LinearGrading.GradedEquivalence.component_iff
+#check LinearGrading.neutral_axioms
+#check LinearGrading.Frame.linePairing
+#check LinearGrading.Frame.relativeEval
+
+-- Compatibility with gradings of fusion categories.
+#check FusionGrading.linearGrading
+#check FusionGrading.linearGrading_iff
+#check FusionGrading.crossed_iff_linear
+#check FusionGrading.IsStrong.frame

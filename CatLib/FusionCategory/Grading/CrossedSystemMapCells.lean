@@ -18,11 +18,13 @@ open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option maxHeartbeats 1200000
 universe u
-variable {k G : Type u} [Field k] [IsAlgClosed k] [Group G] [Finite G]
-  {C D : Type (u+1)} [Category.{u} C] [Category.{u} D] [FusionCategory k C]
-  [FusionCategory k D] [Fintype (SimpleClass D)]
-  {S : LinearData k G C} {γ : FusionGrading k D G}
-open FusionGrading Category
+variable {k G : Type u} [Field k] [Group G]
+  {C D : Type (u+1)} [Category.{u} C] [Category.{u} D] [Abelian C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+  [Abelian D] [Linear k D]
+    [MonoidalCategory D] [MonoidalPreadditive D] [MonoidalLinear k D]
+  {S : LinearData k G C} {γ : LinearGrading k D G}
+open LinearGrading Category
 variable {T U : S.Mapping γ}
 set_option backward.isDefEq.respectTransparency false
 
@@ -101,7 +103,7 @@ def realizeFF : (realize S γ).FullyFaithful where
   map_preimage {T U} := (cellEquiv T U).apply_symm_apply
   preimage_map {T U} := (cellEquiv T U).symm_apply_apply
 
-abbrev viaInverse : S.Mapping γ ⥤ S.homogeneous.grading.GradedMaps γ :=
+abbrev viaInverse : S.Mapping γ ⥤ S.linearGrading.GradedMaps γ :=
   realize S γ ⋙ (S.presentation.gradedMapEquivalence γ).inverse
 
 def compareInverse (T : S.Mapping γ) : (viaInverse S γ).obj T ≅ T.induce :=
@@ -111,7 +113,7 @@ def compareInverse (T : S.Mapping γ) : (viaInverse S γ).obj T ≅ T.induce :=
       S.presentation.extendMapCell T.onPairs)).symm)
 
 /-- Induction on all objects uses the given extension by finite sums. -/
-def induction : S.Mapping γ ⥤ S.homogeneous.grading.GradedMaps γ :=
+def induction : S.Mapping γ ⥤ S.linearGrading.GradedMaps γ :=
   (viaInverse S γ).copyObj induce (compareInverse S γ)
 
 def inductionFF : (induction S γ).FullyFaithful :=

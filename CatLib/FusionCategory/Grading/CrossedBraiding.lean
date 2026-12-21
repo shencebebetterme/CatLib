@@ -6,7 +6,7 @@ Created: 2026-12-18 05:50:24 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.CrossedFrame
-public import CatLib.FusionCategory.Grading.HomogeneousEnvelope
+public import CatLib.TensorCategory.Grading.Crossed.Homogeneous
 public import CatLib.CategoryTheory.Linear.BraidedGenerators
 public import CatLib.CategoryTheory.Monoidal.FactorBraiding
 
@@ -18,15 +18,15 @@ coordinates. We allow non-strict tensor products and any choice of lines.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FusionGrading
+namespace CatLib.LinearGrading
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 universe u
-variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [Category.{u} C] [FusionCategory k C]
-    [Fintype (SimpleClass C)] {G : Type u} [Group G] (γ : FusionGrading k C G)
+variable {k : Type u} [Field k] {C : Type (u+1)} [Category.{u} C] [Abelian C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+    {G : Type u} [Group G] (γ : LinearGrading k C G)
 attribute [local instance] Abelian.hasFiniteBiproducts
-attribute [local instance] neutralFusionCategory
 set_option maxHeartbeats 1200000
 local notation "D" => γ.Component 1
 
@@ -45,7 +45,7 @@ theorem homogeneousBraiding_apply (b : BraidedCategory C) (X Y : γ.Homogeneous)
 
 /-- Extensions of a specified braiding on the neutral component. -/
 def ExtendsNeutral (c : BraidedCategory (D)) (b : BraidedCategory C) : Prop :=
-  ∀ V W : D, β_ V.obj W.obj = (γ.component k C 1).ι.mapIso (β_ V W)
+  ∀ V W : D, β_ V.obj W.obj = (γ.component 1).ι.mapIso (β_ V W)
 
 variable {γ}
 namespace Frame
@@ -56,12 +56,12 @@ def factors : TensorFactors γ.Homogeneous (γ.Component 1) G where
   second g := γ.tagComponent (P.line g)
   left X := (P.chart X.degree).toFunctor.asEquivalence.inverse.obj ⟨X.obj,X.member⟩
   right X := X.degree
-  decompose X := InducedCategory.isoMk ((γ.component k C X.degree).ι.mapIso
+  decompose X := InducedCategory.isoMk ((γ.component X.degree).ι.mapIso
     ((P.chart X.degree).toFunctor.asEquivalence.counitIso.symm.app ⟨X.obj,X.member⟩))
 
 def neutral (c : BraidedCategory (D)) (V W : D) :
     P.factors.first V ⊗ P.factors.first W ≅ P.factors.first W ⊗ P.factors.first V :=
-  InducedCategory.isoMk ((γ.component k C 1).ι.mapIso (β_ V W))
+  InducedCategory.isoMk ((γ.component 1).ι.mapIso (β_ V W))
 
 theorem over_iff (c : BraidedCategory (D)) (b : BraidedCategory C) :
     γ.ExtendsNeutral c b ↔ TensorFactors.Over (P := P.factors) (P.neutral c)
@@ -86,4 +86,4 @@ def braidingClassification (c : BraidedCategory (D)) :
     (TensorFactors.classification (P := P.factors) (P.neutral c))
 
 end Frame
-end CatLib.FusionGrading
+end CatLib.LinearGrading

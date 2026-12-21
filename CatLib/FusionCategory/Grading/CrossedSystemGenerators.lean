@@ -19,11 +19,13 @@ open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option maxHeartbeats 1200000
 universe u
-variable {k G : Type u} [Field k] [IsAlgClosed k] [Group G] [Finite G]
-  {C D : Type (u+1)} [Category.{u} C] [Category.{u} D] [FusionCategory k C]
-  [FusionCategory k D] [Fintype (SimpleClass D)]
-  {S : LinearData k G C} {γ : FusionGrading k D G}
-open FusionGrading Category
+variable {k G : Type u} [Field k] [Group G]
+  {C D : Type (u+1)} [Category.{u} C] [Category.{u} D] [Abelian C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+  [Abelian D] [Linear k D]
+    [MonoidalCategory D] [MonoidalPreadditive D] [MonoidalLinear k D]
+  {S : LinearData k G C} {γ : LinearGrading k D G}
+open LinearGrading Category
 set_option backward.isDefEq.respectTransparency false
 
 variable (F : S.presentation.Maps γ)
@@ -35,7 +37,7 @@ def restrictGenerators : S.Mapping γ where
   image := S.generatorImage F.functor
   graded g := by
     have h := F.preserves (show S.Part from (S.lineOp g).run.obj (𝟙_ S.Part))
-    change γ.component k D (g*1) _ at h
+    change γ.component (g*1) _ at h
     rw [mul_one] at h
     exact h
 
@@ -58,7 +60,7 @@ instance inductionEquivalence : (induction S γ).IsEquivalence := by
 
 /-- Induction from the generator comparisons, with monoidal isomorphisms
 given by the two squares on generators. -/
-def generatorEquivalence : S.Mapping γ ≌ S.homogeneous.grading.GradedMaps γ :=
+def generatorEquivalence : S.Mapping γ ≌ S.linearGrading.GradedMaps γ :=
   (induction S γ).asEquivalence
 
 def outerGenerators (X Y : OuterSystem k G) :

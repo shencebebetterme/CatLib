@@ -12,21 +12,21 @@ public import CatLib.TensorCategory.Center.RelativeBraidingComparison
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FusionGrading
+namespace CatLib.LinearGrading
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 universe u
-variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [Category.{u} C] [FusionCategory k C]
-    [Fintype (SimpleClass C)] {G : Type u} [Group G] (γ : FusionGrading k C G)
+variable {k : Type u} [Field k] {C : Type (u+1)} [Category.{u} C] [Abelian C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+    {G : Type u} [Group G] (γ : LinearGrading k C G)
 attribute [local instance] Abelian.hasFiniteBiproducts
-attribute [local instance] neutralFusionCategory
 set_option maxHeartbeats 1200000
 local notation "D" => γ.Component 1
 variable {γ}
 namespace Frame
 variable (P : γ.Frame)
 local notation "J" => γ.homogeneousInclusion
-local notation "I" => ObjectProperty.ι (γ.component k C 1)
+local notation "I" => ObjectProperty.ι (γ.component 1)
 
 variable (r : P.Central)
 
@@ -39,7 +39,7 @@ def defect (t : G → TensorIdentityAut (D)) (g h : G) : TensorIdentityAut (D) :
   (t (g*h))⁻¹ * (t h * t g)
 
 theorem relativeFactor_inv (g h : G) : IsTensorInvertible (P.relativeFactor r g h).1 :=
-  ((P.inv g).tensor (P.inv h)).tensor ((P.inv (g*h)).dual ((P.X (g*h))ᘁ : C))
+  ((P.inv g).tensor (P.inv h)).tensor (P.back_inv (g*h))
 
 variable (b : BraidedCategory C)
 
@@ -83,9 +83,9 @@ theorem decodeCenter_mixed (c : BraidedCategory (D)) (ext : γ.ExtendsNeutral c 
     CenterTables.Mixed P r c (P.decodeCenter r b) := by
   intro g h V
   constructor
-  · apply (γ.component k C 1).hom_ext
+  · apply (γ.component 1).hom_ext
     exact (P.factor_crossing r b g h V).trans (congrArg Iso.hom (ext _ _))
-  · apply (γ.component k C 1).hom_ext
+  · apply (γ.component 1).hom_ext
     exact (P.factor_crossing r (reverseBraiding C) g h V).trans (congrArg Iso.inv (ext _ _))
 
 theorem CenterTables.Coherent.mixed {c : BraidedCategory (D)} {s : P.CenterTables r}
@@ -97,4 +97,4 @@ theorem CenterTables.Coherent.mixed {c : BraidedCategory (D)} {s : P.CenterTable
 
 end Frame
 
-end CatLib.FusionGrading
+end CatLib.LinearGrading

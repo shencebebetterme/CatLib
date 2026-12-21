@@ -13,22 +13,23 @@ public import CatLib.FusionCategory.Grading.CrossedAssembly
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FusionGrading
+namespace CatLib.LinearGrading
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 universe u
-variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [Category.{u} C] [FusionCategory k C]
-    [Fintype (SimpleClass C)] {G : Type u} [Group G] [Finite G]
-    {B : Type (u+1)} [Category.{u} B] [FusionCategory k B] [Fintype (SimpleClass B)]
-    (γ : FusionGrading k C G) (β : FusionGrading k B G)
+variable {k : Type u} [Field k] {C : Type (u+1)} [Category.{u} C] [Abelian C] [Linear k C]
+    [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+    {G : Type u} [Group G]
+    {B : Type (u+1)} [Category.{u} B] [Abelian B] [Linear k B]
+    [MonoidalCategory B] [MonoidalPreadditive B] [MonoidalLinear k B]
+    (γ : LinearGrading k C G) (β : LinearGrading k B G)
 attribute [local instance] Abelian.hasFiniteBiproducts
-attribute [local instance] neutralFusionCategory
 set_option maxHeartbeats 1200000
 local notation "D" => γ.Component 1
 variable {γ β}
 namespace Frame
 variable (P : γ.Frame)
-local notation "I" => ObjectProperty.ι (γ.component k C 1)
+local notation "I" => ObjectProperty.ι (γ.component 1)
 
 open Category FactorTrees
 set_option backward.defeqAttrib.useBackward true
@@ -36,10 +37,8 @@ set_option backward.isDefEq.respectTransparency false
 
 open Functor.OplaxMonoidal FactorImage
 
-omit [Finite G] in
 theorem neutral_delta (X Y : D) : δ (I) X Y = 𝟙 (X.obj ⊗ Y.obj) := rfl
 
-omit [Finite G] in
 theorem neutral_pair {U V : D} {M L T : C} (a : U.obj ⊗ M ≅ T) (b : V.obj ⊗ L ≅ M) :
     FactorImage.pair (I) (U := U) (V := V) a b = nest a b := by
   apply Iso.ext
@@ -62,7 +61,6 @@ def native : P.reduced.data.Image (I) where
     rw [neutral_pair,neutral_pair]
     exact P.omega_spec g h l
 
-omit [Finite G] in
 theorem native_eval (g h : G) (X Y : D) :
     (P.native.evalIso (g := g) (h := h) rfl X Y).hom =
       (P.evalIso (g := g) (h := h) rfl X Y).hom := by
@@ -79,7 +77,7 @@ def generatorMap (F : γ.GradedMaps β) : P.reduced.Mapping β where
   graded g := F.preserves _ _ (P.line g).property
 
 def assemblyPresentation : γ.Presentation P.reduced.Part where
-  generators := P.assembled.toTensorGenerators
+  generators := P.assembled
   degree := P.reduced.degree
   member := P.assembly_support
   cover X := ⟨P.rep X,rfl,⟨P.repIso X⟩⟩
@@ -105,7 +103,6 @@ def generatorIso : P.assembly ⋙ F.functor ≅ (P.generatorMap F).image.assembl
       · rw [show f = 0 from OrthogonalSum.orthogonal f e]
         simp)
 
-omit [Finite G] in
 theorem generator_tensor (X Y : P.reduced.Part) :
     δ (P.assembly ⋙ F.functor) X Y ≫
         ((P.generatorIso F).hom.app X ⊗ₘ (P.generatorIso F).hom.app Y) =
@@ -147,4 +144,4 @@ def generatorEquivalence : P.reduced.Mapping β ≌ γ.GradedMaps β := by
 
 end Frame
 
-end CatLib.FusionGrading
+end CatLib.LinearGrading
