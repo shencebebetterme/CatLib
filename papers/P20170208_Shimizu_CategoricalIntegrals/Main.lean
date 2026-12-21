@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Integrals.ModularLaws
 public import CatLib.FusionCategory.Integrals.ProjectiveCenter
 public import CatLib.HopfAlgebra.Indicators.Comparison
+public import CatLib.HopfAlgebra.Sweedler.CartanCounterexample
 
 /-! # Integrals for finite tensor categories
 
@@ -100,3 +101,18 @@ open CatLib FusionCenter Integrals
 #check HopfIndicator.sweedler_apply
 #check HopfIndicator.coord_power
 #check HopfIndicator.indicator_eq_trace
+
+-- Theorem 5.8 as printed in v1 fails for Sweedler's four-dimensional Hopf algebra.
+#check cartanOver
+#check cartan_positive
+#check integrated_center_zero
+#check Sweedler.dimension
+#check Sweedler.lift
+#check Sweedler.delta_g
+#check Sweedler.delta_x
+#check Sweedler.center_scalar
+#check Sweedler.no_inner_inverse
+#check Sweedler.detects
+#check Sweedler.nonsemisimple
+#check Sweedler.cartan_gap
+#check Sweedler.cartan_counterexample

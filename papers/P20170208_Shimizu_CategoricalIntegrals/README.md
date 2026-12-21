@@ -21,4 +21,14 @@ Let `a` be an adjunction between the forgetful functor from the center and a rig
 
 For a finite-dimensional Hopf algebra H, [Coordinates](../../CatLib/HopfAlgebra/Indicators/Coordinates.lean) identifies the underlying space of induction of a line with H. [IntegralPair](../../CatLib/HopfAlgebra/Indicators/IntegralPair.lean) identifies the normalized pair with left integrals of H and its convolution dual. [Sweedler](../../CatLib/HopfAlgebra/Indicators/Sweedler.lean) computes the effect of adding one strand by a partial trace. [Comparison](../../CatLib/HopfAlgebra/Indicators/Comparison.lean) proves Theorem 6.3 for every positive degree, including degree one. The comparison uses the actual representation category and the trace of the antipode composed with the preceding convolution power.
 
-The Cartan rank formula of Theorem 5.8 and the gauge invariance statement of Corollary 6.4 are outside this reader. The construction uses CatLib's chosen duals.
+The construction uses CatLib's chosen duals. Corollary 6.4 on gauge invariance remains open in this reader.
+
+## Counterexample to Theorem 5.8 in arXiv v1
+
+[The printed equality](https://arxiv.org/pdf/1702.02425v1#page=27) fails for the category of finite-dimensional representations of [Sweedler's four-dimensional Hopf algebra](../../CatLib/HopfAlgebra/Sweedler/Hopf.lean) over any algebraically closed field of characteristic zero. The basis is 1, g, x, xg with g² = 1, x² = 0 and gx = −xg. The [algebra calculation](../../CatLib/HopfAlgebra/Sweedler/Algebra.lean) gives a scalar center and xax = 0 for every a.
+
+* [The left side is zero](../../CatLib/HopfAlgebra/Sweedler/CartanCounterexample.lean). An endomorphism of the identity functor is determined by its value at the unit because the regular module identifies it with a central element. A nonzero integrated central element factors through a projective by Theorem 5.5. Its nonzero action on the simple unit would make the unit a retract of that projective. Semisimplicity would follow, contradicting the absence of a generalized inverse for x.
+* [The right side is positive](../../CatLib/FusionCategory/Integrals/CartanObstruction.lean). Each diagonal entry counts endomorphisms of a projective cover, including the identity. The matrix uses the paper's row convention and is reduced in the ground field.
+* `Sweedler.cartan_gap` proves both claims for every normalization and family of projective covers. `Sweedler.cartan_counterexample` supplies the adjunction, distinguished object, normalization and covers. Theorem 5.7 remains valid.
+
+The proof in v1 identifies two operators on a Frobenius algebra. [Lorenz and FitzGerald Tokoly, §2.4.1](https://arxiv.org/pdf/1008.4056#page=7) distinguish the Higman trace, whose rank computes Cartan rank, from the central Casimir operator. The comparison involves the Nakayama automorphism. A symmetric Frobenius form removes this difference. This observation concerns the proof in v1 and makes no claim about the journal version.
