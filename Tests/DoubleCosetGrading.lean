@@ -10,6 +10,7 @@ import CatLib.FusionCategory.Pointed.NormalizerMultiplier
 import CatLib.FusionCategory.Pointed.DoubleCosetNilpotence
 import CatLib.FusionCategory.Pointed.NormalUniversalGrading
 import CatLib.Models.GradedVec.DoubleCosets
+import CatLib.GroupTheory.Naidu.ScalarCounterexample
 
 /-! # Double-coset series and full products -/
 
@@ -165,3 +166,12 @@ open CatLib.GroupTheoreticalCategory
 #print axioms universal_split_of_extension
 #print axioms universal_split
 #print axioms universal_semidirect
+
+-- Equations (1), (5)–(7). The printed coefficient need not give a character.
+#print axioms CatLib.GelakiNaidu.multiplierValue
+#print axioms CatLib.GelakiNaidu.printedBeta
+#print axioms CatLib.GelakiNaidu.factor
+#print axioms CatLib.GelakiNaidu.compatible_iff_character
+#print axioms CatLib.GelakiNaidu.Klein.multipliers
+#print axioms CatLib.GelakiNaidu.Klein.beta_value
+#print axioms CatLib.GelakiNaidu.Klein.printed_product_fails

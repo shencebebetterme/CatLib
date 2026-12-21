@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.Pointed.NormalizerMultiplier
 public import CatLib.FusionCategory.Pointed.DoubleCosetNilpotence
 public import CatLib.FusionCategory.Pointed.NormalUniversalGrading
 public import CatLib.Models.GradedVec.DoubleCosets
+public import CatLib.GroupTheory.Naidu.ScalarCounterexample
 
 /-! # Some properties of group-theoretical categories
 
@@ -171,3 +172,12 @@ open CatLib.GroupTheoreticalCategory
 #check universal_split_of_extension
 #check universal_split
 #check universal_semidirect
+
+-- Equations (1), (5)–(7). The printed coefficient need not give a character.
+#check CatLib.GelakiNaidu.multiplierValue
+#check CatLib.GelakiNaidu.printedBeta
+#check CatLib.GelakiNaidu.factor
+#check CatLib.GelakiNaidu.compatible_iff_character
+#check CatLib.GelakiNaidu.Klein.multipliers
+#check CatLib.GelakiNaidu.Klein.beta_value
+#check CatLib.GelakiNaidu.Klein.printed_product_fails

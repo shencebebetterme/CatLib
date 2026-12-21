@@ -40,7 +40,13 @@ Theorem 5.2 is checked in intrinsic coordinates.
 * A normalizer coset belongs to the image K precisely when its free right line admits a [commuting left action](../../CatLib/FusionCategory/Pointed/NormalizerAction.lean). The [internal end of this line](../../CatLib/FusionCategory/Pointed/NormalizerMultiplier.lean) gives a cochain φ on H. Membership in K is equivalent to φ differing from ψ by a coboundary.
 * With any section σ of the map onto K, [the crossed product isomorphism](../../CatLib/FusionCategory/Pointed/InvertibleExtension.lean) sends (χ, g) to the character twist times σ(g). Its action is induced by conjugation on the kernel. Its cocycle is determined by σ(g)σ(h)σ(gh)⁻¹. The isomorphism uses the actual group of units of the category's skeleton.
 
-The comparison with the paper's specific scalar formulas (1)–(2) and (5)–(7) remains open.
+### A problem with equations (5)–(7)
+
+[ScalarProduct](../../CatLib/GroupTheory/Naidu/ScalarProduct.lean) transcribes the multiplier (1), β in (5), the compatibility (6) and ν in (7) using the paper's right-to-left associator convention. For fixed trivializations, (6) holds exactly when (7) is multiplicative.
+
+[ScalarCounterexample](../../CatLib/GroupTheory/Naidu/ScalarCounterexample.lean) refutes [the displayed product](https://arxiv.org/pdf/0709.4326#page=9) in characteristic zero. Take G = C₂ × C₂ with generators x, h and H = ⟨h⟩. Use representatives 1, x and ψ = 1. Set j(x,h) = 2 and all other entries to 1. Then ω = δj is normalized and trivial on H. Both multipliers and β(1,1) are trivial, so take η = 1. Equation (5) gives β(x,x)(h) = 1/2. Thus (6) fails, and (7) does not even yield a character. This issue concerns the printed formula. The intrinsic crossed product above still computes the group.
+
+Comparison with the fibre operators (1)–(2) and the corrected product coefficient remains in progress.
 
 ## Universal grading groups
 
