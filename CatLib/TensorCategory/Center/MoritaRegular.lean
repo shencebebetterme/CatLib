@@ -20,8 +20,8 @@ set_option maxRecDepth 4500
 set_option synthInstance.maxSize 4096
 set_option backward.isDefEq.respectTransparency false
 
-private theorem right_ext {C : Type*} [Category* C] [MonoidalCategory C]
-    (r s : MonoidalRightAction C C)
+theorem right_ext {D M : Type*} [Category* D] [Category* M] [MonoidalCategory D]
+    (r s : MonoidalRightAction D M)
     (ho : r.actionObj = s.actionObj)
     (hr : HEq (@r.actionHomRight) (@s.actionHomRight))
     (hl : HEq (@r.actionHomLeft) (@s.actionHomLeft))
@@ -40,9 +40,10 @@ private theorem right_ext {C : Type*} [Category* C] [MonoidalCategory C]
   funext _ _ _ _ f g
   exact (a f g).trans (b f g).symm
 
-private theorem bimodule_ext {C : Type*} [Category* C] [MonoidalCategory C]
-    {r s : MonoidalRightAction C C}
-    (b : letI := r; BimoduleCategory C C C) (d : letI := s; BimoduleCategory C C C)
+theorem bimodule_ext {C D M : Type*} [Category* C] [Category* D] [Category* M]
+    [MonoidalCategory C] [MonoidalCategory D] [MonoidalLeftAction C M]
+    {r s : MonoidalRightAction D M}
+    (b : letI := r; BimoduleCategory C D M) (d : letI := s; BimoduleCategory C D M)
     (h : r = s) (ht : HEq b.translation d.translation) : HEq b d := by
   cases h
   cases b
@@ -62,7 +63,7 @@ def regular : MoritaModule k C C where
 local notation "I" => regular k C
 
 theorem regular_right : (I).right = selfRightAction (C := C) := by
-  refine right_ext _ _ rfl HEq.rfl HEq.rfl (heq_of_eq ?_) (heq_of_eq ?_)
+  refine right_ext (M := C) _ _ rfl HEq.rfl HEq.rfl (heq_of_eq ?_) (heq_of_eq ?_)
   · funext m x y
     apply Iso.ext
     change ((α_ m x y).inv ≫ 𝟙 _) ≫ 𝟙 _ = (α_ m x y).inv
