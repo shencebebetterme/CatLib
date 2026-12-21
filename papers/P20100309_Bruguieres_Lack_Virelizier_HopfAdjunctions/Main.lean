@@ -25,6 +25,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.BimonadInverse
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.HopfQuotient
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.Split
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Regular
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Coordinates
 
 /-! # Hopf monads on monoidal categories
 
@@ -425,3 +426,17 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check Bimonad.Fibre.leftAdjoint_obj
 #check Bimonad.Fibre.right_hopf
 #check Bimonad.Fibre.coend_iff
+
+-- Proposition 7.2 in the bimonad presentation and on generalized elements.
+#check Bimonad.Fibre.Detects.test
+#check Bimonad.Fibre.regular_detects
+#check Bimonad.Fibre.test_left
+#check Bimonad.Fibre.test_right
+#check Bimonad.Fibre.test_left_pre
+#check Bimonad.Fibre.test_right_pre
+#check Bimonad.Fibre.module_tests
+#check Bimonad.Fibre.extend_induced
+#check Bimonad.Fibre.coordinate_left
+#check Bimonad.Fibre.coordinate_right
+#check Bimonad.Fibre.left_element
+#check Bimonad.Fibre.right_element
