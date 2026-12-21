@@ -16,6 +16,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.Representation
 import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.Comonoidal
 import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Associativity
 import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Monoidal
+import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Recovery
 
 /-! # Hopf monads on monoidal categories
 
@@ -253,3 +254,18 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms Bimonad.Cotensor.pentagon
 #print axioms Bimonad.Cotensor.monoidal
 #print axioms Bimonad.Cotensor.forgetOplax
+
+-- Theorem 6.4 with tensor-stable equalizers.
+#print axioms Bimonad.Cotensor.leftIso
+#print axioms Bimonad.Cotensor.cofree_tensor
+#print axioms Bimonad.Cotensor.cofreeMonoidal
+#print axioms Bimonad.Cotensor.adj_monoidal
+#print axioms Bimonad.Cotensor.left_hopf
+#print axioms Bimonad.Cotensor.swap_comul
+#print axioms Bimonad.Cotensor.rightIso
+#print axioms Bimonad.Cotensor.right_hopf
+#print axioms Bimonad.Cotensor.left_induced
+#print axioms Bimonad.Cotensor.right_induced
+#print axioms Bimonad.Cotensor.projection_left
+#print axioms Bimonad.Cotensor.projection_right
+#print axioms Bimonad.Cotensor.hopf

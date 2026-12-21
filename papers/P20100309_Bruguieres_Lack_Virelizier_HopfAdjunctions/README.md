@@ -61,6 +61,8 @@ This obstructs the construction of the monoidal source of Theorem 6.4 under its 
 
 [`Cotensor`](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/System.lean) asks that the defining equalizers be preserved by tensoring with each object on either side. `ofCoreflexive` derives these data from the assumptions of Lemma 6.3. [The triple equalizer argument](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/Triple.lean) constructs both directions of the associator by balancing at one pair and then the other. [The monoidal structure](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/Monoidal.lean) includes the regular comodule as unit, the triangle and pentagon, and the forgetful functor’s oplax structure.
 
+[The repaired Theorem 6.4](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/Recovery.lean) constructs the strong monoidal cofree functor and proves that the adjunction is left Hopf. Invertible crossings give the right Hopf operator as well. On the regular comodule the induced coproduct is Δ, the left projection is the identity and the right projection is the original crossing. Thus the adjunction recovers the given lax central coalgebra.
+
 ## Pre-Hopf modules
 
 [Theorem 6.11 and Remark 6.12](../../CatLib/CategoryTheory/Monoidal/Bimonad/PreHopf.lean) are proved for right Hopf modules. The free functor is an equivalence exactly when T reflects isomorphisms and admits and preserves the coinvariant equalizers. In the reverse construction an isomorphism from a free module gives the equalizer. Its preservation follows from the split descent map. Maschke’s criterion also holds under the right pre-Hopf hypothesis.
