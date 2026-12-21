@@ -13,6 +13,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.Restriction
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.HopfEquivalence
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.Representation
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.Representation
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.Comonoidal
 
 /-! # Hopf monads on monoidal categories
 
@@ -207,3 +208,10 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check Bimonad.Induced.comparison
 #check Bimonad.Induced.representation
 #check Bimonad.Induced.inCenter
+
+-- Lemma 6.2 and comonoidality in Theorem 6.6.
+#check Bimonad.LaxCentralCoalgebra.four_iff
+#check Bimonad.LaxCentralCoalgebra.delta_iff
+#check Bimonad.LaxCentralCoalgebra.scalar_comonoidal
+#check Bimonad.LaxCentralCoalgebra.comonad_iff
+#check Bimonad.Induced.comonoidal

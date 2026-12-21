@@ -40,6 +40,8 @@ For a left regular augmentation, u identifies the free T-algebra on X with T(�
 
 ## The induced central coalgebra
 
+[Lemma 6.2](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/Comonoidal.lean) proves that tensoring by a lax central coalgebra is a comonoidal comonad exactly when the coalgebra is cocommutative. Necessity follows by testing at the pair of units, then applying the counit on the two outside factors of the fourfold coproduct.
+
 [Lemma 6.5](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/Projection.lean) proves the counit and comultiplication equations for both projections from FU. The [left and right coactions](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/Coactions.lean) and their interchange are available for any oplax monoidal F.
 
 [Theorem 6.6 and Corollary 6.7](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/Representation.lean) use H = F(𝟙). Left pre-Hopfness alone gives the comonad isomorphism FU ≅ H ⊗ −. The proof checks its two comonoidal equations, the crossing equation on every FY, cocommutativity and all the lax central coalgebra axioms. With both pre-Hopf hypotheses, `Induced.inCenter` gives a commutative comonoid object in the Drinfeld center.
