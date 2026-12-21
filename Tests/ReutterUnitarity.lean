@@ -9,6 +9,7 @@ import CatLib.FusionCategory.Unitarity.Equivalences
 import CatLib.FusionCategory.Unitarity.ModuleEquivalences
 import CatLib.FusionCategory.Unitarity.Polar.Semisimple
 import CatLib.FusionCategory.Unitarity.Braiding.Inverse
+import CatLib.FusionCategory.Unitarity.EquivalenceGroupoid.Inverse
 
 /-! # Uniqueness of unitary structure for unitarizable fusion categories
 
@@ -111,3 +112,15 @@ open CatLib CatLib.Unitary
 #print axioms Crossing.contraction
 #print axioms Crossing.simple_unitary
 #print axioms automatic_braiding
+
+-- Corollaries 3, 6 and 7.
+#print axioms EquivalenceGroupoid.Obj.unitary_braid
+#print axioms EquivalenceGroupoid.Obj.surjective
+#print axioms EquivalenceGroupoid.Cell.unitary
+#print axioms EquivalenceGroupoid.bicategory
+#print axioms EquivalenceGroupoid.forget
+#print axioms EquivalenceGroupoid.replace
+#print axioms EquivalenceGroupoid.local_equivalence
+#print axioms EquivalenceGroupoid.biequivalence
+#print axioms EquivalenceGroupoid.quasiInverse
+#print axioms EquivalenceGroupoid.all_equivalences
