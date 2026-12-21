@@ -11,6 +11,7 @@ import CatLib.FusionCategory.Fermionic.Four
 import CatLib.FusionCategory.Unitarity.Deligne
 import CatLib.FusionCategory.Fermionic.UnitarySixteen
 import CatLib.FusionCategory.Fermionic.EvenClosures
+import CatLib.FusionCategory.Fermionic.LevelTwo
 
 /-! # Bruillard et al., Fermionic Modular Categories and the 16-fold Way -/
 
@@ -148,3 +149,18 @@ open CatLib
 #print axioms SlTwo.SU2.ambient
 #print axioms SlTwo.SU2.ambient_extends
 #print axioms SlTwo.SU2.even_sixteen
+
+-- Proposition 3.11 and Theorem 3.16 at m = 0.
+#print axioms Fermionic.off_lines_all
+#print axioms Fermionic.klein_form
+#print axioms Fermionic.klein_presentation
+#print axioms Fermionic.four_equivalence
+#print axioms Fermionic.RibbonEquivalent
+#print axioms Fermionic.RibbonEquivalent.unitary
+#print axioms Fermionic.ribbon_iff
+#print axioms Fermionic.sVec_of_two
+#print axioms Fermionic.Extends.phase
+#print axioms Fermionic.Sixteen
+#print axioms Fermionic.UnitaryExtends.two
+#print axioms Fermionic.level_two
+#print axioms Fermionic.sVec_sixteen

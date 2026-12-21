@@ -28,9 +28,9 @@ local notation "u" => fusionUnitClass (C := X.C) ℂ
 local notation "t" => twistScalar ℂ r
 local notation "weight" => (fun i : L => fusionFPDim ℂ (SimpleClass.rep i) ^ 2)
 
-theorem off_lines (hr : PositiveRibbon r) (dim : fusionGlobalFPDim (C := X.C) ℂ = 4)
+theorem off_lines_all (hr : PositiveRibbon r) (dim : fusionGlobalFPDim (C := X.C) ℂ = 4)
     (f : L) (hf : IsFermion f.rep) :
-    ∃ a : L, a ≠ u ∧ a ≠ f ∧ t a = multiplicativeCentralCharge r := by
+    (∃ a : L, a ≠ u ∧ a ≠ f) ∧ ∀ a : L, a ≠ u → a ≠ f → t a = multiplicativeCentralCharge r := by
   let z := multiplicativeCentralCharge r
   have zn : ‖z‖ = 1 :=
     multiplicativeCentralCharge_norm r (r.isModular_iff_isMugerNondegenerate.mpr X.nd)
@@ -68,10 +68,17 @@ theorem off_lines (hr : PositiveRibbon r) (dim : fusionGlobalFPDim (C := X.C) �
       ← Finset.sum_subtype s (fun _ => Iff.rfl) (fun i => (weight i : ℂ)), phase,
       ← Complex.ofReal_sum, total]
     simp [nz]
+  simp only [s, Finset.mem_erase] at ha
+  refine ⟨⟨a,ha.2.1,ha.1⟩, fun b hb bf => ?_⟩
   have eq := phases_eq_one_of_sum_eq_mass (w := fun i : s => weight i.val)
     (z := fun i : s => t i.val / z) (fun i => pow_pos (fusionFPDim_rep_pos ℂ i.val) 2)
-    (fun i => by rw [norm_div, ribbonTwist_norm_one, zn, div_one]) h ⟨a,ha⟩
-  simp only [s, Finset.mem_erase] at ha
-  exact ⟨a,ha.2.1,ha.1,(div_eq_one_iff_eq nz).mp eq⟩
+    (fun i => by rw [norm_div, ribbonTwist_norm_one, zn, div_one]) h ⟨b,by simp [s,hb,bf]⟩
+  exact (div_eq_one_iff_eq nz).mp eq
+
+theorem off_lines (hr : PositiveRibbon r) (dim : fusionGlobalFPDim (C := X.C) ℂ = 4)
+    (f : L) (hf : IsFermion f.rep) :
+    ∃ a : L, a ≠ u ∧ a ≠ f ∧ t a = multiplicativeCentralCharge r := by
+  obtain ⟨⟨a,au,af⟩,H⟩ := off_lines_all (X := X) hr dim f hf
+  exact ⟨a,au,af,H a au af⟩
 
 end CatLib.Fermionic
