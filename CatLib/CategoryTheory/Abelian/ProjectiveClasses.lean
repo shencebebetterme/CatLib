@@ -49,13 +49,13 @@ def coverClassRepIso (i : SimpleClass C) : (P.coverClass k i).rep ≅ P.obj i :=
     (fromSkeletonToSkeletonIso (⟨P.obj i, P.projective i, (P.isCover i).indecomposable k⟩ :
       ObjectProperty.FullSubcategory (fun X : C => Projective X ∧ Indecomposable X)))
 
+include k in
 /-- Every indecomposable projective covers a simple. Indeed, a simple quotient
 induces a split epimorphism onto the corresponding cover, and the kernel vanishes
 by indecomposability. -/
-theorem coverClass_surjective : Function.Surjective (P.coverClass k) := by
-  intro j
-  obtain ⟨i, q, hq⟩ := (LocallyFinite.finite_length (k := k) j.rep).exists_epi_simple
-    j.indecomposable.1
+theorem exists_iso_cover (X : C) [Projective X] (h : Indecomposable X) :
+    ∃ i, Nonempty (X ≅ P.obj i) := by
+  obtain ⟨i, q, hq⟩ := (LocallyFinite.finite_length (k := k) X).exists_epi_simple h.1
   have := (P.isCover i).epi
   let f := Projective.factorThru q (P.π i)
   have : Epi (f ≫ P.π i) := by rw [show f ≫ P.π i = q from Projective.factorThru_comp ..]; exact hq
@@ -64,15 +64,20 @@ theorem coverClass_surjective : Function.Surjective (P.coverClass k) := by
     (inferInstanceAs (Mono (kernel.ι f))) ep
   have : Projective (ShortComplex.kernelSequence f).X₃ := P.projective i
   have hzero : IsZero (kernel f) :=
-    (j.indecomposable.2 _ _ hs.splittingOfProjective.isoBinaryBiproduct).resolve_right
+    (h.2 _ _ hs.splittingOfProjective.isoBinaryBiproduct).resolve_right
       ((P.isCover i).indecomposable k).1
   have := Abelian.mono_of_kernel_ι_eq_zero f (hzero.eq_zero_of_src _)
   have := isIso_of_mono_of_epi f
+  exact ⟨i, ⟨asIso f⟩⟩
+
+theorem coverClass_surjective : Function.Surjective (P.coverClass k) := by
+  intro j
+  obtain ⟨i, ⟨e⟩⟩ := P.exists_iso_cover k j.rep j.indecomposable
   refine ⟨i, ?_⟩
   apply Eq.trans _ (toSkeleton_fromSkeleton_obj j)
   exact toSkeleton_eq_toSkeleton_iff.mpr
     ⟨ObjectProperty.isoMk _ (X := ⟨P.obj i, P.projective i, (P.isCover i).indecomposable k⟩)
-      (Y := (fromSkeleton _).obj j) (asIso f).symm⟩
+      (Y := (fromSkeleton _).obj j) e.symm⟩
 
 variable [Fintype (SimpleClass C)]
 local notation "K" => ProjectiveGrothendieckGroup C

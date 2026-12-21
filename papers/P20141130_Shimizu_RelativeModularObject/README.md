@@ -44,6 +44,12 @@ For Theorem 5.2 the input to [braided_formula](../../CatLib/TensorCategory/Relat
 
 Consequently [Theorem 6.1 and Corollary 6.2](../../CatLib/TensorCategory/RelativeModular/BosonFormula.lean) hold without assuming the extra adjoint of the forgetful functor U. The formula uses U(I)ᘁ ⊗ α with U(χ ∘ S) acting from the left. Unimodularity is equivalent to U(I) ≅ α and the left modular function being the counit.
 
+### Dominance over nonsplit fields
+
+[ProjectiveLifting.preserves](../../CatLib/TensorCategory/Dominance/Projectives.lean) proves that additive dominant strong monoidal functors between finite multitensor categories preserve projectives. The proof tests maps to a fixed object Y against an epimorphism from a projective onto Y. The dimension of the cokernel on Hom spaces is the [lifting defect](../../CatLib/CategoryTheory/Abelian/LiftingDefect.lean).
+
+If the image of a simple cover fails to be projective, [every map](../../CatLib/TensorCategory/Dominance/Support.lean) from that cover to an object with projective image vanishes. The vanishing persists under left tensor products. Taking Y to be the sum of the images of all simple covers gives a [uniform bound](../../CatLib/TensorCategory/Dominance/DefectBound.lean) on the Hom dimension into Y by a multiple of the defect. By dominance a projective generator splits off an image. [Iterating](../../CatLib/TensorCategory/Dominance/Iterate.lean) tensor products with that image forces the ratio of defect to Hom dimension to tend to zero, contradicting the bound. This proves the [Frobenius criterion](../../CatLib/TensorCategory/RelativeModular/Dominant.lean) for dominant exact linear tensor functors without assuming exact adjoints.
+
 The restriction criteria in Theorem 5.5 and Corollary 6.3 remain open.
 
 ## The Hopf extension theorem

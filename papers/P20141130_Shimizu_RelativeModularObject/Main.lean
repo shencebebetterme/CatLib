@@ -18,6 +18,7 @@ public import CatLib.TensorCategory.RelativeModular.ModuleFormula
 public import CatLib.TensorCategory.RelativeModular.UnimodularModules
 public import CatLib.TensorCategory.RelativeModular.LeftFormula
 public import CatLib.TensorCategory.RelativeModular.BosonFormula
+public import CatLib.TensorCategory.RelativeModular.Dominant
 
 /-! # The relative modular object and Frobenius extensions of finite Hopf algebras
 
@@ -204,3 +205,16 @@ open CatLib
 #check CentralHopf.Bosonization.formula_of_left
 #check CentralHopf.Bosonization.unimodular_of_left
 #check CentralHopf.Bosonization.formula
+
+-- Dominant functors and the Frobenius criterion over arbitrary fields.
+#check SimpleProjectiveCovers.exists_iso_cover
+#check ProjectiveLifting.zero_iff
+#check ProjectiveLifting.defect_biproduct
+#check ProjectiveLifting.bound
+#check ProjectiveLifting.cover_orthogonal
+#check ProjectiveLifting.generator_summand
+#check ProjectiveLifting.contract_tensor
+#check ProjectiveLifting.iterate
+#check ProjectiveLifting.projective_cover
+#check ProjectiveLifting.preserves
+#check RelativeModular.dominant_frobenius
