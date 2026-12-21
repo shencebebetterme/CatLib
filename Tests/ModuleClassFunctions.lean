@@ -23,6 +23,7 @@ import CatLib.TensorCategory.Module.ActionEnd.SecondLayer
 import CatLib.RepresentationTheory.ExtensionTrace.SimpleModules
 import CatLib.TensorCategory.Module.ActionEnd.HochschildAction
 import CatLib.TensorCategory.Module.ActionEnd.ModularFrobenius
+import CatLib.TensorCategory.Module.ActionEnd.GaussSum
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -379,3 +380,16 @@ open CatLib
 #print axioms AdjointEnd.unimodular
 #print axioms AdjointEnd.exists_invariant
 #print axioms AdjointEnd.fourier_iso
+
+-- Sliding and the twist element.
+#print axioms AdjointEnd.act_ext
+#print axioms AdjointEnd.act_tensor
+#print axioms AdjointEnd.twistElement_act
+#print axioms AdjointEnd.twist_act
+#print axioms AdjointEnd.test_spec
+#print axioms AdjointEnd.insert_proj
+#print axioms AdjointEnd.test_insert
+#print axioms AdjointEnd.insert_slide
+#print axioms AdjointEnd.mate_act
+#print axioms AdjointEnd.mate_twist
+#print axioms AdjointEnd.twisted_weight

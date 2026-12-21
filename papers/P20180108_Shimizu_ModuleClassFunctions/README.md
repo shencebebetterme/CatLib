@@ -65,6 +65,8 @@ Write U for the right adjoint of the action. [SecondAdjoint](../../CatLib/Tensor
 
 [Transparency](../../CatLib/TensorCategory/Module/ActionEnd/Transparent.lean) proves unimodularity from nondegeneracy of Q. For a transparent simple the corresponding projection factors through the projection at the tensor unit. Interpolation then identifies the simple with the unit, which applies in particular to the distinguished object. [ModularFrobenius](../../CatLib/TensorCategory/Module/ActionEnd/ModularFrobenius.lean) constructs a functional invariant under the half-braiding, with perfect multiplication pairing. The Fourier transform is an isomorphism by uniqueness of duals.
 
+[AdjointAction](../../CatLib/TensorCategory/Module/ActionEnd/AdjointAction.lean) identifies the action on a tensor product and represents the twist by a generalized element v. [LinkAction](../../CatLib/TensorCategory/Module/ActionEnd/LinkAction.lean) opens the second leg of Q on an object Y. The resulting map P from Y to A ⊗ Y converts the crossing with X to the inverse of the opposite crossing. [LinkSliding](../../CatLib/TensorCategory/Module/ActionEnd/LinkSliding.lean) gives the corresponding half-braiding identity. [GaussSum](../../CatLib/TensorCategory/Module/ActionEnd/GaussSum.lean) proves that applying λT on the A leg of P gives λ(v) times the inverse twist on Y. This step requires just invariance of λ under the half-braiding.
+
 The input `AdjointEnd.ModularRelations` is still external. It states (7.6) for those specific operators. The proof does not yet derive a functional satisfying (7.5) and the relations from the nondegeneracy of Q.
 
 ## Application to reconstruction
