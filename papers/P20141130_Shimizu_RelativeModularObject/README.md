@@ -26,7 +26,9 @@ recover both orders of tensoring with `G(𝟙)`.
   `χ ≅ α_Dᘁ ⊗ F(α_C) ≅ F(α_C) ⊗ α_Dᘁ`.
   The key step is [projective duality for the second right adjoint](../../CatLib/TensorCategory/Distinguished/DoubleAdjoint.lean), which gives `G(α_C) ≅ α_D`. Thus a perfect functor is Frobenius exactly when it preserves α.
 
-The reader uses Proposition 3.13 as the construction. The comparison with Definition 3.10 and the internal braided and bosonization results of §§5–6 remain open.
+[Cayley](../../CatLib/TensorCategory/Distinguished/Cayley.lean) identifies the coend with Definition 3.10. For the right exact linear functor J(X) = Hom(X,𝟙)* • 𝟙 it proves a bijection Hom(α,M) ≃ Nat(J, (−) ⊗ M) natural in M. [ModularOpposite](../../CatLib/TensorCategory/Distinguished/ModularOpposite.lean) proves Corollary 3.15. Reversing the tensor product leaves α unchanged, while reversing arrows gives the coend pairing on the dual of α.
+
+The internal braided and bosonization results of §§5–6 remain open.
 
 ## The Hopf extension theorem
 

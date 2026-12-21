@@ -11,6 +11,8 @@ import CatLib.HopfAlgebra.RelativeModular.Right
 import CatLib.TensorCategory.RelativeModular.Centralizer
 import CatLib.TensorCategory.RelativeModular.Invertible
 import CatLib.TensorCategory.RelativeModular.General
+import CatLib.TensorCategory.Distinguished.Cayley
+import CatLib.TensorCategory.Distinguished.ModularOpposite
 
 /-! # The relative modular object and Frobenius extensions of finite Hopf algebras
 
@@ -131,3 +133,12 @@ open CatLib
 #print axioms RelativeModular.cancelLeft
 #print axioms RelativeModular.general_formula
 #print axioms RelativeModular.general_frobenius
+
+-- Definition 3.10, the universal arrow from J to right tensoring.
+#print axioms Radford.Cayley.J_rex
+#print axioms Radford.Cayley.adjunction
+#print axioms Radford.Cayley.adjunction_natural
+
+-- Corollary 3.15.
+#print axioms Radford.modular_reverse
+#print axioms Radford.modular_opposite
