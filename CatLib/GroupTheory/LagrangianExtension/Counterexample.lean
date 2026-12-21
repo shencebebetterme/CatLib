@@ -6,6 +6,7 @@ Created: 2026-12-22 06:29:47 +08:00
 module
 
 public import CatLib.GroupTheory.LagrangianExtension.Cyclic
+public import CatLib.GroupTheory.LagrangianExtension.Trivial
 
 /-! # Failure of naturality for the swap cohomology of finite abelian groups -/
 @[expose] public section
@@ -20,16 +21,6 @@ def torsionMap (f : B →+ D) : torsion B →+ torsion D :=
   (f.comp (torsion B).subtype).codRestrict _ fun x => by
     change f x.val + f x.val = 0
     rw [← map_add,show x.val + x.val = 0 from x.property,map_zero]
-
-def twice (B : Type u) [AddCommGroup B] : B →+ B := AddMonoidHom.id B + AddMonoidHom.id B
-
-/-- Degree zero Tate cohomology for the trivial action. -/
-abbrev modTwo (B : Type u) [AddCommGroup B] := B ⧸ (twice B).range
-
-def modTwoMap (f : B →+ D) : modTwo B →+ modTwo D :=
-  QuotientAddGroup.map _ _ f (by
-    rintro _ ⟨x,rfl⟩
-    exact ⟨f x,(map_add f x x).symm⟩)
 
 def inclusion : ZMod 2 →+ ZMod 4 where
   toFun x := x.val * 2

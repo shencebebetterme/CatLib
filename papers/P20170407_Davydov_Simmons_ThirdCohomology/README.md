@@ -24,7 +24,7 @@ Fix a finite abelian group B over an algebraically closed field k of characteris
 Write D for the character group of B. With B as the marked quotient, [SelfDualCriterion](../../CatLib/GroupTheory/SelfDualCriterion.lean) identifies the relevant subgroup of H²(B,D) with abelian extensions whose dual is equivalent as a marked extension. [SectionPairing](../../CatLib/GroupTheory/SelfDualExtension.lean) symmetrizes the pairing using an alternating bicharacter. [LagrangianForget](../../CatLib/GroupTheory/LagrangianForget.lean) and [ForgetQuadratic](../../CatLib/Models/GradedVec/Twist/ForgetQuadratic.lean) prove that forgetting the form is a homomorphism into this group.
 
 * Lemma 3.4.4. [SplitExtension](../../CatLib/Models/GradedVec/Twist/SplitExtension.lean) and [ExtensionSequence](../../CatLib/Models/GradedVec/Twist/ExtensionSequence.lean) identify the kernel with quadratic forms on B modulo diagonals of bicharacters. An ordinary splitting pulls the descended braiding back to B. Conversely a braiding gives a multiplicative section into the central lines.
-* Theorem 3.4.7. The checked exact sequence uses this presentation of the kernel and the character group of B[2] for the cokernel. For an element x of order dividing two, square a lift and evaluate the resulting character at x. [ExtensionObstruction](../../CatLib/GroupTheory/ExtensionObstruction.lean) checks independence of the chosen section. [ExtensionRefinement](../../CatLib/GroupTheory/ExtensionRefinement.lean) constructs a metric refinement when this character is trivial. [ObstructionSurjective](../../CatLib/GroupTheory/ObstructionSurjective.lean) lifts each character of B[2] through a cyclic image. These are pointwise statements for finite abelian groups. The comparison of polynomial functors, including the auxiliary Tate cohomology description of the cokernel, is outside this proof.
+* Theorem 3.4.7. The checked exact sequence uses this presentation of the kernel and the character group of B[2] for the cokernel. For an element x of order dividing two, square a lift and evaluate the resulting character at x. [ExtensionObstruction](../../CatLib/GroupTheory/ExtensionObstruction.lean) checks independence of the chosen section. [ExtensionRefinement](../../CatLib/GroupTheory/ExtensionRefinement.lean) constructs a metric refinement when this character is trivial. [ObstructionSurjective](../../CatLib/GroupTheory/ObstructionSurjective.lean) lifts each character of B[2] through a cyclic image. [Restriction](../../CatLib/GroupTheory/LagrangianExtension/Restriction.lean) proves naturality for the pullback on the quotient followed by pushout along the dual map. On a factor set $j$ evaluated at a third argument this replaces all three arguments by their images.
 
 ### Swap cohomology and naturality
 
@@ -35,6 +35,12 @@ Write D for the character group of B. With B as the marked quotient, [SelfDualCr
 * In $\mathbb Z/4$ the nonzero element $2$ has $2\otimes 2=0$.
 * The inclusion $\mathbb Z/2\to\mathbb Z/4$ induces zero on $H$ and a nonzero map on two-torsion. No natural isomorphism with two-torsion exists.
 * Reduction $\mathbb Z/4\to\mathbb Z/2$ induces zero on $H$ and a nonzero map on $D/2D$. No natural isomorphism with the quotient by doubles exists either.
+
+### The natural cokernel
+
+[Cokernel](../../CatLib/GroupTheory/LagrangianExtension/Cokernel.lean) and [Exact](../../CatLib/GroupTheory/LagrangianExtension/Exact.lean) identify the cokernel with $D/2D=\widehat H^0(C_2,D)$ for the trivial action. Restriction of characters from $B$ to $B[2]$ is onto and its kernel consists of squares. The equivalence commutes with all homomorphisms. [MarkedCokernel](../../CatLib/GroupTheory/LagrangianExtension/MarkedCokernel.lean) transports it along evaluation into the double dual, so $D$ varies covariantly as in the paper.
+
+**[Lemma 3.4.6](https://arxiv.org/pdf/1704.02401v2#page=22) fails as an assertion about functors.** The theorem `coker_counterexample` checks the naturality square on the actual cokernel for reduction modulo two. Every choice of isomorphisms with $H$ at the two cyclic groups fails. This distinguishes the functorial claim from pointwise exactness in Theorem 3.4.7.
 
 ## The pentagon test for Appendix A
 

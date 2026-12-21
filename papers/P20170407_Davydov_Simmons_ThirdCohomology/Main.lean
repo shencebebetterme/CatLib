@@ -11,6 +11,7 @@ public import CatLib.GroupTheory.SelfDualCriterion
 public import papers.P20170407_Davydov_Simmons_ThirdCohomology.Formula24
 public import CatLib.GroupTheory.LagrangianExtension.Additive
 public import CatLib.GroupTheory.LagrangianExtension.Counterexample
+public import CatLib.GroupTheory.LagrangianExtension.MarkedCokernel
 
 /-! # Third Cohomology and Fusion Categories
 
@@ -158,3 +159,22 @@ open CatLib
 #check SwapCohomology.reduction_zero
 #check SwapCohomology.no_natural_torsion
 #check SwapCohomology.no_natural_modTwo
+
+-- The natural cokernel and the failure of Lemma 3.4.6.
+#check SelfDualExt.restrictFactor
+#check SelfDualExt.restrict
+#check SelfDualExt.restrict_apply
+#check SelfDualExt.restrict_comp
+#check SelfDualExt.restrict_id
+#check SelfDualExt.obstruction_natural
+#check SelfDualExt.signEquiv
+#check SelfDualExt.sign_natural
+#check SelfDualExt.tate
+#check SelfDualExt.tate_natural
+#check SelfDualExt.tate_surjective
+#check LagrangianExtension.cokerEquiv
+#check LagrangianExtension.coker_natural
+#check LagrangianExtension.tate_exact
+#check LagrangianExtension.markedEquiv
+#check LagrangianExtension.marked_natural
+#check LagrangianExtension.coker_counterexample

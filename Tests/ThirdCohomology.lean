@@ -9,6 +9,7 @@ import CatLib.GroupTheory.SelfDualCriterion
 import papers.P20170407_Davydov_Simmons_ThirdCohomology.Formula24
 import CatLib.GroupTheory.LagrangianExtension.Additive
 import CatLib.GroupTheory.LagrangianExtension.Counterexample
+import CatLib.GroupTheory.LagrangianExtension.MarkedCokernel
 
 /-! # Soft cohomology and Lagrangian extensions -/
 
@@ -153,3 +154,22 @@ open CatLib
 #print axioms SwapCohomology.reduction_zero
 #print axioms SwapCohomology.no_natural_torsion
 #print axioms SwapCohomology.no_natural_modTwo
+
+-- The natural cokernel and the failure of Lemma 3.4.6.
+#print axioms SelfDualExt.restrictFactor
+#print axioms SelfDualExt.restrict
+#print axioms SelfDualExt.restrict_apply
+#print axioms SelfDualExt.restrict_comp
+#print axioms SelfDualExt.restrict_id
+#print axioms SelfDualExt.obstruction_natural
+#print axioms SelfDualExt.signEquiv
+#print axioms SelfDualExt.sign_natural
+#print axioms SelfDualExt.tate
+#print axioms SelfDualExt.tate_natural
+#print axioms SelfDualExt.tate_surjective
+#print axioms LagrangianExtension.cokerEquiv
+#print axioms LagrangianExtension.coker_natural
+#print axioms LagrangianExtension.tate_exact
+#print axioms LagrangianExtension.markedEquiv
+#print axioms LagrangianExtension.marked_natural
+#print axioms LagrangianExtension.coker_counterexample
