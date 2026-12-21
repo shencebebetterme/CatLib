@@ -15,6 +15,12 @@ The forward proofs work across universes. For the iff statements, testing catego
 
 At each cut the [normalization](../../CatLib/CategoryTheory/Monoidal/StringDiagram/Progressive/Sweep.lean) keeps disjoint through boxes, insertions with empty input and deletions with empty output. The next strip either slides past a disjoint box or [merges across an overlap](../../CatLib/CategoryTheory/Monoidal/StringDiagram/Progressive/Merge.lean). The proof terminates by induction on the number of through boxes and on the certificate of the preceding cut. A closed piece doubles the entire [test matrix](../../CatLib/CategoryTheory/Monoidal/StringDiagram/Progressive/Closed.lean) even when trapped inside a face. No scalar is commuted through a wire in the original category. In the connected case `Diagram.contract` constructs an equivalent connected presentation. When the excess is zero, `Diagram.contract_tree` constructs one using only single-wire seams.
 
+## From strips to the incidence graph
+
+The input is the combinatorial strip description on [page 6](https://arxiv.org/pdf/0904.3449v4#page=6), after separating the nodes by height. The [incidence multigraph](../../CatLib/CategoryTheory/Monoidal/StringDiagram/Network/Incidence.lean) is constructed recursively. Every box gives a vertex, including a box with no inputs or outputs. Identity wires are subdivided by bivalent vertices. Composition inserts one edge for each joined port. The edge list retains parallel edges. Rebracketing changes only the port lists.
+
+The [graph criteria](../../CatLib/CategoryTheory/Monoidal/StringDiagram/Network/Connectivity.lean) use nonemptiness and undirected reachability for connectedness. A tree is a connected graph with one more vertex than internal edges. The proofs identify each matrix entry with the number of vertex assignments compatible with its boundary colors and show that the sum is $2^{\#\text{components}}$. Lean also identifies excess with $E-V+1$. Thus `separable_iff_connected` and `frobenius_iff_tree` use the graph of the original diagram, and `connected_contraction` and `tree_contraction` produce the corresponding presentations with the same boundary.
+
 ## Yang–Baxter operators
 
 [Corollaries 3.2, 3.6 and 3.7](../../CatLib/CategoryTheory/Monoidal/YangBaxterTransport.lean) follow by evaluating the two overlaps on three wires. The initial two operators require only the Frobenius laws. Separability allows arbitrary suffixes on either side of an equation, hence the braid equation and preservation of weak operators.

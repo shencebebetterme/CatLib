@@ -9,6 +9,7 @@ import CatLib.CategoryTheory.Monoidal.StringDiagram.Components
 import CatLib.CategoryTheory.Monoidal.YangBaxterTransport
 import papers.P20090422_McCurdy_Street_FrobeniusInvariance.Proposition38
 import CatLib.CategoryTheory.Monoidal.StringDiagram.Progressive.Criteria
+import CatLib.CategoryTheory.Monoidal.StringDiagram.Network.Connectivity
 
 /-! # What Separable Frobenius Monoidal Functors Preserve
 
@@ -98,3 +99,24 @@ open CatLib CatLib.StringDiagram
 #print axioms Diagram.contract_tree
 #print axioms Diagram.separable_iff
 #print axioms Diagram.frobenius_iff
+
+-- Theorems 3.1 and 3.3 on incidence multigraphs.
+#print axioms respects_edges
+#print axioms Ports.move
+#print axioms Network.matrix_reframe
+#print axioms Network.matrix_tensor
+#print axioms Network.matrix_seq
+#print axioms Network.matrix_box
+#print axioms Network.assignments
+#print axioms Network.connected_iff
+#print axioms Network.mass_matrix
+#print axioms Diagram.network
+#print axioms Diagram.network_excess
+#print axioms Diagram.network_matrix
+#print axioms Diagram.count_components
+#print axioms Diagram.connected_iff
+#print axioms Diagram.tree_iff
+#print axioms Diagram.connected_contraction
+#print axioms Diagram.tree_contraction
+#print axioms Diagram.separable_iff_connected
+#print axioms Diagram.frobenius_iff_tree
