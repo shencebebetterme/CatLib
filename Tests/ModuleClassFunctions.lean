@@ -11,6 +11,8 @@ import CatLib.TensorCategory.Module.ActionEnd.Multiplicity
 import CatLib.TensorCategory.Module.ActionEnd.Reconstruction
 import CatLib.TensorCategory.Module.ActionEnd.StableAlgebra
 import CatLib.TensorCategory.Module.ActionEnd.LeftExactness
+import CatLib.TensorCategory.Module.ActionEnd.SerreNaturality
+import CatLib.TensorCategory.Module.ActionEnd.SerreLineator
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -187,3 +189,19 @@ open CatLib
 #print axioms ActionEnd.unit_mono
 #print axioms ActionEnd.left_faithful
 #print axioms ActionEnd.coend_exact_faithful
+
+-- The relative Serre functor and (5.2).
+#print axioms ActionEnd.Serre.relative
+#print axioms ActionEnd.Serre.pairing
+#print axioms ActionEnd.Serre.duality
+#print axioms ActionEnd.Serre.duality_eq
+#print axioms ActionEnd.Serre.natural
+#print axioms ActionEnd.Serre.duality_post
+#print axioms ActionEnd.Serre.duality_pre
+
+-- The tensor comparison in (5.3) and Definition 5.6.
+#print axioms ActionEnd.Serre.secondIso
+#print axioms ActionEnd.Serre.twist
+#print axioms ActionEnd.Serre.twist_pair
+#print axioms ActionEnd.Serre.twisted
+#print axioms ActionEnd.Serre.pivotal_trace
