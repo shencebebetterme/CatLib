@@ -10,6 +10,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.LeftDescent
 import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.LaxCenter
 import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.RegularInverse
 import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.Restriction
+import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.HopfEquivalence
 
 /-! # Hopf monads on monoidal categories
 
@@ -163,3 +164,16 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms Bimonad.Augmentation.left_pre_iff
 #print axioms Bimonad.Augmentation.right_pre_iff
 #print axioms Bimonad.CentralBialg.leftEquivalence
+
+-- Lemma 5.1(b), Proposition 5.4(b), Theorem 5.7 and Corollary 5.18(b).
+#print axioms Bimonad.LaxCentralBialgebra.opFusion_factor
+#print axioms Bimonad.LaxCentralBialgebra.opFusion_iff
+#print axioms Bimonad.LaxCentralBialgebra.right_factor
+#print axioms Bimonad.LaxCentralBialgebra.crossing_of_pre
+#print axioms Bimonad.CentralBialg.right_criterion
+#print axioms Bimonad.LaxCentralBialgebra.inCenter
+#print axioms Bimonad.LaxCentralBialgebra.Antipode.hopf
+#print axioms Bimonad.LaxCentralBialgebra.Antipode.inverse
+#print axioms Bimonad.LaxCentralBialgebra.Antipode.inverse_opposite
+#print axioms Bimonad.CentralBialg.criterion
+#print axioms Bimonad.CentralBialg.hopfEquivalence
