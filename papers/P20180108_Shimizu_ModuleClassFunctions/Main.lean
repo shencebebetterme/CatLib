@@ -24,6 +24,7 @@ public import CatLib.RepresentationTheory.ExtensionTrace.SimpleModules
 public import CatLib.TensorCategory.Module.ActionEnd.HochschildAction
 public import CatLib.TensorCategory.Module.ActionEnd.ModularFrobenius
 public import CatLib.TensorCategory.Module.ActionEnd.GaussSum
+public import CatLib.TensorCategory.Module.ActionEnd.Cubic
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -393,3 +394,15 @@ open CatLib
 #check AdjointEnd.mate_act
 #check AdjointEnd.mate_twist
 #check AdjointEnd.twisted_weight
+
+-- Cubic modular relation.
+#check AdjointEnd.twist_mul
+#check AdjointEnd.twist_after_mul
+#check AdjointEnd.mul_twist
+#check AdjointEnd.slide_form
+#check AdjointEnd.spun_fourier_twist
+#check AdjointEnd.spun_proj
+#check AdjointEnd.fourier_link
+#check AdjointEnd.modular_braid
+#check AdjointEnd.gauss_unit
+#check AdjointEnd.modular_cube

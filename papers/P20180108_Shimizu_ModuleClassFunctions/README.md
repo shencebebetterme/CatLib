@@ -67,7 +67,7 @@ Write U for the right adjoint of the action. [SecondAdjoint](../../CatLib/Tensor
 
 [AdjointAction](../../CatLib/TensorCategory/Module/ActionEnd/AdjointAction.lean) identifies the action on a tensor product and represents the twist by a generalized element v. [LinkAction](../../CatLib/TensorCategory/Module/ActionEnd/LinkAction.lean) opens the second leg of Q on an object Y. The resulting map P from Y to A ⊗ Y converts the crossing with X to the inverse of the opposite crossing. [LinkSliding](../../CatLib/TensorCategory/Module/ActionEnd/LinkSliding.lean) gives the corresponding half-braiding identity. [GaussSum](../../CatLib/TensorCategory/Module/ActionEnd/GaussSum.lean) proves that applying λT on the A leg of P gives λ(v) times the inverse twist on Y. This step requires just invariance of λ under the half-braiding.
 
-The input `AdjointEnd.ModularRelations` is still external. It states (7.6) for those specific operators. The proof does not yet derive a functional satisfying (7.5) and the relations from the nondegeneracy of Q.
+[TwistProduct](../../CatLib/TensorCategory/Module/ActionEnd/TwistProduct.lean) transports the pairing through the half-braiding. [SpunFourier](../../CatLib/TensorCategory/Module/ActionEnd/SpunFourier.lean) and [ReadLink](../../CatLib/TensorCategory/Module/ActionEnd/ReadLink.lean) give the identity on Q that yields the [cubic relation](../../CatLib/TensorCategory/Module/ActionEnd/Cubic.lean). The multiplier λ(v) is nonzero whenever S is invertible. Thus the first relation of (7.6) holds for the functional constructed above. The fourth power relation and the normalization and integral equations (7.5) remain to be derived.
 
 ## Application to reconstruction
 
