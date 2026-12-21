@@ -8,6 +8,7 @@ module
 public import CatLib.CategoryTheory.Monoidal.StringDiagram.Components
 public import CatLib.CategoryTheory.Monoidal.YangBaxterTransport
 public import papers.P20090422_McCurdy_Street_FrobeniusInvariance.Proposition38
+public import CatLib.CategoryTheory.Monoidal.StringDiagram.Progressive.Criteria
 
 /-! # What Separable Frobenius Monoidal Functors Preserve
 
@@ -73,3 +74,27 @@ open CatLib CatLib.StringDiagram
 #check YangBaxter.reset_weak
 #check YangBaxter.reset_not_iso
 #check YangBaxter.reset_not_conjugate
+
+-- Theorems 3.1 and 3.3 on arbitrary progressive diagrams.
+#check Move.unique
+#check Block.interchange
+#check Block.sweep
+#check Block.Piece.after
+#check Block.Piece.before
+#check Block.Piece.forward
+#check Block.Piece.backward
+#check Block.intervals
+#check Block.Overlap.merge
+#check Block.slide_right
+#check Block.Row.cut
+#check Block.doubles_closed
+#check Block.Normal.count_eq
+#check Block.Normal.one
+#check Block.Normal.append
+#check Block.normal
+#check Block.match_label
+#check Diagram.colorings_power
+#check Diagram.contract
+#check Diagram.contract_tree
+#check Diagram.separable_iff
+#check Diagram.frobenius_iff
