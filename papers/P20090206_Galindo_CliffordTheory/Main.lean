@@ -10,6 +10,7 @@ public import CatLib.TensorCategory.Grading.Clifford.UnitFactor
 public import CatLib.TensorCategory.Grading.Clifford.Product
 public import CatLib.TensorCategory.Grading.Clifford.StrongProduct
 public import CatLib.TensorCategory.Grading.Clifford.Theorem
+public import CatLib.Models.GradedVec.StrongCounterexample
 
 /-! # Clifford theory for tensor categories
 
@@ -107,3 +108,10 @@ open CatLib CatLib.FusionGrading
 #check TensorGrading.Strong.base_class
 #check TensorGrading.Strong.base_simple
 #check TensorGrading.Strong.clifford
+
+-- Lemma 3.1 fails for nonrigid tensor categories under Definition 1.3.
+#check GradedVec.coarsen
+#check GradedVec.strong_of_factor
+#check GradedVec.unit_of_invertible
+#check Bicyclic.factor
+#check Bicyclic.counterexample
