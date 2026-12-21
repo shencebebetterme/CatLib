@@ -9,6 +9,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad
 import CatLib.CategoryTheory.Monoidal.Bimonad.LeftDescent
 import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.LaxCenter
 import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.RegularInverse
+import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.Restriction
 
 /-! # Hopf monads on monoidal categories
 
@@ -152,3 +153,13 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms CentralBialg.recover_map
 #print axioms CentralBialg.image_iff
 #print axioms CentralBialg.equivalence
+
+-- Lemma 5.1(a), Proposition 5.4(a) and Corollary 5.18(a).
+#print axioms Bimonad.Galois.fusion_iff
+#print axioms Bimonad.Galois.left
+#print axioms Bimonad.Galois.right
+#print axioms Bimonad.LaxCentralBialgebra.antipode_cross
+#print axioms Bimonad.CentralBialg.left_criterion
+#print axioms Bimonad.Augmentation.left_pre_iff
+#print axioms Bimonad.Augmentation.right_pre_iff
+#print axioms Bimonad.CentralBialg.leftEquivalence
