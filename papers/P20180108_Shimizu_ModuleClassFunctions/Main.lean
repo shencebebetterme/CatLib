@@ -22,6 +22,7 @@ public import CatLib.TensorCategory.Module.ActionEnd.RegularReynolds
 public import CatLib.TensorCategory.Module.ActionEnd.SecondLayer
 public import CatLib.RepresentationTheory.ExtensionTrace.SimpleModules
 public import CatLib.TensorCategory.Module.ActionEnd.HochschildAction
+public import CatLib.TensorCategory.Module.ActionEnd.ModularFrobenius
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -368,3 +369,13 @@ open CatLib
 #check GradedModular.fourth
 #check GradedModular.third
 #check GradedModular.from_relations
+
+-- Modularity and the Frobenius pairing.
+#check ActionEnd.Reynolds.exists_central_form
+#check ActionEnd.Reynolds.dual_regular
+#check AdjointEnd.right_ext
+#check AdjointEnd.transparent_proj
+#check AdjointEnd.transparent_simple
+#check AdjointEnd.unimodular
+#check AdjointEnd.exists_invariant
+#check AdjointEnd.fourier_iso

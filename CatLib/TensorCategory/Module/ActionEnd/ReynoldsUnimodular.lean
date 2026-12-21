@@ -87,8 +87,8 @@ theorem lift_colimits : PreservesFiniteColimits (lift k C M) := by
     preservesFiniteColimits_of_natIso (inductionIso k C M a).symm
   exact preservesFiniteColimits_of_reflects_of_preserves _ (J)
 
-theorem exists_form (u : letI ft := finiteTensorOfExact k ex hi; letI := ft.rigid; letI := ft.abelian; IsUnimodularCategory (DualModuleCategory C M k)) :
-    ∃ t : B ⟶ 𝟙_ C, PerfectEvaluation (μ[B] ≫ t) := by
+theorem exists_central_form (u : letI ft := finiteTensorOfExact k ex hi; letI := ft.rigid; letI := ft.abelian; IsUnimodularCategory (DualModuleCategory C M k)) :
+    ∃ t : Z ⟶ 𝟙_ (Center C), PerfectEvaluation (μ[Z] ≫ t) := by
   let := finiteTensorOfExact k ex hi
   let := CentralEnd.finiteTensor k C
   let := (finiteTensorOfExact k ex hi).rigid
@@ -97,7 +97,11 @@ theorem exists_form (u : letI ft := finiteTensorOfExact k ex hi; letI := ft.rigi
   let := lift_colimits k C M ex hi
   let : ((J) ⋙ Center.forget (D)).PreservesMonomorphisms :=
     preservesMonomorphisms_of_rightExactMonoidal k _
-  obtain ⟨t,h⟩ := perfect_of_unimodular k (L) (center_unimodular k C) u
+  exact perfect_of_unimodular k (L) (center_unimodular k C) u
+
+theorem exists_form (u : letI ft := finiteTensorOfExact k ex hi; letI := ft.rigid; letI := ft.abelian; IsUnimodularCategory (DualModuleCategory C M k)) :
+    ∃ t : B ⟶ 𝟙_ C, PerfectEvaluation (μ[B] ≫ t) := by
+  obtain ⟨t,h⟩ := exists_central_form k C M ex hi u
   obtain ⟨p,hp⟩ := h.pairing
   let q := mapExactPairing (Center.forget C) Z Z
   have e : q.evaluation' = μ[B] ≫ t.f := by
