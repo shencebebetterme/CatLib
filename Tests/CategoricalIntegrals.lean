@@ -10,6 +10,7 @@ import CatLib.FusionCategory.Integrals.ProjectiveCenter
 import CatLib.HopfAlgebra.Indicators.Comparison
 import CatLib.HopfAlgebra.Sweedler.CartanCounterexample
 import CatLib.FusionCategory.Integrals.CartanRank
+import CatLib.HopfAlgebra.Indicators.Gauge
 
 /-! # Integrals for finite tensor categories
 
@@ -134,3 +135,13 @@ open CatLib FusionCenter Integrals
 #print axioms cartanCoordinates_injective
 #print axioms cartanCoordinates_range
 #print axioms cartan_rank_of_symmetric
+
+-- Corollary 6.4 for tensor equivalences over any field.
+#print axioms HopfIndicator.interleave
+#print axioms HopfIndicator.step_mix
+#print axioms HopfIndicator.mixed_power
+#print axioms HopfIndicator.mixed_trace
+#print axioms HopfIndicator.twist
+#print axioms HopfIndicator.power_map
+#print axioms HopfIndicator.traceIndicator_equiv
+#print axioms HopfIndicator.gauge

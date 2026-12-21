@@ -21,7 +21,9 @@ Let `a` be an adjunction between the forgetful functor from the center and a rig
 
 For a finite-dimensional Hopf algebra H, [Coordinates](../../CatLib/HopfAlgebra/Indicators/Coordinates.lean) identifies the underlying space of induction of a line with H. [IntegralPair](../../CatLib/HopfAlgebra/Indicators/IntegralPair.lean) identifies the normalized pair with left integrals of H and its convolution dual. [Sweedler](../../CatLib/HopfAlgebra/Indicators/Sweedler.lean) computes the effect of adding one strand by a partial trace. [Comparison](../../CatLib/HopfAlgebra/Indicators/Comparison.lean) proves Theorem 6.3 for every positive degree, including degree one. The comparison uses the actual representation category and the trace of the antipode composed with the preceding convolution power.
 
-The construction uses CatLib's chosen duals. Corollary 6.4 on gauge invariance remains open in this reader.
+[Gauge](../../CatLib/HopfAlgebra/Indicators/Gauge.lean) proves Corollary 6.4 for a linear tensor equivalence between finite module categories over any field. The trace parameter n is degree n+1. Reconstruction supplies the twist and a bialgebra isomorphism. Compatibility with the forgetful functors is derived.
+
+The proof of [Kashina–Montgomery–Ng, Theorem 2.2](https://arxiv.org/pdf/0910.1628#page=5) here uses convolution and cyclicity of ordinary trace. Write J = ∑ d ⊗ e and J⁻¹ = ∑ f ⊗ g, with coproduct J⁻¹Δ(−)J. For positive n, [mixed_power](../../CatLib/HopfAlgebra/Indicators/MixedPower.lean) recovers the ordinary power Pₙ(x) as ∑ d Pₙᴶ(f x e) g. The induction uses the twist cocycle and the [interleaving identity](../../CatLib/HopfAlgebra/Indicators/Interleave.lean) obtained by factoring (AB)ⁿ⁺¹ as A(BA)ⁿB in a convolution algebra. [Cyclicity](../../CatLib/HopfAlgebra/Indicators/Twist.lean) moves the two outer factors of the twisted antipode into precisely this contraction. The zeroth power follows separately from the counit.
 
 ## Counterexample to Theorem 5.8 in arXiv v1
 
