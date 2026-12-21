@@ -12,6 +12,8 @@ public import papers.P20170407_Davydov_Simmons_ThirdCohomology.Formula24
 public import CatLib.GroupTheory.LagrangianExtension.Additive
 public import CatLib.GroupTheory.LagrangianExtension.Counterexample
 public import CatLib.GroupTheory.LagrangianExtension.MarkedCokernel
+public import CatLib.GroupTheory.LagrangianExtension.Natural
+public import CatLib.GroupTheory.LagrangianExtension.TateSequence
 
 /-! # Third Cohomology and Fusion Categories
 
@@ -178,3 +180,35 @@ open CatLib
 #check LagrangianExtension.markedEquiv
 #check LagrangianExtension.marked_natural
 #check LagrangianExtension.coker_counterexample
+
+-- Section 3.4, base change for metric extensions.
+#check ScalarH3.precomp
+#check ScalarH3.softMap
+#check LagrangianExtension.baseChange
+#check LagrangianExtension.baseChange_eq
+#check LagrangianExtension.baseChange_lines
+#check LagrangianExtension.fromForms_natural
+#check LagrangianExtension.ordinary_of_paired_sections
+#check LagrangianExtension.forget_natural
+
+-- Theorem 3.4.7, naturality of the kernel and pointwise exactness.
+#check AdditiveInvariant.decompose
+#check AdditiveInvariant.compare_natural
+#check SwapCohomology.generator_tensor
+#check SwapCohomology.generator_map
+#check QuadraticSign.diagonal_of_sign
+#check QuadraticSign.realize
+#check QuadraticSign.sign_map
+#check SelfDualExt.pointwise
+#check SelfDualExt.cyclicSwap_map
+#check LagrangianExtension.onKernel_rep
+#check LagrangianExtension.onKernel_mul
+#check LagrangianExtension.signCoordinates
+#check LagrangianExtension.signCoordinates_rep
+#check LagrangianExtension.cyclicKernel_natural
+#check LagrangianExtension.kernelSwap
+#check LagrangianExtension.kernelSwap_natural
+#check LagrangianExtension.includeSwap
+#check LagrangianExtension.includeSwap_natural
+#check LagrangianExtension.projectSwap
+#check LagrangianExtension.swap_exact

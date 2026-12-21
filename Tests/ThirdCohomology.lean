@@ -10,6 +10,8 @@ import papers.P20170407_Davydov_Simmons_ThirdCohomology.Formula24
 import CatLib.GroupTheory.LagrangianExtension.Additive
 import CatLib.GroupTheory.LagrangianExtension.Counterexample
 import CatLib.GroupTheory.LagrangianExtension.MarkedCokernel
+import CatLib.GroupTheory.LagrangianExtension.Natural
+import CatLib.GroupTheory.LagrangianExtension.TateSequence
 
 /-! # Soft cohomology and Lagrangian extensions -/
 
@@ -173,3 +175,35 @@ open CatLib
 #print axioms LagrangianExtension.markedEquiv
 #print axioms LagrangianExtension.marked_natural
 #print axioms LagrangianExtension.coker_counterexample
+
+-- Section 3.4, base change for metric extensions.
+#print axioms ScalarH3.precomp
+#print axioms ScalarH3.softMap
+#print axioms LagrangianExtension.baseChange
+#print axioms LagrangianExtension.baseChange_eq
+#print axioms LagrangianExtension.baseChange_lines
+#print axioms LagrangianExtension.fromForms_natural
+#print axioms LagrangianExtension.ordinary_of_paired_sections
+#print axioms LagrangianExtension.forget_natural
+
+-- Theorem 3.4.7, naturality of the kernel and pointwise exactness.
+#print axioms AdditiveInvariant.decompose
+#print axioms AdditiveInvariant.compare_natural
+#print axioms SwapCohomology.generator_tensor
+#print axioms SwapCohomology.generator_map
+#print axioms QuadraticSign.diagonal_of_sign
+#print axioms QuadraticSign.realize
+#print axioms QuadraticSign.sign_map
+#print axioms SelfDualExt.pointwise
+#print axioms SelfDualExt.cyclicSwap_map
+#print axioms LagrangianExtension.onKernel_rep
+#print axioms LagrangianExtension.onKernel_mul
+#print axioms LagrangianExtension.signCoordinates
+#print axioms LagrangianExtension.signCoordinates_rep
+#print axioms LagrangianExtension.cyclicKernel_natural
+#print axioms LagrangianExtension.kernelSwap
+#print axioms LagrangianExtension.kernelSwap_natural
+#print axioms LagrangianExtension.includeSwap
+#print axioms LagrangianExtension.includeSwap_natural
+#print axioms LagrangianExtension.projectSwap
+#print axioms LagrangianExtension.swap_exact
