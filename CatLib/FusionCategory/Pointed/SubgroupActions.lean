@@ -45,7 +45,8 @@ theorem basis_product (a b : P.H) :
 section
 variable {U V W D E Y : TwistedGradedVec ω h}
 omit [Finite G] in
-private theorem evaluate (f : U ⊗ V ⟶ D) (g : D ⊗ W ⟶ Y) (i : V ⊗ W ⟶ E) (j : U ⊗ E ⟶ Y)
+/-- Evaluate an associativity square on three homogeneous vectors. -/
+theorem evaluate_assoc (f : U ⊗ V ⟶ D) (g : D ⊗ W ⟶ Y) (i : V ⊗ W ⟶ E) (j : U ⊗ E ⟶ Y)
     (eq : f ▷ W ≫ g = (α_ U V W).hom ≫ U ◁ i ≫ j)
     {a b c d e t : G} (p : a*b = d) (q : d*c = t) (r : b*c = e) (s : a*e = t)
     (x : U.obj.obj ⟨a⟩) (y : V.obj.obj ⟨b⟩) (z : W.obj.obj ⟨c⟩) :
@@ -77,7 +78,7 @@ theorem left_assoc {x y t : G} (a b : P.H) (p : b.val*x = y)
     (q : a.val*y = t) (r : (a*b).val*x = t) (v : fiber M x) :
     (P.ψ a b : k) • left M (a*b) r v =
       (ω a b x : k) • left M a q (left M b p v) := by
-  have z := evaluate _ _ _ _ M.left_assoc rfl r p q (P.basis a) (P.basis b) v
+  have z := evaluate_assoc _ _ _ _ M.left_assoc rfl r p q (P.basis a) (P.basis b) v
   rw [basis_product,pureTensor_smul_left,map_smul] at z
   exact z
 
@@ -85,7 +86,7 @@ theorem middle_assoc {x y z t : G} (a : P.H) (b : Q.H)
     (p : a.val*x = y) (q : y*b.val = t) (r : x*b.val = z) (s : a.val*z = t) (v : fiber M x) :
     right M b q (left M a p v) =
       (ω a x b : k) • left M a s (right M b r v) :=
-  evaluate _ _ _ _ M.middle_assoc p q r s (P.basis a) v (Q.basis b)
+  evaluate_assoc _ _ _ _ M.middle_assoc p q r s (P.basis a) v (Q.basis b)
 
 theorem right_assoc {x y t : G} (a b : Q.H) (p : x*a.val = y)
     (q : y*b.val = t) (r : x*(a*b).val = t) (v : fiber M x) :
@@ -94,7 +95,7 @@ theorem right_assoc {x y t : G} (a b : Q.H) (p : x*a.val = y)
   have e : M.actRight ▷ (B).X ≫ M.actRight =
       (α_ M.X (B).X (B).X).hom ≫ M.X ◁ μ[(B).X] ≫ M.actRight := by
     rw [M.right_assoc,Iso.hom_inv_id_assoc]
-  have z := evaluate _ _ _ _ e p q rfl r v (Q.basis a) (Q.basis b)
+  have z := evaluate_assoc _ _ _ _ e p q rfl r v (Q.basis a) (Q.basis b)
   rw [basis_product,pureTensor_smul_right,map_smul] at z
   exact z
 

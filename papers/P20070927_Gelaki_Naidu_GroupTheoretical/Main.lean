@@ -15,6 +15,7 @@ public import CatLib.Models.GradedVec.DoubleCosets
 public import CatLib.GroupTheory.Naidu.ScalarCounterexample
 public import CatLib.FusionCategory.Pointed.StabilizerOperators
 public import CatLib.FusionCategory.Pointed.StabilizerClassification
+public import CatLib.FusionCategory.Pointed.StabilizerExtension
 
 /-! # Some properties of group-theoretical categories
 
@@ -204,3 +205,25 @@ open CatLib.GroupTheoreticalCategory
 #check CatLib.GelakiNaidu.exists_explicit_basis
 #check CatLib.GelakiNaidu.evaluation_label
 #check CatLib.GelakiNaidu.simple_classification
+
+-- The corrected Theorem 5.2 on the balanced tensor product and the group of invertible classes.
+#check CatLib.GelakiNaidu.pair_left
+#check CatLib.GelakiNaidu.pair_right
+#check CatLib.GelakiNaidu.pair_balance
+#check CatLib.GelakiNaidu.exists_pair_ne_zero
+#check CatLib.GelakiNaidu.BasedEigen.mul
+#check CatLib.GelakiNaidu.BasedEigen.translate
+#check CatLib.GelakiNaidu.acts_iff
+#check CatLib.GelakiNaidu.exists_scalar
+#check CatLib.GelakiNaidu.ActsBy.product
+#check CatLib.GelakiNaidu.scalar_normalizer
+#check CatLib.GelakiNaidu.ActsBy.trivializes
+#check CatLib.GelakiNaidu.invertible_of_line
+#check CatLib.GelakiNaidu.realize_scalar
+#check CatLib.GelakiNaidu.ActsBy.iso
+#check CatLib.GelakiNaidu.realize_unit
+#check CatLib.GelakiNaidu.in_range_iff
+#check CatLib.GelakiNaidu.unit_product
+#check CatLib.GelakiNaidu.exists_coordinates
+#check CatLib.GelakiNaidu.scalar_bijection
+#check CatLib.GelakiNaidu.crossed_product

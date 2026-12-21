@@ -34,7 +34,7 @@ The neutral simples are precisely those supported on H. The [neutral tensor equi
 
 For a simple bimodule, [invertibility](../../CatLib/FusionCategory/Pointed/BimoduleInvertible.lean) is equivalent to simplicity as a right module. Equivalently its fibres have rank one throughout a single normalizer coset and vanish elsewhere. The [homomorphism to N_G(H)/H](../../CatLib/FusionCategory/Pointed/NormalizerHom.lean) has kernel exactly the invertibles with nonzero identity fibre.
 
-Theorem 5.2 is checked in intrinsic coordinates.
+Theorem 5.2 has two checked descriptions. The intrinsic one uses the extension by characters. The scalar one below uses the paper’s operators and corrects (5).
 
 * The [kernel](../../CatLib/FusionCategory/Pointed/CharacterKernel.lean) is Hom(H, kˣ). [Twisting the regular left action](../../CatLib/TensorCategory/Module/RegularTwist.lean) realizes its elements. Every graded endomorphism of the subgroup algebra [comes from a unique character](../../CatLib/Models/GradedVec/Twist/SubgroupCharacters.lean).
 * A normalizer coset belongs to the image K precisely when its free right line admits a [commuting left action](../../CatLib/FusionCategory/Pointed/NormalizerAction.lean). The [internal end of this line](../../CatLib/FusionCategory/Pointed/NormalizerMultiplier.lean) gives a cochain φ on H. Membership in K is equivalent to φ differing from ψ by a coboundary.
@@ -48,7 +48,14 @@ Theorem 5.2 is checked in intrinsic coordinates.
 
 [Multiplier](../../CatLib/GroupTheory/Naidu/Multiplier.lean) compares (1) with the multiplier in a basis obtained by right translation. [StabilizerOperators](../../CatLib/FusionCategory/Pointed/StabilizerOperators.lean) identifies (1) with the multiplier of the left translation followed by the right translation in (2) on the actual fibre. This uses the opposite group and inverts the associator to convert conventions.
 
-[CorrectedProduct](../../CatLib/GroupTheory/Naidu/CorrectedProduct.lean) gives a replacement for (5). In right-translated coordinates the product at xy contributes θₕ(x,y), the transgression of ω. Moving to the representative xy k adds θₕ(xy,k) and the regular bimodule scalar ψ(b,k)/ψ(k,k⁻¹bk), where b = (xy)⁻¹h(xy). Converting the three fibres back to (2) gives `correctedBeta`. Lean proves (6) and the character property in (7) with this coefficient for all choices of representatives. The identification with the balanced product of bimodules remains to be checked.
+[CorrectedProduct](../../CatLib/GroupTheory/Naidu/CorrectedProduct.lean) gives a replacement for (5). In right-translated coordinates the product at xy contributes θₕ(x,y), the transgression of ω. Moving to the representative xy k adds θₕ(xy,k) and the regular bimodule scalar ψ(b,k)/ψ(k,k⁻¹bk), where b = (xy)⁻¹h(xy). Converting the three fibres back to (2) gives `correctedBeta`. Lean proves (6) and the character property in (7) with this coefficient for all choices of representatives.
+
+### The corrected Theorem 5.2
+
+* [BalancedFibres](../../CatLib/FusionCategory/Pointed/BalancedFibres.lean) evaluates the left action, right action and balancing relation on pure tensors. [BalancedNonzero](../../CatLib/FusionCategory/Pointed/BalancedNonzero.lean) uses a free right line to prove nonvanishing in the quotient.
+* [StabilizerProduct](../../CatLib/FusionCategory/Pointed/StabilizerProduct.lean) computes the two successive scalars for multiplication and change of representative. [StabilizerScalars](../../CatLib/FusionCategory/Pointed/StabilizerScalars.lean) proves the resulting formula on the actual balanced tensor product in the coordinates (2).
+* [StabilizerLabels](../../CatLib/FusionCategory/Pointed/StabilizerLabels.lean) specializes Theorem 5.1 to lines. Each solution of dρ = ψˣ gives a unique invertible simple class at x. [StabilizerUnits](../../CatLib/FusionCategory/Pointed/StabilizerUnits.lean) identifies K with the cosets where such a solution exists and transports multiplication to the units of the skeleton.
+* In [StabilizerExtension](../../CatLib/FusionCategory/Pointed/StabilizerExtension.lean), `exists_coordinates` supplies representatives, trivializations and representative changes. For every such choice, `crossed_product` proves a group isomorphism from K × Ĥ with the corrected law to the invertible classes. It sends (g,χ) to the class with support g and scalar action η_g χ. The first coordinates multiply in K. The second coordinates multiply as ν(g,h) χ (ᵍχ′) with ν given by (7) using `correctedBeta`.
 
 ## Universal grading groups
 

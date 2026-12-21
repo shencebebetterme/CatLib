@@ -13,6 +13,7 @@ import CatLib.Models.GradedVec.DoubleCosets
 import CatLib.GroupTheory.Naidu.ScalarCounterexample
 import CatLib.FusionCategory.Pointed.StabilizerOperators
 import CatLib.FusionCategory.Pointed.StabilizerClassification
+import CatLib.FusionCategory.Pointed.StabilizerExtension
 
 /-! # Double-coset series and full products -/
 
@@ -198,3 +199,25 @@ open CatLib.GroupTheoreticalCategory
 #print axioms CatLib.GelakiNaidu.exists_explicit_basis
 #print axioms CatLib.GelakiNaidu.evaluation_label
 #print axioms CatLib.GelakiNaidu.simple_classification
+
+-- The corrected Theorem 5.2 on the balanced tensor product and the group of invertible classes.
+#print axioms CatLib.GelakiNaidu.pair_left
+#print axioms CatLib.GelakiNaidu.pair_right
+#print axioms CatLib.GelakiNaidu.pair_balance
+#print axioms CatLib.GelakiNaidu.exists_pair_ne_zero
+#print axioms CatLib.GelakiNaidu.BasedEigen.mul
+#print axioms CatLib.GelakiNaidu.BasedEigen.translate
+#print axioms CatLib.GelakiNaidu.acts_iff
+#print axioms CatLib.GelakiNaidu.exists_scalar
+#print axioms CatLib.GelakiNaidu.ActsBy.product
+#print axioms CatLib.GelakiNaidu.scalar_normalizer
+#print axioms CatLib.GelakiNaidu.ActsBy.trivializes
+#print axioms CatLib.GelakiNaidu.invertible_of_line
+#print axioms CatLib.GelakiNaidu.realize_scalar
+#print axioms CatLib.GelakiNaidu.ActsBy.iso
+#print axioms CatLib.GelakiNaidu.realize_unit
+#print axioms CatLib.GelakiNaidu.in_range_iff
+#print axioms CatLib.GelakiNaidu.unit_product
+#print axioms CatLib.GelakiNaidu.exists_coordinates
+#print axioms CatLib.GelakiNaidu.scalar_bijection
+#print axioms CatLib.GelakiNaidu.crossed_product
