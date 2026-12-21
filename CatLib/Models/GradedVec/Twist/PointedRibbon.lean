@@ -134,13 +134,13 @@ theorem dimension (X : RibbonModel v) [h : Simple X] : ribbonTrace ℂ (ribbon v
   change quantumDimension ℂ (𝟙 X ≫ ((pivot v).iso.hom.app X ≫
     (drinfeldIso X).inv) ≫ (drinfeldIso X).hom) = _
   rw [Category.id_comp, Category.assoc, Iso.inv_hom_id, Category.comp_id]
-  exact @TwistedGradedVec.normalizedPivot_simple G _ _ _ v.property.pentagon X h
+  exact @TwistedGradedVec.normalizedPivot_simple G ℂ _ _ _ _ _ v.property.pentagon X h
 
 /-- The twist of the degree-`a` line has scalar `c(a,a)`. -/
 theorem twist_line (a : G) :
     (ribbon v).θ.hom.app (line v a) = (v.val.2 a a : ℂ) • 𝟙 (line v a) := by
   refine pivotalTwist_of_self_braiding ℂ (pivot v) (line v a) ?_ _ ?_
-  · exact @TwistedGradedVec.normalizedPivot_simple G _ _ _ v.property.pentagon
+  · exact @TwistedGradedVec.normalizedPivot_simple G ℂ _ _ _ _ _ v.property.pentagon
       (line v a) (simple_line v a)
   · exact self_line v a
 

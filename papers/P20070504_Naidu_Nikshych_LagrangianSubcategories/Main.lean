@@ -17,6 +17,15 @@ Deepak Naidu and Dmitri Nikshych, [arXiv:0705.0665v2](https://arxiv.org/abs/0705
 
 open CatLib CatLib.TwistedGradedVec CatLib.TwistedGradedVec.SubgroupDatum
 
+-- Pivotal normalization over the ground field.
+#check pivotal_of_tensor_simples_over
+#check pointed_spherical_over
+#check normalizedPivot_simple
+#check centerRibbon_modular
+#check centerDimension_eq_sum
+#check TwistedDouble.quantumDim_eq_finrank
+#check TwistedDouble.twistScalar_label
+
 -- Theorems 1.1 and 1.2. The trivial cocycle is included.
 #check DoubleTriple.Alternating
 #check TwistedDouble.subcategoryClassification

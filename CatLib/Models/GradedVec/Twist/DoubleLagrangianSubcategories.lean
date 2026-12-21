@@ -21,7 +21,7 @@ open scoped Classical
 attribute [local instance] centerRigid fusionCategory_center braidedFusionCenter
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 700000
-variable {G : Type} [Group G] [Fintype G] {ω : G → G → G → ℂˣ}
+variable {G k : Type} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Fintype G] {ω : G → G → G → kˣ}
   (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
 local notation "T" => TwistedGradedVec ω h
 local notation "Z" => Center (TwistedGradedVec ω h)
@@ -33,19 +33,19 @@ local notation "S" => subcategoryClassification h n
 
 /-- Self-centralizing subcategories on which the canonical twist,
 read on graded fibers by the inverse equivalence, is trivial. -/
-def IsLagrangian (D : ClosedSimpleClasses ℂ (Rep h n)) : Prop :=
+def IsLagrangian (D : ClosedSimpleClasses k (Rep h n)) : Prop :=
   D.centralizer = D ∧ ∀ M, D.property M →
     (centerRibbon h).θ.hom.app ((E).inverse.obj M) = 𝟙 _
 
 attribute [local instance] Abelian.hasFiniteBiproducts
 
 theorem isLagrangian_iff_dimension [Fintype (SimpleClass (Rep h n))]
-    (D : ClosedSimpleClasses ℂ (Rep h n)) :
+    (D : ClosedSimpleClasses k (Rep h n)) :
     IsLagrangian h n D ↔ D ≤ D.centralizer ∧ D.fpDim = Fintype.card G ∧
       ∀ M, D.property M → (centerRibbon h).θ.hom.app ((E).inverse.obj M) = 𝟙 _ := by
   let : (E).functor.Additive := Functor.additive_of_preserves_binary_products _
   have nd := IsMugerNondegenerate.of_equivalence (E).functor
-    (isMugerNondegenerate_center ℂ)
+    (isMugerNondegenerate_center k)
   have d := D.fpDim_mul_centralizer_of_ambient_nondegenerate nd
   rw [globalFPDim] at d
   constructor
@@ -84,13 +84,13 @@ theorem isLagrangian_iff (P : DoubleTriple ω) :
 /-- Theorems 1.1 and 1.2 for the actual right-module category of the double. -/
 def lagrangianClassification :
     {P : DoubleTriple ω // P.Alternating} ≃
-    {D : ClosedSimpleClasses ℂ (Rep h n) // IsLagrangian h n D} :=
+    {D : ClosedSimpleClasses k (Rep h n) // IsLagrangian h n D} :=
   (S).subtypeEquiv fun P => (isLagrangian_iff h n P).symm
 
 /-- Theorem 1.3. The class of a module category with pointed dual
 determines a unique Lagrangian fusion subcategory, and conversely. -/
 def pointedDualEquiv : PointedDualClasses h ≃
-    {D : ClosedSimpleClasses ℂ (Rep h n) // IsLagrangian h n D} :=
+    {D : ClosedSimpleClasses k (Rep h n) // IsLagrangian h n D} :=
   (PointedDualClasses.alternatingEquiv h).trans (lagrangianClassification h n)
 
 theorem pointedDualEquiv_model (M : PointedDualClasses h)

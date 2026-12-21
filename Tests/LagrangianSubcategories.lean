@@ -15,6 +15,15 @@ Deepak Naidu and Dmitri Nikshych, [arXiv:0705.0665v2](https://arxiv.org/abs/0705
 
 open CatLib CatLib.TwistedGradedVec CatLib.TwistedGradedVec.SubgroupDatum
 
+-- Pivotal normalization over the ground field.
+#print axioms pivotal_of_tensor_simples_over
+#print axioms pointed_spherical_over
+#print axioms normalizedPivot_simple
+#print axioms centerRibbon_modular
+#print axioms centerDimension_eq_sum
+#print axioms TwistedDouble.quantumDim_eq_finrank
+#print axioms TwistedDouble.twistScalar_label
+
 -- Theorems 1.1 and 1.2. The trivial cocycle is included.
 #print axioms DoubleTriple.Alternating
 #print axioms TwistedDouble.subcategoryClassification
@@ -71,3 +80,11 @@ open CatLib CatLib.TwistedGradedVec CatLib.TwistedGradedVec.SubgroupDatum
 #print axioms DoubleTriple.intersection_image
 #print axioms TwistedDouble.canonical_isLagrangian
 #print axioms TwistedDouble.canonical_intersection
+
+-- The classification uses the given coefficient field throughout.
+noncomputable example {k G : Type} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Fintype G]
+    {ω : G → G → G → kˣ} (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω) :
+    letI := TwistedDouble.repBraidedFusion h n
+    {P : DoubleTriple ω // P.Alternating} ≃
+      {S : ClosedSimpleClasses k (TwistedDouble.Rep h n) // TwistedDouble.IsLagrangian h n S} :=
+  TwistedDouble.lagrangianClassification h n

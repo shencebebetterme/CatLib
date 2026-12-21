@@ -16,7 +16,7 @@ open CategoryTheory MonoidalCategory FusionCenter TwistedGradedVec GradedVec
 open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts centerRigid fusionCategory_center braidedFusionCenter
 set_option maxHeartbeats 850000
-variable {G : Type} [Group G] [Fintype G] {ω : G → G → G → ℂˣ}
+variable {G k : Type} [Field k] [Group G] [Fintype G] {ω : G → G → G → kˣ}
     (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
 local notation "T" => TwistedGradedVec ω h
 local notation "Z" => Center (TwistedGradedVec ω h)
@@ -61,7 +61,7 @@ theorem fluxTriple_iff (H : Subgroup G) [H.Normal] (X : Z) :
   have e : b = 1 := Subgroup.mem_bot.mp hb
   subst b
   intro v
-  change centralTransport X 1 _ v = ((1 : ℂˣ) : ℂ) • v
+  change centralTransport X 1 _ v = ((1 : kˣ) : k) • v
   rw [Units.val_one,one_smul]
   exact (conjugationAction X).transport_one n a v
 

@@ -23,14 +23,14 @@ open scoped Classical
 attribute [local instance] centerRigid fusionCategory_center braidedFusionCenter
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 700000
-variable {G : Type} [Group G] [Fintype G] {ω : G → G → G → ℂˣ}
+variable {G k : Type} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Fintype G] {ω : G → G → G → kˣ}
   (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
 local notation "T" => TwistedGradedVec ω h
 local notation "Z" => Center (TwistedGradedVec ω h)
 
 /-- Self-centralizing and isotropic for the specified ribbon structure. -/
-def ClosedSimpleClasses.IsRibbonLagrangian {k C : Type*} [Field k] [IsAlgClosed k]
-    [Category* C] [BraidedFusionCategory k C] (S : ClosedSimpleClasses k C)
+def ClosedSimpleClasses.IsRibbonLagrangian {K C : Type*} [Field K] [IsAlgClosed K]
+    [Category* C] [BraidedFusionCategory K C] (S : ClosedSimpleClasses K C)
     (r : RibbonStructure C) : Prop :=
   S.centralizer = S ∧ ∀ X, S.property X → r.θ.hom.app X = 𝟙 X
 
@@ -58,7 +58,7 @@ theorem lagrangian_iff :
     have kh : P.K = P.H := congrArg DoubleTriple.H e
     refine ⟨e,fun X w => ?_⟩
     apply Center.ext
-    apply ObjectProperty.hom_ext (IsFinite ℂ G)
+    apply ObjectProperty.hom_ext (IsFinite k G)
     apply NatTrans.ext
     funext ⟨a⟩
     apply ConcreteCategory.hom_ext
@@ -74,7 +74,7 @@ theorem lagrangian_iff :
 uniqueness of both the subgroup and the bicharacter. -/
 def lagrangianClassification (n : IsNormalizedAssociator ω) :
     {P : DoubleTriple ω // P.Alternating} ≃
-    {S : ClosedSimpleClasses ℂ (Center (TwistedGradedVec ω h)) //
+    {S : ClosedSimpleClasses k (Center (TwistedGradedVec ω h)) //
       S.IsRibbonLagrangian (centerRibbon h)} :=
   (centerSubcategoryClassification h n).subtypeEquiv fun P => (P.lagrangian_iff h n).symm
 

@@ -21,7 +21,7 @@ namespace CatLib
 open CategoryTheory MonoidalCategory FusionCenter GradedVec
 attribute [local instance] centerRigid fusionCategory_center
 set_option backward.isDefEq.respectTransparency false
-variable {G : Type} [Group G] [Fintype G] {ω : G → G → G → ℂˣ}
+variable {G k : Type} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Fintype G] {ω : G → G → G → kˣ}
   (h : IsAssociatorCocycle ω)
 
 namespace TwistedGradedVec
@@ -31,12 +31,12 @@ attribute [local instance] diagramConvolution diagramConvolutionPreadditive diag
 theorem twist_on_flux (Z : Center (TwistedGradedVec ω h)) (a : G)
     (v : Z.1.obj.obj ⟨a⟩) :
     ((centerRibbon h).θ.hom.app Z).f.hom.app ⟨a⟩ v = centralTransport Z a (a := a) rfl v := by
-  let L : TwistedGradedVec ω h := line ℂ a
+  let L : TwistedGradedVec ω h := line k a
   let i : L ⟶ Z.1 := fromLine v
   let j : L ⟶ Z.1 := fromLine (centralTransport Z a (a := a) rfl v)
-  have : Simple L := inferInstanceAs (Simple (line ℂ a))
+  have : Simple L := inferInstanceAs (Simple (line k a))
   have cross : i ▷ L ≫ (Z.2.β L).hom = L ◁ j := by
-    apply tensorLine_hom_ext (k := ℂ) a a (X := L ⊗ Z.1)
+    apply tensorLine_hom_ext (k := k) a a (X := L ⊗ Z.1)
     let x := pureTensor L.obj L.obj rfl (lineVector a) (lineVector a)
     change (Z.2.β L).hom.hom.app ⟨a*a⟩ ((i.hom ▷ L.obj).app ⟨a*a⟩ x) =
       (L.obj ◁ j.hom).app ⟨a*a⟩ x
@@ -47,7 +47,7 @@ theorem twist_on_flux (Z : Center (TwistedGradedVec ω h)) (a : G)
       fromLine_vector _
     rw [hi,hj]
     exact centralTransport_line Z a rfl v
-  have eq := twist_on_simple_component ℂ (normalizedPivot h) (centerRibbon h).toBraidingTwist
+  have eq := twist_on_simple_component k (normalizedPivot h) (centerRibbon h).toBraidingTwist
     (centerBraidingTwist_induced _) (normalizedPivot_simple h L) Z i j cross
   have ev := congrArg (fun f : L ⟶ Z.1 => f.hom.app ⟨a⟩ (lineVector a)) eq
   change ((centerRibbon h).θ.hom.app Z).f.hom.app ⟨a⟩ ((fromLine v).hom.app ⟨a⟩ (lineVector a)) =
@@ -65,27 +65,27 @@ def baseElement {H : Type*} [Group H] (g : H) : Subgroup.centralizer ({g} : Set 
   ⟨g, Subgroup.mem_centralizer_singleton_iff.mpr rfl⟩
 
 /-- The diagonal T-entry of ([g],π) is the normalized projective character at g. -/
-def labelT (z : SimpleLabel ω) : ℂ :=
-  LinearMap.trace ℂ z.2.out.space (z.2.out.action.act (baseElement (classRep z.1))).toLinearMap /
-    Module.finrank ℂ z.2.out.space
+def labelT (z : SimpleLabel ω) : k :=
+  LinearMap.trace k z.2.out.space (z.2.out.action.act (baseElement (classRep z.1))).toLinearMap /
+    Module.finrank k z.2.out.space
 
 /-- The action π(g) of the distinguished centralizer element is exactly the scalar
 of the spherical twist on the corresponding simple object of Z(Vec_G^ω). -/
 theorem baseElement_action (z : SimpleLabel ω) (v : z.2.out.space) :
     z.2.out.action.act (baseElement (classRep z.1)) v =
-      twistScalar ℂ (centerRibbon h) (centerClassification h n z) • v := by
+      twistScalar k (centerRibbon h) (centerClassification h n z) • v := by
   let g := classRep z.1
   let s := ConjugacySection.choose g
   let π := z.2.out.action
   let Z := s.inducedCenter π h
   let e := centerLabelIso h n z
-  let t := twistScalar ℂ (centerRibbon h) (centerClassification h n z)
+  let t := twistScalar k (centerRibbon h) (centerClassification h n z)
   have scalar : (centerRibbon h).θ.hom.app Z = t • 𝟙 Z := by
     apply (cancel_epi e.hom).mp
     have eq : e.hom ≫ (centerRibbon h).θ.hom.app Z =
         (centerRibbon h).θ.hom.app (centerClassification h n z).rep ≫ e.hom :=
       (centerRibbon h).θ.hom.naturality e.hom
-    rw [eq, ← twistScalar_smul_id ℂ (centerRibbon h) (centerClassification h n z),
+    rw [eq, ← twistScalar_smul_id k (centerRibbon h) (centerClassification h n z),
       Linear.smul_comp, Linear.comp_smul]
     exact congrArg (fun m => t • m) ((Category.id_comp e.hom).trans (Category.comp_id e.hom).symm)
   let w : PLift (IsConj g g) → z.2.out.space := fun _ => v
@@ -98,12 +98,12 @@ theorem baseElement_action (z : SimpleLabel ω) (v : z.2.out.space) :
 
 /-- The categorical T-matrix has diagonal tr π(g) / dim π in the class-irrep basis. -/
 theorem twistScalar_label (z : SimpleLabel ω) :
-    twistScalar ℂ (centerRibbon h) (centerClassification h n z) = labelT z := by
+    twistScalar k (centerRibbon h) (centerClassification h n z) = labelT z := by
   have := z.2.out.irreducible.1
-  have ne : (Module.finrank ℂ z.2.out.space : ℂ) ≠ 0 :=
-    Nat.cast_ne_zero.mpr (Module.finrank_pos (R := ℂ) (M := z.2.out.space)).ne'
+  have ne : (Module.finrank k z.2.out.space : k) ≠ 0 :=
+    Nat.cast_ne_zero.mpr (Module.finrank_pos (R := k) (M := z.2.out.space)).ne'
   have eq : (z.2.out.action.act (baseElement (classRep z.1))).toLinearMap =
-      twistScalar ℂ (centerRibbon h) (centerClassification h n z) • LinearMap.id :=
+      twistScalar k (centerRibbon h) (centerClassification h n z) • LinearMap.id :=
     LinearMap.ext (baseElement_action h n z)
   rw [labelT,eq,map_smul,LinearMap.trace_id,smul_eq_mul,mul_div_cancel_right₀ _ ne]
 

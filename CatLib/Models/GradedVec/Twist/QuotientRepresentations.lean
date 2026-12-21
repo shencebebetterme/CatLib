@@ -18,7 +18,7 @@ open CategoryTheory MonoidalCategory FusionCenter TwistedGradedVec GradedVec
 open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts centerRigid fusionCategory_center braidedFusionCenter
 set_option maxHeartbeats 850000
-variable {G : Type} [Group G] [Fintype G] {ω : G → G → G → ℂˣ}
+variable {G k : Type} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Fintype G] {ω : G → G → G → kˣ}
     (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
 local notation "T" => TwistedGradedVec ω h
 local notation "Z" => Center (TwistedGradedVec ω h)
@@ -34,9 +34,9 @@ theorem quotient_image (X : Z) :
   let γ := quotientLines h H
   let F := γ.representationFunctor
   let j := γ.representationFullyFaithful (quotientLines_faithful h H)
-  let := FiniteGroupRepresentations.symmetricFusionStructure ℂ (G ⧸ H)
-  obtain ⟨Q,hQ⟩ := (centerSubcategoryClassification h n).surjective (FusionImage.classes ℂ F j)
-  change Q.subcategory h = FusionImage.classes ℂ F j at hQ
+  let := FiniteGroupRepresentations.symmetricFusionStructure k (G ⧸ H)
+  obtain ⟨Q,hQ⟩ := (centerSubcategoryClassification h n).surjective (FusionImage.classes k F j)
+  change Q.subcategory h = FusionImage.classes k F j at hQ
   have im (Y : Z) : Q.objects h Y ↔ F.essImage Y := by
     rw [← Q.subcategory_property h n,hQ,FusionImage.property]
   have sw : Q.swap = fluxTriple n H := by

@@ -17,7 +17,7 @@ open CategoryTheory MonoidalCategory FusionCenter TwistedGradedVec GradedVec
 open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts centerRigid fusionCategory_center braidedFusionCenter
 set_option maxHeartbeats 850000
-variable {G : Type} [Group G] [Fintype G] {ω : G → G → G → ℂˣ}
+variable {G k : Type} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Fintype G] {ω : G → G → G → kˣ}
     (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
 set_option backward.isDefEq.respectTransparency false
 
@@ -25,7 +25,7 @@ attribute [local instance] repBraidedFusion
 open DoubleTriple
 
 /-- The canonical Lagrangian L(1,1) in the right-module presentation. -/
-def canonicalLagrangian : ClosedSimpleClasses ℂ (Rep h n) :=
+def canonicalLagrangian : ClosedSimpleClasses k (Rep h n) :=
   subcategoryClassification h n (fluxTriple n ⊥)
 
 theorem canonical_isLagrangian : IsLagrangian h n (canonicalLagrangian h n) := by
@@ -39,11 +39,11 @@ with L(1,1) is the essential image of a fully faithful braided linear
 tensor functor from Rep(G/P.H). For a Lagrangian P the two subgroups agree. -/
 theorem canonical_intersection (P : DoubleTriple ω) :
     letI := P.normalH
-    ∃ (F : FDRep ℂ (G ⧸ P.H) ⥤ Rep h n) (_ : F.Braided) (_ : F.Additive) (_ : F.Linear ℂ)
+    ∃ (F : FDRep k (G ⧸ P.H) ⥤ Rep h n) (_ : F.Braided) (_ : F.Additive) (_ : F.Linear k)
       (_ : F.Full) (_ : F.Faithful), ∀ X,
       (canonicalLagrangian h n ⊓ subcategoryClassification h n P).property X ↔ F.essImage X := by
   let := P.normalH
-  let := SimpleClass.fintype ℂ (TwistedGradedVec ω h)
+  let := SimpleClass.fintype k (TwistedGradedVec ω h)
   let γ := quotientLines h P.H
   let J := γ.representationFunctor
   let j := γ.representationFullyFaithful (quotientLines_faithful h P.H)

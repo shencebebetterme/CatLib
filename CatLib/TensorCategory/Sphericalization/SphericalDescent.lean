@@ -60,20 +60,20 @@ theorem hom_ext_from_tensor_simples {X Y Z : C} {f g : X ⊗ Y ⟶ Z}
   change i.rep ◁ b ≫ a ▷ Y ≫ f = i.rep ◁ b ≫ a ▷ Y ≫ g
   simpa only [tensorHom_def', Category.assoc] using h i j a b
 
-section Fusion
+section Tensor
 
-variable {D : Type*} [Category* D] [Abelian D] [Linear ℂ D] [MonoidalCategory D]
-    [RigidCategory D] [MonoidalPreadditive D] [IsFusionCategory ℂ D]
+variable {D : Type*} [Category* D] [Abelian D] [Linear k D] [MonoidalCategory D]
+    [RigidCategory D] [MonoidalPreadditive D] [IsFusionCategory k D]
 
 /-- To check the monoidality of a natural isomorphism to the double dual in a
 fusion category, it suffices to check pairs of simple representatives. -/
-def pivotal_of_tensor_simples (p : 𝟭 D ≅ doubleDual D)
+def pivotal_of_tensor_simples_over (p : 𝟭 D ≅ doubleDual D)
     (simpleTensor : ∀ i j : SimpleClass D, p.hom.app (i.rep ⊗ j.rep) =
       (p.hom.app i.rep ⊗ₘ p.hom.app j.rep) ≫ (doubleDualTensor i.rep j.rep).hom) :
     PivotalStructure D where
   iso := p
   tensor X Y := by
-    apply hom_ext_from_tensor_simples ℂ
+    apply hom_ext_from_tensor_simples k
     intro i j a b
     let F := doubleDual D
     have ha : a ≫ p.hom.app X = p.hom.app i.rep ≫ F.map a := p.hom.naturality a
@@ -86,6 +86,21 @@ def pivotal_of_tensor_simples (p : 𝟭 D ≅ doubleDual D)
       _ = _ := by
         rw [← Category.assoc, tensorHom_comp_tensorHom, ← ha, ← hb,
           ← tensorHom_comp_tensorHom, Category.assoc]
+
+end Tensor
+
+section Fusion
+
+variable {D : Type*} [Category* D] [Abelian D] [Linear ℂ D] [MonoidalCategory D]
+    [RigidCategory D] [MonoidalPreadditive D] [IsFusionCategory ℂ D]
+
+/-- To check the monoidality of a natural isomorphism to the double dual in a
+fusion category, it suffices to check pairs of simple representatives. -/
+def pivotal_of_tensor_simples (p : 𝟭 D ≅ doubleDual D)
+    (simpleTensor : ∀ i j : SimpleClass D, p.hom.app (i.rep ⊗ j.rep) =
+      (p.hom.app i.rep ⊗ₘ p.hom.app j.rep) ≫ (doubleDualTensor i.rep j.rep).hom) :
+    PivotalStructure D :=
+  pivotal_of_tensor_simples_over ℂ p simpleTensor
 
 /-- If the selected lifts contain all channels of each tensor product of selected
 simple lifts, their extension supplies an actual pivotal structure. -/
