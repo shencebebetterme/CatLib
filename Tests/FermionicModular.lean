@@ -8,6 +8,7 @@ module
 import CatLib.FusionCategory.Fermionic.Duality
 import CatLib.FusionCategory.Fermionic.Fiber
 import CatLib.FusionCategory.Fermionic.Four
+import CatLib.FusionCategory.Unitarity.Deligne
 
 /-! # Bruillard et al., Fermionic Modular Categories and the 16-fold Way -/
 
@@ -101,3 +102,13 @@ open CatLib
 #print axioms Fermionic.restrict
 #print axioms Fermionic.half_iff_four
 #print axioms Fermionic.split_criterion
+
+-- Unitary Deligne products for Theorem 3.13.
+#print axioms DaggerFrame.matrix_dagger
+#print axioms DaggerFrame.matrix_injective
+#print axioms DaggerFrame.realize_dagger
+#print axioms DaggerFrame.cstar
+#print axioms DaggerFrame.tensor
+#print axioms DaggerFrame.matrixFrame
+#print axioms DaggerFrame.ofFusion
+#print axioms DeligneTensorProduct.unitaryProduct

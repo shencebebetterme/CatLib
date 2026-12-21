@@ -14,6 +14,10 @@ Write $D$ for the global dimension of this sector. The [premodular Gram formula]
 
 [Theorem 3.1](../../CatLib/FusionCategory/Fermionic/Four.lean) holds for linear braided embeddings over any algebraically closed field of characteristic zero. Given a minimal extension with its specified embedding, `split_criterion` proves the equivalence of the three conditions. The sector is braided equivalent to a Deligne product with sVec exactly when it contains a nondegenerate subcategory of half its dimension. Taking the centralizer in the extension produces a nondegenerate subcategory of dimension four containing the specified fermion. Conversely the centralizer of such a subcategory lands in the sector because centralizing the odd line suffices to centralize sVec. The [dimension argument](../../CatLib/FusionCategory/Fermionic/Split.lean) uses Frobenius–Perron dimensions, which agree with the paper’s positive dimensions in the unitary case.
 
+## Unitary products
+
+The [unitary Deligne product](../../CatLib/FusionCategory/Unitarity/Deligne.lean) uses the same associators, unitors and tensor product as the algebraic product. The dagger conjugate-transposes the outer matrix and takes adjoints in both factors on pure tensors. Orthogonal resolutions in each factor give a [faithful matrix realization](../../CatLib/CategoryTheory/Dagger/Deligne/Completion.lean), establishing positivity and the C*-identity.
+
 ## The sixteen Witt classes
 
 The extension results use linear braided embeddings of complex braided fusion categories. Minimality means that the embedded category is the centralizer of its copy of sVec. Equivalently the ambient Frobenius–Perron dimension is twice that of the subcategory.
