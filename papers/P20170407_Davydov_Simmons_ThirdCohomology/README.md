@@ -9,7 +9,13 @@ Alexei Davydov and Darren Simmons · [preprint](https://arxiv.org/abs/1704.02401
 * Lemma 2.2.4. [ThirdAlternation](../../CatLib/GroupTheory/ThirdAlternation.lean) and [SoftCohomology](../../CatLib/GroupTheory/SoftCohomology.lean) define the six-term alternation homomorphism on Mathlib’s H³ with trivial coefficients. A symmetric multiplier splits for divisible coefficients, identifying the kernel.
 * Theorem 2.2.5. [AlternationSurjective](../../CatLib/GroupTheory/AlternationSurjective.lean) lifts every alternating tricharacter of a finite abelian group, even for arbitrary abelian coefficients. The proof uses cyclic factors and the commutator lemma with values in a character group. The quotient isomorphism and the pointed-center criterion give the short exact sequence in the presentation by H³ classes of twists.
 
-The identification of the categorical group of marked modular extensions with this H³ presentation is an external input in the paper.
+### Marked pointed extensions in Theorem 2.2.5
+
+[Representations](../../CatLib/FusionCategory/Pointed/Marked/Representations.lean) takes the actual category $\mathrm{FDRep}_k(B)$ as base, with its usual symmetry and one-dimensional objects labelled by their characters. [Extension](../../CatLib/FusionCategory/Pointed/Marked/Extension.lean) requires a fully faithful linear braided functor whose image equals its centralizer in a nondegenerate pointed braided fusion category. [Comparison](../../CatLib/FusionCategory/Pointed/Marked/Comparison.lean) uses braided equivalences with a monoidal natural isomorphism between the two markings. It proves that the isometry on invertible classes must commute with the character inclusions and that every such isometry lifts.
+
+[Presentation](../../CatLib/FusionCategory/Pointed/Marked/Presentation.lean) constructs the marked metric group by polarizing the self-crossing form against the character lines, and realizes every metric extension. [Classification](../../CatLib/FusionCategory/Pointed/Marked/Classification.lean) takes the quotient by marked equivalence. Its group law is transported from anti-diagonal contraction. The theorem `rep_exact` checks the short exact sequence with this domain. The concrete representation model uses $k,B$ in Lean’s first universe. The comparison works in any common universe with a symmetric base presented by its character labels.
+
+This proves the component calculation for pointed extensions. The comparison with multiplication by local modules and the full categorical group of all extensions are separate questions.
 
 ## Lagrangian extensions
 

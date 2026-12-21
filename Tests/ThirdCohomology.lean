@@ -12,6 +12,7 @@ import CatLib.GroupTheory.LagrangianExtension.Counterexample
 import CatLib.GroupTheory.LagrangianExtension.MarkedCokernel
 import CatLib.GroupTheory.LagrangianExtension.Natural
 import CatLib.GroupTheory.LagrangianExtension.TateSequence
+import CatLib.FusionCategory.Pointed.Marked.Representations
 
 /-! # Soft cohomology and Lagrangian extensions -/
 
@@ -207,3 +208,34 @@ open CatLib
 #print axioms LagrangianExtension.includeSwap_natural
 #print axioms LagrangianExtension.projectSwap
 #print axioms LagrangianExtension.swap_exact
+
+-- Theorem 2.2.5, marked pointed extensions with the metric contraction law.
+#print axioms LagrangianExtension.projection_value
+#print axioms LagrangianExtension.fromMark
+#print axioms LagrangianExtension.fromMark_mark
+#print axioms LagrangianExtension.equivalent_iff_marks
+#print axioms PointedBraidedFusion.units
+#print axioms PointedBraidedFusion.units_injective
+#print axioms PointedBraidedFusion.units_full
+#print axioms PointedBraidedFusion.q_map
+#print axioms PointedBraidedFusion.full_of_injective
+#print axioms PointedBraidedFusion.exists_embedding
+#print axioms PointedBraidedFusion.exists_equivalence
+#print axioms PointedBraidedFusion.over_iff
+#print axioms PointedBraidedFusion.centralizes_units
+#print axioms PointedBraidedFusion.metric_iff
+#print axioms PointedBraidedFusion.Base
+#print axioms PointedBraidedFusion.Base.dimension_iff
+#print axioms PointedBraidedFusion.Base.Extension
+#print axioms PointedBraidedFusion.Base.Extension.equivalent_iff
+#print axioms PointedBraidedFusion.Base.Extension.presentation
+#print axioms PointedBraidedFusion.Base.realize
+#print axioms PointedBraidedFusion.Base.Presents.compare
+#print axioms PointedBraidedFusion.Base.Components
+#print axioms PointedBraidedFusion.Base.metricIso
+#print axioms PointedBraidedFusion.Base.softIso
+#print axioms PointedBraidedFusion.Base.exact_sequence
+#print axioms PointedBraidedFusion.characterEquiv
+#print axioms PointedBraidedFusion.self_character
+#print axioms PointedBraidedFusion.repBase
+#print axioms PointedBraidedFusion.rep_exact

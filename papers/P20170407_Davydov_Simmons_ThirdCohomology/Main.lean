@@ -14,6 +14,7 @@ public import CatLib.GroupTheory.LagrangianExtension.Counterexample
 public import CatLib.GroupTheory.LagrangianExtension.MarkedCokernel
 public import CatLib.GroupTheory.LagrangianExtension.Natural
 public import CatLib.GroupTheory.LagrangianExtension.TateSequence
+public import CatLib.FusionCategory.Pointed.Marked.Representations
 
 /-! # Third Cohomology and Fusion Categories
 
@@ -212,3 +213,34 @@ open CatLib
 #check LagrangianExtension.includeSwap_natural
 #check LagrangianExtension.projectSwap
 #check LagrangianExtension.swap_exact
+
+-- Theorem 2.2.5, marked pointed extensions with the metric contraction law.
+#check LagrangianExtension.projection_value
+#check LagrangianExtension.fromMark
+#check LagrangianExtension.fromMark_mark
+#check LagrangianExtension.equivalent_iff_marks
+#check PointedBraidedFusion.units
+#check PointedBraidedFusion.units_injective
+#check PointedBraidedFusion.units_full
+#check PointedBraidedFusion.q_map
+#check PointedBraidedFusion.full_of_injective
+#check PointedBraidedFusion.exists_embedding
+#check PointedBraidedFusion.exists_equivalence
+#check PointedBraidedFusion.over_iff
+#check PointedBraidedFusion.centralizes_units
+#check PointedBraidedFusion.metric_iff
+#check PointedBraidedFusion.Base
+#check PointedBraidedFusion.Base.dimension_iff
+#check PointedBraidedFusion.Base.Extension
+#check PointedBraidedFusion.Base.Extension.equivalent_iff
+#check PointedBraidedFusion.Base.Extension.presentation
+#check PointedBraidedFusion.Base.realize
+#check PointedBraidedFusion.Base.Presents.compare
+#check PointedBraidedFusion.Base.Components
+#check PointedBraidedFusion.Base.metricIso
+#check PointedBraidedFusion.Base.softIso
+#check PointedBraidedFusion.Base.exact_sequence
+#check PointedBraidedFusion.characterEquiv
+#check PointedBraidedFusion.self_character
+#check PointedBraidedFusion.repBase
+#check PointedBraidedFusion.rep_exact
