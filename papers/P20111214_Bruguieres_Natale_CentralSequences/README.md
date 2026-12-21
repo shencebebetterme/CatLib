@@ -8,6 +8,12 @@ For a normal tensor functor F from a finite tensor category C to D, write L and 
 
 [Theorem 3.6](../../CatLib/TensorCategory/ExactSequence/Centrality/Cocommutative.lean) identifies this condition with cocommutativity of the Hopf monad FL. It works over an arbitrary field in CatLib’s tensor category conventions and does not need dominance. The proof lifts both adjunctions to the relative center. Normality there detects the lift, and the projections of the central coalgebra test the two Hopf operators as in Lemma 3.1. Proposition 4.1 follows by comparing the adjoint crossing with the given braiding.
 
+## The induced group scheme in Theorem 3.5
+
+[Commutative](../../CatLib/TensorCategory/ExactSequence/Centrality/Scheme/Commutative.lean) proves that the actual coend Hopf algebra H of the kernel fiber functor is commutative whenever the sequence is central. A lift of the flip suffices to commute arbitrary matrix coefficients. No splitting or characteristic assumption enters this argument.
+
+[Coordinates](../../CatLib/TensorCategory/ExactSequence/Centrality/Scheme/Coordinates.lean) identifies the coefficient of a row and a column with the row pulled back along the adjoint of the column. In these coordinates H is the space of maps from T(1) to the unit. [Multiplication](../../CatLib/TensorCategory/ExactSequence/Centrality/Scheme/Multiplication.lean) proves that its multiplication and unit are convolution and the opmonoidal counit. [Coproduct](../../CatLib/TensorCategory/ExactSequence/Centrality/Scheme/Coproduct.lean) computes the coproduct from monad multiplication using a single resolution of T(1) by copies of the unit. Its counit is evaluation on the monad unit.
+
 ## Equivariantization
 
 [Theorem 3.5, finite group case](../../CatLib/TensorCategory/ExactSequence/Centrality/Equivariant.lean) assumes an algebraically closed field of characteristic zero and a normal dominant tensor functor. Source and target have the same morphism universe. Semisimplicity is unnecessary. The comparison uses linear strong monoidal equivalences from C and D to Eᴳ and E, with a monoidal isomorphism of the two composites. In the forward construction E consists of right modules over R(1).

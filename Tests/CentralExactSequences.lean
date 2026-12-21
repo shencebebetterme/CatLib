@@ -6,6 +6,8 @@ Created: 2026-12-18 13:29:11 +08:00
 module
 
 import CatLib.TensorCategory.ExactSequence.Centrality.Prime
+import CatLib.TensorCategory.ExactSequence.Centrality.Scheme.Multiplication
+import CatLib.TensorCategory.ExactSequence.Centrality.Scheme.Coproduct
 
 /-! # Central Exact Sequences of Tensor Categories, Equivariantization and Applications
 
@@ -70,3 +72,18 @@ open CatLib
 #print axioms TensorFunctor.equivariantization_two
 #print axioms TensorFunctor.prime_gap
 #print axioms TensorFunctor.equivariantization_prime
+
+-- Regular coordinates of the induced group scheme in Theorem 3.5.
+#print axioms MatrixCoefficient.mul_comm_of_flip
+#print axioms TensorExactSequence.induced_comm
+#print axioms TensorExactSequence.entry_value
+#print axioms TensorExactSequence.entry_product
+#print axioms TensorExactSequence.entry_one
+#print axioms TensorExactSequence.induced_mul
+#print axioms TensorExactSequence.induced_one
+
+-- The coalgebra under the same identification.
+#print axioms TensorExactSequence.entry_comul
+#print axioms TensorExactSequence.entry_counit
+#print axioms TensorExactSequence.induced_comul
+#print axioms TensorExactSequence.induced_counit
