@@ -15,6 +15,7 @@ public import CatLib.FusionCategory.Fermionic.LevelTwo
 public import CatLib.FusionCategory.Fermionic.SplitClosures
 public import CatLib.FusionCategory.Fermionic.ThetaCounterexample
 public import CatLib.FusionCategory.Fermionic.ThetaObstruction
+public import CatLib.FusionCategory.Fermionic.Zesting.Phase
 
 /-! # Bruillard et al., Fermionic Modular Categories and the 16-fold Way -/
 
@@ -193,3 +194,21 @@ open CatLib
 
 -- Necessary condition for projective extension.
 #check Fermionic.Sector.self_dual_of_psl
+
+-- Equation (3.3), the sign obstruction and the repaired coherence laws.
+#check Fermionic.Zest.tensor
+#check Fermionic.Zest.assoc
+#check Fermionic.Zest.crossing
+#check Fermionic.Zest.pentagon
+#check Fermionic.Zest.forward
+#check Fermionic.Zest.reverse
+#check Fermionic.Zest.parity
+#check Fermionic.Zest.exists_odd
+#check Fermionic.Zest.phase_sq
+#check Fermionic.Zest.corrected_sq
+#check Fermionic.Zest.phase_relation
+#check Fermionic.Zest.change_crossing
+#check Fermionic.Zest.ReverseOdd
+#check Fermionic.Zest.repaired
+#check Fermionic.Zest.fail_printed
+#check Fermionic.Zest.sign_obstruction
