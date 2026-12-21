@@ -89,28 +89,29 @@ theorem inv_app (X Y Z : S.Part) : (α_ X Y Z).inv = (S.app X Y Z).hom :=
   congrArg Iso.inv (show (α_ X Y Z) = (S.app X Y Z).symm from Iso.ext rfl)
 
 namespace Chart
+open PreData.Chart
 variable {S} {X Y Z : S.Pairs} {g h l m n i : G} {A B C : D}
 
-def pre (x : S.Chart X h A) (V : D) : S.Chart ((S.prepend V).obj X) h (V ⊗ A) :=
+def _root_.CatLib.CrossedSystem.PreData.Chart.pre (x : S.Chart X h A) (V : D) : S.Chart ((S.prepend V).obj X) h (V ⊗ A) :=
   ⟨(S.prepend V).mapIso x.iso⟩
 
-def act (x : S.Chart X h A) (p : g*h = m) :
+def _root_.CatLib.CrossedSystem.PreData.Chart.act (x : S.Chart X h A) (p : g*h = m) :
     S.Chart ((S.shift g).obj X) m ((S.data.R g h).obj A) :=
   ⟨(S.shift g).mapIso x.iso ≪≫ S.tagIso p (Iso.refl _)⟩
 
 variable {x : S.Chart X h A} {y : S.Chart Y h B} {f : X ⟶ Y} {u : A ⟶ B}
 
 omit [MonoidalLinear k D] in
-theorem Tracks.pre (a : x.Tracks y f u) (V : D) :
+theorem _root_.CatLib.CrossedSystem.PreData.Chart.Tracks.pre (a : x.Tracks y f u) (V : D) :
     (x.pre V).Tracks (y.pre V) ((S.prepend V).map f) (V ◁ u) := by
   unfold Tracks at *
   change _ ≫ (S.prepend V).map y.iso.hom = (S.prepend V).map x.iso.hom ≫ _
   rw [← Functor.map_comp,a,Functor.map_comp]
-  simp only [prepend,tag,fold_map,Functor.comp_map]
+  simp only [prepend,PreData.tag,fold_map,Functor.comp_map]
   rfl
 
 omit [MonoidalLinear k D] in
-theorem Tracks.act (a : x.Tracks y f u) (p : g*h = m) :
+theorem _root_.CatLib.CrossedSystem.PreData.Chart.Tracks.act (a : x.Tracks y f u) (p : g*h = m) :
     (x.act p).Tracks (y.act p) ((S.shift g).map f) ((S.data.R g h).map u) := by
   subst m
   unfold Tracks at *
@@ -118,7 +119,7 @@ theorem Tracks.act (a : x.Tracks y f u) (p : g*h = m) :
     ((S.shift g).map x.iso.hom ≫ (S.tag _).map (𝟙 _)) ≫ _
   erw [CategoryTheory.Functor.map_id,CategoryTheory.Functor.map_id,comp_id,comp_id,
     ← Functor.map_comp,a,Functor.map_comp]
-  simp only [shift,tag,fold_map,Functor.comp_map]
+  simp only [shift,PreData.tag,fold_map,Functor.comp_map]
 
 end Chart
 

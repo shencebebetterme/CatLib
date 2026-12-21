@@ -61,7 +61,7 @@ theorem regular_right (g : G) {A B : D} (f : A ⟶ B) :
       (RightTranslation.eval S.Part).map (S.neutralAction.map f ▷ S.lineOp g) := by
   change S.products.map ((S.tag g).map f) ((S.tag 1).map (𝟙 S.unitObj)) =
     (S.tag (g*1)).map (f ▷ (S.data.R g 1).obj S.unitObj)
-  rw [products_map]
+  rw [S.products_map]
   simp only [mulMap,CategoryTheory.Functor.map_id,tensorHom_id]
 
 def generatorIso : F ≅ (S.generatorImage F).assembly :=

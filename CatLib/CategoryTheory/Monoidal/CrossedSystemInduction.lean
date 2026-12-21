@@ -65,7 +65,7 @@ theorem comparison_natural {X Y Z W : S.Part} (f : X ⟶ Y) (r : Z ⟶ W) :
   change F.map (S.products.map ((S.tag g).map x) ((S.tag h).map y)) ≫ _ =
     _ ≫ (F.map ((S.tag g).map x) ⊗ₘ F.map ((S.tag h).map y))
   rw [S.products_map]
-  simp only [F,CrossedSystem.LinearData.tag,OrthogonalSum.fold_map]
+  simp only [F,CrossedSystem.PreData.tag,OrthogonalSum.fold_map]
   exact FactorImage.join_natural J (P.prodAt rfl) _ _ x y _ (P.natural g y)
 
 omit [MonoidalPreadditive C] [MonoidalLinear k C] in
@@ -77,7 +77,7 @@ theorem assembly_transport {A X Y : C} (p : g*h = m)
   subst m
   change (OrthogonalSum.fold (D := fun _ : G => C) P.slice).map
     ((S.tag _).map f.hom) ≫ _ = _
-  simp only [CrossedSystem.LinearData.tag,OrthogonalSum.fold_map]
+  simp only [CrossedSystem.PreData.tag,OrthogonalSum.fold_map]
   rfl
 
 theorem comparison_assoc (X Y Z : S.Part) :

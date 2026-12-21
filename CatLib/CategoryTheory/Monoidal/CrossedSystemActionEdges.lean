@@ -45,26 +45,27 @@ theorem inv_at (A B C : RightTranslation H) (X : H) :
 end
 
 namespace Chart
+open PreData.Chart
 variable {S} {X : S.Pairs} {g h l m n i : G} {A : D}
 
-theorem map_edge (x : S.Chart X h A) {V W : D} (f : V ⟶ W) :
+theorem _root_.CatLib.CrossedSystem.PreData.Chart.map_edge (x : S.Chart X h A) {V W : D} (f : V ⟶ W) :
     (x.pre V).Tracks (x.pre W) ((S.neutralAction.map f).app.app X) (f ▷ A) := by
   unfold Tracks
   exact ((S.preMap f).app.naturality x.iso.hom).symm
 
-theorem tensor_edge (x : S.Chart X h A) (V W : D) :
+theorem _root_.CatLib.CrossedSystem.PreData.Chart.tensor_edge (x : S.Chart X h A) (V W : D) :
     (x.pre (V ⊗ W)).Tracks ((x.pre W).pre V)
       ((Functor.OplaxMonoidal.δ S.neutralAction V W).app.app X) (α_ V W A).hom := by
   unfold Tracks
   exact ((S.preTensor V W).hom.app.naturality x.iso.hom).symm
 
-theorem inv_tensor_edge (x : S.Chart X h A) (V W : D) :
+theorem _root_.CatLib.CrossedSystem.PreData.Chart.inv_tensor_edge (x : S.Chart X h A) (V W : D) :
     ((x.pre W).pre V).Tracks (x.pre (V ⊗ W))
       ((S.preTensor V W).inv.app.app X) (α_ V W A).inv := by
   unfold Tracks
   exact ((S.preTensor V W).inv.app.naturality x.iso.hom).symm
 
-theorem product_at_edge (x : S.Chart X l A) (p : g*h = m) (q : h*l = n)
+theorem _root_.CatLib.CrossedSystem.PreData.Chart.product_at_edge (x : S.Chart X l A) (p : g*h = m) (q : h*l = n)
     (d : m*l = i) (e : g*n = i) :
     ((x.act q).act e).Tracks ((x.act d).pre (S.data.factor g h))
       ((whiskerLeftIso _ (eqToIso (congrArg S.lineOp p.symm)) ≪≫

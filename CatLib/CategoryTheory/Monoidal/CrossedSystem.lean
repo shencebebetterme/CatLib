@@ -47,8 +47,8 @@ def omegaAt (l : G) (p : g*h = m) (q : h*l = n) :
   subst m n
   exact P.omega g h l
 
-/-- Pseudonaturality, modification and Galindo (3.1). All equations live in D. -/
-structure Coherent : Prop where
+/-- Pseudonaturality and the modification, before imposing the four-line pentagon. -/
+structure Compatible : Prop where
   natural (g h : G) {V W : D} (f : V ⟶ W) :
     ((P.twist g).map ((P.twist h).map f)) ▷ P.factor g h ≫ (P.chi g h W).hom =
       (P.chi g h V).hom ≫ P.factor g h ◁ (P.twist (g*h)).map f
@@ -71,6 +71,9 @@ structure Coherent : Prop where
           (P.omegaAt l p q).hom ≫
         (α_ _ _ _).inv ≫ (P.chiAt p ((P.twist l).obj V)).hom ▷ P.factor m l ≫ (α_ _ _ _).hom) ≫
       (P.factor g h ◁ (P.chiAt d V).hom ≫ (α_ _ _ _).inv)
+
+/-- A coherent system also satisfies Galindo (3.1). -/
+structure Coherent : Prop extends P.Compatible where
   pentagon {g h l m n o i j : G} (b : G) (p : g*h = m) (q : h*l = n) (u : l*b = o)
     (d : m*l = j) (e : g*n = j) (v : n*b = i) (w : h*o = i) :
     (P.twist g).map (P.omegaAt b q u).hom ▷ P.factor g i ≫

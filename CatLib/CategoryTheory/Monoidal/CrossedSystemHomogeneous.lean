@@ -22,19 +22,19 @@ variable {k G D : Type*} [Field k] [Group G] [Category* D] [MonoidalCategory D]
     [Preadditive D] [Linear k D]
 set_option backward.isDefEq.respectTransparency false
 
-/-- A coherent crossed system with linear translations. -/
-structure LinearData (k G D : Type*) [Field k] [Group G] [Category* D] [MonoidalCategory D]
+/-- A crossed system before imposing the pentagon with linear translations. -/
+structure PreData (k G D : Type*) [Field k] [Group G] [Category* D] [MonoidalCategory D]
     [Preadditive D] [Linear k D] where
   data : CrossedSystem G D
-  coherent : data.Coherent
+  compatible : data.Compatible
   [add (g : G) : (data.twist g).Additive]
   [linear (g : G) : (data.twist g).Linear k]
 
-namespace LinearData
+namespace PreData
 attribute [instance] add linear
-variable (S : LinearData k G D)
+variable (S : PreData k G D)
 
-abbrev Pairs (_ : LinearData k G D) := OrthogonalSum (fun _ : G => D)
+abbrev Pairs (_ : PreData k G D) := OrthogonalSum (fun _ : G => D)
 abbrev tag (g : G) : D ⥤ S.Pairs := OrthogonalSum.inclusion (fun _ : G => D) g
 abbrev erase : S.Pairs ⥤ D := OrthogonalSum.fold (D := fun _ : G => D) (fun _ => 𝟭 D)
 
@@ -120,13 +120,18 @@ def comparisons : S.products.Comparisons where
     have b := congrArg Iso.hom (S.erase_app g h l x' y' z')
     simp only [Functor.mapIso_hom] at a b
     rw [a,b]
-    exact (S.coherent.reassociate_natural l rfl rfl f u v).symm
+    exact (S.compatible.reassociate_natural l rfl rfl f u v).symm
 
 abbrev reassoc := S.comparisons.reassociation
 
 theorem iso (X Y Z : S.Pairs) : IsIso (S.reassoc.α X Y Z) :=
   (S.app X Y Z).isIso_inv
 
-end LinearData
+end PreData
+
+/-- A coherent crossed system with linear translations. -/
+structure LinearData (k G D : Type*) [Field k] [Group G] [Category* D] [MonoidalCategory D]
+    [Preadditive D] [Linear k D] extends PreData k G D where
+  coherent : data.Coherent
 
 end CatLib.CrossedSystem

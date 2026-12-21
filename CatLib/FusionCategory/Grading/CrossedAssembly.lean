@@ -52,6 +52,7 @@ def twistIso (g : G) : P.twist g ⋙ (I) ⋙ tensorRight (P.X g) ≅ (I) ⋙ ten
 
 def reduced : CrossedSystem.LinearData k G (γ.Component 1) where
   data := P.system
+  compatible := P.system_coherent.toCompatible
   coherent := P.system_coherent
   add g := by
     let := (P.inv g).isEquivalence_tensorRight
@@ -113,7 +114,7 @@ theorem comparison_natural {X Y Z W : P.reduced.Part} (f : X ⟶ Y) (r : Z ⟶ W
   change F.map (P.reduced.products.map ((P.reduced.tag g).map x) ((P.reduced.tag h).map y)) ≫ _ =
     _ ≫ (F.map ((P.reduced.tag g).map x) ⊗ₘ F.map ((P.reduced.tag h).map y))
   rw [P.reduced.products_map]
-  simp only [F,CrossedSystem.LinearData.tag,OrthogonalSum.fold_map]
+  simp only [F,CrossedSystem.PreData.tag,OrthogonalSum.fold_map]
   exact joinPair_natural (P.pairAt rfl) _ _ x.hom y.hom _ (P.move_natural g y)
 
 
@@ -125,7 +126,7 @@ theorem assembly_transport {A X Y : γ.Component 1} (p : g*h = m)
   subst m
   change (OrthogonalSum.fold (D := fun _ : G => γ.Component 1) P.slice).map
     ((P.reduced.tag _).map f.hom) ≫ _ = _
-  simp only [CrossedSystem.LinearData.tag,OrthogonalSum.fold_map]
+  simp only [CrossedSystem.PreData.tag,OrthogonalSum.fold_map]
   rfl
 
 theorem comparison_assoc (X Y Z : P.reduced.Part) :

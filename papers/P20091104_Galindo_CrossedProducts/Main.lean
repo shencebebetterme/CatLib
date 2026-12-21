@@ -31,6 +31,7 @@ public import CatLib.TensorCategory.Grading.Crossed.Exact
 public import CatLib.TensorCategory.Grading.Crossed.Neutral
 public import CatLib.TensorCategory.Center.RelativeInverse
 public import CatLib.TensorCategory.Grading.Crossed.Fusion
+public import CatLib.TensorCategory.Grading.Crossed.Obstruction.Class
 
 /-! # Crossed product tensor categories
 
@@ -207,14 +208,14 @@ open CatLib CatLib.FusionGrading CatLib.LinearGrading
 #check FactorTranslation.map_square
 #check FactorSquare.split_extend
 #check CrossedSystem.compose
-#check CrossedSystem.Coherent.compose_linear
+#check CrossedSystem.Compatible.compose_linear
 #check CrossedSystem.Coherent.translation_pentagon
 #check CrossedSystem.reassociate
 #check CrossedSystem.Coherent.pentagon_pairs
 
 -- Naturality on all pairs.
-#check CrossedSystem.Coherent.move_natural
-#check CrossedSystem.Coherent.reassociate_natural
+#check CrossedSystem.Compatible.move_natural
+#check CrossedSystem.Compatible.reassociate_natural
 
 -- Section 3.3 with unnormalized data, finite sums and the neutral equivalence
 #check CrossedSystem.LinearData.pentagon
@@ -343,3 +344,22 @@ open CatLib CatLib.FusionGrading CatLib.LinearGrading
 #check FusionGrading.linearGrading_iff
 #check FusionGrading.crossed_iff_linear
 #check FusionGrading.IsStrong.frame
+
+-- Proposition 3.6 for arbitrary fields and groups.
+#check CrossedSystem.defect_exists
+#check CrossedSystem.pentagon_iff
+#check CrossedSystem.Defect.pairs
+#check CrossedSystem.PreData.weight
+#check CrossedSystem.PreData.line_defect
+#check CrossedSystem.PreData.cocycle
+#check CrossedSystem.scale_compatible
+#check CrossedSystem.Defect.scale
+#check CrossedSystem.PreData.defect
+#check CrossedSystem.PreData.unique
+#check CrossedSystem.PreData.coherent_iff
+#check CrossedSystem.PreData.change_defect
+#check CrossedSystem.PreData.corrects_iff
+#check CrossedSystem.PreData.obstruction
+#check CrossedSystem.PreData.invariant
+#check CrossedSystem.PreData.obstruction_zero
+#check CrossedSystem.PreData.exists_coherent

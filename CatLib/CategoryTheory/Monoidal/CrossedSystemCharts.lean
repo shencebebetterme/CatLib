@@ -11,13 +11,13 @@ public import CatLib.CategoryTheory.Monoidal.CrossedSystemHomogeneous
 
 @[expose] public section
 noncomputable section
-namespace CatLib.CrossedSystem.LinearData
+namespace CatLib.CrossedSystem.PreData
 open CategoryTheory MonoidalCategory OrthogonalSum Category
 open scoped Classical Prod
 set_option maxHeartbeats 800000
 variable {k G D : Type*} [Field k] [Group G] [Category* D] [MonoidalCategory D]
     [Preadditive D] [Linear k D] [MonoidalPreadditive D] [MonoidalLinear k D]
-variable (S : LinearData k G D)
+variable (S : PreData k G D)
 set_option backward.isDefEq.respectTransparency false
 
 structure Chart (X : S.Pairs) (g : G) (V : D) where
@@ -93,6 +93,17 @@ theorem edge (x : S.Chart X g A) (y : S.Chart Y h B) (z : S.Chart Z l C)
 
 end Chart
 
+
+end CatLib.CrossedSystem.PreData
+
+namespace CatLib.CrossedSystem.LinearData
+open CategoryTheory MonoidalCategory OrthogonalSum Category
+open scoped Classical Prod
+set_option maxHeartbeats 800000
+variable {k G D : Type*} [Field k] [Group G] [Category* D] [MonoidalCategory D]
+    [Preadditive D] [Linear k D] [MonoidalPreadditive D] [MonoidalLinear k D]
+variable (S : LinearData k G D)
+set_option backward.isDefEq.respectTransparency false
 
 theorem inverse_pentagon (X Y Z V : S.Pairs) :
     S.reassoc.left X (S.app Y Z V).hom ≫

@@ -41,10 +41,10 @@ theorem translation_natural (g h : G) (f : X ⟶ X') (u : Y ⟶ Y') :
   rw [tensorHom_def,Functor.map_comp,assoc,FactorTranslation.natR,
     FactorTranslation.natL_assoc,tensorHom_def]
 
-variable {P} (H : P.Coherent)
+variable {P} (H : P.Compatible)
 include H
 
-@[reassoc] theorem Coherent.move_natural (l : G) (p : g*h = m) (q : h*l = n)
+@[reassoc] theorem Compatible.move_natural (l : G) (p : g*h = m) (q : h*l = n)
     (u : Y ⟶ Y') (v : Z ⟶ Z') :
     (P.R g n).map (P.mulMap h l u v) ≫ (P.move l p q Y' Z').hom =
       (P.move l p q Y Z).hom ≫ ((P.R g h).map u ⊗ₘ (P.R m l).map v) := by
@@ -55,7 +55,7 @@ include H
   rw [tensorHom_id] at e
   exact e
 
-@[reassoc] theorem Coherent.reassociate_natural (l : G) (p : g*h = m) (q : h*l = n)
+@[reassoc] theorem Compatible.reassociate_natural (l : G) (p : g*h = m) (q : h*l = n)
     (f : X ⟶ X') (u : Y ⟶ Y') (v : Z ⟶ Z') :
     P.mulMap g n f (P.mulMap h l u v) ≫ (P.reassociate l p q X' Y' Z').hom =
       (P.reassociate l p q X Y Z).hom ≫ P.mulMap m l (P.mulMap g h f u) v := by

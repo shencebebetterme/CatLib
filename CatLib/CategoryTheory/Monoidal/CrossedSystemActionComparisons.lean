@@ -43,10 +43,11 @@ def productNat (g h : G) :
       exact S.tag_square (mul_assoc g h l).symm _ _ _ _ (S.coherent.compose_natural l rfl rfl f))
 
 namespace Chart
+open PreData.Chart
 variable {S} {X : S.Pairs} {g h l m n i : G} {A : D}
 
 omit [MonoidalLinear k D] in
-theorem cross_edge (x : S.Chart X h A) (p : g*h = m) (V : D) :
+theorem _root_.CatLib.CrossedSystem.PreData.Chart.cross_edge (x : S.Chart X h A) (p : g*h = m) (V : D) :
     ((x.pre V).act p).Tracks ((x.act p).pre ((S.data.twist g).obj V))
       ((S.crossNat g V).hom.app X) ((S.data.translation g h).δ V A).hom := by
   subst m
@@ -57,7 +58,7 @@ theorem cross_edge (x : S.Chart X h A) (p : g*h = m) (V : D) :
   exact ((S.crossNat g V).hom.naturality x.iso.hom).symm
 
 omit [MonoidalLinear k D] in
-theorem product_edge (x : S.Chart X l A) (g : G) (q : h*l = n)
+theorem _root_.CatLib.CrossedSystem.PreData.Chart.product_edge (x : S.Chart X l A) (g : G) (q : h*l = n)
     (d : (g*h)*l = i) (e : g*n = i) :
     ((x.act q).act e).Tracks ((x.act d).pre (S.data.factor g h))
       ((S.productNat g h).hom.app X) (S.data.compose l rfl q A).hom := by

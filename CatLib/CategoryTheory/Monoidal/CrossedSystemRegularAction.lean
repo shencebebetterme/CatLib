@@ -51,7 +51,7 @@ theorem regular_move (g h : G) (Y : D) (Z : S.Pairs) :
     (S.tagIso (mul_assoc g h l).symm (S.data.move l (g := g) (h := h) rfl rfl Y B)).hom
   rw [prepend_tagIso]
   apply S.erase.map_injective
-  rw [Functor.map_comp,Functor.map_comp,erase_tag,erase_tag,erase_iso,erase_iso]
+  rw [Functor.map_comp,Functor.map_comp,S.erase_tag,S.erase_tag,erase_iso,erase_iso]
   rfl
 
 def regularOp (X : S.Pairs) := S.neutralOp X.obj ⊗ S.lineOp X.degree
@@ -95,7 +95,7 @@ theorem regular_map (X : S.Part) {Y Z : S.Part} (f : Y ⟶ Z) :
     obtain ⟨r,rfl⟩ := (S.tag h).map_surjective (X := B) (Y := C) f
     change (S.prepend A).map ((S.shift g).map ((S.tag h).map r)) =
       S.products.map ((S.tag g).map (𝟙 A)) ((S.tag h).map r)
-    rw [shift_map,prepend_map,products_map]
+    rw [shift_map,prepend_map,S.products_map]
     simp only [mulMap,id_tensorHom]
   · rw [show f = 0 from orthogonal f p]
     change (S.prepend A).map ((S.shift g).map (0 : (⟨h,B⟩ : S.Pairs) ⟶ ⟨l,C⟩)) =

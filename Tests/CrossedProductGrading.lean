@@ -31,6 +31,7 @@ import CatLib.TensorCategory.Grading.Crossed.Exact
 import CatLib.TensorCategory.Grading.Crossed.Neutral
 import CatLib.TensorCategory.Center.RelativeInverse
 import CatLib.TensorCategory.Grading.Crossed.Fusion
+import CatLib.TensorCategory.Grading.Crossed.Obstruction.Class
 
 /-! # Crossed product tensor categories
 
@@ -207,14 +208,14 @@ open CatLib CatLib.FusionGrading CatLib.LinearGrading
 #print axioms FactorTranslation.map_square
 #print axioms FactorSquare.split_extend
 #print axioms CrossedSystem.compose
-#print axioms CrossedSystem.Coherent.compose_linear
+#print axioms CrossedSystem.Compatible.compose_linear
 #print axioms CrossedSystem.Coherent.translation_pentagon
 #print axioms CrossedSystem.reassociate
 #print axioms CrossedSystem.Coherent.pentagon_pairs
 
 -- Naturality on all pairs.
-#print axioms CrossedSystem.Coherent.move_natural
-#print axioms CrossedSystem.Coherent.reassociate_natural
+#print axioms CrossedSystem.Compatible.move_natural
+#print axioms CrossedSystem.Compatible.reassociate_natural
 
 -- Section 3.3 with unnormalized data, finite sums and the neutral equivalence
 #print axioms CrossedSystem.LinearData.pentagon
@@ -343,3 +344,22 @@ open CatLib CatLib.FusionGrading CatLib.LinearGrading
 #print axioms FusionGrading.linearGrading_iff
 #print axioms FusionGrading.crossed_iff_linear
 #print axioms FusionGrading.IsStrong.frame
+
+-- Proposition 3.6 for arbitrary fields and groups.
+#print axioms CrossedSystem.defect_exists
+#print axioms CrossedSystem.pentagon_iff
+#print axioms CrossedSystem.Defect.pairs
+#print axioms CrossedSystem.PreData.weight
+#print axioms CrossedSystem.PreData.line_defect
+#print axioms CrossedSystem.PreData.cocycle
+#print axioms CrossedSystem.scale_compatible
+#print axioms CrossedSystem.Defect.scale
+#print axioms CrossedSystem.PreData.defect
+#print axioms CrossedSystem.PreData.unique
+#print axioms CrossedSystem.PreData.coherent_iff
+#print axioms CrossedSystem.PreData.change_defect
+#print axioms CrossedSystem.PreData.corrects_iff
+#print axioms CrossedSystem.PreData.obstruction
+#print axioms CrossedSystem.PreData.invariant
+#print axioms CrossedSystem.PreData.obstruction_zero
+#print axioms CrossedSystem.PreData.exists_coherent

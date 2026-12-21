@@ -20,10 +20,9 @@ variable {G D : Type*} [Group G] [Category* D] [MonoidalCategory D] (P : Crossed
     {g h l m n o i j : G}
 set_option backward.isDefEq.respectTransparency false
 
-variable {P} (H : P.Coherent)
-include H
+variable {P}
 
-theorem Coherent.cross_modification (V : D) (p : g*h = m) (q : h*l = n) (d : m*l = j) (e : g*n = j) :
+theorem Compatible.cross_modification (H : P.Compatible) (V : D) (p : g*h = m) (q : h*l = n) (d : m*l = j) (e : g*n = j) :
     (P.twist g).obj ((P.twist h).obj ((P.twist l).obj V)) ◁ (P.omegaAt l p q).hom ≫
         (across (P.chiAt p ((P.twist l).obj V)) (P.chiAt d V)).hom =
       (across (mapCross (c := P.core g) (P.chiAt q V)) (P.chiAt e V)).hom ≫
@@ -35,6 +34,9 @@ theorem Coherent.cross_modification (V : D) (p : g*h = m) (q : h*l = n) (d : m*l
     whiskerLeftIso_hom,whiskerRightIso_hom,Functor.mapIso_hom,comp_whiskerRight,assoc] at a ⊢
   rw [Iso.hom_inv_id_assoc,← comp_whiskerRight_assoc,Iso.inv_hom_id,id_whiskerRight,id_comp]
   exact a.symm
+
+variable (H : P.Coherent)
+include H
 
 theorem Coherent.base_pentagon (b : G) (p : g*h = m) (q : h*l = n) (u : l*b = o)
     (d : m*l = j) (e : g*n = j) (v : n*b = i) (w : h*o = i) :

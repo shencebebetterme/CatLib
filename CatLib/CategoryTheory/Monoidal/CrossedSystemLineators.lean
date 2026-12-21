@@ -57,22 +57,23 @@ theorem act_nat (g : G) {X X' Y Y' : S.Part} (f : X ⟶ X') (r : Y ⟶ Y') :
   exact S.tag_square (mul_assoc g h l).symm _ _ _ _ (S.coherent.move_natural l rfl rfl a b)
 
 namespace Chart
+open PreData.Chart
 variable {S} {X Y Z : S.Pairs} {g h l m n i : G} {A B C : D}
 
-theorem mul_hom (x : S.Chart X h A) (y : S.Chart Y l B) :
+theorem _root_.CatLib.CrossedSystem.PreData.Chart.mul_hom (x : S.Chart X h A) (y : S.Chart Y l B) :
     (x.mul y rfl).iso.hom = S.products.map x.iso.hom y.iso.hom := by
   change _ ≫ (S.tag _).map (𝟙 _) = _
   erw [CategoryTheory.Functor.map_id,comp_id]
   rfl
 
 omit [MonoidalLinear k D] in
-theorem act_hom (x : S.Chart X h A) (g : G) :
+theorem _root_.CatLib.CrossedSystem.PreData.Chart.act_hom (x : S.Chart X h A) (g : G) :
     (x.act (g := g) rfl).iso.hom = (S.shift g).map x.iso.hom := by
   change _ ≫ (S.tag _).map (𝟙 _) = _
   erw [CategoryTheory.Functor.map_id,comp_id]
   rfl
 
-theorem pre_edge (x : S.Chart X h A) (y : S.Chart Y l B) (q : h*l = n) (V : D) :
+theorem _root_.CatLib.CrossedSystem.PreData.Chart.pre_edge (x : S.Chart X h A) (y : S.Chart Y l B) (q : h*l = n) (V : D) :
     ((x.mul y q).pre V).Tracks ((x.pre V).mul y q) (S.preIso V X Y).hom
       (α_ V A ((S.data.R h l).obj B)).inv := by
   subst n
@@ -83,7 +84,7 @@ theorem pre_edge (x : S.Chart X h A) (y : S.Chart Y l B) (q : h*l = n) (V : D) :
   rw [mul_hom]
   exact (S.pre_nat V x.iso.hom y.iso.hom).symm
 
-theorem act_edge (x : S.Chart X h A) (y : S.Chart Y l B)
+theorem _root_.CatLib.CrossedSystem.PreData.Chart.act_edge (x : S.Chart X h A) (y : S.Chart Y l B)
     (p : g*h = m) (q : h*l = n) (d : m*l = i) (e : g*n = i) :
     ((x.mul y q).act e).Tracks ((x.act p).mul y d) (S.actIso g X Y).hom
       (S.data.move l p q A B).hom := by

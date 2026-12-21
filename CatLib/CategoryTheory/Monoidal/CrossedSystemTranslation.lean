@@ -39,10 +39,10 @@ theorem compose_square (l : G) (p : g*h = m) (q : h*l = n) (Z : D) :
   rw [Iso.refl_hom,whiskerLeft_id,comp_id]
   rfl
 
-variable {P} (H : P.Coherent)
+variable {P} (H : P.Compatible)
 include H
 
-theorem Coherent.chiAt_tensor (p : g*h = m) (X Y : D) :
+theorem Compatible.chiAt_tensor (p : g*h = m) (X Y : D) :
     ((P.twist g).map (P.psi h X Y).hom ≫
         (P.psi g ((P.twist h).obj X) ((P.twist h).obj Y)).hom) ▷ P.factor g h ≫
         (stack (P.chiAt p X) (P.chiAt p Y)).hom =
@@ -50,7 +50,7 @@ theorem Coherent.chiAt_tensor (p : g*h = m) (X Y : D) :
   subst m
   exact H.tensor g h X Y
 
-theorem Coherent.compose_linear (l : G) (p : g*h = m) (q : h*l = n) (X Y : D) :
+theorem Compatible.compose_linear (l : G) (p : g*h = m) (q : h*l = n) (X Y : D) :
     FactorSquare ((P.translation g n).lift ((P.translation h l).δ X Y))
       ((P.translation m l).δ X Y) (P.chiAt p X)
       (P.compose l p q Y).hom (P.compose l p q (X ⊗ Y)).hom := by
@@ -60,13 +60,13 @@ theorem Coherent.compose_linear (l : G) (p : g*h = m) (q : h*l = n) (X Y : D) :
     (by rw [Iso.refl_hom,id_comp]; exact right_split (P.psi m X Y) (P.factor m l))
     (H.chiAt_tensor p X Y)
 
-theorem Coherent.chiAt_natural (p : g*h = m) {X Y : D} (f : X ⟶ Y) :
+theorem Compatible.chiAt_natural (p : g*h = m) {X Y : D} (f : X ⟶ Y) :
     ((P.twist g).map ((P.twist h).map f)) ▷ P.factor g h ≫ (P.chiAt p Y).hom =
       (P.chiAt p X).hom ≫ P.factor g h ◁ (P.twist m).map f := by
   subst m
   exact H.natural g h f
 
-@[reassoc] theorem Coherent.compose_natural (l : G) (p : g*h = m) (q : h*l = n)
+@[reassoc] theorem Compatible.compose_natural (l : G) (p : g*h = m) (q : h*l = n)
     {X Y : D} (f : X ⟶ Y) :
     (P.R g n).map ((P.R h l).map f) ≫ (P.compose l p q Y).hom =
       (P.compose l p q X).hom ≫ P.factor g h ◁ (P.R m l).map f := by

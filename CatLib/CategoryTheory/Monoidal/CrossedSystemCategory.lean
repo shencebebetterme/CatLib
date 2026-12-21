@@ -120,7 +120,7 @@ theorem δ_natural {X Y Z W : S.Neutral} (f : X ⟶ Y) (r : Z ⟶ W) :
   change S.read.map (S.products.map ((S.tag 1).map x) ((S.tag 1).map y)) ≫ _ =
     _ ≫ (S.read.map ((S.tag 1).map x) ⊗ₘ S.read.map ((S.tag 1).map y))
   rw [S.products_map]
-  simp only [read,tag,fold_map]
+  simp only [read,PreData.tag,fold_map]
   exact S.coherent.move_natural 1 (one_mul 1) rfl x y
 
 omit [MonoidalLinear k D] in
@@ -130,7 +130,7 @@ theorem read_move {h l i : G} {A Y Z : D} (p : 1*h = 1) (q : h*l = i)
       (S.data.R 1 i).map f.hom ≫ (S.data.move l p q Y Z).hom := by
   subst i
   change S.read.map ((S.tag _).map f.hom) ≫ _ = _
-  simp only [read,tag,fold_map]
+  simp only [read,PreData.tag,fold_map]
 
 theorem δ_assoc (X Y Z : S.Neutral) :
     S.neutral.map (α_ X Y Z).inv ≫ (S.δ (X ⊗ Y) Z).hom ≫ (S.δ X Y).hom ▷ S.neutral.obj Z =
