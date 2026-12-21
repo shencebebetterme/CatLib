@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.Unitarity.Deligne
 public import CatLib.FusionCategory.Fermionic.UnitarySixteen
 public import CatLib.FusionCategory.Fermionic.EvenClosures
 public import CatLib.FusionCategory.Fermionic.LevelTwo
+public import CatLib.FusionCategory.Fermionic.SplitClosures
 
 /-! # Bruillard et al., Fermionic Modular Categories and the 16-fold Way -/
 
@@ -164,3 +165,12 @@ open CatLib
 #check Fermionic.UnitaryExtends.two
 #check Fermionic.level_two
 #check Fermionic.sVec_sixteen
+
+-- Corollary 3.12.
+#check Fermionic.half_equivalence
+#check Fermionic.reflect_fermion
+#check Fermionic.Extends.factor
+#check Fermionic.product_closure
+#check Fermionic.split_equivalence
+#check Fermionic.split_products
+#check Fermionic.split_sixteen

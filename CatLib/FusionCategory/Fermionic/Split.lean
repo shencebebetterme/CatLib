@@ -32,15 +32,9 @@ def Half (B : SuperWitt.Model k) : Prop :=
   ∃ D : Witt.Model k, Nonempty (LinearBraidedEmbedding k D.C B.C) ∧
     fusionGlobalFPDim (C := D.C) k * 2 = fusionGlobalFPDim (C := B.C) k
 
-theorem split_iff_half : Split B ↔ Half B := by
-  constructor
-  · rintro ⟨D,⟨e⟩⟩
-    let := D.tensorSVec.fusion
-    let j : LinearBraidedEmbedding k D.tensorSVec.C B.C :=
-      { F := e.equiv.functor, ff := e.equiv.fullyFaithfulFunctor }
-    exact ⟨D,⟨D.tensorSVecInclusion.trans j⟩,D.tensorSVec_fpDim.symm.trans
-      (fusionGlobalFPDim_equivalence k e.equiv)⟩
-  rintro ⟨D,⟨j⟩,dim⟩
+theorem half_equivalence {D : Witt.Model k} (j : LinearBraidedEmbedding k D.C B.C)
+    (dim : fusionGlobalFPDim (C := D.C) k * 2 = fusionGlobalFPDim (C := B.C) k) :
+    Nonempty (LinearBraidedEquivalence k D.tensorSVec.C B.C) := by
   let := SimpleClass.fintype k B.C
   let := SimpleClass.fintype k D.C
   let := SimpleClass.fintype k (SVec k)
@@ -60,9 +54,21 @@ theorem split_iff_half : Split B ↔ Half B := by
     unfold S T at lt
     rw [FusionImage.fpDim,FusionImage.fpDim,SVec.globalFPDim,dim] at lt
     exact lt_irrefl _ lt
-  refine ⟨D,⟨SuperWitt.baseChangeEquivalence j (fun W => ?_)⟩⟩
+  refine ⟨SuperWitt.baseChangeEquivalence j (fun W => ?_)⟩
   rw [← FusionImage.property k B.base.F B.base.ff,← j.centralizer_mem]
   exact iff_of_eq (congrArg (fun A : ClosedSimpleClasses k B.C => A.property W) eq)
+
+
+theorem split_iff_half : Split B ↔ Half B := by
+  constructor
+  · rintro ⟨D,⟨e⟩⟩
+    let := D.tensorSVec.fusion
+    let j : LinearBraidedEmbedding k D.tensorSVec.C B.C :=
+      { F := e.equiv.functor, ff := e.equiv.fullyFaithfulFunctor }
+    exact ⟨D,⟨D.tensorSVecInclusion.trans j⟩,D.tensorSVec_fpDim.symm.trans
+      (fusionGlobalFPDim_equivalence k e.equiv)⟩
+  rintro ⟨D,⟨j⟩,dim⟩
+  exact ⟨D,half_equivalence j dim⟩
 
 /-- A nondegenerate subcategory of a nondegenerate ambient category
 has a complementary nondegenerate factor, retaining the original inclusion. -/
