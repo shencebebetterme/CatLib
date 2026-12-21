@@ -27,6 +27,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.Split
 import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Regular
 import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Coordinates
 import CatLib.TensorCategory.HopfAlgebroid.Finite
+import CatLib.TensorCategory.HopfAlgebroid.Modules
 
 /-! # Hopf monads on monoidal categories
 
@@ -451,3 +452,18 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms HopfAlgebroid.regular_action
 #print axioms HopfAlgebroid.over_presentation
 #print axioms HopfAlgebroid.finite
+
+-- The finite algebra in Theorem 7.6 and restriction along both base maps.
+#print axioms HopfAlgebroid.forget_exact
+#print axioms HopfAlgebroid.algebra_model
+#print axioms HopfAlgebroid.Induced
+#print axioms HopfAlgebroid.presentation
+#print axioms HopfAlgebroid.Presentation.action
+#print axioms HopfAlgebroid.Presentation.intertwine
+#print axioms HopfAlgebroid.Presentation.commute
+#print axioms HopfAlgebroid.Presentation.enveloping_apply
+#print axioms HopfAlgebroid.Presentation.coord_source
+#print axioms HopfAlgebroid.Presentation.coord_target
+#print axioms HopfAlgebroid.Presentation.coord_map
+#print axioms HopfAlgebroid.HasHopfMonad
+#print axioms HopfAlgebroid.modules
