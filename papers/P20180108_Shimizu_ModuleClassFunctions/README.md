@@ -51,7 +51,12 @@ Write U for the right adjoint of the action. [SecondAdjoint](../../CatLib/Tensor
 
 [Theorem 6.4](../../CatLib/TensorCategory/Module/ActionEnd/Reynolds.lean) identifies each filtration layer with the corresponding Reynolds ideal in the center of the module category. The Frobenius hypothesis is an isomorphism of right regular and dual regular modules. The proof identifies annihilators for any quotient of the identity in Rex. [Corollary 6.5](../../CatLib/TensorCategory/Module/ActionEnd/ReynoldsUnimodular.lean) derives the pairing from unimodularity of the dual of a nonzero indecomposable exact module by transporting the center adjunction across Morita equivalence. The [regular case](../../CatLib/TensorCategory/Module/ActionEnd/RegularReynolds.lean) takes unimodularity of the original category directly. For the center construction the field and morphisms are in universe v and the tensor category is in v + 1.
 
-The second-layer decomposition and the modular action in §7.3 remain separate tasks.
+[Theorem 6.10](../../CatLib/TensorCategory/Module/ActionEnd/SecondLayer.lean) splits the second layer into the first layer and the direct sum of self-extensions of the simples. `Loewy.secondLayer_first` identifies the filtration inclusion with the first summand. This proof works directly in the finite abelian module category, using the relative Serre trivialization and no indecomposability hypothesis.
+
+* [Extension from covers](../../CatLib/CategoryTheory/Abelian/CoverExtension.lean) and [diagonal forms](../../CatLib/TensorCategory/Module/ActionEnd/DiagonalForms.lean) reduce naturality to compositions between projective covers. Products of two radical morphisms vanish in the length-two truncation.
+* [The two layers on each cover](../../CatLib/TensorCategory/Module/ActionEnd/CoverLayers.lean) split at the identity. [Simple extensions](../../CatLib/TensorCategory/Module/ActionEnd/SimpleExtensions.lean) identifies the dual of the diagonal contribution from the radical modulo its square with Mathlib's derived-category Ext via the connecting map of the cover sequence.
+
+The explicit derivation trace in Theorem 6.11 and the modular action in §7.3 remain separate tasks.
 
 ## Application to reconstruction
 

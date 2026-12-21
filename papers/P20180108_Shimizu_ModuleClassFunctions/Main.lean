@@ -19,6 +19,7 @@ public import CatLib.TensorCategory.Module.ActionEnd.RadicalCounterexample
 public import CatLib.TensorCategory.Module.ActionEnd.SocleDuality
 public import CatLib.TensorCategory.Module.ActionEnd.LoewyFiltration
 public import CatLib.TensorCategory.Module.ActionEnd.RegularReynolds
+public import CatLib.TensorCategory.Module.ActionEnd.SecondLayer
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -286,3 +287,27 @@ open CatLib
 #check ActionEnd.Reynolds.exists_form
 #check ActionEnd.Reynolds.ofUnimodular
 #check ActionEnd.Reynolds.regular
+
+-- Theorem 6.10, including the first filtration inclusion.
+#check FiniteAbelianCategory.cover_ext
+#check FiniteAbelianCategory.extend_covers
+#check Loewy.proj_kernel
+#check Loewy.cover_radical
+#check Loewy.off_diagonal
+#check Loewy.decompose
+#check Loewy.radical_product
+#check Loewy.commute
+#check Loewy.diagonal_natural
+#check Loewy.diagonal
+#check Loewy.scalarLayer
+#check Loewy.middle_comp
+#check Loewy.pairLayer
+#check Loewy.topPairing
+#check Loewy.radicalExt
+#check Loewy.selfExt
+#check Loewy.splitDual
+#check Loewy.splitForms
+#check Loewy.splitDual_first
+#check Loewy.splitForms_first
+#check Loewy.secondLayer
+#check Loewy.secondLayer_first
