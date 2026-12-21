@@ -18,6 +18,7 @@ public import CatLib.FusionCategory.Fermionic.ThetaObstruction
 public import CatLib.FusionCategory.Fermionic.Zesting.Phase
 public import CatLib.FusionCategory.Fermionic.Zesting.Total
 public import CatLib.FusionCategory.Fermionic.Zesting.Closure
+public import CatLib.FusionCategory.Fermionic.Zesting.Marked
 
 /-! # Bruillard et al., Fermionic Modular Categories and the 16-fold Way -/
 
@@ -251,3 +252,18 @@ open CatLib
 #check Fermionic.Zest.distinct
 #check Fermionic.Zest.unitaryMarking
 #check Fermionic.Zest.closure
+
+-- Theorem 3.15(iii), independence of the marked representative and eight distinct iterates.
+#check TensorGenerators.Comparison.braided
+#check LinearBraidedEmbedding.Over.symm
+#check LinearBraidedEmbedding.Over.trans
+#check LinearBraidedEmbedding.Over.generators
+#check Fermionic.Zest.lift_assoc
+#check Fermionic.Zest.lift_crossing
+#check Fermionic.Zest.pushBraided
+#check Fermionic.Zest.comparisonMarking
+#check Fermionic.Zest.respects_marking
+#check Fermionic.Zest.Marked.zest
+#check Fermionic.Zest.Marked.zest_cls
+#check Fermionic.Zest.Marked.invariant_iterate
+#check Fermionic.Zest.Marked.eight_distinct
