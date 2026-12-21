@@ -16,6 +16,7 @@ public import CatLib.TensorCategory.Distinguished.ModularOpposite
 public import CatLib.TensorCategory.RelativeModular.ModularFunction
 public import CatLib.TensorCategory.RelativeModular.ModuleFormula
 public import CatLib.TensorCategory.RelativeModular.UnimodularModules
+public import CatLib.TensorCategory.RelativeModular.LeftFormula
 
 /-! # The relative modular object and Frobenius extensions of finite Hopf algebras
 
@@ -181,3 +182,14 @@ open CatLib
 #check CentralHopf.braided_formula
 #check CentralHopf.Data.integral_invertible
 #check CentralHopf.Data.unimodular
+
+-- Corollaries 5.3–5.4, the change of side and the left modular function.
+#check CentralHopf.antipode_other
+#check CentralHopf.antipode_iso
+#check CentralHopf.reverseHopf
+#check CentralHopf.leftData
+#check CentralHopf.leftFunction
+#check CentralHopf.leftIntegral
+#check CentralHopf.left_character
+#check CentralHopf.left_formula
+#check CentralHopf.left_unimodular

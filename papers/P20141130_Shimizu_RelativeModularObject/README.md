@@ -38,7 +38,9 @@ For any augmented algebra A, [IntegralObject](../../CatLib/TensorCategory/Relati
 
 For Theorem 5.2 the input to [braided_formula](../../CatLib/TensorCategory/RelativeModular/BraidedFormula.lean) is a Mathlib Hopf object in a braided finite multitensor category. [CentralBialgebra](../../CatLib/TensorCategory/RelativeModular/CentralBialgebra.lean) constructs the comonoidal monad, [GaloisMap](../../CatLib/TensorCategory/RelativeModular/GaloisMap.lean) inverts the Galois map by the antipode identities, and [CentralFusion](../../CatLib/TensorCategory/RelativeModular/CentralFusion.lean) derives the required fusion isomorphism. The result uses (5.1) and presents Iᘁ ⊗ α with the action through χ as in Definition 5.1. No inverse antipode is assumed. [UnimodularModules](../../CatLib/TensorCategory/RelativeModular/UnimodularModules.lean) proves (2) ⇔ (3) of Corollary 5.4 by cancellation of the invertible object.
 
-The left-module comparison, bosonization and the restriction criteria in §§5–6 remain open.
+[BraidedAntipode](../../CatLib/TensorCategory/RelativeModular/BraidedAntipode.lean) applies the other fusion operator to the regular module and proves the antipode monic, hence invertible by finite length. [LeftIntegral](../../CatLib/TensorCategory/RelativeModular/LeftIntegral.lean) transports the right integral by the inverse antipode. Its character is χ ∘ S. [LeftFormula](../../CatLib/TensorCategory/RelativeModular/LeftFormula.lean) proves Corollary 5.3 and the remaining equivalence in Corollary 5.4. Left modules are right modules in the tensor reverse, with tensor order reversed as permitted by Corollary 3.15.
+
+The bosonization and restriction criteria in §§5–6 remain open.
 
 ## The Hopf extension theorem
 
