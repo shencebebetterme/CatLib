@@ -50,7 +50,11 @@ Consequently [Theorem 6.1 and Corollary 6.2](../../CatLib/TensorCategory/Relativ
 
 If the image of a simple cover fails to be projective, [every map](../../CatLib/TensorCategory/Dominance/Support.lean) from that cover to an object with projective image vanishes. The vanishing persists under left tensor products. Taking Y to be the sum of the images of all simple covers gives a [uniform bound](../../CatLib/TensorCategory/Dominance/DefectBound.lean) on the Hom dimension into Y by a multiple of the defect. By dominance a projective generator splits off an image. [Iterating](../../CatLib/TensorCategory/Dominance/Iterate.lean) tensor products with that image forces the ratio of defect to Hom dimension to tend to zero, contradicting the bound. This proves the [Frobenius criterion](../../CatLib/TensorCategory/RelativeModular/Dominant.lean) for dominant exact linear tensor functors without assuming exact adjoints.
 
-The restriction criteria in Theorem 5.5 and Corollary 6.3 remain open.
+### Restriction along a Hopf algebra inclusion
+
+* [RestrictionDominant](../../CatLib/TensorCategory/Module/RestrictionDominant.lean) embeds the free B-module on X into the restriction of the free A-module via X ⊗ i. Every B-module is a quotient of such a free module. Restriction is exact because it commutes with the forgetful functors.
+* [RestrictionTensor](../../CatLib/TensorCategory/RelativeModular/RestrictionTensor.lean) lifts the identity tensorator and unit constraint using preservation of coproduct, counit and the crossing. The [shared criterion](../../CatLib/TensorCategory/RelativeModular/RestrictionCriterion.lean) compares the modular objects and cancels the invertible base modular object. In Theorem 5.5, `braided_restriction_iff` works with any chosen integral objects and characters. `braided_extension` constructs them from the inclusion alone. Restriction is Frobenius exactly when I_A ≅ I_B and the character of A restricts to that of B.
+* In [Corollary 6.3](../../CatLib/TensorCategory/RelativeModular/BosonRestriction.lean), `Bosonization.extension_criterion` starts with an inclusion in the center. Only the underlying integral objects U(I_A) and U(I_B) have to be isomorphic. Faithfulness detects the character equality in the center. Antipode naturality and invertibility identify the criteria using left and right modular functions. Neither result needs a supplied adjoint.
 
 ## The Hopf extension theorem
 

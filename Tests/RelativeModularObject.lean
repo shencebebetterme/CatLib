@@ -19,6 +19,7 @@ import CatLib.TensorCategory.RelativeModular.UnimodularModules
 import CatLib.TensorCategory.RelativeModular.LeftFormula
 import CatLib.TensorCategory.RelativeModular.BosonFormula
 import CatLib.TensorCategory.RelativeModular.Dominant
+import CatLib.TensorCategory.RelativeModular.BosonRestriction
 
 /-! # The relative modular object and Frobenius extensions of finite Hopf algebras
 
@@ -218,3 +219,21 @@ open CatLib
 #print axioms ProjectiveLifting.projective_cover
 #print axioms ProjectiveLifting.preserves
 #print axioms RelativeModular.dominant_frobenius
+
+-- Internal Hopf extensions, Theorem 5.5 and Corollary 6.3.
+#print axioms RightModules.freeMap
+#print axioms RightModules.restriction_dominant
+#print axioms RightModules.restriction_exact
+#print axioms CentralHopf.restrict_split
+#print axioms CentralHopf.restrictionCore
+#print axioms CentralHopf.restrictCharacterIso
+#print axioms CentralHopf.cancel_duals
+#print axioms CentralHopf.restriction_iff
+#print axioms CentralHopf.braided_restriction_iff
+#print axioms CentralHopf.braided_extension
+#print axioms CentralHopf.Bosonization.baseMap
+#print axioms CentralHopf.Bosonization.slide
+#print axioms CentralHopf.Bosonization.character_restriction
+#print axioms CentralHopf.Bosonization.restriction_of_left
+#print axioms CentralHopf.Bosonization.restriction
+#print axioms CentralHopf.Bosonization.extension_criterion
