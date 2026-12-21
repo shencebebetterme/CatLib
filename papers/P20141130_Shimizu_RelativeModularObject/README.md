@@ -36,7 +36,9 @@ For any augmented algebra A, [IntegralObject](../../CatLib/TensorCategory/Relati
 
 [FiniteHopfMonad](../../CatLib/TensorCategory/FiniteHopfMonad.lean) shows that for a right exact linear bimonad on a finite multitensor category either fusion isomorphism implies the other. The missing duals are obtained by [detecting rigidity](../../CatLib/TensorCategory/RigidDetection.lean) through the forgetful functor, using the length of underlying objects. [ModuleFormula](../../CatLib/TensorCategory/RelativeModular/ModuleFormula.lean) then derives the invertible integral, character and modular object from the augmentation and one fusion isomorphism.
 
-The specialization to braided Hopf algebras, bosonization and the restriction criteria in §§5–6 remain open.
+For Theorem 5.2 the input to [braided_formula](../../CatLib/TensorCategory/RelativeModular/BraidedFormula.lean) is a Mathlib Hopf object in a braided finite multitensor category. [CentralBialgebra](../../CatLib/TensorCategory/RelativeModular/CentralBialgebra.lean) constructs the comonoidal monad, [GaloisMap](../../CatLib/TensorCategory/RelativeModular/GaloisMap.lean) inverts the Galois map by the antipode identities, and [CentralFusion](../../CatLib/TensorCategory/RelativeModular/CentralFusion.lean) derives the required fusion isomorphism. The result uses (5.1) and presents Iᘁ ⊗ α with the action through χ as in Definition 5.1. No inverse antipode is assumed. [UnimodularModules](../../CatLib/TensorCategory/RelativeModular/UnimodularModules.lean) proves (2) ⇔ (3) of Corollary 5.4 by cancellation of the invertible object.
+
+The left-module comparison, bosonization and the restriction criteria in §§5–6 remain open.
 
 ## The Hopf extension theorem
 

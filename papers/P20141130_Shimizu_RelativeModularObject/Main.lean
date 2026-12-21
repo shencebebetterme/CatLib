@@ -15,6 +15,7 @@ public import CatLib.TensorCategory.Distinguished.Cayley
 public import CatLib.TensorCategory.Distinguished.ModularOpposite
 public import CatLib.TensorCategory.RelativeModular.ModularFunction
 public import CatLib.TensorCategory.RelativeModular.ModuleFormula
+public import CatLib.TensorCategory.RelativeModular.UnimodularModules
 
 /-! # The relative modular object and Frobenius extensions of finite Hopf algebras
 
@@ -166,3 +167,17 @@ open CatLib
 #check Augmented.Integral.invertible_of_fusion
 #check Augmented.Integral.module_formula
 #check Augmented.module_formula
+
+-- Definition 5.1, Theorem 5.2 and the right-module criterion of Corollary 5.4.
+#check CentralHopf.Central.oplax
+#check CentralHopf.Bialgebra.bimonad
+#check CentralHopf.step_iso
+#check CentralHopf.Bialgebra.fusion
+#check CentralHopf.Data.modules
+#check CentralHopf.Data.formula
+#check CentralHopf.Data.formula_of_character
+#check CentralHopf.braided
+#check CentralHopf.diagonal
+#check CentralHopf.braided_formula
+#check CentralHopf.Data.integral_invertible
+#check CentralHopf.Data.unimodular
