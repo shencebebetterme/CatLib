@@ -38,10 +38,16 @@ For a left regular augmentation, u identifies the free T-algebra on X with T(�
 
 [Corollary 5.9](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/Representation.lean) starts with a bare Hopf monad on a braided category. An isomorphism with a standard realization pulls back the counit augmentation. Conversely, [the compatibility equation](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/Compatible.lean) forces the recovered crossing to be the ambient braiding. The standard realizations use precisely braided bialgebras with an invertible antipode, via `ofBraided_hopf` and `standardHopf`.
 
+## The induced central coalgebra
+
+[Lemma 6.5](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/Projection.lean) proves the counit and comultiplication equations for both projections from FU. The [left and right coactions](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/Coactions.lean) and their interchange are available for any oplax monoidal F.
+
+[Theorem 6.6 and Corollary 6.7](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/Representation.lean) use H = F(𝟙). Left pre-Hopfness alone gives the comonad isomorphism FU ≅ H ⊗ −. The proof checks its two comonoidal equations, the crossing equation on every FY, cocommutativity and all the lax central coalgebra axioms. With both pre-Hopf hypotheses, `Induced.inCenter` gives a commutative comonoid object in the Drinfeld center.
+
 ## Pre-Hopf modules
 
 [Theorem 6.11 and Remark 6.12](../../CatLib/CategoryTheory/Monoidal/Bimonad/PreHopf.lean) are proved for right Hopf modules. The free functor is an equivalence exactly when T reflects isomorphisms and admits and preserves the coinvariant equalizers. In the reverse construction an isomorphism from a free module gives the equalizer. Its preservation follows from the split descent map. Maschke’s criterion also holds under the right pre-Hopf hypothesis.
 
 [Reversal](../../CatLib/CategoryTheory/Monoidal/Bimonad/Reversal.lean) interchanges the two fusion maps by changing tensor order while leaving the category and monad fixed. This gives [Theorem 6.11 on the left](../../CatLib/CategoryTheory/Monoidal/Bimonad/LeftDescent.lean). `LeftModule.ofCoaction` uses a left coaction M → T(𝟙) ⊗ M in the algebra category. The free coaction is T₂(𝟙,X) after applying T to the inverse left unitor. The coinvariant equalizer compares the coaction with η(𝟙) ⊗ M, inserting the left unitor. On both sides `inverse_limit` realizes the inverse equivalence by a natural family of these equalizers.
 
-The induced central coalgebra of a pre-Hopf adjunction, cross quotients and bialgebroids remain open.
+The cotensor product comparison, cross quotients and bialgebroids remain open.

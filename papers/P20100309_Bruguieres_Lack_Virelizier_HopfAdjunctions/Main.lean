@@ -12,6 +12,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.RegularInverse
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.Restriction
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.HopfEquivalence
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.Representation
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.Representation
 
 /-! # Hopf monads on monoidal categories
 
@@ -187,3 +188,22 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check Bimonad.CentralBialg.standardHopf
 #check Bimonad.CentralBialg.ofBraided_hopf
 #check Bimonad.CentralBialg.representable_iff
+
+-- Lemma 6.5, Theorem 6.6 and Corollary 6.7.
+#check Bimonad.Induced.middle
+#check Bimonad.Induced.lr
+#check Bimonad.Induced.comultiplications
+#check Bimonad.Induced.u_counit
+#check Bimonad.Induced.v_counit
+#check Bimonad.Induced.u_iso
+#check Bimonad.Induced.v_iso
+#check Bimonad.Induced.s_free
+#check Bimonad.Induced.s_tensor
+#check Bimonad.Induced.s_comul
+#check Bimonad.Induced.cocommutative
+#check Bimonad.Induced.central
+#check Bimonad.Induced.split
+#check Bimonad.Induced.tensorComonad
+#check Bimonad.Induced.comparison
+#check Bimonad.Induced.representation
+#check Bimonad.Induced.inCenter

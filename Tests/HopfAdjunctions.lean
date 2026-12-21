@@ -12,6 +12,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.RegularInverse
 import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.Restriction
 import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.HopfEquivalence
 import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.Representation
+import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.Representation
 
 /-! # Hopf monads on monoidal categories
 
@@ -187,3 +188,22 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms Bimonad.CentralBialg.standardHopf
 #print axioms Bimonad.CentralBialg.ofBraided_hopf
 #print axioms Bimonad.CentralBialg.representable_iff
+
+-- Lemma 6.5, Theorem 6.6 and Corollary 6.7.
+#print axioms Bimonad.Induced.middle
+#print axioms Bimonad.Induced.lr
+#print axioms Bimonad.Induced.comultiplications
+#print axioms Bimonad.Induced.u_counit
+#print axioms Bimonad.Induced.v_counit
+#print axioms Bimonad.Induced.u_iso
+#print axioms Bimonad.Induced.v_iso
+#print axioms Bimonad.Induced.s_free
+#print axioms Bimonad.Induced.s_tensor
+#print axioms Bimonad.Induced.s_comul
+#print axioms Bimonad.Induced.cocommutative
+#print axioms Bimonad.Induced.central
+#print axioms Bimonad.Induced.split
+#print axioms Bimonad.Induced.tensorComonad
+#print axioms Bimonad.Induced.comparison
+#print axioms Bimonad.Induced.representation
+#print axioms Bimonad.Induced.inCenter
