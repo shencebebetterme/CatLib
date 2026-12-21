@@ -53,11 +53,17 @@ private theorem descend (i : LinearBraidedEmbedding ℂ B.C X.C)
     (SuperWitt.isMinimalExtension_iff i).mp hi]
   ring
 
-/-- Condense the diagonal boson and recover the embedding by free induction. -/
-theorem diagonal (h : Extends B X) (p : Witt.Product X Y Z)
-    (g : Y.C) (hg : IsFermion g) (dy : fusionGlobalFPDim (C := Y.C) ℂ = 4) :
+/-- Free induction works with any choice of connected étale algebra on
+the sum of the unit and the diagonal boson. The predicate records additional
+properties of the chosen multiplication. -/
+theorem diagonal_with (h : Extends B X) (p : Witt.Product X Y Z)
+    (g : Y.C) (hg : IsFermion g) (dy : fusionGlobalFPDim (C := Y.C) ℂ = 4)
+    (P : Mon Z.C → Prop)
+    (choose : ∀ (J : Z.C) [Simple J], (J ⊗ J ≅ 𝟙_ Z.C) → (β_ J J).hom = 𝟙 _ →
+      ¬ Nonempty (J ≅ 𝟙_ Z.C) → ∃ _m : MonObj (𝟙_ Z.C ⊞ J),
+        IsConnectedEtaleAlgebraObject ℂ (𝟙_ Z.C ⊞ J) ∧ P ⟨𝟙_ Z.C ⊞ J⟩) :
     ∃ A : Mon Z.C, ∃ ha : IsConnectedEtaleAlgebraObject ℂ A.X,
-      fusionFPDim ℂ A.X = 2 ∧ Extends B (Z.condense A.X ha) := by
+      P A ∧ fusionFPDim ℂ A.X = 2 ∧ Extends B (Z.condense A.X ha) := by
   let := SimpleClass.fintype ℂ Z.C
   let := FusionCategory.simpleUnit (C := Z.C) ℂ
   obtain ⟨i,hi⟩ := h
@@ -72,9 +78,7 @@ theorem diagonal (h : Extends B X) (p : Witt.Product X Y Z)
   have inv : IsTensorInvertible J := ⟨J, ⟨s⟩, ⟨s⟩⟩
   let : Simple J := inv.simple
   let A := (𝟙_ Z.C) ⊞ J
-  let := BosonAlgebra.algebra s t
-  have ha : IsConnectedEtaleAlgebraObject ℂ A :=
-    BosonAlgebra.connectedEtale s t (p.ne_unit_of_fermions hf hg)
+  obtain ⟨al,ha,pred⟩ := choose J s t (p.ne_unit_of_fermions hf hg)
   have da : fusionFPDim ℂ A = 2 := by
     have u : fusionFPDim ℂ J = 1 := (fusionFPDim_iso ℂ (SimpleClass.repOfIso J)).symm.trans
       (fusionFPDim_rep_of_invertible ℂ (.of J) (inv.of_iso (SimpleClass.repOfIso J).symm))
@@ -82,12 +86,21 @@ theorem diagonal (h : Extends B X) (p : Witt.Product X Y Z)
       fusionFPDim_bicone ℂ (BinaryBiproduct.bicone (𝟙_ Z.C) J) biprod.total
     rw [v, u, fusionFPDim_unit]
     norm_num
-  refine ⟨⟨A⟩,ha,da,descend i hi p A ha ?_ (diagonal_finrank p f hg) da dy⟩
+  refine ⟨⟨A⟩,ha,pred,da,descend i hi p A ha ?_ (diagonal_finrank p f hg) da dy⟩
   intro V
   have a : Centralizes (p.F.obj f) (p.F.obj (i.F.obj V)) :=
     (p.leftEmbedding.centralizes _ _).mpr ((hi _).mp (i.F.obj_mem_essImage V) _)
   have b := (p.centralizer _).mp (p.G.obj_mem_essImage g) (i.F.obj V)
   exact IsFermion.centralizes_sum (a.tensor_left b.symm).symm
+
+/-- Condense the diagonal boson and recover the embedding by free induction. -/
+theorem diagonal (h : Extends B X) (p : Witt.Product X Y Z)
+    (g : Y.C) (hg : IsFermion g) (dy : fusionGlobalFPDim (C := Y.C) ℂ = 4) :
+    ∃ A : Mon Z.C, ∃ ha : IsConnectedEtaleAlgebraObject ℂ A.X,
+      fusionFPDim ℂ A.X = 2 ∧ Extends B (Z.condense A.X ha) := by
+  obtain ⟨A,ha,_,d,w⟩ := diagonal_with h p g hg dy (fun _ => True)
+    (fun J _ s t n => ⟨BosonAlgebra.algebra s t,BosonAlgebra.connectedEtale s t n,trivial⟩)
+  exact ⟨A,ha,d,w⟩
 
 theorem Extends.shift (h : Extends B X) (y : Y.HasFermion)
     (dy : fusionGlobalFPDim (C := Y.C) ℂ = 4) :

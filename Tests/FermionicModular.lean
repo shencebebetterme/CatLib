@@ -9,6 +9,7 @@ import CatLib.FusionCategory.Fermionic.Duality
 import CatLib.FusionCategory.Fermionic.Fiber
 import CatLib.FusionCategory.Fermionic.Four
 import CatLib.FusionCategory.Unitarity.Deligne
+import CatLib.FusionCategory.Fermionic.UnitarySixteen
 
 /-! # Bruillard et al., Fermionic Modular Categories and the 16-fold Way -/
 
@@ -112,3 +113,28 @@ open CatLib
 #print axioms DaggerFrame.matrixFrame
 #print axioms DaggerFrame.ofFusion
 #print axioms DeligneTensorProduct.unitaryProduct
+
+-- Theorems 3.13 and 3.14 with unitary modular targets and unitary braided inclusions.
+#print axioms CStarCategory.binary_normalization
+#print axioms UnitaryMultiplication.test
+#print axioms UnitaryMultiplication.normalized
+#print axioms UnitaryMultiplication.order_two
+#print axioms BosonAlgebra.normalized
+#print axioms BosonAlgebra.normalized_etale
+#print axioms Fermionic.diagonal_with
+#print axioms Fermionic.HasUnitary
+#print axioms Fermionic.HasUnitary.tensor
+#print axioms Fermionic.unitary_model
+#print axioms Fermionic.unitary_condensation
+#print axioms Fermionic.Extends.unitary_shift
+#print axioms Fermionic.UnitaryExtends
+#print axioms Fermionic.unitary_inclusion
+#print axioms Fermionic.unitary_iff
+#print axioms Fermionic.UnitaryExtends.shift
+#print axioms Fermionic.ising_comparison
+#print axioms Fermionic.unitary_generator
+#print axioms Fermionic.UnitaryExtends.rotate
+#print axioms Fermionic.UnitaryExtends.sixteen
+#print axioms Fermionic.UnitaryExtends.spectrum
+#print axioms Fermionic.UnitaryExtends.equiv
+#print axioms Fermionic.UnitaryExtends.card

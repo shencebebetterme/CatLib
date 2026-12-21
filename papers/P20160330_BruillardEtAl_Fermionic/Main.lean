@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Fermionic.Duality
 public import CatLib.FusionCategory.Fermionic.Fiber
 public import CatLib.FusionCategory.Fermionic.Four
 public import CatLib.FusionCategory.Unitarity.Deligne
+public import CatLib.FusionCategory.Fermionic.UnitarySixteen
 
 /-! # Bruillard et al., Fermionic Modular Categories and the 16-fold Way -/
 
@@ -112,3 +113,28 @@ open CatLib
 #check DaggerFrame.matrixFrame
 #check DaggerFrame.ofFusion
 #check DeligneTensorProduct.unitaryProduct
+
+-- Theorems 3.13 and 3.14 with unitary modular targets and unitary braided inclusions.
+#check CStarCategory.binary_normalization
+#check UnitaryMultiplication.test
+#check UnitaryMultiplication.normalized
+#check UnitaryMultiplication.order_two
+#check BosonAlgebra.normalized
+#check BosonAlgebra.normalized_etale
+#check Fermionic.diagonal_with
+#check Fermionic.HasUnitary
+#check Fermionic.HasUnitary.tensor
+#check Fermionic.unitary_model
+#check Fermionic.unitary_condensation
+#check Fermionic.Extends.unitary_shift
+#check Fermionic.UnitaryExtends
+#check Fermionic.unitary_inclusion
+#check Fermionic.unitary_iff
+#check Fermionic.UnitaryExtends.shift
+#check Fermionic.ising_comparison
+#check Fermionic.unitary_generator
+#check Fermionic.UnitaryExtends.rotate
+#check Fermionic.UnitaryExtends.sixteen
+#check Fermionic.UnitaryExtends.spectrum
+#check Fermionic.UnitaryExtends.equiv
+#check Fermionic.UnitaryExtends.card
