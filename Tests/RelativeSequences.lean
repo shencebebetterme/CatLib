@@ -46,6 +46,7 @@ import CatLib.TensorCategory.RelativeSequence.MoritaUnion
 import CatLib.TensorCategory.RelativeSequence.ExchangeClasses
 import CatLib.TensorCategory.Module.RelativeFamilyActions
 import CatLib.TensorCategory.RelativeSequence.BalancedPair
+import CatLib.TensorCategory.RelativeSequence.ExchangeRepresentative
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -826,3 +827,21 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.ExtensionLift.pairCongr
 #print axioms CatLib.RelativeSequence.mixedPair
 #print axioms CatLib.RelativeSequence.Extension.balanced_pair
+
+-- Section 4.2, realization of the exchange on the balanced module.
+#print axioms CatLib.FiniteFactorization.firstFactor_identity
+#print axioms CatLib.FiniteFactorization.regular_square
+#print axioms CatLib.FiniteFactorization.Diagram.exchangeTranslations
+#print axioms CatLib.FiniteFactorization.Diagram.exchangePair
+#print axioms CatLib.FiniteFactorization.Induced.sliceAlong
+#print axioms CatLib.FiniteFactorization.Induced.along
+#print axioms CatLib.FiniteFactorization.Induced.exists_reverse
+#print axioms CatLib.separator_of_simple_quotients
+#print axioms CatLib.translate_separator
+#print axioms CatLib.transitive_of_reachable
+#print axioms CatLib.TransitiveAction.transport
+#print axioms CatLib.RelativeSequence.DualModel.precomposition_transitive
+#print axioms CatLib.RelativeSequence.Extension.IsForward.exchange_model
+#print axioms CatLib.RelativeSequence.Extension.IsForward.exchange_induced
+#print axioms CatLib.RelativeSequence.Extension.IsForward.exchange_eq
+#print axioms CatLib.RelativeSequence.Extension.IsForward.exchange_representative

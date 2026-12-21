@@ -50,12 +50,11 @@ variable [IsAlgClosed k] [FiniteAbelianCategory k M] [FiniteAbelianCategory k W]
 local notation "Z₀" => rightAction S
 local notation "L₀" => a.equiv.functor
 
-/-- Realize the reverse diagram for every nonzero exact indecomposable M
-on a fixed Deligne tensor product and with both endpoint duals fixed. -/
-theorem Diagram.exists_reverse (ta : TransitiveAction A M) (nz : ∃ m : M, ¬ IsZero m) :
+/-- Realize the reverse extension on the specified induced module. -/
+theorem Induced.exists_reverse (x : Induced X c S) (ta : TransitiveAction A M)
+    (nz : ∃ m : M, ¬ IsZero m) :
     letI := a.evalAction
-    ∃ Z : Extension D S, X.IsReverse c S a Z := by
-  obtain ⟨x⟩ := X.induced c S ta
+    ∃ Z : Extension D S, x.Represents a Z := by
   let := x.action
   let := x.linear
   let := x.orbit
@@ -76,6 +75,15 @@ theorem Diagram.exists_reverse (ta : TransitiveAction A M) (nz : ∃ m : M, ¬ I
     simp only [e,Iso.trans_hom,Functor.isoWhiskerLeft_hom]
     infer_instance
   obtain ⟨Z,h,_⟩ := x.reverse_extension a b i e ta ⟨m,hm⟩
+  exact ⟨Z,h⟩
+
+/-- Realize the reverse diagram for every nonzero exact indecomposable M
+on a fixed Deligne tensor product and with both endpoint duals fixed. -/
+theorem Diagram.exists_reverse (ta : TransitiveAction A M) (nz : ∃ m : M, ¬ IsZero m) :
+    letI := a.evalAction
+    ∃ Z : Extension D S, X.IsReverse c S a Z := by
+  obtain ⟨x⟩ := X.induced c S ta
+  obtain ⟨Z,h⟩ := Induced.exists_reverse X c S a x ta nz
   exact ⟨Z,x,h⟩
 
 end CatLib.FiniteFactorization

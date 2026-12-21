@@ -46,6 +46,7 @@ public import CatLib.TensorCategory.RelativeSequence.MoritaUnion
 public import CatLib.TensorCategory.RelativeSequence.ExchangeClasses
 public import CatLib.TensorCategory.Module.RelativeFamilyActions
 public import CatLib.TensorCategory.RelativeSequence.BalancedPair
+public import CatLib.TensorCategory.RelativeSequence.ExchangeRepresentative
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -826,3 +827,21 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.ExtensionLift.pairCongr
 #check CatLib.RelativeSequence.mixedPair
 #check CatLib.RelativeSequence.Extension.balanced_pair
+
+-- Section 4.2, realization of the exchange on the balanced module.
+#check CatLib.FiniteFactorization.firstFactor_identity
+#check CatLib.FiniteFactorization.regular_square
+#check CatLib.FiniteFactorization.Diagram.exchangeTranslations
+#check CatLib.FiniteFactorization.Diagram.exchangePair
+#check CatLib.FiniteFactorization.Induced.sliceAlong
+#check CatLib.FiniteFactorization.Induced.along
+#check CatLib.FiniteFactorization.Induced.exists_reverse
+#check CatLib.separator_of_simple_quotients
+#check CatLib.translate_separator
+#check CatLib.transitive_of_reachable
+#check CatLib.TransitiveAction.transport
+#check CatLib.RelativeSequence.DualModel.precomposition_transitive
+#check CatLib.RelativeSequence.Extension.IsForward.exchange_model
+#check CatLib.RelativeSequence.Extension.IsForward.exchange_induced
+#check CatLib.RelativeSequence.Extension.IsForward.exchange_eq
+#check CatLib.RelativeSequence.Extension.IsForward.exchange_representative
