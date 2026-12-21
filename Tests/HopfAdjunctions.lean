@@ -29,6 +29,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Coordinates
 import CatLib.TensorCategory.HopfAlgebroid.Finite
 import CatLib.TensorCategory.HopfAlgebroid.Modules
 import CatLib.TensorCategory.HopfAlgebroid.Reconstruction
+import CatLib.CategoryTheory.Monoidal.Bimonad.Balanced.Actions
 
 /-! # Hopf monads on monoidal categories
 
@@ -498,3 +499,30 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms HopfAlgebroid.Presentation.module_unit
 #print axioms HopfAlgebroid.Presentation.laws
 #print axioms HopfAlgebroid.reconstruction
+
+-- Proposition 7.2 in bimodule coordinates.
+#print axioms Bimonad.Balanced.Frame.standard
+#print axioms Bimonad.Balanced.Frame.Product
+#print axioms Bimonad.Balanced.FreeOver.induce
+#print axioms Bimonad.Balanced.Frame.Product.free
+#print axioms Bimonad.Balanced.Frame.Product.free_op
+#print axioms Bimonad.Balanced.Frame.internal
+#print axioms Bimonad.Balanced.Frame.Product.equiv
+#print axioms Bimonad.Balanced.Frame.closed
+#print axioms Bimonad.Balanced.Base.closed_right
+#print axioms Bimonad.Balanced.Base.closed_left
+#print axioms Bimonad.Balanced.Base.tests
+#print axioms Bimonad.Balanced.Base.free_left
+#print axioms Bimonad.Balanced.Base.free_right
+#print axioms Bimonad.Balanced.Base.quotient_unit
+#print axioms Bimonad.Balanced.Base.quotient_relation
+#print axioms Bimonad.Balanced.Base.quotient
+#print axioms Bimonad.Balanced.Base.domains
+#print axioms Bimonad.Balanced.Base.formulas
+#print axioms Bimonad.Balanced.extend_mul
+#print axioms Bimonad.Balanced.base_mul
+#print axioms Bimonad.Balanced.mul_base
+#print axioms Bimonad.Balanced.mul_one
+#print axioms Bimonad.Balanced.mul_assoc
+#print axioms Bimonad.Balanced.add_mul
+#print axioms Bimonad.Balanced.mul_add
