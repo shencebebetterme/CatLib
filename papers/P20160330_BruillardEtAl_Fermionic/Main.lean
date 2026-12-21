@@ -13,6 +13,8 @@ public import CatLib.FusionCategory.Fermionic.UnitarySixteen
 public import CatLib.FusionCategory.Fermionic.EvenClosures
 public import CatLib.FusionCategory.Fermionic.LevelTwo
 public import CatLib.FusionCategory.Fermionic.SplitClosures
+public import CatLib.FusionCategory.Fermionic.ThetaCounterexample
+public import CatLib.FusionCategory.Fermionic.ThetaObstruction
 
 /-! # Bruillard et al., Fermionic Modular Categories and the 16-fold Way -/
 
@@ -174,3 +176,20 @@ open CatLib
 #check Fermionic.split_equivalence
 #check Fermionic.split_products
 #check Fermionic.split_sixteen
+
+-- Theorem 2.7 and the counterexample to its final clause.
+#check ThetaGroup.exists_hom
+#check Fermionic.Sector.charge
+#check Fermionic.Sector.fourth
+#check Fermionic.Sector.commute
+#check Fermionic.Sector.theta
+#check ThetaGroup.parity
+#check Fermionic.Sector.normalized_real
+#check Fermionic.Sector.extends_psl
+#check Fermionic.binary_twists
+#check Fermionic.binary_square
+#check Fermionic.inclusion_data
+#check Fermionic.theta_counterexample
+
+-- Necessary condition for projective extension.
+#check Fermionic.Sector.self_dual_of_psl
