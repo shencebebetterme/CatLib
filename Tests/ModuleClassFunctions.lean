@@ -10,6 +10,7 @@ import CatLib.TensorCategory.Module.ActionEnd.Span
 import CatLib.TensorCategory.Module.ActionEnd.Multiplicity
 import CatLib.TensorCategory.Module.ActionEnd.Reconstruction
 import CatLib.TensorCategory.Module.ActionEnd.StableAlgebra
+import CatLib.TensorCategory.Module.ActionEnd.LeftExactness
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -163,3 +164,26 @@ open CatLib
 #print axioms ActionEnd.reduction_central
 #print axioms ActionEnd.multiplication
 #print axioms ActionEnd.unit
+
+-- Theorem 3.5 and the Frobenius property of Rex.
+#print axioms ProjectiveEvaluation.exists_partner
+#print axioms ProjectiveEvaluation.Partner.injective
+#print axioms ProjectiveEvaluation.Partner.lift_eq
+#print axioms ProjectiveEvaluation.injective_probe
+#print axioms ProjectiveEvaluation.rex_frobenius
+#print axioms ActionEnd.orbit_rightAdjoint
+#print axioms ActionEnd.coHomAdj
+#print axioms ActionEnd.action_preserves_limits
+#print axioms ActionEnd.action_rightAdjoint
+#print axioms ActionEnd.leftAdj
+#print axioms ActionEnd.cointegrand
+#print axioms ActionEnd.at_injection
+#print axioms ActionEnd.cowedge
+#print axioms ActionEnd.isColimit
+#print axioms ActionEnd.hasCoend
+#print axioms ActionEnd.endofunctor_frobenius
+#print axioms ActionEnd.injective_action
+#print axioms ActionEnd.left_exact
+#print axioms ActionEnd.unit_mono
+#print axioms ActionEnd.left_faithful
+#print axioms ActionEnd.coend_exact_faithful
