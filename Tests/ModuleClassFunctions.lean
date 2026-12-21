@@ -26,6 +26,7 @@ import CatLib.TensorCategory.Module.ActionEnd.ModularFrobenius
 import CatLib.TensorCategory.Module.ActionEnd.GaussSum
 import CatLib.TensorCategory.Module.ActionEnd.Cubic
 import CatLib.TensorCategory.Module.ActionEnd.ModularAction
+import CatLib.TensorCategory.Module.ActionEnd.DualCoproduct
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -425,3 +426,21 @@ open CatLib
 #print axioms AdjointEnd.normalize
 #print axioms AdjointEnd.modular_relations
 #print axioms AdjointEnd.modular_action
+
+-- Normalized integrals and Theorem 7.6 for either choice of sign.
+#print axioms AdjointEnd.coproduct_test
+#print axioms AdjointEnd.coproduct_act
+#print axioms AdjointEnd.coproduct_pair
+#print axioms AdjointEnd.insert_coproduct
+#print axioms AdjointEnd.contractions
+#print axioms AdjointEnd.left_integral
+#print axioms AdjointEnd.right_integral
+#print axioms AdjointEnd.coproduct_assoc
+#print axioms AdjointEnd.coalgebra
+#print axioms AdjointEnd.NormalizedIntegral
+#print axioms AdjointEnd.integral_iff
+#print axioms AdjointEnd.invariant_line
+#print axioms AdjointEnd.integral_exists
+#print axioms AdjointEnd.integral_sign
+#print axioms AdjointEnd.integral_relations
+#print axioms AdjointEnd.integral_action
