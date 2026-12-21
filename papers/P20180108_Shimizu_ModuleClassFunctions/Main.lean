@@ -21,6 +21,7 @@ public import CatLib.TensorCategory.Module.ActionEnd.LoewyFiltration
 public import CatLib.TensorCategory.Module.ActionEnd.RegularReynolds
 public import CatLib.TensorCategory.Module.ActionEnd.SecondLayer
 public import CatLib.RepresentationTheory.ExtensionTrace.SimpleModules
+public import CatLib.TensorCategory.Module.ActionEnd.HochschildAction
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -335,3 +336,35 @@ open CatLib
 #check ExtensionTrace.simple_injective
 #check ExtensionTrace.decomposition
 #check ExtensionTrace.decomposition_apply
+
+-- Theorem 7.6 from Lyubashenko's relations (7.6).
+#check AdjointEnd.Dinatural
+#check AdjointEnd.Universal
+#check AdjointEnd.regular
+#check AdjointEnd.component
+#check AdjointEnd.Universal.ext
+#check AdjointEnd.Universal.pair
+#check AdjointEnd.link_left
+#check AdjointEnd.link_right
+#check AdjointEnd.Universal.copairing_spec
+#check AdjointEnd.Universal.unique_copairing
+#check AdjointEnd.Q
+#check AdjointEnd.Q_spec
+#check AdjointEnd.Nondegenerate
+#check AdjointEnd.normalized
+#check AdjointEnd.fourier
+#check AdjointEnd.twistOperator
+#check AdjointEnd.twist_spec
+#check AdjointEnd.ModularRelations
+#check AdjointEnd.invertible
+#check AdjointEnd.relations
+#check AdjointEnd.comparison
+#check AdjointEnd.hochschildAction
+#check GradedModular.project_eq
+#check GradedModular.total_apply
+#check GradedModular.existsUnique
+#check GradedModular.slide
+#check GradedModular.onDegree_apply
+#check GradedModular.fourth
+#check GradedModular.third
+#check GradedModular.from_relations

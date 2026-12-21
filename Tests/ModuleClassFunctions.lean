@@ -21,6 +21,7 @@ import CatLib.TensorCategory.Module.ActionEnd.LoewyFiltration
 import CatLib.TensorCategory.Module.ActionEnd.RegularReynolds
 import CatLib.TensorCategory.Module.ActionEnd.SecondLayer
 import CatLib.RepresentationTheory.ExtensionTrace.SimpleModules
+import CatLib.TensorCategory.Module.ActionEnd.HochschildAction
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -335,3 +336,35 @@ open CatLib
 #print axioms ExtensionTrace.simple_injective
 #print axioms ExtensionTrace.decomposition
 #print axioms ExtensionTrace.decomposition_apply
+
+-- Theorem 7.6 from Lyubashenko's relations (7.6).
+#print axioms AdjointEnd.Dinatural
+#print axioms AdjointEnd.Universal
+#print axioms AdjointEnd.regular
+#print axioms AdjointEnd.component
+#print axioms AdjointEnd.Universal.ext
+#print axioms AdjointEnd.Universal.pair
+#print axioms AdjointEnd.link_left
+#print axioms AdjointEnd.link_right
+#print axioms AdjointEnd.Universal.copairing_spec
+#print axioms AdjointEnd.Universal.unique_copairing
+#print axioms AdjointEnd.Q
+#print axioms AdjointEnd.Q_spec
+#print axioms AdjointEnd.Nondegenerate
+#print axioms AdjointEnd.normalized
+#print axioms AdjointEnd.fourier
+#print axioms AdjointEnd.twistOperator
+#print axioms AdjointEnd.twist_spec
+#print axioms AdjointEnd.ModularRelations
+#print axioms AdjointEnd.invertible
+#print axioms AdjointEnd.relations
+#print axioms AdjointEnd.comparison
+#print axioms AdjointEnd.hochschildAction
+#print axioms GradedModular.project_eq
+#print axioms GradedModular.total_apply
+#print axioms GradedModular.existsUnique
+#print axioms GradedModular.slide
+#print axioms GradedModular.onDegree_apply
+#print axioms GradedModular.fourth
+#print axioms GradedModular.third
+#print axioms GradedModular.from_relations
