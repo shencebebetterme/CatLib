@@ -20,7 +20,7 @@ open CategoryTheory MonoidalCategory Category Limits TensorFunctor
 open Functor.Monoidal
 set_option backward.isDefEq.respectTransparency false
 variable (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]
-    [FiniteTensorCategory k C] [FiniteTensorCategory k D]
+    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D]
     {F : C ⥤ D} [F.Monoidal] [F.Additive] [F.Linear k]
     {L I : D ⥤ C} (l : L ⊣ F) (a : F ⊣ I)
 

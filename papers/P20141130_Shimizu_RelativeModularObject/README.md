@@ -3,6 +3,14 @@
 Kenichi Shimizu, [arXiv:1412.0211v3](https://arxiv.org/abs/1412.0211v3).
 [Lean reader](Main.lean) · [Axiom checks](../../Tests/RelativeModularObject.lean)
 
+## The modular object
+
+The field is arbitrary. The categorical results use `FiniteMultitensorCategory`, matching the convention of Definition 2.4 that the tensor unit need not be simple.
+
+* [ProjectiveNakayama](../../CatLib/CategoryTheory/Abelian/ProjectiveNakayama.lean) represents Hom(V,P)* on projective P for every V in a finite abelian category. The proof presents the required module on a projective generator, then passes to retracts of finite sums. [NakayamaCoend](../../CatLib/CategoryTheory/Abelian/NakayamaCoend.lean) proves the universal property in Proposition 3.13, with each copower map expressed as a linear map from the coefficient space. At V = 𝟙 this constructs α.
+* [ModularObject](../../CatLib/TensorCategory/Distinguished/ModularObject.lean) proves uniqueness and Proposition 3.12. The construction in the [opposite category](../../CatLib/CategoryTheory/Abelian/NakayamaInverse.lean) gives a preimage of the unit. Moving tensor factors through the pairing produces both inverses of α. Over an algebraically closed field with scalar unit endomorphisms this identifies α with CatLib’s distinguished object, the top of the projective with unit socle.
+* [ModularRadford](../../CatLib/TensorCategory/Distinguished/ModularRadford.lean) gives invariance under k-linear equivalences preserving the unit (Corollary 3.14) and the Radford comparison (Theorem 3.16). The crossing gives (3.25) by cancellation on the right. Cancelling on the left gives the equivalent EGNO orientation with a monoidal comparison including the unit law.
+
 ## The categorical formula
 
 Write `L ⊣ F ⊣ I`. The relative modular object χ is characterized by
@@ -12,19 +20,13 @@ recover both orders of tensoring with `G(𝟙)`.
 
 * [Perfect](../../CatLib/TensorCategory/RelativeModular/Perfect.lean) proves the six equivalent conditions of Lemma 4.3. The two further adjoints, existence of χ, the missing exactness of each adjoint and preservation of projectives are equivalent.
 * [Adjoints](../../CatLib/TensorCategory/RelativeModular/Adjoints.lean) and [Twists](../../CatLib/TensorCategory/RelativeModular/Twists.lean) give the four natural isomorphisms of (4.4) and uniqueness for each. [Duality of the adjoints](../../CatLib/TensorCategory/RelativeModular/DualAdjoints.lean) gives a natural isomorphism I(Vᘁ) ≅ L(V)ᘁ. Consequently χ [represents](../../CatLib/TensorCategory/RelativeModular/Represent.lean) the functor V ↦ Hom(𝟙,L(V)). Evaluating it on V ⊗ χ shows that χ ⊗ ᘁχ ≅ 𝟙 by Yoneda.
-* [Proposition 4.7(2)](../../CatLib/TensorCategory/RelativeModular/Invertible.lean) upgrades this to invertibility when the target is abelian with additive tensor and simple unit. The proof uses the triangle identities and needs no finiteness or field assumptions. This gives all four twists, their outer adjoints (4.5) and the unit identifications (4.6).
+* [Proposition 4.7(2)](../../CatLib/TensorCategory/RelativeModular/Invertible.lean) gives invertibility using only rigidity. Evaluating the same representing functor on the other tensor order supplies a left inverse independently. The two inverses are necessarily isomorphic. This gives all four twists, their outer adjoints (4.5) and the unit identifications (4.6).
 * [Proposition 4.7(3)](../../CatLib/TensorCategory/RelativeModular/Centralizer.lean) constructs the relative half-braiding without assumptions on the field. The second right adjoint sends each central object to one centralizing the image of F. [Pulling the crossing back](../../CatLib/TensorCategory/RelativeModular/Crossings.lean) through the first adjoint and applying the second counit detects the hexagon. Taking a left dual at the unit gives the crossing on χ.
-* [Formula](../../CatLib/TensorCategory/RelativeModular/Formula.lean) proves
+* [General](../../CatLib/TensorCategory/RelativeModular/General.lean) proves the first three equivalences of Lemma 4.3 under rigidity alone. For finite multitensor categories it applies the constructed pairings in [Formula](../../CatLib/TensorCategory/RelativeModular/Formula.lean) to prove Theorem 4.8
   `χ ≅ α_Dᘁ ⊗ F(α_C) ≅ F(α_C) ⊗ α_Dᘁ`.
   The key step is [projective duality for the second right adjoint](../../CatLib/TensorCategory/Distinguished/DoubleAdjoint.lean), which gives `G(α_C) ≅ α_D`. Thus a perfect functor is Frobenius exactly when it preserves α.
 
-CatLib uses the top of the projective with unit socle for `IsDistinguishedObject`.
-This is the paper's α. The categorical statements use CatLib's finite tensor
-categories with simple unit. The formula uses an algebraically closed field,
-or explicitly supplied perfect projective pairings and invertibility over a
-general field. The reader does not derive the general modular object of §3
-or the internal braided and
-bosonization results of §§5–6.
+The reader uses Proposition 3.13 as the construction. The comparison with Definition 3.10 and the internal braided and bosonization results of §§5–6 remain open.
 
 ## The Hopf extension theorem
 

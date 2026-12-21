@@ -84,4 +84,41 @@ def cancel : X ⊗ (ᘁX : D) ≅ 𝟙_ D := by
     simpa only [id_comp] using (compare_natural l a e (𝟙 _) f).symm
   exact asIso u
 
+variable {Y : D} (j : tensorLeft Y ⋙ L ≅ I)
+
+/-- The twist by X makes the same invariants corepresented by the unit. -/
+def compareLeft (V : D) : (𝟙_ D ⟶ V) ≃ ((Yᘁ : D) ⊗ X ⟶ V) :=
+  ((εIso F).homCongr (Iso.refl _)).trans <|
+    (a.homEquiv _ _).trans <|
+      ((Iso.refl _).homCongr (j.app V).symm).trans <|
+        (represent l a e (Y ⊗ V)).trans (tensorLeftHomEquiv X Y (Yᘁ) V).symm
+
+theorem compareLeft_apply {V : D} (f : 𝟙_ D ⟶ V) :
+    tensorLeftHomEquiv X Y (Yᘁ) V (compareLeft l a e j V f) =
+      represent l a e (Y ⊗ V) (a.homEquiv _ _ (η F ≫ f) ≫ j.inv.app V) := by
+  simp only [compareLeft,Equiv.trans_apply,Equiv.apply_symm_apply,Iso.homCongr_apply,
+    Iso.refl_inv,Iso.refl_hom,id_comp,comp_id,Iso.symm_hom]
+  rfl
+
+theorem compareLeft_natural {U V : D} (f : 𝟙_ D ⟶ U) (g : U ⟶ V) :
+    compareLeft l a e j V (f ≫ g) = compareLeft l a e j U f ≫ g := by
+  apply (tensorLeftHomEquiv X Y (Yᘁ) V).injective
+  rw [compareLeft_apply,tensorLeftHomEquiv_naturality,compareLeft_apply,
+    ← assoc (η F),Adjunction.homEquiv_naturality_right,assoc,j.inv.naturality]
+  change represent l a e _ (_ ≫ _ ≫ L.map (Y ◁ g)) = _
+  rw [← assoc,represent_natural]
+
+/-- The other tensor order supplies a left inverse independently. -/
+def cancelLeft : (Yᘁ : D) ⊗ X ≅ 𝟙_ D := by
+  let u := compareLeft l a e j (𝟙_ D) (𝟙 _)
+  have : IsIso u := by
+    apply isIso_of_coyoneda_map_bijective
+    intro V
+    suffices (fun f : 𝟙_ D ⟶ V => u ≫ f) = ⇑(compareLeft l a e j V) by
+      rw [this]
+      exact (compareLeft l a e j V).bijective
+    funext f
+    simpa only [id_comp] using (compareLeft_natural l a e j (𝟙 _) f).symm
+  exact asIso u
+
 end CatLib.RelativeModular

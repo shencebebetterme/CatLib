@@ -43,8 +43,9 @@ theorem solve (hu : IsTensorInvertible U) (hv : IsTensorInvertible V)
       (α_ _ _ _).symm ≪≫ whiskerRightIso t _⟩⟩
 end
 
+section
 variable (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]
-    [FiniteTensorCategory k C] [FiniteTensorCategory k D]
+    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D]
     {F : C ⥤ D} [F.Monoidal] [F.Additive] [F.Linear k]
     {L I : D ⥤ C} (l : L ⊣ F) (a : F ⊣ I)
 variable [F.PreservesMonomorphisms] {U : C} {V X : D}
@@ -62,6 +63,13 @@ theorem formula_of_pairings (c : Radford.Pairing k U) (d : Radford.Pairing k V)
   exact solve (hu.map F) hv
     (whiskerRightIso i.symm _ ≪≫ (leftTensor a b).app U ≪≫ w) w
 
+end
+
+variable (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]
+    [FiniteTensorCategory k C] [FiniteTensorCategory k D]
+    {F : C ⥤ D} [F.Monoidal] [F.Additive] [F.Linear k]
+    {L I : D ⥤ C} (l : L ⊣ F) (a : F ⊣ I)
+variable [F.PreservesMonomorphisms] {U : C} {V X : D}
 variable [IsAlgClosed k] (hu : IsDistinguishedObject U) (hv : IsDistinguishedObject V)
 include a l hu hv
 

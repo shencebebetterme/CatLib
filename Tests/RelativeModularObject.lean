@@ -10,6 +10,7 @@ import CatLib.TensorCategory.RelativeModular.Twists
 import CatLib.HopfAlgebra.RelativeModular.Right
 import CatLib.TensorCategory.RelativeModular.Centralizer
 import CatLib.TensorCategory.RelativeModular.Invertible
+import CatLib.TensorCategory.RelativeModular.General
 
 /-! # The relative modular object and Frobenius extensions of finite Hopf algebras
 
@@ -112,3 +113,21 @@ open CatLib
 #print axioms RelativeModular.four_twists
 #print axioms RelativeModular.outer_twists
 #print axioms RelativeModular.outer_units
+
+-- Sections 3 and 4 over arbitrary fields, including nonsimple units.
+#print axioms ProjectiveNakayama.exists_pair
+#print axioms ProjectiveNakayama.exists_preimage
+#print axioms ProjectiveNakayama.Pair.ι_natural
+#print axioms ProjectiveNakayama.Pair.coend
+#print axioms Radford.modular
+#print axioms Radford.modularPair
+#print axioms Radford.Pairing.unique
+#print axioms Radford.modular_invertible
+#print axioms Radford.modular_distinguished
+#print axioms Radford.modular_equivalence
+#print axioms Radford.modularLeft
+#print axioms Radford.modularMonoidal
+#print axioms RelativeModular.towers
+#print axioms RelativeModular.cancelLeft
+#print axioms RelativeModular.general_formula
+#print axioms RelativeModular.general_frobenius

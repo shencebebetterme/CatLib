@@ -56,7 +56,9 @@ theorem invertible_of_cap_source (X Y : D) [ExactPairing X Y] (e : Y ⊗ X ≅ �
   let := isIso_of_mono_of_epi (η_ X Y)
   exact ⟨X,⟨e⟩,⟨(asIso (η_ X Y)).symm⟩⟩
 
-variable {C : Type*} [Category* C] [MonoidalCategory C] [RigidCategory C]
+section
+variable {C D : Type*} [Category* C] [Category* D]
+  [MonoidalCategory C] [RigidCategory C] [MonoidalCategory D] [RigidCategory D]
   {F : C ⥤ D} [F.Monoidal] {L I : D ⥤ C} (l : L ⊣ F) (a : F ⊣ I) {X : D}
 
 include l a
@@ -64,7 +66,13 @@ include l a
 /-- Shimizu, Proposition 4.7(2), without projective pairings or field assumptions. -/
 theorem IsRelative.invertible (h : IsRelative L I X) : IsTensorInvertible X := by
   obtain ⟨e⟩ := h
-  exact invertible_of_cap_source (ᘁX) X (cancel l a e)
+  let j := comparisonLeft l a (further l e)
+  let y := cancelLeft l a e j
+  let z := cancel l a e
+  let W := ((F ⋙ tensorRight (Xᘁ)).obj (𝟙_ C))ᘁ
+  let d : (Wᘁ : D) ≅ (ᘁX : D) := (ρ_ _).symm ≪≫ whiskerLeftIso _ z.symm ≪≫
+    (α_ _ _ _).symm ≪≫ whiskerRightIso y _ ≪≫ λ_ _
+  exact ⟨ᘁX,⟨z⟩,⟨whiskerRightIso d.symm X ≪≫ y⟩⟩
 
 /-- All four natural isomorphisms in Proposition 4.6. -/
 theorem four_twists (h : IsRelative L I X) :
@@ -97,4 +105,5 @@ theorem outer_units {E G : C ⥤ D} (u : E ⊣ L) (v : I ⊣ G) (h : IsRelative 
   exact ⟨⟨i⟩,(criterion l a v X).mp h,⟨i ≪≫ j.symm ≪≫ dualIso t.symm⟩,
     ⟨i ≪≫ j.symm⟩⟩
 
+end
 end CatLib.RelativeModular

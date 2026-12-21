@@ -20,7 +20,7 @@ namespace CatLib.Radford
 open CategoryTheory MonoidalCategory Limits
 set_option backward.isDefEq.respectTransparency false
 
-variable {k : Type*} [Field k] {C : Type*} [Category* C] [FiniteTensorCategory k C]
+variable {k : Type*} [Field k] {C : Type*} [Category* C] [FiniteMultitensorCategory k C]
   {D : C}
 
 namespace Pairing
