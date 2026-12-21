@@ -18,6 +18,7 @@ import CatLib.TensorCategory.Module.ActionEnd.TensorParameter
 import CatLib.TensorCategory.Module.ActionEnd.RadicalCounterexample
 import CatLib.TensorCategory.Module.ActionEnd.SocleDuality
 import CatLib.TensorCategory.Module.ActionEnd.LoewyFiltration
+import CatLib.TensorCategory.Module.ActionEnd.RegularReynolds
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -268,3 +269,20 @@ open CatLib
 #print axioms Loewy.layer_injective
 #print axioms Loewy.increasing
 #print axioms Loewy.exhaustive
+
+-- Theorem 6.4 and Corollary 6.5.
+#print axioms ActionEnd.reynolds
+#print axioms TensorFunctor.project_action
+#print axioms TensorFunctor.perfect_of_unimodular
+#print axioms Radford.Pairing.transport
+#print axioms ActionEnd.Reynolds.form
+#print axioms ActionEnd.Reynolds.form_apply
+#print axioms ActionEnd.Reynolds.annihilator
+#print axioms ActionEnd.Reynolds.kernel_test
+#print axioms ActionEnd.Reynolds.forQuotient
+#print axioms ActionEnd.Reynolds.ofRegular
+#print axioms ActionEnd.Reynolds.lift_mul
+#print axioms ActionEnd.Reynolds.lift_colimits
+#print axioms ActionEnd.Reynolds.exists_form
+#print axioms ActionEnd.Reynolds.ofUnimodular
+#print axioms ActionEnd.Reynolds.regular

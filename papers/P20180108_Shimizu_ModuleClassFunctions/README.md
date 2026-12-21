@@ -49,7 +49,9 @@ Write U for the right adjoint of the action. [SecondAdjoint](../../CatLib/Tensor
 
 [LoewyFiltration](../../CatLib/TensorCategory/Module/ActionEnd/LoewyFiltration.lean) takes the kernel of the same quotient **in Rex** for the radical ideal. Evaluation at projectives preserves this kernel and recovers the pointwise radical power. This gives the increasing exhaustive filtration (6.3) and the isomorphisms of Theorem 6.9 with symmetric forms vanishing on each radical ideal, using the Nakayama identification above.
 
-The Reynolds ideal comparison, the second-layer decomposition and the modular action in §7.3 remain separate tasks.
+[Theorem 6.4](../../CatLib/TensorCategory/Module/ActionEnd/Reynolds.lean) identifies each filtration layer with the corresponding Reynolds ideal in the center of the module category. The Frobenius hypothesis is an isomorphism of right regular and dual regular modules. The proof identifies annihilators for any quotient of the identity in Rex. [Corollary 6.5](../../CatLib/TensorCategory/Module/ActionEnd/ReynoldsUnimodular.lean) derives the pairing from unimodularity of the dual of a nonzero indecomposable exact module by transporting the center adjunction across Morita equivalence. The [regular case](../../CatLib/TensorCategory/Module/ActionEnd/RegularReynolds.lean) takes unimodularity of the original category directly. For the center construction the field and morphisms are in universe v and the tensor category is in v + 1.
+
+The second-layer decomposition and the modular action in §7.3 remain separate tasks.
 
 ## Application to reconstruction
 
