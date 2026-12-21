@@ -61,6 +61,8 @@ This obstructs the construction of the monoidal source of Theorem 6.4 under its 
 
 [`Cotensor`](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/System.lean) asks that the defining equalizers be preserved by tensoring with each object on either side. `ofCoreflexive` derives these data from the assumptions of Lemma 6.3. [The triple equalizer argument](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/Triple.lean) constructs both directions of the associator by balancing at one pair and then the other. [The monoidal structure](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/Monoidal.lean) includes the regular comodule as unit, the triangle and pentagon, and the forgetful functor’s oplax structure.
 
+[Lemma 6.3](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/Preservation.lean) holds even for lax crossings. The forgetful functor creates coreflexive equalizers. To interchange one with a cotensor product, first lift through the equalizer on the ambient tensor products. The lifted arrow satisfies the balancing equation by cancellation against the monomorphism on the three tensor factors. This gives preservation in both variables.
+
 [The repaired Theorem 6.4](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/Recovery.lean) constructs the strong monoidal cofree functor and proves that the adjunction is left Hopf. Invertible crossings give the right Hopf operator as well. On the regular comodule the induced coproduct is Δ, the left projection is the identity and the right projection is the original crossing. Thus the adjunction recovers the given lax central coalgebra.
 
 ## Pre-Hopf modules

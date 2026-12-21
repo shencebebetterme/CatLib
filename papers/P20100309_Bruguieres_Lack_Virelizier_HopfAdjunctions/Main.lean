@@ -17,6 +17,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.Comonoidal
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Associativity
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Monoidal
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Recovery
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Preservation
 
 /-! # Hopf monads on monoidal categories
 
@@ -269,3 +270,12 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check Bimonad.Cotensor.projection_left
 #check Bimonad.Cotensor.projection_right
 #check Bimonad.Cotensor.hopf
+
+-- Lemma 6.3. Coreflexive equalizers of comodules and their preservation.
+#check Bimonad.PreservesCoreflexive.creates
+#check Bimonad.PreservesCoreflexive.coalgebras
+#check Bimonad.PreservesCoreflexive.forget
+#check Bimonad.Cotensor.interchange
+#check Bimonad.Cotensor.preservesLeft
+#check Bimonad.Cotensor.preservesRight
+#check Bimonad.Cotensor.coreflexive
