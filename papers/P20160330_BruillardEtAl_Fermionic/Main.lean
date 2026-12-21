@@ -19,6 +19,7 @@ public import CatLib.FusionCategory.Fermionic.Zesting.Phase
 public import CatLib.FusionCategory.Fermionic.Zesting.Total
 public import CatLib.FusionCategory.Fermionic.Zesting.Closure
 public import CatLib.FusionCategory.Fermionic.Zesting.Marked
+public import CatLib.FusionCategory.Fermionic.Zesting.Action
 
 /-! # Bruillard et al., Fermionic Modular Categories and the 16-fold Way -/
 
@@ -267,3 +268,19 @@ open CatLib
 #check Fermionic.Zest.Marked.zest_cls
 #check Fermionic.Zest.Marked.invariant_iterate
 #check Fermionic.Zest.Marked.eight_distinct
+
+-- Corrected Theorem 3.15(iii), comparison over the base and free action of Z/8.
+#check Fermionic.Zest.Scalar.comp
+#check Fermionic.Zest.Marked.Shift.comp
+#check Fermionic.Zest.Marked.Shift.trivial
+#check Fermionic.Zest.contract_left
+#check Fermionic.Zest.contract_right
+#check Fermionic.Zest.Plain.cancel_braid
+#check Fermionic.Zest.Plain.cancel_assoc
+#check Fermionic.Zest.Plain.twiceScalar
+#check Fermionic.Zest.Marked.two_shift
+#check Fermionic.Zest.Marked.four_iterates
+#check Fermionic.Zest.Marked.periodic
+#check Fermionic.Zest.Marked.action
+#check Fermionic.Zest.Marked.generator
+#check Fermionic.Zest.Marked.free

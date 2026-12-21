@@ -17,22 +17,24 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 open Functor.Monoidal Functor.LaxMonoidal
-variable {C D : Type 1} [Category.{0} C] [Category.{0} D]
-  [BraidedFusionCategory ℂ C] [BraidedFusionCategory ℂ D] {f : C} {g : D}
-  (hf : IsFermion f) (hg : IsFermion g) {J : C ⥤ D} [J.Braided] [J.Additive] [J.Linear ℂ]
-  (t : g ≅ J.obj f)
-set_option synthInstance.maxSize 4096
+section
+variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
+  [BraidedCategory C] [BraidedCategory D] [Preadditive C] [Linear ℂ C]
+  [MonoidalPreadditive C] [MonoidalLinear ℂ C] [Preadditive D] [Linear ℂ D]
+  [MonoidalPreadditive D] [MonoidalLinear ℂ D]
+variable {J : C ⥤ D} [J.Braided] [J.Linear ℂ] {f : C} {g : D}
+variable (t : g ≅ J.obj f)
+set_option linter.unusedSectionVars false
 
 def liftAt (a b : Bool) (X Y : C) :=
   liftTensor t (Iso.refl (J.obj X)) (Iso.refl (J.obj Y)) a b
 
-omit [J.Additive] [J.Linear ℂ] in
 theorem liftAt_eq {X Y : C} {U V : D} (x : U ≅ J.obj X) (y : V ≅ J.obj Y) (a b : Bool) :
     (liftTensor t x y a b).hom = pair g a b x.hom y.hom ≫ (liftAt t a b X Y).hom := by
   cases a <;> cases b <;>
     simp [liftAt,combine,liftTensor,pair,← Category.assoc,← id_tensorHom] <;> erw [Category.comp_id]
 
-theorem raw_assoc (a b c : Bool) (X Y Z : C) :
+@[reassoc] theorem raw_assoc (a b c : Bool) (X Y Z : C) :
     pair g (a ^^ b) c (liftAt t a b X Y).hom (𝟙 (J.obj Z)) ≫
       (liftAt t (a ^^ b) c (tensor f a b X Y) Z).hom ≫
         J.map (assoc f (-printed) a b c X Y Z).hom =
@@ -44,6 +46,22 @@ theorem raw_assoc (a b c : Bool) (X Y Z : C) :
   unfold Commutes at e
   rw [liftAt_eq t (liftTensor ..),liftAt_eq t (Iso.refl _) (liftTensor ..),Category.assoc] at e
   exact e.symm
+
+@[reassoc] theorem liftAt_pair (a b : Bool) {X Y X' Y' : C} (u : X ⟶ X') (v : Y ⟶ Y') :
+    pair g a b (J.map u) (J.map v) ≫ (liftAt t a b X' Y').hom =
+      (liftAt t a b X Y).hom ≫ J.map (pair f a b u v) :=
+  lift_pair t (Iso.refl (J.obj X)) (Iso.refl (J.obj Y))
+    (x' := Iso.refl (J.obj X')) (y' := Iso.refl (J.obj Y'))
+    (l := u) (m := v) (u := J.map u) (v := J.map v)
+    (by simp [Commutes]) (by simp [Commutes]) a b
+
+end
+
+variable {C D : Type 1} [Category.{0} C] [Category.{0} D]
+  [BraidedFusionCategory ℂ C] [BraidedFusionCategory ℂ D] {f : C} {g : D}
+  (hf : IsFermion f) (hg : IsFermion g) {J : C ⥤ D} [J.Braided] [J.Additive] [J.Linear ℂ]
+  (t : g ≅ J.obj f)
+set_option synthInstance.maxSize 4096
 
 local notation "K" => push hf hg t
 
