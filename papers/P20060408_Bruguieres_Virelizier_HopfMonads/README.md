@@ -54,4 +54,10 @@ Here projective means finitely generated projective **separately on the left and
 * [The antipode on elements](../../CatLib/CategoryTheory/Monoidal/Bimonad/Sovereign/Antiaction.lean) takes the mate of the component at the dual algebra. The cup and cap identities give both inverse equations for grouplike elements. [Remark 7.4](../../CatLib/CategoryTheory/Monoidal/Bimonad/Sovereign/Adjoint.lean) identifies its square with postcomposition by the bimonad automorphism.
 * [Lemma 7.5](../../CatLib/CategoryTheory/Monoidal/Bimonad/Sovereign/Lift.lean) identifies linearity on every algebra with the regular-action equation. For invertible elements [this is exactly conjugation](../../CatLib/CategoryTheory/Monoidal/Bimonad/Sovereign/Adjoint.lean). [Proposition 7.6](../../CatLib/CategoryTheory/Monoidal/Bimonad/Sovereign/Pivots.lean) gives mutually inverse constructions of sovereign elements and pivotal structures for the preferred duals. [Proposition 7.7](../../CatLib/CategoryTheory/Monoidal/Bimonad/Sovereign/Involutory.lean) proves all four criteria, interpreting (ii) as sovereignty of the unit element of the monad.
 
-Transport along antipodes (Propositions 5.6–5.7) and Drinfeld elements are outside the current reader.
+## Drinfeld elements
+
+The [Drinfeld element](../../CatLib/CategoryTheory/Monoidal/Bimonad/Sovereign/Drinfeld.lean) is recovered from the Drinfeld isomorphism of the braided module category by Lemma 8.10. [Equation (58)](../../CatLib/CategoryTheory/Monoidal/Bimonad/Sovereign/Formula.lean) identifies its component on each object with the printed R-matrix contraction. Proposition 8.11 gives the [coproduct and counit](../../CatLib/CategoryTheory/Monoidal/Bimonad/Sovereign/Coproduct.lean), [inverse formula](../../CatLib/CategoryTheory/Monoidal/Bimonad/Sovereign/InverseCrossing.lean) and conjugation relation via `drinfeld_inner` and `adjoint_iff`. Here `bend` inserts a coevaluation and `unbend` contracts with an evaluation.
+
+[Theorem 8.14](../../CatLib/CategoryTheory/Monoidal/Bimonad/Sovereign/Ribbon.lean) sends a twist θ to the sovereign element G = u ∗ θ and tests self-duality by S(u) = G⁻¹ ∗ u ∗ G⁻¹. Both equalities of Corollary 8.15 hold for every convolution inverse of θ. Corollary 8.16 constructs a twist inverse to u in the involutory case.
+
+Transport along antipodes (Propositions 5.6–5.7) remains outside the current reader.

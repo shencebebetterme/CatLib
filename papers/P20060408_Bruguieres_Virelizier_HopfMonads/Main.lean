@@ -10,6 +10,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Projec
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Split
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Integral.Theorem
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Sovereign.Adjoint
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Sovereign.InverseCrossing
 
 /-! # Hopf monads
 
@@ -226,3 +227,21 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check Bimonad.Sovereign.forget_iff
 #check Bimonad.Sovereign.compare_iff
 #check Bimonad.Sovereign.antipodes_iff
+
+-- Drinfeld elements, Theorem 8.14 and Corollaries 8.15–16.
+#check Bimonad.Sovereign.drinfeld_app
+#check Bimonad.Sovereign.explicit
+#check Bimonad.Sovereign.crossing
+#check Bimonad.Sovereign.uncross
+#check Bimonad.Sovereign.coproduct
+#check Bimonad.Sovereign.counit
+#check Bimonad.Sovereign.drinfeld_invertible
+#check Bimonad.Sovereign.explicit_inverse
+#check Bimonad.Sovereign.drinfeld_inner
+#check Bimonad.Sovereign.twistPivotal
+#check Bimonad.Sovereign.twists
+#check Bimonad.Sovereign.twists_val
+#check Bimonad.Sovereign.selfDual
+#check Bimonad.Sovereign.ribbon
+#check Bimonad.Sovereign.ribbon_square
+#check Bimonad.Sovereign.involutory_twist
