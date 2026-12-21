@@ -16,6 +16,7 @@ public import CatLib.FusionCategory.Fermionic.SplitClosures
 public import CatLib.FusionCategory.Fermionic.ThetaCounterexample
 public import CatLib.FusionCategory.Fermionic.ThetaObstruction
 public import CatLib.FusionCategory.Fermionic.Zesting.Phase
+public import CatLib.FusionCategory.Fermionic.Zesting.Total
 
 /-! # Bruillard et al., Fermionic Modular Categories and the 16-fold Way -/
 
@@ -212,3 +213,17 @@ open CatLib
 #check Fermionic.Zest.repaired
 #check Fermionic.Zest.fail_printed
 #check Fermionic.Zest.sign_obstruction
+
+-- Theorem 3.15, construction of the braided fusion category.
+#check Fermionic.Zest.Piece.off
+#check Fermionic.Zest.Piece.pent
+#check Fermionic.Zest.Piece.monoidal
+#check Fermionic.Zest.Piece.braided
+#check Fermionic.Zest.Piece.linear
+#check Fermionic.Zest.Piece.support
+#check Fermionic.Zest.Piece.cover
+#check Fermionic.Zest.Piece.system
+#check Fermionic.Zest.fusion
+#check Fermionic.Zest.braided
+#check Fermionic.Zest.labels
+#check Fermionic.Zest.repIso
