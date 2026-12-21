@@ -22,4 +22,6 @@ The [binary antipode](../../CatLib/CategoryTheory/ParametricLifting.lean) has co
 
 [Theorem 6.11 and Remark 6.12](../../CatLib/CategoryTheory/Monoidal/Bimonad/PreHopf.lean) are proved for right Hopf modules. The free functor is an equivalence exactly when T reflects isomorphisms and admits and preserves the coinvariant equalizers. In the reverse construction an isomorphism from a free module gives the equalizer. Its preservation follows from the split descent map. Maschke’s criterion also holds under the right pre-Hopf hypothesis.
 
-The separate left-module descent proof, the central Hopf algebra and coalgebra constructions, cross quotients, and bialgebroids lie outside this reader.
+[Reversal](../../CatLib/CategoryTheory/Monoidal/Bimonad/Reversal.lean) interchanges the two fusion maps by changing tensor order while leaving the category and monad fixed. This gives [Theorem 6.11 on the left](../../CatLib/CategoryTheory/Monoidal/Bimonad/LeftDescent.lean). `LeftModule.ofCoaction` uses a left coaction M → T(𝟙) ⊗ M in the algebra category. The free coaction is T₂(𝟙,X) after applying T to the inverse left unitor. The coinvariant equalizer compares the coaction with η(𝟙) ⊗ M, inserting the left unitor. On both sides `inverse_limit` realizes the inverse equivalence by a natural family of these equalizers.
+
+The central Hopf algebra and coalgebra constructions, cross quotients and bialgebroids remain open.

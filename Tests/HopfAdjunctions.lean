@@ -6,6 +6,7 @@ Created: 2026-12-18 08:28:18 +08:00
 module
 
 import CatLib.CategoryTheory.Monoidal.Bimonad
+import CatLib.CategoryTheory.Monoidal.Bimonad.LeftDescent
 
 /-! # Hopf monads on monoidal categories
 
@@ -87,3 +88,17 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms RightModule.ofIso
 #print axioms RightModule.preserved_of_induce
 #print axioms RightModule.fundamental_pre
+
+-- Theorem 6.11, Remark 6.12 and the coinvariant quasi-inverses.
+#print axioms cop_right
+#print axioms cop_left
+#print axioms leftPreHopf_iff
+#print axioms RightModule.inclusion
+#print axioms RightModule.inverse_limit
+#print axioms LeftModule.ofCoaction
+#print axioms LeftModule.counit
+#print axioms LeftModule.coassoc
+#print axioms LeftModule.free_coact
+#print axioms LeftModule.fundamental_pre
+#print axioms LeftModule.inclusion
+#print axioms LeftModule.inverse_limit
