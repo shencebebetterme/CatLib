@@ -5,6 +5,7 @@ Created: 2026-12-17 23:49:11 +08:00
 -/
 import CatLib.FusionCategory.Center.ClassifyingBraidings
 import CatLib.FusionCategory.Deligne.Goursat
+import CatLib.FusionCategory.Pointed.ModuleBraidings
 
 /-! # Classifying braidings on fusion categories
 
@@ -60,3 +61,33 @@ open CatLib CatLib.FusionCenter
 #print axioms support_valid
 #print axioms nondegenerateBraidingEquiv
 #print axioms matched_braiding
+
+-- Section 5. Equation (19), Lemma 5.1, Theorem 5.2 and Example 5.3.
+#print axioms BraidingTransport.along
+#print axioms BraidingTransport.reverse
+#print axioms DoubleTriple.subcategory_fpDim
+#print axioms ClosedSimpleClasses.fpDim_comapEquivalence
+#print axioms transversal_comap_iff
+#print axioms FinitePairing.order
+#print axioms FinitePairing.cover
+#print axioms GroupIndicator.SubgroupMaps.regular_scalar
+#print axioms GroupIndicator.SubgroupMaps.unit_range
+#print axioms GroupIndicator.SubgroupMaps.transverse_of_separates
+#print axioms GroupIndicator.SubgroupMaps.orbitSum_ne
+#print axioms GroupIndicator.SubgroupMaps.transverse_iff
+#print axioms GroupIndicator.SubgroupMaps.pairing_row
+#print axioms GroupIndicator.SubgroupMaps.pairing_col
+#print axioms GroupIndicator.SubgroupMaps.admissible_iff
+#print axioms GroupIndicator.SubgroupMaps.morita_unit_iff
+#print axioms GroupTheoreticalCategory.centerTriples
+#print axioms GroupTheoreticalCategory.triple_transversal
+#print axioms GroupTheoreticalCategory.triple_dimension
+#print axioms GroupTheoreticalCategory.braidings
+#print axioms GroupTheoreticalCategory.no_braiding
+#print axioms GroupTheoreticalCategory.no_braiding_simple
+#print axioms GroupTheoreticalCategory.moduleBraidings
+#print axioms GroupTheoreticalCategory.leftTriples
+#print axioms GroupTheoreticalCategory.IsParameter
+#print axioms GroupTheoreticalCategory.parameter_iff
+#print axioms GroupTheoreticalCategory.full_subgroup_transversal
+#print axioms GroupTheoreticalCategory.nikshych

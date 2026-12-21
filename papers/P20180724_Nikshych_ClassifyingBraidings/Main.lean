@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Center.ClassifyingBraidings
 public import CatLib.FusionCategory.Deligne.Goursat
+public import CatLib.FusionCategory.Pointed.ModuleBraidings
 
 /-! # Classifying braidings on fusion categories
 
@@ -62,3 +63,33 @@ open CatLib CatLib.FusionCenter
 #check support_valid
 #check nondegenerateBraidingEquiv
 #check matched_braiding
+
+-- Section 5. Equation (19), Lemma 5.1, Theorem 5.2 and Example 5.3.
+#check BraidingTransport.along
+#check BraidingTransport.reverse
+#check DoubleTriple.subcategory_fpDim
+#check ClosedSimpleClasses.fpDim_comapEquivalence
+#check transversal_comap_iff
+#check FinitePairing.order
+#check FinitePairing.cover
+#check GroupIndicator.SubgroupMaps.regular_scalar
+#check GroupIndicator.SubgroupMaps.unit_range
+#check GroupIndicator.SubgroupMaps.transverse_of_separates
+#check GroupIndicator.SubgroupMaps.orbitSum_ne
+#check GroupIndicator.SubgroupMaps.transverse_iff
+#check GroupIndicator.SubgroupMaps.pairing_row
+#check GroupIndicator.SubgroupMaps.pairing_col
+#check GroupIndicator.SubgroupMaps.admissible_iff
+#check GroupIndicator.SubgroupMaps.morita_unit_iff
+#check GroupTheoreticalCategory.centerTriples
+#check GroupTheoreticalCategory.triple_transversal
+#check GroupTheoreticalCategory.triple_dimension
+#check GroupTheoreticalCategory.braidings
+#check GroupTheoreticalCategory.no_braiding
+#check GroupTheoreticalCategory.no_braiding_simple
+#check GroupTheoreticalCategory.moduleBraidings
+#check GroupTheoreticalCategory.leftTriples
+#check GroupTheoreticalCategory.IsParameter
+#check GroupTheoreticalCategory.parameter_iff
+#check GroupTheoreticalCategory.full_subgroup_transversal
+#check GroupTheoreticalCategory.nikshych
