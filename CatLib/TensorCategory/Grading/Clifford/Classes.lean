@@ -24,6 +24,10 @@ attribute [local instance] SubcategoryAction.left SubcategoryAction.submodule
 open SubcategoryAction
 set_option maxHeartbeats 1100000
 
+instance component_stable (i : components γ M) :
+    SubcategoryAction.Stable (γ.grade 1) i.val.obj :=
+  ⟨fun X _ => i.property.1 X.property⟩
+
 section
 variable (γ) (M : Type*) [Category* M] [Abelian M] [MonoidalLeftAction C M]
 
@@ -51,12 +55,12 @@ variable (k : Type*) [Field k] [Linear k C] [Linear k M]
     [∀ X : C, (actionLeft M X).Linear k] [∀ m : M, (actionRight C m).Linear k]
     [∀ X : C, PreservesFiniteColimits (actionLeft M X)]
     [∀ m : M, PreservesFiniteColimits (actionRight C m)]
-
+def go : components γ M := ⟨s.translate g i.val,s.minimal i.property g⟩
 
 def onClasses : γ.Omega M → γ.Omega M :=
   Quotient.lift (fun i => point (s.go g i)) (by
     rintro i j ⟨e⟩
-    exact (point_eq _ _).mpr ⟨s.compare g i k j e⟩)
+    exact (point_eq _ _).mpr ⟨s.compare g ⟨i.val,i.property.1⟩ k ⟨j.val,j.property.1⟩ e⟩)
 
 @[instance_reducible] def classAction : MulAction G (γ.Omega M) where
   smul g := s.onClasses (M := M) g k

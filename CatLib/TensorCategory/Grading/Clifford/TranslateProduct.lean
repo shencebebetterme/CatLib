@@ -31,14 +31,14 @@ instance exact_inclusion (P : Topologizing M) : PreservesFiniteColimits P.obj.ι
 
 universe u v
 namespace Strong
-variable (s : γ.Strong) (g : G) (i : components γ M)
+variable (s : γ.Strong) (g : G) (i : submodules γ M)
     [∀ X : C, (actionLeft M X).Additive]
     [∀ X : C, (actionLeft M X).PreservesMonomorphisms]
     [∀ X : C, (actionLeft M X).PreservesEpimorphisms]
 local notation "D" => γ.grade 1
 local notation "L" => γ.grade g
 local notation "N" => i.val.obj
-local notation "Q" => Topologizing.obj (Subtype.val (s.go g i))
+local notation "Q" => Topologizing.obj (Subtype.val (s.shift g i))
 
 variable (k : Type*) [Field k] [Linear k C] [Linear k M]
     [∀ X : C, (actionLeft M X).Linear k] [∀ m : M, (actionRight C m).Linear k]

@@ -11,6 +11,7 @@ import CatLib.TensorCategory.Grading.Clifford.Product
 import CatLib.TensorCategory.Grading.Clifford.StrongProduct
 import CatLib.TensorCategory.Grading.Clifford.Theorem
 import CatLib.Models.GradedVec.StrongCounterexample
+import CatLib.TensorCategory.Grading.Clifford.ExactProduct
 
 /-! # Clifford theory for tensor categories
 
@@ -115,3 +116,11 @@ open CatLib CatLib.FusionGrading
 #print axioms GradedVec.unit_of_invertible
 #print axioms Bicyclic.factor
 #print axioms Bicyclic.counterexample
+
+-- Projection adjunctions and exactness detection for induction.
+#print axioms Topologizing.Decomposition.left
+#print axioms Topologizing.Decomposition.right
+#print axioms Topologizing.Decomposition.leftExact
+#print axioms Topologizing.Decomposition.rightExact
+#print axioms BalancedBifunctor.rex_of_linear
+#print axioms TensorGrading.Strong.induction

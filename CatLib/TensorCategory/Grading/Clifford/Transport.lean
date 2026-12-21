@@ -41,14 +41,14 @@ theorem restricted_rex (D : ObjectProperty C) [D.IsMonoidal] (P : Topologizing M
   rightExactLinear_of_fullyFaithful k P.obj.ι _ (P.obj.ι ⋙ actionLeft M A.obj) (Iso.refl _)
 
 namespace Strong
-variable (s : γ.Strong) (g : G) (i : components γ M)
+variable (s : γ.Strong) (g : G) (i : submodules γ M)
     [∀ X : C, (actionLeft M X).Additive]
     [∀ X : C, (actionLeft M X).PreservesMonomorphisms]
     [∀ X : C, (actionLeft M X).PreservesEpimorphisms]
 local notation "D" => γ.grade 1
 local notation "L" => γ.grade g
 local notation "N" => i.val.obj
-local notation "Q" => Topologizing.obj (Subtype.val (s.go g i))
+local notation "Q" => Topologizing.obj (Subtype.val (s.shift g i))
 variable (k : Type*) [Field k] [Linear k C] [Linear k M]
     [∀ X : C, (actionLeft M X).Linear k] [∀ m : M, (actionRight C m).Linear k]
     [∀ X : C, PreservesFiniteColimits (actionLeft M X)]
@@ -59,12 +59,12 @@ def productSlices : (s.relativeProduct.{v,u} g i k).tensor.obj.LeftSlices (D).Fu
   s.slices g i
 
 /-- Galindo, Corollary 4.3, with the left action inherited from the neutral category. -/
-def compare (j : components γ M)
+def compare (j : submodules γ M)
     (F : ModuleEquivalence (D).FullSubcategory (N).FullSubcategory j.val.obj.FullSubcategory) :
-    ModuleEquivalence (D).FullSubcategory (Q).FullSubcategory (s.go g j).val.obj.FullSubcategory := by
+    ModuleEquivalence (D).FullSubcategory (Q).FullSubcategory (s.shift g j).val.obj.FullSubcategory := by
   let : F.toFunctor.Linear k := ModuleFunctor.linearOfAction k F.toModuleFunctor
   exact (s.productSlices g i k).compare (s.productSlices g j k) F
-    (restricted_rex D (s.go g i).val k) (restricted_rex D (s.go g j).val k)
+    (restricted_rex D (s.shift g i).val k) (restricted_rex D (s.shift g j).val k)
 
 end Strong
 end CatLib.TensorGrading
