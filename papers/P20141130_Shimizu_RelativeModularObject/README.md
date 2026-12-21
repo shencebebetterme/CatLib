@@ -34,7 +34,9 @@ For any augmented algebra A, [IntegralObject](../../CatLib/TensorCategory/Relati
 
 [IntegralCharacter](../../CatLib/TensorCategory/RelativeModular/IntegralCharacter.lean) computes the action on that object. The counit from the free module on P ⊗ A acts on invariants by the character in (5.2). [ModularFunction](../../CatLib/TensorCategory/RelativeModular/ModularFunction.lean) constructs the unique character when I is invertible, and proves this invertibility whenever the underlying Nakayama object is invertible.
 
-The Hopf module category structures, bosonization and restriction criteria in §§5–6 still need to be connected to this calculation.
+[FiniteHopfMonad](../../CatLib/TensorCategory/FiniteHopfMonad.lean) shows that for a right exact linear bimonad on a finite multitensor category either fusion isomorphism implies the other. The missing duals are obtained by [detecting rigidity](../../CatLib/TensorCategory/RigidDetection.lean) through the forgetful functor, using the length of underlying objects. [ModuleFormula](../../CatLib/TensorCategory/RelativeModular/ModuleFormula.lean) then derives the invertible integral, character and modular object from the augmentation and one fusion isomorphism.
+
+The specialization to braided Hopf algebras, bosonization and the restriction criteria in §§5–6 remain open.
 
 ## The Hopf extension theorem
 

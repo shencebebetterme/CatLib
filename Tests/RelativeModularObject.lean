@@ -14,6 +14,7 @@ import CatLib.TensorCategory.RelativeModular.General
 import CatLib.TensorCategory.Distinguished.Cayley
 import CatLib.TensorCategory.Distinguished.ModularOpposite
 import CatLib.TensorCategory.RelativeModular.ModularFunction
+import CatLib.TensorCategory.RelativeModular.ModuleFormula
 
 /-! # The relative modular object and Frobenius extensions of finite Hopf algebras
 
@@ -154,3 +155,14 @@ open CatLib
 #print axioms Augmented.Integral.formula
 #print axioms Augmented.Integral.character
 #print axioms Augmented.Integral.invertible
+
+-- Finite Hopf monads and the integral formula under a single fusion isomorphism.
+#print axioms FiniteEndofunctor.of_comparison
+#print axioms doubleDual_of_conservative
+#print axioms FiniteLift.left
+#print axioms FiniteLift.right
+#print axioms Bimonad.fusion_iff
+#print axioms Bimonad.finiteAlgebras
+#print axioms Augmented.Integral.invertible_of_fusion
+#print axioms Augmented.Integral.module_formula
+#print axioms Augmented.module_formula

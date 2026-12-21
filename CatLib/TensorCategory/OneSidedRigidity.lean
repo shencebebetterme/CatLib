@@ -5,8 +5,7 @@ Created: 2026-12-11 18:06:14 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Abelian.CoverPermutation
-public import CatLib.CategoryTheory.Abelian.EssentialImageCovers
+public import CatLib.CategoryTheory.Abelian.FiniteEndofunctor
 public import CatLib.CategoryTheory.Monoidal.Duality.DoubleRightDual
 public import CatLib.TensorCategory.DoubleDualPermutation
 
@@ -23,26 +22,6 @@ noncomputable section
 namespace CatLib
 open CategoryTheory Limits MonoidalCategory
 open GrothendieckRing
-
-section Abelian
-variable (k : Type*) [Field k] {C : Type*} [Category* C] [Abelian C] [Linear k C]
-    [LocallyFinite k C] [Finite (SimpleClass C)]
-
-include k in
-/-- A fully faithful right exact endofunctor permuting simple classes is an
-equivalence as soon as simple projective covers exist. -/
-theorem SimpleProjectiveCovers.isEquivalence_of_permutation
-    (P : SimpleProjectiveCovers C) (F : C ⥤ C) [F.Full] [F.Faithful]
-    [PreservesFiniteColimits F] (σ : Equiv.Perm (SimpleClass C))
-    (h : ∀ i : SimpleClass C, Nonempty (F.obj i.rep ≅ (σ i).rep)) : F.IsEquivalence := by
-  have : F.EssSurj := by
-    apply P.essSurj_of_mem_essImage k F
-    intro j
-    obtain ⟨i, rfl⟩ := σ.surjective j
-    exact ⟨P.obj i, P.map_obj_iso k F σ h i⟩
-  exact {}
-
-end Abelian
 
 namespace RingCategory
 variable (k : Type*) [Field k] (C : Type*) [Category* C] [Abelian C]
