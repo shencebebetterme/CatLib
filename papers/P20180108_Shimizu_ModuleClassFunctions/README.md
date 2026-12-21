@@ -31,7 +31,15 @@ The module equivalence transports (5.1) to composition in the dual center. [Fusi
 
 [Trace](../../CatLib/TensorCategory/Module/ActionEnd/Trace.lean) proves Lemma 5.10 by splitting the sequence after acting by a projective parameter. [Tensor](../../CatLib/TensorCategory/Module/ActionEnd/Tensor.lean) proves Lemma 5.9 using equivariance of evaluation. [SimpleProbes](../../CatLib/TensorCategory/Module/ActionEnd/SimpleProbes.lean) and [Characters](../../CatLib/TensorCategory/Module/ActionEnd/Characters.lean) prove Theorem 5.11 and injectivity on the scalar extension of the Grothendieck group over a splitting field. [FirstLayer](../../CatLib/TensorCategory/Module/ActionEnd/FirstLayer.lean) and [Span](../../CatLib/TensorCategory/Module/ActionEnd/Span.lean) identify the first layer of the filtration with (6.17) and prove that it is spanned by the irreducible characters when the relative Serre functor is trivialized.
 
-The scope leaves out the Reynolds ideal and higher layers of §6, and Hochschild (co)homology in §7.
+## Symmetric forms and Hochschild groups
+
+Write U for the right adjoint of the action. [SecondAdjoint](../../CatLib/TensorCategory/Module/ActionEnd/SecondAdjoint.lean) constructs its right adjoint V and proves both functors exact. In particular, U preserves projectives even when the module category decomposes. The argument uses the Frobenius property of the category of right exact linear endofunctors.
+
+[ProbeNaturality](../../CatLib/CategoryTheory/Abelian/ProbeNaturality.lean) and [OnProbe](../../CatLib/TensorCategory/Module/ActionEnd/OnProbe.lean) compute U on the functor Hom(P,−) ⊗ X for projective P. The result is the internal Hom from the object representing Hom(P,−)* to X. [Nakayama](../../CatLib/TensorCategory/Module/ActionEnd/Nakayama.lean) uses a natural trivialization of the relative Serre functor to identify V(𝟙) as a Nakayama functor. It proves the linear duality Hom(X,V(𝟙)(P)) ≃ Hom(P,X)* with naturality in P and X.
+
+[SymmetricForms](../../CatLib/TensorCategory/Module/ActionEnd/SymmetricForms.lean) proves the class function and filtered comparisons of Theorem 6.9. For any topologizing subcategory the end computes the forms vanishing on the kernel in Rex of the reflector quotient. The theorem applies to every layer once the Loewy subcategories are identified. [Ext](../../CatLib/TensorCategory/Module/ActionEnd/Ext.lean) proves Theorem 7.3 and the Ext comparison for U and V. Together these give both formulas of Corollary 7.5 in every degree, using Definitions 7.1 and 7.2.
+
+The general tensor parameter in Theorems 6.9 and 7.4, the radical filtration and Reynolds ideals of §6, the second-layer decomposition and the modular action in §7.3 remain separate tasks.
 
 ## Application to reconstruction
 

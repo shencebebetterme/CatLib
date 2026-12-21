@@ -13,6 +13,7 @@ import CatLib.TensorCategory.Module.ActionEnd.StableAlgebra
 import CatLib.TensorCategory.Module.ActionEnd.LeftExactness
 import CatLib.TensorCategory.Module.ActionEnd.SerreNaturality
 import CatLib.TensorCategory.Module.ActionEnd.SerreLineator
+import CatLib.TensorCategory.Module.ActionEnd.SymmetricForms
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -205,3 +206,25 @@ open CatLib
 #print axioms ActionEnd.Serre.twist_pair
 #print axioms ActionEnd.Serre.twisted
 #print axioms ActionEnd.Serre.pivotal_trace
+
+-- Symmetric forms and Hochschild (co)homology, §§6.4 and 7.2.
+#print axioms NakayamaDuality
+#print axioms ProjectiveEvaluation.Partner.intoProbe
+#print axioms ProjectiveEvaluation.Partner.change_projection
+#print axioms ActionEnd.right_projectives
+#print axioms ActionEnd.secondAdj
+#print axioms ActionEnd.second_exact
+#print axioms ActionEnd.extAction
+#print axioms ActionEnd.extRight
+#print axioms ActionEnd.hochschildCohomology
+#print axioms ActionEnd.probeInternal
+#print axioms ActionEnd.onProbe
+#print axioms ActionEnd.onProbe_natural
+#print axioms ActionEnd.atPartner_natural
+#print axioms ActionEnd.nakayamaDuality
+#print axioms ActionEnd.classForms
+#print axioms ActionEnd.layerForms
+#print axioms ActionEnd.layerForms_natural
+#print axioms ActionEnd.subcategoryForms
+#print axioms ActionEnd.subcategoryForms_natural
+#print axioms ActionEnd.hochschildHomology
