@@ -47,6 +47,7 @@ public import CatLib.TensorCategory.RelativeSequence.ExchangeClasses
 public import CatLib.TensorCategory.Module.RelativeFamilyActions
 public import CatLib.TensorCategory.RelativeSequence.BalancedPair
 public import CatLib.TensorCategory.RelativeSequence.ExchangeRepresentative
+public import CatLib.TensorCategory.RelativeSequence.ExchangeRestriction
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -845,3 +846,7 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RelativeSequence.Extension.IsForward.exchange_induced
 #check CatLib.RelativeSequence.Extension.IsForward.exchange_eq
 #check CatLib.RelativeSequence.Extension.IsForward.exchange_representative
+
+-- Section 4.2, comparison with dual restriction in (8).
+#check CatLib.RelativeSequence.DualModel.postcomposition_dual
+#check CatLib.RelativeSequence.Extension.exchange_restriction
