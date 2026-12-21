@@ -9,6 +9,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Projective
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Split
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Integral.Theorem
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Sovereign.Adjoint
 
 /-! # Hopf monads
 
@@ -200,3 +201,28 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check Bimonad.Integral.universalR
 #check Bimonad.Integral.universalL
 #check Bimonad.Integral.integrals
+
+-- Sovereign structures, §7 and the action on elements.
+#check Bimonad.Sovereign.star_app
+#check Bimonad.Sovereign.star_central
+#check Bimonad.Sovereign.grouplike_iff
+#check Bimonad.Sovereign.monoidal_iff
+#check Bimonad.Sovereign.mate
+#check Bimonad.Sovereign.anti
+#check Bimonad.Sovereign.inverse
+#check Bimonad.Sovereign.invertible
+#check Bimonad.Sovereign.square
+#check Bimonad.Sovereign.action
+#check Bimonad.Sovereign.formula
+#check Bimonad.Sovereign.bimonad
+#check Bimonad.Sovereign.inverse_formula
+#check Bimonad.Sovereign.square_element
+#check Bimonad.Sovereign.bijective
+#check Bimonad.Sovereign.linear_iff
+#check Bimonad.Sovereign.lifts
+#check Bimonad.Sovereign.adjoint_iff
+#check Bimonad.Sovereign.pivots
+#check Bimonad.Sovereign.involutory_iff
+#check Bimonad.Sovereign.forget_iff
+#check Bimonad.Sovereign.compare_iff
+#check Bimonad.Sovereign.antipodes_iff

@@ -9,6 +9,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad
 import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Projective
 import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Split
 import CatLib.CategoryTheory.Monoidal.Bimonad.Integral.Theorem
+import CatLib.CategoryTheory.Monoidal.Bimonad.Sovereign.Adjoint
 
 /-! # Hopf monads
 
@@ -200,3 +201,28 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms Bimonad.Integral.universalR
 #print axioms Bimonad.Integral.universalL
 #print axioms Bimonad.Integral.integrals
+
+-- Sovereign structures, §7 and the action on elements.
+#print axioms Bimonad.Sovereign.star_app
+#print axioms Bimonad.Sovereign.star_central
+#print axioms Bimonad.Sovereign.grouplike_iff
+#print axioms Bimonad.Sovereign.monoidal_iff
+#print axioms Bimonad.Sovereign.mate
+#print axioms Bimonad.Sovereign.anti
+#print axioms Bimonad.Sovereign.inverse
+#print axioms Bimonad.Sovereign.invertible
+#print axioms Bimonad.Sovereign.square
+#print axioms Bimonad.Sovereign.action
+#print axioms Bimonad.Sovereign.formula
+#print axioms Bimonad.Sovereign.bimonad
+#print axioms Bimonad.Sovereign.inverse_formula
+#print axioms Bimonad.Sovereign.square_element
+#print axioms Bimonad.Sovereign.bijective
+#print axioms Bimonad.Sovereign.linear_iff
+#print axioms Bimonad.Sovereign.lifts
+#print axioms Bimonad.Sovereign.adjoint_iff
+#print axioms Bimonad.Sovereign.pivots
+#print axioms Bimonad.Sovereign.involutory_iff
+#print axioms Bimonad.Sovereign.forget_iff
+#print axioms Bimonad.Sovereign.compare_iff
+#print axioms Bimonad.Sovereign.antipodes_iff
