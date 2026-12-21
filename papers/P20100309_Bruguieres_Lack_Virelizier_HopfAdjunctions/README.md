@@ -18,6 +18,10 @@ The [binary antipode](../../CatLib/CategoryTheory/ParametricLifting.lean) has co
 
 [Theorem 3.13](../../CatLib/CategoryTheory/MonadLifting.lean) works for two arbitrary monads. The lifting datum for the left adjoint extends to a pair exactly when it is invertible. The mate of the inverse is the unique possible partner. The construction lifts the unit and counit to actual algebra morphisms.
 
+## Cross quotients
+
+[Lemma 4.9 and Remark 4.10](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cross/Monadic.lean) hold for arbitrary monads. The restriction functor is monadic exactly when it has a left adjoint, equivalently when the specified reflexive pairs in the target algebra category admit coequalizers. [Extension of scalars](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cross/Extension.lean) uses these coequalizers objectwise. Conversely the unit of any such adjunction exhibits the coequalizer. Reflexive coequalizers in the base and their preservation by P suffice.
+
 ## Augmented bimonads
 
 [Regular](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/Regular.lean) defines the two comparison maps u and v on a trivial T-algebra X. They are the two Hopf operators with unitors inserted. This gives regularity under the one-sided pre-Hopf condition. [Lemma 5.16](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/RegularInverse.lean) identifies the inverse using the unit, the inverse left fusion operator and T applied to the augmentation.
@@ -85,4 +89,4 @@ This obstructs the construction of the monoidal source of Theorem 6.4 under its 
 * [From (A) to (B)](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/FreeExactness.lean), the free adjunction has the required exactness. In the other direction `toMonad` checks (A). The monadic comparison is strong monoidal by `comparisonMonoidal`, and [`free_round_trip`](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/RoundTrip.lean) checks that the monad isomorphism respects both comonoidal maps.
 * [From (C) to (B)](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/CofreeExactness.lean), Lemma 6.3 supplies the canonical cotensor product, so Theorem 6.4 applies with the repaired hypothesis. [From (B) to (C)](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/InducedExactness.lean), both Beck comparisons are equivalences and the assumptions of Proposition 6.9 follow. [The comparison is strong monoidal](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/CanonicalMonoidal.lean) for the canonical cotensor product. The [isomorphism to the cofree functor](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/CofreeComparison.lean) respects the unit and counit of the adjunction and [is monoidal](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/RoundTrip.lean).
 
-Cross quotients and bialgebroids remain open.
+The cross product and quotient comparisons and bialgebroids remain open.

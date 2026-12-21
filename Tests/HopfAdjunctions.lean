@@ -20,6 +20,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Recovery
 import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Preservation
 import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.MonoidalComparison
 import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.RoundTrip
+import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.Monadic
 
 /-! # Hopf monads on monoidal categories
 
@@ -330,3 +331,16 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms Bimonad.Exactness.compare_counit
 #print axioms Bimonad.Exactness.cofree_monoidal
 #print axioms Bimonad.Exactness.free_round_trip
+
+-- Lemma 4.9 and Remark 4.10. Existence and computation of the cross quotient.
+#print axioms Bimonad.Cross.action_f
+#print axioms Bimonad.Cross.compatible
+#print axioms Bimonad.Cross.extEquiv
+#print axioms Bimonad.Cross.extend
+#print axioms Bimonad.Cross.adj
+#print axioms Bimonad.Cross.unitLift_colimit
+#print axioms Bimonad.Cross.hasPairs_of_adj
+#print axioms Bimonad.Cross.split
+#print axioms Bimonad.Cross.monadic
+#print axioms Bimonad.Cross.criteria
+#print axioms Bimonad.Cross.hasPairs
