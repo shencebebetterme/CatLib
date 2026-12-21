@@ -22,6 +22,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.MonoidalComparison
 import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.RoundTrip
 import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.Monadic
 import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.BimonadInverse
+import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.HopfQuotient
 
 /-! # Hopf monads on monoidal categories
 
@@ -371,3 +372,15 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms Bimonad.Cross.inclusion_bimonad
 #print axioms Bimonad.Cross.productQuotient_bimonad
 #print axioms Bimonad.Cross.quotientProduct_bimonad
+
+-- Lemmas 4.2 and 4.8 and Proposition 4.13, on both sides.
+#print axioms Bimonad.Cross.iso_of_free
+#print axioms Bimonad.Cross.tensorLeft_preserves
+#print axioms Bimonad.Cross.tensorRight_preserves
+#print axioms Bimonad.Cross.cancel_left
+#print axioms Bimonad.Cross.cancel_right
+#print axioms Bimonad.Cross.transfer_left
+#print axioms Bimonad.Cross.transfer_right
+#print axioms Bimonad.Cross.left_quotient
+#print axioms Bimonad.Cross.right_quotient
+#print axioms Bimonad.Cross.hopf_quotient
