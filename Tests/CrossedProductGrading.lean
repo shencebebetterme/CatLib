@@ -26,6 +26,8 @@ import CatLib.FusionCategory.Grading.CrossedBiequivalence
 import CatLib.CategoryTheory.Monoidal.CrossedSystemNeutralAction
 import CatLib.CategoryTheory.Monoidal.CrossedSystemActionLaws
 import CatLib.FusionCategory.Grading.CrossedSystemGenerators
+import CatLib.TensorCategory.Grading.Crossed.Exact
+import CatLib.TensorCategory.Grading.Crossed.Neutral
 
 /-! # Crossed product tensor categories
 
@@ -300,3 +302,23 @@ open CatLib CatLib.FusionGrading
 #print axioms CrossedSystem.LinearData.Mapping.inductionEquivalence
 #print axioms CrossedSystem.LinearData.Mapping.generatorEquivalence
 #print axioms CrossedSystem.LinearData.Mapping.outerGenerators
+
+-- Section 3.3 over any field and grading group.
+#print axioms OrthogonalSum.comparison
+#print axioms OrthogonalSum.abelian
+#print axioms OrthogonalSum.decompose
+#print axioms OrthogonalSum.exact_pairs
+#print axioms CrossedSystem.LinearData.decomposition
+#print axioms CrossedSystem.LinearData.grading
+#print axioms CrossedSystem.LinearData.graded
+#print axioms CrossedSystem.LinearData.represent
+#print axioms CrossedSystem.LinearData.crossed
+#print axioms CrossedSystem.LinearData.leftFormula
+#print axioms CrossedSystem.LinearData.rightFormula
+#print axioms CrossedSystem.LinearData.exact_left
+#print axioms CrossedSystem.LinearData.exact_right
+
+-- The neutral tensor equivalence and scalar endomorphisms.
+#print axioms CrossedSystem.LinearData.mark
+#print axioms CrossedSystem.LinearData.base
+#print axioms CrossedSystem.LinearData.scalars

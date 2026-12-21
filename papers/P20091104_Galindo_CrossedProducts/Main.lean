@@ -26,6 +26,8 @@ public import CatLib.FusionCategory.Grading.CrossedBiequivalence
 public import CatLib.CategoryTheory.Monoidal.CrossedSystemNeutralAction
 public import CatLib.CategoryTheory.Monoidal.CrossedSystemActionLaws
 public import CatLib.FusionCategory.Grading.CrossedSystemGenerators
+public import CatLib.TensorCategory.Grading.Crossed.Exact
+public import CatLib.TensorCategory.Grading.Crossed.Neutral
 
 /-! # Crossed product tensor categories
 
@@ -300,3 +302,23 @@ open CatLib CatLib.FusionGrading
 #check CrossedSystem.LinearData.Mapping.inductionEquivalence
 #check CrossedSystem.LinearData.Mapping.generatorEquivalence
 #check CrossedSystem.LinearData.Mapping.outerGenerators
+
+-- Section 3.3 over any field and grading group.
+#check OrthogonalSum.comparison
+#check OrthogonalSum.abelian
+#check OrthogonalSum.decompose
+#check OrthogonalSum.exact_pairs
+#check CrossedSystem.LinearData.decomposition
+#check CrossedSystem.LinearData.grading
+#check CrossedSystem.LinearData.graded
+#check CrossedSystem.LinearData.represent
+#check CrossedSystem.LinearData.crossed
+#check CrossedSystem.LinearData.leftFormula
+#check CrossedSystem.LinearData.rightFormula
+#check CrossedSystem.LinearData.exact_left
+#check CrossedSystem.LinearData.exact_right
+
+-- The neutral tensor equivalence and scalar endomorphisms.
+#check CrossedSystem.LinearData.mark
+#check CrossedSystem.LinearData.base
+#check CrossedSystem.LinearData.scalars
