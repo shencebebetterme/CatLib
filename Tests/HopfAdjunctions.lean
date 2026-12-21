@@ -8,6 +8,7 @@ module
 import CatLib.CategoryTheory.Monoidal.Bimonad
 import CatLib.CategoryTheory.Monoidal.Bimonad.LeftDescent
 import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.LaxCenter
+import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.RegularInverse
 
 /-! # Hopf monads on monoidal categories
 
@@ -125,3 +126,29 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms Bimonad.Regular.u_tensor
 #print axioms Bimonad.Regular.u_augmentation
 #print axioms Bimonad.Regular.u_one
+
+-- Lemmas 5.3 and 5.16, Theorem 5.17.
+#print axioms Augmentation.inverse_formula
+#print axioms LaxCentralCoalgebra.split
+#print axioms LaxCentralCoalgebra.oplax
+#print axioms LaxCentralBialgebra.bimonad
+#print axioms LaxCentralBialgebra.augmentation
+#print axioms LaxCentralBialgebra.u_f
+#print axioms LaxCentralBialgebra.v_f
+#print axioms LaxCentralBialgebra.regular
+#print axioms Bimonad.Augmented.Hom.counit
+#print axioms Bimonad.Augmented.Hom.u
+#print axioms Bimonad.Augmented.Hom.v
+#print axioms Bimonad.Augmented.central
+#print axioms Bimonad.Augmented.monadIso
+#print axioms Bimonad.Augmented.comparison
+#print axioms Bimonad.Augmented.comparison_app
+#print axioms CentralBialg.realization
+#print axioms CentralBialg.atUnit
+#print axioms CentralBialg.determined
+#print axioms CentralBialg.atUnit_slide
+#print axioms CentralBialg.atUnit_comul
+#print axioms CentralBialg.recover
+#print axioms CentralBialg.recover_map
+#print axioms CentralBialg.image_iff
+#print axioms CentralBialg.equivalence

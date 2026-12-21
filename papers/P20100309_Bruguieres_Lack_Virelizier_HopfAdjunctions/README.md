@@ -20,9 +20,15 @@ The [binary antipode](../../CatLib/CategoryTheory/ParametricLifting.lean) has co
 
 ## Augmented bimonads
 
-[Regular](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/Regular.lean) defines the two comparison maps u and v on a trivial T-algebra X. They are the two Hopf operators with unitors inserted. This proves the regularity implication of Lemma 5.16 under the one-sided pre-Hopf condition.
+[Regular](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/Regular.lean) defines the two comparison maps u and v on a trivial T-algebra X. They are the two Hopf operators with unitors inserted. This gives regularity under the one-sided pre-Hopf condition. [Lemma 5.16](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/RegularInverse.lean) identifies the inverse using the unit, the inverse left fusion operator and T applied to the augmentation.
 
 For a left regular augmentation, u identifies the free T-algebra on X with T(𝟙) ⊗ X. Comparing two algebra morphisms out of this tensor product therefore only requires testing them on the generators. This gives the [lax half-braiding](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/Crossing.lean) σ = vu⁻¹ and proves that the [multiplication](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/CentralMonoid.lean) and [coalgebra](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/CentralCoalgebra.lean) commute with σ. In [Lemma 5.15](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/LaxCenter.lean), `Regular.reconstruct` packages the resulting bialgebra in the lax center. [The comparison](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/Comparison.lean) intertwines the monad, comonoidal structure and augmentation. Right pre-Hopfness makes σ invertible.
+
+[Theorem 5.17](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/Equivalence.lean) gives an equivalence of categories for any monoidal category C. Its source uses the four structure maps and a possibly noninvertible half-braiding, with morphisms satisfying the algebra, coalgebra and crossing equations. Its target is the full subcategory of augmented bimonads with left regular augmentation.
+
+* [Realization](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/Realization.lean) sends H to the left action monad H ⊗ − with the [counit augmentation](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/Counit.lean). A bialgebra map f acts by f ⊗ X.
+* Conversely [evaluation at the unit](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/Evaluation.lean) recovers f from any augmented bimonad morphism between realizations. Compatibility with u forces all its components to be f ⊗ X. Compatibility with v gives the crossing equation. [Full faithfulness](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/Full.lean) follows by testing the other equations at the unit.
+* `Augmented.comparison` is an isomorphism of augmented bimonads with component u at X. `CentralBialg.image_iff` characterizes the essential image, including invariance of regularity under isomorphism.
 
 ## Pre-Hopf modules
 
@@ -30,4 +36,4 @@ For a left regular augmentation, u identifies the free T-algebra on X with T(�
 
 [Reversal](../../CatLib/CategoryTheory/Monoidal/Bimonad/Reversal.lean) interchanges the two fusion maps by changing tensor order while leaving the category and monad fixed. This gives [Theorem 6.11 on the left](../../CatLib/CategoryTheory/Monoidal/Bimonad/LeftDescent.lean). `LeftModule.ofCoaction` uses a left coaction M → T(𝟙) ⊗ M in the algebra category. The free coaction is T₂(𝟙,X) after applying T to the inverse left unitor. The coinvariant equalizer compares the coaction with η(𝟙) ⊗ M, inserting the left unitor. On both sides `inverse_limit` realizes the inverse equivalence by a natural family of these equalizers.
 
-The full equivalence on augmented bimonads, the Hopf algebra criterion, the induced central coalgebra of a pre-Hopf adjunction, cross quotients and bialgebroids remain open.
+The Hopf algebra criterion, the induced central coalgebra of a pre-Hopf adjunction, cross quotients and bialgebroids remain open.

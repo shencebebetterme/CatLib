@@ -8,6 +8,7 @@ module
 public import CatLib.CategoryTheory.Monoidal.Bimonad
 public import CatLib.CategoryTheory.Monoidal.Bimonad.LeftDescent
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.LaxCenter
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.RegularInverse
 
 /-! # Hopf monads on monoidal categories
 
@@ -125,3 +126,29 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check Bimonad.Regular.u_tensor
 #check Bimonad.Regular.u_augmentation
 #check Bimonad.Regular.u_one
+
+-- Lemmas 5.3 and 5.16, Theorem 5.17.
+#check Augmentation.inverse_formula
+#check LaxCentralCoalgebra.split
+#check LaxCentralCoalgebra.oplax
+#check LaxCentralBialgebra.bimonad
+#check LaxCentralBialgebra.augmentation
+#check LaxCentralBialgebra.u_f
+#check LaxCentralBialgebra.v_f
+#check LaxCentralBialgebra.regular
+#check Bimonad.Augmented.Hom.counit
+#check Bimonad.Augmented.Hom.u
+#check Bimonad.Augmented.Hom.v
+#check Bimonad.Augmented.central
+#check Bimonad.Augmented.monadIso
+#check Bimonad.Augmented.comparison
+#check Bimonad.Augmented.comparison_app
+#check CentralBialg.realization
+#check CentralBialg.atUnit
+#check CentralBialg.determined
+#check CentralBialg.atUnit_slide
+#check CentralBialg.atUnit_comul
+#check CentralBialg.recover
+#check CentralBialg.recover_map
+#check CentralBialg.image_iff
+#check CentralBialg.equivalence
