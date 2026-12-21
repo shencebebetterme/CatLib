@@ -26,6 +26,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.HopfQuotient
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.Split
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Regular
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Coordinates
+public import CatLib.TensorCategory.HopfAlgebroid.Finite
 
 /-! # Hopf monads on monoidal categories
 
@@ -440,3 +441,13 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check Bimonad.Fibre.coordinate_right
 #check Bimonad.Fibre.left_element
 #check Bimonad.Fibre.right_element
+
+-- Theorem 7.6 in the bimonad presentation of Theorem 7.1.
+#check HopfAlgebroid.Realization
+#check HopfAlgebroid.comparison_linear
+#check HopfAlgebroid.realize_adj
+#check HopfAlgebroid.realize
+#check HopfAlgebroid.Realization.pull
+#check HopfAlgebroid.regular_action
+#check HopfAlgebroid.over_presentation
+#check HopfAlgebroid.finite
