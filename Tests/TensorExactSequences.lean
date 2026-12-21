@@ -110,6 +110,12 @@ open CatLib
 #print axioms TensorFunctor.normal_iff_self
 #print axioms TensorFunctor.kernel_generated
 #print axioms TensorFunctor.free_sequence
+#print axioms TensorFunctor.epi_map_image
+#print axioms TensorFunctor.epi_map_whisker
+#print axioms TensorFunctor.epi_map_to_unit
+#print axioms TensorFunctor.preserves_epis_of_normal
+#print axioms TensorFunctor.exact_of_normal
+#print axioms TensorExactSequence.central_presentation
 #print axioms TensorFunctor.kernel_dimension
 #print axioms TensorFunctor.simple_retract
 #print axioms TensorFunctor.kernel_multiplicity

@@ -110,6 +110,12 @@ open CatLib
 #check TensorFunctor.normal_iff_self
 #check TensorFunctor.kernel_generated
 #check TensorFunctor.free_sequence
+#check TensorFunctor.epi_map_image
+#check TensorFunctor.epi_map_whisker
+#check TensorFunctor.epi_map_to_unit
+#check TensorFunctor.preserves_epis_of_normal
+#check TensorFunctor.exact_of_normal
+#check TensorExactSequence.central_presentation
 #check TensorFunctor.kernel_dimension
 #check TensorFunctor.simple_retract
 #check TensorFunctor.kernel_multiplicity
