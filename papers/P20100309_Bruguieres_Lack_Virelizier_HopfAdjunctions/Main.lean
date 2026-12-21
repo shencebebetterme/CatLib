@@ -21,6 +21,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Preservation
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.MonoidalComparison
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.RoundTrip
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.Monadic
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.BimonadInverse
 
 /-! # Hopf monads on monoidal categories
 
@@ -344,3 +345,29 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check Bimonad.Cross.monadic
 #check Bimonad.Cross.criteria
 #check Bimonad.Cross.hasPairs
+
+-- Propositions 4.3, 4.4 and 4.11. Strict comparison and both inverse formulas.
+#check Bimonad.Cross.beck
+#check Bimonad.Cross.product
+#check Bimonad.Cross.comparison
+#check Bimonad.Cross.product_iso
+#check Bimonad.Cross.quotient_iso
+#check Bimonad.Cross.left_product
+#check Bimonad.Cross.right_product
+#check Bimonad.Cross.mate_iso
+#check Bimonad.Cross.monadMap
+#check Bimonad.Cross.inclusion
+#check Bimonad.Cross.inclusion_app
+#check Bimonad.Cross.restrict_action
+#check Bimonad.Cross.restrictIso
+#check Bimonad.Cross.product_pairs
+#check Bimonad.Cross.productQuotient
+#check Bimonad.Cross.quotientProduct
+#check Bimonad.Cross.product_inverse
+#check Bimonad.Cross.quotient_inverse
+#check Bimonad.Cross.bimonadMap
+#check Bimonad.Cross.restrictMonoidal
+#check Bimonad.Cross.quotientBimonad
+#check Bimonad.Cross.inclusion_bimonad
+#check Bimonad.Cross.productQuotient_bimonad
+#check Bimonad.Cross.quotientProduct_bimonad

@@ -21,6 +21,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Preservation
 import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.MonoidalComparison
 import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.RoundTrip
 import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.Monadic
+import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.BimonadInverse
 
 /-! # Hopf monads on monoidal categories
 
@@ -344,3 +345,29 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms Bimonad.Cross.monadic
 #print axioms Bimonad.Cross.criteria
 #print axioms Bimonad.Cross.hasPairs
+
+-- Propositions 4.3, 4.4 and 4.11. Strict comparison and both inverse formulas.
+#print axioms Bimonad.Cross.beck
+#print axioms Bimonad.Cross.product
+#print axioms Bimonad.Cross.comparison
+#print axioms Bimonad.Cross.product_iso
+#print axioms Bimonad.Cross.quotient_iso
+#print axioms Bimonad.Cross.left_product
+#print axioms Bimonad.Cross.right_product
+#print axioms Bimonad.Cross.mate_iso
+#print axioms Bimonad.Cross.monadMap
+#print axioms Bimonad.Cross.inclusion
+#print axioms Bimonad.Cross.inclusion_app
+#print axioms Bimonad.Cross.restrict_action
+#print axioms Bimonad.Cross.restrictIso
+#print axioms Bimonad.Cross.product_pairs
+#print axioms Bimonad.Cross.productQuotient
+#print axioms Bimonad.Cross.quotientProduct
+#print axioms Bimonad.Cross.product_inverse
+#print axioms Bimonad.Cross.quotient_inverse
+#print axioms Bimonad.Cross.bimonadMap
+#print axioms Bimonad.Cross.restrictMonoidal
+#print axioms Bimonad.Cross.quotientBimonad
+#print axioms Bimonad.Cross.inclusion_bimonad
+#print axioms Bimonad.Cross.productQuotient_bimonad
+#print axioms Bimonad.Cross.quotientProduct_bimonad

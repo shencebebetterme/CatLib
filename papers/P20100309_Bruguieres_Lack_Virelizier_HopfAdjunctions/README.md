@@ -18,9 +18,13 @@ The [binary antipode](../../CatLib/CategoryTheory/ParametricLifting.lean) has co
 
 [Theorem 3.13](../../CatLib/CategoryTheory/MonadLifting.lean) works for two arbitrary monads. The lifting datum for the left adjoint extends to a pair exactly when it is invertible. The mate of the inverse is the unique possible partner. The construction lifts the unit and counit to actual algebra morphisms.
 
-## Cross quotients
+## Cross products and quotients
+
+[Proposition 4.3](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cross/Strict.lean) proves the comparison is a strict isomorphism of categories. The proof uses Beck’s criterion on reflexive pairs split by the composite, with preservation by Q alone. Both the product and quotient comparisons are bijective on objects, by transport of structures along isomorphisms and equality of structures over an identity. [Proposition 4.4](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cross/Product.lean) applies separately to left and right Hopf monads.
 
 [Lemma 4.9 and Remark 4.10](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cross/Monadic.lean) hold for arbitrary monads. The restriction functor is monadic exactly when it has a left adjoint, equivalently when the specified reflexive pairs in the target algebra category admit coequalizers. [Extension of scalars](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cross/Extension.lean) uses these coequalizers objectwise. Conversely the unit of any such adjunction exhibits the coequalizer. Reflexive coequalizers in the base and their preservation by P suffice.
+
+[Proposition 4.11](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cross/BimonadInverse.lean) gives the two inverse isomorphisms, including both comonoidal equations, for any choice of left adjoint. [The unit morphism](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cross/Inclusion.lean) has components given by the unit of Q on free T-algebras. Restriction along this morphism recovers the forgetful functor through the comparison. The [monad map from a triangle of right adjoints](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cross/MonadMap.lean) is invertible whenever the intervening functor is an equivalence.
 
 ## Augmented bimonads
 
@@ -89,4 +93,4 @@ This obstructs the construction of the monoidal source of Theorem 6.4 under its 
 * [From (A) to (B)](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/FreeExactness.lean), the free adjunction has the required exactness. In the other direction `toMonad` checks (A). The monadic comparison is strong monoidal by `comparisonMonoidal`, and [`free_round_trip`](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/RoundTrip.lean) checks that the monad isomorphism respects both comonoidal maps.
 * [From (C) to (B)](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/CofreeExactness.lean), Lemma 6.3 supplies the canonical cotensor product, so Theorem 6.4 applies with the repaired hypothesis. [From (B) to (C)](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/InducedExactness.lean), both Beck comparisons are equivalences and the assumptions of Proposition 6.9 follow. [The comparison is strong monoidal](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/CanonicalMonoidal.lean) for the canonical cotensor product. The [isomorphism to the cofree functor](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/CofreeComparison.lean) respects the unit and counit of the adjunction and [is monoidal](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/RoundTrip.lean).
 
-The cross product and quotient comparisons and bialgebroids remain open.
+The Hopf property of cross quotients and the bialgebroid results remain open.
