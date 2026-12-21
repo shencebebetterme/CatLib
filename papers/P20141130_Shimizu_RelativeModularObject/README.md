@@ -28,7 +28,13 @@ recover both orders of tensoring with `G(𝟙)`.
 
 [Cayley](../../CatLib/TensorCategory/Distinguished/Cayley.lean) identifies the coend with Definition 3.10. For the right exact linear functor J(X) = Hom(X,𝟙)* • 𝟙 it proves a bijection Hom(α,M) ≃ Nat(J, (−) ⊗ M) natural in M. [ModularOpposite](../../CatLib/TensorCategory/Distinguished/ModularOpposite.lean) proves Corollary 3.15. Reversing the tensor product leaves α unchanged, while reversing arrows gives the coend pairing on the dual of α.
 
-The internal braided and bosonization results of §§5–6 remain open.
+## Internal modules and integrals
+
+For any augmented algebra A, [IntegralObject](../../CatLib/TensorCategory/RelativeModular/IntegralObject.lean) constructs its object I of right integrals by an equalizer. The invariants of the free module on P are exactly the maps 𝟙 → P ⊗ I. [FreePairing](../../CatLib/TensorCategory/RelativeModular/FreePairing.lean) uses this on projective P to identify the underlying Nakayama object of the trivial module as α ⊗ Iᘁ.
+
+[IntegralCharacter](../../CatLib/TensorCategory/RelativeModular/IntegralCharacter.lean) computes the action on that object. The counit from the free module on P ⊗ A acts on invariants by the character in (5.2). [ModularFunction](../../CatLib/TensorCategory/RelativeModular/ModularFunction.lean) constructs the unique character when I is invertible, and proves this invertibility whenever the underlying Nakayama object is invertible.
+
+The Hopf module category structures, bosonization and restriction criteria in §§5–6 still need to be connected to this calculation.
 
 ## The Hopf extension theorem
 

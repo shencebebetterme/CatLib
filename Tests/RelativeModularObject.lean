@@ -13,6 +13,7 @@ import CatLib.TensorCategory.RelativeModular.Invertible
 import CatLib.TensorCategory.RelativeModular.General
 import CatLib.TensorCategory.Distinguished.Cayley
 import CatLib.TensorCategory.Distinguished.ModularOpposite
+import CatLib.TensorCategory.RelativeModular.ModularFunction
 
 /-! # The relative modular object and Frobenius extensions of finite Hopf algebras
 
@@ -142,3 +143,14 @@ open CatLib
 -- Corollary 3.15.
 #print axioms Radford.modular_reverse
 #print axioms Radford.modular_opposite
+
+-- The integral object and the free-module calculation for Sections 5 and 6.
+#print axioms Augmented.exists_integral
+#print axioms Augmented.Integral.invariants
+#print axioms Augmented.exists_pair
+#print axioms Augmented.Integral.underlying
+#print axioms Augmented.Integral.into_multiply
+#print axioms Augmented.Integral.action
+#print axioms Augmented.Integral.formula
+#print axioms Augmented.Integral.character
+#print axioms Augmented.Integral.invertible
