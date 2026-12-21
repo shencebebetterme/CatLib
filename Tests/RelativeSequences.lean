@@ -44,6 +44,8 @@ import CatLib.TensorCategory.RelativeSequence.TransposeRestriction
 import CatLib.TensorCategory.RelativeSequence.CommonDual
 import CatLib.TensorCategory.RelativeSequence.MoritaUnion
 import CatLib.TensorCategory.RelativeSequence.ExchangeClasses
+import CatLib.TensorCategory.Module.RelativeFamilyActions
+import CatLib.TensorCategory.RelativeSequence.BalancedPair
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -802,3 +804,25 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RelativeSequence.Extension.exchange_twice
 #print axioms CatLib.RelativeSequence.Extension.exchange_trans
 #print axioms CatLib.RelativeSequence.Extension.exchangeAt
+
+-- The family of module functors defined by the balanced product in (8).
+#print axioms CatLib.RelativeDeligneTensorProduct.balancedFamily
+#print axioms CatLib.RelativeDeligneTensorProduct.first_balance
+#print axioms CatLib.RelativeDeligneTensorProduct.translations
+#print axioms CatLib.RelativeDeligneTensorProduct.familyBalance
+#print axioms CatLib.RelativeDeligneTensorProduct.balancedLinear
+#print axioms CatLib.RelativeDeligneTensorProduct.familySecond
+#print axioms CatLib.RelativeDeligneTensorProduct.familyModule
+#print axioms CatLib.RelativeDeligneTensorProduct.familyInterchange
+#print axioms CatLib.RelativeDeligneTensorProduct.familyPostLinear
+#print axioms CatLib.RelativeDeligneTensorProduct.family_rightExact
+
+-- The two-variable comparison on the entire relative product.
+#print axioms CatLib.ExtensionLift.restrictPair
+#print axioms CatLib.ExtensionLift.restrictPair_app
+#print axioms CatLib.ExtensionLift.restrictPair_natural
+#print axioms CatLib.ExtensionLift.pair
+#print axioms CatLib.ExtensionLift.pairIso
+#print axioms CatLib.ExtensionLift.pairCongr
+#print axioms CatLib.RelativeSequence.mixedPair
+#print axioms CatLib.RelativeSequence.Extension.balanced_pair

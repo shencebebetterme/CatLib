@@ -44,6 +44,8 @@ public import CatLib.TensorCategory.RelativeSequence.TransposeRestriction
 public import CatLib.TensorCategory.RelativeSequence.CommonDual
 public import CatLib.TensorCategory.RelativeSequence.MoritaUnion
 public import CatLib.TensorCategory.RelativeSequence.ExchangeClasses
+public import CatLib.TensorCategory.Module.RelativeFamilyActions
+public import CatLib.TensorCategory.RelativeSequence.BalancedPair
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -802,3 +804,25 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RelativeSequence.Extension.exchange_twice
 #check CatLib.RelativeSequence.Extension.exchange_trans
 #check CatLib.RelativeSequence.Extension.exchangeAt
+
+-- The family of module functors defined by the balanced product in (8).
+#check CatLib.RelativeDeligneTensorProduct.balancedFamily
+#check CatLib.RelativeDeligneTensorProduct.first_balance
+#check CatLib.RelativeDeligneTensorProduct.translations
+#check CatLib.RelativeDeligneTensorProduct.familyBalance
+#check CatLib.RelativeDeligneTensorProduct.balancedLinear
+#check CatLib.RelativeDeligneTensorProduct.familySecond
+#check CatLib.RelativeDeligneTensorProduct.familyModule
+#check CatLib.RelativeDeligneTensorProduct.familyInterchange
+#check CatLib.RelativeDeligneTensorProduct.familyPostLinear
+#check CatLib.RelativeDeligneTensorProduct.family_rightExact
+
+-- The two-variable comparison on the entire relative product.
+#check CatLib.ExtensionLift.restrictPair
+#check CatLib.ExtensionLift.restrictPair_app
+#check CatLib.ExtensionLift.restrictPair_natural
+#check CatLib.ExtensionLift.pair
+#check CatLib.ExtensionLift.pairIso
+#check CatLib.ExtensionLift.pairCongr
+#check CatLib.RelativeSequence.mixedPair
+#check CatLib.RelativeSequence.Extension.balanced_pair
