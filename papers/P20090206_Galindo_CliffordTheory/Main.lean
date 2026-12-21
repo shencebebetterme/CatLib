@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Grading.CliffordComparison
 public import CatLib.TensorCategory.Grading.Clifford.UnitFactor
 public import CatLib.TensorCategory.Grading.Clifford.Product
+public import CatLib.TensorCategory.Grading.Clifford.StrongProduct
 
 /-! # Clifford theory for tensor categories
 
@@ -82,3 +83,9 @@ open CatLib CatLib.FusionGrading
 #check TensorGrading.Crossed.free_action
 #check BalancedBifunctor.Free.universal
 #check TensorGrading.Crossed.product
+
+-- Theorem 3.8(1) with the product condition of Definition 1.3.
+#check BalancedBifunctor.Splitting.universal
+#check TensorGrading.GradedModule.slices
+#check TensorGrading.Strong.splitting
+#check TensorGrading.Strong.product

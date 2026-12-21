@@ -8,7 +8,7 @@ César Galindo · [arXiv:0902.1088v2](https://arxiv.org/abs/0902.1088v2) · [Lea
 
 [Translation](../../CatLib/TensorCategory/Grading/Clifford/Translation.lean) and [Transitivity](../../CatLib/TensorCategory/Grading/Clifford/Transitivity.lean) prove the group action and transitivity on actual simple neutral submodules using Definition 1.3. Submodules here are stable full replete subcategories closed under finite sums and subquotients, the closure used for sums in §4. If “Serre” in Definition 1.1 requires extension closure as well, simplicity against those subcategories alone is a weaker hypothesis.
 
-[Product](../../CatLib/TensorCategory/Grading/Clifford/Product.lean) proves Theorem 3.8(1) for the two-sided condition. The canonical action realizes the balanced product for every transitive grading set, with no finiteness restriction on the group. Its universal property covers bilinear functors and their balanced transformations into any linear category with finite direct sums.
+[StrongProduct](../../CatLib/TensorCategory/Grading/Clifford/StrongProduct.lean) proves Theorem 3.8(1) directly from Definition 1.3. On a summand of degree $gx$, extend a balanced functor $B$ by $m ↦ B(U_g,V_g ⊙ m)$. The [comparison](../../CatLib/TensorCategory/Module/FreeBalanced/SplitProduct.lean) uses balancing to move $V_g$ across and cancels $U_g ⊗ V_g$. The [two-sided specialization](../../CatLib/TensorCategory/Grading/Clifford/Product.lean) also identifies free generators. The canonical action realizes the balanced product for every transitive grading set, with no finiteness restriction on the group. Its universal property covers bilinear functors and their balanced transformations into any linear category with finite direct sums.
 
 ## Theorem 1.5 for fusion categories
 
