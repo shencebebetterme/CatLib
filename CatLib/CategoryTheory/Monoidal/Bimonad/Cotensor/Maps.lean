@@ -42,18 +42,25 @@ variable {M N P Q : Comodule H}
 @[reassoc] theorem co_nat (f : M ⟶ P) :
     co M ≫ H ◁ f.f = f.f ≫ co P := f.h
 
-@[reassoc] theorem right_nat (f : M ⟶ P) :
-    S.r.rightCoaction M ≫ f.f ▷ H = f.f ≫ S.r.rightCoaction P := by
-  change (co M ≫ S.r.s M.A) ≫ _ = _
-  rw [assoc,← S.r.natural,co_nat_assoc]
+@[reassoc] theorem right_nat_of (b : LaxCentralCoalgebra H) (f : M ⟶ P) :
+    b.rightCoaction M ≫ f.f ▷ H = f.f ≫ b.rightCoaction P := by
+  change (co M ≫ b.s M.A) ≫ _ = _
+  rw [assoc,← b.natural,co_nat_assoc]
   rfl
+
+@[reassoc] theorem first_nat_of (b : LaxCentralCoalgebra H) (f : M ⟶ P) (g : N ⟶ Q) :
+    (f.f ⊗ₘ g.f) ≫ b.first P Q =
+      b.first M N ≫ (f.f ⊗ₘ H ◁ g.f) := by
+  rw [first,first,← assoc,tensorHom_comp_whiskerRight,← right_nat_of b,
+    ← whiskerRight_comp_tensorHom,assoc,← tensorHom_id f.f,associator_naturality,
+    id_tensorHom,assoc]
+
+@[reassoc] theorem right_nat (f : M ⟶ P) :
+    S.r.rightCoaction M ≫ f.f ▷ H = f.f ≫ S.r.rightCoaction P := right_nat_of S.r f
 
 @[reassoc] theorem first_nat (f : M ⟶ P) (g : N ⟶ Q) :
     (f.f ⊗ₘ g.f) ≫ S.r.first P Q =
-      S.r.first M N ≫ (f.f ⊗ₘ H ◁ g.f) := by
-  rw [first,first,← assoc,tensorHom_comp_whiskerRight,← S.right_nat,
-    ← whiskerRight_comp_tensorHom,assoc,← tensorHom_id f.f,associator_naturality,
-    id_tensorHom,assoc]
+      S.r.first M N ≫ (f.f ⊗ₘ H ◁ g.f) := first_nat_of S.r f g
 
 @[reassoc] theorem second_nat (f : M ⟶ P) (g : N ⟶ Q) :
     (f.f ⊗ₘ g.f) ≫ second P Q = second M N ≫ (f.f ⊗ₘ H ◁ g.f) := by

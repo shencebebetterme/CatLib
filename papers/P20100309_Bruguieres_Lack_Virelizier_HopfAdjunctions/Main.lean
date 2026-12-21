@@ -18,6 +18,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Associativity
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Monoidal
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Recovery
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Preservation
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.MonoidalComparison
 
 /-! # Hopf monads on monoidal categories
 
@@ -279,3 +280,22 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check Bimonad.Cotensor.preservesLeft
 #check Bimonad.Cotensor.preservesRight
 #check Bimonad.Cotensor.coreflexive
+
+-- Proposition 6.9. Comonadic comparison and the Hopf operators.
+#check Bimonad.Induced.MiddleLimit
+#check Bimonad.Induced.MiddleStable
+#check Bimonad.Induced.pushEquivalence
+#check Bimonad.Induced.K
+#check Bimonad.Induced.K_co
+#check Bimonad.Induced.K_right
+#check Bimonad.Induced.K_product
+#check Bimonad.Induced.product
+#check Bimonad.Induced.product_nat
+#check Bimonad.Induced.transport_mu
+#check Bimonad.Induced.product_map
+#check Bimonad.Induced.IsCotensorComparison
+#check Bimonad.Induced.cotensorable
+#check Bimonad.Induced.comparison_monoidal
+#check Bimonad.Induced.left_of_middle
+#check Bimonad.Induced.right_of_middle
+#check Bimonad.Induced.preHopf_comparison

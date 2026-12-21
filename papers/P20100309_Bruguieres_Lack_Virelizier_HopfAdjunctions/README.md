@@ -65,6 +65,12 @@ This obstructs the construction of the monoidal source of Theorem 6.4 under its 
 
 [The repaired Theorem 6.4](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/Recovery.lean) constructs the strong monoidal cofree functor and proves that the adjunction is left Hopf. Invertible crossings give the right Hopf operator as well. On the regular comodule the induced coproduct is Δ, the left projection is the identity and the right projection is the original crossing. Thus the adjunction recovers the given lax central coalgebra.
 
+## The comonadic comparison
+
+[Proposition 6.9](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/MonoidalComparison.lean) uses the original hypotheses. The comparison equivalence `K` sends X to FX with its left coaction. On pairs in its image, the middle equalizer is exactly the cotensor inclusion. Transport along the counit isomorphisms supplies the equalizers for all comodules. The product agrees on morphisms, the unit is regular and the comparison tensor constraint followed by the original comonoidal map is the inclusion. This constructs the monoidal structure by transport from the source category. It does not require arbitrary tensor factors to preserve the defining equalizers.
+
+[The Hopf operators](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/MiddleHopf.lean) are invertible already from the corresponding pre-Hopf operator and the middle equalizers. Each proof compares the equalizer at a cofree object with a split fork.
+
 ## Pre-Hopf modules
 
 [Theorem 6.11 and Remark 6.12](../../CatLib/CategoryTheory/Monoidal/Bimonad/PreHopf.lean) are proved for right Hopf modules. The free functor is an equivalence exactly when T reflects isomorphisms and admits and preserves the coinvariant equalizers. In the reverse construction an isomorphism from a free module gives the equalizer. Its preservation follows from the split descent map. Maschke’s criterion also holds under the right pre-Hopf hypothesis.
