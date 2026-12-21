@@ -13,6 +13,7 @@ import CatLib.GroupTheory.LagrangianExtension.MarkedCokernel
 import CatLib.GroupTheory.LagrangianExtension.Natural
 import CatLib.GroupTheory.LagrangianExtension.TateSequence
 import CatLib.FusionCategory.Pointed.Marked.Representations
+import CatLib.FusionCategory.Pointed.Marked.Multiplication
 
 /-! # Soft cohomology and Lagrangian extensions -/
 
@@ -239,3 +240,24 @@ open CatLib
 #print axioms PointedBraidedFusion.self_character
 #print axioms PointedBraidedFusion.repBase
 #print axioms PointedBraidedFusion.rep_exact
+
+-- The marked product from free induction on the Deligne product.
+#print axioms PointedBraiding.raw_map
+#print axioms PointedBraiding.recognize
+#print axioms PointedBraiding.orthogonal_metric
+#print axioms Witt.Product.pairValue
+#print axioms PointedBraidedFusion.subgroup_embedding
+#print axioms PointedBraidedFusion.centralizes_images
+#print axioms PointedBraidedFusion.Base.pair_labels
+#print axioms PointedBraidedFusion.Base.exists_anti
+#print axioms PointedBraidedFusion.Base.marked_contraction
+#print axioms PointedBraidedFusion.Base.fiber_embedding
+#print axioms PointedBraidedFusion.Base.first_pair
+#print axioms PointedBraidedFusion.Base.free_marks
+#print axioms PointedBraidedFusion.Base.Represents
+#print axioms PointedBraidedFusion.Base.represents_of_labels
+#print axioms PointedBraidedFusion.Base.Induces
+#print axioms PointedBraidedFusion.Base.condensation
+#print axioms PointedBraidedFusion.function_dimension
+#print axioms PointedBraidedFusion.rep_condensation
+#print axioms PointedBraidedFusion.rep_product

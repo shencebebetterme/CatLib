@@ -15,6 +15,7 @@ public import CatLib.GroupTheory.LagrangianExtension.MarkedCokernel
 public import CatLib.GroupTheory.LagrangianExtension.Natural
 public import CatLib.GroupTheory.LagrangianExtension.TateSequence
 public import CatLib.FusionCategory.Pointed.Marked.Representations
+public import CatLib.FusionCategory.Pointed.Marked.Multiplication
 
 /-! # Third Cohomology and Fusion Categories
 
@@ -244,3 +245,24 @@ open CatLib
 #check PointedBraidedFusion.self_character
 #check PointedBraidedFusion.repBase
 #check PointedBraidedFusion.rep_exact
+
+-- The marked product from free induction on the Deligne product.
+#check PointedBraiding.raw_map
+#check PointedBraiding.recognize
+#check PointedBraiding.orthogonal_metric
+#check Witt.Product.pairValue
+#check PointedBraidedFusion.subgroup_embedding
+#check PointedBraidedFusion.centralizes_images
+#check PointedBraidedFusion.Base.pair_labels
+#check PointedBraidedFusion.Base.exists_anti
+#check PointedBraidedFusion.Base.marked_contraction
+#check PointedBraidedFusion.Base.fiber_embedding
+#check PointedBraidedFusion.Base.first_pair
+#check PointedBraidedFusion.Base.free_marks
+#check PointedBraidedFusion.Base.Represents
+#check PointedBraidedFusion.Base.represents_of_labels
+#check PointedBraidedFusion.Base.Induces
+#check PointedBraidedFusion.Base.condensation
+#check PointedBraidedFusion.function_dimension
+#check PointedBraidedFusion.rep_condensation
+#check PointedBraidedFusion.rep_product
