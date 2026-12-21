@@ -14,6 +14,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.HopfEquivalenc
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.Representation
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.Representation
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.Comonoidal
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Cotensor.Associativity
 
 /-! # Hopf monads on monoidal categories
 
@@ -215,3 +216,23 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check Bimonad.LaxCentralCoalgebra.scalar_comonoidal
 #check Bimonad.LaxCentralCoalgebra.comonad_iff
 #check Bimonad.Induced.comonoidal
+
+-- Section 6.1, cotensorability and the obstruction to Theorem 6.4 in v4.
+#check Bimonad.LaxCentralCoalgebra.Cotensorable
+#check Bimonad.LaxCentralCoalgebra.bicomodule
+#check Bimonad.LaxCentralCoalgebra.create
+#check Bimonad.LaxCentralCoalgebra.product
+#check Bimonad.Primitive.commutative
+#check Bimonad.Primitive.cotensorable
+#check Bimonad.Primitive.comodule
+#check Bimonad.Primitive.balanced_iff
+#check Bimonad.Primitive.kernelIso
+#check Bimonad.Primitive.trivial_kernel
+#check Bimonad.Primitive.npIso
+#check Bimonad.Primitive.leftIso
+#check Bimonad.Primitive.rightIso
+#check Bimonad.Primitive.sizes
+#check Bimonad.Primitive.no_associator
+#check Bimonad.Primitive.products
+#check Bimonad.Primitive.concrete_sizes
+#check Bimonad.Primitive.counterexample

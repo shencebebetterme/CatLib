@@ -46,6 +46,17 @@ For a left regular augmentation, u identifies the free T-algebra on X with T(�
 
 [Theorem 6.6 and Corollary 6.7](../../CatLib/CategoryTheory/Monoidal/Bimonad/Induced/Representation.lean) use H = F(𝟙). Left pre-Hopfness alone gives the comonad isomorphism FU ≅ H ⊗ −. The proof checks its two comonoidal equations, the crossing equation on every FY, cocommutativity and all the lax central coalgebra axioms. With both pre-Hopf hypotheses, `Induced.inCenter` gives a commutative comonoid object in the Drinfeld center.
 
+## Cotensor products and the hypothesis of Theorem 6.4
+
+The assertion of associativity on [arXiv v4, p. 33](https://arxiv.org/pdf/1003.1920v4#page=33) is false with the definition of cotensorability on that page. It requires preservation of the defining equalizers by H ⊗ −. An associator would also have to compare iterated products involving other tensor factors.
+
+* [The pair and the universal property](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/Pair.lean) use the coalgebras for the tensor comonad. The pair is coreflexive. [The binary construction](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/Create.lean) lifts the coaction through the preserved equalizer, using monicity of the twice-tensored inclusion to prove coassociativity.
+* Take [H free over ℤ on g and x](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/Primitive.lean) with g group-like and Δx = g ⊗ x + x ⊗ g. The usual symmetry gives the crossing. H is flat, so H ⊗ − preserves all finite limits. [A square-zero endomorphism D](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/SquareZero.lean) gives the coaction m ↦ g ⊗ m + x ⊗ Dm.
+* Put M = ℤ² with D(a,b) = (2b,0). Give N = ℤ and P = ℤ/2 the zero differential. [M □ N](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/Kernel.lean) is the first coordinate copy of ℤ with zero differential. [N □ P](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/Torsion.lean) is ℤ/2, and tensoring D with ℤ/2 gives zero.
+* [`Primitive.concrete_sizes` and `Primitive.counterexample`](../../CatLib/CategoryTheory/Monoidal/Bimonad/Cotensor/Associativity.lean) construct all binary products and show that (M □ N) □ P has two elements while M □ (N □ P) has four. The cardinalities hold for **every** choice of the four equalizers with the specified coactions. Even a noncanonical associator is impossible.
+
+This obstructs the construction of the monoidal source of Theorem 6.4 under its stated hypotheses. Lemma 6.3 assumes preservation of coreflexive equalizers by tensoring on both sides with arbitrary objects. The example does not satisfy that stronger assumption.
+
 ## Pre-Hopf modules
 
 [Theorem 6.11 and Remark 6.12](../../CatLib/CategoryTheory/Monoidal/Bimonad/PreHopf.lean) are proved for right Hopf modules. The free functor is an equivalence exactly when T reflects isomorphisms and admits and preserves the coinvariant equalizers. In the reverse construction an isomorphism from a free module gives the equalizer. Its preservation follows from the split descent map. Maschke’s criterion also holds under the right pre-Hopf hypothesis.
