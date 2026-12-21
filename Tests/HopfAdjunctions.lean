@@ -28,6 +28,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Regular
 import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Coordinates
 import CatLib.TensorCategory.HopfAlgebroid.Finite
 import CatLib.TensorCategory.HopfAlgebroid.Modules
+import CatLib.TensorCategory.HopfAlgebroid.Reconstruction
 
 /-! # Hopf monads on monoidal categories
 
@@ -467,3 +468,33 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms HopfAlgebroid.Presentation.coord_map
 #print axioms HopfAlgebroid.HasHopfMonad
 #print axioms HopfAlgebroid.modules
+
+-- Theorem 7.6. The Takeuchi identities and tensor equivalence.
+#print axioms FiniteEilenbergWatts.pair_map
+#print axioms FiniteEilenbergWatts.left_pair
+#print axioms FiniteEilenbergWatts.right_pair
+#print axioms FiniteEilenbergWatts.assoc_pair
+#print axioms FiniteEilenbergWatts.pair_span
+#print axioms FiniteEilenbergWatts.pair_sum
+#print axioms HopfAlgebroid.Presentation.pure_map
+#print axioms HopfAlgebroid.Presentation.pure_left
+#print axioms HopfAlgebroid.Presentation.pure_right
+#print axioms HopfAlgebroid.Presentation.pure_assoc
+#print axioms HopfAlgebroid.Presentation.tensor_element
+#print axioms HopfAlgebroid.Presentation.regularCoalgebra
+#print axioms HopfAlgebroid.Presentation.coalgebra
+#print axioms HopfAlgebroid.Presentation.tensorCoord_pure
+#print axioms HopfAlgebroid.Presentation.delta_apply
+#print axioms HopfAlgebroid.Presentation.eps_apply
+#print axioms HopfAlgebroid.Presentation.delta_action
+#print axioms HopfAlgebroid.Presentation.eps_source
+#print axioms HopfAlgebroid.Presentation.eps_target
+#print axioms HopfAlgebroid.Presentation.balance
+#print axioms HopfAlgebroid.Presentation.delta_takeuchi
+#print axioms HopfAlgebroid.Presentation.expansion
+#print axioms HopfAlgebroid.Presentation.shift_simple
+#print axioms HopfAlgebroid.Presentation.delta_mul
+#print axioms HopfAlgebroid.Presentation.module_tensor
+#print axioms HopfAlgebroid.Presentation.module_unit
+#print axioms HopfAlgebroid.Presentation.laws
+#print axioms HopfAlgebroid.reconstruction

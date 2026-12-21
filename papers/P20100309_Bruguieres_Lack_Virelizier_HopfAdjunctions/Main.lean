@@ -28,6 +28,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Regular
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Coordinates
 public import CatLib.TensorCategory.HopfAlgebroid.Finite
 public import CatLib.TensorCategory.HopfAlgebroid.Modules
+public import CatLib.TensorCategory.HopfAlgebroid.Reconstruction
 
 /-! # Hopf monads on monoidal categories
 
@@ -467,3 +468,33 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check HopfAlgebroid.Presentation.coord_map
 #check HopfAlgebroid.HasHopfMonad
 #check HopfAlgebroid.modules
+
+-- Theorem 7.6. The Takeuchi identities and tensor equivalence.
+#check FiniteEilenbergWatts.pair_map
+#check FiniteEilenbergWatts.left_pair
+#check FiniteEilenbergWatts.right_pair
+#check FiniteEilenbergWatts.assoc_pair
+#check FiniteEilenbergWatts.pair_span
+#check FiniteEilenbergWatts.pair_sum
+#check HopfAlgebroid.Presentation.pure_map
+#check HopfAlgebroid.Presentation.pure_left
+#check HopfAlgebroid.Presentation.pure_right
+#check HopfAlgebroid.Presentation.pure_assoc
+#check HopfAlgebroid.Presentation.tensor_element
+#check HopfAlgebroid.Presentation.regularCoalgebra
+#check HopfAlgebroid.Presentation.coalgebra
+#check HopfAlgebroid.Presentation.tensorCoord_pure
+#check HopfAlgebroid.Presentation.delta_apply
+#check HopfAlgebroid.Presentation.eps_apply
+#check HopfAlgebroid.Presentation.delta_action
+#check HopfAlgebroid.Presentation.eps_source
+#check HopfAlgebroid.Presentation.eps_target
+#check HopfAlgebroid.Presentation.balance
+#check HopfAlgebroid.Presentation.delta_takeuchi
+#check HopfAlgebroid.Presentation.expansion
+#check HopfAlgebroid.Presentation.shift_simple
+#check HopfAlgebroid.Presentation.delta_mul
+#check HopfAlgebroid.Presentation.module_tensor
+#check HopfAlgebroid.Presentation.module_unit
+#check HopfAlgebroid.Presentation.laws
+#check HopfAlgebroid.reconstruction
