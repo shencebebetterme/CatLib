@@ -9,7 +9,7 @@ An object has trivial character kernel when the Frobenius–Perron character is 
 * [Based rings](../../CatLib/FusionRing/BrauerCriterion.lean). The proof isolates the weight of the dimension character in the coefficient formula by subtracting successive moments. Each basis element occurs in a power of degree strictly less than the number of distinct character values on the generator.
 * [Fusion categories](../../CatLib/FusionCategory/Grading/BrauerCriterion.lean). Every simple object embeds in a tensor power of degree below the rank. This implies generation as a tensor subcategory. The input object may be reducible.
 
-Theorem 3.9 in v1 says “any other object”. Its proof tests simple constituents. For example, an invertible generator of a pointed cyclic category has simple powers, so two copies of the unit cannot embed in any one power. For arbitrary objects, `embeds_sum` gives a monomorphism into a finite direct sum of bounded powers, with repetitions allowed.
+Theorem 3.9 in v1 says “any other object”. Its proof tests simple constituents. The [checked counterexample](../../CatLib/Models/FiniteVectorSpaces/Brauer.lean) uses finite-dimensional vector spaces. The Grothendieck ring is commutative and the tensor unit has trivial character kernel. Every power of it is simple, so two copies of the unit cannot embed together in any one power. For arbitrary objects, `embeds_sum` gives a monomorphism into a finite direct sum of bounded powers, with repetitions allowed.
 
 ## Proposition 3.14 and Section 4
 

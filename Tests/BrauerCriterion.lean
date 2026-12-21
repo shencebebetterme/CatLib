@@ -8,6 +8,7 @@ import CatLib.FusionCategory.Grading.CharacterCenter
 import CatLib.FusionRing.Grading.CenterKernel
 import CatLib.FusionCategory.Grading.ModularGenerator
 import CatLib.Models.Fibonacci.AdjointKernel
+import CatLib.Models.FiniteVectorSpaces.Brauer
 
 /-! # Burnside–Brauer for a braided fusion category -/
 
@@ -99,3 +100,7 @@ example {X : C} [Simple X] (h : IsTensorGenerator X) :
 #print axioms Fibonacci.other_root
 #print axioms Fibonacci.non_pseudo_unitary
 #print axioms Fibonacci.adjoint_counterexample
+
+-- Theorem 3.9, failure for a reducible target.
+#print axioms CatLib.no_mono_double_simple
+#print axioms CatLib.FiniteVectorSpaces.brauer_counterexample

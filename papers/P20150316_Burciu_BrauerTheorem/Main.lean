@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Grading.CharacterCenter
 public import CatLib.FusionRing.Grading.CenterKernel
 public import CatLib.FusionCategory.Grading.ModularGenerator
 public import CatLib.Models.Fibonacci.AdjointKernel
+public import CatLib.Models.FiniteVectorSpaces.Brauer
 
 /-! # On an analogue of a Brauer theorem for fusion categories
 
@@ -91,3 +92,7 @@ open CatLib
 #check Fibonacci.other_root
 #check Fibonacci.non_pseudo_unitary
 #check Fibonacci.adjoint_counterexample
+
+-- Theorem 3.9, failure for a reducible target.
+#check CatLib.no_mono_double_simple
+#check CatLib.FiniteVectorSpaces.brauer_counterexample
