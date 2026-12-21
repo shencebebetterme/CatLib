@@ -11,6 +11,7 @@ import CatLib.HopfAlgebra.Indicators.Comparison
 import CatLib.HopfAlgebra.Sweedler.CartanCounterexample
 import CatLib.FusionCategory.Integrals.CartanRank
 import CatLib.HopfAlgebra.Indicators.Gauge
+import CatLib.HopfAlgebra.Indicators.CosemisimpleUnimodular
 
 /-! # Integrals for finite tensor categories
 
@@ -145,3 +146,17 @@ open CatLib FusionCenter Integrals
 #print axioms HopfIndicator.power_map
 #print axioms HopfIndicator.traceIndicator_equiv
 #print axioms HopfIndicator.gauge
+
+-- Theorem 4.14 and Corollary 4.15.
+#print axioms UnitLifting
+#print axioms unitLifting_iff
+#print axioms CU
+#print axioms cu_iff
+#print axioms cu_test
+#print axioms HopfIndicator.cosemisimple_test
+#print axioms HopfIndicator.unimodular_iff
+#print axioms HopfIndicator.coord_unit
+#print axioms HopfIndicator.cu_scalar
+#print axioms HopfIndicator.cu_rep
+#print axioms HopfIndicator.cu_lifting
+#print axioms HopfIndicator.cu_gauge
