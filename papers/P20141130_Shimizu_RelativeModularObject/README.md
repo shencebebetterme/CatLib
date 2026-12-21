@@ -40,7 +40,11 @@ For Theorem 5.2 the input to [braided_formula](../../CatLib/TensorCategory/Relat
 
 [BraidedAntipode](../../CatLib/TensorCategory/RelativeModular/BraidedAntipode.lean) applies the other fusion operator to the regular module and proves the antipode monic, hence invertible by finite length. [LeftIntegral](../../CatLib/TensorCategory/RelativeModular/LeftIntegral.lean) transports the right integral by the inverse antipode. Its character is χ ∘ S. [LeftFormula](../../CatLib/TensorCategory/RelativeModular/LeftFormula.lean) proves Corollary 5.3 and the remaining equivalence in Corollary 5.4. Left modules are right modules in the tensor reverse, with tensor order reversed as permitted by Corollary 3.15.
 
-The bosonization and restriction criteria in §§5–6 remain open.
+[Bosonization](../../CatLib/TensorCategory/RelativeModular/Bosonization.lean) takes a Hopf algebra B in the Drinfeld center and uses its half-braiding to form the category of left B-modules in the base. [BosonIntegral](../../CatLib/TensorCategory/RelativeModular/BosonIntegral.lean) identifies its object of left integrals with the underlying object of the central integral. The underlying inclusion is monic and invariant, so factors through the universal integral. The comparison is a monomorphism between invertible objects and hence an isomorphism by finite length.
+
+Consequently [Theorem 6.1 and Corollary 6.2](../../CatLib/TensorCategory/RelativeModular/BosonFormula.lean) hold without assuming the extra adjoint of the forgetful functor U. The formula uses U(I)ᘁ ⊗ α with U(χ ∘ S) acting from the left. Unimodularity is equivalent to U(I) ≅ α and the left modular function being the counit.
+
+The restriction criteria in Theorem 5.5 and Corollary 6.3 remain open.
 
 ## The Hopf extension theorem
 

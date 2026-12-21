@@ -17,6 +17,7 @@ public import CatLib.TensorCategory.RelativeModular.ModularFunction
 public import CatLib.TensorCategory.RelativeModular.ModuleFormula
 public import CatLib.TensorCategory.RelativeModular.UnimodularModules
 public import CatLib.TensorCategory.RelativeModular.LeftFormula
+public import CatLib.TensorCategory.RelativeModular.BosonFormula
 
 /-! # The relative modular object and Frobenius extensions of finite Hopf algebras
 
@@ -193,3 +194,13 @@ open CatLib
 #check CentralHopf.left_character
 #check CentralHopf.left_formula
 #check CentralHopf.left_unimodular
+
+-- Theorem 6.1 and Corollary 6.2 without an adjoint hypothesis on the center.
+#check CentralHopf.Bosonization.data
+#check IsTensorInvertible.iso_of_mono
+#check CentralHopf.Data.ofMono
+#check CentralHopf.Bosonization.underlying
+#check CentralHopf.Bosonization.underlying_character
+#check CentralHopf.Bosonization.formula_of_left
+#check CentralHopf.Bosonization.unimodular_of_left
+#check CentralHopf.Bosonization.formula
