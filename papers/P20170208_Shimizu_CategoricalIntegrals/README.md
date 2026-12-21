@@ -32,3 +32,9 @@ The construction uses CatLib's chosen duals. Corollary 6.4 on gauge invariance r
 * `Sweedler.cartan_gap` proves both claims for every normalization and family of projective covers. `Sweedler.cartan_counterexample` supplies the adjunction, distinguished object, normalization and covers. Theorem 5.7 remains valid.
 
 The proof in v1 identifies two operators on a Frobenius algebra. [Lorenz and FitzGerald Tokoly, §2.4.1](https://arxiv.org/pdf/1008.4056#page=7) distinguish the Higman trace, whose rank computes Cartan rank, from the central Casimir operator. The comparison involves the Nakayama automorphism. A symmetric Frobenius form removes this difference. This observation concerns the proof in v1 and makes no claim about the journal version.
+
+## A sufficient correction to Theorem 5.8
+
+[ProjectiveTrace.SymmetricForm](../../CatLib/CategoryTheory/Abelian/ProjectiveTrace.lean) asks for cyclic traces on the projective covers Pᵢ making composition a perfect pairing between Hom(X,Pᵢ) and Hom(Pᵢ,X) for every X. Under this additional hypothesis [cartan_rank_of_symmetric](../../CatLib/FusionCategory/Integrals/CartanRank.lean) proves the equality over any algebraically closed field, with rank taken in that field.
+
+The pairing produces a natural coevaluation into Hom(Pᵢ,−) ⊗ Pᵢ. [Evaluating after coevaluation](../../CatLib/CategoryTheory/Abelian/ProbeEvaluation.lean) and taking the traces on the covers gives row i of the paper's Cartan matrix. Arbitrary maps into that same functor give scalar multiples of this row by [indecomposability and cyclicity](../../CatLib/CategoryTheory/Abelian/CartanTrace.lean). A [projective presentation of the identity](../../CatLib/CategoryTheory/Abelian/ProbeCover.lean) proves these maps span the projective center and that the traces detect its elements. Theorem 5.7 then identifies the integrated center with the row space.

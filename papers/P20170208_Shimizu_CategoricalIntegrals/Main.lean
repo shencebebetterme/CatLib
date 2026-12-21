@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Integrals.ModularLaws
 public import CatLib.FusionCategory.Integrals.ProjectiveCenter
 public import CatLib.HopfAlgebra.Indicators.Comparison
 public import CatLib.HopfAlgebra.Sweedler.CartanCounterexample
+public import CatLib.FusionCategory.Integrals.CartanRank
 
 /-! # Integrals for finite tensor categories
 
@@ -116,3 +117,20 @@ open CatLib FusionCenter Integrals
 #check Sweedler.nonsemisimple
 #check Sweedler.cartan_gap
 #check Sweedler.cartan_counterexample
+
+-- Theorem 5.8 under a symmetric trace hypothesis.
+#check ProjectiveTrace.sourceTrace
+#check ProjectiveTrace.targetTrace
+#check ProjectiveTrace.scalar
+#check ProjectiveTrace.SymmetricForm
+#check ProjectiveTrace.coevaluate
+#check ProjectiveTrace.component
+#check ProjectiveTrace.test_probe
+#check ProjectiveTrace.measure_coevaluate
+#check ProjectiveTrace.measure_probe
+#check ProjectiveTrace.presentation_epi
+#check ProjectiveTrace.split_factor
+#check ProjectiveTrace.measure_detects
+#check cartanCoordinates_injective
+#check cartanCoordinates_range
+#check cartan_rank_of_symmetric
