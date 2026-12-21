@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Braid.Dichotomy
 public import CatLib.FusionCategory.Grading.TambaraYamagamiFermion
 public import CatLib.FusionCategory.Dimension.RegularHom
+public import CatLib.Modular.PositiveInvertible
 
 /-! # The common stabilizer gives a transparent boson -/
 

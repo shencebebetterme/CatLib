@@ -45,6 +45,7 @@ open CatLib CatLib.ClosedSimpleClasses
 #check Tannakian.self_one
 #check FermionComplement.project
 #check FermionComplement.weaklyAnisotropic
+#check IsingSplittingOver
 #check IsingSplitting
 #check WeaklyAnisotropic.ising
 #check WeaklyAnisotropic.classification

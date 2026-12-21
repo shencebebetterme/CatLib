@@ -45,6 +45,7 @@ open CatLib CatLib.ClosedSimpleClasses
 #print axioms Tannakian.self_one
 #print axioms FermionComplement.project
 #print axioms FermionComplement.weaklyAnisotropic
+#print axioms IsingSplittingOver
 #print axioms IsingSplitting
 #print axioms WeaklyAnisotropic.ising
 #print axioms WeaklyAnisotropic.classification

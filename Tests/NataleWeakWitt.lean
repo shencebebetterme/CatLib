@@ -41,6 +41,16 @@ open CatLib
 #print axioms Witt.isingSubgroup
 #print axioms Witt.integral_mem_pointed
 #print axioms Witt.pointed_or_single_ising
+
+open Witt in
+example {K : Type} [Field K] [IsAlgClosed K] [CharZero K] (Z : Model K)
+    (w : IsWeaklyGroupTheoreticalFusion K Z.C) :
+    (∃ B : Model K, IsPointedTensorCategory (C := B.C) ∧ classOf Z = classOf B) ∨
+    (∃ B I : Model K, IsPointedTensorCategory (C := B.C) ∧
+      fusionGlobalFPDim (C := I.C) K = 4 ∧ ¬ IsPointedTensorCategory (C := I.C) ∧
+      classOf Z = classOf B + classOf I) :=
+  pointed_or_single_ising w
+
 #print axioms Witt.weak_mem_pointed_ising
 
 -- §7. Single-prime simple dimensions and a square-free cofactor.

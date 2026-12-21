@@ -4,7 +4,7 @@ Sonia Natale · [arXiv:1301.6078v1](https://arxiv.org/abs/1301.6078v1) · [Lean 
 
 ## Witt classes
 
-[Theorem 5.3 and Lemma 6.1](../../CatLib/FusionCategory/Witt/WeakReduction.lean) use the [core theorem](../P20170411_Natale_Core/README.md) and track weak group-theoreticity and integrality through condensation. [Theorem 6.2](../../CatLib/FusionCategory/Witt/WeakGeneration.lean) gives a representative of the Witt class over ℂ consisting of a pointed category and at most one Ising factor. In the integral case the class belongs to the pointed subgroup over any algebraically closed field of characteristic zero. The reader does not develop the affine Lie algebra application or the auxiliary center realization of §6.
+[Theorem 5.3 and Lemma 6.1](../../CatLib/FusionCategory/Witt/WeakReduction.lean) use the [core theorem](../P20170411_Natale_Core/README.md) and track weak group-theoreticity and integrality through condensation. [Theorem 6.2](../../CatLib/FusionCategory/Witt/WeakGeneration.lean) gives a representative of the Witt class over any algebraically closed field of characteristic zero consisting of a pointed category and at most one Ising factor. This splitting uses small fields and Hom spaces with objects in Type 1. In the integral case the class belongs to the pointed subgroup, with the field and Hom spaces in any common universe. The reader does not develop the affine Lie algebra application or the auxiliary center realization of §6.
 
 ## Solvability
 

@@ -19,9 +19,10 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts fusionCategory subBraided
 open FusionCenter PointedBraiding
-variable {C : Type 1} [CategoryTheory.Category.{0} C] [BraidedFusionCategory ℂ C]
+variable {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
+  {C : Type 1} [CategoryTheory.Category.{0} C] [BraidedFusionCategory k C]
   [Fintype (SimpleClass C)]
-local notation "Inv" => invertibles ℂ C
+local notation "Inv" => invertibles k C
 set_option maxHeartbeats 850000
 set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
@@ -31,28 +32,32 @@ attribute [local instance] fusionProductCategory productBraiding
 /-- The nonpointed alternative in Natale's core theorem. The pointed
 factor is weakly anisotropic. The Ising factor is specified intrinsically
 by nonpointedness and Frobenius–Perron dimension four. -/
-def IsingSplitting (C : Type 1) [CategoryTheory.Category.{0} C] [BraidedFusionCategory ℂ C]
+def IsingSplittingOver (k : Type) [Field k] [IsAlgClosed k] [CharZero k]
+    (C : Type 1) [CategoryTheory.Category.{0} C] [BraidedFusionCategory k C]
     [Fintype (SimpleClass C)] : Prop :=
-  ∃ S : ClosedSimpleClasses ℂ C, IsPointedTensorCategory (C := S.Category) ∧
-    WeaklyAnisotropic ℂ S.Category ∧ IsMugerNondegenerate S.Category ∧
+  ∃ S : ClosedSimpleClasses k C, IsPointedTensorCategory (C := S.Category) ∧
+    WeaklyAnisotropic k S.Category ∧ IsMugerNondegenerate S.Category ∧
     IsMugerNondegenerate S.centralizer.Category ∧ S.centralizer.fpDim = 4 ∧
     ¬ IsPointedTensorCategory (C := S.centralizer.Category) ∧
-    Nonempty (LinearBraidedEquivalence ℂ (FusionProduct ℂ S.Category S.centralizer.Category) C)
+    Nonempty (LinearBraidedEquivalence k (FusionProduct k S.Category S.centralizer.Category) C)
 
-theorem WeaklyAnisotropic.ising (w : WeaklyAnisotropic ℂ C)
-    (weak : IsWeaklyGroupTheoreticalFusion ℂ C) (np : ¬ IsPointedTensorCategory (C := C)) :
-    IsingSplitting C := by
+abbrev IsingSplitting (C : Type 1) [CategoryTheory.Category.{0} C] [BraidedFusionCategory ℂ C]
+    [Fintype (SimpleClass C)] : Prop := IsingSplittingOver ℂ C
+
+theorem WeaklyAnisotropic.ising (w : WeaklyAnisotropic k C)
+    (weak : IsWeaklyGroupTheoreticalFusion k C) (np : ¬ IsPointedTensorCategory (C := C)) :
+    IsingSplittingOver k C := by
   have ty := w.generalized weak np
   obtain ⟨S,pt,ns,nc,d,p,f,hf,tr,j,pair⟩ :=
-    ty.exists_fermion_complement (w.nondegenerate weak np)
+    ty.exists_fermion_complement_over k (w.nondegenerate weak np)
   have h : FermionComplement S f := ⟨S.pointed_iff_le_invertibles.mp pt,hf,tr,j,pair⟩
-  exact ⟨S,pt,h.weaklyAnisotropic ns (ty.weaklyIntegral ℂ) w,ns,nc,d,p,
+  exact ⟨S,pt,h.weaklyAnisotropic ns (ty.weaklyIntegral k) w,ns,nc,d,p,
     ⟨S.mugerBraidedEquivalence ns⟩⟩
 
 /-- Natale, Theorem 4.2. -/
-theorem WeaklyAnisotropic.classification (w : WeaklyAnisotropic ℂ C)
-    (weak : IsWeaklyGroupTheoreticalFusion ℂ C) :
-    IsPointedTensorCategory (C := C) ∨ IsingSplitting C :=
+theorem WeaklyAnisotropic.classification (w : WeaklyAnisotropic k C)
+    (weak : IsWeaklyGroupTheoreticalFusion k C) :
+    IsPointedTensorCategory (C := C) ∨ IsingSplittingOver k C :=
   or_iff_not_imp_left.mpr (w.ising weak)
 
 end CatLib.ClosedSimpleClasses

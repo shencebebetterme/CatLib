@@ -60,16 +60,16 @@ theorem integral_mem_pointed (w : IsWeaklyGroupTheoreticalFusion k X.C)
   rw [e]
   exact pointed_mem (X := B) p
 
-section Complex
-variable {Z : Model ℂ}
+section SmallField
+variable {K : Type} [Field K] [IsAlgClosed K] [CharZero K] {Z : Model K}
 
 /-- Natale, Theorem 5.3 with the weaker assumption of weak group-theoreticality.
 The decomposition alternative needs at most one Ising factor. -/
-theorem tannakian_or_split (w : IsWeaklyGroupTheoreticalFusion ℂ Z.C) :
-    letI := SimpleClass.fintype ℂ Z.C
-    HasNontrivialTannakianSubcategory ℂ Z.C ∨ IsPointedTensorCategory (C := Z.C) ∨
-      IsingSplitting Z.C := by
-  let := SimpleClass.fintype ℂ Z.C
+theorem tannakian_or_split (w : IsWeaklyGroupTheoreticalFusion K Z.C) :
+    letI := SimpleClass.fintype K Z.C
+    HasNontrivialTannakianSubcategory K Z.C ∨ IsPointedTensorCategory (C := Z.C) ∨
+      IsingSplittingOver K Z.C := by
+  let := SimpleClass.fintype K Z.C
   refine or_iff_not_imp_left.mpr fun h => WeaklyAnisotropic.classification ?_ w
   intro T _ t
   by_contra ne
@@ -77,32 +77,32 @@ theorem tannakian_or_split (w : IsWeaklyGroupTheoreticalFusion ℂ Z.C) :
   rw [bottom_eq_trivial,fpDim_trivial] at lt
   exact h (t.nontrivial lt)
 
-theorem pointed_or_single_ising (w : IsWeaklyGroupTheoreticalFusion ℂ Z.C) :
-    (∃ B : Model ℂ, IsPointedTensorCategory (C := B.C) ∧ classOf Z = classOf B) ∨
-    (∃ B I : Model ℂ, IsPointedTensorCategory (C := B.C) ∧
-      fusionGlobalFPDim (C := I.C) ℂ = 4 ∧ ¬ IsPointedTensorCategory (C := I.C) ∧
+theorem pointed_or_single_ising (w : IsWeaklyGroupTheoreticalFusion K Z.C) :
+    (∃ B : Model K, IsPointedTensorCategory (C := B.C) ∧ classOf Z = classOf B) ∨
+    (∃ B I : Model K, IsPointedTensorCategory (C := B.C) ∧
+      fusionGlobalFPDim (C := I.C) K = 4 ∧ ¬ IsPointedTensorCategory (C := I.C) ∧
       classOf Z = classOf B + classOf I) := by
   obtain ⟨D,r,a,v,e⟩ := weak_representative (X := Z) w
-  let := SimpleClass.fintype ℂ D.C
+  let := SimpleClass.fintype K D.C
   have h := weaklyAnisotropic_of_anisotropic (X := D) a
   rcases h.classification v with p | ⟨S,p,_,ns,nc,d,np,⟨l⟩⟩
   · exact Or.inl ⟨D,p,e⟩
-  let B := ofCategory ℂ S.Category ns
-  let I := ofCategory ℂ S.centralizer.Category nc
+  let B := ofCategory K S.Category ns
+  let I := ofCategory K S.centralizer.Category nc
   exact Or.inr ⟨B,I,p,d,np,e.trans ((of_equivalence (X := B.tensor I) (Y := D) l).symm.trans
     (tensor_class B I))⟩
 
 /-- Natale, Theorem 6.2. -/
-theorem weak_mem_pointed_ising (w : IsWeaklyGroupTheoreticalFusion ℂ Z.C) :
-    classOf Z ∈ pointedSubgroup ℂ ⊔ isingSubgroup ℂ := by
+theorem weak_mem_pointed_ising (w : IsWeaklyGroupTheoreticalFusion K Z.C) :
+    classOf Z ∈ pointedSubgroup K ⊔ isingSubgroup K := by
   rcases pointed_or_single_ising (Z := Z) w with ⟨B,p,e⟩ | ⟨B,I,p,d,np,e⟩
   · rw [e]
-    exact (le_sup_left : pointedSubgroup ℂ ≤ pointedSubgroup ℂ ⊔ isingSubgroup ℂ)
+    exact (le_sup_left : pointedSubgroup K ≤ pointedSubgroup K ⊔ isingSubgroup K)
       (pointed_mem (X := B) p)
   · rw [e]
     exact AddSubgroup.mem_sup.mpr ⟨_,pointed_mem (X := B) p,_,
       AddSubgroup.subset_closure ⟨I,d,np,rfl⟩,rfl⟩
 
-end Complex
+end SmallField
 
 end CatLib.Witt
