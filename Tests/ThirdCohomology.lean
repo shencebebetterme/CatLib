@@ -7,6 +7,8 @@ import CatLib.Models.GradedVec.Twist.FreeLineQuotient
 import CatLib.Models.GradedVec.Twist.ExtensionSequence
 import CatLib.GroupTheory.SelfDualCriterion
 import papers.P20170407_Davydov_Simmons_ThirdCohomology.Formula24
+import CatLib.GroupTheory.LagrangianExtension.Additive
+import CatLib.GroupTheory.LagrangianExtension.Counterexample
 
 /-! # Soft cohomology and Lagrangian extensions -/
 
@@ -138,3 +140,16 @@ open CatLib
 #print axioms AbelianThreeCocycle.induced_labels
 #print axioms AbelianThreeCocycle.rightModules_formula
 #print axioms AbelianThreeCocycle.rightModules_negative_formula
+
+-- Example B.1.3, additivity.
+#print axioms SwapCohomology.H
+#print axioms SwapCohomology.induced_comp
+#print axioms SwapCohomology.induced_add
+
+-- Example B.1.3, cyclic values and failure of naturality.
+#print axioms SwapCohomology.cyclic
+#print axioms SwapCohomology.diagonal_counterexample
+#print axioms SwapCohomology.inclusion_zero
+#print axioms SwapCohomology.reduction_zero
+#print axioms SwapCohomology.no_natural_torsion
+#print axioms SwapCohomology.no_natural_modTwo

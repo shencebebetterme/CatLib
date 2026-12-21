@@ -26,6 +26,16 @@ Write D for the character group of B. With B as the marked quotient, [SelfDualCr
 * Lemma 3.4.4. [SplitExtension](../../CatLib/Models/GradedVec/Twist/SplitExtension.lean) and [ExtensionSequence](../../CatLib/Models/GradedVec/Twist/ExtensionSequence.lean) identify the kernel with quadratic forms on B modulo diagonals of bicharacters. An ordinary splitting pulls the descended braiding back to B. Conversely a braiding gives a multiplicative section into the central lines.
 * Theorem 3.4.7. The checked exact sequence uses this presentation of the kernel and the character group of B[2] for the cokernel. For an element x of order dividing two, square a lift and evaluate the resulting character at x. [ExtensionObstruction](../../CatLib/GroupTheory/ExtensionObstruction.lean) checks independence of the chosen section. [ExtensionRefinement](../../CatLib/GroupTheory/ExtensionRefinement.lean) constructs a metric refinement when this character is trivial. [ObstructionSurjective](../../CatLib/GroupTheory/ObstructionSurjective.lean) lifts each character of B[2] through a cyclic image. These are pointwise statements for finite abelian groups. The comparison of polynomial functors, including the auxiliary Tate cohomology description of the cokernel, is outside this proof.
 
+### Swap cohomology and naturality
+
+[Swap](../../CatLib/GroupTheory/LagrangianExtension/Swap.lean) defines $H(D)$ as skew tensors modulo $t-\tau t$, the degree-one Tate group for transposition. [Additive](../../CatLib/GroupTheory/LagrangianExtension/Additive.lean) proves additivity on maps. For $D=\mathbb Z/n$, [Cyclic](../../CatLib/GroupTheory/LagrangianExtension/Cyclic.lean) identifies it with $D[2]$ by multiplying residues.
+
+[Example B.1.3 in v2](https://arxiv.org/pdf/1704.02401v2#page=28) claims the map $x\mapsto x\otimes x$ gives a functorial isomorphism. [Counterexample](../../CatLib/GroupTheory/LagrangianExtension/Counterexample.lean) checks three obstructions.
+
+* In $\mathbb Z/4$ the nonzero element $2$ has $2\otimes 2=0$.
+* The inclusion $\mathbb Z/2\to\mathbb Z/4$ induces zero on $H$ and a nonzero map on two-torsion. No natural isomorphism with two-torsion exists.
+* Reduction $\mathbb Z/4\to\mathbb Z/2$ induces zero on $H$ and a nonzero map on $D/2D$. No natural isomorphism with the quotient by doubles exists either.
+
 ## The pentagon test for Appendix A
 
 [Formula24.lean](Formula24.lean) checks a **counterexample to (24) as printed** in [arXiv v2, p. 26](https://arxiv.org/pdf/1704.02401v2#page=26). It concerns the formula for arbitrary section and basis choices. The classification and both of the group sequences above use independent proofs.
