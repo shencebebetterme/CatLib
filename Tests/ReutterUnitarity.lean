@@ -8,6 +8,7 @@ module
 import CatLib.FusionCategory.Unitarity.Equivalences
 import CatLib.FusionCategory.Unitarity.ModuleEquivalences
 import CatLib.FusionCategory.Unitarity.Polar.Semisimple
+import CatLib.FusionCategory.Unitarity.Braiding.Inverse
 
 /-! # Uniqueness of unitary structure for unitarizable fusion categories
 
@@ -102,3 +103,11 @@ open CatLib CatLib.Unitary
 #print axioms dagger_model_unique
 #print axioms semisimple_polar
 #print axioms semisimple_equivalence
+
+-- Automatic unitarity for Corollary 6. Galindo, Theorem 3.2.
+#print axioms order_bound
+#print axioms Crossing.maximum
+#print axioms Crossing.tensor_bend
+#print axioms Crossing.contraction
+#print axioms Crossing.simple_unitary
+#print axioms automatic_braiding

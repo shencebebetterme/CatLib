@@ -21,6 +21,10 @@ The [square-root argument](../../CatLib/CategoryTheory/Dagger/Polar/Intertwining
 
 The [unitary part](../../CatLib/FusionCategory/Unitarity/Polar/Tensorator.lean) satisfies all monoidal coherence laws by fullness. The [comparison of two structures on an equivalence](../../CatLib/CategoryTheory/Monoidal/StructureQuotient.lean) then yields the positive autoequivalence. Both orientations of its binary comparison are positive. The original functor is monoidally isomorphic to the composite. Without finiteness this leaves a positive factor, as in Remark 2.5.
 
+## Automatic unitarity of braidings
+
+The input to Corollary 6 is a unitary fusion category equipped with any braiding. The [proof of Galindo’s Theorem 3.2](../../CatLib/FusionCategory/Unitarity/Braiding/Inverse.lean) uses a direct estimate. For a half-braiding on a simple object, the squared norm [attains its maximum](../../CatLib/FusionCategory/Unitarity/Braiding/Maximum.lean) on a simple argument. Closing the last strand of the hexagon with a cup and its adjoint bounds the squared length of the bent crossing by that of the cup. Apply the same bound to the adjoint of the inverse crossing. Their mixed product is the squared length of the cup, so their difference has zero norm. Rigidity recovers equality of the original arrows. Semisimplicity then gives `automatic_braiding`. This avoids assuming equality of the two centers, a distinction discussed in [Galindo’s revision](https://arxiv.org/pdf/1209.2022v3#page=4).
+
 ## Finite proof
 
 Write `v = μ μ†` in ordinary operator order, acting on `F(X ⊗ Y)`. Once the underlying functor preserves adjoints, [iterating the square](../../CatLib/FusionCategory/Unitarity/Tensorators.lean) gives tensorators `vⁿ μ`. Finiteness of tensorator classes implies that two iterates are isomorphic. [Cancel their common power](../../CatLib/FusionCategory/Unitarity/Iteration.lean) to obtain `vᵈ = ∂a` for a single natural automorphism of the identity.
