@@ -121,20 +121,19 @@ variable {C N P : Type*} {M : Type u} [Category* C] [Category* N] [Category* P] 
     [Abelian N] [Linear k N] [Abelian P] [Linear k P]
     (T : RelativeDeligneTensorProduct.{v,u} (C := C) (M := N) (N := M) (P := P) k)
 
-/-- A right-linear functor `F : N ⥤ C` with `𝟙` a retract of `F(n)` makes
+/-- A right-linear functor `F : N ⥤ C` with faithful action by `F(n)` makes
 `T(n,−) : M ⥤ N ⊠_C M` faithful. The proof only uses the universal property
 with target `M`, applied to `(n,m) ↦ F(n) ⊙ₗ m`. -/
-theorem faithful_second_of_retract
+theorem faithful_second_of_action
     (h₁ : ∀ m : M, rightExactLinear k C M (actionRight C m))
     (h₂ : ∀ X : C, rightExactLinear k M M (actionLeft M X))
     (F : N ⥤ C) [F.RightLinear C] (hF : rightExactLinear k N C F)
-    (n : N) (r : Retract (𝟙_ C) (F.obj n)) :
+    (n : N) (a : (actionLeft M (F.obj n)).Faithful) :
     (T.tensor.obj.second n).Faithful := by
   let B : RightExactBalancedFunctor C C M M k :=
     ⟨_, BalancedBifunctor.rightExact_leftAction C M k h₁ h₂⟩
   let U := (BalancedBifunctor.restrictRightExact k (ModuleFunctor.ofRight (C := C) F) hF).obj B
   let e := BalancedBifunctor.forget.mapIso (T.liftIso U)
-  let := faithful_actionLeft_of_retract (M := M) r
   constructor
   intro m m' f g eq
   apply (actionLeft M (F.obj n)).map_injective
@@ -146,6 +145,17 @@ theorem faithful_second_of_retract
       e.hom.app (n,m) ≫ (F.map (𝟙 n) ⊙ₗₘ g) at b
   erw [eq, b, F.map_id, id_actionHom, id_actionHom, cancel_epi] at a
   exact a.symm
+
+/-- A right-linear functor `F : N ⥤ C` with `𝟙` a retract of `F(n)` makes
+`T(n,−) : M ⥤ N ⊠_C M` faithful. The proof only uses the universal property
+with target `M`, applied to `(n,m) ↦ F(n) ⊙ₗ m`. -/
+theorem faithful_second_of_retract
+    (h₁ : ∀ m : M, rightExactLinear k C M (actionRight C m))
+    (h₂ : ∀ X : C, rightExactLinear k M M (actionLeft M X))
+    (F : N ⥤ C) [F.RightLinear C] (hF : rightExactLinear k N C F)
+    (n : N) (r : Retract (𝟙_ C) (F.obj n)) :
+    (T.tensor.obj.second n).Faithful :=
+  T.faithful_second_of_action h₁ h₂ F hF n (faithful_actionLeft_of_retract r)
 
 end RelativeDeligneTensorProduct
 end CatLib
