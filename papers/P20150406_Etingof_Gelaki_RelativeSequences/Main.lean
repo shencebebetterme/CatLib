@@ -43,6 +43,7 @@ public import CatLib.TensorCategory.RelativeSequence.TransposeLift
 public import CatLib.TensorCategory.RelativeSequence.TransposeRestriction
 public import CatLib.TensorCategory.RelativeSequence.CommonDual
 public import CatLib.TensorCategory.RelativeSequence.MoritaUnion
+public import CatLib.TensorCategory.RelativeSequence.ExchangeClasses
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -787,3 +788,17 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RelativeSequence.KernelModule.indexEquiv
 #check CatLib.RelativeSequence.KernelModule.totalEquiv
 #check CatLib.RelativeSequence.KernelModule.totalEquiv_index
+
+-- Section 4.2, exchanging endpoints in factorization coordinates.
+#check CatLib.FiniteFactorization.Diagram.swappedFirst
+#check CatLib.FiniteFactorization.Diagram.swapped_exact
+#check CatLib.FiniteFactorization.Diagram.swapTensor
+#check CatLib.FiniteFactorization.Diagram.Equivalent.swapTensor
+#check CatLib.FiniteFactorization.Diagram.swapTensor_twice
+#check CatLib.FiniteFactorization.swapTensorEquiv
+#check CatLib.RelativeSequence.Extension.exchange
+#check CatLib.RelativeSequence.Extension.exchange_factorization
+#check CatLib.RelativeSequence.Extension.exchange_symm
+#check CatLib.RelativeSequence.Extension.exchange_twice
+#check CatLib.RelativeSequence.Extension.exchange_trans
+#check CatLib.RelativeSequence.Extension.exchangeAt
