@@ -149,10 +149,11 @@ theorem translate_left (t : actionRight P X ⟶ actionRight P Y)
 end BalancedBifunctor.OuterActions
 
 namespace RelativeDeligneTensorProduct
+section
 variable {k : Type*} [Field k] {D N M : Type*} [Category* D] [MonoidalCategory D]
     [Category* N] [Category* M] [MonoidalRightAction D N] [MonoidalLeftAction D M]
     [Abelian N] [Abelian M] [Linear k N] [Linear k M]
-    {P : Type u} [Category.{v} P] [Abelian P] [Linear k P]
+    {P : Type*} [Category* P] [Abelian P] [Linear k P]
     (T : RelativeDeligneTensorProduct.{v,u} (C := D) (M := N) (N := M) (P := P) k)
 
 /-- Balanced transformations between restrictions of two right-exact functors
@@ -168,6 +169,14 @@ theorem exists_natTrans_of_restriction {Q : Type u} [Category.{v} Q] [Abelian Q]
   let G' : RightExactLinearFunctor k P Q := ⟨G, inferInstanceAs (PreservesFiniteColimits G), inferInstance⟩
   obtain ⟨t, ht⟩ := R.map_surjective (ObjectProperty.homMk a : R.obj F' ⟶ R.obj G')
   exact ⟨t.hom, fun n m => congrArg (fun b : R.obj F' ⟶ R.obj G' => b.hom.hom.app (n,m)) ht⟩
+
+end
+
+variable {k : Type*} [Field k] {D N M : Type*} [Category* D] [MonoidalCategory D]
+    [Category* N] [Category* M] [MonoidalRightAction D N] [MonoidalLeftAction D M]
+    [Abelian N] [Abelian M] [Linear k N] [Linear k M]
+    {P : Type u} [Category.{v} P] [Abelian P] [Linear k P]
+    (T : RelativeDeligneTensorProduct.{v,u} (C := D) (M := N) (N := M) (P := P) k)
 
 variable {C : Type*} [Category* C] [MonoidalCategory C] [MonoidalLeftAction C P]
 

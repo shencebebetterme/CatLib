@@ -29,7 +29,7 @@ variable {C D M N : Type*} [Category* C] [Category* D] [Category* M] [Category* 
     [MonoidalCategory C] [MonoidalCategory D]
     [MonoidalLeftAction C M] [MonoidalRightAction D M] [BimoduleCategory C D M]
     [MonoidalLeftAction D N]
-    {X Z : Type u} [Category.{v} X] [Category.{v} Z]
+    {X : Type*} {Z : Type u} [Category* X] [Category.{v} Z]
     [MonoidalLeftAction C X] [MonoidalLeftAction C Z]
 
 /-- The left action commutes with the second input and the balancing. -/

@@ -25,10 +25,11 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 600000
 universe u v
 
+section
 variable {k : Type*} [Field k] {D M N : Type*} [Category* D] [MonoidalCategory D]
     [Category* M] [Category* N] [MonoidalRightAction D M] [MonoidalLeftAction D N]
     [Abelian M] [Abelian N] [Linear k M] [Linear k N]
-    {P : Type u} [Category.{v} P] [Abelian P] [Linear k P]
+    {P : Type*} [Category* P] [Abelian P] [Linear k P]
     (T : RelativeDeligneTensorProduct.{v,u} (C := D) (M := M) (N := N) (P := P) k)
 
 local notation "b" m:max n:max => T.tensor.obj.toFunctor.obj (m,n)
@@ -48,6 +49,16 @@ theorem exists_iso_of_restriction {Q : Type u} [Category.{v} Q] [Abelian Q] [Lin
   · intro m n
     rw [NatTrans.comp_app, ht, hs]
     exact congrArg (fun g => g.hom.app (m,n)) a.inv_hom_id
+
+end
+
+variable {k : Type*} [Field k] {D M N : Type*} [Category* D] [MonoidalCategory D]
+    [Category* M] [Category* N] [MonoidalRightAction D M] [MonoidalLeftAction D N]
+    [Abelian M] [Abelian N] [Linear k M] [Linear k N]
+    {P : Type u} [Category.{v} P] [Abelian P] [Linear k P]
+    (T : RelativeDeligneTensorProduct.{v,u} (C := D) (M := M) (N := N) (P := P) k)
+
+local notation "b" m:max n:max => T.tensor.obj.toFunctor.obj (m,n)
 
 variable {C E : Type*} [Category* C] [Category* E] [MonoidalCategory C] [MonoidalCategory E]
     [MonoidalLeftAction C P] [MonoidalRightAction E P] [BimoduleCategory C E P]

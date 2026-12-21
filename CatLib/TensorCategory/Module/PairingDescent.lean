@@ -28,8 +28,8 @@ set_option maxHeartbeats 1200000
 universe u v
 
 namespace RelativeDeligneTensorProduct
-variable {k : Type*} [Field k] {D M N : Type*} {X Y : Type u} [Category* D] [Category* M]
-    [Category* N] [Category.{v} X] [Category.{v} Y] [MonoidalCategory D]
+variable {k : Type*} [Field k] {D M N : Type*} {X : Type*} {Y : Type u} [Category* D] [Category* M]
+    [Category* N] [Category* X] [Category.{v} Y] [MonoidalCategory D]
     [MonoidalRightAction D M] [MonoidalLeftAction D N]
     [Abelian M] [Abelian N] [Abelian X] [Abelian Y]
     [Linear k M] [Linear k N] [Linear k X] [Linear k Y]

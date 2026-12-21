@@ -12,6 +12,7 @@ public import CatLib.TensorCategory.Grading.Clifford.StrongProduct
 public import CatLib.TensorCategory.Grading.Clifford.Theorem
 public import CatLib.Models.GradedVec.StrongCounterexample
 public import CatLib.TensorCategory.Grading.Clifford.ExactProduct
+public import CatLib.TensorCategory.Grading.Clifford.Functors
 
 /-! # Clifford theory for tensor categories
 
@@ -124,3 +125,15 @@ open CatLib CatLib.FusionGrading
 #check Topologizing.Decomposition.rightExact
 #check BalancedBifunctor.rex_of_linear
 #check TensorGrading.Strong.induction
+
+-- Theorem 3.8(2). Restriction on exact graded module functors is an equivalence.
+#check TensorGrading.GradedModule.restriction
+#check TensorGrading.GradedModule.base_action
+#check TensorGrading.GradedModule.preserves_limits
+#check TensorGrading.GradedModule.preserves_parts
+#check TensorGrading.GradedModule.essSurj
+#check TensorGrading.GradedModule.full
+#check TensorGrading.GradedModule.faithful
+#check TensorGrading.GradedModule.functors
+#check TensorGrading.GradedModule.classes
+#check TensorGrading.GradedModule.classes_apply

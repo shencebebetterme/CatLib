@@ -41,4 +41,8 @@ Two distinct supports can give equivalent module categories. [Proposition 4.2 fo
 
 [Module induction](../../CatLib/FusionCategory/ModuleInduction.lean) then computes the maps between pairs using $\mathrm{Hom}(X,Y ⊗ [n,q])$. [Evaluation and balancing](../../CatLib/TensorCategory/Module/RelativeDeligneEvaluation.lean) give the universal property for balanced right exact linear functors and transformations. The epimorphism $[i,m] ⊙ i → m$ splits and supplies retract density.
 
-The reader focuses on the main Clifford theorem. It leaves the graded functor classification in Theorem 3.8 and the applications to crossed products and equivariantizations in §5 outside its scope.
+## Graded functors
+
+[Theorem 3.8(2)](../../CatLib/TensorCategory/Grading/Clifford/Functors.lean) gives an equivalence of categories by restriction to one component of a transitive grading. The source consists of exact graded module functors and their module transformations. The target uses the stabilizer subcategory acting on the two chosen components. The two module categories can live in different universes.
+
+The inverse extends the given functor by the balanced product and checks exactness on each component. Evaluation at the tensor unit recovers the original functor with its stabilizer action. The same balancing argument extends transformations uniquely. `GradedModule.classes` and `classes_apply` give the induced bijection on isomorphism classes and identify it with restriction. The applications in §5 remain outside this reader.
