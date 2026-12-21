@@ -25,6 +25,7 @@ public import CatLib.TensorCategory.Module.ActionEnd.HochschildAction
 public import CatLib.TensorCategory.Module.ActionEnd.ModularFrobenius
 public import CatLib.TensorCategory.Module.ActionEnd.GaussSum
 public import CatLib.TensorCategory.Module.ActionEnd.Cubic
+public import CatLib.TensorCategory.Module.ActionEnd.ModularAction
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -406,3 +407,21 @@ open CatLib
 #check AdjointEnd.modular_braid
 #check AdjointEnd.gauss_unit
 #check AdjointEnd.modular_cube
+
+-- The fourth power and Theorem 7.6 from modularity.
+#check RibbonStructure.reverse
+#check AdjointEnd.turn_act
+#check AdjointEnd.turn_twist
+#check AdjointEnd.turn_square
+#check AdjointEnd.turn_Q
+#check AdjointEnd.turn_adjoint_square
+#check AdjointEnd.reverse_fourier
+#check AdjointEnd.mixed
+#check AdjointEnd.fourier_product
+#check AdjointEnd.unit_fourier
+#check AdjointEnd.fourier_aug
+#check AdjointEnd.normalization_factor
+#check AdjointEnd.fourth_factor
+#check AdjointEnd.normalize
+#check AdjointEnd.modular_relations
+#check AdjointEnd.modular_action
