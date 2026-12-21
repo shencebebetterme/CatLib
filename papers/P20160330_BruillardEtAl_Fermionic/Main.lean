@@ -17,6 +17,7 @@ public import CatLib.FusionCategory.Fermionic.ThetaCounterexample
 public import CatLib.FusionCategory.Fermionic.ThetaObstruction
 public import CatLib.FusionCategory.Fermionic.Zesting.Phase
 public import CatLib.FusionCategory.Fermionic.Zesting.Total
+public import CatLib.FusionCategory.Fermionic.Zesting.Closure
 
 /-! # Bruillard et al., Fermionic Modular Categories and the 16-fold Way -/
 
@@ -227,3 +228,26 @@ open CatLib
 #check Fermionic.Zest.braided
 #check Fermionic.Zest.labels
 #check Fermionic.Zest.repIso
+
+-- Corrected Theorem 3.15(i)–(ii), including the given unitary marking and equation (3.4).
+#check Fermionic.Zest.Piece.pair_dagger
+#check Fermionic.Zest.Piece.unitary_assoc
+#check Fermionic.Zest.unitaryFusion
+#check Fermionic.Zest.unitaryBraided
+#check Fermionic.Zest.even_centralizes
+#check Fermionic.Zest.nondegenerate
+#check Fermionic.Zest.embedding
+#check Fermionic.Zest.minimal
+#check Fermionic.Zest.global
+#check Fermionic.Zest.pseudoUnitary
+#check Fermionic.Zest.fp
+#check Fermionic.Zest.trace
+#check Fermionic.Zest.trace_line
+#check Fermionic.Zest.intertwine
+#check Fermionic.Zest.s_matrix
+#check Fermionic.Zest.t_matrix
+#check Fermionic.Zest.gauss
+#check Fermionic.Zest.charge
+#check Fermionic.Zest.distinct
+#check Fermionic.Zest.unitaryMarking
+#check Fermionic.Zest.closure
