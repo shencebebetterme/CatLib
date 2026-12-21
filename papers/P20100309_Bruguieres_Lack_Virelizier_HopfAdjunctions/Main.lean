@@ -23,6 +23,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Induced.RoundTrip
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.Monadic
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.BimonadInverse
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.HopfQuotient
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Cross.Split
 
 /-! # Hopf monads on monoidal categories
 
@@ -384,3 +385,25 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check Bimonad.Cross.left_quotient
 #check Bimonad.Cross.right_quotient
 #check Bimonad.Cross.hopf_quotient
+
+-- Corollary 5.12. Split Hopf monads and the two maps of the retract.
+#check Bimonad.Cross.preserves_retract
+#check Bimonad.Cross.retract_preserves
+#check Bimonad.Cross.section_monoidal
+#check Bimonad.Cross.augmentation
+#check Bimonad.Cross.augmentation_action
+#check Bimonad.Cross.productMap_app
+#check Bimonad.Cross.productMap_bimonad
+#check Bimonad.Cross.projection_bimonad
+#check Bimonad.Cross.projection_app
+#check Bimonad.Cross.inclusion_projection
+#check Bimonad.Cross.productQuotient_action
+#check Bimonad.Cross.inclusion_quotient
+#check Bimonad.Cross.quotient_projection
+#check Bimonad.Cross.productIso
+#check Bimonad.Cross.IsBimonadHom.inv
+#check Bimonad.Cross.inclusion_productMap
+#check Bimonad.Cross.productMap_projection
+#check Bimonad.Cross.augmentedIso_bimonad
+#check Bimonad.Cross.change_factor
+#check Bimonad.Cross.split_hopf
