@@ -118,7 +118,13 @@ theorem IsForward.exchange_representative (ta : TransitiveAction A M) (nz : ∃ 
         ∃ l : (G).LeftLinear C,
           let J : ModuleFunctor C L U := { toFunctor := slice S, linear := x.marking }
           let I' : ModuleFunctor C L (H) := { toFunctor := G, linear := l }
-          Nonempty (J.comp (RestrictAction.restrict Z.swappedFirst e.toModuleFunctor) ≅ I') := by
+          Nonempty (J.comp (RestrictAction.restrict Z.swappedFirst e.toModuleFunctor) ≅ I') ∧
+          letI := RightExactModuleFunctor.abelian k X.middle N W
+          letI := (P).secondMonoidal X.quotient
+          let ew := ModuleWeight.exact k ((baseChange T V X.quotient).transitive X.exact.1 ta tc)
+          Nonempty (SliceAction Z.swappedFirst
+            ((reversedFunctor ((P).secondLift X.quotient) ⋙ reversedFunctor (moritaHom k N ew ew)) ⋙
+              dualTensorFunctor k (reversedFunctor b.equiv.functor) (H)) I') := by
   let := rightAction T
   let := regularRight T
   let := additive T

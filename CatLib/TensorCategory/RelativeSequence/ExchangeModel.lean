@@ -7,6 +7,9 @@ module
 
 public import CatLib.TensorCategory.RelativeSequence.BalancedPair
 public import CatLib.TensorCategory.Factorization.ExchangePair
+public import CatLib.TensorCategory.Module.RelativeSliceAction
+public import CatLib.TensorCategory.Module.SliceRestriction
+public import CatLib.TensorCategory.Module.SliceConjugation
 
 /-! # Realizing the exchanged factorization on the category of module functors -/
 
@@ -71,7 +74,7 @@ set_option maxHeartbeats 3600000
 the balanced family. The first preserves the slice with a C-lineator.
 The second generates the entire category of module functors. -/
 theorem IsForward.exchange_model (ta : TransitiveAction A M) (nz : ∃ m : M, ¬ IsZero m)
-    (h : X.IsForward a (partner (d₀)) Z) :
+    (tc : TransitiveAction C L) (h : X.IsForward a (partner (d₀)) Z) :
     letI := rightAction T
     letI := regularRight T
     letI := additive T
@@ -85,7 +88,15 @@ theorem IsForward.exchange_model (ta : TransitiveAction A M) (nz : ∃ m : M, ¬
       e.functor.Linear k ∧
       letI := b.monoidal
       letI := RestrictAction.action (reversedFunctor b.equiv.functor) (H)
-      Nonempty (letI := RestrictAction.action Z.swappedFirst (H); (G).LeftLinear C) ∧
+      (letI := RestrictAction.action Z.swappedFirst (H)
+       ∃ l : (G).LeftLinear C,
+          let I' : ModuleFunctor C L (H) := { toFunctor := G, linear := l }
+          letI := RightExactModuleFunctor.abelian k X.middle N W
+          letI := (P).secondMonoidal X.quotient
+          let ew := ModuleWeight.exact k ((baseChange T V X.quotient).transitive X.exact.1 ta tc)
+          Nonempty (SliceAction Z.swappedFirst
+            ((reversedFunctor ((P).secondLift X.quotient) ⋙ reversedFunctor (moritaHom k N ew ew)) ⋙
+              dualTensorFunctor k (reversedFunctor b.equiv.functor) (H)) I')) ∧
       letI := RestrictAction.action (J₀) (H)
       Nonempty (FreeModulePresentation.pair Qᴹᵒᵖ (G) ≅
         ((unmopFunctor Q).prod (𝟭 L)) ⋙ S.tensor.obj ⋙ e.functor) := by
@@ -106,10 +117,14 @@ theorem IsForward.exchange_model (ta : TransitiveAction A M) (nz : ∃ m : M, ¬
   have p := (regular_square k C Z.second b.equiv.functor (doubleDualAction k Cᴹᵒᵖ N)
     (dualTensorFunctor k X.quotient N)).mp ⟨t,tm⟩
   obtain ⟨z,zm⟩ := Z.exchangeTranslations X.quotient b.equiv.functor p
-  obtain ⟨l,_⟩ := MarkedTriangle.mark (reversedFunctor b.equiv.functor) Z.swappedFirst
-    (translations X.quotient) z (G) ((P).balancedLinear X.quotient)
+  let ew := ModuleWeight.exact k ((baseChange T V X.quotient).transitive X.exact.1 ta tc)
+  let act := (P).familySliceAction X.quotient (RestrictAction.linear_of_endofunctors X.quotient)
+    (base_linear T V X.quotient) ew
+  let := RightExactModuleFunctor.abelian k X.middle N W
+  let := (P).secondMonoidal X.quotient
+  have mark := act.restrict (reversedFunctor b.equiv.functor) Z.swappedFirst z
   obtain ⟨e,lin,⟨w⟩⟩ := X.balanced_pair a V S ta nz
   obtain ⟨y⟩ := Z.exchangePair b.equiv.functor (a.equiv.functor ⋙ (K)) s (G)
-  exact ⟨b,e,lin,⟨l⟩,⟨y ≪≫ Functor.isoWhiskerLeft ((unmopFunctor Q).prod (𝟭 L)) w.symm⟩⟩
+  exact ⟨b,e,lin,mark,⟨y ≪≫ Functor.isoWhiskerLeft ((unmopFunctor Q).prod (𝟭 L)) w.symm⟩⟩
 
 end CatLib.RelativeSequence.Extension

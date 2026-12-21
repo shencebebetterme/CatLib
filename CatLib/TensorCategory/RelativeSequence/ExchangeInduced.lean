@@ -92,7 +92,13 @@ theorem IsForward.exchange_induced (ta : TransitiveAction A M) (nz : ∃ m : M, 
         ∃ l : (G).LeftLinear C,
           let J : ModuleFunctor C L U := { toFunctor := slice S, linear := x.marking }
           let I' : ModuleFunctor C L (H) := { toFunctor := G, linear := l }
-          Nonempty (J.comp (RestrictAction.restrict Z.swappedFirst e.toModuleFunctor) ≅ I') := by
+          Nonempty (J.comp (RestrictAction.restrict Z.swappedFirst e.toModuleFunctor) ≅ I') ∧
+          letI := RightExactModuleFunctor.abelian k X.middle N W
+          letI := (P).secondMonoidal X.quotient
+          let ew := ModuleWeight.exact k ((baseChange T V X.quotient).transitive X.exact.1 ta tc)
+          Nonempty (SliceAction Z.swappedFirst
+            ((reversedFunctor ((P).secondLift X.quotient) ⋙ reversedFunctor (moritaHom k N ew ew)) ⋙
+              dualTensorFunctor k (reversedFunctor b.equiv.functor) (H)) I') := by
   let := rightAction T
   let := regularRight T
   let := additive T
@@ -102,7 +108,7 @@ theorem IsForward.exchange_induced (ta : TransitiveAction A M) (nz : ∃ m : M, 
   let := RestrictAction.linear_of_endofunctors X.quotient
   let := (P).firstAction X.quotient
   let := base_linear T V X.quotient
-  obtain ⟨b,e,lin,⟨l⟩,⟨p⟩⟩ := IsForward.exchange_model a X V S Z ta nz h
+  obtain ⟨b,e,lin,⟨l,act⟩,⟨p⟩⟩ := IsForward.exchange_model a X V S Z ta nz tc h
   have tn := X.transitive ta
   have tw := (baseChange T V X.quotient).transitive X.exact.1 ta tc
   obtain ⟨m,hm⟩ := nz
@@ -120,6 +126,6 @@ theorem IsForward.exchange_induced (ta : TransitiveAction A M) (nz : ∃ m : M, 
     RestrictAction.action (reversedFunctor b.equiv.functor) (H)
   let : LinearModuleCategory Z.swapTensor.middle (H) k := linH
   obtain ⟨x,E,v⟩ := Induced.along Z.swapTensor (u₀) S (G) l e p th
-  exact ⟨b,x,E,l,v⟩
+  exact ⟨b,x,E,l,v,act⟩
 
 end CatLib.RelativeSequence.Extension

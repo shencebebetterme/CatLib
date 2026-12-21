@@ -48,6 +48,7 @@ public import CatLib.TensorCategory.Module.RelativeFamilyActions
 public import CatLib.TensorCategory.RelativeSequence.BalancedPair
 public import CatLib.TensorCategory.RelativeSequence.ExchangeRepresentative
 public import CatLib.TensorCategory.RelativeSequence.ExchangeRestriction
+public import CatLib.TensorCategory.RelativeSequence.ExchangeComparison
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -850,3 +851,14 @@ open CatLib CatLib.RelativeSequence
 -- Section 4.2, comparison with dual restriction in (8).
 #check CatLib.RelativeSequence.DualModel.postcomposition_dual
 #check CatLib.RelativeSequence.Extension.exchange_restriction
+
+-- Section 4.2, monoidal identification of the inclusion in the same model.
+#check CatLib.SliceAction.changeSlice
+#check CatLib.SliceAction.transportIso
+#check CatLib.SliceAction.transportIso_app
+#check CatLib.SliceAction.transport
+#check CatLib.SliceAction.identifies_lift
+#check CatLib.SliceAction.restrict
+#check CatLib.SliceAction.lift_along
+#check CatLib.RelativeDeligneTensorProduct.familySliceAction
+#check CatLib.RelativeSequence.DualModel.marked_postcomposition

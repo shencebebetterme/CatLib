@@ -7,6 +7,7 @@ module
 
 public import CatLib.TensorCategory.RelativeSequence.ExchangeRepresentative
 public import CatLib.TensorCategory.RelativeSequence.ExchangeMiddle
+public import CatLib.TensorCategory.RelativeSequence.ExchangeComparison
 
 /-! # The restriction model of the exchanged extension -/
 
@@ -70,8 +71,9 @@ variable {D : Type*} [Category.{v} D] [FiniteTensorCategory k D] (c : DualModel 
 
 set_option synthInstance.maxHeartbeats 160000
 
-/-- In the exchanged class the quotient acts by restriction along
-the original inclusion, under the equivalence induced by the balanced family. -/
+/-- The exchanged class has a representative with both arrows of (8).
+The inclusion is the second lift as a tensor functor and the quotient
+acts by restriction along the original inclusion. -/
 theorem exchange_restriction (ta : TransitiveAction A M) (nz : ∃ m : M, ¬ IsZero m)
     (tc : TransitiveAction C L) (nl : ∃ l : L, ¬ IsZero l) :
     letI := rightAction T
@@ -89,7 +91,11 @@ theorem exchange_restriction (ta : TransitiveAction A M) (nz : ∃ m : M, ¬ IsZ
         Quot.mk Extension.Equivalent Y ∧
       letI := rightAction S
       letI := RestrictAction.action Y.quotient U
-      ∃ y : DualModel k X.middle W Y.middle, RestrictionModel X.inclusion V S y.equiv := by
+      letI := (P).secondMonoidal X.quotient
+      letI := c.monoidal
+      ∃ y : DualModel k X.middle W Y.middle, letI := y.monoidal
+        ∃ z : Y.inclusion ⋙ y.equiv.functor ≅ c.equiv.functor ⋙ reversedFunctor ((P).secondLift X.quotient),
+          z.hom.IsMonoidal ∧ RestrictionModel X.inclusion V S y.equiv := by
   let := rightAction T
   let := regularRight T
   let := additive T
@@ -101,7 +107,7 @@ theorem exchange_restriction (ta : TransitiveAction A M) (nz : ∃ m : M, ¬ IsZ
   let := base_linear T V X.quotient
   let := c.evalAction
   obtain ⟨Z,h⟩ := exists_forward a (partner (d₀)) X ta nz
-  obtain ⟨b,x,Y,w,q,e,l,⟨v⟩⟩ := IsForward.exchange_representative a X V S Z c ta nz tc nl h
+  obtain ⟨b,x,Y,w,q,e,l,⟨v⟩,⟨act⟩⟩ := IsForward.exchange_representative a X V S Z c ta nz tc nl h
   refine ⟨Y,q,?_⟩
   have ext := (canonical T X.inclusion X.quotient X.marking).2.extends_action
   have r := marked_restriction ((ext.normal_iff nz).mp X.exact.2) (X.transitive ta) nz X.marking W
@@ -120,16 +126,23 @@ theorem exchange_restriction (ta : TransitiveAction A M) (nz : ∃ m : M, ¬ IsZ
   let : MonoidalLeftAction Z.middleᴹᵒᵖ U := x.action
   let : LinearModuleCategory Z.middleᴹᵒᵖ U k := x.linear
   let := rightAction S
-  obtain ⟨d,_,f,_,_,_⟩ := w
-  obtain ⟨y,g⟩ := b.postcomposition_dual d (ModuleWeight.exact k tn) nn tw nw e
+  obtain ⟨d,inc,f,hi,_,_⟩ := w
+  let := c.monoidal
+  let := (P).secondMonoidal X.quotient
+  let := RestrictAction.action Z.swappedFirst U
+  let := RestrictAction.action Z.swappedFirst (H)
+  let : (ExtensionLift.orbit Z.swappedFirst
+    (markedSlice (i := Z.swappedFirst) (T := S) x.marking)).IsEquivalence := x.orbit
+  obtain ⟨y,z,hz,g⟩ := b.marked_postcomposition d Z.swappedFirst
+    (markedSlice (i := Z.swappedFirst) (T := S) x.marking) Y.inclusion c.equiv.functor
+    (reversedFunctor ((P).secondLift X.quotient)) (ModuleWeight.exact k tn) nn tw nw inc hi e
+    { toFunctor := G, linear := l } act v
   let := RestrictAction.action Y.quotient U
   let := RestrictAction.action X.inclusion W
   let := RestrictAction.action X.inclusion N
-  let := RestrictAction.action Z.swappedFirst U
-  let := RestrictAction.action Z.swappedFirst (H)
   let J := InducedModule.restriction X.inclusion (I) («P» := W)
   let : J.IsEquivalence := r
-  refine ⟨y,e.toFunctor.asEquivalence.trans J.asEquivalence,?_,?_⟩
+  refine ⟨y,z,hz,e.toFunctor.asEquivalence.trans J.asEquivalence,?_,?_⟩
   · intro z
     let u : slice S ⋙ e.toFunctor ≅ (G) := ModuleFunctor.forget.mapIso v
     let K' := J ⋙ (rightExactModuleFunctor A M W k).ι ⋙ ModuleFunctor.forget
