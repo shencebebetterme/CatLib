@@ -9,6 +9,7 @@ public import CatLib.TensorCategory.Module.ActionEnd.Reflection
 public import CatLib.TensorCategory.Module.ActionEnd.Span
 public import CatLib.TensorCategory.Module.ActionEnd.Multiplicity
 public import CatLib.TensorCategory.Module.ActionEnd.Reconstruction
+public import CatLib.TensorCategory.Module.ActionEnd.StableAlgebra
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -143,3 +144,22 @@ open CatLib
 #check ActionEnd.iso_of_equal_kernels
 #check ActionEnd.NaturalAction.end_iso
 #check ActionEnd.reconstruct
+
+-- Theorem 4.9 for every module full subcategory.
+#check ActionEnd.central_of_unit_epi
+#check ActionEnd.induced_mul_counit
+#check ActionEnd.commutative_induced
+#check ActionEnd.delta_fac
+#check ActionEnd.tauOplax
+#check ActionEnd.moduleTau
+#check ActionEnd.moduleQuotient
+#check ActionEnd.moduleQuotient_iso
+#check ActionEnd.quotientMon
+#check ActionEnd.whisker_quotient_epi
+#check ActionEnd.subcategoryAlgebra
+#check ActionEnd.subcategoryAlgebra_obj
+#check ActionEnd.lift_counit
+#check ActionEnd.forget_mul
+#check ActionEnd.reduction_central
+#check ActionEnd.multiplication
+#check ActionEnd.unit
