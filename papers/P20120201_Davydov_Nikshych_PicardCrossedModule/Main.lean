@@ -21,6 +21,7 @@ public import CatLib.TensorCategory.Center.BrauerPicard
 public import CatLib.TensorCategory.Center.PositiveActionOnClasses
 public import CatLib.TensorCategory.Center.PicardCrossedModule
 public import CatLib.TensorCategory.Center.NormalizedInduction
+public import CatLib.TensorCategory.Center.MoritaInverse
 
 /-! # The Picard crossed module of a braided tensor category
 
@@ -486,3 +487,22 @@ open CatLib PointedPicard
 #check CatLib.PicardModule.twist
 #check CatLib.PicardModule.twist_symmetry
 #check CatLib.PicardModule.twist_class
+
+-- Theorems 4.1 and 4.3, products and inverses of exact representatives.
+#check CatLib.BalancedBifunctor.Evaluations.precompose
+#check CatLib.MoritaModule.mixed_realization
+#check CatLib.MoritaModule.evaluatedRex
+#check CatLib.MoritaModule.mixedEvaluations
+#check CatLib.MoritaModule.evalOuter
+#check CatLib.MoritaModule.eval_separator
+#check CatLib.MoritaModule.mixedProduct
+#check CatLib.MoritaModule.product_of_transport
+#check CatLib.MoritaModule.regular_class
+#check CatLib.MoritaModule.inverse_of_transport
+#check CatLib.PicardClasses.mul_eq_iff_product
+#check CatLib.PicardClasses.exists_product
+#check CatLib.PicardClasses.exists_inverse
+#check CatLib.MoritaModule.exists_product
+#check CatLib.MoritaClasses.mul_eq_iff_product
+#check CatLib.MoritaModule.exists_inverse
+#check CatLib.MoritaModule.inv_eq_iff

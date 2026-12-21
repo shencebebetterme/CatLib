@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Center.InductionHom
 public import CatLib.FusionCategory.Center.GrassmannianMorita
+public import CatLib.TensorCategory.Center.MoritaInverse
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -132,3 +133,9 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check stabilizerBimodule
 #check stabilizerBimodule_injective
 #check mem_stabilizerBimodule_iff
+
+-- Theorem 6.2, existence of the relative products and inverses.
+#check CatLib.MoritaModule.exists_product
+#check CatLib.MoritaClasses.mul_eq_iff_product
+#check CatLib.MoritaModule.exists_inverse
+#check CatLib.MoritaModule.inv_eq_iff

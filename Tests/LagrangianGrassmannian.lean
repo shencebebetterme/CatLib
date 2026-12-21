@@ -5,6 +5,7 @@ Created: 2026-12-18 02:08:35 +08:00
 -/
 import CatLib.FusionCategory.Center.InductionHom
 import CatLib.FusionCategory.Center.GrassmannianMorita
+import CatLib.TensorCategory.Center.MoritaInverse
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -127,3 +128,9 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms stabilizerBimodule
 #print axioms stabilizerBimodule_injective
 #print axioms mem_stabilizerBimodule_iff
+
+-- Theorem 6.2, existence of the relative products and inverses.
+#print axioms CatLib.MoritaModule.exists_product
+#print axioms CatLib.MoritaClasses.mul_eq_iff_product
+#print axioms CatLib.MoritaModule.exists_inverse
+#print axioms CatLib.MoritaModule.inv_eq_iff

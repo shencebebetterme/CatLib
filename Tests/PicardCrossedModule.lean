@@ -19,6 +19,7 @@ import CatLib.TensorCategory.Center.BrauerPicard
 import CatLib.TensorCategory.Center.PositiveActionOnClasses
 import CatLib.TensorCategory.Center.PicardCrossedModule
 import CatLib.TensorCategory.Center.NormalizedInduction
+import CatLib.TensorCategory.Center.MoritaInverse
 
 /-! # Picard crossed modules -/
 
@@ -481,3 +482,22 @@ open CatLib PointedPicard
 #print axioms CatLib.PicardModule.twist
 #print axioms CatLib.PicardModule.twist_symmetry
 #print axioms CatLib.PicardModule.twist_class
+
+-- Theorems 4.1 and 4.3, products and inverses of exact representatives.
+#print axioms CatLib.BalancedBifunctor.Evaluations.precompose
+#print axioms CatLib.MoritaModule.mixed_realization
+#print axioms CatLib.MoritaModule.evaluatedRex
+#print axioms CatLib.MoritaModule.mixedEvaluations
+#print axioms CatLib.MoritaModule.evalOuter
+#print axioms CatLib.MoritaModule.eval_separator
+#print axioms CatLib.MoritaModule.mixedProduct
+#print axioms CatLib.MoritaModule.product_of_transport
+#print axioms CatLib.MoritaModule.regular_class
+#print axioms CatLib.MoritaModule.inverse_of_transport
+#print axioms CatLib.PicardClasses.mul_eq_iff_product
+#print axioms CatLib.PicardClasses.exists_product
+#print axioms CatLib.PicardClasses.exists_inverse
+#print axioms CatLib.MoritaModule.exists_product
+#print axioms CatLib.MoritaClasses.mul_eq_iff_product
+#print axioms CatLib.MoritaModule.exists_inverse
+#print axioms CatLib.MoritaModule.inv_eq_iff
