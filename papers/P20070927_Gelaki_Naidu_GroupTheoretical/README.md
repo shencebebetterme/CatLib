@@ -24,7 +24,7 @@ The neutral simples are precisely those supported on H. The [neutral tensor equi
 
 ## Simple objects
 
-[Theorem 5.1](../../CatLib/FusionCategory/Pointed/DoubleCosetSimples.lean) identifies simple objects over HxH with irreducible projective representations of H ∩ xHx⁻¹. The representations act on the actual fibres at x. Right actions of the opposite group express left actions here.
+[Theorem 5.1](../../CatLib/FusionCategory/Pointed/DoubleCosetSimples.lean) identifies simple objects over HxH with irreducible projective representations of H ∩ xHx⁻¹. The representations act on the actual fibres at x. Right actions of the opposite group express left actions here. For normalized ω and ψ, [StabilizerClassification](../../CatLib/FusionCategory/Pointed/StabilizerClassification.lean) gives the classification with exactly (1) and (2). [StabilizerBasis](../../CatLib/FusionCategory/Pointed/StabilizerBasis.lean) chooses the representing vectors in the homogeneous line summands. Precomposing by these endomorphisms performs the specified translations on each fibre.
 
 1. The free right module on the line of degree x is simple. Its [stabilizer inside H](../../CatLib/FusionCategory/Pointed/DoubleCosetStabilizer.lean) consists of a with x⁻¹ax in H.
 2. The [free left module](../../CatLib/TensorCategory/Module/FreeStabilizer.lean) on this object represents evaluation at x. Its endomorphisms have a basis indexed by the stabilizer. Products are nonzero multiples of basis vectors by the [subgroup algebra multiplication](../../CatLib/Models/GradedVec/Twist/SubgroupDecomposition.lean).
@@ -46,7 +46,9 @@ Theorem 5.2 is checked in intrinsic coordinates.
 
 [ScalarCounterexample](../../CatLib/GroupTheory/Naidu/ScalarCounterexample.lean) refutes [the displayed product](https://arxiv.org/pdf/0709.4326#page=9) in characteristic zero. Take G = C₂ × C₂ with generators x, h and H = ⟨h⟩. Use representatives 1, x and ψ = 1. Set j(x,h) = 2 and all other entries to 1. Then ω = δj is normalized and trivial on H. Both multipliers and β(1,1) are trivial, so take η = 1. Equation (5) gives β(x,x)(h) = 1/2. Thus (6) fails, and (7) does not even yield a character. This issue concerns the printed formula. The intrinsic crossed product above still computes the group.
 
-Comparison with the fibre operators (1)–(2) and the corrected product coefficient remains in progress.
+[Multiplier](../../CatLib/GroupTheory/Naidu/Multiplier.lean) compares (1) with the multiplier in a basis obtained by right translation. [StabilizerOperators](../../CatLib/FusionCategory/Pointed/StabilizerOperators.lean) identifies (1) with the multiplier of the left translation followed by the right translation in (2) on the actual fibre. This uses the opposite group and inverts the associator to convert conventions.
+
+[CorrectedProduct](../../CatLib/GroupTheory/Naidu/CorrectedProduct.lean) gives a replacement for (5). In right-translated coordinates the product at xy contributes θₕ(x,y), the transgression of ω. Moving to the representative xy k adds θₕ(xy,k) and the regular bimodule scalar ψ(b,k)/ψ(k,k⁻¹bk), where b = (xy)⁻¹h(xy). Converting the three fibres back to (2) gives `correctedBeta`. Lean proves (6) and the character property in (7) with this coefficient for all choices of representatives. The identification with the balanced product of bimodules remains to be checked.
 
 ## Universal grading groups
 

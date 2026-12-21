@@ -13,6 +13,8 @@ public import CatLib.FusionCategory.Pointed.DoubleCosetNilpotence
 public import CatLib.FusionCategory.Pointed.NormalUniversalGrading
 public import CatLib.Models.GradedVec.DoubleCosets
 public import CatLib.GroupTheory.Naidu.ScalarCounterexample
+public import CatLib.FusionCategory.Pointed.StabilizerOperators
+public import CatLib.FusionCategory.Pointed.StabilizerClassification
 
 /-! # Some properties of group-theoretical categories
 
@@ -181,3 +183,24 @@ open CatLib.GroupTheoreticalCategory
 #check CatLib.GelakiNaidu.Klein.multipliers
 #check CatLib.GelakiNaidu.Klein.beta_value
 #check CatLib.GelakiNaidu.Klein.printed_product_fails
+
+-- The printed multiplier and a corrected coefficient for arbitrary representatives.
+#check CatLib.GelakiNaidu.multiplier_change
+#check CatLib.GelakiNaidu.based_mul
+#check CatLib.GelakiNaidu.regular_mul
+#check CatLib.GelakiNaidu.correctedBeta
+#check CatLib.GelakiNaidu.corrected_compatible
+#check CatLib.GelakiNaidu.correctedFactor
+#check CatLib.GelakiNaidu.scalar_eq
+#check CatLib.GelakiNaidu.scalar_one
+
+-- Theorem 5.1 with the specific operators in (2).
+#check CatLib.GelakiNaidu.operator
+#check CatLib.GelakiNaidu.evaluation_operator
+#check CatLib.GelakiNaidu.operator_iso
+#check CatLib.GelakiNaidu.operator_one
+#check CatLib.GelakiNaidu.operator_comp
+#check CatLib.GelakiNaidu.exists_operator_basis
+#check CatLib.GelakiNaidu.exists_explicit_basis
+#check CatLib.GelakiNaidu.evaluation_label
+#check CatLib.GelakiNaidu.simple_classification

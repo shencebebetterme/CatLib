@@ -11,6 +11,8 @@ import CatLib.FusionCategory.Pointed.DoubleCosetNilpotence
 import CatLib.FusionCategory.Pointed.NormalUniversalGrading
 import CatLib.Models.GradedVec.DoubleCosets
 import CatLib.GroupTheory.Naidu.ScalarCounterexample
+import CatLib.FusionCategory.Pointed.StabilizerOperators
+import CatLib.FusionCategory.Pointed.StabilizerClassification
 
 /-! # Double-coset series and full products -/
 
@@ -175,3 +177,24 @@ open CatLib.GroupTheoreticalCategory
 #print axioms CatLib.GelakiNaidu.Klein.multipliers
 #print axioms CatLib.GelakiNaidu.Klein.beta_value
 #print axioms CatLib.GelakiNaidu.Klein.printed_product_fails
+
+-- The printed multiplier and a corrected coefficient for arbitrary representatives.
+#print axioms CatLib.GelakiNaidu.multiplier_change
+#print axioms CatLib.GelakiNaidu.based_mul
+#print axioms CatLib.GelakiNaidu.regular_mul
+#print axioms CatLib.GelakiNaidu.correctedBeta
+#print axioms CatLib.GelakiNaidu.corrected_compatible
+#print axioms CatLib.GelakiNaidu.correctedFactor
+#print axioms CatLib.GelakiNaidu.scalar_eq
+#print axioms CatLib.GelakiNaidu.scalar_one
+
+-- Theorem 5.1 with the specific operators in (2).
+#print axioms CatLib.GelakiNaidu.operator
+#print axioms CatLib.GelakiNaidu.evaluation_operator
+#print axioms CatLib.GelakiNaidu.operator_iso
+#print axioms CatLib.GelakiNaidu.operator_one
+#print axioms CatLib.GelakiNaidu.operator_comp
+#print axioms CatLib.GelakiNaidu.exists_operator_basis
+#print axioms CatLib.GelakiNaidu.exists_explicit_basis
+#print axioms CatLib.GelakiNaidu.evaluation_label
+#print axioms CatLib.GelakiNaidu.simple_classification
