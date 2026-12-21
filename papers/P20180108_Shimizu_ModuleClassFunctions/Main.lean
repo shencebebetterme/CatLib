@@ -20,6 +20,7 @@ public import CatLib.TensorCategory.Module.ActionEnd.SocleDuality
 public import CatLib.TensorCategory.Module.ActionEnd.LoewyFiltration
 public import CatLib.TensorCategory.Module.ActionEnd.RegularReynolds
 public import CatLib.TensorCategory.Module.ActionEnd.SecondLayer
+public import CatLib.RepresentationTheory.ExtensionTrace.SimpleModules
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -311,3 +312,26 @@ open CatLib
 #check Loewy.splitForms_first
 #check Loewy.secondLayer
 #check Loewy.secondLayer_first
+
+-- Theorem 6.11 in the self-extension quotient (6.19).
+#check ExtensionTrace.leibniz
+#check ExtensionTrace.unit
+#check ExtensionTrace.inner
+#check ExtensionTrace.classes
+#check ExtensionTrace.trace
+#check ExtensionTrace.trace_apply
+#check ExtensionTrace.cyclic
+#check ExtensionTrace.square_zero
+#check ExtensionTrace.Block.inner_of_zero
+#check ExtensionTrace.Block.derive
+#check ExtensionTrace.Block.derive_entry
+#check ExtensionTrace.Block.zero_of_trace
+#check ExtensionTrace.Block.trace_derive
+#check ExtensionTrace.Lifts.injective
+#check ExtensionTrace.Lifts.surjective
+#check ExtensionTrace.simultaneous
+#check ExtensionTrace.radical_iff
+#check ExtensionTrace.sections
+#check ExtensionTrace.simple_injective
+#check ExtensionTrace.decomposition
+#check ExtensionTrace.decomposition_apply

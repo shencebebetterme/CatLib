@@ -20,6 +20,7 @@ import CatLib.TensorCategory.Module.ActionEnd.SocleDuality
 import CatLib.TensorCategory.Module.ActionEnd.LoewyFiltration
 import CatLib.TensorCategory.Module.ActionEnd.RegularReynolds
 import CatLib.TensorCategory.Module.ActionEnd.SecondLayer
+import CatLib.RepresentationTheory.ExtensionTrace.SimpleModules
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -311,3 +312,26 @@ open CatLib
 #print axioms Loewy.splitForms_first
 #print axioms Loewy.secondLayer
 #print axioms Loewy.secondLayer_first
+
+-- Theorem 6.11 in the self-extension quotient (6.19).
+#print axioms ExtensionTrace.leibniz
+#print axioms ExtensionTrace.unit
+#print axioms ExtensionTrace.inner
+#print axioms ExtensionTrace.classes
+#print axioms ExtensionTrace.trace
+#print axioms ExtensionTrace.trace_apply
+#print axioms ExtensionTrace.cyclic
+#print axioms ExtensionTrace.square_zero
+#print axioms ExtensionTrace.Block.inner_of_zero
+#print axioms ExtensionTrace.Block.derive
+#print axioms ExtensionTrace.Block.derive_entry
+#print axioms ExtensionTrace.Block.zero_of_trace
+#print axioms ExtensionTrace.Block.trace_derive
+#print axioms ExtensionTrace.Lifts.injective
+#print axioms ExtensionTrace.Lifts.surjective
+#print axioms ExtensionTrace.simultaneous
+#print axioms ExtensionTrace.radical_iff
+#print axioms ExtensionTrace.sections
+#print axioms ExtensionTrace.simple_injective
+#print axioms ExtensionTrace.decomposition
+#print axioms ExtensionTrace.decomposition_apply

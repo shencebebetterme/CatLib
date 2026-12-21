@@ -56,7 +56,12 @@ Write U for the right adjoint of the action. [SecondAdjoint](../../CatLib/Tensor
 * [Extension from covers](../../CatLib/CategoryTheory/Abelian/CoverExtension.lean) and [diagonal forms](../../CatLib/TensorCategory/Module/ActionEnd/DiagonalForms.lean) reduce naturality to compositions between projective covers. Products of two radical morphisms vanish in the length-two truncation.
 * [The two layers on each cover](../../CatLib/TensorCategory/Module/ActionEnd/CoverLayers.lean) split at the identity. [Simple extensions](../../CatLib/TensorCategory/Module/ActionEnd/SimpleExtensions.lean) identifies the dual of the diagonal contribution from the radical modulo its square with Mathlib's derived-category Ext via the connecting map of the cover sequence.
 
-The explicit derivation trace in Theorem 6.11 and the modular action in §7.3 remain separate tasks.
+[Theorem 6.11](../../CatLib/RepresentationTheory/ExtensionTrace/SimpleModules.lean) holds for every finite-dimensional algebra over an algebraically closed field, in arbitrary characteristic. Here the extension space is precisely the [derivation quotient (6.18)–(6.19)](../../CatLib/RepresentationTheory/ExtensionTrace/Cocycles.lean). The proof of 6.10 above uses derived-category Ext independently.
+
+* [Simultaneous density](../../CatLib/RepresentationTheory/ExtensionTrace/Density.lean) and the Jacobson radical criterion give linear sections of the simple blocks. [Restriction to the radical](../../CatLib/RepresentationTheory/ExtensionTrace/Block.lean) detects the class.
+* [Lifting](../../CatLib/RepresentationTheory/ExtensionTrace/Lift.lean) constructs derivations from a symmetric form vanishing on the radical square. It pairs the defect of a lifted column against a lifted row. [The block trace](../../CatLib/RepresentationTheory/ExtensionTrace/Trace.lean) recovers the form on the radical, without dividing by the dimension of the simple. [Assembly](../../CatLib/RepresentationTheory/ExtensionTrace/Decomposition.lean) gives the direct sum. `ExtensionTrace.decomposition_apply` specifies the map by the sum of traces.
+
+The modular action in §7.3 remains separate.
 
 ## Application to reconstruction
 
