@@ -18,10 +18,16 @@ The [binary antipode](../../CatLib/CategoryTheory/ParametricLifting.lean) has co
 
 [Theorem 3.13](../../CatLib/CategoryTheory/MonadLifting.lean) works for two arbitrary monads. The lifting datum for the left adjoint extends to a pair exactly when it is invertible. The mate of the inverse is the unique possible partner. The construction lifts the unit and counit to actual algebra morphisms.
 
+## Augmented bimonads
+
+[Regular](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/Regular.lean) defines the two comparison maps u and v on a trivial T-algebra X. They are the two Hopf operators with unitors inserted. This proves the regularity implication of Lemma 5.16 under the one-sided pre-Hopf condition.
+
+For a left regular augmentation, u identifies the free T-algebra on X with T(𝟙) ⊗ X. Comparing two algebra morphisms out of this tensor product therefore only requires testing them on the generators. This gives the [lax half-braiding](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/Crossing.lean) σ = vu⁻¹ and proves that the [multiplication](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/CentralMonoid.lean) and [coalgebra](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/CentralCoalgebra.lean) commute with σ. In [Lemma 5.15](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/LaxCenter.lean), `Regular.reconstruct` packages the resulting bialgebra in the lax center. [The comparison](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/Comparison.lean) intertwines the monad, comonoidal structure and augmentation. Right pre-Hopfness makes σ invertible.
+
 ## Pre-Hopf modules
 
 [Theorem 6.11 and Remark 6.12](../../CatLib/CategoryTheory/Monoidal/Bimonad/PreHopf.lean) are proved for right Hopf modules. The free functor is an equivalence exactly when T reflects isomorphisms and admits and preserves the coinvariant equalizers. In the reverse construction an isomorphism from a free module gives the equalizer. Its preservation follows from the split descent map. Maschke’s criterion also holds under the right pre-Hopf hypothesis.
 
 [Reversal](../../CatLib/CategoryTheory/Monoidal/Bimonad/Reversal.lean) interchanges the two fusion maps by changing tensor order while leaving the category and monad fixed. This gives [Theorem 6.11 on the left](../../CatLib/CategoryTheory/Monoidal/Bimonad/LeftDescent.lean). `LeftModule.ofCoaction` uses a left coaction M → T(𝟙) ⊗ M in the algebra category. The free coaction is T₂(𝟙,X) after applying T to the inverse left unitor. The coinvariant equalizer compares the coaction with η(𝟙) ⊗ M, inserting the left unitor. On both sides `inverse_limit` realizes the inverse equivalence by a natural family of these equalizers.
 
-The central Hopf algebra and coalgebra constructions, cross quotients and bialgebroids remain open.
+The full equivalence on augmented bimonads, the Hopf algebra criterion, the induced central coalgebra of a pre-Hopf adjunction, cross quotients and bialgebroids remain open.

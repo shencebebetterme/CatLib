@@ -7,6 +7,7 @@ module
 
 import CatLib.CategoryTheory.Monoidal.Bimonad
 import CatLib.CategoryTheory.Monoidal.Bimonad.LeftDescent
+import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.LaxCenter
 
 /-! # Hopf monads on monoidal categories
 
@@ -102,3 +103,25 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms LeftModule.fundamental_pre
 #print axioms LeftModule.inclusion
 #print axioms LeftModule.inverse_limit
+
+-- Lemmas 5.15 and 5.16. Reconstructing the bialgebra on T(𝟙).
+#print axioms Augmentation.u
+#print axioms Augmentation.v
+#print axioms Augmentation.regular
+#print axioms Augmentation.regular_right
+#print axioms Bimonad.Regular.comparison
+#print axioms Bimonad.Regular.ext
+#print axioms Bimonad.Regular.σ
+#print axioms Bimonad.Regular.s_tensor
+#print axioms Bimonad.Regular.mon
+#print axioms Bimonad.Regular.m_cross
+#print axioms Bimonad.Regular.comon
+#print axioms Bimonad.Regular.s_diagonal
+#print axioms Bimonad.Regular.m_diagonal
+#print axioms Bimonad.Regular.reconstruct
+#print axioms Bimonad.Regular.invertible
+#print axioms Bimonad.Regular.normalForm
+#print axioms Bimonad.Regular.u_mul
+#print axioms Bimonad.Regular.u_tensor
+#print axioms Bimonad.Regular.u_augmentation
+#print axioms Bimonad.Regular.u_one
