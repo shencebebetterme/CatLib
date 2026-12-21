@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Fermionic.Duality
 public import CatLib.FusionCategory.Fermionic.Fiber
+public import CatLib.FusionCategory.Fermionic.Four
 
 /-! # Bruillard et al., Fermionic Modular Categories and the 16-fold Way -/
 
@@ -89,3 +90,14 @@ open CatLib
 #check Fermionic.Extends.spectrum
 #check Fermionic.Extends.equiv
 #check Fermionic.Extends.card
+
+-- Theorem 3.1. The split criterion.
+#check Fermionic.Split
+#check Fermionic.Half
+#check Fermionic.split_iff_half
+#check Fermionic.complement
+#check Fermionic.Four
+#check Fermionic.centralizes_sVec
+#check Fermionic.restrict
+#check Fermionic.half_iff_four
+#check Fermionic.split_criterion
