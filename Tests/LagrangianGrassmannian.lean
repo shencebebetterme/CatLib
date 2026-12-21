@@ -6,6 +6,7 @@ Created: 2026-12-18 02:08:35 +08:00
 import CatLib.FusionCategory.Center.InductionHom
 import CatLib.FusionCategory.Center.GrassmannianMorita
 import CatLib.TensorCategory.Center.MoritaInverse
+import CatLib.TensorCategory.Center.InverseCriterion
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -134,3 +135,10 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.MoritaClasses.mul_eq_iff_product
 #print axioms CatLib.MoritaModule.exists_inverse
 #print axioms CatLib.MoritaModule.inv_eq_iff
+
+-- Theorem 6.2, multiplication and inversion for the given bimodules.
+#print axioms CatLib.BimoduleCategory.recovered_bimodule
+#print axioms CatLib.BimoduleCategory.dualTranslations_iff
+#print axioms CatLib.BimoduleCategory.exists_product
+#print axioms CatLib.BimoduleCategory.mul_eq_iff_product
+#print axioms CatLib.BimoduleCategory.inv_eq_iff

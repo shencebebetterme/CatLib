@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Center.InductionHom
 public import CatLib.FusionCategory.Center.GrassmannianMorita
 public import CatLib.TensorCategory.Center.MoritaInverse
+public import CatLib.TensorCategory.Center.InverseCriterion
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -139,3 +140,10 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.MoritaClasses.mul_eq_iff_product
 #check CatLib.MoritaModule.exists_inverse
 #check CatLib.MoritaModule.inv_eq_iff
+
+-- Theorem 6.2, multiplication and inversion for the given bimodules.
+#check CatLib.BimoduleCategory.recovered_bimodule
+#check CatLib.BimoduleCategory.dualTranslations_iff
+#check CatLib.BimoduleCategory.exists_product
+#check CatLib.BimoduleCategory.mul_eq_iff_product
+#check CatLib.BimoduleCategory.inv_eq_iff

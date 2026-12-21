@@ -22,6 +22,7 @@ public import CatLib.TensorCategory.Center.PositiveActionOnClasses
 public import CatLib.TensorCategory.Center.PicardCrossedModule
 public import CatLib.TensorCategory.Center.NormalizedInduction
 public import CatLib.TensorCategory.Center.MoritaInverse
+public import CatLib.TensorCategory.Center.InverseCriterion
 
 /-! # The Picard crossed module of a braided tensor category
 
@@ -506,3 +507,21 @@ open CatLib PointedPicard
 #check CatLib.MoritaClasses.mul_eq_iff_product
 #check CatLib.MoritaModule.exists_inverse
 #check CatLib.MoritaModule.inv_eq_iff
+
+-- Remark 2.11 for finite linear bimodules, with the original actions.
+#check CatLib.FiniteAbelianCategory.projective_of_injective
+#check CatLib.exact_left_of_rex
+#check CatLib.InverseBimoduleCategories.preserves_monos
+#check CatLib.InverseBimoduleCategories.exact_left
+#check CatLib.InverseBimoduleCategories.translations_fully_faithful
+#check CatLib.InverseBimoduleCategories.translation_dimension
+#check CatLib.InverseBimoduleCategories.dual_equivalence
+#check CatLib.MoritaModule.rightLinear
+#check CatLib.BimoduleCategory.exact_of_translations
+#check CatLib.BimoduleCategory.toMorita
+#check CatLib.BimoduleCategory.recovered_right
+#check CatLib.BimoduleCategory.recovered_bimodule
+#check CatLib.BimoduleCategory.dualTranslations_iff
+#check CatLib.BimoduleCategory.exists_product
+#check CatLib.BimoduleCategory.mul_eq_iff_product
+#check CatLib.BimoduleCategory.inv_eq_iff

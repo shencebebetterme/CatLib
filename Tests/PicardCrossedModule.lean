@@ -20,6 +20,7 @@ import CatLib.TensorCategory.Center.PositiveActionOnClasses
 import CatLib.TensorCategory.Center.PicardCrossedModule
 import CatLib.TensorCategory.Center.NormalizedInduction
 import CatLib.TensorCategory.Center.MoritaInverse
+import CatLib.TensorCategory.Center.InverseCriterion
 
 /-! # Picard crossed modules -/
 
@@ -501,3 +502,21 @@ open CatLib PointedPicard
 #print axioms CatLib.MoritaClasses.mul_eq_iff_product
 #print axioms CatLib.MoritaModule.exists_inverse
 #print axioms CatLib.MoritaModule.inv_eq_iff
+
+-- Remark 2.11 for finite linear bimodules, with the original actions.
+#print axioms CatLib.FiniteAbelianCategory.projective_of_injective
+#print axioms CatLib.exact_left_of_rex
+#print axioms CatLib.InverseBimoduleCategories.preserves_monos
+#print axioms CatLib.InverseBimoduleCategories.exact_left
+#print axioms CatLib.InverseBimoduleCategories.translations_fully_faithful
+#print axioms CatLib.InverseBimoduleCategories.translation_dimension
+#print axioms CatLib.InverseBimoduleCategories.dual_equivalence
+#print axioms CatLib.MoritaModule.rightLinear
+#print axioms CatLib.BimoduleCategory.exact_of_translations
+#print axioms CatLib.BimoduleCategory.toMorita
+#print axioms CatLib.BimoduleCategory.recovered_right
+#print axioms CatLib.BimoduleCategory.recovered_bimodule
+#print axioms CatLib.BimoduleCategory.dualTranslations_iff
+#print axioms CatLib.BimoduleCategory.exists_product
+#print axioms CatLib.BimoduleCategory.mul_eq_iff_product
+#print axioms CatLib.BimoduleCategory.inv_eq_iff
