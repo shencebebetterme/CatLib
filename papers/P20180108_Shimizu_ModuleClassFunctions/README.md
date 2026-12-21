@@ -37,11 +37,19 @@ Write U for the right adjoint of the action. [SecondAdjoint](../../CatLib/Tensor
 
 [ProbeNaturality](../../CatLib/CategoryTheory/Abelian/ProbeNaturality.lean) and [OnProbe](../../CatLib/TensorCategory/Module/ActionEnd/OnProbe.lean) compute U on the functor Hom(P,−) ⊗ X for projective P. The result is the internal Hom from the object representing Hom(P,−)* to X. [Nakayama](../../CatLib/TensorCategory/Module/ActionEnd/Nakayama.lean) uses a natural trivialization of the relative Serre functor to identify V(𝟙) as a Nakayama functor. It proves the linear duality Hom(X,V(𝟙)(P)) ≃ Hom(P,X)* with naturality in P and X.
 
-[SymmetricForms](../../CatLib/TensorCategory/Module/ActionEnd/SymmetricForms.lean) proves the class function and filtered comparisons of Theorem 6.9. For any topologizing subcategory the end computes the forms vanishing on the kernel in Rex of the reflector quotient. The theorem applies to every layer once the Loewy subcategories are identified. [Ext](../../CatLib/TensorCategory/Module/ActionEnd/Ext.lean) proves Theorem 7.3 and the Ext comparison for U and V. Together these give both formulas of Corollary 7.5 in every degree, using Definitions 7.1 and 7.2.
+[SymmetricForms](../../CatLib/TensorCategory/Module/ActionEnd/SymmetricForms.lean) proves the class function and filtered comparisons of Theorem 6.9. For any topologizing subcategory the end computes the forms vanishing on the kernel in Rex of the reflector quotient. [Ext](../../CatLib/TensorCategory/Module/ActionEnd/Ext.lean) proves Theorem 7.3 and the Ext comparison for U and V. Together these give both formulas of Corollary 7.5 in every degree, using Definitions 7.1 and 7.2.
 
 [TwistNaturality](../../CatLib/TensorCategory/Module/ActionEnd/TwistNaturality.lean) proves naturality of (5.3) in both inputs. A natural trivialization of S then identifies the double-dual action with the ordinary action. [TensorParameter](../../CatLib/TensorCategory/Module/ActionEnd/TensorParameter.lean) combines this with the projection formula from the relative modular object library to prove Theorems 6.9 and 7.4 for all tensor parameters. Both the Hom and Ext equivalences have naturality checks in each variable.
 
-The radical filtration and Reynolds ideals of §6, the second-layer decomposition and the modular action in §7.3 remain separate tasks.
+## The Loewy filtration and a correction to §6.2
+
+[Section 6.2 of arXiv v2](https://arxiv.org/pdf/1801.02493v2#page=26) asserts that taking the radical of each object defines a right exact functor. [Jacobson](../../CatLib/TensorCategory/Module/ActionEnd/Jacobson.lean) proves that this would force semisimplicity. The radical kills simples, so right exactness would force it to kill successive extensions along every composition series. [RadicalCounterexample](../../CatLib/TensorCategory/Module/ActionEnd/RadicalCounterexample.lean) applies the obstruction to the category of representations of Sweedler’s Hopf algebra.
+
+[Loewy](../../CatLib/TensorCategory/Module/ActionEnd/Loewy.lean) constructs the topologizing subcategory of objects killed by each iterated radical. The reflector onto this subcategory gives the capital quotient. Its pointwise kernel is the iterated radical. [SocleDuality](../../CatLib/TensorCategory/Module/ActionEnd/SocleDuality.lean) proves (6.6) and identifies the subcategories with the usual socle filtration. Stage n consists of objects of Loewy length at most n.
+
+[LoewyFiltration](../../CatLib/TensorCategory/Module/ActionEnd/LoewyFiltration.lean) takes the kernel of the same quotient **in Rex** for the radical ideal. Evaluation at projectives preserves this kernel and recovers the pointwise radical power. This gives the increasing exhaustive filtration (6.3) and the isomorphisms of Theorem 6.9 with symmetric forms vanishing on each radical ideal, using the Nakayama identification above.
+
+The Reynolds ideal comparison, the second-layer decomposition and the modular action in §7.3 remain separate tasks.
 
 ## Application to reconstruction
 

@@ -15,6 +15,9 @@ import CatLib.TensorCategory.Module.ActionEnd.SerreNaturality
 import CatLib.TensorCategory.Module.ActionEnd.SerreLineator
 import CatLib.TensorCategory.Module.ActionEnd.SymmetricForms
 import CatLib.TensorCategory.Module.ActionEnd.TensorParameter
+import CatLib.TensorCategory.Module.ActionEnd.RadicalCounterexample
+import CatLib.TensorCategory.Module.ActionEnd.SocleDuality
+import CatLib.TensorCategory.Module.ActionEnd.LoewyFiltration
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -241,3 +244,27 @@ open CatLib
 #print axioms ActionEnd.extWith
 #print axioms ActionEnd.extWith_left
 #print axioms ActionEnd.extWith_right
+
+-- The failure of pointwise right exactness in §6.2.
+#print axioms Loewy.factors_iff
+#print axioms Loewy.semisimple_of_right_exact
+#print axioms Sweedler.radical_counterexample
+
+-- Radical powers, socle layers and (6.6).
+#print axioms Loewy.stage_iff_socle
+#print axioms Loewy.stage_iff_length
+#print axioms Loewy.coradical
+#print axioms Loewy.factors_layer
+#print axioms Loewy.capitalSocle
+#print axioms Loewy.capitalSocle_eq
+#print axioms Loewy.kernel_cap
+
+-- The filtration (6.3) and the filtered symmetric form comparison.
+#print axioms Loewy.uniform
+#print axioms Loewy.stabilization
+#print axioms Loewy.ideal
+#print axioms Loewy.ideal_projective
+#print axioms Loewy.filteredForms
+#print axioms Loewy.layer_injective
+#print axioms Loewy.increasing
+#print axioms Loewy.exhaustive
