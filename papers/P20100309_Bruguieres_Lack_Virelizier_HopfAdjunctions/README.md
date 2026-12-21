@@ -36,6 +36,8 @@ For a left regular augmentation, u identifies the free T-algebra on X with T(�
 
 [Theorem 5.7 and Corollary 5.18(b)](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/HopfEquivalence.lean) identify central Hopf algebras with augmented Hopf monads. The source is the full subcategory with invertible crossing and invertible central antipode. [The corresponding object in the Drinfeld center](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/CenterObject.lean) has Mathlib’s `HopfObj` structure. [Invertibility of its antipode](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/InverseAntipode.lean) follows by composing the first opantipode identity on both sides with the antipode and applying uniqueness of convolution inverses.
 
+[Corollary 5.9](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/Representation.lean) starts with a bare Hopf monad on a braided category. An isomorphism with a standard realization pulls back the counit augmentation. Conversely, [the compatibility equation](../../CatLib/CategoryTheory/Monoidal/Bimonad/Augmentation/Compatible.lean) forces the recovered crossing to be the ambient braiding. The standard realizations use precisely braided bialgebras with an invertible antipode, via `ofBraided_hopf` and `standardHopf`.
+
 ## Pre-Hopf modules
 
 [Theorem 6.11 and Remark 6.12](../../CatLib/CategoryTheory/Monoidal/Bimonad/PreHopf.lean) are proved for right Hopf modules. The free functor is an equivalence exactly when T reflects isomorphisms and admits and preserves the coinvariant equalizers. In the reverse construction an isomorphism from a free module gives the equalizer. Its preservation follows from the split descent map. Maschke’s criterion also holds under the right pre-Hopf hypothesis.

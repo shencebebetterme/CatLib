@@ -11,6 +11,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.LaxCenter
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.RegularInverse
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.Restriction
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.HopfEquivalence
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Augmentation.Representation
 
 /-! # Hopf monads on monoidal categories
 
@@ -177,3 +178,12 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #check Bimonad.LaxCentralBialgebra.Antipode.inverse_opposite
 #check Bimonad.CentralBialg.criterion
 #check Bimonad.CentralBialg.hopfEquivalence
+
+-- Corollary 5.9 with the ambient braiding.
+#check Bimonad.Augmentation.compatible_iff
+#check Bimonad.Augmented.compatible_central
+#check Bimonad.Comparison.pull
+#check Bimonad.Comparison.lift
+#check Bimonad.CentralBialg.standardHopf
+#check Bimonad.CentralBialg.ofBraided_hopf
+#check Bimonad.CentralBialg.representable_iff
