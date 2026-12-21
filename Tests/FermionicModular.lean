@@ -10,6 +10,7 @@ import CatLib.FusionCategory.Fermionic.Fiber
 import CatLib.FusionCategory.Fermionic.Four
 import CatLib.FusionCategory.Unitarity.Deligne
 import CatLib.FusionCategory.Fermionic.UnitarySixteen
+import CatLib.FusionCategory.Fermionic.EvenClosures
 
 /-! # Bruillard et al., Fermionic Modular Categories and the 16-fold Way -/
 
@@ -138,3 +139,12 @@ open CatLib
 #print axioms Fermionic.UnitaryExtends.spectrum
 #print axioms Fermionic.UnitaryExtends.equiv
 #print axioms Fermionic.UnitaryExtends.card
+
+-- Theorem 3.16.
+#print axioms Fermionic.unitary_subcategory
+#print axioms Fermionic.Extends.unitary_base
+#print axioms SlTwo.SU2.even_half
+#print axioms SlTwo.SU2.slight_even
+#print axioms SlTwo.SU2.ambient
+#print axioms SlTwo.SU2.ambient_extends
+#print axioms SlTwo.SU2.even_sixteen
