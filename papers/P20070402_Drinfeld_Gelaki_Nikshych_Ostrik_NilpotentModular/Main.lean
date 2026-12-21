@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Witt.IntegralPrimePower
 public import CatLib.FusionCategory.Witt.GroupTheoreticalCriterion
 public import CatLib.FusionCategory.Deligne.BraidedFactorization
 public import CatLib.FusionCategory.Grading.NilpotentDimensions
+public import CatLib.FusionCategory.Witt.PrimePowerDoubleTransfer
 
 /-! # Group-theoretical properties of nilpotent modular categories
 
@@ -151,3 +152,18 @@ open CatLib CatLib.ClosedSimpleClasses
 #check Witt.class_zero_of_prime_power_charge_one
 #check Witt.prime_power_double_iff
 #check Witt.p_group_double_iff
+
+-- Theorem 1.3 over the ground field.
+#check CommonBraidedForm.symm
+#check CommonBraidedForm.tannakian_pull
+#check CommonBraidedForm.lagrangian_pull
+#check CommonBraidedForm.lagrangian_iff
+#check IntegralPerronRibbon
+#check IsIntegralFusion.perronRibbon
+#check FusionCenter.PositiveRibbon.integralPerron
+#check BraidedBaseChange.gauss_term
+#check CommonBraidedForm.gauss_nat_iff
+#check Witt.twistedDouble_order_iff
+#check Witt.charge_one_iff_gauss_nat
+#check Witt.prime_power_double_iff_over
+#check Witt.p_group_double_iff_over
