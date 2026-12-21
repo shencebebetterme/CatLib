@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Unitarity.Equivalences
 public import CatLib.FusionCategory.Unitarity.ModuleEquivalences
+public import CatLib.FusionCategory.Unitarity.Polar.Semisimple
 
 /-! # Uniqueness of unitary structure for unitarizable fusion categories
 
@@ -70,3 +71,34 @@ open CatLib CatLib.Unitary
 #check Modules.boundary_commute
 #check Modules.normalize
 #check Modules.equivalence
+
+-- Sections 1.4–2.1. Polar decomposition and the arbitrary semisimple case.
+#check CStarCategory.Positive
+#check CStarCategory.Positive.has_root
+#check CStarCategory.Positive.intertwine
+#check CStarCategory.root_natural
+#check CStarCategory.modulus_positive
+#check CStarCategory.phase_unitary
+#check CStarCategory.polar
+#check CStarCategory.root_square_natural
+#check CStarCategory.positive_iff
+#check CStarCategory.positive_root
+#check CStarCategory.natural_polar
+#check CStarCategory.dagger_equivalence
+#check CStarCategory.Resolution.orthogonal
+#check CStarCategory.Resolution.orthogonal_proj
+#check CStarCategory.SemisimpleDagger.model
+#check structure_quotient
+#check phase_left
+#check phase_right
+#check unitaryPart
+#check unitaryPart_unitary
+#check PositiveStructure
+#check positive_extend
+#check polar_structures
+#check HasPolarFactorization
+#check categorified_polar
+#check semisimple_of_sums
+#check dagger_model_unique
+#check semisimple_polar
+#check semisimple_equivalence

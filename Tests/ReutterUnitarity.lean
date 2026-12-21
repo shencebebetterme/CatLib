@@ -7,6 +7,7 @@ module
 
 import CatLib.FusionCategory.Unitarity.Equivalences
 import CatLib.FusionCategory.Unitarity.ModuleEquivalences
+import CatLib.FusionCategory.Unitarity.Polar.Semisimple
 
 /-! # Uniqueness of unitary structure for unitarizable fusion categories
 
@@ -70,3 +71,34 @@ open CatLib CatLib.Unitary
 #print axioms Modules.boundary_commute
 #print axioms Modules.normalize
 #print axioms Modules.equivalence
+
+-- Sections 1.4–2.1. Polar decomposition and the arbitrary semisimple case.
+#print axioms CStarCategory.Positive
+#print axioms CStarCategory.Positive.has_root
+#print axioms CStarCategory.Positive.intertwine
+#print axioms CStarCategory.root_natural
+#print axioms CStarCategory.modulus_positive
+#print axioms CStarCategory.phase_unitary
+#print axioms CStarCategory.polar
+#print axioms CStarCategory.root_square_natural
+#print axioms CStarCategory.positive_iff
+#print axioms CStarCategory.positive_root
+#print axioms CStarCategory.natural_polar
+#print axioms CStarCategory.dagger_equivalence
+#print axioms CStarCategory.Resolution.orthogonal
+#print axioms CStarCategory.Resolution.orthogonal_proj
+#print axioms CStarCategory.SemisimpleDagger.model
+#print axioms structure_quotient
+#print axioms phase_left
+#print axioms phase_right
+#print axioms unitaryPart
+#print axioms unitaryPart_unitary
+#print axioms PositiveStructure
+#print axioms positive_extend
+#print axioms polar_structures
+#print axioms HasPolarFactorization
+#print axioms categorified_polar
+#print axioms semisimple_of_sums
+#print axioms dagger_model_unique
+#print axioms semisimple_polar
+#print axioms semisimple_equivalence

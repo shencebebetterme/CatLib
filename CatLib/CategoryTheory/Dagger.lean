@@ -87,4 +87,13 @@ abbrev homNormedSpace (X Y : C) : letI := homNormedAddCommGroup X Y
 
 end CStarCategory
 
+namespace Unitary
+
+/-- The underlying functor respects the specified adjoints. -/
+def PreservesDagger {A B : Type*} [Category* A] [Category* B] [DaggerCategory A] [DaggerCategory B]
+    (F : A ⥤ B) : Prop :=
+  ∀ {X Y : A} (f : X ⟶ Y), F.map (dagger f) = dagger (F.map f)
+
+end Unitary
+
 end CatLib

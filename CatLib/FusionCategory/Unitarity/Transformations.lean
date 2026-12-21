@@ -20,13 +20,9 @@ set_option backward.isDefEq.respectTransparency false
 variable {C D : Type*} [Category* C] [Category* D]
   [UnitaryFusionCategory C] [UnitaryFusionCategory D]
 
-/-- The underlying functor respects the specified adjoints. -/
-def PreservesDagger {A B : Type*} [Category* A] [Category* B] [DaggerCategory A] [DaggerCategory B]
-    (F : A ⥤ B) : Prop :=
-  ∀ {X Y : A} (f : X ⟶ Y), F.map (dagger f) = dagger (F.map f)
-
 /-- A dagger functor with unitary structure maps. -/
-structure IsUnitary (F : C ⥤ D) [F.Monoidal] : Prop where
+structure IsUnitary {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C]
+    [MonoidalCategory D] [DaggerCategory C] [DaggerCategory D] (F : C ⥤ D) [F.Monoidal] : Prop where
   map : PreservesDagger F
   unit : dagger (ε F) = η F
   tensor (X Y : C) : dagger (μ F X Y) = δ F X Y

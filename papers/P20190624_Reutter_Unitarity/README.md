@@ -6,11 +6,20 @@ David Reutter · [arXiv v2](https://arxiv.org/abs/1906.09710v2) · [Paper](https
 
 | Statement | Lean result | Scope |
 | --- | --- | --- |
-| Proposition 2.3 | [`dagger_model`](../../CatLib/FusionCategory/Unitarity/Functors.lean) | A complex linear additive functor from a semisimple category has an isomorphic dagger model on the same objects. The categories are locally finite abelian C*-categories. |
+| Propositions 1.1–1.2, Corollary 1.3 | [Natural polar decomposition](../../CatLib/CategoryTheory/Dagger/Polar/Natural.lean) | Arbitrary C*-categories, with no uniform norm bound on the given transformation. |
+| Theorem 2.2 | [`categorified_polar`](../../CatLib/FusionCategory/Unitarity/Polar/Factorization.lean) | Starting with a monoidal equivalence and a dagger model of the underlying functor, construct the unitary equivalence and a positive tensor structure on the identity of the target. |
+| Proposition 2.3 | [`SemisimpleDagger.model`](../../CatLib/CategoryTheory/Dagger/Polar/Model.lean) and [`dagger_equivalence`](../../CatLib/CategoryTheory/Dagger/Polar/Equivalence.lean) | A complex linear additive functor has an isomorphic dagger model on the same objects, unique up to unitary natural isomorphism. A dagger equivalence admits a dagger quasi-inverse with unitary unit and counit. |
+| Corollary 2.4 | [`semisimple_polar` and `semisimple_equivalence`](../../CatLib/FusionCategory/Unitarity/Polar/Semisimple.lean) | Arbitrarily many simple classes. Only the source must be semisimple. |
 | Theorem 1 | [`unitary_model` and `equivalence`](../../CatLib/FusionCategory/Unitarity/Equivalences.lean) | A fully faithful linear tensor functor between unitary fusion categories admits a unitary model. For an equivalence the conclusion includes the new equivalence and a monoidal natural isomorphism. |
 | Theorem 2 | [`unitary_comparison`](../../CatLib/FusionCategory/Unitarity/Transformations.lean) | Every monoidal natural isomorphism between unitary tensor functors is pointwise unitary. The proof only needs linearity of the source functor and works without an equivalence hypothesis. |
 | Theorem 5 | [`braided_equivalence`](../../CatLib/FusionCategory/Unitarity/Equivalences.lean) | The new model preserves the braiding. |
 | Theorem 8 | [`Modules.equivalence`](../../CatLib/FusionCategory/Unitarity/ModuleEquivalences.lean) | An equivalence of finite semisimple unitary module categories for one unitary fusion category has a unitary model and an isomorphism in the category of module functors. The acting category and both modules share a morphism universe. Decomposable modules are allowed. |
+
+## Polar decomposition
+
+The [square-root argument](../../CatLib/CategoryTheory/Dagger/Polar/Intertwining.lean) proves naturality across different objects by solving the homogeneous Sylvester equation for two positive operators. In the semisimple case each object is a finite direct sum of objects with scalar endomorphisms. [Orthogonalizing these sums](../../CatLib/CategoryTheory/Dagger/Polar/DirectSum.lean) uses the positive square root of the Gram operator. No abelian, rigidity or simple-unit assumption is needed.
+
+The [unitary part](../../CatLib/FusionCategory/Unitarity/Polar/Tensorator.lean) satisfies all monoidal coherence laws by fullness. The [comparison of two structures on an equivalence](../../CatLib/CategoryTheory/Monoidal/StructureQuotient.lean) then yields the positive autoequivalence. Both orientations of its binary comparison are positive. The original functor is monoidally isomorphic to the composite. Without finiteness this leaves a positive factor, as in Remark 2.5.
 
 ## Finite proof
 
@@ -20,4 +29,4 @@ Take a [natural root](../../CatLib/FusionCategory/Unitarity/Gauge.lean) of `a⁻
 
 For modules the [finiteness argument](../../CatLib/FusionCategory/Unitarity/FiniteLineators.lean) bounds the multiplicity of a simple module functor by the dimension of ordinary natural transformations to the fixed functor. [Iteration](../../CatLib/FusionCategory/Unitarity/ModuleIteration.lean) then gives one correction for all acting objects and all module objects.
 
-The uniqueness claims here compare two given structures via a given underlying equivalence. The reader does not package the forgetful 2-functors of Corollaries 3 and 7 or formalize the general infinite W*-category polar decomposition.
+The uniqueness claims here compare two given structures via a given underlying equivalence. The reader does not package the forgetful 2-functors of Corollaries 3 and 7.
