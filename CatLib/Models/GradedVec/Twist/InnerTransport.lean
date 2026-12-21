@@ -19,13 +19,14 @@ attribute [local instance] diagramConvolution diagramConvolutionLinear diagramCo
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 4096
+variable {𝕜 : Type} [Field 𝕜]
 variable {G : Type} [Group G]
-local notation "h₀" => trivialTwist ℂ G
-local notation "V" => Untwisted ℂ G
-local notation "Z" => Center (Untwisted ℂ G)
+local notation "h₀" => trivialTwist 𝕜 G
+local notation "V" => Untwisted 𝕜 G
+local notation "Z" => Center (Untwisted 𝕜 G)
 open Functor.LaxMonoidal ScalarCocycle
-variable (p q : MulAut G) (j l : scalarCocycles G ℂˣ)
-local notation "U" => Center.forget (Untwisted ℂ G)
+variable (p q : MulAut G) (j l : scalarCocycles G 𝕜ˣ)
+local notation "U" => Center.forget (Untwisted 𝕜 G)
 
 theorem transport_product (X Y : Z) {a b c d g : G} (x : G)
     (e : c*d=g) (r : c*x=x*a) (s : d*x=x*b) (t : g*x=x*(a*b))
@@ -41,13 +42,13 @@ underlying graded object, compatibly with tensor products. -/
 theorem innerTransport (x : G) :
     MonoidallyIsomorphic ((U) ⋙ scalarAuto (MulAut.conj x) 1) (U) := by
   let p := MulAut.conj x
-  let F := scalarAuto p 1
+  let F := scalarAuto (𝕜 := 𝕜) p 1
   have c (a : G) : p a * x = x * a := by simp [p,mul_assoc]
   let e : (U) ⋙ F ≅ (U) := NatIso.ofComponents
-    (fun X => ObjectProperty.isoMk (IsFinite ℂ G) (Discrete.natIso fun ⟨a⟩ =>
+    (fun X => ObjectProperty.isoMk (IsFinite 𝕜 G) (Discrete.natIso fun ⟨a⟩ =>
       (centralTransport X x (c a)).toModuleIso)) (by
         intro X Y f
-        apply ObjectProperty.hom_ext (IsFinite ℂ G)
+        apply ObjectProperty.hom_ext (IsFinite 𝕜 G)
         apply NatTrans.ext
         funext ⟨a⟩
         apply ModuleCat.hom_ext
@@ -58,14 +59,14 @@ theorem innerTransport (x : G) :
   change (μ F X.1 Y.1 ≫ F.map (𝟙 _)) ≫ e.hom.app (X ⊗ Y) =
     (e.hom.app X ⊗ₘ e.hom.app Y) ≫ 𝟙 _
   rw [F.map_id, Category.comp_id, Category.comp_id]
-  apply ObjectProperty.hom_ext (IsFinite ℂ G)
+  apply ObjectProperty.hom_ext (IsFinite 𝕜 G)
   apply homogeneousTensor_ext
   intro a b v w
   change centralTransport (X ⊗ Y) x (c (a*b))
       ((μ F X.1 Y.1).hom.app ⟨a*b⟩ (pureTensor _ _ rfl v w)) =
     (e.hom.app X ⊗ₘ e.hom.app Y).hom.app ⟨a*b⟩ (pureTensor _ _ rfl v w)
   erw [scalarAuto_tensor p 1 X.1 Y.1 rfl v w, tensor_pure (e.hom.app X) (e.hom.app Y) v w,
-    show ((1 : scalarCocycles G ℂˣ).val a b : ℂ) = 1 from rfl,one_smul]
+    show ((1 : scalarCocycles G 𝕜ˣ).val a b : 𝕜) = 1 from rfl,one_smul]
   exact transport_product X Y x (p.map_mul a b).symm (c a) (c b) (c (a*b)) v w
 
 end CatLib.TwistedGradedVec

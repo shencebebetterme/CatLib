@@ -29,18 +29,21 @@ def inductionHom (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C]
 namespace TwistedGradedVec
 attribute [local instance] fusionCategory_center FusionCategory.center braidedFusionCenter
 open ScalarCocycle
+variable {𝕜 : Type} [Field 𝕜] [IsAlgClosed 𝕜] [CharZero 𝕜]
 variable {G : Type} [Group G] [Fintype G]
-local notation "V" => Untwisted ℂ G
-local notation "π₂" => classes G ℂˣ
-local notation "D" => inductionHom ℂ (Untwisted ℂ G)
+local notation "V" => Untwisted 𝕜 G
+local notation "π₂" => classes G 𝕜ˣ
+local notation "D" => inductionHom 𝕜 (Untwisted 𝕜 G)
 
-theorem inductionHom_apply (p : MulAut G) (j : scalarCocycles G ℂˣ) :
-    (D) (tensorAutEquiv G ⟨π₂ j,p⟩) = inductionClass p⁻¹ j :=
+omit [CharZero 𝕜] in
+theorem inductionHom_apply (p : MulAut G) (j : scalarCocycles G 𝕜ˣ) :
+    (D) (tensorAutEquiv (𝕜 := 𝕜) G ⟨π₂ j,p⟩) = inductionClass p⁻¹ j :=
   congrArg (D) (realizeAut_apply p j)
 
+omit [CharZero 𝕜] in
 theorem inductionHom_ker :
-    ((D).comp (tensorAutEquiv G).toMonoidHom).ker =
-      (MulAut.conj (G := G)).range.map (SemidirectProduct.inr (φ := action G ℂˣ)) := by
+    ((D).comp (tensorAutEquiv (𝕜 := 𝕜) G).toMonoidHom).ker =
+      (MulAut.conj (G := G)).range.map (SemidirectProduct.inr (φ := action G 𝕜ˣ)) := by
   ext ⟨c,p⟩
   obtain ⟨j,rfl⟩ := classes_surjective c
   rw [MonoidHom.mem_ker,MonoidHom.comp_apply,MulEquiv.coe_toMonoidHom,
@@ -54,7 +57,7 @@ theorem inductionHom_ker :
     exact ⟨r ▸ h,congrArg SemidirectProduct.left eq.symm⟩
 
 theorem inductionHom_range :
-    (D).range = MulAction.stabilizer (BraidedAutEquivClass ℂ (Center (V))) (canonicalCopy G).val := by
+    (D).range = MulAction.stabilizer (BraidedAutEquivClass 𝕜 (Center (V))) (canonicalCopy (𝕜 := 𝕜) G).val := by
   ext a
   rw [mem_stabilizer_iff_induced]
   constructor

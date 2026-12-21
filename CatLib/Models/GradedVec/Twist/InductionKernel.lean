@@ -20,35 +20,36 @@ attribute [local instance] diagramConvolution diagramConvolutionLinear diagramCo
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 4096
+variable {𝕜 : Type} [Field 𝕜] [IsAlgClosed 𝕜]
 variable {G : Type} [Group G] [Fintype G]
-local notation "h₀" => trivialTwist ℂ G
-local notation "V" => Untwisted ℂ G
-local notation "Z" => Center (Untwisted ℂ G)
+local notation "h₀" => trivialTwist 𝕜 G
+local notation "V" => Untwisted 𝕜 G
+local notation "Z" => Center (Untwisted 𝕜 G)
 open Functor.LaxMonoidal ScalarCocycle
-variable (p q : MulAut G) (j l : scalarCocycles G ℂˣ)
+variable (p q : MulAut G) (j l : scalarCocycles G 𝕜ˣ)
 open RegularTransport
-local notation "U" => Center.forget (Untwisted ℂ G)
+local notation "U" => Center.forget (Untwisted 𝕜 G)
 open FusionCenter
 attribute [local instance] centerRigid
 
 /-- A pullback and a two-cocycle give a braided class in the center. -/
-def inductionClass (p : MulAut G) (j : scalarCocycles G ℂˣ) :
-    BraidedAutEquivClass ℂ Z := induce ℂ (scalarAuto p j)
+def inductionClass (p : MulAut G) (j : scalarCocycles G 𝕜ˣ) :
+    BraidedAutEquivClass 𝕜 Z := induce 𝕜 (scalarAuto p j)
 
-theorem inductionClass_congr (h : classes G ℂˣ j = classes G ℂˣ l) :
+theorem inductionClass_congr (h : classes G 𝕜ˣ j = classes G 𝕜ˣ l) :
     inductionClass p j = inductionClass p l :=
-  (induce_eq_iff ℂ _ _).mpr ((scalarAuto_congr p j l h).whiskerLeft (U))
+  (induce_eq_iff 𝕜 _ _).mpr ((scalarAuto_congr p j l h).whiskerLeft (U))
 
 theorem inductionClass_mul :
     inductionClass q l * inductionClass p j = inductionClass (p*q) (l * pull q j) := by
   unfold inductionClass
   rw [← induce_comp]
-  exact (induce_eq_iff ℂ _ _).mpr ((scalarAuto_comp p q j l).whiskerLeft (U))
+  exact (induce_eq_iff 𝕜 _ _).mpr ((scalarAuto_comp p q j l).whiskerLeft (U))
 
 /-- Nikshych–Riepel 6.5. Testing the monoidal isomorphism on a single
 bundle forces both inner conjugation and a scalar coboundary. -/
 theorem inductionClass_eq_one_iff :
-    inductionClass p j = 1 ↔ (∃ x : G, p = MulAut.conj x) ∧ classes G ℂˣ j = 1 := by
+    inductionClass p j = 1 ↔ (∃ x : G, p = MulAut.conj x) ∧ classes G 𝕜ˣ j = 1 := by
   rw [inductionClass,induce_eq_one_iff]
   constructor
   · intro h
@@ -56,6 +57,6 @@ theorem inductionClass_eq_one_iff :
     exact KernelTest.necessary p j i
   · rintro ⟨⟨x,rfl⟩,h⟩
     exact (innerTransport x).symm.trans ((scalarAuto_congr _ 1 j
-      ((map_one (classes G ℂˣ)).trans h.symm)).whiskerLeft (U))
+      ((map_one (classes G 𝕜ˣ)).trans h.symm)).whiskerLeft (U))
 
 end CatLib.TwistedGradedVec

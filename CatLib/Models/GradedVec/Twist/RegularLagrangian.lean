@@ -20,20 +20,21 @@ attribute [local instance] centerRigid FusionCategory.center
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 
-variable {G : Type} [Group G] [Fintype G] {ω : G → G → G → ℂˣ}
+variable {𝕜 : Type} [Field 𝕜] [IsAlgClosed 𝕜] [CharZero 𝕜]
+variable {G : Type} [Group G] [Fintype G] {ω : G → G → G → 𝕜ˣ}
     (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
     (T U : Mon (Center (TwistedGradedVec ω h)))
 local notation "V" => TwistedGradedVec ω h
 
 include n in
-theorem fullSupport_bot_of_unitMultiplicity (lag : IsLagrangianAlgebra ℂ T.X)
-    (ge : Fintype.card G ≤ Module.finrank ℂ (T.X.1 ⟶ 𝟙_ V)) :
-    ∃ (γ : (⊥ : Subgroup G) → (⊥ : Subgroup G) → ℂˣ)
+theorem fullSupport_bot_of_unitMultiplicity (lag : IsLagrangianAlgebra 𝕜 T.X)
+    (ge : Fintype.card G ≤ Module.finrank 𝕜 (T.X.1 ⟶ 𝟙_ V)) :
+    ∃ (γ : (⊥ : Subgroup G) → (⊥ : Subgroup G) → 𝕜ˣ)
       (hγ : IsSubgroupAlgebraCochain ω ⊥ γ), Nonempty (T ≅ hγ.fullSupport.algebra h n) := by
   obtain ⟨H,γ,hγ,⟨e⟩⟩ := (lagrangian_iff_fullSupport h n T).mp lag
   let i := (Center.forget V).mapIso ((Mon.forget _).mapIso e)
-  have eq : Module.finrank ℂ (T.X.1 ⟶ 𝟙_ V) = H.index :=
-    (Linear.homCongr ℂ i (Iso.refl _)).finrank_eq.trans (hγ.fullSupport.unitMultiplicity h n)
+  have eq : Module.finrank 𝕜 (T.X.1 ⟶ 𝟙_ V) = H.index :=
+    (Linear.homCongr 𝕜 i (Iso.refl _)).finrank_eq.trans (hγ.fullSupport.unitMultiplicity h n)
   rw [eq,← Nat.card_eq_fintype_card,← H.index_mul_card] at ge
   have bot : H = ⊥ := by
     apply Subgroup.card_eq_one.mp
@@ -43,10 +44,10 @@ theorem fullSupport_bot_of_unitMultiplicity (lag : IsLagrangianAlgebra ℂ T.X)
   exact ⟨γ,hγ,⟨e⟩⟩
 
 include n in
-theorem regularLagrangian_unique (lt : IsLagrangianAlgebra ℂ T.X)
-    (lu : IsLagrangianAlgebra ℂ U.X)
-    (mt : Fintype.card G ≤ Module.finrank ℂ (T.X.1 ⟶ 𝟙_ V))
-    (mu : Fintype.card G ≤ Module.finrank ℂ (U.X.1 ⟶ 𝟙_ V)) :
+theorem regularLagrangian_unique (lt : IsLagrangianAlgebra 𝕜 T.X)
+    (lu : IsLagrangianAlgebra 𝕜 U.X)
+    (mt : Fintype.card G ≤ Module.finrank 𝕜 (T.X.1 ⟶ 𝟙_ V))
+    (mu : Fintype.card G ≤ Module.finrank 𝕜 (U.X.1 ⟶ 𝟙_ V)) :
     Nonempty (T ≅ U) := by
   obtain ⟨γ,hγ,⟨e⟩⟩ := fullSupport_bot_of_unitMultiplicity h n T lt mt
   obtain ⟨ψ,hψ,⟨f⟩⟩ := fullSupport_bot_of_unitMultiplicity h n U lu mu

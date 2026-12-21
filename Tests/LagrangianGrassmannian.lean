@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-18 02:08:35 +08:00
 -/
 import CatLib.FusionCategory.Center.InductionHom
+import CatLib.FusionCategory.Center.GrassmannianMorita
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -57,6 +58,7 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms morita_untwisted_iff
 #print axioms equivalent_of_morita_untwisted
 #print axioms CentralCondensation.exists_pointedCenter_with_multiplicities
+#print axioms HasIndependentAction.exists_marked_center_over
 #print axioms HasIndependentAction.exists_marked_center
 #print axioms Deequivariantization.functions_faithful
 #print axioms Deequivariantization.simple_image_iff_functions
@@ -67,7 +69,10 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms BraidedAutEquivClass.finite
 #print axioms BraidedAutEquivClass.smul_eq_iff
 #print axioms BraidedAutEquivClass.smul_eq_iff_simple
+#print axioms ClosedSimpleClasses.ribbonLagrangian_iff_tannakian
+#print axioms ClosedSimpleClasses.IsRibbonLagrangian.smul_over
 #print axioms ClosedSimpleClasses.IsRibbonLagrangian.smul
+#print axioms centerRibbon_perron
 #print axioms centerRibbon_positive
 #print axioms grassmannian
 #print axioms RepCopy
@@ -112,3 +117,13 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms induced_transport
 #print axioms ActsBy.induce
 #print axioms induction_action
+
+-- Theorem 6.2 and Corollaries 7.7–7.8 on exact Morita classes.
+#print axioms MoritaClasses.leftToRight
+#print axioms MoritaClasses.leftToRight_mk
+#print axioms MoritaClasses.leftToRight_product
+#print axioms TwistedGradedVec.brauerPicard_order
+#print axioms TwistedGradedVec.brauerPicardEquiv
+#print axioms stabilizerBimodule
+#print axioms stabilizerBimodule_injective
+#print axioms mem_stabilizerBimodule_iff

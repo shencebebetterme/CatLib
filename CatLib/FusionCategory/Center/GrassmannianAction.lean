@@ -20,21 +20,23 @@ attribute [local instance] Abelian.hasFiniteBiproducts centerRigid fusionCategor
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 4096
+variable {𝕜 : Type} [Field 𝕜] [IsAlgClosed 𝕜] [CharZero 𝕜]
 variable {G : Type} [Group G] [Fintype G]
 namespace TwistedGradedVec
 open BraidedAutEquivClass
 open SubgroupDatum
-local notation "V" => Untwisted ℂ G
-local notation "Z" => Center (Untwisted ℂ G)
-local notation "A" => BraidedAutEquivClass ℂ (Center (Untwisted ℂ G))
-local notation "Sub" => ClosedSimpleClasses ℂ (Center (Untwisted ℂ G))
+local notation "V" => Untwisted 𝕜 G
+local notation "Z" => Center (Untwisted 𝕜 G)
+local notation "A" => BraidedAutEquivClass 𝕜 (Center (Untwisted 𝕜 G))
+local notation "Sub" => ClosedSimpleClasses 𝕜 (Center (Untwisted 𝕜 G))
 open GradedVec
-local notation "h₀" => trivialTwist ℂ G
-local notation "Triples" => DoubleTriple (fun _ _ _ : G => (1 : ℂˣ))
-variable (p : MulAut G) (j : scalarCocycles G ℂˣ)
+local notation "h₀" => trivialTwist 𝕜 G
+local notation "Triples" => DoubleTriple (fun _ _ _ : G => (1 : 𝕜ˣ))
+variable (p : MulAut G) (j : scalarCocycles G 𝕜ˣ)
 
+omit [IsAlgClosed 𝕜] [CharZero 𝕜] in
 theorem trivial_normalized (G : Type) [Group G] :
-    IsNormalizedAssociator (fun _ _ _ : G => (1 : ℂˣ)) :=
+    IsNormalizedAssociator (fun _ _ _ : G => (1 : 𝕜ˣ)) :=
   ⟨fun _ _ => rfl,fun _ _ => rfl,fun _ _ => rfl⟩
 
 /-- Proposition 7.11 in alternating bicharacter coordinates. The pullback p
@@ -44,14 +46,14 @@ theorem induction_action (P : Triples) (hp : P.Alternating) :
       inductionClass p j • P.subcategory (h₀) = Q.subcategory (h₀) ∧
       (∀ a, a ∈ Q.K ↔ p a ∈ P.K) ∧
       ∀ a ∈ Q.K, ∀ b ∈ Q.K, Q.B a b = j.val a b / j.val b a * P.B (p a) (p b) := by
-  let n := trivial_normalized G
+  let n := trivial_normalized (𝕜 := 𝕜) G
   have w := (P.lagrangian_iff (h₀) n).mpr hp
-  have s := w.smul (centerRibbon_positive (h₀)) (inductionClass p j)
+  have s := w.smul_over (centerRibbon_perron (h₀)) (inductionClass p j)
   obtain ⟨⟨Q,hq⟩,e⟩ := (DoubleTriple.lagrangianClassification (h₀) n).surjective ⟨_,s⟩
   have eq : inductionClass p j • P.subcategory (h₀) = Q.subcategory (h₀) :=
     (congrArg Subtype.val e).symm
   refine ⟨Q,hq,eq,?_⟩
-  let E := linearMapEquivalence (k := ℂ) (scalarAuto p j)
+  let E := linearMapEquivalence (k := 𝕜) (scalarAuto p j)
   have im (X : Z) : P.objects (h₀) X ↔ Q.objects (h₀) (E.equiv.functor.obj X) := by
     rw [← P.subcategory_property (h₀) n,← Q.subcategory_property (h₀) n]
     exact (smul_eq_iff E _ _).mp eq X
@@ -69,8 +71,8 @@ theorem induction_action (P : Triples) (hp : P.Alternating) :
       have b := (Q.subcategory (h₀)).property.prop_of_iso i.symm t
       rw [Q.subcategory_property (h₀) n] at b
       have nz : HasFlux W a := (Q.regular_support (h₀) n a).mpr ha
-      let : Nontrivial ((eval ℂ a).obj ((Center.forget V).obj W)) := nz
-      let r := (eval ℂ a).mapIso ((Center.forget V).mapIso i.symm)
+      let : Nontrivial ((eval 𝕜 a).obj ((Center.forget V).obj W)) := nz
+      let r := (eval 𝕜 a).mapIso ((Center.forget V).mapIso i.symm)
       have nz' : HasFlux X (p a) := r.toLinearEquiv.injective.nontrivial
       exact ((im X).mpr b _ nz').choose
     · intro ha

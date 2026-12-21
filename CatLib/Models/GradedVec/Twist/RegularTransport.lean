@@ -19,17 +19,18 @@ attribute [local instance] diagramConvolution diagramConvolutionLinear diagramCo
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 4096
+variable {𝕜 : Type} [Field 𝕜]
 variable {G : Type} [Group G] [Fintype G]
-local notation "h₀" => trivialTwist ℂ G
-local notation "V" => Untwisted ℂ G
-local notation "Z" => Center (Untwisted ℂ G)
+local notation "h₀" => trivialTwist 𝕜 G
+local notation "V" => Untwisted 𝕜 G
+local notation "Z" => Center (Untwisted 𝕜 G)
 namespace RegularTransport
 
-def diagram (G : Type) : Discrete G ⥤ ModuleCat ℂ :=
-  Discrete.functor fun _ => ModuleCat.of ℂ (G → ℂ)
+def diagram (G : Type) : Discrete G ⥤ ModuleCat 𝕜 :=
+  Discrete.functor fun _ => ModuleCat.of 𝕜 (G → 𝕜)
 
 omit [Fintype G] in
-def shift (x : G) : (G → ℂ) ≃ₗ[ℂ] (G → ℂ) where
+def shift (x : G) : (G → 𝕜) ≃ₗ[𝕜] (G → 𝕜) where
   toFun f y := f (x*y)
   invFun f y := f (x⁻¹*y)
   left_inv f := by funext; simp
@@ -38,7 +39,7 @@ def shift (x : G) : (G → ℂ) ≃ₗ[ℂ] (G → ℂ) where
   map_smul' _ _ := rfl
 
 def action (G : Type) [Group G] :
-    ConjugationAction (fun _ _ _ : G => (1 : ℂˣ)) (diagram G) where
+    ConjugationAction (fun _ _ _ : G => (1 : 𝕜ˣ)) (diagram (𝕜 := 𝕜) G) where
   transport x _ := shift x
   comp x y _ _ v := by
     simp only [doubleTheta,one_mul,div_one,Units.val_one,one_smul]
@@ -46,19 +47,19 @@ def action (G : Type) [Group G] :
     funext z
     exact congrArg v (mul_assoc x y z).symm
 
-def bundle (G : Type) [Group G] [Fintype G] : Center (Untwisted ℂ G) :=
-  let X : Untwisted ℂ G := ⟨diagram G,Set.toFinite _,fun _ =>
-    inferInstanceAs (Module.Finite ℂ (G → ℂ))⟩
-  ConjugationAction.centerObject (X := X) (trivialTwist ℂ G) (action G)
+def bundle (G : Type) [Group G] [Fintype G] : Center (Untwisted 𝕜 G) :=
+  let X : Untwisted 𝕜 G := ⟨diagram (𝕜 := 𝕜) G,Set.toFinite _,fun _ =>
+    inferInstanceAs (Module.Finite 𝕜 (G → 𝕜))⟩
+  ConjugationAction.centerObject (X := X) (trivialTwist 𝕜 G) (action (𝕜 := 𝕜) G)
 
-local notation "R" => bundle G
+local notation "R" => bundle (𝕜 := 𝕜) G
 
-theorem transport {a b : G} (x : G) (p : a*x=x*b) (v : G → ℂ) :
+theorem transport {a b : G} (x : G) (p : a*x=x*b) (v : G → 𝕜) :
     centralTransport (R) x p v = shift x v :=
-  centralTransport_centerObject (X := (R).1) (action G) x p v
+  centralTransport_centerObject (X := (R).1) (action (𝕜 := 𝕜) G) x p v
 
 omit [Fintype G] in
-def mask (t a : G) : (G → ℂ) →ₗ[ℂ] (G → ℂ) where
+def mask (t a : G) : (G → 𝕜) →ₗ[𝕜] (G → 𝕜) where
   toFun f y := if y⁻¹*a*y = t then f y else 0
   map_add' f g := by funext y; by_cases h : y⁻¹*a*y = t <;> simp [h]
   map_smul' r f := by funext y; by_cases h : y⁻¹*a*y = t <;> simp [h]
@@ -77,18 +78,18 @@ def projection (t : G) : (R) ⟶ (R) :=
 
 def multiply : (R) ⊗ (R) ⟶ (R) := by
   let m : ((R) ⊗ (R)).1.obj ⟶ diagram G :=
-    Discrete.natTrans fun ⟨g⟩ => convolutionDesc (g := g) (diagram G) (diagram G) fun _ _ _ =>
-      ModuleCat.ofHom (LinearMap.mul' ℂ (G → ℂ))
-  have val {a b g : G} (p : a*b=g) (v w : G → ℂ) :
-      m.app ⟨g⟩ (pureTensor (diagram G) (diagram G) p v w) = v*w := by
-    change convolutionDesc (diagram G) (diagram G) (fun _ _ _ =>
-      ModuleCat.ofHom (LinearMap.mul' ℂ (G → ℂ))) (pureTensor _ _ p v w) = _
+    Discrete.natTrans fun ⟨g⟩ => convolutionDesc (g := g) (diagram (𝕜 := 𝕜) G) (diagram (𝕜 := 𝕜) G) fun _ _ _ =>
+      ModuleCat.ofHom (LinearMap.mul' 𝕜 (G → 𝕜))
+  have val {a b g : G} (p : a*b=g) (v w : G → 𝕜) :
+      m.app ⟨g⟩ (pureTensor (diagram (𝕜 := 𝕜) G) (diagram (𝕜 := 𝕜) G) p v w) = v*w := by
+    change convolutionDesc (diagram (𝕜 := 𝕜) G) (diagram (𝕜 := 𝕜) G) (fun _ _ _ =>
+      ModuleCat.ofHom (LinearMap.mul' 𝕜 (G → 𝕜))) (pureTensor _ _ p v w) = _
     rw [desc_pure]
     rfl
   refine homOfTransport (ObjectProperty.homMk m) ?_
   intro a b x p v
   change m.app ⟨b⟩ (centralTransport ((R) ⊗ (R)) x p v) = centralTransport (R) x p (m.app ⟨a⟩ v)
-  induction v using convolution_induction (diagram G) (diagram G) a with
+  induction v using convolution_induction (diagram (𝕜 := 𝕜) G) (diagram (𝕜 := 𝕜) G) a with
   | zero => erw [map_zero, map_zero, map_zero, map_zero]
   | add _ _ hv hw => simp only [map_add,hv,hw]
   | pure c d t v w =>
@@ -103,10 +104,10 @@ def multiply : (R) ⊗ (R) ⟶ (R) := by
     erw [val,val,transport,transport,transport]
     rfl
 
-theorem multiply_apply {a b g : G} (p : a*b=g) (v w : G → ℂ) :
-    (multiply (G := G)).f.hom.app ⟨g⟩ (pureTensor (diagram G) (diagram G) p v w) = v*w := by
-  change convolutionDesc (diagram G) (diagram G) (fun _ _ _ =>
-    ModuleCat.ofHom (LinearMap.mul' ℂ (G → ℂ))) (pureTensor _ _ p v w) = _
+theorem multiply_apply {a b g : G} (p : a*b=g) (v w : G → 𝕜) :
+    (multiply (𝕜 := 𝕜) (G := G)).f.hom.app ⟨g⟩ (pureTensor (diagram (𝕜 := 𝕜) G) (diagram (𝕜 := 𝕜) G) p v w) = v*w := by
+  change convolutionDesc (diagram (𝕜 := 𝕜) G) (diagram (𝕜 := 𝕜) G) (fun _ _ _ =>
+    ModuleCat.ofHom (LinearMap.mul' 𝕜 (G → 𝕜))) (pureTensor _ _ p v w) = _
   rw [desc_pure]
   rfl
 

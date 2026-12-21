@@ -76,14 +76,15 @@ theorem exists_etaleDatum (hL : IsConnectedEtaleAlgebraObject k L.X) :
 
 end
 
-variable {G : Type} [Group G] [Fintype G] {ω : G → G → G → ℂˣ}
+variable {𝕜 : Type} [Field 𝕜] [IsAlgClosed 𝕜] [CharZero 𝕜]
+variable {G : Type} [Group G] [Fintype G] {ω : G → G → G → 𝕜ˣ}
     (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
     (L : Mon (Center (TwistedGradedVec ω h)))
 
 /-- The connected étale algebras in Z(Vec_G^ω) are precisely the algebras
 A(H,F,γ,ε) for admissible F ◁ H ≤ G, up to algebra isomorphism. -/
 theorem connectedEtale_iff_datum :
-    IsConnectedEtaleAlgebraObject ℂ L.X ↔
+    IsConnectedEtaleAlgebraObject 𝕜 L.X ↔
       ∃ P : TwistedEtaleDatum ω, Nonempty (L ≅ P.algebra h n) := by
   refine ⟨exists_etaleDatum h n L,?_⟩
   rintro ⟨P,⟨e⟩⟩
@@ -94,8 +95,8 @@ theorem connectedEtale_iff_datum :
 /-- Lagrangian algebras are the full-support models A(H,H,γ,ε_γ). This
 classification follows from the connected étale classification and |H/F|². -/
 theorem lagrangian_iff_fullSupport :
-    IsLagrangianAlgebra ℂ L.X ↔
-      ∃ (H : Subgroup G) (γ : H → H → ℂˣ) (hγ : IsSubgroupAlgebraCochain ω H γ),
+    IsLagrangianAlgebra 𝕜 L.X ↔
+      ∃ (H : Subgroup G) (γ : H → H → 𝕜ˣ) (hγ : IsSubgroupAlgebraCochain ω H γ),
         Nonempty (L ≅ hγ.fullSupport.algebra h n) := by
   constructor
   · intro lag

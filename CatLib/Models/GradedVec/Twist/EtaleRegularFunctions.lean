@@ -49,20 +49,21 @@ theorem TwistedEtaleDatum.unitMultiplicity [IsAlgClosed k] :
 end
 
 namespace TwistedGradedVec
-variable {G : Type} [Group G] [Fintype G] {ω : G → G → G → ℂˣ}
+variable {𝕜 : Type} [Field 𝕜] [IsAlgClosed 𝕜] [CharZero 𝕜]
+variable {G : Type} [Group G] [Fintype G] {ω : G → G → G → 𝕜ˣ}
     (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
     (T : Mon (Center (TwistedGradedVec ω h)))
 
 include n in
 /-- A connected étale algebra T with dim Hom(UT,𝟙) ≥ |G| has trivial
 stabilizer. Its algebra endomorphisms embed into the grading group. -/
-theorem end_embedding_of_unitMultiplicity (et : IsConnectedEtaleAlgebraObject ℂ T.X)
-    (ge : Fintype.card G ≤ Module.finrank ℂ (T.X.1 ⟶ 𝟙_ (TwistedGradedVec ω h))) :
+theorem end_embedding_of_unitMultiplicity (et : IsConnectedEtaleAlgebraObject 𝕜 T.X)
+    (ge : Fintype.card G ≤ Module.finrank 𝕜 (T.X.1 ⟶ 𝟙_ (TwistedGradedVec ω h))) :
     ∃ f : End T →* G, Function.Injective f := by
   obtain ⟨P,⟨e⟩⟩ := exists_etaleDatum h n T et
   let i := (Center.forget (TwistedGradedVec ω h)).mapIso ((Mon.forget _).mapIso e)
-  have eq : Module.finrank ℂ (T.X.1 ⟶ 𝟙_ (TwistedGradedVec ω h)) = P.H.index :=
-    (Linear.homCongr ℂ i (Iso.refl _)).finrank_eq.trans (P.unitMultiplicity h n)
+  have eq : Module.finrank 𝕜 (T.X.1 ⟶ 𝟙_ (TwistedGradedVec ω h)) = P.H.index :=
+    (Linear.homCongr 𝕜 i (Iso.refl _)).finrank_eq.trans (P.unitMultiplicity h n)
   rw [eq,← Nat.card_eq_fintype_card,← P.H.index_mul_card] at ge
   have bot : P.H = ⊥ := by
     apply Subgroup.card_eq_one.mp

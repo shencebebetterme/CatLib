@@ -6,6 +6,7 @@ Created: 2026-12-18 02:08:32 +08:00
 module
 
 public import CatLib.FusionCategory.Center.InductionHom
+public import CatLib.FusionCategory.Center.GrassmannianMorita
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -62,6 +63,7 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check morita_untwisted_iff
 #check equivalent_of_morita_untwisted
 #check CentralCondensation.exists_pointedCenter_with_multiplicities
+#check HasIndependentAction.exists_marked_center_over
 #check HasIndependentAction.exists_marked_center
 #check Deequivariantization.functions_faithful
 #check Deequivariantization.simple_image_iff_functions
@@ -72,7 +74,10 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check BraidedAutEquivClass.finite
 #check BraidedAutEquivClass.smul_eq_iff
 #check BraidedAutEquivClass.smul_eq_iff_simple
+#check ClosedSimpleClasses.ribbonLagrangian_iff_tannakian
+#check ClosedSimpleClasses.IsRibbonLagrangian.smul_over
 #check ClosedSimpleClasses.IsRibbonLagrangian.smul
+#check centerRibbon_perron
 #check centerRibbon_positive
 #check grassmannian
 #check RepCopy
@@ -117,3 +122,13 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check induced_transport
 #check ActsBy.induce
 #check induction_action
+
+-- Theorem 6.2 and Corollaries 7.7–7.8 on exact Morita classes.
+#check MoritaClasses.leftToRight
+#check MoritaClasses.leftToRight_mk
+#check MoritaClasses.leftToRight_product
+#check TwistedGradedVec.brauerPicard_order
+#check TwistedGradedVec.brauerPicardEquiv
+#check stabilizerBimodule
+#check stabilizerBimodule_injective
+#check mem_stabilizerBimodule_iff

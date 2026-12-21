@@ -143,9 +143,10 @@ def toSubgroupCenter : P.algebra h n ⟶ subgroupFullCenter h P.F P.γ P.assoc :
 
 end
 
-variable {G : Type} [Group G] [Fintype G] {ω : G → G → G → ℂˣ}
+variable {𝕜 : Type} [Field 𝕜] [IsAlgClosed 𝕜] [CharZero 𝕜]
+variable {G : Type} [Group G] [Fintype G] {ω : G → G → G → 𝕜ˣ}
     (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
-    {H K : Subgroup G} {φ : H → H → ℂˣ} {ψ : K → K → ℂˣ}
+    {H K : Subgroup G} {φ : H → H → 𝕜ˣ} {ψ : K → K → 𝕜ˣ}
     (hφ : IsSubgroupAlgebraCochain ω H φ) (hψ : IsSubgroupAlgebraCochain ω K ψ)
 
 /-- A(H,H,γ,ε_γ) ≅ Z(k_γ[H]) as algebras in Z(Vec_G^ω).
@@ -167,8 +168,8 @@ theorem fullSupport_iso_of_morita (mor : AlgebraMoritaEquivalent
     Nonempty (hφ.fullSupport.algebra h n ≅ hψ.fullSupport.algebra h n) := by
   let B := SubgroupAlgebra.algebra H (Set.toFinite _) φ hφ h
   let D := SubgroupAlgebra.algebra K (Set.toFinite _) ψ hψ h
-  obtain ⟨i⟩ := FullCenter.algebraIso_of_morita (FullCenter.ofFusion ℂ B.X)
-    (FullCenter.ofFusion ℂ D.X) mor
+  obtain ⟨i⟩ := FullCenter.algebraIso_of_morita (FullCenter.ofFusion 𝕜 B.X)
+    (FullCenter.ofFusion 𝕜 D.X) mor
   exact ⟨fullSupportIsoFullCenter h n hφ ≪≫ (CommMon.forget₂Mon _).mapIso i ≪≫
     (fullSupportIsoFullCenter h n hψ).symm⟩
 

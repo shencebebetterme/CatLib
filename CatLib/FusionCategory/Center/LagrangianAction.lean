@@ -29,11 +29,55 @@ attribute [local instance] Abelian.hasFiniteBiproducts centerRigid FusionCategor
 set_option backward.isDefEq.respectTransparency false
 
 namespace HasIndependentAction
-variable {D : Type*} [Category.{0} D] [FusionCategory ℂ D] [BraidedCategory D]
+section
+variable {𝕜 : Type} [Field 𝕜] [IsAlgClosed 𝕜] [CharZero 𝕜]
+variable {D : Type*} [Category.{0} D] [FusionCategory 𝕜 D] [BraidedCategory D]
     {L : Mon D} {Q : Type} [Group Q] [Finite Q]
 
 /-- Keep the unit multiplicities for all objects, so that the simple
 constituents of L can be read off in the newly constructed center. -/
+theorem exists_marked_center_over (ρ : Q →* End L)
+    (faithful : Function.Injective fun q => (ρ q).asHom.hom)
+    (lag : IsLagrangianAlgebra 𝕜 L.X) (nd : IsMugerNondegenerate D)
+    (dim : fusionFPDim 𝕜 L.X = Nat.card Q)
+    (ge : fusionFPDim 𝕜 L.X ≤ (Module.finrank 𝕜 (L.X ⟶ L.X) : ℝ)) :
+    ∃ (ω : Q → Q → Q → 𝕜ˣ) (h : IsAssociatorCocycle ω)
+      (E : LinearBraidedEquivalence 𝕜 D (Center (TwistedGradedVec ω h))),
+      IsNormalizedAssociator ω ∧
+      ∀ X : D, Module.finrank 𝕜 ((E.equiv.functor.obj X).1 ⟶ 𝟙_ (TwistedGradedVec ω h)) =
+        Module.finrank 𝕜 (X ⟶ L.X) := by
+  let := Fintype.ofFinite Q
+  let := lag.1.1.1
+  rw [Nat.card_eq_fintype_card] at dim
+  have le : Fintype.card Q ≤ Module.finrank 𝕜 (L.X ⟶ L.X) := by
+    rw [dim] at ge
+    exact_mod_cast ge
+  obtain ⟨K,g,fin,η,h,n,E,card,mult⟩ :=
+    CentralCondensation.exists_pointedCenter_with_multiplicities L.X lag nd ge
+  have size : Fintype.card Q = Fintype.card K := Nat.cast_injective (R := ℝ) (dim.symm.trans card)
+  let F := E.equiv.functor
+  let T := F.mapMon.obj L
+  have et : IsConnectedEtaleAlgebraObject 𝕜 T.X := (lag.map E.equiv).1
+  obtain ⟨p,inj⟩ := TwistedGradedVec.end_embedding_of_unitMultiplicity h n T et
+    (size.symm.le.trans (le.trans (mult L.X).symm.le))
+  let i := p.comp ((F.mapMon.mapEnd L).comp ρ)
+  have mono : Function.Injective i := by
+    intro a b eq
+    have m : F.mapMon.map (ρ a).asHom = F.mapMon.map (ρ b).asHom :=
+      congrArg End.asHom (inj eq)
+    exact faithful (congrArg Mon.Hom.hom (F.mapMon.map_injective m))
+  let e : Q ≃* K := MulEquiv.ofBijective i ((Fintype.bijective_iff_injective_and_card i).mpr
+    ⟨mono,size⟩)
+  let B := TwistedGradedVec.regrade e h
+  refine ⟨_,h.comap e.toMonoidHom,E.trans (braidedEquivalence B),n.comap e.toMonoidHom,fun X => ?_⟩
+  exact (unitMultiplicity_map 𝕜 B (E.equiv.functor.obj X)).trans (mult X)
+
+end
+
+variable {D : Type*} [Category.{0} D] [FusionCategory ℂ D] [BraidedCategory D]
+    {L : Mon D} {Q : Type} [Group Q] [Finite Q]
+
+/-- Over the complex numbers one can also choose a unitary cocycle. -/
 theorem exists_marked_center (ρ : Q →* End L)
     (faithful : Function.Injective fun q => (ρ q).asHom.hom)
     (lag : IsLagrangianAlgebra ℂ L.X) (nd : IsMugerNondegenerate D)
@@ -45,36 +89,12 @@ theorem exists_marked_center (ρ : Q →* End L)
       ∀ X : D, Module.finrank ℂ ((E.equiv.functor.obj X).1 ⟶ 𝟙_ (TwistedGradedVec ω h)) =
         Module.finrank ℂ (X ⟶ L.X) := by
   let := Fintype.ofFinite Q
-  let := lag.1.1.1
-  rw [Nat.card_eq_fintype_card] at dim
-  have le : Fintype.card Q ≤ Module.finrank ℂ (L.X ⟶ L.X) := by
-    rw [dim] at ge
-    exact_mod_cast ge
-  obtain ⟨K,g,fin,η,h,n,E,card,mult⟩ :=
-    CentralCondensation.exists_pointedCenter_with_multiplicities L.X lag nd ge
-  have size : Fintype.card Q = Fintype.card K := Nat.cast_injective (R := ℝ) (dim.symm.trans card)
-  let F := E.equiv.functor
-  let T := F.mapMon.obj L
-  have et : IsConnectedEtaleAlgebraObject ℂ T.X := (lag.map E.equiv).1
-  obtain ⟨p,inj⟩ := TwistedGradedVec.end_embedding_of_unitMultiplicity h n T et
-    (size.symm.le.trans (le.trans (mult L.X).symm.le))
-  let i := p.comp ((F.mapMon.mapEnd L).comp ρ)
-  have mono : Function.Injective i := by
-    intro a b eq
-    have m : F.mapMon.map (ρ a).asHom = F.mapMon.map (ρ b).asHom :=
-      congrArg End.asHom (inj eq)
-    exact faithful (congrArg Mon.Hom.hom (F.mapMon.map_injective m))
-  let e : Q ≃* K := MulEquiv.ofBijective i ((Fintype.bijective_iff_injective_and_card i).mpr
-    ⟨mono,size⟩)
+  obtain ⟨η,h,E,n,mult⟩ := exists_marked_center_over ρ faithful lag nd dim ge
   obtain ⟨ω,hω,nω,u,j,hj⟩ := h.exists_unitary n
   let := TwistedGradedVec.gaugeMonoidal h hω hj
   let A := TwistedGradedVec.changeTwist h hω
-  let B := TwistedGradedVec.regrade e hω
-  let U := E.trans (braidedEquivalence A)
-  refine ⟨_,hω.comap e.toMonoidHom,U.trans (braidedEquivalence B),
-    nω.comap e.toMonoidHom,fun _ _ _ => u _ _ _,fun X => ?_⟩
-  exact (unitMultiplicity_map ℂ B (U.equiv.functor.obj X)).trans
-    ((unitMultiplicity_map ℂ A (E.equiv.functor.obj X)).trans (mult X))
+  refine ⟨ω,hω,E.trans (braidedEquivalence A),nω,u,fun X => ?_⟩
+  exact (unitMultiplicity_map ℂ A (E.equiv.functor.obj X)).trans (mult X)
 
 /-- A Lagrangian with a full set of independent Q-symmetries reconstructs
 a normalized U(1)-valued cocycle ω on Q and a linear braided equivalence D ≃ᵇʳ Z(Vec_Q^ω). -/

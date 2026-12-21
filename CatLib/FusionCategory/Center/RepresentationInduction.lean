@@ -20,20 +20,21 @@ attribute [local instance] Abelian.hasFiniteBiproducts centerRigid fusionCategor
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 4096
+variable {𝕜 : Type} [Field 𝕜] [IsAlgClosed 𝕜] [CharZero 𝕜]
 variable {G : Type} [Group G] [Fintype G]
 namespace TwistedGradedVec
 open BraidedAutEquivClass
 open SubgroupDatum
-local notation "V" => Untwisted ℂ G
-local notation "Z" => Center (Untwisted ℂ G)
-local notation "A" => BraidedAutEquivClass ℂ (Center (Untwisted ℂ G))
-local notation "Sub" => ClosedSimpleClasses ℂ (Center (Untwisted ℂ G))
+local notation "V" => Untwisted 𝕜 G
+local notation "Z" => Center (Untwisted 𝕜 G)
+local notation "A" => BraidedAutEquivClass 𝕜 (Center (Untwisted 𝕜 G))
+local notation "Sub" => ClosedSimpleClasses 𝕜 (Center (Untwisted 𝕜 G))
 
 /-- Nikshych–Riepel, Lemma 6.10. -/
 theorem mem_stabilizer_iff_induced (a : A) :
-    a ∈ MulAction.stabilizer (A) (canonicalCopy G).val ↔
-    ∃ (P : V ⥤ V) (_ : P.Monoidal) (_ : P.IsEquivalence) (_ : P.Additive) (_ : P.Linear ℂ),
-      a = induce ℂ P := by
+    a ∈ MulAction.stabilizer (A) (canonicalCopy (𝕜 := 𝕜) G).val ↔
+    ∃ (P : V ⥤ V) (_ : P.Monoidal) (_ : P.IsEquivalence) (_ : P.Additive) (_ : P.Linear 𝕜),
+      a = induce 𝕜 P := by
   refine Quotient.inductionOn a fun E => ?_
   change of E ∈ _ ↔ _
   rw [mem_stabilizer_iff,induction_image]

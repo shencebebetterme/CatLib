@@ -19,23 +19,24 @@ attribute [local instance] diagramConvolution diagramConvolutionLinear diagramCo
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 4096
+variable {𝕜 : Type} [Field 𝕜]
 variable {G : Type} [Group G]
-local notation "h₀" => trivialTwist ℂ G
-local notation "V" => Untwisted ℂ G
-local notation "Z" => Center (Untwisted ℂ G)
+local notation "h₀" => trivialTwist 𝕜 G
+local notation "V" => Untwisted 𝕜 G
+local notation "Z" => Center (Untwisted 𝕜 G)
 open Functor.LaxMonoidal ScalarCocycle
-variable (p q : MulAut G) (j l : scalarCocycles G ℂˣ)
+variable (p q : MulAut G) (j l : scalarCocycles G 𝕜ˣ)
 
 section
-variable [(changeTwist (trivialTwist ℂ G) (trivialTwist ℂ G)).functor.Monoidal]
+variable [(changeTwist (trivialTwist 𝕜 G) (trivialTwist 𝕜 G)).functor.Monoidal]
 
-theorem lineScalars_tensor (hj : ∀ a b, (tensoratorAut (h₀) (h₀) (line ℂ a) (line ℂ b)).hom =
-    (j.val a b : ℂ) • 𝟙 _) (X Y : GradedVec ℂ G)
+theorem lineScalars_tensor (hj : ∀ a b, (tensoratorAut (h₀) (h₀) (line 𝕜 a) (line 𝕜 b)).hom =
+    (j.val a b : 𝕜) • 𝟙 _) (X Y : GradedVec 𝕜 G)
     {a b : G} (v : X.obj.obj ⟨a⟩) (w : Y.obj.obj ⟨b⟩) :
     (tensoratorAut (h₀) (h₀) X Y).hom.hom.app ⟨a*b⟩ (pureTensor X.obj Y.obj rfl v w) =
-      (j.val a b : ℂ) • pureTensor X.obj Y.obj rfl v w := by
-  let m : line ℂ a ⊗ line ℂ b ⟶ X ⊗ Y := fromLine v ⊗ₘ fromLine w
-  let z := pureTensor (line ℂ a).obj (line ℂ b).obj rfl (lineVector a) (lineVector b)
+      (j.val a b : 𝕜) • pureTensor X.obj Y.obj rfl v w := by
+  let m : line 𝕜 a ⊗ line 𝕜 b ⟶ X ⊗ Y := fromLine v ⊗ₘ fromLine w
+  let z := pureTensor (line 𝕜 a).obj (line 𝕜 b).obj rfl (lineVector a) (lineVector b)
   have e : m.hom.app ⟨a*b⟩ z = pureTensor X.obj Y.obj rfl v w := by
     refine (tensorHom_pureTensor _ _ rfl (fromLine v).hom (fromLine w).hom
       (lineVector a) (lineVector b)).trans ?_
@@ -43,24 +44,24 @@ theorem lineScalars_tensor (hj : ∀ a b, (tensoratorAut (h₀) (h₀) (line ℂ
   have n := tensoratorAut_natural (h₀) (h₀) (fromLine v) (fromLine w)
   rw [hj a b, Linear.smul_comp,Category.id_comp] at n
   rw [← e]
-  exact congrArg (fun f : line ℂ a ⊗ line ℂ b ⟶ X ⊗ Y => f.hom.app ⟨a*b⟩ z) n
+  exact congrArg (fun f : line 𝕜 a ⊗ line 𝕜 b ⟶ X ⊗ Y => f.hom.app ⟨a*b⟩ z) n
 
 /-- Every monoidal structure on the underlying identity is a scalar twist. -/
 theorem changeTwist_scalar :
-    ∃ j : scalarCocycles G ℂˣ, MonoidallyIsomorphic (changeTwist (h₀) (h₀)).functor
+    ∃ j : scalarCocycles G 𝕜ˣ, MonoidallyIsomorphic (changeTwist (h₀) (h₀)).functor
       (scalarAuto 1 j) := by
   choose t ht using exists_lineTensoratorScalar (h₀) (h₀)
-  let j : scalarCocycles G ℂˣ := ⟨t,mem_iff.mpr (isAssociatorGauge_of_lineScalars (h₀) (h₀) ht)⟩
+  let j : scalarCocycles G 𝕜ˣ := ⟨t,mem_iff.mpr (isAssociatorGauge_of_lineScalars (h₀) (h₀) ht)⟩
   let i : (changeTwist (h₀) (h₀)).functor ≅ scalarAuto 1 j :=
-    NatIso.ofComponents (fun X => ObjectProperty.isoMk (IsFinite ℂ G)
+    NatIso.ofComponents (fun X => ObjectProperty.isoMk (IsFinite 𝕜 G)
       (Discrete.natIso fun ⟨a⟩ => Iso.refl (X.obj.obj ⟨a⟩))) (by
         intro X Y f
-        apply ObjectProperty.hom_ext (IsFinite ℂ G)
+        apply ObjectProperty.hom_ext (IsFinite 𝕜 G)
         apply NatTrans.ext
         funext ⟨a⟩
         exact (Category.comp_id (f.hom.app ⟨a⟩)).trans (Category.id_comp _).symm)
   refine ⟨j,i,isMonoidal_of_tensor i.hom (fun X Y => ?_)⟩
-  apply ObjectProperty.hom_ext (IsFinite ℂ G)
+  apply ObjectProperty.hom_ext (IsFinite 𝕜 G)
   apply homogeneousTensor_ext
   intro a b v w
   change (tensoratorAut (h₀) (h₀) X Y).hom.hom.app ⟨a*b⟩ (pureTensor X.obj Y.obj rfl v w) =
@@ -71,20 +72,20 @@ theorem changeTwist_scalar :
 
 end
 
-theorem scalar_of_linePreserving (F : V ⥤ V) [F.Monoidal] [F.Additive] [F.Linear ℂ]
-    (preserves : ∀ a : G, Nonempty (F.obj (line ℂ a) ≅ line ℂ a)) :
-    ∃ j : scalarCocycles G ℂˣ, MonoidallyIsomorphic F (scalarAuto 1 j) := by
+theorem scalar_of_linePreserving (F : V ⥤ V) [F.Monoidal] [F.Additive] [F.Linear 𝕜]
+    (preserves : ∀ a : G, Nonempty (F.obj (line 𝕜 a) ≅ line 𝕜 a)) :
+    ∃ j : scalarCocycles G 𝕜ˣ, MonoidallyIsomorphic F (scalarAuto 1 j) := by
   obtain ⟨e⟩ := iso_changeTwist_of_preserves_lines (h₀) (h₀) F preserves
   let := Functor.Monoidal.transport e
-  obtain ⟨j,h⟩ := changeTwist_scalar (G := G)
+  obtain ⟨j,h⟩ := changeTwist_scalar (𝕜 := 𝕜) (G := G)
   exact ⟨j,MonoidallyIsomorphic.trans ⟨e,Functor.Monoidal.natTransIsMonoidal_of_transport e⟩ h⟩
 
 /-- Normal form for an arbitrary linear tensor autoequivalence. -/
-theorem exists_scalarAuto (F : V ⥤ V) [F.Monoidal] [F.IsEquivalence] [F.Additive] [F.Linear ℂ] :
-    ∃ (p : MulAut G) (j : scalarCocycles G ℂˣ), MonoidallyIsomorphic F (scalarAuto p j) := by
+theorem exists_scalarAuto (F : V ⥤ V) [F.Monoidal] [F.IsEquivalence] [F.Additive] [F.Linear 𝕜] :
+    ∃ (p : MulAut G) (j : scalarCocycles G 𝕜ˣ), MonoidallyIsomorphic F (scalarAuto p j) := by
   let : F.asEquivalence.functor.Monoidal := (inferInstance : F.Monoidal)
   let q : MulAut G := gradingGroupOfEquivalence _ (h₀) (h₀) F.asEquivalence
-  have pr (a : G) : Nonempty ((F ⋙ scalarAuto q 1).obj (line ℂ a) ≅ line ℂ a) := by
+  have pr (a : G) : Nonempty ((F ⋙ scalarAuto q 1).obj (line 𝕜 a) ≅ line 𝕜 a) := by
     obtain ⟨e⟩ := maps_line_to_gradingGroupOfEquivalence (h₀) (h₀) F.asEquivalence a
     exact ⟨(scalarAuto q 1).mapIso e ≪≫ regradeLine q (h₀) a⟩
   obtain ⟨j,h⟩ := scalar_of_linePreserving _ pr
