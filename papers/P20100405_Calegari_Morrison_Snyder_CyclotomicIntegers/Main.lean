@@ -26,6 +26,7 @@ public import CatLib.Models.WZW.ExceptionalThree.Witness
 public import CatLib.Models.WZW.ExceptionalThree.Grading
 public import CatLib.Models.WZW.ExceptionalThree.Extension
 public import CatLib.Models.WZW.ExceptionalThree.Rules.Table
+public import CatLib.OperatorAlgebra.Subfactor.Scaling
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -570,3 +571,23 @@ open CatLib CatLib.CyclotomicMean
 #check WZW.ExceptionalThree.Rules.Cycle.rotate
 #check WZW.ExceptionalThree.Rules.Frame.eight
 #check WZW.ExceptionalThree.Rules.fusion_rules
+
+-- The Pimsner–Popa presentation of finite index.
+#check CatLib.Subfactor.Inclusion
+#check CatLib.Subfactor.Basis
+#check CatLib.Subfactor.Basis.expand_star
+#check CatLib.Subfactor.Basis.balanced
+#check CatLib.Subfactor.Basis.element_index
+#check CatLib.Subfactor.Basis.index_eq
+#check CatLib.Subfactor.Basis.trace_right
+#check CatLib.Subfactor.Frame.cyclic
+#check CatLib.Subfactor.Frame.dim_eq
+#check CatLib.Subfactor.Frame.Orthogonal.positive
+#check CatLib.Subfactor.Frame.sum_dim
+#check CatLib.Subfactor.Basis.orthogonal
+#check CatLib.Subfactor.Basis.dim
+#check CatLib.Subfactor.Basis.positive
+#check CatLib.Subfactor.Basis.adjunction
+#check CatLib.Subfactor.Basis.coefficientIso
+#check CatLib.Subfactor.Basis.selfAdjunction
+#check CatLib.Subfactor.Basis.scaling

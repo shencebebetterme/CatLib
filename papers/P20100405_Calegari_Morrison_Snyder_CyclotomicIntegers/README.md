@@ -21,6 +21,12 @@ In detail, [the module action and its right adjoint](../../CatLib/FusionCategory
 
 [Theorem 1.0.8](https://arxiv.org/pdf/1004.0665v2#page=3) is checked in this presentation by [principal_small and canonical_small](../../CatLib/TwoCategory/PrincipalGraph.lean). The latter dispenses with the graph entirely. After applying any field automorphism, the canonical dimension is a ratio of sums of squared absolute values by the two matrix equations. [small_graph_index](../../CatLib/FusionCategory/Dimension/SmallIndex.lean) proves that an index in (4, 4 + 10/33] realized this way is either 3 + 2 cos(2π/7) or (5 + √13)/2. Subtracting two gives one of the five small houses. [Three have a conjugate equal to their negative](../../CatLib/NumberTheory/SmallHouse/Negative.lean), which would force a negative conjugate of the index. Every conjugate is a square of a real eigenvalue. The argument includes the upper endpoint.
 
+### Finite index in the basis presentation
+
+For the operator-algebraic side, [Basis.lean](../../CatLib/OperatorAlgebra/Subfactor/Basis.lean) uses scalar centers, a unital trace-preserving bimodule expectation E and a finite left Pimsner–Popa basis. See [Anantharaman–Popa, §§8–9](https://www.math.ucla.edu/~popa/Books/IIun.pdf#page=156) for the finite-index criterion and the dimension convention. The index is the trace of the Gram projection, computed as the sum of the traces of E(bᵢ bᵢ*). The proof works with redundant finite frames. In particular, the index is basis-independent and ∑ bᵢ* bᵢ is this scalar times the identity.
+
+[Coinduction.lean](../../CatLib/OperatorAlgebra/Subfactor/Coinduction.lean) proves the reverse adjunction to restriction. The resulting self-adjoint endofunctor on left N-modules has coefficient the N–N bimodule M. [Basis.scaling](../../CatLib/OperatorAlgebra/Subfactor/Scaling.lean) proves that this operation multiplies projective module dimension by the index. This step uses the tracial identity for right multiplication on M. Existence of the basis from the Hilbert-space definition of finite index is external.
+
 ### An explicit degree bound
 
 [degree_bound](../../CatLib/NumberTheory/CyclotomicOutliers/DegreeBound.lean) gives an integer bound for the degree of a cyclotomic integer of house at most H with at most K conjugates outside the closed disk of radius four, provided its own modulus is at least 4 + 1/q. All three inputs are natural numbers and q is positive. This proof is independent of the ultrafilter argument above.
