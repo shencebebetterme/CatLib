@@ -23,6 +23,7 @@ public import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePairGroup
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.Restriction
 public import CatLib.FusionCategory.Pointed.Classical.Permutation
 public import CatLib.FusionCategory.Pointed.Classical.Singleton
+public import CatLib.FusionCategory.Pointed.Classical.Quaternion
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -370,3 +371,16 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.QuaternionEight.singleton
 #check CatLib.QuaternionEight.parameters
 #check CatLib.Dihedral.exclude_center
+
+-- Equation (41) and detection of dihedral multipliers.
+#check CatLib.ScalarCocycle.central_root
+#check CatLib.ScalarCocycle.lift_inversion
+#check CatLib.ScalarCocycle.lift_pair
+#check CatLib.InversionPair.dihedral
+#check CatLib.InversionPair.quaternion
+#check CatLib.ScalarCocycle.quaternion
+#check CatLib.ScalarCocycle.dihedral
+#check CatLib.QuaternionEight.ker_action
+#check CatLib.QuaternionEight.onto
+#check CatLib.QuaternionEight.outerEquiv
+#check CatLib.QuaternionEight.symmetric

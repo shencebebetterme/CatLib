@@ -21,6 +21,7 @@ import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePairGroup
 import CatLib.FusionCategory.Pointed.CyclicOrbit.Restriction
 import CatLib.FusionCategory.Pointed.Classical.Permutation
 import CatLib.FusionCategory.Pointed.Classical.Singleton
+import CatLib.FusionCategory.Pointed.Classical.Quaternion
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -365,3 +366,16 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.QuaternionEight.singleton
 #print axioms CatLib.QuaternionEight.parameters
 #print axioms CatLib.Dihedral.exclude_center
+
+-- Equation (41) and detection of dihedral multipliers.
+#print axioms CatLib.ScalarCocycle.central_root
+#print axioms CatLib.ScalarCocycle.lift_inversion
+#print axioms CatLib.ScalarCocycle.lift_pair
+#print axioms CatLib.InversionPair.dihedral
+#print axioms CatLib.InversionPair.quaternion
+#print axioms CatLib.ScalarCocycle.quaternion
+#print axioms CatLib.ScalarCocycle.dihedral
+#print axioms CatLib.QuaternionEight.ker_action
+#print axioms CatLib.QuaternionEight.onto
+#print axioms CatLib.QuaternionEight.outerEquiv
+#print axioms CatLib.QuaternionEight.symmetric
