@@ -16,6 +16,7 @@ import CatLib.Models.WZW.OddOrthogonal.Square
 import CatLib.Models.WZW.OddOrthogonal.Sequences
 import CatLib.Models.WZW.OddOrthogonal.PrimeDetection
 import CatLib.FusionCategory.Signature.Pointed.Kernel
+import CatLib.FusionCategory.Signature.Pointed.Generators
 
 /-! # Higher central charges and Witt groups
 
@@ -247,3 +248,22 @@ open CatLib
 #print axioms Signature.Pointed.paired_or_single
 #print axioms Signature.Pointed.kernel
 #print axioms Signature.Pointed.primary_injective
+
+-- Realize all primary involutions by norm planes and identify the Ising power at 2.
+#print axioms MetricNormPlane.norm_formula
+#print axioms MetricNormPlane.polarization_add
+#print axioms MetricNormPlane.anisotropic
+#print axioms MetricNormPlane.gauss
+#print axioms MetricNormPlane.sum_form
+#print axioms MetricNormPlane.metric
+#print axioms Signature.Pointed.twist
+#print axioms Signature.Pointed.realize
+#print axioms Signature.Pointed.plane
+#print axioms Signature.Pointed.Presents.disjoint
+#print axioms Signature.Pointed.primary_spec
+#print axioms Signature.Pointed.atom
+#print axioms Signature.Pointed.primary_inj
+#print axioms Signature.Pointed.primary_characterization
+#print axioms Signature.Pointed.primary_two
+#print axioms Signature.Pointed.primary_kernel
+#print axioms Signature.Pointed.infinite_kernel
