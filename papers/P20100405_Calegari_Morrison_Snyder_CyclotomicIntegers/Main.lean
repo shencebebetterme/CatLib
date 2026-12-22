@@ -29,6 +29,7 @@ public import CatLib.Models.WZW.ExceptionalThree.Rules.Table
 public import CatLib.OperatorAlgebra.Subfactor.Scaling
 public import CatLib.OperatorAlgebra.Subfactor.Index
 public import CatLib.OperatorAlgebra.Subfactor.CStar
+public import CatLib.OperatorAlgebra.Subfactor.Obstructions
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -632,3 +633,43 @@ open CatLib CatLib.CyclotomicMean
 #check CatLib.Subfactor.depth
 #check CatLib.Subfactor.small_index
 #check CatLib.Subfactor.principal_tail
+
+-- Theorems 1.0.3 and 1.0.8 from the Hilbert-module Jones index.
+#check CatLib.Subfactor.Standard
+#check CatLib.Subfactor.Standard.bounded
+#check CatLib.Subfactor.Standard.central
+#check CatLib.Subfactor.Standard.average
+#check CatLib.Subfactor.Standard.vector_closed
+#check CatLib.Subfactor.Standard.unique_trace
+#check CatLib.Subfactor.Embedding
+#check CatLib.Subfactor.FiniteIndex
+#check CatLib.Subfactor.FiniteIndex.coefficient
+#check CatLib.Subfactor.FiniteIndex.cyclic
+#check CatLib.Subfactor.FiniteIndex.trace_eq
+#check CatLib.Subfactor.FiniteIndex.norm_sum
+#check CatLib.Subfactor.FiniteIndex.bounded
+#check CatLib.Subfactor.Embedding.expectation
+#check CatLib.Subfactor.Embedding.preserve
+#check CatLib.Subfactor.Embedding.tracial
+#check CatLib.Subfactor.FiniteIndex.analysis
+#check CatLib.Subfactor.FiniteIndex.basis
+#check CatLib.Subfactor.FiniteIndex.basis_index
+#check CatLib.Subfactor.FiniteIndex.index_eq
+#check CatLib.Subfactor.Embedding.bimodule
+#check CatLib.Subfactor.FiniteIndex.bimoduleIso
+#check CatLib.Subfactor.FiniteIndex.system
+#check CatLib.Subfactor.FiniteIndex.decomposition
+#check CatLib.Subfactor.FiniteIndex.index_dimension
+#check CatLib.Subfactor.FiniteIndex.cyclotomic
+#check CatLib.Subfactor.FiniteIndex.index_of_principal
+#check CatLib.Subfactor.FiniteIndex.principal_tail
+#check CatLib.Subfactor.FiniteIndex.small_index
+#check CatLib.Subfactor.Embedding.Amplification
+#check CatLib.Subfactor.Embedding.Amplification.resolve
+#check CatLib.Subfactor.Embedding.Amplification.jonesIndex
+#check CatLib.Subfactor.Embedding.Amplification.index_eq
+#check CatLib.Subfactor.Embedding.Amplification.independent
+#check CatLib.Subfactor.Embedding.Amplification.cyclotomic
+#check CatLib.Subfactor.Embedding.Amplification.principal_index
+#check CatLib.Subfactor.Embedding.Amplification.principal_tail
+#check CatLib.Subfactor.Embedding.Amplification.small_index

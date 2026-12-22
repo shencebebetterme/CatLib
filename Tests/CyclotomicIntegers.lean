@@ -29,6 +29,7 @@ import CatLib.Models.WZW.ExceptionalThree.Rules.Table
 import CatLib.OperatorAlgebra.Subfactor.Scaling
 import CatLib.OperatorAlgebra.Subfactor.Index
 import CatLib.OperatorAlgebra.Subfactor.CStar
+import CatLib.OperatorAlgebra.Subfactor.Obstructions
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -632,3 +633,43 @@ open CatLib CatLib.CyclotomicMean
 #print axioms CatLib.Subfactor.depth
 #print axioms CatLib.Subfactor.small_index
 #print axioms CatLib.Subfactor.principal_tail
+
+-- Theorems 1.0.3 and 1.0.8 from the Hilbert-module Jones index.
+#print axioms CatLib.Subfactor.Standard
+#print axioms CatLib.Subfactor.Standard.bounded
+#print axioms CatLib.Subfactor.Standard.central
+#print axioms CatLib.Subfactor.Standard.average
+#print axioms CatLib.Subfactor.Standard.vector_closed
+#print axioms CatLib.Subfactor.Standard.unique_trace
+#print axioms CatLib.Subfactor.Embedding
+#print axioms CatLib.Subfactor.FiniteIndex
+#print axioms CatLib.Subfactor.FiniteIndex.coefficient
+#print axioms CatLib.Subfactor.FiniteIndex.cyclic
+#print axioms CatLib.Subfactor.FiniteIndex.trace_eq
+#print axioms CatLib.Subfactor.FiniteIndex.norm_sum
+#print axioms CatLib.Subfactor.FiniteIndex.bounded
+#print axioms CatLib.Subfactor.Embedding.expectation
+#print axioms CatLib.Subfactor.Embedding.preserve
+#print axioms CatLib.Subfactor.Embedding.tracial
+#print axioms CatLib.Subfactor.FiniteIndex.analysis
+#print axioms CatLib.Subfactor.FiniteIndex.basis
+#print axioms CatLib.Subfactor.FiniteIndex.basis_index
+#print axioms CatLib.Subfactor.FiniteIndex.index_eq
+#print axioms CatLib.Subfactor.Embedding.bimodule
+#print axioms CatLib.Subfactor.FiniteIndex.bimoduleIso
+#print axioms CatLib.Subfactor.FiniteIndex.system
+#print axioms CatLib.Subfactor.FiniteIndex.decomposition
+#print axioms CatLib.Subfactor.FiniteIndex.index_dimension
+#print axioms CatLib.Subfactor.FiniteIndex.cyclotomic
+#print axioms CatLib.Subfactor.FiniteIndex.index_of_principal
+#print axioms CatLib.Subfactor.FiniteIndex.principal_tail
+#print axioms CatLib.Subfactor.FiniteIndex.small_index
+#print axioms CatLib.Subfactor.Embedding.Amplification
+#print axioms CatLib.Subfactor.Embedding.Amplification.resolve
+#print axioms CatLib.Subfactor.Embedding.Amplification.jonesIndex
+#print axioms CatLib.Subfactor.Embedding.Amplification.index_eq
+#print axioms CatLib.Subfactor.Embedding.Amplification.independent
+#print axioms CatLib.Subfactor.Embedding.Amplification.cyclotomic
+#print axioms CatLib.Subfactor.Embedding.Amplification.principal_index
+#print axioms CatLib.Subfactor.Embedding.Amplification.principal_tail
+#print axioms CatLib.Subfactor.Embedding.Amplification.small_index

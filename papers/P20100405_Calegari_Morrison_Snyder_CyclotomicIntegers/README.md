@@ -31,7 +31,16 @@ The [fusion envelope](../../CatLib/FusionCategory/FiniteDepth/Fusion.lean) adjoi
 
 The [reverse adjunction](../../CatLib/OperatorAlgebra/Subfactor/Separable.lean) gives a bimodule section of multiplication after dividing by the index. The odd vertices are the simple right modules over this separable algebra. [Depth.index_of_principal, principal_tail and small_index](../../CatLib/OperatorAlgebra/Subfactor/Index.lean) then give the principal graph formula and Theorems 1.0.3 and 1.0.8 directly for this presentation. The small-index restriction requires no graph as input.
 
-Existence of the basis from the Hilbert-space definition of finite index and passage from Hilbert bimodules to their finite projective presentations are external.
+### The Jones index on L²
+
+The [operator-algebraic statements](../../CatLib/OperatorAlgebra/Subfactor/Obstructions.lean) start with a trace-preserving inclusion N ⊂ M of finite factors in [tracial standard form](../../CatLib/OperatorAlgebra/Subfactor/Standard.lean). The left and right actions on L² are mutual commutants. Scalar centers are required. Diffuseness, hyperfiniteness and irreducibility of the inclusion are unnecessary.
+
+* Finite index is given in the [finite amplification presentation](../../CatLib/OperatorAlgebra/Subfactor/Amplification.lean) by an N-linear isometry V from L²(M) into finitely many copies of L²(N). The Jones index is the unnormalized matrix trace of VV† evaluated with the normalized trace of N. Theorem `independent` shows it is independent of V and the number of copies.
+* Finite depth is expressed by a finite list of orthogonal Schur summands exhausting the relative tensor powers of the [original bimodule M](../../CatLib/OperatorAlgebra/Subfactor/Bimodule.lean). These are algebraic bimodules of bounded vectors. The graph convention takes the multiplicities of free right modules over the canonical algebra, as above. The formalization uses these standard presentations throughout. It does not compare other conventions for depth, such as stabilization of the Jones tower.
+
+[Compression](../../CatLib/OperatorAlgebra/Subfactor/Expectation.lean) of right multiplication to L²(N) produces the trace-preserving expectation. For each coordinate let wᵢ be the image of its unit vector under V†. [FiniteIndex.cyclic](../../CatLib/OperatorAlgebra/Subfactor/FiniteIndex.lean) proves that summing the corresponding vector functionals gives a trace on the right action of M. [Averaging conjugates](../../CatLib/OperatorAlgebra/Subfactor/Average.lean) and [continuity on bounded sets](../../CatLib/OperatorAlgebra/Subfactor/VectorTrace.lean) identify it with the normalized trace times the index. Thus ∑ᵢ ‖wᵢ x‖₂² = [M : N] ‖x‖₂². Each wᵢ belongs to M by boundedness and the commutant property. The [reconstruction formula](../../CatLib/OperatorAlgebra/Subfactor/Jones.lean) and the Gram-trace identity follow. No basis or dimension comparison is assumed.
+
+The end results are `Embedding.Amplification.principal_tail` and `Embedding.Amplification.small_index`. The latter uses only the inclusion, the two finiteness presentations and the interval for the index.
 
 ### An explicit degree bound
 
