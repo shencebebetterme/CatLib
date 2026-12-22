@@ -65,7 +65,7 @@ theorem square (r : RibbonStructure C) (z x : L) :
 /-- A path through j cannot be invariant when its predicted square eigenvalue
 is absent from the tensor square of the generator. -/
 def Excluded (r : RibbonStructure C) (x z i j : SimpleClass C) : Prop :=
-  ∀ l, Occurs (x.rep ⊗ x.rep) l →
+  ∀ l, Occurs (x.rep ⊗ x.rep) l → Edge l.rep z i →
     twistScalar ℂ r z * twistScalar ℂ r i * twistScalar ℂ r x ^ 2 ≠
       twistScalar ℂ r j ^ 2 * twistScalar ℂ r l
 
@@ -95,7 +95,8 @@ theorem Excluded.input (h : Excluded r x z i j) {f : i.rep ⟶ W}
   simp only [Linear.smul_comp,assoc,Iso.inv_hom_id_assoc,← whiskerLeft_comp,eigen_out,
     whiskerLeft_smul,Linear.comp_smul,smul_smul] at u
   by_contra nz
-  exact h _ (occurs_of_out n) (smul_left_injective ℂ (fun g => nz (by rw [assoc f,g,zero_comp])) u)
+  have non : f ≫ α.hom ≫ z.rep ◁ V.π l ≠ 0 := fun g => nz (by rw [assoc f,g,zero_comp])
+  exact h _ (occurs_of_out n) (occurs_of_in non) (smul_left_injective ℂ non u)
 
 theorem Excluded.output (h : Excluded r x z i j) {f : W ⟶ i.rep}
     (a : A ≫ f = t j • f) (b : A ≫ B ≫ f = t j • (B ≫ f)) : f = 0 := by
@@ -119,6 +120,7 @@ theorem Excluded.output (h : Excluded r x z i j) {f : W ⟶ i.rep}
   simp only [Linear.comp_smul,assoc,Iso.inv_hom_id_assoc,← whiskerLeft_comp_assoc,eigen,
     whiskerLeft_smul,Linear.smul_comp,smul_smul] at u
   by_contra nz
-  exact h _ (occurs_of_in n) (smul_left_injective ℂ (fun g => nz (by rw [g,comp_zero])) u)
+  have non : z.rep ◁ V.ι l ≫ α.inv ≫ f ≠ 0 := fun g => nz (by rw [g,comp_zero])
+  exact h _ (occurs_of_in n) (occurs_of_out non) (smul_left_injective ℂ non u)
 
 end CatLib.BraidTower

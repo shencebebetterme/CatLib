@@ -50,16 +50,31 @@ def Corner (R : (Y ⊗ X ⟶ Y ⊗ X) → Prop) (i j k : SimpleClass C) : Prop :
   ∀ (p : Y ⟶ j.rep) (f : j.rep ⊗ X ⟶ i.rep) (g : i.rep ⟶ k.rep ⊗ X)
     (q : k.rep ⟶ Y), R (p ▷ X ≫ f ≫ g ≫ q ▷ X)
 
+theorem diagonal_local [BraidedCategory C] {r : RibbonStructure C}
+    (h : Closed R) (tw : R (r.θ.hom.app (Y ⊗ X)))
+    (sep : ∀ k, Edge X j k → twistScalar ℂ r k = twistScalar ℂ r i → k = i)
+    (prev : ∀ p : Y ⟶ Y, R (p ▷ X))
+    (m : fusionMultiplicity ℂ j.rep X i.rep ≤ 1) : Corner R i j j := by
+  intro p f g q
+  obtain ⟨e,he,proj⟩ := spectral_fibre h tw i
+  have localize (k : L) (u : k.rep ⟶ j.rep ⊗ X) :
+      u ≫ q ▷ X ≫ e = if k = i then u ≫ q ▷ X else 0 := by
+    rw [← assoc,proj]
+    by_cases n : u = 0
+    · simp [n]
+    have iff : twistScalar ℂ r k = twistScalar ℂ r i ↔ k = i :=
+      ⟨sep k (occurs_of_in n),congrArg _⟩
+    simp only [iff]
+  obtain ⟨c,a⟩ := channel_on m (p ▷ X) (q ▷ X) f g e localize
+  rw [a,← assoc,← comp_whiskerRight]
+  exact h.smul _ (h.comp (prev _) he)
+
 theorem diagonal [BraidedCategory C] {r : RibbonStructure C}
     (h : Closed R) (tw : R (r.θ.hom.app (Y ⊗ X)))
     (sep : Function.Injective (twistScalar ℂ r))
     (prev : ∀ p : Y ⟶ Y, R (p ▷ X))
-    (m : fusionMultiplicity ℂ j.rep X i.rep ≤ 1) : Corner R i j j := by
-  intro p f g q
-  obtain ⟨e,he,proj⟩ := spectral h tw sep i
-  obtain ⟨c,a⟩ := channel m (p ▷ X) (q ▷ X) f g e proj
-  rw [a,← assoc,← comp_whiskerRight]
-  exact h.smul _ (h.comp (prev _) he)
+    (m : fusionMultiplicity ℂ j.rep X i.rep ≤ 1) : Corner R i j j :=
+  diagonal_local h tw (fun _ _ => @sep _ _) prev m
 
 theorem Corner.trans (a : Corner R i j k) (b : Corner R i k l)
     (h : Closed R) (s : Occurs Y k) (e : Edge X k i) : Corner R i j l := by

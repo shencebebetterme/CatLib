@@ -55,10 +55,14 @@ theorem Closed.simple [Simple X] {R : (X ⟶ X) → Prop} (h : Closed R) (f : X 
   rw [← eq]
   exact h.smul _ h.id
 
-/-- With simple twist spectrum, multiplicity-free edges, and the path test,
+/-- With twists separating the successors at each vertex, multiplicity-free edges and the path test,
 adjacent crossings and contractions generate all endomorphisms in every degree. -/
-theorem full [ExactPairing x.rep x.rep] (sep : Function.Injective (twistScalar ℂ r))
-    (m : ∀ j i : SimpleClass C, fusionMultiplicity ℂ j.rep x.rep i.rep ≤ 1)
+theorem full_local [ExactPairing x.rep x.rep]
+    (sep : ∀ (n : ℕ) (j : L), Occurs (tower x.rep (n+1)) j →
+      ∀ i k, Edge x.rep j i → Edge x.rep j k →
+        twistScalar ℂ r k = twistScalar ℂ r i → k = i)
+    (m : ∀ (n : ℕ) (j : L), Occurs (tower x.rep (n+1)) j →
+      ∀ i : L, fusionMultiplicity ℂ j.rep x.rep i.rep ≤ 1)
     (paths : Connected r x) (R : ∀ n, (tower x.rep n ⟶ tower x.rep n) → Prop)
     (h : ∀ n, Closed (R n))
     (up : ∀ n f, R n f → R (n+1) (f ▷ x.rep))
@@ -86,10 +90,21 @@ theorem full [ExactPairing x.rep x.rep] (sep : Function.Injective (twistScalar �
       · exact .inl (old_block cl (cap n) prev e p q)
       right
       intro j k a b s t
-      have diag (j : L) : Corner P i j j := diagonal cl tw sep prev (m j i)
+      have diag (j : L) (a : Occurs (Z ⊗ x.rep) j) (s : Edge x.rep j i) : Corner P i j j :=
+        diagonal_local cl tw (fun k => sep n j a i k s) prev (m n j a i)
       by_cases eq : j = k
-      · subst k; exact diag j
+      · subst k; exact diag j a s
       obtain ⟨z,hz,mix⟩ := paths n i j k e a b s t eq
-      exact mix.corner cl hz (cross n) (diag j) (diag k) s t
+      exact mix.corner cl hz (cross n) (diag j a s) (diag k b t) s t
+
+theorem full [ExactPairing x.rep x.rep] (sep : Function.Injective (twistScalar ℂ r))
+    (m : ∀ j i : SimpleClass C, fusionMultiplicity ℂ j.rep x.rep i.rep ≤ 1)
+    (paths : Connected r x) (R : ∀ n, (tower x.rep n ⟶ tower x.rep n) → Prop)
+    (h : ∀ n, Closed (R n))
+    (up : ∀ n f, R n f → R (n+1) (f ▷ x.rep))
+    (cross : ∀ n, R (n+2) (lastCrossing x.rep (tower x.rep n)).hom)
+    (cap : ∀ n, R (n+2) (contract x.rep (tower x.rep n)))
+    (n : ℕ) (f : tower x.rep n ⟶ tower x.rep n) : R n f :=
+  full_local (fun _ _ _ _ _ _ _ => @sep _ _) (fun _ j _ => m j) paths R h up cross cap n f
 
 end CatLib.BraidTower

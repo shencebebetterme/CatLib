@@ -85,7 +85,7 @@ private theorem test (n : ℕ) (i j k : Fin 6) (hi : i ∉ support n)
 
 private theorem excludes {z i j : Fin 6} (h : bad z i j) :
     Excluded r (b 0) (T.vertex z) (T.vertex i) (T.vertex j) := by
-  intro l hl
+  intro l hl _
   obtain ⟨l,rfl⟩ := T.vertex.surjective l
   have test := h l ((T.edge 3 l).mp hl)
   let w := twistScalar ℂ r (b 0)

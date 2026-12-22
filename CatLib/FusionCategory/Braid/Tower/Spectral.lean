@@ -57,35 +57,35 @@ theorem eigen (r : RibbonStructure C) {i : L} (f : i.rep ⟶ X) :
     rw [← twistScalar_smul_id ℂ r i,Linear.smul_comp]
     exact congrArg (fun v => twistScalar ℂ r i • v) (id_comp f))
 
-theorem spectral {R : (X ⟶ X) → Prop} (h : Closed R) (tw : R (r.θ.hom.app X))
-    (sep : Function.Injective (twistScalar ℂ r)) (i : L) :
-    ∃ p : X ⟶ X, R p ∧ ∀ (j : L) (f : j.rep ⟶ X), f ≫ p = if j = i then f else 0 := by
+theorem spectral_fibre {R : (X ⟶ X) → Prop} (h : Closed R) (tw : R (r.θ.hom.app X))
+    (i : L) :
+    ∃ p : X ⟶ X, R p ∧ ∀ (j : L) (f : j.rep ⟶ X), f ≫ p = if t j = t i then f else 0 := by
   let θ : X ⟶ X := r.θ.hom.app X
   change R θ at tw
   let := SimpleClass.fintype ℂ C
   suffices ∀ s : Finset L, ∃ p : X ⟶ X, R p ∧
-      ∀ j ∈ s, ∀ f : SimpleClass.rep j ⟶ X, f ≫ p = if j = i then f else 0 by
+      ∀ j ∈ s, ∀ f : SimpleClass.rep j ⟶ X, f ≫ p = if t j = t i then f else 0 by
     obtain ⟨p,hp,e⟩ := this Finset.univ
     exact ⟨p,hp,fun j => e _ (Finset.mem_univ j)⟩
   intro s
   have aux (a : Finset L) : ∃ p : X ⟶ X, R p ∧
-      (∀ f : i.rep ⟶ X, f ≫ p = f) ∧
-      ∀ j ∈ a, j ≠ i → ∀ f : SimpleClass.rep j ⟶ X, f ≫ p = 0 := by
+      (∀ (j : L), t j = t i → ∀ f : j.rep ⟶ X, f ≫ p = f) ∧
+      ∀ j ∈ a, t j ≠ t i → ∀ f : SimpleClass.rep j ⟶ X, f ≫ p = 0 := by
     induction a using Finset.induction_on with
-    | empty => exact ⟨_,h.id,fun _ => comp_id _,by simp⟩
+    | empty => exact ⟨_,h.id,fun _ _ _ => comp_id _,by simp⟩
     | insert k a _ ih =>
       obtain ⟨p,hp,fix,z⟩ := ih
-      by_cases e : k = i
+      by_cases e : t k = t i
       · refine ⟨p,hp,fix,fun j hj ne => z j ?_ ne⟩
-        exact (Finset.mem_insert.mp hj).resolve_left (ne ∘ (·.trans e))
+        exact (Finset.mem_insert.mp hj).resolve_left (ne ∘ (fun a => (congrArg (twistScalar ℂ r) a).trans e))
       let b : X ⟶ X := θ - t k • 𝟙 X
       have val (j : L) (f : j.rep ⟶ X) : f ≫ b = (t j - t k) • f := by
         unfold b
         rw [Preadditive.comp_sub,show f ≫ θ = t j • f from eigen r f,Linear.comp_smul,comp_id,sub_smul]
       refine ⟨_,h.smul (t i - t k)⁻¹ (h.comp hp (h.sub tw (h.smul (t k) h.id))),?_,?_⟩
-      · intro f
+      · intro j eq f
         change f ≫ ((t i - t k)⁻¹ • (p ≫ b)) = _
-        rw [Linear.comp_smul,← assoc,fix,val,inv_smul_smul₀ (sub_ne_zero.mpr (sep.ne (Ne.symm e)))]
+        rw [Linear.comp_smul,← assoc,fix j eq,val,eq,inv_smul_smul₀ (sub_ne_zero.mpr (Ne.symm e))]
       intro j hj ne f
       change f ≫ ((t i - t k)⁻¹ • (p ≫ b)) = _
       rw [Linear.comp_smul,← assoc]
@@ -95,15 +95,22 @@ theorem spectral {R : (X ⟶ X) → Prop} (h : Closed R) (tw : R (r.θ.hom.app X
   obtain ⟨p,hp,fix,z⟩ := aux s
   refine ⟨p,hp,fun j hj f => ?_⟩
   split_ifs with eq
-  · subst j; apply fix
+  · exact fix j eq f
   exact z j hj eq f
+
+theorem spectral {R : (X ⟶ X) → Prop} (h : Closed R) (tw : R (r.θ.hom.app X))
+    (sep : Function.Injective (twistScalar ℂ r)) (i : L) :
+    ∃ p : X ⟶ X, R p ∧ ∀ (j : L) (f : j.rep ⟶ X), f ≫ p = if j = i then f else 0 := by
+  obtain ⟨p,hp,e⟩ := spectral_fibre h tw i
+  exact ⟨p,hp,fun j f => by simpa only [sep.eq_iff] using e j f⟩
 
 omit [BraidedCategory C] in
 /-- On a multiplicity-one channel, a pair of opposite arrows is a
 scalar multiple of the corresponding spectral projector. -/
-theorem channel {i : L} (m : Module.finrank ℂ (i.rep ⟶ Y) ≤ 1)
+theorem channel_on {i : L} (m : Module.finrank ℂ (i.rep ⟶ Y) ≤ 1)
     (a : X ⟶ Y) (b : Y ⟶ X) (v : Y ⟶ i.rep) (w : i.rep ⟶ Y)
-    (p : X ⟶ X) (proj : ∀ (j : L) (f : j.rep ⟶ X), f ≫ p = if j = i then f else 0) :
+    (p : X ⟶ X) (proj : ∀ (j : L) (f : j.rep ⟶ Y),
+      f ≫ b ≫ p = if j = i then f ≫ b else 0) :
     ∃ c : ℂ, a ≫ v ≫ w ≫ b = c • (a ≫ b ≫ p) := by
   by_cases z : w = 0
   · exact ⟨0,by simp [z]⟩
@@ -113,7 +120,7 @@ theorem channel {i : L} (m : Module.finrank ℂ (i.rep ⟶ Y) ≤ 1)
   apply Semisimple.map_ext_simple (𝟭 C) (IsMultifusionCategory.semisimple (k := ℂ) X)
   intro j f
   change f ≫ a ≫ v ≫ w ≫ b = f ≫ _
-  rw [Linear.comp_smul,← assoc f a,← assoc f a,← assoc (f ≫ a) b,proj]
+  rw [Linear.comp_smul,← assoc f a,← assoc f a,proj]
   split_ifs with e
   · subst j
     obtain ⟨d,hd⟩ := (finrank_eq_one_iff_of_nonzero' w z).mp eq (f ≫ a)
@@ -125,5 +132,14 @@ theorem channel {i : L} (m : Module.finrank ℂ (i.rep ⟶ Y) ≤ 1)
     apply e
     simpa only [SimpleClass.of_rep] using SimpleClass.of_eq_iff.mpr ⟨asIso ((f ≫ a) ≫ v)⟩
   rw [← assoc,zero,zero_comp,smul_zero]
+
+omit [BraidedCategory C] in
+theorem channel {i : L} (m : Module.finrank ℂ (i.rep ⟶ Y) ≤ 1)
+    (a : X ⟶ Y) (b : Y ⟶ X) (v : Y ⟶ i.rep) (w : i.rep ⟶ Y)
+    (p : X ⟶ X) (proj : ∀ (j : L) (f : j.rep ⟶ X), f ≫ p = if j = i then f else 0) :
+    ∃ c : ℂ, a ≫ v ≫ w ≫ b = c • (a ≫ b ≫ p) := by
+  apply channel_on m a b v w p
+  intro j f
+  rw [← assoc,proj]
 
 end CatLib.BraidTower
