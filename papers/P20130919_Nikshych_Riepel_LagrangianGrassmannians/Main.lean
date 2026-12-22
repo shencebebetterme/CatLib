@@ -21,6 +21,7 @@ public import CatLib.FusionCategory.Pointed.CyclicOrbit.Dihedral
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePower
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePairGroup
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.Restriction
+public import CatLib.FusionCategory.Pointed.Classical.Permutation
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -340,3 +341,10 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.PrimeProduct.Frame.scale_ne
 #check CatLib.PrimeProduct.Frame.restriction_zero
 #check CatLib.PrimeProduct.Frame.not_surjective
+
+-- Equation (34) and the reduction in Remark 8.2.
+#check CatLib.TwistedGradedVec.three_letters
+#check CatLib.TwistedGradedVec.alternating_no_abelian
+#check CatLib.TwistedGradedVec.symmetric_no_abelian
+#check CatLib.TwistedGradedVec.alternating
+#check CatLib.TwistedGradedVec.symmetric

@@ -19,6 +19,7 @@ import CatLib.FusionCategory.Pointed.CyclicOrbit.Dihedral
 import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePower
 import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePairGroup
 import CatLib.FusionCategory.Pointed.CyclicOrbit.Restriction
+import CatLib.FusionCategory.Pointed.Classical.Permutation
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -335,3 +336,10 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.PrimeProduct.Frame.scale_ne
 #print axioms CatLib.PrimeProduct.Frame.restriction_zero
 #print axioms CatLib.PrimeProduct.Frame.not_surjective
+
+-- Equation (34) and the reduction in Remark 8.2.
+#print axioms CatLib.TwistedGradedVec.three_letters
+#print axioms CatLib.TwistedGradedVec.alternating_no_abelian
+#print axioms CatLib.TwistedGradedVec.symmetric_no_abelian
+#print axioms CatLib.TwistedGradedVec.alternating
+#print axioms CatLib.TwistedGradedVec.symmetric
