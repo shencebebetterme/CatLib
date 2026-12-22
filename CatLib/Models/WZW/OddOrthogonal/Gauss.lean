@@ -30,7 +30,7 @@ local notation "L" => Fin n → ℤ
 local notation "G" => LevelGroup (T) (K)
 local notation "g" => gaussian (T) (K)
 local notation "O" => Weight.vacuum (T) (K)
-local instance : Fintype (G) := (T).groupFintype (K)
+local instance gaussLevelFintype : Fintype (G) := (T).groupFintype (K)
 local notation "J" => Fin n → ZMod (4*(2*n))
 
 def periodPoint (x : L) : G :=

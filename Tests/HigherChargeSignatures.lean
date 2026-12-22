@@ -10,12 +10,13 @@ import CatLib.FusionCategory.Signature.WittCharge
 import CatLib.Models.WZW.OddOrthogonal.Ising
 import CatLib.Modular.WZW.OddOrthogonal.Skein
 import CatLib.Models.WZW.OddOrthogonal.Double
+import CatLib.Models.WZW.OddOrthogonal.CentralCharge
 
 /-! # Higher central charges and Witt groups
 
 Ng, Rowell, Wang and Zhang, arXiv:2002.03570v3.
-The explicit conformal embedding input to the final consequences is
-`WZW.TypeB.IsingRelation`. Signature separation does not use it.
+The squared central charge and the equivalence of fermion centralizers
+prove the Ising relation directly.
 -/
 
 open CatLib
@@ -93,14 +94,14 @@ open CatLib
 #print axioms Fermionic.ising_order
 #print axioms Fermionic.root_order
 
--- Consequences conditional on the odd powers in (6.23).
+-- Consequences of the odd powers in (6.23).
 #print axioms WZW.TypeB.IsingRelation
 #print axioms WZW.TypeB.IsingRelation.order
 #print axioms WZW.TypeB.IsingRelation.roots
 #print axioms WZW.TypeB.IsingRelation.infinite_roots
 #print axioms WZW.TypeB.IsingRelation.super_rank
 
--- Toward (6.23). Braided reconstruction from the orthogonal vector graph.
+-- Equation (6.23). Braided reconstruction from the orthogonal vector graph.
 #print axioms BraidTower.full_local
 #print axioms BraidTower.recognition_even
 #print axioms WZW.OrthogonalDiagram.Lift.across
@@ -127,3 +128,18 @@ open CatLib
 #print axioms WZW.TypeB.line_spin
 #print axioms WZW.TypeB.tensor_vector
 #print axioms WZW.TypeB.in_ising_cycle
+
+-- The Ising exponent and the order of the type B class.
+#print axioms QuadraticPhase.odd_phase
+#print axioms QuadraticPhase.even
+#print axioms QuadraticPhase.translate_phase
+#print axioms WZW.TypeB.level_phase
+#print axioms WZW.TypeB.rho_phase
+#print axioms WZW.TypeB.anomaly_phase
+#print axioms WZW.quantum_gauss
+#print axioms WZW.quantum_charge
+#print axioms WZW.TypeB.witt_square
+#print axioms WZW.TypeB.quantum_order
+#print axioms WZW.TypeB.isingRelation
+#print axioms WZW.TypeB.infinite_roots
+#print axioms WZW.TypeB.super_rank

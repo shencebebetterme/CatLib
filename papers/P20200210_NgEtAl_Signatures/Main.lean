@@ -10,12 +10,13 @@ public import CatLib.FusionCategory.Signature.WittCharge
 public import CatLib.Models.WZW.OddOrthogonal.Ising
 public import CatLib.Modular.WZW.OddOrthogonal.Skein
 public import CatLib.Models.WZW.OddOrthogonal.Double
+public import CatLib.Models.WZW.OddOrthogonal.CentralCharge
 
 /-! # Higher central charges and Witt groups
 
 Ng, Rowell, Wang and Zhang, arXiv:2002.03570v3.
-The explicit conformal embedding input to the final consequences is
-`WZW.TypeB.IsingRelation`. Signature separation does not use it.
+The squared central charge and the equivalence of fermion centralizers
+prove the Ising relation directly.
 -/
 
 open CatLib
@@ -93,14 +94,14 @@ open CatLib
 #check Fermionic.ising_order
 #check Fermionic.root_order
 
--- Consequences conditional on the odd powers in (6.23).
+-- Consequences of the odd powers in (6.23).
 #check WZW.TypeB.IsingRelation
 #check WZW.TypeB.IsingRelation.order
 #check WZW.TypeB.IsingRelation.roots
 #check WZW.TypeB.IsingRelation.infinite_roots
 #check WZW.TypeB.IsingRelation.super_rank
 
--- Toward (6.23). Braided reconstruction from the orthogonal vector graph.
+-- Equation (6.23). Braided reconstruction from the orthogonal vector graph.
 #check BraidTower.full_local
 #check BraidTower.recognition_even
 #check WZW.OrthogonalDiagram.Lift.across
@@ -127,3 +128,18 @@ open CatLib
 #check WZW.TypeB.line_spin
 #check WZW.TypeB.tensor_vector
 #check WZW.TypeB.in_ising_cycle
+
+-- The Ising exponent and the order of the type B class.
+#check QuadraticPhase.odd_phase
+#check QuadraticPhase.even
+#check QuadraticPhase.translate_phase
+#check WZW.TypeB.level_phase
+#check WZW.TypeB.rho_phase
+#check WZW.TypeB.anomaly_phase
+#check WZW.quantum_gauss
+#check WZW.quantum_charge
+#check WZW.TypeB.witt_square
+#check WZW.TypeB.quantum_order
+#check WZW.TypeB.isingRelation
+#check WZW.TypeB.infinite_roots
+#check WZW.TypeB.super_rank

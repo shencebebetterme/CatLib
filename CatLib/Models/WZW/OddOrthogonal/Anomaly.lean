@@ -25,7 +25,7 @@ local notation "L" => Fin n → ℤ
 local notation "G" => LevelGroup (T) (K)
 local notation "g" => gaussian (T) (K)
 local notation "O" => Weight.vacuum (T) (K)
-local instance : Fintype (G) := (T).groupFintype (K)
+local instance anomalyLevelFintype : Fintype (G) := (T).groupFintype (K)
 open AlternatingFourier
 
 theorem root_sign : (-1:ℂ)^(T).positiveCount = (-1:ℂ)^n := by
