@@ -15,6 +15,7 @@ import CatLib.FusionCategory.NearIntegral.ThreeCycle
 import CatLib.FusionCategory.NearIntegral.ExceptionalPair
 import CatLib.FusionCategory.NearIntegral.RankEight
 import CatLib.FusionCategory.NearIntegral.Translation.Full
+import CatLib.FusionCategory.NearIntegral.Translation.Dual
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -289,3 +290,16 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Compatible.of_hom
 #print axioms IsNearIntegralAt.faithful_translation
 #print axioms IsNearIntegralAt.translation_iff
+
+-- Self-duality at the one-simple bimodule.
+#print axioms BimoduleCategory.self_dual
+#print axioms FiniteSemisimpleBimoduleCategory.dual_of_single
+#print axioms IsNearIntegralAt.stable_left
+#print axioms IsNearIntegralAt.stable_right
+#print axioms IsNearIntegralAt.semisimple_sector
+#print axioms IsNearIntegralAt.sector_exact
+#print axioms IsNearIntegralAt.sector
+#print axioms IsNearIntegralAt.compatible_app
+#print axioms IsNearIntegralAt.point_ext
+#print axioms IsNearIntegralAt.sector_fullyFaithful
+#print axioms IsNearIntegralAt.sector_equivalence

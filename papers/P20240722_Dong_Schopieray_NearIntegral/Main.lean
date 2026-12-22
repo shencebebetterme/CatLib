@@ -17,6 +17,7 @@ public import CatLib.FusionCategory.NearIntegral.ThreeCycle
 public import CatLib.FusionCategory.NearIntegral.ExceptionalPair
 public import CatLib.FusionCategory.NearIntegral.RankEight
 public import CatLib.FusionCategory.NearIntegral.Translation.Full
+public import CatLib.FusionCategory.NearIntegral.Translation.Dual
 
 /-! # Near-integral fusion
 
@@ -286,3 +287,16 @@ open CatLib
 #check IsNearIntegralAt.Compatible.of_hom
 #check IsNearIntegralAt.faithful_translation
 #check IsNearIntegralAt.translation_iff
+
+-- Self-duality at the one-simple bimodule.
+#check BimoduleCategory.self_dual
+#check FiniteSemisimpleBimoduleCategory.dual_of_single
+#check IsNearIntegralAt.stable_left
+#check IsNearIntegralAt.stable_right
+#check IsNearIntegralAt.semisimple_sector
+#check IsNearIntegralAt.sector_exact
+#check IsNearIntegralAt.sector
+#check IsNearIntegralAt.compatible_app
+#check IsNearIntegralAt.point_ext
+#check IsNearIntegralAt.sector_fullyFaithful
+#check IsNearIntegralAt.sector_equivalence
