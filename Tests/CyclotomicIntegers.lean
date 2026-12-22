@@ -15,6 +15,7 @@ import CatLib.TwoCategory.PrincipalGraph
 import CatLib.Models.Haagerup.Category
 import CatLib.FusionCategory.TwoSummandAlgebra.Separable
 import CatLib.Models.Haagerup.Realization
+import CatLib.Models.IzumiXu.Category
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -262,3 +263,17 @@ open CatLib CatLib.CyclotomicMean
 #print axioms Haagerup.free_pair
 #print axioms Haagerup.free_table
 #print axioms Haagerup.realized
+
+-- The Izumi–Xu near-group category from the exact recoupling matrices.
+#print axioms FusionMultiplicity.VariableSlots.recoupling
+#print axioms IzumiXu.t_square
+#print axioms IzumiXu.omega_square
+#print axioms IzumiXu.Coeff.value_times
+#print axioms IzumiXu.left_inverse
+#print axioms IzumiXu.right_inverse
+#print axioms IzumiXu.pentagon
+#print axioms IzumiXu.recoupling
+#print axioms IzumiXu.vacuum
+#print axioms IzumiXu.fusionStructure
+#print axioms IzumiXu.table
+#print axioms IzumiXu.fp
