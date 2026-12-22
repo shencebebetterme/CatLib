@@ -6,6 +6,7 @@ Created: 2026-12-17 21:05:07 +08:00
 import CatLib.FusionCategory.Dimension.DominantGlobalIndex
 import CatLib.FusionCategory.SmallGlobal.Six
 import CatLib.FusionCategory.SmallGlobal.Dihedral
+import CatLib.FusionCategory.SmallGlobal.Rows
 
 /-! # Global dimension divisibility without a pivotal structure -/
 
@@ -62,3 +63,18 @@ example (F : C ⥤ D) [F.Additive] [F.Linear ℂ] [F.Monoidal] (dom : IsDominant
 #print axioms FiniteGroupRepresentations.equivalent_of_iso
 #print axioms SmallGlobal.dihedral
 #print axioms SmallGlobal.premodular_six
+
+-- Corollary 4.7. Weak integrality at eight, without braiding.
+#print axioms Codegree.prime_power_exponent
+#print axioms SmallGlobal.prime_power_level
+#print axioms SmallGlobal.radical_dvd
+#print axioms SmallGlobal.eight_field
+#print axioms SmallGlobal.eight_radical
+#print axioms SmallGlobal.weight_upper
+#print axioms SmallGlobal.weight_unique
+#print axioms SmallGlobal.eight_mass
+#print axioms SmallGlobal.eight_moments
+#print axioms SmallGlobal.four_rows
+#print axioms SmallGlobal.exclude_large
+#print axioms SmallGlobal.exclude_small
+#print axioms SmallGlobal.eight

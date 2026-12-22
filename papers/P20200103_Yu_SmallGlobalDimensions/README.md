@@ -29,7 +29,17 @@ For a spherical fusion category over $\mathbb C$, [global dimension six implies 
 
 The proof also applies to a braided fusion category of FP dimension $2p$ for any odd prime $p$. Nonintegrality would give a binary grading with one exceptional simple. Its odd-dimensional symmetric complement would be Tannakian and therefore transparent, forcing integrality. In the nonpointed case the [pointed part](../../CatLib/FusionCategory/SmallGlobal/TwoUnits.lean) has dimension two, every proper subcategory is pointed and every noninvertible simple has dimension two. The category [admits a symmetry](../../CatLib/FusionCategory/SmallGlobal/Symmetrize.lean) and Deligne reconstruction gives the representations of a nonabelian group of order $2p$. [Affine coordinates](../../CatLib/GroupTheory/PrimeProduct/Dihedral.lean) identify it with the dihedral group.
 
-This also checks the weakly integral case of Corollary 4.13 at ten. The remaining classifications at eight, nine and ten are in progress.
+This also checks the weakly integral case of Corollary 4.13 at ten.
+
+## Corollary 4.7
+
+[Weak integrality in global dimension eight](../../CatLib/FusionCategory/SmallGlobal/Rows.lean) holds with sphericality alone. The proof in CatLib does not use a modular rank classification.
+
+1. If the global FP dimension is irrational, the [prime-power conductor and degree bounds](../../CatLib/FusionCategory/SmallGlobal/Ramification.lean) put it in a quadratic field with conductor a power of two. [Quadratic character arithmetic](../../CatLib/FusionCategory/SmallGlobal/Quadratic.lean) identifies this field with $\mathbb Q(\sqrt 2)$.
+2. [Counting the reciprocal codegrees](../../CatLib/FusionCategory/SmallGlobal/Weights.lean) puts every simple FP dimension in the same field and [leaves two possibilities](../../CatLib/FusionCategory/SmallGlobal/Mass.lean) for the global FP dimension. Write $d=1+\sqrt 2$. The [integral moments](../../CatLib/FusionCategory/SmallGlobal/Moments.lean) force [exactly four simples](../../CatLib/FusionCategory/SmallGlobal/FourRows.lean), of FP dimensions $(1,d,d,1)$ or $(1,d,d,d^2)$.
+3. In the first case the nontrivial invertible exchanges the two noninvertible simples. Their squared spherical dimensions must both be three, contradicting the dimension equation for a dual product. In the second case reciprocity forces a closed square $X^2=1+2X$, contradicting the rank-two theorem.
+
+The modular product classification and the remaining cases at nine and ten are in progress.
 
 ## Check
 

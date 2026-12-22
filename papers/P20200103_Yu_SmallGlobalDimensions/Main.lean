@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Dimension.DominantGlobalIndex
 public import CatLib.FusionCategory.SmallGlobal.Six
 public import CatLib.FusionCategory.SmallGlobal.Dihedral
+public import CatLib.FusionCategory.SmallGlobal.Rows
 
 /-! # Pre-modular fusion categories of small global dimensions
 
@@ -56,3 +57,18 @@ open CatLib
 #check FiniteGroupRepresentations.equivalent_of_iso
 #check SmallGlobal.dihedral
 #check SmallGlobal.premodular_six
+
+-- Corollary 4.7. Weak integrality at eight, without braiding.
+#check Codegree.prime_power_exponent
+#check SmallGlobal.prime_power_level
+#check SmallGlobal.radical_dvd
+#check SmallGlobal.eight_field
+#check SmallGlobal.eight_radical
+#check SmallGlobal.weight_upper
+#check SmallGlobal.weight_unique
+#check SmallGlobal.eight_mass
+#check SmallGlobal.eight_moments
+#check SmallGlobal.four_rows
+#check SmallGlobal.exclude_large
+#check SmallGlobal.exclude_small
+#check SmallGlobal.eight
