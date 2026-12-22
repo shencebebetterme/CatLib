@@ -17,6 +17,8 @@ public import CatLib.FusionCategory.TwoSummandAlgebra.Separable
 public import CatLib.Models.Haagerup.Realization
 public import CatLib.Models.IzumiXu.Category
 public import CatLib.FusionCategory.Dimension.SmallRealizations
+public import CatLib.Models.WZW.ExceptionalThree.Phases
+public import CatLib.Models.WZW.ExceptionalThree.Spectrum
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -299,3 +301,40 @@ open CatLib CatLib.CyclotomicMean
 #check IzumiXu.Diagonal.fixed_dim
 #check IzumiXu.Diagonal.realized
 #check FusionCategory.small_realizations
+
+-- Appendix A.4, fusion data of G₂ at level three.
+#check WZW.ExceptionalThree.laws
+#check WZW.ExceptionalThree.unique
+#check WZW.ExceptionalThree.weights
+#check WZW.ExceptionalThree.labels
+#check WZW.ExceptionalThree.label_zero
+#check WZW.ExceptionalThree.vector_fusion
+#check WZW.ExceptionalThree.fusion
+#check WZW.ExceptionalThree.count
+#check WZW.ExceptionalThree.square
+#check WZW.ExceptionalThree.quadratic
+#check WZW.ExceptionalThree.character
+#check WZW.ExceptionalThree.fp
+#check WZW.ExceptionalThree.positiveRibbon
+#check WZW.ExceptionalThree.ribbon_dim
+#check WZW.ExceptionalThree.global
+#check WZW.ExceptionalThree.q_prim
+#check WZW.ExceptionalThree.casimir
+#check WZW.ExceptionalThree.twist_pow
+#check WZW.ExceptionalThree.primitive_three
+#check WZW.ExceptionalThree.primitive_seven
+#check WZW.ExceptionalThree.phases
+#check WZW.ExceptionalThree.twist
+
+-- Appendix A.4, the sign constraints from the ribbon trace.
+#check WZW.ExceptionalThree.third_sum
+#check WZW.ExceptionalThree.seven_sum
+#check WZW.ExceptionalThree.shift
+#check WZW.ExceptionalThree.uniform
+#check WZW.ExceptionalThree.uniform_trace
+#check WZW.ExceptionalThree.conjugate_sum
+#check WZW.ExceptionalThree.trace_signs
+#check WZW.ExceptionalThree.spectrum_of_trace
+#check WZW.ExceptionalThree.spectrum_det
+#check WZW.ExceptionalThree.sixth_phase
+#check WZW.ExceptionalThree.single

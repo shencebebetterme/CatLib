@@ -17,6 +17,8 @@ import CatLib.FusionCategory.TwoSummandAlgebra.Separable
 import CatLib.Models.Haagerup.Realization
 import CatLib.Models.IzumiXu.Category
 import CatLib.FusionCategory.Dimension.SmallRealizations
+import CatLib.Models.WZW.ExceptionalThree.Phases
+import CatLib.Models.WZW.ExceptionalThree.Spectrum
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -299,3 +301,40 @@ open CatLib CatLib.CyclotomicMean
 #print axioms IzumiXu.Diagonal.fixed_dim
 #print axioms IzumiXu.Diagonal.realized
 #print axioms FusionCategory.small_realizations
+
+-- Appendix A.4, fusion data of G₂ at level three.
+#print axioms WZW.ExceptionalThree.laws
+#print axioms WZW.ExceptionalThree.unique
+#print axioms WZW.ExceptionalThree.weights
+#print axioms WZW.ExceptionalThree.labels
+#print axioms WZW.ExceptionalThree.label_zero
+#print axioms WZW.ExceptionalThree.vector_fusion
+#print axioms WZW.ExceptionalThree.fusion
+#print axioms WZW.ExceptionalThree.count
+#print axioms WZW.ExceptionalThree.square
+#print axioms WZW.ExceptionalThree.quadratic
+#print axioms WZW.ExceptionalThree.character
+#print axioms WZW.ExceptionalThree.fp
+#print axioms WZW.ExceptionalThree.positiveRibbon
+#print axioms WZW.ExceptionalThree.ribbon_dim
+#print axioms WZW.ExceptionalThree.global
+#print axioms WZW.ExceptionalThree.q_prim
+#print axioms WZW.ExceptionalThree.casimir
+#print axioms WZW.ExceptionalThree.twist_pow
+#print axioms WZW.ExceptionalThree.primitive_three
+#print axioms WZW.ExceptionalThree.primitive_seven
+#print axioms WZW.ExceptionalThree.phases
+#print axioms WZW.ExceptionalThree.twist
+
+-- Appendix A.4, the sign constraints from the ribbon trace.
+#print axioms WZW.ExceptionalThree.third_sum
+#print axioms WZW.ExceptionalThree.seven_sum
+#print axioms WZW.ExceptionalThree.shift
+#print axioms WZW.ExceptionalThree.uniform
+#print axioms WZW.ExceptionalThree.uniform_trace
+#print axioms WZW.ExceptionalThree.conjugate_sum
+#print axioms WZW.ExceptionalThree.trace_signs
+#print axioms WZW.ExceptionalThree.spectrum_of_trace
+#print axioms WZW.ExceptionalThree.spectrum_det
+#print axioms WZW.ExceptionalThree.sixth_phase
+#print axioms WZW.ExceptionalThree.single
