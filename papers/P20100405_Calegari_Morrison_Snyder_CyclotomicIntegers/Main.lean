@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.Dimension.EffectiveGraphIndex
 public import CatLib.FusionCategory.Dimension.SmallIndex
 public import CatLib.FusionCategory.Dimension.SmallModels
 public import CatLib.TwoCategory.PrincipalGraph
+public import CatLib.Models.Haagerup.Category
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -220,3 +221,15 @@ open CatLib CatLib.CyclotomicMean
 #check TwoCategory.canonical_small
 #check TwoCategory.principal_tail
 #check TwoCategory.principal_small
+
+-- Haagerup recoupling and rigidity on the six simple lines.
+#check Haagerup.s_square
+#check Haagerup.Coeff.value_times
+#check Haagerup.normalized
+#check Haagerup.pentagon
+#check Haagerup.inverse
+#check Haagerup.recoupling
+#check Haagerup.vacuum
+#check Haagerup.instRigidCategoryCategory
+#check Haagerup.labels
+#check Haagerup.table

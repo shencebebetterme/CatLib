@@ -60,4 +60,6 @@ Run [the reproduction script](../../scripts/small_house_certificates.py) with `p
 
 [Three simple-object realizations](../../CatLib/FusionCategory/Dimension/SmallModels.lean) in Remark 1.0.2 are checked over ℂ. A Tambara–Yamagami object for ℤ/5 has dimension √5. Label 2 of SU(2) at level 5 has dimension 1 + 2 cos(2π/7). The pair of labels (2, 1) at levels (3, 2) has dimension (1 + √5)/√2 in the Deligne product.
 
+For the Haagerup case, [the six-line category](../../CatLib/Models/Haagerup/Category.lean) uses the complex transparent solution of [Huang–Lin](https://arxiv.org/pdf/2007.00670#page=15). The kernel checks the inverse and pentagon equations in an integer basis after clearing denominators. Sliding invertible labels reduces the outer entries of the pentagon to 1 and ρ. This category is the starting point for the dual construction.
+
 The two other realizations, the appendix, the paper’s sharper computational estimates and the worked graph families remain open here.
