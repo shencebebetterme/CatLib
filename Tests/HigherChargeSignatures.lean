@@ -9,6 +9,7 @@ import CatLib.FusionCategory.Signature.Cyclotomic
 import CatLib.FusionCategory.Signature.WittCharge
 import CatLib.Models.WZW.OddOrthogonal.Ising
 import CatLib.Modular.WZW.OddOrthogonal.Skein
+import CatLib.Models.WZW.OddOrthogonal.Double
 
 /-! # Higher central charges and Witt groups
 
@@ -112,3 +113,17 @@ open CatLib
 #print axioms WZW.OrthogonalDiagram.VectorData.skein
 #print axioms WZW.OrthogonalDiagram.VectorData.spans
 #print axioms WZW.OrthogonalDiagram.VectorData.recognition
+
+-- The double of every type B model at level 2n + 1 lies in the Ising cycle.
+#print axioms Fermionic.LinePair.extension
+#print axioms WZW.OrthogonalDiagram.Reflection.equivalence
+#print axioms WZW.OrthogonalDiagram.double_of_reverse
+#print axioms WZW.OrthogonalDiagram.double
+#print axioms WZW.TypeB.diagrams
+#print axioms WZW.TypeB.diagram_edge
+#print axioms WZW.TypeB.odd_loop
+#print axioms WZW.TypeB.move_twist
+#print axioms WZW.TypeB.neutral_line
+#print axioms WZW.TypeB.line_spin
+#print axioms WZW.TypeB.tensor_vector
+#print axioms WZW.TypeB.in_ising_cycle
