@@ -22,6 +22,7 @@ import CatLib.FusionCategory.Pointed.CyclicOrbit.Restriction
 import CatLib.FusionCategory.Pointed.Classical.Permutation
 import CatLib.FusionCategory.Pointed.Classical.Singleton
 import CatLib.FusionCategory.Pointed.Classical.Quaternion
+import CatLib.GroupTheory.OrderEight.DihedralOuter
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -379,3 +380,16 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.QuaternionEight.onto
 #print axioms CatLib.QuaternionEight.outerEquiv
 #print axioms CatLib.QuaternionEight.symmetric
+
+-- Lemma 9.2 and the stabilizer parameters of the square.
+#print axioms CatLib.ScalarCocycle.Detects.card
+#print axioms CatLib.ScalarCocycle.restriction_apply
+#print axioms CatLib.ScalarCocycle.Detects.restrict
+#print axioms CatLib.ScalarCocycle.Detects.bijective
+#print axioms CatLib.Dihedral.signCocycle
+#print axioms CatLib.Dihedral.detects_pair
+#print axioms CatLib.Dihedral.klein
+#print axioms CatLib.Dihedral.kleinEquiv
+#print axioms CatLib.Dihedral.outer_cases
+#print axioms CatLib.Dihedral.translation_outer
+#print axioms CatLib.Dihedral.card_outer_four

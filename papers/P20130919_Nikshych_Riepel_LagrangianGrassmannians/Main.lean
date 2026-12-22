@@ -24,6 +24,7 @@ public import CatLib.FusionCategory.Pointed.CyclicOrbit.Restriction
 public import CatLib.FusionCategory.Pointed.Classical.Permutation
 public import CatLib.FusionCategory.Pointed.Classical.Singleton
 public import CatLib.FusionCategory.Pointed.Classical.Quaternion
+public import CatLib.GroupTheory.OrderEight.DihedralOuter
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -384,3 +385,16 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.QuaternionEight.onto
 #check CatLib.QuaternionEight.outerEquiv
 #check CatLib.QuaternionEight.symmetric
+
+-- Lemma 9.2 and the stabilizer parameters of the square.
+#check CatLib.ScalarCocycle.Detects.card
+#check CatLib.ScalarCocycle.restriction_apply
+#check CatLib.ScalarCocycle.Detects.restrict
+#check CatLib.ScalarCocycle.Detects.bijective
+#check CatLib.Dihedral.signCocycle
+#check CatLib.Dihedral.detects_pair
+#check CatLib.Dihedral.klein
+#check CatLib.Dihedral.kleinEquiv
+#check CatLib.Dihedral.outer_cases
+#check CatLib.Dihedral.translation_outer
+#check CatLib.Dihedral.card_outer_four
