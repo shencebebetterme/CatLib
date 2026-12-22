@@ -13,6 +13,8 @@ public import CatLib.TensorCategory.SchemeAction.Modules.Action
 public import CatLib.TensorCategory.SchemeAction.Modules.Algebras
 public import CatLib.TensorCategory.SchemeAction.Modules.Equivariantization
 public import CatLib.TensorCategory.SchemeAction.Modules.Compatibility
+public import CatLib.TensorCategory.SchemeAction.Recognition.AllMaps
+public import CatLib.TensorCategory.SchemeAction.Recognition.Central
 
 /-! # Central Exact Sequences of Tensor Categories, Equivariantization and Applications
 
@@ -186,3 +188,43 @@ open CatLib
 #check SchemeAction.Family.single_product
 #check SchemeAction.Family.equivariant_pair
 #check SchemeAction.Family.equivariant_single
+
+-- The cofree algebra and equivariant lifts for arbitrary actions in §3.2.
+#check SchemeAction.Recognition.algebra
+#check SchemeAction.Recognition.bind_tensor
+#check SchemeAction.Recognition.Datum
+#check SchemeAction.Recognition.Datum.model
+#check SchemeAction.Recognition.datum
+#check SchemeAction.Recognition.equivalence
+#check SchemeAction.Recognition.intertwines
+#check SchemeAction.Recognition.Lift
+#check SchemeAction.Recognition.Lift.comparison
+#check SchemeAction.Recognition.Lift.free
+#check SchemeAction.Recognition.Lift.free_app
+#check SchemeAction.Recognition.Tests
+#check SchemeAction.Recognition.Tests.all
+#check SchemeAction.Recognition.Tests.evaluate_map
+#check SchemeAction.Recognition.Tests.Coherent
+#check SchemeAction.Recognition.Preserves
+#check SchemeAction.Recognition.Preserves.equivariant_unit
+#check SchemeAction.Recognition.Preserves.equivariant_tensor
+#check SchemeAction.Recognition.Preserves.free_pair
+#check SchemeAction.Recognition.Preserves.free_unit
+
+-- Theorem 3.5 with the ordinary action and the reduction to centrality.
+#check SchemeAction.Recognition.Tests.left_right
+#check SchemeAction.Recognition.necessary
+#check SchemeAction.Recognition.recovered
+#check SchemeAction.Recognition.point_op
+#check SchemeAction.Recognition.tests
+#check SchemeAction.Recognition.evaluate_tensor
+#check SchemeAction.Recognition.simultaneous
+#check SchemeAction.Recognition.coherent
+#check SchemeAction.Recognition.lift
+#check SchemeAction.Recognition.effective
+#check SchemeAction.Recognition.preserves
+#check SchemeAction.ByModules
+#check SchemeAction.module_criterion
+#check SchemeAction.byModules_iff_regular
+#check SchemeAction.byModules_iff_central
+#check SchemeAction.byModules_iff_push

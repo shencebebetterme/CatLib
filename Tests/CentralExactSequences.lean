@@ -13,6 +13,8 @@ import CatLib.TensorCategory.SchemeAction.Modules.Action
 import CatLib.TensorCategory.SchemeAction.Modules.Algebras
 import CatLib.TensorCategory.SchemeAction.Modules.Equivariantization
 import CatLib.TensorCategory.SchemeAction.Modules.Compatibility
+import CatLib.TensorCategory.SchemeAction.Recognition.AllMaps
+import CatLib.TensorCategory.SchemeAction.Recognition.Central
 
 /-! # Central Exact Sequences of Tensor Categories, Equivariantization and Applications
 
@@ -186,3 +188,43 @@ open CatLib
 #print axioms SchemeAction.Family.single_product
 #print axioms SchemeAction.Family.equivariant_pair
 #print axioms SchemeAction.Family.equivariant_single
+
+-- The cofree algebra and equivariant lifts for arbitrary actions in §3.2.
+#print axioms SchemeAction.Recognition.algebra
+#print axioms SchemeAction.Recognition.bind_tensor
+#print axioms SchemeAction.Recognition.Datum
+#print axioms SchemeAction.Recognition.Datum.model
+#print axioms SchemeAction.Recognition.datum
+#print axioms SchemeAction.Recognition.equivalence
+#print axioms SchemeAction.Recognition.intertwines
+#print axioms SchemeAction.Recognition.Lift
+#print axioms SchemeAction.Recognition.Lift.comparison
+#print axioms SchemeAction.Recognition.Lift.free
+#print axioms SchemeAction.Recognition.Lift.free_app
+#print axioms SchemeAction.Recognition.Tests
+#print axioms SchemeAction.Recognition.Tests.all
+#print axioms SchemeAction.Recognition.Tests.evaluate_map
+#print axioms SchemeAction.Recognition.Tests.Coherent
+#print axioms SchemeAction.Recognition.Preserves
+#print axioms SchemeAction.Recognition.Preserves.equivariant_unit
+#print axioms SchemeAction.Recognition.Preserves.equivariant_tensor
+#print axioms SchemeAction.Recognition.Preserves.free_pair
+#print axioms SchemeAction.Recognition.Preserves.free_unit
+
+-- Theorem 3.5 with the ordinary action and the reduction to centrality.
+#print axioms SchemeAction.Recognition.Tests.left_right
+#print axioms SchemeAction.Recognition.necessary
+#print axioms SchemeAction.Recognition.recovered
+#print axioms SchemeAction.Recognition.point_op
+#print axioms SchemeAction.Recognition.tests
+#print axioms SchemeAction.Recognition.evaluate_tensor
+#print axioms SchemeAction.Recognition.simultaneous
+#print axioms SchemeAction.Recognition.coherent
+#print axioms SchemeAction.Recognition.lift
+#print axioms SchemeAction.Recognition.effective
+#print axioms SchemeAction.Recognition.preserves
+#print axioms SchemeAction.ByModules
+#print axioms SchemeAction.module_criterion
+#print axioms SchemeAction.byModules_iff_regular
+#print axioms SchemeAction.byModules_iff_central
+#print axioms SchemeAction.byModules_iff_push
