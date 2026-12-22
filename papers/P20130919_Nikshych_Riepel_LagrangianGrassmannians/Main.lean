@@ -10,6 +10,8 @@ public import CatLib.FusionCategory.Center.GrassmannianMorita
 public import CatLib.TensorCategory.Center.MoritaInverse
 public import CatLib.TensorCategory.Center.InverseCriterion
 public import CatLib.TensorCategory.Module.Orbit.Lines
+public import CatLib.GroupTheory.Bitransitive
+public import CatLib.FusionCategory.Pointed.Bitransitive.Stabilizer
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -156,3 +158,17 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.ModuleFunctor.isomorphic_iff_returns
 #check CatLib.ModuleFunctor.dense_of_orbit
 #check CatLib.ModuleFunctor.returns_iff_stabilizer
+
+-- Proposition 5.2, group conditions.
+#check CatLib.Bitransitive.row
+#check CatLib.Bitransitive.col
+#check CatLib.Bitransitive.abelian
+#check CatLib.Bitransitive.admissible_iff
+
+-- The translation kernel at a simple base point.
+#check CatLib.BimoduleCategory.trivial_translation_iff
+#check CatLib.BimoduleCategory.transitive_of_equivalence
+#check CatLib.BimoduleCategory.pointed_kernel_iff
+#check CatLib.TwistedGradedVec.line_orbit_iff
+#check CatLib.TwistedGradedVec.translation_line_iff
+#check CatLib.TwistedGradedVec.translation_kernel_iff

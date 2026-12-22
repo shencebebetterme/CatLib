@@ -8,6 +8,8 @@ import CatLib.FusionCategory.Center.GrassmannianMorita
 import CatLib.TensorCategory.Center.MoritaInverse
 import CatLib.TensorCategory.Center.InverseCriterion
 import CatLib.TensorCategory.Module.Orbit.Lines
+import CatLib.GroupTheory.Bitransitive
+import CatLib.FusionCategory.Pointed.Bitransitive.Stabilizer
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -151,3 +153,17 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.ModuleFunctor.isomorphic_iff_returns
 #print axioms CatLib.ModuleFunctor.dense_of_orbit
 #print axioms CatLib.ModuleFunctor.returns_iff_stabilizer
+
+-- Proposition 5.2, group conditions.
+#print axioms CatLib.Bitransitive.row
+#print axioms CatLib.Bitransitive.col
+#print axioms CatLib.Bitransitive.abelian
+#print axioms CatLib.Bitransitive.admissible_iff
+
+-- The translation kernel at a simple base point.
+#print axioms CatLib.BimoduleCategory.trivial_translation_iff
+#print axioms CatLib.BimoduleCategory.transitive_of_equivalence
+#print axioms CatLib.BimoduleCategory.pointed_kernel_iff
+#print axioms CatLib.TwistedGradedVec.line_orbit_iff
+#print axioms CatLib.TwistedGradedVec.translation_line_iff
+#print axioms CatLib.TwistedGradedVec.translation_kernel_iff
