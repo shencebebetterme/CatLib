@@ -16,6 +16,7 @@ public import CatLib.Models.Haagerup.Category
 public import CatLib.FusionCategory.TwoSummandAlgebra.Separable
 public import CatLib.Models.Haagerup.Realization
 public import CatLib.Models.IzumiXu.Category
+public import CatLib.FusionCategory.Dimension.SmallRealizations
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -277,3 +278,24 @@ open CatLib CatLib.CyclotomicMean
 #check IzumiXu.fusionStructure
 #check IzumiXu.table
 #check IzumiXu.fp
+
+-- Theorem 1.0.1 and Remark 1.0.2, all five realizations.
+#check DualModuleCategory.fpDim_carrier
+#check DualModuleCategory.simple_of_carrier
+#check FusionMultiplicity.Rules.prod
+#check FusionMultiplicity.Rules.Recoupling.prod
+#check FusionMultiplicity.Rules.Supported.assoc
+#check FusionMultiplicity.Rules.Supported.SubgroupData.algebra
+#check FusionMultiplicity.Rules.Supported.SubgroupData.bimodule
+#check FusionMultiplicity.Rules.Supported.SubgroupData.simple_regular
+#check FusionMultiplicity.Rules.Supported.SubgroupData.separable
+#check IzumiXu.Diagonal.cancel
+#check IzumiXu.Diagonal.joint
+#check IzumiXu.Diagonal.joint_character
+#check IzumiXu.Diagonal.line_dim
+#check IzumiXu.Diagonal.groupData
+#check IzumiXu.Diagonal.fixed
+#check IzumiXu.Diagonal.alg_dim
+#check IzumiXu.Diagonal.fixed_dim
+#check IzumiXu.Diagonal.realized
+#check FusionCategory.small_realizations
