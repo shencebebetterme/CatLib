@@ -1,0 +1,114 @@
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Created: 2026-12-22 21:41:27 +08:00
+-/
+module
+
+public import CatLib.FusionCategory.Braid.Tower.Skein
+import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
+
+/-! # Local relations in a cubic braid tower -/
+
+@[expose] public section
+noncomputable section
+namespace CatLib.BraidTower
+open CategoryTheory Category MonoidalCategory Limits FusionCenter
+open scoped Classical
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 950000
+variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
+local notation "L" => SimpleClass C
+variable {X Y Z : C}
+open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
+variable {p : Parameters}
+
+
+theorem last_comp (Y : C) (f h : X ⊗ X ⟶ X ⊗ X) :
+    last Y (f ≫ h) = last Y f ≫ last Y h := by
+  simp only [last,whiskerLeft_comp,assoc,Iso.inv_hom_id_assoc]
+
+theorem last_id (Y X : C) : last Y (𝟙 (X ⊗ X)) = 𝟙 _ := by
+  simp [last]
+
+theorem last_smul (Y : C) (c : ℂ) (f : X ⊗ X ⟶ X ⊗ X) :
+    last Y (c • f) = c • last Y f := by
+  simp only [last,whiskerLeft_smul,Linear.comp_smul,Linear.smul_comp]
+
+theorem last_add (Y : C) (f h : X ⊗ X ⟶ X ⊗ X) :
+    last Y (f + h) = last Y f + last Y h := by
+  simp only [last,whiskerLeft_add,Preadditive.comp_add,Preadditive.add_comp]
+
+theorem last_natural (a : Y ⟶ Z) (f : X ⊗ X ⟶ X ⊗ X) :
+    (a ▷ X) ▷ X ≫ last Z f = last Y f ≫ (a ▷ X) ▷ X := by
+  unfold last
+  rw [associator_naturality_left_assoc,← whisker_exchange_assoc,associator_inv_naturality_left]
+  simp only [assoc]
+
+private def pack (Y X : C) : ((Y ⊗ X) ⊗ X) ⊗ X ≅ Y ⊗ ((X ⊗ X) ⊗ X) :=
+  whiskerRightIso (α_ Y X X) X ≪≫ α_ Y (X ⊗ X) X
+
+private theorem pack_last (Y : C) (f : X ⊗ X ⟶ X ⊗ X) :
+    last (Y ⊗ X) f ≫ (pack Y X).hom = (pack Y X).hom ≫ Y ◁ last X f := by
+  simp only [last,pack,Iso.trans_hom,whiskerRightIso_hom,whiskerLeft_comp]
+  monoidal
+
+private theorem pack_first (Y : C) (f : X ⊗ X ⟶ X ⊗ X) :
+    (last Y f) ▷ X ≫ (pack Y X).hom = (pack Y X).hom ≫ Y ◁ (f ▷ X) := by
+  simp only [last,pack,Iso.trans_hom,whiskerRightIso_hom,comp_whiskerRight]
+  monoidal
+
+namespace Skein
+variable [Simple X] (s : Skein p X)
+
+theorem quad (Y : C) : g X Y ≫ g X Y =
+    𝟙 _ + p.linear • g X Y + p.vacuum • s.e Y := by
+  have h := congrArg (fun f => last Y f) s.square
+  simp only [last_comp,last_add,last_smul,last_id] at h
+  exact h
+
+theorem unit_cross (Y : C) : p.twist • (s.e Y ≫ g X Y) = s.e Y := by
+  have h := congrArg (fun f => last Y f) s.eigen
+  simp only [last_comp,last_smul] at h
+  exact h
+
+theorem reduce (Y : C) : g X Y ≫ g X Y - 𝟙 _ - p.linear • g X Y = p.vacuum • s.e Y := by
+  rw [s.quad]
+  abel
+
+theorem move {a : (Y ⊗ X) ⊗ X ⟶ (Z ⊗ X) ⊗ X}
+    (h : g X Y ≫ a = a ≫ g X Z) : s.e Y ≫ a = a ≫ s.e Z := by
+  apply smul_right_injective _ s.active
+  dsimp only
+  rw [← Linear.smul_comp,← Linear.comp_smul,← s.reduce,← s.reduce]
+  simp only [Preadditive.sub_comp,Preadditive.comp_sub,Linear.smul_comp,Linear.comp_smul,
+    id_comp,comp_id,assoc,h]
+  rw [← assoc,h,assoc]
+
+theorem cross_unit (Y : C) : g X Y ≫ s.e Y = s.e Y ≫ g X Y :=
+  (s.move (a:=g X Y) rfl).symm
+
+theorem double_unit (Y : C) : s.e Y ≫ s.e Y = s.e Y := by
+  rw [e,← last_comp,projector,assoc,s.unit.retract_assoc]
+
+theorem inverse (Y : C) :
+    (lastCrossing X Y).inv = g X Y - p.linear • 𝟙 _ - (p.vacuum * p.twist) • s.e Y := by
+  apply (cancel_mono (lastCrossing X Y).hom).mp
+  rw [Iso.inv_hom_id]
+  change _ = _ ≫ g X Y
+  rw [Preadditive.sub_comp,Preadditive.sub_comp,Linear.smul_comp,id_comp,Linear.smul_comp,
+    mul_smul,s.unit_cross,s.quad]
+  abel
+
+theorem local_sandwich (Y : C) :
+    s.e (Y ⊗ X) ≫ (g X Y) ▷ X ≫ s.e (Y ⊗ X) = (p.twist / p.dim) • s.e (Y ⊗ X) := by
+  change s.e (Y ⊗ X) ≫ (last Y (β_ X X).hom) ▷ X ≫ s.e (Y ⊗ X) = _
+  apply (cancel_mono (pack Y X).hom).mp
+  have h := s.sandwich
+  unfold e at *
+  rw [assoc,assoc,pack_last,← assoc _ (pack Y X).hom,pack_first,assoc,← assoc _ (pack Y X).hom,
+    pack_last,assoc,← whiskerLeft_comp,← whiskerLeft_comp,h,whiskerLeft_smul,
+    Linear.comp_smul,Linear.smul_comp,pack_last]
+
+end Skein
+end CatLib.BraidTower
