@@ -25,6 +25,7 @@ public import CatLib.FusionCategory.Pointed.Classical.Permutation
 public import CatLib.FusionCategory.Pointed.Classical.Singleton
 public import CatLib.FusionCategory.Pointed.Classical.Quaternion
 public import CatLib.GroupTheory.OrderEight.DihedralOuter
+public import CatLib.FusionCategory.Pointed.Classical.Square
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -398,3 +399,36 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.Dihedral.outer_cases
 #check CatLib.Dihedral.translation_outer
 #check CatLib.Dihedral.card_outer_four
+
+-- The four Klein points, Lemma 9.1 and equation (40).
+#check CatLib.TwistedGradedVec.TwoFactors.Projection.law
+#check CatLib.TwistedGradedVec.TwoFactors.Projection.admissible
+#check CatLib.TwistedGradedVec.TwoFactors.Projection.realize
+#check CatLib.DoubleTriple.Alternating.ext_two
+#check CatLib.TwistedGradedVec.Grassmannian.label
+#check CatLib.TwistedGradedVec.Grassmannian.injective
+#check CatLib.TwistedGradedVec.Grassmannian.induce
+#check CatLib.TwistedGradedVec.Grassmannian.fixed_cyclic
+#check CatLib.TwistedGradedVec.Grassmannian.Klein.point
+#check CatLib.TwistedGradedVec.Grassmannian.Klein.toggle
+#check CatLib.TwistedGradedVec.Grassmannian.Klein.two
+#check CatLib.TwistedGradedVec.Grassmannian.Klein.move
+#check CatLib.TwistedGradedVec.Grassmannian.stab_card
+#check CatLib.TwistedGradedVec.Grassmannian.stab_exponent
+#check CatLib.Octahedral.Frame.six
+#check CatLib.Octahedral.Frame.order
+#check CatLib.Octahedral.Frame.no_two
+#check CatLib.Octahedral.Frame.no_three
+#check CatLib.Octahedral.Frame.four
+#check CatLib.Octahedral.Frame.faithful_sylow
+#check CatLib.Octahedral.Frame.symmetric
+#check CatLib.Dihedral.supports
+#check CatLib.Dihedral.square_supports
+#check CatLib.Dihedral.exists_even
+#check CatLib.Dihedral.exists_rotation
+#check CatLib.Dihedral.rotation_fixed
+#check CatLib.Dihedral.square_move
+#check CatLib.Dihedral.square_free
+#check CatLib.Dihedral.square_frame
+#check CatLib.Dihedral.six_points
+#check CatLib.Dihedral.square_symmetric

@@ -23,6 +23,7 @@ import CatLib.FusionCategory.Pointed.Classical.Permutation
 import CatLib.FusionCategory.Pointed.Classical.Singleton
 import CatLib.FusionCategory.Pointed.Classical.Quaternion
 import CatLib.GroupTheory.OrderEight.DihedralOuter
+import CatLib.FusionCategory.Pointed.Classical.Square
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -393,3 +394,36 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.Dihedral.outer_cases
 #print axioms CatLib.Dihedral.translation_outer
 #print axioms CatLib.Dihedral.card_outer_four
+
+-- The four Klein points, Lemma 9.1 and equation (40).
+#print axioms CatLib.TwistedGradedVec.TwoFactors.Projection.law
+#print axioms CatLib.TwistedGradedVec.TwoFactors.Projection.admissible
+#print axioms CatLib.TwistedGradedVec.TwoFactors.Projection.realize
+#print axioms CatLib.DoubleTriple.Alternating.ext_two
+#print axioms CatLib.TwistedGradedVec.Grassmannian.label
+#print axioms CatLib.TwistedGradedVec.Grassmannian.injective
+#print axioms CatLib.TwistedGradedVec.Grassmannian.induce
+#print axioms CatLib.TwistedGradedVec.Grassmannian.fixed_cyclic
+#print axioms CatLib.TwistedGradedVec.Grassmannian.Klein.point
+#print axioms CatLib.TwistedGradedVec.Grassmannian.Klein.toggle
+#print axioms CatLib.TwistedGradedVec.Grassmannian.Klein.two
+#print axioms CatLib.TwistedGradedVec.Grassmannian.Klein.move
+#print axioms CatLib.TwistedGradedVec.Grassmannian.stab_card
+#print axioms CatLib.TwistedGradedVec.Grassmannian.stab_exponent
+#print axioms CatLib.Octahedral.Frame.six
+#print axioms CatLib.Octahedral.Frame.order
+#print axioms CatLib.Octahedral.Frame.no_two
+#print axioms CatLib.Octahedral.Frame.no_three
+#print axioms CatLib.Octahedral.Frame.four
+#print axioms CatLib.Octahedral.Frame.faithful_sylow
+#print axioms CatLib.Octahedral.Frame.symmetric
+#print axioms CatLib.Dihedral.supports
+#print axioms CatLib.Dihedral.square_supports
+#print axioms CatLib.Dihedral.exists_even
+#print axioms CatLib.Dihedral.exists_rotation
+#print axioms CatLib.Dihedral.rotation_fixed
+#print axioms CatLib.Dihedral.square_move
+#print axioms CatLib.Dihedral.square_free
+#print axioms CatLib.Dihedral.square_frame
+#print axioms CatLib.Dihedral.six_points
+#print axioms CatLib.Dihedral.square_symmetric
