@@ -20,6 +20,8 @@ public import CatLib.FusionCategory.Dimension.SmallRealizations
 public import CatLib.Models.WZW.ExceptionalThree.Phases
 public import CatLib.Models.WZW.ExceptionalThree.Spectrum
 public import CatLib.Models.WZW.ExceptionalThree.Algebra
+public import CatLib.Models.WZW.ExceptionalThree.Unique
+public import CatLib.Models.WZW.ExceptionalThree.IzumiXu
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -402,3 +404,36 @@ open CatLib CatLib.CyclotomicMean
 #check WZW.ExceptionalThree.etale
 #check WZW.ExceptionalThree.carrier
 #check WZW.ExceptionalThree.algebra_dim
+
+-- Appendix A.4, uniqueness of the exceptional algebra.
+#check WZW.ExceptionalThree.unit_mult
+#check WZW.ExceptionalThree.other_mult
+#check WZW.ExceptionalThree.etale_dim
+#check WZW.ExceptionalThree.boson_mult
+#check WZW.ExceptionalThree.etale_unique
+#check WZW.ExceptionalThree.etale_dichotomy
+
+-- Proposition A.4.1, tensor multiplicities in the category of right modules.
+#check ClosedSimpleClasses.complement_singleton
+#check FusionImage.image_invertible
+#check FusionImage.nearGroup
+#check WZW.ExceptionalThree.ix_dim
+#check WZW.ExceptionalThree.local_dim
+#check WZW.ExceptionalThree.local_pointed
+#check WZW.ExceptionalThree.X_dim
+#check WZW.ExceptionalThree.X_simple
+#check WZW.ExceptionalThree.exceptional_dim
+#check WZW.ExceptionalThree.complement
+#check WZW.ExceptionalThree.kappa
+#check WZW.ExceptionalThree.cyclic
+#check WZW.ExceptionalThree.local_val
+#check WZW.ExceptionalThree.image_injective
+#check WZW.ExceptionalThree.image_mul
+#check WZW.ExceptionalThree.image_ne
+#check WZW.ExceptionalThree.image_one
+#check WZW.ExceptionalThree.cover
+#check WZW.ExceptionalThree.ixLabels
+#check WZW.ExceptionalThree.ix_last
+#check WZW.ExceptionalThree.ix_group
+#check WZW.ExceptionalThree.ix_table
+#check WZW.ExceptionalThree.comparison

@@ -20,6 +20,8 @@ import CatLib.FusionCategory.Dimension.SmallRealizations
 import CatLib.Models.WZW.ExceptionalThree.Phases
 import CatLib.Models.WZW.ExceptionalThree.Spectrum
 import CatLib.Models.WZW.ExceptionalThree.Algebra
+import CatLib.Models.WZW.ExceptionalThree.Unique
+import CatLib.Models.WZW.ExceptionalThree.IzumiXu
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -402,3 +404,36 @@ open CatLib CatLib.CyclotomicMean
 #print axioms WZW.ExceptionalThree.etale
 #print axioms WZW.ExceptionalThree.carrier
 #print axioms WZW.ExceptionalThree.algebra_dim
+
+-- Appendix A.4, uniqueness of the exceptional algebra.
+#print axioms WZW.ExceptionalThree.unit_mult
+#print axioms WZW.ExceptionalThree.other_mult
+#print axioms WZW.ExceptionalThree.etale_dim
+#print axioms WZW.ExceptionalThree.boson_mult
+#print axioms WZW.ExceptionalThree.etale_unique
+#print axioms WZW.ExceptionalThree.etale_dichotomy
+
+-- Proposition A.4.1, tensor multiplicities in the category of right modules.
+#print axioms ClosedSimpleClasses.complement_singleton
+#print axioms FusionImage.image_invertible
+#print axioms FusionImage.nearGroup
+#print axioms WZW.ExceptionalThree.ix_dim
+#print axioms WZW.ExceptionalThree.local_dim
+#print axioms WZW.ExceptionalThree.local_pointed
+#print axioms WZW.ExceptionalThree.X_dim
+#print axioms WZW.ExceptionalThree.X_simple
+#print axioms WZW.ExceptionalThree.exceptional_dim
+#print axioms WZW.ExceptionalThree.complement
+#print axioms WZW.ExceptionalThree.kappa
+#print axioms WZW.ExceptionalThree.cyclic
+#print axioms WZW.ExceptionalThree.local_val
+#print axioms WZW.ExceptionalThree.image_injective
+#print axioms WZW.ExceptionalThree.image_mul
+#print axioms WZW.ExceptionalThree.image_ne
+#print axioms WZW.ExceptionalThree.image_one
+#print axioms WZW.ExceptionalThree.cover
+#print axioms WZW.ExceptionalThree.ixLabels
+#print axioms WZW.ExceptionalThree.ix_last
+#print axioms WZW.ExceptionalThree.ix_group
+#print axioms WZW.ExceptionalThree.ix_table
+#print axioms WZW.ExceptionalThree.comparison
