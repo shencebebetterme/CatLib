@@ -33,6 +33,7 @@ import CatLib.Models.WZW.Fields.TypeGAdjoint
 import CatLib.Models.WZW.Fields.TypeFAdjoint
 import CatLib.Models.WZW.Fields.TypeE6Adjoint
 import CatLib.Models.WZW.Fields.TypeE7Adjoint
+import CatLib.Models.WZW.Fields.AdjointSubcategory
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -507,3 +508,33 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.TypeE7.wall_counts
 #print axioms WZW.TypeE7.adjoint
 #print axioms WZW.TypeE7.label_trichotomy
+
+-- Lemma 4.2 and Proposition 4.3 in all types.
+#print axioms WZW.Corner.qdim
+#print axioms WZW.Corner.selection
+#print axioms WZW.VectorSector.with_loop
+#print axioms WZW.VectorSector.with_sign
+#print axioms WZW.vector_branch
+#print axioms WZW.DoubleRow.series
+#print axioms WZW.DoubleRow.compare
+#print axioms WZW.TypeB.phase_vector
+#print axioms WZW.TypeB.branch
+#print axioms WZW.TypeB.positive_double
+#print axioms WZW.TypeB.negative_double
+#print axioms WZW.TypeB.compare_square
+#print axioms WZW.TypeB.constituent
+#print axioms WZW.TypeB.adjoint
+#print axioms WZW.TypeB.label_trichotomy
+#print axioms WZW.TypeD.phase_vector
+#print axioms WZW.TypeD.branch
+#print axioms WZW.TypeD.positive_double
+#print axioms WZW.TypeD.negative_double
+#print axioms WZW.TypeD.compare_square
+#print axioms WZW.TypeD.constituent
+#print axioms WZW.TypeD.adjoint
+#print axioms WZW.TypeD.label_trichotomy
+#print axioms WZW.adjoint_support
+#print axioms WZW.label_trichotomy
+#print axioms WZW.mult_labels
+#print axioms WZW.labels_closed
+#print axioms WZW.adjoint_le
