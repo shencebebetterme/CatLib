@@ -83,3 +83,9 @@ The [exceptional degrees](../../CatLib/Models/WZW/Fields/ExceptionalDegree.lean)
 ## The prime-power obstruction
 
 [Proposition 5.7](https://arxiv.org/pdf/1912.12260v1#page=26) holds under the stated arithmetic condition. For any odd prime q dividing m, [restriction to Q_q](../../CatLib/Models/WZW/Fields/RealExponent.lean) gives a cyclic quotient of order (q − 1)/2. If the exponent were pᵇ, every such q greater than three would have the forbidden form 2pᵃ + 1 with 1 ≤ a ≤ b. This leaves only the prime factors two and three in m, contradicting p ≥ 7 and p ∣ φ(m). The [uniform theorem](../../CatLib/Models/WZW/Fields/PrimePower.lean) handles every other entry in the table separately by its degree bound of six.
+
+## Individual label fields
+
+For every positive level, [the interval theorem](../../CatLib/Models/WZW/Fields/LabelField.lean) rules out any field strictly between K₀ and K₁. It includes the exceptional E₇ level two. This proves the trichotomy of [Proposition 4.3](https://arxiv.org/pdf/1912.12260v1#page=18) whenever K₀ is rational. For the other cases, [the support criterion](../../CatLib/Models/WZW/Fields/DimensionSupport.lean) recovers all the squared dimensions from any nonpointed closed subset containing the adjoint. Here closed means containing the vacuum and closed under charge conjugation and taking all simple summands of products.
+
+[Type A](../../CatLib/Models/WZW/Fields/TypeAAdjoint.lean) satisfies Lemma 4.2 and Proposition 4.3 for every positive level. The vector graph moves one unit from an occupied affine node to its successor. Rotating a single occupied node to the vacuum preserves the dimension by [Perron uniqueness](../../CatLib/Models/WZW/Fields/FusionGraph.lean). Every other label gives at least two distinct outputs, so its product with its dual shares the unique nonunit constituent of the vector times its dual. The [adjoint closure lemma](../../CatLib/Models/WZW/Fields/FusionSupport.lean) propagates this to all labels.

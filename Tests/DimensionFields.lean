@@ -26,6 +26,7 @@ import CatLib.Models.WZW.Fields.TypeE8Five
 import CatLib.Models.WZW.Fields.TypeE7One
 import CatLib.Models.WZW.Fields.GlobalTable
 import CatLib.Models.WZW.Fields.PrimePower
+import CatLib.Models.WZW.Fields.TypeAAdjoint
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -432,3 +433,20 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.real_exponent_ne
 #print axioms WZW.GlobalEntry.exponent_ne
 #print axioms WZW.exponent_ne
+
+-- Proposition 4.3. Intermediate fields, adjoint supports and type A.
+#print axioms WZW.NoMiddle.of_square
+#print axioms WZW.NoMiddle.double
+#print axioms WZW.no_middle
+#print axioms WZW.Weight.labelField_eq
+#print axioms WZW.Weight.labelField_of_rational
+#print axioms WZW.FusionClosed.adjoint
+#print axioms WZW.common_diagonal
+#print axioms WZW.Generating.symmetry
+#print axioms WZW.dimension_closed
+#print axioms WZW.square_of_diagonal
+#print axioms WZW.Weight.label_trichotomy
+#print axioms WZW.TypeA.rotate_mult
+#print axioms WZW.TypeA.corner
+#print axioms WZW.TypeA.adjoint
+#print axioms WZW.TypeA.label_trichotomy
