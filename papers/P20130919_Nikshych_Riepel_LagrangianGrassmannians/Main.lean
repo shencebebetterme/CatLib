@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Center.InductionHom
 public import CatLib.FusionCategory.Center.GrassmannianMorita
 public import CatLib.TensorCategory.Center.MoritaInverse
 public import CatLib.TensorCategory.Center.InverseCriterion
+public import CatLib.TensorCategory.Module.Orbit.Lines
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -147,3 +148,11 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.BimoduleCategory.exists_product
 #check CatLib.BimoduleCategory.mul_eq_iff_product
 #check CatLib.BimoduleCategory.inv_eq_iff
+
+-- The module isomorphism test used in the stabilizer calculation.
+#check CatLib.ModuleFunctor.Returns.naturality
+#check CatLib.ModuleFunctor.Returns.extend
+#check CatLib.ModuleFunctor.Returns.iso
+#check CatLib.ModuleFunctor.isomorphic_iff_returns
+#check CatLib.ModuleFunctor.dense_of_orbit
+#check CatLib.ModuleFunctor.returns_iff_stabilizer

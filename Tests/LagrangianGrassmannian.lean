@@ -7,6 +7,7 @@ import CatLib.FusionCategory.Center.InductionHom
 import CatLib.FusionCategory.Center.GrassmannianMorita
 import CatLib.TensorCategory.Center.MoritaInverse
 import CatLib.TensorCategory.Center.InverseCriterion
+import CatLib.TensorCategory.Module.Orbit.Lines
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -142,3 +143,11 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.BimoduleCategory.exists_product
 #print axioms CatLib.BimoduleCategory.mul_eq_iff_product
 #print axioms CatLib.BimoduleCategory.inv_eq_iff
+
+-- The module isomorphism test used in the stabilizer calculation.
+#print axioms CatLib.ModuleFunctor.Returns.naturality
+#print axioms CatLib.ModuleFunctor.Returns.extend
+#print axioms CatLib.ModuleFunctor.Returns.iso
+#print axioms CatLib.ModuleFunctor.isomorphic_iff_returns
+#print axioms CatLib.ModuleFunctor.dense_of_orbit
+#print axioms CatLib.ModuleFunctor.returns_iff_stabilizer
