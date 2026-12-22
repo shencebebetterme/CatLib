@@ -11,6 +11,7 @@ import CatLib.TensorCategory.Module.Orbit.Lines
 import CatLib.GroupTheory.Bitransitive
 import CatLib.FusionCategory.Pointed.Bitransitive.Stabilizer
 import CatLib.FusionCategory.Pointed.Bitransitive.TwoFactors
+import CatLib.FusionCategory.Pointed.Bitransitive.Reverse
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -182,3 +183,12 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.TwistedGradedVec.SubgroupDatum.dual_iff_admissible
 #print axioms CatLib.TwistedGradedVec.TwoFactors.exists_axes
 #print axioms CatLib.TwistedGradedVec.TwoFactors.invertible_iff
+
+-- Inversion of degrees with the plain tensor flip.
+#print axioms CatLib.GradedVec.Reverse.tensor_apply
+#print axioms CatLib.GradedVec.Reverse.swap
+#print axioms CatLib.GradedVec.Reverse.assoc
+#print axioms CatLib.TwistedGradedVec.inversion
+#print axioms CatLib.TwistedGradedVec.inversionLine
+#print axioms CatLib.TwistedGradedVec.axes
+#print axioms CatLib.TwistedGradedVec.TwoFactors.standard

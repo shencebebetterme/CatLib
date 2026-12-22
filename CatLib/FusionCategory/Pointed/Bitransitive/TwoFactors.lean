@@ -58,6 +58,10 @@ variable [Finite G] [IsAlgClosed k]
 
 local instance : Finite Gᵐᵒᵖ := Finite.of_injective MulOpposite.unop MulOpposite.unop_injective
 
+variable (k G) in
+def standard : Axes k (left G) (right G) := axes k _ _ commute
+
+omit [Finite G] [IsAlgClosed k] in
 theorem exists_axes : Nonempty (Axes k (left G) (right G)) :=
   axes_exist k _ _ commute
 

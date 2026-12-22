@@ -13,6 +13,7 @@ public import CatLib.TensorCategory.Module.Orbit.Lines
 public import CatLib.GroupTheory.Bitransitive
 public import CatLib.FusionCategory.Pointed.Bitransitive.Stabilizer
 public import CatLib.FusionCategory.Pointed.Bitransitive.TwoFactors
+public import CatLib.FusionCategory.Pointed.Bitransitive.Reverse
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -187,3 +188,12 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.TwistedGradedVec.SubgroupDatum.dual_iff_admissible
 #check CatLib.TwistedGradedVec.TwoFactors.exists_axes
 #check CatLib.TwistedGradedVec.TwoFactors.invertible_iff
+
+-- Inversion of degrees with the plain tensor flip.
+#check CatLib.GradedVec.Reverse.tensor_apply
+#check CatLib.GradedVec.Reverse.swap
+#check CatLib.GradedVec.Reverse.assoc
+#check CatLib.TwistedGradedVec.inversion
+#check CatLib.TwistedGradedVec.inversionLine
+#check CatLib.TwistedGradedVec.axes
+#check CatLib.TwistedGradedVec.TwoFactors.standard

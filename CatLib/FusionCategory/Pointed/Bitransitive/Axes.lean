@@ -6,7 +6,7 @@ Created: 2026-12-22 09:57:56 +08:00
 module
 
 public import CatLib.FusionCategory.Pointed.Bitransitive.Commuting
-public import CatLib.FusionCategory.Pointed.ReverseVertices
+public import CatLib.FusionCategory.Pointed.Bitransitive.Reverse
 public import CatLib.Models.GradedVec.Twist.Pushforward
 public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 
@@ -50,23 +50,6 @@ structure Axes where
 
 attribute [instance] Axes.leftMon Axes.rightMon Axes.leftAdd Axes.rightAdd Axes.leftLin Axes.rightLin
 
-theorem inverseDegrees [Finite G] [IsAlgClosed k] :
-    ∃ E : V ≌ (V)ᴹᵒᵖ, E.functor.Linear k ∧ Nonempty E.functor.Monoidal ∧
-      ∀ g, Nonempty (E.functor.obj (L g) ≅ mop (L g⁻¹)) := by
-  let h := trivialTwist k G
-  let e := SimpleClass.equivOfEquivalence (unmopEquiv V)
-  let j := (Equiv.inv G).trans (degreeClasses h)
-  let (x : G) : Simple (L x) := GradedVec.simple_line k x
-  have reps (a : G) : (e.symm (j a)).rep ≅ inverseLine h a :=
-    (unmopEquiv V).inverse.mapIso ((SimpleClass.mapRepIso (unmopEquiv V).functor (e.symm (j a))).symm ≪≫
-      eqToIso (congrArg SimpleClass.rep (e.apply_symm_apply (j a))) ≪≫ SimpleClass.repOfIso (L a⁻¹))
-  let i : inverseLine h 1 ≅ 𝟙_ (V)ᴹᵒᵖ :=
-    (unmopEquiv V).inverse.mapIso (eqToIso (congrArg (L) inv_one) ≪≫ lineUnitIso _ h)
-  apply PointedFusionCategory.reconstructWithVertices (inverseLine h) (inverseVertex h) _ h
-    (j.trans e.symm) reps i
-  intro a b c
-  simpa only [inv_one] using inverseVertex_assoc h a b c
-
 theorem push_support (X : V) (a : Γ)
     (x : ((Pushforward.diagram l).obj X.obj).obj ⟨a⟩) (nz : x ≠ 0) : a ∈ l.range := by
   by_contra h
@@ -91,21 +74,25 @@ instance axisLinear (f : G →* Γ) : (axis k f).Linear k where
     apply Quiver.Hom.unmop_inj
     exact (Pushforward.twisted f _ (trivialTwist k Γ)).map_smul a g.unmop
 
-theorem axes_exist [IsAlgClosed k] [Finite G] [Finite H] [Finite Γ]
-    (comm : ∀ x y, l x * r y = r y * l x) : Nonempty (Axes k l r) := by
-  obtain ⟨E,lin,⟨mon⟩,lines⟩ := inverseDegrees (G := H) k
-  let := E.functor.additive_of_preserves_binary_products
-  refine ⟨{
+/-- Extend both gradings by direct sum along the coordinate inclusions.
+The second factor first applies grading inversion and the plain flip. -/
+def axes (comm : ∀ x y, l x * r y = r y * l x) : Axes k l r := by
+  let E := inversion k H
+  let : E.functor.Additive := ⟨fun {_ _} _ _ => rfl⟩
+  refine {
     left := axis k l
     right := E.functor ⋙ axis k r
     leftLine := fun g => (Pushforward.lineIso (k := k) l g).symm
-    rightLine := fun g => ((axis k r).mapIso (lines g).some).unmop ≪≫
+    rightLine := fun g => ((axis k r).mapIso (inversionLine k H g)).unmop ≪≫
       (Pushforward.lineIso (k := k) r g⁻¹).symm
-    compatible := ?_ }⟩
+    compatible := ?_ }
   intro X Y a b x y nx ny
   obtain ⟨i,hi⟩ := push_support k l X.unmop a x nx
   obtain ⟨j,hj⟩ := push_support k r (E.functor.obj Y).unmop b y ny
   rw [← hi,← hj,comm]
+
+theorem axes_exist (comm : ∀ x y, l x * r y = r y * l x) : Nonempty (Axes k l r) :=
+  ⟨axes k l r comm⟩
 
 variable {k l r}
 def Axes.cross (A : Axes k l r) : CommutingTranslations A.left A.right :=
