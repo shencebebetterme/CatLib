@@ -28,6 +28,7 @@ public import CatLib.Models.WZW.ExceptionalThree.Extension
 public import CatLib.Models.WZW.ExceptionalThree.Rules.Table
 public import CatLib.OperatorAlgebra.Subfactor.Scaling
 public import CatLib.OperatorAlgebra.Subfactor.Index
+public import CatLib.OperatorAlgebra.Subfactor.CStar
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -621,3 +622,13 @@ open CatLib CatLib.CyclotomicMean
 #check CatLib.Subfactor.Depth.cyclotomic
 #check CatLib.Subfactor.Depth.principal_tail
 #check CatLib.Subfactor.Depth.small_index
+
+-- Deriving the projective frames over a C⋆-algebra.
+#check CatLib.Subfactor.row_projection
+#check CatLib.Subfactor.Frame.idempotent
+#check CatLib.Subfactor.Frame.orthogonalize
+#check CatLib.Subfactor.Basis.powerFrame
+#check CatLib.Subfactor.Basis.summand_frame
+#check CatLib.Subfactor.depth
+#check CatLib.Subfactor.small_index
+#check CatLib.Subfactor.principal_tail
