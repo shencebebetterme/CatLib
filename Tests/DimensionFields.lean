@@ -6,6 +6,7 @@ Created: 2026-12-17 21:18:41 +08:00
 import CatLib.FusionCategory.Grading.DimensionFields
 import CatLib.Modular.LinearGalois
 import CatLib.FusionCategory.Witt.DimensionField
+import CatLib.FusionCategory.SuperWitt.Anisotropic
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -84,3 +85,21 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms Witt.dimensionSubgroup_inf
 #print axioms Witt.conjugate_mem_dimensionSubgroup_iff
 #print axioms Witt.dimensionField_conjugate
+
+-- Propositions 3.10, 3.12 and Corollary 3.11. Super-Witt reduction.
+#print axioms adjoint_mem_dimension
+#print axioms dimension_centralizer_radical
+#print axioms SuperCenter.dimension_mem
+#print axioms dimension_mem_of_no_symmetric
+#print axioms TensorFunctor.centralizes_rightAdjoint
+#print axioms TensorFunctor.full_of_superCenter
+#print axioms SuperWitt.relativeEmbedding
+#print axioms SuperWitt.centralInduction
+#print axioms SuperWitt.inductionOver
+#print axioms SuperWitt.condensationProduct
+#print axioms SuperWitt.condensation
+#print axioms SuperWitt.condensation_dim
+#print axioms SuperWitt.height_drop
+#print axioms SuperWitt.anisotropic_representative
+#print axioms SuperWitt.trivial_tannakian
+#print axioms SuperWitt.dimension_representative
