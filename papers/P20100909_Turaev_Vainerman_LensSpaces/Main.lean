@@ -7,6 +7,7 @@ module
 
 public import CatLib.Models.TambaraYamagami.Lens.Equivalence
 public import CatLib.Models.TambaraYamagami.Center.Exhaustion
+public import CatLib.Models.TambaraYamagami.Center.SurgeryData
 
 /-! # Turaev and Vainerman, The Tambara-Yamagami categories and 3-manifold invariants -/
 
@@ -101,3 +102,20 @@ open CatLib CatLib.Bicharacter CatLib.TambaraYamagami.Lens
 #check TambaraYamagami.Double.mass
 #check TambaraYamagami.Double.label_surjective
 #check TambaraYamagami.Double.labels
+
+-- The center in §1.2 and the categorical surgery sum in §1.3.
+#check FusionCenter.closure_summand
+#check FusionMultiplicity.Rules.MonomialCrossing.resolution
+#check FusionMultiplicity.Rules.MonomialCrossing.slice
+#check TambaraYamagami.Double.summand
+#check TambaraYamagami.Double.closed_sum
+#check TambaraYamagami.Double.positive
+#check TambaraYamagami.Double.inverse_twist
+#check TambaraYamagami.Double.single_twist
+#check TambaraYamagami.Double.pair_twist
+#check TambaraYamagami.Double.defect_twist
+#check TambaraYamagami.Double.delta_sq
+#check TambaraYamagami.Double.dimension
+#check TambaraYamagami.Double.other_twist
+#check TambaraYamagami.Double.surgeryData
+#check TambaraYamagami.Double.surgery_sum
