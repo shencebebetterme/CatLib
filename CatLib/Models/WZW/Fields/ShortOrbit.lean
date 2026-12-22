@@ -71,9 +71,10 @@ theorem translate (a : Weight t k) :
 def crosses (a : Weight t k) (x : Fin t.rank → ℤ) : Prop :=
   ∃ i, x = -t.cartan i ∧ a.val i = 0
 
-include h in
 omit [Fintype J] in
-theorem fold (a c : Weight t k) (j : J) :
+theorem fold_regular (a c : Weight t k) (j : J)
+    (level : t.signedLevel (d j) ≤ 1)
+    (lower : ∀ i, -1 ≤ d j i ∨ d j = -t.cartan i) :
     (C₀).repr (t.shiftedRow k ((Z) (d j) + a.shifted)) c =
       (if c.degree = a.degree + d j then 1 else 0) -
       (if c = a ∧ crosses a (d j) then 1 else 0) := by
@@ -99,18 +100,25 @@ theorem fold (a c : Weight t k) (j : J) :
   have hz : ∀ i, 0 ≤ t.dynkinCoordinates ((Z) (d j) + a.shifted) i := by
     intro i
     rw [coordinates_add,Pi.add_apply,Equiv.apply_symm_apply,Weight.coordinates_shifted]
-    rcases h.lower j i with l|r
+    rcases lower i with l|r
     · omega
     have m : a.val i ≠ 0 := fun g => p ⟨i,r,g⟩
     rw [r,Pi.neg_apply,cartan_diag]
     omega
-  rw [shiftedRow_repr _ _ _ hz (shiftedRow_bound _ _ _ _ (h.level j)),
+  rw [shiftedRow_repr _ _ _ hz (shiftedRow_bound _ _ _ _ level),
     ite_eq_right (show ¬(c = a ∧ crosses a (d j)) from fun g => p g.2),sub_zero]
   have e : (Z) (d j) + a.shifted = c.shifted ↔ c.degree = a.degree + d j := by
     rw [Weight.shifted_eq,Weight.shifted_eq,← add_assoc,add_left_inj,add_comm]
     change (Z) a.degree + (Z) (d j) = (Z) c.degree ↔ _
     rw [← lattice_add,Equiv.apply_eq_iff_eq,eq_comm]
   exact if_congr e rfl rfl
+
+include h in
+omit [Fintype J] in
+theorem fold (a c : Weight t k) (j : J) :
+    (C₀).repr (t.shiftedRow k ((Z) (d j) + a.shifted)) c =
+      (if c.degree = a.degree + d j then 1 else 0) -
+      (if c = a ∧ crosses a (d j) then 1 else 0) := fold_regular a c j (h.level j) (h.lower j)
 
 include h
 
@@ -122,6 +130,20 @@ theorem coefficient (a c : Weight t k) :
   simp_rw [h.fold]
   rw [sum_sub_distrib,← sum_filter,← sum_filter]
   simp
+
+omit h
+
+/-- An orbit character with diagonal losses, supported at only two labels. -/
+structure Expansion (b : Weight t k) (d : J → Fin t.rank → ℤ)
+    (loss : Weight t k → (Fin t.rank → ℤ) → Prop) : Prop where
+  dominant : ∀ j, (∀ i, 0 ≤ d j i) → d j = 0 ∨ d j = b.degree
+  coefficient : ∀ a c : Weight t k, (C₀).repr (series k d * (C₀) a) c =
+    ((univ.filter fun j => c.degree = a.degree + d j).card : ℂ) -
+    ((univ.filter fun j => c = a ∧ loss a (d j)).card : ℂ)
+
+namespace Expansion
+variable {loss : Weight t k → (Fin t.rank → ℤ) → Prop} (g : Expansion b d loss)
+include g
 
 /-- The vacuum determines the two possibly nonzero coefficients of the orbit sum. -/
 theorem action (a c : Weight t k) (hb : b ≠ O) :
@@ -145,11 +167,11 @@ theorem action (a c : Weight t k) (hb : b ≠ O) :
     have ne (j) : x.degree ≠ (O).degree + d j := by
       rw [u,zero_add]
       intro r
-      rcases h.dominant j (by rw [← r]; exact fun i => Int.natCast_nonneg _) with m|m
+      rcases g.dominant j (by rw [← r]; exact fun i => Int.natCast_nonneg _) with m|m
       · exact hx (Weight.degree_injective (r.trans (m.trans u.symm)))
       exact hy (Weight.degree_injective (r.trans m))
     unfold f
-    rw [h.coefficient]
+    rw [g.coefficient]
     simp [ne,hx,Ne.symm hx,Ne.symm hy]
   change _ = (C₀).repr f O * _ + (C₀).repr f b * _
   conv => lhs; rw [e,add_mul,smul_mul_assoc,smul_mul_assoc]
@@ -160,22 +182,42 @@ theorem shift {a c : Weight t k} (hb : b ≠ O) (ne : c ≠ a)
     (j : J) (e : c.degree = a.degree + d j) : mult b a c ≠ 0 := by
   rw [mult_ne]
   intro z
-  have r := h.action a c hb
-  rw [h.coefficient,ite_eq_right (Ne.symm ne),z,mul_zero,mul_zero,add_zero] at r
+  have r := g.action a c hb
+  rw [g.coefficient,ite_eq_right (Ne.symm ne),z,mul_zero,mul_zero,add_zero] at r
   simp only [ne,false_and,filter_false,card_empty,Nat.cast_zero,sub_zero,Nat.cast_eq_zero,
     card_eq_zero,filter_eq_empty_iff,mem_univ,true_implies] at r
   exact r e
 
+theorem diagonal (a : Weight t k) (hb : b ≠ O)
+    (q : (univ.filter fun j => loss a (d j)).card ≠
+      (univ.filter fun j => loss O (d j)).card) : mult b a a ≠ 0 := by
+  rw [mult_ne]
+  intro z
+  have r := g.action a a hb
+  rw [g.coefficient,g.coefficient O O,ite_eq_left rfl,z,mul_zero,add_zero,mul_one] at r
+  simp only [left_eq_add,eq_self,true_and,sub_right_inj,Nat.cast_inj] at r
+  exact q r
+
+end Expansion
+include h
+
+theorem expansion : Expansion b d crosses := ⟨h.dominant,h.coefficient⟩
+
+/-- The vacuum determines the two possibly nonzero coefficients of the orbit sum. -/
+theorem action (a c : Weight t k) (hb : b ≠ O) :
+    (C₀).repr (series k d * (C₀) a) c =
+      (C₀).repr (series k d * (C₀) O) O * (if a = c then 1 else 0) +
+      (C₀).repr (series k d * (C₀) O) b * t.verlinde k b a c := h.expansion.action a c hb
+
+theorem shift {a c : Weight t k} (hb : b ≠ O) (ne : c ≠ a)
+    (j : J) (e : c.degree = a.degree + d j) : mult b a c ≠ 0 := h.expansion.shift hb ne j e
+
 theorem diagonal (a : Weight t k) (hb : b ≠ O) (j : J)
     (p : crosses O (d j)) (q : ¬crosses a (d j)) :
     mult b a a ≠ 0 := by
-  rw [mult_ne]
-  intro z
-  have r := h.action a a hb
-  rw [h.coefficient,h.coefficient O O,ite_eq_left rfl,z,mul_zero,add_zero,mul_one] at r
-  simp only [left_eq_add,eq_self,true_and,sub_right_inj,Nat.cast_inj] at r
+  apply h.expansion.diagonal a hb
   apply (card_lt_card (s := univ.filter fun i => crosses a (d i))
-    (t := univ.filter fun i => crosses O (d i)) ?_).ne r
+    (t := univ.filter fun i => crosses O (d i)) ?_).ne
   refine ⟨?_,fun w => q (mem_filter.mp (w (mem_filter.mpr
     ⟨mem_univ j,p⟩))).2⟩
   intro i hi

@@ -31,6 +31,8 @@ import CatLib.Models.WZW.Fields.TypeCAdjoint
 import CatLib.Models.WZW.Fields.TypeE8Adjoint
 import CatLib.Models.WZW.Fields.TypeGAdjoint
 import CatLib.Models.WZW.Fields.TypeFAdjoint
+import CatLib.Models.WZW.Fields.TypeE6Adjoint
+import CatLib.Models.WZW.Fields.TypeE7Adjoint
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -489,3 +491,19 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.TypeF.long_test
 #print axioms WZW.TypeF.square
 #print axioms WZW.TypeF.simple_graph
+
+-- Lemma 4.2 and Proposition 4.3 for E₆.
+#print axioms WZW.AlcoveGraph.branch
+#print axioms WZW.AdjointOrbit.diagonal
+#print axioms WZW.TypeE6.moves
+#print axioms WZW.TypeE6.root_system
+#print axioms WZW.TypeE6.wall_counts
+#print axioms WZW.TypeE6.adjoint
+#print axioms WZW.TypeE6.label_trichotomy
+
+-- Lemma 4.2 and Proposition 4.3 for E₇.
+#print axioms WZW.TypeE7.moves
+#print axioms WZW.TypeE7.root_system
+#print axioms WZW.TypeE7.wall_counts
+#print axioms WZW.TypeE7.adjoint
+#print axioms WZW.TypeE7.label_trichotomy
