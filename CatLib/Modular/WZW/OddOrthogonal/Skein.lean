@@ -29,7 +29,8 @@ local notation "d" => ribbonSimpleDimension r
 local notation "X" => SimpleClass.rep x
 open Category MonoidalLinear Limits
 namespace VectorData
-variable (V : VectorData n x r q D w s)
+namespace Channels
+variable (V : Channels x r q D)
 
 def parameters (q D : ℂ) : Parameters where
   dim := D
@@ -138,7 +139,8 @@ def skein : Skein (parameters q D) X where
   eigen := V.eigen
   active := V.active
 
-theorem spans : V.skein.Spans := by
+include V in
+theorem self_dual : Nonempty (X ≅ Xᘁ) := by
   let := SimpleClass.fintype ℂ C
   have dual := fusionMultiplicity_unit ℂ x x
   have h : Nonempty (X ≅ Xᘁ) := by
@@ -151,7 +153,17 @@ theorem spans : V.skein.Spans := by
       rw [SimpleClass.of_rep]
       exact eq
     norm_num at dual
-  let : ExactPairing X X := exactPairingCongrRight h.some
+  exact h
+
+end Channels
+
+variable (V : VectorData n x r q D w s)
+
+abbrev skein := V.channels.skein
+
+theorem spans : V.skein.Spans := by
+  let := SimpleClass.fintype ℂ C
+  let : ExactPairing X X := exactPairingCongrRight V.channels.self_dual.some
   exact V.phases.spans V.periodic V.skein
 
 include V in

@@ -29,7 +29,30 @@ local notation "d" => ribbonSimpleDimension r
 local notation "X" => SimpleClass.rep x
 open Category MonoidalLinear Limits
 namespace VectorData
-variable (V : VectorData n x r q D w s)
+
+/-- The local data determining the skein relation, independent of the
+rest of the graph and the rank. -/
+structure Channels (x : SimpleClass C) (r : RibbonStructure C) (q D : ℂ) : Prop where
+  returns : Edge x.rep x (o)
+  mult : ∀ j i : SimpleClass C, fusionMultiplicity ℂ j.rep x.rep i.rep ≤ 1
+  twist : twistScalar ℂ r x = I
+  dim : ribbonSimpleDimension r x = D
+  norm : ‖q‖ = 1
+  nonreal : q^2 ≠ -1
+  loop : (q - q⁻¹) * (D - 1) = 2*I
+  nontrivial : D ≠ -1
+  oriented : ∃ i j : L, i ≠ (o) ∧ j ≠ (o) ∧ i ≠ j ∧
+    twistScalar ℂ r i = (I*q)^2 ∧ twistScalar ℂ r j = (-I*q⁻¹)^2 ∧
+    ∀ l : L, Edge x.rep x l ↔ l = (o) ∨ l = i ∨ l = j
+
+theorem channels (V : VectorData n x r q D w s) : Channels x r q D :=
+  ⟨V.returns,V.mult,V.twist,V.dim,V.norm,V.nonreal,V.loop,V.nontrivial,V.oriented⟩
+
+namespace Channels
+variable (V : Channels x r q D)
+include V in
+theorem q_ne : q ≠ 0 := norm_ne_zero_iff.mp (by rw [V.norm]; exact one_ne_zero)
+
 
 include V
 
@@ -149,6 +172,14 @@ theorem spectrum : OnLine x (o) 1 ∧ ∀ j, Edge X x j → j ≠ (o) →
   rcases ((supp l).mp el).resolve_left nl with rfl|rfl
   · exact .inl (u ▸ hz _)
   exact .inr (v ▸ hz _)
+
+end Channels
+
+open Channels
+variable (V : VectorData n x r q D w s)
+include V in
+theorem spectrum : OnLine x (o) 1 ∧ ∀ j, Edge X x j → j ≠ (o) →
+    OnLine x j (I*q) ∨ OnLine x j (-I*q⁻¹) := V.channels.spectrum
 
 end VectorData
 end CatLib.WZW.OrthogonalDiagram

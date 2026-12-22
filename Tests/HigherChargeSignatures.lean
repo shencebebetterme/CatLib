@@ -12,6 +12,7 @@ import CatLib.Modular.WZW.OddOrthogonal.Skein
 import CatLib.Models.WZW.OddOrthogonal.Double
 import CatLib.Models.WZW.OddOrthogonal.CentralCharge
 import CatLib.Models.WZW.OddOrthogonal.SuperRank
+import CatLib.Models.WZW.OddOrthogonal.Square
 
 /-! # Higher central charges and Witt groups
 
@@ -162,3 +163,17 @@ open CatLib
 #print axioms WZW.TypeB.separated_involutions
 #print axioms WZW.TypeB.independent_involutions
 #print axioms WZW.TypeB.infinite_rank
+
+-- Equation (6.23) for the printed generator, including the short-root rank one case.
+#print axioms SlTwo.SU2.standard_positive
+#print axioms SlTwo.SU2.even_extension
+#print axioms SlTwo.SU2.standard_gauss
+#print axioms SlTwo.SU2.charge_two
+#print axioms SlTwo.SU2.ising_generator
+#print axioms SlTwo.SU2.Six.charge
+#print axioms SlTwo.SU2.Six.Sector.connected
+#print axioms SlTwo.SU2.Six.Sector.recognition
+#print axioms SlTwo.SU2.Six.equivalent
+#print axioms WZW.TypeB.rank_one_square
+#print axioms WZW.TypeB.equation_623
+#print axioms WZW.TypeB.order_32

@@ -51,7 +51,7 @@ theorem quantum_charge [Fintype (SimpleClass (W t k))] :
   rw [multiplicativeCentralCharge,div_eq_mul_inv,← e,← ofReal_inv,
     inv_eq_of_mul_eq_one_right h]
 
-private theorem double_charge {X Y : Witt.Model ℂ} [Fintype (SimpleClass X.C)]
+theorem double_charge {X Y : Witt.Model ℂ} [Fintype (SimpleClass X.C)]
     {r : RibbonStructure X.C} (hr : PositiveRibbon r)
     {a : ℂ} (y : Witt.FermionicFour Y a) (e : 2 • Witt.classOf X = Witt.classOf Y) :
     multiplicativeCentralCharge r ^ 2 = a := by
