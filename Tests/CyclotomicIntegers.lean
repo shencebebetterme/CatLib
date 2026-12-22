@@ -10,6 +10,8 @@ import CatLib.NumberTheory.SmallHouse.TwoRoots
 import CatLib.NumberTheory.CyclotomicOutliers.DegreeBound
 import CatLib.FusionCategory.Dimension.EffectiveGraphIndex
 import CatLib.FusionCategory.Dimension.SmallIndex
+import CatLib.FusionCategory.Dimension.SmallModels
+import CatLib.TwoCategory.PrincipalGraph
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -193,3 +195,28 @@ open CatLib CatLib.CyclotomicMean
 #print axioms negative_small
 #print axioms small_index
 #print axioms FusionCategory.small_graph_index
+
+-- Remark 1.0.2, three simple-object realizations.
+#print axioms FusionCategory.Realizes
+#print axioms FusionCategory.root_realized
+#print axioms FusionCategory.seven_realized
+#print axioms FusionCategory.product_realized
+#print axioms FusionCategory.twenty_realized
+
+-- Theorems 1.0.3 and 1.0.8 in the finite-depth bicategory presentation.
+#print axioms RootedGraph.Bipartite.index_eq
+#print axioms PrincipalGraph.edges
+#print axioms PrincipalGraph.canonical
+#print axioms PrincipalGraph.odd_sum
+#print axioms PrincipalGraph.weighted_sum
+#print axioms PrincipalGraph.even_sum
+#print axioms PrincipalGraph.index
+#print axioms PrincipalGraph.conjugate_nonneg
+#print axioms PrincipalGraph.small_canonical
+#print axioms TwoCategory.incidence
+#print axioms TwoCategory.IsPrincipal
+#print axioms TwoCategory.index_of_principal
+#print axioms TwoCategory.index_real
+#print axioms TwoCategory.canonical_small
+#print axioms TwoCategory.principal_tail
+#print axioms TwoCategory.principal_small

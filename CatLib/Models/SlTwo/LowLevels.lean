@@ -29,7 +29,7 @@ theorem fusion_fibonacci (i j l : Fibonacci.Label) :
       (Fibonacci.allowed i j l).toNat := by
   cases i <;> cases j <;> cases l <;> decide
 
-private theorem qdim_two_level_three : qdim 3 2 = (1 + Real.sqrt 5) / 2 := by
+theorem qdim_two_level_three : qdim 3 2 = (1 + Real.sqrt 5) / 2 := by
   rw [qdim_eq_div_sin]
   norm_num
   rw [show Real.pi * 3 / 5 = Real.pi - 2 * (Real.pi / 5) by ring, Real.sin_pi_sub,
