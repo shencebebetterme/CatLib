@@ -13,6 +13,7 @@ public import CatLib.FusionCategory.SmallGlobal.ModularEight
 public import CatLib.FusionCategory.SmallGlobal.SuperEight
 public import CatLib.FusionCategory.SmallGlobal.Nine
 public import CatLib.FusionCategory.SmallGlobal.CubicSigns
+public import CatLib.FusionCategory.SmallGlobal.CubicData
 
 /-! # Pre-modular fusion categories of small global dimensions
 
@@ -120,3 +121,21 @@ open CatLib
 #check SmallGlobal.Cubic.Frame.multiplicity
 #check SmallGlobal.Cubic.Frame.bottom_one
 #check SmallGlobal.Cubic.Frame.negative
+
+-- Theorem 4.8. Both modular matrices up to a common Galois conjugation.
+#check SmallGlobal.Cubic.Frame.cubic
+#check SmallGlobal.Cubic.Frame.root_small
+#check SmallGlobal.Cubic.Frame.table
+#check SmallGlobal.Cubic.table_of_nine
+#check SmallGlobal.Cubic.expansion
+#check SmallGlobal.Cubic.Table.square
+#check SmallGlobal.Cubic.Table.pair
+#check SmallGlobal.Cubic.Table.balance_square
+#check SmallGlobal.Cubic.Table.balance_pair
+#check SmallGlobal.Cubic.Table.ratio
+#check SmallGlobal.Cubic.Table.primitive
+#check SmallGlobal.Cubic.Table.twists
+#check SmallGlobal.Cubic.Green.root
+#check SmallGlobal.Cubic.Green.powers
+#check SmallGlobal.Cubic.Green.compare
+#check SmallGlobal.Cubic.Green.data

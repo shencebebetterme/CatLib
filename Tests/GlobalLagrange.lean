@@ -11,6 +11,7 @@ import CatLib.FusionCategory.SmallGlobal.ModularEight
 import CatLib.FusionCategory.SmallGlobal.SuperEight
 import CatLib.FusionCategory.SmallGlobal.Nine
 import CatLib.FusionCategory.SmallGlobal.CubicSigns
+import CatLib.FusionCategory.SmallGlobal.CubicData
 
 /-! # Global dimension divisibility without a pivotal structure -/
 
@@ -126,3 +127,21 @@ example (F : C ⥤ D) [F.Additive] [F.Linear ℂ] [F.Monoidal] (dom : IsDominant
 #print axioms SmallGlobal.Cubic.Frame.multiplicity
 #print axioms SmallGlobal.Cubic.Frame.bottom_one
 #print axioms SmallGlobal.Cubic.Frame.negative
+
+-- Theorem 4.8. Both modular matrices up to a common Galois conjugation.
+#print axioms SmallGlobal.Cubic.Frame.cubic
+#print axioms SmallGlobal.Cubic.Frame.root_small
+#print axioms SmallGlobal.Cubic.Frame.table
+#print axioms SmallGlobal.Cubic.table_of_nine
+#print axioms SmallGlobal.Cubic.expansion
+#print axioms SmallGlobal.Cubic.Table.square
+#print axioms SmallGlobal.Cubic.Table.pair
+#print axioms SmallGlobal.Cubic.Table.balance_square
+#print axioms SmallGlobal.Cubic.Table.balance_pair
+#print axioms SmallGlobal.Cubic.Table.ratio
+#print axioms SmallGlobal.Cubic.Table.primitive
+#print axioms SmallGlobal.Cubic.Table.twists
+#print axioms SmallGlobal.Cubic.Green.root
+#print axioms SmallGlobal.Cubic.Green.powers
+#print axioms SmallGlobal.Cubic.Green.compare
+#print axioms SmallGlobal.Cubic.Green.data
