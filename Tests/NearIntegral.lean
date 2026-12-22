@@ -16,6 +16,7 @@ import CatLib.FusionCategory.NearIntegral.ExceptionalPair
 import CatLib.FusionCategory.NearIntegral.RankEight
 import CatLib.FusionCategory.NearIntegral.Translation.Full
 import CatLib.FusionCategory.NearIntegral.Translation.Dual
+import CatLib.FusionCategory.NearIntegral.Squarefree
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -303,3 +304,38 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.point_ext
 #print axioms IsNearIntegralAt.sector_fullyFaithful
 #print axioms IsNearIntegralAt.sector_equivalence
+
+-- Proposition 4.4 under squarefree arithmetic in arbitrary rank.
+#print axioms IsNearIntegralAt.Spectrum.dvd_cast
+#print axioms IsNearIntegralAt.Spectrum.dvd_squarefree
+#print axioms IsNearIntegralAt.Spectrum.trace_ratio
+#print axioms IsNearIntegralAt.Spectrum.ratio_dvd
+#print axioms IsNearIntegralAt.Spectrum.ratio_extreme
+#print axioms IsNearIntegralAt.Spectrum.exists_column
+#print axioms IsNearIntegralAt.Spectrum.Column.dim_eq
+#print axioms IsNearIntegralAt.Spectrum.Column.nz
+#print axioms IsNearIntegralAt.Spectrum.Column.square
+#print axioms IsNearIntegralAt.Spectrum.Column.integral
+#print axioms IsNearIntegralAt.Spectrum.Column.signed
+#print axioms IsNearIntegralAt.Spectrum.Column.inverse
+#print axioms IsNearIntegralAt.Spectrum.Column.twice
+#print axioms IsNearIntegralAt.Spectrum.Column.integral_inv
+#print axioms IsNearIntegralAt.Spectrum.Column.ordinary_nonneg
+#print axioms IsNearIntegralAt.Spectrum.Column.independent
+#print axioms IsNearIntegralAt.Spectrum.Column.move
+#print axioms IsNearIntegralAt.Spectrum.Column.decomp
+#print axioms IsNearIntegralAt.Spectrum.Column.decomp_move
+#print axioms IsNearIntegralAt.Spectrum.Column.pair_of_pos
+#print axioms IsNearIntegralAt.Spectrum.Column.extreme
+#print axioms IsNearIntegralAt.Spectrum.Column.unit
+#print axioms IsNearIntegralAt.Spectrum.Column.nontrivial
+#print axioms IsNearIntegralAt.Spectrum.Column.moment
+#print axioms IsNearIntegralAt.Spectrum.Column.weight_eq
+#print axioms IsNearIntegralAt.Spectrum.Column.pure
+#print axioms IsNearIntegralAt.Spectrum.Column.factor
+#print axioms IsNearIntegralAt.Spectrum.Column.mass
+#print axioms IsNearIntegralAt.Spectrum.ordinary_line
+#print axioms IsNearIntegralAt.Spectrum.ordinary_hom
+#print axioms IsNearIntegralAt.Spectrum.ordinary_support
+#print axioms IsNearIntegralAt.central_lifts_of_squarefree
+#print axioms IsNearIntegralAt.commutative_of_squarefree

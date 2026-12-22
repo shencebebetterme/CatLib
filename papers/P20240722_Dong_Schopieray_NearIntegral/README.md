@@ -108,6 +108,15 @@ A [hypothetical repetition](../../CatLib/FusionCategory/NearIntegral/Eight/Patte
 
 Lean checks both the completeness of the searches and their outputs by kernel reduction.
 
+### Proposition 4.4 in arbitrary rank under arithmetic hypotheses
+
+[Squarefree](../../CatLib/FusionCategory/NearIntegral/Squarefree.lean) proves commutativity when κ = mN, gcd(m,N) = 1 and Δ = m²N + 4 is squarefree. In particular this covers κ = N with N + 4 squarefree. The proof also constructs a lift to the Drinfeld center for every ordinary simple. It assumes irrational global FP dimension and uses no classification of the complement.
+
+1. Let x be the pivotal dimension of ρ, let σ exchange the quadratic roots and put L = 1 + mx. The [Galois row](../../CatLib/FusionCategory/NearIntegral/Spectrum/Column.lean) indexed by the conjugate vacuum z has entries E = Lσ(d) for simple dimensions d in the center. Write d = a + bx using the ordinary dimension a and exceptional multiplicity b. Then E = a + cx for c = ma − b. When a > 0, the signed permutation of columns has positive sign at that label, so c ≥ 0.
+2. Both E/d and d/E are algebraic integers. Put Q = a² + Nbc. The [trace calculation](../../CatLib/FusionCategory/NearIntegral/Spectrum/Arithmetic.lean) gives L(d/E)² + 2 + L⁻¹(E/d)² = Δ((a² + Nb²)/Q)². Squarefreeness implies Q divides a² + Nb² and, by the exchanged calculation, a² + Nc². Thus b = 0, c = 0 or b = c. For a = 0 the ratio is −1. These are the [four eigenvalues](../../CatLib/FusionCategory/NearIntegral/Spectrum/Extreme.lean) L, L⁻¹, 1 and −1.
+3. Write P for the sum of squared dimensions over central simples with b = 0. The [Verlinde formula](../../CatLib/FusionCategory/NearIntegral/Spectrum/Moment.lean) for the multiplicity f of z* in z ⊗ z, after subtracting the orthogonality sum, has terms E³/d − Ed. The ±1 terms vanish. The two other sets are paired by the Galois permutation. [Summing](../../CatLib/FusionCategory/NearIntegral/Spectrum/Mass.lean) gives Nf = m²P.
+4. The [forgetful functor](../../CatLib/FusionCategory/NearIntegral/Spectrum/Lifts.lean) is fully faithful on these lifts. Indeed the only one meeting the induced unit is the unit, by uniqueness of the pivotal character line. Therefore P is the sum over a nonempty subset of the ordinary simples. Coprimality gives N ∣ P, forcing P = N. Every ordinary simple then commutes with every object by its half-braiding.
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.
@@ -130,6 +139,6 @@ Lean checks both the completeness of the searches and their outputs by kernel re
 
 ## Remaining scope
 
-**Proposition 4.4 remains open here for arbitrary nonpointed complements.** Any remaining counterexample has rank at least nine. In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. The separate argument above uses pointedness both to compute the induction multiplicity and to evaluate the character on the ordinary part of F I(1).
+**Proposition 4.4 remains open here for arbitrary nonpointed complements.** Any remaining counterexample has rank at least nine and either gcd(m,N) > 1 or a repeated prime factor of m²N + 4. In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. The earlier pointed argument uses pointedness both to compute the induction multiplicity and to evaluate the character on the ordinary part of F I(1).
 
 The case tables of Section 5 are outside the selected targets.

@@ -18,6 +18,7 @@ public import CatLib.FusionCategory.NearIntegral.ExceptionalPair
 public import CatLib.FusionCategory.NearIntegral.RankEight
 public import CatLib.FusionCategory.NearIntegral.Translation.Full
 public import CatLib.FusionCategory.NearIntegral.Translation.Dual
+public import CatLib.FusionCategory.NearIntegral.Squarefree
 
 /-! # Near-integral fusion
 
@@ -300,3 +301,38 @@ open CatLib
 #check IsNearIntegralAt.point_ext
 #check IsNearIntegralAt.sector_fullyFaithful
 #check IsNearIntegralAt.sector_equivalence
+
+-- Proposition 4.4 under squarefree arithmetic in arbitrary rank.
+#check IsNearIntegralAt.Spectrum.dvd_cast
+#check IsNearIntegralAt.Spectrum.dvd_squarefree
+#check IsNearIntegralAt.Spectrum.trace_ratio
+#check IsNearIntegralAt.Spectrum.ratio_dvd
+#check IsNearIntegralAt.Spectrum.ratio_extreme
+#check IsNearIntegralAt.Spectrum.exists_column
+#check IsNearIntegralAt.Spectrum.Column.dim_eq
+#check IsNearIntegralAt.Spectrum.Column.nz
+#check IsNearIntegralAt.Spectrum.Column.square
+#check IsNearIntegralAt.Spectrum.Column.integral
+#check IsNearIntegralAt.Spectrum.Column.signed
+#check IsNearIntegralAt.Spectrum.Column.inverse
+#check IsNearIntegralAt.Spectrum.Column.twice
+#check IsNearIntegralAt.Spectrum.Column.integral_inv
+#check IsNearIntegralAt.Spectrum.Column.ordinary_nonneg
+#check IsNearIntegralAt.Spectrum.Column.independent
+#check IsNearIntegralAt.Spectrum.Column.move
+#check IsNearIntegralAt.Spectrum.Column.decomp
+#check IsNearIntegralAt.Spectrum.Column.decomp_move
+#check IsNearIntegralAt.Spectrum.Column.pair_of_pos
+#check IsNearIntegralAt.Spectrum.Column.extreme
+#check IsNearIntegralAt.Spectrum.Column.unit
+#check IsNearIntegralAt.Spectrum.Column.nontrivial
+#check IsNearIntegralAt.Spectrum.Column.moment
+#check IsNearIntegralAt.Spectrum.Column.weight_eq
+#check IsNearIntegralAt.Spectrum.Column.pure
+#check IsNearIntegralAt.Spectrum.Column.factor
+#check IsNearIntegralAt.Spectrum.Column.mass
+#check IsNearIntegralAt.Spectrum.ordinary_line
+#check IsNearIntegralAt.Spectrum.ordinary_hom
+#check IsNearIntegralAt.Spectrum.ordinary_support
+#check IsNearIntegralAt.central_lifts_of_squarefree
+#check IsNearIntegralAt.commutative_of_squarefree
