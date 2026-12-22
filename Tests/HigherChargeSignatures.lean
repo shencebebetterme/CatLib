@@ -13,6 +13,7 @@ import CatLib.Models.WZW.OddOrthogonal.Double
 import CatLib.Models.WZW.OddOrthogonal.CentralCharge
 import CatLib.Models.WZW.OddOrthogonal.SuperRank
 import CatLib.Models.WZW.OddOrthogonal.Square
+import CatLib.Models.WZW.OddOrthogonal.Sequences
 
 /-! # Higher central charges and Witt groups
 
@@ -177,3 +178,22 @@ open CatLib
 #print axioms WZW.TypeB.rank_one_square
 #print axioms WZW.TypeB.equation_623
 #print axioms WZW.TypeB.order_32
+
+-- Theorem 6.6 and Corollaries 6.7–6.8 for the full family of greedy sequences.
+#print axioms WZW.TypeB.group_order
+#print axioms WZW.TypeB.sine_root
+#print axioms WZW.TypeB.Progression.root_fixed
+#print axioms WZW.TypeB.Progression.long
+#print axioms WZW.TypeB.Progression.short
+#print axioms WZW.TypeB.Progression.moved
+#print axioms WZW.TypeB.Progression.isolate
+#print axioms WZW.TypeB.Progression.greedy
+#print axioms WZW.TypeB.Progression.infinite_primes
+#print axioms WZW.TypeB.Progression.family
+#print axioms WZW.TypeB.Progression.independent
+#print axioms WZW.TypeB.Progression.finite_kernel
+#print axioms WZW.TypeB.Progression.in_unitary
+#print axioms Signature.IsingFamily.subfamily
+#print axioms Signature.IsingFamily.kernel
+#print axioms Signature.IsingFamily.super_independent
+#print axioms Signature.IsingFamily.faithful

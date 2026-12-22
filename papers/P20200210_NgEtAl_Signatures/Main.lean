@@ -13,6 +13,7 @@ public import CatLib.Models.WZW.OddOrthogonal.Double
 public import CatLib.Models.WZW.OddOrthogonal.CentralCharge
 public import CatLib.Models.WZW.OddOrthogonal.SuperRank
 public import CatLib.Models.WZW.OddOrthogonal.Square
+public import CatLib.Models.WZW.OddOrthogonal.Sequences
 
 /-! # Higher central charges and Witt groups
 
@@ -177,3 +178,22 @@ open CatLib
 #check WZW.TypeB.rank_one_square
 #check WZW.TypeB.equation_623
 #check WZW.TypeB.order_32
+
+-- Theorem 6.6 and Corollaries 6.7–6.8 for the full family of greedy sequences.
+#check WZW.TypeB.group_order
+#check WZW.TypeB.sine_root
+#check WZW.TypeB.Progression.root_fixed
+#check WZW.TypeB.Progression.long
+#check WZW.TypeB.Progression.short
+#check WZW.TypeB.Progression.moved
+#check WZW.TypeB.Progression.isolate
+#check WZW.TypeB.Progression.greedy
+#check WZW.TypeB.Progression.infinite_primes
+#check WZW.TypeB.Progression.family
+#check WZW.TypeB.Progression.independent
+#check WZW.TypeB.Progression.finite_kernel
+#check WZW.TypeB.Progression.in_unitary
+#check Signature.IsingFamily.subfamily
+#check Signature.IsingFamily.kernel
+#check Signature.IsingFamily.super_independent
+#check Signature.IsingFamily.faithful
