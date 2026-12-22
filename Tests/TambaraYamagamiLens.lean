@@ -9,6 +9,7 @@ import CatLib.Models.TambaraYamagami.Lens.Equivalence
 import CatLib.Models.TambaraYamagami.Center.Exhaustion
 import CatLib.Models.TambaraYamagami.Center.SurgeryData
 import CatLib.Models.TambaraYamagami.Lens.Theorems
+import CatLib.Topology.LensSpace.Unknot
 
 /-! # Turaev and Vainerman, The Tambara-Yamagami categories and 3-manifold invariants -/
 
@@ -148,3 +149,31 @@ open CatLib CatLib.Bicharacter CatLib.TambaraYamagami.Lens
 #print axioms TambaraYamagami.Lens.stateSum_reconstruction
 #print axioms TambaraYamagami.Lens.stateSum_odd_order
 #print axioms TambaraYamagami.Lens.stateSum_equivalence
+
+-- Surgery on the embedded unknot and the attaching map of the disk.
+#print axioms LensSpace.Geometry.tube_core
+#print axioms LensSpace.Geometry.unknot_quotient
+#print axioms LensSpace.Geometry.seam_sphere
+#print axioms LensSpace.Geometry.marking
+#print axioms LensSpace.Geometry.slope
+#print axioms LensSpace.Geometry.surgery_quotient
+#print axioms LensSpace.Geometry.glue
+#print axioms LensSpace.Geometry.quotient
+#print axioms LensSpace.Geometry.fibers
+#print axioms LensSpace.Geometry.zero
+#print axioms LensSpace.Geometry.one
+#print axioms LensSpace.Geometry.face_quotient
+#print axioms LensSpace.Geometry.face_rim
+#print axioms LensSpace.Geometry.core_inj
+#print axioms LensSpace.Geometry.openBall
+#print axioms LensSpace.Geometry.openDisk
+#print axioms LensSpace.Geometry.arc_continuous
+#print axioms LensSpace.Geometry.lifts
+#print axioms LensSpace.Geometry.valence_eq
+#print axioms LensSpace.Geometry.monodromy
+#print axioms LensSpace.Geometry.complete_cycle
+#print axioms LensSpace.Geometry.shift_eq
+#print axioms LensSpace.shiftedEdge_one
+#print axioms LensSpace.geometricSum
+#print axioms LensSpace.geometricSum_eq
+#print axioms LensSpace.geometric_surgery

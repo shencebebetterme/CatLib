@@ -6,6 +6,7 @@ Created: 2026-12-22 19:37:10 +08:00
 module
 
 public import CatLib.Models.TambaraYamagami.Lens.Comparison
+public import CatLib.FusionCategory.LensSpace.Geometry
 
 /-! # Reconstruction from skeletal state sums on lens spaces -/
 
@@ -18,15 +19,18 @@ set_option backward.isDefEq.respectTransparency false
 variable {A B : Type} [AddCommGroup A] [AddCommGroup B] [Fintype A] [Fintype B]
     (χ : A → A → ℂˣ) (τ : ℂ) [IsParameterPair χ τ]
 
+local instance [LinearOrder A] : Fintype (SimpleClass (Category χ τ)) :=
+  SimpleClass.fintype ℂ _
+
 /-- The state sum on the standard lens skeleton. A temporary ordering of
 the finite group has no effect on the answer by the comparison formula. -/
 def stateSum : ℕ → ℂ :=
   letI : LinearOrder A := linearOrderOfSTO WellOrderingRel
-  skeletal χ τ
+  LensSpace.geometricSum (positive_pivot χ τ).choose
 
 theorem stateSum_eq (j : ℕ) : stateSum χ τ j = value χ τ j := by
   let : LinearOrder A := linearOrderOfSTO WellOrderingRel
-  exact skeletal_eq χ τ j
+  exact (LensSpace.geometricSum_eq (positive_pivot χ τ).choose j).trans (skeletal_eq χ τ j)
 
 theorem order_independent [LinearOrder A] : stateSum χ τ = skeletal χ τ :=
   funext fun j => (stateSum_eq χ τ j).trans (skeletal_eq χ τ j).symm

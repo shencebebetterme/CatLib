@@ -26,7 +26,13 @@ The Lean model uses the combinatorial skeleta in the convention of [Turaev–Vir
 * [Framings j ≥ 2](../../CatLib/FusionCategory/LensSpace/Disk.lean) use the disk with j sides identified around one loop. At the vertex the last sheet is joined across the cut to the first. Contracting the graph against any resolution of the invariant tensors gives the inverse cyclic rotation trace.
 * [Induction.lean](../../CatLib/FusionCategory/LensSpace/Induction.lean) proves the surgery identity using the higher-indicator formula and forgetful–induction reciprocity. This argument applies to any spherical complex fusion category.
 
-The geometric identification of these standard skeleta with the oriented lens spaces is the convention for the input. Lean does not prove a homeomorphism with a Dehn surgery quotient, invariance under changes of skeleton, or the comparison on arbitrary 3-manifolds.
+## From surgery to the disk
+
+[Unknot.lean](../../CatLib/Topology/LensSpace/Unknot.lean) decomposes the unit sphere in ℂ² into the tube of the circle (a, 0) and its exterior. On their common torus the two charts interchange the coordinates. In [Surgery.lean](../../CatLib/Topology/LensSpace/Surgery.lean), the space `Space n` is a quotient of the exterior and a new solid torus. Its filling meridian runs once along the old longitude and n times around the meridian. The [zero](../../CatLib/Topology/LensSpace/Product.lean) and [one](../../CatLib/Topology/LensSpace/Sphere.lean) homeomorphisms identify the two low framings with S¹ × S² and S³.
+
+For n ≥ 2 a meridional disk in the [single torus presentation](../../CatLib/Topology/LensSpace/Quotient.lean) maps onto the spine. Lean identifies its [complement](../../CatLib/Topology/LensSpace/Ball.lean) with an open three-ball and its [region](../../CatLib/Topology/LensSpace/Region.lean) with an open disk. The boundary map is a ↦ aⁿ. Lifting a circuit of the core [permutes all n sheets cyclically](../../CatLib/Topology/LensSpace/Monodromy.lean). The [geometric state sum](../../CatLib/FusionCategory/LensSpace/Geometry.lean) uses the fiber cardinality and this return map to compute the tensor word and the displacement of the cut. This is the input to the reconstruction theorems.
+
+The orientation convention is fixed by the coordinates, the positive circuit and the pivotal bend. The proof uses the standard weights and the low-framing skeleta above. It does not establish invariance under changes of skeleton or the comparison for arbitrary 3-manifolds.
 
 ## Central labels
 

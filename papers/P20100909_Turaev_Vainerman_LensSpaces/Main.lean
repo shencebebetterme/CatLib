@@ -9,6 +9,7 @@ public import CatLib.Models.TambaraYamagami.Lens.Equivalence
 public import CatLib.Models.TambaraYamagami.Center.Exhaustion
 public import CatLib.Models.TambaraYamagami.Center.SurgeryData
 public import CatLib.Models.TambaraYamagami.Lens.Theorems
+public import CatLib.Topology.LensSpace.Unknot
 
 /-! # Turaev and Vainerman, The Tambara-Yamagami categories and 3-manifold invariants -/
 
@@ -148,3 +149,31 @@ open CatLib CatLib.Bicharacter CatLib.TambaraYamagami.Lens
 #check TambaraYamagami.Lens.stateSum_reconstruction
 #check TambaraYamagami.Lens.stateSum_odd_order
 #check TambaraYamagami.Lens.stateSum_equivalence
+
+-- Surgery on the embedded unknot and the attaching map of the disk.
+#check LensSpace.Geometry.tube_core
+#check LensSpace.Geometry.unknot_quotient
+#check LensSpace.Geometry.seam_sphere
+#check LensSpace.Geometry.marking
+#check LensSpace.Geometry.slope
+#check LensSpace.Geometry.surgery_quotient
+#check LensSpace.Geometry.glue
+#check LensSpace.Geometry.quotient
+#check LensSpace.Geometry.fibers
+#check LensSpace.Geometry.zero
+#check LensSpace.Geometry.one
+#check LensSpace.Geometry.face_quotient
+#check LensSpace.Geometry.face_rim
+#check LensSpace.Geometry.core_inj
+#check LensSpace.Geometry.openBall
+#check LensSpace.Geometry.openDisk
+#check LensSpace.Geometry.arc_continuous
+#check LensSpace.Geometry.lifts
+#check LensSpace.Geometry.valence_eq
+#check LensSpace.Geometry.monodromy
+#check LensSpace.Geometry.complete_cycle
+#check LensSpace.Geometry.shift_eq
+#check LensSpace.shiftedEdge_one
+#check LensSpace.geometricSum
+#check LensSpace.geometricSum_eq
+#check LensSpace.geometric_surgery
