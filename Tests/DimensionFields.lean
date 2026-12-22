@@ -21,6 +21,7 @@ import CatLib.Models.WZW.Fields.TypeE6Two
 import CatLib.Models.WZW.Fields.TypeE6Three
 import CatLib.Models.WZW.Fields.TypeE6One
 import CatLib.Models.WZW.Fields.TypeGOne
+import CatLib.Models.WZW.Fields.TypeFFour
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -337,3 +338,20 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.TypeG.level_four_gap
 #print axioms WZW.TypeG.counterexample
 #print axioms WZW.TypeG.level_one_verlinde
+
+-- Type F₄ at every positive level.
+#print axioms WZW.TypeF.form
+#print axioms WZW.TypeF.vector_dimension
+#print axioms WZW.TypeF.generates
+#print axioms WZW.TypeF.preserves
+#print axioms WZW.TypeF.generic
+#print axioms WZW.TypeF.verlinde
+#print axioms WZW.TypeF.vector_polynomial
+#print axioms WZW.TypeF.vector_one
+#print axioms WZW.TypeF.vector_three
+#print axioms WZW.TypeF.level_one
+#print axioms WZW.TypeF.level_three
+#print axioms WZW.TypeF.level_one_verlinde
+#print axioms WZW.TypeF.trace_eq
+#print axioms WZW.TypeF.cubic
+#print axioms WZW.TypeF.level_four
