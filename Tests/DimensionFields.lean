@@ -11,6 +11,7 @@ import CatLib.Models.SlTwo.Fields.Verlinde
 import CatLib.Models.WZW.Fields.Nonreal
 import CatLib.Models.WZW.Fields.TypeADimension
 import CatLib.Models.WZW.Fields.TypeAVerlinde
+import CatLib.Models.WZW.Fields.TypeCLow
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -166,3 +167,26 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.TypeA.fix_initial
 #print axioms WZW.TypeA.fix_u
 #print axioms WZW.TypeA.verlinde
+
+-- Type C. Figure 1 with the additional exception (2,2), and Proposition 4.7.
+#print axioms WZW.real_mem
+#print axioms WZW.real_upper
+#print axioms WZW.triple_mem
+#print axioms WZW.Near.shrink
+#print axioms WZW.Near.signed
+#print axioms WZW.TypeC.longest_neg
+#print axioms WZW.TypeC.charge_eq
+#print axioms WZW.TypeC.value_mem
+#print axioms WZW.TypeC.eigenvalueField_le
+#print axioms WZW.TypeC.conjugate_dimensions
+#print axioms WZW.TypeC.probe_point
+#print axioms WZW.TypeC.kernel_action
+#print axioms WZW.TypeC.restriction
+#print axioms WZW.TypeC.simple_field
+#print axioms WZW.TypeC.verlinde
+#print axioms WZW.TypeC.global_field
+#print axioms WZW.TypeC.vector_sum
+#print axioms WZW.TypeC.square_field
+#print axioms WZW.TypeC.level_one
+#print axioms WZW.TypeC.two_two_square
+#print axioms WZW.TypeC.two_two
