@@ -40,7 +40,7 @@ set_option backward.isDefEq.respectTransparency false
 open InducedUnit
 
 /-- An action on a line gives a ring character. -/
-private theorem character_of_line {A W : Type*} [Ring A] [AddCommGroup W] [Module ℂ W] [Module.Finite ℂ W]
+theorem character_of_line {A W : Type*} [Ring A] [AddCommGroup W] [Module ℂ W] [Module.Finite ℂ W]
     (ρ : A →+* Module.End ℂ W) (h : Module.finrank ℂ W = 1) :
     ∃ (χ : A →+* ℂ) (f : W), f ≠ 0 ∧ ∀ x, ρ x f = χ x • f := by
   obtain ⟨f,nf⟩ := Module.finrank_pos_iff_exists_ne_zero.mp (show 0 < Module.finrank ℂ W by omega)

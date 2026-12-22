@@ -70,13 +70,15 @@ theorem block_count (i : I) (hi : i ≠ ρ) :
   rw [(Linear.homCongr ℂ (Iso.refl i.rep) (tensorIso (ρ_ ρ.rep) e)).finrank_eq]
   exact_mod_cast (h.square_multiplicity hi).trans (h.fusion_natural hi)
 
-theorem repeated_piece (hs : p.IsSpherical) (irr : ¬ IsWeaklyIntegralFusion (C := C) ℂ)
-    (b : L) (v : 1 < vacuum b) :
+omit [Fintype (SimpleClass (Center C))] in
+theorem annihilated_piece (hs : p.IsSpherical)
+    (b : L) (v : 0 < vacuum b)
+    (z : ∀ t : b.rep ⟶ U, t ≫ transferEnd ℂ p ρ.rep = 0)
+    (dim : (κ : ℂ) * pivotalDimension ℂ p b.rep.1 = (coeff b ρ : ℂ) * G) :
     ∃ Y : C, (∀ i : I, i ≠ ρ → Nonempty (Y ⊗ i.rep ≅ i.rep ⊗ Y)) ∧
       (∀ i : I, i ≠ ρ → vacuum b * Module.finrank ℂ (i.rep ⟶ Y) ≤ fusionMultiplicity ℂ i.rep ρ.rep ρ.rep) ∧
       (κ : ℂ) * pivotalDimension ℂ p Y = (coeff b ρ : ℂ) * x ^ 2 := by
-  obtain ⟨s,r,sr⟩ := vacuum_retract b (by omega)
-  have z := h.repeated_zero p hs irr b v
+  obtain ⟨s,r,sr⟩ := vacuum_retract b v
   have e := h.cut_comm p hs (r ≫ s) (by rw [Category.assoc,z,comp_zero])
   obtain ⟨Y,u,w,uw,wu⟩ := IsIdempotentComplete.idempotents_split _ _ (piece_idem s r sr e)
   refine ⟨Y,fun i hi => ⟨h.pieceCrossing s r u w uw wu hi⟩,?_,?_⟩
@@ -91,7 +93,15 @@ theorem repeated_piece (hs : p.IsSpherical) (irr : ¬ IsWeaklyIntegralFusion (C 
     have t := piece_trace (ρ:=ρ) p hs s r sr
     rw [d] at t
     apply mul_right_cancel₀ (sphericalGlobalDimension_ne_zero p hs)
-    linear_combination (κ : ℂ) * t + x ^ 2 * h.repeated_dimension p hs irr b v
+    linear_combination (κ : ℂ) * t + x ^ 2 * dim
+
+theorem repeated_piece (hs : p.IsSpherical) (irr : ¬ IsWeaklyIntegralFusion (C := C) ℂ)
+    (b : L) (v : 1 < vacuum b) :
+    ∃ Y : C, (∀ i : I, i ≠ ρ → Nonempty (Y ⊗ i.rep ≅ i.rep ⊗ Y)) ∧
+      (∀ i : I, i ≠ ρ → vacuum b * Module.finrank ℂ (i.rep ⟶ Y) ≤ fusionMultiplicity ℂ i.rep ρ.rep ρ.rep) ∧
+      (κ : ℂ) * pivotalDimension ℂ p Y = (coeff b ρ : ℂ) * x ^ 2 := by
+  exact h.annihilated_piece p hs b (by omega) (h.repeated_zero p hs irr b v)
+    (h.repeated_dimension p hs irr b v)
 
 def ordinaryMass (ρ : SimpleClass C) (Y : C) : ℤ :=
   ∑ i ∈ univ.erase ρ, (Module.finrank ℂ (i.rep ⟶ Y) : ℤ) *
@@ -109,14 +119,17 @@ theorem dimension_mass (Y : C) :
   simp only [h.pivotal_dimension p ne,h.fusion_natural ne,Complex.ofReal_natCast,Int.cast_mul,
     Int.cast_natCast,Int.cast_natCast]
 
-theorem repeated_profile (irr : ¬ IsWeaklyIntegralFusion (C := C) ℂ)
-    (b : L) (v : 1 < vacuum b) :
+omit [Fintype (SimpleClass (Center C))] in
+theorem annihilated_profile (hs : p.IsSpherical) (irr : ¬ IsWeaklyIntegralFusion (C := C) ℂ)
+    (b : L) (v : 0 < vacuum b)
+    (z : ∀ t : b.rep ⟶ U, t ≫ transferEnd ℂ p ρ.rep = 0)
+    (dim : (κ : ℂ) * pivotalDimension ℂ p b.rep.1 = (coeff b ρ : ℂ) * G)
+    (pos : (0 : ℤ) < coeff b ρ) (dv : coeff b ρ ∣ κ) :
     ∃ Y : C, (∀ i : I, i ≠ ρ → Nonempty (Y ⊗ i.rep ≅ i.rep ⊗ Y)) ∧
       (∀ i : I, i ≠ ρ → vacuum b * Module.finrank ℂ (i.rep ⟶ Y) ≤ fusionMultiplicity ℂ i.rep ρ.rep ρ.rep) ∧
       (κ : ℤ) * ordinaryMass ρ Y = coeff b ρ * N ∧ ordinaryMass ρ Y ∣ N ∧
       0 < ordinaryMass ρ Y ∧ Module.finrank ℂ (ρ.rep ⟶ Y) = coeff b ρ := by
-  obtain ⟨p,hs⟩ := h.spherical_and_pseudoUnitary_conjugate.1
-  obtain ⟨Y,c,m,d⟩ := h.repeated_piece p hs irr b v
+  obtain ⟨Y,c,m,d⟩ := h.annihilated_piece p hs b v z dim
   obtain ⟨σ,ne,_⟩ := h.swap_roots p irr
   have k : 0 < κ := by
     by_contra! hn
@@ -134,9 +147,8 @@ theorem repeated_profile (irr : ¬ IsWeaklyIntegralFusion (C := C) ℂ)
   have eq : (κ : ℤ) * ordinaryMass ρ Y = coeff b ρ * N := by
     have e : (κ : ℂ) * ordinaryMass ρ Y = (coeff b ρ : ℂ) * N := by linear_combination d
     exact_mod_cast e
-  have pos : (0 : ℤ) < coeff b ρ := by exact_mod_cast h.repeated_contains irr b v
   refine ⟨Y,c,m,eq,?_,?_,by exact_mod_cast f⟩
-  · obtain ⟨l,hl⟩ := h.repeated_dvd irr b v
+  · obtain ⟨l,hl⟩ := dv
     refine ⟨l,?_⟩
     apply mul_left_cancel₀ pos.ne'
     rw [← eq,hl,Nat.cast_mul]
@@ -144,5 +156,16 @@ theorem repeated_profile (irr : ¬ IsWeaklyIntegralFusion (C := C) ℂ)
   · have z := mul_pos pos h.mass_positive
     rw [← eq] at z
     exact pos_of_mul_pos_right z (Int.natCast_nonneg _)
+
+theorem repeated_profile (irr : ¬ IsWeaklyIntegralFusion (C := C) ℂ)
+    (b : L) (v : 1 < vacuum b) :
+    ∃ Y : C, (∀ i : I, i ≠ ρ → Nonempty (Y ⊗ i.rep ≅ i.rep ⊗ Y)) ∧
+      (∀ i : I, i ≠ ρ → vacuum b * Module.finrank ℂ (i.rep ⟶ Y) ≤ fusionMultiplicity ℂ i.rep ρ.rep ρ.rep) ∧
+      (κ : ℤ) * ordinaryMass ρ Y = coeff b ρ * N ∧ ordinaryMass ρ Y ∣ N ∧
+      0 < ordinaryMass ρ Y ∧ Module.finrank ℂ (ρ.rep ⟶ Y) = coeff b ρ := by
+  obtain ⟨p,hs⟩ := h.spherical_and_pseudoUnitary_conjugate.1
+  exact h.annihilated_profile p hs irr b (by omega) (h.repeated_zero p hs irr b v)
+    (h.repeated_dimension p hs irr b v) (by exact_mod_cast h.repeated_contains irr b v)
+    (h.repeated_dvd irr b v)
 
 end CatLib.IsNearIntegralAt

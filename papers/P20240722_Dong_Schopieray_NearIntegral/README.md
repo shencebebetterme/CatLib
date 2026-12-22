@@ -56,6 +56,12 @@ Assume the global FP dimension is irrational and put m = κ/N. This is a positiv
 
 The weighted count now forces a further constituent outside B, the unit and the Galois constituent. Its exceptional multiplicity is not divisible by n(B). The sum of squared vacuum multiplicities therefore gives [rank at least v(B)² + 3](../../CatLib/FusionCategory/NearIntegral/RepeatedBounds.lean). This proves Proposition 4.4 through rank six. In every rank, the unweighted sum either equals κ or is at most κ − 2m. These bounds are additional deductions from the induction argument.
 
+### The contributions from all one-dimensional characters
+
+[ExceptionalPair](../../CatLib/FusionCategory/NearIntegral/ExceptionalPair.lean) isolates the two multiplicity-one summands whose characters are nonzero at ρ. Their characters coincide on the complement and their categorical dimensions add up to dim(C)/N. On every other summand B, including those of multiplicity one, [the same projection argument](../../CatLib/FusionCategory/NearIntegral/Annihilator.lean) gives a positive integer t dividing N with N dim(B) = t dim(C). Thus the formal codegree is N/t.
+
+[TransferLines](../../CatLib/FusionCategory/Center/TransferLines.lean) identifies multiplicity-one summands with ring characters. When an integer codegree occurs on just one such summand, every value of that character is an integer by Galois invariance. [TransferCoordinates](../../CatLib/FusionCategory/Center/TransferCoordinates.lean) recovers the simple coefficients of any class from traces on the multiplicity spaces. For a central class, subtracting the scalar on a chosen block removes that block from every coordinate calculation.
+
 ### The exceptional block of a repeated constituent
 
 There is also a constraint on *where* the ordinary dimensions can occur. The [diagonal trace formula](../../CatLib/FusionCategory/Center/InductionBlock.lean) computes the trace of an arbitrary endomorphism of I(1) compressed to the summand indexed by i. It is the full trace times dim(i)²/dim(C). The proof uses the transfer basis and verifies that each nonunit loop has trace zero on every summand separately.

@@ -14,6 +14,7 @@ public import CatLib.FusionCategory.NearIntegral.RepeatedRatio
 public import CatLib.FusionCategory.NearIntegral.RankSeven
 public import CatLib.FusionCategory.NearIntegral.RepeatedProfile
 public import CatLib.FusionCategory.NearIntegral.ThreeCycle
+public import CatLib.FusionCategory.NearIntegral.ExceptionalPair
 
 /-! # Near-integral fusion
 
@@ -218,3 +219,28 @@ open CatLib
 #check IsNearIntegralAt.ThreeCycle.trace_values
 #check IsNearIntegralAt.ThreeCycle.eigen
 #check IsNearIntegralAt.ThreeCycle.impossible
+
+-- The two exceptional characters and the masses on all other blocks.
+#check FusionCenter.Restriction.character_of_line
+#check InducedUnit.line_of_vector
+#check InducedUnit.line_exists
+#check InducedUnit.line_of_transfer
+#check InducedUnit.line_of_character
+#check InducedUnit.Line.vector
+#check InducedUnit.Line.unique
+#check InducedUnit.Line.row
+#check InducedUnit.Line.constituent
+#check InducedUnit.Line.value
+#check InducedUnit.integral_of_unique_value
+#check InducedUnit.central_scalar
+#check InducedUnit.paired_coordinate
+#check InducedUnit.trace_by_support
+#check InducedUnit.residual_sum
+#check InducedUnit.residual_zero
+#check InducedUnit.Line.residual
+#check IsNearIntegralAt.annihilated_piece
+#check IsNearIntegralAt.annihilated_profile
+#check IsNearIntegralAt.annihilated_dimension
+#check IsNearIntegralAt.annihilated_mass
+#check IsNearIntegralAt.exceptional_character
+#check IsNearIntegralAt.exceptional_pair

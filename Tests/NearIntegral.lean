@@ -12,6 +12,7 @@ import CatLib.FusionCategory.NearIntegral.RepeatedRatio
 import CatLib.FusionCategory.NearIntegral.RankSeven
 import CatLib.FusionCategory.NearIntegral.RepeatedProfile
 import CatLib.FusionCategory.NearIntegral.ThreeCycle
+import CatLib.FusionCategory.NearIntegral.ExceptionalPair
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -221,3 +222,28 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.ThreeCycle.trace_values
 #print axioms IsNearIntegralAt.ThreeCycle.eigen
 #print axioms IsNearIntegralAt.ThreeCycle.impossible
+
+-- The two exceptional characters and the masses on all other blocks.
+#print axioms FusionCenter.Restriction.character_of_line
+#print axioms InducedUnit.line_of_vector
+#print axioms InducedUnit.line_exists
+#print axioms InducedUnit.line_of_transfer
+#print axioms InducedUnit.line_of_character
+#print axioms InducedUnit.Line.vector
+#print axioms InducedUnit.Line.unique
+#print axioms InducedUnit.Line.row
+#print axioms InducedUnit.Line.constituent
+#print axioms InducedUnit.Line.value
+#print axioms InducedUnit.integral_of_unique_value
+#print axioms InducedUnit.central_scalar
+#print axioms InducedUnit.paired_coordinate
+#print axioms InducedUnit.trace_by_support
+#print axioms InducedUnit.residual_sum
+#print axioms InducedUnit.residual_zero
+#print axioms InducedUnit.Line.residual
+#print axioms IsNearIntegralAt.annihilated_piece
+#print axioms IsNearIntegralAt.annihilated_profile
+#print axioms IsNearIntegralAt.annihilated_dimension
+#print axioms IsNearIntegralAt.annihilated_mass
+#print axioms IsNearIntegralAt.exceptional_character
+#print axioms IsNearIntegralAt.exceptional_pair
