@@ -20,6 +20,7 @@ public import CatLib.FusionCategory.NearIntegral.Translation.Full
 public import CatLib.FusionCategory.NearIntegral.Translation.Dual
 public import CatLib.FusionCategory.NearIntegral.Squarefree
 public import CatLib.FusionCategory.NearIntegral.TraceTest
+public import CatLib.FusionCategory.NearIntegral.TraceBound
 
 /-! # Near-integral fusion
 
@@ -359,3 +360,49 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.examples
 #check IsNearIntegralAt.central_lifts_of_traceTest
 #check IsNearIntegralAt.commutative_of_traceTest
+
+-- Central subrings and the square of a repeated multiplicity.
+#check InducedUnit.TransferRestriction.restrict
+#check InducedUnit.TransferRestriction.basis
+#check InducedUnit.TransferRestriction.right_mem
+#check InducedUnit.TransferRestriction.mul_basis
+#check InducedUnit.TransferRestriction.mul
+#check InducedUnit.TransferRestriction.trace
+#check InducedUnit.TransferRestriction.Central
+#check InducedUnit.TransferRestriction.commute_basis
+#check InducedUnit.TransferRestriction.commute
+#check InducedUnit.TransferRestriction.mask
+#check InducedUnit.TransferRestriction.inc
+#check InducedUnit.TransferRestriction.proj
+#check InducedUnit.TransferRestriction.idem
+#check InducedUnit.TransferRestriction.block
+#check InducedUnit.TransferRestriction.restrict_basis
+#check InducedUnit.TransferRestriction.compressed
+#check InducedUnit.TransferRestriction.scalar_action
+#check InducedUnit.TransferRestriction.coeff
+#check InducedUnit.TransferRestriction.compress
+#check InducedUnit.TransferRestriction.block_scalar
+#check InducedUnit.TransferRestriction.diagonal
+#check InducedUnit.TransferRestriction.full_idem
+#check InducedUnit.TransferRestriction.full_trace
+#check InducedUnit.TransferRestriction.slice_trace
+#check InducedUnit.TransferRestriction.full_right
+#check InducedUnit.TransferRestriction.full_left
+#check InducedUnit.TransferRestriction.slice_square
+#check InducedUnit.TransferRestriction.square_zero
+#check InducedUnit.TransferRestriction.nonneg
+#check InducedUnit.TransferRestriction.compare
+#check InducedUnit.TransferRestriction.below
+#check InducedUnit.TransferRestriction.restriction_trace
+#check InducedUnit.TransferRestriction.index
+#check IsNearIntegralAt.positive_embedding
+#check IsNearIntegralAt.submass
+#check IsNearIntegralAt.central_index
+#check IsNearIntegralAt.lifted_subring
+#check IsNearIntegralAt.vacuum_sq_le_gcd
+#check IsNearIntegralAt.commutative_of_small_gcd
+#check IsNearIntegralAt.Spectrum.traceBound
+#check IsNearIntegralAt.Spectrum.small_bounds
+#check IsNearIntegralAt.repeated_trace_bound
+#check IsNearIntegralAt.commutative_of_trace_bound
+#check IsNearIntegralAt.commutative_of_squarefree_bound

@@ -18,6 +18,7 @@ import CatLib.FusionCategory.NearIntegral.Translation.Full
 import CatLib.FusionCategory.NearIntegral.Translation.Dual
 import CatLib.FusionCategory.NearIntegral.Squarefree
 import CatLib.FusionCategory.NearIntegral.TraceTest
+import CatLib.FusionCategory.NearIntegral.TraceBound
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -362,3 +363,49 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Spectrum.examples
 #print axioms IsNearIntegralAt.central_lifts_of_traceTest
 #print axioms IsNearIntegralAt.commutative_of_traceTest
+
+-- Central subrings and the square of a repeated multiplicity.
+#print axioms InducedUnit.TransferRestriction.restrict
+#print axioms InducedUnit.TransferRestriction.basis
+#print axioms InducedUnit.TransferRestriction.right_mem
+#print axioms InducedUnit.TransferRestriction.mul_basis
+#print axioms InducedUnit.TransferRestriction.mul
+#print axioms InducedUnit.TransferRestriction.trace
+#print axioms InducedUnit.TransferRestriction.Central
+#print axioms InducedUnit.TransferRestriction.commute_basis
+#print axioms InducedUnit.TransferRestriction.commute
+#print axioms InducedUnit.TransferRestriction.mask
+#print axioms InducedUnit.TransferRestriction.inc
+#print axioms InducedUnit.TransferRestriction.proj
+#print axioms InducedUnit.TransferRestriction.idem
+#print axioms InducedUnit.TransferRestriction.block
+#print axioms InducedUnit.TransferRestriction.restrict_basis
+#print axioms InducedUnit.TransferRestriction.compressed
+#print axioms InducedUnit.TransferRestriction.scalar_action
+#print axioms InducedUnit.TransferRestriction.coeff
+#print axioms InducedUnit.TransferRestriction.compress
+#print axioms InducedUnit.TransferRestriction.block_scalar
+#print axioms InducedUnit.TransferRestriction.diagonal
+#print axioms InducedUnit.TransferRestriction.full_idem
+#print axioms InducedUnit.TransferRestriction.full_trace
+#print axioms InducedUnit.TransferRestriction.slice_trace
+#print axioms InducedUnit.TransferRestriction.full_right
+#print axioms InducedUnit.TransferRestriction.full_left
+#print axioms InducedUnit.TransferRestriction.slice_square
+#print axioms InducedUnit.TransferRestriction.square_zero
+#print axioms InducedUnit.TransferRestriction.nonneg
+#print axioms InducedUnit.TransferRestriction.compare
+#print axioms InducedUnit.TransferRestriction.below
+#print axioms InducedUnit.TransferRestriction.restriction_trace
+#print axioms InducedUnit.TransferRestriction.index
+#print axioms IsNearIntegralAt.positive_embedding
+#print axioms IsNearIntegralAt.submass
+#print axioms IsNearIntegralAt.central_index
+#print axioms IsNearIntegralAt.lifted_subring
+#print axioms IsNearIntegralAt.vacuum_sq_le_gcd
+#print axioms IsNearIntegralAt.commutative_of_small_gcd
+#print axioms IsNearIntegralAt.Spectrum.traceBound
+#print axioms IsNearIntegralAt.Spectrum.small_bounds
+#print axioms IsNearIntegralAt.repeated_trace_bound
+#print axioms IsNearIntegralAt.commutative_of_trace_bound
+#print axioms IsNearIntegralAt.commutative_of_squarefree_bound

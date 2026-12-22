@@ -129,6 +129,15 @@ For each extra eigenvalue λ = E/d, [Candidates](../../CatLib/FusionCategory/Nea
 
 Each factor takes the value M−k on both outer roots. The [integral moment](../../CatLib/FusionCategory/NearIntegral/Spectrum/Projection.lean) is a coefficient of a virtual object in the center, so [the filtered sum](../../CatLib/FusionCategory/NearIntegral/Spectrum/Filter.lean) proves N ∣ Pm²∏_{k∈T}(M−k) without arithmetic hypotheses. As before, N ∣ P suffices for all ordinary lifts to exist.
 
+### A bound that also applies when the gcd exceeds one
+
+Let A be a fusion subcategory of the ordinary complement whose simple classes commute with every class of C. For a repeated summand of the induced unit with vacuum multiplicity v, [CentralIndex](../../CatLib/FusionCategory/NearIntegral/CentralIndex.lean) proves v² FPdim(A) ≤ N.
+
+* [Restrict](../../CatLib/FusionCategory/Center/TransferRestriction/Truncate.lean) the transfer basis to A. This preserves the pivotal trace. For a family of v copies of one summand, [restriction of matrix units](../../CatLib/FusionCategory/Center/TransferRestriction/Scalar.lean) kills the off-diagonal units and takes every diagonal unit to the same operator Y with Y² = cY.
+* [Projection](../../CatLib/FusionCategory/Center/TransferRestriction/Mask.lean) to the summands i ⊗ 1 ⊗ i* for i in A computes the same restriction. The [first trace comparison](../../CatLib/FusionCategory/Center/TransferRestriction/Index.lean) uses all v copies in the image of Y and gives 1/c ≥ v after conjugating to positive dimensions. The [second projection](../../CatLib/FusionCategory/Center/TransferRestriction/MatrixUnits.lean) uses all v copies again inside one underlying simple of the center. The exceptional induction block is disjoint from it, so only N enters the bound.
+
+The ordinary simples admitting central lifts form such a subcategory. Consequently the [trace bound](../../CatLib/FusionCategory/NearIntegral/TraceBound.lean) gives v² ≤ gcd(N,m²∏_{k∈T}(M−k)). For squarefree Δ one also has v² ≤ gcd(N,m²). Either gcd below four proves commutativity. Lean checks examples with gcd two or three at (N,m) = (12,1), (21,1), (50,1), (30,2) and (24,3).
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.
@@ -151,6 +160,6 @@ Each factor takes the value M−k on both outer roots. The [integral moment](../
 
 ## Remaining scope
 
-**Proposition 4.4 remains open here for arbitrary nonpointed complements.** Any remaining counterexample has rank at least nine and must fail both arithmetic criteria. In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. The earlier pointed argument uses pointedness both to compute the induction multiplicity and to evaluate the character on the ordinary part of F I(1).
+**Proposition 4.4 remains open here for arbitrary nonpointed complements.** Any remaining counterexample has rank at least nine and must have trace bound at least four. In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. The earlier pointed argument uses pointedness both to compute the induction multiplicity and to evaluate the character on the ordinary part of F I(1).
 
 The case tables of Section 5 are outside the selected targets.
