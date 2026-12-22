@@ -9,6 +9,8 @@ import CatLib.FusionCategory.Braid.Metaplectic
 import CatLib.FusionCategory.Braid.NeutralCenter
 import CatLib.FusionCategory.Braid.SmallDimension
 import CatLib.FusionCategory.Braid.Two
+import CatLib.Models.WZW.Metaplectic.TypeBProperty
+import CatLib.Models.WZW.Metaplectic.TypeDProperty
 
 /-! # Naidu and Rowell, A finiteness property for braided fusion categories -/
 
@@ -65,3 +67,38 @@ open CatLib
 #print axioms FusionGrading.pointed_neutral
 #print axioms FusionGrading.neutral_center_propertyF
 #print axioms FusionGrading.tambara_yamagami
+
+-- Orthogonal quantum models at level two and Theorem 3.3.
+#print axioms WZW.Metaplectic.Hits.exact_row
+#print axioms WZW.Metaplectic.chain_constant
+#print axioms WZW.Metaplectic.Chain.dimension
+#print axioms WZW.Metaplectic.Chain.row
+#print axioms WZW.Metaplectic.Chain.powers
+#print axioms WZW.Metaplectic.Chain.block_link
+#print axioms WZW.Metaplectic.orthogonal
+#print axioms WZW.Metaplectic.total_of_parity
+#print axioms WZW.Metaplectic.Spectrum.parity
+#print axioms WZW.Metaplectic.Spectrum.total
+#print axioms WZW.Metaplectic.Spectrum.table
+#print axioms WZW.TypeB.LevelTwo.chain
+#print axioms WZW.TypeB.LevelTwo.gamma_dim
+#print axioms WZW.TypeB.LevelTwo.self_entry
+#print axioms WZW.TypeB.LevelTwo.cosine_block
+#print axioms WZW.TypeB.LevelTwo.global_dim
+#print axioms WZW.TypeB.LevelTwo.integral_iff
+#print axioms WZW.TypeB.LevelTwo.table
+#print axioms WZW.TypeB.LevelTwo.square
+#print axioms WZW.TypeB.LevelTwo.propertyF
+
+-- Theorem 3.5 and Theorem 1.1(iii) for even orthogonal degree.
+#print axioms WZW.TypeD.LevelTwo.chain
+#print axioms WZW.TypeD.LevelTwo.gamma_dim
+#print axioms WZW.TypeD.LevelTwo.self_entry
+#print axioms WZW.TypeD.LevelTwo.cosine_block
+#print axioms WZW.TypeD.LevelTwo.right_phase
+#print axioms WZW.TypeD.LevelTwo.spin_sign
+#print axioms WZW.TypeD.LevelTwo.global_dim
+#print axioms WZW.TypeD.LevelTwo.integral_iff
+#print axioms WZW.TypeD.LevelTwo.table
+#print axioms WZW.TypeD.LevelTwo.square
+#print axioms WZW.TypeD.LevelTwo.propertyF

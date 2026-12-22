@@ -9,6 +9,8 @@ public import CatLib.FusionCategory.Braid.Metaplectic
 public import CatLib.FusionCategory.Braid.NeutralCenter
 public import CatLib.FusionCategory.Braid.SmallDimension
 public import CatLib.FusionCategory.Braid.Two
+public import CatLib.Models.WZW.Metaplectic.TypeBProperty
+public import CatLib.Models.WZW.Metaplectic.TypeDProperty
 
 /-! # Naidu and Rowell, A finiteness property for braided fusion categories -/
 
@@ -65,3 +67,38 @@ open CatLib
 #check FusionGrading.pointed_neutral
 #check FusionGrading.neutral_center_propertyF
 #check FusionGrading.tambara_yamagami
+
+-- Orthogonal quantum models at level two and Theorem 3.3.
+#check WZW.Metaplectic.Hits.exact_row
+#check WZW.Metaplectic.chain_constant
+#check WZW.Metaplectic.Chain.dimension
+#check WZW.Metaplectic.Chain.row
+#check WZW.Metaplectic.Chain.powers
+#check WZW.Metaplectic.Chain.block_link
+#check WZW.Metaplectic.orthogonal
+#check WZW.Metaplectic.total_of_parity
+#check WZW.Metaplectic.Spectrum.parity
+#check WZW.Metaplectic.Spectrum.total
+#check WZW.Metaplectic.Spectrum.table
+#check WZW.TypeB.LevelTwo.chain
+#check WZW.TypeB.LevelTwo.gamma_dim
+#check WZW.TypeB.LevelTwo.self_entry
+#check WZW.TypeB.LevelTwo.cosine_block
+#check WZW.TypeB.LevelTwo.global_dim
+#check WZW.TypeB.LevelTwo.integral_iff
+#check WZW.TypeB.LevelTwo.table
+#check WZW.TypeB.LevelTwo.square
+#check WZW.TypeB.LevelTwo.propertyF
+
+-- Theorem 3.5 and Theorem 1.1(iii) for even orthogonal degree.
+#check WZW.TypeD.LevelTwo.chain
+#check WZW.TypeD.LevelTwo.gamma_dim
+#check WZW.TypeD.LevelTwo.self_entry
+#check WZW.TypeD.LevelTwo.cosine_block
+#check WZW.TypeD.LevelTwo.right_phase
+#check WZW.TypeD.LevelTwo.spin_sign
+#check WZW.TypeD.LevelTwo.global_dim
+#check WZW.TypeD.LevelTwo.integral_iff
+#check WZW.TypeD.LevelTwo.table
+#check WZW.TypeD.LevelTwo.square
+#check WZW.TypeD.LevelTwo.propertyF
