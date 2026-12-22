@@ -16,6 +16,7 @@ import CatLib.Models.WZW.Fields.TypeDOdd
 import CatLib.Models.WZW.Fields.TypeDEven
 import CatLib.Models.WZW.Fields.TypeDGap
 import CatLib.Models.WZW.Fields.TypeDLevels
+import CatLib.Models.WZW.Fields.TypeBLevels
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -242,3 +243,24 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.TypeD.field_bound
 #print axioms WZW.TypeD.level_one
 #print axioms WZW.TypeD.level_two
+
+-- Type B, Figure 1, equation (30) and Proposition 4.7.
+#print axioms WZW.spin_odd_product
+#print axioms WZW.spin_even_product
+#print axioms WZW.TypeB.vector_qdim
+#print axioms WZW.TypeB.spin_qdim
+#print axioms WZW.TypeB.global_field
+#print axioms WZW.TypeB.four_pair
+#print axioms WZW.TypeB.opposition
+#print axioms WZW.TypeB.charge_eq
+#print axioms WZW.TypeB.upper
+#print axioms WZW.TypeB.even_upper
+#print axioms WZW.TypeB.spin_flip
+#print axioms WZW.TypeB.odd_simple
+#print axioms WZW.TypeB.fields
+#print axioms WZW.TypeB.spin_sq
+#print axioms WZW.TypeB.spin_one
+#print axioms WZW.TypeB.spin_two
+#print axioms WZW.TypeB.field_bound
+#print axioms WZW.TypeB.level_one
+#print axioms WZW.TypeB.level_two
