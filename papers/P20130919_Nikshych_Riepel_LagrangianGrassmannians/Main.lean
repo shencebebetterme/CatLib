@@ -22,6 +22,7 @@ public import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePower
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePairGroup
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.Restriction
 public import CatLib.FusionCategory.Pointed.Classical.Permutation
+public import CatLib.FusionCategory.Pointed.Classical.Singleton
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -348,3 +349,24 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.TwistedGradedVec.symmetric_no_abelian
 #check CatLib.TwistedGradedVec.alternating
 #check CatLib.TwistedGradedVec.symmetric
+
+-- Lemma 9.1 and the quaternionic orbit in Section 9.2.
+#check CatLib.GradedVec.Total.forgetUnit
+#check CatLib.GradedVec.Total.fiber
+#check CatLib.GradedVec.Total.inc_injective
+#check CatLib.GradedVec.Total.tensor_inc
+#check CatLib.GradedVec.Total.shift
+#check CatLib.GradedVec.Total.shift_tensor
+#check CatLib.GradedVec.Total.square
+#check CatLib.GradedVec.Total.separate_cosets
+#check CatLib.GradedVec.Total.separate_weights
+#check CatLib.GradedVec.Total.flip
+#check CatLib.GradedVec.Total.restricted
+#check CatLib.GradedVec.Total.recover
+#check CatLib.GradedVec.Total.involution_bound
+#check CatLib.GradedVec.Total.sign_bound
+#check CatLib.QuaternionEight.abelian_cyclic
+#check CatLib.QuaternionEight.diagonal_trivial
+#check CatLib.QuaternionEight.singleton
+#check CatLib.QuaternionEight.parameters
+#check CatLib.Dihedral.exclude_center

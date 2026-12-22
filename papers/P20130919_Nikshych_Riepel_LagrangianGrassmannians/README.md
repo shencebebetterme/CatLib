@@ -41,4 +41,6 @@ the reduction in Remark 8.2 to H² ⋊ Out by excluding nontrivial abelian norma
 subgroups. The external tables of multipliers and outer automorphisms recalled
 after this reduction are separate group theory results.
 
+**Groups of order eight, §9.** [The involution bound](../../CatLib/FusionCategory/Pointed/Classical/Bound.lean) gives an independent proof of the exclusions. On L(H,1), [forgetting the grading](../../CatLib/Models/GradedVec/Total/Fiber.lean) takes the braiding to the ordinary flip. If this is a copy of Rep(G), Tannaka uniqueness identifies the tensor automorphism group with G. For each coset representative, weight transport by either the trivial character or an invariant sign on H. If all squares lie in H, this gives 2[G : H] distinct solutions of g² = 1, detected on the regular object. [For Q₈](../../CatLib/FusionCategory/Pointed/Classical/QuaternionOrbit.lean) every nontrivial normal abelian subgroup is cyclic with such a sign, while only two elements square to one. Hence the representation orbit is a singleton. [For D₈](../../CatLib/FusionCategory/Pointed/Classical/Singleton.lean) the central subgroup of order two would force every element to square to one. This excludes the last entry of (37).
+
 [Twist rigidity audits](../../Tests/TwistRigidity.lean) · [Action audits](../../Tests/LagrangianGrassmannian.lean)

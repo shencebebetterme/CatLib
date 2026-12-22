@@ -20,6 +20,7 @@ import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePower
 import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePairGroup
 import CatLib.FusionCategory.Pointed.CyclicOrbit.Restriction
 import CatLib.FusionCategory.Pointed.Classical.Permutation
+import CatLib.FusionCategory.Pointed.Classical.Singleton
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -343,3 +344,24 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.TwistedGradedVec.symmetric_no_abelian
 #print axioms CatLib.TwistedGradedVec.alternating
 #print axioms CatLib.TwistedGradedVec.symmetric
+
+-- Lemma 9.1 and the quaternionic orbit in Section 9.2.
+#print axioms CatLib.GradedVec.Total.forgetUnit
+#print axioms CatLib.GradedVec.Total.fiber
+#print axioms CatLib.GradedVec.Total.inc_injective
+#print axioms CatLib.GradedVec.Total.tensor_inc
+#print axioms CatLib.GradedVec.Total.shift
+#print axioms CatLib.GradedVec.Total.shift_tensor
+#print axioms CatLib.GradedVec.Total.square
+#print axioms CatLib.GradedVec.Total.separate_cosets
+#print axioms CatLib.GradedVec.Total.separate_weights
+#print axioms CatLib.GradedVec.Total.flip
+#print axioms CatLib.GradedVec.Total.restricted
+#print axioms CatLib.GradedVec.Total.recover
+#print axioms CatLib.GradedVec.Total.involution_bound
+#print axioms CatLib.GradedVec.Total.sign_bound
+#print axioms CatLib.QuaternionEight.abelian_cyclic
+#print axioms CatLib.QuaternionEight.diagonal_trivial
+#print axioms CatLib.QuaternionEight.singleton
+#print axioms CatLib.QuaternionEight.parameters
+#print axioms CatLib.Dihedral.exclude_center
