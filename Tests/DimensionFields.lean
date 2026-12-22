@@ -24,6 +24,7 @@ import CatLib.Models.WZW.Fields.TypeGOne
 import CatLib.Models.WZW.Fields.TypeFFour
 import CatLib.Models.WZW.Fields.TypeE8Five
 import CatLib.Models.WZW.Fields.TypeE7One
+import CatLib.Models.WZW.Fields.GlobalTable
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -403,3 +404,18 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.TypeE7.three_gap
 #print axioms WZW.TypeE7.level_two
 #print axioms WZW.TypeE7.level_one
+
+-- Figures 1 and 2. Global field and degree table for every type and positive level.
+#print axioms WZW.cyclotomic_degree
+#print axioms WZW.subfield_degree
+#print axioms WZW.real_degree
+#print axioms WZW.totient_bound
+#print axioms WZW.bound_of_small_totient
+#print axioms WZW.smallDegree_eq
+#print axioms WZW.degree_sixty
+#print axioms WZW.sqrt_degree
+#print axioms WZW.TypeF.degree_four
+#print axioms WZW.TypeE8.degree_five
+#print axioms WZW.GlobalEntry.small_eq
+#print axioms WZW.global_table
+#print axioms WZW.small_table

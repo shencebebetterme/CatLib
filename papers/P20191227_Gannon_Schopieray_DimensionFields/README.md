@@ -59,3 +59,23 @@ The [column field](../../CatLib/Modular/ColumnField.lean) is finite abelian Galo
 
 * **E₇ at k ≥ 4.** The [56-dimensional label](../../CatLib/Models/WZW/Fields/TypeE7Dimension.lean) gives d = [28]κ + [18]κ + [10]κ, K₁ = ℚ(d) and K₀ = ℚ(d²). For k ≥ 10 all three summands are realized as SU(2) dimensions. At the [six remaining heights](../../CatLib/Models/WZW/Fields/TypeE7Reduction.lean) an equality between cyclotomic integers would [persist in a finite field](../../CatLib/Models/WZW/Fields/CyclotomicReduction.lean). The residue tests leave only powers ±1 modulo κ. Thus [K₀ = Qκ and K₁ = L = Q₂κ](../../CatLib/Models/WZW/Fields/TypeE7Fields.lean) throughout.
 * **E₇ at low levels.** The [first level](../../CatLib/Models/WZW/Fields/TypeE7One.lean) has three rational fields. The duplicated K₀ in [the level-two calculation on p. 21](https://arxiv.org/pdf/1912.12260v1#page=21) can be resolved from d² = 3 + √5. At [level two](../../CatLib/Models/WZW/Fields/TypeE7Two.lean), K₀ = ℚ(√5) and K₁ = L = ℚ(√2, √5). At [level three](../../CatLib/Models/WZW/Fields/TypeE7Low.lean), K₀ = K₁ = ℚ(√21) while [L = Q₄₂ is strictly larger](../../CatLib/Models/WZW/Fields/TypeE7Matches.lean). This is among the low levels excluded from Proposition 4.7.
+
+## Computing the corrected Figure 2
+
+For a Dynkin type `t`, positive level `k` and proof `hk : 1 ≤ k`, [`WZW.globalEntry t hk`](../../CatLib/Models/WZW/Fields/GlobalTable.lean) gives K₀. Its `.small` value is `some d` exactly when the degree is d ≤ 9. Otherwise the result is `none`. The proofs `global_table` and `small_table` compare the lookup with the category at every rank and level, including the infinite rational families.
+
+For entries Qₘ the input m is the order of the root of unity, which need not be the minimal conductor. The [degree computation](../../CatLib/Models/WZW/Fields/CyclotomicDegree.lean) counts the powers fixing a subfield. For m ≥ 3 it gives 2[Qₘ : ℚ] = φ(m). The [finite list](../../CatLib/Models/WZW/Fields/SmallDegree.lean) is exhaustive because φ(m) ≤ 18 implies that each prime factor is at most 19, and the Euler product then bounds m by 110.
+
+| Degree | All m ≥ 3 with this degree | Other entries |
+| --- | --- | --- |
+| 1 | 3, 4, 6 | ℚ |
+| 2 | 5, 8, 10, 12 | ℚ(√6), ℚ(√21) |
+| 3 | 7, 9, 14, 18 | F₄ level four |
+| 4 | 15, 16, 20, 24, 30 |  |
+| 5 | 11, 22 |  |
+| 6 | 13, 21, 26, 28, 36, 42 | E₈ level five |
+| 7 | None |  |
+| 8 | 17, 32, 34, 40, 48, 60 |  |
+| 9 | 19, 27, 38, 54 |  |
+
+The [exceptional degrees](../../CatLib/Models/WZW/Fields/ExceptionalDegree.lean) include the cubic at F₄ level four and the sextic at E₈ level five. The cutoff 54 in [§4.3](https://arxiv.org/pdf/1912.12260v1#page=22) misses 60, which does occur in [Figure 2](https://arxiv.org/pdf/1912.12260v1#page=4). Read the table using the actual order from `globalEntry`. For instance Cₙ at level 6 − n and k ≥ 2 has order 14, giving degree three. G₂ level four belongs in the √6 row, E₇ level two in the Q₅ row and E₈ level two in the rational row.
