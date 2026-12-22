@@ -12,6 +12,7 @@ import CatLib.FusionCategory.SmallGlobal.SuperEight
 import CatLib.FusionCategory.SmallGlobal.Nine
 import CatLib.FusionCategory.SmallGlobal.CubicSigns
 import CatLib.FusionCategory.SmallGlobal.CubicData
+import CatLib.FusionCategory.SmallGlobal.CubicPaths
 
 /-! # Global dimension divisibility without a pivotal structure -/
 
@@ -145,3 +146,21 @@ example (F : C ⥤ D) [F.Additive] [F.Linear ℂ] [F.Monoidal] (dom : IsDominant
 #print axioms SmallGlobal.Cubic.Green.powers
 #print axioms SmallGlobal.Cubic.Green.compare
 #print axioms SmallGlobal.Cubic.Green.data
+
+-- Theorem 4.8. The braid tower of the dimension-nine generator.
+#print axioms BraidTower.spectral
+#print axioms BraidTower.annulus
+#print axioms BraidTower.TwoPaths.mixes
+#print axioms BraidTower.old_block
+#print axioms BraidTower.full
+#print axioms SmallGlobal.Cubic.Table.first
+#print axioms SmallGlobal.Cubic.Table.second
+#print axioms SmallGlobal.Cubic.Table.mult
+#print axioms SmallGlobal.Cubic.Table.twist
+#print axioms SmallGlobal.Cubic.Table.separate
+#print axioms SmallGlobal.Cubic.Table.occurs
+#print axioms SmallGlobal.Cubic.Table.connected
+#print axioms SmallGlobal.Cubic.Table.covers
+#print axioms SmallGlobal.Cubic.Table.selfDual
+#print axioms SmallGlobal.Cubic.Table.multiplicityFree
+#print axioms SmallGlobal.Cubic.Table.full

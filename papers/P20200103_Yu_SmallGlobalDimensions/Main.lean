@@ -14,6 +14,7 @@ public import CatLib.FusionCategory.SmallGlobal.SuperEight
 public import CatLib.FusionCategory.SmallGlobal.Nine
 public import CatLib.FusionCategory.SmallGlobal.CubicSigns
 public import CatLib.FusionCategory.SmallGlobal.CubicData
+public import CatLib.FusionCategory.SmallGlobal.CubicPaths
 
 /-! # Pre-modular fusion categories of small global dimensions
 
@@ -139,3 +140,21 @@ open CatLib
 #check SmallGlobal.Cubic.Green.powers
 #check SmallGlobal.Cubic.Green.compare
 #check SmallGlobal.Cubic.Green.data
+
+-- Theorem 4.8. The braid tower of the dimension-nine generator.
+#check BraidTower.spectral
+#check BraidTower.annulus
+#check BraidTower.TwoPaths.mixes
+#check BraidTower.old_block
+#check BraidTower.full
+#check SmallGlobal.Cubic.Table.first
+#check SmallGlobal.Cubic.Table.second
+#check SmallGlobal.Cubic.Table.mult
+#check SmallGlobal.Cubic.Table.twist
+#check SmallGlobal.Cubic.Table.separate
+#check SmallGlobal.Cubic.Table.occurs
+#check SmallGlobal.Cubic.Table.connected
+#check SmallGlobal.Cubic.Table.covers
+#check SmallGlobal.Cubic.Table.selfDual
+#check SmallGlobal.Cubic.Table.multiplicityFree
+#check SmallGlobal.Cubic.Table.full
