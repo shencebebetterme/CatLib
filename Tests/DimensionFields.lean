@@ -8,6 +8,7 @@ import CatLib.Modular.LinearGalois
 import CatLib.FusionCategory.Witt.DimensionField
 import CatLib.FusionCategory.SuperWitt.Anisotropic
 import CatLib.Models.SlTwo.Fields.Verlinde
+import CatLib.Models.WZW.Fields.Nonreal
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -119,3 +120,13 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms SlTwo.SU2.simple_field
 #print axioms SlTwo.SU2.verlinde
 #print axioms SlTwo.SU2.fields
+
+-- Proposition 4.7. Nonreal Verlinde fields in odd type D and type E₆.
+#print axioms CatLib.FusionCenter.verlindeField_real_iff
+#print axioms CatLib.WZW.DynkinType.charge_class
+#print axioms CatLib.WZW.DynkinType.nonselfdual_of_class
+#print axioms CatLib.WZW.DynkinType.nonselfdual_D
+#print axioms CatLib.WZW.DynkinType.nonselfdual_E₆
+#print axioms CatLib.WZW.nonreal
+#print axioms CatLib.WZW.nonreal_D
+#print axioms CatLib.WZW.nonreal_E₆
