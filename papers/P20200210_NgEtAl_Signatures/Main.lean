@@ -15,6 +15,7 @@ public import CatLib.Models.WZW.OddOrthogonal.SuperRank
 public import CatLib.Models.WZW.OddOrthogonal.Square
 public import CatLib.Models.WZW.OddOrthogonal.Sequences
 public import CatLib.Models.WZW.OddOrthogonal.PrimeDetection
+public import CatLib.FusionCategory.Signature.Pointed.Kernel
 
 /-! # Higher central charges and Witt groups
 
@@ -216,3 +217,33 @@ open CatLib
 #check WZW.TypeB.Progression.prime_range
 #check WZW.TypeB.Progression.prime_subgroup
 #check WZW.TypeB.Progression.decomposition
+
+-- Remark 6.9 through Proposition 6.11, with a representative for each primary class.
+#check TorsionParity.square_one
+#check TorsionParity.sign
+#check Signature.Pointed.gauss
+#check Signature.Pointed.marked_gauss
+#check Signature.Pointed.odd_charge
+#check Signature.Pointed.product_pointed
+#check Signature.Pointed.Presents.add
+#check Signature.Pointed.Presents.neg
+#check Signature.Pointed.presents_zero
+#check Signature.Pointed.presents_iff
+#check Signature.Pointed.Presents.split
+#check Signature.Pointed.Presents.coprime
+#check Signature.Pointed.Presents.signature
+#check Signature.Pointed.phase_add
+#check Signature.Pointed.ker_iff
+#check Signature.Pointed.Presents.odd
+#check Signature.Pointed.Presents.primary
+#check Signature.Pointed.Atom.cancel
+#check Signature.Pointed.Atom.unique
+#check Signature.Pointed.Atom.order
+#check Signature.Pointed.Atom.trivial_signature
+#check Signature.Pointed.Atom.pair
+#check Signature.Pointed.paired_ker
+#check Signature.Pointed.paired_pointed
+#check Signature.Pointed.primary_alternative
+#check Signature.Pointed.paired_or_single
+#check Signature.Pointed.kernel
+#check Signature.Pointed.primary_injective

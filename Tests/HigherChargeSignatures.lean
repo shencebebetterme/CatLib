@@ -15,6 +15,7 @@ import CatLib.Models.WZW.OddOrthogonal.SuperRank
 import CatLib.Models.WZW.OddOrthogonal.Square
 import CatLib.Models.WZW.OddOrthogonal.Sequences
 import CatLib.Models.WZW.OddOrthogonal.PrimeDetection
+import CatLib.FusionCategory.Signature.Pointed.Kernel
 
 /-! # Higher central charges and Witt groups
 
@@ -216,3 +217,33 @@ open CatLib
 #print axioms WZW.TypeB.Progression.prime_range
 #print axioms WZW.TypeB.Progression.prime_subgroup
 #print axioms WZW.TypeB.Progression.decomposition
+
+-- Remark 6.9 through Proposition 6.11, with a representative for each primary class.
+#print axioms TorsionParity.square_one
+#print axioms TorsionParity.sign
+#print axioms Signature.Pointed.gauss
+#print axioms Signature.Pointed.marked_gauss
+#print axioms Signature.Pointed.odd_charge
+#print axioms Signature.Pointed.product_pointed
+#print axioms Signature.Pointed.Presents.add
+#print axioms Signature.Pointed.Presents.neg
+#print axioms Signature.Pointed.presents_zero
+#print axioms Signature.Pointed.presents_iff
+#print axioms Signature.Pointed.Presents.split
+#print axioms Signature.Pointed.Presents.coprime
+#print axioms Signature.Pointed.Presents.signature
+#print axioms Signature.Pointed.phase_add
+#print axioms Signature.Pointed.ker_iff
+#print axioms Signature.Pointed.Presents.odd
+#print axioms Signature.Pointed.Presents.primary
+#print axioms Signature.Pointed.Atom.cancel
+#print axioms Signature.Pointed.Atom.unique
+#print axioms Signature.Pointed.Atom.order
+#print axioms Signature.Pointed.Atom.trivial_signature
+#print axioms Signature.Pointed.Atom.pair
+#print axioms Signature.Pointed.paired_ker
+#print axioms Signature.Pointed.paired_pointed
+#print axioms Signature.Pointed.primary_alternative
+#print axioms Signature.Pointed.paired_or_single
+#print axioms Signature.Pointed.kernel
+#print axioms Signature.Pointed.primary_injective
