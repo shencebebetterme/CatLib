@@ -11,6 +11,7 @@ import CatLib.FusionCategory.Braid.SmallDimension
 import CatLib.FusionCategory.Braid.Two
 import CatLib.Models.WZW.Metaplectic.TypeBProperty
 import CatLib.Models.WZW.Metaplectic.TypeDProperty
+import CatLib.Models.TambaraYamagami.NeutralCenter
 
 /-! # Naidu and Rowell, A finiteness property for braided fusion categories -/
 
@@ -102,3 +103,20 @@ open CatLib
 #print axioms WZW.TypeD.LevelTwo.table
 #print axioms WZW.TypeD.LevelTwo.square
 #print axioms WZW.TypeD.LevelTwo.propertyF
+
+-- Proposition 5.3 and Remark 5.4.
+#print axioms GaloisAlgebra.simple_lift
+#print axioms GaloisAlgebra.rank_lower
+#print axioms Deequivariantization.groupTheoretical_of_pointed_modules
+#print axioms FusionGrading.groupTheoretical_neutral
+#print axioms TwistedGradedVec.coboundary_of_fixed
+#print axioms TwistedGradedVec.pointed_center_of_fixed
+#print axioms TambaraYamagami.parityGrading
+#print axioms TambaraYamagami.parity_degree
+#print axioms TambaraYamagami.parity_faithful
+#print axioms TambaraYamagami.evenLabels
+#print axioms TambaraYamagami.evenRep
+#print axioms TambaraYamagami.group_tensor
+#print axioms TambaraYamagami.even_center_pointed
+#print axioms TambaraYamagami.neutral_groupTheoretical
+#print axioms TambaraYamagami.neutral_propertyF
