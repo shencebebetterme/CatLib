@@ -19,6 +19,7 @@ import CatLib.Models.WZW.Fields.TypeDLevels
 import CatLib.Models.WZW.Fields.TypeBLevels
 import CatLib.Models.WZW.Fields.TypeE6Two
 import CatLib.Models.WZW.Fields.TypeE6Three
+import CatLib.Models.WZW.Fields.TypeE6One
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -286,3 +287,27 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 -- The level three exception in E₆.
 #print axioms WZW.TypeE6.level_three_verlinde
 #print axioms WZW.TypeE6.level_three_gap
+
+-- Equation (36), Figure 1 and the corrected E₆ Verlinde fields outside levels two and three.
+#print axioms WZW.qint_odd
+#print axioms WZW.Realized.lower
+#print axioms WZW.fixes_power
+#print axioms WZW.TypeE6.vector_qdim
+#print axioms WZW.TypeE6.simple_generator
+#print axioms WZW.TypeE6.simple_upper
+#print axioms WZW.TypeE6.vector_one
+#print axioms WZW.TypeE6.vector_two
+#print axioms WZW.TypeE6.vector_three
+#print axioms WZW.TypeE6.vector_four
+#print axioms WZW.TypeE6.level_one
+#print axioms WZW.TypeE6.level_two
+#print axioms WZW.TypeE6.level_three
+#print axioms WZW.TypeE6.global_field
+#print axioms WZW.TypeE6.simple_field
+#print axioms WZW.TypeE6.first_probe
+#print axioms WZW.TypeE6.third_probe
+#print axioms WZW.TypeE6.difference
+#print axioms WZW.TypeE6.asymmetric
+#print axioms WZW.TypeE6.probe_fix
+#print axioms WZW.TypeE6.verlinde
+#print axioms WZW.TypeE6.level_one_verlinde

@@ -6,39 +6,12 @@ Created: 2026-12-22 14:35:59 +08:00
 module
 
 public import CatLib.Models.WZW.Fields.TypeDSpinProduct
+public import CatLib.Models.WZW.Fields.Inversion
 
 /-! # The corrected full cyclotomic field in odd type D -/
 
 @[expose] public section
 noncomputable section
-namespace CatLib.WZW
-open CategoryTheory FusionCenter DynkinType IntermediateField
-open scoped Classical ComplexConjugate
-set_option backward.isDefEq.respectTransparency false
-set_option synthInstance.maxHeartbeats 160000
-set_option maxHeartbeats 800000
-
-theorem zeta_conjugate (m : ℕ) : conj (zeta m) = (zeta m)⁻¹ := by
-  rw [zeta, ← Complex.exp_neg, ← Complex.exp_conj]
-  simp [map_ofNat,neg_div]
-
-theorem inverse_obstruction {t : DynkinType} {k m : ℕ}
-    (le : eigenvalueField t k ≤ cyclotomic m)
-    (ne : ∃ a : Weight t k, t.charge k a ≠ a)
-    (σ : ℂ ≃+* ℂ) (fix : ∀ x ∈ eigenvalueField t k, σ x = x) :
-    σ (zeta m) ≠ (zeta m)⁻¹ := by
-  intro g
-  obtain ⟨a,ha⟩ := ne
-  apply ha
-  apply (quantumModel t k).labels.injective
-  rw [quantumModel_labels_charge]
-  apply (verlindeField_real_iff _ (quantumModel t k).modular.modular).mp
-  intro x hx
-  exact (cyclotomic_agree (starRingAut : ℂ ≃+* ℂ) σ
-    ((zeta_conjugate m).trans g.symm) (le hx)).trans (fix x hx)
-
-end CatLib.WZW
-
 namespace CatLib.WZW.TypeD
 open CategoryTheory FusionCenter DynkinType IntermediateField
 open scoped Classical ComplexConjugate
