@@ -11,6 +11,7 @@ public import CatLib.TensorCategory.ExactSequence.Centrality.Scheme.Coproduct
 public import CatLib.TensorCategory.SchemeAction.Criterion
 public import CatLib.TensorCategory.SchemeAction.Modules.Action
 public import CatLib.TensorCategory.SchemeAction.Modules.Algebras
+public import CatLib.TensorCategory.SchemeAction.Modules.Equivariantization
 
 /-! # Central Exact Sequences of Tensor Categories, Equivariantization and Applications
 
@@ -139,3 +140,25 @@ open CatLib
 #check SchemeAction.Family.equivariant_algebra
 #check SchemeAction.Family.algebra_equivariant
 #check SchemeAction.Family.intertwines
+
+-- The linear action, equivariant objects and maps for ordinary finite modules.
+#check FiniteModuleRep.transposition
+#check FiniteModuleRep.covectorCore
+#check FiniteModuleRep.transposition_tensor
+#check FiniteModuleRep.transposition_unit
+#check SchemeAction.Family.parameterAdj
+#check SchemeAction.Family.onModules
+#check SchemeAction.Family.left_exact
+#check SchemeAction.Family.right_lex
+#check SchemeAction.Family.linearModule
+#check SchemeAction.Family.shift_unit
+#check SchemeAction.Family.shift_assoc
+#check SchemeAction.Family.evaluate_unit
+#check SchemeAction.Family.evaluate_product
+#check SchemeAction.Family.Structure
+#check SchemeAction.Family.structureOf
+#check SchemeAction.Family.atCofree
+#check SchemeAction.Family.Structure.formula
+#check SchemeAction.Family.Structure.algebra
+#check SchemeAction.Family.objects
+#check SchemeAction.Family.maps

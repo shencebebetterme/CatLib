@@ -28,6 +28,12 @@ For a finite H-module of covectors V, [Points](../../CatLib/TensorCategory/Schem
 
 [Equivariance](../../CatLib/TensorCategory/SchemeAction/Modules/Equivariance.lean) spells out the naturality, unit and product equations of §3.2. Every equivariant family is obtained by evaluating on a covector and then applying one map T(X) → X. [Algebras](../../CatLib/TensorCategory/SchemeAction/Modules/Algebras.lean) proves this map is a monad action, checks the two constructions are inverse and identifies the morphism equations on the same underlying maps.
 
+### Ordinary H-modules
+
+[Monoidal transposition](../../CatLib/HopfAlgebra/FiniteModuleRep/TransposeMonoidal.lean) identifies the covector presentation with ordinary finite H-modules over the commutative coordinate algebra H. Transposition uses the identity of H. [Linear](../../CatLib/TensorCategory/SchemeAction/Modules/Linear.lean) gives the resulting action on D, linear and exact separately in both variables. The key adjunction pairs the parameter functor with [the representation on Hom(Y,TX)](../../CatLib/TensorCategory/SchemeAction/Modules/Coefficients.lean). Rigidity gives right exactness.
+
+[Diagrams](../../CatLib/TensorCategory/SchemeAction/Modules/Diagrams.lean) uses the underlying vector-space dual of each parameter, with the actual module action associator and unitor. [Trivializing](../../CatLib/TensorCategory/SchemeAction/Modules/Trivializing.lean) takes the dual of the regular module with its evaluation at 1, recovering T. [Equivariantization](../../CatLib/TensorCategory/SchemeAction/Modules/Equivariantization.lean) gives a bijection on objects and equality of the conditions on underlying morphisms. These statements use the same field and Hom universe and assume that D is finite abelian.
+
 ## Equivariantization by a finite group
 
 [Theorem 3.5, finite group case](../../CatLib/TensorCategory/ExactSequence/Centrality/Equivariant.lean) assumes an algebraically closed field of characteristic zero and a normal dominant tensor functor. Source and target have the same morphism universe. Semisimplicity is unnecessary. The comparison uses linear strong monoidal equivalences from C and D to Eᴳ and E, with a monoidal isomorphism of the two composites. In the forward construction E consists of right modules over R(1).
@@ -40,4 +46,4 @@ For a finite H-module of covectors V, [Points](../../CatLib/TensorCategory/Schem
 
 [Theorem 6.1](../../CatLib/TensorCategory/ExactSequence/Centrality/Gap.lean) gives a cyclic action of order two without an integrality assumption. [Theorem 6.2](../../CatLib/TensorCategory/ExactSequence/Centrality/Prime.lean) gives a cyclic group of order p when the index p is prime and no smaller prime divides the integral global FP dimension. The second result uses a field in `Type` and categories in `Type 1` with small morphisms, as required by the transfer of simple dimension divisibility to characteristic zero. Both proofs use a gap in the dimensions of simple objects of the center. Every simple summand of the central algebra then maps to the unit in the relative center.
 
-The comparison with ordinary module coordinates, exactness and the module tensor constraints in §3.2, the modularization diagram of Proposition 4.2, and the examples in §6.3 are outside this reader.
+The module tensor constraints in §3.2, the modularization diagram of Proposition 4.2, and the examples in §6.3 are outside this reader.

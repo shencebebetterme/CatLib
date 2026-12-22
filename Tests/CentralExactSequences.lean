@@ -11,6 +11,7 @@ import CatLib.TensorCategory.ExactSequence.Centrality.Scheme.Coproduct
 import CatLib.TensorCategory.SchemeAction.Criterion
 import CatLib.TensorCategory.SchemeAction.Modules.Action
 import CatLib.TensorCategory.SchemeAction.Modules.Algebras
+import CatLib.TensorCategory.SchemeAction.Modules.Equivariantization
 
 /-! # Central Exact Sequences of Tensor Categories, Equivariantization and Applications
 
@@ -139,3 +140,25 @@ open CatLib
 #print axioms SchemeAction.Family.equivariant_algebra
 #print axioms SchemeAction.Family.algebra_equivariant
 #print axioms SchemeAction.Family.intertwines
+
+-- The linear action, equivariant objects and maps for ordinary finite modules.
+#print axioms FiniteModuleRep.transposition
+#print axioms FiniteModuleRep.covectorCore
+#print axioms FiniteModuleRep.transposition_tensor
+#print axioms FiniteModuleRep.transposition_unit
+#print axioms SchemeAction.Family.parameterAdj
+#print axioms SchemeAction.Family.onModules
+#print axioms SchemeAction.Family.left_exact
+#print axioms SchemeAction.Family.right_lex
+#print axioms SchemeAction.Family.linearModule
+#print axioms SchemeAction.Family.shift_unit
+#print axioms SchemeAction.Family.shift_assoc
+#print axioms SchemeAction.Family.evaluate_unit
+#print axioms SchemeAction.Family.evaluate_product
+#print axioms SchemeAction.Family.Structure
+#print axioms SchemeAction.Family.structureOf
+#print axioms SchemeAction.Family.atCofree
+#print axioms SchemeAction.Family.Structure.formula
+#print axioms SchemeAction.Family.Structure.algebra
+#print axioms SchemeAction.Family.objects
+#print axioms SchemeAction.Family.maps
