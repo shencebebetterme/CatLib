@@ -26,6 +26,7 @@ example {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
   exact ⟨g, hg, fun i hi =>
     ((h.degree_one_iff_stabilizer k hi g).mp ((pair g).mpr (Or.inr rfl))).2⟩
 
+#print axioms HasGeneralizedTambaraYamagamiRules
 #print axioms upperCentral_two
 #print axioms transitive_left
 #print axioms transitive_right

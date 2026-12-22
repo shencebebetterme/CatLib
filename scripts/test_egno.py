@@ -15,9 +15,9 @@ import sys
 from audit_egno import STANDARD
 
 
-def check(path):
+def check(path, *, options=()):
     run = subprocess.run(
-        ["lean", "-j2", "--json", str(path)],
+        ["lean", "-j2", "--json", *options, str(path)],
         capture_output=True, text=True, encoding="utf-8",
     )
     errors = []

@@ -23,6 +23,7 @@ example {X : C} (h : HasTrivialCharacterKernel k X) (Y : C) [Simple Y] :
     ∃ n : ℕ, n < Fintype.card (SimpleClass C) ∧ ∃ f : Y ⟶ tensorPowerObject X n, Mono f :=
   h.simple_power k (fusionClassBasis_comm k) Y
 
+#print axioms HasTrivialCharacterKernel
 #print axioms exists_nonzero_moment_of_isolated
 #print axioms BasedRingData.exists_power_of_trivial_kernel_table
 #print axioms BasedRingData.exists_power_of_trivial_kernel

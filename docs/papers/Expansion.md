@@ -6,6 +6,23 @@ This is a work list. A row gives a source and a proof target. Links in the progr
 
 I selected papers for results that other proofs can use, especially recognition criteria, structure theorems, invariants and constructions. The order favors existing CatLib tools and short chains of external results within each group. The last column moves from available tools or numbered dependencies to the work needed. For a forward reference, start with the independent part and return to the dependent part after its prerequisite. Conjectures and low-rank case lists are outside the indicated theorem targets.
 
+## Running the checks
+
+Run these commands from the repository root. The paper numbers match the progress list below.
+
+```sh
+# Check the index, imports and reader-to-test coverage without invoking Lean.
+python scripts/audit_expansion.py --coverage-only
+
+# Rebuild and check the three papers on factorizations and relative exact sequences.
+lake env python scripts/audit_expansion.py 6 26 28
+
+# Rebuild and check all 52 readers.
+lake env python scripts/audit_expansion.py
+```
+
+The [audit](../../scripts/audit_expansion.py) follows the test links in each paper guide. It checks that every reader `#check` entry has a corresponding `#print axioms` probe by name. Then it builds the selected readers and runs the standalone clients with implicit variable creation disabled. Every probe must produce an axiom report. The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`. The paper guides explain how the Lean hypotheses and conclusions compare with the original statements.
+
 ## Progress
 
 1. [Natale · main targets checked](../../papers/P20111008_Natale_FaithfulSimpleObjects/README.md) · [Lean](../../papers/P20111008_Natale_FaithfulSimpleObjects/Main.lean). Theorems 2.1, 4.1 and 4.7, Corollary 4.4(i), Proposition 4.8, Lemma 5.4, Theorem 5.5 and §§6.1–6.5 are checked, including the pointed–Ising splitting, modularization and braided recovery over algebraically closed fields of characteristic zero. The guide specifies the universe and field assumptions and remaining secondary statements.

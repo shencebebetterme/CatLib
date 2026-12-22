@@ -1,6 +1,6 @@
 # Research papers
 
-See the [52-paper expansion plan](../docs/papers/Expansion.md) for upcoming theorems and proof dependencies.
+The [52-paper expansion tracker](../docs/papers/Expansion.md) links the proofs, dependencies, source corrections and remaining gaps. Its [audit instructions](../docs/papers/Expansion.md#running-the-checks) cover individual papers and the full selection.
 
 Browse by date below, find [results by subject](../results/README.md), follow the [thematic reading guide](../docs/papers/README.md),
 or compare [Grothendieck rings in ranks two through four](../docs/papers/GrothendieckRings.md).

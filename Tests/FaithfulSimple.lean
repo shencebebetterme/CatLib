@@ -26,6 +26,12 @@ example [BraidedCategory C] (nil : IsNilpotentFusion C) (i : SimpleClass C)
   apply (isTensorGenerator_iff_zpowers_degree k nil i.rep).mpr
   rwa [SimpleClass.of_rep]
 
+#print axioms BasedRingData.eq_univ_of_meets_degrees
+#print axioms IsTensorGenerator
+#print axioms isTensorGenerator_iff_singleton
+#print axioms FusionGrading.orderOf_dvd_of_unit_map
+#print axioms IsTensorGenerator.zpowers_degree
+#print axioms isTensorGenerator_iff_zpowers_degree
 #print axioms BasedRingData.mem_commutatorSupport_iff
 #print axioms IsTensorSubcategory.eq_top_of_meets_degrees
 #print axioms tensorGenerates_iff_degrees
