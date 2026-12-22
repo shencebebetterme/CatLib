@@ -56,6 +56,12 @@ Assume the global FP dimension is irrational and put m = κ/N. This is a positiv
 
 The weighted count now forces a further constituent outside B, the unit and the Galois constituent. Its exceptional multiplicity is not divisible by n(B). The sum of squared vacuum multiplicities therefore gives [rank at least v(B)² + 3](../../CatLib/FusionCategory/NearIntegral/RepeatedBounds.lean). This proves Proposition 4.4 through rank six. In every rank, the unweighted sum either equals κ or is at most κ − 2m. These bounds are additional deductions from the induction argument.
 
+### Proposition 4.4 through rank seven
+
+The [four-constituent argument](../../CatLib/FusionCategory/NearIntegral/FourConstituents.lean) treats a hypothetical repetition in rank seven. The vacuum multiplicities must be 1, 1, 2, 1. After the unit and its Galois partner, write b and c for the two exceptional multiplicities. Subtracting the first three contributions from the dimension of induction shows that c divides κ as well as b. The equation c + 2b + m = κ then gives κ ≤ 12m, hence N ≤ 12.
+
+At most two of the six ordinary simples can now have dimension greater than one. In the nonpointed case the group of invertibles has order four or five, so they commute. The exceptional label is central. A [fusion ring lemma](../../CatLib/FusionRing/Commutativity.lean) shows that a pairwise commuting family missing at most two basis elements forces commutativity. Indeed cyclicity of the trace leaves at most one possible coordinate for certain commutators, and FP dimension forces it to vanish. [RankSeven](../../CatLib/FusionCategory/NearIntegral/RankSeven.lean) applies this criterion and also gives the result in any rank with at most two noninvertible ordinary simples and abelian invertibles.
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.
@@ -78,6 +84,6 @@ The weighted count now forces a further constituent outside B, the unit and the 
 
 ## Remaining scope
 
-**Proposition 4.4 for a nonpointed complement in rank seven and higher remains open here.** In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. The separate argument above uses pointedness both to compute the induction multiplicity and to evaluate the character on the ordinary part of F I(1).
+**Proposition 4.4 for a nonpointed complement in rank eight and higher remains open here.** In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. The separate argument above uses pointedness both to compute the induction multiplicity and to evaluate the character on the ordinary part of F I(1).
 
 The case tables of Section 5 are outside the selected targets.

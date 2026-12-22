@@ -11,6 +11,7 @@ public import CatLib.FusionRing.NearIntegral.Ising
 public import CatLib.FusionCategory.NearIntegral.PointedCommutativity
 public import CatLib.FusionCategory.NearIntegral.CommutativityCriterion
 public import CatLib.FusionCategory.NearIntegral.RepeatedRatio
+public import CatLib.FusionCategory.NearIntegral.RankSeven
 
 /-! # Near-integral fusion
 
@@ -177,3 +178,13 @@ open CatLib
 #check CatLib.IsNearIntegralAt.repetition_separates
 #check CatLib.IsNearIntegralAt.count_gap
 #check CatLib.IsNearIntegralAt.commutative_iff_small_defect
+
+-- Proposition 4.4 through rank seven and the two-exception criterion.
+#check CatLib.BasedRingData.basis_central_of_two_exceptions
+#check CatLib.BasedRingData.commutative_of_two_exceptions
+#check CatLib.IsNearIntegralAt.support_dimension
+#check CatLib.IsNearIntegralAt.repetition_seven
+#check CatLib.IsNearIntegralAt.noninvertible_count
+#check CatLib.IsNearIntegralAt.unit_count
+#check CatLib.IsNearIntegralAt.commutative_of_two_noninvertibles
+#check CatLib.IsNearIntegralAt.commutative_of_rank_le_seven
