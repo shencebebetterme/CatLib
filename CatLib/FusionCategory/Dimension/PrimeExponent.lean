@@ -20,33 +20,39 @@ set_option maxHeartbeats 1000000
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
     [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
 
+theorem prime_dvd_dimension (P : PivotalStructure C) (hs : P.IsSpherical)
+    {n q : ℕ} (dim : (∑ i : SimpleClass C, pivotalDimension ℂ P i.rep ^ 2) = (n:ℂ))
+    (hq : q.Prime) (h : q ∣ frobeniusSchurExponent P hs) : q ∣ n := by
+  let := Fact.mk hq
+  let R := integralClosure ℤ ℂ
+  let J := Ideal.span ({(q : ℤ)} : Set ℤ)
+  let : J.IsPrime := (Ideal.span_singleton_prime (Int.natCast_ne_zero.mpr hq.ne_zero)).mpr (Nat.prime_iff_prime_int.mp hq)
+  obtain ⟨Q,hQ,e⟩ := J.exists_ideal_over_prime_of_isIntegral_of_isDomain (S := R)
+    (by
+      intro z hz
+      have a : z = 0 := FaithfulSMul.algebraMap_injective ℤ R
+        ((RingHom.mem_ker.mp hz).trans (map_zero _).symm)
+      exact a ▸ J.zero_mem)
+  have val : sphericalDimensionInteger P = (n : R) := by
+    apply Subtype.ext
+    change (∑ i : SimpleClass C, pivotalDimension ℂ P i.rep ^ 2) = ((n:R):ℂ)
+    simpa using dim
+  have m : (q:ℤ) ∈ J := Ideal.subset_span (Set.mem_singleton _)
+  rw [← e,Ideal.mem_comap,map_natCast] at m
+  obtain ⟨c,hb⟩ : q ∣ frobeniusSchurExponent P hs := h
+  have mem := (categoricalCauchy P hs Q).mpr (by
+    rw [hb,Nat.cast_mul];exact Ideal.mul_mem_right _ _ m)
+  rw [val] at mem
+  have m : (n:ℤ) ∈ J := by rw [← e,Ideal.mem_comap,map_natCast];exact mem
+  rw [Ideal.mem_span_singleton] at m
+  exact_mod_cast m
+
 theorem prime_power_exponent (P : PivotalStructure C) (hs : P.IsSpherical)
     {p b : ℕ} (hp : p.Prime)
     (dim : (∑ i : SimpleClass C, pivotalDimension ℂ P i.rep ^ 2) = ((p^b:ℕ):ℂ)) :
     ∃ n : ℕ, frobeniusSchurExponent P hs = p^n := by
   have unique {q : ℕ} (hq : q.Prime) (h : q ∣ frobeniusSchurExponent P hs) : q = p := by
-    let := Fact.mk hq
-    let R := integralClosure ℤ ℂ
-    let J := Ideal.span ({(q : ℤ)} : Set ℤ)
-    let : J.IsPrime := (Ideal.span_singleton_prime (Int.natCast_ne_zero.mpr hq.ne_zero)).mpr (Nat.prime_iff_prime_int.mp hq)
-    obtain ⟨Q,hQ,e⟩ := J.exists_ideal_over_prime_of_isIntegral_of_isDomain (S := R)
-      (by
-        intro z hz
-        have a : z = 0 := FaithfulSMul.algebraMap_injective ℤ R
-          ((RingHom.mem_ker.mp hz).trans (map_zero _).symm)
-        exact a ▸ J.zero_mem)
-    have val : sphericalDimensionInteger P = ((p^b:ℕ) : R) := by
-      apply Subtype.ext
-      change (∑ i : SimpleClass C, pivotalDimension ℂ P i.rep ^ 2) = (((p^b:ℕ):R):ℂ)
-      simpa using dim
-    have m : (q:ℤ) ∈ J := Ideal.subset_span (Set.mem_singleton _)
-    rw [← e,Ideal.mem_comap,map_natCast] at m
-    obtain ⟨c,hb⟩ : q ∣ frobeniusSchurExponent P hs := h
-    have mem := (categoricalCauchy P hs Q).mpr (by
-      rw [hb,Nat.cast_mul];exact Ideal.mul_mem_right _ _ m)
-    rw [val] at mem
-    have m : ((p^b:ℕ):ℤ) ∈ J := by rw [← e,Ideal.mem_comap,map_natCast];exact mem
-    rw [Ideal.mem_span_singleton] at m
+    have m := prime_dvd_dimension P hs dim hq h
     exact Nat.prime_eq_prime_of_dvd_pow hq hp (show q ∣ p^b by exact_mod_cast m)
   have e := Nat.eq_prime_pow_of_unique_prime_dvd (n := frobeniusSchurExponent P hs)
     (ribbonTwistLevel_pos _).ne' unique
