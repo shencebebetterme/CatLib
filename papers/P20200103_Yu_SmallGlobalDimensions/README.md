@@ -45,7 +45,17 @@ This also checks the weakly integral case of Corollary 4.13 at ten.
 
 In the super-modular case [the odd line splits off](../../CatLib/FusionCategory/SmallGlobal/SuperEight.lean) as a braided sVec factor. If the category is nonpointed, the free action of the fermion rules out an integral simple of dimension two or greater. There are exactly two noninvertible simples, exchanged by the fermion. Since the fermion changes the twist sign and duality preserves the twist, [each is self-dual](../../CatLib/FusionCategory/SmallGlobal/SpinDual.lean). Either one together with the neutral component of the universal grading gives a nondegenerate Ising subcategory. In both branches the complement of sVec is modular of FP dimension four, so the same dimension-four classification used in Corollary 4.7 applies.
 
-The cases at nine and ten are in progress.
+## Theorem 4.8
+
+[The dimension-nine reduction](../../CatLib/FusionCategory/SmallGlobal/Nine.lean) proves that the category is pointed or modular, self-dual of rank six, and has no integral simple except the unit in the latter case.
+
+* In the non-weakly-integral branch the [spherical character field](../../CatLib/FusionCategory/SmallGlobal/CubicField.lean) has degree three. This follows from the joint degree bound and the real cyclotomic field of conductor a power of three.
+* Let $a$ and $b$ be the mean and mean square of the three conjugates of a simple dimension. [Frobenius modulo three](../../CatLib/NumberTheory/PrimePowerTrace.lean) shows that both are integers. If $a=0$, reduction modulo two makes $b$ even. Thus $b+a^2$ is at least two. Orthogonality makes the [sum of these quantities](../../CatLib/FusionCategory/SmallGlobal/CubicTrace.lean) twelve.
+* The three spherical and three Perron characters [already span](../../CatLib/FusionCategory/SmallGlobal/CubicRank.lean). All six rows are real, so every simple is self-dual. The [unit column formula](../../CatLib/FusionCategory/Codegree/CharacterRank.lean) would force the spherical trace of any nontrivial integral simple to equal minus six times its FP dimension, exceeding the absolute bound of three times its FP dimension. This excludes every nontrivial simple of the symmetric center.
+
+The rank and integrality argument uses only sphericality. The identification with a Galois conjugate of the adjoint type $B_2$ category is outstanding. Yu invokes [Green, Theorem 3.5](https://arxiv.org/pdf/1908.07128#page=5), which classifies modular data. A braided equivalence also needs a categorical uniqueness argument.
+
+The remaining cases at ten are in progress.
 
 ## Check
 

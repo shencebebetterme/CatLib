@@ -11,6 +11,7 @@ public import CatLib.FusionCategory.SmallGlobal.Dihedral
 public import CatLib.FusionCategory.SmallGlobal.Rows
 public import CatLib.FusionCategory.SmallGlobal.ModularEight
 public import CatLib.FusionCategory.SmallGlobal.SuperEight
+public import CatLib.FusionCategory.SmallGlobal.Nine
 
 /-! # Pre-modular fusion categories of small global dimensions
 
@@ -88,3 +89,18 @@ open CatLib
 #check SmallGlobal.spin_subcategory
 #check SmallGlobal.spin_factor
 #check SmallGlobal.super_eight
+
+-- Theorem 4.8 through the self-dual modular rank-six alternative.
+#check integer_dvd_of_algebraic_dvd
+#check prime_power_sum_dvd
+#check even_square_sum_of_zero
+#check Codegree.independent_rows
+#check Codegree.row_bound
+#check Codegree.self_dual_of_full_real
+#check Codegree.full_unit_column
+#check SmallGlobal.nine_field
+#check SmallGlobal.nine_trace
+#check SmallGlobal.nine_columns
+#check SmallGlobal.nine_rank_le
+#check SmallGlobal.nine_rank
+#check SmallGlobal.nine

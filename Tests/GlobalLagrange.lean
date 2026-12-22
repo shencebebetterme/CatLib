@@ -9,6 +9,7 @@ import CatLib.FusionCategory.SmallGlobal.Dihedral
 import CatLib.FusionCategory.SmallGlobal.Rows
 import CatLib.FusionCategory.SmallGlobal.ModularEight
 import CatLib.FusionCategory.SmallGlobal.SuperEight
+import CatLib.FusionCategory.SmallGlobal.Nine
 
 /-! # Global dimension divisibility without a pivotal structure -/
 
@@ -94,3 +95,18 @@ example (F : C ⥤ D) [F.Additive] [F.Linear ℂ] [F.Monoidal] (dom : IsDominant
 #print axioms SmallGlobal.spin_subcategory
 #print axioms SmallGlobal.spin_factor
 #print axioms SmallGlobal.super_eight
+
+-- Theorem 4.8 through the self-dual modular rank-six alternative.
+#print axioms integer_dvd_of_algebraic_dvd
+#print axioms prime_power_sum_dvd
+#print axioms even_square_sum_of_zero
+#print axioms Codegree.independent_rows
+#print axioms Codegree.row_bound
+#print axioms Codegree.self_dual_of_full_real
+#print axioms Codegree.full_unit_column
+#print axioms SmallGlobal.nine_field
+#print axioms SmallGlobal.nine_trace
+#print axioms SmallGlobal.nine_columns
+#print axioms SmallGlobal.nine_rank_le
+#print axioms SmallGlobal.nine_rank
+#print axioms SmallGlobal.nine
