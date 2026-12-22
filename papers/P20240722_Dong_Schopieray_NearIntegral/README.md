@@ -73,6 +73,14 @@ The [four-constituent argument](../../CatLib/FusionCategory/NearIntegral/FourCon
 
 At most two of the six ordinary simples can now have dimension greater than one. In the nonpointed case the group of invertibles has order four or five, so they commute. The exceptional label is central. A [fusion ring lemma](../../CatLib/FusionRing/Commutativity.lean) shows that a pairwise commuting family missing at most two basis elements forces commutativity. Indeed cyclicity of the trace leaves at most one possible coordinate for certain commutators, and FP dimension forces it to vanish. [RankSeven](../../CatLib/FusionCategory/NearIntegral/RankSeven.lean) applies this criterion and also gives the result in any rank with at most two noninvertible ordinary simples and abelian invertibles.
 
+### Commutator test in all ranks and an application in rank eight
+
+Suppose multiplication by [F I(1)] acts on a nonzero commutator by the integer λ. [CommutatorTransfer](../../CatLib/FusionCategory/Center/CommutatorTransfer.lean) detects it on a multiplicity space of dimension v > 1. The [obstruction](../../CatLib/FusionCategory/NearIntegral/CommutatorObstruction.lean) then gives a central ordinary class with t dividing N, multiplicities bounded by dᵢ/v and λt = vN.
+
+[ThreeCycle.impossible](../../CatLib/FusionCategory/NearIntegral/ThreeCycle.lean) excludes both integral noncommutative tables in [Palcoux, Theorem 1.1](https://hexagonmath.org/pdf/2612.01122v1#page=2) as complements in the irrational case. The proof uses the translations by g and the dimensions alone. In that numbering the seven ordinary dimensions are 1,1,1,3,d,d,d. The two tables have d = 2,4. Left and right multiplication by g cycle the final three labels in opposite directions.
+
+The commutator with any of those three labels has λ = 6 by counting fixed points. Rank eight forces v = 2. Thus t = N/3 = 4 + d². The invertibles have multiplicity zero in the ordinary class and the final three multiplicities are equal. Consequently 3 divides t, impossible for every integer d. The exhaustiveness of the rank-seven census is a separate input to any deduction covering all rank-eight categories.
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.
@@ -95,6 +103,6 @@ At most two of the six ordinary simples can now have dimension greater than one.
 
 ## Remaining scope
 
-**Proposition 4.4 for a nonpointed complement in rank eight and higher remains open here.** In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. The separate argument above uses pointedness both to compute the induction multiplicity and to evaluate the character on the ordinary part of F I(1).
+**Proposition 4.4 remains open here for arbitrary nonpointed complements.** Lean covers rank at most seven and excludes the two known noncommutative integral complements at rank eight. In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. The separate argument above uses pointedness both to compute the induction multiplicity and to evaluate the character on the ordinary part of F I(1).
 
 The case tables of Section 5 are outside the selected targets.

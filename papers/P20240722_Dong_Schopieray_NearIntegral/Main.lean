@@ -13,6 +13,7 @@ public import CatLib.FusionCategory.NearIntegral.CommutativityCriterion
 public import CatLib.FusionCategory.NearIntegral.RepeatedRatio
 public import CatLib.FusionCategory.NearIntegral.RankSeven
 public import CatLib.FusionCategory.NearIntegral.RepeatedProfile
+public import CatLib.FusionCategory.NearIntegral.ThreeCycle
 
 /-! # Near-integral fusion
 
@@ -206,3 +207,14 @@ open CatLib
 #check IsNearIntegralAt.pieceCrossing
 #check IsNearIntegralAt.repeated_piece
 #check IsNearIntegralAt.repeated_profile
+
+-- Commutator eigenvalues and the two integral seven-label complements.
+#check FusionCenter.Restriction.averageUnit_coefficient
+#check InducedUnit.detected
+#check InducedUnit.commutator_detected
+#check InducedUnit.commutator_average
+#check IsNearIntegralAt.commutator_obstruction
+#check IsNearIntegralAt.ThreeCycle.orbit
+#check IsNearIntegralAt.ThreeCycle.trace_values
+#check IsNearIntegralAt.ThreeCycle.eigen
+#check IsNearIntegralAt.ThreeCycle.impossible

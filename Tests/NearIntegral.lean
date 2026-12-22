@@ -11,6 +11,7 @@ import CatLib.FusionCategory.NearIntegral.CommutativityCriterion
 import CatLib.FusionCategory.NearIntegral.RepeatedRatio
 import CatLib.FusionCategory.NearIntegral.RankSeven
 import CatLib.FusionCategory.NearIntegral.RepeatedProfile
+import CatLib.FusionCategory.NearIntegral.ThreeCycle
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -209,3 +210,14 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.pieceCrossing
 #print axioms IsNearIntegralAt.repeated_piece
 #print axioms IsNearIntegralAt.repeated_profile
+
+-- Commutator eigenvalues and the two integral seven-label complements.
+#print axioms FusionCenter.Restriction.averageUnit_coefficient
+#print axioms InducedUnit.detected
+#print axioms InducedUnit.commutator_detected
+#print axioms InducedUnit.commutator_average
+#print axioms IsNearIntegralAt.commutator_obstruction
+#print axioms IsNearIntegralAt.ThreeCycle.orbit
+#print axioms IsNearIntegralAt.ThreeCycle.trace_values
+#print axioms IsNearIntegralAt.ThreeCycle.eigen
+#print axioms IsNearIntegralAt.ThreeCycle.impossible
