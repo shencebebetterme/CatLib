@@ -42,12 +42,12 @@ theorem left_injective : Function.Injective (left G) := fun _ _ h => congrArg Pr
 theorem right_injective : Function.Injective (right G) :=
   fun _ _ h => inv_injective (congrArg (fun z : G × Gᵐᵒᵖ => z.2.unop) h)
 
-local instance : (left G).range.Normal := by
+scoped instance left_normal : (left G).range.Normal := by
   constructor
   rintro _ ⟨x,rfl⟩ g
   exact ⟨g.1*x*g.1⁻¹,Prod.ext rfl (by change 1 = g.2 * 1 * g.2⁻¹; simp)⟩
 
-local instance : (right G).range.Normal := by
+scoped instance right_normal : (right G).range.Normal := by
   constructor
   rintro _ ⟨x,rfl⟩ g
   let z := g * right G x * g⁻¹

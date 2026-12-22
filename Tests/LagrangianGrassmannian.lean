@@ -14,6 +14,7 @@ import CatLib.FusionCategory.Pointed.Bitransitive.TwoFactors
 import CatLib.FusionCategory.Pointed.Bitransitive.Reverse
 import CatLib.FusionCategory.Pointed.Bitransitive.Direction
 import CatLib.FusionCategory.Pointed.CyclicOrbit.Complement
+import CatLib.FusionCategory.Pointed.CyclicOrbit.Odd
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -230,3 +231,22 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.TwistedGradedVec.diagonal_image
 #print axioms CatLib.TwistedGradedVec.complementary_supports
 #print axioms CatLib.TwistedGradedVec.orbit_square
+
+-- Proposition 11.3 and the size of the distinguished orbit.
+#print axioms CatLib.TwistedGradedVec.TwoFactors.graph_admissible
+#print axioms CatLib.TwistedGradedVec.TwoFactors.Affine.law_cocycle
+#print axioms CatLib.TwistedGradedVec.TwoFactors.Affine.admissible
+#print axioms CatLib.TwistedGradedVec.TwoFactors.Affine.character
+#print axioms CatLib.TwistedGradedVec.TwoFactors.realize
+#print axioms CatLib.Dihedral.maximal
+#print axioms CatLib.Dihedral.detects
+#print axioms CatLib.Dihedral.rotor_card
+#print axioms CatLib.Dihedral.complement_iff
+#print axioms CatLib.Dihedral.Unitary.bijective
+#print axioms CatLib.Dihedral.Unitary.card
+#print axioms CatLib.Dihedral.dual_scale
+#print axioms CatLib.Dihedral.realize
+#print axioms CatLib.Dihedral.point_injective
+#print axioms CatLib.Dihedral.point_surjective
+#print axioms CatLib.Dihedral.distinguished
+#print axioms CatLib.Dihedral.orbit_card

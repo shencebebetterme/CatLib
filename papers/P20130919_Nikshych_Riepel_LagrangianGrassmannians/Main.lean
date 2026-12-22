@@ -16,6 +16,7 @@ public import CatLib.FusionCategory.Pointed.Bitransitive.TwoFactors
 public import CatLib.FusionCategory.Pointed.Bitransitive.Reverse
 public import CatLib.FusionCategory.Pointed.Bitransitive.Direction
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.Complement
+public import CatLib.FusionCategory.Pointed.CyclicOrbit.Odd
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -235,3 +236,22 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.TwistedGradedVec.diagonal_image
 #check CatLib.TwistedGradedVec.complementary_supports
 #check CatLib.TwistedGradedVec.orbit_square
+
+-- Proposition 11.3 and the size of the distinguished orbit.
+#check CatLib.TwistedGradedVec.TwoFactors.graph_admissible
+#check CatLib.TwistedGradedVec.TwoFactors.Affine.law_cocycle
+#check CatLib.TwistedGradedVec.TwoFactors.Affine.admissible
+#check CatLib.TwistedGradedVec.TwoFactors.Affine.character
+#check CatLib.TwistedGradedVec.TwoFactors.realize
+#check CatLib.Dihedral.maximal
+#check CatLib.Dihedral.detects
+#check CatLib.Dihedral.rotor_card
+#check CatLib.Dihedral.complement_iff
+#check CatLib.Dihedral.Unitary.bijective
+#check CatLib.Dihedral.Unitary.card
+#check CatLib.Dihedral.dual_scale
+#check CatLib.Dihedral.realize
+#check CatLib.Dihedral.point_injective
+#check CatLib.Dihedral.point_surjective
+#check CatLib.Dihedral.distinguished
+#check CatLib.Dihedral.orbit_card
