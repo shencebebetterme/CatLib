@@ -27,6 +27,7 @@ public import CatLib.Models.WZW.ExceptionalThree.Grading
 public import CatLib.Models.WZW.ExceptionalThree.Extension
 public import CatLib.Models.WZW.ExceptionalThree.Rules.Table
 public import CatLib.OperatorAlgebra.Subfactor.Scaling
+public import CatLib.OperatorAlgebra.Subfactor.Index
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -591,3 +592,32 @@ open CatLib CatLib.CyclotomicMean
 #check CatLib.Subfactor.Basis.coefficientIso
 #check CatLib.Subfactor.Basis.selfAdjunction
 #check CatLib.Subfactor.Basis.scaling
+
+-- Recover the even part and the index from tensor powers of the basic bimodule.
+#check CatLib.FiniteDepth.System
+#check CatLib.FiniteDepth.System.schur
+#check CatLib.FiniteDepth.System.rigid
+#check CatLib.FiniteDepth.System.fusion
+#check CatLib.FiniteDepth.System.dimension
+#check CatLib.FiniteDepth.canonical_regular
+#check CatLib.FiniteDepth.graph
+#check CatLib.FiniteDepth.small
+#check CatLib.ModuleEilenbergWatts.coefficientPairing
+#check CatLib.ModuleEilenbergWatts.separable_monad
+#check CatLib.Subfactor.Inclusion.unit_scalar
+#check CatLib.Subfactor.Basis.canonical
+#check CatLib.Subfactor.Basis.pairing
+#check CatLib.Subfactor.Basis.actionIso
+#check CatLib.Subfactor.Depth
+#check CatLib.Subfactor.Depth.positive
+#check CatLib.Subfactor.Depth.scales
+#check CatLib.Subfactor.Depth.evenPart
+#check CatLib.Subfactor.Depth.index
+#check CatLib.Subfactor.Basis.loop
+#check CatLib.Subfactor.Basis.separable
+#check CatLib.Subfactor.Basis.even_separable
+#check CatLib.Subfactor.Depth.IsPrincipal
+#check CatLib.Subfactor.Depth.index_of_principal
+#check CatLib.Subfactor.Depth.cyclotomic
+#check CatLib.Subfactor.Depth.principal_tail
+#check CatLib.Subfactor.Depth.small_index

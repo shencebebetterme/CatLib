@@ -27,6 +27,7 @@ import CatLib.Models.WZW.ExceptionalThree.Grading
 import CatLib.Models.WZW.ExceptionalThree.Extension
 import CatLib.Models.WZW.ExceptionalThree.Rules.Table
 import CatLib.OperatorAlgebra.Subfactor.Scaling
+import CatLib.OperatorAlgebra.Subfactor.Index
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -591,3 +592,32 @@ open CatLib CatLib.CyclotomicMean
 #print axioms CatLib.Subfactor.Basis.coefficientIso
 #print axioms CatLib.Subfactor.Basis.selfAdjunction
 #print axioms CatLib.Subfactor.Basis.scaling
+
+-- Recover the even part and the index from tensor powers of the basic bimodule.
+#print axioms CatLib.FiniteDepth.System
+#print axioms CatLib.FiniteDepth.System.schur
+#print axioms CatLib.FiniteDepth.System.rigid
+#print axioms CatLib.FiniteDepth.System.fusion
+#print axioms CatLib.FiniteDepth.System.dimension
+#print axioms CatLib.FiniteDepth.canonical_regular
+#print axioms CatLib.FiniteDepth.graph
+#print axioms CatLib.FiniteDepth.small
+#print axioms CatLib.ModuleEilenbergWatts.coefficientPairing
+#print axioms CatLib.ModuleEilenbergWatts.separable_monad
+#print axioms CatLib.Subfactor.Inclusion.unit_scalar
+#print axioms CatLib.Subfactor.Basis.canonical
+#print axioms CatLib.Subfactor.Basis.pairing
+#print axioms CatLib.Subfactor.Basis.actionIso
+#print axioms CatLib.Subfactor.Depth
+#print axioms CatLib.Subfactor.Depth.positive
+#print axioms CatLib.Subfactor.Depth.scales
+#print axioms CatLib.Subfactor.Depth.evenPart
+#print axioms CatLib.Subfactor.Depth.index
+#print axioms CatLib.Subfactor.Basis.loop
+#print axioms CatLib.Subfactor.Basis.separable
+#print axioms CatLib.Subfactor.Basis.even_separable
+#print axioms CatLib.Subfactor.Depth.IsPrincipal
+#print axioms CatLib.Subfactor.Depth.index_of_principal
+#print axioms CatLib.Subfactor.Depth.cyclotomic
+#print axioms CatLib.Subfactor.Depth.principal_tail
+#print axioms CatLib.Subfactor.Depth.small_index
