@@ -15,6 +15,7 @@ public import CatLib.FusionCategory.SmallGlobal.Nine
 public import CatLib.FusionCategory.SmallGlobal.CubicSigns
 public import CatLib.FusionCategory.SmallGlobal.CubicData
 public import CatLib.FusionCategory.SmallGlobal.CubicPaths
+public import CatLib.FusionCategory.SmallGlobal.CubicSkein
 
 /-! # Pre-modular fusion categories of small global dimensions
 
@@ -158,3 +159,23 @@ open CatLib
 #check SmallGlobal.Cubic.Table.selfDual
 #check SmallGlobal.Cubic.Table.multiplicityFree
 #check SmallGlobal.Cubic.Table.full
+
+-- Theorem 4.8. Cubic relation and comparison of the towers.
+#check BraidTower.Skein.sandwich
+#check BraidTower.Skein.slide_g
+#check BraidTower.Step.again
+#check BraidTower.Both.joint
+#check BraidTower.Both.traces
+#check BraidTower.Both.total
+#check BraidTower.Both.unique
+#check BraidTower.Both.equiv
+#check BraidTower.Both.graph
+#check BraidTower.Both.composition
+#check SmallGlobal.Cubic.Table.q_zero
+#check SmallGlobal.Cubic.Table.q_one
+#check SmallGlobal.Cubic.Table.spectrum
+#check SmallGlobal.Cubic.Table.parameters_active
+#check SmallGlobal.Cubic.Table.eigen
+#check SmallGlobal.Cubic.Table.quad
+#check SmallGlobal.Cubic.Table.skein
+#check SmallGlobal.Cubic.Table.spans

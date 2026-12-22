@@ -13,6 +13,7 @@ import CatLib.FusionCategory.SmallGlobal.Nine
 import CatLib.FusionCategory.SmallGlobal.CubicSigns
 import CatLib.FusionCategory.SmallGlobal.CubicData
 import CatLib.FusionCategory.SmallGlobal.CubicPaths
+import CatLib.FusionCategory.SmallGlobal.CubicSkein
 
 /-! # Global dimension divisibility without a pivotal structure -/
 
@@ -164,3 +165,23 @@ example (F : C ⥤ D) [F.Additive] [F.Linear ℂ] [F.Monoidal] (dom : IsDominant
 #print axioms SmallGlobal.Cubic.Table.selfDual
 #print axioms SmallGlobal.Cubic.Table.multiplicityFree
 #print axioms SmallGlobal.Cubic.Table.full
+
+-- Theorem 4.8. Cubic relation and comparison of the towers.
+#print axioms BraidTower.Skein.sandwich
+#print axioms BraidTower.Skein.slide_g
+#print axioms BraidTower.Step.again
+#print axioms BraidTower.Both.joint
+#print axioms BraidTower.Both.traces
+#print axioms BraidTower.Both.total
+#print axioms BraidTower.Both.unique
+#print axioms BraidTower.Both.equiv
+#print axioms BraidTower.Both.graph
+#print axioms BraidTower.Both.composition
+#print axioms SmallGlobal.Cubic.Table.q_zero
+#print axioms SmallGlobal.Cubic.Table.q_one
+#print axioms SmallGlobal.Cubic.Table.spectrum
+#print axioms SmallGlobal.Cubic.Table.parameters_active
+#print axioms SmallGlobal.Cubic.Table.eigen
+#print axioms SmallGlobal.Cubic.Table.quad
+#print axioms SmallGlobal.Cubic.Table.skein
+#print axioms SmallGlobal.Cubic.Table.spans
