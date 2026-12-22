@@ -14,6 +14,7 @@ public import CatLib.Models.WZW.OddOrthogonal.CentralCharge
 public import CatLib.Models.WZW.OddOrthogonal.SuperRank
 public import CatLib.Models.WZW.OddOrthogonal.Square
 public import CatLib.Models.WZW.OddOrthogonal.Sequences
+public import CatLib.Models.WZW.OddOrthogonal.PrimeDetection
 
 /-! # Higher central charges and Witt groups
 
@@ -197,3 +198,21 @@ open CatLib
 #check Signature.IsingFamily.kernel
 #check Signature.IsingFamily.super_independent
 #check Signature.IsingFamily.faithful
+
+-- Corollary 6.8, Remark 6.9 and Proposition 7.1.
+#check Signature.IsingFamily.match_square
+#check Signature.IsingFamily.formula
+#check Signature.IsingFamily.injective
+#check Signature.IsingFamily.range_eq
+#check Signature.IsingFamily.decomposition
+#check Signature.pointed_integral
+#check Signature.ising_not_integral
+#check Signature.ising_not_pointed
+#check Signature.square_pointed
+#check Signature.pointed_intersection
+#check WZW.TypeB.Progression.pointed_away
+#check WZW.TypeB.Progression.prime_test
+#check WZW.TypeB.Progression.prime_intersection
+#check WZW.TypeB.Progression.prime_range
+#check WZW.TypeB.Progression.prime_subgroup
+#check WZW.TypeB.Progression.decomposition
