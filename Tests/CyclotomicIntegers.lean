@@ -25,6 +25,7 @@ import CatLib.Models.WZW.ExceptionalThree.IzumiXu
 import CatLib.Models.WZW.ExceptionalThree.Witness
 import CatLib.Models.WZW.ExceptionalThree.Grading
 import CatLib.Models.WZW.ExceptionalThree.Extension
+import CatLib.Models.WZW.ExceptionalThree.Rules.Table
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -523,3 +524,49 @@ open CatLib CatLib.CyclotomicMean
 #print axioms WZW.ExceptionalThree.ratio
 #print axioms WZW.ExceptionalThree.odd_simples
 #print axioms WZW.ExceptionalThree.extension
+
+-- Proposition A.6.1. All eight simples and both orders of multiplication.
+#print axioms GrothendieckRing.forget_self_dual
+#print axioms GrothendieckRing.dual_fixed_of_central
+#print axioms Witt.dual_fixed_image
+#print axioms Witt.Product.central_self_dual
+#print axioms WZW.ExceptionalThree.all_self_dual
+#print axioms WZW.ExceptionalThree.four_self_dual
+#print axioms WZW.ExceptionalThree.class_inj
+#print axioms WZW.ExceptionalThree.central_fixed
+#print axioms WZW.ExceptionalThree.even_count
+#print axioms WZW.ExceptionalThree.Rules.qu
+#print axioms WZW.ExceptionalThree.Rules.rm
+#print axioms WZW.ExceptionalThree.Rules.rr
+#print axioms WZW.ExceptionalThree.Rules.bounds
+#print axioms WZW.ExceptionalThree.Rules.du
+#print axioms WZW.ExceptionalThree.Rules.frame
+#print axioms WZW.ExceptionalThree.Rules.Frame.rank
+#print axioms WZW.ExceptionalThree.Rules.Frame.unit
+#print axioms WZW.ExceptionalThree.Rules.Frame.dim
+#print axioms WZW.ExceptionalThree.Rules.Frame.strata
+#print axioms WZW.ExceptionalThree.Rules.Frame.dimensions
+#print axioms WZW.ExceptionalThree.Rules.Frame.self_dual
+#print axioms WZW.ExceptionalThree.Rules.left
+#print axioms WZW.ExceptionalThree.Rules.right
+#print axioms WZW.ExceptionalThree.Rules.inverse
+#print axioms WZW.ExceptionalThree.Rules.Frame.cycle
+#print axioms WZW.ExceptionalThree.Rules.Cycle.dg
+#print axioms WZW.ExceptionalThree.Rules.Cycle.dh
+#print axioms WZW.ExceptionalThree.Rules.Cycle.ng
+#print axioms WZW.ExceptionalThree.Rules.Cycle.nh
+#print axioms WZW.ExceptionalThree.Rules.Cycle.ne
+#print axioms WZW.ExceptionalThree.Rules.Cycle.cancel
+#print axioms WZW.ExceptionalThree.Rules.Cycle.product
+#print axioms WZW.ExceptionalThree.Rules.Cycle.square
+#print axioms WZW.ExceptionalThree.Rules.Cycle.not_self
+#print axioms WZW.ExceptionalThree.Rules.Cycle.fix
+#print axioms WZW.ExceptionalThree.Rules.Cycle.even_product
+#print axioms WZW.ExceptionalThree.Rules.Cycle.mm
+#print axioms WZW.ExceptionalThree.Rules.Cycle.exceptional
+#print axioms WZW.ExceptionalThree.Rules.Cycle.pair
+#print axioms WZW.ExceptionalThree.Rules.Cycle.hx
+#print axioms WZW.ExceptionalThree.Rules.Cycle.orbit
+#print axioms WZW.ExceptionalThree.Rules.Cycle.rotate
+#print axioms WZW.ExceptionalThree.Rules.Frame.eight
+#print axioms WZW.ExceptionalThree.Rules.fusion_rules

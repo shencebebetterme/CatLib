@@ -25,6 +25,7 @@ public import CatLib.Models.WZW.ExceptionalThree.IzumiXu
 public import CatLib.Models.WZW.ExceptionalThree.Witness
 public import CatLib.Models.WZW.ExceptionalThree.Grading
 public import CatLib.Models.WZW.ExceptionalThree.Extension
+public import CatLib.Models.WZW.ExceptionalThree.Rules.Table
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -523,3 +524,49 @@ open CatLib CatLib.CyclotomicMean
 #check WZW.ExceptionalThree.ratio
 #check WZW.ExceptionalThree.odd_simples
 #check WZW.ExceptionalThree.extension
+
+-- Proposition A.6.1. All eight simples and both orders of multiplication.
+#check GrothendieckRing.forget_self_dual
+#check GrothendieckRing.dual_fixed_of_central
+#check Witt.dual_fixed_image
+#check Witt.Product.central_self_dual
+#check WZW.ExceptionalThree.all_self_dual
+#check WZW.ExceptionalThree.four_self_dual
+#check WZW.ExceptionalThree.class_inj
+#check WZW.ExceptionalThree.central_fixed
+#check WZW.ExceptionalThree.even_count
+#check WZW.ExceptionalThree.Rules.qu
+#check WZW.ExceptionalThree.Rules.rm
+#check WZW.ExceptionalThree.Rules.rr
+#check WZW.ExceptionalThree.Rules.bounds
+#check WZW.ExceptionalThree.Rules.du
+#check WZW.ExceptionalThree.Rules.frame
+#check WZW.ExceptionalThree.Rules.Frame.rank
+#check WZW.ExceptionalThree.Rules.Frame.unit
+#check WZW.ExceptionalThree.Rules.Frame.dim
+#check WZW.ExceptionalThree.Rules.Frame.strata
+#check WZW.ExceptionalThree.Rules.Frame.dimensions
+#check WZW.ExceptionalThree.Rules.Frame.self_dual
+#check WZW.ExceptionalThree.Rules.left
+#check WZW.ExceptionalThree.Rules.right
+#check WZW.ExceptionalThree.Rules.inverse
+#check WZW.ExceptionalThree.Rules.Frame.cycle
+#check WZW.ExceptionalThree.Rules.Cycle.dg
+#check WZW.ExceptionalThree.Rules.Cycle.dh
+#check WZW.ExceptionalThree.Rules.Cycle.ng
+#check WZW.ExceptionalThree.Rules.Cycle.nh
+#check WZW.ExceptionalThree.Rules.Cycle.ne
+#check WZW.ExceptionalThree.Rules.Cycle.cancel
+#check WZW.ExceptionalThree.Rules.Cycle.product
+#check WZW.ExceptionalThree.Rules.Cycle.square
+#check WZW.ExceptionalThree.Rules.Cycle.not_self
+#check WZW.ExceptionalThree.Rules.Cycle.fix
+#check WZW.ExceptionalThree.Rules.Cycle.even_product
+#check WZW.ExceptionalThree.Rules.Cycle.mm
+#check WZW.ExceptionalThree.Rules.Cycle.exceptional
+#check WZW.ExceptionalThree.Rules.Cycle.pair
+#check WZW.ExceptionalThree.Rules.Cycle.hx
+#check WZW.ExceptionalThree.Rules.Cycle.orbit
+#check WZW.ExceptionalThree.Rules.Cycle.rotate
+#check WZW.ExceptionalThree.Rules.Frame.eight
+#check WZW.ExceptionalThree.Rules.fusion_rules
