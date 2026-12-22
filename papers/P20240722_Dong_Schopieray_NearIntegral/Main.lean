@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.NearIntegral.PointedCommutativity
 public import CatLib.FusionCategory.NearIntegral.CommutativityCriterion
 public import CatLib.FusionCategory.NearIntegral.RepeatedRatio
 public import CatLib.FusionCategory.NearIntegral.RankSeven
+public import CatLib.FusionCategory.NearIntegral.RepeatedProfile
 
 /-! # Near-integral fusion
 
@@ -188,3 +189,20 @@ open CatLib
 #check CatLib.IsNearIntegralAt.unit_count
 #check CatLib.IsNearIntegralAt.commutative_of_two_noninvertibles
 #check CatLib.IsNearIntegralAt.commutative_of_rank_le_seven
+
+-- Ordinary multiplicities in the exceptional block of a repeated constituent.
+#check FusionCenter.endFamily_component_zero
+#check FusionCenter.endCrossing_block_zero
+#check FusionCenter.transfer_block_zero
+#check FusionCenter.transfer_block_trace_nonunit
+#check InducedUnit.diagonalTrace_mul
+#check InducedUnit.diagonalTrace_retract
+#check IsNearIntegralAt.cut_transfer
+#check IsNearIntegralAt.cut_crossing
+#check IsNearIntegralAt.cut_comm
+#check IsNearIntegralAt.piece_idem
+#check IsNearIntegralAt.piece_trace
+#check IsNearIntegralAt.piece_bound
+#check IsNearIntegralAt.pieceCrossing
+#check IsNearIntegralAt.repeated_piece
+#check IsNearIntegralAt.repeated_profile

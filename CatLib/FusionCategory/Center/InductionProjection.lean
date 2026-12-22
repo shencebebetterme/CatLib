@@ -99,4 +99,31 @@ theorem endFamily_component_self (V : C) (i : SimpleClass C) :
   change (tensorRightHomEquiv _ _ _ _).symm (biproduct.ι W i ≫ biproduct.π W i) = _
   simp [tensorRightHomEquiv]
 
+/-- The component indexed by i vanishes on objects without i as a summand. -/
+theorem endFamily_component_zero (V X : C) (i : SimpleClass C) (h : ∀ f : i.rep ⟶ X, f = 0) :
+    let W := fun l : SimpleClass C => (l.rep ⊗ V) ⊗ (l.repᘁ : C)
+    (inductionEndEquiv k (W i) V (biproduct.ι W i)).app X = 0 := by
+  intro W
+  obtain ⟨n,v,⟨e⟩⟩ := exists_rep_decomposition k X
+  rw [endFamily_sum k _ e]
+  apply Finset.sum_eq_zero
+  intro l _
+  by_cases he : i = v l
+  · have z : biproduct.ι (fun t => (v t).rep) l ≫ e.inv = 0 := by
+      rw [he] at h
+      exact h _
+    rw [z]
+    simp
+  · rw [endFamily_component_ne k V he]
+    simp
+
+/-- An induction crossing can go from i to j only when i occurs in T ⊗ j. -/
+theorem endCrossing_block_zero (V T : C) (i j : SimpleClass C)
+    (h : ∀ f : i.rep ⟶ T ⊗ j.rep, f = 0) :
+    let W := fun l : SimpleClass C => (l.rep ⊗ V) ⊗ (l.repᘁ : C)
+    biproduct.ι W i ▷ T ≫ (endCrossingIso k T V).hom ≫ T ◁ biproduct.π W j = 0 := by
+  intro W
+  rw [endCrossing_projection,endFamily_component_zero k V _ i h]
+  simp [tensorRightHomEquiv]
+
 end CatLib.FusionCenter

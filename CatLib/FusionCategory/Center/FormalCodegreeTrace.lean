@@ -158,12 +158,24 @@ private theorem loopPartial_zero (p : PivotalStructure C) (X : C) (hz : ∀ f : 
       simp [loopPartial, loopDiagonal, wrapAt, tensorRightHomEquiv, monoidalComp]
   exact component (v l) _ _
 
-/-- The trace of the transfer endomorphism of the induced unit vanishes on
-every nonunit simple of a pivotal complex fusion category, in every rank. -/
-theorem transferEnd_trace_nonunit (p : PivotalStructure C) (x : SimpleClass C) (hx : x ≠ fusionUnitClass k) :
-    quantumDimension k ((transferEnd k p x.rep).f ≫ p.iso.hom.app (inductionEnd (𝟙_ C))) = 0 := by
+/-- A transfer can go from summand i to summand j only if i occurs in j ⊗ X. -/
+theorem transfer_block_zero (p : PivotalStructure C) (X : C) (i j : SimpleClass C)
+    (h : ∀ f : i.rep ⟶ j.rep ⊗ X, f = 0) :
+    let W := fun l : SimpleClass C => (l.rep ⊗ 𝟙_ C) ⊗ (l.repᘁ : C)
+    biproduct.ι W i ≫ (transferEnd k p X).f ≫ biproduct.π W j = 0 := by
+  intro W
+  have hz := endFamily_component_zero k (𝟙_ C) _ i h
+  apply (tensorRightHomEquiv _ j.rep (j.repᘁ : C) _).symm.injective
+  rw [← Category.assoc,← inductionEndEquiv_app_rep k,transfer_family,hz]
+  simp [wrapAt,tensorRightHomEquiv,monoidalComp]
+
+/-- Vanishing holds separately on each diagonal block of the transfer. -/
+theorem transfer_block_trace_nonunit (p : PivotalStructure C) (x : SimpleClass C)
+    (hx : x ≠ fusionUnitClass k) (i : SimpleClass C) :
+    let W := fun j : SimpleClass C => (j.rep ⊗ 𝟙_ C) ⊗ (j.repᘁ : C)
+    leftQuantumTrace ((biproduct.ι W i ≫ (transferEnd k p x.rep).f ≫ biproduct.π W i) ≫
+      p.iso.hom.app (W i)) = 0 := by
   let W := fun i : SimpleClass C => (i.rep ⊗ 𝟙_ C) ⊗ (i.repᘁ : C)
-  let Z := inductionEnd (𝟙_ C)
   let g := (transferEnd k p x.rep).f
   let : Simple (x.repᘁ : C) := simple_rightDual k _
   let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
@@ -173,17 +185,26 @@ theorem transferEnd_trace_nonunit (p : PivotalStructure C) (x : SimpleClass C) (
     let e : x.rep ≅ 𝟙_ C := p.iso.app x.rep ≪≫ dualIso (asIso f) ≪≫
       rightDualIso (RightRigidCategory.rightDual (𝟙_ C)).exact exactPairingUnit
     exact hx (by simpa [fusionUnitClass] using SimpleClass.of_eq_iff.mpr ⟨e⟩)
+  apply End.ext
+  rw [show biproduct.ι W i ≫ g ≫ biproduct.π W i = _ from transfer_block k p x.rep i,
+    pivotalTrace_close_right]
+  let L := i.rep ⊗ 𝟙_ C
+  let g' := loopPartial p i.rep x.rep ((inductionEndEquiv k (W i) _ (biproduct.ι W i)).app (i.rep ⊗ x.rep))
+  calc
+    _ = η_ L (Lᘁ) ≫ g' ▷ (Lᘁ : C) ≫ pivotalCap p L := by
+      dsimp only [g', loopPartial, pivotalCap, L, W]; monoidal
+    _ = 0 := by rw [show g' = 0 from loopPartial_zero k p x.rep hz i]; simp
+
+/-- The trace of the transfer endomorphism of the induced unit vanishes on
+every nonunit simple of a pivotal complex fusion category, in every rank. -/
+theorem transferEnd_trace_nonunit (p : PivotalStructure C) (x : SimpleClass C) (hx : x ≠ fusionUnitClass k) :
+    quantumDimension k ((transferEnd k p x.rep).f ≫ p.iso.hom.app (inductionEnd (𝟙_ C))) = 0 := by
+  let W := fun i : SimpleClass C => (i.rep ⊗ 𝟙_ C) ⊗ (i.repᘁ : C)
+  let Z := inductionEnd (𝟙_ C)
+  let g := (transferEnd k p x.rep).f
   have block (i : SimpleClass C) :
-      leftQuantumTrace ((biproduct.ι W i ≫ g ≫ biproduct.π W i) ≫ p.iso.hom.app (W i)) = 0 := by
-    apply End.ext
-    rw [show biproduct.ι W i ≫ g ≫ biproduct.π W i = _ from transfer_block k p x.rep i,
-      pivotalTrace_close_right]
-    let L := i.rep ⊗ 𝟙_ C
-    let g' := loopPartial p i.rep x.rep ((inductionEndEquiv k (W i) _ (biproduct.ι W i)).app (i.rep ⊗ x.rep))
-    calc
-      _ = η_ L (Lᘁ) ≫ g' ▷ (Lᘁ : C) ≫ pivotalCap p L := by
-        dsimp only [g', loopPartial, pivotalCap, L, W]; monoidal
-      _ = 0 := by rw [show g' = 0 from loopPartial_zero k p x.rep hz i]; simp
+      leftQuantumTrace ((biproduct.ι W i ≫ g ≫ biproduct.π W i) ≫ p.iso.hom.app (W i)) = 0 :=
+    transfer_block_trace_nonunit k p x hx i
   have total : (∑ i, biproduct.π W i ≫ biproduct.ι W i) ≫ g = g := by rw [biproduct.total, Category.id_comp]
   have tsum (f : SimpleClass C → (Z ⟶ (doubleDual C).obj Z)) :
       leftQuantumTrace (∑ i, f i) = ∑ i, leftQuantumTrace (f i) := by

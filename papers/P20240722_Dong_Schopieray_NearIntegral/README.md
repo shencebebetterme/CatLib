@@ -56,6 +56,17 @@ Assume the global FP dimension is irrational and put m = κ/N. This is a positiv
 
 The weighted count now forces a further constituent outside B, the unit and the Galois constituent. Its exceptional multiplicity is not divisible by n(B). The sum of squared vacuum multiplicities therefore gives [rank at least v(B)² + 3](../../CatLib/FusionCategory/NearIntegral/RepeatedBounds.lean). This proves Proposition 4.4 through rank six. In every rank, the unweighted sum either equals κ or is at most κ − 2m. These bounds are additional deductions from the induction argument.
 
+### The exceptional block of a repeated constituent
+
+There is also a constraint on *where* the ordinary dimensions can occur. The [diagonal trace formula](../../CatLib/FusionCategory/Center/InductionBlock.lean) computes the trace of an arbitrary endomorphism of I(1) compressed to the summand indexed by i. It is the full trace times dim(i)²/dim(C). The proof uses the transfer basis and verifies that each nonunit loop has trace zero on every summand separately.
+
+For a repeated B choose one copy in I(1). The [projection onto ρ ⊗ 1 ⊗ ρ*](../../CatLib/FusionCategory/NearIntegral/InductionCut.lean) preserves this copy because its matrix idempotent has zero coefficient at the exceptional transfer. Write Y for the image of this projection on F(B). The [restricted crossings](../../CatLib/FusionCategory/NearIntegral/CutCrossing.lean) give Y ⊗ i ≅ i ⊗ Y for every ordinary simple i. The [multiplicity estimate](../../CatLib/FusionCategory/NearIntegral/CutBound.lean) uses all v(B) copies simultaneously.
+
+[repeated_profile](../../CatLib/FusionCategory/NearIntegral/RepeatedProfile.lean) proves the following for irrational global FP dimension. Write yᵢ for the multiplicity of i in Y and t for the ordinary FP dimension ∑ᵢ≠ρ yᵢ dᵢ.
+
+* yρ = n(B) and v(B)yᵢ ≤ dᵢ for i ≠ ρ. In particular no invertible simple occurs in Y.
+* t is a positive integer dividing N and κt = n(B)N. Thus n(B) is a multiple of κ/N. The ordinary part outside Y also has dimension t, by the dimension formula for B.
+
 ### Proposition 4.4 through rank seven
 
 The [four-constituent argument](../../CatLib/FusionCategory/NearIntegral/FourConstituents.lean) treats a hypothetical repetition in rank seven. The vacuum multiplicities must be 1, 1, 2, 1. After the unit and its Galois partner, write b and c for the two exceptional multiplicities. Subtracting the first three contributions from the dimension of induction shows that c divides κ as well as b. The equation c + 2b + m = κ then gives κ ≤ 12m, hence N ≤ 12.

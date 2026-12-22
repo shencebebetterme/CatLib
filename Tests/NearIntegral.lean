@@ -10,6 +10,7 @@ import CatLib.FusionCategory.NearIntegral.PointedCommutativity
 import CatLib.FusionCategory.NearIntegral.CommutativityCriterion
 import CatLib.FusionCategory.NearIntegral.RepeatedRatio
 import CatLib.FusionCategory.NearIntegral.RankSeven
+import CatLib.FusionCategory.NearIntegral.RepeatedProfile
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -191,3 +192,20 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms CatLib.IsNearIntegralAt.unit_count
 #print axioms CatLib.IsNearIntegralAt.commutative_of_two_noninvertibles
 #print axioms CatLib.IsNearIntegralAt.commutative_of_rank_le_seven
+
+-- Ordinary multiplicities in the exceptional block of a repeated constituent.
+#print axioms FusionCenter.endFamily_component_zero
+#print axioms FusionCenter.endCrossing_block_zero
+#print axioms FusionCenter.transfer_block_zero
+#print axioms FusionCenter.transfer_block_trace_nonunit
+#print axioms InducedUnit.diagonalTrace_mul
+#print axioms InducedUnit.diagonalTrace_retract
+#print axioms IsNearIntegralAt.cut_transfer
+#print axioms IsNearIntegralAt.cut_crossing
+#print axioms IsNearIntegralAt.cut_comm
+#print axioms IsNearIntegralAt.piece_idem
+#print axioms IsNearIntegralAt.piece_trace
+#print axioms IsNearIntegralAt.piece_bound
+#print axioms IsNearIntegralAt.pieceCrossing
+#print axioms IsNearIntegralAt.repeated_piece
+#print axioms IsNearIntegralAt.repeated_profile
