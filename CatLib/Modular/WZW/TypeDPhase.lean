@@ -26,7 +26,7 @@ local notation "L" => Fin n → ℤ
 local notation "U" => spinNode hn true
 local notation "V" => spinNode hn false
 
-private def pair (x : L) : (L) →+ ℝ where
+def pair (x : L) : (L) →+ ℝ where
   toFun y := (T).levelForm.form ((T).dynkinCoordinates.symm x) ((T).dynkinCoordinates.symm y)
   map_zero' := by
     have he := (T).lattice_add 0 0
@@ -34,13 +34,13 @@ private def pair (x : L) : (L) →+ ℝ where
     rw [he, Submodule.coe_zero, map_zero]
   map_add' a b := by rw [lattice_add, Submodule.coe_add, map_add]
 
-private theorem pair_cartan (x : L) (i : Fin n) :
+theorem pair_cartan (x : L) (i : Fin n) :
     pair hn x ((T).cartan i) = x i := by
   simp only [pair, AddMonoidHom.coe_mk, ZeroHom.coe_mk]
   rw [lattice_simple, map_smul, smul_eq_mul, ← dynkinCoordinates_apply, Equiv.apply_symm_apply]
   simp [corootScale, d, lacing]
 
-private theorem pair_eps (x : L) (j : Fin n) :
+theorem pair_eps (x : L) (j : Fin n) :
     2 * pair hn x (eps j) = (doubled j x : ℝ) := by
   suffices ∀ m : ℕ, ∀ j : Fin n, n ≤ j.val + m →
       2 * pair hn x (eps j) = (doubled j x : ℝ) from this n j (by omega)

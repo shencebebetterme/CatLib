@@ -12,6 +12,8 @@ import CatLib.Models.WZW.Fields.Nonreal
 import CatLib.Models.WZW.Fields.TypeADimension
 import CatLib.Models.WZW.Fields.TypeAVerlinde
 import CatLib.Models.WZW.Fields.TypeCLow
+import CatLib.Models.WZW.Fields.TypeDOdd
+import CatLib.Models.WZW.Fields.TypeDEven
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -190,3 +192,23 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.TypeC.level_one
 #print axioms WZW.TypeC.two_two_square
 #print axioms WZW.TypeC.two_two
+
+-- Type D, Figure 1 and the full cyclotomic correction to Proposition 4.7.
+#print axioms WZW.TypeD.vector_qdim
+#print axioms WZW.TypeD.spin_entry
+#print axioms WZW.TypeD.global_field
+#print axioms WZW.TypeD.real_lower
+#print axioms WZW.TypeD.four_pair
+#print axioms WZW.TypeD.weyl_signed
+#print axioms WZW.TypeD.cube_coord
+#print axioms WZW.TypeD.spin_sum
+#print axioms WZW.TypeD.spin_product
+#print axioms WZW.TypeD.phase_eq
+#print axioms WZW.TypeD.upper
+#print axioms WZW.TypeD.odd_verlinde
+
+-- Proposition 4.7, even type D.
+#print axioms WZW.TypeD.charge_even
+#print axioms WZW.TypeD.dot_even
+#print axioms WZW.TypeD.even_upper
+#print axioms WZW.TypeD.even_verlinde
