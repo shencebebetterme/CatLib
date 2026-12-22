@@ -17,6 +17,8 @@ import CatLib.Models.WZW.Fields.TypeDEven
 import CatLib.Models.WZW.Fields.TypeDGap
 import CatLib.Models.WZW.Fields.TypeDLevels
 import CatLib.Models.WZW.Fields.TypeBLevels
+import CatLib.Models.WZW.Fields.TypeE6Two
+import CatLib.Models.WZW.Fields.TypeE6Three
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -264,3 +266,23 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.TypeB.field_bound
 #print axioms WZW.TypeB.level_one
 #print axioms WZW.TypeB.level_two
+
+-- Character field stabilizers and the level two exception in E₆.
+#print axioms WZW.ScaledForm.pairing
+#print axioms WZW.ScaledForm.phase
+#print axioms WZW.ScaledForm.upper
+#print axioms WZW.ScaledForm.eval_reflect
+#print axioms WZW.ScaledForm.eval_word
+#print axioms WZW.ScaledForm.action
+#print axioms WZW.ScaledForm.fixed
+#print axioms WZW.ScaledForm.moved
+#print axioms WZW.power_exists
+#print axioms WZW.powerField_eq
+#print axioms WZW.powerField_ne
+#print axioms WZW.TypeE6.upper
+#print axioms WZW.TypeE6.level_two_verlinde
+#print axioms WZW.TypeE6.level_two_gap
+
+-- The level three exception in E₆.
+#print axioms WZW.TypeE6.level_three_verlinde
+#print axioms WZW.TypeE6.level_three_gap
