@@ -56,16 +56,24 @@ theorem line_orbit_iff :
   obtain ⟨g,⟨e⟩⟩ := h i
   exact ⟨L g,e.hom,inferInstance⟩
 
-omit [IsAlgClosed k] [CharZero k] [FiniteAbelianCategory k M] in
-include b in
-theorem translation_line_iff (tr : irr) (y : G) :
-    Nonempty ((R).obj (L y) ≅ I) ↔
-      ∃ t : m ⊙ᵣ L y ≅ m, ∀ (x : G) (f : L x ⊙ₗ m ≅ m),
-        μₗ (MonoidalRightAction.actionRight M (L y)) (L x) m ≫
-          f.hom ⊵ᵣ L y ≫ t.hom = L x ⊴ₗ t.hom ≫ f.hom := by
-  let A := (R).obj (L y)
+section
+variable {H : Type u} [Group H] [Finite H]
+    [MonoidalRightAction (Untwisted k H) M]
+    [LinearModuleCategory (Untwisted k H)ᴹᵒᵖ M k]
+    [c : BimoduleCategory (Untwisted k G) (Untwisted k H) M]
+local notation "Y" => homogeneousLine _ (trivialTwist k H)
+
+omit [MonoidalRightAction (Untwisted k G) M] [LinearModuleCategory (Untwisted k G)ᴹᵒᵖ M k]
+    [IsAlgClosed k] [CharZero k] [FiniteAbelianCategory k M] in
+include c in
+theorem translation_line_iff (tr : irr) (y : H) :
+    Nonempty (c.rightTranslations.obj (Y y) ≅ I) ↔
+      ∃ t : m ⊙ᵣ Y y ≅ m, ∀ (x : G) (f : L x ⊙ₗ m ≅ m),
+        μₗ (MonoidalRightAction.actionRight M (Y y)) (L x) m ≫
+          f.hom ⊵ᵣ Y y ≫ t.hom = L x ⊴ₗ t.hom ≫ f.hom := by
+  let A := c.rightTranslations.obj (Y y)
   let : (actionRight (V) m).Additive := Functor.additive_of_preserves_binary_products _
-  let : A.toFunctor.Additive := LinearModuleCategory.additive_left (k := k) (mop (L y))
+  let : A.toFunctor.Additive := LinearModuleCategory.additive_left (k := k) (mop (Y y))
   let : (I).toFunctor.Additive := inferInstanceAs (𝟭 M).Additive
   have d := ModuleFunctor.dense_of_orbit (L) ss ((line_orbit_iff ss m).mp tr)
   rw [ModuleFunctor.isomorphic_iff_returns _ _ d]
@@ -81,6 +89,8 @@ theorem translation_line_iff (tr : irr) (y : G) :
   rw [← cancel_epi (μₗ A.toFunctor (L x) m),ModuleFunctor.translated_μ_assoc]
   simp only [show μₗ (I).toFunctor (L x) m = 𝟙 _ from rfl,Category.id_comp]
   rfl
+
+end
 
 include m in
 theorem translation_kernel_iff :

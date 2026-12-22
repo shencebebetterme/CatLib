@@ -12,6 +12,7 @@ public import CatLib.TensorCategory.Center.InverseCriterion
 public import CatLib.TensorCategory.Module.Orbit.Lines
 public import CatLib.GroupTheory.Bitransitive
 public import CatLib.FusionCategory.Pointed.Bitransitive.Stabilizer
+public import CatLib.FusionCategory.Pointed.Bitransitive.TwoFactors
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -172,3 +173,17 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.TwistedGradedVec.line_orbit_iff
 #check CatLib.TwistedGradedVec.translation_line_iff
 #check CatLib.TwistedGradedVec.translation_kernel_iff
+
+-- Nikshych–Riepel, Lemma 5.1 and Proposition 5.2.
+#check CatLib.GradedVec.Interchange.swap
+#check CatLib.TwistedGradedVec.axes_exist
+#check CatLib.TwistedGradedVec.Axes.bimodule
+#check CatLib.TwistedGradedVec.Axes.lineator
+#check CatLib.RightModules.element_square
+#check CatLib.TwistedGradedVec.SubgroupDatum.square_iff
+#check CatLib.TwistedGradedVec.SubgroupDatum.return_iff
+#check CatLib.TwistedGradedVec.SubgroupDatum.left_transitive_iff
+#check CatLib.TwistedGradedVec.SubgroupDatum.translation_trivial_iff
+#check CatLib.TwistedGradedVec.SubgroupDatum.dual_iff_admissible
+#check CatLib.TwistedGradedVec.TwoFactors.exists_axes
+#check CatLib.TwistedGradedVec.TwoFactors.invertible_iff

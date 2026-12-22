@@ -10,6 +10,7 @@ import CatLib.TensorCategory.Center.InverseCriterion
 import CatLib.TensorCategory.Module.Orbit.Lines
 import CatLib.GroupTheory.Bitransitive
 import CatLib.FusionCategory.Pointed.Bitransitive.Stabilizer
+import CatLib.FusionCategory.Pointed.Bitransitive.TwoFactors
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -167,3 +168,17 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.TwistedGradedVec.line_orbit_iff
 #print axioms CatLib.TwistedGradedVec.translation_line_iff
 #print axioms CatLib.TwistedGradedVec.translation_kernel_iff
+
+-- Nikshych–Riepel, Lemma 5.1 and Proposition 5.2.
+#print axioms CatLib.GradedVec.Interchange.swap
+#print axioms CatLib.TwistedGradedVec.axes_exist
+#print axioms CatLib.TwistedGradedVec.Axes.bimodule
+#print axioms CatLib.TwistedGradedVec.Axes.lineator
+#print axioms CatLib.RightModules.element_square
+#print axioms CatLib.TwistedGradedVec.SubgroupDatum.square_iff
+#print axioms CatLib.TwistedGradedVec.SubgroupDatum.return_iff
+#print axioms CatLib.TwistedGradedVec.SubgroupDatum.left_transitive_iff
+#print axioms CatLib.TwistedGradedVec.SubgroupDatum.translation_trivial_iff
+#print axioms CatLib.TwistedGradedVec.SubgroupDatum.dual_iff_admissible
+#print axioms CatLib.TwistedGradedVec.TwoFactors.exists_axes
+#print axioms CatLib.TwistedGradedVec.TwoFactors.invertible_iff
