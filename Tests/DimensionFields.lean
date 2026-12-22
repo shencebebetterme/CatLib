@@ -14,6 +14,7 @@ import CatLib.Models.WZW.Fields.TypeAVerlinde
 import CatLib.Models.WZW.Fields.TypeCLow
 import CatLib.Models.WZW.Fields.TypeDOdd
 import CatLib.Models.WZW.Fields.TypeDEven
+import CatLib.Models.WZW.Fields.TypeDGap
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -212,3 +213,14 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.TypeD.dot_even
 #print axioms WZW.TypeD.even_upper
 #print axioms WZW.TypeD.even_verlinde
+
+-- Type D simple dimensions and an additional family of exceptions to Proposition 4.7.
+#print axioms WZW.real_double_ne
+#print axioms WZW.TypeD.triangular_even
+#print axioms WZW.TypeD.phase_vacuum
+#print axioms WZW.TypeD.vacuum_parity
+#print axioms WZW.TypeD.small_simple
+#print axioms WZW.TypeD.combined_qdim
+#print axioms WZW.TypeD.large_simple
+#print axioms WZW.TypeD.simple_field
+#print axioms WZW.TypeD.verlinde_ne_simple
