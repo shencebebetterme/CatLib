@@ -34,6 +34,12 @@ For a finite H-module of covectors V, [Points](../../CatLib/TensorCategory/Schem
 
 [Diagrams](../../CatLib/TensorCategory/SchemeAction/Modules/Diagrams.lean) uses the underlying vector-space dual of each parameter, with the actual module action associator and unitor. [Trivializing](../../CatLib/TensorCategory/SchemeAction/Modules/Trivializing.lean) takes the dual of the regular module with its evaluation at 1, recovering T. [Equivariantization](../../CatLib/TensorCategory/SchemeAction/Modules/Equivariantization.lean) gives a bijection on objects and equality of the conditions on underlying morphisms. These statements use the same field and Hom universe and assume that D is finite abelian.
 
+### Tensor and unit comparisons
+
+[Box](../../CatLib/TensorCategory/SchemeAction/Modules/Box.lean) evaluates the exterior action after tensoring in D. It represents families indexed by arbitrary modules of covectors over H ⊗ H. On external parameters it is the tensor product of the two actions. On the diagonal, where H ⊗ H acts by multiplication, [the equalizer argument](../../CatLib/TensorCategory/SchemeAction/Modules/Diagonal.lean) identifies it with the single action on X ⊗ Y. The two comparison isomorphisms are characterized by evaluation on all covectors. [TrivialUnit](../../CatLib/TensorCategory/SchemeAction/Modules/TrivialUnit.lean) gives the corresponding universal property on the unit.
+
+[Compatibility](../../CatLib/TensorCategory/SchemeAction/Modules/Compatibility.lean) checks naturality and the unit and product diagrams after evaluation on arbitrary functionals. The product diagram evaluates the inner parameter first and then applies monad multiplication in each tensor factor. The equivariant tensor and unit maps are exactly those of the Eilenberg–Moore tensor structure. This presentation uses the representing properties on pairs in D.
+
 ## Equivariantization by a finite group
 
 [Theorem 3.5, finite group case](../../CatLib/TensorCategory/ExactSequence/Centrality/Equivariant.lean) assumes an algebraically closed field of characteristic zero and a normal dominant tensor functor. Source and target have the same morphism universe. Semisimplicity is unnecessary. The comparison uses linear strong monoidal equivalences from C and D to Eᴳ and E, with a monoidal isomorphism of the two composites. In the forward construction E consists of right modules over R(1).
@@ -46,4 +52,4 @@ For a finite H-module of covectors V, [Points](../../CatLib/TensorCategory/Schem
 
 [Theorem 6.1](../../CatLib/TensorCategory/ExactSequence/Centrality/Gap.lean) gives a cyclic action of order two without an integrality assumption. [Theorem 6.2](../../CatLib/TensorCategory/ExactSequence/Centrality/Prime.lean) gives a cyclic group of order p when the index p is prime and no smaller prime divides the integral global FP dimension. The second result uses a field in `Type` and categories in `Type 1` with small morphisms, as required by the transfer of simple dimension divisibility to characteristic zero. Both proofs use a gap in the dimensions of simple objects of the center. Every simple summand of the central algebra then maps to the unit in the relative center.
 
-The module tensor constraints in §3.2, the modularization diagram of Proposition 4.2, and the examples in §6.3 are outside this reader.
+The reverse implication starting directly with an independent action in §3.2, the modularization diagram of Proposition 4.2, and the examples in §6.3 are outside this reader.

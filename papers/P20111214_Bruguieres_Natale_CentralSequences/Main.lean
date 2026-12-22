@@ -12,6 +12,7 @@ public import CatLib.TensorCategory.SchemeAction.Criterion
 public import CatLib.TensorCategory.SchemeAction.Modules.Action
 public import CatLib.TensorCategory.SchemeAction.Modules.Algebras
 public import CatLib.TensorCategory.SchemeAction.Modules.Equivariantization
+public import CatLib.TensorCategory.SchemeAction.Modules.Compatibility
 
 /-! # Central Exact Sequences of Tensor Categories, Equivariantization and Applications
 
@@ -162,3 +163,26 @@ open CatLib
 #check SchemeAction.Family.Structure.algebra
 #check SchemeAction.Family.objects
 #check SchemeAction.Family.maps
+
+-- The exterior action, diagonal and module tensor diagrams.
+#check SchemeAction.external
+#check SchemeAction.alongDiagonal
+#check SchemeAction.Points.exterior
+#check SchemeAction.Family.onDiagonal
+#check SchemeAction.Family.box
+#check SchemeAction.Family.pairIso
+#check SchemeAction.Family.pair_eval
+#check SchemeAction.Family.diagonalIso
+#check SchemeAction.Family.diagonal_eval
+#check SchemeAction.Family.unit_points
+#check SchemeAction.Family.single_universal
+#check SchemeAction.Family.pair_ext
+#check SchemeAction.Family.pair_parameter
+#check SchemeAction.Family.single_parameter
+#check SchemeAction.Family.pair_map
+#check SchemeAction.Family.pair_unit
+#check SchemeAction.Family.single_unit
+#check SchemeAction.Family.pair_product
+#check SchemeAction.Family.single_product
+#check SchemeAction.Family.equivariant_pair
+#check SchemeAction.Family.equivariant_single
