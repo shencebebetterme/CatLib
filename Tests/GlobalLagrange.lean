@@ -10,6 +10,7 @@ import CatLib.FusionCategory.SmallGlobal.Rows
 import CatLib.FusionCategory.SmallGlobal.ModularEight
 import CatLib.FusionCategory.SmallGlobal.SuperEight
 import CatLib.FusionCategory.SmallGlobal.Nine
+import CatLib.FusionCategory.SmallGlobal.CubicSigns
 
 /-! # Global dimension divisibility without a pivotal structure -/
 
@@ -110,3 +111,18 @@ example (F : C ⥤ D) [F.Additive] [F.Linear ℂ] [F.Monoidal] (dom : IsDominant
 #print axioms SmallGlobal.nine_rank_le
 #print axioms SmallGlobal.nine_rank
 #print axioms SmallGlobal.nine
+
+-- Theorem 4.8. The two signed orbits and the cubic block.
+#print axioms SmallGlobal.nine_cycle
+#print axioms SmallGlobal.Cubic.exists_frame
+#print axioms SmallGlobal.Cubic.Frame.labels
+#print axioms SmallGlobal.Cubic.Frame.signed
+#print axioms SmallGlobal.Cubic.Frame.q_sum
+#print axioms SmallGlobal.Cubic.Frame.q_sq
+#print axioms SmallGlobal.Cubic.Frame.q_prod
+#print axioms SmallGlobal.Cubic.Frame.entry_AA
+#print axioms SmallGlobal.Cubic.Frame.entry_AB
+#print axioms SmallGlobal.Cubic.Frame.entry_BB
+#print axioms SmallGlobal.Cubic.Frame.multiplicity
+#print axioms SmallGlobal.Cubic.Frame.bottom_one
+#print axioms SmallGlobal.Cubic.Frame.negative

@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.SmallGlobal.Rows
 public import CatLib.FusionCategory.SmallGlobal.ModularEight
 public import CatLib.FusionCategory.SmallGlobal.SuperEight
 public import CatLib.FusionCategory.SmallGlobal.Nine
+public import CatLib.FusionCategory.SmallGlobal.CubicSigns
 
 /-! # Pre-modular fusion categories of small global dimensions
 
@@ -104,3 +105,18 @@ open CatLib
 #check SmallGlobal.nine_rank_le
 #check SmallGlobal.nine_rank
 #check SmallGlobal.nine
+
+-- Theorem 4.8. The two signed orbits and the cubic block.
+#check SmallGlobal.nine_cycle
+#check SmallGlobal.Cubic.exists_frame
+#check SmallGlobal.Cubic.Frame.labels
+#check SmallGlobal.Cubic.Frame.signed
+#check SmallGlobal.Cubic.Frame.q_sum
+#check SmallGlobal.Cubic.Frame.q_sq
+#check SmallGlobal.Cubic.Frame.q_prod
+#check SmallGlobal.Cubic.Frame.entry_AA
+#check SmallGlobal.Cubic.Frame.entry_AB
+#check SmallGlobal.Cubic.Frame.entry_BB
+#check SmallGlobal.Cubic.Frame.multiplicity
+#check SmallGlobal.Cubic.Frame.bottom_one
+#check SmallGlobal.Cubic.Frame.negative
