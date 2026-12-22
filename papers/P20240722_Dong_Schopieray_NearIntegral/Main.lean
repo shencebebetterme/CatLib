@@ -15,6 +15,7 @@ public import CatLib.FusionCategory.NearIntegral.RankSeven
 public import CatLib.FusionCategory.NearIntegral.RepeatedProfile
 public import CatLib.FusionCategory.NearIntegral.ThreeCycle
 public import CatLib.FusionCategory.NearIntegral.ExceptionalPair
+public import CatLib.FusionCategory.NearIntegral.RankEight
 
 /-! # Near-integral fusion
 
@@ -244,3 +245,27 @@ open CatLib
 #check IsNearIntegralAt.annihilated_mass
 #check IsNearIntegralAt.exceptional_character
 #check IsNearIntegralAt.exceptional_pair
+
+-- Proposition 4.4 through rank eight.
+#check IsNearIntegralAt.Eight.pattern
+#check IsNearIntegralAt.Eight.Pattern.total
+#check IsNearIntegralAt.Eight.Pattern.integers
+#check IsNearIntegralAt.Eight.Pattern.average
+#check IsNearIntegralAt.Eight.Pattern.profile
+#check IsNearIntegralAt.Eight.Sizes.complete
+#check IsNearIntegralAt.Eight.dims_complete
+#check IsNearIntegralAt.Eight.equal_cases
+#check IsNearIntegralAt.Eight.rows_complete
+#check IsNearIntegralAt.Eight.profiles_complete
+#check IsNearIntegralAt.Eight.survives
+#check IsNearIntegralAt.Eight.enumeration
+#check IsNearIntegralAt.Eight.Sorted.possibilities_mem
+#check IsNearIntegralAt.Eight.Data.trace
+#check IsNearIntegralAt.Eight.Data.table
+#check IsNearIntegralAt.Eight.Data.candidate
+#check IsNearIntegralAt.Eight.count
+#check IsNearIntegralAt.Eight.fixed
+#check IsNearIntegralAt.Eight.equal_dimensions
+#check IsNearIntegralAt.Eight.distinct
+#check IsNearIntegralAt.Eight.ordered
+#check IsNearIntegralAt.commutative_of_rank_le_eight

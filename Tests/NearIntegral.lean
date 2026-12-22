@@ -13,6 +13,7 @@ import CatLib.FusionCategory.NearIntegral.RankSeven
 import CatLib.FusionCategory.NearIntegral.RepeatedProfile
 import CatLib.FusionCategory.NearIntegral.ThreeCycle
 import CatLib.FusionCategory.NearIntegral.ExceptionalPair
+import CatLib.FusionCategory.NearIntegral.RankEight
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -247,3 +248,27 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.annihilated_mass
 #print axioms IsNearIntegralAt.exceptional_character
 #print axioms IsNearIntegralAt.exceptional_pair
+
+-- Proposition 4.4 through rank eight.
+#print axioms IsNearIntegralAt.Eight.pattern
+#print axioms IsNearIntegralAt.Eight.Pattern.total
+#print axioms IsNearIntegralAt.Eight.Pattern.integers
+#print axioms IsNearIntegralAt.Eight.Pattern.average
+#print axioms IsNearIntegralAt.Eight.Pattern.profile
+#print axioms IsNearIntegralAt.Eight.Sizes.complete
+#print axioms IsNearIntegralAt.Eight.dims_complete
+#print axioms IsNearIntegralAt.Eight.equal_cases
+#print axioms IsNearIntegralAt.Eight.rows_complete
+#print axioms IsNearIntegralAt.Eight.profiles_complete
+#print axioms IsNearIntegralAt.Eight.survives
+#print axioms IsNearIntegralAt.Eight.enumeration
+#print axioms IsNearIntegralAt.Eight.Sorted.possibilities_mem
+#print axioms IsNearIntegralAt.Eight.Data.trace
+#print axioms IsNearIntegralAt.Eight.Data.table
+#print axioms IsNearIntegralAt.Eight.Data.candidate
+#print axioms IsNearIntegralAt.Eight.count
+#print axioms IsNearIntegralAt.Eight.fixed
+#print axioms IsNearIntegralAt.Eight.equal_dimensions
+#print axioms IsNearIntegralAt.Eight.distinct
+#print axioms IsNearIntegralAt.Eight.ordered
+#print axioms IsNearIntegralAt.commutative_of_rank_le_eight

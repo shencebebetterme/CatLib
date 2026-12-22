@@ -75,6 +75,8 @@ structure ExceptionalPair where
   left : Line p a φ
   right : Line p b ψ
   ne : a ≠ b
+  first : φ (of ρ.rep) ≠ 0
+  second : ψ (of ρ.rep) ≠ 0
   agree : ∀ i : I, i ≠ ρ → φ (of i.rep) = (n i : ℂ) ∧ ψ (of i.rep) = (n i : ℂ)
   total : (N : ℂ) * (pivotalDimension ℂ p a.rep.1 + pivotalDimension ℂ p b.rep.1) = G
   exhaust : ∀ (j : L) (χ : K →+* ℂ), Line p j χ → j ≠ a → j ≠ b → χ (of ρ.rep) = 0
@@ -93,7 +95,7 @@ theorem exceptional_pair (hs : p.IsSpherical) (irr : ¬ IsWeaklyIntegralFusion (
   have ny := (_root_.map_ne_zero σ).mpr nx
   have f := h.exceptional_character φ (tx.trans_ne nx)
   have g := h.exceptional_character ψ (ty.trans_ne ny)
-  refine ⟨⟨a,b,φ,ψ,l,r,?_,fun i hi => ⟨f.1 i hi,g.1 i hi⟩,?_,?_⟩⟩
+  refine ⟨⟨a,b,φ,ψ,l,r,?_,tx.trans_ne nx,ty.trans_ne ny,fun i hi => ⟨f.1 i hi,g.1 i hi⟩,?_,?_⟩⟩
   · intro e
     subst b
     exact ne (ty.symm.trans ((DFunLike.congr_fun (r.unique l) _).trans tx))

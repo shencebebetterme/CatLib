@@ -87,6 +87,17 @@ Suppose multiplication by [F I(1)] acts on a nonzero commutator by the integer �
 
 The commutator with any of those three labels has λ = 6 by counting fixed points. Rank eight forces v = 2. Thus t = N/3 = 4 + d². The invertibles have multiplicity zero in the ordinary class and the final three multiplicities are equal. Consequently 3 divides t, impossible for every integer d. The exhaustiveness of the rank-seven census is a separate input to any deduction covering all rank-eight categories.
 
+### Proposition 4.4 through rank eight
+
+[RankEight](../../CatLib/FusionCategory/NearIntegral/RankEight.lean) proves commutativity through rank eight independently of the table census. Rank counts all simples, including ρ. The proof assumes irrational global FP dimension throughout.
+
+A [hypothetical repetition](../../CatLib/FusionCategory/NearIntegral/Eight/Pattern.lean) in rank eight gives vacuum multiplicities 1, 1, 2, 1, 1. After the exceptional pair, write t, b, c for the ordinary dimensions in the three projected summands, with b ≥ c. They divide N and satisfy 1 + 2t + b + c = N. [Bounding the three codegrees](../../CatLib/FusionCategory/NearIntegral/Eight/Sizes.lean) by 18, 9 and 24 gives a finite search.
+
+* For b = c, [dimension enumeration](../../CatLib/FusionCategory/NearIntegral/Eight/Dimensions.lean) leaves just 1,1,1,1,2,2,3. The four invertibles commute and fix the unique simple of dimension three on both sides. The commuting family thus misses at most two simples.
+* For b ≠ c, the two remaining character rows are integral. [Orthogonality](../../CatLib/FusionCategory/NearIntegral/Eight/Orthogonality.lean), the [fusion traces](../../CatLib/FusionCategory/NearIntegral/Eight/Data.lean) and the [central class of the projection](../../CatLib/FusionCategory/NearIntegral/Eight/Profile.lean) give a [single candidate](../../CatLib/FusionCategory/NearIntegral/Eight/Candidate.lean) with (N,t,b,c) = (36,12,9,2). Its ordinary dimensions are 1,1,1,2,2,3,4. A nonidentity invertible has predicted trace two, yet it [fixes](../../CatLib/FusionCategory/NearIntegral/Eight/Fixed.lean) the simples of dimensions three and four as well as ρ.
+
+Lean checks both the completeness of the searches and their outputs by kernel reduction.
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.
@@ -109,6 +120,6 @@ The commutator with any of those three labels has λ = 6 by counting fixed point
 
 ## Remaining scope
 
-**Proposition 4.4 remains open here for arbitrary nonpointed complements.** Lean covers rank at most seven and excludes the two known noncommutative integral complements at rank eight. In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. The separate argument above uses pointedness both to compute the induction multiplicity and to evaluate the character on the ordinary part of F I(1).
+**Proposition 4.4 remains open here for arbitrary nonpointed complements.** Any remaining counterexample has rank at least nine. In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. The separate argument above uses pointedness both to compute the induction multiplicity and to evaluate the character on the ordinary part of F I(1).
 
 The case tables of Section 5 are outside the selected targets.
