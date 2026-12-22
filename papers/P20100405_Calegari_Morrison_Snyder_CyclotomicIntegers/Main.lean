@@ -14,6 +14,7 @@ public import CatLib.FusionCategory.Dimension.SmallModels
 public import CatLib.TwoCategory.PrincipalGraph
 public import CatLib.Models.Haagerup.Category
 public import CatLib.FusionCategory.TwoSummandAlgebra.Separable
+public import CatLib.Models.Haagerup.Realization
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -241,3 +242,23 @@ open CatLib CatLib.CyclotomicMean
 #check TwoSummandAlgebra.algebra
 #check TwoSummandAlgebra.simple_regular
 #check TwoSummandAlgebra.separable
+
+-- Remark 1.0.2, the simple of dimension (1+√13)/2 in the dual Haagerup category.
+#check FusionCategory.simple_of_gram
+#check FusionCategory.simple_of_gram_with_unit
+#check DualModuleCategory.simple_of_free_gram
+#check DualModuleCategory.simple_bimodule_of_free_gram
+#check Haagerup.trivalent
+#check Haagerup.cap_ne
+#check Haagerup.scalar
+#check Haagerup.vector
+#check Haagerup.algebra
+#check Haagerup.separable
+#check Haagerup.regular_simple
+#check Haagerup.character
+#check Haagerup.fp
+#check Haagerup.component
+#check Haagerup.algebra_dimension
+#check Haagerup.free_pair
+#check Haagerup.free_table
+#check Haagerup.realized
