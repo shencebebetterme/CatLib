@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-17 21:05:07 +08:00
 -/
 import CatLib.FusionCategory.Dimension.DominantGlobalIndex
+import CatLib.FusionCategory.SmallGlobal.Six
 
 /-! # Global dimension divisibility without a pivotal structure -/
 
@@ -36,3 +37,12 @@ example (F : C ⥤ D) [F.Additive] [F.Linear ℂ] [F.Monoidal] (dom : IsDominant
 #print axioms globalLagrange
 #print axioms HaveEquivalentCenters.globalDimension
 #print axioms IsDominant.globalIndex_isIntegral
+
+-- Theorems 4.14 and 4.2. Spherical dimension six and seven.
+#print axioms Codegree.joint_degree_bound
+#print axioms SmallGlobal.bounds
+#print axioms SmallGlobal.quadratic
+#print axioms SmallGlobal.discriminant
+#print axioms SmallGlobal.quadratic_sum
+#print axioms SmallGlobal.six
+#print axioms SmallGlobal.seven

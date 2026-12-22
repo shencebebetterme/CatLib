@@ -6,12 +6,13 @@ Created: 2026-12-17 21:05:04 +08:00
 module
 
 public import CatLib.FusionCategory.Dimension.DominantGlobalIndex
+public import CatLib.FusionCategory.SmallGlobal.Six
 
 /-! # Pre-modular fusion categories of small global dimensions
 
 Zhiqiang Yu, [arXiv:2001.00785v2](https://arxiv.org/abs/2001.00785v2).
 This reader covers the general Lagrange theorem and its functorial
-consequence. See the [guide](README.md).
+consequence, and begins the small-dimension applications. See the [guide](README.md).
 -/
 
 open CatLib
@@ -30,3 +31,12 @@ open CatLib
 -- Corollary 3.3. Dualization and invariance under center equivalence.
 #check HaveEquivalentCenters.globalDimension
 #check IsDominant.globalIndex_isIntegral
+
+-- Theorems 4.14 and 4.2. Spherical dimension six and seven.
+#check Codegree.joint_degree_bound
+#check SmallGlobal.bounds
+#check SmallGlobal.quadratic
+#check SmallGlobal.discriminant
+#check SmallGlobal.quadratic_sum
+#check SmallGlobal.six
+#check SmallGlobal.seven
