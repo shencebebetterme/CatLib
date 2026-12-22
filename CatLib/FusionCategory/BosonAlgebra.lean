@@ -5,7 +5,7 @@ Created: 2026-12-14 23:18:10 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Symmetric.Separability
+public import CatLib.FusionCategory.TwoSummandAlgebra.Product
 public import CatLib.TensorCategory.QuantumTraceLaws
 public import CatLib.TensorCategory.Pivotal.Trace
 
@@ -33,62 +33,26 @@ local notation "j" => (biprod.inr : J ⟶ (A))
 local notation "r" => (biprod.fst : (A) ⟶ (U))
 local notation "s" => (biprod.snd : (A) ⟶ J)
 
-private theorem ext_map (F : C ⥤ C) [F.Additive] {Y : C} {f g : F.obj (A) ⟶ Y}
-    (h₀ : F.map i ≫ f = F.map i ≫ g) (h₁ : F.map j ≫ f = F.map j ≫ g) : f = g := by
-  have h := congrArg F.map (show r ≫ i + s ≫ j = 𝟙 (A) from biprod.total)
-  rw [F.map_add, F.map_comp, F.map_comp, F.map_id] at h
-  rw [← Category.id_comp f, ← Category.id_comp g, ← h, Preadditive.add_comp, Preadditive.add_comp,
-    Category.assoc, Category.assoc, Category.assoc, Category.assoc, h₀, h₁]
-
-private theorem ext_two (F : C ⥤ C) [F.Additive] {Y : C} {f g : F.obj ((A) ⊗ (A)) ⟶ Y}
-    (h₀₀ : F.map (i ⊗ₘ i) ≫ f = F.map (i ⊗ₘ i) ≫ g)
-    (h₀₁ : F.map (i ⊗ₘ j) ≫ f = F.map (i ⊗ₘ j) ≫ g)
-    (h₁₀ : F.map (j ⊗ₘ i) ≫ f = F.map (j ⊗ₘ i) ≫ g)
-    (h₁₁ : F.map (j ⊗ₘ j) ≫ f = F.map (j ⊗ₘ j) ≫ g) : f = g := by
-  apply ext_map (tensorRight (A) ⋙ F)
-  · apply ext_map (tensorLeft (U) ⋙ F)
-    · simpa only [tensorHom_def', F.map_comp, Category.assoc] using! h₀₀
-    · simpa only [tensorHom_def', F.map_comp, Category.assoc] using! h₀₁
-  · apply ext_map (tensorLeft J ⋙ F)
-    · simpa only [tensorHom_def', F.map_comp, Category.assoc] using! h₁₀
-    · simpa only [tensorHom_def', F.map_comp, Category.assoc] using! h₁₁
-
 /-- Multiplication is determined by the unitors and the chosen square of `J`. -/
-def product : (A) ⊗ (A) ⟶ (A) :=
-  ((r ⊗ₘ r) ≫ (λ_ (U)).hom ≫ i) + ((r ⊗ₘ s) ≫ (λ_ J).hom ≫ j) +
-  ((s ⊗ₘ r) ≫ (ρ_ J).hom ≫ j) + ((s ⊗ₘ s) ≫ e.hom ≫ i)
+def product : (A) ⊗ (A) ⟶ (A) := TwoSummandAlgebra.product (e.hom ≫ i)
 
-theorem product_00 : (i ⊗ₘ i) ≫ product e = (λ_ (U)).hom ≫ i := by
-  simp only [product, Preadditive.comp_add, tensorHom_comp_tensorHom_assoc]
-  simp [MonoidalCategory.tensorHom_def]
+theorem product_00 : (i ⊗ₘ i) ≫ product e = (λ_ (U)).hom ≫ i :=
+  TwoSummandAlgebra.product_00 _
 
-theorem product_01 : (i ⊗ₘ j) ≫ product e = (λ_ J).hom ≫ j := by
-  simp only [product, Preadditive.comp_add, tensorHom_comp_tensorHom_assoc]
-  simp [MonoidalCategory.tensorHom_def]
+theorem product_01 : (i ⊗ₘ j) ≫ product e = (λ_ J).hom ≫ j :=
+  TwoSummandAlgebra.product_01 _
 
-theorem product_10 : (j ⊗ₘ i) ≫ product e = (ρ_ J).hom ≫ j := by
-  simp only [product, Preadditive.comp_add, tensorHom_comp_tensorHom_assoc]
-  simp [MonoidalCategory.tensorHom_def]
+theorem product_10 : (j ⊗ₘ i) ≫ product e = (ρ_ J).hom ≫ j :=
+  TwoSummandAlgebra.product_10 _
 
-theorem product_11 : (j ⊗ₘ j) ≫ product e = e.hom ≫ i := by
-  simp only [product, Preadditive.comp_add, tensorHom_comp_tensorHom_assoc]
-  simp [MonoidalCategory.tensorHom_def]
+theorem product_11 : (j ⊗ₘ j) ≫ product e = e.hom ≫ i :=
+  TwoSummandAlgebra.product_11 _
 
-private theorem left_map (X : C) {Y Z : C} (f : Y ⟶ Z) :
-    (tensorLeft X).map f = X ◁ f := rfl
+theorem one_product : i ▷ (A) ≫ product e = (λ_ (A)).hom :=
+  TwoSummandAlgebra.one_product _
 
-private theorem right_map (X : C) {Y Z : C} (f : Y ⟶ Z) :
-    (tensorRight X).map f = f ▷ X := rfl
-
-theorem one_product : i ▷ (A) ≫ product e = (λ_ (A)).hom := by
-  apply ext_map (tensorLeft (U))
-  · simpa only [left_map, tensorHom_def', Category.assoc, leftUnitor_naturality] using! product_00 e
-  · simpa only [left_map, tensorHom_def', Category.assoc, leftUnitor_naturality] using! product_01 e
-
-theorem product_one : (A) ◁ i ≫ product e = (ρ_ (A)).hom := by
-  apply ext_map (tensorRight (U))
-  · simpa only [right_map, MonoidalCategory.tensorHom_def, Category.assoc, rightUnitor_naturality, unitors_equal] using! product_00 e
-  · simpa only [right_map, MonoidalCategory.tensorHom_def, Category.assoc, rightUnitor_naturality] using! product_10 e
+theorem product_one : (A) ◁ i ≫ product e = (ρ_ (A)).hom :=
+  TwoSummandAlgebra.product_one _
 
 variable [BraidedCategory C] (boson : (β_ J J).hom = 𝟙 _)
 include boson
@@ -100,18 +64,13 @@ theorem triple :
 
 theorem product_assoc :
     product e ▷ (A) ≫ product e = (α_ (A) (A) (A)).hom ≫ (A) ◁ product e ≫ product e := by
-  apply ext_map (tensorLeft ((A) ⊗ (A)))
-  all_goals apply ext_two (tensorRight _)
-  all_goals
-    simp only [right_map, left_map, ← MonoidalCategory.tensorHom_def_assoc]
-    rw [tensorHom_comp_whiskerRight_assoc, associator_naturality_assoc,
-      tensorHom_comp_whiskerLeft_assoc]
-    simp only [product_00, product_01, product_10, product_11,
-      ← whiskerRight_comp_tensorHom_assoc, ← whiskerLeft_comp_tensorHom_assoc]
-  all_goals first | simpa only [Category.assoc] using (triple e boson =≫ j) | monoidal
+  apply TwoSummandAlgebra.product_assoc
+  rw [← whiskerRight_comp_tensorHom_assoc,← whiskerLeft_comp_tensorHom_assoc,
+    TwoSummandAlgebra.product_01,TwoSummandAlgebra.product_10]
+  simpa only [Category.assoc] using (triple e boson =≫ j)
 
 theorem product_comm : (β_ (A) (A)).hom ≫ product e = product e := by
-  apply ext_two (𝟭 C)
+  apply TwoSummandAlgebra.ext_two (𝟭 C)
   all_goals
     simp only [CategoryTheory.Functor.id_map, braiding_naturality_assoc, product_00, product_01,
       product_10, product_11, boson, braiding_tensorUnit_left, braiding_tensorUnit_right]
@@ -196,7 +155,7 @@ omit boson [BraidedCategory C] in
 private theorem test_boson {X : C} (f : X ⟶ (A)) :
     (f ⊗ₘ j) ≫ product e ≫ r = (f ≫ s) ▷ J ≫ e.hom := by
   rw [← Category.assoc]
-  simp only [product, Preadditive.comp_add, tensorHom_comp_tensorHom_assoc]
+  simp only [product, TwoSummandAlgebra.product, Preadditive.comp_add, tensorHom_comp_tensorHom_assoc]
   simp [MonoidalCategory.tensorHom_def, Preadditive.add_comp]
 
 /-- Pairing against the two summands detects both projections. -/

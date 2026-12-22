@@ -13,6 +13,7 @@ import CatLib.FusionCategory.Dimension.SmallIndex
 import CatLib.FusionCategory.Dimension.SmallModels
 import CatLib.TwoCategory.PrincipalGraph
 import CatLib.Models.Haagerup.Category
+import CatLib.FusionCategory.TwoSummandAlgebra.Separable
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -233,3 +234,10 @@ open CatLib CatLib.CyclotomicMean
 #print axioms Haagerup.instRigidCategoryCategory
 #print axioms Haagerup.labels
 #print axioms Haagerup.table
+
+-- Constructing a separable algebra on the unit plus a simple.
+#print axioms TwoSummandAlgebra.product_assoc
+#print axioms TwoSummandAlgebra.assoc
+#print axioms TwoSummandAlgebra.algebra
+#print axioms TwoSummandAlgebra.simple_regular
+#print axioms TwoSummandAlgebra.separable
