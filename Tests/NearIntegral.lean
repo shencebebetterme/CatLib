@@ -14,6 +14,7 @@ import CatLib.FusionCategory.NearIntegral.RepeatedProfile
 import CatLib.FusionCategory.NearIntegral.ThreeCycle
 import CatLib.FusionCategory.NearIntegral.ExceptionalPair
 import CatLib.FusionCategory.NearIntegral.RankEight
+import CatLib.FusionCategory.NearIntegral.Translation.Full
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -272,3 +273,19 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Eight.distinct
 #print axioms IsNearIntegralAt.Eight.ordered
 #print axioms IsNearIntegralAt.commutative_of_rank_le_eight
+
+-- Translation on the exceptional sector in arbitrary rank.
+#print axioms FusionCenter.transfer_family
+#print axioms IsNearIntegralAt.fixed_projection
+#print axioms IsNearIntegralAt.fixed_mass
+#print axioms IsNearIntegralAt.fixed_vanishing
+#print axioms IsNearIntegralAt.intertwines_family
+#print axioms IsNearIntegralAt.wrapAt_whisker
+#print axioms IsNearIntegralAt.intertwines_transfer
+#print axioms IsNearIntegralAt.intertwiner_zero
+#print axioms IsNearIntegralAt.factors
+#print axioms IsNearIntegralAt.Compatible.mate
+#print axioms IsNearIntegralAt.translation_full
+#print axioms IsNearIntegralAt.Compatible.of_hom
+#print axioms IsNearIntegralAt.faithful_translation
+#print axioms IsNearIntegralAt.translation_iff

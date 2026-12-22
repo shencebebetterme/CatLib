@@ -28,7 +28,7 @@ section Ribbon
 variable {C : Type*} [Category* C] [MonoidalCategory C] [RightRigidCategory C]
 
 /-- Close the last label of a natural family, keeping the test object A. -/
-private def wrapAt (p : PivotalStructure C) (A X : C) {U : C}
+def wrapAt (p : PivotalStructure C) (A X : C) {U : C}
     (g : U ⊗ (A ⊗ X) ⟶ (A ⊗ X) ⊗ 𝟙_ C) : U ⊗ A ⟶ A ⊗ 𝟙_ C :=
   𝟙 (U ⊗ A) ⊗≫ (U ⊗ A) ◁ η_ X (Xᘁ) ⊗≫ g ▷ (Xᘁ : C) ⊗≫ A ◁ pivotalCap p X ⊗≫ 𝟙 (A ⊗ 𝟙_ C)
 
@@ -101,7 +101,7 @@ private theorem end_counit_eq (V : C) : (inductionAdjunction (C := C) k).2.couni
 
 /-- A central loop acts on each component of the induction end by closing
 the loop label in its universal natural family. -/
-private theorem transfer_family (p : PivotalStructure C) (A X : C) {U : C}
+theorem transfer_family (p : PivotalStructure C) (A X : C) {U : C}
     (i : U ⟶ inductionEnd (𝟙_ C)) :
     (inductionEndEquiv k U (𝟙_ C) (i ≫ (transferEnd k p X).f)).app A =
       wrapAt p A X ((inductionEndEquiv k U (𝟙_ C) i).app (A ⊗ X)) := by

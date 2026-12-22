@@ -16,6 +16,7 @@ public import CatLib.FusionCategory.NearIntegral.RepeatedProfile
 public import CatLib.FusionCategory.NearIntegral.ThreeCycle
 public import CatLib.FusionCategory.NearIntegral.ExceptionalPair
 public import CatLib.FusionCategory.NearIntegral.RankEight
+public import CatLib.FusionCategory.NearIntegral.Translation.Full
 
 /-! # Near-integral fusion
 
@@ -269,3 +270,19 @@ open CatLib
 #check IsNearIntegralAt.Eight.distinct
 #check IsNearIntegralAt.Eight.ordered
 #check IsNearIntegralAt.commutative_of_rank_le_eight
+
+-- Translation on the exceptional sector in arbitrary rank.
+#check FusionCenter.transfer_family
+#check IsNearIntegralAt.fixed_projection
+#check IsNearIntegralAt.fixed_mass
+#check IsNearIntegralAt.fixed_vanishing
+#check IsNearIntegralAt.intertwines_family
+#check IsNearIntegralAt.wrapAt_whisker
+#check IsNearIntegralAt.intertwines_transfer
+#check IsNearIntegralAt.intertwiner_zero
+#check IsNearIntegralAt.factors
+#check IsNearIntegralAt.Compatible.mate
+#check IsNearIntegralAt.translation_full
+#check IsNearIntegralAt.Compatible.of_hom
+#check IsNearIntegralAt.faithful_translation
+#check IsNearIntegralAt.translation_iff

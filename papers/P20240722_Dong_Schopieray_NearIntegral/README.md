@@ -73,6 +73,14 @@ For a repeated B choose one copy in I(1). The [projection onto ρ ⊗ 1 ⊗ ρ*]
 * yρ = n(B) and v(B)yᵢ ≤ dᵢ for i ≠ ρ. In particular no invertible simple occurs in Y.
 * t is a positive integer dividing N and κt = n(B)N. Thus n(B) is a multiple of κ/N. The ordinary part outside Y also has dimension t, by the dimension formula for B.
 
+### Full faithfulness on the exceptional sector
+
+[translation_iff](../../CatLib/FusionCategory/NearIntegral/Translation/Full.lean) applies to the irrational case in every rank. Take arbitrary objects X and Y of the ordinary subcategory. A map X ⊗ ρ → Y ⊗ ρ is of the form g ⊗ id for a unique g : X → Y exactly when it respects the right action. The test uses all maps ρ ⊗ i → ρ for ordinary simple i, with the associators inserted.
+
+1. [Average the ordinary transfers](../../CatLib/FusionCategory/NearIntegral/Translation/Projection.lean) with dimension weights and divide by N. On the exceptional summand of the induced unit this gives a projector of trace dim(ρ)²/N.
+2. [Split the projector](../../CatLib/FusionCategory/NearIntegral/Translation/Fixed.lean) and compare the two conjugates. Its image has ordinary dimension one and exactly κ/N copies of ρ.
+3. [Close a right module intertwiner](../../CatLib/FusionCategory/NearIntegral/Translation/Intertwiner.lean) X ⊗ ρ → ρ around i. This realizes its mate as a fixed vector. The unit already supplies the full ordinary dimension, so every nonunit ordinary simple gives zero. Semisimplicity and rigidity then give the statement for arbitrary X and Y.
+
 ### Proposition 4.4 through rank seven
 
 The [four-constituent argument](../../CatLib/FusionCategory/NearIntegral/FourConstituents.lean) treats a hypothetical repetition in rank seven. The vacuum multiplicities must be 1, 1, 2, 1. After the unit and its Galois partner, write b and c for the two exceptional multiplicities. Subtracting the first three contributions from the dimension of induction shows that c divides κ as well as b. The equation c + 2b + m = κ then gives κ ≤ 12m, hence N ≤ 12.
