@@ -17,6 +17,7 @@ import CatLib.FusionCategory.NearIntegral.RankEight
 import CatLib.FusionCategory.NearIntegral.Translation.Full
 import CatLib.FusionCategory.NearIntegral.Translation.Dual
 import CatLib.FusionCategory.NearIntegral.Squarefree
+import CatLib.FusionCategory.NearIntegral.TraceTest
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -339,3 +340,25 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Spectrum.ordinary_support
 #print axioms IsNearIntegralAt.central_lifts_of_squarefree
 #print axioms IsNearIntegralAt.commutative_of_squarefree
+
+-- Intermediate eigenvalues and a finite test in arbitrary rank.
+#print axioms FusionCenter.integral_moment
+#print axioms FusionCenter.traceFilter
+#print axioms FusionCenter.filtered_moment
+#print axioms IsNearIntegralAt.Spectrum.candidates
+#print axioms IsNearIntegralAt.Spectrum.candidate_of_trace
+#print axioms IsNearIntegralAt.Spectrum.intermediate
+#print axioms IsNearIntegralAt.Spectrum.Column.pair_term
+#print axioms IsNearIntegralAt.Spectrum.Column.outer_value
+#print axioms IsNearIntegralAt.Spectrum.Column.roots
+#print axioms IsNearIntegralAt.Spectrum.Column.ordinary_eval
+#print axioms IsNearIntegralAt.Spectrum.Column.reverse_eval
+#print axioms IsNearIntegralAt.Spectrum.Column.filter_zero
+#print axioms IsNearIntegralAt.Spectrum.Column.filtered_term
+#print axioms IsNearIntegralAt.Spectrum.Column.filtered_mass
+#print axioms IsNearIntegralAt.central_lifts_of_dvd
+#print axioms IsNearIntegralAt.commutative_of_central_lifts
+#print axioms IsNearIntegralAt.Spectrum.traceTest
+#print axioms IsNearIntegralAt.Spectrum.examples
+#print axioms IsNearIntegralAt.central_lifts_of_traceTest
+#print axioms IsNearIntegralAt.commutative_of_traceTest

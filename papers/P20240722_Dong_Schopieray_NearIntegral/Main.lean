@@ -19,6 +19,7 @@ public import CatLib.FusionCategory.NearIntegral.RankEight
 public import CatLib.FusionCategory.NearIntegral.Translation.Full
 public import CatLib.FusionCategory.NearIntegral.Translation.Dual
 public import CatLib.FusionCategory.NearIntegral.Squarefree
+public import CatLib.FusionCategory.NearIntegral.TraceTest
 
 /-! # Near-integral fusion
 
@@ -336,3 +337,25 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.ordinary_support
 #check IsNearIntegralAt.central_lifts_of_squarefree
 #check IsNearIntegralAt.commutative_of_squarefree
+
+-- Intermediate eigenvalues and a finite test in arbitrary rank.
+#check FusionCenter.integral_moment
+#check FusionCenter.traceFilter
+#check FusionCenter.filtered_moment
+#check IsNearIntegralAt.Spectrum.candidates
+#check IsNearIntegralAt.Spectrum.candidate_of_trace
+#check IsNearIntegralAt.Spectrum.intermediate
+#check IsNearIntegralAt.Spectrum.Column.pair_term
+#check IsNearIntegralAt.Spectrum.Column.outer_value
+#check IsNearIntegralAt.Spectrum.Column.roots
+#check IsNearIntegralAt.Spectrum.Column.ordinary_eval
+#check IsNearIntegralAt.Spectrum.Column.reverse_eval
+#check IsNearIntegralAt.Spectrum.Column.filter_zero
+#check IsNearIntegralAt.Spectrum.Column.filtered_term
+#check IsNearIntegralAt.Spectrum.Column.filtered_mass
+#check IsNearIntegralAt.central_lifts_of_dvd
+#check IsNearIntegralAt.commutative_of_central_lifts
+#check IsNearIntegralAt.Spectrum.traceTest
+#check IsNearIntegralAt.Spectrum.examples
+#check IsNearIntegralAt.central_lifts_of_traceTest
+#check IsNearIntegralAt.commutative_of_traceTest

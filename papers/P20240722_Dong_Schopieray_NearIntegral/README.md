@@ -117,6 +117,18 @@ Lean checks both the completeness of the searches and their outputs by kernel re
 3. Write P for the sum of squared dimensions over central simples with b = 0. The [Verlinde formula](../../CatLib/FusionCategory/NearIntegral/Spectrum/Moment.lean) for the multiplicity f of z* in z ⊗ z, after subtracting the orthogonality sum, has terms E³/d − Ed. The ±1 terms vanish. The two other sets are paired by the Galois permutation. [Summing](../../CatLib/FusionCategory/NearIntegral/Spectrum/Mass.lean) gives Nf = m²P.
 4. The [forgetful functor](../../CatLib/FusionCategory/NearIntegral/Spectrum/Lifts.lean) is fully faithful on these lifts. Indeed the only one meeting the induced unit is the unit, by uniqueness of the pivotal character line. Therefore P is the sum over a nonempty subset of the ordinary simples. Coprimality gives N ∣ P, forcing P = N. Every ordinary simple then commutes with every object by its half-braiding.
 
+### A finite test even when Δ has a square factor
+
+[TraceTest](../../CatLib/FusionCategory/NearIntegral/TraceTest.lean) is a second sufficient criterion in any rank. Set M = m²N. Form the finite set T of integers 0 < k < M for which M(M+4)k(k+4) is a square. Lean proves commutativity if N is coprime to m²∏_{k∈T}(M−k). The kernel checks the examples (N,m) = (16,1), (36,1) and (49,2).
+
+For each extra eigenvalue λ = E/d, [Candidates](../../CatLib/FusionCategory/NearIntegral/Spectrum/Candidates.lean) puts k = λ + λ⁻¹ − 2 in T. Indeed kQ = N(c−b)² and (k+4)Q = Δa². To eliminate the extra terms, multiply the cubic polynomial by
+
+```
+∏_{k∈T} (y² − (k+2)y + 1)(M+2−y).
+```
+
+Each factor takes the value M−k on both outer roots. The [integral moment](../../CatLib/FusionCategory/NearIntegral/Spectrum/Projection.lean) is a coefficient of a virtual object in the center, so [the filtered sum](../../CatLib/FusionCategory/NearIntegral/Spectrum/Filter.lean) proves N ∣ Pm²∏_{k∈T}(M−k) without arithmetic hypotheses. As before, N ∣ P suffices for all ordinary lifts to exist.
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.
@@ -139,6 +151,6 @@ Lean checks both the completeness of the searches and their outputs by kernel re
 
 ## Remaining scope
 
-**Proposition 4.4 remains open here for arbitrary nonpointed complements.** Any remaining counterexample has rank at least nine and either gcd(m,N) > 1 or a repeated prime factor of m²N + 4. In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. The earlier pointed argument uses pointedness both to compute the induction multiplicity and to evaluate the character on the ordinary part of F I(1).
+**Proposition 4.4 remains open here for arbitrary nonpointed complements.** Any remaining counterexample has rank at least nine and must fail both arithmetic criteria. In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. The earlier pointed argument uses pointedness both to compute the induction multiplicity and to evaluate the character on the ordinary part of F I(1).
 
 The case tables of Section 5 are outside the selected targets.

@@ -33,35 +33,27 @@ local notation "N" => (∑ i ∈ univ.erase ρ, n i ^ 2 : ℤ)
 open Spectrum
 include h
 
-theorem central_lifts_of_squarefree (irr : ¬ IsWeaklyIntegralFusion (C:=C) ℂ)
-    {m : ℤ} (km : (κ : ℤ) = m*N) (sf : Squarefree (m^2*N+4)) (co : IsCoprime N m)
+theorem central_lifts_of_dvd [Fintype (SimpleClass (Center C))]
+    (irr : ¬ IsWeaklyIntegralFusion (C:=C) ℂ)
+    (dv : N ∣ ∑ i : L, Column.weight ρ i)
     (i : I) (hi : i ≠ ρ) : ∃ Z : Center C, Nonempty (i.rep ≅ Z.1) := by
-  let := SimpleClass.fintype ℂ (Center C)
-  obtain ⟨p,hs⟩ := h.spherical_and_pseudoUnitary_conjugate.1
-  obtain ⟨z,⟨W⟩⟩ := exists_column h hs irr km
-  obtain ⟨f,e⟩ := W.mass h sf
   obtain ⟨T,t,sub,eq,lift⟩ := ordinary_support h irr
-  rw [eq] at e
+  rw [eq] at dv
   have pos (j : I) (hj : j ≠ ρ) : 0 < n j ^ 2 := by
     apply sq_pos_of_pos
     have q := fusionFPDim_rep_pos ℂ j
     rw [h.fusion_natural hj] at q
     dsimp only
     exact_mod_cast q
-  have d : N ∣ ∑ j ∈ T, n j ^ 2 :=
-    co.pow_right.dvd_of_dvd_mul_left (show N ∣ m^2 * ∑ j ∈ T, n j ^ 2 from ⟨f,e.symm⟩)
-  have lo := Int.le_of_dvd (sum_pos (fun j hj => pos j (mem_erase.mp (sub hj)).1) t) d
+  have lo := Int.le_of_dvd (sum_pos (fun j hj => pos j (mem_erase.mp (sub hj)).1) t) dv
   apply lift
   by_contra miss
   exact (sum_lt_sum_of_subset sub (i:=i) (mem_erase.mpr ⟨hi,mem_univ _⟩)
     miss (pos i hi) (fun _ _ _ => sq_nonneg _)).not_ge lo
 
-/-- Proposition 4.4 in any rank when κ = mN, m is coprime to N and
-the discriminant factor m²N+4 is squarefree. -/
-theorem commutative_of_squarefree (irr : ¬ IsWeaklyIntegralFusion (C:=C) ℂ)
-    {m : ℤ} (km : (κ : ℤ) = m*N) (sf : Squarefree (m^2*N+4)) (co : IsCoprime N m) :
+theorem commutative_of_central_lifts
+    (lift : ∀ i : I, i ≠ ρ → ∃ Z : Center C, Nonempty (i.rep ≅ Z.1)) :
     IsMulCommutative (GrothendieckRing C) := by
-  have lift := h.central_lifts_of_squarefree irr km sf co
   refine ⟨⟨fun a b => ?_⟩⟩
   have e (i : I) : LinearMap.mulLeft ℤ (of i.rep) = LinearMap.mulRight ℤ (of i.rep) := by
     apply (simpleBasis ℂ).ext
@@ -79,5 +71,23 @@ theorem commutative_of_squarefree (irr : ¬ IsWeaklyIntegralFusion (C:=C) ℂ)
     rw [simpleBasis_apply]
     exact (LinearMap.congr_fun (e i) b).symm
   exact (LinearMap.congr_fun f a).symm
+
+theorem central_lifts_of_squarefree (irr : ¬ IsWeaklyIntegralFusion (C:=C) ℂ)
+    {m : ℤ} (km : (κ : ℤ) = m*N) (sf : Squarefree (m^2*N+4)) (co : IsCoprime N m)
+    (i : I) (hi : i ≠ ρ) : ∃ Z : Center C, Nonempty (i.rep ≅ Z.1) := by
+  let := SimpleClass.fintype ℂ (Center C)
+  obtain ⟨p,hs⟩ := h.spherical_and_pseudoUnitary_conjugate.1
+  obtain ⟨z,⟨W⟩⟩ := exists_column h hs irr km
+  obtain ⟨f,e⟩ := W.mass h sf
+  refine h.central_lifts_of_dvd irr ?_ i hi
+  exact co.pow_right.dvd_of_dvd_mul_left
+    (show N ∣ m^2 * ∑ j : L, Column.weight ρ j from ⟨f,e.symm⟩)
+
+/-- Proposition 4.4 in any rank when κ = mN, m is coprime to N and
+the discriminant factor m²N+4 is squarefree. -/
+theorem commutative_of_squarefree (irr : ¬ IsWeaklyIntegralFusion (C:=C) ℂ)
+    {m : ℤ} (km : (κ : ℤ) = m*N) (sf : Squarefree (m^2*N+4)) (co : IsCoprime N m) :
+    IsMulCommutative (GrothendieckRing C) := by
+  exact h.commutative_of_central_lifts (h.central_lifts_of_squarefree irr km sf co)
 
 end CatLib.IsNearIntegralAt

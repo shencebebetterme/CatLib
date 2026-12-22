@@ -76,8 +76,9 @@ theorem pure (i j : L) (s : E i = D j ∨ E i = -D j) (hi : A i = 0) :
     rw [w,hi,neg_zero]
   · exact (W.independent (neg_inj.mp neg)).1.symm.trans hi
 
-private theorem pair_term (sf : Squarefree (m^2*N+4))
-    (i j : L) (s : E i = D j ∨ E i = -D j) :
+omit [Fintype (SimpleClass (Center C))] in
+theorem pair_term (i j : L) (s : E i = D j ∨ E i = -D j)
+    (test : 0 < A i → B i = 0 ∨ B j = 0 ∨ B i = B j) :
     E i ^ 3 / D i - E i * D i =
       (D z ^ 3 - D z) * (weight ρ i : ℂ) + ((D z)⁻¹ - D z) * (weight ρ j : ℂ) := by
   have nz := W.nz i
@@ -109,7 +110,7 @@ private theorem pair_term (sf : Squarefree (m^2*N+4))
     rw [ite_eq_left c,ueq,c]
     simp only [Int.cast_zero,zero_mul,mul_zero,add_zero,zero_add,Int.cast_pow]
     field_simp
-  have w : B i = B j := by rcases W.extreme h sf i a with he|he|he <;> omega
+  have w : B i = B j := by rcases test a with he|he|he <;> omega
   rw [ite_eq_right c,← w,← di]
   simp only [Int.cast_zero,mul_zero,add_zero]
   field_simp
@@ -131,13 +132,15 @@ theorem factor :
     _ = (N : ℂ) * (D z + 1)^2 * (D z + (D z)⁻¹ - 2) := by field_simp; ring
     _ = _ := by rw [e]; ring
 
-/-- The unweighted count of ordinary central lifts, weighted only by the
-squares of their dimensions, is controlled by one fusion coefficient. -/
+/-- A single fusion coefficient determines the sum of squared dimensions
+of the ordinary central lifts. -/
 theorem mass (sf : Squarefree (m^2*N+4)) : ∃ f : ℕ,
     N * (f : ℤ) = m^2 * ∑ i : L, weight ρ i := by
   obtain ⟨π,s⟩ := W.signed
   obtain ⟨f,e⟩ := W.moment
-  have w := fun i => W.pair_term h sf i (π i) (s i)
+  have w := fun i => W.pair_term h i (π i) (s i) (fun a => by
+    rw [← (W.pair_of_pos h i (π i) (s i) a).2]
+    exact W.extreme h sf i a)
   simp_rw [w] at e
   rw [sum_add_distrib,← mul_sum,← mul_sum,Equiv.sum_comp π (fun i => (weight ρ i : ℂ)),← add_mul] at e
   refine ⟨f,?_⟩
