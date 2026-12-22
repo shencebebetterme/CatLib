@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.SmallGlobal.Six
 public import CatLib.FusionCategory.SmallGlobal.Dihedral
 public import CatLib.FusionCategory.SmallGlobal.Rows
 public import CatLib.FusionCategory.SmallGlobal.ModularEight
+public import CatLib.FusionCategory.SmallGlobal.SuperEight
 
 /-! # Pre-modular fusion categories of small global dimensions
 
@@ -81,3 +82,9 @@ open CatLib
 #check SmallGlobal.eight_rules
 #check SmallGlobal.modular_eight
 #check FusionGrading.braidedIsing_of_four_nonpointed
+
+-- Lemma 4.4.
+#check SmallGlobal.spin_dual
+#check SmallGlobal.spin_subcategory
+#check SmallGlobal.spin_factor
+#check SmallGlobal.super_eight

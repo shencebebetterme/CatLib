@@ -8,6 +8,7 @@ import CatLib.FusionCategory.SmallGlobal.Six
 import CatLib.FusionCategory.SmallGlobal.Dihedral
 import CatLib.FusionCategory.SmallGlobal.Rows
 import CatLib.FusionCategory.SmallGlobal.ModularEight
+import CatLib.FusionCategory.SmallGlobal.SuperEight
 
 /-! # Global dimension divisibility without a pivotal structure -/
 
@@ -87,3 +88,9 @@ example (F : C ⥤ D) [F.Additive] [F.Linear ℂ] [F.Monoidal] (dom : IsDominant
 #print axioms SmallGlobal.eight_rules
 #print axioms SmallGlobal.modular_eight
 #print axioms FusionGrading.braidedIsing_of_four_nonpointed
+
+-- Lemma 4.4.
+#print axioms SmallGlobal.spin_dual
+#print axioms SmallGlobal.spin_subcategory
+#print axioms SmallGlobal.spin_factor
+#print axioms SmallGlobal.super_eight

@@ -41,6 +41,10 @@ This also checks the weakly integral case of Corollary 4.13 at ten.
 
 [A faithful binary grading](../../CatLib/FusionCategory/SmallGlobal/ModularEight.lean) supplies a proper fusion subcategory of dimension four. In the modular nonpointed case the category cannot be integral. Its integral subcategory has dimension at most four and is pointed. Each remaining simple has squared FP dimension two, so Natale’s theorem gives a braided Deligne product of a pointed modular category of dimension two and an Ising category.
 
+## Lemma 4.4
+
+In the super-modular case [the odd line splits off](../../CatLib/FusionCategory/SmallGlobal/SuperEight.lean) as a braided sVec factor. If the category is nonpointed, the free action of the fermion rules out an integral simple of dimension two or greater. There are exactly two noninvertible simples, exchanged by the fermion. Since the fermion changes the twist sign and duality preserves the twist, [each is self-dual](../../CatLib/FusionCategory/SmallGlobal/SpinDual.lean). Either one together with the neutral component of the universal grading gives a nondegenerate Ising subcategory. In both branches the complement of sVec is modular of FP dimension four, so the same dimension-four classification used in Corollary 4.7 applies.
+
 The cases at nine and ten are in progress.
 
 ## Check
