@@ -15,6 +15,7 @@ import CatLib.Models.WZW.Fields.TypeCLow
 import CatLib.Models.WZW.Fields.TypeDOdd
 import CatLib.Models.WZW.Fields.TypeDEven
 import CatLib.Models.WZW.Fields.TypeDGap
+import CatLib.Models.WZW.Fields.TypeDLevels
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -224,3 +225,20 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.TypeD.large_simple
 #print axioms WZW.TypeD.simple_field
 #print axioms WZW.TypeD.verlinde_ne_simple
+
+-- Type D at levels one and two, including equation (33).
+#print axioms WZW.odd_product
+#print axioms WZW.even_product
+#print axioms WZW.Bounds.summand
+#print axioms WZW.Bounds.fields
+#print axioms WZW.TypeD.toggle_phase
+#print axioms WZW.TypeD.spin_dimension
+#print axioms WZW.TypeD.half_spin
+#print axioms WZW.TypeD.half_spin_sq
+#print axioms WZW.TypeD.spin_one
+#print axioms WZW.TypeD.spin_two
+#print axioms WZW.TypeD.vector_one
+#print axioms WZW.TypeD.vector_two
+#print axioms WZW.TypeD.field_bound
+#print axioms WZW.TypeD.level_one
+#print axioms WZW.TypeD.level_two
