@@ -29,7 +29,8 @@ variable (k : Type u) [Field k] {G : Type u} [Group G] (H : Subgroup G)
 abbrev restrict : FDRep k G ⥤ FDRep k H := Action.res _ H.subtype
 
 /-- Restriction has the identity comparison maps on underlying spaces. -/
-@[instance_reducible] def restrictMonoidal : (restrict k H).Monoidal :=
+@[instance_reducible] def precomposeMonoidal {L : Type u} [Group L] (f : L →* G) :
+    (show FDRep k G ⥤ FDRep k L from Action.res _ f).Monoidal :=
   Functor.CoreMonoidal.toMonoidal {
     εIso := Iso.refl _
     μIso := fun _ _ => Iso.refl _
@@ -40,6 +41,17 @@ abbrev restrict : FDRep k G ⥤ FDRep k H := Action.res _ H.subtype
     associativity := by intros; simp; rfl
     left_unitality := by intros; simp; rfl
     right_unitality := by intros; simp; rfl }
+
+@[instance_reducible] def restrictMonoidal : (restrict k H).Monoidal :=
+  precomposeMonoidal k H.subtype
+
+/-- Transport representations along a group isomorphism. -/
+theorem equivalent_of_iso {L : Type u} [Group L] (f : L ≃* G) :
+    ∃ E : FDRep k G ≌ FDRep k L, E.functor.Linear k ∧ E.functor.Additive ∧
+      Nonempty E.functor.Monoidal := by
+  let E : FDRep k G ≌ FDRep k L := Action.resEquiv _ f
+  let : E.functor.Additive := ⟨by intros; rfl⟩
+  exact ⟨E,⟨by intros; rfl⟩,inferInstance,⟨precomposeMonoidal k f.toMonoidHom⟩⟩
 
 private def translations (V : FDRep k H) : Representation k G (G → V) where
   toFun g := {

@@ -5,6 +5,7 @@ Created: 2026-12-17 21:05:07 +08:00
 -/
 import CatLib.FusionCategory.Dimension.DominantGlobalIndex
 import CatLib.FusionCategory.SmallGlobal.Six
+import CatLib.FusionCategory.SmallGlobal.Dihedral
 
 /-! # Global dimension divisibility without a pivotal structure -/
 
@@ -46,3 +47,18 @@ example (F : C ⥤ D) [F.Additive] [F.Linear ℂ] [F.Monoidal] (dom : IsDominant
 #print axioms SmallGlobal.quadratic_sum
 #print axioms SmallGlobal.six
 #print axioms SmallGlobal.seven
+
+-- Proposition 4.1. The nonpointed family extends to dimension twice an odd prime.
+#print axioms SmallGlobal.integral_twice_prime
+#print axioms SmallGlobal.weak_eq
+#print axioms SmallGlobal.integral_six
+#print axioms SmallGlobal.nonunit_degree
+#print axioms SmallGlobal.two_units
+#print axioms SmallGlobal.proper_le_units
+#print axioms slight_or_center_tannakian
+#print axioms SmallGlobal.center_eq
+#print axioms SmallGlobal.symmetrizable
+#print axioms PrimeProduct.dihedral_of_twice_prime
+#print axioms FiniteGroupRepresentations.equivalent_of_iso
+#print axioms SmallGlobal.dihedral
+#print axioms SmallGlobal.premodular_six

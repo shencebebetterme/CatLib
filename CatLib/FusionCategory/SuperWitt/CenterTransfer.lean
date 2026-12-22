@@ -55,16 +55,14 @@ theorem SuperCenter.center_dimension [Fintype (SimpleClass C)] (s : SuperCenter 
   rw [eq,FusionImage.fpDim,SVec.globalFPDim]
 
 /-- A center of dimension two is either a transparent copy of sVec or
-a nontrivial Tannakian subcategory. -/
-theorem slight_or_tannakian_of_center_two [Fintype (SimpleClass C)]
+is itself Tannakian. -/
+theorem slight_or_center_tannakian [Fintype (SimpleClass C)]
     (dim : (centralizerClasses k (⊤ : ObjectProperty C)).fpDim = 2) :
-    IsSlightlyDegenerate k C ∨ HasNontrivialTannakianSubcategory k C := by
+    IsSlightlyDegenerate k C ∨ IsTannakian k (centralizerClasses k (⊤ : ObjectProperty C)).Category := by
   let Z := centralizerClasses k (⊤ : ObjectProperty C)
   let := SymmetricFusionCategory.ofExisting k Z.Category
   rcases tannakian_or_sVec_of_two k (C := Z.Category) dim with tan | sup
-  · have large : 1 < Z.fpDim := dim.symm ▸ (by norm_num : (1 : ℝ) < 2)
-    exact Or.inr ⟨Z.Category,inferInstance,inferInstance,tan,large,
-      ⟨{ F := Z.property.ι, ff := Z.property.fullyFaithfulι }⟩⟩
+  · exact Or.inr tan
   · let G := sup.some.symm
     let F := G.equiv.functor ⋙ Z.property.ι
     have eq (W : C) : Z.property W ↔ ∀ V, Centralizes W V := by
@@ -80,6 +78,19 @@ theorem slight_or_tannakian_of_center_two [Fintype (SimpleClass C)]
     · intro h
       let X : Z.Category := ⟨W,h⟩
       exact ⟨G.equiv.inverse.obj X,⟨Z.property.ι.mapIso (G.equiv.counitIso.app X)⟩⟩
+
+/-- A center of dimension two is either a transparent copy of sVec or
+a nontrivial Tannakian subcategory. -/
+theorem slight_or_tannakian_of_center_two [Fintype (SimpleClass C)]
+    (dim : (centralizerClasses k (⊤ : ObjectProperty C)).fpDim = 2) :
+    IsSlightlyDegenerate k C ∨ HasNontrivialTannakianSubcategory k C := by
+  let Z := centralizerClasses k (⊤ : ObjectProperty C)
+  let := SymmetricFusionCategory.ofExisting k Z.Category
+  rcases slight_or_center_tannakian (k := k) (C := C) dim with s | tan
+  · exact Or.inl s
+  · have large : 1 < Z.fpDim := dim.symm ▸ (by norm_num : (1 : ℝ) < 2)
+    exact Or.inr ⟨Z.Category,inferInstance,inferInstance,tan,large,
+      ⟨{ F := Z.property.ι, ff := Z.property.fullyFaithfulι }⟩⟩
 
 theorem CommonBraidedForm.slight_or_tannakian [CharZero l] (r : CommonBraidedForm k l C D)
     (s : SuperCenter k C) : IsSlightlyDegenerate l D ∨ HasNontrivialTannakianSubcategory l D := by

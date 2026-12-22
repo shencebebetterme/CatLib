@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Dimension.DominantGlobalIndex
 public import CatLib.FusionCategory.SmallGlobal.Six
+public import CatLib.FusionCategory.SmallGlobal.Dihedral
 
 /-! # Pre-modular fusion categories of small global dimensions
 
@@ -40,3 +41,18 @@ open CatLib
 #check SmallGlobal.quadratic_sum
 #check SmallGlobal.six
 #check SmallGlobal.seven
+
+-- Proposition 4.1. The nonpointed family extends to dimension twice an odd prime.
+#check SmallGlobal.integral_twice_prime
+#check SmallGlobal.weak_eq
+#check SmallGlobal.integral_six
+#check SmallGlobal.nonunit_degree
+#check SmallGlobal.two_units
+#check SmallGlobal.proper_le_units
+#check slight_or_center_tannakian
+#check SmallGlobal.center_eq
+#check SmallGlobal.symmetrizable
+#check PrimeProduct.dihedral_of_twice_prime
+#check FiniteGroupRepresentations.equivalent_of_iso
+#check SmallGlobal.dihedral
+#check SmallGlobal.premodular_six
