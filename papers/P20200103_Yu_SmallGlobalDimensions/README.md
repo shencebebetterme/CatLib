@@ -75,7 +75,21 @@ The [model](../../CatLib/Models/OddBTwo/Model.lean) uses the root-lattice labels
 
 The fourth power argument also shows that this sector equals its own adjoint. Whenever it is embedded as the neutral component of a graded parent, it equals the parent’s adjoint subcategory by [Model.adjoint](../../CatLib/Models/OddBTwo/Adjoint.lean). The Lean comparison uses the alcove presentation. It does not construct the tilting-module quotient of the quantum group or prove the Weyl formulas for that quotient.
 
-The remaining cases at ten are in progress.
+## Lemmas 4.10 and 4.11, Theorem 4.12 and Corollary 4.13
+
+[Theorem 4.12](../../CatLib/FusionCategory/SmallGlobal/ModularTen.lean) holds even without nondegeneracy. There exists a proper nontrivial fusion subcategory of FP dimension two or $(5+\sqrt5)/2$. The proof of [Corollary 4.13](../../CatLib/FusionCategory/SmallGlobal/TenMixed.lean) gives the following alternatives.
+
+* The category is pointed.
+* It is linearly tensor equivalent to representations of the dihedral group of order ten. This implies the claimed agreement of fusion rules.
+* There are two successive braided Deligne decompositions by nondegenerate Fibonacci factors. The remaining factor is pointed of dimension two. The restrictions of the original pivot to the Fibonacci factors give the standard form and a conjugate in which $\sqrt5$ changes sign, in either order. This also accounts for the possible equivariantization in the paper, since every non-weakly-integral case splits. No separate classification of actions is needed.
+
+For a modular category only the first and third alternatives occur. In the third, the pointed factor is nondegenerate and the total FP dimension is $15+5\sqrt5$. For a [super-modular category](../../CatLib/FusionCategory/SmallGlobal/SuperTen.lean) the given super center identifies the last factor with sVec. The pointed case splits as sVec times a nondegenerate pointed category of dimension five.
+
+Here is how the proof avoids assuming a bound on twist order.
+
+1. The [conductor and character estimates](../../CatLib/FusionCategory/SmallGlobal/TenConductor.lean) leave degrees two and four for the spherical dimension field outside weak integrality. In degree four an involution at the last even cyclotomic layer gives two orthogonal differences of character rows. [Integral projections](../../CatLib/NumberTheory/EvenConductor.lean) and a trace bound force both differences to be supported on at most two labels. Both must also be perpendicular to the positive row, a [contradiction](../../CatLib/FusionCategory/SmallGlobal/TenField.lean).
+2. The quadratic discriminant divides twenty, forcing $\mathbb Q(\sqrt5)$. The [two moments](../../CatLib/FusionCategory/SmallGlobal/TenMoments.lean) of the spherical character give rank at least six. Counting all characters of the commutative fusion ring gives the [Perron weight bound](../../CatLib/FusionCategory/SmallGlobal/TenWeights.lean).
+3. A trace estimate forces a simple of FP dimension $\varphi=(1+\sqrt5)/2$. When the simple dimensions generate a larger field, the [Galois grading](../../CatLib/FusionCategory/SmallGlobal/GoldenGrading.lean) gives such a simple in its neutral component. For any such $X$, the nonunit summand of $X\otimes X^*$ generates a [Fibonacci factor](../../CatLib/FusionCategory/Fibonacci/GoldenFactor.lean). Repeat in its centralizer. The [rank bound excludes a trivial remainder](../../CatLib/FusionCategory/SmallGlobal/TenPair.lean), and multiplication of intrinsic dimensions forces the two spherical forms to be opposite.
 
 ## Check
 

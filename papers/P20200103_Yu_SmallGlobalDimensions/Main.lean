@@ -18,12 +18,13 @@ public import CatLib.FusionCategory.SmallGlobal.CubicPaths
 public import CatLib.FusionCategory.SmallGlobal.CubicSkein
 public import CatLib.FusionCategory.SmallGlobal.CubicOrbit
 public import CatLib.Models.OddBTwo.Uniqueness
+public import CatLib.FusionCategory.SmallGlobal.SuperTen
 
 /-! # Pre-modular fusion categories of small global dimensions
 
 Zhiqiang Yu, [arXiv:2001.00785v2](https://arxiv.org/abs/2001.00785v2).
 This reader covers the general Lagrange theorem and its functorial
-consequence, and begins the small-dimension applications. See the [guide](README.md).
+consequence, and the small-dimension applications through ten. See the [guide](README.md).
 -/
 
 open CatLib
@@ -219,3 +220,48 @@ open CatLib
 #check OddBTwo.yu
 #check OddBTwo.Model.normalized
 #check OddBTwo.Model.unique
+
+-- Lemmas 4.10 and 4.11, Theorem 4.12 and Corollary 4.13.
+#check Codegree.prime_dvd_dimension
+#check CyclotomicProjection.even_conductor
+#check SmallGlobal.anti_trace
+#check SmallGlobal.ten_conductor
+#check SmallGlobal.ten_degree
+#check SmallGlobal.ten_involution
+#check SmallGlobal.paired_places
+#check SmallGlobal.short_support
+#check SmallGlobal.places_orthogonal
+#check SmallGlobal.places_positive
+#check SmallGlobal.ten_field
+#check SmallGlobal.ten_radical
+#check SmallGlobal.golden_moments
+#check SmallGlobal.golden_rank
+#check SmallGlobal.ten_rank
+#check Codegree.braided_commute
+#check Codegree.braided_rows
+#check SmallGlobal.weight_low
+#check SmallGlobal.ten_weight
+#check SmallGlobal.golden_weight
+#check SmallGlobal.ten_mass
+#check SmallGlobal.trace_cost
+#check SmallGlobal.golden_entry
+#check dimension_index
+#check SmallGlobal.golden_of_trace
+#check golden_adjoint
+#check Fibonacci.golden_factor
+#check SmallGlobal.GoldenFactor.exact
+#check SmallGlobal.GoldenFactor.product
+#check SmallGlobal.GoldenFactor.card
+#check SmallGlobal.ten_first
+#check SmallGlobal.second_factor
+#check SmallGlobal.ten_pair
+#check SmallGlobal.MixedTen.decomposition
+#check SmallGlobal.MixedTen.modular
+#check SmallGlobal.MixedTen.perron
+#check SmallGlobal.ten_mixed
+#check SmallGlobal.premodular_ten
+#check SmallGlobal.pointed_prime_subcategory
+#check SmallGlobal.not_simple_ten
+#check SmallGlobal.modular_ten
+#check SmallGlobal.MixedTen.super
+#check SmallGlobal.super_ten

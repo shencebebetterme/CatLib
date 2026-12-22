@@ -8,6 +8,7 @@ module
 public import CatLib.FusionRing.FibonacciAction
 public import CatLib.FusionCategory.Finiteness.ModuleTables
 public import CatLib.FusionCategory.Dimension.Gap
+public import CatLib.FusionCategory.Dimension.FPCharacter
 public import CatLib.FusionCategory.Dimension.ComplementaryRetracts
 public import CatLib.TensorCategory.Module.DualExactAction
 
@@ -118,6 +119,68 @@ private theorem complement_nonzero {A X Y : C} (e : A ≅ X ⊞ Y) [Simple Y] :
   intro z
   apply id_nonzero Y
   simpa using congrArg (fun f => (biprod.inr ≫ e.inv) ≫ f) z
+
+open GrothendieckRing in
+/-- The adjoint square of any golden simple consists of the unit and a
+Fibonacci generator. No assumption on the group of invertibles is needed. -/
+theorem golden_adjoint (i : SimpleClass C) (dim : fusionFPDim k i.rep = φ) :
+    ∃ j : SimpleClass C, fusionFPDim k j.rep = φ ∧
+      GrothendieckRing.of (i.rep ⊗ (i.repᘁ : C)) = 1 + GrothendieckRing.of j.rep ∧
+      GrothendieckRing.of (j.rep ⊗ j.rep) = 1 + GrothendieckRing.of j.rep := by
+  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
+  let X := i.rep
+  let := simple_rightDual k X
+  let adj (A B : C) := tensorLeftHomLinearEquiv k A X (Xᘁ) B
+  have un : (adj (𝟙_ C) (Xᘁ : C)) (ρ_ _).hom ≠ 0 := by
+    rw [map_ne_zero_iff _ (adj _ _).injective]
+    exact fun z => id_nonzero (Xᘁ : C) (by simpa [z] using (ρ_ (Xᘁ : C)).inv_hom_id.symm)
+  obtain ⟨Y,⟨e⟩⟩ := split_simple_mono k un
+  have dx : fusionFPDim k X = φ := dim
+  have dd : fusionFPDim k (Xᘁ : C) = φ := (fusionFPDim_dual_rep k i).trans dim
+  have dy : fusionFPDim k Y = φ := by
+    have eq := biprod_dimension k e
+    rw [fusionFPDim_tensor,dx,dd,fusionFPDim_unit] at eq
+    nlinarith [Real.goldenRatio_sq]
+  let : Simple Y := simple_of_fusionFPDim_lt_two k
+    (dy.symm ▸ Real.goldenRatio_pos) (dy.symm ▸ Real.goldenRatio_lt_two)
+  let p := (adj Y (Xᘁ : C)).symm (biprod.inr ≫ e.inv)
+  have pn : p ≠ 0 := by
+    apply (map_ne_zero_iff _ (adj _ _).symm.injective).mpr
+    intro z
+    apply id_nonzero Y
+    simpa using congrArg (fun f => f ≫ e.hom ≫ biprod.snd) z
+  let := epi_of_nonzero_to_simple pn
+  let := FusionCategory.projective k (Xᘁ : C)
+  have xn : Projective.factorThru (𝟙 (Xᘁ : C)) p ≠ 0 := by
+    intro z
+    have h := Projective.factorThru_comp (𝟙 (Xᘁ : C)) p
+    rw [z,zero_comp] at h
+    exact id_nonzero _ h.symm
+  obtain ⟨Z,⟨r⟩⟩ := split_simple_mono k xn
+  have dz : fusionFPDim k Z = 1 := by
+    have eq := biprod_dimension k r
+    rw [fusionFPDim_tensor,dd,dy] at eq
+    nlinarith [Real.goldenRatio_sq]
+  let : Simple Z := simple_of_fusionFPDim_lt_two k (by rw [dz];norm_num) (by rw [dz];norm_num)
+  let : Simple (X ⊗ Z) := simple_of_fusionFPDim_lt_two k
+    (by rw [fusionFPDim_tensor,dx,dz, mul_one];exact Real.goldenRatio_pos)
+    (by rw [fusionFPDim_tensor,dx,dz,mul_one];exact Real.goldenRatio_lt_two)
+  let g := adj Y Z (r.hom ≫ biprod.snd)
+  have gn : g ≠ 0 := (map_ne_zero_iff _ (adj Y Z).injective).mpr (complement_nonzero k r)
+  let := isIso_of_hom_simple gn
+  have ex : of X * of (Xᘁ : C) = 1 + of Y := by
+    rw [← of_tensor,of_iso e,← of_unit (C := C)]
+    exact of_shortExact _ (ShortComplex.Splitting.ofHasBinaryBiproduct _ _).shortExact
+  have ey : of (Xᘁ : C) * of Y = of (Xᘁ : C) + of Z := by
+    rw [← of_tensor,of_iso r]
+    exact of_shortExact _ (ShortComplex.Splitting.ofHasBinaryBiproduct _ _).shortExact
+  have ez : of X * of Z = of Y := by rw [← of_tensor];exact of_iso (asIso g).symm
+  refine ⟨SimpleClass.of Y,(fusionFPDim_iso k (SimpleClass.repOfIso Y)).trans dy,?_,?_⟩
+  · rw [of_iso (SimpleClass.repOfIso Y),of_tensor];exact ex
+  rw [of_tensor,of_iso (SimpleClass.repOfIso Y)]
+  have h := congrArg (of X * ·) ey
+  rw [← mul_assoc,ex,mul_add,ex,ez,add_mul,one_mul] at h
+  exact add_left_cancel (h.trans (add_comm _ _))
 
 /-- A self-dual simple of dimension `φ` obeys the Fibonacci fusion rule
 when the tensor unit is the only invertible simple. -/

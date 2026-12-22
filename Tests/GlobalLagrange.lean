@@ -16,6 +16,7 @@ import CatLib.FusionCategory.SmallGlobal.CubicPaths
 import CatLib.FusionCategory.SmallGlobal.CubicSkein
 import CatLib.FusionCategory.SmallGlobal.CubicOrbit
 import CatLib.Models.OddBTwo.Uniqueness
+import CatLib.FusionCategory.SmallGlobal.SuperTen
 
 /-! # Global dimension divisibility without a pivotal structure -/
 
@@ -225,3 +226,48 @@ example (F : C ⥤ D) [F.Additive] [F.Linear ℂ] [F.Monoidal] (dom : IsDominant
 #print axioms OddBTwo.yu
 #print axioms OddBTwo.Model.normalized
 #print axioms OddBTwo.Model.unique
+
+-- Lemmas 4.10 and 4.11, Theorem 4.12 and Corollary 4.13.
+#print axioms Codegree.prime_dvd_dimension
+#print axioms CyclotomicProjection.even_conductor
+#print axioms SmallGlobal.anti_trace
+#print axioms SmallGlobal.ten_conductor
+#print axioms SmallGlobal.ten_degree
+#print axioms SmallGlobal.ten_involution
+#print axioms SmallGlobal.paired_places
+#print axioms SmallGlobal.short_support
+#print axioms SmallGlobal.places_orthogonal
+#print axioms SmallGlobal.places_positive
+#print axioms SmallGlobal.ten_field
+#print axioms SmallGlobal.ten_radical
+#print axioms SmallGlobal.golden_moments
+#print axioms SmallGlobal.golden_rank
+#print axioms SmallGlobal.ten_rank
+#print axioms Codegree.braided_commute
+#print axioms Codegree.braided_rows
+#print axioms SmallGlobal.weight_low
+#print axioms SmallGlobal.ten_weight
+#print axioms SmallGlobal.golden_weight
+#print axioms SmallGlobal.ten_mass
+#print axioms SmallGlobal.trace_cost
+#print axioms SmallGlobal.golden_entry
+#print axioms dimension_index
+#print axioms SmallGlobal.golden_of_trace
+#print axioms golden_adjoint
+#print axioms Fibonacci.golden_factor
+#print axioms SmallGlobal.GoldenFactor.exact
+#print axioms SmallGlobal.GoldenFactor.product
+#print axioms SmallGlobal.GoldenFactor.card
+#print axioms SmallGlobal.ten_first
+#print axioms SmallGlobal.second_factor
+#print axioms SmallGlobal.ten_pair
+#print axioms SmallGlobal.MixedTen.decomposition
+#print axioms SmallGlobal.MixedTen.modular
+#print axioms SmallGlobal.MixedTen.perron
+#print axioms SmallGlobal.ten_mixed
+#print axioms SmallGlobal.premodular_ten
+#print axioms SmallGlobal.pointed_prime_subcategory
+#print axioms SmallGlobal.not_simple_ten
+#print axioms SmallGlobal.modular_ten
+#print axioms SmallGlobal.MixedTen.super
+#print axioms SmallGlobal.super_ten
