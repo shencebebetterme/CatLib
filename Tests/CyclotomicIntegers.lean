@@ -19,6 +19,7 @@ import CatLib.Models.IzumiXu.Category
 import CatLib.FusionCategory.Dimension.SmallRealizations
 import CatLib.Models.WZW.ExceptionalThree.Phases
 import CatLib.Models.WZW.ExceptionalThree.Spectrum
+import CatLib.Models.WZW.ExceptionalThree.Algebra
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -338,3 +339,66 @@ open CatLib CatLib.CyclotomicMean
 #print axioms WZW.ExceptionalThree.spectrum_det
 #print axioms WZW.ExceptionalThree.sixth_phase
 #print axioms WZW.ExceptionalThree.single
+
+-- Appendix A.4, construction of A₁ from the three-strand representation.
+#print axioms Scott.inequality
+#print axioms Scott.periodic_basis
+#print axioms Scott.det
+#print axioms Scott.mem_fixed
+#print axioms Scott.count
+#print axioms Scott.involution
+#print axioms Scott.third
+#print axioms Scott.repeated
+#print axioms Scott.common
+#print axioms Scott.sixth
+#print axioms Scott.coord
+#print axioms Scott.entry_zero
+#print axioms Scott.simple_line
+#print axioms Scott.support_det
+#print axioms Scott.kill
+#print axioms ThreeStrands.turn_sq
+#print axioms ThreeStrands.turn_cube
+#print axioms ThreeStrands.half_sq
+#print axioms ThreeStrands.full
+#print axioms ThreeStrands.involution
+#print axioms ThreeStrands.third
+#print axioms TwoSummandAlgebra.scalar
+#print axioms TwoSummandAlgebra.vector
+#print axioms TwoSummandAlgebra.commutative
+#print axioms TwoSummandAlgebra.connectedEtale
+#print axioms WZW.ExceptionalThree.Braid.large
+#print axioms WZW.ExceptionalThree.Braid.reduced
+#print axioms WZW.ExceptionalThree.Braid.positive
+#print axioms WZW.ExceptionalThree.Braid.no_third
+#print axioms WZW.ExceptionalThree.Braid.trivial_image
+#print axioms WZW.ExceptionalThree.Braid.fixed
+#print axioms WZW.ExceptionalThree.outgoing
+#print axioms WZW.ExceptionalThree.channels
+#print axioms WZW.ExceptionalThree.Channels.orth
+#print axioms WZW.ExceptionalThree.Channels.total
+#print axioms WZW.ExceptionalThree.Channels.basis
+#print axioms WZW.ExceptionalThree.Channels.coord
+#print axioms WZW.ExceptionalThree.twist_scalar
+#print axioms WZW.ExceptionalThree.eigen_out
+#print axioms WZW.ExceptionalThree.eigen_in
+#print axioms WZW.ExceptionalThree.eigen_sq
+#print axioms WZW.ExceptionalThree.eigen_trace
+#print axioms WZW.ExceptionalThree.Channels.eigenvector
+#print axioms WZW.ExceptionalThree.rotate
+#print axioms WZW.ExceptionalThree.Channels.pairing
+#print axioms WZW.ExceptionalThree.Channels.bend_left
+#print axioms WZW.ExceptionalThree.Channels.bend_right
+#print axioms WZW.ExceptionalThree.Channels.vacuum
+#print axioms WZW.ExceptionalThree.Channels.last
+#print axioms WZW.ExceptionalThree.Channels.row
+#print axioms WZW.ExceptionalThree.Channels.column
+#print axioms WZW.ExceptionalThree.Channels.braid
+#print axioms WZW.ExceptionalThree.Channels.symmetric
+#print axioms WZW.ExceptionalThree.Channels.invariant
+#print axioms WZW.ExceptionalThree.Channels.trivalent
+#print axioms WZW.ExceptionalThree.Channels.scalar
+#print axioms WZW.ExceptionalThree.Channels.vector
+#print axioms WZW.ExceptionalThree.Channels.connected
+#print axioms WZW.ExceptionalThree.etale
+#print axioms WZW.ExceptionalThree.carrier
+#print axioms WZW.ExceptionalThree.algebra_dim

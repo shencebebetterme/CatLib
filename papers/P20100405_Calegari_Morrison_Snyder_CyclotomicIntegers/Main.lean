@@ -19,6 +19,7 @@ public import CatLib.Models.IzumiXu.Category
 public import CatLib.FusionCategory.Dimension.SmallRealizations
 public import CatLib.Models.WZW.ExceptionalThree.Phases
 public import CatLib.Models.WZW.ExceptionalThree.Spectrum
+public import CatLib.Models.WZW.ExceptionalThree.Algebra
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -338,3 +339,66 @@ open CatLib CatLib.CyclotomicMean
 #check WZW.ExceptionalThree.spectrum_det
 #check WZW.ExceptionalThree.sixth_phase
 #check WZW.ExceptionalThree.single
+
+-- Appendix A.4, construction of A₁ from the three-strand representation.
+#check Scott.inequality
+#check Scott.periodic_basis
+#check Scott.det
+#check Scott.mem_fixed
+#check Scott.count
+#check Scott.involution
+#check Scott.third
+#check Scott.repeated
+#check Scott.common
+#check Scott.sixth
+#check Scott.coord
+#check Scott.entry_zero
+#check Scott.simple_line
+#check Scott.support_det
+#check Scott.kill
+#check ThreeStrands.turn_sq
+#check ThreeStrands.turn_cube
+#check ThreeStrands.half_sq
+#check ThreeStrands.full
+#check ThreeStrands.involution
+#check ThreeStrands.third
+#check TwoSummandAlgebra.scalar
+#check TwoSummandAlgebra.vector
+#check TwoSummandAlgebra.commutative
+#check TwoSummandAlgebra.connectedEtale
+#check WZW.ExceptionalThree.Braid.large
+#check WZW.ExceptionalThree.Braid.reduced
+#check WZW.ExceptionalThree.Braid.positive
+#check WZW.ExceptionalThree.Braid.no_third
+#check WZW.ExceptionalThree.Braid.trivial_image
+#check WZW.ExceptionalThree.Braid.fixed
+#check WZW.ExceptionalThree.outgoing
+#check WZW.ExceptionalThree.channels
+#check WZW.ExceptionalThree.Channels.orth
+#check WZW.ExceptionalThree.Channels.total
+#check WZW.ExceptionalThree.Channels.basis
+#check WZW.ExceptionalThree.Channels.coord
+#check WZW.ExceptionalThree.twist_scalar
+#check WZW.ExceptionalThree.eigen_out
+#check WZW.ExceptionalThree.eigen_in
+#check WZW.ExceptionalThree.eigen_sq
+#check WZW.ExceptionalThree.eigen_trace
+#check WZW.ExceptionalThree.Channels.eigenvector
+#check WZW.ExceptionalThree.rotate
+#check WZW.ExceptionalThree.Channels.pairing
+#check WZW.ExceptionalThree.Channels.bend_left
+#check WZW.ExceptionalThree.Channels.bend_right
+#check WZW.ExceptionalThree.Channels.vacuum
+#check WZW.ExceptionalThree.Channels.last
+#check WZW.ExceptionalThree.Channels.row
+#check WZW.ExceptionalThree.Channels.column
+#check WZW.ExceptionalThree.Channels.braid
+#check WZW.ExceptionalThree.Channels.symmetric
+#check WZW.ExceptionalThree.Channels.invariant
+#check WZW.ExceptionalThree.Channels.trivalent
+#check WZW.ExceptionalThree.Channels.scalar
+#check WZW.ExceptionalThree.Channels.vector
+#check WZW.ExceptionalThree.Channels.connected
+#check WZW.ExceptionalThree.etale
+#check WZW.ExceptionalThree.carrier
+#check WZW.ExceptionalThree.algebra_dim
