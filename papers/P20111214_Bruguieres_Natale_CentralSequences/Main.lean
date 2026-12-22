@@ -9,6 +9,8 @@ public import CatLib.TensorCategory.ExactSequence.Centrality.Prime
 public import CatLib.TensorCategory.ExactSequence.Centrality.Scheme.Multiplication
 public import CatLib.TensorCategory.ExactSequence.Centrality.Scheme.Coproduct
 public import CatLib.TensorCategory.SchemeAction.Criterion
+public import CatLib.TensorCategory.SchemeAction.Modules.Action
+public import CatLib.TensorCategory.SchemeAction.Modules.Algebras
 
 /-! # Central Exact Sequences of Tensor Categories, Equivariantization and Applications
 
@@ -112,3 +114,28 @@ open CatLib
 #check SchemeAction.central_perfect
 #check TensorExactSequence.regularFunctions
 #check TensorExactSequence.regular_trace
+
+-- The action on all finite modules in covector coordinates.
+#check SchemeAction.Points
+#check SchemeAction.points
+#check SchemeAction.Points.map
+#check SchemeAction.Family.act
+#check SchemeAction.Family.ev
+#check SchemeAction.Family.map
+#check SchemeAction.Family.together
+#check SchemeAction.Family.unitor
+#check SchemeAction.Family.distributor
+#check SchemeAction.Family.left_triangle
+#check SchemeAction.Family.right_triangle
+#check SchemeAction.Family.pentagon
+#check SchemeAction.Family.action
+
+-- Equivariant structures and their morphisms in §3.2.
+#check SchemeAction.Family.regularIso
+#check SchemeAction.Family.Equivariant
+#check SchemeAction.Family.equivariant
+#check SchemeAction.Family.Equivariant.formula
+#check SchemeAction.Family.Equivariant.algebra
+#check SchemeAction.Family.equivariant_algebra
+#check SchemeAction.Family.algebra_equivariant
+#check SchemeAction.Family.intertwines

@@ -22,6 +22,12 @@ For a normal tensor functor F from a finite tensor category C to D, write L and 
 * [Coinduction](../../CatLib/TensorCategory/SchemeAction/Coinduction.lean) uses fusion to prove that maps into T²X correspond to families of maps into TX with one free H-coordinate. The monad unit exhibits X as the fiber at the identity. [Diagonal](../../CatLib/TensorCategory/SchemeAction/Diagonal.lean) proves that T(X ⊗ Y) is the equalizer of the two H-actions on TX ⊗ TY.
 * [Construction](../../CatLib/TensorCategory/SchemeAction/Construction.lean) uses the actual induced Hopf algebra, and the linear monoidal comparison identifies the source over the target with algebras for T. [Transport](../../CatLib/TensorCategory/SchemeAction/Transport.lean) works with any monoidal equivalence over the target.
 
+### From regular coordinates to all finite parameters
+
+For a finite H-module of covectors V, [Points](../../CatLib/TensorCategory/SchemeAction/Modules/Points.lean) represents H-linear families from V into T(X) by a kernel. Maps of covector spaces act by precomposition. [ActionProduct](../../CatLib/TensorCategory/SchemeAction/Modules/ActionProduct.lean) uses Hopf cancellation and the composition property of the regular family to identify two successive actions with the action of the tensor product. [Action](../../CatLib/TensorCategory/SchemeAction/Modules/Action.lean) checks the pentagon, triangles and naturality, giving a monoidal left action of the opposite category of finite H-modules.
+
+[Equivariance](../../CatLib/TensorCategory/SchemeAction/Modules/Equivariance.lean) spells out the naturality, unit and product equations of §3.2. Every equivariant family is obtained by evaluating on a covector and then applying one map T(X) → X. [Algebras](../../CatLib/TensorCategory/SchemeAction/Modules/Algebras.lean) proves this map is a monad action, checks the two constructions are inverse and identifies the morphism equations on the same underlying maps.
+
 ## Equivariantization by a finite group
 
 [Theorem 3.5, finite group case](../../CatLib/TensorCategory/ExactSequence/Centrality/Equivariant.lean) assumes an algebraically closed field of characteristic zero and a normal dominant tensor functor. Source and target have the same morphism universe. Semisimplicity is unnecessary. The comparison uses linear strong monoidal equivalences from C and D to Eᴳ and E, with a monoidal isomorphism of the two composites. In the forward construction E consists of right modules over R(1).
@@ -34,4 +40,4 @@ For a normal tensor functor F from a finite tensor category C to D, write L and 
 
 [Theorem 6.1](../../CatLib/TensorCategory/ExactSequence/Centrality/Gap.lean) gives a cyclic action of order two without an integrality assumption. [Theorem 6.2](../../CatLib/TensorCategory/ExactSequence/Centrality/Prime.lean) gives a cyclic group of order p when the index p is prime and no smaller prime divides the integral global FP dimension. The second result uses a field in `Type` and categories in `Type 1` with small morphisms, as required by the transfer of simple dimension divisibility to characteristic zero. Both proofs use a gap in the dimensions of simple objects of the center. Every simple summand of the central algebra then maps to the unit in the relative center.
 
-The comparison between the regular-object presentation and the action on all finite H-modules in §3.2, the modularization diagram of Proposition 4.2, and the examples in §6.3 are outside this reader.
+The comparison with ordinary module coordinates, exactness and the module tensor constraints in §3.2, the modularization diagram of Proposition 4.2, and the examples in §6.3 are outside this reader.
