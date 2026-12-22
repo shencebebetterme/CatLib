@@ -25,6 +25,7 @@ import CatLib.Models.WZW.Fields.TypeFFour
 import CatLib.Models.WZW.Fields.TypeE8Five
 import CatLib.Models.WZW.Fields.TypeE7One
 import CatLib.Models.WZW.Fields.GlobalTable
+import CatLib.Models.WZW.Fields.PrimePower
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -419,3 +420,15 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.GlobalEntry.small_eq
 #print axioms WZW.global_table
 #print axioms WZW.small_table
+
+-- Proposition 5.7. Cyclic quotients and the prime-power exclusion.
+#print axioms WZW.exponent_le
+#print axioms WZW.real_abelian
+#print axioms WZW.real_card
+#print axioms WZW.real_prime_cyclic
+#print axioms WZW.real_mono
+#print axioms WZW.real_exponent_divisor
+#print axioms WZW.exponent_arithmetic
+#print axioms WZW.real_exponent_ne
+#print axioms WZW.GlobalEntry.exponent_ne
+#print axioms WZW.exponent_ne

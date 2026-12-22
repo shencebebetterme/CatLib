@@ -79,3 +79,7 @@ For entries Qₘ the input m is the order of the root of unity, which need not b
 | 9 | 19, 27, 38, 54 |  |
 
 The [exceptional degrees](../../CatLib/Models/WZW/Fields/ExceptionalDegree.lean) include the cubic at F₄ level four and the sextic at E₈ level five. The cutoff 54 in [§4.3](https://arxiv.org/pdf/1912.12260v1#page=22) misses 60, which does occur in [Figure 2](https://arxiv.org/pdf/1912.12260v1#page=4). Read the table using the actual order from `globalEntry`. For instance Cₙ at level 6 − n and k ≥ 2 has order 14, giving degree three. G₂ level four belongs in the √6 row, E₇ level two in the Q₅ row and E₈ level two in the rational row.
+
+## The prime-power obstruction
+
+[Proposition 5.7](https://arxiv.org/pdf/1912.12260v1#page=26) holds under the stated arithmetic condition. For any odd prime q dividing m, [restriction to Q_q](../../CatLib/Models/WZW/Fields/RealExponent.lean) gives a cyclic quotient of order (q − 1)/2. If the exponent were pᵇ, every such q greater than three would have the forbidden form 2pᵃ + 1 with 1 ≤ a ≤ b. This leaves only the prime factors two and three in m, contradicting p ≥ 7 and p ∣ φ(m). The [uniform theorem](../../CatLib/Models/WZW/Fields/PrimePower.lean) handles every other entry in the table separately by its degree bound of six.
