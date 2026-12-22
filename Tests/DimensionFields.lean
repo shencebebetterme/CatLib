@@ -20,6 +20,7 @@ import CatLib.Models.WZW.Fields.TypeBLevels
 import CatLib.Models.WZW.Fields.TypeE6Two
 import CatLib.Models.WZW.Fields.TypeE6Three
 import CatLib.Models.WZW.Fields.TypeE6One
+import CatLib.Models.WZW.Fields.TypeGOne
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -311,3 +312,28 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.TypeE6.probe_fix
 #print axioms WZW.TypeE6.verlinde
 #print axioms WZW.TypeE6.level_one_verlinde
+
+-- Type G₂, including equation (34) and the extra level-four exception to Figure 1 and Proposition 4.7.
+#print axioms WZW.affine_iff_phases
+#print axioms WZW.ScaledForm.phase_power
+#print axioms WZW.ScaledForm.orbit
+#print axioms WZW.ScaledForm.real
+#print axioms WZW.ScaledForm.gap
+#print axioms WZW.square_summand
+#print axioms WZW.TypeG.vector_sum
+#print axioms WZW.TypeG.generates
+#print axioms WZW.TypeG.real_upper
+#print axioms WZW.TypeG.preserves
+#print axioms WZW.TypeG.Preserves.rigid
+#print axioms WZW.TypeG.generic
+#print axioms WZW.TypeG.verlinde
+#print axioms WZW.TypeG.level_one_square
+#print axioms WZW.TypeG.level_three_square
+#print axioms WZW.TypeG.level_four_square
+#print axioms WZW.TypeG.level_four_qdim
+#print axioms WZW.TypeG.level_one
+#print axioms WZW.TypeG.level_three
+#print axioms WZW.TypeG.level_four
+#print axioms WZW.TypeG.level_four_gap
+#print axioms WZW.TypeG.counterexample
+#print axioms WZW.TypeG.level_one_verlinde
