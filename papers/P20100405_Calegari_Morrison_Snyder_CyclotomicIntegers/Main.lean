@@ -24,6 +24,7 @@ public import CatLib.Models.WZW.ExceptionalThree.Unique
 public import CatLib.Models.WZW.ExceptionalThree.IzumiXu
 public import CatLib.Models.WZW.ExceptionalThree.Witness
 public import CatLib.Models.WZW.ExceptionalThree.Grading
+public import CatLib.Models.WZW.ExceptionalThree.Extension
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -506,3 +507,19 @@ open CatLib CatLib.CyclotomicMean
 #check WZW.ExceptionalThree.witness_dim
 #check WZW.ExceptionalThree.witness_embedding
 #check WZW.ExceptionalThree.witness_grading
+
+-- Theorem A.5.1, all clauses for a common witness.
+#check realFusionMatrix_bound
+#check column_equality
+#check column_multiplicity_one
+#check FusionGrading.component_sum
+#check FusionGrading.small_column
+#check WZW.ExceptionalThree.xu_vector
+#check WZW.ExceptionalThree.neutral_vector
+#check WZW.ExceptionalThree.witness_fundamental
+#check WZW.ExceptionalThree.large
+#check WZW.ExceptionalThree.mass
+#check WZW.ExceptionalThree.odd_of_dimension
+#check WZW.ExceptionalThree.ratio
+#check WZW.ExceptionalThree.odd_simples
+#check WZW.ExceptionalThree.extension
