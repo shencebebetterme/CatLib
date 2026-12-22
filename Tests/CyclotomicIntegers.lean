@@ -23,6 +23,7 @@ import CatLib.Models.WZW.ExceptionalThree.Algebra
 import CatLib.Models.WZW.ExceptionalThree.Unique
 import CatLib.Models.WZW.ExceptionalThree.IzumiXu
 import CatLib.Models.WZW.ExceptionalThree.Witness
+import CatLib.Models.WZW.ExceptionalThree.Grading
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -486,3 +487,22 @@ open CatLib CatLib.CyclotomicMean
 #print axioms SlTwo.SU2.Four.witt
 #print axioms WZW.ExceptionalThree.cancellation
 #print axioms WZW.ExceptionalThree.witness
+
+-- Theorem A.5.1(ii).
+#print axioms TensorFunctor.central_ext
+#print axioms TensorFunctor.UnitCrossing.negative
+#print axioms TensorFunctor.UnitCrossing.lift
+#print axioms TensorFunctor.UnitCrossing.corestrict
+#print axioms TensorFunctor.UnitCrossing.comm
+#print axioms TensorFunctor.UnitCrossing.structure_eq
+#print axioms TensorFunctor.UnitCrossing.negativeStrong
+#print axioms TensorFunctor.UnitCrossing.etale
+#print axioms TensorFunctor.UnitCrossing.equivalence
+#print axioms TensorFunctor.UnitCrossing.image
+#print axioms TensorFunctor.UnitCrossing.embedding
+#print axioms ClosedSimpleClasses.index_two_grading
+#print axioms FusionImage.index_two_grading
+#print axioms WZW.ExceptionalThree.xu_dim
+#print axioms WZW.ExceptionalThree.witness_dim
+#print axioms WZW.ExceptionalThree.witness_embedding
+#print axioms WZW.ExceptionalThree.witness_grading

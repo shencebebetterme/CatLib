@@ -78,4 +78,6 @@ The [fifth realization](../../CatLib/Models/IzumiXu/Realization.lean) uses the p
 
 For [Theorem A.5.1(i)](../../CatLib/Models/WZW/ExceptionalThree/Witness.lean), [the regular algebra at level four](../../CatLib/Models/SlTwo/Four.lean) has local modules of dimension three and [the charge of level-one sl₃](../../CatLib/Models/WZW/ExceptionalThree/LevelFour.lean). Witt cancellation gives a fusion category V whose center is the product of G₂ at level three and sl₂ at level four. Positivity on the two factors implies pseudo-unitarity of V.
 
-The grading and the odd simples of V, the sharper computational estimates and the worked graph families remain open here.
+[Theorem A.5.1(ii)](../../CatLib/Models/WZW/ExceptionalThree/Grading.lean) holds for every V with the displayed center decomposition. The G₂ factor followed by the forgetful functor has a [tensor image reconstructed from its unit algebra](../../CatLib/FusionCategory/CentralImage/Image.lean). The [comparison of crossings](../../CatLib/FusionCategory/CentralImage/Criterion.lean) identifies the relative product from paper #25 with the negative one. Dimensions rule out a trivial algebra, so uniqueness identifies the image with IX. This fully faithful tensor embedding has index two, and [its essential image is the neutral component](../../CatLib/FusionCategory/Grading/IndexTwoEmbedding.lean) of a faithful ℤ/2 grading.
+
+The odd simples of V, the sharper computational estimates and the worked graph families remain open here.

@@ -23,6 +23,7 @@ public import CatLib.Models.WZW.ExceptionalThree.Algebra
 public import CatLib.Models.WZW.ExceptionalThree.Unique
 public import CatLib.Models.WZW.ExceptionalThree.IzumiXu
 public import CatLib.Models.WZW.ExceptionalThree.Witness
+public import CatLib.Models.WZW.ExceptionalThree.Grading
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -486,3 +487,22 @@ open CatLib CatLib.CyclotomicMean
 #check SlTwo.SU2.Four.witt
 #check WZW.ExceptionalThree.cancellation
 #check WZW.ExceptionalThree.witness
+
+-- Theorem A.5.1(ii).
+#check TensorFunctor.central_ext
+#check TensorFunctor.UnitCrossing.negative
+#check TensorFunctor.UnitCrossing.lift
+#check TensorFunctor.UnitCrossing.corestrict
+#check TensorFunctor.UnitCrossing.comm
+#check TensorFunctor.UnitCrossing.structure_eq
+#check TensorFunctor.UnitCrossing.negativeStrong
+#check TensorFunctor.UnitCrossing.etale
+#check TensorFunctor.UnitCrossing.equivalence
+#check TensorFunctor.UnitCrossing.image
+#check TensorFunctor.UnitCrossing.embedding
+#check ClosedSimpleClasses.index_two_grading
+#check FusionImage.index_two_grading
+#check WZW.ExceptionalThree.xu_dim
+#check WZW.ExceptionalThree.witness_dim
+#check WZW.ExceptionalThree.witness_embedding
+#check WZW.ExceptionalThree.witness_grading
