@@ -19,6 +19,7 @@ public import CatLib.FusionCategory.Pointed.CyclicOrbit.Complement
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.Odd
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.Dihedral
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePower
+public import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePairGroup
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -307,3 +308,24 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.Dihedral.index_two
 #check CatLib.Dihedral.outside
 #check CatLib.Dihedral.prime_power
+
+-- Nonabelian groups of order pq, Lemmas 10.1 and 10.2 and equation (44).
+#check CatLib.Dihedral.cyclic
+#check CatLib.PrimeProduct.exists_frame
+#check CatLib.PrimeProduct.Frame.generates
+#check CatLib.PrimeProduct.Frame.parts
+#check CatLib.PrimeProduct.Frame.faithful
+#check CatLib.PrimeProduct.Frame.maximal
+#check CatLib.PrimeProduct.Frame.inner
+#check CatLib.PrimeProduct.Frame.outerEquiv
+#check CatLib.PrimeProduct.Frame.outerCyclic
+#check CatLib.PrimeProduct.Frame.dual
+#check CatLib.PrimeProduct.Frame.realize
+#check CatLib.PrimeProduct.Frame.points
+#check CatLib.PrimeProduct.Frame.index_two
+#check CatLib.PrimeProduct.Frame.multiplier
+#check CatLib.PrimeProduct.Frame.outside
+#check CatLib.PrimeProduct.outer
+#check CatLib.PrimeProduct.orbit_size
+#check CatLib.PrimeProduct.involution
+#check CatLib.PrimeProduct.dihedral

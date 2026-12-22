@@ -17,6 +17,7 @@ import CatLib.FusionCategory.Pointed.CyclicOrbit.Complement
 import CatLib.FusionCategory.Pointed.CyclicOrbit.Odd
 import CatLib.FusionCategory.Pointed.CyclicOrbit.Dihedral
 import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePower
+import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePairGroup
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -302,3 +303,24 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.Dihedral.index_two
 #print axioms CatLib.Dihedral.outside
 #print axioms CatLib.Dihedral.prime_power
+
+-- Nonabelian groups of order pq, Lemmas 10.1 and 10.2 and equation (44).
+#print axioms CatLib.Dihedral.cyclic
+#print axioms CatLib.PrimeProduct.exists_frame
+#print axioms CatLib.PrimeProduct.Frame.generates
+#print axioms CatLib.PrimeProduct.Frame.parts
+#print axioms CatLib.PrimeProduct.Frame.faithful
+#print axioms CatLib.PrimeProduct.Frame.maximal
+#print axioms CatLib.PrimeProduct.Frame.inner
+#print axioms CatLib.PrimeProduct.Frame.outerEquiv
+#print axioms CatLib.PrimeProduct.Frame.outerCyclic
+#print axioms CatLib.PrimeProduct.Frame.dual
+#print axioms CatLib.PrimeProduct.Frame.realize
+#print axioms CatLib.PrimeProduct.Frame.points
+#print axioms CatLib.PrimeProduct.Frame.index_two
+#print axioms CatLib.PrimeProduct.Frame.multiplier
+#print axioms CatLib.PrimeProduct.Frame.outside
+#print axioms CatLib.PrimeProduct.outer
+#print axioms CatLib.PrimeProduct.orbit_size
+#print axioms CatLib.PrimeProduct.involution
+#print axioms CatLib.PrimeProduct.dihedral
