@@ -22,6 +22,7 @@ import CatLib.Models.WZW.Fields.TypeE6Three
 import CatLib.Models.WZW.Fields.TypeE6One
 import CatLib.Models.WZW.Fields.TypeGOne
 import CatLib.Models.WZW.Fields.TypeFFour
+import CatLib.Models.WZW.Fields.TypeE8Five
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -355,3 +356,26 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.TypeF.trace_eq
 #print axioms WZW.TypeF.cubic
 #print axioms WZW.TypeF.level_four
+
+-- Type E₈ at every positive level.
+#print axioms WZW.SignedHeight.stable
+#print axioms WZW.fixes_real_iff
+#print axioms WZW.fixes_signed
+#print axioms WZW.TypeE8.form
+#print axioms WZW.TypeE8.generates
+#print axioms WZW.TypeE8.global_eq
+#print axioms WZW.TypeE8.real_upper
+#print axioms WZW.TypeE8.level_one
+#print axioms WZW.TypeE8.eigenvalues
+#print axioms WZW.TypeE8.adjoint_two
+#print axioms WZW.TypeE8.level_two
+#print axioms WZW.TypeE8.freq_eq
+#print axioms WZW.TypeE8.preserves
+#print axioms WZW.TypeE8.Preserves.exponents
+#print axioms WZW.TypeE8.fields
+#print axioms WZW.TypeE8.three_matches
+#print axioms WZW.TypeE8.five_matches
+#print axioms WZW.TypeE8.level_three
+#print axioms WZW.TypeE8.level_five_sup
+#print axioms WZW.TypeE8.generator_field
+#print axioms WZW.TypeE8.level_five
