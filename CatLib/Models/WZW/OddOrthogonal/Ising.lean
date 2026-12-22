@@ -80,7 +80,7 @@ theorem infinite_roots {b : ℕ} (h : Odd b) :
   have H := hs.odd (u:=fun _ => b) (fun _ => h)
   apply (Set.infinite_range_of_injective H.injective).mono
   rintro y ⟨i,rfl⟩
-  exact ⟨b • x i,by rw [Set.mem_setOf_eq,smul_comm,hx],rfl⟩
+  exact ⟨b • x i,by rw [Set.mem_ofPred_eq,smul_comm,hx],rfl⟩
 
 theorem super_rank :
     ∃ y : ℕ → SuperWittGroup ℂ ⧸ pointedImage, (∀ i, addOrderOf (y i) = 2) ∧

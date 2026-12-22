@@ -11,6 +11,7 @@ import CatLib.Models.WZW.OddOrthogonal.Ising
 import CatLib.Modular.WZW.OddOrthogonal.Skein
 import CatLib.Models.WZW.OddOrthogonal.Double
 import CatLib.Models.WZW.OddOrthogonal.CentralCharge
+import CatLib.Models.WZW.OddOrthogonal.SuperRank
 
 /-! # Higher central charges and Witt groups
 
@@ -143,3 +144,21 @@ open CatLib
 #print axioms WZW.TypeB.isingRelation
 #print axioms WZW.TypeB.infinite_roots
 #print axioms WZW.TypeB.super_rank
+
+-- Theorem 7.3. Independent elements inside the s-simple order-two subgroup.
+#print axioms SuperWitt.SSimple
+#print axioms SuperWitt.simple_tensor
+#print axioms SuperWitt.SSimple.orthogonal
+#print axioms SuperWitt.piece_anisotropic
+#print axioms SuperWitt.decomposition
+#print axioms SuperWitt.piece_simple
+#print axioms SuperWitt.orderTwo
+#print axioms SuperWitt.reversal_sum
+#print axioms SuperWitt.self_reverse_class
+#print axioms SuperWitt.extension_anisotropic_of
+#print axioms SuperWitt.Stable.radical
+#print axioms SuperWitt.involution
+#print axioms SuperWitt.orderTwo_exponent
+#print axioms WZW.TypeB.separated_involutions
+#print axioms WZW.TypeB.independent_involutions
+#print axioms WZW.TypeB.infinite_rank
