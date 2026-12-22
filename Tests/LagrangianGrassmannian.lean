@@ -12,6 +12,7 @@ import CatLib.GroupTheory.Bitransitive
 import CatLib.FusionCategory.Pointed.Bitransitive.Stabilizer
 import CatLib.FusionCategory.Pointed.Bitransitive.TwoFactors
 import CatLib.FusionCategory.Pointed.Bitransitive.Reverse
+import CatLib.FusionCategory.Pointed.Bitransitive.Direction
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -192,3 +193,27 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.TwistedGradedVec.inversionLine
 #print axioms CatLib.TwistedGradedVec.axes
 #print axioms CatLib.TwistedGradedVec.TwoFactors.standard
+
+-- Equation (33), preimage formula and obstruction for the image.
+#print axioms CatLib.CentralTranslationComparison.project
+#print axioms CatLib.CentralTranslationComparison.separating
+#print axioms CatLib.CentralReturn.crossing
+#print axioms CatLib.MoritaModule.separating
+#print axioms CatLib.MoritaModule.right_stabilizer
+#print axioms CatLib.TwistedGradedVec.canonical_sum
+#print axioms CatLib.TwistedGradedVec.Axes.crossing
+#print axioms CatLib.TwistedGradedVec.Axes.push_plain
+#print axioms CatLib.TwistedGradedVec.Axes.act_plain
+#print axioms CatLib.TwistedGradedVec.SubgroupDatum.square_scaled_iff
+#print axioms CatLib.TwistedGradedVec.SubgroupDatum.square_scalar
+#print axioms CatLib.TwistedGradedVec.detect_line
+#print axioms CatLib.TwistedGradedVec.flux_returns
+#print axioms CatLib.TwistedGradedVec.SubgroupDatum.restricted_transport
+#print axioms CatLib.TwistedGradedVec.TwoFactors.equivalence
+#print axioms CatLib.TwistedGradedVec.TwoFactors.model
+#print axioms CatLib.TwistedGradedVec.TwoFactors.preimage
+#print axioms CatLib.TwistedGradedVec.TwoFactors.image_flux
+#print axioms CatLib.TwistedGradedVec.TwoFactors.image_bound
+#print axioms CatLib.TwistedGradedVec.TwoFactors.Klein.admissible
+#print axioms CatLib.TwistedGradedVec.TwoFactors.Klein.different
+#print axioms CatLib.TwistedGradedVec.TwoFactors.Klein.counterexample

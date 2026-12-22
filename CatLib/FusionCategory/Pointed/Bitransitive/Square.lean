@@ -69,32 +69,33 @@ private theorem nonzero_at {a : Γ} (ha : a ∈ P.H) (e : X ≅ D a)
   exact (fromLineEquiv (B) a).injective (show (e.inv ≫ g).hom.app ⟨a⟩
     (lineVector (k := k) a) = 0 from funext (fun _ => h))
 
-theorem square_iff {a b : Γ} (ha : a ∈ P.H) (hb : b ∈ P.H) (ab : a*b=b*a)
-    (e : X ≅ D a) (d : Y ≅ D b) (p : Interchange.Compatible X.obj Y.obj)
+theorem square_scaled_iff (w : kˣ) {a b : Γ} (ha : a ∈ P.H) (hb : b ∈ P.H) (ab : a*b=b*a)
+    (e : X ≅ D a) (d : Y ≅ D b)
     (f : X ⊙ₗ m ≅ m) (g : Y ⊙ₗ m ≅ m) :
-    let c : X ⊗ Y ≅ Y ⊗ X := ObjectProperty.isoMk _ (Interchange.swap p)
-    ((αₗ X Y (m)).inv ≫ c.hom ⊵ₗ m ≫ (αₗ Y X (m)).hom) ≫ Y ⊴ₗ f.hom ≫ g.hom =
-      X ⊴ₗ g.hom ≫ f.hom ↔ P.ψ ⟨a,ha⟩ ⟨b,hb⟩ = P.ψ ⟨b,hb⟩ ⟨a,ha⟩ := by
+    let c : X ⊗ Y ⟶ Y ⊗ X := ObjectProperty.homMk ((w : k) • Interchange.flip X.obj Y.obj)
+    ((αₗ X Y (m)).inv ≫ c ⊵ₗ m ≫ (αₗ Y X (m)).hom) ≫ Y ⊴ₗ f.hom ≫ g.hom =
+      X ⊴ₗ g.hom ≫ f.hom ↔ P.ψ ⟨a,ha⟩ ⟨b,hb⟩ = w * P.ψ ⟨b,hb⟩ ⟨a,ha⟩ := by
   intro c
   rw [RightModules.element_square]
   let u := RightModules.element P.alg X f.hom
   let v := RightModules.element P.alg Y g.hom
-  let s := c.hom ≫ (v ⊗ₘ u) ≫ μ[(B)]
+  let s := c ≫ (v ⊗ₘ u) ≫ μ[(B)]
   let t := (u ⊗ₘ v) ≫ μ[(B)]
   change s = t ↔ _
   let draw := multiplication P.H (Set.toFinite _) P.ψ
   have test (x : X.obj.obj ⟨a⟩) (y : Y.obj.obj ⟨b⟩) (i : PLift (a*b ∈ P.H)) :
       let z := pureTensor X.obj Y.obj rfl x y
       s.hom.app ⟨a*b⟩ z i = t.hom.app ⟨a*b⟩ z i ↔
-        (P.ψ ⟨b,hb⟩ ⟨a,ha⟩ : k) * v.hom.app ⟨b⟩ y ⟨hb⟩ * u.hom.app ⟨a⟩ x ⟨ha⟩ =
+        ((w * P.ψ ⟨b,hb⟩ ⟨a,ha⟩ : kˣ) : k) * v.hom.app ⟨b⟩ y ⟨hb⟩ * u.hom.app ⟨a⟩ x ⟨ha⟩ =
         (P.ψ ⟨a,ha⟩ ⟨b,hb⟩ : k) * u.hom.app ⟨a⟩ x ⟨ha⟩ * v.hom.app ⟨b⟩ y ⟨hb⟩ := by
     intro z
-    change draw.app ⟨a*b⟩ ((v.hom ⊗ₘ u.hom).app _ ((Interchange.flip _ _).app _ z)) i =
+    change draw.app ⟨a*b⟩ ((v.hom ⊗ₘ u.hom).app _ ((w : k) • (Interchange.flip X.obj Y.obj).app _ z)) i =
       draw.app ⟨a*b⟩ ((u.hom ⊗ₘ v.hom).app _ z) i ↔ _
     unfold z
-    rw [Interchange.flip_pure _ _ _ ab,tensorHom_pureTensor,tensorHom_pureTensor]
+    rw [map_smul,map_smul,Pi.smul_apply,smul_eq_mul,Units.val_mul, mul_assoc (w : k), mul_assoc (w : k),
+      Interchange.flip_pure _ _ _ ab,tensorHom_pureTensor,tensorHom_pureTensor]
     exact iff_of_eq (congrArg₂ Eq
-      (multiplication_apply P.H (Set.toFinite _) P.ψ hb ha ab.symm (v.hom.app _ y) (u.hom.app _ x) i)
+      (congrArg ((w : k) * ·) (multiplication_apply P.H (Set.toFinite _) P.ψ hb ha ab.symm (v.hom.app _ y) (u.hom.app _ x) i))
       (multiplication_apply P.H (Set.toFinite _) P.ψ ha hb rfl (u.hom.app _ x) (v.hom.app _ y) i))
   constructor
   · intro h
@@ -118,6 +119,14 @@ theorem square_iff {a b : Γ} (ha : a ∈ P.H) (hb : b ∈ P.H) (ab : a*b=b*a)
       simp
     rw [off_line e hi x]
     simp
+
+theorem square_iff {a b : Γ} (ha : a ∈ P.H) (hb : b ∈ P.H) (ab : a*b=b*a)
+    (e : X ≅ D a) (d : Y ≅ D b) (p : Interchange.Compatible X.obj Y.obj)
+    (f : X ⊙ₗ m ≅ m) (g : Y ⊙ₗ m ≅ m) :
+    let c : X ⊗ Y ≅ Y ⊗ X := ObjectProperty.isoMk _ (Interchange.swap p)
+    ((αₗ X Y (m)).inv ≫ c.hom ⊵ₗ m ≫ (αₗ Y X (m)).hom) ≫ Y ⊴ₗ f.hom ≫ g.hom =
+      X ⊴ₗ g.hom ≫ f.hom ↔ P.ψ ⟨a,ha⟩ ⟨b,hb⟩ = P.ψ ⟨b,hb⟩ ⟨a,ha⟩ := by
+  simpa only [Units.val_one,one_smul,one_mul] using! P.square_scaled_iff 1 ha hb ab e d f g
 
 end SubgroupDatum
 end CatLib.TwistedGradedVec

@@ -14,6 +14,7 @@ public import CatLib.GroupTheory.Bitransitive
 public import CatLib.FusionCategory.Pointed.Bitransitive.Stabilizer
 public import CatLib.FusionCategory.Pointed.Bitransitive.TwoFactors
 public import CatLib.FusionCategory.Pointed.Bitransitive.Reverse
+public import CatLib.FusionCategory.Pointed.Bitransitive.Direction
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -197,3 +198,27 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.TwistedGradedVec.inversionLine
 #check CatLib.TwistedGradedVec.axes
 #check CatLib.TwistedGradedVec.TwoFactors.standard
+
+-- Equation (33), preimage formula and obstruction for the image.
+#check CatLib.CentralTranslationComparison.project
+#check CatLib.CentralTranslationComparison.separating
+#check CatLib.CentralReturn.crossing
+#check CatLib.MoritaModule.separating
+#check CatLib.MoritaModule.right_stabilizer
+#check CatLib.TwistedGradedVec.canonical_sum
+#check CatLib.TwistedGradedVec.Axes.crossing
+#check CatLib.TwistedGradedVec.Axes.push_plain
+#check CatLib.TwistedGradedVec.Axes.act_plain
+#check CatLib.TwistedGradedVec.SubgroupDatum.square_scaled_iff
+#check CatLib.TwistedGradedVec.SubgroupDatum.square_scalar
+#check CatLib.TwistedGradedVec.detect_line
+#check CatLib.TwistedGradedVec.flux_returns
+#check CatLib.TwistedGradedVec.SubgroupDatum.restricted_transport
+#check CatLib.TwistedGradedVec.TwoFactors.equivalence
+#check CatLib.TwistedGradedVec.TwoFactors.model
+#check CatLib.TwistedGradedVec.TwoFactors.preimage
+#check CatLib.TwistedGradedVec.TwoFactors.image_flux
+#check CatLib.TwistedGradedVec.TwoFactors.image_bound
+#check CatLib.TwistedGradedVec.TwoFactors.Klein.admissible
+#check CatLib.TwistedGradedVec.TwoFactors.Klein.different
+#check CatLib.TwistedGradedVec.TwoFactors.Klein.counterexample

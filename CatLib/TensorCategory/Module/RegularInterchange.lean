@@ -45,10 +45,10 @@ theorem element_product (f : X ⟶ A.X) (g : Y ⟶ A.X) :
   simpa only [tensorHom_def',whiskerLeft_id,id_whiskerRight,Category.id_comp,Category.assoc] using!
     Bimodule.triple (B := A) f g (𝟙 A.X)
 
-theorem element_square (c : X ⊗ Y ≅ Y ⊗ X) (f : X ⊙ₗ m ⟶ m) (g : Y ⊙ₗ m ⟶ m) :
-    ((αₗ X Y (m)).inv ≫ c.hom ⊵ₗ m ≫ (αₗ Y X (m)).hom) ≫ Y ⊴ₗ f ≫ g =
+theorem element_square (c : X ⊗ Y ⟶ Y ⊗ X) (f : X ⊙ₗ m ⟶ m) (g : Y ⊙ₗ m ⟶ m) :
+    ((αₗ X Y (m)).inv ≫ c ⊵ₗ m ≫ (αₗ Y X (m)).hom) ≫ Y ⊴ₗ f ≫ g =
       X ⊴ₗ g ≫ f ↔
-    c.hom ≫ (element A Y g ⊗ₘ element A X f) ≫ μ[A.X] =
+    c ≫ (element A Y g ⊗ₘ element A X f) ≫ μ[A.X] =
       (element A X f ⊗ₘ element A Y g) ≫ μ[A.X] := by
   rw [← (element A (X ⊗ Y)).symm.injective.eq_iff,element_pre,element_product,element_product]
   simp only [Equiv.symm_apply_apply,Category.assoc,Iso.inv_comp_eq]
