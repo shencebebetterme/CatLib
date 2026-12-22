@@ -14,7 +14,9 @@ public import CatLib.GroupTheory.OuterCohomology
 noncomputable section
 namespace CatLib.ScalarCocycle
 universe u
-variable {G H A : Type u} [Group G] [CommGroup H] [CommGroup A] (f : H →* G)
+variable {G H A : Type u} [Group G] [CommGroup A]
+section
+variable [Group H] (f : H →* G)
 
 def along (j : scalarCocycles G A) : scalarCocycles H A :=
   ⟨fun a b => j.val (f a) (f b), by
@@ -31,7 +33,9 @@ theorem along_inner (g : G) (j : scalarCocycles G A) :
   simp only [Function.comp_apply,map_mul]
   exact h _ _
 
-variable [RootableBy A ℕ]
+end
+
+variable [CommGroup H] (f : H →* G) [RootableBy A ℕ]
 
 /-- A scalar dilation whose square is nontrivial on a prime-order
 line kills the restriction of every multiplier to the elementary abelian group. -/

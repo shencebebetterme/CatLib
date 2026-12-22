@@ -24,6 +24,7 @@ import CatLib.FusionCategory.Pointed.Classical.Singleton
 import CatLib.FusionCategory.Pointed.Classical.Quaternion
 import CatLib.GroupTheory.OrderEight.DihedralOuter
 import CatLib.FusionCategory.Pointed.Classical.Square
+import CatLib.FusionCategory.Pointed.Classical.FourLetters
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -427,3 +428,17 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.Dihedral.square_frame
 #print axioms CatLib.Dihedral.six_points
 #print axioms CatLib.Dihedral.square_symmetric
+
+-- Equations (35) and (36) on four letters.
+#print axioms CatLib.ScalarCocycle.Transfer.commutator
+#print axioms CatLib.FourLetters.Frame.unique
+#print axioms CatLib.FourLetters.Frame.complement
+#print axioms CatLib.FourLetters.symm_detects
+#print axioms CatLib.FourLetters.alt_detects
+#print axioms CatLib.FourLetters.symm_outer
+#print axioms CatLib.FourLetters.alt_outer
+#print axioms CatLib.FourLetters.Triangle.dihedral
+#print axioms CatLib.TwistedGradedVec.Grassmannian.triangle
+#print axioms CatLib.TwistedGradedVec.Grassmannian.three_points
+#print axioms CatLib.TwistedGradedVec.Grassmannian.symmetric_four
+#print axioms CatLib.TwistedGradedVec.Grassmannian.alternating_four

@@ -26,6 +26,7 @@ public import CatLib.FusionCategory.Pointed.Classical.Singleton
 public import CatLib.FusionCategory.Pointed.Classical.Quaternion
 public import CatLib.GroupTheory.OrderEight.DihedralOuter
 public import CatLib.FusionCategory.Pointed.Classical.Square
+public import CatLib.FusionCategory.Pointed.Classical.FourLetters
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -432,3 +433,17 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.Dihedral.square_frame
 #check CatLib.Dihedral.six_points
 #check CatLib.Dihedral.square_symmetric
+
+-- Equations (35) and (36) on four letters.
+#check CatLib.ScalarCocycle.Transfer.commutator
+#check CatLib.FourLetters.Frame.unique
+#check CatLib.FourLetters.Frame.complement
+#check CatLib.FourLetters.symm_detects
+#check CatLib.FourLetters.alt_detects
+#check CatLib.FourLetters.symm_outer
+#check CatLib.FourLetters.alt_outer
+#check CatLib.FourLetters.Triangle.dihedral
+#check CatLib.TwistedGradedVec.Grassmannian.triangle
+#check CatLib.TwistedGradedVec.Grassmannian.three_points
+#check CatLib.TwistedGradedVec.Grassmannian.symmetric_four
+#check CatLib.TwistedGradedVec.Grassmannian.alternating_four
