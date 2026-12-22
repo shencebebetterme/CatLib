@@ -74,4 +74,8 @@ The [fifth realization](../../CatLib/Models/IzumiXu/Realization.lean) uses the p
 
 [Proposition A.4.1](../../CatLib/Models/WZW/ExceptionalThree/IzumiXu.lean) now follows from induction. The [free module on the vector label](../../CatLib/Models/WZW/ExceptionalThree/Induction.lean) is simple of dimension δ = (3 + √21)/2. The local modules form a pointed subcategory of dimension three. Together these exhaust the global dimension 3 + δ². The remaining object X satisfies gX = Xg = X and X² = 𝟙 + g + g² + 3X. The theorem `comparison` matches all 64 multiplicities with the independent recoupling model.
 
-The further claims about the graded category and its center, the sharper computational estimates and the worked graph families remain open here.
+[Remark A.4.3](../../CatLib/Models/WZW/ExceptionalThree/Center.lean) uses the paper’s negative crossing to tensor right modules. The [trace of the self-braiding](../../CatLib/Models/WZW/ExceptionalThree/Charge.lean) evaluates the exceptional Gauss sum as (2 + δ)(1 + 2ω²), where ω = exp(2πi/3). Positive central charge [determines a modular category of dimension three](../../CatLib/FusionCategory/Witt/DimensionThree.lean) up to braided equivalence. This identifies the local modules with level-one E₆, whose reverse is level-one sl₃. The two products `centerE` and `centerA` exhibit both decompositions of the Drinfeld center.
+
+For [Theorem A.5.1(i)](../../CatLib/Models/WZW/ExceptionalThree/Witness.lean), [the regular algebra at level four](../../CatLib/Models/SlTwo/Four.lean) has local modules of dimension three and [the charge of level-one sl₃](../../CatLib/Models/WZW/ExceptionalThree/LevelFour.lean). Witt cancellation gives a fusion category V whose center is the product of G₂ at level three and sl₂ at level four. Positivity on the two factors implies pseudo-unitarity of V.
+
+The grading and the odd simples of V, the sharper computational estimates and the worked graph families remain open here.

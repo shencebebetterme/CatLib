@@ -22,6 +22,7 @@ public import CatLib.Models.WZW.ExceptionalThree.Spectrum
 public import CatLib.Models.WZW.ExceptionalThree.Algebra
 public import CatLib.Models.WZW.ExceptionalThree.Unique
 public import CatLib.Models.WZW.ExceptionalThree.IzumiXu
+public import CatLib.Models.WZW.ExceptionalThree.Witness
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -437,3 +438,51 @@ open CatLib CatLib.CyclotomicMean
 #check WZW.ExceptionalThree.ix_group
 #check WZW.ExceptionalThree.ix_table
 #check WZW.ExceptionalThree.comparison
+
+-- Remark A.4.3 and Theorem A.5.1(i).
+#check Witt.anisotropic_of_lt_four
+#check Witt.class_eq_of_prime_dimension
+#check Witt.equivalence_three
+#check Witt.Model.reverse_etale
+#check Witt.Model.reverseCondensation
+#check Witt.Model.negativeProduct
+#check WZW.ExceptionalThree.gauss
+#check WZW.ExceptionalThree.normalize
+#check WZW.ExceptionalThree.third_conj
+#check WZW.ExceptionalThree.charge
+#check WZW.ExceptionalThree.loc_positive
+#check WZW.ExceptionalThree.loc_charge
+#check WZW.ExceptionalThree.a_bij
+#check WZW.ExceptionalThree.e_bij
+#check WZW.ExceptionalThree.a_dim
+#check WZW.ExceptionalThree.e_dim
+#check WZW.ExceptionalThree.a_twist
+#check WZW.ExceptionalThree.e_twist
+#check WZW.ExceptionalThree.data
+#check WZW.ExceptionalThree.sl3_dim
+#check WZW.ExceptionalThree.exceptional_dim_one
+#check WZW.ExceptionalThree.sl3_charge
+#check WZW.ExceptionalThree.exceptional_charge
+#check WZW.ExceptionalThree.local_equiv
+#check WZW.ExceptionalThree.opposite_of_charge
+#check WZW.ExceptionalThree.opposite_levels
+#check WZW.ExceptionalThree.opposite
+#check WZW.ExceptionalThree.xuFusion
+#check WZW.ExceptionalThree.replaceLocal
+#check WZW.ExceptionalThree.centerE
+#check WZW.ExceptionalThree.centerA
+#check SlTwo.SU2.Four.dim
+#check SlTwo.SU2.Four.square
+#check SlTwo.SU2.Four.self
+#check SlTwo.SU2.Four.regular
+#check SlTwo.SU2.Four.etale
+#check SlTwo.SU2.Four.total
+#check SlTwo.SU2.Four.fundamental
+#check SlTwo.SU2.Four.middle
+#check SlTwo.SU2.Four.local_dim
+#check SlTwo.SU2.Four.gauss
+#check SlTwo.SU2.Four.charge
+#check SlTwo.SU2.Four.modularization
+#check SlTwo.SU2.Four.witt
+#check WZW.ExceptionalThree.cancellation
+#check WZW.ExceptionalThree.witness

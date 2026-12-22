@@ -22,6 +22,7 @@ import CatLib.Models.WZW.ExceptionalThree.Spectrum
 import CatLib.Models.WZW.ExceptionalThree.Algebra
 import CatLib.Models.WZW.ExceptionalThree.Unique
 import CatLib.Models.WZW.ExceptionalThree.IzumiXu
+import CatLib.Models.WZW.ExceptionalThree.Witness
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -437,3 +438,51 @@ open CatLib CatLib.CyclotomicMean
 #print axioms WZW.ExceptionalThree.ix_group
 #print axioms WZW.ExceptionalThree.ix_table
 #print axioms WZW.ExceptionalThree.comparison
+
+-- Remark A.4.3 and Theorem A.5.1(i).
+#print axioms Witt.anisotropic_of_lt_four
+#print axioms Witt.class_eq_of_prime_dimension
+#print axioms Witt.equivalence_three
+#print axioms Witt.Model.reverse_etale
+#print axioms Witt.Model.reverseCondensation
+#print axioms Witt.Model.negativeProduct
+#print axioms WZW.ExceptionalThree.gauss
+#print axioms WZW.ExceptionalThree.normalize
+#print axioms WZW.ExceptionalThree.third_conj
+#print axioms WZW.ExceptionalThree.charge
+#print axioms WZW.ExceptionalThree.loc_positive
+#print axioms WZW.ExceptionalThree.loc_charge
+#print axioms WZW.ExceptionalThree.a_bij
+#print axioms WZW.ExceptionalThree.e_bij
+#print axioms WZW.ExceptionalThree.a_dim
+#print axioms WZW.ExceptionalThree.e_dim
+#print axioms WZW.ExceptionalThree.a_twist
+#print axioms WZW.ExceptionalThree.e_twist
+#print axioms WZW.ExceptionalThree.data
+#print axioms WZW.ExceptionalThree.sl3_dim
+#print axioms WZW.ExceptionalThree.exceptional_dim_one
+#print axioms WZW.ExceptionalThree.sl3_charge
+#print axioms WZW.ExceptionalThree.exceptional_charge
+#print axioms WZW.ExceptionalThree.local_equiv
+#print axioms WZW.ExceptionalThree.opposite_of_charge
+#print axioms WZW.ExceptionalThree.opposite_levels
+#print axioms WZW.ExceptionalThree.opposite
+#print axioms WZW.ExceptionalThree.xuFusion
+#print axioms WZW.ExceptionalThree.replaceLocal
+#print axioms WZW.ExceptionalThree.centerE
+#print axioms WZW.ExceptionalThree.centerA
+#print axioms SlTwo.SU2.Four.dim
+#print axioms SlTwo.SU2.Four.square
+#print axioms SlTwo.SU2.Four.self
+#print axioms SlTwo.SU2.Four.regular
+#print axioms SlTwo.SU2.Four.etale
+#print axioms SlTwo.SU2.Four.total
+#print axioms SlTwo.SU2.Four.fundamental
+#print axioms SlTwo.SU2.Four.middle
+#print axioms SlTwo.SU2.Four.local_dim
+#print axioms SlTwo.SU2.Four.gauss
+#print axioms SlTwo.SU2.Four.charge
+#print axioms SlTwo.SU2.Four.modularization
+#print axioms SlTwo.SU2.Four.witt
+#print axioms WZW.ExceptionalThree.cancellation
+#print axioms WZW.ExceptionalThree.witness
