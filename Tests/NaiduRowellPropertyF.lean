@@ -26,6 +26,7 @@ open CatLib
 #print axioms groupTheoretical_of_adjoint_centralizer_le
 
 -- §3. Theorems 3.3 and 3.5 from the indicated link entries.
+#print axioms ClosedSimpleClasses.adjointSubcategory_le_of_half
 #print axioms ClosedSimpleClasses.adjoint_le_of_half
 #print axioms ClosedSimpleClasses.groupTheoretical_of_large_symmetric
 #print axioms FusionCenter.PositiveRibbon.centralizes_of_link
