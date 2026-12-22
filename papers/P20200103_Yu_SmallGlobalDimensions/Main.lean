@@ -16,6 +16,7 @@ public import CatLib.FusionCategory.SmallGlobal.CubicSigns
 public import CatLib.FusionCategory.SmallGlobal.CubicData
 public import CatLib.FusionCategory.SmallGlobal.CubicPaths
 public import CatLib.FusionCategory.SmallGlobal.CubicSkein
+public import CatLib.FusionCategory.SmallGlobal.CubicOrbit
 
 /-! # Pre-modular fusion categories of small global dimensions
 
@@ -179,3 +180,21 @@ open CatLib
 #check SmallGlobal.Cubic.Table.quad
 #check SmallGlobal.Cubic.Table.skein
 #check SmallGlobal.Cubic.Table.spans
+
+-- Theorem 4.8. Recognition from the tower and categorical uniqueness.
+#check SumGenerators.Generator.extendIso
+#check SumGenerators.Generator.equivalence
+#check TensorLink.Covers.tensorator
+#check TensorLink.Triple.braided
+#check TensorLink.Blocks.braided
+#check BraidTower.Place.graph
+#check BraidTower.Strands.Cross.double
+#check BraidTower.Strands.Cross.shift
+#check BraidTower.Strands.unit_four
+#check BraidTower.Strands.blocks
+#check BraidTower.recognition
+#check SmallGlobal.Cubic.conjugate_twist
+#check SmallGlobal.Cubic.Table.conjugate_exists
+#check SmallGlobal.Cubic.Table.equivalent
+#check SmallGlobal.Cubic.Table.orbit
+#check SmallGlobal.Cubic.single_orbit

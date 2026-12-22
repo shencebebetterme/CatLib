@@ -14,6 +14,7 @@ import CatLib.FusionCategory.SmallGlobal.CubicSigns
 import CatLib.FusionCategory.SmallGlobal.CubicData
 import CatLib.FusionCategory.SmallGlobal.CubicPaths
 import CatLib.FusionCategory.SmallGlobal.CubicSkein
+import CatLib.FusionCategory.SmallGlobal.CubicOrbit
 
 /-! # Global dimension divisibility without a pivotal structure -/
 
@@ -185,3 +186,21 @@ example (F : C ⥤ D) [F.Additive] [F.Linear ℂ] [F.Monoidal] (dom : IsDominant
 #print axioms SmallGlobal.Cubic.Table.quad
 #print axioms SmallGlobal.Cubic.Table.skein
 #print axioms SmallGlobal.Cubic.Table.spans
+
+-- Theorem 4.8. Recognition from the tower and categorical uniqueness.
+#print axioms SumGenerators.Generator.extendIso
+#print axioms SumGenerators.Generator.equivalence
+#print axioms TensorLink.Covers.tensorator
+#print axioms TensorLink.Triple.braided
+#print axioms TensorLink.Blocks.braided
+#print axioms BraidTower.Place.graph
+#print axioms BraidTower.Strands.Cross.double
+#print axioms BraidTower.Strands.Cross.shift
+#print axioms BraidTower.Strands.unit_four
+#print axioms BraidTower.Strands.blocks
+#print axioms BraidTower.recognition
+#print axioms SmallGlobal.Cubic.conjugate_twist
+#print axioms SmallGlobal.Cubic.Table.conjugate_exists
+#print axioms SmallGlobal.Cubic.Table.equivalent
+#print axioms SmallGlobal.Cubic.Table.orbit
+#print axioms SmallGlobal.Cubic.single_orbit
