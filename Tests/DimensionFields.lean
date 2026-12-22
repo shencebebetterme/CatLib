@@ -27,6 +27,7 @@ import CatLib.Models.WZW.Fields.TypeE7One
 import CatLib.Models.WZW.Fields.GlobalTable
 import CatLib.Models.WZW.Fields.PrimePower
 import CatLib.Models.WZW.Fields.TypeAAdjoint
+import CatLib.Models.WZW.Fields.TypeCAdjoint
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -450,3 +451,14 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.TypeA.corner
 #print axioms WZW.TypeA.adjoint
 #print axioms WZW.TypeA.label_trichotomy
+
+-- Lemma 4.2 and Proposition 4.3 in type C.
+#print axioms WZW.ShortOrbit.action
+#print axioms WZW.ShortOrbit.shift
+#print axioms WZW.ShortOrbit.diagonal
+#print axioms WZW.TypeC.pair_orbit
+#print axioms WZW.TypeC.short_diagonal
+#print axioms WZW.TypeC.vector_of_neighbor
+#print axioms WZW.TypeC.flip_mult
+#print axioms WZW.TypeC.adjoint
+#print axioms WZW.TypeC.label_trichotomy

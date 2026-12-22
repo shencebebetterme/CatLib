@@ -25,22 +25,22 @@ local notation "J" => Fin (n+1)
 local notation "L" => Weight (T) k
 
 theorem shift_exists (j : J) (a : L) :
-    ∃ b : L, affineLabel hn b = fun i => affineLabel hn a (i+j) :=
-  affine_exists hn _ (fun _ => affine_nonneg hn _ _)
-    ((Equiv.sum_comp (Equiv.addRight j) _).trans (affine_sum hn a))
+    ∃ b : L, affineLabel b = fun i => affineLabel a (i+j) :=
+  affine_exists (t := T) (fun _ => rfl) _ (fun _ => affine_nonneg _ _)
+    ((Equiv.sum_comp (Equiv.addRight j) _).trans (affine_sum a))
 
 def rotate (j : J) : Equiv.Perm (L) :=
   let f (u : J) (a : L) := (shift_exists hn u a).choose
   have h (u : J) : Function.LeftInverse (f (-u)) (f u) := by
     intro a
-    apply affine_inj hn
+    apply affine_inj
     dsimp only [f]
     rw [(shift_exists hn (-u) _).choose_spec,(shift_exists hn u a).choose_spec]
     simp
   ⟨f j,f (-j),h j,by simpa [Function.RightInverse] using h (-j)⟩
 
 theorem rotate_apply (j : J) (a : L) (i : J) :
-    affineLabel hn (rotate hn j a) i = affineLabel hn a (i+j) :=
+    affineLabel (rotate hn j a) i = affineLabel a (i+j) :=
   congrFun (shift_exists hn j a).choose_spec i
 
 theorem rotate_mult (j : J) (a b : L) :
@@ -53,7 +53,7 @@ theorem rotate_mult (j : J) (a b : L) :
     refine ⟨u+j,?_⟩
     ext i
     obtain ⟨y,rfl⟩ := (Equiv.addRight j).surjective i
-    change affineLabel hn b (y+j) = affineLabel hn a (y+j) + step (u+j) (y+j)
+    change affineLabel b (y+j) = affineLabel a (y+j) + step (u+j) (y+j)
     simpa only [Pi.add_apply,rotate_apply,step,add_right_comm u j (1:J),add_left_inj]
       using congrFun h y
   · rintro ⟨u,h⟩
@@ -64,19 +64,19 @@ theorem rotate_mult (j : J) (a b : L) :
       add_left_inj]
 
 include hk in
-theorem corner (a : L) (j : J) (h : ∀ i, i ≠ j → affineLabel hn a i = 0) : a.qdim = 1 := by
+theorem corner (a : L) (j : J) (h : ∀ i, i ≠ j → affineLabel a i = 0) : a.qdim = 1 := by
   have e : rotate hn j a = O := by
     apply Weight.degree_injective
     ext i
-    rw [← affine_succ hn,rotate_apply,h _ (by simp)]
+    rw [← affine_succ,rotate_apply,h _ (by simp)]
     simp [Weight.degree,Weight.vacuum]
   rw [← (generating hn hk).symmetry _ (rotate_mult hn hk j) a,e,Weight.qdim_vacuum]
 
-theorem move (a : L) (j : J) (h : affineLabel hn a j ≠ 0) :
-    ∃ b : L, affineLabel hn b = affineLabel hn a + step j := by
-  refine affine_exists hn _ ?_ (by simp [sum_add_distrib,affine_sum,sum_step])
+theorem move (a : L) (j : J) (h : affineLabel a j ≠ 0) :
+    ∃ b : L, affineLabel b = affineLabel a + step j := by
+  refine affine_exists (t := T) (fun _ => rfl) _ ?_ (by simp [sum_add_distrib,affine_sum,sum_step])
   intro i
-  have := affine_nonneg hn a i
+  have := affine_nonneg a i
   simp only [Pi.add_apply,step]
   split_ifs <;> subst_vars <;> omega
 
@@ -92,7 +92,7 @@ theorem step_inj : Function.Injective (step (n := n)) := by
 include hk in
 theorem branches (a : L) (h : a.qdim ≠ 1) :
     ∃ x y, x ≠ y ∧ mult (V) a x ≠ 0 ∧ mult (V) a y ≠ 0 := by
-  obtain ⟨j,_,p⟩ := exists_ne_zero_of_sum_ne_zero ((affine_sum hn a).trans_ne
+  obtain ⟨j,_,p⟩ := exists_ne_zero_of_sum_ne_zero ((affine_sum a).trans_ne
     (by exact_mod_cast (by omega : k ≠ 0)))
   have notCorner := mt (corner hn hk a j) h
   push Not at notCorner
