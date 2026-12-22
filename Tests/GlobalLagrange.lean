@@ -15,6 +15,7 @@ import CatLib.FusionCategory.SmallGlobal.CubicData
 import CatLib.FusionCategory.SmallGlobal.CubicPaths
 import CatLib.FusionCategory.SmallGlobal.CubicSkein
 import CatLib.FusionCategory.SmallGlobal.CubicOrbit
+import CatLib.Models.OddBTwo.Uniqueness
 
 /-! # Global dimension divisibility without a pivotal structure -/
 
@@ -204,3 +205,23 @@ example (F : C ⥤ D) [F.Additive] [F.Linear ℂ] [F.Monoidal] (dom : IsDominant
 #print axioms SmallGlobal.Cubic.Table.equivalent
 #print axioms SmallGlobal.Cubic.Table.orbit
 #print axioms SmallGlobal.Cubic.single_orbit
+
+-- Theorem 4.8. Type B₂ at odd wall nine, adjoint sector.
+#print axioms OddBTwo.alcove
+#print axioms OddBTwo.denominator_ne
+#print axioms OddBTwo.dimension_table
+#print axioms OddBTwo.twist_table
+#print axioms OddBTwo.global
+#print axioms OddBTwo.Model.size
+#print axioms OddBTwo.Model.global_dim
+#print axioms OddBTwo.Model.nonpointed
+#print axioms OddBTwo.Model.modular
+#print axioms OddBTwo.modelOfTable
+#print axioms OddBTwo.realize
+#print axioms OddBTwo.classification
+#print axioms OddBTwo.perfect_of_four
+#print axioms OddBTwo.Model.perfect
+#print axioms OddBTwo.Model.adjoint
+#print axioms OddBTwo.yu
+#print axioms OddBTwo.Model.normalized
+#print axioms OddBTwo.Model.unique

@@ -65,7 +65,15 @@ Here is the [general argument](../../CatLib/FusionCategory/Braid/Tower/Fullness.
 
 [The three-power criterion](../../CatLib/FusionCategory/Braid/Tower/Blocks.lean) reconstructs a braided equivalence. Take the additive generator $W=X^{\otimes 4}$. From the isomorphism on endomorphisms of its cube, [extend to a linear equivalence](../../CatLib/CategoryTheory/Linear/Generators/Endomorphisms.lean) by splitting idempotents and taking sums. A common unit projection gives compatible comparisons on $W^2$, $W$, and the unit. [Block crossings](../../CatLib/FusionCategory/Braid/Tower/BlockBraids.lean) transfer both left and right tensoring of maps from $W$ to its square. These are the [coherence checks](../../CatLib/FusionCategory/Braid/Tower/Coherence.lean) for the tensorator extended from $W$. [Recognition](../../CatLib/FusionCategory/Braid/Tower/Recognition.lean) then applies to any two tables sharing $w$.
 
-[The single-orbit theorem](../../CatLib/FusionCategory/SmallGlobal/CubicOrbit.lean) gives a complex-linear braided equivalence after conjugating the scalar action, for any pair of nonpointed premodular categories of dimension nine. The comparison with the type $B_2$ root-lattice alcove is in progress.
+[The single-orbit theorem](../../CatLib/FusionCategory/SmallGlobal/CubicOrbit.lean) gives a complex-linear braided equivalence after conjugating the scalar action, for any pair of nonpointed premodular categories of dimension nine.
+
+### Identification at a primitive eighteenth root
+
+[OddBTwo.yu](../../CatLib/Models/OddBTwo/Adjoint.lean) proves the pointed alternative or a braided equivalence with a Galois conjugate of every realization of the type $B_2$ adjoint alcove at a chosen primitive eighteenth root $z$. In the nonpointed branch it also produces a realization at that root, by conjugating the input. [Fixed-root uniqueness](../../CatLib/Models/OddBTwo/Uniqueness.lean) gives an ordinary complex-linear braided equivalence between any two such realizations.
+
+The [model](../../CatLib/Models/OddBTwo/Model.lean) uses the root-lattice labels and the Weyl dimension and Casimir twist formulas in [Rowell, §3](https://arxiv.org/pdf/math/0503226#page=7), with short roots of square length two. The odd wall cuts out $0\le b\le a$ and $2a+3<9$ in integral orthogonal coordinates. In table order the weights are $(0,0),(2,1),(1,1),(2,2),(1,0),(2,0)$. The [dimension and twist calculations](../../CatLib/Models/OddBTwo/Dimensions.lean) give the sum of squares nine and the above twist exponents with $w=z^{-4}$. The model assumes no fusion coefficients or link matrix. Modularity follows from the dimension-nine reduction.
+
+The fourth power argument also shows that this sector equals its own adjoint. Whenever it is embedded as the neutral component of a graded parent, it equals the parent’s adjoint subcategory by [Model.adjoint](../../CatLib/Models/OddBTwo/Adjoint.lean). The Lean comparison uses the alcove presentation. It does not construct the tilting-module quotient of the quantum group or prove the Weyl formulas for that quotient.
 
 The remaining cases at ten are in progress.
 

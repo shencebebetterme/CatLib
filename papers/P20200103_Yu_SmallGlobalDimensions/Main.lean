@@ -17,6 +17,7 @@ public import CatLib.FusionCategory.SmallGlobal.CubicData
 public import CatLib.FusionCategory.SmallGlobal.CubicPaths
 public import CatLib.FusionCategory.SmallGlobal.CubicSkein
 public import CatLib.FusionCategory.SmallGlobal.CubicOrbit
+public import CatLib.Models.OddBTwo.Uniqueness
 
 /-! # Pre-modular fusion categories of small global dimensions
 
@@ -198,3 +199,23 @@ open CatLib
 #check SmallGlobal.Cubic.Table.equivalent
 #check SmallGlobal.Cubic.Table.orbit
 #check SmallGlobal.Cubic.single_orbit
+
+-- Theorem 4.8. Type B₂ at odd wall nine, adjoint sector.
+#check OddBTwo.alcove
+#check OddBTwo.denominator_ne
+#check OddBTwo.dimension_table
+#check OddBTwo.twist_table
+#check OddBTwo.global
+#check OddBTwo.Model.size
+#check OddBTwo.Model.global_dim
+#check OddBTwo.Model.nonpointed
+#check OddBTwo.Model.modular
+#check OddBTwo.modelOfTable
+#check OddBTwo.realize
+#check OddBTwo.classification
+#check OddBTwo.perfect_of_four
+#check OddBTwo.Model.perfect
+#check OddBTwo.Model.adjoint
+#check OddBTwo.yu
+#check OddBTwo.Model.normalized
+#check OddBTwo.Model.unique
