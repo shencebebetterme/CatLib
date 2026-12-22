@@ -31,7 +31,7 @@ The proof also applies to a braided fusion category of FP dimension $2p$ for any
 
 This also checks the weakly integral case of Corollary 4.13 at ten.
 
-## Corollary 4.7
+## Theorem 4.6 and Corollary 4.7
 
 [Weak integrality in global dimension eight](../../CatLib/FusionCategory/SmallGlobal/Rows.lean) holds with sphericality alone. The proof in CatLib does not use a modular rank classification.
 
@@ -39,7 +39,9 @@ This also checks the weakly integral case of Corollary 4.13 at ten.
 2. [Counting the reciprocal codegrees](../../CatLib/FusionCategory/SmallGlobal/Weights.lean) puts every simple FP dimension in the same field and [leaves two possibilities](../../CatLib/FusionCategory/SmallGlobal/Mass.lean) for the global FP dimension. Write $d=1+\sqrt 2$. The [integral moments](../../CatLib/FusionCategory/SmallGlobal/Moments.lean) force [exactly four simples](../../CatLib/FusionCategory/SmallGlobal/FourRows.lean), of FP dimensions $(1,d,d,1)$ or $(1,d,d,d^2)$.
 3. In the first case the nontrivial invertible exchanges the two noninvertible simples. Their squared spherical dimensions must both be three, contradicting the dimension equation for a dual product. In the second case reciprocity forces a closed square $X^2=1+2X$, contradicting the rank-two theorem.
 
-The modular product classification and the remaining cases at nine and ten are in progress.
+[A faithful binary grading](../../CatLib/FusionCategory/SmallGlobal/ModularEight.lean) supplies a proper fusion subcategory of dimension four. In the modular nonpointed case the category cannot be integral. Its integral subcategory has dimension at most four and is pointed. Each remaining simple has squared FP dimension two, so Natale’s theorem gives a braided Deligne product of a pointed modular category of dimension two and an Ising category.
+
+The cases at nine and ten are in progress.
 
 ## Check
 

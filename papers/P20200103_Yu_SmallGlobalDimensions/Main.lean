@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Dimension.DominantGlobalIndex
 public import CatLib.FusionCategory.SmallGlobal.Six
 public import CatLib.FusionCategory.SmallGlobal.Dihedral
 public import CatLib.FusionCategory.SmallGlobal.Rows
+public import CatLib.FusionCategory.SmallGlobal.ModularEight
 
 /-! # Pre-modular fusion categories of small global dimensions
 
@@ -72,3 +73,11 @@ open CatLib
 #check SmallGlobal.exclude_large
 #check SmallGlobal.exclude_small
 #check SmallGlobal.eight
+
+-- Theorem 4.6 and Corollary 4.7.
+#check SmallGlobal.fp_eight
+#check SmallGlobal.not_simple_eight
+#check SmallGlobal.nonintegral_eight
+#check SmallGlobal.eight_rules
+#check SmallGlobal.modular_eight
+#check FusionGrading.braidedIsing_of_four_nonpointed
