@@ -8,6 +8,7 @@ module
 public import CatLib.Models.TambaraYamagami.Lens.Equivalence
 public import CatLib.Models.TambaraYamagami.Center.Exhaustion
 public import CatLib.Models.TambaraYamagami.Center.SurgeryData
+public import CatLib.Models.TambaraYamagami.Lens.Theorems
 
 /-! # Turaev and Vainerman, The Tambara-Yamagami categories and 3-manifold invariants -/
 
@@ -119,3 +120,31 @@ open CatLib CatLib.Bicharacter CatLib.TambaraYamagami.Lens
 #check TambaraYamagami.Double.other_twist
 #check TambaraYamagami.Double.surgeryData
 #check TambaraYamagami.Double.surgery_sum
+
+-- Theorems 0.1 and 0.3 and Corollary 0.2 from skeletal state sums.
+#check LensSpace.inverse_trace
+#check LensSpace.induced
+#check LensSpace.weighted_rotation
+#check LensSpace.resolve
+#check LensSpace.link
+#check LensSpace.edge_eq
+#check LensSpace.disk_surgery
+#check LensSpace.product_eq
+#check LensSpace.product_surgery
+#check LensSpace.sphere_surgery
+#check LensSpace.resolution_independent
+#check LensSpace.stateSum
+#check LensSpace.surgery
+#check TambaraYamagami.Lens.positive_pivot
+#check TambaraYamagami.Lens.presentationOfPivot
+#check TambaraYamagami.Lens.presentation
+#check TambaraYamagami.Lens.skeletal_eq
+#check TambaraYamagami.Lens.stateSum
+#check TambaraYamagami.Lens.stateSum_eq
+#check TambaraYamagami.Lens.order_independent
+#check TambaraYamagami.Lens.stateSum_odd
+#check TambaraYamagami.Lens.stateSum_even
+#check TambaraYamagami.Lens.agree_of_stateSum
+#check TambaraYamagami.Lens.stateSum_reconstruction
+#check TambaraYamagami.Lens.stateSum_odd_order
+#check TambaraYamagami.Lens.stateSum_equivalence

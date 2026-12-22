@@ -11,14 +11,26 @@ CatLib uses the parameter τ satisfying |A|τ² = 1. In the paper's notation τ 
 | Paper | Lean result | Statement |
 | --- | --- | --- |
 | Lemma 1.1 | `CenterData.sum`, `twist_odd`, `twist_even` | Sum the three families of twists with squared dimensions, counting each unordered pair once |
-| Theorem 0.3 | `Presentation.odd_formula`, `Presentation.even_formula` | Evaluate the lens-space sequence, including framing zero |
-| Theorem 0.1(a) | `Agree.card`, `Agree.exceptional`, `Agree.sign` | Equal sequences force equal orders. Different signs require a positive power of four |
-| Theorem 0.1(b) | `Agree.odd_hall`, `Agree.odd_primary` | Recover the pairing on every odd Hall subgroup and hence on each odd-primary component |
-| Corollary 0.2 | `Agree.odd_order`, `Agree.equivalence` | In odd order recover the parameters and a linear monoidal equivalence of the realized categories |
+| Theorem 0.3 | `stateSum_odd`, `stateSum_even` | Evaluate the lens-space sequence, including framing zero |
+| Theorem 0.1(a) | `stateSum_reconstruction`, `Agree.exceptional` | Equal sequences force equal orders. Different signs require a positive power of four |
+| Theorem 0.1(b) | `agree_of_stateSum`, `Agree.odd_hall` | Recover the pairing on every odd Hall subgroup and hence on each odd-primary component |
+| Corollary 0.2 | `stateSum_odd_order`, `stateSum_equivalence` | In odd order recover the parameters and a linear monoidal equivalence of the realized categories |
 
-The unconditional reconstruction hypothesis `Agree` compares the explicit lens surgery sums at every nonnegative framing. For the 3-manifold statements, `Presentation.reconstruction` and `Presentation.equivalence` use two external results cited in [§1](https://arxiv.org/pdf/1009.1798v2#page=4). [Double.labels](../../CatLib/Models/TambaraYamagami/Center/Exhaustion.lean) now constructs the three families as actual simples of the Drinfeld center and computes their Frobenius–Perron dimensions. [Double.surgeryData](../../CatLib/Models/TambaraYamagami/Center/SurgeryData.lean) derives the twists and ribbon dimensions for any positive ribbon structure. Identification of the state sum with the center surgery expression remains an input to the topological statement. A linear order on each finite group is used only to enumerate unordered pairs.
+[Theorems.lean](../../CatLib/Models/TambaraYamagami/Lens/Theorems.lean) uses equality of the state sums on the standard lens skeleta alone. No presentation, center labels, surgery formula or ordering of the finite groups is required as a hypothesis. [Comparison.lean](../../CatLib/Models/TambaraYamagami/Lens/Comparison.lean) constructs the presentation for every positive spherical pivot.
+
+## State sums
+
+The Lean model uses the combinatorial skeleta in the convention of [Turaev–Virelizier, §6, formula (9)](https://arxiv.org/pdf/1006.3501#page=16). The [state sum](../../CatLib/FusionCategory/LensSpace/StateSum.lean) is defined before taking the center.
+
+* [Framing zero](../../CatLib/FusionCategory/LensSpace/LowFraming.lean) uses the sphere and cylinder regions of the product skeleton of S¹ × S². The loop contributes the dimension of a four-strand invariant space. Adjunction and sphericality give the value one. Framing one uses a sphere in S³ with two complementary balls.
+* [Framings j ≥ 2](../../CatLib/FusionCategory/LensSpace/Disk.lean) use the disk with j sides identified around one loop. At the vertex the last sheet is joined across the cut to the first. Contracting the graph against any resolution of the invariant tensors gives the inverse cyclic rotation trace.
+* [Induction.lean](../../CatLib/FusionCategory/LensSpace/Induction.lean) proves the surgery identity using the higher-indicator formula and forgetful–induction reciprocity. This argument applies to any spherical complex fusion category.
+
+The geometric identification of these standard skeleta with the oriented lens spaces is the convention for the input. Lean does not prove a homeomorphism with a Dehn surgery quotient, invariance under changes of skeleton, or the comparison on arbitrary 3-manifolds.
 
 ## Central labels
+
+[Double.labels](../../CatLib/Models/TambaraYamagami/Center/Exhaustion.lean) constructs the three families as actual simples of the Drinfeld center. [Double.surgeryData](../../CatLib/Models/TambaraYamagami/Center/SurgeryData.lean) derives their twists and dimensions for every positive ribbon structure.
 
 The [even objects](../../CatLib/Models/TambaraYamagami/Center/Even.lean) use an involution on the group labels. On a pair of distinct labels the crossing with the extra simple interchanges the two summands. For a single group label it acts by either square root of the inverse diagonal pairing. The [odd objects](../../CatLib/Models/TambaraYamagami/Center/Odd.lean) use a quadratic refinement and a square root of its normalized Gauss sum.
 

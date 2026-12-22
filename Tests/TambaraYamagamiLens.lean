@@ -8,6 +8,7 @@ module
 import CatLib.Models.TambaraYamagami.Lens.Equivalence
 import CatLib.Models.TambaraYamagami.Center.Exhaustion
 import CatLib.Models.TambaraYamagami.Center.SurgeryData
+import CatLib.Models.TambaraYamagami.Lens.Theorems
 
 /-! # Turaev and Vainerman, The Tambara-Yamagami categories and 3-manifold invariants -/
 
@@ -119,3 +120,31 @@ open CatLib CatLib.Bicharacter CatLib.TambaraYamagami.Lens
 #print axioms TambaraYamagami.Double.other_twist
 #print axioms TambaraYamagami.Double.surgeryData
 #print axioms TambaraYamagami.Double.surgery_sum
+
+-- Theorems 0.1 and 0.3 and Corollary 0.2 from skeletal state sums.
+#print axioms LensSpace.inverse_trace
+#print axioms LensSpace.induced
+#print axioms LensSpace.weighted_rotation
+#print axioms LensSpace.resolve
+#print axioms LensSpace.link
+#print axioms LensSpace.edge_eq
+#print axioms LensSpace.disk_surgery
+#print axioms LensSpace.product_eq
+#print axioms LensSpace.product_surgery
+#print axioms LensSpace.sphere_surgery
+#print axioms LensSpace.resolution_independent
+#print axioms LensSpace.stateSum
+#print axioms LensSpace.surgery
+#print axioms TambaraYamagami.Lens.positive_pivot
+#print axioms TambaraYamagami.Lens.presentationOfPivot
+#print axioms TambaraYamagami.Lens.presentation
+#print axioms TambaraYamagami.Lens.skeletal_eq
+#print axioms TambaraYamagami.Lens.stateSum
+#print axioms TambaraYamagami.Lens.stateSum_eq
+#print axioms TambaraYamagami.Lens.order_independent
+#print axioms TambaraYamagami.Lens.stateSum_odd
+#print axioms TambaraYamagami.Lens.stateSum_even
+#print axioms TambaraYamagami.Lens.agree_of_stateSum
+#print axioms TambaraYamagami.Lens.stateSum_reconstruction
+#print axioms TambaraYamagami.Lens.stateSum_odd_order
+#print axioms TambaraYamagami.Lens.stateSum_equivalence
