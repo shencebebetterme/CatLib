@@ -7,6 +7,7 @@ import CatLib.FusionCategory.Grading.DimensionFields
 import CatLib.Modular.LinearGalois
 import CatLib.FusionCategory.Witt.DimensionField
 import CatLib.FusionCategory.SuperWitt.Anisotropic
+import CatLib.Models.SlTwo.Fields.Verlinde
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -103,3 +104,18 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms SuperWitt.anisotropic_representative
 #print axioms SuperWitt.trivial_tannakian
 #print axioms SuperWitt.dimension_representative
+
+-- Lemma 4.6, the A₁ fields in Figure 1 and Proposition 4.7, and Lemma 4.8.
+#print axioms SlTwo.Field.channel
+#print axioms SlTwo.Field.even_iff
+#print axioms SlTwo.Field.odd_iff
+#print axioms SlTwo.qdim_field
+#print axioms SlTwo.sine_ratio_field
+#print axioms FusionCenter.separates_rows
+#print axioms FusionCenter.verlindeField_le_iff
+#print axioms SlTwo.Field.matrix_mem
+#print axioms SlTwo.SU2.odd_level
+#print axioms SlTwo.SU2.global_field
+#print axioms SlTwo.SU2.simple_field
+#print axioms SlTwo.SU2.verlinde
+#print axioms SlTwo.SU2.fields
