@@ -18,6 +18,7 @@ import CatLib.FusionCategory.Pointed.CyclicOrbit.Odd
 import CatLib.FusionCategory.Pointed.CyclicOrbit.Dihedral
 import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePower
 import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePairGroup
+import CatLib.FusionCategory.Pointed.CyclicOrbit.Restriction
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -324,3 +325,13 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.PrimeProduct.orbit_size
 #print axioms CatLib.PrimeProduct.involution
 #print axioms CatLib.PrimeProduct.dihedral
+
+-- Failure of the restriction claimed in the proof of Lemma 10.2 for odd p.
+#print axioms CatLib.ScalarCocycle.along_inner
+#print axioms CatLib.ScalarCocycle.along_power
+#print axioms CatLib.PrimeProduct.Frame.pair_injective
+#print axioms CatLib.PrimeProduct.Frame.generated
+#print axioms CatLib.PrimeProduct.Frame.power
+#print axioms CatLib.PrimeProduct.Frame.scale_ne
+#print axioms CatLib.PrimeProduct.Frame.restriction_zero
+#print axioms CatLib.PrimeProduct.Frame.not_surjective

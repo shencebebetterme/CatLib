@@ -20,6 +20,7 @@ public import CatLib.FusionCategory.Pointed.CyclicOrbit.Odd
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.Dihedral
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePower
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePairGroup
+public import CatLib.FusionCategory.Pointed.CyclicOrbit.Restriction
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -329,3 +330,13 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.PrimeProduct.orbit_size
 #check CatLib.PrimeProduct.involution
 #check CatLib.PrimeProduct.dihedral
+
+-- Failure of the restriction claimed in the proof of Lemma 10.2 for odd p.
+#check CatLib.ScalarCocycle.along_inner
+#check CatLib.ScalarCocycle.along_power
+#check CatLib.PrimeProduct.Frame.pair_injective
+#check CatLib.PrimeProduct.Frame.generated
+#check CatLib.PrimeProduct.Frame.power
+#check CatLib.PrimeProduct.Frame.scale_ne
+#check CatLib.PrimeProduct.Frame.restriction_zero
+#check CatLib.PrimeProduct.Frame.not_surjective
