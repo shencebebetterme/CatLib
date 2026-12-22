@@ -13,6 +13,7 @@ import CatLib.FusionCategory.Pointed.Bitransitive.Stabilizer
 import CatLib.FusionCategory.Pointed.Bitransitive.TwoFactors
 import CatLib.FusionCategory.Pointed.Bitransitive.Reverse
 import CatLib.FusionCategory.Pointed.Bitransitive.Direction
+import CatLib.FusionCategory.Pointed.CyclicOrbit.Complement
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -217,3 +218,15 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.TwistedGradedVec.TwoFactors.Klein.admissible
 #print axioms CatLib.TwistedGradedVec.TwoFactors.Klein.different
 #print axioms CatLib.TwistedGradedVec.TwoFactors.Klein.counterexample
+
+-- Intersection dimensions and the cyclic case of Lemma 11.5.
+#print axioms CatLib.DoubleTriple.Alternating.cyclic
+#print axioms CatLib.DoubleTriple.diagonal_alternating
+#print axioms CatLib.DoubleTriple.Alternating.eq_diagonal
+#print axioms CatLib.DoubleTriple.diagonal_intersection
+#print axioms CatLib.DoubleTriple.diagonal_intersection_dim
+#print axioms CatLib.BraidedAutEquivClass.fpDim_smul_inf
+#print axioms CatLib.TwistedGradedVec.canonical_diagonal
+#print axioms CatLib.TwistedGradedVec.diagonal_image
+#print axioms CatLib.TwistedGradedVec.complementary_supports
+#print axioms CatLib.TwistedGradedVec.orbit_square

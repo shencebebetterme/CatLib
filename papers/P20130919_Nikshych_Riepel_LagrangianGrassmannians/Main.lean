@@ -15,6 +15,7 @@ public import CatLib.FusionCategory.Pointed.Bitransitive.Stabilizer
 public import CatLib.FusionCategory.Pointed.Bitransitive.TwoFactors
 public import CatLib.FusionCategory.Pointed.Bitransitive.Reverse
 public import CatLib.FusionCategory.Pointed.Bitransitive.Direction
+public import CatLib.FusionCategory.Pointed.CyclicOrbit.Complement
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -222,3 +223,15 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.TwistedGradedVec.TwoFactors.Klein.admissible
 #check CatLib.TwistedGradedVec.TwoFactors.Klein.different
 #check CatLib.TwistedGradedVec.TwoFactors.Klein.counterexample
+
+-- Intersection dimensions and the cyclic case of Lemma 11.5.
+#check CatLib.DoubleTriple.Alternating.cyclic
+#check CatLib.DoubleTriple.diagonal_alternating
+#check CatLib.DoubleTriple.Alternating.eq_diagonal
+#check CatLib.DoubleTriple.diagonal_intersection
+#check CatLib.DoubleTriple.diagonal_intersection_dim
+#check CatLib.BraidedAutEquivClass.fpDim_smul_inf
+#check CatLib.TwistedGradedVec.canonical_diagonal
+#check CatLib.TwistedGradedVec.diagonal_image
+#check CatLib.TwistedGradedVec.complementary_supports
+#check CatLib.TwistedGradedVec.orbit_square
