@@ -28,6 +28,7 @@ import CatLib.Models.WZW.Fields.GlobalTable
 import CatLib.Models.WZW.Fields.PrimePower
 import CatLib.Models.WZW.Fields.TypeAAdjoint
 import CatLib.Models.WZW.Fields.TypeCAdjoint
+import CatLib.Models.WZW.Fields.TypeE8Adjoint
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -462,3 +463,16 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.TypeC.flip_mult
 #print axioms WZW.TypeC.adjoint
 #print axioms WZW.TypeC.label_trichotomy
+
+-- Lemma 4.2 and Proposition 4.3 in type E₈.
+#print axioms WZW.FusionWalk.moment
+#print axioms WZW.FusionWalk.obstruction
+#print axioms WZW.FusionWalk.force
+#print axioms WZW.SimpleGraph.field
+#print axioms WZW.TypeE8.Level3.entries
+#print axioms WZW.TypeE8.Level3.force
+#print axioms WZW.TypeE8.Level4.entries
+#print axioms WZW.TypeE8.Level4.force
+#print axioms WZW.TypeE8.high
+#print axioms WZW.TypeE8.simple_graph
+#print axioms WZW.TypeE8.labels
