@@ -10,6 +10,7 @@ import CatLib.FusionCategory.SuperWitt.Anisotropic
 import CatLib.Models.SlTwo.Fields.Verlinde
 import CatLib.Models.WZW.Fields.Nonreal
 import CatLib.Models.WZW.Fields.TypeADimension
+import CatLib.Models.WZW.Fields.TypeAVerlinde
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -149,3 +150,19 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.TypeA.vector_qdim
 #print axioms WZW.TypeA.vector_field
 #print axioms WZW.TypeA.dimension_fields
+
+-- Equations (43)–(44) and Proposition 4.7 in type A, rank at least two and level at least three.
+#print axioms mem_of_fixed_complex
+#print axioms WZW.cyclotomic_eq_of_fixed
+#print axioms WZW.zeta_alternatives
+#print axioms WZW.TypeA.rows_sum
+#print axioms WZW.TypeA.pair_formula
+#print axioms WZW.TypeA.pair_degree
+#print axioms WZW.TypeA.character_coset
+#print axioms WZW.TypeA.eigenvalueField_le
+#print axioms WZW.TypeA.permute_letters
+#print axioms WZW.TypeA.letter_distance
+#print axioms WZW.TypeA.fix_v
+#print axioms WZW.TypeA.fix_initial
+#print axioms WZW.TypeA.fix_u
+#print axioms WZW.TypeA.verlinde
