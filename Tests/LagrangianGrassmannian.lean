@@ -16,6 +16,7 @@ import CatLib.FusionCategory.Pointed.Bitransitive.Direction
 import CatLib.FusionCategory.Pointed.CyclicOrbit.Complement
 import CatLib.FusionCategory.Pointed.CyclicOrbit.Odd
 import CatLib.FusionCategory.Pointed.CyclicOrbit.Dihedral
+import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePower
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -275,3 +276,29 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.Dihedral.kernel
 #print axioms CatLib.Dihedral.image
 #print axioms CatLib.Dihedral.exact_sequence
+
+-- Remark 11.7 and the primitive weight test for a swap of Lagrangians.
+#print axioms CatLib.LinkEigen.swap
+#print axioms CatLib.LinkEigen.iso
+#print axioms CatLib.LinkEigen.map
+#print axioms CatLib.TwistedGradedVec.Weight.link
+#print axioms CatLib.TwistedGradedVec.weight_of_link
+#print axioms CatLib.TwistedGradedVec.Weight.generates
+#print axioms CatLib.TwistedGradedVec.Weight.at_generator
+#print axioms CatLib.TwistedGradedVec.Weight.conj
+#print axioms CatLib.TwistedGradedVec.HasFlux.conjugate
+#print axioms CatLib.TwistedGradedVec.class_sum_scalar
+#print axioms CatLib.TwistedGradedVec.Weight.power_sums
+#print axioms CatLib.TwistedGradedVec.Weight.conjugate
+#print axioms CatLib.TwistedGradedVec.regular_weight
+#print axioms CatLib.TwistedGradedVec.simple_flux
+#print axioms CatLib.TwistedGradedVec.diagonal_test
+#print axioms CatLib.TwistedGradedVec.square_flux
+#print axioms CatLib.TwistedGradedVec.swap_conjugate
+#print axioms CatLib.TwistedGradedVec.swap_involution
+#print axioms CatLib.TwistedGradedVec.reflection
+#print axioms CatLib.GeneralizedDihedral.exists_iso
+#print axioms CatLib.Dihedral.inner
+#print axioms CatLib.Dihedral.index_two
+#print axioms CatLib.Dihedral.outside
+#print axioms CatLib.Dihedral.prime_power

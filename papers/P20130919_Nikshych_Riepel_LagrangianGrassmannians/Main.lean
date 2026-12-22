@@ -18,6 +18,7 @@ public import CatLib.FusionCategory.Pointed.Bitransitive.Direction
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.Complement
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.Odd
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.Dihedral
+public import CatLib.FusionCategory.Pointed.CyclicOrbit.PrimePower
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -280,3 +281,29 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.Dihedral.kernel
 #check CatLib.Dihedral.image
 #check CatLib.Dihedral.exact_sequence
+
+-- Remark 11.7 and the primitive weight test for a swap of Lagrangians.
+#check CatLib.LinkEigen.swap
+#check CatLib.LinkEigen.iso
+#check CatLib.LinkEigen.map
+#check CatLib.TwistedGradedVec.Weight.link
+#check CatLib.TwistedGradedVec.weight_of_link
+#check CatLib.TwistedGradedVec.Weight.generates
+#check CatLib.TwistedGradedVec.Weight.at_generator
+#check CatLib.TwistedGradedVec.Weight.conj
+#check CatLib.TwistedGradedVec.HasFlux.conjugate
+#check CatLib.TwistedGradedVec.class_sum_scalar
+#check CatLib.TwistedGradedVec.Weight.power_sums
+#check CatLib.TwistedGradedVec.Weight.conjugate
+#check CatLib.TwistedGradedVec.regular_weight
+#check CatLib.TwistedGradedVec.simple_flux
+#check CatLib.TwistedGradedVec.diagonal_test
+#check CatLib.TwistedGradedVec.square_flux
+#check CatLib.TwistedGradedVec.swap_conjugate
+#check CatLib.TwistedGradedVec.swap_involution
+#check CatLib.TwistedGradedVec.reflection
+#check CatLib.GeneralizedDihedral.exists_iso
+#check CatLib.Dihedral.inner
+#check CatLib.Dihedral.index_two
+#check CatLib.Dihedral.outside
+#check CatLib.Dihedral.prime_power

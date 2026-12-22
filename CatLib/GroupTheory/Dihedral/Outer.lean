@@ -78,9 +78,8 @@ theorem rotation_map (odd : Odd n) (p : MulAut (D)) :
     _ = p (r 1 ^ j.val) := by simp
     _ = _ := by rw [map_pow,e,r_pow,ZMod.natCast_zmod_val]
 
-theorem surjective (odd : Odd n) : Function.Surjective (project (n := n)) := by
-  intro x
-  obtain ⟨p,rfl⟩ := (QuotientGroup.mk'_surjective (MulAut.conj (G := D)).range) x
+theorem lift (odd : Odd n) (p : MulAut (D)) :
+    ∃ u : (ZMod n)ˣ, project u = outer (D) p ∧ p (r 1) = r u.val := by
   obtain ⟨i,h⟩ := rotation_map odd p
   obtain ⟨j,g⟩ := rotation_map odd p.symm
   have ij : i*j = 1 := by
@@ -114,8 +113,31 @@ theorem surjective (odd : Odd n) : Function.Surjective (project (n := n)) := by
         r_mul_sr,sr_mul_r,sr.injEq]
       change l + i*b = i*(0+b) - a + -a
       rw [zero_add,show i*b-a + -a = -(a+a)+i*b by abel,d]
-  refine ⟨u,show outer (D) (dilation u) = outer (D) p from ?_⟩
-  rw [f,map_mul,(outer_eq_one _).mpr ⟨_,rfl⟩,one_mul]
+  refine ⟨u,show outer (D) (dilation u) = outer (D) p from ?_,?_⟩
+  · rw [f,map_mul,(outer_eq_one _).mpr ⟨_,rfl⟩,one_mul]
+  rw [h,mul_one]
+
+theorem surjective (odd : Odd n) : Function.Surjective (project (n := n)) := by
+  intro x
+  obtain ⟨p,rfl⟩ := (QuotientGroup.mk'_surjective (MulAut.conj (G := D)).range) x
+  obtain ⟨u,e,_⟩ := lift odd p
+  exact ⟨u,e⟩
+
+theorem inner (odd : Odd n) (p : MulAut (D)) (h : IsConj (r 1) (p (r 1))) :
+    ∃ x : D, p = MulAut.conj x := by
+  obtain ⟨u,e,f⟩ := lift odd p
+  obtain ⟨g,hg⟩ := isConj_iff.mp h
+  rw [← outer_eq_one,← e,← MonoidHom.mem_ker,ker_project]
+  rw [f] at hg
+  cases g with
+  | r i =>
+    rw [inv_r,r_mul_r,r_mul_r,r.injEq,show i+1 + -i = 1 by abel] at hg
+    rw [show u = 1 from Units.ext hg.symm]
+    exact Subgroup.one_mem _
+  | sr i =>
+    rw [inv_sr,sr_mul_r,sr_mul_sr,r.injEq,show i-(i+1) = -1 by abel] at hg
+    rw [show u = -1 from Units.ext hg.symm]
+    exact Subgroup.mem_zpowers _
 
 /-- Nikshych–Riepel, Lemma 11.1. -/
 def outerEquiv (odd : Odd n) : (ZMod n)ˣ ⧸ Signs n ≃* OuterAut (D) :=
