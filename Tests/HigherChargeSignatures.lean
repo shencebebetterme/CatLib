@@ -8,6 +8,7 @@ module
 import CatLib.FusionCategory.Signature.Cyclotomic
 import CatLib.FusionCategory.Signature.WittCharge
 import CatLib.Models.WZW.OddOrthogonal.Ising
+import CatLib.Modular.WZW.OddOrthogonal.Skein
 
 /-! # Higher central charges and Witt groups
 
@@ -97,3 +98,17 @@ open CatLib
 #print axioms WZW.TypeB.IsingRelation.roots
 #print axioms WZW.TypeB.IsingRelation.infinite_roots
 #print axioms WZW.TypeB.IsingRelation.super_rank
+
+-- Toward (6.23). Braided reconstruction from the orthogonal vector graph.
+#print axioms BraidTower.full_local
+#print axioms BraidTower.recognition_even
+#print axioms WZW.OrthogonalDiagram.Lift.across
+#print axioms WZW.OrthogonalDiagram.Lift.fits_of_pair
+#print axioms WZW.OrthogonalDiagram.Graph.occurs
+#print axioms WZW.OrthogonalDiagram.Graph.covers
+#print axioms WZW.OrthogonalDiagram.Phases.excludes
+#print axioms WZW.OrthogonalDiagram.Phases.connected
+#print axioms WZW.OrthogonalDiagram.VectorData.spectrum
+#print axioms WZW.OrthogonalDiagram.VectorData.skein
+#print axioms WZW.OrthogonalDiagram.VectorData.spans
+#print axioms WZW.OrthogonalDiagram.VectorData.recognition

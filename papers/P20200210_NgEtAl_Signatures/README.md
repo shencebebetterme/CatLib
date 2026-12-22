@@ -23,7 +23,9 @@ For a version of Theorem 6.6 sufficient for the infinitude arguments, choose r =
 
 Thus [distinct finite sums](../../CatLib/Models/WZW/OddOrthogonal/Family.lean) remain distinct modulo pointed classes and after super base change modulo the image of the pointed subgroup. This result uses the actual quantum-group categories and needs no conformal embedding.
 
-## Remaining input to Theorems 7.2 and 7.3
+## Braiding reversal and Theorems 7.2 and 7.3
+
+[Vector reconstruction](../../CatLib/Modular/WZW/OddOrthogonal/Skein.lean) is a step toward a direct proof of (6.23). For rank n ≥ 2 the graph uses Young diagrams whose first two row lengths sum to at most 2n + 1 and whose first column has length at most n. Replacing the first column of height h by one of height 2n + 1 − h separates the two parities. A loop becomes an ordinary box step. The exceptional lift of the longest single row has only one neighbor. At a new endpoint with two predecessors, exchanging the order of two boxes gives a diamond. Their contents separate the paths, so the crossings and vacuum projections span all endomorphisms. The ribbon trace determines the signs on the three channels of the square. The resulting braided equivalence in `VectorData.recognition` allows different orientations with matching loop and skein parameters.
 
 [Equation (6.23)](https://arxiv.org/pdf/2002.03570v3#page=21) comes from a conformal embedding. Its needed consequence is the explicit hypothesis `WZW.TypeB.IsingRelation`. For each selected rank the double of the Witt class must be an odd multiple of the chosen Ising generator. The embedding and this relation are open here.
 
