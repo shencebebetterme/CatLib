@@ -6,6 +6,7 @@ Created: 2026-12-18 20:44:49 +08:00
 module
 
 import CatLib.Models.TambaraYamagami.Lens.Equivalence
+import CatLib.Models.TambaraYamagami.Center.Exhaustion
 
 /-! # Turaev and Vainerman, The Tambara-Yamagami categories and 3-manifold invariants -/
 
@@ -78,3 +79,25 @@ open CatLib CatLib.Bicharacter CatLib.TambaraYamagami.Lens
 #print axioms Presentation.reconstruction
 #print axioms Presentation.odd_order
 #print axioms Presentation.equivalence
+
+-- The center in §1.2. Realization and completeness of the three families.
+#print axioms FusionMultiplicity.Rules.MonomialCrossing.cross_v
+#print axioms FusionMultiplicity.Rules.MonomialCrossing.back_v
+#print axioms FusionMultiplicity.Rules.MonomialCrossing.iso
+#print axioms FusionMultiplicity.Rules.MonomialCrossing.of_admissible
+#print axioms FusionMultiplicity.Rules.MonomialCrossing.hexagon
+#print axioms FusionMultiplicity.Rules.MonomialCrossing.central
+#print axioms FusionMultiplicity.Rules.MonomialCrossing.intertwine
+#print axioms FusionMultiplicity.Rules.MonomialCrossing.fixed_scalar
+#print axioms FusionMultiplicity.Rules.MonomialCrossing.support_eq
+#print axioms FusionMultiplicity.Rules.MonomialCrossing.simple
+#print axioms TambaraYamagami.EvenData.hexagon
+#print axioms TambaraYamagami.EvenData.object
+#print axioms TambaraYamagami.OddData.hexagon
+#print axioms TambaraYamagami.OddData.object
+#print axioms TambaraYamagami.Double.simple
+#print axioms TambaraYamagami.Double.label_injective
+#print axioms TambaraYamagami.Double.fpDim
+#print axioms TambaraYamagami.Double.mass
+#print axioms TambaraYamagami.Double.label_surjective
+#print axioms TambaraYamagami.Double.labels

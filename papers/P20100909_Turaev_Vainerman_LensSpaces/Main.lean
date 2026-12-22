@@ -6,6 +6,7 @@ Created: 2026-12-18 20:44:49 +08:00
 module
 
 public import CatLib.Models.TambaraYamagami.Lens.Equivalence
+public import CatLib.Models.TambaraYamagami.Center.Exhaustion
 
 /-! # Turaev and Vainerman, The Tambara-Yamagami categories and 3-manifold invariants -/
 
@@ -78,3 +79,25 @@ open CatLib CatLib.Bicharacter CatLib.TambaraYamagami.Lens
 #check Presentation.reconstruction
 #check Presentation.odd_order
 #check Presentation.equivalence
+
+-- The center in §1.2. Realization and completeness of the three families.
+#check FusionMultiplicity.Rules.MonomialCrossing.cross_v
+#check FusionMultiplicity.Rules.MonomialCrossing.back_v
+#check FusionMultiplicity.Rules.MonomialCrossing.iso
+#check FusionMultiplicity.Rules.MonomialCrossing.of_admissible
+#check FusionMultiplicity.Rules.MonomialCrossing.hexagon
+#check FusionMultiplicity.Rules.MonomialCrossing.central
+#check FusionMultiplicity.Rules.MonomialCrossing.intertwine
+#check FusionMultiplicity.Rules.MonomialCrossing.fixed_scalar
+#check FusionMultiplicity.Rules.MonomialCrossing.support_eq
+#check FusionMultiplicity.Rules.MonomialCrossing.simple
+#check TambaraYamagami.EvenData.hexagon
+#check TambaraYamagami.EvenData.object
+#check TambaraYamagami.OddData.hexagon
+#check TambaraYamagami.OddData.object
+#check TambaraYamagami.Double.simple
+#check TambaraYamagami.Double.label_injective
+#check TambaraYamagami.Double.fpDim
+#check TambaraYamagami.Double.mass
+#check TambaraYamagami.Double.label_surjective
+#check TambaraYamagami.Double.labels

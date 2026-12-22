@@ -36,7 +36,7 @@ structure CenterData [LinearOrder A] {I : Type*} (dim twist : I → ℂ) where
                  dim i ^ 2 = (N) ∧ twist i = if b then delta q else -delta q
 
 omit [AddCommGroup A] in
-private theorem triangular [LinearOrder A] (f : A → A → ℂ) (sym : ∀ a b, f a b = f b a) :
+theorem triangular [LinearOrder A] (f : A → A → ℂ) (sym : ∀ a b, f a b = f b a) :
     (∑ a, 2 * f a a) + (∑ p : {p : A × A // p.1 < p.2}, 4 * f p.val.1 p.val.2) =
       2 * ∑ a, ∑ b, f a b := by
   let g (p : A × A) := if p.1 < p.2 then 4 * f p.1 p.2 else 0
