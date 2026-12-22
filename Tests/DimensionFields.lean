@@ -29,6 +29,8 @@ import CatLib.Models.WZW.Fields.PrimePower
 import CatLib.Models.WZW.Fields.TypeAAdjoint
 import CatLib.Models.WZW.Fields.TypeCAdjoint
 import CatLib.Models.WZW.Fields.TypeE8Adjoint
+import CatLib.Models.WZW.Fields.TypeGAdjoint
+import CatLib.Models.WZW.Fields.TypeFAdjoint
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -476,3 +478,14 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.TypeE8.high
 #print axioms WZW.TypeE8.simple_graph
 #print axioms WZW.TypeE8.labels
+
+-- Lemma 4.2 and Proposition 4.3 for G₂.
+#print axioms WZW.OrbitRow.Test.square
+#print axioms WZW.TypeG.long_test
+#print axioms WZW.TypeG.square
+#print axioms WZW.TypeG.simple_graph
+
+-- Lemma 4.2 and Proposition 4.3 for F₄.
+#print axioms WZW.TypeF.long_test
+#print axioms WZW.TypeF.square
+#print axioms WZW.TypeF.simple_graph

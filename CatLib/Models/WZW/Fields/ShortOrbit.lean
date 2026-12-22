@@ -41,15 +41,16 @@ variable {b : Weight t k} {d : J → Fin t.rank → ℤ} (h : ShortOrbit b d)
 def series (k : ℕ) (d : J → Fin t.rank → ℤ) (a : Weight t k) : ℂ :=
   ∑ j, t.phase k a ((Z) (d j))
 
-include h in
-theorem translate (a : Weight t k) :
+theorem translate_of_perm
+    (perm : ∀ w : t.WeylGroup, ∃ e : Equiv.Perm J,
+      ∀ j, t.onLattice w ((Z) (d j)) = (Z) (d (e j))) (a : Weight t k) :
     series k d * (C₀) a = ∑ j, t.shiftedRow k ((Z) (d j) + a.shifted) := by
   have eq : ∑ j, t.translatedSum ((Z) (d j)) a.shifted =
       ∑ j, t.translatedSum 0 ((Z) (d j) + a.shifted) := by
     unfold translatedSum
     rw [sum_comm, sum_comm (s := univ (α := J))]
     refine sum_congr rfl fun w _ => ?_
-    obtain ⟨e,p⟩ := h.perm w
+    obtain ⟨e,p⟩ := perm w
     rw [← Equiv.sum_comp e]
     refine sum_congr rfl fun j _ => ?_
     rw [zero_add,← p]
@@ -62,6 +63,10 @@ theorem translate (a : Weight t k) :
   simp_rw [← t.eval_translatedSum k _ a c]
   rw [← mul_sum,← map_sum,eq]
   simp only [shiftedRow,map_sum,mul_sum,sum_div]
+
+include h in
+theorem translate (a : Weight t k) :
+    series k d * (C₀) a = ∑ j, t.shiftedRow k ((Z) (d j) + a.shifted) := translate_of_perm h.perm a
 
 def crosses (a : Weight t k) (x : Fin t.rank → ℤ) : Prop :=
   ∃ i, x = -t.cartan i ∧ a.val i = 0

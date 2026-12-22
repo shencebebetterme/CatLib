@@ -6,6 +6,7 @@ Created: 2026-12-22 17:26:04 +08:00
 module
 
 public import CatLib.Models.WZW.Fields.TypeE8Graph
+public import CatLib.Models.WZW.Fields.WeightMove
 
 /-! # Branching of the adjoint graph beyond the small E₈ levels -/
 
@@ -21,17 +22,6 @@ local notation "V" => adjoint hk
 local notation "O" => Weight.vacuum E₈ k
 local notation "L" => Weight E₈ k
 local notation "J" => Bool × Fin 120
-
-/-- Any dominant translation of nonpositive level remains in the alcove. -/
-theorem _root_.CatLib.WZW.Weight.move {t : DynkinType} (a : Weight t k)
-    (d : Fin t.rank → ℤ) (p : ∀ i, 0 ≤ a.degree i + d i) (l : t.signedLevel d ≤ 0) :
-    ∃ b : Weight t k, b.degree = a.degree + d := by
-  let b i := (a.degree i + d i).toNat
-  have e : (fun i => (b i : ℤ)) = a.degree + d := funext fun i => Int.toNat_of_nonneg (p i)
-  have le : (t.level b : ℤ) ≤ t.level a.val := by
-    rw [← signedLevel_cast,e,map_add,← signedLevel_cast]
-    exact add_le_of_nonpos_right l
-  exact ⟨⟨b,(Int.ofNat_le.mp le).trans a.property⟩,e⟩
 
 def first (i : Fin 8) : J := (false,![23,9,6,4,3,2,1,0] i)
 
