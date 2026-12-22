@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.Braid.Two
 public import CatLib.Models.WZW.Metaplectic.TypeBProperty
 public import CatLib.Models.WZW.Metaplectic.TypeDProperty
 public import CatLib.Models.TambaraYamagami.NeutralCenter
+public import CatLib.Models.TambaraYamagami.Center.PropertyF
 
 /-! # Naidu and Rowell, A finiteness property for braided fusion categories -/
 
@@ -120,3 +121,13 @@ open CatLib
 #check TambaraYamagami.even_center_pointed
 #check TambaraYamagami.neutral_groupTheoretical
 #check TambaraYamagami.neutral_propertyF
+
+-- Proposition 5.6 for the full center.
+#check Metaplectic.symmetric_family
+#check TambaraYamagami.Lagrangian.card
+#check TambaraYamagami.EvenData.centralizes
+#check TambaraYamagami.Double.symmetric_rows
+#check TambaraYamagami.Double.selected_mass
+#check TambaraYamagami.Double.integral
+#check TambaraYamagami.Double.lagrangian_propertyF
+#check TambaraYamagami.center_propertyF

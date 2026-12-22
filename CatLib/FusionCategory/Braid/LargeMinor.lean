@@ -23,13 +23,10 @@ local notation "d" => (fun i : L => fusionFPDim ℂ (SimpleClass.rep i))
 open FusionCenter
 attribute [local instance] Abelian.hasFiniteBiproducts
 
-/-- A principal submatrix of the positive S-matrix equal to the outer
-product of the corresponding dimensions yields a symmetric subcategory.
-The selected rows need not be closed under fusion. -/
-theorem symmetric_minor {r : RibbonStructure C} (pr : PositiveRibbon r)
-    {ι : Type*} [Fintype ι] (a : ι ↪ L)
-    (links : ∀ i j, r.sMatrix ℂ (a i) (a j) = (d (a i) : ℂ) * d (a j))
-    [Fintype (SimpleClass C)] :
+/-- Pairwise centralizing simple objects generate a symmetric fusion
+subcategory, with dimension bounded below by the sum of their squares. -/
+theorem symmetric_family {ι : Type*} [Fintype ι] (a : ι ↪ L)
+    (comm : ∀ i j, Centralizes (a i).rep (a j).rep) [Fintype (SimpleClass C)] :
     ∃ S : ClosedSimpleClasses ℂ C, S ≤ S.centralizer ∧
       (∑ i, d (a i) ^ 2) ≤ S.fpDim := by
   let P : ObjectProperty C := fun X => ∃ i, X = (a i).rep
@@ -51,13 +48,24 @@ theorem symmetric_minor {r : RibbonStructure C} (pr : PositiveRibbon r)
     apply (T.simple_rep _).mpr
     change ∀ Y, P Y → Centralizes _ _
     rintro _ ⟨j,rfl⟩
-    exact pr.centralizes_of_link _ _ (links i j)
+    exact comm i j
   · rw [S.fpDim_eq_sum,←Finset.sum_map (f := fun l => d l ^ 2) _ a]
     apply Finset.sum_le_sum_of_subset_of_nonneg
     · intro l hl
       obtain ⟨i,_,rfl⟩ := Finset.mem_map.mp hl
       exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,mem i⟩
     · exact fun _ _ _ => sq_nonneg _
+
+/-- A principal submatrix of the positive S-matrix equal to the outer
+product of the corresponding dimensions yields a symmetric subcategory.
+The selected rows need not be closed under fusion. -/
+theorem symmetric_minor {r : RibbonStructure C} (pr : PositiveRibbon r)
+    {ι : Type*} [Fintype ι] (a : ι ↪ L)
+    (links : ∀ i j, r.sMatrix ℂ (a i) (a j) = (d (a i) : ℂ) * d (a j))
+    [Fintype (SimpleClass C)] :
+    ∃ S : ClosedSimpleClasses ℂ C, S ≤ S.centralizer ∧
+      (∑ i, d (a i) ^ 2) ≤ S.fpDim := by
+  exact symmetric_family a fun i j => pr.centralizes_of_link _ _ (links i j)
 
 theorem groupTheoretical_of_minor {r : RibbonStructure C} (pr : PositiveRibbon r)
     (nd : IsMugerNondegenerate C) (int : IsIntegralFusion (C := C) ℂ)
