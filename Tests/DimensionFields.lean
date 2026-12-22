@@ -9,6 +9,7 @@ import CatLib.FusionCategory.Witt.DimensionField
 import CatLib.FusionCategory.SuperWitt.Anisotropic
 import CatLib.Models.SlTwo.Fields.Verlinde
 import CatLib.Models.WZW.Fields.Nonreal
+import CatLib.Models.WZW.Fields.TypeADimension
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -130,3 +131,21 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms CatLib.WZW.nonreal
 #print axioms CatLib.WZW.nonreal_D
 #print axioms CatLib.WZW.nonreal_E₆
+
+-- Squared sine ratios, the Weyl bounds and Figure 1 for all type A models.
+#print axioms SlTwo.qdim_sq_mem
+#print axioms SlTwo.qdim_sq_field
+#print axioms SlTwo.sine_ratio_sq_field
+#print axioms WZW.quantumModel_positive
+#print axioms WZW.quantumModel_fpDim
+#print axioms WZW.quantumModel_character
+#print axioms WZW.eigenvalueField_le_iff
+#print axioms WZW.probe_mem
+#print axioms WZW.Weight.qdim_cyclotomic
+#print axioms WZW.global_le_iff
+#print axioms WZW.simple_le_iff
+#print axioms WZW.field_bounds
+#print axioms WZW.TypeA.vector_character
+#print axioms WZW.TypeA.vector_qdim
+#print axioms WZW.TypeA.vector_field
+#print axioms WZW.TypeA.dimension_fields
