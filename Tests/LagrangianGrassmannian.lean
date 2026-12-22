@@ -15,6 +15,7 @@ import CatLib.FusionCategory.Pointed.Bitransitive.Reverse
 import CatLib.FusionCategory.Pointed.Bitransitive.Direction
 import CatLib.FusionCategory.Pointed.CyclicOrbit.Complement
 import CatLib.FusionCategory.Pointed.CyclicOrbit.Odd
+import CatLib.FusionCategory.Pointed.CyclicOrbit.Dihedral
 
 /-! # The action on Lagrangian subcategories of the untwisted center -/
 
@@ -250,3 +251,27 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #print axioms CatLib.Dihedral.point_surjective
 #print axioms CatLib.Dihedral.distinguished
 #print axioms CatLib.Dihedral.orbit_card
+
+-- Odd dihedral groups, Lemma 11.1, Corollary 11.2 and Remark 11.4 through Corollary 11.6.
+#print axioms CatLib.ScalarCocycle.monomial
+#print axioms CatLib.ScalarCocycle.pow_index
+#print axioms CatLib.ScalarCocycle.cyclic
+#print axioms CatLib.ScalarCocycle.cyclic_index
+#print axioms CatLib.ScalarCocycle.coprime_indices
+#print axioms CatLib.SquareAction.elementary
+#print axioms CatLib.SquareAction.squares
+#print axioms CatLib.SquareAction.regular
+#print axioms CatLib.SquareAction.kernel
+#print axioms CatLib.SquareAction.image
+#print axioms CatLib.TwistedGradedVec.outerStabilizer
+#print axioms CatLib.TwistedGradedVec.cyclic_kernel
+#print axioms CatLib.TwistedGradedVec.cyclic_image
+#print axioms CatLib.TwistedGradedVec.cyclic_sequence
+#print axioms CatLib.Dihedral.ker_project
+#print axioms CatLib.Dihedral.surjective
+#print axioms CatLib.Dihedral.outerEquiv
+#print axioms CatLib.Dihedral.multiplier
+#print axioms CatLib.Dihedral.stabilizer
+#print axioms CatLib.Dihedral.kernel
+#print axioms CatLib.Dihedral.image
+#print axioms CatLib.Dihedral.exact_sequence

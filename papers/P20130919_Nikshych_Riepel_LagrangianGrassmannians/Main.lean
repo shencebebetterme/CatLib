@@ -17,6 +17,7 @@ public import CatLib.FusionCategory.Pointed.Bitransitive.Reverse
 public import CatLib.FusionCategory.Pointed.Bitransitive.Direction
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.Complement
 public import CatLib.FusionCategory.Pointed.CyclicOrbit.Odd
+public import CatLib.FusionCategory.Pointed.CyclicOrbit.Dihedral
 
 /-! # Categorical Lagrangian Grassmannians and Brauer-Picard groups of pointed fusion categories
 
@@ -255,3 +256,27 @@ open CatLib CatLib.TwistedGradedVec CatLib.FusionCenter
 #check CatLib.Dihedral.point_surjective
 #check CatLib.Dihedral.distinguished
 #check CatLib.Dihedral.orbit_card
+
+-- Odd dihedral groups, Lemma 11.1, Corollary 11.2 and Remark 11.4 through Corollary 11.6.
+#check CatLib.ScalarCocycle.monomial
+#check CatLib.ScalarCocycle.pow_index
+#check CatLib.ScalarCocycle.cyclic
+#check CatLib.ScalarCocycle.cyclic_index
+#check CatLib.ScalarCocycle.coprime_indices
+#check CatLib.SquareAction.elementary
+#check CatLib.SquareAction.squares
+#check CatLib.SquareAction.regular
+#check CatLib.SquareAction.kernel
+#check CatLib.SquareAction.image
+#check CatLib.TwistedGradedVec.outerStabilizer
+#check CatLib.TwistedGradedVec.cyclic_kernel
+#check CatLib.TwistedGradedVec.cyclic_image
+#check CatLib.TwistedGradedVec.cyclic_sequence
+#check CatLib.Dihedral.ker_project
+#check CatLib.Dihedral.surjective
+#check CatLib.Dihedral.outerEquiv
+#check CatLib.Dihedral.multiplier
+#check CatLib.Dihedral.stabilizer
+#check CatLib.Dihedral.kernel
+#check CatLib.Dihedral.image
+#check CatLib.Dihedral.exact_sequence
