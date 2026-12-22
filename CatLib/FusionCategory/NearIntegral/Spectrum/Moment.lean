@@ -72,21 +72,20 @@ omit W in
 private theorem moment_aux {T : Type*} [Category* T] [BraidedFusionCategory ℂ T]
     [Fintype (SimpleClass T)] (R : RibbonStructure T) (hm : R.IsModular ℂ)
     (i : SimpleClass T) (ne : i ≠ fusionUnitClass ℂ) :
-    ∃ f : ℕ, (∑ j, ribbonSimpleDimension R j ^ 2) * (f : ℂ) =
+    (∑ j, ribbonSimpleDimension R j ^ 2) *
+      (fusionMultiplicity ℂ i.rep i.rep (fusionDualClass ℂ i).rep : ℂ) =
       ∑ j, (R.sMatrix ℂ i j ^ 3 / ribbonSimpleDimension R j -
         R.sMatrix ℂ i j * ribbonSimpleDimension R j) := by
   have o := sMatrix_orthogonality R hm i (fusionUnitClass ℂ)
   simp only [ite_eq_right ne, sMatrix_move_dual_over ℂ R hm, sMatrix_vacuum,
     ribbonTrace_id_eq_ribbonSimpleDimension, ribbonSimpleDimension_dual_over ℂ R] at o
-  refine ⟨fusionMultiplicity ℂ i.rep i.rep (fusionDualClass ℂ i).rep,?_⟩
   rw [sum_sub_distrib,o,sub_zero, categorical_verlinde R hm i i (fusionDualClass ℂ i)]
   simp only [fusionDualClass_involutive ℂ _, pow_succ, pow_zero, one_mul]
 
 theorem moment :
-    ∃ f : ℕ, G^2 * (f : ℂ) = ∑ i : L, ((E i)^3 / D i - E i * D i) := by
+    G^2 * (fusionMultiplicity ℂ z.rep z.rep (fusionDualClass ℂ z).rep : ℂ) = ∑ i : L, ((E i)^3 / D i - E i * D i) := by
   have ne : z ≠ u := fun e => W.nontrivial (by rw [e]; exact unit (p:=p))
-  obtain ⟨f,eq⟩ := moment_aux (r) (centerRibbon_isModular p W.hs) z ne
-  refine ⟨f,?_⟩
+  have eq := moment_aux (r) (centerRibbon_isModular p W.hs) z ne
   rw [← W.square] at eq
   simpa only [W.row,W.dim_eq] using eq
 

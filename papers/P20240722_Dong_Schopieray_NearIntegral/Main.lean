@@ -21,6 +21,7 @@ public import CatLib.FusionCategory.NearIntegral.Translation.Dual
 public import CatLib.FusionCategory.NearIntegral.Squarefree
 public import CatLib.FusionCategory.NearIntegral.TraceTest
 public import CatLib.FusionCategory.NearIntegral.TraceBound
+public import CatLib.FusionCategory.NearIntegral.Spectrum.Cubic
 
 /-! # Near-integral fusion
 
@@ -406,3 +407,18 @@ open CatLib
 #check IsNearIntegralAt.repeated_trace_bound
 #check IsNearIntegralAt.commutative_of_trace_bound
 #check IsNearIntegralAt.commutative_of_squarefree_bound
+
+-- The complete cubic moment and the overlap with induction.
+#check IsNearIntegralAt.Spectrum.Column.traceValue
+#check IsNearIntegralAt.Spectrum.Column.trace_eq
+#check IsNearIntegralAt.Spectrum.Column.dimension_sum
+#check IsNearIntegralAt.Spectrum.Column.cubic_term
+#check IsNearIntegralAt.Spectrum.Column.exact_moment
+#check IsNearIntegralAt.Spectrum.Column.self_dual
+#check IsNearIntegralAt.Spectrum.Column.vacuum_one
+#check IsNearIntegralAt.Spectrum.Column.masses
+#check IsNearIntegralAt.Spectrum.Column.positive
+#check IsNearIntegralAt.Spectrum.Column.gram_identity
+#check IsNearIntegralAt.Spectrum.Column.residual
+#check IsNearIntegralAt.Spectrum.Column.upper
+#check IsNearIntegralAt.Spectrum.Column.minimal

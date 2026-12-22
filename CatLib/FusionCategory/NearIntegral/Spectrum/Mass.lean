@@ -137,12 +137,13 @@ of the ordinary central lifts. -/
 theorem mass (sf : Squarefree (m^2*N+4)) : ∃ f : ℕ,
     N * (f : ℤ) = m^2 * ∑ i : L, weight ρ i := by
   obtain ⟨π,s⟩ := W.signed
-  obtain ⟨f,e⟩ := W.moment
+  have e := W.moment
   have w := fun i => W.pair_term h i (π i) (s i) (fun a => by
     rw [← (W.pair_of_pos h i (π i) (s i) a).2]
     exact W.extreme h sf i a)
   simp_rw [w] at e
   rw [sum_add_distrib,← mul_sum,← mul_sum,Equiv.sum_comp π (fun i => (weight ρ i : ℂ)),← add_mul] at e
+  let f := fusionMultiplicity ℂ z.rep z.rep (fusionDualClass ℂ z).rep
   refine ⟨f,?_⟩
   have t : (N : ℂ)*f = (m : ℂ)^2 * ∑ i : L, (weight ρ i : ℂ) := by
     apply mul_left_cancel₀ (pow_ne_zero 2 (sphericalGlobalDimension_ne_zero p W.hs))

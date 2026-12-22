@@ -19,6 +19,7 @@ import CatLib.FusionCategory.NearIntegral.Translation.Dual
 import CatLib.FusionCategory.NearIntegral.Squarefree
 import CatLib.FusionCategory.NearIntegral.TraceTest
 import CatLib.FusionCategory.NearIntegral.TraceBound
+import CatLib.FusionCategory.NearIntegral.Spectrum.Cubic
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -409,3 +410,18 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.repeated_trace_bound
 #print axioms IsNearIntegralAt.commutative_of_trace_bound
 #print axioms IsNearIntegralAt.commutative_of_squarefree_bound
+
+-- The complete cubic moment and the overlap with induction.
+#print axioms IsNearIntegralAt.Spectrum.Column.traceValue
+#print axioms IsNearIntegralAt.Spectrum.Column.trace_eq
+#print axioms IsNearIntegralAt.Spectrum.Column.dimension_sum
+#print axioms IsNearIntegralAt.Spectrum.Column.cubic_term
+#print axioms IsNearIntegralAt.Spectrum.Column.exact_moment
+#print axioms IsNearIntegralAt.Spectrum.Column.self_dual
+#print axioms IsNearIntegralAt.Spectrum.Column.vacuum_one
+#print axioms IsNearIntegralAt.Spectrum.Column.masses
+#print axioms IsNearIntegralAt.Spectrum.Column.positive
+#print axioms IsNearIntegralAt.Spectrum.Column.gram_identity
+#print axioms IsNearIntegralAt.Spectrum.Column.residual
+#print axioms IsNearIntegralAt.Spectrum.Column.upper
+#print axioms IsNearIntegralAt.Spectrum.Column.minimal

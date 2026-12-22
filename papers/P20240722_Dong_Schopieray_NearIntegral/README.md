@@ -117,6 +117,19 @@ Lean checks both the completeness of the searches and their outputs by kernel re
 3. Write P for the sum of squared dimensions over central simples with b = 0. The [Verlinde formula](../../CatLib/FusionCategory/NearIntegral/Spectrum/Moment.lean) for the multiplicity f of z* in z ⊗ z, after subtracting the orthogonality sum, has terms E³/d − Ed. The ±1 terms vanish. The two other sets are paired by the Galois permutation. [Summing](../../CatLib/FusionCategory/NearIntegral/Spectrum/Mass.lean) gives Nf = m²P.
 4. The [forgetful functor](../../CatLib/FusionCategory/NearIntegral/Spectrum/Lifts.lean) is fully faithful on these lifts. Indeed the only one meeting the induced unit is the unit, by uniqueness of the pivotal character line. Therefore P is the sum over a nonempty subset of the ordinary simples. Coprimality gives N ∣ P, forcing P = N. Every ordinary simple then commutes with every object by its half-braiding.
 
+### The full cubic moment
+
+The [exact formula](../../CatLib/FusionCategory/NearIntegral/Spectrum/Exact.lean) holds without arithmetic restrictions. Let z denote the Galois image of the unit and f the multiplicity of z in z ⊗ z. For each simple i of the center use a, b, c as above. Take k = 0 for a = 0 and otherwise set
+
+```
+k = N(c−b)² / (a² + Nbc).
+2N² f = ∑ᵢ aᵢ² kᵢ.
+```
+
+The first quotient is an integer by the integrality of both eigenvalues. To obtain the sum, conjugate the cubic Verlinde formula, rescale it by dim(z)² and add it to the original formula. Each summand factors using N(d + E) = dim(C) a. The term at z is strictly positive.
+
+[Bounds](../../CatLib/FusionCategory/NearIntegral/Spectrum/Cubic.lean) give 1 ≤ f ≤ m². The Galois row is self-dual and meets the induced unit once. The restriction Gram identity at (z,z) has left side 1 + m². On the right the unit contributes 1 and z contributes f. When κ = N the bound is sharp and every other constituent of the induced unit has zero multiplicity in z ⊗ z.
+
 ### A finite test even when Δ has a square factor
 
 [TraceTest](../../CatLib/FusionCategory/NearIntegral/TraceTest.lean) is a second sufficient criterion in any rank. Set M = m²N. Form the finite set T of integers 0 < k < M for which M(M+4)k(k+4) is a square. Lean proves commutativity if N is coprime to m²∏_{k∈T}(M−k). The kernel checks the examples (N,m) = (16,1), (36,1) and (49,2).
