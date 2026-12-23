@@ -9,6 +9,7 @@ public import CatLib.HopfAlgebra.HigherIndicators.Returns
 public import CatLib.HopfAlgebra.HigherIndicators.RationalCenter
 public import CatLib.HopfAlgebra.HigherIndicators.InducedCharacter
 public import CatLib.HopfAlgebra.HigherIndicators.Winding
+public import CatLib.HopfAlgebra.HigherIndicators.WindingContraction
 
 /-! # Kashina, Sommerhäuser and Zhu, On Higher Frobenius-Schur Indicators -/
 
@@ -161,3 +162,28 @@ open CatLib CatLib.HigherIndicator
 #check trace_winding
 #check first_winding
 #check galois_winding
+
+-- §§2.1–2.2, centrality and contractions.
+#check Sweedler.Cocomm
+#check Sweedler.Cocomm.swap
+#check Sweedler.shift
+#check Sweedler.shift_delta
+#check Sweedler.Cocomm.rotate
+#check Sweedler.Cocomm.translate
+#check Sweedler.columns_apply
+#check Sweedler.columns_prod
+#check Sweedler.delta_power
+#check Sweedler.binary_delta
+#check Sweedler.trace_shift
+#check Sweedler.Cocomm.contract
+#check Sweedler.interleave
+#check Sweedler.slide_inner
+#check Sweedler.slide_outer
+#check HigherIndicator.integral_cocomm
+#check HigherIndicator.slide_left
+#check HigherIndicator.slide_right
+#check HigherIndicator.winding_central
+#check HigherIndicator.ordinary_central
+#check HigherIndicator.winding_contract
+#check HigherIndicator.dual_cocomm_iff
+#check HigherIndicator.contract_cocomm

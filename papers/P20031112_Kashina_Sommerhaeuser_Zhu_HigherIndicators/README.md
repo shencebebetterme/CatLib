@@ -20,6 +20,20 @@ sends in+j to σ(j)m+τ(i) for σ of degree n and τ of degree m.
 [Iteration](../../CatLib/HopfAlgebra/HigherIndicators/PermutationPower.lean)
 makes Sweedler powers a right action of this monoid, including degree zero.
 
+For §2.1, [cyclic symmetry](../../CatLib/HopfAlgebra/HigherIndicators/CyclicCoproduct.lean)
+and [two integral identities](../../CatLib/HopfAlgebra/HigherIndicators/IntegralSlide.lean)
+give [centrality](../../CatLib/HopfAlgebra/HigherIndicators/WindingCentral.lean)
+of every coprime winding power of the integral, including the ordinary
+powers, over any characteristic-zero field.
+
+Section 2.2 concerns arbitrary cocommutative inputs. The
+[column formula](../../CatLib/HopfAlgebra/HigherIndicators/PowerCoproduct.lean)
+computes the coproduct of an arbitrary permutation power. For coprime
+windings, [the two contractions](../../CatLib/HopfAlgebra/HigherIndicators/WindingContraction.lean)
+against a cocommutative functional agree. The proof also works over a
+commutative semiring for a functional satisfying f(ab) = f(ba).
+This result does not assert cocommutativity of the winding power.
+
 In [§2.3](../../CatLib/HopfAlgebra/HigherIndicators/Winding.lean),
 `trace_winding` evaluates the trace of the diagonal action followed by
 r rotations at **every** element of H. The answer is the character on
@@ -72,5 +86,5 @@ in this notation. The identity permutation recovers `HopfIndicator.power`.
   center for double modules.
 
 Remaining topics include the sequence calculus in §§1.4–1.6, the
-centrality and contraction identities in §§2.1–2.2, the annihilator criterion for matrix indecomposability and the examples
+annihilator criterion for matrix indecomposability and the examples
 in §§4 and 7.
