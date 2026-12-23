@@ -103,6 +103,14 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   holds for every finite quotient with the paper's torus relations and admissible
   symmetrizer. `simple_of_layer` deduces injectivity on H if this span contains
   the first coradical stage.
+- **Theorem 5.1, coradical bound.** In a [triangular decomposition](../../CatLib/HopfAlgebra/TriangularDecomposition.lean)
+  with Borel projections p and n and toral projection r, the convolution
+  p ∗ (S ∘ r) ∗ n recovers the identity. On the first coradical stage this gives
+  x = p(x) − r(x) + n(x). The [dual generators](../../CatLib/HopfAlgebra/CoradicalGenerators.lean)
+  of each Borel give a dimension bound on its first layer. The independent
+  translates attain that bound. [Borel.simple](../../CatLib/HopfAlgebra/Quantum/BorelLayer.lean)
+  therefore needs no coradical hypothesis. Its inputs include the Borel projections
+  with their product formulas and generating presentations of the dual algebras.
 
-The first coradical bound for the small quantum group and Theorems 5.3 and 5.7
-remain open in this reader.
+Deriving the Borel data from the quantum group construction and Theorems 5.3 and
+5.7 remain open in this reader.

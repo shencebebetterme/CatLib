@@ -15,6 +15,7 @@ public import CatLib.HopfAlgebra.QuasiExponent.Filtered
 public import CatLib.HopfAlgebra.QuasiExponent.PeriodDeterminant
 public import CatLib.HopfAlgebra.QuasiExponent.QuantumGroup
 public import CatLib.HopfAlgebra.Quantum.FirstLayer
+public import CatLib.HopfAlgebra.Quantum.BorelLayer
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -238,3 +239,24 @@ open CatLib
 #check QuantumGroup.layer_independent
 #check QuantumGroup.layer_injective
 #check QuantumGroup.simple_of_layer
+
+-- The first coradical bound from Borel projections and generators of their duals.
+#check TriangularDecomposition.product
+#check TriangularDecomposition.cv_product
+#check TriangularDecomposition.anti_product
+#check TriangularDecomposition.reconstruction
+#check TriangularDecomposition.first_order
+#check CoradicalGenerators.Presentation
+#check CoradicalGenerators.coordinate
+#check CoradicalGenerators.detects
+#check CoradicalGenerators.dimension
+#check CoradicalGenerators.image_eq_span
+#check QuantumGroup.first_map
+#check QuantumGroup.layer_first
+#check QuantumGroup.halfIndex_injective
+#check QuantumGroup.Half
+#check QuantumGroup.Half.fixed
+#check QuantumGroup.Half.mem
+#check QuantumGroup.Borel.Products
+#check QuantumGroup.Borel.coradical
+#check QuantumGroup.Borel.simple
