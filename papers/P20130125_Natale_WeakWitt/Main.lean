@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.PrimeDegrees.SmallDimensions
 public import papers.P20130125_Natale_WeakWitt.MissingOrders
 public import CatLib.FusionCategory.SuperWitt.WeakPointed
 public import CatLib.FusionCategory.Witt.WeakCenter
+public import CatLib.Models.WZW.WittGeneration.Natale
 
 /-! # Natale, On weakly group-theoretical non-degenerate braided fusion categories -/
 
@@ -85,3 +86,27 @@ open CatLib
 -- Corollary 6.5. Integral nilpotent presentations of the center.
 #check Witt.IsCenter.integral_nilpotent
 #check Witt.integral_nilpotent_center
+
+-- Corollary 6.3. Generation by type A at levels one and two.
+#check TorsionCongruence.one
+#check TorsionCongruence.eighth
+#check Signature.Pointed.Presents.eighth
+#check Signature.Pointed.split_product
+#check Witt.anisotropic_of_squarefree
+#check Signature.Pointed.two_square
+#check Signature.Pointed.primary_mem
+#check Fermionic.ising_le
+#check Fermionic.weak_mem
+#check WZW.Generation.presents
+#check WZW.Generation.crossing
+#check WZW.Generation.embedding_test
+#check WZW.Generation.difference
+#check WZW.Generation.generate
+#check WZW.Generation.gauss_one
+#check WZW.Generation.global_one
+#check WZW.Generation.quantum_two
+#check WZW.Generation.typeA_le
+#check WZW.Generation.ising
+#check WZW.Generation.pointed_le
+#check WZW.Generation.weak_typeA
+#check WZW.Generation.weak_affine

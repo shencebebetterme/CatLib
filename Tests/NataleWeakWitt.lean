@@ -10,6 +10,7 @@ import CatLib.FusionCategory.PrimeDegrees.SmallDimensions
 import papers.P20130125_Natale_WeakWitt.MissingOrders
 import CatLib.FusionCategory.SuperWitt.WeakPointed
 import CatLib.FusionCategory.Witt.WeakCenter
+import CatLib.Models.WZW.WittGeneration.Natale
 
 /-! # Natale, On weakly group-theoretical non-degenerate braided fusion categories -/
 
@@ -95,3 +96,27 @@ example {K : Type} [Field K] [IsAlgClosed K] [CharZero K] (Z : Model K)
 -- Corollary 6.5. Integral nilpotent presentations of the center.
 #print axioms Witt.IsCenter.integral_nilpotent
 #print axioms Witt.integral_nilpotent_center
+
+-- Corollary 6.3. Generation by type A at levels one and two.
+#print axioms TorsionCongruence.one
+#print axioms TorsionCongruence.eighth
+#print axioms Signature.Pointed.Presents.eighth
+#print axioms Signature.Pointed.split_product
+#print axioms Witt.anisotropic_of_squarefree
+#print axioms Signature.Pointed.two_square
+#print axioms Signature.Pointed.primary_mem
+#print axioms Fermionic.ising_le
+#print axioms Fermionic.weak_mem
+#print axioms WZW.Generation.presents
+#print axioms WZW.Generation.crossing
+#print axioms WZW.Generation.embedding_test
+#print axioms WZW.Generation.difference
+#print axioms WZW.Generation.generate
+#print axioms WZW.Generation.gauss_one
+#print axioms WZW.Generation.global_one
+#print axioms WZW.Generation.quantum_two
+#print axioms WZW.Generation.typeA_le
+#print axioms WZW.Generation.ising
+#print axioms WZW.Generation.pointed_le
+#print axioms WZW.Generation.weak_typeA
+#print axioms WZW.Generation.weak_affine
