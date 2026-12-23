@@ -20,6 +20,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Modules
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.AlgebraDouble
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.BothSides
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.ScalarCoend
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.DoubleFormula
 
 /-! # The double of a Hopf monad
 
@@ -537,3 +538,49 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #check CatLib.HopfDouble.ScalarSum.inCenter_universal
 #check CatLib.HopfDouble.ScalarSum.centerHopf
 #check CatLib.HopfDouble.ScalarSum.center_invertible
+
+-- Section 8.6 and the explicit coend R-matrix of the double in Section 8.8.
+#check CatLib.HopfDouble.Braided.Coefficient.coaction
+#check CatLib.HopfDouble.Braided.Coefficient.two_part
+#check CatLib.HopfDouble.Braided.Coefficient.square
+#check CatLib.HopfDouble.Braided.Coefficient.straight
+#check CatLib.HopfDouble.Braided.Coefficient.encode
+#check CatLib.HopfDouble.Braided.Coefficient.decode
+#check CatLib.HopfDouble.Braided.Coefficient.formula
+#check CatLib.HopfDouble.Braided.Coefficient.unique
+#check CatLib.HopfDouble.Braided.Coefficient.matrix
+#check CatLib.HopfDouble.Braided.Coefficient.right_crossing
+#check CatLib.HopfDouble.Braided.Coefficient.reverse_input
+#check CatLib.HopfDouble.Braided.Coefficient.left_crossing
+#check CatLib.HopfDouble.Braided.Coefficient.counit
+#check CatLib.HopfDouble.Braided.Coefficient.counit_spec
+#check CatLib.HopfDouble.Braided.Coefficient.discard
+#check CatLib.HopfDouble.Braided.Coefficient.reduce
+#check CatLib.Bimonad.Comparison.pullBraiding
+#check CatLib.Bimonad.Comparison.pull_braided
+#check CatLib.Bimonad.Comparison.pull_crossing
+#check CatLib.Bimonad.Comparison.pull_matrix
+#check CatLib.Bimonad.transported_eq
+#check CatLib.Bimonad.Augmented.Central.arrow
+#check CatLib.Bimonad.Augmented.Central.comparison_eq
+#check CatLib.Bimonad.Augmented.Central.first
+#check CatLib.Bimonad.Augmented.Central.comparison_part
+#check CatLib.Bimonad.Augmented.Central.matrix_transfer
+#check CatLib.HopfDouble.Braided.Insert.place
+#check CatLib.HopfDouble.Braided.Insert.tensor
+#check CatLib.HopfDouble.Braided.Insert.comparison
+#check CatLib.HopfDouble.Braided.Insert.unit_formula
+#check CatLib.HopfDouble.Braided.Insert.free
+#check CatLib.HopfDouble.Braided.Insert.first_spec
+#check CatLib.HopfDouble.Braided.Insert.second_spec
+#check CatLib.HopfDouble.Braided.Insert.matrix
+#check CatLib.HopfDouble.Braided.Double.create
+#check CatLib.HopfDouble.Braided.Double.coefficient
+#check CatLib.HopfDouble.Braided.Double.coefficient_app
+#check CatLib.HopfDouble.Braided.Double.encoded
+#check CatLib.HopfDouble.Braided.Double.dualCounit
+#check CatLib.HopfDouble.Braided.Double.coendUnit
+#check CatLib.HopfDouble.Braided.Double.unit_formula
+#check CatLib.HopfDouble.Braided.Double.first_formula
+#check CatLib.HopfDouble.Braided.Double.second_formula
+#check CatLib.HopfDouble.Braided.Double.diagram

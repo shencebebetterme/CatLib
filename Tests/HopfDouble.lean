@@ -20,6 +20,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Modules
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.AlgebraDouble
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.BothSides
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.ScalarCoend
+import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.DoubleFormula
 
 /-! # The double of a Hopf monad
 
@@ -537,3 +538,49 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #print axioms CatLib.HopfDouble.ScalarSum.inCenter_universal
 #print axioms CatLib.HopfDouble.ScalarSum.centerHopf
 #print axioms CatLib.HopfDouble.ScalarSum.center_invertible
+
+-- Section 8.6 and the explicit coend R-matrix of the double in Section 8.8.
+#print axioms CatLib.HopfDouble.Braided.Coefficient.coaction
+#print axioms CatLib.HopfDouble.Braided.Coefficient.two_part
+#print axioms CatLib.HopfDouble.Braided.Coefficient.square
+#print axioms CatLib.HopfDouble.Braided.Coefficient.straight
+#print axioms CatLib.HopfDouble.Braided.Coefficient.encode
+#print axioms CatLib.HopfDouble.Braided.Coefficient.decode
+#print axioms CatLib.HopfDouble.Braided.Coefficient.formula
+#print axioms CatLib.HopfDouble.Braided.Coefficient.unique
+#print axioms CatLib.HopfDouble.Braided.Coefficient.matrix
+#print axioms CatLib.HopfDouble.Braided.Coefficient.right_crossing
+#print axioms CatLib.HopfDouble.Braided.Coefficient.reverse_input
+#print axioms CatLib.HopfDouble.Braided.Coefficient.left_crossing
+#print axioms CatLib.HopfDouble.Braided.Coefficient.counit
+#print axioms CatLib.HopfDouble.Braided.Coefficient.counit_spec
+#print axioms CatLib.HopfDouble.Braided.Coefficient.discard
+#print axioms CatLib.HopfDouble.Braided.Coefficient.reduce
+#print axioms CatLib.Bimonad.Comparison.pullBraiding
+#print axioms CatLib.Bimonad.Comparison.pull_braided
+#print axioms CatLib.Bimonad.Comparison.pull_crossing
+#print axioms CatLib.Bimonad.Comparison.pull_matrix
+#print axioms CatLib.Bimonad.transported_eq
+#print axioms CatLib.Bimonad.Augmented.Central.arrow
+#print axioms CatLib.Bimonad.Augmented.Central.comparison_eq
+#print axioms CatLib.Bimonad.Augmented.Central.first
+#print axioms CatLib.Bimonad.Augmented.Central.comparison_part
+#print axioms CatLib.Bimonad.Augmented.Central.matrix_transfer
+#print axioms CatLib.HopfDouble.Braided.Insert.place
+#print axioms CatLib.HopfDouble.Braided.Insert.tensor
+#print axioms CatLib.HopfDouble.Braided.Insert.comparison
+#print axioms CatLib.HopfDouble.Braided.Insert.unit_formula
+#print axioms CatLib.HopfDouble.Braided.Insert.free
+#print axioms CatLib.HopfDouble.Braided.Insert.first_spec
+#print axioms CatLib.HopfDouble.Braided.Insert.second_spec
+#print axioms CatLib.HopfDouble.Braided.Insert.matrix
+#print axioms CatLib.HopfDouble.Braided.Double.create
+#print axioms CatLib.HopfDouble.Braided.Double.coefficient
+#print axioms CatLib.HopfDouble.Braided.Double.coefficient_app
+#print axioms CatLib.HopfDouble.Braided.Double.encoded
+#print axioms CatLib.HopfDouble.Braided.Double.dualCounit
+#print axioms CatLib.HopfDouble.Braided.Double.coendUnit
+#print axioms CatLib.HopfDouble.Braided.Double.unit_formula
+#print axioms CatLib.HopfDouble.Braided.Double.first_formula
+#print axioms CatLib.HopfDouble.Braided.Double.second_formula
+#print axioms CatLib.HopfDouble.Braided.Double.diagram
