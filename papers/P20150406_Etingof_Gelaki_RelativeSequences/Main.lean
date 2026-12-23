@@ -50,6 +50,7 @@ public import CatLib.TensorCategory.RelativeSequence.ExchangeRepresentative
 public import CatLib.TensorCategory.RelativeSequence.ExchangeRestriction
 public import CatLib.TensorCategory.RelativeSequence.ExchangeComparison
 public import CatLib.TensorCategory.RelativeSequence.ExtensionAlgebra
+public import CatLib.TensorCategory.Module.InductionExactness
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -870,3 +871,19 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RelativeSequence.slice_end
 #check CatLib.RelativeSequence.slice_modules
 #check CatLib.RelativeSequence.Extension.modules
+
+-- Proposition 2.14 and Question 2.15 for arbitrary tensor inclusions.
+#check CatLib.RightModules.exists_semisimple_regular
+#check CatLib.RightModules.semisimple_map_regular
+#check CatLib.RightModules.exact_of_semisimple_regular
+#check CatLib.InducedModule.reverseModule
+#check CatLib.InducedModule.imageEquivalence
+#check CatLib.InducedModule.ofFlip
+#check CatLib.InducedModule.imageSlice
+#check CatLib.InducedModule.reverseProduct
+#check CatLib.InducedModule.pairComparison
+#check CatLib.InducedModule.imageProduct
+#check CatLib.InducedModule.inducedSlice
+#check CatLib.InducedModule.universal
+#check CatLib.InducedModule.exists_exact
+#check CatLib.InducedModule.exact
