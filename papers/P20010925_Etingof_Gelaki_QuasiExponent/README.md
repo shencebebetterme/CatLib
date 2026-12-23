@@ -95,6 +95,17 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   In the triangular case the Drinfeld element supplies this grouplike. The Chevalley
   property gives a Hopf quotient with kernel the Jacobson radical, so A is semisimple
   and the answer is exp(A).
+- **Presentation caveat at the start of [§5](https://arxiv.org/pdf/math/0109196v2#page=8).**
+  The paper intends the finite quantum group. If its additional displayed
+  relations are taken as a complete list on top of the ordinary
+  Drinfeld–Jimbo relations, [the resulting algebra](../../CatLib/HopfAlgebra/Quantum/SimplePowers.lean)
+  is already infinite-dimensional in type A₂ for every primitive root
+  of order p > 2. This includes primes p ≥ 5, coprime to det A = 3.
+  In the [three-oscillator module](../../CatLib/HopfAlgebra/Quantum/Oscillator.lean)
+  both directions on the middle string stop at multiples of p, giving
+  [all the displayed powers](../../CatLib/HopfAlgebra/Quantum/OscillatorPowers.lean).
+  Yet (E₁E₂)ᵐ sends the basis vector at (0,0,0) to the one at (m,0,−m).
+  The powers are linearly independent even in the universal quotient.
 - **Theorem 5.1, first layer.** [Toral separation](../../CatLib/HopfAlgebra/Quantum/ToralFaithful.lean)
   uses the adjugate matrix and coprimality with the determinant. Positivity and
   indecomposability of the Cartan matrix force every simple-root generator to survive

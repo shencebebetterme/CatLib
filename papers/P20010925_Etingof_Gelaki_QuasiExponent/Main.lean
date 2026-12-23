@@ -25,6 +25,7 @@ public import CatLib.HopfAlgebra.Quantum.LowestBounds
 public import CatLib.HopfAlgebra.Quantum.MinusculeBounds
 public import CatLib.HopfAlgebra.Quantum.ClassicalBounds
 public import CatLib.HopfAlgebra.Quantum.OddVectorBounds
+public import CatLib.HopfAlgebra.Quantum.SimplePowers
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -499,3 +500,31 @@ open CatLib
 #check QuantumGroup.OddVector.form
 #check QuantumGroup.OddVector.moves
 #check QuantumGroup.Borel.Canonical.typeB_bounds
+
+-- Section 5, the literal simple-root presentation in type A₂.
+#check QuantumGroup.SimplePower
+#check QuantumGroup.simpleIdeal
+#check QuantumGroup.SimpleQuotient
+#check QuantumGroup.project
+#check QuantumGroup.simple_powers
+#check QuantumGroup.powerLift
+#check QuantumGroup.powerLift_project
+#check QuantumGroup.Oscillator.datum
+#check QuantumGroup.Oscillator.stop
+#check QuantumGroup.Oscillator.recurrence
+#check QuantumGroup.Oscillator.diff
+#check QuantumGroup.Oscillator.genOp
+#check QuantumGroup.Oscillator.apply
+#check QuantumGroup.Oscillator.expansion
+#check QuantumGroup.Oscillator.both
+#check QuantumGroup.Oscillator.relations
+#check QuantumGroup.Oscillator.multiple
+#check QuantumGroup.Oscillator.descending
+#check QuantumGroup.Oscillator.ascending
+#check QuantumGroup.Oscillator.nilpotent
+#check QuantumGroup.Oscillator.toral
+#check QuantumGroup.Oscillator.shift
+#check QuantumGroup.Oscillator.independent
+#check QuantumGroup.Oscillator.shift_independent
+#check QuantumGroup.Oscillator.admissible
+#check QuantumGroup.Oscillator.infinite
