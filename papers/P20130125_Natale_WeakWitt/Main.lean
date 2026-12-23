@@ -11,6 +11,7 @@ public import papers.P20130125_Natale_WeakWitt.MissingOrders
 public import CatLib.FusionCategory.SuperWitt.WeakPointed
 public import CatLib.FusionCategory.Witt.WeakCenter
 public import CatLib.Models.WZW.WittGeneration.Natale
+public import CatLib.Models.WZW.WittGeneration.Forms
 
 /-! # Natale, On weakly group-theoretical non-degenerate braided fusion categories -/
 
@@ -110,3 +111,34 @@ open CatLib
 #check WZW.Generation.pointed_le
 #check WZW.Generation.weak_typeA
 #check WZW.Generation.weak_affine
+
+-- Corollary 6.3. Algebraic descent and change of field for Witt groups.
+#check ScalarExtension.Specializes.unique
+#check ScalarExtension.Specializes.eventually
+#check ScalarExtension.Specializes.tensor
+#check ScalarExtension.iso_descent
+#check ScalarExtension.etale_descent
+#check Witt.ChangeField.common
+#check Witt.ChangeField.dimension
+#check Witt.ChangeField.lagrangian
+#check Witt.ChangeField.zero
+#check Witt.ChangeField.product
+#check Witt.ChangeField.embedding
+#check Witt.ChangeField.injective
+#check Witt.ChangeField.algebraic
+#check Witt.ChangeField.form
+#check Witt.ChangeField.tower
+#check Witt.ChangeField.trans
+#check Witt.ChangeField.exists_form
+#check Witt.ChangeField.surjective
+#check Witt.ChangeField.equivalence
+#check Witt.ChangeField.transport
+#check Witt.ChangeField.properties
+#check Witt.ChangeField.weak
+#check WZW.Generation.form
+#check WZW.Generation.Form.over
+#check WZW.Generation.Form.class_eq
+#check WZW.Generation.independent
+#check WZW.Generation.weak_generated
+#check WZW.Generation.weak_affine_over
+#check WZW.Generation.weak_over

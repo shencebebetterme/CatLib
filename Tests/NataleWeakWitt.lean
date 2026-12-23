@@ -11,6 +11,7 @@ import papers.P20130125_Natale_WeakWitt.MissingOrders
 import CatLib.FusionCategory.SuperWitt.WeakPointed
 import CatLib.FusionCategory.Witt.WeakCenter
 import CatLib.Models.WZW.WittGeneration.Natale
+import CatLib.Models.WZW.WittGeneration.Forms
 
 /-! # Natale, On weakly group-theoretical non-degenerate braided fusion categories -/
 
@@ -120,3 +121,34 @@ example {K : Type} [Field K] [IsAlgClosed K] [CharZero K] (Z : Model K)
 #print axioms WZW.Generation.pointed_le
 #print axioms WZW.Generation.weak_typeA
 #print axioms WZW.Generation.weak_affine
+
+-- Corollary 6.3. Algebraic descent and change of field for Witt groups.
+#print axioms ScalarExtension.Specializes.unique
+#print axioms ScalarExtension.Specializes.eventually
+#print axioms ScalarExtension.Specializes.tensor
+#print axioms ScalarExtension.iso_descent
+#print axioms ScalarExtension.etale_descent
+#print axioms Witt.ChangeField.common
+#print axioms Witt.ChangeField.dimension
+#print axioms Witt.ChangeField.lagrangian
+#print axioms Witt.ChangeField.zero
+#print axioms Witt.ChangeField.product
+#print axioms Witt.ChangeField.embedding
+#print axioms Witt.ChangeField.injective
+#print axioms Witt.ChangeField.algebraic
+#print axioms Witt.ChangeField.form
+#print axioms Witt.ChangeField.tower
+#print axioms Witt.ChangeField.trans
+#print axioms Witt.ChangeField.exists_form
+#print axioms Witt.ChangeField.surjective
+#print axioms Witt.ChangeField.equivalence
+#print axioms Witt.ChangeField.transport
+#print axioms Witt.ChangeField.properties
+#print axioms Witt.ChangeField.weak
+#print axioms WZW.Generation.form
+#print axioms WZW.Generation.Form.over
+#print axioms WZW.Generation.Form.class_eq
+#print axioms WZW.Generation.independent
+#print axioms WZW.Generation.weak_generated
+#print axioms WZW.Generation.weak_affine_over
+#print axioms WZW.Generation.weak_over
