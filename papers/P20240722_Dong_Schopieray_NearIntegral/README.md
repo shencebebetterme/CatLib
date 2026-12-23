@@ -116,6 +116,12 @@ Apply the same pairing to the induced unit in the center. For each nonunit pair 
 
 [Applying this to the complement](../../CatLib/FusionCategory/NearIntegral/Odd.lean) proves commutativity when N is odd and the ambient rank is at most thirteen. It also gives the ambient rank modulo 16 as N + 1 in every rank. These results allow rational global FP dimension.
 
+### A discriminant obstruction in any rank
+
+Let the ordinary category have odd FP dimension N. In its center take a nonunit simple B with dimension t, vacuum multiplicity v and formal codegree f = N/t. Suppose that B and its dual are the only simples with those two invariants. If 4 does not divide v, [the discriminant theorem](../../CatLib/FusionCategory/Dimension/Odd/Discriminant.lean) gives a squarefree divisor of vf congruent to 3 modulo 4. For v = 1 or 2 that divisor divides f.
+
+The [restricted row](../../CatLib/FusionCategory/Dimension/Odd/Rows.lean) W is the normalized Hopf row of B multiplied by the restriction matrix. Its squared norm is vf and its bilinear square is zero. [Galois conjugation](../../CatLib/FusionCategory/Dimension/Odd/Orbit.lean) either fixes W or exchanges it with its complex conjugate. The entries of fW are algebraic integers. For each such entry z, the nonnegative integer −(z − z̄)² is 0 or 3 modulo 4. Products of any two of these integers are squares. Summing over one representative of each nonunit dual pair gives vf³, so their [common squarefree part](../../CatLib/NumberTheory/QuadraticOrbit.lean) is 3 modulo 4. This restriction applies independently of near-integrality.
+
 ### Proposition 4.4 in arbitrary rank under arithmetic hypotheses
 
 [Squarefree](../../CatLib/FusionCategory/NearIntegral/Squarefree.lean) proves commutativity when κ = mN, gcd(m,N) = 1 and Δ = m²N + 4 is squarefree. In particular this covers κ = N with N + 4 squarefree. The proof also constructs a lift to the Drinfeld center for every ordinary simple. It assumes irrational global FP dimension and uses no classification of the complement.

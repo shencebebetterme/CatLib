@@ -22,6 +22,7 @@ import CatLib.FusionCategory.NearIntegral.TraceBound
 import CatLib.FusionCategory.NearIntegral.Spectrum.Cubic
 import CatLib.FusionCategory.NearIntegral.Spectrum.PairBound
 import CatLib.FusionCategory.NearIntegral.Odd
+import CatLib.FusionCategory.Dimension.Odd.Discriminant
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -455,3 +456,20 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.commutative_of_complement
 #print axioms IsNearIntegralAt.odd_rank
 #print axioms IsNearIntegralAt.commutative_of_odd
+
+-- Restricted Hopf rows and the discriminant of a dual pair in any rank.
+#print axioms QuadraticOrbit.common
+#print axioms QuadraticOrbit.integral_gap
+#print axioms QuadraticOrbit.discriminant
+#print axioms OddDimension.Data.row_unit
+#print axioms OddDimension.Data.row_dual
+#print axioms OddDimension.Data.dual_row
+#print axioms OddDimension.Data.row_restrict
+#print axioms OddDimension.Data.row_product
+#print axioms OddDimension.Data.entry
+#print axioms OddDimension.Data.row_galois
+#print axioms OddDimension.Data.row_integral
+#print axioms OddDimension.Data.row_norm
+#print axioms OddDimension.Data.gap_sum
+#print axioms OddDimension.Data.discriminant_divisor
+#print axioms OddDimension.Data.codegree_divisor
