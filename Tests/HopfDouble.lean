@@ -8,6 +8,7 @@ module
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Words
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.OplaxCenter
+import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CenterProduct
 
 /-! # The double of a Hopf monad
 
@@ -170,3 +171,49 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #print axioms CatLib.HopfDouble.Centralizer.centerIso
 #print axioms CatLib.HopfDouble.Centralizer.over
 #print axioms CatLib.HopfDouble.Centralizer.inverse_over
+
+-- Theorem 5.6(b)–(c), Proposition 5.9 and tensor compatibility in Theorem 5.12.
+#print axioms CatLib.HopfDouble.Centralizer.stack
+#print axioms CatLib.HopfDouble.Centralizer.emptyPass
+#print axioms CatLib.HopfDouble.Centralizer.stack_natural
+#print axioms CatLib.HopfDouble.Centralizer.stack_post
+#print axioms CatLib.HopfDouble.Centralizer.stack_left
+#print axioms CatLib.HopfDouble.Centralizer.stack_right
+#print axioms CatLib.HopfDouble.Centralizer.stack_assoc
+#print axioms CatLib.HopfDouble.Centralizer.counit
+#print axioms CatLib.HopfDouble.Centralizer.delta
+#print axioms CatLib.HopfDouble.Centralizer.counit_spec
+#print axioms CatLib.HopfDouble.Centralizer.delta_spec
+#print axioms CatLib.HopfDouble.Centralizer.delta_natural
+#print axioms CatLib.HopfDouble.Centralizer.delta_post
+#print axioms CatLib.HopfDouble.Centralizer.delta_assoc
+#print axioms CatLib.HopfDouble.Centralizer.delta_left
+#print axioms CatLib.HopfDouble.Centralizer.delta_right
+#print axioms CatLib.HopfDouble.Centralizer.comonoidal
+#print axioms CatLib.HopfDouble.Centralizer.horizontal
+#print axioms CatLib.HopfDouble.Centralizer.vertical
+#print axioms CatLib.HopfDouble.Centralizer.interchange
+#print axioms CatLib.HopfDouble.Centralizer.horizontal_slide
+#print axioms CatLib.HopfDouble.Centralizer.vertical_close
+#print axioms CatLib.HopfDouble.Centralizer.Binary
+#print axioms CatLib.HopfDouble.Centralizer.stack_horizontal
+#print axioms CatLib.HopfDouble.Centralizer.lift_binary
+#print axioms CatLib.HopfDouble.Centralizer.stack_binary
+#print axioms CatLib.HopfDouble.Centralizer.binary_iff
+#print axioms CatLib.HopfDouble.Centralizer.close_stack
+#print axioms CatLib.HopfDouble.Centralizer.empty_binary
+#print axioms CatLib.HopfDouble.Centralizer.close_empty
+#print axioms CatLib.HopfDouble.Centralizer.unit_delta
+#print axioms CatLib.HopfDouble.Centralizer.unit_counit
+#print axioms CatLib.HopfDouble.Centralizer.part_binary
+#print axioms CatLib.HopfDouble.Centralizer.desc_binary
+#print axioms CatLib.HopfDouble.Centralizer.mul_delta
+#print axioms CatLib.HopfDouble.Centralizer.mul_counit
+#print axioms CatLib.HopfDouble.Centralizer.bimonad
+#print axioms CatLib.HopfDouble.Centralizer.Object.product
+#print axioms CatLib.HopfDouble.Centralizer.Object.one
+#print axioms CatLib.HopfDouble.Centralizer.Object.monoidal
+#print axioms CatLib.HopfDouble.Centralizer.Object.forgetMonoidal
+#print axioms CatLib.HopfDouble.Centralizer.comparisonMonoidal
+#print axioms CatLib.HopfDouble.Centralizer.strict_unit
+#print axioms CatLib.HopfDouble.Centralizer.strict_tensor

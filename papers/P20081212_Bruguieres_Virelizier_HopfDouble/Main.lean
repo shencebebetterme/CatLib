@@ -8,6 +8,7 @@ module
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Words
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.OplaxCenter
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CenterProduct
 
 /-! # The double of a Hopf monad
 
@@ -170,3 +171,49 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #check CatLib.HopfDouble.Centralizer.centerIso
 #check CatLib.HopfDouble.Centralizer.over
 #check CatLib.HopfDouble.Centralizer.inverse_over
+
+-- Theorem 5.6(b)–(c), Proposition 5.9 and tensor compatibility in Theorem 5.12.
+#check CatLib.HopfDouble.Centralizer.stack
+#check CatLib.HopfDouble.Centralizer.emptyPass
+#check CatLib.HopfDouble.Centralizer.stack_natural
+#check CatLib.HopfDouble.Centralizer.stack_post
+#check CatLib.HopfDouble.Centralizer.stack_left
+#check CatLib.HopfDouble.Centralizer.stack_right
+#check CatLib.HopfDouble.Centralizer.stack_assoc
+#check CatLib.HopfDouble.Centralizer.counit
+#check CatLib.HopfDouble.Centralizer.delta
+#check CatLib.HopfDouble.Centralizer.counit_spec
+#check CatLib.HopfDouble.Centralizer.delta_spec
+#check CatLib.HopfDouble.Centralizer.delta_natural
+#check CatLib.HopfDouble.Centralizer.delta_post
+#check CatLib.HopfDouble.Centralizer.delta_assoc
+#check CatLib.HopfDouble.Centralizer.delta_left
+#check CatLib.HopfDouble.Centralizer.delta_right
+#check CatLib.HopfDouble.Centralizer.comonoidal
+#check CatLib.HopfDouble.Centralizer.horizontal
+#check CatLib.HopfDouble.Centralizer.vertical
+#check CatLib.HopfDouble.Centralizer.interchange
+#check CatLib.HopfDouble.Centralizer.horizontal_slide
+#check CatLib.HopfDouble.Centralizer.vertical_close
+#check CatLib.HopfDouble.Centralizer.Binary
+#check CatLib.HopfDouble.Centralizer.stack_horizontal
+#check CatLib.HopfDouble.Centralizer.lift_binary
+#check CatLib.HopfDouble.Centralizer.stack_binary
+#check CatLib.HopfDouble.Centralizer.binary_iff
+#check CatLib.HopfDouble.Centralizer.close_stack
+#check CatLib.HopfDouble.Centralizer.empty_binary
+#check CatLib.HopfDouble.Centralizer.close_empty
+#check CatLib.HopfDouble.Centralizer.unit_delta
+#check CatLib.HopfDouble.Centralizer.unit_counit
+#check CatLib.HopfDouble.Centralizer.part_binary
+#check CatLib.HopfDouble.Centralizer.desc_binary
+#check CatLib.HopfDouble.Centralizer.mul_delta
+#check CatLib.HopfDouble.Centralizer.mul_counit
+#check CatLib.HopfDouble.Centralizer.bimonad
+#check CatLib.HopfDouble.Centralizer.Object.product
+#check CatLib.HopfDouble.Centralizer.Object.one
+#check CatLib.HopfDouble.Centralizer.Object.monoidal
+#check CatLib.HopfDouble.Centralizer.Object.forgetMonoidal
+#check CatLib.HopfDouble.Centralizer.comparisonMonoidal
+#check CatLib.HopfDouble.Centralizer.strict_unit
+#check CatLib.HopfDouble.Centralizer.strict_tensor
