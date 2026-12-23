@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Composition.Factors
 public import CatLib.FusionCategory.Composition.Refinement
 public import CatLib.FusionCategory.Composition.Representations
+public import CatLib.FusionCategory.Composition.Hopf
 
 /-! # Natale, A Jordan–Hölder theorem for weakly group-theoretical fusion categories -/
 
@@ -90,3 +91,20 @@ open CatLib
 #check FusionSeries.factors_rep
 #check FusionSeries.factors_groupTheoretical
 #check FusionSeries.groupFactors_morita
+
+-- Corollary 5.2. Central function factors of a nilpotent semisimple Hopf algebra.
+#check FiniteFunctions.mul_eval
+#check FiniteFunctions.simple
+#check FiniteModuleRep.GradingCenter.kills
+#check FiniteModuleRep.GradingCenter.augmentation_ideal
+#check FiniteModuleRep.GradingCenter.project_surjective
+#check FiniteModuleRep.GradingCenter.project_kernel
+#check FiniteModuleRep.GradingCenter.fiber_equivalence
+#check FusionSeries.FunctionSeries.simple
+#check FusionSeries.FunctionSeries.step
+#check FusionSeries.order_quotient
+#check FusionSeries.nilpotent_quotient
+#check FusionSeries.quotient_centers
+#check FusionSeries.hopf_series
+#check FusionSeries.Composition.hopf
+#check FusionSeries.Composition.hopf_nontrivial
