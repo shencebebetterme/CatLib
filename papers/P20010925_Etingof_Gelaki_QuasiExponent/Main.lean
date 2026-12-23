@@ -24,6 +24,7 @@ public import CatLib.HopfAlgebra.Quantum.PairedQuotient
 public import CatLib.HopfAlgebra.Quantum.LowestBounds
 public import CatLib.HopfAlgebra.Quantum.MinusculeBounds
 public import CatLib.HopfAlgebra.Quantum.ClassicalBounds
+public import CatLib.HopfAlgebra.Quantum.OddVectorBounds
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -462,3 +463,39 @@ open CatLib
 #check QuantumGroup.MinusculeOrbit.Signed.opposite
 #check QuantumGroup.Borel.Canonical.typeA_bounds
 #check QuantumGroup.Borel.Canonical.typeCD_bounds
+
+-- Example 5.4 and Theorem 5.7, the odd orthogonal defining representation.
+#check QuantumGroup.invariant_of_coefficients
+#check QuantumGroup.invariant_of_extremal
+#check QuantumGroup.OddVector.graph
+#check QuantumGroup.OddVector.row
+#check QuantumGroup.OddVector.coord
+#check QuantumGroup.OddVector.arrow
+#check QuantumGroup.OddVector.follow
+#check QuantumGroup.OddVector.path
+#check QuantumGroup.OddVector.triple
+#check QuantumGroup.OddVector.alternating
+#check QuantumGroup.OddVector.cross
+#check QuantumGroup.OddVector.twice
+#check QuantumGroup.OddVector.distant
+#check QuantumGroup.OddVector.step_scale
+#check QuantumGroup.OddVector.bond
+#check QuantumGroup.OddVector.comm
+#check QuantumGroup.OddVector.valid
+#check QuantumGroup.OddVector.two_ne
+#check QuantumGroup.OddVector.adjacent
+#check QuantumGroup.OddVector.reach
+#check QuantumGroup.OddVector.spans
+#check QuantumGroup.OddVector.extremal
+#check QuantumGroup.OddVector.down_at
+#check QuantumGroup.OddVector.separates
+#check QuantumGroup.OddVector.away
+#check QuantumGroup.OddVector.raise
+#check QuantumGroup.OddVector.lower
+#check QuantumGroup.OddVector.character
+#check QuantumGroup.OddVector.wt
+#check QuantumGroup.OddVector.opposite
+#check QuantumGroup.OddVector.dual
+#check QuantumGroup.OddVector.form
+#check QuantumGroup.OddVector.moves
+#check QuantumGroup.Borel.Canonical.typeB_bounds

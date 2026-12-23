@@ -196,6 +196,19 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   nontrivial paired quotient when p exceeds the defining degree. Neither
   the defining module nor its form is required as an input.
 
+- **Example 5.4 and Theorem 5.7, type B.** The [odd orthogonal string](../../CatLib/HopfAlgebra/Quantum/OddVector.lean)
+  has a zero weight, with the two outgoing arrows carrying the short-root
+  quantum integer [2]. Its [paths](../../CatLib/HopfAlgebra/Quantum/OddVectorPaths.lean)
+  verify the mixed and Serre relations, including the double bond.
+  [Both ends generate](../../CatLib/HopfAlgebra/Quantum/OddVectorCyclic.lean)
+  because [2] is nonzero for the allowed orders. The highest and lowest
+  matrix coefficients agree after applying the antipode, which
+  [constructs a pairing](../../CatLib/HopfAlgebra/Quantum/OppositeWeights.lean)
+  without prescribing its entries. [Self-duality](../../CatLib/HopfAlgebra/Quantum/OddVectorExtremal.lean)
+  gives [typeB_bounds](../../CatLib/HopfAlgebra/Quantum/OddVectorBounds.lean)
+  with rank at most n for p > 2n + 1.
+
 The reader does not yet derive the perfect skew pairing from the defining
-relations, pass from an arbitrary Lie algebra representation to the quantum
-module, or supply the odd orthogonal defining representation.
+relations or pass from an arbitrary Lie algebra representation to the
+quantum module. The classical results use the defining degree thresholds
+of Example 5.4.

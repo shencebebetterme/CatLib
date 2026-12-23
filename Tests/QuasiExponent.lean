@@ -24,6 +24,7 @@ import CatLib.HopfAlgebra.Quantum.PairedQuotient
 import CatLib.HopfAlgebra.Quantum.LowestBounds
 import CatLib.HopfAlgebra.Quantum.MinusculeBounds
 import CatLib.HopfAlgebra.Quantum.ClassicalBounds
+import CatLib.HopfAlgebra.Quantum.OddVectorBounds
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -462,3 +463,39 @@ open CatLib
 #print axioms QuantumGroup.MinusculeOrbit.Signed.opposite
 #print axioms QuantumGroup.Borel.Canonical.typeA_bounds
 #print axioms QuantumGroup.Borel.Canonical.typeCD_bounds
+
+-- Example 5.4 and Theorem 5.7, the odd orthogonal defining representation.
+#print axioms QuantumGroup.invariant_of_coefficients
+#print axioms QuantumGroup.invariant_of_extremal
+#print axioms QuantumGroup.OddVector.graph
+#print axioms QuantumGroup.OddVector.row
+#print axioms QuantumGroup.OddVector.coord
+#print axioms QuantumGroup.OddVector.arrow
+#print axioms QuantumGroup.OddVector.follow
+#print axioms QuantumGroup.OddVector.path
+#print axioms QuantumGroup.OddVector.triple
+#print axioms QuantumGroup.OddVector.alternating
+#print axioms QuantumGroup.OddVector.cross
+#print axioms QuantumGroup.OddVector.twice
+#print axioms QuantumGroup.OddVector.distant
+#print axioms QuantumGroup.OddVector.step_scale
+#print axioms QuantumGroup.OddVector.bond
+#print axioms QuantumGroup.OddVector.comm
+#print axioms QuantumGroup.OddVector.valid
+#print axioms QuantumGroup.OddVector.two_ne
+#print axioms QuantumGroup.OddVector.adjacent
+#print axioms QuantumGroup.OddVector.reach
+#print axioms QuantumGroup.OddVector.spans
+#print axioms QuantumGroup.OddVector.extremal
+#print axioms QuantumGroup.OddVector.down_at
+#print axioms QuantumGroup.OddVector.separates
+#print axioms QuantumGroup.OddVector.away
+#print axioms QuantumGroup.OddVector.raise
+#print axioms QuantumGroup.OddVector.lower
+#print axioms QuantumGroup.OddVector.character
+#print axioms QuantumGroup.OddVector.wt
+#print axioms QuantumGroup.OddVector.opposite
+#print axioms QuantumGroup.OddVector.dual
+#print axioms QuantumGroup.OddVector.form
+#print axioms QuantumGroup.OddVector.moves
+#print axioms QuantumGroup.Borel.Canonical.typeB_bounds
