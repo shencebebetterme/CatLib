@@ -41,6 +41,8 @@ public import CatLib.HopfAlgebra.QuasiRep.DualDouble
 public import CatLib.TensorCategory.Factorization.SchemeKernels
 public import CatLib.TensorCategory.Factorization.ExteriorExactness
 public import CatLib.TensorCategory.Factorization.IntersectionBound
+public import CatLib.TensorCategory.Factorization.InternalDimension
+public import CatLib.TensorCategory.Factorization.InternalDeligne
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -711,3 +713,27 @@ open CatLib
 #check CatLib.FiniteFactorization.unit_weight
 #check CatLib.FiniteFactorization.intersection_orbit
 #check CatLib.FiniteFactorization.intersection_criterion
+
+-- The intrinsic product category, projective covers and its dimension.
+#check CatLib.FiniteFactorization.orbitGenerator
+#check CatLib.FiniteFactorization.products
+#check CatLib.FiniteFactorization.products_iff
+#check CatLib.FiniteFactorization.finite_products
+#check CatLib.FiniteFactorization.pair
+#check CatLib.FiniteFactorization.translate_retract
+#check CatLib.FiniteFactorization.orbit_translate
+#check CatLib.FiniteFactorization.descend_to_orbit
+#check CatLib.FiniteFactorization.internal_projective
+#check CatLib.FiniteFactorization.translate
+#check CatLib.FiniteFactorization.translate_projective
+#check CatLib.FiniteFactorization.pair_projective
+#check CatLib.FiniteFactorization.productDim
+#check CatLib.FiniteFactorization.product_dimension
+
+-- Deligne realization of the orbit for disjoint subcategories.
+#check CatLib.FiniteFactorization.Disjoint.internal_simple
+#check CatLib.FiniteFactorization.Disjoint.internal_exhaust
+#check CatLib.FiniteFactorization.Disjoint.internal_labels
+#check CatLib.FiniteFactorization.Disjoint.internal_rep
+#check CatLib.FiniteFactorization.Disjoint.internal_cover
+#check CatLib.FiniteFactorization.Disjoint.internal_deligne

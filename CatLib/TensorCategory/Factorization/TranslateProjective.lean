@@ -29,12 +29,13 @@ variable (k : Type l) [Field k] [IsAlgClosed k] {A B C : Type*}
 
 
 omit [i.Additive] [j.Additive] [IsTensorFunctor k i] [IsTensorFunctor k j] in
-/-- A single projective translate of W, with nonzero multipliers,
-suffices to test all translates by projectives. -/
-theorem projective_of_translate {X : A} {Y : C} {W : B}
+/-- Every translate by projectives is a retract of a further translate
+of one fixed nonzero pair of multipliers. -/
+theorem translate_retract {X : A} {Y : C} (W : B)
     (a : 0 < fpDim k X) (b : 0 < fpDim k Y)
-    (pr : Projective ((i.obj X ⊗ W) ⊗ j.obj Y)) (U : A) [Projective U] (V : C) [Projective V] :
-    Projective ((i.obj U ⊗ W) ⊗ j.obj V) := by
+    (U : A) [Projective U] (V : C) [Projective V] :
+    ∃ (L : A) (R : C), Nonempty (Retract ((i.obj U ⊗ W) ⊗ j.obj V)
+      ((i.obj L ⊗ ((i.obj X ⊗ W) ⊗ j.obj Y)) ⊗ j.obj R)) := by
   have := RingCategory.simpleUnit (C := A) k
   have := RingCategory.simpleUnit (C := C) k
   have := (coevaluation_mono_evaluation_epi X (Xᘁ : A)
@@ -64,9 +65,19 @@ theorem projective_of_translate {X : A} {Y : C} {W : B}
     tensorIso ((α_ _ _ _).symm ≪≫ tensorIso (α_ _ _ _).symm (Iso.refl _)) (Iso.refl _) ≪≫
       α_ _ _ _ ≪≫ tensorIso (tensorIso (Functor.Monoidal.μIso i L X) (Iso.refl W))
         (Functor.Monoidal.μIso j Y R)
+  exact ⟨L,R,⟨w.trans (Retract.ofIso e.symm)⟩⟩
+
+omit [i.Additive] [j.Additive] [IsTensorFunctor k i] [IsTensorFunctor k j] in
+/-- A single projective translate of W, with nonzero multipliers,
+suffices to test all translates by projectives. -/
+theorem projective_of_translate {X : A} {Y : C} {W : B}
+    (a : 0 < fpDim k X) (b : 0 < fpDim k Y)
+    (pr : Projective ((i.obj X ⊗ W) ⊗ j.obj Y)) (U : A) [Projective U] (V : C) [Projective V] :
+    Projective ((i.obj U ⊗ W) ⊗ j.obj V) := by
+  obtain ⟨L,R,⟨w⟩⟩ := translate_retract k i j W a b U V
   have := projective_tensor_left (i.obj L) ((i.obj X ⊗ W) ⊗ j.obj Y)
   have := projective_tensor_right (i.obj L ⊗ ((i.obj X ⊗ W) ⊗ j.obj Y)) (j.obj R)
-  exact @Retract.projective _ _ _ _ w (Projective.of_iso e inferInstance)
+  exact @Retract.projective _ _ _ _ w inferInstance
 
 end FiniteFactorization
 end CatLib

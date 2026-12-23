@@ -41,6 +41,17 @@ The first inequality is an equality for an exact two-sided action. Equality betw
 2. [The coefficient at the unit](../../CatLib/TensorCategory/Factorization/IntersectionQuotient.lean) equals d(D), even when D has nonsplit extensions. The left adjoint to the inclusion D → A takes the largest quotient in D. Every map from the first factor into the second descends uniquely to this quotient, since its image lies in both. The left adjoint preserves projectives, and adjunction computes the weighted sum of their dimensions as d(D).
 3. [The ambient projective cover](../../CatLib/TensorCategory/Factorization/OrbitBound.lean) of a product of projectives has dimension at least that of the product. Sum over pairs with the simple dimension weights. Equality forces all those products to be projective. The [stable covers](../../CatLib/TensorCategory/Factorization/OrbitProjective.lean) then give projectivity of translates of every object in the orbit by projectives on either side. When all simples belong to the orbit, induction along a composition series gives exactness on B.
 
+### Projective covers inside AC
+
+For the precise dimension in [Proposition 3.7](https://arxiv.org/pdf/2202.07701v2#page=12), take the projective covers **inside AC**. With that convention [the equality](../../CatLib/TensorCategory/Factorization/InternalDimension.lean) holds for every pair of finite tensor subcategories, with no condition on exactness or on the intersection.
+
+    d(A) d(C) = d(AC) d(A ∩ C),
+    d(AC) = ∑_{s simple in AC} d(s) d(P_AC(s)).
+
+* [The product category](../../CatLib/TensorCategory/Factorization/ProductCategory.lean) is the full subcategory of B consisting of subquotients of products. To see that it is finite abelian, fix a generator G of C. The additive functor X ↦ XG has this same subquotient image, since any object of C is a quotient of a finite sum of G.
+* [Internal projectivity](../../CatLib/TensorCategory/Factorization/InternalProjectives.lean) follows by lifting from the stable cover to a product and descending back through that cover. Adjunction and [retracts](../../CatLib/TensorCategory/Factorization/TranslateProjective.lean) give projectivity of PZQ in AC for all projectives P of A, Q of C and all Z in AC. Summing the decompositions of the products of the projective covers inside AC and using the regular weight gives the formula.
+* When D = Vec, [the internal covers](../../CatLib/TensorCategory/Factorization/InternalMatching.lean) of the simple products are the products of covers. Hence [multiplication is a linear equivalence A ⊠ C ≃ AC](../../CatLib/TensorCategory/Factorization/InternalDeligne.lean), including a natural isomorphism on exterior products. This only assumes trivial intersection. The ambient category need not equal AC.
+
 ## Exact factorization
 
 * **Corollary 3.3 and Proposition 3.6.** Every map across the two subcategories has image in the intersection. If the intersection consists of sums of the unit, [the Hom dimensions multiply](../../CatLib/TensorCategory/Factorization/Hom.lean) for arbitrary pairs. [Two-sided exactness](../../CatLib/TensorCategory/Factorization/Simple.lean) means that i(P) ⊗ Z ⊗ j(Q) is projective for all projective P and Q and arbitrary Z. This is the exterior-projective test for the action. It makes a subobject of a pure product visible to maps from simple pairs. A nonzero such map into a simple pair determines the two labels, and its composite spans the endomorphisms. This proves simplicity. The tensor of the two projective cover maps is itself a cover.
