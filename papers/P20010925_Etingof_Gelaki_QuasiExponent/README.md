@@ -177,6 +177,15 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   [lowest_bounds](../../CatLib/HopfAlgebra/Quantum/LowestBounds.lean)
   also transports the invariant form through this descent.
 
+- **Minuscule representations.** Starting at a lowest weight with a
+  nonzero simple-coroot coordinate, [simple reflections](../../CatLib/HopfAlgebra/Quantum/MinusculeCyclic.lean)
+  give both cyclicity and separation. If the weights are stable under
+  negation, the [invariant pairing](../../CatLib/HopfAlgebra/Quantum/MinusculeForm.lean)
+  pairs opposite weights with coefficients changing by −qᵢ along each
+  raising edge. [minuscule_bounds](../../CatLib/HopfAlgebra/Quantum/MinusculeBounds.lean)
+  needs only the connected orbit and the degree bound in addition to
+  the hypotheses on the nontrivial paired quotient and twist.
+
 The reader does not yet derive the perfect skew pairing from the defining
 relations, pass from the paper's Lie algebra representation to the quantum
-module, or construct the defining modules and forms in the classical families.
+module, or supply the defining weight sets in the classical families.

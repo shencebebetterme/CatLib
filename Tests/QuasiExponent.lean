@@ -22,6 +22,7 @@ import CatLib.HopfAlgebra.Quantum.TwistedElementary
 import CatLib.HopfAlgebra.Quantum.TwistedRank
 import CatLib.HopfAlgebra.Quantum.PairedQuotient
 import CatLib.HopfAlgebra.Quantum.LowestBounds
+import CatLib.HopfAlgebra.Quantum.MinusculeBounds
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -431,3 +432,17 @@ open CatLib
 #print axioms QuantumGroup.Borel.Canonical.lowest_coefficient
 #print axioms QuantumGroup.Borel.Canonical.lowest_descent
 #print axioms QuantumGroup.Borel.Canonical.lowest_bounds
+
+-- Theorems 5.3 and 5.7, connected minuscule orbits.
+#print axioms QuantumGroup.invariant_of_generators
+#print axioms QuantumGroup.MinusculeOrbit.step_at
+#print axioms QuantumGroup.MinusculeOrbit.ordinary_step
+#print axioms QuantumGroup.MinusculeOrbit.ordinary_cyclic
+#print axioms QuantumGroup.MinusculeOrbit.ordinary_separates
+#print axioms QuantumGroup.MinusculeOrbit.diagonal_at
+#print axioms QuantumGroup.MinusculeOrbit.pairing
+#print axioms QuantumGroup.MinusculeOrbit.pairing_basis
+#print axioms QuantumGroup.MinusculeOrbit.pairing_nondegenerate
+#print axioms QuantumGroup.MinusculeOrbit.pairing_invariant
+#print axioms QuantumGroup.MinusculeOrbit.exists_invariant
+#print axioms QuantumGroup.Borel.Canonical.minuscule_bounds
