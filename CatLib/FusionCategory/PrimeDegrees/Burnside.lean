@@ -6,8 +6,7 @@ Created: 2026-12-19 00:00:13 +08:00
 module
 
 public import CatLib.FusionCategory.PrimeDegrees.Transparent
-public import CatLib.FusionCategory.PrimeDegrees.Reduction
-public import CatLib.GroupTheory.TwoPrimeSolvable
+public import CatLib.FusionCategory.PrimeDegrees.SupportReduction
 
 /-! # Two primes and a square-free factor in the global dimension -/
 
@@ -29,9 +28,9 @@ attribute [local instance] subBraided
 set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1600000
 
-theorem solvable_of_no_tannakian {q a b n : ℕ} (hp : p.Prime) (hq : q.Prime)
+theorem solvable_of_support_no_tannakian {q a b n : ℕ} (hp : p.Prime) (hq : q.Prime)
     (nd : IsMugerNondegenerate C) (size : fusionGlobalFPDim (C := C) k = n)
-    (bound : ∀ m : ℕ, m ^ 2 ∣ n → m ∣ p^a*q^b)
+    (sup : Supported k C (p^a*q^b))
     (no : ¬ HasNontrivialTannakianSubcategory k C) : IsSolvableFusion k C := by
   let := SimpleClass.fintype k C
   let T := (invertibles k C).centralizer
@@ -47,15 +46,15 @@ theorem solvable_of_no_tannakian {q a b n : ℕ} (hp : p.Prime) (hq : q.Prime)
   have pt := pointed_of_support int
     ((invertibles k C).transparent_invertibles_in_centralizer le_rfl)
     (fun t => no (t.map { F := T.property.ι, ff := T.property.fullyFaithfulι }))
-    hp hq (supported_subcategory nd size bound T)
+    hp hq (sup.of_embedding T.property.ι T.property.fullyFaithfulι)
   have nil := T.nilpotent_of_adjoint_le (nilpotent_of_pointed (k := k) pt) eq.ge
   have tower := ClosedSimpleClasses.cyclic_tower nil (⊤ : ClosedSimpleClasses k C)
   rw [property_top] at tower
   exact solvable_of_cyclicallyNilpotent tower
 
-theorem solvable_of_square_bound {q a b : ℕ} (hp : p.Prime) (hq : q.Prime)
+theorem solvable_of_support {q a b : ℕ} (hp : p.Prime) (hq : q.Prime)
     (X : Witt.Model k) {n : ℕ} (size : fusionGlobalFPDim (C := X.C) k = n)
-    (bound : ∀ m : ℕ, m ^ 2 ∣ n → m ∣ p^a*q^b) : IsSolvableFusion k X.C := by
+    (sup : Supported k X.C (p^a*q^b)) : IsSolvableFusion k X.C := by
   induction n using Nat.strong_induction_on generalizing X with
   | h n ih =>
     let := SimpleClass.fintype k X.C
@@ -76,11 +75,55 @@ theorem solvable_of_square_bound {q a b : ℕ} (hp : p.Prime) (hq : q.Prime)
       have lt : m < n := by
         rw [e]
         exact lt_mul_of_one_lt_left pos (one_lt_pow₀ gtG (by decide))
-      let := FiniteGroupCharacter.solvable_of_card_dvd_two_prime_powers hp hq G
-        (bound _ ⟨m,e⟩)
-      exact lift_solvable (X := X) j (ih m lt _ d
-        (fun l dv => bound l (dv.trans (e.symm ▸ dvd_mul_left ..))))
-    · exact solvable_of_no_tannakian hp hq X.nd size bound tan
+      obtain ⟨sol,rest⟩ := support_reduction (X := X) j hp hq
+        ⟨n,by rw [size,Int.cast_natCast]⟩ sup
+      exact lift_solvable (X := X) j (ih m lt _ d rest)
+    · exact solvable_of_support_no_tannakian hp hq X.nd size sup tan
+
+/-- Natale, Proposition 5.3. The two exponents may depend on the
+integral simple. Only weak integrality of the whole category is needed. -/
+theorem solvable_of_two_prime_degrees {q : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (nd : IsMugerNondegenerate C) (w : IsWeaklyIntegralFusion (C := C) k)
+    (degrees : ∀ i : SimpleClass C, ∀ d : ℕ, fusionFPDim k i.rep = d →
+      ∃ a b : ℕ, d = p^a*q^b) : IsSolvableFusion k C := by
+  let := SimpleClass.fintype k C
+  obtain ⟨z,hz⟩ := w
+  have pos : 0 ≤ z := by
+    have h := zero_le_one.trans (one_le_fusionGlobalFPDim k C)
+    rw [hz] at h
+    exact_mod_cast h
+  have size : fusionGlobalFPDim (C := C) k = z.toNat := by
+    rw [hz,← Int.cast_natCast z.toNat,Int.toNat_of_nonneg pos]
+  have aux (i : SimpleClass C) : ∃ a b : ℕ, ∀ d : ℕ, fusionFPDim k i.rep = d → d = p^a*q^b := by
+    by_cases h : ∃ d : ℕ, fusionFPDim k i.rep = d
+    · obtain ⟨d,hd⟩ := h
+      obtain ⟨a,b,rfl⟩ := degrees i d hd
+      exact ⟨a,b,fun t ht => Nat.cast_injective (R := ℝ) (ht.symm.trans hd)⟩
+    exact ⟨0,0,fun t ht => (h ⟨t,ht⟩).elim⟩
+  choose a b eq using aux
+  apply solvable_of_support (a := Finset.univ.sup a) (b := Finset.univ.sup b) hp hq
+    (Witt.ofCategory k C nd) size
+  intro i d h
+  rw [eq i d h]
+  exact mul_dvd_mul (pow_dvd_pow _ (Finset.le_sup (f := a) (Finset.mem_univ i)))
+    (pow_dvd_pow _ (Finset.le_sup (f := b) (Finset.mem_univ i)))
+
+theorem supported_of_square_bound {b n : ℕ}
+    (nd : IsMugerNondegenerate C) (size : fusionGlobalFPDim (C := C) k = n)
+    (bound : ∀ m : ℕ, m ^ 2 ∣ n → m ∣ b) : Supported k C b := by
+  intro i d h
+  exact bound _ (square_dvd nd size i (by rw [h,Nat.cast_pow]))
+
+theorem solvable_of_no_tannakian {q a b n : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (nd : IsMugerNondegenerate C) (size : fusionGlobalFPDim (C := C) k = n)
+    (bound : ∀ m : ℕ, m ^ 2 ∣ n → m ∣ p^a*q^b)
+    (no : ¬ HasNontrivialTannakianSubcategory k C) : IsSolvableFusion k C := by
+  exact solvable_of_support_no_tannakian hp hq nd size (supported_of_square_bound nd size bound) no
+
+theorem solvable_of_square_bound {q a b : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (X : Witt.Model k) {n : ℕ} (size : fusionGlobalFPDim (C := X.C) k = n)
+    (bound : ∀ m : ℕ, m ^ 2 ∣ n → m ∣ p^a*q^b) : IsSolvableFusion k X.C := by
+  exact solvable_of_support hp hq X size (supported_of_square_bound X.nd size bound)
 
 /-- Natale, 2017, Corollary 5.4. The squarefree factor may share primes
 with the two powers and the two primes may coincide. -/

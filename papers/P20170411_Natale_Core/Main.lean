@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Core.Condensation
 public import CatLib.FusionCategory.Core.SmallDimensions
 public import CatLib.FusionCategory.PrimeDegrees.Burnside
 public import CatLib.FusionCategory.Core.SMatrix
+public import CatLib.FusionCategory.Core.PointedCore
 
 /-! # Natale, The core of a weakly group-theoretical braided fusion category -/
 
@@ -98,3 +99,27 @@ open CatLib CatLib.ClosedSimpleClasses
 #check FusionRulesEquiv.solvable_of_symmetric
 #check SMatrixEquiv.solvable_group
 #check solvable_of_s_equivalent
+
+-- Proposition 5.3 and Corollary 5.5. Two primes in the integral simple dimensions.
+#check ConjugacyPrimes.subsingleton_of_fixed
+#check ConjugacyPrimes.central_sylow
+#check ConjugacyPrimes.center_support
+#check ConjugacyPrimes.class_dvd
+#check ConjugacyPrimes.solvable
+#check FusionGrading.integral_constituent
+#check FusionGrading.square_mem_integralSupport
+#check FusionGrading.commutator_le_integralSupport
+#check PrimeDegrees.orbit_constituent
+#check PrimeDegrees.orbit_sum
+#check CrossedBraiding.degreeLength_conj
+#check CrossedBraiding.class_dvd_length
+#check CrossedBraiding.class_multiple
+#check PrimeDegrees.Supported.of_embedding
+#check PrimeDegrees.Supported.descent
+#check PrimeDegrees.Supported.class_dvd
+#check PrimeDegrees.Supported.solvable
+#check PrimeDegrees.support_reduction
+#check PrimeDegrees.solvable_of_support_no_tannakian
+#check PrimeDegrees.solvable_of_support
+#check PrimeDegrees.solvable_of_two_prime_degrees
+#check Deequivariantization.pointed_core
