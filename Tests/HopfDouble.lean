@@ -19,6 +19,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Right
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Modules
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.AlgebraDouble
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.BothSides
+import CatLib.CategoryTheory.Monoidal.Bimonad.Double.ScalarCoend
 
 /-! # The double of a Hopf monad
 
@@ -489,3 +490,50 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #print axioms CatLib.HopfDouble.Braided.Double.mirrored_braided
 #print axioms CatLib.HopfDouble.Braided.Double.rightCenter
 #print axioms CatLib.HopfDouble.Braided.Double.rightCenter_braided
+
+-- Sections 9.1–9.3 over a commutative ring.
+#print axioms CatLib.ScalarGenerators.reconstruction
+#print axioms CatLib.ScalarGenerators.ext
+#print axioms CatLib.ScalarGenerators.extend
+#print axioms CatLib.ScalarGenerators.extend_app
+#print axioms CatLib.HopfDouble.ScalarSum.universal
+#print axioms CatLib.HopfDouble.ScalarSum.coeff
+#print axioms CatLib.HopfDouble.ScalarSum.formula
+#print axioms CatLib.HopfDouble.ScalarSum.expansion
+#print axioms CatLib.HopfDouble.scalarCentralizer
+#print axioms CatLib.HopfDouble.Centralizer.additive
+#print axioms CatLib.HopfDouble.Centralizer.linear
+#print axioms CatLib.HopfDouble.ScalarSum.omega
+#print axioms CatLib.HopfDouble.ScalarSum.matrix
+#print axioms CatLib.HopfDouble.ScalarSum.induction
+#print axioms CatLib.HopfDouble.ScalarSum.linear_map
+#print axioms CatLib.HopfDouble.ScalarSum.additive
+#print axioms CatLib.HopfDouble.ScalarSum.linear
+#print axioms CatLib.HopfDouble.ScalarSum.rigid
+#print axioms CatLib.HopfDouble.ScalarSum.centerCoend
+#print axioms CatLib.HopfDouble.ScalarSum.coend_action
+#print axioms CatLib.HopfDouble.ScalarSum.coend_universal
+#print axioms CatLib.HopfDouble.ScalarSum.coend_object
+#print axioms CatLib.HopfDouble.ScalarSum.dualSum
+#print axioms CatLib.HopfDouble.ScalarSum.four
+#print axioms CatLib.HopfDouble.ScalarSum.decomposition
+#print axioms CatLib.HopfDouble.identity_fusion
+#print axioms CatLib.HopfDouble.Braided.ordinaryHopf
+#print axioms CatLib.HopfDouble.Braided.ordinary_invertible
+#print axioms CatLib.HopfDouble.Braided.ordinary_structure
+#print axioms CatLib.HopfDouble.Braided.based_unit
+#print axioms CatLib.HopfDouble.Braided.onCoend
+#print axioms CatLib.HopfDouble.Braided.onCoend_invertible
+#print axioms CatLib.HopfDouble.Universal.along
+#print axioms CatLib.HopfDouble.Universal.translate
+#print axioms CatLib.HopfDouble.Universal.translate_post
+#print axioms CatLib.HopfDouble.Universal.transport
+#print axioms CatLib.HopfDouble.Universal.transportIso
+#print axioms CatLib.HopfDouble.Universal.transport_app
+#print axioms CatLib.HopfDouble.ScalarSum.moduleHopf
+#print axioms CatLib.HopfDouble.ScalarSum.inCenter
+#print axioms CatLib.HopfDouble.ScalarSum.comparisonIso
+#print axioms CatLib.HopfDouble.ScalarSum.underlying
+#print axioms CatLib.HopfDouble.ScalarSum.inCenter_universal
+#print axioms CatLib.HopfDouble.ScalarSum.centerHopf
+#print axioms CatLib.HopfDouble.ScalarSum.center_invertible

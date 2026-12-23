@@ -55,4 +55,12 @@ The [right representation](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/B
 
 [The full comparison in Theorem 8.13](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Braided/BothSides.lean) uses right modules over the double as the common target. `presentation` gives the center of right A-modules, `leftIso` the left modules over the double, `rightCenter` the right center of left A-modules in the reversed-tensor presentation of Remark 1.2 and `mirrored` the center of left A-modules with reverse braiding. All four use the same Hopf monad R-matrix.
 
-The remaining scope includes the explicit structure and R-matrix formulas and the fusion-category computations of §9.
+## Scalar objects over a commutative ring
+
+[Scalar generators](../../CatLib/CategoryTheory/Linear/ScalarGenerators.lean) require scalar endomorphisms, zero morphisms between distinct labels and a finite resolution of every identity by these labels. The resolutions in §9.1 suffice. The proof allows redundant summands and uses the usual additive convention of finite biproducts.
+
+[Section 9.2](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/ScalarSum.lean) gives the centralizer of any linear endofunctor as the direct sum of T(Vᵢ)ᘁ ⊗ X ⊗ Vᵢ. The universal family and its dual coefficients are computed on an arbitrary object. [The distributive law and R-matrix](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/ScalarLaw.lean) are finite sums, with the law specified on each inclusion after applying T.
+
+[Section 9.3](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/ScalarCenter.lean) applies the construction again to the linear center monad Z. The coend in Z-modules carries the action Z_Z(Z₀) Ω₁. [Dualizing the inner sum](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/ScalarFactors.lean) gives the factors Vⱼᘁ ⊗ Vᵢᘁ ⊗ Vⱼᘁᘁ ⊗ Vᵢ. [Transport along a tensor equivalence](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/CoendTransport.lean) preserves the universal family. [The resulting coend inside the Drinfeld center](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/ScalarCoend.lean) has this underlying direct sum and a Hopf structure with invertible antipode. No invertibility of the global dimension or semisimplicity of the center is required.
+
+Remaining comparisons include the explicit Hopf algebra distributive law and R-matrix of §8, the individual structure diagrams in Figures 3–4 and the pairing in Figure 4.

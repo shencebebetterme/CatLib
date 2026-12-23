@@ -19,6 +19,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Right
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Modules
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.AlgebraDouble
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.BothSides
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.ScalarCoend
 
 /-! # The double of a Hopf monad
 
@@ -489,3 +490,50 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #check CatLib.HopfDouble.Braided.Double.mirrored_braided
 #check CatLib.HopfDouble.Braided.Double.rightCenter
 #check CatLib.HopfDouble.Braided.Double.rightCenter_braided
+
+-- Sections 9.1–9.3 over a commutative ring.
+#check CatLib.ScalarGenerators.reconstruction
+#check CatLib.ScalarGenerators.ext
+#check CatLib.ScalarGenerators.extend
+#check CatLib.ScalarGenerators.extend_app
+#check CatLib.HopfDouble.ScalarSum.universal
+#check CatLib.HopfDouble.ScalarSum.coeff
+#check CatLib.HopfDouble.ScalarSum.formula
+#check CatLib.HopfDouble.ScalarSum.expansion
+#check CatLib.HopfDouble.scalarCentralizer
+#check CatLib.HopfDouble.Centralizer.additive
+#check CatLib.HopfDouble.Centralizer.linear
+#check CatLib.HopfDouble.ScalarSum.omega
+#check CatLib.HopfDouble.ScalarSum.matrix
+#check CatLib.HopfDouble.ScalarSum.induction
+#check CatLib.HopfDouble.ScalarSum.linear_map
+#check CatLib.HopfDouble.ScalarSum.additive
+#check CatLib.HopfDouble.ScalarSum.linear
+#check CatLib.HopfDouble.ScalarSum.rigid
+#check CatLib.HopfDouble.ScalarSum.centerCoend
+#check CatLib.HopfDouble.ScalarSum.coend_action
+#check CatLib.HopfDouble.ScalarSum.coend_universal
+#check CatLib.HopfDouble.ScalarSum.coend_object
+#check CatLib.HopfDouble.ScalarSum.dualSum
+#check CatLib.HopfDouble.ScalarSum.four
+#check CatLib.HopfDouble.ScalarSum.decomposition
+#check CatLib.HopfDouble.identity_fusion
+#check CatLib.HopfDouble.Braided.ordinaryHopf
+#check CatLib.HopfDouble.Braided.ordinary_invertible
+#check CatLib.HopfDouble.Braided.ordinary_structure
+#check CatLib.HopfDouble.Braided.based_unit
+#check CatLib.HopfDouble.Braided.onCoend
+#check CatLib.HopfDouble.Braided.onCoend_invertible
+#check CatLib.HopfDouble.Universal.along
+#check CatLib.HopfDouble.Universal.translate
+#check CatLib.HopfDouble.Universal.translate_post
+#check CatLib.HopfDouble.Universal.transport
+#check CatLib.HopfDouble.Universal.transportIso
+#check CatLib.HopfDouble.Universal.transport_app
+#check CatLib.HopfDouble.ScalarSum.moduleHopf
+#check CatLib.HopfDouble.ScalarSum.inCenter
+#check CatLib.HopfDouble.ScalarSum.comparisonIso
+#check CatLib.HopfDouble.ScalarSum.underlying
+#check CatLib.HopfDouble.ScalarSum.inCenter_universal
+#check CatLib.HopfDouble.ScalarSum.centerHopf
+#check CatLib.HopfDouble.ScalarSum.center_invertible
