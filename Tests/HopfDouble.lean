@@ -6,6 +6,8 @@ Created: 2026-12-18 09:04:35 +08:00
 module
 
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double
+import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Words
+import CatLib.CategoryTheory.Monoidal.Bimonad.Double.OplaxCenter
 
 /-! # The double of a Hopf monad
 
@@ -112,3 +114,59 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #print axioms fromCoends_hopf
 #print axioms fromCoends_matrix
 #print axioms fromCoends_isomorphism
+
+-- Lemmas 5.2 and 5.4 for centralizable endofunctors.
+#print axioms CatLib.HopfDouble.Centralizer.map
+#print axioms CatLib.HopfDouble.Centralizer.natural
+#print axioms CatLib.HopfDouble.Centralizer.part_nat
+#print axioms CatLib.HopfDouble.Centralizer.map_unique
+#print axioms CatLib.HopfDouble.Centralizer.functor
+#print axioms CatLib.HopfDouble.Centralizer.comparison
+#print axioms CatLib.HopfDouble.Centralizer.comparison_spec
+#print axioms CatLib.HopfDouble.Centralizer.comparison_unique
+#print axioms CatLib.HopfDouble.Centralizer.tensor_ext
+#print axioms CatLib.HopfDouble.Centralizer.peel
+#print axioms CatLib.HopfDouble.Centralizer.peel_spec
+#print axioms CatLib.HopfDouble.Centralizer.attach
+#print axioms CatLib.HopfDouble.Centralizer.peel_attach
+#print axioms CatLib.HopfDouble.Centralizer.attach_peel
+#print axioms CatLib.HopfDouble.Centralizer.step
+#print axioms CatLib.HopfDouble.Centralizer.Word
+#print axioms CatLib.HopfDouble.Centralizer.empty
+#print axioms CatLib.HopfDouble.Centralizer.cons
+#print axioms CatLib.HopfDouble.Centralizer.power
+#print axioms CatLib.HopfDouble.Centralizer.words
+#print axioms CatLib.HopfDouble.Centralizer.Word.factor
+#print axioms CatLib.HopfDouble.Centralizer.factorization
+
+-- Theorem 5.6(a), Lemmas 5.17–18 and Theorem 5.12 for opmonoidal endofunctors.
+#print axioms CatLib.HopfDouble.Centralizer.split
+#print axioms CatLib.HopfDouble.Centralizer.crossing
+#print axioms CatLib.HopfDouble.Centralizer.cross
+#print axioms CatLib.HopfDouble.Centralizer.freeFamily
+#print axioms CatLib.HopfDouble.Centralizer.triple
+#print axioms CatLib.HopfDouble.Centralizer.crossing_tensor
+#print axioms CatLib.HopfDouble.Centralizer.unit
+#print axioms CatLib.HopfDouble.Centralizer.unit_natural
+#print axioms CatLib.HopfDouble.Centralizer.crossing_unit
+#print axioms CatLib.HopfDouble.Centralizer.unit_crossing
+#print axioms CatLib.HopfDouble.Centralizer.map_crossing
+#print axioms CatLib.HopfDouble.Centralizer.mul
+#print axioms CatLib.HopfDouble.Centralizer.mul_spec
+#print axioms CatLib.HopfDouble.Centralizer.mul_natural
+#print axioms CatLib.HopfDouble.Centralizer.mul_unit
+#print axioms CatLib.HopfDouble.Centralizer.mul_map_unit
+#print axioms CatLib.HopfDouble.Centralizer.TensorLaw
+#print axioms CatLib.HopfDouble.Centralizer.action_tensor_iff
+#print axioms CatLib.HopfDouble.Centralizer.mul_assoc
+#print axioms CatLib.HopfDouble.Centralizer.oplaxMonad
+#print axioms CatLib.HopfDouble.Centralizer.UnitLaw
+#print axioms CatLib.HopfDouble.Centralizer.Object
+#print axioms CatLib.HopfDouble.Centralizer.Object.forget
+#print axioms CatLib.HopfDouble.Centralizer.action_unit_iff
+#print axioms CatLib.HopfDouble.Centralizer.comm_iff
+#print axioms CatLib.HopfDouble.Centralizer.toCenter
+#print axioms CatLib.HopfDouble.Centralizer.toCenter_bijective
+#print axioms CatLib.HopfDouble.Centralizer.centerIso
+#print axioms CatLib.HopfDouble.Centralizer.over
+#print axioms CatLib.HopfDouble.Centralizer.inverse_over

@@ -6,6 +6,8 @@ Created: 2026-12-18 09:04:33 +08:00
 module
 
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Words
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.OplaxCenter
 
 /-! # The double of a Hopf monad
 
@@ -112,3 +114,59 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #check fromCoends_hopf
 #check fromCoends_matrix
 #check fromCoends_isomorphism
+
+-- Lemmas 5.2 and 5.4 for centralizable endofunctors.
+#check CatLib.HopfDouble.Centralizer.map
+#check CatLib.HopfDouble.Centralizer.natural
+#check CatLib.HopfDouble.Centralizer.part_nat
+#check CatLib.HopfDouble.Centralizer.map_unique
+#check CatLib.HopfDouble.Centralizer.functor
+#check CatLib.HopfDouble.Centralizer.comparison
+#check CatLib.HopfDouble.Centralizer.comparison_spec
+#check CatLib.HopfDouble.Centralizer.comparison_unique
+#check CatLib.HopfDouble.Centralizer.tensor_ext
+#check CatLib.HopfDouble.Centralizer.peel
+#check CatLib.HopfDouble.Centralizer.peel_spec
+#check CatLib.HopfDouble.Centralizer.attach
+#check CatLib.HopfDouble.Centralizer.peel_attach
+#check CatLib.HopfDouble.Centralizer.attach_peel
+#check CatLib.HopfDouble.Centralizer.step
+#check CatLib.HopfDouble.Centralizer.Word
+#check CatLib.HopfDouble.Centralizer.empty
+#check CatLib.HopfDouble.Centralizer.cons
+#check CatLib.HopfDouble.Centralizer.power
+#check CatLib.HopfDouble.Centralizer.words
+#check CatLib.HopfDouble.Centralizer.Word.factor
+#check CatLib.HopfDouble.Centralizer.factorization
+
+-- Theorem 5.6(a), Lemmas 5.17–18 and Theorem 5.12 for opmonoidal endofunctors.
+#check CatLib.HopfDouble.Centralizer.split
+#check CatLib.HopfDouble.Centralizer.crossing
+#check CatLib.HopfDouble.Centralizer.cross
+#check CatLib.HopfDouble.Centralizer.freeFamily
+#check CatLib.HopfDouble.Centralizer.triple
+#check CatLib.HopfDouble.Centralizer.crossing_tensor
+#check CatLib.HopfDouble.Centralizer.unit
+#check CatLib.HopfDouble.Centralizer.unit_natural
+#check CatLib.HopfDouble.Centralizer.crossing_unit
+#check CatLib.HopfDouble.Centralizer.unit_crossing
+#check CatLib.HopfDouble.Centralizer.map_crossing
+#check CatLib.HopfDouble.Centralizer.mul
+#check CatLib.HopfDouble.Centralizer.mul_spec
+#check CatLib.HopfDouble.Centralizer.mul_natural
+#check CatLib.HopfDouble.Centralizer.mul_unit
+#check CatLib.HopfDouble.Centralizer.mul_map_unit
+#check CatLib.HopfDouble.Centralizer.TensorLaw
+#check CatLib.HopfDouble.Centralizer.action_tensor_iff
+#check CatLib.HopfDouble.Centralizer.mul_assoc
+#check CatLib.HopfDouble.Centralizer.oplaxMonad
+#check CatLib.HopfDouble.Centralizer.UnitLaw
+#check CatLib.HopfDouble.Centralizer.Object
+#check CatLib.HopfDouble.Centralizer.Object.forget
+#check CatLib.HopfDouble.Centralizer.action_unit_iff
+#check CatLib.HopfDouble.Centralizer.comm_iff
+#check CatLib.HopfDouble.Centralizer.toCenter
+#check CatLib.HopfDouble.Centralizer.toCenter_bijective
+#check CatLib.HopfDouble.Centralizer.centerIso
+#check CatLib.HopfDouble.Centralizer.over
+#check CatLib.HopfDouble.Centralizer.inverse_over
