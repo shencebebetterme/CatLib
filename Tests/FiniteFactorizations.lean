@@ -34,6 +34,8 @@ import CatLib.TensorCategory.Factorization.SchemeFiber
 import CatLib.HopfAlgebra.QuasiRep.Simultaneous
 import CatLib.TensorCategory.RelativeSequence.Ordinary.QuasiHopf
 import CatLib.TensorCategory.RelativeSequence.Ordinary.Double
+import CatLib.TensorCategory.RelativeSequence.ExtensionAlgebra
+import CatLib.TensorCategory.Factorization.ConvolutionFiber
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -554,3 +556,35 @@ open CatLib
 #print axioms CatLib.FiniteModuleRep.Standard.ordinary_square
 #print axioms CatLib.FiniteFactorization.relabel_tensor
 #print axioms CatLib.FiniteFactorization.Exact.relabel
+
+-- The algebra of the unit slice presents the induced module.
+#print axioms CatLib.RelativeSequence.evaluate_one
+#print axioms CatLib.RelativeSequence.evaluate_mul
+#print axioms CatLib.RelativeSequence.slice_end
+#print axioms CatLib.RelativeSequence.slice_modules
+#print axioms CatLib.RelativeSequence.Extension.modules
+
+-- The explicit convolution algebra in Examples 5.8–5.9 and Corollary 5.11.
+#print axioms CatLib.ModuleInternalHom.embed
+#print axioms CatLib.ModuleInternalHom.embed_eval
+#print axioms CatLib.ModuleInternalHom.embed_algebra
+#print axioms CatLib.ModuleInternalHom.uniqueAlgebra
+#print axioms CatLib.TensorExactSequence.Ordinary.modules_of_iso
+#print axioms CatLib.TensorExactSequence.Ordinary.line_modules
+#print axioms CatLib.FiniteModuleRep.Standard.functional
+#print axioms CatLib.FiniteModuleRep.Standard.cofreeLine
+#print axioms CatLib.FiniteModuleRep.Standard.convolution
+#print axioms CatLib.FiniteModuleRep.Standard.convolution_at_one
+#print axioms CatLib.FiniteModuleRep.Standard.convolution_mul
+#print axioms CatLib.FiniteModuleRep.Standard.convolution_one
+#print axioms CatLib.FiniteModuleRep.Standard.PresentsQuotient
+#print axioms CatLib.FiniteModuleRep.Standard.presents
+#print axioms CatLib.FiniteModuleRep.Standard.convolutionPresentation
+#print axioms CatLib.FiniteModuleRep.Standard.FiberAtConvolution
+#print axioms CatLib.QuantumDouble.double_presentation
+#print axioms CatLib.QuasiBialgebra.cofree_modules
+#print axioms CatLib.CoordinateCocycle.KernelFiber.presentation
+#print axioms CatLib.CoordinateCocycle.convolution_fiber
+#print axioms CatLib.CoordinateCocycle.convolution_fiber_of_trivial_classes
+#print axioms CatLib.FiniteModuleRep.cofree
+#print axioms CatLib.FiniteModuleRep.cofree_ρ_apply

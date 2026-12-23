@@ -34,6 +34,8 @@ public import CatLib.TensorCategory.Factorization.SchemeFiber
 public import CatLib.HopfAlgebra.QuasiRep.Simultaneous
 public import CatLib.TensorCategory.RelativeSequence.Ordinary.QuasiHopf
 public import CatLib.TensorCategory.RelativeSequence.Ordinary.Double
+public import CatLib.TensorCategory.RelativeSequence.ExtensionAlgebra
+public import CatLib.TensorCategory.Factorization.ConvolutionFiber
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -554,3 +556,35 @@ open CatLib
 #check CatLib.FiniteModuleRep.Standard.ordinary_square
 #check CatLib.FiniteFactorization.relabel_tensor
 #check CatLib.FiniteFactorization.Exact.relabel
+
+-- The algebra of the unit slice presents the induced module.
+#check CatLib.RelativeSequence.evaluate_one
+#check CatLib.RelativeSequence.evaluate_mul
+#check CatLib.RelativeSequence.slice_end
+#check CatLib.RelativeSequence.slice_modules
+#check CatLib.RelativeSequence.Extension.modules
+
+-- The explicit convolution algebra in Examples 5.8–5.9 and Corollary 5.11.
+#check CatLib.ModuleInternalHom.embed
+#check CatLib.ModuleInternalHom.embed_eval
+#check CatLib.ModuleInternalHom.embed_algebra
+#check CatLib.ModuleInternalHom.uniqueAlgebra
+#check CatLib.TensorExactSequence.Ordinary.modules_of_iso
+#check CatLib.TensorExactSequence.Ordinary.line_modules
+#check CatLib.FiniteModuleRep.Standard.functional
+#check CatLib.FiniteModuleRep.Standard.cofreeLine
+#check CatLib.FiniteModuleRep.Standard.convolution
+#check CatLib.FiniteModuleRep.Standard.convolution_at_one
+#check CatLib.FiniteModuleRep.Standard.convolution_mul
+#check CatLib.FiniteModuleRep.Standard.convolution_one
+#check CatLib.FiniteModuleRep.Standard.PresentsQuotient
+#check CatLib.FiniteModuleRep.Standard.presents
+#check CatLib.FiniteModuleRep.Standard.convolutionPresentation
+#check CatLib.FiniteModuleRep.Standard.FiberAtConvolution
+#check CatLib.QuantumDouble.double_presentation
+#check CatLib.QuasiBialgebra.cofree_modules
+#check CatLib.CoordinateCocycle.KernelFiber.presentation
+#check CatLib.CoordinateCocycle.convolution_fiber
+#check CatLib.CoordinateCocycle.convolution_fiber_of_trivial_classes
+#check CatLib.FiniteModuleRep.cofree
+#check CatLib.FiniteModuleRep.cofree_ρ_apply

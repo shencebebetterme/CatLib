@@ -49,6 +49,7 @@ import CatLib.TensorCategory.RelativeSequence.BalancedPair
 import CatLib.TensorCategory.RelativeSequence.ExchangeRepresentative
 import CatLib.TensorCategory.RelativeSequence.ExchangeRestriction
 import CatLib.TensorCategory.RelativeSequence.ExchangeComparison
+import CatLib.TensorCategory.RelativeSequence.ExtensionAlgebra
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -862,3 +863,10 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.SliceAction.lift_along
 #print axioms CatLib.RelativeDeligneTensorProduct.familySliceAction
 #print axioms CatLib.RelativeSequence.DualModel.marked_postcomposition
+
+-- The algebra of the unit slice presents the induced module.
+#print axioms CatLib.RelativeSequence.evaluate_one
+#print axioms CatLib.RelativeSequence.evaluate_mul
+#print axioms CatLib.RelativeSequence.slice_end
+#print axioms CatLib.RelativeSequence.slice_modules
+#print axioms CatLib.RelativeSequence.Extension.modules
