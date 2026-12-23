@@ -18,6 +18,7 @@ public import CatLib.HopfAlgebra.Indicators.AdjointFormula
 public import CatLib.HopfAlgebra.Indicators.GroupWinding
 public import CatLib.HopfAlgebra.QuantumPlane.Center
 public import CatLib.HopfAlgebra.QuantumPlane.Trace
+public import CatLib.HopfAlgebra.QuantumPlane.Integral
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -419,3 +420,29 @@ open CatLib FusionCenter PivotalPair
 #check QuantumPlane.indicatorOne
 #check QuantumPlane.indicatorOther
 #check QuantumPlane.printed_failure
+
+-- Remark 5.9 and equation (1.5). Free and cofree pivotal objects, Frobenius obstruction.
+#check FiniteModuleRep.FreeAdjunction.action
+#check FiniteModuleRep.FreeAdjunction.equiv
+#check FiniteModuleRep.FreeAdjunction.adjunction
+#check FiniteModuleRep.FreeAdjunction.unit
+#check FiniteModuleRep.FreeAdjunction.counit
+#check HopfIndicator.PivotalFree.double
+#check HopfIndicator.PivotalFree.forget_value
+#check HopfIndicator.PivotalFree.natural
+#check HopfIndicator.PivotalFree.lifted
+#check HopfIndicator.PivotalFree.generator
+#check HopfIndicator.PivotalFree.value
+#check HopfIndicator.PivotalFree.unit_value
+#check HopfIndicator.PivotalFree.regularIso
+#check HopfIndicator.PivotalFree.dominant
+#check HopfIndicator.PivotalFree.ordinary
+#check HopfIndicator.PivotalFree.rightIso
+#check HopfIndicator.PivotalFree.formula
+#check HopfIndicator.PivotalFree.necessary
+#check QuantumPlane.integral_ne
+#check QuantumPlane.integral_g
+#check QuantumPlane.integral_mem
+#check QuantumPlane.minus_one
+#check QuantumPlane.obstruction
+#check QuantumPlane.example_five

@@ -18,6 +18,7 @@ import CatLib.HopfAlgebra.Indicators.AdjointFormula
 import CatLib.HopfAlgebra.Indicators.GroupWinding
 import CatLib.HopfAlgebra.QuantumPlane.Center
 import CatLib.HopfAlgebra.QuantumPlane.Trace
+import CatLib.HopfAlgebra.QuantumPlane.Integral
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -419,3 +420,29 @@ open CatLib FusionCenter PivotalPair
 #print axioms QuantumPlane.indicatorOne
 #print axioms QuantumPlane.indicatorOther
 #print axioms QuantumPlane.printed_failure
+
+-- Remark 5.9 and equation (1.5). Free and cofree pivotal objects, Frobenius obstruction.
+#print axioms FiniteModuleRep.FreeAdjunction.action
+#print axioms FiniteModuleRep.FreeAdjunction.equiv
+#print axioms FiniteModuleRep.FreeAdjunction.adjunction
+#print axioms FiniteModuleRep.FreeAdjunction.unit
+#print axioms FiniteModuleRep.FreeAdjunction.counit
+#print axioms HopfIndicator.PivotalFree.double
+#print axioms HopfIndicator.PivotalFree.forget_value
+#print axioms HopfIndicator.PivotalFree.natural
+#print axioms HopfIndicator.PivotalFree.lifted
+#print axioms HopfIndicator.PivotalFree.generator
+#print axioms HopfIndicator.PivotalFree.value
+#print axioms HopfIndicator.PivotalFree.unit_value
+#print axioms HopfIndicator.PivotalFree.regularIso
+#print axioms HopfIndicator.PivotalFree.dominant
+#print axioms HopfIndicator.PivotalFree.ordinary
+#print axioms HopfIndicator.PivotalFree.rightIso
+#print axioms HopfIndicator.PivotalFree.formula
+#print axioms HopfIndicator.PivotalFree.necessary
+#print axioms QuantumPlane.integral_ne
+#print axioms QuantumPlane.integral_g
+#print axioms QuantumPlane.integral_mem
+#print axioms QuantumPlane.minus_one
+#print axioms QuantumPlane.obstruction
+#print axioms QuantumPlane.example_five
