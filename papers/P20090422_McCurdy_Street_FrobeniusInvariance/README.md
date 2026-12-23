@@ -29,4 +29,10 @@ The [graph criteria](../../CatLib/CategoryTheory/Monoidal/StringDiagram/Network/
 
 For any Frobenius monoidal functor into a cartesian monoidal category, the two mixed laws at the middle tensor unit give the two projections of the [tensor comparison followed by the opmonoidal comparison](../../CatLib/CategoryTheory/Monoidal/FrobeniusCartesian.lean). This composite is the identity. Separability supplies the reverse identity. Thus conjugation preserves invertibility. The [checked counterexample](Proposition38.lean) allows an arbitrary isomorphism between the image object and the two-element set.
 
-Corollaries 3.4–3.5 and Propositions 3.9–3.11 on other applications are outside this reader.
+## Prebimonoidal functors
+
+[Propositions 3.9 and 3.10](../../CatLib/CategoryTheory/Monoidal/Prebimonoidal.lean) first hold pointwise for an arbitrary morphism on the middle two of four wires. Compatibility composes by naturality. For separable Frobenius functors, the conjugated crossing satisfies compatibility by connectedness of a diagram with five boxes. The [family version](../../CatLib/CategoryTheory/Monoidal/YangBaxterFamily.lean) includes naturality and the three-color braid equation on a functor with arbitrary source category.
+
+[Proposition 3.11](../../CatLib/CategoryTheory/Monoidal/PrebimonoidalBraiding.lean) characterizes braidedness for a fixed strong monoidal structure. With units on both outside wires, cancellation recovers the braiding equation on the middle wires. The resulting braided functor retains the given monoidal structure.
+
+Corollaries 3.4–3.5 remain outside this reader.

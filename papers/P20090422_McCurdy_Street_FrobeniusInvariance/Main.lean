@@ -10,6 +10,8 @@ public import CatLib.CategoryTheory.Monoidal.YangBaxterTransport
 public import papers.P20090422_McCurdy_Street_FrobeniusInvariance.Proposition38
 public import CatLib.CategoryTheory.Monoidal.StringDiagram.Progressive.Criteria
 public import CatLib.CategoryTheory.Monoidal.StringDiagram.Network.Connectivity
+public import CatLib.CategoryTheory.Monoidal.YangBaxterFamily
+public import CatLib.CategoryTheory.Monoidal.PrebimonoidalBraiding
 
 /-! # What Separable Frobenius Monoidal Functors Preserve
 
@@ -120,3 +122,22 @@ open CatLib CatLib.StringDiagram
 #check Diagram.tree_contraction
 #check Diagram.separable_iff_connected
 #check Diagram.frobenius_iff_tree
+
+-- Propositions 3.9 and 3.10 for families.
+#check Prebimonoidal.middle
+#check Prebimonoidal.Compatible
+#check Prebimonoidal.compatible_conjugate
+#check Prebimonoidal.conjugate_outer
+#check Prebimonoidal.conjugate_comp
+#check Prebimonoidal.Compatible.comp
+#check Prebimonoidal.Family
+#check Prebimonoidal.Braid.map
+#check Prebimonoidal.Family.image
+#check Prebimonoidal.Relative.comp
+#check Prebimonoidal.relative_image
+
+-- Proposition 3.11 for strong monoidal functors.
+#check Prebimonoidal.middle_injective
+#check Prebimonoidal.preservesMiddle_iff
+#check Prebimonoidal.preservesMiddle
+#check Prebimonoidal.braidedOfPreservesMiddle
