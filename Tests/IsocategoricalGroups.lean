@@ -10,6 +10,7 @@ import CatLib.Models.FiniteGroupRepresentations.AffineSymplecticExample
 import CatLib.Models.FiniteGroupRepresentations.CategoricalRigidity
 import CatLib.GroupTheory.Weil.Intertwiners
 import CatLib.GroupTheory.Weil.Pseudosymplectic
+import CatLib.GroupTheory.Weil.OrthogonalObstruction
 
 /-! # Isocategorical groups
 
@@ -148,3 +149,14 @@ open Isocategorical Isocategorical.Datum
 #print axioms BinarySymplectic.Weil.quadratic_polar
 #print axioms BinarySymplectic.Weil.quadratic_mul
 #print axioms BinarySymplectic.Weil.quadratic_action
+
+-- Remark 6.4, nonsplitting in every dimension at least three.
+#print axioms BinarySymplectic.Weil.reflection
+#print axioms BinarySymplectic.Weil.axis_phase
+#print axioms BinarySymplectic.Weil.perpendicular_phase
+#print axioms BinarySymplectic.Weil.obstruction
+#print axioms BinarySymplectic.Weil.orthogonal_nonsplit
+#print axioms BinarySymplectic.Weil.includeVector_injective
+#print axioms BinarySymplectic.Weil.restrict_exact
+#print axioms BinarySymplectic.Weil.restrict_onto
+#print axioms BinarySymplectic.Weil.ps_nonsplit
