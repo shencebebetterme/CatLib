@@ -33,6 +33,7 @@ import CatLib.FusionCategory.NearIntegral.Spectrum.PureBalance
 import CatLib.FusionCategory.NearIntegral.Spectrum.SignedInverse
 import CatLib.FusionCategory.NearIntegral.Spectrum.OrdinaryProduct
 import CatLib.FusionCategory.NearIntegral.Spectrum.TwistMoment
+import CatLib.FusionCategory.NearIntegral.Spectrum.Conductor
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -629,3 +630,14 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Spectrum.Column.twist_first
 #print axioms IsNearIntegralAt.Spectrum.Column.twist_second
 #print axioms IsNearIntegralAt.Spectrum.Column.twist_weight
+
+-- Conductor bounds on the multiplier and the second indicator.
+#print axioms CongruenceProjection.unipotent_moment_bound
+#print axioms CongruenceProjection.second_moment_bound
+#print axioms QuadraticCharacter.radical_conductor
+#print axioms CongruenceProjection.CongruenceMatrices.radical_bounds
+#print axioms IsNearIntegralAt.Spectrum.Column.radical_square
+#print axioms IsNearIntegralAt.Spectrum.Column.radical_row
+#print axioms IsNearIntegralAt.Spectrum.Column.conductor_bounds
+#print axioms IsNearIntegralAt.Spectrum.Column.multiplier_one
+#print axioms IsNearIntegralAt.kappa_of_squarefree_discriminant

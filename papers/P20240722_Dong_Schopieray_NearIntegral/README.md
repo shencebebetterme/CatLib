@@ -154,6 +154,17 @@ The [two quadratic rows](../../CatLib/FusionCategory/NearIntegral/Spectrum/Twist
 
 For l = 1 the pair (H, v(ρ)) is (1, 0). The Galois permutation preserves a and acts on twists by σ². Applying σ² to the ordinary induction sum exchanges the two dimension rows wherever a is nonzero. Adding the sums gives the first identity. The indicator of ρ then gives the second by expanding the square. These identities require no arithmetic restrictions on N or m.
 
+### Conductor restrictions
+
+Write Q = κ² + 4N = d s² with d squarefree, and let c equal d if d ≡ 1 mod 4 and 4d otherwise. The [conductor estimate](../../CatLib/FusionCategory/NearIntegral/Spectrum/Conductor.lean) gives
+
+```
+m² c ≤ Q,
+|2ν₂(ρ) − m H|² a ≤ Q   for every odd divisor a of d.
+```
+
+Here H is the ordinary sum for the second indicator above. In particular **a squarefree Q forces κ = N**. The [general estimate](../../CatLib/Modular/QuadraticMoment.lean) applies to two twist-fixed labels whose normalized row difference is integral after multiplication by a quadratic radical. The [unipotent estimate](../../CatLib/NumberTheory/UnipotentMoment.lean) uses a partial inverse of 2 modulo the odd part of the level, so the second inequality does not require an odd twist level.
+
 ### The full cubic moment
 
 The [exact formula](../../CatLib/FusionCategory/NearIntegral/Spectrum/Exact.lean) holds without arithmetic restrictions. Let z denote the Galois image of the unit and f the multiplicity of z in z ⊗ z. For each simple i of the center use a, b, c as above. Take k = 0 for a = 0 and otherwise set
@@ -277,7 +288,7 @@ For arbitrary discriminant put U = ∑_{i pure} bᵢ². The [exact balance](../.
 
 Indeed, ∑ᵢ aᵢ² = 2N² by the ordinary restriction formula. Summing the trace equation over the nonpure objects and substituting the cubic moment and mixed sum gives the identity. Every summand kᵢ bᵢ cᵢ is nonnegative, with positive contributions exactly at intermediate traces. Hence 2U ≤ N(Δ − f), with equality precisely when Nf = m²P, in particular for squarefree Δ.
 
-If the full discriminant is squarefree, U counts the inequivalent central lifts of ρ. In this case 2U + m²P = κ² + 4N. For κ = N this gives exactly N(N+3)/2 lifts.
+If the full discriminant is squarefree, U counts the inequivalent central lifts of ρ. In this case 2U + m²P = κ² + 4N. The conductor bound forces κ = N here, so there are exactly N(N+3)/2 lifts.
 
 ## The Tannakian case
 
