@@ -9,6 +9,7 @@ import CatLib.FusionCategory.Deligne.Generators
 import CatLib.FusionCategory.Grading.InvertibleGenerators
 import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.FaithfulCenter
 import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Center
+import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Intersection
 
 /-! # Client checks for simple generators and tensor order -/
 
@@ -92,3 +93,20 @@ example [BraidedCategory C] (nil : IsNilpotentFusion C) (i : SimpleClass C)
 #print axioms FiniteModuleRep.rightCenter.le_iff_scalar
 #print axioms FiniteModuleRep.rightCenter.le_iff_character
 #print axioms FiniteModuleRep.rightCenter.le_bot_of_injective
+
+-- Preprint Corollary 3.6 and published Corollary 3.4.
+#print axioms FiniteModuleRep.GradingCenter.tensor_ext
+#print axioms FiniteModuleRep.GradingCenter.action
+#print axioms FiniteModuleRep.GradingCenter.homogeneous
+#print axioms FiniteModuleRep.GradingCenter.inclusion
+#print axioms FiniteModuleRep.GradingCenter.injective
+#print axioms FiniteModuleRep.GradingCenter.central
+#print axioms FiniteModuleRep.rightCoideal_range
+#print axioms FiniteModuleRep.GradingCenter.le_rightCenter
+#print axioms FiniteModuleRep.rightKernel.mul_tensor
+#print axioms FiniteModuleRep.rightKernel.of_mono
+#print axioms FiniteModuleRep.GradingCenter.adjoint
+#print axioms FiniteModuleRep.GradingCenter.equal_scalars
+#print axioms FiniteModuleRep.GradingCenter.mem_iff
+#print axioms FiniteModuleRep.GradingCenter.intersection
+#print axioms FiniteModuleRep.GradingCenter.universal_center

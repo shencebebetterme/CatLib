@@ -17,6 +17,7 @@ public import CatLib.FusionCategory.Deligne.Generators
 public import CatLib.FusionCategory.Grading.InvertibleGenerators
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.FaithfulCenter
 public import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Center
+public import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Intersection
 
 /-! # Faithful simple objects, orders and gradings of fusion categories
 
@@ -201,3 +202,20 @@ open HasGeneralizedTambaraYamagamiRules
 #check FiniteModuleRep.rightCenter.le_iff_scalar
 #check FiniteModuleRep.rightCenter.le_iff_character
 #check FiniteModuleRep.rightCenter.le_bot_of_injective
+
+-- Preprint Corollary 3.6 and published Corollary 3.4.
+#check FiniteModuleRep.GradingCenter.tensor_ext
+#check FiniteModuleRep.GradingCenter.action
+#check FiniteModuleRep.GradingCenter.homogeneous
+#check FiniteModuleRep.GradingCenter.inclusion
+#check FiniteModuleRep.GradingCenter.injective
+#check FiniteModuleRep.GradingCenter.central
+#check FiniteModuleRep.rightCoideal_range
+#check FiniteModuleRep.GradingCenter.le_rightCenter
+#check FiniteModuleRep.rightKernel.mul_tensor
+#check FiniteModuleRep.rightKernel.of_mono
+#check FiniteModuleRep.GradingCenter.adjoint
+#check FiniteModuleRep.GradingCenter.equal_scalars
+#check FiniteModuleRep.GradingCenter.mem_iff
+#check FiniteModuleRep.GradingCenter.intersection
+#check FiniteModuleRep.GradingCenter.universal_center
