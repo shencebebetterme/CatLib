@@ -9,6 +9,7 @@ import CatLib.GroupTheory.IsocategoricalChoices
 import CatLib.Models.FiniteGroupRepresentations.AffineSymplecticExample
 import CatLib.Models.FiniteGroupRepresentations.CategoricalRigidity
 import CatLib.GroupTheory.Weil.Intertwiners
+import CatLib.GroupTheory.Weil.Pseudosymplectic
 
 /-! # Isocategorical groups
 
@@ -128,3 +129,22 @@ open Isocategorical Isocategorical.Datum
 #print axioms BinarySymplectic.Weil.weil_shift
 #print axioms BinarySymplectic.Weil.weil_mul
 #print axioms BinarySymplectic.Weil.weil_split
+
+-- Proposition 6.3 and the orthogonal preimage in section 6.4.
+#print axioms BinarySymplectic.Weil.center_iff
+#print axioms BinarySymplectic.Weil.induced
+#print axioms BinarySymplectic.Weil.autEquiv
+#print axioms BinarySymplectic.Weil.weil_comparison
+#print axioms BinarySymplectic.Weil.irreducible
+#print axioms BinarySymplectic.Weil.kernel
+#print axioms BinarySymplectic.Weil.centralProduct
+#print axioms BinarySymplectic.Weil.central_character
+#print axioms BinarySymplectic.Weil.inner
+#print axioms BinarySymplectic.Weil.inner_iff
+#print axioms BinarySymplectic.Weil.outerEquiv
+#print axioms BinarySymplectic.Weil.Ps
+#print axioms BinarySymplectic.Weil.stabilizer
+#print axioms BinarySymplectic.Weil.polar_lift
+#print axioms BinarySymplectic.Weil.quadratic_polar
+#print axioms BinarySymplectic.Weil.quadratic_mul
+#print axioms BinarySymplectic.Weil.quadratic_action

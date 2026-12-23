@@ -29,4 +29,8 @@ An [abstract isomorphism](../../CatLib/GroupTheory/AffinePseudosymplectic.lean) 
 
 [Proposition 6.1](../../CatLib/GroupTheory/Weil/Intertwiners.lean) identifies the two intertwiners up to scalar and proves all three identities. The form identifies vectors with characters as in Remark 6.2. `defect_spec` computes the correction in equation (2), and `weil_split` recovers the operator Tχ A(g) up to scalar.
 
+[Proposition 6.3](../../CatLib/GroupTheory/Weil/Heisenberg.lean) identifies APs with the automorphisms fixing the fourth roots of unity pointwise. The [central product](../../CatLib/GroupTheory/Weil/CentralProduct.lean) is the quotient of E × ℤ/4 by the two elements in `kernel`. Its irreducible representation sends the central generator to i. The equality `weil_comparison` intertwines the action of every automorphism with conjugation by the Weil operator.
+
+The [orthogonal preimage](../../CatLib/GroupTheory/Weil/Pseudosymplectic.lean) in §6.4 is exactly the subgroup preserving E. The polarization equation alone gives a unique lift for each pair of a linear automorphism and a phase function. Conversely every element of this subgroup supplies such a function. We write the product in linear-part-first order, with quadratic term Q(g′v) + Q′(v) as determined by composing the displayed actions on T. The inner automorphisms correspond to translations, and the outer quotient is Sp.
+
 The positive characteristic variant in Theorem 3.10, the application to triangular Hopf algebras in §5 and the alternative proof using the external degree bound in §6.2 are outside the current reader.
