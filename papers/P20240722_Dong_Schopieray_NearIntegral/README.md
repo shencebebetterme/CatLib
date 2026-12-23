@@ -300,6 +300,32 @@ Indeed, ∑ᵢ aᵢ² = 2N² by the ordinary restriction formula. Summing the tr
 
 If the full discriminant is squarefree, U counts the inequivalent central lifts of ρ. In this case 2U + m²P = κ² + 4N. The conductor bound forces κ = N here, so there are exactly N(N+3)/2 lifts.
 
+### Positivity and the multiplicity deficit
+
+Write Zᵢⱼ = [z ⊗ i : j], f = Zzz and nᵢ = Zzi. The shifted matrix
+I + Z is [positive semidefinite](../../CatLib/FusionCategory/NearIntegral/Spectrum/PositiveShift.lean).
+Its eigenvalues are zero on pure columns and strictly positive elsewhere
+because the real ratio E/d satisfies E/d + d/E = k + 2 ≥ 2. Testing the
+form on the difference of the z and unit vectors gives, for i distinct
+from both,
+
+    nᵢ² ≤ f (1 + Zᵢᵢ).
+
+At equality the [entire row](../../CatLib/Modular/PositiveFusion.lean)
+satisfies f (Zᵢⱼ + δᵢⱼ) = nᵢ (nⱼ − δ₁ⱼ). Comparing dimensions then forces
+i to be pure and f bᵢ = m nᵢ.
+
+For pure i the [restriction Gram identity](../../CatLib/FusionCategory/NearIntegral/Spectrum/PureDefect.lean)
+gives nᵢ² ≤ f bᵢ². Equality forces f = m² and nᵢ = m bᵢ. For any vacuum
+constituent other than the unit and z, of multiplicity v, there must
+then be a pure j with
+
+    m v ≤ bᵢ (m bⱼ − nⱼ).
+
+Thus when κ = N it suffices for one lift of ρ to occur in z² and for
+every pure label to have bⱼ − nⱼ ≤ 1. This criterion allows pure
+labels with more than one copy of ρ.
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.

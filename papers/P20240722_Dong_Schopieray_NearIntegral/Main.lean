@@ -38,6 +38,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.TwistMoment
 public import CatLib.FusionCategory.NearIntegral.Spectrum.Conductor
 public import CatLib.FusionCategory.NearIntegral.Spectrum.OddIndicator
 public import CatLib.FusionCategory.NearIntegral.Spectrum.LiftSplitting
+public import CatLib.FusionCategory.NearIntegral.Spectrum.PureDefect
 
 /-! # Near-integral fusion
 
@@ -658,3 +659,18 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.lifts_squarefree
 #check IsNearIntegralAt.nondegenerate_lifts_of_squarefree
 #check IsNearIntegralAt.lift_splitting
+
+-- Proposition 4.4, positivity and a bound on missing pure summands.
+#check FusionCenter.fusion_shift_posSemidef
+#check FusionCenter.difference_bound
+#check IsNearIntegralAt.Spectrum.Column.shifted_positive
+#check IsNearIntegralAt.Spectrum.Column.shifted_entry
+#check IsNearIntegralAt.Spectrum.Column.square_bound
+#check IsNearIntegralAt.Spectrum.Column.pure_ne
+#check IsNearIntegralAt.Spectrum.Column.pure_residual
+#check IsNearIntegralAt.Spectrum.Column.pure_bound
+#check IsNearIntegralAt.Spectrum.Column.pure_equality
+#check IsNearIntegralAt.Spectrum.Column.equality_mass
+#check IsNearIntegralAt.Spectrum.Column.pure_saturation
+#check IsNearIntegralAt.Spectrum.Column.vacuum_defect
+#check IsNearIntegralAt.Spectrum.Column.commutative_of_defect

@@ -36,6 +36,7 @@ import CatLib.FusionCategory.NearIntegral.Spectrum.TwistMoment
 import CatLib.FusionCategory.NearIntegral.Spectrum.Conductor
 import CatLib.FusionCategory.NearIntegral.Spectrum.OddIndicator
 import CatLib.FusionCategory.NearIntegral.Spectrum.LiftSplitting
+import CatLib.FusionCategory.NearIntegral.Spectrum.PureDefect
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -661,3 +662,18 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Spectrum.Column.lifts_squarefree
 #print axioms IsNearIntegralAt.nondegenerate_lifts_of_squarefree
 #print axioms IsNearIntegralAt.lift_splitting
+
+-- Proposition 4.4, positivity and a bound on missing pure summands.
+#print axioms FusionCenter.fusion_shift_posSemidef
+#print axioms FusionCenter.difference_bound
+#print axioms IsNearIntegralAt.Spectrum.Column.shifted_positive
+#print axioms IsNearIntegralAt.Spectrum.Column.shifted_entry
+#print axioms IsNearIntegralAt.Spectrum.Column.square_bound
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_ne
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_residual
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_bound
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_equality
+#print axioms IsNearIntegralAt.Spectrum.Column.equality_mass
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_saturation
+#print axioms IsNearIntegralAt.Spectrum.Column.vacuum_defect
+#print axioms IsNearIntegralAt.Spectrum.Column.commutative_of_defect
