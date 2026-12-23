@@ -32,6 +32,7 @@ import CatLib.TensorCategory.Module.FiberDual.Hopf
 import CatLib.TensorCategory.Factorization.HopfEndpoints
 import CatLib.TensorCategory.Factorization.SchemeFiber
 import CatLib.HopfAlgebra.QuasiRep.Simultaneous
+import CatLib.TensorCategory.RelativeSequence.Ordinary.QuasiHopf
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -502,3 +503,28 @@ open CatLib
 #print axioms CatLib.CoordinateCocycle.restriction_boundary
 #print axioms CatLib.CoordinateCocycle.simultaneous
 #print axioms CatLib.CoordinateCocycle.fiber_of_trivial_classes
+
+-- The standard Hopf fiber in an ordinary exact sequence and Example 5.9.
+#print axioms CatLib.QuasiBialgebra.unitVector
+#print axioms CatLib.QuasiBialgebra.scalar_trivial
+#print axioms CatLib.QuasiBialgebra.exact_sequence
+#print axioms CatLib.QuasiBialgebra.Hom.inflateMonoidal
+#print axioms CatLib.QuasiBialgebra.Hom.inflate_tensor
+#print axioms CatLib.QuasiBialgebra.kernelVector
+#print axioms CatLib.QuasiBialgebra.kernelEquiv
+#print axioms CatLib.QuasiBialgebra.kernelIso
+#print axioms CatLib.QuasiBialgebra.kernelMonoidal
+#print axioms CatLib.QuasiBialgebra.dual_product
+#print axioms CatLib.FiniteModuleRep.Standard.ordinary_model
+#print axioms CatLib.FiniteModuleRep.Standard.ordinary_factorization
+#print axioms CatLib.FiniteModuleRep.Standard.ordinary_reversed
+#print axioms CatLib.FiniteModuleRep.Standard.DualProduct
+#print axioms CatLib.CoordinateCocycle.KernelFiber
+#print axioms CatLib.CoordinateCocycle.KernelFiber.composite
+#print axioms CatLib.CoordinateCocycle.KernelFiber.dimension
+#print axioms CatLib.CoordinateCocycle.inflate
+#print axioms CatLib.CoordinateCocycle.quotientHom
+#print axioms CatLib.CoordinateCocycle.KernelFiber.point
+#print axioms CatLib.CoordinateCocycle.KernelFiber.trivial
+#print axioms CatLib.CoordinateCocycle.KernelFiber.sequence
+#print axioms CatLib.CoordinateCocycle.KernelFiber.factorization

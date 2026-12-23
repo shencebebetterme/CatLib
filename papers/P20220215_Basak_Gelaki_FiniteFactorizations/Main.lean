@@ -32,6 +32,7 @@ public import CatLib.TensorCategory.Module.FiberDual.Hopf
 public import CatLib.TensorCategory.Factorization.HopfEndpoints
 public import CatLib.TensorCategory.Factorization.SchemeFiber
 public import CatLib.HopfAlgebra.QuasiRep.Simultaneous
+public import CatLib.TensorCategory.RelativeSequence.Ordinary.QuasiHopf
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -502,3 +503,28 @@ open CatLib
 #check CatLib.CoordinateCocycle.restriction_boundary
 #check CatLib.CoordinateCocycle.simultaneous
 #check CatLib.CoordinateCocycle.fiber_of_trivial_classes
+
+-- The standard Hopf fiber in an ordinary exact sequence and Example 5.9.
+#check CatLib.QuasiBialgebra.unitVector
+#check CatLib.QuasiBialgebra.scalar_trivial
+#check CatLib.QuasiBialgebra.exact_sequence
+#check CatLib.QuasiBialgebra.Hom.inflateMonoidal
+#check CatLib.QuasiBialgebra.Hom.inflate_tensor
+#check CatLib.QuasiBialgebra.kernelVector
+#check CatLib.QuasiBialgebra.kernelEquiv
+#check CatLib.QuasiBialgebra.kernelIso
+#check CatLib.QuasiBialgebra.kernelMonoidal
+#check CatLib.QuasiBialgebra.dual_product
+#check CatLib.FiniteModuleRep.Standard.ordinary_model
+#check CatLib.FiniteModuleRep.Standard.ordinary_factorization
+#check CatLib.FiniteModuleRep.Standard.ordinary_reversed
+#check CatLib.FiniteModuleRep.Standard.DualProduct
+#check CatLib.CoordinateCocycle.KernelFiber
+#check CatLib.CoordinateCocycle.KernelFiber.composite
+#check CatLib.CoordinateCocycle.KernelFiber.dimension
+#check CatLib.CoordinateCocycle.inflate
+#check CatLib.CoordinateCocycle.quotientHom
+#check CatLib.CoordinateCocycle.KernelFiber.point
+#check CatLib.CoordinateCocycle.KernelFiber.trivial
+#check CatLib.CoordinateCocycle.KernelFiber.sequence
+#check CatLib.CoordinateCocycle.KernelFiber.factorization

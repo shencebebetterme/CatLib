@@ -6,7 +6,7 @@ Created: 2026-12-23 20:09:19 +08:00
 module
 
 public import CatLib.HopfAlgebra.QuasiRep.Simultaneous
-public import CatLib.HopfAlgebra.QuasiRep.Multiplication
+public import CatLib.HopfAlgebra.QuasiRep.SchemeSequence
 public import CatLib.HopfAlgebra.QuasiRep.TrivialFiber
 public import CatLib.TensorCategory.Factorization.FiberModules
 
@@ -32,30 +32,7 @@ variable {k A B C : Type u} [Field k] [CommRing A] [CommRing B] [CommRing C]
     [HopfAlgebra k A] [HopfAlgebra k B] [HopfAlgebra k C]
     (ω : CoordinateCocycle k A) (f : A →ₐc[k] B) (g : A →ₐc[k] C)
 
-/-- The three-cocycle is identically one after restriction. -/
-def TrivialOn : Prop :=
-  Algebra.TensorProduct.map f.toAlgHom (Algebra.TensorProduct.map f.toAlgHom f.toAlgHom)
-    ω.val.val = 1
-
-/-- With literally trivial restriction, pushforward of coherent sheaves
-along the closed subgroup preserves the tensor product strictly on fibers. -/
-def inclusion (t : ω.TrivialOn f) : ω.quasi.Hom (ofBialgebra k B) where
-  toAlgHom := f.toAlgHom
-  counit := fun x => CoalgHomClass.counit_comp_apply f x
-  delta := fun x => CoalgHomClass.map_comp_comul_apply f x
-  associator := t
-
 variable [FiniteDimensional k A] [FiniteDimensional k B] [FiniteDimensional k C]
-
-/-- Twisted coherent sheaves on the finite group scheme. -/
-abbrev sheaves : FiniteTensorCategory k (FiniteModuleRep k A) :=
-  ω.quasiAntipode.finiteTensorCategory ω.bijective
-
-variable (k B) in
-abbrev plain : FiniteTensorCategory k (FiniteModuleRep k B) :=
-  (QuasiAntipode.ofHopfAlgebra k B).finiteTensorCategory
-    (QuasiAntipode.ofHopfAlgebra_bijective k B (finite_antipode_bijective k B))
-
 variable [IsAlgClosed k]
     (hf : Function.Surjective f) (hg : Function.Surjective g)
     (e : Function.Bijective (productMap f g)) (t : ω.TrivialOn f) (v : ω.TrivialOn g)
