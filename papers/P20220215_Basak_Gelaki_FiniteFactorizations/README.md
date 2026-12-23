@@ -29,6 +29,18 @@ The product of the two projective covers has simple top XY. Indeed [all maps to 
 
 [Sum the resulting inequalities](../../CatLib/TensorCategory/Factorization/DimensionMatching.lean) with weights FPdim(XY). Distinct pairs give distinct simple labels. Equality forces exhaustion of the ambient simples and makes each cover epimorphism an isomorphism. The product of the covers of the two units is then projective. Translations and retracts give projectivity for all projective pairs. A composition series in the middle variable gives two-sided exactness. Finally the exterior product of projective generators generates the projectives of the Deligne product by sums and retracts.
 
+## The dimension bound for arbitrary intersections
+
+The [intersection criterion](../../CatLib/TensorCategory/Factorization/IntersectionBound.lean) strengthens Proposition 3.7 and Corollary 3.8. Let D = A ∩ C with its full finite tensor structure. Write O for the simples of B occurring as subquotients of products XY, and d for FP dimension. Then
+
+    d(A) d(C) ≤ d(D) ∑_{s ∈ O} d(s) d(P_B(s)) ≤ d(D) d(B).
+
+The first inequality is an equality for an exact two-sided action. Equality between the two ends occurs precisely when the action is exact and O contains every simple of B. The middle term uses **ambient** projective covers.
+
+1. For the [regular weight](../../CatLib/TensorCategory/Factorization/OrbitWeight.lean) w, left exactness of Hom gives subadditivity on short exact sequences. This suffices for the maximum argument. Equality with the maximum ratio descends to subquotients. The quotient result above sends a maximizing simple back to the unit by rigidity. Thus w(Z) = w(1)d(Z) on the orbit without assuming exactness.
+2. [The coefficient at the unit](../../CatLib/TensorCategory/Factorization/IntersectionQuotient.lean) equals d(D), even when D has nonsplit extensions. The left adjoint to the inclusion D → A takes the largest quotient in D. Every map from the first factor into the second descends uniquely to this quotient, since its image lies in both. The left adjoint preserves projectives, and adjunction computes the weighted sum of their dimensions as d(D).
+3. [The ambient projective cover](../../CatLib/TensorCategory/Factorization/OrbitBound.lean) of a product of projectives has dimension at least that of the product. Sum over pairs with the simple dimension weights. Equality forces all those products to be projective. The [stable covers](../../CatLib/TensorCategory/Factorization/OrbitProjective.lean) then give projectivity of translates of every object in the orbit by projectives on either side. When all simples belong to the orbit, induction along a composition series gives exactness on B.
+
 ## Exact factorization
 
 * **Corollary 3.3 and Proposition 3.6.** Every map across the two subcategories has image in the intersection. If the intersection consists of sums of the unit, [the Hom dimensions multiply](../../CatLib/TensorCategory/Factorization/Hom.lean) for arbitrary pairs. [Two-sided exactness](../../CatLib/TensorCategory/Factorization/Simple.lean) means that i(P) ⊗ Z ⊗ j(Q) is projective for all projective P and Q and arbitrary Z. This is the exterior-projective test for the action. It makes a subobject of a pure product visible to maps from simple pairs. A nonzero such map into a simple pair determines the two labels, and its composite spans the endomorphisms. This proves simplicity. The tensor of the two projective cover maps is itself a cover.

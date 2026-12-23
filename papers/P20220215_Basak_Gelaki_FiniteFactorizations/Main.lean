@@ -40,6 +40,7 @@ public import CatLib.TensorCategory.Factorization.SubgroupExtension
 public import CatLib.HopfAlgebra.QuasiRep.DualDouble
 public import CatLib.TensorCategory.Factorization.SchemeKernels
 public import CatLib.TensorCategory.Factorization.ExteriorExactness
+public import CatLib.TensorCategory.Factorization.IntersectionBound
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -691,3 +692,22 @@ open CatLib
 #check CatLib.FiniteFactorization.Disjoint.factorization_iff
 #check CatLib.FiniteFactorization.exterior_exact_iff
 #check CatLib.FiniteFactorization.Disjoint.exact_module
+
+-- General dimension bound and exactness criterion for arbitrary intersections.
+#check CatLib.FiniteFactorization.pairWeight_subadditive
+#check CatLib.FiniteFactorization.pairWeight_bound
+#check CatLib.FiniteFactorization.pairWeight_subquotient_eq
+#check CatLib.FiniteFactorization.orbit_weight
+#check CatLib.FiniteFactorization.top_dimension
+#check CatLib.FiniteFactorization.orbit_bound
+#check CatLib.FiniteFactorization.projective_of_translate
+#check CatLib.FiniteFactorization.projective_on_orbit
+#check CatLib.FiniteFactorization.orbit_projective_of_eq
+#check CatLib.FiniteFactorization.quotient_epi
+#check CatLib.FiniteFactorization.quotient_regular
+#check CatLib.FiniteFactorization.quotient_hom
+#check CatLib.FiniteFactorization.unit_weight_general
+#check CatLib.FiniteFactorization.commonDim
+#check CatLib.FiniteFactorization.unit_weight
+#check CatLib.FiniteFactorization.intersection_orbit
+#check CatLib.FiniteFactorization.intersection_criterion

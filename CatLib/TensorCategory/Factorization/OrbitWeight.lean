@@ -6,6 +6,8 @@ Created: 2026-12-19 18:35:05 +08:00
 module
 
 public import CatLib.TensorCategory.Factorization.PairWeight
+public import CatLib.TensorCategory.Factorization.OrbitQuotient
+public import CatLib.CategoryTheory.Abelian.HomLengthBound
 
 /-! # Proportionality on the two-sided orbit of the tensor unit -/
 
@@ -65,8 +67,22 @@ theorem TwoSidedExact.pairWeight_add (S : ShortComplex B) (hs : S.ShortExact) :
   let := h.pair ((P).obj x) ((Q).obj y)
   rw [finrank_projectiveHom_shortExact k _ S hs,Nat.cast_add,add_mul,add_mul]
 
-include h in
-theorem TwoSidedExact.bound (c : ℝ)
+/-- The regular Hom weight is subadditive without any exactness
+assumption on the action. -/
+theorem pairWeight_subadditive (S : ShortComplex B) (hs : S.ShortExact) :
+    w S.X₂ ≤ w S.X₁ + w S.X₃ := by
+  unfold pairWeight
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_le_sum fun x _ => ?_
+  rw [← Finset.sum_add_distrib]
+  refine Finset.sum_le_sum fun y _ => ?_
+  rw [← add_mul,← add_mul,← Nat.cast_add]
+  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+    (Nat.cast_le.mpr (finrank_hom_shortExact_le k _ S hs))
+    (fpDim_of_nonzero k (Simple.not_isZero _)).le)
+    (fpDim_of_nonzero k (Simple.not_isZero _)).le
+
+theorem pairWeight_bound (c : ℝ)
     (b : ∀ s : SimpleClass B, w s.rep ≤ c * fpDim k s.rep) (Z : B) :
     w Z ≤ c * fpDim k Z := by
   obtain ⟨t⟩ := LocallyFinite.finite_length (k := k) Z
@@ -75,19 +91,20 @@ theorem TwoSidedExact.bound (c : ℝ)
     have (T : B) := (z.unique_from T).some
     simp [pairWeight,Module.finrank_zero_of_subsingleton,(fpDim_eq_zero_iff k X).mpr z]
   | snoc S hs s _ ih =>
-    rw [h.pairWeight_add S hs,fpDim_shortExact k S hs,mul_add]
+    refine (pairWeight_subadditive S hs).trans ?_
+    rw [fpDim_shortExact k S hs,mul_add]
     refine add_le_add ih ?_
     let e := SimpleClass.repOfIso S.X₃
     rw [← pairWeight_iso e,← fpDim_iso k e]
     exact b _
 
-include h in
-theorem TwoSidedExact.subquotient_eq {c : ℝ} (b : ∀ Z : B, w Z ≤ c * fpDim k Z)
+theorem pairWeight_subquotient_eq {c : ℝ} (b : ∀ Z : B, w Z ≤ c * fpDim k Z)
     {X Y : B} (f : IsSubquotientOf X Y) (e : w Y = c * fpDim k Y) :
     w X = c * fpDim k X := by
   have ends (S : ShortComplex B) (s : S.ShortExact) (eq : w S.X₂ = c * fpDim k S.X₂) :
       w S.X₁ = c * fpDim k S.X₁ ∧ w S.X₃ = c * fpDim k S.X₃ := by
-    rw [h.pairWeight_add S s,fpDim_shortExact k S s,mul_add] at eq
+    have le := pairWeight_subadditive (i:=i) (j:=j) (k:=k) S s
+    rw [fpDim_shortExact k S s,mul_add] at eq
     constructor <;> linarith [b S.X₁,b S.X₃]
   obtain ⟨T,f,g,m,p⟩ := f
   have s := ShortComplex.ShortExact.mk' (ShortComplex.cokernelSequence_exact f) m
@@ -95,15 +112,26 @@ theorem TwoSidedExact.subquotient_eq {c : ℝ} (b : ∀ Z : B, w Z ≤ c * fpDim
   have t := ShortComplex.ShortExact.mk' (ShortComplex.kernelSequence_exact g)
     (inferInstanceAs (Mono (kernel.ι g))) p
   exact (ends _ t (ends _ s e).1).2
+
+theorem TwoSidedExact.bound (_h : TwoSidedExact (k := k) i j) (c : ℝ)
+    (b : ∀ s : SimpleClass B, w s.rep ≤ c * fpDim k s.rep) (Z : B) :
+    w Z ≤ c * fpDim k Z :=
+  pairWeight_bound c b Z
+
+theorem TwoSidedExact.subquotient_eq (_h : TwoSidedExact (k := k) i j) {c : ℝ} (b : ∀ Z : B, w Z ≤ c * fpDim k Z)
+    {X Y : B} (f : IsSubquotientOf X Y) (e : w Y = c * fpDim k Y) :
+    w X = c * fpDim k X :=
+  pairWeight_subquotient_eq b f e
+
 end
 
 
-omit [IsAlgClosed k] [Fintype (SimpleClass A)] [Fintype (SimpleClass C)] in
-include h in
+omit [IsAlgClosed k] [Fintype (SimpleClass A)] [Fintype (SimpleClass C)]
+  [i.Additive] [IsTensorFunctor k i] [j.Additive] [IsTensorFunctor k j] in
 /-- The unit belongs to the two-sided orbit of each simple in its orbit. -/
-theorem TwoSidedExact.return_unit {Z : B} [Simple Z] (z : Orbit (k := k) i j Z) :
+private theorem return_of_quotient {Z : B} [Simple Z] {X : A} {Y : C}
+    (p : i.obj X ⊗ j.obj Y ⟶ Z) [Epi p] :
     ∃ X Y, IsSubquotientOf (𝟙_ B) ((i.obj X ⊗ Z) ⊗ j.obj Y) := by
-  obtain ⟨X,Y,_,_,p,ep⟩ := h.quotient z
   let := RingCategory.simpleUnit (C := B) k
   let := mapExactPairing i (ᘁX) X
   let := mapExactPairing j Y (Yᘁ)
@@ -115,11 +143,18 @@ theorem TwoSidedExact.return_unit {Z : B} [Simple Z] (z : Orbit (k := k) i j Z) 
   let := mono_of_nonzero_from_simple n
   exact ⟨ᘁX,Yᘁ,_,e p,𝟙 _,inferInstance,inferInstance⟩
 
+omit [IsAlgClosed k] [Fintype (SimpleClass A)] [Fintype (SimpleClass C)] in
 include h in
+/-- The unit belongs to the two-sided orbit of each simple in its orbit. -/
+theorem TwoSidedExact.return_unit {Z : B} [Simple Z] (z : Orbit (k := k) i j Z) :
+    ∃ X Y, IsSubquotientOf (𝟙_ B) ((i.obj X ⊗ Z) ⊗ j.obj Y) := by
+  obtain ⟨X,Y,_,_,p,ep⟩ := h.quotient z
+  exact return_of_quotient (k := k) p
+
 /-- The two regular projectives have a common eigenvector on the orbit.
 A maximizing simple transports equality to the unit and thence to the
 whole orbit. No assumption on the intersection is required here. -/
-theorem TwoSidedExact.orbit_weight {Z : B} (z : Orbit (k := k) i j Z) :
+theorem orbit_weight {Z : B} (z : Orbit (k := k) i j Z) :
     w Z = w (𝟙_ B) * fpDim k Z := by
   let := FiniteAbelianCategory.finite_simples (k := k) (C := B)
   let := Fintype.ofFinite (SimpleClass B)
@@ -145,16 +180,21 @@ theorem TwoSidedExact.orbit_weight {Z : B} (z : Orbit (k := k) i j Z) :
       (IsTensorFunctor.toQuasiTensorStructure k i).finiteFPDim_map k,
       (IsTensorFunctor.toQuasiTensorStructure k j).finiteFPDim_map k]
     ring
-  obtain ⟨X,Y,f⟩ := h.return_unit ((mem _).mp hs)
-  have u := h.subquotient_eq (h.bound c b) f (eq X Y (div_mul_cancel₀ _ (pos s).ne').symm)
+  obtain ⟨X',Y',p,hp⟩ := orbit_quotient k i j ((mem _).mp hs)
+  obtain ⟨X,Y,f⟩ := return_of_quotient (k := k) p
+  have u := pairWeight_subquotient_eq (pairWeight_bound c b) f (eq X Y (div_mul_cancel₀ _ (pos s).ne').symm)
   obtain ⟨L,M,g⟩ := z
   have d := eq L M u
   let e := tensorIso (ρ_ (i.obj L)) (Iso.refl (j.obj M))
   rw [pairWeight_iso e,fpDim_iso k e] at d
   rw [fpDim_unit,mul_one] at u
   rw [u]
-  exact h.subquotient_eq (h.bound c b) g d
+  exact pairWeight_subquotient_eq (pairWeight_bound c b) g d
 
+
+theorem TwoSidedExact.orbit_weight (_h : TwoSidedExact (k := k) i j) {Z : B} (z : Orbit (k := k) i j Z) :
+    w Z = w (𝟙_ B) * fpDim k Z :=
+  FiniteFactorization.orbit_weight z
 
 variable [Fintype (SimpleClass B)]
 
