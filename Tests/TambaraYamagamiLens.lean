@@ -10,6 +10,7 @@ import CatLib.Models.TambaraYamagami.Center.Exhaustion
 import CatLib.Models.TambaraYamagami.Center.SurgeryData
 import CatLib.Models.TambaraYamagami.Lens.Theorems
 import CatLib.Topology.LensSpace.Unknot
+import CatLib.Models.TambaraYamagami.Lens.Zeta
 
 /-! # Turaev and Vainerman, The Tambara-Yamagami categories and 3-manifold invariants -/
 
@@ -177,3 +178,28 @@ open CatLib CatLib.Bicharacter CatLib.TambaraYamagami.Lens
 #print axioms LensSpace.geometricSum
 #print axioms LensSpace.geometricSum_eq
 #print axioms LensSpace.geometric_surgery
+
+-- Lemmas 2.1 and 2.2 including the eighth-root assertion.
+#print axioms Bicharacter.Homogeneous
+#print axioms Bicharacter.Refines.diagonal
+#print axioms Bicharacter.Refines.homogeneous
+#print axioms Bicharacter.homogeneous_refinement
+#print axioms Bicharacter.Refines.zero_iff
+#print axioms Bicharacter.Four.scale
+#print axioms Bicharacter.Four.reversing
+#print axioms Bicharacter.Four.real_fourth
+#print axioms Bicharacter.Refines.norm_radical
+#print axioms Bicharacter.Refines.gamma_vanish
+#print axioms Bicharacter.Refines.gamma_unit
+#print axioms Bicharacter.Refines.gamma_eight
+#print axioms Bicharacter.Refines.gamma_cases
+#print axioms Bicharacter.mem_radical
+#print axioms Bicharacter.scale_eq
+#print axioms Bicharacter.gamma_one
+#print axioms Bicharacter.gamma_trivial
+#print axioms CatLib.TambaraYamagami.Lens.zeta_formula
+#print axioms CatLib.TambaraYamagami.Lens.zeta_eight
+#print axioms CatLib.TambaraYamagami.Lens.zeta_one
+#print axioms CatLib.TambaraYamagami.Lens.zeta_multiple
+#print axioms CatLib.TambaraYamagami.Lens.zeta_zero_iff
+#print axioms CatLib.TambaraYamagami.Lens.spectrum_zeta

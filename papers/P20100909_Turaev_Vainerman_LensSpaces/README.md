@@ -11,6 +11,7 @@ CatLib uses the parameter τ satisfying |A|τ² = 1. In the paper's notation τ 
 | Paper | Lean result | Statement |
 | --- | --- | --- |
 | Lemma 1.1 | `CenterData.sum`, `twist_odd`, `twist_even` | Sum the three families of twists with squared dimensions, counting each unordered pair once |
+| Lemmas 2.1–2.2 | `Refines.gamma_eight`, `zeta_formula`, `zeta_eight`, `zeta_one`, `zeta_multiple` | Vanishing and eighth-root laws, including formula (3) and both special values |
 | Theorem 0.3 | `stateSum_odd`, `stateSum_even` | Evaluate the lens-space sequence, including framing zero |
 | Theorem 0.1(a) | `stateSum_reconstruction`, `Agree.exceptional` | Equal sequences force equal orders. Different signs require a positive power of four |
 | Theorem 0.1(b) | `agree_of_stateSum`, `Agree.odd_hall` | Recover the pairing on every odd Hall subgroup and hence on each odd-primary component |
@@ -44,8 +45,16 @@ A [scalar hexagon](../../CatLib/FusionCategory/FusionMultiplicity/MonomialCenter
 
 In CatLib the central crossing goes from X ⊗ Y to Y ⊗ X. The surgery convention uses the inverse of the resulting twist. The [closed crossing](../../CatLib/Models/TambaraYamagami/Center/Closure.lean) on the odd object has scalar Δ/τ. Dividing by √|A| gives the inverse twist, whose square is τ times the sum of the refinement. The [twist calculation](../../CatLib/Models/TambaraYamagami/Center/Twist.lean) also gives χ(a,b)⁻¹ for the even objects, with b = a on the diagonal.
 
+## Normalized Gauss sums
+
+[Lemma 2.1](../../CatLib/Algebra/Bicharacter/NormalizedGauss.lean) treats degenerate symmetric bicharacters as well. For a refinement q and power n, write R for the radical of χⁿ. The normalized sum is γ = (∑ₐ q(a)ⁿ) / √(|A|·|R|). It vanishes precisely when qⁿ restricts nontrivially to that subgroup. Otherwise its norm is one.
+
+For homogeneous q, a [four-square change of variables](../../CatLib/Algebra/Bicharacter/FourSquares.lean) makes the fourth power of the unnormalized sum real. Take four integers whose squares sum to 2|A| − 1. Their quaternion matrix permutes A⁴ and inverts the product of the four quadratic values. Consequently a nonzero normalized sum has eighth power one.
+
+For a perfect pairing, [averaging over translates](../../CatLib/Algebra/Bicharacter/Homogeneous.lean) produces a homogeneous refinement, including in even order. [Lemma 2.2](../../CatLib/Models/TambaraYamagami/Lens/Zeta.lean) checks formula (3) for any refinement, the vanishing test at every power, and the eighth-root alternative. The normalized sum ζ is one at n = 1 and at multiples of 8|A|. `spectrum_zeta` restores the sign and normalization of the lens sequence.
+
 ## Reconstruction argument
 
 The squared twists of the third family are τ times the sums of the quadratic refinements. Their power sum `spectrum χ τ j` is the entire second numerator term of formula (2) at framing 2j. Translation enumerates the refinements, and character orthogonality gives the squared norm |A|·|Aⱼ| for odd j.
 
-For |A| = md with m odd and coprime to d, the subsequence j = m + 2dℓ isolates the m-torsion. Negation pairs the nonzero elements of this odd group, so the unique value of odd multiplicity identifies the common phase. Vandermonde inversion then recovers the distribution of diagonal values. A primitive diagonal value splits off matching cyclic factors on the two sides. Their Gauss sums never vanish, so cancellation and induction give an isometry. This proves the reconstruction without assuming a classification of finite linking forms or the eighth-root assertion in Lemma 2.2.
+For |A| = md with m odd and coprime to d, the subsequence j = m + 2dℓ isolates the m-torsion. Negation pairs the nonzero elements of this odd group, so the unique value of odd multiplicity identifies the common phase. Vandermonde inversion then recovers the distribution of diagonal values. A primitive diagonal value splits off matching cyclic factors on the two sides. Their Gauss sums never vanish, so cancellation and induction give an isometry. This reconstruction uses neither a classification of finite linking forms nor the eighth-root assertion proved separately in Lemma 2.2.

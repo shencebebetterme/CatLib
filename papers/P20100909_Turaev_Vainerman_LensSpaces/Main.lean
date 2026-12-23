@@ -10,6 +10,7 @@ public import CatLib.Models.TambaraYamagami.Center.Exhaustion
 public import CatLib.Models.TambaraYamagami.Center.SurgeryData
 public import CatLib.Models.TambaraYamagami.Lens.Theorems
 public import CatLib.Topology.LensSpace.Unknot
+public import CatLib.Models.TambaraYamagami.Lens.Zeta
 
 /-! # Turaev and Vainerman, The Tambara-Yamagami categories and 3-manifold invariants -/
 
@@ -177,3 +178,28 @@ open CatLib CatLib.Bicharacter CatLib.TambaraYamagami.Lens
 #check LensSpace.geometricSum
 #check LensSpace.geometricSum_eq
 #check LensSpace.geometric_surgery
+
+-- Lemmas 2.1 and 2.2 including the eighth-root assertion.
+#check Bicharacter.Homogeneous
+#check Bicharacter.Refines.diagonal
+#check Bicharacter.Refines.homogeneous
+#check Bicharacter.homogeneous_refinement
+#check Bicharacter.Refines.zero_iff
+#check Bicharacter.Four.scale
+#check Bicharacter.Four.reversing
+#check Bicharacter.Four.real_fourth
+#check Bicharacter.Refines.norm_radical
+#check Bicharacter.Refines.gamma_vanish
+#check Bicharacter.Refines.gamma_unit
+#check Bicharacter.Refines.gamma_eight
+#check Bicharacter.Refines.gamma_cases
+#check Bicharacter.mem_radical
+#check Bicharacter.scale_eq
+#check Bicharacter.gamma_one
+#check Bicharacter.gamma_trivial
+#check CatLib.TambaraYamagami.Lens.zeta_formula
+#check CatLib.TambaraYamagami.Lens.zeta_eight
+#check CatLib.TambaraYamagami.Lens.zeta_one
+#check CatLib.TambaraYamagami.Lens.zeta_multiple
+#check CatLib.TambaraYamagami.Lens.zeta_zero_iff
+#check CatLib.TambaraYamagami.Lens.spectrum_zeta
