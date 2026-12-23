@@ -5,15 +5,15 @@ Created: 2026-12-23 20:09:19 +08:00
 -/
 module
 
-public import CatLib.HopfAlgebra.QuasiRep.CoordinateCocycle
+public import CatLib.HopfAlgebra.QuasiRep.Simultaneous
 public import CatLib.HopfAlgebra.QuasiRep.Multiplication
 public import CatLib.HopfAlgebra.QuasiRep.TrivialFiber
 public import CatLib.TensorCategory.Factorization.FiberModules
 
 /-! # Fiber functors from factorizations of finite group schemes
 
-Basak–Gelaki, Corollary 5.11, for a representative with trivial
-restrictions. We work on the coordinate algebras throughout.
+Basak–Gelaki, Corollary 5.11, starting with vanishing
+of the two restricted cohomology classes. We work on the coordinate algebras throughout.
 -/
 
 @[expose] public section
@@ -31,10 +31,6 @@ universe u
 variable {k A B C : Type u} [Field k] [CommRing A] [CommRing B] [CommRing C]
     [HopfAlgebra k A] [HopfAlgebra k B] [HopfAlgebra k C]
     (ω : CoordinateCocycle k A) (f : A →ₐc[k] B) (g : A →ₐc[k] C)
-
-/-- Pullback along the multiplication map G₁ × G₂ → G. -/
-def productMap : A →ₐ[k] B ⊗[k] C :=
-  (Algebra.TensorProduct.map f.toAlgHom g.toAlgHom).comp (Bialgebra.comulAlgHom k A)
 
 /-- The three-cocycle is identically one after restriction. -/
 def TrivialOn : Prop :=
@@ -106,5 +102,21 @@ theorem standard_fiber :
   let := (ω.inclusion f t).restrict_full hf
   let := (ω.inclusion g v).restrict_full hg
   exact Exact.fiber_at_line (R) (P) (ω.exact f g hf hg e t v)
+
+include hf hg e in
+/-- Basak–Gelaki, Corollary 5.11. Vanishing in cohomology suffices.
+The output includes the change of representative and both trivializations. -/
+theorem fiber_of_trivial_classes (h : ω.TrivialClassOn f) (s : ω.TrivialClassOn g) :
+    ∃ η : CoordinateCocycle k A,
+      (∃ L, Balanced L ∧ η.val = ω.val / boundary L) ∧ η.TrivialOn f ∧
+      ∃ w : η.TrivialOn g,
+        letI := η.sheaves
+        letI := plain k C
+        letI := (η.inclusion g w).restrictMonoidal
+        FiberAtLine (R) (restrict k (η.inclusion g w).toAlgHom) := by
+  obtain ⟨L,d,a,b⟩ := simultaneous f g ω h s e
+  have u : (ω.adjust L d).TrivialOn f := congrArg Units.val a
+  have w : (ω.adjust L d).TrivialOn g := congrArg Units.val b
+  exact ⟨ω.adjust L d, ⟨L,d,rfl⟩,u,w,(ω.adjust L d).standard_fiber f g hf hg e u w⟩
 
 end CatLib.CoordinateCocycle

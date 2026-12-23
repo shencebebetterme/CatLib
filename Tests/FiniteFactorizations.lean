@@ -31,6 +31,7 @@ import CatLib.TensorCategory.Factorization.ExtensionPartner
 import CatLib.TensorCategory.Module.FiberDual.Hopf
 import CatLib.TensorCategory.Factorization.HopfEndpoints
 import CatLib.TensorCategory.Factorization.SchemeFiber
+import CatLib.HopfAlgebra.QuasiRep.Simultaneous
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -466,3 +467,38 @@ open CatLib
 #print axioms CatLib.CoordinateCocycle.plain
 #print axioms CatLib.CoordinateCocycle.exact
 #print axioms CatLib.CoordinateCocycle.standard_fiber
+
+-- Corollary 5.11 starting with vanishing in cohomology.
+#print axioms CatLib.CoordinateCocycle.point₂
+#print axioms CatLib.CoordinateCocycle.point₃
+#print axioms CatLib.CoordinateCocycle.point₄
+#print axioms CatLib.CoordinateCocycle.ofPoints
+#print axioms CatLib.CoordinateCocycle.cochain
+#print axioms CatLib.CoordinateCocycle.boundary
+#print axioms CatLib.CoordinateCocycle.boundary_apply
+#print axioms CatLib.CoordinateCocycle.Balanced
+#print axioms CatLib.CoordinateCocycle.adjust
+#print axioms CatLib.CoordinateCocycle.adjust_val
+#print axioms CatLib.CoordinateCocycle.onPairs
+#print axioms CatLib.CoordinateCocycle.onTriples
+#print axioms CatLib.CoordinateCocycle.pull
+#print axioms CatLib.CoordinateCocycle.pairs_apply
+#print axioms CatLib.CoordinateCocycle.triples_apply
+#print axioms CatLib.CoordinateCocycle.pull_unit
+#print axioms CatLib.CoordinateCocycle.pull_mul
+#print axioms CatLib.CoordinateCocycle.TrivialClassOn
+#print axioms CatLib.CoordinateCocycle.balanced_of_restriction
+#print axioms CatLib.CoordinateCocycle.fst
+#print axioms CatLib.CoordinateCocycle.snd
+#print axioms CatLib.CoordinateCocycle.fst_mul
+#print axioms CatLib.CoordinateCocycle.snd_mul
+#print axioms CatLib.CoordinateCocycle.subgroup_unit
+#print axioms CatLib.CoordinateCocycle.proj_fst
+#print axioms CatLib.CoordinateCocycle.proj_snd
+#print axioms CatLib.CoordinateCocycle.proj_unit
+#print axioms CatLib.CoordinateCocycle.combined
+#print axioms CatLib.CoordinateCocycle.combined_apply
+#print axioms CatLib.CoordinateCocycle.combined_balanced
+#print axioms CatLib.CoordinateCocycle.restriction_boundary
+#print axioms CatLib.CoordinateCocycle.simultaneous
+#print axioms CatLib.CoordinateCocycle.fiber_of_trivial_classes

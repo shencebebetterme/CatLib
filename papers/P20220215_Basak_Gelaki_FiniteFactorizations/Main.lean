@@ -31,6 +31,7 @@ public import CatLib.TensorCategory.Factorization.ExtensionPartner
 public import CatLib.TensorCategory.Module.FiberDual.Hopf
 public import CatLib.TensorCategory.Factorization.HopfEndpoints
 public import CatLib.TensorCategory.Factorization.SchemeFiber
+public import CatLib.HopfAlgebra.QuasiRep.Simultaneous
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -466,3 +467,38 @@ open CatLib
 #check CatLib.CoordinateCocycle.plain
 #check CatLib.CoordinateCocycle.exact
 #check CatLib.CoordinateCocycle.standard_fiber
+
+-- Corollary 5.11 starting with vanishing in cohomology.
+#check CatLib.CoordinateCocycle.point₂
+#check CatLib.CoordinateCocycle.point₃
+#check CatLib.CoordinateCocycle.point₄
+#check CatLib.CoordinateCocycle.ofPoints
+#check CatLib.CoordinateCocycle.cochain
+#check CatLib.CoordinateCocycle.boundary
+#check CatLib.CoordinateCocycle.boundary_apply
+#check CatLib.CoordinateCocycle.Balanced
+#check CatLib.CoordinateCocycle.adjust
+#check CatLib.CoordinateCocycle.adjust_val
+#check CatLib.CoordinateCocycle.onPairs
+#check CatLib.CoordinateCocycle.onTriples
+#check CatLib.CoordinateCocycle.pull
+#check CatLib.CoordinateCocycle.pairs_apply
+#check CatLib.CoordinateCocycle.triples_apply
+#check CatLib.CoordinateCocycle.pull_unit
+#check CatLib.CoordinateCocycle.pull_mul
+#check CatLib.CoordinateCocycle.TrivialClassOn
+#check CatLib.CoordinateCocycle.balanced_of_restriction
+#check CatLib.CoordinateCocycle.fst
+#check CatLib.CoordinateCocycle.snd
+#check CatLib.CoordinateCocycle.fst_mul
+#check CatLib.CoordinateCocycle.snd_mul
+#check CatLib.CoordinateCocycle.subgroup_unit
+#check CatLib.CoordinateCocycle.proj_fst
+#check CatLib.CoordinateCocycle.proj_snd
+#check CatLib.CoordinateCocycle.proj_unit
+#check CatLib.CoordinateCocycle.combined
+#check CatLib.CoordinateCocycle.combined_apply
+#check CatLib.CoordinateCocycle.combined_balanced
+#check CatLib.CoordinateCocycle.restriction_boundary
+#check CatLib.CoordinateCocycle.simultaneous
+#check CatLib.CoordinateCocycle.fiber_of_trivial_classes
