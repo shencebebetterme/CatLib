@@ -13,6 +13,7 @@ public import CatLib.TensorCategory.Pivotal.Cover.Composition
 public import CatLib.HopfAlgebra.Indicators.AdjointRotation
 public import CatLib.HopfAlgebra.Indicators.PivotalRegular
 public import CatLib.HopfAlgebra.Indicators.RegularDual
+public import CatLib.HopfAlgebra.Indicators.RegularTransport
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -307,3 +308,14 @@ open CatLib FusionCenter PivotalPair
 #check HopfIndicator.Regular.dualIso
 #check HopfIndicator.Regular.first
 #check HopfIndicator.Regular.self_dual_iff
+
+-- Proposition 5.10. The regular pivotal pair is preserved by tensor equivalences.
+#check PivotalPair.trace_image
+#check HopfIndicator.Regular.trace_detects
+#check HopfIndicator.Regular.recognize
+#check HopfIndicator.Regular.scalar_transport
+#check HopfIndicator.Regular.ordinary_trace
+#check HopfIndicator.Regular.canonical
+#check HopfIndicator.Regular.underlying
+#check HopfIndicator.Regular.canonical_pair
+#check HopfIndicator.Regular.transport

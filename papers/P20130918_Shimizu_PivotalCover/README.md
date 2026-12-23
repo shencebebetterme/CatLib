@@ -42,4 +42,6 @@ An object of the [cover](../../CatLib/TensorCategory/Pivotal/Cover/Basic.lean) i
 
 [Equations (5.8), (5.10) and (5.11)](../../CatLib/HopfAlgebra/Indicators/RegularDual.lean) give the separate self-duality argument. The degree −1 indicator c is the eigenvalue of S² on left integrals. Contracting the first leg of a nonzero left integral gives the paper’s isomorphism from the dual regular pivotal object to the regular object with its lift scaled by c⁻¹. Remark 5.8 follows by comparing the first indicators.
 
-Remark 5.9, Proposition 5.10, the semisimple formulas in §7.2 and the examples in §7.3 remain open.
+[Proposition 5.10](../../CatLib/HopfAlgebra/Indicators/RegularTransport.lean) transports the regular pivotal object through any linear tensor equivalence of semisimple Hopf representation categories in characteristic zero. The underlying regular module comparison works over any field, even without semisimplicity. For the pivotal comparison, [traces with an endomorphism inserted](../../CatLib/HopfAlgebra/Indicators/PivotRecognition.lean) distinguish the canonical lift. This works over nonsplitting fields because a generalized inverse detects any nonzero endomorphism by a nonzero idempotent trace.
+
+Remark 5.9, the semisimple formulas in §7.2 and the examples in §7.3 remain open.
