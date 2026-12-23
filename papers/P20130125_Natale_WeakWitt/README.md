@@ -4,7 +4,11 @@ Sonia Natale · [arXiv:1301.6078v1](https://arxiv.org/abs/1301.6078v1) · [Lean 
 
 ## Witt classes
 
-[Theorem 5.3 and Lemma 6.1](../../CatLib/FusionCategory/Witt/WeakReduction.lean) use the [core theorem](../P20170411_Natale_Core/README.md) and track weak group-theoreticity and integrality through condensation. [Theorem 6.2](../../CatLib/FusionCategory/Witt/WeakGeneration.lean) gives a representative of the Witt class over any algebraically closed field of characteristic zero consisting of a pointed category and at most one Ising factor. This splitting uses small fields and Hom spaces with objects in Type 1. In the integral case the class belongs to the pointed subgroup, with the field and Hom spaces in any common universe. The reader does not develop the affine Lie algebra application or the auxiliary center realization of §6.
+[Theorem 5.3 and Lemma 6.1](../../CatLib/FusionCategory/Witt/WeakReduction.lean) use the [core theorem](../P20170411_Natale_Core/README.md) and track weak group-theoreticity and integrality through condensation. [Theorem 6.2](../../CatLib/FusionCategory/Witt/WeakGeneration.lean) gives a representative of the Witt class over any algebraically closed field of characteristic zero consisting of a pointed category and at most one Ising factor. This splitting uses small fields and Hom spaces with objects in Type 1. In the integral case the class belongs to the pointed subgroup, with the field and Hom spaces in any common universe. The affine Lie algebra application in Corollary 6.3 remains outside this reader.
+
+[Remark 6.4](../../CatLib/FusionCategory/SuperWitt/WeakPointed.lean) supplies a pointed nondegenerate category whose scalar extension by sVec has the same super-Witt class. In the nonpointed case the completely anisotropic representative has adjoint subcategory equivalent to sVec. Its centralizer is the pointed part. The result uses small fields and Hom spaces over any algebraically closed field of characteristic zero.
+
+[Corollary 6.5](../../CatLib/FusionCategory/Witt/WeakCenter.lean) gives a pointed completely anisotropic B and an integral nilpotent D with a braided equivalence Z(D) ≃ C ⊠ B. The same witness is cyclically nilpotent if C is solvable. The proof chooses B in the inverse Witt class, changes the center presentation by Morita equivalence and proves integrality of the final D via the dominant forgetful functor. The field and Hom spaces can share any universe.
 
 ## Solvability
 

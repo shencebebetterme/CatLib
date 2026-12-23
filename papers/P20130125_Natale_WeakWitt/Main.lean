@@ -8,6 +8,8 @@ module
 public import CatLib.FusionCategory.Witt.WeakGeneration
 public import CatLib.FusionCategory.PrimeDegrees.SmallDimensions
 public import papers.P20130125_Natale_WeakWitt.MissingOrders
+public import CatLib.FusionCategory.SuperWitt.WeakPointed
+public import CatLib.FusionCategory.Witt.WeakCenter
 
 /-! # Natale, On weakly group-theoretical non-degenerate braided fusion categories -/
 
@@ -74,3 +76,12 @@ open CatLib
 #check PrimeDegrees.below_1800
 #check PrimeDegrees.weak_below_1800
 #check PrimeDegrees.odd_below_33075
+
+-- Remark 6.4. Scalar extension of a weakly group-theoretical class.
+#check SuperWitt.pointed_lift
+#check SuperWitt.pointed_complement
+#check SuperWitt.weak_pointed
+
+-- Corollary 6.5. Integral nilpotent presentations of the center.
+#check Witt.IsCenter.integral_nilpotent
+#check Witt.integral_nilpotent_center
