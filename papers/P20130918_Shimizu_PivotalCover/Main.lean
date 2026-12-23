@@ -16,6 +16,7 @@ public import CatLib.HopfAlgebra.Indicators.RegularDual
 public import CatLib.HopfAlgebra.Indicators.RegularTransport
 public import CatLib.HopfAlgebra.Indicators.AdjointFormula
 public import CatLib.HopfAlgebra.Indicators.GroupWinding
+public import CatLib.HopfAlgebra.QuantumPlane.Center
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -358,3 +359,32 @@ open CatLib FusionCenter PivotalPair
 #check HopfIndicator.GroupWinding.chi
 #check HopfIndicator.GroupWinding.component
 #check HopfIndicator.GroupWinding.formula
+
+-- Section 7.3 and Lemma 7.7. Presentation, normal forms and the two center bases.
+#check QuantumPlane.Data
+#check QuantumPlane.phase_add
+#check QuantumPlane.phase_eq
+#check QuantumPlane.laws
+#check QuantumPlane.lift_gen
+#check QuantumPlane.hom_ext
+#check QuantumPlane.x_left
+#check QuantumPlane.y_left
+#check QuantumPlane.g_left
+#check QuantumPlane.x_right
+#check QuantumPlane.y_right
+#check QuantumPlane.g_right
+#check QuantumPlane.generator_induction
+#check QuantumPlane.span_normal
+#check QuantumPlane.Shifts.relations
+#check QuantumPlane.Shifts.vacuum
+#check QuantumPlane.Shifts.independent
+#check QuantumPlane.basis
+#check QuantumPlane.basis_apply
+#check QuantumPlane.support
+#check QuantumPlane.normal_mem
+#check QuantumPlane.centerOne
+#check QuantumPlane.centerOne_apply
+#check QuantumPlane.centerOther
+#check QuantumPlane.centerOther_apply
+#check QuantumPlane.finrank_centerOne
+#check QuantumPlane.finrank_centerOther

@@ -48,4 +48,6 @@ An object of the [cover](../../CatLib/TensorCategory/Pivotal/Cover/Basic.lean) i
 
 [Corollary 7.5](../../CatLib/HopfAlgebra/Indicators/GroupWinding.lean) holds for any finite group when its order is invertible in the field. Each group basis element has diagonal iterated coproduct. The trace of conjugation counts elements in its centralizer, so the indicator is the average over g of the d-th powers of the centralizer sizes of g^(n/d).
 
-Remark 5.9 and the examples in §7.3 remain open.
+In §7.3, [H(ω,m)](../../CatLib/HopfAlgebra/QuantumPlane/Presentation.lean) is the algebra on three generators with the six displayed relations. The exponent m is a unit modulo N. [Normal ordering](../../CatLib/HopfAlgebra/QuantumPlane/Monomials.lean) proves spanning and [three weighted shifts](../../CatLib/HopfAlgebra/QuantumPlane/Basis.lean) prove independence by evaluation at the vacuum. For [Lemma 7.7](../../CatLib/HopfAlgebra/QuantumPlane/Center.lean), multiplication on each side shifts the basis indices injectively wherever the coefficient is nonzero. Comparing coefficients shows that xⁱyʲgˡ occurs in the center precisely when i = mj and either l = −i or m = 1 and j = −1 modulo N. Both spanning families in the paper are bases. In particular (7.5) has N − 1 + N elements, contradicting the dimension N(N − 1) used in the proof of Theorem 7.6(a).
+
+Remark 5.9 and the indicator calculation for Theorem 7.6 remain open.

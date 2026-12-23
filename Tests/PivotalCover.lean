@@ -16,6 +16,7 @@ import CatLib.HopfAlgebra.Indicators.RegularDual
 import CatLib.HopfAlgebra.Indicators.RegularTransport
 import CatLib.HopfAlgebra.Indicators.AdjointFormula
 import CatLib.HopfAlgebra.Indicators.GroupWinding
+import CatLib.HopfAlgebra.QuantumPlane.Center
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -358,3 +359,32 @@ open CatLib FusionCenter PivotalPair
 #print axioms HopfIndicator.GroupWinding.chi
 #print axioms HopfIndicator.GroupWinding.component
 #print axioms HopfIndicator.GroupWinding.formula
+
+-- Section 7.3 and Lemma 7.7. Presentation, normal forms and the two center bases.
+#print axioms QuantumPlane.Data
+#print axioms QuantumPlane.phase_add
+#print axioms QuantumPlane.phase_eq
+#print axioms QuantumPlane.laws
+#print axioms QuantumPlane.lift_gen
+#print axioms QuantumPlane.hom_ext
+#print axioms QuantumPlane.x_left
+#print axioms QuantumPlane.y_left
+#print axioms QuantumPlane.g_left
+#print axioms QuantumPlane.x_right
+#print axioms QuantumPlane.y_right
+#print axioms QuantumPlane.g_right
+#print axioms QuantumPlane.generator_induction
+#print axioms QuantumPlane.span_normal
+#print axioms QuantumPlane.Shifts.relations
+#print axioms QuantumPlane.Shifts.vacuum
+#print axioms QuantumPlane.Shifts.independent
+#print axioms QuantumPlane.basis
+#print axioms QuantumPlane.basis_apply
+#print axioms QuantumPlane.support
+#print axioms QuantumPlane.normal_mem
+#print axioms QuantumPlane.centerOne
+#print axioms QuantumPlane.centerOne_apply
+#print axioms QuantumPlane.centerOther
+#print axioms QuantumPlane.centerOther_apply
+#print axioms QuantumPlane.finrank_centerOne
+#print axioms QuantumPlane.finrank_centerOther
