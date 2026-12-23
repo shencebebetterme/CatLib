@@ -13,6 +13,7 @@ import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Intersection
 import CatLib.FusionCategory.Grading.FirstOccurrence
 import CatLib.FusionCategory.Grading.RotationBound
 import CatLib.HopfAlgebra.Skew.OrbitFailure
+import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Generator
 
 /-! # Client checks for simple generators and tensor order -/
 
@@ -156,3 +157,14 @@ example [BraidedCategory C] (nil : IsNilpotentFusion C) (i : SimpleClass C)
 #print axioms SkewHopf.Functions.OrbitFailure.noncentral
 #print axioms SkewHopf.Functions.OrbitFailure.dimension
 #print axioms SkewHopf.Functions.OrbitFailure.counterexample
+
+-- Centrality under either of two additional conditions.
+#print axioms adjoint_power_class
+#print axioms IsTensorGenerator.adjoint_mem
+#print axioms FiniteModuleRep.rightKernel.support_iff
+#print axioms FiniteModuleRep.GradingCenter.le_of_normal
+#print axioms FiniteModuleRep.GradingCenter.eq_of_normal
+#print axioms FiniteModuleRep.GradingCenter.range_le_of_generator
+#print axioms FiniteModuleRep.GradingCenter.central_of_normal
+#print axioms FiniteModuleRep.GradingCenter.central_of_generator
+#print axioms FiniteModuleRep.GradingCenter.range_iff_central

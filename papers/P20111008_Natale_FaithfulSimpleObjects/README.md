@@ -62,6 +62,11 @@ The preprint and [published Proposition 3.3](https://msp.org/agt/2013/13-3/agt-v
 
 Take the [right coideal subalgebra](../../CatLib/HopfAlgebra/Skew/OrbitCoideal.lean) of functions constant on each right translate of the orbit. It acts by scalars. It contains the indicator q of permutations carrying 0 to 3, since the two orbit elements have the same inverse image of 3. But q takes different values on p⁻¹ and its conjugate by (01), so it does not commute with the group sector.
 
+[Two repairs](../../CatLib/HopfAlgebra/FiniteModuleRep/RightKernel/Generator.lean) work for finite-dimensional semisimple Hopf algebras over algebraically closed fields of any characteristic.
+
+* For a tensor generator X, every bialgebra map into H whose image lies in the right center of X has central image. If X is simple, the converse holds as well. The coproduct propagates the scalar action to every tensor power.
+* If the class of X commutes with the class of its dual, its whole right center lies in the universal grading algebra. Equality holds for a simple generator. The [categorical lemma](../../CatLib/FusionCategory/Grading/NormalGenerator.lean) shows that any tensor subcategory containing X ⊗ X* contains Y ⊗ Y* for every simple Y. Only the indicated pair of classes needs to commute.
+
 ## Remaining coverage
 
 The reader covers the main results above. It omits secondary statements including some of the examples in §3.

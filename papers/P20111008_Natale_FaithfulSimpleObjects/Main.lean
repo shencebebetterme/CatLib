@@ -21,6 +21,7 @@ public import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Intersection
 public import CatLib.FusionCategory.Grading.FirstOccurrence
 public import CatLib.FusionCategory.Grading.RotationBound
 public import CatLib.HopfAlgebra.Skew.OrbitFailure
+public import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Generator
 
 /-! # Faithful simple objects, orders and gradings of fusion categories
 
@@ -265,3 +266,14 @@ open HasGeneralizedTambaraYamagamiRules
 #check SkewHopf.Functions.OrbitFailure.noncentral
 #check SkewHopf.Functions.OrbitFailure.dimension
 #check SkewHopf.Functions.OrbitFailure.counterexample
+
+-- Centrality under either of two additional conditions.
+#check adjoint_power_class
+#check IsTensorGenerator.adjoint_mem
+#check FiniteModuleRep.rightKernel.support_iff
+#check FiniteModuleRep.GradingCenter.le_of_normal
+#check FiniteModuleRep.GradingCenter.eq_of_normal
+#check FiniteModuleRep.GradingCenter.range_le_of_generator
+#check FiniteModuleRep.GradingCenter.central_of_normal
+#check FiniteModuleRep.GradingCenter.central_of_generator
+#check FiniteModuleRep.GradingCenter.range_iff_central
