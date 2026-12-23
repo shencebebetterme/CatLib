@@ -11,6 +11,7 @@ public import CatLib.HopfAlgebra.HigherIndicators.InducedCharacter
 public import CatLib.HopfAlgebra.HigherIndicators.Winding
 public import CatLib.HopfAlgebra.HigherIndicators.WindingContraction
 public import CatLib.HopfAlgebra.HigherIndicators.SequencePermutation
+public import CatLib.HopfAlgebra.HigherIndicators.Indecomposable
 
 /-! # Kashina, Sommerhäuser and Zhu, On Higher Frobenius-Schur Indicators -/
 
@@ -208,3 +209,30 @@ open CatLib CatLib.HigherIndicator
 #check Sweedler.Sequence.act_mul
 #check Sweedler.Sequence.act_single
 #check Sweedler.Sequence.act_pair
+
+-- §§5.1–5.2, annihilators and indecomposable blocks.
+#check MatrixComponents.Indecomposable
+#check MatrixComponents.Linked
+#check MatrixComponents.indecomposable_iff
+#check MatrixComponents.blocks
+#check MatrixComponents.block_indecomposable
+#check BasedRingData.linked_symm
+#check BasedRingData.left_blocks
+#check BasedRingData.powerGenerates_iff_indecomposable
+#check HopfImage.tensor_annihilator
+#check HopfImage.power_annihilator
+#check HopfImage.joint
+#check HopfImage.joint_hopf
+#check HopfImage.joint_iff
+#check HopfImage.joint_greatest
+#check HopfImage.acts_iff
+#check HopfImage.generated_iff
+#check HopfImage.InnerFaithful
+#check HopfImage.innerFaithful_iff_joint
+#check HopfImage.innerFaithful_iff_generates
+#check HopfImage.characterMatrix_apply
+#check HopfImage.innerFaithful_iff
+#check HopfImage.character_blocks
+#check HopfImage.innerFaithful_iff_short
+#check HopfImage.innerFaithful_iff_irreducible
+#check HopfImage.order_le_simples

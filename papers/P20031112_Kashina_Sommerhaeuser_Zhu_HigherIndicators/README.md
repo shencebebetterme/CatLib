@@ -78,6 +78,18 @@ in this notation. The identity permutation recovers `HopfIndicator.power`.
   [Order](../../CatLib/HopfAlgebra/HigherIndicators/Order.lean) also
   bounds n by d. [Character degree](../../CatLib/HopfAlgebra/HigherIndicators/CharacterDegree.lean)
   bounds n by the degree of the minimal polynomial of the character.
+- **§§5.1–5.2.** The [joint annihilator](../../CatLib/HopfAlgebra/HigherIndicators/Annihilator.lean)
+  of all tensor powers, including degree zero, is the largest two-sided
+  Hopf ideal annihilating V. A simple appears in a tensor power exactly
+  when this ideal kills it. [The character matrix](../../CatLib/HopfAlgebra/HigherIndicators/Indecomposable.lean)
+  is indecomposable exactly when the ideal is zero. Here indecomposability
+  excludes a proper nonempty set of columns supported on the corresponding
+  rows. This includes the one-by-one zero matrix. For nonzero V the criterion
+  is also equivalent to irreducibility and to reaching every simple in a
+  positive degree at most the number of simples. The order satisfies the
+  same bound even without the generation assumption.
+  [The block decomposition](../../CatLib/FusionRing/Grading/MatrixComponents.lean)
+  works for every nonnegative element of a unital fusion ring.
 - **§5.4.** The [spectral index](../../CatLib/FusionRing/Grading/ReturnSpectrum.lean)
   is the gcd of the return degrees for any nonzero positive element of a
   fusion ring. The [Hopf quotient](../../CatLib/HopfAlgebra/HigherIndicators/Generated.lean)
@@ -93,5 +105,4 @@ in this notation. The identity permutation recovers `HopfIndicator.power`.
   of H. The model uses rationalized Grothendieck rings and the Drinfeld
   center for double modules.
 
-Remaining topics include the annihilator criterion for matrix indecomposability and the examples
-in §§4 and 7.
+The examples in §§4 and 7 are outside this reader.

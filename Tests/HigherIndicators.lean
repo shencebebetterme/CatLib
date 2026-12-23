@@ -11,6 +11,7 @@ import CatLib.HopfAlgebra.HigherIndicators.InducedCharacter
 import CatLib.HopfAlgebra.HigherIndicators.Winding
 import CatLib.HopfAlgebra.HigherIndicators.WindingContraction
 import CatLib.HopfAlgebra.HigherIndicators.SequencePermutation
+import CatLib.HopfAlgebra.HigherIndicators.Indecomposable
 
 /-! # Kashina, Sommerhäuser and Zhu, On Higher Frobenius-Schur Indicators -/
 
@@ -208,3 +209,30 @@ open CatLib CatLib.HigherIndicator
 #print axioms Sweedler.Sequence.act_mul
 #print axioms Sweedler.Sequence.act_single
 #print axioms Sweedler.Sequence.act_pair
+
+-- §§5.1–5.2, annihilators and indecomposable blocks.
+#print axioms MatrixComponents.Indecomposable
+#print axioms MatrixComponents.Linked
+#print axioms MatrixComponents.indecomposable_iff
+#print axioms MatrixComponents.blocks
+#print axioms MatrixComponents.block_indecomposable
+#print axioms BasedRingData.linked_symm
+#print axioms BasedRingData.left_blocks
+#print axioms BasedRingData.powerGenerates_iff_indecomposable
+#print axioms HopfImage.tensor_annihilator
+#print axioms HopfImage.power_annihilator
+#print axioms HopfImage.joint
+#print axioms HopfImage.joint_hopf
+#print axioms HopfImage.joint_iff
+#print axioms HopfImage.joint_greatest
+#print axioms HopfImage.acts_iff
+#print axioms HopfImage.generated_iff
+#print axioms HopfImage.InnerFaithful
+#print axioms HopfImage.innerFaithful_iff_joint
+#print axioms HopfImage.innerFaithful_iff_generates
+#print axioms HopfImage.characterMatrix_apply
+#print axioms HopfImage.innerFaithful_iff
+#print axioms HopfImage.character_blocks
+#print axioms HopfImage.innerFaithful_iff_short
+#print axioms HopfImage.innerFaithful_iff_irreducible
+#print axioms HopfImage.order_le_simples
