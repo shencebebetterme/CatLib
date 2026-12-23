@@ -20,6 +20,14 @@ sends in+j to σ(j)m+τ(i) for σ of degree n and τ of degree m.
 [Iteration](../../CatLib/HopfAlgebra/HigherIndicators/PermutationPower.lean)
 makes Sweedler powers a right action of this monoid, including degree zero.
 
+For §§1.4–1.6, [normalization](../../CatLib/HopfAlgebra/HigherIndicators/PowerSequence.lean)
+retracts the monoid of finite positive sequences onto its submonoid of
+divisibility chains. Each adjacent pair of a running gcd and the next
+entry gives a radix and a coprime multiplier after dividing by the new
+gcd. The [permutation homomorphism](../../CatLib/HopfAlgebra/HigherIndicators/SequencePermutation.lean)
+combines these digits using the block product. Its action recovers
+ordinary powers for singletons and winding powers for coprime pairs.
+
 For §2.1, [cyclic symmetry](../../CatLib/HopfAlgebra/HigherIndicators/CyclicCoproduct.lean)
 and [two integral identities](../../CatLib/HopfAlgebra/HigherIndicators/IntegralSlide.lean)
 give [centrality](../../CatLib/HopfAlgebra/HigherIndicators/WindingCentral.lean)
@@ -85,6 +93,5 @@ in this notation. The identity permutation recovers `HopfIndicator.power`.
   of H. The model uses rationalized Grothendieck rings and the Drinfeld
   center for double modules.
 
-Remaining topics include the sequence calculus in §§1.4–1.6, the
-annihilator criterion for matrix indecomposability and the examples
+Remaining topics include the annihilator criterion for matrix indecomposability and the examples
 in §§4 and 7.

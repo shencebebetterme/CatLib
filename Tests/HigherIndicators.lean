@@ -10,6 +10,7 @@ import CatLib.HopfAlgebra.HigherIndicators.RationalCenter
 import CatLib.HopfAlgebra.HigherIndicators.InducedCharacter
 import CatLib.HopfAlgebra.HigherIndicators.Winding
 import CatLib.HopfAlgebra.HigherIndicators.WindingContraction
+import CatLib.HopfAlgebra.HigherIndicators.SequencePermutation
 
 /-! # Kashina, Sommerhäuser and Zhu, On Higher Frobenius-Schur Indicators -/
 
@@ -187,3 +188,23 @@ open CatLib CatLib.HigherIndicator
 #print axioms HigherIndicator.winding_contract
 #print axioms HigherIndicator.dual_cocomm_iff
 #print axioms HigherIndicator.contract_cocomm
+
+-- §§1.4–1.6, sequence normalization, permutation homomorphism and powers.
+#print axioms Sweedler.Sequence.entries_mul
+#print axioms Sweedler.Sequence.head_mul
+#print axioms Sweedler.Sequence.normalizeFrom
+#print axioms Sweedler.Sequence.normalized_mul
+#print axioms Sweedler.Sequence.normal_normalized
+#print axioms Sweedler.Sequence.Normal.fixed
+#print axioms Sweedler.Sequence.chains
+#print axioms Sweedler.Sequence.normalize
+#print axioms Sweedler.Sequence.normalize_chain
+#print axioms Sweedler.Sequence.step
+#print axioms Sweedler.Sequence.step_scale
+#print axioms Sweedler.Sequence.encodeFrom
+#print axioms Sweedler.Sequence.encode_degree
+#print axioms Sweedler.Sequence.permutation
+#print axioms Sweedler.Sequence.permutation_pair
+#print axioms Sweedler.Sequence.act_mul
+#print axioms Sweedler.Sequence.act_single
+#print axioms Sweedler.Sequence.act_pair
