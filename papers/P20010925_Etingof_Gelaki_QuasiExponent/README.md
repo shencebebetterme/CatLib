@@ -95,5 +95,14 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   In the triangular case the Drinfeld element supplies this grouplike. The Chevalley
   property gives a Hopf quotient with kernel the Jacobson radical, so A is semisimple
   and the answer is exp(A).
+- **Theorem 5.1, first layer.** [Toral separation](../../CatLib/HopfAlgebra/Quantum/ToralFaithful.lean)
+  uses the adjugate matrix and coprimality with the determinant. Positivity and
+  indecomposability of the Cartan matrix force every simple-root generator to survive
+  every nontrivial Hopf map. [Weight projections and the coproduct](../../CatLib/HopfAlgebra/SkewWeights.lean)
+  separate all translates of these generators. Thus [injectivity on the displayed span](../../CatLib/HopfAlgebra/Quantum/FirstLayer.lean)
+  holds for every finite quotient with the paper's torus relations and admissible
+  symmetrizer. `simple_of_layer` deduces injectivity on H if this span contains
+  the first coradical stage.
 
-The reader leaves out the simplicity and twisted grouplike results of §5.
+The first coradical bound for the small quantum group and Theorems 5.3 and 5.7
+remain open in this reader.

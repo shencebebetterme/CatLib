@@ -14,6 +14,7 @@ public import CatLib.HopfAlgebra.QuasiExponent.Double
 public import CatLib.HopfAlgebra.QuasiExponent.Filtered
 public import CatLib.HopfAlgebra.QuasiExponent.PeriodDeterminant
 public import CatLib.HopfAlgebra.QuasiExponent.QuantumGroup
+public import CatLib.HopfAlgebra.Quantum.FirstLayer
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -215,3 +216,25 @@ open CatLib
 #check QuantumGroup.trivial_of_toral
 #check QuantumGroup.diagonal_primitive
 #check QuantumGroup.qexp_root
+
+-- Theorem 5.1 through injectivity on the displayed span. The coradical bound is explicit.
+#check SkewGeneration.weight_projection
+#check SkewGeneration.translates_independent
+#check SkewGeneration.injOn_span_of_independent
+#check QuantumGroup.dvd_coords
+#check QuantumGroup.toral_separation
+#check QuantumGroup.toral_abelian
+#check QuantumGroup.toral_word
+#check QuantumGroup.weight_ne_one
+#check QuantumGroup.roots_survive
+#check QuantumGroup.toral_faithful
+#check QuantumGroup.degreeVector_small
+#check QuantumGroup.degreeVector_injective
+#check QuantumGroup.directionWeight_injective
+#check QuantumGroup.direction_action
+#check QuantumGroup.direction_skew
+#check QuantumGroup.layerVector
+#check QuantumGroup.layer
+#check QuantumGroup.layer_independent
+#check QuantumGroup.layer_injective
+#check QuantumGroup.simple_of_layer

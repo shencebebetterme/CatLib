@@ -14,6 +14,7 @@ import CatLib.HopfAlgebra.QuasiExponent.Double
 import CatLib.HopfAlgebra.QuasiExponent.Filtered
 import CatLib.HopfAlgebra.QuasiExponent.PeriodDeterminant
 import CatLib.HopfAlgebra.QuasiExponent.QuantumGroup
+import CatLib.HopfAlgebra.Quantum.FirstLayer
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -215,3 +216,25 @@ open CatLib
 #print axioms QuantumGroup.trivial_of_toral
 #print axioms QuantumGroup.diagonal_primitive
 #print axioms QuantumGroup.qexp_root
+
+-- Theorem 5.1 through injectivity on the displayed span. The coradical bound is explicit.
+#print axioms SkewGeneration.weight_projection
+#print axioms SkewGeneration.translates_independent
+#print axioms SkewGeneration.injOn_span_of_independent
+#print axioms QuantumGroup.dvd_coords
+#print axioms QuantumGroup.toral_separation
+#print axioms QuantumGroup.toral_abelian
+#print axioms QuantumGroup.toral_word
+#print axioms QuantumGroup.weight_ne_one
+#print axioms QuantumGroup.roots_survive
+#print axioms QuantumGroup.toral_faithful
+#print axioms QuantumGroup.degreeVector_small
+#print axioms QuantumGroup.degreeVector_injective
+#print axioms QuantumGroup.directionWeight_injective
+#print axioms QuantumGroup.direction_action
+#print axioms QuantumGroup.direction_skew
+#print axioms QuantumGroup.layerVector
+#print axioms QuantumGroup.layer
+#print axioms QuantumGroup.layer_independent
+#print axioms QuantumGroup.layer_injective
+#print axioms QuantumGroup.simple_of_layer
