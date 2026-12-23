@@ -9,6 +9,7 @@ import CatLib.FusionCategory.Core.Core
 import CatLib.FusionCategory.Core.Condensation
 import CatLib.FusionCategory.Core.SmallDimensions
 import CatLib.FusionCategory.PrimeDegrees.Burnside
+import CatLib.FusionCategory.Core.SMatrix
 
 /-! # Natale, The core of a weakly group-theoretical braided fusion category -/
 
@@ -77,3 +78,23 @@ open CatLib CatLib.ClosedSimpleClasses
 #print axioms DegreeTwo.centralizes_fixed
 #print axioms DegreeTwo.nilpotent_of_nondegenerate
 #print axioms DegreeTwo.groupTheoretical
+
+-- Theorem 5.6. Solvability transferred by the S-matrix of the center.
+#print axioms FiniteGroupRepresentations.inflateFullyFaithful
+#print axioms FiniteGroupRepresentations.inflated_dim
+#print axioms FiniteGroupRepresentations.exists_inflated
+#print axioms FusionRulesEquiv.globalFPDim
+#print axioms FusionRulesEquiv.restrict
+#print axioms FusionRulesEquiv.ofEquivalence
+#print axioms FusionRulesEquiv.ofImage
+#print axioms FusionRulesEquiv.group_card
+#print axioms FusionRulesEquiv.quotient
+#print axioms FusionRulesEquiv.solvable_group_iff
+#print axioms SMatrixEquiv.dimension
+#print axioms SMatrixEquiv.normalized
+#print axioms SMatrixEquiv.rules
+#print axioms SMatrixEquiv.centralizer_test
+#print axioms SMatrixEquiv.centralizer
+#print axioms FusionRulesEquiv.solvable_of_symmetric
+#print axioms SMatrixEquiv.solvable_group
+#print axioms solvable_of_s_equivalent
