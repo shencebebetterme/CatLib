@@ -8,6 +8,7 @@ module
 public import CatLib.HopfAlgebra.HigherIndicators.Returns
 public import CatLib.HopfAlgebra.HigherIndicators.RationalCenter
 public import CatLib.HopfAlgebra.HigherIndicators.InducedCharacter
+public import CatLib.HopfAlgebra.HigherIndicators.Winding
 
 /-! # Kashina, Sommerhäuser and Zhu, On Higher Frobenius-Schur Indicators -/
 
@@ -127,3 +128,36 @@ open CatLib CatLib.HigherIndicator
 #check double_normalized
 #check pairing_apply
 #check induced_character
+
+-- §§1.2–1.3 and 2.3, arbitrary permutation powers and coprime windings.
+#check Sweedler.ordered_slots
+#check Sweedler.transfer
+#check Sweedler.delta
+#check Sweedler.evaluate
+#check Sweedler.conv_algebra
+#check Sweedler.coproduct
+#check Sweedler.coproduct_apply
+#check Sweedler.cross
+#check Sweedler.cross_pack
+#check Sweedler.multiply_apply
+#check Sweedler.power
+#check Sweedler.power_id
+#check Sweedler.grid_multiply
+#check Sweedler.iterate
+#check Sweedler.power_one
+#check Sweedler.Index
+#check Sweedler.Index.mul_val
+#check Sweedler.Index.act_mul
+#check Sweedler.Index.act_one
+#check Words.matrix_paths
+#check Words.matrix_cycle
+#check Words.winding
+#check Words.winding_succ
+#check Words.matrix_winding
+#check Words.product_rotate_pow
+#check HigherIndicator.ordinary
+#check leg_delta
+#check character_legs
+#check trace_winding
+#check first_winding
+#check galois_winding

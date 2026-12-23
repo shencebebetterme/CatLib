@@ -10,6 +10,24 @@ character of V on the m-th Sweedler power of a normalized integral.
 The spectral and character-field results use an algebraically closed field.
 The prime divisor theorem holds over any characteristic-zero field.
 
+## Permutations and windings
+
+For §§1.2–1.3, [iterated coproducts](../../CatLib/HopfAlgebra/HigherIndicators/Coproduct.lean)
+are convolution products of the individual tensor inclusions. Their algebra
+maps work over a commutative semiring. With zero-based indices the
+[permutation product](../../CatLib/HopfAlgebra/HigherIndicators/PermutationMonoid.lean)
+sends in+j to σ(j)m+τ(i) for σ of degree n and τ of degree m.
+[Iteration](../../CatLib/HopfAlgebra/HigherIndicators/PermutationPower.lean)
+makes Sweedler powers a right action of this monoid, including degree zero.
+
+In [§2.3](../../CatLib/HopfAlgebra/HigherIndicators/Winding.lean),
+`trace_winding` evaluates the trace of the diagonal action followed by
+r rotations at **every** element of H. The answer is the character on
+the Sweedler power ordered by multiplication by r modulo m, for
+gcd(r,m) = 1. At the integral, `first_winding` identifies this value with
+the trace on invariants, and `galois_winding` gives the first Galois law
+in this notation. The identity permutation recovers `HopfIndicator.power`.
+
 ## Three trace formulas
 
 1. **§2.3.** [Tensor coordinates](../../CatLib/HopfAlgebra/HigherIndicators/Coefficients.lean)
@@ -53,7 +71,6 @@ The prime divisor theorem holds over any characteristic-zero field.
   of H. The model uses rationalized Grothendieck rings and the Drinfeld
   center for double modules.
 
-The reader treats winding through powers of the rotation operator.
-It omits the general permutation calculus for Sweedler powers, the
-annihilator criterion for matrix indecomposability and the examples
+Remaining topics include the sequence calculus in §§1.4–1.6, the
+centrality and contraction identities in §§2.1–2.2, the annihilator criterion for matrix indecomposability and the examples
 in §§4 and 7.

@@ -8,6 +8,7 @@ module
 import CatLib.HopfAlgebra.HigherIndicators.Returns
 import CatLib.HopfAlgebra.HigherIndicators.RationalCenter
 import CatLib.HopfAlgebra.HigherIndicators.InducedCharacter
+import CatLib.HopfAlgebra.HigherIndicators.Winding
 
 /-! # Kashina, Sommerhäuser and Zhu, On Higher Frobenius-Schur Indicators -/
 
@@ -127,3 +128,36 @@ open CatLib CatLib.HigherIndicator
 #print axioms double_normalized
 #print axioms pairing_apply
 #print axioms induced_character
+
+-- §§1.2–1.3 and 2.3, arbitrary permutation powers and coprime windings.
+#print axioms Sweedler.ordered_slots
+#print axioms Sweedler.transfer
+#print axioms Sweedler.delta
+#print axioms Sweedler.evaluate
+#print axioms Sweedler.conv_algebra
+#print axioms Sweedler.coproduct
+#print axioms Sweedler.coproduct_apply
+#print axioms Sweedler.cross
+#print axioms Sweedler.cross_pack
+#print axioms Sweedler.multiply_apply
+#print axioms Sweedler.power
+#print axioms Sweedler.power_id
+#print axioms Sweedler.grid_multiply
+#print axioms Sweedler.iterate
+#print axioms Sweedler.power_one
+#print axioms Sweedler.Index
+#print axioms Sweedler.Index.mul_val
+#print axioms Sweedler.Index.act_mul
+#print axioms Sweedler.Index.act_one
+#print axioms Words.matrix_paths
+#print axioms Words.matrix_cycle
+#print axioms Words.winding
+#print axioms Words.winding_succ
+#print axioms Words.matrix_winding
+#print axioms Words.product_rotate_pow
+#print axioms HigherIndicator.ordinary
+#print axioms leg_delta
+#print axioms character_legs
+#print axioms trace_winding
+#print axioms first_winding
+#print axioms galois_winding
