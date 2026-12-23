@@ -36,6 +36,7 @@ public import CatLib.TensorCategory.RelativeSequence.Ordinary.QuasiHopf
 public import CatLib.TensorCategory.RelativeSequence.Ordinary.Double
 public import CatLib.TensorCategory.RelativeSequence.ExtensionAlgebra
 public import CatLib.TensorCategory.Factorization.ConvolutionFiber
+public import CatLib.TensorCategory.Factorization.SubgroupExtension
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -588,3 +589,29 @@ open CatLib
 #check CatLib.CoordinateCocycle.convolution_fiber_of_trivial_classes
 #check CatLib.FiniteModuleRep.cofree
 #check CatLib.FiniteModuleRep.cofree_ρ_apply
+
+-- Twisted subgroup algebras, (2.5) and Corollary 6.1.
+#check CatLib.RightModules.mapAlgebra_subobject
+#check CatLib.RightModules.simple_mapAlgebra
+#check CatLib.RightModules.simple_map_regular
+#check CatLib.RightModules.simple_bimodule
+#check CatLib.RightModules.changeRegular
+#check CatLib.FiniteModuleRep.Standard.lineIso
+#check CatLib.FiniteModuleRep.Standard.simple_convolution
+#check CatLib.CoordinateCocycle.Trivialization
+#check CatLib.CoordinateCocycle.Trivialization.gauge
+#check CatLib.CoordinateCocycle.Trivialization.monoidal
+#check CatLib.CoordinateCocycle.Trivialization.tensor
+#check CatLib.CoordinateCocycle.Trivialization.algebra
+#check CatLib.CoordinateCocycle.Trivialization.twisted_pair
+#check CatLib.CoordinateCocycle.Trivialization.algebra_mul
+#check CatLib.CoordinateCocycle.Trivialization.algebra_one
+#check CatLib.CoordinateCocycle.Trivialization.simple_regular
+#check CatLib.CoordinateCocycle.Trivialization.module_properties
+#check CatLib.CoordinateCocycle.Trivialization.dual
+#check CatLib.CoordinateCocycle.Trivialization.extension_formula
+#check CatLib.RelativeSequence.DualModel.precomposition_model
+#check CatLib.RelativeSequence.DualModel.Factors
+#check CatLib.RelativeSequence.DualModel.precomposition_factors
+#check CatLib.RelativeSequence.DualModel.BimoduleFormula
+#check CatLib.RelativeSequence.DualModel.bimodule_formula

@@ -36,6 +36,7 @@ import CatLib.TensorCategory.RelativeSequence.Ordinary.QuasiHopf
 import CatLib.TensorCategory.RelativeSequence.Ordinary.Double
 import CatLib.TensorCategory.RelativeSequence.ExtensionAlgebra
 import CatLib.TensorCategory.Factorization.ConvolutionFiber
+import CatLib.TensorCategory.Factorization.SubgroupExtension
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -588,3 +589,29 @@ open CatLib
 #print axioms CatLib.CoordinateCocycle.convolution_fiber_of_trivial_classes
 #print axioms CatLib.FiniteModuleRep.cofree
 #print axioms CatLib.FiniteModuleRep.cofree_ρ_apply
+
+-- Twisted subgroup algebras, (2.5) and Corollary 6.1.
+#print axioms CatLib.RightModules.mapAlgebra_subobject
+#print axioms CatLib.RightModules.simple_mapAlgebra
+#print axioms CatLib.RightModules.simple_map_regular
+#print axioms CatLib.RightModules.simple_bimodule
+#print axioms CatLib.RightModules.changeRegular
+#print axioms CatLib.FiniteModuleRep.Standard.lineIso
+#print axioms CatLib.FiniteModuleRep.Standard.simple_convolution
+#print axioms CatLib.CoordinateCocycle.Trivialization
+#print axioms CatLib.CoordinateCocycle.Trivialization.gauge
+#print axioms CatLib.CoordinateCocycle.Trivialization.monoidal
+#print axioms CatLib.CoordinateCocycle.Trivialization.tensor
+#print axioms CatLib.CoordinateCocycle.Trivialization.algebra
+#print axioms CatLib.CoordinateCocycle.Trivialization.twisted_pair
+#print axioms CatLib.CoordinateCocycle.Trivialization.algebra_mul
+#print axioms CatLib.CoordinateCocycle.Trivialization.algebra_one
+#print axioms CatLib.CoordinateCocycle.Trivialization.simple_regular
+#print axioms CatLib.CoordinateCocycle.Trivialization.module_properties
+#print axioms CatLib.CoordinateCocycle.Trivialization.dual
+#print axioms CatLib.CoordinateCocycle.Trivialization.extension_formula
+#print axioms CatLib.RelativeSequence.DualModel.precomposition_model
+#print axioms CatLib.RelativeSequence.DualModel.Factors
+#print axioms CatLib.RelativeSequence.DualModel.precomposition_factors
+#print axioms CatLib.RelativeSequence.DualModel.BimoduleFormula
+#print axioms CatLib.RelativeSequence.DualModel.bimodule_formula
