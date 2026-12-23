@@ -38,6 +38,7 @@ import CatLib.FusionCategory.NearIntegral.Spectrum.OddIndicator
 import CatLib.FusionCategory.NearIntegral.Spectrum.LiftSplitting
 import CatLib.FusionCategory.NearIntegral.Spectrum.PureDefect
 import CatLib.FusionCategory.NearIntegral.Spectrum.PureTail
+import CatLib.FusionCategory.NearIntegral.Spectrum.MissingMass
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -693,3 +694,20 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Spectrum.Column.commutative_of_tail
 #print axioms IsNearIntegralAt.Spectrum.Column.commutative_of_nonlift_mass
 #print axioms IsNearIntegralAt.commutative_of_small_pure_tail
+
+-- Proposition 4.4, mass outside the ordinary lifts and the cubic bound.
+#print axioms IsNearIntegralAt.Spectrum.Column.product_lower
+#print axioms IsNearIntegralAt.Spectrum.Column.outside_ratio
+#print axioms IsNearIntegralAt.Spectrum.Column.outside_product
+#print axioms IsNearIntegralAt.Spectrum.Column.outside_gap
+#print axioms IsNearIntegralAt.Spectrum.Column.outside_exists
+#print axioms IsNearIntegralAt.Spectrum.Column.weighted_excess
+#print axioms IsNearIntegralAt.Spectrum.Column.single_tail
+#print axioms IsNearIntegralAt.Spectrum.Column.repeated_tail
+#print axioms IsNearIntegralAt.Spectrum.Column.commutative_of_weighted_tail
+#print axioms IsNearIntegralAt.Spectrum.Column.nonliftMass
+#print axioms IsNearIntegralAt.Spectrum.Column.row_choice
+#print axioms IsNearIntegralAt.Spectrum.Column.nonlift_lower
+#print axioms IsNearIntegralAt.Spectrum.Column.cube_test
+#print axioms IsNearIntegralAt.Spectrum.Column.nonlift_cube
+#print axioms IsNearIntegralAt.commutative_of_pure_cube

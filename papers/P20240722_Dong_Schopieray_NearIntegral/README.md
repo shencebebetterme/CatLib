@@ -336,6 +336,25 @@ Indeed a repeated l has ordinary mass aₗ ≥ 2vₗ. In i ⊗ l the total excep
 
 For t = 2 the right side must be at least 8 bᵢ + 2. In particular **the ring is commutative if the sum of bⱼ² over pure j with bⱼ ≥ 2 is at most nine**. If a lift i of ρ exists, use its row. Otherwise use any pure row and subtract at least bᵢ from the diagonal contribution.
 
+### A cubic bound from the missing ordinary dimension
+
+Let D be the sum of bⱼ² over pure j with bⱼ ≥ 2. Put M = m²N.
+The [cubic criterion](../../CatLib/FusionCategory/NearIntegral/Spectrum/MissingMass.lean) proves Proposition 4.4 whenever
+
+    N (D − 3)³ ≤ 27 (κ² + 4N).
+
+Here is the estimate behind the criterion. Suppose a vacuum constituent l has multiplicity v ≥ 2. The ordinary simples without a lift have total squared dimension at least (1 − 1/v²)N by the central index bound. In i ⊗ l with i pure, each such simple y occurs at least bᵢ bₗ dᵧ times on restriction, from the copies of ρ ⊗ ρ alone.
+
+Choose 0 ≤ t < M bounding every positive k < M with k(k+3)² < M². Every j containing such a y has bⱼ and cⱼ positive, since otherwise y would lift. Its trace k is at most t, and the trace equation gives
+
+    (M − t) aⱼ ≤ N(t + 4)m cⱼ.
+
+Summing these inequalities and using bₗ ≥ mv strengthens the bound on each pure row to
+
+    (t + 4) ∑_{j pure : Rᵢⱼ ≥ 2} Rᵢⱼ bⱼ ≥ bᵢ (2(t + 4)v² + (M − t)(v² − 1)).
+
+Use a lift of ρ for i if one exists, otherwise any pure i. The sum on the left before scaling is at most bᵢ D. Consequently (D − 5)(t + 4) ≥ 3(M + 4). Taking t maximal among the candidates including zero, we have (t + 2)³ < (M + 4)². Together with D ≥ 10 this forces (D − 3)³ > 27(M + 4), as required.
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.

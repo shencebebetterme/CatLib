@@ -40,6 +40,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.OddIndicator
 public import CatLib.FusionCategory.NearIntegral.Spectrum.LiftSplitting
 public import CatLib.FusionCategory.NearIntegral.Spectrum.PureDefect
 public import CatLib.FusionCategory.NearIntegral.Spectrum.PureTail
+public import CatLib.FusionCategory.NearIntegral.Spectrum.MissingMass
 
 /-! # Near-integral fusion
 
@@ -690,3 +691,20 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.commutative_of_tail
 #check IsNearIntegralAt.Spectrum.Column.commutative_of_nonlift_mass
 #check IsNearIntegralAt.commutative_of_small_pure_tail
+
+-- Proposition 4.4, mass outside the ordinary lifts and the cubic bound.
+#check IsNearIntegralAt.Spectrum.Column.product_lower
+#check IsNearIntegralAt.Spectrum.Column.outside_ratio
+#check IsNearIntegralAt.Spectrum.Column.outside_product
+#check IsNearIntegralAt.Spectrum.Column.outside_gap
+#check IsNearIntegralAt.Spectrum.Column.outside_exists
+#check IsNearIntegralAt.Spectrum.Column.weighted_excess
+#check IsNearIntegralAt.Spectrum.Column.single_tail
+#check IsNearIntegralAt.Spectrum.Column.repeated_tail
+#check IsNearIntegralAt.Spectrum.Column.commutative_of_weighted_tail
+#check IsNearIntegralAt.Spectrum.Column.nonliftMass
+#check IsNearIntegralAt.Spectrum.Column.row_choice
+#check IsNearIntegralAt.Spectrum.Column.nonlift_lower
+#check IsNearIntegralAt.Spectrum.Column.cube_test
+#check IsNearIntegralAt.Spectrum.Column.nonlift_cube
+#check IsNearIntegralAt.commutative_of_pure_cube
