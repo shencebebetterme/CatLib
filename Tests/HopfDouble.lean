@@ -10,6 +10,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Words
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.OplaxCenter
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CenterProduct
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Antipodes
+import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CenterDuals
 
 /-! # The double of a Hopf monad
 
@@ -255,3 +256,24 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #print axioms CatLib.HopfDouble.Centralizer.antipodeL
 #print axioms CatLib.HopfDouble.Centralizer.antipodeR_spec
 #print axioms CatLib.HopfDouble.Centralizer.antipodeL_spec
+
+-- Proposition 5.9 without centralizability.
+#print axioms CatLib.HopfDouble.Centralizer.Across.right_unique
+#print axioms CatLib.HopfDouble.Centralizer.Across.left_unique
+#print axioms CatLib.HopfDouble.Centralizer.Across.tensor
+#print axioms CatLib.HopfDouble.Centralizer.unit_of_restrict
+#print axioms CatLib.HopfDouble.Centralizer.tensor_of_restrict
+#print axioms CatLib.HopfDouble.Centralizer.Matches.right
+#print axioms CatLib.HopfDouble.Centralizer.Matches.left
+#print axioms CatLib.HopfDouble.Centralizer.Matches.pairing
+#print axioms CatLib.HopfDouble.Centralizer.dualR_restrict
+#print axioms CatLib.HopfDouble.Centralizer.dualL_restrict
+#print axioms CatLib.HopfDouble.Centralizer.acrossR_all
+#print axioms CatLib.HopfDouble.Centralizer.acrossL_all
+#print axioms CatLib.HopfDouble.Centralizer.Object.rightDual
+#print axioms CatLib.HopfDouble.Centralizer.Object.pairingR
+#print axioms CatLib.HopfDouble.Centralizer.Object.rightRigid
+#print axioms CatLib.HopfDouble.Centralizer.Object.leftDual
+#print axioms CatLib.HopfDouble.Centralizer.Object.pairingL
+#print axioms CatLib.HopfDouble.Centralizer.Object.leftRigid
+#print axioms CatLib.HopfDouble.Centralizer.Object.rigid

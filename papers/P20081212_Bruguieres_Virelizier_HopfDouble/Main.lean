@@ -10,6 +10,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Words
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.OplaxCenter
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CenterProduct
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Antipodes
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CenterDuals
 
 /-! # The double of a Hopf monad
 
@@ -255,3 +256,24 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #check CatLib.HopfDouble.Centralizer.antipodeL
 #check CatLib.HopfDouble.Centralizer.antipodeR_spec
 #check CatLib.HopfDouble.Centralizer.antipodeL_spec
+
+-- Proposition 5.9 without centralizability.
+#check CatLib.HopfDouble.Centralizer.Across.right_unique
+#check CatLib.HopfDouble.Centralizer.Across.left_unique
+#check CatLib.HopfDouble.Centralizer.Across.tensor
+#check CatLib.HopfDouble.Centralizer.unit_of_restrict
+#check CatLib.HopfDouble.Centralizer.tensor_of_restrict
+#check CatLib.HopfDouble.Centralizer.Matches.right
+#check CatLib.HopfDouble.Centralizer.Matches.left
+#check CatLib.HopfDouble.Centralizer.Matches.pairing
+#check CatLib.HopfDouble.Centralizer.dualR_restrict
+#check CatLib.HopfDouble.Centralizer.dualL_restrict
+#check CatLib.HopfDouble.Centralizer.acrossR_all
+#check CatLib.HopfDouble.Centralizer.acrossL_all
+#check CatLib.HopfDouble.Centralizer.Object.rightDual
+#check CatLib.HopfDouble.Centralizer.Object.pairingR
+#check CatLib.HopfDouble.Centralizer.Object.rightRigid
+#check CatLib.HopfDouble.Centralizer.Object.leftDual
+#check CatLib.HopfDouble.Centralizer.Object.pairingL
+#check CatLib.HopfDouble.Centralizer.Object.leftRigid
+#check CatLib.HopfDouble.Centralizer.Object.rigid
