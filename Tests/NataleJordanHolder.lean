@@ -6,6 +6,7 @@ Created: 2026-12-18 23:17:02 +08:00
 module
 
 import CatLib.FusionCategory.Composition.Factors
+import CatLib.FusionCategory.Composition.Refinement
 
 /-! # Natale, A Jordan–Hölder theorem for weakly group-theoretical fusion categories -/
 
@@ -60,3 +61,18 @@ open CatLib
 #print axioms FusionSeries.length_morita
 #print axioms FusionSeries.factors_extension
 #print axioms FusionSeries.factors_equivariantization
+
+-- Corollary 5.1. An arbitrary finite group and any choice of its composition series.
+#print axioms FusionSeries.GroupSeries.step
+#print axioms FusionSeries.simple_quotient
+#print axioms FusionSeries.group_series
+#print axioms FusionSeries.coarsen
+#print axioms FusionSeries.kernelGrading
+#print axioms FusionSeries.kernel_faithful
+#print axioms FusionSeries.kernel_component
+#print axioms FusionSeries.kernel_centers
+#print axioms FusionSeries.GroupSeries.refine
+#print axioms FusionSeries.GroupSeries.factors_extension
+#print axioms FusionSeries.GroupSeries.length_extension
+#print axioms FusionSeries.GroupSeries.factors_equivariantization
+#print axioms FusionSeries.GroupSeries.length_equivariantization

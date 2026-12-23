@@ -18,4 +18,8 @@ The field is algebraically closed of characteristic zero. Fields, groups and Hom
 
 ## Further results
 
-[Factors and length](../../CatLib/FusionCategory/Composition/Factors.lean) are Morita invariants. For a simple group G, extension or equivariantization adds exactly one copy of its isomorphism class. The general finite-group refinement in Corollary 5.1 and the Hopf algebra and group-theoretical applications in §§5.2–5.3 are outside this reader.
+[Factors and length](../../CatLib/FusionCategory/Composition/Factors.lean) are Morita invariants. [Corollary 5.1](../../CatLib/FusionCategory/Composition/Refinement.lean) holds for any finite group G and any weakly group-theoretical base. An extension and an equivariantization each add the composition factors of G with multiplicity, so the lengths add.
+
+A [group composition series](../../CatLib/FusionCategory/Composition/GroupSeries.lean) records epimorphisms onto simple groups, proceeding recursively in the kernel until the trivial group. Every finite group has such a series. Coarsening a faithful grading by an epimorphism gives a step for the simple quotient. The [kernel grading](../../CatLib/FusionCategory/Composition/Kernel.lean) on the new neutral component is faithful, and taking its neutral component recovers the original one by a linear tensor equivalence. This lifts any specified group series. The equivariantization case follows by passing to the graded Morita partner.
+
+The applications in §§5.2–5.3 remain open.
