@@ -52,6 +52,7 @@ import CatLib.TensorCategory.RelativeSequence.ExchangeComparison
 import CatLib.TensorCategory.RelativeSequence.ExtensionAlgebra
 import CatLib.TensorCategory.Module.InductionExactness
 import CatLib.TensorCategory.RelativeSequence.DeligneIndex
+import CatLib.TensorCategory.RelativeSequence.GroupScale
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -894,3 +895,25 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RelativeSequence.ExteriorRight.subLinear
 #print axioms CatLib.RelativeSequence.ExteriorRight.into_slice
 #print axioms CatLib.RelativeSequence.ExteriorRight.deligne_index
+
+-- Theorems 2.9 and 2.11, corrected Proposition 2.10 and its index-two counterexample.
+#print axioms CatLib.ProjectiveEvaluation.columns
+#print axioms CatLib.ProjectiveEvaluation.coproduct
+#print axioms CatLib.ProjectiveEvaluation.projective_of_exact
+#print axioms CatLib.RelativeSequence.Extends.projective_image
+#print axioms CatLib.RelativeSequence.ExteriorRight.deligne_projective
+#print axioms CatLib.ModuleWeight.Normalized
+#print axioms CatLib.ModuleWeight.exists_normalized
+#print axioms CatLib.ModuleWeight.Normalized.internal_dim
+#print axioms CatLib.ModuleWeight.Normalized.unique
+#print axioms CatLib.RelativeSequence.Extends.slice_dimension_sq
+#print axioms CatLib.RelativeSequence.Extends.regular_coefficient
+#print axioms CatLib.RelativeSequence.Extends.printed_coefficient_iff
+#print axioms CatLib.RelativeSequence.regular_entry
+#print axioms CatLib.RelativeSequence.Extends.regular_image
+#print axioms CatLib.RelativeSequence.Extends.regular_image_eq
+#print axioms CatLib.RelativeSequence.Extends.unit_summand
+#print axioms CatLib.RelativeSequence.ScaleFailure
+#print axioms CatLib.RelativeSequence.ScaleFailure.of_ordinary
+#print axioms CatLib.RelativeSequence.ScaleFailure.of_hopf
+#print axioms CatLib.RelativeSequence.ScaleFailure.two

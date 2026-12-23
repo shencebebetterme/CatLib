@@ -52,6 +52,7 @@ public import CatLib.TensorCategory.RelativeSequence.ExchangeComparison
 public import CatLib.TensorCategory.RelativeSequence.ExtensionAlgebra
 public import CatLib.TensorCategory.Module.InductionExactness
 public import CatLib.TensorCategory.RelativeSequence.DeligneIndex
+public import CatLib.TensorCategory.RelativeSequence.GroupScale
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -894,3 +895,25 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RelativeSequence.ExteriorRight.subLinear
 #check CatLib.RelativeSequence.ExteriorRight.into_slice
 #check CatLib.RelativeSequence.ExteriorRight.deligne_index
+
+-- Theorems 2.9 and 2.11, corrected Proposition 2.10 and its index-two counterexample.
+#check CatLib.ProjectiveEvaluation.columns
+#check CatLib.ProjectiveEvaluation.coproduct
+#check CatLib.ProjectiveEvaluation.projective_of_exact
+#check CatLib.RelativeSequence.Extends.projective_image
+#check CatLib.RelativeSequence.ExteriorRight.deligne_projective
+#check CatLib.ModuleWeight.Normalized
+#check CatLib.ModuleWeight.exists_normalized
+#check CatLib.ModuleWeight.Normalized.internal_dim
+#check CatLib.ModuleWeight.Normalized.unique
+#check CatLib.RelativeSequence.Extends.slice_dimension_sq
+#check CatLib.RelativeSequence.Extends.regular_coefficient
+#check CatLib.RelativeSequence.Extends.printed_coefficient_iff
+#check CatLib.RelativeSequence.regular_entry
+#check CatLib.RelativeSequence.Extends.regular_image
+#check CatLib.RelativeSequence.Extends.regular_image_eq
+#check CatLib.RelativeSequence.Extends.unit_summand
+#check CatLib.RelativeSequence.ScaleFailure
+#check CatLib.RelativeSequence.ScaleFailure.of_ordinary
+#check CatLib.RelativeSequence.ScaleFailure.of_hopf
+#check CatLib.RelativeSequence.ScaleFailure.two
