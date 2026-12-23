@@ -43,11 +43,24 @@ theorem columns (h : Equivariantization k F G) :
     letI := a.leftAdjointOplaxMonoidal
     ∃ v : G → (𝟙_ D ⟶ F.obj (P)),
       IsIso (biproduct.desc (f := fun _ : G => 𝟙_ D) v) ∧
+      v 1 = a.unit.app (𝟙_ D) ∧
+      (∀ g h, v g ≫ F.map ((a.homEquiv (𝟙_ D) (P)).symm (v h)) = v (g*h)) ∧
       ∀ g, v g ≫ (T).map (λ_ (𝟙_ D)).inv ≫ δ (T).toFunctor (𝟙_ D) (𝟙_ D) =
         (λ_ _).inv ≫ (v g ⊗ₘ v g) := by
   let := a.leftAdjointOplaxMonoidal
   obtain ⟨E,cat,tens,act,lin,J,K,j,l,ej,lj,ek,lk,p,hp⟩ := h
-  refine ⟨column p a,column_iso p a,fun g => ?_⟩
+  refine ⟨column p a,column_iso p a,?_,?_,fun g => ?_⟩
+  · apply (vectors p _).injective
+    rw [column_map,translate_one]
+  · intro g h
+    apply (vectors p _).injective
+    rw [natural,column_map,column_map,translate_mul]
+    have e := column_map p a h
+    rw [← e]
+    let f := (a.homEquiv (𝟙_ D) (P)).symm (column p a h)
+    have t : a.unit.app (𝟙_ D) ≫ F.map f = column p a h :=
+      (a.homEquiv _ _).apply_symm_apply _
+    conv_rhs => rw [← t,natural,translate_comp g _ (J.obj (P)),translate_hom]
   let x := a.unit.app (𝟙_ D)
   let f := (a.homEquiv (𝟙_ D) ((P) ⊗ (P))).symm ((λ_ _).inv ≫ (x ⊗ₘ x) ≫ μ F (P) (P))
   have t : F.map f ≫ δ F (P) (P) =

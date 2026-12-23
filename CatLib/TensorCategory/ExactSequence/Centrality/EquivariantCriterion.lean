@@ -6,7 +6,8 @@ Created: 2026-12-23 14:44:37 +08:00
 module
 
 public import CatLib.TensorCategory.ExactSequence.Centrality.ActionTest
-public import CatLib.TensorCategory.ExactSequence.Centrality.Convolution
+public import CatLib.TensorCategory.ExactSequence.Centrality.KernelProduct
+public import CatLib.HopfAlgebra.Functions.Characters
 
 /-! # Equivariantization criteria for tensor functors over arbitrary fields -/
 
@@ -53,11 +54,15 @@ variable (k : Type u) [Field k] {C : Type (u+1)} {D : Type*} [Category.{u} C] [C
 local notation "Φ" => kernelCoordinates
 local notation "U" => 𝟙_ D
 
-theorem Equivariantization.functions (h : Equivariantization k F G)
+open scoped FiniteFunctions
+
+/-- Evaluation at the translates of the universal vector identifies the full
+kernel bialgebra with functions on the given acting group. -/
+theorem Equivariantization.coordinates (h : Equivariantization k F G)
     (n : IsNormalTensorFunctor F) (d : DominantBySubobjects F) :
-    Nonempty ((kernelHopf k a n d).val ≃ₐ[k] (G → k)) := by
+    Nonempty ((kernelHopf k a n d).val ≃ₐc[k] (G → k)) := by
   let := a.leftAdjointOplaxMonoidal
-  obtain ⟨v,i,w⟩ := h.columns k a
+  obtain ⟨v,i,one,mul,w⟩ := h.columns k a
   let e := (Φ k a n d).trans (@readColumns k _ D _ _ G _ (F.obj (L.obj (𝟙_ D))) v i)
   have m (x y) : e (x * y) = e x * e y := by
     funext g
@@ -65,9 +70,32 @@ theorem Equivariantization.functions (h : Equivariantization k F G)
       scalar k (v g ≫ Φ k a n d x) * scalar k (v g ≫ Φ k a n d y)
     erw [kernelCoordinates_mul,reassoc_of% w g,tensorHom_comp_tensorHom_assoc]
     exact scalar_tensor k _ _
-  refine ⟨AlgEquiv.ofLinearEquiv e ?_ m⟩
-  have t := m 1 (e.symm 1)
-  rwa [one_mul,LinearEquiv.apply_symm_apply,mul_one,eq_comm] at t
+  let f := AlgEquiv.ofLinearEquiv e (by
+    have t := m 1 (e.symm 1)
+    rwa [one_mul,LinearEquiv.apply_symm_apply,mul_one,eq_comm] at t) m
+  refine ⟨BialgEquiv.ofAlgEquiv f ?_ ?_⟩
+  · refine AlgHom.ext fun x => ?_
+    change readVector k a n d (v 1) x = Coalgebra.counit (R := k) x
+    rw [one,readVector_unit]
+  · refine AlgHom.ext fun x => ?_
+    apply FiniteFunctions.tensor_ext
+    intro g h
+    let l := f.toLinearEquiv.toLinearMap
+    let z := FiniteDual.pair (FiniteFunctions.ev k g) (FiniteFunctions.ev k h)
+    change z (TensorProduct.map l l (Coalgebra.comul x)) =
+      FiniteDual.pair _ _ (Coalgebra.comul (f x))
+    rw [FiniteFunctions.comul_apply]
+    change _ = readVector k a n d (v (g*h)) x
+    rw [← mul,← readVector_product]
+    generalize Coalgebra.comul (R := k) x = t
+    induction t with
+    | tmul b c => rfl
+    | add u v hu hv => simp only [map_add, hu, hv]
+
+theorem Equivariantization.functions (h : Equivariantization k F G)
+    (n : IsNormalTensorFunctor F) (d : DominantBySubobjects F) :
+    Nonempty ((kernelHopf k a n d).val ≃ₐ[k] (G → k)) :=
+  (h.coordinates k a n d).map BialgEquiv.toAlgEquiv
 
 theorem Equivariantization.split (h : Equivariantization k F G)
     (n : IsNormalTensorFunctor F) (d : DominantBySubobjects F) :

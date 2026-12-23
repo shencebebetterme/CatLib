@@ -45,45 +45,24 @@ def kernelEndGroup (n : IsNormalTensorFunctor F) (d : DominantBySubobjects F) :
   let := (kernel k F).tensor_inclusion k
   exact (TensorExactSequence.of_kernel n d).endGroup k a b
 
-open scoped FiniteFunctions
 include a in
-theorem Equivariantization.aut_card (h : Equivariantization k F G) :
-    Nat.card (Aut (Z)) = Nat.card G := by
+/-- The acting group is recovered as a group for any comparison square,
+including in the modular characteristic case. -/
+theorem Equivariantization.acting_group (h : Equivariantization k F G) :
+    Nonempty (G ≃* Aut (Z)) := by
   let n := h.normal k a
   let d := h.dominant k
   let t := kernelCharacterGroup k a b n d (trivial_crossing_of_swap k a b n (h.canSwap k))
-  obtain ⟨e⟩ := h.functions k a n d
-  exact Nat.card_congr ((t.toEquiv.trans (WithConv.equiv _)).trans
-    ((e.arrowCongr (AlgEquiv.refl : k ≃ₐ[k] k)).trans
-      ((WithConv.equiv _).symm.trans (FiniteFunctions.pointEquiv k G).symm.toEquiv)))
+  obtain ⟨e⟩ := h.coordinates k a n d
+  exact ⟨(FiniteFunctions.recover e).trans t.symm⟩
+
+include a in
+theorem Equivariantization.aut_card (h : Equivariantization k F G) :
+    Nat.card (Aut (Z)) = Nat.card G :=
+  Nat.card_congr (h.acting_group k a b).some.symm.toEquiv
 
 theorem Realized.acting_group (h : Realized k b (G := G)) (d : DominantBySubobjects F) :
-    Nonempty (G ≃* Aut (Z)) := by
-  let a := (leftFromRight b).2
-  have q := equivariantization_of_realized k b d h
-  have n := q.normal k a
-  let t := (kernelEndGroup k a b n d).trans
-    (kernelCharacterGroup k a b n d (trivial_crossing_of_swap k a b n (q.canSwap k))).symm
-  obtain ⟨f,cent,ev,_⟩ := h
-  let V := fun _ : G => 𝟙_ D
-  let j := biproduct.lift (f := V) (fun g => F.map (actHom (A) f g) ≫ b.counit.app (𝟙_ D))
-  have inj : Function.Injective f := by
-    intro x y eq
-    by_contra ne
-    have w : j ≫ biproduct.π V x = j ≫ biproduct.π V y := by
-      unfold j
-      rw [biproduct.lift_π,biproduct.lift_π]
-      unfold actHom
-      rw [eq]
-    let : IsIso j := ev
-    have v := congrArg (biproduct.ι V x ≫ ·) ((cancel_epi j).mp w)
-    rw [biproduct.ι_π_self,biproduct.ι_π_ne V ne] at v
-    let : Simple (𝟙_ D) := RingCategory.simpleUnit k
-    exact (id_nonzero (𝟙_ D)) v
-  have m : Function.Injective (t.toMonoidHom.comp f) := t.injective.comp inj
-  let : Finite (Aut (Z)) := Nat.finite_of_card_ne_zero (by
-    rw [q.aut_card k a b]
-    exact Nat.card_pos.ne')
-  exact ⟨MulEquiv.ofBijective _ (m.bijective_of_nat_card_le (q.aut_card k a b).le)⟩
+    Nonempty (G ≃* Aut (Z)) :=
+  (equivariantization_of_realized k b d h).acting_group k (leftFromRight b).2 b
 
 end CatLib.TensorFunctor

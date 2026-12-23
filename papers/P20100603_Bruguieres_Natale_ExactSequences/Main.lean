@@ -11,6 +11,7 @@ public import CatLib.TensorCategory.ExactSequence.Centrality.SplitCriterion
 public import CatLib.TensorCategory.ExactSequence.Centrality.EquivariantCriterion
 public import CatLib.TensorCategory.ExactSequence.Centrality.GrouplikeCounterexample
 public import CatLib.TensorCategory.ExactSequence.Centrality.AutomorphismOrder
+public import CatLib.TensorCategory.ExactSequence.Centrality.KernelProduct
 
 /-! # Exact sequences of tensor categories
 
@@ -223,3 +224,10 @@ open CatLib
 #check FiniteFunctions.card_characters_dvd
 #check TensorExactSequence.central_order
 #check TensorExactSequence.central_order_end
+
+-- The coend coproduct recovers the law on the original group.
+#check TensorFunctor.readVector
+#check TensorFunctor.readVector_unit
+#check TensorFunctor.readVector_product
+#check TensorFunctor.Equivariantization.coordinates
+#check TensorFunctor.Equivariantization.acting_group

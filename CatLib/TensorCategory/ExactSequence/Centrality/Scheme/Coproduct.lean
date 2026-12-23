@@ -22,7 +22,7 @@ open Functor.LaxMonoidal Functor.OplaxMonoidal
 open scoped TensorProduct
 variable (k : Type u) [Field k] {B : Type (u+1)} {C D : Type*}
     [Category.{u} B] [Category* C] [Category* D]
-    [FiniteTensorCategory k B] [FiniteTensorCategory k C] [TensorCategory k D]
+    [FiniteTensorCategory k B] [TensorCategory k C] [TensorCategory k D]
     {i : B ⥤ C} {F : C ⥤ D} [i.Additive] [i.Monoidal] [IsTensorFunctor k i]
     [F.Additive] [F.Monoidal] [IsTensorFunctor k F] (s : TensorExactSequence i F)
     {L : D ⥤ C} (a : L ⊣ F)
