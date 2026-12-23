@@ -32,4 +32,10 @@ An object of the [cover](../../CatLib/TensorCategory/Pivotal/Cover/Basic.lean) i
 
 [Remark 4.11](../../CatLib/TensorCategory/Pivotal/Cover/AdjointDuals.lean) proves both comparisons of lifted adjoints by duality. In particular the dual of the free pivotal object is the adjoint object. [Rotation of functionals](../../CatLib/FusionCategory/Indicators/FunctionalRotation.lean) is conjugate to rotation on the dual word via its evaluation pairing. [Proposition 6.6](../../CatLib/FusionCategory/Indicators/FreeRotation.lean) proves (6.12) and (6.11) through Φ itself. The proof compares each coefficient with its double dual, including the crossing past the suffix. [Theorem 6.7](../../CatLib/FusionCategory/Indicators/FreePeriod.lean) gives the order bound for this operator and identifies its winding traces with the adjoint indicators.
 
-The Hopf algebra comparisons and examples remain open.
+## Finite-dimensional Hopf algebras
+
+[Proposition 7.1](../../CatLib/HopfAlgebra/Indicators/Adjoint.lean) uses the counit of any central coinduction to identify the underlying space of the adjoint object with H. In these coordinates the action is the adjoint action and the coaction is the coproduct. Evaluating the Drinfeld isomorphism on a functional gives the square of the antipode by coassociativity and antipode cancellation.
+
+[Rotation on invariant tensors](../../CatLib/HopfAlgebra/Indicators/InvariantWords.lean) works for any pivotal representation. The operator moves the first tensor factor to the end and applies the inverse pivotal map, using the ordinary vector-space identification with the bidual. [Propositions 7.2–7.3](../../CatLib/HopfAlgebra/Indicators/AdjointRotation.lean) specialize this to the adjoint object. The moved factor acquires S⁻², and the trace of the r-th power is the indicator for every integer r. In degree one the invariant subspace is the algebra center, giving the trace of S⁻²ʳ on the center. If S²ᵐ is inner, m is a period. These statements hold over an arbitrary field.
+
+The regular representation comparison in §5.4, the semisimple formulas in §7.2 and the examples in §7.3 remain open.

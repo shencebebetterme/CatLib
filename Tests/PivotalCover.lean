@@ -10,6 +10,7 @@ import CatLib.FusionCategory.Indicators.AdjointDrinfeld
 import CatLib.TensorCategory.Center.FreeCoefficients
 import CatLib.FusionCategory.Indicators.FreePeriod
 import CatLib.TensorCategory.Pivotal.Cover.Composition
+import CatLib.HopfAlgebra.Indicators.AdjointRotation
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -238,3 +239,27 @@ open CatLib FusionCenter PivotalPair
 #print axioms PivotalPair.cell_leftUnitor
 #print axioms PivotalPair.cell_rightUnitor
 #print axioms PivotalPair.cell_associator
+
+-- Propositions 7.1–7.3. Hopf adjoint object and its winding traces.
+#print axioms HopfIndicator.Adjoint.coordinates
+#print axioms HopfIndicator.Adjoint.action
+#print axioms HopfIndicator.Adjoint.coproduct
+#print axioms HopfIndicator.Adjoint.contraction_comul
+#print axioms HopfIndicator.Adjoint.pivotal
+#print axioms HopfIndicator.Adjoint.pivotal_value
+#print axioms HopfIndicator.Adjoint.pivotal_inverse
+#print axioms FiniteModuleRep.invariants
+#print axioms FiniteModuleRep.invariantEquiv
+#print axioms FiniteModuleRep.rotate_tensor
+#print axioms FiniteModuleRep.cyclicMap
+#print axioms FiniteModuleRep.cyclic_step
+#print axioms FiniteModuleRep.invariantRotation_apply
+#print axioms FiniteModuleRep.trace_invariantRotation
+#print axioms HopfIndicator.Adjoint.trace_rotation
+#print axioms HopfIndicator.Adjoint.fixed_iff
+#print axioms HopfIndicator.Adjoint.centerAntipode
+#print axioms HopfIndicator.Adjoint.degreeOne
+#print axioms HopfIndicator.Adjoint.degreeOne_step
+#print axioms HopfIndicator.Adjoint.trace_center
+#print axioms HopfIndicator.Adjoint.centerAntipode_pow
+#print axioms HopfIndicator.Adjoint.periodic

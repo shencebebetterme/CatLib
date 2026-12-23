@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Indicators.AdjointDrinfeld
 public import CatLib.TensorCategory.Center.FreeCoefficients
 public import CatLib.FusionCategory.Indicators.FreePeriod
 public import CatLib.TensorCategory.Pivotal.Cover.Composition
+public import CatLib.HopfAlgebra.Indicators.AdjointRotation
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -238,3 +239,27 @@ open CatLib FusionCenter PivotalPair
 #check PivotalPair.cell_leftUnitor
 #check PivotalPair.cell_rightUnitor
 #check PivotalPair.cell_associator
+
+-- Propositions 7.1–7.3. Hopf adjoint object and its winding traces.
+#check HopfIndicator.Adjoint.coordinates
+#check HopfIndicator.Adjoint.action
+#check HopfIndicator.Adjoint.coproduct
+#check HopfIndicator.Adjoint.contraction_comul
+#check HopfIndicator.Adjoint.pivotal
+#check HopfIndicator.Adjoint.pivotal_value
+#check HopfIndicator.Adjoint.pivotal_inverse
+#check FiniteModuleRep.invariants
+#check FiniteModuleRep.invariantEquiv
+#check FiniteModuleRep.rotate_tensor
+#check FiniteModuleRep.cyclicMap
+#check FiniteModuleRep.cyclic_step
+#check FiniteModuleRep.invariantRotation_apply
+#check FiniteModuleRep.trace_invariantRotation
+#check HopfIndicator.Adjoint.trace_rotation
+#check HopfIndicator.Adjoint.fixed_iff
+#check HopfIndicator.Adjoint.centerAntipode
+#check HopfIndicator.Adjoint.degreeOne
+#check HopfIndicator.Adjoint.degreeOne_step
+#check HopfIndicator.Adjoint.trace_center
+#check HopfIndicator.Adjoint.centerAntipode_pow
+#check HopfIndicator.Adjoint.periodic
