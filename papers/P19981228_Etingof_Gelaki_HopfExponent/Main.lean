@@ -9,6 +9,7 @@ public import CatLib.HopfAlgebra.Exponent.Canonical
 public import CatLib.HopfAlgebra.Exponent.Dimension
 public import CatLib.HopfAlgebra.Exponent.FiniteOrder
 public import CatLib.HopfAlgebra.Exponent.Triangular
+public import CatLib.HopfAlgebra.Exponent.SkewPrimitive
 
 /-! # On the exponent of finite-dimensional Hopf algebras
 
@@ -102,3 +103,26 @@ open CatLib
 #check HopfExponent.finite_of_semisimple
 #check HopfExponent.positive_bound
 #check HopfExponent.finite_positive
+
+-- Proposition 2.2(4–6), Example 2.4, Corollaries 2.6 and 3.4.
+#check HopfExponent.dual
+#check HopfExponent.tensor
+#check HopfExponent.two_iff_shift
+#check HopfExponent.two_iff
+#check HopfExponent.two
+#check HopfExponent.opposite
+#check HopfExponent.coopposite
+#check HopfExponent.shift_skew
+#check HopfExponent.shift_skew_pow
+#check HopfExponent.skew_power
+#check HopfExponent.select_mul
+#check HopfExponent.select_term
+#check HopfExponent.select_power
+#check HopfExponent.select_blocks
+#check HopfExponent.skew_period
+#check HopfExponent.skew_dvd
+#check HopfExponent.nontrivial_skew
+#check HopfExponent.skew_infinite
+#check HopfExponent.pointed_infinite
+#check HopfExponent.outside_cyclic
+#check QuasiExponent.exponent_double

@@ -9,6 +9,7 @@ import CatLib.HopfAlgebra.Exponent.Canonical
 import CatLib.HopfAlgebra.Exponent.Dimension
 import CatLib.HopfAlgebra.Exponent.FiniteOrder
 import CatLib.HopfAlgebra.Exponent.Triangular
+import CatLib.HopfAlgebra.Exponent.SkewPrimitive
 
 /-! # On the exponent of finite-dimensional Hopf algebras
 
@@ -102,3 +103,26 @@ open CatLib
 #print axioms HopfExponent.finite_of_semisimple
 #print axioms HopfExponent.positive_bound
 #print axioms HopfExponent.finite_positive
+
+-- Proposition 2.2(4–6), Example 2.4, Corollaries 2.6 and 3.4.
+#print axioms HopfExponent.dual
+#print axioms HopfExponent.tensor
+#print axioms HopfExponent.two_iff_shift
+#print axioms HopfExponent.two_iff
+#print axioms HopfExponent.two
+#print axioms HopfExponent.opposite
+#print axioms HopfExponent.coopposite
+#print axioms HopfExponent.shift_skew
+#print axioms HopfExponent.shift_skew_pow
+#print axioms HopfExponent.skew_power
+#print axioms HopfExponent.select_mul
+#print axioms HopfExponent.select_term
+#print axioms HopfExponent.select_power
+#print axioms HopfExponent.select_blocks
+#print axioms HopfExponent.skew_period
+#print axioms HopfExponent.skew_dvd
+#print axioms HopfExponent.nontrivial_skew
+#print axioms HopfExponent.skew_infinite
+#print axioms HopfExponent.pointed_infinite
+#print axioms HopfExponent.outside_cyclic
+#print axioms QuasiExponent.exponent_double

@@ -14,8 +14,11 @@ even when the exponent is infinite.
 | Paper | Result | Proof in CatLib |
 | --- | --- | --- |
 | Proposition 2.2(1–3, 7–8) | Grouplikes, finite group algebras, multiples, subalgebras, quotients and field extension | [Characters](../../CatLib/HopfAlgebra/Exponent/Characters.lean), [Naturality](../../CatLib/HopfAlgebra/Exponent/Naturality.lean), [Triangular](../../CatLib/HopfAlgebra/Exponent/Triangular.lean) |
+| Proposition 2.2(4–6) and Corollary 2.6 | Duality, the tensor lcm, commutativity and cocommutativity at exponent two, and invariance under either opposite | [Properties](../../CatLib/HopfAlgebra/Exponent/Properties.lean) |
+| Example 2.4 | Nontrivial skew primitives force infinite exponent in characteristic zero | [Skew primitives](../../CatLib/HopfAlgebra/Exponent/SkewPrimitive.lean) |
 | Theorem 2.5 | Equivalence with the R-product, Drinfeld order, monodromy order and every nonzero solution of the coproduct equation | [Drinfeld](../../CatLib/HopfAlgebra/Exponent/Drinfeld.lean), [Canonical](../../CatLib/HopfAlgebra/Exponent/Canonical.lean), [Monodromy](../../CatLib/HopfAlgebra/Exponent/Monodromy.lean) |
 | Theorem 3.3 | Twists preserve the exponent. More generally a tensor equivalence of finite representation categories preserves it. | [Center](../../CatLib/HopfAlgebra/Exponent/Center.lean), [Twist](../../CatLib/HopfAlgebra/Exponent/Twist.lean) |
+| Corollary 3.4 | The double has the same ordinary exponent over every field | [Double](../../CatLib/HopfAlgebra/QuasiExponent/Double.lean), [scalar extension](../../CatLib/HopfAlgebra/QuantumDouble/ScalarMonodromy.lean) |
 | Theorem 4.2 | For semisimple triangular Hopf algebras in characteristic zero the exponent divides the dimension d. | [Triangular](../../CatLib/HopfAlgebra/Exponent/Triangular.lean) |
 | Theorem 4.3 | Under semisimplicity and cosemisimplicity the exponent divides d³ over every field. | [Cubic](../../CatLib/HopfAlgebra/Exponent/Cubic.lean), [Dimension](../../CatLib/HopfAlgebra/Exponent/Dimension.lean) |
 | Lemma 4.7 | The canonical tensor and Drinfeld determinant bounds hold for arbitrary finite-dimensional representations. | [Determinants](../../CatLib/HopfAlgebra/Exponent/Determinant/Drinfeld.lean) |
@@ -27,7 +30,19 @@ specializes the ordinary power identity through a Witt lift. For general
 Hopf algebras, higher differences of the twisted powers descend a unipotence
 identity from the algebraic closure. This last argument needs no lift.
 
-The reader treats finite dimension throughout. It leaves out Proposition
-2.2(4–6), Example 2.4, the explicit double isomorphism in Proposition 3.2
-and the subsequent applications of twist invariance. The open questions
+The reader treats finite dimension throughout. At exponent dividing two,
+the inverse square of the antipode is the convolution inverse of the
+identity. It equals the antipode. Applying this algebra map to the
+convolution equation shows that the antipode itself is the identity.
+
+For Example 2.4, normalize the endpoints of a skew primitive x to g and 1.
+In the coproduct of its nth twisted power, project the second leg onto
+the identity grouplike and reduce the first modulo the span of grouplikes.
+The surviving summands each give x. At n = r·ord(g), there are exactly r
+of them. For a nontrivial skew primitive, any period must therefore be a
+multiple of char(k)·ord(g). This includes infinite exponent over any
+characteristic-zero field. For a pointed Hopf algebra the Taft–Wilson
+theorem supplies such an element whenever grouplikes fail to span H.
+
+The explicit double isomorphism in Proposition 3.2 is separate. The open questions
 in §5 are outside its scope.
