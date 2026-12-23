@@ -27,10 +27,10 @@ variable {C : Type 1} [CategoryTheory.Category.{0} C] [BraidedFusionCategory ℂ
 local notation "L" => SimpleClass C
 local notation "u" => fusionUnitClass (C := C) ℂ
 
-theorem golden_factor (i : L) (dim : fusionFPDim ℂ i.rep = φ) :
-    ∃ S : ClosedSimpleClasses ℂ C, S.fpDim = (5 + Real.sqrt 5)/2 ∧
-      IsMugerNondegenerate S.Category ∧ Nat.card (SimpleClass S.Category) = 2 ∧
-      ∀ p : PivotalStructure S.Category, IsForm p := by
+theorem golden_numbering (i : L) (dim : fusionFPDim ℂ i.rep = φ) :
+    ∃ (S : ClosedSimpleClasses ℂ C) (e : Fin 2 ≃ SimpleClass S.Category),
+      S.fpDim = (5 + Real.sqrt 5)/2 ∧ IsMugerNondegenerate S.Category ∧
+      e 0 = fusionUnitClass ℂ ∧ ∀ l, categoryTable ℂ e 1 1 l = 1 := by
   obtain ⟨j,dj,_,sq⟩ := golden_adjoint ℂ i dim
   have ne : j ≠ u := by
     intro h
@@ -67,7 +67,7 @@ theorem golden_factor (i : L) (dim : fusionFPDim ℂ i.rep = φ) :
         rcases hl with rfl|rfl <;> simp [ne] }) S.simpleEquiv.symm
   have a : (S.simpleEquiv (e 0)).val = u := by simp [e]
   have b : (S.simpleEquiv (e 1)).val = j := by simp [e]
-  refine ⟨S,?_,?_,by rw [← Nat.card_congr e,Nat.card_fin],fun p => ?_⟩
+  refine ⟨S,e,?_,?_,S.simpleEquiv.injective (Subtype.ext (a.trans S.unit_label.symm)),?_⟩
   · have labels : Finset.univ.filter S.mem = {j,u} := by ext l; simp [S,or_comm,ofTensorClosed]
     rw [S.fpDim_eq_sum,labels,Finset.sum_pair ne,dj,fusionFPDim_iso ℂ (fusionUnitClassRepIso ℂ),
       fusionFPDim_unit,Real.goldenRatio_sq,Real.goldenRatio]
@@ -92,10 +92,7 @@ theorem golden_factor (i : L) (dim : fusionFPDim ℂ i.rep = φ) :
     have lo : 1 < m := by exact_mod_cast Real.one_lt_goldenRatio.trans_eq hm
     have hi : m < 2 := by exact_mod_cast hm.symm.trans_lt Real.goldenRatio_lt_two
     omega
-  · let := SimpleClass.fintype ℂ S.Category
-    apply recognition p e
-    · exact S.simpleEquiv.injective (Subtype.ext (a.trans S.unit_label.symm))
-    intro l
+  · intro l
     unfold categoryTable
     rw [S.multiplicity,b]
     apply Nat.cast_injective (R := ℤ)
@@ -105,5 +102,13 @@ theorem golden_factor (i : L) (dim : fusionFPDim ℂ i.rep = φ) :
       simp [ne]
     · erw [b]
       simp [ne.symm]
+
+theorem golden_factor (i : L) (dim : fusionFPDim ℂ i.rep = φ) :
+    ∃ S : ClosedSimpleClasses ℂ C, S.fpDim = (5 + Real.sqrt 5)/2 ∧
+      IsMugerNondegenerate S.Category ∧ Nat.card (SimpleClass S.Category) = 2 ∧
+      ∀ p : PivotalStructure S.Category, IsForm p := by
+  obtain ⟨S,e,size,nd,o,r⟩ := golden_numbering i dim
+  let := SimpleClass.fintype ℂ S.Category
+  exact ⟨S,size,nd,by rw [← Nat.card_congr e,Nat.card_fin],fun p => recognition p e o r⟩
 
 end CatLib.Fibonacci

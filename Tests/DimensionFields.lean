@@ -34,6 +34,7 @@ import CatLib.Models.WZW.Fields.TypeFAdjoint
 import CatLib.Models.WZW.Fields.TypeE6Adjoint
 import CatLib.Models.WZW.Fields.TypeE7Adjoint
 import CatLib.Models.WZW.Fields.AdjointSubcategory
+import CatLib.Models.WZW.ExceptionalTwo.Factorization
 
 /-! # Dimension fields, tensor generators and the dimensional grading -/
 
@@ -538,3 +539,34 @@ example (x : WittGroup ℂ) (σ : ℂ ≃+* ℂ) (K : IntermediateField ℚ ℂ)
 #print axioms WZW.mult_labels
 #print axioms WZW.labels_closed
 #print axioms WZW.adjoint_le
+
+-- Example 4.4 and equation (28), including the braidings and all six label fields.
+#print axioms Fibonacci.golden_numbering
+#print axioms Fibonacci.Split.by_twist
+#print axioms Fibonacci.Split.same_twist
+#print axioms WZW.ScaledForm.casimir
+#print axioms WZW.TypeE7.two_cases
+#print axioms WZW.TypeC.Four.vector_rule
+#print axioms WZW.TypeC.Four.qdim
+#print axioms WZW.TypeC.Four.twist
+#print axioms WZW.TypeE7.Two.zero
+#print axioms WZW.TypeE7.Two.five
+#print axioms WZW.TypeE7.Two.vector_rule
+#print axioms WZW.TypeE7.Two.qdim
+#print axioms WZW.TypeE7.Two.individual
+#print axioms WZW.TypeE7.Two.twist
+#print axioms WZW.TypeE7.Two.fp
+#print axioms WZW.TypeE7.Two.phase
+#print axioms WZW.TypeE7.Two.sub_fp
+#print axioms WZW.TypeE7.Two.locate
+#print axioms WZW.TypeE7.Two.adjoint
+#print axioms WZW.TypeE7.Two.primitive
+#print axioms WZW.TypeE7.Two.fermionic
+#print axioms WZW.TypeE7.Two.of_weights
+#print axioms WZW.TypeE7.Two.symplectic_spin
+#print axioms WZW.TypeE7.Two.spin_phases
+#print axioms WZW.TypeE7.Two.low
+#print axioms WZW.TypeE7.Two.small_labels
+#print axioms WZW.TypeE7.Two.ising
+#print axioms WZW.TypeE7.Two.total
+#print axioms WZW.TypeE7.Two.factorization

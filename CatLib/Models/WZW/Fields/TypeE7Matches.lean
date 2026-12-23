@@ -22,7 +22,12 @@ local notation "N" => 2*E₇.shiftedLevel k
 local notation "X" => vector hk
 open SlTwo (realField)
 
-theorem two_matches (a : Weight E₇ 2) : form.Matches 9 a a := by
+theorem two_cases (a : Weight E₇ 2) : (a = ⟨![0,0,0,0,0,0,0],by decide +kernel⟩) ∨
+      (a = ⟨![0,0,0,0,0,0,1],by decide +kernel⟩) ∨
+      (a = ⟨![0,0,0,0,0,0,2],by decide +kernel⟩) ∨
+      (a = ⟨![0,0,0,0,0,1,0],by decide +kernel⟩) ∨
+      (a = ⟨![0,1,0,0,0,0,0],by decide +kernel⟩) ∨
+      (a = ⟨![1,0,0,0,0,0,0],by decide +kernel⟩) := by
   have le := a.property
   rw [level_eq] at le
   have aux : ∀ (i0 : Fin 2) (i1 : Fin 2) (i2 : Fin 1) (i3 : Fin 1) (i4 : Fin 1) (i5 : Fin 2) (i6 : Fin 3),
@@ -34,26 +39,23 @@ theorem two_matches (a : Weight E₇ 2) : form.Matches 9 a a := by
       (![i0.val,i1.val,i2.val,i3.val,i4.val,i5.val,i6.val] = ![0,1,0,0,0,0,0]) ∨
       (![i0.val,i1.val,i2.val,i3.val,i4.val,i5.val,i6.val] = ![1,0,0,0,0,0,0]) := by decide +kernel
   have q := aux ⟨a.val 0,by omega⟩ ⟨a.val 1,by omega⟩ ⟨a.val 2,by omega⟩ ⟨a.val 3,by omega⟩ ⟨a.val 4,by omega⟩ ⟨a.val 5,by omega⟩ ⟨a.val 6,by omega⟩ le
-  have cases : (a = ⟨![0,0,0,0,0,0,0],by decide +kernel⟩) ∨
-      (a = ⟨![0,0,0,0,0,0,1],by decide +kernel⟩) ∨
-      (a = ⟨![0,0,0,0,0,0,2],by decide +kernel⟩) ∨
-      (a = ⟨![0,0,0,0,0,1,0],by decide +kernel⟩) ∨
-      (a = ⟨![0,1,0,0,0,0,0],by decide +kernel⟩) ∨
-      (a = ⟨![1,0,0,0,0,0,0],by decide +kernel⟩) := by
-    have iff_val (b : Weight E₇ _) : a = b ↔ a.val = b.val := ⟨fun h => h ▸ rfl,Subtype.ext⟩
-    simp only [iff_val]
-    have eq : a.val = ![a.val 0,a.val 1,a.val 2,a.val 3,a.val 4,a.val 5,a.val 6] := by
-      funext j
-      change Fin 7 at j
-      fin_cases j <;> rfl
-    change (a.val = ![0,0,0,0,0,0,0]) ∨
-      (a.val = ![0,0,0,0,0,0,1]) ∨
-      (a.val = ![0,0,0,0,0,0,2]) ∨
-      (a.val = ![0,0,0,0,0,1,0]) ∨
-      (a.val = ![0,1,0,0,0,0,0]) ∨
-      (a.val = ![1,0,0,0,0,0,0])
-    rw [eq]
-    exact q
+  have iff_val (b : Weight E₇ _) : a = b ↔ a.val = b.val := ⟨fun h => h ▸ rfl,Subtype.ext⟩
+  simp only [iff_val]
+  have eq : a.val = ![a.val 0,a.val 1,a.val 2,a.val 3,a.val 4,a.val 5,a.val 6] := by
+    funext j
+    change Fin 7 at j
+    fin_cases j <;> rfl
+  change (a.val = ![0,0,0,0,0,0,0]) ∨
+    (a.val = ![0,0,0,0,0,0,1]) ∨
+    (a.val = ![0,0,0,0,0,0,2]) ∨
+    (a.val = ![0,0,0,0,0,1,0]) ∨
+    (a.val = ![0,1,0,0,0,0,0]) ∨
+    (a.val = ![1,0,0,0,0,0,0])
+  rw [eq]
+  exact q
+
+theorem two_matches (a : Weight E₇ 2) : form.Matches 9 a a := by
+  have cases := two_cases a
   rcases cases with rfl|rfl|rfl|rfl|rfl|rfl
   · exact ⟨[0,2,3,1,2,0,3,4,3,1,5,4,3,1,2,0,3,2,4,3,1,5,4,6,5,4,3,1,2,0,3,2,4,3,5],by decide +kernel⟩
   · exact ⟨[1,2,0,3,1,2,0,4,5,4,3,1,2,0,3,2,4,6,5,4,3,1,2,0,3,2,4,3,1,5,4,3,2,6,5],by decide +kernel⟩
