@@ -326,6 +326,16 @@ Thus when κ = N it suffices for one lift of ρ to occur in z² and for
 every pure label to have bⱼ − nⱼ ≤ 1. This criterion allows pure
 labels with more than one copy of ρ.
 
+### Bounding all repeated vacuum constituents at once
+
+The [multiplicity bound](../../CatLib/FusionCategory/NearIntegral/Spectrum/PureTail.lean) applies in every rank and for all m. For any pure i put Rᵢⱼ = bᵢ bⱼ − Zᵢⱼ − δᵢⱼ. This counts the contribution of all vacuum constituents other than the unit and z to the restriction inner product. Write vₗ for the vacuum multiplicity of l. If the ring is noncommutative, then for every integer t ≥ 2,
+
+    ∑_{l : vₗ ≥ t} vₗ (2 bᵢ vₗ + 1) ≤ ∑_{j pure : Rᵢⱼ ≥ t} Rᵢⱼ bⱼ.
+
+Indeed a repeated l has ordinary mass aₗ ≥ 2vₗ. In i ⊗ l the total exceptional multiplicity on pure summands is at least bᵢ aₗ. Equality would force every nonpure summand j to satisfy bⱼ = m aⱼ, hence to be z times an ordinary lift. But both factors contain ρ after restriction, so the product contains every ordinary simple. Tensoring an ordinary lift with z leaves its ordinary part unchanged. Equality would therefore supply all ordinary lifts and give commutativity. This proves the extra 1 in the bound. A term with vₗ ≥ t can contribute only at an entry Rᵢⱼ ≥ t.
+
+For t = 2 the right side must be at least 8 bᵢ + 2. In particular **the ring is commutative if the sum of bⱼ² over pure j with bⱼ ≥ 2 is at most nine**. If a lift i of ρ exists, use its row. Otherwise use any pure row and subtract at least bᵢ from the diagonal contribution.
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.

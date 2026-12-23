@@ -37,6 +37,7 @@ import CatLib.FusionCategory.NearIntegral.Spectrum.Conductor
 import CatLib.FusionCategory.NearIntegral.Spectrum.OddIndicator
 import CatLib.FusionCategory.NearIntegral.Spectrum.LiftSplitting
 import CatLib.FusionCategory.NearIntegral.Spectrum.PureDefect
+import CatLib.FusionCategory.NearIntegral.Spectrum.PureTail
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -677,3 +678,18 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Spectrum.Column.pure_saturation
 #print axioms IsNearIntegralAt.Spectrum.Column.vacuum_defect
 #print axioms IsNearIntegralAt.Spectrum.Column.commutative_of_defect
+
+-- Proposition 4.4, simultaneous bounds on repeated constituents.
+#print axioms IsNearIntegralAt.Spectrum.Column.repeated_mass
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_weight
+#print axioms IsNearIntegralAt.Spectrum.Column.remaining
+#print axioms IsNearIntegralAt.Spectrum.Column.remaining_eq
+#print axioms IsNearIntegralAt.Spectrum.Column.remaining_tail
+#print axioms IsNearIntegralAt.Spectrum.Column.tail_bound
+#print axioms IsNearIntegralAt.Spectrum.Column.product_restriction
+#print axioms IsNearIntegralAt.Spectrum.Column.partner_coeff
+#print axioms IsNearIntegralAt.Spectrum.Column.strict_weight
+#print axioms IsNearIntegralAt.Spectrum.Column.strict_tail
+#print axioms IsNearIntegralAt.Spectrum.Column.commutative_of_tail
+#print axioms IsNearIntegralAt.Spectrum.Column.commutative_of_nonlift_mass
+#print axioms IsNearIntegralAt.commutative_of_small_pure_tail

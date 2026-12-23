@@ -39,6 +39,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.Conductor
 public import CatLib.FusionCategory.NearIntegral.Spectrum.OddIndicator
 public import CatLib.FusionCategory.NearIntegral.Spectrum.LiftSplitting
 public import CatLib.FusionCategory.NearIntegral.Spectrum.PureDefect
+public import CatLib.FusionCategory.NearIntegral.Spectrum.PureTail
 
 /-! # Near-integral fusion
 
@@ -674,3 +675,18 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.pure_saturation
 #check IsNearIntegralAt.Spectrum.Column.vacuum_defect
 #check IsNearIntegralAt.Spectrum.Column.commutative_of_defect
+
+-- Proposition 4.4, simultaneous bounds on repeated constituents.
+#check IsNearIntegralAt.Spectrum.Column.repeated_mass
+#check IsNearIntegralAt.Spectrum.Column.pure_weight
+#check IsNearIntegralAt.Spectrum.Column.remaining
+#check IsNearIntegralAt.Spectrum.Column.remaining_eq
+#check IsNearIntegralAt.Spectrum.Column.remaining_tail
+#check IsNearIntegralAt.Spectrum.Column.tail_bound
+#check IsNearIntegralAt.Spectrum.Column.product_restriction
+#check IsNearIntegralAt.Spectrum.Column.partner_coeff
+#check IsNearIntegralAt.Spectrum.Column.strict_weight
+#check IsNearIntegralAt.Spectrum.Column.strict_tail
+#check IsNearIntegralAt.Spectrum.Column.commutative_of_tail
+#check IsNearIntegralAt.Spectrum.Column.commutative_of_nonlift_mass
+#check IsNearIntegralAt.commutative_of_small_pure_tail
