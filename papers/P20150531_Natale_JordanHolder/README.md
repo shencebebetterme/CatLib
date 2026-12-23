@@ -22,4 +22,6 @@ The field is algebraically closed of characteristic zero. Fields, groups and Hom
 
 A [group composition series](../../CatLib/FusionCategory/Composition/GroupSeries.lean) records epimorphisms onto simple groups, proceeding recursively in the kernel until the trivial group. Every finite group has such a series. Coarsening a faithful grading by an epimorphism gives a step for the simple quotient. The [kernel grading](../../CatLib/FusionCategory/Composition/Kernel.lean) on the new neutral component is faithful, and taking its neutral component recovers the original one by a linear tensor equivalence. This lifts any specified group series. The equivariantization case follows by passing to the graded Morita partner.
 
-The applications in §§5.2–5.3 remain open.
+[Corollary 5.3](../../CatLib/FusionCategory/Composition/Representations.lean) applies to every associator cocycle on G. The line grading of Vec_G^ω is faithful, and the global dimension is the group order, so the neutral component has dimension one. The same factors pass to any fusion category with equivalent braided center. For Rep(G), trivializing its canonical central copy on a Morita partner produces a grading by G of the required dimension. Thus any two groups with Morita equivalent representation categories have the same factors with multiplicities and the same length. Applying categorical uniqueness to Rep(G) also proves independence of the chosen group composition series.
+
+The Hopf composition series in §5.2 and the bicrossed product application following Corollary 5.3 remain open.

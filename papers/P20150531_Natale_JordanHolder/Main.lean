@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Composition.Factors
 public import CatLib.FusionCategory.Composition.Refinement
+public import CatLib.FusionCategory.Composition.Representations
 
 /-! # Natale, A Jordan–Hölder theorem for weakly group-theoretical fusion categories -/
 
@@ -76,3 +77,16 @@ open CatLib
 #check FusionSeries.GroupSeries.length_extension
 #check FusionSeries.GroupSeries.factors_equivariantization
 #check FusionSeries.GroupSeries.length_equivariantization
+
+-- Corollary 5.3. Twisted graded spaces, Rep(G), and Morita equivalence.
+#check FusionSeries.GroupSeries.of_dimension
+#check FusionSeries.GroupSeries.twisted
+#check FusionSeries.GroupSeries.groupTheoretical
+#check FusionSeries.GroupSeries.of_representation
+#check FusionSeries.GroupSeries.rep
+#check FusionSeries.GroupSeries.morita
+#check FusionSeries.groupFactors
+#check FusionSeries.GroupSeries.factors_eq
+#check FusionSeries.factors_rep
+#check FusionSeries.factors_groupTheoretical
+#check FusionSeries.groupFactors_morita
