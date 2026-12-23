@@ -190,6 +190,16 @@ If a constituent of the induced unit occurs v > 1 times, then v²P ≤ N by the 
 
 In particular, for κ = N it suffices that H ≥ 3 + N/2. These bounds do not require any coprimality or squarefreeness assumption.
 
+### Pure exceptional summands of the tensor square
+
+The [signed permutation](../../CatLib/FusionCategory/NearIntegral/Spectrum/SignedRows.lean) π exchanges the unit and z. Its sign εⱼ is negative exactly when aⱼ = 0, meaning that the underlying object consists entirely of copies of ρ. Put nⱼ = [z ⊗ z : j]. The [overlap identity](../../CatLib/FusionCategory/NearIntegral/Spectrum/Overlap.lean) holds in arbitrary rank.
+
+```
+∑ⱼ εⱼ nⱼ n_{π(j)} = 0
+```
+
+Indeed, multiplying the multiplicity vector by the S-matrix gives the row E²/D. The signed translate gives D²/E. Their pairing reduces to the orthogonality of the unit and z. The unit and z each contribute f on the positive side. Since π preserves the set with aⱼ = 0, the [sum of nⱼ² over that set](../../CatLib/FusionCategory/NearIntegral/Spectrum/PureSquare.lean) is at least 2f. In particular [some pure exceptional constituent occurs](../../CatLib/FusionCategory/NearIntegral/Spectrum/SquareLower.lean), and H ≥ (1 + f)² after including the unit and z.
+
 ### A finite test even when Δ has a square factor
 
 [TraceTest](../../CatLib/FusionCategory/NearIntegral/TraceTest.lean) is a second sufficient criterion in any rank. Set M = m²N. Form the finite set T of integers 0 < k < M for which M(M+4)k(k+4) is a square and k(k+3)² < M². Lean proves commutativity if N is coprime to m²∏_{k∈T}(M−k). The kernel checks the examples (N,m) = (16,1), (36,1) and (49,2).

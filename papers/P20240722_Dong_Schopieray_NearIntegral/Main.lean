@@ -29,6 +29,7 @@ public import CatLib.FusionCategory.NearIntegral.CentralRestrictions
 public import CatLib.FusionCategory.NearIntegral.Spectrum.FourthTest
 public import CatLib.FusionCategory.NearIntegral.Spectrum.FilteredCoefficient
 public import CatLib.FusionCategory.NearIntegral.Spectrum.LiftTest
+public import CatLib.FusionCategory.NearIntegral.Spectrum.SquareLower
 
 /-! # Near-integral fusion
 
@@ -559,3 +560,12 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.missing_iff
 #check IsNearIntegralAt.Spectrum.Column.has_lift_iff
 #check IsNearIntegralAt.Spectrum.Column.lift_criterion
+
+-- Signed Galois overlap forces pure exceptional summands of the square.
+#check IsNearIntegralAt.Spectrum.Column.signed_rows
+#check IsNearIntegralAt.Spectrum.Column.square_row
+#check IsNearIntegralAt.Spectrum.Column.reverse_square_row
+#check IsNearIntegralAt.Spectrum.Column.signed_overlap
+#check IsNearIntegralAt.Spectrum.Column.pure_mass
+#check IsNearIntegralAt.Spectrum.Column.pure_occurs
+#check IsNearIntegralAt.Spectrum.Column.square_lower
