@@ -13,6 +13,7 @@ public import CatLib.HopfAlgebra.QuasiExponent.Opposite
 public import CatLib.HopfAlgebra.QuasiExponent.Double
 public import CatLib.HopfAlgebra.QuasiExponent.Filtered
 public import CatLib.HopfAlgebra.QuasiExponent.PeriodDeterminant
+public import CatLib.HopfAlgebra.QuasiExponent.QuantumGroup
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -182,3 +183,35 @@ open CatLib
 #check QuasiExponent.family
 #check QuasiExponent.fiberQexp
 #check QuasiExponent.fiberQexp_eq
+
+-- Skew generation, Example 4.10 and Corollary 4.11.
+#check SplitGrading.tensor_mul_stage
+#check SkewGeneration.Degree
+#check SkewGeneration.stage
+#check SkewGeneration.generated
+#check SkewGeneration.exhaustive
+#check SkewGeneration.splitting
+#check SkewGeneration.stages
+#check SkewGeneration.stage_zero_le
+#check SkewGeneration.vanishes
+#check SkewGeneration.groupLike_mem
+#check SkewGeneration.pointed
+#check SkewGeneration.square_order
+#check SkewGeneration.quasi_exponent
+#check SkewGeneration.exponent_iff
+#check QuantumGroup.toral
+#check QuantumGroup.toral_commute
+#check QuantumGroup.toral_mem
+#check QuantumGroup.toral_inverse
+#check QuantumGroup.skew_generated
+#check QuantumGroup.toral_generators
+#check QuantumGroup.qexp_iff
+#check QuantumGroup.twist_order
+#check QuantumGroup.toral_subalgebra
+#check QuantumGroup.weight_period
+#check QuantumGroup.qexp_of_weight
+#check QuantumGroup.toral_of_zero_commutator
+#check QuantumGroup.vanish_of_toral
+#check QuantumGroup.trivial_of_toral
+#check QuantumGroup.diagonal_primitive
+#check QuantumGroup.qexp_root

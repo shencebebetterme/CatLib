@@ -13,6 +13,7 @@ import CatLib.HopfAlgebra.QuasiExponent.Opposite
 import CatLib.HopfAlgebra.QuasiExponent.Double
 import CatLib.HopfAlgebra.QuasiExponent.Filtered
 import CatLib.HopfAlgebra.QuasiExponent.PeriodDeterminant
+import CatLib.HopfAlgebra.QuasiExponent.QuantumGroup
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -182,3 +183,35 @@ open CatLib
 #print axioms QuasiExponent.family
 #print axioms QuasiExponent.fiberQexp
 #print axioms QuasiExponent.fiberQexp_eq
+
+-- Skew generation, Example 4.10 and Corollary 4.11.
+#print axioms SplitGrading.tensor_mul_stage
+#print axioms SkewGeneration.Degree
+#print axioms SkewGeneration.stage
+#print axioms SkewGeneration.generated
+#print axioms SkewGeneration.exhaustive
+#print axioms SkewGeneration.splitting
+#print axioms SkewGeneration.stages
+#print axioms SkewGeneration.stage_zero_le
+#print axioms SkewGeneration.vanishes
+#print axioms SkewGeneration.groupLike_mem
+#print axioms SkewGeneration.pointed
+#print axioms SkewGeneration.square_order
+#print axioms SkewGeneration.quasi_exponent
+#print axioms SkewGeneration.exponent_iff
+#print axioms QuantumGroup.toral
+#print axioms QuantumGroup.toral_commute
+#print axioms QuantumGroup.toral_mem
+#print axioms QuantumGroup.toral_inverse
+#print axioms QuantumGroup.skew_generated
+#print axioms QuantumGroup.toral_generators
+#print axioms QuantumGroup.qexp_iff
+#print axioms QuantumGroup.twist_order
+#print axioms QuantumGroup.toral_subalgebra
+#print axioms QuantumGroup.weight_period
+#print axioms QuantumGroup.qexp_of_weight
+#print axioms QuantumGroup.toral_of_zero_commutator
+#print axioms QuantumGroup.vanish_of_toral
+#print axioms QuantumGroup.trivial_of_toral
+#print axioms QuantumGroup.diagonal_primitive
+#print axioms QuantumGroup.qexp_root

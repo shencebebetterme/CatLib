@@ -74,6 +74,20 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   yield qexp(H) = exp(G(H)) and the consequences for twists.
   [Example 4.9](../../CatLib/Models/FiniteGroupRepresentations/IsocategoricalExponent.lean)
   gives equality of exponents for isocategorical groups.
+- **Example 4.10 and Corollary 4.11.** [Counting skew primitives](../../CatLib/HopfAlgebra/SkewGeneration.lean)
+  in a word shows that the specified grouplikes generate all the grouplikes.
+  The [quasi-exponent test](../../CatLib/HopfAlgebra/QuasiExponent/Skew.lean) works
+  over arbitrary characteristic-zero fields. For any finite-dimensional
+  [Drinfeld–Jimbo quotient](../../CatLib/HopfAlgebra/QuasiExponent/QuantumGroup.lean)
+  the quasi-exponent divides n exactly when every Kᵢ has n-th power one.
+  Every Hopf subalgebra containing the torus, including either Borel, has the same
+  quasi-exponent. The relations Kᵢˡ = 1 alone bound every twisted grouplike order
+  by divisibility by l. For q primitive of odd order l > 1 coprime to each dᵢ,
+  every quotient of dimension greater than one satisfying these relations has
+  quasi-exponent exactly l. More generally one surviving Eⱼ with a primitive
+  toral weight suffices. These are results for finite quotients of the presentation.
+  They do not construct a PBW basis or assert finiteness for the quotient by
+  simple-root powers alone.
 - **Proposition 4.13.** For a [Hopf quotient](../../CatLib/HopfAlgebra/QuasiExponent/NilpotentKernel.lean)
   with nilpotent kernel the same least common multiple formula holds with A the quotient.
   Grouplikes keep their orders since a finite-order unipotent in characteristic zero is
@@ -82,4 +96,4 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   property gives a Hopf quotient with kernel the Jacobson radical, so A is semisimple
   and the answer is exp(A).
 
-The reader leaves out the quantum group applications of §§4–5.
+The reader leaves out the simplicity and twisted grouplike results of §5.
