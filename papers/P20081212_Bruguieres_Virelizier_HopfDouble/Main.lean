@@ -17,6 +17,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Strict
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.InverseCoefficients
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Right
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Modules
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.AlgebraDouble
 
 /-! # The double of a Hopf monad
 
@@ -431,3 +432,26 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #check CatLib.HopfDouble.Braided.centralizerObject
 #check CatLib.HopfDouble.Braided.centralizer_coaction
 #check CatLib.HopfDouble.Braided.tensor_hopf
+
+-- Theorem 8.13, the right module comparison.
+#check CatLib.Bimonad.RightAlgebra.action_central
+#check CatLib.Bimonad.Augmented.Central.mirror
+#check CatLib.Bimonad.Augmented.Central.sectionObj
+#check CatLib.Bimonad.Augmented.Central.augmentation
+#check CatLib.Bimonad.Augmented.Central.double_central
+#check CatLib.Bimonad.Augmented.Central.double_regular
+#check CatLib.Bimonad.Augmented.Central.hopf
+#check CatLib.Bimonad.Augmented.Central.comparison
+#check CatLib.Bimonad.Augmented.Central.iso
+#check CatLib.Bimonad.Augmented.Central.over
+#check CatLib.Bimonad.Augmented.Central.matrix
+#check CatLib.Bimonad.Augmented.Central.braided
+#check CatLib.HopfDouble.Braided.Double.rigidity
+#check CatLib.HopfDouble.Braided.Double.objectIso
+#check CatLib.HopfDouble.Braided.Double.algebra
+#check CatLib.HopfDouble.Braided.Double.invertible
+#check CatLib.HopfDouble.Braided.Double.modules_eq
+#check CatLib.HopfDouble.Braided.Double.iso
+#check CatLib.HopfDouble.Braided.Double.matrix
+#check CatLib.HopfDouble.Braided.Double.braided
+#check CatLib.HopfDouble.Braided.Double.over

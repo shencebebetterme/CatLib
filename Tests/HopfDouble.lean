@@ -17,6 +17,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Strict
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.InverseCoefficients
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Right
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Modules
+import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.AlgebraDouble
 
 /-! # The double of a Hopf monad
 
@@ -431,3 +432,26 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #print axioms CatLib.HopfDouble.Braided.centralizerObject
 #print axioms CatLib.HopfDouble.Braided.centralizer_coaction
 #print axioms CatLib.HopfDouble.Braided.tensor_hopf
+
+-- Theorem 8.13, the right module comparison.
+#print axioms CatLib.Bimonad.RightAlgebra.action_central
+#print axioms CatLib.Bimonad.Augmented.Central.mirror
+#print axioms CatLib.Bimonad.Augmented.Central.sectionObj
+#print axioms CatLib.Bimonad.Augmented.Central.augmentation
+#print axioms CatLib.Bimonad.Augmented.Central.double_central
+#print axioms CatLib.Bimonad.Augmented.Central.double_regular
+#print axioms CatLib.Bimonad.Augmented.Central.hopf
+#print axioms CatLib.Bimonad.Augmented.Central.comparison
+#print axioms CatLib.Bimonad.Augmented.Central.iso
+#print axioms CatLib.Bimonad.Augmented.Central.over
+#print axioms CatLib.Bimonad.Augmented.Central.matrix
+#print axioms CatLib.Bimonad.Augmented.Central.braided
+#print axioms CatLib.HopfDouble.Braided.Double.rigidity
+#print axioms CatLib.HopfDouble.Braided.Double.objectIso
+#print axioms CatLib.HopfDouble.Braided.Double.algebra
+#print axioms CatLib.HopfDouble.Braided.Double.invertible
+#print axioms CatLib.HopfDouble.Braided.Double.modules_eq
+#print axioms CatLib.HopfDouble.Braided.Double.iso
+#print axioms CatLib.HopfDouble.Braided.Double.matrix
+#print axioms CatLib.HopfDouble.Braided.Double.braided
+#print axioms CatLib.HopfDouble.Braided.Double.over
