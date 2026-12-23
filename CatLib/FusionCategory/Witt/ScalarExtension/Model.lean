@@ -56,7 +56,7 @@ def common : CommonBraidedForm K L X.C D where
   leftIso i := eqToIso (congrArg SimpleClass.rep ((labelEquiv K X.C).apply_symm_apply i).symm)
   rightIso i := repIso L (family X) ((labelEquiv K X.C).symm i)
 
-def model : Model L := ofCategory L D ((common L X).nondegenerate_iff.mp X.nd)
+abbrev model : Model L := ofCategory L D ((common L X).nondegenerate_iff.mp X.nd)
 
 omit [CharZero L] in
 theorem dimension (V : X.C) : fusionFPDim L ((J).obj V) = fusionFPDim K V := by

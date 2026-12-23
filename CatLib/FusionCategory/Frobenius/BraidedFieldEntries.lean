@@ -13,7 +13,7 @@ public import CatLib.FusionCategory.Finiteness.FieldBraiding
 /-! # Algebraic entries of the braiding in the tensor frames
 
 Conjugate a tensor form by each automorphism over its number field.
-Pulling the braiding back to the fixed complex scalar extension gives
+Pulling the braiding back to the fixed scalar extension gives
 only finitely many possibilities, since this is a fusion category.
 Matrix entries between simple summands therefore have finite orbits.
 -/
@@ -28,35 +28,36 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxSize 4096
 
-variable {K : IntermediateField ℚ ℂ} {B C : Type 1}
-    [Category.{0} C] [BraidedFusionCategory ℂ C]
+variable {k : Type} [Field k] [CharZero k] [IsAlgClosed k]
+    {K : IntermediateField ℚ k} {B C : Type 1}
+    [Category.{0} C] [BraidedFusionCategory k C]
 
 section
 variable [Category.{0} B] [FusionCategory K B]
     {J : B ⥤ C} [J.Monoidal] (h : IsScalarExtension K J)
-local notation "D" => ScalarExtension K ℂ B
-local notation "L" => ScalarExtension.of K ℂ B
+local notation "D" => ScalarExtension K k B
+local notation "L" => ScalarExtension.of K k B
 
 include h in
 /-- A coefficient obtained by closing both sides of a crossing
 with morphisms of the split form has finite Galois orbit. -/
 theorem finite_entry {I : Type} [Finite I] (d : SchurGenerators K I B) (X Y U : B)
-    (f : U ⟶ X ⊗ Y) (g : Y ⊗ X ⟶ U) (s : ℂ) (hn : 𝟙 (J.obj U) ≠ 0)
+    (f : U ⟶ X ⊗ Y) (g : Y ⊗ X ⟶ U) (s : k) (hn : 𝟙 (J.obj U) ≠ 0)
     (hs : J.map f ≫ (μIso J X Y).inv ≫ (β_ (J.obj X) (J.obj Y)).hom ≫
       (μIso J Y X).hom ≫ J.map g = s • 𝟙 (J.obj U)) :
     IsAlgebraic K s := by
   let : Finite (BraidedCategory D) := by
-    let := ScalarExtension.fusion ℂ d
-    exact finite_braidings ℂ _
+    let := ScalarExtension.fusion k d
+    exact finite_braidings k _
   let w (b : BraidedCategory D) : (L).obj U ⟶ (L).obj U :=
     (L).map f ≫ (@BraidedCategory.braiding D _ _ b ((L).obj X) ((L).obj Y)).hom ≫ (L).map g
-  let P (z : ℂ) : (L).obj U ⟶ (L).obj U := z ⊗ₜ[K] (𝟙 U)
+  let P (z : k) : (L).obj U ⟶ (L).obj U := z ⊗ₜ[K] (𝟙 U)
   have inj : Function.Injective P := by
     intro x y e
-    have eq := congrArg ((conjugate h (AlgEquiv.refl : ℂ ≃ₐ[K] ℂ)).map) e
-    change twistHom h (AlgEquiv.refl : ℂ ≃ₐ[K] ℂ) _ _ (x ⊗ₜ[K] (𝟙 U)) = twistHom h (AlgEquiv.refl : ℂ ≃ₐ[K] ℂ) _ _ (y ⊗ₜ[K] (𝟙 U)) at eq
+    have eq := congrArg ((conjugate h (AlgEquiv.refl : k ≃ₐ[K] k)).map) e
+    change twistHom h (AlgEquiv.refl : k ≃ₐ[K] k) _ _ (x ⊗ₜ[K] (𝟙 U)) = twistHom h (AlgEquiv.refl : k ≃ₐ[K] k) _ _ (y ⊗ₜ[K] (𝟙 U)) at eq
     rw [twistHom_tmul,twistHom_tmul,J.map_id] at eq
-    exact smul_left_injective ℂ hn eq
+    exact smul_left_injective k hn eq
   apply ColoredBraid.algebraic_of_finite_conjugates
   apply Set.Finite.of_finite_image (f := P) _ inj.injOn
   apply (Set.finite_range w).subset
@@ -79,14 +80,14 @@ theorem finite_entry {I : Type} [Finite I] (d : SchurGenerators K I B) (X Y U : 
 
 end
 
-variable {P : AlgebraicTensorCoordinates ℂ C} [NumberField K]
+variable {P : AlgebraicTensorCoordinates k C} [NumberField K]
     (h : P.DefinedOver K)
 
 /-- Matrix coefficient of an arbitrary crossing between two framed objects. -/
 theorem crossing_scalar (X Y : Framed K C) (i j : SimpleClass C)
     (f : Framed.simple K C i ⟶ h.tensor X Y)
     (g : h.tensor Y X ⟶ Framed.simple K C j) :
-    AlgScalar ℂ (show i.rep ⟶ j.rep from f.val ≫ (β_ X.obj Y.obj).hom ≫ g.val) := by
+    AlgScalar k (show i.rep ⟶ j.rep from f.val ≫ (β_ X.obj Y.obj).hom ≫ g.val) := by
   by_cases hz : (show i.rep ⟶ j.rep from f.val ≫ (β_ X.obj Y.obj).hom ≫ g.val) = 0
   · exact Or.inl hz
   have e : i = j := by
@@ -95,10 +96,10 @@ theorem crossing_scalar (X Y : Framed K C) (i j : SimpleClass C)
     simpa using SimpleClass.of_eq_iff.mpr ⟨asIso v⟩
   subst j
   let v : i.rep ⟶ i.rep := f.val ≫ (β_ X.obj Y.obj).hom ≫ g.val
-  obtain ⟨z,hz⟩ := (split_of_isAlgClosed C ℂ i.rep).2 (End.of v)
+  obtain ⟨z,hz⟩ := (split_of_isAlgClosed C k i.rep).2 (End.of v)
   have eq : v = z • 𝟙 i.rep := congrArg End.asHom hz.symm
   refine Or.inr ⟨rfl,z,mem_algebraicClosure_iff.mpr ?_,eq⟩
-  have := FiniteAbelianCategory.finite_simples (k := ℂ) (C := C)
+  have := FiniteAbelianCategory.finite_simples (k := k) (C := C)
   let := h.fusion
   let := h.forgetMonoidal
   let e := (equivShrink.{0} (SimpleClass C)).symm

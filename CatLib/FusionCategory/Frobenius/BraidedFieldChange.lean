@@ -25,17 +25,18 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
 
-variable {K : IntermediateField ℚ ℂ} {B C : Type 1}
-    [Category.{0} B] [Category.{0} C] [FusionCategory K B] [FusionCategory ℂ C]
-    {J : B ⥤ C} (h : IsScalarExtension K J) (σ : ℂ ≃ₐ[K] ℂ)
+variable {k : Type} [Field k] [CharZero k]
+    {K : IntermediateField ℚ k} {B C : Type 1}
+    [Category.{0} B] [Category.{0} C] [FusionCategory K B] [FusionCategory k C]
+    {J : B ⥤ C} (h : IsScalarExtension K J) (σ : k ≃ₐ[K] k)
 
-local notation "D" => ScalarExtension K ℂ B
+local notation "D" => ScalarExtension K k B
 
-def twistHom (X Y : B) : (ℂ ⊗[K] (X ⟶ Y)) ≃+ (J.obj X ⟶ J.obj Y) :=
+def twistHom (X Y : B) : (k ⊗[K] (X ⟶ Y)) ≃+ (J.obj X ⟶ J.obj Y) :=
   (TensorProduct.congr σ.toLinearEquiv (LinearEquiv.refl K (X ⟶ Y))).toAddEquiv.trans
     (h.hom X Y).choose.toAddEquiv
 
-theorem twistHom_tmul {X Y : B} (a : ℂ) (f : X ⟶ Y) :
+theorem twistHom_tmul {X Y : B} (a : k) (f : X ⟶ Y) :
     twistHom h σ X Y (a ⊗ₜ[K] f) = σ a • J.map f := by
   change (h.hom X Y).choose (σ a ⊗ₜ[K] f) = _
   rw [show σ a ⊗ₜ[K] f = σ a • (1 ⊗ₜ[K] f) by
@@ -54,8 +55,8 @@ def conjugate : D ⥤ C where
       induction g using hom_induction with
       | add _ _ i j => rw [Preadditive.comp_add,map_add,map_add,Preadditive.comp_add,i,j]
       | tmul c d =>
-        change ℂ at a c
-        change twistHom h σ _ _ (((c : ℂ) * (a : ℂ)) ⊗ₜ[K] (b ≫ d)) =
+        change k at a c
+        change twistHom h σ _ _ (((c : k) * (a : k)) ⊗ₜ[K] (b ≫ d)) =
           twistHom h σ _ _ (a ⊗ₜ[K] b) ≫ twistHom h σ _ _ (c ⊗ₜ[K] d)
         rw [twistHom_tmul,twistHom_tmul,twistHom_tmul,map_mul,J.map_comp,
           Linear.comp_smul,Linear.smul_comp,mul_smul]
@@ -69,7 +70,7 @@ instance : (conjugate h σ).Faithful where
 instance : (conjugate h σ).Additive where
   map_add {X Y} f g := map_add (twistHom h σ X.right Y.right) f g
 
-theorem conjugate_map {X Y : D} (a : ℂ) (f : X.right ⟶ Y.right) :
+theorem conjugate_map {X Y : D} (a : k) (f : X.right ⟶ Y.right) :
     (conjugate h σ).map (pure (X := X) (Y := Y) a f) = σ a • J.map f :=
   twistHom_tmul h σ a f
 
@@ -84,9 +85,9 @@ instance : (conjugate h σ).Monoidal := Functor.CoreMonoidal.toMonoidal {
         Preadditive.add_comp,MonoidalPreadditive.add_whiskerRight,Functor.map_add,
         Preadditive.comp_add,i,j]
     | tmul a b =>
-      change ℂ at a
+      change k at a
       change twistHom h σ _ _ (a ⊗ₜ[K] b) ▷ J.obj Z.right ≫ (μIso J _ _).hom =
-        _ ≫ twistHom h σ _ _ (((a : ℂ) * 1) ⊗ₜ[K] (b ⊗ₘ 𝟙 Z.right))
+        _ ≫ twistHom h σ _ _ (((a : k) * 1) ⊗ₜ[K] (b ⊗ₘ 𝟙 Z.right))
       rw [mul_one,tensorHom_id,twistHom_tmul,twistHom_tmul,MonoidalLinear.smul_whiskerRight,
         Linear.smul_comp,Linear.comp_smul,μIso_hom,μIso_hom,μ_natural_left]
   μIso_hom_natural_right := fun {X Y} Z f => by
@@ -95,21 +96,21 @@ instance : (conjugate h σ).Monoidal := Functor.CoreMonoidal.toMonoidal {
         Preadditive.add_comp,MonoidalPreadditive.whiskerLeft_add,Functor.map_add,
         Preadditive.comp_add,i,j]
     | tmul a b =>
-      change ℂ at a
+      change k at a
       change J.obj Z.right ◁ twistHom h σ _ _ (a ⊗ₜ[K] b) ≫ (μIso J _ _).hom =
-        _ ≫ twistHom h σ _ _ ((1 * (a : ℂ)) ⊗ₜ[K] (𝟙 Z.right ⊗ₘ b))
+        _ ≫ twistHom h σ _ _ ((1 * (a : k)) ⊗ₜ[K] (𝟙 Z.right ⊗ₘ b))
       rw [one_mul,id_tensorHom,twistHom_tmul,twistHom_tmul,MonoidalLinear.whiskerLeft_smul,
         Linear.smul_comp,Linear.comp_smul,μIso_hom,μIso_hom,μ_natural_right]
   associativity := fun X Y Z => by
-    change _ ≫ _ ≫ twistHom h σ _ _ ((1 : ℂ) ⊗ₜ[K] (α_ X.right Y.right Z.right).hom) = _
+    change _ ≫ _ ≫ twistHom h σ _ _ ((1 : k) ⊗ₜ[K] (α_ X.right Y.right Z.right).hom) = _
     rw [twistHom_tmul,map_one,one_smul]
     exact Functor.LaxMonoidal.associativity J X.right Y.right Z.right
   left_unitality := fun X => by
-    change _ = _ ≫ _ ≫ twistHom h σ _ _ ((1 : ℂ) ⊗ₜ[K] (λ_ X.right).hom)
+    change _ = _ ≫ _ ≫ twistHom h σ _ _ ((1 : k) ⊗ₜ[K] (λ_ X.right).hom)
     rw [twistHom_tmul,map_one,one_smul]
     exact Functor.LaxMonoidal.left_unitality J X.right
   right_unitality := fun X => by
-    change _ = _ ≫ _ ≫ twistHom h σ _ _ ((1 : ℂ) ⊗ₜ[K] (ρ_ X.right).hom)
+    change _ = _ ≫ _ ≫ twistHom h σ _ _ ((1 : k) ⊗ₜ[K] (ρ_ X.right).hom)
     rw [twistHom_tmul,map_one,one_smul]
     exact Functor.LaxMonoidal.right_unitality J X.right }
 
