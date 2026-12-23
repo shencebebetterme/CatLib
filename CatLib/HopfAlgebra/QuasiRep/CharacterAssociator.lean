@@ -29,15 +29,22 @@ local notation "T₄" => H ⊗[k] (H ⊗[k] (H ⊗[k] H))
 local notation "Δ" => Coalgebra.comul (R := k) (A := H)
 local notation "ε" => Coalgebra.counit (R := k) (A := H)
 
-/-- Values of the associator on triples of one-dimensional representations. -/
-def coefficients (φ : (T₃)ˣ) (a b c : D) : kˣ :=
+section
+variable {R : Type*} [CommRing R] [Algebra k R]
+local notation "Points" => WithConv (H →ₐ[k] R)
+
+/-- Values of the associator on triples of points over a commutative k-algebra. -/
+def pointValues (φ : (T₃)ˣ) (a b c : Points) : Rˣ :=
   Units.map (eval₃ a b c).toMonoidHom φ
 
-@[simp] theorem coeff_val (φ : (T₃)ˣ) (a b c : D) :
-    (coefficients φ a b c).val = eval₃ a b c φ.val := rfl
+@[simp] theorem pointValues_val (φ : (T₃)ˣ) (a b c : Points) :
+    (pointValues φ a b c).val = eval₃ a b c φ.val := rfl
 
-theorem scalar_pentagon (Q : QuasiBialgebra k H) (hΔ : Q.delta = Bialgebra.comulAlgHom k H) :
-    IsAssociatorCocycle (coefficients Q.associator) := by
+end
+
+theorem point_pentagon (R : Type*) [CommRing R] [Bialgebra k R]
+    (Q : QuasiBialgebra k H) (hΔ : Q.delta = Bialgebra.comulAlgHom k H) :
+    IsAssociatorCocycle (pointValues (R:=R) Q.associator) := by
   intro a b c d
   apply Units.ext
   have e := congrArg (eval₄ a b c d) Q.pentagon
@@ -47,16 +54,30 @@ theorem scalar_pentagon (Q : QuasiBialgebra k H) (hΔ : Q.delta = Bialgebra.comu
     ((1 : H) ⊗ₜ[k] Q.associator.val * deltaMiddle (Δ) Q.associator.val *
       appendOne Q.associator.val) at e
   simp only [map_mul, first, middle, last, append, four, map_one, one_mul] at e
-  simp only [Units.val_mul, coeff_val]
+  simp only [Units.val_mul, pointValues_val]
   exact (mul_comm _ _).trans (e.trans (by ac_rfl))
 
-theorem scalar_unit (Q : QuasiBialgebra k H) (hε : Q.counit = Bialgebra.counitAlgHom k H)
-    (a b : D) : coefficients Q.associator a 1 b = 1 := by
+theorem point_unit {R : Type*} [CommRing R] [Algebra k R] (Q : QuasiBialgebra k H) (hε : Q.counit = Bialgebra.counitAlgHom k H)
+    (a b : WithConv (H →ₐ[k] R)) : pointValues Q.associator a 1 b = 1 := by
   apply Units.ext
-  rw [coeff_val, ← counit]
+  rw [pointValues_val, ← counit]
   have e := Q.normalized
   rw [hε] at e
   exact (congrArg (eval₂ a b) e).trans (map_one _)
+
+/-- Values on triples of one-dimensional representations. -/
+abbrev coefficients (φ : (T₃)ˣ) (a b c : D) : kˣ := pointValues φ a b c
+
+@[simp] theorem coeff_val (φ : (T₃)ˣ) (a b c : D) :
+    (coefficients φ a b c).val = eval₃ a b c φ.val := rfl
+
+theorem scalar_pentagon (Q : QuasiBialgebra k H) (hΔ : Q.delta = Bialgebra.comulAlgHom k H) :
+    IsAssociatorCocycle (coefficients Q.associator) :=
+  point_pentagon k Q hΔ
+
+theorem scalar_unit (Q : QuasiBialgebra k H) (hε : Q.counit = Bialgebra.counitAlgHom k H)
+    (a b : D) : coefficients Q.associator a 1 b = 1 :=
+  point_unit Q hε a b
 
 variable [FiniteDimensional k H] [CharZero k] [IsAlgClosed k]
 

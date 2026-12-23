@@ -30,6 +30,7 @@ public import CatLib.TensorCategory.Factorization.FiberPartner
 public import CatLib.TensorCategory.Factorization.ExtensionPartner
 public import CatLib.TensorCategory.Module.FiberDual.Hopf
 public import CatLib.TensorCategory.Factorization.HopfEndpoints
+public import CatLib.TensorCategory.Factorization.SchemeFiber
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -430,3 +431,38 @@ open CatLib
 #check CatLib.FiniteFactorization.Diagram.exists_reverse_at
 #check CatLib.FiniteModuleRep.Standard.forward
 #check CatLib.FiniteModuleRep.Standard.reverse
+
+-- Corollary 5.11 for a representative trivial on the two subgroup schemes.
+#check CatLib.QuasiBialgebra.Character.pointValues
+#check CatLib.QuasiBialgebra.Character.point_pentagon
+#check CatLib.QuasiBialgebra.Character.point_unit
+#check CatLib.CoordinateCocycle.quasi
+#check CatLib.CoordinateCocycle.alpha
+#check CatLib.CoordinateCocycle.cancellation
+#check CatLib.CoordinateCocycle.quasiAntipode
+#check CatLib.CoordinateCocycle.bijective
+#check CatLib.FiniteModuleRep.vectorEquiv
+#check CatLib.FiniteModuleRep.projective_of_bijective_eval
+#check CatLib.FiniteModuleRep.productOfGenerators
+#check CatLib.QuasiBialgebra.Hom.restrict_full
+#check CatLib.QuasiBialgebra.Hom.restrict_tensor
+#check CatLib.QuasiBialgebra.pairMap
+#check CatLib.QuasiBialgebra.pair_eval
+#check CatLib.QuasiBialgebra.deligne_of_pair
+#check CatLib.QuasiBialgebra.exact_of_pair
+#check CatLib.QuasiBialgebra.forget_associator
+#check CatLib.QuasiBialgebra.plainMonoidal
+#check CatLib.QuasiBialgebra.standardFiber
+#check CatLib.FiniteFactorization.lineHom
+#check CatLib.FiniteFactorization.lineAlgebra
+#check CatLib.FiniteFactorization.linePresentation
+#check CatLib.FiniteFactorization.Exact.fiber_on_modules
+#check CatLib.FiniteFactorization.FiberAtLine
+#check CatLib.FiniteFactorization.Exact.fiber_at_line
+#check CatLib.CoordinateCocycle.productMap
+#check CatLib.CoordinateCocycle.TrivialOn
+#check CatLib.CoordinateCocycle.inclusion
+#check CatLib.CoordinateCocycle.sheaves
+#check CatLib.CoordinateCocycle.plain
+#check CatLib.CoordinateCocycle.exact
+#check CatLib.CoordinateCocycle.standard_fiber

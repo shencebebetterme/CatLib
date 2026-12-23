@@ -12,7 +12,7 @@ public import CatLib.GroupTheory.AssociatorCocycle
 /-! # The pentagon on the character group of a commutative Hopf algebra
 
 The five maps in the pentagon are the five faces of the bar construction
-after evaluating on characters. In characteristic zero these evaluations
+after evaluating on points over any commutative k-algebra. In characteristic zero these evaluations
 also detect equality for finite-dimensional algebras over a closed field.
 -/
 
@@ -25,20 +25,21 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 600000
 variable {k H : Type*} [Field k] [CommRing H] [HopfAlgebra k H]
 
-local notation "D" => WithConv (H →ₐ[k] k)
+variable {R : Type*} [CommRing R] [Algebra k R]
+local notation "D" => WithConv (H →ₐ[k] R)
 local notation "T₂" => H ⊗[k] H
 local notation "T₃" => H ⊗[k] (H ⊗[k] H)
 local notation "T₄" => H ⊗[k] (H ⊗[k] (H ⊗[k] H))
 local notation "Δ" => Coalgebra.comul (R := k) (A := H)
 local notation "ε" => Coalgebra.counit (R := k) (A := H)
 
-def eval₂ (a b : D) : T₂ →ₐ[k] k :=
+def eval₂ (a b : D) : T₂ →ₐ[k] R :=
   Algebra.TensorProduct.lift a.ofConv b.ofConv fun _ _ => Commute.all _ _
 
-def eval₃ (a b c : D) : T₃ →ₐ[k] k :=
+def eval₃ (a b c : D) : T₃ →ₐ[k] R :=
   Algebra.TensorProduct.lift a.ofConv (eval₂ b c) fun _ _ => Commute.all _ _
 
-def eval₄ (a b c d : D) : T₄ →ₐ[k] k :=
+def eval₄ (a b c d : D) : T₄ →ₐ[k] R :=
   Algebra.TensorProduct.lift a.ofConv (eval₃ b c d) fun _ _ => Commute.all _ _
 
 @[simp] theorem two (a b : D) (x y : H) :
@@ -51,11 +52,7 @@ def eval₄ (a b c d : D) : T₄ →ₐ[k] k :=
     eval₄ a b c d (x ⊗ₜ[k] y) = a x * eval₃ b c d y := rfl
 
 theorem eval_comul (a b : D) (x : H) : eval₂ a b ((Δ) x) = (a * b) x := by
-  rw [FiniteFunctions.mul_apply]
-  generalize (Δ) x = t
-  induction t with
-  | tmul _ _ => rfl
-  | add _ _ h j => simp only [map_add, h, j]
+  exact (AlgHom.convMul_apply a b x).symm
 
 theorem first (a b c d : D) (t : T₃) :
     eval₄ a b c d (deltaFirst (Δ) t) = eval₃ (a*b) c d t := by
@@ -115,7 +112,7 @@ theorem counit (a b : D) (t : T₃) :
     | tmul y z =>
       simp only [LinearMap.lTensor_tmul, LinearMap.comp_apply, LinearMap.rTensor_tmul,
         LinearEquiv.coe_coe, lid_tmul, two, three]
-      rw [map_smul]
+      rw [map_smul, Algebra.smul_def]
       rfl
 
 end CatLib.QuasiBialgebra.Character

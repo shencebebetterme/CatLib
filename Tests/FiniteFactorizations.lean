@@ -30,6 +30,7 @@ import CatLib.TensorCategory.Factorization.FiberPartner
 import CatLib.TensorCategory.Factorization.ExtensionPartner
 import CatLib.TensorCategory.Module.FiberDual.Hopf
 import CatLib.TensorCategory.Factorization.HopfEndpoints
+import CatLib.TensorCategory.Factorization.SchemeFiber
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -430,3 +431,38 @@ open CatLib
 #print axioms CatLib.FiniteFactorization.Diagram.exists_reverse_at
 #print axioms CatLib.FiniteModuleRep.Standard.forward
 #print axioms CatLib.FiniteModuleRep.Standard.reverse
+
+-- Corollary 5.11 for a representative trivial on the two subgroup schemes.
+#print axioms CatLib.QuasiBialgebra.Character.pointValues
+#print axioms CatLib.QuasiBialgebra.Character.point_pentagon
+#print axioms CatLib.QuasiBialgebra.Character.point_unit
+#print axioms CatLib.CoordinateCocycle.quasi
+#print axioms CatLib.CoordinateCocycle.alpha
+#print axioms CatLib.CoordinateCocycle.cancellation
+#print axioms CatLib.CoordinateCocycle.quasiAntipode
+#print axioms CatLib.CoordinateCocycle.bijective
+#print axioms CatLib.FiniteModuleRep.vectorEquiv
+#print axioms CatLib.FiniteModuleRep.projective_of_bijective_eval
+#print axioms CatLib.FiniteModuleRep.productOfGenerators
+#print axioms CatLib.QuasiBialgebra.Hom.restrict_full
+#print axioms CatLib.QuasiBialgebra.Hom.restrict_tensor
+#print axioms CatLib.QuasiBialgebra.pairMap
+#print axioms CatLib.QuasiBialgebra.pair_eval
+#print axioms CatLib.QuasiBialgebra.deligne_of_pair
+#print axioms CatLib.QuasiBialgebra.exact_of_pair
+#print axioms CatLib.QuasiBialgebra.forget_associator
+#print axioms CatLib.QuasiBialgebra.plainMonoidal
+#print axioms CatLib.QuasiBialgebra.standardFiber
+#print axioms CatLib.FiniteFactorization.lineHom
+#print axioms CatLib.FiniteFactorization.lineAlgebra
+#print axioms CatLib.FiniteFactorization.linePresentation
+#print axioms CatLib.FiniteFactorization.Exact.fiber_on_modules
+#print axioms CatLib.FiniteFactorization.FiberAtLine
+#print axioms CatLib.FiniteFactorization.Exact.fiber_at_line
+#print axioms CatLib.CoordinateCocycle.productMap
+#print axioms CatLib.CoordinateCocycle.TrivialOn
+#print axioms CatLib.CoordinateCocycle.inclusion
+#print axioms CatLib.CoordinateCocycle.sheaves
+#print axioms CatLib.CoordinateCocycle.plain
+#print axioms CatLib.CoordinateCocycle.exact
+#print axioms CatLib.CoordinateCocycle.standard_fiber
