@@ -11,6 +11,7 @@ import CatLib.TensorCategory.Center.FreeCoefficients
 import CatLib.FusionCategory.Indicators.FreePeriod
 import CatLib.TensorCategory.Pivotal.Cover.Composition
 import CatLib.HopfAlgebra.Indicators.AdjointRotation
+import CatLib.HopfAlgebra.Indicators.PivotalRegular
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -263,3 +264,34 @@ open CatLib FusionCenter PivotalPair
 #print axioms HopfIndicator.Adjoint.trace_center
 #print axioms HopfIndicator.Adjoint.centerAntipode_pow
 #print axioms HopfIndicator.Adjoint.periodic
+
+-- Theorem 5.7. The regular pivotal object and the integer KMN indicators.
+#print axioms HopfIndicator.integerPower
+#print axioms HopfIndicator.integerPower_nat
+#print axioms HopfIndicator.integerPower_succ
+#print axioms HopfIndicator.integerPower_neg
+#print axioms HopfIndicator.kmn
+#print axioms HopfIndicator.kmn_succ
+#print axioms HopfIndicator.kmn_zero
+#print axioms HopfIndicator.kmn_integral
+#print axioms HopfIndicator.integral_winding
+#print axioms HopfIndicator.kmn_negative
+#print axioms HopfIndicator.IntegralCoefficient.extract_injective
+#print axioms HopfIndicator.IntegralCoefficient.dim_le
+#print axioms HopfIndicator.IntegralCoefficient.cut_lift
+#print axioms HopfIndicator.IntegralCoefficient.equiv
+#print axioms HopfIndicator.IntegralCoefficient.remove
+#print axioms HopfIndicator.close_trace
+#print axioms HopfIndicator.append_close
+#print axioms HopfIndicator.forward
+#print axioms HopfIndicator.back_trace
+#print axioms HopfIndicator.inverse_apply
+#print axioms HopfIndicator.backward
+#print axioms HopfIndicator.Regular.pair
+#print axioms HopfIndicator.Regular.bidual_value
+#print axioms HopfIndicator.Regular.regularCoeff
+#print axioms HopfIndicator.Regular.dualCoeff
+#print axioms HopfIndicator.Regular.positive_degree
+#print axioms HopfIndicator.Regular.negative_degree
+#print axioms HopfIndicator.Regular.zero_degree
+#print axioms HopfIndicator.Regular.indicator_eq

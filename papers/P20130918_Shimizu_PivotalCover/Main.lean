@@ -11,6 +11,7 @@ public import CatLib.TensorCategory.Center.FreeCoefficients
 public import CatLib.FusionCategory.Indicators.FreePeriod
 public import CatLib.TensorCategory.Pivotal.Cover.Composition
 public import CatLib.HopfAlgebra.Indicators.AdjointRotation
+public import CatLib.HopfAlgebra.Indicators.PivotalRegular
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -263,3 +264,34 @@ open CatLib FusionCenter PivotalPair
 #check HopfIndicator.Adjoint.trace_center
 #check HopfIndicator.Adjoint.centerAntipode_pow
 #check HopfIndicator.Adjoint.periodic
+
+-- Theorem 5.7. The regular pivotal object and the integer KMN indicators.
+#check HopfIndicator.integerPower
+#check HopfIndicator.integerPower_nat
+#check HopfIndicator.integerPower_succ
+#check HopfIndicator.integerPower_neg
+#check HopfIndicator.kmn
+#check HopfIndicator.kmn_succ
+#check HopfIndicator.kmn_zero
+#check HopfIndicator.kmn_integral
+#check HopfIndicator.integral_winding
+#check HopfIndicator.kmn_negative
+#check HopfIndicator.IntegralCoefficient.extract_injective
+#check HopfIndicator.IntegralCoefficient.dim_le
+#check HopfIndicator.IntegralCoefficient.cut_lift
+#check HopfIndicator.IntegralCoefficient.equiv
+#check HopfIndicator.IntegralCoefficient.remove
+#check HopfIndicator.close_trace
+#check HopfIndicator.append_close
+#check HopfIndicator.forward
+#check HopfIndicator.back_trace
+#check HopfIndicator.inverse_apply
+#check HopfIndicator.backward
+#check HopfIndicator.Regular.pair
+#check HopfIndicator.Regular.bidual_value
+#check HopfIndicator.Regular.regularCoeff
+#check HopfIndicator.Regular.dualCoeff
+#check HopfIndicator.Regular.positive_degree
+#check HopfIndicator.Regular.negative_degree
+#check HopfIndicator.Regular.zero_degree
+#check HopfIndicator.Regular.indicator_eq
