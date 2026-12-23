@@ -11,6 +11,7 @@ public import CatLib.FusionRing.Grading.CenterKernel
 public import CatLib.FusionCategory.Grading.ModularGenerator
 public import CatLib.Models.Fibonacci.AdjointKernel
 public import CatLib.Models.FiniteVectorSpaces.Brauer
+public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Coinvariants
 
 /-! # On an analogue of a Brauer theorem for fusion categories
 
@@ -96,3 +97,37 @@ open CatLib
 -- Theorem 3.9, failure for a reducible target.
 #check CatLib.no_mono_double_simple
 #check CatLib.FiniteVectorSpaces.brauer_counterexample
+
+-- Equation (5.1), Hopf images and Corollary 5.8.
+#check ClosedSimpleClasses.supportProjector_tensor_right
+#check FiniteModuleRep.leftKernel
+#check FiniteModuleRep.leftKernel.acts
+#check FiniteModuleRep.leftKernel.mem_iff
+#check FiniteModuleRep.leftKernel.unit
+#check FiniteModuleRep.leftKernel.mul_tensor
+#check FiniteModuleRep.leftKernel.of_retract
+#check LeftCoideal.slice
+#check LeftCoideal.slice_ext
+#check LeftCoideal.slice_map
+#check LeftCoideal.leg
+#check LeftCoideal.leg_counit
+#check LeftCoideal.comul_leg
+#check FiniteModuleRep.leftKernel.coideal
+#check FiniteModuleRep.leftKernel.leg_iff
+#check FiniteModuleRep.leftKernel.projector
+#check FiniteModuleRep.leftKernel.projector_apply
+#check FiniteModuleRep.leftKernel.fixed_iff
+#check FiniteModuleRep.leftKernel.counit_projector
+#check FiniteModuleRep.leftKernel.projector_mem
+#check FiniteModuleRep.leftKernel.pow
+#check FiniteModuleRep.leftKernel.acts_of_generated
+#check FiniteModuleRep.leftKernel.generated_iff
+#check FiniteModuleRep.leftKernel.tensorGenerator_iff
+#check HopfImage.generated_eq
+#check HopfImage.quotient_scalar
+#check HopfImage.quotient_zero
+#check HopfImage.quotient_ideal
+#check HopfImage.quotient_augmentation
+#check HopfImage.quotient_leg
+#check HopfImage.leftKernel_iff
+#check HopfImage.leftKernel_le_iff

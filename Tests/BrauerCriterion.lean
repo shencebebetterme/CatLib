@@ -9,6 +9,7 @@ import CatLib.FusionRing.Grading.CenterKernel
 import CatLib.FusionCategory.Grading.ModularGenerator
 import CatLib.Models.Fibonacci.AdjointKernel
 import CatLib.Models.FiniteVectorSpaces.Brauer
+import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Coinvariants
 
 /-! # Burnside–Brauer for a braided fusion category -/
 
@@ -105,3 +106,37 @@ example {X : C} [Simple X] (h : IsTensorGenerator X) :
 -- Theorem 3.9, failure for a reducible target.
 #print axioms CatLib.no_mono_double_simple
 #print axioms CatLib.FiniteVectorSpaces.brauer_counterexample
+
+-- Equation (5.1), Hopf images and Corollary 5.8.
+#print axioms ClosedSimpleClasses.supportProjector_tensor_right
+#print axioms FiniteModuleRep.leftKernel
+#print axioms FiniteModuleRep.leftKernel.acts
+#print axioms FiniteModuleRep.leftKernel.mem_iff
+#print axioms FiniteModuleRep.leftKernel.unit
+#print axioms FiniteModuleRep.leftKernel.mul_tensor
+#print axioms FiniteModuleRep.leftKernel.of_retract
+#print axioms LeftCoideal.slice
+#print axioms LeftCoideal.slice_ext
+#print axioms LeftCoideal.slice_map
+#print axioms LeftCoideal.leg
+#print axioms LeftCoideal.leg_counit
+#print axioms LeftCoideal.comul_leg
+#print axioms FiniteModuleRep.leftKernel.coideal
+#print axioms FiniteModuleRep.leftKernel.leg_iff
+#print axioms FiniteModuleRep.leftKernel.projector
+#print axioms FiniteModuleRep.leftKernel.projector_apply
+#print axioms FiniteModuleRep.leftKernel.fixed_iff
+#print axioms FiniteModuleRep.leftKernel.counit_projector
+#print axioms FiniteModuleRep.leftKernel.projector_mem
+#print axioms FiniteModuleRep.leftKernel.pow
+#print axioms FiniteModuleRep.leftKernel.acts_of_generated
+#print axioms FiniteModuleRep.leftKernel.generated_iff
+#print axioms FiniteModuleRep.leftKernel.tensorGenerator_iff
+#print axioms HopfImage.generated_eq
+#print axioms HopfImage.quotient_scalar
+#print axioms HopfImage.quotient_zero
+#print axioms HopfImage.quotient_ideal
+#print axioms HopfImage.quotient_augmentation
+#print axioms HopfImage.quotient_leg
+#print axioms HopfImage.leftKernel_iff
+#print axioms HopfImage.leftKernel_le_iff
