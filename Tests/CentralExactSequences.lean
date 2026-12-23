@@ -15,6 +15,7 @@ import CatLib.TensorCategory.SchemeAction.Modules.Equivariantization
 import CatLib.TensorCategory.SchemeAction.Modules.Compatibility
 import CatLib.TensorCategory.SchemeAction.Recognition.AllMaps
 import CatLib.TensorCategory.SchemeAction.Recognition.Central
+import CatLib.TensorCategory.SchemeAction.Recognition.CoordinateCoalgebra
 
 /-! # Central Exact Sequences of Tensor Categories, Equivariantization and Applications
 
@@ -228,3 +229,34 @@ open CatLib
 #print axioms SchemeAction.byModules_iff_regular
 #print axioms SchemeAction.byModules_iff_central
 #print axioms SchemeAction.byModules_iff_push
+
+-- Recover the prescribed finite group scheme from the kernel of its equivariantization.
+#print axioms SchemeAction.Recognition.Tests.trivial
+#print axioms SchemeAction.Recognition.Lift.free_eta
+#print axioms SchemeAction.Recognition.Lift.free_mu
+#print axioms SchemeAction.Recognition.Lift.normal
+#print axioms SchemeAction.Recognition.Lift.dominant
+#print axioms SchemeAction.Recognition.Tests.operators
+#print axioms SchemeAction.Recognition.Tests.single_injective
+#print axioms SchemeAction.Recognition.Tests.functions
+#print axioms SchemeAction.Recognition.Tests.functions_apply
+#print axioms SchemeAction.Recognition.Tests.functions_one
+#print axioms SchemeAction.Recognition.Tests.point_mul
+#print axioms SchemeAction.Recognition.Tests.functions_mul
+#print axioms SchemeAction.Recognition.Tests.read
+#print axioms SchemeAction.Recognition.Tests.free_read
+#print axioms SchemeAction.Recognition.Tests.identify
+#print axioms SchemeAction.Recognition.Tests.induced_identify
+#print axioms SchemeAction.Recognition.Tests.identify_one
+#print axioms SchemeAction.Recognition.Tests.identify_mul
+#print axioms SchemeAction.Recognition.Tests.dualPair
+#print axioms SchemeAction.Recognition.Tests.pair_comul
+#print axioms SchemeAction.Recognition.Tests.two
+#print axioms SchemeAction.Recognition.Tests.two_comul
+#print axioms SchemeAction.Recognition.Tests.two_tmul
+#print axioms SchemeAction.Recognition.Tests.eta_functions
+#print axioms SchemeAction.Recognition.Tests.free_comul
+#print axioms SchemeAction.Recognition.Tests.free_tmul
+#print axioms SchemeAction.Recognition.Tests.identify_counit
+#print axioms SchemeAction.Recognition.Tests.identify_comul
+#print axioms SchemeAction.Recognition.Tests.coordinates

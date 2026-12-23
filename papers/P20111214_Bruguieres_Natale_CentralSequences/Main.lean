@@ -15,6 +15,7 @@ public import CatLib.TensorCategory.SchemeAction.Modules.Equivariantization
 public import CatLib.TensorCategory.SchemeAction.Modules.Compatibility
 public import CatLib.TensorCategory.SchemeAction.Recognition.AllMaps
 public import CatLib.TensorCategory.SchemeAction.Recognition.Central
+public import CatLib.TensorCategory.SchemeAction.Recognition.CoordinateCoalgebra
 
 /-! # Central Exact Sequences of Tensor Categories, Equivariantization and Applications
 
@@ -228,3 +229,34 @@ open CatLib
 #check SchemeAction.byModules_iff_regular
 #check SchemeAction.byModules_iff_central
 #check SchemeAction.byModules_iff_push
+
+-- Recover the prescribed finite group scheme from the kernel of its equivariantization.
+#check SchemeAction.Recognition.Tests.trivial
+#check SchemeAction.Recognition.Lift.free_eta
+#check SchemeAction.Recognition.Lift.free_mu
+#check SchemeAction.Recognition.Lift.normal
+#check SchemeAction.Recognition.Lift.dominant
+#check SchemeAction.Recognition.Tests.operators
+#check SchemeAction.Recognition.Tests.single_injective
+#check SchemeAction.Recognition.Tests.functions
+#check SchemeAction.Recognition.Tests.functions_apply
+#check SchemeAction.Recognition.Tests.functions_one
+#check SchemeAction.Recognition.Tests.point_mul
+#check SchemeAction.Recognition.Tests.functions_mul
+#check SchemeAction.Recognition.Tests.read
+#check SchemeAction.Recognition.Tests.free_read
+#check SchemeAction.Recognition.Tests.identify
+#check SchemeAction.Recognition.Tests.induced_identify
+#check SchemeAction.Recognition.Tests.identify_one
+#check SchemeAction.Recognition.Tests.identify_mul
+#check SchemeAction.Recognition.Tests.dualPair
+#check SchemeAction.Recognition.Tests.pair_comul
+#check SchemeAction.Recognition.Tests.two
+#check SchemeAction.Recognition.Tests.two_comul
+#check SchemeAction.Recognition.Tests.two_tmul
+#check SchemeAction.Recognition.Tests.eta_functions
+#check SchemeAction.Recognition.Tests.free_comul
+#check SchemeAction.Recognition.Tests.free_tmul
+#check SchemeAction.Recognition.Tests.identify_counit
+#check SchemeAction.Recognition.Tests.identify_comul
+#check SchemeAction.Recognition.Tests.coordinates

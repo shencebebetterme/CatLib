@@ -37,8 +37,10 @@ variable {G : D ⥤ D} [G.OplaxMonoidal] (d : Tests k H D) (e : (leftActionMonad
   (p : ∀ X Y, e.hom.app (X ⊗ Y) ≫ δ G X Y = d.pair X Y ≫ (e.hom.app X ⊗ₘ e.hom.app Y))
 
 include u p in
-theorem left_right (x : G.obj (𝟙_ D) ⟶ 𝟙_ D) (X : D) : left G x X = right G x X := by
-  obtain ⟨h,w⟩ := d.all (e.hom.app _ ≫ x)
+theorem operators (x : G.obj (𝟙_ D) ⟶ 𝟙_ D) (X : D) (h : H)
+    (w : point (k := k) h ⊵ₗ 𝟙_ D ≫ d.counit = e.hom.app (𝟙_ D) ≫ x) :
+    e.hom.app X ≫ left G x X = point (k := k) h ⊵ₗ X ≫ e.hom.app X ∧
+    e.hom.app X ≫ right G x X = point (k := k) h ⊵ₗ X ≫ e.hom.app X := by
   let t (Y : D) := point (k := k) h ⊵ₗ Y
   have tn {Y Z : D} (f : Y ⟶ Z) : (M).toFunctor.map f ≫ t Z = t Y ≫ (M).toFunctor.map f :=
     action_exchange _ _
@@ -64,6 +66,12 @@ theorem left_right (x : G.obj (𝟙_ D) ⟶ 𝟙_ D) (X : D) : left G x X = righ
     rw [right,Bimonad.Induced.r,assoc,← e.hom.naturality_assoc,reassoc_of% b,
       right_unitality_hom,reassoc_of% tn,e.hom.naturality_assoc,← G.map_comp,
       Iso.inv_hom_id,G.map_id,comp_id]
+  exact ⟨l,r⟩
+
+include u p in
+theorem left_right (x : G.obj (𝟙_ D) ⟶ 𝟙_ D) (X : D) : left G x X = right G x X := by
+  obtain ⟨h,w⟩ := d.all (e.hom.app _ ≫ x)
+  obtain ⟨l,r⟩ := d.operators e u p x X h w
   exact (cancel_epi (e.hom.app X)).mp (l.trans r.symm)
 
 end Tests

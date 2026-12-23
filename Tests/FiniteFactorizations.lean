@@ -25,6 +25,7 @@ import CatLib.TensorCategory.Factorization.ExtensionEquivalence
 import CatLib.TensorCategory.RelativeSequence.ExtensionProperties
 import CatLib.TensorCategory.Module.FiberDual.Equivalence
 import CatLib.TensorCategory.RelativeSequence.Ordinary.CoherentSheaves
+import CatLib.TensorCategory.RelativeSequence.Ordinary.Equivariantization
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -375,3 +376,7 @@ open CatLib
 #print axioms CatLib.TensorExactSequence.sheaves
 #print axioms CatLib.TensorExactSequence.fiberDual
 #print axioms CatLib.TensorExactSequence.sheaf_factorization
+
+-- Corollary 5.2 for the group scheme of the given action.
+#print axioms SchemeAction.Recognition.Tests.coordinates
+#print axioms SchemeAction.factorization

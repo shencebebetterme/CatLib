@@ -49,6 +49,10 @@ For a finite H-module of covectors V, [Points](../../CatLib/TensorCategory/Schem
 * In the other direction, [Recovery](../../CatLib/TensorCategory/SchemeAction/Recognition/Recovery.lean) identifies the action monad with the original monad. [AllParameters](../../CatLib/TensorCategory/SchemeAction/Recognition/AllParameters.lean) verifies coherence and [Sufficiency](../../CatLib/TensorCategory/SchemeAction/Recognition/Sufficiency.lean) constructs the comparison on the original F.
 * [Central](../../CatLib/TensorCategory/SchemeAction/Recognition/Central.lean) combines normality and dominance with the adjoint exactness results of papers 25 and 35. For finite tensor categories the criterion reduces to centrality, or equivalently to normality of the functor from the center to the relative center. The last formulation needs no chosen adjoints.
 
+### Recovery of the given group scheme
+
+Starting with the action and equivariant lift in `ByModules`, [normality and dominance](../../CatLib/TensorCategory/SchemeAction/Recognition/Normal.lean) follow from the free equivariant object. For any exact sequence with this quotient functor, [Tests.coordinates](../../CatLib/TensorCategory/SchemeAction/Recognition/CoordinateCoalgebra.lean) identifies the original coordinate bialgebra with the coend of the kernel. Evaluating the action on the unit gives the linear equivalence. The tensor comparison recovers multiplication. Evaluating the monad multiplication on two cofree modules recovers the coproduct. The argument works over an arbitrary field.
+
 ## Equivariantization by a finite group
 
 [Theorem 3.5, finite group case](../../CatLib/TensorCategory/ExactSequence/Centrality/Equivariant.lean) assumes an algebraically closed field of characteristic zero and a normal dominant tensor functor. Source and target have the same morphism universe. Semisimplicity is unnecessary. The comparison uses linear strong monoidal equivalences from C and D to Eᴳ and E, with a monoidal isomorphism of the two composites. In the forward construction E consists of right modules over R(1).
