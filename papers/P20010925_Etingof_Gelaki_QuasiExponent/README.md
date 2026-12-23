@@ -23,6 +23,15 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   gives divisibility for subalgebras and quotients, scalar invariance and
   triviality at one. [Antipode](../../CatLib/HopfAlgebra/QuasiExponent/Antipode.lean)
   treats grouplikes and the order of the antipode square.
+- **Proposition 2.5(3, 4, 7).** [Duality](../../CatLib/HopfAlgebra/QuasiExponent/Dual.lean)
+  transposes every twisted Sweedler power. [Tensor products](../../CatLib/HopfAlgebra/QuasiExponent/Tensor.lean)
+  use the product rule for finite differences to obtain the least common multiple.
+  [Reversal](../../CatLib/CategoryTheory/Monoidal/Centralizer/PeriodReverse.lean)
+  preserves uniform unipotence bounds on the double braiding. This gives
+  [invariance](../../CatLib/HopfAlgebra/QuasiExponent/Opposite.lean) for opposite
+  multiplication and reversed comultiplication. Applying ordinary duality to the
+  coopposite dual then proves (7). The two dual structures on `WithConv (Module.Dual k H)`
+  are local instances, ordinary in `dual` and coopposite in `dual_cop`.
 - **Proposition 3.2 and Theorem 3.3.** [Monodromy](../../CatLib/HopfAlgebra/QuasiExponent/Monodromy.lean)
   proves tensor invariance as in Remark 3.4. [Uniqueness](../../CatLib/HopfAlgebra/QuasiExponent/Unique.lean)
   and the [center action](../../CatLib/HopfAlgebra/QuasiExponent/Balance.lean)
@@ -42,6 +51,5 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   gives equality of exponents for isocategorical groups.
 
 The direct pointed proof bypasses the deformation and grading arguments
-in 4.1–4.3. The reader leaves out the dual and tensor product formulas
-in 2.5, Corollary 3.6, Proposition 4.13 and the quantum group applications
+in 4.1–4.3. The reader leaves out Corollary 3.6, Proposition 4.13 and the quantum group applications
 of §§4–5.

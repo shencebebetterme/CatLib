@@ -9,6 +9,7 @@ import CatLib.HopfAlgebra.QuasiExponent.Naturality
 import CatLib.HopfAlgebra.QuasiExponent.Pointed
 import CatLib.HopfAlgebra.QuasiExponent.Twist
 import CatLib.Models.FiniteGroupRepresentations.IsocategoricalExponent
+import CatLib.HopfAlgebra.QuasiExponent.Opposite
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -91,3 +92,29 @@ open CatLib
 #print axioms QuasiExponent.pointed_twist
 #print axioms QuasiExponent.group_algebra
 #print axioms Isocategorical.exponent_eq
+
+-- Proposition 2.5(3, 4, 7), including reversal of uniform braiding periods.
+#print axioms BraidingPeriod.reverse_iff
+#print axioms BraidingPeriod.braided_iff
+#print axioms BraidingPeriod.center_reverse_iff
+#print axioms QuasiExponent.transpose_shift
+#print axioms QuasiExponent.transpose_shift_pow
+#print axioms QuasiExponent.power_last
+#print axioms QuasiExponent.transpose_power
+#print axioms QuasiExponent.transpose_difference
+#print axioms QuasiExponent.transpose_zero
+#print axioms QuasiExponent.dual
+#print axioms QuasiExponent.shift_tmul
+#print axioms QuasiExponent.power_tmul
+#print axioms QuasiExponent.difference_later
+#print axioms QuasiExponent.tensor_difference
+#print axioms QuasiExponent.tensor_left
+#print axioms QuasiExponent.tensor_right
+#print axioms QuasiExponent.tensor
+#print axioms QuasiExponent.reverse_period
+#print axioms QuasiExponent.reverse_exponent
+#print axioms QuasiExponent.reverse_invariant
+#print axioms QuasiExponent.congr
+#print axioms QuasiExponent.opposite
+#print axioms QuasiExponent.coopposite
+#print axioms QuasiExponent.dual_cop
