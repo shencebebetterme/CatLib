@@ -53,6 +53,12 @@ For homogeneous q, a [four-square change of variables](../../CatLib/Algebra/Bich
 
 For a perfect pairing, [averaging over translates](../../CatLib/Algebra/Bicharacter/Homogeneous.lean) produces a homogeneous refinement, including in even order. [Lemma 2.2](../../CatLib/Models/TambaraYamagami/Lens/Zeta.lean) checks formula (3) for any refinement, the vanishing test at every power, and the eighth-root alternative. The normalized sum ζ is one at n = 1 and at multiples of 8|A|. `spectrum_zeta` restores the sign and normalization of the lens sequence.
 
+## Higher indicators of the duality object
+
+[Remark 2.2(iii)](https://arxiv.org/pdf/1009.1798v2#page=7) uses the same sign ν = τ√|A|. The [indicator calculation](../../CatLib/Models/TambaraYamagami/Lens/Indicator.lean) starts from any positive spherical pivot. In the inverse-twist convention above, CatLib computes the inverse cyclic rotation on invariant tensors of the dual of the duality simple. The parameter n of `inverseRotationIndicator` means tensor degree n + 1. Only the third family occurs in induction of the duality simple, each label once. The odd indicators vanish, and in degree 2k > 0 the indicator is νᵏ √|Aₖ| ζₖ(χ). Dividing by √|Aₖ| gives zero or an eighth root of unity.
+
+The printed equality in the last vanishing test of (iii) gives a false criterion. At k = 1 the zero element satisfies q(0) = 1 for every refinement, while the second indicator is nonzero. Lean checks this in `printed_failure`. The corrected `indicator_zero_iff` says that the indicator vanishes exactly when some a ∈ Aₖ satisfies **q(a)ᵏ ≠ 1**, for any fixed refinement q.
+
 ## Reconstruction argument
 
 The squared twists of the third family are τ times the sums of the quadratic refinements. Their power sum `spectrum χ τ j` is the entire second numerator term of formula (2) at framing 2j. Translation enumerates the refinements, and character orthogonality gives the squared norm |A|·|Aⱼ| for odd j.

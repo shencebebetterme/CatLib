@@ -11,6 +11,7 @@ public import CatLib.Models.TambaraYamagami.Center.SurgeryData
 public import CatLib.Models.TambaraYamagami.Lens.Theorems
 public import CatLib.Topology.LensSpace.Unknot
 public import CatLib.Models.TambaraYamagami.Lens.Zeta
+public import CatLib.Models.TambaraYamagami.Lens.Indicator
 
 /-! # Turaev and Vainerman, The Tambara-Yamagami categories and 3-manifold invariants -/
 
@@ -203,3 +204,16 @@ open CatLib CatLib.Bicharacter CatLib.TambaraYamagami.Lens
 #check CatLib.TambaraYamagami.Lens.zeta_multiple
 #check CatLib.TambaraYamagami.Lens.zeta_zero_iff
 #check CatLib.TambaraYamagami.Lens.spectrum_zeta
+
+-- Remark 2.2(iii), tensor rotation and the corrected test for zero.
+#check CatLib.TambaraYamagami.Lens.duality_support
+#check CatLib.TambaraYamagami.Lens.inverse_trace
+#check CatLib.TambaraYamagami.Lens.duality_sum
+#check CatLib.TambaraYamagami.Lens.duality_trace
+#check CatLib.TambaraYamagami.Lens.duality_odd
+#check CatLib.TambaraYamagami.Lens.duality_even
+#check CatLib.TambaraYamagami.Lens.sign_sq
+#check CatLib.TambaraYamagami.Lens.indicator_zeta
+#check CatLib.TambaraYamagami.Lens.indicator_eight
+#check CatLib.TambaraYamagami.Lens.indicator_zero_iff
+#check CatLib.TambaraYamagami.Lens.printed_failure
