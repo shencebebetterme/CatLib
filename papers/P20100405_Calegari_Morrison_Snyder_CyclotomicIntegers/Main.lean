@@ -32,6 +32,7 @@ public import CatLib.OperatorAlgebra.Subfactor.CStar
 public import CatLib.OperatorAlgebra.Subfactor.Obstructions
 public import CatLib.OperatorAlgebra.Subfactor.Stabilization
 public import CatLib.OperatorAlgebra.Subfactor.FullProjection
+public import CatLib.OperatorAlgebra.Subfactor.FiniteDepth
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -709,3 +710,18 @@ open CatLib CatLib.CyclotomicMean
 #check CatLib.Subfactor.Embedding.Amplification.level_bound
 #check CatLib.Subfactor.Embedding.Amplification.finite_depth_iff
 #check CatLib.Subfactor.Embedding.Amplification.cyclotomic_of_full
+
+-- Section 3. Finite depth as finiteness of simple isomorphism classes.
+#check CatLib.FiniteDepth.Vertices
+#check CatLib.FiniteDepth.System.vertexEquiv
+#check CatLib.FiniteDepth.common_level
+#check CatLib.FiniteDepth.vertices_iff
+#check CatLib.Subfactor.Embedding.HasFiniteDepth
+#check CatLib.Subfactor.Embedding.Amplification.depth_iff_full
+#check CatLib.Subfactor.Embedding.Amplification.depth_iff_system
+#check CatLib.Subfactor.Embedding.Amplification.summands
+#check CatLib.Subfactor.Embedding.Amplification.vertices
+#check CatLib.Subfactor.Embedding.Amplification.even
+#check CatLib.Subfactor.Embedding.Amplification.index_dimension
+#check CatLib.Subfactor.Embedding.Amplification.cyclotomic_of_finite_depth
+#check CatLib.Subfactor.Embedding.Amplification.graph_index
