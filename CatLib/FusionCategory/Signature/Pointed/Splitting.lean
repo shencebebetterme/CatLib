@@ -96,9 +96,13 @@ theorem Presents.pos (a : Presents x m) : 0 < m := by
   rw [← Nat.cast_injective (R:=ℝ) d]
   exact Fintype.card_pos
 
-theorem Presents.split (a : Presents x (m*n)) (cop : m.Coprime n) :
-    ∃ y z, Presents y m ∧ Presents z n ∧ x = y+z := by
-  obtain ⟨X,rfl,p,d⟩ := a
+/-- Keep the two braided embeddings, so that invariants of objects in
+either Hall factor can be compared with those in the original category. -/
+theorem split_product {X : Model ℂ} (p : IsPointedTensorCategory (C := X.C))
+    (d : fusionGlobalFPDim (C := X.C) ℂ = ((m*n : ℕ) : ℝ)) (cop : m.Coprime n) :
+    ∃ Y Z : Model ℂ, Nonempty (Product Y Z X) ∧
+      IsPointedTensorCategory (C := Y.C) ∧ IsPointedTensorCategory (C := Z.C) ∧
+      fusionGlobalFPDim (C := Y.C) ℂ = m ∧ fusionGlobalFPDim (C := Z.C) ℂ = n := by
   let := SimpleClass.fintype ℂ X.C
   have nil := nilpotent_of_pointed ℂ p
   have tot : (⊤ : ClosedSimpleClasses ℂ X.C).natOrder = m*n :=
@@ -127,9 +131,15 @@ theorem Presents.split (a : Presents x (m*n)) (cop : m.Coprime n) :
       rw [← eq]
       exact ⟨fun ⟨V,⟨e⟩⟩ => S.centralizer.property.prop_of_iso e V.property,
         fun h => ⟨⟨W,h⟩,⟨Iso.refl _⟩⟩⟩ }
-  refine ⟨_,_,⟨Y,rfl,SuperCenter.pointed_subcategory p S,?_⟩,
-    ⟨Z,rfl,SuperCenter.pointed_subcategory p S.centralizer,?_⟩,prod.add.symm⟩
+  refine ⟨Y,Z,⟨prod⟩,SuperCenter.pointed_subcategory p S,
+    SuperCenter.pointed_subcategory p S.centralizer,?_,?_⟩
   · exact (natOrder_cast nil S).symm.trans (congrArg Nat.cast s)
   · exact (natOrder_cast nil S.centralizer).symm.trans (congrArg Nat.cast t)
+
+theorem Presents.split (a : Presents x (m*n)) (cop : m.Coprime n) :
+    ∃ y z, Presents y m ∧ Presents z n ∧ x = y+z := by
+  obtain ⟨X,rfl,p,d⟩ := a
+  obtain ⟨Y,Z,⟨prod⟩,q,r,e,f⟩ := split_product (X:=X) p d cop
+  exact ⟨_,_,⟨Y,rfl,q,e⟩,⟨Z,rfl,r,f⟩,prod.add.symm⟩
 
 end CatLib.Signature.Pointed

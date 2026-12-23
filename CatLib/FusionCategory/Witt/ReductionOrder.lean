@@ -60,4 +60,22 @@ theorem Reduces.square_prime_power (r : Reduces X Y) (i : IsIntegralFusion (C :=
   apply mul_right_cancel₀ (pow_ne_zero 2 (pow_ne_zero l hp.ne_zero))
   rw [← a,← pow_mul,← pow_add,← add_mul,Nat.sub_add_cancel hl]
 
+/-- An integral nondegenerate category of squarefree dimension admits no
+proper connected étale condensation. -/
+theorem anisotropic_of_squarefree (i : IsIntegralFusion (C := X.C) k)
+    {n : ℕ} (hn : Squarefree n) (d : fusionGlobalFPDim (C := X.C) k = n) :
+    IsCompletelyAnisotropic k X.C := by
+  rw [anisotropic_iff_terminal]
+  intro Y s
+  have r : Reduces X Y := .tail .refl s
+  obtain ⟨m,h⟩ := r.dimension_factor i
+  obtain ⟨l,_,e⟩ := (r.integral i).globalFPDim_nat
+  rw [d,e] at h
+  have a : n = l*m^2 := by exact_mod_cast h
+  have one : m = 1 := Nat.isUnit_iff.mp (hn m (by rw [a,sq]; exact dvd_mul_left ..))
+  rw [one,Nat.cast_one,one_pow,mul_one] at h
+  have lt := s.height_lt
+  rw [Model.height,Model.height,d,e,h] at lt
+  exact lt_irrefl _ lt
+
 end CatLib.Witt
