@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Pointed.Indicators.StabilizerOrbits
 public import CatLib.FusionCategory.Pointed.Indicators.Parity
+public import CatLib.FusionCategory.Pointed.Indicators.Adaptation
 
 /-! # Schauenburg, A Higher Frobenius-Schur Indicator Formula for Group-Theoretical Fusion Categories -/
 
@@ -94,3 +95,14 @@ open CatLib CatLib.GroupIndicator
 #check Parity.character
 #check Parity.value
 #check Parity.parity
+
+-- Proposition 2.5 and Theorem 5.1 starting with the original subgroup data.
+#check IsSubgroupAlgebraCochain.adaptation
+#check IsSubgroupAlgebraCochain.adapted_gauge
+#check GradedVec.SubgroupAlgebra.gauge_algebra
+#check Bimodule.lift_actions
+#check Bimodule.map_equivalence_of_surjective
+#check Bimodule.lift_equivalence
+#check GroupIndicator.gauge_equivalence
+#check GroupIndicator.adaptation_equivalence
+#check GroupIndicator.exists_gauged
