@@ -6,6 +6,7 @@ Created: 2026-12-18 16:02:27 +08:00
 module
 
 public import CatLib.FusionCategory.Characters.Semisimplicity
+public import CatLib.FusionCategory.Characters.Conjugacy.Maschke
 
 /-! # The monoidal center and the character algebra
 
@@ -66,3 +67,19 @@ open CatLib FusionCenter
 #check semisimple_of_separates
 #check character_dimension_iff
 #check classFunctionMap_bijective_iff
+
+-- Theorems 6.5 and 6.6 in arbitrary characteristic.
+#check IsFiniteSemisimple.end_jacobson
+#check IsFiniteSemisimple.end_semisimple
+#check IsFiniteSemisimple.simple_retraction
+#check IsFiniteSemisimple.commutative_iff
+#check CatLib.FusionCenter.CharacterTable.basis_mul
+#check CatLib.FusionCenter.CharacterTable.regular
+#check CatLib.FusionCenter.CharacterTable.basis_mul_regular
+#check CatLib.FusionCenter.CharacterTable.regular_ne_zero
+#check CatLib.FusionCenter.CharacterTable.regular_square
+#check CatLib.FusionCenter.CharacterTable.nonzero
+#check CatLib.FusionCenter.CharacterTable.equivalence
+#check CatLib.FusionCenter.CharacterTable.equivalence_basis
+#check CatLib.FusionCenter.CharacterTable.semisimple
+#check CatLib.FusionCenter.CharacterTable.multiplicity_free

@@ -17,4 +17,12 @@ For Theorem 5.9, k is algebraically closed, with objects in the next universe an
 
 The proof uses [double adjunction](../../CatLib/TensorCategory/Distinguished/DoubleAdjoint.lean) to obtain a [cointegral](../../CatLib/FusionCategory/Characters/Cointegral.lean) with perfect multiplication pairing. If characters span, any generalized element acting by zero on every simple [pairs to zero](../../CatLib/FusionCategory/Characters/Separation.lean) with the entire algebra. Thus the actions separate elements. In coordinates on projective covers this forces the cover of the unit to be an isomorphism. The reverse direction counts dimensions using the twisted Fourier transform (5.16).
 
-The remaining integral and trace formulas, the Hopf algebra examples and the conjugacy class results in Section 6 are outside this reader.
+## Fusion categories in arbitrary characteristic
+
+[CharacterTable.equivalence](../../CatLib/FusionCategory/Characters/Conjugacy/Maschke.lean) realizes (6.7) for any right adjoint of the center forgetful functor. Theorem 6.5 identifies four conditions for a pivotal fusion category over an algebraically closed field. The Grothendieck algebra over k is semisimple exactly when the intrinsic dimension is nonzero in k, the center is semisimple, or the induced unit is a semisimple object.
+
+* In the [regular eigenvector](../../CatLib/FusionCategory/Characters/Conjugacy/Regular.lean) the coefficient of each simple is its pivotal dimension. The eigenvalue of left multiplication uses the dual dimension. If the intrinsic dimension vanishes this nonzero element belongs to the Jacobson radical.
+* [Maschke’s argument](../../CatLib/FusionCategory/Center/Maschke.lean) gives semisimplicity of the center from nonvanishing. Conversely, for any finite sum of simples the [endomorphism ring](../../CatLib/CategoryTheory/Semisimple/EndRing.lean) is semisimple.
+* Theorem 6.6 follows by [testing commutativity](../../CatLib/CategoryTheory/Semisimple/CommutativeEnd.lean) on the simple summands of the induced unit. In positive characteristic the ring being tested is the Grothendieck algebra after extending scalars to k.
+
+The remaining integral and trace formulas, the Hopf algebra examples and the character table in §6.3 are outside this reader.
