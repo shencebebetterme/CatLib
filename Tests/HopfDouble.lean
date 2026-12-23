@@ -9,6 +9,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Double
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Words
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.OplaxCenter
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CenterProduct
+import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Antipodes
 
 /-! # The double of a Hopf monad
 
@@ -217,3 +218,40 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #print axioms CatLib.HopfDouble.Centralizer.comparisonMonoidal
 #print axioms CatLib.HopfDouble.Centralizer.strict_unit
 #print axioms CatLib.HopfDouble.Centralizer.strict_tensor
+
+-- Proposition 5.9 and Theorem 5.6(d). The names R and L refer to the dual in Mathlib.
+#print axioms CatLib.HopfDouble.Centralizer.Along
+#print axioms CatLib.HopfDouble.Centralizer.Across
+#print axioms CatLib.HopfDouble.Centralizer.turn_right
+#print axioms CatLib.HopfDouble.Centralizer.turn_left
+#print axioms CatLib.HopfDouble.Centralizer.Along.isIso
+#print axioms CatLib.HopfDouble.Centralizer.left_right
+#print axioms CatLib.HopfDouble.Centralizer.right_left
+#print axioms CatLib.HopfDouble.Centralizer.tensorPairing_leftMate
+#print axioms CatLib.HopfDouble.Centralizer.turnR
+#print axioms CatLib.HopfDouble.Centralizer.turnL
+#print axioms CatLib.HopfDouble.Centralizer.turnR_post
+#print axioms CatLib.HopfDouble.Centralizer.turnR_pre
+#print axioms CatLib.HopfDouble.Centralizer.turnL_post
+#print axioms CatLib.HopfDouble.Centralizer.turnL_pre
+#print axioms CatLib.HopfDouble.Centralizer.turnR_input
+#print axioms CatLib.HopfDouble.Centralizer.turnL_input
+#print axioms CatLib.HopfDouble.Centralizer.restrict_tensor
+#print axioms CatLib.HopfDouble.Centralizer.restrict_unit
+#print axioms CatLib.HopfDouble.Centralizer.along
+#print axioms CatLib.HopfDouble.Centralizer.restrict_stack
+#print axioms CatLib.HopfDouble.Centralizer.pre_free
+#print axioms CatLib.HopfDouble.Centralizer.pass_comm
+#print axioms CatLib.HopfDouble.Centralizer.across_compatible
+#print axioms CatLib.HopfDouble.Centralizer.dualR
+#print axioms CatLib.HopfDouble.Centralizer.dualR_free
+#print axioms CatLib.HopfDouble.Centralizer.acrossR
+#print axioms CatLib.HopfDouble.Centralizer.dualL
+#print axioms CatLib.HopfDouble.Centralizer.dualL_free
+#print axioms CatLib.HopfDouble.Centralizer.acrossL
+#print axioms CatLib.HopfDouble.Centralizer.compatibleR
+#print axioms CatLib.HopfDouble.Centralizer.compatibleL
+#print axioms CatLib.HopfDouble.Centralizer.antipodeR
+#print axioms CatLib.HopfDouble.Centralizer.antipodeL
+#print axioms CatLib.HopfDouble.Centralizer.antipodeR_spec
+#print axioms CatLib.HopfDouble.Centralizer.antipodeL_spec

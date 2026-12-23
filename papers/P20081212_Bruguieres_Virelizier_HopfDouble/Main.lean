@@ -9,6 +9,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Double
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Words
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.OplaxCenter
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CenterProduct
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Antipodes
 
 /-! # The double of a Hopf monad
 
@@ -217,3 +218,40 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #check CatLib.HopfDouble.Centralizer.comparisonMonoidal
 #check CatLib.HopfDouble.Centralizer.strict_unit
 #check CatLib.HopfDouble.Centralizer.strict_tensor
+
+-- Proposition 5.9 and Theorem 5.6(d). The names R and L refer to the dual in Mathlib.
+#check CatLib.HopfDouble.Centralizer.Along
+#check CatLib.HopfDouble.Centralizer.Across
+#check CatLib.HopfDouble.Centralizer.turn_right
+#check CatLib.HopfDouble.Centralizer.turn_left
+#check CatLib.HopfDouble.Centralizer.Along.isIso
+#check CatLib.HopfDouble.Centralizer.left_right
+#check CatLib.HopfDouble.Centralizer.right_left
+#check CatLib.HopfDouble.Centralizer.tensorPairing_leftMate
+#check CatLib.HopfDouble.Centralizer.turnR
+#check CatLib.HopfDouble.Centralizer.turnL
+#check CatLib.HopfDouble.Centralizer.turnR_post
+#check CatLib.HopfDouble.Centralizer.turnR_pre
+#check CatLib.HopfDouble.Centralizer.turnL_post
+#check CatLib.HopfDouble.Centralizer.turnL_pre
+#check CatLib.HopfDouble.Centralizer.turnR_input
+#check CatLib.HopfDouble.Centralizer.turnL_input
+#check CatLib.HopfDouble.Centralizer.restrict_tensor
+#check CatLib.HopfDouble.Centralizer.restrict_unit
+#check CatLib.HopfDouble.Centralizer.along
+#check CatLib.HopfDouble.Centralizer.restrict_stack
+#check CatLib.HopfDouble.Centralizer.pre_free
+#check CatLib.HopfDouble.Centralizer.pass_comm
+#check CatLib.HopfDouble.Centralizer.across_compatible
+#check CatLib.HopfDouble.Centralizer.dualR
+#check CatLib.HopfDouble.Centralizer.dualR_free
+#check CatLib.HopfDouble.Centralizer.acrossR
+#check CatLib.HopfDouble.Centralizer.dualL
+#check CatLib.HopfDouble.Centralizer.dualL_free
+#check CatLib.HopfDouble.Centralizer.acrossL
+#check CatLib.HopfDouble.Centralizer.compatibleR
+#check CatLib.HopfDouble.Centralizer.compatibleL
+#check CatLib.HopfDouble.Centralizer.antipodeR
+#check CatLib.HopfDouble.Centralizer.antipodeL
+#check CatLib.HopfDouble.Centralizer.antipodeR_spec
+#check CatLib.HopfDouble.Centralizer.antipodeL_spec
