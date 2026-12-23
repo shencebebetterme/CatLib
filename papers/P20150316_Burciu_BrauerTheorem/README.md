@@ -51,6 +51,10 @@ For a finite-dimensional bialgebra, [leftKernel](../../CatLib/HopfAlgebra/Finite
 
 [The Hopf image](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/Quotient.lean) is the quotient by H L⁺. The whole kernel ideal is H(1−e). The [coinvariant test](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/Coinvariants.lean) recovers L from the coproduct and the quotient map, giving Proposition 5.2(2) for left kernels. These Hopf image statements use H and the field in the same universe.
 
+### The left kernel and the character kernel
+
+[The character test](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/CharacterTest.lean) proves (5.6) for any nonzero left coideal V on which every character χ restricts to μ(χ) times the counit. This includes (5.10) of Remark 5.9 without commutativity. The character equality for X propagates to the entire generated category, in particular to the regular representation of the Hopf quotient E. The [regular trace criterion](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/IntegralTest.lean) forces the image of V in E into the scalar line. Applying this to every left slice of the coproduct recovers the left kernel condition.
+
 ### The index and the left center
 
 Let X be a nonzero module over a semisimple Hopf algebra H over an algebraically closed field of characteristic zero. Assume the character ring is commutative. Write L for its left kernel, LZ for the left kernel of X ⊗ X* and E for H//L.

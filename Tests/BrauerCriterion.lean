@@ -11,6 +11,7 @@ import CatLib.Models.Fibonacci.AdjointKernel
 import CatLib.Models.FiniteVectorSpaces.Brauer
 import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Coinvariants
 import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CenterIndex
+import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CharacterTest
 
 /-! # Burnside–Brauer for a braided fusion category -/
 
@@ -172,3 +173,17 @@ example {X : C} [Simple X] (h : IsTensorGenerator X) :
 #print axioms HopfImage.Functions.flip
 #print axioms HopfImage.Functions.swap
 #print axioms HopfImage.Functions.counterexample
+
+-- Burciu (5.6) and (5.10) on any left coideal with a character label.
+#print axioms LeftCoideal.Stable
+#print axioms LeftCoideal.Stable.exists_normalized
+#print axioms LeftCoideal.eval_leg
+#print axioms LeftCoideal.regular_leg
+#print axioms LeftCoideal.scalar_of_regular
+#print axioms LeftCoideal.Stable.map
+#print axioms HopfImage.kernel_propagates
+#print axioms HopfImage.quotientRegular_mem
+#print axioms HopfImage.quotientRegular_trace
+#print axioms HopfImage.quotient_involutive
+#print axioms HopfImage.Labels
+#print axioms HopfImage.kernel_iff

@@ -13,6 +13,7 @@ public import CatLib.Models.Fibonacci.AdjointKernel
 public import CatLib.Models.FiniteVectorSpaces.Brauer
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Coinvariants
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CenterIndex
+public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CharacterTest
 
 /-! # On an analogue of a Brauer theorem for fusion categories
 
@@ -163,3 +164,17 @@ open CatLib
 #check HopfImage.Functions.flip
 #check HopfImage.Functions.swap
 #check HopfImage.Functions.counterexample
+
+-- Burciu (5.6) and (5.10) on any left coideal with a character label.
+#check LeftCoideal.Stable
+#check LeftCoideal.Stable.exists_normalized
+#check LeftCoideal.eval_leg
+#check LeftCoideal.regular_leg
+#check LeftCoideal.scalar_of_regular
+#check LeftCoideal.Stable.map
+#check HopfImage.kernel_propagates
+#check HopfImage.quotientRegular_mem
+#check HopfImage.quotientRegular_trace
+#check HopfImage.quotient_involutive
+#check HopfImage.Labels
+#check HopfImage.kernel_iff
