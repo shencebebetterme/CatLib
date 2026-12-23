@@ -30,6 +30,7 @@ import CatLib.OperatorAlgebra.Subfactor.Scaling
 import CatLib.OperatorAlgebra.Subfactor.Index
 import CatLib.OperatorAlgebra.Subfactor.CStar
 import CatLib.OperatorAlgebra.Subfactor.Obstructions
+import CatLib.OperatorAlgebra.Subfactor.Stabilization
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -673,3 +674,18 @@ open CatLib CatLib.CyclotomicMean
 #print axioms CatLib.Subfactor.Embedding.Amplification.principal_index
 #print axioms CatLib.Subfactor.Embedding.Amplification.principal_tail
 #print axioms CatLib.Subfactor.Embedding.Amplification.small_index
+
+-- Detect finite depth by a full projection above one finite semisimple level.
+#print axioms CatLib.SchurIdempotents.exists_of_semisimple
+#print axioms CatLib.FiniteDepth.full_iff
+#print axioms CatLib.FiniteDepth.covers_all
+#print axioms CatLib.FiniteDepth.System.eventually_full
+#print axioms CatLib.FiniteDepth.Level.exists_of_semisimple
+#print axioms CatLib.FiniteDepth.Level.system
+#print axioms CatLib.FiniteDepth.System.end_power
+#print axioms CatLib.FiniteDepth.system_iff
+#print axioms CatLib.Subfactor.Embedding.unitRetract
+#print axioms CatLib.Subfactor.Embedding.unitRetract_projection
+#print axioms CatLib.Subfactor.Embedding.Stabilizes
+#print axioms CatLib.Subfactor.Embedding.stabilizes_iff
+#print axioms CatLib.Subfactor.Embedding.Amplification.cyclotomic_of_stabilizes
