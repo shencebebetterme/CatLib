@@ -38,6 +38,7 @@ public import CatLib.TensorCategory.RelativeSequence.ExtensionAlgebra
 public import CatLib.TensorCategory.Factorization.ConvolutionFiber
 public import CatLib.TensorCategory.Factorization.SubgroupExtension
 public import CatLib.HopfAlgebra.QuasiRep.DualDouble
+public import CatLib.TensorCategory.Factorization.SchemeKernels
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -651,3 +652,20 @@ open CatLib
 #check CatLib.QuasiBialgebra.dualProduct
 #check CatLib.QuasiBialgebra.dualProduct_apply
 #check CatLib.QuasiBialgebra.dualProduct_iff
+
+-- Example 6.2 with fixed representation and sheaf kernels.
+#check CatLib.RelativeSequence.DualModel.factors_of_model
+#check CatLib.RelativeSequence.DualModel.fixed_kernel
+#check CatLib.FiniteModuleRep.Standard.fiberMorita
+#check CatLib.FiniteModuleRep.Standard.convolutionMorita
+#check CatLib.FiniteModuleRep.Standard.MixedFactors
+#check CatLib.FiniteModuleRep.Standard.mixed_factors
+#check CatLib.CoordinateCocycle.Trivialization.sheaf_kernel
+#check CatLib.CoordinateCocycle.ordinary
+#check CatLib.CoordinateCocycle.changeTensor
+#check CatLib.CoordinateCocycle.neutral
+#check CatLib.CoordinateCocycle.subgroupCocycle
+#check CatLib.CoordinateCocycle.Trivialization.ordinaryAlgebra
+#check CatLib.CoordinateCocycle.Trivialization.ordinary_simple
+#check CatLib.CoordinateCocycle.Trivialization.representation_kernel
+#check CatLib.CoordinateCocycle.subgroup_representation
