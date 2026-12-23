@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.Indicators.FreePeriod
 public import CatLib.TensorCategory.Pivotal.Cover.Composition
 public import CatLib.HopfAlgebra.Indicators.AdjointRotation
 public import CatLib.HopfAlgebra.Indicators.PivotalRegular
+public import CatLib.HopfAlgebra.Indicators.RegularDual
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -295,3 +296,14 @@ open CatLib FusionCenter PivotalPair
 #check HopfIndicator.Regular.negative_degree
 #check HopfIndicator.Regular.zero_degree
 #check HopfIndicator.Regular.indicator_eq
+
+-- Equations (5.8), (5.10) and (5.11), and Remark 5.8.
+#check HopfIndicator.Regular.square_integral
+#check HopfIndicator.Regular.minus_one_ne_zero
+#check HopfIndicator.Regular.psi_apply
+#check HopfIndicator.Regular.psi_bijective
+#check HopfIndicator.Regular.psi_action
+#check HopfIndicator.Regular.psi_pivotal
+#check HopfIndicator.Regular.dualIso
+#check HopfIndicator.Regular.first
+#check HopfIndicator.Regular.self_dual_iff
