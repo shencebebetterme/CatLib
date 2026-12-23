@@ -7,6 +7,7 @@ import CatLib.FusionCategory.Grading.TensorOrder
 import CatLib.FusionCategory.Grading.NilpotentOrder
 import CatLib.FusionCategory.Deligne.Generators
 import CatLib.FusionCategory.Grading.InvertibleGenerators
+import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.FaithfulCenter
 
 /-! # Client checks for simple generators and tensor order -/
 
@@ -72,3 +73,11 @@ example [BraidedCategory C] (nil : IsNilpotentFusion C) (i : SimpleClass C)
 #print axioms universal_invertibles
 #print axioms IsTensorGenerator.invertibles_cyclic
 #print axioms exists_simple_generator_iff_invertibles_cyclic
+
+-- Example 4.2. Faithfulness is tensor generation.
+#print axioms FiniteFunctions.characterMap_injective
+#print axioms FiniteFunctions.fourierOfPairing
+#print axioms FiniteFunctions.fourierOfPairing_apply
+#print axioms FiniteFunctions.cyclicFourier
+#print axioms HopfImage.quotient_bijective_of_generator
+#print axioms HopfImage.cyclic_hopf_center

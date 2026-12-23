@@ -9,6 +9,7 @@ In a braided nilpotent fusion category, a simple object generates the category e
 | Theorem 2.1 | [Commutator and generation lemmas](../../CatLib/FusionRing/Grading/Generators.lean) prove the result by induction on the upper central series. [`IsTensorSubcategory.eq_top_of_meets_degrees`](../../CatLib/FusionCategory/Grading/FaithfulSimple.lean) uses a simple representative in each component. Semisimplicity makes this equivalent to a nonzero intersection. |
 | Definition 3.1 | [`simpleTensorOrder_spec`](../../CatLib/FusionCategory/Grading/TensorOrder.lean) uses the least **positive** return of the tensor unit. The preprint says nonnegative, but the zeroth power is always the unit. Positivity agrees with the examples immediately following the definition. |
 | Theorem 4.1 | `FusionGrading.degree_order_dvd` works for any grading. `TensorGenerates.closure_degrees` applies to any set of simple classes. For one faithful simple, `zpowers_degree`, `universalCard_dvd` and `card_of_selfDual` give generation, divisibility and the self-dual case. |
+| Example 4.2 | [FaithfulCenter](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/FaithfulCenter.lean) gives the largest central Hopf subalgebra of a finite-dimensional semisimple Hopf algebra with a faithful irreducible representation. A [Fourier equivalence](../../CatLib/HopfAlgebra/Functions/Fourier.lean) presents it as functions on the cyclic group of order m, where m divides the tensor order. The proof tests all central bialgebra maps into H. |
 | Corollary 4.3 | [NilpotentOrder](../../CatLib/FusionCategory/Grading/NilpotentOrder.lean) proves that even a nonminimal return coprime to the dimension forces the unit. A simple of order pᵃ with a positive forces divisibility by p. The parity consequence requires a **nonunit** self-dual simple. The unit in Vec is self-dual and the category has dimension one. |
 | Corollary 4.4(i) | `universalExponent_dvd` bounds the exponent by every common multiple of simple orders. |
 | Corollary 4.4(ii) | `IsNilpotentFusion.primePower_of_tensorOrders` proves the prime-power dimension formula. The exponent is positive exactly for a nontrivial category. Allowing zero for Vec corrects the printed lower bound. The proof works in any characteristic by descending along neutral components. |
@@ -50,7 +51,7 @@ The [parity criterion](../../CatLib/FusionCategory/Grading/TambaraYamagamiParity
 
 ## Remaining coverage
 
-The reader covers the main results above. It omits secondary statements including the Hopf algebra applications.
+The reader covers the main results above. It omits secondary statements including the right coideal arguments in §3.
 
 ## Check
 

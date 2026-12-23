@@ -15,6 +15,7 @@ public import CatLib.FusionCategory.Dimension.IntegralSimpleRibbon
 public import CatLib.FusionCategory.Grading.NilpotentOrder
 public import CatLib.FusionCategory.Deligne.Generators
 public import CatLib.FusionCategory.Grading.InvertibleGenerators
+public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.FaithfulCenter
 
 /-! # Faithful simple objects, orders and gradings of fusion categories
 
@@ -181,3 +182,11 @@ open HasGeneralizedTambaraYamagamiRules
 #check universal_invertibles
 #check IsTensorGenerator.invertibles_cyclic
 #check exists_simple_generator_iff_invertibles_cyclic
+
+-- Example 4.2. Faithfulness is tensor generation.
+#check FiniteFunctions.characterMap_injective
+#check FiniteFunctions.fourierOfPairing
+#check FiniteFunctions.fourierOfPairing_apply
+#check FiniteFunctions.cyclicFourier
+#check HopfImage.quotient_bijective_of_generator
+#check HopfImage.cyclic_hopf_center
