@@ -13,6 +13,7 @@ import CatLib.FusionCategory.Characters.Conjugacy.Antipode
 import CatLib.FusionCategory.Characters.Fourier.Trace
 import CatLib.FusionCategory.Characters.Fourier.Unimodular
 import CatLib.FusionCategory.Characters.Fourier.Duality
+import CatLib.TensorCategory.CoendFactors
 
 /-! # The monoidal center and the character algebra
 
@@ -235,3 +236,15 @@ open CatLib FusionCenter
 #print axioms CatLib.FusionCenter.Integrals.fourier_inverse
 #print axioms CatLib.FusionCenter.CharacterTable.antipode_eq
 #print axioms CatLib.FusionCenter.CharacterTable.fourier_eq
+
+-- Theorem 4.11. Composition factors of the coend of any left exact linear functor.
+#print axioms DeligneTensorProduct.exists_homKernel
+#print axioms DeligneTensorProduct.HomKernel.entriesColimit
+#print axioms SimpleProjectiveCovers.class_apply
+#print axioms DeligneTensorProduct.HomKernel.class_apply
+#print axioms DeligneTensorProduct.HomKernel.class_sum
+#print axioms CoendFactors.pairing
+#print axioms CoendFactors.diagram
+#print axioms CoendFactors.represented
+#print axioms CoendFactors.exists_coend
+#print axioms CoendFactors.factors

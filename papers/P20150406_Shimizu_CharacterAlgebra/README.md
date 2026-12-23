@@ -11,6 +11,14 @@ Write U for the forgetful functor from the Drinfeld center and I for any right a
 * Theorem 4.1 gives [linear independence](../../CatLib/FusionCategory/Characters/Independence.lean) over a splitting field in arbitrary characteristic. A projective parameter can act by prescribed maps on all simple representatives at once. Choosing one nonzero component isolates its character without dividing by any pivotal dimension.
 * Corollaries 4.2 and 4.3 give an injective algebra homomorphism from the exact Grothendieck ring after extension of scalars to k. The corresponding linear map into Hom(A, 1) sends the simple basis to the irreducible characters.
 
+## Composition factors of a coend
+
+[Theorem 4.11](../../CatLib/TensorCategory/CoendFactors.lean) proves (4.10) for every left exact k-linear endofunctor F. Here k is algebraically closed of arbitrary characteristic. The proof also works with a nonsimple tensor unit.
+
+* The [representing kernel](../../CatLib/CategoryTheory/Abelian/DeligneKernelExistence.lean) identifies maps from X ⊠ Y with maps from Y to F(Xᘁ). This construction works over any field.
+* [Reindexing](../../CatLib/CategoryTheory/Abelian/DeligneKernelReindex.lean) gives the universal cowedge on (ᘁX) ⊠ F(X). The quasi-inverse of right duality supplies the left dual here.
+* [Evaluation at projective covers](../../CatLib/CategoryTheory/Abelian/DeligneKernelFactors.lean) gives the coefficient of Vᵢ ⊠ Vⱼ as the multiplicity of Vⱼ in F(Pᵢᘁ). The notation Xᘁ denotes the right dual in CatLib and corresponds to X* in the paper.
+
 ## Semisimplicity
 
 For Theorem 5.9, k is algebraically closed, with objects in the next universe and Hom spaces in the universe of k. In a unimodular pivotal finite tensor category, [equality of dimensions and bijectivity](../../CatLib/FusionCategory/Characters/Semisimplicity.lean) are each equivalent to semisimplicity.
