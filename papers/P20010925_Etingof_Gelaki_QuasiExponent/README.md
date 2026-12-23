@@ -163,6 +163,20 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   gives the type A estimate in dimension n and the types B, C and D
   estimates for self-dual modules of dimension 2n + 1 or 2n.
 
+- **Descent for Theorems 5.3 and 5.7.** For a nontrivial paired quotient,
+  [lowest_descent](../../CatLib/HopfAlgebra/Quantum/LowestDescent.lean)
+  takes a representation of the ordinary quantized enveloping algebra
+  with a cyclic lowest weight vector and a separating lowest coordinate.
+  The [weight extends to the torus](../../CatLib/HopfAlgebra/Quantum/ToralCharacter.lean)
+  when its values have order dividing the root order. The
+  [torus projection](../../CatLib/HopfAlgebra/Quantum/HarishChandra.lean)
+  realizes the corresponding matrix coefficient by
+  [uniqueness on words](../../CatLib/HopfAlgebra/Quantum/LowestCoefficient.lean).
+  [Cyclic descent](../../CatLib/RepresentationTheory/CyclicDescent.lean)
+  then gives a representation of the finite quotient.
+  [lowest_bounds](../../CatLib/HopfAlgebra/Quantum/LowestBounds.lean)
+  also transports the invariant form through this descent.
+
 The reader does not yet derive the perfect skew pairing from the defining
 relations, pass from the paper's Lie algebra representation to the quantum
 module, or construct the defining modules and forms in the classical families.

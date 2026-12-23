@@ -21,6 +21,7 @@ import CatLib.HopfAlgebra.Quantum.PairedSimplicity
 import CatLib.HopfAlgebra.Quantum.TwistedElementary
 import CatLib.HopfAlgebra.Quantum.TwistedRank
 import CatLib.HopfAlgebra.Quantum.PairedQuotient
+import CatLib.HopfAlgebra.Quantum.LowestBounds
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -416,3 +417,17 @@ open CatLib
 #print axioms QuantumGroup.Borel.Canonical.simple
 #print axioms QuantumGroup.Borel.Canonical.elementary
 #print axioms QuantumGroup.Borel.Canonical.rank_bounds
+
+-- Sections 5.3 and 5.7, descent from the ordinary quantum group.
+#print axioms cyclic_descent
+#print axioms QuantumGroup.lowest_coefficient_zero
+#print axioms QuantumGroup.lowest_coefficient_ext
+#print axioms QuantumGroup.toral_character
+#print axioms QuantumGroup.Borel.Side.evaluation
+#print axioms QuantumGroup.Borel.Side.evaluation_torus
+#print axioms QuantumGroup.Borel.Side.evaluation_root
+#print axioms QuantumGroup.Borel.torus_coefficient
+#print axioms QuantumGroup.Borel.coefficient_descends
+#print axioms QuantumGroup.Borel.Canonical.lowest_coefficient
+#print axioms QuantumGroup.Borel.Canonical.lowest_descent
+#print axioms QuantumGroup.Borel.Canonical.lowest_bounds
