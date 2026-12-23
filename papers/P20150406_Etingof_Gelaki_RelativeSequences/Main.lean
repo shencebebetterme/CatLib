@@ -53,6 +53,8 @@ public import CatLib.TensorCategory.RelativeSequence.ExtensionAlgebra
 public import CatLib.TensorCategory.Module.InductionExactness
 public import CatLib.TensorCategory.RelativeSequence.DeligneIndex
 public import CatLib.TensorCategory.RelativeSequence.GroupScale
+public import CatLib.TensorCategory.Module.Dimension.Bimodule
+public import CatLib.CategoryTheory.Monoidal.Duality.Projectives
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -917,3 +919,17 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RelativeSequence.ScaleFailure.of_ordinary
 #check CatLib.RelativeSequence.ScaleFailure.of_hopf
 #check CatLib.RelativeSequence.ScaleFailure.two
+
+-- Section 2.7, equation (4) and the nonzero proviso for Proposition 2.7.
+#check CatLib.ModuleWeight.Positive.dual_dimension
+#check CatLib.Bimodule.carrier_positive
+#check CatLib.Bimodule.regular_represents
+#check CatLib.Bimodule.carrier_scale
+#check CatLib.Bimodule.asDual
+#check CatLib.Bimodule.carrier_dimension
+#check CatLib.Bimodule.integral_ratio
+#check CatLib.Bimodule.zero_ratio
+
+-- Lemma 2.8 in the nonrigid target.
+#check CatLib.projective_tensor_of_pairings
+#check CatLib.projective_tensor_image
