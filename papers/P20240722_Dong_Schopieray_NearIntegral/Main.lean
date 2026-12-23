@@ -37,6 +37,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.OrdinaryProduct
 public import CatLib.FusionCategory.NearIntegral.Spectrum.TwistMoment
 public import CatLib.FusionCategory.NearIntegral.Spectrum.Conductor
 public import CatLib.FusionCategory.NearIntegral.Spectrum.OddIndicator
+public import CatLib.FusionCategory.NearIntegral.Spectrum.LiftSplitting
 
 /-! # Near-integral fusion
 
@@ -646,3 +647,14 @@ open CatLib
 #check IsNearIntegralAt.exceptional_sign_bound
 #check IsNearIntegralAt.exceptional_indicator_one
 #check IsNearIntegralAt.exact_lift_count
+
+-- Twist-order constraints and the ribbon splitting of the center.
+#check CongruenceProjection.CongruenceMatrices.radical_estimates
+#check ClosedSimpleClasses.transparent_twist_sq
+#check ClosedSimpleClasses.nondegenerate_of_twist_sq
+#check IsNearIntegralAt.Spectrum.Column.conductor_estimates
+#check IsNearIntegralAt.Spectrum.Column.balanced_of_coprime_twist
+#check IsNearIntegralAt.Spectrum.Column.lifts_nondegenerate
+#check IsNearIntegralAt.Spectrum.Column.lifts_squarefree
+#check IsNearIntegralAt.nondegenerate_lifts_of_squarefree
+#check IsNearIntegralAt.lift_splitting

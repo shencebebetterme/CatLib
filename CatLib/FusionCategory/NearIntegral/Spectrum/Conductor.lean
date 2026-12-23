@@ -102,8 +102,10 @@ private theorem radical_field :
   simpa only [mul_div_cancel_left₀ _ nz] using
     K.div_mem hv (K.mul_mem (K.neg_mem (show (2:ℂ) ∈ K by simp)) (K.intCast_mem m))
 
-theorem conductor_bounds {d : ℕ} {s : ℤ} (sf : Squarefree d) (sq : Q = d*s^2) :
+theorem conductor_estimates {d : ℕ} {s : ℤ} (sf : Squarefree d) (sq : Q = d*s^2) :
     let H := ∑ j ∈ univ.erase ρ, (n j : ℂ) * secondIndicator p j.rep
+    (∀ (a k : ℕ), a ∣ fundamentalDiscriminant d → Nat.Coprime a k →
+      ∀ t : Finset L, (∀ i ∈ t, T i ^ k = 1) → (∑ i ∈ t, J i ^ 2)*(a:ℤ) ≤ 2*Q) ∧
     m^2*(fundamentalDiscriminant d:ℤ) ≤ Q ∧
     ∀ a : ℕ, Odd a → a ∣ d →
       ‖2*secondIndicator p ρ.rep - m*H‖^2 * a ≤ (Q:ℝ) := by
@@ -123,7 +125,7 @@ theorem conductor_bounds {d : ℕ} {s : ℤ} (sf : Squarefree d) (sq : Q = d*s^2
     simp only [map_add,map_mul,map_intCast] at t
     rw [map_sub]
     linear_combination W.swap - t
-  have bound := M.radical_bounds sf disc nz W.σ flip (W.radical_field h) γ power diag ne
+  have bound := M.radical_estimates sf disc nz W.σ flip (W.radical_field h) γ power diag ne
     (fix _ vacuum_unit) (fix _ W.vacuum_one) (J) (W.radical_row h)
   simp only [inv_inv,pow_one,(W.twist_first h).2,(W.twist_second h).2] at bound
   have np := h.mass_positive
@@ -131,8 +133,11 @@ theorem conductor_bounds {d : ℕ} {s : ℤ} (sf : Squarefree d) (sq : Q = d*s^2
   have norm : ‖R‖^2 = (Q:ℝ) := by
     rw [← norm_pow,W.radical_square,Complex.norm_intCast,abs_of_pos (by exact_mod_cast qp)]
   have norm' : 0 < ‖R‖^2 := sq_pos_of_pos (norm_pos_iff.mpr nz)
-  constructor
-  · have b := bound.1
+  refine ⟨fun a k dvd co t ht => ?_,?_,?_⟩
+  · have b := bound.1 a k dvd co t fun i hi => by rw [inv_pow,ht i hi,inv_one]
+    rw [norm] at b
+    exact_mod_cast b
+  · have b := bound.2.1
     rw [norm_mul,mul_pow,norm_mul,mul_pow,norm_neg,Complex.norm_ofNat,Complex.norm_intCast,
       sq_abs,show ‖R‖^4 = ‖R‖^2*‖R‖^2 by ring] at b
     have z1 : (m:ℝ)^2 * (fundamentalDiscriminant d:ℝ) ≤ ‖R‖^2 := by
@@ -141,13 +146,57 @@ theorem conductor_bounds {d : ℕ} {s : ℤ} (sf : Squarefree d) (sq : Q = d*s^2
     rw [norm] at z1
     exact_mod_cast z1
   intro a odd dvd
-  have b := bound.2 a odd dvd
+  have b := bound.2.2 a odd dvd
   change ‖(4*secondIndicator p ρ.rep - 2*m*H)*R‖^2 * a ≤ _ at b
   rw [show 4*secondIndicator p ρ.rep - 2*m*H = 2*(2*secondIndicator p ρ.rep-m*H) by ring,
     norm_mul,mul_pow,norm_mul,mul_pow,Complex.norm_ofNat,show ‖R‖^4 = ‖R‖^2*‖R‖^2 by ring] at b
   rw [← norm]
   apply le_of_mul_le_mul_left _ norm'
   linarith
+
+theorem conductor_bounds {d : ℕ} {s : ℤ} (sf : Squarefree d) (sq : Q = d*s^2) :
+    let H := ∑ j ∈ univ.erase ρ, (n j : ℂ) * secondIndicator p j.rep
+    m^2*(fundamentalDiscriminant d:ℤ) ≤ Q ∧
+    ∀ a : ℕ, Odd a → a ∣ d →
+      ‖2*secondIndicator p ρ.rep - m*H‖^2 * a ≤ (Q:ℝ) := by
+  exact (W.conductor_estimates h sf sq).2
+
+/-- The two exceptional rows already use up the entire allowance when
+the multiplier bound is sharp. Every other label with twist order
+prime to the fundamental discriminant then has equal multiplicities. -/
+theorem balanced_of_coprime_twist {d : ℕ} {s : ℤ} (sf : Squarefree d)
+    (sq : Q = d*s^2) (sharp : m^2*(fundamentalDiscriminant d:ℤ) = Q)
+    {i : L} (iu : i ≠ u) (iz : i ≠ z) {k : ℕ}
+    (co : Nat.Coprime (fundamentalDiscriminant d) k) (fix : T i ^ k = 1) :
+    2*B i = m*A i := by
+  have ne : (u) ≠ z := fun e => W.nontrivial (e ▸ unit (p:=p) (C:=C))
+  have tw (j : L) (a : vacuum j = 1) : T j = 1 := by
+    simpa only [a,Nat.cast_one,mul_one] using
+      twist_fixed p (r) (centerBraidingTwist_induced p) j
+  have b := (W.conductor_estimates h sf sq).1 _ _ (dvd_refl _) co {i,u,z} (by
+    intro j hj
+    simp only [mem_insert,mem_singleton] at hj
+    rcases hj with rfl|rfl|rfl
+    · exact fix
+    · rw [tw _ vacuum_unit,one_pow]
+    · rw [tw _ W.vacuum_one,one_pow])
+  have vac : A (u) = 1 ∧ B (u) = 0 := W.independent (by
+    rw [← decomp h p (u)]; simpa using unit (p:=p) (C:=C))
+  have ju : J (u) = -m := by
+    change 2*B (u)-m*A (u) = -m
+    rw [vac.1,vac.2]; ring
+  have jz : J z = m := by
+    change 2*B z-m*A z=m
+    rw [(W.masses h).1,(W.masses h).2]; ring
+  rw [sum_insert (by simp [iu,iz]),sum_pair ne,ju,jz,← sharp] at b
+  have cp : 0 < (fundamentalDiscriminant d:ℤ) := by
+    have dp := Nat.pos_of_ne_zero sf.ne_zero
+    unfold fundamentalDiscriminant
+    split <;> positivity
+  have le : J i ^ 2 ≤ 0 := by
+    apply le_of_mul_le_mul_right _ cp
+    linear_combination b
+  exact sub_eq_zero.mp (sq_eq_zero_iff.mp (le.antisymm (sq_nonneg _)))
 
 theorem multiplier_one (sf : Squarefree Q) : m = 1 := by
   have np := h.mass_positive

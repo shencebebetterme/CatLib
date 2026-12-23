@@ -35,6 +35,7 @@ import CatLib.FusionCategory.NearIntegral.Spectrum.OrdinaryProduct
 import CatLib.FusionCategory.NearIntegral.Spectrum.TwistMoment
 import CatLib.FusionCategory.NearIntegral.Spectrum.Conductor
 import CatLib.FusionCategory.NearIntegral.Spectrum.OddIndicator
+import CatLib.FusionCategory.NearIntegral.Spectrum.LiftSplitting
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -649,3 +650,14 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.exceptional_sign_bound
 #print axioms IsNearIntegralAt.exceptional_indicator_one
 #print axioms IsNearIntegralAt.exact_lift_count
+
+-- Twist-order constraints and the ribbon splitting of the center.
+#print axioms CongruenceProjection.CongruenceMatrices.radical_estimates
+#print axioms ClosedSimpleClasses.transparent_twist_sq
+#print axioms ClosedSimpleClasses.nondegenerate_of_twist_sq
+#print axioms IsNearIntegralAt.Spectrum.Column.conductor_estimates
+#print axioms IsNearIntegralAt.Spectrum.Column.balanced_of_coprime_twist
+#print axioms IsNearIntegralAt.Spectrum.Column.lifts_nondegenerate
+#print axioms IsNearIntegralAt.Spectrum.Column.lifts_squarefree
+#print axioms IsNearIntegralAt.nondegenerate_lifts_of_squarefree
+#print axioms IsNearIntegralAt.lift_splitting

@@ -49,8 +49,49 @@ private theorem moment_coord (y : V) (x : ℂ) (b : L → ℤ)
     _ = (θ i)⁻¹ ^ k * ((y i*x)*(conj (y i)*conj x)) := by ring
     _ = _ := by rw [row,e,sq]
 
+private theorem projected_mass (χ : DirichletCharacter ℂ N) (v : V) (x : ℂ) (b : L → ℤ)
+    (fixed : ∀ a : R, M.action (upper a) v = v)
+    (eigen : ∀ u : Rˣ, M.action (diagonal u) v = χ u • v)
+    (row : ∀ i, M.action (inversion R) v i * x = b i)
+    {a k : ℕ} (dvd : a ∣ χ.conductor) (co : Nat.Coprime a k)
+    (t : Finset L) (ht : ∀ i ∈ t, θ i ^ k = 1) :
+    (∑ i ∈ t, (b i : ℝ)^2) * a ≤ ‖v‖^2 * ‖x‖^2 := by
+  let y := M.action (inversion R) v
+  let w := unipotentProjection M.action k y
+  have coord (i : L) (hi : i ∈ t) : w i = y i := by
+    have f : M.action (upper (k:R)) (basisVector i) = basisVector i := by
+      ext j
+      rw [upper_coord_pow M]
+      by_cases e : i = j
+      · subst j; rw [ht i hi,one_mul]
+      simp [basisVector,Ne.symm e]
+    simpa [basisVector,EuclideanSpace.inner_single_left] using
+      inner_unipotentProjection_of_fixed M.action k (basisVector i) y f
+  have le : (∑ i ∈ t, (b i : ℝ)^2) ≤ ‖w‖^2 * ‖x‖^2 := by
+    rw [EuclideanSpace.norm_sq_eq,Finset.sum_mul]
+    apply le_trans _ (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ t)
+        (fun _ _ _ => by positivity))
+    apply le_of_eq
+    refine Finset.sum_congr rfl fun i hi => ?_
+    rw [coord i hi,← mul_pow,← norm_mul,show y i * x = b i from row i,Complex.norm_intCast,sq_abs]
+  have cp := (co.pow_right 2).of_dvd_right (Nat.gcd_dvd_right χ.conductor (k^2))
+  have bound : (χ.conductor.gcd (k^2) : ℝ) * a ≤ χ.conductor := by
+    rw [mul_comm]
+    exact_mod_cast Nat.le_of_dvd (Nat.pos_of_ne_zero χ.conductor_ne_zero)
+      (cp.mul_dvd_of_dvd_of_dvd dvd (Nat.gcd_dvd_left _ _))
+  have pos : (0:ℝ) < χ.conductor := by exact_mod_cast Nat.pos_of_ne_zero χ.conductor_ne_zero
+  calc
+    _ ≤ ‖w‖^2 * ‖x‖^2 * a := mul_le_mul_of_nonneg_right le (by positivity)
+    _ = ‖w‖^2 * a * ‖x‖^2 := mul_right_comm ..
+    _ ≤ _ := by
+      apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
+      have h := projected_norm_sq_le_mul M.action χ k v (fixed _) eigen
+      apply le_trans (mul_le_mul_of_nonneg_right h (Nat.cast_nonneg a))
+      rw [mul_assoc,div_mul_eq_mul_div]
+      exact mul_le_of_le_one_right (sq_nonneg _) ((div_le_one pos).mpr bound)
+
 include M in
-theorem CongruenceMatrices.radical_bounds {d : ℕ} {s : ℤ} {x : ℂ} (sf : Squarefree d)
+theorem CongruenceMatrices.radical_estimates {d : ℕ} {s : ℤ} {x : ℂ} (sf : Squarefree d)
     (sq : x^2=d*(s:ℂ)^2) (nz : x ≠ 0) (τ : ℂ ≃ₐ[ℚ] ℂ) (flip : τ x = -x)
     (mem : x ∈ ℚ⟮ZMod.stdAddChar (1:R)⟯)
     (γ : Rˣ → ℂ ≃+* ℂ)
@@ -60,6 +101,8 @@ theorem CongruenceMatrices.radical_bounds {d : ℕ} {s : ℤ} {x : ℂ} (sf : Sq
     {i j : L} (ne : i ≠ j) (hi : θ i = 1) (hj : θ j = 1)
     (b : L → ℤ) (row : ∀ l, (S i l - S j l)*x = b l) :
     let F (k : ℕ) := ‖∑ l, (θ l)⁻¹ ^ k * (b l : ℂ)^2‖^2
+    (∀ (a k : ℕ), a ∣ fundamentalDiscriminant d → Nat.Coprime a k →
+      ∀ t : Finset L, (∀ l ∈ t, θ l ^ k = 1) → (∑ l ∈ t, (b l : ℝ)^2)*a ≤ 2*‖x‖^2) ∧
     F 1 * fundamentalDiscriminant d ≤ 4 * ‖x‖^4 ∧
     ∀ a : ℕ, Odd a → a ∣ d → F 2 * a ≤ 4 * ‖x‖^4 := by
   intro F
@@ -91,7 +134,9 @@ theorem CongruenceMatrices.radical_bounds {d : ℕ} {s : ℤ} {x : ℂ} (sf : Sq
     rw [← moment_coord M y x b coords k,norm_mul,Complex.norm_real,Real.norm_of_nonneg (sq_nonneg _)]
     ring
   have size : ‖v‖^2 = 2 := norm_difference ne
-  constructor
+  refine ⟨fun a k ha co t ht => ?_,?_,?_⟩
+  · rw [← size]
+    exact projected_mass M χ v x b fixed eigen coords (ha.trans dvd) co t ht
   · have h := unipotent_moment_bound M.action χ 1 1 1 (by simp) v fixed eigen
     change ‖inner ℂ (M.action (upper 1) y) y‖^2 ≤ _ at h
     rw [size] at h
@@ -110,5 +155,20 @@ theorem CongruenceMatrices.radical_bounds {d : ℕ} {s : ℤ} {x : ℂ} (sf : Sq
   rw [size] at h
   rw [eq,Nat.cast_ofNat,mul_right_comm]
   exact mul_le_mul_of_nonneg_right (h.trans_eq (by norm_num)) (by positivity)
+
+include M in
+theorem CongruenceMatrices.radical_bounds {d : ℕ} {s : ℤ} {x : ℂ} (sf : Squarefree d)
+    (sq : x^2=d*(s:ℂ)^2) (nz : x ≠ 0) (τ : ℂ ≃ₐ[ℚ] ℂ) (flip : τ x = -x)
+    (mem : x ∈ ℚ⟮ZMod.stdAddChar (1:R)⟯)
+    (γ : Rˣ → ℂ ≃+* ℂ)
+    (power : ∀ u, γ u (ZMod.stdAddChar (1:R)) = ZMod.stdAddChar (1:R)^(u:R).val)
+    (diag : ∀ (u : Rˣ) (i j : L), M.action (inversion R)
+      (M.action (diagonal u⁻¹) (basisVector i)) j = γ u (S i j))
+    {i j : L} (ne : i ≠ j) (hi : θ i = 1) (hj : θ j = 1)
+    (b : L → ℤ) (row : ∀ l, (S i l - S j l)*x = b l) :
+    let F (k : ℕ) := ‖∑ l, (θ l)⁻¹ ^ k * (b l : ℂ)^2‖^2
+    F 1 * fundamentalDiscriminant d ≤ 4 * ‖x‖^4 ∧
+    ∀ a : ℕ, Odd a → a ∣ d → F 2 * a ≤ 4 * ‖x‖^4 := by
+  exact (M.radical_estimates sf sq nz τ flip mem γ power diag ne hi hj b row).2
 
 end CatLib.CongruenceProjection
