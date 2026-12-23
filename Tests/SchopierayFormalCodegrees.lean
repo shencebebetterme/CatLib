@@ -10,6 +10,7 @@ import CatLib.FusionCategory.Codegree.PrimeNorm
 import CatLib.FusionCategory.Codegree.SafePrime
 import CatLib.FusionCategory.Codegree.Fibonacci
 import CatLib.FusionCategory.Codegree.PrimeClassification
+import CatLib.FusionCategory.Codegree.PrimeUnits
 
 /-! # Norm, trace, and formal codegrees of fusion categories
 
@@ -142,3 +143,19 @@ open CatLib CatLib.Codegree
 #print axioms Fibonacci.mixed_product
 #print axioms prime_spherical
 #print axioms prime_spherical_sum
+
+-- Lemma 5.1 through Proposition 5.4. Arbitrary irreducible representations.
+#print axioms prime_cyclotomic_descent
+#print axioms Witness.div_prime
+#print axioms formal_units
+#print axioms formal_degree_lt
+#print axioms formal_prime_field
+#print axioms formal_degree_dvd
+#print axioms InducedUnit.transfer_irreducible
+#print axioms InducedUnit.transfer_codegree
+#print axioms InducedUnit.unique_transfer
+#print axioms InducedUnit.support_trace
+#print axioms realField
+#print axioms formal_unit
+#print axioms real_unit
+#print axioms unit_sum

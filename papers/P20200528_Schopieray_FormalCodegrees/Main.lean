@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Codegree.PrimeNorm
 public import CatLib.FusionCategory.Codegree.SafePrime
 public import CatLib.FusionCategory.Codegree.Fibonacci
 public import CatLib.FusionCategory.Codegree.PrimeClassification
+public import CatLib.FusionCategory.Codegree.PrimeUnits
 
 /-! # Norm, trace, and formal codegrees of fusion categories
 
@@ -142,3 +143,19 @@ open CatLib CatLib.Codegree
 #check Fibonacci.mixed_product
 #check prime_spherical
 #check prime_spherical_sum
+
+-- Lemma 5.1 through Proposition 5.4. Arbitrary irreducible representations.
+#check prime_cyclotomic_descent
+#check Witness.div_prime
+#check formal_units
+#check formal_degree_lt
+#check formal_prime_field
+#check formal_degree_dvd
+#check InducedUnit.transfer_irreducible
+#check InducedUnit.transfer_codegree
+#check InducedUnit.unique_transfer
+#check InducedUnit.support_trace
+#check realField
+#check formal_unit
+#check real_unit
+#check unit_sum

@@ -13,11 +13,18 @@ The results concern complex fusion categories. The absolute norm is the absolute
 | Theorem 4.4 and Corollary 4.6 | [Formal](../../CatLib/FusionCategory/Codegree/Formal.lean) derives Galois conjugacy of every formal codegree, rank equal to degree and commutativity. The starting representation can have arbitrary finite dimension. Noncommutativity therefore excludes an indivisible codegree. |
 | Proposition 4.11 and Corollary 4.12 | The prime multiplicity estimate for degree greater than one yields the degree bound for square-free norm. The estimate uses a [central idempotent argument](../../CatLib/FusionRing/Codegree/Orbit.lean) requiring no spherical structure. The norm-one codegree of the trivial category has no prime divisor and must be excluded from the existence assertion. |
 | Theorem 4.13 | [Squarefree](../../CatLib/FusionCategory/Codegree/Squarefree.lean) gives an integer or one of the two numbers $(5\pm\sqrt5)/2$. In the latter case the rank is two and the nonunit satisfies $X^2=1+X$. With small morphism spaces [the pivotal equivalence](../../CatLib/FusionCategory/Codegree/Fibonacci.lean) identifies the category with Fibonacci or its conjugate. |
+| Lemma 5.1, Propositions 5.2 and 5.4, Corollary 5.3 | For spherical dimension $p$ prime, [PrimeCodegrees](../../CatLib/FusionCategory/Codegree/PrimeCodegrees.lean) proves the field and degree bounds for every irreducible representation. [PrimeUnits](../../CatLib/FusionCategory/Codegree/PrimeUnits.lean) constructs the units and proves (34) with the representation dimensions as weights. |
 | Theorem 5.5 | [SafePrime](../../CatLib/FusionCategory/Codegree/SafePrime.lean) proves pointedness or $p=5$ for spherical categories of norm $p=2q+1$ with both primes. No braiding is required. |
 | Proposition 5.11 | [Prime](../../CatLib/FusionCategory/Codegree/Prime.lean) proves pointedness in prime global dimension other than five for braided categories equipped with a ribbon structure. |
 | Theorem 5.12 | [PrimeNorm](../../CatLib/FusionCategory/Codegree/PrimeNorm.lean) gives pointedness, the Fibonacci rule with one of the two irrational global dimensions, or the Fibonacci product based ring at global dimension five. [PrimeClassification](../../CatLib/FusionCategory/Codegree/PrimeClassification.lean) lifts this to spherical tensor equivalence for objects in universe one and morphisms in universe zero. |
 
 ## Proofs of the prime cases
+
+For an irreducible formal codegree $f$, the quotient $p/f$ is the dimension of the restriction of a simple central object. If no integer greater than one divides $f$, Theorem 4.4 makes $f$ conjugate to $p$ and hence equal to it. Otherwise any such divisor also divides $p$. This proves that $f/p$ and its inverse are integral. The unit can be taken in the ring of integers of $ℚ(f)$.
+
+The conjugates of $f$ give distinct conjugates of the pivotal character on the object realizing $p/f$. The joint character bound gives degree strictly less than $p$ when the Perron dimension differs from $p$. In the pointed case all codegrees are rational. [Cyclotomic descent](../../CatLib/NumberTheory/PrimeCyclotomicDescent.lean) takes the compositum with the field of $p$-th roots of unity. Its relative degree is a power of $p$ smaller than $p$, hence one. Reality gives the degree divisor $(p-1)/2$ for odd $p$.
+
+For (34), [TransferSupport](../../CatLib/FusionCategory/Center/TransferSupport.lean) uses the vector spaces of maps from the distinct simple summands of the induced unit into that unit. Each is irreducible and every irreducible is represented exactly once. The trace of the identity gives the sum of the inverse units weighted by the dimensions of those spaces.
 
 For Theorem 5.5, let $d$ be the degree of the global Frobenius–Perron dimension. When that dimension differs from $p$, [SphericalBound](../../CatLib/FusionCategory/Codegree/SphericalBound.lean) constructs two disjoint families of $d$ characters. A [partial character bound](../../CatLib/FusionCategory/Codegree/CharacterBound.lean) and the [trace gap](../../CatLib/NumberTheory/TraceGap.lean) give $26d<11p$. The categorical Cauchy theorem puts the simple dimensions in a prime-power cyclotomic field. Reality and the strict bound imply $d$ divides $(p-1)/2$. This proof only needs the degree estimate for the Perron character.
 
@@ -37,6 +44,6 @@ Using the Deligne product construction of paper 6, [multiplication with specifie
 
 ## Remaining scope
 
-The reader does not claim the intermediate assertions for all formal codegrees in Section 5.1 or the conjectures in Section 6.
+The conjectures in Section 6 are outside the theorem targets.
 
 Run `lake build papers.P20200528_Schopieray_FormalCodegrees.Main` and `lake env lean -DautoImplicit=false Tests/SchopierayFormalCodegrees.lean`.
