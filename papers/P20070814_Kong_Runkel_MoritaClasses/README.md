@@ -22,6 +22,8 @@ The proof identifies the full center with the adjoint algebra of the category of
 
 Conversely, for any symmetric Frobenius structure, [normalization](../../CatLib/TensorCategory/Module/TraceForm/Normalization.lean) holds exactly when the counit is the regular trace. This gives an invertible trace pairing. [Algebra isomorphisms](../../CatLib/TensorCategory/Module/TraceForm/Isomorphism.lean) preserve the trace, nondegeneracy and both canonical coalgebra maps.
 
+**Nonvanishing in §2.1 and Proposition 4.10.** For a simple nondegenerate algebra in a spherical fusion category the [dimension of the algebra](../../CatLib/TensorCategory/Module/TraceForm/Dimension.lean) is nonzero. For [simple right modules](../../CatLib/TensorCategory/Module/TraceForm/SimpleModule.lean) the dimension is nonzero even without sphericity or simplicity of the algebra. Both proofs average an endomorphism with nonzero trace to a scalar endomorphism while preserving the trace.
+
 ## Comparison with the paper
 
 For a braided category we work in the Drinfeld center as the doubled category. The positive embedding represents the first copy. The canonical algebra $R$ is central induction of the unit. [InducedLeftCenter](../../CatLib/FusionCategory/Center/InducedLeftCenter.lean) constructs $(A ⊠ 1) ⊗ R$ with the inverse crossing of §2.3, then proves the universal full center is its positive left center. [MoritaLeftCenter](../../CatLib/FusionCategory/Center/MoritaLeftCenter.lean) gives the criterion for any two such left centers. The proof uses the universal property in §1. It does not compute the Frobenius idempotent (2.10) or the basis expansion of $R$ in (2.8).

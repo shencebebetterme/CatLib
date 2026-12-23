@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Center.MoritaLeftCenter
 public import CatLib.TensorCategory.Center.FiniteFullCenter
 public import CatLib.TensorCategory.Module.TraceForm.Isomorphism
 public import CatLib.TensorCategory.Module.TraceForm.Reflection
+public import CatLib.TensorCategory.Module.TraceForm.SimpleModule
 
 /-! # Morita classes of algebras in modular tensor categories
 
@@ -117,3 +118,18 @@ open CatLib FusionCenter
 #check CatLib.FrobeniusPairing.reflection
 #check CatLib.FrobeniusPairing.right_eq
 #check CatLib.FrobeniusPairing.reflected_iff
+
+-- Section 2.1 and Proposition 4.10. Trace averaging and nonvanishing.
+#check CatLib.FrobeniusPairing.leftProduct
+#check CatLib.FrobeniusPairing.product_trace
+#check CatLib.FrobeniusPairing.average
+#check CatLib.FrobeniusPairing.average_left
+#check CatLib.FrobeniusPairing.average_right
+#check CatLib.FrobeniusPairing.average_trace
+#check CatLib.FrobeniusPairing.average_scalar
+#check CatLib.FrobeniusPairing.simple_dimension
+#check CatLib.FrobeniusPairing.free_trace
+#check CatLib.FrobeniusPairing.lift_counit
+#check CatLib.FrobeniusPairing.project
+#check CatLib.FrobeniusPairing.project_trace
+#check CatLib.FrobeniusPairing.module_dimension
