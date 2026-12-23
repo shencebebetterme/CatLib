@@ -36,7 +36,7 @@ namespace Spectrum
 /-- A sufficient test for every simple of the ordinary subcategory to have
 a central lift. Only integral arithmetic is required. -/
 def traceTest (mass m : ℤ) : Prop :=
-  IsCoprime mass (m^2 * ∏ k ∈ candidates (m^2*mass), (m^2*mass-k))
+  IsCoprime mass (m^2 * ∏ k ∈ boundedCandidates (m^2*mass), (m^2*mass-k))
 
 instance (mass m : ℤ) : Decidable (traceTest mass m) := by
   unfold traceTest

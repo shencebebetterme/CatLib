@@ -132,7 +132,9 @@ The first quotient is an integer by the integrality of both eigenvalues. To obta
 
 ### A finite test even when Δ has a square factor
 
-[TraceTest](../../CatLib/FusionCategory/NearIntegral/TraceTest.lean) is a second sufficient criterion in any rank. Set M = m²N. Form the finite set T of integers 0 < k < M for which M(M+4)k(k+4) is a square. Lean proves commutativity if N is coprime to m²∏_{k∈T}(M−k). The kernel checks the examples (N,m) = (16,1), (36,1) and (49,2).
+[TraceTest](../../CatLib/FusionCategory/NearIntegral/TraceTest.lean) is a second sufficient criterion in any rank. Set M = m²N. Form the finite set T of integers 0 < k < M for which M(M+4)k(k+4) is a square and k(k+3)² < M². Lean proves commutativity if N is coprime to m²∏_{k∈T}(M−k). The kernel checks the examples (N,m) = (16,1), (36,1) and (49,2).
+
+[The pair bound](../../CatLib/FusionCategory/NearIntegral/Spectrum/PairBound.lean) gives the second condition. Both columns have the same a and k, and b,c are distinct and positive. Their contributions to the cubic moment total 2a²k. The strictly positive contribution at z gives a²k < N²m². The trace equation implies kbc < (c−b)². If b < c, this implies c > (k+1)b and hence ma = b+c ≥ k+3. Exchanging b and c gives the same bound in the other order. Thus k(k+3)² < M².
 
 For each extra eigenvalue λ = E/d, [Candidates](../../CatLib/FusionCategory/NearIntegral/Spectrum/Candidates.lean) puts k = λ + λ⁻¹ − 2 in T. Indeed kQ = N(c−b)² and (k+4)Q = Δa². To eliminate the extra terms, multiply the cubic polynomial by
 
@@ -149,7 +151,7 @@ Let A be a fusion subcategory of the ordinary complement whose simple classes co
 * [Restrict](../../CatLib/FusionCategory/Center/TransferRestriction/Truncate.lean) the transfer basis to A. This preserves the pivotal trace. For a family of v copies of one summand, [restriction of matrix units](../../CatLib/FusionCategory/Center/TransferRestriction/Scalar.lean) kills the off-diagonal units and takes every diagonal unit to the same operator Y with Y² = cY.
 * [Projection](../../CatLib/FusionCategory/Center/TransferRestriction/Mask.lean) to the summands i ⊗ 1 ⊗ i* for i in A computes the same restriction. The [first trace comparison](../../CatLib/FusionCategory/Center/TransferRestriction/Index.lean) uses all v copies in the image of Y and gives 1/c ≥ v after conjugating to positive dimensions. The [second projection](../../CatLib/FusionCategory/Center/TransferRestriction/MatrixUnits.lean) uses all v copies again inside one underlying simple of the center. The exceptional induction block is disjoint from it, so only N enters the bound.
 
-The ordinary simples admitting central lifts form such a subcategory. Consequently the [trace bound](../../CatLib/FusionCategory/NearIntegral/TraceBound.lean) gives v² ≤ gcd(N,m²∏_{k∈T}(M−k)). For squarefree Δ one also has v² ≤ gcd(N,m²). Either gcd below four proves commutativity. Lean checks examples with gcd two or three at (N,m) = (12,1), (21,1), (50,1), (30,2) and (24,3).
+The ordinary simples admitting central lifts form such a subcategory. Consequently the [trace bound](../../CatLib/FusionCategory/NearIntegral/TraceBound.lean) gives v² ≤ gcd(N,m²∏_{k∈T}(M−k)). For squarefree Δ one also has v² ≤ gcd(N,m²). Either gcd below four proves commutativity. Lean checks examples with gcd two or three at (N,m) = (12,1), (21,1), (50,1), (30,2) and (24,3). At M = 108, the pair bound eliminates 21 from {3,21}. This reduces the gcd from nine to three at both (108,1) and (27,2), proving commutativity for both choices in every rank.
 
 ## The Tannakian case
 

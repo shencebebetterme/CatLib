@@ -96,26 +96,33 @@ theorem masses : A z = 1 ∧ B z = m := by
   rw [Int.cast_one,← W.dim]
   exact decomp h p z |>.symm
 
+theorem trace_nonneg (i : L) : 0 ≤ K i := by
+  rcases (ordinary_nonneg (ρ:=ρ) i).eq_or_lt with a|a
+  · simp [traceValue,← a]
+  have cp : 0 ≤ m*A i-B i := by
+    obtain ⟨π,t⟩ := W.signed
+    rw [(W.pair_of_pos h i _ (t i) a).2]
+    exact Int.natCast_nonneg _
+  have np := h.mass_positive
+  dsimp only [traceValue]
+  rw [ite_eq_right a.ne']
+  exact Int.ediv_nonneg (by positivity) (by positivity)
+
+omit [Fintype (SimpleClass (Center C))] in
+theorem contribution : (A z)^2 * K z = m^2 * N := by
+  change (A z)^2 * traceValue N m (A z) (B z) = _
+  rw [(W.masses h).1,(W.masses h).2]
+  simp only [traceValue,mul_one,one_ne_zero,ite_false,sub_self,mul_zero,add_zero,one_pow,Int.ediv_one,one_mul]
+  rw [show m-2*m = -m by ring,neg_sq]
+  exact mul_comm _ _
+
 theorem positive : 0 < F := by
   have e := W.exact_moment h
   rw [W.self_dual] at e
   have pos : 0 < ∑ i : L, (A i)^2 * K i := by
-    refine sum_pos' (fun i _ => mul_nonneg (sq_nonneg _) ?_) ⟨z,mem_univ _,?_⟩
-    · rcases (ordinary_nonneg (ρ:=ρ) i).eq_or_lt with a|a
-      · simp [traceValue,← a]
-      have cp : 0 ≤ m*A i-B i := by
-        obtain ⟨π,t⟩ := W.signed
-        rw [(W.pair_of_pos h i _ (t i) a).2]
-        exact Int.natCast_nonneg _
-      have np := h.mass_positive
-      dsimp only [traceValue]
-      rw [ite_eq_right a.ne']
-      exact Int.ediv_nonneg (by positivity) (by positivity)
-    · change 0 < (A z)^2 * traceValue N m (A z) (B z)
-      rw [(W.masses h).1,(W.masses h).2]
-      simp only [traceValue,mul_one,one_ne_zero,ite_false,sub_self,mul_zero,add_zero,one_pow,Int.ediv_one,one_mul]
-      rw [show m-2*m = -m by ring,neg_sq]
-      exact mul_pos h.mass_positive (sq_pos_of_pos W.mp)
+    refine sum_pos' (fun i _ => mul_nonneg (sq_nonneg _) (W.trace_nonneg h i)) ⟨z,mem_univ _,?_⟩
+    rw [W.contribution h]
+    exact mul_pos (sq_pos_of_pos W.mp) h.mass_positive
   rw [← e] at pos
   exact_mod_cast pos_of_mul_pos_right pos (by positivity)
 

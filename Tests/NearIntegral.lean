@@ -20,6 +20,7 @@ import CatLib.FusionCategory.NearIntegral.Squarefree
 import CatLib.FusionCategory.NearIntegral.TraceTest
 import CatLib.FusionCategory.NearIntegral.TraceBound
 import CatLib.FusionCategory.NearIntegral.Spectrum.Cubic
+import CatLib.FusionCategory.NearIntegral.Spectrum.PairBound
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -425,3 +426,12 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Spectrum.Column.residual
 #print axioms IsNearIntegralAt.Spectrum.Column.upper
 #print axioms IsNearIntegralAt.Spectrum.Column.minimal
+
+-- Using both columns to bound the intermediate trace.
+#print axioms IsNearIntegralAt.Spectrum.Column.trace_nonneg
+#print axioms IsNearIntegralAt.Spectrum.Column.contribution
+#print axioms IsNearIntegralAt.Spectrum.boundedCandidates
+#print axioms IsNearIntegralAt.Spectrum.bound_trace
+#print axioms IsNearIntegralAt.Spectrum.Column.pair_bound
+#print axioms IsNearIntegralAt.Spectrum.Column.bounded
+#print axioms IsNearIntegralAt.Spectrum.reduced_bounds

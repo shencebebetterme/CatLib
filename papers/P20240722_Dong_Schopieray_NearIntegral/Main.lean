@@ -22,6 +22,7 @@ public import CatLib.FusionCategory.NearIntegral.Squarefree
 public import CatLib.FusionCategory.NearIntegral.TraceTest
 public import CatLib.FusionCategory.NearIntegral.TraceBound
 public import CatLib.FusionCategory.NearIntegral.Spectrum.Cubic
+public import CatLib.FusionCategory.NearIntegral.Spectrum.PairBound
 
 /-! # Near-integral fusion
 
@@ -422,3 +423,12 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.residual
 #check IsNearIntegralAt.Spectrum.Column.upper
 #check IsNearIntegralAt.Spectrum.Column.minimal
+
+-- Using both columns to bound the intermediate trace.
+#check IsNearIntegralAt.Spectrum.Column.trace_nonneg
+#check IsNearIntegralAt.Spectrum.Column.contribution
+#check IsNearIntegralAt.Spectrum.boundedCandidates
+#check IsNearIntegralAt.Spectrum.bound_trace
+#check IsNearIntegralAt.Spectrum.Column.pair_bound
+#check IsNearIntegralAt.Spectrum.Column.bounded
+#check IsNearIntegralAt.Spectrum.reduced_bounds

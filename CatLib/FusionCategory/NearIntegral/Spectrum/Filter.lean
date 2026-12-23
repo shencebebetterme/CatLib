@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.NearIntegral.Spectrum.Mass
 public import CatLib.FusionCategory.NearIntegral.Spectrum.Projection
-public import CatLib.FusionCategory.NearIntegral.Spectrum.Candidates
+public import CatLib.FusionCategory.NearIntegral.Spectrum.PairBound
 
 /-! # Eliminating intermediate eigenvalues with integral polynomials -/
 
@@ -56,7 +56,7 @@ include W
 
 
 local notation "M" => (m^2*N)
-local notation "T" => candidates (M)
+local notation "T" => boundedCandidates (M)
 local notation "R" => (∏ k ∈ T, (M-k))
 
 omit W [Fintype (SimpleClass (Center C))] in
@@ -117,7 +117,7 @@ theorem filter_zero (i j : L) (s : E i = D j ∨ E i = -D j)
     (show 0 < B i from lt_of_le_of_ne (Int.natCast_nonneg _) b.symm)
     (show 0 < B j from lt_of_le_of_ne (Int.natCast_nonneg _) c.symm) ne add (W.nz z) x2
     di ei eq (W.integral i) (W.integral_inv h i)
-  apply prod_eq_zero hk
+  apply prod_eq_zero (W.bounded h i j s a b c ne hk ev)
   rw [ev,zero_mul]
 
 theorem filtered_term (i j : L) (s : E i = D j ∨ E i = -D j) :

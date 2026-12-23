@@ -44,12 +44,16 @@ local notation "G" => (∑ i : I, pivotalDimension ℂ p i.rep ^ 2)
 namespace Spectrum
 
 def traceBound (mass m : ℤ) : ℕ :=
-  Int.gcd mass (m^2 * ∏ k ∈ candidates (m^2*mass), (m^2*mass-k))
+  Int.gcd mass (m^2 * ∏ k ∈ boundedCandidates (m^2*mass), (m^2*mass-k))
 
 set_option maxHeartbeats 5000000 in
 theorem small_bounds : traceBound 12 1 = 2 ∧ traceBound 21 1 = 3 ∧
     traceBound 50 1 = 2 ∧ traceBound 30 2 = 2 ∧ traceBound 24 3 = 3 := by
   decide +kernel
+
+set_option maxHeartbeats 5000000 in
+theorem reduced_bounds : candidates 108 = {3,21} ∧ boundedCandidates 108 = {3} ∧
+    traceBound 108 1 = 3 ∧ traceBound 27 2 = 3 := by decide +kernel
 
 end Spectrum
 
