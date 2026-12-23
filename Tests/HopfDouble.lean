@@ -13,6 +13,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Antipodes
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CenterDuals
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Centralizable
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.LiftTensor
+import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Strict
 
 /-! # The double of a Hopf monad
 
@@ -321,3 +322,40 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #print axioms CatLib.HopfDouble.Pair.lifted_counit
 #print axioms CatLib.HopfDouble.Pair.stack_free
 #print axioms CatLib.HopfDouble.Pair.lifted_delta
+
+-- Section 7.3, Proposition 7.5 and Theorem 7.6.
+#print axioms CatLib.MonadAlgebras.Lifting.Action.recover
+#print axioms CatLib.MonadAlgebras.Lifting.Action.unique
+#print axioms CatLib.StrictMonoidal.inverse
+#print axioms CatLib.HopfDouble.Centralizer.preserves
+#print axioms CatLib.HopfDouble.Centralizer.strict
+#print axioms CatLib.HopfDouble.Pair.actions
+#print axioms CatLib.HopfDouble.Pair.omega
+#print axioms CatLib.HopfDouble.Pair.omega_spec
+#print axioms CatLib.HopfDouble.Pair.cell_eq
+#print axioms CatLib.HopfDouble.Pair.exchange
+#print axioms CatLib.HopfDouble.Pair.recover
+#print axioms CatLib.HopfDouble.Pair.law
+#print axioms CatLib.HopfDouble.Pair.law_iso
+#print axioms CatLib.HopfDouble.Pair.double
+#print axioms CatLib.HopfDouble.Pair.double_unit
+#print axioms CatLib.HopfDouble.Pair.double_mul
+#print axioms CatLib.HopfDouble.Pair.cross_tensor
+#print axioms CatLib.HopfDouble.Pair.cross_one
+#print axioms CatLib.HopfDouble.Pair.bimonad
+#print axioms CatLib.HopfDouble.Pair.law_one
+#print axioms CatLib.HopfDouble.Pair.law_tensor
+#print axioms CatLib.HopfDouble.Pair.double_left
+#print axioms CatLib.HopfDouble.Pair.double_right
+#print axioms CatLib.HopfDouble.Pair.double_hopf
+#print axioms CatLib.HopfDouble.Pair.comparison
+#print axioms CatLib.HopfDouble.Pair.comparison_iso
+#print axioms CatLib.HopfDouble.Pair.iso
+#print axioms CatLib.HopfDouble.Pair.over
+#print axioms CatLib.HopfDouble.Pair.comparison_center
+#print axioms CatLib.HopfDouble.Pair.comparison_action
+#print axioms CatLib.HopfDouble.Pair.recover_action
+#print axioms CatLib.HopfDouble.Pair.recover_central
+#print axioms CatLib.HopfDouble.Pair.recover_crossing
+#print axioms CatLib.HopfDouble.Pair.comparison_strict
+#print axioms CatLib.HopfDouble.Pair.strict

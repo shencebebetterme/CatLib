@@ -13,6 +13,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Antipodes
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CenterDuals
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Centralizable
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.LiftTensor
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Strict
 
 /-! # The double of a Hopf monad
 
@@ -321,3 +322,40 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #check CatLib.HopfDouble.Pair.lifted_counit
 #check CatLib.HopfDouble.Pair.stack_free
 #check CatLib.HopfDouble.Pair.lifted_delta
+
+-- Section 7.3, Proposition 7.5 and Theorem 7.6.
+#check CatLib.MonadAlgebras.Lifting.Action.recover
+#check CatLib.MonadAlgebras.Lifting.Action.unique
+#check CatLib.StrictMonoidal.inverse
+#check CatLib.HopfDouble.Centralizer.preserves
+#check CatLib.HopfDouble.Centralizer.strict
+#check CatLib.HopfDouble.Pair.actions
+#check CatLib.HopfDouble.Pair.omega
+#check CatLib.HopfDouble.Pair.omega_spec
+#check CatLib.HopfDouble.Pair.cell_eq
+#check CatLib.HopfDouble.Pair.exchange
+#check CatLib.HopfDouble.Pair.recover
+#check CatLib.HopfDouble.Pair.law
+#check CatLib.HopfDouble.Pair.law_iso
+#check CatLib.HopfDouble.Pair.double
+#check CatLib.HopfDouble.Pair.double_unit
+#check CatLib.HopfDouble.Pair.double_mul
+#check CatLib.HopfDouble.Pair.cross_tensor
+#check CatLib.HopfDouble.Pair.cross_one
+#check CatLib.HopfDouble.Pair.bimonad
+#check CatLib.HopfDouble.Pair.law_one
+#check CatLib.HopfDouble.Pair.law_tensor
+#check CatLib.HopfDouble.Pair.double_left
+#check CatLib.HopfDouble.Pair.double_right
+#check CatLib.HopfDouble.Pair.double_hopf
+#check CatLib.HopfDouble.Pair.comparison
+#check CatLib.HopfDouble.Pair.comparison_iso
+#check CatLib.HopfDouble.Pair.iso
+#check CatLib.HopfDouble.Pair.over
+#check CatLib.HopfDouble.Pair.comparison_center
+#check CatLib.HopfDouble.Pair.comparison_action
+#check CatLib.HopfDouble.Pair.recover_action
+#check CatLib.HopfDouble.Pair.recover_central
+#check CatLib.HopfDouble.Pair.recover_crossing
+#check CatLib.HopfDouble.Pair.comparison_strict
+#check CatLib.HopfDouble.Pair.strict
