@@ -16,6 +16,7 @@ import CatLib.FusionCategory.Deligne.ReverseClasses
 import CatLib.TensorCategory.Factorization.ExtensionEquivalence
 import CatLib.FusionCategory.Deligne.GroupTheoreticalPartner
 import CatLib.FusionCategory.Deligne.SubgroupExtension
+import CatLib.FusionCategory.Deligne.RepresentationKernel
 
 /-! # Exact factorization with no ambient braiding -/
 
@@ -164,3 +165,23 @@ example {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionC
 #print axioms CatLib.GroupTheoreticalCategory.multiplication_cochain
 #print axioms CatLib.GroupTheoreticalCategory.subgroup_witness
 #print axioms CatLib.GroupTheoreticalCategory.subgroup_extension
+
+-- Example 4.3 with both fixed kernels and finite group coordinates.
+#print axioms CatLib.RelativeSequence.MixedAt
+#print axioms CatLib.RelativeSequence.mixed_at
+#print axioms CatLib.GroupTheoreticalCategory.graded_kernel
+#print axioms CatLib.FiniteFunctions.restrictSubgroup
+#print axioms CatLib.FiniteFunctions.restrictSubgroup_surjective
+#print axioms CatLib.FiniteFunctions.cochainUnit
+#print axioms CatLib.FiniteFunctions.eval_cochain
+#print axioms CatLib.FiniteFunctions.eval_cochain_inv
+#print axioms CatLib.FiniteFunctions.cochainTwist
+#print axioms CatLib.FiniteFunctions.cochain_boundary
+#print axioms CatLib.FiniteFunctions.evaluations
+#print axioms CatLib.FiniteFunctions.evaluations_injective
+#print axioms CatLib.FiniteFunctions.evaluationBasis
+#print axioms CatLib.FiniteFunctions.evaluationBasis_apply
+#print axioms CatLib.CoordinateCocycle.semisimple_pair
+#print axioms CatLib.CoordinateCocycle.FusionExtensions
+#print axioms CatLib.CoordinateCocycle.fusion_representation
+#print axioms CatLib.CoordinateCocycle.group_kernel

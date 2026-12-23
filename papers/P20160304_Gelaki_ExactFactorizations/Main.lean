@@ -18,6 +18,7 @@ public import CatLib.FusionCategory.Deligne.ReverseClasses
 public import CatLib.TensorCategory.Factorization.ExtensionEquivalence
 public import CatLib.FusionCategory.Deligne.GroupTheoreticalPartner
 public import CatLib.FusionCategory.Deligne.SubgroupExtension
+public import CatLib.FusionCategory.Deligne.RepresentationKernel
 
 /-! # Exact factorizations and extensions of fusion categories
 
@@ -164,3 +165,23 @@ open CatLib.ClosedSimpleClasses
 #check CatLib.GroupTheoreticalCategory.multiplication_cochain
 #check CatLib.GroupTheoreticalCategory.subgroup_witness
 #check CatLib.GroupTheoreticalCategory.subgroup_extension
+
+-- Example 4.3 with both fixed kernels and finite group coordinates.
+#check CatLib.RelativeSequence.MixedAt
+#check CatLib.RelativeSequence.mixed_at
+#check CatLib.GroupTheoreticalCategory.graded_kernel
+#check CatLib.FiniteFunctions.restrictSubgroup
+#check CatLib.FiniteFunctions.restrictSubgroup_surjective
+#check CatLib.FiniteFunctions.cochainUnit
+#check CatLib.FiniteFunctions.eval_cochain
+#check CatLib.FiniteFunctions.eval_cochain_inv
+#check CatLib.FiniteFunctions.cochainTwist
+#check CatLib.FiniteFunctions.cochain_boundary
+#check CatLib.FiniteFunctions.evaluations
+#check CatLib.FiniteFunctions.evaluations_injective
+#check CatLib.FiniteFunctions.evaluationBasis
+#check CatLib.FiniteFunctions.evaluationBasis_apply
+#check CatLib.CoordinateCocycle.semisimple_pair
+#check CatLib.CoordinateCocycle.FusionExtensions
+#check CatLib.CoordinateCocycle.fusion_representation
+#check CatLib.CoordinateCocycle.group_kernel

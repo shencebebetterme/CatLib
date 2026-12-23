@@ -21,14 +21,14 @@ namespace CatLib.FiniteFunctions
 open TensorProduct FiniteDual TensorLeg
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency false
-variable {k G : Type*} [Field k] [CommGroup G] [Finite G]
+variable {k G : Type*} [Field k] [Group G] [Finite G]
 local notation "H" => G → k
 local notation "T₂" => (G → k) ⊗[k] (G → k)
 local notation "T₃" => (G → k) ⊗[k] ((G → k) ⊗[k] (G → k))
 local notation "Δ" => Bialgebra.comulAlgHom k (G → k)
 
 section Points
-omit [CommGroup G] [Finite G]
+omit [Group G] [Finite G]
 
 /-- Multiplicative evaluation of a two-tensor. -/
 def eval₂ (k : Type*) [Field k] (x y : G) : (G → k) ⊗[k] (G → k) →ₐ[k] k :=
@@ -83,6 +83,18 @@ theorem eval₃_outerTwo (x y z : G) (t : T₂) :
   | tmul a b => simp
 
 end Points
+
+theorem eval_counit_left (x : G) (t : T₂) :
+    TensorProduct.lid k H ((Coalgebra.counit (R := k)).rTensor H t) x = eval₂ k 1 x t := by
+  induction t using TensorProduct.inductionOn with
+  | tmul a c => rfl
+  | add _ _ ha hc => simp only [map_add, Pi.add_apply, ha, hc]
+
+theorem eval_counit_right (x : G) (t : T₂) :
+    TensorProduct.rid k H ((Coalgebra.counit (R := k)).lTensor H t) x = eval₂ k x 1 t := by
+  induction t using TensorProduct.inductionOn with
+  | tmul a c => exact mul_comm (c 1) (a x)
+  | add _ _ ha hc => simp only [map_add, Pi.add_apply, ha, hc]
 
 theorem eval₂_comul (x y : G) (a : H) :
     eval₂ k x y ((Δ) a) = a (x*y) := comul_apply _ _ _

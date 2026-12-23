@@ -55,3 +55,12 @@ For the notation M(L₃,ψ₃), [DualModel.Sends and common_witness](../../CatLi
 [The subgroup version](../../CatLib/FusionCategory/Deligne/SubgroupExtension.lean) starts with the finite group G₁, associator and both pairs (L₁,ψ₁) and (L₃,ψ₃). With the differential dψ(a,b,c) = ψ(b,c)ψ(a,bc)/(ψ(ab,c)ψ(a,b)), the multiplication cochain in CatLib is ψ⁻¹ when dψ = ω|L. The theorem also allows the restriction to L₃ to be any coboundary.
 
 The kernel is the category of bimodules over the first subgroup algebra. The kernel module is the category of [mixed bimodules](../../CatLib/FusionCategory/Deligne/MixedBimodules.lean). Its action is precomposition transported by evaluation at the regular module. The proof establishes semisimplicity and indecomposability and identifies the dual in (4) with the bimodules over the second algebra. For any fusion quotient, [prescribed_partner](../../CatLib/FusionCategory/Deligne/PrescribedPartner.lean) keeps both monoidal comparisons on the specified middle dual. [Reversing the tensor product](../../CatLib/TensorCategory/Factorization/Unreverse.lean) gives the two fusion images in the order C(G₁,ω₁,L₃,ψ₃) followed by the quotient.
+
+## Example 4.3
+
+Both parts of [the example](https://arxiv.org/pdf/1603.01568v2#page=10) work with an arbitrary fusion quotient. In particular the quotient can be Vec(G₂,ω₂).
+
+* For Rep(G₁), [group_kernel](../../CatLib/FusionCategory/Deligne/RepresentationKernel.lean) takes G₁, a subgroup L₃ and a normalized scalar two-cocycle ψ₃. [Restriction of functions](../../CatLib/HopfAlgebra/Functions/SubgroupCocycle.lean) is the surjective Hopf map k^G₁ → k^L₃. The tensor twist evaluates to ψ₃⁻¹, and its boundary is trivial. The [evaluation basis](../../CatLib/HopfAlgebra/Functions/EvaluationBasis.lean) identifies the convolution dual of k^G₁ with k[G₁] as a bialgebra. The kernel module is the category of k[G₁]–k^ψ₃[L₃] bimodules in sheaves on G₁. The comparison uses the standard fiber functor and its presentation by the convolution algebra.
+* For Vec(G₁,ω₁), [graded_kernel](../../CatLib/FusionCategory/Deligne/KernelExamples.lean) acts directly on the category of right modules over the twisted subgroup algebra. Its Morita witness uses relative tensor product with bimodules.
+
+In each case the dual in bimodule order gives the first factor, and the second is the given quotient. The proofs retain both embeddings in the same fusion middle category.

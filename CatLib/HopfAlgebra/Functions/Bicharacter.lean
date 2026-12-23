@@ -57,18 +57,6 @@ def bicharacterUnit : T₂ˣ where
     eval₂ k x y (bicharacterUnit b).val = ↑(b x y) :=
   eval₂_functionTensor (k := k) (fun x y => ↑(b x y)) x y
 
-theorem eval_counit_left (x : G) (t : T₂) :
-    TensorProduct.lid k H ((Coalgebra.counit (R := k)).rTensor H t) x = eval₂ k 1 x t := by
-  induction t using TensorProduct.inductionOn with
-  | tmul a c => rfl
-  | add _ _ ha hc => simp only [map_add, Pi.add_apply, ha, hc]
-
-theorem eval_counit_right (x : G) (t : T₂) :
-    TensorProduct.rid k H ((Coalgebra.counit (R := k)).lTensor H t) x = eval₂ k x 1 t := by
-  induction t using TensorProduct.inductionOn with
-  | tmul a c => exact mul_comm (c 1) (a x)
-  | add _ _ ha hc => simp only [map_add, Pi.add_apply, ha, hc]
-
 /-- Bilinearity implies the normalized two-cocycle identity. -/
 theorem bicharacterTwist : IsBialgebraTwist k (bicharacterUnit b) where
   counit_left := by ext x; simp [eval_counit_left]
