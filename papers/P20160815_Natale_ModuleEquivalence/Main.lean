@@ -6,6 +6,7 @@ Created: 2026-12-18 01:34:34 +08:00
 module
 
 public import CatLib.FusionCategory.Pointed.ConjugateAlgebra
+public import CatLib.FusionCategory.Pointed.FiberScalarExample
 
 /-! # On the Equivalence of Module Categories over a Group-Theoretical Fusion Category
 
@@ -40,3 +41,30 @@ open CatLib CatLib.TwistedGradedVec CatLib.TwistedGradedVec.SubgroupDatum
 #check GradedVec.SubgroupAlgebra.iso_iff_rescaling
 #check scalar_iff_iso
 #check equivalent_iff_conjugate_algebra
+
+-- Lemmas 3.3 and 3.5, the projective action and its scalar correction.
+#check Natale.inverseScalar
+#check Natale.printedScalar
+#check Natale.fractions
+#check Natale.fractions_eq
+#check Natale.multiplier
+#check Natale.printed
+#check Natale.printed_eq
+#check SubgroupDatum.stabilizer
+#check SubgroupDatum.translate
+#check SubgroupDatum.scalar
+#check SubgroupDatum.scalar_cocycle
+#check SubgroupDatum.printed_comparison
+#check SubgroupDatum.printed_cocycle
+#check SubgroupDatum.leftEquiv
+#check SubgroupDatum.rightEquiv
+#check SubgroupDatum.operator
+#check SubgroupDatum.operator_spec
+#check SubgroupDatum.operator_mul
+#check SubgroupDatum.rescaled_mul
+#check Natale.Cyclic.cocycle
+#check Natale.Cyclic.normalized
+#check Natale.Cyclic.direct
+#check Natale.Cyclic.printed_value
+#check Natale.Cyclic.printed_failure
+#check Natale.Cyclic.sign_failure
