@@ -14,6 +14,7 @@ import CatLib.FusionCategory.Center.NondegenerateRepresentative
 import CatLib.FusionCategory.Center.FullCenterDimension
 import CatLib.FusionCategory.Center.FullCenterFactors
 import CatLib.FusionCategory.Morita.RelativeEndFormula
+import CatLib.FusionCategory.Morita.LeftEnd
 
 /-! # Morita classes of algebras in modular tensor categories
 
@@ -202,3 +203,26 @@ open CatLib FusionCenter
 #print axioms CatLib.FrobeniusPairing.MatrixEnd.formulas
 #print axioms CatLib.Bimodule.nondegenerate_of_rep
 #print axioms CatLib.Bimodule.nondegenerate_relative
+
+-- The specified left module, with no internal-Hom data supplied.
+#print axioms CatLib.FrobeniusPairing.LeftEnd.cap
+#print axioms CatLib.FrobeniusPairing.LeftEnd.action
+#print axioms CatLib.FrobeniusPairing.LeftEnd.lower_balanced
+#print axioms CatLib.FrobeniusPairing.LeftEnd.raise_balanced
+#print axioms CatLib.FrobeniusPairing.LeftEnd.split
+#print axioms CatLib.FrobeniusPairing.LeftEnd.balanced
+#print axioms CatLib.FrobeniusPairing.LeftEnd.factor
+#print axioms CatLib.FrobeniusPairing.LeftEnd.comparison
+#print axioms CatLib.FrobeniusPairing.LeftEnd.comparison_π
+#print axioms CatLib.FrobeniusPairing.LeftEnd.projection
+#print axioms CatLib.FrobeniusPairing.LeftEnd.projector
+#print axioms CatLib.FrobeniusPairing.LeftEnd.unit
+#print axioms CatLib.FrobeniusPairing.LeftEnd.mul
+#print axioms CatLib.FrobeniusPairing.LeftEnd.linear_iff
+#print axioms CatLib.FrobeniusPairing.LeftEnd.dualEnd
+#print axioms CatLib.FrobeniusPairing.LeftEnd.simple_iff
+#print axioms CatLib.FrobeniusPairing.LeftEnd.representation
+#print axioms CatLib.FrobeniusPairing.LeftEnd.quotient
+#print axioms CatLib.FrobeniusPairing.LeftEnd.algebra
+#print axioms CatLib.FrobeniusPairing.LeftEnd.formulas
+#print axioms CatLib.Bimodule.left_representative

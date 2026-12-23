@@ -14,6 +14,7 @@ public import CatLib.FusionCategory.Center.NondegenerateRepresentative
 public import CatLib.FusionCategory.Center.FullCenterDimension
 public import CatLib.FusionCategory.Center.FullCenterFactors
 public import CatLib.FusionCategory.Morita.RelativeEndFormula
+public import CatLib.FusionCategory.Morita.LeftEnd
 
 /-! # Morita classes of algebras in modular tensor categories
 
@@ -202,3 +203,26 @@ open CatLib FusionCenter
 #check CatLib.FrobeniusPairing.MatrixEnd.formulas
 #check CatLib.Bimodule.nondegenerate_of_rep
 #check CatLib.Bimodule.nondegenerate_relative
+
+-- The specified left module, with no internal-Hom data supplied.
+#check CatLib.FrobeniusPairing.LeftEnd.cap
+#check CatLib.FrobeniusPairing.LeftEnd.action
+#check CatLib.FrobeniusPairing.LeftEnd.lower_balanced
+#check CatLib.FrobeniusPairing.LeftEnd.raise_balanced
+#check CatLib.FrobeniusPairing.LeftEnd.split
+#check CatLib.FrobeniusPairing.LeftEnd.balanced
+#check CatLib.FrobeniusPairing.LeftEnd.factor
+#check CatLib.FrobeniusPairing.LeftEnd.comparison
+#check CatLib.FrobeniusPairing.LeftEnd.comparison_π
+#check CatLib.FrobeniusPairing.LeftEnd.projection
+#check CatLib.FrobeniusPairing.LeftEnd.projector
+#check CatLib.FrobeniusPairing.LeftEnd.unit
+#check CatLib.FrobeniusPairing.LeftEnd.mul
+#check CatLib.FrobeniusPairing.LeftEnd.linear_iff
+#check CatLib.FrobeniusPairing.LeftEnd.dualEnd
+#check CatLib.FrobeniusPairing.LeftEnd.simple_iff
+#check CatLib.FrobeniusPairing.LeftEnd.representation
+#check CatLib.FrobeniusPairing.LeftEnd.quotient
+#check CatLib.FrobeniusPairing.LeftEnd.algebra
+#check CatLib.FrobeniusPairing.LeftEnd.formulas
+#check CatLib.Bimodule.left_representative
