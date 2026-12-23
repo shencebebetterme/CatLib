@@ -27,6 +27,8 @@ public import CatLib.TensorCategory.Module.ActionEnd.GaussSum
 public import CatLib.TensorCategory.Module.ActionEnd.Cubic
 public import CatLib.TensorCategory.Module.ActionEnd.ModularAction
 public import CatLib.TensorCategory.Module.ActionEnd.DualCoproduct
+public import CatLib.TensorCategory.Module.ActionEnd.SerreUniqueness
+public import CatLib.TensorCategory.Module.ActionEnd.SerreLift
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -444,3 +446,21 @@ open CatLib
 #check AdjointEnd.integral_sign
 #check AdjointEnd.integral_relations
 #check AdjointEnd.integral_action
+
+-- Uniqueness in Definition 5.5.
+#check ActionEnd.Serre.comparison
+#check ActionEnd.Serre.comparison_pair
+#check ActionEnd.Serre.comparison_unique
+
+-- Module functor coherence in (5.3).
+#check ActionEnd.Serre.source_eq
+#check ActionEnd.Serre.source_pre
+#check ActionEnd.Serre.source_act
+#check ActionEnd.Serre.source_unit
+#check ActionEnd.Serre.source_tensor
+#check ActionEnd.Serre.source_target
+#check ActionEnd.Serre.pairing_twist
+#check ActionEnd.Serre.twist_unique
+#check ActionEnd.Serre.liftPair_twist
+#check ActionEnd.Serre.twist_unit
+#check ActionEnd.Serre.twist_assoc
