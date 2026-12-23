@@ -23,6 +23,7 @@ public import CatLib.FusionCategory.NearIntegral.TraceTest
 public import CatLib.FusionCategory.NearIntegral.TraceBound
 public import CatLib.FusionCategory.NearIntegral.Spectrum.Cubic
 public import CatLib.FusionCategory.NearIntegral.Spectrum.PairBound
+public import CatLib.FusionCategory.NearIntegral.Odd
 
 /-! # Near-integral fusion
 
@@ -432,3 +433,22 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.pair_bound
 #check IsNearIntegralAt.Spectrum.Column.bounded
 #check IsNearIntegralAt.Spectrum.reduced_bounds
+
+-- Odd integral dimension, dual pairs and the ordinary subcategory.
+#check OddDimension.Data.indicator_zero
+#check OddDimension.Data.nonselfdual
+#check OddDimension.Data.odd_simple
+#check OddDimension.Data.mass_rank
+#check OddDimension.Data.divides
+#check OddDimension.Data.paired_mass
+#check OddDimension.Data.paired_rank
+#check OddDimension.Data.repeated
+#check OddDimension.Data.commutative
+#check OddDimension.data
+#check OddDimension.odd_dimensions
+#check OddDimension.rank
+#check OddDimension.commutative
+#check IsNearIntegralAt.complement_size
+#check IsNearIntegralAt.commutative_of_complement
+#check IsNearIntegralAt.odd_rank
+#check IsNearIntegralAt.commutative_of_odd

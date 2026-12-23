@@ -108,6 +108,14 @@ A [hypothetical repetition](../../CatLib/FusionCategory/NearIntegral/Eight/Patte
 
 Lean checks both the completeness of the searches and their outputs by kernel reduction.
 
+### Odd-dimensional complements through ambient rank thirteen
+
+[OddDimension](../../CatLib/FusionCategory/Dimension/Odd/Perron.lean) applies to any complex fusion category of odd integer FP dimension N. The exponent is odd, so squaring the twists is a Galois operation. The [indicator formulas](../../CatLib/FusionCategory/Dimension/Odd/Duality.lean) then exclude every self-dual nonunit simple. In X ⊗ X* the unit occurs once and all other constituents occur in dual pairs. Thus all simple dimensions are odd and each nonunit pair contributes 2 modulo 16 to the global dimension. In particular N is congruent to the rank modulo 16.
+
+Apply the same pairing to the induced unit in the center. For each nonunit pair let v denote its vacuum multiplicity and t its simple dimension. Then the rank is 1 + 2∑v² and N = 1 + 2∑vt, with each t dividing N. Through rank twelve a repetition would give one pair with v = 2 and at most one other contributing pair with v = 1. [The divisibility and congruence](../../CatLib/FusionCategory/Dimension/Odd/Small.lean) exclude both possibilities.
+
+[Applying this to the complement](../../CatLib/FusionCategory/NearIntegral/Odd.lean) proves commutativity when N is odd and the ambient rank is at most thirteen. It also gives the ambient rank modulo 16 as N + 1 in every rank. These results allow rational global FP dimension.
+
 ### Proposition 4.4 in arbitrary rank under arithmetic hypotheses
 
 [Squarefree](../../CatLib/FusionCategory/NearIntegral/Squarefree.lean) proves commutativity when κ = mN, gcd(m,N) = 1 and Δ = m²N + 4 is squarefree. In particular this covers κ = N with N + 4 squarefree. The proof also constructs a lift to the Drinfeld center for every ordinary simple. It assumes irrational global FP dimension and uses no classification of the complement.
@@ -175,6 +183,6 @@ The ordinary simples admitting central lifts form such a subcategory. Consequent
 
 ## Remaining scope
 
-**Proposition 4.4 remains open here for arbitrary nonpointed complements.** Any remaining counterexample has rank at least nine and must have trace bound at least four. In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. The earlier pointed argument uses pointedness both to compute the induction multiplicity and to evaluate the character on the ordinary part of F I(1).
+**Proposition 4.4 remains open here for arbitrary nonpointed complements.** Any remaining counterexample has rank at least nine and must have trace bound at least four. For odd N the ambient rank must be at least fourteen. In [equations (21)–(25)](https://arxiv.org/pdf/2407.15955#page=18), the unweighted sum of N/fφ is at most N. The sum weighted by the representation dimensions already equals N by (21). Its equality to N cannot by itself force each dimension to equal one. The earlier pointed argument uses pointedness both to compute the induction multiplicity and to evaluate the character on the ordinary part of F I(1).
 
 The case tables of Section 5 are outside the selected targets.

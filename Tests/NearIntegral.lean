@@ -21,6 +21,7 @@ import CatLib.FusionCategory.NearIntegral.TraceTest
 import CatLib.FusionCategory.NearIntegral.TraceBound
 import CatLib.FusionCategory.NearIntegral.Spectrum.Cubic
 import CatLib.FusionCategory.NearIntegral.Spectrum.PairBound
+import CatLib.FusionCategory.NearIntegral.Odd
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -435,3 +436,22 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Spectrum.Column.pair_bound
 #print axioms IsNearIntegralAt.Spectrum.Column.bounded
 #print axioms IsNearIntegralAt.Spectrum.reduced_bounds
+
+-- Odd integral dimension, dual pairs and the ordinary subcategory.
+#print axioms OddDimension.Data.indicator_zero
+#print axioms OddDimension.Data.nonselfdual
+#print axioms OddDimension.Data.odd_simple
+#print axioms OddDimension.Data.mass_rank
+#print axioms OddDimension.Data.divides
+#print axioms OddDimension.Data.paired_mass
+#print axioms OddDimension.Data.paired_rank
+#print axioms OddDimension.Data.repeated
+#print axioms OddDimension.Data.commutative
+#print axioms OddDimension.data
+#print axioms OddDimension.odd_dimensions
+#print axioms OddDimension.rank
+#print axioms OddDimension.commutative
+#print axioms IsNearIntegralAt.complement_size
+#print axioms IsNearIntegralAt.commutative_of_complement
+#print axioms IsNearIntegralAt.odd_rank
+#print axioms IsNearIntegralAt.commutative_of_odd
