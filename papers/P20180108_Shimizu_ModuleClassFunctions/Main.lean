@@ -29,6 +29,7 @@ public import CatLib.TensorCategory.Module.ActionEnd.ModularAction
 public import CatLib.TensorCategory.Module.ActionEnd.DualCoproduct
 public import CatLib.TensorCategory.Module.ActionEnd.SerreUniqueness
 public import CatLib.TensorCategory.Module.ActionEnd.SerreLift
+public import CatLib.TensorCategory.Module.ActionEnd.SerreComparison
 
 /-! # Further results on the structure of (co)ends in finite tensor categories
 
@@ -464,3 +465,20 @@ open CatLib
 #check ActionEnd.Serre.liftPair_twist
 #check ActionEnd.Serre.twist_unit
 #check ActionEnd.Serre.twist_assoc
+
+-- Definition 5.5 and the two bimodule squares in Appendix B.
+#check ActionEnd.Serre.right_square
+#check ActionEnd.Serre.left_square
+#check ActionEnd.Serre.RightSquare
+#check ActionEnd.Serre.LeftSquare
+#check ActionEnd.Serre.duality_right
+#check ActionEnd.Serre.duality_left
+#check ActionEnd.Serre.unique_twist
+#check ActionEnd.Serre.comparison_internal
+#check ActionEnd.Serre.comparison_internal_unique
+#check ActionEnd.Serre.LeftSquare.intertwines
+#check ActionEnd.Serre.NaturalDuality
+#check ActionEnd.Serre.NaturalDuality.pairing
+#check ActionEnd.Serre.canonical_natural
+#check ActionEnd.Serre.naturalIso
+#check ActionEnd.Serre.unique_internal
