@@ -21,6 +21,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.AlgebraDoubl
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.BothSides
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.ScalarCoend
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.DoubleFormula
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Ordered
 
 /-! # The double of a Hopf monad
 
@@ -584,3 +585,17 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #check CatLib.HopfDouble.Braided.Double.first_formula
 #check CatLib.HopfDouble.Braided.Double.second_formula
 #check CatLib.HopfDouble.Braided.Double.diagram
+
+-- The two products, Section 8.7 and the lifted action of Remark 8.11.
+#check CatLib.HopfDouble.Relative.product_forward
+#check CatLib.HopfDouble.Relative.product_reverse
+#check CatLib.HopfDouble.Relative.transport_product
+#check CatLib.HopfDouble.Braided.Insert.compare
+#check CatLib.HopfDouble.Braided.Insert.forward_product
+#check CatLib.HopfDouble.Braided.Insert.omega
+#check CatLib.HopfDouble.Braided.Insert.component
+#check CatLib.HopfDouble.Braided.Insert.invertible
+#check CatLib.HopfDouble.Braided.Insert.inverse
+#check CatLib.HopfDouble.Braided.Insert.lifted
+#check CatLib.HopfDouble.Braided.Insert.unit_action
+#check CatLib.HopfDouble.Braided.Insert.coend
