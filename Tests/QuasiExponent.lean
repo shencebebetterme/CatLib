@@ -26,6 +26,7 @@ import CatLib.HopfAlgebra.Quantum.MinusculeBounds
 import CatLib.HopfAlgebra.Quantum.ClassicalBounds
 import CatLib.HopfAlgebra.Quantum.OddVectorBounds
 import CatLib.HopfAlgebra.Quantum.SimplePowers
+import CatLib.HopfAlgebra.Quantum.LiteralPresentation
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -528,3 +529,30 @@ open CatLib
 #print axioms QuantumGroup.Oscillator.shift_independent
 #print axioms QuantumGroup.Oscillator.admissible
 #print axioms QuantumGroup.Oscillator.infinite
+
+-- Section 5, the Hopf ideal omitted by the literal reading of the presentation.
+#print axioms skew_span_hopf
+#print axioms QuantumGroup.skew_E_pow
+#print axioms QuantumGroup.skew_F_pow
+#print axioms QuantumGroup.simpleIdeal_hopf
+#print axioms QuantumGroup.finite_simple_powers
+#print axioms QuantumGroup.SingleEdge.parameter
+#print axioms QuantumGroup.SingleEdge.coproduct_root
+#print axioms QuantumGroup.SingleEdge.toral_root
+#print axioms QuantumGroup.SingleEdge.torus_one
+#print axioms QuantumGroup.SingleEdge.torus_two
+#print axioms QuantumGroup.SingleEdge.twist_left
+#print axioms QuantumGroup.SingleEdge.twist_right
+#print axioms QuantumGroup.SingleEdge.plane_outer
+#print axioms QuantumGroup.SingleEdge.plane_first
+#print axioms QuantumGroup.SingleEdge.plane_last
+#print axioms QuantumGroup.SingleEdge.coproduct_power
+#print axioms QuantumGroup.SingleEdge.primitive_power
+#print axioms QuantumGroup.SingleEdge.finite_power
+#print axioms QuantumGroup.Oscillator.composite
+#print axioms QuantumGroup.Oscillator.unbounded
+#print axioms QuantumGroup.Oscillator.detects
+#print axioms QuantumGroup.Oscillator.diagonal
+#print axioms QuantumGroup.Oscillator.powerHopf
+#print axioms QuantumGroup.Oscillator.proper_hopf_ideal
+#print axioms QuantumGroup.Oscillator.order_five

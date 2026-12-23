@@ -106,6 +106,20 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   [all the displayed powers](../../CatLib/HopfAlgebra/Quantum/OscillatorPowers.lean).
   Yet (E₁E₂)ᵐ sends the basis vector at (0,0,0) to the one at (m,0,−m).
   The powers are linearly independent even in the universal quotient.
+- **Simplicity of the literal presentation.** For odd p > 2 the
+  [simple-root power ideal](../../CatLib/HopfAlgebra/Quantum/SimplePowerHopf.lean)
+  is a Hopf ideal by the [skew primitive criterion](../../CatLib/HopfAlgebra/Primitive/Ideal.lean).
+  On any single Dynkin edge the [coproduct calculation](../../CatLib/HopfAlgebra/Quantum/SingleEdgePower.lean)
+  shows that (EᵢEⱼ − qᵢEⱼEᵢ)ᵖ is primitive in this quotient.
+  In characteristic zero it therefore vanishes in every finite-dimensional
+  bialgebra image. In the [A₂ example](../../CatLib/HopfAlgebra/Quantum/CompositeRoot.lean)
+  this element acts by a nonzero translation on the oscillator module
+  and by zero on the defining module, where E₁ survives.
+  [Oscillator.order_five](../../CatLib/HopfAlgebra/Quantum/LiteralPresentation.lean)
+  verifies over ℂ that the determinant condition holds while the literal
+  presentation has a nonzero Hopf ideal strictly inside the augmentation
+  ideal. This leaves the theorem for the intended finite small quantum
+  group intact.
 - **Theorem 5.1, first layer.** [Toral separation](../../CatLib/HopfAlgebra/Quantum/ToralFaithful.lean)
   uses the adjugate matrix and coprimality with the determinant. Positivity and
   indecomposability of the Cartan matrix force every simple-root generator to survive

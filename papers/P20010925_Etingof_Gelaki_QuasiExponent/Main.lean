@@ -26,6 +26,7 @@ public import CatLib.HopfAlgebra.Quantum.MinusculeBounds
 public import CatLib.HopfAlgebra.Quantum.ClassicalBounds
 public import CatLib.HopfAlgebra.Quantum.OddVectorBounds
 public import CatLib.HopfAlgebra.Quantum.SimplePowers
+public import CatLib.HopfAlgebra.Quantum.LiteralPresentation
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -528,3 +529,30 @@ open CatLib
 #check QuantumGroup.Oscillator.shift_independent
 #check QuantumGroup.Oscillator.admissible
 #check QuantumGroup.Oscillator.infinite
+
+-- Section 5, the Hopf ideal omitted by the literal reading of the presentation.
+#check skew_span_hopf
+#check QuantumGroup.skew_E_pow
+#check QuantumGroup.skew_F_pow
+#check QuantumGroup.simpleIdeal_hopf
+#check QuantumGroup.finite_simple_powers
+#check QuantumGroup.SingleEdge.parameter
+#check QuantumGroup.SingleEdge.coproduct_root
+#check QuantumGroup.SingleEdge.toral_root
+#check QuantumGroup.SingleEdge.torus_one
+#check QuantumGroup.SingleEdge.torus_two
+#check QuantumGroup.SingleEdge.twist_left
+#check QuantumGroup.SingleEdge.twist_right
+#check QuantumGroup.SingleEdge.plane_outer
+#check QuantumGroup.SingleEdge.plane_first
+#check QuantumGroup.SingleEdge.plane_last
+#check QuantumGroup.SingleEdge.coproduct_power
+#check QuantumGroup.SingleEdge.primitive_power
+#check QuantumGroup.SingleEdge.finite_power
+#check QuantumGroup.Oscillator.composite
+#check QuantumGroup.Oscillator.unbounded
+#check QuantumGroup.Oscillator.detects
+#check QuantumGroup.Oscillator.diagonal
+#check QuantumGroup.Oscillator.powerHopf
+#check QuantumGroup.Oscillator.proper_hopf_ideal
+#check QuantumGroup.Oscillator.order_five
