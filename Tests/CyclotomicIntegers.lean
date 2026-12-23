@@ -31,6 +31,7 @@ import CatLib.OperatorAlgebra.Subfactor.Index
 import CatLib.OperatorAlgebra.Subfactor.CStar
 import CatLib.OperatorAlgebra.Subfactor.Obstructions
 import CatLib.OperatorAlgebra.Subfactor.Stabilization
+import CatLib.OperatorAlgebra.Subfactor.FullProjection
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -689,3 +690,22 @@ open CatLib CatLib.CyclotomicMean
 #print axioms CatLib.Subfactor.Embedding.Stabilizes
 #print axioms CatLib.Subfactor.Embedding.stabilizes_iff
 #print axioms CatLib.Subfactor.Embedding.Amplification.cyclotomic_of_stabilizes
+
+-- Consequences of finite index before imposing finite depth.
+#print axioms CatLib.Subfactor.Frame.Orthogonal.adjoint
+#print axioms CatLib.Subfactor.Frame.Adj.positive
+#print axioms CatLib.Subfactor.Compatible.adjoint
+#print axioms CatLib.Subfactor.Basis.power_compatible
+#print axioms CatLib.Subfactor.Frame.trace_nonneg
+#print axioms CatLib.Subfactor.Compatible.split
+#print axioms CatLib.Subfactor.Compatible.finite
+#print axioms CatLib.Subfactor.Compatible.bound
+#print axioms CatLib.Subfactor.Compatible.semisimple
+#print axioms CatLib.Subfactor.Basis.hom_finite
+#print axioms CatLib.Subfactor.Basis.power_dim
+#print axioms CatLib.Subfactor.Basis.hom_bound
+#print axioms CatLib.Subfactor.Basis.end_power
+#print axioms CatLib.Subfactor.Embedding.Amplification.level
+#print axioms CatLib.Subfactor.Embedding.Amplification.level_bound
+#print axioms CatLib.Subfactor.Embedding.Amplification.finite_depth_iff
+#print axioms CatLib.Subfactor.Embedding.Amplification.cyclotomic_of_full
