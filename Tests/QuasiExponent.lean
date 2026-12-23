@@ -11,6 +11,7 @@ import CatLib.HopfAlgebra.QuasiExponent.Twist
 import CatLib.Models.FiniteGroupRepresentations.IsocategoricalExponent
 import CatLib.HopfAlgebra.QuasiExponent.Opposite
 import CatLib.HopfAlgebra.QuasiExponent.Double
+import CatLib.HopfAlgebra.QuasiExponent.Filtered
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -132,3 +133,30 @@ open CatLib
 #print axioms QuasiExponent.to_double
 #print axioms QuasiExponent.exponent_double
 #print axioms QuasiExponent.double
+
+-- Filtered and graded Hopf algebras, nilpotent quotients and the Chevalley property.
+#print axioms QuasiExponent.convolution_pow_mem
+#print axioms QuasiExponent.convolution_nilpotent
+#print axioms QuasiExponent.nilpotent_kernel
+#print axioms QuasiExponent.groupLike_quotient
+#print axioms QuasiExponent.pivotal_quotient
+#print axioms QuasiExponent.triangular_chevalley
+#print axioms SplitGrading.bounded
+#print axioms SplitGrading.conv_zero_stage
+#print axioms SplitGrading.conv_nilpotent
+#print axioms SplitGrading.conv_filtered
+#print axioms SplitGrading.gr_conv
+#print axioms SplitGrading.conv_one_filtered
+#print axioms SplitGrading.gr_conv_one
+#print axioms SplitGrading.gr_conv_pow
+#print axioms SplitGrading.gr_conv_nilpotent_iff
+#print axioms SplitGrading.gr_end_pow
+#print axioms SplitGrading.gr_unipotent
+#print axioms SplitGrading.gr_order
+#print axioms SplitGrading.gr_square_order
+#print axioms SplitGrading.gr_shift
+#print axioms SplitGrading.gr_power
+#print axioms SplitGrading.gr_sub
+#print axioms SplitGrading.gr_qexp
+#print axioms SplitGrading.filtered_qexp
+#print axioms SplitGrading.graded_qexp

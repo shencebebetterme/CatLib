@@ -46,6 +46,14 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   the center of Rep(H) proves [invariance under the Drinfeld double](../../CatLib/HopfAlgebra/QuasiExponent/Double.lean)
   over algebraically closed fields of characteristic zero. The bound m = 1 also
   gives invariance of the ordinary exponent in arbitrary characteristic.
+- **Lemma 4.2 and Proposition 4.3.** [Filtered convolution](../../CatLib/HopfAlgebra/AssociatedGraded/Convolution.lean)
+  preserves and reflects nilpotence on passage to the associated graded. A finite-order
+  filtered operator has the same order on its diagonal blocks in characteristic zero.
+  Applying both results to the [twisted powers and antipode](../../CatLib/HopfAlgebra/QuasiExponent/Filtered.lean)
+  proves invariance for every exhaustive nonnegative Hopf filtration, with any splitting
+  of the underlying vector space. The graded formula needs only the coproduct grading.
+  More generally, for any Hopf subalgebra A containing filtration degree zero,
+  qexp(H) is the least common multiple of qexp(A) and the order of S².
 - **Theorem 4.4 and Corollary 4.5.** The [pointed antipode bound](../../CatLib/HopfAlgebra/QuasiExponent/PointedAntipode.lean)
   follows by testing on grouplikes and skew primitives. Averaging on the
   dual detects the identity on the [first coradical stage](../../CatLib/HopfAlgebra/CoradicalFixed.lean).
@@ -56,7 +64,13 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   yield qexp(H) = exp(G(H)) and the consequences for twists.
   [Example 4.9](../../CatLib/Models/FiniteGroupRepresentations/IsocategoricalExponent.lean)
   gives equality of exponents for isocategorical groups.
+- **Proposition 4.13.** For a [Hopf quotient](../../CatLib/HopfAlgebra/QuasiExponent/NilpotentKernel.lean)
+  with nilpotent kernel the same least common multiple formula holds with A the quotient.
+  Grouplikes keep their orders since a finite-order unipotent in characteristic zero is
+  trivial. Consequently, if a grouplike implements S², then qexp(H) = qexp(A).
+  In the triangular case the Drinfeld element supplies this grouplike. The Chevalley
+  property gives a Hopf quotient with kernel the Jacobson radical, so A is semisimple
+  and the answer is exp(A).
 
-The direct pointed proof bypasses the deformation and grading arguments
-in 4.1–4.3. The reader leaves out Proposition 4.13 and the quantum group applications
-of §§4–5.
+The reader leaves out the family argument in Lemma 4.1 and the quantum group
+applications of §§4–5.

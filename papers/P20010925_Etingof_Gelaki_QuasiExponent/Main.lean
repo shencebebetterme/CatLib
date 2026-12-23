@@ -11,6 +11,7 @@ public import CatLib.HopfAlgebra.QuasiExponent.Twist
 public import CatLib.Models.FiniteGroupRepresentations.IsocategoricalExponent
 public import CatLib.HopfAlgebra.QuasiExponent.Opposite
 public import CatLib.HopfAlgebra.QuasiExponent.Double
+public import CatLib.HopfAlgebra.QuasiExponent.Filtered
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -132,3 +133,30 @@ open CatLib
 #check QuasiExponent.to_double
 #check QuasiExponent.exponent_double
 #check QuasiExponent.double
+
+-- Filtered and graded Hopf algebras, nilpotent quotients and the Chevalley property.
+#check QuasiExponent.convolution_pow_mem
+#check QuasiExponent.convolution_nilpotent
+#check QuasiExponent.nilpotent_kernel
+#check QuasiExponent.groupLike_quotient
+#check QuasiExponent.pivotal_quotient
+#check QuasiExponent.triangular_chevalley
+#check SplitGrading.bounded
+#check SplitGrading.conv_zero_stage
+#check SplitGrading.conv_nilpotent
+#check SplitGrading.conv_filtered
+#check SplitGrading.gr_conv
+#check SplitGrading.conv_one_filtered
+#check SplitGrading.gr_conv_one
+#check SplitGrading.gr_conv_pow
+#check SplitGrading.gr_conv_nilpotent_iff
+#check SplitGrading.gr_end_pow
+#check SplitGrading.gr_unipotent
+#check SplitGrading.gr_order
+#check SplitGrading.gr_square_order
+#check SplitGrading.gr_shift
+#check SplitGrading.gr_power
+#check SplitGrading.gr_sub
+#check SplitGrading.gr_qexp
+#check SplitGrading.filtered_qexp
+#check SplitGrading.graded_qexp
