@@ -10,6 +10,9 @@ public import CatLib.FusionCategory.Characters.Conjugacy.Maschke
 public import CatLib.FusionCategory.Characters.Conjugacy.FourierExample
 public import CatLib.FusionCategory.Characters.Conjugacy.Cyclotomic
 public import CatLib.FusionCategory.Characters.Conjugacy.Antipode
+public import CatLib.FusionCategory.Characters.Fourier.Trace
+public import CatLib.FusionCategory.Characters.Fourier.Unimodular
+public import CatLib.FusionCategory.Characters.Fourier.Duality
 
 /-! # The monoidal center and the character algebra
 
@@ -190,3 +193,45 @@ open CatLib FusionCenter
 #check CatLib.FusionCenter.CharacterTable.antipode_projector
 #check CatLib.FusionCenter.CharacterTable.antipode_involutive
 #check CatLib.FusionCenter.CharacterTable.normalized_unique
+
+-- Section 5, the Frobenius pairing, contraction against the counit and trace formula.
+#check CatLib.Contraction.first_eval
+#check CatLib.Contraction.second_eval
+#check CatLib.Contraction.closure_independent
+#check CatLib.FusionCenter.Integrals.central_perfect
+#check CatLib.FusionCenter.Integrals.frobeniusPairing
+#check CatLib.FusionCenter.Integrals.evaluation_eq
+#check CatLib.FusionCenter.Integrals.cup_eq
+#check CatLib.FusionCenter.Integrals.cap_eq
+#check CatLib.FusionCenter.Integrals.perfect
+#check CatLib.FusionCenter.Integrals.canonicalIntegral
+#check CatLib.FusionCenter.Integrals.canonical_spec
+#check CatLib.FusionCenter.Integrals.canonical_unique
+#check CatLib.FusionCenter.Integrals.cup_product
+#check CatLib.FusionCenter.Integrals.drinfeldTrace
+#check CatLib.FusionCenter.Integrals.closure_eq
+#check CatLib.FusionCenter.Integrals.trace_formula
+#check CatLib.FusionCenter.Integrals.class_trace
+
+-- Theorem 5.1 and Propositions 5.2 and 5.6.
+#check CatLib.Semisimple.identityRing
+#check CatLib.Semisimple.identity_semisimple
+#check CatLib.Semisimple.square_zero_identity
+#check CatLib.FusionCenter.Integrals.unimodular
+#check CatLib.FusionCenter.Integrals.trivial_iff
+#check CatLib.FusionCenter.Integrals.naturalAction
+#check CatLib.FusionCenter.Integrals.naturalAction_app
+#check CatLib.FusionCenter.Integrals.naturalAction_mul
+#check CatLib.FusionCenter.Integrals.square_of_zero
+#check CatLib.FusionCenter.Integrals.semisimple_iff
+
+-- The Fourier transform, equations (5.14)–(5.17), and comparison with the fusion case.
+#check CatLib.FusionCenter.Integrals.pull_mate
+#check CatLib.FusionCenter.Integrals.pull_injective
+#check CatLib.FusionCenter.Integrals.antipodal
+#check CatLib.FusionCenter.Integrals.antipodal_action
+#check CatLib.FusionCenter.Integrals.fourierTransform
+#check CatLib.FusionCenter.Integrals.twisted_inverse
+#check CatLib.FusionCenter.Integrals.fourier_inverse
+#check CatLib.FusionCenter.CharacterTable.antipode_eq
+#check CatLib.FusionCenter.CharacterTable.fourier_eq

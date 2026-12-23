@@ -6,7 +6,7 @@ Created: 2026-12-23 10:51:25 +08:00
 module
 
 public import CatLib.FusionCategory.Characters.Conjugacy.Integral
-public import CatLib.FusionCategory.Integrals.Operator
+public import CatLib.FusionCategory.Characters.Fourier.Duality
 
 /-! # Dual conjugation of the natural central action -/
 
@@ -100,5 +100,27 @@ theorem normalized_unique (l : (A) ⟶ 𝟙_ C) (h : IsCointegral a l)
     (eigen_iff k (dimension k p) x).mp (cointegral_mul k a p x h)
   rw [dimension_pair,v,map_smul,volume,smul_eq_mul] at e
   rw [v,map_smul,normalized_eq,eq_inv_of_mul_eq_one_left e]
+
+theorem antipode_eq (x : 𝟙_ C ⟶ (A)) : antipode k a p x = antipodal k a x := by
+  apply (naturalAction k a).injective
+  apply (pull_injective k)
+  apply End.ext
+  ext X
+  apply (rightAdjointMateEquiv X X).injective
+  rw [rightAdjointMateEquiv_apply,rightAdjointMateEquiv_apply]
+  change rightAdjointMate ((pullDual k _).asHom.app X) =
+    rightAdjointMate ((pullDual k _).asHom.app X)
+  rw [pull_mate,pull_mate,naturalAction_app,naturalAction_app,antipode_action,antipodal_action]
+
+/-- The table uses precisely the Fourier transform of Definition 5.8. -/
+theorem fourier_eq (n : (G) ≠ 0) (l : (U) ⟶ 𝟙_ (Center C)) (nz : l ≠ 0)
+    (e : pairing k (η₀) l.f = 1) :
+    fourier k a p n = fourierTransform k a (FusionCategory.isUnimodular k) l nz := by
+  have t := normalized_unique k a p l.f ((cointegral_iff a l.f).mpr ⟨l,rfl⟩) e
+  apply LinearEquiv.ext
+  intro x
+  change transform k a p x =
+    ((λ_ (A)).inv ≫ antipodal k a x ▷ (A) ≫ (μ₀) ≫ l.f) ≫ 𝟙 _
+  rw [transform,CharacterTable.left,antipode_eq,← t,comp_id,assoc,assoc]
 
 end CatLib.FusionCenter.CharacterTable

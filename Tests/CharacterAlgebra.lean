@@ -10,6 +10,9 @@ import CatLib.FusionCategory.Characters.Conjugacy.Maschke
 import CatLib.FusionCategory.Characters.Conjugacy.FourierExample
 import CatLib.FusionCategory.Characters.Conjugacy.Cyclotomic
 import CatLib.FusionCategory.Characters.Conjugacy.Antipode
+import CatLib.FusionCategory.Characters.Fourier.Trace
+import CatLib.FusionCategory.Characters.Fourier.Unimodular
+import CatLib.FusionCategory.Characters.Fourier.Duality
 
 /-! # The monoidal center and the character algebra
 
@@ -190,3 +193,45 @@ open CatLib FusionCenter
 #print axioms CatLib.FusionCenter.CharacterTable.antipode_projector
 #print axioms CatLib.FusionCenter.CharacterTable.antipode_involutive
 #print axioms CatLib.FusionCenter.CharacterTable.normalized_unique
+
+-- Section 5, the Frobenius pairing, contraction against the counit and trace formula.
+#print axioms CatLib.Contraction.first_eval
+#print axioms CatLib.Contraction.second_eval
+#print axioms CatLib.Contraction.closure_independent
+#print axioms CatLib.FusionCenter.Integrals.central_perfect
+#print axioms CatLib.FusionCenter.Integrals.frobeniusPairing
+#print axioms CatLib.FusionCenter.Integrals.evaluation_eq
+#print axioms CatLib.FusionCenter.Integrals.cup_eq
+#print axioms CatLib.FusionCenter.Integrals.cap_eq
+#print axioms CatLib.FusionCenter.Integrals.perfect
+#print axioms CatLib.FusionCenter.Integrals.canonicalIntegral
+#print axioms CatLib.FusionCenter.Integrals.canonical_spec
+#print axioms CatLib.FusionCenter.Integrals.canonical_unique
+#print axioms CatLib.FusionCenter.Integrals.cup_product
+#print axioms CatLib.FusionCenter.Integrals.drinfeldTrace
+#print axioms CatLib.FusionCenter.Integrals.closure_eq
+#print axioms CatLib.FusionCenter.Integrals.trace_formula
+#print axioms CatLib.FusionCenter.Integrals.class_trace
+
+-- Theorem 5.1 and Propositions 5.2 and 5.6.
+#print axioms CatLib.Semisimple.identityRing
+#print axioms CatLib.Semisimple.identity_semisimple
+#print axioms CatLib.Semisimple.square_zero_identity
+#print axioms CatLib.FusionCenter.Integrals.unimodular
+#print axioms CatLib.FusionCenter.Integrals.trivial_iff
+#print axioms CatLib.FusionCenter.Integrals.naturalAction
+#print axioms CatLib.FusionCenter.Integrals.naturalAction_app
+#print axioms CatLib.FusionCenter.Integrals.naturalAction_mul
+#print axioms CatLib.FusionCenter.Integrals.square_of_zero
+#print axioms CatLib.FusionCenter.Integrals.semisimple_iff
+
+-- The Fourier transform, equations (5.14)–(5.17), and comparison with the fusion case.
+#print axioms CatLib.FusionCenter.Integrals.pull_mate
+#print axioms CatLib.FusionCenter.Integrals.pull_injective
+#print axioms CatLib.FusionCenter.Integrals.antipodal
+#print axioms CatLib.FusionCenter.Integrals.antipodal_action
+#print axioms CatLib.FusionCenter.Integrals.fourierTransform
+#print axioms CatLib.FusionCenter.Integrals.twisted_inverse
+#print axioms CatLib.FusionCenter.Integrals.fourier_inverse
+#print axioms CatLib.FusionCenter.CharacterTable.antipode_eq
+#print axioms CatLib.FusionCenter.CharacterTable.fourier_eq

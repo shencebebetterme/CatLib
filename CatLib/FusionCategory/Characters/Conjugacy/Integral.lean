@@ -6,7 +6,7 @@ Created: 2026-12-23 10:49:35 +08:00
 module
 
 public import CatLib.FusionCategory.Characters.Conjugacy.Cointegral
-public import CatLib.FusionCategory.Integrals.ModularLaws
+public import CatLib.FusionCategory.Characters.Fourier.Pairing
 
 /-! # The integral is the projection onto the trivial simple -/
 
@@ -51,18 +51,6 @@ theorem counit_element (v : SimpleClass C → k) :
 theorem projector_counit : projector k a p (o) ≫ (ε₀) = 𝟙 _ := by
   rw [projector,counit_element,Pi.single_eq_same,one_smul]
 
-omit [Fintype (SimpleClass C)] [IsAlgClosed k] in
-theorem right_unit_action : rightAction a (𝟙_ C) = (μ₀) := by
-  have t := right_map a (𝟙 (𝟙_ C))
-  rw [I.map_id,Center.id_f,comp_id,id_whiskerRight,id_comp] at t
-  exact t
-
-omit [Fintype (SimpleClass C)] [IsAlgClosed k] in
-theorem left_unit_action : leftAction a (𝟙_ C) = (μ₀) := by
-  have t := left_map a (𝟙 (𝟙_ C))
-  rw [I.map_id,Center.id_f,comp_id,whiskerLeft_id,id_comp] at t
-  exact t
-
 theorem right_supported (v : SimpleClass C → k)
     (h : RightInvariant (μ₀) (ε₀) (elements k a p v)) :
     v (o) • projector k a p (o) = elements k a p v := by
@@ -87,7 +75,7 @@ theorem integral :
   obtain ⟨l,n⟩ := exists_nonzero k a d₀
   obtain ⟨x,⟨hx,e⟩,_⟩ := right_integrals k a d₀ l n (𝟙 (𝟙_ C))
   obtain ⟨v,rfl⟩ := (elements k a p).surjective x
-  have t := right_supported k a p v (by rw [← right_unit_action]; exact hx)
+  have t := right_supported k a p v (by rw [← unit_right k a]; exact hx)
   have z : v (o) ≠ 0 := by
     intro y
     rw [← t,y,zero_smul,zero_comp] at e
@@ -99,6 +87,6 @@ theorem integral :
   have s : projector k a p (o) ∈ Integrals.left k a (𝟙_ C) := by
     rw [(left_eq_right_iff k a d₀).mpr ⟨Iso.refl _⟩]
     exact r
-  exact ⟨by rw [← left_unit_action]; exact s,by rw [← right_unit_action]; exact r⟩
+  exact ⟨by rw [← unit_left k a]; exact s,by rw [← unit_right k a]; exact r⟩
 
 end CatLib.FusionCenter.CharacterTable
