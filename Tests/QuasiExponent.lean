@@ -19,6 +19,7 @@ import CatLib.HopfAlgebra.Quantum.BorelLayer
 import CatLib.HopfAlgebra.Quantum.BorelPairing
 import CatLib.HopfAlgebra.Quantum.PairedSimplicity
 import CatLib.HopfAlgebra.Quantum.TwistedElementary
+import CatLib.HopfAlgebra.Quantum.TwistedRank
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -343,3 +344,31 @@ open CatLib
 #print axioms SmallDegree.central_det
 #print axioms SmallDegree.commutative
 #print axioms QuantumGroup.Borel.elementary
+
+-- Theorem 5.7 via projective faithfulness and paired weights.
+#print axioms SmallDegree.Weight
+#print axioms SmallDegree.commuting
+#print axioms SmallDegree.ordinary
+#print axioms SmallDegree.weight_bound
+#print axioms SmallDegree.by_weights
+#print axioms SmallDegree.scalar
+#print axioms SmallDegree.character
+#print axioms SmallDegree.value
+#print axioms SmallDegree.evaluate
+#print axioms SmallDegree.weight_exists
+#print axioms SmallDegree.cardinal
+#print axioms SmallDegree.projective_bound
+#print axioms SmallDegree.inverse_weight
+#print axioms SmallDegree.selfdual_bound
+#print axioms SmallDegree.rank_le
+#print axioms TwistedBy.rightAntipode
+#print axioms TwistedBy.conjugation
+#print axioms TwistedBy.conjugation_tmul
+#print axioms TwistedBy.adjoint
+#print axioms TwistedBy.adjoint_nontrivial
+#print axioms TwistedBy.scalar_adjoint
+#print axioms TwistedBy.projective
+#print axioms TwistedBy.invariant_form
+#print axioms TwistedBy.rank_bounds
+#print axioms QuantumGroup.noncentral
+#print axioms QuantumGroup.Borel.rank_bounds

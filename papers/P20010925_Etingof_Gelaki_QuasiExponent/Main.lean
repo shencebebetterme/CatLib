@@ -19,6 +19,7 @@ public import CatLib.HopfAlgebra.Quantum.BorelLayer
 public import CatLib.HopfAlgebra.Quantum.BorelPairing
 public import CatLib.HopfAlgebra.Quantum.PairedSimplicity
 public import CatLib.HopfAlgebra.Quantum.TwistedElementary
+public import CatLib.HopfAlgebra.Quantum.TwistedRank
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -343,3 +344,31 @@ open CatLib
 #check SmallDegree.central_det
 #check SmallDegree.commutative
 #check QuantumGroup.Borel.elementary
+
+-- Theorem 5.7 via projective faithfulness and paired weights.
+#check SmallDegree.Weight
+#check SmallDegree.commuting
+#check SmallDegree.ordinary
+#check SmallDegree.weight_bound
+#check SmallDegree.by_weights
+#check SmallDegree.scalar
+#check SmallDegree.character
+#check SmallDegree.value
+#check SmallDegree.evaluate
+#check SmallDegree.weight_exists
+#check SmallDegree.cardinal
+#check SmallDegree.projective_bound
+#check SmallDegree.inverse_weight
+#check SmallDegree.selfdual_bound
+#check SmallDegree.rank_le
+#check TwistedBy.rightAntipode
+#check TwistedBy.conjugation
+#check TwistedBy.conjugation_tmul
+#check TwistedBy.adjoint
+#check TwistedBy.adjoint_nontrivial
+#check TwistedBy.scalar_adjoint
+#check TwistedBy.projective
+#check TwistedBy.invariant_form
+#check TwistedBy.rank_bounds
+#check QuantumGroup.noncentral
+#check QuantumGroup.Borel.rank_bounds

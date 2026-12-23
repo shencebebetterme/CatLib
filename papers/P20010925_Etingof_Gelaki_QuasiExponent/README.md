@@ -140,6 +140,19 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   divides the prime p. `Borel.elementary` specializes to the paired Borel
   setting of 5.1. It requires a nontrivial quantum representation of
   dimension below p, without requiring irreducibility.
+- **Theorem 5.7.** [Projective detection](../../CatLib/HopfAlgebra/Quantum/ProjectiveDetection.lean)
+  uses the adjoint representation on endomorphisms. Some toral generator
+  acts noncentrally in any nontrivial quantum representation, so no
+  nonidentity twisted grouplike can act by a scalar.
+  [Simultaneous weights](../../CatLib/RepresentationTheory/ElementaryWeights.lean)
+  then give a bound of dim V − 1 on the minimum number of generators.
+  A nondegenerate invariant form transfers across the twist and pairs
+  characters with their inverses, giving the bound ⌊dim V / 2⌋.
+  [Borel.rank_bounds](../../CatLib/HopfAlgebra/Quantum/TwistedRank.lean)
+  gives the type A estimate in dimension n and the types B, C and D
+  estimates for self-dual modules of dimension 2n + 1 or 2n.
 
-Constructing the paired Borels from the presentation, passing from the paper's
-Lie algebra representation to the quantum one, and Theorem 5.7 remain open here.
+The reader still requires the paired Borels and a small quantum module. It
+does not construct them from the presentation and the paper's Lie algebra
+representation, or construct the defining modules and forms in the classical
+families.
