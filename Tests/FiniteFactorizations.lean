@@ -37,6 +37,7 @@ import CatLib.TensorCategory.RelativeSequence.Ordinary.Double
 import CatLib.TensorCategory.RelativeSequence.ExtensionAlgebra
 import CatLib.TensorCategory.Factorization.ConvolutionFiber
 import CatLib.TensorCategory.Factorization.SubgroupExtension
+import CatLib.HopfAlgebra.QuasiRep.DualDouble
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -616,3 +617,37 @@ open CatLib
 #print axioms CatLib.RelativeSequence.DualModel.precomposition_factors
 #print axioms CatLib.RelativeSequence.DualModel.BimoduleFormula
 #print axioms CatLib.RelativeSequence.DualModel.bimodule_formula
+
+-- Remark 4.3 and Example 4.5, including the dual Drinfeld double.
+#print axioms CatLib.QuantumDouble.pull
+#print axioms CatLib.QuantumDouble.pull_apply
+#print axioms CatLib.QuantumDouble.pull_mul
+#print axioms CatLib.QuantumDouble.pull_comul
+#print axioms CatLib.QuantumDouble.transpose
+#print axioms CatLib.QuantumDouble.transpose_onto
+#print axioms CatLib.QuantumDouble.dualProjection
+#print axioms CatLib.QuantumDouble.pairFactors
+#print axioms CatLib.QuantumDouble.paired_projection
+#print axioms CatLib.QuantumDouble.dualProjection_iff
+#print axioms CatLib.QuantumDouble.ordered_injections
+#print axioms CatLib.QuantumDouble.double_cross
+#print axioms CatLib.QuantumDouble.double_cross_equiv
+#print axioms CatLib.QuantumDouble.reverse_double_cross
+#print axioms CatLib.QuantumDouble.oppositeEvaluation
+#print axioms CatLib.QuantumDouble.oppositeEvaluation_apply
+#print axioms CatLib.QuantumDouble.oppositeEvaluation_mul
+#print axioms CatLib.QuantumDouble.oppositeEvaluation_comul
+#print axioms CatLib.QuantumDouble.oppositeBidual
+#print axioms CatLib.QuantumDouble.primalInclusion
+#print axioms CatLib.QuantumDouble.primalInclusion_left
+#print axioms CatLib.QuantumDouble.ordered_double
+#print axioms CatLib.QuantumDouble.oppositeProjection
+#print axioms CatLib.QuantumDouble.primalProjection
+#print axioms CatLib.QuantumDouble.dual_double
+#print axioms CatLib.QuantumDouble.dualDoubleDiagram
+#print axioms CatLib.FiniteModuleRep.strictHom
+#print axioms CatLib.FiniteModuleRep.exact_of_projection
+#print axioms CatLib.FiniteModuleRep.projectionDiagram
+#print axioms CatLib.QuasiBialgebra.dualProduct
+#print axioms CatLib.QuasiBialgebra.dualProduct_apply
+#print axioms CatLib.QuasiBialgebra.dualProduct_iff

@@ -37,6 +37,7 @@ public import CatLib.TensorCategory.RelativeSequence.Ordinary.Double
 public import CatLib.TensorCategory.RelativeSequence.ExtensionAlgebra
 public import CatLib.TensorCategory.Factorization.ConvolutionFiber
 public import CatLib.TensorCategory.Factorization.SubgroupExtension
+public import CatLib.HopfAlgebra.QuasiRep.DualDouble
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -616,3 +617,37 @@ open CatLib
 #check CatLib.RelativeSequence.DualModel.precomposition_factors
 #check CatLib.RelativeSequence.DualModel.BimoduleFormula
 #check CatLib.RelativeSequence.DualModel.bimodule_formula
+
+-- Remark 4.3 and Example 4.5, including the dual Drinfeld double.
+#check CatLib.QuantumDouble.pull
+#check CatLib.QuantumDouble.pull_apply
+#check CatLib.QuantumDouble.pull_mul
+#check CatLib.QuantumDouble.pull_comul
+#check CatLib.QuantumDouble.transpose
+#check CatLib.QuantumDouble.transpose_onto
+#check CatLib.QuantumDouble.dualProjection
+#check CatLib.QuantumDouble.pairFactors
+#check CatLib.QuantumDouble.paired_projection
+#check CatLib.QuantumDouble.dualProjection_iff
+#check CatLib.QuantumDouble.ordered_injections
+#check CatLib.QuantumDouble.double_cross
+#check CatLib.QuantumDouble.double_cross_equiv
+#check CatLib.QuantumDouble.reverse_double_cross
+#check CatLib.QuantumDouble.oppositeEvaluation
+#check CatLib.QuantumDouble.oppositeEvaluation_apply
+#check CatLib.QuantumDouble.oppositeEvaluation_mul
+#check CatLib.QuantumDouble.oppositeEvaluation_comul
+#check CatLib.QuantumDouble.oppositeBidual
+#check CatLib.QuantumDouble.primalInclusion
+#check CatLib.QuantumDouble.primalInclusion_left
+#check CatLib.QuantumDouble.ordered_double
+#check CatLib.QuantumDouble.oppositeProjection
+#check CatLib.QuantumDouble.primalProjection
+#check CatLib.QuantumDouble.dual_double
+#check CatLib.QuantumDouble.dualDoubleDiagram
+#check CatLib.FiniteModuleRep.strictHom
+#check CatLib.FiniteModuleRep.exact_of_projection
+#check CatLib.FiniteModuleRep.projectionDiagram
+#check CatLib.QuasiBialgebra.dualProduct
+#check CatLib.QuasiBialgebra.dualProduct_apply
+#check CatLib.QuasiBialgebra.dualProduct_iff
