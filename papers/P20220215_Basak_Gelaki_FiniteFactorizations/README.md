@@ -4,6 +4,31 @@ Tathagata Basak and Shlomo Gelaki, [arXiv:2202.07701v2](https://arxiv.org/abs/22
 
 The field is algebraically closed of arbitrary characteristic. The tensor subcategories are given by full tensor embeddings i and j. For the construction of the finite Deligne model the field and morphisms are in universe u, with the ambient category in u+1.
 
+## Questions 3.4 and 3.12
+
+Both questions in [§3](https://arxiv.org/pdf/2202.07701v2#page=10) have affirmative answers under the paper’s assumptions. These deductions go beyond the stated theorems. Write XY for i(X) ⊗ j(Y).
+
+* **[Question 3.4](https://arxiv.org/pdf/2202.07701v2#page=10).** If A ∩ C = Vec, then [XY is simple](../../CatLib/TensorCategory/Factorization/OrbitQuotient.lean) for simple X and Y. There is no hypothesis on the exactness of the action.
+* **[Question 3.12](https://arxiv.org/pdf/2202.07701v2#page=14).** If A ∩ C = Vec, then FPdim(A) FPdim(C) ≤ FPdim(B), with [equality precisely for an exact factorization](../../CatLib/TensorCategory/Factorization/AutomaticExactness.lean). In particular equality implies [exactness over A ⊠ Cᵒᵖ](../../CatLib/TensorCategory/Factorization/ExteriorExactness.lean). The latter statement works for every realization of the action by the left and right translations.
+
+### Why subquotients are quotients
+
+This step works for arbitrary intersections. Fix Z in B. Among nonzero projectives P in A and Q in C, [minimize](../../CatLib/TensorCategory/Factorization/PairMinimum.lean) the ratio
+
+    FPdim(projective cover of PZQ) / (FPdim(P) FPdim(Q)).
+
+Additivity reduces the minimum to finitely many pairs of indecomposable projectives. For a minimizing pair, [every translate of the cover](../../CatLib/TensorCategory/Factorization/StablePair.lean) q stays a projective cover. Indeed a smaller cover after translation would lower the ratio. Rigidity transposes a map from the source of q to XY into a map from a translated cover to the simple tensor unit. That map factors through the translated cover, so the original map factors through q.
+
+Now take Z to be the quotient of XY by a subobject W. Lift q through the epimorphism PXYQ → PZQ. The lift factors through q by the preceding argument, giving a section of that epimorphism. Thus PWQ is a summand of PXYQ. Tensor on the outside by the appropriate duals of P and Q and apply the evaluation epimorphisms. This gives a product surjecting onto W, and hence onto any quotient of W.
+
+For trivial intersection, a nonzero subobject W of a simple pair therefore receives a nonzero map from some simple pair, by finite length in each variable. The Hom formula identifies the labels and makes the composite into XY a nonzero scalar times an isomorphism. This proves simplicity.
+
+### Why equality gives exactness
+
+The product of the two projective covers has simple top XY. Indeed [all maps to simple targets](../../CatLib/TensorCategory/Factorization/CoverBound.lean) factor through the tensor of the two cover maps, by the simple-pair result and the Hom formula. The ambient projective cover of XY therefore surjects onto this product.
+
+[Sum the resulting inequalities](../../CatLib/TensorCategory/Factorization/DimensionMatching.lean) with weights FPdim(XY). Distinct pairs give distinct simple labels. Equality forces exhaustion of the ambient simples and makes each cover epimorphism an isomorphism. The product of the covers of the two units is then projective. Translations and retracts give projectivity for all projective pairs. A composition series in the middle variable gives two-sided exactness. Finally the exterior product of projective generators generates the projectives of the Deligne product by sums and retracts.
+
 ## Exact factorization
 
 * **Corollary 3.3 and Proposition 3.6.** Every map across the two subcategories has image in the intersection. If the intersection consists of sums of the unit, [the Hom dimensions multiply](../../CatLib/TensorCategory/Factorization/Hom.lean) for arbitrary pairs. [Two-sided exactness](../../CatLib/TensorCategory/Factorization/Simple.lean) means that i(P) ⊗ Z ⊗ j(Q) is projective for all projective P and Q and arbitrary Z. This is the exterior-projective test for the action. It makes a subobject of a pure product visible to maps from simple pairs. A nonzero such map into a simple pair determines the two labels, and its composite spans the endomorphisms. This proves simplicity. The tensor of the two projective cover maps is itself a cover.
@@ -103,4 +128,4 @@ For a second pair (L,η), [extension_formula](../../CatLib/TensorCategory/Factor
 
 For A = O(G₁), the [Morita comparison at the convolution algebra](../../CatLib/TensorCategory/Factorization/ConvolutionKernel.lean) identifies the kernel with Rep(A*) by reversing the coproduct and the tensor product together. [Fixed-kernel transport](../../CatLib/TensorCategory/RelativeSequence/FixedKernel.lean) makes the k[G₁]–k^ψ[L₃] bimodules an exact indecomposable module category for this particular kernel. In both parts the result uses the tensor reversals of the quotient and the group scheme theoretical category in that order. The quotient can be any finite tensor category, including Coh(G₂,ω₂).
 
-Further scope includes quasi-Hopf and group scheme applications. Questions 3.4 and 3.12 are left open.
+Further scope includes quasi-Hopf and group scheme applications.

@@ -39,6 +39,7 @@ import CatLib.TensorCategory.Factorization.ConvolutionFiber
 import CatLib.TensorCategory.Factorization.SubgroupExtension
 import CatLib.HopfAlgebra.QuasiRep.DualDouble
 import CatLib.TensorCategory.Factorization.SchemeKernels
+import CatLib.TensorCategory.Factorization.ExteriorExactness
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -669,3 +670,24 @@ open CatLib
 #print axioms CatLib.CoordinateCocycle.Trivialization.ordinary_simple
 #print axioms CatLib.CoordinateCocycle.Trivialization.representation_kernel
 #print axioms CatLib.CoordinateCocycle.subgroup_representation
+
+-- Questions 3.4 and 3.12 under trivial intersection in arbitrary characteristic.
+#print axioms CatLib.FiniteFactorization.pair_minimum
+#print axioms CatLib.FiniteFactorization.stable_pair_cover
+#print axioms CatLib.FiniteFactorization.stable_pair_factor
+#print axioms CatLib.FiniteFactorization.pair_translate
+#print axioms CatLib.FiniteFactorization.split_after_translation
+#print axioms CatLib.FiniteFactorization.orbit_quotient
+#print axioms CatLib.FiniteFactorization.Disjoint.simple_pair
+#print axioms CatLib.FiniteFactorization.Disjoint.labels
+#print axioms CatLib.FiniteFactorization.Disjoint.repIso
+#print axioms CatLib.FiniteFactorization.Disjoint.pair_top
+#print axioms CatLib.FiniteFactorization.Disjoint.cover_quotient
+#print axioms CatLib.FiniteFactorization.Disjoint.cover_epi
+#print axioms CatLib.FiniteFactorization.Disjoint.dimension_matching
+#print axioms CatLib.FiniteFactorization.Matching.projective
+#print axioms CatLib.FiniteFactorization.Matching.action
+#print axioms CatLib.FiniteFactorization.Disjoint.automatic_exactness
+#print axioms CatLib.FiniteFactorization.Disjoint.factorization_iff
+#print axioms CatLib.FiniteFactorization.exterior_exact_iff
+#print axioms CatLib.FiniteFactorization.Disjoint.exact_module
