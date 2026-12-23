@@ -14,6 +14,8 @@ public import CatLib.HopfAlgebra.Indicators.AdjointRotation
 public import CatLib.HopfAlgebra.Indicators.PivotalRegular
 public import CatLib.HopfAlgebra.Indicators.RegularDual
 public import CatLib.HopfAlgebra.Indicators.RegularTransport
+public import CatLib.HopfAlgebra.Indicators.AdjointFormula
+public import CatLib.HopfAlgebra.Indicators.GroupWinding
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -319,3 +321,40 @@ open CatLib FusionCenter PivotalPair
 #check HopfIndicator.Regular.underlying
 #check HopfIndicator.Regular.canonical_pair
 #check HopfIndicator.Regular.transport
+
+-- Theorem 7.4. The cycles of an integer shift and the character formula.
+#check HopfIndicator.Cyclic.order
+#check HopfIndicator.Cyclic.size
+#check HopfIndicator.Cyclic.slots
+#check HopfIndicator.Cyclic.slot_apply
+#check HopfIndicator.Cyclic.slot_shift
+#check HopfIndicator.Cyclic.cycle
+#check HopfIndicator.Cyclic.traces
+#check HopfIndicator.Cyclic.basis_pure
+#check HopfIndicator.Cyclic.coeff_pure
+#check HopfIndicator.Cyclic.cyclic_power
+#check HopfIndicator.Cyclic.act_pure
+#check HopfIndicator.Cyclic.act_delta
+#check HopfIndicator.Cyclic.cycles_pure
+#check HopfIndicator.Cyclic.unique
+#check HopfIndicator.Cyclic.cycles_delta
+#check HopfIndicator.Cyclic.period_power
+#check HopfIndicator.Cyclic.average_trace
+#check HopfIndicator.Cyclic.formula
+#check HopfIndicator.Adjoint.flipped
+#check HopfIndicator.Adjoint.trace_formula
+#check HopfIndicator.Adjoint.canonical
+#check HopfIndicator.Adjoint.character
+#check HopfIndicator.Adjoint.chiAd
+#check HopfIndicator.Adjoint.evaluation_pure
+#check HopfIndicator.Adjoint.evaluation_regular
+#check HopfIndicator.Adjoint.formula
+
+-- Corollary 7.5. Group algebras over any field of nonmodular characteristic.
+#check HopfIndicator.GroupWinding.diagonal
+#check HopfIndicator.GroupWinding.conjugate
+#check HopfIndicator.GroupWinding.involutive
+#check HopfIndicator.GroupWinding.canonical
+#check HopfIndicator.GroupWinding.chi
+#check HopfIndicator.GroupWinding.component
+#check HopfIndicator.GroupWinding.formula

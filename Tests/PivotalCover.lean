@@ -14,6 +14,8 @@ import CatLib.HopfAlgebra.Indicators.AdjointRotation
 import CatLib.HopfAlgebra.Indicators.PivotalRegular
 import CatLib.HopfAlgebra.Indicators.RegularDual
 import CatLib.HopfAlgebra.Indicators.RegularTransport
+import CatLib.HopfAlgebra.Indicators.AdjointFormula
+import CatLib.HopfAlgebra.Indicators.GroupWinding
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -319,3 +321,40 @@ open CatLib FusionCenter PivotalPair
 #print axioms HopfIndicator.Regular.underlying
 #print axioms HopfIndicator.Regular.canonical_pair
 #print axioms HopfIndicator.Regular.transport
+
+-- Theorem 7.4. The cycles of an integer shift and the character formula.
+#print axioms HopfIndicator.Cyclic.order
+#print axioms HopfIndicator.Cyclic.size
+#print axioms HopfIndicator.Cyclic.slots
+#print axioms HopfIndicator.Cyclic.slot_apply
+#print axioms HopfIndicator.Cyclic.slot_shift
+#print axioms HopfIndicator.Cyclic.cycle
+#print axioms HopfIndicator.Cyclic.traces
+#print axioms HopfIndicator.Cyclic.basis_pure
+#print axioms HopfIndicator.Cyclic.coeff_pure
+#print axioms HopfIndicator.Cyclic.cyclic_power
+#print axioms HopfIndicator.Cyclic.act_pure
+#print axioms HopfIndicator.Cyclic.act_delta
+#print axioms HopfIndicator.Cyclic.cycles_pure
+#print axioms HopfIndicator.Cyclic.unique
+#print axioms HopfIndicator.Cyclic.cycles_delta
+#print axioms HopfIndicator.Cyclic.period_power
+#print axioms HopfIndicator.Cyclic.average_trace
+#print axioms HopfIndicator.Cyclic.formula
+#print axioms HopfIndicator.Adjoint.flipped
+#print axioms HopfIndicator.Adjoint.trace_formula
+#print axioms HopfIndicator.Adjoint.canonical
+#print axioms HopfIndicator.Adjoint.character
+#print axioms HopfIndicator.Adjoint.chiAd
+#print axioms HopfIndicator.Adjoint.evaluation_pure
+#print axioms HopfIndicator.Adjoint.evaluation_regular
+#print axioms HopfIndicator.Adjoint.formula
+
+-- Corollary 7.5. Group algebras over any field of nonmodular characteristic.
+#print axioms HopfIndicator.GroupWinding.diagonal
+#print axioms HopfIndicator.GroupWinding.conjugate
+#print axioms HopfIndicator.GroupWinding.involutive
+#print axioms HopfIndicator.GroupWinding.canonical
+#print axioms HopfIndicator.GroupWinding.chi
+#print axioms HopfIndicator.GroupWinding.component
+#print axioms HopfIndicator.GroupWinding.formula
