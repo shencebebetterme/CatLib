@@ -11,6 +11,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Double.OplaxCenter
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CenterProduct
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Antipodes
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CenterDuals
+import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Centralizable
 
 /-! # The double of a Hopf monad
 
@@ -277,3 +278,32 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #print axioms CatLib.HopfDouble.Centralizer.Object.pairingL
 #print axioms CatLib.HopfDouble.Centralizer.Object.leftRigid
 #print axioms CatLib.HopfDouble.Centralizer.Object.rigid
+
+-- Proposition 7.1, Corollary 7.3 and Theorem 7.4(a).
+#print axioms CatLib.HopfDouble.Pair.cross
+#print axioms CatLib.HopfDouble.Pair.equivalence
+#print axioms CatLib.HopfDouble.Pair.base
+#print axioms CatLib.HopfDouble.Pair.fromBase
+#print axioms CatLib.HopfDouble.Pair.base_free
+#print axioms CatLib.HopfDouble.Pair.push
+#print axioms CatLib.HopfDouble.Pair.transfer_family
+#print axioms CatLib.HopfDouble.Pair.preserve
+#print axioms CatLib.HopfDouble.Pair.structureMap
+#print axioms CatLib.HopfDouble.Pair.structureMap_spec
+#print axioms CatLib.HopfDouble.Pair.structureMap_unique
+#print axioms CatLib.HopfDouble.Pair.moduleObj
+#print axioms CatLib.HopfDouble.Pair.modulePart
+#print axioms CatLib.HopfDouble.Pair.moduleDesc
+#print axioms CatLib.HopfDouble.Pair.lift
+#print axioms CatLib.HopfDouble.Pair.lower_bijective
+#print axioms CatLib.HopfDouble.Pair.lower_family
+#print axioms CatLib.HopfDouble.Pair.forget
+#print axioms CatLib.HopfDouble.Pair.upper
+#print axioms CatLib.HopfDouble.Pair.lowerUniversal
+#print axioms CatLib.HopfDouble.Pair.centralizable_at
+#print axioms CatLib.HopfDouble.Pair.centralizable
+#print axioms CatLib.HopfDouble.Pair.upper_formula
+#print axioms CatLib.HopfDouble.Pair.unique_action
+#print axioms CatLib.HopfDouble.Pair.lifted
+#print axioms CatLib.HopfDouble.Pair.lifted_free
+#print axioms CatLib.HopfDouble.Pair.lifted_map

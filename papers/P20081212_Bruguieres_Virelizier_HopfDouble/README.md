@@ -29,4 +29,8 @@ For any monad T, the [product of crossings](../../CatLib/CategoryTheory/Monoidal
 * **Theorem 6.5.** The comparison goes from the center of T-algebras to D-algebras. It is braided, is [bijective on objects](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Strict.lean), has identity tensor comparisons on carriers and admits a strict inverse over C. The [recovery formulas](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Recover.lean) give the original action and half-braiding from the D-action.
 * **Theorem 6.9.** [Lifting](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Lift.lean) shows that the same universal family represents the centralizer of the identity on T-algebras. At the unit it gives the coend of that category, carried by Z(𝟙) with action Z(T₀) ∘ Ω.
 
-The remaining scope includes the two-monad extension of §7 and the further Hopf algebra and fusion-category computations of §§8–9.
+## A second functor on T-algebras
+
+[Proposition 7.1, Corollary 7.3 and Theorem 7.4(a)](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Pair/Centralizable.lean) apply to an arbitrary endofunctor Q on T-algebras. [Restriction to free algebras](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Pair/Restriction.lean) compares the universal families for Q and Q ⋊ T. [Lifting](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Pair/Action.lean) constructs the unique T-action on the representing object making the family T-linear. [Forgetting](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Pair/Forget.lean) preserves universality by adjunction. Existence is equivalent point by point. The global lift has the action and underlying maps prescribed by the paper.
+
+The remaining scope includes the monad and tensor comparisons and the double of a pair in §7 and the further Hopf algebra and fusion-category computations of §§8–9.

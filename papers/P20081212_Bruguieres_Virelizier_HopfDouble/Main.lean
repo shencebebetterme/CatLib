@@ -11,6 +11,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.OplaxCenter
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CenterProduct
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Antipodes
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CenterDuals
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Centralizable
 
 /-! # The double of a Hopf monad
 
@@ -277,3 +278,32 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #check CatLib.HopfDouble.Centralizer.Object.pairingL
 #check CatLib.HopfDouble.Centralizer.Object.leftRigid
 #check CatLib.HopfDouble.Centralizer.Object.rigid
+
+-- Proposition 7.1, Corollary 7.3 and Theorem 7.4(a).
+#check CatLib.HopfDouble.Pair.cross
+#check CatLib.HopfDouble.Pair.equivalence
+#check CatLib.HopfDouble.Pair.base
+#check CatLib.HopfDouble.Pair.fromBase
+#check CatLib.HopfDouble.Pair.base_free
+#check CatLib.HopfDouble.Pair.push
+#check CatLib.HopfDouble.Pair.transfer_family
+#check CatLib.HopfDouble.Pair.preserve
+#check CatLib.HopfDouble.Pair.structureMap
+#check CatLib.HopfDouble.Pair.structureMap_spec
+#check CatLib.HopfDouble.Pair.structureMap_unique
+#check CatLib.HopfDouble.Pair.moduleObj
+#check CatLib.HopfDouble.Pair.modulePart
+#check CatLib.HopfDouble.Pair.moduleDesc
+#check CatLib.HopfDouble.Pair.lift
+#check CatLib.HopfDouble.Pair.lower_bijective
+#check CatLib.HopfDouble.Pair.lower_family
+#check CatLib.HopfDouble.Pair.forget
+#check CatLib.HopfDouble.Pair.upper
+#check CatLib.HopfDouble.Pair.lowerUniversal
+#check CatLib.HopfDouble.Pair.centralizable_at
+#check CatLib.HopfDouble.Pair.centralizable
+#check CatLib.HopfDouble.Pair.upper_formula
+#check CatLib.HopfDouble.Pair.unique_action
+#check CatLib.HopfDouble.Pair.lifted
+#check CatLib.HopfDouble.Pair.lifted_free
+#check CatLib.HopfDouble.Pair.lifted_map
