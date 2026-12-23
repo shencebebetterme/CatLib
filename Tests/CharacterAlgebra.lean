@@ -9,6 +9,7 @@ import CatLib.FusionCategory.Characters.Semisimplicity
 import CatLib.FusionCategory.Characters.Conjugacy.Maschke
 import CatLib.FusionCategory.Characters.Conjugacy.FourierExample
 import CatLib.FusionCategory.Characters.Conjugacy.Cyclotomic
+import CatLib.FusionCategory.Characters.Conjugacy.Antipode
 
 /-! # The monoidal center and the character algebra
 
@@ -156,3 +157,36 @@ open CatLib FusionCenter
 #print axioms CatLib.FusionCenter.CharacterTable.columns
 #print axioms CatLib.FusionCenter.CharacterTable.count
 #print axioms CatLib.FusionCenter.CharacterTable.cyclotomic
+
+-- Categorical integrals, the symmetric Frobenius trace and dual conjugation in §6.1.
+#print axioms CatLib.FusionCenter.CharacterTable.tau
+#print axioms CatLib.FusionCenter.CharacterTable.tau_object
+#print axioms CatLib.FusionCenter.CharacterTable.symmetric
+#print axioms CatLib.FusionCenter.CharacterTable.theta
+#print axioms CatLib.FusionCenter.CharacterTable.tau_theta
+#print axioms CatLib.FusionCenter.CharacterTable.theta_left
+#print axioms CatLib.FusionCenter.CharacterTable.theta_right
+#print axioms CatLib.FusionCenter.CharacterTable.eigen_iff
+#print axioms CatLib.FusionCenter.CharacterTable.dimension
+#print axioms CatLib.FusionCenter.CharacterTable.dimension_basis
+#print axioms CatLib.FusionCenter.CharacterTable.unit_action
+#print axioms CatLib.FusionCenter.CharacterTable.dimension_pair
+#print axioms CatLib.FusionCenter.CharacterTable.cointegral_mul
+#print axioms CatLib.FusionCenter.CharacterTable.dualRegular
+#print axioms CatLib.FusionCenter.CharacterTable.dualRegular_ne
+#print axioms CatLib.FusionCenter.CharacterTable.dualRegular_expansion
+#print axioms CatLib.FusionCenter.CharacterTable.dualRegular_cointegral
+#print axioms CatLib.FusionCenter.CharacterTable.cointegral_test
+#print axioms CatLib.FusionCenter.CharacterTable.normalized_eq
+#print axioms CatLib.FusionCenter.CharacterTable.normalized_cointegral
+#print axioms CatLib.FusionCenter.CharacterTable.volume
+#print axioms CatLib.FusionCenter.CharacterTable.normalized_unit
+#print axioms CatLib.FusionCenter.CharacterTable.counit_element
+#print axioms CatLib.FusionCenter.CharacterTable.projector_counit
+#print axioms CatLib.FusionCenter.CharacterTable.right_supported
+#print axioms CatLib.FusionCenter.CharacterTable.integral
+#print axioms CatLib.FusionCenter.CharacterTable.simple_action
+#print axioms CatLib.FusionCenter.CharacterTable.antipode_action
+#print axioms CatLib.FusionCenter.CharacterTable.antipode_projector
+#print axioms CatLib.FusionCenter.CharacterTable.antipode_involutive
+#print axioms CatLib.FusionCenter.CharacterTable.normalized_unique

@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Characters.Semisimplicity
 public import CatLib.FusionCategory.Characters.Conjugacy.Maschke
 public import CatLib.FusionCategory.Characters.Conjugacy.FourierExample
 public import CatLib.FusionCategory.Characters.Conjugacy.Cyclotomic
+public import CatLib.FusionCategory.Characters.Conjugacy.Antipode
 
 /-! # The monoidal center and the character algebra
 
@@ -156,3 +157,36 @@ open CatLib FusionCenter
 #check CatLib.FusionCenter.CharacterTable.columns
 #check CatLib.FusionCenter.CharacterTable.count
 #check CatLib.FusionCenter.CharacterTable.cyclotomic
+
+-- Categorical integrals, the symmetric Frobenius trace and dual conjugation in §6.1.
+#check CatLib.FusionCenter.CharacterTable.tau
+#check CatLib.FusionCenter.CharacterTable.tau_object
+#check CatLib.FusionCenter.CharacterTable.symmetric
+#check CatLib.FusionCenter.CharacterTable.theta
+#check CatLib.FusionCenter.CharacterTable.tau_theta
+#check CatLib.FusionCenter.CharacterTable.theta_left
+#check CatLib.FusionCenter.CharacterTable.theta_right
+#check CatLib.FusionCenter.CharacterTable.eigen_iff
+#check CatLib.FusionCenter.CharacterTable.dimension
+#check CatLib.FusionCenter.CharacterTable.dimension_basis
+#check CatLib.FusionCenter.CharacterTable.unit_action
+#check CatLib.FusionCenter.CharacterTable.dimension_pair
+#check CatLib.FusionCenter.CharacterTable.cointegral_mul
+#check CatLib.FusionCenter.CharacterTable.dualRegular
+#check CatLib.FusionCenter.CharacterTable.dualRegular_ne
+#check CatLib.FusionCenter.CharacterTable.dualRegular_expansion
+#check CatLib.FusionCenter.CharacterTable.dualRegular_cointegral
+#check CatLib.FusionCenter.CharacterTable.cointegral_test
+#check CatLib.FusionCenter.CharacterTable.normalized_eq
+#check CatLib.FusionCenter.CharacterTable.normalized_cointegral
+#check CatLib.FusionCenter.CharacterTable.volume
+#check CatLib.FusionCenter.CharacterTable.normalized_unit
+#check CatLib.FusionCenter.CharacterTable.counit_element
+#check CatLib.FusionCenter.CharacterTable.projector_counit
+#check CatLib.FusionCenter.CharacterTable.right_supported
+#check CatLib.FusionCenter.CharacterTable.integral
+#check CatLib.FusionCenter.CharacterTable.simple_action
+#check CatLib.FusionCenter.CharacterTable.antipode_action
+#check CatLib.FusionCenter.CharacterTable.antipode_projector
+#check CatLib.FusionCenter.CharacterTable.antipode_involutive
+#check CatLib.FusionCenter.CharacterTable.normalized_unique
