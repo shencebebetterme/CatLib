@@ -202,6 +202,18 @@ Indeed, multiplying the multiplicity vector by the S-matrix gives the row E²/D.
 
 The [signed inverse](../../CatLib/FusionCategory/NearIntegral/Spectrum/SignedInverse.lean) extends the overlap calculation to all pairs of labels. Put Zᵢⱼ = [z ⊗ i : j] and let P have entry εᵢ at (i,π(i)) and zeros elsewhere. Then Z P Z = P, so P Z P⁻¹ is an integral inverse of Z. For k ≠ π(i) the sum of Zᵢⱼ Z_{π(j),k} over pure j is exactly the sum over nonpure j. In particular, every nonunit constituent k of z² occurs in z ⊗ π(j) for some pure constituent j of z². Take i = z and use the path through the unit on the nonpure side.
 
+### Detecting ordinary lifts by a simple product
+
+In arbitrary rank [tensoring with z](../../CatLib/FusionCategory/NearIntegral/Spectrum/OrdinaryProduct.lean) gives the criterion
+
+    z ⊗ i is simple  ⟺  bᵢ = 0.
+
+The resulting simple products are precisely the j with bⱼ = m aⱼ. For j ≅ z ⊗ i one has aⱼ = aᵢ.
+
+Indeed, for bᵢ = 0 the restriction Gram identity gives Zᵢⱼ = 0 for every pure j, since the two restrictions have disjoint support and z occurs in the induced unit. Sum row i of Z P Z = P across all columns. Every contributing sign is positive, and every row of Z has sum at least one. Thus row i has sum exactly one. The signed inverse also gives the converse description of the image by taking the Galois preimage of j.
+
+For bᵢ > 0 the product contains both a pure and a nonpure summand. The dimension formula gives ∑ⱼ Zᵢⱼ aⱼ = aᵢ + mNbᵢ > 0 and ∑ⱼ Zᵢⱼ cⱼ = −bᵢ < 0, and only pure summands have negative cⱼ.
+
 ### A finite test even when Δ has a square factor
 
 [TraceTest](../../CatLib/FusionCategory/NearIntegral/TraceTest.lean) is a second sufficient criterion in any rank. Set M = m²N. Form the finite set T of integers 0 < k < M for which M(M+4)k(k+4) is a square and k(k+3)² < M². Lean proves commutativity if N is coprime to m²∏_{k∈T}(M−k). The kernel checks the examples (N,m) = (16,1), (36,1) and (49,2).

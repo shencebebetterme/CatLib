@@ -33,6 +33,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.SquareLower
 public import CatLib.FusionCategory.NearIntegral.Spectrum.PureProducts
 public import CatLib.FusionCategory.NearIntegral.Spectrum.PureBalance
 public import CatLib.FusionCategory.NearIntegral.Spectrum.SignedInverse
+public import CatLib.FusionCategory.NearIntegral.Spectrum.OrdinaryProduct
 
 /-! # Near-integral fusion
 
@@ -606,3 +607,13 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.path_balance
 #check IsNearIntegralAt.Spectrum.Column.pure_path
 #check IsNearIntegralAt.Spectrum.Column.square_paths
+
+-- Ordinary lifts detected by fusion with the Galois partner of the unit.
+#check IsNearIntegralAt.Spectrum.Column.product_dim
+#check IsNearIntegralAt.Spectrum.Column.disjoint
+#check IsNearIntegralAt.Spectrum.Column.ordinary_row
+#check IsNearIntegralAt.Spectrum.Column.ordinary_product
+#check IsNearIntegralAt.Spectrum.Column.product_masses
+#check IsNearIntegralAt.Spectrum.Column.mixed_support
+#check IsNearIntegralAt.Spectrum.Column.simple_product_iff
+#check IsNearIntegralAt.Spectrum.Column.partner_iff
