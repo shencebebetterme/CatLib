@@ -18,6 +18,8 @@ public import CatLib.FusionCategory.Grading.InvertibleGenerators
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.FaithfulCenter
 public import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Center
 public import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Intersection
+public import CatLib.FusionCategory.Grading.FirstOccurrence
+public import CatLib.FusionCategory.Grading.RotationBound
 
 /-! # Faithful simple objects, orders and gradings of fusion categories
 
@@ -219,3 +221,28 @@ open HasGeneralizedTambaraYamagamiRules
 #check FiniteModuleRep.GradingCenter.mem_iff
 #check FiniteModuleRep.GradingCenter.intersection
 #check FiniteModuleRep.GradingCenter.universal_center
+
+-- Definition 3.1, Remarks 3.2–3.3 and Lemma 3.7.
+#check PositiveBasis.first_positive_le_card
+#check BasedRingData.short_return
+#check BasedRingData.powerGenerates_iff_short
+#check BasedRingData.powerGenerates_iff_irreducible
+#check simpleTensorOrder_eq_two_iff
+#check short_tensor_return
+#check tensorOrder
+#check tensorOrder_spec
+#check tensorOrder_eq_simple
+#check tensorOrder_le_rank
+#check simpleTensorOrder_le_rank
+#check isTensorGenerator_iff_short_powers
+#check isTensorGenerator_iff_irreducible
+#check exists_generator_of_unique_maximal
+#check ClosedSimpleClasses.universalInclusion_component
+#check exists_universalInclusion_preimage
+
+-- Remark 3.2. The indicator bound.
+#check simpleTensorOrder_le_of_rotation
+#check rotationExponent
+#check simpleTensorOrder_le_rotationExponent
+#check rotationExponent_eq
+#check simpleTensorOrder_le_exponent

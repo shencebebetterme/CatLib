@@ -10,6 +10,8 @@ import CatLib.FusionCategory.Grading.InvertibleGenerators
 import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.FaithfulCenter
 import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Center
 import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Intersection
+import CatLib.FusionCategory.Grading.FirstOccurrence
+import CatLib.FusionCategory.Grading.RotationBound
 
 /-! # Client checks for simple generators and tensor order -/
 
@@ -110,3 +112,28 @@ example [BraidedCategory C] (nil : IsNilpotentFusion C) (i : SimpleClass C)
 #print axioms FiniteModuleRep.GradingCenter.mem_iff
 #print axioms FiniteModuleRep.GradingCenter.intersection
 #print axioms FiniteModuleRep.GradingCenter.universal_center
+
+-- Definition 3.1, Remarks 3.2–3.3 and Lemma 3.7.
+#print axioms PositiveBasis.first_positive_le_card
+#print axioms BasedRingData.short_return
+#print axioms BasedRingData.powerGenerates_iff_short
+#print axioms BasedRingData.powerGenerates_iff_irreducible
+#print axioms simpleTensorOrder_eq_two_iff
+#print axioms short_tensor_return
+#print axioms tensorOrder
+#print axioms tensorOrder_spec
+#print axioms tensorOrder_eq_simple
+#print axioms tensorOrder_le_rank
+#print axioms simpleTensorOrder_le_rank
+#print axioms isTensorGenerator_iff_short_powers
+#print axioms isTensorGenerator_iff_irreducible
+#print axioms exists_generator_of_unique_maximal
+#print axioms ClosedSimpleClasses.universalInclusion_component
+#print axioms exists_universalInclusion_preimage
+
+-- Remark 3.2. The indicator bound.
+#print axioms simpleTensorOrder_le_of_rotation
+#print axioms rotationExponent
+#print axioms simpleTensorOrder_le_rotationExponent
+#print axioms rotationExponent_eq
+#print axioms simpleTensorOrder_le_exponent
