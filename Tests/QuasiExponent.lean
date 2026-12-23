@@ -17,6 +17,7 @@ import CatLib.HopfAlgebra.QuasiExponent.QuantumGroup
 import CatLib.HopfAlgebra.Quantum.FirstLayer
 import CatLib.HopfAlgebra.Quantum.BorelLayer
 import CatLib.HopfAlgebra.Quantum.BorelPairing
+import CatLib.HopfAlgebra.Quantum.PairedSimplicity
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -281,3 +282,47 @@ open CatLib
 #print axioms QuantumGroup.Borel.Side.half
 #print axioms QuantumGroup.Borel.product_surjective
 #print axioms QuantumGroup.Borel.simple_of_pairing
+
+-- The balanced coalgebra and the full multiplication kernel in Theorem 5.1.
+#print axioms SkewGeneration.map_generated
+#print axioms SkewGeneration.left
+#print axioms SkewGeneration.right
+#print axioms SkewGeneration.tensor
+#print axioms SkewGeneration.radical
+#print axioms SkewGeneration.quotient_pointed
+#print axioms SkewGeneration.quotient_groupLike
+#print axioms TriangularDecomposition.coideal_of_pair
+#print axioms TriangularDecomposition.relations_coideal
+#print axioms TriangularDecomposition.Space
+#print axioms TriangularDecomposition.quotient
+#print axioms TriangularDecomposition.balance
+#print axioms TriangularDecomposition.quotient_surj
+#print axioms TriangularDecomposition.lift_product
+#print axioms TriangularDecomposition.mix
+#print axioms TriangularDecomposition.shift
+#print axioms TriangularDecomposition.mix_right
+#print axioms TriangularDecomposition.mix_left
+#print axioms TriangularDecomposition.mix_precomp
+#print axioms TriangularDecomposition.reduce
+#print axioms TriangularDecomposition.restore
+#print axioms TriangularDecomposition.recover
+#print axioms TriangularDecomposition.first_balanced
+#print axioms TriangularDecomposition.first_image
+#print axioms TriangularDecomposition.first_of_split
+#print axioms QuantumGroup.Borel.Side.presentation
+#print axioms QuantumGroup.Borel.Side.group
+#print axioms QuantumGroup.Borel.Side.fixed
+#print axioms QuantumGroup.Borel.Side.skew
+#print axioms QuantumGroup.Borel.Side.root_skew
+#print axioms QuantumGroup.Borel.Side.generated_top
+#print axioms QuantumGroup.Borel.Side.vec
+#print axioms QuantumGroup.Borel.Side.vec_image
+#print axioms QuantumGroup.Borel.Side.vec_mem
+#print axioms QuantumGroup.Borel.Side.first
+#print axioms QuantumGroup.Borel.lifted
+#print axioms QuantumGroup.Borel.lifted_pos
+#print axioms QuantumGroup.Borel.lifted_neg
+#print axioms QuantumGroup.Borel.lifted_image
+#print axioms QuantumGroup.Borel.first_lifted
+#print axioms QuantumGroup.Borel.kernel_eq
+#print axioms QuantumGroup.Borel.simple_paired

@@ -115,8 +115,9 @@ theorem normalize (surj : Function.Surjective π) (i : ι) (g : Γ) :
 variable {C : Type*} [Ring C] [HopfAlgebra k C] {other : Bool}
     (t : Side π other C)
 
-def dualPresentation (surj : Function.Surjective π) (pt : IsPointedCoalgebra k H)
-    (hw : ∀ i, D.w i i ≠ 1) (p : H →ₗc[k] B) (hp : ∀ x, p (s.incl x) = x)
+def presentation (surj : Function.Surjective π) (hw : ∀ i, D.w i i ≠ 1)
+    (rad : ∀ f : WithConv (B →ₗ[k] k), (∀ g : GroupLike k B, f.ofConv g.val = 0) →
+      f ∈ Ring.jacobson (WithConv (B →ₗ[k] k)))
     (e : C ≃ₐ[k] WithConv (B →ₗ[k] k)) : Presentation k B (Γ) ι where
   torus := e.toAlgHom.toMonoidHom.comp t.torus
   root i := e (t.root i)
@@ -126,7 +127,7 @@ def dualPresentation (surj : Function.Surjective π) (pt : IsPointedCoalgebra k 
     rw [map_mul,map_smul,map_mul] at eq
     exact ⟨c,eq⟩
   radical i := by
-    apply radical_of_retract s.incl.toCoalgHom p hp pt
+    apply rad
     have r := congrArg e (t.normalize_toral i i)
     rw [map_mul,map_smul,map_mul] at r
     apply vanish_of_weight _ _ (IsUnit.map e (IsUnit.map t.torus (Group.isUnit (QuantumGroup.toral π i)))) _ r
@@ -139,6 +140,11 @@ def dualPresentation (surj : Function.Surjective π) (pt : IsPointedCoalgebra k 
     rw [t.generate,Algebra.map_top,(AlgHom.range_eq_top _).mpr e.surjective,
       Set.image_union,← Set.range_comp,← Set.range_comp] at h
     exact h
+
+def dualPresentation (surj : Function.Surjective π) (pt : IsPointedCoalgebra k H)
+    (hw : ∀ i, D.w i i ≠ 1) (p : H →ₗc[k] B) (hp : ∀ x, p (s.incl x) = x)
+    (e : C ≃ₐ[k] WithConv (B →ₗ[k] k)) : Presentation k B (Γ) ι :=
+  presentation t surj hw (radical_of_retract s.incl.toCoalgHom p hp pt) e
 
 omit [FiniteDimensional k H] in
 theorem contains (v : GroupLike k H × Option ι) : ∃ x,

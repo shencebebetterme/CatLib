@@ -17,6 +17,7 @@ public import CatLib.HopfAlgebra.QuasiExponent.QuantumGroup
 public import CatLib.HopfAlgebra.Quantum.FirstLayer
 public import CatLib.HopfAlgebra.Quantum.BorelLayer
 public import CatLib.HopfAlgebra.Quantum.BorelPairing
+public import CatLib.HopfAlgebra.Quantum.PairedSimplicity
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -281,3 +282,47 @@ open CatLib
 #check QuantumGroup.Borel.Side.half
 #check QuantumGroup.Borel.product_surjective
 #check QuantumGroup.Borel.simple_of_pairing
+
+-- The balanced coalgebra and the full multiplication kernel in Theorem 5.1.
+#check SkewGeneration.map_generated
+#check SkewGeneration.left
+#check SkewGeneration.right
+#check SkewGeneration.tensor
+#check SkewGeneration.radical
+#check SkewGeneration.quotient_pointed
+#check SkewGeneration.quotient_groupLike
+#check TriangularDecomposition.coideal_of_pair
+#check TriangularDecomposition.relations_coideal
+#check TriangularDecomposition.Space
+#check TriangularDecomposition.quotient
+#check TriangularDecomposition.balance
+#check TriangularDecomposition.quotient_surj
+#check TriangularDecomposition.lift_product
+#check TriangularDecomposition.mix
+#check TriangularDecomposition.shift
+#check TriangularDecomposition.mix_right
+#check TriangularDecomposition.mix_left
+#check TriangularDecomposition.mix_precomp
+#check TriangularDecomposition.reduce
+#check TriangularDecomposition.restore
+#check TriangularDecomposition.recover
+#check TriangularDecomposition.first_balanced
+#check TriangularDecomposition.first_image
+#check TriangularDecomposition.first_of_split
+#check QuantumGroup.Borel.Side.presentation
+#check QuantumGroup.Borel.Side.group
+#check QuantumGroup.Borel.Side.fixed
+#check QuantumGroup.Borel.Side.skew
+#check QuantumGroup.Borel.Side.root_skew
+#check QuantumGroup.Borel.Side.generated_top
+#check QuantumGroup.Borel.Side.vec
+#check QuantumGroup.Borel.Side.vec_image
+#check QuantumGroup.Borel.Side.vec_mem
+#check QuantumGroup.Borel.Side.first
+#check QuantumGroup.Borel.lifted
+#check QuantumGroup.Borel.lifted_pos
+#check QuantumGroup.Borel.lifted_neg
+#check QuantumGroup.Borel.lifted_image
+#check QuantumGroup.Borel.first_lifted
+#check QuantumGroup.Borel.kernel_eq
+#check QuantumGroup.Borel.simple_paired
