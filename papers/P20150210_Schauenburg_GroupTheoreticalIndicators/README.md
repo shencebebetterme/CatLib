@@ -16,6 +16,7 @@ The group is finite and the categorical formulas are over ℂ. CatLib uses the a
 | Theorem 4.2 | `adapted` | The simple-object sum over a right coset with adapted cocycle and trivial subgroup cochain |
 | (5.1)–(5.2) | `stabilizerAction`, `action_mul`, `beta_cocycle` | The action on the actual fiber and its multiplier. Right multiplication by g⁻¹s⁻¹g returns the left translate to degree g |
 | Theorem 5.1 | `exists_gauged`, `gauged`, `orbit_formula` | The full weight from (5.6) and the orbit reduction with denominator the stabilizer centralizing the coset element |
+| Proposition 5.2 | `Agree.equivalence`, `Inflation.comparison`, `Cyclic.cyclic_inflation` | The same simple objects and degrees, vanishing off the period, and the exponential multiplier in (5.8) |
 | Corollary 5.3 | `trivial_cochain` | Both correction factors in the erratum |
 | Theorem 6.1 | `double_indicator`, `double_label` | The corrected twisted-double indicator for every conjugacy-class and projective-character label |
 | Proposition 6.2 | `Parity.labels`, `Parity.parity` | Bijection of labels and the sign change precisely for outside flux and degree congruent to 2 modulo 4 |
@@ -30,4 +31,12 @@ For a simple object, `HasDegree M g` selects a nonzero component. The stabilizer
 
 The double calculation uses the modular indicator formula directly in the center of twisted graded vector spaces. In particular, the summand in `doubleValue` includes the inverse conjugation cochain. Omitting it would give the uncorrected preprint formula.
 
-The general cyclic inflation comparison in Proposition 5.2 and the numerical examples are outside this reader.
+## The two multipliers in (5.8)
+
+[Inflation](../../CatLib/FusionCategory/Pointed/Indicators/Inflation.lean) works for any homomorphism killing H and any normalized cocycle on its target. The equivalence preserves the underlying graded spaces and both actions. Only the power factor changes. The equivalence here is between the underlying categories. There is no assertion that it preserves the tensor structures.
+
+For the cyclic cocycle (5.7), let k be the least nonnegative representative of the image of g, let ζ = exp(2πi/N) and write m = s · ord(p(g)). [Telescoping the powers](../../CatLib/GroupTheory/IndicatorCyclic.lean) gives the exponential multiplier ζ^(−st k²/gcd(k,N)) in [the arXiv version of (5.8)](https://arxiv.org/pdf/1502.02906#page=16). The preceding expression κ(k,−k,k)^(ts) can give a different answer.
+
+[Cyclic.printed_indicator_failure](../../CatLib/FusionCategory/Pointed/Indicators/CyclicFailure.lean) checks a counterexample with G = ℤ/5, H trivial, trivial initial associator, p the identity, k = 2, m = 5 and t = 1. The original fifth indicator is nonzero. The first expression gives ζ² while the correct multiplier is ζ⁻⁴ = ζ. This discrepancy is separate from the corrections to Corollary 5.3 and Theorem 6.1.
+
+The numerical examples in the paper are outside this reader.

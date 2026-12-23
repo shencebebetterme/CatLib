@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Pointed.Indicators.StabilizerOrbits
 public import CatLib.FusionCategory.Pointed.Indicators.Parity
 public import CatLib.FusionCategory.Pointed.Indicators.Adaptation
+public import CatLib.FusionCategory.Pointed.Indicators.CyclicFailure
 
 /-! # Schauenburg, A Higher Frobenius-Schur Indicator Formula for Group-Theoretical Fusion Categories -/
 
@@ -106,3 +107,30 @@ open CatLib CatLib.GroupIndicator
 #check GroupIndicator.gauge_equivalence
 #check GroupIndicator.adaptation_equivalence
 #check GroupIndicator.exists_gauged
+
+-- Proposition 5.2, including the discrepancy between the two multipliers in (5.8).
+#check GroupIndicator.Agree.equivalence
+#check GroupIndicator.Inflation.cocycle
+#check GroupIndicator.Inflation.normalized
+#check GroupIndicator.Inflation.agree
+#check GroupIndicator.Inflation.degree
+#check GroupIndicator.Inflation.character
+#check GroupIndicator.Inflation.factor_pull
+#check GroupIndicator.Inflation.term_pull
+#check GroupIndicator.Inflation.term_zero
+#check GroupIndicator.Inflation.comparison
+#check GroupIndicator.Cyclic.kappa
+#check GroupIndicator.Cyclic.cocycle
+#check GroupIndicator.Cyclic.normalized
+#check GroupIndicator.Cyclic.factor_kappa
+#check GroupIndicator.Cyclic.order
+#check GroupIndicator.Cyclic.order_rep
+#check GroupIndicator.Cyclic.factor_period
+#check GroupIndicator.Cyclic.root_pow
+#check GroupIndicator.Cyclic.twist_cocycle
+#check GroupIndicator.Cyclic.twist_factor
+#check GroupIndicator.Cyclic.cyclic_inflation
+#check GroupIndicator.Cyclic.printed_multiplier_failure
+#check GroupIndicator.Cyclic.character_one
+#check GroupIndicator.Cyclic.sum_ne_zero
+#check GroupIndicator.Cyclic.printed_indicator_failure

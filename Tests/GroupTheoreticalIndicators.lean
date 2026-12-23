@@ -8,6 +8,7 @@ module
 import CatLib.FusionCategory.Pointed.Indicators.StabilizerOrbits
 import CatLib.FusionCategory.Pointed.Indicators.Parity
 import CatLib.FusionCategory.Pointed.Indicators.Adaptation
+import CatLib.FusionCategory.Pointed.Indicators.CyclicFailure
 
 /-! # Schauenburg, A Higher Frobenius-Schur Indicator Formula for Group-Theoretical Fusion Categories -/
 
@@ -106,3 +107,30 @@ open CatLib CatLib.GroupIndicator
 #print axioms GroupIndicator.gauge_equivalence
 #print axioms GroupIndicator.adaptation_equivalence
 #print axioms GroupIndicator.exists_gauged
+
+-- Proposition 5.2, including the discrepancy between the two multipliers in (5.8).
+#print axioms GroupIndicator.Agree.equivalence
+#print axioms GroupIndicator.Inflation.cocycle
+#print axioms GroupIndicator.Inflation.normalized
+#print axioms GroupIndicator.Inflation.agree
+#print axioms GroupIndicator.Inflation.degree
+#print axioms GroupIndicator.Inflation.character
+#print axioms GroupIndicator.Inflation.factor_pull
+#print axioms GroupIndicator.Inflation.term_pull
+#print axioms GroupIndicator.Inflation.term_zero
+#print axioms GroupIndicator.Inflation.comparison
+#print axioms GroupIndicator.Cyclic.kappa
+#print axioms GroupIndicator.Cyclic.cocycle
+#print axioms GroupIndicator.Cyclic.normalized
+#print axioms GroupIndicator.Cyclic.factor_kappa
+#print axioms GroupIndicator.Cyclic.order
+#print axioms GroupIndicator.Cyclic.order_rep
+#print axioms GroupIndicator.Cyclic.factor_period
+#print axioms GroupIndicator.Cyclic.root_pow
+#print axioms GroupIndicator.Cyclic.twist_cocycle
+#print axioms GroupIndicator.Cyclic.twist_factor
+#print axioms GroupIndicator.Cyclic.cyclic_inflation
+#print axioms GroupIndicator.Cyclic.printed_multiplier_failure
+#print axioms GroupIndicator.Cyclic.character_one
+#print axioms GroupIndicator.Cyclic.sum_ne_zero
+#print axioms GroupIndicator.Cyclic.printed_indicator_failure
