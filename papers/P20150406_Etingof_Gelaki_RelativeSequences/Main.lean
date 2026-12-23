@@ -51,6 +51,7 @@ public import CatLib.TensorCategory.RelativeSequence.ExchangeRestriction
 public import CatLib.TensorCategory.RelativeSequence.ExchangeComparison
 public import CatLib.TensorCategory.RelativeSequence.ExtensionAlgebra
 public import CatLib.TensorCategory.Module.InductionExactness
+public import CatLib.TensorCategory.RelativeSequence.DeligneIndex
 
 /-! # Exact sequences of tensor categories with respect to a module category
 
@@ -887,3 +888,9 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.InducedModule.universal
 #check CatLib.InducedModule.exists_exact
 #check CatLib.InducedModule.exact
+
+-- Proposition 2.16 directly on the Deligne product in (5).
+#check CatLib.RelativeSequence.ExteriorRight.subAction
+#check CatLib.RelativeSequence.ExteriorRight.subLinear
+#check CatLib.RelativeSequence.ExteriorRight.into_slice
+#check CatLib.RelativeSequence.ExteriorRight.deligne_index
