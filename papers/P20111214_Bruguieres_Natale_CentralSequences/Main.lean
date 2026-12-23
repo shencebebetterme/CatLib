@@ -16,6 +16,7 @@ public import CatLib.TensorCategory.SchemeAction.Modules.Compatibility
 public import CatLib.TensorCategory.SchemeAction.Recognition.AllMaps
 public import CatLib.TensorCategory.SchemeAction.Recognition.Central
 public import CatLib.TensorCategory.SchemeAction.Recognition.CoordinateCoalgebra
+public import CatLib.TensorCategory.ExactSequence.Centrality.Modularization
 
 /-! # Central Exact Sequences of Tensor Categories, Equivariantization and Applications
 
@@ -260,3 +261,30 @@ open CatLib
 #check SchemeAction.Recognition.Tests.identify_counit
 #check SchemeAction.Recognition.Tests.identify_comul
 #check SchemeAction.Recognition.Tests.coordinates
+
+-- Proposition 4.2. The centralizer as an equivariantized center.
+#check EquivariantObject.CenterAction.inductionIso
+#check EquivariantObject.CenterAction.center_dominant
+#check EquivariantObject.CenterAction.carrier_dominant
+#check TensorFunctor.Swaps.of_iso
+#check RelativeCenter.swaps_of_essSurj
+#check EquivariantObject.CenterAction.swaps_of_trivial
+#check EquivariantObject.CenterAction.kernel
+#check IsTensorSubcategory.fusionCategory
+#check TensorExactSequence.fusion_iff
+#check EquivariantObject.kernel_sequence
+#check EquivariantObject.kernel_dimension
+#check RelativeCenter.lift_exact
+#check RelativeCenter.lift_comparison
+#check FusionCenter.transport_forget
+#check EquivariantObject.CenterAction.vertical
+#check EquivariantObject.CenterAction.carrier_square
+#check EquivariantObject.CenterAction.square
+#check TensorExactSequence.Modularization
+#check TensorExactSequence.modularization_of_dimension
+#check EquivariantObject.CenterAction.dominant
+#check EquivariantObject.CenterAction.Presents
+#check EquivariantObject.CenterAction.presents
+#check TensorExactSequence.HasModularization
+#check TensorExactSequence.modularization
+#check TensorExactSequence.modularization_of_push

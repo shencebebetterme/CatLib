@@ -16,6 +16,7 @@ import CatLib.TensorCategory.SchemeAction.Modules.Compatibility
 import CatLib.TensorCategory.SchemeAction.Recognition.AllMaps
 import CatLib.TensorCategory.SchemeAction.Recognition.Central
 import CatLib.TensorCategory.SchemeAction.Recognition.CoordinateCoalgebra
+import CatLib.TensorCategory.ExactSequence.Centrality.Modularization
 
 /-! # Central Exact Sequences of Tensor Categories, Equivariantization and Applications
 
@@ -260,3 +261,30 @@ open CatLib
 #print axioms SchemeAction.Recognition.Tests.identify_counit
 #print axioms SchemeAction.Recognition.Tests.identify_comul
 #print axioms SchemeAction.Recognition.Tests.coordinates
+
+-- Proposition 4.2. The centralizer as an equivariantized center.
+#print axioms EquivariantObject.CenterAction.inductionIso
+#print axioms EquivariantObject.CenterAction.center_dominant
+#print axioms EquivariantObject.CenterAction.carrier_dominant
+#print axioms TensorFunctor.Swaps.of_iso
+#print axioms RelativeCenter.swaps_of_essSurj
+#print axioms EquivariantObject.CenterAction.swaps_of_trivial
+#print axioms EquivariantObject.CenterAction.kernel
+#print axioms IsTensorSubcategory.fusionCategory
+#print axioms TensorExactSequence.fusion_iff
+#print axioms EquivariantObject.kernel_sequence
+#print axioms EquivariantObject.kernel_dimension
+#print axioms RelativeCenter.lift_exact
+#print axioms RelativeCenter.lift_comparison
+#print axioms FusionCenter.transport_forget
+#print axioms EquivariantObject.CenterAction.vertical
+#print axioms EquivariantObject.CenterAction.carrier_square
+#print axioms EquivariantObject.CenterAction.square
+#print axioms TensorExactSequence.Modularization
+#print axioms TensorExactSequence.modularization_of_dimension
+#print axioms EquivariantObject.CenterAction.dominant
+#print axioms EquivariantObject.CenterAction.Presents
+#print axioms EquivariantObject.CenterAction.presents
+#print axioms TensorExactSequence.HasModularization
+#print axioms TensorExactSequence.modularization
+#print axioms TensorExactSequence.modularization_of_push
