@@ -55,6 +55,12 @@ For a finite-dimensional bialgebra, [leftKernel](../../CatLib/HopfAlgebra/Finite
 
 [The character test](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/CharacterTest.lean) proves (5.6) for any nonzero left coideal V on which every character χ restricts to μ(χ) times the counit. This includes (5.10) of Remark 5.9 without commutativity. The character equality for X propagates to the entire generated category, in particular to the regular representation of the Hopf quotient E. The [regular trace criterion](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/IntegralTest.lean) forces the image of V in E into the scalar line. Applying this to every left slice of the coproduct recovers the left kernel condition.
 
+[Theorem 5.5](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/LabelExhaustion.lean) constructs the labels for a finite-dimensional semisimple Hopf algebra over ℂ with commutative Grothendieck ring. The only data in `character_kernel` beyond these assumptions are the module and a character.
+
+* [Induction of the unit](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/ClassMap.lean) identifies the underlying vector space with H. Its coaction is Δ and its action is the left adjoint action. The dual operators use the inverse antipode as in (5.3).
+* [Multiplicity one](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/SimpleClass.lean) and the [simple projections](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/Pieces.lean) give the decomposition (5.4). A normal left coideal is a sum of these minimal subspaces.
+* [Traces on a simple summand](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/ClassCharacter.lean) are proportional to the counit. The coefficients [define a ring character](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/TraceLabel.lean). Independence of character rows proves exhaustion. Averaging an element of counit one under the adjoint action gives a central element with the prescribed traces, which proves uniqueness.
+
 ### The index and the left center
 
 Let X be a nonzero module over a semisimple Hopf algebra H over an algebraically closed field of characteristic zero. Assume the character ring is commutative. Write L for its left kernel, LZ for the left kernel of X ⊗ X* and E for H//L.

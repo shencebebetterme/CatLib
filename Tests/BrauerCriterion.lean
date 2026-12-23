@@ -12,6 +12,7 @@ import CatLib.Models.FiniteVectorSpaces.Brauer
 import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Coinvariants
 import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CenterIndex
 import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CharacterTest
+import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.LabelExhaustion
 
 /-! # Burnside–Brauer for a braided fusion category -/
 
@@ -187,3 +188,39 @@ example {X : C} [Simple X] (h : IsTensorGenerator X) :
 #print axioms HopfImage.quotient_involutive
 #print axioms HopfImage.Labels
 #print axioms HopfImage.kernel_iff
+
+-- Theorem 5.5 from the simple summands of the adjoint double module.
+#print axioms LeftCoideal.classMap
+#print axioms LeftCoideal.classMap_counit
+#print axioms LeftCoideal.classMap_comul
+#print axioms LeftCoideal.classMap_leg
+#print axioms LeftCoideal.classMap_action
+#print axioms LeftCoideal.classMap_natural
+#print axioms LeftCoideal.Normal
+#print axioms LeftCoideal.Minimal
+#print axioms LeftCoideal.classMap_normal
+#print axioms LeftCoideal.Normal.double
+#print axioms LeftCoideal.exists_classMap
+#print axioms LeftCoideal.double_component
+#print axioms LeftCoideal.contains_class
+#print axioms LeftCoideal.classMap_minimal
+#print axioms LeftCoideal.multiplicity_one
+#print axioms LeftCoideal.piece_minimal
+#print axioms LeftCoideal.classMap_mem
+#print axioms LeftCoideal.selected
+#print axioms LeftCoideal.total
+#print axioms LeftCoideal.decompose
+#print axioms LeftCoideal.Minimal.eq_piece
+#print axioms HopfImage.trace_retract
+#print axioms HopfImage.trace_label
+#print axioms LeftCoideal.adjoint_trace
+#print axioms LeftCoideal.classTrace
+#print axioms LeftCoideal.Minimal.label
+#print axioms LeftCoideal.trace_onto
+#print axioms LeftCoideal.label_surjective
+#print axioms LeftCoideal.label_unique
+#print axioms LeftCoideal.normalized_central
+#print axioms LeftCoideal.label_injective
+#print axioms LeftCoideal.labelsEquiv
+#print axioms LeftCoideal.labelsEquiv_spec
+#print axioms LeftCoideal.character_kernel

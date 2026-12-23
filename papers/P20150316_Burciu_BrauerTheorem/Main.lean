@@ -14,6 +14,7 @@ public import CatLib.Models.FiniteVectorSpaces.Brauer
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Coinvariants
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CenterIndex
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CharacterTest
+public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.LabelExhaustion
 
 /-! # On an analogue of a Brauer theorem for fusion categories
 
@@ -178,3 +179,39 @@ open CatLib
 #check HopfImage.quotient_involutive
 #check HopfImage.Labels
 #check HopfImage.kernel_iff
+
+-- Theorem 5.5 from the simple summands of the adjoint double module.
+#check LeftCoideal.classMap
+#check LeftCoideal.classMap_counit
+#check LeftCoideal.classMap_comul
+#check LeftCoideal.classMap_leg
+#check LeftCoideal.classMap_action
+#check LeftCoideal.classMap_natural
+#check LeftCoideal.Normal
+#check LeftCoideal.Minimal
+#check LeftCoideal.classMap_normal
+#check LeftCoideal.Normal.double
+#check LeftCoideal.exists_classMap
+#check LeftCoideal.double_component
+#check LeftCoideal.contains_class
+#check LeftCoideal.classMap_minimal
+#check LeftCoideal.multiplicity_one
+#check LeftCoideal.piece_minimal
+#check LeftCoideal.classMap_mem
+#check LeftCoideal.selected
+#check LeftCoideal.total
+#check LeftCoideal.decompose
+#check LeftCoideal.Minimal.eq_piece
+#check HopfImage.trace_retract
+#check HopfImage.trace_label
+#check LeftCoideal.adjoint_trace
+#check LeftCoideal.classTrace
+#check LeftCoideal.Minimal.label
+#check LeftCoideal.trace_onto
+#check LeftCoideal.label_surjective
+#check LeftCoideal.label_unique
+#check LeftCoideal.normalized_central
+#check LeftCoideal.label_injective
+#check LeftCoideal.labelsEquiv
+#check LeftCoideal.labelsEquiv_spec
+#check LeftCoideal.character_kernel
