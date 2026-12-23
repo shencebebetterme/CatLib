@@ -34,6 +34,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.PureProducts
 public import CatLib.FusionCategory.NearIntegral.Spectrum.PureBalance
 public import CatLib.FusionCategory.NearIntegral.Spectrum.SignedInverse
 public import CatLib.FusionCategory.NearIntegral.Spectrum.OrdinaryProduct
+public import CatLib.FusionCategory.NearIntegral.Spectrum.TwistMoment
 
 /-! # Near-integral fusion
 
@@ -617,3 +618,11 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.mixed_support
 #check IsNearIntegralAt.Spectrum.Column.simple_product_iff
 #check IsNearIntegralAt.Spectrum.Column.partner_iff
+
+-- Proposition 4.4, twist moments of the quadratic rows.
+#check IsNearIntegralAt.Spectrum.Column.twist_permutation
+#check IsNearIntegralAt.Spectrum.Column.ordinary_twist
+#check IsNearIntegralAt.Spectrum.Column.twist_moments
+#check IsNearIntegralAt.Spectrum.Column.twist_first
+#check IsNearIntegralAt.Spectrum.Column.twist_second
+#check IsNearIntegralAt.Spectrum.Column.twist_weight

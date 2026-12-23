@@ -143,6 +143,17 @@ The [restricted row](../../CatLib/FusionCategory/Dimension/Odd/Rows.lean) W is t
 3. Write P for the sum of squared dimensions over central simples with b = 0. The [Verlinde formula](../../CatLib/FusionCategory/NearIntegral/Spectrum/Moment.lean) for the multiplicity f of z* in z ⊗ z, after subtracting the orthogonality sum, has terms E³/d − Ed. The ±1 terms vanish. The two other sets are paired by the Galois permutation. [Summing](../../CatLib/FusionCategory/NearIntegral/Spectrum/Mass.lean) gives Nf = m²P.
 4. The [forgetful functor](../../CatLib/FusionCategory/NearIntegral/Spectrum/Lifts.lean) is fully faithful on these lifts. Indeed the only one meeting the induced unit is the unit, by uniqueness of the pivotal character line. Therefore P is the sum over a nonempty subset of the ordinary simples. Coprimality gives N ∣ P, forcing P = N. Every ordinary simple then commutes with every object by its half-braiding.
 
+### Twist moments in arbitrary rank
+
+The [two quadratic rows](../../CatLib/FusionCategory/NearIntegral/Spectrum/TwistMoment.lean) give separate twist sums. Put J = 2b − ma and R = x − σ(x), so R² = NΔ. For l = 1 or 2 let v be the l-th indicator on simples and H = ∑ dⱼ v(j) over the ordinary simples of dimensions dⱼ. Then
+
+```
+∑ᵢ θᵢˡ aᵢ² = 2N H,
+∑ᵢ θᵢˡ Jᵢ² = (4v(ρ) − 2m H) R,     ∑ᵢ Jᵢ² = 2NΔ.
+```
+
+For l = 1 the pair (H, v(ρ)) is (1, 0). The Galois permutation preserves a and acts on twists by σ². Applying σ² to the ordinary induction sum exchanges the two dimension rows wherever a is nonzero. Adding the sums gives the first identity. The indicator of ρ then gives the second by expanding the square. These identities require no arithmetic restrictions on N or m.
+
 ### The full cubic moment
 
 The [exact formula](../../CatLib/FusionCategory/NearIntegral/Spectrum/Exact.lean) holds without arithmetic restrictions. Let z denote the Galois image of the unit and f the multiplicity of z in z ⊗ z. For each simple i of the center use a, b, c as above. Take k = 0 for a = 0 and otherwise set
