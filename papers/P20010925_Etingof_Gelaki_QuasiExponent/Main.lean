@@ -12,6 +12,7 @@ public import CatLib.Models.FiniteGroupRepresentations.IsocategoricalExponent
 public import CatLib.HopfAlgebra.QuasiExponent.Opposite
 public import CatLib.HopfAlgebra.QuasiExponent.Double
 public import CatLib.HopfAlgebra.QuasiExponent.Filtered
+public import CatLib.HopfAlgebra.QuasiExponent.PeriodDeterminant
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -160,3 +161,24 @@ open CatLib
 #check SplitGrading.gr_qexp
 #check SplitGrading.filtered_qexp
 #check SplitGrading.graded_qexp
+
+-- Lemma 4.1 for connected rational bases.
+#check QuasiExponent.shift_formula
+#check QuasiExponent.transfer
+#check QuasiExponent.transfer_apply
+#check QuasiExponent.transfer_pow
+#check QuasiExponent.transfer_difference
+#check QuasiExponent.transfer_test
+#check QuasiExponent.transfer_baseChange
+#check QuasiExponent.det_sum_of_unipotent
+#check QuasiExponent.det_sum_of_nonunipotent
+#check QuasiExponent.constant_zero
+#check QuasiExponent.endHom_pow
+#check QuasiExponent.uniformBound
+#check QuasiExponent.periodDet
+#check QuasiExponent.uniformBound_eq
+#check QuasiExponent.periodDet_fiber
+#check QuasiExponent.periodDet_constant
+#check QuasiExponent.family
+#check QuasiExponent.fiberQexp
+#check QuasiExponent.fiberQexp_eq

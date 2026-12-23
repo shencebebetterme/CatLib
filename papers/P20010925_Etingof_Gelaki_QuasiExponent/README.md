@@ -46,6 +46,16 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   the center of Rep(H) proves [invariance under the Drinfeld double](../../CatLib/HopfAlgebra/QuasiExponent/Double.lean)
   over algebraically closed fields of characteristic zero. The bound m = 1 also
   gives invariance of the ordinary exponent in arbitrary characteristic.
+- **Lemma 4.1.** [A transfer operator](../../CatLib/HopfAlgebra/QuasiExponent/Transfer.lean)
+  on End(H) detects qexp(H) ∣ n by unipotence of its n-th power. A uniform bound N
+  depending only on the rank lets us write this operator using a positive power
+  of the antipode, so it commutes with base change. For the n-th power T, the
+  [determinant](../../CatLib/HopfAlgebra/QuasiExponent/PeriodDeterminant.lean) of
+  1 + T + ⋯ + Tᴺ⁻¹ equals N raised to the rank of End(H) when T is unipotent and
+  vanishes otherwise. Its zero locus is open and closed. Thus for a finite free
+  Hopf algebra over a commutative ℚ-algebra with connected spectrum, all field-valued
+  fibers have the same quasi-exponent. `fiberQexp_eq` compares two points with
+  values in the same field.
 - **Lemma 4.2 and Proposition 4.3.** [Filtered convolution](../../CatLib/HopfAlgebra/AssociatedGraded/Convolution.lean)
   preserves and reflects nilpotence on passage to the associated graded. A finite-order
   filtered operator has the same order on its diagonal blocks in characteristic zero.
@@ -72,5 +82,4 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   property gives a Hopf quotient with kernel the Jacobson radical, so A is semisimple
   and the answer is exp(A).
 
-The reader leaves out the family argument in Lemma 4.1 and the quantum group
-applications of §§4–5.
+The reader leaves out the quantum group applications of §§4–5.

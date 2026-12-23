@@ -80,17 +80,6 @@ theorem gr_square_order : orderOf ((T)^2) = orderOf ((S)^2) := by
   rw [e.2] at h
   exact h
 
-omit [p.IsFilteredAlgebra] [p.IsFilteredCoalgebra] [p.IsFilteredAntipode] [CharZero k] in
-private theorem shift_formula {n : ℕ} (hn : 0 < n) (e : orderOf ((S)^2) ∣ n) :
-    (shift k H).toLinearMap = ((S)^2)^(n-1) := by
-  ext x
-  have h := shift_cancel k H 1 x
-  rw [pow_one,pow_one] at h
-  have t := congrArg (fun z : H => (((S)^2)^(n-1)) z) h
-  rw [← Module.End.mul_apply,← pow_succ,Nat.sub_add_cancel hn,
-    orderOf_dvd_iff_pow_eq_one.mp e,Module.End.one_apply] at t
-  exact t
-
 theorem gr_shift : p.Filtered p (shift k H).toLinearMap ∧
     p.gr p (shift k H).toLinearMap = (shift k p.Graded).toLinearMap := by
   have h := square_order k H

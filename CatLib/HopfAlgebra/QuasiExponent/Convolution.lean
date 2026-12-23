@@ -49,6 +49,17 @@ theorem shift_cancel (n : ℕ) (x : H) : (((S)^2)^n) (((shift k H)^n) x) = x := 
       simp [shift_apply]
     exact (congrArg (fun z => (((S)^2)^n) z) (e (((shift k H)^n) x))).trans (ih x)
 
+variable {k H} in
+theorem shift_formula {n : ℕ} (hn : 0 < n) (e : orderOf ((S)^2) ∣ n) :
+    (shift k H).toLinearMap = ((S)^2)^(n-1) := by
+  ext x
+  have h := shift_cancel k H 1 x
+  rw [pow_one,pow_one] at h
+  have t := congrArg (fun z : H => (((S)^2)^(n-1)) z) h
+  rw [← Module.End.mul_apply,← pow_succ,Nat.sub_add_cancel hn,
+    orderOf_dvd_iff_pow_eq_one.mp e,Module.End.one_apply] at t
+  exact t
+
 variable {n : ℕ} (d : orderOf ((antipode k (A := H))^2) ∣ n)
 include d
 
