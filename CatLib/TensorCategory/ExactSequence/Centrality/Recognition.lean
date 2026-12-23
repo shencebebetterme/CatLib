@@ -21,8 +21,9 @@ open scoped CentralMonObj
 open GaloisAlgebra
 universe v
 namespace TensorFunctor
+section
 variable (k : Type*) [Field k] {C D : Type*} [Category.{v} C] [Category.{v} D]
-    [FiniteTensorCategory k C] [TensorCategory k D] {F : C ⥤ D}
+    [TensorCategory k C] [TensorCategory k D] {F : C ⥤ D}
     [F.Monoidal] [F.Additive] [IsTensorFunctor k F] {R : D ⥤ C} (b : F ⊣ R)
 local notation "B" => inducedUnitAlgebra b
 local notation "A" => Mon.X (B)
@@ -49,13 +50,25 @@ def Realized [Finite G] : Prop :=
       F.obj (A) ⟶ ⨁ fun _ : G => 𝟙_ D) ∧
     IsIso (canonicalMap (B) t) ∧ Descent k b t
 
-theorem realized_of_orbit [Fintype G] [NeZero (Fintype.card G : k)]
+theorem realized_of_orbit [Finite G]
     (n : IsNormalTensorFunctor F) (d : DominantBySubobjects F) (c : Central k b)
     (r : KernelOrbit k F G) : Realized k b (G := G) := by
   let := action_central k b c (r.action b n)
-  let := r.split b n
   exact ⟨r.action b n,inferInstance,r.evaluations_iso b n,r.galois b n,
     descent_of_galois k b _ d⟩
+
+end
+
+variable (k : Type*) [Field k] {C D : Type*} [Category.{v} C] [Category.{v} D]
+    [FiniteTensorCategory k C] [TensorCategory k D] {F : C ⥤ D}
+    [F.Monoidal] [F.Additive] [IsTensorFunctor k F] {R : D ⥤ C} (b : F ⊣ R)
+local notation "B" => inducedUnitAlgebra b
+local notation "A" => Mon.X (B)
+local notation "M" => RightModules (A)
+local notation "K" => modules b
+open RelativeCenter
+variable {G : Type} [Group G] {L : D ⥤ C} (a : L ⊣ F)
+
 
 include a in
 theorem central_of_realized [Finite G] (n : IsNormalTensorFunctor F)

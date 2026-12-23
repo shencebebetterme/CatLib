@@ -7,6 +7,7 @@ module
 
 public import CatLib.TensorCategory.ExactSequence
 public import CatLib.Models.Fibonacci.DimensionFive
+public import CatLib.TensorCategory.ExactSequence.Centrality.SplitCriterion
 
 /-! # Exact sequences of tensor categories
 
@@ -131,3 +132,25 @@ open CatLib
 #check Fibonacci.pseudoUnitary
 #check Fibonacci.global_polynomial
 #check OddSquarefree.dimension_five
+
+-- Lemma 5.14 and the construction in Corollary 4.25 and Proposition 5.15.
+#check GaloisAlgebra.generators_mono
+#check GaloisAlgebra.fixed_cokernel
+#check GaloisAlgebra.effectiveFullyFaithful
+#check GaloisAlgebra.effective
+#check RelativeCenter.tensorCenter
+#check TensorFunctor.trivial_crossing_of_swap
+#check TensorFunctor.Equivariantization.canSwap
+#check TensorFunctor.crossing_iff_cocommutative
+#check TensorFunctor.descent_of_galois
+#check Tannaka.monoidal_of_character
+#check Tannaka.Representative.orbit_spans
+#check IsTensorSubcategory.tensorCategory
+#check IsTensorSubcategory.tensor_inclusion
+#check TensorFunctor.finite_kernel
+#check TensorFunctor.kernelHopf
+#check KernelOrbit.regular_of_span
+#check KernelOrbit.of_characters
+#check TensorFunctor.realized_of_crossing
+#check TensorFunctor.realized_of_split
+#check TensorFunctor.equivariantization_of_split

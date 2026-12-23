@@ -18,8 +18,9 @@ open CategoryTheory Limits MonoidalCategory Category
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 namespace RelativeCenter
+section
 variable (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]
-    [FiniteTensorCategory k C] [TensorCategory k D] {F : C ⥤ D} [F.Monoidal]
+    [TensorCategory k C] [TensorCategory k D] {F : C ⥤ D} [F.Monoidal]
     [F.Additive] [IsTensorFunctor k F] {L R : D ⥤ C} (a : L ⊣ F) (b : F ⊣ R)
 local notation "U" => 𝟙_ (RelativeCenter F)
 local notation "A" => rightObj b U
@@ -49,6 +50,34 @@ theorem kernel_full {X Y : Center C} (x : tensorKernel (push F) X)
     F.map_comp] at w ⊢
   exact w
 
+
+@[instance_reducible] def tensorCenter : TensorCategory k (Center C) := by
+  let : LocallyFinite k (Center C) := {
+    hom_finite := fun _ _ => inferInstance
+    finite_length := HasFiniteLength.of_faithful_exact k (Center.forget C) }
+  let : IsMultitensorCategory k (Center C) := { }
+  let : IsTensorCategory k (Center C) := {
+    unit_scalars := Center.scalarEnd k _ (IsTensorCategory.unit_scalars (k := k) (C := C)) }
+  exact { }
+
+omit [IsTensorFunctor k F] in
+include a b in
+theorem normal_push_iff :
+    IsNormalTensorFunctor (push F) ↔ tensorKernel (push F) (A) := by
+  let := tensorCenter k (C := C)
+  let := tensor (F := F) k
+  exact IsNormalTensorFunctor.iff_right k (liftAdjunction a).2 (liftRight b).2
+
+end
+
+variable (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]
+    [FiniteTensorCategory k C] [TensorCategory k D] {F : C ⥤ D} [F.Monoidal]
+    [F.Additive] [IsTensorFunctor k F] {L R : D ⥤ C} (a : L ⊣ F) (b : F ⊣ R)
+local notation "U" => 𝟙_ (RelativeCenter F)
+local notation "A" => rightObj b U
+local notation "P" => adjointObj a U
+
+attribute [local instance] FusionCenter.centerRigid
 set_option maxHeartbeats 650000 in
 include a in
 /-- Take the largest trivial part of the induction of X. On forgetting,
@@ -85,14 +114,6 @@ theorem kernel_surjective (n : IsNormalTensorFunctor (push F)) (X : C)
   have : Epi q := F.epi_of_epi_map inferInstance
   let := isIso_of_mono_of_epi q
   exact ⟨Z,z,⟨asIso q⟩⟩
-
-omit [IsTensorFunctor k F] in
-include a b in
-theorem normal_push_iff :
-    IsNormalTensorFunctor (push F) ↔ tensorKernel (push F) (A) := by
-  let := CentralEnd.finiteTensor k C
-  let := tensor (F := F) k
-  exact IsNormalTensorFunctor.iff_right k (liftAdjunction a).2 (liftRight b).2
 
 set_option maxHeartbeats 650000 in
 include a in

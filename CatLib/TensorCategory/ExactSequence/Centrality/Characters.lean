@@ -20,7 +20,7 @@ set_option backward.isDefEq.respectTransparency false
 namespace KernelOrbit
 open TensorFunctor Functor.LaxMonoidal Functor.Monoidal Functor.OplaxMonoidal
 variable {k : Type*} [Field k] {C D G : Type*} [Category* C] [Category* D]
-    [FiniteTensorCategory k C] [TensorCategory k D] {F : C ⥤ D}
+    [TensorCategory k C] [TensorCategory k D] {F : C ⥤ D}
     [F.Additive] [F.Monoidal] [IsTensorFunctor k F] [Group G] (r : KernelOrbit k F G)
     {R : D ⥤ C} (b : F ⊣ R) (n : IsNormalTensorFunctor F)
 local notation "A" => Mon.X (inducedUnitAlgebra b)
@@ -50,7 +50,7 @@ theorem translate_eval (g : G) (p : 𝟙_ D ⟶ F.obj (A)) :
   rw [← r.pull_apply,translate]
   exact congrArg (p ≫ ·) ((b.homEquiv _ _).symm_apply_apply _)
 
-omit [FiniteTensorCategory k C] [F.Additive] [F.Monoidal] [IsTensorFunctor k F] in
+omit [TensorCategory k C] [F.Additive] [F.Monoidal] [IsTensorFunctor k F] in
 theorem ext {X} (x : tensorKernel F X) {f g : X ⟶ R.obj (𝟙_ D)}
     (w : ∀ p : 𝟙_ D ⟶ F.obj X, p ≫ F.map f ≫ e = p ≫ F.map g ≫ e) : f = g :=
   (b.homEquiv _ _).symm.injective (IsSumOfTensorUnits.ext x w)
@@ -70,7 +70,7 @@ theorem translate_mul (g h : G) :
 open UnitHom.Small
 open scoped TensorProduct
 
-omit [F.Additive] [F.Monoidal] [IsTensorFunctor k F] [FiniteTensorCategory k C] in
+omit [F.Additive] [F.Monoidal] [IsTensorFunctor k F] [TensorCategory k C] in
 theorem pure_ext (k : Type*) [Field k] {D : Type*} [Category* D] [TensorCategory k D]
     {V W : D} (v : IsSumOfTensorUnits V) (w : IsSumOfTensorUnits W)
     {f g : V ⊗ W ⟶ 𝟙_ D} (h : ∀ (x : 𝟙_ D ⟶ V) (y : 𝟙_ D ⟶ W),

@@ -11,8 +11,9 @@ public import CatLib.TensorCategory.ExactSequence.Centrality.Split
 public import CatLib.TensorCategory.ExactSequence.Centrality.Separable
 public import CatLib.TensorCategory.ExactSequence.Central.Reconstruction
 public import CatLib.TensorCategory.Deequivariantization.DescentMonoidal
+public import CatLib.TensorCategory.Deequivariantization.Effective
 
-/-! # Central functors as equivariantizations in characteristic zero -/
+/-! # Central functors as equivariantizations in arbitrary characteristic -/
 
 @[expose] public section
 noncomputable section
@@ -27,7 +28,7 @@ universe v
 
 namespace KernelOrbit
 variable {k : Type*} [Field k] {C D G H : Type*} [Category* C] [Category* D]
-    [FiniteTensorCategory k C] [TensorCategory k D] {F : C ⥤ D}
+    [TensorCategory k C] [TensorCategory k D] {F : C ⥤ D}
     [F.Additive] [F.Monoidal] [IsTensorFunctor k F] [Group G] [Group H]
 
 def reindex (r : KernelOrbit k F G) (i : G ≃* H) : KernelOrbit k F H where
@@ -48,7 +49,7 @@ end KernelOrbit
 
 namespace TensorFunctor
 variable (k : Type*) [Field k] {C D : Type*} [Category.{v} C] [Category.{v} D]
-    [FiniteTensorCategory k C] [TensorCategory k D] {F : C ⥤ D}
+    [TensorCategory k C] [TensorCategory k D] {F : C ⥤ D}
     [F.Monoidal] [F.Additive] [IsTensorFunctor k F] {R : D ⥤ C} (b : F ⊣ R)
 local notation "B" => inducedUnitAlgebra b
 local notation "A" => Mon.X (B)
@@ -69,10 +70,10 @@ def Descent : Prop :=
     (K).IsEquivalence ∧ (K).Linear k ∧ (J).IsEquivalence ∧ (J).Linear k ∧
       ∃ p : (J) ⋙ EquivariantObject.forget G (M) ≅ F ⋙ (K), p.hom.IsMonoidal
 
-variable [Fintype G] [NeZero (Fintype.card G : k)]
+variable [Finite G]
 
 theorem descent_of_galois (d : DominantBySubobjects F)
-    [IsIso (canonicalMap (B) t)] [IsSplitMono (MonObj.one (X := A))] :
+    [IsIso (canonicalMap (B) t)] :
     Descent k b t := by
   let := (DominantBySubobjects.iff_right k b).mp d
   have s := GaloisAlgebra.separable (B) t
@@ -81,7 +82,12 @@ theorem descent_of_galois (d : DominantBySubobjects F)
   let := GaloisAlgebra.tensorAction k (B) t
   let := strong b
   let := comparisonMonoidal (B) t
-  let : (J).IsEquivalence := inferInstanceAs (descent k (B) t s).functor.IsEquivalence
+  have : Mono (MonObj.one (X := A)) := by
+    let := IsSplitMono.mk' (f := F.map (MonObj.one (X := A)))
+      ⟨b.counit.app (𝟙_ D) ≫ Functor.LaxMonoidal.ε F, by
+        erw [← assoc,one_counit,Functor.Monoidal.η_ε]⟩
+    exact F.mono_of_mono_map inferInstance
+  let : (J).IsEquivalence := inferInstanceAs (effective (B) t).functor.IsEquivalence
   have lin : (J).Linear k := by
     constructor
     intro X Y f r

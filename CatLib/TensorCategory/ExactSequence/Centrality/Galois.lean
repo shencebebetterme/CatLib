@@ -20,7 +20,7 @@ set_option backward.isDefEq.respectTransparency false
 namespace KernelOrbit
 open TensorFunctor Functor.LaxMonoidal Functor.Monoidal Functor.OplaxMonoidal
 variable {k : Type*} [Field k] {C D : Type*} {G : Type} [Category* C] [Category* D]
-    [FiniteTensorCategory k C] [TensorCategory k D] {F : C ⥤ D}
+    [TensorCategory k C] [TensorCategory k D] {F : C ⥤ D}
     [F.Additive] [F.Monoidal] [IsTensorFunctor k F] [Group G] (r : KernelOrbit k F G)
     {R : D ⥤ C} (b : F ⊣ R) (n : IsNormalTensorFunctor F)
 local notation "A" => Mon.X (inducedUnitAlgebra b)

@@ -22,15 +22,16 @@ namespace TensorFunctor
 open RelativeCenter
 open scoped CentralMonObj
 universe v u
+section
 variable (k : Type*) [Field k] {C : Type u} {D : Type*} [Category.{v} C] [Category.{v} D]
-    [FiniteTensorCategory k C] [TensorCategory k D] {F : C ⥤ D}
+    [TensorCategory k C] [TensorCategory k D] {F : C ⥤ D}
     [F.Monoidal] [F.Additive] [IsTensorFunctor k F] {R L : D ⥤ C} (a : L ⊣ F) (b : F ⊣ R)
     {G : Type} [Group G]
 
+omit [IsTensorFunctor k F] in
 include a in
-theorem central_of_swap (n : IsNormalTensorFunctor F) (s : CanSwap F) : Central k b := by
-  apply (central_iff k a b n).mpr
-  apply (normal_push_iff k a b).mpr
+theorem trivial_crossing_of_swap (n : IsNormalTensorFunctor F) (s : CanSwap F) :
+    tensorKernel (push F) (rightObj b (𝟙_ (RelativeCenter F))) := by
   let Z := rightObj b (𝟙_ (RelativeCenter F))
   have v := (IsNormalTensorFunctor.iff_right k a b).mp n
   apply (trivial_iff k (P := (push F).obj Z) v).mpr
@@ -63,11 +64,9 @@ def Equivariantization (F : C ⥤ D) [F.Monoidal] (G : Type) [Group G] : Prop :=
     J.IsEquivalence ∧ J.Linear k ∧ K.IsEquivalence ∧ K.Linear k ∧
     ∃ p : J ⋙ EquivariantObject.forget G E ≅ F ⋙ K, p.hom.IsMonoidal
 
-include a in
-theorem central_of_equivariantization (n : IsNormalTensorFunctor F)
-    (h : Equivariantization k F G) : Central k b := by
+omit [F.Additive] [IsTensorFunctor k F] in
+theorem Equivariantization.canSwap (h : Equivariantization k F G) : CanSwap F := by
   obtain ⟨E,cat,tens,act,lin,J,K,j,l,ej,lj,ek,lk,p,hp⟩ := h
-  apply central_of_swap k a b n
   let := K.additive_of_preserves_binary_products
   apply CanSwap.reflect K
   let : p.symm.hom.IsMonoidal := inferInstanceAs p.inv.IsMonoidal
@@ -112,6 +111,23 @@ theorem Equivariantization.adjoints [Finite G] (h : Equivariantization k F G) :
   let l' := (u.toAdjunction.comp ((inductionAdjunction G E).comp e.symm.toAdjunction)).ofNatIsoRight q
   let r' := ((e.toAdjunction.comp (coinductionAdjunction G E)).comp u.symm.toAdjunction).ofNatIsoLeft q
   exact ⟨a.leftAdjointUniq l' ≪≫ r'.rightAdjointUniq b⟩
+
+end
+
+variable (k : Type*) [Field k] {C : Type u} {D : Type*} [Category.{v} C] [Category.{v} D]
+    [FiniteTensorCategory k C] [TensorCategory k D] {F : C ⥤ D}
+    [F.Monoidal] [F.Additive] [IsTensorFunctor k F] {R L : D ⥤ C} (a : L ⊣ F) (b : F ⊣ R)
+    {G : Type} [Group G]
+
+
+include a in
+theorem central_of_swap (n : IsNormalTensorFunctor F) (s : CanSwap F) : Central k b :=
+  (central_iff k a b n).mpr ((normal_push_iff k a b).mpr (trivial_crossing_of_swap k a b n s))
+
+include a in
+theorem central_of_equivariantization (n : IsNormalTensorFunctor F)
+    (h : Equivariantization k F G) : Central k b :=
+  central_of_swap k a b n (h.canSwap k)
 
 variable [IsAlgClosed k] [CharZero k]
 

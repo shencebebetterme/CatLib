@@ -20,7 +20,7 @@ open UnitHom.Small Functor.LaxMonoidal Functor.Monoidal Tannaka
 open scoped TensorProduct
 universe u v w
 variable (k : Type w) [Field k] {C : Type u} {D : Type*} [Category.{v} C] [Category* D]
-    [FiniteTensorCategory k C] [TensorCategory k D] (F : C ⥤ D)
+    [TensorCategory k C] [TensorCategory k D] (F : C ⥤ D)
     [F.Additive] [F.Monoidal] [IsTensorFunctor k F] (G : Type*) [Group G]
 
 /-- Tensor symmetries on the unit vectors of trivialized objects, with

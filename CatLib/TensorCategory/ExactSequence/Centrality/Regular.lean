@@ -23,7 +23,7 @@ universe u v w
 namespace KernelOrbit
 open TensorExactSequence RelativeCenter
 section
-variable (k : Type w) [Field k] [IsAlgClosed k] [CharZero k]
+variable (k : Type w) [Field k]
     {B : Type u} [Category.{v} B] [FiniteTensorCategory k B]
     {D : Type*} [Category* D] [TensorCategory k D] (J : B ⥤ D) [J.Monoidal]
 local notation "W" => J ⋙ UnitHom.Small.functor (C := D) k
@@ -32,7 +32,8 @@ variable [a : (J ⋙ UnitHom.Small.functor (C := D) k).Monoidal]
 local instance (priority := high) : (W).LaxMonoidal := a.toLaxMonoidal
 
 set_option maxHeartbeats 500000 in
-theorem regular (h : IsFiberFunctor k (W)) (hf : LiftsFlip (W))
+theorem regular_of_span (h : IsFiberFunctor k (W))
+    (hf : ∀ r : Representative (W), Submodule.span k (Set.range r.orbit) = ⊤)
     (unit : (ε (W)).hom (1 : k) = coord k _ (ε J))
     (tensor : ∀ (X Y : B) (x : 𝟙_ D ⟶ J.obj X) (y : 𝟙_ D ⟶ J.obj Y),
       (μ (W) X Y).hom (coord k _ x ⊗ₜ[k] coord k _ y) =
@@ -56,9 +57,9 @@ theorem regular (h : IsFiberFunctor k (W)) (hf : LiftsFlip (W))
   have eq (g : TensorAut (W)) (X) (v) : E X (m g X v) = ((t g).app X).hom (E X v) :=
     (E X).apply_symm_apply _
   refine ⟨TensorAut (W),inferInstance,r.P,(E r.P).symm r.point,m,
-    (r.basis hf).map (E r.P).symm,r.finite,?_,?_,?_,?_,?_,?_,?_⟩
+    (Module.Basis.mk r.orbit_independent (hf r).ge).map (E r.P).symm,r.finite,?_,?_,?_,?_,?_,?_,?_⟩
   · intro g
-    rw [Module.Basis.map_apply,r.basis_apply]
+    rw [Module.Basis.map_apply,Module.Basis.mk_apply]
     change _ = (E r.P).symm (((t g).app _).hom (E r.P ((E r.P).symm r.point)))
     rw [LinearEquiv.apply_symm_apply]
     rfl
@@ -100,6 +101,30 @@ theorem regular (h : IsFiberFunctor k (W)) (hf : LiftsFlip (W))
     change _ = (μ (W) X Y).hom (E X _ ⊗ₜ[k] E Y _)
     simp only [eq]
     exact e
+
+variable [IsAlgClosed k] [CharZero k]
+
+theorem regular (h : IsFiberFunctor k (W)) (hf : LiftsFlip (W))
+    (unit : (ε (W)).hom (1 : k) = coord k _ (ε J))
+    (tensor : ∀ (X Y : B) (x : 𝟙_ D ⟶ J.obj X) (y : 𝟙_ D ⟶ J.obj Y),
+      (μ (W) X Y).hom (coord k _ x ⊗ₜ[k] coord k _ y) =
+        coord k _ ((λ_ _).inv ≫ (x ⊗ₘ y) ≫ μ J X Y)) :
+    ∃ (H : Type (max u w)) (_ : Group H) (P : B) (p : 𝟙_ D ⟶ J.obj P)
+      (m : H → ∀ X, Module.End k (𝟙_ D ⟶ J.obj X))
+      (b : Module.Basis H k (𝟙_ D ⟶ J.obj P)),
+      Finite H ∧ (∀ g, b g = m g P p) ∧
+      (∀ X, Function.Bijective (fun f : P ⟶ X => p ≫ J.map f)) ∧
+      (∀ X v, m 1 X v = v) ∧ (∀ g j X v, m (g*j) X v = m g X (m j X v)) ∧
+      (∀ g X Y (f : X ⟶ Y) v, m g Y (v ≫ J.map f) = m g X v ≫ J.map f) ∧
+      (∀ g, m g _ (ε J) = ε J) ∧
+      ∀ g X Y x y, m g _ ((λ_ _).inv ≫ (x ⊗ₘ y) ≫ μ J X Y) =
+        (λ_ _).inv ≫ (m g X x ⊗ₘ m g Y y) ≫ μ J X Y := by
+  apply regular_of_span k J h _ unit tensor
+  intro r
+  let : Module.Finite k ((W).obj r.P) := h.finite _
+  simpa only [show ⇑(r.basis hf) = r.orbit from funext (r.basis_apply hf)] using
+    (r.basis hf).span_eq
+
 end
 variable (k : Type w) [Field k] {C : Type u} {D : Type*} [Category.{v} C] [Category* D]
     [FiniteTensorCategory k C] [TensorCategory k D] {F : C ⥤ D}

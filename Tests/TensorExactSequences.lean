@@ -7,6 +7,7 @@ module
 
 import CatLib.TensorCategory.ExactSequence
 import CatLib.Models.Fibonacci.DimensionFive
+import CatLib.TensorCategory.ExactSequence.Centrality.SplitCriterion
 
 /-! # Exact sequences of tensor categories
 
@@ -131,3 +132,25 @@ open CatLib
 #print axioms Fibonacci.pseudoUnitary
 #print axioms Fibonacci.global_polynomial
 #print axioms OddSquarefree.dimension_five
+
+-- Lemma 5.14 and the construction in Corollary 4.25 and Proposition 5.15.
+#print axioms GaloisAlgebra.generators_mono
+#print axioms GaloisAlgebra.fixed_cokernel
+#print axioms GaloisAlgebra.effectiveFullyFaithful
+#print axioms GaloisAlgebra.effective
+#print axioms RelativeCenter.tensorCenter
+#print axioms TensorFunctor.trivial_crossing_of_swap
+#print axioms TensorFunctor.Equivariantization.canSwap
+#print axioms TensorFunctor.crossing_iff_cocommutative
+#print axioms TensorFunctor.descent_of_galois
+#print axioms Tannaka.monoidal_of_character
+#print axioms Tannaka.Representative.orbit_spans
+#print axioms IsTensorSubcategory.tensorCategory
+#print axioms IsTensorSubcategory.tensor_inclusion
+#print axioms TensorFunctor.finite_kernel
+#print axioms TensorFunctor.kernelHopf
+#print axioms KernelOrbit.regular_of_span
+#print axioms KernelOrbit.of_characters
+#print axioms TensorFunctor.realized_of_crossing
+#print axioms TensorFunctor.realized_of_split
+#print axioms TensorFunctor.equivariantization_of_split
