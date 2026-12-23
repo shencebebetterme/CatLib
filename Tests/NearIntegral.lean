@@ -23,6 +23,7 @@ import CatLib.FusionCategory.NearIntegral.Spectrum.Cubic
 import CatLib.FusionCategory.NearIntegral.Spectrum.PairBound
 import CatLib.FusionCategory.NearIntegral.Odd
 import CatLib.FusionCategory.Dimension.Odd.Discriminant
+import CatLib.FusionCategory.NearIntegral.CentralRestrictions
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -473,3 +474,37 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms OddDimension.Data.gap_sum
 #print axioms OddDimension.Data.discriminant_divisor
 #print axioms OddDimension.Data.codegree_divisor
+
+-- Dominant restrictions, braidings and the centralizer of the Galois unit.
+#print axioms ClosedSimpleClasses.mem_centralizer_galois_iff
+#print axioms ClosedSimpleClasses.mem_iff_centralizes_galois
+#print axioms ClosedSimpleClasses.centralizer_generated_galois
+#print axioms FusionCenter.fullOn_of_dominant_family
+#print axioms FusionCenter.dominant_bound
+#print axioms FusionCenter.centralizer_product
+#print axioms FusionCenter.fullOn_of_dominant_centralizer
+#print axioms FusionCenter.section_of_dominant_pair
+#print axioms IsNearIntegralAt.dominant_of_exceptional
+#print axioms IsNearIntegralAt.braiding_of_centralizes
+#print axioms IsNearIntegralAt.braiding_of_scalar
+#print axioms IsNearIntegralAt.braiding_of_simple_product
+#print axioms IsNearIntegralAt.full_iff_centralizer_dominant
+#print axioms IsNearIntegralAt.commutative_of_scalar
+#print axioms IsNearIntegralAt.Spectrum.Column.preimage
+#print axioms IsNearIntegralAt.Spectrum.Column.fixed
+#print axioms IsNearIntegralAt.Spectrum.Column.galois_row
+#print axioms IsNearIntegralAt.Spectrum.Column.centralizes_iff
+#print axioms IsNearIntegralAt.Spectrum.Column.generated
+#print axioms IsNearIntegralAt.Spectrum.Column.generates
+#print axioms IsNearIntegralAt.Spectrum.Column.dominant_of_occurs
+#print axioms IsNearIntegralAt.Spectrum.Column.dominant_of_not_le
+#print axioms IsNearIntegralAt.Spectrum.Column.centralizer_dominant
+#print axioms IsNearIntegralAt.Spectrum.Column.full_lifts
+#print axioms IsNearIntegralAt.Spectrum.Column.dominant_centralizer_of_missing
+#print axioms IsNearIntegralAt.Spectrum.Column.full_of_missing
+#print axioms IsNearIntegralAt.Spectrum.Column.section_of_missing
+#print axioms IsNearIntegralAt.Spectrum.Column.subcategory_alternative
+#print axioms IsNearIntegralAt.Spectrum.Column.dominant_iff
+#print axioms IsNearIntegralAt.Spectrum.Column.galois_mem_of_vacuum
+#print axioms IsNearIntegralAt.Spectrum.Column.full_iff
+#print axioms IsNearIntegralAt.Spectrum.Column.dominant_iff_contains

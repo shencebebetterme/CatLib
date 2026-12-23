@@ -25,6 +25,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.Cubic
 public import CatLib.FusionCategory.NearIntegral.Spectrum.PairBound
 public import CatLib.FusionCategory.NearIntegral.Odd
 public import CatLib.FusionCategory.Dimension.Odd.Discriminant
+public import CatLib.FusionCategory.NearIntegral.CentralRestrictions
 
 /-! # Near-integral fusion
 
@@ -470,3 +471,37 @@ open CatLib
 #check OddDimension.Data.gap_sum
 #check OddDimension.Data.discriminant_divisor
 #check OddDimension.Data.codegree_divisor
+
+-- Dominant restrictions, braidings and the centralizer of the Galois unit.
+#check ClosedSimpleClasses.mem_centralizer_galois_iff
+#check ClosedSimpleClasses.mem_iff_centralizes_galois
+#check ClosedSimpleClasses.centralizer_generated_galois
+#check FusionCenter.fullOn_of_dominant_family
+#check FusionCenter.dominant_bound
+#check FusionCenter.centralizer_product
+#check FusionCenter.fullOn_of_dominant_centralizer
+#check FusionCenter.section_of_dominant_pair
+#check IsNearIntegralAt.dominant_of_exceptional
+#check IsNearIntegralAt.braiding_of_centralizes
+#check IsNearIntegralAt.braiding_of_scalar
+#check IsNearIntegralAt.braiding_of_simple_product
+#check IsNearIntegralAt.full_iff_centralizer_dominant
+#check IsNearIntegralAt.commutative_of_scalar
+#check IsNearIntegralAt.Spectrum.Column.preimage
+#check IsNearIntegralAt.Spectrum.Column.fixed
+#check IsNearIntegralAt.Spectrum.Column.galois_row
+#check IsNearIntegralAt.Spectrum.Column.centralizes_iff
+#check IsNearIntegralAt.Spectrum.Column.generated
+#check IsNearIntegralAt.Spectrum.Column.generates
+#check IsNearIntegralAt.Spectrum.Column.dominant_of_occurs
+#check IsNearIntegralAt.Spectrum.Column.dominant_of_not_le
+#check IsNearIntegralAt.Spectrum.Column.centralizer_dominant
+#check IsNearIntegralAt.Spectrum.Column.full_lifts
+#check IsNearIntegralAt.Spectrum.Column.dominant_centralizer_of_missing
+#check IsNearIntegralAt.Spectrum.Column.full_of_missing
+#check IsNearIntegralAt.Spectrum.Column.section_of_missing
+#check IsNearIntegralAt.Spectrum.Column.subcategory_alternative
+#check IsNearIntegralAt.Spectrum.Column.dominant_iff
+#check IsNearIntegralAt.Spectrum.Column.galois_mem_of_vacuum
+#check IsNearIntegralAt.Spectrum.Column.full_iff
+#check IsNearIntegralAt.Spectrum.Column.dominant_iff_contains
