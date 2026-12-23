@@ -44,4 +44,10 @@ Choose an algebra R presenting L. If j includes T in B, the category of right j(
 
 [Comparison on classes](../../CatLib/TensorCategory/Factorization/ExtensionEquivalence.lean) uses the same underlying M in both directions. In the reverse step the action is evaluation by the module dual. The two composite maps recover the extension class with its marking and the factorization class with both embeddings. This argument works in the ambient finite tensor categories. The fusion statements above ensure that these maps preserve the fusion condition.
 
-The regular dual has reversed tensor order via [right translation](../../CatLib/TensorCategory/Module/RegularDual.lean). The reverse construction uses a field and morphisms in universe u and an ambient category in u+1. The group-theoretical applications in Section 4 remain open.
+The regular dual has reversed tensor order via [right translation](../../CatLib/TensorCategory/Module/RegularDual.lean). The reverse construction uses a field and morphisms in universe u and an ambient category in u+1. The reverse of the dual is the Morita partner in CatLib’s composition convention.
+
+## Corollary 4.2
+
+[Extension.group_theoretical_partner](../../CatLib/FusionCategory/Deligne/GroupTheoreticalPartner.lean) starts from a marked extension over a nonzero indecomposable semisimple module M. It constructs a fusion Morita partner with an exact factorization on the two fusion images. The quotient is unchanged. The other factor is the Morita dual of the kernel at M, and is group-theoretical whenever the kernel is. Thus a group-theoretical quotient gives both group-theoretical factors. The proof works over every algebraically closed field of characteristic zero.
+
+For the notation M(L₃,ψ₃), [DualModel.Sends and common_witness](../../CatLib/TensorCategory/RelativeSequence/MoritaDual.lean) express the correspondence of modules under Morita equivalence. Applied to the returned dual witness, they identify this same factor with the dual of Vec(G₁,ω₁) at (L₃,ψ₃). This uses the chosen presentation of M and requires no enumeration of modules.

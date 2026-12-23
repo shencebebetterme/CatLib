@@ -27,6 +27,7 @@ public import CatLib.TensorCategory.Module.FiberDual.Equivalence
 public import CatLib.TensorCategory.RelativeSequence.Ordinary.CoherentSheaves
 public import CatLib.TensorCategory.RelativeSequence.Ordinary.Equivariantization
 public import CatLib.TensorCategory.Factorization.FiberPartner
+public import CatLib.TensorCategory.Factorization.ExtensionPartner
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -389,3 +390,10 @@ open CatLib
 #check FiniteFactorization.pullFiber
 #check FiniteFactorization.Exact.fiber_partner
 #check FiniteFactorization.hopf_partner
+
+-- Corollary 6.1 with arbitrary Morita representatives.
+#check CatLib.RelativeSequence.DualModel.Sends
+#check CatLib.RelativeSequence.DualModel.common_witness
+#check CatLib.RelativeSequence.Extension.IsForward.partners
+#check CatLib.RelativeSequence.Extension.factor_partner
+#check CatLib.RelativeSequence.Extension.marked_partner

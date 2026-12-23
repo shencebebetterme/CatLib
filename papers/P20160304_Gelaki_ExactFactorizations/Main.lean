@@ -16,6 +16,7 @@ public import CatLib.FusionCategory.Deligne.ForwardClasses
 public import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
 public import CatLib.FusionCategory.Deligne.ReverseClasses
 public import CatLib.TensorCategory.Factorization.ExtensionEquivalence
+public import CatLib.FusionCategory.Deligne.GroupTheoreticalPartner
 
 /-! # Exact factorizations and extensions of fusion categories
 
@@ -144,3 +145,9 @@ open CatLib.ClosedSimpleClasses
 #check CatLib.FiniteFactorization.Diagram.IsReverse.recover
 #check CatLib.FiniteFactorization.alpha_beta
 #check CatLib.RelativeSequence.Extension.factorizationEquiv
+
+-- Corollary 4.2 with the same kernel module and quotient.
+#check CatLib.RelativeSequence.DualModel.Sends
+#check CatLib.RelativeSequence.DualModel.common_witness
+#check CatLib.RelativeSequence.Extension.IsForward.partners
+#check CatLib.RelativeSequence.Extension.group_theoretical_partner

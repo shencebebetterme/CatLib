@@ -14,6 +14,7 @@ import CatLib.FusionCategory.Deligne.ForwardClasses
 import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
 import CatLib.FusionCategory.Deligne.ReverseClasses
 import CatLib.TensorCategory.Factorization.ExtensionEquivalence
+import CatLib.FusionCategory.Deligne.GroupTheoreticalPartner
 
 /-! # Exact factorization with no ambient braiding -/
 
@@ -144,3 +145,9 @@ example {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionC
 #print axioms CatLib.FiniteFactorization.Diagram.IsReverse.recover
 #print axioms CatLib.FiniteFactorization.alpha_beta
 #print axioms CatLib.RelativeSequence.Extension.factorizationEquiv
+
+-- Corollary 4.2 with the same kernel module and quotient.
+#print axioms CatLib.RelativeSequence.DualModel.Sends
+#print axioms CatLib.RelativeSequence.DualModel.common_witness
+#print axioms CatLib.RelativeSequence.Extension.IsForward.partners
+#print axioms CatLib.RelativeSequence.Extension.group_theoretical_partner
