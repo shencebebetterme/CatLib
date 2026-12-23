@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.Grading.TambaraYamagamiOrder
 public import CatLib.FusionCategory.Grading.TambaraYamagamiQuotient
 public import CatLib.FusionCategory.Grading.TambaraYamagamiParity
 public import CatLib.FusionCategory.Dimension.IntegralSimpleRibbon
+public import CatLib.FusionCategory.Grading.NilpotentOrder
 
 /-! # Faithful simple objects, orders and gradings of fusion categories
 
@@ -153,3 +154,15 @@ open HasGeneralizedTambaraYamagamiRules
 #check CatLib.HasTambaraYamagamiRules.modularization_of_transparency
 #check CatLib.HasTambaraYamagamiRules.nontrivial_self_braiding_over
 #check CatLib.HasTambaraYamagamiRules.exists_modularization_over
+
+-- Corollaries 4.3, 4.4(ii) and Lemma 4.5.
+#check simpleTensorOrder_eq_one_iff
+#check simpleTensorOrder_two_of_selfDual
+#check ClosedSimpleClasses.degree_dvd_return
+#check ClosedSimpleClasses.nilpotent_induction
+#check ClosedSimpleClasses.unit_of_coprime_return
+#check ClosedSimpleClasses.primePower_of_returns
+#check IsNilpotentFusion.prime_dvd_of_tensorOrder
+#check IsNilpotentFusion.even_of_selfDual
+#check IsNilpotentFusion.primePower_of_tensorOrders
+#check FusionGrading.tensorOrder_two_of_rank_one

@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-17 20:14:47 +08:00
 -/
 import CatLib.FusionCategory.Grading.TensorOrder
+import CatLib.FusionCategory.Grading.NilpotentOrder
 
 /-! # Client checks for simple generators and tensor order -/
 
@@ -44,3 +45,15 @@ example [BraidedCategory C] (nil : IsNilpotentFusion C) (i : SimpleClass C)
 #print axioms exists_simple_tensorGenerator_iff_isCyclic
 #print axioms TensorGenerates.exponent_dvd_lcm
 #print axioms TensorGenerates.exponent_dvd_two
+
+-- Corollaries 4.3, 4.4(ii) and Lemma 4.5.
+#print axioms simpleTensorOrder_eq_one_iff
+#print axioms simpleTensorOrder_two_of_selfDual
+#print axioms ClosedSimpleClasses.degree_dvd_return
+#print axioms ClosedSimpleClasses.nilpotent_induction
+#print axioms ClosedSimpleClasses.unit_of_coprime_return
+#print axioms ClosedSimpleClasses.primePower_of_returns
+#print axioms IsNilpotentFusion.prime_dvd_of_tensorOrder
+#print axioms IsNilpotentFusion.even_of_selfDual
+#print axioms IsNilpotentFusion.primePower_of_tensorOrders
+#print axioms FusionGrading.tensorOrder_two_of_rank_one

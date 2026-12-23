@@ -9,7 +9,10 @@ In a braided nilpotent fusion category, a simple object generates the category e
 | Theorem 2.1 | [Commutator and generation lemmas](../../CatLib/FusionRing/Grading/Generators.lean) prove the result by induction on the upper central series. [`IsTensorSubcategory.eq_top_of_meets_degrees`](../../CatLib/FusionCategory/Grading/FaithfulSimple.lean) uses a simple representative in each component. Semisimplicity makes this equivalent to a nonzero intersection. |
 | Definition 3.1 | [`simpleTensorOrder_spec`](../../CatLib/FusionCategory/Grading/TensorOrder.lean) uses the least **positive** return of the tensor unit. The preprint says nonnegative, but the zeroth power is always the unit. Positivity agrees with the examples immediately following the definition. |
 | Theorem 4.1 | `FusionGrading.degree_order_dvd` works for any grading. `TensorGenerates.closure_degrees` applies to any set of simple classes. For one faithful simple, `zpowers_degree`, `universalCard_dvd` and `card_of_selfDual` give generation, divisibility and the self-dual case. |
+| Corollary 4.3 | [NilpotentOrder](../../CatLib/FusionCategory/Grading/NilpotentOrder.lean) proves that even a nonminimal return coprime to the dimension forces the unit. A simple of order pᵃ with a positive forces divisibility by p. The parity consequence requires a **nonunit** self-dual simple. The unit in Vec is self-dual and the category has dimension one. |
 | Corollary 4.4(i) | `universalExponent_dvd` bounds the exponent by every common multiple of simple orders. |
+| Corollary 4.4(ii) | `IsNilpotentFusion.primePower_of_tensorOrders` proves the prime-power dimension formula. The exponent is positive exactly for a nontrivial category. Allowing zero for Vec corrects the printed lower bound. The proof works in any characteristic by descending along neutral components. |
+| Lemma 4.5 | `FusionGrading.tensorOrder_two_of_rank_one` uses duality to prove self-duality and order two in any rank-one component of degree of order two. Neither nilpotence nor a bound on its class is needed. |
 | Theorem 4.7 | `exists_simple_tensorGenerator_iff_isCyclic` lifts any generator of the universal group to a simple object. Theorem 2.1 then applies directly, without a Sylow decomposition. |
 | Proposition 4.8 | `TensorGenerates.exponent_dvd_lcm` and `exponent_dvd_two` apply to braided categories. The latter gives the elementary abelian conclusion in exponent form. |
 
@@ -45,7 +48,7 @@ The [parity criterion](../../CatLib/FusionCategory/Grading/TambaraYamagamiParity
 
 ## Remaining coverage
 
-The reader covers the main results above. It omits secondary statements including the Hopf algebra applications, prime-power dimension claims, the Deligne product lemma and the reformulation in Corollary 4.9.
+The reader covers the main results above. It omits secondary statements including the Hopf algebra applications, the Deligne product lemma and the reformulation in Corollary 4.9.
 
 ## Check
 
