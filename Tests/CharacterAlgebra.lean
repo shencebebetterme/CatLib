@@ -8,6 +8,7 @@ module
 import CatLib.FusionCategory.Characters.Semisimplicity
 import CatLib.FusionCategory.Characters.Conjugacy.Maschke
 import CatLib.FusionCategory.Characters.Conjugacy.FourierExample
+import CatLib.FusionCategory.Characters.Conjugacy.Cyclotomic
 
 /-! # The monoidal center and the character algebra
 
@@ -114,3 +115,44 @@ open CatLib FusionCenter
 #print axioms CatLib.FusionCenter.CharacterTable.Graded.commutative
 #print axioms CatLib.FusionCenter.CharacterTable.Graded.unequal
 #print axioms CatLib.FusionCenter.CharacterTable.Graded.counterexample
+
+-- Definitions 6.7 and 6.8, Theorem 6.9, Lemma 6.10, Corollary 6.11 and Theorem 6.12.
+#print axioms CatLib.FusionCenter.CharacterTable.Conjugacy
+#print axioms CatLib.FusionCenter.CharacterTable.size
+#print axioms CatLib.FusionCenter.CharacterTable.size_ne
+#print axioms CatLib.FusionCenter.CharacterTable.split
+#print axioms CatLib.FusionCenter.CharacterTable.block
+#print axioms CatLib.FusionCenter.CharacterTable.component
+#print axioms CatLib.FusionCenter.CharacterTable.indicator
+#print axioms CatLib.FusionCenter.CharacterTable.indicator_eq
+#print axioms CatLib.FusionCenter.CharacterTable.classSum
+#print axioms CatLib.FusionCenter.CharacterTable.average
+#print axioms CatLib.FusionCenter.CharacterTable.entry
+#print axioms CatLib.FusionCenter.CharacterTable.entry_eq
+#print axioms CatLib.FusionCenter.CharacterTable.coeff_eq
+#print axioms CatLib.FusionCenter.CharacterTable.expansion
+#print axioms CatLib.FusionCenter.CharacterTable.compare_character
+#print axioms CatLib.FusionCenter.CharacterTable.trace_basis
+#print axioms CatLib.FusionCenter.CharacterTable.trace_eq
+#print axioms CatLib.FusionCenter.CharacterTable.trace_block
+#print axioms CatLib.FusionCenter.CharacterTable.coeff_unit
+#print axioms CatLib.FusionCenter.CharacterTable.basis_unit
+#print axioms CatLib.FusionCenter.CharacterTable.unit_product
+#print axioms CatLib.FusionCenter.CharacterTable.vacuum
+#print axioms CatLib.FusionCenter.CharacterTable.component_ne
+#print axioms CatLib.FusionCenter.CharacterTable.evaluation
+#print axioms CatLib.FusionCenter.CharacterTable.evaluate_mul
+#print axioms CatLib.FusionCenter.CharacterTable.evaluate_basis
+#print axioms CatLib.FusionCenter.CharacterTable.first_row
+#print axioms CatLib.FusionCenter.CharacterTable.block_action
+#print axioms CatLib.FusionCenter.CharacterTable.component_mul
+#print axioms CatLib.FusionCenter.CharacterTable.finite
+#print axioms CatLib.FusionCenter.CharacterTable.complete
+#print axioms CatLib.FusionCenter.CharacterTable.decompose
+#print axioms CatLib.FusionCenter.CharacterTable.character_formula
+#print axioms CatLib.FusionCenter.CharacterTable.row_relation
+#print axioms CatLib.FusionCenter.CharacterTable.evaluate_component
+#print axioms CatLib.FusionCenter.CharacterTable.column_relation
+#print axioms CatLib.FusionCenter.CharacterTable.columns
+#print axioms CatLib.FusionCenter.CharacterTable.count
+#print axioms CatLib.FusionCenter.CharacterTable.cyclotomic

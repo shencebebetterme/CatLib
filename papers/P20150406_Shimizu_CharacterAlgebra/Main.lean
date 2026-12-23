@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Characters.Semisimplicity
 public import CatLib.FusionCategory.Characters.Conjugacy.Maschke
 public import CatLib.FusionCategory.Characters.Conjugacy.FourierExample
+public import CatLib.FusionCategory.Characters.Conjugacy.Cyclotomic
 
 /-! # The monoidal center and the character algebra
 
@@ -114,3 +115,44 @@ open CatLib FusionCenter
 #check CatLib.FusionCenter.CharacterTable.Graded.commutative
 #check CatLib.FusionCenter.CharacterTable.Graded.unequal
 #check CatLib.FusionCenter.CharacterTable.Graded.counterexample
+
+-- Definitions 6.7 and 6.8, Theorem 6.9, Lemma 6.10, Corollary 6.11 and Theorem 6.12.
+#check CatLib.FusionCenter.CharacterTable.Conjugacy
+#check CatLib.FusionCenter.CharacterTable.size
+#check CatLib.FusionCenter.CharacterTable.size_ne
+#check CatLib.FusionCenter.CharacterTable.split
+#check CatLib.FusionCenter.CharacterTable.block
+#check CatLib.FusionCenter.CharacterTable.component
+#check CatLib.FusionCenter.CharacterTable.indicator
+#check CatLib.FusionCenter.CharacterTable.indicator_eq
+#check CatLib.FusionCenter.CharacterTable.classSum
+#check CatLib.FusionCenter.CharacterTable.average
+#check CatLib.FusionCenter.CharacterTable.entry
+#check CatLib.FusionCenter.CharacterTable.entry_eq
+#check CatLib.FusionCenter.CharacterTable.coeff_eq
+#check CatLib.FusionCenter.CharacterTable.expansion
+#check CatLib.FusionCenter.CharacterTable.compare_character
+#check CatLib.FusionCenter.CharacterTable.trace_basis
+#check CatLib.FusionCenter.CharacterTable.trace_eq
+#check CatLib.FusionCenter.CharacterTable.trace_block
+#check CatLib.FusionCenter.CharacterTable.coeff_unit
+#check CatLib.FusionCenter.CharacterTable.basis_unit
+#check CatLib.FusionCenter.CharacterTable.unit_product
+#check CatLib.FusionCenter.CharacterTable.vacuum
+#check CatLib.FusionCenter.CharacterTable.component_ne
+#check CatLib.FusionCenter.CharacterTable.evaluation
+#check CatLib.FusionCenter.CharacterTable.evaluate_mul
+#check CatLib.FusionCenter.CharacterTable.evaluate_basis
+#check CatLib.FusionCenter.CharacterTable.first_row
+#check CatLib.FusionCenter.CharacterTable.block_action
+#check CatLib.FusionCenter.CharacterTable.component_mul
+#check CatLib.FusionCenter.CharacterTable.finite
+#check CatLib.FusionCenter.CharacterTable.complete
+#check CatLib.FusionCenter.CharacterTable.decompose
+#check CatLib.FusionCenter.CharacterTable.character_formula
+#check CatLib.FusionCenter.CharacterTable.row_relation
+#check CatLib.FusionCenter.CharacterTable.evaluate_component
+#check CatLib.FusionCenter.CharacterTable.column_relation
+#check CatLib.FusionCenter.CharacterTable.columns
+#check CatLib.FusionCenter.CharacterTable.count
+#check CatLib.FusionCenter.CharacterTable.cyclotomic
