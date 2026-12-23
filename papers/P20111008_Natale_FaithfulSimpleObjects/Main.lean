@@ -13,6 +13,8 @@ public import CatLib.FusionCategory.Grading.TambaraYamagamiQuotient
 public import CatLib.FusionCategory.Grading.TambaraYamagamiParity
 public import CatLib.FusionCategory.Dimension.IntegralSimpleRibbon
 public import CatLib.FusionCategory.Grading.NilpotentOrder
+public import CatLib.FusionCategory.Deligne.Generators
+public import CatLib.FusionCategory.Grading.InvertibleGenerators
 
 /-! # Faithful simple objects, orders and gradings of fusion categories
 
@@ -166,3 +168,16 @@ open HasGeneralizedTambaraYamagamiRules
 #check IsNilpotentFusion.even_of_selfDual
 #check IsNilpotentFusion.primePower_of_tensorOrders
 #check FusionGrading.tensorOrder_two_of_rank_one
+
+-- Lemma 4.6, both directions for a simple pair.
+#check Subgrading.order_dvd_universal
+#check PairSupport.full_of_coprime
+#check PairLabels.generates_of_coprime
+#check PairLabels.coprime_of_generator
+#check PairLabels.generates_iff
+#check DeligneTensorProduct.simple_pair_generator_iff
+
+-- Corollary 4.9.
+#check universal_invertibles
+#check IsTensorGenerator.invertibles_cyclic
+#check exists_simple_generator_iff_invertibles_cyclic

@@ -5,6 +5,8 @@ Created: 2026-12-17 20:14:47 +08:00
 -/
 import CatLib.FusionCategory.Grading.TensorOrder
 import CatLib.FusionCategory.Grading.NilpotentOrder
+import CatLib.FusionCategory.Deligne.Generators
+import CatLib.FusionCategory.Grading.InvertibleGenerators
 
 /-! # Client checks for simple generators and tensor order -/
 
@@ -57,3 +59,16 @@ example [BraidedCategory C] (nil : IsNilpotentFusion C) (i : SimpleClass C)
 #print axioms IsNilpotentFusion.even_of_selfDual
 #print axioms IsNilpotentFusion.primePower_of_tensorOrders
 #print axioms FusionGrading.tensorOrder_two_of_rank_one
+
+-- Lemma 4.6, both directions for a simple pair.
+#print axioms Subgrading.order_dvd_universal
+#print axioms PairSupport.full_of_coprime
+#print axioms PairLabels.generates_of_coprime
+#print axioms PairLabels.coprime_of_generator
+#print axioms PairLabels.generates_iff
+#print axioms DeligneTensorProduct.simple_pair_generator_iff
+
+-- Corollary 4.9.
+#print axioms universal_invertibles
+#print axioms IsTensorGenerator.invertibles_cyclic
+#print axioms exists_simple_generator_iff_invertibles_cyclic
