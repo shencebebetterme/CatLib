@@ -200,6 +200,8 @@ The [signed permutation](../../CatLib/FusionCategory/NearIntegral/Spectrum/Signe
 
 Indeed, multiplying the multiplicity vector by the S-matrix gives the row E²/D. The signed translate gives D²/E. Their pairing reduces to the orthogonality of the unit and z. The unit and z each contribute f on the positive side. Since π preserves the set with aⱼ = 0, the [sum of nⱼ² over that set](../../CatLib/FusionCategory/NearIntegral/Spectrum/PureSquare.lean) is at least 2f. In particular [some pure exceptional constituent occurs](../../CatLib/FusionCategory/NearIntegral/Spectrum/SquareLower.lean), and H ≥ (1 + f)² after including the unit and z.
 
+The [signed inverse](../../CatLib/FusionCategory/NearIntegral/Spectrum/SignedInverse.lean) extends the overlap calculation to all pairs of labels. Put Zᵢⱼ = [z ⊗ i : j] and let P have entry εᵢ at (i,π(i)) and zeros elsewhere. Then Z P Z = P, so P Z P⁻¹ is an integral inverse of Z. For k ≠ π(i) the sum of Zᵢⱼ Z_{π(j),k} over pure j is exactly the sum over nonpure j. In particular, every nonunit constituent k of z² occurs in z ⊗ π(j) for some pure constituent j of z². Take i = z and use the path through the unit on the nonpure side.
+
 ### A finite test even when Δ has a square factor
 
 [TraceTest](../../CatLib/FusionCategory/NearIntegral/TraceTest.lean) is a second sufficient criterion in any rank. Set M = m²N. Form the finite set T of integers 0 < k < M for which M(M+4)k(k+4) is a square and k(k+3)² < M². Lean proves commutativity if N is coprime to m²∏_{k∈T}(M−k). The kernel checks the examples (N,m) = (16,1), (36,1) and (49,2).

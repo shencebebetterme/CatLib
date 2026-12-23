@@ -32,6 +32,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.LiftTest
 public import CatLib.FusionCategory.NearIntegral.Spectrum.SquareLower
 public import CatLib.FusionCategory.NearIntegral.Spectrum.PureProducts
 public import CatLib.FusionCategory.NearIntegral.Spectrum.PureBalance
+public import CatLib.FusionCategory.NearIntegral.Spectrum.SignedInverse
 
 /-! # Near-integral fusion
 
@@ -597,3 +598,11 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.lift_count
 #check IsNearIntegralAt.exceptional_lift_count
 #check IsNearIntegralAt.exceptional_lift_count_minimal
+
+-- Signed inverse of multiplication by z and pure intermediate constituents.
+#check IsNearIntegralAt.Spectrum.Column.product_row
+#check IsNearIntegralAt.Spectrum.Column.inverse_row
+#check IsNearIntegralAt.Spectrum.Column.signed_inverse
+#check IsNearIntegralAt.Spectrum.Column.path_balance
+#check IsNearIntegralAt.Spectrum.Column.pure_path
+#check IsNearIntegralAt.Spectrum.Column.square_paths

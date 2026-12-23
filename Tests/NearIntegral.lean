@@ -30,6 +30,7 @@ import CatLib.FusionCategory.NearIntegral.Spectrum.LiftTest
 import CatLib.FusionCategory.NearIntegral.Spectrum.SquareLower
 import CatLib.FusionCategory.NearIntegral.Spectrum.PureProducts
 import CatLib.FusionCategory.NearIntegral.Spectrum.PureBalance
+import CatLib.FusionCategory.NearIntegral.Spectrum.SignedInverse
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -600,3 +601,11 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Spectrum.Column.lift_count
 #print axioms IsNearIntegralAt.exceptional_lift_count
 #print axioms IsNearIntegralAt.exceptional_lift_count_minimal
+
+-- Signed inverse of multiplication by z and pure intermediate constituents.
+#print axioms IsNearIntegralAt.Spectrum.Column.product_row
+#print axioms IsNearIntegralAt.Spectrum.Column.inverse_row
+#print axioms IsNearIntegralAt.Spectrum.Column.signed_inverse
+#print axioms IsNearIntegralAt.Spectrum.Column.path_balance
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_path
+#print axioms IsNearIntegralAt.Spectrum.Column.square_paths
