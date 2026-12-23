@@ -161,9 +161,11 @@ theorem lifted_subring (irr : ¬ IsWeaklyIntegralFusion (C:=C) ℂ) :
 
 open Spectrum
 
-theorem vacuum_sq_le_gcd (irr : ¬ IsWeaklyIntegralFusion (C:=C) ℂ)
-    (a : ℤ) (dvd : N ∣ a * ∑ i : L, Column.weight ρ i) (b : L) (v : 1 < vacuum b) :
-    vacuum b ^ 2 ≤ Int.gcd N a := by
+/-- The ordinary central lifts have positive total squared dimension.
+A repeated constituent bounds this sum by the index estimate. -/
+theorem lifted_index (irr : ¬ IsWeaklyIntegralFusion (C:=C) ℂ) (b : L) (v : 1 < vacuum b) :
+    (vacuum b : ℤ)^2 * (∑ i : L, Column.weight ρ i) ≤ N ∧
+      0 < ∑ i : L, Column.weight ρ i := by
   obtain ⟨A,hc,off,lift⟩ := h.lifted_subring irr
   obtain ⟨T,t,sub,e,cov⟩ := ordinary_support h irr
   have incl : T ⊆ univ.filter A.mem := by
@@ -182,7 +184,14 @@ theorem vacuum_sq_le_gcd (irr : ¬ IsWeaklyIntegralFusion (C:=C) ℂ)
     rw [h.fusion_natural (mem_erase.mp (sub hi)).1] at q
     dsimp only
     exact_mod_cast q
-  rw [e] at dvd
+  rw [e]
+  exact ⟨upper,lp⟩
+
+theorem vacuum_sq_le_gcd (irr : ¬ IsWeaklyIntegralFusion (C:=C) ℂ)
+    (a : ℤ) (dvd : N ∣ a * ∑ i : L, Column.weight ρ i) (b : L) (v : 1 < vacuum b) :
+    vacuum b ^ 2 ≤ Int.gcd N a := by
+  let l := ∑ i : L, Column.weight ρ i
+  obtain ⟨upper,lp⟩ := h.lifted_index irr b v
   have div : N ∣ (Int.gcd N a : ℤ)*l := by
     rw [Int.gcd_eq_gcd_ab,add_mul,mul_assoc,mul_right_comm a]
     exact dvd_add (dvd_mul_right _ _) (dvd_mul_of_dvd_left dvd _)

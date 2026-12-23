@@ -26,6 +26,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.PairBound
 public import CatLib.FusionCategory.NearIntegral.Odd
 public import CatLib.FusionCategory.Dimension.Odd.Discriminant
 public import CatLib.FusionCategory.NearIntegral.CentralRestrictions
+public import CatLib.FusionCategory.NearIntegral.Spectrum.FourthTest
 
 /-! # Near-integral fusion
 
@@ -505,3 +506,20 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.galois_mem_of_vacuum
 #check IsNearIntegralAt.Spectrum.Column.full_iff
 #check IsNearIntegralAt.Spectrum.Column.dominant_iff_contains
+
+-- Proposition 4.4. The fourth moment, its equality case and a sufficient inequality.
+#check FusionCenter.product_norm
+#check IsNearIntegralAt.lifted_index
+#check IsNearIntegralAt.Spectrum.Column.square_moment
+#check IsNearIntegralAt.Spectrum.Column.square_reverse
+#check IsNearIntegralAt.Spectrum.Column.square_term
+#check IsNearIntegralAt.Spectrum.Column.fourth_moment
+#check IsNearIntegralAt.Spectrum.Column.shifted
+#check IsNearIntegralAt.Spectrum.Column.trace_range
+#check IsNearIntegralAt.Spectrum.Column.fourth_bound
+#check IsNearIntegralAt.Spectrum.Column.fourth_upper
+#check IsNearIntegralAt.Spectrum.Column.lower_bounds
+#check IsNearIntegralAt.Spectrum.Column.fourth_eq_iff
+#check IsNearIntegralAt.Spectrum.Column.endpoints_iff
+#check IsNearIntegralAt.Spectrum.Column.repeated_fourth
+#check IsNearIntegralAt.Spectrum.Column.commutative_of_fourth

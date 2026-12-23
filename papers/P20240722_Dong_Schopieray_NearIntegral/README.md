@@ -156,6 +156,25 @@ The first quotient is an integer by the integrality of both eigenvalues. To obta
 
 [Bounds](../../CatLib/FusionCategory/NearIntegral/Spectrum/Cubic.lean) give 1 ≤ f ≤ m². The Galois row is self-dual and meets the induced unit once. The restriction Gram identity at (z,z) has left side 1 + m². On the right the unit contributes 1 and z contributes f. When κ = N the bound is sharp and every other constituent of the induced unit has zero multiplicity in z ⊗ z.
 
+### A test using the tensor square
+
+Write H = dim End(z ⊗ z), M = m²N and P for the sum of squared dimensions of ordinary central lifts. The [four-point Verlinde formula](../../CatLib/Modular/ProductNorm.lean) computes the endomorphism dimension of a tensor product of two simples. Applying it to z twice and adding its conjugate gives the [fourth moment](../../CatLib/FusionCategory/NearIntegral/Spectrum/Fourth.lean).
+
+```
+2N² (H − 1) = ∑ᵢ aᵢ² kᵢ (kᵢ + 2).
+H ≤ 1 + (M + 2) f.
+```
+
+[Equality](../../CatLib/FusionCategory/NearIntegral/Spectrum/Envelope.lean) holds precisely when Nf = m²P, or equivalently when no trace lies strictly between 0 and M. For any upper bound t ≤ M on the positive integers k < M satisfying k(k+3)² < M², subtracting (t+2) times the cubic moment gives N(H−1−(t+2)f) ≤ m²(M−t)P.
+
+If a constituent of the induced unit occurs v > 1 times, then v²P ≤ N by the central subring estimate below. Thus v²(H−1−(t+2)f) ≤ m²(M−t). Every intermediate trace satisfies 3k < M, so we can take t = ⌊(M−1)/3⌋. Using f ≤ m² and v² ≥ 4 gives the [commutativity criterion](../../CatLib/FusionCategory/NearIntegral/Spectrum/FourthTest.lean)
+
+```
+2(H − 1 − 2f) ≥ m² M  ⟹  the Grothendieck ring is commutative.
+```
+
+In particular, for κ = N it suffices that H ≥ 3 + N/2. These bounds do not require any coprimality or squarefreeness assumption.
+
 ### A finite test even when Δ has a square factor
 
 [TraceTest](../../CatLib/FusionCategory/NearIntegral/TraceTest.lean) is a second sufficient criterion in any rank. Set M = m²N. Form the finite set T of integers 0 < k < M for which M(M+4)k(k+4) is a square and k(k+3)² < M². Lean proves commutativity if N is coprime to m²∏_{k∈T}(M−k). The kernel checks the examples (N,m) = (16,1), (36,1) and (49,2).
