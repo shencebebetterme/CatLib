@@ -11,6 +11,7 @@ import CatLib.TensorCategory.Module.TraceForm.Isomorphism
 import CatLib.TensorCategory.Module.TraceForm.Reflection
 import CatLib.TensorCategory.Module.TraceForm.SimpleModule
 import CatLib.FusionCategory.Center.NondegenerateRepresentative
+import CatLib.FusionCategory.Center.FullCenterDimension
 
 /-! # Morita classes of algebras in modular tensor categories
 
@@ -147,3 +148,11 @@ open CatLib FusionCenter
 #print axioms CatLib.Bimodule.simple_of_modules
 #print axioms CatLib.Bimodule.nondegenerate_end
 #print axioms CatLib.Bimodule.nondegenerate_representative
+
+-- Proposition 2.7(ii) with the spherical dimension and normalization.
+#print axioms CatLib.FusionCenter.drinfeldDimension_reverse_algebra
+#print axioms CatLib.FullCenter.drinfeld_trace
+#print axioms CatLib.FullCenter.dimension_ne_zero
+#print axioms CatLib.FullCenter.nondegenerate
+#print axioms CatLib.FullCenter.categorical_dimension
+#print axioms CatLib.FullCenter.normalized_special

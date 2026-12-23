@@ -28,7 +28,7 @@ Conversely, for any symmetric Frobenius structure, [normalization](../../CatLib/
 
 For a braided category we work in the Drinfeld center as the doubled category. The positive embedding represents the first copy. The canonical algebra $R$ is central induction of the unit. [InducedLeftCenter](../../CatLib/FusionCategory/Center/InducedLeftCenter.lean) constructs $(A ⊠ 1) ⊗ R$ with the inverse crossing of §2.3, then proves the universal full center is its positive left center. [MoritaLeftCenter](../../CatLib/FusionCategory/Center/MoritaLeftCenter.lean) gives the criterion for any two such left centers. The proof uses the universal property in §1. It does not compute the Frobenius idempotent (2.10) or the basis expansion of $R$ in (2.8).
 
-For Proposition 2.7(ii) the reader includes haploidity, étaleness and the Frobenius–Perron dimension formula. The categorical dimension formula and nondegeneracy for the full center require additional arguments.
+[Proposition 2.7(ii)](../../CatLib/FusionCategory/Center/FullCenterDimension.lean) includes haploidity, commutativity, nondegeneracy, the normalized special Frobenius structure and the categorical dimension formula. In a complex spherical fusion category the [sum of squared dimensions](../../CatLib/FusionCategory/Center/FullCenterNonzero.lean) over internal Homs gives nonvanishing for the full center. Its pivotal dimension therefore agrees with its [Drinfeld trace](../../CatLib/FusionCategory/Center/FullCenterTrace.lean). Central translation identifies the latter with the intrinsic global dimension of the dual category, which equals the global dimension of the original category. The Frobenius–Perron dimension formula holds separately.
 
 ## Nondegenerate representatives
 
