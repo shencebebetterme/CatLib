@@ -15,6 +15,7 @@ import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CharacterTest
 import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.LabelExhaustion
 import CatLib.FusionCategory.Dimension.RegularInclusion
 import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Augmentation
+import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Retraction
 
 /-! # Burnside–Brauer for a braided fusion category -/
 
@@ -246,3 +247,34 @@ example {X : C} [Simple X] (h : IsTensorGenerator X) :
 #print axioms LeftCoideal.kill_augmentation
 #print axioms LeftCoideal.le_of_retraction
 #print axioms LeftCoideal.augmentation_le_iff
+
+-- Proposition 5.2(2) over arbitrary fields, without semisimplicity.
+#print axioms HomWeight.weight
+#print axioms HomWeight.add
+#print axioms HomWeight.le
+#print axioms HomWeight.copies
+#print axioms HomWeight.extension
+#print axioms HomWeight.split
+#print axioms LeftCoideal.coaction
+#print axioms LeftCoideal.include_coaction
+#print axioms LeftCoideal.coaction_counit
+#print axioms LeftCoideal.coaction_coassoc
+#print axioms LeftCoideal.transform
+#print axioms LeftCoideal.transform_cancel
+#print axioms LeftCoideal.twist
+#print axioms LeftCoideal.product
+#print axioms LeftCoideal.product_action
+#print axioms LeftCoideal.productMap
+#print axioms LeftCoideal.product_weight
+#print axioms LeftCoideal.twist_action
+#print axioms LeftCoideal.insert_component
+#print axioms LeftCoideal.freeIso
+#print axioms LeftCoideal.component_dual
+#print axioms LeftCoideal.combine
+#print axioms LeftCoideal.growth
+#print axioms LeftCoideal.simple_trivial
+#print axioms LeftCoideal.counit_epi
+#print axioms LeftCoideal.ambient_action
+#print axioms LeftCoideal.ambient_mono
+#print axioms LeftCoideal.retraction
+#print axioms LeftCoideal.augmentation_iff

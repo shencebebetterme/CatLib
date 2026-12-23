@@ -17,6 +17,7 @@ public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CharacterTest
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.LabelExhaustion
 public import CatLib.FusionCategory.Dimension.RegularInclusion
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Augmentation
+public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Retraction
 
 /-! # On an analogue of a Brauer theorem for fusion categories
 
@@ -237,3 +238,34 @@ open CatLib
 #check LeftCoideal.kill_augmentation
 #check LeftCoideal.le_of_retraction
 #check LeftCoideal.augmentation_le_iff
+
+-- Proposition 5.2(2) over arbitrary fields, without semisimplicity.
+#check HomWeight.weight
+#check HomWeight.add
+#check HomWeight.le
+#check HomWeight.copies
+#check HomWeight.extension
+#check HomWeight.split
+#check LeftCoideal.coaction
+#check LeftCoideal.include_coaction
+#check LeftCoideal.coaction_counit
+#check LeftCoideal.coaction_coassoc
+#check LeftCoideal.transform
+#check LeftCoideal.transform_cancel
+#check LeftCoideal.twist
+#check LeftCoideal.product
+#check LeftCoideal.product_action
+#check LeftCoideal.productMap
+#check LeftCoideal.product_weight
+#check LeftCoideal.twist_action
+#check LeftCoideal.insert_component
+#check LeftCoideal.freeIso
+#check LeftCoideal.component_dual
+#check LeftCoideal.combine
+#check LeftCoideal.growth
+#check LeftCoideal.simple_trivial
+#check LeftCoideal.counit_epi
+#check LeftCoideal.ambient_action
+#check LeftCoideal.ambient_mono
+#check LeftCoideal.retraction
+#check LeftCoideal.augmentation_iff
