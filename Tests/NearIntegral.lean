@@ -28,6 +28,7 @@ import CatLib.FusionCategory.NearIntegral.Spectrum.FourthTest
 import CatLib.FusionCategory.NearIntegral.Spectrum.FilteredCoefficient
 import CatLib.FusionCategory.NearIntegral.Spectrum.LiftTest
 import CatLib.FusionCategory.NearIntegral.Spectrum.SquareLower
+import CatLib.FusionCategory.NearIntegral.Spectrum.PureProducts
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -572,3 +573,19 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Spectrum.Column.pure_mass
 #print axioms IsNearIntegralAt.Spectrum.Column.pure_occurs
 #print axioms IsNearIntegralAt.Spectrum.Column.square_lower
+
+-- Exceptional lifts and commutativity for squarefree quadratic discriminant.
+#print axioms IsNearIntegralAt.Spectrum.Column.quotient_dvd
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_dvd
+#print axioms IsNearIntegralAt.Spectrum.Column.mixed_total
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_lower
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_one
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_lift
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_product
+#print axioms IsNearIntegralAt.Spectrum.Column.reaches_pure
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_gram
+#print axioms IsNearIntegralAt.Spectrum.Column.vacuum_bound
+#print axioms IsNearIntegralAt.Spectrum.Column.commutative_of_pure_one
+#print axioms IsNearIntegralAt.Spectrum.Column.many_lifts
+#print axioms IsNearIntegralAt.commutative_of_squarefree_discriminant
+#print axioms IsNearIntegralAt.exceptional_lifts_of_squarefree_discriminant

@@ -236,6 +236,16 @@ Let A be a fusion subcategory of the ordinary complement whose simple classes co
 
 The ordinary simples admitting central lifts form such a subcategory. Consequently the [trace bound](../../CatLib/FusionCategory/NearIntegral/TraceBound.lean) gives v² ≤ gcd(N,m²∏_{k∈T}(M−k)). For squarefree Δ one also has v² ≤ gcd(N,m²). Either gcd below four proves commutativity. Lean checks examples with gcd two or three at (N,m) = (12,1), (21,1), (50,1), (30,2) and (24,3). At M = 108, the pair bound eliminates 21 from {3,21}. This reduces the gcd from nine to three at both (108,1) and (27,2), proving commutativity for both choices in every rank.
 
+### Central lifts of the exceptional simple
+
+The [trace and norm of the dimension quotient](../../CatLib/FusionCategory/NearIntegral/Spectrum/Quotient.lean) give aᵢ ∣ N(kᵢ+4) and aᵢ² ∣ N²(kᵢ+4) when aᵢ > 0. When aᵢ = 0, call i pure. Then bᵢ² divides the full discriminant κ² + 4N = NΔ. With cᵢ = maᵢ − bᵢ, the [mixed sum](../../CatLib/FusionCategory/NearIntegral/Spectrum/ExceptionalLifts.lean) ∑ᵢ bᵢcᵢ equals −2N. Its negative terms give ∑_{i pure} bᵢ² ≥ 2N.
+
+Fix any pure i and any constituent B of the induced unit of multiplicity v. The [product calculation](../../CatLib/FusionCategory/NearIntegral/Spectrum/PureProducts.lean) gives
+
+    ∑ⱼ [i ⊗ B : j] cⱼ = −bᵢa_B < 0.
+
+Consequently some pure j occurs. Adjunction gives v ≤ v [i ⊗ B : j] ≤ bᵢbⱼ. If every pure object has bᵢ = 1 then the induced unit is multiplicity-free, proving Proposition 4.4. In particular, when κ² + 4N is squarefree this proves commutativity and supplies at least 2N inequivalent half-braidings on ρ. No coprimality assumption on m is needed.
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.

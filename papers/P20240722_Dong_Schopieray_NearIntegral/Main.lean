@@ -30,6 +30,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.FourthTest
 public import CatLib.FusionCategory.NearIntegral.Spectrum.FilteredCoefficient
 public import CatLib.FusionCategory.NearIntegral.Spectrum.LiftTest
 public import CatLib.FusionCategory.NearIntegral.Spectrum.SquareLower
+public import CatLib.FusionCategory.NearIntegral.Spectrum.PureProducts
 
 /-! # Near-integral fusion
 
@@ -569,3 +570,19 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.pure_mass
 #check IsNearIntegralAt.Spectrum.Column.pure_occurs
 #check IsNearIntegralAt.Spectrum.Column.square_lower
+
+-- Exceptional lifts and commutativity for squarefree quadratic discriminant.
+#check IsNearIntegralAt.Spectrum.Column.quotient_dvd
+#check IsNearIntegralAt.Spectrum.Column.pure_dvd
+#check IsNearIntegralAt.Spectrum.Column.mixed_total
+#check IsNearIntegralAt.Spectrum.Column.pure_lower
+#check IsNearIntegralAt.Spectrum.Column.pure_one
+#check IsNearIntegralAt.Spectrum.Column.pure_lift
+#check IsNearIntegralAt.Spectrum.Column.pure_product
+#check IsNearIntegralAt.Spectrum.Column.reaches_pure
+#check IsNearIntegralAt.Spectrum.Column.pure_gram
+#check IsNearIntegralAt.Spectrum.Column.vacuum_bound
+#check IsNearIntegralAt.Spectrum.Column.commutative_of_pure_one
+#check IsNearIntegralAt.Spectrum.Column.many_lifts
+#check IsNearIntegralAt.commutative_of_squarefree_discriminant
+#check IsNearIntegralAt.exceptional_lifts_of_squarefree_discriminant
