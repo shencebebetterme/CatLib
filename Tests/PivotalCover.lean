@@ -17,6 +17,7 @@ import CatLib.HopfAlgebra.Indicators.RegularTransport
 import CatLib.HopfAlgebra.Indicators.AdjointFormula
 import CatLib.HopfAlgebra.Indicators.GroupWinding
 import CatLib.HopfAlgebra.QuantumPlane.Center
+import CatLib.HopfAlgebra.QuantumPlane.Trace
 
 /-! # The pivotal cover and Frobenius-Schur indicators
 
@@ -388,3 +389,33 @@ open CatLib FusionCenter PivotalPair
 #print axioms QuantumPlane.centerOther_apply
 #print axioms QuantumPlane.finrank_centerOne
 #print axioms QuantumPlane.finrank_centerOther
+
+-- Theorem 7.6. Hopf structure, center trace and counterexample to part (a).
+#print axioms QuantumPlane.Gaussian.lower
+#print axioms QuantumPlane.Gaussian.vanish
+#print axioms QuantumPlane.quantum_binomial
+#print axioms QuantumPlane.add_pow_root
+#print axioms QuantumPlane.phase_root
+#print axioms QuantumPlane.delta_laws
+#print axioms QuantumPlane.coproduct_torus
+#print axioms QuantumPlane.augmentation_torus
+#print axioms QuantumPlane.bialgebra
+#print axioms QuantumPlane.comul_gen
+#print axioms QuantumPlane.counit_gen
+#print axioms QuantumPlane.opposite_laws
+#print axioms QuantumPlane.antiHom_torus
+#print axioms QuantumPlane.hopf
+#print axioms QuantumPlane.antipode_gen
+#print axioms QuantumPlane.antipode_torus
+#print axioms QuantumPlane.square_x
+#print axioms QuantumPlane.square_y
+#print axioms QuantumPlane.square_mon
+#print axioms QuantumPlane.phase_sum
+#print axioms QuantumPlane.winding
+#print axioms QuantumPlane.fixed_top
+#print axioms QuantumPlane.spectrum
+#print axioms QuantumPlane.traceOne
+#print axioms QuantumPlane.traceOther
+#print axioms QuantumPlane.indicatorOne
+#print axioms QuantumPlane.indicatorOther
+#print axioms QuantumPlane.printed_failure
