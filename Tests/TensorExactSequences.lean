@@ -13,6 +13,7 @@ import CatLib.TensorCategory.ExactSequence.Centrality.GrouplikeCounterexample
 import CatLib.TensorCategory.ExactSequence.Centrality.AutomorphismOrder
 import CatLib.TensorCategory.ExactSequence.Centrality.KernelProduct
 import CatLib.TensorCategory.Equivariantization.ExactSequence
+import CatLib.TensorCategory.ExactSequence.Centrality.OrbitRecognition
 
 /-! # Exact sequences of tensor categories
 
@@ -245,3 +246,17 @@ open CatLib
 #print axioms EquivariantObject.repInclusion
 #print axioms EquivariantObject.exact_sequence
 #print axioms EquivariantObject.fusion_sequence
+
+-- Theorem 4.24. Transport to the original base and the isomorphism of bimonads.
+#print axioms CategoricalGroupAction.alongEquivalence
+#print axioms CategoricalGroupAction.comparison
+#print axioms CategoricalGroupAction.monoidalAlong
+#print axioms CategoricalGroupAction.along_lineator
+#print axioms CategoricalGroupAction.tensorAlong
+#print axioms CategoricalGroupAction.lift
+#print axioms TensorFunctor.Equivariantization.cancel_square
+#print axioms TensorFunctor.Equivariantization.over_target
+#print axioms Bimonad.canonical_delta
+#print axioms Bimonad.canonical_cocommutative
+#print axioms Bimonad.coend
+#print axioms Bimonad.orbit_recognition
