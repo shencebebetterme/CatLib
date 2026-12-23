@@ -6,8 +6,7 @@ Created: 2026-12-23 14:55:06 +08:00
 module
 
 public import CatLib.TensorCategory.ExactSequence.Centrality.ActingGroup
-public import CatLib.TensorCategory.Equivariantization.FPDim
-public import CatLib.TensorCategory.Equivariantization.Fusion
+public import CatLib.TensorCategory.Equivariantization.OrbitMonad
 public import CatLib.TensorCategory.Crossed.Trivial
 public import CatLib.Models.FiniteVectorSpaces
 public import Mathlib.RingTheory.HopfAlgebra.GroupLike
@@ -24,20 +23,6 @@ noncomputable section
 namespace CatLib.TensorFunctor
 open CategoryTheory Limits MonoidalCategory RelativeCenter EquivariantObject
 set_option backward.isDefEq.respectTransparency false
-
-theorem forget_equivariantization (k : Type*) [Field k] (G : Type) [Group G]
-    (D : Type 1) [Category.{0} D] [TensorCategory k D] [CategoricalGroupAction G D]
-    [TensorGroupAction k G D] :
-    letI := EquivariantObject.isTensorCategory k G D
-    letI := TensorCategory.ofExisting k (EquivariantObject G D)
-    Equivariantization k (EquivariantObject.forget G D) G := by
-  let := EquivariantObject.isTensorCategory k G D
-  let := TensorCategory.ofExisting k (EquivariantObject G D)
-  let F := EquivariantObject.forget G D
-  exact ⟨D,inferInstance,inferInstance,inferInstance,inferInstance,𝟭 _,𝟭 _,inferInstance,
-    inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    F.leftUnitor ≪≫ F.rightUnitor.symm,
-    inferInstanceAs (F.leftUnitor.hom ≫ F.rightUnitor.inv).IsMonoidal⟩
 
 namespace TwoElementAction
 local notation "K" => ZMod 2

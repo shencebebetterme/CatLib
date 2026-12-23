@@ -25,6 +25,10 @@ For F ⊣ R, the algebra A = R(𝟙) carries a half-braiding obtained by lifting
 
 ## Finite group actions
 
+**Theorem 4.21.** [OrbitMonad](../../CatLib/TensorCategory/Equivariantization/OrbitMonad.lean) uses the induction adjunction. The endofunctor is the direct sum of the action functors on objects and arrows. Its linear tensor comparison lies over the given category. The monad is faithful, exact, normal, Hopf and cocommutative, with coend kᴳ. The [semisimplicity test](../../CatLib/TensorCategory/Equivariantization/Maschke.lean) concerns the monad itself. A splitting at the equivariant unit is already enough to force the order of G to be nonzero in k. Conversely averaging splits every component of the counit.
+
+**Corollary 4.22.** [ExactSequence](../../CatLib/TensorCategory/Equivariantization/ExactSequence.lean) gives Repₖ(G) → Cᴳ → C with the usual representation on copies of the unit. [RepKernel](../../CatLib/TensorCategory/Equivariantization/RepKernel.lean) recovers the representation of an arbitrary kernel object X on Hom(𝟙, U X) by translation. The exact sequence works in all characteristics. The fusion conclusion assumes the order of G is nonzero in k.
+
 [Effective descent](../../CatLib/TensorCategory/Deequivariantization/Effective.lean) proves the comparison equivalence for a Galois algebra with monic unit. The two cofaces agree on invariant maps. Composing with the cokernel of the generators gives factorization through the generators. Presentations by induced free modules then give essential surjectivity. Neither step divides by the group order.
 
 [SplitBasis](../../CatLib/TensorCategory/Tannaka/SplitBasis.lean) converts a character of the coend into a monoidal automorphism. Characters separating its elements suffice for the orbit of the universal vector to span. The [kernel construction](../../CatLib/TensorCategory/ExactSequence/Centrality/SplitOrbit.lean) uses finiteness of the kernel, proved from the adjunction, over any field.

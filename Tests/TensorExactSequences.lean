@@ -12,6 +12,7 @@ import CatLib.TensorCategory.ExactSequence.Centrality.EquivariantCriterion
 import CatLib.TensorCategory.ExactSequence.Centrality.GrouplikeCounterexample
 import CatLib.TensorCategory.ExactSequence.Centrality.AutomorphismOrder
 import CatLib.TensorCategory.ExactSequence.Centrality.KernelProduct
+import CatLib.TensorCategory.Equivariantization.ExactSequence
 
 /-! # Exact sequences of tensor categories
 
@@ -231,3 +232,16 @@ open CatLib
 #print axioms TensorFunctor.readVector_product
 #print axioms TensorFunctor.Equivariantization.coordinates
 #print axioms TensorFunctor.Equivariantization.acting_group
+
+-- Theorem 4.21 and Corollary 4.22. Orbit monad, Maschke test and canonical kernel.
+#print axioms MonadAlgebras.semisimple_iff_counit
+#print axioms TensorExactSequence.tensor_embedding
+#print axioms EquivariantObject.order_ne_zero
+#print axioms EquivariantObject.semisimple_monad
+#print axioms EquivariantObject.orbit_sum
+#print axioms EquivariantObject.orbit_monad
+#print axioms EquivariantObject.homAction
+#print axioms EquivariantObject.RepFrame.essImage_iff
+#print axioms EquivariantObject.repInclusion
+#print axioms EquivariantObject.exact_sequence
+#print axioms EquivariantObject.fusion_sequence
