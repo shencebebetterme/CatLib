@@ -28,7 +28,11 @@ Conversely, for any symmetric Frobenius structure, [normalization](../../CatLib/
 
 For a braided category we work in the Drinfeld center as the doubled category. The positive embedding represents the first copy. The canonical algebra $R$ is central induction of the unit. [InducedLeftCenter](../../CatLib/FusionCategory/Center/InducedLeftCenter.lean) constructs $(A ⊠ 1) ⊗ R$ with the inverse crossing of §2.3, then proves the universal full center is its positive left center. [MoritaLeftCenter](../../CatLib/FusionCategory/Center/MoritaLeftCenter.lean) gives the criterion for any two such left centers. The proof uses the universal property in §1. It does not compute the Frobenius idempotent (2.10) or the basis expansion of $R$ in (2.8).
 
-For Proposition 2.7(ii) the reader includes haploidity, étaleness and the Frobenius–Perron dimension formula. [HaploidRepresentative](../../CatLib/FusionCategory/Center/HaploidRepresentative.lean) gives a simple connected separable Morita representative as in Proposition 4.10(ii). The categorical dimension assertions and nondegeneracy of the specific algebras constructed in these propositions require additional arguments.
+For Proposition 2.7(ii) the reader includes haploidity, étaleness and the Frobenius–Perron dimension formula. The categorical dimension formula and nondegeneracy for the full center require additional arguments.
+
+## Nondegenerate representatives
+
+[Proposition 4.10](../../CatLib/FusionCategory/Center/NondegenerateRepresentative.lean) holds in a complex spherical fusion category. Part (i) uses the internal end of a right module $J$ of nonzero dimension. [Reconstruction](../../CatLib/FusionCategory/Morita/EndAlgebra.lean) gives simplicity and Morita equivalence for every nonzero module. The [spherical dimension identity](../../CatLib/FusionCategory/Dimension/InternalHom.lean) applied to the internal Hom functor and to the forgetful functor shows that $[J,J]$ has nonzero dimension. The [radical of a symmetric form](../../CatLib/TensorCategory/Module/TraceForm/Radical.lean) is a two-sided ideal, so the regular trace pairing is perfect. Part (ii) follows by choosing a simple module. The identification with the explicit relative product of Lemma 4.2 is separate from this argument.
 
 ## Recovering the module category in the fusion case
 

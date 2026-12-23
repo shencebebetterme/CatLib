@@ -10,6 +10,7 @@ public import CatLib.TensorCategory.Center.FiniteFullCenter
 public import CatLib.TensorCategory.Module.TraceForm.Isomorphism
 public import CatLib.TensorCategory.Module.TraceForm.Reflection
 public import CatLib.TensorCategory.Module.TraceForm.SimpleModule
+public import CatLib.FusionCategory.Center.NondegenerateRepresentative
 
 /-! # Morita classes of algebras in modular tensor categories
 
@@ -133,3 +134,16 @@ open CatLib FusionCenter
 #check CatLib.FrobeniusPairing.project
 #check CatLib.FrobeniusPairing.project_trace
 #check CatLib.FrobeniusPairing.module_dimension
+
+-- Proposition 4.10 in the internal-end presentation.
+#check CatLib.FrobeniusPairing.radical_right
+#check CatLib.FrobeniusPairing.radical_left
+#check CatLib.FrobeniusPairing.mono_of_simple
+#check CatLib.FrobeniusPairing.nondegenerate_of_dimension
+#check CatLib.ModuleInternalHom.Spherical.hom_sum
+#check CatLib.ModuleInternalHom.Spherical.end_ne_zero
+#check CatLib.ModuleInternalHom.faithful_of_nonzero
+#check CatLib.ModuleInternalHom.reconstructionFromNonzero
+#check CatLib.Bimodule.simple_of_modules
+#check CatLib.Bimodule.nondegenerate_end
+#check CatLib.Bimodule.nondegenerate_representative
