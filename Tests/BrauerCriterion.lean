@@ -13,6 +13,7 @@ import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Coinvariants
 import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CenterIndex
 import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CharacterTest
 import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.LabelExhaustion
+import CatLib.FusionCategory.Dimension.RegularInclusion
 
 /-! # Burnside–Brauer for a braided fusion category -/
 
@@ -224,3 +225,8 @@ example {X : C} [Simple X] (h : IsTensorGenerator X) :
 #print axioms LeftCoideal.labelsEquiv
 #print axioms LeftCoideal.labelsEquiv_spec
 #print axioms LeftCoideal.character_kernel
+#print axioms HopfImage.complex_values
+#print axioms LeftCoideal.character_kernel_complex
+
+-- Burciu Proposition 5.2(1), with the converse.
+#print axioms ClosedSimpleClasses.regularProduct_eq_iff

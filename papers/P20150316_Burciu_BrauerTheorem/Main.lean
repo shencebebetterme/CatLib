@@ -15,6 +15,7 @@ public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Coinvariants
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CenterIndex
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CharacterTest
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.LabelExhaustion
+public import CatLib.FusionCategory.Dimension.RegularInclusion
 
 /-! # On an analogue of a Brauer theorem for fusion categories
 
@@ -215,3 +216,8 @@ open CatLib
 #check LeftCoideal.labelsEquiv
 #check LeftCoideal.labelsEquiv_spec
 #check LeftCoideal.character_kernel
+#check HopfImage.complex_values
+#check LeftCoideal.character_kernel_complex
+
+-- Burciu Proposition 5.2(1), with the converse.
+#check ClosedSimpleClasses.regularProduct_eq_iff

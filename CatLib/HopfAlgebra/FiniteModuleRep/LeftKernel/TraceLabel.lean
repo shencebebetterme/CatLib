@@ -18,19 +18,20 @@ open scoped Classical TensorProduct
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 
-variable {H : Type} [Ring H] [HopfAlgebra ℂ H] [FiniteDimensional ℂ H]
-    [IsSemisimpleRing H] [Fintype (SimpleClass (FiniteModuleRep ℂ H))]
-local notation "C" => FiniteModuleRep ℂ H
-local instance : RigidCategory (C) := rigidCategory (finite_antipode_bijective ℂ H)
-local instance : FusionCategory ℂ (C) := semisimpleFusion ℂ H
-local notation "K" => fusionMatrixAlgebra («C» := FiniteModuleRep ℂ H) ℂ
+universe u
+variable {𝕜 H : Type u} [Field 𝕜] [IsAlgClosed 𝕜] [CharZero 𝕜] [Ring H] [HopfAlgebra 𝕜 H] [FiniteDimensional 𝕜 H]
+    [IsSemisimpleRing H] [Fintype (SimpleClass (FiniteModuleRep 𝕜 H))]
+local notation "C" => FiniteModuleRep 𝕜 H
+local instance traceLabelRigid : RigidCategory (C) := rigidCategory (finite_antipode_bijective 𝕜 H)
+local instance traceLabelFusion : FusionCategory 𝕜 (C) := semisimpleFusion 𝕜 H
+local notation "K" => fusionMatrixAlgebra («C» := FiniteModuleRep 𝕜 H) 𝕜
 
 open MonoidalCategory
 
-omit [IsSemisimpleRing H] [Fintype (SimpleClass (FiniteModuleRep ℂ H))]
-  [FiniteDimensional ℂ H] in
+omit [IsAlgClosed 𝕜] [CharZero 𝕜] [IsSemisimpleRing H] [Fintype (SimpleClass (FiniteModuleRep 𝕜 H))]
+  [FiniteDimensional 𝕜 H] in
 theorem trace_retract (v : H) {X Y : C} (f : X ⟶ Y) (g : Y ⟶ X) (e : f ≫ g = 𝟙 X) :
-    LinearMap.trace ℂ _ ((g ≫ f).hom.hom ∘ₗ Y.ρ v) = LinearMap.trace ℂ _ (X.ρ v) := by
+    LinearMap.trace 𝕜 _ ((g ≫ f).hom.hom ∘ₗ Y.ρ v) = LinearMap.trace 𝕜 _ (X.ρ v) := by
   refine (LinearMap.trace_comp_comm' (g.hom.hom ∘ₗ Y.ρ v) f.hom.hom).trans ?_
   congr 1
   apply LinearMap.ext
@@ -39,36 +40,37 @@ theorem trace_retract (v : H) {X Y : C} (f : X ⟶ Y) (g : Y ⟶ X) (e : f ≫ g
   rw [← f.comm]
   exact congrArg (fun t : X ⟶ X => t.hom.hom (X.ρ v x)) e
 
-theorem trace_label {V : Submodule ℂ H} (h : Stable V) {v : H} (hv : v ∈ V)
-    (norm : counit (R := ℂ) v = 1)
-    (line : ∀ (Y : C) (x : H), x ∈ V → LinearMap.trace ℂ _ (Y.ρ x) =
-      counit (R := ℂ) x * LinearMap.trace ℂ _ (Y.ρ v)) :
-    ∃ μ : K →+* ℂ, Labels V μ := by
-  let d (Y : C) := LinearMap.trace ℂ _ (Y.ρ v)
+omit [CharZero 𝕜] in
+theorem trace_label {V : Submodule 𝕜 H} (h : Stable V) {v : H} (hv : v ∈ V)
+    (norm : counit (R := 𝕜) v = 1)
+    (line : ∀ (Y : C) (x : H), x ∈ V → LinearMap.trace 𝕜 _ (Y.ρ x) =
+      counit (R := 𝕜) x * LinearMap.trace 𝕜 _ (Y.ρ v)) :
+    ∃ μ : K →+* 𝕜, Labels V μ := by
+  let d (Y : C) := LinearMap.trace 𝕜 _ (Y.ρ v)
   have iso {X Y : C} (e : X ≅ Y) : d X = d Y := by
     have w := trace_retract v e.hom e.inv e.hom_inv_id
     rw [e.inv_hom_id] at w
     exact w.symm
   have add (S : CategoryTheory.ShortComplex (C)) (s : S.ShortExact) :
       d S.X₂ = d S.X₁ + d S.X₃ := by
-    let := FusionCategory.projective ℂ S.X₃
+    let := FusionCategory.projective 𝕜 S.X₃
     let t := s.splittingOfProjective
     unfold d
     rw [← trace_retract v S.f t.r t.f_r,← trace_retract v t.s S.g t.s_g,← map_add,
       ← LinearMap.add_comp]
-    exact congrArg (fun a : S.X₂ ⟶ S.X₂ => LinearMap.trace ℂ _ (a.hom.hom ∘ₗ S.X₂.ρ v)) t.id.symm
+    exact congrArg (fun a : S.X₂ ⟶ S.X₂ => LinearMap.trace 𝕜 _ (a.hom.hom ∘ₗ S.X₂.ρ v)) t.id.symm
   have mul (X Y : C) : d (X ⊗ Y) = d X * d Y := by
-    let f := (HigherIndicator.character ℂ X.ρ).ofConv
-    let g := (HigherIndicator.character ℂ Y.ρ).ofConv
-    change (HigherIndicator.character ℂ (X ⊗ Y).ρ).ofConv v = _
+    let f := (HigherIndicator.character 𝕜 X.ρ).ofConv
+    let g := (HigherIndicator.character 𝕜 Y.ρ).ofConv
+    change (HigherIndicator.character 𝕜 (X ⊗ Y).ρ).ofConv v = _
     rw [tensor_character]
     refine (eval_leg f g v).symm.trans ?_
     exact (line Y _ (h v hv f)).trans (by rw [leg_counit]; rfl)
   have one : d (𝟙_ (C)) = 1 := by
-    change LinearMap.trace ℂ ℂ (counit (R := ℂ) v • (1 : Module.End ℂ ℂ)) = _
+    change LinearMap.trace 𝕜 𝕜 (counit (R := 𝕜) v • (1 : Module.End 𝕜 𝕜)) = _
     rw [norm,one_smul,LinearMap.trace_one,Module.finrank_self,Nat.cast_one]
   let χ := GrothendieckRing.lift d (fun e => iso e) add mul one
-  refine ⟨χ.comp (grothendieckFusionEquiv ℂ).symm.toRingHom,fun Y x hx => ?_⟩
+  refine ⟨χ.comp (grothendieckFusionEquiv 𝕜).symm.toRingHom,fun Y x hx => ?_⟩
   rw [← grothendieckFusionEquiv_of]
   simp only [RingHom.comp_apply,RingEquiv.toRingHom_eq_coe,RingEquiv.coe_toRingHom,
     RingEquiv.symm_apply_apply,χ,GrothendieckRing.lift_of]
