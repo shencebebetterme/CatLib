@@ -14,6 +14,7 @@ import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CenterIndex
 import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CharacterTest
 import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.LabelExhaustion
 import CatLib.FusionCategory.Dimension.RegularInclusion
+import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Augmentation
 
 /-! # Burnside–Brauer for a braided fusion category -/
 
@@ -230,3 +231,18 @@ example {X : C} [Simple X] (h : IsTensorGenerator X) :
 
 -- Burciu Proposition 5.2(1), with the converse.
 #print axioms ClosedSimpleClasses.regularProduct_eq_iff
+
+-- Burciu Proposition 5.2(2) via a module retraction.
+#print axioms LeftCoideal.counit_zero_of_orthogonal
+#print axioms LeftCoideal.trace_integral
+#print axioms LeftCoideal.trace_switch
+#print axioms LeftCoideal.trace_nondegenerate
+#print axioms LeftCoideal.trace_retraction
+#print axioms LeftCoideal.augmentationIdeal
+#print axioms LeftCoideal.adapted_mem
+#print axioms LeftCoideal.move
+#print axioms LeftCoideal.adjoint_counit
+#print axioms LeftCoideal.kill_right
+#print axioms LeftCoideal.kill_augmentation
+#print axioms LeftCoideal.le_of_retraction
+#print axioms LeftCoideal.augmentation_le_iff

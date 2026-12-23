@@ -16,6 +16,7 @@ public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CenterIndex
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CharacterTest
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.LabelExhaustion
 public import CatLib.FusionCategory.Dimension.RegularInclusion
+public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Augmentation
 
 /-! # On an analogue of a Brauer theorem for fusion categories
 
@@ -221,3 +222,18 @@ open CatLib
 
 -- Burciu Proposition 5.2(1), with the converse.
 #check ClosedSimpleClasses.regularProduct_eq_iff
+
+-- Burciu Proposition 5.2(2) via a module retraction.
+#check LeftCoideal.counit_zero_of_orthogonal
+#check LeftCoideal.trace_integral
+#check LeftCoideal.trace_switch
+#check LeftCoideal.trace_nondegenerate
+#check LeftCoideal.trace_retraction
+#check LeftCoideal.augmentationIdeal
+#check LeftCoideal.adapted_mem
+#check LeftCoideal.move
+#check LeftCoideal.adjoint_counit
+#check LeftCoideal.kill_right
+#check LeftCoideal.kill_augmentation
+#check LeftCoideal.le_of_retraction
+#check LeftCoideal.augmentation_le_iff

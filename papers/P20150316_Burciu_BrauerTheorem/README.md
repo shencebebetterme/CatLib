@@ -51,6 +51,8 @@ For a finite-dimensional bialgebra, [leftKernel](../../CatLib/HopfAlgebra/Finite
 
 [Proposition 5.2(1)](../../CatLib/FusionCategory/Dimension/RegularInclusion.lean) holds in both directions. The unit entry of the product of regular matrices computes the dimension of the intersection, which detects inclusion.
 
+[Proposition 5.2(2)](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/Augmentation.lean) holds in both directions for arbitrary left coideal subalgebras L and normal left coideal subalgebras K of a finite-dimensional semisimple Hopf algebra in characteristic zero. This proof uses the [regular trace](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/TraceRetraction.lean) to construct a K-linear retraction p. Convolution of the antipode with p kills H K⁺. The descent argument works in any characteristic given such a retraction.
+
 [The Hopf image](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/Quotient.lean) is the quotient by H L⁺. The whole kernel ideal is H(1−e). The [coinvariant test](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/Coinvariants.lean) recovers L from the coproduct and the quotient map, giving Proposition 5.2(2) for left kernels. These Hopf image statements use H and the field in the same universe.
 
 ### The left kernel and the character kernel
