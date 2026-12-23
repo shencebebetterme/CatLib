@@ -13,6 +13,7 @@ public import CatLib.TensorCategory.Module.TraceForm.SimpleModule
 public import CatLib.FusionCategory.Center.NondegenerateRepresentative
 public import CatLib.FusionCategory.Center.FullCenterDimension
 public import CatLib.FusionCategory.Center.FullCenterFactors
+public import CatLib.FusionCategory.Morita.RelativeEndFormula
 
 /-! # Morita classes of algebras in modular tensor categories
 
@@ -174,3 +175,30 @@ open CatLib FusionCenter
 #check CatLib.FullCenter.vacuum_pos_iff
 #check CatLib.FullCenter.factors
 #check CatLib.FullCenter.zero_exception
+
+-- Lemma 4.2 and Proposition 4.10(i) on the relative product.
+#check CatLib.RightModules.uncurry_action
+#check CatLib.FrobeniusPairing.averageHom_pre
+#check CatLib.FrobeniusPairing.averageHom_post
+#check CatLib.FrobeniusPairing.averageHom_fixed
+#check CatLib.FrobeniusPairing.averageHom_adjoint
+#check CatLib.FrobeniusPairing.MatrixEnd.uncurry
+#check CatLib.FrobeniusPairing.MatrixEnd.projected
+#check CatLib.FrobeniusPairing.MatrixEnd.split
+#check CatLib.FrobeniusPairing.MatrixEnd.unit
+#check CatLib.FrobeniusPairing.MatrixEnd.mul
+#check CatLib.FrobeniusPairing.MatrixEnd.identity_formula
+#check CatLib.FrobeniusPairing.MatrixEnd.product_formula
+#check CatLib.FrobeniusPairing.MatrixEnd.transpose_trace
+#check CatLib.FrobeniusPairing.MatrixEnd.adjoint_projection
+#check CatLib.FrobeniusPairing.MatrixEnd.balanced_iff
+#check CatLib.FrobeniusPairing.MatrixEnd.projector
+#check CatLib.FrobeniusPairing.MatrixEnd.balanced
+#check CatLib.FrobeniusPairing.MatrixEnd.comparison
+#check CatLib.FrobeniusPairing.MatrixEnd.comparison_π
+#check CatLib.FrobeniusPairing.MatrixEnd.haploid_iff
+#check CatLib.FrobeniusPairing.MatrixEnd.relativeRep
+#check CatLib.FrobeniusPairing.MatrixEnd.relative_proj
+#check CatLib.FrobeniusPairing.MatrixEnd.formulas
+#check CatLib.Bimodule.nondegenerate_of_rep
+#check CatLib.Bimodule.nondegenerate_relative

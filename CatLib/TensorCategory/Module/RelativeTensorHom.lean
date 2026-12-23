@@ -30,7 +30,7 @@ local notation "D" => (ᘁN.A : C)
 
 /-- Uncurrying the composite with the action on `X ⊗ N` moves the action
 across the evaluation pairing to the left action on the dual. -/
-private theorem uncurry_action {X : C} (g : M.A ⟶ X ⊗ N.A) :
+theorem uncurry_action {X : C} (g : M.A ⟶ X ⊗ N.A) :
     (tensorRightHomEquiv (M.A ⊗ A) D N.A X).symm (g ▷ A ≫ (tensorModule A X N).a) =
       ((α_ M.A A D).hom ≫ M.A ◁ dualActionMap N) ≫
         (tensorRightHomEquiv M.A D N.A X).symm g := by

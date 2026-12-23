@@ -13,6 +13,7 @@ import CatLib.TensorCategory.Module.TraceForm.SimpleModule
 import CatLib.FusionCategory.Center.NondegenerateRepresentative
 import CatLib.FusionCategory.Center.FullCenterDimension
 import CatLib.FusionCategory.Center.FullCenterFactors
+import CatLib.FusionCategory.Morita.RelativeEndFormula
 
 /-! # Morita classes of algebras in modular tensor categories
 
@@ -174,3 +175,30 @@ open CatLib FusionCenter
 #print axioms CatLib.FullCenter.vacuum_pos_iff
 #print axioms CatLib.FullCenter.factors
 #print axioms CatLib.FullCenter.zero_exception
+
+-- Lemma 4.2 and Proposition 4.10(i) on the relative product.
+#print axioms CatLib.RightModules.uncurry_action
+#print axioms CatLib.FrobeniusPairing.averageHom_pre
+#print axioms CatLib.FrobeniusPairing.averageHom_post
+#print axioms CatLib.FrobeniusPairing.averageHom_fixed
+#print axioms CatLib.FrobeniusPairing.averageHom_adjoint
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.uncurry
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.projected
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.split
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.unit
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.mul
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.identity_formula
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.product_formula
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.transpose_trace
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.adjoint_projection
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.balanced_iff
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.projector
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.balanced
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.comparison
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.comparison_π
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.haploid_iff
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.relativeRep
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.relative_proj
+#print axioms CatLib.FrobeniusPairing.MatrixEnd.formulas
+#print axioms CatLib.Bimodule.nondegenerate_of_rep
+#print axioms CatLib.Bimodule.nondegenerate_relative
