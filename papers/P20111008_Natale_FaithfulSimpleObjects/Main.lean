@@ -16,6 +16,7 @@ public import CatLib.FusionCategory.Grading.NilpotentOrder
 public import CatLib.FusionCategory.Deligne.Generators
 public import CatLib.FusionCategory.Grading.InvertibleGenerators
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.FaithfulCenter
+public import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Center
 
 /-! # Faithful simple objects, orders and gradings of fusion categories
 
@@ -190,3 +191,13 @@ open HasGeneralizedTambaraYamagamiRules
 #check FiniteFunctions.cyclicFourier
 #check HopfImage.quotient_bijective_of_generator
 #check HopfImage.cyclic_hopf_center
+
+-- Proposition 3.5. Scalar criterion and the injective action case.
+#check IsRightCoidealSubalgebra
+#check FiniteModuleRep.rightKernel.mem_iff
+#check FiniteModuleRep.rightKernel.le_iff
+#check FiniteModuleRep.rightCenter.scalar
+#check FiniteModuleRep.rightCenter.trivial_of_scalar
+#check FiniteModuleRep.rightCenter.le_iff_scalar
+#check FiniteModuleRep.rightCenter.le_iff_character
+#check FiniteModuleRep.rightCenter.le_bot_of_injective

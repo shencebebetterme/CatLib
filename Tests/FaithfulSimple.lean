@@ -8,6 +8,7 @@ import CatLib.FusionCategory.Grading.NilpotentOrder
 import CatLib.FusionCategory.Deligne.Generators
 import CatLib.FusionCategory.Grading.InvertibleGenerators
 import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.FaithfulCenter
+import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Center
 
 /-! # Client checks for simple generators and tensor order -/
 
@@ -81,3 +82,13 @@ example [BraidedCategory C] (nil : IsNilpotentFusion C) (i : SimpleClass C)
 #print axioms FiniteFunctions.cyclicFourier
 #print axioms HopfImage.quotient_bijective_of_generator
 #print axioms HopfImage.cyclic_hopf_center
+
+-- Proposition 3.5. Scalar criterion and the injective action case.
+#print axioms IsRightCoidealSubalgebra
+#print axioms FiniteModuleRep.rightKernel.mem_iff
+#print axioms FiniteModuleRep.rightKernel.le_iff
+#print axioms FiniteModuleRep.rightCenter.scalar
+#print axioms FiniteModuleRep.rightCenter.trivial_of_scalar
+#print axioms FiniteModuleRep.rightCenter.le_iff_scalar
+#print axioms FiniteModuleRep.rightCenter.le_iff_character
+#print axioms FiniteModuleRep.rightCenter.le_bot_of_injective
