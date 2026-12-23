@@ -18,6 +18,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.InverseCoeffici
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Right
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Modules
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.AlgebraDouble
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.BothSides
 
 /-! # The double of a Hopf monad
 
@@ -455,3 +456,36 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #check CatLib.HopfDouble.Braided.Double.matrix
 #check CatLib.HopfDouble.Braided.Double.braided
 #check CatLib.HopfDouble.Braided.Double.over
+
+-- Antipode switch, Remarks 8.9–8.10 and the remaining braided isomorphisms of Theorem 8.13.
+#check CatLib.FusionCenter.map_isIso
+#check CatLib.CenterOpposite.iso
+#check CatLib.Bimonad.Switch.turn
+#check CatLib.Bimonad.Switch.natural
+#check CatLib.Bimonad.Switch.unit
+#check CatLib.Bimonad.Switch.mul
+#check CatLib.Bimonad.Switch.swap
+#check CatLib.Bimonad.Switch.functor
+#check CatLib.Bimonad.Switch.iso
+#check CatLib.Bimonad.Switch.interchange
+#check CatLib.Bimonad.Switch.shuffle
+#check CatLib.Bimonad.Switch.tensor
+#check CatLib.Bimonad.Switch.tensorIso
+#check CatLib.Bimonad.Switch.oneIso
+#check CatLib.Bimonad.Switch.monoidal
+#check CatLib.Bimonad.Switch.centerIso
+#check CatLib.Bimonad.Switch.center_braided
+#check CatLib.Bimonad.Switch.rightCenterIso
+#check CatLib.Bimonad.Switch.leftBraiding
+#check CatLib.Bimonad.Switch.braided
+#check CatLib.Bimonad.Switch.directIso
+#check CatLib.Bimonad.Switch.direct_braided
+#check CatLib.HopfDouble.Braided.Double.presentation
+#check CatLib.HopfDouble.Braided.Double.rightBraiding
+#check CatLib.HopfDouble.Braided.Double.leftBraiding
+#check CatLib.HopfDouble.Braided.Double.leftIso
+#check CatLib.HopfDouble.Braided.Double.left_braided
+#check CatLib.HopfDouble.Braided.Double.mirrored
+#check CatLib.HopfDouble.Braided.Double.mirrored_braided
+#check CatLib.HopfDouble.Braided.Double.rightCenter
+#check CatLib.HopfDouble.Braided.Double.rightCenter_braided

@@ -18,6 +18,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.InverseCoefficients
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Right
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Modules
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.AlgebraDouble
+import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.BothSides
 
 /-! # The double of a Hopf monad
 
@@ -455,3 +456,36 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #print axioms CatLib.HopfDouble.Braided.Double.matrix
 #print axioms CatLib.HopfDouble.Braided.Double.braided
 #print axioms CatLib.HopfDouble.Braided.Double.over
+
+-- Antipode switch, Remarks 8.9–8.10 and the remaining braided isomorphisms of Theorem 8.13.
+#print axioms CatLib.FusionCenter.map_isIso
+#print axioms CatLib.CenterOpposite.iso
+#print axioms CatLib.Bimonad.Switch.turn
+#print axioms CatLib.Bimonad.Switch.natural
+#print axioms CatLib.Bimonad.Switch.unit
+#print axioms CatLib.Bimonad.Switch.mul
+#print axioms CatLib.Bimonad.Switch.swap
+#print axioms CatLib.Bimonad.Switch.functor
+#print axioms CatLib.Bimonad.Switch.iso
+#print axioms CatLib.Bimonad.Switch.interchange
+#print axioms CatLib.Bimonad.Switch.shuffle
+#print axioms CatLib.Bimonad.Switch.tensor
+#print axioms CatLib.Bimonad.Switch.tensorIso
+#print axioms CatLib.Bimonad.Switch.oneIso
+#print axioms CatLib.Bimonad.Switch.monoidal
+#print axioms CatLib.Bimonad.Switch.centerIso
+#print axioms CatLib.Bimonad.Switch.center_braided
+#print axioms CatLib.Bimonad.Switch.rightCenterIso
+#print axioms CatLib.Bimonad.Switch.leftBraiding
+#print axioms CatLib.Bimonad.Switch.braided
+#print axioms CatLib.Bimonad.Switch.directIso
+#print axioms CatLib.Bimonad.Switch.direct_braided
+#print axioms CatLib.HopfDouble.Braided.Double.presentation
+#print axioms CatLib.HopfDouble.Braided.Double.rightBraiding
+#print axioms CatLib.HopfDouble.Braided.Double.leftBraiding
+#print axioms CatLib.HopfDouble.Braided.Double.leftIso
+#print axioms CatLib.HopfDouble.Braided.Double.left_braided
+#print axioms CatLib.HopfDouble.Braided.Double.mirrored
+#print axioms CatLib.HopfDouble.Braided.Double.mirrored_braided
+#print axioms CatLib.HopfDouble.Braided.Double.rightCenter
+#print axioms CatLib.HopfDouble.Braided.Double.rightCenter_braided
