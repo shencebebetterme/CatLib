@@ -34,6 +34,7 @@ import CatLib.OperatorAlgebra.Subfactor.Stabilization
 import CatLib.OperatorAlgebra.Subfactor.FullProjection
 import CatLib.OperatorAlgebra.Subfactor.FiniteDepth
 import CatLib.OperatorAlgebra.Subfactor.Induction
+import CatLib.OperatorAlgebra.Subfactor.PrincipalGraph
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -739,3 +740,19 @@ open CatLib CatLib.CyclotomicMean
 #print axioms CatLib.LinearFamilyEquiv.scalar_iff
 #print axioms CatLib.Subfactor.Inclusion.induce
 #print axioms CatLib.Subfactor.Basis.envelopeComparison
+
+-- Section 3. Both vertex sets and the edges from mixed bimodules.
+#print axioms CatLib.LinearFamilyEquiv.classEquiv
+#print axioms CatLib.LinearFamilyEquiv.multiplicity
+#print axioms CatLib.FiniteDepth.freeClasses
+#print axioms CatLib.Subfactor.Inclusion.Odd
+#print axioms CatLib.Subfactor.Inclusion.odd_classes
+#print axioms CatLib.Subfactor.Inclusion.edges
+#print axioms CatLib.Subfactor.Inclusion.edges_eq
+#print axioms CatLib.Subfactor.Depth.oddEquiv
+#print axioms CatLib.Subfactor.Depth.evenEquiv
+#print axioms CatLib.Subfactor.Depth.edge_eq
+#print axioms CatLib.Subfactor.Depth.principal_iff
+#print axioms CatLib.Subfactor.Embedding.Principal
+#print axioms CatLib.Subfactor.Embedding.Amplification.principal_iff
+#print axioms CatLib.Subfactor.Embedding.Amplification.index_of_graph

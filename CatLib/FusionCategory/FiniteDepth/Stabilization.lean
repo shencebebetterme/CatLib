@@ -16,7 +16,7 @@ open CategoryTheory Category MonoidalCategory MonoidalPreadditive
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 600000
-variable {C : Type*} [Category.{0} C] [Preadditive C] {I : Type}
+variable {C : Type*} [Category.{0} C] [Preadditive C] {I : Type*}
     {X Y Z : C} {J : I → C}
 
 /-- The identity of Y is a finite sum of maps through objects of J. -/
@@ -104,7 +104,7 @@ variable {k : Type} [Field k] [Linear k C]
 
 /-- Once all simple labels occur, the projection stays full at every
 subsequent stage of the tower. -/
-theorem System.eventually_full [Finite I] (S : System k I X) (r : Retract (𝟙_ C) X) :
+theorem System.eventually_full {I : Type} [Finite I] (S : System k I X) (r : Retract (𝟙_ C) X) :
     ∃ n, ∀ m ≥ n, Full (stepProjection r m) := by
   let := Fintype.ofFinite I
   choose d hd using S.occurs
