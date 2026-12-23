@@ -20,6 +20,7 @@ import CatLib.HopfAlgebra.Quantum.BorelPairing
 import CatLib.HopfAlgebra.Quantum.PairedSimplicity
 import CatLib.HopfAlgebra.Quantum.TwistedElementary
 import CatLib.HopfAlgebra.Quantum.TwistedRank
+import CatLib.HopfAlgebra.Quantum.PairedQuotient
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -372,3 +373,46 @@ open CatLib
 #print axioms TwistedBy.rank_bounds
 #print axioms QuantumGroup.noncentral
 #print axioms QuantumGroup.Borel.rank_bounds
+
+-- Theorems 5.1, 5.3 and 5.7 from a single pairing of the canonical halves.
+#print axioms HopfReduction.restrictBialgebra
+#print axioms SkewSubalgebra.Induced
+#print axioms SkewSubalgebra.induced
+#print axioms SkewSubalgebra.algebra
+#print axioms SkewSubalgebra.torus_mem
+#print axioms SkewSubalgebra.root_mem
+#print axioms SkewSubalgebra.comul_mem
+#print axioms SkewSubalgebra.antipode_mem
+#print axioms SkewSubalgebra.structureOf
+#print axioms ToralRetraction.restriction
+#print axioms ToralRetraction.restriction_surj
+#print axioms ToralRetraction.toral_surj
+#print axioms ToralRetraction.bialgebra
+#print axioms ToralRetraction.split
+#print axioms SkewPairing.transpose
+#print axioms SkewPairing.transpose_apply
+#print axioms SkewPairing.Skew
+#print axioms SkewPairing.opposite
+#print axioms QuantumGroup.Borel.Canonical.X
+#print axioms QuantumGroup.Borel.Canonical.skew
+#print axioms QuantumGroup.Borel.Canonical.algebra
+#print axioms QuantumGroup.Borel.Canonical.hopf
+#print axioms QuantumGroup.Borel.Canonical.incl
+#print axioms QuantumGroup.Borel.Canonical.incl_val
+#print axioms QuantumGroup.Borel.Canonical.inj
+#print axioms QuantumGroup.Borel.Canonical.root
+#print axioms QuantumGroup.Borel.Canonical.reflect
+#print axioms QuantumGroup.Borel.Canonical.group
+#print axioms QuantumGroup.Borel.Canonical.torus
+#print axioms QuantumGroup.Borel.Canonical.basis
+#print axioms QuantumGroup.Borel.Canonical.toral
+#print axioms QuantumGroup.Borel.Canonical.torus_injective
+#print axioms QuantumGroup.Borel.Canonical.generate
+#print axioms QuantumGroup.Borel.Canonical.root_skew
+#print axioms QuantumGroup.Borel.Canonical.normal
+#print axioms QuantumGroup.Borel.Canonical.retract
+#print axioms QuantumGroup.Borel.Canonical.side
+#print axioms QuantumGroup.Borel.Canonical.Paired
+#print axioms QuantumGroup.Borel.Canonical.simple
+#print axioms QuantumGroup.Borel.Canonical.elementary
+#print axioms QuantumGroup.Borel.Canonical.rank_bounds

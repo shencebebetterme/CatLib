@@ -20,6 +20,7 @@ public import CatLib.HopfAlgebra.Quantum.BorelPairing
 public import CatLib.HopfAlgebra.Quantum.PairedSimplicity
 public import CatLib.HopfAlgebra.Quantum.TwistedElementary
 public import CatLib.HopfAlgebra.Quantum.TwistedRank
+public import CatLib.HopfAlgebra.Quantum.PairedQuotient
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -372,3 +373,46 @@ open CatLib
 #check TwistedBy.rank_bounds
 #check QuantumGroup.noncentral
 #check QuantumGroup.Borel.rank_bounds
+
+-- Theorems 5.1, 5.3 and 5.7 from a single pairing of the canonical halves.
+#check HopfReduction.restrictBialgebra
+#check SkewSubalgebra.Induced
+#check SkewSubalgebra.induced
+#check SkewSubalgebra.algebra
+#check SkewSubalgebra.torus_mem
+#check SkewSubalgebra.root_mem
+#check SkewSubalgebra.comul_mem
+#check SkewSubalgebra.antipode_mem
+#check SkewSubalgebra.structureOf
+#check ToralRetraction.restriction
+#check ToralRetraction.restriction_surj
+#check ToralRetraction.toral_surj
+#check ToralRetraction.bialgebra
+#check ToralRetraction.split
+#check SkewPairing.transpose
+#check SkewPairing.transpose_apply
+#check SkewPairing.Skew
+#check SkewPairing.opposite
+#check QuantumGroup.Borel.Canonical.X
+#check QuantumGroup.Borel.Canonical.skew
+#check QuantumGroup.Borel.Canonical.algebra
+#check QuantumGroup.Borel.Canonical.hopf
+#check QuantumGroup.Borel.Canonical.incl
+#check QuantumGroup.Borel.Canonical.incl_val
+#check QuantumGroup.Borel.Canonical.inj
+#check QuantumGroup.Borel.Canonical.root
+#check QuantumGroup.Borel.Canonical.reflect
+#check QuantumGroup.Borel.Canonical.group
+#check QuantumGroup.Borel.Canonical.torus
+#check QuantumGroup.Borel.Canonical.basis
+#check QuantumGroup.Borel.Canonical.toral
+#check QuantumGroup.Borel.Canonical.torus_injective
+#check QuantumGroup.Borel.Canonical.generate
+#check QuantumGroup.Borel.Canonical.root_skew
+#check QuantumGroup.Borel.Canonical.normal
+#check QuantumGroup.Borel.Canonical.retract
+#check QuantumGroup.Borel.Canonical.side
+#check QuantumGroup.Borel.Canonical.Paired
+#check QuantumGroup.Borel.Canonical.simple
+#check QuantumGroup.Borel.Canonical.elementary
+#check QuantumGroup.Borel.Canonical.rank_bounds

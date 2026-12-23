@@ -18,8 +18,10 @@ open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency false
 
 universe u
-variable {k : Type*} [Field k] {A H : Type u} [CommRing A] [Algebra k A]
-    [CommRing H] [Bialgebra k H]
+variable {k : Type*} [Field k]
+
+section
+variable {A H : Type u} [Ring A] [Algebra k A] [Ring H] [Bialgebra k H]
 
 /-- Restrict a coproduct through an injective algebra homomorphism. -/
 @[instance_reducible] def restrictBialgebra (j : A →ₐ[k] H) (hj : Function.Injective j)
@@ -66,6 +68,10 @@ variable {k : Type*} [Field k] {A H : Type u} [CommRing A] [Algebra k A]
     have h := lTensor_counit_comul (R := k) (j a)
     rw [← hd, LinearMap.lTensor, TensorProduct.map_map, LinearMap.id_comp] at h
     exact h
+
+end
+
+variable {H : Type u} [CommRing H] [Bialgebra k H]
 
 variable (k) in
 /-- Every element of a commutative bialgebra lies in a finite-type subbialgebra.
