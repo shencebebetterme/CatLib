@@ -16,6 +16,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.LiftTensor
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Strict
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.InverseCoefficients
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Right
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Modules
 
 /-! # The double of a Hopf monad
 
@@ -405,3 +406,28 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #check CatLib.HopfDouble.Braided.coend_counit
 #check CatLib.HopfDouble.Braided.coend_delta
 #check CatLib.HopfDouble.Braided.coend_hopf
+
+-- Sections 8.2 and 8.5.
+#check CatLib.Bimonad.RightAlgebra.action_functor
+#check CatLib.Bimonad.RightAlgebra.action_unit
+#check CatLib.Bimonad.RightAlgebra.action_mul
+#check CatLib.Bimonad.RightAlgebra.action_tensor
+#check CatLib.Bimonad.RightAlgebra.action_mirror
+#check CatLib.Bimonad.RightAlgebra.fusion
+#check CatLib.Bimonad.Comparison.strict
+#check CatLib.HopfDouble.Braided.coend_unit
+#check CatLib.HopfDouble.Braided.coend_mul
+#check CatLib.HopfDouble.Braided.tensorCoend
+#check CatLib.HopfDouble.Braided.tensor_coaction
+#check CatLib.HopfDouble.Braided.tensor_coefficient
+#check CatLib.HopfDouble.Braided.tensorCentralizer
+#check CatLib.HopfDouble.Braided.tensor_family
+#check CatLib.HopfDouble.Braided.compareAction
+#check CatLib.HopfDouble.Braided.modules
+#check CatLib.HopfDouble.Braided.modules_iso
+#check CatLib.HopfDouble.Braided.modules_strict
+#check CatLib.HopfDouble.Braided.modules_over
+#check CatLib.HopfDouble.Braided.modules_formula
+#check CatLib.HopfDouble.Braided.centralizerObject
+#check CatLib.HopfDouble.Braided.centralizer_coaction
+#check CatLib.HopfDouble.Braided.tensor_hopf
