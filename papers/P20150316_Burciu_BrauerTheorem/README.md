@@ -51,6 +51,14 @@ For a finite-dimensional bialgebra, [leftKernel](../../CatLib/HopfAlgebra/Finite
 
 [The Hopf image](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/Quotient.lean) is the quotient by H L⁺. The whole kernel ideal is H(1−e). The [coinvariant test](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/Coinvariants.lean) recovers L from the coproduct and the quotient map, giving Proposition 5.2(2) for left kernels. These Hopf image statements use H and the field in the same universe.
 
+### The index and the left center
+
+Let X be a nonzero module over a semisimple Hopf algebra H over an algebraically closed field of characteristic zero. Assume the character ring is commutative. Write L for its left kernel, LZ for the left kernel of X ⊗ X* and E for H//L.
+
+* [Theorem 5.11, corrected](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/CenterIndex.lean). The image of LZ in E is a central Hopf subalgebra isomorphic to the group algebra of a cyclic group of order equal to the index of X. The kernel of the restriction is LZ L⁺. If X is simple, this image is the largest central Hopf subalgebra of E. [Maximality](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/Maximal.lean) even tests all central bialgebra morphisms into E.
+* [Contraction](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/Scalar.lean) gives a scalar action on each [tensor power](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/Powers.lean). Common constituents force [periodicity](../../CatLib/FusionRing/Grading/PeriodicScalars.lean) with the return gcd. [Interpolation](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/Interpolation.lean) expresses the resulting element as a polynomial in a scalar grouplike. Conversely each such grouplike [lifts to LZ](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/Lift.lean) by extending by zero on the other simple blocks.
+* The [printed order assertion](https://arxiv.org/pdf/1503.04601v1#page=13) for the **largest** central Hopf subalgebra fails for reducible X. In the [checked counterexample](../../CatLib/HopfAlgebra/FiniteModuleRep/LeftKernel/Regular.lean), H is the algebra of functions on any nontrivial finite abelian group G and X is the regular module. The left kernel consists of scalars, E is commutative of dimension |G|, and the index is one.
+
 ## Check
 
 ```sh

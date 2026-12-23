@@ -10,6 +10,7 @@ import CatLib.FusionCategory.Grading.ModularGenerator
 import CatLib.Models.Fibonacci.AdjointKernel
 import CatLib.Models.FiniteVectorSpaces.Brauer
 import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Coinvariants
+import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CenterIndex
 
 /-! # Burnside–Brauer for a braided fusion category -/
 
@@ -140,3 +141,34 @@ example {X : C} [Simple X] (h : IsTensorGenerator X) :
 #print axioms HopfImage.quotient_leg
 #print axioms HopfImage.leftKernel_iff
 #print axioms HopfImage.leftKernel_le_iff
+
+-- Theorem 5.11. Scalar subgroup, maximality for simples and a reducible counterexample.
+#print axioms BasedRingData.periodic_of_common
+#print axioms powerClasses.dual_mul_power
+#print axioms FiniteModuleRep.leftKernel.antitone
+#print axioms FiniteModuleRep.leftKernel.scalar
+#print axioms FiniteModuleRep.leftCenter
+#print axioms FiniteModuleRep.leftCenter.scalar_power
+#print axioms HopfImage.scalar_basis
+#print axioms HopfImage.periodic_action
+#print axioms HopfImage.scalar_image
+#print axioms HopfImage.lift_trivial
+#print axioms HopfImage.trivial_end
+#print axioms HopfImage.centerImage
+#print axioms HopfImage.lift_scalar
+#print axioms HopfImage.scalar_le
+#print axioms HopfImage.centerImage_eq
+#print axioms HopfImage.simple_central_scalar
+#print axioms HopfImage.bialgebra_scalar_powers
+#print axioms HopfImage.scalar_maximal
+#print axioms HopfImage.central_maximal
+#print axioms HopfImage.leftKernel_le_center
+#print axioms HopfImage.center_kernel
+#print axioms HopfImage.scalar_algebra_central
+#print axioms HopfImage.center_index
+#print axioms HopfImage.center_largest
+#print axioms HopfImage.faithful_quotient
+#print axioms HopfImage.faithful_index
+#print axioms HopfImage.Functions.flip
+#print axioms HopfImage.Functions.swap
+#print axioms HopfImage.Functions.counterexample

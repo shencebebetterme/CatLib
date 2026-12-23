@@ -22,8 +22,8 @@ variable (k : Type u) {H : Type u} [Field k] [Ring H] [HopfAlgebra k H]
     [FiniteDimensional k H] [IsSemisimpleRing H] [IsAlgClosed k]
     [Fintype (SimpleClass (FiniteModuleRep k H))]
 local notation "C" => FiniteModuleRep k H
-local instance : RigidCategory (C) := rigidCategory (finite_antipode_bijective k H)
-local instance : FusionCategory k (C) := semisimpleFusion k H
+local instance quotientRigid : RigidCategory (C) := rigidCategory (finite_antipode_bijective k H)
+local instance quotientFusion : FusionCategory k (C) := semisimpleFusion k H
 variable (X : FiniteModuleRep k H)
 local notation "S" => generated k X
 local notation "Q" => quotient k (S)

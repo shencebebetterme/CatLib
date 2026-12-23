@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.Grading.ModularGenerator
 public import CatLib.Models.Fibonacci.AdjointKernel
 public import CatLib.Models.FiniteVectorSpaces.Brauer
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Coinvariants
+public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.CenterIndex
 
 /-! # On an analogue of a Brauer theorem for fusion categories
 
@@ -131,3 +132,34 @@ open CatLib
 #check HopfImage.quotient_leg
 #check HopfImage.leftKernel_iff
 #check HopfImage.leftKernel_le_iff
+
+-- Theorem 5.11. Scalar subgroup, maximality for simples and a reducible counterexample.
+#check BasedRingData.periodic_of_common
+#check powerClasses.dual_mul_power
+#check FiniteModuleRep.leftKernel.antitone
+#check FiniteModuleRep.leftKernel.scalar
+#check FiniteModuleRep.leftCenter
+#check FiniteModuleRep.leftCenter.scalar_power
+#check HopfImage.scalar_basis
+#check HopfImage.periodic_action
+#check HopfImage.scalar_image
+#check HopfImage.lift_trivial
+#check HopfImage.trivial_end
+#check HopfImage.centerImage
+#check HopfImage.lift_scalar
+#check HopfImage.scalar_le
+#check HopfImage.centerImage_eq
+#check HopfImage.simple_central_scalar
+#check HopfImage.bialgebra_scalar_powers
+#check HopfImage.scalar_maximal
+#check HopfImage.central_maximal
+#check HopfImage.leftKernel_le_center
+#check HopfImage.center_kernel
+#check HopfImage.scalar_algebra_central
+#check HopfImage.center_index
+#check HopfImage.center_largest
+#check HopfImage.faithful_quotient
+#check HopfImage.faithful_index
+#check HopfImage.Functions.flip
+#check HopfImage.Functions.swap
+#check HopfImage.Functions.counterexample
