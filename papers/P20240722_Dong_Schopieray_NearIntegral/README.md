@@ -246,6 +246,14 @@ Fix any pure i and any constituent B of the induced unit of multiplicity v. The 
 
 Consequently some pure j occurs. Adjunction gives v ≤ v [i ⊗ B : j] ≤ bᵢbⱼ. If every pure object has bᵢ = 1 then the induced unit is multiplicity-free, proving Proposition 4.4. In particular, when κ² + 4N is squarefree this proves commutativity and supplies at least 2N inequivalent half-braidings on ρ. No coprimality assumption on m is needed.
 
+For arbitrary discriminant put U = ∑_{i pure} bᵢ². The [exact balance](../../CatLib/FusionCategory/NearIntegral/Spectrum/PureBalance.lean) is
+
+    4U + ∑ᵢ kᵢ bᵢ cᵢ = 2N(Δ − f).
+
+Indeed, ∑ᵢ aᵢ² = 2N² by the ordinary restriction formula. Summing the trace equation over the nonpure objects and substituting the cubic moment and mixed sum gives the identity. Every summand kᵢ bᵢ cᵢ is nonnegative, with positive contributions exactly at intermediate traces. Hence 2U ≤ N(Δ − f), with equality precisely when Nf = m²P, in particular for squarefree Δ.
+
+If the full discriminant is squarefree, U counts the inequivalent central lifts of ρ. In this case 2U + m²P = κ² + 4N. For κ = N this gives exactly N(N+3)/2 lifts.
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.

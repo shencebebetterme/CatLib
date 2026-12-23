@@ -31,6 +31,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.FilteredCoefficient
 public import CatLib.FusionCategory.NearIntegral.Spectrum.LiftTest
 public import CatLib.FusionCategory.NearIntegral.Spectrum.SquareLower
 public import CatLib.FusionCategory.NearIntegral.Spectrum.PureProducts
+public import CatLib.FusionCategory.NearIntegral.Spectrum.PureBalance
 
 /-! # Near-integral fusion
 
@@ -586,3 +587,13 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.many_lifts
 #check IsNearIntegralAt.commutative_of_squarefree_discriminant
 #check IsNearIntegralAt.exceptional_lifts_of_squarefree_discriminant
+
+-- Exact pure square sum, its equality case and the exceptional lift count.
+#check IsNearIntegralAt.Spectrum.Column.ordinary_squares
+#check IsNearIntegralAt.Spectrum.Column.pure_balance
+#check IsNearIntegralAt.Spectrum.Column.pure_upper
+#check IsNearIntegralAt.Spectrum.Column.pure_upper_iff
+#check IsNearIntegralAt.Spectrum.Column.pure_exact
+#check IsNearIntegralAt.Spectrum.Column.lift_count
+#check IsNearIntegralAt.exceptional_lift_count
+#check IsNearIntegralAt.exceptional_lift_count_minimal
