@@ -24,6 +24,7 @@ import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
 import CatLib.TensorCategory.Factorization.ExtensionEquivalence
 import CatLib.TensorCategory.RelativeSequence.ExtensionProperties
 import CatLib.TensorCategory.Module.FiberDual.Equivalence
+import CatLib.TensorCategory.RelativeSequence.Ordinary.CoherentSheaves
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -352,3 +353,25 @@ open CatLib
 #print axioms CatLib.FiniteFiberFunctor.Dual.dimension
 #print axioms CatLib.FiniteFiberFunctor.Dual.equivalence
 #print axioms CatLib.FiniteFiberFunctor.Dual.model
+
+-- Ordinary exact sequences and the canonical group scheme.
+#print axioms CatLib.RelativeSequence.finite_dual_of_models
+#print axioms CatLib.TensorExactSequence.vectors
+#print axioms CatLib.TensorExactSequence.Ordinary.units
+#print axioms CatLib.TensorExactSequence.Ordinary.factors
+#print axioms CatLib.TensorExactSequence.Ordinary.equivalence
+#print axioms CatLib.TensorExactSequence.Ordinary.restrict
+#print axioms CatLib.TensorExactSequence.Ordinary.tensor
+#print axioms CatLib.TensorExactSequence.Ordinary.inclusion
+#print axioms CatLib.TensorExactSequence.Ordinary.coordinates
+#print axioms CatLib.TensorExactSequence.Ordinary.transitive
+#print axioms CatLib.TensorExactSequence.Ordinary.nonzero
+#print axioms CatLib.TensorExactSequence.Ordinary.marking
+#print axioms CatLib.TensorExactSequence.Ordinary.translations
+#print axioms CatLib.TensorExactSequence.Ordinary.surjective
+#print axioms CatLib.TensorExactSequence.Ordinary.relative
+#print axioms CatLib.TensorExactSequence.Ordinary.rightModel
+#print axioms CatLib.TensorExactSequence.Ordinary.factorization
+#print axioms CatLib.TensorExactSequence.sheaves
+#print axioms CatLib.TensorExactSequence.fiberDual
+#print axioms CatLib.TensorExactSequence.sheaf_factorization

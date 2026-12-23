@@ -24,6 +24,7 @@ public import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
 public import CatLib.TensorCategory.Factorization.ExtensionEquivalence
 public import CatLib.TensorCategory.RelativeSequence.ExtensionProperties
 public import CatLib.TensorCategory.Module.FiberDual.Equivalence
+public import CatLib.TensorCategory.RelativeSequence.Ordinary.CoherentSheaves
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -352,3 +353,25 @@ open CatLib
 #check CatLib.FiniteFiberFunctor.Dual.dimension
 #check CatLib.FiniteFiberFunctor.Dual.equivalence
 #check CatLib.FiniteFiberFunctor.Dual.model
+
+-- Ordinary exact sequences and the canonical group scheme.
+#check CatLib.RelativeSequence.finite_dual_of_models
+#check CatLib.TensorExactSequence.vectors
+#check CatLib.TensorExactSequence.Ordinary.units
+#check CatLib.TensorExactSequence.Ordinary.factors
+#check CatLib.TensorExactSequence.Ordinary.equivalence
+#check CatLib.TensorExactSequence.Ordinary.restrict
+#check CatLib.TensorExactSequence.Ordinary.tensor
+#check CatLib.TensorExactSequence.Ordinary.inclusion
+#check CatLib.TensorExactSequence.Ordinary.coordinates
+#check CatLib.TensorExactSequence.Ordinary.transitive
+#check CatLib.TensorExactSequence.Ordinary.nonzero
+#check CatLib.TensorExactSequence.Ordinary.marking
+#check CatLib.TensorExactSequence.Ordinary.translations
+#check CatLib.TensorExactSequence.Ordinary.surjective
+#check CatLib.TensorExactSequence.Ordinary.relative
+#check CatLib.TensorExactSequence.Ordinary.rightModel
+#check CatLib.TensorExactSequence.Ordinary.factorization
+#check CatLib.TensorExactSequence.sheaves
+#check CatLib.TensorExactSequence.fiberDual
+#check CatLib.TensorExactSequence.sheaf_factorization

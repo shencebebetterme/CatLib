@@ -6,6 +6,7 @@ Created: 2026-12-19 18:08:08 +08:00
 module
 
 public import CatLib.TensorCategory.RelativeSequence.RegularDualOrbit
+public import CatLib.TensorCategory.RelativeSequence.DualEvaluation
 public import CatLib.TensorCategory.Factorization.Orbit
 public import CatLib.TensorCategory.Center.FiniteProducts
 
@@ -37,6 +38,39 @@ variable {k : Type v} [Field k] [IsAlgClosed k] {A : Type a} {B : Type b} {C : T
     {i : A ⥤ B} [i.Additive] [i.Monoidal] [IsTensorFunctor k i] [i.Full]
     {T : DeligneTensorProduct.{v,v+1} k C M N}
 
+/-- Both embeddings can be constructed with prescribed tensor models
+for the two endpoint duals and for the middle dual. -/
+theorem finite_dual_of_models (h : IsExact i T)
+    (ta : TransitiveAction A M) (m0 : ∃ x : M, ¬ IsZero x)
+    (tr : ExteriorTranslations i T)
+    {D E Q : Type*} [Category.{v} D] [Category.{v} E] [Category.{v} Q]
+    [FiniteTensorCategory k D] [FiniteTensorCategory k E] [FiniteTensorCategory k Q]
+    (a : DualModel k A M Q) (b : DualModel k B N E) (c : DualModel k C C D) :
+    ∃ (j : D ⥤ E) (_ : j.Monoidal) (_ : j.Additive) (_ : IsTensorFunctor k j) (_ : j.Full)
+      (q : Q ⥤ E) (_ : q.Monoidal) (_ : q.Additive) (_ : IsTensorFunctor k q) (_ : q.Full),
+      FiniteFactorization.Exact (k := k) j q := by
+  let := RingCategory.simpleUnit (C := C) k
+  let := c.evalAction
+  let := c.evalLinear (ModuleWeight.exact k (FiniteFactorization.regular_transitive k))
+  have ev : ∀ X x, Nonempty (X ⊙ₗ x ≅ (c.equiv.functor.obj X).unmop.obj.toFunctor.obj x) :=
+    fun _ _ => ⟨Iso.refl _⟩
+  obtain ⟨U,_,_,_,_,⟨S⟩⟩ := exists_finiteAbelianDeligne.{v,v+1} k Q C
+  obtain ⟨_,_,j,_,_,_,_,ext,r,orb⟩ :=
+    regular_dual_orbit S h ta m0 a b c ev tr
+  let := c.regular_equivalence ev
+  obtain ⟨q,⟨_⟩,_,_,⟨ff⟩,⟨u⟩⟩ := r.embedding (𝟙_ C)
+  let := ff.full
+  let F := actionRight E ((slice S).obj (𝟙_ C))
+  let := RingCategory.simpleUnit (C := E) k
+  let := RingCategory.simpleUnit (C := Q) k
+  let : PreservesFiniteColimits (Prod.sectL Q (𝟙_ C) ⋙ S.tensor.obj) := (S.tensor.property.1 _).1
+  let : PreservesFiniteColimits (q ⋙ F) := preservesFiniteColimits_of_natIso u.symm
+  let := preservesFiniteColimits_of_reflects_of_preserves q F
+  let := isTensorFunctor_of_rightExactMonoidal k q (Simple.not_isZero _)
+  exact ⟨j,inferInstance,inferInstance,inferInstance,inferInstance,
+    q,inferInstance,inferInstance,inferInstance,inferInstance,
+    exact_of_orbit (𝟙_ C) ext (fun X => u.app X)⟩
+
 /-- Basak–Gelaki 5.1(1) from the original translated extension.
 The dual categories, both embeddings and the factorization are outputs. -/
 theorem exists_finite_dual_factorization (h : IsExact i T)
@@ -58,24 +92,9 @@ theorem exists_finite_dual_factorization (h : IsExact i T)
     (ModuleWeight.exact k ta) (ta.indecomposable k) ⟨x,hx⟩
   obtain ⟨E,_,_,b,_⟩ := DualModel.exists_evaluation
     (ModuleWeight.exact k tb) (tb.indecomposable k) nz
-  obtain ⟨D,_,_,c,_,_,_,_,_,ev⟩ := DualModel.exists_evaluation
+  obtain ⟨D,_,_,c,_⟩ := DualModel.exists_evaluation
     (ModuleWeight.exact k tc) (tc.indecomposable k) ⟨𝟙_ C,Simple.not_isZero _⟩
-  obtain ⟨U,_,_,_,_,⟨S⟩⟩ := exists_finiteAbelianDeligne.{v,v+1} k Q C
-  obtain ⟨_,_,j,_,_,_,_,ext,r,orb⟩ :=
-    regular_dual_orbit S h ta ⟨x,hx⟩ a b c ev tr
-  let := c.regular_equivalence ev
-  obtain ⟨q,⟨_⟩,_,_,⟨ff⟩,⟨u⟩⟩ := r.embedding (𝟙_ C)
-  let := ff.full
-  let F := actionRight E ((slice S).obj (𝟙_ C))
-  let := RingCategory.simpleUnit (C := E) k
-  let := RingCategory.simpleUnit (C := Q) k
-  let : PreservesFiniteColimits (Prod.sectL Q (𝟙_ C) ⋙ S.tensor.obj) := (S.tensor.property.1 _).1
-  let : PreservesFiniteColimits (q ⋙ F) := preservesFiniteColimits_of_natIso u.symm
-  let := preservesFiniteColimits_of_reflects_of_preserves q F
-  let := isTensorFunctor_of_rightExactMonoidal k q (Simple.not_isZero _)
   exact ⟨D,inferInstance,inferInstance,E,inferInstance,inferInstance,Q,inferInstance,inferInstance,
-    a,b,c,j,inferInstance,inferInstance,inferInstance,inferInstance,
-    q,inferInstance,inferInstance,inferInstance,inferInstance,
-    exact_of_orbit (𝟙_ C) ext (fun X => u.app X)⟩
+    a,b,c,finite_dual_of_models h ta ⟨x,hx⟩ tr a b c⟩
 
 end CatLib.RelativeSequence
