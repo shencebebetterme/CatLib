@@ -25,4 +25,10 @@ The proof uses [double adjunction](../../CatLib/TensorCategory/Distinguished/Dou
 * [Maschke’s argument](../../CatLib/FusionCategory/Center/Maschke.lean) gives semisimplicity of the center from nonvanishing. Conversely, for any finite sum of simples the [endomorphism ring](../../CatLib/CategoryTheory/Semisimple/EndRing.lean) is semisimple.
 * Theorem 6.6 follows by [testing commutativity](../../CatLib/CategoryTheory/Semisimple/CommutativeEnd.lean) on the simple summands of the induced unit. In positive characteristic the ring being tested is the Grothendieck algebra after extending scalars to k.
 
-The remaining integral and trace formulas, the Hopf algebra examples and the character table in §6.3 are outside this reader.
+## The Fourier transform
+
+[Central elements](../../CatLib/FusionCategory/Characters/Conjugacy/CentralElements.lean) act on each simple by a scalar. Multiplication is pointwise in these coordinates. Pairing with the internal character multiplies the scalar by the pivotal dimension. The [Fourier transform](../../CatLib/FusionCategory/Characters/Conjugacy/Fourier.lean) uses dualization of the central action and left multiplication against the character sum (6.8).
+
+In [v3, equation (6.10)](https://arxiv.org/pdf/1504.01178v3#page=28), the forward formula sends eᵢ to dᵢ χᵢ* / dim(C). Consequently the inverse sends χᵢ to dim(C) eᵢ* / dᵢ*. The printed denominator dᵢ works exactly when dᵢ = dᵢ*. The [counterexample](../../CatLib/FusionCategory/Characters/Conjugacy/FourierExample.lean) uses complex vector spaces graded by the cube roots of unity. Modifying the dimension-one pivot by the grading character gives dimensions ζ and ζ² on dual lines, for a primitive cube root ζ. The Grothendieck algebra is commutative and the intrinsic dimension is nonzero.
+
+The remaining integral and trace formulas, the Hopf algebra examples and the character table results of §6.3 are outside this reader.

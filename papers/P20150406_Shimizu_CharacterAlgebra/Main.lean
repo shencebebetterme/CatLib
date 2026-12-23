@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Characters.Semisimplicity
 public import CatLib.FusionCategory.Characters.Conjugacy.Maschke
+public import CatLib.FusionCategory.Characters.Conjugacy.FourierExample
 
 /-! # The monoidal center and the character algebra
 
@@ -83,3 +84,33 @@ open CatLib FusionCenter
 #check CatLib.FusionCenter.CharacterTable.equivalence_basis
 #check CatLib.FusionCenter.CharacterTable.semisimple
 #check CatLib.FusionCenter.CharacterTable.multiplicity_free
+
+-- Central action, Fourier inversion and the correction to equation (6.10).
+#check CatLib.FusionCenter.CharacterTable.pairing
+#check CatLib.FusionCenter.CharacterTable.pair_character
+#check CatLib.FusionCenter.CharacterTable.values_action
+#check CatLib.FusionCenter.CharacterTable.values_bijective
+#check CatLib.FusionCenter.CharacterTable.elements
+#check CatLib.FusionCenter.CharacterTable.elements_action
+#check CatLib.FusionCenter.CharacterTable.elements_pair
+#check CatLib.FusionCenter.CharacterTable.left_character
+#check CatLib.FusionCenter.CharacterTable.elements_mul
+#check CatLib.FusionCenter.CharacterTable.functions
+#check CatLib.FusionCenter.CharacterTable.functions_basis
+#check CatLib.FusionCenter.CharacterTable.dual_dim
+#check CatLib.FusionCenter.CharacterTable.normalized
+#check CatLib.FusionCenter.CharacterTable.antipode
+#check CatLib.FusionCenter.CharacterTable.transform
+#check CatLib.FusionCenter.CharacterTable.transform_elements
+#check CatLib.FusionCenter.CharacterTable.transform_projector
+#check CatLib.FusionCenter.CharacterTable.transform_inverse
+#check CatLib.FusionCenter.CharacterTable.inverse_transform
+#check CatLib.FusionCenter.CharacterTable.fourier
+#check CatLib.FusionCenter.CharacterTable.inverse_character
+#check CatLib.FusionCenter.CharacterTable.printed_iff
+#check CatLib.FusionCenter.CharacterTable.Graded.grading
+#check CatLib.FusionCenter.CharacterTable.Graded.pivot
+#check CatLib.FusionCenter.CharacterTable.Graded.dimension
+#check CatLib.FusionCenter.CharacterTable.Graded.commutative
+#check CatLib.FusionCenter.CharacterTable.Graded.unequal
+#check CatLib.FusionCenter.CharacterTable.Graded.counterexample

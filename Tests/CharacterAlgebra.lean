@@ -7,6 +7,7 @@ module
 
 import CatLib.FusionCategory.Characters.Semisimplicity
 import CatLib.FusionCategory.Characters.Conjugacy.Maschke
+import CatLib.FusionCategory.Characters.Conjugacy.FourierExample
 
 /-! # The monoidal center and the character algebra
 
@@ -83,3 +84,33 @@ open CatLib FusionCenter
 #print axioms CatLib.FusionCenter.CharacterTable.equivalence_basis
 #print axioms CatLib.FusionCenter.CharacterTable.semisimple
 #print axioms CatLib.FusionCenter.CharacterTable.multiplicity_free
+
+-- Central action, Fourier inversion and the correction to equation (6.10).
+#print axioms CatLib.FusionCenter.CharacterTable.pairing
+#print axioms CatLib.FusionCenter.CharacterTable.pair_character
+#print axioms CatLib.FusionCenter.CharacterTable.values_action
+#print axioms CatLib.FusionCenter.CharacterTable.values_bijective
+#print axioms CatLib.FusionCenter.CharacterTable.elements
+#print axioms CatLib.FusionCenter.CharacterTable.elements_action
+#print axioms CatLib.FusionCenter.CharacterTable.elements_pair
+#print axioms CatLib.FusionCenter.CharacterTable.left_character
+#print axioms CatLib.FusionCenter.CharacterTable.elements_mul
+#print axioms CatLib.FusionCenter.CharacterTable.functions
+#print axioms CatLib.FusionCenter.CharacterTable.functions_basis
+#print axioms CatLib.FusionCenter.CharacterTable.dual_dim
+#print axioms CatLib.FusionCenter.CharacterTable.normalized
+#print axioms CatLib.FusionCenter.CharacterTable.antipode
+#print axioms CatLib.FusionCenter.CharacterTable.transform
+#print axioms CatLib.FusionCenter.CharacterTable.transform_elements
+#print axioms CatLib.FusionCenter.CharacterTable.transform_projector
+#print axioms CatLib.FusionCenter.CharacterTable.transform_inverse
+#print axioms CatLib.FusionCenter.CharacterTable.inverse_transform
+#print axioms CatLib.FusionCenter.CharacterTable.fourier
+#print axioms CatLib.FusionCenter.CharacterTable.inverse_character
+#print axioms CatLib.FusionCenter.CharacterTable.printed_iff
+#print axioms CatLib.FusionCenter.CharacterTable.Graded.grading
+#print axioms CatLib.FusionCenter.CharacterTable.Graded.pivot
+#print axioms CatLib.FusionCenter.CharacterTable.Graded.dimension
+#print axioms CatLib.FusionCenter.CharacterTable.Graded.commutative
+#print axioms CatLib.FusionCenter.CharacterTable.Graded.unequal
+#print axioms CatLib.FusionCenter.CharacterTable.Graded.counterexample
