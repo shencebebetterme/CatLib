@@ -10,6 +10,7 @@ public import CatLib.HopfAlgebra.QuasiExponent.Pointed
 public import CatLib.HopfAlgebra.QuasiExponent.Twist
 public import CatLib.Models.FiniteGroupRepresentations.IsocategoricalExponent
 public import CatLib.HopfAlgebra.QuasiExponent.Opposite
+public import CatLib.HopfAlgebra.QuasiExponent.Double
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -118,3 +119,16 @@ open CatLib
 #check QuasiExponent.opposite
 #check QuasiExponent.coopposite
 #check QuasiExponent.dual_cop
+
+-- Corollary 3.6 and the ordinary exponent.
+#check BraidingPeriod.pair
+#check BraidingPeriod.of_epi
+#check BraidingPeriod.pair_epi
+#check BraidingPeriod.factorizable
+#check BraidingPeriod.of_center
+#check BraidingPeriod.double_center
+#check QuasiExponent.double_test
+#check QuasiExponent.from_double
+#check QuasiExponent.to_double
+#check QuasiExponent.exponent_double
+#check QuasiExponent.double

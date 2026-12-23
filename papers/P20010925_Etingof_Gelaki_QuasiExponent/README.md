@@ -5,8 +5,8 @@ Pavel Etingof and Shlomo Gelaki, [arXiv:math/0109196v2](https://arxiv.org/abs/ma
 
 For a finite-dimensional Hopf algebra H in characteristic zero, the
 quasi-exponent is the least positive n for which the n-th power of the
-Drinfeld element u of the double is unipotent. The proofs work over
-arbitrary characteristic-zero fields. They use the uniform unipotent
+Drinfeld element u of the double is unipotent. The basic results work over arbitrary
+characteristic-zero fields. The argument for the double uses algebraic closure. They use the uniform unipotent
 power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.md).
 
 ## Results
@@ -39,6 +39,13 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   multiple of the quasi-exponent. [Twist](../../CatLib/HopfAlgebra/QuasiExponent/Twist.lean)
   identifies the two Drinfeld powers via the algebra isomorphism induced
   by the braided equivalence of centers.
+- **Corollary 3.6.** [Products of central lifts](../../CatLib/CategoryTheory/Monoidal/Centralizer/PeriodPair.lean)
+  transfer a uniform nilpotence bound m for the n-th power of inverse double braiding
+  minus the identity to a bound 2m−1. In a [factorizable category](../../CatLib/TensorCategory/Center/BraidingPeriod.lean)
+  these products cover every object of its center by epimorphisms. Applying this to
+  the center of Rep(H) proves [invariance under the Drinfeld double](../../CatLib/HopfAlgebra/QuasiExponent/Double.lean)
+  over algebraically closed fields of characteristic zero. The bound m = 1 also
+  gives invariance of the ordinary exponent in arbitrary characteristic.
 - **Theorem 4.4 and Corollary 4.5.** The [pointed antipode bound](../../CatLib/HopfAlgebra/QuasiExponent/PointedAntipode.lean)
   follows by testing on grouplikes and skew primitives. Averaging on the
   dual detects the identity on the [first coradical stage](../../CatLib/HopfAlgebra/CoradicalFixed.lean).
@@ -51,5 +58,5 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   gives equality of exponents for isocategorical groups.
 
 The direct pointed proof bypasses the deformation and grading arguments
-in 4.1–4.3. The reader leaves out Corollary 3.6, Proposition 4.13 and the quantum group applications
+in 4.1–4.3. The reader leaves out Proposition 4.13 and the quantum group applications
 of §§4–5.
