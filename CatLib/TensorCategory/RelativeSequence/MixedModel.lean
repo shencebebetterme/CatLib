@@ -47,6 +47,44 @@ variable {Q : Type*} [Category.{v} Q] [FiniteTensorCategory k Q]
 variable {U : Type*} [Category.{v} U] [Abelian U] [Linear k U] [FiniteAbelianCategory k U]
 attribute [local instance] RightExactModuleFunctor.abelian
 
+/-- Transport the dual of the mixed functors to any small linear model U.
+The source tensor equivalence identifies the precomposition action. -/
+theorem precomposition_transport (r : Z ⥤ (D₀)) [r.Monoidal] [r.IsEquivalence] [r.Additive]
+    [r.Linear k] (a : MoritaDualEquivalence (C:=B) (D:=Q) k W)
+    (e : (H) ≌ U) [e.functor.Linear k] (en : IsExactModuleAction B N)
+    (nn : ∃ n : N, ¬ IsZero n) (ew : IsExactModuleAction B W) :
+    letI := RestrictAction.action r (H)
+    letI := LinearAction.along Z e.symm
+    ∃ hlin : LinearModuleCategory Z U k,
+      letI := hlin
+      TransitiveAction Z U ∧ (∃ h : U, ¬ IsZero h) ∧
+      Nonempty (MoritaDualEquivalence (C:=Z) (D:=Q) k U) := by
+  let d := reverseFiniteMultitensorOfExact k en
+  let : RigidCategory (D₀) := d.rigid
+  let : Abelian (D₀) := d.abelian
+  let : Linear k (D₀) := d.linear
+  let := RightExactModuleFunctor.abelian k B N W
+  obtain ⟨fin,lin,et⟩ := moritaImage k en ew
+  let G := moritaHomEquivalence k N en ew ew (faithful_of_nonzero (C := B) k nn)
+  let : G.functor.Monoidal := moritaHom_monoidal k N ew
+  let : G.functor.Linear k := moritaHom_linear k N ew ew
+  let : G.symm.functor.Monoidal := G.inverseMonoidal
+  let : G.symm.functor.Linear k := CategoryTheory.Equivalence.inverseLinear k G
+  let t := MoritaDualEquivalence.ofEndComparison G.symm a
+  let := RestrictAction.action r (H)
+  let := RestrictAction.linear r (M := H) k
+  let : e.functor.Additive := Functor.additive_of_preserves_binary_products _
+  let : e.symm.functor.Linear k := CategoryTheory.Equivalence.inverseLinear k e
+  let := LinearAction.along Z e.symm
+  let := LinearAction.linearAlong Z e.symm k
+  let T : ModuleEquivalence Z U (H) :=
+    { toFunctor := e.inverse, linear := LinearAction.alongLinear Z e.symm }
+  let : T.inverse.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.inverse.toModuleFunctor
+  let v := (t.restrictAlong r).transport T.inverse
+  have ev := RestrictAction.exact r et
+  have tv := transitive_of_reachable k ev ((t.restrictAlong r).reachable ev)
+  exact ⟨inferInstance,tv.transport T.inverse,v.exists_nonzero,⟨v⟩⟩
+
 /-- The dual of Rex_B(N,W) under precomposition by the first dual
 is the second dual. This keeps the chosen model of the latter. -/
 theorem precomposition_model (a : DualModel k B W Q) (e : (H) ≌ U) [e.functor.Linear k]
@@ -64,17 +102,8 @@ theorem precomposition_model (a : DualModel k B W Q) (e : (H) ≌ U) [e.functor.
   let := b.additive
   let := b.linear
   let d := reverseFiniteMultitensorOfExact k en
-  let : RigidCategory (D₀) := d.rigid
   let : Abelian (D₀) := d.abelian
   let : Linear k (D₀) := d.linear
-  let := RightExactModuleFunctor.abelian k B N W
-  obtain ⟨fin,lin,et⟩ := moritaImage k en ew
-  let G := moritaHomEquivalence k N en ew ew (faithful_of_nonzero (C := B) k nn)
-  let : G.functor.Monoidal := moritaHom_monoidal k N ew
-  let : G.functor.Linear k := moritaHom_linear k N ew ew
-  let : G.symm.functor.Monoidal := G.inverseMonoidal
-  let : G.symm.functor.Linear k := CategoryTheory.Equivalence.inverseLinear k G
-  let t := MoritaDualEquivalence.ofEndComparison G.symm (witness a)
   let : (F).IsEquivalence := (reversedEquivalence b.equiv).isEquivalence_functor
   let : (F).Additive := Functor.additive_of_preserves_binary_products _
   let : (F).Linear k := by
@@ -82,18 +111,9 @@ theorem precomposition_model (a : DualModel k B W Q) (e : (H) ≌ U) [e.functor.
     intro X Y f r
     exact Quiver.Hom.unmop_inj (b.equiv.functor.map_smul r f.unmop)
   let := RestrictAction.action (F) (H)
-  let := RestrictAction.linear (F) (M := H) k
-  let : e.functor.Additive := Functor.additive_of_preserves_binary_products _
-  let : e.symm.functor.Linear k := CategoryTheory.Equivalence.inverseLinear k e
   let := LinearAction.along Zᴹᵒᵖ e.symm
-  let := LinearAction.linearAlong Zᴹᵒᵖ e.symm k
-  let T : ModuleEquivalence Zᴹᵒᵖ U (H) :=
-    { toFunctor := e.inverse, linear := LinearAction.alongLinear Zᴹᵒᵖ e.symm }
-  let : T.inverse.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.inverse.toModuleFunctor
-  let v := (t.restrictAlong (F)).transport T.inverse
-  have ev := RestrictAction.exact (F) et
-  have tv := transitive_of_reachable k ev ((t.restrictAlong (F)).reachable ev)
-  refine ⟨inferInstance,tv.transport T.inverse,v.exists_nonzero,?_⟩
+  obtain ⟨lin,tr,nz,⟨v⟩⟩ := precomposition_transport (F) (witness a) e en nn ew
+  refine ⟨lin,tr,nz,?_⟩
   let i := (mopMopEquivalence Q).symm
   let : i.functor.Monoidal := (mopMopEquivalence Q).inverseMonoidal
   let : i.functor.Linear k := { map_smul _ _ := rfl }

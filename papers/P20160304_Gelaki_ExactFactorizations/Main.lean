@@ -17,6 +17,7 @@ public import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
 public import CatLib.FusionCategory.Deligne.ReverseClasses
 public import CatLib.TensorCategory.Factorization.ExtensionEquivalence
 public import CatLib.FusionCategory.Deligne.GroupTheoreticalPartner
+public import CatLib.FusionCategory.Deligne.SubgroupExtension
 
 /-! # Exact factorizations and extensions of fusion categories
 
@@ -151,3 +152,15 @@ open CatLib.ClosedSimpleClasses
 #check CatLib.RelativeSequence.DualModel.common_witness
 #check CatLib.RelativeSequence.Extension.IsForward.partners
 #check CatLib.RelativeSequence.Extension.group_theoretical_partner
+
+-- Equation (4) and Corollary 4.2 at the subgroup algebras.
+#check CatLib.FiniteFactorization.Diagram.unreversed_exact
+#check CatLib.FiniteFactorization.Diagram.unreverse
+#check CatLib.RelativeSequence.DualModel.precomposition_transport
+#check CatLib.RelativeSequence.Extension.Prescribed
+#check CatLib.RelativeSequence.Extension.prescribed_partner
+#check CatLib.RelativeSequence.MixedExtensions
+#check CatLib.RelativeSequence.mixed_extensions
+#check CatLib.GroupTheoreticalCategory.multiplication_cochain
+#check CatLib.GroupTheoreticalCategory.subgroup_witness
+#check CatLib.GroupTheoreticalCategory.subgroup_extension

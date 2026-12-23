@@ -610,6 +610,7 @@ open CatLib
 #check CatLib.CoordinateCocycle.Trivialization.module_properties
 #check CatLib.CoordinateCocycle.Trivialization.dual
 #check CatLib.CoordinateCocycle.Trivialization.extension_formula
+#check CatLib.RelativeSequence.DualModel.precomposition_transport
 #check CatLib.RelativeSequence.DualModel.precomposition_model
 #check CatLib.RelativeSequence.DualModel.Factors
 #check CatLib.RelativeSequence.DualModel.precomposition_factors

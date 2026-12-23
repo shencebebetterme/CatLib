@@ -15,6 +15,7 @@ import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
 import CatLib.FusionCategory.Deligne.ReverseClasses
 import CatLib.TensorCategory.Factorization.ExtensionEquivalence
 import CatLib.FusionCategory.Deligne.GroupTheoreticalPartner
+import CatLib.FusionCategory.Deligne.SubgroupExtension
 
 /-! # Exact factorization with no ambient braiding -/
 
@@ -151,3 +152,15 @@ example {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionC
 #print axioms CatLib.RelativeSequence.DualModel.common_witness
 #print axioms CatLib.RelativeSequence.Extension.IsForward.partners
 #print axioms CatLib.RelativeSequence.Extension.group_theoretical_partner
+
+-- Equation (4) and Corollary 4.2 at the subgroup algebras.
+#print axioms CatLib.FiniteFactorization.Diagram.unreversed_exact
+#print axioms CatLib.FiniteFactorization.Diagram.unreverse
+#print axioms CatLib.RelativeSequence.DualModel.precomposition_transport
+#print axioms CatLib.RelativeSequence.Extension.Prescribed
+#print axioms CatLib.RelativeSequence.Extension.prescribed_partner
+#print axioms CatLib.RelativeSequence.MixedExtensions
+#print axioms CatLib.RelativeSequence.mixed_extensions
+#print axioms CatLib.GroupTheoreticalCategory.multiplication_cochain
+#print axioms CatLib.GroupTheoreticalCategory.subgroup_witness
+#print axioms CatLib.GroupTheoreticalCategory.subgroup_extension

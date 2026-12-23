@@ -610,6 +610,7 @@ open CatLib
 #print axioms CatLib.CoordinateCocycle.Trivialization.module_properties
 #print axioms CatLib.CoordinateCocycle.Trivialization.dual
 #print axioms CatLib.CoordinateCocycle.Trivialization.extension_formula
+#print axioms CatLib.RelativeSequence.DualModel.precomposition_transport
 #print axioms CatLib.RelativeSequence.DualModel.precomposition_model
 #print axioms CatLib.RelativeSequence.DualModel.Factors
 #print axioms CatLib.RelativeSequence.DualModel.precomposition_factors
