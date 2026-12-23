@@ -33,6 +33,7 @@ import CatLib.TensorCategory.Factorization.HopfEndpoints
 import CatLib.TensorCategory.Factorization.SchemeFiber
 import CatLib.HopfAlgebra.QuasiRep.Simultaneous
 import CatLib.TensorCategory.RelativeSequence.Ordinary.QuasiHopf
+import CatLib.TensorCategory.RelativeSequence.Ordinary.Double
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -528,3 +529,28 @@ open CatLib
 #print axioms CatLib.CoordinateCocycle.KernelFiber.trivial
 #print axioms CatLib.CoordinateCocycle.KernelFiber.sequence
 #print axioms CatLib.CoordinateCocycle.KernelFiber.factorization
+
+-- Example 5.8 for the double of every finite-dimensional cocommutative Hopf algebra.
+#print axioms CatLib.QuantumDouble.dualScalar
+#print axioms CatLib.QuantumDouble.cross_counit
+#print axioms CatLib.QuantumDouble.dualInclusion
+#print axioms CatLib.QuantumDouble.dualInclusion_right
+#print axioms CatLib.QuantumDouble.dualInclusion_injective
+#print axioms CatLib.QuantumDouble.dropDual
+#print axioms CatLib.QuantumDouble.dropFree
+#print axioms CatLib.QuantumDouble.drop_projection
+#print axioms CatLib.QuantumDouble.projection_onto
+#print axioms CatLib.QuantumDouble.retraction
+#print axioms CatLib.QuantumDouble.retraction_left
+#print axioms CatLib.QuantumDouble.retraction_surjective
+#print axioms CatLib.QuantumDouble.retraction_dual
+#print axioms CatLib.QuantumDouble.double_sequence
+#print axioms CatLib.QuantumDouble.double_factorization
+#print axioms CatLib.FiniteModuleRep.Standard.untwisted
+#print axioms CatLib.FiniteModuleRep.Standard.tensor_restrict
+#print axioms CatLib.FiniteModuleRep.Standard.sequence
+#print axioms CatLib.FiniteModuleRep.Standard.standard_iso
+#print axioms CatLib.FiniteModuleRep.Standard.DualSquare
+#print axioms CatLib.FiniteModuleRep.Standard.ordinary_square
+#print axioms CatLib.FiniteFactorization.relabel_tensor
+#print axioms CatLib.FiniteFactorization.Exact.relabel
