@@ -111,6 +111,13 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   translates attain that bound. [Borel.simple](../../CatLib/HopfAlgebra/Quantum/BorelLayer.lean)
   therefore needs no coradical hypothesis. Its inputs include the Borel projections
   with their product formulas and generating presentations of the dual algebras.
+- **Theorem 5.1, paired Borels.** [Straightening](../../CatLib/HopfAlgebra/Quantum/BorelPairing.lean)
+  uses the mixed generator relations to show that positive times negative spans
+  every finite quotient. If multiplication has only the [balancing relations](../../CatLib/HopfAlgebra/BalancedProjections.lean)
+  over the common torus, it induces both Borel projections. Given split Borel
+  embeddings and algebra identifications of each Borel with the convolution
+  dual of the other, the toral weights force the dual root generators into
+  the radical. `Borel.simple_of_pairing` then proves simplicity.
 
-Deriving the Borel data from the quantum group construction and Theorems 5.3 and
-5.7 remain open in this reader.
+Constructing the paired Borels and verifying the kernel condition for the
+small quantum group remain open here, as do Theorems 5.3 and 5.7.

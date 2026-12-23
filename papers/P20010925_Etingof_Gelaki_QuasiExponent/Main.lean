@@ -16,6 +16,7 @@ public import CatLib.HopfAlgebra.QuasiExponent.PeriodDeterminant
 public import CatLib.HopfAlgebra.QuasiExponent.QuantumGroup
 public import CatLib.HopfAlgebra.Quantum.FirstLayer
 public import CatLib.HopfAlgebra.Quantum.BorelLayer
+public import CatLib.HopfAlgebra.Quantum.BorelPairing
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -260,3 +261,23 @@ open CatLib
 #check QuantumGroup.Borel.Products
 #check QuantumGroup.Borel.coradical
 #check QuantumGroup.Borel.simple
+
+-- Theorem 5.1 from paired Borels.
+#check TriangularDecomposition.descend
+#check TriangularDecomposition.SplitTorus
+#check TriangularDecomposition.relations
+#check TriangularDecomposition.Balanced
+#check TriangularDecomposition.Balanced.lift
+#check TriangularDecomposition.Balanced.projections
+#check QuantumGroup.Borel.radical_of_retract
+#check QuantumGroup.Borel.eval_mul
+#check QuantumGroup.Borel.vanish_of_weight
+#check QuantumGroup.Borel.Side
+#check QuantumGroup.Borel.Side.torus_val
+#check QuantumGroup.Borel.Side.normalize_toral
+#check QuantumGroup.Borel.Side.normalize
+#check QuantumGroup.Borel.Side.dualPresentation
+#check QuantumGroup.Borel.Side.contains
+#check QuantumGroup.Borel.Side.half
+#check QuantumGroup.Borel.product_surjective
+#check QuantumGroup.Borel.simple_of_pairing
