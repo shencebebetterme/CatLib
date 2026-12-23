@@ -12,6 +12,7 @@ import CatLib.TensorCategory.Module.TraceForm.Reflection
 import CatLib.TensorCategory.Module.TraceForm.SimpleModule
 import CatLib.FusionCategory.Center.NondegenerateRepresentative
 import CatLib.FusionCategory.Center.FullCenterDimension
+import CatLib.FusionCategory.Center.FullCenterFactors
 
 /-! # Morita classes of algebras in modular tensor categories
 
@@ -156,3 +157,20 @@ open CatLib FusionCenter
 #print axioms CatLib.FullCenter.nondegenerate
 #print axioms CatLib.FullCenter.categorical_dimension
 #print axioms CatLib.FullCenter.normalized_special
+
+-- Proposition 2.7(i) by decomposition of the regular bimodule.
+#print axioms CatLib.AlgebraFactor.trace
+#print axioms CatLib.AlgebraFactor.transpose
+#print axioms CatLib.AlgebraFactor.transpose_proj
+#print axioms CatLib.AlgebraFactor.nondegenerate
+#print axioms CatLib.AlgebraFactor.center
+#print axioms CatLib.AlgebraFactor.center_total
+#print axioms CatLib.AlgebraFactor.center_orthogonal
+#print axioms CatLib.AlgebraFactor.assemble
+#print axioms CatLib.AlgebraFactor.multiplicity
+#print axioms CatLib.AlgebraFactor.dimension
+#print axioms CatLib.Bimodule.AlgebraQuotient.simple
+#print axioms CatLib.Bimodule.simple_factors
+#print axioms CatLib.FullCenter.vacuum_pos_iff
+#print axioms CatLib.FullCenter.factors
+#print axioms CatLib.FullCenter.zero_exception
