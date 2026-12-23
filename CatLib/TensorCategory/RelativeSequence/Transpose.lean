@@ -62,7 +62,8 @@ def transpose (nz : ∃ m : M, ¬ IsZero m) :
   ext m
   exact (actionRight A m).map_smul w g
 
-private theorem action_ext {P N : Type*} [Category* P] [Category* N]
+/-- Agreement of the two separate actions and their constraints determines the full action. -/
+theorem action_ext {P N : Type*} [Category* P] [Category* N]
     [MonoidalCategory P] (u t : MonoidalLeftAction P N)
     (h : u.actionObj = t.actionObj)
     (l : HEq (@u.actionHomLeft) (@t.actionHomLeft))

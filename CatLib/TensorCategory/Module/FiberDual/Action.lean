@@ -28,9 +28,8 @@ namespace Dual
 set_option quotPrecheck false
 local notation "U" => P.F ⋙ (ModuleCat.isFG k).ι
 variable [HasCoend (bifunctor (P.F ⋙ (ModuleCat.isFG k).ι))]
-local notation "H" => Coend (U)
-variable [IsMulCommutative (Coend (P.F ⋙ (ModuleCat.isFG k).ι))]
-    (V : FiniteModuleRep k (Coend (P.F ⋙ (ModuleCat.isFG k).ι)))
+local notation "H" => (Coend (U))ᵐᵒᵖ
+variable (V : FiniteModuleRep k (Coend (P.F ⋙ (ModuleCat.isFG k).ι))ᵐᵒᵖ)
 
 local instance finite (X : C) : FiniteDimensional k ((U).obj X) := (P.F.obj X).property
 
@@ -44,7 +43,6 @@ def slide (X : C) (m : P.Vec) :
     (act P V).obj (X ⊙ₗ m) ⟶ X ⊙ₗ (act P V).obj m :=
   FGModuleCat.ofHom (move (U) V X (raw P m))
 
-omit [IsMulCommutative (Coend (P.F ⋙ (ModuleCat.isFG k).ι))] in
 theorem slide_ext {X : C} {m n : P.Vec}
     {f g : (act P V).obj (X ⊙ₗ m) ⟶ n}
     (h : ∀ (v : V.V) (x : (U).obj X) (z : raw P m),

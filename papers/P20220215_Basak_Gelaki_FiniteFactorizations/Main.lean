@@ -28,6 +28,8 @@ public import CatLib.TensorCategory.RelativeSequence.Ordinary.CoherentSheaves
 public import CatLib.TensorCategory.RelativeSequence.Ordinary.Equivariantization
 public import CatLib.TensorCategory.Factorization.FiberPartner
 public import CatLib.TensorCategory.Factorization.ExtensionPartner
+public import CatLib.TensorCategory.Module.FiberDual.Hopf
+public import CatLib.TensorCategory.Factorization.HopfEndpoints
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -397,3 +399,34 @@ open CatLib
 #check CatLib.RelativeSequence.Extension.IsForward.partners
 #check CatLib.RelativeSequence.Extension.factor_partner
 #check CatLib.RelativeSequence.Extension.marked_partner
+
+-- Corollary 5.6. The standard fiber dual and the action on the same finite vector spaces.
+#check CatLib.FiniteFiberFunctor.Dual.rightModel
+#check CatLib.FiniteFiberFunctor.Dual.modelAlong
+#check CatLib.FiniteFiberFunctor.Dual.commOp
+#check CatLib.FiniteModuleRep.DualCoend.pairing
+#check CatLib.FiniteModuleRep.DualCoend.finite
+#check CatLib.FiniteModuleRep.DualCoend.linear
+#check CatLib.FiniteModuleRep.DualCoend.linear_coeff
+#check CatLib.FiniteModuleRep.DualCoend.linear_product
+#check CatLib.FiniteModuleRep.DualCoend.linear_mul
+#check CatLib.FiniteModuleRep.DualCoend.at_element
+#check CatLib.FiniteModuleRep.DualCoend.pairing_map
+#check CatLib.FiniteModuleRep.DualCoend.equivalence
+#check CatLib.FiniteModuleRep.DualCoend.coopposite
+#check CatLib.FiniteModuleRep.Standard.fiber
+#check CatLib.FiniteModuleRep.Standard.coordinates
+#check CatLib.FiniteModuleRep.Standard.reversed
+#check CatLib.FiniteModuleRep.Standard.model
+#check CatLib.RelativeSequence.DualModel.action_ext
+#check CatLib.FiniteModuleRep.Standard.evaluation
+
+-- Corollary 5.6. Bidual and both constructions over standard vector spaces.
+#check CatLib.QuantumDouble.reverseEvaluation
+#check CatLib.QuantumDouble.reverseEvaluation_apply
+#check CatLib.QuantumDouble.reverseEvaluation_mul
+#check CatLib.QuantumDouble.reverseEvaluation_comul
+#check CatLib.QuantumDouble.reversedBidual
+#check CatLib.FiniteFactorization.Diagram.exists_reverse_at
+#check CatLib.FiniteModuleRep.Standard.forward
+#check CatLib.FiniteModuleRep.Standard.reverse

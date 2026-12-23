@@ -27,9 +27,8 @@ set_option quotPrecheck false
 local notation "U" => P.F ⋙ (ModuleCat.isFG k).ι
 variable [HasCoend (bifunctor (P.F ⋙ (ModuleCat.isFG k).ι))]
 attribute [local instance] finite
-local notation "H" => Coend (U)
-variable [IsMulCommutative (Coend (P.F ⋙ (ModuleCat.isFG k).ι))]
-    (V : FiniteModuleRep k (Coend (P.F ⋙ (ModuleCat.isFG k).ι)))
+local notation "H" => (Coend (U))ᵐᵒᵖ
+variable (V : FiniteModuleRep k (Coend (P.F ⋙ (ModuleCat.isFG k).ι))ᵐᵒᵖ)
 local notation "D" => DualModuleCategory C P.Vec k
 open Functor.LaxLeftLinear Functor.LeftLinear
 attribute [local instance] linear
@@ -40,14 +39,13 @@ def liftIso {X Y : D} (e : X.unmop.obj.toFunctor ≅ Y.unmop.obj.toFunctor)
   (ObjectProperty.isoMk _ (ModuleFunctor.isoMk (F := X.unmop.obj)
     (G := Y.unmop.obj) e h (IsModuleNatTrans.inv e h))).mop
 
-omit [IsMulCommutative (Coend (P.F ⋙ (ModuleCat.isFG k).ι))] in
 theorem move_one (X : C) (m : P.Vec) (r : k) (x : (U).obj X) (z : raw P m) :
     move (U) (FiniteModuleRep.unit k (H)) X (raw P m) (r ⊗ₜ[k] (x ⊗ₜ[k] z)) =
       x ⊗ₜ[k] (r ⊗ₜ[k] z) := by
   let b := Module.finBasis k ((U).obj X)
   rw [move_basis (U) _ _ _ b]
   have e := congrArg (fun y : (U).obj X => y ⊗ₜ[k] (r ⊗ₜ[k] z)) (b.sum_repr x)
-  simp only [FiniteModuleRep.unit_ρ_apply,counit_coeff]
+  simp only [FiniteModuleRep.unit_ρ_apply,MulOpposite.counit_op,counit_coeff]
   rw [← e,TensorProduct.sum_tmul]
   apply Finset.sum_congr rfl
   intro i _
@@ -67,7 +65,7 @@ def unitIso : (functor P).obj (𝟙_ _) ≅ 𝟙_ (D) := by
   rw [move_one,LinearMap.lTensor_tmul,TensorProduct.lid_tmul]
   exact (TensorProduct.tmul_smul _ _ _).symm
 
-variable (W : FiniteModuleRep k (Coend (P.F ⋙ (ModuleCat.isFG k).ι)))
+variable (W : FiniteModuleRep k (Coend (P.F ⋙ (ModuleCat.isFG k).ι))ᵐᵒᵖ)
 
 def tensorIso : (functor P).obj (V ⊗ W) ≅ (functor P).obj V ⊗ (functor P).obj W := by
   let e := (Functor.Monoidal.μIso (curriedActionMop (FGModuleCat k) (FGModuleCat k))

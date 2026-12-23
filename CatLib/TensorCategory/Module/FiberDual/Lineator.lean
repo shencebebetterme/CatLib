@@ -22,7 +22,7 @@ variable {k : Type u} [Field k] {C : Type*} [Category* C] [MonoidalCategory C]
     [F.Monoidal]
 
 local notation "Q" => Coend F
-variable (V : FiniteModuleRep k (Coend F))
+variable (V : FiniteModuleRep k (Coend F)ᵐᵒᵖ)
 
 variable (X : C) (M : Type u) [AddCommGroup M] [Module k M]
 
@@ -33,7 +33,7 @@ def move : V.V ⊗[k] (F.obj X ⊗[k] M) →ₗ[k] F.obj X ⊗[k] (V.V ⊗[k] M)
 theorem move_basis {ι : Type*} [Fintype ι] (b : Basis ι k (F.obj X))
     (v : V.V) (x : F.obj X) (m : M) :
     move F V X M (v ⊗ₜ[k] (x ⊗ₜ[k] m)) =
-      ∑ i, b i ⊗ₜ[k] (V.ρ (coeff F X (b.coord i) x) v ⊗ₜ[k] m) := by
+      ∑ i, b i ⊗ₜ[k] (V.ρ (MulOpposite.op (coeff F X (b.coord i) x)) v ⊗ₜ[k] m) := by
   change TensorProduct.assoc k _ _ _ (cross F V X (v ⊗ₜ[k] x) ⊗ₜ[k] m) = _
   rw [cross_basis F V X b,TensorProduct.sum_tmul,map_sum]
   rfl
@@ -54,7 +54,7 @@ theorem move_unit (v : V.V) (m : M) :
   rfl
 
 /-- The lineator on a tensor product is the composite of the two lineators. -/
-theorem move_tensor [IsMulCommutative (Coend F)] (Y : C)
+theorem move_tensor (Y : C)
     (v : V.V) (x : F.obj X) (y : F.obj Y) (m : M) :
     move F V (X ⊗ Y) M (v ⊗ₜ[k] ((μ F X Y).hom (x ⊗ₜ[k] y) ⊗ₜ[k] m)) =
       (μ F X Y).hom.rTensor _ ((TensorProduct.assoc k _ _ _).symm
@@ -68,7 +68,7 @@ theorem move_tensor [IsMulCommutative (Coend F)] (Y : C)
     LinearMap.lTensor_tmul,move_basis F V Y M c,TensorProduct.tmul_sum,
     TensorProduct.assoc_symm_tmul,LinearMap.rTensor_tmul]
 
-theorem move_product (W : FiniteModuleRep k (Coend F))
+theorem move_product (W : FiniteModuleRep k (Coend F)ᵐᵒᵖ)
     (v : V.V) (w : W.V) (x : F.obj X) (m : M) :
     (TensorProduct.assoc k _ _ _).toLinearMap.lTensor (F.obj X)
         (move F (V ⊗ W) X M ((v ⊗ₜ[k] w) ⊗ₜ[k] (x ⊗ₜ[k] m))) =

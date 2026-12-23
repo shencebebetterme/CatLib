@@ -29,9 +29,8 @@ set_option quotPrecheck false
 local notation "U" => P.F ⋙ (ModuleCat.isFG k).ι
 variable [HasCoend (bifunctor (P.F ⋙ (ModuleCat.isFG k).ι))]
 attribute [local instance] finite
-local notation "H" => Coend (U)
-variable [IsMulCommutative (Coend (P.F ⋙ (ModuleCat.isFG k).ι))]
-    (V : FiniteModuleRep k (Coend (P.F ⋙ (ModuleCat.isFG k).ι)))
+local notation "H" => (Coend (U))ᵐᵒᵖ
+variable (V : FiniteModuleRep k (Coend (P.F ⋙ (ModuleCat.isFG k).ι))ᵐᵒᵖ)
 local notation "D" => DualModuleCategory C P.Vec k
 open Functor.LaxLeftLinear Functor.LeftLinear
 attribute [local instance] linear
@@ -40,7 +39,7 @@ def obj : D :=
   mop (⟨⟨act P V⟩,MultiringCategory.tensorLeft_rex k (space P V)⟩ :
     RightExactModuleFunctor C P.Vec P.Vec k)
 
-omit [HasCoend (bifunctor (P.F ⋙ (ModuleCat.isFG k).ι))] [IsMulCommutative (Coend (P.F ⋙ (ModuleCat.isFG k).ι))] in
+omit [HasCoend (bifunctor (P.F ⋙ (ModuleCat.isFG k).ι))] in
 theorem module_iff {R S : P.Vec ⥤ P.Vec} [R.LeftLinear C] [S.LeftLinear C] (t : R ⟶ S) :
     IsModuleNatTrans C t ↔
       ∀ (X : C) (m : P.Vec), t.app (X ⊙ₗ m) ≫ δₗ S X m = δₗ R X m ≫ X ⊴ₗ t.app m := by
@@ -52,7 +51,7 @@ theorem module_iff {R S : P.Vec ⥤ P.Vec} [R.LeftLinear C] [S.LeftLinear C] (t 
   apply (cancel_epi (δₗ R X m)).mp
   rw [δₗ_comp_μₗ_assoc,← Category.assoc,← h,Category.assoc,δₗ_comp_μₗ,Category.comp_id]
 
-variable {V} {W : FiniteModuleRep k (Coend (P.F ⋙ (ModuleCat.isFG k).ι))}
+variable {V} {W : FiniteModuleRep k (Coend (P.F ⋙ (ModuleCat.isFG k).ι))ᵐᵒᵖ}
 
 def tensorMap (f : V.V ⟶ W.V) : act P V ⟶ act P W :=
   (curriedTensor (FGModuleCat k)).map (FGModuleCat.ofHom f.hom : space P V ⟶ space P W)

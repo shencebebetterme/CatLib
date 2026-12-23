@@ -28,6 +28,8 @@ import CatLib.TensorCategory.RelativeSequence.Ordinary.CoherentSheaves
 import CatLib.TensorCategory.RelativeSequence.Ordinary.Equivariantization
 import CatLib.TensorCategory.Factorization.FiberPartner
 import CatLib.TensorCategory.Factorization.ExtensionPartner
+import CatLib.TensorCategory.Module.FiberDual.Hopf
+import CatLib.TensorCategory.Factorization.HopfEndpoints
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -397,3 +399,34 @@ open CatLib
 #print axioms CatLib.RelativeSequence.Extension.IsForward.partners
 #print axioms CatLib.RelativeSequence.Extension.factor_partner
 #print axioms CatLib.RelativeSequence.Extension.marked_partner
+
+-- Corollary 5.6. The standard fiber dual and the action on the same finite vector spaces.
+#print axioms CatLib.FiniteFiberFunctor.Dual.rightModel
+#print axioms CatLib.FiniteFiberFunctor.Dual.modelAlong
+#print axioms CatLib.FiniteFiberFunctor.Dual.commOp
+#print axioms CatLib.FiniteModuleRep.DualCoend.pairing
+#print axioms CatLib.FiniteModuleRep.DualCoend.finite
+#print axioms CatLib.FiniteModuleRep.DualCoend.linear
+#print axioms CatLib.FiniteModuleRep.DualCoend.linear_coeff
+#print axioms CatLib.FiniteModuleRep.DualCoend.linear_product
+#print axioms CatLib.FiniteModuleRep.DualCoend.linear_mul
+#print axioms CatLib.FiniteModuleRep.DualCoend.at_element
+#print axioms CatLib.FiniteModuleRep.DualCoend.pairing_map
+#print axioms CatLib.FiniteModuleRep.DualCoend.equivalence
+#print axioms CatLib.FiniteModuleRep.DualCoend.coopposite
+#print axioms CatLib.FiniteModuleRep.Standard.fiber
+#print axioms CatLib.FiniteModuleRep.Standard.coordinates
+#print axioms CatLib.FiniteModuleRep.Standard.reversed
+#print axioms CatLib.FiniteModuleRep.Standard.model
+#print axioms CatLib.RelativeSequence.DualModel.action_ext
+#print axioms CatLib.FiniteModuleRep.Standard.evaluation
+
+-- Corollary 5.6. Bidual and both constructions over standard vector spaces.
+#print axioms CatLib.QuantumDouble.reverseEvaluation
+#print axioms CatLib.QuantumDouble.reverseEvaluation_apply
+#print axioms CatLib.QuantumDouble.reverseEvaluation_mul
+#print axioms CatLib.QuantumDouble.reverseEvaluation_comul
+#print axioms CatLib.QuantumDouble.reversedBidual
+#print axioms CatLib.FiniteFactorization.Diagram.exists_reverse_at
+#print axioms CatLib.FiniteModuleRep.Standard.forward
+#print axioms CatLib.FiniteModuleRep.Standard.reverse

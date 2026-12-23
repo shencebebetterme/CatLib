@@ -28,34 +28,33 @@ set_option quotPrecheck false
 local notation "U" => P.F ⋙ (ModuleCat.isFG k).ι
 variable [HasCoend (bifunctor (P.F ⋙ (ModuleCat.isFG k).ι))]
 attribute [local instance] finite
-local notation "H" => Coend (U)
-variable [IsMulCommutative (Coend (P.F ⋙ (ModuleCat.isFG k).ι))]
-    (V : FiniteModuleRep k (Coend (P.F ⋙ (ModuleCat.isFG k).ι)))
+local notation "H" => (Coend (U))ᵐᵒᵖ
+variable (V : FiniteModuleRep k (Coend (P.F ⋙ (ModuleCat.isFG k).ι))ᵐᵒᵖ)
 local notation "D" => DualModuleCategory C P.Vec k
 open Functor.LaxLeftLinear Functor.LeftLinear
 attribute [local instance] linear
 attribute [local instance] endofunctorMonoidalCategory
 
-omit [IsMulCommutative (Coend (P.F ⋙ (ModuleCat.isFG k).ι))] in
 theorem recover (X : C) (φ : Module.Dual k ((U).obj X)) (x : (U).obj X) (v : V.V) :
     ∑ i, φ (Module.finBasis k ((U).obj X) i) •
-      V.ρ (coeff (U) X ((Module.finBasis k ((U).obj X)).coord i) x) v =
-        V.ρ (coeff (U) X φ x) v := by
-  have e := congrArg ((V.eval v).comp ((bilinear (U) X).flip x))
+      V.ρ (MulOpposite.op (coeff (U) X ((Module.finBasis k ((U).obj X)).coord i) x)) v =
+        V.ρ (MulOpposite.op (coeff (U) X φ x)) v := by
+  have e := congrArg (((V.eval v).comp (MulOpposite.opLinearEquiv k).toLinearMap).comp ((bilinear (U) X).flip x))
     ((Module.finBasis k ((U).obj X)).sum_dual_apply_smul_coord φ)
   rw [map_sum] at e
   simp only [map_smul] at e
   exact e
 
-variable {V} {W : FiniteModuleRep k (Coend (P.F ⋙ (ModuleCat.isFG k).ι))}
+variable {V} {W : FiniteModuleRep k (Coend (P.F ⋙ (ModuleCat.isFG k).ι))ᵐᵒᵖ}
 
 /-- A linear map which commutes with the lineators intertwines every coefficient. -/
 theorem intertwines (f : V.V ⟶ W.V)
-    (h : IsModuleNatTrans C (tensorMap P (V := V) (W := W) f)) (a : Coend (U)) (v : V.V) :
+    (h : IsModuleNatTrans C (tensorMap P (V := V) (W := W) f)) (a : (Coend (U))ᵐᵒᵖ) (v : V.V) :
     f.hom (V.ρ a v) = W.ρ a (f.hom v) := by
+  obtain ⟨a,rfl⟩ := MulOpposite.op_surjective a
   induction a using coeff_induction (U) with
   | zero => simp
-  | add _ _ e d => simp only [map_add,LinearMap.add_apply,e,d]
+  | add _ _ e d => simp only [MulOpposite.op_add,map_add,LinearMap.add_apply,e,d]
   | pure X φ x =>
     let l := Vec.line P
     let t := (module_iff P _).mp h X l
