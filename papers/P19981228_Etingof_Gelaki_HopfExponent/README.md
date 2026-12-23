@@ -17,6 +17,7 @@ even when the exponent is infinite.
 | Proposition 2.2(4–6) and Corollary 2.6 | Duality, the tensor lcm, commutativity and cocommutativity at exponent two, and invariance under either opposite | [Properties](../../CatLib/HopfAlgebra/Exponent/Properties.lean) |
 | Example 2.4 | Nontrivial skew primitives force infinite exponent in characteristic zero | [Skew primitives](../../CatLib/HopfAlgebra/Exponent/SkewPrimitive.lean) |
 | Theorem 2.5 | Equivalence with the R-product, Drinfeld order, monodromy order and every nonzero solution of the coproduct equation | [Drinfeld](../../CatLib/HopfAlgebra/Exponent/Drinfeld.lean), [Canonical](../../CatLib/HopfAlgebra/Exponent/Canonical.lean), [Monodromy](../../CatLib/HopfAlgebra/Exponent/Monodromy.lean) |
+| Proposition 3.2 | A quasitriangular Hopf isomorphism D(Hᴶ) ≃ D(H)ᴶ | [Twist comparison](../../CatLib/HopfAlgebra/QuantumDouble/Twist.lean) |
 | Theorem 3.3 | Twists preserve the exponent. More generally a tensor equivalence of finite representation categories preserves it. | [Center](../../CatLib/HopfAlgebra/Exponent/Center.lean), [Twist](../../CatLib/HopfAlgebra/Exponent/Twist.lean) |
 | Corollary 3.4 | The double has the same ordinary exponent over every field | [Double](../../CatLib/HopfAlgebra/QuasiExponent/Double.lean), [scalar extension](../../CatLib/HopfAlgebra/QuantumDouble/ScalarMonodromy.lean) |
 | Theorem 4.2 | For semisimple triangular Hopf algebras in characteristic zero the exponent divides the dimension d. | [Triangular](../../CatLib/HopfAlgebra/Exponent/Triangular.lean) |
@@ -44,5 +45,11 @@ multiple of char(k)·ord(g). This includes infinite exponent over any
 characteristic-zero field. For a pointed Hopf algebra the Taft–Wilson
 theorem supplies such an element whenever grouplikes fail to span H.
 
-The explicit double isomorphism in Proposition 3.2 is separate. The open questions
-in §5 are outside its scope.
+For Proposition 3.2, [push the twist](../../CatLib/HopfAlgebra/Quantum/MapTwist.lean)
+along H → D(H). The equivalence of centers identifies the endomorphism
+algebras of the two fiber functors. Naturality at the tensorator gives
+the conjugated coproduct J⁻¹ΔJ. The braided functor law on the inverse
+crossing gives the R-matrix (J₂₁)⁻¹RJ. Both identities hold over every field.
+
+Corollary 4.4 on antipodes in Yetter–Drinfeld categories and the questions
+in §5 are separate from these arguments.

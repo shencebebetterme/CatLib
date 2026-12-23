@@ -10,6 +10,7 @@ public import CatLib.HopfAlgebra.Exponent.Dimension
 public import CatLib.HopfAlgebra.Exponent.FiniteOrder
 public import CatLib.HopfAlgebra.Exponent.Triangular
 public import CatLib.HopfAlgebra.Exponent.SkewPrimitive
+public import CatLib.HopfAlgebra.QuantumDouble.Twist
 
 /-! # On the exponent of finite-dimensional Hopf algebras
 
@@ -126,3 +127,18 @@ open CatLib
 #check HopfExponent.pointed_infinite
 #check HopfExponent.outside_cyclic
 #check QuasiExponent.exponent_double
+
+-- Proposition 3.2, including the twisted quasitriangular structure.
+#check IsBialgebraTwist.map
+#check QuantumDouble.Twist.pair_ext
+#check QuantumDouble.Twist.pair_comul
+#check QuantumDouble.Twist.pair_lift
+#check QuantumDouble.Twist.push_action
+#check QuantumDouble.Twist.comul
+#check QuantumDouble.Twist.counit
+#check QuantumDouble.Twist.hopfEquiv
+#check QuantumDouble.Twist.crossing
+#check QuantumDouble.Twist.swap_action
+#check QuantumDouble.Twist.cross_action
+#check QuantumDouble.Twist.map_R
+#check QuantumDouble.Twist.quasitriangular_equiv
