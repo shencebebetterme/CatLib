@@ -26,6 +26,7 @@ public import CatLib.TensorCategory.RelativeSequence.ExtensionProperties
 public import CatLib.TensorCategory.Module.FiberDual.Equivalence
 public import CatLib.TensorCategory.RelativeSequence.Ordinary.CoherentSheaves
 public import CatLib.TensorCategory.RelativeSequence.Ordinary.Equivariantization
+public import CatLib.TensorCategory.Factorization.FiberPartner
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -380,3 +381,11 @@ open CatLib
 -- Corollary 5.2 for the group scheme of the given action.
 #check SchemeAction.Recognition.Tests.coordinates
 #check SchemeAction.factorization
+
+-- Corollary 5.10 and its form for arbitrary factors with fiber functors.
+#check FiniteFactorization.line_equivalence
+#check FiniteFactorization.line_orbit
+#check FiniteFactorization.regular_restriction
+#check FiniteFactorization.pullFiber
+#check FiniteFactorization.Exact.fiber_partner
+#check FiniteFactorization.hopf_partner

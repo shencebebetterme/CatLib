@@ -63,4 +63,6 @@ Theorem 5.1 defines two maps of sets. For a round trip, keep the same module M, 
 
 **Corollary 5.5.** In the regular case, `Extension.factors` constructs the complementary embedding in the original middle category by evaluating the canonical translations at the unit. Then `Extension.chevalley` applies Corollary 3.13(5) in both directions.
 
+**Corollary 5.10.** [Exact.fiber_partner and hopf_partner](../../CatLib/TensorCategory/Factorization/FiberPartner.lean) give a Morita partner with a fiber functor whenever both factors have fiber functors. In particular they apply to representation categories of arbitrary finite-dimensional Hopf algebras. Induce the second fiber module to the middle category. The [orbit of the line](../../CatLib/TensorCategory/Factorization/LineOrbit.lean) under the first factor matches simples and projective covers, so this restriction of the induced module is regular. [Restriction of endofunctors](../../CatLib/TensorCategory/Factorization/FiberRestriction.lean) gives an exact tensor functor from the tensor reverse of the dual to the first factor. Composition with the first fiber functor completes the construction.
+
 Further scope includes quasi-Hopf and group scheme applications. Questions 3.4 and 3.12 are left open.
