@@ -9,6 +9,8 @@ import CatLib.TensorCategory.ExactSequence
 import CatLib.Models.Fibonacci.DimensionFive
 import CatLib.TensorCategory.ExactSequence.Centrality.SplitCriterion
 import CatLib.TensorCategory.ExactSequence.Centrality.EquivariantCriterion
+import CatLib.TensorCategory.ExactSequence.Centrality.GrouplikeCounterexample
+import CatLib.TensorCategory.ExactSequence.Centrality.AutomorphismOrder
 
 /-! # Exact sequences of tensor categories
 
@@ -181,3 +183,43 @@ open CatLib
 #print axioms TensorFunctor.readColumns
 #print axioms TensorFunctor.equivariantization_criterion
 #print axioms TensorFunctor.equivariantization_criterion_right
+
+-- Lemma 5.12 and Proposition 5.15. Characters of the coend and the duality correction.
+#print axioms TensorExactSequence.rightCoordinates
+#print axioms TensorExactSequence.right_entry
+#print axioms TensorExactSequence.right_surjective
+#print axioms TensorExactSequence.right_one
+#print axioms TensorExactSequence.right_mul
+#print axioms TensorExactSequence.endDual
+#print axioms TensorExactSequence.endDual_apply
+#print axioms TensorExactSequence.endDual_one
+#print axioms TensorExactSequence.endDual_mul
+#print axioms TensorExactSequence.endCharacters
+#print axioms TensorExactSequence.character_entry
+#print axioms TensorExactSequence.character_comp
+#print axioms TensorExactSequence.endGroup
+#print axioms TensorExactSequence.automorphismGroup
+#print axioms TensorExactSequence.centralCharacters
+#print axioms TensorExactSequence.centralCharacters_injective
+#print axioms TensorExactSequence.forgetCentralEnd_surjective
+#print axioms TensorExactSequence.centralGroup
+#print axioms FiniteFunctions.characterGroup
+#print axioms TensorFunctor.central_morphism_iff
+#print axioms TensorFunctor.forgetCentralEnd
+#print axioms TensorFunctor.forgetCentralEnd_injective
+#print axioms TensorFunctor.kernelCharacterGroup
+#print axioms TensorFunctor.kernelEndGroup
+#print axioms TensorFunctor.Equivariantization.aut_card
+#print axioms TensorFunctor.Realized.acting_group
+#print axioms TensorFunctor.forget_equivariantization
+#print axioms TensorFunctor.TwoElementAction.only_one
+#print axioms TensorFunctor.TwoElementAction.gap
+#print axioms TensorFunctor.TwoElementAction.Discrepancy
+#print axioms TensorFunctor.TwoElementAction.discrepancy
+#print axioms TensorFunctor.TwoElementAction.counterexample
+
+-- The divisibility assertion in Lemma 5.12.
+#print axioms FiniteFunctions.dualPoints
+#print axioms FiniteFunctions.card_characters_dvd
+#print axioms TensorExactSequence.central_order
+#print axioms TensorExactSequence.central_order_end

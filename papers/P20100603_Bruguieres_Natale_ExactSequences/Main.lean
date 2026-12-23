@@ -9,6 +9,8 @@ public import CatLib.TensorCategory.ExactSequence
 public import CatLib.Models.Fibonacci.DimensionFive
 public import CatLib.TensorCategory.ExactSequence.Centrality.SplitCriterion
 public import CatLib.TensorCategory.ExactSequence.Centrality.EquivariantCriterion
+public import CatLib.TensorCategory.ExactSequence.Centrality.GrouplikeCounterexample
+public import CatLib.TensorCategory.ExactSequence.Centrality.AutomorphismOrder
 
 /-! # Exact sequences of tensor categories
 
@@ -181,3 +183,43 @@ open CatLib
 #check TensorFunctor.readColumns
 #check TensorFunctor.equivariantization_criterion
 #check TensorFunctor.equivariantization_criterion_right
+
+-- Lemma 5.12 and Proposition 5.15. Characters of the coend and the duality correction.
+#check TensorExactSequence.rightCoordinates
+#check TensorExactSequence.right_entry
+#check TensorExactSequence.right_surjective
+#check TensorExactSequence.right_one
+#check TensorExactSequence.right_mul
+#check TensorExactSequence.endDual
+#check TensorExactSequence.endDual_apply
+#check TensorExactSequence.endDual_one
+#check TensorExactSequence.endDual_mul
+#check TensorExactSequence.endCharacters
+#check TensorExactSequence.character_entry
+#check TensorExactSequence.character_comp
+#check TensorExactSequence.endGroup
+#check TensorExactSequence.automorphismGroup
+#check TensorExactSequence.centralCharacters
+#check TensorExactSequence.centralCharacters_injective
+#check TensorExactSequence.forgetCentralEnd_surjective
+#check TensorExactSequence.centralGroup
+#check FiniteFunctions.characterGroup
+#check TensorFunctor.central_morphism_iff
+#check TensorFunctor.forgetCentralEnd
+#check TensorFunctor.forgetCentralEnd_injective
+#check TensorFunctor.kernelCharacterGroup
+#check TensorFunctor.kernelEndGroup
+#check TensorFunctor.Equivariantization.aut_card
+#check TensorFunctor.Realized.acting_group
+#check TensorFunctor.forget_equivariantization
+#check TensorFunctor.TwoElementAction.only_one
+#check TensorFunctor.TwoElementAction.gap
+#check TensorFunctor.TwoElementAction.Discrepancy
+#check TensorFunctor.TwoElementAction.discrepancy
+#check TensorFunctor.TwoElementAction.counterexample
+
+-- The divisibility assertion in Lemma 5.12.
+#check FiniteFunctions.dualPoints
+#check FiniteFunctions.card_characters_dvd
+#check TensorExactSequence.central_order
+#check TensorExactSequence.central_order_end
