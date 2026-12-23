@@ -7,6 +7,8 @@ module
 
 import CatLib.FusionCategory.Center.MoritaLeftCenter
 import CatLib.TensorCategory.Center.FiniteFullCenter
+import CatLib.TensorCategory.Module.TraceForm.Isomorphism
+import CatLib.TensorCategory.Module.TraceForm.Reflection
 
 /-! # Morita classes of algebras in modular tensor categories
 
@@ -78,3 +80,40 @@ open CatLib FusionCenter
 #print axioms FullCenter.finite_morita_iff_underlying
 #print axioms FullCenter.ofFinite
 #print axioms FullCenter.finite_morita_iff_fullCenter
+
+-- Lemma 2.3. The regular trace and the canonical symmetric Frobenius structure.
+#print axioms CatLib.FrobeniusPairing.Symmetric
+#print axioms CatLib.FrobeniusPairing.matrix_symmetric
+#print axioms CatLib.FrobeniusPairing.regularTrace
+#print axioms CatLib.FrobeniusPairing.trace_unit
+#print axioms CatLib.FrobeniusPairing.trace_matrix
+#print axioms CatLib.FrobeniusPairing.trace_transpose
+#print axioms CatLib.FrobeniusPairing.trace_symmetric
+#print axioms CatLib.FrobeniusPairing.pairing_iso
+#print axioms CatLib.FrobeniusPairing.comul_action
+#print axioms CatLib.FrobeniusPairing.trace_window
+#print axioms CatLib.FrobeniusPairing.normalized_iff
+#print axioms CatLib.FrobeniusPairing.nondegenerate_of_normalized
+#print axioms CatLib.FrobeniusPairing.Nondegenerate
+#print axioms CatLib.FrobeniusPairing.traceIso
+#print axioms CatLib.FrobeniusPairing.canonical
+#print axioms CatLib.FrobeniusPairing.canonical_frobenius
+#print axioms CatLib.FrobeniusPairing.canonical_normalized
+#print axioms CatLib.FrobeniusPairing.canonical_comul
+#print axioms CatLib.FrobeniusPairing.canonical_counit
+#print axioms CatLib.FrobeniusPairing.separable
+#print axioms CatLib.FrobeniusPairing.nondegenerate_iff
+#print axioms CatLib.FrobeniusPairing.canonical_dimension
+#print axioms CatLib.FrobeniusPairing.special
+#print axioms CatLib.FrobeniusPairing.trace_natural
+#print axioms CatLib.FrobeniusPairing.transpose_natural
+#print axioms CatLib.FrobeniusPairing.nondegenerate_iff_iso
+#print axioms CatLib.FrobeniusPairing.canonical_iso
+
+-- Equation (1.1) and its reflection.
+#print axioms CatLib.FrobeniusPairing.rightTrace
+#print axioms CatLib.FrobeniusPairing.right_symmetric
+#print axioms CatLib.FrobeniusPairing.comul_right
+#print axioms CatLib.FrobeniusPairing.reflection
+#print axioms CatLib.FrobeniusPairing.right_eq
+#print axioms CatLib.FrobeniusPairing.reflected_iff

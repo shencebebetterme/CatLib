@@ -14,11 +14,19 @@ The proof needs no trace-pairing hypothesis. A simple algebra has an exact modul
 
 The proof identifies the full center with the adjoint algebra of the category of right modules using the [universal property of the induced algebra](../../CatLib/TensorCategory/Module/InducedUnitTransport.lean). Simplicity gives an exact indecomposable module. The [finite-length reconstruction argument](../P20180108_Shimizu_ModuleClassFunctions/README.md#application-to-reconstruction) recovers its equivalence class. As in the fusion case, the conclusion uses two actual bimodules and their relative tensor products.
 
+## Trace pairings and normalized Frobenius algebras
+
+[Equation (1.1)](https://arxiv.org/pdf/0708.1897v2#page=3) takes the transpose of multiplication followed by the trace of right multiplication. The [left loop](../../CatLib/TensorCategory/Module/TraceForm/RightAction.lean) and [right loop](../../CatLib/TensorCategory/Module/TraceForm/Regular.lean) both give symmetric pairings. Their [functionals agree](../../CatLib/TensorCategory/Module/TraceForm/Reflection.lean) if either pairing is invertible. This proves the reflection assertion without assuming sphericity.
+
+**Lemma 2.3.** In a pivotal category, an invertible trace pairing gives a [canonical symmetric Frobenius algebra](../../CatLib/TensorCategory/Module/TraceForm/Canonical.lean). The coproduct inserts the inverse pairing in multiplication. The counit is the transpose followed by the mate of the unit. The product after coproduct is the identity, so the algebra is separable. The counit on the unit is the pivotal dimension. When the tensor unit has scalar endomorphisms and this dimension is nonzero, both normalization factors are invertible.
+
+Conversely, for any symmetric Frobenius structure, [normalization](../../CatLib/TensorCategory/Module/TraceForm/Normalization.lean) holds exactly when the counit is the regular trace. This gives an invertible trace pairing. [Algebra isomorphisms](../../CatLib/TensorCategory/Module/TraceForm/Isomorphism.lean) preserve the trace, nondegeneracy and both canonical coalgebra maps.
+
 ## Comparison with the paper
 
 For a braided category we work in the Drinfeld center as the doubled category. The positive embedding represents the first copy. The canonical algebra $R$ is central induction of the unit. [InducedLeftCenter](../../CatLib/FusionCategory/Center/InducedLeftCenter.lean) constructs $(A ⊠ 1) ⊗ R$ with the inverse crossing of §2.3, then proves the universal full center is its positive left center. [MoritaLeftCenter](../../CatLib/FusionCategory/Center/MoritaLeftCenter.lean) gives the criterion for any two such left centers. The proof uses the universal property in §1. It does not compute the Frobenius idempotent (2.10) or the basis expansion of $R$ in (2.8).
 
-For Proposition 2.7(ii) the reader includes haploidity, étaleness and the Frobenius–Perron dimension formula. [HaploidRepresentative](../../CatLib/FusionCategory/Center/HaploidRepresentative.lean) gives a simple connected separable Morita representative as in Proposition 4.10(ii). The additional assertions about categorical dimensions, normalized Frobenius structures and the trace pairing are outside this proof.
+For Proposition 2.7(ii) the reader includes haploidity, étaleness and the Frobenius–Perron dimension formula. [HaploidRepresentative](../../CatLib/FusionCategory/Center/HaploidRepresentative.lean) gives a simple connected separable Morita representative as in Proposition 4.10(ii). The categorical dimension assertions and nondegeneracy of the specific algebras constructed in these propositions require additional arguments.
 
 ## Recovering the module category in the fusion case
 

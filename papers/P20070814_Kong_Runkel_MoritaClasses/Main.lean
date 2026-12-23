@@ -7,6 +7,8 @@ module
 
 public import CatLib.FusionCategory.Center.MoritaLeftCenter
 public import CatLib.TensorCategory.Center.FiniteFullCenter
+public import CatLib.TensorCategory.Module.TraceForm.Isomorphism
+public import CatLib.TensorCategory.Module.TraceForm.Reflection
 
 /-! # Morita classes of algebras in modular tensor categories
 
@@ -78,3 +80,40 @@ open CatLib FusionCenter
 #check FullCenter.finite_morita_iff_underlying
 #check FullCenter.ofFinite
 #check FullCenter.finite_morita_iff_fullCenter
+
+-- Lemma 2.3. The regular trace and the canonical symmetric Frobenius structure.
+#check CatLib.FrobeniusPairing.Symmetric
+#check CatLib.FrobeniusPairing.matrix_symmetric
+#check CatLib.FrobeniusPairing.regularTrace
+#check CatLib.FrobeniusPairing.trace_unit
+#check CatLib.FrobeniusPairing.trace_matrix
+#check CatLib.FrobeniusPairing.trace_transpose
+#check CatLib.FrobeniusPairing.trace_symmetric
+#check CatLib.FrobeniusPairing.pairing_iso
+#check CatLib.FrobeniusPairing.comul_action
+#check CatLib.FrobeniusPairing.trace_window
+#check CatLib.FrobeniusPairing.normalized_iff
+#check CatLib.FrobeniusPairing.nondegenerate_of_normalized
+#check CatLib.FrobeniusPairing.Nondegenerate
+#check CatLib.FrobeniusPairing.traceIso
+#check CatLib.FrobeniusPairing.canonical
+#check CatLib.FrobeniusPairing.canonical_frobenius
+#check CatLib.FrobeniusPairing.canonical_normalized
+#check CatLib.FrobeniusPairing.canonical_comul
+#check CatLib.FrobeniusPairing.canonical_counit
+#check CatLib.FrobeniusPairing.separable
+#check CatLib.FrobeniusPairing.nondegenerate_iff
+#check CatLib.FrobeniusPairing.canonical_dimension
+#check CatLib.FrobeniusPairing.special
+#check CatLib.FrobeniusPairing.trace_natural
+#check CatLib.FrobeniusPairing.transpose_natural
+#check CatLib.FrobeniusPairing.nondegenerate_iff_iso
+#check CatLib.FrobeniusPairing.canonical_iso
+
+-- Equation (1.1) and its reflection.
+#check CatLib.FrobeniusPairing.rightTrace
+#check CatLib.FrobeniusPairing.right_symmetric
+#check CatLib.FrobeniusPairing.comul_right
+#check CatLib.FrobeniusPairing.reflection
+#check CatLib.FrobeniusPairing.right_eq
+#check CatLib.FrobeniusPairing.reflected_iff
