@@ -54,9 +54,17 @@ For nonsymmetric braided Tambara–Yamagami categories over the same general fie
 
 The [parity criterion](../../CatLib/FusionCategory/Grading/TambaraYamagamiParity.lean) after Theorem 6.5 first characterizes integrality by the order of the invertible group being a square. If this order is 2ʳ, integrality is equivalent to r being even. This last statement takes the cardinality formula as a hypothesis.
 
+## Faithfulness and the last sentence of Proposition 3.5
+
+The preprint and [published Proposition 3.3](https://msp.org/agt/2013/13-3/agt-v13-n3-p07-p.pdf#page=9) require care about “faithful”. If the action map is injective, every element acting by a scalar is itself scalar. If faithfulness means generation by tensor powers as in §3, centrality can fail even for a simple module.
+
+[OrbitFailure.counterexample](../../CatLib/HopfAlgebra/Skew/OrbitFailure.lean) works over any algebraically closed field of characteristic zero. Let C₂ act on S₄ by conjugation by (01), and let p = (0123). The [smash product](../../CatLib/HopfAlgebra/Skew/Functions.lean) of the function algebra on S₄ with the group algebra of C₂ is semisimple of dimension 48. The orbit of p is free and generates S₄, so the [orbit module](../../CatLib/HopfAlgebra/Skew/Orbit.lean) is a [simple](../../CatLib/HopfAlgebra/Skew/FreeOrbit.lean) tensor generator.
+
+Take the [right coideal subalgebra](../../CatLib/HopfAlgebra/Skew/OrbitCoideal.lean) of functions constant on each right translate of the orbit. It acts by scalars. It contains the indicator q of permutations carrying 0 to 3, since the two orbit elements have the same inverse image of 3. But q takes different values on p⁻¹ and its conjugate by (01), so it does not commute with the group sector.
+
 ## Remaining coverage
 
-The reader covers the main results above. It omits secondary statements including some of the examples in §3. The injectivity hypothesis in the last part of Proposition 3.5 is algebra faithfulness. The separate tensor generator reading is not used here.
+The reader covers the main results above. It omits secondary statements including some of the examples in §3.
 
 ## Check
 

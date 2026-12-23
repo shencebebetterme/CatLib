@@ -12,6 +12,7 @@ import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Center
 import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Intersection
 import CatLib.FusionCategory.Grading.FirstOccurrence
 import CatLib.FusionCategory.Grading.RotationBound
+import CatLib.HopfAlgebra.Skew.OrbitFailure
 
 /-! # Client checks for simple generators and tensor order -/
 
@@ -137,3 +138,21 @@ example [BraidedCategory C] (nil : IsNilpotentFusion C) (i : SimpleClass C)
 #print axioms simpleTensorOrder_le_rotationExponent
 #print axioms rotationExponent_eq
 #print axioms simpleTensorOrder_le_exponent
+
+-- Proposition 3.5. Testing categorical faithfulness on a simple orbit module.
+#print axioms SkewHopf.hopfAlgebra
+#print axioms SkewHopf.Functions.involutive
+#print axioms SkewHopf.Functions.semisimple
+#print axioms SkewHopf.Functions.orbit_single
+#print axioms SkewHopf.Functions.trivial_leftKernel
+#print axioms SkewHopf.Functions.generates
+#print axioms SkewHopf.Functions.simple
+#print axioms SkewHopf.Functions.shift_coideal
+#print axioms SkewHopf.Functions.shift_le
+#print axioms SkewHopf.Functions.shift_not_central
+#print axioms SkewHopf.Functions.OrbitFailure.free
+#print axioms SkewHopf.Functions.OrbitFailure.generated
+#print axioms SkewHopf.Functions.OrbitFailure.q_mem
+#print axioms SkewHopf.Functions.OrbitFailure.noncentral
+#print axioms SkewHopf.Functions.OrbitFailure.dimension
+#print axioms SkewHopf.Functions.OrbitFailure.counterexample

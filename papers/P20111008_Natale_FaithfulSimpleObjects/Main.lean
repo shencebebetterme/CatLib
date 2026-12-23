@@ -20,6 +20,7 @@ public import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Center
 public import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Intersection
 public import CatLib.FusionCategory.Grading.FirstOccurrence
 public import CatLib.FusionCategory.Grading.RotationBound
+public import CatLib.HopfAlgebra.Skew.OrbitFailure
 
 /-! # Faithful simple objects, orders and gradings of fusion categories
 
@@ -246,3 +247,21 @@ open HasGeneralizedTambaraYamagamiRules
 #check simpleTensorOrder_le_rotationExponent
 #check rotationExponent_eq
 #check simpleTensorOrder_le_exponent
+
+-- Proposition 3.5. Testing categorical faithfulness on a simple orbit module.
+#check SkewHopf.hopfAlgebra
+#check SkewHopf.Functions.involutive
+#check SkewHopf.Functions.semisimple
+#check SkewHopf.Functions.orbit_single
+#check SkewHopf.Functions.trivial_leftKernel
+#check SkewHopf.Functions.generates
+#check SkewHopf.Functions.simple
+#check SkewHopf.Functions.shift_coideal
+#check SkewHopf.Functions.shift_le
+#check SkewHopf.Functions.shift_not_central
+#check SkewHopf.Functions.OrbitFailure.free
+#check SkewHopf.Functions.OrbitFailure.generated
+#check SkewHopf.Functions.OrbitFailure.q_mem
+#check SkewHopf.Functions.OrbitFailure.noncentral
+#check SkewHopf.Functions.OrbitFailure.dimension
+#check SkewHopf.Functions.OrbitFailure.counterexample
