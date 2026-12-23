@@ -26,6 +26,7 @@ import CatLib.FusionCategory.Dimension.Odd.Discriminant
 import CatLib.FusionCategory.NearIntegral.CentralRestrictions
 import CatLib.FusionCategory.NearIntegral.Spectrum.FourthTest
 import CatLib.FusionCategory.NearIntegral.Spectrum.FilteredCoefficient
+import CatLib.FusionCategory.NearIntegral.Spectrum.LiftTest
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -545,3 +546,19 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Spectrum.Column.filtered_coefficient
 #print axioms IsNearIntegralAt.Spectrum.Column.repeated_filtered
 #print axioms IsNearIntegralAt.Spectrum.Column.commutative_of_filtered
+
+-- Proposition 4.4. Local trace moments and detection of ordinary lifts.
+#print axioms IsNearIntegralAt.Spectrum.Column.isolated
+#print axioms IsNearIntegralAt.Spectrum.Column.projected
+#print axioms IsNearIntegralAt.Spectrum.Column.projected_reverse
+#print axioms IsNearIntegralAt.Spectrum.Column.local_moment
+#print axioms IsNearIntegralAt.Spectrum.Column.induced
+#print axioms IsNearIntegralAt.Spectrum.Column.moved_induced
+#print axioms IsNearIntegralAt.Spectrum.Column.total
+#print axioms IsNearIntegralAt.Spectrum.Column.regular
+#print axioms IsNearIntegralAt.Spectrum.Column.positive_mass
+#print axioms IsNearIntegralAt.Spectrum.Column.oriented
+#print axioms IsNearIntegralAt.Spectrum.Column.lift_saturates
+#print axioms IsNearIntegralAt.Spectrum.Column.missing_iff
+#print axioms IsNearIntegralAt.Spectrum.Column.has_lift_iff
+#print axioms IsNearIntegralAt.Spectrum.Column.lift_criterion

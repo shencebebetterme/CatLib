@@ -28,6 +28,7 @@ public import CatLib.FusionCategory.Dimension.Odd.Discriminant
 public import CatLib.FusionCategory.NearIntegral.CentralRestrictions
 public import CatLib.FusionCategory.NearIntegral.Spectrum.FourthTest
 public import CatLib.FusionCategory.NearIntegral.Spectrum.FilteredCoefficient
+public import CatLib.FusionCategory.NearIntegral.Spectrum.LiftTest
 
 /-! # Near-integral fusion
 
@@ -542,3 +543,19 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.filtered_coefficient
 #check IsNearIntegralAt.Spectrum.Column.repeated_filtered
 #check IsNearIntegralAt.Spectrum.Column.commutative_of_filtered
+
+-- Proposition 4.4. Local trace moments and detection of ordinary lifts.
+#check IsNearIntegralAt.Spectrum.Column.isolated
+#check IsNearIntegralAt.Spectrum.Column.projected
+#check IsNearIntegralAt.Spectrum.Column.projected_reverse
+#check IsNearIntegralAt.Spectrum.Column.local_moment
+#check IsNearIntegralAt.Spectrum.Column.induced
+#check IsNearIntegralAt.Spectrum.Column.moved_induced
+#check IsNearIntegralAt.Spectrum.Column.total
+#check IsNearIntegralAt.Spectrum.Column.regular
+#check IsNearIntegralAt.Spectrum.Column.positive_mass
+#check IsNearIntegralAt.Spectrum.Column.oriented
+#check IsNearIntegralAt.Spectrum.Column.lift_saturates
+#check IsNearIntegralAt.Spectrum.Column.missing_iff
+#check IsNearIntegralAt.Spectrum.Column.has_lift_iff
+#check IsNearIntegralAt.Spectrum.Column.lift_criterion

@@ -156,6 +156,21 @@ The first quotient is an integer by the integrality of both eigenvalues. To obta
 
 [Bounds](../../CatLib/FusionCategory/NearIntegral/Spectrum/Cubic.lean) give 1 ≤ f ≤ m². The Galois row is self-dual and meets the induced unit once. The restriction Gram identity at (z,z) has left side 1 + m². On the right the unit contributes 1 and z contributes f. When κ = N the bound is sharp and every other constituent of the induced unit has zero multiplicity in z ⊗ z.
 
+### A local test for central lifts
+
+For **κ = N**, [`lift_criterion`](../../CatLib/FusionCategory/NearIntegral/Spectrum/LiftTest.lean) detects whether an ordinary simple y admits a half-braiding. It does exactly when no simple in I(y) has trace strictly between 0 and N. Thus the ordinary support of the intermediate columns is precisely the set of ordinary simples without a lift.
+
+Write rᵢ for the multiplicity of y in F(i), and d for its FP dimension. More generally, when f = m², Lean proves the [local moment](../../CatLib/FusionCategory/NearIntegral/Spectrum/LocalMoment.lean) and its [two separate sums](../../CatLib/FusionCategory/NearIntegral/Spectrum/Oriented.lean).
+
+```
+∑ rᵢ aᵢ kᵢ = 2m²Nd
+∑ rᵢ bᵢ kᵢ = ∑ rᵢ cᵢ kᵢ = m³Nd
+```
+
+The restriction Gram identity leaves no contributions to z ⊗ z from the induced unit beyond 1 and z. Verlinde’s formula then shows that the row E²/D − D − fE vanishes on restriction, where D and E are the two dimension rows and the operations are entrywise. Ordinary induction gives the same sum Gd for D and E against the multiplicities rᵢ, with G the global dimension of C. On every contributing column E²/D = (k+2)E − D. Comparing coefficients of 1 and x yields the separate sums.
+
+An ordinary lift of y exhausts the entire sum weighted by c. Conversely, in the absence of such a lift, some positive term in that sum must have b and c both positive. Its trace is strictly intermediate. The proof applies in every rank, and f = m² is automatic for κ = N. It leaves open whether those intermediate columns can occur in a category with noncommutative fusion rules.
+
 ### A test using the tensor square
 
 Write H = dim End(z ⊗ z), M = m²N and P for the sum of squared dimensions of ordinary central lifts. The [four-point Verlinde formula](../../CatLib/Modular/ProductNorm.lean) computes the endomorphism dimension of a tensor product of two simples. Applying it to z twice and adding its conjugate gives the [fourth moment](../../CatLib/FusionCategory/NearIntegral/Spectrum/Fourth.lean).
