@@ -15,6 +15,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Centralizable
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.LiftTensor
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Strict
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.InverseCoefficients
+import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Right
 
 /-! # The double of a Hopf monad
 
@@ -371,3 +372,36 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #print axioms CatLib.HopfDouble.Pair.coefficient_ext
 #print axioms CatLib.HopfDouble.Pair.mapped_coefficient_ext
 #print axioms CatLib.HopfDouble.Pair.omega_id
+
+-- Theorem 8.4 and the coend coalgebra in §8.2.
+#print axioms CatLib.HopfDouble.Braided.centralizable_iff
+#print axioms CatLib.HopfDouble.Braided.left_part
+#print axioms CatLib.HopfDouble.Braided.left_map
+#print axioms CatLib.HopfDouble.Braided.right_part
+#print axioms CatLib.HopfDouble.Braided.right_map
+#print axioms CatLib.HopfDouble.Braided.aug
+#print axioms CatLib.HopfDouble.Braided.aug_u
+#print axioms CatLib.HopfDouble.Braided.aug_v
+#print axioms CatLib.HopfDouble.Braided.compatible
+#print axioms CatLib.HopfDouble.Braided.regular
+#print axioms CatLib.HopfDouble.Braided.algebra
+#print axioms CatLib.HopfDouble.Braided.standard
+#print axioms CatLib.HopfDouble.Braided.represented
+#print axioms CatLib.HopfDouble.Braided.left_formula
+#print axioms CatLib.HopfDouble.Braided.algebra_hopf
+#print axioms CatLib.HopfDouble.Braided.hopf
+#print axioms CatLib.HopfDouble.Braided.mirror_crossing
+#print axioms CatLib.HopfDouble.Braided.rightRepresentation
+#print axioms CatLib.HopfDouble.Braided.right_formula
+#print axioms CatLib.HopfDouble.Braided.right_standard
+#print axioms CatLib.HopfDouble.Braided.coendBialgebra
+#print axioms CatLib.HopfDouble.Braided.opposite_product
+#print axioms CatLib.HopfDouble.Braided.right_functor
+#print axioms CatLib.HopfDouble.Braided.right_unit
+#print axioms CatLib.HopfDouble.Braided.right_mul
+#print axioms CatLib.HopfDouble.Braided.right_delta
+#print axioms CatLib.HopfDouble.Braided.right_counit
+#print axioms CatLib.HopfDouble.Braided.same_coalgebra
+#print axioms CatLib.HopfDouble.Braided.coend_counit
+#print axioms CatLib.HopfDouble.Braided.coend_delta
+#print axioms CatLib.HopfDouble.Braided.coend_hopf

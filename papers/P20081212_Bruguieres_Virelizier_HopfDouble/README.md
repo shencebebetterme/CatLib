@@ -41,4 +41,10 @@ For opmonoidal Q, [the unique lifting cell](../../CatLib/CategoryTheory/MonadLif
 
 [Proposition 7.8](https://arxiv.org/pdf/0812.2443v2#page=36) determines both maps on the coend coefficients. In the [forward formula](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Pair/Coefficients.lean), the left antipode after T(∨aᵧ) has subscript (Q ⋊ T)(Y), as in the proof. The displayed subscript Y would require a different domain. The [inverse formula](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Pair/InverseCoefficients.lean) uses both evaluations via the two inverse tensor adjunctions. The [calculation on a free generator](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Pair/InverseFusion.lean) uses the coevaluation axiom of the antipode. The two extensionality lemmas prove uniqueness. Remark 7.9 recovers the exchange of §6 for the identity endofunctor.
 
-The remaining scope includes the Hopf algebra and fusion-category computations of §§8–9.
+## Braided categories
+
+[Theorem 8.4](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Braided/Representation.lean) reduces centralizability to existence of the single coend of (TY)ᘁ ⊗ Y. It gives both universal families and their maps for any endofunctor. For a bimonad the [section](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Braided/Section.lean) using the inverse braiding gives a [compatible augmentation](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Braided/Augment.lean). The [left representation](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Braided/Left.lean) applies the reconstruction from [paper #23](https://arxiv.org/abs/1003.1920). Regularity follows directly from universality.
+
+The [right representation](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Braided/Right.lean) applies the same argument with the mirror braiding. [Reversing tensor order](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Braided/Mirror.lean) proves that the products differ by the braiding and the coalgebras agree. Both comparisons are bimonad isomorphisms and both Hopf algebras have invertible antipodes when T is Hopf. The formulas for the universal coaction, coproduct and counit are those of §8.2.
+
+The remaining scope includes further structure formulas, the double of a braided Hopf algebra and the fusion-category computations of §9.

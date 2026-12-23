@@ -15,6 +15,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Centralizable
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.LiftTensor
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Strict
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.InverseCoefficients
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Braided.Right
 
 /-! # The double of a Hopf monad
 
@@ -371,3 +372,36 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #check CatLib.HopfDouble.Pair.coefficient_ext
 #check CatLib.HopfDouble.Pair.mapped_coefficient_ext
 #check CatLib.HopfDouble.Pair.omega_id
+
+-- Theorem 8.4 and the coend coalgebra in §8.2.
+#check CatLib.HopfDouble.Braided.centralizable_iff
+#check CatLib.HopfDouble.Braided.left_part
+#check CatLib.HopfDouble.Braided.left_map
+#check CatLib.HopfDouble.Braided.right_part
+#check CatLib.HopfDouble.Braided.right_map
+#check CatLib.HopfDouble.Braided.aug
+#check CatLib.HopfDouble.Braided.aug_u
+#check CatLib.HopfDouble.Braided.aug_v
+#check CatLib.HopfDouble.Braided.compatible
+#check CatLib.HopfDouble.Braided.regular
+#check CatLib.HopfDouble.Braided.algebra
+#check CatLib.HopfDouble.Braided.standard
+#check CatLib.HopfDouble.Braided.represented
+#check CatLib.HopfDouble.Braided.left_formula
+#check CatLib.HopfDouble.Braided.algebra_hopf
+#check CatLib.HopfDouble.Braided.hopf
+#check CatLib.HopfDouble.Braided.mirror_crossing
+#check CatLib.HopfDouble.Braided.rightRepresentation
+#check CatLib.HopfDouble.Braided.right_formula
+#check CatLib.HopfDouble.Braided.right_standard
+#check CatLib.HopfDouble.Braided.coendBialgebra
+#check CatLib.HopfDouble.Braided.opposite_product
+#check CatLib.HopfDouble.Braided.right_functor
+#check CatLib.HopfDouble.Braided.right_unit
+#check CatLib.HopfDouble.Braided.right_mul
+#check CatLib.HopfDouble.Braided.right_delta
+#check CatLib.HopfDouble.Braided.right_counit
+#check CatLib.HopfDouble.Braided.same_coalgebra
+#check CatLib.HopfDouble.Braided.coend_counit
+#check CatLib.HopfDouble.Braided.coend_delta
+#check CatLib.HopfDouble.Braided.coend_hopf
