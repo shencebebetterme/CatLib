@@ -12,6 +12,8 @@ import CatLib.CategoryTheory.Monoidal.StringDiagram.Progressive.Criteria
 import CatLib.CategoryTheory.Monoidal.StringDiagram.Network.Connectivity
 import CatLib.CategoryTheory.Monoidal.YangBaxterFamily
 import CatLib.CategoryTheory.Monoidal.PrebimonoidalBraiding
+import CatLib.CategoryTheory.Monoidal.WeakBimonoid
+import CatLib.CategoryTheory.Monoidal.WeakDistributiveLaw
 
 /-! # What Separable Frobenius Monoidal Functors Preserve
 
@@ -141,3 +143,21 @@ open CatLib CatLib.StringDiagram
 #print axioms Prebimonoidal.preservesMiddle_iff
 #print axioms Prebimonoidal.preservesMiddle
 #print axioms Prebimonoidal.braidedOfPreservesMiddle
+
+-- Corollary 3.4 and the weaker local crossing assumptions.
+#print axioms Prebimonoidal.block_cross
+#print axioms Prebimonoidal.block_outer
+#print axioms Prebimonoidal.preservesMiddle_of_laxBraided
+#print axioms WeakBimonoid.WeakUnit.map
+#print axioms WeakBimonoid.WeakCounit.map
+#print axioms WeakBimonoid.IsWeak
+#print axioms WeakBimonoid.Multiplicative.map
+#print axioms WeakBimonoid.lax_inverse
+#print axioms WeakBimonoid.IsWeak.map_of_oplax
+#print axioms WeakBimonoid.ConjugatesBraiding.lax
+#print axioms WeakBimonoid.ConjugatesBraiding.oplax
+#print axioms WeakBimonoid.IsWeak.map
+
+-- Corollary 3.5.
+#print axioms WeakDistributiveLaw.IsLaw
+#print axioms WeakDistributiveLaw.IsLaw.map

@@ -35,4 +35,11 @@ For any Frobenius monoidal functor into a cartesian monoidal category, the two m
 
 [Proposition 3.11](../../CatLib/CategoryTheory/Monoidal/PrebimonoidalBraiding.lean) characterizes braidedness for a fixed strong monoidal structure. With units on both outside wires, cancellation recovers the braiding equation on the middle wires. The resulting braided functor retains the given monoidal structure.
 
-Corollaries 3.4–3.5 remain outside this reader.
+## Weak bimonoids and distributive laws
+
+[Corollary 3.4](../../CatLib/CategoryTheory/Monoidal/WeakBimonoid.lean) transports all five equations in (2.11)–(2.13) to the canonical monoid and comonoid structures on FA. The reader uses the paper’s definition of braidedness by conjugation and derives the needed compatibility in each direction. Associativity and coassociativity allow the left sides of the counit and unit equations to use the first two wires.
+
+* The [multiplicativity proof](../../CatLib/CategoryTheory/Monoidal/BraidedFrobenius.lean) works even when only the lax structure preserves braidings. Crossing the first two outputs converts the middle crossing to a block crossing via the hexagon. Naturality then allows the two Frobenius identities to apply.
+* The [weak unit and counit](../../CatLib/CategoryTheory/Monoidal/WeakBimonoidEquations.lean) diagrams are trees when the middle operation is treated as a single label. For the two inverse crossings the proof uses the lax braiding equation and its oplax counterpart at A.
+
+[Corollary 3.5](../../CatLib/CategoryTheory/Monoidal/WeakDistributiveLaw.lean) transports both multiplication equations (2.7)–(2.8) and the weak unit equation (2.10) for two possibly different monoids. No braiding is required.
