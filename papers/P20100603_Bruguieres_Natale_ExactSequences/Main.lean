@@ -8,6 +8,7 @@ module
 public import CatLib.TensorCategory.ExactSequence
 public import CatLib.Models.Fibonacci.DimensionFive
 public import CatLib.TensorCategory.ExactSequence.Centrality.SplitCriterion
+public import CatLib.TensorCategory.ExactSequence.Centrality.EquivariantCriterion
 
 /-! # Exact sequences of tensor categories
 
@@ -154,3 +155,29 @@ open CatLib
 #check TensorFunctor.realized_of_crossing
 #check TensorFunctor.realized_of_split
 #check TensorFunctor.equivariantization_of_split
+
+-- Corollary 4.25 and the criterion in Proposition 5.15, both directions.
+#check IsSplitSemisimpleAlgebra
+#check IsSplitSemisimpleAlgebra.functions
+#check IsSplitSemisimpleAlgebra.of_functions
+#check TensorFunctor.kernelCoordinates
+#check TensorFunctor.kernelCoordinates_mul
+#check TensorFunctor.kernel_commutative
+#check TensorFunctor.of_split_semisimple
+#check TensorFunctor.Equivariantization.vectors
+#check TensorFunctor.Equivariantization.vectors_apply
+#check TensorFunctor.Equivariantization.natural
+#check TensorFunctor.Equivariantization.tensor
+#check TensorFunctor.Equivariantization.induced_iso
+#check TensorFunctor.Equivariantization.column
+#check TensorFunctor.Equivariantization.column_map
+#check TensorFunctor.Equivariantization.diagonal
+#check TensorFunctor.Equivariantization.column_iso
+#check TensorFunctor.Equivariantization.dominant
+#check TensorFunctor.Equivariantization.columns
+#check TensorFunctor.Equivariantization.normal
+#check TensorFunctor.Equivariantization.functions
+#check TensorFunctor.Equivariantization.split
+#check TensorFunctor.readColumns
+#check TensorFunctor.equivariantization_criterion
+#check TensorFunctor.equivariantization_criterion_right

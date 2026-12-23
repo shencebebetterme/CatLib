@@ -52,14 +52,8 @@ theorem of_characters (sep : ∀ z : (kernelHopf k a n d).val,
   have unit : (ε W).hom (1 : k) = coord k _ (ε (i ⋙ F)) := by
     change (functor k).map (ε (i ⋙ F)) (unitMap k 1) = _
     rw [unitMap_apply,one_smul,map_coord,id_comp]
-  have tensor (X Y : (tensorKernel F).FullSubcategory) (x : 𝟙_ D ⟶ (i ⋙ F).obj X)
-      (y : 𝟙_ D ⟶ (i ⋙ F).obj Y) :
-      (μ W X Y).hom (coord k _ x ⊗ₜ[k] coord k _ y) =
-        coord k _ ((λ_ _).inv ≫ (x ⊗ₘ y) ≫ μ (i ⋙ F) X Y) := by
-    change (functor k).map (μ (i ⋙ F) X Y) (tensorator k _ _ _) = _
-    rw [tensorator_coord,map_coord,assoc]
   obtain ⟨H,gr,P,q,m,b,fin,orbit,rep,one,mul,nat,un,tens⟩ :=
-    regular_of_span k (i ⋙ F) h hf unit tensor
+    regular_of_span k (i ⋙ F) h hf unit (fiber_tensor k (i := i) (F := F))
   refine ⟨H,gr,fin,⟨{
     move := fun g _ x => m g ⟨_,x⟩
     one := fun {X} x => one ⟨X,x⟩

@@ -21,8 +21,9 @@ set_option backward.isDefEq.respectTransparency false
 namespace TensorExactSequence
 open UnitHom.Small Functor.LaxMonoidal Functor.Monoidal Tannaka
 open scoped TensorProduct
+section
 variable (k : Type*) [Field k] {B C D : Type*} [Category* B] [Category* C] [Category* D]
-    [TensorCategory k B] [FiniteTensorCategory k C] [TensorCategory k D]
+    [TensorCategory k B] [TensorCategory k C] [TensorCategory k D]
     {i : B ⥤ C} {F : C ⥤ D} [i.Additive] [i.Monoidal] [IsTensorFunctor k i]
     [F.Additive] [F.Monoidal] [IsTensorFunctor k F] (s : TensorExactSequence i F)
 local notation "W" => fiber k (i := i) (F := F)
@@ -34,6 +35,15 @@ theorem fiber_tensor (X Y : B) (u : 𝟙_ D ⟶ (J).obj X) (v : 𝟙_ D ⟶ (J).
       coord k _ ((λ_ _).inv ≫ (u ⊗ₘ v) ≫ μ (J) X Y) := by
   change (functor k).map (μ (J) X Y) (tensorator k _ _ _) = _
   rw [tensorator_coord,map_coord,assoc]
+
+end
+
+variable (k : Type*) [Field k] {B C D : Type*} [Category* B] [Category* C] [Category* D]
+    [TensorCategory k B] [FiniteTensorCategory k C] [TensorCategory k D]
+    {i : B ⥤ C} {F : C ⥤ D} [i.Additive] [i.Monoidal] [IsTensorFunctor k i]
+    [F.Additive] [F.Monoidal] [IsTensorFunctor k F] (s : TensorExactSequence i F)
+local notation "W" => fiber k (i := i) (F := F)
+local notation "J" => i ⋙ F
 
 open RelativeCenter RelativeHalfBraiding
 variable {L : D ⥤ C} (a : L ⊣ F)
