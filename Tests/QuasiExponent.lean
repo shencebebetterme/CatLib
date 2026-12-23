@@ -18,6 +18,7 @@ import CatLib.HopfAlgebra.Quantum.FirstLayer
 import CatLib.HopfAlgebra.Quantum.BorelLayer
 import CatLib.HopfAlgebra.Quantum.BorelPairing
 import CatLib.HopfAlgebra.Quantum.PairedSimplicity
+import CatLib.HopfAlgebra.Quantum.TwistedElementary
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -326,3 +327,19 @@ open CatLib
 #print axioms QuantumGroup.Borel.first_lifted
 #print axioms QuantumGroup.Borel.kernel_eq
 #print axioms QuantumGroup.Borel.simple_paired
+
+-- Theorem 5.3 via faithful restriction and determinants.
+#print axioms TwistedBy.relation
+#print axioms TwistedBy.killed
+#print axioms TwistedBy.identifies
+#print axioms TwistedBy.conjugate
+#print axioms TwistedBy.delta
+#print axioms TwistedBy.antipode_image
+#print axioms TwistedBy.hopf_relation
+#print axioms TwistedBy.detects
+#print axioms TwistedBy.action
+#print axioms TwistedBy.elementary
+#print axioms SmallDegree.moving_eigenvalue
+#print axioms SmallDegree.central_det
+#print axioms SmallDegree.commutative
+#print axioms QuantumGroup.Borel.elementary
