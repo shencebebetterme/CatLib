@@ -27,6 +27,7 @@ import CatLib.HopfAlgebra.Quantum.ClassicalBounds
 import CatLib.HopfAlgebra.Quantum.OddVectorBounds
 import CatLib.HopfAlgebra.Quantum.SimplePowers
 import CatLib.HopfAlgebra.Quantum.LiteralPresentation
+import CatLib.HopfAlgebra.QuantumDouble.ScalarMonodromy
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -556,3 +557,25 @@ open CatLib
 #print axioms QuantumGroup.Oscillator.powerHopf
 #print axioms QuantumGroup.Oscillator.proper_hopf_ideal
 #print axioms QuantumGroup.Oscillator.order_five
+
+-- Corollary 3.6 over the original field, including the explicit nilpotence bound.
+#print axioms QuantumDouble.Scalar.extend_mul
+#print axioms QuantumDouble.Scalar.inverse_extend
+#print axioms QuantumDouble.Scalar.translate_extend
+#print axioms QuantumDouble.Scalar.dual_comul_extend
+#print axioms QuantumDouble.Scalar.extend_basis
+#print axioms QuantumDouble.Scalar.cross_extend
+#print axioms QuantumDouble.Scalar.lift_bijective
+#print axioms QuantumDouble.Scalar.lift_comul_left
+#print axioms QuantumDouble.Scalar.lift_comul_right
+#print axioms QuantumDouble.Scalar.lift_counit_left
+#print axioms QuantumDouble.Scalar.lift_counit_right
+#print axioms QuantumDouble.Scalar.equiv
+#print axioms QuantumDouble.Scalar.equiv_left
+#print axioms QuantumDouble.Scalar.equiv_right
+#print axioms QuantumDouble.Scalar.liftTwo_injective
+#print axioms QuantumDouble.Scalar.map_R
+#print axioms QuantumDouble.Scalar.map_monodromy
+#print axioms QuantumDouble.Scalar.monodromy_iff
+#print axioms QuantumDouble.Scalar.double_iff
+#print axioms QuasiExponent.to_double_split

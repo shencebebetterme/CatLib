@@ -6,7 +6,7 @@ Pavel Etingof and Shlomo Gelaki, [arXiv:math/0109196v2](https://arxiv.org/abs/ma
 For a finite-dimensional Hopf algebra H in characteristic zero, the
 quasi-exponent is the least positive n for which the n-th power of the
 Drinfeld element u of the double is unipotent. The basic results work over arbitrary
-characteristic-zero fields. The argument for the double uses algebraic closure. They use the uniform unipotent
+characteristic-zero fields. They use the uniform unipotent
 power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.md).
 
 ## Results
@@ -44,8 +44,15 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   minus the identity to a bound 2m−1. In a [factorizable category](../../CatLib/TensorCategory/Center/BraidingPeriod.lean)
   these products cover every object of its center by epimorphisms. Applying this to
   the center of Rep(H) proves [invariance under the Drinfeld double](../../CatLib/HopfAlgebra/QuasiExponent/Double.lean)
-  over algebraically closed fields of characteristic zero. The bound m = 1 also
-  gives invariance of the ordinary exponent in arbitrary characteristic.
+  over all characteristic-zero fields. The bound m = 1 also gives invariance
+  of the ordinary exponent over every field. To descend the bound from
+  the algebraic closure, [extension on the coopposite dual](../../CatLib/HopfAlgebra/QuantumDouble/ScalarDual.lean)
+  respects multiplication, the reversed coproduct and the translations
+  in the cross relation. [The resulting Hopf isomorphism](../../CatLib/HopfAlgebra/QuantumDouble/ScalarExtension.lean)
+  identifies the two ordered bases of the double. It carries the
+  [canonical R-matrix and monodromy](../../CatLib/HopfAlgebra/QuantumDouble/ScalarMonodromy.lean)
+  to their counterparts after any field extension. Each test
+  (Mⁿ − 1)ᵐ = 0 is preserved and reflected.
 - **Lemma 4.1.** [A transfer operator](../../CatLib/HopfAlgebra/QuasiExponent/Transfer.lean)
   on End(H) detects qexp(H) ∣ n by unipotence of its n-th power. A uniform bound N
   depending only on the rank lets us write this operator using a positive power
