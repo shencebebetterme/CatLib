@@ -8,6 +8,7 @@ module
 import CatLib.GroupTheory.IsocategoricalChoices
 import CatLib.Models.FiniteGroupRepresentations.AffineSymplecticExample
 import CatLib.Models.FiniteGroupRepresentations.CategoricalRigidity
+import CatLib.GroupTheory.Weil.Intertwiners
 
 /-! # Isocategorical groups
 
@@ -105,3 +106,25 @@ open Isocategorical Isocategorical.Datum
 #print axioms BinarySymplectic.hyperbolic
 #print axioms BinarySymplectic.preserves_iff
 #print axioms BinarySymplectic.affine_example
+
+-- Proposition 6.1, the Weil representation.
+#print axioms BinarySymplectic.Weil.rho_mul
+#print axioms BinarySymplectic.Weil.commutator
+#print axioms BinarySymplectic.Weil.trace_zero
+#print axioms BinarySymplectic.Weil.dim
+#print axioms BinarySymplectic.Weil.independent
+#print axioms BinarySymplectic.Weil.basis
+#print axioms BinarySymplectic.Weil.system_j
+#print axioms BinarySymplectic.Weil.phase_product
+#print axioms BinarySymplectic.Weil.phase_mul
+#print axioms BinarySymplectic.Weil.lift_rho
+#print axioms BinarySymplectic.Weil.projective
+#print axioms BinarySymplectic.Weil.defect_spec
+#print axioms BinarySymplectic.Weil.shift_rho
+#print axioms BinarySymplectic.Weil.intertwine
+#print axioms BinarySymplectic.Weil.shift_unique
+#print axioms BinarySymplectic.Weil.weil_unique
+#print axioms BinarySymplectic.Weil.shift_mul
+#print axioms BinarySymplectic.Weil.weil_shift
+#print axioms BinarySymplectic.Weil.weil_mul
+#print axioms BinarySymplectic.Weil.weil_split

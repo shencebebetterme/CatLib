@@ -82,13 +82,11 @@ structure System where
   unit (χ) : u 1 χ = 1
   law (x χ ψ) : u x (χ*ψ) / (u x χ * u x ψ) = j (D.act x χ) (D.act x ψ) / j χ ψ
 
-theorem exists_system [Finite G] : Nonempty D.System := by
+/-- Prescribe the bicharacter before solving the gauge equations. -/
+theorem exists_system_with [Finite G] (j : (W) →* (W) →* ℂˣ)
+    (hj : ∀ χ ψ : W, ψ (D.R χ) = j ψ χ / j χ ψ) :
+    ∃ S : D.System, S.j = j := by
   let := rootableByUnitsOfIsAlgClosed ℂ
-  let e : (W) →* (W) →* ℂˣ :=
-    MonoidHom.mk' (fun χ => MonoidHom.mk' (fun ψ : W => ψ (D.R χ)) (by intros; rfl))
-      (fun χ ψ => MonoidHom.ext fun ρ => by simp)
-  obtain ⟨j,hj⟩ := AbelianThreeCocycle.alternating_commutator e D.diag
-  change ∀ χ ψ : W, ψ (D.R χ) = j ψ χ / j χ ψ at hj
   have hu (x : K) : ∃ u : (W) → ℂˣ, (x = 1 → ∀ χ, u χ = 1) ∧
       ∀ χ ψ, u (χ*ψ) / (u χ * u ψ) = j (D.act x χ) (D.act x ψ) / j χ ψ := by
     by_cases hx : x = 1
@@ -108,7 +106,17 @@ theorem exists_system [Finite G] : Nonempty D.System := by
       simp only [mul_comm, mul_left_comm]) sym
     exact ⟨u,fun h => (hx h).elim,fun χ ψ => (t χ ψ).symm⟩
   choose u h eq using hu
-  exact ⟨⟨j,hj,u,h 1 rfl,eq⟩⟩
+  exact ⟨⟨j,hj,u,h 1 rfl,eq⟩,rfl⟩
+
+theorem exists_system [Finite G] : Nonempty D.System := by
+  let := rootableByUnitsOfIsAlgClosed ℂ
+  let e : (W) →* (W) →* ℂˣ :=
+    MonoidHom.mk' (fun χ => MonoidHom.mk' (fun ψ : W => ψ (D.R χ)) (by intros; rfl))
+      (fun χ ψ => MonoidHom.ext fun ρ => by simp)
+  obtain ⟨j,hj⟩ := AbelianThreeCocycle.alternating_commutator e D.diag
+  change ∀ χ ψ : W, ψ (D.R χ) = j ψ χ / j χ ψ at hj
+  obtain ⟨S,_⟩ := D.exists_system_with j hj
+  exact ⟨S⟩
 
 namespace System
 variable {D} (S : D.System)

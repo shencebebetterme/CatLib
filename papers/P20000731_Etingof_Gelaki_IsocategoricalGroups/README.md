@@ -23,4 +23,10 @@ Here is a direct proof of [Theorem 4.1](../../CatLib/GroupTheory/AffineSymplecti
 
 An [abstract isomorphism](../../CatLib/GroupTheory/AffinePseudosymplectic.lean) would give a homomorphism from the original affine group onto the linear group with abelian kernel. [Restriction to the linear complement](../../CatLib/GroupTheory/AffineSymplecticKernel.lean) is injective, so this would produce a splitting.
 
-The positive characteristic variant in Theorem 3.10, the application to triangular Hopf algebras in §5 and the further representation theory of §6 are outside the current reader.
+## The Weil representation
+
+[Schrödinger operators](../../CatLib/GroupTheory/Weil/Schrodinger.lean) on functions on Y form a basis of the full endomorphism algebra by trace orthogonality. The [phase](../../CatLib/GroupTheory/Weil/Phase.lean) uses the same bicharacter J for both the twisted group law and the operator product. Lifting the resulting [algebra action](../../CatLib/GroupTheory/Weil/Action.lean) gives a projective representation in dimension 2^(dim Y).
+
+[Proposition 6.1](../../CatLib/GroupTheory/Weil/Intertwiners.lean) identifies the two intertwiners up to scalar and proves all three identities. The form identifies vectors with characters as in Remark 6.2. `defect_spec` computes the correction in equation (2), and `weil_split` recovers the operator Tχ A(g) up to scalar.
+
+The positive characteristic variant in Theorem 3.10, the application to triangular Hopf algebras in §5 and the alternative proof using the external degree bound in §6.2 are outside the current reader.
