@@ -12,6 +12,7 @@ public import CatLib.Models.TambaraYamagami.Lens.Theorems
 public import CatLib.Topology.LensSpace.Unknot
 public import CatLib.Models.TambaraYamagami.Lens.Zeta
 public import CatLib.Models.TambaraYamagami.Lens.Indicator
+public import CatLib.Models.TambaraYamagami.Lens.Invariant
 
 /-! # Turaev and Vainerman, The Tambara-Yamagami categories and 3-manifold invariants -/
 
@@ -217,3 +218,33 @@ open CatLib CatLib.Bicharacter CatLib.TambaraYamagami.Lens
 #check CatLib.TambaraYamagami.Lens.indicator_eight
 #check CatLib.TambaraYamagami.Lens.indicator_zero_iff
 #check CatLib.TambaraYamagami.Lens.printed_failure
+
+-- Recover the framing from connected covers and evaluate on unmarked spaces.
+#check LensSpace.Geometry.cover_project
+#check LensSpace.Geometry.cover_surjective
+#check LensSpace.Geometry.deck_card
+#check LensSpace.Geometry.cover_orbit
+#check LensSpace.Geometry.quotient_cover
+#check LensSpace.Geometry.covering
+#check LensSpace.Geometry.cover_card
+#check LensSpace.Geometry.sweep_zero
+#check LensSpace.Geometry.sweep_one
+#check LensSpace.Geometry.lift_descends
+#check LensSpace.Geometry.lift_one
+#check LensSpace.Geometry.cover_bound
+#check LensSpace.Geometry.degree_mem
+#check LensSpace.Geometry.max_degree
+#check LensSpace.Geometry.unbounded_degree
+#check LensSpace.Geometry.framing_eq
+#check LensSpace.Geometry.parameter_eq
+#check LensSpace.IsLens.framing_of
+#check LensSpace.IsLens.at_point
+#check LensSpace.IsLens.framing_map
+#check LensSpace.invariant_map
+#check LensSpace.invariant_eq
+#check LensSpace.invariant_surgery
+#check CatLib.TambaraYamagami.Lens.onLens_map
+#check CatLib.TambaraYamagami.Lens.onLens_eq
+#check CatLib.TambaraYamagami.Lens.onLens_odd
+#check CatLib.TambaraYamagami.Lens.onLens_even
+#check CatLib.TambaraYamagami.Lens.onLens_iff

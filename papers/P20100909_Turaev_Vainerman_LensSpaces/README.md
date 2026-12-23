@@ -35,6 +35,14 @@ For n ≥ 2 a meridional disk in the [single torus presentation](../../CatLib/To
 
 The orientation convention is fixed by the coordinates, the positive circuit and the pivotal bend. The proof uses the standard weights and the low-framing skeleta above. It does not establish invariance under changes of skeleton or the comparison for arbitrary 3-manifolds.
 
+## Recovering the framing from the space
+
+A marking specifies a homeomorphism from a particular surgery model. [Invariant.lean](../../CatLib/FusionCategory/LensSpace/Invariant.lean) takes only the fact that such a marking exists. At positive framing n, the greatest degree of a connected Hausdorff cover is n. At framing zero the degrees are unbounded. Their natural-number supremum recovers the framing in both cases, independently of the point where we count sheets.
+
+The [cyclic cover](../../CatLib/Topology/LensSpace/Cover.lean) from parameter d to dk raises the circle coordinate to the kth power. It has k sheets even along the core. For the [upper bound](../../CatLib/Topology/LensSpace/Framing.lean), the projection from the solid torus at parameter one contracts to a point. Homotopy lifting gives a lift on the torus. Each collapsed boundary circle is connected, so the lift descends. A lift of the n-sheeted cover through another connected cover is open by local invertibility and closed by compactness, hence surjective on each fiber.
+
+The resulting state sum is invariant under any homeomorphism between members of this family. [`onLens_iff`](../../CatLib/Models/TambaraYamagami/Lens/Invariant.lean) identifies agreement on all unmarked members with the equality of sequences used in Theorem 0.1. This uses the standard contractions above. Invariance of contractions for arbitrary choices of skeleton remains separate.
+
 ## Central labels
 
 [Double.labels](../../CatLib/Models/TambaraYamagami/Center/Exhaustion.lean) constructs the three families as actual simples of the Drinfeld center. [Double.surgeryData](../../CatLib/Models/TambaraYamagami/Center/SurgeryData.lean) derives their twists and dimensions for every positive ribbon structure.

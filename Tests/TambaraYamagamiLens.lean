@@ -12,6 +12,7 @@ import CatLib.Models.TambaraYamagami.Lens.Theorems
 import CatLib.Topology.LensSpace.Unknot
 import CatLib.Models.TambaraYamagami.Lens.Zeta
 import CatLib.Models.TambaraYamagami.Lens.Indicator
+import CatLib.Models.TambaraYamagami.Lens.Invariant
 
 /-! # Turaev and Vainerman, The Tambara-Yamagami categories and 3-manifold invariants -/
 
@@ -217,3 +218,33 @@ open CatLib CatLib.Bicharacter CatLib.TambaraYamagami.Lens
 #print axioms CatLib.TambaraYamagami.Lens.indicator_eight
 #print axioms CatLib.TambaraYamagami.Lens.indicator_zero_iff
 #print axioms CatLib.TambaraYamagami.Lens.printed_failure
+
+-- Recover the framing from connected covers and evaluate on unmarked spaces.
+#print axioms LensSpace.Geometry.cover_project
+#print axioms LensSpace.Geometry.cover_surjective
+#print axioms LensSpace.Geometry.deck_card
+#print axioms LensSpace.Geometry.cover_orbit
+#print axioms LensSpace.Geometry.quotient_cover
+#print axioms LensSpace.Geometry.covering
+#print axioms LensSpace.Geometry.cover_card
+#print axioms LensSpace.Geometry.sweep_zero
+#print axioms LensSpace.Geometry.sweep_one
+#print axioms LensSpace.Geometry.lift_descends
+#print axioms LensSpace.Geometry.lift_one
+#print axioms LensSpace.Geometry.cover_bound
+#print axioms LensSpace.Geometry.degree_mem
+#print axioms LensSpace.Geometry.max_degree
+#print axioms LensSpace.Geometry.unbounded_degree
+#print axioms LensSpace.Geometry.framing_eq
+#print axioms LensSpace.Geometry.parameter_eq
+#print axioms LensSpace.IsLens.framing_of
+#print axioms LensSpace.IsLens.at_point
+#print axioms LensSpace.IsLens.framing_map
+#print axioms LensSpace.invariant_map
+#print axioms LensSpace.invariant_eq
+#print axioms LensSpace.invariant_surgery
+#print axioms CatLib.TambaraYamagami.Lens.onLens_map
+#print axioms CatLib.TambaraYamagami.Lens.onLens_eq
+#print axioms CatLib.TambaraYamagami.Lens.onLens_odd
+#print axioms CatLib.TambaraYamagami.Lens.onLens_even
+#print axioms CatLib.TambaraYamagami.Lens.onLens_iff
