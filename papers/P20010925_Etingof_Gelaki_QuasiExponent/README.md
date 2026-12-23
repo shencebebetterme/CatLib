@@ -186,6 +186,16 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   needs only the connected orbit and the degree bound in addition to
   the hypotheses on the nontrivial paired quotient and twist.
 
+- **Example 5.4 and Theorem 5.7, types A, C and D.** The
+  [defining weights](../../CatLib/HopfAlgebra/Quantum/VectorOrbit.lean)
+  are the n + 1 letters for Aₙ and the 2n signed letters for Cₙ and Dₙ.
+  [The last reflection](../../CatLib/HopfAlgebra/Quantum/SignedLetters.lean)
+  changes sign in C and also swaps the last two positions in D.
+  [typeA_bounds and typeCD_bounds](../../CatLib/HopfAlgebra/Quantum/ClassicalBounds.lean)
+  prove elementary abelianity and rank at most n for every twist of the
+  nontrivial paired quotient when p exceeds the defining degree. Neither
+  the defining module nor its form is required as an input.
+
 The reader does not yet derive the perfect skew pairing from the defining
-relations, pass from the paper's Lie algebra representation to the quantum
-module, or supply the defining weight sets in the classical families.
+relations, pass from an arbitrary Lie algebra representation to the quantum
+module, or supply the odd orthogonal defining representation.

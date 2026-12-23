@@ -23,6 +23,7 @@ import CatLib.HopfAlgebra.Quantum.TwistedRank
 import CatLib.HopfAlgebra.Quantum.PairedQuotient
 import CatLib.HopfAlgebra.Quantum.LowestBounds
 import CatLib.HopfAlgebra.Quantum.MinusculeBounds
+import CatLib.HopfAlgebra.Quantum.ClassicalBounds
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -446,3 +447,18 @@ open CatLib
 #print axioms QuantumGroup.MinusculeOrbit.pairing_invariant
 #print axioms QuantumGroup.MinusculeOrbit.exists_invariant
 #print axioms QuantumGroup.Borel.Canonical.minuscule_bounds
+
+-- Example 5.4 and Theorem 5.7, the defining representations in types A, C and D.
+#print axioms QuantumGroup.MinusculeOrbit.vectorA
+#print axioms QuantumGroup.MinusculeOrbit.vectorA_connected
+#print axioms QuantumGroup.MinusculeOrbit.vectorA_low
+#print axioms QuantumGroup.MinusculeOrbit.vectorA_edge
+#print axioms QuantumGroup.MinusculeOrbit.Signed.row
+#print axioms QuantumGroup.MinusculeOrbit.Signed.coord
+#print axioms QuantumGroup.MinusculeOrbit.Signed.vector
+#print axioms QuantumGroup.MinusculeOrbit.Signed.low
+#print axioms QuantumGroup.MinusculeOrbit.Signed.edge
+#print axioms QuantumGroup.MinusculeOrbit.Signed.connected
+#print axioms QuantumGroup.MinusculeOrbit.Signed.opposite
+#print axioms QuantumGroup.Borel.Canonical.typeA_bounds
+#print axioms QuantumGroup.Borel.Canonical.typeCD_bounds
