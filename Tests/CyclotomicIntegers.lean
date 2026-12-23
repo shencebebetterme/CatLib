@@ -33,6 +33,7 @@ import CatLib.OperatorAlgebra.Subfactor.Obstructions
 import CatLib.OperatorAlgebra.Subfactor.Stabilization
 import CatLib.OperatorAlgebra.Subfactor.FullProjection
 import CatLib.OperatorAlgebra.Subfactor.FiniteDepth
+import CatLib.OperatorAlgebra.Subfactor.Induction
 
 /-! # Cyclotomic integers, fusion categories, and subfactors
 
@@ -725,3 +726,16 @@ open CatLib CatLib.CyclotomicMean
 #print axioms CatLib.Subfactor.Embedding.Amplification.index_dimension
 #print axioms CatLib.Subfactor.Embedding.Amplification.cyclotomic_of_finite_depth
 #print axioms CatLib.Subfactor.Embedding.Amplification.graph_index
+
+-- Comparing free right modules with induced N–M bimodules.
+#print axioms CatLib.ModuleEilenbergWatts.Mixed
+#print axioms CatLib.ModuleEilenbergWatts.Mixed.evaluationFullyFaithful
+#print axioms CatLib.ModuleEilenbergWatts.FreeComparison.homEquiv
+#print axioms CatLib.ModuleEilenbergWatts.FreeComparison.fullyFaithful
+#print axioms CatLib.ModuleEilenbergWatts.FreeComparison.coefficientFullyFaithful
+#print axioms CatLib.RightModules.mapFreeIso
+#print axioms CatLib.LinearFamilyEquiv.split
+#print axioms CatLib.LinearFamilyEquiv.corners
+#print axioms CatLib.LinearFamilyEquiv.scalar_iff
+#print axioms CatLib.Subfactor.Inclusion.induce
+#print axioms CatLib.Subfactor.Basis.envelopeComparison
