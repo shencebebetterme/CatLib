@@ -14,6 +14,7 @@ public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CenterDuals
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Centralizable
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.LiftTensor
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Strict
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.InverseCoefficients
 
 /-! # The double of a Hopf monad
 
@@ -359,3 +360,14 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #check CatLib.HopfDouble.Pair.recover_crossing
 #check CatLib.HopfDouble.Pair.comparison_strict
 #check CatLib.HopfDouble.Pair.strict
+
+-- Proposition 7.8 and Remark 7.9.
+#check CatLib.HopfDouble.Pair.omega_partial
+#check CatLib.HopfDouble.Pair.omega_coefficient
+#check CatLib.HopfDouble.Pair.seed_fusion
+#check CatLib.HopfDouble.Pair.inv_fusion
+#check CatLib.HopfDouble.Pair.E
+#check CatLib.HopfDouble.Pair.inverse_coefficient
+#check CatLib.HopfDouble.Pair.coefficient_ext
+#check CatLib.HopfDouble.Pair.mapped_coefficient_ext
+#check CatLib.HopfDouble.Pair.omega_id
