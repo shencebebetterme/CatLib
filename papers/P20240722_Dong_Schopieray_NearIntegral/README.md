@@ -165,6 +165,8 @@ m² c ≤ Q,
 
 Here H is the ordinary sum for the second indicator above. In particular **a squarefree Q forces κ = N**. The [general estimate](../../CatLib/Modular/QuadraticMoment.lean) applies to two twist-fixed labels whose normalized row difference is integral after multiplication by a quadratic radical. The [unipotent estimate](../../CatLib/NumberTheory/UnipotentMoment.lean) uses a partial inverse of 2 modulo the odd part of the level, so the second inequality does not require an odd twist level.
 
+For odd N the [ordinary indicator sum](../../CatLib/FusionCategory/NearIntegral/Spectrum/OddIndicator.lean) is 1. Indeed the odd-dimensional complement has no nonunit self-dual simple. The second estimate therefore gives (m+2)² a ≤ Q whenever ν₂(ρ) = −1. If an odd divisor a of d violates this inequality then ν₂(ρ) = 1 by self-duality. The same file gives the exact central lift count for squarefree Q with no separate hypothesis on κ.
+
 ### The full cubic moment
 
 The [exact formula](../../CatLib/FusionCategory/NearIntegral/Spectrum/Exact.lean) holds without arithmetic restrictions. Let z denote the Galois image of the unit and f the multiplicity of z in z ⊗ z. For each simple i of the center use a, b, c as above. Take k = 0 for a = 0 and otherwise set

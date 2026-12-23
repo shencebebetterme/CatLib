@@ -36,6 +36,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.SignedInverse
 public import CatLib.FusionCategory.NearIntegral.Spectrum.OrdinaryProduct
 public import CatLib.FusionCategory.NearIntegral.Spectrum.TwistMoment
 public import CatLib.FusionCategory.NearIntegral.Spectrum.Conductor
+public import CatLib.FusionCategory.NearIntegral.Spectrum.OddIndicator
 
 /-! # Near-integral fusion
 
@@ -638,3 +639,10 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.conductor_bounds
 #check IsNearIntegralAt.Spectrum.Column.multiplier_one
 #check IsNearIntegralAt.kappa_of_squarefree_discriminant
+
+-- The ordinary indicator at odd dimension and the squarefree lift count.
+#check IsNearIntegralAt.ordinary_indicator_zero
+#check IsNearIntegralAt.ordinary_indicator
+#check IsNearIntegralAt.exceptional_sign_bound
+#check IsNearIntegralAt.exceptional_indicator_one
+#check IsNearIntegralAt.exact_lift_count
