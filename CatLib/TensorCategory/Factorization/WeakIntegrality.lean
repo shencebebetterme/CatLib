@@ -50,10 +50,9 @@ theorem fpDim_quotient_mem (K : IntermediateField ℚ ℂ) {X Y : B} (p : X ⟶ 
   rw [map_add]
   exact h
 
-theorem fpDim_quotient_nat {X Y : B} (p : X ⟶ Y) [Epi p]
-    (h : ∃ n : ℕ, fpDim k X = n) : ∃ n : ℕ, fpDim k Y = n := by
-  obtain ⟨n,e⟩ := h
-  have r := fpDim_quotient_mem (k := k) ⊥ p (by rw [e,Complex.ofReal_natCast]; exact natCast_mem _ _)
+/-- A rational Frobenius–Perron dimension is a natural number. -/
+theorem fpDim_nat_of_mem_bot (Y : B) (r : (fpDim k Y : ℂ) ∈ (⊥ : IntermediateField ℚ ℂ)) :
+    ∃ n : ℕ, fpDim k Y = n := by
   obtain ⟨q,hq⟩ := IntermediateField.mem_bot.mp r
   have eq : (q : ℝ) = fpDim k Y := by
     apply Complex.ofReal_injective
@@ -71,6 +70,12 @@ theorem fpDim_quotient_nat {X Y : B} (p : X ⟶ Y) [Epi p]
   have pos : 0 ≤ (z : ℝ) := by rw [ez,fpDim_eq_dimensionCharacter]; exact fpDim_of_nonneg k Y
   have nn : 0 ≤ z := by exact_mod_cast pos
   exact ⟨z.toNat,by rw [← ez]; exact_mod_cast (Int.toNat_of_nonneg nn).symm⟩
+
+theorem fpDim_quotient_nat {X Y : B} (p : X ⟶ Y) [Epi p]
+    (h : ∃ n : ℕ, fpDim k X = n) : ∃ n : ℕ, fpDim k Y = n := by
+  obtain ⟨n,e⟩ := h
+  have r := fpDim_quotient_mem (k := k) ⊥ p (by rw [e,Complex.ofReal_natCast]; exact natCast_mem _ _)
+  exact fpDim_nat_of_mem_bot _ r
 
 /-- The object here uses tensor products of simples with their covers.
 It realizes the dimension, without weights in a real Grothendieck group. -/

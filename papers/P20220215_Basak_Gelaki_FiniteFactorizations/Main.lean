@@ -22,6 +22,7 @@ public import CatLib.TensorCategory.Module.PullbackSquare
 public import CatLib.TensorCategory.Factorization.ReverseClasses
 public import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
 public import CatLib.TensorCategory.Factorization.ExtensionEquivalence
+public import CatLib.TensorCategory.RelativeSequence.ExtensionProperties
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -312,3 +313,14 @@ open CatLib
 #check CatLib.FiniteFactorization.Diagram.IsReverse.recover
 #check CatLib.FiniteFactorization.alpha_beta
 #check CatLib.RelativeSequence.Extension.factorizationEquiv
+
+-- Corollaries 5.3 and 5.5, including the dimension field version.
+#check CatLib.FiniteFactorization.fpDim_nat_of_mem_bot
+#check CatLib.FiniteTensorCategory.DimensionsIn
+#check CatLib.FiniteTensorCategory.integral_iff_dimensionsIn
+#check CatLib.RelativeSequence.Extends.dimensionsIn
+#check CatLib.RelativeSequence.Extends.integral
+#check CatLib.RelativeSequence.Extension.dimensionsIn
+#check CatLib.RelativeSequence.Extension.integral
+#check CatLib.RelativeSequence.Extension.factors
+#check CatLib.RelativeSequence.Extension.chevalley
