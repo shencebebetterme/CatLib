@@ -23,6 +23,7 @@ import CatLib.TensorCategory.Factorization.ReverseClasses
 import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
 import CatLib.TensorCategory.Factorization.ExtensionEquivalence
 import CatLib.TensorCategory.RelativeSequence.ExtensionProperties
+import CatLib.TensorCategory.Module.FiberDual.Equivalence
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -324,3 +325,30 @@ open CatLib
 #print axioms CatLib.RelativeSequence.Extension.integral
 #print axioms CatLib.RelativeSequence.Extension.factors
 #print axioms CatLib.RelativeSequence.Extension.chevalley
+
+-- Corollary 5.2. The dual at a fiber functor with commutative coend.
+#print axioms CatLib.MatrixCoefficient.cross
+#print axioms CatLib.MatrixCoefficient.cross_basis
+#print axioms CatLib.MatrixCoefficient.cross_natural
+#print axioms CatLib.MatrixCoefficient.cross_unit
+#print axioms CatLib.MatrixCoefficient.cross_tensor
+#print axioms CatLib.MatrixCoefficient.cross_product
+#print axioms CatLib.MatrixCoefficient.move
+#print axioms CatLib.MatrixCoefficient.move_natural
+#print axioms CatLib.MatrixCoefficient.move_unit
+#print axioms CatLib.MatrixCoefficient.move_tensor
+#print axioms CatLib.MatrixCoefficient.move_product
+#print axioms CatLib.FiniteFiberFunctor.Dual.oplax
+#print axioms CatLib.FiniteFiberFunctor.Dual.linear
+#print axioms CatLib.FiniteFiberFunctor.Dual.functor
+#print axioms CatLib.FiniteFiberFunctor.Dual.unitIso
+#print axioms CatLib.FiniteFiberFunctor.Dual.tensorIso
+#print axioms CatLib.FiniteFiberFunctor.Dual.monoidal
+#print axioms CatLib.FiniteFiberFunctor.Dual.recover
+#print axioms CatLib.FiniteFiberFunctor.Dual.intertwines
+#print axioms CatLib.FiniteFiberFunctor.Dual.faithful
+#print axioms CatLib.FiniteFiberFunctor.Dual.full
+#print axioms CatLib.FiniteFiberFunctor.Dual.tensorFunctor
+#print axioms CatLib.FiniteFiberFunctor.Dual.dimension
+#print axioms CatLib.FiniteFiberFunctor.Dual.equivalence
+#print axioms CatLib.FiniteFiberFunctor.Dual.model

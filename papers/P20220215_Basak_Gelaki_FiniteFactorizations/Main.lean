@@ -23,6 +23,7 @@ public import CatLib.TensorCategory.Factorization.ReverseClasses
 public import CatLib.TensorCategory.RelativeSequence.MarkedPresentation
 public import CatLib.TensorCategory.Factorization.ExtensionEquivalence
 public import CatLib.TensorCategory.RelativeSequence.ExtensionProperties
+public import CatLib.TensorCategory.Module.FiberDual.Equivalence
 
 /-! # Exact factorizations and extensions of finite tensor categories
 
@@ -324,3 +325,30 @@ open CatLib
 #check CatLib.RelativeSequence.Extension.integral
 #check CatLib.RelativeSequence.Extension.factors
 #check CatLib.RelativeSequence.Extension.chevalley
+
+-- Corollary 5.2. The dual at a fiber functor with commutative coend.
+#check CatLib.MatrixCoefficient.cross
+#check CatLib.MatrixCoefficient.cross_basis
+#check CatLib.MatrixCoefficient.cross_natural
+#check CatLib.MatrixCoefficient.cross_unit
+#check CatLib.MatrixCoefficient.cross_tensor
+#check CatLib.MatrixCoefficient.cross_product
+#check CatLib.MatrixCoefficient.move
+#check CatLib.MatrixCoefficient.move_natural
+#check CatLib.MatrixCoefficient.move_unit
+#check CatLib.MatrixCoefficient.move_tensor
+#check CatLib.MatrixCoefficient.move_product
+#check CatLib.FiniteFiberFunctor.Dual.oplax
+#check CatLib.FiniteFiberFunctor.Dual.linear
+#check CatLib.FiniteFiberFunctor.Dual.functor
+#check CatLib.FiniteFiberFunctor.Dual.unitIso
+#check CatLib.FiniteFiberFunctor.Dual.tensorIso
+#check CatLib.FiniteFiberFunctor.Dual.monoidal
+#check CatLib.FiniteFiberFunctor.Dual.recover
+#check CatLib.FiniteFiberFunctor.Dual.intertwines
+#check CatLib.FiniteFiberFunctor.Dual.faithful
+#check CatLib.FiniteFiberFunctor.Dual.full
+#check CatLib.FiniteFiberFunctor.Dual.tensorFunctor
+#check CatLib.FiniteFiberFunctor.Dual.dimension
+#check CatLib.FiniteFiberFunctor.Dual.equivalence
+#check CatLib.FiniteFiberFunctor.Dual.model
