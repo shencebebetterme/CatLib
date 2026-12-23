@@ -11,6 +11,7 @@ import CatLib.HopfAlgebra.Exponent.FiniteOrder
 import CatLib.HopfAlgebra.Exponent.Triangular
 import CatLib.HopfAlgebra.Exponent.SkewPrimitive
 import CatLib.HopfAlgebra.QuantumDouble.Twist
+import CatLib.HopfAlgebra.Exponent.Cauchy
 
 /-! # On the exponent of finite-dimensional Hopf algebras
 
@@ -142,3 +143,14 @@ open CatLib
 #print axioms QuantumDouble.Twist.cross_action
 #print axioms QuantumDouble.Twist.map_R
 #print axioms QuantumDouble.Twist.quasitriangular_equiv
+
+-- Questions 5.1 and 5.2, including all positive characteristics.
+#print axioms HopfExponent.reflect_torsion
+#print axioms HopfExponent.ordinary_transfer
+#print axioms HopfExponent.transfer_period
+#print axioms HopfExponent.period_reflect
+#print axioms HopfExponent.lift_semisimple
+#print axioms HopfExponent.exponent_lift
+#print axioms HopfExponent.cauchy_geometric
+#print axioms HopfExponent.prime_dvd_iff
+#print axioms HopfExponent.prime_power_iff

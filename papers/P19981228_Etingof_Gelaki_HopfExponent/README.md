@@ -51,5 +51,24 @@ algebras of the two fiber functors. Naturality at the tensorator gives
 the conjugated coproduct J⁻¹ΔJ. The braided functor law on the inverse
 crossing gives the R-matrix (J₂₁)⁻¹RJ. Both identities hold over every field.
 
-Corollary 4.4 on antipodes in Yetter–Drinfeld categories and the questions
-in §5 are separate from these arguments.
+## Questions 5.1 and 5.2
+
+For a semisimple and cosemisimple Hopf algebra over any field, [the
+exponent and dimension have the same prime divisors](../../CatLib/HopfAlgebra/Exponent/Cauchy.lean).
+In particular one is a power of p exactly when the other is, including
+the zeroth power. The characteristic-zero input is the
+[Cauchy theorem of Kashina, Sommerhäuser and Zhu](../../CatLib/HopfAlgebra/HigherIndicators/Cauchy.lean).
+
+The step to positive characteristic uses the *exact* exponent of a finite
+free Hopf lift. [Period reflection](../../CatLib/HopfAlgebra/Exponent/Reflection.lean)
+applies to any finite-order operator T over the local base whose period
+N is invertible in the special fiber. If T reduces to the identity, then
+1 + T + ⋯ + Tᴺ⁻¹ reduces to N times the identity, hence is invertible.
+Multiplication by T − 1 shows T = 1. Apply this to a power of left
+convolution by the identity, with N the cube of the dimension. The
+dimension is nonzero in the residue field by semisimplicity and
+cosemisimplicity. This proves equality of the two exponents before
+applying the Cauchy theorem on the generic fiber.
+
+Corollary 4.4 on antipodes in Yetter–Drinfeld categories and Question 5.3
+are separate from these arguments.
