@@ -27,6 +27,7 @@ public import CatLib.FusionCategory.NearIntegral.Odd
 public import CatLib.FusionCategory.Dimension.Odd.Discriminant
 public import CatLib.FusionCategory.NearIntegral.CentralRestrictions
 public import CatLib.FusionCategory.NearIntegral.Spectrum.FourthTest
+public import CatLib.FusionCategory.NearIntegral.Spectrum.FilteredCoefficient
 
 /-! # Near-integral fusion
 
@@ -523,3 +524,21 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.endpoints_iff
 #check IsNearIntegralAt.Spectrum.Column.repeated_fourth
 #check IsNearIntegralAt.Spectrum.Column.commutative_of_fourth
+
+-- Proposition 4.4. Multiplicity formulas and divisibility for every centralizer simple.
+#check FusionCenter.ribbon_subcategory_sum
+#check FusionCenter.traceFilter_realization
+#check FusionCenter.filtered_link
+#check IsNearIntegralAt.Spectrum.Column.signed_link
+#check IsNearIntegralAt.Spectrum.Column.ordinary_link
+#check IsNearIntegralAt.Spectrum.Column.paired_link
+#check IsNearIntegralAt.Spectrum.Column.square_link
+#check IsNearIntegralAt.Spectrum.Column.coefficient_factor
+#check IsNearIntegralAt.Spectrum.Column.square_coefficient
+#check IsNearIntegralAt.Spectrum.Column.extreme_of_mass
+#check IsNearIntegralAt.Spectrum.Column.square_coefficient_iff
+#check IsNearIntegralAt.Spectrum.Column.repeated_coefficient
+#check IsNearIntegralAt.Spectrum.Column.commutative_of_coefficient
+#check IsNearIntegralAt.Spectrum.Column.filtered_coefficient
+#check IsNearIntegralAt.Spectrum.Column.repeated_filtered
+#check IsNearIntegralAt.Spectrum.Column.commutative_of_filtered

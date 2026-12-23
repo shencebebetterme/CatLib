@@ -64,25 +64,42 @@ two outer roots. -/
 def traceFilter (M : ℤ) (T : Finset ℤ) (y : ℂ) :=
   ∏ k ∈ T, (y^2-((k : ℂ)+2)*y+1)*((M : ℂ)+2-y)
 
+omit hm in
+theorem traceFilter_realization (T : Finset ℤ) (M : ℤ) (Z : GrothendieckRing C) :
+    ∃ V : GrothendieckRing C, ∀ i, χ i V = traceFilter M T (χ i Z) := by
+  let q (k : ℤ) := (Z^2-((k : GrothendieckRing C)+2)*Z+1)*((M : GrothendieckRing C)+2-Z)
+  induction T using Finset.induction_on with
+  | empty => exact ⟨1,by simp [traceFilter]⟩
+  | @insert k T hk ih =>
+    obtain ⟨V,v⟩ := ih
+    refine ⟨q k * V,fun i => ?_⟩
+    rw [map_mul,v]
+    simp only [traceFilter,prod_insert hk,q,map_mul,map_sub,map_pow,map_add,map_intCast,
+      map_ofNat,map_one]
+
 theorem filtered_moment (z : I) (M : ℤ) (T : Finset ℤ) :
     ∃ f : ℤ, D * (f : ℂ) = ∑ i : I, (d i)^2 *
       (((r.sMatrix ℂ z i/d i)^3 - r.sMatrix ℂ z i/d i) *
       traceFilter M T (r.sMatrix ℂ z i/d i)) := by
   let Z := of z.rep
-  let q (k : ℤ) := (Z^2-((k : GrothendieckRing C)+2)*Z+1)*((M : GrothendieckRing C)+2-Z)
   have e (i : I) : χ i Z = r.sMatrix ℂ z i / d i := by
     rw [hopfLinkCharacter_simple,ribbonTrace_id_eq_ribbonSimpleDimension,sMatrix_swap r i z]
-  have ex : ∃ V : GrothendieckRing C, ∀ i, χ i V = traceFilter M T (χ i Z) := by
-    induction T using Finset.induction_on with
-    | empty => exact ⟨1,by simp [traceFilter]⟩
-    | @insert k T hk ih =>
-      obtain ⟨V,v⟩ := ih
-      refine ⟨q k * V,fun i => ?_⟩
-      rw [map_mul,v]
-      simp only [traceFilter,prod_insert hk,q,map_mul,map_sub,map_pow,map_add,map_intCast,
-        map_ofNat,map_one]
-  obtain ⟨V,v⟩ := ex
+  obtain ⟨V,v⟩ := traceFilter_realization r T M Z
   obtain ⟨f,t⟩ := integral_moment r hm ((Z^3-Z) * V)
   exact ⟨f,by simpa only [map_mul,map_sub,map_pow,v,e] using t⟩
+
+/-- Pair the filtered square with any simple class. -/
+theorem filtered_link (z j : I) (M : ℤ) (T : Finset ℤ) :
+    ∃ f : ℤ, D * (f : ℂ) =
+      ∑ i : I, (r.sMatrix ℂ z i * r.sMatrix ℂ z i * r.sMatrix ℂ j i / d i -
+        d i * r.sMatrix ℂ j i) * traceFilter M T (r.sMatrix ℂ z i / d i) := by
+  obtain ⟨V,v⟩ := traceFilter_realization r T M (of z.rep)
+  obtain ⟨f,t⟩ := integral_moment r hm (((of z.rep)^2-1) * V * of j.rep)
+  refine ⟨f,t.trans (sum_congr rfl fun i _ => ?_)⟩
+  rw [map_mul,map_mul,map_sub,map_pow,map_one,v,hopfLinkCharacter_simple,
+    hopfLinkCharacter_simple,ribbonTrace_id_eq_ribbonSimpleDimension,
+    sMatrix_swap r i z,sMatrix_swap r i j]
+  have nz := ribbonSimpleDimension_ne_zero r i
+  field_simp
 
 end CatLib.FusionCenter
