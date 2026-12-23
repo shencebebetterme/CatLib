@@ -12,6 +12,7 @@ import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CenterProduct
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Antipodes
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CenterDuals
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Centralizable
+import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.LiftTensor
 
 /-! # The double of a Hopf monad
 
@@ -307,3 +308,16 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #print axioms CatLib.HopfDouble.Pair.lifted
 #print axioms CatLib.HopfDouble.Pair.lifted_free
 #print axioms CatLib.HopfDouble.Pair.lifted_map
+
+-- Theorem 7.4(b)–(c).
+#print axioms CatLib.HopfDouble.Pair.cross_eta
+#print axioms CatLib.HopfDouble.Pair.cross_delta
+#print axioms CatLib.HopfDouble.Pair.lifted_unit
+#print axioms CatLib.HopfDouble.Pair.lifted_free_tensor
+#print axioms CatLib.HopfDouble.Pair.lifted_crossing
+#print axioms CatLib.HopfDouble.Pair.lifted_mul
+#print axioms CatLib.HopfDouble.Pair.product_unit
+#print axioms CatLib.HopfDouble.Pair.product_mul
+#print axioms CatLib.HopfDouble.Pair.lifted_counit
+#print axioms CatLib.HopfDouble.Pair.stack_free
+#print axioms CatLib.HopfDouble.Pair.lifted_delta

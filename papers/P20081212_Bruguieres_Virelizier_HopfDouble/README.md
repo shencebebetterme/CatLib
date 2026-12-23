@@ -33,4 +33,6 @@ For any monad T, the [product of crossings](../../CatLib/CategoryTheory/Monoidal
 
 [Proposition 7.1, Corollary 7.3 and Theorem 7.4(a)](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Pair/Centralizable.lean) apply to an arbitrary endofunctor Q on T-algebras. [Restriction to free algebras](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Pair/Restriction.lean) compares the universal families for Q and Q ⋊ T. [Lifting](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Pair/Action.lean) constructs the unique T-action on the representing object making the family T-linear. [Forgetting](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Pair/Forget.lean) preserves universality by adjunction. Existence is equivalent point by point. The global lift has the action and underlying maps prescribed by the paper.
 
-The remaining scope includes the monad and tensor comparisons and the double of a pair in §7 and the further Hopf algebra and fusion-category computations of §§8–9.
+[Theorem 7.4(b)](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Pair/LiftMonad.lean) compares unit and multiplication when Q is opmonoidal. [Part (c)](../../CatLib/CategoryTheory/Monoidal/Bimonad/Double/Pair/LiftTensor.lean) compares counit and tensor maps when Q is a monad. Both proofs test the maps on free T-algebras.
+
+The remaining scope includes the distributive law and double of a pair in §7 and the further Hopf algebra and fusion-category computations of §§8–9.
