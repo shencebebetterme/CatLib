@@ -7,6 +7,7 @@ module
 
 public import CatLib.Modular.HigherGaussGalois
 public import CatLib.Modular.LocalHigherCharge
+public import CatLib.Modular.TannakianGaussSum
 public import CatLib.Modular.CenterHigherCharge
 public import CatLib.FusionCategory.Witt.HigherCharge
 
@@ -46,6 +47,15 @@ open CatLib CatLib.FusionCenter
 #check higherCentralCharge_center_mul
 #check higherGaussSum_center_coprime
 #check higherCentralCharge_center
+
+-- Theorem 5.6. Tannakian subgroups of premodular categories.
+#check LocalModules.Pointed.translate_branch
+#check LocalModules.Pointed.phase_branch
+#check LocalModules.Pointed.restrict_sum
+#check LocalModules.Pointed.integerGaussSum_pointed
+#check LocalModules.Pointed.pointed_dimension
+#check Deequivariantization.functionAlgebra_pointed
+#check Deequivariantization.higherGaussSum_tannakian
 
 -- Theorem 5.8. Ribbon algebras in modular categories.
 #check LocalModules.local_twist_occurs

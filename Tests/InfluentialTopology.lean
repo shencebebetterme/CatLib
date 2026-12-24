@@ -87,6 +87,14 @@ example {X Y : Witt.Model ℂ} [Fintype (SimpleClass X.C)] [Fintype (SimpleClass
 #print axioms higherCentralCharge_center_mul
 #print axioms higherGaussSum_center_coprime
 #print axioms higherCentralCharge_center
+#print axioms LocalModules.Pointed.translate_branch
+#print axioms LocalModules.Pointed.phase_branch
+#print axioms LocalModules.Pointed.restrict_sum
+#print axioms LocalModules.Pointed.integerGaussSum_pointed
+#print axioms LocalModules.Pointed.pointed_dimension
+#print axioms Deequivariantization.functionAlgebra_pointed
+#print axioms Deequivariantization.higherGaussSum_tannakian
+
 #print axioms LocalModules.local_twist_occurs
 #print axioms LocalModules.local_level_dvd
 #print axioms LocalModules.galois_vacuum_twist
