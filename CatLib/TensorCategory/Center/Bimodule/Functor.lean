@@ -63,17 +63,30 @@ theorem map_eq (f : Z ⟶ W) :
 variable [HasEqualizers C] [PreservesLimitsOfShape WalkingParallelPair (tensorLeft A)]
     [(tensorLeft A).ReflectsIsomorphisms]
 
+def fullyFaithfulOfMono (m : ∀ Z : Center C, ∀ X : C, Mono (X ◁ generator A Z))
+    : (inductionFunctor A).FullyFaithful where
+  preimage {Z W} := (induction_presents A Z).restrict (induction_presents A W) (m W)
+  preimage_map {Z W} f :=
+    ((induction_presents A Z).homEquiv (induction_presents A W) (m W)).symm_apply_apply f
+  map_preimage {Z W} f :=
+    ((induction_presents A Z).homEquiv (induction_presents A W) (m W)).apply_symm_apply f
+
 /-- Faithful flatness on the left and purity of the unit between
 two factors suffice for full faithfulness. -/
-def fullyFaithful (m : MiddleMono A) : (inductionFunctor A).FullyFaithful where
-  preimage {Z W} := (induction_presents A Z).restrict (induction_presents A W) m
-  preimage_map {Z W} f :=
-    ((induction_presents A Z).homEquiv (induction_presents A W) m).symm_apply_apply f
-  map_preimage {Z W} f :=
-    ((induction_presents A Z).homEquiv (induction_presents A W) m).apply_symm_apply f
+def fullyFaithful (m : MiddleMono A) : (inductionFunctor A).FullyFaithful :=
+  fullyFaithfulOfMono A (fun Z => (induction_presents A Z).whisker_mono m)
 
 variable [PreservesLimitsOfShape WalkingParallelPair (tensorRight A)]
     [(tensorRight A).ReflectsIsomorphisms]
+
+/-- With faithful flatness on both sides the coinvariant equalizer
+already detects morphisms. No middle unit hypothesis is needed. -/
+def fullyFaithfulFlat : (inductionFunctor A).FullyFaithful :=
+  fullyFaithfulOfMono A (fun Z X => by
+    let h := induction_presents A Z
+    have e : Mono (X ◁ h.toFixed ≫ X ◁ inclusion (induce A Z)) := by infer_instance
+    rw [← whiskerLeft_comp, h.toFixed_inclusion] at e
+    exact e)
 
 /-- The comparison isomorphism is determined on the coinvariant generators. -/
 def comparison (m : MiddleMono A) (P : Center (Modules A)) :

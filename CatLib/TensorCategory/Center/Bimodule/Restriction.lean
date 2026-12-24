@@ -118,10 +118,10 @@ variable [HasEqualizers C] [PreservesLimitsOfShape WalkingParallelPair (tensorLe
     [(tensorLeft A).ReflectsIsomorphisms]
 
 include h k in
-theorem original_central (m : MiddleMono A) {u : P ⟶ Q} {f : Z.1 ⟶ W.1}
+theorem original_central (mon : ∀ X : C, Mono (X ◁ j)) {u : P ⟶ Q} {f : Z.1 ⟶ W.1}
     (e : f ≫ j = i ≫ u.f.hom) (X : C) :
     f ▷ X ≫ (W.2.β X).hom = (Z.2.β X).hom ≫ X ◁ f := by
-  let := k.whisker_mono m X
+  let := mon X
   apply (cancel_mono (X ◁ j)).mp
   apply (cancel_mono (insertLeft A (X ⊗ Q.1.X))).mp
   have t := i ▷ X ≫= test_map u X
@@ -131,15 +131,15 @@ theorem original_central (m : MiddleMono A) {u : P ⟶ Q} {f : Z.1 ⟶ W.1}
   simpa only [assoc] using t
 
 /-- A map in the center of bimodules restricts to a map in the base center. -/
-def restrict (m : MiddleMono A) (u : P ⟶ Q) : Z ⟶ W where
+def restrict (m : ∀ X : C, Mono (X ◁ j)) (u : P ⟶ Q) : Z ⟶ W where
   f := h.restriction k u
   comm := h.original_central k m (h.restriction_generator k u)
 
-@[reassoc] theorem restrict_generator (m : MiddleMono A) (u : P ⟶ Q) :
+@[reassoc] theorem restrict_generator (m : ∀ X : C, Mono (X ◁ j)) (u : P ⟶ Q) :
     (h.restrict k m u).f ≫ j = i ≫ u.f.hom := h.restriction_generator k u
 
 /-- Extension and restriction are inverse on hom sets. -/
-def homEquiv (m : MiddleMono A) : (Z ⟶ W) ≃ (P ⟶ Q) where
+def homEquiv (m : ∀ X : C, Mono (X ◁ j)) : (Z ⟶ W) ≃ (P ⟶ Q) where
   toFun := h.lift k
   invFun := h.restrict k m
   left_inv f := by
