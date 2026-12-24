@@ -51,7 +51,7 @@ theorem weighted_count : ∑ b ∈ S, vacuum b * coeff b ρ = κ := by
   · intro j _ hj
     rw [(Linear.homCongr ℂ (t j) (Iso.refl _)).finrank_eq]
     exact h.no_other_constituent hj hj
-  · simp
+  · exact fun hn => (hn (mem_univ ρ)).elim
 
 theorem support_count_le : ∑ b ∈ S, coeff b ρ ≤ κ := by
   rw [← h.weighted_count]

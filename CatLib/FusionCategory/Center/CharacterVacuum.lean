@@ -55,7 +55,7 @@ theorem row_vacuum :
     have h : (χ.comp forgetRingHom) (of (centralInductionObj ℂ (𝟙_ C))) = χ (V) := by
       rw [RingHom.comp_apply,forgetRingHom_of]; rfl
     rw [← h,of_eq_sum_simples ℂ]
-    simp [zsmul_eq_mul,vacuum_induction]
+    simp only [map_sum,map_mul,map_natCast,RingHom.comp_apply,forgetRingHom_of,zsmul_eq_mul,vacuum_induction, Int.cast_natCast]
   rw [e,Finset.mul_sum,← s_fixed p hs r ht]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [← row_value p r χ b row j]

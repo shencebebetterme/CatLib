@@ -56,7 +56,7 @@ theorem eigenline_simple (b : L) (s : b.rep ⟶ centralInductionObj ℂ (𝟙_ C
         have z := h.no_other_constituent hi hj
         change (fusionMultiplicity ℂ i.rep ρ.rep j.rep : ℤ) • of j.rep = 0
         rw [z,Nat.cast_zero,zero_smul]
-      · simp
+      · exact fun hn => (hn (mem_univ ρ)).elim
     have z := congrArg (fun a => transferRepresentation p b.rep a s) f
     simp only [map_mul,Module.End.mul_apply,e,map_smul,map_zsmul,LinearMap.smul_apply] at z
     refine ⟨(n i : ℂ),smul_right_injective _ ny ?_⟩
