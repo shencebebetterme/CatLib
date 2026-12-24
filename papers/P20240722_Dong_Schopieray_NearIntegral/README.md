@@ -535,6 +535,29 @@ Then f = 1 and Nf = m²P imply P = N. Thus
 [every ordinary simple lifts](../../CatLib/FusionCategory/NearIntegral/Spectrum/OddLifts.lean).
 This argument needs no nondegeneracy hypothesis on the ordinary lifts.
 
+### Self-dual central simples at odd κ
+
+In any complex modular category of odd twist level, a simple object has
+[tensor square](../../CatLib/Modular/GaloisSquareIndicator.lean) equal to
+the multiplicity-free sum of all self-dual simples. Their second indicators
+are +1. The proof combines the cubic modular relation and Verlinde formula
+with the automorphism squaring all twists in Bantay's indicator formula.
+
+In irrational global dimension with odd κ, this simple can be taken to be
+[the Galois label z](../../CatLib/FusionCategory/NearIntegral/Spectrum/OddSquare.lean).
+Let Y consist of the self-dual central simples, and let X consist of the
+members of Y restricting entirely to copies of ρ. The signed permutation
+preserves Y. Its signs on the square of z give
+[the two equalities](../../CatLib/FusionCategory/NearIntegral/Spectrum/SelfDualMass.lean)
+
+    |Y| = 2|X|,       2 ∑_{i in X} bᵢ = N + 3.
+
+Each bᵢ in this sum is odd. [All ordinary simples lift](../../CatLib/FusionCategory/NearIntegral/Spectrum/SelfDualLifts.lean)
+exactly when |Y| = N + 3, equivalently when every i in X restricts to a
+single copy of ρ. For commutativity alone the fourth moment gives the
+weaker sufficient condition 2|Y| ≥ N + 6. This still leaves the general
+implication in Proposition 4.4 open.
+
 ### An arithmetic test for nondegeneracy
 
 Assume again N odd and Δ squarefree. Write N = t s² with t squarefree.

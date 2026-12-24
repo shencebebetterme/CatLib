@@ -47,6 +47,7 @@ import CatLib.FusionCategory.NearIntegral.Spectrum.LiftConductor
 import CatLib.FusionCategory.NearIntegral.NegativeCharacter
 import CatLib.FusionCategory.NearIntegral.TannakianCentralizer
 import CatLib.FusionCategory.NearIntegral.Spectrum.OddLifts
+import CatLib.FusionCategory.NearIntegral.Spectrum.SelfDualLifts
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -841,3 +842,22 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.parameter_one_of_odd_squarefree
 #print axioms IsNearIntegralAt.central_lifts_of_odd_squarefree
 #print axioms IsNearIntegralAt.commutative_of_odd_squarefree
+
+-- Odd twist level and self-dual central simples
+#print axioms FusionCenter.twist_row_convolution
+#print axioms FusionCenter.secondIndicator_galois_square
+#print axioms FusionCenter.galois_square_multiplicity
+#print axioms FusionCenter.odd_level_square
+#print axioms IsNearIntegralAt.Spectrum.Column.twist_square_swaps
+#print axioms IsNearIntegralAt.Spectrum.Column.twist_square_row
+#print axioms IsNearIntegralAt.Spectrum.Column.odd_square
+#print axioms IsNearIntegralAt.Spectrum.Column.square_indicator
+#print axioms IsNearIntegralAt.Spectrum.Column.square_fixed
+#print axioms IsNearIntegralAt.Spectrum.Column.selfdual_count
+#print axioms IsNearIntegralAt.Spectrum.Column.half_selfdual
+#print axioms IsNearIntegralAt.Spectrum.Column.selfdual_mass
+#print axioms IsNearIntegralAt.Spectrum.Column.selfdual_lifts_iff
+#print axioms IsNearIntegralAt.Spectrum.Column.selfdual_pure_odd
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_simple_iff
+#print axioms IsNearIntegralAt.selfdual_lift_test
+#print axioms IsNearIntegralAt.commutative_of_selfdual_count

@@ -49,6 +49,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.LiftConductor
 public import CatLib.FusionCategory.NearIntegral.NegativeCharacter
 public import CatLib.FusionCategory.NearIntegral.TannakianCentralizer
 public import CatLib.FusionCategory.NearIntegral.Spectrum.OddLifts
+public import CatLib.FusionCategory.NearIntegral.Spectrum.SelfDualLifts
 
 /-! # Near-integral fusion
 
@@ -838,3 +839,22 @@ open CatLib
 #check IsNearIntegralAt.parameter_one_of_odd_squarefree
 #check IsNearIntegralAt.central_lifts_of_odd_squarefree
 #check IsNearIntegralAt.commutative_of_odd_squarefree
+
+-- Odd twist level and self-dual central simples
+#check FusionCenter.twist_row_convolution
+#check FusionCenter.secondIndicator_galois_square
+#check FusionCenter.galois_square_multiplicity
+#check FusionCenter.odd_level_square
+#check IsNearIntegralAt.Spectrum.Column.twist_square_swaps
+#check IsNearIntegralAt.Spectrum.Column.twist_square_row
+#check IsNearIntegralAt.Spectrum.Column.odd_square
+#check IsNearIntegralAt.Spectrum.Column.square_indicator
+#check IsNearIntegralAt.Spectrum.Column.square_fixed
+#check IsNearIntegralAt.Spectrum.Column.selfdual_count
+#check IsNearIntegralAt.Spectrum.Column.half_selfdual
+#check IsNearIntegralAt.Spectrum.Column.selfdual_mass
+#check IsNearIntegralAt.Spectrum.Column.selfdual_lifts_iff
+#check IsNearIntegralAt.Spectrum.Column.selfdual_pure_odd
+#check IsNearIntegralAt.Spectrum.Column.pure_simple_iff
+#check IsNearIntegralAt.selfdual_lift_test
+#check IsNearIntegralAt.commutative_of_selfdual_count
