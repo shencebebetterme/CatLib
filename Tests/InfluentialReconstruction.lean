@@ -89,6 +89,13 @@ example {B : Type*} [Ring B] [HopfAlgebra k B] (f : B →ₐc[k] H) (hf : Functi
   rw [QuantumDouble.finrank_presented, sq]
   exact dvd_mul_of_dvd_left (finrank_dvd_of_injective_bialgHom_of_field k f hf) _
 
+-- No dimension bound on the relative module and no restriction on the field.
+example {B M : Type*} [Ring B] [HopfAlgebra k B] [AddCommGroup M] [Module k M]
+    [Module B M] [IsScalarTower k B M] (f : B →ₐc[k] H) (hf : Function.Injective f)
+    (δ : LeftCoaction k H M) (h : RelativeHopfModule.Compatible f δ) :
+    Module.Free B M :=
+  RelativeHopfModule.free f δ hf h
+
 -- Both module structures over the original field, with no finiteness input on B.
 example {B : Type*} [Ring B] [HopfAlgebra k B] (f : B →ₐc[k] H) (hf : Function.Injective f) :
     letI := Module.compHom H f.toAlgHom.toRingHom
@@ -177,3 +184,15 @@ end Hopf
 #print axioms free_of_injective_bialgHom_of_field
 #print axioms exists_right_basis_of_injective_bialgHom
 #print axioms free_right_of_injective_bialgHom
+
+-- Relative Hopf modules of arbitrary dimension.
+#print axioms RightCoaction.shear
+#print axioms RelativeHopfModule.Compatible
+#print axioms FiniteModuleRep.free_of_copies
+#print axioms RelativeHopfModule.power_equiv
+#print axioms RelativeHopfModule.free_finite
+#print axioms LeftCoaction.restrict
+#print axioms LeftCoaction.descend
+#print axioms free_of_stable_quotients
+#print axioms RelativeHopfModule.exists_finite_stable
+#print axioms RelativeHopfModule.free

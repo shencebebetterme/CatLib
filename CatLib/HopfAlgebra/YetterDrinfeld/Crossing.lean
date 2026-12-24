@@ -7,6 +7,7 @@ module
 
 public import CatLib.HopfAlgebra.YetterDrinfeld.ReconstructTensor
 public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import CatLib.HopfAlgebra.CoactionShear
 
 /-! # Crossing a comodule past a module (EGNO §7.15)
 
@@ -32,58 +33,21 @@ variable [Bialgebra k H] (ρ : H →ₐ[k] Module.End k V) (X : FiniteRightComod
 /-- Apply a linear endomorphism of the coefficient space, then act on the
 module vector without interchanging the tensor factors. -/
 def actOnSecond (s : H →ₗ[k] H) : Module.End k (X.obj ⊗[k] V) :=
-  (TensorProduct.lift (ρ.toLinearMap ∘ₗ s)).lTensor X.obj ∘ₗ
-    (TensorProduct.assoc k X.obj H V).toLinearMap ∘ₗ X.coaction.coact.rTensor V
+  RightCoaction.actOnSecond ρ X.coaction s
 
 theorem actOnSecond_tmul (s : H →ₗ[k] H) (x : X.obj) (z : V) :
     actOnSecond k H ρ X s (x ⊗ₜ[k] z) =
       ((LinearMap.applyₗ (R := k) z ∘ₗ ρ.toLinearMap ∘ₗ s).lTensor X.obj)
-        (X.coaction.coact x) := by
-  rw [actOnSecond, LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.rTensor_tmul]
-  generalize X.coaction.coact x = t
-  induction t with
-  | tmul a b => rfl
-  | add t u ht hu => simp only [TensorProduct.add_tmul, map_add, ht, hu]
+        (X.coaction.coact x) :=
+  RightCoaction.actOnSecond_tmul ρ X.coaction s x z
 
 /-- A convolution cancellation of coefficients becomes a cancellation
 of operators, by the coaction equations. -/
 theorem actOnSecond_cancel (s t : H →ₗ[k] H)
     (h : LinearMap.mul' k H ∘ₗ TensorProduct.map s t ∘ₗ comul =
       Algebra.linearMap k H ∘ₗ counit) :
-    actOnSecond k H ρ X s ∘ₗ actOnSecond k H ρ X t = LinearMap.id := by
-  refine TensorProduct.ext' fun x z => ?_
-  let eval := LinearMap.applyₗ (R := k) z ∘ₗ ρ.toLinearMap
-  let m := eval ∘ₗ LinearMap.mul' k H ∘ₗ TensorProduct.map s t
-  have step (p : X.obj ⊗[k] H) :
-      actOnSecond k H ρ X s ((eval ∘ₗ t).lTensor X.obj p) =
-        m.lTensor X.obj (TensorProduct.assoc k X.obj H H (X.coaction.coact.rTensor H p)) := by
-    induction p with
-    | add a b ha hb => simp only [map_add, ha, hb]
-    | tmul y b =>
-      rw [LinearMap.lTensor_tmul, actOnSecond_tmul, LinearMap.rTensor_tmul]
-      generalize X.coaction.coact y = q
-      induction q with
-      | add a c ha hc => simp only [map_add, TensorProduct.add_tmul, ha, hc]
-      | tmul w a =>
-        change w ⊗ₜ[k] (ρ (s a) (ρ (t b) z)) = w ⊗ₜ[k] (ρ (s a * t b) z)
-        rw [map_mul]
-        rfl
-  rw [LinearMap.comp_apply, actOnSecond_tmul]
-  change actOnSecond k H ρ X s ((eval ∘ₗ t).lTensor X.obj (X.coaction.coact x)) = x ⊗ₜ[k] z
-  rw [step]
-  have coassoc := LinearMap.congr_fun X.coaction.coassoc x
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at coassoc
-  rw [coassoc, ← LinearMap.comp_apply, ← LinearMap.lTensor_comp]
-  have hm : m ∘ₗ comul = LinearMap.toSpanSingleton k V z ∘ₗ counit := by
-    simp only [m, LinearMap.comp_assoc, h]
-    refine LinearMap.ext fun a => ?_
-    change ρ (algebraMap k H (counit (R := k) a)) z = counit (R := k) a • z
-    rw [AlgHom.commutes]
-    rfl
-  rw [hm, LinearMap.lTensor_comp, LinearMap.comp_apply]
-  have hc : (counit (R := k)).lTensor X.obj (X.coaction.coact x) = x ⊗ₜ[k] (1 : k) :=
-    LinearMap.congr_fun X.coaction.counit x
-  rw [hc, LinearMap.lTensor_tmul, LinearMap.toSpanSingleton_apply, one_smul]
+    actOnSecond k H ρ X s ∘ₗ actOnSecond k H ρ X t = LinearMap.id :=
+  RightCoaction.actOnSecond_cancel ρ X.coaction s t h
 
 /-- EGNO's crossing `γ(x ⊗ z) = ρ(x₁)z ⊗ x₀` for a right comodule. -/
 def crossing : X.obj ⊗[k] V →ₗ[k] V ⊗[k] X.obj :=
