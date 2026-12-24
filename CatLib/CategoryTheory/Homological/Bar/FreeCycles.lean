@@ -6,6 +6,7 @@ Created: 2026-12-25 07:44:56 +08:00
 module
 
 public import CatLib.CategoryTheory.Homological.Bar.ProjectiveClass
+public import CatLib.CategoryTheory.Homological.Bar.Coextension
 
 /-! # Exactness of the bar resolution for any comonad
 
@@ -39,12 +40,6 @@ private theorem degenerate_boundary (n : ℕ) (X : C) :
     CategoryTheory.Functor.map_id, sub_sub_cancel]
   exact natural ε n (T.δ.app X)
 
-omit [Preadditive C] in
-private theorem insert (f : T.obj V ⟶ X) :
-    T.δ.app V ≫ T.map f ≫ T.ε.app X = f := by
-  rw [T.ε.naturality, ← assoc, T.left_counit, id_comp]
-  rfl
-
 private theorem first_boundary (b : T.obj V ⟶ T.obj X) (hb : b ≫ T.ε.app X = 0) :
     ∃ x : T.obj V ⟶ term G 2 X, x ≫ d ε 1 X = b ∧
       ∀ ⦃Z : C⦄ (e : X ⟶ Z), b ≫ T.map e = 0 → x ≫ (power G 2).map e = 0 := by
@@ -52,7 +47,8 @@ private theorem first_boundary (b : T.obj V ⟶ T.obj X) (hb : b ≫ T.ε.app X 
   · change _ ≫ ((show T.obj (T.obj X) ⟶ T.obj X from T.map (T.ε.app X)) -
       (show T.obj (T.obj X) ⟶ T.obj X from T.ε.app (T.obj X))) = b
     rw [Preadditive.comp_sub, Preadditive.sub_comp, Preadditive.sub_comp,
-      assoc, assoc, assoc, assoc, insert, insert, ← T.map_comp, ← T.map_comp,
+      assoc, assoc]
+    erw [coextend_counit T (0 : T.obj V ⟶ T.obj X), coextend_counit T b, ← T.map_comp, ← T.map_comp,
       hb, zero_comp, sub_self, sub_sub_cancel]
   · intro Z e he
     change _ ≫ T.map (T.map e) = 0
@@ -111,7 +107,7 @@ theorem comonadResolves (X : C) : (augmented ε X).ComonadResolves T where
     induction n generalizing X with
     | zero => exact split_free T X
     | succ n ih => exact ih (T.obj X)
-  first V b := ⟨T.δ.app V ≫ T.map b, by rw [assoc]; exact insert T b⟩
+  first V b := ⟨coextend T b, coextend_counit T b⟩
   exact n V b hb := by
     obtain ⟨x, hx, -⟩ := fill T (X := X) n b hb
     exact ⟨x, hx⟩
