@@ -8,7 +8,7 @@ module
 public import CatLib.Modular.VafaCentralChargeBound
 public import CatLib.Modular.VafaDimensionBound
 public import CatLib.TensorCategory.Ribbon.Vafa.Torsion
-public import CatLib.TensorCategory.Ribbon.Vafa.QuasiUnipotent
+public import CatLib.HopfAlgebra.QuasiExponent.Categorical
 
 /-! # On Vafa's theorem for tensor categories
 
@@ -39,3 +39,15 @@ open CatLib CatLib.FusionCenter
 #check Vafa.twistUnit_isOfFinOrder
 #check modular_twistPeriod_divides_five_halves
 #check centralChargeOrder_divides_five_halves
+
+-- Section 6, including Propositions 6.1 and 6.3.
+#check BraidingPeriod.of_separator
+#check BraidingPeriod.uniform_iff
+#check BraidingPeriod.leastPeriod_spec
+#check quasiExponent_spec
+#check QuasiExponent.categorical
+#check quasiExponent_center
+#check quasiExponent_dual
+#check multifusionCategory_center
+#check monodromy_period
+#check quasiExponent_semisimple

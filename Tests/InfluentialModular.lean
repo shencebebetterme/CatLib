@@ -177,6 +177,17 @@ end ComplexModular
 #print axioms Vafa.twistUnit_isOfFinOrder
 #print axioms modular_twistPeriod_divides_five_halves
 #print axioms centralChargeOrder_divides_five_halves
+
+#print axioms BraidingPeriod.of_separator
+#print axioms BraidingPeriod.uniform_iff
+#print axioms BraidingPeriod.leastPeriod_spec
+#print axioms quasiExponent_spec
+#print axioms QuasiExponent.categorical
+#print axioms quasiExponent_center
+#print axioms quasiExponent_dual
+#print axioms multifusionCategory_center
+#print axioms monodromy_period
+#print axioms quasiExponent_semisimple
 #print axioms ModularDatum.galois_columns
 #print axioms ribbon_galois_signed_permutation
 #print axioms ribbon_galois_parity

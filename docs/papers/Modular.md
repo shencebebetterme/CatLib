@@ -94,6 +94,10 @@ The [Casimir](../../CatLib/TensorCategory/Ribbon/Casimir.lean) is the Drinfeld m
 
 **Theorem 5.1.** In characteristic zero, the common order `N` of the simple twists of a modular category satisfies `δ⁵/N` integral over ℤ. This restricts possible twist orders even when `D` is nonintegral. [`modular_twistPeriod_divides_five_halves`](../../CatLib/Modular/VafaDimensionBound.lean) and the [multiplicative central-charge bound](../../CatLib/Modular/VafaCentralChargeBound.lean) cover the semisimple bounds.
 
+**Propositions 6.1 and 6.3.** The [quasi-exponent](../../CatLib/TensorCategory/Center/QuasiExponent.lean) is the least positive power making the double braiding in the center unipotent. Testing a [single generator pair](../../CatLib/TensorCategory/Ribbon/Vafa/UniformPeriod.lean) supplies a uniform nilpotence index, so the definition agrees with the pointwise condition. For representations of a finite-dimensional Hopf algebra over a characteristic-zero field it [equals the Hopf quasi-exponent](../../CatLib/HopfAlgebra/QuasiExponent/Categorical.lean).
+
+For finite tensor categories over an algebraically closed field it is unchanged on passing to the center. The module-dual equality uses the canonical braiding-reversing equivalence of centers for a nonzero linear module category. These comparisons use the usual finite tensor convention with simple unit. Over an algebraically closed field of characteristic zero, the [center of a multifusion category is multifusion](../../CatLib/FusionCategory/Center/Multifusion.lean), and the indicated power of its double braiding is already the identity.
+
 <a id="p06"></a>
 
 ### 06 · A. Coste and T. Gannon, [Remarks on Galois symmetry in rational conformal field theories](https://doi.org/10.1016/0370-2693(94)91226-2) (1994)
