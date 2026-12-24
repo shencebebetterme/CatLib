@@ -77,6 +77,17 @@ theorem mono_embed (n : ℕ) : Mono (P.embed n) := by
   | zero => exact inferInstanceAs (Mono (𝟙 (P.obj 0)))
   | succ n => exact (hP.exact (n+1)).mono_fromOpcycles
 
+theorem tail_exact (m : ℕ) :
+    (ShortComplex.mk _ _ (P.d_project m)).Exact := by
+  let c : ShortComplex.mk _ _ (P.d_project m) ⟶ P.part m :=
+    { τ₁ := 𝟙 _
+      τ₂ := 𝟙 _
+      τ₃ := P.embed m
+      comm₁₂ := by simp [part]
+      comm₂₃ := by simp [part] }
+  let := hP.mono_embed m
+  exact (ShortComplex.exact_iff_of_epi_of_isIso_of_mono c).mpr (hP.exact m)
+
 theorem shortExact (n : ℕ) : (P.stage n).ShortExact := by
   let S := ShortComplex.mk _ _ (P.d_project n)
   let b : S ⟶ P.stage n :=
@@ -85,16 +96,7 @@ theorem shortExact (n : ℕ) : (P.stage n).ShortExact := by
       τ₃ := 𝟙 _
       comm₁₂ := by simp [S, stage]
       comm₂₃ := by simp [S, stage] }
-  have h : S.Exact := by
-    let c : S ⟶ P.part n :=
-      { τ₁ := 𝟙 _
-        τ₂ := 𝟙 _
-        τ₃ := P.embed n
-        comm₁₂ := by simp [S, part]
-        comm₂₃ := by simp [S, part] }
-    let := hP.mono_embed n
-    exact (ShortComplex.exact_iff_of_epi_of_isIso_of_mono c).mpr (hP.exact n)
-  exact { exact := (ShortComplex.exact_iff_of_epi_of_isIso_of_mono b).mp h
+  exact { exact := (ShortComplex.exact_iff_of_epi_of_isIso_of_mono b).mp (hP.tail_exact n)
           mono_f := hP.mono_embed (n+1)
           epi_g := hP.epi_project n }
 
