@@ -41,7 +41,7 @@ theorem nonempty_iso {D V : C} (t : Pairing k D) (u : Pairing k V) : Nonempty (D
 
 end Radford.Pairing
 
-variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C]
+variable (k : Type*) [Field k] (C : Type*) [Category* C]
     [FiniteTensorCategory k C]
 
 /-- With simple unit, the projective-Hom formulation is precisely EGNO 6.5.7. -/

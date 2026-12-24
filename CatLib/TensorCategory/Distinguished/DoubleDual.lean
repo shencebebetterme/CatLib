@@ -43,7 +43,7 @@ end Covers
 
 namespace IsDistinguishedObject
 
-variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+variable (k : Type*) [Field k] {C : Type*} [Category* C]
     [FiniteTensorCategory k C] {D : C} (hD : IsDistinguishedObject D)
 include hD
 

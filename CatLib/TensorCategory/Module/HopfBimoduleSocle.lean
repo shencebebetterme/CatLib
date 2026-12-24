@@ -32,31 +32,8 @@ include k in
 /-- The action on a simple subobject and on a simple top is by one scalar. -/
 theorem scalar_top_socle {P S X : C} [Simple S] [Simple X] {p : P ⟶ X}
     (hp : IsProjectiveCover p) (i : S ⟶ P) [Mono i] (a : P ⟶ P) :
-    ∃ r : k, i ≫ a = r • i ∧ a ≫ p = r • p := by
-  have := hp.projective
-  have := injective_of_projective P
-  obtain ⟨r, hr⟩ : ∃ r : k, i ≫ a = r • i := by
-    by_cases ha : i ≫ a = 0
-    · exact ⟨0, by simp [ha]⟩
-    have := mono_of_nonzero_from_simple ha
-    have hs : Simple (Subobject.mk i : C) := Simple.of_iso (Subobject.underlyingIso i)
-    have ht : Simple (Subobject.mk (i ≫ a) : C) := Simple.of_iso (Subobject.underlyingIso _)
-    have h := (LocallyFinite.finite_length (k := k) P).simple_subobject_le
-      (hp.indecomposable k) _ _ ht hs
-    obtain ⟨r, hr⟩ := (split_of_isAlgClosed C k S).surjective
-      (End.of (Subobject.ofMkLEMk _ _ h))
-    refine ⟨r, ?_⟩
-    have h' : r • 𝟙 S = Subobject.ofMkLEMk _ _ h := congrArg End.asHom hr
-    rw [← Category.id_comp i, ← Linear.smul_comp, h', Subobject.ofMkLEMk_comp, Category.id_comp]
-  refine ⟨r, hr, ?_⟩
-  by_contra hn
-  let b := a - r • 𝟙 P
-  have nz : b ≫ p ≠ 0 := by simpa [b, Preadditive.sub_comp, Linear.smul_comp, sub_eq_zero] using hn
-  have := epi_of_nonzero_to_simple nz
-  have := hp.epi_of_comp k b
-  have := isIso_of_epi_end k b
-  have hz : i ≫ b = 0 := by simp [b, Preadditive.comp_sub, Linear.comp_smul, hr]
-  exact Simple.not_isZero S (IsZero.of_mono_eq_zero _ hz)
+    ∃ r : k, i ≫ a = r • i ∧ a ≫ p = r • p :=
+  hp.scalar_top_socle_of_split k i (split_of_isAlgClosed C k S).surjective a
 
 variable {E : Type w} [Category.{v} E] [Abelian E] [Linear k E]
     (J : C × C ⥤ E)

@@ -86,7 +86,7 @@ def powerComparison (h : Coherent b) (w : 𝟙_ C ≅ G.obj (𝟙_ C)) {n : ℕ}
 
 section Finite
 
-variable (k : Type*) [Field k] [IsAlgClosed k] {A : Type*} [Category* A]
+variable (k : Type*) [Field k] {A : Type*} [Category* A]
   [FiniteTensorCategory k A] {T : A} (hT : IsDistinguishedObject T)
 
 /-- The tensor isomorphism of (7.64) with Mathlib's monoidal functor laws. -/

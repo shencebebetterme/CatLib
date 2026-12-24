@@ -20,7 +20,7 @@ namespace CatLib.FusionCenter
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
 universe u v
-variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type u) [Category.{v} C]
+variable (k : Type*) [Field k] (C : Type u) [Category.{v} C]
   [FiniteTensorCategory k C] [BraidedCategory C] {P : Type*} [Category* P]
   [Abelian P] [Linear k P] (T : DeligneTensorProduct.{v,max u v} k C C P)
 
@@ -65,14 +65,20 @@ theorem simple_iso_of_exterior_swap (X Y : C) [Simple X] [Simple Y]
   have zero : IsZero (W.obj.obj (Y,X)) := by
     apply (FiniteCopower.isZero_iff_finrank_eq_zero k (𝟙_ (Center C))
       ((A ⟶ Y) ⊗[k] (B ⟶ X)) U).mpr
+    have : Subsingleton (X ⟶ Y) := by
+      apply subsingleton_of_forall_eq (0 : X ⟶ Y)
+      intro f
+      by_contra ne
+      have := isIso_of_hom_simple ne
+      exact hn.false (asIso f)
     rw [Module.finrank_tensorProduct, ← (hp.homToSimpleEquiv k Y).finrank_eq,
-      finrank_hom_simple_simple_eq_zero_of_not_iso k hn.false, zero_mul]
-  have := (FiniteCopower.isZero_iff_finrank_eq_zero k (𝟙_ (Center C))
+      Module.finrank_zero_of_subsingleton, zero_mul]
+  have hz := (FiniteCopower.isZero_iff_finrank_eq_zero k (𝟙_ (Center C))
     ((A ⟶ X) ⊗[k] (B ⟶ Y)) U).mp (zero.of_iso e)
   rw [Module.finrank_tensorProduct, ← (hp.homToSimpleEquiv k X).finrank_eq,
-    ← (hq.homToSimpleEquiv k Y).finrank_eq, finrank_endomorphism_simple_eq_one k X,
-    finrank_endomorphism_simple_eq_one k Y] at this
-  contradiction
+    ← (hq.homToSimpleEquiv k Y).finrank_eq] at hz
+  exact (Nat.mul_pos (Module.finrank_pos_iff_exists_ne_zero.mpr ⟨𝟙 X, id_nonzero X⟩)
+    (Module.finrank_pos_iff_exists_ne_zero.mpr ⟨𝟙 Y, id_nonzero Y⟩)).ne' hz
 
 /-- In a factorizable finite tensor category, every transparent simple
 object represents the tensor unit. -/

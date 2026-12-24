@@ -5,7 +5,7 @@ Created: 2026-12-11 21:12:09 +08:00
 -/
 module
 
-public import CatLib.TensorCategory.Distinguished.Duality
+public import CatLib.TensorCategory.Distinguished.SplitSocle
 public import CatLib.CategoryTheory.Semisimple.Multiplicity
 
 /-! # The distinguished simple object of a finite tensor category (EGNO §6.4)
@@ -28,16 +28,17 @@ section
 variable (k : Type*) [Field k] {C : Type*} [Category* C] [Abelian C] [Linear k C]
   [LocallyFinite k C]
 
-/-- An indecomposable projective maps to a given simple in a line if it is
+/-- An indecomposable projective maps to a split simple in a line if it is
 the cover of that simple, and otherwise only by zero. -/
-theorem IsProjectiveCover.finrank_hom_of_indecomposable [IsAlgClosed k]
+theorem IsProjectiveCover.finrank_hom_of_indecomposable_of_split
     {P X : C} [Simple X] {p : P ⟶ X} (hp : IsProjectiveCover p)
+    (split : Module.finrank k (X ⟶ X) = 1)
     {T : C} [Projective T] (h : Indecomposable T) :
     Module.finrank k (T ⟶ X) = if Nonempty (T ≅ P) then 1 else 0 := by
   split_ifs with e
   · obtain ⟨i⟩ := e
     rw [(Linear.homCongr k i (Iso.refl X)).finrank_eq, ← (hp.homToSimpleEquiv k X).finrank_eq]
-    exact finrank_endomorphism_simple_eq_one k X
+    exact split
   · have : Subsingleton (T ⟶ X) := by
       apply subsingleton_of_forall_eq (0 : T ⟶ X)
       intro f
@@ -45,6 +46,14 @@ theorem IsProjectiveCover.finrank_hom_of_indecomposable [IsAlgClosed k]
       have := epi_of_nonzero_to_simple hf
       exact e ((isProjectiveCover_of_indecomposable k h f).nonempty_iso k hp)
     exact Module.finrank_zero_of_subsingleton
+
+/-- An indecomposable projective maps to a given simple in a line if it is
+the cover of that simple, and otherwise only by zero. -/
+theorem IsProjectiveCover.finrank_hom_of_indecomposable [IsAlgClosed k]
+    {P X : C} [Simple X] {p : P ⟶ X} (hp : IsProjectiveCover p)
+    {T : C} [Projective T] (h : Indecomposable T) :
+    Module.finrank k (T ⟶ X) = if Nonempty (T ≅ P) then 1 else 0 :=
+  hp.finrank_hom_of_indecomposable_of_split k (finrank_endomorphism_simple_eq_one k X) h
 
 variable [MonoidalCategory C] [RigidCategory C]
 
@@ -77,7 +86,7 @@ theorem exists_distinguishedObject : ∃ D : C, IsDistinguishedObject D := by
 end
 
 namespace IsDistinguishedObject
-variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+variable (k : Type*) [Field k] {C : Type*} [Category* C]
     [FiniteTensorCategory k C] {D : C} (hD : IsDistinguishedObject D)
 
 include hD in
@@ -85,6 +94,10 @@ include hD in
 T is the right dual of the unit cover. -/
 theorem finrank_hom_of_indecomposable {T : C} [Projective T] (h : Indecomposable T) :
     Module.finrank k (T ⟶ D) = Module.finrank k (𝟙_ C ⟶ T) := by
+  have d := hD.finrank_end k
+  have u : Module.finrank k (𝟙_ C ⟶ 𝟙_ C) = 1 :=
+    (End.linearEquiv (R := k) (X := 𝟙_ C)).finrank_eq.symm.trans
+      (Module.finrank_of_bijective_algebraMap (RingCategory.unit_scalars (k := k) (C := C)))
   obtain ⟨sD, P, p, q, hp, hq⟩ := hD
   have := RingCategory.simpleUnit (C := C) k
   have := projective_leftDual T
@@ -99,8 +112,9 @@ theorem finrank_hom_of_indecomposable {T : C} [Projective T] (h : Indecomposable
       exact ⟨leftDualIso (LeftRigidCategory.leftDual T).exact (exactPairingCongrRight (X := P) i)⟩
     · rintro ⟨i⟩
       exact ⟨rightDualIso (exactPairingCongrLeft (Y := T) i.symm) (RightRigidCategory.rightDual P).exact⟩
-  rw [← e.finrank_eq, hq.finrank_hom_of_indecomposable k h,
-    hp.finrank_hom_of_indecomposable k (indecomposable_leftDual h), if_congr iff rfl rfl]
+  rw [← e.finrank_eq, hq.finrank_hom_of_indecomposable_of_split k d h,
+    hp.finrank_hom_of_indecomposable_of_split k u (indecomposable_leftDual h),
+    if_congr iff rfl rfl]
 
 include hD in
 /-- For a projective T the multiplicity of the distinguished cover counts

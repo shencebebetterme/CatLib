@@ -24,7 +24,7 @@ open CategoryTheory MonoidalCategory
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance 2000] LeftRigidCategory.leftDual RightRigidCategory.rightDual
 
-variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+variable (k : Type*) [Field k] {C : Type*} [Category* C]
   [FiniteTensorCategory k C] {D : C} (hD : IsDistinguishedObject D)
 
 /-- The comparison before cancelling the distinguished object. -/

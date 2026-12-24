@@ -61,7 +61,7 @@ theorem centralizes (U : C) : Centralizes D U := by
 end Pairing
 
 section
-variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+variable (k : Type*) [Field k] {C : Type*} [Category* C]
     [FiniteTensorCategory k C] [BraidedCategory C] {D : C} (hD : IsDistinguishedObject D)
 
 include hD in

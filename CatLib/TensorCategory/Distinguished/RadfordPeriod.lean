@@ -127,7 +127,7 @@ def doublePeriod {n : ℕ} (u : TensorComparison (powerTensor (leftTensorator C)
 
 section Finite
 
-variable (k : Type*) [Field k] [IsAlgClosed k] {B : Type*} [Category* B] [FiniteTensorCategory k B]
+variable (k : Type*) [Field k] {B : Type*} [Category* B] [FiniteTensorCategory k B]
 
 include k in
 /-- Radford's formula gives a period twice any tensor order of the
@@ -167,7 +167,7 @@ section Least
 
 open scoped Classical
 
-variable (k : Type*) [Field k] [IsAlgClosed k] (B : Type*) [Category* B]
+variable (k : Type*) [Field k] (B : Type*) [Category* B]
   [FiniteTensorCategory k B]
 
 /-- Shimizu's m(C), computed with the tensorators of Radford's formula. -/

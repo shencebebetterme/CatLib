@@ -33,7 +33,7 @@ private theorem cancelCrossing_braiding {D U V : C} [HasRightDual D] (h : IsTens
   simp only [eq, whiskerLeft_comp, Category.assoc]
   rw [reassoc_of% nat, Iso.hom_inv_id, Category.comp_id]
 
-variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+variable (k : Type*) [Field k] {C : Type*} [Category* C]
     [FiniteTensorCategory k C] [BraidedCategory C] {D : C} (hD : IsDistinguishedObject D)
 
 /-- Theorem 8.10.7, equation (8.36). After applying the braiding and the

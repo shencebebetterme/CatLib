@@ -77,7 +77,7 @@ end Pairing
 variable (k C) in
 theorem modular_invertible : IsTensorInvertible (modular k C) := (modularPair k C).invertible
 
-theorem modular_distinguished [IsAlgClosed k] {M : Type*} [Category* M] [FiniteTensorCategory k M]
+theorem modular_distinguished {M : Type*} [Category* M] [FiniteTensorCategory k M]
     {D : M} (h : IsDistinguishedObject D) : Nonempty (modular k M ≅ D) :=
   (modularPair k M).unique (pairing k h)
 

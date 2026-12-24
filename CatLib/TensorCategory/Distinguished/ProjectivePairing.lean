@@ -34,7 +34,7 @@ structure Pairing (k : Type*) [Field k] {C : Type*} [Category* C] [FiniteMultite
     form P (f ≫ g) a = form Q g (a ≫ f)
 
 section Cover
-variable [IsAlgClosed k] [Simple D] {Q : C} {p : Q ⟶ D} (hp : IsProjectiveCover p)
+variable [Simple D] {Q : C} {p : Q ⟶ D} (hp : IsProjectiveCover p)
   (i : 𝟙_ C ⟶ Q) [Mono i]
 
 include hp i in
@@ -44,7 +44,8 @@ theorem kills_socle {P : C} [Projective P] (x : P ⟶ Q) (hx : x ≫ p = 0)
   have := RingCategory.simpleUnit (C := C) k
   have := injective_of_projective P
   let b := Injective.factorThru a i
-  obtain ⟨r, hr, h⟩ := HopfBimodule.scalar_top_socle k hp i (b ≫ x)
+  obtain ⟨r, hr, h⟩ := hp.scalar_top_socle_of_split k i
+    (RingCategory.unit_scalars (k := k) (C := C)).surjective (b ≫ x)
   have z : r • p = 0 := by rw [← h, Category.assoc, hx, comp_zero]
   have := hp.epi
   have np : p ≠ 0 := fun e => Simple.not_isZero _ (IsZero.of_epi_eq_zero p e)
@@ -99,7 +100,7 @@ theorem coverForm_injective (P : C) [Projective P] : Function.Injective (coverFo
 end Cover
 
 /-- Upgrade the dimension identity of §6.4 to a natural perfect pairing. -/
-def pairing (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+def pairing (k : Type*) [Field k] {C : Type*} [Category* C]
     [FiniteTensorCategory k C] {D : C} (h : IsDistinguishedObject D) : Pairing k D := by
   apply Classical.choice
   have := h.1
@@ -109,7 +110,7 @@ def pairing (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
   have := hp.epi
   have d : Module.finrank k (𝟙_ C ⟶ Q) = 1 := by
     rw [← h.finrank_hom k, ← (hp.homToSimpleEquiv k D).finrank_eq]
-    exact finrank_endomorphism_simple_eq_one k D
+    exact h.finrank_end k
   obtain ⟨i, ni, _⟩ := finrank_eq_one_iff'.mp d
   have := mono_of_nonzero_from_simple ni
   let ℓ : (𝟙_ C ⟶ Q) ≃ₗ[k] k := LinearEquiv.ofFinrankEq _ _ (d.trans (Module.finrank_self k).symm)
