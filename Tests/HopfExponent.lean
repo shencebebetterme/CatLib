@@ -13,6 +13,7 @@ import CatLib.HopfAlgebra.Exponent.SkewPrimitive
 import CatLib.HopfAlgebra.QuantumDouble.Twist
 import CatLib.HopfAlgebra.Exponent.Cauchy
 import CatLib.HopfAlgebra.Exponent.AntipodeSquare
+import CatLib.HopfAlgebra.Exponent.Involutivity
 
 /-! # On the exponent of finite-dimensional Hopf algebras
 
@@ -169,3 +170,63 @@ open CatLib
 #print axioms HopfExponent.Coaction.coinvariant_coordinates
 #print axioms HopfExponent.Coaction.coinvariant_cubic
 #print axioms HopfExponent.Coaction.coinvariant_triangular
+
+-- Corollary 4.4 from a braided Hopf algebra and the exact involutivity criterion.
+#print axioms YetterDrinfeld.Bosonization.relation_apply
+#print axioms YetterDrinfeld.Bosonization.cross_mul
+#print axioms YetterDrinfeld.Bosonization.p_j
+#print axioms YetterDrinfeld.Bosonization.p_left
+#print axioms YetterDrinfeld.Bosonization.p_right
+#print axioms YetterDrinfeld.Bosonization.π_i
+#print axioms YetterDrinfeld.Bosonization.π_j
+#print axioms YetterDrinfeld.Bosonization.C_mul_J
+#print axioms YetterDrinfeld.Bosonization.delta_mul
+#print axioms YetterDrinfeld.Bosonization.delta_one
+#print axioms YetterDrinfeld.Bosonization.delta_apply
+#print axioms YetterDrinfeld.Bosonization.reassoc
+#print axioms YetterDrinfeld.Bosonization.I_mul_J
+#print axioms YetterDrinfeld.Bosonization.I_mul_C
+#print axioms YetterDrinfeld.Bosonization.cross_delta
+#print axioms YetterDrinfeld.Bosonization.coproduct_i
+#print axioms YetterDrinfeld.Bosonization.coproduct_j
+#print axioms YetterDrinfeld.Bosonization.Q_apply
+#print axioms YetterDrinfeld.Bosonization.last_C
+#print axioms YetterDrinfeld.Bosonization.coassoc_i
+#print axioms YetterDrinfeld.Bosonization.coassoc_j
+#print axioms YetterDrinfeld.Bosonization.left_i
+#print axioms YetterDrinfeld.Bosonization.left_j
+#print axioms YetterDrinfeld.Bosonization.right_i
+#print axioms YetterDrinfeld.Bosonization.right_j
+#print axioms YetterDrinfeld.Bosonization.bialgebra
+#print axioms YetterDrinfeld.Bosonization.inclusion
+#print axioms YetterDrinfeld.Bosonization.p_first_j
+#print axioms YetterDrinfeld.Bosonization.p_first
+#print axioms YetterDrinfeld.Bosonization.π_first_j
+#print axioms YetterDrinfeld.Bosonization.π_comul_j
+#print axioms YetterDrinfeld.Bosonization.π_comul_i
+#print axioms YetterDrinfeld.Bosonization.projection
+#print axioms YetterDrinfeld.Bosonization.comul_p
+#print axioms YetterDrinfeld.Bosonization.counit_p
+#print axioms YetterDrinfeld.Bosonization.forget
+#print axioms YetterDrinfeld.Bosonization.tensor_prod
+#print axioms YetterDrinfeld.Bosonization.normal
+#print axioms YetterDrinfeld.Bosonization.factor
+#print axioms YetterDrinfeld.Bosonization.hopf
+#print axioms YetterDrinfeld.Bosonization.cancel_base
+#print axioms YetterDrinfeld.Bosonization.antipode_j
+#print axioms YetterDrinfeld.Bosonization.right_integral
+#print axioms YetterDrinfeld.Bosonization.maschke_right
+#print axioms YetterDrinfeld.Bosonization.semisimple
+#print axioms YetterDrinfeld.Bosonization.fromV_mul
+#print axioms YetterDrinfeld.Bosonization.fromH_mul
+#print axioms YetterDrinfeld.Bosonization.dual_integral
+#print axioms YetterDrinfeld.Bosonization.cosemisimple
+#print axioms YetterDrinfeld.Bosonization.coordinates
+#print axioms YetterDrinfeld.Bosonization.braided_cubic
+#print axioms YetterDrinfeld.Bosonization.braided_order
+#print axioms YetterDrinfeld.Bosonization.braided_cubic_charZero
+#print axioms YetterDrinfeld.Bosonization.braided_triangular
+#print axioms YetterDrinfeld.TrivialHopf.braided
+#print axioms HopfExponent.cosemisimple_base
+#print axioms HopfExponent.braidedCubic_iff
+#print axioms HopfExponent.braidedCubic_charZero

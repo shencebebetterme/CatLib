@@ -13,6 +13,7 @@ public import CatLib.HopfAlgebra.Exponent.SkewPrimitive
 public import CatLib.HopfAlgebra.QuantumDouble.Twist
 public import CatLib.HopfAlgebra.Exponent.Cauchy
 public import CatLib.HopfAlgebra.Exponent.AntipodeSquare
+public import CatLib.HopfAlgebra.Exponent.Involutivity
 
 /-! # On the exponent of finite-dimensional Hopf algebras
 
@@ -169,3 +170,63 @@ open CatLib
 #check HopfExponent.Coaction.coinvariant_coordinates
 #check HopfExponent.Coaction.coinvariant_cubic
 #check HopfExponent.Coaction.coinvariant_triangular
+
+-- Corollary 4.4 from a braided Hopf algebra and the exact involutivity criterion.
+#check YetterDrinfeld.Bosonization.relation_apply
+#check YetterDrinfeld.Bosonization.cross_mul
+#check YetterDrinfeld.Bosonization.p_j
+#check YetterDrinfeld.Bosonization.p_left
+#check YetterDrinfeld.Bosonization.p_right
+#check YetterDrinfeld.Bosonization.π_i
+#check YetterDrinfeld.Bosonization.π_j
+#check YetterDrinfeld.Bosonization.C_mul_J
+#check YetterDrinfeld.Bosonization.delta_mul
+#check YetterDrinfeld.Bosonization.delta_one
+#check YetterDrinfeld.Bosonization.delta_apply
+#check YetterDrinfeld.Bosonization.reassoc
+#check YetterDrinfeld.Bosonization.I_mul_J
+#check YetterDrinfeld.Bosonization.I_mul_C
+#check YetterDrinfeld.Bosonization.cross_delta
+#check YetterDrinfeld.Bosonization.coproduct_i
+#check YetterDrinfeld.Bosonization.coproduct_j
+#check YetterDrinfeld.Bosonization.Q_apply
+#check YetterDrinfeld.Bosonization.last_C
+#check YetterDrinfeld.Bosonization.coassoc_i
+#check YetterDrinfeld.Bosonization.coassoc_j
+#check YetterDrinfeld.Bosonization.left_i
+#check YetterDrinfeld.Bosonization.left_j
+#check YetterDrinfeld.Bosonization.right_i
+#check YetterDrinfeld.Bosonization.right_j
+#check YetterDrinfeld.Bosonization.bialgebra
+#check YetterDrinfeld.Bosonization.inclusion
+#check YetterDrinfeld.Bosonization.p_first_j
+#check YetterDrinfeld.Bosonization.p_first
+#check YetterDrinfeld.Bosonization.π_first_j
+#check YetterDrinfeld.Bosonization.π_comul_j
+#check YetterDrinfeld.Bosonization.π_comul_i
+#check YetterDrinfeld.Bosonization.projection
+#check YetterDrinfeld.Bosonization.comul_p
+#check YetterDrinfeld.Bosonization.counit_p
+#check YetterDrinfeld.Bosonization.forget
+#check YetterDrinfeld.Bosonization.tensor_prod
+#check YetterDrinfeld.Bosonization.normal
+#check YetterDrinfeld.Bosonization.factor
+#check YetterDrinfeld.Bosonization.hopf
+#check YetterDrinfeld.Bosonization.cancel_base
+#check YetterDrinfeld.Bosonization.antipode_j
+#check YetterDrinfeld.Bosonization.right_integral
+#check YetterDrinfeld.Bosonization.maschke_right
+#check YetterDrinfeld.Bosonization.semisimple
+#check YetterDrinfeld.Bosonization.fromV_mul
+#check YetterDrinfeld.Bosonization.fromH_mul
+#check YetterDrinfeld.Bosonization.dual_integral
+#check YetterDrinfeld.Bosonization.cosemisimple
+#check YetterDrinfeld.Bosonization.coordinates
+#check YetterDrinfeld.Bosonization.braided_cubic
+#check YetterDrinfeld.Bosonization.braided_order
+#check YetterDrinfeld.Bosonization.braided_cubic_charZero
+#check YetterDrinfeld.Bosonization.braided_triangular
+#check YetterDrinfeld.TrivialHopf.braided
+#check HopfExponent.cosemisimple_base
+#check HopfExponent.braidedCubic_iff
+#check HopfExponent.braidedCubic_charZero

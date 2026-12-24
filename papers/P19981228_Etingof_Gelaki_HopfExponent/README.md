@@ -84,8 +84,25 @@ the coaction coefficient x₋₁ on x₀. [Iteration](../../CatLib/HopfAlgebra/E
 takes convolution powers of the identity on H because the braided
 antipode is colinear. This gives the intermediate divisor 2 exp H.
 
-This proves the bounds in the split projection presentation. The passage
-from an abstract braided Hopf algebra to the ambient algebra is separate.
-The positive characteristic proof uses cosemisimplicity of A. The printed
-statement assumes only semisimplicity of the braided Hopf algebra, which
-for H equal to the ground field would already imply involutivity.
+Starting from a [braided Hopf algebra V](../../CatLib/HopfAlgebra/YetterDrinfeld/BraidedHopfAlgebra.lean)
+over H, CatLib constructs the [bosonization V # H](../../CatLib/HopfAlgebra/Bosonization/Hopf.lean).
+The two coalgebra projections recover the tensor coordinates and factor
+the identity into two convolution units. Inverting the factors gives the
+ordinary antipode. Normalized right integrals prove that
+[semisimplicity](../../CatLib/HopfAlgebra/Bosonization/Semisimple.lean)
+and [cosemisimplicity](../../CatLib/HopfAlgebra/Bosonization/Cosemisimple.lean)
+each pass from the two factors to V # H.
+
+[The resulting bounds](../../CatLib/HopfAlgebra/Exponent/Braided.lean)
+start directly from V and H. In characteristic zero, finite dimension and
+semisimplicity of both suffice for the cubic bound and for the sharper
+bound when H is triangular. In arbitrary characteristic, `braided_cubic`
+also assumes cosemisimplicity of both.
+
+[Corollary 4.4](https://arxiv.org/pdf/math/9812151v2#page=6) assumes
+cosemisimplicity only for H. Over each field k, [`braidedCubic_iff`](../../CatLib/HopfAlgebra/Exponent/Involutivity.lean)
+proves that the printed cubic assertion for all H and V is equivalent to
+involutivity of every finite-dimensional semisimple ordinary Hopf algebra
+over k. One implication specializes to H = k and the trivial action and
+coaction. The other applies involutivity to V # H. The general positive
+characteristic assertion remains unresolved here.
