@@ -6,6 +6,7 @@ Created: 2026-12-24 18:55:31 +08:00
 module
 
 public import CatLib.FusionRing.Analysis.FourierPair
+public import CatLib.LinearAlgebra.PositiveTraceScale
 
 /-! # Gauge changes of fusion bialgebras
 
@@ -22,15 +23,6 @@ open scoped ComplexOrder Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 600000
 variable {I A : Type*} [Fintype I] [Ring A] [Algebra ℂ A] [StarRing A] [StarModule ℂ A]
-
-theorem IsPositiveTrace.scale {t : A →ₗ[ℂ] ℂ} (ht : IsPositiveTrace t)
-    {a : ℝ} (ha : 0 < a) : IsPositiveTrace ((a : ℂ) • t) := by
-  refine ⟨fun x y => by simp only [LinearMap.smul_apply,ht.1 x y],fun x => ?_,fun x hx => ?_⟩
-  · rw [LinearMap.smul_apply,LinearMap.smul_apply,ht.2.1,star_smul,
-      Complex.star_def,Complex.conj_ofReal]
-  · obtain ⟨r,p,e⟩ := ht.2.2 x hx
-    refine ⟨a*r,mul_pos ha p,?_⟩
-    rw [LinearMap.smul_apply,e,smul_eq_mul,Complex.ofReal_mul]
 
 namespace FourierPair
 variable (P : FourierPair I A) {a b c : ℝ}
