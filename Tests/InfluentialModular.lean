@@ -16,6 +16,7 @@ import papers.P2008_Ng_Schauenburg_CongruenceSubgroups.Main
 import papers.P2001_Bantay_KernelOfModularRepresentation.Main
 import papers.P2012_Dong_Lin_Ng_CongruenceProperty.Main
 import papers.P2013_BruillardEtAl_RankFiniteness.Main
+import CatLib.TensorCategory.Center.FiniteMugerCriterion
 
 /-! # Clients for the modular papers
 
@@ -52,6 +53,15 @@ example (k : Type u) [Field k] (C : Type (u+1))
     (h : IsFactorizable k C T) (X : C) (tr : ∀ Y, Centralizes X Y) :
     ∃ n : ℕ, Nonempty (X ≅ ⨁ fun _ : Fin n => 𝟙_ C) :=
   (congrFun (trivialMuger_of_factorizable k C T h) X).mp (fun Y _ => tr Y)
+
+-- No semisimplicity, ribbon structure or restriction on the characteristic.
+example (k : Type u) [Field k] [IsAlgClosed k] (C : Type (u+1)) [Category.{u} C]
+    [FiniteTensorCategory k C] [BraidedCategory C]
+    {Q : Type (u+1)} [Category.{u} Q] [Abelian Q] [Linear k Q]
+    (T : DeligneTensorProduct.{u,u+1} k C C Q)
+    (ff : (centerLift k C T).FullyFaithful) :
+    (centerLift k C T).IsEquivalence :=
+  (factorizable_iff_fullyFaithful k C T).mpr ⟨ff⟩
 
 -- The two equivalent tests of trivial Müger center use the same braiding.
 example (k : Type u) [Field k] [IsAlgClosed k] [CharZero k] (C : Type (u+1))
@@ -161,3 +171,10 @@ end ComplexModular
 #print axioms categoricalCauchy_cyclotomic
 #print axioms ModularRankModel.finite
 #print axioms finite_modular_family_of_rank_le
+
+-- Theorem 4.2 in the finite tensor case, arbitrary characteristic.
+#print axioms section_tensor
+#print axioms sections_disjoint
+#print axioms factorizable_of_trivialMuger
+#print axioms isFactorizable_iff_muger_finite
+#print axioms factorizable_iff_fullyFaithful
