@@ -13,6 +13,7 @@ import papers.P1989_Drinfeld_QuasiHopfAlgebras.Main
 import papers.P2002_Schauenburg_FiniteQuasiHopfAlgebras.Main
 import papers.P1989_Nichols_Zoeller_HopfAlgebraFreeness.Main
 import papers.P1988_Larson_Radford_CosemisimpleHopfAlgebras.Main
+import CatLib.HopfAlgebra.QuasiRep.NicholsZoellerRight
 
 /-! # Applications of the reconstruction reader -/
 
@@ -87,6 +88,13 @@ example {B : Type*} [Ring B] [HopfAlgebra k B] (f : B →ₐc[k] H) (hf : Functi
   rw [QuantumDouble.finrank_presented, sq]
   exact dvd_mul_of_dvd_left (finrank_dvd_of_injective_bialgHom_of_field k f hf) _
 
+-- Both module structures over the original field, with no finiteness input on B.
+example {B : Type*} [Ring B] [HopfAlgebra k B] (f : B →ₐc[k] H) (hf : Function.Injective f) :
+    letI := Module.compHom H f.toAlgHom.toRingHom
+    letI := Module.compHom H (RingHom.op f.toAlgHom.toRingHom)
+    Module.Free B H ∧ Module.Free Bᵐᵒᵖ H :=
+  ⟨free_of_injective_bialgHom_of_field k f hf, free_right_of_injective_bialgHom k f hf⟩
+
 example [CharZero k] (h : IsCosemisimpleCoalgebra k H) (X : FiniteModuleRep k H) :
     IsSemisimpleRing H ∧ IsFiniteSemisimple X := by
   have hs := (IntegralPairing.cosemisimple_iff_involutive k H).mp h
@@ -145,3 +153,14 @@ end Hopf
 #print axioms IntegralPairing.semisimple_pair_of_involutive
 #print axioms IntegralPairing.cosemisimple_iff_involutive
 #print axioms IntegralPairing.cosemisimple_iff_semisimple_representations
+
+-- Nichols–Zoeller freeness over arbitrary fields.
+#print axioms HasFiniteLength.cancel_copies
+#print axioms FiniteModuleRep.cancel_copies
+#print axioms FiniteScalarDescent.copies
+#print axioms FiniteModuleRep.noether_deuring
+#print axioms FiniteModuleRep.descend_basis
+#print axioms exists_basis_of_injective_bialgHom
+#print axioms free_of_injective_bialgHom_of_field
+#print axioms exists_right_basis_of_injective_bialgHom
+#print axioms free_right_of_injective_bialgHom

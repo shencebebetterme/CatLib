@@ -103,9 +103,9 @@ Apply [75](#p75) to the forgetful functor. The regular action identifies the ori
 
 [Lean reader](../../papers/P1989_Nichols_Zoeller_HopfAlgebraFreeness/Main.lean)
 
-**Freeness and its dimension consequence.** For an injection `f : B →ₐc[k] H` of Hopf algebras with finite-dimensional target over an algebraically closed field, [the restricted left regular module is free](../../CatLib/HopfAlgebra/QuasiRep/NicholsZoeller.lean). The underlying [basis construction](../../CatLib/HopfAlgebra/QuasiRep/Freeness.lean) also works for strict embeddings of finite quasi-Hopf algebras under the same field hypothesis.
+**Freeness over any field.** For an injective bialgebra map `f : B →ₐc[k] H` between Hopf algebras, finite dimension of H suffices. Lean constructs [left coordinates](../../CatLib/HopfAlgebra/QuasiRep/NicholsZoellerField.lean) and [right coordinates](../../CatLib/HopfAlgebra/QuasiRep/NicholsZoellerRight.lean) of size n with dim H = n dim B. Right coordinates use the two bijective antipodes. The field may be finite or imperfect.
 
-Over an arbitrary field, [base change and descent of dimensions](../../CatLib/HopfAlgebra/QuasiRep/NicholsZoellerField.lean) prove `dim B ∣ dim H`. Descending a free basis over a nonsplitting field remains outside this proof.
+The [basis construction over the algebraic closure](../../CatLib/HopfAlgebra/QuasiRep/Freeness.lean) also applies to strict embeddings of finite quasi-Hopf algebras there. For the Hopf case, [Noether–Deuring](../../CatLib/HopfAlgebra/FiniteModuleRep/NoetherDeuring.lean) descends the resulting module isomorphism. A [finite subalgebra](../../CatLib/LinearAlgebra/FiniteScalarDescent.lean) contains all its coefficients. Restriction of scalars then gives an isomorphism of equal positive numbers of copies. [Krull–Schmidt cancellation](../../CatLib/CategoryTheory/Abelian/CancelCopies.lean) recovers the isomorphism over k. This entry covers the restricted regular module. The broader assertion for relative Hopf modules is separate.
 
 <a id="p80"></a>
 ### 80 · Richard G. Larson and David E. Radford, [Finite-dimensional cosemisimple Hopf algebras in characteristic 0 are semisimple](https://doi.org/10.1016/0021-8693(88)90107-X) (1988)
