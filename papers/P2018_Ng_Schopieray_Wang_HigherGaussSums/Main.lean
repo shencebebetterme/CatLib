@@ -6,6 +6,7 @@ Created: 2026-12-16 17:12:12 +08:00
 module
 
 public import CatLib.Modular.HigherGaussGalois
+public import CatLib.Modular.LocalHigherCharge
 public import CatLib.Modular.CenterHigherCharge
 public import CatLib.FusionCategory.Witt.HigherCharge
 
@@ -13,7 +14,7 @@ public import CatLib.FusionCategory.Witt.HigherCharge
 
 Siu-Hung Ng, Andrew Schopieray and Yilong Wang (2018). [Source](https://arxiv.org/abs/1812.11234v2)
 
-Prove the Galois identities for all integer indices, compute the higher phases of centers and prove Witt invariance at coprime indices.
+Prove Galois identities in signed degrees, compute higher phases for centers and local modules, and prove Witt invariance at coprime indices.
 
 [Paper 69 · scope and proofs](../../docs/papers/Topology.md#p69)
 -/
@@ -45,6 +46,13 @@ open CatLib CatLib.FusionCenter
 #check higherCentralCharge_center_mul
 #check higherGaussSum_center_coprime
 #check higherCentralCharge_center
+
+-- Theorem 5.8. Ribbon algebras in modular categories.
+#check LocalModules.local_twist_occurs
+#check LocalModules.local_level_dvd
+#check LocalModules.galois_vacuum_twist
+#check LocalModules.integerGaussSum_restriction
+#check LocalModules.higherCharge_restriction
 
 -- Theorem 6.1. Positive ribbons on Witt-equivalent categories.
 #check Witt.Model.integerGaussSum_normalized

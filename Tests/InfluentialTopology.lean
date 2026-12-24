@@ -87,6 +87,12 @@ example {X Y : Witt.Model ℂ} [Fintype (SimpleClass X.C)] [Fintype (SimpleClass
 #print axioms higherCentralCharge_center_mul
 #print axioms higherGaussSum_center_coprime
 #print axioms higherCentralCharge_center
+#print axioms LocalModules.local_twist_occurs
+#print axioms LocalModules.local_level_dvd
+#print axioms LocalModules.galois_vacuum_twist
+#print axioms LocalModules.integerGaussSum_restriction
+#print axioms LocalModules.higherCharge_restriction
+
 #print axioms Witt.Model.integerGaussSum_normalized
 #print axioms Witt.higherCharge_eq_of_class_eq
 #print axioms positive_mul_negativeGaussSum
