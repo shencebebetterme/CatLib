@@ -20,7 +20,7 @@ variable {A : Type*} [Ring A] [Algebra ℂ A] [StarRing A] [StarModule ℂ A]
   [FiniteDimensional ℂ A] {t : A →ₗ[ℂ] ℂ} (ht : IsPositiveTrace t)
 
 /-- Pull the regular representation's trace inner product back along a linear embedding. -/
-@[instance_reducible] private def traceInner {V : Type*} [AddCommGroup V] [Module ℂ V]
+@[instance_reducible] def traceInner {V : Type*} [AddCommGroup V] [Module ℂ V]
     (j : V →ₗ[ℂ] A) (hj : Function.Injective j) : InnerProductSpace.Core ℂ V where
   inner x y := t (star (j x) * j y)
   conj_inner_symm x y := by
