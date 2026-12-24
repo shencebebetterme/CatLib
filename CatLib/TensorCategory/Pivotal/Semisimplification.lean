@@ -6,7 +6,7 @@ Created: 2026-12-12 13:44:25 +08:00
 module
 
 public import CatLib.CategoryTheory.Semisimple.TraceQuotient
-public import CatLib.TensorCategory.Pivotal.SphericalQuotient
+public import CatLib.TensorCategory.Pivotal.ProjectedUnit
 public import CatLib.TensorCategory.Semisimple.FusionConstructors
 public import CatLib.CategoryTheory.Abelian.SemisimpleLength
 
@@ -45,29 +45,7 @@ theorem semisimplification_isTensor :
       ((T).gradedEquivalence.functor.mapLinearMap k) (T).gradedEquivalence.functor.map_injective
     finite_length := fun X => ((T).semisimple X).hasFiniteLength }
   refine { localFinite, (inferInstance : MonoidalLinear k Q) with unit_scalars := ?_ }
-  let I := 𝟙_ C
-  have unit : Function.Bijective (algebraMap k (End I)) :=
-    IsTensorCategory.unit_scalars (k := k) (C := C)
-  let m : End I → End (𝟙_ Q) := fun a => End.of ((T).project.map a.asHom)
-  have hm : Function.Bijective m := by
-    constructor
-    · intro a b h
-      have eq : (T).relation a.asHom b.asHom :=
-        (CategoryTheory.Quotient.functor_map_eq_iff _ _ _).mp (congrArg End.asHom h)
-      have e := eq (𝟙 I)
-      rw [Category.comp_id, Category.comp_id] at e
-      change p.leftTrace a.asHom = p.leftTrace b.asHom at e
-      exact End.ext (by rwa [leftTrace_on_unit, leftTrace_on_unit] at e)
-    · intro a
-      obtain ⟨f,h⟩ := (T).project.map_surjective (X := I) (Y := I) a.asHom
-      exact ⟨End.of f, End.ext h⟩
-  have eq : ⇑(algebraMap k (End (𝟙_ Q))) = m ∘ (algebraMap k (End I)) := by
-    funext a
-    apply End.ext
-    change a • 𝟙 ((T).project.obj I) = (T).project.map (a • 𝟙 I)
-    rw [(T).project.map_smul, (T).project.map_id]
-  rw [eq]
-  exact hm.comp unit
+  exact (p.project_unit_scalars_iff k).mpr (IsTensorCategory.unit_scalars (k := k) (C := C))
 
 include hs in
 /-- The projected spherical tensor category `C / N` has finite semisimple

@@ -13,9 +13,9 @@ public import Mathlib.Algebra.Group.Subgroup.Basic
 
 /-! # Abelian and linear structures on the equivariantization
 
-For an action on an abelian category, equivariant maps form subgroups of
-the underlying Hom groups. As the forgetful functor creates finite limits
-and colimits and reflects isomorphisms, `Cᴳ` is abelian. For a linear action
+For an action on an additive category, equivariant maps form subgroups of
+the underlying Hom groups. If the category is abelian, the forgetful functor
+creates finite limits and colimits and reflects isomorphisms, so `Cᴳ` is abelian. For a linear action
 these Hom groups are subspaces, and the forgetful functor is linear.
 -/
 
@@ -24,7 +24,10 @@ noncomputable section
 namespace CatLib.EquivariantObject
 open CategoryTheory Limits CategoricalGroupAction
 
-variable {G C : Type*} [Group G] [Category* C] [CategoricalGroupAction G C] [Abelian C]
+variable {G C : Type*} [Group G] [Category* C] [CategoricalGroupAction G C]
+
+section Additive
+variable [Preadditive C] [HasBinaryProducts C]
 
 instance act_additive (g : G) : (act C g).Additive :=
   (act C g).additive_of_preserves_binary_products
@@ -60,9 +63,13 @@ instance : (forget G C).Additive where
 @[simp] theorem add_hom {X Y : EquivariantObject G C} (f g : X ⟶ Y) :
     (f + g).hom = f.hom + g.hom := rfl
 
+end Additive
+
 /-- Kernels and cokernels in `Cᴳ` are computed in `C`. -/
-instance abelian : Abelian (EquivariantObject G C) :=
+instance abelian [Abelian C] : Abelian (EquivariantObject G C) :=
   CatLib.abelianOfConservativeFunctor (forget G C)
+
+variable [Preadditive C] [HasBinaryProducts C]
 
 instance [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalGroupAction G C] :
     MonoidalPreadditive (EquivariantObject G C) :=

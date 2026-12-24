@@ -24,8 +24,8 @@ open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
 
 universe u
-section Generators
-variable {k : Type*} [Field k] {C : Type*} [Category* C] [Abelian C] [Linear k C]
+section Labels
+variable {k : Type*} [Field k] {C : Type*} [Category* C] [Preadditive C] [HasBinaryBiproducts C] [Linear k C]
   {V : Type*} [AddCommGroup V] [Module k V] (t : CyclicTrace k C V)
 
 /-- The indecomposable objects `X` for which `tr (𝟙 X) ≠ 0`. -/
@@ -40,6 +40,11 @@ def rep (i : t.Label) : C := ((fromSkeleton _).obj i).obj
 /-- The representative is indecomposable and its identity has nonzero trace. -/
 theorem survives_rep (i : t.Label) : t.survives (t.rep i) := ((fromSkeleton _).obj i).property
 
+end Labels
+
+section Generators
+variable {k : Type*} [Field k] {C : Type*} [Category* C] [Abelian C] [Linear k C]
+  {V : Type*} [AddCommGroup V] [Module k V] (t : CyclicTrace k C V)
 variable [IsAlgClosed k] [LocallyFinite k C]
 
 /-- On projected generators, every endomorphism is uniquely `a • 𝟙`. -/
