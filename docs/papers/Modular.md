@@ -71,6 +71,15 @@ Conversely, [`isFactorizable_iff_muger_finite`](../../CatLib/TensorCategory/Cent
 
 [`isFactorizable_iff_muger`](../../CatLib/FusionCategory/Center/FactorizableCriterion.lean) gives both directions for braided fusion categories over an algebraically closed field of characteristic zero. With a ribbon structure, the [S-matrix criterion](../../CatLib/Modular/MugerCriterion.lean) gives a third test. The comparisons with the coend pairing and weak factorizability in Theorem 1.1 (1) and (3) remain open here.
 
+**Lemma 4.8.** If ordered multiplication from the Deligne product is a tensor functor, [its image](../../CatLib/TensorCategory/Braided/JoinImage.lean) consists of subquotients of single pairs. The dimensions of the image and intersection multiply to the product of the input dimensions. This requires no braiding on the ambient category. In the braided case these pairs [generate the least full tensor subcategory](../../CatLib/TensorCategory/Braided/TensorJoin.lean) containing both factors. [The dimension computation](../../CatLib/TensorCategory/Braided/JoinDimension.lean) uses the projective covers internal to each subcategory.
+
+**Theorem 4.9.** For any full tensor subcategory D of a braided finite tensor category C over an algebraically closed field, the [centralizer identities](../../CatLib/TensorCategory/Braided/CentralizerDimension.lean) are
+
+- FPdim(D) FPdim(D′) = FPdim(C) FPdim(D ∩ C′),
+- D′′ = D ∨ C′.
+
+Here C′ is the Müger center. In the [factorizable case](../../CatLib/TensorCategory/Center/RelativeCentralizer.lean), the two sections of the relative center meet in D′ and [exhaust the relative center by products](../../CatLib/TensorCategory/Factorization/Exhaustion.lean) in the sense that every relative central object is a subquotient of a pair. This gives FPdim(D) FPdim(D′) = FPdim(C) and D′′ = D. The general case follows by [lifting to the Drinfeld center](../../CatLib/TensorCategory/Center/SectionCentralizers.lean) and using [strict monotonicity of dimension](../../CatLib/TensorCategory/SubcategoryDimension.lean).
+
 <a id="p05"></a>
 
 ### 05 · Pavel Etingof, [On Vafa's theorem for tensor categories](https://arxiv.org/abs/math/0207007v1) (2002)

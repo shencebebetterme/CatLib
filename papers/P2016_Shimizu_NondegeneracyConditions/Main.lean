@@ -9,12 +9,14 @@ public import CatLib.FusionCategory.Center.FactorizableCriterion
 public import CatLib.Modular.MugerCriterion
 public import CatLib.TensorCategory.Center.TransparentObjects
 public import CatLib.TensorCategory.Center.FiniteMugerCriterion
+public import CatLib.TensorCategory.Braided.JoinImage
+public import CatLib.TensorCategory.Braided.CentralizerDimension
 
 /-! # Non-degeneracy conditions for braided finite tensor categories
 
 Kenichi Shimizu (2016). [Source](https://arxiv.org/abs/1602.06534v2)
 
-Prove factorizability exactly when the Müger center is trivial for braided finite tensor categories over algebraically closed fields.
+Prove the factorizability criterion and both Müger centralizer formulas for braided finite tensor categories over algebraically closed fields.
 
 [Paper 04 · scope and proofs](../../docs/papers/Modular.md#p04)
 -/
@@ -37,3 +39,28 @@ open CatLib CatLib.FusionCenter
 #check factorizable_of_trivialMuger
 #check isFactorizable_iff_muger_finite
 #check factorizable_iff_fullyFaithful
+
+-- Shimizu, Lemma 4.8 and Theorem 4.9.
+#check FiniteFactorization.exact_of_exhaustion
+#check FiniteFactorization.dimension_of_exhaustion
+#check IsTensorSubcategory.fpDimension
+#check IsTensorSubcategory.fpDimension_inclusion
+#check IsTensorSubcategory.meet
+#check IsTensorSubcategory.join
+#check IsTensorSubcategory.join_le
+#check IsTensorSubcategory.dimension_of_image
+#check IsTensorSubcategory.join_dimension_of_closed
+#check IsTensorSubcategory.join_dimension
+#check IsTensorSubcategory.image_join_dimension
+#check RelativeCenter.common_eq
+#check RelativeCenter.centralizer_tensor
+#check RelativeCenter.sections_exhaust
+#check RelativeCenter.centralizer_dimension
+#check RelativeCenter.double_centralizer
+#check FusionCenter.positivePart_dim
+#check FusionCenter.negativePart_dim
+#check FusionCenter.section_intersection
+#check FusionCenter.section_join_centralizer
+#check IsTensorSubcategory.muger_tensor
+#check IsTensorSubcategory.centralizer_dimension
+#check IsTensorSubcategory.double_centralizer

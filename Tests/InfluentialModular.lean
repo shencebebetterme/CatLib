@@ -17,6 +17,7 @@ import papers.P2001_Bantay_KernelOfModularRepresentation.Main
 import papers.P2012_Dong_Lin_Ng_CongruenceProperty.Main
 import papers.P2013_BruillardEtAl_RankFiniteness.Main
 import CatLib.TensorCategory.Center.FiniteMugerCriterion
+import CatLib.TensorCategory.Braided.CentralizerDimension
 
 /-! # Clients for the modular papers
 
@@ -62,6 +63,15 @@ example (k : Type u) [Field k] [IsAlgClosed k] (C : Type (u+1)) [Category.{u} C]
     (ff : (centerLift k C T).FullyFaithful) :
     (centerLift k C T).IsEquivalence :=
   (factorizable_iff_fullyFaithful k C T).mpr ⟨ff⟩
+
+-- Theorem 4.9 recovers the full subcategory in the factorizable case.
+example (k : Type u) [Field k] [IsAlgClosed k] (C : Type (u+1)) [Category.{u} C]
+    [FiniteTensorCategory k C] [BraidedCategory C] {S : ObjectProperty C}
+    (h : IsTensorSubcategory S) {Q : Type (u+1)} [Category.{u} Q]
+    [FiniteTensorCategory k Q] (T : DeligneTensorProduct.{u,u+1} k C C Q)
+    (e : IsFactorizable k C T) :
+    tensorJoin S (braidedCentralizer ⊤) = S :=
+  (h.double_centralizer k).symm.trans (RelativeCenter.double_centralizer k h T e)
 
 -- The two equivalent tests of trivial Müger center use the same braiding.
 example (k : Type u) [Field k] [IsAlgClosed k] [CharZero k] (C : Type (u+1))
@@ -178,3 +188,28 @@ end ComplexModular
 #print axioms factorizable_of_trivialMuger
 #print axioms isFactorizable_iff_muger_finite
 #print axioms factorizable_iff_fullyFaithful
+
+-- Shimizu, Lemma 4.8 and Theorem 4.9.
+#print axioms FiniteFactorization.exact_of_exhaustion
+#print axioms FiniteFactorization.dimension_of_exhaustion
+#print axioms IsTensorSubcategory.fpDimension
+#print axioms IsTensorSubcategory.fpDimension_inclusion
+#print axioms IsTensorSubcategory.meet
+#print axioms IsTensorSubcategory.join
+#print axioms IsTensorSubcategory.join_le
+#print axioms IsTensorSubcategory.dimension_of_image
+#print axioms IsTensorSubcategory.join_dimension_of_closed
+#print axioms IsTensorSubcategory.join_dimension
+#print axioms IsTensorSubcategory.image_join_dimension
+#print axioms RelativeCenter.common_eq
+#print axioms RelativeCenter.centralizer_tensor
+#print axioms RelativeCenter.sections_exhaust
+#print axioms RelativeCenter.centralizer_dimension
+#print axioms RelativeCenter.double_centralizer
+#print axioms FusionCenter.positivePart_dim
+#print axioms FusionCenter.negativePart_dim
+#print axioms FusionCenter.section_intersection
+#print axioms FusionCenter.section_join_centralizer
+#print axioms IsTensorSubcategory.muger_tensor
+#print axioms IsTensorSubcategory.centralizer_dimension
+#print axioms IsTensorSubcategory.double_centralizer
