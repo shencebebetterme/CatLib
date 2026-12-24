@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Dimension.PositiveRibbon
 public import CatLib.FusionCategory.Dimension.UnitaryRibbon
+public import CatLib.FusionCategory.Unitarity.PseudoUnitary
 public import CatLib.TensorCategory.Ribbon.RibbonStructures
 public import CatLib.TensorCategory.Unitary.PositiveStandard
 public import CatLib.TensorCategory.Unitary.Twist
@@ -15,12 +16,18 @@ public import CatLib.TensorCategory.Unitary.Twist
 
 César Galindo (2024). [Source](https://arxiv.org/abs/1209.2022v3)
 
-Prove uniqueness for a fixed dagger and existence for pseudo-unitary inputs with a unitary braiding.
+Prove automatic unitarity of every braiding and existence and uniqueness of the unitary ribbon for the given dagger.
 
 [Paper 50 · scope and proofs](../../docs/papers/Foundations.md#p50)
 -/
 
 open CategoryTheory CatLib
+
+-- Theorem 3.2, Proposition 3.4 and Theorem 3.5.
+#check CatLib.Unitary.automatic_braiding
+#check CatLib.Unitary.squaredNorm_eq_fpDim_sq
+#check CatLib.Unitary.pseudoUnitary
+#check CatLib.Unitary.existsUnique_unitaryRibbon
 
 #check RibbonStructure.parameterize
 #check RibbonStructure.ribbonTorsor

@@ -115,6 +115,11 @@ example {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] [DaggerCategory 
     {r s : RibbonStructure C} (hr : IsUnitaryRibbon r) (hs : IsUnitaryRibbon s) :
     r.θ = s.θ := by rw [hr.unique hs]
 
+-- Galindo 3.2 and 3.5 start with an arbitrary braiding.
+example {C : Type*} [Category* C] [UnitaryFusionCategory C] [BraidedCategory C] :
+    ∃! r : RibbonStructure C, IsUnitaryRibbon r :=
+  CatLib.Unitary.existsUnique_unitaryRibbon
+
 -- A weakly integral unitary braided category has a canonical ribbon
 -- whose standard solutions give its categorical trace.
 example {C : Type*} [Category* C] [UnitaryBraidedFusionCategory C]
@@ -184,6 +189,20 @@ example {C : Type*} [Category* C] [UnitaryBraidedFusionCategory C]
 #print axioms PivotalStructure.semisimplification
 #print axioms PivotalStructure.semisimplification_semisimple
 #print axioms PivotalStructure.semisimplification_fusion_iff
+#print axioms CatLib.Unitary.automatic_braiding
+#print axioms CatLib.Unitary.dual_square_bound
+#print axioms CatLib.Unitary.dual_maps
+#print axioms CatLib.Unitary.Closures
+#print axioms CatLib.Unitary.summand_bound
+#print axioms CatLib.Unitary.sum_le_closure
+#print axioms CatLib.Unitary.tensor_cup_dagger
+#print axioms CatLib.Unitary.Closures.tensor
+#print axioms CatLib.Unitary.positive_closures
+#print axioms CatLib.Unitary.decomposition_bound
+#print axioms CatLib.Unitary.fpDim_le_standard
+#print axioms CatLib.Unitary.squaredNorm_eq_fpDim_sq
+#print axioms CatLib.Unitary.pseudoUnitary
+#print axioms CatLib.Unitary.existsUnique_unitaryRibbon
 #print axioms RibbonStructure.parameterize
 #print axioms RibbonStructure.ribbonTorsor
 #print axioms pseudoUnitary_iff_existsUnique_positiveRibbon
