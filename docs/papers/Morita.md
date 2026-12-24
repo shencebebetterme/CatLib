@@ -82,13 +82,21 @@ The [dimension criterion](../../CatLib/FusionCategory/Center/Maschke.lean) gives
 
 [Lean reader](../../papers/P2001_Schauenburg_MonoidalCenterAndBimodules/Main.lean)
 
+**Bimodules.** For an arbitrary algebra `A`, [induction](../../CatLib/TensorCategory/Center/Bimodule/Functor.lean) takes `Z` to `Z ⊗ A` with its free right action and uses the inverse half-braiding for the left action. Its [braided tensor structure](../../CatLib/TensorCategory/Center/Bimodule/Braided.lean) uses the ordinary balanced tensor product of internal bimodules. This construction assumes coequalizers and separate preservation of small colimits by tensoring.
+
+[Descent](../../CatLib/TensorCategory/Center/Bimodule/Equivalence.lean) gives a braided equivalence `Z(C) ≃ Z(ₐCₐ)`. Testing the crossing on free bimodules recovers a [coaction](../../CatLib/TensorCategory/Center/Bimodule/Coaction.lean). The inverse takes its [coinvariants](../../CatLib/TensorCategory/Center/Bimodule/Coinvariants.lean), the equalizer of the coaction and unit insertion. On morphisms it restricts the underlying map. The precise hypotheses for this proof are as follows.
+
+* Assume equalizers. Faithful flatness on each side means the two tensor translations by `A` preserve equalizers and reflect isomorphisms. This suffices for full faithfulness.
+* For the hexagon, `X ⊗ Y → X ⊗ (A ⊗ Y)` inserting the unit must be monic. This holds when the unit splits, when left tensoring preserves monomorphisms, or in a braided base. It also suffices to [test on covers](../../CatLib/TensorCategory/Center/Bimodule/Covers.lean) by requiring monicity for every `Y` and a class of `X` mapping epimorphically onto all objects.
+* In a [braided base](../../CatLib/TensorCategory/Center/Bimodule/Central.lean), or for an [algebra in the center](../../CatLib/TensorCategory/Center/Bimodule/CentralAlgebra.lean), left faithful flatness alone suffices. Neither result requires commutativity.
+
+In an [abelian rigid category with simple tensor unit](../../CatLib/TensorCategory/Center/Bimodule/Rigid.lean), any nonzero algebra works. The [linear version](../../CatLib/TensorCategory/Center/Bimodule/Linear.lean) uses the scalar action on bimodule maps computed on carriers. The [journal abstract](https://www.sciencedirect.com/science/article/pii/S0022404900000402) names faithful flatness without listing all the auxiliary hypotheses. The assumptions above describe the Lean proof.
+
 **§4.** Let `C` be cocomplete with tensor product preserving colimits separately in both arguments. For **any commutative algebra** `A` in `Z(C)`, [Schauenburg’s equivalence](../../CatLib/TensorCategory/Center/Schauenburg/CentralAlgebra.lean) identifies `Z(C_A)` with the braided category `Z(C)⁰_A` of local modules. The half-braiding of `A` supplies the left action used for the relative product in `C_A`. The base need not be braided. The forgetful functor from the center [creates colimits](../../CatLib/FusionCategory/Center/ColimitCreation.lean) of each shape preserved by tensoring on both sides.
 
 The [comparison](../../CatLib/TensorCategory/Center/Schauenburg/Equivalence.lean) keeps the carrier, action and morphisms. It tests crossings on free modules. On pure tensors the recovered half-braiding induces the original crossing through the balancing quotient. The [unit and tensor formulas](../../CatLib/TensorCategory/Center/Schauenburg/TensorFormula.lean) identify the two existing tensor products. The [rigid version](../../CatLib/TensorCategory/Center/Schauenburg/Rigid.lean) only needs coequalizers in the base. It includes [DMNO, Theorem 3.20](https://arxiv.org/pdf/1009.2117#page=13). The comparison [preserves linearity](../../CatLib/TensorCategory/Center/Schauenburg/Linear.lean) over a commutative semiring.
 
 **Corollary 4.5.** In a braided base let `A⁺ = (A, β_{A,−})`. For every commutative algebra the [positive descent functor](../../CatLib/TensorCategory/Center/Schauenburg/Positive.lean) gives the reverse equivalence. An explicit preimage proves essential surjectivity using only the base coequalizers and tensor preservation. The earlier [dimension proof](../../CatLib/FusionCategory/Center/LocalDescent.lean) applies to connected étale algebras in braided fusion categories.
-
-The separate comparison for all bimodules over a faithfully flat algebra is outside this construction.
 
 <a id="p19"></a>
 ### 19 · Alexander Kirillov Jr. and Viktor Ostrik, [On a q-analog of the McKay correspondence and the ADE classification of sl₂ conformal field theories](https://arxiv.org/abs/math/0101219v3) (2001)
