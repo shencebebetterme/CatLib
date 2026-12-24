@@ -42,6 +42,7 @@ import CatLib.FusionCategory.NearIntegral.Spectrum.MissingMass
 import CatLib.FusionCategory.NearIntegral.Spectrum.SharedPrimes
 import CatLib.FusionCategory.NearIntegral.Spectrum.RowRestriction
 import CatLib.FusionCategory.NearIntegral.Spectrum.TwistDivisor
+import CatLib.FusionCategory.NearIntegral.Spectrum.MugerIndex
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -761,3 +762,29 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Spectrum.Column.trivial_lift_centralizer
 #print axioms IsNearIntegralAt.Spectrum.Column.nontrivial_lift
 #print axioms IsNearIntegralAt.exists_nontrivial_ordinary_lift
+
+-- Proposition 4.4, the nondegenerate ordinary lift subcategory.
+#print axioms FusionCenter.higherGaussSum_mul_conj
+#print axioms FusionCenter.secondGaussSum_norm
+#print axioms FusionCenter.secondGaussSum_divisibility
+#print axioms ClosedSimpleClasses.subcategory_codegree
+#print axioms ClosedSimpleClasses.secondGauss_subcategory
+#print axioms ClosedSimpleClasses.central_pair_twist
+#print axioms ClosedSimpleClasses.muger_weighted_sum
+#print axioms ClosedSimpleClasses.muger_square_sum
+#print axioms IsNearIntegralAt.Spectrum.Column.denominator_distance
+#print axioms IsNearIntegralAt.Spectrum.Column.scaled_denominator
+#print axioms IsNearIntegralAt.Spectrum.Column.lift_dimension_sum
+#print axioms IsNearIntegralAt.Spectrum.Column.product_dimension
+#print axioms IsNearIntegralAt.Spectrum.Column.product_coefficients
+#print axioms IsNearIntegralAt.Spectrum.Column.centralizer_dimension
+#print axioms IsNearIntegralAt.Spectrum.Column.lift_mass_divides
+#print axioms IsNearIntegralAt.Spectrum.Column.centralizer_moment
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_factor_codegree
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_factor_divides
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_factor_index
+#print axioms IsNearIntegralAt.Spectrum.Column.index_integral
+#print axioms IsNearIntegralAt.Spectrum.Column.index_one
+#print axioms IsNearIntegralAt.Spectrum.Column.all_lift_mass
+#print axioms IsNearIntegralAt.central_lifts_of_nondegenerate
+#print axioms IsNearIntegralAt.commutative_of_nondegenerate_lifts

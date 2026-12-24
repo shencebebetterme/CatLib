@@ -44,6 +44,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.MissingMass
 public import CatLib.FusionCategory.NearIntegral.Spectrum.SharedPrimes
 public import CatLib.FusionCategory.NearIntegral.Spectrum.RowRestriction
 public import CatLib.FusionCategory.NearIntegral.Spectrum.TwistDivisor
+public import CatLib.FusionCategory.NearIntegral.Spectrum.MugerIndex
 
 /-! # Near-integral fusion
 
@@ -758,3 +759,29 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.trivial_lift_centralizer
 #check IsNearIntegralAt.Spectrum.Column.nontrivial_lift
 #check IsNearIntegralAt.exists_nontrivial_ordinary_lift
+
+-- Proposition 4.4, the nondegenerate ordinary lift subcategory.
+#check FusionCenter.higherGaussSum_mul_conj
+#check FusionCenter.secondGaussSum_norm
+#check FusionCenter.secondGaussSum_divisibility
+#check ClosedSimpleClasses.subcategory_codegree
+#check ClosedSimpleClasses.secondGauss_subcategory
+#check ClosedSimpleClasses.central_pair_twist
+#check ClosedSimpleClasses.muger_weighted_sum
+#check ClosedSimpleClasses.muger_square_sum
+#check IsNearIntegralAt.Spectrum.Column.denominator_distance
+#check IsNearIntegralAt.Spectrum.Column.scaled_denominator
+#check IsNearIntegralAt.Spectrum.Column.lift_dimension_sum
+#check IsNearIntegralAt.Spectrum.Column.product_dimension
+#check IsNearIntegralAt.Spectrum.Column.product_coefficients
+#check IsNearIntegralAt.Spectrum.Column.centralizer_dimension
+#check IsNearIntegralAt.Spectrum.Column.lift_mass_divides
+#check IsNearIntegralAt.Spectrum.Column.centralizer_moment
+#check IsNearIntegralAt.Spectrum.Column.pure_factor_codegree
+#check IsNearIntegralAt.Spectrum.Column.pure_factor_divides
+#check IsNearIntegralAt.Spectrum.Column.pure_factor_index
+#check IsNearIntegralAt.Spectrum.Column.index_integral
+#check IsNearIntegralAt.Spectrum.Column.index_one
+#check IsNearIntegralAt.Spectrum.Column.all_lift_mass
+#check IsNearIntegralAt.central_lifts_of_nondegenerate
+#check IsNearIntegralAt.commutative_of_nondegenerate_lifts

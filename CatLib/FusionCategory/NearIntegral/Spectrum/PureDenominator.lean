@@ -90,7 +90,9 @@ theorem pure_square_divides (sf : Squarefree (m^2*N+4)) (odd : Odd N)
   exact cop.dvd_of_dvd_mul_right q
 
 omit W h [Fintype (SimpleClass C)] [Fintype (SimpleClass (Center C))] in
-private theorem pure_denominator_aux {a b nn m f l k w : ℤ}
+/-- After clearing the denominator of the rank-one correction, a
+nonintegral entry forces a contribution to the squared row norm. -/
+theorem denominator_distance {a b nn m f l k w : ℤ}
     (np : 0 < nn) (mp : 0 < m) (mass : nn*f = m^2*l)
     (da : a^2 ∣ nn) (db : b^2 ∣ nn) (nd : ¬ nn ∣ l^2*a^2)
     (eq : m*k = f*b) :
@@ -120,26 +122,26 @@ private theorem pure_denominator_aux {a b nn m f l k w : ℤ}
     _ ≤ (a*k)^2*(t*w-l)^2 := by rw [mul_pow]; exact le_mul_of_one_le_right (by positivity) w1
     _ = _ := by rw [← mul_pow,e,mul_pow]
 
-theorem pure_denominator (sf : Squarefree (m^2*N+4)) (odd : Odd N)
-    (i : L) (a : A i = 0) (gi : g i ≠ 0) :
-    N ∣ P^2*B i^2 ∨ B i^2*ps ≤ P^2*m^2 := by
+theorem scaled_denominator {U : ClosedSimpleClasses ℂ C} (mem : ∀ i, U.mem i ↔ i ≠ ρ)
+    (mass : N*(F:ℤ) = m^2*P) {d l : ℤ} (dp : 0 < d) (eq : d*(F:ℤ) = m^2*l)
+    (bound : ∀ j : L, (U.tensorPreimage (Center.forget C)).centralizer.mem j →
+      A j = 0 → B j ^ 2 ∣ d)
+    (i : L) (hi : (U.tensorPreimage (Center.forget C)).centralizer.mem i) (a : A i = 0) :
+    d ∣ l^2*B i^2 ∨ B i^2*ps ≤ l^2*m^2 := by
   refine or_iff_not_imp_left.mpr fun nd => ?_
-  obtain ⟨U,mem⟩ := id h
-  have mass := (W.square_coefficient_iff h mem).mp (W.square_coefficient h mem (W.extreme h sf))
-  have hi := (U.tensorPreimage (Center.forget C)).centralizer.mul z z i
-    (W.generates mem) (W.generates mem) (by dsimp only at gi; exact_mod_cast gi)
   let t (j : L) := (m * Z i j - B i * g j)^2
   have w : ∑ j ∈ univ.erase (u), t j = m^2 :=
     W.row_norm_erase h mem mass i hi (W.pure_ne h i a).2
   have term (j : L) (ju : j ∈ univ.erase (u)) :
-      B i^2 * (if A j = 0 then g j ^ 2 else 0) ≤ P^2 * t j := by
-    have pos := mul_nonneg (sq_nonneg (P)) (show 0 ≤ t j from sq_nonneg _)
+      B i^2 * (if A j = 0 then g j ^ 2 else 0) ≤ l^2 * t j := by
+    have pos := mul_nonneg (sq_nonneg l) (show 0 ≤ t j from sq_nonneg _)
     split_ifs with aj
     · by_cases ne : g j = 0
       · rw [ne,zero_pow (by decide : (2:ℕ) ≠ 0),mul_zero]
         exact pos
-      exact pure_denominator_aux (w:=Z i j) h.mass_positive W.mp mass
-        (W.pure_square_divides h sf odd i a) (W.pure_square_divides h sf odd j aj) nd
+      have hj := (U.tensorPreimage (Center.forget C)).centralizer.mul z z j
+        (W.generates mem) (W.generates mem) (by dsimp only at ne; exact_mod_cast ne)
+      exact denominator_distance (w:=Z i j) dp W.mp eq (bound i hi a) (bound j hj aj) nd
         (W.scaled_coefficient h mass j (mem_erase.mp ju).1 ne)
     · rw [mul_zero]
       exact pos
@@ -148,6 +150,16 @@ theorem pure_denominator (sf : Squarefree (m^2*N+4)) (odd : Odd N)
   have au : A (u) ≠ 0 := fun a0 => (W.pure_ne h (u) a0).1 rfl
   rw [← sum_erase_add _ _ (mem_univ (u)),ite_eq_right au,add_zero]
   exact e
+
+theorem pure_denominator (sf : Squarefree (m^2*N+4)) (odd : Odd N)
+    (i : L) (a : A i = 0) (gi : g i ≠ 0) :
+    N ∣ P^2*B i^2 ∨ B i^2*ps ≤ P^2*m^2 := by
+  obtain ⟨U,mem⟩ := id h
+  have mass := (W.square_coefficient_iff h mem).mp (W.square_coefficient h mem (W.extreme h sf))
+  have hi := (U.tensorPreimage (Center.forget C)).centralizer.mul z z i
+    (W.generates mem) (W.generates mem) (by dsimp only at gi; exact_mod_cast gi)
+  exact W.scaled_denominator h mem mass h.mass_positive mass
+    (fun j _ aj => W.pure_square_divides h sf odd j aj) i hi a
 
 omit W h [Fintype (SimpleClass C)] [Fintype (SimpleClass (Center C))] in
 private theorem denominator_bound {m nn f l t : ℤ}

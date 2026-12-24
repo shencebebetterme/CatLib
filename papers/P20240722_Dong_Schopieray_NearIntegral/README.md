@@ -448,6 +448,41 @@ in z², so bᵢ² = N for every pure i. The only nonpure labels with Jᵢ ≠ 0
 are the unit and z, by the row involution. Both have twist one.
 We may therefore take d = 4N, giving N ∣ Δ and hence N ∣ 4, impossible.
 
+### Nondegenerate ordinary lifts
+
+Assume N odd and Δ squarefree. If the ordinary lifts form a
+nondegenerate braided fusion subcategory T, **every ordinary simple
+admits a central lift**. Thus [Proposition 4.4 holds under these
+hypotheses](../../CatLib/FusionCategory/NearIntegral/Spectrum/MugerIndex.lean)
+in any rank. Neither m nor N needs to be squarefree.
+
+Here is how the proof uses the centralizer H of T.
+
+1. [Müger decomposition](../../CatLib/Modular/MugerMoments.lean)
+   writes every central simple as a unique product of one simple from
+   T and one from H. The twists multiply. For the multiplicities a, b
+   and J, the effect of the T factor is multiplication by its dimension.
+   Thus [factoring the ordinary square sum](../../CatLib/FusionCategory/NearIntegral/Spectrum/MugerMass.lean)
+   gives P ∣ 2N².
+2. For a pure i in H the [formal codegree in H](../../CatLib/FusionCategory/NearIntegral/Spectrum/MugerDivisor.lean)
+   is NΔ/(P bᵢ²). It is integral. Since bᵢ² ∣ N and Δ is coprime to 2N,
+   we get P bᵢ² ∣ N. A pure summand of z² exists, so the index d = N/P
+   is integral. Also df = m².
+3. If d > 1 then d ≥ 3. Repeat the denominator estimate with d in
+   place of N and 1 in place of P. Every pure j in H satisfies bⱼ² ∣ d.
+   Since S > m², one gets d ∣ bᵢ² for every pure i in H. Hence
+   d ∣ Jᵢ² throughout H, using d ∣ m² for the nonpure labels.
+4. The second twist moment factors as the second Gauss sum of T times
+   the corresponding moment on H. The [squared modulus of the Gauss
+   sum](../../CatLib/Modular/SecondGaussNorm.lean) is P times an algebraic
+   integer. Dividing the H moment by d still gives an algebraic integer.
+   Taking squared moduli in the twist identity now gives
+
+       d ∣ (4ν₂(ρ) − 2m)² Δ.
+
+   Since d divides m² and ν₂(ρ) = ±1, multiplying by (4ν₂(ρ) + 2m)²
+   gives d ∣ 2¹⁰. This contradicts oddness and d > 1.
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.
