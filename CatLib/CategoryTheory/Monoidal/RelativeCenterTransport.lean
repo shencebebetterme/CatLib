@@ -193,7 +193,7 @@ def extendedCrossing {X : D} (b : RelativeHalfBraiding F X) : tensorLeft X ≅ t
     (extendedCrossing F b).hom.app (F.obj U) = (b.β U).hom :=
   NatTrans.congr_app (((Functor.whiskeringLeft C D D).obj F).map_preimage _) U
 
-private theorem crossTests_natural {X : D} (b : ∀ A : D, X ⊗ A ≅ A ⊗ X)
+theorem crossTests_natural {X : D} (b : ∀ A : D, X ⊗ A ≅ A ⊗ X)
     (nat : ∀ {A B : D} (q : A ⟶ B), X ◁ q ≫ (b B).hom = (b A).hom ≫ q ▷ X)
     {S S' T T' : D} (f : S ⟶ S') (g : T ⟶ T') :
     X ◁ (f ⊗ₘ g) ≫ (crossTests (b S') (b T')).hom =

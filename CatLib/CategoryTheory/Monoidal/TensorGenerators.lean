@@ -1,92 +1,127 @@
 /-
-Copyright (c) 2026 Ce Shen.
-Authors: Ce Shen
-Created: 2026-12-12 16:46:20 +08:00
+Copyright (c) 2026 shence.
+Authors: shence
+Created: 2026-12-24 17:16:25 +08:00
 -/
 module
 
-public import Mathlib.CategoryTheory.Monoidal.Closed.Braided
-public import Mathlib.CategoryTheory.Abelian.Basic
-public import Mathlib.CategoryTheory.Limits.Shapes.Products
+public import CatLib.CategoryTheory.RetractGenerators
+public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 
-/-! # Descent from a family of generators in a closed monoidal category
+/-!
+# Monoidal coherence on retract generators
 
-To factor a bilinear map through a subobject it suffices to factor it
-on every pair of generators. Currying reduces this to the lifting property
-of an epimorphism against a monomorphism.
+For a natural family of tensorators, all three monoidal functor
+identities and the tensor square of a natural transformation can be
+checked on generators up to retracts. No linearity or rigidity is needed.
 -/
 
 @[expose] public section
 noncomputable section
-namespace CatLib.TensorGenerators
-open CategoryTheory MonoidalCategory MonoidalClosed Limits
+namespace CatLib.GeneratesByRetracts
+open CategoryTheory MonoidalCategory Functor.LaxMonoidal
+open scoped CategoryTheory.Prod
 set_option backward.isDefEq.respectTransparency false
+set_option backward.defeqAttrib.useBackward true
 
-variable {C : Type*} [Category* C] [Abelian C] [MonoidalCategory C] [BraidedCategory C]
-    [MonoidalClosed C] {J : Type} [HasCoproducts.{0} C] {P : J → C} {R T B X : C}
-    (ι : ∀ j, P j ⟶ R) [Epi (Sigma.desc ι)]
+variable {I C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
+    {J : I → C} (d : GeneratesByRetracts J) (F : C ⥤ D)
+    (e : 𝟙_ D ≅ F.obj (𝟙_ C))
+    (t : F.prod F ⋙ tensor D ≅ tensor C ⋙ F)
 
-omit [Abelian C] [MonoidalCategory C] [BraidedCategory C] [MonoidalClosed C] in
-theorem ext {f g : R ⟶ B} (h : ∀ i, ι i ≫ f = ι i ≫ g) : f = g := by
-  apply (cancel_epi (Sigma.desc ι)).mp
-  apply Sigma.hom_ext
-  intro i
-  rw [Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc_assoc, h]
+local notation "m" X:max Y:max => t.hom.app (X,Y)
 
-omit [MonoidalCategory C] [BraidedCategory C] [MonoidalClosed C] in
-theorem factor (m : T ⟶ B) [Mono m] (f : R ⟶ B)
-    (h : ∀ i, ∃ u : P i ⟶ T, u ≫ m = ι i ≫ f) : ∃ u, u ≫ m = f := by
-  choose u hu using h
-  have sq : CommSq (Sigma.desc u) (Sigma.desc ι) m f := by
-    constructor
-    apply Sigma.hom_ext
-    intro i
-    rw [Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc_assoc, hu]
-  let := strongEpi_of_epi (Sigma.desc ι)
-  let := StrongEpi.llp (f := Sigma.desc ι) m
-  exact ⟨sq.lift, sq.fac_right⟩
+@[reassoc] theorem tensorator_nat {X X' Y Y' : C} (f : X ⟶ X') (g : Y ⟶ Y') :
+    (F.map f ⊗ₘ F.map g) ≫ m X' Y' = m X Y ≫ F.map (f ⊗ₘ g) :=
+  t.hom.naturality (f ×ₘ g)
 
-omit [Abelian C] [BraidedCategory C] in
-theorem left_ext {f g : X ⊗ R ⟶ B} (h : ∀ j, X ◁ ι j ≫ f = X ◁ ι j ≫ g) :
-    f = g := by
-  apply curry_injective
-  apply ext ι
-  intro i
-  rw [← curry_natural_left, ← curry_natural_left, h]
+def leftAssoc : F.prod (F.prod F) ⋙ leftAssocTensor D ⟶ rightAssocTensor C ⋙ F where
+  app p := (m p.1 p.2.1) ▷ F.obj p.2.2 ≫ m (p.1 ⊗ p.2.1) p.2.2 ≫ F.map (α_ _ _ _).hom
+  naturality p q f := by
+    dsimp only [Functor.comp_map, Functor.prod_map, leftAssocTensor_map, rightAssocTensor_map]
+    erw [tensorHom_comp_whiskerRight_assoc, tensorator_nat, ← whiskerRight_comp_tensorHom_assoc,
+      tensorator_nat_assoc, ← Functor.map_comp, associator_naturality, Functor.map_comp]
+    simp only [Category.assoc]
+    rfl
 
-omit [BraidedCategory C] in
-theorem left_factor (m : T ⟶ B) [Mono m] (f : X ⊗ R ⟶ B)
-    (h : ∀ i, ∃ u : X ⊗ P i ⟶ T, u ≫ m = X ◁ ι i ≫ f) : ∃ u, u ≫ m = f := by
-  have hc (i) : ∃ u, u ≫ (ihom X).map m = ι i ≫ curry f := by
-    obtain ⟨u, hu⟩ := h i
-    exact ⟨curry u, by rw [← curry_natural_right, hu, curry_natural_left]⟩
-  obtain ⟨u, hu⟩ := factor ι _ _ hc
-  exact ⟨uncurry u, by rw [← uncurry_natural_right, hu, uncurry_curry]⟩
+def rightAssoc : F.prod (F.prod F) ⋙ leftAssocTensor D ⟶ rightAssocTensor C ⋙ F where
+  app p := (α_ _ _ _).hom ≫ F.obj p.1 ◁ (m p.2.1 p.2.2) ≫ m p.1 (p.2.1 ⊗ p.2.2)
+  naturality p q f := by
+    dsimp only [Functor.comp_map, Functor.prod_map, leftAssocTensor_map, rightAssocTensor_map]
+    erw [associator_naturality_assoc, tensorHom_comp_whiskerLeft_assoc, tensorator_nat,
+      ← whiskerLeft_comp_tensorHom_assoc, tensorator_nat]
+    simp only [Category.assoc]
+    rfl
 
-omit [Abelian C] in
-theorem tensor_ext {f g : R ⊗ R ⟶ B}
-    (h : ∀ i j, (ι i ⊗ₘ ι j) ≫ f = (ι i ⊗ₘ ι j) ≫ g) : f = g := by
-  apply (cancel_epi (β_ R R).hom).mp
-  apply left_ext ι
-  intro i
-  rw [BraidedCategory.braiding_naturality_right_assoc,
-    BraidedCategory.braiding_naturality_right_assoc]
-  apply congrArg ((β_ R (P i)).hom ≫ ·)
-  apply left_ext ι
-  intro j
-  rw [← Category.assoc, ← Category.assoc, ← tensorHom_def', h]
+def leftUnit : F ⋙ tensorUnitLeft D ⟶ F where
+  app X := e.hom ▷ F.obj X ≫ m (𝟙_ C) X ≫ F.map (λ_ X).hom
+  naturality X Y f := by
+    change (𝟙_ D) ◁ F.map f ≫ _ = _
+    rw [whisker_exchange_assoc]
+    have h := tensorator_nat F t (𝟙 (𝟙_ C)) f
+    rw [CategoryTheory.Functor.map_id, id_tensorHom, id_tensorHom] at h
+    erw [reassoc_of% h, ← Functor.map_comp, leftUnitor_naturality, Functor.map_comp]
+    simp only [Category.assoc]
 
-theorem tensor_factor (m : T ⟶ B) [Mono m] (f : R ⊗ R ⟶ B)
-    (h : ∀ i j, ∃ u : P i ⊗ P j ⟶ T, u ≫ m = (ι i ⊗ₘ ι j) ≫ f) :
-    ∃ u, u ≫ m = f := by
-  have hr (i) : ∃ u, u ≫ m = R ◁ ι i ≫ (β_ R R).hom ≫ f := by
-    have hl (j) : ∃ u, u ≫ m = P i ◁ ι j ≫ ι i ▷ R ≫ f := by
-      rw [← Category.assoc, ← tensorHom_def']
-      exact h i j
-    obtain ⟨u, hu⟩ := left_factor ι _ _ hl
-    refine ⟨(β_ R (P i)).hom ≫ u, ?_⟩
-    rw [Category.assoc, hu, BraidedCategory.braiding_naturality_right_assoc]
-  obtain ⟨u, hu⟩ := left_factor ι _ _ hr
-  exact ⟨(β_ R R).inv ≫ u, by rw [Category.assoc, hu, Iso.inv_hom_id_assoc]⟩
+def rightUnit : F ⋙ tensorUnitRight D ⟶ F where
+  app X := F.obj X ◁ e.hom ≫ m X (𝟙_ C) ≫ F.map (ρ_ X).hom
+  naturality X Y f := by
+    change F.map f ▷ (𝟙_ D) ≫ _ = _
+    rw [← whisker_exchange_assoc]
+    have h := tensorator_nat F t f (𝟙 (𝟙_ C))
+    rw [CategoryTheory.Functor.map_id, tensorHom_id, tensorHom_id] at h
+    erw [reassoc_of% h, ← Functor.map_comp, rightUnitor_naturality, Functor.map_comp]
+    simp only [Category.assoc]
 
-end CatLib.TensorGenerators
+include d in
+/-- Construct a strong monoidal functor by checking the three coherence
+laws only on the generating family. -/
+def coreMonoidal
+    (a : ∀ i j k, (m (J i) (J j)) ▷ F.obj (J k) ≫ m (J i ⊗ J j) (J k) ≫
+      F.map (α_ (J i) (J j) (J k)).hom =
+      (α_ (F.obj (J i)) (F.obj (J j)) (F.obj (J k))).hom ≫ F.obj (J i) ◁ (m (J j) (J k)) ≫
+        m (J i) (J j ⊗ J k))
+    (l : ∀ i, (λ_ (F.obj (J i))).hom = e.hom ▷ F.obj (J i) ≫
+      m (𝟙_ C) (J i) ≫ F.map (λ_ (J i)).hom)
+    (r : ∀ i, (ρ_ (F.obj (J i))).hom = F.obj (J i) ◁ e.hom ≫
+      m (J i) (𝟙_ C) ≫ F.map (ρ_ (J i)).hom) : F.CoreMonoidal where
+  εIso := e
+  μIso X Y := t.app (X,Y)
+  μIso_hom_natural_left f Y := by
+    simpa only [CategoryTheory.Functor.map_id, tensorHom_id] using! tensorator_nat F t f (𝟙 Y)
+  μIso_hom_natural_right X f := by
+    simpa only [CategoryTheory.Functor.map_id, id_tensorHom] using! tensorator_nat F t (𝟙 X) f
+  associativity X Y Z :=
+    NatTrans.congr_app ((d.prod (d.prod d)).ext (α := leftAssoc F t) (β := rightAssoc F t)
+      fun p => a p.1 p.2.1 p.2.2) (X,Y,Z)
+  left_unitality X :=
+    NatTrans.congr_app (d.ext (α := Functor.whiskerLeft F (leftUnitorNatIso D).hom)
+      (β := leftUnit F e t) l) X
+  right_unitality X :=
+    NatTrans.congr_app (d.ext (α := Functor.whiskerLeft F (rightUnitorNatIso D).hom)
+      (β := rightUnit F e t) r) X
+
+variable {F} {H : C ⥤ D} [F.LaxMonoidal] [H.LaxMonoidal]
+
+include d in
+/-- It suffices to test the tensor square on pairs of generators. -/
+theorem isMonoidal (α : F ⟶ H)
+    (u : ε F ≫ α.app (𝟙_ C) = ε H)
+    (a : ∀ i j, μ F (J i) (J j) ≫ α.app (J i ⊗ J j) =
+       (α.app (J i) ⊗ₘ α.app (J j)) ≫ μ H (J i) (J j)) : α.IsMonoidal where
+  unit := u
+  tensor X Y := by
+    let b : F.prod F ⋙ tensor D ⟶ tensor C ⋙ H := {
+      app p := μ F p.1 p.2 ≫ α.app (p.1 ⊗ p.2)
+      naturality p q f := by
+        dsimp only [Functor.comp_map, Functor.prod_map, tensor_map]
+        rw [μ_natural_assoc, α.naturality, Category.assoc] }
+    let c : F.prod F ⋙ tensor D ⟶ tensor C ⋙ H := {
+      app p := (α.app p.1 ⊗ₘ α.app p.2) ≫ μ H p.1 p.2
+      naturality p q f := by
+        dsimp only [Functor.comp_map, Functor.prod_map, tensor_map]
+        erw [tensorHom_comp_tensorHom_assoc, α.naturality, α.naturality, ← tensorHom_comp_tensorHom_assoc,
+          μ_natural, Category.assoc] }
+    exact NatTrans.congr_app ((d.prod d).ext (α := b) (β := c) (fun p => a p.1 p.2)) (X,Y)
+
+end CatLib.GeneratesByRetracts

@@ -20,9 +20,8 @@ set_option backward.isDefEq.respectTransparency false
 
 open FusionCenter FusionGrading
 attribute [local instance] neutralFusionCategory Abelian.hasFiniteBiproducts
-universe u
-variable {k G : Type u} [Field k] [IsAlgClosed k] [Group G]
-    {C : Type (u+1)} [Category.{u} C] [FusionCategory k C]
+variable {k G : Type*} [Field k] [IsAlgClosed k] [Group G]
+    {C : Type*} [Category* C] [FusionCategory k C]
     [Fintype (SimpleClass C)] {γ : FusionGrading k C G}
 
     [CategoricalGroupAction G C] [TensorGroupAction k G C] (B : CrossedBraiding γ)
@@ -35,9 +34,9 @@ set_option maxHeartbeats 500000
 local notation "D" => γ.Component 1
 local notation "P" => γ.component k C 1
 local notation "U" => (γ.component k C 1).ι
-variable [Fintype G]
+variable [Finite G]
 
-omit [Fintype G] in
+omit [Finite G] in
 theorem neutral_translate_equivariant (g : G) {X : C} (hx : (P) X) (Y : EquivariantObject G C) :
     μ (act C g) X Y.obj ≫ (act C g).map (B.neutralIso hx Y.obj).hom =
       (B.neutralIso (B.translate_neutral g hx) ((act C g).obj Y.obj)).hom ≫

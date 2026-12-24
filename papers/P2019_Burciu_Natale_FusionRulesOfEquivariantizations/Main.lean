@@ -6,16 +6,17 @@ Created: 2026-12-16 17:12:12 +08:00
 module
 
 public import CatLib.TensorCategory.Equivariantization.OrbitDimension
+public import CatLib.TensorCategory.Equivariantization.FusionDoubleCoset
+public import CatLib.TensorCategory.Equivariantization.OrbitSummands
 public import CatLib.TensorCategory.Equivariantization.SimpleCarrier
-public import CatLib.TensorCategory.Equivariantization.StabilizerCentral
 public import CatLib.TensorCategory.Equivariantization.StabilizerExtension
-public import CatLib.TensorCategory.Equivariantization.StabilizerIrreducible
+public import CatLib.TensorCategory.Equivariantization.StabilizerProjective
 
 /-! # Fusion rules of equivariantizations of fusion categories
 
 Sebastian Burciu and Sonia Natale (2019). [Source](https://arxiv.org/abs/1206.6625v2)
 
-Determine the orbit and dimension of a simple equivariant object and prove irreducibility of the stabilizer representation.
+Split tensor products by double cosets and compute their multiplicities by projective intertwiners on triple stabilizers.
 
 [Paper 61 · scope and proofs](../../docs/papers/Symmetry.md#p61)
 -/
@@ -32,3 +33,55 @@ open CatLib
 #check CategoricalGroupAction.StabilizerLift.multiplicityRepresentation_scalar
 #check CategoricalGroupAction.StabilizerLift.multiplicityRepresentation_irreducible
 #check EquivariantObject.compositionFPDim_simple
+
+-- The chosen lifts give the two-cocycle and projective action in (2.7)–(2.8).
+#check ProjectiveRep.normalizedSection
+#check ProjectiveRep.sectionFactor_unit
+#check ProjectiveRep.sectionFactor_change
+#check CategoricalGroupAction.StabilizerLift.stabilizer_cocycle
+#check CategoricalGroupAction.StabilizerLift.projectiveMultiplicity_apply
+
+-- Proposition 2.16 and the reduction in (3.2). The target is arbitrary,
+-- including a tensor product of two equivariant objects.
+#check CategoricalGroupAction.StabilizerLift.multiplicityHomEquiv
+#check CategoricalGroupAction.StabilizerLift.multiplicityHomEquiv_apply
+#check CategoricalGroupAction.StabilizerLift.finrank_multiplicityHom
+#check CategoricalGroupAction.StabilizerLift.exists_mono_iff_intertwiner
+#check CategoricalGroupAction.StabilizerLift.projectiveHomEquiv
+#check CategoricalGroupAction.StabilizerLift.projective_multiplicity
+#check CategoricalGroupAction.StabilizerLift.exists_mono_iff_projective
+
+-- Lemma 3.3 and Corollary 3.4. The projection of a pair is determined
+-- by the double coset of the relative element.
+#check CosetPair.relative_eq_iff
+#check CosetPair.orbitEquiv
+#check CategoricalGroupAction.orbitLabel_supports
+#check CategoricalGroupAction.smul_pair_iff
+#check CategoricalGroupAction.comp_orbitProjection
+#check CategoricalGroupAction.doubleCoset_decomposition
+
+-- Lemma 3.5 and Proposition 3.6. The two output multipliers are inverted
+-- in the action on the three-point space.
+#check Semisimple.tensorSewEquiv
+#check CategoricalGroupAction.transportFusion_apply
+#check CategoricalGroupAction.transport_tensorEval
+#check CategoricalGroupAction.InertiaIsos.mul_inv
+#check CategoricalGroupAction.InertiaIsos.mul_hom
+#check CategoricalGroupAction.InertiaIsos.fusionOperator_mul
+#check CategoricalGroupAction.InertiaIsos.fusionRepresentation
+#check CategoricalGroupAction.InertiaIsos.channelRepresentation_apply
+#check CategoricalGroupAction.permutes_channels
+
+-- Theorem 3.9. Restrict to an orbit representative, then use the
+-- diagonal action of the triple stabilizer on that tensor channel.
+#check PermutedSummands.invariantsEquiv
+#check ProjectiveRep.orbitHomEquiv
+#check CategoricalGroupAction.channelHomEquiv
+#check CategoricalGroupAction.fusionHomEquiv
+#check CategoricalGroupAction.fusionHomEquiv_apply
+#check CategoricalGroupAction.fusion_multiplicity
+#check CategoricalGroupAction.fusion_doubleCoset
+
+-- Corollary 3.11. One can test any pair of translates for occurrence.
+#check CategoricalGroupAction.exists_constituent
+#check CategoricalGroupAction.constituent_iff_channel
