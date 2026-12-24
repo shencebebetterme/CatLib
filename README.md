@@ -14,26 +14,26 @@ construct WZW categories, classify fusion rings and prove new theorems about top
 
 | [Browse theorems](results/README.md) | [Explore research papers](papers/README.md) | [Read EGNO](books/Etingof_Tensor_Categories/Coverage.md#coverage-by-chapter) |
 | --- | --- | --- |
-| **48 subjects** organized by mathematical question | **121 indexed papers** with Lean developments | **99.75%** of numbered results have direct Lean checks |
+| **48 subjects** organized by mathematical question | **174 indexed papers** with Lean readers | **99.75%** of numbered results have direct Lean checks |
 
 [Mathematical highlights](docs/MathematicalHighlights.md) · [Try CatLib](#try-catlib) · [Proof coverage](#proof-coverage-and-verification) · [Install](#build-catlib) · [Choose an import](docs/UsingCatLib.md)
 
 <!-- core-stats -->
 | Core modules | Definitions | Theorems and lemmas | Lines of Lean code |
 | ---: | ---: | ---: | ---: |
-| **7,642** | **15,780** | **34,151** | **593,690** |
+| **12,154** | **23,173** | **53,419** | **951,976** |
 
 <details>
-<summary>Inside the core library and the 9,654 Lean files in the repository</summary>
+<summary>Inside the core library and the 14,314 Lean files in the repository</summary>
 
 | Core directory | Modules | Core directory | Modules |
 | --- | ---: | --- | ---: |
-| [FusionCategory](CatLib/FusionCategory/) | 2,605 | [CategoryTheory](CatLib/CategoryTheory/) | 428 |
-| [TensorCategory](CatLib/TensorCategory/) | 1,138 | [RepresentationTheory](CatLib/RepresentationTheory/) | 342 |
-| [HopfAlgebra](CatLib/HopfAlgebra/) | 627 | [Classification](CatLib/Classification/) | 323 |
-| [TwoCategory](CatLib/TwoCategory/) | 611 | [GroupTheory](CatLib/GroupTheory/) | 152 |
-| [Modular](CatLib/Modular/) | 543 | [FusionRing](CatLib/FusionRing/) | 111 |
-| [Models](CatLib/Models/) | 436 | [NumberTheory](CatLib/NumberTheory/) | 107 |
+| [FusionCategory](CatLib/FusionCategory/) | 4,294 | [TwoCategory](CatLib/TwoCategory/) | 612 |
+| [TensorCategory](CatLib/TensorCategory/) | 2,063 | [RepresentationTheory](CatLib/RepresentationTheory/) | 358 |
+| [CategoryTheory](CatLib/CategoryTheory/) | 1,052 | [Classification](CatLib/Classification/) | 324 |
+| [HopfAlgebra](CatLib/HopfAlgebra/) | 923 | [GroupTheory](CatLib/GroupTheory/) | 314 |
+| [Models](CatLib/Models/) | 879 | [NumberTheory](CatLib/NumberTheory/) | 211 |
+| [Modular](CatLib/Modular/) | 666 | [FusionRing](CatLib/FusionRing/) | 150 |
 
 Core counts cover CatLib/ only. Definitions include abbreviations. The script counts
 explicit declarations in source files and excludes blank and comment-only lines.
@@ -160,18 +160,25 @@ Tambara–Yamagami categories and WZW families.
 
 ## Research highlights
 
-Each paper reader follows the source’s numbering and links its results to reusable Lean declarations.
+The [paper catalog](papers/README.md) lists all 174 papers by date. It includes the
+[113 papers in the thematic guide](docs/papers/README.md), the
+[52-paper expansion on fusion and modular categories](docs/papers/Expansion.md)
+and nine other papers.
+
+The expansion covers exact sequences and factorizations, Hopf monads, character theory
+and modular invariants. Its [progress notes](docs/papers/Expansion.md#progress) identify
+the results proved in Lean, any extra hypotheses, corrections and open questions.
 
 | Research project | What Lean verifies |
 | --- | --- |
+| [*Exact factorizations and extensions of finite tensor categories*](papers/P20220215_Basak_Gelaki_FiniteFactorizations/README.md) | Basak and Gelaki’s Questions 3.4 and 3.12. If two tensor subcategories intersect trivially, the tensor product of a simple object from each is simple. Equality in the Frobenius–Perron dimension bound then characterizes exact factorization. |
+| [*A Jordan–Hölder theorem for weakly group-theoretical fusion categories*](papers/P20150531_Natale_JordanHolder/README.md) | Natale’s Theorem 4.4. Any two composition series yield the same finite simple group factors up to isomorphism and permutation. |
 | [*A Hierarchy of Fusion Categories by Pivotal Height*](https://hexagonmath.org/2612.02792v2) | [Theorems A–D and Section 10](papers/P20261216_Shen_PivotalHeight/README.md), including the rank-24 example and the sharp ranks for pointed gluing. |
 | [*Grothendieck Rings of Fusion Categories of Rank Four*](papers/P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4/Impl/Classification.lean) | Exhaustive classification of the fifteen possible based rings. |
 | [*Pivotal and Spherical Structures on Fusion Categories*](papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/README.md) | Explicit examples of a nonpivotal fusion category and a pivotal one admitting no spherical structure. |
 | [*The Morita Class of the Fibonacci Hecke Category of Type A₃*](papers/P20261212_He_Liu_Palcoux_FibonacciHeckeA3/README.md) | Main classification and equivalence results under the stated realization hypotheses. |
 | [*Frobenius Divisibility for Fusion Categories and Their Module Categories*](papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/README.md) | Unconditional braided and pointed cases. The general reduction uses four geometric inputs. |
 | [EGNO mathematical audit](books/Etingof_Tensor_Categories/Coverage.md) | Two further corrections. The finite-dimensional classification in [Proposition 8.11.2](books/Etingof_Tensor_Categories/Reading/Chapter08.lean#L769) needs fiber compatibility. [Lemma 8.22.1](books/Etingof_Tensor_Categories/Reading/Chapter08.lean#L1312) requires a nonzero object. |
-
-[Browse all papers](papers/README.md) · [Follow a research question](docs/papers/README.md)
 
 ## Try CatLib
 
@@ -242,6 +249,8 @@ hypotheses and constructions with their mathematical sources.
   [General nonpointed Pachner invariance](CatLib/TwoCategory/StateSum.md#scope-of-the-invariant) remains open.
 - **Research papers.** The [verification guide](docs/papers/README.md#checking-the-proofs)
   explains how to inspect individual results, including hypotheses supplied as inputs.
+  The [52-paper audit](docs/papers/Expansion.md#running-the-checks) checks the axiom dependencies
+  of the declarations in each reader. A reader may cover only part of a paper.
 
 To reproduce the source counts from the current Git commit, run
 `python scripts/project_stats.py`. Add `--write` to refresh the table.
