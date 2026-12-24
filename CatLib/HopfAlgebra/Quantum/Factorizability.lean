@@ -94,4 +94,23 @@ theorem antipode_inverse_leg (φ : Dual k H) :
     | add u v hu hv => simp only [map_add, LinearMap.add_apply, hu, hv]
   rw [← q.antipode_first_R, e, q.antipodes_R]
 
+theorem counit_firstLeg (t : B) (φ : Dual k H) :
+    counit (R := k) (firstLeg t φ) = φ (counitLast t) := by
+  induction t with
+  | tmul x y =>
+    change counit (R := k) (φ x • y) = φ (counit (R := k) y • x)
+    simp [mul_comm]
+  | add a b ha hb => simp only [map_add, LinearMap.add_apply, ha, hb]
+
+theorem counitLast_monodromy : counitLast (q.flipped.val * q.R.val) = 1 := by
+  have e (t : B) : counitLast ((σ) t) = counitFirst t := by
+    induction t with
+    | tmul x y => rfl
+    | add a b ha hb => simp only [map_add, ha, hb]
+  rw [map_mul, q.counitLast_R, q.flipped_val, e, q.counitFirst_R, one_mul]
+
+theorem counit_drinfeldMap (φ : Dual k H) :
+    counit (R := k) (q.drinfeldMap φ) = φ 1 := by
+  rw [drinfeldMap, counit_firstLeg, counitLast_monodromy]
+
 end CatLib.QuasitriangularStructure
