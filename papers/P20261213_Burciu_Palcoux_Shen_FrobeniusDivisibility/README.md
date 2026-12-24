@@ -1134,6 +1134,28 @@ At the [minimum dimension](../../CatLib/FusionCategory/Frobenius/PacketEndEscape
 
 The [reduction of Theorem 1.1](../../CatLib/FusionCategory/Frobenius/PacketChainBoundary.lean) still requires the configuration integrality, center braid and five-mark inputs, and certificates for all remaining systems passing the interval tests.
 
+### Crossing twists exclude the minimum dimension from seven marks onward
+
+For a finite-dimensional irreducible ordered system of positive level, let $s$ be the number of marks and $m=s-2$ the number remaining after the first two. For $s\ge 7$, if a nonzero class restricts to zero on every boundary face, then
+$$
+\dim W\ge s-1
+$$
+for **every** finite-dimensional target of a nonzero intertwiner from the first packet. In particular a [nonzero subrepresentation of dimension at most $m$](../../CatLib/FusionCategory/Frobenius/PacketMinimumTests.lean) suffices for detection. There is no condition on the minimal polynomials of the end motions.
+
+Suppose equality holds in the previous bound $\dim W\ge m$. The intertwiner is surjective, since its image is itself a target. The subspaces $E_i=\operatorname{im}(M_i-1)$ span $W$, have dimension at most two and share a line $I$. Crucially, the [same projected vector](../../CatLib/FusionCategory/Frobenius/PacketSharpTwist.lean) generates this line after twisting between any two active marks. The chord fixes the difference of the two affine primitives.
+
+Any three images intersect in exactly $I$. The [interval argument](../../CatLib/FusionCategory/Frobenius/PacketSharp.lean) makes the middle marks preserve $I$. A mark $x$ moving $I$ among the first two satisfies $E_x=I+M_x I=E_{\min A}$. At the other end use the inverse action. Thus all moving planes lie in the sum of two subspaces of dimension at most two through $I$.
+
+For a moving left mark $x$ and stationary marks $x<j<y$ with at least one in the middle, the twist between $x$ and $y$ gives
+$$
+M_x M_y^{-1}M_j M_x^{-1} M_y I\subseteq E_x.
+$$
+Since $E_x=I+M_x^{-1}I$, this gives [$M_j E_x=M_y E_x$](../../CatLib/FusionCategory/Frobenius/PacketEqualPlanes.lean). There is at least one middle mark. Write $V$ for this common translate. If $V\ne E_x$, then $E_x+V=E_x+E_i$ for every stationary mark $i$ after $x$, because each $E_i$ contributes at most one dimension modulo $E_x$. Earlier images equal $E_x$. Adding the opposite moving plane gives [dimension at most four](../../CatLib/FusionCategory/Frobenius/PacketThin.lean), impossible since $m\ge5$. The [reverse argument](../../CatLib/FusionCategory/Frobenius/PacketCrossPlanes.lean) uses the inverse matrices.
+
+The sum of the moving planes, or $I$ if there are none, is therefore a [nonzero invariant subspace of dimension at most three](../../CatLib/FusionCategory/Frobenius/PacketCoherentSpan.lean). Passing to the quotient [contradicts the previous lower bound](../../CatLib/FusionCategory/Frobenius/PacketStrictMinimum.lean).
+
+The [resulting reduction](../../CatLib/FusionCategory/Frobenius/PacketMinimumBoundary.lean) still needs configuration integrality, the remaining center braid trace conditions, five-mark compatibility and matrix certificates for the surviving ordered systems. The new bound leaves the six-mark case unchanged.
+
 ## Conditional proof and assumptions
 
 ```lean
