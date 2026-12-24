@@ -168,6 +168,20 @@ end Doubles
 #print axioms LocalModules.modular
 #print axioms LocalModules.globalFPDim
 #print axioms Witt.charge_local
+
+-- Theorems 4.1 and 4.5 for arbitrary complex ribbon dimensions.
+#print axioms LocalModules.etale_of_rigid
+#print axioms LocalModules.branch_induction
+#print axioms LocalModules.sMatrix_restriction
+#print axioms LocalModules.branch_dimension_sum
+#print axioms LocalModules.branch_normalization
+#print axioms LocalModules.gaussSum_restriction
+#print axioms LocalModules.globalDimension_restriction
+#print axioms LocalModules.charge_restriction
+#print axioms FusionCenter.positiveTwist_relations
+#print axioms LocalModules.local_roots
+#print axioms LocalModules.normalized_branching
+#print axioms LocalModules.branching_of_rigid
 #print axioms Witt.condensation
 #print axioms Witt.exists_anisotropic_reduction
 #print axioms Witt.exists_unique_anisotropic

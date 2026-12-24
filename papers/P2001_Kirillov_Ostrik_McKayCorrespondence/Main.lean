@@ -5,6 +5,7 @@ Created: 2026-12-16 17:12:12 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Center.BranchNormalization
 public import CatLib.FusionCategory.Dimension.LocalGlobal
 public import CatLib.FusionCategory.LocalModuleModularity
 public import CatLib.FusionCategory.Witt.ChargeInvariant
@@ -13,7 +14,7 @@ public import CatLib.FusionCategory.Witt.ChargeInvariant
 
 Alexander Kirillov Jr. and Viktor Ostrik (2001). [Source](https://arxiv.org/abs/math/0101219v3)
 
-Construct modular local modules and prove that the branching matrix intertwines twists.
+Prove modularity, both branching identities and compatible normalizations for twist-free rigid algebras.
 
 [Paper 19 · scope and proofs](../../docs/papers/Morita.md#p19)
 -/
@@ -26,3 +27,17 @@ open CatLib
 #check LocalModules.modular
 #check LocalModules.globalFPDim
 #check Witt.charge_local
+
+-- Theorems 4.1 and 4.5 for arbitrary complex ribbon dimensions.
+#check LocalModules.etale_of_rigid
+#check LocalModules.branch_induction
+#check LocalModules.sMatrix_restriction
+#check LocalModules.branch_dimension_sum
+#check LocalModules.branch_normalization
+#check LocalModules.gaussSum_restriction
+#check LocalModules.globalDimension_restriction
+#check LocalModules.charge_restriction
+#check FusionCenter.positiveTwist_relations
+#check LocalModules.local_roots
+#check LocalModules.normalized_branching
+#check LocalModules.branching_of_rigid
