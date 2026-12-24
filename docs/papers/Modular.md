@@ -88,7 +88,11 @@ Here C′ is the Müger center. In the [factorizable case](../../CatLib/TensorCa
 
 [Lean reader](../../papers/P2002_Etingof_VafaTheorem/Main.lean)
 
-**Theorem 5.1.** In characteristic zero, the common order `N` of the simple twists of a modular category satisfies `δ⁵/N` integral over ℤ. This restricts possible twist orders even when `D` is nonintegral. [`modular_twistPeriod_divides_five_halves`](../../CatLib/Modular/VafaDimensionBound.lean) and the [multiplicative central-charge bound](../../CatLib/Modular/VafaCentralChargeBound.lean) cover the semisimple bounds. Theorem 4.1 on unipotence in finite tensor categories is separate.
+**Theorem 4.1.** [`Vafa.quasi_unipotent`](../../CatLib/TensorCategory/Ribbon/Vafa/QuasiUnipotent.lean) gives one positive integer `n` such that `z_Xⁿ − 1` and `(β_YX β_XY)²ⁿ − 1` are nilpotent for all objects. This covers the paper's finite rigid braided categories over ℂ. The proof works over any algebraically closed field for locally finite linear abelian categories with finitely many simple classes and a bilinear rigid braided tensor product.
+
+The [Casimir](../../CatLib/TensorCategory/Ribbon/Casimir.lean) is the Drinfeld map followed by the mate of the Drinfeld map on the left dual. To prove its simple scalars are torsion, [apply rational logarithms](../../CatLib/GroupTheory/RationalLogarithm.lean) to [determinants on Hom spaces](../../CatLib/TensorCategory/Ribbon/Vafa/LogDeterminant.lean). If the largest absolute logarithm on the simples were `M > 0`, choose its sign so that a simple `X` attains `M`. On the fourth tensor power, [doubling each input of the monodromy](../../CatLib/TensorCategory/Ribbon/Vafa/Doubling.lean) forces its logarithmic determinant per dimension to be at least `2M`, while the Casimir identity bounds it by `3M/2`. [Induction on composition series](../../CatLib/CategoryTheory/Abelian/CentralNilpotence.lean) then extends the common exponent from simples to all objects.
+
+**Theorem 5.1.** In characteristic zero, the common order `N` of the simple twists of a modular category satisfies `δ⁵/N` integral over ℤ. This restricts possible twist orders even when `D` is nonintegral. [`modular_twistPeriod_divides_five_halves`](../../CatLib/Modular/VafaDimensionBound.lean) and the [multiplicative central-charge bound](../../CatLib/Modular/VafaCentralChargeBound.lean) cover the semisimple bounds.
 
 <a id="p06"></a>
 

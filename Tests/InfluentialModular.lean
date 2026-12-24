@@ -162,6 +162,18 @@ end ComplexModular
 #print axioms trivialMuger_of_factorizable
 #print axioms isFactorizable_iff_muger
 #print axioms RibbonStructure.isModular_iff_isMugerNondegenerate_over
+#print axioms casimir_mate
+#print axioms casimir_tensor
+#print axioms isOfFinOrder_of_log_eq_zero
+#print axioms Vafa.simple_of_eigenvalue
+#print axioms Vafa.weight_bound
+#print axioms Vafa.Lower.square
+#print axioms Vafa.scalar_torsion
+#print axioms HasFiniteLength.central_unipotent
+#print axioms Vafa.casimir_unipotent
+#print axioms Vafa.monodromy_unipotent
+#print axioms Vafa.quasi_unipotent
+
 #print axioms Vafa.twistUnit_isOfFinOrder
 #print axioms modular_twistPeriod_divides_five_halves
 #print axioms centralChargeOrder_divides_five_halves
