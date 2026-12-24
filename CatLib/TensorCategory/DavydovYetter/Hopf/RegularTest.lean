@@ -58,14 +58,21 @@ structure RegularTest (H : Type u) [AddCommGroup H] [Module k H] [Coalgebra k H]
 namespace RegularTest
 variable (r : RegularTest H a V)
 
-def iterate : ℕ → D → D
+/-- Iterate an object assignment independently of its presentation. -/
+def powerObj (J : D → D) : ℕ → D → D
   | 0, W => W
-  | n+1, W => r.ad (iterate n W)
+  | n+1, W => J (powerObj J n W)
 
-def coordinates : (n : ℕ) → (W : D) → V.obj (r.iterate n W) ≃ₗ[k] tensorPower H n (V.obj W)
+def powerEquiv (J : D → D) (b : ∀ W, V.obj (J W) ≃ₗ[k] H ⊗[k] V.obj W) :
+    (n : ℕ) → (W : D) → V.obj (powerObj J n W) ≃ₗ[k] tensorPower H n (V.obj W)
   | 0, W => LinearEquiv.refl k (V.obj W)
-  | n+1, W => (r.split (r.iterate n W)).trans
-      (TensorProduct.congr (LinearEquiv.refl k H) (coordinates n W))
+  | n+1, W => (b (powerObj J n W)).trans
+      (TensorProduct.congr (LinearEquiv.refl k H) (powerEquiv J b n W))
+
+/-- The same adjoint presentation works with different free functors. -/
+abbrev iterate := powerObj r.ad
+
+abbrev coordinates := powerEquiv (V := V) r.ad r.split
 
 /-- Untwist the last free module by adjunction, and each earlier
 one by the one-variable correspondence. -/
