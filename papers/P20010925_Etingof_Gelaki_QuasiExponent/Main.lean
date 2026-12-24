@@ -28,6 +28,7 @@ public import CatLib.HopfAlgebra.Quantum.OddVectorBounds
 public import CatLib.HopfAlgebra.Quantum.SimplePowers
 public import CatLib.HopfAlgebra.Quantum.LiteralPresentation
 public import CatLib.HopfAlgebra.QuantumDouble.ScalarMonodromy
+public import CatLib.HopfAlgebra.Quantum.QuantumCoefficient
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -579,3 +580,33 @@ open CatLib
 #check QuantumDouble.Scalar.monodromy_iff
 #check QuantumDouble.Scalar.double_iff
 #check QuasiExponent.to_double_split
+
+-- Section 5, cyclic modules and the universal matrix of word coefficients.
+#check CyclicCoefficient.action_vector
+#check CyclicCoefficient.cyclic
+#check CyclicCoefficient.realize
+#check CyclicCoefficient.separates
+#check CyclicCoefficient.minimal
+#check CyclicCoefficient.dimension
+#check QuantumGroup.Borel.Canonical.lowest_form
+#check QuantumGroup.Borel.Canonical.word_span
+#check QuantumGroup.Borel.Canonical.realize_weight
+#check QuantumGroup.Borel.Canonical.LowestForm.normalized
+#check QuantumGroup.Borel.Canonical.LowestForm.low
+#check QuantumGroup.Borel.Canonical.LowestForm.eigen
+#check QuantumGroup.Borel.Canonical.LowestForm.top
+#check QuantumGroup.Borel.Canonical.LowestForm.nontrivial
+#check QuantumGroup.Borel.Canonical.LowestForm.dimension
+#check QuantumGroup.WordCoefficient.map_lower
+#check QuantumGroup.WordCoefficient.map_run
+#check QuantumGroup.WordCoefficient.number_one
+#check QuantumGroup.WordCoefficient.specialize_number
+#check QuantumGroup.WordCoefficient.specialize
+#check QuantumGroup.WordCoefficient.classical
+#check QuantumGroup.WordCoefficient.Rules.lowering
+#check QuantumGroup.WordCoefficient.Rules.evaluate
+#check QuantumGroup.WordCoefficient.Rules.coefficient
+#check QuantumGroup.WordCoefficient.quantum_rules
+#check QuantumGroup.Borel.Canonical.LowestForm.word_value
+#check QuantumGroup.Borel.Canonical.LowestForm.word_dimension
+#check QuantumGroup.Borel.Canonical.elementary_of_word_dimension

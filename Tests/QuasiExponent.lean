@@ -28,6 +28,7 @@ import CatLib.HopfAlgebra.Quantum.OddVectorBounds
 import CatLib.HopfAlgebra.Quantum.SimplePowers
 import CatLib.HopfAlgebra.Quantum.LiteralPresentation
 import CatLib.HopfAlgebra.QuantumDouble.ScalarMonodromy
+import CatLib.HopfAlgebra.Quantum.QuantumCoefficient
 
 /-! # On the quasi-exponent of finite-dimensional Hopf algebras
 
@@ -579,3 +580,33 @@ open CatLib
 #print axioms QuantumDouble.Scalar.monodromy_iff
 #print axioms QuantumDouble.Scalar.double_iff
 #print axioms QuasiExponent.to_double_split
+
+-- Section 5, cyclic modules and the universal matrix of word coefficients.
+#print axioms CyclicCoefficient.action_vector
+#print axioms CyclicCoefficient.cyclic
+#print axioms CyclicCoefficient.realize
+#print axioms CyclicCoefficient.separates
+#print axioms CyclicCoefficient.minimal
+#print axioms CyclicCoefficient.dimension
+#print axioms QuantumGroup.Borel.Canonical.lowest_form
+#print axioms QuantumGroup.Borel.Canonical.word_span
+#print axioms QuantumGroup.Borel.Canonical.realize_weight
+#print axioms QuantumGroup.Borel.Canonical.LowestForm.normalized
+#print axioms QuantumGroup.Borel.Canonical.LowestForm.low
+#print axioms QuantumGroup.Borel.Canonical.LowestForm.eigen
+#print axioms QuantumGroup.Borel.Canonical.LowestForm.top
+#print axioms QuantumGroup.Borel.Canonical.LowestForm.nontrivial
+#print axioms QuantumGroup.Borel.Canonical.LowestForm.dimension
+#print axioms QuantumGroup.WordCoefficient.map_lower
+#print axioms QuantumGroup.WordCoefficient.map_run
+#print axioms QuantumGroup.WordCoefficient.number_one
+#print axioms QuantumGroup.WordCoefficient.specialize_number
+#print axioms QuantumGroup.WordCoefficient.specialize
+#print axioms QuantumGroup.WordCoefficient.classical
+#print axioms QuantumGroup.WordCoefficient.Rules.lowering
+#print axioms QuantumGroup.WordCoefficient.Rules.evaluate
+#print axioms QuantumGroup.WordCoefficient.Rules.coefficient
+#print axioms QuantumGroup.WordCoefficient.quantum_rules
+#print axioms QuantumGroup.Borel.Canonical.LowestForm.word_value
+#print axioms QuantumGroup.Borel.Canonical.LowestForm.word_dimension
+#print axioms QuantumGroup.Borel.Canonical.elementary_of_word_dimension

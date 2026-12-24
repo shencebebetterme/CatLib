@@ -209,6 +209,18 @@ power from the [exponent paper](../P19981228_Etingof_Gelaki_HopfExponent/README.
   [lowest_bounds](../../CatLib/HopfAlgebra/Quantum/LowestBounds.lean)
   also transports the invariant form through this descent.
 
+- **Constructing the module in Theorem 5.3.** For every character of
+  the torus of a nontrivial paired quotient, [realize_weight](../../CatLib/HopfAlgebra/Quantum/LowestRealization.lean)
+  constructs a cyclic module from the [translates of its coefficient](../../CatLib/RepresentationTheory/CyclicCoefficient.lean).
+  The lowest vector has the prescribed weight and its coordinate separates
+  the translates. The [matrix](../../CatLib/HopfAlgebra/Quantum/WordCoefficient.lean)
+  indexed by pairs of generator words has integral Laurent polynomial
+  entries determined by the Cartan data and the integral weight.
+  [word_dimension](../../CatLib/HopfAlgebra/Quantum/QuantumCoefficient.lean)
+  identifies the dimension with the rank at q. A weight nonzero modulo p
+  and rank below p suffice for the conclusion. The specialization at 1
+  gives the classical recursion. Comparing these ranks still requires proof.
+
 - **Minuscule representations.** Starting at a lowest weight with a
   nonzero simple-coroot coordinate, [simple reflections](../../CatLib/HopfAlgebra/Quantum/MinusculeCyclic.lean)
   give both cyclicity and separation. If the weights are stable under

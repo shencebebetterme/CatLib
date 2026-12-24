@@ -30,11 +30,12 @@ variable [IsAlgClosed k] [FiniteDimensional k H] [Fintype ι] [DecidableEq ι]
 
 include pair hq hd det odd surj fin conn powK large
 
-theorem lowest_coefficient (hl : 1 < l) (w : ι → kˣ) (period : ∀ i, w i ^ l = 1)
-    (f : U D →ₗ[k] k) (raise : ∀ i x, f (E D i * x) = 0)
-    (lower : ∀ i x, f (x * F D i) = 0)
-    (weight : ∀ i x, f (x * K D i) = f x * w i) :
-    ∃ g : H →ₗ[k] k, ∀ x, g (π x) = f x := by
+/-- The torus character produces a normalized coefficient before
+any representation of the quantum group is given. -/
+theorem lowest_form (hl : 1 < l) (w : ι → kˣ) (period : ∀ i, w i ^ l = 1) :
+    ∃ c : H →ₗ[k] k, c 1 = 1 ∧ (∀ i x, c (π (E D i) * x) = 0) ∧
+      (∀ i x, c (x * π (F D i)) = 0) ∧
+      ∀ i x, c (x * π (K D i)) = c x * w i := by
   obtain ⟨e,he⟩ := pair
   let t := SkewPairing.opposite e he
   have hw (i : ι) := (diagonal_primitive D hq odd i (hd i)).ne_one hl
@@ -48,9 +49,31 @@ theorem lowest_coefficient (hl : 1 < l) (w : ι → kˣ) (period : ∀ i, w i ^ 
   have bal : Balanced pos.split neg.split pos.incl neg.incl :=
     ⟨fun a => (pos.toral a).trans (neg.toral a).symm,product_surjective pos neg surj,
       (kernel_eq pos neg surj hw e t li).le⟩
-  apply coefficient_descends pos neg bal χ hw f raise lower
-  intro i x
-  rw [hχ,weight]
+  obtain ⟨c,one,up,dn,wt⟩ := torus_coefficient pos neg bal χ hw
+  exact ⟨c,one,up,dn,fun i x => by rw [wt,hχ]⟩
+
+theorem lowest_coefficient (hl : 1 < l) (w : ι → kˣ) (period : ∀ i, w i ^ l = 1)
+    (f : U D →ₗ[k] k) (raise : ∀ i x, f (E D i * x) = 0)
+    (lower : ∀ i x, f (x * F D i) = 0)
+    (weight : ∀ i x, f (x * K D i) = f x * w i) :
+    ∃ g : H →ₗ[k] k, ∀ x, g (π x) = f x := by
+  obtain ⟨c,one,up,dn,wt⟩ :=
+    lowest_form π pair hq hd det odd surj fin conn powK large hl w period
+  let g := f 1 • c
+  have eq : f = g.comp π.toLinearMap := by
+    apply lowest_coefficient_ext w _ raise _ lower _ weight
+    · intro i x
+      change f 1 • c (π (x * K D i)) = f 1 • c (π x) * _
+      rw [map_mul,wt,smul_eq_mul,smul_eq_mul,mul_assoc]
+    · change f 1 = f 1 • c (π 1)
+      rw [map_one π,one,smul_eq_mul,mul_one]
+    · intro i y
+      change f 1 • c (π (E D i * y)) = 0
+      rw [map_mul,up,smul_zero]
+    · intro i y
+      change f 1 • c (π (y * F D i)) = 0
+      rw [map_mul,dn,smul_zero]
+  exact ⟨g,fun x => (LinearMap.congr_fun eq x).symm⟩
 
 variable {V : Type*} [AddCommGroup V] [Module k V] (ρ : U D →ₐ[k] End k V)
 
