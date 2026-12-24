@@ -82,9 +82,13 @@ The [dimension criterion](../../CatLib/FusionCategory/Center/Maschke.lean) gives
 
 [Lean reader](../../papers/P2001_Schauenburg_MonoidalCenterAndBimodules/Main.lean)
 
-**Corollary 4.5, positive central lifts.** For a connected étale algebra in a braided fusion category, write `A⁺ = (A, β_{A,−})`. The new [`localCenterEquivalence`](../../CatLib/FusionCategory/Center/LocalDescent.lean) gives a linear braided equivalence `Z(C)⁰_{A⁺} ≃ Z(C_A)`. The original half-braiding on carriers descends to a half-braiding on relative tensor products. This computes the center after adjoining modules even when `C` is degenerate.
+**§4.** Let `C` be cocomplete with tensor product preserving colimits separately in both arguments. For **any commutative algebra** `A` in `Z(C)`, [Schauenburg’s equivalence](../../CatLib/TensorCategory/Center/Schauenburg/CentralAlgebra.lean) identifies `Z(C_A)` with the braided category `Z(C)⁰_A` of local modules. The half-braiding of `A` supplies the left action used for the relative product in `C_A`. The base need not be braided. The forgetful functor from the center [creates colimits](../../CatLib/FusionCategory/Center/ColimitCreation.lean) of each shape preserved by tensoring on both sides.
 
-The more general formulation for a commutative algebra in the center is attributed to Schauenburg in [DMNO, Theorem 3.20](https://arxiv.org/pdf/1009.2117#page=13). The Lean construction here requires a braided base and a central algebra induced by that braiding.
+The [comparison](../../CatLib/TensorCategory/Center/Schauenburg/Equivalence.lean) keeps the carrier, action and morphisms. It tests crossings on free modules. On pure tensors the recovered half-braiding induces the original crossing through the balancing quotient. The [unit and tensor formulas](../../CatLib/TensorCategory/Center/Schauenburg/TensorFormula.lean) identify the two existing tensor products. The [rigid version](../../CatLib/TensorCategory/Center/Schauenburg/Rigid.lean) only needs coequalizers in the base. It includes [DMNO, Theorem 3.20](https://arxiv.org/pdf/1009.2117#page=13). The comparison [preserves linearity](../../CatLib/TensorCategory/Center/Schauenburg/Linear.lean) over a commutative semiring.
+
+**Corollary 4.5.** In a braided base let `A⁺ = (A, β_{A,−})`. For every commutative algebra the [positive descent functor](../../CatLib/TensorCategory/Center/Schauenburg/Positive.lean) gives the reverse equivalence. An explicit preimage proves essential surjectivity using only the base coequalizers and tensor preservation. The earlier [dimension proof](../../CatLib/FusionCategory/Center/LocalDescent.lean) applies to connected étale algebras in braided fusion categories.
+
+The separate comparison for all bimodules over a faithfully flat algebra is outside this construction.
 
 <a id="p19"></a>
 ### 19 · Alexander Kirillov Jr. and Viktor Ostrik, [On a q-analog of the McKay correspondence and the ADE classification of sl₂ conformal field theories](https://arxiv.org/abs/math/0101219v3) (2001)
