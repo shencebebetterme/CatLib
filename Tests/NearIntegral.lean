@@ -41,6 +41,7 @@ import CatLib.FusionCategory.NearIntegral.Spectrum.PureTail
 import CatLib.FusionCategory.NearIntegral.Spectrum.MissingMass
 import CatLib.FusionCategory.NearIntegral.Spectrum.SharedPrimes
 import CatLib.FusionCategory.NearIntegral.Spectrum.RowRestriction
+import CatLib.FusionCategory.NearIntegral.Spectrum.TwistDivisor
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -749,3 +750,14 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Spectrum.Column.row_involution
 #print axioms IsNearIntegralAt.Spectrum.Column.exceptional_dvd
 #print axioms IsNearIntegralAt.Spectrum.Column.squarefree_involution
+
+-- Proposition 4.4, a nontrivial lift via pure denominators and the two twist moments.
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_square_divides
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_denominator
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_index
+#print axioms IsNearIntegralAt.Spectrum.Column.twist_difference
+#print axioms IsNearIntegralAt.Spectrum.Column.twist_divisor
+#print axioms IsNearIntegralAt.Spectrum.Column.trivial_lift_mass
+#print axioms IsNearIntegralAt.Spectrum.Column.trivial_lift_centralizer
+#print axioms IsNearIntegralAt.Spectrum.Column.nontrivial_lift
+#print axioms IsNearIntegralAt.exists_nontrivial_ordinary_lift

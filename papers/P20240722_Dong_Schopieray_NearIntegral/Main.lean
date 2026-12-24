@@ -43,6 +43,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.PureTail
 public import CatLib.FusionCategory.NearIntegral.Spectrum.MissingMass
 public import CatLib.FusionCategory.NearIntegral.Spectrum.SharedPrimes
 public import CatLib.FusionCategory.NearIntegral.Spectrum.RowRestriction
+public import CatLib.FusionCategory.NearIntegral.Spectrum.TwistDivisor
 
 /-! # Near-integral fusion
 
@@ -746,3 +747,14 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.row_involution
 #check IsNearIntegralAt.Spectrum.Column.exceptional_dvd
 #check IsNearIntegralAt.Spectrum.Column.squarefree_involution
+
+-- Proposition 4.4, a nontrivial lift via pure denominators and the two twist moments.
+#check IsNearIntegralAt.Spectrum.Column.pure_square_divides
+#check IsNearIntegralAt.Spectrum.Column.pure_denominator
+#check IsNearIntegralAt.Spectrum.Column.pure_index
+#check IsNearIntegralAt.Spectrum.Column.twist_difference
+#check IsNearIntegralAt.Spectrum.Column.twist_divisor
+#check IsNearIntegralAt.Spectrum.Column.trivial_lift_mass
+#check IsNearIntegralAt.Spectrum.Column.trivial_lift_centralizer
+#check IsNearIntegralAt.Spectrum.Column.nontrivial_lift
+#check IsNearIntegralAt.exists_nontrivial_ordinary_lift

@@ -416,6 +416,38 @@ one has Zcᵧ = cᵧ + m dᵧ b and hence Rcᵧ = m cᵧ.
   oddness of m gives the required divisibility.
 * For pure i with m dividing bᵢ the entry is −m and bⱼ = bᵢ.
 
+### A nonunit ordinary simple with a half-braiding
+
+For odd N > 1 and squarefree Δ, [a nonunit ordinary simple admits a
+central lift](../../CatLib/FusionCategory/NearIntegral/Spectrum/TwistDivisor.lean).
+There is no condition on gcd(N,m).
+
+First, for odd N alone, subtract the first twist moment from the second.
+The ordinary indicator sum is one, so
+
+    ∑ᵢ (θᵢ² − θᵢ) Jᵢ² = 4 ν₂(ρ) (x − σ(x)).
+
+If a nonzero integer d divides Jᵢ² for every i with θᵢ ≠ 1, then
+**d² divides 16NΔ**. Indeed the sum divided by d is an algebraic
+integer, and its square is rational since ν₂(ρ)² = 1.
+
+Now take Δ squarefree. The [denominator estimate](../../CatLib/FusionCategory/NearIntegral/Spectrum/PureDenominator.lean)
+gives bᵢ² ∣ N for each pure label. For a pure constituent i of z² it gives
+
+    N ∣ P² bᵢ²    or    bᵢ² S ≤ P² m².
+
+To see this, take any pure constituent j and write t = N/(bᵢ bⱼ).
+This is integral. If t divides P then N divides P² bᵢ². Otherwise
+t Zᵢⱼ − P is a nonzero integer. Using N nⱼ = m P bⱼ gives
+bᵢ² nⱼ² ≤ P² (m Zᵢⱼ − bᵢ nⱼ)². Summing proves the alternative.
+When 3P ≤ N and 3P ≤ m² the lower estimate for S forces divisibility.
+
+Suppose only the unit lifts. Then P = 1, m² = Nf ≥ N ≥ 3, and the
+centralizer of the lifts is the entire center. Every pure simple occurs
+in z², so bᵢ² = N for every pure i. The only nonpure labels with Jᵢ ≠ 0
+are the unit and z, by the row involution. Both have twist one.
+We may therefore take d = 4N, giving N ∣ Δ and hence N ∣ 4, impossible.
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.
