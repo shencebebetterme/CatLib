@@ -37,34 +37,49 @@ local notation "G" => comonad p
 local notation "T" => comonad q
 local notation "P" => centralPush F
 
+variable (X : C)
+
+/-- Compare the two free central objects on any object transported by the tensor functor. -/
+def freeBaseChange : p.free.obj (F.obj X) ⟶ (P).obj (q.free.obj X) :=
+  (p.adjunction.homEquiv (F.obj X) ((P).obj (q.free.obj X))).symm (F.map (q.unit X))
+
+@[reassoc]
+theorem unit_freeBaseChange :
+    p.unit (F.obj X) ≫ (freeBaseChange p q X).f = F.map (q.unit X) :=
+  (p.adjunction.homEquiv _ ((P).obj (q.free.obj X))).apply_symm_apply _
+
+include a in
+theorem freeBaseChange_iso : IsIso (freeBaseChange p q X) := by
+  apply isIso_of_coyoneda_map_bijective
+  intro B
+  let e := ((pushAdjunction a).homEquiv (q.free.obj X) B).trans
+    ((q.adjunction.homEquiv X ((centralLift a).obj B)).trans
+      ((a.homEquiv X B.1).symm.trans
+        (p.adjunction.homEquiv (F.obj X) B).symm))
+  suffices (fun f => freeBaseChange p q X ≫ f) = e by rw [this]; exact e.bijective
+  funext f
+  apply (p.adjunction.homEquiv (F.obj X) B).injective
+  dsimp only [e, Equiv.trans_apply]
+  erw [(p.adjunction.homEquiv (F.obj X) B).apply_symm_apply]
+  change p.unit (F.obj X) ≫ (freeBaseChange p q X).f ≫ f.f =
+    (a.homEquiv X B.1).symm (q.unit X ≫
+      ((pushAdjunction a).homEquiv (q.free.obj X) B f).f)
+  rw [unit_freeBaseChange_assoc, pushAdjunction_apply]
+  exact ((a.homEquiv X B.1).eq_symm_apply.mpr
+    (a.homEquiv_naturality_left (q.unit X) f.f))
+
 /-- Compare the two free central objects on a transported coefficient. -/
 def baseChange : (G).obj ((P).obj A) ⟶ (P).obj ((T).obj A) :=
-  (p.adjunction.homEquiv (F.obj A.1) ((P).obj ((T).obj A))).symm (F.map (q.unit A.1))
+  freeBaseChange p q A.1
 
 @[reassoc]
 theorem unit_baseChange :
     p.unit (F.obj A.1) ≫ (baseChange p q A).f = F.map (q.unit A.1) :=
-  (p.adjunction.homEquiv _ ((P).obj ((T).obj A))).apply_symm_apply _
+  unit_freeBaseChange p q A.1
 
 include a in
-theorem baseChange_iso : IsIso (baseChange p q A) := by
-  apply isIso_of_coyoneda_map_bijective
-  intro B
-  let e := ((pushAdjunction a).homEquiv ((T).obj A) B).trans
-    ((q.adjunction.homEquiv A.1 ((centralLift a).obj B)).trans
-      ((a.homEquiv A.1 B.1).symm.trans
-        (p.adjunction.homEquiv (F.obj A.1) B).symm))
-  suffices (fun f => baseChange p q A ≫ f) = e by rw [this]; exact e.bijective
-  funext f
-  apply (p.adjunction.homEquiv (F.obj A.1) B).injective
-  dsimp only [e, Equiv.trans_apply]
-  erw [(p.adjunction.homEquiv (F.obj A.1) B).apply_symm_apply]
-  change p.unit (F.obj A.1) ≫ (baseChange p q A).f ≫ f.f =
-    (a.homEquiv A.1 B.1).symm (q.unit A.1 ≫
-      ((pushAdjunction a).homEquiv ((T).obj A) B f).f)
-  rw [unit_baseChange_assoc, pushAdjunction_apply]
-  exact ((a.homEquiv A.1 B.1).eq_symm_apply.mpr
-    (a.homEquiv_naturality_left (q.unit A.1) f.f))
+theorem baseChange_iso : IsIso (baseChange p q A) :=
+  freeBaseChange_iso a p q A.1
 
 theorem baseChange_natural {A B : RelativeCenter (𝟭 C)} (f : A ⟶ B) :
     (G).map ((P).map f) ≫ baseChange p q B =
