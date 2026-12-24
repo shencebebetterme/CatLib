@@ -151,6 +151,17 @@ end Doubles
 #print axioms SphericalFusionCategory.modularCenterOver
 #print axioms FusionCenter.center_ribbon_globalDimension_square_over
 #print axioms FusionCenter.center_gaussSums
+#print axioms FusionCenter.isMugerNondegenerate_center_of_fusion
+#print axioms RibbonStructure.isModular_of_centerFusion
+#print axioms FusionCenter.spherical_dimension_sum
+#print axioms FusionCenter.sphericalCenterRibbon
+#print axioms FusionCenter.centerCenter_fusion_of_ne_zero
+#print axioms FusionCenter.sphericalCenterRibbon_modular
+#print axioms FusionCenter.sphericalCenterRibbon_dimension
+#print axioms FusionCenter.sphericalCenterRibbon_negative
+#print axioms FusionCenter.sphericalCenterRibbon_gaussSums
+#print axioms FusionCenter.modularCenterOfNonzero
+#print axioms FusionCenter.quantumDouble
 #print axioms CentralCondensation.centralAlgebra_connectedEtale
 #print axioms CentralCondensation.localCenterEquivalence
 #print axioms LocalModules.twist_restriction_matrix

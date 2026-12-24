@@ -73,8 +73,8 @@ def unitHomOfCentralizesInduction (h : ∀ V, Centralizes Z (centralInductionObj
 end Induction
 
 /-- The Müger center of the Drinfeld center consists exactly of finite sums of its unit. -/
-theorem isMugerNondegenerate_center [CharZero k] : IsMugerNondegenerate (Center C) := by
-  let := fusionCategory_center k C
+theorem isMugerNondegenerate_center_of_fusion [IsFusionCategory k (Center C)] :
+    IsMugerNondegenerate (Center C) := by
   let := FusionCategory.ofExisting k (Center C)
   let := BraidedFusionCategory.ofExisting k (Center C)
   let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
@@ -109,5 +109,10 @@ theorem isMugerNondegenerate_center [CharZero k] : IsMugerNondegenerate (Center 
   let := FusionCategory.simpleUnit (C := Center C) k
   let := isIso_of_hom_simple nz
   exact i.of_rep.symm.trans (SimpleClass.of_eq_iff.mpr ⟨(asIso a).symm⟩)
+
+/-- In characteristic zero the center is automatically fusion. -/
+theorem isMugerNondegenerate_center [CharZero k] : IsMugerNondegenerate (Center C) := by
+  let := fusionCategory_center k C
+  exact isMugerNondegenerate_center_of_fusion k
 
 end CatLib.FusionCenter

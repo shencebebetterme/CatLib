@@ -56,13 +56,13 @@ theorem RibbonStructure.partialMonodromy_simple (i j : SimpleClass C) :
   exact hs.symm
 
 section Criterion
-variable [CharZero k] (nd : IsMugerNondegenerate C)
+variable (nd : IsMugerNondegenerate C)
 
 include nd in
 /-- Triviality of the Müger center implies nonsingularity of the categorical
-S-matrix over an algebraically closed ground field of characteristic zero. -/
-theorem RibbonStructure.isModular_of_isMugerNondegenerate : r.IsModular k := by
-  let := fusionCategory_center k C
+S-matrix when the Drinfeld center is fusion, in any characteristic. -/
+theorem RibbonStructure.isModular_of_centerFusion [IsFusionCategory k (Center C)] :
+    r.IsModular k := by
   let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
   let := Fintype.ofFinite (SimpleClass C)
   let := FiniteAbelianCategory.finite_simples (k := k) (C := Center C)
@@ -124,6 +124,12 @@ theorem RibbonStructure.isModular_of_isMugerNondegenerate : r.IsModular k := by
   have action (b : SimpleClass C) : (Center.forget C).map (monodromyLoop p U (F.obj b.rep)) ≫ f =
       transfer p b.rep U f := monodromyLoop_comp_functional p U (F.obj b.rep) f
   simpa only [action] using eval
+
+include nd in
+/-- In characteristic zero the center is automatically fusion. -/
+theorem RibbonStructure.isModular_of_isMugerNondegenerate [CharZero k] : r.IsModular k := by
+  let := fusionCategory_center k C
+  exact r.isModular_of_centerFusion k nd
 
 end Criterion
 end CatLib

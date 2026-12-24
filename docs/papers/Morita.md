@@ -73,9 +73,9 @@ flowchart TD
 
 [Lean reader](../../papers/P2001_Muger_QuantumDouble/Main.lean)
 
-**Theorem 1.2, restricted fields.** For a spherical fusion category of categorical dimension `D`, the center has an [induced modular structure](../../CatLib/FusionCategory/Center/SphericalModularity.lean) and [categorical dimension `D²`](../../CatLib/FusionCategory/Center/DimensionSquare.lean). Both Gauss sums of the induced ribbon equal `D`. This supplies a modular category from an input that need not be braided.
+**Theorem 1.2.** Over any algebraically closed field, let `C` be a spherical fusion category of nonzero categorical dimension `D`. [`modularCenterOfNonzero` and `quantumDouble`](../../CatLib/FusionCategory/Center/NonzeroDimension.lean) construct the modular structure on its Drinfeld center and prove that the dimension is `D²` and both Gauss sums are `D`. The input need not be braided.
 
-The new [`center_gaussSums`](../../CatLib/FusionCategory/Center/NegativeGaussSum.lean) proves the two signs over ℂ by conjugating the positive sum. Modularity and the square formula use characteristic zero here. The paper allows more general algebraically closed fields with `D ≠ 0`.
+The [dimension criterion](../../CatLib/FusionCategory/Center/Maschke.lean) gives semisimplicity first for the center, then for the double center by the [square formula](../../CatLib/FusionCategory/Center/PivotalDimensionSquare.lean). This suffices for the [S-matrix argument](../../CatLib/Modular/NondegenerateSMatrix.lean) in arbitrary characteristic. The [inverse twist moment](../../CatLib/FusionCategory/Center/PivotalFirstIndicator.lean) computes the negative Gauss sum. Their [product](../../CatLib/Modular/AlgebraicGaussSums.lean) is `D²`, so cancellation gives the positive sum. The earlier [complex proof](../../CatLib/FusionCategory/Center/NegativeGaussSum.lean) also obtains one sign by conjugating the other.
 
 <a id="p18"></a>
 ### 18 · Peter Schauenburg, [The monoidal center construction and bimodules](https://doi.org/10.1016/S0022-4049%2800%2900040-2) (2001)
