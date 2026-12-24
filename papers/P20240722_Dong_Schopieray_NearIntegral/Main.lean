@@ -41,6 +41,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.LiftSplitting
 public import CatLib.FusionCategory.NearIntegral.Spectrum.PureDefect
 public import CatLib.FusionCategory.NearIntegral.Spectrum.PureTail
 public import CatLib.FusionCategory.NearIntegral.Spectrum.MissingMass
+public import CatLib.FusionCategory.NearIntegral.Spectrum.SharedPrimes
 
 /-! # Near-integral fusion
 
@@ -708,3 +709,17 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.cube_test
 #check IsNearIntegralAt.Spectrum.Column.nonlift_cube
 #check IsNearIntegralAt.commutative_of_pure_cube
+
+-- Proposition 4.4 when the common prime divisors occur only once in N.
+#check IsNearIntegralAt.Spectrum.Column.dot
+#check IsNearIntegralAt.Spectrum.Column.dual_product
+#check IsNearIntegralAt.Spectrum.Column.square_matrix
+#check IsNearIntegralAt.Spectrum.Column.row_norm
+#check IsNearIntegralAt.Spectrum.Column.row_norm_erase
+#check IsNearIntegralAt.Spectrum.Column.norm_z
+#check IsNearIntegralAt.Spectrum.Column.scaled_coefficient
+#check IsNearIntegralAt.Spectrum.Column.pure_estimate
+#check IsNearIntegralAt.Spectrum.Column.pure_distance
+#check IsNearIntegralAt.Spectrum.Column.commutative_of_row_bounds
+#check IsNearIntegralAt.Spectrum.Column.commutative_of_shared
+#check IsNearIntegralAt.commutative_of_shared_primes

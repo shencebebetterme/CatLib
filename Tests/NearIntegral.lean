@@ -39,6 +39,7 @@ import CatLib.FusionCategory.NearIntegral.Spectrum.LiftSplitting
 import CatLib.FusionCategory.NearIntegral.Spectrum.PureDefect
 import CatLib.FusionCategory.NearIntegral.Spectrum.PureTail
 import CatLib.FusionCategory.NearIntegral.Spectrum.MissingMass
+import CatLib.FusionCategory.NearIntegral.Spectrum.SharedPrimes
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -711,3 +712,17 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Spectrum.Column.cube_test
 #print axioms IsNearIntegralAt.Spectrum.Column.nonlift_cube
 #print axioms IsNearIntegralAt.commutative_of_pure_cube
+
+-- Proposition 4.4 when the common prime divisors occur only once in N.
+#print axioms IsNearIntegralAt.Spectrum.Column.dot
+#print axioms IsNearIntegralAt.Spectrum.Column.dual_product
+#print axioms IsNearIntegralAt.Spectrum.Column.square_matrix
+#print axioms IsNearIntegralAt.Spectrum.Column.row_norm
+#print axioms IsNearIntegralAt.Spectrum.Column.row_norm_erase
+#print axioms IsNearIntegralAt.Spectrum.Column.norm_z
+#print axioms IsNearIntegralAt.Spectrum.Column.scaled_coefficient
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_estimate
+#print axioms IsNearIntegralAt.Spectrum.Column.pure_distance
+#print axioms IsNearIntegralAt.Spectrum.Column.commutative_of_row_bounds
+#print axioms IsNearIntegralAt.Spectrum.Column.commutative_of_shared
+#print axioms IsNearIntegralAt.commutative_of_shared_primes
