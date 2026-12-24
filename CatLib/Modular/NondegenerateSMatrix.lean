@@ -125,9 +125,9 @@ theorem RibbonStructure.isModular_of_centerFusion [IsFusionCategory k (Center C)
       transfer p b.rep U f := monodromyLoop_comp_functional p U (F.obj b.rep) f
   simpa only [action] using eval
 
-include nd in
 /-- In characteristic zero the center is automatically fusion. -/
-theorem RibbonStructure.isModular_of_isMugerNondegenerate [CharZero k] : r.IsModular k := by
+theorem RibbonStructure.isModular_of_isMugerNondegenerate [CharZero k]
+    (nd : IsMugerNondegenerate C) : r.IsModular k := by
   let := fusionCategory_center k C
   exact r.isModular_of_centerFusion k nd
 
