@@ -27,24 +27,6 @@ open scoped CentralMonObj
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
 
-namespace CentralMonObj
-
-/-- Scalar linearity of the relative tensor product is detected after
-precomposition by `M ⊗ N ⟶ M ⊗_A N`. -/
-theorem monoidalLinear (k : Type*) [Field k] {C : Type*} [Category* C] [MonoidalCategory C]
-    [Preadditive C] [MonoidalPreadditive C] [Linear k C] [MonoidalLinear k C]
-    (A : C) [MonObj A] [CentralMonObj A] [HasCoequalizers C]
-    [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorLeft X)]
-    [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorRight X)] :
-    letI := monoidalPreadditive A
-    MonoidalLinear k (RightModules A) := by
-  let := monoidalPreadditive A
-  let (X Y : RightModules A) : Epi (Functor.LaxMonoidal.μ (rightModuleMonad A).forget X Y) := by
-    rw [forget_tensorator]; infer_instance
-  exact monoidalLinearOfEpiTensorators (rightModuleMonad A).forget k
-
-end CentralMonObj
-
 namespace Deequivariantization
 open EquivariantObject
 

@@ -8,7 +8,7 @@ module
 public import CatLib.TensorCategory.Deequivariantization.RegularFrame
 public import CatLib.TensorCategory.Deequivariantization.CentralVectors
 public import CatLib.TensorCategory.Equivariantization.RepFrame
-public import CatLib.CategoryTheory.Monoidal.LinearDescent
+public import CatLib.TensorCategory.Deequivariantization.CentralLinear
 
 /-! # Central descent identifies the distinguished copy of `Rep(G)`
 
@@ -56,21 +56,6 @@ theorem vector_central_of_essSurj {C : Type*} [Category* C]
     Category.assoc, whisker_exchange, leftUnitor_naturality_assoc, rightUnitor_inv_naturality_assoc e.hom.hom]
 
 end EquivariantObject
-
-namespace CentralMonObj
-variable {C : Type*} [Category* C] [MonoidalCategory C] [Preadditive C] [MonoidalPreadditive C]
-    (A : C) [MonObj A] [CentralMonObj A] [HasCoequalizers C]
-    [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorLeft X)]
-    [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorRight X)]
-
-/-- The tensor product over `A` is additive in each argument since the
-forgetful tensorator `M ⊗ N ⟶ M ⊗_A N` is an epimorphism. -/
-theorem monoidalPreadditive : MonoidalPreadditive (RightModules A) := by
-  let (X Y : RightModules A) : Epi (μ (rightModuleMonad A).forget X Y) := by
-    rw [forget_tensorator]; infer_instance
-  exact monoidalPreadditiveOfEpiTensorators (rightModuleMonad A).forget
-
-end CentralMonObj
 
 namespace Deequivariantization
 open FiniteGroupRepresentations GaloisAlgebra EquivariantObject
