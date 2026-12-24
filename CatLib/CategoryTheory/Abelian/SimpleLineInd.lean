@@ -57,6 +57,39 @@ theorem simple_ind (S : A) [Simple S] :
 
 end RestrictedHom
 
+/-- For a length category it suffices that simple endomorphism spaces
+are finite-dimensional. Splitting is unnecessary for reconstruction. -/
+theorem exists_endSpace_functor (k : Type*) [Field k] (C : Type*) [Category* C]
+    [Abelian C] [Linear k C] [EssentiallySmall.{u} C]
+    (fd : ∀ X : C, [Simple X] → FiniteDimensional k (X ⟶ X))
+    (length : ∀ X : C, HasFiniteLength X) :
+    ∃ F : C ⥤ ModuleCat.{u} k, F.Additive ∧ F.Linear k ∧ F.Faithful ∧
+      PreservesFiniteLimits F ∧ PreservesFiniteColimits F ∧
+      (∀ X, FiniteDimensional k (F.obj X)) ∧
+      ∀ X : C, [Simple X] → Nonempty ((X ⟶ X) ≃ₗ[k] F.obj X) := by
+  let A := SmallModel.{u} C
+  let e : C ≌ A := equivSmallModel.{u} C
+  let : Preadditive A := Preadditive.ofFullyFaithful e.fullyFaithfulInverse
+  let : HasFiniteProducts A := ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence e.inverse⟩
+  let : Abelian A := abelianOfEquivalence e.inverse
+  let J := (Ind.yoneda (C := Aᵒᵖ)).rightOp
+  have : PreservesFiniteLimits J := preservesFiniteLimits_rightOp _
+  have : PreservesFiniteColimits J := preservesFiniteColimits_rightOp _
+  have : (e.functor ⋙ J).Additive := (e.functor ⋙ J).additive_of_preserves_binary_products
+  have sim : ∀ S : C, [Simple S] → Simple ((e.functor ⋙ J).obj S) := by
+    intro S s
+    have := simple_obj e.functor S
+    exact RestrictedHom.simple_ind A _
+  obtain ⟨F,add,lin,left,right,val⟩ := RestrictedHom.exists_endFunctor (k := k)
+    (e.functor ⋙ J) sim (fun S _ => RestrictedHom.cover_op.{u} _)
+  have fin (S : C) [Simple S] : FiniteDimensional k (F.obj S) := by
+    have := fd S
+    exact Module.Finite.equiv (val S).some
+  have nz (S : C) [Simple S] : Nontrivial (F.obj S) :=
+    ⟨⟨_, _, (val S).some.injective.ne (id_nonzero S)⟩⟩
+  exact ⟨F,add,lin,SimpleLine.faithful_of_simple F nz length,left,right,
+    fun X => SimpleLine.finite_of_simple F fin (length X),val⟩
+
 /-- The exact k-linear functor used by Takeuchi's theorem. Splitness and
 finite length suffice. Neither enough projectives nor finitely many simple
 classes in the original category is required. -/
@@ -67,20 +100,9 @@ theorem exists_simpleLine_functor (k : Type*) [Field k] (C : Type*) [Category* C
       PreservesFiniteLimits F ∧ PreservesFiniteColimits F ∧
       (∀ X, FiniteDimensional k (F.obj X)) ∧
       ∀ X : C, [Simple X] → Module.finrank k (F.obj X) = 1 := by
-  let A := SmallModel.{u} C
-  let e : C ≌ A := equivSmallModel.{u} C
-  let : Preadditive A := Preadditive.ofFullyFaithful e.fullyFaithfulInverse
-  let : HasFiniteProducts A := ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence e.inverse⟩
-  let : Abelian A := abelianOfEquivalence e.inverse
-  let J := (Ind.yoneda (C := Aᵒᵖ)).rightOp
-  have : PreservesFiniteLimits J := preservesFiniteLimits_rightOp _
-  have : PreservesFiniteColimits J := preservesFiniteColimits_rightOp _
-  have : (e.functor ⋙ J).Additive := (e.functor ⋙ J).additive_of_preserves_binary_products
-  refine RestrictedHom.exists_functor (e.functor ⋙ J) ?_ ?_ split length
-  · intro S s
-    have := simple_obj e.functor S
-    exact RestrictedHom.simple_ind A _
-  · intro S s
-    exact RestrictedHom.cover_op.{u} _
+  have dim := RestrictedHom.finrank_end_of_split split
+  obtain ⟨F,add,lin,faith,left,right,fd,val⟩ := exists_endSpace_functor.{u} k C
+    (fun S _ => Module.finite_of_finrank_eq_succ (dim S)) length
+  exact ⟨F,add,lin,faith,left,right,fd,fun S _ => (val S).some.finrank_eq.symm.trans (dim S)⟩
 
 end CatLib

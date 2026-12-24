@@ -43,4 +43,17 @@ theorem exists_pointedCoalgebra [IsAlgClosed k] :
       IsPointedCoalgebra k A ∧ ∃ E : C ≌ FiniteRightComodule k A, E.functor.Linear k :=
   exists_pointedCoalgebra_of_split k C (split_of_isAlgClosed C k)
 
+/-- Every essentially small locally finite abelian category over a field
+has a linear presentation by finite comodules. For nonsplit categories the
+coalgebra need not be pointed. -/
+theorem exists_coalgebraPresentation :
+    ∃ (A : Type u) (_ : AddCommGroup A) (_ : Module k A) (_ : Coalgebra k A),
+      ∃ E : C ≌ FiniteRightComodule k A, E.functor.Linear k := by
+  obtain ⟨F,add,lin,faith,left,right,fd,_⟩ :=
+    exists_endSpace_functor.{u} k C (fun S _ => LocallyFinite.hom_finite (k := k) S S)
+      (LocallyFinite.finite_length (k := k))
+  let := hasCoend F
+  exact ⟨Coend F, inferInstance, inferInstance, inferInstance, equivalence F,
+    inferInstanceAs ((comparison F).Linear k)⟩
+
 end CatLib

@@ -25,17 +25,18 @@ section Comodules
 variable (k : Type u) [Field k] (C : Type*) [Category* C] [Abelian C] [Linear k C]
     [EssentiallySmall.{u} C] [LocallyFinite k C]
 
--- The same splitting hypothesis supplies a coalgebra realization and a square.
+-- Splitting gives a pointed presentation.
 example (h : IsSplit k C) :
     ∃ A : Type u, ∃ (_ : AddCommGroup A) (_ : Module k A) (_ : Coalgebra k A),
       IsPointedCoalgebra k A ∧ Nonempty (C ≌ FiniteRightComodule k A) := by
   obtain ⟨A, a, m, c, p, e, _⟩ := exists_pointedCoalgebra_of_split k C h
   exact ⟨A, a, m, c, p, ⟨e⟩⟩
 
-example (h : IsSplit k C) :
+-- Over any field the Deligne square exists and stays locally finite.
+example :
     ∃ (P : Type (u+1)) (_ : Category.{u} P) (_ : Abelian P) (_ : Linear k P),
       LocallyFinite k P ∧ Nonempty (DeligneTensorProduct.{u,u} k C C P) := by
-  obtain ⟨P, c, a, l, _, f, p⟩ := exists_deligneTensorProduct_of_split.{u,u} k C C h h
+  obtain ⟨P, c, a, l, _, f, p⟩ := exists_deligneTensorProduct_of_locallyFinite.{u,u} k C C
   exact ⟨P, c, a, l, f, p⟩
 end Comodules
 
@@ -108,6 +109,14 @@ end Hopf
 #print axioms exists_pointedCoalgebra
 #print axioms pointedCoalgebra_unique_of_presentations
 #print axioms FiniteRightComodule.deligne
+#print axioms SimpleLine.finite_of_simple
+#print axioms SimpleLine.faithful_of_simple
+#print axioms RestrictedHom.repEquiv
+#print axioms RestrictedHom.finrank_end_of_split
+#print axioms RestrictedHom.exists_endFunctor
+#print axioms exists_endSpace_functor
+#print axioms exists_coalgebraPresentation
+#print axioms exists_deligneTensorProduct_of_locallyFinite
 #print axioms exists_deligneTensorProduct_of_split
 #print axioms exists_deligneTensorProduct
 #print axioms exists_finiteAbelianDeligne

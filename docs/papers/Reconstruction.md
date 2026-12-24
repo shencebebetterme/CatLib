@@ -34,9 +34,11 @@ Two pointed presentations yield [an isomorphism of coalgebras](../../CatLib/Hopf
 
 [Lean reader](../../papers/P2012_LopezFranco_TensorProducts/Main.lean)
 
-**Proposition 21, split locally finite case.** For coalgebras `A` and `B`, the exterior product of finite right comodules exhibits the finite comodules over `A ⊗[k] B` as a [Deligne product](../../CatLib/HopfAlgebra/ComoduleTensor/Deligne.lean). Transport along the equivalences in [71](#p71) gives the bilinear right-exact universal property for essentially small, split, locally finite abelian categories.
+**Proposition 21 over an arbitrary field.** For coalgebras `A` and `B`, the exterior product of finite right comodules exhibits the finite comodules over `A ⊗[k] B` as a [Deligne product](../../CatLib/HopfAlgebra/ComoduleTensor/Deligne.lean). For any two essentially small linear abelian categories with finite-dimensional Hom spaces and objects of finite length, `exists_deligneTensorProduct_of_locallyFinite` transports this universal property along [coalgebra presentations](../../CatLib/HopfAlgebra/Takeuchi.lean). The product is again locally finite.
 
-For [finite abelian categories](../../CatLib/TensorCategory/Center/FiniteProducts.lean), the product is itself finite abelian over any field. The general length case over a nonsplitting field and the paper's criterion for arbitrary abelian categories are outside this argument.
+The key point over a nonsplitting field is the [calculation on a simple object](../../CatLib/CategoryTheory/Abelian/SimpleLineCovers.lean). The restricted Hom from the sum of projective covers takes a simple `S` to a copy of `End(S)`. This can have dimension greater than one. It is finite-dimensional and nonzero, so [finite-length induction](../../CatLib/CategoryTheory/Abelian/RestrictedHom.lean) gives a faithful exact functor with finite-dimensional values. Its coend supplies a coalgebra without a pointedness requirement.
+
+For [finite abelian categories](../../CatLib/TensorCategory/Center/FiniteProducts.lean), the product is itself finite abelian over any field. The paper’s criterion for arbitrary abelian categories remains separate.
 
 ## Duality and reconstruction
 

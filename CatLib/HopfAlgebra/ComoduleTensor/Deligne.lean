@@ -59,4 +59,15 @@ theorem exists_deligneTensorProduct [IsAlgClosed k] :
       EssentiallySmall.{u} P ∧ LocallyFinite k P ∧ Nonempty (DeligneTensorProduct.{u,v} k C D P) :=
   exists_deligneTensorProduct_of_split k C D (split_of_isAlgClosed C k) (split_of_isAlgClosed D k)
 
+/-- López Franco, Proposition 21. Over any field, two essentially small
+abelian categories with finite-dimensional Homs and finite-length objects
+admit a Deligne product, again locally finite. -/
+theorem exists_deligneTensorProduct_of_locallyFinite :
+    ∃ (P : Type (u+1)) (_ : Category.{u} P) (_ : Abelian P) (_ : Linear k P),
+      EssentiallySmall.{u} P ∧ LocallyFinite k P ∧ Nonempty (DeligneTensorProduct.{u,v} k C D P) := by
+  obtain ⟨A,_,_,_,e,_⟩ := exists_coalgebraPresentation k C
+  obtain ⟨B,_,_,_,f,_⟩ := exists_coalgebraPresentation k D
+  exact ⟨FiniteRightComodule k (A ⊗[k] B), inferInstance, inferInstance, inferInstance,
+    inferInstance, inferInstance, ⟨(FiniteRightComodule.deligne k A B).ofEquivalences e f⟩⟩
+
 end CatLib

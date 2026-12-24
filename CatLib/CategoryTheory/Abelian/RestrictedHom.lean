@@ -103,11 +103,10 @@ variable {k} (F : C ⥤ ModuleCat.{u} k)
     [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     (lines : ∀ X : C, [Simple X] → Module.finrank k (F.obj X) = 1)
 
-include lines
 omit [Linear k C]
 
-/-- If F takes simples to lines, a composition series gives finite-dimensional values. -/
-theorem finite {X : C} (h : HasFiniteLength X) : FiniteDimensional k (F.obj X) := by
+/-- A finite composition series reduces finite-dimensionality to simples. -/
+theorem finite_of_simple (fd : ∀ X : C, [Simple X] → FiniteDimensional k (F.obj X)) {X : C} (h : HasFiniteLength X) : FiniteDimensional k (F.obj X) := by
   obtain ⟨s⟩ := h
   induction s with
   | zero z =>
@@ -115,14 +114,14 @@ theorem finite {X : C} (h : HasFiniteLength X) : FiniteDimensional k (F.obj X) :
     infer_instance
   | snoc S hs hS _ ih =>
     let : Module.Finite k (S.map F).X₁ := ih
-    let : Module.Finite k (S.map F).X₃ := Module.finite_of_finrank_eq_succ (lines S.X₃)
+    let : Module.Finite k (S.map F).X₃ := fd S.X₃
     have e := hs.map_of_exact F
     exact Module.Finite.of_exact
       ((ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).mp e.exact)
       ((ModuleCat.epi_iff_surjective _).mp e.epi_g)
 
 /-- Nonzero images contain simple subobjects, which F cannot kill. -/
-theorem faithful [F.Additive] (length : ∀ X : C, HasFiniteLength X) : F.Faithful where
+theorem faithful_of_simple [F.Additive] (nzF : ∀ X : C, [Simple X] → Nontrivial (F.obj X)) (length : ∀ X : C, HasFiniteLength X) : F.Faithful where
   map_injective := by
     intro X Y f g h
     by_contra ne
@@ -138,10 +137,22 @@ theorem faithful [F.Additive] (length : ∀ X : C, HasFiniteLength X) : F.Faithf
         ((cancel_mono (F.map (Abelian.image.ι a))).mp (by simp [e]))
     have zs : 𝟙 (F.obj S) = 0 := (cancel_mono (F.map i)).mp (by
       simpa using congrArg (fun r => F.map i ≫ r) z)
-    have := Module.finite_of_finrank_eq_succ (lines S)
-    obtain ⟨x,hx⟩ := (Module.finrank_pos_iff_exists_ne_zero (R := k)).mp
-      (show 0 < Module.finrank k (F.obj S) by rw [lines]; exact Nat.zero_lt_one)
+    have := nzF S
+    obtain ⟨x,hx⟩ := exists_ne (0 : F.obj S)
     exact hx (congrArg (fun f : F.obj S ⟶ F.obj S => f.hom x) zs)
+
+include lines
+
+/-- If F takes simples to lines, a composition series gives finite-dimensional values. -/
+theorem finite {X : C} (h : HasFiniteLength X) : FiniteDimensional k (F.obj X) :=
+  finite_of_simple F (fun S _ => Module.finite_of_finrank_eq_succ (lines S)) h
+
+/-- An exact additive functor taking simples to lines is faithful. -/
+theorem faithful [F.Additive] (length : ∀ X : C, HasFiniteLength X) : F.Faithful := by
+  apply faithful_of_simple F _ length
+  intro S s
+  have := Module.finite_of_finrank_eq_succ (lines S)
+  exact Module.finrank_pos_iff.mp (by rw [lines]; exact Nat.zero_lt_one)
 
 end SimpleLine
 end CatLib
