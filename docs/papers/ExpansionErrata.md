@@ -2,9 +2,9 @@
 
 **24 December 2026** · [Paper index](Expansion.md) · [Independent review](ExpansionErrataReview.md) · [CatLib source snapshot](https://github.com/shencebebetterme/CatLib/tree/eed035e842807d76a8fb356ea8e9cd0240831fb8)
 
-**18 papers** have a confirmed error in a statement, formula or proof in the latest edition checked. [Two proof gaps](#unresolved-proof-gaps) are listed separately. Paper 5 appears in both sections for different results, giving **19 distinct papers**.
+**15 papers** have confirmed mathematical errors in the latest editions checked. [Two unresolved proof gaps](#unresolved-proof-gaps) concern papers 5 and 36. Paper 5 also has a separate codegree error, giving **16 distinct papers** overall.
 
-For published papers, the disputed passage was checked in the journal and against any later revision or correction identified in the review. For papers 5 and 10 the cited preprint is the latest version identified. Findings confined to an earlier manuscript, ambiguous conventions and formalization limits are excluded. For 12 papers, at least one disputed passage could be checked only in a manuscript despite a later publication. Those findings remain in the [full review of all 35 flagged papers](ExpansionErrataReview.md).
+For published papers, the disputed passage was checked in the journal and against any later revision or correction identified in the review. For papers 5 and 10 the cited preprint is the latest version identified. The register excludes isolated typographical slips, findings confined to earlier manuscripts, ambiguous conventions and limits of the formalizations. For 12 papers, at least one disputed passage could be checked only in a manuscript despite a later publication. Those findings remain in the [full review of all 35 flagged papers](ExpansionErrataReview.md).
 
 ## Confirmed errata
 
@@ -20,14 +20,11 @@ For published papers, the disputed passage was checked in the journal and agains
 | [17. Kong–Runkel](#paper-17) | The missing nonzero hypothesis for the full center |
 | [21. McCurdy–Street](#paper-21) | Realization of a weak Yang–Baxter operator in sets |
 | [23. Bruguières–Lack–Virelizier](#paper-23) | Associativity of cotensor products |
-| [24. Bruguières–Virelizier](#paper-24) | The antipode subscript in the forward formula |
 | [25. Bruguières–Natale](#paper-25) | Global dimension and the dual of the induced Hopf algebra |
-| [40. Turaev–Vainerman](#paper-40) | The vanishing test for even indicators |
 | [41. Etingof–Rowell–Witherspoon](#paper-41) | The proposed monomial bound for the trivial group |
 | [46. Natale](#paper-46) | Two omitted dimensions in the proofs of solvability |
 | [48. Ng et al.](#paper-48) | Normalization for injectivity of the transform |
 | [49. Schopieray](#paper-49) | Existence of a prime divisor at norm one |
-| [50. Ng–Wang–Zhang](#paper-50) | A repeated subscript in the squared-dimension inequality |
 
 Each entry identifies the affected statement and the scope of the correction. The review gives the mathematical arguments independently of Lean. The CatLib links point to the corresponding formalizations.
 
@@ -41,7 +38,7 @@ Each entry identifies the affected statement and the scope of the correction. Th
 
 **Proposition 3.3, last sentence (v1 Proposition 3.5) · Centrality.** Under the definition of faithfulness in §3, a simple tensor generator can have a noncentral right coideal acting by scalars. Let $s=(01)$ act on $S_4$ by conjugation. In $k^{S_4}\# kC_2$, the orbit of $x=(0123)$ and $y=sxs$ gives a simple tensor generator. Functions constant on $\langle yx^{-1}\rangle t$ form a right coideal in $RZ(\pi)$. The indicator of $t(0)=3$ belongs to it but does not commute with $s$. An injective algebra representation would suffice for the asserted centrality. [Orbit module](https://github.com/shencebebetterme/CatLib/blob/eed035e842807d76a8fb356ea8e9cd0240831fb8/papers/P20111008_Natale_FaithfulSimpleObjects/Main.lean#L268)
 
-**Corollaries 4.3 and 4.4(ii) · Unit object.** Use the least positive tensor power containing the unit for the order, as intended immediately after Definition 3.1. The parity assertion needs a **nonunit** self-dual simple. In $\mathrm{Vec}_{C_3}$ the unit is self-dual and the dimension is 3. For the prime-power assertion, $\mathrm{Vec}$ has dimension $1=p^0$, so the exponent must be allowed to be zero. [Parity](https://github.com/shencebebetterme/CatLib/blob/eed035e842807d76a8fb356ea8e9cd0240831fb8/papers/P20111008_Natale_FaithfulSimpleObjects/Main.lean#L175) · [Prime powers](https://github.com/shencebebetterme/CatLib/blob/eed035e842807d76a8fb356ea8e9cd0240831fb8/papers/P20111008_Natale_FaithfulSimpleObjects/Main.lean#L176)
+**Corollaries 4.3 and 4.4(ii) · Unit object.** The parity assertion needs a **nonunit** self-dual simple. In $\mathrm{Vec}_{C_3}$ the unit is self-dual and the dimension is 3. For the prime-power assertion, $\mathrm{Vec}$ has dimension $1=p^0$, so the exponent must be allowed to be zero. [Parity](https://github.com/shencebebetterme/CatLib/blob/eed035e842807d76a8fb356ea8e9cd0240831fb8/papers/P20111008_Natale_FaithfulSimpleObjects/Main.lean#L175) · [Prime powers](https://github.com/shencebebetterme/CatLib/blob/eed035e842807d76a8fb356ea8e9cd0240831fb8/papers/P20111008_Natale_FaithfulSimpleObjects/Main.lean#L176)
 
 <a id="paper-5"></a>
 
@@ -172,16 +169,6 @@ $$
 
 The first cotensor selects the first coordinate. Tensoring $D$ with $\mathbb Z/2$ kills it in the other bracketing. No choice of equalizers can give an associator. Preserving the defining equalizers under tensoring on **both sides by arbitrary objects** suffices for the monoidal structure and the Hopf adjunction. [Sizes](https://github.com/shencebebetterme/CatLib/blob/eed035e842807d76a8fb356ea8e9cd0240831fb8/papers/P20100309_Bruguieres_Lack_Virelizier_HopfAdjunctions/Main.lean#L252) · [Associativity obstruction](https://github.com/shencebebetterme/CatLib/blob/eed035e842807d76a8fb356ea8e9cd0240831fb8/papers/P20100309_Bruguieres_Lack_Virelizier_HopfAdjunctions/Main.lean#L253)
 
-<a id="paper-24"></a>
-
-### 24. Bruguières–Virelizier
-
-[The double of a Hopf monad](https://arxiv.org/abs/0812.2443v2) · [Journal, pp. 1265–1266](https://www.math.virelizier.com/sources/articles/Double-monad.pdf#page=41) · [Review](ExpansionErrataReview.md#paper-24)
-
-[Guide](../../papers/P20081212_Bruguieres_Virelizier_HopfDouble/README.md) · [Lean reader](../../papers/P20081212_Bruguieres_Virelizier_HopfDouble/Main.lean) · [Axiom checks](../../Tests/HopfDouble.lean)
-
-**Proposition 7.8 · Antipode subscript.** Put $Z=(Q\rtimes T)(Y)$. In the forward formula, $T({}^\vee a_Y)$ lands in $T({}^\vee T Z)$. The next arrow must be $s^l_Z$, as in the proof. The printed $s^l_Y$ has the wrong domain here. Keep $s^l_Y$ in the inverse formula. [Forward](https://github.com/shencebebetterme/CatLib/blob/eed035e842807d76a8fb356ea8e9cd0240831fb8/papers/P20081212_Bruguieres_Virelizier_HopfDouble/Main.lean#L373) · [Inverse](https://github.com/shencebebetterme/CatLib/blob/eed035e842807d76a8fb356ea8e9cd0240831fb8/papers/P20081212_Bruguieres_Virelizier_HopfDouble/Main.lean#L377)
-
 <a id="paper-25"></a>
 
 ### 25. Bruguières–Natale
@@ -193,16 +180,6 @@ The first cotensor selects the first coordinate. Tensoring $D$ with $\mathbb Z/2
 **Theorem 1.1 (v1 Theorem 0.1) · Dimension hypothesis.** The paper distinguishes global dimension and FP dimension in §7.1. The Deligne product of Fibonacci and its Galois conjugate has global dimension $5$, the product of $(5+\sqrt5)/2$ and $(5-\sqrt5)/2$. Its FP dimension $((5+\sqrt5)/2)^2$ is nonintegral, excluding any finite-group representation category. The odd square-free hypothesis must use FP dimension, as in the proof. The conclusion is a tensor equivalence. [Dimension-five example](https://github.com/shencebebetterme/CatLib/blob/eed035e842807d76a8fb356ea8e9cd0240831fb8/papers/P20100603_Bruguieres_Natale_ExactSequences/Main.lean#L140)
 
 **Lemma 6.12 and Proposition 6.15 (v1 Lemma 5.12 and Proposition 5.15) · Missing dual.** With $H$ the induced coend, use grouplikes of $H^*$. For $\mathrm{Rep}(G)\to\mathrm{Vec}$ the coend is $k^G$. The central algebra has $|G|$ automorphisms given by right translations, whereas $G(k^G)$ consists of linear characters. For $S_3$ over $\mathbb C$ these counts are six and two. For $C_2$ over $\mathbb F_2$ they are two and one. The claimed injection into $G(H)$ is impossible in either case. [Two-element action](https://github.com/shencebebetterme/CatLib/blob/eed035e842807d76a8fb356ea8e9cd0240831fb8/papers/P20100603_Bruguieres_Natale_ExactSequences/Main.lean#L222)
-
-<a id="paper-40"></a>
-
-### 40. Turaev–Vainerman
-
-[The Tambara-Yamagami categories and 3-manifold invariants](https://arxiv.org/abs/1009.1798v2) · [Journal, p. 141](https://ems.press/content/serial-article-files/44229#page=11) · [Review](ExpansionErrataReview.md#paper-40)
-
-[Guide](../../papers/P20100909_Turaev_Vainerman_LensSpaces/README.md) · [Lean reader](../../papers/P20100909_Turaev_Vainerman_LensSpaces/Main.lean) · [Axiom checks](../../Tests/TambaraYamagamiLens.lean)
-
-**Remark 2.2(iii) · Reversed vanishing test.** At $k=1$ the zero element has $q(0)=1$ for every refinement, while the second indicator is nonzero. For a fixed refinement $q$ the degree-$2k$ indicator of the duality simple vanishes exactly when **some** $a\in A_k$ has $q(a)^k\ne1$. Here $A_k$ is the subgroup killed by $k$. The equality in the printed test has the wrong sense. [Degree two](https://github.com/shencebebetterme/CatLib/blob/eed035e842807d76a8fb356ea8e9cd0240831fb8/papers/P20100909_Turaev_Vainerman_LensSpaces/Main.lean#L220) · [Correct criterion](https://github.com/shencebebetterme/CatLib/blob/eed035e842807d76a8fb356ea8e9cd0240831fb8/papers/P20100909_Turaev_Vainerman_LensSpaces/Main.lean#L219)
 
 <a id="paper-41"></a>
 
@@ -243,16 +220,6 @@ The first cotensor selects the first coordinate. Tensoring $D$ with $\mathbb Z/2
 [Guide](../../papers/P20200528_Schopieray_FormalCodegrees/README.md) · [Lean reader](../../papers/P20200528_Schopieray_FormalCodegrees/Main.lean) · [Axiom checks](../../Tests/SchopierayFormalCodegrees.lean)
 
 **Proposition 4.11 · Norm-one endpoint.** In $\mathrm{Vec}$ the formal codegree is 1, of degree one and norm one. Its norm has no prime divisor, so the existential claim fails. Exclude norm one in the proposition. The square-free norm degree bound of Corollary 4.12 holds at this endpoint as well. [Prime multiplicity](https://github.com/shencebebetterme/CatLib/blob/eed035e842807d76a8fb356ea8e9cd0240831fb8/papers/P20200528_Schopieray_FormalCodegrees/Main.lean#L65) · [Degree bound](https://github.com/shencebebetterme/CatLib/blob/eed035e842807d76a8fb356ea8e9cd0240831fb8/papers/P20200528_Schopieray_FormalCodegrees/Main.lean#L66)
-
-<a id="paper-50"></a>
-
-### 50. Ng–Wang–Zhang
-
-[Modular categories with transitive Galois actions](https://arxiv.org/abs/2007.01366v3) · [Journal, p. 1303](https://par.nsf.gov/servlets/purl/10384010#page=33) · [Review](ExpansionErrataReview.md#paper-50)
-
-[Guide](../../papers/P20200702_Ng_Wang_Zhang_Transitive/README.md) · [Lean reader](../../papers/P20200702_Ng_Wang_Zhang_Transitive/Main.lean) · [Axiom checks](../../Tests/TransitiveModular.lean)
-
-**Theorem 7.6(ii) · Repeated subscript.** The displayed inequality compares $d_{\hat\mu}^2$ with itself. For distinct labels $\hat\sigma,\hat\mu$ in the reduced set of fermion orbits it should read $d_{\hat\sigma}^2\ne d_{\hat\mu}^2$. In the full label set the two members of each orbit have equal squared dimension. [Orbit comparison](https://github.com/shencebebetterme/CatLib/blob/eed035e842807d76a8fb356ea8e9cd0240831fb8/papers/P20200702_Ng_Wang_Zhang_Transitive/Main.lean#L184) · [Integrality](https://github.com/shencebebetterme/CatLib/blob/eed035e842807d76a8fb356ea8e9cd0240831fb8/papers/P20200702_Ng_Wang_Zhang_Transitive/Main.lean#L191)
 
 ## Unresolved proof gaps
 
