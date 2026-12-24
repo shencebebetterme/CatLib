@@ -50,6 +50,17 @@ def Young (C : ℝ) : Prop :=
   ∀ (a b r : ℝ), a ∈ Set.Icc (0 : ℝ) 1 → b ∈ Set.Icc (0 : ℝ) 1 → r ∈ Set.Icc (0 : ℝ) 1 →
     a + b = 1 + r → ∀ f g, P.lpNorm r (P.convolution f g) ≤ C * (P.lpNorm a f * P.lpNorm b g)
 
+theorem kernel_marginals {C : ℝ}
+    (h : ∀ i j, ∑ k, P.kernel i j k ≤ C * (P.measure i * P.measure j)) :
+    Marginals P.measure P.measure P.measure C P.kernel := by
+  refine ⟨P.kernel_nonneg,?_,?_,fun i j => by rw [mul_assoc]; exact h i j⟩
+  · intro j k
+    simp_rw [fun i => P.kernel_right i j k]
+    simpa only [P.measure_dual,mul_assoc,mul_comm (P.measure k)] using h k (P.dual j)
+  · intro i k
+    simp_rw [fun j => P.kernel_left i j k]
+    simpa only [P.measure_dual,mul_assoc] using h (P.dual i) k
+
 theorem young_iff (C : ℝ) :
     P.Young C ↔ ∀ i j, ∑ k, P.kernel i j k ≤ C * (P.measure i * P.measure j) := by
   constructor
@@ -57,14 +68,7 @@ theorem young_iff (C : ℝ) :
     simpa only [P.lpNorm_point,P.lpNorm_point_convolution] using
       h 1 1 1 (by simp) (by simp) (by simp) rfl (point i) (point j)
   intro h
-  have m : Marginals P.measure P.measure P.measure C P.kernel := by
-    refine ⟨P.kernel_nonneg,?_,?_,fun i j => by rw [mul_assoc]; exact h i j⟩
-    · intro j k
-      simp_rw [fun i => P.kernel_right i j k]
-      simpa only [P.measure_dual,mul_assoc,mul_comm (P.measure k)] using h k (P.dual j)
-    · intro i k
-      simp_rw [fun j => P.kernel_left i j k]
-      simpa only [P.measure_dual,mul_assoc] using h (P.dual i) k
+  have m := P.kernel_marginals h
   have hC : 0 ≤ C := by
     simpa only [P.measure_unit,mul_one] using le_trans
       (sum_nonneg fun k _ => P.kernel_nonneg _ _ k) (h P.unit P.unit)
