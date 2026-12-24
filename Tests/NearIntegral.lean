@@ -46,6 +46,7 @@ import CatLib.FusionCategory.NearIntegral.Spectrum.MugerIndex
 import CatLib.FusionCategory.NearIntegral.Spectrum.LiftConductor
 import CatLib.FusionCategory.NearIntegral.NegativeCharacter
 import CatLib.FusionCategory.NearIntegral.TannakianCentralizer
+import CatLib.FusionCategory.NearIntegral.Spectrum.OddLifts
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -828,3 +829,15 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.ordinary_generator
 #print axioms IsNearIntegralAt.weak_iff_ordinary_centralizer
 #print axioms IsNearIntegralAt.weak_iff_tannakian_centralizer
+
+-- Odd exceptional multiplicity, exponent and central lifts
+#print axioms Codegree.prime_dvd_dimension_multiple
+#print axioms IsNearIntegralAt.Spectrum.Column.dimension_norm
+#print axioms IsNearIntegralAt.Spectrum.Column.prime_exponent_divides
+#print axioms IsNearIntegralAt.Spectrum.Column.odd_level
+#print axioms IsNearIntegralAt.Spectrum.Column.second_eq_first_square
+#print axioms IsNearIntegralAt.Spectrum.Column.odd_parameter
+#print axioms IsNearIntegralAt.odd_multiplicity
+#print axioms IsNearIntegralAt.parameter_one_of_odd_squarefree
+#print axioms IsNearIntegralAt.central_lifts_of_odd_squarefree
+#print axioms IsNearIntegralAt.commutative_of_odd_squarefree

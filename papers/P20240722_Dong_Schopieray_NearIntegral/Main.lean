@@ -48,6 +48,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.MugerIndex
 public import CatLib.FusionCategory.NearIntegral.Spectrum.LiftConductor
 public import CatLib.FusionCategory.NearIntegral.NegativeCharacter
 public import CatLib.FusionCategory.NearIntegral.TannakianCentralizer
+public import CatLib.FusionCategory.NearIntegral.Spectrum.OddLifts
 
 /-! # Near-integral fusion
 
@@ -825,3 +826,15 @@ open CatLib
 #check IsNearIntegralAt.ordinary_generator
 #check IsNearIntegralAt.weak_iff_ordinary_centralizer
 #check IsNearIntegralAt.weak_iff_tannakian_centralizer
+
+-- Odd exceptional multiplicity, exponent and central lifts
+#check Codegree.prime_dvd_dimension_multiple
+#check IsNearIntegralAt.Spectrum.Column.dimension_norm
+#check IsNearIntegralAt.Spectrum.Column.prime_exponent_divides
+#check IsNearIntegralAt.Spectrum.Column.odd_level
+#check IsNearIntegralAt.Spectrum.Column.second_eq_first_square
+#check IsNearIntegralAt.Spectrum.Column.odd_parameter
+#check IsNearIntegralAt.odd_multiplicity
+#check IsNearIntegralAt.parameter_one_of_odd_squarefree
+#check IsNearIntegralAt.central_lifts_of_odd_squarefree
+#check IsNearIntegralAt.commutative_of_odd_squarefree

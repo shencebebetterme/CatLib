@@ -512,6 +512,29 @@ Here is how the proof uses the centralizer H of T.
    Since d divides m² and ν₂(ρ) = ±1, multiplying by (4ν₂(ρ) + 2m)²
    gives d ∣ 2¹⁰. This contradicts oddness and d > 1.
 
+### Odd exceptional multiplicity
+
+For irrational global dimension, **odd κ forces κ = N** and
+ν₂(ρ) = 1 for every spherical pivot. There is no squarefreeness hypothesis
+in this [parameter calculation](../../CatLib/FusionCategory/NearIntegral/Spectrum/OddExponent.lean).
+
+Indeed, write κ = mN and G for the spherical global dimension. The norm
+G σ(G) = N²(m²N + 4) is odd. Every prime in the Frobenius–Schur exponent
+divides this norm by the [categorical Cauchy theorem](../../CatLib/FusionCategory/Dimension/PrimeExponent.lean).
+Thus a single Galois automorphism squares every twist. The first twist
+moment of J² is −2m(x − σ(x)), whose square is rational. Its square
+therefore equals the square of the second moment, giving
+
+    (4ν₂(ρ) − 2m)² = 4m².
+
+Self-duality gives ν₂(ρ) = ±1, so positivity of m forces the claim.
+
+In particular, **odd N and squarefree Δ suffice for Proposition 4.4 in
+every rank**. Squarefreeness excludes even m, so κ is odd and m = 1.
+Then f = 1 and Nf = m²P imply P = N. Thus
+[every ordinary simple lifts](../../CatLib/FusionCategory/NearIntegral/Spectrum/OddLifts.lean).
+This argument needs no nondegeneracy hypothesis on the ordinary lifts.
+
 ### An arithmetic test for nondegeneracy
 
 Assume again N odd and Δ squarefree. Write N = t s² with t squarefree.
