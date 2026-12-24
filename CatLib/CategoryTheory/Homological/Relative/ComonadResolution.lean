@@ -26,12 +26,6 @@ local notation "G" => Adjunction.toComonad a
 
 namespace Augmented
 
-/-- Projectivity and exactness expressed just in terms of the comonad. -/
-structure ComonadResolves (P : Augmented C) (T : Comonad C) : Prop where
-  projective : ∀ n, IsSplitEpi (T.ε.app (P.obj (n+1)))
-  first : ∀ (V : C) (b : T.obj V ⟶ P.obj 0), ∃ x, x ≫ P.d 0 = b
-  exact : ∀ n, ComonadExact T (ShortComplex.mk _ _ (P.square n))
-
 variable {P : Augmented C}
 
 theorem ComonadResolves.split (h : P.ComonadResolves (G)) : IsSplitEpi (U.map (P.d 0)) := by

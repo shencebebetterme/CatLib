@@ -7,6 +7,7 @@ module
 
 public import CatLib.CategoryTheory.Homological.Relative.Retracts
 public import CatLib.CategoryTheory.Homological.Bar.RelativeLift
+public import CatLib.CategoryTheory.Homological.Bar.ProjectiveClass
 
 /-! # Exactness tested on the free objects of a comonad
 
@@ -23,10 +24,6 @@ set_option maxHeartbeats 800000
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C]
   {U : C ⥤ D} {L : D ⥤ C} (a : L ⊣ U)
 local notation "G" => Adjunction.toComonad a
-
-/-- The Hom test for `G`-exactness. -/
-def ComonadExact (T : Comonad C) (S : ShortComplex C) : Prop :=
-  ∀ (V : C) (b : T.obj V ⟶ S.X₂), b ≫ S.g = 0 → ∃ x, x ≫ S.f = b
 
 namespace ComonadExact
 variable {S : ShortComplex C}
