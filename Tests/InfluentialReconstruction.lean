@@ -105,6 +105,10 @@ end Hopf
 
 /-! ## Axiom audit -/
 
+#print axioms MatrixCoefficient.isIso_app_of_end_dimension
+#print axioms MatrixCoefficient.simpleEnd_unique
+#print axioms exists_coalgebraPresentation_with_dimensions
+#print axioms coalgebra_unique_of_end_dimensions
 #print axioms exists_pointedCoalgebra_of_split
 #print axioms exists_pointedCoalgebra
 #print axioms pointedCoalgebra_unique_of_presentations
