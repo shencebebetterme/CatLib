@@ -47,6 +47,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.TwistDivisor
 public import CatLib.FusionCategory.NearIntegral.Spectrum.MugerIndex
 public import CatLib.FusionCategory.NearIntegral.Spectrum.LiftConductor
 public import CatLib.FusionCategory.NearIntegral.NegativeCharacter
+public import CatLib.FusionCategory.NearIntegral.TannakianCentralizer
 
 /-! # Near-integral fusion
 
@@ -814,3 +815,13 @@ open CatLib
 #check IsNearIntegralAt.negative_restriction_iff
 #check IsNearIntegralAt.weak_iff_kappa_lt
 #check IsNearIntegralAt.negative_multiplicity
+
+-- Centralizers of ordinary lifts and the weak integrality criterion
+#check ClosedSimpleClasses.mem_centralizer_row_iff
+#check ClosedSimpleClasses.mem_iff_centralizes_row
+#check ClosedSimpleClasses.centralizer_generated_row
+#check IsNearIntegralAt.negative_difference
+#check IsNearIntegralAt.negative_generator
+#check IsNearIntegralAt.ordinary_generator
+#check IsNearIntegralAt.weak_iff_ordinary_centralizer
+#check IsNearIntegralAt.weak_iff_tannakian_centralizer

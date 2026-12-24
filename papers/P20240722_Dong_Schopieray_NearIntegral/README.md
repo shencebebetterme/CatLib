@@ -39,6 +39,15 @@ Write ρ for the label missing from the subring, κ for the multiplicity of ρ i
   exactly ⌊κ/N⌋. In the irrational case the division is exact and the
   remaining summand is just the unit. Weak integrality is equivalent
   to κ < N.
+* **A consequence in the center.** Let T consist of the central objects
+  whose underlying objects have no copy of ρ. The
+  [centralizer T′](../../CatLib/FusionCategory/NearIntegral/OrdinaryCentralizer.lean)
+  has a simple generator b with multiplicity ⌊κ/N⌋ at ρ. A central simple
+  belongs to T exactly when it centralizes b. Thus T′ lies in T exactly
+  in the weakly integral case. In that case b has trivial twist and
+  nonnegative integral Drinfeld dimension, so
+  [T′ is Tannakian](../../CatLib/FusionCategory/NearIntegral/TannakianCentralizer.lean).
+  Conversely a Tannakian T′ lies in T by double centralization.
 
 ## Irrational global dimension
 
