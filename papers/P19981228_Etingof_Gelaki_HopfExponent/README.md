@@ -70,5 +70,22 @@ dimension is nonzero in the residue field by semisimplicity and
 cosemisimplicity. This proves equality of the two exponents before
 applying the Cauchy theorem on the generic fiber.
 
-Corollary 4.4 on antipodes in Yetter–Drinfeld categories and Question 5.3
-are separate from these arguments.
+Question 5.3 remains separate.
+
+## Corollary 4.4
+
+For a split Hopf projection A → H, [the antipode on the coinvariants](../../CatLib/HopfAlgebra/Exponent/AntipodeSquare.lean)
+has order dividing 2(dim H)³ if A and H are finite dimensional,
+semisimple and cosemisimple. In characteristic zero, semisimplicity
+suffices and triangular H gives the sharper divisor 2 dim H.
+
+In an involutive ambient Hopf algebra, the square on x is the action of
+the coaction coefficient x₋₁ on x₀. [Iteration](../../CatLib/HopfAlgebra/Exponent/Coaction.lean)
+takes convolution powers of the identity on H because the braided
+antipode is colinear. This gives the intermediate divisor 2 exp H.
+
+This proves the bounds in the split projection presentation. The passage
+from an abstract braided Hopf algebra to the ambient algebra is separate.
+The positive characteristic proof uses cosemisimplicity of A. The printed
+statement assumes only semisimplicity of the braided Hopf algebra, which
+for H equal to the ground field would already imply involutivity.

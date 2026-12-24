@@ -12,6 +12,7 @@ import CatLib.HopfAlgebra.Exponent.Triangular
 import CatLib.HopfAlgebra.Exponent.SkewPrimitive
 import CatLib.HopfAlgebra.QuantumDouble.Twist
 import CatLib.HopfAlgebra.Exponent.Cauchy
+import CatLib.HopfAlgebra.Exponent.AntipodeSquare
 
 /-! # On the exponent of finite-dimensional Hopf algebras
 
@@ -154,3 +155,17 @@ open CatLib
 #print axioms HopfExponent.cauchy_geometric
 #print axioms HopfExponent.prime_dvd_iff
 #print axioms HopfExponent.prime_power_iff
+
+-- Corollary 4.4 on coinvariants.
+#print axioms HopfExponent.Coaction.evaluate_one
+#print axioms HopfExponent.Coaction.evaluate_mul
+#print axioms HopfExponent.Coaction.power
+#print axioms HopfExponent.Coaction.period
+#print axioms HopfExponent.Coaction.order
+#print axioms HopfExponent.Coaction.project_antipode
+#print axioms HopfExponent.Coaction.square
+#print axioms HopfExponent.Coaction.cubic_bound
+#print axioms HopfExponent.Coaction.triangular_bound
+#print axioms HopfExponent.Coaction.coinvariant_coordinates
+#print axioms HopfExponent.Coaction.coinvariant_cubic
+#print axioms HopfExponent.Coaction.coinvariant_triangular
