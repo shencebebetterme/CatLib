@@ -5,7 +5,7 @@ Created: 2026-12-13 20:52:30 +08:00
 -/
 import papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main
 import papers.P20261216_Burciu_Palcoux_SmallIndices.Main
-import CatLib.FusionCategory.Frobenius.PacketFourSharpness
+import CatLib.FusionCategory.Frobenius.PacketFourDetection
 import Lean.Util.CollectAxioms
 
 /-! Divisibility client checks and a joint axiom audit of the two paper readers. -/
@@ -2145,6 +2145,61 @@ end
 #print axioms PathGeometry.simultaneous_word_tests_iff
 #print axioms PathGeometry.simultaneous_boundary_iff
 #print axioms Palcoux.theorem11_of_simultaneous_tests
+#print axioms External.Chord.PacketTest.step_power
+#print axioms External.Chord.PacketTest.step_inverse
+#print axioms External.Chord.PacketTest.endpoint_recut
+#print axioms External.Chord.PacketTest.twist_recut
+#print axioms External.Chord.PacketTest.recut_action
+#print axioms External.Chord.PacketTest.recut_rep
+#print axioms External.Chord.PacketTest.recut_intertwines
+#print axioms External.Chord.PacketTest.recut_multiplicity
+#print axioms External.Chord.PacketTest.word_intertwines
+#print axioms External.Chord.PacketTest.word_injective
+#print axioms External.Chord.PacketTest.word_multiplicity
+#print axioms External.Chord.PacketTest.target_rank
+#print axioms External.Chord.PacketTest.deleted_rank
+#print axioms External.Chord.PacketTest.interval_proper
+#print axioms External.Chord.PacketTest.interval_range
+#print axioms External.Chord.PacketTest.interval_map
+#print axioms External.Chord.PacketTest.endpoints_valid
+#print axioms External.Chord.PacketTest.endpoints_cons
+#print axioms External.Chord.PacketTest.endpoints_commute
+#print axioms External.Chord.PacketTest.endpoints_left
+#print axioms External.Chord.PacketTest.endpoint_right
+#print axioms External.Chord.PacketTest.endpoints_factor
+#print axioms External.Chord.PacketTest.chain_mem
+#print axioms External.Chord.PacketTest.active_after
+#print axioms External.Chord.PacketTest.chain_rank
+#print axioms External.Chord.PacketTest.recut_chain_rank
+#print axioms External.Chord.PacketTest.chain_tests
+#print axioms External.Chord.PacketTest.detect_chain_failure
+#print axioms External.Chord.PacketTest.detect_chain
+#print axioms External.Chord.PacketTest.repeated_right
+#print axioms External.Chord.PacketTest.repeated_le_overlap
+#print axioms External.Chord.PacketTest.replicate_sorted
+#print axioms External.Chord.PacketTest.overlap_rank
+#print axioms External.Chord.PacketTest.detect_power
+#print axioms External.Chord.PacketTest.detect_middle
+#print axioms External.Chord.PacketTest.FourReflections.equal_off_axis
+#print axioms External.Chord.PacketTest.FourReflections.common_constant
+#print axioms External.Chord.PacketTest.FourReflections.separated_lines
+#print axioms External.Chord.PacketTest.FourReflections.detect_triple
+#print axioms External.Chord.PacketTest.FourReflections.detect_reflections
+#print axioms External.Chord.PacketTest.split_image_sum
+#print axioms External.Chord.PacketTest.partial_intersection_bound
+#print axioms External.Chord.PacketTest.intersection_le_row
+#print axioms External.Chord.PacketTest.interval_common
+#print axioms External.Chord.PacketTest.commonOn_eq
+#print axioms External.Chord.PacketTest.middle_stable
+#print axioms External.Chord.PacketTest.escape_near_end
+#print axioms External.Chord.PacketTest.minimal_excess
+#print axioms External.Chord.PacketTest.minimal_line
+#print axioms External.Chord.PacketTest.detect_end_invariance
+#print axioms External.Chord.PacketTest.detect_minimal_ends
+#print axioms External.Chord.PacketTest.detect_end_quadratics
+#print axioms PathGeometry.chain_word_tests_iff
+#print axioms PathGeometry.chain_boundary_iff
+#print axioms Palcoux.theorem11_of_chain_tests
 #print axioms External.Chord.PacketTest.FourReflections.motion_eval
 #print axioms External.Chord.PacketTest.FourReflections.motion_sum
 #print axioms External.Chord.PacketTest.FourReflections.motion_diag

@@ -1110,6 +1110,30 @@ For every omitted $j$, $x=e_j$ solves $(M_i-1)x=-b/2$ for all $i\ne j$. If the f
 
 This calculation concerns an isolated tuple of matrices. It provides neither a representation of the full ordered group nor an undetected cohomology class. It shows why these rank bounds and finite order alone cannot finish the argument. Additional relations, for instance compatibility between packets, must enter any proof along this route.
 
+### Overlapping intervals exclude the four-reflection example
+
+The ordered group imposes a condition missing from the single-packet matrix problem. For the first packet put $E_i=\operatorname{im}(M_i-1)$. If the kernel of boundary restriction has dimension $h$ and the target tuple has intertwiner dimension $d$, then for every triple of active marks $i<j<k$ and every integer $t\ge 0$,
+$$
+hd\le\dim\big((E_i\cap E_j)\cap M_j^t(E_j\cap E_k)\big).
+$$
+The [power estimate](../../CatLib/FusionCategory/Frobenius/PacketPowerOverlap.lean) applies to arbitrary finite-dimensional target tuples.
+
+For the reflections above, the intersection of the two images for either adjacent pair is the line $\mathbb C b$. The middle motion sends $b$ to $-2e_j$. The [two lines intersect trivially](../../CatLib/FusionCategory/Frobenius/PacketFourSeparation.lean), so $t=1$ forces $h=0$ whenever $d>0$. In fact [three active entries suffice](../../CatLib/FusionCategory/Frobenius/PacketFourDetection.lean). The two outer entries must each have a different coordinate label from the middle one. The other entries can be arbitrary. This rules out a missed class in any ordered system with such a packet quotient, without assuming that such an extension exists.
+
+**Proof of the estimate.** Write $G_j$ and $H_j$ for the chords from $j$ to the two initial marks $p,q$. Their ratio is the packet step. The chord $G_j$ commutes with steps at and before $j$, while $H_j$ commutes with steps at and after $j$. Acting by $G_j$ on the common target therefore leaves the earlier equations in the original coordinates and introduces the factor $M_j$ on the later ones. Both sets contain $j$.
+
+The same argument works for [any nondecreasing sequence of cuts](../../CatLib/FusionCategory/Frobenius/PacketChainTargets.lean), with repetitions allowed. At each cut intersect the common targets on the left with $M_j$ times the targets obtained by continuing on the right. Each proper interval uses one common primitive, since a mark outside it may be omitted. For the whole active set use the single-deletion conditions. [Transport of intertwiners](../../CatLib/FusionCategory/Frobenius/PacketRecutWord.lean) and [independence of the projected targets](../../CatLib/FusionCategory/Frobenius/PacketTargetRank.lean) give the same [lower bound](../../CatLib/FusionCategory/Frobenius/PacketChainRank.lean) for the final intersection, even after a word of endpoint and interior twists.
+
+**Where a motion can move the common image.** Let $m=|A|$ and now take the target to be a nonzero packet subrepresentation $U$. If $h>0$, set
+$$
+e=\sum_{i\in A}\dim E_i-\dim U-(m-1)d.
+$$
+The images span $U$ and have a common subspace of dimension at least $d$, so $e\ge 0$. A [dimension count on any subset](../../CatLib/FusionCategory/Frobenius/PacketSplitImages.lean) shows that more than $e+1$ images already have the same intersection $I$ as all the images, of dimension $d$. When both intervals at $j$ have this size, the chain estimate gives [$M_j I=I$](../../CatLib/FusionCategory/Frobenius/PacketMiddleStable.lean). Some motion must move $I$, hence it lies among the first or last $e+1$ marks.
+
+At the [minimum dimension](../../CatLib/FusionCategory/Frobenius/PacketEndEscape.lean) $\dim U=m$, we get $d=\dim I=1$ and $e\le 1$. It therefore suffices to check preservation of the line at the first two and last two active marks. In particular, [quadratic identities](../../CatLib/FusionCategory/Frobenius/PacketEndDetection.lean) $(M_j-a_j)(M_j-1)=0$ at just these marks imply detection.
+
+The [reduction of Theorem 1.1](../../CatLib/FusionCategory/Frobenius/PacketChainBoundary.lean) still requires the configuration integrality, center braid and five-mark inputs, and certificates for all remaining systems passing the interval tests.
+
 ## Conditional proof and assumptions
 
 ```lean
