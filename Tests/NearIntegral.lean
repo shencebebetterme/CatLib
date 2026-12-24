@@ -40,6 +40,7 @@ import CatLib.FusionCategory.NearIntegral.Spectrum.PureDefect
 import CatLib.FusionCategory.NearIntegral.Spectrum.PureTail
 import CatLib.FusionCategory.NearIntegral.Spectrum.MissingMass
 import CatLib.FusionCategory.NearIntegral.Spectrum.SharedPrimes
+import CatLib.FusionCategory.NearIntegral.Spectrum.RowRestriction
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -726,3 +727,25 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Spectrum.Column.commutative_of_row_bounds
 #print axioms IsNearIntegralAt.Spectrum.Column.commutative_of_shared
 #print axioms IsNearIntegralAt.commutative_of_shared_primes
+
+-- Proposition 4.4, orthogonality and the involution on corrected fusion rows.
+#print axioms IsNearIntegralAt.Spectrum.Column.unit_slot
+#print axioms IsNearIntegralAt.Spectrum.Column.reduced_dot
+#print axioms IsNearIntegralAt.Spectrum.Column.reduced_norm
+#print axioms IsNearIntegralAt.Spectrum.Column.orthogonal
+#print axioms IsNearIntegralAt.Spectrum.Column.integral_row
+#print axioms IsNearIntegralAt.Spectrum.Column.reduced_dimension
+#print axioms IsNearIntegralAt.Spectrum.Column.row_twist
+#print axioms IsNearIntegralAt.Spectrum.Column.reduced_twist
+#print axioms IsNearIntegralAt.Spectrum.Column.row_partner
+#print axioms IsNearIntegralAt.Spectrum.Column.corrected_symm
+#print axioms IsNearIntegralAt.Spectrum.Column.partner_mem
+#print axioms IsNearIntegralAt.Spectrum.Column.partner_exists
+#print axioms IsNearIntegralAt.Spectrum.Column.partner_swap
+#print axioms IsNearIntegralAt.Spectrum.Column.row_lower
+#print axioms IsNearIntegralAt.Spectrum.Column.row_restrict
+#print axioms IsNearIntegralAt.Spectrum.Column.reduced_restrict
+#print axioms IsNearIntegralAt.Spectrum.Column.partner_restrict
+#print axioms IsNearIntegralAt.Spectrum.Column.row_involution
+#print axioms IsNearIntegralAt.Spectrum.Column.exceptional_dvd
+#print axioms IsNearIntegralAt.Spectrum.Column.squarefree_involution

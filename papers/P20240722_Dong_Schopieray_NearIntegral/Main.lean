@@ -42,6 +42,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.PureDefect
 public import CatLib.FusionCategory.NearIntegral.Spectrum.PureTail
 public import CatLib.FusionCategory.NearIntegral.Spectrum.MissingMass
 public import CatLib.FusionCategory.NearIntegral.Spectrum.SharedPrimes
+public import CatLib.FusionCategory.NearIntegral.Spectrum.RowRestriction
 
 /-! # Near-integral fusion
 
@@ -723,3 +724,25 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.commutative_of_row_bounds
 #check IsNearIntegralAt.Spectrum.Column.commutative_of_shared
 #check IsNearIntegralAt.commutative_of_shared_primes
+
+-- Proposition 4.4, orthogonality and the involution on corrected fusion rows.
+#check IsNearIntegralAt.Spectrum.Column.unit_slot
+#check IsNearIntegralAt.Spectrum.Column.reduced_dot
+#check IsNearIntegralAt.Spectrum.Column.reduced_norm
+#check IsNearIntegralAt.Spectrum.Column.orthogonal
+#check IsNearIntegralAt.Spectrum.Column.integral_row
+#check IsNearIntegralAt.Spectrum.Column.reduced_dimension
+#check IsNearIntegralAt.Spectrum.Column.row_twist
+#check IsNearIntegralAt.Spectrum.Column.reduced_twist
+#check IsNearIntegralAt.Spectrum.Column.row_partner
+#check IsNearIntegralAt.Spectrum.Column.corrected_symm
+#check IsNearIntegralAt.Spectrum.Column.partner_mem
+#check IsNearIntegralAt.Spectrum.Column.partner_exists
+#check IsNearIntegralAt.Spectrum.Column.partner_swap
+#check IsNearIntegralAt.Spectrum.Column.row_lower
+#check IsNearIntegralAt.Spectrum.Column.row_restrict
+#check IsNearIntegralAt.Spectrum.Column.reduced_restrict
+#check IsNearIntegralAt.Spectrum.Column.partner_restrict
+#check IsNearIntegralAt.Spectrum.Column.row_involution
+#check IsNearIntegralAt.Spectrum.Column.exceptional_dvd
+#check IsNearIntegralAt.Spectrum.Column.squarefree_involution
