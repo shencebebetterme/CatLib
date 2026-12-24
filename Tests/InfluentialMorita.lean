@@ -56,6 +56,25 @@ example [FiniteMultitensorCategory k C] [FiniteAbelianCategory k M]
       PreservesFiniteLimits (T.tensor.obj.second m) :=
   ⟨T.finiteAbelian k, T.exterior_biexact.1 n, T.exterior_biexact.2 m⟩
 
+open MonoidalLeftAction in
+-- With only right exact orbit functors, a dimension calculation reduces to C.
+example [FiniteMultitensorCategory k C] [FiniteAbelianCategory k M]
+    [MonoidalRightAction C M] [∀ X : Cᴹᵒᵖ, (actionLeft M X).Linear k]
+    [∀ m : M, (actionRight Cᴹᵒᵖ m).Linear k]
+    [∀ m : M, PreservesFiniteColimits (actionRight Cᴹᵒᵖ m)]
+    (N : Type u) [Category.{v} N] [Abelian N] [Linear k N] [FiniteAbelianCategory k N]
+    [MonoidalLeftAction C N] [∀ X : C, (actionLeft N X).Linear k]
+    [∀ n : N, (actionRight C n).Linear k] [∀ n : N, PreservesFiniteColimits (actionRight C n)]
+    (P : Type (max u v)) [Category.{v} P] [Abelian P] [Linear k P]
+    (T : RelativeDeligneTensorProduct.{v,max u v} (C := C) (M := M) (N := N) (P := P) k)
+    (m p : M) (n q : N) :
+    ∃ X Y : C, Nonempty (ModuleInternalHom Cᴹᵒᵖ m p (mop X)) ∧
+      Nonempty (ModuleInternalHom C n q Y) ∧
+      Module.finrank k (T.tensor.obj.toFunctor.obj (m,n) ⟶ T.tensor.obj.toFunctor.obj (p,q)) =
+        Module.finrank k (𝟙_ C ⟶ X ⊗ Y) := by
+  obtain ⟨X, Y, h, g, ⟨e⟩⟩ := T.exists_exteriorHom_of_rightExact m p n q
+  exact ⟨X, Y, h, g, e.finrank_eq⟩
+
 end Modules
 
 section Condensation
@@ -105,6 +124,26 @@ end Doubles
 #print axioms LeftActionModules.bimoduleComparison
 #print axioms RelativeDeligneTensorProduct.finiteAbelian
 #print axioms RelativeDeligneTensorProduct.exterior_biexact
+#print axioms actionRight_preservesFiniteLimits
+#print axioms LinearModuleCategory.ofRightExact
+#print axioms RelativeDeligneTensorProduct.exists_finite_bimoduleModel_of_rightExact
+#print axioms RelativeDeligneTensorProduct.exterior_biexact_of_rightExact
+#print axioms LeftActionModules.mapAdjunction
+#print axioms LeftActionModules.mapExteriorIso
+#print axioms LeftActionModules.exteriorHomLinearEquiv
+#print axioms ModuleInternalHom.orbitAdditive
+#print axioms ModuleInternalHom.rightHomActLinearEquiv
+#print axioms RelativeDeligneTensorProduct.exteriorHomLinearEquiv
+#print axioms RelativeDeligneTensorProduct.exists_exteriorHom_of_rightExact
+#print axioms RelativeDeligneTensorProduct.pairUnit
+#print axioms RelativeDeligneTensorProduct.pairCounit
+#print axioms RelativeDeligneTensorProduct.productUnit
+#print axioms RelativeDeligneTensorProduct.productCounit
+#print axioms RelativeDeligneTensorProduct.productUnit_app
+#print axioms RelativeDeligneTensorProduct.productCounit_app
+#print axioms RelativeDeligneTensorProduct.pairAdjunction
+#print axioms RelativeDeligneTensorProduct.leftAdjointOfExact
+#print axioms RelativeDeligneTensorProduct.mapModuleFunctors_exact
 #print axioms FullCenter.ofFusion
 #print axioms FullCenter.homEquiv
 #print axioms FullCenter.moritaAlgebraIso
