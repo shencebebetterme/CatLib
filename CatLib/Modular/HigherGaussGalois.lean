@@ -33,6 +33,16 @@ local notation "D" => ∑ i : L, d i ^ 2
 local notation "t" => twistScalar ℂ r
 local notation "u" => fusionUnitClass (C := C) ℂ
 
+/-- The higher Gauss sum with signed exponent. -/
+def integerGaussSum (n : ℤ) : ℂ := ∑ i : L, d i ^ 2 * t i ^ n
+
+@[simp] theorem integerGaussSum_natCast (n : ℕ) :
+    integerGaussSum r n = higherGaussSum r n := by
+  simp only [integerGaussSum,higherGaussSum,zpow_natCast]
+
+@[simp] theorem integerGaussSum_one : integerGaussSum r 1 = ribbonGaussSum r := by
+  simpa using integerGaussSum_natCast r 1
+
 include hm
 
 /-- Evaluating the handle shows that `dᵢ² / dim(C)` is permuted by Galois. -/
@@ -47,11 +57,11 @@ theorem galois_normalized_weight (σ : ℂ ≃+* ℂ) (π : Equiv.Perm L)
 
 /-- If `σ` acts by the inverse of `n` on the twists, then
 `τ_(an) = σ(τ_a) dim(C) / σ(dim(C)) θ_(π(1))^(an)`. -/
-theorem higherGaussSum_galois (σ : ℂ ≃+* ℂ) (n : ℕ)
+theorem integerGaussSum_galois (σ : ℂ ≃+* ℂ) (n : ℤ)
     (inv : ∀ i : L, σ (t i) ^ n = t i) :
     ∃ π : Equiv.Perm L, (∀ i x, σ (S i x / d i) = S (π i) x / d (π i)) ∧
-      ∀ a : ℕ, higherGaussSum r (a*n) =
-        σ (higherGaussSum r a) * (D / σ D) * t (π u) ^ (a*n) := by
+      ∀ a : ℤ, integerGaussSum r (a*n) =
+        σ (integerGaussSum r a) * (D / σ D) * t (π u) ^ (a*n) := by
   obtain ⟨π,move,ratios⟩ := ribbon_galois_twist_ratios r hm σ
   have nz : D ≠ 0 := ribbonGlobalDimension_ne_zero_over ℂ r hm
   have snz := (map_ne_zero σ).mpr nz
@@ -62,16 +72,27 @@ theorem higherGaussSum_galois (σ : ℂ ≃+* ℂ) (n : ℕ)
     exact e.symm
   have twist (i : L) : t (π i) ^ n = σ (t i) * t (π u) ^ n := by
     have h := congrArg (· ^ n) (ratios i u)
-    rw [twistScalar_vacuum_over, div_one, div_pow, ← map_pow, inv] at h
-    exact ((eq_div_iff (pow_ne_zero _ (Vafa.twistUnit ℂ r (π u)).ne_zero)).mp h).symm
+    rw [twistScalar_vacuum_over, div_one, div_zpow, ← map_zpow₀, inv] at h
+    exact ((eq_div_iff (zpow_ne_zero _ (Vafa.twistUnit ℂ r (π u)).ne_zero)).mp h).symm
   refine ⟨π,move,fun a => ?_⟩
-  unfold higherGaussSum
+  unfold integerGaussSum
   rw [← Equiv.sum_comp π, map_sum, Finset.sum_mul, Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro i _
-  rw [dim, Nat.mul_comm a n, pow_mul, twist, mul_pow, pow_mul, map_mul]
-  simp only [map_pow]
+  rw [dim, mul_comm a n, zpow_mul, twist, mul_zpow, zpow_mul, map_mul]
+  simp only [map_pow,map_zpow₀]
   ring
+
+/-- If `σ` acts by the inverse of `n` on the twists, then
+`τ_(an) = σ(τ_a) dim(C) / σ(dim(C)) θ_(π(1))^(an)`. -/
+theorem higherGaussSum_galois (σ : ℂ ≃+* ℂ) (n : ℕ)
+    (inv : ∀ i : L, σ (t i) ^ n = t i) :
+    ∃ π : Equiv.Perm L, (∀ i x, σ (S i x / d i) = S (π i) x / d (π i)) ∧
+      ∀ a : ℕ, higherGaussSum r (a*n) =
+        σ (higherGaussSum r a) * (D / σ D) * t (π u) ^ (a*n) := by
+  obtain ⟨π,move,h⟩ := integerGaussSum_galois r hm σ n (by simpa using inv)
+  refine ⟨π,move,fun a => ?_⟩
+  simpa only [← Int.natCast_mul,integerGaussSum_natCast,zpow_natCast] using h a
 
 /-- Theorem 4.1, nonvanishing. For every index coprime to the common
 twist period, the higher central charge is defined. -/

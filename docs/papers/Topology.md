@@ -60,11 +60,17 @@ The [handle matrix](../../CatLib/Modular/HandleFormula.lean) is obtained from ac
 
 [Lean reader](../../papers/P2018_Ng_Schopieray_Wang_HigherGaussSums/Main.lean)
 
-**Theorem 4.1, equation (4.10) for nonnegative indices and the nonvanishing conclusion.** Write `τₐ = ∑ᵢ dᵢ² θᵢᵃ`. Suppose a field automorphism `σ` of ℂ satisfies `σ(θᵢ)ⁿ = θᵢ` for every simple. For its permutation `π` of the Hopf characters,
+**Propositions 3.3–3.4.** The [regular indicator](../../CatLib/Modular/HigherIndicatorGalois.lean) is the dimension-weighted sum of rotation traces in positive degree, its conjugate in negative degree and the global dimension at zero. For modular C, `τₐ(C) τ₋ₐ(C) = dim(C) νₐ(C)`. For spherical D, `τₐ(Z(D)) = dim(D) νₐ(D)`.
+
+**Theorem 4.1, equations (4.10)–(4.11).** Write `τₐ = ∑ᵢ dᵢ² θᵢᵃ`. Suppose a field automorphism `σ` of ℂ satisfies `σ(θᵢ)ⁿ = θᵢ` for every simple. For its permutation `π` of the Hopf characters,
 
 `τₐₙ = σ(τₐ) · D / σ(D) · θ_{π(1)}^(a n)`.
 
-[`higherGaussSum_galois`](../../CatLib/Modular/HigherGaussGalois.lean) derives the transformed squared dimensions from the handle spectrum in 66 and the twist factor from 12. [Cyclotomic automorphisms](../../CatLib/NumberTheory/CyclotomicProjection.lean) give `τₙ ≠ 0` for every `n` coprime to the common twist order, so its higher central charge is defined. The separate indicator identity (4.11) and Witt invariance of higher charges are outside this proof.
+[`integerGaussSum_galois`](../../CatLib/Modular/HigherGaussGalois.lean) derives the transformed squared dimensions from the handle spectrum in 66 and the twist factor from 12. Multiplying the identities for a and −a cancels the twist and gives `νₐₙ = σ(νₐ) · D / σ(D)`. Both indices range over ℤ. [Cyclotomic automorphisms](../../CatLib/Modular/IntegralGaussIndex.lean) give `τₙ ≠ 0` whenever n is coprime to the twist order.
+
+**Theorem 4.4.** For the [center of any complex spherical fusion category](../../CatLib/Modular/CenterHigherCharge.lean), the first charge is one. Normalized Galois symmetry then gives twist one at the image of the vacuum. This removes the twist correction and proves (4.16)–(4.19). Total positivity of the dimension gives `ξₙ(Z(D)) = 1` at every index coprime to the center twist order.
+
+**Theorem 6.1.** [Witt invariance](../../CatLib/FusionCategory/Witt/HigherCharge.lean) holds for the positive ribbons on pseudo-unitary modular categories when n is coprime to the product of their twist orders. Use a common inverse power automorphism and a common cube root of the first charge. The [product of the positive dimension roots](../../CatLib/FusionCategory/Witt/DimensionSignature.lean) stays positive under the automorphism, so the higher phases agree. This comparison uses CatLib’s Witt group universes.
 
 <a id="p70"></a>
 ### 70 · N. Reshetikhin and V. G. Turaev, [Invariants of 3-manifolds via link polynomials and quantum groups](https://doi.org/10.1007/BF01239527) (1991)
