@@ -52,23 +52,22 @@ def vacuumMatrix : Matrix I J ℂ :=
 variable [Fintype (SimpleClass X.C)] [Fintype (SimpleClass Y.C)]
     {r : RibbonStructure X.C} {s : RibbonStructure Y.C}
 
-/-- The S-matrix of the second factor commutes with the Gram matrix of
-the induced unit, for any positive product presentation of a center. -/
-theorem sMatrix_vacuum_gram (pu : IsPseudoUnitary D)
-    (hr : PositiveRibbon r) (hs : PositiveRibbon s) :
-    s.sMatrix ℂ * (w.vacuumMatrixᵀ * w.vacuumMatrix) =
-      w.vacuumMatrixᵀ * w.vacuumMatrix * s.sMatrix ℂ := by
+/-- Center induction gives the S-matrix equation for arbitrary spherical
+dimensions if the factor embeddings preserve twists. -/
+theorem sMatrix_vacuum_of_twists [Fintype (SimpleClass D)]
+    (p : PivotalStructure D) (hp : p.IsSpherical)
+    (hr : ∀ i : I, (ribbonCenterOfSpherical ℂ p hp).θ.hom.app (w.F.obj i.rep) =
+      twistScalar ℂ r i • 𝟙 _)
+    (hs : ∀ j : J, (ribbonCenterOfSpherical ℂ p hp).θ.hom.app (w.G.obj j.rep) =
+      twistScalar ℂ s j • 𝟙 _) :
+    r.sMatrix ℂ * w.vacuumMatrix * s.sMatrix ℂ =
+      (∑ i : SimpleClass D, pivotalDimension ℂ p i.rep ^ 2) • w.vacuumMatrix := by
   let := FusionCategory.center ℂ D
   let := BraidedFusionCategory.ofExisting ℂ (Center D)
-  let := SimpleClass.fintype ℂ D
   let := SimpleClass.fintype ℂ (Center D)
-  obtain ⟨p,hp,ht⟩ := exists_positive_center_pivot pu
   let t := ribbonCenterOfSpherical ℂ p hp
   have ind : CenterTwistInducedBy p t.toBraidingTwist := centerBraidingTwist_induced p
   have nz := sphericalGlobalDimension_ne_zero p hp
-  apply gram_commutes_of_symmetric (A := r.sMatrix ℂ)
-    (Matrix.ext fun i j => r.sMatrix_comm ℂ j i)
-    (Matrix.ext fun i j => s.sMatrix_comm ℂ j i) nz
   ext i j
   let e : I × J ≃ SimpleClass (Center D) := w.simplePairs.1
   have h := Restriction.s_fixed p hp t ind (e (i,j))
@@ -81,11 +80,34 @@ theorem sMatrix_vacuum_gram (pu : IsPseudoUnitary D)
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
   have link : t.sMatrix ℂ (e (i,j)) (e (a,b)) = r.sMatrix ℂ i a * s.sMatrix ℂ j b :=
-    w.pair_sMatrix hr hs ht i a j b
+    w.pair_sMatrix_of_twists hr hs i a j b
   rw [link, s.sMatrix_comm ℂ j b]
   change r.sMatrix ℂ i a * w.vacuumMatrix a b * s.sMatrix ℂ b j =
     r.sMatrix ℂ i a * s.sMatrix ℂ b j * w.vacuumMatrix a b
   ring
+
+/-- The S-matrix of the second factor commutes with the Gram matrix of
+the induced unit, for any positive product presentation of a center. -/
+theorem sMatrix_vacuum_gram (pu : IsPseudoUnitary D)
+    (hr : PositiveRibbon r) (hs : PositiveRibbon s) :
+    s.sMatrix ℂ * (w.vacuumMatrixᵀ * w.vacuumMatrix) =
+      w.vacuumMatrixᵀ * w.vacuumMatrix * s.sMatrix ℂ := by
+  let := FusionCategory.center ℂ D
+  let := BraidedFusionCategory.ofExisting ℂ (Center D)
+  let := SimpleClass.fintype ℂ D
+  let := SimpleClass.fintype ℂ (Center D)
+  obtain ⟨p,hp,ht⟩ := exists_positive_center_pivot pu
+  have nz := sphericalGlobalDimension_ne_zero p hp
+  apply gram_commutes_of_symmetric (A := r.sMatrix ℂ)
+    (Matrix.ext fun i j => r.sMatrix_comm ℂ j i)
+    (Matrix.ext fun i j => s.sMatrix_comm ℂ j i) nz
+  let := w.addF
+  let := w.addG
+  let := w.linF
+  let := w.linG
+  let := w.brF
+  let := w.brG
+  exact w.sMatrix_vacuum_of_twists p hp (hr.map_twist ht w.F w.ff) (hs.map_twist ht w.G w.gg)
 
 end Witt.Product
 end CatLib

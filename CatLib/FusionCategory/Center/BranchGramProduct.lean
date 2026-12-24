@@ -7,12 +7,14 @@ module
 
 public import CatLib.FusionCategory.Witt.ChargeInvariant
 public import CatLib.FusionCategory.Center.PositiveTransport
+public import CatLib.FusionCategory.LocalModuleTrace
+public import CatLib.TensorCategory.Ribbon.BraidedTrace
 
 /-! # Modular data of complementary braided embeddings
 
 For a Witt product witness the simple objects are indexed by pairs. Fusion
 multiplicities multiply on these pairs, and so do the unnormalized Hopf
-matrices for positive ribbons. This formulation applies to the two canonical
+matrices for twist-preserving embeddings. This formulation applies to the two canonical
 embeddings into the center of a category of modules.
 -/
 
@@ -66,23 +68,38 @@ theorem pair_fusion (i a x : I) (j b y : J) :
 variable [Fintype (SimpleClass Z.C)]
     {r : RibbonStructure X.C} {s : RibbonStructure Y.C} {t : RibbonStructure Z.C}
 
-/-- In the paired basis, the positive S-matrix is the Kronecker product
-of the two positive S-matrices. -/
-theorem pair_sMatrix (hr : PositiveRibbon r) (hs : PositiveRibbon s) (ht : PositiveRibbon t)
+/-- Preservation of a simple twist suffices to transport its dimension. -/
+theorem dimension_of_twist {A D : Type*} [Category* A] [Category* D]
+    [BraidedFusionCategory ℂ A] [BraidedFusionCategory ℂ D]
+    (a : RibbonStructure A) (b : RibbonStructure D)
+    (H : A ⥤ D) [H.Braided] [H.Additive] [H.Linear ℂ] (i : SimpleClass A)
+    (h : b.θ.hom.app (H.obj i.rep) = twistScalar ℂ a i • 𝟙 _) :
+    ribbonTrace ℂ b (H.obj i.rep) (𝟙 _) = ribbonTrace ℂ a i.rep (𝟙 _) := by
+  have e := a.trace_braided b H (𝟙 i.rep) (by
+    erw [← twistScalar_smul_id ℂ a i,Functor.map_smul,H.map_id,h]
+    rfl)
+  erw [H.map_id,ribbonTrace_asHom,ribbonTrace_asHom,Functor.map_smul,H.map_id,
+    Linear.smul_comp,Category.id_comp,Linear.comp_smul,Functor.Monoidal.ε_η] at e
+  let : Simple (𝟙_ D) := FusionCategory.simpleUnit ℂ
+  exact smul_left_injective ℂ (id_nonzero (𝟙_ D)) e
+
+/-- On complementary factors, the Hopf matrix is a Kronecker product
+whenever the two embeddings preserve the simple twists. -/
+theorem pair_sMatrix_of_twists
+    (hr : ∀ i : I, t.θ.hom.app (w.F.obj i.rep) = twistScalar ℂ r i • 𝟙 _)
+    (hs : ∀ j : J, t.θ.hom.app (w.G.obj j.rep) = twistScalar ℂ s j • 𝟙 _)
     (i a : I) (j b : J) :
     t.sMatrix ℂ (E (i,j)) (E (a,b)) = r.sMatrix ℂ i a * s.sMatrix ℂ j b := by
   have tw (l : I) (m : J) :
       twistScalar ℂ t (E (l,m)) = twistScalar ℂ r l * twistScalar ℂ s m :=
-    w.twist_at_pair l m _ (w.simplePairs.2 l m) (hr.map_twist ht F w.ff l) (hs.map_twist ht G w.gg m)
+    w.twist_at_pair l m _ (w.simplePairs.2 l m) (hr l) (hs m)
   have dim (l : I) (m : J) :
       ribbonTrace ℂ t (E (l,m)).rep (𝟙 _) =
         ribbonTrace ℂ r l.rep (𝟙 _) * ribbonTrace ℂ s m.rep (𝟙 _) := by
-    rw [ht.dimension_eq_fpDim, hr.dimension_eq_fpDim, hs.dimension_eq_fpDim,
-      fusionFPDim_iso ℂ (w.simplePairs.2 l m), fusionFPDim_tensor, Complex.ofReal_mul,
-      fusionFPDim_map ℂ F (fun U V => (Functor.Monoidal.μIso F U V).symm)
-        (Functor.Monoidal.εIso F).symm,
-      fusionFPDim_map ℂ G (fun U V => (Functor.Monoidal.μIso G U V).symm)
-        (Functor.Monoidal.εIso G).symm]
+    rw [← dimension_of_twist r t F l (hr l),← dimension_of_twist s t G m (hs m)]
+    simp only [ribbonTrace_id_eq_pivotalDimension,← pivotalDimension_tensor]
+    exact congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := Z.C)).symm
+      (pivotalDimension_iso t.toBraidingTwist.toPivotal (w.simplePairs.2 l m))
   have nz (l : I) (m : J) : twistScalar ℂ t (E (l,m)) ≠ 0 := (Vafa.twistUnit ℂ t _).ne_zero
   apply mul_left_cancel₀ (mul_ne_zero (nz i j) (nz a b))
   rw [sMatrix_balancing_sum, ← Equiv.sum_comp E, Fintype.sum_prod_type, tw, tw]
@@ -95,5 +112,12 @@ theorem pair_sMatrix (hr : PositiveRibbon r) (hs : PositiveRibbon s) (ht : Posit
   refine Finset.sum_congr rfl fun y _ => ?_
   rw [w.pair_fusion, Nat.cast_mul, tw, dim]
   ring
+
+/-- In the paired basis, the positive S-matrix is the Kronecker product
+of the two positive S-matrices. -/
+theorem pair_sMatrix (hr : PositiveRibbon r) (hs : PositiveRibbon s) (ht : PositiveRibbon t)
+    (i a : I) (j b : J) :
+    t.sMatrix ℂ (E (i,j)) (E (a,b)) = r.sMatrix ℂ i a * s.sMatrix ℂ j b := by
+  exact w.pair_sMatrix_of_twists (hr.map_twist ht F w.ff) (hs.map_twist ht G w.gg) i a j b
 
 end CatLib.Witt.Product
