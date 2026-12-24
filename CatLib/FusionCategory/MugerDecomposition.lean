@@ -6,6 +6,7 @@ Created: 2026-12-09 19:18:48 +08:00
 module
 
 public import CatLib.FusionCategory.MugerGeneration
+public import CatLib.FusionCategory.Center.NondegenerateFusion
 public import CatLib.FusionCategory.SubcategoryProduct
 public import CatLib.CategoryTheory.Semisimple.DeligneEquivalence
 public import CatLib.CategoryTheory.Monoidal.BraidedProduct
@@ -69,14 +70,16 @@ theorem multiplicationLabel_injective : Function.Injective (S.multiplicationLabe
   · simpa using SimpleClass.of_eq_iff.mpr ⟨S.property.isoMk (X := a.rep) (Y := c.rep) (asIso f).symm⟩
   · simpa using SimpleClass.of_eq_iff.mpr ⟨S.centralizer.property.isoMk (X := b.rep) (Y := d.rep) (asIso g)⟩
 
-variable [CharZero k]
+section
+attribute [local instance] FusionCenter.centerRigid fusionCategory
+variable [IsFusionCategory k (Center S.Category)]
 
 /-- Every ambient simple is uniquely the product of one simple from each factor. -/
-def multiplicationEquiv : SimpleClass S.Category × SimpleClass S.centralizer.Category ≃ SimpleClass C := by
+def multiplicationEquivOfCenter : SimpleClass S.Category × SimpleClass S.centralizer.Category ≃ SimpleClass C := by
   apply Equiv.ofBijective (S.multiplicationLabel nd)
   refine ⟨S.multiplicationLabel_injective nd, ?_⟩
   intro x
-  obtain ⟨a,i,hi,f,hf⟩ := S.exists_map_to_centralizer_product nd x.rep (id_nonzero _)
+  obtain ⟨a,i,hi,f,hf⟩ := S.exists_map_to_centralizer_product_of_center nd x.rep (id_nonzero _)
   let B : S.centralizer.Category := ⟨ᘁi.rep, S.centralizer.leftDual_mem ((S.centralizer.simple_rep i).mpr hi)⟩
   let : Simple B.obj := (simple_duals_of_semisimple k i.rep
     (IsMultifusionCategory.semisimple (k := k) _) (IsMultifusionCategory.semisimple (k := k) _)).1
@@ -94,6 +97,14 @@ def multiplicationEquiv : SimpleClass S.Category × SimpleClass S.centralizer.Ca
   refine ⟨(a,b), ?_⟩
   exact (S.multiplicationLabel nd (a,b)).of_rep.symm.trans
     ((SimpleClass.of_eq_iff.mpr ⟨S.multiplicationRepIso nd a b ≪≫ (asIso g).symm⟩).trans x.of_rep)
+
+end
+
+/-- Every ambient simple is uniquely the product of one simple from each factor. -/
+def multiplicationEquiv [CharZero k] : SimpleClass S.Category × SimpleClass S.centralizer.Category ≃ SimpleClass C := by
+  let := S.fusionCategory
+  let := fusionCategory_center k S.Category
+  exact S.multiplicationEquivOfCenter nd
 
 end CatLib.ClosedSimpleClasses
 
@@ -144,7 +155,15 @@ def multiplicationBilinear : RightExactBilinearFunctor k S.Category S.centralize
       simp⟩
     exact ⟨(exact_of_all_projective H).2, inferInstanceAs (H.Linear k)⟩
 
-variable [CharZero k] (nd : IsMugerNondegenerate S.Category)
+/-- In the universes of the Deligne product, the finite tensor category
+criterion removes the characteristic restriction on the simple labels. -/
+def multiplicationEquivOver (nd : IsMugerNondegenerate S.Category) :
+    SimpleClass S.Category × SimpleClass S.centralizer.Category ≃ SimpleClass C := by
+  let := BraidedFusionCategory.ofExisting k S.Category
+  let := fusionCategory_center_of_nondegenerate k nd
+  exact S.multiplicationEquivOfCenter nd
+
+variable (nd : IsMugerNondegenerate S.Category)
   {Q : Type (u+1)} [CategoryTheory.Category.{u} Q] [Abelian Q] [Linear k Q]
   (T : DeligneTensorProduct.{u,u+1} k S.Category S.centralizer.Category Q)
 
@@ -156,7 +175,7 @@ theorem isEquivalence_multiplicationLift : (T.lift S.multiplicationBilinear).obj
   exact T.isEquivalence_lift_of_simplePairs S.multiplicationBilinear a b
     (split_of_isAlgClosed _ k) (split_of_isAlgClosed _ k) (split_of_isAlgClosed C k)
     (IsMultifusionCategory.semisimple (k := k)) (IsMultifusionCategory.semisimple (k := k))
-    (IsMultifusionCategory.semisimple (k := k)) ((a.prodCongr b).trans (S.multiplicationEquiv nd))
+    (IsMultifusionCategory.semisimple (k := k)) ((a.prodCongr b).trans (S.multiplicationEquivOver nd))
     (fun i j => (S.multiplicationRepIso nd (a i) (b j)).symm)
 
 /-- The categorical equivalence induced by multiplication. -/

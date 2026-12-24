@@ -24,7 +24,7 @@ namespace CatLib.ClosedSimpleClasses
 open FusionCenter
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] centerRigid Abelian.hasFiniteBiproducts
-variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] {C : Type*} [Category* C]
+variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
   [BraidedFusionCategory k C] [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C)
 
 /-- The two lifts of subcategory objects give the same relative pair whether the
@@ -37,12 +37,15 @@ def pairInclusionIso (a b : S.Category) :
     rw [id_whiskerRight, whiskerLeft_id, Category.id_comp, Category.comp_id]
     rfl)
 
+section
+attribute [local instance] fusionCategory
+variable [IsFusionCategory k (Center S.Category)]
+
 private theorem exists_center_simple_map {Y : RelativeCenter S.property.ι}
     (f : 𝟙_ C ⟶ Y.1) (hf : f ≠ 0) :
     ∃ (b : SimpleClass (Center S.Category))
       (g : (RelativeCenter.ofSubcategory S.property).obj b.rep ⟶ Y), g.f ≠ 0 := by
   let := S.fusionCategory
-  let := fusionCategory_center k S.Category
   let p := S.supportedPart Y.1
   let Z := supportedCenterObj Y p
   let m := supportedCenterι Y p
@@ -64,13 +67,12 @@ private theorem exists_center_simple_map {Y : RelativeCenter S.property.ι}
 
 /-- Every nonzero object maps nontrivially to a product of a subcategory simple
 and an object in its centralizer. -/
-theorem exists_map_to_centralizer_product (nd : IsMugerNondegenerate S.Category)
+theorem exists_map_to_centralizer_product_of_center (nd : IsMugerNondegenerate S.Category)
     (X : C) (hx : 𝟙 X ≠ 0) :
     ∃ (a : SimpleClass S.Category) (i : SimpleClass C), S.centralizer.mem i ∧
       ∃ f : X ⟶ (ᘁi.rep : C) ⊗ a.rep.obj, f ≠ 0 := by
   classical
   let := S.fusionCategory
-  let := fusionCategory_center k S.Category
   let := Fintype.ofEquiv _ S.simpleEquiv.symm
   let := FiniteAbelianCategory.finite_simples (k := k) (C := Center S.Category)
   let := Fintype.ofFinite (SimpleClass (Center S.Category))
@@ -98,5 +100,17 @@ theorem exists_map_to_centralizer_product (nd : IsMugerNondegenerate S.Category)
     ((tensorRightHomLinearEquiv k i.rep X (Xᘁ : C) a.rep.obj).symm.trans
       (tensorLeftHomLinearEquiv k X (ᘁi.rep : C) i.rep a.rep.obj))
   exact ⟨a, i, hi, v u, fun eq => un (v.map_eq_zero_iff.mp eq)⟩
+
+end
+
+/-- Every nonzero object maps nontrivially to a product of a subcategory simple
+and an object in its centralizer. -/
+theorem exists_map_to_centralizer_product [CharZero k] (nd : IsMugerNondegenerate S.Category)
+    (X : C) (hx : 𝟙 X ≠ 0) :
+    ∃ (a : SimpleClass S.Category) (i : SimpleClass C), S.centralizer.mem i ∧
+      ∃ f : X ⟶ (ᘁi.rep : C) ⊗ a.rep.obj, f ≠ 0 := by
+  let := S.fusionCategory
+  let := fusionCategory_center k S.Category
+  exact S.exists_map_to_centralizer_product_of_center nd X hx
 
 end CatLib.ClosedSimpleClasses

@@ -10,12 +10,13 @@ public import CatLib.FusionCategory.MugerBraidedDecomposition
 public import CatLib.FusionCategory.MugerDoubleCentralizer
 public import CatLib.FusionCategory.MugerIntersection
 public import CatLib.FusionCategory.MugerRibbonSplitting
+public import CatLib.FusionCategory.MugerPrime
 
 /-! # On the Structure of Modular Categories
 
 Michael Müger (2002). [Source](https://arxiv.org/abs/math/0201017v1)
 
-Take the double centralizer and split off a nondegenerate factor by ribbon equivalence.
+Split off a modular subcategory and iterate to a finite product of primes over an algebraically closed field in any characteristic.
 
 [Paper 03 · scope and proofs](../../docs/papers/Modular.md#p03)
 -/
@@ -37,3 +38,15 @@ open CatLib
 #check ClosedSimpleClasses.muger_exists_productRibbon
 #check ClosedSimpleClasses.mugerRibbonEquivalence
 #check ClosedSimpleClasses.mugerRibbonSplitting
+
+-- Arbitrary characteristic. Factorizability gives semisimplicity of the center.
+#check fusionCategory_center_of_nondegenerate
+#check RibbonStructure.isModular_iff_trivialMuger
+#check ClosedSimpleClasses.doubleCentralizerOver
+#check ClosedSimpleClasses.modular_centralizer
+#check ClosedSimpleClasses.multiplicationEquivOver
+-- Definition 4.4 and Theorem 4.5. Each split strictly lowers both ranks.
+#check ClosedSimpleClasses.rank_lt_of_ne_top
+#check RibbonStructure.IsPrimeModular
+#check RibbonStructure.PrimeProduct
+#check RibbonStructure.prime_decomposition

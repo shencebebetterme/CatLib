@@ -17,7 +17,7 @@ open CategoryTheory MonoidalCategory Limits DeligneTensorProduct
 attribute [local instance] Abelian.hasFiniteBiproducts fusionCategory fusionProductCategory productBraiding
 set_option backward.isDefEq.respectTransparency false
 universe u
-variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
+variable {k : Type u} [Field k] [IsAlgClosed k]
   {C : Type (u+1)} [CategoryTheory.Category.{u} C] [BraidedFusionCategory k C]
   [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C) (nd : IsMugerNondegenerate S.Category)
 

@@ -36,7 +36,7 @@ universe u
 section Splitting
 open DeligneTensorProduct ClosedSimpleClasses
 attribute [local instance] ClosedSimpleClasses.fusionCategory fusionProductCategory productBraiding
-example {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] {C : Type (u+1)}
+example {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)}
     [CategoryTheory.Category.{u} C] [BraidedFusionCategory k C] [Fintype (SimpleClass C)]
     (S : ClosedSimpleClasses k C) (nd : IsMugerNondegenerate S.Category) (r : RibbonStructure C) :
     ∃ t : RibbonStructure (FusionProduct k S.Category S.centralizer.Category),
@@ -44,6 +44,11 @@ example {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] {C : Type (u+1)}
   obtain ⟨t, _, ht⟩ := S.mugerRibbonSplitting nd r
   exact ⟨t, ht⟩
 end Splitting
+
+example (k : Type u) [Field k] [IsAlgClosed k] {C : Type (u+1)}
+    [Category.{u} C] [BraidedFusionCategory k C] (r : RibbonStructure C)
+    (h : r.IsModular k) : r.PrimeProduct k :=
+  r.prime_decomposition k h
 
 -- Factorizability rules out transparent extensions of the unit even
 -- when C is not semisimple. The conclusion is an object isomorphism.
@@ -74,12 +79,12 @@ example (k : Type u) [Field k] [IsAlgClosed k] (C : Type (u+1)) [Category.{u} C]
   (h.double_centralizer k).symm.trans (RelativeCenter.double_centralizer k h T e)
 
 -- The two equivalent tests of trivial Müger center use the same braiding.
-example (k : Type u) [Field k] [IsAlgClosed k] [CharZero k] (C : Type (u+1))
+example (k : Type u) [Field k] [IsAlgClosed k] (C : Type (u+1))
     [Category.{u} C] [BraidedFusionCategory k C] {Q : Type (u+1)} [Category.{u} Q]
     [Abelian Q] [Linear k Q] (T : DeligneTensorProduct.{u,u+1} k C C Q)
     (r : RibbonStructure C) :
     (centerLift k C T).IsEquivalence ↔ r.IsModular k :=
-  (isFactorizable_iff_muger k C T).trans (r.isModular_iff_isMugerNondegenerate_over k).symm
+  (isFactorizable_iff_muger_finite k C T).trans (r.isModular_iff_trivialMuger k).symm
 
 end Factorization
 
@@ -142,6 +147,15 @@ end ComplexModular
 #print axioms ClosedSimpleClasses.muger_exists_productRibbon
 #print axioms ClosedSimpleClasses.mugerRibbonEquivalence
 #print axioms ClosedSimpleClasses.mugerRibbonSplitting
+#print axioms fusionCategory_center_of_nondegenerate
+#print axioms RibbonStructure.isModular_iff_trivialMuger
+#print axioms ClosedSimpleClasses.doubleCentralizerOver
+#print axioms ClosedSimpleClasses.modular_centralizer
+#print axioms ClosedSimpleClasses.multiplicationEquivOver
+#print axioms ClosedSimpleClasses.rank_lt_of_ne_top
+#print axioms RibbonStructure.IsPrimeModular
+#print axioms RibbonStructure.PrimeProduct
+#print axioms RibbonStructure.prime_decomposition
 #print axioms DeligneTensorProduct.jointlyEpic_of_swap
 #print axioms DeligneTensorProduct.sum_of_swap
 #print axioms trivialMuger_of_fullyFaithful

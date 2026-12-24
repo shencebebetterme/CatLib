@@ -70,7 +70,7 @@ end DeligneTensorProduct
 
 namespace ClosedSimpleClasses
 attribute [local instance] Abelian.hasFiniteBiproducts fusionCategory fusionProductCategory productBraiding
-variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
+variable {k : Type u} [Field k] [IsAlgClosed k]
   {C : Type (u+1)} [CategoryTheory.Category.{u} C] [BraidedFusionCategory k C]
   [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C)
   (nd : IsMugerNondegenerate S.Category) (r : RibbonStructure C)
@@ -80,7 +80,6 @@ local notation "F" => Equivalence.functor (LinearBraidedEquivalence.equiv (S.mug
 local notation "a" => Iso.hom (BraidingTwist.θ (RibbonStructure.toBraidingTwist (r.pullback S.property.ι)))
 local notation "b" => Iso.hom (BraidingTwist.θ (RibbonStructure.toBraidingTwist (r.pullback S.centralizer.property.ι)))
 
-omit [CharZero k] in
 /-- On a pair of objects in the complementary subcategories, balancing
 reduces the ambient twist to the tensor product of the restricted twists. -/
 theorem multiplication_twist (X : S.Category) (Y : S.centralizer.Category) :
