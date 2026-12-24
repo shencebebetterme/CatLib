@@ -44,6 +44,7 @@ import CatLib.FusionCategory.NearIntegral.Spectrum.RowRestriction
 import CatLib.FusionCategory.NearIntegral.Spectrum.TwistDivisor
 import CatLib.FusionCategory.NearIntegral.Spectrum.MugerIndex
 import CatLib.FusionCategory.NearIntegral.Spectrum.LiftConductor
+import CatLib.FusionCategory.NearIntegral.NegativeCharacter
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -797,3 +798,22 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Spectrum.Column.small_conductor_defect
 #print axioms IsNearIntegralAt.central_lifts_of_square_part
 #print axioms IsNearIntegralAt.commutative_of_square_part
+
+-- Equations (18)–(19) and Lemmas 4.2–4.3 on the negative character line.
+#print axioms InducedUnit.Line.dimension
+#print axioms InducedUnit.Line.weak_dimension
+#print axioms IsNearIntegralAt.negativeCharacter
+#print axioms IsNearIntegralAt.negative_ordinary
+#print axioms IsNearIntegralAt.negative_exceptional
+#print axioms IsNearIntegralAt.negative_codegree
+#print axioms IsNearIntegralAt.weak_kappa_lt
+#print axioms IsNearIntegralAt.negative_ratio
+#print axioms IsNearIntegralAt.negative_dimension
+#print axioms IsNearIntegralAt.weak_negative_dimension
+#print axioms IsNearIntegralAt.vacuum_exceptional_bound
+#print axioms IsNearIntegralAt.negative_restriction
+#print axioms IsNearIntegralAt.weak_negative_summand
+#print axioms IsNearIntegralAt.irrational_negative_restriction
+#print axioms IsNearIntegralAt.negative_restriction_iff
+#print axioms IsNearIntegralAt.weak_iff_kappa_lt
+#print axioms IsNearIntegralAt.negative_multiplicity

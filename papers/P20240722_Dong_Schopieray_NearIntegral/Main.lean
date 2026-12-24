@@ -46,6 +46,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.RowRestriction
 public import CatLib.FusionCategory.NearIntegral.Spectrum.TwistDivisor
 public import CatLib.FusionCategory.NearIntegral.Spectrum.MugerIndex
 public import CatLib.FusionCategory.NearIntegral.Spectrum.LiftConductor
+public import CatLib.FusionCategory.NearIntegral.NegativeCharacter
 
 /-! # Near-integral fusion
 
@@ -794,3 +795,22 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.small_conductor_defect
 #check IsNearIntegralAt.central_lifts_of_square_part
 #check IsNearIntegralAt.commutative_of_square_part
+
+-- Equations (18)–(19) and Lemmas 4.2–4.3 on the negative character line.
+#check InducedUnit.Line.dimension
+#check InducedUnit.Line.weak_dimension
+#check IsNearIntegralAt.negativeCharacter
+#check IsNearIntegralAt.negative_ordinary
+#check IsNearIntegralAt.negative_exceptional
+#check IsNearIntegralAt.negative_codegree
+#check IsNearIntegralAt.weak_kappa_lt
+#check IsNearIntegralAt.negative_ratio
+#check IsNearIntegralAt.negative_dimension
+#check IsNearIntegralAt.weak_negative_dimension
+#check IsNearIntegralAt.vacuum_exceptional_bound
+#check IsNearIntegralAt.negative_restriction
+#check IsNearIntegralAt.weak_negative_summand
+#check IsNearIntegralAt.irrational_negative_restriction
+#check IsNearIntegralAt.negative_restriction_iff
+#check IsNearIntegralAt.weak_iff_kappa_lt
+#check IsNearIntegralAt.negative_multiplicity

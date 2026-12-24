@@ -20,6 +20,26 @@ Write ρ for the label missing from the subring, κ for the multiplicity of ρ i
 * **Lemma 4.1.** Every complex near-integral fusion category admits a spherical structure and has a pseudo-unitary Galois conjugate. The [proof](../../CatLib/FusionCategory/NearIntegral/Spherical.lean) works in the spherical cover. A [quadratic comparison](../../CatLib/FusionRing/NearIntegral/Quadratic.lean) uses the integral quotient of the global dimensions and bounds on the signed fusion coefficients to identify an automorphism carrying the intrinsic dimension to the FP dimension.
 * **Lemma 4.8 and Proposition 4.9.** The [braiding results](../../CatLib/FusionCategory/NearIntegral/Braiding.lean) test transparency on the single generator ρ. Away from ρ this is equivalent to trivial twist, or intrinsically to equality of Drinfeld and FP dimensions. Every fully faithful braided embedding of a Tannakian fusion category lands in the Müger center. For nonsymmetric braidings the center is itself Tannakian.
 
+## The summand for the negative character
+
+* **Equations (18)–(19) and Lemma 4.2.** The [negative character](../../CatLib/FusionCategory/NearIntegral/NegativeCharacter.lean)
+  agrees with FP dimension except at ρ, where its value is κ − d.
+  Its formal codegree is N + (κ − d)². In the weakly integral case
+  Lean constructs a positive spherical structure and the unique simple
+  summand of the induced unit corresponding to this character. Its
+  underlying FP dimension is d²/N = 1 + κd/N. Since κ < N and the unit
+  already occurs once, there is no room for a copy of ρ.
+* The [dimension comparison](../../CatLib/FusionCategory/Center/WeakTransfer.lean)
+  works with any spherical structure on a weakly integral fusion category.
+  The pivotal dimension of a character summand equals its FP dimension,
+  and both equal the global FP dimension divided by the formal codegree.
+  In particular the vanishing in Lemma 4.2 holds for every spherical pivot.
+* **Lemmas 4.2 and 4.3 together.** Whenever the spherical dimension of ρ
+  equals d, the multiplicity of ρ in the restriction of this summand is
+  exactly ⌊κ/N⌋. In the irrational case the division is exact and the
+  remaining summand is just the unit. Weak integrality is equivalent
+  to κ < N.
+
 ## Irrational global dimension
 
 * **Lemma 4.3.** The [divisibility proof](../../CatLib/FusionCategory/NearIntegral/Divisibility.lean) uses central induction to realize the ratio of two conjugate global dimensions as the dimension of an object. Its multiplicity at ρ is κ/N. This proves N ∣ κ without a braiding assumption. The proof also checks the equivalence of integrality for the categorical and FP global dimensions.
