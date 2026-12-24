@@ -45,6 +45,7 @@ public import CatLib.FusionCategory.NearIntegral.Spectrum.SharedPrimes
 public import CatLib.FusionCategory.NearIntegral.Spectrum.RowRestriction
 public import CatLib.FusionCategory.NearIntegral.Spectrum.TwistDivisor
 public import CatLib.FusionCategory.NearIntegral.Spectrum.MugerIndex
+public import CatLib.FusionCategory.NearIntegral.Spectrum.LiftConductor
 
 /-! # Near-integral fusion
 
@@ -785,3 +786,11 @@ open CatLib
 #check IsNearIntegralAt.Spectrum.Column.all_lift_mass
 #check IsNearIntegralAt.central_lifts_of_nondegenerate
 #check IsNearIntegralAt.commutative_of_nondegenerate_lifts
+
+-- Proposition 4.4, the square part of the ordinary dimension.
+#check IsNearIntegralAt.nonunit_ordinary_restriction
+#check IsNearIntegralAt.Spectrum.Column.fixed_lift_bound
+#check IsNearIntegralAt.Spectrum.Column.nonselfdual_lift
+#check IsNearIntegralAt.Spectrum.Column.small_conductor_defect
+#check IsNearIntegralAt.central_lifts_of_square_part
+#check IsNearIntegralAt.commutative_of_square_part

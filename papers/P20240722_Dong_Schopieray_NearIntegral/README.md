@@ -483,6 +483,28 @@ Here is how the proof uses the centralizer H of T.
    Since d divides m² and ν₂(ρ) = ±1, multiplying by (4ν₂(ρ) + 2m)²
    gives d ∣ 2¹⁰. This contradicts oddness and d > 1.
 
+### An arithmetic test for nondegeneracy
+
+Assume again N odd and Δ squarefree. Write N = t s² with t squarefree.
+The [square-part criterion](../../CatLib/FusionCategory/NearIntegral/Spectrum/LiftConductor.lean)
+proves that every ordinary simple lifts, and hence proves Proposition 4.4,
+whenever **s² < 3m²**. In particular this allows N = t m² for any
+squarefree t, with no restriction on the exponents of primes in m.
+
+For a set of ordinary lifts whose twists have order dividing l, add their
+Galois partners. These two sets are disjoint and give equal contributions
+to the sum of J². Thus for every divisor e of the quadratic conductor
+coprime to l, the sum of the squared dimensions of the original set is
+at most NΔ/(e m²).
+
+Here tΔ is squarefree and odd. Take e = tΔ and l = 2. A nonunit
+transparent ordinary lift would give three distinct labels of twist
+squaring to one, namely the unit, that lift and its dual. Distinctness
+follows from full faithfulness on ordinary lifts and the vanishing
+second indicator of every nonunit ordinary simple. Their squared
+dimensions sum to at least three, contradicting the bound s²/m².
+Thus the nondegeneracy argument applies.
+
 ## The Tannakian case
 
 * **Proposition 4.11.** Assume the braiding is nonsymmetric, D is Tannakian and the global FP dimension is integral. Then D is the Müger center and the whole category is integral. The [balancing argument](../../CatLib/FusionCategory/NearIntegral/Balancing.lean) gives Sρρ = −N and N(θρ + θρ⁻¹) = −κ dim(ρ). The [integer trace argument](../../CatLib/FusionCategory/NearIntegral/Integral.lean) gives all three possibilities.

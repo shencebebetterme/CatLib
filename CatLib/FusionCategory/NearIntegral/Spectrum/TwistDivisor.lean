@@ -196,24 +196,16 @@ end Spectrum
 open Spectrum
 include h
 
-omit [Fintype (SimpleClass (Center C))] in
-/-- In odd ordinary dimension greater than one, squarefreeness of the
-reduced discriminant forces a nonunit ordinary simple with a half-braiding. -/
-theorem exists_nontrivial_ordinary_lift (irr : ¬ IsWeaklyIntegralFusion (C:=C) ℂ)
-    {m : ℤ} (km : (κ : ℤ) = m*N) (sf : Squarefree (m^2*N+4))
-    (odd : Odd N) (big : 1 < N) :
-    ∃ y : I, y ≠ ρ ∧ y ≠ fusionUnitClass ℂ ∧ ∃ Z : Center C, Nonempty (y.rep ≅ Z.1) := by
-  let := SimpleClass.fintype ℂ (Center C)
-  obtain ⟨p,hs⟩ := h.spherical_and_pseudoUnitary_conjugate.1
-  obtain ⟨z,⟨W⟩⟩ := exists_column h hs irr km
-  obtain ⟨i,ne,b⟩ := W.nontrivial_lift h sf odd big
+theorem nonunit_ordinary_restriction (irr : ¬ IsWeaklyIntegralFusion (C:=C) ℂ)
+    (i : L) (b : coeff i ρ = 0) (ne : i ≠ fusionUnitClass ℂ) :
+    ∃ y : I, y ≠ ρ ∧ y ≠ fusionUnitClass ℂ ∧ Nonempty (y.rep ≅ i.rep.1) := by
   let := (IsMultifusionCategory.semisimple (k:=ℂ) i.rep.1).simple_of_end_finrank_one ℂ
     (by simpa only [ite_true,eq_self] using ordinary_hom h irr i i b b)
   let y := SimpleClass.of i.rep.1
   let e : y.rep ≅ i.rep.1 := SimpleClass.repOfIso _
   have q (j : I) : coeff i j = if j = y then 1 else 0 :=
     (Linear.homCongr ℂ (Iso.refl _) e.symm).finrank_eq.trans (simpleClass_hom_finrank ℂ j y)
-  refine ⟨y,?_,?_,i.rep,⟨e⟩⟩
+  refine ⟨y,?_,?_,⟨e⟩⟩
   · intro bad
     rw [q,ite_eq_left bad.symm] at b
     contradiction
@@ -229,5 +221,19 @@ theorem exists_nontrivial_ordinary_lift (irr : ¬ IsWeaklyIntegralFusion (C:=C) 
   have w : coeff i y = 0 := t
   rw [q,ite_eq_left rfl] at w
   contradiction
+
+omit [Fintype (SimpleClass (Center C))] in
+/-- In odd ordinary dimension greater than one, squarefreeness of the
+reduced discriminant forces a nonunit ordinary simple with a half-braiding. -/
+theorem exists_nontrivial_ordinary_lift (irr : ¬ IsWeaklyIntegralFusion (C:=C) ℂ)
+    {m : ℤ} (km : (κ : ℤ) = m*N) (sf : Squarefree (m^2*N+4))
+    (odd : Odd N) (big : 1 < N) :
+    ∃ y : I, y ≠ ρ ∧ y ≠ fusionUnitClass ℂ ∧ ∃ Z : Center C, Nonempty (y.rep ≅ Z.1) := by
+  let := SimpleClass.fintype ℂ (Center C)
+  obtain ⟨p,hs⟩ := h.spherical_and_pseudoUnitary_conjugate.1
+  obtain ⟨z,⟨W⟩⟩ := exists_column h hs irr km
+  obtain ⟨i,ne,b⟩ := W.nontrivial_lift h sf odd big
+  obtain ⟨y,hy,ny,e⟩ := h.nonunit_ordinary_restriction irr i b ne
+  exact ⟨y,hy,ny,i.rep,e⟩
 
 end CatLib.IsNearIntegralAt

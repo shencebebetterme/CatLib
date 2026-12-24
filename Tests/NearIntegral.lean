@@ -43,6 +43,7 @@ import CatLib.FusionCategory.NearIntegral.Spectrum.SharedPrimes
 import CatLib.FusionCategory.NearIntegral.Spectrum.RowRestriction
 import CatLib.FusionCategory.NearIntegral.Spectrum.TwistDivisor
 import CatLib.FusionCategory.NearIntegral.Spectrum.MugerIndex
+import CatLib.FusionCategory.NearIntegral.Spectrum.LiftConductor
 
 /-! # Near-integral fusion rules and characters -/
 
@@ -788,3 +789,11 @@ example {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C
 #print axioms IsNearIntegralAt.Spectrum.Column.all_lift_mass
 #print axioms IsNearIntegralAt.central_lifts_of_nondegenerate
 #print axioms IsNearIntegralAt.commutative_of_nondegenerate_lifts
+
+-- Proposition 4.4, the square part of the ordinary dimension.
+#print axioms IsNearIntegralAt.nonunit_ordinary_restriction
+#print axioms IsNearIntegralAt.Spectrum.Column.fixed_lift_bound
+#print axioms IsNearIntegralAt.Spectrum.Column.nonselfdual_lift
+#print axioms IsNearIntegralAt.Spectrum.Column.small_conductor_defect
+#print axioms IsNearIntegralAt.central_lifts_of_square_part
+#print axioms IsNearIntegralAt.commutative_of_square_part
