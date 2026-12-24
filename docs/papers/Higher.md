@@ -63,9 +63,9 @@ Over an algebraically closed field in the chosen universes, the hom category bet
 
 [Lean reader](../../papers/P2014_Chen_SeparableFunctorsAndMonads/Main.lean)
 
-**Lemmas 3.1–3.2, split-counit formulation.** A section of monad multiplication compatible with both actions gives a natural section of the free–forgetful counit. Conversely, a splitting by an adjunction with split counit makes the monad separable.
+**Lemma 2.2, Lemmas 3.1–3.2 and 3.4, Proposition 3.5 and Corollary 3.6.** A [separable right adjoint](../../CatLib/CategoryTheory/SeparableFunctor.lean) is precisely one whose counit admits a natural section. Equivalently, the induced monad is separable and the [comparison functor](../../CatLib/CategoryTheory/SeparableComparison.lean) becomes an equivalence after [idempotent completion](../../CatLib/CategoryTheory/KaroubiComparison.lean). If the source of the right adjoint is idempotent complete, the comparison itself is an equivalence. [Algebras in Cat](../../CatLib/TwoCategory/Condensation/Cat.lean) also realizes the splitting in `Cat.{v,max u v}`.
 
-[Algebras in Cat](../../CatLib/TwoCategory/Condensation/Cat.lean) constructs the section on every algebra and realizes the splitting in `Cat.{v,max u v}`. [Separable adjunctions](../../CatLib/TwoCategory/Condensation/Separable.lean) supplies the converse in a general bicategory. The triangulated comparison theorem is outside this result.
+**Lemma 4.3 and Lemma 4.4(1)–(2).** For a coherent group action, [coproducts of translates](../../CatLib/TensorCategory/Equivariantization/OrbitCoproduct.lean) give the left adjoint to forgetting equivariance. The [comparison](../../CatLib/TensorCategory/Equivariantization/StrictComparison.lean) is bijective on objects and fully faithful, even for infinite groups when those coproducts exist. For finite groups acting on an additive category, [averaging](../../CatLib/TensorCategory/Equivariantization/Separable.lean) proves separability of the forgetful functor and its monad when multiplication by the group order is bijective on every Hom group. The triangulated and derived-category claims in §4 remain open here.
 
 <a id="p86"></a>
 ### 86 · Davide Gaiotto and Theo Johnson-Freyd, [Condensations in higher categories](https://arxiv.org/abs/1905.09566) (2019)
