@@ -5,8 +5,7 @@ Created: 2026-12-24 20:43:10 +08:00
 -/
 module
 
-public import CatLib.FusionRing.Analysis.MinimalSupport
-public import CatLib.FusionRing.Analysis.StandardRestriction
+public import CatLib.FusionRing.Analysis.BishiftCriterion
 public import CatLib.FusionRing.Analysis.FusionSubalgebra
 
 /-! # The bishift criterion under dual Schur positivity
@@ -29,28 +28,19 @@ namespace DualSchur
 variable (h : P.DualSchur)
 include h
 
+theorem standard_differences (hx : P.Minimizer x) :
+    Function.support (P.standard.differences x) ⊆ P.standardAtoms := by
+  have d := (supportProj_support x).le.trans (hx.standard_support h.bound)
+  exact h.standard_closed.convolution d (h.standard_closed.adjoint_mem d)
+
 theorem shifts (hx : P.Minimizer x) :
     P.RightShift (supportProj (P.standard.differences x)) (supportProj x) ∧
-      P.DualShift (supportProj (P.standard.differences x)) (P.standard.fourierRange x) := by
-  have s := hx.standard h.bound
-  have d : Function.support (supportProj x) ⊆ P.standardAtoms :=
-    (supportProj_support _).le.trans (hx.standard_support h.bound)
-  have b : Function.support (supportProj (P.standard.differences x)) ⊆ P.standardAtoms :=
-    (supportProj_support _).le.trans
-      (h.standard_closed.convolution d (h.standard_closed.adjoint_mem d))
-  exact ⟨h.standard_rightShift b d (s.rightShift P.standard_multiplicative),
-    standard_dualShift b (s.dualShift P.standard_multiplicative)⟩
+      P.DualShift (supportProj (P.standard.differences x)) (P.standard.fourierRange x) :=
+  hx.shifts_of_standard_differences h.bound (h.standard_differences hx)
 
 theorem bishift (hx : P.Minimizer x) :
-    P.Bishift (supportProj (P.standard.differences x)) x := by
-  obtain ⟨d,q⟩ := h.shifts hx
-  refine ⟨hx.nonzero,_,_,x,q,d,?_⟩
-  have e : x * supportProj x = x :=
-    (support_mul_iff (indicator_projection _)).mpr (supportProj_support _).ge
-  apply P.fourier.injective
-  rw [e,P.fourier_convolution,LinearEquiv.apply_symm_apply,← standard_fourier
-    (hx.standard_support h.bound)]
-  exact (P.standard.trace_positive.range_mul _).symm
+    P.Bishift (supportProj (P.standard.differences x)) x :=
+  hx.bishift_of_standard_differences h.bound (h.standard_differences hx)
 
 theorem minimizer_iff_bishift :
     P.Minimizer x ↔ ∃ b, P.Bishift b x :=
