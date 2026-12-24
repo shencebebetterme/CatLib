@@ -8,6 +8,7 @@ module
 public import CatLib.CategoryTheory.Homological.Bar.Resolution
 public import CatLib.CategoryTheory.Abelian.FiniteMonadAlgebras
 public import Mathlib.CategoryTheory.Monad.Adjunction
+public import Mathlib.CategoryTheory.Adjunction.Additive
 
 /-! # The bar terms for an adjunction and its monad
 
@@ -55,16 +56,14 @@ theorem comparison_counit (X : C) :
 variable [Preadditive C] [Preadditive D] [U.Additive]
 
 /-- An additive right adjoint makes the induced monad additive. -/
-theorem monadAdditive : a.toMonad.toFunctor.Additive where
-  map_add {X Y} f g := by
-    have e : L.map (f + g) = L.map f + L.map g := by
-      apply (a.homEquiv X (L.obj Y)).injective
-      have h (t : X ⟶ Y) : a.homEquiv X (L.obj Y) (L.map t) = t ≫ a.unit.app Y := by
-        exact (a.unit.naturality t).symm
-      rw [h, Adjunction.homEquiv_apply, CategoryTheory.Functor.map_add, Preadditive.comp_add,
-        ← Adjunction.homEquiv_apply, ← Adjunction.homEquiv_apply, h, h, Preadditive.add_comp]
-    change U.map (L.map _) = U.map (L.map f) + U.map (L.map g)
-    rw [e, CategoryTheory.Functor.map_add]
+theorem monadAdditive : a.toMonad.toFunctor.Additive := by
+  let := a.left_adjoint_additive
+  exact inferInstanceAs (L ⋙ U).Additive
+
+/-- The same argument applies to the comonad on the other category. -/
+theorem comonadAdditive : a.toComonad.toFunctor.Additive := by
+  let := a.left_adjoint_additive
+  exact inferInstanceAs (U ⋙ L).Additive
 
 attribute [local instance] monadAdditive
 

@@ -33,30 +33,35 @@ local notation "T" => CatLib.Bar.power (Comonad.toFunctor (comonad p))
 
 variable (n : ℕ) {A A' : RelativeCenter F} (B : RelativeCenter F)
 
-theorem read_map (a : A' ⟶ A) (f : source p n A ⟶ B) :
-    read p n A' B (((T) (n+1)).map a ≫ f) =
-      change a.f (𝟙 _) (read p n A B f) := by
+theorem read_free (a : A'.1 ⟶ A.1) (f : source p n A ⟶ B) :
+    read p n A' B (((T) n).map (p.free.map a) ≫ f) =
+      change a (𝟙 _) (read p n A B f) := by
   induction n generalizing A A' with
   | zero =>
     funext w
-    change p.unit A'.1 ≫ (p.map a.f ≫ f.f) ≫ (λ_ B.1).inv =
-      a.f ≫ (p.unit A.1 ≫ f.f ≫ (λ_ B.1).inv) ≫ 𝟙 (𝟙_ D) ▷ B.1
+    change p.unit A'.1 ≫ (p.map a ≫ f.f) ≫ (λ_ B.1).inv =
+      a ≫ (p.unit A.1 ≫ f.f ≫ (λ_ B.1).inv) ≫ 𝟙 (𝟙_ D) ▷ B.1
     rw [id_whiskerRight, comp_id, assoc, p.unit_natural_assoc]
   | succ n ih =>
     funext w
     let X := w.1
-    have e := ih ((G).map a) f
+    have e := ih (A := (G).obj A) (A' := (G).obj A') (p.map a) f
     have h := congrArg (prepend (F.obj X) ((p A'.1).part.app X)
       ((moveUnit F).hom.app X)) e
     rw [prepend_change, whiskerLeft_id, id_comp] at h
     change prepend (F.obj X) _ _ _ =
-      prepend (F.obj X) ((p A'.1).part.app X ≫ F.obj X ◁ p.map a.f) _ _ at h
+      prepend (F.obj X) ((p A'.1).part.app X ≫ F.obj X ◁ p.map a) _ _ at h
     rw [p.natural] at h
     have k := congrFun h w.2
-    change _ = change (a.f ▷ F.obj X) (𝟙 (𝟙_ D) ▷ F.obj X)
+    change _ = change (a ▷ F.obj X) (𝟙 (𝟙_ D) ▷ F.obj X)
       (atHead (read p (n+1) A B f) X) w.2
     rw [read_head, change_prepend, id_whiskerRight, comp_id]
     exact k
+
+theorem read_map (a : A' ⟶ A) (f : source p n A ⟶ B) :
+    read p n A' B (((T) (n+1)).map a ≫ f) =
+      change a.f (𝟙 _) (read p n A B f) :=
+  read_free p n (A' := A') (A := A) B a.f f
 
 variable (A)
 
