@@ -49,20 +49,15 @@ theorem model_crossing (X : Center (RightModules M)) (B : RightModules M) :
   rw [mapEquivalence_crossing]
   simp
 
-variable [HasCoequalizers (Center C)]
-  [∀ X : Center C, PreservesColimitsOfSize.{0,0} (tensorLeft X)]
-  [∀ X : Center C, PreservesColimitsOfSize.{0,0} (tensorRight X)]
+/-- The equivalence on underlying categories requires no colimits in
+the center. The monoidal structure will use coequalizers there. -/
+def modelEquivalence : Center (MonadModel M) ≌ LocalModules (L) :=
+  CentralLocal.equivalence M
 
-variable [PreservesColimitsOfShape WalkingParallelPair (Center.forget C)]
+def toLocal : Center (RightModules M) ≌ LocalModules (L) :=
+  (changeModel M).equiv.trans (modelEquivalence M)
 
-def fromModel : BraidedEquivalence (Center (MonadModel M)) (LocalModules (L)) :=
-  algebraEquivalence M
-
-/-- Schauenburg’s equivalence for an arbitrary commutative central algebra. -/
-def moduleEquivalence : BraidedEquivalence (Center (RightModules M)) (LocalModules (L)) :=
-  (changeModel M).trans (fromModel M)
-
-local notation "F" => CategoryTheory.Equivalence.functor (BraidedEquivalence.equiv (moduleEquivalence M))
+local notation "F" => CategoryTheory.Equivalence.functor (toLocal M)
 
 theorem module_carrier (X : Center (RightModules M)) :
     ((F).obj X).obj.A.1 = X.1.A := rfl
@@ -75,7 +70,7 @@ attribute [-instance] CentralMonObj.monoidal CentralMonObj.forgetLaxMonoidal
 attribute [local instance] monoidal free MonoidalEM.forget adjunction projection
 
 theorem fromModel_map {X Y : Center (MonadModel M)} (f : X ⟶ Y) :
-    ((fromModel M).equiv.functor.map f).hom.f.f = (V).map f.f :=
+    ((modelEquivalence M).functor.map f).hom.f.f = (V).map f.f :=
   RelativeCenter.induced_map (rightModuleMonad M).adj f
 
 end
@@ -85,7 +80,7 @@ theorem module_map {X Y : Center (RightModules M)} (f : X ⟶ Y) :
 
 theorem before_quotient (X : Center (MonadModel M)) (B : MonadModel M) :
     μ (V) X.1 B ≫ (V).map (X.2.β B).hom =
-      ((((fromModel M).equiv.functor.obj X).obj.A.2.β ((V).obj B)).hom) ≫ μ (V) B X.1 := by
+      ((((modelEquivalence M).functor.obj X).obj.A.2.β ((V).obj B)).hom) ≫ μ (V) B X.1 := by
   let Z' : @Center (RightModules M) _ (MonoidalEM.monoidal (rightModuleMonad M)) := X
   exact CentralLocal.crossing Z' (show RightModules M from B)
 
@@ -99,5 +94,18 @@ theorem module_crossing (X : Center (RightModules M)) (B : RightModules M) :
   rw [assoc, ← Functor.map_comp, model_crossing, Functor.map_comp]
   erw [← assoc, before_quotient M ((Z).obj X) ((D).obj B), assoc]
   rfl
+
+variable [HasCoequalizers (Center C)]
+  [∀ X : Center C, PreservesColimitsOfSize.{0,0} (tensorLeft X)]
+  [∀ X : Center C, PreservesColimitsOfSize.{0,0} (tensorRight X)]
+
+variable [PreservesColimitsOfShape WalkingParallelPair (Center.forget C)]
+
+def fromModel : BraidedEquivalence (Center (MonadModel M)) (LocalModules (L)) :=
+  algebraEquivalence M
+
+/-- Schauenburg’s equivalence for an arbitrary commutative central algebra. -/
+def moduleEquivalence : BraidedEquivalence (Center (RightModules M)) (LocalModules (L)) :=
+  (changeModel M).trans (fromModel M)
 
 end CatLib.Schauenburg

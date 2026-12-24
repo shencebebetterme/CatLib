@@ -74,7 +74,8 @@ theorem module_tensor (X Y : Center (RightModules M)) :
     (μ ((Z) ⋙ (G)) X Y).hom.f.f = _
   rw [comp_μ]
   change _ ≫ (μ (G) _ _).hom.f.f ≫ ((G).map (μ (Z) X Y)).hom.f.f = _
-  rw [← assoc, fromModel_tensor, fromModel_map, change_tensor]
+  rw [← assoc, fromModel_tensor]
+  erw [fromModel_map M (μ (Z) X Y), change_tensor]
   exact model_tensor M X.1 Y.1
 
 /-- The regular module is carried to the central regular module by the identity. -/
@@ -82,7 +83,8 @@ theorem module_unit : (ε (F)).hom.f.f = 𝟙 M := by
   change (ε ((Z) ⋙ (G))).hom.f.f = _
   rw [comp_ε]
   change (ε (G)).hom.f.f ≫ ((G).map (ε (Z))).hom.f.f = _
-  rw [fromModel_unit, fromModel_map, change_unit, Iso.inv_hom_id]
+  rw [fromModel_unit]
+  erw [fromModel_map M (ε (Z)), change_unit, Iso.inv_hom_id]
   rfl
 
 end CatLib.Schauenburg
