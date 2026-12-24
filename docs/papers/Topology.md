@@ -53,7 +53,9 @@ The [handle matrix](../../CatLib/Modular/HandleFormula.lean) is obtained from ac
 
 [Lean reader](../../papers/P2000_Bantay_VerlindeGeneralizations/Main.lean)
 
-**Partial, indicator evaluation following equation (9).** The torus involution is represented by `(S / δ)²`. Its diagonal entry at `i` equals `ν₂(i)²`, so [`torus_involution_trace`](../../CatLib/ModularFunctor/TorusSurgery.lean) gives the trace as the sum of the squares of the actual pivotal transpose traces. Both types of self-dual simple contribute one and the other simples contribute zero. This distinguishes a pairing of distinct labels from a self-dual label. The twisted-dimension expression on the other side of (9) and the general finite-order mapping-class formula remain open.
+**Equation (9) for complex modular categories.** The torus involution is represented by `(S / δ)²`. Its diagonal entry at `i` equals `ν₂(i)²`, so [`torus_involution_trace`](../../CatLib/ModularFunctor/TorusSurgery.lean) gives the trace as the sum of the squares of the actual pivotal transpose traces. Both types of self-dual simple contribute one and the other simples contribute zero. This distinguishes a pairing of distinct labels from a self-dual label.
+
+The [four-point formula](../../CatLib/ModularFunctor/HalfTwist.lean) identifies the same trace with the genus-zero twisted dimension for four vacuum insertions of characteristic `1/2`. Use the translation `Tᵢ = ζ / θᵢ` with `ζ³ = τ₊ / δ`. The cubic modular relation compares the two vacuum columns weighted by `θᵢ²` and `θᵢ⁻²`. Their product computes the S-transform of the second indicators. Squaring the half-turn column and applying orthogonality then gives the trace. The [client](../../Tests/BantayHalfTwist.lean) checks independence of the roots, including the sign of `δ`. The general finite-order mapping-class formula remains open.
 
 <a id="p69"></a>
 ### 69 · Siu-Hung Ng, Andrew Schopieray and Yilong Wang, [Higher Gauss sums of modular categories](https://arxiv.org/abs/1812.11234v2) (2018)

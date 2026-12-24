@@ -129,9 +129,17 @@ For `Bᵢⱼ = dim Hom(i,U(j))`, Lean proves `T B = B T₀`, `S B = dim(A) B S�
 
 [Lean reader](../../papers/P2009_Gelaki_Naidu_Nikshych_CentersOfGradedFusionCategories/Main.lean)
 
+**Proposition 3.1.** Let `γ` be a faithful grading of a fusion category `C` over an algebraically closed field of characteristic zero. Write `D = C₁` and `R = Z_D(C)`. For `h g = l`, [left multiplication](../../CatLib/FusionCategory/Grading/TranslationEquivalence.lean) identifies `Cₕ` with right `D`-module functors from `Cᵍ` to `Cₗ`. The proof exhibits every such functor as a summand of a translation. Equations (19) and (20) identify the corresponding homogeneous pieces of `R` with bimodule functors between components. [Left](../../CatLib/FusionCategory/Grading/LeftTranslationBimodule.lean) and [right](../../CatLib/FusionCategory/Grading/RightTranslationBimodule.lean) translations are equivalences of `Z(D)`-bimodule categories.
+
+**Lemma 3.2 and Theorem 3.3.** The [grading on the relative center](../../CatLib/FusionCategory/Grading/RelativeDegrees.lean) is faithful. The [tensor action](../../CatLib/FusionCategory/Grading/RelativeTensorators.lean) comes from conjugating maps between restrictions of central objects and passing to retracts. Testing against homogeneous objects determines the [crossed braiding](../../CatLib/FusionCategory/Grading/RelativeBraiding.lean) and proves its two hexagons. Restriction to [the center of the neutral component](../../CatLib/FusionCategory/Grading/NeutralCenterAction.lean) gives the braided action of Remark 3.4.
+
+**Theorem 3.5 and Remark 3.6.** The [linear braided equivalence](../../CatLib/FusionCategory/Grading/RelativeEquivalence.lean) between `Rᴳ` and `Z(C)` uses restriction in one direction and reconstructs the full half-braiding in the other. Equation (1) places the central object on the right of the input. The Lean statement uses the reverse braiding on the Mathlib center to match this convention. The canonical [copy of Rep(G)](../../CatLib/FusionCategory/Grading/RelativeRepresentation.lean) consists precisely of central objects restricting to sums of the unit. On each homogeneous component the comparison recovers the action of the corresponding group element.
+
 **Corollary 3.7.** Given a faithful finite-group grading and its canonical `Rep(G) ⊂ Z(C)`, de-equivariantizing the centralizer gives `(Rep(G)′)_G ≃ᵇʳ Z(C₁)`. This recovers the center of the neutral part of an extension.
 
-[`neutralCarriers_essImage_iff_centralizes`](../../CatLib/FusionCategory/Grading/NeutralDescentDimension.lean) identifies the centralizer via the underlying graded object. [`neutralCenterEquivalence`](../../CatLib/FusionCategory/Grading/NeutralDescentEquivalence.lean) proves the descended functor is a linear braided equivalence. The full crossed relative center and equivariantization statement of Theorem 3.5 is a further target.
+[`neutralCarriers_essImage_iff_centralizes`](../../CatLib/FusionCategory/Grading/NeutralDescentDimension.lean) identifies the centralizer via the underlying graded object. [`neutralCenterEquivalence`](../../CatLib/FusionCategory/Grading/NeutralDescentEquivalence.lean) proves the descended functor is a linear braided equivalence.
+
+**Remark 3.8.** The [neutral piece of the relative center](../../CatLib/FusionCategory/Grading/RelativeNeutralEquivalence.lean) with the induced braiding is linearly braided equivalent to `Z(D)`.
 
 <a id="p24"></a>
 ### 24 · Deepak Naidu, Dmitri Nikshych and Sarah Witherspoon, [Fusion subcategories of representation categories of twisted quantum doubles of finite groups](https://arxiv.org/abs/0810.0032v2) (2009)
