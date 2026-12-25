@@ -11,6 +11,7 @@ public import CatLib.Algebra.Cosimplicial.Tangent.Total
 public import CatLib.CategoryTheory.Abelian.Endomorphisms.FiniteHoms
 public import CatLib.CategoryTheory.Abelian.Endomorphisms.IntegerAction
 public import CatLib.CategoryTheory.Linear.ModuleObjects.AdjunctionExamples
+public import CatLib.CategoryTheory.Linear.ModuleObjects.Diagonal.Bar.Change.Gauge
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Diagonal.Bar.Galois.Move
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Diagonal.Bar.Outer.Components
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Diagonal.Bar.Residual.Counterexample
@@ -18,7 +19,6 @@ public import CatLib.CategoryTheory.Linear.ModuleObjects.Infinitesimal
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Polynomial
 public import CatLib.CategoryTheory.Linear.ModuleObjects.PositiveCharacteristic
 public import CatLib.CategoryTheory.Monoidal.TensorNerve.Consecutive
-public import CatLib.CategoryTheory.Monoidal.TensorNerve.PowerClasses
 public import CatLib.CategoryTheory.Monoidal.Twisting.TwistedUnit
 public import CatLib.FusionCategory.Deformation.FunctorInfinitesimal
 public import CatLib.FusionCategory.Deformation.InfinitesimalAssociator
@@ -27,7 +27,7 @@ public import CatLib.FusionCategory.Deformation.InfinitesimalAssociator
 
 A. A. Davydov (1997). [Source](https://arxiv.org/abs/q-alg/9703001v1)
 
-Evaluate at a generator, recover twisting classes from all tensor powers, check gauge preservation, compute base change in every degree for commutative finite projective coefficients, compute the tangent fibre and its obstruction to linearity, and recover the bar complex, twists, regular Galois coalgebras and outer automorphism kernel for bialgebra modules.
+Evaluate at a generator, recover twisting classes from all tensor powers, check gauge preservation, compute base change in every degree for commutative finite projective coefficients, compute the tangent fibre and its obstruction to linearity, and recover the bar complex before and after twisting, regular Galois coalgebras and outer automorphism kernel for bialgebra modules.
 
 [Paper 38 · scope and proofs](../../docs/papers/Fusion.md#p38)
 -/
@@ -1048,3 +1048,52 @@ open CatLib CatLib.DavydovYetter
 #check ModuleObjects.Diagonal.Bar.Residual.different
 #check ModuleObjects.Diagonal.Bar.Residual.counterexample
 #check ModuleObjects.Diagonal.Bar.Residual.no_addition
+
+-- Page 21. The complex for a twisted functor is the bar complex of the twisted bialgebra.
+#check TensorNerve.strings_equivalence
+#check TensorNerve.mapStrings
+#check TensorNerve.imageComp
+#check TensorNerve.extend_comp_image
+#check TensorNerve.restrictStrings_app
+#check TensorNerve.precompose
+#check TensorNerve.precomposePowers
+#check ModuleObjects.Diagonal.Bar.Change.inverse_equation
+#check ModuleObjects.Diagonal.Bar.Change.left_path
+#check ModuleObjects.Diagonal.Bar.Change.right_path
+#check ModuleObjects.Diagonal.Bar.Change.comparison_assoc
+#check ModuleObjects.Diagonal.Bar.Change.Form
+#check ModuleObjects.Diagonal.Bar.Change.transfer
+#check ModuleObjects.Diagonal.Bar.Change.inverseAction
+#check ModuleObjects.Diagonal.Bar.Change.intertwines
+#check ModuleObjects.Diagonal.Bar.Change.tensorIso
+#check ModuleObjects.Diagonal.Bar.Change.scalar_counits
+#check ModuleObjects.Diagonal.Bar.Change.left_scalar
+#check ModuleObjects.Diagonal.Bar.Change.right_scalar
+#check ModuleObjects.Diagonal.Bar.Change.scalarUnit
+#check ModuleObjects.Diagonal.Bar.Change.core
+#check ModuleObjects.Diagonal.Bar.Change.transfer_μ
+#check ModuleObjects.Diagonal.Bar.Change.transfer_ε
+#check ModuleObjects.Diagonal.Bar.Change.twisted
+#check ModuleObjects.Diagonal.Bar.Change.underlying
+#check ModuleObjects.Diagonal.Bar.Change.twisted_μ
+#check ModuleObjects.Diagonal.Bar.Change.twisted_ε
+#check ModuleObjects.Diagonal.Bar.Change.barComparison
+#check ModuleObjects.Diagonal.Bar.Change.tupleComparison
+
+-- The tensorator represents the specified cocycle, and gauges give the specified isomorphisms.
+#check ModuleObjects.Diagonal.Bar.Change.unaryOperator
+#check ModuleObjects.Diagonal.Bar.Change.unaryOperator_app
+#check ModuleObjects.Diagonal.Bar.Change.binaryOperator
+#check ModuleObjects.Diagonal.Bar.Change.binaryOperator_tmul
+#check ModuleObjects.Diagonal.Bar.Change.binaryOperator_app
+#check ModuleObjects.Diagonal.Bar.Change.structureAt
+#check ModuleObjects.Diagonal.Bar.Change.twisting_operator
+#check ModuleObjects.Diagonal.Bar.Change.twisting_cocycle
+#check ModuleObjects.Diagonal.Bar.Change.structure_class
+#check ModuleObjects.Diagonal.Bar.Change.normalized_class
+#check ModuleObjects.Diagonal.Bar.Change.unitsAction
+#check ModuleObjects.Diagonal.Bar.Change.unitsAction_app
+#check ModuleObjects.Diagonal.Bar.Change.external_faithful
+#check ModuleObjects.Diagonal.Bar.Change.monoidal_iff
+#check ModuleObjects.Diagonal.Bar.Change.gaugeEquiv
+#check ModuleObjects.Diagonal.Bar.Change.gaugeEquiv_app
