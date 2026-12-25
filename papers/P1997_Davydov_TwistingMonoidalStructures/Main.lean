@@ -12,6 +12,8 @@ public import CatLib.CategoryTheory.Abelian.Endomorphisms.FiniteHoms
 public import CatLib.CategoryTheory.Abelian.Endomorphisms.IntegerAction
 public import CatLib.CategoryTheory.Linear.ModuleObjects.AdjunctionExamples
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Density.Tangent
+public import CatLib.CategoryTheory.Linear.ModuleObjects.Diagonal.Bar.RelativeOne
+public import CatLib.CategoryTheory.Linear.ModuleObjects.Diagonal.Exact
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Infinitesimal
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Polynomial
 public import CatLib.CategoryTheory.Linear.ModuleObjects.PositiveCharacteristic
@@ -25,7 +27,7 @@ public import CatLib.FusionCategory.Deformation.InfinitesimalAssociator
 
 A. A. Davydov (1997). [Source](https://arxiv.org/abs/q-alg/9703001v1)
 
-Evaluate at a generator, recover twisting classes from all tensor powers, check gauge preservation, compute base change in every degree for commutative finite projective coefficients and identify the tangent fibre.
+Evaluate at a generator, recover twisting classes from all tensor powers, check gauge preservation, compute base change in every degree for commutative finite projective coefficients, identify the tangent fibre and recover the bar complex and its centralizers for bialgebra modules.
 
 [Paper 38 · scope and proofs](../../docs/papers/Fusion.md#p38)
 -/
@@ -726,3 +728,124 @@ open CatLib CatLib.DavydovYetter
 #check ModuleObjects.Density.powerFibreEquiv
 #check ModuleObjects.Density.degreeOne
 #check ModuleObjects.Density.identityTwo
+
+-- §8. The diagonal action and restriction along a bialgebra homomorphism.
+#check ModuleObjects.Diagonal.external
+#check ModuleObjects.Diagonal.external_tmul
+#check ModuleObjects.Diagonal.interchange
+#check ModuleObjects.Diagonal.external_comm
+#check ModuleObjects.Diagonal.external_left
+#check ModuleObjects.Diagonal.external_right
+#check ModuleObjects.Diagonal.external_assoc
+#check ModuleObjects.Diagonal.tensor
+#check ModuleObjects.Diagonal.tensor_ρ
+#check ModuleObjects.Diagonal.assoc_action
+#check ModuleObjects.Diagonal.monoidal
+#check ModuleObjects.Diagonal.forgetMonoidal
+#check ModuleObjects.Diagonal.linear
+#check ModuleObjects.Diagonal.hom_tensor
+#check ModuleObjects.Diagonal.leftColimits
+#check ModuleObjects.Diagonal.rightColimits
+#check ModuleObjects.Diagonal.leftLimits
+#check ModuleObjects.Diagonal.rightLimits
+#check ModuleObjects.Diagonal.pull
+#check ModuleObjects.Diagonal.pullMonoidal
+#check ModuleObjects.Diagonal.pull_μ
+#check ModuleObjects.Diagonal.pull_ε
+#check ModuleObjects.Diagonal.inclusion
+#check ModuleObjects.Diagonal.inclusion_injective
+#check ModuleObjects.Diagonal.in_range
+#check ModuleObjects.Diagonal.inclusion_act
+#check ModuleObjects.Diagonal.invariant
+
+-- Proposition 7. Regular generators, the comparison in every degree and invariants.
+#check ModuleObjects.Diagonal.Bar.power
+#check ModuleObjects.Diagonal.Bar.diagonal
+#check ModuleObjects.Diagonal.Bar.pair
+#check ModuleObjects.Diagonal.Bar.action
+#check ModuleObjects.Diagonal.Bar.action_pair
+#check ModuleObjects.Diagonal.Bar.action_diagonal
+#check ModuleObjects.Diagonal.Bar.representation
+#check ModuleObjects.Diagonal.Bar.representation_app
+#check ModuleObjects.Diagonal.Bar.representation_diagonal
+#check ModuleObjects.Diagonal.Bar.regular
+#check ModuleObjects.Diagonal.Bar.fromReg
+#check ModuleObjects.Diagonal.Bar.fromReg_one
+#check ModuleObjects.Diagonal.Bar.carrier
+#check ModuleObjects.Diagonal.Bar.vector
+#check ModuleObjects.Diagonal.Bar.action_vector
+#check ModuleObjects.Diagonal.Bar.generated
+#check ModuleObjects.Diagonal.Bar.read
+#check ModuleObjects.Diagonal.Bar.read_injective
+#check ModuleObjects.Diagonal.Bar.equiv
+#check ModuleObjects.Diagonal.Bar.equiv_app
+#check ModuleObjects.Diagonal.Bar.equiv_symm
+#check ModuleObjects.Diagonal.Bar.centralizer
+#check ModuleObjects.Diagonal.Bar.mem_centralizer
+#check ModuleObjects.Diagonal.Bar.in_range_iff
+#check ModuleObjects.Diagonal.Bar.restrictEquiv
+#check ModuleObjects.Diagonal.Bar.identityEquiv
+#check ModuleObjects.Diagonal.Bar.barAct
+#check ModuleObjects.Diagonal.Bar.restrictEquiv_act
+#check ModuleObjects.Diagonal.Bar.barAct_mem
+#check ModuleObjects.Diagonal.Bar.algebra
+#check ModuleObjects.Diagonal.Bar.invariants
+#check ModuleObjects.Diagonal.Bar.comparison
+#check ModuleObjects.Diagonal.Bar.powerComparison
+#check ModuleObjects.Diagonal.Bar.restriction
+#check ModuleObjects.Diagonal.Bar.powerRestriction
+#check ModuleObjects.Diagonal.Bar.powerIdentity
+
+-- Images of intervals, then the cofaces and codegeneracies on the generating factors.
+#check TensorNerve.cons_append
+#check TensorNerve.cons_extend
+#check ModuleObjects.Diagonal.Bar.interval
+#check ModuleObjects.Diagonal.Bar.interval_self
+#check ModuleObjects.Diagonal.Bar.interval_total
+#check ModuleObjects.Diagonal.Bar.block
+#check ModuleObjects.Diagonal.Bar.block_succ
+#check ModuleObjects.Diagonal.Bar.block_prefix
+#check ModuleObjects.Diagonal.Bar.action_interval
+#check ModuleObjects.Diagonal.Bar.act_diagonal
+#check ModuleObjects.Diagonal.Bar.act_interval
+#check ModuleObjects.Diagonal.Bar.slot
+#check ModuleObjects.Diagonal.Bar.slot_zero
+#check ModuleObjects.Diagonal.Bar.slot_succ
+#check ModuleObjects.Diagonal.Bar.slot_ext
+#check ModuleObjects.Diagonal.Bar.barAct_interval
+#check ModuleObjects.Diagonal.Bar.barAct_slot
+#check ModuleObjects.Diagonal.Bar.barAct_unique
+#check ModuleObjects.Diagonal.Bar.unary
+#check ModuleObjects.Diagonal.Bar.binary
+#check ModuleObjects.Diagonal.Bar.diagonal_two
+#check ModuleObjects.Diagonal.Bar.distribute_tmul
+#check ModuleObjects.Diagonal.Bar.interval_split
+#check ModuleObjects.Diagonal.Bar.interval_sum
+#check ModuleObjects.Diagonal.Bar.face_before
+#check ModuleObjects.Diagonal.Bar.face_at
+#check ModuleObjects.Diagonal.Bar.face_sum
+#check ModuleObjects.Diagonal.Bar.face_after
+#check ModuleObjects.Diagonal.Bar.degeneracy_before
+#check ModuleObjects.Diagonal.Bar.degeneracy_at
+#check ModuleObjects.Diagonal.Bar.degeneracy_after
+
+-- First cohomology of the forgetful, restriction and identity functors.
+#check ModuleObjects.Diagonal.Bar.commutative
+#check ModuleObjects.Diagonal.Bar.commutative_id
+#check ModuleObjects.Diagonal.Bar.groupComparison
+#check ModuleObjects.Diagonal.Bar.unary_one
+#check ModuleObjects.Diagonal.Bar.unary_product
+#check ModuleObjects.Diagonal.Bar.groupLike_iff
+#check ModuleObjects.Diagonal.Bar.groupLikes
+#check ModuleObjects.Diagonal.Bar.unary_cycle
+#check ModuleObjects.Diagonal.Bar.unaryCycles
+#check ModuleObjects.Diagonal.Bar.boundary_bot
+#check ModuleObjects.Diagonal.Bar.hOne
+#check ModuleObjects.Diagonal.Bar.powerHOne
+#check ModuleObjects.Diagonal.Bar.embed
+#check ModuleObjects.Diagonal.Bar.in_embed
+#check ModuleObjects.Diagonal.Bar.restrictGroup
+#check ModuleObjects.Diagonal.Bar.invariantBoundary_bot
+#check ModuleObjects.Diagonal.Bar.mem_relativeGroupLikes
+#check ModuleObjects.Diagonal.Bar.restrictHOne
+#check ModuleObjects.Diagonal.Bar.identityHOne
