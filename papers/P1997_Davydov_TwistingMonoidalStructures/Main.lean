@@ -12,7 +12,8 @@ public import CatLib.CategoryTheory.Abelian.Endomorphisms.FiniteHoms
 public import CatLib.CategoryTheory.Abelian.Endomorphisms.IntegerAction
 public import CatLib.CategoryTheory.Linear.ModuleObjects.AdjunctionExamples
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Density.Tangent
-public import CatLib.CategoryTheory.Linear.ModuleObjects.Diagonal.Bar.RelativeOne
+public import CatLib.CategoryTheory.Linear.ModuleObjects.Diagonal.Bar.Galois.Move
+public import CatLib.CategoryTheory.Linear.ModuleObjects.Diagonal.Bar.Outer.Components
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Diagonal.Exact
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Infinitesimal
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Polynomial
@@ -27,7 +28,7 @@ public import CatLib.FusionCategory.Deformation.InfinitesimalAssociator
 
 A. A. Davydov (1997). [Source](https://arxiv.org/abs/q-alg/9703001v1)
 
-Evaluate at a generator, recover twisting classes from all tensor powers, check gauge preservation, compute base change in every degree for commutative finite projective coefficients, identify the tangent fibre and recover the bar complex and its centralizers for bialgebra modules.
+Evaluate at a generator, recover twisting classes from all tensor powers, check gauge preservation, compute base change in every degree for commutative finite projective coefficients, identify the tangent fibre and recover the bar complex, twists, regular Galois coalgebras and outer automorphism kernel for bialgebra modules.
 
 [Paper 38 · scope and proofs](../../docs/papers/Fusion.md#p38)
 -/
@@ -849,3 +850,149 @@ open CatLib CatLib.DavydovYetter
 #check ModuleObjects.Diagonal.Bar.mem_relativeGroupLikes
 #check ModuleObjects.Diagonal.Bar.restrictHOne
 #check ModuleObjects.Diagonal.Bar.identityHOne
+
+-- Degree-two normalization for cosimplicial groups and the bar complex.
+#check Cosimplicial.middle_degeneracy
+#check Cosimplicial.degeneracies
+#check Cosimplicial.NormalTwo
+#check Cosimplicial.normalTwo_iff
+#check Cosimplicial.normal_gauge
+#check Cosimplicial.normal_gauge_iff
+#check Cosimplicial.adjustment
+#check Cosimplicial.exists_normal_two
+#check Cosimplicial.representative_normal
+#check ModuleObjects.Diagonal.Bar.ternary
+#check ModuleObjects.Diagonal.Bar.lastPair
+#check ModuleObjects.Diagonal.Bar.firstPair
+#check ModuleObjects.Diagonal.Bar.firstDelta
+#check ModuleObjects.Diagonal.Bar.lastDelta
+#check ModuleObjects.Diagonal.Bar.firstEps
+#check ModuleObjects.Diagonal.Bar.lastEps
+#check ModuleObjects.Diagonal.Bar.binary_zero
+#check ModuleObjects.Diagonal.Bar.binary_one
+#check ModuleObjects.Diagonal.Bar.binary_two
+#check ModuleObjects.Diagonal.Bar.binary_three
+#check ModuleObjects.Diagonal.Bar.binary_firstEps
+#check ModuleObjects.Diagonal.Bar.binary_lastEps
+#check ModuleObjects.Diagonal.Bar.TwistEquation
+#check ModuleObjects.Diagonal.Bar.Normalized
+#check ModuleObjects.Diagonal.Bar.binary_cycle
+#check ModuleObjects.Diagonal.Bar.binary_normal
+#check ModuleObjects.Diagonal.Bar.gauge_equation
+#check ModuleObjects.Diagonal.Bar.binary_gauge
+#check ModuleObjects.Diagonal.Bar.normal_binary_gauge
+#check ModuleObjects.Diagonal.Bar.Twist
+#check ModuleObjects.Diagonal.Bar.H₂
+#check ModuleObjects.Diagonal.Bar.twist_normalization
+#check ModuleObjects.Diagonal.Bar.twistClass
+#check ModuleObjects.Diagonal.Bar.twistClass_eq
+#check ModuleObjects.Diagonal.Bar.twistClass_surjective
+#check ModuleObjects.Diagonal.Bar.twistEquiv
+
+-- Conjugating the coproduct and comparing the resulting bialgebras.
+#check ModuleObjects.Diagonal.Bar.innerAut
+#check ModuleObjects.Diagonal.Bar.inner_fixed
+#check ModuleObjects.Diagonal.Bar.map_inner
+#check ModuleObjects.Diagonal.Bar.twistedDelta
+#check ModuleObjects.Diagonal.Bar.twistedDelta_apply
+#check ModuleObjects.Diagonal.Bar.twist_first
+#check ModuleObjects.Diagonal.Bar.twist_last
+#check ModuleObjects.Diagonal.Bar.twist_coassoc
+#check ModuleObjects.Diagonal.Bar.weight
+#check ModuleObjects.Diagonal.Bar.counits_scalar
+#check ModuleObjects.Diagonal.Bar.normalized_iff_weight
+#check ModuleObjects.Diagonal.Bar.twist_counits
+#check ModuleObjects.Diagonal.Bar.twistedBialgebra
+#check ModuleObjects.Diagonal.Bar.twisted_comul
+#check ModuleObjects.Diagonal.Bar.twisted_counit
+#check ModuleObjects.Diagonal.Bar.inner_twistedDelta
+#check ModuleObjects.Diagonal.Bar.gaugeIso
+#check ModuleObjects.Diagonal.Bar.gaugeIso_apply
+
+-- The one-sided twist and its canonical map.
+#check ModuleObjects.Diagonal.Bar.Galois.Equivariant
+#check ModuleObjects.Diagonal.Bar.Galois.right
+#check ModuleObjects.Diagonal.Bar.Galois.right_equivariant
+#check ModuleObjects.Diagonal.Bar.Galois.eq_right
+#check ModuleObjects.Diagonal.Bar.Galois.coassoc_inv
+#check ModuleObjects.Diagonal.Bar.Galois.augmentation
+#check ModuleObjects.Diagonal.Bar.Galois.normalized_augmentation
+#check ModuleObjects.Diagonal.Bar.Galois.coalgebra
+#check ModuleObjects.Diagonal.Bar.Galois.canonical
+#check ModuleObjects.Diagonal.Bar.Galois.canonical_tmul
+#check ModuleObjects.Diagonal.Bar.Galois.canonical_eq
+#check ModuleObjects.Diagonal.Bar.Galois.twist_bijective
+#check ModuleObjects.Diagonal.Bar.Galois.bijective_iff
+#check ModuleObjects.Diagonal.Bar.Galois.translation
+#check ModuleObjects.Diagonal.Bar.Galois.translation_cancel
+#check ModuleObjects.Diagonal.Bar.Galois.standardEquiv
+#check ModuleObjects.Diagonal.Bar.Galois.standard_bijective
+#check ModuleObjects.Diagonal.Bar.Galois.galois
+#check ModuleObjects.Diagonal.Bar.Galois.galois_iff
+#check ModuleObjects.Diagonal.Bar.Galois.counit_unique
+#check ModuleObjects.Diagonal.Bar.Galois.coalgebra_ext
+#check ModuleObjects.Diagonal.Bar.Galois.ofSolution_comul
+#check ModuleObjects.Diagonal.Bar.Galois.ofSolution_counit
+#check ModuleObjects.Diagonal.Bar.Galois.recover_inv
+#check ModuleObjects.Diagonal.Bar.Galois.regularEquiv
+
+-- Recovery and change of generator on an arbitrary regular module.
+#check ModuleObjects.Diagonal.Bar.Galois.operation
+#check ModuleObjects.Diagonal.Bar.Galois.ModuleCoalgebra
+#check ModuleObjects.Diagonal.Bar.Galois.galoisMap
+#check ModuleObjects.Diagonal.Bar.Galois.galoisMap_formula
+#check ModuleObjects.Diagonal.Bar.Galois.onBoth
+#check ModuleObjects.Diagonal.Bar.Galois.transfer_equivariant
+#check ModuleObjects.Diagonal.Bar.Galois.transfer_galois
+#check ModuleObjects.Diagonal.Bar.Galois.transfer_bijective
+#check ModuleObjects.Diagonal.Bar.Galois.value_unit
+#check ModuleObjects.Diagonal.Bar.Galois.solution_inv
+#check ModuleObjects.Diagonal.Bar.Galois.solution_comul
+#check ModuleObjects.Diagonal.Bar.Galois.solution_counit
+#check ModuleObjects.Diagonal.Bar.Galois.counit_smul
+#check ModuleObjects.Diagonal.Bar.Galois.reconstruction
+#check ModuleObjects.Diagonal.Bar.Galois.exists_move
+#check ModuleObjects.Diagonal.Bar.Galois.change_generator
+#check ModuleObjects.Diagonal.Bar.Galois.classAt
+#check ModuleObjects.Diagonal.Bar.Galois.classAt_eq
+#check ModuleObjects.Diagonal.Bar.Galois.generator_normal
+#check ModuleObjects.Diagonal.Bar.Galois.exists_normal_generator
+
+-- The two outer groups, the bialgebra lift condition and the kernel.
+#check ModuleObjects.Diagonal.Bar.Outer.bialgebraAut
+#check ModuleObjects.Diagonal.Bar.Outer.inner
+#check ModuleObjects.Diagonal.Bar.Outer.biInner
+#check ModuleObjects.Diagonal.Bar.Outer.biInner_normal
+#check ModuleObjects.Diagonal.Bar.Outer.AlgebraOuter
+#check ModuleObjects.Diagonal.Bar.Outer.BialgebraOuter
+#check ModuleObjects.Diagonal.Bar.Outer.out
+#check ModuleObjects.Diagonal.Bar.Outer.lifts
+#check ModuleObjects.Diagonal.Bar.Outer.project
+#check ModuleObjects.Diagonal.Bar.Outer.project_range
+#check ModuleObjects.Diagonal.Bar.Outer.defect
+#check ModuleObjects.Diagonal.Bar.Outer.mem_lifts
+#check ModuleObjects.Diagonal.Bar.Outer.defect_invariant
+#check ModuleObjects.Diagonal.Bar.Outer.defect_mul
+#check ModuleObjects.Diagonal.Bar.Outer.defect_eq
+#check ModuleObjects.Diagonal.Bar.Outer.project_eq_one
+
+-- The pointed kernel in degree two is a group, canonically isomorphic to the outer kernel.
+#check ModuleObjects.Diagonal.Bar.Outer.ambient_gauge
+#check ModuleObjects.Diagonal.Bar.Outer.ambient_mem
+#check ModuleObjects.Diagonal.Bar.Outer.unary_mem
+#check ModuleObjects.Diagonal.Bar.Outer.invariant
+#check ModuleObjects.Diagonal.Bar.Outer.cocycle
+#check ModuleObjects.Diagonal.Bar.Outer.toH
+#check ModuleObjects.Diagonal.Bar.Outer.embed_boundary
+#check ModuleObjects.Diagonal.Bar.Outer.same_kernel
+#check ModuleObjects.Diagonal.Bar.Outer.forgetClass_eq
+#check ModuleObjects.Diagonal.Bar.Outer.mem_range
+#check ModuleObjects.Diagonal.Bar.Outer.barKernelEquiv
+#check ModuleObjects.Diagonal.Bar.Outer.forgetH
+#check ModuleObjects.Diagonal.Bar.Outer.kernel
+#check ModuleObjects.Diagonal.Bar.Outer.mem_kernel
+#check ModuleObjects.Diagonal.Bar.Outer.kernelEquiv
+#check ModuleObjects.Diagonal.Bar.Outer.kernelEquiv_apply
+#check ModuleObjects.Diagonal.Bar.Outer.underlyingTwo_app
+#check ModuleObjects.Diagonal.Bar.Outer.underlyingTwo_cycle
+#check ModuleObjects.Diagonal.Bar.Outer.forgetH_mk
