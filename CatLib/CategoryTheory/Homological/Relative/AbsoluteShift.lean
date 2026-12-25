@@ -38,6 +38,18 @@ theorem shift_bijective {S : ShortComplex C} (h : S.ShortExact) [Projective S.X�
       (Ext.eq_zero_of_projective _) (Nat.one_add (n+1))
     exact ⟨t, ht⟩
 
+theorem absolute_zero_bijective : Function.Bijective (r.absolute k Y 0) := by
+  have b := zeroClass_bijective k r Y
+  constructor
+  · intro x y h
+    obtain ⟨x, rfl⟩ := b.surjective x
+    obtain ⟨y, rfl⟩ := b.surjective y
+    rw [absolute_zeroClass, absolute_zeroClass] at h
+    exact congrArg _ ((Ext.mk₀_bijective _ _).injective h)
+  · intro e
+    obtain ⟨f, rfl⟩ := (Ext.mk₀_bijective _ _).surjective e
+    exact ⟨_, r.absolute_zeroClass k Y f⟩
+
 variable (hp : ∀ i, Projective (P.obj (i+1)))
 include hp
 
@@ -64,17 +76,7 @@ theorem segment_bijective (m : ℕ) {d : ℕ} (e : n+(m+1) = d) :
 
 theorem absolute_bijective : Function.Bijective (r.absolute k Y n) := by
   cases n with
-  | zero =>
-    have b := zeroClass_bijective k r Y
-    constructor
-    · intro x y h
-      obtain ⟨x, rfl⟩ := b.surjective x
-      obtain ⟨y, rfl⟩ := b.surjective y
-      rw [absolute_zeroClass, absolute_zeroClass] at h
-      exact congrArg _ ((Ext.mk₀_bijective _ _).injective h)
-    · intro e
-      obtain ⟨f, rfl⟩ := (Ext.mk₀_bijective _ _).surjective e
-      exact ⟨_, r.absolute_zeroClass k Y f⟩
+  | zero => exact r.absolute_zero_bijective k Y
   | succ n =>
     have b := r.segment_bijective k Y n hp 0 (rfl : n+1 = _)
     constructor
