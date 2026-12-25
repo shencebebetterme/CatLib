@@ -10,6 +10,8 @@ public import CatLib.Algebra.Cosimplicial.Range
 public import CatLib.Algebra.Cosimplicial.Tangent.Total
 public import CatLib.CategoryTheory.Abelian.Endomorphisms.FiniteHoms
 public import CatLib.CategoryTheory.Abelian.Endomorphisms.IntegerAction
+public import CatLib.CategoryTheory.Linear.BimodulePowers.Amitsur
+public import CatLib.CategoryTheory.Linear.BimodulePowers.Reverse
 public import CatLib.CategoryTheory.Linear.ModuleObjects.AdjunctionExamples
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Diagonal.Bar.Change.Gauge
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Diagonal.Bar.Galois.Move
@@ -27,7 +29,7 @@ public import CatLib.FusionCategory.Deformation.InfinitesimalAssociator
 
 A. A. Davydov (1997). [Source](https://arxiv.org/abs/q-alg/9703001v1)
 
-Evaluate at a generator, recover twisting classes from all tensor powers, check gauge preservation, compute base change in every degree for commutative finite projective coefficients, compute the tangent fibre and its obstruction to linearity, and recover the bar complex before and after twisting, regular Galois coalgebras and outer automorphism kernel for bialgebra modules.
+Evaluate at a generator, recover twisting classes from all tensor powers, check gauge preservation, compute base change in every degree for commutative finite projective coefficients, compute the tangent fibre and its obstruction to linearity, identify the bimodule complex with centres and Amitsur cohomology in the commutative case, and recover the bar complex before and after twisting, regular Galois coalgebras and outer automorphism kernel for bialgebra modules.
 
 [Paper 38 · scope and proofs](../../docs/papers/Fusion.md#p38)
 -/
@@ -1097,3 +1099,147 @@ open CatLib CatLib.DavydovYetter
 #check ModuleObjects.Diagonal.Bar.Change.monoidal_iff
 #check ModuleObjects.Diagonal.Bar.Change.gaugeEquiv
 #check ModuleObjects.Diagonal.Bar.Change.gaugeEquiv_app
+
+-- Section 7. The displayed arrows exhibit the free bimodule functor as a left adjoint.
+#check BimodulePowers.Modules
+#check BimodulePowers.left
+#check BimodulePowers.right
+#check BimodulePowers.middle
+#check BimodulePowers.ofLinear
+#check BimodulePowers.project_surjective
+#check BimodulePowers.pair
+#check BimodulePowers.balanced
+#check BimodulePowers.left_pair
+#check BimodulePowers.right_pair
+#check BimodulePowers.reassociate
+#check BimodulePowers.factors
+#check BimodulePowers.desc_pair
+#check BimodulePowers.free
+#check BimodulePowers.generator
+#check BimodulePowers.front
+#check BimodulePowers.front_tmul
+#check BimodulePowers.onGenerator_apply
+#check BimodulePowers.freeHom
+#check BimodulePowers.freeEnd
+#check BimodulePowers.freeEnd_tmul
+#check BimodulePowers.freeAdjunction
+#check BimodulePowers.freeAdjunction_unit
+#check BimodulePowers.freeAdjunction_counit
+#check BimodulePowers.underlying_surjective
+#check BimodulePowers.projective_generator
+#check BimodulePowers.Reverse.contract
+#check BimodulePowers.Reverse.finite_projective
+#check BimodulePowers.Reverse.polynomial
+
+-- Proposition 6. All natural endomorphisms are central tensors.
+#check BimodulePowers.power
+#check BimodulePowers.centre
+#check BimodulePowers.slot
+#check BimodulePowers.generate
+#check BimodulePowers.central_iff
+#check BimodulePowers.word
+#check BimodulePowers.raw
+#check BimodulePowers.π_surjective
+#check BimodulePowers.π_natural
+#check BimodulePowers.act
+#check BimodulePowers.act_join
+#check BimodulePowers.act_natural
+#check BimodulePowers.π_first
+#check BimodulePowers.rightAt
+#check BimodulePowers.π_last
+#check BimodulePowers.rightAt_act
+#check BimodulePowers.Balanced
+#check BimodulePowers.π_balanced
+#check BimodulePowers.Balanced.factors
+#check BimodulePowers.Balanced.lift_π
+#check BimodulePowers.balanced_iff
+#check BimodulePowers.action_π
+#check BimodulePowers.action_natural
+#check BimodulePowers.onWords
+#check BimodulePowers.onWords_apply
+#check BimodulePowers.sample
+#check BimodulePowers.origin
+#check BimodulePowers.carrier
+#check BimodulePowers.carrier_act
+#check BimodulePowers.value
+#check BimodulePowers.value_onWords
+#check BimodulePowers.generated
+#check BimodulePowers.recover
+#check BimodulePowers.value_central
+#check BimodulePowers.onWords_value
+#check BimodulePowers.tupleEquiv
+#check BimodulePowers.diagramEquiv
+#check BimodulePowers.diagramEquiv_symm
+#check BimodulePowers.powerEquiv
+#check BimodulePowers.powerEquiv_app
+
+-- Multiply all labels at a repeated vertex in order and insert one at a missed vertex.
+#check BimodulePowers.contract
+#check BimodulePowers.contract_join
+#check BimodulePowers.contract_id
+#check BimodulePowers.push
+#check BimodulePowers.push_join
+#check BimodulePowers.push_slot
+#check BimodulePowers.Coordinates
+#check BimodulePowers.Coordinates.restrict
+#check BimodulePowers.glue_extend
+#check BimodulePowers.initial_first
+#check BimodulePowers.initial_mul
+#check BimodulePowers.Coordinates.addVertex
+#check BimodulePowers.labels_carrier
+#check BimodulePowers.standard_total
+#check BimodulePowers.Coordinates.realize
+#check BimodulePowers.specialization
+#check BimodulePowers.Coordinates.evaluate
+#check BimodulePowers.Coordinates.evaluate_act
+#check BimodulePowers.value_act
+#check BimodulePowers.centreMap_val
+#check BimodulePowers.push_central
+#check BimodulePowers.algebra
+#check BimodulePowers.commutative
+#check BimodulePowers.comparison
+#check BimodulePowers.powerComparison
+#check BimodulePowers.powerComparison_app
+#check BimodulePowers.insertAlg
+#check BimodulePowers.insertAlg_slot
+#check BimodulePowers.face
+#check BimodulePowers.pureTensor
+#check BimodulePowers.pure_induction
+#check BimodulePowers.insertAlg_pure
+#check BimodulePowers.face_pure
+#check BimodulePowers.combine_first
+#check BimodulePowers.merge_at
+#check BimodulePowers.combine_pure
+#check BimodulePowers.degeneracy
+#check BimodulePowers.degeneracy_pure
+
+-- Cohomology of tensor automorphisms and the commutative specialization.
+#check Cosimplicial.Abelian.complex
+#check Cosimplicial.Abelian.d_apply
+#check Cosimplicial.Abelian.d_product
+#check Cosimplicial.Abelian.d_zero_iff
+#check Cosimplicial.Abelian.cls_succ
+#check Cosimplicial.GroupIso.trans
+#check Cosimplicial.GroupIso.cycleSubgroup
+#check Cosimplicial.Abelian.cycleEquiv
+#check Cosimplicial.Abelian.toClass_surjective
+#check Cosimplicial.Abelian.toClass_ker
+#check Cosimplicial.Abelian.zeroEquiv
+#check Cosimplicial.Abelian.cohomologyEquiv
+#check Cosimplicial.Abelian.cohomologyEquiv_mk
+#check BimodulePowers.centralUnits
+#check BimodulePowers.powerUnits
+#check BimodulePowers.powerUnits_apply
+#check BimodulePowers.powerCommutative
+#check BimodulePowers.zeroComparison
+#check BimodulePowers.cohomologyComparison
+#check BimodulePowers.Amitsur.full
+#check BimodulePowers.Amitsur.map_apply
+#check BimodulePowers.Amitsur.units
+#check BimodulePowers.Amitsur.complex
+#check BimodulePowers.Amitsur.H
+#check BimodulePowers.Amitsur.face
+#check BimodulePowers.Amitsur.degeneracy
+#check BimodulePowers.Amitsur.groupComparison
+#check BimodulePowers.Amitsur.zeroEquiv
+#check BimodulePowers.Amitsur.cohomologyEquiv
