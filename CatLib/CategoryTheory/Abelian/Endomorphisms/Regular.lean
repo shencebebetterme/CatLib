@@ -55,4 +55,17 @@ theorem extends_regular [G.Additive] : Extends (M) F G := by
   have e : t (M) = a := by simpa using ht (M) (𝟙 _)
   exact ⟨⟨t, @nat⟩, e, fun s hs => regular_natTrans_ext (hs.trans e.symm)⟩
 
+variable [G.Additive] [PreservesColimitsOfSize.{u,u} G]
+
+/-- A comparison of cocontinuous additive functors is an isomorphism
+as soon as its component at the regular module is. -/
+theorem isIso_of_regular (t : F ⟶ G) [IsIso (t.app (M))] : IsIso t := by
+  have h (x : (M) ⟶ (M)) :
+      G.map x ≫ inv (t.app (M)) = inv (t.app (M)) ≫ F.map x := by
+    apply (cancel_epi (t.app (M))).mp
+    rw [← t.naturality_assoc, IsIso.hom_inv_id, comp_id, IsIso.hom_inv_id_assoc]
+  obtain ⟨s, hs, _⟩ := extends_regular (F := G) (G := F) _ h
+  refine ⟨s, regular_natTrans_ext ?_, regular_natTrans_ext ?_⟩ <;>
+    simp [hs]
+
 end CatLib.Endomorphisms
